@@ -1107,7 +1107,9 @@ void Unwind_00e498f7(void)
 void Unwind_00e49940(void)
 
 {
-  Netlib::User::ctor_dtor();
+  int unaff_EBP;
+  
+  Netlib::User::ctor_dtor(*(User **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -1140,7 +1142,9 @@ void Unwind_00e49980(void)
 void Unwind_00e499c0(void)
 
 {
-  Netlib::User::ctor_dtor();
+  int unaff_EBP;
+  
+  Netlib::User::ctor_dtor(*(User **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -1342,7 +1346,9 @@ void Unwind_00e49ba0(void)
 void Unwind_00e49be0(void)
 
 {
-  Netlib::DyconetClient::ctor_dtor();
+  int unaff_EBP;
+  
+  Netlib::DyconetClient::ctor_dtor(*(DyconetClient **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -1364,7 +1370,9 @@ void Unwind_00e49be8(void)
 void Unwind_00e49c20(void)
 
 {
-  Netlib::DyconetClient::ctor_dtor();
+  int unaff_EBP;
+  
+  Netlib::DyconetClient::ctor_dtor(*(DyconetClient **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -1496,7 +1504,9 @@ void Unwind_00e49cfc(void)
 void Unwind_00e49d30(void)
 
 {
-  Netlib::DyconetClient::ctor_dtor();
+  int unaff_EBP;
+  
+  Netlib::DyconetClient::ctor_dtor(*(DyconetClient **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -1518,7 +1528,9 @@ void Unwind_00e49d38(void)
 void Unwind_00e49d70(void)
 
 {
-  Netlib::DyconetClient::ctor_dtor();
+  int unaff_EBP;
+  
+  Netlib::DyconetClient::ctor_dtor(*(DyconetClient **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -1551,7 +1563,9 @@ void Unwind_00e49db0(void)
 void Unwind_00e49de0(void)
 
 {
-  Netlib::User::ctor_dtor();
+  int unaff_EBP;
+  
+  Netlib::User::ctor_dtor(*(User **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -1573,7 +1587,9 @@ void Unwind_00e49de8(void)
 void Unwind_00e49e20(void)
 
 {
-  Netlib::User::ctor_dtor();
+  int unaff_EBP;
+  
+  Netlib::User::ctor_dtor(*(User **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -1717,7 +1733,9 @@ void Unwind_00e49f9b(void)
 void Unwind_00e49fd0(void)
 
 {
-  Adept::OrderForm::ctor_dtor();
+  int unaff_EBP;
+  
+  Adept::OrderForm::ctor_dtor(*(OrderForm **)(unaff_EBP + -0x14));
   return;
 }
 
@@ -1728,7 +1746,9 @@ void Unwind_00e49fd0(void)
 void Unwind_00e4a000(void)
 
 {
-  Adept::OrderForm::ctor_dtor();
+  int unaff_EBP;
+  
+  Adept::OrderForm::ctor_dtor(*(OrderForm **)(unaff_EBP + -0x14));
   return;
 }
 
@@ -1739,7 +1759,9 @@ void Unwind_00e4a000(void)
 void Unwind_00e4a030(void)
 
 {
-  Adept::Entity::ctor_dtor();
+  int unaff_EBP;
+  
+  Adept::Entity::ctor_dtor(*(Entity **)(unaff_EBP + -0x14));
   return;
 }
 
@@ -1805,7 +1827,9 @@ void Unwind_00e4a070(void)
 void Unwind_00e4a0a0(void)
 
 {
-  Adept::Entity::ctor_dtor();
+  int unaff_EBP;
+  
+  Adept::Entity::ctor_dtor(*(Entity **)(unaff_EBP + -0x18));
   return;
 }
 
@@ -1904,7 +1928,9 @@ void Unwind_00e4a170(void)
 void Unwind_00e4a1a0(void)
 
 {
-  IO::Stream::ctor_dtor();
+  int unaff_EBP;
+  
+  IO::Stream::ctor_dtor((Stream *)(unaff_EBP + -0x6698));
   return;
 }
 
@@ -1915,7 +1941,9 @@ void Unwind_00e4a1a0(void)
 void Unwind_00e4a1ab(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6630));
   return;
 }
 
@@ -1926,7 +1954,9 @@ void Unwind_00e4a1ab(void)
 void Unwind_00e4a1f0(void)
 
 {
-  IO::Stream::ctor_dtor();
+  int unaff_EBP;
+  
+  IO::Stream::ctor_dtor((Stream *)(unaff_EBP + -0x6698));
   return;
 }
 
@@ -1937,7 +1967,9 @@ void Unwind_00e4a1f0(void)
 void Unwind_00e4a1fb(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6630));
   return;
 }
 
@@ -2008,7 +2040,9 @@ void Unwind_00e4a28b(void)
 void Unwind_00e4a2c0(void)
 
 {
-  IO::Stream::ctor_dtor();
+  int unaff_EBP;
+  
+  IO::Stream::ctor_dtor((Stream *)(unaff_EBP + -0x44));
   return;
 }
 
@@ -2049,7 +2083,9 @@ void Unwind_00e4a2fb(void)
 void Unwind_00e4a330(void)
 
 {
-  Elemental::SortedPrimitive::ctor_dtor();
+  int unaff_EBP;
+  
+  Elemental::SortedPrimitive::ctor_dtor(*(SortedPrimitive **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2082,7 +2118,9 @@ void Unwind_00e4a370(void)
 void Unwind_00e4a37b(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6628));
   return;
 }
 
@@ -2323,7 +2361,9 @@ void Unwind_00e4a5e0(void)
 void Unwind_00e4a610(void)
 
 {
-  PixelStorm::BakedComponent::ctor_dtor();
+  int unaff_EBP;
+  
+  PixelStorm::BakedComponent::ctor_dtor(*(BakedComponent **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2397,7 +2437,9 @@ void Unwind_00e4a66b(void)
 void Unwind_00e4a6a0(void)
 
 {
-  PixelStorm::BakedModule::ctor_dtor();
+  int unaff_EBP;
+  
+  PixelStorm::BakedModule::ctor_dtor(*(BakedModule **)(unaff_EBP + -0x18));
   return;
 }
 
@@ -2430,7 +2472,9 @@ void Unwind_00e4a6b6(void)
 void Unwind_00e4a6e0(void)
 
 {
-  PixelStorm::BakedModule::ctor_dtor();
+  int unaff_EBP;
+  
+  PixelStorm::BakedModule::ctor_dtor(*(BakedModule **)(unaff_EBP + -0x18));
   return;
 }
 
@@ -2493,7 +2537,9 @@ void Unwind_00e4a72b(void)
 void Unwind_00e4a760(void)
 
 {
-  PixelStorm::LayerInstance::ctor_dtor();
+  int unaff_EBP;
+  
+  PixelStorm::LayerInstance::ctor_dtor(*(LayerInstance **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2564,7 +2610,9 @@ void Unwind_00e4a7db(void)
 void Unwind_00e4a810(void)
 
 {
-  PixelStorm::LayerInstance::ctor_dtor();
+  int unaff_EBP;
+  
+  PixelStorm::LayerInstance::ctor_dtor(*(LayerInstance **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2676,7 +2724,9 @@ void Unwind_00e4a8fb(void)
 void Unwind_00e4a930(void)
 
 {
-  PixelStorm::Layer::ctor_dtor();
+  int unaff_EBP;
+  
+  PixelStorm::Layer::ctor_dtor(*(Layer **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2687,7 +2737,9 @@ void Unwind_00e4a930(void)
 void Unwind_00e4a960(void)
 
 {
-  PixelStorm::Layer::ctor_dtor();
+  int unaff_EBP;
+  
+  PixelStorm::Layer::ctor_dtor(*(Layer **)(unaff_EBP + -0x18));
   return;
 }
 
@@ -2709,7 +2761,9 @@ void Unwind_00e4a968(void)
 void Unwind_00e4a990(void)
 
 {
-  PixelStorm::Layer::ctor_dtor();
+  int unaff_EBP;
+  
+  PixelStorm::Layer::ctor_dtor(*(Layer **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2750,7 +2804,9 @@ void Unwind_00e4a9cb(void)
 void Unwind_00e4aa00(void)
 
 {
-  PixelStorm::Layer::ctor_dtor();
+  int unaff_EBP;
+  
+  PixelStorm::Layer::ctor_dtor(*(Layer **)(unaff_EBP + -0x18));
   return;
 }
 
@@ -2851,7 +2907,9 @@ void Unwind_00e4aabb(void)
 void Unwind_00e4aaf0(void)
 
 {
-  Elemental::SortedPrimitive::ctor_dtor();
+  int unaff_EBP;
+  
+  Elemental::SortedPrimitive::ctor_dtor(*(SortedPrimitive **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3152,7 +3210,9 @@ void Unwind_00e4ad9b(void)
 void Unwind_00e4add0(void)
 
 {
-  Adept::EntityModel::ctor_dtor();
+  int unaff_EBP;
+  
+  Adept::EntityModel::ctor_dtor(*(EntityModel **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3267,7 +3327,9 @@ void Unwind_00e4aea0(void)
 void Unwind_00e4aed0(void)
 
 {
-  IO::Stream::ctor_dtor();
+  int unaff_EBP;
+  
+  IO::Stream::ctor_dtor((Stream *)(unaff_EBP + -0x6660));
   return;
 }
 
@@ -3289,7 +3351,9 @@ void Unwind_00e4aedb(void)
 void Unwind_00e4aee6(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6628));
   return;
 }
 
@@ -3311,7 +3375,9 @@ void Unwind_00e4af20(void)
 void Unwind_00e4af2b(void)
 
 {
-  IO::Stream::ctor_dtor();
+  int unaff_EBP;
+  
+  IO::Stream::ctor_dtor((Stream *)(unaff_EBP + -0x6660));
   return;
 }
 
@@ -3333,7 +3399,9 @@ void Unwind_00e4af36(void)
 void Unwind_00e4af41(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6628));
   return;
 }
 
@@ -3418,7 +3486,9 @@ void Unwind_00e4b00b(void)
 void Unwind_00e4b040(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6628));
   return;
 }
 
@@ -3549,7 +3619,9 @@ void Unwind_00e4b14b(void)
 void Unwind_00e4b180(void)
 
 {
-  PixelStorm::Component::ctor_dtor();
+  int unaff_EBP;
+  
+  PixelStorm::Component::ctor_dtor(*(Component **)(unaff_EBP + -0x18));
   return;
 }
 
@@ -3590,7 +3662,9 @@ void Unwind_00e4b1bb(void)
 void Unwind_00e4b1f0(void)
 
 {
-  PixelStorm::BillboardRenderer::ctor_dtor();
+  int unaff_EBP;
+  
+  PixelStorm::BillboardRenderer::ctor_dtor(*(BillboardRenderer **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3631,7 +3705,9 @@ void Unwind_00e4b22b(void)
 void Unwind_00e4b260(void)
 
 {
-  PixelStorm::Renderer::ctor_dtor();
+  int unaff_EBP;
+  
+  PixelStorm::Renderer::ctor_dtor(*(Renderer **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3702,7 +3778,9 @@ void Unwind_00e4b2db(void)
 void Unwind_00e4b310(void)
 
 {
-  PixelStorm::Renderer::ctor_dtor();
+  int unaff_EBP;
+  
+  PixelStorm::Renderer::ctor_dtor(*(Renderer **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3754,7 +3832,9 @@ void Unwind_00e4b35b(void)
 void Unwind_00e4b390(void)
 
 {
-  PixelStorm::Renderer::ctor_dtor();
+  int unaff_EBP;
+  
+  PixelStorm::Renderer::ctor_dtor(*(Renderer **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3795,7 +3875,9 @@ void Unwind_00e4b3cb(void)
 void Unwind_00e4b400(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6630));
   return;
 }
 
@@ -3986,7 +4068,9 @@ void Unwind_00e4b58b(void)
 void Unwind_00e4b5c0(void)
 
 {
-  PixelStorm::Renderer::ctor_dtor();
+  int unaff_EBP;
+  
+  PixelStorm::Renderer::ctor_dtor(*(Renderer **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -4057,7 +4141,9 @@ void Unwind_00e4b63b(void)
 void Unwind_00e4b670(void)
 
 {
-  PixelStorm::BillboardRenderer::ctor_dtor();
+  int unaff_EBP;
+  
+  PixelStorm::BillboardRenderer::ctor_dtor(*(BillboardRenderer **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -4098,7 +4184,9 @@ void Unwind_00e4b6ab(void)
 void Unwind_00e4b6e0(void)
 
 {
-  PixelStorm::Renderer::ctor_dtor();
+  int unaff_EBP;
+  
+  PixelStorm::Renderer::ctor_dtor(*(Renderer **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -4139,7 +4227,9 @@ void Unwind_00e4b71b(void)
 void Unwind_00e4b750(void)
 
 {
-  PixelStorm::Renderer::ctor_dtor();
+  int unaff_EBP;
+  
+  PixelStorm::Renderer::ctor_dtor(*(Renderer **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -5275,7 +5365,9 @@ void Unwind_00e4c23b(void)
 void Unwind_00e4c270(void)
 
 {
-  PixelStorm::Ballistic::ctor_dtor();
+  int unaff_EBP;
+  
+  PixelStorm::Ballistic::ctor_dtor(*(Ballistic **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -5697,7 +5789,9 @@ void Unwind_00e4c69b(void)
 void Unwind_00e4c6d0(void)
 
 {
-  Adept::SectorMapSnapshot::ctor_dtor();
+  int unaff_EBP;
+  
+  Adept::SectorMapSnapshot::ctor_dtor(*(SectorMapSnapshot **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -5719,7 +5813,9 @@ void Unwind_00e4c6d8(void)
 void Unwind_00e4c710(void)
 
 {
-  Adept::SectorMapSnapshot::ctor_dtor();
+  int unaff_EBP;
+  
+  Adept::SectorMapSnapshot::ctor_dtor(*(SectorMapSnapshot **)(unaff_EBP + -0x10));
   return;
 }
 

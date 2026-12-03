@@ -19518,8 +19518,8 @@ void Handles_UnregisterObject(int param_1)
   piVar2 = (int *)**(int **)(in_ECX + 4);
   if (piVar2 != *(int **)(in_ECX + 4)) {
     do {
-      iVar1 = (&DAT_011e8cf0)[(piVar2[2] & 0xffffU) * 2];
-      if ((&DAT_011e8cf4)[(piVar2[2] & 0xffffU) * 2] != piVar2[2]) {
+      iVar1 = (&g_HandleTable)[(piVar2[2] & 0xffffU) * 2];
+      if ((&g_HandleTable_check)[(piVar2[2] & 0xffffU) * 2] != piVar2[2]) {
         iVar1 = 0;
       }
       if (iVar1 == param_1) {

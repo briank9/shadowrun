@@ -3035,7 +3035,9 @@ void Unwind_00e2d93b(void)
 void Unwind_00e2d970(void)
 
 {
-  IO::Stream::ctor_dtor();
+  int unaff_EBP;
+  
+  IO::Stream::ctor_dtor((Stream *)(unaff_EBP + -0x44));
   return;
 }
 
@@ -5137,7 +5139,9 @@ void Unwind_00e2e9a0(void)
 void Unwind_00e2e9d0(void)
 
 {
-  Generic::Thread::ctor_dtor();
+  int unaff_EBP;
+  
+  Generic::Thread::ctor_dtor(*(Thread **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -5148,7 +5152,9 @@ void Unwind_00e2e9d0(void)
 void Unwind_00e2ea00(void)
 
 {
-  Generic::Thread::ctor_dtor();
+  int unaff_EBP;
+  
+  Generic::Thread::ctor_dtor(*(Thread **)(unaff_EBP + -0x10));
   return;
 }
 

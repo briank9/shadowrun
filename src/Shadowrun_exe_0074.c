@@ -62,7 +62,9 @@ void Unwind_00e502e0(void)
 void Unwind_00e502ee(void)
 
 {
-  Netlib::Bitstream::ctor_dtor();
+  int unaff_EBP;
+  
+  Netlib::Bitstream::ctor_dtor((Bitstream *)(unaff_EBP + -0x44));
   return;
 }
 
@@ -277,7 +279,9 @@ void Unwind_00e50540(void)
 void Unwind_00e50570(void)
 
 {
-  sr::XUICommand::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::XUICommand::ctor_dtor(*(XUICommand **)(unaff_EBP + -0x1c));
   return;
 }
 
@@ -453,7 +457,9 @@ void Unwind_00e506a0(void)
 void Unwind_00e506d0(void)
 
 {
-  sr::XUICommand::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::XUICommand::ctor_dtor(*(XUICommand **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -475,7 +481,9 @@ void Unwind_00e506d8(void)
 void Unwind_00e50700(void)
 
 {
-  sr::XUICommand::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::XUICommand::ctor_dtor(*(XUICommand **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -497,7 +505,9 @@ void Unwind_00e50708(void)
 void Unwind_00e50730(void)
 
 {
-  sr::XUICommand::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::XUICommand::ctor_dtor(*(XUICommand **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -519,7 +529,9 @@ void Unwind_00e50738(void)
 void Unwind_00e50760(void)
 
 {
-  sr::XUICommand::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::XUICommand::ctor_dtor(*(XUICommand **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -1091,7 +1103,9 @@ void Unwind_00e50c61(void)
 void Unwind_00e50c90(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6628));
   return;
 }
 
@@ -1102,7 +1116,9 @@ void Unwind_00e50c90(void)
 void Unwind_00e50cd0(void)
 
 {
-  Adept::AdeptShellData::ctor_dtor();
+  int unaff_EBP;
+  
+  Adept::AdeptShellData::ctor_dtor(*(AdeptShellData **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3074,7 +3090,9 @@ void Unwind_00e51678(void)
 void Unwind_00e516b0(void)
 
 {
-  Adept::AdeptShellData::ctor_dtor();
+  int unaff_EBP;
+  
+  Adept::AdeptShellData::ctor_dtor(*(AdeptShellData **)(unaff_EBP + -0x14));
   return;
 }
 

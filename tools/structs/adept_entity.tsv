@@ -1,0 +1,54 @@
+# Struct spec read by tools/ApplyStructs.java. Lines (tab-separated):
+#   struct   <Class::Path>  <size hex>  <base Class::Path or ->  <comment>
+#   field    <Class::Path>  <offset hex> <type>  <name>  <comment>
+#   method   <address>      <new name (in the same class)>  <comment>
+#   label    <address>      <name>  <comment>
+# Types: double, <Class::Path> (embedded spec struct), int, uint, ushort, short, byte, char, bool, float, void*, Handle, <Class::Path>* (pointer to another spec struct)
+# Base class occupies offset 0 (MSVC single inheritance). Unknown fields stay undefined.
+# Evidence: constructors/destructors + method use, see NOTES.md "Structs". 2026-12-03 first sample (Receiver->Component->Entity).
+
+label	011e8cf0	g_HandleTable	global handle table: entry i (8 bytes) = {object*, full handle}; i = handle & 0xffff; entry valid only if its handle equals the full handle (generation check)
+label	011e8cf4	g_HandleTable_check	second dword of g_HandleTable entries (full handle, compared to detect stale handles)
+
+struct	Adept::Receiver	0x1c	-	message receiver base; owns a vector of something at 0x10 (freed under critical section 012790a4)
+field	Adept::Receiver	0x00	void*	vftable
+field	Adept::Receiver	0x08	uint	id_08	set by base ctor helper Obj_SetField8(param)
+field	Adept::Receiver	0x10	void*	vec_begin	std::vector-style begin
+field	Adept::Receiver	0x14	void*	vec_end	std::vector-style end
+field	Adept::Receiver	0x18	void*	vec_capacity	std::vector-style capacity end
+
+struct	Adept::Component	0x28	Adept::Receiver	component base of all entities
+field	Adept::Component	0x1c	Handle	hRef	ref-counted handle (g_HandleTable entry +0xc refcount decremented in dtor)
+field	Adept::Component	0x20	uint	field_20	zeroed in ctor
+field	Adept::Component	0x24	uint	field_24	zeroed in ctor
+
+struct	Adept::Entity	0x88	Adept::Component	game object base (sr::Biped, vehicles etc. derive from it); size is a minimum, not confirmed
+field	Adept::Entity	0x28	uint	flags	bit flags; 0x30 set/tested in many methods
+field	Adept::Entity	0x2c	uint	id	read from archive in Load (vf01)
+field	Adept::Entity	0x30	uint	field_30
+field	Adept::Entity	0x38	uint	field_38
+field	Adept::Entity	0x3c	uint	field_3c
+field	Adept::Entity	0x40	uint	field_40
+field	Adept::Entity	0x44	uint	field_44
+field	Adept::Entity	0x4c	void*	alloc_4c	allocated in ctor
+field	Adept::Entity	0x50	uint	field_50
+field	Adept::Entity	0x54	int	index_54	-1 in ctor (unset index)
+field	Adept::Entity	0x58	byte	byte_58
+field	Adept::Entity	0x5c	void*	owner	object with vtable (calls +0x88, +0xac); compared with global DAT_012790c4
+field	Adept::Entity	0x60	Handle	hParent	handle into g_HandleTable, validated before use in many methods
+field	Adept::Entity	0x64	uint	field_64
+field	Adept::Entity	0x68	Adept::Entity*	self	set to this in ctor
+field	Adept::Entity	0x6c	uint	field_6c
+field	Adept::Entity	0x70	uint	field_70
+field	Adept::Entity	0x74	uint	field_74
+field	Adept::Entity	0x78	int	state	current state (vf37 SetState, vf3A IsState1)
+field	Adept::Entity	0x7c	int	prevState	previous state (vf37 copies state here first)
+field	Adept::Entity	0x80	uint	key	saved/loaded in Save/Load; compared in vf3C
+field	Adept::Entity	0x84	Handle	h84	handle into g_HandleTable (dtor calls its object's vfunc +0xd4)
+
+method	0052a710	Load	vf01: reads id, key, handles from an archive
+method	0052a8b0	Save	vf02: writes key (+0x80) via Archive_WritePtr
+method	00529390	SetState	vf37: prevState = state; state = param
+method	0052a620	IsStateOne	vf3A: return state == 1
+method	0052a660	SetKey	vf3B: key = *param
+method	0052a670	CompareKey	vf3C: compares *param with key

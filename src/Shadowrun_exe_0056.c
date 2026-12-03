@@ -5583,26 +5583,25 @@ undefined4 hkBinaryPackfileReader::vf05(void)
 
 // 00b46f90  _anon_859F87D3::PackfilePointersMapListener::vf01
 
-undefined4
+undefined4 __thiscall
 _anon_859F87D3::PackfilePointersMapListener::vf01
-          (undefined4 param_1,undefined4 param_2,int *param_3)
+          (PackfilePointersMapListener *this,undefined4 param_2,undefined4 param_3,int *param_4)
 
 {
   undefined4 *puVar1;
   int *piVar2;
   char *pcVar3;
   undefined4 uVar4;
-  int in_ECX;
   int iVar5;
   int local_4;
   
-  piVar2 = param_3;
+  piVar2 = param_4;
   local_4 = 0;
-  if (0 < param_3[1]) {
+  if (0 < param_4[1]) {
     do {
       puVar1 = (undefined4 *)(*piVar2 + local_4 * 8);
       iVar5 = *(int *)*puVar1;
-      (**(code **)(**(int **)(in_ECX + 4) + 0x10))(iVar5,(int *)*puVar1);
+      (**(code **)(**(int **)(this + 4) + 0x10))(iVar5,(int *)*puVar1);
       if (iVar5 == 0) {
         piVar2[1] = piVar2[1] + -1;
         iVar5 = local_4;
@@ -5616,15 +5615,15 @@ _anon_859F87D3::PackfilePointersMapListener::vf01
         }
       }
       else {
-        Havok_LoadVersioned(puVar1[1],*(undefined4 *)(in_ECX + 0xc),*(undefined4 *)(in_ECX + 0x10),
-                            *(undefined4 *)(in_ECX + 0x14));
-        pcVar3 = (char *)List_GetLastNodeFlag(&param_3);
+        Havok_LoadVersioned(puVar1[1],*(undefined4 *)(this + 0xc),*(undefined4 *)(this + 0x10),
+                            *(undefined4 *)(this + 0x14));
+        pcVar3 = (char *)List_GetLastNodeFlag(&param_4);
         if (*pcVar3 != '\0') {
           uVar4 = HashTable_FindValue(iVar5,0);
-          uVar4 = (**(code **)(**(int **)(in_ECX + 8) + 0xc))(uVar4);
+          uVar4 = (**(code **)(**(int **)(this + 8) + 0xc))(uVar4);
           puVar1[1] = uVar4;
-          Havok_LoadVersioned(uVar4,*(undefined4 *)(in_ECX + 0xc),*(undefined4 *)(in_ECX + 0x10),
-                              *(undefined4 *)(in_ECX + 0x14));
+          Havok_LoadVersioned(uVar4,*(undefined4 *)(this + 0xc),*(undefined4 *)(this + 0x10),
+                              *(undefined4 *)(this + 0x14));
         }
         local_4 = local_4 + 1;
       }
@@ -6315,61 +6314,61 @@ undefined4 Havok::hk_00b47be0(int *param_1)
 
 // 00b47d70  _anon_859F87D3::PackfileObjectsCollector::vf01
 
-undefined4
-_anon_859F87D3::PackfileObjectsCollector::vf01(undefined4 param_1,int param_2,int *param_3)
+undefined4 __thiscall
+_anon_859F87D3::PackfileObjectsCollector::vf01
+          (PackfileObjectsCollector *this,undefined4 param_2,int param_3,int *param_4)
 
 {
   undefined4 *puVar1;
   int *piVar2;
   int iVar3;
   undefined4 uVar4;
-  int in_ECX;
   int iVar5;
   int iVar6;
   
-  piVar2 = *(int **)(in_ECX + 4);
+  piVar2 = *(int **)(this + 4);
   if (piVar2[1] == (piVar2[2] & 0x3fffffffU)) {
     Buffer_GrowDoubleCopy(piVar2,8);
   }
   puVar1 = (undefined4 *)(*piVar2 + piVar2[1] * 8);
   piVar2[1] = piVar2[1] + 1;
-  puVar1[1] = param_2;
-  *puVar1 = param_1;
-  HashSet_Insert(param_1,2);
+  puVar1[1] = param_3;
+  *puVar1 = param_2;
+  HashSet_Insert(param_2,2);
   iVar6 = 0;
-  param_2 = 0;
-  if (0 < param_3[1]) {
+  param_3 = 0;
+  if (0 < param_4[1]) {
     do {
-      iVar3 = **(int **)(*param_3 + iVar6 * 8);
-      iVar5 = *param_3 + iVar6 * 8;
+      iVar3 = **(int **)(*param_4 + iVar6 * 8);
+      iVar5 = *param_4 + iVar6 * 8;
       if (iVar3 == 0) {
 LAB_00b47e2e:
-        param_3[1] = param_3[1] + -1;
+        param_4[1] = param_4[1] + -1;
         iVar5 = iVar6;
-        if (iVar6 < param_3[1]) {
+        if (iVar6 < param_4[1]) {
           do {
-            puVar1 = (undefined4 *)(*param_3 + iVar5 * 8);
-            *puVar1 = *(undefined4 *)(*param_3 + 8 + iVar5 * 8);
+            puVar1 = (undefined4 *)(*param_4 + iVar5 * 8);
+            *puVar1 = *(undefined4 *)(*param_4 + 8 + iVar5 * 8);
             iVar5 = iVar5 + 1;
             puVar1[1] = puVar1[3];
-          } while (iVar5 < param_3[1]);
+          } while (iVar5 < param_4[1]);
         }
       }
       else {
         iVar6 = Hash_ProbeSlotIndex(iVar3);
-        if (iVar6 <= *(int *)(in_ECX + 0x14)) {
-          iVar6 = param_2;
+        if (iVar6 <= *(int *)(this + 0x14)) {
+          iVar6 = param_3;
           goto LAB_00b47e2e;
         }
         uVar4 = HashTable_FindValue(iVar3,*(undefined4 *)(iVar5 + 4));
         *(undefined4 *)(iVar5 + 4) = uVar4;
         HashSet_Insert(iVar3,1);
-        Havok_LoadVersioned(*(undefined4 *)(iVar5 + 4),*(undefined4 *)(in_ECX + 0x18),
-                            *(undefined4 *)(in_ECX + 0x1c),*(undefined4 *)(in_ECX + 0x20));
-        iVar6 = param_2 + 1;
-        param_2 = iVar6;
+        Havok_LoadVersioned(*(undefined4 *)(iVar5 + 4),*(undefined4 *)(this + 0x18),
+                            *(undefined4 *)(this + 0x1c),*(undefined4 *)(this + 0x20));
+        iVar6 = param_3 + 1;
+        param_3 = iVar6;
       }
-    } while (iVar6 < param_3[1]);
+    } while (iVar6 < param_4[1]);
   }
   return 0;
 }
@@ -6941,33 +6940,31 @@ void hkObjectUpdateTracker::vf00(byte param_1)
 
 // 00b48ad0  _anon_859F87D3::PackfileObjectsCollector::vf00
 
-void _anon_859F87D3::PackfileObjectsCollector::vf00(byte param_1)
+PackfileObjectsCollector * __thiscall
+_anon_859F87D3::PackfileObjectsCollector::vf00(PackfileObjectsCollector *this,byte param_2)
 
 {
-  undefined4 *in_ECX;
-  
   Tls_GetCurrentSlot();
-  *in_ECX = hkObjectInspector::ObjectListener::vftable;
-  if ((param_1 & 1) != 0) {
-    Wrap_FreeWithAllocator();
+  *(undefined ***)this = hkObjectInspector::ObjectListener::vftable;
+  if ((param_2 & 1) != 0) {
+    Wrap_FreeWithAllocator(this);
   }
-  return;
+  return this;
 }
 
 
 
 // 00b48b00  _anon_859F87D3::PackfilePointersMapListener::vf00
 
-void _anon_859F87D3::PackfilePointersMapListener::vf00(byte param_1)
+PackfilePointersMapListener * __thiscall
+_anon_859F87D3::PackfilePointersMapListener::vf00(PackfilePointersMapListener *this,byte param_2)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = hkObjectInspector::ObjectListener::vftable;
-  if ((param_1 & 1) != 0) {
-    Wrap_FreeWithAllocator();
+  *(undefined ***)this = hkObjectInspector::ObjectListener::vftable;
+  if ((param_2 & 1) != 0) {
+    Wrap_FreeWithAllocator(this);
   }
-  return;
+  return this;
 }
 
 

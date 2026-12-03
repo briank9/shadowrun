@@ -16,7 +16,9 @@ void Unwind_00e5e572(void)
 void Unwind_00e5e5a0(void)
 
 {
-  gaia::Platoon::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::Platoon::ctor_dtor(*(Platoon **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -216,7 +218,9 @@ void Unwind_00e5e760(void)
 void Unwind_00e5e790(void)
 
 {
-  gaia::Squad::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::Squad::ctor_dtor(*(Squad **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -271,7 +275,9 @@ void Unwind_00e5e7c2(void)
 void Unwind_00e5e7f0(void)
 
 {
-  gaia::Squad::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::Squad::ctor_dtor(*(Squad **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -871,7 +877,9 @@ void Unwind_00e5ed7b(void)
 void Unwind_00e5edb0(void)
 
 {
-  sr::teame_State::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::teame_State::ctor_dtor(*(teame_State **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -926,7 +934,9 @@ void Unwind_00e5ee40(void)
 void Unwind_00e5ee70(void)
 
 {
-  sr::teame_State::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::teame_State::ctor_dtor(*(teame_State **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -978,7 +988,9 @@ void Unwind_00e5eeab(void)
 void Unwind_00e5eee0(void)
 
 {
-  sr::teame_State::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::teame_State::ctor_dtor(*(teame_State **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -1044,7 +1056,9 @@ void Unwind_00e5ef60(void)
 void Unwind_00e5ef90(void)
 
 {
-  sr::teame_State::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::teame_State::ctor_dtor(*(teame_State **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -1947,7 +1961,9 @@ void Unwind_00e5f8f0(void)
 void Unwind_00e5f920(void)
 
 {
-  IO::DynamicStream::ctor_dtor();
+  int unaff_EBP;
+  
+  IO::DynamicStream::ctor_dtor((DynamicStream *)(unaff_EBP + -0x30));
   return;
 }
 
@@ -2093,7 +2109,9 @@ void Unwind_00e5fa30(void)
 void Unwind_00e5fa3b(void)
 
 {
-  Netlib::Bitstream::ctor_dtor();
+  int unaff_EBP;
+  
+  Netlib::Bitstream::ctor_dtor((Bitstream *)(*(int *)(unaff_EBP + -0x20) + 0x198));
   return;
 }
 
@@ -2529,7 +2547,9 @@ void Unwind_00e5fe50(void)
 void Unwind_00e5fe5b(void)
 
 {
-  Netlib::Bitstream::ctor_dtor();
+  int unaff_EBP;
+  
+  Netlib::Bitstream::ctor_dtor((Bitstream *)(*(int *)(unaff_EBP + -0x2c) + 0x198));
   return;
 }
 
@@ -2551,7 +2571,9 @@ void Unwind_00e5fe90(void)
 void Unwind_00e5fec0(void)
 
 {
-  Generic::Obfuscated::ctor_dtor();
+  int unaff_EBP;
+  
+  Generic::Obfuscated::ctor_dtor(*(Obfuscated **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2562,7 +2584,9 @@ void Unwind_00e5fec0(void)
 void Unwind_00e5fef0(void)
 
 {
-  sr::Component::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::Component::ctor_dtor(*(Component **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2584,7 +2608,9 @@ void Unwind_00e5fef8(void)
 void Unwind_00e5ff20(void)
 
 {
-  Generic::Obfuscated::ctor_dtor();
+  int unaff_EBP;
+  
+  Generic::Obfuscated::ctor_dtor(*(Obfuscated **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2595,7 +2621,9 @@ void Unwind_00e5ff20(void)
 void Unwind_00e5ff50(void)
 
 {
-  sr::Component::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::Component::ctor_dtor(*(Component **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2677,7 +2705,9 @@ void Unwind_00e5ffcb(void)
 void Unwind_00e60000(void)
 
 {
-  sr::Tech::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::Tech::ctor_dtor(*(Tech **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2801,7 +2831,9 @@ void Unwind_00e600d0(void)
 void Unwind_00e60100(void)
 
 {
-  sr::Tech::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::Tech::ctor_dtor(*(Tech **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2873,7 +2905,9 @@ void Unwind_00e601a0(void)
 void Unwind_00e601f0(void)
 
 {
-  sr::Magic::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::Magic::ctor_dtor(*(Magic **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3012,7 +3046,9 @@ void Unwind_00e60319(void)
 void Unwind_00e60327(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6628));
   return;
 }
 
@@ -3109,7 +3145,9 @@ void Unwind_00e603cb(void)
 void Unwind_00e60400(void)
 
 {
-  sr::Magic::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::Magic::ctor_dtor(*(Magic **)(unaff_EBP + -0x18));
   return;
 }
 
@@ -3196,7 +3234,9 @@ void Unwind_00e604c0(void)
 void Unwind_00e604f0(void)
 
 {
-  sr::Magic::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::Magic::ctor_dtor(*(Magic **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3312,7 +3352,9 @@ void Unwind_00e60620(void)
 void Unwind_00e60650(void)
 
 {
-  sr::Magic::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::Magic::ctor_dtor(*(Magic **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3423,7 +3465,9 @@ void Unwind_00e60760(void)
 void Unwind_00e60790(void)
 
 {
-  sr::Tech::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::Tech::ctor_dtor(*(Tech **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3434,7 +3478,9 @@ void Unwind_00e60790(void)
 void Unwind_00e607c0(void)
 
 {
-  sr::Tech::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::Tech::ctor_dtor(*(Tech **)(unaff_EBP + -0x18));
   return;
 }
 
@@ -3714,7 +3760,9 @@ void Unwind_00e60a30(void)
 void Unwind_00e60a60(void)
 
 {
-  sr::Tech::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::Tech::ctor_dtor(*(Tech **)(unaff_EBP + -0x18));
   return;
 }
 
@@ -3864,7 +3912,9 @@ void Unwind_00e60b9b(void)
 void Unwind_00e60bd0(void)
 
 {
-  sr::Tech::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::Tech::ctor_dtor(*(Tech **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3935,7 +3985,9 @@ void Unwind_00e60c4b(void)
 void Unwind_00e60c80(void)
 
 {
-  sr::Magic::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::Magic::ctor_dtor(*(Magic **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3946,7 +3998,9 @@ void Unwind_00e60c80(void)
 void Unwind_00e60c88(void)
 
 {
-  IO::DynamicStream::ctor_dtor();
+  int unaff_EBP;
+  
+  IO::DynamicStream::ctor_dtor((DynamicStream *)(*(int *)(unaff_EBP + -0x10) + 0xf4));
   return;
 }
 
@@ -3957,7 +4011,9 @@ void Unwind_00e60c88(void)
 void Unwind_00e60cc0(void)
 
 {
-  sr::Magic::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::Magic::ctor_dtor(*(Magic **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3968,7 +4024,9 @@ void Unwind_00e60cc0(void)
 void Unwind_00e60cc8(void)
 
 {
-  IO::DynamicStream::ctor_dtor();
+  int unaff_EBP;
+  
+  IO::DynamicStream::ctor_dtor((DynamicStream *)(*(int *)(unaff_EBP + -0x10) + 0xf4));
   return;
 }
 
@@ -4022,7 +4080,9 @@ void Unwind_00e60d40(void)
 void Unwind_00e60d70(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0xcc48));
   return;
 }
 
@@ -4033,7 +4093,9 @@ void Unwind_00e60d70(void)
 void Unwind_00e60d7b(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6630));
   return;
 }
 
@@ -4193,7 +4255,9 @@ void Unwind_00e60eeb(void)
 void Unwind_00e60f40(void)
 
 {
-  sr::Magic::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::Magic::ctor_dtor(*(Magic **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -4324,7 +4388,9 @@ void Unwind_00e610b0(void)
 void Unwind_00e610e0(void)
 
 {
-  sr::Equipment::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::Equipment::ctor_dtor(*(Equipment **)(unaff_EBP + -0x18));
   return;
 }
 
@@ -4335,7 +4401,9 @@ void Unwind_00e610e0(void)
 void Unwind_00e610e8(void)
 
 {
-  Generic::Obfuscated::ctor_dtor();
+  int unaff_EBP;
+  
+  Generic::Obfuscated::ctor_dtor((Obfuscated *)(*(int *)(unaff_EBP + -0x18) + 0x2c));
   return;
 }
 
@@ -4379,7 +4447,9 @@ void Unwind_00e61109(void)
 void Unwind_00e61114(void)
 
 {
-  IO::DynamicStream::ctor_dtor();
+  int unaff_EBP;
+  
+  IO::DynamicStream::ctor_dtor((DynamicStream *)(*(int *)(unaff_EBP + -0x18) + 0x68));
   return;
 }
 
@@ -4477,7 +4547,9 @@ void Unwind_00e61260(void)
 void Unwind_00e61290(void)
 
 {
-  sr::Equipment::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::Equipment::ctor_dtor(*(Equipment **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -4488,7 +4560,9 @@ void Unwind_00e61290(void)
 void Unwind_00e61298(void)
 
 {
-  Generic::Obfuscated::ctor_dtor();
+  int unaff_EBP;
+  
+  Generic::Obfuscated::ctor_dtor((Obfuscated *)(*(int *)(unaff_EBP + -0x10) + 0x2c));
   return;
 }
 
@@ -4532,7 +4606,9 @@ void Unwind_00e612b9(void)
 void Unwind_00e612c4(void)
 
 {
-  IO::DynamicStream::ctor_dtor();
+  int unaff_EBP;
+  
+  IO::DynamicStream::ctor_dtor((DynamicStream *)(*(int *)(unaff_EBP + -0x10) + 0x68));
   return;
 }
 
@@ -4623,7 +4699,9 @@ void Unwind_00e613a0(void)
 void Unwind_00e613d0(void)
 
 {
-  sr::Equipment::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::Equipment::ctor_dtor(*(Equipment **)(unaff_EBP + -0x18));
   return;
 }
 
@@ -4868,7 +4946,9 @@ void Unwind_00e615e0(void)
 void Unwind_00e61610(void)
 
 {
-  sr::Component::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::Component::ctor_dtor(*(Component **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -4879,7 +4959,9 @@ void Unwind_00e61610(void)
 void Unwind_00e61640(void)
 
 {
-  sr::Component::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::Component::ctor_dtor(*(Component **)(unaff_EBP + -0x14));
   return;
 }
 
@@ -5345,7 +5427,9 @@ void Unwind_00e6197b(void)
 void Unwind_00e619b0(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6628));
   return;
 }
 
@@ -5574,7 +5658,9 @@ void Unwind_00e61ba3(void)
 void Unwind_00e61bd0(void)
 
 {
-  IO::Stream::ctor_dtor();
+  int unaff_EBP;
+  
+  IO::Stream::ctor_dtor((Stream *)(unaff_EBP + -0x7c));
   return;
 }
 
@@ -5585,7 +5671,9 @@ void Unwind_00e61bd0(void)
 void Unwind_00e61bd8(void)
 
 {
-  IO::Stream::ctor_dtor();
+  int unaff_EBP;
+  
+  IO::Stream::ctor_dtor((Stream *)(unaff_EBP + -0x44));
   return;
 }
 
@@ -5837,7 +5925,9 @@ void Unwind_00e61e17(void)
 void Unwind_00e61e25(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6630));
   return;
 }
 
@@ -5903,7 +5993,9 @@ void Unwind_00e61e62(void)
 void Unwind_00e61ea0(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6628));
   return;
 }
 
@@ -5940,7 +6032,9 @@ void Unwind_00e61eee(void)
 void Unwind_00e61efc(void)
 
 {
-  IO::Stream::ctor_dtor();
+  int unaff_EBP;
+  
+  IO::Stream::ctor_dtor((Stream *)(unaff_EBP + -0x6660));
   return;
 }
 
@@ -5951,7 +6045,9 @@ void Unwind_00e61efc(void)
 void Unwind_00e61f07(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6628));
   return;
 }
 
@@ -5962,7 +6058,9 @@ void Unwind_00e61f07(void)
 void Unwind_00e61f12(void)
 
 {
-  IO::Stream::ctor_dtor();
+  int unaff_EBP;
+  
+  IO::Stream::ctor_dtor((Stream *)(unaff_EBP + -0x6698));
   return;
 }
 
@@ -6100,7 +6198,9 @@ void Unwind_00e62054(void)
 void Unwind_00e62062(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6630));
   return;
 }
 
@@ -6144,7 +6244,9 @@ void Unwind_00e62083(void)
 void Unwind_00e620c0(void)
 
 {
-  sr::Object::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::Object::ctor_dtor(*(Object **)(unaff_EBP + -0x10));
   return;
 }
 

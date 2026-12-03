@@ -5,7 +5,9 @@
 void Unwind_00e57888(void)
 
 {
-  Generic::Obfuscated::ctor_dtor();
+  int unaff_EBP;
+  
+  Generic::Obfuscated::ctor_dtor(*(Obfuscated **)(unaff_EBP + -0x1c));
   return;
 }
 
@@ -16,7 +18,9 @@ void Unwind_00e57888(void)
 void Unwind_00e57890(void)
 
 {
-  Generic::Obfuscated::ctor_dtor();
+  int unaff_EBP;
+  
+  Generic::Obfuscated::ctor_dtor(*(Obfuscated **)(unaff_EBP + -0x1c));
   return;
 }
 
@@ -27,7 +31,9 @@ void Unwind_00e57890(void)
 void Unwind_00e578c0(void)
 
 {
-  sr::Object::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::Object::ctor_dtor(*(Object **)(unaff_EBP + -0x18));
   return;
 }
 
@@ -466,7 +472,9 @@ void Unwind_00e57b30(void)
 void Unwind_00e57b60(void)
 
 {
-  Adept::SectorMap::ctor_dtor();
+  int unaff_EBP;
+  
+  Adept::SectorMap::ctor_dtor(*(SectorMap **)(unaff_EBP + -0x18));
   return;
 }
 
@@ -532,7 +540,9 @@ void Unwind_00e57bc0(void)
 void Unwind_00e57bf0(void)
 
 {
-  Adept::SectorMap::ctor_dtor();
+  int unaff_EBP;
+  
+  Adept::SectorMap::ctor_dtor(*(SectorMap **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -628,7 +638,9 @@ void Unwind_00e57c8b(void)
 void Unwind_00e57cc0(void)
 
 {
-  IO::Stream::ctor_dtor();
+  int unaff_EBP;
+  
+  IO::Stream::ctor_dtor((Stream *)(unaff_EBP + -0x458));
   return;
 }
 
@@ -771,7 +783,9 @@ void Unwind_00e57db0(void)
 void Unwind_00e57de0(void)
 
 {
-  DirectX::DeviceBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::DeviceBinding::ctor_dtor((DeviceBinding *)(*(int *)(unaff_EBP + -0x14) + 0x8c));
   return;
 }
 
@@ -782,7 +796,9 @@ void Unwind_00e57de0(void)
 void Unwind_00e57dee(void)
 
 {
-  DirectX::DeviceBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::DeviceBinding::ctor_dtor((DeviceBinding *)(*(int *)(unaff_EBP + -0x14) + 0xac));
   return;
 }
 
@@ -793,7 +809,9 @@ void Unwind_00e57dee(void)
 void Unwind_00e57dfc(void)
 
 {
-  DirectX::DeviceBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::DeviceBinding::ctor_dtor((DeviceBinding *)(*(int *)(unaff_EBP + -0x14) + 0xcc));
   return;
 }
 
@@ -804,7 +822,9 @@ void Unwind_00e57dfc(void)
 void Unwind_00e57e0a(void)
 
 {
-  DirectX::DeviceBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::DeviceBinding::ctor_dtor((DeviceBinding *)(*(int *)(unaff_EBP + -0x14) + 0xec));
   return;
 }
 
@@ -815,7 +835,9 @@ void Unwind_00e57e0a(void)
 void Unwind_00e57e18(void)
 
 {
-  DirectX::DeviceBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::DeviceBinding::ctor_dtor((DeviceBinding *)(*(int *)(unaff_EBP + -0x14) + 0x10c));
   return;
 }
 
@@ -826,7 +848,9 @@ void Unwind_00e57e18(void)
 void Unwind_00e57e26(void)
 
 {
-  DirectX::DeviceBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::DeviceBinding::ctor_dtor((DeviceBinding *)(*(int *)(unaff_EBP + -0x14) + 300));
   return;
 }
 
@@ -837,7 +861,10 @@ void Unwind_00e57e26(void)
 void Unwind_00e57e34(void)
 
 {
-  DirectX::JoystickSwitchBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::JoystickSwitchBinding::ctor_dtor
+            ((JoystickSwitchBinding *)(*(int *)(unaff_EBP + -0x14) + 0x14c));
   return;
 }
 
@@ -848,7 +875,10 @@ void Unwind_00e57e34(void)
 void Unwind_00e57e42(void)
 
 {
-  DirectX::JoystickSwitchBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::JoystickSwitchBinding::ctor_dtor
+            ((JoystickSwitchBinding *)(*(int *)(unaff_EBP + -0x14) + 0x188));
   return;
 }
 
@@ -859,7 +889,10 @@ void Unwind_00e57e42(void)
 void Unwind_00e57e50(void)
 
 {
-  DirectX::JoystickSwitchBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::JoystickSwitchBinding::ctor_dtor
+            ((JoystickSwitchBinding *)(*(int *)(unaff_EBP + -0x14) + 0x1c4));
   return;
 }
 
@@ -870,7 +903,10 @@ void Unwind_00e57e50(void)
 void Unwind_00e57e5e(void)
 
 {
-  DirectX::JoystickSwitchBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::JoystickSwitchBinding::ctor_dtor
+            ((JoystickSwitchBinding *)(*(int *)(unaff_EBP + -0x14) + 0x200));
   return;
 }
 
@@ -881,7 +917,10 @@ void Unwind_00e57e5e(void)
 void Unwind_00e57e6c(void)
 
 {
-  DirectX::JoystickSwitchBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::JoystickSwitchBinding::ctor_dtor
+            ((JoystickSwitchBinding *)(*(int *)(unaff_EBP + -0x14) + 0x23c));
   return;
 }
 
@@ -892,7 +931,10 @@ void Unwind_00e57e6c(void)
 void Unwind_00e57e7a(void)
 
 {
-  DirectX::JoystickSwitchBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::JoystickSwitchBinding::ctor_dtor
+            ((JoystickSwitchBinding *)(*(int *)(unaff_EBP + -0x14) + 0x278));
   return;
 }
 
@@ -903,7 +945,10 @@ void Unwind_00e57e7a(void)
 void Unwind_00e57e88(void)
 
 {
-  DirectX::JoystickSwitchBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::JoystickSwitchBinding::ctor_dtor
+            ((JoystickSwitchBinding *)(*(int *)(unaff_EBP + -0x14) + 0x2b4));
   return;
 }
 
@@ -914,7 +959,10 @@ void Unwind_00e57e88(void)
 void Unwind_00e57e96(void)
 
 {
-  DirectX::JoystickSwitchBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::JoystickSwitchBinding::ctor_dtor
+            ((JoystickSwitchBinding *)(*(int *)(unaff_EBP + -0x14) + 0x2f0));
   return;
 }
 
@@ -925,7 +973,10 @@ void Unwind_00e57e96(void)
 void Unwind_00e57ea4(void)
 
 {
-  DirectX::JoystickSwitchBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::JoystickSwitchBinding::ctor_dtor
+            ((JoystickSwitchBinding *)(*(int *)(unaff_EBP + -0x14) + 0x32c));
   return;
 }
 
@@ -936,7 +987,9 @@ void Unwind_00e57ea4(void)
 void Unwind_00e57ed0(void)
 
 {
-  DirectX::DeviceBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::DeviceBinding::ctor_dtor((DeviceBinding *)(*(int *)(unaff_EBP + -0x10) + 0x8c));
   return;
 }
 
@@ -947,7 +1000,9 @@ void Unwind_00e57ed0(void)
 void Unwind_00e57ede(void)
 
 {
-  DirectX::DeviceBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::DeviceBinding::ctor_dtor((DeviceBinding *)(*(int *)(unaff_EBP + -0x10) + 0xac));
   return;
 }
 
@@ -958,7 +1013,9 @@ void Unwind_00e57ede(void)
 void Unwind_00e57eec(void)
 
 {
-  DirectX::DeviceBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::DeviceBinding::ctor_dtor((DeviceBinding *)(*(int *)(unaff_EBP + -0x10) + 0xcc));
   return;
 }
 
@@ -969,7 +1026,9 @@ void Unwind_00e57eec(void)
 void Unwind_00e57efa(void)
 
 {
-  DirectX::DeviceBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::DeviceBinding::ctor_dtor((DeviceBinding *)(*(int *)(unaff_EBP + -0x10) + 0xec));
   return;
 }
 
@@ -980,7 +1039,9 @@ void Unwind_00e57efa(void)
 void Unwind_00e57f08(void)
 
 {
-  DirectX::DeviceBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::DeviceBinding::ctor_dtor((DeviceBinding *)(*(int *)(unaff_EBP + -0x10) + 0x10c));
   return;
 }
 
@@ -991,7 +1052,9 @@ void Unwind_00e57f08(void)
 void Unwind_00e57f16(void)
 
 {
-  DirectX::DeviceBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::DeviceBinding::ctor_dtor((DeviceBinding *)(*(int *)(unaff_EBP + -0x10) + 300));
   return;
 }
 
@@ -1002,7 +1065,10 @@ void Unwind_00e57f16(void)
 void Unwind_00e57f24(void)
 
 {
-  DirectX::JoystickSwitchBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::JoystickSwitchBinding::ctor_dtor
+            ((JoystickSwitchBinding *)(*(int *)(unaff_EBP + -0x10) + 0x14c));
   return;
 }
 
@@ -1013,7 +1079,10 @@ void Unwind_00e57f24(void)
 void Unwind_00e57f32(void)
 
 {
-  DirectX::JoystickSwitchBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::JoystickSwitchBinding::ctor_dtor
+            ((JoystickSwitchBinding *)(*(int *)(unaff_EBP + -0x10) + 0x188));
   return;
 }
 
@@ -1024,7 +1093,10 @@ void Unwind_00e57f32(void)
 void Unwind_00e57f40(void)
 
 {
-  DirectX::JoystickSwitchBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::JoystickSwitchBinding::ctor_dtor
+            ((JoystickSwitchBinding *)(*(int *)(unaff_EBP + -0x10) + 0x1c4));
   return;
 }
 
@@ -1035,7 +1107,10 @@ void Unwind_00e57f40(void)
 void Unwind_00e57f4e(void)
 
 {
-  DirectX::JoystickSwitchBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::JoystickSwitchBinding::ctor_dtor
+            ((JoystickSwitchBinding *)(*(int *)(unaff_EBP + -0x10) + 0x200));
   return;
 }
 
@@ -1046,7 +1121,10 @@ void Unwind_00e57f4e(void)
 void Unwind_00e57f5c(void)
 
 {
-  DirectX::JoystickSwitchBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::JoystickSwitchBinding::ctor_dtor
+            ((JoystickSwitchBinding *)(*(int *)(unaff_EBP + -0x10) + 0x23c));
   return;
 }
 
@@ -1057,7 +1135,10 @@ void Unwind_00e57f5c(void)
 void Unwind_00e57f6a(void)
 
 {
-  DirectX::JoystickSwitchBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::JoystickSwitchBinding::ctor_dtor
+            ((JoystickSwitchBinding *)(*(int *)(unaff_EBP + -0x10) + 0x278));
   return;
 }
 
@@ -1068,7 +1149,10 @@ void Unwind_00e57f6a(void)
 void Unwind_00e57f78(void)
 
 {
-  DirectX::JoystickSwitchBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::JoystickSwitchBinding::ctor_dtor
+            ((JoystickSwitchBinding *)(*(int *)(unaff_EBP + -0x10) + 0x2b4));
   return;
 }
 
@@ -1079,7 +1163,10 @@ void Unwind_00e57f78(void)
 void Unwind_00e57f86(void)
 
 {
-  DirectX::JoystickSwitchBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::JoystickSwitchBinding::ctor_dtor
+            ((JoystickSwitchBinding *)(*(int *)(unaff_EBP + -0x10) + 0x2f0));
   return;
 }
 
@@ -1090,7 +1177,10 @@ void Unwind_00e57f86(void)
 void Unwind_00e57f94(void)
 
 {
-  DirectX::JoystickSwitchBinding::ctor_dtor();
+  int unaff_EBP;
+  
+  DirectX::JoystickSwitchBinding::ctor_dtor
+            ((JoystickSwitchBinding *)(*(int *)(unaff_EBP + -0x10) + 0x32c));
   return;
 }
 
@@ -1142,7 +1232,9 @@ void Unwind_00e57ffb(void)
 void Unwind_00e58030(void)
 
 {
-  Generic::Obfuscated::ctor_dtor();
+  int unaff_EBP;
+  
+  Generic::Obfuscated::ctor_dtor(*(Obfuscated **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -1274,7 +1366,9 @@ void Unwind_00e581b0(void)
 void Unwind_00e581e0(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6628));
   return;
 }
 
@@ -1285,7 +1379,9 @@ void Unwind_00e581e0(void)
 void Unwind_00e58220(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6628));
   return;
 }
 
@@ -1296,7 +1392,9 @@ void Unwind_00e58220(void)
 void Unwind_00e58260(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6630));
   return;
 }
 
@@ -1307,7 +1405,9 @@ void Unwind_00e58260(void)
 void Unwind_00e582a0(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6628));
   return;
 }
 
@@ -1377,7 +1477,9 @@ void Unwind_00e58337(void)
 void Unwind_00e58345(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6628));
   return;
 }
 
@@ -1388,7 +1490,9 @@ void Unwind_00e58345(void)
 void Unwind_00e58380(void)
 
 {
-  Generic::Obfuscated::ctor_dtor();
+  int unaff_EBP;
+  
+  Generic::Obfuscated::ctor_dtor(*(Obfuscated **)(unaff_EBP + -0x14));
   return;
 }
 
@@ -1443,7 +1547,9 @@ void Unwind_00e583d7(void)
 void Unwind_00e583e2(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6628));
   return;
 }
 
@@ -1454,7 +1560,9 @@ void Unwind_00e583e2(void)
 void Unwind_00e58420(void)
 
 {
-  PixelStorm::PixelStormSnapshot::ctor_dtor();
+  int unaff_EBP;
+  
+  PixelStorm::PixelStormSnapshot::ctor_dtor(*(PixelStormSnapshot **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -1575,7 +1683,9 @@ void Unwind_00e584d0(void)
 void Unwind_00e58500(void)
 
 {
-  PixelStorm::PixelStormSnapshot::ctor_dtor();
+  int unaff_EBP;
+  
+  PixelStorm::PixelStormSnapshot::ctor_dtor(*(PixelStormSnapshot **)(unaff_EBP + -0x1c));
   return;
 }
 
@@ -1894,7 +2004,9 @@ void Unwind_00e58770(void)
 void Unwind_00e5877b(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6628));
   return;
 }
 
@@ -2059,7 +2171,9 @@ void Unwind_00e58844(void)
 void Unwind_00e5884f(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6630));
   return;
 }
 
@@ -2370,7 +2484,9 @@ void Unwind_00e58b30(void)
 void Unwind_00e58b60(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6628));
   return;
 }
 
@@ -2403,7 +2519,9 @@ void Unwind_00e58bb0(void)
 void Unwind_00e58be0(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6628));
   return;
 }
 
@@ -2414,7 +2532,9 @@ void Unwind_00e58be0(void)
 void Unwind_00e58c20(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6628));
   return;
 }
 
@@ -2652,7 +2772,9 @@ void Unwind_00e58d68(void)
 void Unwind_00e58d90(void)
 
 {
-  PixelStorm::Layer::ctor_dtor();
+  int unaff_EBP;
+  
+  PixelStorm::Layer::ctor_dtor(*(Layer **)(unaff_EBP + -0x18));
   return;
 }
 
@@ -2813,7 +2935,9 @@ void Unwind_00e58ecb(void)
 void Unwind_00e58f00(void)
 
 {
-  sr::TechModel::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::TechModel::ctor_dtor(*(TechModel **)(unaff_EBP + -0x1c));
   return;
 }
 
@@ -2936,7 +3060,9 @@ void Unwind_00e58fcb(void)
 void Unwind_00e59000(void)
 
 {
-  sr::MagicModel::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::MagicModel::ctor_dtor(*(MagicModel **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3029,7 +3155,9 @@ void Unwind_00e5908b(void)
 void Unwind_00e590c0(void)
 
 {
-  sr::MagicModel::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::MagicModel::ctor_dtor(*(MagicModel **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3182,7 +3310,9 @@ void Unwind_00e591cb(void)
 void Unwind_00e59200(void)
 
 {
-  sr::TechModel::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::TechModel::ctor_dtor(*(TechModel **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3352,7 +3482,9 @@ void Unwind_00e592fb(void)
 void Unwind_00e59330(void)
 
 {
-  sr::TechModel::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::TechModel::ctor_dtor(*(TechModel **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3494,7 +3626,9 @@ void Unwind_00e5943b(void)
 void Unwind_00e59470(void)
 
 {
-  sr::MagicModel::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::MagicModel::ctor_dtor(*(MagicModel **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3636,7 +3770,9 @@ void Unwind_00e5957b(void)
 void Unwind_00e595b0(void)
 
 {
-  sr::ComponentModel::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::ComponentModel::ctor_dtor(*(ComponentModel **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3658,7 +3794,9 @@ void Unwind_00e595b8(void)
 void Unwind_00e595e0(void)
 
 {
-  sr::ComponentModel::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::ComponentModel::ctor_dtor(*(ComponentModel **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3710,7 +3848,9 @@ void Unwind_00e5961b(void)
 void Unwind_00e59650(void)
 
 {
-  sr::PhenomenaModel::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::PhenomenaModel::ctor_dtor(*(PhenomenaModel **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3781,7 +3921,9 @@ void Unwind_00e596cb(void)
 void Unwind_00e59700(void)
 
 {
-  sr::ComponentModel::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::ComponentModel::ctor_dtor(*(ComponentModel **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3866,7 +4008,9 @@ void Unwind_00e5976b(void)
 void Unwind_00e597a0(void)
 
 {
-  Adept::ComponentModel::ctor_dtor();
+  int unaff_EBP;
+  
+  Adept::ComponentModel::ctor_dtor(*(ComponentModel **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3888,7 +4032,9 @@ void Unwind_00e597a8(void)
 void Unwind_00e597d0(void)
 
 {
-  Adept::ComponentModel::ctor_dtor();
+  int unaff_EBP;
+  
+  Adept::ComponentModel::ctor_dtor(*(ComponentModel **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3970,7 +4116,9 @@ void Unwind_00e5984b(void)
 void Unwind_00e59880(void)
 
 {
-  sr::ObjectModel::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::ObjectModel::ctor_dtor(*(ObjectModel **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -4014,7 +4162,9 @@ void Unwind_00e598a4(void)
 void Unwind_00e598d0(void)
 
 {
-  sr::ObjectModel::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::ObjectModel::ctor_dtor(*(ObjectModel **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -4088,7 +4238,9 @@ void Unwind_00e5992b(void)
 void Unwind_00e59960(void)
 
 {
-  sr::ObjectModel::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::ObjectModel::ctor_dtor(*(ObjectModel **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -4220,7 +4372,9 @@ void Unwind_00e599f4(void)
 void Unwind_00e59a20(void)
 
 {
-  sr::ObjectModel::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::ObjectModel::ctor_dtor(*(ObjectModel **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -4465,7 +4619,9 @@ void Unwind_00e59c9b(void)
 void Unwind_00e59cd0(void)
 
 {
-  sr::ObjectModel::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::ObjectModel::ctor_dtor(*(ObjectModel **)(unaff_EBP + -0x30));
   return;
 }
 
@@ -4753,7 +4909,9 @@ void Unwind_00e59e28(void)
 void Unwind_00e59e60(void)
 
 {
-  sr::ObjectModel::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::ObjectModel::ctor_dtor(*(ObjectModel **)(unaff_EBP + -0x20));
   return;
 }
 
@@ -5172,7 +5330,9 @@ void Unwind_00e5a0eb(void)
 void Unwind_00e5a120(void)
 
 {
-  Adept::ComponentModel::ctor_dtor();
+  int unaff_EBP;
+  
+  Adept::ComponentModel::ctor_dtor(*(ComponentModel **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -5286,7 +5446,9 @@ void Unwind_00e5a20b(void)
 void Unwind_00e5a240(void)
 
 {
-  PixelStorm::LayerInstance::ctor_dtor();
+  int unaff_EBP;
+  
+  PixelStorm::LayerInstance::ctor_dtor(*(LayerInstance **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -5308,7 +5470,9 @@ void Unwind_00e5a248(void)
 void Unwind_00e5a280(void)
 
 {
-  PixelStorm::LayerInstance::ctor_dtor();
+  int unaff_EBP;
+  
+  PixelStorm::LayerInstance::ctor_dtor(*(LayerInstance **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -5607,7 +5771,9 @@ void Unwind_00e5a51b(void)
 void Unwind_00e5a550(void)
 
 {
-  sr::ControllerProfile::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::ControllerProfile::ctor_dtor(*(ControllerProfile **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -5829,7 +5995,9 @@ void Unwind_00e5a760(void)
 void Unwind_00e5a790(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6628));
   return;
 }
 
@@ -5853,7 +6021,9 @@ void Unwind_00e5a7d0(void)
 void Unwind_00e5a800(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6628));
   return;
 }
 
@@ -5864,7 +6034,9 @@ void Unwind_00e5a800(void)
 void Unwind_00e5a80b(void)
 
 {
-  IO::Stream::ctor_dtor();
+  int unaff_EBP;
+  
+  IO::Stream::ctor_dtor((Stream *)(unaff_EBP + -0x6660));
   return;
 }
 
@@ -5875,7 +6047,9 @@ void Unwind_00e5a80b(void)
 void Unwind_00e5a850(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6630));
   return;
 }
 
@@ -5886,7 +6060,9 @@ void Unwind_00e5a850(void)
 void Unwind_00e5a890(void)
 
 {
-  IO::Stream::ctor_dtor();
+  int unaff_EBP;
+  
+  IO::Stream::ctor_dtor((Stream *)(unaff_EBP + -0x44));
   return;
 }
 
@@ -5897,7 +6073,9 @@ void Unwind_00e5a890(void)
 void Unwind_00e5a8c0(void)
 
 {
-  PixelStorm::Event::ctor_dtor();
+  int unaff_EBP;
+  
+  PixelStorm::Event::ctor_dtor(*(Event **)(unaff_EBP + -0x18));
   return;
 }
 

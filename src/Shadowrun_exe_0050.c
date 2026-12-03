@@ -9520,23 +9520,23 @@ void Ref_SwapSharedBuffer(int param_1)
 
 // 00a4a1a0  CustomMemory::vf0B
 
-int CustomMemory::vf0B(int param_1)
+int __thiscall CustomMemory::vf0B(undefined4 param_1,int param_2)
 
 {
-  if (param_1 < 0x11) {
-    return param_1 + 8;
+  if (param_2 < 0x11) {
+    return param_2 + 8;
   }
-  return (param_1 + 0xfU & 0xfffffff0) + 0x10;
+  return (param_2 + 0xfU & 0xfffffff0) + 0x10;
 }
 
 
 
 // 00a4a1c0  CustomMemory::vf0D
 
-void CustomMemory::vf0D(undefined1 *param_1)
+void __thiscall CustomMemory::vf0D(undefined4 param_1,undefined1 *param_2)
 
 {
-  *param_1 = 1;
+  *param_2 = 1;
   return;
 }
 

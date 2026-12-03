@@ -1,0 +1,22 @@
+# sr::Biped (characters: players + AI). 2026-12-03 timed sample, see NOTES.md. Spec format: adept_entity.tsv.
+# Base = sr::Object (dtor ends with Object::ctor_dtor); sr::Object not specced yet, so only Biped's own high offsets here.
+# 150 methods use 318 distinct offsets from 0x4 to 0xfb0; only well-evidenced ones listed.
+
+struct	sr::ProtectedValue	0x18	-	GFWL-protected value (anti-tamper): real value = a XOR b (code does ~a&b | ~b&a); blobA/blobB passed to XLIVE ordinal 5020 (read/unprotect?) and 5021 (write/protect?) - ordinal meaning UNCONFIRMED
+field	sr::ProtectedValue	0x00	uint	a	XOR half 1
+field	sr::ProtectedValue	0x0c	void*	blobA	1st arg to XLIVE Ordinal_5020/5021
+field	sr::ProtectedValue	0x10	uint	blobB	2nd arg to XLIVE Ordinal_5020/5021
+field	sr::ProtectedValue	0x14	uint	b	XOR half 2
+
+struct	sr::Biped	0xfb4	sr::Object	character (player/AI); size is a minimum (last offset seen 0xfb0)
+field	sr::Biped	0x284	sr::ProtectedValue	pv_284	protected value, read as float in 5 methods
+field	sr::Biped	0x35c	void*	array_35c	indexed by index_364
+field	sr::Biped	0x364	int	index_364	index into array_35c
+field	sr::Biped	0x37c	void*	children	array of objects; dtor calls vfunc +0x1c on each
+field	sr::Biped	0x380	int	childCount	loop bound for children
+field	sr::Biped	0x8a0	float	float_8a0	read/written in 5 methods
+field	sr::Biped	0x928	sr::ProtectedValue	pv_928	protected value, returned as float
+field	sr::Biped	0x940	sr::ProtectedValue	pv_940	protected value, returned as uint
+field	sr::Biped	0x984	float	ratio_984	compared with 1.0 in 7 methods (0..1 fraction)
+field	sr::Biped	0xf30	double	time_f30	timestamp; compared with global clock (DAT_0126deec+0x30) < 0.5 s
+field	sr::Biped	0xf90	Handle	hF90	handle into g_HandleTable, checked in 10 methods

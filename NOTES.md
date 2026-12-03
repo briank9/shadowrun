@@ -129,3 +129,26 @@ Recommended: separate STANDARD Windows account `decomp` for agents + SSH (contai
   User HAS a VS2005 copy (for matching later; not needed yet).
   RESUME NEXT: (1) mark Wwise as library (Wwise:: namespace, like MarkLibDup Havok); (2) struct/class recovery (core classes by
   Claude, rest Haiku); (3) source-file split; (4) PC setup + VS2005 -> matching.
+- 2026-12-03 ~16:00-16:35: WWISE + NO-RETURN FIX + FIRST STRUCTS (timed sample, 17 min wall total).
+  * tools/MarkWwise.java: Wwise block 0x0098b270-0x00a1284f -> 1,942 functions into Wwise:: (75 AK:: kept). Pushed 8283916.
+  * BIG FIX tools/FixNoReturn.java: Ghidra had marked Mem_FreeOrRelease (0x00466680) "no return" -> ~6,900 call sites
+    cut off ("Subroutine does not return"). Cleared: 8,270 calls, 8,057 overrides cleared, 1,579 tails disassembled,
+    1,145 callers re-bodied. Remaining 2,445 no-return warnings are real (_CxxThrowException, longjmp).
+  * tools/ApplyStructs.java + tools/structs/*.tsv (spec format in adept_entity.tsv; review/ NOT applied) +
+    tools/run_structs.sh (SKIP_FIX=1 to skip the no-return step). -thiscallAll set __thiscall on 8,302 class
+    virtuals/ctors -> `this` instead of in_ECX everywhere. Ghidra -noanalysis runs now take ~5-6 min, not 20.
+  * tools/field_usage.py: lists this-offsets per class from src/ (handles in_ECX and this).
+  * Specs: Adept::Receiver -> Component -> Entity (state/prevState, flags, owner, hParent...), sr::Biped (base sr::Object,
+    11 of 318 offsets), sr::ProtectedValue, labels g_HandleTable (0x011e8cf0, entry {obj*, handle}, index = handle&0xffff).
+  * FINDINGS: engine namespaces Adept (engine), gaia (AI), Netlib, PixelStorm, Elemental, sr (game). 1,071 game classes,
+    8,524 methods. Biped values are GFWL-protected: value = a XOR b, and XLIVE ordinals 5020/5021 are called on them
+    -> our GFWL replacement must implement 5020/5021. Wwise was only found by chance - check for more libraries.
+  * Haiku sample (tools/structs/review/sample_haiku_01.tsv, NOT applied): 10 mid classes in 2 min, 81K tokens,
+    ~126 fields; layouts OK, names shallow (flag_50, copy_f0), and it can't separate base fields because bases weren't
+    done yet -> must go BASE-FIRST (hierarchy order).
+  STRUCT ESTIMATE (from this sample): layer 1 = layouts for all 1,071 classes by Haiku, base-first, ~107 batches,
+  ~9M Haiku tokens, ~1-2 h agent wall time + ~6 Ghidra rounds -> about 1 day incl. my review. Layer 2 = real meaning
+  for the ~64 core classes (>=20 methods) by Claude: ~5-15 min each at Biped depth -> 3-5 sessions. Total ~1 week of
+  sessions (was 1-2 weeks). Types deepen further during matching anyway.
+  NEXT: (1) extract exact class hierarchy from RTTI (free, one Ghidra run) so agents know each base + order;
+  (2) Haiku layer 1 base-first; (3) core classes by Claude.

@@ -1512,7 +1512,7 @@ void hkStorageMeshShape::ctor_dtor(void)
 
 // 00a585e0  MeshShape::vf08
 
-void MeshShape::vf08(undefined4 *param_1)
+void __thiscall MeshShape::vf08(MeshShape *this,undefined4 *param_2)
 
 {
   undefined4 *puVar1;
@@ -1520,21 +1520,21 @@ void MeshShape::vf08(undefined4 *param_1)
   uint uVar3;
   undefined4 *puVar4;
   int iVar5;
-  int in_ECX;
   undefined2 *puVar6;
   undefined4 *puVar7;
   undefined1 *puVar8;
   int iVar9;
-  int iVar10;
-  int *piVar11;
-  int iVar12;
-  int *piVar13;
+  int *piVar10;
+  int iVar11;
+  MeshShape *pMVar12;
+  int iVar13;
+  int *piVar14;
   
-  if (*(uint *)(in_ECX + 0x38) == (*(uint *)(in_ECX + 0x3c) & 0x3fffffff)) {
-    Buffer_GrowDoubleCopy((int *)(in_ECX + 0x34),0x34);
+  if (*(uint *)(this + 0x38) == (*(uint *)(this + 0x3c) & 0x3fffffff)) {
+    Buffer_GrowDoubleCopy(this + 0x34,0x34);
   }
-  piVar13 = (int *)(*(int *)(in_ECX + 0x38) * 0x34 + *(int *)(in_ECX + 0x34));
-  *(int *)(in_ECX + 0x38) = *(int *)(in_ECX + 0x38) + 1;
+  piVar14 = (int *)(*(int *)(this + 0x38) * 0x34 + *(int *)(this + 0x34));
+  *(int *)(this + 0x38) = *(int *)(this + 0x38) + 1;
   TlsGetValue(DAT_0195b754);
   puVar1 = (undefined4 *)Alloc_FreeSized(0x50,0x23);
   *(undefined2 *)(puVar1 + 1) = 0x50;
@@ -1555,266 +1555,266 @@ void MeshShape::vf08(undefined4 *param_1)
   puVar1[0xe] = 0;
   puVar1[0xf] = 0;
   puVar1[0x10] = 0x80000000;
-  piVar11 = (int *)(in_ECX + 0x60);
+  pMVar12 = this + 0x60;
   puVar1[0x11] = 0;
   puVar1[0x12] = 0;
   puVar1[0x13] = 0x80000000;
-  if (*(uint *)(in_ECX + 100) == (*(uint *)(in_ECX + 0x68) & 0x3fffffff)) {
-    Buffer_GrowDoubleCopy(piVar11,4);
+  if (*(uint *)(this + 100) == (*(uint *)(this + 0x68) & 0x3fffffff)) {
+    Buffer_GrowDoubleCopy(pMVar12,4);
   }
-  *(undefined4 **)(*piVar11 + *(int *)(in_ECX + 100) * 4) = puVar1;
-  *(int *)(in_ECX + 100) = *(int *)(in_ECX + 100) + 1;
-  iVar9 = *(int *)(*piVar11 + -4 + *(int *)(in_ECX + 100) * 4);
-  iVar10 = *(int *)(iVar9 + 0xc);
-  piVar11 = (int *)(iVar9 + 8);
-  iVar12 = iVar10 + param_1[2] * 2 + param_1[2];
+  *(undefined4 **)(*(int *)pMVar12 + *(int *)(this + 100) * 4) = puVar1;
+  *(int *)(this + 100) = *(int *)(this + 100) + 1;
+  iVar9 = *(int *)(*(int *)pMVar12 + -4 + *(int *)(this + 100) * 4);
+  iVar11 = *(int *)(iVar9 + 0xc);
+  piVar10 = (int *)(iVar9 + 8);
+  iVar13 = iVar11 + param_2[2] * 2 + param_2[2];
   uVar2 = *(uint *)(iVar9 + 0x10) & 0x3fffffff;
-  if ((int)uVar2 < iVar12) {
+  if ((int)uVar2 < iVar13) {
     iVar5 = uVar2 * 2;
-    if (iVar5 <= iVar12) {
-      iVar5 = iVar12;
+    if (iVar5 <= iVar13) {
+      iVar5 = iVar13;
     }
-    Buffer_ReallocWithCopy(piVar11,iVar5,4);
+    Buffer_ReallocWithCopy(piVar10,iVar5,4);
   }
-  *(int *)(iVar9 + 0xc) = iVar12;
-  puVar1 = (undefined4 *)*param_1;
-  iVar12 = 0;
-  puVar7 = (undefined4 *)(*piVar11 + iVar10 * 4);
-  if (0 < (int)param_1[2]) {
+  *(int *)(iVar9 + 0xc) = iVar13;
+  puVar1 = (undefined4 *)*param_2;
+  iVar13 = 0;
+  puVar7 = (undefined4 *)(*piVar10 + iVar11 * 4);
+  if (0 < (int)param_2[2]) {
     do {
-      iVar12 = iVar12 + 1;
+      iVar13 = iVar13 + 1;
       *puVar7 = *puVar1;
       puVar7[1] = puVar1[1];
       puVar7[2] = puVar1[2];
-      puVar1 = (undefined4 *)((int)puVar1 + param_1[1]);
+      puVar1 = (undefined4 *)((int)puVar1 + param_2[1]);
       puVar7 = puVar7 + 3;
-    } while (iVar12 < (int)param_1[2]);
+    } while (iVar13 < (int)param_2[2]);
   }
-  *piVar13 = *piVar11;
-  piVar13[1] = 0xc;
-  piVar13[2] = param_1[2];
-  if (*(char *)(param_1 + 4) == '\x01') {
-    uVar3 = (uint)param_1[5] >> 1;
+  *piVar14 = *piVar10;
+  piVar14[1] = 0xc;
+  piVar14[2] = param_2[2];
+  if (*(char *)(param_2 + 4) == '\x01') {
+    uVar3 = (uint)param_2[5] >> 1;
     uVar2 = uVar3;
     if (2 < uVar3) {
       uVar2 = 3;
     }
-    piVar13[5] = uVar2 * 2;
-    iVar10 = param_1[6];
+    piVar14[5] = uVar2 * 2;
+    iVar11 = param_2[6];
     if (uVar3 == 1) {
-      iVar10 = iVar10 + 2;
+      iVar11 = iVar11 + 2;
     }
     else if (uVar3 == 2) {
-      iVar10 = iVar10 * 2 + 1;
+      iVar11 = iVar11 * 2 + 1;
     }
     else {
-      iVar10 = iVar10 * 3;
+      iVar11 = iVar11 * 3;
     }
-    iVar12 = *(int *)(iVar9 + 0x18);
-    iVar10 = iVar12 + iVar10;
+    iVar13 = *(int *)(iVar9 + 0x18);
+    iVar11 = iVar13 + iVar11;
     uVar2 = *(uint *)(iVar9 + 0x1c) & 0x3fffffff;
-    if ((int)uVar2 < iVar10) {
+    if ((int)uVar2 < iVar11) {
       iVar5 = uVar2 * 2;
-      if (iVar5 <= iVar10) {
-        iVar5 = iVar10;
+      if (iVar5 <= iVar11) {
+        iVar5 = iVar11;
       }
       Buffer_ReallocWithCopy((int *)(iVar9 + 0x14),iVar5,2);
     }
-    *(int *)(iVar9 + 0x18) = iVar10;
-    puVar1 = (undefined4 *)(*(int *)(iVar9 + 0x14) + iVar12 * 2);
-    puVar6 = (undefined2 *)param_1[3];
-    iVar10 = 0;
+    *(int *)(iVar9 + 0x18) = iVar11;
+    puVar1 = (undefined4 *)(*(int *)(iVar9 + 0x14) + iVar13 * 2);
+    puVar6 = (undefined2 *)param_2[3];
+    iVar11 = 0;
     puVar7 = puVar1;
-    if (0 < (int)param_1[6]) {
+    if (0 < (int)param_2[6]) {
       do {
         *(undefined2 *)puVar7 = *puVar6;
         *(undefined2 *)((int)puVar7 + 2) = puVar6[1];
         *(undefined2 *)(puVar7 + 1) = puVar6[2];
-        puVar6 = (undefined2 *)((int)puVar6 + param_1[5]);
-        iVar10 = iVar10 + 1;
-        puVar7 = (undefined4 *)((int)puVar7 + piVar13[5]);
-      } while (iVar10 < (int)param_1[6]);
+        puVar6 = (undefined2 *)((int)puVar6 + param_2[5]);
+        iVar11 = iVar11 + 1;
+        puVar7 = (undefined4 *)((int)puVar7 + piVar14[5]);
+      } while (iVar11 < (int)param_2[6]);
     }
   }
   else {
-    uVar3 = (uint)param_1[5] >> 2;
+    uVar3 = (uint)param_2[5] >> 2;
     uVar2 = uVar3;
     if (2 < uVar3) {
       uVar2 = 3;
     }
-    piVar13[5] = uVar2 * 4;
-    iVar10 = param_1[6];
+    piVar14[5] = uVar2 * 4;
+    iVar11 = param_2[6];
     if (uVar3 == 1) {
-      iVar10 = iVar10 + 2;
+      iVar11 = iVar11 + 2;
     }
     else if (uVar3 == 2) {
-      iVar10 = iVar10 * 2 + 1;
+      iVar11 = iVar11 * 2 + 1;
     }
     else {
-      iVar10 = iVar10 * 3;
+      iVar11 = iVar11 * 3;
     }
-    iVar12 = *(int *)(iVar9 + 0x24);
-    iVar10 = iVar12 + iVar10;
+    iVar13 = *(int *)(iVar9 + 0x24);
+    iVar11 = iVar13 + iVar11;
     uVar2 = *(uint *)(iVar9 + 0x28) & 0x3fffffff;
-    if ((int)uVar2 < iVar10) {
+    if ((int)uVar2 < iVar11) {
       iVar5 = uVar2 * 2;
-      if (iVar5 <= iVar10) {
-        iVar5 = iVar10;
+      if (iVar5 <= iVar11) {
+        iVar5 = iVar11;
       }
       Buffer_ReallocWithCopy((int *)(iVar9 + 0x20),iVar5,4);
     }
-    *(int *)(iVar9 + 0x24) = iVar10;
-    puVar1 = (undefined4 *)(*(int *)(iVar9 + 0x20) + iVar12 * 4);
-    puVar7 = (undefined4 *)param_1[3];
-    iVar10 = 0;
+    *(int *)(iVar9 + 0x24) = iVar11;
+    puVar1 = (undefined4 *)(*(int *)(iVar9 + 0x20) + iVar13 * 4);
+    puVar7 = (undefined4 *)param_2[3];
+    iVar11 = 0;
     puVar4 = puVar1;
-    if (0 < (int)param_1[6]) {
+    if (0 < (int)param_2[6]) {
       do {
         *puVar4 = *puVar7;
         puVar4[1] = puVar7[1];
         puVar4[2] = puVar7[2];
-        puVar4 = (undefined4 *)((int)puVar4 + piVar13[5]);
-        puVar7 = (undefined4 *)((int)puVar7 + param_1[5]);
-        iVar10 = iVar10 + 1;
-      } while (iVar10 < (int)param_1[6]);
+        puVar4 = (undefined4 *)((int)puVar4 + piVar14[5]);
+        puVar7 = (undefined4 *)((int)puVar7 + param_2[5]);
+        iVar11 = iVar11 + 1;
+      } while (iVar11 < (int)param_2[6]);
     }
   }
-  *(undefined1 *)(piVar13 + 4) = *(undefined1 *)(param_1 + 4);
-  piVar13[6] = param_1[6];
-  piVar13[3] = (int)puVar1;
-  *(undefined1 *)((int)piVar13 + 0x11) = *(undefined1 *)((int)param_1 + 0x11);
-  puVar6 = (undefined2 *)param_1[7];
+  *(undefined1 *)(piVar14 + 4) = *(undefined1 *)(param_2 + 4);
+  piVar14[6] = param_2[6];
+  piVar14[3] = (int)puVar1;
+  *(undefined1 *)((int)piVar14 + 0x11) = *(undefined1 *)((int)param_2 + 0x11);
+  puVar6 = (undefined2 *)param_2[7];
   if (puVar6 == (undefined2 *)0x0) {
-    piVar13[7] = 0;
-    piVar13[8] = 0;
+    piVar14[7] = 0;
+    piVar14[8] = 0;
   }
   else {
-    if (*(char *)((int)param_1 + 0x11) == '\x01') {
-      if (param_1[8] == 0) {
-        piVar11 = (int *)(iVar9 + 0x2c);
+    if (*(char *)((int)param_2 + 0x11) == '\x01') {
+      if (param_2[8] == 0) {
+        piVar10 = (int *)(iVar9 + 0x2c);
         if (*(uint *)(iVar9 + 0x30) == (*(uint *)(iVar9 + 0x34) & 0x3fffffff)) {
-          Buffer_GrowDoubleCopy(piVar11,1);
+          Buffer_GrowDoubleCopy(piVar10,1);
         }
-        *(undefined1 *)(*(int *)(iVar9 + 0x30) + *piVar11) = *(undefined1 *)puVar6;
+        *(undefined1 *)(*(int *)(iVar9 + 0x30) + *piVar10) = *(undefined1 *)puVar6;
         *(int *)(iVar9 + 0x30) = *(int *)(iVar9 + 0x30) + 1;
-        piVar13[7] = *(int *)(iVar9 + 0x30) + -1 + *piVar11;
+        piVar14[7] = *(int *)(iVar9 + 0x30) + -1 + *piVar10;
       }
       else {
-        iVar10 = *(int *)(iVar9 + 0x30);
-        iVar12 = param_1[6] + iVar10;
+        iVar11 = *(int *)(iVar9 + 0x30);
+        iVar13 = param_2[6] + iVar11;
         uVar2 = *(uint *)(iVar9 + 0x34) & 0x3fffffff;
-        if ((int)uVar2 < iVar12) {
+        if ((int)uVar2 < iVar13) {
           iVar5 = uVar2 * 2;
-          if (iVar5 <= iVar12) {
-            iVar5 = iVar12;
+          if (iVar5 <= iVar13) {
+            iVar5 = iVar13;
           }
           Buffer_ReallocWithCopy((int *)(iVar9 + 0x2c),iVar5,1);
         }
-        *(int *)(iVar9 + 0x30) = iVar12;
-        iVar10 = *(int *)(iVar9 + 0x2c) + iVar10;
-        piVar13[7] = iVar10;
-        puVar8 = (undefined1 *)param_1[7];
-        iVar12 = 0;
-        if (0 < (int)param_1[6]) {
+        *(int *)(iVar9 + 0x30) = iVar13;
+        iVar11 = *(int *)(iVar9 + 0x2c) + iVar11;
+        piVar14[7] = iVar11;
+        puVar8 = (undefined1 *)param_2[7];
+        iVar13 = 0;
+        if (0 < (int)param_2[6]) {
           do {
-            *(undefined1 *)(iVar10 + iVar12) = *puVar8;
-            puVar8 = puVar8 + param_1[8];
-            iVar12 = iVar12 + 1;
-          } while (iVar12 < (int)param_1[6]);
+            *(undefined1 *)(iVar11 + iVar13) = *puVar8;
+            puVar8 = puVar8 + param_2[8];
+            iVar13 = iVar13 + 1;
+          } while (iVar13 < (int)param_2[6]);
         }
       }
     }
-    else if (param_1[8] == 0) {
-      piVar11 = (int *)(iVar9 + 0x44);
+    else if (param_2[8] == 0) {
+      piVar10 = (int *)(iVar9 + 0x44);
       if (*(uint *)(iVar9 + 0x48) == (*(uint *)(iVar9 + 0x4c) & 0x3fffffff)) {
-        Buffer_GrowDoubleCopy(piVar11,2);
+        Buffer_GrowDoubleCopy(piVar10,2);
       }
-      *(undefined2 *)(*piVar11 + *(int *)(iVar9 + 0x48) * 2) = *puVar6;
+      *(undefined2 *)(*piVar10 + *(int *)(iVar9 + 0x48) * 2) = *puVar6;
       *(int *)(iVar9 + 0x48) = *(int *)(iVar9 + 0x48) + 1;
-      piVar13[7] = *piVar11 + -2 + *(int *)(iVar9 + 0x48) * 2;
+      piVar14[7] = *piVar10 + -2 + *(int *)(iVar9 + 0x48) * 2;
     }
     else {
-      iVar10 = *(int *)(iVar9 + 0x48);
-      iVar12 = param_1[6] + iVar10;
+      iVar11 = *(int *)(iVar9 + 0x48);
+      iVar13 = param_2[6] + iVar11;
       uVar2 = *(uint *)(iVar9 + 0x4c) & 0x3fffffff;
-      if ((int)uVar2 < iVar12) {
+      if ((int)uVar2 < iVar13) {
         iVar5 = uVar2 * 2;
-        if (iVar5 <= iVar12) {
-          iVar5 = iVar12;
+        if (iVar5 <= iVar13) {
+          iVar5 = iVar13;
         }
         Buffer_ReallocWithCopy((int *)(iVar9 + 0x44),iVar5,2);
       }
-      *(int *)(iVar9 + 0x48) = iVar12;
-      iVar10 = *(int *)(iVar9 + 0x44) + iVar10 * 2;
-      piVar13[7] = iVar10;
-      puVar6 = (undefined2 *)param_1[7];
-      iVar12 = 0;
-      if (0 < (int)param_1[6]) {
+      *(int *)(iVar9 + 0x48) = iVar13;
+      iVar11 = *(int *)(iVar9 + 0x44) + iVar11 * 2;
+      piVar14[7] = iVar11;
+      puVar6 = (undefined2 *)param_2[7];
+      iVar13 = 0;
+      if (0 < (int)param_2[6]) {
         do {
-          *(undefined2 *)(iVar10 + iVar12 * 2) = *puVar6;
-          puVar6 = (undefined2 *)((int)puVar6 + param_1[8]);
-          iVar12 = iVar12 + 1;
-        } while (iVar12 < (int)param_1[6]);
+          *(undefined2 *)(iVar11 + iVar13 * 2) = *puVar6;
+          puVar6 = (undefined2 *)((int)puVar6 + param_2[8]);
+          iVar13 = iVar13 + 1;
+        } while (iVar13 < (int)param_2[6]);
       }
     }
-    iVar10 = param_1[8];
-    piVar13[8] = iVar10;
-    if (iVar10 != 0) {
-      if (*(char *)((int)piVar13 + 0x11) == '\x01') {
-        piVar13[8] = 1;
+    iVar11 = param_2[8];
+    piVar14[8] = iVar11;
+    if (iVar11 != 0) {
+      if (*(char *)((int)piVar14 + 0x11) == '\x01') {
+        piVar14[8] = 1;
       }
-      else if (*(char *)((int)piVar13 + 0x11) == '\x02') {
-        piVar13[8] = 2;
+      else if (*(char *)((int)piVar14 + 0x11) == '\x02') {
+        piVar14[8] = 2;
       }
     }
   }
-  if (piVar13[7] == 0) {
-    piVar13[0xb] = 1;
-    piVar13[9] = (int)&DAT_00feaf50;
-    piVar13[10] = 0;
-    piVar13[7] = (int)&DAT_00feaf50;
-    piVar13[0xc] = param_1[0xc];
+  if (piVar14[7] == 0) {
+    piVar14[0xb] = 1;
+    piVar14[9] = (int)&DAT_00feaf50;
+    piVar14[10] = 0;
+    piVar14[7] = (int)&DAT_00feaf50;
+    piVar14[0xc] = param_2[0xc];
     return;
   }
-  piVar11 = (int *)(iVar9 + 0x38);
+  piVar10 = (int *)(iVar9 + 0x38);
   uVar2 = *(uint *)(iVar9 + 0x40) & 0x3fffffff;
-  if (param_1[10] == 0) {
-    puVar1 = (undefined4 *)param_1[9];
+  if (param_2[10] == 0) {
+    puVar1 = (undefined4 *)param_2[9];
     if (*(uint *)(iVar9 + 0x3c) == uVar2) {
-      Buffer_GrowDoubleCopy(piVar11,4);
+      Buffer_GrowDoubleCopy(piVar10,4);
     }
-    *(undefined4 *)(*piVar11 + *(int *)(iVar9 + 0x3c) * 4) = *puVar1;
+    *(undefined4 *)(*piVar10 + *(int *)(iVar9 + 0x3c) * 4) = *puVar1;
     *(int *)(iVar9 + 0x3c) = *(int *)(iVar9 + 0x3c) + 1;
-    piVar13[10] = 0;
-    piVar13[0xb] = 1;
-    piVar13[9] = *piVar11;
-    piVar13[0xc] = param_1[0xc];
+    piVar14[10] = 0;
+    piVar14[0xb] = 1;
+    piVar14[9] = *piVar10;
+    piVar14[0xc] = param_2[0xc];
     return;
   }
-  iVar10 = *(int *)(iVar9 + 0x3c);
-  iVar12 = param_1[0xb] + iVar10;
-  if ((int)uVar2 < iVar12) {
+  iVar11 = *(int *)(iVar9 + 0x3c);
+  iVar13 = param_2[0xb] + iVar11;
+  if ((int)uVar2 < iVar13) {
     iVar5 = uVar2 * 2;
-    if ((int)(uVar2 * 2) <= iVar12) {
-      iVar5 = iVar12;
+    if ((int)(uVar2 * 2) <= iVar13) {
+      iVar5 = iVar13;
     }
-    Buffer_ReallocWithCopy(piVar11,iVar5,4);
+    Buffer_ReallocWithCopy(piVar10,iVar5,4);
   }
-  iVar5 = *piVar11;
-  *(int *)(iVar9 + 0x3c) = iVar12;
-  puVar1 = (undefined4 *)param_1[9];
+  iVar5 = *piVar10;
+  *(int *)(iVar9 + 0x3c) = iVar13;
+  puVar1 = (undefined4 *)param_2[9];
   iVar9 = 0;
-  if (0 < (int)param_1[0xb]) {
+  if (0 < (int)param_2[0xb]) {
     do {
-      *(undefined4 *)(iVar5 + iVar10 * 4 + iVar9 * 4) = *puVar1;
-      puVar1 = (undefined4 *)((int)puVar1 + param_1[10]);
+      *(undefined4 *)(iVar5 + iVar11 * 4 + iVar9 * 4) = *puVar1;
+      puVar1 = (undefined4 *)((int)puVar1 + param_2[10]);
       iVar9 = iVar9 + 1;
-    } while (iVar9 < (int)param_1[0xb]);
+    } while (iVar9 < (int)param_2[0xb]);
   }
-  piVar13[10] = 4;
-  piVar13[0xb] = param_1[0xb];
-  piVar13[9] = *piVar11;
-  piVar13[0xc] = param_1[0xc];
+  piVar14[10] = 4;
+  piVar14[0xb] = param_2[0xb];
+  piVar14[9] = *piVar10;
+  piVar14[0xc] = param_2[0xc];
   return;
 }
 
@@ -1874,14 +1874,14 @@ void hkStorageMeshShape::ctor_dtor(int param_1)
   undefined2 *puVar2;
   undefined4 *in_ECX;
   int iVar3;
-  uint uVar4;
-  int iVar5;
+  int iVar4;
+  uint uVar5;
   
   hkMeshShape::ctor_dtor(*(undefined4 *)(param_1 + 0x50),*(undefined4 *)(param_1 + 0x30));
   *in_ECX = vftable;
   in_ECX[4] = vftable;
   in_ECX[0x1a] = 0x80000000;
-  iVar3 = 0;
+  iVar4 = 0;
   in_ECX[0x18] = 0;
   in_ECX[0x19] = 0;
   in_ECX[8] = *(undefined4 *)(param_1 + 0x20);
@@ -1891,34 +1891,32 @@ void hkStorageMeshShape::ctor_dtor(int param_1)
   in_ECX[2] = *(undefined4 *)(param_1 + 8);
   *(undefined1 *)(in_ECX + 5) = *(undefined1 *)(param_1 + 0x14);
   if (0 < *(int *)(param_1 + 0x38)) {
-    iVar5 = 0;
     do {
-      MeshShape::vf08(*(int *)(param_1 + 0x34) + iVar5);
-      iVar3 = iVar3 + 1;
-      iVar5 = iVar5 + 0x34;
-    } while (iVar3 < *(int *)(param_1 + 0x38));
+      MeshShape::vf08();
+      iVar4 = iVar4 + 1;
+    } while (iVar4 < *(int *)(param_1 + 0x38));
   }
-  uVar4 = in_ECX[0x12] & 0x3fffffff;
-  if ((int)uVar4 < *(int *)(param_1 + 0x44)) {
+  uVar5 = in_ECX[0x12] & 0x3fffffff;
+  if ((int)uVar5 < *(int *)(param_1 + 0x44)) {
     if (-1 < (int)in_ECX[0x12]) {
       TlsGetValue(DAT_0195b754);
-      Pool_FreeBlock(in_ECX[0x10],uVar4 * 2,0x15);
+      Pool_FreeBlock(in_ECX[0x10],uVar5 * 2,0x15);
     }
     TlsGetValue(DAT_0195b754);
     uVar1 = Alloc_FreeSized(*(int *)(param_1 + 0x44) * 2,0x15);
     in_ECX[0x10] = uVar1;
     in_ECX[0x12] = in_ECX[0x12] & 0x40000000 | *(uint *)(param_1 + 0x44);
   }
-  iVar3 = *(int *)(param_1 + 0x44);
+  iVar4 = *(int *)(param_1 + 0x44);
   puVar2 = (undefined2 *)in_ECX[0x10];
-  in_ECX[0x11] = iVar3;
-  if (0 < iVar3) {
-    iVar5 = *(int *)(param_1 + 0x40) - (int)puVar2;
+  in_ECX[0x11] = iVar4;
+  if (0 < iVar4) {
+    iVar3 = *(int *)(param_1 + 0x40) - (int)puVar2;
     do {
-      *puVar2 = *(undefined2 *)(iVar5 + (int)puVar2);
+      *puVar2 = *(undefined2 *)(iVar3 + (int)puVar2);
       puVar2 = puVar2 + 1;
-      iVar3 = iVar3 + -1;
-    } while (iVar3 != 0);
+      iVar4 = iVar4 + -1;
+    } while (iVar4 != 0);
   }
   *(undefined1 *)(in_ECX + 0x13) = *(undefined1 *)(param_1 + 0x4c);
   return;
@@ -3274,16 +3272,15 @@ undefined4 hkShapeContainer::vf04(void)
 
 // 00a5af90  MeshShape::vf01
 
-int MeshShape::vf01(void)
+int __thiscall MeshShape::vf01(MeshShape *this)
 
 {
   int iVar1;
-  int *in_ECX;
   int iVar2;
   
   iVar2 = 0;
-  for (iVar1 = (**(code **)(*in_ECX + 8))(); iVar1 != -1;
-      iVar1 = (**(code **)(*in_ECX + 0xc))(iVar1)) {
+  for (iVar1 = (**(code **)(*(int *)this + 8))(); iVar1 != -1;
+      iVar1 = (**(code **)(*(int *)this + 0xc))(iVar1)) {
     iVar2 = iVar2 + 1;
   }
   return iVar2;
@@ -7303,26 +7300,25 @@ void hkMoppBvTreeShape::vf00(byte param_1)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined4 MeshShape::vf02(void)
+undefined4 __thiscall MeshShape::vf02(MeshShape *this)
 
 {
   int iVar1;
   char *pcVar2;
   undefined4 uVar3;
-  int *in_ECX;
   undefined1 auStack_219 [9];
   undefined1 local_210 [524];
   
-  if (in_ECX[10] == 0) {
+  if (*(int *)(this + 0x28) == 0) {
     return 0xffffffff;
   }
-  iVar1 = (**(code **)(*in_ECX + 0x14))(0,local_210);
+  iVar1 = (**(code **)(*(int *)this + 0x14))(0,local_210);
   pcVar2 = (char *)Geom_SegmentTriangleTest
                              (auStack_219,iVar1 + 0x20,iVar1 + 0x30,iVar1 + 0x40,_DAT_0110fe50);
   if (*pcVar2 == '\0') {
     return 0;
   }
-  uVar3 = (**(code **)(*in_ECX + 0xc))(0);
+  uVar3 = (**(code **)(*(int *)this + 0xc))(0);
   return uVar3;
 }
 
@@ -7332,33 +7328,32 @@ undefined4 MeshShape::vf02(void)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint MeshShape::vf03(uint param_1)
+uint __thiscall MeshShape::vf03(MeshShape *this,uint param_2)
 
 {
   int iVar1;
   char *pcVar2;
-  int *in_ECX;
   uint uVar3;
   undefined1 uStack_219;
   uint local_218;
   int local_214;
   undefined1 local_210 [524];
   
-  local_218 = param_1 >> (0x20 - (byte)in_ECX[8] & 0x1f);
-  param_1 = 0xffffffffU >> ((byte)in_ECX[8] & 0x1f) & param_1;
+  local_218 = param_2 >> (0x20 - (byte)*(undefined4 *)(this + 0x20) & 0x1f);
+  param_2 = 0xffffffffU >> ((byte)*(undefined4 *)(this + 0x20) & 0x1f) & param_2;
   local_214 = local_218 * 0x34;
   do {
-    param_1 = param_1 + 1;
-    if (*(int *)(in_ECX[9] + 0x18 + local_214) <= (int)param_1) {
+    param_2 = param_2 + 1;
+    if (*(int *)(*(int *)(this + 0x24) + 0x18 + local_214) <= (int)param_2) {
       local_218 = local_218 + 1;
       local_214 = local_214 + 0x34;
-      if ((uint)in_ECX[10] <= local_218) {
+      if (*(uint *)(this + 0x28) <= local_218) {
         return 0xffffffff;
       }
-      param_1 = 0;
+      param_2 = 0;
     }
-    uVar3 = local_218 << (0x20U - (char)in_ECX[8] & 0x1f) | param_1;
-    iVar1 = (**(code **)(*in_ECX + 0x14))(uVar3,local_210);
+    uVar3 = local_218 << (0x20U - (char)*(undefined4 *)(this + 0x20) & 0x1f) | param_2;
+    iVar1 = (**(code **)(*(int *)this + 0x14))(uVar3,local_210);
     pcVar2 = (char *)Geom_SegmentTriangleTest
                                (&uStack_219,iVar1 + 0x20,iVar1 + 0x30,iVar1 + 0x40,_DAT_0110fe50);
   } while (*pcVar2 != '\0');
@@ -7369,18 +7364,17 @@ uint MeshShape::vf03(uint param_1)
 
 // 00a61fc0  MeshShape::vf04
 
-undefined4 MeshShape::vf04(uint param_1)
+undefined4 __thiscall MeshShape::vf04(MeshShape *this,uint param_2)
 
 {
   int iVar1;
-  int in_ECX;
   undefined4 *puVar2;
   int iVar3;
   
-  iVar1 = BitTable_Lookup(param_1);
+  iVar1 = BitTable_Lookup(param_2);
   if ((iVar1 == -1) ||
-     (iVar3 = (param_1 >> (0x20U - (char)*(undefined4 *)(in_ECX + 0x20) & 0x1f)) * 0x34 +
-              *(int *)(in_ECX + 0x24),
+     (iVar3 = (param_2 >> (0x20U - (char)*(undefined4 *)(this + 0x20) & 0x1f)) * 0x34 +
+              *(int *)(this + 0x24),
      puVar2 = (undefined4 *)(*(int *)(iVar3 + 0x28) * iVar1 + *(int *)(iVar3 + 0x24)),
      puVar2 == (undefined4 *)0x0)) {
     return 0;
@@ -7464,50 +7458,49 @@ void Havok::hk_00a63b40_dup(undefined4 param_1)
 
 // 00a62150  MeshShape::vf06
 
-void MeshShape::vf06(undefined4 param_1,float param_2,float *param_3)
+void __thiscall MeshShape::vf06(MeshShape *this,undefined4 param_2,float param_3,float *param_4)
 
 {
   int iVar1;
-  int in_ECX;
   int local_20;
   int local_1c;
   int local_14;
   
-  *param_3 = 3.40282e+38;
-  param_3[1] = 3.40282e+38;
-  param_3[2] = 3.40282e+38;
-  param_3[3] = 0.0;
+  *param_4 = 3.40282e+38;
+  param_4[1] = 3.40282e+38;
+  param_4[2] = 3.40282e+38;
+  param_4[3] = 0.0;
   local_14 = 0;
-  param_3[4] = -3.40282e+38;
-  param_3[5] = -3.40282e+38;
-  param_3[6] = -3.40282e+38;
-  param_3[7] = 0.0;
-  if (0 < *(int *)(in_ECX + 0x38)) {
+  param_4[4] = -3.40282e+38;
+  param_4[5] = -3.40282e+38;
+  param_4[6] = -3.40282e+38;
+  param_4[7] = 0.0;
+  if (0 < *(int *)(this + 0x38)) {
     local_1c = 0;
     do {
-      iVar1 = *(int *)(in_ECX + 0x34) + local_1c;
+      iVar1 = *(int *)(this + 0x34);
       local_20 = 0;
-      if (0 < *(int *)(iVar1 + 0x18)) {
+      if (0 < *(int *)(iVar1 + local_1c + 0x18)) {
         do {
-          Havok::hk_00a63b40_dup(param_1);
-          Havok::hk_00a63b40_dup(param_1);
-          Havok::hk_00a63b40_dup(param_1);
+          Havok::hk_00a63b40_dup(param_2);
+          Havok::hk_00a63b40_dup(param_2);
+          Havok::hk_00a63b40_dup(param_2);
           local_20 = local_20 + 1;
-        } while (local_20 < *(int *)(iVar1 + 0x18));
+        } while (local_20 < *(int *)(iVar1 + local_1c + 0x18));
       }
       local_1c = local_1c + 0x34;
       local_14 = local_14 + 1;
-    } while (local_14 < *(int *)(in_ECX + 0x38));
+    } while (local_14 < *(int *)(this + 0x38));
   }
-  param_2 = *(float *)(in_ECX + 0x50) + param_2;
-  *param_3 = *param_3 - param_2;
-  param_3[1] = param_3[1] - param_2;
-  param_3[2] = param_3[2] - param_2;
-  param_3[3] = param_3[3] - param_2;
-  param_3[4] = param_3[4] + param_2;
-  param_3[5] = param_3[5] + param_2;
-  param_3[6] = param_3[6] + param_2;
-  param_3[7] = param_2 + param_3[7];
+  param_3 = *(float *)(this + 0x50) + param_3;
+  *param_4 = *param_4 - param_3;
+  param_4[1] = param_4[1] - param_3;
+  param_4[2] = param_4[2] - param_3;
+  param_4[3] = param_4[3] - param_3;
+  param_4[4] = param_4[4] + param_3;
+  param_4[5] = param_4[5] + param_3;
+  param_4[6] = param_4[6] + param_3;
+  param_4[7] = param_3 + param_4[7];
   return;
 }
 
@@ -7591,7 +7584,7 @@ void Mesh_BuildNeighborIndexTable(undefined4 param_1,undefined1 param_2)
 
 // 00a62400  MeshShape::vf05
 
-void MeshShape::vf05(uint param_1,undefined4 *param_2)
+void __thiscall MeshShape::vf05(MeshShape *this,uint param_2,undefined4 *param_3)
 
 {
   float fVar1;
@@ -7613,93 +7606,91 @@ void MeshShape::vf05(uint param_1,undefined4 *param_2)
   float fVar17;
   float fVar18;
   undefined4 uVar19;
-  undefined1 uVar20;
+  MeshShape MVar20;
   int iVar21;
   uint uVar22;
   uint uVar23;
   float *pfVar24;
-  byte bVar25;
-  int in_ECX;
-  uint uVar26;
-  undefined2 uVar27;
-  uint *puVar28;
-  uint uVar29;
-  float *pfVar30;
-  int *piVar31;
+  uint uVar25;
+  undefined2 uVar26;
+  uint *puVar27;
+  uint uVar28;
+  float *pfVar29;
+  int *piVar30;
   
-  bVar25 = (byte)*(undefined4 *)(in_ECX + 0x20);
-  uVar22 = 0xffffffffU >> (bVar25 & 0x1f) & param_1;
-  piVar31 = (int *)((param_1 >> (0x20 - bVar25 & 0x1f)) * 0x34 + *(int *)(in_ECX + 0x24));
-  iVar21 = piVar31[1];
-  puVar28 = (uint *)(piVar31[5] * uVar22 + piVar31[3]);
-  if ((char)piVar31[4] == '\x01') {
-    uVar23 = (uint)(ushort)*puVar28;
-    uVar26 = (uint)*(ushort *)((int)puVar28 + 2);
-    uVar29 = (uint)(ushort)puVar28[1];
+  uVar22 = 0xffffffffU >> ((byte)*(undefined4 *)(this + 0x20) & 0x1f) & param_2;
+  piVar30 = (int *)((param_2 >> (0x20 - (byte)*(undefined4 *)(this + 0x20) & 0x1f)) * 0x34 +
+                   *(int *)(this + 0x24));
+  iVar21 = piVar30[1];
+  puVar27 = (uint *)(piVar30[5] * uVar22 + piVar30[3]);
+  if ((char)piVar30[4] == '\x01') {
+    uVar23 = (uint)(ushort)*puVar27;
+    uVar25 = (uint)*(ushort *)((int)puVar27 + 2);
+    uVar28 = (uint)(ushort)puVar27[1];
   }
   else {
-    uVar23 = *puVar28;
-    uVar26 = puVar28[1];
-    uVar29 = puVar28[2];
+    uVar23 = *puVar27;
+    uVar25 = puVar27[1];
+    uVar28 = puVar27[2];
   }
-  pfVar24 = (float *)(uVar23 * iVar21 + *piVar31);
+  pfVar24 = (float *)(uVar23 * iVar21 + *piVar30);
   fVar1 = *pfVar24;
-  fVar2 = *(float *)(in_ECX + 0x10);
+  fVar2 = *(float *)(this + 0x10);
   fVar3 = pfVar24[1];
-  fVar4 = *(float *)(in_ECX + 0x14);
+  fVar4 = *(float *)(this + 0x14);
   fVar5 = pfVar24[2];
-  fVar6 = *(float *)(in_ECX + 0x18);
-  fVar7 = *(float *)(in_ECX + 0x10);
-  pfVar24 = (float *)(uVar26 * iVar21 + *piVar31);
-  pfVar30 = (float *)(uVar29 * iVar21 + *piVar31);
+  fVar6 = *(float *)(this + 0x18);
+  fVar7 = *(float *)(this + 0x10);
+  pfVar24 = (float *)(uVar25 * iVar21 + *piVar30);
+  pfVar29 = (float *)(uVar28 * iVar21 + *piVar30);
   fVar8 = *pfVar24;
   fVar9 = pfVar24[1];
-  fVar10 = *(float *)(in_ECX + 0x14);
+  fVar10 = *(float *)(this + 0x14);
   fVar11 = pfVar24[2];
-  fVar12 = *(float *)(in_ECX + 0x18);
-  fVar13 = *(float *)(in_ECX + 0x10);
-  fVar14 = *pfVar30;
-  fVar15 = pfVar30[1];
-  fVar16 = *(float *)(in_ECX + 0x14);
-  fVar17 = pfVar30[2];
-  fVar18 = *(float *)(in_ECX + 0x18);
-  if (*(int *)(in_ECX + 0x34) == 0) {
-    uVar27 = 0;
+  fVar12 = *(float *)(this + 0x18);
+  fVar13 = *(float *)(this + 0x10);
+  fVar14 = *pfVar29;
+  fVar15 = pfVar29[1];
+  fVar16 = *(float *)(this + 0x14);
+  fVar17 = pfVar29[2];
+  fVar18 = *(float *)(this + 0x18);
+  if (*(int *)(this + 0x34) == 0) {
+    uVar26 = 0;
   }
   else {
-    uVar27 = *(undefined2 *)(*(int *)(in_ECX + 0x30) + (piVar31[0xc] + uVar22) * 2);
+    uVar26 = *(undefined2 *)(*(int *)(this + 0x30) + (piVar30[0xc] + uVar22) * 2);
   }
-  if (param_2 == (undefined4 *)0x0) {
-    param_2 = (undefined4 *)0x0;
+  if (param_3 == (undefined4 *)0x0) {
+    param_3 = (undefined4 *)0x0;
   }
   else {
-    uVar19 = *(undefined4 *)(in_ECX + 0x40);
-    uVar20 = *(undefined1 *)(in_ECX + 0x3c);
-    *(undefined2 *)((int)param_2 + 6) = 1;
-    param_2[2] = 0;
-    param_2[4] = uVar19;
-    param_2[3] = 5;
-    *param_2 = hkTriangleShape::vftable;
-    *(undefined2 *)(param_2 + 5) = uVar27;
-    *(undefined1 *)((int)param_2 + 0x16) = uVar20;
-    param_2[0x17] = 0;
-    param_2[0x16] = 0;
-    param_2[0x15] = 0;
-    param_2[0x14] = 0;
-    *(undefined1 *)((int)param_2 + 0x17) = 0;
+    uVar19 = *(undefined4 *)(this + 0x40);
+    MVar20 = this[0x3c];
+    *(undefined2 *)((int)param_3 + 6) = 1;
+    param_3[2] = 0;
+    param_3[4] = uVar19;
+    param_3[3] = 5;
+    *param_3 = hkTriangleShape::vftable;
+    *(undefined2 *)(param_3 + 5) = uVar26;
+    *(MeshShape *)((int)param_3 + 0x16) = MVar20;
+    param_3[0x17] = 0;
+    param_3[0x16] = 0;
+    param_3[0x15] = 0;
+    param_3[0x14] = 0;
+    *(undefined1 *)((int)param_3 + 0x17) = 0;
   }
-  param_2[8] = fVar1 * fVar2;
-  param_2[9] = fVar3 * fVar4;
-  param_2[10] = fVar5 * fVar6;
-  param_2[0xb] = 0;
-  param_2[0xc] = fVar7 * fVar8;
-  param_2[0xd] = fVar9 * fVar10;
-  param_2[0xe] = fVar11 * fVar12;
-  param_2[0xf] = 0;
-  param_2[0x10] = fVar13 * fVar14;
-  param_2[0x11] = fVar15 * fVar16;
-  param_2[0x12] = fVar17 * fVar18;
-  param_2[0x13] = 0;
+  param_3[8] = fVar1 * fVar2;
+  param_3[9] = fVar3 * fVar4;
+  param_3[10] = fVar5 * fVar6;
+  param_3[0xb] = 0;
+  param_3[0xc] = fVar7 * fVar8;
+  param_3[0xd] = fVar9 * fVar10;
+  param_3[0xe] = fVar11 * fVar12;
+  param_3[0xf] = 0;
+  param_3[0x10] = fVar13 * fVar14;
+  param_3[0x11] = fVar15 * fVar16;
+  param_3[0x12] = fVar17 * fVar18;
+  param_3[0x13] = 0;
   return;
 }
 
@@ -7738,18 +7729,16 @@ void hkMeshShape::vf08(undefined4 *param_1)
 
 // 00a625e0  MeshShape::vf01
 
-void MeshShape::vf01(int *param_1)
+void __thiscall MeshShape::vf01(MeshShape *this,int *param_2)
 
 {
-  int in_ECX;
-  
-  (**(code **)(*param_1 + 4))("MeshShape",1);
-  if (-1 < (int)*(uint *)(in_ECX + 0x3c)) {
-    (**(code **)(*param_1 + 8))
-              ("SubParts",1,*(undefined4 *)(in_ECX + 0x34),*(int *)(in_ECX + 0x38) * 0x34,
-               (*(uint *)(in_ECX + 0x3c) & 0x3fffffff) * 0x34);
+  (**(code **)(*param_2 + 4))("MeshShape",1,this);
+  if (-1 < (int)*(uint *)(this + 0x3c)) {
+    (**(code **)(*param_2 + 8))
+              ("SubParts",1,*(undefined4 *)(this + 0x34),*(int *)(this + 0x38) * 0x34,
+               (*(uint *)(this + 0x3c) & 0x3fffffff) * 0x34);
   }
-  (**(code **)(*param_1 + 0x18))();
+  (**(code **)(*param_2 + 0x18))();
   return;
 }
 
@@ -15474,15 +15463,13 @@ void Sort_Partition48Stride(int param_1,int param_2,int param_3,undefined4 param
 
 // 00a6dd30  MeshShape::vf04
 
-int MeshShape::vf04(void)
+MeshShape * __thiscall MeshShape::vf04(MeshShape *this)
 
 {
-  int in_ECX;
-  
-  if (in_ECX == 0) {
-    return 0;
+  if (this == (MeshShape *)0x0) {
+    return (MeshShape *)0x0;
   }
-  return in_ECX + 0x10;
+  return this + 0x10;
 }
 
 
@@ -15520,68 +15507,67 @@ void hkShapeContainer::ctor_dtor(undefined4 param_1)
 
 // 00a6dda0  MeshShape::vf07
 
-void MeshShape::vf07(undefined4 param_1,int param_2,int param_3)
+void __thiscall MeshShape::vf07(MeshShape *this,undefined4 param_2,int param_3,int param_4)
 
 {
   undefined4 *puVar1;
-  code *pcVar2;
-  undefined8 uVar3;
-  LPVOID pvVar4;
-  int iVar5;
-  int *piVar6;
-  char *pcVar7;
-  int in_ECX;
-  int *piVar8;
+  undefined8 uVar2;
+  LPVOID pvVar3;
+  int iVar4;
+  int *piVar5;
+  char *pcVar6;
+  MeshShape *pMVar7;
   undefined1 auStack_236 [2];
   undefined1 auStack_224 [2];
   undefined1 auStack_222 [6];
   int local_21c;
   undefined1 uStack_215;
-  int local_214;
+  MeshShape *local_214;
   
-  local_214 = in_ECX;
-  pvVar4 = TlsGetValue(DAT_0195b8f8);
-  puVar1 = *(undefined4 **)((int)pvVar4 + 4);
-  if (puVar1 < *(undefined4 **)((int)pvVar4 + 0xc)) {
+  local_214 = this;
+  pvVar3 = TlsGetValue(DAT_0195b8f8);
+  puVar1 = *(undefined4 **)((int)pvVar3 + 4);
+  if (puVar1 < *(undefined4 **)((int)pvVar3 + 0xc)) {
     *puVar1 = "TtrcShpCollect";
-    uVar3 = rdtsc();
-    puVar1[1] = (int)uVar3;
-    *(undefined4 **)((int)pvVar4 + 4) = puVar1 + 3;
+    uVar2 = rdtsc();
+    puVar1[1] = (int)uVar2;
+    *(undefined4 **)((int)pvVar3 + 4) = puVar1 + 3;
   }
-  *(int *)(param_3 + 0x40) = *(int *)(param_3 + 0x40) + 1;
-  pcVar2 = *(code **)(*(int *)(in_ECX + 0x10) + 8);
-  piVar8 = (int *)(in_ECX + 0x10);
+  *(int *)(param_4 + 0x40) = *(int *)(param_4 + 0x40) + 1;
+  pMVar7 = this + 0x10;
   local_21c = -1;
-  if (*(int *)(param_2 + 0x24) == 0) {
-    for (iVar5 = (*pcVar2)(); iVar5 != -1; iVar5 = (**(code **)(*piVar8 + 0xc))(iVar5)) {
-      piVar6 = (int *)(**(code **)(*piVar8 + 0x14))();
-      (**(code **)(*piVar6 + 0x1c))(auStack_224 + -1,param_2,param_3);
+  if (*(int *)(param_3 + 0x24) == 0) {
+    for (iVar4 = (**(code **)(*(int *)(this + 0x10) + 8))(); iVar4 != -1;
+        iVar4 = (**(code **)(*(int *)pMVar7 + 0xc))(iVar4)) {
+      piVar5 = (int *)(**(code **)(*(int *)pMVar7 + 0x14))();
+      (**(code **)(*piVar5 + 0x1c))(auStack_224 + -1,param_3,param_4);
     }
   }
   else {
-    for (iVar5 = (*pcVar2)(); iVar5 != -1; iVar5 = (**(code **)(*piVar8 + 0xc))(iVar5)) {
-      pcVar7 = (char *)(**(code **)**(undefined4 **)(param_2 + 0x24))(&uStack_215,param_2,local_214)
+    for (iVar4 = (**(code **)(*(int *)(this + 0x10) + 8))(); iVar4 != -1;
+        iVar4 = (**(code **)(*(int *)pMVar7 + 0xc))(iVar4)) {
+      pcVar6 = (char *)(**(code **)**(undefined4 **)(param_3 + 0x24))(&uStack_215,param_3,local_214)
       ;
-      if (*pcVar7 != '\0') {
-        piVar6 = (int *)(**(code **)(*piVar8 + 0x14))(iVar5,auStack_224);
-        (**(code **)(*piVar6 + 0x1c))(auStack_236 + -3,param_2,param_3);
+      if (*pcVar6 != '\0') {
+        piVar5 = (int *)(**(code **)(*(int *)pMVar7 + 0x14))(iVar4,auStack_224);
+        (**(code **)(*piVar5 + 0x1c))(auStack_236 + -3,param_3,param_4);
       }
     }
   }
-  iVar5 = local_21c;
-  *(int *)(param_3 + 0x40) = *(int *)(param_3 + 0x40) + -1;
+  iVar4 = local_21c;
+  *(int *)(param_4 + 0x40) = *(int *)(param_4 + 0x40) + -1;
   if (local_21c != -1) {
-    *(int *)(param_3 + 0x20 + *(int *)(param_3 + 0x40) * 4) = local_21c;
+    *(int *)(param_4 + 0x20 + *(int *)(param_4 + 0x40) * 4) = local_21c;
   }
-  pvVar4 = TlsGetValue(DAT_0195b8f8);
-  puVar1 = *(undefined4 **)((int)pvVar4 + 4);
-  if (puVar1 < *(undefined4 **)((int)pvVar4 + 0xc)) {
+  pvVar3 = TlsGetValue(DAT_0195b8f8);
+  puVar1 = *(undefined4 **)((int)pvVar3 + 4);
+  if (puVar1 < *(undefined4 **)((int)pvVar3 + 0xc)) {
     *puVar1 = &DAT_00f2f250;
-    uVar3 = rdtsc();
-    puVar1[1] = (int)uVar3;
-    *(undefined4 **)((int)pvVar4 + 4) = puVar1 + 3;
+    uVar2 = rdtsc();
+    puVar1[1] = (int)uVar2;
+    *(undefined4 **)((int)pvVar3 + 4) = puVar1 + 3;
   }
-  *(bool *)param_1 = iVar5 != -1;
+  *(bool *)param_2 = iVar4 != -1;
   return;
 }
 
@@ -15697,7 +15683,7 @@ void hkShapeCollection::vf06(undefined4 param_1,undefined4 param_2,float *param_
 
 // 00a6e150  MeshShape::vf02
 
-float10 MeshShape::vf02(undefined4 param_1)
+float10 __thiscall MeshShape::vf02(MeshShape *this,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -15705,7 +15691,6 @@ float10 MeshShape::vf02(undefined4 param_1)
   LPVOID pvVar3;
   int iVar4;
   int *piVar5;
-  int in_ECX;
   float10 fVar6;
   float fStack_224;
   undefined1 auStack_210 [524];
@@ -15718,10 +15703,10 @@ float10 MeshShape::vf02(undefined4 param_1)
     puVar1[1] = (int)uVar2;
     *(undefined4 **)((int)pvVar3 + 4) = puVar1 + 3;
   }
-  for (iVar4 = (**(code **)(*(int *)(in_ECX + 0x10) + 8))(); iVar4 != -1;
-      iVar4 = (**(code **)(*(int *)(in_ECX + 0x10) + 0xc))(iVar4)) {
-    piVar5 = (int *)(**(code **)(*(int *)(in_ECX + 0x10) + 0x14))(iVar4,auStack_210);
-    fVar6 = (float10)(**(code **)(*piVar5 + 8))(param_1);
+  for (iVar4 = (**(code **)(*(int *)(this + 0x10) + 8))(); iVar4 != -1;
+      iVar4 = (**(code **)(*(int *)(this + 0x10) + 0xc))(iVar4)) {
+    piVar5 = (int *)(**(code **)(*(int *)(this + 0x10) + 0x14))(iVar4,auStack_210);
+    fVar6 = (float10)(**(code **)(*piVar5 + 8))(param_2);
     if (fStack_224 <= (float)fVar6) {
       fStack_224 = (float)fVar6;
     }
@@ -15741,68 +15726,66 @@ float10 MeshShape::vf02(undefined4 param_1)
 
 // 00a6e240  MeshShape::vf03
 
-void MeshShape::vf03(int param_1,int param_2,undefined4 param_3)
+void __thiscall MeshShape::vf03(MeshShape *this,int param_2,int param_3,undefined4 param_4)
 
 {
   undefined4 *puVar1;
-  code *pcVar2;
-  undefined8 uVar3;
-  LPVOID pvVar4;
-  int iVar5;
-  char *pcVar6;
-  int *piVar7;
-  int in_ECX;
-  int *piVar8;
+  undefined8 uVar2;
+  LPVOID pvVar3;
+  int iVar4;
+  char *pcVar5;
+  int *piVar6;
+  MeshShape *pMVar7;
   undefined1 auStack_232 [6];
   int *local_22c;
   undefined4 uStack_228;
   undefined4 uStack_224;
   int iStack_220;
-  int local_214;
+  MeshShape *local_214;
   undefined1 auStack_210 [524];
   
-  local_214 = in_ECX;
-  pvVar4 = TlsGetValue(DAT_0195b8f8);
-  puVar1 = *(undefined4 **)((int)pvVar4 + 4);
-  if (puVar1 < *(undefined4 **)((int)pvVar4 + 0xc)) {
+  local_214 = this;
+  pvVar3 = TlsGetValue(DAT_0195b8f8);
+  puVar1 = *(undefined4 **)((int)pvVar3 + 4);
+  if (puVar1 < *(undefined4 **)((int)pvVar3 + 0xc)) {
     *puVar1 = "TtrcShpCollect";
-    uVar3 = rdtsc();
-    local_22c = (int *)uVar3;
+    uVar2 = rdtsc();
+    local_22c = (int *)uVar2;
     puVar1[1] = local_22c;
-    *(undefined4 **)((int)pvVar4 + 4) = puVar1 + 3;
+    *(undefined4 **)((int)pvVar3 + 4) = puVar1 + 3;
   }
-  pcVar2 = *(code **)(*(int *)(in_ECX + 0x10) + 8);
-  piVar8 = (int *)(in_ECX + 0x10);
-  if (*(int *)(param_1 + 0x24) == 0) {
-    for (iVar5 = (*pcVar2)(); iVar5 != -1; iVar5 = (**(code **)(*piVar8 + 0xc))(iVar5)) {
-      local_22c = (int *)(**(code **)(*piVar8 + 0x14))(iVar5,auStack_210);
-      iStack_220 = param_2;
-      uStack_224 = *(undefined4 *)(param_2 + 8);
-      uStack_228 = iVar5;
-      (**(code **)(*local_22c + 0xc))(param_1,&local_22c,param_3);
+  pMVar7 = this + 0x10;
+  if (*(int *)(param_2 + 0x24) == 0) {
+    for (iVar4 = (**(code **)(*(int *)(this + 0x10) + 8))(); iVar4 != -1;
+        iVar4 = (**(code **)(*(int *)pMVar7 + 0xc))(iVar4)) {
+      local_22c = (int *)(**(code **)(*(int *)pMVar7 + 0x14))(iVar4,auStack_210);
+      iStack_220 = param_3;
+      uStack_224 = *(undefined4 *)(param_3 + 8);
+      uStack_228 = iVar4;
+      (**(code **)(*local_22c + 0xc))(param_2,&local_22c,param_4);
     }
   }
   else {
-    iVar5 = (*pcVar2)();
-    if (iVar5 != -1) {
+    iVar4 = (**(code **)(*(int *)(this + 0x10) + 8))();
+    if (iVar4 != -1) {
       do {
-        pcVar6 = (char *)(**(code **)**(undefined4 **)(param_1 + 0x24))
-                                   ((int)&uStack_228 + 3,param_1,local_214,piVar8,iVar5);
-        if (*pcVar6 != '\0') {
-          piVar7 = (int *)(**(code **)(*piVar8 + 0x14))(iVar5,&uStack_224);
-          (**(code **)(*piVar7 + 0xc))(param_1,auStack_232 + -0xe,param_3);
+        pcVar5 = (char *)(**(code **)**(undefined4 **)(param_2 + 0x24))
+                                   ((int)&uStack_228 + 3,param_2,local_214,pMVar7,iVar4);
+        if (*pcVar5 != '\0') {
+          piVar6 = (int *)(**(code **)(*(int *)pMVar7 + 0x14))(iVar4,&uStack_224);
+          (**(code **)(*piVar6 + 0xc))(param_2,auStack_232 + -0xe,param_4);
         }
-        iVar5 = (**(code **)(*piVar8 + 0xc))(iVar5);
-      } while (iVar5 != -1);
+        iVar4 = (**(code **)(*(int *)pMVar7 + 0xc))(iVar4);
+      } while (iVar4 != -1);
     }
   }
-  pvVar4 = TlsGetValue(DAT_0195b8f8);
-  puVar1 = *(undefined4 **)((int)pvVar4 + 4);
-  if (puVar1 < *(undefined4 **)((int)pvVar4 + 0xc)) {
+  pvVar3 = TlsGetValue(DAT_0195b8f8);
+  puVar1 = *(undefined4 **)((int)pvVar3 + 4);
+  if (puVar1 < *(undefined4 **)((int)pvVar3 + 0xc)) {
     *puVar1 = &DAT_00f2f250;
-    uVar3 = rdtsc();
-    puVar1[1] = (int)uVar3;
-    *(undefined4 **)((int)pvVar4 + 4) = puVar1 + 3;
+    uVar2 = rdtsc();
+    puVar1[1] = (int)uVar2;
+    *(undefined4 **)((int)pvVar3 + 4) = puVar1 + 3;
   }
   return;
 }
@@ -17066,24 +17049,25 @@ void hkSampledHeightFieldShape::vf09(float *param_1,undefined4 param_2,undefined
 
 // 00a70850  _anon_26F867D7::NearestHitCollector::vf00
 
-void _anon_26F867D7::NearestHitCollector::vf00(undefined4 param_1,undefined4 *param_2)
+void __thiscall
+_anon_26F867D7::NearestHitCollector::vf00
+          (NearestHitCollector *this,undefined4 param_2,undefined4 *param_3)
 
 {
   undefined4 *puVar1;
-  int in_ECX;
   
-  if ((float)param_2[4] < *(float *)(in_ECX + 4)) {
-    puVar1 = *(undefined4 **)(in_ECX + 0xc);
-    *(undefined4 *)(in_ECX + 4) = param_2[4];
-    *puVar1 = *param_2;
-    puVar1[1] = param_2[1];
-    puVar1[2] = param_2[2];
-    puVar1[3] = param_2[3];
-    *(undefined4 *)(*(int *)(in_ECX + 0xc) + 0x10) = param_2[4];
-    *(undefined4 *)(*(int *)(in_ECX + 0xc) + 0x14) = param_2[5];
-    *(undefined4 *)(*(int *)(in_ECX + 0xc) + 0x20 + *(int *)(*(int *)(in_ECX + 0xc) + 0x40) * 4) =
+  if ((float)param_3[4] < *(float *)(this + 4)) {
+    puVar1 = *(undefined4 **)(this + 0xc);
+    *(undefined4 *)(this + 4) = param_3[4];
+    *puVar1 = *param_3;
+    puVar1[1] = param_3[1];
+    puVar1[2] = param_3[2];
+    puVar1[3] = param_3[3];
+    *(undefined4 *)(*(int *)(this + 0xc) + 0x10) = param_3[4];
+    *(undefined4 *)(*(int *)(this + 0xc) + 0x14) = param_3[5];
+    *(undefined4 *)(*(int *)(this + 0xc) + 0x20 + *(int *)(*(int *)(this + 0xc) + 0x40) * 4) =
          0xffffffff;
-    *(undefined1 *)(in_ECX + 8) = 1;
+    this[8] = (NearestHitCollector)0x1;
   }
   return;
 }
@@ -17092,64 +17076,63 @@ void _anon_26F867D7::NearestHitCollector::vf00(undefined4 param_1,undefined4 *pa
 
 // 00a708b0  _anon_26F867D7::NearestHitCollector::vf01
 
-void _anon_26F867D7::NearestHitCollector::vf01(byte param_1)
+NearestHitCollector * __thiscall
+_anon_26F867D7::NearestHitCollector::vf01(NearestHitCollector *this,byte param_2)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = hkRayHitCollector::vftable;
-  if ((param_1 & 1) != 0) {
-    Wrap_FreeWithAllocator();
+  *(undefined ***)this = hkRayHitCollector::vftable;
+  if ((param_2 & 1) != 0) {
+    Wrap_FreeWithAllocator(this);
   }
-  return;
+  return this;
 }
 
 
 
 // 00a708d0  _anon_26F867D7::RotateNormalHitCollector::vf01
 
-void _anon_26F867D7::RotateNormalHitCollector::vf01(byte param_1)
+RotateNormalHitCollector * __thiscall
+_anon_26F867D7::RotateNormalHitCollector::vf01(RotateNormalHitCollector *this,byte param_2)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = hkRayHitCollector::vftable;
-  if ((param_1 & 1) != 0) {
-    Wrap_FreeWithAllocator();
+  *(undefined ***)this = hkRayHitCollector::vftable;
+  if ((param_2 & 1) != 0) {
+    Wrap_FreeWithAllocator(this);
   }
-  return;
+  return this;
 }
 
 
 
 // 00a708f0  _anon_26F867D7::RotateNormalHitCollector::vf00
 
-void _anon_26F867D7::RotateNormalHitCollector::vf00(int param_1,float *param_2)
+void __thiscall
+_anon_26F867D7::RotateNormalHitCollector::vf00
+          (RotateNormalHitCollector *this,int param_2,float *param_3)
 
 {
   float fVar1;
   float fVar2;
   float fVar3;
-  int in_ECX;
   int iVar4;
   float *pfVar5;
   float local_30 [11];
   
-  fVar1 = *param_2;
-  fVar2 = param_2[1];
-  fVar3 = param_2[2];
+  fVar1 = *param_3;
+  fVar2 = param_3[1];
+  fVar3 = param_3[2];
   pfVar5 = local_30;
   for (iVar4 = 8; iVar4 != 0; iVar4 = iVar4 + -1) {
-    *pfVar5 = *param_2;
-    param_2 = param_2 + 1;
+    *pfVar5 = *param_3;
+    param_3 = param_3 + 1;
     pfVar5 = pfVar5 + 1;
   }
-  pfVar5 = *(float **)(param_1 + 8);
+  pfVar5 = *(float **)(param_2 + 8);
   local_30[0] = fVar2 * pfVar5[4] + fVar1 * *pfVar5 + fVar3 * pfVar5[8];
   local_30[1] = pfVar5[9] * fVar3 + pfVar5[1] * fVar1 + pfVar5[5] * fVar2;
   local_30[2] = fVar3 * pfVar5[10] + pfVar5[6] * fVar2 + pfVar5[2] * fVar1;
   local_30[3] = 0.0;
-  (**(code **)**(undefined4 **)(in_ECX + 8))(param_1,local_30);
+  (**(code **)**(undefined4 **)(this + 8))(param_2,local_30);
   return;
 }
 

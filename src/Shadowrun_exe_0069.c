@@ -84,7 +84,9 @@ void Unwind_00e3de50(void)
 void Unwind_00e3de5b(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6628));
   return;
 }
 
@@ -128,7 +130,9 @@ void Unwind_00e3deb0(void)
 void Unwind_00e3debb(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0xc4));
   return;
 }
 
@@ -150,7 +154,9 @@ void Unwind_00e3dec6(void)
 void Unwind_00e3ded1(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x10c));
   return;
 }
 
@@ -161,7 +167,9 @@ void Unwind_00e3ded1(void)
 void Unwind_00e3dedc(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0xe8));
   return;
 }
 
@@ -320,7 +328,9 @@ void Unwind_00e3e0f0(void)
 void Unwind_00e3e120(void)
 
 {
-  gaia::AI::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AI::ctor_dtor(*(AI **)(unaff_EBP + -0x1c));
   return;
 }
 
@@ -421,7 +431,9 @@ void Unwind_00e3e18a(void)
 void Unwind_00e3e1b0(void)
 
 {
-  gaia::AI::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AI::ctor_dtor(*(AI **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -793,7 +805,9 @@ void Unwind_00e3e588(void)
 void Unwind_00e3e5b0(void)
 
 {
-  Adept::AIInterface::ctor_dtor();
+  int unaff_EBP;
+  
+  Adept::AIInterface::ctor_dtor(*(AIInterface **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -947,7 +961,9 @@ void Unwind_00e3e65d(void)
 void Unwind_00e3e690(void)
 
 {
-  Adept::AIInterface::ctor_dtor();
+  int unaff_EBP;
+  
+  Adept::AIInterface::ctor_dtor(*(AIInterface **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -1112,7 +1128,9 @@ void Unwind_00e3e770(void)
 void Unwind_00e3e77b(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6628));
   return;
 }
 
@@ -1134,7 +1152,9 @@ void Unwind_00e3e786(void)
 void Unwind_00e3e7c0(void)
 
 {
-  Adept::Difficulty::ctor_dtor();
+  int unaff_EBP;
+  
+  Adept::Difficulty::ctor_dtor(*(Difficulty **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -1260,7 +1280,9 @@ void Unwind_00e3e8d8(void)
 void Unwind_00e3e900(void)
 
 {
-  Adept::OrderForm::ctor_dtor();
+  int unaff_EBP;
+  
+  Adept::OrderForm::ctor_dtor(*(OrderForm **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -1293,7 +1315,9 @@ void Unwind_00e3e913(void)
 void Unwind_00e3e940(void)
 
 {
-  Adept::OrderForm::ctor_dtor();
+  int unaff_EBP;
+  
+  Adept::OrderForm::ctor_dtor(*(OrderForm **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -1495,7 +1519,9 @@ void Unwind_00e3ebb0(void)
 void Unwind_00e3ec00(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x8c4));
   return;
 }
 
@@ -1506,7 +1532,9 @@ void Unwind_00e3ec00(void)
 void Unwind_00e3ec0b(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x858));
   return;
 }
 
@@ -1517,7 +1545,9 @@ void Unwind_00e3ec0b(void)
 void Unwind_00e3ec16(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x828));
   return;
 }
 
@@ -1603,7 +1633,9 @@ void Unwind_00e3ed10(void)
 void Unwind_00e3ed60(void)
 
 {
-  gaia::AIUtil_AStar::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIUtil_AStar::ctor_dtor(*(AIUtil_AStar **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -1636,7 +1668,9 @@ void Unwind_00e3ed76(void)
 void Unwind_00e3eda0(void)
 
 {
-  gaia::AIUtil_AStar::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIUtil_AStar::ctor_dtor(*(AIUtil_AStar **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -1680,7 +1714,9 @@ void Unwind_00e3ee08(void)
 void Unwind_00e3ee16(void)
 
 {
-  gaia::AIMap_GridPath::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_GridPath::ctor_dtor((AIMap_GridPath *)(*(int *)(unaff_EBP + -0x10) + 0x168));
   return;
 }
 
@@ -1691,7 +1727,9 @@ void Unwind_00e3ee16(void)
 void Unwind_00e3ee24(void)
 
 {
-  gaia::AIMap_NodePath::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_NodePath::ctor_dtor((AIMap_NodePath *)(*(int *)(unaff_EBP + -0x10) + 0x318));
   return;
 }
 
@@ -1702,7 +1740,9 @@ void Unwind_00e3ee24(void)
 void Unwind_00e3ee32(void)
 
 {
-  gaia::AIMap_NodePath::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_NodePath::ctor_dtor((AIMap_NodePath *)(*(int *)(unaff_EBP + -0x10) + 0x500));
   return;
 }
 
@@ -1713,7 +1753,9 @@ void Unwind_00e3ee32(void)
 void Unwind_00e3ee40(void)
 
 {
-  gaia::AIMap_GridPath::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_GridPath::ctor_dtor((AIMap_GridPath *)(*(int *)(unaff_EBP + -0x10) + 0x6e8));
   return;
 }
 
@@ -1724,7 +1766,9 @@ void Unwind_00e3ee40(void)
 void Unwind_00e3ee4e(void)
 
 {
-  gaia::AIMap_FlyPath::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_FlyPath::ctor_dtor((AIMap_FlyPath *)(*(int *)(unaff_EBP + -0x10) + 0x898));
   return;
 }
 
@@ -1757,7 +1801,9 @@ void Unwind_00e3ee88(void)
 void Unwind_00e3ee96(void)
 
 {
-  gaia::AIMap_GridPath::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_GridPath::ctor_dtor((AIMap_GridPath *)(*(int *)(unaff_EBP + -0x10) + 0x168));
   return;
 }
 
@@ -1768,7 +1814,9 @@ void Unwind_00e3ee96(void)
 void Unwind_00e3eea4(void)
 
 {
-  gaia::AIMap_NodePath::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_NodePath::ctor_dtor((AIMap_NodePath *)(*(int *)(unaff_EBP + -0x10) + 0x318));
   return;
 }
 
@@ -1779,7 +1827,9 @@ void Unwind_00e3eea4(void)
 void Unwind_00e3eeb2(void)
 
 {
-  gaia::AIMap_NodePath::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_NodePath::ctor_dtor((AIMap_NodePath *)(*(int *)(unaff_EBP + -0x10) + 0x500));
   return;
 }
 
@@ -1790,7 +1840,9 @@ void Unwind_00e3eeb2(void)
 void Unwind_00e3eec0(void)
 
 {
-  gaia::AIMap_GridPath::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_GridPath::ctor_dtor((AIMap_GridPath *)(*(int *)(unaff_EBP + -0x10) + 0x6e8));
   return;
 }
 
@@ -1823,7 +1875,9 @@ void Unwind_00e3ef20(void)
 void Unwind_00e3ef50(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x54));
   return;
 }
 
@@ -1834,7 +1888,9 @@ void Unwind_00e3ef50(void)
 void Unwind_00e3ef58(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x30));
   return;
 }
 
@@ -1863,7 +1919,9 @@ void Unwind_00e3ef80(void)
 void Unwind_00e3efb0(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6628));
   return;
 }
 
@@ -1874,7 +1932,9 @@ void Unwind_00e3efb0(void)
 void Unwind_00e3efbb(void)
 
 {
-  IO::Stream::ctor_dtor();
+  int unaff_EBP;
+  
+  IO::Stream::ctor_dtor((Stream *)(unaff_EBP + -0x6660));
   return;
 }
 
@@ -1956,7 +2016,9 @@ void Unwind_00e3f0d8(void)
 void Unwind_00e3f100(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6628));
   return;
 }
 
@@ -2037,7 +2099,9 @@ void Unwind_00e3f220(void)
 void Unwind_00e3f22b(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x1ac));
   return;
 }
 
@@ -2048,7 +2112,9 @@ void Unwind_00e3f22b(void)
 void Unwind_00e3f236(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x188));
   return;
 }
 
@@ -2059,7 +2125,9 @@ void Unwind_00e3f236(void)
 void Unwind_00e3f241(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x164));
   return;
 }
 
@@ -2070,7 +2138,9 @@ void Unwind_00e3f241(void)
 void Unwind_00e3f24c(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x140));
   return;
 }
 
@@ -2081,7 +2151,9 @@ void Unwind_00e3f24c(void)
 void Unwind_00e3f257(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0xfc));
   return;
 }
 
@@ -2103,7 +2175,9 @@ void Unwind_00e3f290(void)
 void Unwind_00e3f29b(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0xcc));
   return;
 }
 
@@ -2114,7 +2188,9 @@ void Unwind_00e3f29b(void)
 void Unwind_00e3f2a6(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x84));
   return;
 }
 
@@ -2125,7 +2201,9 @@ void Unwind_00e3f2a6(void)
 void Unwind_00e3f2b1(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0xa8));
   return;
 }
 
@@ -2136,7 +2214,9 @@ void Unwind_00e3f2b1(void)
 void Unwind_00e3f2bc(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x40));
   return;
 }
 
@@ -2147,7 +2227,9 @@ void Unwind_00e3f2bc(void)
 void Unwind_00e3f2f0(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x94));
   return;
 }
 
@@ -2158,7 +2240,9 @@ void Unwind_00e3f2f0(void)
 void Unwind_00e3f2fb(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -100));
   return;
 }
 
@@ -2180,7 +2264,9 @@ void Unwind_00e3f330(void)
 void Unwind_00e3f33b(void)
 
 {
-  gaia::AIMap_NodePath::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_NodePath::ctor_dtor((AIMap_NodePath *)(unaff_EBP + -0x940));
   return;
 }
 
@@ -2310,7 +2396,9 @@ void Unwind_00e3f440(void)
 void Unwind_00e3f470(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x58));
   return;
 }
 
@@ -2321,7 +2409,9 @@ void Unwind_00e3f470(void)
 void Unwind_00e3f478(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x88));
   return;
 }
 
@@ -2332,7 +2422,9 @@ void Unwind_00e3f478(void)
 void Unwind_00e3f4b0(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x7c));
   return;
 }
 
@@ -2343,7 +2435,9 @@ void Unwind_00e3f4b0(void)
 void Unwind_00e3f4b8(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x58));
   return;
 }
 
@@ -2354,7 +2448,9 @@ void Unwind_00e3f4b8(void)
 void Unwind_00e3f4f0(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x7c));
   return;
 }
 
@@ -2365,7 +2461,9 @@ void Unwind_00e3f4f0(void)
 void Unwind_00e3f4f8(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x58));
   return;
 }
 
@@ -2376,7 +2474,9 @@ void Unwind_00e3f4f8(void)
 void Unwind_00e3f530(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x7c));
   return;
 }
 
@@ -2387,7 +2487,9 @@ void Unwind_00e3f530(void)
 void Unwind_00e3f538(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x58));
   return;
 }
 
@@ -2398,7 +2500,9 @@ void Unwind_00e3f538(void)
 void Unwind_00e3f570(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x7c));
   return;
 }
 
@@ -2409,7 +2513,9 @@ void Unwind_00e3f570(void)
 void Unwind_00e3f578(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x58));
   return;
 }
 
@@ -2488,7 +2594,9 @@ void Unwind_00e3f681(void)
 void Unwind_00e3f68c(void)
 
 {
-  gaia::AIMap_GridPath::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_GridPath::ctor_dtor((AIMap_GridPath *)(unaff_EBP + -0x1c8));
   return;
 }
 
@@ -2532,7 +2640,9 @@ void Unwind_00e3f700(void)
 void Unwind_00e3f70b(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x1d8));
   return;
 }
 
@@ -2543,7 +2653,9 @@ void Unwind_00e3f70b(void)
 void Unwind_00e3f716(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x1fc));
   return;
 }
 
@@ -2554,7 +2666,9 @@ void Unwind_00e3f716(void)
 void Unwind_00e3f721(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x240));
   return;
 }
 
@@ -2607,7 +2721,9 @@ void Unwind_00e3f790(void)
 void Unwind_00e3f800(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x40));
   return;
 }
 
@@ -2618,7 +2734,9 @@ void Unwind_00e3f800(void)
 void Unwind_00e3f830(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x74));
   return;
 }
 
@@ -2673,7 +2791,9 @@ void Unwind_00e3f881(void)
 void Unwind_00e3f88c(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x6c));
   return;
 }
 
@@ -2695,7 +2815,9 @@ void Unwind_00e3f894(void)
 void Unwind_00e3f89f(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x90));
   return;
 }
 
@@ -2706,7 +2828,9 @@ void Unwind_00e3f89f(void)
 void Unwind_00e3f8aa(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x40));
   return;
 }
 
@@ -2786,7 +2910,9 @@ void Unwind_00e3f97b(void)
 void Unwind_00e3f9d0(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + 8));
   return;
 }
 
@@ -2918,7 +3044,9 @@ void Unwind_00e3faf0(void)
 void Unwind_00e3fafb(void)
 
 {
-  gaia::AIMap_GridPath::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_GridPath::ctor_dtor((AIMap_GridPath *)(unaff_EBP + -0x1bc));
   return;
 }
 
@@ -2951,7 +3079,9 @@ void Unwind_00e3fb40(void)
 void Unwind_00e3fb4b(void)
 
 {
-  gaia::AIMap_FlyPath::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_FlyPath::ctor_dtor((AIMap_FlyPath *)(unaff_EBP + -0x1bc));
   return;
 }
 
@@ -3140,7 +3270,9 @@ void Unwind_00e3fdc0(void)
 void Unwind_00e3fdf0(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x7c));
   return;
 }
 
@@ -3151,7 +3283,9 @@ void Unwind_00e3fdf0(void)
 void Unwind_00e3fdf8(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x58));
   return;
 }
 
@@ -3162,7 +3296,9 @@ void Unwind_00e3fdf8(void)
 void Unwind_00e3fe30(void)
 
 {
-  gaia::AIUtil_AStar::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIUtil_AStar::ctor_dtor(*(AIUtil_AStar **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3184,7 +3320,9 @@ void Unwind_00e3fe38(void)
 void Unwind_00e3fe70(void)
 
 {
-  gaia::AIUtil_AStar::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIUtil_AStar::ctor_dtor(*(AIUtil_AStar **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3206,7 +3344,9 @@ void Unwind_00e3fe78(void)
 void Unwind_00e3feb0(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0xa4));
   return;
 }
 
@@ -3217,7 +3357,9 @@ void Unwind_00e3feb0(void)
 void Unwind_00e3febb(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x80));
   return;
 }
 
@@ -3228,7 +3370,9 @@ void Unwind_00e3febb(void)
 void Unwind_00e3ff00(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x7c));
   return;
 }
 
@@ -3239,7 +3383,9 @@ void Unwind_00e3ff00(void)
 void Unwind_00e3ff08(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x58));
   return;
 }
 
@@ -3250,7 +3396,9 @@ void Unwind_00e3ff08(void)
 void Unwind_00e3ff40(void)
 
 {
-  gaia::AIUtil_AStar::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIUtil_AStar::ctor_dtor(*(AIUtil_AStar **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3272,7 +3420,9 @@ void Unwind_00e3ff48(void)
 void Unwind_00e3ff80(void)
 
 {
-  gaia::AIUtil_AStar::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIUtil_AStar::ctor_dtor(*(AIUtil_AStar **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -3294,7 +3444,9 @@ void Unwind_00e3ff88(void)
 void Unwind_00e3ffc0(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0xb8));
   return;
 }
 
@@ -3305,7 +3457,9 @@ void Unwind_00e3ffc0(void)
 void Unwind_00e3ffcb(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0xfc));
   return;
 }
 
@@ -3316,7 +3470,9 @@ void Unwind_00e3ffcb(void)
 void Unwind_00e3ffd6(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0xfc));
   return;
 }
 
@@ -3327,7 +3483,9 @@ void Unwind_00e3ffd6(void)
 void Unwind_00e3ffe1(void)
 
 {
-  gaia::AIMap_PositionInfo::ctor_dtor();
+  int unaff_EBP;
+  
+  gaia::AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)(unaff_EBP + -0x74));
   return;
 }
 
@@ -3918,7 +4076,9 @@ void Unwind_00e405eb(void)
 void Unwind_00e40620(void)
 
 {
-  IO::Stream::ctor_dtor();
+  int unaff_EBP;
+  
+  IO::Stream::ctor_dtor((Stream *)(unaff_EBP + -0x44));
   return;
 }
 
@@ -4018,7 +4178,9 @@ void Unwind_00e4074b(void)
 void Unwind_00e40780(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6628));
   return;
 }
 
@@ -4029,7 +4191,9 @@ void Unwind_00e40780(void)
 void Unwind_00e407c0(void)
 
 {
-  Adept::Entity::ctor_dtor();
+  int unaff_EBP;
+  
+  Adept::Entity::ctor_dtor(*(Entity **)(unaff_EBP + -0x18));
   return;
 }
 
@@ -4341,7 +4505,9 @@ void Unwind_00e40b1b(void)
 void Unwind_00e40b29(void)
 
 {
-  Connect::ParamErrorBase::ctor_dtor();
+  int unaff_EBP;
+  
+  Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)(unaff_EBP + -0x6628));
   return;
 }
 
@@ -5721,7 +5887,9 @@ void Unwind_00e41720(void)
 void Unwind_00e41750(void)
 
 {
-  Netlib::Bitstream::ctor_dtor();
+  int unaff_EBP;
+  
+  Netlib::Bitstream::ctor_dtor((Bitstream *)(unaff_EBP + -0x44));
   return;
 }
 

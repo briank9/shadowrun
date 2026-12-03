@@ -8,17 +8,20 @@ void List_ClearNodes(void)
 
 {
   int *piVar1;
-  int iVar2;
+  int *piVar2;
   int in_ECX;
   
   piVar1 = *(int **)(in_ECX + 4);
-  iVar2 = *piVar1;
+  piVar2 = (int *)*piVar1;
   *piVar1 = (int)piVar1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
   *(undefined4 *)(in_ECX + 8) = 0;
-  if (iVar2 != *(int *)(in_ECX + 4)) {
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(iVar2,DAT_011e86d8);
+  if (piVar2 != *(int **)(in_ECX + 4)) {
+    do {
+      piVar1 = (int *)*piVar2;
+      Mem_FreeOrRelease(piVar2,DAT_011e86d8);
+      piVar2 = piVar1;
+    } while (piVar1 != (int *)*(int *)(in_ECX + 4));
   }
   return;
 }
@@ -644,7 +647,6 @@ void std::bad_alloc::ctor_dtor(int param_1)
   if (*in_ECX != 0) {
     LVar2 = InterlockedDecrement((LONG *)(*in_ECX + -4));
     if (LVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*in_ECX + -4,DAT_011e86d8);
     }
   }
@@ -684,7 +686,6 @@ void std::bad_alloc::ctor_dtor(int param_1)
   if (*in_ECX != 0) {
     LVar1 = InterlockedDecrement((LONG *)(*in_ECX + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*in_ECX + -4,DAT_011e86d8);
     }
   }
@@ -1095,17 +1096,14 @@ void std::bad_alloc::ctor_dtor(char *param_1)
 
 // 00412130  sr::XUICommand::vf01
 
-void sr::XUICommand::vf01(byte param_1)
+XUICommand * __thiscall sr::XUICommand::vf01(XUICommand *this,byte param_2)
 
 {
-  undefined4 in_ECX;
-  
   ctor_dtor();
-  if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
+  if ((param_2 & 1) != 0) {
+    Mem_FreeOrRelease(this,DAT_011e86d8);
   }
-  return;
+  return this;
 }
 
 
@@ -1161,7 +1159,6 @@ void std::logic_error::vf00(byte param_1)
             ((basic_string<char,std::char_traits<char>,std::allocator<char>_> *)(in_ECX + 0xc));
   std::exception::~exception(in_ECX);
   if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
@@ -1182,7 +1179,6 @@ void std::length_error::vf00(byte param_1)
             ((basic_string<char,std::char_traits<char>,std::allocator<char>_> *)(in_ECX + 0xc));
   std::exception::~exception(in_ECX);
   if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
@@ -1203,7 +1199,6 @@ void std::out_of_range::vf00(byte param_1)
             ((basic_string<char,std::char_traits<char>,std::allocator<char>_> *)(in_ECX + 0xc));
   std::exception::~exception(in_ECX);
   if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
@@ -1229,57 +1224,50 @@ void Timer_InitQPC(void)
 
 // 00412530  CXuiModule::ctor_dtor
 
-void CXuiModule::ctor_dtor(void)
+CXuiModule * __thiscall CXuiModule::ctor_dtor(CXuiModule *this)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = vftable;
-  QueryPerformanceFrequency((LARGE_INTEGER *)(in_ECX + 8));
-  QueryPerformanceCounter((LARGE_INTEGER *)(in_ECX + 10));
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[6] = 0;
-  in_ECX[0xc] = 0;
-  in_ECX[0xd] = 0;
-  in_ECX[5] = 1;
-  return;
+  *(undefined ***)this = vftable;
+  QueryPerformanceFrequency((LARGE_INTEGER *)(this + 0x20));
+  QueryPerformanceCounter((LARGE_INTEGER *)(this + 0x28));
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x30) = 0;
+  *(undefined4 *)(this + 0x34) = 0;
+  *(undefined4 *)(this + 0x14) = 1;
+  return this;
 }
 
 
 
 // 00412570  CXuiModule::vf00
 
-void CXuiModule::vf00(byte param_1)
+CXuiModule * __thiscall CXuiModule::vf00(CXuiModule *this,byte param_2)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = vftable;
-  if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
+  *(undefined ***)this = vftable;
+  if ((param_2 & 1) != 0) {
+    Mem_FreeOrRelease(this,DAT_011e86d8);
   }
-  return;
+  return this;
 }
 
 
 
 // 00412620  Netlib::NetworkAddress::ctor_dtor
 
-void Netlib::NetworkAddress::ctor_dtor(void)
+void __thiscall Netlib::NetworkAddress::ctor_dtor(NetworkAddress *this)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = NetworkTrunkPortAddress::vftable;
-  *(undefined1 *)(in_ECX + 1) = 0;
-  in_ECX[0x11] = vftable;
-  *(undefined1 *)(in_ECX + 0x22) = 1;
-  *(undefined1 *)(in_ECX + 0x12) = 0;
-  in_ECX[0x2c] = 4;
-  in_ECX[0x2d] = 0x80000000;
+  *(undefined ***)this = NetworkTrunkPortAddress::vftable;
+  this[4] = (NetworkAddress)0x0;
+  *(undefined ***)(this + 0x44) = vftable;
+  this[0x88] = (NetworkAddress)0x1;
+  this[0x48] = (NetworkAddress)0x0;
+  *(undefined4 *)(this + 0xb0) = 4;
+  *(undefined4 *)(this + 0xb4) = 0x80000000;
   return;
 }
 
@@ -1385,19 +1373,19 @@ void Class_InitSlotDefaults(void)
 
 // 00412860  CXUIBaseSpinner::vf01
 
-undefined4 CXUIBaseSpinner::vf01(int param_1)
+undefined4 __thiscall CXUIBaseSpinner::vf01(undefined4 param_1,int param_2)
 
 {
   int iVar1;
   undefined4 uVar2;
   
-  iVar1 = *(int *)(param_1 + 4);
+  iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar2 = XuiControl_Create(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar2 = XuiControl_Create(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar2;
   }
   if (iVar1 == 0x7d8) {
-    uVar2 = Xui_QueryControlIntFlagOut(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar2 = Xui_QueryControlIntFlagOut(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar2;
   }
   if (iVar1 == 0x802) {
@@ -1405,7 +1393,7 @@ undefined4 CXUIBaseSpinner::vf01(int param_1)
     return uVar2;
   }
   if (iVar1 == 0) {
-    uVar2 = ListItem_UpdateFocusState(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar2 = ListItem_UpdateFocusState(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar2;
   }
   return 0;
@@ -1490,12 +1478,12 @@ undefined4 std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 *param_2)
 
 // 00412a10  CSRUnfocusedControl::vf01
 
-undefined4 CSRUnfocusedControl::vf01(int param_1)
+undefined4 __thiscall CSRUnfocusedControl::vf01(undefined4 param_1,int param_2)
 
 {
-  if (*(int *)(param_1 + 4) == 0xb) {
-    *(undefined4 *)(param_1 + 8) = 1;
-    **(undefined4 **)(param_1 + 0x10) = 0;
+  if (*(int *)(param_2 + 4) == 0xb) {
+    *(undefined4 *)(param_2 + 8) = 1;
+    **(undefined4 **)(param_2 + 0x10) = 0;
   }
   return 0;
 }
@@ -1504,32 +1492,31 @@ undefined4 CSRUnfocusedControl::vf01(int param_1)
 
 // 00412ac0  CTeam3ColumnList1::vf01
 
-void CTeam3ColumnList1::vf01(int param_1)
+void __thiscall CTeam3ColumnList1::vf01(CTeam3ColumnList1 *this,int param_2)
 
 {
   int iVar1;
   int *piVar2;
-  int *in_ECX;
   
-  iVar1 = *(int *)(param_1 + 4);
+  iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    (**(code **)(*in_ECX + 8))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0x7df) {
-    (**(code **)(*in_ECX + 0x10))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 0x10))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0x7e1) {
-    (**(code **)(*in_ECX + 0x14))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 0x14))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
-  if ((iVar1 == 0x7dc) && (**(int **)(param_1 + 0x10) == 0)) {
-    (**(code **)(*in_ECX + 0x18))(*(int **)(param_1 + 0x10),param_1 + 8);
+  if ((iVar1 == 0x7dc) && (**(int **)(param_2 + 0x10) == 0)) {
+    (**(code **)(*(int *)this + 0x18))(*(int **)(param_2 + 0x10),param_2 + 8);
     return;
   }
-  if ((iVar1 == 0xe) && (piVar2 = *(int **)(param_1 + 0x10), *piVar2 == 1)) {
-    (**(code **)(*in_ECX + 0xc))(piVar2[1],piVar2[3],param_1 + 8);
+  if ((iVar1 == 0xe) && (piVar2 = *(int **)(param_2 + 0x10), *piVar2 == 1)) {
+    (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
     return;
   }
   CTeamListBase::vf01();
@@ -1569,12 +1556,11 @@ undefined4 std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 *param_2)
 
 /* AI name (high): calls class dtor then frees memory */
 
-undefined4 CSRBasicTrainingLoading_ScalarDtor(int param_1)
+undefined4 CSRBasicTrainingLoading_ScalarDtor(CSRBasicTrainingLoading *param_1)
 
 {
-  if (param_1 != 0) {
-    CSRBasicTrainingLoading::ctor_dtor();
-                    /* WARNING: Subroutine does not return */
+  if (param_1 != (CSRBasicTrainingLoading *)0x0) {
+    CSRBasicTrainingLoading::ctor_dtor(param_1);
     Mem_FreeOrRelease(param_1,DAT_011e18b8);
   }
   return 0;
@@ -1609,46 +1595,45 @@ undefined4 std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 *param_2)
 
 // 00412dc0  CMapList::vf01
 
-undefined4 CMapList::vf01(int param_1)
+undefined4 __thiscall CMapList::vf01(CMapList *this,int param_2)
 
 {
   int iVar1;
   int *piVar2;
   undefined4 uVar3;
-  int *in_ECX;
   
-  iVar1 = *(int *)(param_1 + 4);
+  iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = Global_SetFromThis_011e316c(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = Global_SetFromThis_011e316c(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7df) {
-    uVar3 = Pool_SelectSlot(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = Pool_SelectSlot(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
-  if ((iVar1 == 0x7dc) && (**(int **)(param_1 + 0x10) == 0)) {
-    uVar3 = Obj_InitDefaultFlag(*(int **)(param_1 + 0x10),param_1 + 8);
+  if ((iVar1 == 0x7dc) && (**(int **)(param_2 + 0x10) == 0)) {
+    uVar3 = Obj_InitDefaultFlag(*(int **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = Selector_FindAndActivate(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = Selector_FindAndActivate(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*in_ECX + 0xc))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*in_ECX + 8))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x8000000) {
-    uVar3 = Ui_SelectListEntry(**(undefined4 **)(param_1 + 0x10),
-                               *(undefined1 *)(*(undefined4 **)(param_1 + 0x10) + 1),param_1 + 8);
+    uVar3 = Ui_SelectListEntry(**(undefined4 **)(param_2 + 0x10),
+                               *(undefined1 *)(*(undefined4 **)(param_2 + 0x10) + 1),param_2 + 8);
     return uVar3;
   }
   return 0;
@@ -1683,15 +1668,15 @@ undefined4 std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 *param_2)
 
 // 00412f10  CPrivateMatch_Setup_Advanced::ctor_dtor
 
-undefined4 CPrivateMatch_Setup_Advanced::ctor_dtor(undefined4 *param_1)
+undefined4 __thiscall
+CPrivateMatch_Setup_Advanced::ctor_dtor(undefined4 param_1,undefined4 *param_2)
 
 {
-  if (param_1 != (undefined4 *)0x0) {
-    *param_1 = vftable;
+  if (param_2 != (undefined4 *)0x0) {
+    *param_2 = vftable;
     Obj_ReleaseHandle0x78();
     DAT_011e3380 = 0;
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(param_1,DAT_011e18b8);
+    Mem_FreeOrRelease(param_2,DAT_011e18b8);
   }
   return 0;
 }
@@ -1750,84 +1735,83 @@ void Dtor_ClearVectorMembers(void)
 
 // 00413120  CSettings_Control_Xbox::vf01
 
-undefined4 CSettings_Control_Xbox::vf01(int param_1)
+undefined4 __thiscall CSettings_Control_Xbox::vf01(CSettings_Control_Xbox *this,int param_2)
 
 {
   int iVar1;
   int *piVar2;
   undefined4 uVar3;
-  int *in_ECX;
   
-  iVar1 = *(int *)(param_1 + 4);
+  iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = (**(code **)(*in_ECX + 8))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      uVar3 = (**(code **)(*in_ECX + 0x10))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      uVar3 = (**(code **)(*in_ECX + 0x14))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x1a) {
-    uVar3 = (**(code **)(*in_ECX + 0x18))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0) {
-    uVar3 = (**(code **)(*in_ECX + 0x1c))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x27) {
-    uVar3 = (**(code **)(*in_ECX + 0x20))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e6) {
-    uVar3 = (**(code **)(*in_ECX + 0x24))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*in_ECX + 0x28))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      uVar3 = (**(code **)(*in_ECX + 0x2c))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = (**(code **)(*in_ECX + 0xc))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x7ec) {
-    uVar3 = (**(code **)(*in_ECX + 0x30))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x1e) {
-    uVar3 = (**(code **)(*in_ECX + 0x34))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*in_ECX + 0x38))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xf) {
-    uVar3 = (**(code **)(*in_ECX + 0x3c))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x004132de. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (**(code **)(*in_ECX + 0x40))();
+    uVar3 = (**(code **)(*(int *)this + 0x40))();
     return uVar3;
   }
   return 0;
@@ -1837,103 +1821,101 @@ undefined4 CSettings_Control_Xbox::vf01(int param_1)
 
 // 004132f0  CSettings_Control_Xbox::ctor_dtor
 
-void CSettings_Control_Xbox::ctor_dtor(byte param_1)
+CSettings_Control_Xbox * __thiscall
+CSettings_Control_Xbox::ctor_dtor(CSettings_Control_Xbox *this,byte param_2)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = vftable;
+  *(undefined ***)this = vftable;
   DAT_011e73e0 = 0;
   Dtor_ClearVectorMembers();
-  if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(in_ECX,DAT_011e18b8);
+  if ((param_2 & 1) != 0) {
+    Mem_FreeOrRelease(this,DAT_011e18b8);
   }
-  return;
+  return this;
 }
 
 
 
 // 00413350  CSettings_Control_Xbox_Advanced::vf01
 
-undefined4 CSettings_Control_Xbox_Advanced::vf01(int param_1)
+undefined4 __thiscall
+CSettings_Control_Xbox_Advanced::vf01(CSettings_Control_Xbox_Advanced *this,int param_2)
 
 {
   int iVar1;
   int *piVar2;
   undefined4 uVar3;
-  int *in_ECX;
   
-  iVar1 = *(int *)(param_1 + 4);
+  iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = (**(code **)(*in_ECX + 8))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      uVar3 = (**(code **)(*in_ECX + 0x10))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      uVar3 = (**(code **)(*in_ECX + 0x14))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x1a) {
-    uVar3 = (**(code **)(*in_ECX + 0x18))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0) {
-    uVar3 = (**(code **)(*in_ECX + 0x1c))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x27) {
-    uVar3 = (**(code **)(*in_ECX + 0x20))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e6) {
-    uVar3 = (**(code **)(*in_ECX + 0x24))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*in_ECX + 0x28))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      uVar3 = (**(code **)(*in_ECX + 0x2c))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = (**(code **)(*in_ECX + 0xc))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x7ec) {
-    uVar3 = (**(code **)(*in_ECX + 0x30))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x1e) {
-    uVar3 = (**(code **)(*in_ECX + 0x34))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*in_ECX + 0x38))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xf) {
-    uVar3 = (**(code **)(*in_ECX + 0x3c))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x0041350e. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (**(code **)(*in_ECX + 0x40))();
+    uVar3 = (**(code **)(*(int *)this + 0x40))();
     return uVar3;
   }
   return 0;
@@ -1943,103 +1925,101 @@ undefined4 CSettings_Control_Xbox_Advanced::vf01(int param_1)
 
 // 00413520  CSettings_Control_Xbox_Advanced::ctor_dtor
 
-void CSettings_Control_Xbox_Advanced::ctor_dtor(byte param_1)
+CSettings_Control_Xbox_Advanced * __thiscall
+CSettings_Control_Xbox_Advanced::ctor_dtor(CSettings_Control_Xbox_Advanced *this,byte param_2)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = vftable;
+  *(undefined ***)this = vftable;
   DAT_011e75f0 = 0;
   Dtor_ClearVectorMembers();
-  if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(in_ECX,DAT_011e18b8);
+  if ((param_2 & 1) != 0) {
+    Mem_FreeOrRelease(this,DAT_011e18b8);
   }
-  return;
+  return this;
 }
 
 
 
 // 00413580  CSettings_Control_Xbox_Buttons::vf01
 
-undefined4 CSettings_Control_Xbox_Buttons::vf01(int param_1)
+undefined4 __thiscall
+CSettings_Control_Xbox_Buttons::vf01(CSettings_Control_Xbox_Buttons *this,int param_2)
 
 {
   int iVar1;
   int *piVar2;
   undefined4 uVar3;
-  int *in_ECX;
   
-  iVar1 = *(int *)(param_1 + 4);
+  iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = (**(code **)(*in_ECX + 8))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      uVar3 = (**(code **)(*in_ECX + 0x10))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      uVar3 = (**(code **)(*in_ECX + 0x14))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x1a) {
-    uVar3 = (**(code **)(*in_ECX + 0x18))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0) {
-    uVar3 = (**(code **)(*in_ECX + 0x1c))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x27) {
-    uVar3 = (**(code **)(*in_ECX + 0x20))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e6) {
-    uVar3 = (**(code **)(*in_ECX + 0x24))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*in_ECX + 0x28))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      uVar3 = (**(code **)(*in_ECX + 0x2c))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = (**(code **)(*in_ECX + 0xc))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x7ec) {
-    uVar3 = (**(code **)(*in_ECX + 0x30))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x1e) {
-    uVar3 = (**(code **)(*in_ECX + 0x34))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*in_ECX + 0x38))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xf) {
-    uVar3 = (**(code **)(*in_ECX + 0x3c))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x0041373e. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (**(code **)(*in_ECX + 0x40))();
+    uVar3 = (**(code **)(*(int *)this + 0x40))();
     return uVar3;
   }
   return 0;
@@ -2049,103 +2029,101 @@ undefined4 CSettings_Control_Xbox_Buttons::vf01(int param_1)
 
 // 00413750  CSettings_Control_Xbox_Buttons::ctor_dtor
 
-void CSettings_Control_Xbox_Buttons::ctor_dtor(byte param_1)
+CSettings_Control_Xbox_Buttons * __thiscall
+CSettings_Control_Xbox_Buttons::ctor_dtor(CSettings_Control_Xbox_Buttons *this,byte param_2)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = vftable;
+  *(undefined ***)this = vftable;
   DAT_011e7800 = 0;
   Dtor_ClearVectorMembers();
-  if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(in_ECX,DAT_011e18b8);
+  if ((param_2 & 1) != 0) {
+    Mem_FreeOrRelease(this,DAT_011e18b8);
   }
-  return;
+  return this;
 }
 
 
 
 // 004137b0  CSettings_Control_Xbox_Thumbsticks::vf01
 
-undefined4 CSettings_Control_Xbox_Thumbsticks::vf01(int param_1)
+undefined4 __thiscall
+CSettings_Control_Xbox_Thumbsticks::vf01(CSettings_Control_Xbox_Thumbsticks *this,int param_2)
 
 {
   int iVar1;
   int *piVar2;
   undefined4 uVar3;
-  int *in_ECX;
   
-  iVar1 = *(int *)(param_1 + 4);
+  iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = (**(code **)(*in_ECX + 8))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      uVar3 = (**(code **)(*in_ECX + 0x10))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      uVar3 = (**(code **)(*in_ECX + 0x14))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x1a) {
-    uVar3 = (**(code **)(*in_ECX + 0x18))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0) {
-    uVar3 = (**(code **)(*in_ECX + 0x1c))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x27) {
-    uVar3 = (**(code **)(*in_ECX + 0x20))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e6) {
-    uVar3 = (**(code **)(*in_ECX + 0x24))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*in_ECX + 0x28))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      uVar3 = (**(code **)(*in_ECX + 0x2c))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = (**(code **)(*in_ECX + 0xc))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x7ec) {
-    uVar3 = (**(code **)(*in_ECX + 0x30))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x1e) {
-    uVar3 = (**(code **)(*in_ECX + 0x34))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*in_ECX + 0x38))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xf) {
-    uVar3 = (**(code **)(*in_ECX + 0x3c))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x0041396e. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (**(code **)(*in_ECX + 0x40))();
+    uVar3 = (**(code **)(*(int *)this + 0x40))();
     return uVar3;
   }
   return 0;
@@ -2155,19 +2133,17 @@ undefined4 CSettings_Control_Xbox_Thumbsticks::vf01(int param_1)
 
 // 00413980  CSettings_Control_Xbox_Thumbsticks::ctor_dtor
 
-void CSettings_Control_Xbox_Thumbsticks::ctor_dtor(byte param_1)
+CSettings_Control_Xbox_Thumbsticks * __thiscall
+CSettings_Control_Xbox_Thumbsticks::ctor_dtor(CSettings_Control_Xbox_Thumbsticks *this,byte param_2)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = vftable;
+  *(undefined ***)this = vftable;
   DAT_011e7a10 = 0;
   Dtor_ClearVectorMembers();
-  if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(in_ECX,DAT_011e18b8);
+  if ((param_2 & 1) != 0) {
+    Mem_FreeOrRelease(this,DAT_011e18b8);
   }
-  return;
+  return this;
 }
 
 
@@ -2224,15 +2200,14 @@ undefined4 std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 *param_2)
 
 // 00413b60  CPublicMatch_Connecting::ctor_dtor
 
-undefined4 CPublicMatch_Connecting::ctor_dtor(undefined4 *param_1)
+undefined4 __thiscall CPublicMatch_Connecting::ctor_dtor(undefined4 param_1,undefined4 *param_2)
 
 {
-  if (param_1 != (undefined4 *)0x0) {
-    *param_1 = vftable;
+  if (param_2 != (undefined4 *)0x0) {
+    *param_2 = vftable;
     Release_XuiHandles();
     DAT_011e4614 = 0;
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(param_1,DAT_011e18b8);
+    Mem_FreeOrRelease(param_2,DAT_011e18b8);
   }
   return 0;
 }
@@ -2299,7 +2274,6 @@ void Obj_FreeAtOffset8(void)
   int in_ECX;
   
   if (*(int *)(in_ECX + 8) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(int *)(in_ECX + 8),DAT_011e86d8);
   }
   return;
@@ -2317,7 +2291,6 @@ void FreeField0x08_IfSet(void)
   int in_ECX;
   
   if (*(int *)(in_ECX + 8) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(int *)(in_ECX + 8),DAT_011e86d8);
   }
   return;
@@ -2354,12 +2327,11 @@ undefined4 std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 *param_2)
 
 /* AI name (med): calls CAsserts dtor then free helper */
 
-undefined4 CAsserts_DestroyAndFree(int param_1)
+undefined4 CAsserts_DestroyAndFree(CAsserts *param_1)
 
 {
-  if (param_1 != 0) {
-    CAsserts::ctor_dtor();
-                    /* WARNING: Subroutine does not return */
+  if (param_1 != (CAsserts *)0x0) {
+    CAsserts::ctor_dtor(param_1);
     Mem_FreeOrRelease(param_1,DAT_011e18b8);
   }
   return 0;
@@ -2371,12 +2343,11 @@ undefined4 CAsserts_DestroyAndFree(int param_1)
 
 /* AI name (med): Calls FinalLoading dtor then frees via delete helper */
 
-undefined4 FinalLoading_ScalarDtor(int param_1)
+undefined4 FinalLoading_ScalarDtor(FinalLoading *param_1)
 
 {
-  if (param_1 != 0) {
-    FinalLoading::ctor_dtor();
-                    /* WARNING: Subroutine does not return */
+  if (param_1 != (FinalLoading *)0x0) {
+    FinalLoading::ctor_dtor(param_1);
     Mem_FreeOrRelease(param_1,DAT_011e18b8);
   }
   return 0;
@@ -2388,12 +2359,11 @@ undefined4 FinalLoading_ScalarDtor(int param_1)
 
 /* AI name (high): Destructs CStatsList then frees object */
 
-undefined4 CStatsList_Destroy(int param_1)
+undefined4 CStatsList_Destroy(CStatsList *param_1)
 
 {
-  if (param_1 != 0) {
-    CStatsList::ctor_dtor();
-                    /* WARNING: Subroutine does not return */
+  if (param_1 != (CStatsList *)0x0) {
+    CStatsList::ctor_dtor(param_1);
     Mem_FreeOrRelease(param_1,DAT_011e86d8);
   }
   return 0;
@@ -2403,15 +2373,14 @@ undefined4 CStatsList_Destroy(int param_1)
 
 // 00413e50  CPreLobby::ctor_dtor
 
-undefined4 CPreLobby::ctor_dtor(undefined4 *param_1)
+undefined4 __thiscall CPreLobby::ctor_dtor(undefined4 param_1,undefined4 *param_2)
 
 {
-  if (param_1 != (undefined4 *)0x0) {
-    *param_1 = vftable;
+  if (param_2 != (undefined4 *)0x0) {
+    *param_2 = vftable;
     DAT_011e5918 = 0;
-    Registry_MarkEntryLocked(param_1[1],0x3ef);
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(param_1,DAT_011e18b8);
+    Registry_MarkEntryLocked(param_2[1],0x3ef);
+    Mem_FreeOrRelease(param_2,DAT_011e18b8);
   }
   return 0;
 }
@@ -2420,15 +2389,14 @@ undefined4 CPreLobby::ctor_dtor(undefined4 *param_1)
 
 // 00413f40  Vignette1::ctor_dtor
 
-undefined4 Vignette1::ctor_dtor(undefined4 *param_1)
+undefined4 __thiscall Vignette1::ctor_dtor(undefined4 param_1,BaseVignette *param_2)
 
 {
-  if (param_1 != (undefined4 *)0x0) {
-    *param_1 = vftable;
+  if (param_2 != (BaseVignette *)0x0) {
+    *(undefined ***)param_2 = vftable;
     DAT_011e6764 = 0;
-    BaseVignette::ctor_dtor();
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(param_1,DAT_011e18b8);
+    BaseVignette::ctor_dtor(param_2);
+    Mem_FreeOrRelease(param_2,DAT_011e18b8);
   }
   return 0;
 }
@@ -2437,15 +2405,14 @@ undefined4 Vignette1::ctor_dtor(undefined4 *param_1)
 
 // 00413f80  Vignette2::ctor_dtor
 
-undefined4 Vignette2::ctor_dtor(undefined4 *param_1)
+undefined4 __thiscall Vignette2::ctor_dtor(undefined4 param_1,BaseVignette *param_2)
 
 {
-  if (param_1 != (undefined4 *)0x0) {
-    *param_1 = vftable;
+  if (param_2 != (BaseVignette *)0x0) {
+    *(undefined ***)param_2 = vftable;
     DAT_011e6768 = 0;
-    BaseVignette::ctor_dtor();
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(param_1,DAT_011e18b8);
+    BaseVignette::ctor_dtor(param_2);
+    Mem_FreeOrRelease(param_2,DAT_011e18b8);
   }
   return 0;
 }
@@ -2454,15 +2421,14 @@ undefined4 Vignette2::ctor_dtor(undefined4 *param_1)
 
 // 00413fc0  Vignette3::ctor_dtor
 
-undefined4 Vignette3::ctor_dtor(undefined4 *param_1)
+undefined4 __thiscall Vignette3::ctor_dtor(undefined4 param_1,BaseVignette *param_2)
 
 {
-  if (param_1 != (undefined4 *)0x0) {
-    *param_1 = vftable;
+  if (param_2 != (BaseVignette *)0x0) {
+    *(undefined ***)param_2 = vftable;
     DAT_011e676c = 0;
-    BaseVignette::ctor_dtor();
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(param_1,DAT_011e18b8);
+    BaseVignette::ctor_dtor(param_2);
+    Mem_FreeOrRelease(param_2,DAT_011e18b8);
   }
   return 0;
 }
@@ -2471,15 +2437,14 @@ undefined4 Vignette3::ctor_dtor(undefined4 *param_1)
 
 // 00414000  Vignette4::ctor_dtor
 
-undefined4 Vignette4::ctor_dtor(undefined4 *param_1)
+undefined4 __thiscall Vignette4::ctor_dtor(undefined4 param_1,BaseVignette *param_2)
 
 {
-  if (param_1 != (undefined4 *)0x0) {
-    *param_1 = vftable;
+  if (param_2 != (BaseVignette *)0x0) {
+    *(undefined ***)param_2 = vftable;
     DAT_011e6770 = 0;
-    BaseVignette::ctor_dtor();
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(param_1,DAT_011e18b8);
+    BaseVignette::ctor_dtor(param_2);
+    Mem_FreeOrRelease(param_2,DAT_011e18b8);
   }
   return 0;
 }
@@ -2488,15 +2453,14 @@ undefined4 Vignette4::ctor_dtor(undefined4 *param_1)
 
 // 00414040  Vignette5::ctor_dtor
 
-undefined4 Vignette5::ctor_dtor(undefined4 *param_1)
+undefined4 __thiscall Vignette5::ctor_dtor(undefined4 param_1,BaseVignette *param_2)
 
 {
-  if (param_1 != (undefined4 *)0x0) {
-    *param_1 = vftable;
+  if (param_2 != (BaseVignette *)0x0) {
+    *(undefined ***)param_2 = vftable;
     DAT_011e6774 = 0;
-    BaseVignette::ctor_dtor();
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(param_1,DAT_011e18b8);
+    BaseVignette::ctor_dtor(param_2);
+    Mem_FreeOrRelease(param_2,DAT_011e18b8);
   }
   return 0;
 }
@@ -2505,15 +2469,14 @@ undefined4 Vignette5::ctor_dtor(undefined4 *param_1)
 
 // 00414080  Vignette6::ctor_dtor
 
-undefined4 Vignette6::ctor_dtor(undefined4 *param_1)
+undefined4 __thiscall Vignette6::ctor_dtor(undefined4 param_1,BaseVignette *param_2)
 
 {
-  if (param_1 != (undefined4 *)0x0) {
-    *param_1 = vftable;
+  if (param_2 != (BaseVignette *)0x0) {
+    *(undefined ***)param_2 = vftable;
     DAT_011e6778 = 0;
-    BaseVignette::ctor_dtor();
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(param_1,DAT_011e18b8);
+    BaseVignette::ctor_dtor(param_2);
+    Mem_FreeOrRelease(param_2,DAT_011e18b8);
   }
   return 0;
 }
@@ -2531,7 +2494,6 @@ void CSRScoreBoardList_Destroy(byte param_1)
   
   XUI::CSRScoreBoardList::ctor_dtor();
   if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
@@ -2550,7 +2512,6 @@ void CSRScoreBoardList_ScalarDtor(byte param_1)
   
   XUI::CSRScoreBoardList::ctor_dtor();
   if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
@@ -2566,7 +2527,8 @@ undefined4 CSRSmartlinkHUD_Create(undefined4 param_1,int *param_2)
 
 {
   uint uVar1;
-  int iVar2;
+  CSRSmartlinkHUD *pCVar2;
+  int iVar3;
   undefined4 local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -2577,13 +2539,13 @@ undefined4 CSRSmartlinkHUD_Create(undefined4 param_1,int *param_2)
   uVar1 = DAT_01106d90 ^ (int)register0x00000010 - 0x10U;
   ExceptionList = &local_c;
   *param_2 = 0;
-  iVar2 = Mem_AllocWithTlsHeap(0xb0,DAT_011e18b8);
+  pCVar2 = (CSRSmartlinkHUD *)Mem_AllocWithTlsHeap(0xb0,DAT_011e18b8);
   local_4 = 0;
-  if (iVar2 != 0) {
-    iVar2 = CSRSmartlinkHUD::ctor_dtor(uVar1);
-    if (iVar2 != 0) {
-      *(undefined4 *)(iVar2 + 4) = param_1;
-      *param_2 = iVar2;
+  if (pCVar2 != (CSRSmartlinkHUD *)0x0) {
+    iVar3 = CSRSmartlinkHUD::ctor_dtor(pCVar2,uVar1);
+    if (iVar3 != 0) {
+      *(undefined4 *)(iVar3 + 4) = param_1;
+      *param_2 = iVar3;
       ExceptionList = local_c;
       return 0;
     }
@@ -2596,11 +2558,12 @@ undefined4 CSRSmartlinkHUD_Create(undefined4 param_1,int *param_2)
 
 // 00414210  CSRPauseMenu::ctor_dtor
 
-undefined4 CSRPauseMenu::ctor_dtor(undefined4 param_1,undefined4 *param_2)
+undefined4 __thiscall
+CSRPauseMenu::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
 
 {
   uint uVar1;
-  undefined4 *puVar2;
+  CSRInGameScene *pCVar2;
   undefined4 local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -2610,27 +2573,27 @@ undefined4 CSRPauseMenu::ctor_dtor(undefined4 param_1,undefined4 *param_2)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (int)register0x00000010 - 0x18U;
   ExceptionList = &local_c;
-  *param_2 = 0;
-  puVar2 = (undefined4 *)Mem_AllocWithTlsHeap(0x84,DAT_011e18b8);
+  *param_3 = 0;
+  pCVar2 = (CSRInGameScene *)Mem_AllocWithTlsHeap(0x84,DAT_011e18b8);
   local_4 = 0;
-  if (puVar2 == (undefined4 *)0x0) {
+  if (pCVar2 == (CSRInGameScene *)0x0) {
     ExceptionList = local_c;
     return 0x8007000e;
   }
-  CSRInGameScene::ctor_dtor(uVar1);
-  *puVar2 = vftable;
-  puVar2[0x16] = 0;
-  puVar2[0x17] = 0;
-  puVar2[0x18] = 0;
-  puVar2[0x19] = 0;
-  puVar2[0x1a] = 0;
-  puVar2[0x1b] = 0;
-  puVar2[0x1c] = 0;
-  puVar2[0x1d] = 0;
-  puVar2[0x1e] = 0;
-  puVar2[0x1f] = 0;
-  puVar2[1] = param_1;
-  *param_2 = puVar2;
+  CSRInGameScene::ctor_dtor(pCVar2,uVar1);
+  *(undefined ***)pCVar2 = vftable;
+  *(undefined4 *)(pCVar2 + 0x58) = 0;
+  *(undefined4 *)(pCVar2 + 0x5c) = 0;
+  *(undefined4 *)(pCVar2 + 0x60) = 0;
+  *(undefined4 *)(pCVar2 + 100) = 0;
+  *(undefined4 *)(pCVar2 + 0x68) = 0;
+  *(undefined4 *)(pCVar2 + 0x6c) = 0;
+  *(undefined4 *)(pCVar2 + 0x70) = 0;
+  *(undefined4 *)(pCVar2 + 0x74) = 0;
+  *(undefined4 *)(pCVar2 + 0x78) = 0;
+  *(undefined4 *)(pCVar2 + 0x7c) = 0;
+  *(undefined4 *)(pCVar2 + 4) = param_2;
+  *param_3 = pCVar2;
   ExceptionList = local_c;
   return 0;
 }
@@ -2646,9 +2609,9 @@ uint GetShellTestState(void)
 {
   int iVar1;
   
-  if ((((&DAT_011e8cf4)[(DAT_011e18b4 & 0xffff) * 2] == DAT_011e18b4) &&
-      ((&DAT_011e8cf0)[(DAT_011e18b4 & 0xffff) * 2] != 0)) || (DAT_01279030 == 0)) {
-    return (&DAT_011e8cf4)[(DAT_011e18b4 & 0xffff) * 2] & 0xffffff00;
+  if ((((&g_HandleTable_check)[(DAT_011e18b4 & 0xffff) * 2] == DAT_011e18b4) &&
+      ((&g_HandleTable)[(DAT_011e18b4 & 0xffff) * 2] != 0)) || (DAT_01279030 == 0)) {
+    return (&g_HandleTable_check)[(DAT_011e18b4 & 0xffff) * 2] & 0xffffff00;
   }
   iVar1 = Audio_PostPlayEventName(L"shell_test",0);
   if (iVar1 == 0) {
@@ -2931,7 +2894,7 @@ LAB_00414829:
 
 // 004148a0  Netlib::UserIdentifier::ctor_dtor
 
-undefined4 Netlib::UserIdentifier::ctor_dtor(int param_1)
+undefined4 __thiscall Netlib::UserIdentifier::ctor_dtor(undefined4 param_1,int param_2)
 
 {
   char cVar1;
@@ -2954,10 +2917,10 @@ undefined4 Netlib::UserIdentifier::ctor_dtor(int param_1)
       (*(int *)(*(int *)(DAT_011b63d8 + 0x70) + 0x54) != 0x37)))) {
     AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_5e + -6));
     uStack_4 = 0;
-    if ((*(int *)(DAT_01279fd8 + 0x24 + param_1 * 4) != 0) && (3 < *(uint *)(DAT_01279fd8 + 0x2d0)))
+    if ((*(int *)(DAT_01279fd8 + param_2 * 4 + 0x24) != 0) && (3 < *(uint *)(DAT_01279fd8 + 0x2d0)))
     {
-      ctor_dtor(&param_1);
-      cVar1 = Obj_IsStateTwoForIndex(&param_1);
+      ctor_dtor(DAT_01279fd8,&param_2);
+      cVar1 = Obj_IsStateTwoForIndex(&param_2);
       if (cVar1 == '\0') {
         std::bad_alloc::ctor_dtor(0,0x2d);
       }
@@ -2990,8 +2953,9 @@ void Class_FreeMember4AndExit(void)
   int in_ECX;
   
   List_ClearNodes();
-                    /* WARNING: Subroutine does not return */
   Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 4),DAT_011e86d8);
+  *(undefined4 *)(in_ECX + 4) = 0;
+  return;
 }
 
 
@@ -3066,13 +3030,19 @@ void List_MoveNodeToFront(int param_1)
 
 /* AI name (med): Recursive tree node destruction via free */
 
-void RbTree_DestroySubtree(int param_1)
+void RbTree_DestroySubtree(int *param_1)
 
 {
-  if (*(char *)(param_1 + 0x21) == '\0') {
-    RbTree_DestroySubtree(*(undefined4 *)(param_1 + 8));
-                    /* WARNING: Subroutine does not return */
+  char cVar1;
+  int *piVar2;
+  
+  cVar1 = *(char *)((int)param_1 + 0x21);
+  while (cVar1 == '\0') {
+    RbTree_DestroySubtree(param_1[2]);
+    piVar2 = (int *)*param_1;
     Mem_FreeOrRelease(param_1,DAT_011e86d8);
+    param_1 = piVar2;
+    cVar1 = *(char *)((int)piVar2 + 0x21);
   }
   return;
 }
@@ -3161,25 +3131,24 @@ void Wrap_TreeIterNext_00415020(void)
 
 // 004150b0  sr::XUICommand::ctor_dtor
 
-void sr::XUICommand::ctor_dtor(int param_1)
+XUICommand * __thiscall sr::XUICommand::ctor_dtor(XUICommand *this,int param_2)
 
 {
   int iVar1;
-  undefined4 *in_ECX;
   
-  *in_ECX = vftable;
-  in_ECX[1] = *(undefined4 *)(param_1 + 4);
-  in_ECX[2] = *(undefined4 *)(param_1 + 8);
-  *in_ECX = XUIAlertCommand::vftable;
-  in_ECX[3] = *(undefined4 *)(param_1 + 0xc);
-  in_ECX[4] = *(undefined4 *)(param_1 + 0x10);
-  iVar1 = *(int *)(param_1 + 0x14);
-  in_ECX[5] = iVar1;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 4) = *(undefined4 *)(param_2 + 4);
+  *(undefined4 *)(this + 8) = *(undefined4 *)(param_2 + 8);
+  *(undefined ***)this = XUIAlertCommand::vftable;
+  *(undefined4 *)(this + 0xc) = *(undefined4 *)(param_2 + 0xc);
+  *(undefined4 *)(this + 0x10) = *(undefined4 *)(param_2 + 0x10);
+  iVar1 = *(int *)(param_2 + 0x14);
+  *(int *)(this + 0x14) = iVar1;
   if (iVar1 != 0) {
     InterlockedIncrement((LONG *)(iVar1 + -4));
   }
-  in_ECX[6] = *(undefined4 *)(param_1 + 0x18);
-  return;
+  *(undefined4 *)(this + 0x18) = *(undefined4 *)(param_2 + 0x18);
+  return this;
 }
 
 
@@ -3197,12 +3166,10 @@ void RefStr_ReleaseDelete(byte param_1)
   if (*in_ECX != 0) {
     LVar1 = InterlockedDecrement((LONG *)(*in_ECX + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*in_ECX + -4,DAT_011e86d8);
     }
   }
   if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
@@ -3223,12 +3190,10 @@ void CowString_ReleaseOptFree(byte param_1)
   if (*in_ECX != 0) {
     LVar1 = InterlockedDecrement((LONG *)(*in_ECX + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*in_ECX + -4,DAT_011e86d8);
     }
   }
   if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
@@ -3249,14 +3214,12 @@ void SharedRefPair_Release(void)
   if (in_ECX[1] != 0) {
     LVar1 = InterlockedDecrement((LONG *)(in_ECX[1] + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(in_ECX[1] + -4,DAT_011e86d8);
     }
   }
   if (*in_ECX != 0) {
     LVar1 = InterlockedDecrement((LONG *)(*in_ECX + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*in_ECX + -4,DAT_011e86d8);
     }
   }
@@ -3267,12 +3230,13 @@ void SharedRefPair_Release(void)
 
 // 00415260  sr::XUIAlertCommand::ctor_dtor
 
-void sr::XUIAlertCommand::ctor_dtor
-               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 *param_4)
+XUIAlertCommand * __thiscall
+sr::XUIAlertCommand::ctor_dtor
+          (XUIAlertCommand *this,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+          undefined4 *param_5)
 
 {
   void *pvVar1;
-  undefined4 *in_ECX;
   void *local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -3281,22 +3245,22 @@ void sr::XUIAlertCommand::ctor_dtor
   puStack_8 = &LAB_00e2aa93;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  in_ECX[1] = 0x1c;
-  in_ECX[2] = 4;
-  *in_ECX = vftable;
-  in_ECX[5] = 0;
-  in_ECX[3] = param_1;
+  *(undefined4 *)(this + 4) = 0x1c;
+  *(undefined4 *)(this + 8) = 4;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0xc) = param_2;
   local_4 = 1;
-  in_ECX[4] = param_2;
-  if (param_4 == (undefined4 *)0x0) {
-    in_ECX[6] = param_3;
+  *(undefined4 *)(this + 0x10) = param_3;
+  if (param_5 == (undefined4 *)0x0) {
+    *(undefined4 *)(this + 0x18) = param_4;
     ExceptionList = pvVar1;
-    return;
+    return this;
   }
-  std::bad_alloc::ctor_dtor(*param_4);
-  in_ECX[6] = param_3;
+  std::bad_alloc::ctor_dtor(*param_5);
+  *(undefined4 *)(this + 0x18) = param_4;
   ExceptionList = local_c;
-  return;
+  return this;
 }
 
 
@@ -3332,7 +3296,6 @@ void XUICommand_Dtor(void)
   if (*(int *)(in_ECX + 0x14) != 0) {
     LVar1 = InterlockedDecrement((LONG *)(*(int *)(in_ECX + 0x14) + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*(int *)(in_ECX + 0x14) + -4,DAT_011e86d8);
     }
   }
@@ -3355,7 +3318,6 @@ void StrRef_Release(void)
   if (*in_ECX != 0) {
     LVar1 = InterlockedDecrement((LONG *)(*in_ECX + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*in_ECX + -4,DAT_011e86d8);
     }
   }
@@ -3394,23 +3356,25 @@ void Class_InitVectorMembers(void)
 
 // 004154f0  CSRListItem::vf01
 
-undefined4 CSRListItem::vf01(int param_1)
+undefined4 __thiscall CSRListItem::vf01(CSRListItem *this,int param_2)
 
 {
   int iVar1;
   undefined4 uVar2;
   
-  iVar1 = *(int *)(param_1 + 4);
+  iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0xb) {
-    uVar2 = Stub_ReturnZero(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar2 = Stub_ReturnZero(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar2;
   }
   if (iVar1 == 0x22) {
-    uVar2 = CSRBaseButton::vf02_dup(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar2 = CSRBaseButton::vf02_dup
+                      ((CSRBaseButton *)this,*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar2;
   }
   if (iVar1 == 0x23) {
-    uVar2 = CSRBaseButton::vf03_dup(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar2 = CSRBaseButton::vf03_dup
+                      ((CSRBaseButton *)this,*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar2;
   }
   if (iVar1 == 0x802) {
@@ -3435,7 +3399,6 @@ void ReleaseSharedString_Off8(void)
   if (*(int *)(in_ECX + 8) != 0) {
     LVar1 = InterlockedDecrement((LONG *)(*(int *)(in_ECX + 8) + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*(int *)(in_ECX + 8) + -4,DAT_011e86d8);
     }
   }
@@ -3446,18 +3409,17 @@ void ReleaseSharedString_Off8(void)
 
 // 004155a0  CSRBaseButton::vf01
 
-undefined4 CSRBaseButton::vf01(int param_1)
+undefined4 __thiscall CSRBaseButton::vf01(CSRBaseButton *this,int param_2)
 
 {
   undefined4 uVar1;
-  int *in_ECX;
   
-  if (*(int *)(param_1 + 4) == 0x22) {
-    uVar1 = (**(code **)(*in_ECX + 8))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+  if (*(int *)(param_2 + 4) == 0x22) {
+    uVar1 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar1;
   }
-  if (*(int *)(param_1 + 4) == 0x23) {
-    uVar1 = (**(code **)(*in_ECX + 0xc))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+  if (*(int *)(param_2 + 4) == 0x23) {
+    uVar1 = (**(code **)(*(int *)this + 0xc))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar1;
   }
   return 0;
@@ -3478,7 +3440,6 @@ void RefBuf_ReleaseAt8(void)
   if (*(int *)(in_ECX + 8) != 0) {
     LVar1 = InterlockedDecrement((LONG *)(*(int *)(in_ECX + 8) + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*(int *)(in_ECX + 8) + -4,DAT_011e86d8);
     }
   }
@@ -3500,7 +3461,6 @@ void RefBuf_ReleaseAt8B(void)
   if (*(int *)(in_ECX + 8) != 0) {
     LVar1 = InterlockedDecrement((LONG *)(*(int *)(in_ECX + 8) + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*(int *)(in_ECX + 8) + -4,DAT_011e86d8);
     }
   }
@@ -3511,17 +3471,15 @@ void RefBuf_ReleaseAt8B(void)
 
 // 00415660  CSRNavButton::vf01
 
-void CSRNavButton::vf01(int param_1)
+void __thiscall CSRNavButton::vf01(CSRNavButton *this,int param_2)
 
 {
-  int *in_ECX;
-  
-  if (*(int *)(param_1 + 4) == 0x22) {
-    (**(code **)(*in_ECX + 8))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+  if (*(int *)(param_2 + 4) == 0x22) {
+    (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
-  if (*(int *)(param_1 + 4) == 0x23) {
-    (**(code **)(*in_ECX + 0xc))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+  if (*(int *)(param_2 + 4) == 0x23) {
+    (**(code **)(*(int *)this + 0xc))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   CSRBaseButton::vf01();
@@ -3543,7 +3501,6 @@ void RefBuf_ReleaseAtOffset8(void)
   if (*(int *)(in_ECX + 8) != 0) {
     LVar1 = InterlockedDecrement((LONG *)(*(int *)(in_ECX + 8) + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*(int *)(in_ECX + 8) + -4,DAT_011e86d8);
     }
   }
@@ -3652,33 +3609,31 @@ uint Xui_RegisterControlClass(void)
 
 // 004158a0  CSRLogo::ctor_dtor
 
-void CSRLogo::ctor_dtor(void)
+void __thiscall CSRLogo::ctor_dtor(CSRLogo *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  *(undefined1 *)((int)in_ECX + 0x25) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *in_ECX = vftable;
-  in_ECX[0x15] = 0;
-  in_ECX[0x16] = 0;
-  in_ECX[0x17] = 0;
-  in_ECX[0x18] = 0;
-  in_ECX[0x19] = 0;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x24] = (CSRLogo)0x1;
+  this[0x34] = (CSRLogo)0x0;
+  this[0x25] = (CSRLogo)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (CSRLogo)0x0;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 0x54) = 0;
+  *(undefined4 *)(this + 0x58) = 0;
+  *(undefined4 *)(this + 0x5c) = 0;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined4 *)(this + 100) = 0;
   return;
 }
 
@@ -3686,35 +3641,33 @@ void CSRLogo::ctor_dtor(void)
 
 // 004158f0  CSRMainMenu::ctor_dtor
 
-void CSRMainMenu::ctor_dtor(void)
+void __thiscall CSRMainMenu::ctor_dtor(CSRMainMenu *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  *(undefined1 *)((int)in_ECX + 0x25) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *in_ECX = vftable;
-  in_ECX[0x15] = 0;
-  in_ECX[0x16] = 0;
-  in_ECX[0x17] = 0;
-  in_ECX[0x18] = 0;
-  in_ECX[0x19] = 0;
-  in_ECX[0x1a] = 0;
-  in_ECX[0x1b] = 0;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x24] = (CSRMainMenu)0x1;
+  this[0x34] = (CSRMainMenu)0x0;
+  this[0x25] = (CSRMainMenu)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (CSRMainMenu)0x0;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 0x54) = 0;
+  *(undefined4 *)(this + 0x58) = 0;
+  *(undefined4 *)(this + 0x5c) = 0;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined4 *)(this + 100) = 0;
+  *(undefined4 *)(this + 0x68) = 0;
+  *(undefined4 *)(this + 0x6c) = 0;
   return;
 }
 
@@ -3722,55 +3675,53 @@ void CSRMainMenu::ctor_dtor(void)
 
 // 00415950  CSRBaseLobby::ctor_dtor
 
-void CSRBaseLobby::ctor_dtor(void)
+CSRBaseLobby * __thiscall CSRBaseLobby::ctor_dtor(CSRBaseLobby *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  *(undefined1 *)((int)in_ECX + 0x25) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *in_ECX = vftable;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x24] = (CSRBaseLobby)0x1;
+  this[0x34] = (CSRBaseLobby)0x0;
+  this[0x25] = (CSRBaseLobby)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (CSRBaseLobby)0x0;
+  *(undefined ***)this = vftable;
   Class_InitSlotDefaults();
-  in_ECX[0xd443] = 0;
-  in_ECX[0xd444] = 0;
-  in_ECX[0xd445] = 0;
-  in_ECX[0xd446] = 0;
-  in_ECX[0xd447] = 0;
-  in_ECX[0xd448] = 0;
-  in_ECX[0xd449] = 0;
-  in_ECX[0xd44a] = 0;
-  in_ECX[0xd44b] = 0;
-  in_ECX[0xd44c] = 0;
-  in_ECX[0xd44d] = 0;
-  in_ECX[0xd44e] = 0;
-  in_ECX[0xd44f] = 0;
-  in_ECX[0xd450] = 0;
-  in_ECX[0xd451] = 0;
-  in_ECX[0xd452] = 0;
-  in_ECX[0xd453] = 0;
-  in_ECX[0xd456] = 0;
-  in_ECX[0xd457] = 0;
-  in_ECX[0xd458] = 0;
-  in_ECX[0xd459] = 0;
-  in_ECX[0xd45a] = 0;
-  *(undefined1 *)(in_ECX + 0xd45f) = 0;
-  *(undefined1 *)((int)in_ECX + 0x3510a) = 0;
-  *(undefined1 *)((int)in_ECX + 0x3517d) = 1;
-  return;
+  *(undefined4 *)(this + 0x3510c) = 0;
+  *(undefined4 *)(this + 0x35110) = 0;
+  *(undefined4 *)(this + 0x35114) = 0;
+  *(undefined4 *)(this + 0x35118) = 0;
+  *(undefined4 *)(this + 0x3511c) = 0;
+  *(undefined4 *)(this + 0x35120) = 0;
+  *(undefined4 *)(this + 0x35124) = 0;
+  *(undefined4 *)(this + 0x35128) = 0;
+  *(undefined4 *)(this + 0x3512c) = 0;
+  *(undefined4 *)(this + 0x35130) = 0;
+  *(undefined4 *)(this + 0x35134) = 0;
+  *(undefined4 *)(this + 0x35138) = 0;
+  *(undefined4 *)(this + 0x3513c) = 0;
+  *(undefined4 *)(this + 0x35140) = 0;
+  *(undefined4 *)(this + 0x35144) = 0;
+  *(undefined4 *)(this + 0x35148) = 0;
+  *(undefined4 *)(this + 0x3514c) = 0;
+  *(undefined4 *)(this + 0x35158) = 0;
+  *(undefined4 *)(this + 0x3515c) = 0;
+  *(undefined4 *)(this + 0x35160) = 0;
+  *(undefined4 *)(this + 0x35164) = 0;
+  *(undefined4 *)(this + 0x35168) = 0;
+  this[0x3517c] = (CSRBaseLobby)0x0;
+  this[0x3510a] = (CSRBaseLobby)0x0;
+  this[0x3517d] = (CSRBaseLobby)0x1;
+  return this;
 }
 
 
@@ -3828,64 +3779,58 @@ uint Xui_CheckListClassId(void)
 
 // 00415b30  CPrivateLobby::ctor_dtor
 
-void CPrivateLobby::ctor_dtor(void)
+CPrivateLobby * __thiscall CPrivateLobby::ctor_dtor(CPrivateLobby *this)
 
 {
-  undefined4 *in_ECX;
-  
   CSRBaseLobby::ctor_dtor();
-  *in_ECX = vftable;
-  return;
+  *(undefined ***)this = vftable;
+  return this;
 }
 
 
 
 // 00415b50  CPublicLobby::ctor_dtor
 
-void CPublicLobby::ctor_dtor(void)
+CPublicLobby * __thiscall CPublicLobby::ctor_dtor(CPublicLobby *this)
 
 {
-  undefined4 *in_ECX;
-  
   CSRBaseLobby::ctor_dtor();
-  *in_ECX = vftable;
-  return;
+  *(undefined ***)this = vftable;
+  return this;
 }
 
 
 
 // 00415bc0  CSRBasicTrainingLoading::ctor_dtor
 
-void CSRBasicTrainingLoading::ctor_dtor(void)
+void __thiscall CSRBasicTrainingLoading::ctor_dtor(CSRBasicTrainingLoading *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  *(undefined1 *)((int)in_ECX + 0x25) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *in_ECX = vftable;
-  in_ECX[0x15] = 0;
-  in_ECX[0x16] = 0;
-  in_ECX[0x17] = 0;
-  in_ECX[0x18] = 0;
-  in_ECX[0x19] = 0;
-  in_ECX[0x1a] = 0;
-  in_ECX[0x1b] = 0;
-  in_ECX[0x1c] = 0;
-  *(undefined1 *)(in_ECX + 9) = 0;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x34] = (CSRBasicTrainingLoading)0x0;
+  this[0x25] = (CSRBasicTrainingLoading)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (CSRBasicTrainingLoading)0x0;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 0x54) = 0;
+  *(undefined4 *)(this + 0x58) = 0;
+  *(undefined4 *)(this + 0x5c) = 0;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined4 *)(this + 100) = 0;
+  *(undefined4 *)(this + 0x68) = 0;
+  *(undefined4 *)(this + 0x6c) = 0;
+  *(undefined4 *)(this + 0x70) = 0;
+  this[0x24] = (CSRBasicTrainingLoading)0x0;
   return;
 }
 
@@ -3893,84 +3838,83 @@ void CSRBasicTrainingLoading::ctor_dtor(void)
 
 // 00415c20  CSRBasicTrainingLoading::vf01
 
-undefined4 CSRBasicTrainingLoading::vf01(int param_1)
+undefined4 __thiscall CSRBasicTrainingLoading::vf01(CSRBasicTrainingLoading *this,int param_2)
 
 {
   int iVar1;
   int *piVar2;
   undefined4 uVar3;
-  int *in_ECX;
   
-  iVar1 = *(int *)(param_1 + 4);
+  iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = (**(code **)(*in_ECX + 8))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      uVar3 = (**(code **)(*in_ECX + 0x10))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      uVar3 = (**(code **)(*in_ECX + 0x14))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x1a) {
-    uVar3 = (**(code **)(*in_ECX + 0x18))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0) {
-    uVar3 = (**(code **)(*in_ECX + 0x1c))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x27) {
-    uVar3 = (**(code **)(*in_ECX + 0x20))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e6) {
-    uVar3 = (**(code **)(*in_ECX + 0x24))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*in_ECX + 0x28))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      uVar3 = (**(code **)(*in_ECX + 0x2c))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = (**(code **)(*in_ECX + 0xc))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x7ec) {
-    uVar3 = (**(code **)(*in_ECX + 0x30))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x1e) {
-    uVar3 = (**(code **)(*in_ECX + 0x34))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*in_ECX + 0x38))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xf) {
-    uVar3 = (**(code **)(*in_ECX + 0x3c))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x00415dde. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (**(code **)(*in_ECX + 0x40))();
+    uVar3 = (**(code **)(*(int *)this + 0x40))();
     return uVar3;
   }
   return 0;
@@ -3980,12 +3924,11 @@ undefined4 CSRBasicTrainingLoading::vf01(int param_1)
 
 // 00415df0  CSRConnecting::ctor_dtor
 
-void CSRConnecting::ctor_dtor(void)
+void __thiscall CSRConnecting::ctor_dtor(CSRConnecting *this)
 
 {
   int iVar1;
   LONG LVar2;
-  undefined4 *in_ECX;
   void *local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -3993,17 +3936,16 @@ void CSRConnecting::ctor_dtor(void)
   puStack_8 = &LAB_00e2aafe;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  *in_ECX = vftable;
+  *(undefined ***)this = vftable;
   local_4 = 0;
-  Registry_MarkEntryLocked(in_ECX[1],0x3ef);
+  Registry_MarkEntryLocked(*(undefined4 *)(this + 4),0x3ef);
   std::bad_alloc::ctor_dtor(0);
   DAT_011e7c20 = 0;
-  iVar1 = in_ECX[0x3a];
+  iVar1 = *(int *)(this + 0xe8);
   if (iVar1 != 0) {
     LVar2 = InterlockedDecrement((LONG *)(iVar1 + -4));
     if (LVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
-      Mem_FreeOrRelease(in_ECX[0x3a] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(*(int *)(this + 0xe8) + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -4014,84 +3956,83 @@ void CSRConnecting::ctor_dtor(void)
 
 // 00415e90  CSRConnecting::vf01
 
-undefined4 CSRConnecting::vf01(int param_1)
+undefined4 __thiscall CSRConnecting::vf01(CSRConnecting *this,int param_2)
 
 {
   int iVar1;
   int *piVar2;
   undefined4 uVar3;
-  int *in_ECX;
   
-  iVar1 = *(int *)(param_1 + 4);
+  iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = (**(code **)(*in_ECX + 8))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      uVar3 = (**(code **)(*in_ECX + 0x10))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      uVar3 = (**(code **)(*in_ECX + 0x14))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x1a) {
-    uVar3 = (**(code **)(*in_ECX + 0x18))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0) {
-    uVar3 = (**(code **)(*in_ECX + 0x1c))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x27) {
-    uVar3 = (**(code **)(*in_ECX + 0x20))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e6) {
-    uVar3 = (**(code **)(*in_ECX + 0x24))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*in_ECX + 0x28))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      uVar3 = (**(code **)(*in_ECX + 0x2c))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = (**(code **)(*in_ECX + 0xc))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x7ec) {
-    uVar3 = (**(code **)(*in_ECX + 0x30))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x1e) {
-    uVar3 = (**(code **)(*in_ECX + 0x34))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*in_ECX + 0x38))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xf) {
-    uVar3 = (**(code **)(*in_ECX + 0x3c))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x0041604e. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (**(code **)(*in_ECX + 0x40))();
+    uVar3 = (**(code **)(*(int *)this + 0x40))();
     return uVar3;
   }
   return 0;
@@ -4101,64 +4042,62 @@ undefined4 CSRConnecting::vf01(int param_1)
 
 // 00416060  CSRConnecting::ctor_dtor
 
-void CSRConnecting::ctor_dtor(void)
+void __thiscall CSRConnecting::ctor_dtor(CSRConnecting *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  *(undefined1 *)((int)in_ECX + 0x25) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *in_ECX = vftable;
-  in_ECX[0x15] = 0;
-  in_ECX[0x18] = 0;
-  in_ECX[0x19] = 0;
-  in_ECX[0x1a] = 0;
-  in_ECX[0x1b] = 0;
-  in_ECX[0x1c] = 0;
-  in_ECX[0x1d] = 0;
-  in_ECX[0x1e] = 0;
-  in_ECX[0x1f] = 0;
-  in_ECX[0x20] = 0;
-  in_ECX[0x21] = 0;
-  in_ECX[0x22] = 0;
-  in_ECX[0x23] = 0;
-  in_ECX[0x24] = 0;
-  in_ECX[0x25] = 0;
-  in_ECX[0x26] = 0;
-  in_ECX[0x27] = 0;
-  in_ECX[0x28] = 0;
-  in_ECX[0x29] = 0;
-  in_ECX[0x2a] = 0;
-  in_ECX[0x2b] = 0;
-  in_ECX[0x2c] = 0;
-  in_ECX[0x2d] = 0;
-  in_ECX[0x2e] = 0;
-  in_ECX[0x2f] = 0;
-  in_ECX[0x30] = 0;
-  in_ECX[0x31] = 0;
-  in_ECX[0x32] = 0;
-  in_ECX[0x33] = 0;
-  in_ECX[0x34] = 0;
-  in_ECX[0x35] = 0;
-  in_ECX[0x36] = 0;
-  in_ECX[0x37] = 0;
-  in_ECX[0x38] = 0;
-  in_ECX[0x39] = 0;
-  in_ECX[0x3a] = 0;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x24] = (CSRConnecting)0x1;
+  this[0x34] = (CSRConnecting)0x0;
+  this[0x25] = (CSRConnecting)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (CSRConnecting)0x0;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 0x54) = 0;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined4 *)(this + 100) = 0;
+  *(undefined4 *)(this + 0x68) = 0;
+  *(undefined4 *)(this + 0x6c) = 0;
+  *(undefined4 *)(this + 0x70) = 0;
+  *(undefined4 *)(this + 0x74) = 0;
+  *(undefined4 *)(this + 0x78) = 0;
+  *(undefined4 *)(this + 0x7c) = 0;
+  *(undefined4 *)(this + 0x80) = 0;
+  *(undefined4 *)(this + 0x84) = 0;
+  *(undefined4 *)(this + 0x88) = 0;
+  *(undefined4 *)(this + 0x8c) = 0;
+  *(undefined4 *)(this + 0x90) = 0;
+  *(undefined4 *)(this + 0x94) = 0;
+  *(undefined4 *)(this + 0x98) = 0;
+  *(undefined4 *)(this + 0x9c) = 0;
+  *(undefined4 *)(this + 0xa0) = 0;
+  *(undefined4 *)(this + 0xa4) = 0;
+  *(undefined4 *)(this + 0xa8) = 0;
+  *(undefined4 *)(this + 0xac) = 0;
+  *(undefined4 *)(this + 0xb0) = 0;
+  *(undefined4 *)(this + 0xb4) = 0;
+  *(undefined4 *)(this + 0xb8) = 0;
+  *(undefined4 *)(this + 0xbc) = 0;
+  *(undefined4 *)(this + 0xc0) = 0;
+  *(undefined4 *)(this + 0xc4) = 0;
+  *(undefined4 *)(this + 200) = 0;
+  *(undefined4 *)(this + 0xcc) = 0;
+  *(undefined4 *)(this + 0xd0) = 0;
+  *(undefined4 *)(this + 0xd4) = 0;
+  *(undefined4 *)(this + 0xd8) = 0;
+  *(undefined4 *)(this + 0xdc) = 0;
+  *(undefined4 *)(this + 0xe0) = 0;
+  *(undefined4 *)(this + 0xe4) = 0;
+  *(undefined4 *)(this + 0xe8) = 0;
   return;
 }
 
@@ -4175,7 +4114,6 @@ void CSRConnecting_Destructor(byte param_1)
   
   CSRConnecting::ctor_dtor();
   if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX,DAT_011e18b8);
   }
   return;
@@ -4209,40 +4147,38 @@ uint XuiList_QueryClassHandle(void)
 
 // 00416250  CPrivateMatchBase::ctor_dtor
 
-void CPrivateMatchBase::ctor_dtor(void)
+void __thiscall CPrivateMatchBase::ctor_dtor(CPrivateMatchBase *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  *(undefined1 *)((int)in_ECX + 0x25) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *in_ECX = vftable;
-  in_ECX[0x15] = 0;
-  in_ECX[0x16] = 0;
-  in_ECX[0x17] = 0;
-  in_ECX[0x18] = 0;
-  in_ECX[0x19] = 0;
-  in_ECX[0x1a] = 0;
-  in_ECX[0x1b] = 0;
-  in_ECX[0x1c] = 0;
-  in_ECX[0x1d] = 0;
-  in_ECX[0x1e] = 0;
-  in_ECX[0x1f] = 0;
-  in_ECX[0x20] = 0;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x24] = (CPrivateMatchBase)0x1;
+  this[0x34] = (CPrivateMatchBase)0x0;
+  this[0x25] = (CPrivateMatchBase)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (CPrivateMatchBase)0x0;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 0x54) = 0;
+  *(undefined4 *)(this + 0x58) = 0;
+  *(undefined4 *)(this + 0x5c) = 0;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined4 *)(this + 100) = 0;
+  *(undefined4 *)(this + 0x68) = 0;
+  *(undefined4 *)(this + 0x6c) = 0;
+  *(undefined4 *)(this + 0x70) = 0;
+  *(undefined4 *)(this + 0x74) = 0;
+  *(undefined4 *)(this + 0x78) = 0;
+  *(undefined4 *)(this + 0x7c) = 0;
+  *(undefined4 *)(this + 0x80) = 0;
   return;
 }
 
@@ -4250,97 +4186,94 @@ void CPrivateMatchBase::ctor_dtor(void)
 
 // 004162c0  CPrivateMatchSysLink::ctor_dtor
 
-void CPrivateMatchSysLink::ctor_dtor(void)
+CPrivateMatchSysLink * __thiscall CPrivateMatchSysLink::ctor_dtor(CPrivateMatchSysLink *this)
 
 {
-  undefined4 *in_ECX;
-  
   CPrivateMatchBase::ctor_dtor();
-  *in_ECX = vftable;
-  return;
+  *(undefined ***)this = vftable;
+  return this;
 }
 
 
 
 // 004162e0  CPrivateMatchSysLink::vf01
 
-void CPrivateMatchSysLink::vf01(int param_1)
+void __thiscall CPrivateMatchSysLink::vf01(CPrivateMatchSysLink *this,int param_2)
 
 {
   int iVar1;
   int *piVar2;
-  int *in_ECX;
   
-  iVar1 = *(int *)(param_1 + 4);
+  iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    (**(code **)(*in_ECX + 8))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      (**(code **)(*in_ECX + 0x10))(piVar2[1],piVar2[3],param_1 + 8);
+      (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      (**(code **)(*in_ECX + 0x14))(piVar2[1],piVar2[3],param_1 + 8);
+      (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
   }
   if (iVar1 == 0x1a) {
-    (**(code **)(*in_ECX + 0x18))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0) {
-    (**(code **)(*in_ECX + 0x1c))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0x27) {
-    (**(code **)(*in_ECX + 0x20))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0x7e6) {
-    (**(code **)(*in_ECX + 0x24))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      (**(code **)(*in_ECX + 0x28))(piVar2[1],piVar2[3],param_1 + 8);
+      (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      (**(code **)(*in_ECX + 0x2c))(piVar2[1],piVar2[3],param_1 + 8);
+      (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      (**(code **)(*in_ECX + 0xc))(piVar2[1],piVar2[3],param_1 + 8);
+      (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
   }
   if (iVar1 == 0x7ec) {
-    (**(code **)(*in_ECX + 0x30))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0x1e) {
-    (**(code **)(*in_ECX + 0x34))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0xb) {
-    (**(code **)(*in_ECX + 0x38))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0xf) {
-    (**(code **)(*in_ECX + 0x3c))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x0041649e. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(*in_ECX + 0x40))();
+    (**(code **)(*(int *)this + 0x40))();
     return;
   }
   CPrivateMatchBase::vf01();
@@ -4351,116 +4284,111 @@ void CPrivateMatchSysLink::vf01(int param_1)
 
 // 004164d0  CPrivateMatchSysLink::vf14
 
-void CPrivateMatchSysLink::vf14(byte param_1)
+CPrivateMatchSysLink * __thiscall
+CPrivateMatchSysLink::vf14(CPrivateMatchSysLink *this,byte param_2)
 
 {
-  undefined4 *in_ECX;
-  
   DAT_011e2d44 = 0;
-  *in_ECX = CPrivateMatchBase::vftable;
-  Registry_MarkEntryLocked(in_ECX[1],0x3ef);
-  if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(in_ECX,DAT_011e18b8);
+  *(undefined ***)this = CPrivateMatchBase::vftable;
+  Registry_MarkEntryLocked(*(undefined4 *)(this + 4),0x3ef);
+  if ((param_2 & 1) != 0) {
+    Mem_FreeOrRelease(this,DAT_011e18b8);
   }
-  return;
+  return this;
 }
 
 
 
 // 00416510  CPrivateMatchLocal::ctor_dtor
 
-void CPrivateMatchLocal::ctor_dtor(void)
+CPrivateMatchLocal * __thiscall CPrivateMatchLocal::ctor_dtor(CPrivateMatchLocal *this)
 
 {
-  undefined4 *in_ECX;
-  
   CPrivateMatchBase::ctor_dtor();
-  *in_ECX = vftable;
-  return;
+  *(undefined ***)this = vftable;
+  return this;
 }
 
 
 
 // 00416530  CPrivateMatchLocal::vf01
 
-void CPrivateMatchLocal::vf01(int param_1)
+void __thiscall CPrivateMatchLocal::vf01(CPrivateMatchLocal *this,int param_2)
 
 {
   int iVar1;
   int *piVar2;
-  int *in_ECX;
   
-  iVar1 = *(int *)(param_1 + 4);
+  iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    (**(code **)(*in_ECX + 8))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      (**(code **)(*in_ECX + 0x10))(piVar2[1],piVar2[3],param_1 + 8);
+      (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      (**(code **)(*in_ECX + 0x14))(piVar2[1],piVar2[3],param_1 + 8);
+      (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
   }
   if (iVar1 == 0x1a) {
-    (**(code **)(*in_ECX + 0x18))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0) {
-    (**(code **)(*in_ECX + 0x1c))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0x27) {
-    (**(code **)(*in_ECX + 0x20))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0x7e6) {
-    (**(code **)(*in_ECX + 0x24))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      (**(code **)(*in_ECX + 0x28))(piVar2[1],piVar2[3],param_1 + 8);
+      (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      (**(code **)(*in_ECX + 0x2c))(piVar2[1],piVar2[3],param_1 + 8);
+      (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      (**(code **)(*in_ECX + 0xc))(piVar2[1],piVar2[3],param_1 + 8);
+      (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
   }
   if (iVar1 == 0x7ec) {
-    (**(code **)(*in_ECX + 0x30))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0x1e) {
-    (**(code **)(*in_ECX + 0x34))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0xb) {
-    (**(code **)(*in_ECX + 0x38))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0xf) {
-    (**(code **)(*in_ECX + 0x3c))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x004166ee. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(*in_ECX + 0x40))();
+    (**(code **)(*(int *)this + 0x40))();
     return;
   }
   CPrivateMatchBase::vf01();
@@ -4473,51 +4401,46 @@ void CPrivateMatchLocal::vf01(int param_1)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void CPrivateMatchLocal::vf14(byte param_1)
+CPrivateMatchLocal * __thiscall CPrivateMatchLocal::vf14(CPrivateMatchLocal *this,byte param_2)
 
 {
-  undefined4 *in_ECX;
-  
   _DAT_011e2d48 = 0;
-  *in_ECX = CPrivateMatchBase::vftable;
-  Registry_MarkEntryLocked(in_ECX[1],0x3ef);
-  if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(in_ECX,DAT_011e18b8);
+  *(undefined ***)this = CPrivateMatchBase::vftable;
+  Registry_MarkEntryLocked(*(undefined4 *)(this + 4),0x3ef);
+  if ((param_2 & 1) != 0) {
+    Mem_FreeOrRelease(this,DAT_011e18b8);
   }
-  return;
+  return this;
 }
 
 
 
 // 004167b0  CPrivateMatch_Setup::ctor_dtor
 
-void CPrivateMatch_Setup::ctor_dtor(void)
+void __thiscall CPrivateMatch_Setup::ctor_dtor(CPrivateMatch_Setup *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *in_ECX = vftable;
-  in_ECX[0x1b] = 0;
-  in_ECX[0x1c] = 0;
-  in_ECX[0x1d] = 0;
-  in_ECX[0x1e] = 0;
-  *(undefined1 *)((int)in_ECX + 0x25) = 1;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x24] = (CPrivateMatch_Setup)0x1;
+  this[0x34] = (CPrivateMatch_Setup)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (CPrivateMatch_Setup)0x0;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 0x6c) = 0;
+  *(undefined4 *)(this + 0x70) = 0;
+  *(undefined4 *)(this + 0x74) = 0;
+  *(undefined4 *)(this + 0x78) = 0;
+  this[0x25] = (CPrivateMatch_Setup)0x1;
   return;
 }
 
@@ -4574,36 +4497,34 @@ uint Xui_QueryListClass(void)
 
 // 004168e0  CPrivateMatch_Setup_Advanced::ctor_dtor
 
-void CPrivateMatch_Setup_Advanced::ctor_dtor(void)
+void __thiscall CPrivateMatch_Setup_Advanced::ctor_dtor(CPrivateMatch_Setup_Advanced *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *in_ECX = vftable;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  in_ECX[0x15] = 0xf;
-  in_ECX[0x18] = 0;
-  in_ECX[0x19] = 0;
-  in_ECX[0x1a] = 0;
-  in_ECX[0x1b] = 0;
-  in_ECX[0x1c] = 0;
-  in_ECX[0x1d] = 0;
-  in_ECX[0x1e] = 0;
-  *(undefined1 *)((int)in_ECX + 0x25) = 1;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x34] = (CPrivateMatch_Setup_Advanced)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (CPrivateMatch_Setup_Advanced)0x0;
+  *(undefined ***)this = vftable;
+  this[0x24] = (CPrivateMatch_Setup_Advanced)0x1;
+  *(undefined4 *)(this + 0x54) = 0xf;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined4 *)(this + 100) = 0;
+  *(undefined4 *)(this + 0x68) = 0;
+  *(undefined4 *)(this + 0x6c) = 0;
+  *(undefined4 *)(this + 0x70) = 0;
+  *(undefined4 *)(this + 0x74) = 0;
+  *(undefined4 *)(this + 0x78) = 0;
+  this[0x25] = (CPrivateMatch_Setup_Advanced)0x1;
   return;
 }
 
@@ -4611,34 +4532,32 @@ void CPrivateMatch_Setup_Advanced::ctor_dtor(void)
 
 // 00416940  CBots::ctor_dtor
 
-void CBots::ctor_dtor(void)
+void __thiscall CBots::ctor_dtor(CBots *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *in_ECX = vftable;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  in_ECX[0x15] = 0;
-  in_ECX[0x16] = 0;
-  in_ECX[0x17] = 0;
-  in_ECX[0x18] = 0;
-  in_ECX[0x19] = 0;
-  in_ECX[0x1a] = 0;
-  *(undefined1 *)((int)in_ECX + 0x25) = 1;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x34] = (CBots)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (CBots)0x0;
+  *(undefined ***)this = vftable;
+  this[0x24] = (CBots)0x1;
+  *(undefined4 *)(this + 0x54) = 0;
+  *(undefined4 *)(this + 0x58) = 0;
+  *(undefined4 *)(this + 0x5c) = 0;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined4 *)(this + 100) = 0;
+  *(undefined4 *)(this + 0x68) = 0;
+  this[0x25] = (CBots)0x1;
   return;
 }
 
@@ -4646,40 +4565,38 @@ void CBots::ctor_dtor(void)
 
 // 004169a0  CRace::ctor_dtor
 
-void CRace::ctor_dtor(void)
+CRace * __thiscall CRace::ctor_dtor(CRace *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *in_ECX = vftable;
-  in_ECX[0x19] = 0;
-  in_ECX[0x1a] = 0;
-  in_ECX[0x1b] = 0;
-  in_ECX[0x1c] = 0;
-  in_ECX[0x1d] = 0;
-  in_ECX[0x1e] = 0;
-  in_ECX[0x1f] = 0;
-  in_ECX[0x20] = 0;
-  in_ECX[0x21] = 0;
-  in_ECX[0x26] = 0;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x24] = (CRace)0x1;
+  this[0x34] = (CRace)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (CRace)0x0;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 100) = 0;
+  *(undefined4 *)(this + 0x68) = 0;
+  *(undefined4 *)(this + 0x6c) = 0;
+  *(undefined4 *)(this + 0x70) = 0;
+  *(undefined4 *)(this + 0x74) = 0;
+  *(undefined4 *)(this + 0x78) = 0;
+  *(undefined4 *)(this + 0x7c) = 0;
+  *(undefined4 *)(this + 0x80) = 0;
+  *(undefined4 *)(this + 0x84) = 0;
+  *(undefined4 *)(this + 0x98) = 0;
   Class_InitSlotDefaults();
-  *(undefined1 *)((int)in_ECX + 0x25) = 1;
-  return;
+  this[0x25] = (CRace)0x1;
+  return this;
 }
 
 
@@ -4710,35 +4627,33 @@ uint Xui_GetNavButtonClassId(void)
 
 // 00416a90  CSettings::ctor_dtor
 
-void CSettings::ctor_dtor(void)
+void __thiscall CSettings::ctor_dtor(CSettings *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  *(undefined1 *)((int)in_ECX + 0x25) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *in_ECX = vftable;
-  in_ECX[0x15] = 0;
-  in_ECX[0x16] = 0;
-  in_ECX[0x17] = 0;
-  in_ECX[0x18] = 0;
-  in_ECX[0x19] = 0;
-  in_ECX[0x1a] = 0;
-  in_ECX[0x1b] = 0;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x24] = (CSettings)0x1;
+  this[0x34] = (CSettings)0x0;
+  this[0x25] = (CSettings)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (CSettings)0x0;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 0x54) = 0;
+  *(undefined4 *)(this + 0x58) = 0;
+  *(undefined4 *)(this + 0x5c) = 0;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined4 *)(this + 100) = 0;
+  *(undefined4 *)(this + 0x68) = 0;
+  *(undefined4 *)(this + 0x6c) = 0;
   return;
 }
 
@@ -4746,34 +4661,32 @@ void CSettings::ctor_dtor(void)
 
 // 00416af0  CSettings_Audio::ctor_dtor
 
-void CSettings_Audio::ctor_dtor(void)
+void __thiscall CSettings_Audio::ctor_dtor(CSettings_Audio *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  *(undefined1 *)((int)in_ECX + 0x25) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *in_ECX = vftable;
-  in_ECX[0x15] = 0;
-  in_ECX[0x16] = 0;
-  in_ECX[0x17] = 0;
-  in_ECX[0x18] = 0;
-  in_ECX[0x19] = 0;
-  in_ECX[0x1a] = 0xd;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x24] = (CSettings_Audio)0x1;
+  this[0x34] = (CSettings_Audio)0x0;
+  this[0x25] = (CSettings_Audio)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (CSettings_Audio)0x0;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 0x54) = 0;
+  *(undefined4 *)(this + 0x58) = 0;
+  *(undefined4 *)(this + 0x5c) = 0;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined4 *)(this + 100) = 0;
+  *(undefined4 *)(this + 0x68) = 0xd;
   return;
 }
 
@@ -4781,15 +4694,14 @@ void CSettings_Audio::ctor_dtor(void)
 
 // 00416b50  CSettings_Control_Xbox::ctor_dtor
 
-undefined4 CSettings_Control_Xbox::ctor_dtor(undefined4 *param_1)
+undefined4 __thiscall CSettings_Control_Xbox::ctor_dtor(undefined4 param_1,undefined4 *param_2)
 
 {
-  if (param_1 != (undefined4 *)0x0) {
-    *param_1 = vftable;
+  if (param_2 != (undefined4 *)0x0) {
+    *param_2 = vftable;
     DAT_011e73e0 = 0;
     Dtor_ClearVectorMembers();
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(param_1,DAT_011e18b8);
+    Mem_FreeOrRelease(param_2,DAT_011e18b8);
   }
   return 0;
 }
@@ -4798,53 +4710,51 @@ undefined4 CSettings_Control_Xbox::ctor_dtor(undefined4 *param_1)
 
 // 00416b90  CSettings_Control_Xbox::ctor_dtor
 
-void CSettings_Control_Xbox::ctor_dtor(void)
+CSettings_Control_Xbox * __thiscall CSettings_Control_Xbox::ctor_dtor(CSettings_Control_Xbox *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  *(undefined1 *)((int)in_ECX + 0x25) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *in_ECX = vftable;
-  in_ECX[0x15] = 0;
-  in_ECX[0x16] = 0;
-  in_ECX[0x17] = 0;
-  in_ECX[0x18] = 0;
-  in_ECX[0x19] = 0;
-  in_ECX[0x1a] = 0;
-  in_ECX[0x1b] = 0;
-  in_ECX[0x1c] = 0;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x24] = (CSettings_Control_Xbox)0x1;
+  this[0x34] = (CSettings_Control_Xbox)0x0;
+  this[0x25] = (CSettings_Control_Xbox)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (CSettings_Control_Xbox)0x0;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 0x54) = 0;
+  *(undefined4 *)(this + 0x58) = 0;
+  *(undefined4 *)(this + 0x5c) = 0;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined4 *)(this + 100) = 0;
+  *(undefined4 *)(this + 0x68) = 0;
+  *(undefined4 *)(this + 0x6c) = 0;
+  *(undefined4 *)(this + 0x70) = 0;
   Class_InitVectorMembers();
-  return;
+  return this;
 }
 
 
 
 // 00416c00  CSettings_Control_Xbox_Advanced::ctor_dtor
 
-undefined4 CSettings_Control_Xbox_Advanced::ctor_dtor(undefined4 *param_1)
+undefined4 __thiscall
+CSettings_Control_Xbox_Advanced::ctor_dtor(undefined4 param_1,undefined4 *param_2)
 
 {
-  if (param_1 != (undefined4 *)0x0) {
-    *param_1 = vftable;
+  if (param_2 != (undefined4 *)0x0) {
+    *param_2 = vftable;
     DAT_011e75f0 = 0;
     Dtor_ClearVectorMembers();
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(param_1,DAT_011e18b8);
+    Mem_FreeOrRelease(param_2,DAT_011e18b8);
   }
   return 0;
 }
@@ -4853,51 +4763,50 @@ undefined4 CSettings_Control_Xbox_Advanced::ctor_dtor(undefined4 *param_1)
 
 // 00416c40  CSettings_Control_Xbox_Advanced::ctor_dtor
 
-void CSettings_Control_Xbox_Advanced::ctor_dtor(void)
+CSettings_Control_Xbox_Advanced * __thiscall
+CSettings_Control_Xbox_Advanced::ctor_dtor(CSettings_Control_Xbox_Advanced *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  *(undefined1 *)((int)in_ECX + 0x25) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *in_ECX = vftable;
-  in_ECX[0x15] = 0;
-  in_ECX[0x16] = 0;
-  in_ECX[0x17] = 0;
-  in_ECX[0x18] = 0;
-  in_ECX[0x19] = 0;
-  in_ECX[0x1a] = 0;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x24] = (CSettings_Control_Xbox_Advanced)0x1;
+  this[0x34] = (CSettings_Control_Xbox_Advanced)0x0;
+  this[0x25] = (CSettings_Control_Xbox_Advanced)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (CSettings_Control_Xbox_Advanced)0x0;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 0x54) = 0;
+  *(undefined4 *)(this + 0x58) = 0;
+  *(undefined4 *)(this + 0x5c) = 0;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined4 *)(this + 100) = 0;
+  *(undefined4 *)(this + 0x68) = 0;
   Class_InitVectorMembers();
-  return;
+  return this;
 }
 
 
 
 // 00416ca0  CSettings_Control_Xbox_Buttons::ctor_dtor
 
-undefined4 CSettings_Control_Xbox_Buttons::ctor_dtor(undefined4 *param_1)
+undefined4 __thiscall
+CSettings_Control_Xbox_Buttons::ctor_dtor(undefined4 param_1,undefined4 *param_2)
 
 {
-  if (param_1 != (undefined4 *)0x0) {
-    *param_1 = vftable;
+  if (param_2 != (undefined4 *)0x0) {
+    *param_2 = vftable;
     DAT_011e7800 = 0;
     Dtor_ClearVectorMembers();
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(param_1,DAT_011e18b8);
+    Mem_FreeOrRelease(param_2,DAT_011e18b8);
   }
   return 0;
 }
@@ -4906,46 +4815,45 @@ undefined4 CSettings_Control_Xbox_Buttons::ctor_dtor(undefined4 *param_1)
 
 // 00416ce0  CSettings_Control_Xbox_Buttons::ctor_dtor
 
-void CSettings_Control_Xbox_Buttons::ctor_dtor(void)
+CSettings_Control_Xbox_Buttons * __thiscall
+CSettings_Control_Xbox_Buttons::ctor_dtor(CSettings_Control_Xbox_Buttons *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  *(undefined1 *)((int)in_ECX + 0x25) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *in_ECX = vftable;
-  in_ECX[0x15] = 0;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x24] = (CSettings_Control_Xbox_Buttons)0x1;
+  this[0x34] = (CSettings_Control_Xbox_Buttons)0x0;
+  this[0x25] = (CSettings_Control_Xbox_Buttons)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (CSettings_Control_Xbox_Buttons)0x0;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 0x54) = 0;
   Class_InitVectorMembers();
-  return;
+  return this;
 }
 
 
 
 // 00416d30  CSettings_Control_Xbox_Thumbsticks::ctor_dtor
 
-undefined4 CSettings_Control_Xbox_Thumbsticks::ctor_dtor(undefined4 *param_1)
+undefined4 __thiscall
+CSettings_Control_Xbox_Thumbsticks::ctor_dtor(undefined4 param_1,undefined4 *param_2)
 
 {
-  if (param_1 != (undefined4 *)0x0) {
-    *param_1 = vftable;
+  if (param_2 != (undefined4 *)0x0) {
+    *param_2 = vftable;
     DAT_011e7a10 = 0;
     Dtor_ClearVectorMembers();
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(param_1,DAT_011e18b8);
+    Mem_FreeOrRelease(param_2,DAT_011e18b8);
   }
   return 0;
 }
@@ -4954,67 +4862,64 @@ undefined4 CSettings_Control_Xbox_Thumbsticks::ctor_dtor(undefined4 *param_1)
 
 // 00416d70  CSettings_Control_Xbox_Thumbsticks::ctor_dtor
 
-void CSettings_Control_Xbox_Thumbsticks::ctor_dtor(void)
+CSettings_Control_Xbox_Thumbsticks * __thiscall
+CSettings_Control_Xbox_Thumbsticks::ctor_dtor(CSettings_Control_Xbox_Thumbsticks *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  *(undefined1 *)((int)in_ECX + 0x25) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *in_ECX = vftable;
-  in_ECX[0x15] = 0;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x24] = (CSettings_Control_Xbox_Thumbsticks)0x1;
+  this[0x34] = (CSettings_Control_Xbox_Thumbsticks)0x0;
+  this[0x25] = (CSettings_Control_Xbox_Thumbsticks)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (CSettings_Control_Xbox_Thumbsticks)0x0;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 0x54) = 0;
   Class_InitVectorMembers();
-  return;
+  return this;
 }
 
 
 
 // 00416dc0  CSettings_Video::ctor_dtor
 
-void CSettings_Video::ctor_dtor(void)
+void __thiscall CSettings_Video::ctor_dtor(CSettings_Video *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  *(undefined1 *)((int)in_ECX + 0x25) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  *in_ECX = vftable;
-  in_ECX[0x15] = 0;
-  in_ECX[0x16] = 0;
-  in_ECX[0x17] = 0;
-  in_ECX[0x18] = 0;
-  in_ECX[0x19] = 0;
-  in_ECX[0x1a] = 0;
-  in_ECX[0x1b] = 0xe;
-  in_ECX[0x25] = 0xe;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x34] = (CSettings_Video)0x0;
+  this[0x25] = (CSettings_Video)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (CSettings_Video)0x0;
+  this[0x24] = (CSettings_Video)0x1;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 0x54) = 0;
+  *(undefined4 *)(this + 0x58) = 0;
+  *(undefined4 *)(this + 0x5c) = 0;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined4 *)(this + 100) = 0;
+  *(undefined4 *)(this + 0x68) = 0;
+  *(undefined4 *)(this + 0x6c) = 0xe;
+  *(undefined4 *)(this + 0x94) = 0xe;
   return;
 }
 
@@ -5022,36 +4927,34 @@ void CSettings_Video::ctor_dtor(void)
 
 // 00416e30  CSettings_Video_Advanced::ctor_dtor
 
-void CSettings_Video_Advanced::ctor_dtor(void)
+void __thiscall CSettings_Video_Advanced::ctor_dtor(CSettings_Video_Advanced *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  *(undefined1 *)((int)in_ECX + 0x25) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  *in_ECX = vftable;
-  in_ECX[0x15] = 0;
-  in_ECX[0x16] = 0;
-  in_ECX[0x17] = 0;
-  in_ECX[0x18] = 0;
-  in_ECX[0x19] = 0;
-  in_ECX[0x1a] = 0;
-  in_ECX[0x1b] = 0xe;
-  in_ECX[0x25] = 0xe;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x34] = (CSettings_Video_Advanced)0x0;
+  this[0x25] = (CSettings_Video_Advanced)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (CSettings_Video_Advanced)0x0;
+  this[0x24] = (CSettings_Video_Advanced)0x1;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 0x54) = 0;
+  *(undefined4 *)(this + 0x58) = 0;
+  *(undefined4 *)(this + 0x5c) = 0;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined4 *)(this + 100) = 0;
+  *(undefined4 *)(this + 0x68) = 0;
+  *(undefined4 *)(this + 0x6c) = 0xe;
+  *(undefined4 *)(this + 0x94) = 0xe;
   return;
 }
 
@@ -5107,42 +5010,41 @@ uint Xui_GetXuiListClassId(void)
 
 // 00417020  CPublicMatch_Connecting::ctor_dtor
 
-void CPublicMatch_Connecting::ctor_dtor(void)
+CPublicMatch_Connecting * __thiscall
+CPublicMatch_Connecting::ctor_dtor(CPublicMatch_Connecting *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  *(undefined1 *)((int)in_ECX + 0x25) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *in_ECX = vftable;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x24] = (CPublicMatch_Connecting)0x1;
+  this[0x34] = (CPublicMatch_Connecting)0x0;
+  this[0x25] = (CPublicMatch_Connecting)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (CPublicMatch_Connecting)0x0;
+  *(undefined ***)this = vftable;
   Class_InitSlotDefaults();
-  in_ECX[0xd449] = 0;
-  in_ECX[0xd44a] = 0;
-  in_ECX[0xd44b] = 0;
-  in_ECX[0xd44c] = 0;
-  in_ECX[0xd44d] = 0;
-  in_ECX[0xd44e] = 0;
-  in_ECX[0xd44f] = 0;
-  in_ECX[0xd450] = 0;
-  in_ECX[0xd451] = 0;
-  in_ECX[0xd452] = 0;
-  in_ECX[0xd453] = 0;
-  in_ECX[0xd455] = 0;
-  return;
+  *(undefined4 *)(this + 0x35124) = 0;
+  *(undefined4 *)(this + 0x35128) = 0;
+  *(undefined4 *)(this + 0x3512c) = 0;
+  *(undefined4 *)(this + 0x35130) = 0;
+  *(undefined4 *)(this + 0x35134) = 0;
+  *(undefined4 *)(this + 0x35138) = 0;
+  *(undefined4 *)(this + 0x3513c) = 0;
+  *(undefined4 *)(this + 0x35140) = 0;
+  *(undefined4 *)(this + 0x35144) = 0;
+  *(undefined4 *)(this + 0x35148) = 0;
+  *(undefined4 *)(this + 0x3514c) = 0;
+  *(undefined4 *)(this + 0x35154) = 0;
+  return this;
 }
 
 
@@ -5197,45 +5099,43 @@ uint XuiList_RegisterClass(void)
 
 // 004171a0  CDedicatedServerBrowser::ctor_dtor
 
-void CDedicatedServerBrowser::ctor_dtor(void)
+void __thiscall CDedicatedServerBrowser::ctor_dtor(CDedicatedServerBrowser *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  *(undefined1 *)((int)in_ECX + 0x25) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *in_ECX = vftable;
-  in_ECX[0x15] = 0;
-  in_ECX[0x16] = 0;
-  in_ECX[0x17] = 0;
-  in_ECX[0x18] = 0;
-  in_ECX[0x19] = 0;
-  in_ECX[0x1a] = 0;
-  in_ECX[0x1b] = 0;
-  in_ECX[0x1c] = 0;
-  in_ECX[0x1d] = 0;
-  in_ECX[0x1e] = 0;
-  in_ECX[0x1f] = 0;
-  in_ECX[0x20] = 0;
-  in_ECX[0x21] = 0;
-  in_ECX[0x22] = 0;
-  in_ECX[0x23] = 0;
-  in_ECX[0x24] = 0;
-  in_ECX[0x25] = 0;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x24] = (CDedicatedServerBrowser)0x1;
+  this[0x34] = (CDedicatedServerBrowser)0x0;
+  this[0x25] = (CDedicatedServerBrowser)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (CDedicatedServerBrowser)0x0;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 0x54) = 0;
+  *(undefined4 *)(this + 0x58) = 0;
+  *(undefined4 *)(this + 0x5c) = 0;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined4 *)(this + 100) = 0;
+  *(undefined4 *)(this + 0x68) = 0;
+  *(undefined4 *)(this + 0x6c) = 0;
+  *(undefined4 *)(this + 0x70) = 0;
+  *(undefined4 *)(this + 0x74) = 0;
+  *(undefined4 *)(this + 0x78) = 0;
+  *(undefined4 *)(this + 0x7c) = 0;
+  *(undefined4 *)(this + 0x80) = 0;
+  *(undefined4 *)(this + 0x84) = 0;
+  *(undefined4 *)(this + 0x88) = 0;
+  *(undefined4 *)(this + 0x8c) = 0;
+  *(undefined4 *)(this + 0x90) = 0;
+  *(undefined4 *)(this + 0x94) = 0;
   return;
 }
 
@@ -5243,84 +5143,83 @@ void CDedicatedServerBrowser::ctor_dtor(void)
 
 // 00417230  CDedicatedServerBrowser::vf01
 
-undefined4 CDedicatedServerBrowser::vf01(int param_1)
+undefined4 __thiscall CDedicatedServerBrowser::vf01(CDedicatedServerBrowser *this,int param_2)
 
 {
   int iVar1;
   int *piVar2;
   undefined4 uVar3;
-  int *in_ECX;
   
-  iVar1 = *(int *)(param_1 + 4);
+  iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = (**(code **)(*in_ECX + 8))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      uVar3 = (**(code **)(*in_ECX + 0x10))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      uVar3 = (**(code **)(*in_ECX + 0x14))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x1a) {
-    uVar3 = (**(code **)(*in_ECX + 0x18))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0) {
-    uVar3 = (**(code **)(*in_ECX + 0x1c))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x27) {
-    uVar3 = (**(code **)(*in_ECX + 0x20))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e6) {
-    uVar3 = (**(code **)(*in_ECX + 0x24))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*in_ECX + 0x28))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      uVar3 = (**(code **)(*in_ECX + 0x2c))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = (**(code **)(*in_ECX + 0xc))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x7ec) {
-    uVar3 = (**(code **)(*in_ECX + 0x30))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x1e) {
-    uVar3 = (**(code **)(*in_ECX + 0x34))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*in_ECX + 0x38))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xf) {
-    uVar3 = (**(code **)(*in_ECX + 0x3c))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x004173ee. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (**(code **)(*in_ECX + 0x40))();
+    uVar3 = (**(code **)(*(int *)this + 0x40))();
     return uVar3;
   }
   return 0;
@@ -5330,26 +5229,23 @@ undefined4 CDedicatedServerBrowser::vf01(int param_1)
 
 // 00417400  CDedicatedServerBrowser::ctor_dtor
 
-void CDedicatedServerBrowser::ctor_dtor(void)
+void __thiscall CDedicatedServerBrowser::ctor_dtor(CDedicatedServerBrowser *this)
 
 {
   LONG LVar1;
-  undefined4 *in_ECX;
   
-  *in_ECX = vftable;
+  *(undefined ***)this = vftable;
   DAT_011e7e30 = 0;
-  if (in_ECX[0x25] != 0) {
-    LVar1 = InterlockedDecrement((LONG *)(in_ECX[0x25] + -4));
+  if (*(int *)(this + 0x94) != 0) {
+    LVar1 = InterlockedDecrement((LONG *)(*(int *)(this + 0x94) + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
-      Mem_FreeOrRelease(in_ECX[0x25] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(*(int *)(this + 0x94) + -4,DAT_011e86d8);
     }
   }
-  if (in_ECX[0x24] != 0) {
-    LVar1 = InterlockedDecrement((LONG *)(in_ECX[0x24] + -4));
+  if (*(int *)(this + 0x90) != 0) {
+    LVar1 = InterlockedDecrement((LONG *)(*(int *)(this + 0x90) + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
-      Mem_FreeOrRelease(in_ECX[0x24] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(*(int *)(this + 0x90) + -4,DAT_011e86d8);
     }
   }
   return;
@@ -5359,27 +5255,24 @@ void CDedicatedServerBrowser::ctor_dtor(void)
 
 // 00417470  CDedicatedServerBrowser::vf14
 
-void CDedicatedServerBrowser::vf14(byte param_1)
+CDedicatedServerBrowser * __thiscall
+CDedicatedServerBrowser::vf14(CDedicatedServerBrowser *this,byte param_2)
 
 {
-  undefined4 in_ECX;
-  
   ctor_dtor();
-  if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(in_ECX,DAT_011e18b8);
+  if ((param_2 & 1) != 0) {
+    Mem_FreeOrRelease(this,DAT_011e18b8);
   }
-  return;
+  return this;
 }
 
 
 
 // 004174a0  Netlib::KeyPair::ctor_dtor
 
-void Netlib::KeyPair::ctor_dtor(void)
+KeyPair * __thiscall Netlib::KeyPair::ctor_dtor(KeyPair *this)
 
 {
-  undefined4 *in_ECX;
   void *local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -5387,145 +5280,144 @@ void Netlib::KeyPair::ctor_dtor(void)
   puStack_8 = &LAB_00e2ab58;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  *(undefined1 *)((int)in_ECX + 0x25) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *in_ECX = CDedicatedServerGateway::vftable;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  in_ECX[0x15] = 0;
-  in_ECX[0x16] = 0;
-  in_ECX[0x17] = 0;
-  in_ECX[0x18] = 0;
-  in_ECX[0x19] = 0;
-  in_ECX[0x1a] = 0;
-  in_ECX[0x1b] = 0;
-  in_ECX[0x1c] = 0;
-  in_ECX[0x1d] = 0;
-  in_ECX[0x1e] = 0;
-  in_ECX[0x1f] = 0;
-  in_ECX[0x20] = 0;
-  in_ECX[0x21] = 0;
-  in_ECX[0x22] = 0;
-  in_ECX[0x23] = 0;
-  in_ECX[0x24] = 0;
-  in_ECX[0x25] = 0;
-  in_ECX[0x26] = 0;
-  in_ECX[0x2a] = 0;
-  *(undefined1 *)(in_ECX + 0x2c) = 0;
-  in_ECX[0x2b] = vftable;
-  *(undefined1 *)(in_ECX + 0x3c) = 1;
-  *(undefined1 *)((int)in_ECX + 0xfa) = 1;
-  *(undefined1 *)(in_ECX + 0x44) = 0;
-  in_ECX[0x43] = NetworkTrunkPortAddress::vftable;
-  in_ECX[0x54] = NetworkAddress::vftable;
-  *(undefined1 *)(in_ECX + 0x65) = 1;
-  *(undefined1 *)(in_ECX + 0x55) = 0;
-  in_ECX[0x6f] = 4;
-  in_ECX[0x70] = 0x80000000;
-  in_ECX[0x74] = 0;
-  in_ECX[0x75] = 0;
-  in_ECX[0x76] = 0;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x34] = (KeyPair)0x0;
+  this[0x25] = (KeyPair)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (KeyPair)0x0;
+  *(undefined ***)this = CDedicatedServerGateway::vftable;
+  this[0x24] = (KeyPair)0x1;
+  *(undefined4 *)(this + 0x54) = 0;
+  *(undefined4 *)(this + 0x58) = 0;
+  *(undefined4 *)(this + 0x5c) = 0;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined4 *)(this + 100) = 0;
+  *(undefined4 *)(this + 0x68) = 0;
+  *(undefined4 *)(this + 0x6c) = 0;
+  *(undefined4 *)(this + 0x70) = 0;
+  *(undefined4 *)(this + 0x74) = 0;
+  *(undefined4 *)(this + 0x78) = 0;
+  *(undefined4 *)(this + 0x7c) = 0;
+  *(undefined4 *)(this + 0x80) = 0;
+  *(undefined4 *)(this + 0x84) = 0;
+  *(undefined4 *)(this + 0x88) = 0;
+  *(undefined4 *)(this + 0x8c) = 0;
+  *(undefined4 *)(this + 0x90) = 0;
+  *(undefined4 *)(this + 0x94) = 0;
+  *(undefined4 *)(this + 0x98) = 0;
+  *(undefined4 *)(this + 0xa8) = 0;
+  this[0xb0] = (KeyPair)0x0;
+  *(undefined ***)(this + 0xac) = vftable;
+  this[0xf0] = (KeyPair)0x1;
+  this[0xfa] = (KeyPair)0x1;
+  this[0x110] = (KeyPair)0x0;
+  *(undefined ***)(this + 0x10c) = NetworkTrunkPortAddress::vftable;
+  *(undefined ***)(this + 0x150) = NetworkAddress::vftable;
+  this[0x194] = (KeyPair)0x1;
+  this[0x154] = (KeyPair)0x0;
+  *(undefined4 *)(this + 0x1bc) = 4;
+  *(undefined4 *)(this + 0x1c0) = 0x80000000;
+  *(undefined4 *)(this + 0x1d0) = 0;
+  *(undefined4 *)(this + 0x1d4) = 0;
+  *(undefined4 *)(this + 0x1d8) = 0;
   local_4 = 3;
   _eh_vector_constructor_iterator_
-            (in_ECX + 0x77,4,7,(_func_void_void_ptr *)&LAB_00410480,StrBuf_Release);
+            (this + 0x1dc,4,7,(_func_void_void_ptr *)&LAB_00410480,StrBuf_Release);
   ExceptionList = local_c;
-  return;
+  return this;
 }
 
 
 
 // 00417600  CDedicatedServerGateway::vf01
 
-undefined4 CDedicatedServerGateway::vf01(int param_1)
+undefined4 __thiscall CDedicatedServerGateway::vf01(CDedicatedServerGateway *this,int param_2)
 
 {
   int iVar1;
   int *piVar2;
   undefined4 uVar3;
-  int *in_ECX;
   
-  iVar1 = *(int *)(param_1 + 4);
+  iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = (**(code **)(*in_ECX + 8))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      uVar3 = (**(code **)(*in_ECX + 0x10))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      uVar3 = (**(code **)(*in_ECX + 0x14))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x1a) {
-    uVar3 = (**(code **)(*in_ECX + 0x18))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0) {
-    uVar3 = (**(code **)(*in_ECX + 0x1c))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x27) {
-    uVar3 = (**(code **)(*in_ECX + 0x20))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e6) {
-    uVar3 = (**(code **)(*in_ECX + 0x24))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*in_ECX + 0x28))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      uVar3 = (**(code **)(*in_ECX + 0x2c))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = (**(code **)(*in_ECX + 0xc))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x7ec) {
-    uVar3 = (**(code **)(*in_ECX + 0x30))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x1e) {
-    uVar3 = (**(code **)(*in_ECX + 0x34))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*in_ECX + 0x38))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xf) {
-    uVar3 = (**(code **)(*in_ECX + 0x3c))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x004177be. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (**(code **)(*in_ECX + 0x40))();
+    uVar3 = (**(code **)(*(int *)this + 0x40))();
     return uVar3;
   }
   return 0;
@@ -5535,11 +5427,10 @@ undefined4 CDedicatedServerGateway::vf01(int param_1)
 
 // 004177d0  CDedicatedServerGateway::ctor_dtor
 
-void CDedicatedServerGateway::ctor_dtor(void)
+void __thiscall CDedicatedServerGateway::ctor_dtor(CDedicatedServerGateway *this)
 
 {
   LONG LVar1;
-  undefined4 *in_ECX;
   void *local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -5547,36 +5438,32 @@ void CDedicatedServerGateway::ctor_dtor(void)
   puStack_8 = &LAB_00e2abb8;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  *in_ECX = vftable;
+  *(undefined ***)this = vftable;
   local_4 = 3;
   DAT_011e8090 = 0;
-  _eh_vector_destructor_iterator_(in_ECX + 0x77,4,7,StrBuf_Release);
-  if (in_ECX[0x76] != 0) {
-    LVar1 = InterlockedDecrement((LONG *)(in_ECX[0x76] + -4));
+  _eh_vector_destructor_iterator_(this + 0x1dc,4,7,StrBuf_Release);
+  if (*(int *)(this + 0x1d8) != 0) {
+    LVar1 = InterlockedDecrement((LONG *)(*(int *)(this + 0x1d8) + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
-      Mem_FreeOrRelease(in_ECX[0x76] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(*(int *)(this + 0x1d8) + -4,DAT_011e86d8);
     }
   }
-  if (in_ECX[0x75] != 0) {
-    LVar1 = InterlockedDecrement((LONG *)(in_ECX[0x75] + -4));
+  if (*(int *)(this + 0x1d4) != 0) {
+    LVar1 = InterlockedDecrement((LONG *)(*(int *)(this + 0x1d4) + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
-      Mem_FreeOrRelease(in_ECX[0x75] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(*(int *)(this + 0x1d4) + -4,DAT_011e86d8);
     }
   }
-  if (in_ECX[0x74] != 0) {
-    LVar1 = InterlockedDecrement((LONG *)(in_ECX[0x74] + -4));
+  if (*(int *)(this + 0x1d0) != 0) {
+    LVar1 = InterlockedDecrement((LONG *)(*(int *)(this + 0x1d0) + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
-      Mem_FreeOrRelease(in_ECX[0x74] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(*(int *)(this + 0x1d0) + -4,DAT_011e86d8);
     }
   }
-  if (in_ECX[0x2a] != 0) {
-    LVar1 = InterlockedDecrement((LONG *)(in_ECX[0x2a] + -4));
+  if (*(int *)(this + 0xa8) != 0) {
+    LVar1 = InterlockedDecrement((LONG *)(*(int *)(this + 0xa8) + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
-      Mem_FreeOrRelease(in_ECX[0x2a] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(*(int *)(this + 0xa8) + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -5587,101 +5474,98 @@ void CDedicatedServerGateway::ctor_dtor(void)
 
 // 004178f0  CDedicatedServerGateway::vf14
 
-void CDedicatedServerGateway::vf14(byte param_1)
+CDedicatedServerGateway * __thiscall
+CDedicatedServerGateway::vf14(CDedicatedServerGateway *this,byte param_2)
 
 {
-  undefined4 in_ECX;
-  
   ctor_dtor();
-  if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(in_ECX,DAT_011e18b8);
+  if ((param_2 & 1) != 0) {
+    Mem_FreeOrRelease(this,DAT_011e18b8);
   }
-  return;
+  return this;
 }
 
 
 
 // 00417970  XUIMessageBox::vf01
 
-undefined4 XUIMessageBox::vf01(int param_1)
+undefined4 __thiscall XUIMessageBox::vf01(XUIMessageBox *this,int param_2)
 
 {
   int iVar1;
   int *piVar2;
   undefined4 uVar3;
-  int *in_ECX;
   
-  iVar1 = *(int *)(param_1 + 4);
+  iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = (**(code **)(*in_ECX + 8))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      uVar3 = (**(code **)(*in_ECX + 0x10))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      uVar3 = (**(code **)(*in_ECX + 0x14))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x1a) {
-    uVar3 = (**(code **)(*in_ECX + 0x18))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0) {
-    uVar3 = (**(code **)(*in_ECX + 0x1c))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x27) {
-    uVar3 = (**(code **)(*in_ECX + 0x20))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e6) {
-    uVar3 = (**(code **)(*in_ECX + 0x24))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*in_ECX + 0x28))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      uVar3 = (**(code **)(*in_ECX + 0x2c))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = (**(code **)(*in_ECX + 0xc))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x7ec) {
-    uVar3 = (**(code **)(*in_ECX + 0x30))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x1e) {
-    uVar3 = (**(code **)(*in_ECX + 0x34))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*in_ECX + 0x38))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xf) {
-    uVar3 = (**(code **)(*in_ECX + 0x3c))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x00417b2e. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (**(code **)(*in_ECX + 0x40))();
+    uVar3 = (**(code **)(*(int *)this + 0x40))();
     return uVar3;
   }
   return 0;
@@ -5702,7 +5586,6 @@ void Obj_ReleaseSharedBuf0x78(void)
   if (*(int *)(in_ECX + 0x78) != 0) {
     LVar1 = InterlockedDecrement((LONG *)(*(int *)(in_ECX + 0x78) + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*(int *)(in_ECX + 0x78) + -4,DAT_011e86d8);
     }
   }
@@ -5737,38 +5620,36 @@ uint XuiList_RegisterClass(void)
 
 // 00417be0  CSRPartyScreen::ctor_dtor
 
-void CSRPartyScreen::ctor_dtor(void)
+void __thiscall CSRPartyScreen::ctor_dtor(CSRPartyScreen *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *in_ECX = vftable;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  in_ECX[0x15] = 0;
-  in_ECX[0x16] = 0;
-  in_ECX[0x17] = 0;
-  in_ECX[0x19] = 0;
-  in_ECX[0x18] = CXUIBaseSpinner::vftable;
-  in_ECX[0x1a] = 0;
-  in_ECX[0x1c] = 0;
-  in_ECX[0x1d] = 0;
-  in_ECX[0x1e] = 0;
-  *(undefined1 *)(in_ECX + 0x1f) = 0;
-  *(undefined1 *)((int)in_ECX + 0x25) = 1;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x34] = (CSRPartyScreen)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (CSRPartyScreen)0x0;
+  *(undefined ***)this = vftable;
+  this[0x24] = (CSRPartyScreen)0x1;
+  *(undefined4 *)(this + 0x54) = 0;
+  *(undefined4 *)(this + 0x58) = 0;
+  *(undefined4 *)(this + 0x5c) = 0;
+  *(undefined4 *)(this + 100) = 0;
+  *(undefined ***)(this + 0x60) = CXUIBaseSpinner::vftable;
+  *(undefined4 *)(this + 0x68) = 0;
+  *(undefined4 *)(this + 0x70) = 0;
+  *(undefined4 *)(this + 0x74) = 0;
+  *(undefined4 *)(this + 0x78) = 0;
+  this[0x7c] = (CSRPartyScreen)0x0;
+  this[0x25] = (CSRPartyScreen)0x1;
   return;
 }
 
@@ -5776,36 +5657,34 @@ void CSRPartyScreen::ctor_dtor(void)
 
 // 00417ca0  CBugReport::ctor_dtor
 
-void CBugReport::ctor_dtor(void)
+void __thiscall CBugReport::ctor_dtor(CBugReport *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  *(undefined1 *)((int)in_ECX + 0x25) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *in_ECX = vftable;
-  in_ECX[0x15] = 0;
-  in_ECX[0x16] = 0;
-  in_ECX[0x17] = 0;
-  in_ECX[0x18] = 0;
-  in_ECX[0x19] = 0;
-  in_ECX[0x1a] = 0;
-  in_ECX[0x1b] = 0;
-  in_ECX[0x1c] = 0;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x24] = (CBugReport)0x1;
+  this[0x34] = (CBugReport)0x0;
+  this[0x25] = (CBugReport)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (CBugReport)0x0;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 0x54) = 0;
+  *(undefined4 *)(this + 0x58) = 0;
+  *(undefined4 *)(this + 0x5c) = 0;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined4 *)(this + 100) = 0;
+  *(undefined4 *)(this + 0x68) = 0;
+  *(undefined4 *)(this + 0x6c) = 0;
+  *(undefined4 *)(this + 0x70) = 0;
   return;
 }
 
@@ -5813,12 +5692,10 @@ void CBugReport::ctor_dtor(void)
 
 // 00417d50  CAlertBase::vf15
 
-void CAlertBase::vf15(undefined4 param_1)
+void __thiscall CAlertBase::vf15(CAlertBase *this,undefined4 param_2)
 
 {
-  int in_ECX;
-  
-  *(undefined4 *)(in_ECX + 0x54) = param_1;
+  *(undefined4 *)(this + 0x54) = param_2;
   return;
 }
 
@@ -5826,7 +5703,7 @@ void CAlertBase::vf15(undefined4 param_1)
 
 // 00417d60  CAlertBase::vf16
 
-undefined4 CAlertBase::vf16(void)
+undefined4 __thiscall CAlertBase::vf16(void)
 
 {
   return 0;
@@ -5847,7 +5724,6 @@ void ObjRef_ReleaseBuffer(void)
   if (*(int *)(in_ECX + 0x5c) != 0) {
     LVar1 = InterlockedDecrement((LONG *)(*(int *)(in_ECX + 0x5c) + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*(int *)(in_ECX + 0x5c) + -4,DAT_011e86d8);
     }
   }
@@ -5858,19 +5734,17 @@ void ObjRef_ReleaseBuffer(void)
 
 // 00417da0  CToast::ctor_dtor
 
-void CToast::ctor_dtor(void)
+void __thiscall CToast::ctor_dtor(CToast *this)
 
 {
   LONG LVar1;
-  undefined4 *in_ECX;
   
-  *in_ECX = vftable;
+  *(undefined ***)this = vftable;
   DAT_011e52ec = 0;
-  if (in_ECX[0x17] != 0) {
-    LVar1 = InterlockedDecrement((LONG *)(in_ECX[0x17] + -4));
+  if (*(int *)(this + 0x5c) != 0) {
+    LVar1 = InterlockedDecrement((LONG *)(*(int *)(this + 0x5c) + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
-      Mem_FreeOrRelease(in_ECX[0x17] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(*(int *)(this + 0x5c) + -4,DAT_011e86d8);
     }
   }
   return;
@@ -5880,84 +5754,83 @@ void CToast::ctor_dtor(void)
 
 // 00417de0  CToast::vf01
 
-undefined4 CToast::vf01(int param_1)
+undefined4 __thiscall CToast::vf01(CToast *this,int param_2)
 
 {
   int iVar1;
   int *piVar2;
   undefined4 uVar3;
-  int *in_ECX;
   
-  iVar1 = *(int *)(param_1 + 4);
+  iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = (**(code **)(*in_ECX + 8))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      uVar3 = (**(code **)(*in_ECX + 0x10))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      uVar3 = (**(code **)(*in_ECX + 0x14))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x1a) {
-    uVar3 = (**(code **)(*in_ECX + 0x18))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0) {
-    uVar3 = (**(code **)(*in_ECX + 0x1c))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x27) {
-    uVar3 = (**(code **)(*in_ECX + 0x20))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e6) {
-    uVar3 = (**(code **)(*in_ECX + 0x24))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*in_ECX + 0x28))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      uVar3 = (**(code **)(*in_ECX + 0x2c))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = (**(code **)(*in_ECX + 0xc))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x7ec) {
-    uVar3 = (**(code **)(*in_ECX + 0x30))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x1e) {
-    uVar3 = (**(code **)(*in_ECX + 0x34))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*in_ECX + 0x38))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xf) {
-    uVar3 = (**(code **)(*in_ECX + 0x3c))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x00417f9e. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (**(code **)(*in_ECX + 0x40))();
+    uVar3 = (**(code **)(*(int *)this + 0x40))();
     return uVar3;
   }
   return 0;
@@ -5967,65 +5840,60 @@ undefined4 CToast::vf01(int param_1)
 
 // 00418000  CToast::ctor_dtor
 
-void CToast::ctor_dtor(byte param_1)
+CToast * __thiscall CToast::ctor_dtor(CToast *this,byte param_2)
 
 {
   LONG LVar1;
-  undefined4 *in_ECX;
   
-  *in_ECX = vftable;
+  *(undefined ***)this = vftable;
   DAT_011e52ec = 0;
-  if (in_ECX[0x17] != 0) {
-    LVar1 = InterlockedDecrement((LONG *)(in_ECX[0x17] + -4));
+  if (*(int *)(this + 0x5c) != 0) {
+    LVar1 = InterlockedDecrement((LONG *)(*(int *)(this + 0x5c) + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
-      Mem_FreeOrRelease(in_ECX[0x17] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(*(int *)(this + 0x5c) + -4,DAT_011e86d8);
     }
   }
-  if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(in_ECX,DAT_011e18b8);
+  if ((param_2 & 1) != 0) {
+    Mem_FreeOrRelease(this,DAT_011e18b8);
   }
-  return;
+  return this;
 }
 
 
 
 // 00418060  FinalLoading::ctor_dtor
 
-void FinalLoading::ctor_dtor(void)
+void __thiscall FinalLoading::ctor_dtor(FinalLoading *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  *(undefined1 *)((int)in_ECX + 0x25) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *in_ECX = vftable;
-  in_ECX[0x15] = 0;
-  in_ECX[0x16] = 0;
-  in_ECX[0x17] = 0;
-  in_ECX[0x18] = 0;
-  in_ECX[0x19] = 0;
-  in_ECX[0x1a] = 0;
-  in_ECX[0x1b] = 0;
-  in_ECX[0x1c] = 0;
-  in_ECX[0x2e] = 0;
-  in_ECX[0x2f] = 0;
-  in_ECX[0x30] = 0;
-  *(undefined1 *)(in_ECX + 9) = 0;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x34] = (FinalLoading)0x0;
+  this[0x25] = (FinalLoading)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (FinalLoading)0x0;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 0x54) = 0;
+  *(undefined4 *)(this + 0x58) = 0;
+  *(undefined4 *)(this + 0x5c) = 0;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined4 *)(this + 100) = 0;
+  *(undefined4 *)(this + 0x68) = 0;
+  *(undefined4 *)(this + 0x6c) = 0;
+  *(undefined4 *)(this + 0x70) = 0;
+  *(undefined4 *)(this + 0xb8) = 0;
+  *(undefined4 *)(this + 0xbc) = 0;
+  *(undefined4 *)(this + 0xc0) = 0;
+  this[0x24] = (FinalLoading)0x0;
   return;
 }
 
@@ -6033,84 +5901,83 @@ void FinalLoading::ctor_dtor(void)
 
 // 004180d0  FinalLoading::vf01
 
-undefined4 FinalLoading::vf01(int param_1)
+undefined4 __thiscall FinalLoading::vf01(FinalLoading *this,int param_2)
 
 {
   int iVar1;
   int *piVar2;
   undefined4 uVar3;
-  int *in_ECX;
   
-  iVar1 = *(int *)(param_1 + 4);
+  iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = (**(code **)(*in_ECX + 8))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      uVar3 = (**(code **)(*in_ECX + 0x10))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      uVar3 = (**(code **)(*in_ECX + 0x14))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x1a) {
-    uVar3 = (**(code **)(*in_ECX + 0x18))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0) {
-    uVar3 = (**(code **)(*in_ECX + 0x1c))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x27) {
-    uVar3 = (**(code **)(*in_ECX + 0x20))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e6) {
-    uVar3 = (**(code **)(*in_ECX + 0x24))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*in_ECX + 0x28))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      uVar3 = (**(code **)(*in_ECX + 0x2c))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = (**(code **)(*in_ECX + 0xc))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x7ec) {
-    uVar3 = (**(code **)(*in_ECX + 0x30))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x1e) {
-    uVar3 = (**(code **)(*in_ECX + 0x34))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*in_ECX + 0x38))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xf) {
-    uVar3 = (**(code **)(*in_ECX + 0x3c))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x0041828e. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (**(code **)(*in_ECX + 0x40))();
+    uVar3 = (**(code **)(*(int *)this + 0x40))();
     return uVar3;
   }
   return 0;
@@ -6170,7 +6037,6 @@ void ReleaseSharedString_OffA4(void)
   if (*(int *)(in_ECX + 0xa4) != 0) {
     LVar1 = InterlockedDecrement((LONG *)(*(int *)(in_ECX + 0xa4) + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*(int *)(in_ECX + 0xa4) + -4,DAT_011e86d8);
     }
   }
@@ -6181,41 +6047,39 @@ void ReleaseSharedString_OffA4(void)
 
 // 004183a0  CPreLobby::ctor_dtor
 
-void CPreLobby::ctor_dtor(void)
+void __thiscall CPreLobby::ctor_dtor(CPreLobby *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  *(undefined1 *)((int)in_ECX + 0x25) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *in_ECX = vftable;
-  in_ECX[0x15] = 0;
-  in_ECX[0x16] = 0;
-  in_ECX[0x17] = 0;
-  in_ECX[0x18] = 0;
-  in_ECX[0x19] = 0;
-  in_ECX[0x1a] = 0;
-  in_ECX[0x1b] = 0;
-  in_ECX[0x1c] = 0;
-  in_ECX[0x1d] = 0;
-  in_ECX[0x1e] = 0;
-  in_ECX[0x1f] = 0;
-  in_ECX[0x20] = 0;
-  in_ECX[0x21] = 0;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x24] = (CPreLobby)0x1;
+  this[0x34] = (CPreLobby)0x0;
+  this[0x25] = (CPreLobby)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (CPreLobby)0x0;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 0x54) = 0;
+  *(undefined4 *)(this + 0x58) = 0;
+  *(undefined4 *)(this + 0x5c) = 0;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined4 *)(this + 100) = 0;
+  *(undefined4 *)(this + 0x68) = 0;
+  *(undefined4 *)(this + 0x6c) = 0;
+  *(undefined4 *)(this + 0x70) = 0;
+  *(undefined4 *)(this + 0x74) = 0;
+  *(undefined4 *)(this + 0x78) = 0;
+  *(undefined4 *)(this + 0x7c) = 0;
+  *(undefined4 *)(this + 0x80) = 0;
+  *(undefined4 *)(this + 0x84) = 0;
   return;
 }
 
@@ -6223,60 +6087,58 @@ void CPreLobby::ctor_dtor(void)
 
 // 00418410  Netlib::UserIdentifier::ctor_dtor
 
-void Netlib::UserIdentifier::ctor_dtor(void)
+void __thiscall Netlib::UserIdentifier::ctor_dtor(UserIdentifier *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  *(undefined1 *)((int)in_ECX + 0x25) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *in_ECX = VoteKickScene::vftable;
-  in_ECX[0x15] = 0;
-  in_ECX[0x16] = 0;
-  in_ECX[0x17] = 0;
-  in_ECX[0x18] = 0;
-  in_ECX[0x19] = 0;
-  in_ECX[0x1a] = 0;
-  in_ECX[0x1b] = 0;
-  in_ECX[0x1c] = 0;
-  in_ECX[0x1d] = 0;
-  in_ECX[0x1e] = 0;
-  in_ECX[0x1f] = 0;
-  in_ECX[0x20] = 0;
-  in_ECX[0x21] = 0;
-  in_ECX[0x22] = 0;
-  in_ECX[0x23] = 0;
-  in_ECX[0x24] = 0;
-  in_ECX[0x25] = 0;
-  in_ECX[0x26] = 0;
-  in_ECX[0x27] = 0;
-  in_ECX[0x28] = 0;
-  in_ECX[0x29] = 0;
-  in_ECX[0x2a] = 0;
-  in_ECX[0x2b] = 0;
-  in_ECX[0x2c] = 0;
-  in_ECX[0x40] = 0;
-  in_ECX[0x41] = 0x80000000;
-  *(undefined1 *)(in_ECX + 0x2f) = 0;
-  in_ECX[0x2e] = vftable;
-  in_ECX[0x54] = 0;
-  in_ECX[0x55] = 0x80000000;
-  *(undefined1 *)(in_ECX + 0x43) = 0;
-  in_ECX[0x42] = vftable;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x24] = (UserIdentifier)0x1;
+  this[0x34] = (UserIdentifier)0x0;
+  this[0x25] = (UserIdentifier)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (UserIdentifier)0x0;
+  *(undefined ***)this = VoteKickScene::vftable;
+  *(undefined4 *)(this + 0x54) = 0;
+  *(undefined4 *)(this + 0x58) = 0;
+  *(undefined4 *)(this + 0x5c) = 0;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined4 *)(this + 100) = 0;
+  *(undefined4 *)(this + 0x68) = 0;
+  *(undefined4 *)(this + 0x6c) = 0;
+  *(undefined4 *)(this + 0x70) = 0;
+  *(undefined4 *)(this + 0x74) = 0;
+  *(undefined4 *)(this + 0x78) = 0;
+  *(undefined4 *)(this + 0x7c) = 0;
+  *(undefined4 *)(this + 0x80) = 0;
+  *(undefined4 *)(this + 0x84) = 0;
+  *(undefined4 *)(this + 0x88) = 0;
+  *(undefined4 *)(this + 0x8c) = 0;
+  *(undefined4 *)(this + 0x90) = 0;
+  *(undefined4 *)(this + 0x94) = 0;
+  *(undefined4 *)(this + 0x98) = 0;
+  *(undefined4 *)(this + 0x9c) = 0;
+  *(undefined4 *)(this + 0xa0) = 0;
+  *(undefined4 *)(this + 0xa4) = 0;
+  *(undefined4 *)(this + 0xa8) = 0;
+  *(undefined4 *)(this + 0xac) = 0;
+  *(undefined4 *)(this + 0xb0) = 0;
+  *(undefined4 *)(this + 0x100) = 0;
+  *(undefined4 *)(this + 0x104) = 0x80000000;
+  this[0xbc] = (UserIdentifier)0x0;
+  *(undefined ***)(this + 0xb8) = vftable;
+  *(undefined4 *)(this + 0x150) = 0;
+  *(undefined4 *)(this + 0x154) = 0x80000000;
+  this[0x10c] = (UserIdentifier)0x0;
+  *(undefined ***)(this + 0x108) = vftable;
   return;
 }
 
@@ -6284,33 +6146,31 @@ void Netlib::UserIdentifier::ctor_dtor(void)
 
 // 00418550  CBotTraining::ctor_dtor
 
-void CBotTraining::ctor_dtor(void)
+void __thiscall CBotTraining::ctor_dtor(CBotTraining *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *in_ECX = vftable;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  in_ECX[0x15] = 0;
-  in_ECX[0x16] = 0;
-  in_ECX[0x17] = 0;
-  in_ECX[0x18] = 0;
-  in_ECX[0x19] = 0;
-  *(undefined1 *)((int)in_ECX + 0x25) = 1;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x34] = (CBotTraining)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (CBotTraining)0x0;
+  *(undefined ***)this = vftable;
+  this[0x24] = (CBotTraining)0x1;
+  *(undefined4 *)(this + 0x54) = 0;
+  *(undefined4 *)(this + 0x58) = 0;
+  *(undefined4 *)(this + 0x5c) = 0;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined4 *)(this + 100) = 0;
+  this[0x25] = (CBotTraining)0x1;
   return;
 }
 
@@ -6320,12 +6180,11 @@ void CBotTraining::ctor_dtor(void)
 
 /* AI name (med): calls ctor_dtor then frees when nonzero */
 
-undefined4 XUI_ScoreBoardList_Delete(int param_1)
+undefined4 XUI_ScoreBoardList_Delete(CSRScoreBoardList *param_1)
 
 {
-  if (param_1 != 0) {
-    XUI::CSRScoreBoardList::ctor_dtor();
-                    /* WARNING: Subroutine does not return */
+  if (param_1 != (CSRScoreBoardList *)0x0) {
+    XUI::CSRScoreBoardList::ctor_dtor(param_1);
     Mem_FreeOrRelease(param_1,DAT_011e86d8);
   }
   return 0;
@@ -6337,12 +6196,11 @@ undefined4 XUI_ScoreBoardList_Delete(int param_1)
 
 /* AI name (high): destructor call then frees memory when nonzero */
 
-undefined4 CSRScoreBoardList_ScalarDelete(int param_1)
+undefined4 CSRScoreBoardList_ScalarDelete(CSRScoreBoardList *param_1)
 
 {
-  if (param_1 != 0) {
-    XUI::CSRScoreBoardList::ctor_dtor();
-                    /* WARNING: Subroutine does not return */
+  if (param_1 != (CSRScoreBoardList *)0x0) {
+    XUI::CSRScoreBoardList::ctor_dtor(param_1);
     Mem_FreeOrRelease(param_1,DAT_011e86d8);
   }
   return 0;
@@ -6540,12 +6398,10 @@ int std::bad_alloc::ctor_dtor
   local_4 = CONCAT31(local_4._1_3_,2);
   String_FormatVarArgs(&param_1,"xuiscenes\\%s",*puVar4);
   if ((local_1c != 0) && (LVar5 = InterlockedDecrement((LONG *)(local_1c + -4)), LVar5 == 0)) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(local_1c + -4,DAT_011e86d8);
   }
   local_4 = local_4 & 0xffffff00;
   if ((local_20 != 0) && (LVar5 = InterlockedDecrement((LONG *)(local_20 + -4)), LVar5 == 0)) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(local_20 + -4,DAT_011e86d8);
   }
   String_ToLowerInPlace();
@@ -6569,12 +6425,10 @@ int std::bad_alloc::ctor_dtor
     local_4 = CONCAT31(local_4._1_3_,4);
     String_FormatVarArgs(&param_1,"xuiscenes\\%s",*puVar4);
     if ((local_1c != 0) && (LVar5 = InterlockedDecrement((LONG *)(local_1c + -4)), LVar5 == 0)) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(local_1c + -4,DAT_011e86d8);
     }
     local_4 = local_4 & 0xffffff00;
     if ((param_2 != 0) && (LVar5 = InterlockedDecrement((LONG *)(param_2 + -4)), LVar5 == 0)) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(param_2 + -4,DAT_011e86d8);
     }
     String_ToLowerInPlace();
@@ -6607,7 +6461,6 @@ LAB_00418b5f:
     Mem_FreeIfNonNull(&local_28);
   }
   if ((param_1 != 0) && (LVar5 = InterlockedDecrement((LONG *)(param_1 + -4)), LVar5 == 0)) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(param_1 + -4,DAT_011e86d8);
   }
   if (!bVar1) {
@@ -6650,7 +6503,7 @@ void UI_OnKeyMessage(int param_1,UINT param_2,ushort param_3,undefined4 param_4)
   DAT_011b6428 = (double)fVar10;
   if ((DAT_011b6415 == '\0') &&
      (((param_2 == 0x24 || (param_2 == 0x1b)) ||
-      (cVar4 = Netlib::UserIdentifier::ctor_dtor(0), cVar4 == '\0')))) {
+      (cVar4 = Netlib::UserIdentifier::ctor_dtor(), cVar4 == '\0')))) {
     local_10a = 0xff;
     local_10c = param_3;
     if (param_1 == 0x100) {
@@ -6784,7 +6637,7 @@ undefined4 Input_MapMouseToView(int param_1,undefined4 param_2,undefined4 param_
     return 1;
   }
   if (((*(int *)(DAT_011b63d8 + 0x68) == DAT_011e1acc) && (param_1 == 0x202)) &&
-     (cVar1 = Netlib::UserIdentifier::ctor_dtor(0), cVar1 != '\0')) {
+     (cVar1 = Netlib::UserIdentifier::ctor_dtor(), cVar1 != '\0')) {
     _DAT_011e18bc = 0;
     return 1;
   }
@@ -6870,8 +6723,7 @@ bool Menu_HandleInputMessage(int param_1,undefined4 param_2,undefined4 param_3)
   
   Timer_GetPerfCounterSeconds();
   DAT_011b6428 = (double)extraout_ST0;
-  if ((DAT_011b6415 != '\0') || (cVar1 = Netlib::UserIdentifier::ctor_dtor(param_3), cVar1 != '\0'))
-  {
+  if ((DAT_011b6415 != '\0') || (cVar1 = Netlib::UserIdentifier::ctor_dtor(), cVar1 != '\0')) {
     return true;
   }
   iVar5 = *(int *)(DAT_011b63d8 + 0x68);
@@ -6977,7 +6829,6 @@ void StrArray_Destroy(void)
   pvVar1 = (void *)*in_ECX;
   if (pvVar1 != (void *)0x0) {
     _eh_vector_destructor_iterator_(pvVar1,4,*(int *)((int)pvVar1 + -4),StrBuf_Release);
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
   }
   return;
@@ -7033,41 +6884,35 @@ void Class_DestroyRefMembers(void)
   if (*(int *)(in_ECX + 0x138) != 0) {
     LVar2 = InterlockedDecrement((LONG *)(*(int *)(in_ECX + 0x138) + -4));
     if (LVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*(int *)(in_ECX + 0x138) + -4,DAT_011e86d8);
     }
   }
   pvVar1 = *(void **)(in_ECX + 0x130);
   if (pvVar1 != (void *)0x0) {
     _eh_vector_destructor_iterator_(pvVar1,4,*(int *)((int)pvVar1 + -4),StrBuf_Release);
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
   }
   if (*(int *)(in_ECX + 300) != 0) {
     LVar2 = InterlockedDecrement((LONG *)(*(int *)(in_ECX + 300) + -4));
     if (LVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*(int *)(in_ECX + 300) + -4,DAT_011e86d8);
     }
   }
   if (*(int *)(in_ECX + 0x128) != 0) {
     LVar2 = InterlockedDecrement((LONG *)(*(int *)(in_ECX + 0x128) + -4));
     if (LVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*(int *)(in_ECX + 0x128) + -4,DAT_011e86d8);
     }
   }
   if (*(int *)(in_ECX + 0xc) != 0) {
     LVar2 = InterlockedDecrement((LONG *)(*(int *)(in_ECX + 0xc) + -4));
     if (LVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*(int *)(in_ECX + 0xc) + -4,DAT_011e86d8);
     }
   }
   if (*(int *)(in_ECX + 8) != 0) {
     LVar2 = InterlockedDecrement((LONG *)(*(int *)(in_ECX + 8) + -4));
     if (LVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*(int *)(in_ECX + 8) + -4,DAT_011e86d8);
     }
   }
@@ -7109,12 +6954,10 @@ void Class_ClearCallbackQueue(void)
   while (iVar3 != 0) {
     iVar3 = iVar3 + -1;
     if (*(int *)(*(int *)(in_ECX + 4) + iVar3 * 4) != 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*(undefined4 *)(*(int *)(in_ECX + 4) + iVar3 * 4),DAT_011e86d8);
     }
   }
   if (*(int *)(in_ECX + 4) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(int *)(in_ECX + 4),DAT_011e86d8);
   }
   *(undefined4 *)(in_ECX + 4) = 0;
@@ -7339,12 +7182,10 @@ void Class_ReleaseRefAndFree(byte param_1)
   if (*(int *)(in_ECX + 0xa4) != 0) {
     LVar1 = InterlockedDecrement((LONG *)(*(int *)(in_ECX + 0xa4) + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*(int *)(in_ECX + 0xa4) + -4,DAT_011e86d8);
     }
   }
   if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
@@ -7363,7 +7204,6 @@ void Wrap_DtorThenDelete(byte param_1)
   
   SharedRefPair_Release();
   if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
@@ -7373,25 +7213,22 @@ void Wrap_DtorThenDelete(byte param_1)
 
 // 00419f30  sr::XUIAlertCommand::vf01
 
-void sr::XUIAlertCommand::vf01(byte param_1)
+XUIAlertCommand * __thiscall sr::XUIAlertCommand::vf01(XUIAlertCommand *this,byte param_2)
 
 {
   LONG LVar1;
-  int in_ECX;
   
-  if (*(int *)(in_ECX + 0x14) != 0) {
-    LVar1 = InterlockedDecrement((LONG *)(*(int *)(in_ECX + 0x14) + -4));
+  if (*(int *)(this + 0x14) != 0) {
+    LVar1 = InterlockedDecrement((LONG *)(*(int *)(this + 0x14) + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
-      Mem_FreeOrRelease(*(int *)(in_ECX + 0x14) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(*(int *)(this + 0x14) + -4,DAT_011e86d8);
     }
   }
-  XUICommand::ctor_dtor();
-  if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
+  XUICommand::ctor_dtor((XUICommand *)this);
+  if ((param_2 & 1) != 0) {
+    Mem_FreeOrRelease(this,DAT_011e86d8);
   }
-  return;
+  return this;
 }
 
 
@@ -7409,12 +7246,10 @@ void RefBuf_ReleaseAt8AndFree(byte param_1)
   if (*(int *)(in_ECX + 8) != 0) {
     LVar1 = InterlockedDecrement((LONG *)(*(int *)(in_ECX + 8) + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*(int *)(in_ECX + 8) + -4,DAT_011e86d8);
     }
   }
   if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
@@ -7424,17 +7259,15 @@ void RefBuf_ReleaseAt8AndFree(byte param_1)
 
 // 00419ff0  CSRButton::vf01
 
-void CSRButton::vf01(int param_1)
+void __thiscall CSRButton::vf01(CSRButton *this,int param_2)
 
 {
-  int *in_ECX;
-  
-  if (*(int *)(param_1 + 4) == 0x22) {
-    (**(code **)(*in_ECX + 8))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+  if (*(int *)(param_2 + 4) == 0x22) {
+    (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
-  if (*(int *)(param_1 + 4) == 0x23) {
-    (**(code **)(*in_ECX + 0xc))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+  if (*(int *)(param_2 + 4) == 0x23) {
+    (**(code **)(*(int *)this + 0xc))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   CSRBaseButton::vf01();
@@ -7456,12 +7289,10 @@ void RefPtr_ReleaseAndMaybeDelete(byte param_1)
   if (*(int *)(in_ECX + 8) != 0) {
     LVar1 = InterlockedDecrement((LONG *)(*(int *)(in_ECX + 8) + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*(int *)(in_ECX + 8) + -4,DAT_011e86d8);
     }
   }
   if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
@@ -7482,12 +7313,10 @@ void Class_ReleaseRefPtr_Dtor(byte param_1)
   if (*(int *)(in_ECX + 8) != 0) {
     LVar1 = InterlockedDecrement((LONG *)(*(int *)(in_ECX + 8) + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*(int *)(in_ECX + 8) + -4,DAT_011e86d8);
     }
   }
   if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
@@ -7526,15 +7355,16 @@ uint Xui_HasCommonListClass(void)
 undefined4 CSRLogo_Create(undefined4 param_1,int *param_2)
 
 {
-  int iVar1;
+  CSRLogo *pCVar1;
+  int iVar2;
   
   *param_2 = 0;
-  iVar1 = Mem_AllocWithTlsHeap(0x78,DAT_011e18b8);
-  if (iVar1 != 0) {
-    iVar1 = CSRLogo::ctor_dtor();
-    if (iVar1 != 0) {
-      *(undefined4 *)(iVar1 + 4) = param_1;
-      *param_2 = iVar1;
+  pCVar1 = (CSRLogo *)Mem_AllocWithTlsHeap(0x78,DAT_011e18b8);
+  if (pCVar1 != (CSRLogo *)0x0) {
+    iVar2 = CSRLogo::ctor_dtor(pCVar1);
+    if (iVar2 != 0) {
+      *(undefined4 *)(iVar2 + 4) = param_1;
+      *param_2 = iVar2;
       return 0;
     }
   }
@@ -7550,15 +7380,16 @@ undefined4 CSRLogo_Create(undefined4 param_1,int *param_2)
 undefined4 MainMenu_Create(undefined4 param_1,int *param_2)
 
 {
-  int iVar1;
+  CSRMainMenu *pCVar1;
+  int iVar2;
   
   *param_2 = 0;
-  iVar1 = Mem_AllocWithTlsHeap(0x7c,DAT_011e18b8);
-  if (iVar1 != 0) {
-    iVar1 = CSRMainMenu::ctor_dtor();
-    if (iVar1 != 0) {
-      *(undefined4 *)(iVar1 + 4) = param_1;
-      *param_2 = iVar1;
+  pCVar1 = (CSRMainMenu *)Mem_AllocWithTlsHeap(0x7c,DAT_011e18b8);
+  if (pCVar1 != (CSRMainMenu *)0x0) {
+    iVar2 = CSRMainMenu::ctor_dtor(pCVar1);
+    if (iVar2 != 0) {
+      *(undefined4 *)(iVar2 + 4) = param_1;
+      *param_2 = iVar2;
       return 0;
     }
   }
@@ -7598,15 +7429,16 @@ uint XuiList_GetClassHandle(void)
 undefined4 CSRBasicTrainingLoading_Create(undefined4 param_1,int *param_2)
 
 {
-  int iVar1;
+  CSRBasicTrainingLoading *pCVar1;
+  int iVar2;
   
   *param_2 = 0;
-  iVar1 = Mem_AllocWithTlsHeap(0xc0,DAT_011e18b8);
-  if (iVar1 != 0) {
-    iVar1 = CSRBasicTrainingLoading::ctor_dtor();
-    if (iVar1 != 0) {
-      *(undefined4 *)(iVar1 + 4) = param_1;
-      *param_2 = iVar1;
+  pCVar1 = (CSRBasicTrainingLoading *)Mem_AllocWithTlsHeap(0xc0,DAT_011e18b8);
+  if (pCVar1 != (CSRBasicTrainingLoading *)0x0) {
+    iVar2 = CSRBasicTrainingLoading::ctor_dtor(pCVar1);
+    if (iVar2 != 0) {
+      *(undefined4 *)(iVar2 + 4) = param_1;
+      *param_2 = iVar2;
       return 0;
     }
   }
@@ -7619,12 +7451,11 @@ undefined4 CSRBasicTrainingLoading_Create(undefined4 param_1,int *param_2)
 
 /* AI name (med): Calls CSRConnecting dtor then frees object */
 
-undefined4 CSRConnecting_Delete(int param_1)
+undefined4 CSRConnecting_Delete(CSRConnecting *param_1)
 
 {
-  if (param_1 != 0) {
-    CSRConnecting::ctor_dtor();
-                    /* WARNING: Subroutine does not return */
+  if (param_1 != (CSRConnecting *)0x0) {
+    CSRConnecting::ctor_dtor(param_1);
     Mem_FreeOrRelease(param_1,DAT_011e18b8);
   }
   return 0;
@@ -7634,97 +7465,94 @@ undefined4 CSRConnecting_Delete(int param_1)
 
 // 0041a460  CPrivateMatchXboxLive::ctor_dtor
 
-void CPrivateMatchXboxLive::ctor_dtor(void)
+CPrivateMatchXboxLive * __thiscall CPrivateMatchXboxLive::ctor_dtor(CPrivateMatchXboxLive *this)
 
 {
-  undefined4 *in_ECX;
-  
   CPrivateMatchBase::ctor_dtor();
-  *in_ECX = vftable;
-  return;
+  *(undefined ***)this = vftable;
+  return this;
 }
 
 
 
 // 0041a480  CPrivateMatchXboxLive::vf01
 
-void CPrivateMatchXboxLive::vf01(int param_1)
+void __thiscall CPrivateMatchXboxLive::vf01(CPrivateMatchXboxLive *this,int param_2)
 
 {
   int iVar1;
   int *piVar2;
-  int *in_ECX;
   
-  iVar1 = *(int *)(param_1 + 4);
+  iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    (**(code **)(*in_ECX + 8))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      (**(code **)(*in_ECX + 0x10))(piVar2[1],piVar2[3],param_1 + 8);
+      (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      (**(code **)(*in_ECX + 0x14))(piVar2[1],piVar2[3],param_1 + 8);
+      (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
   }
   if (iVar1 == 0x1a) {
-    (**(code **)(*in_ECX + 0x18))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0) {
-    (**(code **)(*in_ECX + 0x1c))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0x27) {
-    (**(code **)(*in_ECX + 0x20))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0x7e6) {
-    (**(code **)(*in_ECX + 0x24))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      (**(code **)(*in_ECX + 0x28))(piVar2[1],piVar2[3],param_1 + 8);
+      (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      (**(code **)(*in_ECX + 0x2c))(piVar2[1],piVar2[3],param_1 + 8);
+      (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      (**(code **)(*in_ECX + 0xc))(piVar2[1],piVar2[3],param_1 + 8);
+      (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
   }
   if (iVar1 == 0x7ec) {
-    (**(code **)(*in_ECX + 0x30))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0x1e) {
-    (**(code **)(*in_ECX + 0x34))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0xb) {
-    (**(code **)(*in_ECX + 0x38))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0xf) {
-    (**(code **)(*in_ECX + 0x3c))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x0041a63e. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(*in_ECX + 0x40))();
+    (**(code **)(*(int *)this + 0x40))();
     return;
   }
   CPrivateMatchBase::vf01();
@@ -7735,19 +7563,17 @@ void CPrivateMatchXboxLive::vf01(int param_1)
 
 // 0041a670  CPrivateMatchXboxLive::vf14
 
-void CPrivateMatchXboxLive::vf14(byte param_1)
+CPrivateMatchXboxLive * __thiscall
+CPrivateMatchXboxLive::vf14(CPrivateMatchXboxLive *this,byte param_2)
 
 {
-  undefined4 *in_ECX;
-  
   DAT_011e2d40 = 0;
-  *in_ECX = CPrivateMatchBase::vftable;
-  Registry_MarkEntryLocked(in_ECX[1],0x3ef);
-  if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(in_ECX,DAT_011e18b8);
+  *(undefined ***)this = CPrivateMatchBase::vftable;
+  Registry_MarkEntryLocked(*(undefined4 *)(this + 4),0x3ef);
+  if ((param_2 & 1) != 0) {
+    Mem_FreeOrRelease(this,DAT_011e18b8);
   }
-  return;
+  return this;
 }
 
 
@@ -7759,15 +7585,16 @@ void CPrivateMatchXboxLive::vf14(byte param_1)
 undefined4 CPrivateMatch_Create(undefined4 param_1,int *param_2)
 
 {
-  int iVar1;
+  CPrivateMatch_Setup *pCVar1;
+  int iVar2;
   
   *param_2 = 0;
-  iVar1 = Mem_AllocWithTlsHeap(0x7c,DAT_011e18b8);
-  if (iVar1 != 0) {
-    iVar1 = CPrivateMatch_Setup::ctor_dtor();
-    if (iVar1 != 0) {
-      *(undefined4 *)(iVar1 + 4) = param_1;
-      *param_2 = iVar1;
+  pCVar1 = (CPrivateMatch_Setup *)Mem_AllocWithTlsHeap(0x7c,DAT_011e18b8);
+  if (pCVar1 != (CPrivateMatch_Setup *)0x0) {
+    iVar2 = CPrivateMatch_Setup::ctor_dtor(pCVar1);
+    if (iVar2 != 0) {
+      *(undefined4 *)(iVar2 + 4) = param_1;
+      *param_2 = iVar2;
       return 0;
     }
   }
@@ -7807,15 +7634,16 @@ uint Xui_RegisterXuiList(void)
 undefined4 CPrivateMatch_Create(undefined4 param_1,int *param_2)
 
 {
-  int iVar1;
+  CPrivateMatch_Setup_Advanced *pCVar1;
+  int iVar2;
   
   *param_2 = 0;
-  iVar1 = Mem_AllocWithTlsHeap(0x80,DAT_011e18b8);
-  if (iVar1 != 0) {
-    iVar1 = CPrivateMatch_Setup_Advanced::ctor_dtor();
-    if (iVar1 != 0) {
-      *(undefined4 *)(iVar1 + 4) = param_1;
-      *param_2 = iVar1;
+  pCVar1 = (CPrivateMatch_Setup_Advanced *)Mem_AllocWithTlsHeap(0x80,DAT_011e18b8);
+  if (pCVar1 != (CPrivateMatch_Setup_Advanced *)0x0) {
+    iVar2 = CPrivateMatch_Setup_Advanced::ctor_dtor(pCVar1);
+    if (iVar2 != 0) {
+      *(undefined4 *)(iVar2 + 4) = param_1;
+      *param_2 = iVar2;
       return 0;
     }
   }
@@ -7831,15 +7659,16 @@ undefined4 CPrivateMatch_Create(undefined4 param_1,int *param_2)
 undefined4 CBots_Create(undefined4 param_1,int *param_2)
 
 {
-  int iVar1;
+  CBots *pCVar1;
+  int iVar2;
   
   *param_2 = 0;
-  iVar1 = Mem_AllocWithTlsHeap(0x6c,DAT_011e18b8);
-  if (iVar1 != 0) {
-    iVar1 = CBots::ctor_dtor();
-    if (iVar1 != 0) {
-      *(undefined4 *)(iVar1 + 4) = param_1;
-      *param_2 = iVar1;
+  pCVar1 = (CBots *)Mem_AllocWithTlsHeap(0x6c,DAT_011e18b8);
+  if (pCVar1 != (CBots *)0x0) {
+    iVar2 = CBots::ctor_dtor(pCVar1);
+    if (iVar2 != 0) {
+      *(undefined4 *)(iVar2 + 4) = param_1;
+      *param_2 = iVar2;
       return 0;
     }
   }
@@ -7855,15 +7684,16 @@ undefined4 CBots_Create(undefined4 param_1,int *param_2)
 undefined4 CRace_Create(undefined4 param_1,int *param_2)
 
 {
-  int iVar1;
+  CRace *pCVar1;
+  int iVar2;
   
   *param_2 = 0;
-  iVar1 = Mem_AllocWithTlsHeap(0x35158,DAT_011e18b8);
-  if (iVar1 != 0) {
-    iVar1 = CRace::ctor_dtor();
-    if (iVar1 != 0) {
-      *(undefined4 *)(iVar1 + 4) = param_1;
-      *param_2 = iVar1;
+  pCVar1 = (CRace *)Mem_AllocWithTlsHeap(0x35158,DAT_011e18b8);
+  if (pCVar1 != (CRace *)0x0) {
+    iVar2 = CRace::ctor_dtor(pCVar1);
+    if (iVar2 != 0) {
+      *(undefined4 *)(iVar2 + 4) = param_1;
+      *param_2 = iVar2;
       return 0;
     }
   }
@@ -7879,15 +7709,16 @@ undefined4 CRace_Create(undefined4 param_1,int *param_2)
 undefined4 CSettings_Create(undefined4 param_1,int *param_2)
 
 {
-  int iVar1;
+  CSettings *pCVar1;
+  int iVar2;
   
   *param_2 = 0;
-  iVar1 = Mem_AllocWithTlsHeap(0x74,DAT_011e18b8);
-  if (iVar1 != 0) {
-    iVar1 = CSettings::ctor_dtor();
-    if (iVar1 != 0) {
-      *(undefined4 *)(iVar1 + 4) = param_1;
-      *param_2 = iVar1;
+  pCVar1 = (CSettings *)Mem_AllocWithTlsHeap(0x74,DAT_011e18b8);
+  if (pCVar1 != (CSettings *)0x0) {
+    iVar2 = CSettings::ctor_dtor(pCVar1);
+    if (iVar2 != 0) {
+      *(undefined4 *)(iVar2 + 4) = param_1;
+      *param_2 = iVar2;
       return 0;
     }
   }
@@ -7903,15 +7734,16 @@ undefined4 CSettings_Create(undefined4 param_1,int *param_2)
 undefined4 Settings_CreateAudio(undefined4 param_1,int *param_2)
 
 {
-  int iVar1;
+  CSettings_Audio *pCVar1;
+  int iVar2;
   
   *param_2 = 0;
-  iVar1 = Mem_AllocWithTlsHeap(0xc0,DAT_011e18b8);
-  if (iVar1 != 0) {
-    iVar1 = CSettings_Audio::ctor_dtor();
-    if (iVar1 != 0) {
-      *(undefined4 *)(iVar1 + 4) = param_1;
-      *param_2 = iVar1;
+  pCVar1 = (CSettings_Audio *)Mem_AllocWithTlsHeap(0xc0,DAT_011e18b8);
+  if (pCVar1 != (CSettings_Audio *)0x0) {
+    iVar2 = CSettings_Audio::ctor_dtor(pCVar1);
+    if (iVar2 != 0) {
+      *(undefined4 *)(iVar2 + 4) = param_1;
+      *param_2 = iVar2;
       return 0;
     }
   }
@@ -7928,7 +7760,8 @@ undefined4 Factory_CreateSettingsControlXbox(undefined4 param_1,int *param_2)
 
 {
   uint uVar1;
-  int iVar2;
+  CSettings_Control_Xbox *pCVar2;
+  int iVar3;
   undefined4 local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -7939,13 +7772,13 @@ undefined4 Factory_CreateSettingsControlXbox(undefined4 param_1,int *param_2)
   uVar1 = DAT_01106d90 ^ (int)register0x00000010 - 0x10U;
   ExceptionList = &local_c;
   *param_2 = 0;
-  iVar2 = Mem_AllocWithTlsHeap(0x18c,DAT_011e18b8);
+  pCVar2 = (CSettings_Control_Xbox *)Mem_AllocWithTlsHeap(0x18c,DAT_011e18b8);
   local_4 = 0;
-  if (iVar2 != 0) {
-    iVar2 = CSettings_Control_Xbox::ctor_dtor(uVar1);
-    if (iVar2 != 0) {
-      *(undefined4 *)(iVar2 + 4) = param_1;
-      *param_2 = iVar2;
+  if (pCVar2 != (CSettings_Control_Xbox *)0x0) {
+    iVar3 = CSettings_Control_Xbox::ctor_dtor(pCVar2,uVar1);
+    if (iVar3 != 0) {
+      *(undefined4 *)(iVar3 + 4) = param_1;
+      *param_2 = iVar3;
       ExceptionList = local_c;
       return 0;
     }
@@ -7964,7 +7797,8 @@ undefined4 CreateSettingsControlXboxAdvanced(undefined4 param_1,int *param_2)
 
 {
   uint uVar1;
-  int iVar2;
+  CSettings_Control_Xbox_Advanced *pCVar2;
+  int iVar3;
   undefined4 local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -7975,13 +7809,13 @@ undefined4 CreateSettingsControlXboxAdvanced(undefined4 param_1,int *param_2)
   uVar1 = DAT_01106d90 ^ (int)register0x00000010 - 0x10U;
   ExceptionList = &local_c;
   *param_2 = 0;
-  iVar2 = Mem_AllocWithTlsHeap(0x194,DAT_011e18b8);
+  pCVar2 = (CSettings_Control_Xbox_Advanced *)Mem_AllocWithTlsHeap(0x194,DAT_011e18b8);
   local_4 = 0;
-  if (iVar2 != 0) {
-    iVar2 = CSettings_Control_Xbox_Advanced::ctor_dtor(uVar1);
-    if (iVar2 != 0) {
-      *(undefined4 *)(iVar2 + 4) = param_1;
-      *param_2 = iVar2;
+  if (pCVar2 != (CSettings_Control_Xbox_Advanced *)0x0) {
+    iVar3 = CSettings_Control_Xbox_Advanced::ctor_dtor(pCVar2,uVar1);
+    if (iVar3 != 0) {
+      *(undefined4 *)(iVar3 + 4) = param_1;
+      *param_2 = iVar3;
       ExceptionList = local_c;
       return 0;
     }
@@ -8000,7 +7834,8 @@ undefined4 Settings_CreateXboxButtons(undefined4 param_1,int *param_2)
 
 {
   uint uVar1;
-  int iVar2;
+  CSettings_Control_Xbox_Buttons *pCVar2;
+  int iVar3;
   undefined4 local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -8011,13 +7846,13 @@ undefined4 Settings_CreateXboxButtons(undefined4 param_1,int *param_2)
   uVar1 = DAT_01106d90 ^ (int)register0x00000010 - 0x10U;
   ExceptionList = &local_c;
   *param_2 = 0;
-  iVar2 = Mem_AllocWithTlsHeap(0x174,DAT_011e18b8);
+  pCVar2 = (CSettings_Control_Xbox_Buttons *)Mem_AllocWithTlsHeap(0x174,DAT_011e18b8);
   local_4 = 0;
-  if (iVar2 != 0) {
-    iVar2 = CSettings_Control_Xbox_Buttons::ctor_dtor(uVar1);
-    if (iVar2 != 0) {
-      *(undefined4 *)(iVar2 + 4) = param_1;
-      *param_2 = iVar2;
+  if (pCVar2 != (CSettings_Control_Xbox_Buttons *)0x0) {
+    iVar3 = CSettings_Control_Xbox_Buttons::ctor_dtor(pCVar2,uVar1);
+    if (iVar3 != 0) {
+      *(undefined4 *)(iVar3 + 4) = param_1;
+      *param_2 = iVar3;
       ExceptionList = local_c;
       return 0;
     }
@@ -8036,7 +7871,8 @@ undefined4 CreateXboxThumbsticksControl(undefined4 param_1,int *param_2)
 
 {
   uint uVar1;
-  int iVar2;
+  CSettings_Control_Xbox_Thumbsticks *pCVar2;
+  int iVar3;
   undefined4 local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -8047,13 +7883,13 @@ undefined4 CreateXboxThumbsticksControl(undefined4 param_1,int *param_2)
   uVar1 = DAT_01106d90 ^ (int)register0x00000010 - 0x10U;
   ExceptionList = &local_c;
   *param_2 = 0;
-  iVar2 = Mem_AllocWithTlsHeap(0x174,DAT_011e18b8);
+  pCVar2 = (CSettings_Control_Xbox_Thumbsticks *)Mem_AllocWithTlsHeap(0x174,DAT_011e18b8);
   local_4 = 0;
-  if (iVar2 != 0) {
-    iVar2 = CSettings_Control_Xbox_Thumbsticks::ctor_dtor(uVar1);
-    if (iVar2 != 0) {
-      *(undefined4 *)(iVar2 + 4) = param_1;
-      *param_2 = iVar2;
+  if (pCVar2 != (CSettings_Control_Xbox_Thumbsticks *)0x0) {
+    iVar3 = CSettings_Control_Xbox_Thumbsticks::ctor_dtor(pCVar2,uVar1);
+    if (iVar3 != 0) {
+      *(undefined4 *)(iVar3 + 4) = param_1;
+      *param_2 = iVar3;
       ExceptionList = local_c;
       return 0;
     }
@@ -8071,15 +7907,16 @@ undefined4 CreateXboxThumbsticksControl(undefined4 param_1,int *param_2)
 undefined4 CreateSettingsVideo(undefined4 param_1,int *param_2)
 
 {
-  int iVar1;
+  CSettings_Video *pCVar1;
+  int iVar2;
   
   *param_2 = 0;
-  iVar1 = Mem_AllocWithTlsHeap(0xc0,DAT_011e18b8);
-  if (iVar1 != 0) {
-    iVar1 = CSettings_Video::ctor_dtor();
-    if (iVar1 != 0) {
-      *(undefined4 *)(iVar1 + 4) = param_1;
-      *param_2 = iVar1;
+  pCVar1 = (CSettings_Video *)Mem_AllocWithTlsHeap(0xc0,DAT_011e18b8);
+  if (pCVar1 != (CSettings_Video *)0x0) {
+    iVar2 = CSettings_Video::ctor_dtor(pCVar1);
+    if (iVar2 != 0) {
+      *(undefined4 *)(iVar2 + 4) = param_1;
+      *param_2 = iVar2;
       return 0;
     }
   }
@@ -8095,15 +7932,16 @@ undefined4 CreateSettingsVideo(undefined4 param_1,int *param_2)
 undefined4 CSettings_Video_Advanced_Create(undefined4 param_1,int *param_2)
 
 {
-  int iVar1;
+  CSettings_Video_Advanced *pCVar1;
+  int iVar2;
   
   *param_2 = 0;
-  iVar1 = Mem_AllocWithTlsHeap(0xc0,DAT_011e18b8);
-  if (iVar1 != 0) {
-    iVar1 = CSettings_Video_Advanced::ctor_dtor();
-    if (iVar1 != 0) {
-      *(undefined4 *)(iVar1 + 4) = param_1;
-      *param_2 = iVar1;
+  pCVar1 = (CSettings_Video_Advanced *)Mem_AllocWithTlsHeap(0xc0,DAT_011e18b8);
+  if (pCVar1 != (CSettings_Video_Advanced *)0x0) {
+    iVar2 = CSettings_Video_Advanced::ctor_dtor(pCVar1);
+    if (iVar2 != 0) {
+      *(undefined4 *)(iVar2 + 4) = param_1;
+      *param_2 = iVar2;
       return 0;
     }
   }
@@ -8119,15 +7957,16 @@ undefined4 CSettings_Video_Advanced_Create(undefined4 param_1,int *param_2)
 undefined4 Match_CreatePublicConnecting(undefined4 param_1,int *param_2)
 
 {
-  int iVar1;
+  CPublicMatch_Connecting *pCVar1;
+  int iVar2;
   
   *param_2 = 0;
-  iVar1 = Mem_AllocWithTlsHeap(0x35168,DAT_011e18b8);
-  if (iVar1 != 0) {
-    iVar1 = CPublicMatch_Connecting::ctor_dtor();
-    if (iVar1 != 0) {
-      *(undefined4 *)(iVar1 + 4) = param_1;
-      *param_2 = iVar1;
+  pCVar1 = (CPublicMatch_Connecting *)Mem_AllocWithTlsHeap(0x35168,DAT_011e18b8);
+  if (pCVar1 != (CPublicMatch_Connecting *)0x0) {
+    iVar2 = CPublicMatch_Connecting::ctor_dtor(pCVar1);
+    if (iVar2 != 0) {
+      *(undefined4 *)(iVar2 + 4) = param_1;
+      *param_2 = iVar2;
       return 0;
     }
   }
@@ -8143,15 +7982,16 @@ undefined4 Match_CreatePublicConnecting(undefined4 param_1,int *param_2)
 undefined4 CreateDedicatedServerBrowser(undefined4 param_1,int *param_2)
 
 {
-  int iVar1;
+  CDedicatedServerBrowser *pCVar1;
+  int iVar2;
   
   *param_2 = 0;
-  iVar1 = Mem_AllocWithTlsHeap(0x9c,DAT_011e18b8);
-  if (iVar1 != 0) {
-    iVar1 = CDedicatedServerBrowser::ctor_dtor();
-    if (iVar1 != 0) {
-      *(undefined4 *)(iVar1 + 4) = param_1;
-      *param_2 = iVar1;
+  pCVar1 = (CDedicatedServerBrowser *)Mem_AllocWithTlsHeap(0x9c,DAT_011e18b8);
+  if (pCVar1 != (CDedicatedServerBrowser *)0x0) {
+    iVar2 = CDedicatedServerBrowser::ctor_dtor(pCVar1);
+    if (iVar2 != 0) {
+      *(undefined4 *)(iVar2 + 4) = param_1;
+      *param_2 = iVar2;
       return 0;
     }
   }
@@ -8168,7 +8008,8 @@ undefined4 CreateNetlibKeyPair(undefined4 param_1,int *param_2)
 
 {
   uint uVar1;
-  int iVar2;
+  KeyPair *pKVar2;
+  int iVar3;
   undefined4 local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -8179,13 +8020,13 @@ undefined4 CreateNetlibKeyPair(undefined4 param_1,int *param_2)
   uVar1 = DAT_01106d90 ^ (int)register0x00000010 - 0x10U;
   ExceptionList = &local_c;
   *param_2 = 0;
-  iVar2 = Mem_AllocWithTlsHeap(0x200,DAT_011e18b8);
+  pKVar2 = (KeyPair *)Mem_AllocWithTlsHeap(0x200,DAT_011e18b8);
   local_4 = 0;
-  if (iVar2 != 0) {
-    iVar2 = Netlib::KeyPair::ctor_dtor(uVar1);
-    if (iVar2 != 0) {
-      *(undefined4 *)(iVar2 + 4) = param_1;
-      *param_2 = iVar2;
+  if (pKVar2 != (KeyPair *)0x0) {
+    iVar3 = Netlib::KeyPair::ctor_dtor(pKVar2,uVar1);
+    if (iVar3 != 0) {
+      *(undefined4 *)(iVar3 + 4) = param_1;
+      *param_2 = iVar3;
       ExceptionList = local_c;
       return 0;
     }
@@ -8209,12 +8050,10 @@ void Str_ReleaseRefAndFree(byte param_1)
   if (*(int *)(in_ECX + 0x78) != 0) {
     LVar1 = InterlockedDecrement((LONG *)(*(int *)(in_ECX + 0x78) + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*(int *)(in_ECX + 0x78) + -4,DAT_011e86d8);
     }
   }
   if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX,DAT_011e18b8);
   }
   return;
@@ -8229,15 +8068,16 @@ void Str_ReleaseRefAndFree(byte param_1)
 undefined4 CSRPartyScreen_Create(undefined4 param_1,int *param_2)
 
 {
-  int iVar1;
+  CSRPartyScreen *pCVar1;
+  int iVar2;
   
   *param_2 = 0;
-  iVar1 = Mem_AllocWithTlsHeap(0x88,DAT_011e18b8);
-  if (iVar1 != 0) {
-    iVar1 = CSRPartyScreen::ctor_dtor();
-    if (iVar1 != 0) {
-      *(undefined4 *)(iVar1 + 4) = param_1;
-      *param_2 = iVar1;
+  pCVar1 = (CSRPartyScreen *)Mem_AllocWithTlsHeap(0x88,DAT_011e18b8);
+  if (pCVar1 != (CSRPartyScreen *)0x0) {
+    iVar2 = CSRPartyScreen::ctor_dtor(pCVar1);
+    if (iVar2 != 0) {
+      *(undefined4 *)(iVar2 + 4) = param_1;
+      *param_2 = iVar2;
       return 0;
     }
   }
@@ -8253,15 +8093,16 @@ undefined4 CSRPartyScreen_Create(undefined4 param_1,int *param_2)
 undefined4 CreateBugReport(undefined4 param_1,int *param_2)
 
 {
-  int iVar1;
+  CBugReport *pCVar1;
+  int iVar2;
   
   *param_2 = 0;
-  iVar1 = Mem_AllocWithTlsHeap(0x80,DAT_011e18b8);
-  if (iVar1 != 0) {
-    iVar1 = CBugReport::ctor_dtor();
-    if (iVar1 != 0) {
-      *(undefined4 *)(iVar1 + 4) = param_1;
-      *param_2 = iVar1;
+  pCVar1 = (CBugReport *)Mem_AllocWithTlsHeap(0x80,DAT_011e18b8);
+  if (pCVar1 != (CBugReport *)0x0) {
+    iVar2 = CBugReport::ctor_dtor(pCVar1);
+    if (iVar2 != 0) {
+      *(undefined4 *)(iVar2 + 4) = param_1;
+      *param_2 = iVar2;
       return 0;
     }
   }
@@ -8272,40 +8113,38 @@ undefined4 CreateBugReport(undefined4 param_1,int *param_2)
 
 // 0041b070  CAsserts::ctor_dtor
 
-void CAsserts::ctor_dtor(void)
+void __thiscall CAsserts::ctor_dtor(CAsserts *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  in_ECX[0x17] = 0;
-  in_ECX[0x15] = 0;
-  in_ECX[0x16] = 0;
-  *in_ECX = vftable;
-  in_ECX[0x18] = 0;
-  in_ECX[0x19] = 0;
-  in_ECX[0x1a] = 0;
-  in_ECX[0x1b] = 0;
-  in_ECX[0x1c] = 0;
-  in_ECX[0x1d] = 0;
-  in_ECX[0x1e] = 0;
-  in_ECX[0x1f] = 0;
-  in_ECX[0x20] = 0;
-  *(undefined1 *)((int)in_ECX + 0x25) = 1;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x34] = (CAsserts)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (CAsserts)0x0;
+  this[0x24] = (CAsserts)0x1;
+  *(undefined4 *)(this + 0x5c) = 0;
+  *(undefined4 *)(this + 0x54) = 0;
+  *(undefined4 *)(this + 0x58) = 0;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined4 *)(this + 100) = 0;
+  *(undefined4 *)(this + 0x68) = 0;
+  *(undefined4 *)(this + 0x6c) = 0;
+  *(undefined4 *)(this + 0x70) = 0;
+  *(undefined4 *)(this + 0x74) = 0;
+  *(undefined4 *)(this + 0x78) = 0;
+  *(undefined4 *)(this + 0x7c) = 0;
+  *(undefined4 *)(this + 0x80) = 0;
+  this[0x25] = (CAsserts)0x1;
   return;
 }
 
@@ -8313,84 +8152,83 @@ void CAsserts::ctor_dtor(void)
 
 // 0041b0e0  CAsserts::vf01
 
-undefined4 CAsserts::vf01(int param_1)
+undefined4 __thiscall CAsserts::vf01(CAsserts *this,int param_2)
 
 {
   int iVar1;
   int *piVar2;
   undefined4 uVar3;
-  int *in_ECX;
   
-  iVar1 = *(int *)(param_1 + 4);
+  iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = (**(code **)(*in_ECX + 8))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      uVar3 = (**(code **)(*in_ECX + 0x10))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      uVar3 = (**(code **)(*in_ECX + 0x14))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x1a) {
-    uVar3 = (**(code **)(*in_ECX + 0x18))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0) {
-    uVar3 = (**(code **)(*in_ECX + 0x1c))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x27) {
-    uVar3 = (**(code **)(*in_ECX + 0x20))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e6) {
-    uVar3 = (**(code **)(*in_ECX + 0x24))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*in_ECX + 0x28))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      uVar3 = (**(code **)(*in_ECX + 0x2c))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = (**(code **)(*in_ECX + 0xc))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x7ec) {
-    uVar3 = (**(code **)(*in_ECX + 0x30))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x1e) {
-    uVar3 = (**(code **)(*in_ECX + 0x34))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*in_ECX + 0x38))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xf) {
-    uVar3 = (**(code **)(*in_ECX + 0x3c))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x0041b29e. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (**(code **)(*in_ECX + 0x40))();
+    uVar3 = (**(code **)(*(int *)this + 0x40))();
     return uVar3;
   }
   return 0;
@@ -8400,37 +8238,33 @@ undefined4 CAsserts::vf01(int param_1)
 
 // 0041b2b0  CAsserts::vf16
 
-undefined4 CAsserts::vf16(void)
+undefined4 __thiscall CAsserts::vf16(CAsserts *this)
 
 {
-  int in_ECX;
-  
-  return *(undefined4 *)(in_ECX + 0x8c);
+  return *(undefined4 *)(this + 0x8c);
 }
 
 
 
 // 0041b2c0  CToast::ctor_dtor
 
-undefined4 CToast::ctor_dtor(undefined4 *param_1)
+undefined4 __thiscall CToast::ctor_dtor(undefined4 param_1,undefined4 *param_2)
 
 {
   LONG LVar1;
   
-  if (param_1 == (undefined4 *)0x0) {
-    return 0;
-  }
-  *param_1 = vftable;
-  DAT_011e52ec = 0;
-  if (param_1[0x17] != 0) {
-    LVar1 = InterlockedDecrement((LONG *)(param_1[0x17] + -4));
-    if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
-      Mem_FreeOrRelease(param_1[0x17] + -4,DAT_011e86d8);
+  if (param_2 != (undefined4 *)0x0) {
+    *param_2 = vftable;
+    DAT_011e52ec = 0;
+    if (param_2[0x17] != 0) {
+      LVar1 = InterlockedDecrement((LONG *)(param_2[0x17] + -4));
+      if (LVar1 == 0) {
+        Mem_FreeOrRelease(param_2[0x17] + -4,DAT_011e86d8);
+      }
     }
+    Mem_FreeOrRelease(param_2,DAT_011e18b8);
   }
-                    /* WARNING: Subroutine does not return */
-  Mem_FreeOrRelease(param_1,DAT_011e18b8);
+  return 0;
 }
 
 
@@ -8442,15 +8276,16 @@ undefined4 CToast::ctor_dtor(undefined4 *param_1)
 undefined4 FinalLoading_Create(undefined4 param_1,int *param_2)
 
 {
-  int iVar1;
+  FinalLoading *pFVar1;
+  int iVar2;
   
   *param_2 = 0;
-  iVar1 = Mem_AllocWithTlsHeap(200,DAT_011e18b8);
-  if (iVar1 != 0) {
-    iVar1 = FinalLoading::ctor_dtor();
-    if (iVar1 != 0) {
-      *(undefined4 *)(iVar1 + 4) = param_1;
-      *param_2 = iVar1;
+  pFVar1 = (FinalLoading *)Mem_AllocWithTlsHeap(200,DAT_011e18b8);
+  if (pFVar1 != (FinalLoading *)0x0) {
+    iVar2 = FinalLoading::ctor_dtor(pFVar1);
+    if (iVar2 != 0) {
+      *(undefined4 *)(iVar2 + 4) = param_1;
+      *param_2 = iVar2;
       return 0;
     }
   }
@@ -8490,15 +8325,16 @@ uint XuiList_RegisterClass(void)
 undefined4 CPreLobby_CreateInstance(undefined4 param_1,int *param_2)
 
 {
-  int iVar1;
+  CPreLobby *pCVar1;
+  int iVar2;
   
   *param_2 = 0;
-  iVar1 = Mem_AllocWithTlsHeap(0x290,DAT_011e18b8);
-  if (iVar1 != 0) {
-    iVar1 = CPreLobby::ctor_dtor();
-    if (iVar1 != 0) {
-      *(undefined4 *)(iVar1 + 4) = param_1;
-      *param_2 = iVar1;
+  pCVar1 = (CPreLobby *)Mem_AllocWithTlsHeap(0x290,DAT_011e18b8);
+  if (pCVar1 != (CPreLobby *)0x0) {
+    iVar2 = CPreLobby::ctor_dtor(pCVar1);
+    if (iVar2 != 0) {
+      *(undefined4 *)(iVar2 + 4) = param_1;
+      *param_2 = iVar2;
       return 0;
     }
   }
@@ -8514,15 +8350,16 @@ undefined4 CPreLobby_CreateInstance(undefined4 param_1,int *param_2)
 undefined4 UserIdentifier_Create(undefined4 param_1,int *param_2)
 
 {
-  int iVar1;
+  UserIdentifier *pUVar1;
+  int iVar2;
   
   *param_2 = 0;
-  iVar1 = Mem_AllocWithTlsHeap(0x168,DAT_011e18b8);
-  if (iVar1 != 0) {
-    iVar1 = Netlib::UserIdentifier::ctor_dtor();
-    if (iVar1 != 0) {
-      *(undefined4 *)(iVar1 + 4) = param_1;
-      *param_2 = iVar1;
+  pUVar1 = (UserIdentifier *)Mem_AllocWithTlsHeap(0x168,DAT_011e18b8);
+  if (pUVar1 != (UserIdentifier *)0x0) {
+    iVar2 = Netlib::UserIdentifier::ctor_dtor(pUVar1);
+    if (iVar2 != 0) {
+      *(undefined4 *)(iVar2 + 4) = param_1;
+      *param_2 = iVar2;
       return 0;
     }
   }
@@ -8538,15 +8375,16 @@ undefined4 UserIdentifier_Create(undefined4 param_1,int *param_2)
 undefined4 CreateCBotTraining(undefined4 param_1,int *param_2)
 
 {
-  int iVar1;
+  CBotTraining *pCVar1;
+  int iVar2;
   
   *param_2 = 0;
-  iVar1 = Mem_AllocWithTlsHeap(0x68,DAT_011e18b8);
-  if (iVar1 != 0) {
-    iVar1 = CBotTraining::ctor_dtor();
-    if (iVar1 != 0) {
-      *(undefined4 *)(iVar1 + 4) = param_1;
-      *param_2 = iVar1;
+  pCVar1 = (CBotTraining *)Mem_AllocWithTlsHeap(0x68,DAT_011e18b8);
+  if (pCVar1 != (CBotTraining *)0x0) {
+    iVar2 = CBotTraining::ctor_dtor(pCVar1);
+    if (iVar2 != 0) {
+      *(undefined4 *)(iVar2 + 4) = param_1;
+      *param_2 = iVar2;
       return 0;
     }
   }
@@ -8680,7 +8518,6 @@ void Queue_PopAndDispatchItem(void)
   if (local_10 != 0) {
     LVar8 = InterlockedDecrement((LONG *)(local_10 + -4));
     if (LVar8 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(local_10 + -4,DAT_011e86d8);
     }
   }
@@ -8712,8 +8549,8 @@ void Scene_ClearTwoLinkLists(void)
       if (piVar3 != *(int **)(in_ECX + 0x8c)) {
         *(int **)piVar3[1] = piVar2;
         *(int *)(*piVar3 + 4) = piVar3[1];
-                    /* WARNING: Subroutine does not return */
         Mem_FreeOrRelease(piVar3,DAT_011e86d8);
+        *(int *)(in_ECX + 0x90) = *(int *)(in_ECX + 0x90) + -1;
       }
       piVar3 = piVar2;
     } while (piVar2 != (int *)*(int *)(in_ECX + 0x8c));
@@ -8728,8 +8565,8 @@ void Scene_ClearTwoLinkLists(void)
       if (piVar3 != *(int **)(in_ECX + 0xa4)) {
         *(int **)piVar3[1] = piVar2;
         *(int *)(*piVar3 + 4) = piVar3[1];
-                    /* WARNING: Subroutine does not return */
         Mem_FreeOrRelease(piVar3,DAT_011e86d8);
+        *(int *)(in_ECX + 0xa8) = *(int *)(in_ECX + 0xa8) + -1;
       }
       piVar3 = piVar2;
     } while (piVar2 != (int *)*(int *)(in_ECX + 0xa4));
@@ -8828,21 +8665,18 @@ undefined4 Font_InitFallbackFaces(undefined4 param_1)
     }
   }
   if ((local_1c != 0) && (LVar5 = InterlockedDecrement((LONG *)(local_1c + -4)), LVar5 == 0)) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(local_1c + -4,DAT_011e86d8);
   }
   if (local_14[0] != 0) {
     pLVar7 = (LONG *)(local_14[0] + -4);
     LVar5 = InterlockedDecrement(pLVar7);
     if (LVar5 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(pLVar7,DAT_011e86d8);
     }
   }
   if (iVar6 != 0) {
     LVar5 = InterlockedDecrement((LONG *)(iVar6 + -4));
     if (LVar5 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease((LONG *)(iVar6 + -4),DAT_011e86d8);
     }
   }
@@ -8850,7 +8684,6 @@ undefined4 Font_InitFallbackFaces(undefined4 param_1)
     pLVar7 = (LONG *)(local_20 + -4);
     LVar5 = InterlockedDecrement(pLVar7);
     if (LVar5 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(pLVar7,DAT_011e86d8);
     }
   }
@@ -8862,11 +8695,9 @@ undefined4 Font_InitFallbackFaces(undefined4 param_1)
 
 // 0041bc50  CXUISceneManager::vf0B
 
-undefined4 CXUISceneManager::vf0B(void)
+undefined4 __thiscall CXUISceneManager::vf0B(CXUISceneManager *this)
 
 {
-  int in_ECX;
-  
   Font_InitFallbackFaces(0);
   Xui_ReleaseElementRef(L"SRScoreBoard");
   Xui_ReleaseElementRef(L"SmartlinkHUD");
@@ -8945,8 +8776,8 @@ undefined4 CXUISceneManager::vf0B(void)
   Xui_ReleaseElementRef(L"SRUnfocusedControl");
   Xui_ReleaseElementRef(L"SRRaceButton");
   Map_RemoveEntryViaVtbl();
-  (**(code **)(**(int **)(in_ECX + 0x60) + 4))(*(int **)(in_ECX + 0x60));
-  *(undefined4 *)(in_ECX + 0x60) = 0;
+  (**(code **)(**(int **)(this + 0x60) + 4))(*(int **)(this + 0x60));
+  *(undefined4 *)(this + 0x60) = 0;
   return 0;
 }
 
@@ -9033,8 +8864,8 @@ void ListRemoveMatchingNode(int param_1)
         if (piVar1 != *(int **)(in_ECX + 0x8c)) {
           *(int **)piVar1[1] = piVar2;
           *(int *)(*piVar1 + 4) = piVar1[1];
-                    /* WARNING: Subroutine does not return */
           Mem_FreeOrRelease(piVar1,DAT_011e86d8);
+          *(int *)(in_ECX + 0x90) = *(int *)(in_ECX + 0x90) + -1;
         }
       }
       else {
@@ -9080,8 +8911,8 @@ void Owner_PruneUnusedEntries(void)
     if (piVar3 != *(int **)(in_ECX + 0x8c)) {
       *(int *)piVar3[1] = *piVar3;
       *(int *)(*piVar3 + 4) = piVar3[1];
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(piVar3,DAT_011e86d8);
+      *(int *)(in_ECX + 0x90) = *(int *)(in_ECX + 0x90) + -1;
     }
   }
   return;
@@ -9121,12 +8952,10 @@ void Queue_DrainAndFree(void)
   while (iVar3 != 0) {
     iVar3 = iVar3 + -1;
     if (*(int *)(*(int *)(in_ECX + 4) + iVar3 * 4) != 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*(undefined4 *)(*(int *)(in_ECX + 4) + iVar3 * 4),DAT_011e86d8);
     }
   }
   if (*(int *)(in_ECX + 4) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(int *)(in_ECX + 4),DAT_011e86d8);
   }
   *(undefined4 *)(in_ECX + 4) = 0;
@@ -9158,12 +8987,10 @@ void VecPtr_ClearAndFree(void)
   while (iVar1 != 0) {
     iVar1 = iVar1 + -1;
     if (*(int *)(*(int *)(in_ECX + 4) + iVar1 * 4) != 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*(undefined4 *)(*(int *)(in_ECX + 4) + iVar1 * 4),DAT_011e86d8);
     }
   }
   if (*(int *)(in_ECX + 4) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(int *)(in_ECX + 4),DAT_011e86d8);
   }
   *(undefined4 *)(in_ECX + 4) = 0;
@@ -9183,7 +9010,6 @@ void Buf_FreeAndClear(void)
   int in_ECX;
   
   if (*(int *)(in_ECX + 4) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(int *)(in_ECX + 4),DAT_011e86d8);
   }
   *(undefined4 *)(in_ECX + 4) = 0;
@@ -9204,7 +9030,6 @@ void Container_FreeAndReset(void)
   int in_ECX;
   
   if (*(int *)(in_ECX + 4) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(int *)(in_ECX + 4),DAT_011e86d8);
   }
   *(undefined4 *)(in_ECX + 4) = 0;
@@ -9247,7 +9072,6 @@ void Obj_FreeOwnedPtrAndClear(void)
   int in_ECX;
   
   if (*(int *)(in_ECX + 4) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(int *)(in_ECX + 4),DAT_011e86d8);
   }
   *(undefined4 *)(in_ECX + 4) = 0;
@@ -9272,7 +9096,7 @@ void Obj_FreeOwnedPtrAndClear(void)
 /* WARNING: Removing unreachable block (ram,0x0041c650) */
 /* WARNING: Removing unreachable block (ram,0x0041c663) */
 
-void std::out_of_range::ctor_dtor(undefined4 param_1,int *param_2)
+void std::out_of_range::ctor_dtor(undefined4 *param_1,int *param_2)
 
 {
   undefined4 *puVar1;
@@ -9407,8 +9231,13 @@ LAB_0041c72e:
     }
     *(undefined1 *)(piVar6 + 8) = 1;
   }
-                    /* WARNING: Subroutine does not return */
   Mem_FreeOrRelease(param_2,DAT_011e86d8);
+  if (*(int *)(in_ECX + 8) != 0) {
+    *(int *)(in_ECX + 8) = *(int *)(in_ECX + 8) + -1;
+  }
+  *param_1 = param_2;
+  ExceptionList = local_c;
+  return;
 }
 
 
@@ -9423,7 +9252,6 @@ void Class_ResetBuffer(void)
   int in_ECX;
   
   if (*(int *)(in_ECX + 4) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(int *)(in_ECX + 4),DAT_011e86d8);
   }
   *(undefined4 *)(in_ECX + 4) = 0;
@@ -9443,18 +9271,16 @@ undefined4 Ref_ReleaseBuffer(int param_1)
 {
   LONG LVar1;
   
-  if (param_1 == 0) {
-    return 0;
-  }
-  if (*(int *)(param_1 + 8) != 0) {
-    LVar1 = InterlockedDecrement((LONG *)(*(int *)(param_1 + 8) + -4));
-    if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
-      Mem_FreeOrRelease(*(int *)(param_1 + 8) + -4,DAT_011e86d8);
+  if (param_1 != 0) {
+    if (*(int *)(param_1 + 8) != 0) {
+      LVar1 = InterlockedDecrement((LONG *)(*(int *)(param_1 + 8) + -4));
+      if (LVar1 == 0) {
+        Mem_FreeOrRelease(*(int *)(param_1 + 8) + -4,DAT_011e86d8);
+      }
     }
+    Mem_FreeOrRelease(param_1,DAT_011e86d8);
   }
-                    /* WARNING: Subroutine does not return */
-  Mem_FreeOrRelease(param_1,DAT_011e86d8);
+  return 0;
 }
 
 
@@ -9468,18 +9294,16 @@ undefined4 Class_ReleaseRefPtr_Dtor(int param_1)
 {
   LONG LVar1;
   
-  if (param_1 == 0) {
-    return 0;
-  }
-  if (*(int *)(param_1 + 8) != 0) {
-    LVar1 = InterlockedDecrement((LONG *)(*(int *)(param_1 + 8) + -4));
-    if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
-      Mem_FreeOrRelease(*(int *)(param_1 + 8) + -4,DAT_011e86d8);
+  if (param_1 != 0) {
+    if (*(int *)(param_1 + 8) != 0) {
+      LVar1 = InterlockedDecrement((LONG *)(*(int *)(param_1 + 8) + -4));
+      if (LVar1 == 0) {
+        Mem_FreeOrRelease(*(int *)(param_1 + 8) + -4,DAT_011e86d8);
+      }
     }
+    Mem_FreeOrRelease(param_1,DAT_011e86d8);
   }
-                    /* WARNING: Subroutine does not return */
-  Mem_FreeOrRelease(param_1,DAT_011e86d8);
+  return 0;
 }
 
 
@@ -9493,18 +9317,16 @@ undefined4 RefBuffer_Release(int param_1)
 {
   LONG LVar1;
   
-  if (param_1 == 0) {
-    return 0;
-  }
-  if (*(int *)(param_1 + 8) != 0) {
-    LVar1 = InterlockedDecrement((LONG *)(*(int *)(param_1 + 8) + -4));
-    if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
-      Mem_FreeOrRelease(*(int *)(param_1 + 8) + -4,DAT_011e86d8);
+  if (param_1 != 0) {
+    if (*(int *)(param_1 + 8) != 0) {
+      LVar1 = InterlockedDecrement((LONG *)(*(int *)(param_1 + 8) + -4));
+      if (LVar1 == 0) {
+        Mem_FreeOrRelease(*(int *)(param_1 + 8) + -4,DAT_011e86d8);
+      }
     }
+    Mem_FreeOrRelease(param_1,DAT_011e86d8);
   }
-                    /* WARNING: Subroutine does not return */
-  Mem_FreeOrRelease(param_1,DAT_011e86d8);
+  return 0;
 }
 
 
@@ -9792,15 +9614,16 @@ void Training_SetLoadingPath(void)
 undefined4 CreateCSRConnecting(undefined4 param_1,int *param_2)
 
 {
-  int iVar1;
+  CSRConnecting *pCVar1;
+  int iVar2;
   
   *param_2 = 0;
-  iVar1 = Mem_AllocWithTlsHeap(0xec,DAT_011e18b8);
-  if (iVar1 != 0) {
-    iVar1 = CSRConnecting::ctor_dtor();
-    if (iVar1 != 0) {
-      *(undefined4 *)(iVar1 + 4) = param_1;
-      *param_2 = iVar1;
+  pCVar1 = (CSRConnecting *)Mem_AllocWithTlsHeap(0xec,DAT_011e18b8);
+  if (pCVar1 != (CSRConnecting *)0x0) {
+    iVar2 = CSRConnecting::ctor_dtor(pCVar1);
+    if (iVar2 != 0) {
+      *(undefined4 *)(iVar2 + 4) = param_1;
+      *param_2 = iVar2;
       return 0;
     }
   }
@@ -10784,18 +10607,16 @@ undefined4 Class_DeletingDtor_0x78(int param_1)
 {
   LONG LVar1;
   
-  if (param_1 == 0) {
-    return 0;
-  }
-  if (*(int *)(param_1 + 0x78) != 0) {
-    LVar1 = InterlockedDecrement((LONG *)(*(int *)(param_1 + 0x78) + -4));
-    if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
-      Mem_FreeOrRelease(*(int *)(param_1 + 0x78) + -4,DAT_011e86d8);
+  if (param_1 != 0) {
+    if (*(int *)(param_1 + 0x78) != 0) {
+      LVar1 = InterlockedDecrement((LONG *)(*(int *)(param_1 + 0x78) + -4));
+      if (LVar1 == 0) {
+        Mem_FreeOrRelease(*(int *)(param_1 + 0x78) + -4,DAT_011e86d8);
+      }
     }
+    Mem_FreeOrRelease(param_1,DAT_011e18b8);
   }
-                    /* WARNING: Subroutine does not return */
-  Mem_FreeOrRelease(param_1,DAT_011e18b8);
+  return 0;
 }
 
 
@@ -10945,15 +10766,16 @@ void Path_SetBetaBugsXur(void)
 undefined4 CAsserts_Create(undefined4 param_1,int *param_2)
 
 {
-  int iVar1;
+  CAsserts *pCVar1;
+  int iVar2;
   
   *param_2 = 0;
-  iVar1 = Mem_AllocWithTlsHeap(0x94,DAT_011e18b8);
-  if (iVar1 != 0) {
-    iVar1 = CAsserts::ctor_dtor();
-    if (iVar1 != 0) {
-      *(undefined4 *)(iVar1 + 4) = param_1;
-      *param_2 = iVar1;
+  pCVar1 = (CAsserts *)Mem_AllocWithTlsHeap(0x94,DAT_011e18b8);
+  if (pCVar1 != (CAsserts *)0x0) {
+    iVar2 = CAsserts::ctor_dtor(pCVar1);
+    if (iVar2 != 0) {
+      *(undefined4 *)(iVar2 + 4) = param_1;
+      *param_2 = iVar2;
       return 0;
     }
   }
@@ -11376,8 +11198,9 @@ void Obj_ClearListAndFreeField4(void)
   int in_ECX;
   
   List_ClearNodes();
-                    /* WARNING: Subroutine does not return */
   Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 4),DAT_011e86d8);
+  *(undefined4 *)(in_ECX + 4) = 0;
+  return;
 }
 
 
@@ -11426,12 +11249,10 @@ void Container_ClearAndFree(void)
   while (iVar1 != 0) {
     iVar1 = iVar1 + -1;
     if (*(int *)(*(int *)(in_ECX + 4) + iVar1 * 4) != 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*(undefined4 *)(*(int *)(in_ECX + 4) + iVar1 * 4),DAT_011e86d8);
     }
   }
   if (*(int *)(in_ECX + 4) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(int *)(in_ECX + 4),DAT_011e86d8);
   }
   *(undefined4 *)(in_ECX + 4) = 0;
@@ -11451,7 +11272,6 @@ void Buffer_FreeAndClear(void)
   int in_ECX;
   
   if (*(int *)(in_ECX + 4) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(int *)(in_ECX + 4),DAT_011e86d8);
   }
   *(undefined4 *)(in_ECX + 4) = 0;
@@ -11472,7 +11292,6 @@ void Buffer_ReleaseAndClear(void)
   int in_ECX;
   
   if (*(int *)(in_ECX + 4) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(int *)(in_ECX + 4),DAT_011e86d8);
   }
   *(undefined4 *)(in_ECX + 4) = 0;
@@ -11515,7 +11334,6 @@ void Buf_FreeAndReset(void)
   int in_ECX;
   
   if (*(int *)(in_ECX + 4) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(int *)(in_ECX + 4),DAT_011e86d8);
   }
   *(undefined4 *)(in_ECX + 4) = 0;
@@ -11596,7 +11414,6 @@ void ResetOwnedBufferFieldsA(void)
   int in_ECX;
   
   if (*(int *)(in_ECX + 4) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(int *)(in_ECX + 4),DAT_011e86d8);
   }
   *(undefined4 *)(in_ECX + 4) = 0;
@@ -11616,16 +11433,12 @@ void ReleaseRefArrayRange(int *param_1,int *param_2)
 {
   LONG LVar1;
   
-  while( true ) {
-    if (param_1 == param_2) {
-      return;
+  for (; param_1 != param_2; param_1 = param_1 + 1) {
+    if ((*param_1 != 0) && (LVar1 = InterlockedDecrement((LONG *)(*param_1 + -4)), LVar1 == 0)) {
+      Mem_FreeOrRelease(*param_1 + -4,DAT_011e86d8);
     }
-    if ((*param_1 != 0) && (LVar1 = InterlockedDecrement((LONG *)(*param_1 + -4)), LVar1 == 0))
-    break;
-    param_1 = param_1 + 1;
   }
-                    /* WARNING: Subroutine does not return */
-  Mem_FreeOrRelease(*param_1 + -4,DAT_011e86d8);
+  return;
 }
 
 
@@ -11639,16 +11452,12 @@ void Array_ReleaseRefCountedRange(int *param_1,int *param_2)
 {
   LONG LVar1;
   
-  while( true ) {
-    if (param_1 == param_2) {
-      return;
+  for (; param_1 != param_2; param_1 = param_1 + 1) {
+    if ((*param_1 != 0) && (LVar1 = InterlockedDecrement((LONG *)(*param_1 + -4)), LVar1 == 0)) {
+      Mem_FreeOrRelease(*param_1 + -4,DAT_011e86d8);
     }
-    if ((*param_1 != 0) && (LVar1 = InterlockedDecrement((LONG *)(*param_1 + -4)), LVar1 == 0))
-    break;
-    param_1 = param_1 + 1;
   }
-                    /* WARNING: Subroutine does not return */
-  Mem_FreeOrRelease(*param_1 + -4,DAT_011e86d8);
+  return;
 }
 
 
@@ -11837,7 +11646,6 @@ void Class_DestroyElementArray(void)
   if (pvVar1 != (void *)0x0) {
     _eh_vector_destructor_iterator_(pvVar1,0x148,*(int *)((int)pvVar1 + -4),Class_DestroyRefMembers)
     ;
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
   }
   return;
@@ -11939,12 +11747,11 @@ void Notification_SetXurPath(void)
 
 // 0041fb30  CXuiModule::ctor_dtor
 
-void CXuiModule::ctor_dtor(void)
+CXuiModule * __thiscall CXuiModule::ctor_dtor(CXuiModule *this)
 
 {
   uint uVar1;
   undefined4 uVar2;
-  undefined4 *in_ECX;
   undefined1 auStackY_a4 [128];
   void *local_c;
   undefined1 *puStack_8;
@@ -11955,55 +11762,55 @@ void CXuiModule::ctor_dtor(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStackY_a4 + 0x88);
   ExceptionList = &local_c;
-  *in_ECX = vftable;
-  QueryPerformanceFrequency((LARGE_INTEGER *)(in_ECX + 8));
-  QueryPerformanceCounter((LARGE_INTEGER *)(in_ECX + 10));
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 1;
-  in_ECX[6] = 0;
-  in_ECX[0xc] = 0;
-  in_ECX[0xd] = 0;
-  *in_ECX = CXUISceneManager::vftable;
-  in_ECX[0x1e] = 0;
-  in_ECX[0x1f] = 0;
-  in_ECX[0x20] = 0;
-  in_ECX[0x21] = 0;
+  *(undefined ***)this = vftable;
+  QueryPerformanceFrequency((LARGE_INTEGER *)(this + 0x20));
+  QueryPerformanceCounter((LARGE_INTEGER *)(this + 0x28));
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 1;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x30) = 0;
+  *(undefined4 *)(this + 0x34) = 0;
+  *(undefined ***)this = CXUISceneManager::vftable;
+  *(undefined4 *)(this + 0x78) = 0;
+  *(undefined4 *)(this + 0x7c) = 0;
+  *(undefined4 *)(this + 0x80) = 0;
+  *(undefined4 *)(this + 0x84) = 0;
   local_4 = 1;
   uVar2 = std::bad_alloc::ctor_dtor(uVar1);
-  in_ECX[0x23] = uVar2;
-  in_ECX[0x24] = 0;
+  *(undefined4 *)(this + 0x8c) = uVar2;
+  *(undefined4 *)(this + 0x90) = 0;
   local_4._0_1_ = 2;
   uVar2 = std::bad_alloc::ctor_dtor();
-  in_ECX[0x26] = uVar2;
-  in_ECX[0x27] = 0;
+  *(undefined4 *)(this + 0x98) = uVar2;
+  *(undefined4 *)(this + 0x9c) = 0;
   local_4 = CONCAT31(local_4._1_3_,3);
   uVar2 = std::bad_alloc::ctor_dtor();
-  in_ECX[0x29] = uVar2;
-  in_ECX[0x2a] = 0;
-  in_ECX[0x2c] = 0;
-  *(undefined1 *)((int)in_ECX + 0xb5) = 0;
-  in_ECX[0xf] = 0;
-  in_ECX[0x2b] = 0;
-  in_ECX[3] = 0;
-  in_ECX[0x1a] = 0;
-  in_ECX[0x19] = 0;
-  in_ECX[0x1b] = 0;
-  in_ECX[0x1c] = 0;
-  *(undefined1 *)(in_ECX + 0x2d) = 0;
-  in_ECX[0x18] = 0;
-  *(undefined1 *)((int)in_ECX + 0x5d) = 1;
-  *(undefined1 *)(in_ECX + 0x17) = 0;
+  *(undefined4 *)(this + 0xa4) = uVar2;
+  *(undefined4 *)(this + 0xa8) = 0;
+  *(undefined4 *)(this + 0xb0) = 0;
+  this[0xb5] = (CXuiModule)0x0;
+  *(undefined4 *)(this + 0x3c) = 0;
+  *(undefined4 *)(this + 0xac) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x68) = 0;
+  *(undefined4 *)(this + 100) = 0;
+  *(undefined4 *)(this + 0x6c) = 0;
+  *(undefined4 *)(this + 0x70) = 0;
+  this[0xb4] = (CXuiModule)0x0;
+  *(undefined4 *)(this + 0x60) = 0;
+  this[0x5d] = (CXuiModule)0x1;
+  this[0x5c] = (CXuiModule)0x0;
   ExceptionList = local_c;
-  return;
+  return this;
 }
 
 
 
 // 0041fc40  CXUISceneManager::vf0C
 
-undefined4 CXUISceneManager::vf0C(void)
+undefined4 __thiscall CXUISceneManager::vf0C(void)
 
 {
   return 0;
@@ -12013,27 +11820,37 @@ undefined4 CXUISceneManager::vf0C(void)
 
 // 0041fc50  CXUISceneManager::ctor_dtor
 
-void CXUISceneManager::ctor_dtor(void)
+void __thiscall CXUISceneManager::ctor_dtor(CXUISceneManager *this)
 
 {
   uint uVar1;
-  undefined4 *in_ECX;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
-  undefined4 local_4;
+  uint local_4;
   
   puStack_8 = &LAB_00e2af6d;
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -0xe);
   ExceptionList = &local_c;
-  *in_ECX = vftable;
+  *(undefined ***)this = vftable;
   local_4 = 4;
   std::bad_alloc::ctor_dtor(0);
   std::bad_alloc::ctor_dtor(0);
   List_ClearNodes(uVar1);
-                    /* WARNING: Subroutine does not return */
-  Mem_FreeOrRelease(in_ECX[0x29],DAT_011e86d8);
+  Mem_FreeOrRelease(*(undefined4 *)(this + 0xa4),DAT_011e86d8);
+  *(undefined4 *)(this + 0xa4) = 0;
+  List_ClearNodes();
+  Mem_FreeOrRelease(*(undefined4 *)(this + 0x98),DAT_011e86d8);
+  *(undefined4 *)(this + 0x98) = 0;
+  List_ClearNodes();
+  Mem_FreeOrRelease(*(undefined4 *)(this + 0x8c),DAT_011e86d8);
+  *(undefined4 *)(this + 0x8c) = 0;
+  local_4 = local_4 & 0xffffff00;
+  Class_ClearCallbackQueue();
+  *(undefined ***)this = CXuiModule::vftable;
+  ExceptionList = local_c;
+  return;
 }
 
 
@@ -12046,7 +11863,8 @@ void std::bad_alloc::ctor_dtor
 {
   int iVar1;
   int iVar2;
-  int iVar3;
+  CXuiModule *pCVar3;
+  int iVar4;
   undefined8 uStack_1c;
   undefined4 uStack_14;
   undefined **appuStack_10 [4];
@@ -12054,31 +11872,31 @@ void std::bad_alloc::ctor_dtor
   uStack_1c = CONCAT44(uStack_1c._4_4_,1);
   Ordinal_652();
   if (DAT_011b63d8 == 0) {
-    iVar3 = Mem_AllocWithTlsHeap(0xb8,DAT_011e18b8);
-    if (iVar3 == 0) {
+    pCVar3 = (CXuiModule *)Mem_AllocWithTlsHeap(0xb8,DAT_011e18b8);
+    if (pCVar3 == (CXuiModule *)0x0) {
       std::exception::exception((exception *)appuStack_10,&PTR_s_bad_allocation_0109ac78,1);
       appuStack_10[0] = vftable;
                     /* WARNING: Subroutine does not return */
       _CxxThrowException(appuStack_10,(ThrowInfo *)&DAT_01050758);
     }
-    DAT_011b63d8 = CXuiModule::ctor_dtor();
+    DAT_011b63d8 = CXuiModule::ctor_dtor(pCVar3);
   }
   *(undefined4 *)(DAT_011b63d8 + 0x3c) = param_2;
-  iVar3 = param_4[3];
+  iVar4 = param_4[3];
   iVar1 = param_4[1];
   iVar2 = *param_4;
   *(float *)(DAT_011b63d8 + 0x48) = (float)param_4[2];
-  *(float *)(DAT_011b63d8 + 0x4c) = (float)iVar3;
+  *(float *)(DAT_011b63d8 + 0x4c) = (float)iVar4;
   *(float *)(DAT_011b63d8 + 0x50) = (float)iVar2;
   *(float *)(DAT_011b63d8 + 0x54) = (float)iVar1;
   *(uint *)(DAT_011b63d8 + 0x58) = (uint)(DAT_010fcebf != '\0');
   *(undefined4 *)(DAT_011b63d8 + 0xb0) = param_1;
   uStack_14 = 0;
   uStack_1c = 0xc;
-  iVar3 = Init_CreateAndRegisterModule(param_2,param_3,Codec_LoadAndInitVersioned);
-  if (-1 < iVar3) {
-    iVar3 = Obj_OpenWithRollback(&uStack_1c);
-    if (iVar3 < 0) {
+  iVar4 = Init_CreateAndRegisterModule(param_2,param_3,Codec_LoadAndInitVersioned);
+  if (-1 < iVar4) {
+    iVar4 = Obj_OpenWithRollback(&uStack_1c);
+    if (iVar4 < 0) {
       Shutdown_ReleaseDat01988b98();
       return;
     }
@@ -12155,7 +11973,6 @@ void Buffer_ResetAndFree(void)
   
   *in_ECX = 0;
   if (in_ECX[2] != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX[2],DAT_011e86d8);
   }
   in_ECX[2] = 0;
@@ -12247,7 +12064,6 @@ void Vector_ReallocInsertFill(uint param_1)
   }
 LAB_004200de:
   if (*(int *)(in_ECX + 4) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(int *)(in_ECX + 4),DAT_011e86d8);
   }
   *(int *)(in_ECX + 8) = *(int *)(in_ECX + 8) + param_1;
@@ -12267,7 +12083,6 @@ void Buf_FreeAndReset(void)
   int in_ECX;
   
   if (*(int *)(in_ECX + 4) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(int *)(in_ECX + 4),DAT_011e86d8);
   }
   *(undefined4 *)(in_ECX + 4) = 0;
@@ -12288,7 +12103,6 @@ void Vector_ResetStorage(void)
   int in_ECX;
   
   if (*(int *)(in_ECX + 4) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(int *)(in_ECX + 4),DAT_011e86d8);
   }
   *(undefined4 *)(in_ECX + 4) = 0;
@@ -12310,7 +12124,6 @@ void Class_ResetAndRelease(void)
   int *in_ECX;
   
   if (in_ECX[2] != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX[2],DAT_011e86d8);
   }
   in_ECX[2] = 0;
@@ -12319,7 +12132,6 @@ void Class_ResetAndRelease(void)
   if (*in_ECX != 0) {
     LVar1 = InterlockedDecrement((LONG *)(*in_ECX + -4));
     if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*in_ECX + -4,DAT_011e86d8);
     }
   }
@@ -12338,7 +12150,6 @@ void Handle_ReleaseAndClear(void)
   int in_ECX;
   
   if (*(int *)(in_ECX + 4) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(int *)(in_ECX + 4),DAT_011e86d8);
   }
   *(undefined4 *)(in_ECX + 4) = 0;
@@ -12358,16 +12169,13 @@ void ReleaseSlotArrayRefs(int param_1,int param_2)
 {
   LONG LVar1;
   
-  while( true ) {
-    if (param_1 == param_2) {
-      return;
-    }
+  for (; param_1 != param_2; param_1 = param_1 + 0x150) {
     if ((*(int *)(param_1 + 0xa4) != 0) &&
-       (LVar1 = InterlockedDecrement((LONG *)(*(int *)(param_1 + 0xa4) + -4)), LVar1 == 0)) break;
-    param_1 = param_1 + 0x150;
+       (LVar1 = InterlockedDecrement((LONG *)(*(int *)(param_1 + 0xa4) + -4)), LVar1 == 0)) {
+      Mem_FreeOrRelease(*(int *)(param_1 + 0xa4) + -4,DAT_011e86d8);
+    }
   }
-                    /* WARNING: Subroutine does not return */
-  Mem_FreeOrRelease(*(int *)(param_1 + 0xa4) + -4,DAT_011e86d8);
+  return;
 }
 
 
@@ -12381,20 +12189,16 @@ void RefPairArray_ReleaseRange(int *param_1,int *param_2)
 {
   LONG LVar1;
   
-  while( true ) {
-    if (param_1 == param_2) {
-      return;
-    }
+  for (; param_1 != param_2; param_1 = param_1 + 2) {
     if ((param_1[1] != 0) && (LVar1 = InterlockedDecrement((LONG *)(param_1[1] + -4)), LVar1 == 0))
-    break;
+    {
+      Mem_FreeOrRelease(param_1[1] + -4,DAT_011e86d8);
+    }
     if ((*param_1 != 0) && (LVar1 = InterlockedDecrement((LONG *)(*param_1 + -4)), LVar1 == 0)) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*param_1 + -4,DAT_011e86d8);
     }
-    param_1 = param_1 + 2;
   }
-                    /* WARNING: Subroutine does not return */
-  Mem_FreeOrRelease(param_1[1] + -4,DAT_011e86d8);
+  return;
 }
 
 
@@ -13419,17 +13223,14 @@ int Shell_SwitchScreenTransition(undefined4 param_1,undefined4 param_2,char para
 
 // 00421df0  CXUISceneManager::vf00
 
-void CXUISceneManager::vf00(byte param_1)
+CXUISceneManager * __thiscall CXUISceneManager::vf00(CXUISceneManager *this,byte param_2)
 
 {
-  undefined4 in_ECX;
-  
   ctor_dtor();
-  if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
+  if ((param_2 & 1) != 0) {
+    Mem_FreeOrRelease(this,DAT_011e86d8);
   }
-  return;
+  return this;
 }
 
 
@@ -13526,7 +13327,7 @@ void Frame_UpdateStateMachine(void)
   }
   cVar2 = Audio_RenderFrameCheck();
   if (cVar2 != '\0') {
-    if (*(int *)(in_ECX + 0x68) == DAT_011e7c20) {
+    if (*(UserIdentifier **)(in_ECX + 0x68) == DAT_011e7c20) {
       ExceptionList = local_c;
       return;
     }
@@ -13614,10 +13415,10 @@ void Frame_UpdateStateMachine(void)
       ExceptionList = local_c;
       return;
     }
-    if (DAT_011e7c20 == 0) {
+    if (DAT_011e7c20 == (UserIdentifier *)0x0) {
       Scene_PlayTransitionB(4,4,1);
     }
-    Netlib::UserIdentifier::ctor_dtor();
+    Netlib::UserIdentifier::ctor_dtor(DAT_011e7c20);
     DAT_0109ac4c = DAT_0109ac50;
     DAT_011b63ed = DAT_011b63ee;
     ExceptionList = local_c;
@@ -13686,23 +13487,25 @@ LAB_00422119:
 void XuiCommandQueue_Push(undefined4 param_1)
 
 {
-  undefined4 uVar1;
+  XUICommand *pXVar1;
+  undefined4 uVar2;
   int in_ECX;
-  uint uVar2;
+  uint uVar3;
   
   if (*(uint *)(in_ECX + 8) <= *(int *)(in_ECX + 0x10) + 1U) {
     Vector_ReallocInsertFill(1);
   }
-  uVar2 = *(int *)(in_ECX + 0xc) + *(int *)(in_ECX + 0x10);
-  if (*(uint *)(in_ECX + 8) <= uVar2) {
-    uVar2 = uVar2 - *(uint *)(in_ECX + 8);
+  uVar3 = *(int *)(in_ECX + 0xc) + *(int *)(in_ECX + 0x10);
+  if (*(uint *)(in_ECX + 8) <= uVar3) {
+    uVar3 = uVar3 - *(uint *)(in_ECX + 8);
   }
-  if (*(int *)(*(int *)(in_ECX + 4) + uVar2 * 4) == 0) {
-    uVar1 = std::bad_alloc::ctor_dtor(1,0);
-    *(undefined4 *)(*(int *)(in_ECX + 4) + uVar2 * 4) = uVar1;
+  if (*(int *)(*(int *)(in_ECX + 4) + uVar3 * 4) == 0) {
+    uVar2 = std::bad_alloc::ctor_dtor(1,0);
+    *(undefined4 *)(*(int *)(in_ECX + 4) + uVar3 * 4) = uVar2;
   }
-  if (*(int *)(*(int *)(in_ECX + 4) + uVar2 * 4) != 0) {
-    sr::XUICommand::ctor_dtor(param_1);
+  pXVar1 = *(XUICommand **)(*(int *)(in_ECX + 4) + uVar3 * 4);
+  if (pXVar1 != (XUICommand *)0x0) {
+    sr::XUICommand::ctor_dtor(pXVar1,param_1);
   }
   *(int *)(in_ECX + 0x10) = *(int *)(in_ECX + 0x10) + 1;
   return;
@@ -13720,7 +13523,6 @@ void Buffer_ReleaseAndClear_00422400(void)
   int in_ECX;
   
   if (*(int *)(in_ECX + 4) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(int *)(in_ECX + 4),DAT_011e86d8);
   }
   *(undefined4 *)(in_ECX + 4) = 0;
@@ -13741,7 +13543,6 @@ void Obj_ResetBuffer(void)
   int in_ECX;
   
   if (*(int *)(in_ECX + 4) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(int *)(in_ECX + 4),DAT_011e86d8);
   }
   *(undefined4 *)(in_ECX + 4) = 0;
@@ -13789,7 +13590,6 @@ void Handle_ReleaseAndClearB(void)
   int in_ECX;
   
   if (*(int *)(in_ECX + 4) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(int *)(in_ECX + 4),DAT_011e86d8);
   }
   *(undefined4 *)(in_ECX + 4) = 0;
@@ -13802,57 +13602,56 @@ void Handle_ReleaseAndClearB(void)
 
 // 00422560  sr::XUICommand::ctor_dtor
 
-void sr::XUICommand::ctor_dtor(int param_1)
+void __thiscall sr::XUICommand::ctor_dtor(XUICommand *this,int param_2)
 
 {
   undefined4 *puVar1;
   int iVar2;
   uint uVar3;
   undefined4 uVar4;
-  int in_ECX;
   uint uVar5;
   uint uVar6;
   
-  if ((*(int *)(in_ECX + 0x70) == 0) ||
-     (*(int *)(*(int *)(in_ECX + 0x70) + 0x54) != *(int *)(param_1 + 0x10))) {
-    uVar5 = *(uint *)(in_ECX + 0x80);
-    uVar6 = *(int *)(in_ECX + 0x84) + uVar5;
+  if ((*(int *)(this + 0x70) == 0) ||
+     (*(int *)(*(int *)(this + 0x70) + 0x54) != *(int *)(param_2 + 0x10))) {
+    uVar5 = *(uint *)(this + 0x80);
+    uVar6 = *(int *)(this + 0x84) + uVar5;
     for (; uVar5 != uVar6; uVar5 = uVar5 + 1) {
       uVar3 = uVar5;
-      if (*(uint *)(in_ECX + 0x7c) <= uVar5) {
-        uVar3 = uVar5 - *(uint *)(in_ECX + 0x7c);
+      if (*(uint *)(this + 0x7c) <= uVar5) {
+        uVar3 = uVar5 - *(uint *)(this + 0x7c);
       }
-      if (*(int *)(*(int *)(*(int *)(in_ECX + 0x78) + uVar3 * 4) + 0x10) == *(int *)(param_1 + 0x10)
-         ) break;
+      if (*(int *)(*(int *)(*(int *)(this + 0x78) + uVar3 * 4) + 0x10) == *(int *)(param_2 + 0x10))
+      break;
     }
-    if (uVar5 == *(int *)(in_ECX + 0x84) + *(int *)(in_ECX + 0x80)) {
-      if (*(uint *)(in_ECX + 0x7c) <= *(int *)(in_ECX + 0x84) + 1U) {
+    if (uVar5 == *(int *)(this + 0x84) + *(int *)(this + 0x80)) {
+      if (*(uint *)(this + 0x7c) <= *(int *)(this + 0x84) + 1U) {
         Vector_ReallocInsertFill(1);
       }
-      uVar5 = *(int *)(in_ECX + 0x80) + *(int *)(in_ECX + 0x84);
-      if (*(uint *)(in_ECX + 0x7c) <= uVar5) {
-        uVar5 = uVar5 - *(uint *)(in_ECX + 0x7c);
+      uVar5 = *(int *)(this + 0x80) + *(int *)(this + 0x84);
+      if (*(uint *)(this + 0x7c) <= uVar5) {
+        uVar5 = uVar5 - *(uint *)(this + 0x7c);
       }
-      if (*(int *)(*(int *)(in_ECX + 0x78) + uVar5 * 4) == 0) {
+      if (*(int *)(*(int *)(this + 0x78) + uVar5 * 4) == 0) {
         uVar4 = std::bad_alloc::ctor_dtor(1,0);
-        *(undefined4 *)(*(int *)(in_ECX + 0x78) + uVar5 * 4) = uVar4;
+        *(undefined4 *)(*(int *)(this + 0x78) + uVar5 * 4) = uVar4;
       }
-      puVar1 = *(undefined4 **)(*(int *)(in_ECX + 0x78) + uVar5 * 4);
+      puVar1 = *(undefined4 **)(*(int *)(this + 0x78) + uVar5 * 4);
       if (puVar1 != (undefined4 *)0x0) {
         *puVar1 = vftable;
-        puVar1[1] = *(undefined4 *)(param_1 + 4);
-        puVar1[2] = *(undefined4 *)(param_1 + 8);
+        puVar1[1] = *(undefined4 *)(param_2 + 4);
+        puVar1[2] = *(undefined4 *)(param_2 + 8);
         *puVar1 = XUIAlertCommand::vftable;
-        puVar1[3] = *(undefined4 *)(param_1 + 0xc);
-        puVar1[4] = *(undefined4 *)(param_1 + 0x10);
-        iVar2 = *(int *)(param_1 + 0x14);
+        puVar1[3] = *(undefined4 *)(param_2 + 0xc);
+        puVar1[4] = *(undefined4 *)(param_2 + 0x10);
+        iVar2 = *(int *)(param_2 + 0x14);
         puVar1[5] = iVar2;
         if (iVar2 != 0) {
           InterlockedIncrement((LONG *)(iVar2 + -4));
         }
-        puVar1[6] = *(undefined4 *)(param_1 + 0x18);
+        puVar1[6] = *(undefined4 *)(param_2 + 0x18);
       }
-      *(int *)(in_ECX + 0x84) = *(int *)(in_ECX + 0x84) + 1;
+      *(int *)(this + 0x84) = *(int *)(this + 0x84) + 1;
     }
   }
   return;
@@ -13899,7 +13698,6 @@ void Dtor_ResetAndMaybeFree(byte param_1)
   
   Class_ResetAndRelease();
   if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
@@ -13917,7 +13715,6 @@ void ObjBuf_ResetPtrTriple(void)
   int in_ECX;
   
   if (*(int *)(in_ECX + 8) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(int *)(in_ECX + 8),DAT_011e86d8);
   }
   *(undefined4 *)(in_ECX + 8) = 0;
@@ -13940,7 +13737,8 @@ void XuiAlert_CreateAndRun(int *param_1)
   undefined4 uVar3;
   LONG LVar4;
   int *piVar5;
-  undefined1 auStack_26 [18];
+  XUIAlertCommand aXStack_28 [2];
+  XUIAlertCommand aXStack_26 [18];
   int iStack_14;
   void *local_c;
   undefined1 *puStack_8;
@@ -13953,19 +13751,18 @@ void XuiAlert_CreateAndRun(int *param_1)
   iVar1 = param_1[0x15];
   iVar2 = param_1[0x16];
   piVar5 = param_1 + 0x17;
-  uVar3 = (**(code **)(*param_1 + 0x58))(piVar5,DAT_01106d90 ^ (uint)(auStack_26 + -0xe));
-  uVar3 = sr::XUIAlertCommand::ctor_dtor(iVar2,iVar1,uVar3,piVar5);
+  uVar3 = (**(code **)(*param_1 + 0x58))(piVar5,DAT_01106d90 ^ (uint)(aXStack_28 + -0xc));
+  sr::XUIAlertCommand::ctor_dtor(aXStack_28,iVar2,iVar1,uVar3,piVar5);
   uStack_4 = 0;
-  sr::XUICommand::ctor_dtor(uVar3);
+  sr::XUICommand::ctor_dtor();
   uStack_4 = 0xffffffff;
   if (iStack_14 != 0) {
     LVar4 = InterlockedDecrement((LONG *)(iStack_14 + -4));
     if (LVar4 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(iStack_14 + -4,DAT_011e86d8);
     }
   }
-  sr::XUICommand::ctor_dtor();
+  sr::XUICommand::ctor_dtor((XUICommand *)aXStack_28);
   ExceptionList = local_c;
   return;
 }
@@ -14019,8 +13816,8 @@ void Scene_ReleaseLinkedNodes(void)
       if (piVar4 != *(int **)(in_ECX + 0x8c)) {
         *(int **)piVar4[1] = piVar3;
         *(int *)(*piVar4 + 4) = piVar4[1];
-                    /* WARNING: Subroutine does not return */
         Mem_FreeOrRelease(piVar4,DAT_011e86d8);
+        *(int *)(in_ECX + 0x90) = *(int *)(in_ECX + 0x90) + -1;
       }
       piVar4 = piVar3;
     } while (piVar3 != (int *)*(int *)(in_ECX + 0x8c));
@@ -14075,8 +13872,8 @@ void Scene_ClearEntryList(void)
       if (piVar4 != *(int **)(in_ECX + 0x98)) {
         *(int **)piVar4[1] = piVar3;
         *(int *)(*piVar4 + 4) = piVar4[1];
-                    /* WARNING: Subroutine does not return */
         Mem_FreeOrRelease(piVar4,DAT_011e86d8);
+        *(int *)(in_ECX + 0x9c) = *(int *)(in_ECX + 0x9c) + -1;
       }
       piVar4 = piVar3;
     } while (piVar3 != (int *)*(int *)(in_ECX + 0x98));
@@ -14099,7 +13896,6 @@ void Class_ReleaseHandles(void)
   
   if (*(int *)(in_ECX + 4) != 0) {
     ReleaseRefArrayRange(*(int *)(in_ECX + 4),*(undefined4 *)(in_ECX + 8));
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 4),DAT_011e86d8);
   }
   *(undefined4 *)(in_ECX + 4) = 0;
@@ -14121,7 +13917,6 @@ void Handle_Reset(void)
   
   if (*(int *)(in_ECX + 4) != 0) {
     Array_ReleaseRefCountedRange(*(int *)(in_ECX + 4),*(undefined4 *)(in_ECX + 8));
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 4),DAT_011e86d8);
   }
   *(undefined4 *)(in_ECX + 4) = 0;
@@ -14144,8 +13939,10 @@ void Dtor_EraseRangeAndFreeBuffer(void)
   undefined1 local_4 [4];
   
   RbTree_EraseRange(local_4,**(undefined4 **)(in_ECX + 4),*(undefined4 **)(in_ECX + 4));
-                    /* WARNING: Subroutine does not return */
   Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 4),DAT_011e86d8);
+  *(undefined4 *)(in_ECX + 4) = 0;
+  *(undefined4 *)(in_ECX + 8) = 0;
+  return;
 }
 
 
@@ -14161,7 +13958,6 @@ void Holder_ReleaseResourceAndClear(void)
   
   if (*(int *)(in_ECX + 4) != 0) {
     RefPairArray_ReleaseRange(*(int *)(in_ECX + 4),*(undefined4 *)(in_ECX + 8));
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 4),DAT_011e86d8);
   }
   *(undefined4 *)(in_ECX + 4) = 0;
@@ -14182,7 +13978,6 @@ void Class_FreeBufferAt0x14(void)
   int in_ECX;
   
   if (*(int *)(in_ECX + 0x14) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(int *)(in_ECX + 0x14),DAT_011e86d8);
   }
   *(undefined4 *)(in_ECX + 0x14) = 0;
@@ -14212,26 +14007,28 @@ void Obj_DestroyOwnedDelete(void)
   ExceptionList = &local_c;
   local_4 = 2;
   List_ResetAndFreeBuffer(DAT_01106d90 ^ (uint)(local_10 + -4));
-  if (*(int *)(in_ECX + 0x34) == 0) {
-    VecPtr_ClearAndFree();
-    local_4 = 0xffffffff;
-    RbTree_EraseRange(local_10,**(undefined4 **)(in_ECX + 4),*(undefined4 **)(in_ECX + 4));
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 4),DAT_011e86d8);
+  if (*(int *)(in_ECX + 0x34) != 0) {
+    Mem_FreeOrRelease(*(int *)(in_ECX + 0x34),DAT_011e86d8);
   }
-                    /* WARNING: Subroutine does not return */
-  Mem_FreeOrRelease(*(int *)(in_ECX + 0x34),DAT_011e86d8);
+  VecPtr_ClearAndFree();
+  local_4 = 0xffffffff;
+  RbTree_EraseRange(local_10,**(undefined4 **)(in_ECX + 4),*(undefined4 **)(in_ECX + 4));
+  Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 4),DAT_011e86d8);
+  *(undefined4 *)(in_ECX + 4) = 0;
+  *(undefined4 *)(in_ECX + 8) = 0;
+  ExceptionList = local_c;
+  return;
 }
 
 
 
 // 00422cd0  CXUIDedicatedServerList::ctor_dtor
 
-void CXUIDedicatedServerList::ctor_dtor(void)
+CXUIDedicatedServerList * __thiscall
+CXUIDedicatedServerList::ctor_dtor(CXUIDedicatedServerList *this)
 
 {
   uint uVar1;
-  undefined4 *in_ECX;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
@@ -14241,65 +14038,66 @@ void CXUIDedicatedServerList::ctor_dtor(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  in_ECX[1] = 0;
-  *in_ECX = vftable;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[9] = 0;
-  in_ECX[0xd] = 0;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x24) = 0;
+  *(undefined4 *)(this + 0x34) = 0;
   local_4 = 2;
   Ctor_TreeHeader(uVar1);
   ExceptionList = local_c;
-  return;
+  return this;
 }
 
 
 
 // 00422d50  CXUIDedicatedServerList::vf01
 
-undefined4 CXUIDedicatedServerList::vf01(int param_1)
+undefined4 __thiscall CXUIDedicatedServerList::vf01(CXUIDedicatedServerList *this,int param_2)
 
 {
   int iVar1;
   int *piVar2;
   undefined4 uVar3;
   
-  iVar1 = *(int *)(param_1 + 4);
+  iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = Session_InitTimeouts(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = Session_InitTimeouts(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7df) {
-    uVar3 = Item_GetDisplayString(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = Item_GetDisplayString(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e1) {
-    uVar3 = Icon_GetPathForState(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = Icon_GetPathForState(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
-  if ((iVar1 == 0x7dc) && (**(int **)(param_1 + 0x10) == 0)) {
-    uVar3 = Obj_CopyFieldAndSucceed(*(int **)(param_1 + 0x10),param_1 + 8);
+  if ((iVar1 == 0x7dc) && (**(int **)(param_2 + 0x10) == 0)) {
+    uVar3 = Obj_CopyFieldAndSucceed(*(int **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = CPrivateMatchBase::vf0A_dup(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = CPrivateMatchBase::vf0A_dup((CPrivateMatchBase *)this,piVar2[1],piVar2[3],param_2 + 8)
+      ;
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = Slot_RestoreStateFromRecord(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = Slot_RestoreStateFromRecord(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x27) {
-    uVar3 = Msg_HandleTwoCodes(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = Msg_HandleTwoCodes(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   return 0;
@@ -14330,12 +14128,10 @@ void Obj_Destroy_0x148Array(void)
   if (*(int *)(in_ECX + 0x34) != 0) {
     LVar2 = InterlockedDecrement((LONG *)(*(int *)(in_ECX + 0x34) + -4));
     if (LVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(*(int *)(in_ECX + 0x34) + -4,DAT_011e86d8);
     }
   }
   if (*(int *)(in_ECX + 0x20) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(int *)(in_ECX + 0x20),DAT_011e86d8);
   }
   pvVar1 = *(void **)(in_ECX + 0x10);
@@ -14343,7 +14139,6 @@ void Obj_Destroy_0x148Array(void)
   if (pvVar1 != (void *)0x0) {
     _eh_vector_destructor_iterator_(pvVar1,0x148,*(int *)((int)pvVar1 + -4),Class_DestroyRefMembers)
     ;
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
   }
   ExceptionList = local_c;
@@ -14354,44 +14149,42 @@ void Obj_Destroy_0x148Array(void)
 
 // 00422ee0  BaseVignette::ctor_dtor
 
-void BaseVignette::ctor_dtor(void)
+void __thiscall BaseVignette::ctor_dtor(BaseVignette *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[0xb] = 4;
-  in_ECX[0xc] = 4;
-  in_ECX[0xe] = 0;
-  *(undefined1 *)(in_ECX + 0xd) = 0;
-  *(undefined1 *)((int)in_ECX + 0x25) = 0;
-  in_ECX[0x13] = 0;
-  *(undefined1 *)(in_ECX + 0x14) = 0;
-  *in_ECX = vftable;
-  in_ECX[0x1a] = 0;
-  in_ECX[0x1b] = 0;
-  in_ECX[0x1c] = 0;
-  in_ECX[0x1e] = 0;
-  in_ECX[0x1f] = 0;
-  in_ECX[0x20] = 0;
-  in_ECX[0x22] = 0;
-  in_ECX[0x23] = 0;
-  in_ECX[0x24] = 0;
-  in_ECX[0x26] = 0;
-  in_ECX[0x27] = 0;
-  in_ECX[0x28] = 0;
-  in_ECX[0x2a] = 0;
-  in_ECX[0x2b] = 0;
-  in_ECX[0x2c] = 0;
-  in_ECX[0x2d] = 0;
-  *(undefined1 *)(in_ECX + 9) = 1;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x20) = 0;
+  *(undefined4 *)(this + 0x2c) = 4;
+  *(undefined4 *)(this + 0x30) = 4;
+  *(undefined4 *)(this + 0x38) = 0;
+  this[0x34] = (BaseVignette)0x0;
+  this[0x25] = (BaseVignette)0x0;
+  *(undefined4 *)(this + 0x4c) = 0;
+  this[0x50] = (BaseVignette)0x0;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 0x68) = 0;
+  *(undefined4 *)(this + 0x6c) = 0;
+  *(undefined4 *)(this + 0x70) = 0;
+  *(undefined4 *)(this + 0x78) = 0;
+  *(undefined4 *)(this + 0x7c) = 0;
+  *(undefined4 *)(this + 0x80) = 0;
+  *(undefined4 *)(this + 0x88) = 0;
+  *(undefined4 *)(this + 0x8c) = 0;
+  *(undefined4 *)(this + 0x90) = 0;
+  *(undefined4 *)(this + 0x98) = 0;
+  *(undefined4 *)(this + 0x9c) = 0;
+  *(undefined4 *)(this + 0xa0) = 0;
+  *(undefined4 *)(this + 0xa8) = 0;
+  *(undefined4 *)(this + 0xac) = 0;
+  *(undefined4 *)(this + 0xb0) = 0;
+  *(undefined4 *)(this + 0xb4) = 0;
+  this[0x24] = (BaseVignette)0x1;
   return;
 }
 
@@ -14399,90 +14192,78 @@ void BaseVignette::ctor_dtor(void)
 
 // 00422fb0  Vignette1::ctor_dtor
 
-void Vignette1::ctor_dtor(void)
+Vignette1 * __thiscall Vignette1::ctor_dtor(Vignette1 *this)
 
 {
-  undefined4 *in_ECX;
-  
   BaseVignette::ctor_dtor();
-  *in_ECX = vftable;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  return;
+  *(undefined ***)this = vftable;
+  this[0x24] = (Vignette1)0x1;
+  return this;
 }
 
 
 
 // 00422fd0  Vignette2::ctor_dtor
 
-void Vignette2::ctor_dtor(void)
+Vignette2 * __thiscall Vignette2::ctor_dtor(Vignette2 *this)
 
 {
-  undefined4 *in_ECX;
-  
   BaseVignette::ctor_dtor();
-  *in_ECX = vftable;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  return;
+  *(undefined ***)this = vftable;
+  this[0x24] = (Vignette2)0x1;
+  return this;
 }
 
 
 
 // 00422ff0  Vignette3::ctor_dtor
 
-void Vignette3::ctor_dtor(void)
+Vignette3 * __thiscall Vignette3::ctor_dtor(Vignette3 *this)
 
 {
-  undefined4 *in_ECX;
-  
   BaseVignette::ctor_dtor();
-  *in_ECX = vftable;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  return;
+  *(undefined ***)this = vftable;
+  this[0x24] = (Vignette3)0x1;
+  return this;
 }
 
 
 
 // 00423010  Vignette4::ctor_dtor
 
-void Vignette4::ctor_dtor(void)
+Vignette4 * __thiscall Vignette4::ctor_dtor(Vignette4 *this)
 
 {
-  undefined4 *in_ECX;
-  
   BaseVignette::ctor_dtor();
-  *in_ECX = vftable;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  return;
+  *(undefined ***)this = vftable;
+  this[0x24] = (Vignette4)0x1;
+  return this;
 }
 
 
 
 // 00423030  Vignette5::ctor_dtor
 
-void Vignette5::ctor_dtor(void)
+Vignette5 * __thiscall Vignette5::ctor_dtor(Vignette5 *this)
 
 {
-  undefined4 *in_ECX;
-  
   BaseVignette::ctor_dtor();
-  *in_ECX = vftable;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  return;
+  *(undefined ***)this = vftable;
+  this[0x24] = (Vignette5)0x1;
+  return this;
 }
 
 
 
 // 00423050  Vignette6::ctor_dtor
 
-void Vignette6::ctor_dtor(void)
+Vignette6 * __thiscall Vignette6::ctor_dtor(Vignette6 *this)
 
 {
-  undefined4 *in_ECX;
-  
   BaseVignette::ctor_dtor();
-  *in_ECX = vftable;
-  *(undefined1 *)(in_ECX + 9) = 1;
-  return;
+  *(undefined ***)this = vftable;
+  this[0x24] = (Vignette6)0x1;
+  return this;
 }
 
 
@@ -14955,7 +14736,7 @@ LAB_004239ab:
 /* WARNING: Removing unreachable block (ram,0x00423bae) */
 /* WARNING: Removing unreachable block (ram,0x00423bc1) */
 
-void std::out_of_range::ctor_dtor(undefined4 param_1,int *param_2)
+void std::out_of_range::ctor_dtor(undefined4 *param_1,int *param_2)
 
 {
   undefined4 *puVar1;
@@ -15092,18 +14873,21 @@ LAB_00423c94:
     *(undefined1 *)(piVar7 + 8) = 1;
   }
   if (param_2[5] != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(param_2[5],DAT_011e86d8);
   }
   param_2[5] = 0;
   param_2[6] = 0;
   param_2[7] = 0;
-  if ((param_2[3] == 0) || (LVar6 = InterlockedDecrement((LONG *)(param_2[3] + -4)), LVar6 != 0)) {
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(param_2,DAT_011e86d8);
+  if ((param_2[3] != 0) && (LVar6 = InterlockedDecrement((LONG *)(param_2[3] + -4)), LVar6 == 0)) {
+    Mem_FreeOrRelease(param_2[3] + -4,DAT_011e86d8);
   }
-                    /* WARNING: Subroutine does not return */
-  Mem_FreeOrRelease(param_2[3] + -4,DAT_011e86d8);
+  Mem_FreeOrRelease(param_2,DAT_011e86d8);
+  if (*(int *)(in_ECX + 8) != 0) {
+    *(int *)(in_ECX + 8) = *(int *)(in_ECX + 8) + -1;
+  }
+  *param_1 = param_2;
+  ExceptionList = local_c;
+  return;
 }
 
 
@@ -15112,31 +14896,32 @@ LAB_00423c94:
 
 /* AI name (med): recursive child destroy, refcount release, frees node */
 
-void Node_DestroyRecursive(int param_1)
+void Node_DestroyRecursive(int *param_1)
 
 {
-  LONG LVar1;
+  char cVar1;
+  int *piVar2;
+  LONG LVar3;
   
-  if (*(char *)(param_1 + 0x21) != '\0') {
-    return;
-  }
-  Node_DestroyRecursive(*(undefined4 *)(param_1 + 8));
-  if (*(int *)(param_1 + 0x14) != 0) {
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(*(int *)(param_1 + 0x14),DAT_011e86d8);
-  }
-  *(undefined4 *)(param_1 + 0x14) = 0;
-  *(undefined4 *)(param_1 + 0x18) = 0;
-  *(undefined4 *)(param_1 + 0x1c) = 0;
-  if (*(int *)(param_1 + 0xc) != 0) {
-    LVar1 = InterlockedDecrement((LONG *)(*(int *)(param_1 + 0xc) + -4));
-    if (LVar1 == 0) {
-                    /* WARNING: Subroutine does not return */
-      Mem_FreeOrRelease(*(int *)(param_1 + 0xc) + -4,DAT_011e86d8);
+  cVar1 = *(char *)((int)param_1 + 0x21);
+  while (cVar1 == '\0') {
+    Node_DestroyRecursive(param_1[2]);
+    piVar2 = (int *)*param_1;
+    if (param_1[5] != 0) {
+      Mem_FreeOrRelease(param_1[5],DAT_011e86d8);
     }
+    param_1[5] = 0;
+    param_1[6] = 0;
+    param_1[7] = 0;
+    if ((param_1[3] != 0) && (LVar3 = InterlockedDecrement((LONG *)(param_1[3] + -4)), LVar3 == 0))
+    {
+      Mem_FreeOrRelease(param_1[3] + -4,DAT_011e86d8);
+    }
+    Mem_FreeOrRelease(param_1,DAT_011e86d8);
+    param_1 = piVar2;
+    cVar1 = *(char *)((int)piVar2 + 0x21);
   }
-                    /* WARNING: Subroutine does not return */
-  Mem_FreeOrRelease(param_1,DAT_011e86d8);
+  return;
 }
 
 
@@ -15151,14 +14936,12 @@ void Class_ReleaseBufferAndFree(byte param_1)
   int in_ECX;
   
   if (*(int *)(in_ECX + 0x14) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(int *)(in_ECX + 0x14),DAT_011e86d8);
   }
   *(undefined4 *)(in_ECX + 0x14) = 0;
   *(undefined4 *)(in_ECX + 0x18) = 0;
   *(undefined4 *)(in_ECX + 0x1c) = 0;
   if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
@@ -15177,7 +14960,6 @@ void Class_ResetBuffer(void)
   
   if (*(int *)(in_ECX + 0xc) != 0) {
     RefPairArray_ReleaseRange(*(int *)(in_ECX + 0xc),*(undefined4 *)(in_ECX + 0x10),in_ECX + 8);
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0xc),DAT_011e86d8);
   }
   *(undefined4 *)(in_ECX + 0xc) = 0;
@@ -15229,7 +15011,6 @@ void Wrap_ScalarDtor_422E20(byte param_1)
   
   Obj_Destroy_0x148Array();
   if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
@@ -15239,28 +15020,28 @@ void Wrap_ScalarDtor_422E20(byte param_1)
 
 // 00423f60  CXUICreditsList::vf01
 
-undefined4 CXUICreditsList::vf01(int param_1)
+undefined4 __thiscall CXUICreditsList::vf01(CXUICreditsList *this,int param_2)
 
 {
   int iVar1;
   int *piVar2;
   undefined4 uVar3;
   
-  iVar1 = *(int *)(param_1 + 4);
+  iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = Global_StoreThisSetOutFlag(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = Global_StoreThisSetOutFlag(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7df) {
-    uVar3 = Vec_GetIndexedEntry(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = Vec_GetIndexedEntry(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
-  if ((iVar1 == 0x7dc) && (**(int **)(param_1 + 0x10) == 0)) {
-    uVar3 = Vec8_GetSize(*(int **)(param_1 + 0x10),param_1 + 8);
+  if ((iVar1 == 0x7dc) && (**(int **)(param_2 + 0x10) == 0)) {
+    uVar3 = Vec8_GetSize(*(int **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
-  if ((iVar1 == 0xe) && (piVar2 = *(int **)(param_1 + 0x10), *piVar2 == 4)) {
-    uVar3 = CPrivateMatchBase::vf0A_dup(piVar2[1],piVar2[3],param_1 + 8);
+  if ((iVar1 == 0xe) && (piVar2 = *(int **)(param_2 + 0x10), *piVar2 == 4)) {
+    uVar3 = CPrivateMatchBase::vf0A_dup((CPrivateMatchBase *)this,piVar2[1],piVar2[3],param_2 + 8);
     return uVar3;
   }
   return 0;
@@ -15295,11 +15076,12 @@ void Dtor_EhVectorMembers(void)
 
 // 004240a0  Vignette1::ctor_dtor
 
-undefined4 Vignette1::ctor_dtor(undefined4 param_1,undefined4 *param_2)
+undefined4 __thiscall
+Vignette1::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
 
 {
   uint uVar1;
-  undefined4 *puVar2;
+  BaseVignette *pBVar2;
   undefined4 local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -15309,18 +15091,18 @@ undefined4 Vignette1::ctor_dtor(undefined4 param_1,undefined4 *param_2)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (int)register0x00000010 - 0x14U;
   ExceptionList = &local_c;
-  *param_2 = 0;
-  puVar2 = (undefined4 *)Mem_AllocWithTlsHeap(0xb8,DAT_011e18b8);
+  *param_3 = 0;
+  pBVar2 = (BaseVignette *)Mem_AllocWithTlsHeap(0xb8,DAT_011e18b8);
   local_4 = 0;
-  if (puVar2 == (undefined4 *)0x0) {
+  if (pBVar2 == (BaseVignette *)0x0) {
     ExceptionList = local_c;
     return 0x8007000e;
   }
-  BaseVignette::ctor_dtor(uVar1);
-  *puVar2 = vftable;
-  *(undefined1 *)(puVar2 + 9) = 1;
-  puVar2[1] = param_1;
-  *param_2 = puVar2;
+  BaseVignette::ctor_dtor(pBVar2,uVar1);
+  *(undefined ***)pBVar2 = vftable;
+  pBVar2[0x24] = (BaseVignette)0x1;
+  *(undefined4 *)(pBVar2 + 4) = param_2;
+  *param_3 = pBVar2;
   ExceptionList = local_c;
   return 0;
 }
@@ -15329,11 +15111,12 @@ undefined4 Vignette1::ctor_dtor(undefined4 param_1,undefined4 *param_2)
 
 // 00424140  Vignette2::ctor_dtor
 
-undefined4 Vignette2::ctor_dtor(undefined4 param_1,undefined4 *param_2)
+undefined4 __thiscall
+Vignette2::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
 
 {
   uint uVar1;
-  undefined4 *puVar2;
+  BaseVignette *pBVar2;
   undefined4 local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -15343,18 +15126,18 @@ undefined4 Vignette2::ctor_dtor(undefined4 param_1,undefined4 *param_2)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (int)register0x00000010 - 0x14U;
   ExceptionList = &local_c;
-  *param_2 = 0;
-  puVar2 = (undefined4 *)Mem_AllocWithTlsHeap(0xb8,DAT_011e18b8);
+  *param_3 = 0;
+  pBVar2 = (BaseVignette *)Mem_AllocWithTlsHeap(0xb8,DAT_011e18b8);
   local_4 = 0;
-  if (puVar2 == (undefined4 *)0x0) {
+  if (pBVar2 == (BaseVignette *)0x0) {
     ExceptionList = local_c;
     return 0x8007000e;
   }
-  BaseVignette::ctor_dtor(uVar1);
-  *puVar2 = vftable;
-  *(undefined1 *)(puVar2 + 9) = 1;
-  puVar2[1] = param_1;
-  *param_2 = puVar2;
+  BaseVignette::ctor_dtor(pBVar2,uVar1);
+  *(undefined ***)pBVar2 = vftable;
+  pBVar2[0x24] = (BaseVignette)0x1;
+  *(undefined4 *)(pBVar2 + 4) = param_2;
+  *param_3 = pBVar2;
   ExceptionList = local_c;
   return 0;
 }
@@ -15363,11 +15146,12 @@ undefined4 Vignette2::ctor_dtor(undefined4 param_1,undefined4 *param_2)
 
 // 004241e0  Vignette3::ctor_dtor
 
-undefined4 Vignette3::ctor_dtor(undefined4 param_1,undefined4 *param_2)
+undefined4 __thiscall
+Vignette3::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
 
 {
   uint uVar1;
-  undefined4 *puVar2;
+  BaseVignette *pBVar2;
   undefined4 local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -15377,18 +15161,18 @@ undefined4 Vignette3::ctor_dtor(undefined4 param_1,undefined4 *param_2)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (int)register0x00000010 - 0x14U;
   ExceptionList = &local_c;
-  *param_2 = 0;
-  puVar2 = (undefined4 *)Mem_AllocWithTlsHeap(0xb8,DAT_011e18b8);
+  *param_3 = 0;
+  pBVar2 = (BaseVignette *)Mem_AllocWithTlsHeap(0xb8,DAT_011e18b8);
   local_4 = 0;
-  if (puVar2 == (undefined4 *)0x0) {
+  if (pBVar2 == (BaseVignette *)0x0) {
     ExceptionList = local_c;
     return 0x8007000e;
   }
-  BaseVignette::ctor_dtor(uVar1);
-  *puVar2 = vftable;
-  *(undefined1 *)(puVar2 + 9) = 1;
-  puVar2[1] = param_1;
-  *param_2 = puVar2;
+  BaseVignette::ctor_dtor(pBVar2,uVar1);
+  *(undefined ***)pBVar2 = vftable;
+  pBVar2[0x24] = (BaseVignette)0x1;
+  *(undefined4 *)(pBVar2 + 4) = param_2;
+  *param_3 = pBVar2;
   ExceptionList = local_c;
   return 0;
 }
@@ -15397,11 +15181,12 @@ undefined4 Vignette3::ctor_dtor(undefined4 param_1,undefined4 *param_2)
 
 // 00424280  Vignette4::ctor_dtor
 
-undefined4 Vignette4::ctor_dtor(undefined4 param_1,undefined4 *param_2)
+undefined4 __thiscall
+Vignette4::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
 
 {
   uint uVar1;
-  undefined4 *puVar2;
+  BaseVignette *pBVar2;
   undefined4 local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -15411,18 +15196,18 @@ undefined4 Vignette4::ctor_dtor(undefined4 param_1,undefined4 *param_2)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (int)register0x00000010 - 0x14U;
   ExceptionList = &local_c;
-  *param_2 = 0;
-  puVar2 = (undefined4 *)Mem_AllocWithTlsHeap(0xb8,DAT_011e18b8);
+  *param_3 = 0;
+  pBVar2 = (BaseVignette *)Mem_AllocWithTlsHeap(0xb8,DAT_011e18b8);
   local_4 = 0;
-  if (puVar2 == (undefined4 *)0x0) {
+  if (pBVar2 == (BaseVignette *)0x0) {
     ExceptionList = local_c;
     return 0x8007000e;
   }
-  BaseVignette::ctor_dtor(uVar1);
-  *puVar2 = vftable;
-  *(undefined1 *)(puVar2 + 9) = 1;
-  puVar2[1] = param_1;
-  *param_2 = puVar2;
+  BaseVignette::ctor_dtor(pBVar2,uVar1);
+  *(undefined ***)pBVar2 = vftable;
+  pBVar2[0x24] = (BaseVignette)0x1;
+  *(undefined4 *)(pBVar2 + 4) = param_2;
+  *param_3 = pBVar2;
   ExceptionList = local_c;
   return 0;
 }
@@ -15431,11 +15216,12 @@ undefined4 Vignette4::ctor_dtor(undefined4 param_1,undefined4 *param_2)
 
 // 00424320  Vignette5::ctor_dtor
 
-undefined4 Vignette5::ctor_dtor(undefined4 param_1,undefined4 *param_2)
+undefined4 __thiscall
+Vignette5::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
 
 {
   uint uVar1;
-  undefined4 *puVar2;
+  BaseVignette *pBVar2;
   undefined4 local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -15445,18 +15231,18 @@ undefined4 Vignette5::ctor_dtor(undefined4 param_1,undefined4 *param_2)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (int)register0x00000010 - 0x14U;
   ExceptionList = &local_c;
-  *param_2 = 0;
-  puVar2 = (undefined4 *)Mem_AllocWithTlsHeap(0xb8,DAT_011e18b8);
+  *param_3 = 0;
+  pBVar2 = (BaseVignette *)Mem_AllocWithTlsHeap(0xb8,DAT_011e18b8);
   local_4 = 0;
-  if (puVar2 == (undefined4 *)0x0) {
+  if (pBVar2 == (BaseVignette *)0x0) {
     ExceptionList = local_c;
     return 0x8007000e;
   }
-  BaseVignette::ctor_dtor(uVar1);
-  *puVar2 = vftable;
-  *(undefined1 *)(puVar2 + 9) = 1;
-  puVar2[1] = param_1;
-  *param_2 = puVar2;
+  BaseVignette::ctor_dtor(pBVar2,uVar1);
+  *(undefined ***)pBVar2 = vftable;
+  pBVar2[0x24] = (BaseVignette)0x1;
+  *(undefined4 *)(pBVar2 + 4) = param_2;
+  *param_3 = pBVar2;
   ExceptionList = local_c;
   return 0;
 }
@@ -15465,11 +15251,12 @@ undefined4 Vignette5::ctor_dtor(undefined4 param_1,undefined4 *param_2)
 
 // 004243c0  Vignette6::ctor_dtor
 
-undefined4 Vignette6::ctor_dtor(undefined4 param_1,undefined4 *param_2)
+undefined4 __thiscall
+Vignette6::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
 
 {
   uint uVar1;
-  undefined4 *puVar2;
+  BaseVignette *pBVar2;
   undefined4 local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -15479,18 +15266,18 @@ undefined4 Vignette6::ctor_dtor(undefined4 param_1,undefined4 *param_2)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (int)register0x00000010 - 0x14U;
   ExceptionList = &local_c;
-  *param_2 = 0;
-  puVar2 = (undefined4 *)Mem_AllocWithTlsHeap(0xb8,DAT_011e18b8);
+  *param_3 = 0;
+  pBVar2 = (BaseVignette *)Mem_AllocWithTlsHeap(0xb8,DAT_011e18b8);
   local_4 = 0;
-  if (puVar2 == (undefined4 *)0x0) {
+  if (pBVar2 == (BaseVignette *)0x0) {
     ExceptionList = local_c;
     return 0x8007000e;
   }
-  BaseVignette::ctor_dtor(uVar1);
-  *puVar2 = vftable;
-  *(undefined1 *)(puVar2 + 9) = 1;
-  puVar2[1] = param_1;
-  *param_2 = puVar2;
+  BaseVignette::ctor_dtor(pBVar2,uVar1);
+  *(undefined ***)pBVar2 = vftable;
+  pBVar2[0x24] = (BaseVignette)0x1;
+  *(undefined4 *)(pBVar2 + 4) = param_2;
+  *param_3 = pBVar2;
   ExceptionList = local_c;
   return 0;
 }
@@ -15499,10 +15286,9 @@ undefined4 Vignette6::ctor_dtor(undefined4 param_1,undefined4 *param_2)
 
 // 00424460  XUI::CSRScoreBoard::ctor_dtor
 
-void XUI::CSRScoreBoard::ctor_dtor(void)
+CSRScoreBoard * __thiscall XUI::CSRScoreBoard::ctor_dtor(CSRScoreBoard *this)
 
 {
-  undefined4 *in_ECX;
   undefined1 auStackY_9c [128];
   void *local_c;
   undefined1 *puStack_8;
@@ -15512,103 +15298,102 @@ void XUI::CSRScoreBoard::ctor_dtor(void)
   puStack_8 = &LAB_00e2b2d8;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  CSRInGameScene::ctor_dtor(DAT_01106d90 ^ (uint)(auStackY_9c + 0x84));
-  *in_ECX = vftable;
-  in_ECX[0x16] = 0;
-  in_ECX[0x17] = 0;
-  in_ECX[0x1a] = 0;
-  in_ECX[0x1b] = 0;
-  in_ECX[0x1c] = 0;
+  CSRInGameScene::ctor_dtor((CSRInGameScene *)this,DAT_01106d90 ^ (uint)(auStackY_9c + 0x84));
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 0x58) = 0;
+  *(undefined4 *)(this + 0x5c) = 0;
+  *(undefined4 *)(this + 0x68) = 0;
+  *(undefined4 *)(this + 0x6c) = 0;
+  *(undefined4 *)(this + 0x70) = 0;
   local_4 = 0;
-  in_ECX[0x1d] = 0;
+  *(undefined4 *)(this + 0x74) = 0;
   Obj_CtorTwoArrays();
-  *(undefined1 *)(in_ECX + 9) = 0;
+  this[0x24] = (CSRScoreBoard)0x0;
   ExceptionList = local_c;
-  return;
+  return this;
 }
 
 
 
 // 004244d0  XUI::CSRScoreBoard::vf01
 
-undefined4 XUI::CSRScoreBoard::vf01(int param_1)
+undefined4 __thiscall XUI::CSRScoreBoard::vf01(CSRScoreBoard *this,int param_2)
 
 {
   int iVar1;
   int *piVar2;
   undefined4 uVar3;
-  int *in_ECX;
   
-  iVar1 = *(int *)(param_1 + 4);
+  iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = (**(code **)(*in_ECX + 8))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      uVar3 = (**(code **)(*in_ECX + 0x10))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      uVar3 = (**(code **)(*in_ECX + 0x14))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x1a) {
-    uVar3 = (**(code **)(*in_ECX + 0x18))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0) {
-    uVar3 = (**(code **)(*in_ECX + 0x1c))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x27) {
-    uVar3 = (**(code **)(*in_ECX + 0x20))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e6) {
-    uVar3 = (**(code **)(*in_ECX + 0x24))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*in_ECX + 0x28))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      uVar3 = (**(code **)(*in_ECX + 0x2c))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = (**(code **)(*in_ECX + 0xc))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x7ec) {
-    uVar3 = (**(code **)(*in_ECX + 0x30))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x1e) {
-    uVar3 = (**(code **)(*in_ECX + 0x34))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*in_ECX + 0x38))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xf) {
-    uVar3 = (**(code **)(*in_ECX + 0x3c))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x0042468e. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (**(code **)(*in_ECX + 0x40))();
+    uVar3 = (**(code **)(*(int *)this + 0x40))();
     return uVar3;
   }
   return 0;
@@ -15618,7 +15403,7 @@ undefined4 XUI::CSRScoreBoard::vf01(int param_1)
 
 // 004246a0  XUI::CSRScoreBoard::vf17
 
-undefined1 XUI::CSRScoreBoard::vf17(void)
+undefined1 __thiscall XUI::CSRScoreBoard::vf17(void)
 
 {
   return 0;
@@ -15628,11 +15413,10 @@ undefined1 XUI::CSRScoreBoard::vf17(void)
 
 // 004246b0  XUI::CSRScoreBoard::ctor_dtor
 
-void XUI::CSRScoreBoard::ctor_dtor(void)
+void __thiscall XUI::CSRScoreBoard::ctor_dtor(CSRScoreBoard *this)
 
 {
   uint uVar1;
-  undefined4 *in_ECX;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
@@ -15642,12 +15426,12 @@ void XUI::CSRScoreBoard::ctor_dtor(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = vftable;
+  *(undefined ***)this = vftable;
   local_4 = 0;
   DAT_011e6da8 = 0;
   Dtor_EhVectorMembers(uVar1);
   local_4 = 0xffffffff;
-  CSRInGameScene::ctor_dtor();
+  CSRInGameScene::ctor_dtor((CSRInGameScene *)this);
   ExceptionList = local_c;
   return;
 }
@@ -15656,17 +15440,14 @@ void XUI::CSRScoreBoard::ctor_dtor(void)
 
 // 00424720  XUI::CSRScoreBoard::vf14
 
-void XUI::CSRScoreBoard::vf14(byte param_1)
+CSRScoreBoard * __thiscall XUI::CSRScoreBoard::vf14(CSRScoreBoard *this,byte param_2)
 
 {
-  undefined4 in_ECX;
-  
   ctor_dtor();
-  if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(in_ECX,DAT_011e18b8);
+  if ((param_2 & 1) != 0) {
+    Mem_FreeOrRelease(this,DAT_011e18b8);
   }
-  return;
+  return this;
 }
 
 
@@ -15702,14 +15483,12 @@ void Vec_ReleaseAndClear(uint param_1)
   if (*(int *)(in_ECX + 0xc) != 0) {
     RefPairArray_ReleaseRange
               (*(int *)(in_ECX + 0xc),*(undefined4 *)(in_ECX + 0x10),in_ECX + 8,param_1);
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0xc),DAT_011e86d8);
   }
   *(undefined4 *)(in_ECX + 0xc) = 0;
   *(undefined4 *)(in_ECX + 0x10) = 0;
   *(undefined4 *)(in_ECX + 0x14) = 0;
   if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
@@ -15726,7 +15505,6 @@ undefined4 Obj_DeleteIfNotNull(int param_1)
 {
   if (param_1 != 0) {
     Obj_Destroy_0x148Array();
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(param_1,DAT_011e86d8);
   }
   return 0;
@@ -15746,14 +15524,12 @@ void Obj_ReleaseHandleDelete(uint param_1)
   if (*(int *)(in_ECX + 0xc) != 0) {
     RefPairArray_ReleaseRange
               (*(int *)(in_ECX + 0xc),*(undefined4 *)(in_ECX + 0x10),in_ECX + 8,param_1);
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0xc),DAT_011e86d8);
   }
   *(undefined4 *)(in_ECX + 0xc) = 0;
   *(undefined4 *)(in_ECX + 0x10) = 0;
   *(undefined4 *)(in_ECX + 0x14) = 0;
   if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
@@ -15763,10 +15539,9 @@ void Obj_ReleaseHandleDelete(uint param_1)
 
 // 004248a0  CStats::ctor_dtor
 
-void CStats::ctor_dtor(void)
+CStats * __thiscall CStats::ctor_dtor(CStats *this)
 
 {
-  undefined4 *in_ECX;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
@@ -15776,115 +15551,113 @@ void CStats::ctor_dtor(void)
   puStack_8 = &LAB_00e2b343;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  CSRInGameScene::ctor_dtor(DAT_01106d90 ^ (uint)(auStack_e + -10));
+  CSRInGameScene::ctor_dtor((CSRInGameScene *)this,DAT_01106d90 ^ (uint)(auStack_e + -10));
   local_4 = 0;
-  *in_ECX = vftable;
+  *(undefined ***)this = vftable;
   Obj_CtorTwoArrays();
   local_4 = CONCAT31(local_4._1_3_,1);
   _eh_vector_constructor_iterator_
-            (in_ECX + 0x28,0x150,0x10,(_func_void_void_ptr *)&LAB_00415380,ReleaseSharedString_OffA4
-            );
-  in_ECX[0x56a] = 0;
-  in_ECX[0x56b] = 0;
-  in_ECX[0x56c] = 0;
-  in_ECX[0x56d] = 0;
-  in_ECX[0x56e] = 0;
-  in_ECX[0x56f] = 0;
-  in_ECX[0x570] = 0;
-  in_ECX[0x571] = 0;
-  in_ECX[0x572] = 0;
-  in_ECX[0x573] = 0;
-  in_ECX[0x574] = 0;
-  in_ECX[0x575] = 0;
-  in_ECX[0x576] = 0;
-  in_ECX[0x577] = 0;
-  *(undefined1 *)((int)in_ECX + 0x15a1) = 1;
+            (this + 0xa0,0x150,0x10,(_func_void_void_ptr *)&LAB_00415380,ReleaseSharedString_OffA4);
+  *(undefined4 *)(this + 0x15a8) = 0;
+  *(undefined4 *)(this + 0x15ac) = 0;
+  *(undefined4 *)(this + 0x15b0) = 0;
+  *(undefined4 *)(this + 0x15b4) = 0;
+  *(undefined4 *)(this + 0x15b8) = 0;
+  *(undefined4 *)(this + 0x15bc) = 0;
+  *(undefined4 *)(this + 0x15c0) = 0;
+  *(undefined4 *)(this + 0x15c4) = 0;
+  *(undefined4 *)(this + 0x15c8) = 0;
+  *(undefined4 *)(this + 0x15cc) = 0;
+  *(undefined4 *)(this + 0x15d0) = 0;
+  *(undefined4 *)(this + 0x15d4) = 0;
+  *(undefined4 *)(this + 0x15d8) = 0;
+  *(undefined4 *)(this + 0x15dc) = 0;
+  this[0x15a1] = (CStats)0x1;
   ExceptionList = local_c;
-  return;
+  return this;
 }
 
 
 
 // 00424980  CStats::vf01
 
-undefined4 CStats::vf01(int param_1)
+undefined4 __thiscall CStats::vf01(CStats *this,int param_2)
 
 {
   int iVar1;
   int *piVar2;
   undefined4 uVar3;
-  int *in_ECX;
   
-  iVar1 = *(int *)(param_1 + 4);
+  iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = (**(code **)(*in_ECX + 8))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      uVar3 = (**(code **)(*in_ECX + 0x10))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      uVar3 = (**(code **)(*in_ECX + 0x14))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x1a) {
-    uVar3 = (**(code **)(*in_ECX + 0x18))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0) {
-    uVar3 = (**(code **)(*in_ECX + 0x1c))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x27) {
-    uVar3 = (**(code **)(*in_ECX + 0x20))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e6) {
-    uVar3 = (**(code **)(*in_ECX + 0x24))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*in_ECX + 0x28))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      uVar3 = (**(code **)(*in_ECX + 0x2c))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
-    piVar2 = *(int **)(param_1 + 0x10);
+    piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = (**(code **)(*in_ECX + 0xc))(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x7ec) {
-    uVar3 = (**(code **)(*in_ECX + 0x30))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x1e) {
-    uVar3 = (**(code **)(*in_ECX + 0x34))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*in_ECX + 0x38))(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xf) {
-    uVar3 = (**(code **)(*in_ECX + 0x3c))(**(undefined4 **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x00424b3e. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (**(code **)(*in_ECX + 0x40))();
+    uVar3 = (**(code **)(*(int *)this + 0x40))();
     return uVar3;
   }
   return 0;
@@ -15894,7 +15667,7 @@ undefined4 CStats::vf01(int param_1)
 
 // 00424b50  CStats::vf17
 
-undefined1 CStats::vf17(void)
+undefined1 __thiscall CStats::vf17(void)
 
 {
   return 0;
@@ -15904,11 +15677,10 @@ undefined1 CStats::vf17(void)
 
 // 00424b60  CStats::ctor_dtor
 
-void CStats::ctor_dtor(void)
+void __thiscall CStats::ctor_dtor(CStats *this)
 
 {
   uint uVar1;
-  undefined4 *in_ECX;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
@@ -15918,14 +15690,14 @@ void CStats::ctor_dtor(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = vftable;
+  *(undefined ***)this = vftable;
   local_4 = 1;
   DAT_011e5708 = 0;
-  _eh_vector_destructor_iterator_(in_ECX + 0x28,0x150,0x10,ReleaseSharedString_OffA4);
+  _eh_vector_destructor_iterator_(this + 0xa0,0x150,0x10,ReleaseSharedString_OffA4);
   local_4 = local_4 & 0xffffff00;
   Dtor_EhVectorMembers(uVar1);
   local_4 = 0xffffffff;
-  CSRInGameScene::ctor_dtor();
+  CSRInGameScene::ctor_dtor((CSRInGameScene *)this);
   ExceptionList = local_c;
   return;
 }
@@ -15934,17 +15706,14 @@ void CStats::ctor_dtor(void)
 
 // 00424bf0  CStats::vf14
 
-void CStats::vf14(byte param_1)
+CStats * __thiscall CStats::vf14(CStats *this,byte param_2)
 
 {
-  undefined4 in_ECX;
-  
   ctor_dtor();
-  if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
-    Mem_FreeOrRelease(in_ECX,DAT_011e18b8);
+  if ((param_2 & 1) != 0) {
+    Mem_FreeOrRelease(this,DAT_011e18b8);
   }
-  return;
+  return this;
 }
 
 

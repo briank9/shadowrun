@@ -10752,12 +10752,11 @@ void hkSimpleShapePhantom::vf00(byte param_1)
 
 // 00aae9e0  CustomCachingShapePhantom::vf03
 
-int CustomCachingShapePhantom::vf03(void)
+CustomCachingShapePhantom * __thiscall
+CustomCachingShapePhantom::vf03(CustomCachingShapePhantom *this)
 
 {
-  int in_ECX;
-  
-  return in_ECX + 0x70;
+  return this + 0x70;
 }
 
 
@@ -10767,46 +10766,47 @@ int CustomCachingShapePhantom::vf03(void)
 
 // 00aaea00  CustomCachingShapePhantom::vf02
 
-undefined4 CustomCachingShapePhantom::vf02(int param_1)
+undefined4 __thiscall CustomCachingShapePhantom::vf02(CustomCachingShapePhantom *this,int param_2)
 
 {
   int *piVar1;
   int iVar2;
   undefined4 *puVar3;
-  int in_ECX;
-  undefined1 local_c [8];
+  undefined1 local_c [4];
+  CustomCachingShapePhantom *local_8;
   int local_4;
   
-  iVar2 = *(int *)(in_ECX + 8);
+  iVar2 = *(int *)(this + 8);
   if (iVar2 != 0) {
     if (*(int *)(iVar2 + 0x80) != 0) {
       local_c[0] = 5;
-      local_4 = param_1;
+      local_4 = param_2;
+      local_8 = this;
       Thunk_ClassAppendTypedRecord(local_c);
       return 0;
     }
     if (iVar2 != 0) {
       *(int *)(iVar2 + 0x80) = *(int *)(iVar2 + 0x80) + 1;
-      Collision_ScratchVtbl10Call(*(undefined4 *)(in_ECX + 8));
+      Collision_ScratchVtbl10Call(*(undefined4 *)(this + 8),this);
     }
   }
-  if (*(short *)(param_1 + 4) != 0) {
-    *(short *)(param_1 + 6) = *(short *)(param_1 + 6) + 1;
+  if (*(short *)(param_2 + 4) != 0) {
+    *(short *)(param_2 + 6) = *(short *)(param_2 + 6) + 1;
   }
-  puVar3 = *(undefined4 **)(in_ECX + 0x10);
+  puVar3 = *(undefined4 **)(this + 0x10);
   if (((puVar3 != (undefined4 *)0x0) && (*(short *)(puVar3 + 1) != 0)) &&
      (*(short *)((int)puVar3 + 6) = *(short *)((int)puVar3 + 6) + -1,
      *(short *)((int)puVar3 + 6) == 0)) {
     (**(code **)*puVar3)(1);
   }
-  *(int *)(in_ECX + 0x10) = param_1;
-  if (*(int *)(in_ECX + 8) != 0) {
-    List_NotifyReverseVtbl0C(*(int *)(in_ECX + 8));
+  *(int *)(this + 0x10) = param_2;
+  if (*(int *)(this + 8) != 0) {
+    List_NotifyReverseVtbl0C(*(int *)(this + 8),this);
   }
   Obj_DestroyChildrenAndClear();
-  if (*(int *)(in_ECX + 8) != 0) {
-    Collision_ProcessScratchTransform(*(int *)(in_ECX + 8));
-    iVar2 = *(int *)(in_ECX + 8);
+  if (*(int *)(this + 8) != 0) {
+    Collision_ProcessScratchTransform(*(int *)(this + 8),this);
+    iVar2 = *(int *)(this + 8);
     piVar1 = (int *)(iVar2 + 0x80);
     *piVar1 = *piVar1 + -1;
     if (((*piVar1 == 0) && (*(int *)(iVar2 + 0x7c) != 0)) && (*(char *)(iVar2 + 0x88) == '\0')) {
@@ -10870,13 +10870,11 @@ void Obj_SetPoseAndInterpolate(undefined4 *param_1,float param_2)
 
 // 00aaebd0  CustomCachingShapePhantom::vf05
 
-void CustomCachingShapePhantom::vf05(undefined4 param_1)
+void __thiscall CustomCachingShapePhantom::vf05(CustomCachingShapePhantom *this,undefined4 param_2)
 
 {
-  int in_ECX;
-  
-  (**(code **)(**(int **)(in_ECX + 0x10) + 0x18))
-            (in_ECX + 0x70,*(float *)(*(int *)(*(int *)(in_ECX + 8) + 0x68) + 4) * 0.5,param_1);
+  (**(code **)(**(int **)(this + 0x10) + 0x18))
+            (this + 0x70,*(float *)(*(int *)(*(int *)(this + 8) + 0x68) + 4) * 0.5,param_2);
   return;
 }
 

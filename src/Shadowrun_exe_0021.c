@@ -115,8 +115,8 @@ undefined4 HandleTable_Lookup(void)
 {
   uint *in_ECX;
   
-  if ((&DAT_011e8cf4)[(*in_ECX & 0xffff) * 2] == *in_ECX) {
-    return (&DAT_011e8cf0)[(*in_ECX & 0xffff) * 2];
+  if ((&g_HandleTable_check)[(*in_ECX & 0xffff) * 2] == *in_ECX) {
+    return (&g_HandleTable)[(*in_ECX & 0xffff) * 2];
   }
   return 0;
 }
@@ -133,8 +133,8 @@ void Havok::CharacterListener::vf01(void)
   int *piVar2;
   
   uVar1 = *(uint *)(in_ECX + 4) & 0xffff;
-  piVar2 = (int *)(&DAT_011e8cf0)[uVar1 * 2];
-  if ((&DAT_011e8cf4)[uVar1 * 2] != *(int *)(in_ECX + 4)) {
+  piVar2 = (int *)(&g_HandleTable)[uVar1 * 2];
+  if ((&g_HandleTable_check)[uVar1 * 2] != *(int *)(in_ECX + 4)) {
     piVar2 = (int *)0x0;
   }
                     /* WARNING: Could not recover jumptable at 0x0062e97b. Too many branches */
@@ -155,8 +155,8 @@ void Havok::CharacterListener::vf02(void)
   int *piVar2;
   
   uVar1 = *(uint *)(in_ECX + 4) & 0xffff;
-  piVar2 = (int *)(&DAT_011e8cf0)[uVar1 * 2];
-  if ((&DAT_011e8cf4)[uVar1 * 2] != *(int *)(in_ECX + 4)) {
+  piVar2 = (int *)(&g_HandleTable)[uVar1 * 2];
+  if ((&g_HandleTable_check)[uVar1 * 2] != *(int *)(in_ECX + 4)) {
     piVar2 = (int *)0x0;
   }
                     /* WARNING: Could not recover jumptable at 0x0062e9cb. Too many branches */
@@ -177,8 +177,8 @@ void Havok::CharacterListener::vf03(void)
   int *piVar2;
   
   uVar1 = *(uint *)(in_ECX + 4) & 0xffff;
-  piVar2 = (int *)(&DAT_011e8cf0)[uVar1 * 2];
-  if ((&DAT_011e8cf4)[uVar1 * 2] != *(int *)(in_ECX + 4)) {
+  piVar2 = (int *)(&g_HandleTable)[uVar1 * 2];
+  if ((&g_HandleTable_check)[uVar1 * 2] != *(int *)(in_ECX + 4)) {
     piVar2 = (int *)0x0;
   }
                     /* WARNING: Could not recover jumptable at 0x0062ea1b. Too many branches */
@@ -199,8 +199,8 @@ void Havok::CharacterListener::vf04(void)
   int *piVar2;
   
   uVar1 = *(uint *)(in_ECX + 4) & 0xffff;
-  piVar2 = (int *)(&DAT_011e8cf0)[uVar1 * 2];
-  if ((&DAT_011e8cf4)[uVar1 * 2] != *(int *)(in_ECX + 4)) {
+  piVar2 = (int *)(&g_HandleTable)[uVar1 * 2];
+  if ((&g_HandleTable_check)[uVar1 * 2] != *(int *)(in_ECX + 4)) {
     piVar2 = (int *)0x0;
   }
                     /* WARNING: Could not recover jumptable at 0x0062ea6b. Too many branches */
@@ -221,8 +221,8 @@ void Havok::CharacterListener::vf05(void)
   int *piVar2;
   
   uVar1 = *(uint *)(in_ECX + 4) & 0xffff;
-  piVar2 = (int *)(&DAT_011e8cf0)[uVar1 * 2];
-  if ((&DAT_011e8cf4)[uVar1 * 2] != *(int *)(in_ECX + 4)) {
+  piVar2 = (int *)(&g_HandleTable)[uVar1 * 2];
+  if ((&g_HandleTable_check)[uVar1 * 2] != *(int *)(in_ECX + 4)) {
     piVar2 = (int *)0x0;
   }
                     /* WARNING: Could not recover jumptable at 0x0062eabb. Too many branches */
@@ -1299,7 +1299,7 @@ int * Audio_FindSlotForObject(int *param_1,int param_2)
 
 // 00630061  sr::MultipassSnapshot::vf07
 
-int * sr::MultipassSnapshot::vf07(void)
+int * __thiscall sr::MultipassSnapshot::vf07(void)
 
 {
   int unaff_EBP;
@@ -1386,11 +1386,10 @@ LAB_0063012a:
 
 // 00630180  Netlib::UserIdentifier::ctor_dtor
 
-void Netlib::UserIdentifier::ctor_dtor(int *param_1)
+void __thiscall Netlib::UserIdentifier::ctor_dtor(UserIdentifier *this,int *param_2)
 
 {
   int iVar1;
-  int in_ECX;
   undefined4 unaff_ESI;
   int iStack_74;
   int iStack_70;
@@ -1404,10 +1403,10 @@ void Netlib::UserIdentifier::ctor_dtor(int *param_1)
   uint local_4;
   
   local_4 = DAT_01106d90 ^ (uint)&uStack_60;
-  *(undefined4 *)(in_ECX + 0x24 + *param_1 * 4) = 2;
+  *(undefined4 *)(this + *param_2 * 4 + 0x24) = 2;
   uStack_6c = &local_5c;
-  *(int *)(in_ECX + 0x1c) = *param_1;
-  iStack_70 = *param_1;
+  *(int *)(this + 0x1c) = *param_2;
+  iStack_70 = *param_2;
   iStack_74 = 0x6301b2;
   Ordinal_5261();
   uStack_58 = 0;
@@ -1415,21 +1414,21 @@ void Netlib::UserIdentifier::ctor_dtor(int *param_1)
   uStack_10 = uStack_60;
   iStack_74 = 0x6301d9;
   uStack_14 = unaff_ESI;
-  DyconetIdentifier::vf00_dup();
-  iVar1 = *param_1 * 0x50 + 0x38 + in_ECX;
-  *(undefined4 *)(iVar1 + 0x48) = uStack_14;
+  DyconetIdentifier::vf00_dup((DyconetIdentifier *)&local_5c);
+  iVar1 = *param_2 * 0x50;
+  *(undefined4 *)(this + iVar1 + 0x80) = uStack_14;
   iStack_74 = (int)register0x00000010 + -0x68;
-  *(undefined4 *)(iVar1 + 0x4c) = uStack_10;
-  *(undefined1 *)(iVar1 + 4) = 0;
-  iVar1 = Ordinal_5265(*param_1,0xfe);
+  *(undefined4 *)(this + iVar1 + 0x84) = uStack_10;
+  this[iVar1 + 0x3c] = (UserIdentifier)0x0;
+  iVar1 = Ordinal_5265(*param_2,0xfe);
   if (iVar1 == 0) {
-    *(bool *)(*param_1 + 1 + in_ECX) = iStack_74 == 1;
-    *(bool *)(*param_1 + 5 + in_ECX) = iStack_74 == 1;
+    this[*param_2 + 1] = (UserIdentifier)(iStack_74 == 1);
+    this[*param_2 + 5] = (UserIdentifier)(iStack_74 == 1);
   }
-  *(int *)(in_ECX + 0x10) = *(int *)(in_ECX + 0x10) + 1;
-  if ((*(char *)(in_ECX + 0x14) == '\0') && (*(code **)(in_ECX + 0x18) != (code *)0x0)) {
-    (**(code **)(in_ECX + 0x18))();
-    *(undefined1 *)(in_ECX + 0x14) = 1;
+  *(int *)(this + 0x10) = *(int *)(this + 0x10) + 1;
+  if ((this[0x14] == (UserIdentifier)0x0) && (*(code **)(this + 0x18) != (code *)0x0)) {
+    (**(code **)(this + 0x18))();
+    this[0x14] = (UserIdentifier)0x1;
   }
   __security_check_cookie(uStack_18 ^ (uint)&iStack_74);
   return;
@@ -1439,11 +1438,10 @@ void Netlib::UserIdentifier::ctor_dtor(int *param_1)
 
 // 00630250  Netlib::UserIdentifier::ctor_dtor
 
-void Netlib::UserIdentifier::ctor_dtor(int *param_1)
+void __thiscall Netlib::UserIdentifier::ctor_dtor(UserIdentifier *this,int *param_2)
 
 {
   int iVar1;
-  int in_ECX;
   undefined4 unaff_EBP;
   int iStack_74;
   undefined4 uStack_70;
@@ -1456,26 +1454,26 @@ void Netlib::UserIdentifier::ctor_dtor(int *param_1)
   uint local_4;
   
   local_4 = DAT_01106d90 ^ (uint)&uStack_60;
-  *(undefined4 *)(in_ECX + 0x24 + *param_1 * 4) = 1;
+  *(undefined4 *)(this + *param_2 * 4 + 0x24) = 1;
   uStack_70 = &local_5c;
-  *(undefined4 *)(in_ECX + 0x1c) = 4;
-  iStack_74 = *param_1;
+  *(undefined4 *)(this + 0x1c) = 4;
+  iStack_74 = *param_2;
   Ordinal_5261();
   uStack_10 = uStack_60;
   uStack_58 = 0;
   local_5c = vftable;
   uStack_14 = unaff_EBP;
-  DyconetIdentifier::vf00_dup();
-  iVar1 = *param_1 * 0x50 + 0x38 + in_ECX;
-  *(undefined4 *)(iVar1 + 0x48) = uStack_14;
-  *(undefined4 *)(iVar1 + 0x4c) = uStack_10;
-  *(undefined1 *)(iVar1 + 4) = 0;
-  iVar1 = Ordinal_5265(*param_1,0xfe,(int)register0x00000010 + -0x68);
+  DyconetIdentifier::vf00_dup((DyconetIdentifier *)&local_5c);
+  iVar1 = *param_2 * 0x50;
+  *(undefined4 *)(this + iVar1 + 0x80) = uStack_14;
+  *(undefined4 *)(this + iVar1 + 0x84) = uStack_10;
+  this[iVar1 + 0x3c] = (UserIdentifier)0x0;
+  iVar1 = Ordinal_5265(*param_2,0xfe,(int)register0x00000010 + -0x68);
   if (iVar1 == 0) {
-    *(bool *)(*param_1 + 1 + in_ECX) = iStack_74 == 1;
-    *(bool *)(*param_1 + 5 + in_ECX) = iStack_74 == 1;
+    this[*param_2 + 1] = (UserIdentifier)(iStack_74 == 1);
+    this[*param_2 + 5] = (UserIdentifier)(iStack_74 == 1);
   }
-  *(int *)(in_ECX + 0x10) = *(int *)(in_ECX + 0x10) + 1;
+  *(int *)(this + 0x10) = *(int *)(this + 0x10) + 1;
   __security_check_cookie(uStack_18 ^ (uint)&iStack_74);
   return;
 }
@@ -1742,10 +1740,9 @@ void Job_CreateEventAndInit
 
 // 00630780  Netlib::UserIdentifier::ctor_dtor
 
-void Netlib::UserIdentifier::ctor_dtor(int *param_1)
+void __thiscall Netlib::UserIdentifier::ctor_dtor(UserIdentifier *this,int *param_2)
 
 {
-  int in_ECX;
   undefined1 auStack_a4 [2];
   undefined1 auStack_a2 [2];
   wchar_t awStack_a0 [31];
@@ -1764,30 +1761,28 @@ void Netlib::UserIdentifier::ctor_dtor(int *param_1)
   ExceptionList = &local_c;
   AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_a4 + -0xc));
   uStack_4 = 0;
-  if (*(int *)(in_ECX + 0x24 + *param_1 * 4) == 0) {
-    *(undefined1 *)(in_ECX + 0x2d4) = 1;
+  if (*(int *)(this + *param_2 * 4 + 0x24) == 0) {
+    this[0x2d4] = (UserIdentifier)0x1;
     Random_GenerateNonZeroToken();
     uStack_5c = 0;
     ppuStack_60 = vftable;
     memset(awStack_a0,0,0x40);
     wcsncpy_s(awStack_a0,0x20,L"Default",0x1f);
     uStack_62 = 0;
-    Job_CreateEventAndInit(param_1,1,&ppuStack_60,awStack_a0,1);
-    std::bad_alloc::ctor_dtor
-              (param_1,*param_1 * 0x50 + 0x38 + in_ECX,*param_1 * 0x40 + 0x178 + in_ECX);
-    *(int *)(in_ECX + 0x2d0) = *param_1;
-    *(int *)(in_ECX + 0x20) = *param_1;
-    *(undefined4 *)(in_ECX + 0x1c) = 4;
+    Job_CreateEventAndInit(param_2,1,&ppuStack_60,awStack_a0,1);
+    std::bad_alloc::ctor_dtor(param_2,this + *param_2 * 0x50 + 0x38,this + *param_2 * 0x40 + 0x178);
+    *(int *)(this + 0x2d0) = *param_2;
+    *(int *)(this + 0x20) = *param_2;
+    *(undefined4 *)(this + 0x1c) = 4;
   }
   else {
-    *(undefined1 *)(in_ECX + 0x2d4) = 0;
-    std::bad_alloc::ctor_dtor
-              (param_1,*param_1 * 0x50 + 0x38 + in_ECX,*param_1 * 0x40 + 0x178 + in_ECX);
-    *(int *)(in_ECX + 0x2d0) = *param_1;
-    *(int *)(in_ECX + 0x20) = *param_1;
-    *(undefined4 *)(in_ECX + 0x1c) = 4;
-    if (*(int *)(in_ECX + 0x24 + *param_1 * 4) == 2) {
-      *(int *)(in_ECX + 0x1c) = *param_1;
+    this[0x2d4] = (UserIdentifier)0x0;
+    std::bad_alloc::ctor_dtor(param_2,this + *param_2 * 0x50 + 0x38,this + *param_2 * 0x40 + 0x178);
+    *(int *)(this + 0x2d0) = *param_2;
+    *(int *)(this + 0x20) = *param_2;
+    *(undefined4 *)(this + 0x1c) = 4;
+    if (*(int *)(this + *param_2 * 4 + 0x24) == 2) {
+      *(int *)(this + 0x1c) = *param_2;
     }
   }
   Net_BuildMachineMoniker();
@@ -1802,21 +1797,20 @@ void Netlib::UserIdentifier::ctor_dtor(int *param_1)
 
 // 00630900  Netlib::UserIdentifier::ctor_dtor
 
-void Netlib::UserIdentifier::ctor_dtor(void)
+void __thiscall Netlib::UserIdentifier::ctor_dtor(UserIdentifier *this)
 
 {
-  char cVar1;
+  UserIdentifier UVar1;
   int iVar2;
   int iVar3;
   size_t sVar4;
-  int in_ECX;
   int iVar5;
   undefined *puVar6;
   undefined1 auStack_18c [2];
   undefined1 uStack_18a;
   char cStack_189;
-  int *piStack_188;
-  int *piStack_184;
+  UserIdentifier *pUStack_188;
+  UserIdentifier *pUStack_184;
   int iStack_180;
   int iStack_17c;
   int iStack_178;
@@ -1853,38 +1847,39 @@ void Netlib::UserIdentifier::ctor_dtor(void)
   ExceptionList = &local_c;
   AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_18c + -0x10));
   iVar5 = 0;
-  piStack_188 = (int *)(in_ECX + 0x24);
-  piStack_184 = (int *)(in_ECX + 0x80);
+  pUStack_188 = this + 0x24;
+  pUStack_184 = this + 0x80;
   iStack_4 = 0;
   do {
     iVar3 = Ordinal_5262(iVar5);
-    cVar1 = *(char *)(in_ECX + 0x2d4);
+    UVar1 = this[0x2d4];
     iStack_17c = iVar3;
-    if ((iVar3 != 0) && (*piStack_188 == iVar3)) {
+    if ((iVar3 != 0) && (*(int *)pUStack_188 == iVar3)) {
       Ordinal_5261(iVar5,&iStack_15c);
       iStack_b8 = iStack_15c;
       uStack_fc = 0;
       ppuStack_100 = vftable;
       ppuStack_b4 = ppuStack_158;
-      DyconetIdentifier::vf00_dup();
-      if ((*piStack_184 != iStack_b8) || ((undefined **)piStack_184[1] != ppuStack_b4)) {
+      DyconetIdentifier::vf00_dup((DyconetIdentifier *)&ppuStack_100);
+      if ((*(int *)pUStack_184 != iStack_b8) || (*(undefined ***)(pUStack_184 + 4) != ppuStack_b4))
+      {
         iStack_178 = iVar5;
         Audio_ReleaseVoiceSlot(&iStack_178);
       }
     }
-    iVar2 = *piStack_188;
-    if (((iVar2 == 1) && (iVar3 == 2)) && (cVar1 == '\0')) {
+    iVar2 = *(int *)pUStack_188;
+    if (((iVar2 == 1) && (iVar3 == 2)) && (UVar1 == (UserIdentifier)0x0)) {
       iStack_16c = iVar5;
-      ctor_dtor(&iStack_16c);
+      ctor_dtor(this,&iStack_16c);
     }
-    else if (((iVar2 == 2) && (iVar3 == 1)) && (cVar1 == '\0')) {
+    else if (((iVar2 == 2) && (iVar3 == 1)) && (UVar1 == (UserIdentifier)0x0)) {
       iStack_174 = iVar5;
-      ctor_dtor(&iStack_174);
+      ctor_dtor(this,&iStack_174);
     }
     else if (iVar2 != iVar3) {
       cStack_189 = '\0';
-      if (((*(uint *)(in_ECX + 0x2d0) < 4) && (cVar1 == '\0')) &&
-         (*(int *)(in_ECX + 0x2d0) == iVar5)) {
+      if (((*(uint *)(this + 0x2d0) < 4) && (UVar1 == (UserIdentifier)0x0)) &&
+         (*(int *)(this + 0x2d0) == iVar5)) {
         cStack_189 = '\x01';
       }
       if (iVar2 != 0) {
@@ -1897,7 +1892,7 @@ void Netlib::UserIdentifier::ctor_dtor(void)
         auStack_154[0] = 0;
         ppuStack_158 = vftable;
         iStack_110 = iStack_16c;
-        DyconetIdentifier::vf00_dup();
+        DyconetIdentifier::vf00_dup((DyconetIdentifier *)&ppuStack_158);
         Ordinal_5263(iVar5,auStack_78,0x20);
         sVar4 = strnlen(acStack_70,0x20);
         mbstowcs_s((size_t *)auStack_154,awStack_50,0x20,acStack_70,sVar4 + 1);
@@ -1932,13 +1927,13 @@ void Netlib::UserIdentifier::ctor_dtor(void)
         iStack_180 = iVar5;
         Job_CreateEventAndInit(&iStack_180,iStack_17c,&puStack_150,awStack_b0,0);
       }
-      if ((cStack_189 != '\0') && (*piStack_188 != 0)) {
+      if ((cStack_189 != '\0') && (*(int *)pUStack_188 != 0)) {
         iStack_170 = iVar5;
-        ctor_dtor(&iStack_170);
+        ctor_dtor(this,&iStack_170);
       }
     }
-    piStack_188 = piStack_188 + 1;
-    piStack_184 = piStack_184 + 0x14;
+    pUStack_188 = pUStack_188 + 4;
+    pUStack_184 = pUStack_184 + 0x50;
     iVar5 = iVar5 + 1;
   } while (iVar5 < 4);
   Net_BuildMachineMoniker();
@@ -2498,7 +2493,7 @@ void Net_ShutdownServices(void)
   if (DAT_0153cb1c != 0) {
     Live_SetUserContext();
   }
-  Netlib::UserIdentifier::ctor_dtor();
+  Netlib::UserIdentifier::ctor_dtor((UserIdentifier *)&DAT_010f91c0);
   Wrap_PumpPendingQueue();
   Netlib_InitBitstreamOnce();
   Session_UpdateSlotState();
@@ -2774,8 +2769,8 @@ void Netlib_RoundTripBitstreamTest(uint param_1)
 {
   uint uVar1;
   uint uVar2;
-  undefined1 local_44 [2];
-  undefined1 auStack_42 [54];
+  Bitstream local_44 [2];
+  Bitstream aBStack_42 [54];
   void *local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -2786,18 +2781,18 @@ void Netlib_RoundTripBitstreamTest(uint param_1)
   uVar1 = DAT_01106d90 ^ (uint)(local_44 + -8);
   ExceptionList = &local_c;
   uVar2 = rand();
-  Netlib::Bitstream::ctor_dtor(uVar2 % 800 + 1,uVar2 % 800 + 0x11,0);
+  Netlib::Bitstream::ctor_dtor(local_44,uVar2 % 800 + 1,uVar2 % 800 + 0x11,0);
   local_4 = 0;
   srand(param_1);
-  Netlib::Bitstream::vf03(0);
+  Netlib::Bitstream::vf03(local_44,0);
   Rand_MutateParams(local_44,uVar1);
-  Netlib::Bitstream::vf04();
+  Netlib::Bitstream::vf04(local_44);
   srand(param_1);
-  Netlib::Bitstream::vf05();
+  Netlib::Bitstream::vf05(local_44);
   Rand_MutateParams(local_44);
   SetFlagOne4();
   local_4 = 0xffffffff;
-  Netlib::Bitstream::ctor_dtor();
+  Netlib::Bitstream::ctor_dtor(local_44);
   ExceptionList = local_c;
   return;
 }
@@ -2806,11 +2801,10 @@ void Netlib_RoundTripBitstreamTest(uint param_1)
 
 // 00631e90  Netlib::NetworkAddress::ctor_dtor
 
-void Netlib::NetworkAddress::ctor_dtor(void)
+NetworkAddress * __thiscall Netlib::NetworkAddress::ctor_dtor(NetworkAddress *this)
 
 {
-  undefined1 *puVar1;
-  undefined1 *in_ECX;
+  PortAddress *pPVar1;
   void *local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -2818,48 +2812,48 @@ void Netlib::NetworkAddress::ctor_dtor(void)
   puStack_8 = &LAB_00e417aa;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  *(undefined4 *)(in_ECX + 4) = 5;
-  *(undefined ***)(in_ECX + 0x30) = vftable;
-  in_ECX[0x74] = 1;
-  in_ECX[0x34] = 0;
-  in_ECX[0x9c] = 1;
-  *(undefined8 *)(in_ECX + 0x9d) = 0;
-  *(undefined4 *)(in_ECX + 0xa8) = 2;
-  *(undefined2 *)(in_ECX + 0xac) = 0;
-  *(undefined2 *)(in_ECX + 0xae) = 0;
-  *(undefined1 **)(in_ECX + 0xb0) = in_ECX + 0xae;
+  *(undefined4 *)(this + 4) = 5;
+  *(undefined ***)(this + 0x30) = vftable;
+  this[0x74] = (NetworkAddress)0x1;
+  this[0x34] = (NetworkAddress)0x0;
+  this[0x9c] = (NetworkAddress)0x1;
+  *(undefined8 *)(this + 0x9d) = 0;
+  *(undefined4 *)(this + 0xa8) = 2;
+  *(undefined2 *)(this + 0xac) = 0;
+  *(undefined2 *)(this + 0xae) = 0;
+  *(NetworkAddress **)(this + 0xb0) = this + 0xae;
   local_4 = 0;
-  PortAddress::ctor_dtor("broadcast",1);
-  puVar1 = in_ECX + 0xa928;
+  PortAddress::ctor_dtor((PortAddress *)(this + 0xb8),"broadcast",1);
+  pPVar1 = (PortAddress *)(this + 0xa928);
   local_4._0_1_ = 1;
-  PortAddress::ctor_dtor("trunk",0);
+  PortAddress::ctor_dtor(pPVar1,"trunk",0);
   local_4 = CONCAT31(local_4._1_3_,2);
   _eh_vector_constructor_iterator_
-            (in_ECX + 0x15198,0xab020,4,(_func_void_void_ptr *)&LAB_006671a0,
+            (this + 0x15198,0xab020,4,(_func_void_void_ptr *)&LAB_006671a0,
              (_func_void_void_ptr *)&LAB_00667020);
-  *(undefined4 *)(in_ECX + 0x2c1220) = 0;
-  *(undefined4 *)(in_ECX + 0x2c1224) = 0x80000000;
-  *(undefined4 *)(in_ECX + 0x2c122c) = 0x80000000;
-  *(undefined4 *)(in_ECX + 0x2c1228) = 0;
-  *(undefined4 *)(in_ECX + 0x2c1234) = 0x80000000;
-  *(undefined4 *)(in_ECX + 0x2c1230) = 0;
-  *in_ECX = 0;
-  in_ECX[9] = 0;
-  in_ECX[10] = 0;
-  *(undefined4 *)(in_ECX + 4) = 0;
-  *(undefined1 **)(in_ECX + 0x15198) = puVar1;
-  *(undefined4 *)(in_ECX + 0x1519c) = 0;
-  *(undefined4 *)(in_ECX + 0xc01bc) = 1;
-  *(undefined1 **)(in_ECX + 0xc01b8) = puVar1;
-  *(undefined4 *)(in_ECX + 0x16b1dc) = 2;
-  *(undefined1 **)(in_ECX + 0x16b1d8) = puVar1;
-  *(undefined4 *)(in_ECX + 0x2161fc) = 3;
-  *(undefined1 **)(in_ECX + 0x2161f8) = puVar1;
-  *(undefined4 *)(in_ECX + 0x2c1218) = 0;
-  *(undefined4 *)(in_ECX + 0x2c121c) = 0;
-  in_ECX[0xb] = 0;
+  *(undefined4 *)(this + 0x2c1220) = 0;
+  *(undefined4 *)(this + 0x2c1224) = 0x80000000;
+  *(undefined4 *)(this + 0x2c122c) = 0x80000000;
+  *(undefined4 *)(this + 0x2c1228) = 0;
+  *(undefined4 *)(this + 0x2c1234) = 0x80000000;
+  *(undefined4 *)(this + 0x2c1230) = 0;
+  *this = (NetworkAddress)0x0;
+  this[9] = (NetworkAddress)0x0;
+  this[10] = (NetworkAddress)0x0;
+  *(undefined4 *)(this + 4) = 0;
+  *(PortAddress **)(this + 0x15198) = pPVar1;
+  *(undefined4 *)(this + 0x1519c) = 0;
+  *(undefined4 *)(this + 0xc01bc) = 1;
+  *(PortAddress **)(this + 0xc01b8) = pPVar1;
+  *(undefined4 *)(this + 0x16b1dc) = 2;
+  *(PortAddress **)(this + 0x16b1d8) = pPVar1;
+  *(undefined4 *)(this + 0x2161fc) = 3;
+  *(PortAddress **)(this + 0x2161f8) = pPVar1;
+  *(undefined4 *)(this + 0x2c1218) = 0;
+  *(undefined4 *)(this + 0x2c121c) = 0;
+  this[0xb] = (NetworkAddress)0x0;
   ExceptionList = local_c;
-  return;
+  return this;
 }
 
 
@@ -3016,7 +3010,7 @@ undefined1 Net_InitSprockets(void)
   *(undefined1 *)(in_ECX + 9) = 1;
   *(undefined4 *)(in_ECX + 0x2c1228) = 0;
   *(undefined4 *)(in_ECX + 0x2c122c) = 0x80000000;
-  Obj_InitRefPair(in_ECX + 0xa928,in_ECX + 0xb8);
+  Obj_InitRefPair((PortAddress *)(in_ECX + 0xa928),(PortAddress *)(in_ECX + 0xb8));
   iVar2 = (**(code **)(*DAT_0153caa8 + 0xc))(0x1c,0x1e);
   local_c._0_1_ = 1;
   if (iVar2 != 0) {
@@ -3025,7 +3019,7 @@ undefined1 Net_InitSprockets(void)
   uStack_18 = DAT_01279fd4;
   local_c = (void *)((uint)local_c._1_3_ << 8);
   uStack_1c = DAT_01279fd0;
-  Netlib::PortAddress::ctor_dtor(&uStack_1c,&DAT_010f55f8);
+  Netlib::PortAddress::ctor_dtor((PortAddress *)(in_ECX + 0xb8),&uStack_1c,&DAT_010f55f8);
   puVar3 = DAT_0153b330;
   if (DAT_0153b330 == (undefined *)0x0) {
     FUN_00633280();
@@ -3046,7 +3040,7 @@ undefined1 Net_InitSprockets(void)
   if (*(int *)(*(int *)(puVar3 + 4) + 0x20c) <= *(int *)(puVar3 + 8)) {
     Log_FormatMessage(puVar3,"opened broadcast sprocket");
   }
-  Netlib::PortAddress::ctor_dtor(&uStack_1c,&DAT_010f55f8);
+  Netlib::PortAddress::ctor_dtor((PortAddress *)(in_ECX + 0xa928),&uStack_1c,&DAT_010f55f8);
   puVar3 = DAT_0153b31c;
   if (DAT_0153b31c == (undefined *)0x0) {
     FUN_00633280();
@@ -3269,17 +3263,20 @@ void NetState_GetPairOrDefault(void)
 void Net_ResetRetryState_006326c0(undefined4 param_1)
 
 {
-  DWORD DVar1;
+  PortAddress *pPVar1;
+  DWORD DVar2;
   int in_ECX;
   
-  if ((*(int *)(in_ECX + 0x2c1218) != 0) && (*(int *)(*(int *)(in_ECX + 0x2c1218) + 0x68) == 7)) {
-    Netlib::PortAddress::ctor_dtor(param_1);
+  pPVar1 = *(PortAddress **)(in_ECX + 0x2c1218);
+  if ((pPVar1 != (PortAddress *)0x0) && (*(int *)(pPVar1 + 0x68) == 7)) {
+    Netlib::PortAddress::ctor_dtor(pPVar1,param_1);
   }
-  if ((*(int *)(in_ECX + 0x2c121c) != 0) && (*(int *)(*(int *)(in_ECX + 0x2c121c) + 0x68) == 7)) {
-    Netlib::PortAddress::ctor_dtor(param_1);
+  pPVar1 = *(PortAddress **)(in_ECX + 0x2c121c);
+  if ((pPVar1 != (PortAddress *)0x0) && (*(int *)(pPVar1 + 0x68) == 7)) {
+    Netlib::PortAddress::ctor_dtor(pPVar1,param_1);
   }
-  DVar1 = timeGetTime();
-  *(DWORD *)(in_ECX + 0x2c1230) = DVar1;
+  DVar2 = timeGetTime();
+  *(DWORD *)(in_ECX + 0x2c1230) = DVar2;
   *(undefined4 *)(in_ECX + 0x2c1234) = 0;
   *(undefined4 *)(in_ECX + 0x2c1238) = param_1;
   return;
@@ -3295,15 +3292,15 @@ void Net_ClosePortsAndSockets(void)
 
 {
   int in_ECX;
-  int iVar1;
+  PortAddress *pPVar1;
   uint uVar2;
   
-  iVar1 = in_ECX + 0x15198;
+  pPVar1 = (PortAddress *)(in_ECX + 0x15198);
   for (uVar2 = 0; uVar2 < 4; uVar2 = uVar2 + 1) {
-    if (*(char *)(iVar1 + 0xab010) != '\0') {
-      Netlib::PortAddress::ctor_dtor();
+    if (pPVar1[0xab010] != (PortAddress)0x0) {
+      Netlib::PortAddress::ctor_dtor(pPVar1);
     }
-    iVar1 = iVar1 + 0xab020;
+    pPVar1 = pPVar1 + 0xab020;
   }
   if (((*(int *)(in_ECX + 0x2c1230) != 0) || (*(int *)(in_ECX + 0x2c1234) != -0x80000000)) &&
      (*(int *)(in_ECX + 0x2c1238) != 0)) {
@@ -3323,7 +3320,7 @@ void Net_SetupTrunkPort(void)
 {
   char cVar1;
   int *local_8;
-  int iStack_4;
+  TrunkPortAddress *pTStack_4;
   
   cVar1 = Net_PopReceivePacket(&local_8);
   while (cVar1 != '\0') {
@@ -3338,10 +3335,10 @@ void Net_SetupTrunkPort(void)
   cVar1 = Net_PopReceivePacket(&local_8);
   while (cVar1 != '\0') {
     (**(code **)(*local_8 + 0x14))();
-    iStack_4 = -0x80000000;
-    Init_ZeroAndRegister(&iStack_4);
-    if (iStack_4 == DAT_010f5600) {
-      Netlib::TrunkPortAddress::ctor_dtor(local_8);
+    pTStack_4 = (TrunkPortAddress *)0x80000000;
+    Init_ZeroAndRegister(&pTStack_4);
+    if (pTStack_4 == DAT_010f5600) {
+      Netlib::TrunkPortAddress::ctor_dtor(pTStack_4,local_8);
     }
     else {
       Messenger_ProcessPacket(local_8);
@@ -3858,13 +3855,11 @@ void Tree_PropagateTimestamp(int *param_1,int param_2)
 
 // 00633250  Netlib::Logger::ctor_dtor
 
-void Netlib::Logger::ctor_dtor(void)
+void __thiscall Netlib::Logger::ctor_dtor(Logger *this)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = vftable;
-  DAT_0153b588 = in_ECX;
+  *(undefined ***)this = vftable;
+  DAT_0153b588 = this;
   return;
 }
 
@@ -3872,12 +3867,10 @@ void Netlib::Logger::ctor_dtor(void)
 
 // 00633260  Netlib::Logger::ctor_dtor
 
-void Netlib::Logger::ctor_dtor(void)
+void __thiscall Netlib::Logger::ctor_dtor(Logger *this)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = vftable;
+  *(undefined ***)this = vftable;
   DAT_0153b588 = 0;
   return;
 }
@@ -4248,13 +4241,13 @@ void Str_CopyLowerAssign(undefined4 param_1,char *param_2)
 
 // 006339a0  Netlib::Logger::vf02
 
-void Netlib::Logger::vf02(undefined4 param_1,undefined4 param_2)
+void __thiscall Netlib::Logger::vf02(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int iVar1;
   
-  iVar1 = Str_LowerHashName(param_1);
-  *(undefined4 *)(iVar1 + 0x20c) = param_2;
+  iVar1 = Str_LowerHashName(param_2);
+  *(undefined4 *)(iVar1 + 0x20c) = param_3;
   *(undefined1 *)(iVar1 + 0x208) = 0;
   Tree_PropagateTimestamp(DAT_0153b58c,0);
   return;
@@ -4264,12 +4257,12 @@ void Netlib::Logger::vf02(undefined4 param_1,undefined4 param_2)
 
 // 006339d0  Netlib::Logger::vf03
 
-void Netlib::Logger::vf03(undefined4 param_1)
+void __thiscall Netlib::Logger::vf03(undefined4 param_1,undefined4 param_2)
 
 {
   int iVar1;
   
-  iVar1 = Str_LowerHashName(param_1);
+  iVar1 = Str_LowerHashName(param_2);
   *(undefined1 *)(iVar1 + 0x208) = 1;
   Tree_PropagateTimestamp(DAT_0153b58c,0);
   return;
@@ -5081,7 +5074,7 @@ void Skill_ReportPlayerScore(int param_1,undefined4 param_2,undefined4 param_3)
       Log_FormatMessage(puVar1,"Skill> Reporting score of %u for user ID%0dx on team %u",param_3,
                         *(undefined4 *)(param_1 + 0x48),*(undefined4 *)(param_1 + 0x4c),param_2);
     }
-    Netlib::UserIdentifier::ctor_dtor(param_1,param_2,param_3);
+    Netlib::UserIdentifier::ctor_dtor((UserIdentifier *)&DAT_01540600,param_1,param_2,param_3);
     *(undefined1 *)(in_ECX + 0x20e) = 1;
   }
   else {
@@ -5165,18 +5158,17 @@ void Obj_SetFields1C50_54(undefined4 param_1,undefined4 param_2,undefined4 param
 
 // 00634e00  Netlib::UserIdentifier::ctor_dtor
 
-void Netlib::UserIdentifier::ctor_dtor(undefined4 *param_1,undefined4 param_2)
+void __thiscall
+Netlib::UserIdentifier::ctor_dtor(UserIdentifier *this,undefined4 *param_2,undefined4 param_3)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = 4;
-  in_ECX[0x14] = 0;
-  in_ECX[0x15] = 0x80000000;
-  *(undefined1 *)(in_ECX + 3) = 0;
-  in_ECX[2] = vftable;
-  in_ECX[1] = *param_1;
-  *in_ECX = param_2;
+  *(undefined4 *)(this + 4) = 4;
+  *(undefined4 *)(this + 0x50) = 0;
+  *(undefined4 *)(this + 0x54) = 0x80000000;
+  this[0xc] = (UserIdentifier)0x0;
+  *(undefined ***)(this + 8) = vftable;
+  *(undefined4 *)(this + 4) = *param_2;
+  *(undefined4 *)this = param_3;
   return;
 }
 
@@ -5678,29 +5670,29 @@ void List_ClearAllNodes(void)
 
 // 00635af0  Netlib::UserIdentifier::ctor_dtor
 
-void Netlib::UserIdentifier::ctor_dtor(int param_1,undefined4 param_2)
+void __thiscall
+Netlib::UserIdentifier::ctor_dtor(UserIdentifier *this,int param_2,undefined4 param_3)
 
 {
   undefined4 uVar1;
-  undefined4 *in_ECX;
   undefined4 *puVar2;
   
-  in_ECX[1] = 4;
-  in_ECX[0x14] = 0;
-  in_ECX[0x15] = 0x80000000;
-  *(undefined1 *)(in_ECX + 3) = 0;
-  in_ECX[2] = vftable;
-  if (param_1 == 0) {
+  *(undefined4 *)(this + 4) = 4;
+  *(undefined4 *)(this + 0x50) = 0;
+  *(undefined4 *)(this + 0x54) = 0x80000000;
+  this[0xc] = (UserIdentifier)0x0;
+  *(undefined ***)(this + 8) = vftable;
+  if (param_2 == 0) {
     puVar2 = (undefined4 *)0x0;
   }
   else {
-    puVar2 = (undefined4 *)(param_1 + 0x48);
+    puVar2 = (undefined4 *)(param_2 + 0x48);
   }
-  in_ECX[0x14] = *puVar2;
+  *(undefined4 *)(this + 0x50) = *puVar2;
   uVar1 = puVar2[1];
-  *(undefined1 *)(in_ECX + 3) = 0;
-  in_ECX[0x15] = uVar1;
-  *in_ECX = param_2;
+  this[0xc] = (UserIdentifier)0x0;
+  *(undefined4 *)(this + 0x54) = uVar1;
+  *(undefined4 *)this = param_3;
   return;
 }
 
@@ -5740,15 +5732,14 @@ void Obj_CtorInitF002(void *param_1,int *param_2,int param_3,bool param_4,bool p
 
 // 00635c10  Netlib::UserIdentifier::ctor_dtor
 
-void Netlib::UserIdentifier::ctor_dtor(void)
+void __thiscall Netlib::UserIdentifier::ctor_dtor(UserIdentifier *this)
 
 {
   undefined4 *puVar1;
-  int in_ECX;
   undefined1 uStack00000000;
   
-  if ((*(char *)(in_ECX + 0xa0) == '\0') && (*(char *)(in_ECX + 0xaa) == '\0')) {
-    *(int *)(in_ECX + 0x2e0) = *(int *)(in_ECX + 0x2e0) + 1;
+  if ((this[0xa0] == (UserIdentifier)0x0) && (this[0xaa] == (UserIdentifier)0x0)) {
+    *(int *)(this + 0x2e0) = *(int *)(this + 0x2e0) + 1;
     return;
   }
   puVar1 = (undefined4 *)(**(code **)(*DAT_0153caa8 + 0xc))(0x58,0x67);
@@ -5769,15 +5760,14 @@ void Netlib::UserIdentifier::ctor_dtor(void)
 
 // 00635ca0  Netlib::UserIdentifier::ctor_dtor
 
-void Netlib::UserIdentifier::ctor_dtor(void)
+void __thiscall Netlib::UserIdentifier::ctor_dtor(UserIdentifier *this)
 
 {
   undefined4 *puVar1;
-  int in_ECX;
   undefined1 uStack00000000;
   
-  if ((*(char *)(in_ECX + 0xa0) == '\0') && (*(char *)(in_ECX + 0xaa) == '\0')) {
-    *(int *)(in_ECX + 0x2e0) = *(int *)(in_ECX + 0x2e0) + -1;
+  if ((this[0xa0] == (UserIdentifier)0x0) && (this[0xaa] == (UserIdentifier)0x0)) {
+    *(int *)(this + 0x2e0) = *(int *)(this + 0x2e0) + -1;
     return;
   }
   puVar1 = (undefined4 *)(**(code **)(*DAT_0153caa8 + 0xc))(0x58,0x67);
@@ -5804,7 +5794,7 @@ void Netlib::UserIdentifier::ctor_dtor(void)
 void Session_ResetOrCreate(int param_1)
 
 {
-  int iVar1;
+  UserIdentifier *pUVar1;
   int in_ECX;
   undefined4 unaff_ESI;
   undefined1 auStackY_94 [128];
@@ -5824,9 +5814,9 @@ void Session_ResetOrCreate(int param_1)
     *(undefined1 *)(in_ECX + 0xc) = 0;
     return;
   }
-  iVar1 = (**(code **)(*DAT_0153caa8 + 0xc))(0x58,0x67);
-  if (iVar1 != 0) {
-    Netlib::UserIdentifier::ctor_dtor(unaff_ESI,0);
+  pUVar1 = (UserIdentifier *)(**(code **)(*DAT_0153caa8 + 0xc))(0x58,0x67);
+  if (pUVar1 != (UserIdentifier *)0x0) {
+    Netlib::UserIdentifier::ctor_dtor(pUVar1,unaff_ESI,0);
   }
   List_PushNodeAlloc_00635a30(auStackY_94 + 0x90);
   return;
@@ -5841,7 +5831,7 @@ void Session_ResetOrCreate(int param_1)
 void Netlib_ResetConnectionState(int param_1)
 
 {
-  int iVar1;
+  UserIdentifier *pUVar1;
   int in_ECX;
   undefined4 unaff_ESI;
   undefined1 auStackY_94 [128];
@@ -5861,9 +5851,9 @@ void Netlib_ResetConnectionState(int param_1)
     *(undefined1 *)(in_ECX + 0xc) = 0;
     return;
   }
-  iVar1 = (**(code **)(*DAT_0153caa8 + 0xc))(0x58,0x67);
-  if (iVar1 != 0) {
-    Netlib::UserIdentifier::ctor_dtor(unaff_ESI,1);
+  pUVar1 = (UserIdentifier *)(**(code **)(*DAT_0153caa8 + 0xc))(0x58,0x67);
+  if (pUVar1 != (UserIdentifier *)0x0) {
+    Netlib::UserIdentifier::ctor_dtor(pUVar1,unaff_ESI,1);
   }
   List_PushNodeAlloc_00635a30(auStackY_94 + 0x90);
   return;
@@ -5961,11 +5951,10 @@ void List_ClearAllWrap(void)
 
 // 00635f80  Netlib::UserIdentifier::ctor_dtor
 
-void Netlib::UserIdentifier::ctor_dtor(void)
+UserIdentifier * __thiscall Netlib::UserIdentifier::ctor_dtor(UserIdentifier *this)
 
 {
   uint uVar1;
-  undefined1 *in_ECX;
   undefined1 auStackY_9c [128];
   void *local_c;
   undefined1 *puStack_8;
@@ -5976,38 +5965,38 @@ void Netlib::UserIdentifier::ctor_dtor(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStackY_9c + 0x84);
   ExceptionList = &local_c;
-  *(undefined4 *)(in_ECX + 0x54) = 0x80000000;
-  *(undefined4 *)(in_ECX + 0x50) = 0;
-  in_ECX[0xc] = 0;
-  *(undefined ***)(in_ECX + 8) = vftable;
-  in_ECX[0x60] = 0;
-  *(undefined ***)(in_ECX + 0x5c) = KeyPair::vftable;
-  in_ECX[0xa0] = 1;
-  in_ECX[0xaa] = 1;
-  *(undefined4 *)(in_ECX + 0xbc) = 4;
-  *(undefined4 *)(in_ECX + 0xc0) = 3;
-  *(undefined4 *)(in_ECX + 0xc4) = 4;
-  in_ECX[0x114] = 1;
-  in_ECX[0xd4] = 0;
-  *(undefined ***)(in_ECX + 0xd0) = NetworkAddress::vftable;
-  *(undefined ***)(in_ECX + 0x13c) = KeyPair::vftable;
-  in_ECX[0x140] = 0;
-  in_ECX[0x180] = 1;
-  in_ECX[0x18a] = 1;
-  *(undefined ***)(in_ECX + 0x19c) = NetworkAddress::vftable;
-  in_ECX[0x1e0] = 1;
-  in_ECX[0x1a0] = 0;
-  *(undefined ***)(in_ECX + 0x210) = NetworkAddress::vftable;
-  in_ECX[0x254] = 1;
-  in_ECX[0x214] = 0;
-  *(undefined ***)(in_ECX + 0x27c) = KeyPair::vftable;
-  in_ECX[0x280] = 0;
-  in_ECX[0x2c0] = 1;
-  in_ECX[0x2ca] = 1;
-  *(undefined4 *)(in_ECX + 0x338) = 0;
-  *(undefined4 *)(in_ECX + 0x33c) = 0x80000000;
-  in_ECX[0x2f4] = 0;
-  *(undefined ***)(in_ECX + 0x2f0) = vftable;
+  *(undefined4 *)(this + 0x54) = 0x80000000;
+  *(undefined4 *)(this + 0x50) = 0;
+  this[0xc] = (UserIdentifier)0x0;
+  *(undefined ***)(this + 8) = vftable;
+  this[0x60] = (UserIdentifier)0x0;
+  *(undefined ***)(this + 0x5c) = KeyPair::vftable;
+  this[0xa0] = (UserIdentifier)0x1;
+  this[0xaa] = (UserIdentifier)0x1;
+  *(undefined4 *)(this + 0xbc) = 4;
+  *(undefined4 *)(this + 0xc0) = 3;
+  *(undefined4 *)(this + 0xc4) = 4;
+  this[0x114] = (UserIdentifier)0x1;
+  this[0xd4] = (UserIdentifier)0x0;
+  *(undefined ***)(this + 0xd0) = NetworkAddress::vftable;
+  *(undefined ***)(this + 0x13c) = KeyPair::vftable;
+  this[0x140] = (UserIdentifier)0x0;
+  this[0x180] = (UserIdentifier)0x1;
+  this[0x18a] = (UserIdentifier)0x1;
+  *(undefined ***)(this + 0x19c) = NetworkAddress::vftable;
+  this[0x1e0] = (UserIdentifier)0x1;
+  this[0x1a0] = (UserIdentifier)0x0;
+  *(undefined ***)(this + 0x210) = NetworkAddress::vftable;
+  this[0x254] = (UserIdentifier)0x1;
+  this[0x214] = (UserIdentifier)0x0;
+  *(undefined ***)(this + 0x27c) = KeyPair::vftable;
+  this[0x280] = (UserIdentifier)0x0;
+  this[0x2c0] = (UserIdentifier)0x1;
+  this[0x2ca] = (UserIdentifier)0x1;
+  *(undefined4 *)(this + 0x338) = 0;
+  *(undefined4 *)(this + 0x33c) = 0x80000000;
+  this[0x2f4] = (UserIdentifier)0x0;
+  *(undefined ***)(this + 0x2f0) = vftable;
   w_CreateEventA(uVar1);
   local_4 = 0;
   w_CreateEventA();
@@ -6021,19 +6010,19 @@ void Netlib::UserIdentifier::ctor_dtor(void)
   w_CreateEventA();
   local_4 = CONCAT31(local_4._1_3_,5);
   Ctor_InitListHead();
-  *(undefined4 *)(in_ECX + 0x2e4) = 0x10;
-  *(undefined4 *)(in_ECX + 0x2e8) = 0x10;
-  in_ECX[0x58] = 0;
-  in_ECX[0x59] = 0;
-  *in_ECX = 0;
-  *(undefined4 *)(in_ECX + 0x2e0) = 0;
-  *(undefined4 *)(in_ECX + 0x2dc) = 1;
-  *(undefined4 *)(in_ECX + 0x340) = 0;
-  *(undefined4 *)(in_ECX + 0x464) = 0;
-  *(undefined4 *)(in_ECX + 0x468) = 0;
-  in_ECX[0x20e] = 0;
+  *(undefined4 *)(this + 0x2e4) = 0x10;
+  *(undefined4 *)(this + 0x2e8) = 0x10;
+  this[0x58] = (UserIdentifier)0x0;
+  this[0x59] = (UserIdentifier)0x0;
+  *this = (UserIdentifier)0x0;
+  *(undefined4 *)(this + 0x2e0) = 0;
+  *(undefined4 *)(this + 0x2dc) = 1;
+  *(undefined4 *)(this + 0x340) = 0;
+  *(undefined4 *)(this + 0x464) = 0;
+  *(undefined4 *)(this + 0x468) = 0;
+  this[0x20e] = (UserIdentifier)0x0;
   ExceptionList = local_c;
-  return;
+  return this;
 }
 
 
@@ -7229,36 +7218,35 @@ void Stub_Empty(void)
 
 // 00637a00  Netlib::Moniker::ctor_dtor
 
-void Netlib::Moniker::ctor_dtor(undefined4 *param_1)
+void __thiscall Netlib::Moniker::ctor_dtor(Moniker *this,undefined4 *param_2)
 
 {
-  undefined4 *in_ECX;
   undefined4 *puVar1;
   int iVar2;
-  undefined4 *puVar3;
+  Moniker *pMVar3;
   
-  if (param_1 == (undefined4 *)0x0) {
+  if (param_2 == (undefined4 *)0x0) {
     puVar1 = (undefined4 *)0x0;
   }
   else {
-    puVar1 = param_1 + 0x12;
+    puVar1 = param_2 + 0x12;
   }
-  in_ECX[0x12] = *puVar1;
-  in_ECX[0x13] = puVar1[1];
-  *in_ECX = vftable;
+  *(undefined4 *)(this + 0x48) = *puVar1;
+  *(undefined4 *)(this + 0x4c) = puVar1[1];
+  *(undefined ***)this = vftable;
   iVar2 = 0x10;
-  puVar1 = param_1;
-  puVar3 = in_ECX;
+  puVar1 = param_2;
+  pMVar3 = this;
   while( true ) {
-    puVar3 = puVar3 + 1;
+    pMVar3 = pMVar3 + 4;
     puVar1 = puVar1 + 1;
     if (iVar2 == 0) break;
     iVar2 = iVar2 + -1;
-    *puVar3 = *puVar1;
+    *(undefined4 *)pMVar3 = *puVar1;
   }
-  *in_ECX = UserIdentifier::vftable;
-  in_ECX[0x14] = param_1[0x14];
-  in_ECX[0x15] = param_1[0x15];
+  *(undefined ***)this = UserIdentifier::vftable;
+  *(undefined4 *)(this + 0x50) = param_2[0x14];
+  *(undefined4 *)(this + 0x54) = param_2[0x15];
   return;
 }
 
@@ -7266,7 +7254,7 @@ void Netlib::Moniker::ctor_dtor(undefined4 *param_1)
 
 // 00637a50  Netlib::UserIdentifier::ctor_dtor
 
-void Netlib::UserIdentifier::ctor_dtor(int param_1,uint *param_2)
+void __thiscall Netlib::UserIdentifier::ctor_dtor(undefined4 param_1,int param_2,uint *param_3)
 
 {
   int iVar1;
@@ -7293,10 +7281,10 @@ void Netlib::UserIdentifier::ctor_dtor(int param_1,uint *param_2)
     if (iVar1 == 0) {
       iStack_c = local_5c;
       iStack_8 = iStack_58;
-      DyconetIdentifier::vf00_dup();
-      if ((*(int *)(param_1 + 0x48) == iStack_c) && (*(int *)(param_1 + 0x4c) == iStack_8)) {
+      DyconetIdentifier::vf00_dup((DyconetIdentifier *)&ppuStack_54);
+      if ((*(int *)(param_2 + 0x48) == iStack_c) && (*(int *)(param_2 + 0x4c) == iStack_8)) {
         cVar2 = '\x01';
-        *param_2 = uVar3;
+        *param_3 = uVar3;
       }
     }
     uVar3 = uVar3 + 1;
@@ -7309,38 +7297,38 @@ void Netlib::UserIdentifier::ctor_dtor(int param_1,uint *param_2)
 
 // 00637c70  Netlib::Moniker::ctor_dtor
 
-void Netlib::Moniker::ctor_dtor(undefined4 *param_1,undefined4 param_2,undefined4 param_3)
+void __thiscall
+Netlib::Moniker::ctor_dtor(Moniker *this,undefined4 *param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  undefined4 *in_ECX;
   undefined4 *puVar1;
   int iVar2;
-  undefined4 *puVar3;
+  Moniker *pMVar3;
   
-  if (param_1 == (undefined4 *)0x0) {
+  if (param_2 == (undefined4 *)0x0) {
     puVar1 = (undefined4 *)0x0;
   }
   else {
-    puVar1 = param_1 + 0x12;
+    puVar1 = param_2 + 0x12;
   }
-  in_ECX[0x12] = *puVar1;
-  in_ECX[0x13] = puVar1[1];
-  *in_ECX = vftable;
+  *(undefined4 *)(this + 0x48) = *puVar1;
+  *(undefined4 *)(this + 0x4c) = puVar1[1];
+  *(undefined ***)this = vftable;
   iVar2 = 0x10;
-  puVar1 = param_1;
-  puVar3 = in_ECX;
+  puVar1 = param_2;
+  pMVar3 = this;
   while( true ) {
-    puVar3 = puVar3 + 1;
+    pMVar3 = pMVar3 + 4;
     puVar1 = puVar1 + 1;
     if (iVar2 == 0) break;
     iVar2 = iVar2 + -1;
-    *puVar3 = *puVar1;
+    *(undefined4 *)pMVar3 = *puVar1;
   }
-  *in_ECX = UserIdentifier::vftable;
-  in_ECX[0x14] = param_1[0x14];
-  in_ECX[0x15] = param_1[0x15];
-  in_ECX[0x16] = param_3;
-  in_ECX[0x17] = param_2;
+  *(undefined ***)this = UserIdentifier::vftable;
+  *(undefined4 *)(this + 0x50) = param_2[0x14];
+  *(undefined4 *)(this + 0x54) = param_2[0x15];
+  *(undefined4 *)(this + 0x58) = param_4;
+  *(undefined4 *)(this + 0x5c) = param_3;
   return;
 }
 
@@ -7454,20 +7442,20 @@ void Netlib_CreateMonikerSlot(void)
 
 {
   int iVar1;
-  int iVar2;
+  Moniker *pMVar2;
   undefined4 uVar3;
   int in_ECX;
   undefined4 unaff_EBX;
   
   iVar1 = *(int *)(in_ECX + 0xbc);
-  iVar2 = (**(code **)(*DAT_0153caa8 + 0xc))(0x60,0x18);
-  if (iVar2 == 0) {
+  pMVar2 = (Moniker *)(**(code **)(*DAT_0153caa8 + 0xc))(0x60,0x18);
+  if (pMVar2 == (Moniker *)0x0) {
     *(undefined4 *)(iVar1 + 0x58) = 0;
     *(undefined4 *)(in_ECX + 0xbc) = 0;
     *(int *)(in_ECX + 0xc0) = *(int *)(in_ECX + 0xc0) + 1;
     return;
   }
-  uVar3 = Netlib::Moniker::ctor_dtor(unaff_EBX,iVar1,in_ECX + 0x60);
+  uVar3 = Netlib::Moniker::ctor_dtor(pMVar2,unaff_EBX,iVar1,in_ECX + 0x60);
   *(undefined4 *)(iVar1 + 0x58) = uVar3;
   *(undefined4 *)(in_ECX + 0xbc) = uVar3;
   *(int *)(in_ECX + 0xc0) = *(int *)(in_ECX + 0xc0) + 1;
@@ -7580,38 +7568,38 @@ void List_FreeAllNodes(void)
 
 // 00638250  Netlib::Moniker::ctor_dtor
 
-void Netlib::Moniker::ctor_dtor(undefined4 *param_1,undefined4 param_2,undefined4 param_3)
+void __thiscall
+Netlib::Moniker::ctor_dtor(Moniker *this,undefined4 *param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  undefined4 *in_ECX;
   undefined4 *puVar1;
   int iVar2;
-  undefined4 *puVar3;
+  Moniker *pMVar3;
   
-  if (param_1 == (undefined4 *)0x0) {
+  if (param_2 == (undefined4 *)0x0) {
     puVar1 = (undefined4 *)0x0;
   }
   else {
-    puVar1 = param_1 + 0x12;
+    puVar1 = param_2 + 0x12;
   }
-  in_ECX[0x12] = *puVar1;
-  in_ECX[0x13] = puVar1[1];
-  *in_ECX = vftable;
+  *(undefined4 *)(this + 0x48) = *puVar1;
+  *(undefined4 *)(this + 0x4c) = puVar1[1];
+  *(undefined ***)this = vftable;
   iVar2 = 0x10;
-  puVar1 = param_1;
-  puVar3 = in_ECX;
+  puVar1 = param_2;
+  pMVar3 = this;
   while( true ) {
-    puVar3 = puVar3 + 1;
+    pMVar3 = pMVar3 + 4;
     puVar1 = puVar1 + 1;
     if (iVar2 == 0) break;
     iVar2 = iVar2 + -1;
-    *puVar3 = *puVar1;
+    *(undefined4 *)pMVar3 = *puVar1;
   }
-  *in_ECX = UserIdentifier::vftable;
-  in_ECX[0x14] = param_1[0x14];
-  in_ECX[0x15] = param_1[0x15];
-  in_ECX[0x16] = param_3;
-  in_ECX[0x17] = param_2;
+  *(undefined ***)this = UserIdentifier::vftable;
+  *(undefined4 *)(this + 0x50) = param_2[0x14];
+  *(undefined4 *)(this + 0x54) = param_2[0x15];
+  *(undefined4 *)(this + 0x58) = param_4;
+  *(undefined4 *)(this + 0x5c) = param_3;
   return;
 }
 
@@ -7661,30 +7649,28 @@ void NetState_CopyFromPair
 
 // 00638370  Netlib::UserIdentifier::ctor_dtor
 
-void Netlib::UserIdentifier::ctor_dtor(void)
+void __thiscall Netlib::UserIdentifier::ctor_dtor(UserIdentifier *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[0x13] = 0x80000000;
-  in_ECX[0x12] = 0;
-  *(undefined1 *)(in_ECX + 1) = 0;
-  *in_ECX = vftable;
-  in_ECX[0x26] = 0;
-  in_ECX[0x27] = 0x80000000;
-  *(undefined1 *)(in_ECX + 0x15) = 0;
-  in_ECX[0x14] = vftable;
-  *(undefined1 *)(in_ECX + 0x29) = 0;
-  in_ECX[0x28] = KeyPair::vftable;
-  *(undefined1 *)(in_ECX + 0x39) = 1;
-  *(undefined1 *)((int)in_ECX + 0xee) = 1;
-  *(undefined1 *)(in_ECX + 0x41) = 0;
-  in_ECX[0x40] = NetworkTrunkPortAddress::vftable;
-  in_ECX[0x51] = NetworkAddress::vftable;
-  *(undefined1 *)(in_ECX + 0x62) = 1;
-  *(undefined1 *)(in_ECX + 0x52) = 0;
-  in_ECX[0x6c] = 4;
-  in_ECX[0x6d] = 0x80000000;
+  *(undefined4 *)(this + 0x4c) = 0x80000000;
+  *(undefined4 *)(this + 0x48) = 0;
+  this[4] = (UserIdentifier)0x0;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 0x98) = 0;
+  *(undefined4 *)(this + 0x9c) = 0x80000000;
+  this[0x54] = (UserIdentifier)0x0;
+  *(undefined ***)(this + 0x50) = vftable;
+  this[0xa4] = (UserIdentifier)0x0;
+  *(undefined ***)(this + 0xa0) = KeyPair::vftable;
+  this[0xe4] = (UserIdentifier)0x1;
+  this[0xee] = (UserIdentifier)0x1;
+  this[0x104] = (UserIdentifier)0x0;
+  *(undefined ***)(this + 0x100) = NetworkTrunkPortAddress::vftable;
+  *(undefined ***)(this + 0x144) = NetworkAddress::vftable;
+  this[0x188] = (UserIdentifier)0x1;
+  this[0x148] = (UserIdentifier)0x0;
+  *(undefined4 *)(this + 0x1b0) = 4;
+  *(undefined4 *)(this + 0x1b4) = 0x80000000;
   return;
 }
 
@@ -7708,7 +7694,7 @@ void Live_SetUserContext(void)
   undefined4 uStack_74;
   undefined1 local_70 [4];
   undefined1 auStack_6c [4];
-  undefined1 local_68 [80];
+  Moniker local_68 [80];
   undefined4 local_18;
   undefined4 local_14;
   uint local_10;
@@ -7727,10 +7713,10 @@ void Live_SetUserContext(void)
 LAB_00638517:
     if (*(int *)(in_ECX + 0x2c0) != 0) {
       uVar4 = *(undefined4 *)(in_ECX + 600);
-      Netlib::Moniker::ctor_dtor(uVar4);
+      Netlib::Moniker::ctor_dtor(local_68,uVar4);
       local_78 = 0;
       List_UnlinkNodeDecCount(local_70,uVar4);
-      cVar1 = Netlib::UserIdentifier::ctor_dtor(local_68,&local_78);
+      cVar1 = Netlib::UserIdentifier::ctor_dtor();
       if (cVar1 == '\0') {
         puVar5 = DAT_0153cbbc;
         if (DAT_0153cbbc == (undefined *)0x0) {
@@ -7823,7 +7809,7 @@ LAB_0063879f:
       uStack_74 = 0;
       Obj_CopyStateFromSource(uVar4);
       List_UnlinkAndFree(auStack_6c,uVar4);
-      cVar1 = Netlib::UserIdentifier::ctor_dtor(in_ECX + 0x2d0,&uStack_74);
+      cVar1 = Netlib::UserIdentifier::ctor_dtor();
       if (cVar1 == '\0') {
         puVar5 = DAT_0153cb8c;
         if (DAT_0153cb8c == (undefined *)0x0) {
@@ -8080,11 +8066,10 @@ LAB_00638d9d:
 
 // 00638dc0  Netlib::UserIdentifier::ctor_dtor
 
-void Netlib::UserIdentifier::ctor_dtor(uint param_1)
+void __thiscall Netlib::UserIdentifier::ctor_dtor(UserIdentifier *this,uint param_2)
 
 {
   int iVar1;
-  int *in_ECX;
   undefined4 local_280;
   undefined4 local_27c;
   undefined4 uStack_278;
@@ -8138,16 +8123,16 @@ void Netlib::UserIdentifier::ctor_dtor(uint param_1)
   
   local_4 = DAT_01106d90 ^ (uint)&local_280;
   if (*(uint *)(DAT_01279fd8 + 0x2d0) < 4) {
-    if (param_1 != *(uint *)(DAT_01279fd8 + 0x2d0)) {
-      (**(code **)(*in_ECX + 4))(param_1);
+    if (param_2 != *(uint *)(DAT_01279fd8 + 0x2d0)) {
+      (**(code **)(*(int *)this + 4))(param_2);
       goto LAB_00638ffc;
     }
   }
   else {
-    local_280 = param_1;
-    ctor_dtor(&local_280);
+    local_280 = param_2;
+    ctor_dtor(DAT_01279fd8,&local_280);
   }
-  iVar1 = Ordinal_5315(param_1,&local_27c);
+  iVar1 = Ordinal_5315(param_2,&local_27c);
   if (iVar1 == 0) {
     ppuStack_110 = vftable;
     ppuStack_1cc = vftable;
@@ -8155,7 +8140,7 @@ void Netlib::UserIdentifier::ctor_dtor(uint param_1)
     ppuStack_7c = NetworkAddress::vftable;
     uStack_180 = 0x80000000;
     uStack_c = 0x80000000;
-    *(undefined1 *)(in_ECX + 4) = 1;
+    this[0x10] = (UserIdentifier)0x1;
     uStack_10c = 0;
     uStack_184 = 0;
     uStack_1c8 = 0;
@@ -8168,7 +8153,7 @@ void Netlib::UserIdentifier::ctor_dtor(uint param_1)
     ppuStack_22c = KeyPair::vftable;
     uStack_c8 = local_280;
     uStack_c4 = local_27c;
-    DyconetIdentifier::vf00_dup();
+    DyconetIdentifier::vf00_dup((DyconetIdentifier *)&ppuStack_110);
     uStack_184 = uStack_278;
     uStack_180 = uStack_274;
     (*(code *)*ppuStack_1cc)();
@@ -8200,7 +8185,9 @@ LAB_00638ffc:
 
 // 00639030  Netlib::UserIdentifier::ctor_dtor
 
-void Netlib::UserIdentifier::ctor_dtor(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
+void __thiscall
+Netlib::UserIdentifier::ctor_dtor
+          (undefined4 param_1,undefined4 *param_2,undefined4 *param_3,undefined4 *param_4)
 
 {
   undefined4 *puVar1;
@@ -8214,21 +8201,21 @@ void Netlib::UserIdentifier::ctor_dtor(undefined4 *param_1,undefined4 *param_2,u
   uint local_4;
   
   local_4 = DAT_01106d90 ^ (uint)&local_5c;
-  if (param_1 == (undefined4 *)0x0) {
+  if (param_2 == (undefined4 *)0x0) {
     puVar1 = (undefined4 *)0x0;
   }
   else {
-    puVar1 = param_1 + 0x12;
+    puVar1 = param_2 + 0x12;
   }
   local_14 = *puVar1;
   local_10 = puVar1[1];
   puVar1 = local_58;
-  for (iVar2 = 0x10; param_1 = param_1 + 1, iVar2 != 0; iVar2 = iVar2 + -1) {
-    *puVar1 = *param_1;
+  for (iVar2 = 0x10; param_2 = param_2 + 1, iVar2 != 0; iVar2 = iVar2 + -1) {
+    *puVar1 = *param_2;
     puVar1 = puVar1 + 1;
   }
-  local_c = *param_2;
-  local_8 = *param_3;
+  local_c = *param_3;
+  local_8 = *param_4;
   local_5c = vftable;
   Netlib_CreateMonikerSlot(&local_5c);
   __security_check_cookie(local_4 ^ (uint)&local_5c);
@@ -8274,20 +8261,20 @@ void Session_AllocNetStateSlot(void)
 
 {
   int iVar1;
-  int iVar2;
+  Moniker *pMVar2;
   undefined4 uVar3;
   int in_ECX;
   undefined4 unaff_EBX;
   
   iVar1 = *(int *)(in_ECX + 0xbc);
-  iVar2 = (**(code **)(*DAT_0153caa8 + 0xc))(0x60,0x18);
-  if (iVar2 == 0) {
+  pMVar2 = (Moniker *)(**(code **)(*DAT_0153caa8 + 0xc))(0x60,0x18);
+  if (pMVar2 == (Moniker *)0x0) {
     *(undefined4 *)(iVar1 + 0x58) = 0;
     *(undefined4 *)(in_ECX + 0xbc) = 0;
     *(int *)(in_ECX + 0xc0) = *(int *)(in_ECX + 0xc0) + 1;
     return;
   }
-  uVar3 = Netlib::Moniker::ctor_dtor(unaff_EBX,iVar1,in_ECX + 0x60);
+  uVar3 = Netlib::Moniker::ctor_dtor(pMVar2,unaff_EBX,iVar1,in_ECX + 0x60);
   *(undefined4 *)(iVar1 + 0x58) = uVar3;
   *(undefined4 *)(in_ECX + 0xbc) = uVar3;
   *(int *)(in_ECX + 0xc0) = *(int *)(in_ECX + 0xc0) + 1;
@@ -8332,11 +8319,10 @@ void Tree_FindByKeyPair(int *param_1,int param_2)
 
 // 00639180  Netlib::UserIdentifier::ctor_dtor
 
-void Netlib::UserIdentifier::ctor_dtor(void)
+UserIdentifier * __thiscall Netlib::UserIdentifier::ctor_dtor(UserIdentifier *this)
 
 {
   uint uVar1;
-  undefined4 *in_ECX;
   undefined1 auStackY_a0 [128];
   void *local_c;
   undefined1 *puStack_8;
@@ -8347,66 +8333,66 @@ void Netlib::UserIdentifier::ctor_dtor(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStackY_a0 + 0x84);
   ExceptionList = &local_c;
-  *in_ECX = LiveConnection::vftable;
-  *(undefined1 *)(in_ECX + 2) = 0;
-  in_ECX[3] = 3;
-  *(undefined1 *)(in_ECX + 4) = 0;
-  ctor_dtor(uVar1);
-  *(undefined1 *)(in_ECX + 0x76) = 0;
+  *(undefined ***)this = LiveConnection::vftable;
+  this[8] = (UserIdentifier)0x0;
+  *(undefined4 *)(this + 0xc) = 3;
+  this[0x10] = (UserIdentifier)0x0;
+  ctor_dtor(this + 0x18,uVar1);
+  this[0x1d8] = (UserIdentifier)0x0;
   Flag_ClearByte();
-  in_ECX[0x92] = 0;
-  in_ECX[0x93] = 0x80000000;
-  *(undefined1 *)(in_ECX + 0x81) = 0;
-  in_ECX[0x80] = vftable;
-  in_ECX[0x94] = 0;
-  in_ECX[0x95] = 0;
-  in_ECX[0x96] = in_ECX + 0x98;
-  in_ECX[0x97] = 0;
-  in_ECX[0xaa] = 0;
-  in_ECX[0xab] = 0x80000000;
-  *(undefined1 *)(in_ECX + 0x99) = 0;
-  in_ECX[0x98] = vftable;
-  in_ECX[0xac] = 0;
-  in_ECX[0xad] = 0;
-  in_ECX[0xae] = 0;
-  in_ECX[0xaf] = in_ECX + 0x80;
-  in_ECX[0xb0] = 0;
-  *(undefined1 *)(in_ECX + 0xb2) = 0;
-  in_ECX[0xc6] = 0;
-  in_ECX[199] = 0x80000000;
+  *(undefined4 *)(this + 0x248) = 0;
+  *(undefined4 *)(this + 0x24c) = 0x80000000;
+  this[0x204] = (UserIdentifier)0x0;
+  *(undefined ***)(this + 0x200) = vftable;
+  *(undefined4 *)(this + 0x250) = 0;
+  *(undefined4 *)(this + 0x254) = 0;
+  *(UserIdentifier **)(this + 600) = this + 0x260;
+  *(undefined4 *)(this + 0x25c) = 0;
+  *(undefined4 *)(this + 0x2a8) = 0;
+  *(undefined4 *)(this + 0x2ac) = 0x80000000;
+  this[0x264] = (UserIdentifier)0x0;
+  *(undefined ***)(this + 0x260) = vftable;
+  *(undefined4 *)(this + 0x2b0) = 0;
+  *(undefined4 *)(this + 0x2b4) = 0;
+  *(undefined4 *)(this + 0x2b8) = 0;
+  *(UserIdentifier **)(this + 700) = this + 0x200;
+  *(undefined4 *)(this + 0x2c0) = 0;
+  this[0x2c8] = (UserIdentifier)0x0;
+  *(undefined4 *)(this + 0x318) = 0;
+  *(undefined4 *)(this + 0x31c) = 0x80000000;
   local_4 = 1;
-  *(undefined1 *)(in_ECX + 0xb5) = 0;
-  in_ECX[0xb4] = vftable;
-  in_ECX[200] = 0;
-  in_ECX[0xc9] = 0;
+  this[0x2d4] = (UserIdentifier)0x0;
+  *(undefined ***)(this + 0x2d0) = vftable;
+  *(undefined4 *)(this + 800) = 0;
+  *(undefined4 *)(this + 0x324) = 0;
   Flag_ClearByte();
-  in_ECX[0xe4] = 0;
-  in_ECX[0xe5] = 0x80000000;
-  *(undefined1 *)(in_ECX + 0xd3) = 0;
-  in_ECX[0xd2] = vftable;
-  in_ECX[0xe6] = 0;
-  in_ECX[0xe7] = 0;
-  in_ECX[0xe8] = in_ECX + 0xea;
-  in_ECX[0xe9] = 0;
-  in_ECX[0xfc] = 0;
-  in_ECX[0xfd] = 0x80000000;
-  in_ECX[0x101] = in_ECX + 0xd2;
-  *(undefined1 *)(in_ECX + 0xeb) = 0;
-  in_ECX[0xea] = vftable;
-  in_ECX[0xfe] = 0;
-  in_ECX[0xff] = 0;
-  in_ECX[0x100] = 0;
-  in_ECX[0x102] = 0;
-  DAT_0153cb1c = in_ECX;
+  *(undefined4 *)(this + 0x390) = 0;
+  *(undefined4 *)(this + 0x394) = 0x80000000;
+  this[0x34c] = (UserIdentifier)0x0;
+  *(undefined ***)(this + 0x348) = vftable;
+  *(undefined4 *)(this + 0x398) = 0;
+  *(undefined4 *)(this + 0x39c) = 0;
+  *(UserIdentifier **)(this + 0x3a0) = this + 0x3a8;
+  *(undefined4 *)(this + 0x3a4) = 0;
+  *(undefined4 *)(this + 0x3f0) = 0;
+  *(undefined4 *)(this + 0x3f4) = 0x80000000;
+  *(UserIdentifier **)(this + 0x404) = this + 0x348;
+  this[0x3ac] = (UserIdentifier)0x0;
+  *(undefined ***)(this + 0x3a8) = vftable;
+  *(undefined4 *)(this + 0x3f8) = 0;
+  *(undefined4 *)(this + 0x3fc) = 0;
+  *(undefined4 *)(this + 0x400) = 0;
+  *(undefined4 *)(this + 0x408) = 0;
+  DAT_0153cb1c = this;
   ExceptionList = local_c;
-  return;
+  return this;
 }
 
 
 
 // 006392d0  Netlib::LiveConnection::vf01
 
-void Netlib::LiveConnection::vf01(void)
+void __thiscall Netlib::LiveConnection::vf01(void)
 
 {
   return;
@@ -8416,11 +8402,10 @@ void Netlib::LiveConnection::vf01(void)
 
 // 006392e0  Netlib::LiveConnection::ctor_dtor
 
-void Netlib::LiveConnection::ctor_dtor(void)
+void __thiscall Netlib::LiveConnection::ctor_dtor(LiveConnection *this)
 
 {
   uint uVar1;
-  undefined4 *in_ECX;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
@@ -8430,7 +8415,7 @@ void Netlib::LiveConnection::ctor_dtor(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = vftable;
+  *(undefined ***)this = vftable;
   local_4 = 2;
   DAT_0153cb1c = 0;
   List_FreeAllNodes(uVar1);
@@ -8453,10 +8438,11 @@ void Netlib::LiveConnection::ctor_dtor(void)
 void Netlib_UserIdentifier_Init(undefined4 param_1,undefined4 param_2)
 
 {
+  UserIdentifier *in_ECX;
   undefined4 local_4;
   
   local_4 = 0x8001;
-  Netlib::UserIdentifier::ctor_dtor(param_1,&local_4,param_2);
+  Netlib::UserIdentifier::ctor_dtor(in_ECX,param_1,&local_4,param_2);
   return;
 }
 
@@ -8536,28 +8522,29 @@ void Net_ShutdownNotifications(void)
 
 // 00639630  Netlib::LiveConnection::vf00
 
-void Netlib::LiveConnection::vf00(byte param_1)
+LiveConnection * __thiscall Netlib::LiveConnection::vf00(LiveConnection *this,byte param_2)
 
 {
   ctor_dtor();
-  if ((param_1 & 1) != 0) {
-    Wrap_FreeWithAllocator();
+  if ((param_2 & 1) != 0) {
+    Wrap_FreeWithAllocator(this);
   }
-  return;
+  return this;
 }
 
 
 
 // 00639650  Netlib::UserIdentifier::ctor_dtor
 
-void Netlib::UserIdentifier::ctor_dtor(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
+void __thiscall
+Netlib::UserIdentifier::ctor_dtor
+          (UserIdentifier *this,undefined4 *param_2,undefined4 *param_3,undefined4 *param_4)
 
 {
   undefined4 uVar1;
   uint uVar2;
   undefined4 *puVar3;
   int *piVar4;
-  int in_ECX;
   int iVar5;
   undefined *puVar6;
   undefined4 local_70;
@@ -8579,25 +8566,25 @@ void Netlib::UserIdentifier::ctor_dtor(undefined4 *param_1,undefined4 *param_2,u
   local_10 = DAT_01106d90 ^ (uint)&local_70;
   uVar2 = DAT_01106d90 ^ (uint)(local_6c + -0x14);
   ExceptionList = &local_c;
-  if (param_1 == (undefined4 *)0x0) {
+  if (param_2 == (undefined4 *)0x0) {
     puVar3 = (undefined4 *)0x0;
   }
   else {
-    puVar3 = param_1 + 0x12;
+    puVar3 = param_2 + 0x12;
   }
   local_20 = *puVar3;
   local_1c = puVar3[1];
   puVar3 = local_64;
-  for (iVar5 = 0x10; param_1 = param_1 + 1, iVar5 != 0; iVar5 = iVar5 + -1) {
-    *puVar3 = *param_1;
+  for (iVar5 = 0x10; param_2 = param_2 + 1, iVar5 != 0; iVar5 = iVar5 + -1) {
+    *puVar3 = *param_2;
     puVar3 = puVar3 + 1;
   }
-  local_18 = *param_2;
-  uVar1 = *param_3;
+  local_18 = *param_3;
+  uVar1 = *param_4;
   local_68 = vftable;
   local_14 = uVar1;
   piVar4 = (int *)Tree_FindByKeyPair(local_6c,&local_68);
-  if (*piVar4 == in_ECX + 0x3a8) {
+  if ((UserIdentifier *)*piVar4 == this + 0x3a8) {
     Session_AllocNetStateSlot(&local_68);
     puVar6 = DAT_0153cbf4;
     if (DAT_0153cbf4 == (undefined *)0x0) {
@@ -8618,7 +8605,7 @@ void Netlib::UserIdentifier::ctor_dtor(undefined4 *param_1,undefined4 *param_2,u
     }
     if (*(int *)(*(int *)(puVar6 + 4) + 0x20c) <= *(int *)(puVar6 + 8)) {
       Log_FormatMessage(puVar6,"Added user property to queue, count now %d",
-                        *(undefined4 *)(in_ECX + 0x408));
+                        *(undefined4 *)(this + 0x408));
     }
   }
   else {
@@ -8668,23 +8655,76 @@ void Rng_Fill16Bytes(void)
 
 // 00639880  Netlib::KeyPair::vf00
 
-void Netlib::KeyPair::vf00(void)
+void __thiscall Netlib::KeyPair::vf00(KeyPair *this)
 
 {
-  int in_ECX;
+  undefined8 uVar1;
+  undefined8 uVar2;
+  uint uVar3;
+  uint uVar4;
+  uint uVar5;
+  undefined1 uVar6;
+  uint uVar7;
+  uint uVar8;
+  undefined1 uVar9;
+  uint uVar10;
+  undefined1 uVar11;
+  undefined1 uVar12;
+  uint uVar13;
+  uint uVar14;
+  uint uVar15;
+  uint uVar16;
+  uint uVar17;
+  uint uVar18;
+  uint uVar19;
+  uint uVar20;
   undefined8 local_14;
   undefined8 local_c;
   uint local_4;
   
   local_4 = DAT_01106d90 ^ (uint)&local_14;
-  if ((*(char *)(in_ECX + 0x44) == '\0') && (*(char *)(in_ECX + 0x4e) == '\0')) {
-    local_14 = *(undefined8 *)(in_ECX + 0x50);
-    local_c = *(undefined8 *)(in_ECX + 0x58);
-    w__vsnprintf_s();
+  if ((this[0x44] == (KeyPair)0x0) && (this[0x4e] == (KeyPair)0x0)) {
+    uVar3 = *(uint *)(this + 0x4a);
+    uVar4 = *(uint *)(this + 0x46);
+    uVar1 = *(undefined8 *)(this + 0x50);
+    uVar2 = *(undefined8 *)(this + 0x58);
+    local_c._4_4_ = (uint)((ulonglong)uVar2 >> 0x20);
+    uVar10 = local_c._4_4_;
+    uVar13 = local_c._4_4_ >> 0x18;
+    uVar14 = local_c._4_4_ >> 0x10;
+    local_c._4_1_ = (undefined1)((ulonglong)uVar2 >> 0x20);
+    uVar9 = local_c._4_1_;
+    local_c._0_4_ = (uint)uVar2;
+    uVar8 = (uint)local_c;
+    uVar15 = (uint)local_c >> 0x18;
+    uVar16 = (uint)local_c >> 0x10;
+    local_c._0_1_ = (undefined1)uVar2;
+    local_14._4_4_ = (uint)((ulonglong)uVar1 >> 0x20);
+    uVar7 = local_14._4_4_;
+    uVar17 = local_14._4_4_ >> 0x18;
+    uVar18 = local_14._4_4_ >> 0x10;
+    local_14._4_1_ = (undefined1)((ulonglong)uVar1 >> 0x20);
+    uVar6 = local_14._4_1_;
+    local_14._0_4_ = (uint)uVar1;
+    uVar5 = (uint)local_14;
+    uVar19 = (uint)local_14 >> 0x18;
+    uVar20 = (uint)local_14 >> 0x10;
+    local_14._0_1_ = (undefined1)uVar1;
+    uVar11 = (undefined1)local_14;
+    local_14 = uVar1;
+    uVar12 = (undefined1)local_c;
+    local_c = uVar2;
+    w__vsnprintf_s(this,
+                   "KP#%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x:%02x%02x%02x%02x%02x%02x%02x%02x"
+                   ,uVar11,uVar5 >> 8 & 0xff,uVar20 & 0xff,uVar19,uVar6,uVar7 >> 8 & 0xff,
+                   uVar18 & 0xff,uVar17,uVar12,uVar8 >> 8 & 0xff,uVar16 & 0xff,uVar15,uVar9,
+                   uVar10 >> 8 & 0xff,uVar14 & 0xff,uVar13,uVar4 & 0xff,uVar4 >> 8 & 0xff,
+                   uVar4 >> 0x10 & 0xff,uVar4 >> 0x18,uVar3 & 0xff,uVar3 >> 8 & 0xff,
+                   uVar3 >> 0x10 & 0xff,uVar3 >> 0x18);
     __security_check_cookie(local_4 ^ (uint)&local_14);
     return;
   }
-  w__vsnprintf_s();
+  w__vsnprintf_s(this,"KP#null");
   __security_check_cookie(local_4 ^ (uint)&local_14);
   return;
 }
@@ -8749,30 +8789,29 @@ void Stub_NoOp_006399f0(void)
 
 // 00639ad0  Netlib::Moniker::ctor_dtor
 
-void Netlib::Moniker::ctor_dtor(undefined1 *param_1)
+void __thiscall Netlib::Moniker::ctor_dtor(Moniker *this,Moniker *param_2)
 
 {
-  undefined1 *in_ECX;
   int iVar1;
-  undefined4 *puVar2;
-  undefined4 *puVar3;
+  Moniker *pMVar2;
+  Moniker *pMVar3;
   
-  *in_ECX = *param_1;
-  *(undefined4 *)(in_ECX + 4) = *(undefined4 *)(param_1 + 4);
-  *(undefined ***)(in_ECX + 8) = vftable;
-  puVar2 = (undefined4 *)(param_1 + 0xc);
-  puVar3 = (undefined4 *)(in_ECX + 0xc);
+  *this = *param_2;
+  *(undefined4 *)(this + 4) = *(undefined4 *)(param_2 + 4);
+  *(undefined ***)(this + 8) = vftable;
+  pMVar2 = param_2 + 0xc;
+  pMVar3 = this + 0xc;
   for (iVar1 = 0x10; iVar1 != 0; iVar1 = iVar1 + -1) {
-    *puVar3 = *puVar2;
-    puVar2 = puVar2 + 1;
-    puVar3 = puVar3 + 1;
+    *(undefined4 *)pMVar3 = *(undefined4 *)pMVar2;
+    pMVar2 = pMVar2 + 4;
+    pMVar3 = pMVar3 + 4;
   }
-  *(undefined ***)(in_ECX + 8) = KeyPair::vftable;
-  *(undefined8 *)(in_ECX + 0x4c) = *(undefined8 *)(param_1 + 0x4c);
-  *(undefined2 *)(in_ECX + 0x54) = *(undefined2 *)(param_1 + 0x54);
-  *(undefined8 *)(in_ECX + 0x56) = *(undefined8 *)(param_1 + 0x56);
-  *(undefined8 *)(in_ECX + 0x5e) = *(undefined8 *)(param_1 + 0x5e);
-  *(undefined2 *)(in_ECX + 0x66) = *(undefined2 *)(param_1 + 0x66);
+  *(undefined ***)(this + 8) = KeyPair::vftable;
+  *(undefined8 *)(this + 0x4c) = *(undefined8 *)(param_2 + 0x4c);
+  *(undefined2 *)(this + 0x54) = *(undefined2 *)(param_2 + 0x54);
+  *(undefined8 *)(this + 0x56) = *(undefined8 *)(param_2 + 0x56);
+  *(undefined8 *)(this + 0x5e) = *(undefined8 *)(param_2 + 0x5e);
+  *(undefined2 *)(this + 0x66) = *(undefined2 *)(param_2 + 0x66);
   return;
 }
 
@@ -8780,29 +8819,29 @@ void Netlib::Moniker::ctor_dtor(undefined1 *param_1)
 
 // 00639b70  Netlib::Moniker::ctor_dtor
 
-void Netlib::Moniker::ctor_dtor(undefined1 param_1,undefined4 param_2,undefined4 *param_3)
+void __thiscall
+Netlib::Moniker::ctor_dtor(Moniker *this,Moniker param_2,undefined4 param_3,undefined4 *param_4)
 
 {
-  undefined1 *in_ECX;
   int iVar1;
   undefined4 *puVar2;
-  undefined4 *puVar3;
+  Moniker *pMVar3;
   
-  *(undefined4 *)(in_ECX + 4) = param_2;
-  *in_ECX = param_1;
-  *(undefined ***)(in_ECX + 8) = vftable;
-  puVar3 = (undefined4 *)(in_ECX + 0xc);
-  puVar2 = param_3;
+  *(undefined4 *)(this + 4) = param_3;
+  *this = param_2;
+  *(undefined ***)(this + 8) = vftable;
+  pMVar3 = this + 0xc;
+  puVar2 = param_4;
   for (iVar1 = 0x10; puVar2 = puVar2 + 1, iVar1 != 0; iVar1 = iVar1 + -1) {
-    *puVar3 = *puVar2;
-    puVar3 = puVar3 + 1;
+    *(undefined4 *)pMVar3 = *puVar2;
+    pMVar3 = pMVar3 + 4;
   }
-  *(undefined ***)(in_ECX + 8) = KeyPair::vftable;
-  *(undefined8 *)(in_ECX + 0x4c) = *(undefined8 *)(param_3 + 0x11);
-  *(undefined2 *)(in_ECX + 0x54) = *(undefined2 *)(param_3 + 0x13);
-  *(undefined8 *)(in_ECX + 0x56) = *(undefined8 *)((int)param_3 + 0x4e);
-  *(undefined8 *)(in_ECX + 0x5e) = *(undefined8 *)((int)param_3 + 0x56);
-  *(undefined2 *)(in_ECX + 0x66) = *(undefined2 *)((int)param_3 + 0x5e);
+  *(undefined ***)(this + 8) = KeyPair::vftable;
+  *(undefined8 *)(this + 0x4c) = *(undefined8 *)(param_4 + 0x11);
+  *(undefined2 *)(this + 0x54) = *(undefined2 *)(param_4 + 0x13);
+  *(undefined8 *)(this + 0x56) = *(undefined8 *)((int)param_4 + 0x4e);
+  *(undefined8 *)(this + 0x5e) = *(undefined8 *)((int)param_4 + 0x56);
+  *(undefined2 *)(this + 0x66) = *(undefined2 *)((int)param_4 + 0x5e);
   return;
 }
 
@@ -9255,7 +9294,7 @@ void Moniker_Init(undefined4 param_1)
   else {
     *puVar2 = *unaff_retaddr;
     *(undefined2 *)(puVar2 + 1) = *(undefined2 *)(unaff_retaddr + 1);
-    Netlib::Moniker::ctor_dtor(param_1);
+    Netlib::Moniker::ctor_dtor((Moniker *)((int)puVar2 + 0xc),param_1);
     *(int *)((int)puVar2 + 0x74) = in_ECX + 0x7c;
     *(int *)(puVar2 + 0xf) = iVar1;
   }
@@ -9331,11 +9370,10 @@ bool List_ContainsKeyLocked(int param_1)
 
 // 0063a3a0  Netlib::KeyPair::ctor_dtor
 
-void Netlib::KeyPair::ctor_dtor(undefined4 param_1)
+void __thiscall Netlib::KeyPair::ctor_dtor(KeyPair *this,undefined4 param_2)
 
 {
-  int in_ECX;
-  int local_70;
+  KeyPair *local_70;
   undefined1 local_6c [4];
   undefined4 local_68;
   undefined **local_64;
@@ -9345,15 +9383,15 @@ void Netlib::KeyPair::ctor_dtor(undefined4 param_1)
   uint local_4;
   
   local_4 = DAT_01106d90 ^ (uint)&local_70;
-  List_FindByName(&local_70,param_1);
-  if (local_70 == in_ECX + 0x7c) {
+  List_FindByName(&local_70,param_2);
+  if (local_70 == this + 0x7c) {
     local_6c[0] = 0;
     local_68 = 0;
     local_60 = 0;
     local_20 = 1;
     local_16 = 1;
     local_64 = vftable;
-    Moniker_Init(&local_70,param_1,local_6c);
+    Moniker_Init(&local_70,param_2,local_6c);
   }
   __security_check_cookie(local_4 ^ (uint)&local_70);
   return;
@@ -9363,11 +9401,10 @@ void Netlib::KeyPair::ctor_dtor(undefined4 param_1)
 
 // 0063a420  Netlib::KeyPair::ctor_dtor
 
-void Netlib::KeyPair::ctor_dtor(void)
+KeyPair * __thiscall Netlib::KeyPair::ctor_dtor(KeyPair *this)
 
 {
   uint uVar1;
-  undefined1 *in_ECX;
   undefined1 auStackY_9c [128];
   void *local_c;
   undefined1 *puStack_8;
@@ -9377,30 +9414,30 @@ void Netlib::KeyPair::ctor_dtor(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStackY_9c + 0x84);
   ExceptionList = &local_c;
-  in_ECX[4] = 1;
-  in_ECX[0x10] = 0;
-  *(undefined4 *)(in_ECX + 0x14) = 0;
-  in_ECX[0x1c] = 0;
-  *(undefined ***)(in_ECX + 0x18) = vftable;
-  in_ECX[0x5c] = 1;
-  in_ECX[0x66] = 1;
-  *(undefined1 **)(in_ECX + 0x78) = in_ECX + 0x80;
-  *(undefined4 *)(in_ECX + 0x7c) = 0;
-  in_ECX[0x80] = 1;
-  in_ECX[0x8c] = 0;
-  *(undefined4 *)(in_ECX + 0x90) = 0;
-  in_ECX[0x98] = 0;
-  *(undefined ***)(in_ECX + 0x94) = vftable;
-  in_ECX[0xd8] = 1;
-  in_ECX[0xe2] = 1;
-  *(undefined4 *)(in_ECX + 0xf4) = 0;
-  *(undefined1 **)(in_ECX + 0xf8) = in_ECX + 4;
-  *(undefined4 *)(in_ECX + 0xfc) = 0;
+  this[4] = (KeyPair)0x1;
+  this[0x10] = (KeyPair)0x0;
+  *(undefined4 *)(this + 0x14) = 0;
+  this[0x1c] = (KeyPair)0x0;
+  *(undefined ***)(this + 0x18) = vftable;
+  this[0x5c] = (KeyPair)0x1;
+  this[0x66] = (KeyPair)0x1;
+  *(KeyPair **)(this + 0x78) = this + 0x80;
+  *(undefined4 *)(this + 0x7c) = 0;
+  this[0x80] = (KeyPair)0x1;
+  this[0x8c] = (KeyPair)0x0;
+  *(undefined4 *)(this + 0x90) = 0;
+  this[0x98] = (KeyPair)0x0;
+  *(undefined ***)(this + 0x94) = vftable;
+  this[0xd8] = (KeyPair)0x1;
+  this[0xe2] = (KeyPair)0x1;
+  *(undefined4 *)(this + 0xf4) = 0;
+  *(KeyPair **)(this + 0xf8) = this + 4;
+  *(undefined4 *)(this + 0xfc) = 0;
   local_4 = 0;
   ::w_InitializeCriticalSection(uVar1);
-  *in_ECX = 0;
+  *this = (KeyPair)0x0;
   ExceptionList = local_c;
-  return;
+  return this;
 }
 
 
@@ -9420,9 +9457,11 @@ bool KeyPairs_Register(undefined4 *param_1,undefined4 param_2)
   int in_ECX;
   undefined *puVar6;
   bool bVar7;
+  Moniker MStack_ee;
   bool local_ed;
-  int local_ec [3];
-  int local_e0 [53];
+  int local_e0;
+  Moniker local_dc [104];
+  Moniker local_74 [104];
   void *local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -9431,14 +9470,14 @@ bool KeyPairs_Register(undefined4 *param_1,undefined4 param_2)
   puStack_8 = &LAB_00e42188;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  CritSec_EnterWithTimestamp(DAT_01106d90 ^ (uint)(local_e0 + -8));
+  CritSec_EnterWithTimestamp(DAT_01106d90 ^ (uint)(local_dc + -0x24));
   puVar1 = param_1 + 0x11;
-  List_FindByName(local_e0,puVar1);
-  if (local_e0[0] != in_ECX + 0x80) {
-    iVar2 = *(int *)(local_e0[0] + 0x10) + 1;
+  List_FindByName(&local_e0,puVar1);
+  if (local_e0 != in_ECX + 0x80) {
+    iVar2 = *(int *)(local_e0 + 0x10) + 1;
     puVar4 = (undefined1 *)
-             Netlib::Moniker::ctor_dtor(*(undefined1 *)(local_e0[0] + 0xc),iVar2,param_1);
-    puVar5 = (undefined1 *)Netlib::KeyPair::ctor_dtor(puVar1);
+             Netlib::Moniker::ctor_dtor(local_74,*(undefined1 *)(local_e0 + 0xc),iVar2,param_1);
+    puVar5 = (undefined1 *)Netlib::KeyPair::ctor_dtor((KeyPair *)(in_ECX + 4),puVar1);
     *puVar5 = *puVar4;
     *(undefined4 *)(puVar5 + 4) = *(undefined4 *)(puVar4 + 4);
     puVar5[0xc] = 0;
@@ -9532,8 +9571,8 @@ bool KeyPairs_Register(undefined4 *param_1,undefined4 param_2)
       Log_FormatMessage(puVar6,"XNetRegisterKey %s",param_1 + 1);
     }
   }
-  uVar3 = Netlib::Moniker::ctor_dtor(param_2,1,param_1);
-  Netlib::KeyPair::ctor_dtor(puVar1);
+  uVar3 = Netlib::Moniker::ctor_dtor(local_dc,param_2,1,param_1);
+  Netlib::KeyPair::ctor_dtor((KeyPair *)(in_ECX + 4),puVar1);
   Record_CopyFromSource(uVar3);
   puVar6 = DAT_0153cc24;
   if (DAT_0153cc24 == (undefined *)0x0) {
@@ -9582,6 +9621,7 @@ void Net_UnregisterKeyLogged(undefined4 *param_1)
   undefined4 local_80;
   int local_7c;
   undefined4 local_78;
+  Moniker local_74 [104];
   void *local_c;
   undefined1 *puStack_8;
   int local_4;
@@ -9591,7 +9631,7 @@ void Net_UnregisterKeyLogged(undefined4 *param_1)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_7c = in_ECX + 0x100;
-  CritSec_EnterWithTimestamp(DAT_01106d90 ^ (int)register0x00000010 - 0x90U);
+  CritSec_EnterWithTimestamp(DAT_01106d90 ^ (uint)(local_74 + -0x1c));
   List_FindByName(&local_80,param_1 + 0x11);
   iVar5 = *(int *)(local_80 + 0x10) + -1;
   local_78 = CONCAT31(local_78._1_3_,*(char *)(local_80 + 0xc));
@@ -9680,8 +9720,8 @@ void Net_UnregisterKeyLogged(undefined4 *param_1)
     }
   }
   else {
-    puVar2 = (undefined1 *)Netlib::Moniker::ctor_dtor(local_78,iVar5,param_1);
-    puVar3 = (undefined1 *)Netlib::KeyPair::ctor_dtor(param_1 + 0x11);
+    puVar2 = (undefined1 *)Netlib::Moniker::ctor_dtor(local_74,local_78,iVar5,param_1);
+    puVar3 = (undefined1 *)Netlib::KeyPair::ctor_dtor((KeyPair *)(in_ECX + 4),param_1 + 0x11);
     *puVar3 = *puVar2;
     *(undefined4 *)(puVar3 + 4) = *(undefined4 *)(puVar2 + 4);
     puVar3[0xc] = 0;
@@ -9723,10 +9763,10 @@ void Net_UnregisterKeyLogged(undefined4 *param_1)
 
 // 0063aca0  sr::TreeOfLife::vf34_dup
 
-void sr::TreeOfLife::vf34_dup(undefined4 param_1)
+void __thiscall sr::TreeOfLife::vf34_dup(undefined4 param_1,undefined4 param_2)
 
 {
-  KeyPairs_Register(param_1,1);
+  KeyPairs_Register(param_2,1);
   return;
 }
 
@@ -9788,26 +9828,27 @@ void Session_FetchAndRegisterLocked(int param_1)
 
 // 0063ad80  Netlib::NetworkAddress::vf00
 
-void Netlib::NetworkAddress::vf00(void)
+void __thiscall Netlib::NetworkAddress::vf00(NetworkAddress *this)
 
 {
-  int in_ECX;
-  undefined1 *puStack_30;
+  NetworkAddress *pNStack_30;
   char *pcStack_2c;
-  undefined1 local_24 [20];
+  NetworkAddress local_24 [20];
   uint uStack_10;
   uint local_4;
   
   local_4 = DAT_01106d90 ^ (uint)local_24;
-  if (*(char *)(in_ECX + 0x44) == '\0') {
+  if (this[0x44] == (NetworkAddress)0x0) {
     pcStack_2c = (char *)0x20;
-    puStack_30 = local_24;
-    Ordinal_62(*(undefined4 *)(in_ECX + 0x46));
-    w__vsnprintf_s();
-    __security_check_cookie(uStack_10 ^ (uint)&puStack_30);
+    pNStack_30 = local_24;
+    Ordinal_62(*(undefined4 *)(this + 0x46));
+    w__vsnprintf_s(this,"NA#%02x%02x%02x%02x%02x%02x:%s",this[0x50],this[0x51],this[0x52],this[0x53]
+                   ,this[0x54],this[0x55],&pNStack_30);
+    __security_check_cookie(uStack_10 ^ (uint)&pNStack_30);
     return;
   }
   pcStack_2c = "NA#null";
+  pNStack_30 = this;
   w__vsnprintf_s();
   __security_check_cookie(local_4 ^ (uint)local_24);
   return;
@@ -9936,37 +9977,40 @@ void Serialize_WriteHeaderFields(int param_1)
 
 // 0063b020  Netlib::NetworkTrunkPortAddress::vf00
 
-void Netlib::NetworkTrunkPortAddress::vf00(void)
+void __thiscall Netlib::NetworkTrunkPortAddress::vf00(NetworkTrunkPortAddress *this)
 
 {
-  int in_ECX;
-  undefined1 *puStack_54;
+  uint unaff_ESI;
+  NetworkTrunkPortAddress *pNStack_54;
   char *pcStack_50;
   undefined8 local_48;
   undefined8 local_40;
   undefined8 local_38;
   undefined8 local_30;
   undefined4 local_28;
-  undefined1 local_24 [20];
+  NetworkTrunkPortAddress local_24 [20];
   uint uStack_10;
   uint local_4;
   
   local_4 = DAT_01106d90 ^ (uint)&local_48;
-  if (((*(char *)(in_ECX + 0x88) == '\0') && (*(uint *)(in_ECX + 0xb0) < 4)) &&
-     (*(int *)(in_ECX + 0xb4) != -0x80000000)) {
-    local_48 = *(undefined8 *)(in_ECX + 0x8a);
-    local_28 = *(undefined4 *)(in_ECX + 0xaa);
-    local_40 = *(undefined8 *)(in_ECX + 0x92);
+  if (((this[0x88] == (NetworkTrunkPortAddress)0x0) && (*(uint *)(this + 0xb0) < 4)) &&
+     (*(int *)(this + 0xb4) != -0x80000000)) {
+    local_48 = *(undefined8 *)(this + 0x8a);
+    local_28 = *(undefined4 *)(this + 0xaa);
+    local_40 = *(undefined8 *)(this + 0x92);
     pcStack_50 = (char *)0x20;
-    local_38 = *(undefined8 *)(in_ECX + 0x9a);
-    puStack_54 = local_24;
-    local_30 = *(undefined8 *)(in_ECX + 0xa2);
+    local_38 = *(undefined8 *)(this + 0x9a);
+    pNStack_54 = local_24;
+    local_30 = *(undefined8 *)(this + 0xa2);
     Ordinal_62((undefined4)local_48);
-    w__vsnprintf_s();
-    __security_check_cookie(uStack_10 ^ (uint)&puStack_54);
+    w__vsnprintf_s(this,"NTPA#%u:%u:%02x%02x%02x%02x%02x%02x:%s",*(undefined4 *)(this + 0xb0),
+                   *(undefined4 *)(this + 0xb4),unaff_ESI >> 0x10 & 0xff,unaff_ESI >> 0x18,
+                   (undefined1)local_48,local_48._1_1_,local_48._2_1_,local_48._3_1_,&local_30);
+    __security_check_cookie(uStack_10 ^ (uint)&pNStack_54);
     return;
   }
   pcStack_50 = "NTPA#null";
+  pNStack_54 = this;
   w__vsnprintf_s();
   __security_check_cookie(local_4 ^ (uint)&local_48);
   return;
@@ -10088,19 +10132,19 @@ void Flag_SetPendingTrue(void)
 
 // 0063b320  Netlib::Moniker::ctor_dtor
 
-void Netlib::Moniker::ctor_dtor
-               (int *param_1,undefined4 *param_2,undefined4 *param_3,undefined4 param_4)
+Moniker * __thiscall
+Netlib::Moniker::ctor_dtor
+          (Moniker *this,int *param_2,undefined4 *param_3,undefined4 *param_4,undefined4 param_5)
 
 {
   uint uVar1;
   undefined4 *puVar2;
   undefined4 uVar3;
   undefined4 uVar4;
-  undefined4 *in_ECX;
   int iVar5;
-  undefined4 *puVar6;
+  Moniker *pMVar6;
   undefined *puVar7;
-  undefined4 *puVar8;
+  Moniker *pMVar8;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
@@ -10111,45 +10155,45 @@ void Netlib::Moniker::ctor_dtor
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -0x12);
   ExceptionList = &local_c;
-  *in_ECX = LocalUser::vftable;
-  puVar8 = in_ECX + 2;
-  if (param_2 == (undefined4 *)0x0) {
+  *(undefined ***)this = LocalUser::vftable;
+  pMVar8 = this + 8;
+  if (param_3 == (undefined4 *)0x0) {
     puVar2 = (undefined4 *)0x0;
   }
   else {
-    puVar2 = param_2 + 0x12;
+    puVar2 = param_3 + 0x12;
   }
-  in_ECX[0x14] = *puVar2;
+  *(undefined4 *)(this + 0x50) = *puVar2;
   uVar3 = puVar2[1];
-  *puVar8 = vftable;
-  in_ECX[0x15] = uVar3;
-  puVar2 = in_ECX + 3;
-  for (iVar5 = 0x10; param_2 = param_2 + 1, iVar5 != 0; iVar5 = iVar5 + -1) {
-    *puVar2 = *param_2;
-    puVar2 = puVar2 + 1;
+  *(undefined ***)pMVar8 = vftable;
+  *(undefined4 *)(this + 0x54) = uVar3;
+  pMVar6 = this + 0xc;
+  for (iVar5 = 0x10; param_3 = param_3 + 1, iVar5 != 0; iVar5 = iVar5 + -1) {
+    *(undefined4 *)pMVar6 = *param_3;
+    pMVar6 = pMVar6 + 4;
   }
-  *puVar8 = UserIdentifier::vftable;
-  puVar2 = param_3;
-  puVar6 = in_ECX + 0x16;
+  *(undefined ***)pMVar8 = UserIdentifier::vftable;
+  puVar2 = param_4;
+  pMVar6 = this + 0x58;
   for (iVar5 = 0x10; iVar5 != 0; iVar5 = iVar5 + -1) {
-    *puVar6 = *puVar2;
+    *(undefined4 *)pMVar6 = *puVar2;
     puVar2 = puVar2 + 1;
-    puVar6 = puVar6 + 1;
+    pMVar6 = pMVar6 + 4;
   }
-  in_ECX[0x26] = 0x80000000;
+  *(undefined4 *)(this + 0x98) = 0x80000000;
   _eh_vector_constructor_iterator_
-            (in_ECX + 0x27,0x34,0x34,Wrap_FlagClearByte_A,(_func_void_void_ptr *)&LAB_0063b280);
+            (this + 0x9c,0x34,0x34,Wrap_FlagClearByte_A,(_func_void_void_ptr *)&LAB_0063b280);
   local_4 = 0;
   _eh_vector_constructor_iterator_
-            (in_ECX + 0x2cb,0x34,2,Wrap_FlagClearByte_B,(_func_void_void_ptr *)&LAB_0063b2a0);
-  iVar5 = *param_1;
-  in_ECX[0x2f1] = param_4;
+            (this + 0xb2c,0x34,2,Wrap_FlagClearByte_B,(_func_void_void_ptr *)&LAB_0063b2a0);
+  iVar5 = *param_2;
+  *(undefined4 *)(this + 0xbc4) = param_5;
   local_4._0_1_ = 1;
-  in_ECX[0x2e5] = iVar5;
+  *(int *)(this + 0xb94) = iVar5;
   Flag_ClearByte(uVar1);
-  in_ECX[0x2fa] = 0;
-  in_ECX[0x2fb] = 0x80000000;
-  (&DAT_0153cdc0)[*param_1] = in_ECX;
+  *(undefined4 *)(this + 0xbe8) = 0;
+  *(undefined4 *)(this + 0xbec) = 0x80000000;
+  (&DAT_0153cdc0)[*param_2] = this;
   local_4._0_1_ = 2;
   puVar7 = DAT_0153cde0;
   if (DAT_0153cde0 == (undefined *)0x0) {
@@ -10169,52 +10213,51 @@ void Netlib::Moniker::ctor_dtor
     ::w_LeaveCriticalSection();
   }
   if (*(int *)(*(int *)(puVar7 + 4) + 0x20c) <= *(int *)(puVar7 + 8)) {
-    if (*(char *)(in_ECX + 3) == '\0') {
-      (**(code **)*puVar8)();
+    if (this[0xc] == (Moniker)0x0) {
+      (*(code *)**(undefined4 **)pMVar8)();
     }
-    Log_FormatMessage(puVar7,"created %s %s %S",(&PTR_s_LUSRIX_0_010f5580)[in_ECX[0x2e5]],in_ECX + 3
-                      ,param_3);
+    Log_FormatMessage(puVar7,"created %s %s %S",(&PTR_s_LUSRIX_0_010f5580)[*(int *)(this + 0xb94)],
+                      this + 0xc,param_4);
   }
   iVar5 = 0;
-  puVar8 = in_ECX + 0x29;
+  pMVar8 = this + 0xa4;
   do {
     uVar3 = FUN_0077b6e0(iVar5);
     uVar4 = Map_EnumToStringId(iVar5);
-    puVar8[-2] = iVar5;
-    puVar8[-1] = uVar4;
-    *puVar8 = uVar3;
-    *(undefined1 *)(puVar8 + 10) = 0;
+    *(int *)(pMVar8 + -8) = iVar5;
+    *(undefined4 *)(pMVar8 + -4) = uVar4;
+    *(undefined4 *)pMVar8 = uVar3;
+    pMVar8[0x28] = (Moniker)0x0;
     iVar5 = iVar5 + 1;
-    puVar8 = puVar8 + 0xd;
+    pMVar8 = pMVar8 + 0x34;
   } while (iVar5 < 0x34);
-  *(undefined1 *)(in_ECX + 0x2e6) = 1;
+  this[0xb98] = (Moniker)0x1;
   iVar5 = 0;
-  puVar8 = in_ECX + 0x2cd;
+  pMVar8 = this + 0xb34;
   do {
     uVar3 = Stub_ReturnZero_0077b9f0(iVar5);
     uVar4 = Map_IndexToCode(iVar5);
-    puVar8[-2] = iVar5;
-    puVar8[-1] = uVar4;
-    *puVar8 = uVar3;
-    *(undefined1 *)(puVar8 + 10) = 0;
+    *(int *)(pMVar8 + -8) = iVar5;
+    *(undefined4 *)(pMVar8 + -4) = uVar4;
+    *(undefined4 *)pMVar8 = uVar3;
+    pMVar8[0x28] = (Moniker)0x0;
     iVar5 = iVar5 + 1;
-    puVar8 = puVar8 + 0xd;
+    pMVar8 = pMVar8 + 0x34;
   } while (iVar5 < 2);
-  *(undefined1 *)((int)in_ECX + 0xb99) = 1;
-  *(undefined1 *)(in_ECX + 0x2f0) = 1;
+  this[0xb99] = (Moniker)0x1;
+  this[0xbc0] = (Moniker)0x1;
   ExceptionList = local_c;
-  return;
+  return this;
 }
 
 
 
 // 0063b560  Netlib::LocalUser::ctor_dtor
 
-void Netlib::LocalUser::ctor_dtor(void)
+void __thiscall Netlib::LocalUser::ctor_dtor(LocalUser *this)
 
 {
   uint uVar1;
-  undefined4 *in_ECX;
   undefined *puVar2;
   undefined1 auStack_e [2];
   void *local_c;
@@ -10225,10 +10268,10 @@ void Netlib::LocalUser::ctor_dtor(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -0xe);
   ExceptionList = &local_c;
-  *in_ECX = vftable;
-  (&DAT_0153cdc0)[in_ECX[0x2e5]] = 0;
+  *(undefined ***)this = vftable;
+  (&DAT_0153cdc0)[*(int *)(this + 0xb94)] = 0;
   local_4 = 2;
-  if (*(char *)(in_ECX + 0x2f2) != '\0') {
+  if (this[0xbc8] != (LocalUser)0x0) {
     w_Ordinal_5254(uVar1);
   }
   puVar2 = DAT_0153cdf4;
@@ -10249,14 +10292,14 @@ void Netlib::LocalUser::ctor_dtor(void)
     ::w_LeaveCriticalSection();
   }
   if (*(int *)(*(int *)(puVar2 + 4) + 0x20c) <= *(int *)(puVar2 + 8)) {
-    Log_FormatMessage(puVar2,"deleted %s",(&PTR_s_LUSRIX_0_010f5580)[in_ECX[0x2e5]]);
+    Log_FormatMessage(puVar2,"deleted %s",(&PTR_s_LUSRIX_0_010f5580)[*(int *)(this + 0xb94)]);
   }
   local_4._0_1_ = 1;
   NoOp_EmptyFunction();
   local_4 = (uint)local_4._1_3_ << 8;
-  _eh_vector_destructor_iterator_(in_ECX + 0x2cb,0x34,2,(_func_void_void_ptr *)&LAB_0063b2a0);
+  _eh_vector_destructor_iterator_(this + 0xb2c,0x34,2,(_func_void_void_ptr *)&LAB_0063b2a0);
   local_4 = 0xffffffff;
-  _eh_vector_destructor_iterator_(in_ECX + 0x27,0x34,0x34,(_func_void_void_ptr *)&LAB_0063b280);
+  _eh_vector_destructor_iterator_(this + 0x9c,0x34,0x34,(_func_void_void_ptr *)&LAB_0063b280);
   ExceptionList = local_c;
   return;
 }
@@ -10438,14 +10481,14 @@ void UserCtx_SetLiveContext(undefined4 *param_1)
 
 // 0063ba40  Netlib::LocalUser::vf00
 
-void Netlib::LocalUser::vf00(byte param_1)
+LocalUser * __thiscall Netlib::LocalUser::vf00(LocalUser *this,byte param_2)
 
 {
   ctor_dtor();
-  if ((param_1 & 1) != 0) {
-    Wrap_FreeWithAllocator();
+  if ((param_2 & 1) != 0) {
+    Wrap_FreeWithAllocator(this);
   }
-  return;
+  return this;
 }
 
 
@@ -10729,12 +10772,10 @@ void Net_UpdateTimers(void)
 
 // 0063c2a0  Netlib::AbstractMessageClass::ctor_dtor
 
-void Netlib::AbstractMessageClass::ctor_dtor(void)
+void __thiscall Netlib::AbstractMessageClass::ctor_dtor(AbstractMessageClass *this)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = vftable;
+  *(undefined ***)this = vftable;
   Notify_SendCode13IfSet();
   return;
 }
@@ -10743,7 +10784,7 @@ void Netlib::AbstractMessageClass::ctor_dtor(void)
 
 // 0063c2b0  Netlib::AbstractMessageClass::vf01
 
-undefined4 Netlib::AbstractMessageClass::vf01(void)
+undefined4 __thiscall Netlib::AbstractMessageClass::vf01(void)
 
 {
   return 0;
@@ -10753,7 +10794,7 @@ undefined4 Netlib::AbstractMessageClass::vf01(void)
 
 // 0063c2c0  Netlib::AbstractMessageClass::vf02
 
-undefined4 Netlib::AbstractMessageClass::vf02(void)
+undefined4 __thiscall Netlib::AbstractMessageClass::vf02(void)
 
 {
   return 0;
@@ -10763,61 +10804,58 @@ undefined4 Netlib::AbstractMessageClass::vf02(void)
 
 // 0063c2d0  Netlib::AbstractMessageClass::vf00
 
-void Netlib::AbstractMessageClass::vf00(byte param_1)
+AbstractMessageClass * __thiscall
+Netlib::AbstractMessageClass::vf00(AbstractMessageClass *this,byte param_2)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = vftable;
+  *(undefined ***)this = vftable;
   Notify_SendCode13IfSet();
-  if ((param_1 & 1) != 0) {
-    Wrap_FreeWithAllocator();
+  if ((param_2 & 1) != 0) {
+    Wrap_FreeWithAllocator(this);
   }
-  return;
+  return this;
 }
 
 
 
 // 0063c330  Netlib::Message::vf00
 
-undefined4 Netlib::Message::vf00(void)
+undefined4 __thiscall Netlib::Message::vf00(Message *this)
 
 {
-  int in_ECX;
-  
-  return *(undefined4 *)(*(int *)(in_ECX + 4) + 0xc);
+  return *(undefined4 *)(*(int *)(this + 4) + 0xc);
 }
 
 
 
 // 0063c950  Netlib::Moniker::ctor_dtor
 
-void Netlib::Moniker::ctor_dtor(undefined4 *param_1)
+void __thiscall Netlib::Moniker::ctor_dtor(Moniker *this,undefined4 *param_2)
 
 {
-  undefined4 *in_ECX;
   undefined4 *puVar1;
   int iVar2;
+  Moniker *pMVar3;
   
-  if (param_1 == (undefined4 *)0x0) {
+  if (param_2 == (undefined4 *)0x0) {
     puVar1 = (undefined4 *)0x0;
   }
   else {
-    puVar1 = param_1 + 0x12;
+    puVar1 = param_2 + 0x12;
   }
-  in_ECX[0x12] = *puVar1;
-  in_ECX[0x13] = puVar1[1];
-  *in_ECX = vftable;
+  *(undefined4 *)(this + 0x48) = *puVar1;
+  *(undefined4 *)(this + 0x4c) = puVar1[1];
+  *(undefined ***)this = vftable;
   iVar2 = 0x10;
-  puVar1 = in_ECX;
+  pMVar3 = this;
   while( true ) {
-    puVar1 = puVar1 + 1;
-    param_1 = param_1 + 1;
+    pMVar3 = pMVar3 + 4;
+    param_2 = param_2 + 1;
     if (iVar2 == 0) break;
     iVar2 = iVar2 + -1;
-    *puVar1 = *param_1;
+    *(undefined4 *)pMVar3 = *param_2;
   }
-  *in_ECX = DyconetConnectionIdentifier::vftable;
+  *(undefined ***)this = DyconetConnectionIdentifier::vftable;
   return;
 }
 
@@ -10925,14 +10963,13 @@ void Wrap_0062ed70(int param_1)
 
 // 0063d000  Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor
 
-void Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor(void)
+void __thiscall
+Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor(DyconetHiveTransactionRequestMessage *this)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = vftable;
-  if ((undefined4 *)in_ECX[4] != (undefined4 *)0x0) {
-    (*(code *)**(undefined4 **)in_ECX[4])(1);
+  *(undefined ***)this = vftable;
+  if (*(undefined4 **)(this + 0x10) != (undefined4 *)0x0) {
+    (**(code **)**(undefined4 **)(this + 0x10))(1);
   }
   return;
 }
@@ -11014,11 +11051,10 @@ void Audio_RenderTick(void)
 
 // 0063d080  Netlib::DyconetConnection::ctor_dtor
 
-void Netlib::DyconetConnection::ctor_dtor(void)
+void __thiscall Netlib::DyconetConnection::ctor_dtor(DyconetConnection *this)
 
 {
   uint uVar1;
-  undefined4 *in_ECX;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
@@ -11028,7 +11064,7 @@ void Netlib::DyconetConnection::ctor_dtor(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = vftable;
+  *(undefined ***)this = vftable;
   local_4 = 1;
   Stub_NoOp4(uVar1);
   local_4 = local_4 & 0xffffff00;
@@ -11043,7 +11079,7 @@ void Netlib::DyconetConnection::ctor_dtor(void)
 
 // 0063d100  Netlib::DyconetConnection::vf04
 
-void Netlib::DyconetConnection::vf04(void)
+void __thiscall Netlib::DyconetConnection::vf04(void)
 
 {
   return;
@@ -11053,7 +11089,7 @@ void Netlib::DyconetConnection::vf04(void)
 
 // 0063d110  Netlib::DyconetConnection::vf07
 
-undefined4 Netlib::DyconetConnection::vf07(void)
+undefined4 __thiscall Netlib::DyconetConnection::vf07(void)
 
 {
   return 0;
@@ -11063,7 +11099,7 @@ undefined4 Netlib::DyconetConnection::vf07(void)
 
 // 0063d120  Netlib::DyconetConnection::vf08
 
-undefined1 Netlib::DyconetConnection::vf08(void)
+undefined1 __thiscall Netlib::DyconetConnection::vf08(void)
 
 {
   return 0;
@@ -11073,7 +11109,7 @@ undefined1 Netlib::DyconetConnection::vf08(void)
 
 // 0063d130  Netlib::DyconetConnection::vf09
 
-undefined4 Netlib::DyconetConnection::vf09(void)
+undefined4 __thiscall Netlib::DyconetConnection::vf09(void)
 
 {
   return 320000;
@@ -11083,17 +11119,17 @@ undefined4 Netlib::DyconetConnection::vf09(void)
 
 // 0063d140  Netlib::DyconetConnection::vf0A
 
-bool Netlib::DyconetConnection::vf0A(int param_1)
+bool __thiscall Netlib::DyconetConnection::vf0A(undefined4 param_1,int param_2)
 
 {
-  return param_1 != 0;
+  return param_2 != 0;
 }
 
 
 
 // 0063d150  Netlib::DyconetConnection::vf14
 
-undefined1 Netlib::DyconetConnection::vf14(void)
+undefined1 __thiscall Netlib::DyconetConnection::vf14(void)
 
 {
   return 0;
@@ -11103,7 +11139,7 @@ undefined1 Netlib::DyconetConnection::vf14(void)
 
 // 0063d160  Netlib::DyconetConnection::vf19
 
-void Netlib::DyconetConnection::vf19(void)
+void __thiscall Netlib::DyconetConnection::vf19(void)
 
 {
   return;
@@ -11113,7 +11149,7 @@ void Netlib::DyconetConnection::vf19(void)
 
 // 0063d170  Netlib::DyconetConnection::vf1A
 
-void Netlib::DyconetConnection::vf1A(void)
+void __thiscall Netlib::DyconetConnection::vf1A(void)
 
 {
   return;
@@ -11123,7 +11159,7 @@ void Netlib::DyconetConnection::vf1A(void)
 
 // 0063d180  Netlib::DyconetConnection::vf1B
 
-undefined1 Netlib::DyconetConnection::vf1B(void)
+undefined1 __thiscall Netlib::DyconetConnection::vf1B(void)
 
 {
   return 0;
@@ -11237,10 +11273,9 @@ void FUN_0063d230(void)
 
 // 0063d240  Netlib::DyconetConnection::vf0E
 
-void Netlib::DyconetConnection::vf0E(undefined4 *param_1)
+void __thiscall Netlib::DyconetConnection::vf0E(DyconetConnection *this,undefined4 *param_2)
 
 {
-  int in_ECX;
   undefined *puVar1;
   undefined4 local_c;
   undefined1 *puStack_8;
@@ -11268,10 +11303,10 @@ void Netlib::DyconetConnection::vf0E(undefined4 *param_1)
     ::w_LeaveCriticalSection();
   }
   if (*(int *)(*(int *)(puVar1 + 4) + 0x20c) <= *(int *)(puVar1 + 8)) {
-    if (*(char *)(param_1 + 1) == '\0') {
-      (**(code **)*param_1)();
+    if (*(char *)(param_2 + 1) == '\0') {
+      (**(code **)*param_2)();
     }
-    Log_FormatMessage(puVar1,"%s: added member %s",*(undefined4 *)(in_ECX + 0x6f8),param_1 + 1);
+    Log_FormatMessage(puVar1,"%s: added member %s",*(undefined4 *)(this + 0x6f8),param_2 + 1);
   }
   ExceptionList = local_c;
   return;
@@ -11281,10 +11316,9 @@ void Netlib::DyconetConnection::vf0E(undefined4 *param_1)
 
 // 0063d320  Netlib::DyconetConnection::vf0F
 
-void Netlib::DyconetConnection::vf0F(undefined4 *param_1)
+void __thiscall Netlib::DyconetConnection::vf0F(DyconetConnection *this,undefined4 *param_2)
 
 {
-  int in_ECX;
   undefined *puVar1;
   undefined4 local_c;
   undefined1 *puStack_8;
@@ -11312,10 +11346,10 @@ void Netlib::DyconetConnection::vf0F(undefined4 *param_1)
     ::w_LeaveCriticalSection();
   }
   if (*(int *)(*(int *)(puVar1 + 4) + 0x20c) <= *(int *)(puVar1 + 8)) {
-    if (*(char *)(param_1 + 1) == '\0') {
-      (**(code **)*param_1)();
+    if (*(char *)(param_2 + 1) == '\0') {
+      (**(code **)*param_2)();
     }
-    Log_FormatMessage(puVar1,"%s: removed member %s",*(undefined4 *)(in_ECX + 0x6f8),param_1 + 1);
+    Log_FormatMessage(puVar1,"%s: removed member %s",*(undefined4 *)(this + 0x6f8),param_2 + 1);
   }
   ExceptionList = local_c;
   return;
@@ -11351,7 +11385,7 @@ void Stub_Empty_0063d410(void)
 
 // 0063d460  Netlib::DyconetConnection::vf10
 
-void Netlib::DyconetConnection::vf10(void)
+void __thiscall Netlib::DyconetConnection::vf10(void)
 
 {
   return;
@@ -11361,7 +11395,7 @@ void Netlib::DyconetConnection::vf10(void)
 
 // 0063d470  Netlib::DyconetConnection::vf11
 
-void Netlib::DyconetConnection::vf11(void)
+void __thiscall Netlib::DyconetConnection::vf11(void)
 
 {
   return;
@@ -12171,31 +12205,31 @@ uint Obj_CompareField44(int param_1)
 
 // 0063ea70  Netlib::Moniker::ctor_dtor
 
-void Netlib::Moniker::ctor_dtor(undefined4 *param_1)
+void __thiscall Netlib::Moniker::ctor_dtor(Moniker *this,undefined4 *param_2)
 
 {
-  undefined4 *in_ECX;
   undefined4 *puVar1;
   int iVar2;
+  Moniker *pMVar3;
   
-  if (param_1 == (undefined4 *)0x0) {
+  if (param_2 == (undefined4 *)0x0) {
     puVar1 = (undefined4 *)0x0;
   }
   else {
-    puVar1 = param_1 + 0x11;
+    puVar1 = param_2 + 0x11;
   }
-  in_ECX[0x11] = *puVar1;
-  *in_ECX = vftable;
+  *(undefined4 *)(this + 0x44) = *puVar1;
+  *(undefined ***)this = vftable;
   iVar2 = 0x10;
-  puVar1 = in_ECX;
+  pMVar3 = this;
   while( true ) {
-    puVar1 = puVar1 + 1;
-    param_1 = param_1 + 1;
+    pMVar3 = pMVar3 + 4;
+    param_2 = param_2 + 1;
     if (iVar2 == 0) break;
     iVar2 = iVar2 + -1;
-    *puVar1 = *param_1;
+    *(undefined4 *)pMVar3 = *param_2;
   }
-  *in_ECX = DyconetConnectionIndex::vftable;
+  *(undefined ***)this = DyconetConnectionIndex::vftable;
   return;
 }
 
@@ -12203,7 +12237,7 @@ void Netlib::Moniker::ctor_dtor(undefined4 *param_1)
 
 // 0063eb80  Netlib::MessengerMessage::vf01
 
-void Netlib::MessengerMessage::vf01(void)
+void __thiscall Netlib::MessengerMessage::vf01(void)
 
 {
   return;
@@ -12274,12 +12308,10 @@ undefined4 Obj_CompareSessionRecords(int param_1)
 
 // 0063eda0  Netlib::DyconetConnection::vf02
 
-void Netlib::DyconetConnection::vf02(void)
+void __thiscall Netlib::DyconetConnection::vf02(DyconetConnection *this)
 
 {
-  int in_ECX;
-  
-  *(undefined4 *)(in_ECX + 0x78) = 0x16;
+  *(undefined4 *)(this + 0x78) = 0x16;
   return;
 }
 
@@ -12287,17 +12319,15 @@ void Netlib::DyconetConnection::vf02(void)
 
 // 0063eee0  Netlib::DyconetMessengerMessage::vf04
 
-void Netlib::DyconetMessengerMessage::vf04(int param_1)
+void __thiscall Netlib::DyconetMessengerMessage::vf04(DyconetMessengerMessage *this,int param_2)
 
 {
-  int in_ECX;
-  
-  MessengerMessage::vf04(param_1);
-  if (*(int *)(param_1 + 4) == 2) {
-    Msg_ReadFlagThen8Bits(in_ECX + 0x68);
+  MessengerMessage::vf04((MessengerMessage *)this,param_2);
+  if (*(int *)(param_2 + 4) == 2) {
+    Msg_ReadFlagThen8Bits(this + 0x68);
     return;
   }
-  Bitstream_WriteHeader9(in_ECX + 0x68);
+  Bitstream_WriteHeader9(this + 0x68);
   return;
 }
 
@@ -12305,115 +12335,115 @@ void Netlib::DyconetMessengerMessage::vf04(int param_1)
 
 // 0063ef50  Netlib::Moniker::ctor_dtor
 
-void Netlib::Moniker::ctor_dtor(undefined4 *param_1)
+Moniker * __thiscall Netlib::Moniker::ctor_dtor(Moniker *this,undefined4 *param_2)
 
 {
-  undefined4 *in_ECX;
   int iVar1;
   undefined4 *puVar2;
-  undefined4 *puVar3;
+  Moniker *pMVar3;
   
-  *in_ECX = vftable;
+  *(undefined ***)this = vftable;
   iVar1 = 0x10;
-  puVar2 = param_1;
-  puVar3 = in_ECX;
+  puVar2 = param_2;
+  pMVar3 = this;
   while( true ) {
-    puVar3 = puVar3 + 1;
+    pMVar3 = pMVar3 + 4;
     puVar2 = puVar2 + 1;
     if (iVar1 == 0) break;
     iVar1 = iVar1 + -1;
-    *puVar3 = *puVar2;
+    *(undefined4 *)pMVar3 = *puVar2;
   }
-  *in_ECX = NetworkTrunkPortAddress::vftable;
-  ctor_dtor(param_1 + 0x11);
-  in_ECX[0x2c] = param_1[0x2c];
-  in_ECX[0x2d] = param_1[0x2d];
-  return;
+  *(undefined ***)this = NetworkTrunkPortAddress::vftable;
+  ctor_dtor(this + 0x44,param_2 + 0x11);
+  *(undefined4 *)(this + 0xb0) = param_2[0x2c];
+  *(undefined4 *)(this + 0xb4) = param_2[0x2d];
+  return this;
 }
 
 
 
 // 0063efa0  Netlib::Moniker::ctor_dtor
 
-void Netlib::Moniker::ctor_dtor(undefined8 *param_1,undefined4 *param_2,undefined4 param_3)
+Moniker * __thiscall
+Netlib::Moniker::ctor_dtor(Moniker *this,undefined8 *param_2,undefined4 *param_3,undefined4 param_4)
 
 {
   undefined4 uVar1;
   undefined4 *puVar2;
-  undefined4 *in_ECX;
   int iVar3;
+  Moniker *pMVar4;
   
-  in_ECX[1] = DAT_0153cec0;
+  *(undefined4 *)(this + 4) = DAT_0153cec0;
   puVar2 = (undefined4 *)0x0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0x80000000;
-  in_ECX[5] = 0x80000000;
-  in_ECX[4] = 0;
-  *(undefined1 *)(in_ECX + 7) = 0;
-  in_ECX[6] = PortAddress::vftable;
-  in_ECX[0x17] = 0x80000000;
-  in_ECX[0x19] = 0x80000000;
-  in_ECX[0x18] = 0;
-  *in_ECX = DyconetMessengerMessage::vftable;
-  *(undefined8 *)(in_ECX + 0x1a) = *param_1;
-  *(undefined2 *)(in_ECX + 0x1c) = *(undefined2 *)(param_1 + 1);
-  *in_ECX = DyconetLeaveRequestMessage::vftable;
-  if (param_2 != (undefined4 *)0x0) {
-    puVar2 = param_2 + 0x12;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0x80000000;
+  *(undefined4 *)(this + 0x14) = 0x80000000;
+  *(undefined4 *)(this + 0x10) = 0;
+  this[0x1c] = (Moniker)0x0;
+  *(undefined ***)(this + 0x18) = PortAddress::vftable;
+  *(undefined4 *)(this + 0x5c) = 0x80000000;
+  *(undefined4 *)(this + 100) = 0x80000000;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined ***)this = DyconetMessengerMessage::vftable;
+  *(undefined8 *)(this + 0x68) = *param_2;
+  *(undefined2 *)(this + 0x70) = *(undefined2 *)(param_2 + 1);
+  *(undefined ***)this = DyconetLeaveRequestMessage::vftable;
+  if (param_3 != (undefined4 *)0x0) {
+    puVar2 = param_3 + 0x12;
   }
-  in_ECX[0x30] = *puVar2;
+  *(undefined4 *)(this + 0xc0) = *puVar2;
   uVar1 = puVar2[1];
-  in_ECX[0x1e] = vftable;
-  in_ECX[0x31] = uVar1;
-  puVar2 = in_ECX + 0x1f;
-  for (iVar3 = 0x10; param_2 = param_2 + 1, iVar3 != 0; iVar3 = iVar3 + -1) {
-    *puVar2 = *param_2;
-    puVar2 = puVar2 + 1;
+  *(undefined ***)(this + 0x78) = vftable;
+  *(undefined4 *)(this + 0xc4) = uVar1;
+  pMVar4 = this + 0x7c;
+  for (iVar3 = 0x10; param_3 = param_3 + 1, iVar3 != 0; iVar3 = iVar3 + -1) {
+    *(undefined4 *)pMVar4 = *param_3;
+    pMVar4 = pMVar4 + 4;
   }
-  in_ECX[0x1e] = DyconetConnectionIdentifier::vftable;
-  ctor_dtor(param_3);
-  return;
+  *(undefined ***)(this + 0x78) = DyconetConnectionIdentifier::vftable;
+  ctor_dtor(this + 200,param_4);
+  return this;
 }
 
 
 
 // 0063f0a0  Netlib::DyconetLeaveRequestMessage::vf04
 
-void Netlib::DyconetLeaveRequestMessage::vf04(int param_1)
+void __thiscall
+Netlib::DyconetLeaveRequestMessage::vf04(DyconetLeaveRequestMessage *this,int param_2)
 
 {
-  int iVar1;
-  int in_ECX;
+  DyconetLeaveRequestMessage *pDVar1;
   
-  MessengerMessage::vf04(param_1);
-  if (*(int *)(param_1 + 4) == 2) {
-    Msg_ReadFlagThen8Bits(in_ECX + 0x68);
+  MessengerMessage::vf04((MessengerMessage *)this,param_2);
+  if (*(int *)(param_2 + 4) == 2) {
+    Msg_ReadFlagThen8Bits(this + 0x68);
   }
   else {
-    Bitstream_WriteHeader9(in_ECX + 0x68);
+    Bitstream_WriteHeader9(this + 0x68);
   }
-  if (*(int *)(param_1 + 4) == 2) {
-    if (in_ECX == -0x78) {
+  if (*(int *)(param_2 + 4) == 2) {
+    if (this == (DyconetLeaveRequestMessage *)0xffffff88) {
       Bitstream_ReadU64(0);
     }
     else {
-      Bitstream_ReadU64(in_ECX + 0xc0);
+      Bitstream_ReadU64(this + 0xc0);
     }
   }
   else {
-    if (in_ECX == -0x78) {
-      iVar1 = 0;
+    if (this == (DyconetLeaveRequestMessage *)0xffffff88) {
+      pDVar1 = (DyconetLeaveRequestMessage *)0x0;
     }
     else {
-      iVar1 = in_ECX + 0xc0;
+      pDVar1 = this + 0xc0;
     }
-    Math_ShiftU64Pair(iVar1);
+    Math_ShiftU64Pair(pDVar1);
   }
-  if (*(int *)(param_1 + 4) == 2) {
-    Obj_ResetSubsystems(in_ECX + 200);
+  if (*(int *)(param_2 + 4) == 2) {
+    Obj_ResetSubsystems(this + 200);
     return;
   }
-  Obj_ResetSubobjects(in_ECX + 200);
+  Obj_ResetSubobjects(this + 200);
   return;
 }
 
@@ -12421,10 +12451,10 @@ void Netlib::DyconetLeaveRequestMessage::vf04(int param_1)
 
 // 0063f150  Netlib::DyconetLeaveRequestMessage::vf03
 
-void Netlib::DyconetLeaveRequestMessage::vf03(void)
+void __thiscall Netlib::DyconetLeaveRequestMessage::vf03(DyconetLeaveRequestMessage *this)
 
 {
-  (**(code **)(*DAT_0153caa8 + 0x10))();
+  (**(code **)(*DAT_0153caa8 + 0x10))(this,0x2a);
   return;
 }
 
@@ -12432,93 +12462,94 @@ void Netlib::DyconetLeaveRequestMessage::vf03(void)
 
 // 0063f170  Netlib::Moniker::ctor_dtor
 
-void Netlib::Moniker::ctor_dtor
-               (undefined8 *param_1,undefined4 *param_2,undefined4 param_3,undefined4 *param_4)
+Moniker * __thiscall
+Netlib::Moniker::ctor_dtor
+          (Moniker *this,undefined8 *param_2,undefined4 *param_3,undefined4 param_4,
+          undefined4 *param_5)
 
 {
   undefined4 uVar1;
   undefined4 *puVar2;
-  undefined4 *in_ECX;
   int iVar3;
+  Moniker *pMVar4;
   
-  in_ECX[1] = DAT_0153cec8;
+  *(undefined4 *)(this + 4) = DAT_0153cec8;
   puVar2 = (undefined4 *)0x0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0x80000000;
-  in_ECX[5] = 0x80000000;
-  in_ECX[4] = 0;
-  *(undefined1 *)(in_ECX + 7) = 0;
-  in_ECX[6] = PortAddress::vftable;
-  in_ECX[0x17] = 0x80000000;
-  in_ECX[0x19] = 0x80000000;
-  in_ECX[0x18] = 0;
-  *in_ECX = DyconetMessengerMessage::vftable;
-  *(undefined8 *)(in_ECX + 0x1a) = *param_1;
-  *(undefined2 *)(in_ECX + 0x1c) = *(undefined2 *)(param_1 + 1);
-  *in_ECX = DyconetBootMessage::vftable;
-  if (param_2 != (undefined4 *)0x0) {
-    puVar2 = param_2 + 0x12;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0x80000000;
+  *(undefined4 *)(this + 0x14) = 0x80000000;
+  *(undefined4 *)(this + 0x10) = 0;
+  this[0x1c] = (Moniker)0x0;
+  *(undefined ***)(this + 0x18) = PortAddress::vftable;
+  *(undefined4 *)(this + 0x5c) = 0x80000000;
+  *(undefined4 *)(this + 100) = 0x80000000;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined ***)this = DyconetMessengerMessage::vftable;
+  *(undefined8 *)(this + 0x68) = *param_2;
+  *(undefined2 *)(this + 0x70) = *(undefined2 *)(param_2 + 1);
+  *(undefined ***)this = DyconetBootMessage::vftable;
+  if (param_3 != (undefined4 *)0x0) {
+    puVar2 = param_3 + 0x12;
   }
-  in_ECX[0x30] = *puVar2;
+  *(undefined4 *)(this + 0xc0) = *puVar2;
   uVar1 = puVar2[1];
-  in_ECX[0x1e] = vftable;
-  in_ECX[0x31] = uVar1;
-  puVar2 = in_ECX + 0x1f;
-  for (iVar3 = 0x10; param_2 = param_2 + 1, iVar3 != 0; iVar3 = iVar3 + -1) {
-    *puVar2 = *param_2;
-    puVar2 = puVar2 + 1;
+  *(undefined ***)(this + 0x78) = vftable;
+  *(undefined4 *)(this + 0xc4) = uVar1;
+  pMVar4 = this + 0x7c;
+  for (iVar3 = 0x10; param_3 = param_3 + 1, iVar3 != 0; iVar3 = iVar3 + -1) {
+    *(undefined4 *)pMVar4 = *param_3;
+    pMVar4 = pMVar4 + 4;
   }
-  in_ECX[0x1e] = DyconetConnectionIdentifier::vftable;
-  ctor_dtor(param_3);
-  in_ECX[0x60] = *param_4;
-  return;
+  *(undefined ***)(this + 0x78) = DyconetConnectionIdentifier::vftable;
+  ctor_dtor(this + 200,param_4);
+  *(undefined4 *)(this + 0x180) = *param_5;
+  return this;
 }
 
 
 
 // 0063f250  Netlib::DyconetBootMessage::vf04
 
-void Netlib::DyconetBootMessage::vf04(int param_1)
+void __thiscall Netlib::DyconetBootMessage::vf04(DyconetBootMessage *this,int param_2)
 
 {
-  int iVar1;
-  int in_ECX;
+  DyconetBootMessage *pDVar1;
   
-  MessengerMessage::vf04(param_1);
-  if (*(int *)(param_1 + 4) == 2) {
-    Msg_ReadFlagThen8Bits(in_ECX + 0x68);
+  MessengerMessage::vf04((MessengerMessage *)this,param_2);
+  if (*(int *)(param_2 + 4) == 2) {
+    Msg_ReadFlagThen8Bits(this + 0x68);
   }
   else {
-    Bitstream_WriteHeader9(in_ECX + 0x68);
+    Bitstream_WriteHeader9(this + 0x68);
   }
-  if (*(int *)(param_1 + 4) == 2) {
-    if (in_ECX == -0x78) {
+  if (*(int *)(param_2 + 4) == 2) {
+    if (this == (DyconetBootMessage *)0xffffff88) {
       Bitstream_ReadU64(0);
     }
     else {
-      Bitstream_ReadU64(in_ECX + 0xc0);
+      Bitstream_ReadU64(this + 0xc0);
     }
   }
   else {
-    if (in_ECX == -0x78) {
-      iVar1 = 0;
+    if (this == (DyconetBootMessage *)0xffffff88) {
+      pDVar1 = (DyconetBootMessage *)0x0;
     }
     else {
-      iVar1 = in_ECX + 0xc0;
+      pDVar1 = this + 0xc0;
     }
-    Math_ShiftU64Pair(iVar1);
+    Math_ShiftU64Pair(pDVar1);
   }
-  if (*(int *)(param_1 + 4) == 2) {
-    Obj_ResetSubsystems(in_ECX + 200);
+  if (*(int *)(param_2 + 4) == 2) {
+    Obj_ResetSubsystems(this + 200);
   }
   else {
-    Obj_ResetSubobjects(in_ECX + 200);
+    Obj_ResetSubobjects(this + 200);
   }
-  if (*(int *)(param_1 + 4) == 2) {
-    BitStream_ReadBitsChecked(in_ECX + 0x180,3);
+  if (*(int *)(param_2 + 4) == 2) {
+    BitStream_ReadBitsChecked(this + 0x180,3);
     return;
   }
-  Bitstream_WriteBits(in_ECX + 0x180,3);
+  Bitstream_WriteBits(this + 0x180,3);
   return;
 }
 
@@ -12526,10 +12557,10 @@ void Netlib::DyconetBootMessage::vf04(int param_1)
 
 // 0063f320  Netlib::DyconetBootMessage::vf03
 
-void Netlib::DyconetBootMessage::vf03(void)
+void __thiscall Netlib::DyconetBootMessage::vf03(DyconetBootMessage *this)
 
 {
-  (**(code **)(*DAT_0153caa8 + 0x10))();
+  (**(code **)(*DAT_0153caa8 + 0x10))(this,0x2c);
   return;
 }
 
@@ -12537,41 +12568,43 @@ void Netlib::DyconetBootMessage::vf03(void)
 
 // 0063f340  Netlib::Moniker::ctor_dtor
 
-void Netlib::Moniker::ctor_dtor(undefined8 *param_1,undefined4 *param_2,undefined4 *param_3)
+void __thiscall
+Netlib::Moniker::ctor_dtor
+          (Moniker *this,undefined8 *param_2,undefined4 *param_3,undefined4 *param_4)
 
 {
-  undefined4 *in_ECX;
   undefined4 *puVar1;
   int iVar2;
+  Moniker *pMVar3;
   
-  in_ECX[1] = DAT_0153ced8;
+  *(undefined4 *)(this + 4) = DAT_0153ced8;
   puVar1 = (undefined4 *)0x0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0x80000000;
-  in_ECX[5] = 0x80000000;
-  in_ECX[4] = 0;
-  *(undefined1 *)(in_ECX + 7) = 0;
-  in_ECX[6] = PortAddress::vftable;
-  in_ECX[0x17] = 0x80000000;
-  in_ECX[0x19] = 0x80000000;
-  in_ECX[0x18] = 0;
-  *in_ECX = DyconetMessengerMessage::vftable;
-  *(undefined8 *)(in_ECX + 0x1a) = *param_1;
-  *(undefined2 *)(in_ECX + 0x1c) = *(undefined2 *)(param_1 + 1);
-  *in_ECX = DyconetRequestBootMessage::vftable;
-  if (param_2 != (undefined4 *)0x0) {
-    puVar1 = param_2 + 0x12;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0x80000000;
+  *(undefined4 *)(this + 0x14) = 0x80000000;
+  *(undefined4 *)(this + 0x10) = 0;
+  this[0x1c] = (Moniker)0x0;
+  *(undefined ***)(this + 0x18) = PortAddress::vftable;
+  *(undefined4 *)(this + 0x5c) = 0x80000000;
+  *(undefined4 *)(this + 100) = 0x80000000;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined ***)this = DyconetMessengerMessage::vftable;
+  *(undefined8 *)(this + 0x68) = *param_2;
+  *(undefined2 *)(this + 0x70) = *(undefined2 *)(param_2 + 1);
+  *(undefined ***)this = DyconetRequestBootMessage::vftable;
+  if (param_3 != (undefined4 *)0x0) {
+    puVar1 = param_3 + 0x12;
   }
-  in_ECX[0x30] = *puVar1;
-  in_ECX[0x31] = puVar1[1];
-  in_ECX[0x1e] = vftable;
-  puVar1 = in_ECX + 0x1f;
-  for (iVar2 = 0x10; param_2 = param_2 + 1, iVar2 != 0; iVar2 = iVar2 + -1) {
-    *puVar1 = *param_2;
-    puVar1 = puVar1 + 1;
+  *(undefined4 *)(this + 0xc0) = *puVar1;
+  *(undefined4 *)(this + 0xc4) = puVar1[1];
+  *(undefined ***)(this + 0x78) = vftable;
+  pMVar3 = this + 0x7c;
+  for (iVar2 = 0x10; param_3 = param_3 + 1, iVar2 != 0; iVar2 = iVar2 + -1) {
+    *(undefined4 *)pMVar3 = *param_3;
+    pMVar3 = pMVar3 + 4;
   }
-  in_ECX[0x1e] = DyconetConnectionIdentifier::vftable;
-  in_ECX[0x32] = *param_3;
+  *(undefined ***)(this + 0x78) = DyconetConnectionIdentifier::vftable;
+  *(undefined4 *)(this + 200) = *param_4;
   return;
 }
 
@@ -12579,41 +12612,40 @@ void Netlib::Moniker::ctor_dtor(undefined8 *param_1,undefined4 *param_2,undefine
 
 // 0063f3e0  Netlib::DyconetRequestBootMessage::vf04
 
-void Netlib::DyconetRequestBootMessage::vf04(int param_1)
+void __thiscall Netlib::DyconetRequestBootMessage::vf04(DyconetRequestBootMessage *this,int param_2)
 
 {
-  int iVar1;
-  int in_ECX;
+  DyconetRequestBootMessage *pDVar1;
   
-  MessengerMessage::vf04(param_1);
-  if (*(int *)(param_1 + 4) == 2) {
-    Msg_ReadFlagThen8Bits(in_ECX + 0x68);
+  MessengerMessage::vf04((MessengerMessage *)this,param_2);
+  if (*(int *)(param_2 + 4) == 2) {
+    Msg_ReadFlagThen8Bits(this + 0x68);
   }
   else {
-    Bitstream_WriteHeader9(in_ECX + 0x68);
+    Bitstream_WriteHeader9(this + 0x68);
   }
-  if (*(int *)(param_1 + 4) == 2) {
-    if (in_ECX == -0x78) {
+  if (*(int *)(param_2 + 4) == 2) {
+    if (this == (DyconetRequestBootMessage *)0xffffff88) {
       Bitstream_ReadU64(0);
     }
     else {
-      Bitstream_ReadU64(in_ECX + 0xc0);
+      Bitstream_ReadU64(this + 0xc0);
     }
   }
   else {
-    if (in_ECX == -0x78) {
-      iVar1 = 0;
+    if (this == (DyconetRequestBootMessage *)0xffffff88) {
+      pDVar1 = (DyconetRequestBootMessage *)0x0;
     }
     else {
-      iVar1 = in_ECX + 0xc0;
+      pDVar1 = this + 0xc0;
     }
-    Math_ShiftU64Pair(iVar1);
+    Math_ShiftU64Pair(pDVar1);
   }
-  if (*(int *)(param_1 + 4) == 2) {
-    BitStream_ReadBitsChecked(in_ECX + 200,3);
+  if (*(int *)(param_2 + 4) == 2) {
+    BitStream_ReadBitsChecked(this + 200,3);
     return;
   }
-  Bitstream_WriteBits(in_ECX + 200,3);
+  Bitstream_WriteBits(this + 200,3);
   return;
 }
 
@@ -12621,10 +12653,10 @@ void Netlib::DyconetRequestBootMessage::vf04(int param_1)
 
 // 0063f490  Netlib::DyconetRequestBootMessage::vf03
 
-void Netlib::DyconetRequestBootMessage::vf03(void)
+void __thiscall Netlib::DyconetRequestBootMessage::vf03(DyconetRequestBootMessage *this)
 
 {
-  (**(code **)(*DAT_0153caa8 + 0x10))();
+  (**(code **)(*DAT_0153caa8 + 0x10))(this,0x6c);
   return;
 }
 
@@ -12632,25 +12664,23 @@ void Netlib::DyconetRequestBootMessage::vf03(void)
 
 // 0063f4b0  Netlib::PortAddress::ctor_dtor
 
-void Netlib::PortAddress::ctor_dtor(undefined8 *param_1)
+void __thiscall Netlib::PortAddress::ctor_dtor(PortAddress *this,undefined8 *param_2)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = DAT_0153cecc;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0x80000000;
-  in_ECX[5] = 0x80000000;
-  in_ECX[4] = 0;
-  *(undefined1 *)(in_ECX + 7) = 0;
-  in_ECX[6] = vftable;
-  in_ECX[0x17] = 0x80000000;
-  in_ECX[0x19] = 0x80000000;
-  in_ECX[0x18] = 0;
-  *in_ECX = DyconetMessengerMessage::vftable;
-  *(undefined8 *)(in_ECX + 0x1a) = *param_1;
-  *(undefined2 *)(in_ECX + 0x1c) = *(undefined2 *)(param_1 + 1);
-  *in_ECX = DyconetTimeSyncRequestMessage::vftable;
+  *(undefined4 *)(this + 4) = DAT_0153cecc;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0x80000000;
+  *(undefined4 *)(this + 0x14) = 0x80000000;
+  *(undefined4 *)(this + 0x10) = 0;
+  this[0x1c] = (PortAddress)0x0;
+  *(undefined ***)(this + 0x18) = vftable;
+  *(undefined4 *)(this + 0x5c) = 0x80000000;
+  *(undefined4 *)(this + 100) = 0x80000000;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined ***)this = DyconetMessengerMessage::vftable;
+  *(undefined8 *)(this + 0x68) = *param_2;
+  *(undefined2 *)(this + 0x70) = *(undefined2 *)(param_2 + 1);
+  *(undefined ***)this = DyconetTimeSyncRequestMessage::vftable;
   return;
 }
 
@@ -12658,10 +12688,10 @@ void Netlib::PortAddress::ctor_dtor(undefined8 *param_1)
 
 // 0063f530  Netlib::DyconetTimeSyncRequestMessage::vf03
 
-void Netlib::DyconetTimeSyncRequestMessage::vf03(void)
+void __thiscall Netlib::DyconetTimeSyncRequestMessage::vf03(DyconetTimeSyncRequestMessage *this)
 
 {
-  (**(code **)(*DAT_0153caa8 + 0x10))();
+  (**(code **)(*DAT_0153caa8 + 0x10))(this,0x2f);
   return;
 }
 
@@ -12669,53 +12699,51 @@ void Netlib::DyconetTimeSyncRequestMessage::vf03(void)
 
 // 0063f550  Netlib::NetworkAddress::ctor_dtor
 
-void Netlib::NetworkAddress::ctor_dtor(void)
+void __thiscall Netlib::NetworkAddress::ctor_dtor(NetworkAddress *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = DAT_0153cebc;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0x80000000;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0x80000000;
-  *(undefined1 *)(in_ECX + 7) = 0;
-  in_ECX[6] = PortAddress::vftable;
-  in_ECX[0x17] = 0x80000000;
-  in_ECX[0x18] = 0;
-  in_ECX[0x19] = 0x80000000;
-  *(undefined1 *)(in_ECX + 0x1a) = 1;
-  *in_ECX = DyconetJoinResponseMessage::vftable;
-  in_ECX[0x30] = 0;
-  in_ECX[0x31] = 0x80000000;
-  *(undefined1 *)(in_ECX + 0x1f) = 0;
-  in_ECX[0x1e] = DyconetConnectionIdentifier::vftable;
-  in_ECX[0x43] = 0x80000000;
-  *(undefined1 *)(in_ECX + 0x33) = 0;
-  in_ECX[0x32] = DyconetConnectionIndex::vftable;
-  in_ECX[0x44] = 2;
-  *(undefined2 *)((int)in_ECX + 0x116) = 0;
-  *(undefined2 *)(in_ECX + 0x45) = 0;
-  in_ECX[0x46] = (int)in_ECX + 0x116;
-  *(undefined1 *)(in_ECX + 0x48) = 0;
-  in_ECX[0x47] = NetworkTrunkPortAddress::vftable;
-  in_ECX[0x58] = vftable;
-  *(undefined1 *)(in_ECX + 0x69) = 1;
-  *(undefined1 *)(in_ECX + 0x59) = 0;
-  in_ECX[0x73] = 4;
-  in_ECX[0x74] = 0x80000000;
-  in_ECX[0x88] = 0;
-  in_ECX[0x89] = 0x80000000;
-  *(undefined1 *)(in_ECX + 0x77) = 0;
-  in_ECX[0x76] = DyconetConnectionIdentifier::vftable;
-  in_ECX[0x9b] = 0x80000000;
-  *(undefined1 *)(in_ECX + 0x8b) = 0;
-  in_ECX[0x8a] = DyconetConnectionIndex::vftable;
-  in_ECX[0x9c] = 7;
-  in_ECX[0x9e] = 0;
-  in_ECX[0x9f] = 0x80000000;
-  in_ECX[0xa0] = 0;
-  in_ECX[0xa1] = 0x80000000;
+  *(undefined4 *)(this + 4) = DAT_0153cebc;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0x80000000;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0x80000000;
+  this[0x1c] = (NetworkAddress)0x0;
+  *(undefined ***)(this + 0x18) = PortAddress::vftable;
+  *(undefined4 *)(this + 0x5c) = 0x80000000;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined4 *)(this + 100) = 0x80000000;
+  this[0x68] = (NetworkAddress)0x1;
+  *(undefined ***)this = DyconetJoinResponseMessage::vftable;
+  *(undefined4 *)(this + 0xc0) = 0;
+  *(undefined4 *)(this + 0xc4) = 0x80000000;
+  this[0x7c] = (NetworkAddress)0x0;
+  *(undefined ***)(this + 0x78) = DyconetConnectionIdentifier::vftable;
+  *(undefined4 *)(this + 0x10c) = 0x80000000;
+  this[0xcc] = (NetworkAddress)0x0;
+  *(undefined ***)(this + 200) = DyconetConnectionIndex::vftable;
+  *(undefined4 *)(this + 0x110) = 2;
+  *(undefined2 *)(this + 0x116) = 0;
+  *(undefined2 *)(this + 0x114) = 0;
+  *(NetworkAddress **)(this + 0x118) = this + 0x116;
+  this[0x120] = (NetworkAddress)0x0;
+  *(undefined ***)(this + 0x11c) = NetworkTrunkPortAddress::vftable;
+  *(undefined ***)(this + 0x160) = vftable;
+  this[0x1a4] = (NetworkAddress)0x1;
+  this[0x164] = (NetworkAddress)0x0;
+  *(undefined4 *)(this + 0x1cc) = 4;
+  *(undefined4 *)(this + 0x1d0) = 0x80000000;
+  *(undefined4 *)(this + 0x220) = 0;
+  *(undefined4 *)(this + 0x224) = 0x80000000;
+  this[0x1dc] = (NetworkAddress)0x0;
+  *(undefined ***)(this + 0x1d8) = DyconetConnectionIdentifier::vftable;
+  *(undefined4 *)(this + 0x26c) = 0x80000000;
+  this[0x22c] = (NetworkAddress)0x0;
+  *(undefined ***)(this + 0x228) = DyconetConnectionIndex::vftable;
+  *(undefined4 *)(this + 0x270) = 7;
+  *(undefined4 *)(this + 0x278) = 0;
+  *(undefined4 *)(this + 0x27c) = 0x80000000;
+  *(undefined4 *)(this + 0x280) = 0;
+  *(undefined4 *)(this + 0x284) = 0x80000000;
   return;
 }
 
@@ -12723,119 +12751,118 @@ void Netlib::NetworkAddress::ctor_dtor(void)
 
 // 0063f720  Netlib::DyconetJoinResponseMessage::vf04
 
-void Netlib::DyconetJoinResponseMessage::vf04(int param_1)
+void __thiscall
+Netlib::DyconetJoinResponseMessage::vf04(DyconetJoinResponseMessage *this,int param_2)
 
 {
-  int *piVar1;
-  int iVar2;
-  int in_ECX;
+  DyconetJoinResponseMessage *pDVar1;
   
-  MessengerMessage::vf04(param_1);
-  if (*(int *)(param_1 + 4) == 2) {
-    Msg_ReadFlagThen8Bits(in_ECX + 0x68);
+  MessengerMessage::vf04((MessengerMessage *)this,param_2);
+  if (*(int *)(param_2 + 4) == 2) {
+    Msg_ReadFlagThen8Bits(this + 0x68);
   }
   else {
-    Bitstream_WriteHeader9(in_ECX + 0x68);
+    Bitstream_WriteHeader9(this + 0x68);
   }
-  if (*(int *)(param_1 + 4) == 2) {
-    if (in_ECX == -0x78) {
+  if (*(int *)(param_2 + 4) == 2) {
+    if (this == (DyconetJoinResponseMessage *)0xffffff88) {
       Bitstream_ReadU64(0);
     }
     else {
-      Bitstream_ReadU64(in_ECX + 0xc0);
+      Bitstream_ReadU64(this + 0xc0);
     }
   }
   else {
-    if (in_ECX == -0x78) {
-      iVar2 = 0;
+    if (this == (DyconetJoinResponseMessage *)0xffffff88) {
+      pDVar1 = (DyconetJoinResponseMessage *)0x0;
     }
     else {
-      iVar2 = in_ECX + 0xc0;
+      pDVar1 = this + 0xc0;
     }
-    Math_ShiftU64Pair(iVar2);
+    Math_ShiftU64Pair(pDVar1);
   }
-  piVar1 = (int *)(in_ECX + 0x270);
-  if (*(int *)(param_1 + 4) == 2) {
-    BitStream_ReadBitsChecked(piVar1,3);
+  pDVar1 = this + 0x270;
+  if (*(int *)(param_2 + 4) == 2) {
+    BitStream_ReadBitsChecked(pDVar1,3);
   }
   else {
-    Bitstream_WriteBits(piVar1,3);
+    Bitstream_WriteBits(pDVar1,3);
   }
-  if (*piVar1 == 0) {
-    if (*(int *)(param_1 + 4) == 2) {
-      Wrap_BitStreamReadCode_0062fa50(in_ECX + 0x110);
+  if (*(int *)pDVar1 == 0) {
+    if (*(int *)(param_2 + 4) == 2) {
+      Wrap_BitStreamReadCode_0062fa50(this + 0x110);
     }
     else {
-      Wrap_WriteBitsCode3_0062fa40(in_ECX + 0x110);
+      Wrap_WriteBitsCode3_0062fa40(this + 0x110);
     }
-    if (*(int *)(param_1 + 4) == 2) {
-      String_FormatIntoBuffer(in_ECX + 0x114);
-    }
-    else {
-      Buf_WriteByteRun(in_ECX + 0x114);
-    }
-    if (*(int *)(param_1 + 4) == 2) {
-      Obj_ResetSubsystems(in_ECX + 0x11c);
+    if (*(int *)(param_2 + 4) == 2) {
+      String_FormatIntoBuffer(this + 0x114);
     }
     else {
-      Obj_ResetSubobjects(in_ECX + 0x11c);
+      Buf_WriteByteRun(this + 0x114);
     }
-    if (*(int *)(param_1 + 4) == 2) {
-      Buf_InitZero32(in_ECX + 0x278);
-    }
-    else {
-      Thunk_CallWithConst20_0062ecf0(in_ECX + 0x278);
-    }
-    if (*(int *)(param_1 + 4) == 2) {
-      Buf_InitZero32(in_ECX + 0x280);
+    if (*(int *)(param_2 + 4) == 2) {
+      Obj_ResetSubsystems(this + 0x11c);
     }
     else {
-      Thunk_CallWithConst20_0062ecf0(in_ECX + 0x280);
+      Obj_ResetSubobjects(this + 0x11c);
     }
-    if (*(int *)(param_1 + 4) == 2) {
-      if (in_ECX == -200) {
+    if (*(int *)(param_2 + 4) == 2) {
+      Buf_InitZero32(this + 0x278);
+    }
+    else {
+      Thunk_CallWithConst20_0062ecf0(this + 0x278);
+    }
+    if (*(int *)(param_2 + 4) == 2) {
+      Buf_InitZero32(this + 0x280);
+    }
+    else {
+      Thunk_CallWithConst20_0062ecf0(this + 0x280);
+    }
+    if (*(int *)(param_2 + 4) == 2) {
+      if (this == (DyconetJoinResponseMessage *)0xffffff38) {
         Netlib_InitFieldWidth5(0);
       }
       else {
-        Netlib_InitFieldWidth5(in_ECX + 0x10c);
+        Netlib_InitFieldWidth5(this + 0x10c);
       }
     }
     else {
-      if (in_ECX == -200) {
-        iVar2 = 0;
+      if (this == (DyconetJoinResponseMessage *)0xffffff38) {
+        pDVar1 = (DyconetJoinResponseMessage *)0x0;
       }
       else {
-        iVar2 = in_ECX + 0x10c;
+        pDVar1 = this + 0x10c;
       }
-      Wrap_WriteBitsCode5_0062eb40(iVar2);
+      Wrap_WriteBitsCode5_0062eb40(pDVar1);
     }
-    if (*(int *)(param_1 + 4) == 2) {
-      if (in_ECX == -0x1d8) {
+    if (*(int *)(param_2 + 4) == 2) {
+      if (this == (DyconetJoinResponseMessage *)0xfffffe28) {
         Bitstream_ReadU64(0);
       }
       else {
-        Bitstream_ReadU64(in_ECX + 0x220);
+        Bitstream_ReadU64(this + 0x220);
       }
     }
     else {
-      if (in_ECX == -0x1d8) {
-        iVar2 = 0;
+      if (this == (DyconetJoinResponseMessage *)0xfffffe28) {
+        pDVar1 = (DyconetJoinResponseMessage *)0x0;
       }
       else {
-        iVar2 = in_ECX + 0x220;
+        pDVar1 = this + 0x220;
       }
-      Math_ShiftU64Pair(iVar2);
+      Math_ShiftU64Pair(pDVar1);
     }
-    if (*(int *)(param_1 + 4) == 2) {
-      if (in_ECX == -0x228) {
+    if (*(int *)(param_2 + 4) == 2) {
+      if (this == (DyconetJoinResponseMessage *)0xfffffdd8) {
         Netlib_InitFieldWidth5(0);
         return;
       }
-      Netlib_InitFieldWidth5(in_ECX + 0x26c);
+      Netlib_InitFieldWidth5(this + 0x26c);
       return;
     }
-    if (in_ECX != -0x228) {
-      Wrap_WriteBitsCode5_0062eb40(in_ECX + 0x26c);
+    if (this != (DyconetJoinResponseMessage *)0xfffffdd8) {
+      Wrap_WriteBitsCode5_0062eb40(this + 0x26c);
       return;
     }
     Wrap_WriteBitsCode5_0062eb40(0);
@@ -12863,28 +12890,26 @@ void Dtor_ScalarDeleting_0063f920(byte param_1)
 
 // 0063f980  Netlib::DyconetConnectionIdentifier::ctor_dtor
 
-void Netlib::DyconetConnectionIdentifier::ctor_dtor(void)
+void __thiscall Netlib::DyconetConnectionIdentifier::ctor_dtor(DyconetConnectionIdentifier *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = DAT_0153cec4;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0x80000000;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0x80000000;
-  *(undefined1 *)(in_ECX + 7) = 0;
-  in_ECX[6] = PortAddress::vftable;
-  in_ECX[0x17] = 0x80000000;
-  in_ECX[0x18] = 0;
-  in_ECX[0x19] = 0x80000000;
-  *(undefined1 *)(in_ECX + 0x1a) = 1;
-  *in_ECX = DyconetLeaveResponseMessage::vftable;
-  in_ECX[0x30] = 0;
-  in_ECX[0x31] = 0x80000000;
-  *(undefined1 *)(in_ECX + 0x1f) = 0;
-  in_ECX[0x1e] = vftable;
-  in_ECX[0x32] = 0x80000000;
+  *(undefined4 *)(this + 4) = DAT_0153cec4;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0x80000000;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0x80000000;
+  this[0x1c] = (DyconetConnectionIdentifier)0x0;
+  *(undefined ***)(this + 0x18) = PortAddress::vftable;
+  *(undefined4 *)(this + 0x5c) = 0x80000000;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined4 *)(this + 100) = 0x80000000;
+  this[0x68] = (DyconetConnectionIdentifier)0x1;
+  *(undefined ***)this = DyconetLeaveResponseMessage::vftable;
+  *(undefined4 *)(this + 0xc0) = 0;
+  *(undefined4 *)(this + 0xc4) = 0x80000000;
+  this[0x7c] = (DyconetConnectionIdentifier)0x0;
+  *(undefined ***)(this + 0x78) = vftable;
+  *(undefined4 *)(this + 200) = 0x80000000;
   return;
 }
 
@@ -12892,41 +12917,41 @@ void Netlib::DyconetConnectionIdentifier::ctor_dtor(void)
 
 // 0063f9f0  Netlib::DyconetLeaveResponseMessage::vf04
 
-void Netlib::DyconetLeaveResponseMessage::vf04(int param_1)
+void __thiscall
+Netlib::DyconetLeaveResponseMessage::vf04(DyconetLeaveResponseMessage *this,int param_2)
 
 {
-  int iVar1;
-  int in_ECX;
+  DyconetLeaveResponseMessage *pDVar1;
   
-  MessengerMessage::vf04(param_1);
-  if (*(int *)(param_1 + 4) == 2) {
-    Msg_ReadFlagThen8Bits(in_ECX + 0x68);
+  MessengerMessage::vf04((MessengerMessage *)this,param_2);
+  if (*(int *)(param_2 + 4) == 2) {
+    Msg_ReadFlagThen8Bits(this + 0x68);
   }
   else {
-    Bitstream_WriteHeader9(in_ECX + 0x68);
+    Bitstream_WriteHeader9(this + 0x68);
   }
-  if (*(int *)(param_1 + 4) == 2) {
-    if (in_ECX == -0x78) {
+  if (*(int *)(param_2 + 4) == 2) {
+    if (this == (DyconetLeaveResponseMessage *)0xffffff88) {
       Bitstream_ReadU64(0);
     }
     else {
-      Bitstream_ReadU64(in_ECX + 0xc0);
+      Bitstream_ReadU64(this + 0xc0);
     }
   }
   else {
-    if (in_ECX == -0x78) {
-      iVar1 = 0;
+    if (this == (DyconetLeaveResponseMessage *)0xffffff88) {
+      pDVar1 = (DyconetLeaveResponseMessage *)0x0;
     }
     else {
-      iVar1 = in_ECX + 0xc0;
+      pDVar1 = this + 0xc0;
     }
-    Math_ShiftU64Pair(iVar1);
+    Math_ShiftU64Pair(pDVar1);
   }
-  if (*(int *)(param_1 + 4) == 2) {
-    Wrap_0065d6a0(in_ECX + 200);
+  if (*(int *)(param_2 + 4) == 2) {
+    Wrap_0065d6a0(this + 200);
     return;
   }
-  Wrap_WriteBitsFlag3_0062eb20(in_ECX + 200);
+  Wrap_WriteBitsFlag3_0062eb20(this + 200);
   return;
 }
 
@@ -12934,10 +12959,10 @@ void Netlib::DyconetLeaveResponseMessage::vf04(int param_1)
 
 // 0063faa0  Netlib::DyconetLeaveResponseMessage::vf03
 
-void Netlib::DyconetLeaveResponseMessage::vf03(void)
+void __thiscall Netlib::DyconetLeaveResponseMessage::vf03(DyconetLeaveResponseMessage *this)
 
 {
-  (**(code **)(*DAT_0153caa8 + 0x10))();
+  (**(code **)(*DAT_0153caa8 + 0x10))(this,0x2b);
   return;
 }
 
@@ -12945,29 +12970,29 @@ void Netlib::DyconetLeaveResponseMessage::vf03(void)
 
 // 0063fad0  Netlib::PortAddress::ctor_dtor
 
-void Netlib::PortAddress::ctor_dtor(undefined8 *param_1,undefined4 *param_2,undefined4 *param_3)
+void __thiscall
+Netlib::PortAddress::ctor_dtor
+          (PortAddress *this,undefined8 *param_2,undefined4 *param_3,undefined4 *param_4)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = DAT_0153ced0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0x80000000;
-  in_ECX[5] = 0x80000000;
-  in_ECX[4] = 0;
-  *(undefined1 *)(in_ECX + 7) = 0;
-  in_ECX[6] = vftable;
-  in_ECX[0x17] = 0x80000000;
-  in_ECX[0x19] = 0x80000000;
-  in_ECX[0x18] = 0;
-  *in_ECX = DyconetMessengerMessage::vftable;
-  *(undefined8 *)(in_ECX + 0x1a) = *param_1;
-  *(undefined2 *)(in_ECX + 0x1c) = *(undefined2 *)(param_1 + 1);
-  *in_ECX = DyconetTimeSyncResponseMessage::vftable;
-  in_ECX[0x1e] = *param_2;
-  in_ECX[0x1f] = param_2[1];
-  in_ECX[0x20] = *param_3;
-  in_ECX[0x21] = param_3[1];
+  *(undefined4 *)(this + 4) = DAT_0153ced0;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0x80000000;
+  *(undefined4 *)(this + 0x14) = 0x80000000;
+  *(undefined4 *)(this + 0x10) = 0;
+  this[0x1c] = (PortAddress)0x0;
+  *(undefined ***)(this + 0x18) = vftable;
+  *(undefined4 *)(this + 0x5c) = 0x80000000;
+  *(undefined4 *)(this + 100) = 0x80000000;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined ***)this = DyconetMessengerMessage::vftable;
+  *(undefined8 *)(this + 0x68) = *param_2;
+  *(undefined2 *)(this + 0x70) = *(undefined2 *)(param_2 + 1);
+  *(undefined ***)this = DyconetTimeSyncResponseMessage::vftable;
+  *(undefined4 *)(this + 0x78) = *param_3;
+  *(undefined4 *)(this + 0x7c) = param_3[1];
+  *(undefined4 *)(this + 0x80) = *param_4;
+  *(undefined4 *)(this + 0x84) = param_4[1];
   return;
 }
 
@@ -12980,9 +13005,9 @@ void Netlib::PortAddress::ctor_dtor(undefined8 *param_1,undefined4 *param_2,unde
 void Messenger_OnMessageReceived(int param_1)
 
 {
-  int in_ECX;
+  MessengerMessage *in_ECX;
   
-  Netlib::MessengerMessage::vf04(param_1);
+  Netlib::MessengerMessage::vf04(in_ECX,param_1);
   if (*(int *)(param_1 + 4) == 2) {
     Msg_ReadFlagThen8Bits(in_ECX + 0x68);
   }
@@ -13007,10 +13032,10 @@ void Messenger_OnMessageReceived(int param_1)
 
 // 0063fbe0  Netlib::DyconetTimeSyncResponseMessage::vf03
 
-void Netlib::DyconetTimeSyncResponseMessage::vf03(void)
+void __thiscall Netlib::DyconetTimeSyncResponseMessage::vf03(DyconetTimeSyncResponseMessage *this)
 
 {
-  (**(code **)(*DAT_0153caa8 + 0x10))();
+  (**(code **)(*DAT_0153caa8 + 0x10))(this,0x30);
   return;
 }
 
@@ -13018,43 +13043,45 @@ void Netlib::DyconetTimeSyncResponseMessage::vf03(void)
 
 // 0063fc00  Netlib::Moniker::ctor_dtor
 
-void Netlib::Moniker::ctor_dtor
-               (undefined8 *param_1,undefined4 *param_2,undefined4 param_3,undefined4 param_4)
+void __thiscall
+Netlib::Moniker::ctor_dtor
+          (Moniker *this,undefined8 *param_2,undefined4 *param_3,undefined4 param_4,
+          undefined4 param_5)
 
 {
-  undefined4 *in_ECX;
   undefined4 *puVar1;
   int iVar2;
+  Moniker *pMVar3;
   
-  in_ECX[1] = DAT_0153ced4;
+  *(undefined4 *)(this + 4) = DAT_0153ced4;
   puVar1 = (undefined4 *)0x0;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0x80000000;
-  in_ECX[5] = 0x80000000;
-  in_ECX[4] = 0;
-  *(undefined1 *)(in_ECX + 7) = 0;
-  in_ECX[6] = PortAddress::vftable;
-  in_ECX[0x17] = 0x80000000;
-  in_ECX[0x19] = 0x80000000;
-  in_ECX[0x18] = 0;
-  *in_ECX = DyconetMessengerMessage::vftable;
-  *(undefined8 *)(in_ECX + 0x1a) = *param_1;
-  *(undefined2 *)(in_ECX + 0x1c) = *(undefined2 *)(param_1 + 1);
-  *in_ECX = DyconetKeepAliveMessage::vftable;
-  if (param_2 != (undefined4 *)0x0) {
-    puVar1 = param_2 + 0x12;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0x80000000;
+  *(undefined4 *)(this + 0x14) = 0x80000000;
+  *(undefined4 *)(this + 0x10) = 0;
+  this[0x1c] = (Moniker)0x0;
+  *(undefined ***)(this + 0x18) = PortAddress::vftable;
+  *(undefined4 *)(this + 0x5c) = 0x80000000;
+  *(undefined4 *)(this + 100) = 0x80000000;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined ***)this = DyconetMessengerMessage::vftable;
+  *(undefined8 *)(this + 0x68) = *param_2;
+  *(undefined2 *)(this + 0x70) = *(undefined2 *)(param_2 + 1);
+  *(undefined ***)this = DyconetKeepAliveMessage::vftable;
+  if (param_3 != (undefined4 *)0x0) {
+    puVar1 = param_3 + 0x12;
   }
-  in_ECX[0x30] = *puVar1;
-  in_ECX[0x31] = puVar1[1];
-  in_ECX[0x1e] = vftable;
-  puVar1 = in_ECX + 0x1f;
-  for (iVar2 = 0x10; param_2 = param_2 + 1, iVar2 != 0; iVar2 = iVar2 + -1) {
-    *puVar1 = *param_2;
-    puVar1 = puVar1 + 1;
+  *(undefined4 *)(this + 0xc0) = *puVar1;
+  *(undefined4 *)(this + 0xc4) = puVar1[1];
+  *(undefined ***)(this + 0x78) = vftable;
+  pMVar3 = this + 0x7c;
+  for (iVar2 = 0x10; param_3 = param_3 + 1, iVar2 != 0; iVar2 = iVar2 + -1) {
+    *(undefined4 *)pMVar3 = *param_3;
+    pMVar3 = pMVar3 + 4;
   }
-  in_ECX[0x1e] = DyconetConnectionIdentifier::vftable;
-  in_ECX[0x32] = param_3;
-  in_ECX[0x33] = param_4;
+  *(undefined ***)(this + 0x78) = DyconetConnectionIdentifier::vftable;
+  *(undefined4 *)(this + 200) = param_4;
+  *(undefined4 *)(this + 0xcc) = param_5;
   return;
 }
 
@@ -13062,47 +13089,46 @@ void Netlib::Moniker::ctor_dtor
 
 // 0063fcb0  Netlib::DyconetKeepAliveMessage::vf04
 
-void Netlib::DyconetKeepAliveMessage::vf04(int param_1)
+void __thiscall Netlib::DyconetKeepAliveMessage::vf04(DyconetKeepAliveMessage *this,int param_2)
 
 {
-  int iVar1;
-  int in_ECX;
+  DyconetKeepAliveMessage *pDVar1;
   
-  MessengerMessage::vf04(param_1);
-  if (*(int *)(param_1 + 4) == 2) {
-    Msg_ReadFlagThen8Bits(in_ECX + 0x68);
+  MessengerMessage::vf04((MessengerMessage *)this,param_2);
+  if (*(int *)(param_2 + 4) == 2) {
+    Msg_ReadFlagThen8Bits(this + 0x68);
   }
   else {
-    Bitstream_WriteHeader9(in_ECX + 0x68);
+    Bitstream_WriteHeader9(this + 0x68);
   }
-  if (*(int *)(param_1 + 4) == 2) {
-    if (in_ECX == -0x78) {
+  if (*(int *)(param_2 + 4) == 2) {
+    if (this == (DyconetKeepAliveMessage *)0xffffff88) {
       Bitstream_ReadU64(0);
     }
     else {
-      Bitstream_ReadU64(in_ECX + 0xc0);
+      Bitstream_ReadU64(this + 0xc0);
     }
   }
   else {
-    if (in_ECX == -0x78) {
-      iVar1 = 0;
+    if (this == (DyconetKeepAliveMessage *)0xffffff88) {
+      pDVar1 = (DyconetKeepAliveMessage *)0x0;
     }
     else {
-      iVar1 = in_ECX + 0xc0;
+      pDVar1 = this + 0xc0;
     }
-    Math_ShiftU64Pair(iVar1);
+    Math_ShiftU64Pair(pDVar1);
   }
-  if (*(int *)(param_1 + 4) == 2) {
-    Bitstream_ReadDword(in_ECX + 200);
+  if (*(int *)(param_2 + 4) == 2) {
+    Bitstream_ReadDword(this + 200);
   }
   else {
-    BitWriter_Flush32(in_ECX + 200);
+    BitWriter_Flush32(this + 200);
   }
-  if (*(int *)(param_1 + 4) == 2) {
-    Bitstream_ReadDword(in_ECX + 0xcc);
+  if (*(int *)(param_2 + 4) == 2) {
+    Bitstream_ReadDword(this + 0xcc);
     return;
   }
-  BitWriter_Flush32(in_ECX + 0xcc);
+  BitWriter_Flush32(this + 0xcc);
   return;
 }
 
@@ -13110,10 +13136,10 @@ void Netlib::DyconetKeepAliveMessage::vf04(int param_1)
 
 // 0063fd80  Netlib::DyconetKeepAliveMessage::vf03
 
-void Netlib::DyconetKeepAliveMessage::vf03(void)
+void __thiscall Netlib::DyconetKeepAliveMessage::vf03(DyconetKeepAliveMessage *this)
 
 {
-  (**(code **)(*DAT_0153caa8 + 0x10))();
+  (**(code **)(*DAT_0153caa8 + 0x10))(this,0x6a);
   return;
 }
 
@@ -13121,37 +13147,37 @@ void Netlib::DyconetKeepAliveMessage::vf03(void)
 
 // 0063fdf0  Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor
 
-void Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor(byte param_1)
+DyconetHiveTransactionRequestMessage * __thiscall
+Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor
+          (DyconetHiveTransactionRequestMessage *this,byte param_2)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = vftable;
-  if ((undefined4 *)in_ECX[4] != (undefined4 *)0x0) {
-    (*(code *)**(undefined4 **)in_ECX[4])(1);
+  *(undefined ***)this = vftable;
+  if (*(undefined4 **)(this + 0x10) != (undefined4 *)0x0) {
+    (**(code **)**(undefined4 **)(this + 0x10))(1);
   }
-  if ((param_1 & 1) != 0) {
-    (**(code **)(*DAT_0153caa8 + 0x10))();
+  if ((param_2 & 1) != 0) {
+    (**(code **)(*DAT_0153caa8 + 0x10))(this,0x21);
   }
-  return;
+  return this;
 }
 
 
 
 // 0063fe30  Netlib::TransferAuthorityRequestMessage::ctor_dtor
 
-void Netlib::TransferAuthorityRequestMessage::ctor_dtor
-               (undefined4 param_1,undefined1 param_2,undefined4 param_3)
+void __thiscall
+Netlib::TransferAuthorityRequestMessage::ctor_dtor
+          (TransferAuthorityRequestMessage *this,undefined4 param_2,
+          TransferAuthorityRequestMessage param_3,undefined4 param_4)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[1] = DAT_0153cee0;
-  in_ECX[2] = param_1;
-  in_ECX[3] = 0;
-  *in_ECX = vftable;
-  *(undefined1 *)(in_ECX + 4) = param_2;
-  in_ECX[5] = param_3;
+  *(undefined4 *)(this + 4) = DAT_0153cee0;
+  *(undefined4 *)(this + 8) = param_2;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined ***)this = vftable;
+  this[0x10] = param_3;
+  *(undefined4 *)(this + 0x14) = param_4;
   return;
 }
 
@@ -13164,9 +13190,9 @@ void Netlib::TransferAuthorityRequestMessage::ctor_dtor
 void Netlib_RouteMessage(int param_1)
 
 {
-  int in_ECX;
+  Message *in_ECX;
   
-  Netlib::Message::vf01(param_1);
+  Netlib::Message::vf01(in_ECX,param_1);
   if (*(int *)(param_1 + 4) == 2) {
     BitStream_ReadBool(in_ECX + 0x10);
   }
@@ -13204,9 +13230,9 @@ void Wrap_VCall10_Global(void)
 void Net_ProcessMessageType(int param_1)
 
 {
-  int in_ECX;
+  Message *in_ECX;
   
-  Netlib::Message::vf01(param_1);
+  Netlib::Message::vf01(in_ECX,param_1);
   if (*(int *)(param_1 + 4) == 2) {
     BitStream_ReadBitsChecked(in_ECX + 0x10,3);
     return;
@@ -13233,31 +13259,30 @@ void Wrap_VCall10_Device(void)
 
 // 0063ffc0  Netlib::Moniker::ctor_dtor
 
-void Netlib::Moniker::ctor_dtor(undefined4 *param_1)
+void __thiscall Netlib::Moniker::ctor_dtor(Moniker *this,undefined4 *param_2)
 
 {
-  undefined4 *in_ECX;
   int iVar1;
   undefined4 *puVar2;
-  undefined4 *puVar3;
+  Moniker *pMVar3;
   
-  in_ECX[1] = DAT_0153cee8;
-  *in_ECX = ChangeAuthorityMessage::vftable;
-  in_ECX[2] = 0;
-  in_ECX[3] = 0;
-  in_ECX[4] = vftable;
-  puVar3 = in_ECX + 5;
-  puVar2 = param_1;
+  *(undefined4 *)(this + 4) = DAT_0153cee8;
+  *(undefined ***)this = ChangeAuthorityMessage::vftable;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined ***)(this + 0x10) = vftable;
+  pMVar3 = this + 0x14;
+  puVar2 = param_2;
   for (iVar1 = 0x10; puVar2 = puVar2 + 1, iVar1 != 0; iVar1 = iVar1 + -1) {
-    *puVar3 = *puVar2;
-    puVar3 = puVar3 + 1;
+    *(undefined4 *)pMVar3 = *puVar2;
+    pMVar3 = pMVar3 + 4;
   }
-  in_ECX[4] = KeyPair::vftable;
-  *(undefined8 *)(in_ECX + 0x15) = *(undefined8 *)(param_1 + 0x11);
-  *(undefined2 *)(in_ECX + 0x17) = *(undefined2 *)(param_1 + 0x13);
-  *(undefined8 *)((int)in_ECX + 0x5e) = *(undefined8 *)((int)param_1 + 0x4e);
-  *(undefined8 *)((int)in_ECX + 0x66) = *(undefined8 *)((int)param_1 + 0x56);
-  *(undefined2 *)((int)in_ECX + 0x6e) = *(undefined2 *)((int)param_1 + 0x5e);
+  *(undefined ***)(this + 0x10) = KeyPair::vftable;
+  *(undefined8 *)(this + 0x54) = *(undefined8 *)(param_2 + 0x11);
+  *(undefined2 *)(this + 0x5c) = *(undefined2 *)(param_2 + 0x13);
+  *(undefined8 *)(this + 0x5e) = *(undefined8 *)((int)param_2 + 0x4e);
+  *(undefined8 *)(this + 0x66) = *(undefined8 *)((int)param_2 + 0x56);
+  *(undefined2 *)(this + 0x6e) = *(undefined2 *)((int)param_2 + 0x5e);
   return;
 }
 
@@ -13271,9 +13296,9 @@ void Netlib::Moniker::ctor_dtor(undefined4 *param_1)
 void Message_ForwardVf01_Route(int param_1)
 
 {
-  int in_ECX;
+  Message *in_ECX;
   
-  Netlib::Message::vf01(param_1);
+  Netlib::Message::vf01(in_ECX,param_1);
   if (*(int *)(param_1 + 4) == 2) {
     Obj_CleanupSubobjectsB(in_ECX + 0x10);
     return;
@@ -13326,32 +13351,33 @@ void Wrap_HeapVCall10(void)
 
 // 00640120  Netlib::DyconetConnectionIndex::ctor_dtor
 
-void Netlib::DyconetConnectionIndex::ctor_dtor(undefined4 param_1,int param_2)
+void __thiscall
+Netlib::DyconetConnectionIndex::ctor_dtor
+          (DyconetConnectionIndex *this,undefined4 param_2,int param_3)
 
 {
   undefined4 uVar1;
-  undefined4 *in_ECX;
-  undefined4 *puVar2;
+  DyconetConnectionIndex *pDVar2;
   int iVar3;
   undefined4 *puVar4;
   uint uVar5;
   
   uVar1 = DAT_0153cef0;
-  in_ECX[2] = param_1;
-  in_ECX[1] = uVar1;
-  in_ECX[3] = 0;
-  *in_ECX = SetVoiceDestinationsMessage::vftable;
-  puVar2 = in_ECX + 4;
+  *(undefined4 *)(this + 8) = param_2;
+  *(undefined4 *)(this + 4) = uVar1;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(undefined ***)this = SetVoiceDestinationsMessage::vftable;
+  pDVar2 = this + 0x10;
   iVar3 = 0x1f;
   do {
-    puVar2[0x11] = 0x80000000;
-    *(undefined1 *)(puVar2 + 1) = 0;
-    *puVar2 = vftable;
-    puVar2 = puVar2 + 0x12;
+    *(undefined4 *)(pDVar2 + 0x44) = 0x80000000;
+    pDVar2[4] = (DyconetConnectionIndex)0x0;
+    *(undefined ***)pDVar2 = vftable;
+    pDVar2 = pDVar2 + 0x48;
     iVar3 = iVar3 + -1;
   } while (-1 < iVar3);
-  uVar5 = param_2 + 0xd4;
-  puVar2 = in_ECX + 5;
+  uVar5 = param_3 + 0xd4;
+  this = this + 0x14;
   iVar3 = 8;
   do {
     if (uVar5 == 0xd4) {
@@ -13360,28 +13386,28 @@ void Netlib::DyconetConnectionIndex::ctor_dtor(undefined4 param_1,int param_2)
     else {
       puVar4 = (undefined4 *)(uVar5 - 0x90);
     }
-    puVar2[0x10] = *puVar4;
-    *(undefined1 *)puVar2 = 0;
+    *(undefined4 *)(this + 0x40) = *puVar4;
+    *this = (DyconetConnectionIndex)0x0;
     if (uVar5 == 0x8c) {
       puVar4 = (undefined4 *)0x0;
     }
     else {
       puVar4 = (undefined4 *)(uVar5 - 0x48);
     }
-    puVar2[0x22] = *puVar4;
-    *(undefined1 *)(puVar2 + 0x12) = 0;
-    puVar2[0x34] = *(undefined4 *)(-(uint)(uVar5 != 0x44) & uVar5);
-    *(undefined1 *)(puVar2 + 0x24) = 0;
+    *(undefined4 *)(this + 0x88) = *puVar4;
+    this[0x48] = (DyconetConnectionIndex)0x0;
+    *(undefined4 *)(this + 0xd0) = *(undefined4 *)(-(uint)(uVar5 != 0x44) & uVar5);
+    this[0x90] = (DyconetConnectionIndex)0x0;
     if (uVar5 == 0xfffffffc) {
       puVar4 = (undefined4 *)0x0;
     }
     else {
       puVar4 = (undefined4 *)(uVar5 + 0x48);
     }
-    puVar2[0x46] = *puVar4;
-    *(undefined1 *)(puVar2 + 0x36) = 0;
+    *(undefined4 *)(this + 0x118) = *puVar4;
+    this[0xd8] = (DyconetConnectionIndex)0x0;
     uVar5 = uVar5 + 0x120;
-    puVar2 = puVar2 + 0x48;
+    this = this + 0x120;
     iVar3 = iVar3 + -1;
   } while (iVar3 != 0);
   return;
@@ -13391,61 +13417,61 @@ void Netlib::DyconetConnectionIndex::ctor_dtor(undefined4 param_1,int param_2)
 
 // 00640280  Netlib::SetVoiceDestinationsMessage::vf01
 
-void Netlib::SetVoiceDestinationsMessage::vf01(int param_1)
+void __thiscall
+Netlib::SetVoiceDestinationsMessage::vf01(SetVoiceDestinationsMessage *this,int param_2)
 
 {
   int iVar1;
-  uint in_ECX;
   uint uVar2;
-  uint *puVar3;
   undefined4 uStack_4;
   
-  iVar1 = param_1;
-  uStack_4 = in_ECX;
-  Message::vf01(param_1);
+  iVar1 = param_2;
+  uStack_4 = this;
+  Message::vf01((Message *)this,param_2);
   uVar2 = 0;
-  puVar3 = (uint *)(in_ECX + 0x54);
+  this = this + 0x54;
   do {
     if (*(int *)(iVar1 + 4) == 2) {
-      BitStream_ReadBool(&param_1);
-      if ((char)param_1 == '\0') {
+      BitStream_ReadBool(&param_2);
+      if ((char)param_2 == '\0') {
 LAB_00640319:
         if (*(int *)(iVar1 + 4) == 2) {
-          Netlib_InitFieldWidth5(-(uint)(puVar3 != (uint *)0x44) & (uint)puVar3);
+          Netlib_InitFieldWidth5(-(uint)(this != (SetVoiceDestinationsMessage *)0x44) & (uint)this);
         }
         else {
-          Wrap_WriteBitsCode5_0062eb40(-(uint)(puVar3 != (uint *)0x44) & (uint)puVar3);
+          Wrap_WriteBitsCode5_0062eb40
+                    (-(uint)(this != (SetVoiceDestinationsMessage *)0x44) & (uint)this);
         }
       }
       else {
         BitStream_ReadBool((int)&uStack_4 + 3);
         if (uStack_4._3_1_ == '\0') {
-          *puVar3 = uVar2;
-          *(undefined1 *)(puVar3 + -0x10) = 0;
+          *(uint *)this = uVar2;
+          this[-0x40] = (SetVoiceDestinationsMessage)0x0;
         }
         else {
-          *puVar3 = 0x80000000;
+          *(int *)this = -0x80000000;
         }
       }
     }
     else {
-      if (*puVar3 == 0x80000000) {
-        param_1 = CONCAT31(param_1._1_3_,1);
-        uStack_4 = CONCAT13(1,(undefined3)uStack_4);
+      if (*(uint *)this == 0x80000000) {
+        param_2 = CONCAT31(param_2._1_3_,1);
+        uStack_4 = (SetVoiceDestinationsMessage *)CONCAT13(1,(undefined3)uStack_4);
       }
-      else if (*puVar3 == uVar2) {
-        param_1 = CONCAT31(param_1._1_3_,1);
-        uStack_4 = uStack_4 & 0xffffff;
+      else if (*(uint *)this == uVar2) {
+        param_2 = CONCAT31(param_2._1_3_,1);
+        uStack_4 = (SetVoiceDestinationsMessage *)((uint)uStack_4 & 0xffffff);
       }
       else {
-        param_1 = (uint)param_1._1_3_ << 8;
+        param_2 = (uint)param_2._1_3_ << 8;
       }
-      Bitset_AppendBit(&param_1);
-      if ((char)param_1 == '\0') goto LAB_00640319;
+      Bitset_AppendBit(&param_2);
+      if ((char)param_2 == '\0') goto LAB_00640319;
       Bitset_AppendBit((int)&uStack_4 + 3);
     }
     uVar2 = uVar2 + 1;
-    puVar3 = puVar3 + 0x12;
+    this = this + 0x48;
     if (0x1f < uVar2) {
       return;
     }
@@ -13456,10 +13482,10 @@ LAB_00640319:
 
 // 00640380  Netlib::SetVoiceDestinationsMessage::vf03
 
-void Netlib::SetVoiceDestinationsMessage::vf03(void)
+void __thiscall Netlib::SetVoiceDestinationsMessage::vf03(SetVoiceDestinationsMessage *this)
 
 {
-  (**(code **)(*DAT_0153caa8 + 0x10))();
+  (**(code **)(*DAT_0153caa8 + 0x10))(this,0x26);
   return;
 }
 
@@ -13472,9 +13498,9 @@ void Netlib::SetVoiceDestinationsMessage::vf03(void)
 void Netlib_HandleMessageByType(int param_1)
 
 {
-  int in_ECX;
+  Message *in_ECX;
   
-  Netlib::Message::vf01(param_1);
+  Netlib::Message::vf01(in_ECX,param_1);
   if (*(int *)(param_1 + 4) == 2) {
     BitStream_ReadBool(in_ECX + 0x10);
     return;
@@ -13515,27 +13541,25 @@ void Wrap_VCall10_Code20(undefined4 param_1)
 
 // 006404d0  Netlib::DyconetConnectionIdentifier::ctor_dtor
 
-void Netlib::DyconetConnectionIdentifier::ctor_dtor(void)
+void __thiscall Netlib::DyconetConnectionIdentifier::ctor_dtor(DyconetConnectionIdentifier *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[2] = DAT_0153dca0;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0x80000000;
-  *in_ECX = InitializeDyconetHiveTransaction::vftable;
-  in_ECX[0x18] = 0;
-  in_ECX[0x19] = 0x80000000;
-  *(undefined1 *)(in_ECX + 7) = 0;
-  in_ECX[6] = vftable;
-  in_ECX[0x2b] = 0x80000000;
-  *(undefined1 *)(in_ECX + 0x1b) = 0;
-  in_ECX[0x1a] = DyconetConnectionIndex::vftable;
-  *(undefined1 *)(in_ECX + 0x2d) = 0;
-  in_ECX[0x2c] = PortAddress::vftable;
-  in_ECX[0x3d] = 0x80000000;
-  in_ECX[0x3e] = 0;
-  in_ECX[0x3f] = 0x80000000;
+  *(undefined4 *)(this + 8) = DAT_0153dca0;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0x80000000;
+  *(undefined ***)this = InitializeDyconetHiveTransaction::vftable;
+  *(undefined4 *)(this + 0x60) = 0;
+  *(undefined4 *)(this + 100) = 0x80000000;
+  this[0x1c] = (DyconetConnectionIdentifier)0x0;
+  *(undefined ***)(this + 0x18) = vftable;
+  *(undefined4 *)(this + 0xac) = 0x80000000;
+  this[0x6c] = (DyconetConnectionIdentifier)0x0;
+  *(undefined ***)(this + 0x68) = DyconetConnectionIndex::vftable;
+  this[0xb4] = (DyconetConnectionIdentifier)0x0;
+  *(undefined ***)(this + 0xb0) = PortAddress::vftable;
+  *(undefined4 *)(this + 0xf4) = 0x80000000;
+  *(undefined4 *)(this + 0xf8) = 0;
+  *(undefined4 *)(this + 0xfc) = 0x80000000;
   return;
 }
 
@@ -13546,49 +13570,46 @@ void Netlib::DyconetConnectionIdentifier::ctor_dtor(void)
 
 // 006405a0  Netlib::InitializeDyconetHiveTransaction::vf00
 
-void Netlib::InitializeDyconetHiveTransaction::vf00(byte param_1)
+InitializeDyconetHiveTransaction * __thiscall
+Netlib::InitializeDyconetHiveTransaction::vf00(InitializeDyconetHiveTransaction *this,byte param_2)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = Transaction::vftable;
-  if ((param_1 & 1) != 0) {
-    (**(code **)(*DAT_0153caa8 + 0x10))();
+  *(undefined ***)this = Transaction::vftable;
+  if ((param_2 & 1) != 0) {
+    (**(code **)(*DAT_0153caa8 + 0x10))(this,0x45);
   }
-  return;
+  return this;
 }
 
 
 
 // 006405e0  Netlib::NetworkAddress::ctor_dtor
 
-void Netlib::NetworkAddress::ctor_dtor(void)
+void __thiscall Netlib::NetworkAddress::ctor_dtor(NetworkAddress *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[2] = DAT_0153dca8;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0x80000000;
-  *(undefined1 *)(in_ECX + 7) = 0;
-  in_ECX[6] = NetworkTrunkPortAddress::vftable;
-  in_ECX[0x17] = vftable;
-  *(undefined1 *)(in_ECX + 0x28) = 1;
-  *(undefined1 *)(in_ECX + 0x18) = 0;
-  in_ECX[0x32] = 4;
-  in_ECX[0x33] = 0x80000000;
-  *in_ECX = DyconetClientTransaction::vftable;
-  in_ECX[0x34] = 4;
-  in_ECX[0x46] = 0x80000000;
-  *(undefined1 *)(in_ECX + 0x36) = 0;
-  in_ECX[0x35] = DyconetConnectionIndex::vftable;
-  in_ECX[0x48] = 0;
-  in_ECX[0x49] = 0x80000000;
-  in_ECX[0x4c] = 0;
-  in_ECX[0x4d] = 0x80000000;
-  in_ECX[0x4e] = 0;
-  in_ECX[0x4f] = 0x80000000;
-  in_ECX[0x50] = 3;
+  *(undefined4 *)(this + 8) = DAT_0153dca8;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0x80000000;
+  this[0x1c] = (NetworkAddress)0x0;
+  *(undefined ***)(this + 0x18) = NetworkTrunkPortAddress::vftable;
+  *(undefined ***)(this + 0x5c) = vftable;
+  this[0xa0] = (NetworkAddress)0x1;
+  this[0x60] = (NetworkAddress)0x0;
+  *(undefined4 *)(this + 200) = 4;
+  *(undefined4 *)(this + 0xcc) = 0x80000000;
+  *(undefined ***)this = DyconetClientTransaction::vftable;
+  *(undefined4 *)(this + 0xd0) = 4;
+  *(undefined4 *)(this + 0x118) = 0x80000000;
+  this[0xd8] = (NetworkAddress)0x0;
+  *(undefined ***)(this + 0xd4) = DyconetConnectionIndex::vftable;
+  *(undefined4 *)(this + 0x120) = 0;
+  *(undefined4 *)(this + 0x124) = 0x80000000;
+  *(undefined4 *)(this + 0x130) = 0;
+  *(undefined4 *)(this + 0x134) = 0x80000000;
+  *(undefined4 *)(this + 0x138) = 0;
+  *(undefined4 *)(this + 0x13c) = 0x80000000;
+  *(undefined4 *)(this + 0x140) = 3;
   return;
 }
 
@@ -13596,61 +13617,58 @@ void Netlib::NetworkAddress::ctor_dtor(void)
 
 // 00640790  Netlib::DyconetClientTransaction::vf00
 
-void Netlib::DyconetClientTransaction::vf00(byte param_1)
+DyconetClientTransaction * __thiscall
+Netlib::DyconetClientTransaction::vf00(DyconetClientTransaction *this,byte param_2)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = Transaction::vftable;
-  if ((param_1 & 1) != 0) {
-    (**(code **)(*DAT_0153caa8 + 0x10))();
+  *(undefined ***)this = Transaction::vftable;
+  if ((param_2 & 1) != 0) {
+    (**(code **)(*DAT_0153caa8 + 0x10))(this,0x46);
   }
-  return;
+  return this;
 }
 
 
 
 // 006407e0  Netlib::NetworkAddress::ctor_dtor
 
-void Netlib::NetworkAddress::ctor_dtor(void)
+void __thiscall Netlib::NetworkAddress::ctor_dtor(NetworkAddress *this)
 
 {
-  undefined4 *in_ECX;
-  
-  in_ECX[2] = DAT_0153dca4;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0x80000000;
-  *(undefined1 *)(in_ECX + 7) = 0;
-  in_ECX[6] = NetworkTrunkPortAddress::vftable;
-  in_ECX[0x17] = vftable;
-  *(undefined1 *)(in_ECX + 0x28) = 1;
-  *(undefined1 *)(in_ECX + 0x18) = 0;
-  in_ECX[0x32] = 4;
-  in_ECX[0x33] = 0x80000000;
-  *in_ECX = DyconetConnectionTransaction::vftable;
-  in_ECX[0x34] = 4;
-  in_ECX[0x35] = 2;
-  *(undefined2 *)((int)in_ECX + 0xda) = 0;
-  *(undefined2 *)(in_ECX + 0x36) = 0;
-  in_ECX[0x37] = (int)in_ECX + 0xda;
-  in_ECX[0x4b] = 0x80000000;
-  in_ECX[0x4a] = 0;
-  *(undefined1 *)(in_ECX + 0x39) = 0;
-  in_ECX[0x38] = DyconetConnectionIdentifier::vftable;
-  in_ECX[0x5d] = 0x80000000;
-  *(undefined1 *)(in_ECX + 0x4d) = 0;
-  in_ECX[0x4c] = DyconetConnectionIndex::vftable;
-  *(undefined1 *)(in_ECX + 0x5f) = 0;
-  in_ECX[0x5e] = NetworkTrunkPortAddress::vftable;
-  in_ECX[0x6f] = vftable;
-  *(undefined1 *)(in_ECX + 0x80) = 1;
-  *(undefined1 *)(in_ECX + 0x70) = 0;
-  in_ECX[0x8a] = 4;
-  in_ECX[0x8b] = 0x80000000;
-  in_ECX[0x8c] = 3;
-  in_ECX[0x9e] = 0x80000000;
-  *(undefined1 *)(in_ECX + 0x8e) = 0;
-  in_ECX[0x8d] = DyconetConnectionIndex::vftable;
+  *(undefined4 *)(this + 8) = DAT_0153dca4;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0x80000000;
+  this[0x1c] = (NetworkAddress)0x0;
+  *(undefined ***)(this + 0x18) = NetworkTrunkPortAddress::vftable;
+  *(undefined ***)(this + 0x5c) = vftable;
+  this[0xa0] = (NetworkAddress)0x1;
+  this[0x60] = (NetworkAddress)0x0;
+  *(undefined4 *)(this + 200) = 4;
+  *(undefined4 *)(this + 0xcc) = 0x80000000;
+  *(undefined ***)this = DyconetConnectionTransaction::vftable;
+  *(undefined4 *)(this + 0xd0) = 4;
+  *(undefined4 *)(this + 0xd4) = 2;
+  *(undefined2 *)(this + 0xda) = 0;
+  *(undefined2 *)(this + 0xd8) = 0;
+  *(NetworkAddress **)(this + 0xdc) = this + 0xda;
+  *(undefined4 *)(this + 300) = 0x80000000;
+  *(undefined4 *)(this + 0x128) = 0;
+  this[0xe4] = (NetworkAddress)0x0;
+  *(undefined ***)(this + 0xe0) = DyconetConnectionIdentifier::vftable;
+  *(undefined4 *)(this + 0x174) = 0x80000000;
+  this[0x134] = (NetworkAddress)0x0;
+  *(undefined ***)(this + 0x130) = DyconetConnectionIndex::vftable;
+  this[0x17c] = (NetworkAddress)0x0;
+  *(undefined ***)(this + 0x178) = NetworkTrunkPortAddress::vftable;
+  *(undefined ***)(this + 0x1bc) = vftable;
+  this[0x200] = (NetworkAddress)0x1;
+  this[0x1c0] = (NetworkAddress)0x0;
+  *(undefined4 *)(this + 0x228) = 4;
+  *(undefined4 *)(this + 0x22c) = 0x80000000;
+  *(undefined4 *)(this + 0x230) = 3;
+  *(undefined4 *)(this + 0x278) = 0x80000000;
+  this[0x238] = (NetworkAddress)0x0;
+  *(undefined ***)(this + 0x234) = DyconetConnectionIndex::vftable;
   return;
 }
 
@@ -13658,10 +13676,9 @@ void Netlib::NetworkAddress::ctor_dtor(void)
 
 // 006408e0  Netlib::Transaction::ctor_dtor
 
-void Netlib::Transaction::ctor_dtor(void)
+void __thiscall Netlib::Transaction::ctor_dtor(Transaction *this)
 
 {
-  undefined4 *in_ECX;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
@@ -13672,7 +13689,7 @@ void Netlib::Transaction::ctor_dtor(void)
   ExceptionList = &local_c;
   local_4 = 0;
   Notify_SendCode13IfSet(DAT_01106d90 ^ (uint)(auStack_e + -6));
-  *in_ECX = vftable;
+  *(undefined ***)this = vftable;
   ExceptionList = local_c;
   return;
 }
@@ -13681,14 +13698,15 @@ void Netlib::Transaction::ctor_dtor(void)
 
 // 00640a30  Netlib::DyconetConnectionTransaction::vf00
 
-void Netlib::DyconetConnectionTransaction::vf00(byte param_1)
+DyconetConnectionTransaction * __thiscall
+Netlib::DyconetConnectionTransaction::vf00(DyconetConnectionTransaction *this,byte param_2)
 
 {
   Transaction::ctor_dtor();
-  if ((param_1 & 1) != 0) {
-    (**(code **)(*DAT_0153caa8 + 0x10))();
+  if ((param_2 & 1) != 0) {
+    (**(code **)(*DAT_0153caa8 + 0x10))(this,0x48);
   }
-  return;
+  return this;
 }
 
 
@@ -13716,10 +13734,10 @@ void Netlib_OnMessageDispatch(int param_1)
   int iVar1;
   undefined4 *puVar2;
   undefined4 uVar3;
-  int in_ECX;
+  Message *in_ECX;
   
   iVar1 = param_1;
-  Netlib::Message::vf01(param_1);
+  Netlib::Message::vf01(in_ECX,param_1);
   if (*(int *)(iVar1 + 4) == 2) {
     param_1 = 0x80000000;
     Obj_InitBitBuffer8(&param_1);
@@ -13736,86 +13754,86 @@ void Netlib_OnMessageDispatch(int param_1)
 
 // 00640b00  Netlib::TransactionClass<Netlib::InitializeDyconetHiveTransaction>::ctor_dtor
 
-void Netlib::TransactionClass<Netlib::InitializeDyconetHiveTransaction>::ctor_dtor(byte param_1)
+TransactionClass<Netlib::InitializeDyconetHiveTransaction> * __thiscall
+Netlib::TransactionClass<Netlib::InitializeDyconetHiveTransaction>::ctor_dtor
+          (TransactionClass<Netlib::InitializeDyconetHiveTransaction> *this,byte param_2)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = vftable;
-  Map_EraseAndResetSentinel(in_ECX);
+  *(undefined ***)this = vftable;
+  Map_EraseAndResetSentinel(this);
   DAT_0153dca0 = 0;
-  if ((param_1 & 1) != 0) {
-    (**(code **)(*DAT_0153caa8 + 0x10))();
+  if ((param_2 & 1) != 0) {
+    (**(code **)(*DAT_0153caa8 + 0x10))(this,0x39);
   }
-  return;
+  return this;
 }
 
 
 
 // 00640b50  Netlib::TransactionClass<Netlib::DyconetConnectionTransaction>::ctor_dtor
 
-void Netlib::TransactionClass<Netlib::DyconetConnectionTransaction>::ctor_dtor(byte param_1)
+TransactionClass<Netlib::DyconetConnectionTransaction> * __thiscall
+Netlib::TransactionClass<Netlib::DyconetConnectionTransaction>::ctor_dtor
+          (TransactionClass<Netlib::DyconetConnectionTransaction> *this,byte param_2)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = vftable;
-  Map_EraseAndResetSentinel(in_ECX);
+  *(undefined ***)this = vftable;
+  Map_EraseAndResetSentinel(this);
   DAT_0153dca4 = 0;
-  if ((param_1 & 1) != 0) {
-    (**(code **)(*DAT_0153caa8 + 0x10))();
+  if ((param_2 & 1) != 0) {
+    (**(code **)(*DAT_0153caa8 + 0x10))(this,0x39);
   }
-  return;
+  return this;
 }
 
 
 
 // 00640ba0  Netlib::TransactionClass<Netlib::DyconetClientTransaction>::ctor_dtor
 
-void Netlib::TransactionClass<Netlib::DyconetClientTransaction>::ctor_dtor(byte param_1)
+TransactionClass<Netlib::DyconetClientTransaction> * __thiscall
+Netlib::TransactionClass<Netlib::DyconetClientTransaction>::ctor_dtor
+          (TransactionClass<Netlib::DyconetClientTransaction> *this,byte param_2)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = vftable;
-  Map_EraseAndResetSentinel(in_ECX);
+  *(undefined ***)this = vftable;
+  Map_EraseAndResetSentinel(this);
   DAT_0153dca8 = 0;
-  if ((param_1 & 1) != 0) {
-    (**(code **)(*DAT_0153caa8 + 0x10))();
+  if ((param_2 & 1) != 0) {
+    (**(code **)(*DAT_0153caa8 + 0x10))(this,0x39);
   }
-  return;
+  return this;
 }
 
 
 
 // 00640bf0  Netlib::TransactionClass<Netlib::UserTransaction>::ctor_dtor
 
-void Netlib::TransactionClass<Netlib::UserTransaction>::ctor_dtor(byte param_1)
+TransactionClass<Netlib::UserTransaction> * __thiscall
+Netlib::TransactionClass<Netlib::UserTransaction>::ctor_dtor
+          (TransactionClass<Netlib::UserTransaction> *this,byte param_2)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = vftable;
-  Map_EraseAndResetSentinel(in_ECX);
+  *(undefined ***)this = vftable;
+  Map_EraseAndResetSentinel(this);
   DAT_0153dcac = 0;
-  if ((param_1 & 1) != 0) {
-    (**(code **)(*DAT_0153caa8 + 0x10))();
+  if ((param_2 & 1) != 0) {
+    (**(code **)(*DAT_0153caa8 + 0x10))(this,0x39);
   }
-  return;
+  return this;
 }
 
 
 
 // 00640c40  Netlib::DyconetConnection::vf03
 
-void Netlib::DyconetConnection::vf03(byte param_1)
+DyconetConnection * __thiscall Netlib::DyconetConnection::vf03(DyconetConnection *this,byte param_2)
 
 {
   ctor_dtor();
-  if ((param_1 & 1) != 0) {
-    (**(code **)(*DAT_0153caa8 + 0x10))();
+  if ((param_2 & 1) != 0) {
+    (**(code **)(*DAT_0153caa8 + 0x10))(this,0x1f);
   }
-  return;
+  return this;
 }
 
 
@@ -14429,12 +14447,12 @@ void NetUser_SetPortAddress(int param_1)
 
 {
   int in_ECX;
-  undefined1 local_8c [136];
+  PortAddress local_8c [136];
   uint local_4;
   
   local_4 = DAT_01106d90 ^ (uint)local_8c;
   if ((*(int *)(in_ECX + 0x68) == 7) && (*(char *)(in_ECX + 0xaf8) != '\0')) {
-    Netlib::PortAddress::ctor_dtor(in_ECX + 0xadc,param_1 + 8,param_1 + 0x10);
+    Netlib::PortAddress::ctor_dtor(local_8c,in_ECX + 0xadc,param_1 + 8,param_1 + 0x10);
     Messenger_SendAndLog(local_8c,param_1 + 0x18);
   }
   __security_check_cookie(local_4 ^ (uint)local_8c);
@@ -14445,15 +14463,14 @@ void NetUser_SetPortAddress(int param_1)
 
 // 006418d0  Netlib::DyconetConnection::vf0D
 
-undefined4
+undefined4 __thiscall
 Netlib::DyconetConnection::vf0D
-          (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-          undefined4 param_5)
+          (DyconetConnection *this,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+          undefined4 param_5,undefined4 param_6)
 
 {
-  int iVar1;
+  Moniker *pMVar1;
   undefined4 uVar2;
-  undefined4 in_ECX;
   void *unaff_ESI;
   undefined4 unaff_retaddr;
   undefined1 auStack_e [2];
@@ -14465,14 +14482,15 @@ Netlib::DyconetConnection::vf0D
   puStack_8 = &LAB_00e4271b;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  iVar1 = (**(code **)(*DAT_0153caa8 + 0xc))(0xb28,0x20,DAT_01106d90 ^ (uint)(auStack_e + -6));
+  pMVar1 = (Moniker *)
+           (**(code **)(*DAT_0153caa8 + 0xc))(0xb28,0x20,DAT_01106d90 ^ (uint)(auStack_e + -6));
   local_c = (void *)0x0;
-  if (iVar1 == 0) {
+  if (pMVar1 == (Moniker *)0x0) {
     ExceptionList = unaff_ESI;
     return 0;
   }
-  uVar2 = Moniker::ctor_dtor(in_ECX,uStack_4,unaff_retaddr,param_1,param_2,param_3,param_4,param_5,0
-                             ,0);
+  uVar2 = Moniker::ctor_dtor(pMVar1,this,uStack_4,unaff_retaddr,param_2,param_3,param_4,param_5,
+                             param_6,0,0);
   ExceptionList = unaff_ESI;
   return uVar2;
 }
@@ -14481,20 +14499,19 @@ Netlib::DyconetConnection::vf0D
 
 // 00641980  Netlib::DyconetConnection::vf12
 
-void Netlib::DyconetConnection::vf12(int param_1)
+void __thiscall Netlib::DyconetConnection::vf12(DyconetConnection *this,int param_2)
 
 {
-  int in_ECX;
-  int *piVar1;
+  DyconetConnection *pDVar1;
   
-  if (in_ECX == -0xdb8) {
-    piVar1 = (int *)0x0;
+  if (this == (DyconetConnection *)0xfffff248) {
+    pDVar1 = (DyconetConnection *)0x0;
   }
   else {
-    piVar1 = (int *)(in_ECX + 0xdfc);
+    pDVar1 = this + 0xdfc;
   }
-  if (*(int *)(param_1 + 0xec) == *piVar1) {
-    UserIdentifier::ctor_dtor(param_1 + 0x58,param_1 + 0xf0);
+  if (*(int *)(param_2 + 0xec) == *(int *)pDVar1) {
+    UserIdentifier::ctor_dtor(*(UserIdentifier **)(this + 0xa94),param_2 + 0x58,param_2 + 0xf0);
     return;
   }
   Session_ResetOrCreate();
@@ -14505,20 +14522,19 @@ void Netlib::DyconetConnection::vf12(int param_1)
 
 // 006419d0  Netlib::DyconetConnection::vf13
 
-void Netlib::DyconetConnection::vf13(int param_1)
+void __thiscall Netlib::DyconetConnection::vf13(DyconetConnection *this,int param_2)
 
 {
-  int in_ECX;
-  int *piVar1;
+  DyconetConnection *pDVar1;
   
-  if (in_ECX == -0xdb8) {
-    piVar1 = (int *)0x0;
+  if (this == (DyconetConnection *)0xfffff248) {
+    pDVar1 = (DyconetConnection *)0x0;
   }
   else {
-    piVar1 = (int *)(in_ECX + 0xdfc);
+    pDVar1 = this + 0xdfc;
   }
-  if (*(int *)(param_1 + 0xec) == *piVar1) {
-    UserIdentifier::ctor_dtor(param_1 + 0x58,param_1 + 0xf0);
+  if (*(int *)(param_2 + 0xec) == *(int *)pDVar1) {
+    UserIdentifier::ctor_dtor(*(UserIdentifier **)(this + 0xa94),param_2 + 0x58,param_2 + 0xf0);
     return;
   }
   Netlib_ResetConnectionState();
@@ -14808,16 +14824,15 @@ uint Cond_CompareAttrState(int param_1)
 
 // 00641e50  Netlib::DyconetConnection::vf01
 
-void Netlib::DyconetConnection::vf01(int param_1)
+void __thiscall Netlib::DyconetConnection::vf01(DyconetConnection *this,int param_2)
 
 {
   int *piVar1;
   code *pcVar2;
   uint uVar3;
-  int *in_ECX;
   undefined *puVar4;
   undefined4 local_14;
-  int iStack_10;
+  undefined4 uStack_10;
   void *local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -14846,7 +14861,8 @@ void Netlib::DyconetConnection::vf01(int param_1)
   }
   if (*(int *)(*(int *)(puVar4 + 4) + 0x20c) <= *(int *)(puVar4 + 8)) {
     Log_FormatMessage(puVar4,"%s: dyconet connection disconnecting for reason %s (current state %d)"
-                      ,in_ECX[0x1be],(&PTR_s_initialized_010f58c8)[param_1],in_ECX[0x1a]);
+                      ,*(undefined4 *)(this + 0x6f8),(&PTR_s_initialized_010f58c8)[param_2],
+                      *(undefined4 *)(this + 0x68));
   }
   puVar4 = DAT_0153d0a4;
   if (DAT_0153d0a4 == (undefined *)0x0) {
@@ -14866,33 +14882,33 @@ void Netlib::DyconetConnection::vf01(int param_1)
     ::w_LeaveCriticalSection();
   }
   if (*(int *)(*(int *)(puVar4 + 4) + 0x20c) <= *(int *)(puVar4 + 8)) {
-    Log_FormatMessage(puVar4,"%s:%s,%d",in_ECX[0x1be],(&PTR_s_initialized_010f58c8)[param_1],
-                      in_ECX[0x1a]);
+    Log_FormatMessage(puVar4,"%s:%s,%d",*(undefined4 *)(this + 0x6f8),
+                      (&PTR_s_initialized_010f58c8)[param_2],*(undefined4 *)(this + 0x68));
   }
-  if (in_ECX[0x1a] == 7) {
-    (**(code **)(*in_ECX + 0x5c))();
-    piVar1 = (int *)in_ECX[0x32a];
-    if ((piVar1 != (int *)in_ECX[0x380]) && (piVar1 != (int *)0x0)) {
+  if (*(int *)(this + 0x68) == 7) {
+    (**(code **)(*(int *)this + 0x5c))();
+    piVar1 = *(int **)(this + 0xca8);
+    if ((piVar1 != *(int **)(this + 0xe00)) && (piVar1 != (int *)0x0)) {
       (**(code **)(*piVar1 + 4))(1);
     }
-    in_ECX[0x32a] = 0;
-    if ((int *)in_ECX[0x380] != (int *)0x0) {
-      (**(code **)(*(int *)in_ECX[0x380] + 4))(1);
+    *(undefined4 *)(this + 0xca8) = 0;
+    if (*(int **)(this + 0xe00) != (int *)0x0) {
+      (**(code **)(**(int **)(this + 0xe00) + 4))(1);
     }
-    in_ECX[0x380] = 0;
+    *(undefined4 *)(this + 0xe00) = 0;
   }
-  in_ECX[0x1e] = param_1;
+  *(int *)(this + 0x78) = param_2;
   w_timeGetTime(&local_14);
-  in_ECX[0x1d] = iStack_10;
-  in_ECX[0x1c] = local_14;
-  pcVar2 = *(code **)(*in_ECX + 0x44);
-  in_ECX[0x1a] = 0;
+  *(undefined4 *)(this + 0x74) = uStack_10;
+  *(undefined4 *)(this + 0x70) = local_14;
+  pcVar2 = *(code **)(*(int *)this + 0x44);
+  *(undefined4 *)(this + 0x68) = 0;
   (*pcVar2)();
-  (**(code **)(*in_ECX + 0x30))();
-  if (((char)in_ECX[0x1b3] == '\0') && (*(char *)((int)in_ECX + 0x6d6) == '\0')) {
-    Net_UnregisterKeyLogged(in_ECX + 0x1a2);
-    *(undefined1 *)(in_ECX + 0x1b3) = 1;
-    *(undefined1 *)((int)in_ECX + 0x6d6) = 1;
+  (**(code **)(*(int *)this + 0x30))();
+  if ((this[0x6cc] == (DyconetConnection)0x0) && (this[0x6d6] == (DyconetConnection)0x0)) {
+    Net_UnregisterKeyLogged(this + 0x688);
+    this[0x6cc] = (DyconetConnection)0x1;
+    this[0x6d6] = (DyconetConnection)0x1;
   }
   ExceptionList = local_c;
   return;
@@ -14902,11 +14918,10 @@ void Netlib::DyconetConnection::vf01(int param_1)
 
 // 00642070  Netlib::DyconetConnection::vf05
 
-void Netlib::DyconetConnection::vf05(undefined4 *param_1)
+void __thiscall Netlib::DyconetConnection::vf05(DyconetConnection *this,undefined4 *param_2)
 
 {
   undefined4 *puVar1;
-  int in_ECX;
   undefined *puVar2;
   undefined1 local_14 [2];
   undefined1 auStack_12 [6];
@@ -14918,7 +14933,7 @@ void Netlib::DyconetConnection::vf05(undefined4 *param_1)
   puStack_8 = &LAB_00e427be;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  if (*(char *)(in_ECX + 0xe04) == '\0') {
+  if (this[0xe04] == (DyconetConnection)0x0) {
     puVar2 = DAT_0153d0cc;
     if (DAT_0153d0cc == (undefined *)0x0) {
       FUN_00633280(DAT_01106d90 ^ (uint)(local_14 + -8));
@@ -14937,15 +14952,15 @@ void Netlib::DyconetConnection::vf05(undefined4 *param_1)
       ::w_LeaveCriticalSection();
     }
     if (*(int *)(*(int *)(puVar2 + 4) + 0x20c) <= *(int *)(puVar2 + 8)) {
-      Log_FormatMessage(puVar2,"%s: starting to leave",*(undefined4 *)(in_ECX + 0x6f8));
+      Log_FormatMessage(puVar2,"%s: starting to leave",*(undefined4 *)(this + 0x6f8));
     }
     puVar1 = (undefined4 *)w_timeGetTime(local_14);
-    *(undefined4 *)(in_ECX + 0xe10) = *puVar1;
-    *(undefined4 *)(in_ECX + 0xe14) = puVar1[1];
-    *(undefined4 *)(in_ECX + 0xe18) = 0;
-    *(undefined4 *)(in_ECX + 0xe1c) = 0x80000000;
-    *(undefined1 *)(in_ECX + 0xe04) = 1;
-    *(undefined4 *)(in_ECX + 0xe08) = *param_1;
+    *(undefined4 *)(this + 0xe10) = *puVar1;
+    *(undefined4 *)(this + 0xe14) = puVar1[1];
+    *(undefined4 *)(this + 0xe18) = 0;
+    *(undefined4 *)(this + 0xe1c) = 0x80000000;
+    this[0xe04] = (DyconetConnection)0x1;
+    *(undefined4 *)(this + 0xe08) = *param_2;
   }
   ExceptionList = local_c;
   return;
@@ -15059,12 +15074,10 @@ void Dyconet_StopBandwidthControl(void)
 
 // 006423a0  Netlib::SetVoiceDestinationsMessage::vf02
 
-void Netlib::SetVoiceDestinationsMessage::vf02(void)
+void __thiscall Netlib::SetVoiceDestinationsMessage::vf02(SetVoiceDestinationsMessage *this)
 
 {
-  undefined4 in_ECX;
-  
-  VoiceDest_LogAndHandle(in_ECX);
+  VoiceDest_LogAndHandle(this);
   return;
 }
 
@@ -15092,11 +15105,12 @@ void Timer_StampNow(undefined4 *param_1)
 
 // 00642400  Netlib::TransferAuthorityResponseMessage::ctor_dtor
 
-void Netlib::TransferAuthorityResponseMessage::ctor_dtor(int param_1)
+void __thiscall
+Netlib::TransferAuthorityResponseMessage::ctor_dtor
+          (TransferAuthorityResponseMessage *this,int param_2)
 
 {
   uint uVar1;
-  int in_ECX;
   undefined *puVar2;
   bool bVar3;
   char *pcVar4;
@@ -15136,18 +15150,18 @@ void Netlib::TransferAuthorityResponseMessage::ctor_dtor(int param_1)
     ::w_LeaveCriticalSection();
   }
   if (*(int *)(*(int *)(puVar2 + 4) + 0x20c) <= *(int *)(puVar2 + 8)) {
-    Log_FormatMessage(puVar2,"%s: received transfer authority request",
-                      *(undefined4 *)(in_ECX + 0x6f8));
+    Log_FormatMessage(puVar2,"%s: received transfer authority request",*(undefined4 *)(this + 0x6f8)
+                     );
   }
-  if (*(char *)(in_ECX + 0xe04) == '\0') {
-    State_CopyFromSource(*(undefined4 *)(param_1 + 0x14));
-    *(undefined1 *)(in_ECX + 0xf64) = *(undefined1 *)(param_1 + 0x10);
-    *(undefined4 *)(in_ECX + 0xf60) = 9;
+  if (this[0xe04] == (TransferAuthorityResponseMessage)0x0) {
+    State_CopyFromSource(*(undefined4 *)(param_2 + 0x14));
+    this[0xf64] = *(TransferAuthorityResponseMessage *)(param_2 + 0x10);
+    *(undefined4 *)(this + 0xf60) = 9;
     w_timeGetTime(&local_28);
     puVar2 = DAT_0153d104;
     bVar3 = DAT_0153d104 == (undefined *)0x0;
-    *(undefined4 *)(in_ECX + 0xf68) = local_28;
-    *(undefined4 *)(in_ECX + 0xf6c) = local_24;
+    *(undefined4 *)(this + 0xf68) = local_28;
+    *(undefined4 *)(this + 0xf6c) = local_24;
     if (bVar3) {
       FUN_00633280();
       w_EnterCriticalSection();
@@ -15168,11 +15182,11 @@ void Netlib::TransferAuthorityResponseMessage::ctor_dtor(int param_1)
       ExceptionList = local_c;
       return;
     }
-    uVar5 = *(undefined4 *)(in_ECX + 0x6f8);
+    uVar5 = *(undefined4 *)(this + 0x6f8);
     pcVar4 = "%s: we are the target for the migration, waiting for game session migration";
   }
   else {
-    local_18 = *(undefined4 *)(param_1 + 8);
+    local_18 = *(undefined4 *)(param_2 + 8);
     local_10 = 1;
     local_1c = DAT_0153cee4;
     local_14 = 0;
@@ -15199,7 +15213,7 @@ void Netlib::TransferAuthorityResponseMessage::ctor_dtor(int param_1)
       ExceptionList = local_c;
       return;
     }
-    uVar5 = *(undefined4 *)(in_ECX + 0x6f8);
+    uVar5 = *(undefined4 *)(this + 0x6f8);
     pcVar4 = "%s: attempt to transfer authority to this client failed, we are leaving";
   }
   Log_FormatMessage(puVar2,pcVar4,uVar5);
@@ -15497,10 +15511,13 @@ void Migration_HandleResponse(int param_1)
 
 // 00642cd0  Netlib::AbstractMessageClass::ctor_dtor
 
-void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
+AbstractMessageClass * __thiscall
+Netlib::AbstractMessageClass::ctor_dtor(AbstractMessageClass *this,undefined4 param_2)
 
 {
-  undefined4 *in_ECX;
+  uint uVar1;
+  AbstractMessageClass *pAVar2;
+  undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -15508,18 +15525,20 @@ void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
   local_4 = 0xffffffff;
   puStack_8 = &LAB_00e42948;
   local_c = ExceptionList;
+  uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = vftable;
-  in_ECX[1] = 0x80000000;
-  *(undefined2 *)((int)in_ECX + 10) = 0;
-  Str_AssignNarrowBounded(param_1,0x578);
-  *in_ECX = PipeMessageClass<Netlib::StartReplicationRequestMessage>::vftable;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 4) = 0x80000000;
+  *(undefined2 *)(this + 10) = 0;
+  Str_AssignNarrowBounded(param_2,0x578);
+  *(undefined ***)this = PipeMessageClass<Netlib::StartReplicationRequestMessage>::vftable;
   local_4 = 0;
-  DAT_0153dcb0 = in_ECX;
-  Getter_GlobalHandle();
-  Counter_NextIdByte(in_ECX);
+  DAT_0153dcb0 = this;
+  pAVar2 = this;
+  Getter_GlobalHandle(this,uVar1);
+  Counter_NextIdByte(pAVar2);
   ExceptionList = local_c;
-  return;
+  return this;
 }
 
 
@@ -15529,12 +15548,11 @@ void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
 
 // 00642d90  Netlib::AbstractMessageClass::ctor_dtor
 
-void Netlib::AbstractMessageClass::ctor_dtor(void)
+void __thiscall Netlib::AbstractMessageClass::ctor_dtor(AbstractMessageClass *this)
 
 {
   uint uVar1;
-  undefined4 *in_ECX;
-  undefined4 *puVar2;
+  AbstractMessageClass *pAVar2;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
@@ -15544,15 +15562,15 @@ void Netlib::AbstractMessageClass::ctor_dtor(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = PipeMessageClass<Netlib::StartReplicationRequestMessage>::vftable;
+  *(undefined ***)this = PipeMessageClass<Netlib::StartReplicationRequestMessage>::vftable;
   local_4 = 0;
-  puVar2 = in_ECX;
-  Getter_GlobalHandle();
-  List_RemoveAndSetSentinel(puVar2);
+  pAVar2 = this;
+  Getter_GlobalHandle(this,uVar1);
+  List_RemoveAndSetSentinel(pAVar2);
   DAT_0153dcb0 = 0;
   local_4 = 0xffffffff;
-  *in_ECX = vftable;
-  Notify_SendCode13IfSet(uVar1);
+  *(undefined ***)this = vftable;
+  Notify_SendCode13IfSet();
   ExceptionList = local_c;
   return;
 }
@@ -15561,14 +15579,16 @@ void Netlib::AbstractMessageClass::ctor_dtor(void)
 
 // 00642e10  Netlib::PipeMessageClass<Netlib::StartReplicationRequestMessage>::vf00
 
-void Netlib::PipeMessageClass<Netlib::StartReplicationRequestMessage>::vf00(byte param_1)
+PipeMessageClass<Netlib::StartReplicationRequestMessage> * __thiscall
+Netlib::PipeMessageClass<Netlib::StartReplicationRequestMessage>::vf00
+          (PipeMessageClass<Netlib::StartReplicationRequestMessage> *this,byte param_2)
 
 {
   AbstractMessageClass::ctor_dtor();
-  if ((param_1 & 1) != 0) {
-    (**(code **)(*DAT_0153caa8 + 0x10))();
+  if ((param_2 & 1) != 0) {
+    (**(code **)(*DAT_0153caa8 + 0x10))(this,0x17);
   }
-  return;
+  return this;
 }
 
 
@@ -15590,11 +15610,12 @@ void FUN_00642e80(void)
 
 // 00642ea0  Netlib::PipeMessageClass<Netlib::StartReplicationRequestMessage>::vf01
 
-int * Netlib::PipeMessageClass<Netlib::StartReplicationRequestMessage>::vf01(void)
+int * __thiscall
+Netlib::PipeMessageClass<Netlib::StartReplicationRequestMessage>::vf01
+          (PipeMessageClass<Netlib::StartReplicationRequestMessage> *this)
 
 {
   int *piVar1;
-  int in_ECX;
   undefined4 unaff_ESI;
   int unaff_retaddr;
   
@@ -15603,7 +15624,7 @@ int * Netlib::PipeMessageClass<Netlib::StartReplicationRequestMessage>::vf01(voi
     (**(code **)(iRam00000000 + 4))(unaff_ESI);
     return (int *)0x0;
   }
-  piVar1[1] = in_ECX;
+  piVar1[1] = (int)this;
   piVar1[2] = unaff_retaddr;
   piVar1[3] = 0;
   *piVar1 = (int)StartReplicationRequestMessage::vftable;
@@ -15615,10 +15636,13 @@ int * Netlib::PipeMessageClass<Netlib::StartReplicationRequestMessage>::vf01(voi
 
 // 00642f10  Netlib::AbstractMessageClass::ctor_dtor
 
-void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
+AbstractMessageClass * __thiscall
+Netlib::AbstractMessageClass::ctor_dtor(AbstractMessageClass *this,undefined4 param_2)
 
 {
-  undefined4 *in_ECX;
+  uint uVar1;
+  AbstractMessageClass *pAVar2;
+  undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -15626,30 +15650,31 @@ void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
   local_4 = 0xffffffff;
   puStack_8 = &LAB_00e429a8;
   local_c = ExceptionList;
+  uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = vftable;
-  in_ECX[1] = 0x80000000;
-  *(undefined2 *)((int)in_ECX + 10) = 0;
-  Str_AssignNarrowBounded(param_1,0x578);
-  *in_ECX = PipeMessageClass<Netlib::StartReplicationResponseMessage>::vftable;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 4) = 0x80000000;
+  *(undefined2 *)(this + 10) = 0;
+  Str_AssignNarrowBounded(param_2,0x578);
+  *(undefined ***)this = PipeMessageClass<Netlib::StartReplicationResponseMessage>::vftable;
   local_4 = 0;
-  DAT_0153dcb4 = in_ECX;
-  Getter_GlobalHandle();
-  Counter_NextIdByte(in_ECX);
+  DAT_0153dcb4 = this;
+  pAVar2 = this;
+  Getter_GlobalHandle(this,uVar1);
+  Counter_NextIdByte(pAVar2);
   ExceptionList = local_c;
-  return;
+  return this;
 }
 
 
 
 // 00642fa0  Netlib::AbstractMessageClass::ctor_dtor
 
-void Netlib::AbstractMessageClass::ctor_dtor(void)
+void __thiscall Netlib::AbstractMessageClass::ctor_dtor(AbstractMessageClass *this)
 
 {
   uint uVar1;
-  undefined4 *in_ECX;
-  undefined4 *puVar2;
+  AbstractMessageClass *pAVar2;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
@@ -15659,15 +15684,15 @@ void Netlib::AbstractMessageClass::ctor_dtor(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = PipeMessageClass<Netlib::StartReplicationResponseMessage>::vftable;
+  *(undefined ***)this = PipeMessageClass<Netlib::StartReplicationResponseMessage>::vftable;
   local_4 = 0;
-  puVar2 = in_ECX;
-  Getter_GlobalHandle();
-  List_RemoveAndSetSentinel(puVar2);
+  pAVar2 = this;
+  Getter_GlobalHandle(this,uVar1);
+  List_RemoveAndSetSentinel(pAVar2);
   DAT_0153dcb4 = 0;
   local_4 = 0xffffffff;
-  *in_ECX = vftable;
-  Notify_SendCode13IfSet(uVar1);
+  *(undefined ***)this = vftable;
+  Notify_SendCode13IfSet();
   ExceptionList = local_c;
   return;
 }
@@ -15676,14 +15701,16 @@ void Netlib::AbstractMessageClass::ctor_dtor(void)
 
 // 00643020  Netlib::PipeMessageClass<Netlib::StartReplicationResponseMessage>::vf00
 
-void Netlib::PipeMessageClass<Netlib::StartReplicationResponseMessage>::vf00(byte param_1)
+PipeMessageClass<Netlib::StartReplicationResponseMessage> * __thiscall
+Netlib::PipeMessageClass<Netlib::StartReplicationResponseMessage>::vf00
+          (PipeMessageClass<Netlib::StartReplicationResponseMessage> *this,byte param_2)
 
 {
   AbstractMessageClass::ctor_dtor();
-  if ((param_1 & 1) != 0) {
-    (**(code **)(*DAT_0153caa8 + 0x10))();
+  if ((param_2 & 1) != 0) {
+    (**(code **)(*DAT_0153caa8 + 0x10))(this,0x17);
   }
-  return;
+  return this;
 }
 
 
@@ -15705,11 +15732,12 @@ void FUN_006430c0(void)
 
 // 006430e0  Netlib::PipeMessageClass<Netlib::StartReplicationResponseMessage>::vf01
 
-int * Netlib::PipeMessageClass<Netlib::StartReplicationResponseMessage>::vf01(void)
+int * __thiscall
+Netlib::PipeMessageClass<Netlib::StartReplicationResponseMessage>::vf01
+          (PipeMessageClass<Netlib::StartReplicationResponseMessage> *this)
 
 {
   int *piVar1;
-  int in_ECX;
   undefined4 unaff_ESI;
   int *piVar2;
   int unaff_retaddr;
@@ -15718,7 +15746,7 @@ int * Netlib::PipeMessageClass<Netlib::StartReplicationResponseMessage>::vf01(vo
   piVar2 = (int *)0x0;
   if (piVar1 != (int *)0x0) {
     piVar1[3] = 0;
-    piVar1[1] = in_ECX;
+    piVar1[1] = (int)this;
     piVar1[2] = unaff_retaddr;
     *piVar1 = (int)StartReplicationResponseMessage::vftable;
     piVar1[4] = 0;
@@ -15733,10 +15761,13 @@ int * Netlib::PipeMessageClass<Netlib::StartReplicationResponseMessage>::vf01(vo
 
 // 00643140  Netlib::AbstractMessageClass::ctor_dtor
 
-void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
+AbstractMessageClass * __thiscall
+Netlib::AbstractMessageClass::ctor_dtor(AbstractMessageClass *this,undefined4 param_2)
 
 {
-  undefined4 *in_ECX;
+  uint uVar1;
+  AbstractMessageClass *pAVar2;
+  undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -15744,30 +15775,31 @@ void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
   local_4 = 0xffffffff;
   puStack_8 = &LAB_00e42a08;
   local_c = ExceptionList;
+  uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = vftable;
-  in_ECX[1] = 0x80000000;
-  *(undefined2 *)((int)in_ECX + 10) = 0;
-  Str_AssignNarrowBounded(param_1,0x578);
-  *in_ECX = PipeMessageClass<Netlib::StopReplicationRequestMessage>::vftable;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 4) = 0x80000000;
+  *(undefined2 *)(this + 10) = 0;
+  Str_AssignNarrowBounded(param_2,0x578);
+  *(undefined ***)this = PipeMessageClass<Netlib::StopReplicationRequestMessage>::vftable;
   local_4 = 0;
-  DAT_0153dcb8 = in_ECX;
-  Getter_GlobalHandle();
-  Counter_NextIdByte(in_ECX);
+  DAT_0153dcb8 = this;
+  pAVar2 = this;
+  Getter_GlobalHandle(this,uVar1);
+  Counter_NextIdByte(pAVar2);
   ExceptionList = local_c;
-  return;
+  return this;
 }
 
 
 
 // 006431f0  Netlib::AbstractMessageClass::ctor_dtor
 
-void Netlib::AbstractMessageClass::ctor_dtor(void)
+void __thiscall Netlib::AbstractMessageClass::ctor_dtor(AbstractMessageClass *this)
 
 {
   uint uVar1;
-  undefined4 *in_ECX;
-  undefined4 *puVar2;
+  AbstractMessageClass *pAVar2;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
@@ -15777,15 +15809,15 @@ void Netlib::AbstractMessageClass::ctor_dtor(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = PipeMessageClass<Netlib::StopReplicationRequestMessage>::vftable;
+  *(undefined ***)this = PipeMessageClass<Netlib::StopReplicationRequestMessage>::vftable;
   local_4 = 0;
-  puVar2 = in_ECX;
-  Getter_GlobalHandle();
-  List_RemoveAndSetSentinel(puVar2);
+  pAVar2 = this;
+  Getter_GlobalHandle(this,uVar1);
+  List_RemoveAndSetSentinel(pAVar2);
   DAT_0153dcb8 = 0;
   local_4 = 0xffffffff;
-  *in_ECX = vftable;
-  Notify_SendCode13IfSet(uVar1);
+  *(undefined ***)this = vftable;
+  Notify_SendCode13IfSet();
   ExceptionList = local_c;
   return;
 }
@@ -15794,14 +15826,16 @@ void Netlib::AbstractMessageClass::ctor_dtor(void)
 
 // 00643270  Netlib::PipeMessageClass<Netlib::StopReplicationRequestMessage>::vf00
 
-void Netlib::PipeMessageClass<Netlib::StopReplicationRequestMessage>::vf00(byte param_1)
+PipeMessageClass<Netlib::StopReplicationRequestMessage> * __thiscall
+Netlib::PipeMessageClass<Netlib::StopReplicationRequestMessage>::vf00
+          (PipeMessageClass<Netlib::StopReplicationRequestMessage> *this,byte param_2)
 
 {
   AbstractMessageClass::ctor_dtor();
-  if ((param_1 & 1) != 0) {
-    (**(code **)(*DAT_0153caa8 + 0x10))();
+  if ((param_2 & 1) != 0) {
+    (**(code **)(*DAT_0153caa8 + 0x10))(this,0x17);
   }
-  return;
+  return this;
 }
 
 
@@ -15813,9 +15847,9 @@ void Netlib::PipeMessageClass<Netlib::StopReplicationRequestMessage>::vf00(byte 
 void NetMessage_DispatchQueue(int param_1)
 
 {
-  int in_ECX;
+  Message *in_ECX;
   
-  Netlib::Message::vf01(param_1);
+  Netlib::Message::vf01(in_ECX,param_1);
   if (*(int *)(param_1 + 4) == 2) {
     BitStream_ReadBool(in_ECX + 0x10);
     return;
@@ -15843,11 +15877,12 @@ void FUN_00643310(void)
 
 // 00643330  Netlib::PipeMessageClass<Netlib::StopReplicationRequestMessage>::vf01
 
-int * Netlib::PipeMessageClass<Netlib::StopReplicationRequestMessage>::vf01(void)
+int * __thiscall
+Netlib::PipeMessageClass<Netlib::StopReplicationRequestMessage>::vf01
+          (PipeMessageClass<Netlib::StopReplicationRequestMessage> *this)
 
 {
   int *piVar1;
-  int in_ECX;
   undefined4 unaff_ESI;
   int unaff_retaddr;
   
@@ -15856,7 +15891,7 @@ int * Netlib::PipeMessageClass<Netlib::StopReplicationRequestMessage>::vf01(void
     (**(code **)(iRam00000000 + 4))(unaff_ESI);
     return (int *)0x0;
   }
-  piVar1[1] = in_ECX;
+  piVar1[1] = (int)this;
   piVar1[2] = unaff_retaddr;
   piVar1[3] = 0;
   *piVar1 = (int)StopReplicationRequestMessage::vftable;
@@ -15868,10 +15903,13 @@ int * Netlib::PipeMessageClass<Netlib::StopReplicationRequestMessage>::vf01(void
 
 // 006433a0  Netlib::AbstractMessageClass::ctor_dtor
 
-void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
+AbstractMessageClass * __thiscall
+Netlib::AbstractMessageClass::ctor_dtor(AbstractMessageClass *this,undefined4 param_2)
 
 {
-  undefined4 *in_ECX;
+  uint uVar1;
+  AbstractMessageClass *pAVar2;
+  undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -15879,18 +15917,20 @@ void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
   local_4 = 0xffffffff;
   puStack_8 = &LAB_00e42a68;
   local_c = ExceptionList;
+  uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = vftable;
-  in_ECX[1] = 0x80000000;
-  *(undefined2 *)((int)in_ECX + 10) = 0;
-  Str_AssignNarrowBounded(param_1,0x578);
-  *in_ECX = PipeMessageClass<Netlib::StopReplicationResponseMessage>::vftable;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 4) = 0x80000000;
+  *(undefined2 *)(this + 10) = 0;
+  Str_AssignNarrowBounded(param_2,0x578);
+  *(undefined ***)this = PipeMessageClass<Netlib::StopReplicationResponseMessage>::vftable;
   local_4 = 0;
-  DAT_0153dcbc = in_ECX;
-  Getter_GlobalHandle();
-  Counter_NextIdByte(in_ECX);
+  DAT_0153dcbc = this;
+  pAVar2 = this;
+  Getter_GlobalHandle(this,uVar1);
+  Counter_NextIdByte(pAVar2);
   ExceptionList = local_c;
-  return;
+  return this;
 }
 
 
@@ -15900,12 +15940,11 @@ void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
 
 // 00643460  Netlib::AbstractMessageClass::ctor_dtor
 
-void Netlib::AbstractMessageClass::ctor_dtor(void)
+void __thiscall Netlib::AbstractMessageClass::ctor_dtor(AbstractMessageClass *this)
 
 {
   uint uVar1;
-  undefined4 *in_ECX;
-  undefined4 *puVar2;
+  AbstractMessageClass *pAVar2;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
@@ -15915,15 +15954,15 @@ void Netlib::AbstractMessageClass::ctor_dtor(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = PipeMessageClass<Netlib::StopReplicationResponseMessage>::vftable;
+  *(undefined ***)this = PipeMessageClass<Netlib::StopReplicationResponseMessage>::vftable;
   local_4 = 0;
-  puVar2 = in_ECX;
-  Getter_GlobalHandle();
-  List_RemoveAndSetSentinel(puVar2);
+  pAVar2 = this;
+  Getter_GlobalHandle(this,uVar1);
+  List_RemoveAndSetSentinel(pAVar2);
   DAT_0153dcbc = 0;
   local_4 = 0xffffffff;
-  *in_ECX = vftable;
-  Notify_SendCode13IfSet(uVar1);
+  *(undefined ***)this = vftable;
+  Notify_SendCode13IfSet();
   ExceptionList = local_c;
   return;
 }
@@ -15932,14 +15971,16 @@ void Netlib::AbstractMessageClass::ctor_dtor(void)
 
 // 006434e0  Netlib::PipeMessageClass<Netlib::StopReplicationResponseMessage>::vf00
 
-void Netlib::PipeMessageClass<Netlib::StopReplicationResponseMessage>::vf00(byte param_1)
+PipeMessageClass<Netlib::StopReplicationResponseMessage> * __thiscall
+Netlib::PipeMessageClass<Netlib::StopReplicationResponseMessage>::vf00
+          (PipeMessageClass<Netlib::StopReplicationResponseMessage> *this,byte param_2)
 
 {
   AbstractMessageClass::ctor_dtor();
-  if ((param_1 & 1) != 0) {
-    (**(code **)(*DAT_0153caa8 + 0x10))();
+  if ((param_2 & 1) != 0) {
+    (**(code **)(*DAT_0153caa8 + 0x10))(this,0x17);
   }
-  return;
+  return this;
 }
 
 
@@ -15961,11 +16002,12 @@ void FUN_00643550(void)
 
 // 00643570  Netlib::PipeMessageClass<Netlib::StopReplicationResponseMessage>::vf01
 
-int * Netlib::PipeMessageClass<Netlib::StopReplicationResponseMessage>::vf01(void)
+int * __thiscall
+Netlib::PipeMessageClass<Netlib::StopReplicationResponseMessage>::vf01
+          (PipeMessageClass<Netlib::StopReplicationResponseMessage> *this)
 
 {
   int *piVar1;
-  int in_ECX;
   undefined4 unaff_ESI;
   int unaff_retaddr;
   
@@ -15974,7 +16016,7 @@ int * Netlib::PipeMessageClass<Netlib::StopReplicationResponseMessage>::vf01(voi
     (**(code **)(iRam00000000 + 4))(unaff_ESI);
     return (int *)0x0;
   }
-  piVar1[1] = in_ECX;
+  piVar1[1] = (int)this;
   piVar1[2] = unaff_retaddr;
   piVar1[3] = 0;
   *piVar1 = (int)StopReplicationResponseMessage::vftable;
@@ -15986,10 +16028,13 @@ int * Netlib::PipeMessageClass<Netlib::StopReplicationResponseMessage>::vf01(voi
 
 // 006435e0  Netlib::AbstractMessageClass::ctor_dtor
 
-void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
+AbstractMessageClass * __thiscall
+Netlib::AbstractMessageClass::ctor_dtor(AbstractMessageClass *this,undefined4 param_2)
 
 {
-  undefined4 *in_ECX;
+  uint uVar1;
+  AbstractMessageClass *pAVar2;
+  undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -15997,30 +16042,31 @@ void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
   local_4 = 0xffffffff;
   puStack_8 = &LAB_00e42ac8;
   local_c = ExceptionList;
+  uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = vftable;
-  in_ECX[1] = 0x80000000;
-  *(undefined2 *)((int)in_ECX + 10) = 0;
-  Str_AssignNarrowBounded(param_1,0x578);
-  *in_ECX = PipeMessageClass<Netlib::ReplicationMessage>::vftable;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 4) = 0x80000000;
+  *(undefined2 *)(this + 10) = 0;
+  Str_AssignNarrowBounded(param_2,0x578);
+  *(undefined ***)this = PipeMessageClass<Netlib::ReplicationMessage>::vftable;
   local_4 = 0;
-  DAT_0153dcc0 = in_ECX;
-  Getter_GlobalHandle();
-  Counter_NextIdByte(in_ECX);
+  DAT_0153dcc0 = this;
+  pAVar2 = this;
+  Getter_GlobalHandle(this,uVar1);
+  Counter_NextIdByte(pAVar2);
   ExceptionList = local_c;
-  return;
+  return this;
 }
 
 
 
 // 00643690  Netlib::AbstractMessageClass::ctor_dtor
 
-void Netlib::AbstractMessageClass::ctor_dtor(void)
+void __thiscall Netlib::AbstractMessageClass::ctor_dtor(AbstractMessageClass *this)
 
 {
   uint uVar1;
-  undefined4 *in_ECX;
-  undefined4 *puVar2;
+  AbstractMessageClass *pAVar2;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
@@ -16030,15 +16076,15 @@ void Netlib::AbstractMessageClass::ctor_dtor(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = PipeMessageClass<Netlib::ReplicationMessage>::vftable;
+  *(undefined ***)this = PipeMessageClass<Netlib::ReplicationMessage>::vftable;
   local_4 = 0;
-  puVar2 = in_ECX;
-  Getter_GlobalHandle();
-  List_RemoveAndSetSentinel(puVar2);
+  pAVar2 = this;
+  Getter_GlobalHandle(this,uVar1);
+  List_RemoveAndSetSentinel(pAVar2);
   DAT_0153dcc0 = 0;
   local_4 = 0xffffffff;
-  *in_ECX = vftable;
-  Notify_SendCode13IfSet(uVar1);
+  *(undefined ***)this = vftable;
+  Notify_SendCode13IfSet();
   ExceptionList = local_c;
   return;
 }
@@ -16047,24 +16093,29 @@ void Netlib::AbstractMessageClass::ctor_dtor(void)
 
 // 00643710  Netlib::PipeMessageClass<Netlib::ReplicationMessage>::vf00
 
-void Netlib::PipeMessageClass<Netlib::ReplicationMessage>::vf00(byte param_1)
+PipeMessageClass<Netlib::ReplicationMessage> * __thiscall
+Netlib::PipeMessageClass<Netlib::ReplicationMessage>::vf00
+          (PipeMessageClass<Netlib::ReplicationMessage> *this,byte param_2)
 
 {
   AbstractMessageClass::ctor_dtor();
-  if ((param_1 & 1) != 0) {
-    (**(code **)(*DAT_0153caa8 + 0x10))();
+  if ((param_2 & 1) != 0) {
+    (**(code **)(*DAT_0153caa8 + 0x10))(this,0x17);
   }
-  return;
+  return this;
 }
 
 
 
 // 00643870  Netlib::AbstractMessageClass::ctor_dtor
 
-void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
+AbstractMessageClass * __thiscall
+Netlib::AbstractMessageClass::ctor_dtor(AbstractMessageClass *this,undefined4 param_2)
 
 {
-  undefined4 *in_ECX;
+  uint uVar1;
+  AbstractMessageClass *pAVar2;
+  undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -16072,30 +16123,31 @@ void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
   local_4 = 0xffffffff;
   puStack_8 = &LAB_00e42b28;
   local_c = ExceptionList;
+  uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = vftable;
-  in_ECX[1] = 0x80000000;
-  *(undefined2 *)((int)in_ECX + 10) = 0;
-  Str_AssignNarrowBounded(param_1,0x578);
-  *in_ECX = MessengerMessageClass<Netlib::DyconetJoinRequestMessage>::vftable;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)(this + 4) = 0x80000000;
+  *(undefined2 *)(this + 10) = 0;
+  Str_AssignNarrowBounded(param_2,0x578);
+  *(undefined ***)this = MessengerMessageClass<Netlib::DyconetJoinRequestMessage>::vftable;
   local_4 = 0;
-  DAT_0153ceb8 = in_ECX;
-  Getter_GlobalHandle();
-  Counter_NextIdByte(in_ECX);
+  DAT_0153ceb8 = this;
+  pAVar2 = this;
+  Getter_GlobalHandle(this,uVar1);
+  Counter_NextIdByte(pAVar2);
   ExceptionList = local_c;
-  return;
+  return this;
 }
 
 
 
 // 00643910  Netlib::AbstractMessageClass::ctor_dtor
 
-void Netlib::AbstractMessageClass::ctor_dtor(void)
+void __thiscall Netlib::AbstractMessageClass::ctor_dtor(AbstractMessageClass *this)
 
 {
   uint uVar1;
-  undefined4 *in_ECX;
-  undefined4 *puVar2;
+  AbstractMessageClass *pAVar2;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
@@ -16105,15 +16157,15 @@ void Netlib::AbstractMessageClass::ctor_dtor(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = MessengerMessageClass<Netlib::DyconetJoinRequestMessage>::vftable;
+  *(undefined ***)this = MessengerMessageClass<Netlib::DyconetJoinRequestMessage>::vftable;
   local_4 = 0;
-  puVar2 = in_ECX;
-  Getter_GlobalHandle();
-  List_RemoveAndSetSentinel(puVar2);
+  pAVar2 = this;
+  Getter_GlobalHandle(this,uVar1);
+  List_RemoveAndSetSentinel(pAVar2);
   DAT_0153ceb8 = 0;
   local_4 = 0xffffffff;
-  *in_ECX = vftable;
-  Notify_SendCode13IfSet(uVar1);
+  *(undefined ***)this = vftable;
+  Notify_SendCode13IfSet();
   ExceptionList = local_c;
   return;
 }

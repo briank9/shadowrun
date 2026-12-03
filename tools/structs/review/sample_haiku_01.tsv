@@ -1,0 +1,151 @@
+# Struct spec for 10 classes (sample_haiku_01). Format as adept_entity.tsv.
+# Evidence: ctor/dtor bodies + field_usage.py offsets. Derived classes omit vftable (it lives in the base).
+# Unnamed fields stay field_XX. Sizes are minimums unless marked exact.
+
+struct	sr::AntiMagicTech	0x54	Tech	size is a minimum (last field 0x50); constructor not found by name in fn.tsv, so no ctor evidence
+field	sr::AntiMagicTech	0x1c	Handle	h1c	handle, index masked 0xffff, checked against g_HandleTable
+field	sr::AntiMagicTech	0x28	Handle	h28	handle, checked against g_HandleTable
+field	sr::AntiMagicTech	0x2c	bool	flag_2c	tested as char
+field	sr::AntiMagicTech	0x30	bool	flag_30	tested as char
+field	sr::AntiMagicTech	0x38	Handle	h38	handle, checked against g_HandleTable
+field	sr::AntiMagicTech	0x3c	float	field_3c	compared with 0.0
+field	sr::AntiMagicTech	0x40	float	field_40	compared with 0.0, minus param in one method
+field	sr::AntiMagicTech	0x48	float	accum_48	accumulates a local delta
+field	sr::AntiMagicTech	0x4c	float	accum_4c	accumulates a local delta, compared with 0.25
+field	sr::AntiMagicTech	0x50	bool	flag_50	cleared in one method
+
+struct	sr::srPortal	0x164	-	base ctor calls Wrap_InitObj_004f8640 (not named); base class not identified
+field	sr::srPortal	0x00	void*	vftable
+field	sr::srPortal	0x10c	int	field_10c	compared with 0x30
+field	sr::srPortal	0x120	ushort	field_120	read and copied to param_1+0x2cc
+field	sr::srPortal	0x122	ushort	field_122	read in two methods
+field	sr::srPortal	0x124	ushort	field_124	read in two methods
+field	sr::srPortal	0x130	uint	group_130	zeroed in ctor (group 0x130..0x13c)
+field	sr::srPortal	0x138	void*	queue_138	allocated in ctor (std::bad_alloc result), drained in dtor
+field	sr::srPortal	0x13c	uint	field_13c	zeroed in ctor
+field	sr::srPortal	0x140	int	index_140	-1 in ctor
+field	sr::srPortal	0x148	void*	queue_148	allocated in ctor, drained in dtor
+field	sr::srPortal	0x14c	uint	field_14c	zeroed in ctor
+field	sr::srPortal	0x150	int	index_150	-1 in ctor
+field	sr::srPortal	0x158	void*	queue_158	allocated in ctor, drained in dtor
+field	sr::srPortal	0x15c	uint	field_15c	zeroed in ctor
+field	sr::srPortal	0x160	int	index_160	-1 in ctor
+
+struct	sr::srAggregateDebrisPrimitive	0x100	srAggregatePrimitive	exact size: ctor allocates 0x100 bytes
+field	sr::srAggregateDebrisPrimitive	0x0c8	float	field_c8	returned as float
+field	sr::srAggregateDebrisPrimitive	0x0e0	void*	handles_e0	array of Handle entries; count at 0x0e4
+field	sr::srAggregateDebrisPrimitive	0x0e4	int	count_e4	loop bound over handles_e0
+field	sr::srAggregateDebrisPrimitive	0x0f0	void*	ptr_f0	freed with Mem_FreeOrRelease, zeroed in ctor
+field	sr::srAggregateDebrisPrimitive	0x0f4	Handle	hRef_f4	looked up with Table_LookupByHandle, zeroed in ctor
+
+struct	sr::ProjectedParticleSystemInstance	0x128	PixelStorm::LayerInstance	size is a minimum (last field 0x124)
+field	sr::ProjectedParticleSystemInstance	0x0e0	void*	ptr_e0	read in one method
+field	sr::ProjectedParticleSystemInstance	0x0f0	int	copy_f0	copied from source object +0x160 (piVar4[0x58])
+field	sr::ProjectedParticleSystemInstance	0x0f4	int	copy_f4	copied from source object +0x164
+field	sr::ProjectedParticleSystemInstance	0x0f8	int	copy_f8	copied from source object +0x168
+field	sr::ProjectedParticleSystemInstance	0x0fc	int	copy_fc	copied from source object +0x16c
+field	sr::ProjectedParticleSystemInstance	0x100	int	copy_100	copied from source object +0x170
+field	sr::ProjectedParticleSystemInstance	0x104	int	copy_104	copied from source object +0x174
+field	sr::ProjectedParticleSystemInstance	0x108	int	copy_108	copied from source object +0x178
+field	sr::ProjectedParticleSystemInstance	0x10c	int	copy_10c	copied from source object +0x17c
+field	sr::ProjectedParticleSystemInstance	0x110	int	copy_110	copied from source object +0x180
+field	sr::ProjectedParticleSystemInstance	0x114	int	copy_114	copied from source object +0x184
+field	sr::ProjectedParticleSystemInstance	0x118	int	copy_118	copied from source object +0x188
+field	sr::ProjectedParticleSystemInstance	0x120	Handle	hRef_120	handle, index masked 0xffff; zeroed in ctor
+field	sr::ProjectedParticleSystemInstance	0x124	void*	camera_124	camera object created in ctor (Camera_Create(4)); vfunc +0x1c called on it in dtor
+
+struct	sr::srThreat	0x520	gaia::Threat	size is a minimum (last field 0x518 + 8)
+field	sr::srThreat	0x014	Handle	h14	handle, checked against g_HandleTable
+field	sr::srThreat	0x018	Handle	h18	handle, checked against g_HandleTable
+field	sr::srThreat	0x01c	void*	ptr_1c	object pointer copied in one method
+field	sr::srThreat	0x104	float	pos_x	position component, distance-squared against another object
+field	sr::srThreat	0x108	float	pos_y	position component, compared with other object + offset 0x460
+field	sr::srThreat	0x10c	float	pos_z	position component, distance-squared against another object
+field	sr::srThreat	0x148	bool	flag_148	tested as char
+field	sr::srThreat	0x158	float	field_158	used in position difference with 0x56 and other object
+field	sr::srThreat	0x16c	short	key_16c	compared with a short at other object + 0x368, reset to 0 check
+field	sr::srThreat	0x441	bool	flag_441	tested in one method
+field	sr::srThreat	0x444	bool	flag_444	tested in two methods
+field	sr::srThreat	0x446	bool	flag_446	tested in four methods
+field	sr::srThreat	0x447	bool	flag_447	cleared in two methods
+field	sr::srThreat	0x460	float	scale_460	compared with 1.0
+field	sr::srThreat	0x468	int	field_468	zeroed in two methods
+field	sr::srThreat	0x46c	int	state_46c	value 6 becomes 3
+field	sr::srThreat	0x480	double	timer_480	compared with 0.5 and 4.0
+field	sr::srThreat	0x494	bool	flag_494	assigned from a comparison
+field	sr::srThreat	0x4d0	bool	flag_4d0	zeroed in ctor
+field	sr::srThreat	0x4d1	bool	flag_4d1	zeroed in ctor
+field	sr::srThreat	0x4d2	bool	flag_4d2	zeroed in ctor
+field	sr::srThreat	0x4d3	bool	flag_4d3	zeroed in ctor
+field	sr::srThreat	0x4d4	bool	flag_4d4	zeroed in ctor
+field	sr::srThreat	0x4d5	bool	flag_4d5	zeroed in ctor
+field	sr::srThreat	0x4d6	bool	flag_4d6	zeroed in ctor
+field	sr::srThreat	0x4d7	bool	flag_4d7	zeroed in ctor
+field	sr::srThreat	0x4d8	bool	flag_4d8	returned in one method
+field	sr::srThreat	0x4d9	bool	flag_4d9	zeroed in ctor
+field	sr::srThreat	0x4da	bool	flag_4da	zeroed in ctor
+field	sr::srThreat	0x4db	bool	flag_4db	tested in five methods
+field	sr::srThreat	0x4dc	bool	flag_4dc	set from another object's byte in one method
+field	sr::srThreat	0x4dd	bool	flag_4dd	zeroed in two methods
+field	sr::srThreat	0x4de	bool	flag_4de	zeroed in two methods
+field	sr::srThreat	0x4e0	int	field_4e0	zeroed in ctor
+field	sr::srThreat	0x4e4	int	field_4e4	zeroed in ctor
+field	sr::srThreat	0x4e8	int	field_4e8	set to ctor param_3 in one ctor overload
+field	sr::srThreat	0x4ec	uint	copy_4ec	copied from other object + 0x24
+field	sr::srThreat	0x4f0	uint	copy_4f0	copied from other object + 0x28
+field	sr::srThreat	0x4f4	uint	copy_4f4	copied from other object + 0x2c
+field	sr::srThreat	0x4f8	int	copy_4f8	copied from int 0x13b in same object
+field	sr::srThreat	0x4fc	int	copy_4fc	copied from int 0x13c in same object
+field	sr::srThreat	0x500	int	copy_500	copied from int 0x13d in same object
+field	sr::srThreat	0x508	double	time_508	difference with other object's double + 0x30
+field	sr::srThreat	0x510	double	field_510	compared with time difference
+field	sr::srThreat	0x518	double	field_518	compared with time difference
+
+struct	gaia::Action_Timer	0x88	gaia::Action	size is a minimum (last field 0x84)
+field	gaia::Action_Timer	0x050	bool	flag_50	set to 1 in one method
+field	gaia::Action_Timer	0x084	int	state_84	switch selector, zeroed in ctor
+
+struct	sr::State_Search	0x4c	gaia::State	size is a minimum (last field 0x48)
+field	sr::State_Search	0x020	Handle	h20	handle, checked against g_HandleTable
+field	sr::State_Search	0x028	bool	flag_28	tested in one method
+field	sr::State_Search	0x02c	float	field_2c	returned as float
+field	sr::State_Search	0x030	float	field_30	multiplied, passed to vfunc +0x228
+field	sr::State_Search	0x040	bool	flag_40	tested in one method
+field	sr::State_Search	0x044	uint	field_44	copied in one method
+field	sr::State_Search	0x048	void*	obj_48	owned pointer, destroyed in ctor when set; its +0x1a0 is compared with 3
+
+struct	sr::srMultipassCamera	0x4a0	Elemental::Camera	size is a minimum (last field 0x488 + 0x18 critical section)
+field	sr::srMultipassCamera	0x164	void*	arr_164	array of 0x60-byte entries, count at 0x168, memset per entry
+field	sr::srMultipassCamera	0x168	int	count_168	compared with 3 in ctor
+field	sr::srMultipassCamera	0x448	uint	field_448	zeroed in one method
+field	sr::srMultipassCamera	0x470	bool	flag_470	set in ctor, copied to param_1+0x380 in three methods
+field	sr::srMultipassCamera	0x471	bool	flag_471	set in ctor, copied to param_1+0x381 in three methods
+field	sr::srMultipassCamera	0x472	bool	flag_472	set in ctor, copied to param_1+0x382 in three methods
+field	sr::srMultipassCamera	0x473	bool	flag_473	set in ctor, copied to param_1+0x383 in three methods
+field	sr::srMultipassCamera	0x474	bool	flag_474	set in ctor, copied to param_1+0x384 in three methods
+field	sr::srMultipassCamera	0x475	bool	flag_475	set in ctor, copied to param_1+0x385 in three methods
+field	sr::srMultipassCamera	0x476	bool	flag_476	set in ctor, copied to param_1+0x386 in three methods
+field	sr::srMultipassCamera	0x477	bool	flag_477	zeroed in ctor, tested in one method
+field	sr::srMultipassCamera	0x47c	void*	buf_47c	allocated in ctor (std::bad_alloc result)
+field	sr::srMultipassCamera	0x480	uint	count_480	zeroed in ctor
+field	sr::srMultipassCamera	0x484	int	index_484	-1 in ctor
+field	sr::srMultipassCamera	0x488	void*	cs_488	CRITICAL_SECTION (0x18 bytes), initialised in ctor, deleted in dtor
+
+struct	Netlib::CQosManager	0x273c	-	size is a minimum (last field 0x2738); ctor stores this in global DAT_0153da94 (singleton pointer)
+field	Netlib::CQosManager	0x00	void*	vftable
+field	Netlib::CQosManager	0x04	uint	counter_04	incremented in one method, read in another
+field	Netlib::CQosManager	0x198	void*	entries_198	array of 100 entries of 0x60 bytes (in_ECX + 0x66), ctor/dtor construct and destroy them
+field	Netlib::CQosManager	0x271c	void*	list_head_271c	list head, points at 0x2724 after ctor
+field	Netlib::CQosManager	0x2720	int	count_2720	zeroed in ctor
+field	Netlib::CQosManager	0x2728	int	field_2728	zeroed in one method
+field	Netlib::CQosManager	0x272c	void*	list_tail_272c	points at 0x2718 after ctor
+field	Netlib::CQosManager	0x2730	void*	field_2730	zeroed in ctor, checked with flag 0x2738
+field	Netlib::CQosManager	0x2738	bool	flag_2738	set in four methods, checked with field 0x2730
+
+struct	sr::srWorld	0x1e0	gaia::gaiaWorld	size is a minimum (last field 0x1c8 + 0x18 critical section)
+field	sr::srWorld	0x09c	Handle	h9c	handle, checked against g_HandleTable
+field	sr::srWorld	0x19c	void*	ptr_19c	loaded in one method
+field	sr::srWorld	0x1bc	void*	buf_1bc	allocated in ctor (std::bad_alloc result)
+field	sr::srWorld	0x1c0	uint	count_1c0	zeroed in ctor
+field	sr::srWorld	0x1c4	int	index_1c4	-1 in ctor
+field	sr::srWorld	0x1c8	void*	cs_1c8	CRITICAL_SECTION (0x18 bytes), initialised in ctor, deleted in dtor

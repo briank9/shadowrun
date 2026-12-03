@@ -29322,7 +29322,9 @@ void Unwind_00e2a49c(void)
 void Unwind_00e2a4e0(void)
 
 {
-  Adept::MainThread::ctor_dtor();
+  int unaff_EBP;
+  
+  Adept::MainThread::ctor_dtor((MainThread *)(unaff_EBP + -0xba48));
   return;
 }
 
@@ -29366,7 +29368,9 @@ void Unwind_00e2a501(void)
 void Unwind_00e2a50c(void)
 
 {
-  srPCRenderThread::ctor_dtor();
+  int unaff_EBP;
+  
+  srPCRenderThread::ctor_dtor((srPCRenderThread *)(unaff_EBP + -0xbb78));
   return;
 }
 
@@ -29377,7 +29381,9 @@ void Unwind_00e2a50c(void)
 void Unwind_00e2a517(void)
 
 {
-  IO::LoaderThread::ctor_dtor();
+  int unaff_EBP;
+  
+  IO::LoaderThread::ctor_dtor((LoaderThread *)(unaff_EBP + -0xb7b0));
   return;
 }
 
@@ -29388,7 +29394,9 @@ void Unwind_00e2a517(void)
 void Unwind_00e2a522(void)
 
 {
-  IO::LoaderThread::ctor_dtor();
+  int unaff_EBP;
+  
+  IO::LoaderThread::ctor_dtor((LoaderThread *)(unaff_EBP + -0xb808));
   return;
 }
 
@@ -29423,7 +29431,9 @@ void Unwind_00e2a53b(void)
 void Unwind_00e2a549(void)
 
 {
-  PC::DInput::ctor_dtor();
+  int unaff_EBP;
+  
+  PC::DInput::ctor_dtor((DInput *)(unaff_EBP + -0xb640));
   return;
 }
 
@@ -29434,7 +29444,9 @@ void Unwind_00e2a549(void)
 void Unwind_00e2a554(void)
 
 {
-  sr::srResourceManager::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::srResourceManager::ctor_dtor((srResourceManager *)(unaff_EBP + -0xb690));
   return;
 }
 
@@ -29445,7 +29457,9 @@ void Unwind_00e2a554(void)
 void Unwind_00e2a55f(void)
 
 {
-  sr::ObjectManager::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::ObjectManager::ctor_dtor((ObjectManager *)(unaff_EBP + -0xb5a8));
   return;
 }
 
@@ -29456,7 +29470,9 @@ void Unwind_00e2a55f(void)
 void Unwind_00e2a56a(void)
 
 {
-  PCNetwork::PCNetworkManager::ctor_dtor();
+  int unaff_EBP;
+  
+  PCNetwork::PCNetworkManager::ctor_dtor((PCNetworkManager *)(unaff_EBP + -0x1390));
   return;
 }
 
@@ -29511,7 +29527,9 @@ void Unwind_00e2a596(void)
 void Unwind_00e2a5a1(void)
 
 {
-  Generic::TriggeredThread::ctor_dtor();
+  int unaff_EBP;
+  
+  Generic::TriggeredThread::ctor_dtor((TriggeredThread *)(unaff_EBP + -0xb878));
   return;
 }
 
@@ -29522,7 +29540,9 @@ void Unwind_00e2a5a1(void)
 void Unwind_00e2a5ac(void)
 
 {
-  Generic::TriggeredThread::ctor_dtor();
+  int unaff_EBP;
+  
+  Generic::TriggeredThread::ctor_dtor((TriggeredThread *)(unaff_EBP + -0xb758));
   return;
 }
 
@@ -29533,7 +29553,9 @@ void Unwind_00e2a5ac(void)
 void Unwind_00e2a5b7(void)
 
 {
-  Generic::TriggeredThread::ctor_dtor();
+  int unaff_EBP;
+  
+  Generic::TriggeredThread::ctor_dtor((TriggeredThread *)(unaff_EBP + -0xb3e0));
   return;
 }
 
@@ -29544,7 +29566,9 @@ void Unwind_00e2a5b7(void)
 void Unwind_00e2a5c2(void)
 
 {
-  Generic::TriggeredThread::ctor_dtor();
+  int unaff_EBP;
+  
+  Generic::TriggeredThread::ctor_dtor((TriggeredThread *)(unaff_EBP + -0xb9f4));
   return;
 }
 
@@ -29566,7 +29590,9 @@ void Unwind_00e2a5cd(void)
 void Unwind_00e2a5d8(void)
 
 {
-  Generic::WorkerThread::ctor_dtor();
+  int unaff_EBP;
+  
+  Generic::WorkerThread::ctor_dtor((WorkerThread *)(unaff_EBP + -0xb984));
   return;
 }
 
@@ -29577,7 +29603,9 @@ void Unwind_00e2a5d8(void)
 void Unwind_00e2a5e3(void)
 
 {
-  Generic::WorkerThread::ctor_dtor();
+  int unaff_EBP;
+  
+  Generic::WorkerThread::ctor_dtor((WorkerThread *)(unaff_EBP + -0xb9cc));
   return;
 }
 
@@ -29588,7 +29616,9 @@ void Unwind_00e2a5e3(void)
 void Unwind_00e2a5ee(void)
 
 {
-  Generic::WorkerThread::ctor_dtor();
+  int unaff_EBP;
+  
+  Generic::WorkerThread::ctor_dtor((WorkerThread *)(unaff_EBP + -0xb9a8));
   return;
 }
 
@@ -29610,7 +29640,9 @@ void Unwind_00e2a5f9(void)
 void Unwind_00e2a604(void)
 
 {
-  Generic::WorkerThread::ctor_dtor();
+  int unaff_EBP;
+  
+  Generic::WorkerThread::ctor_dtor((WorkerThread *)(unaff_EBP + -0xb8d8));
   return;
 }
 
@@ -29632,7 +29664,9 @@ void Unwind_00e2a60f(void)
 void Unwind_00e2a61a(void)
 
 {
-  Generic::TriggeredThread::ctor_dtor();
+  int unaff_EBP;
+  
+  Generic::TriggeredThread::ctor_dtor((TriggeredThread *)(unaff_EBP + -0xb960));
   return;
 }
 
@@ -29950,7 +29984,9 @@ void Unwind_00e2aa50(void)
 void Unwind_00e2aa80(void)
 
 {
-  sr::XUICommand::ctor_dtor();
+  int unaff_EBP;
+  
+  sr::XUICommand::ctor_dtor(*(XUICommand **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -30403,7 +30439,9 @@ void Unwind_00e2aeb0(void)
 void Unwind_00e2aee0(void)
 
 {
-  CXuiModule::ctor_dtor();
+  int unaff_EBP;
+  
+  CXuiModule::ctor_dtor(*(CXuiModule **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -30447,7 +30485,9 @@ void Unwind_00e2af01(void)
 void Unwind_00e2af30(void)
 
 {
-  CXuiModule::ctor_dtor();
+  int unaff_EBP;
+  
+  CXuiModule::ctor_dtor(*(CXuiModule **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -30791,7 +30831,9 @@ void Unwind_00e2b2a0(void)
 void Unwind_00e2b2d0(void)
 
 {
-  CSRInGameScene::ctor_dtor();
+  int unaff_EBP;
+  
+  CSRInGameScene::ctor_dtor(*(CSRInGameScene **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -30802,7 +30844,9 @@ void Unwind_00e2b2d0(void)
 void Unwind_00e2b300(void)
 
 {
-  CSRInGameScene::ctor_dtor();
+  int unaff_EBP;
+  
+  CSRInGameScene::ctor_dtor(*(CSRInGameScene **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -30813,7 +30857,9 @@ void Unwind_00e2b300(void)
 void Unwind_00e2b330(void)
 
 {
-  CSRInGameScene::ctor_dtor();
+  int unaff_EBP;
+  
+  CSRInGameScene::ctor_dtor(*(CSRInGameScene **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -30835,7 +30881,9 @@ void Unwind_00e2b338(void)
 void Unwind_00e2b360(void)
 
 {
-  CSRInGameScene::ctor_dtor();
+  int unaff_EBP;
+  
+  CSRInGameScene::ctor_dtor(*(CSRInGameScene **)(unaff_EBP + -0x10));
   return;
 }
 
