@@ -69,7 +69,7 @@ void Unwind_00e6ba8e(void)
 void Unwind_00e6bad0(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -80,7 +80,7 @@ void Unwind_00e6bad0(void)
 void Unwind_00e6bad8(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -91,7 +91,7 @@ void Unwind_00e6bad8(void)
 void Unwind_00e6bae0(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -113,7 +113,7 @@ void Unwind_00e6bb10(void)
 void Unwind_00e6bb40(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -124,7 +124,7 @@ void Unwind_00e6bb40(void)
 void Unwind_00e6bb70(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -135,7 +135,7 @@ void Unwind_00e6bb70(void)
 void Unwind_00e6bba0(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -146,7 +146,7 @@ void Unwind_00e6bba0(void)
 void Unwind_00e6bbd0(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -157,7 +157,7 @@ void Unwind_00e6bbd0(void)
 void Unwind_00e6bc00(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -170,7 +170,7 @@ void Unwind_00e6bc30(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + -0x44));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + -0x44));
   return;
 }
 
@@ -183,7 +183,7 @@ void Unwind_00e6bc3b(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + -0x44));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + -0x44));
   return;
 }
 
@@ -196,7 +196,7 @@ void Unwind_00e6bc70(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + -0x4c));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + -0x4c));
   return;
 }
 
@@ -209,7 +209,7 @@ void Unwind_00e6bc7b(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + -0x4c));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + -0x4c));
   return;
 }
 
@@ -222,7 +222,7 @@ void Unwind_00e6bc86(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + -0x50));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + -0x50));
   return;
 }
 
@@ -246,7 +246,7 @@ void Unwind_00e6bcc0(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + -0x54));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + -0x54));
   return;
 }
 
@@ -259,7 +259,7 @@ void Unwind_00e6bccb(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + -0x50));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + -0x50));
   return;
 }
 
@@ -272,7 +272,7 @@ void Unwind_00e6bcd6(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + -0x50));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + -0x50));
   return;
 }
 
@@ -296,7 +296,7 @@ void Unwind_00e6bd08(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + -100));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + -100));
   return;
 }
 
@@ -309,7 +309,7 @@ void Unwind_00e6bd13(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + -100));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + -100));
   return;
 }
 
@@ -446,7 +446,7 @@ void Unwind_00e6bf00(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + -0x1c));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + -0x1c));
   return;
 }
 
@@ -459,7 +459,7 @@ void Unwind_00e6bf30(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + -0x1c));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + -0x1c));
   return;
 }
 
@@ -472,7 +472,7 @@ void Unwind_00e6bf60(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + -0x1c));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + -0x1c));
   return;
 }
 
@@ -789,7 +789,7 @@ void Unwind_00e6c0e0(void)
 void Unwind_00e6c120(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -811,7 +811,7 @@ void Unwind_00e6c150(void)
 void Unwind_00e6c158(void)
 
 {
-  FUN_00987330();
+  Obj_ClearListsAndFreeBuffer();
   return;
 }
 
@@ -869,7 +869,7 @@ void Unwind_00e6c1a0(void)
 void Unwind_00e6c1a8(void)
 
 {
-  FUN_00987330();
+  Obj_ClearListsAndFreeBuffer();
   return;
 }
 
@@ -934,7 +934,7 @@ void Unwind_00e6c1cb(void)
 void Unwind_00e6c200(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -945,7 +945,7 @@ void Unwind_00e6c200(void)
 void Unwind_00e6c208(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -956,7 +956,7 @@ void Unwind_00e6c208(void)
 void Unwind_00e6c210(void)
 
 {
-  FUN_00492200();
+  Obj_DestroyArraysAndString();
   return;
 }
 
@@ -967,7 +967,7 @@ void Unwind_00e6c210(void)
 void Unwind_00e6c218(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -978,7 +978,7 @@ void Unwind_00e6c218(void)
 void Unwind_00e6c220(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -989,7 +989,7 @@ void Unwind_00e6c220(void)
 void Unwind_00e6c228(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -1000,7 +1000,7 @@ void Unwind_00e6c228(void)
 void Unwind_00e6c230(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -1392,7 +1392,7 @@ void Unwind_00e6c460(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + -0x1c));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + -0x1c));
   return;
 }
 
@@ -1405,7 +1405,7 @@ void Unwind_00e6c46b(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + -0x1c));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + -0x1c));
   return;
 }
 
@@ -1416,7 +1416,7 @@ void Unwind_00e6c46b(void)
 void Unwind_00e6c4a0(void)
 
 {
-  FUN_0079fc70();
+  Vec_FreeBufferB();
   return;
 }
 
@@ -1427,7 +1427,7 @@ void Unwind_00e6c4a0(void)
 void Unwind_00e6c4a8(void)
 
 {
-  FUN_0079fc70();
+  Vec_FreeBufferB();
   return;
 }
 
@@ -1438,7 +1438,7 @@ void Unwind_00e6c4a8(void)
 void Unwind_00e6c4b3(void)
 
 {
-  FUN_00bc2d20();
+  Wrap_FreeMember0x00();
   return;
 }
 
@@ -1449,7 +1449,7 @@ void Unwind_00e6c4b3(void)
 void Unwind_00e6c4be(void)
 
 {
-  FUN_00bc2d20();
+  Wrap_FreeMember0x00();
   return;
 }
 
@@ -1460,7 +1460,7 @@ void Unwind_00e6c4be(void)
 void Unwind_00e6c4f0(void)
 
 {
-  FUN_00bc2d40();
+  Buf_FreeFourMembers();
   return;
 }
 
@@ -1471,7 +1471,7 @@ void Unwind_00e6c4f0(void)
 void Unwind_00e6c520(void)
 
 {
-  thunk_FUN_00404290();
+  ReleaseOwnedPtrA();
   return;
 }
 
@@ -1482,7 +1482,7 @@ void Unwind_00e6c520(void)
 void Unwind_00e6c528(void)
 
 {
-  FUN_00bc2d40();
+  Buf_FreeFourMembers();
   return;
 }
 
@@ -1493,7 +1493,7 @@ void Unwind_00e6c528(void)
 void Unwind_00e6c550(void)
 
 {
-  FUN_00bc2d40();
+  Buf_FreeFourMembers();
   return;
 }
 
@@ -1504,7 +1504,7 @@ void Unwind_00e6c550(void)
 void Unwind_00e6c580(void)
 
 {
-  FUN_0079fc70();
+  Vec_FreeBufferB();
   return;
 }
 
@@ -1515,7 +1515,7 @@ void Unwind_00e6c580(void)
 void Unwind_00e6c588(void)
 
 {
-  FUN_00bc2d40();
+  Buf_FreeFourMembers();
   return;
 }
 
@@ -1526,7 +1526,7 @@ void Unwind_00e6c588(void)
 void Unwind_00e6c5b0(void)
 
 {
-  FUN_00bc2d40();
+  Buf_FreeFourMembers();
   return;
 }
 
@@ -1537,7 +1537,7 @@ void Unwind_00e6c5b0(void)
 void Unwind_00e6c5e0(void)
 
 {
-  FUN_0046bc90();
+  Release_FreeMemberPtr();
   return;
 }
 
@@ -1548,7 +1548,7 @@ void Unwind_00e6c5e0(void)
 void Unwind_00e6c5e8(void)
 
 {
-  FUN_00bc2d40();
+  Buf_FreeFourMembers();
   return;
 }
 
@@ -1613,7 +1613,7 @@ void Unwind_00e6c670(void)
 void Unwind_00e6c6a0(void)
 
 {
-  FUN_00bc7170();
+  Class_ReleaseAndFreeMember4();
   return;
 }
 
@@ -1635,7 +1635,7 @@ void Unwind_00e6c6d0(void)
 void Unwind_00e6c6db(void)
 
 {
-  FUN_00bc71e0();
+  Vec_FreeAndReset7();
   return;
 }
 
@@ -1657,7 +1657,7 @@ void Unwind_00e6c710(void)
 void Unwind_00e6c71b(void)
 
 {
-  FUN_00bc71e0();
+  Vec_FreeAndReset7();
   return;
 }
 
@@ -1670,7 +1670,7 @@ void Unwind_00e6c726(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + 8));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + 8));
   return;
 }
 
@@ -1683,7 +1683,7 @@ void Unwind_00e6c750(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + -0x1c));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + -0x1c));
   return;
 }
 
@@ -1696,7 +1696,7 @@ void Unwind_00e6c75b(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + -0x1c));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + -0x1c));
   return;
 }
 
@@ -1753,7 +1753,7 @@ void Unwind_00e6c850(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + -0x1c));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + -0x1c));
   return;
 }
 
@@ -1766,7 +1766,7 @@ void Unwind_00e6c880(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + -0x1c));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + -0x1c));
   return;
 }
 
@@ -1779,7 +1779,7 @@ void Unwind_00e6c8b0(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + 4));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + 4));
   return;
 }
 
@@ -1819,7 +1819,7 @@ void Unwind_00e6c910(void)
 void Unwind_00e6c940(void)
 
 {
-  FUN_00bce4a0();
+  Class_DestroyAndFree();
   return;
 }
 
@@ -1830,7 +1830,7 @@ void Unwind_00e6c940(void)
 void Unwind_00e6c94b(void)
 
 {
-  FUN_00bcdb10();
+  Obj_FreeMemberPtr_00bcdb10();
   return;
 }
 
@@ -1852,7 +1852,7 @@ void Unwind_00e6c956(void)
 void Unwind_00e6c980(void)
 
 {
-  FUN_00bce4a0();
+  Class_DestroyAndFree();
   return;
 }
 
@@ -1863,7 +1863,7 @@ void Unwind_00e6c980(void)
 void Unwind_00e6c98b(void)
 
 {
-  FUN_00bcdb10();
+  Obj_FreeMemberPtr_00bcdb10();
   return;
 }
 
@@ -1885,7 +1885,7 @@ void Unwind_00e6c996(void)
 void Unwind_00e6c9c0(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -1940,7 +1940,7 @@ void Unwind_00e6ca80(void)
 void Unwind_00e6cab0(void)
 
 {
-  FUN_00bd0c50();
+  Vector_FreeAndClearF();
   return;
 }
 
@@ -1951,7 +1951,7 @@ void Unwind_00e6cab0(void)
 void Unwind_00e6cae0(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -1962,7 +1962,7 @@ void Unwind_00e6cae0(void)
 void Unwind_00e6cae8(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -1973,7 +1973,7 @@ void Unwind_00e6cae8(void)
 void Unwind_00e6cb10(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -1995,7 +1995,7 @@ void Unwind_00e6cb40(void)
 void Unwind_00e6cb48(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -2006,7 +2006,7 @@ void Unwind_00e6cb48(void)
 void Unwind_00e6cb53(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -2039,7 +2039,7 @@ void Unwind_00e6cb90(void)
 void Unwind_00e6cb98(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -2050,7 +2050,7 @@ void Unwind_00e6cb98(void)
 void Unwind_00e6cba3(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -2083,7 +2083,7 @@ void Unwind_00e6cbe0(void)
 void Unwind_00e6cbe8(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -2094,7 +2094,7 @@ void Unwind_00e6cbe8(void)
 void Unwind_00e6cbf3(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -2176,7 +2176,7 @@ void Unwind_00e6cccb(void)
 {
   int unaff_EBP;
   
-  FUN_005951c0(*(undefined4 *)(unaff_EBP + -0x44));
+  Tls_GetSlotAndCall(*(undefined4 *)(unaff_EBP + -0x44));
   return;
 }
 
@@ -2209,7 +2209,7 @@ void Unwind_00e6cd70(void)
 void Unwind_00e6cd78(void)
 
 {
-  FUN_00898ab0();
+  Obj_DestroyRangeAndFree();
   return;
 }
 
@@ -2217,10 +2217,12 @@ void Unwind_00e6cd78(void)
 
 // 00e84030  FUN_00e84030
 
+/* AI guess (low): Wrap_InitDeviceMode1002 - forwards constant mode arguments */
+
 void FUN_00e84030(void)
 
 {
-  thunk_FUN_00401dd0(0x1002,0,2,2,0,1,1,0,1);
+  Encode_DescriptorBits(0x1002,0,2,2,0,1,1,0,1);
   return;
 }
 
@@ -2228,10 +2230,12 @@ void FUN_00e84030(void)
 
 // 00e84060  FUN_00e84060
 
+/* AI guess (low): Init_CallFn0x1002 - single call to thunk with constant 0x1002 */
+
 void FUN_00e84060(void)
 
 {
-  thunk_FUN_00401dd0(0x1002,0,2,2,0,1,1,0,1);
+  Encode_DescriptorBits(0x1002,0,2,2,0,1,1,0,1);
   return;
 }
 
@@ -2239,10 +2243,12 @@ void FUN_00e84060(void)
 
 // 00e84150  FUN_00e84150
 
+/* AI guess (low): Thunk_CallInitFlags - single thunk call with fixed flag arguments */
+
 void FUN_00e84150(void)
 
 {
-  thunk_FUN_00401dd0(0x1002,0,2,2,0,1,1,0,1);
+  Encode_DescriptorBits(0x1002,0,2,2,0,1,1,0,1);
   return;
 }
 
@@ -2250,10 +2256,12 @@ void FUN_00e84150(void)
 
 // 00e84180  FUN_00e84180
 
+/* AI guess (low): Wrap_Init00401dd0 - Tiny wrapper calling unnamed init helper */
+
 void FUN_00e84180(void)
 
 {
-  thunk_FUN_00401dd0(0x1002,0,2,2,0,1,1,0,1);
+  Encode_DescriptorBits(0x1002,0,2,2,0,1,1,0,1);
   return;
 }
 
@@ -2262,6 +2270,7 @@ void FUN_00e84180(void)
 // 00e85690  FUN_00e85690
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI guess (low): Init_RegisterFuncPtrs01277bc0 - Stores four function pointers into globals */
 
 void FUN_00e85690(void)
 
@@ -2279,11 +2288,12 @@ void FUN_00e85690(void)
 
 
 
-// 00e96ab0  FUN_00e96ab0
+// 00e96ab0  Global_InitVtableSlots
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI name (med): sets four global vtable pointers */
 
-void FUN_00e96ab0(void)
+void Global_InitVtableSlots(void)
 
 {
   _DAT_01942ca0 = 0x7cfbb0;
@@ -2299,11 +2309,12 @@ void FUN_00e96ab0(void)
 
 
 
-// 00e96b80  FUN_00e96b80
+// 00e96b80  Init_GlobalFunctionTable
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI name (med): stores four static function pointer pairs */
 
-void FUN_00e96b80(void)
+void Init_GlobalFunctionTable(void)
 
 {
   _DAT_01942ce0 = 0x74c620;
@@ -2319,11 +2330,12 @@ void FUN_00e96b80(void)
 
 
 
-// 00e96c50  FUN_00e96c50
+// 00e96c50  Globals_InitDefaults
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI name (med): sets four global default values */
 
-void FUN_00e96c50(void)
+void Globals_InitDefaults(void)
 
 {
   _DAT_01942d20 = 0x7d02e0;
@@ -2342,6 +2354,7 @@ void FUN_00e96c50(void)
 // 00e96d20  FUN_00e96d20
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI guess (low): Init_SetHandlerTable - Stores four global function pointers and zeroes slots */
 
 void FUN_00e96d20(void)
 
@@ -2362,6 +2375,7 @@ void FUN_00e96d20(void)
 // 00e96df0  FUN_00e96df0
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI guess (low): Globals_InitStaticTables - stores four static table pointers */
 
 void FUN_00e96df0(void)
 
@@ -2382,6 +2396,7 @@ void FUN_00e96df0(void)
 // 00e96ec0  FUN_00e96ec0
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI guess (low): Init_SetStaticTableDefaults - sets four static table pointers */
 
 void FUN_00e96ec0(void)
 
@@ -2402,6 +2417,8 @@ void FUN_00e96ec0(void)
 // 00e9b6a0  FUN_00e9b6a0
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI guess (low): Init_StaticVectorTable - Initializes static vector table of 0x1ff entries, sets
+   exit hook */
 
 void FUN_00e9b6a0(void)
 
@@ -2416,23 +2433,24 @@ void FUN_00e9b6a0(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)&local_c;
   ExceptionList = &local_c;
-  FUN_00467360(0);
+  String_AssignCStr(0);
   local_4 = 0;
   _DAT_01957d0c = 0;
   _eh_vector_constructor_iterator_
-            (&DAT_01957d14,0xc,0x1ff,(_func_void_void_ptr *)&LAB_007f4680,FUN_007f4650);
-  FUN_0098982e(&LAB_00f01130,uVar1);
+            (&DAT_01957d14,0xc,0x1ff,(_func_void_void_ptr *)&LAB_007f4680,SharedPtr_Release);
+  Wrap_OnExit(&LAB_00f01130,uVar1);
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 00ea65d0  FUN_00ea65d0
+// 00ea65d0  Init_GlobalMatrixDefaults
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI name (med): Writes identity-like default float blocks to globals */
 
-void FUN_00ea65d0(void)
+void Init_GlobalMatrixDefaults(void)
 
 {
   void *local_c;
@@ -2443,7 +2461,7 @@ void FUN_00ea65d0(void)
   puStack_8 = &LAB_00e67d7a;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_01105cb0 = 0x3f800000;
   _DAT_01105cb4 = 0x3f800000;
   _DAT_01105cb8 = 0x3f800000;
@@ -2453,7 +2471,7 @@ void FUN_00ea65d0(void)
   _DAT_01105cc8 = 0xffffffff;
   local_4 = 0;
   _DAT_01105cd0 = 1;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_01105ce0 = 0x3f800000;
   _DAT_01105ce4 = 0x3f800000;
   _DAT_01105ce8 = 0x3f800000;
@@ -2463,7 +2481,7 @@ void FUN_00ea65d0(void)
   _DAT_01105cf8 = 0xffffffff;
   local_4._0_1_ = 1;
   _DAT_01105d00 = 1;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_01105d10 = 0x3f800000;
   _DAT_01105d14 = 0x3f800000;
   _DAT_01105d18 = 0x3f800000;
@@ -2473,7 +2491,7 @@ void FUN_00ea65d0(void)
   _DAT_01105d28 = 0xffffffff;
   local_4._0_1_ = 2;
   _DAT_01105d30 = 1;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_01105d40 = 0x3f800000;
   _DAT_01105d44 = 0x3f800000;
   _DAT_01105d48 = 0x3f800000;
@@ -2483,7 +2501,7 @@ void FUN_00ea65d0(void)
   _DAT_01105d58 = 0xffffffff;
   local_4._0_1_ = 3;
   _DAT_01105d60 = 2;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_01105d70 = 0x3f800000;
   _DAT_01105d74 = 0x3f800000;
   _DAT_01105d78 = 0x3f800000;
@@ -2493,7 +2511,7 @@ void FUN_00ea65d0(void)
   _DAT_01105d88 = 0xffffffff;
   local_4._0_1_ = 4;
   _DAT_01105d90 = 2;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_01105da0 = 0x3f800000;
   _DAT_01105da4 = 0x3f800000;
   _DAT_01105da8 = 0x3f800000;
@@ -2503,7 +2521,7 @@ void FUN_00ea65d0(void)
   _DAT_01105db8 = 0xffffffff;
   local_4._0_1_ = 5;
   _DAT_01105dc0 = 2;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_01105dd0 = 0x3f800000;
   _DAT_01105dd4 = 0x3f800000;
   _DAT_01105dd8 = 0x3f800000;
@@ -2513,7 +2531,7 @@ void FUN_00ea65d0(void)
   _DAT_01105de8 = 0xffffffff;
   local_4._0_1_ = 6;
   _DAT_01105df0 = 2;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_01105e00 = 0x3f800000;
   _DAT_01105e04 = 0x3f800000;
   _DAT_01105e08 = 0x3f800000;
@@ -2523,7 +2541,7 @@ void FUN_00ea65d0(void)
   _DAT_01105e18 = 0xffffffff;
   local_4._0_1_ = 7;
   _DAT_01105e20 = 2;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_01105e30 = 0x3f800000;
   _DAT_01105e34 = 0x3f800000;
   _DAT_01105e38 = 0x3f800000;
@@ -2533,7 +2551,7 @@ void FUN_00ea65d0(void)
   _DAT_01105e48 = 0xffffffff;
   local_4._0_1_ = 8;
   _DAT_01105e50 = 2;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_01105e60 = 0x3f800000;
   _DAT_01105e64 = 0x3f800000;
   _DAT_01105e68 = 0x3f800000;
@@ -2543,7 +2561,7 @@ void FUN_00ea65d0(void)
   _DAT_01105e78 = 0xffffffff;
   local_4._0_1_ = 9;
   _DAT_01105e80 = 2;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_01105e90 = 0x3f800000;
   _DAT_01105e94 = 0x3f800000;
   _DAT_01105e98 = 0x3f800000;
@@ -2553,7 +2571,7 @@ void FUN_00ea65d0(void)
   _DAT_01105ea8 = 0xffffffff;
   local_4._0_1_ = 10;
   _DAT_01105eb0 = 2;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_01105ec0 = 0x3f800000;
   _DAT_01105ec4 = 0x3f800000;
   _DAT_01105ec8 = 0x3f800000;
@@ -2563,7 +2581,7 @@ void FUN_00ea65d0(void)
   _DAT_01105ed8 = 0xffffffff;
   local_4._0_1_ = 0xb;
   _DAT_01105ee0 = 2;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_01105ef0 = 0x3f800000;
   _DAT_01105ef4 = 0x3f800000;
   _DAT_01105ef8 = 0x3f800000;
@@ -2573,7 +2591,7 @@ void FUN_00ea65d0(void)
   _DAT_01105f08 = 0xffffffff;
   local_4._0_1_ = 0xc;
   _DAT_01105f10 = 2;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_01105f20 = 0x3f800000;
   _DAT_01105f24 = 0x3f800000;
   _DAT_01105f28 = 0x3f800000;
@@ -2583,7 +2601,7 @@ void FUN_00ea65d0(void)
   _DAT_01105f38 = 0xffffffff;
   local_4._0_1_ = 0xd;
   _DAT_01105f40 = 2;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_01105f50 = 0x3f800000;
   _DAT_01105f54 = 0x3f800000;
   _DAT_01105f58 = 0x3f800000;
@@ -2593,7 +2611,7 @@ void FUN_00ea65d0(void)
   _DAT_01105f68 = 0xffffffff;
   local_4._0_1_ = 0xe;
   _DAT_01105f70 = 1;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_01105f80 = 0x3f800000;
   _DAT_01105f84 = 0x3f800000;
   _DAT_01105f88 = 0x3f800000;
@@ -2603,7 +2621,7 @@ void FUN_00ea65d0(void)
   _DAT_01105f98 = 0xffffffff;
   local_4._0_1_ = 0xf;
   _DAT_01105fa0 = 1;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_01105fb0 = 0x3f800000;
   _DAT_01105fb4 = 0x3f800000;
   _DAT_01105fb8 = 0x3f800000;
@@ -2613,7 +2631,7 @@ void FUN_00ea65d0(void)
   _DAT_01105fc8 = 0xffffffff;
   local_4 = CONCAT31(local_4._1_3_,0x10);
   _DAT_01105fd0 = 1;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_01105fe0 = 0x3f800000;
   _DAT_01105fe4 = 0x3f800000;
   _DAT_01105fe8 = 0x3f800000;
@@ -2621,18 +2639,19 @@ void FUN_00ea65d0(void)
   _DAT_01105ff0 = 0xffffffff;
   _DAT_01105ff4 = 0xffffffff;
   _DAT_01105ff8 = 0xffffffff;
-  FUN_0098982e(&LAB_00f01190);
+  Wrap_OnExit(&LAB_00f01190);
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 00ea6bd0  FUN_00ea6bd0
+// 00ea6bd0  Init_GlobalStaticTables
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI name (med): initializes global static table fields */
 
-void FUN_00ea6bd0(void)
+void Init_GlobalStaticTables(void)
 
 {
   void *local_c;
@@ -2643,7 +2662,7 @@ void FUN_00ea6bd0(void)
   puStack_8 = &LAB_00e67ddc;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_01106010 = 0;
   _DAT_01106014 = 0;
   _DAT_01106018 = 0;
@@ -2653,7 +2672,7 @@ void FUN_00ea6bd0(void)
   DAT_01106028 = 0;
   local_4 = 0;
   _DAT_01106030 = 0xffffffff;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_01106040 = 0;
   _DAT_01106044 = 0;
   _DAT_01106048 = 0;
@@ -2663,7 +2682,7 @@ void FUN_00ea6bd0(void)
   DAT_01106058 = 0xffffffff;
   local_4._0_1_ = 1;
   _DAT_01106060 = 0xffffffff;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_01106070 = 0;
   _DAT_01106074 = 0;
   _DAT_01106078 = 0;
@@ -2673,7 +2692,7 @@ void FUN_00ea6bd0(void)
   _DAT_01106088 = 0xffffffff;
   local_4._0_1_ = 2;
   _DAT_01106090 = 0xffffffff;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_011060a0 = 0;
   _DAT_011060a4 = 0;
   _DAT_011060a8 = 0;
@@ -2683,7 +2702,7 @@ void FUN_00ea6bd0(void)
   _DAT_011060b8 = 0xffffffff;
   local_4._0_1_ = 3;
   _DAT_011060c0 = 0xffffffff;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_011060d0 = 0;
   _DAT_011060d4 = 0;
   _DAT_011060d8 = 0;
@@ -2693,7 +2712,7 @@ void FUN_00ea6bd0(void)
   _DAT_011060e8 = 0xffffffff;
   local_4._0_1_ = 4;
   _DAT_011060f0 = 0xffffffff;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_01106100 = 0;
   _DAT_01106104 = 0;
   _DAT_01106108 = 0;
@@ -2703,7 +2722,7 @@ void FUN_00ea6bd0(void)
   _DAT_01106118 = 0xffffffff;
   local_4 = CONCAT31(local_4._1_3_,5);
   _DAT_01106120 = 0xffffffff;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_01106130 = 0;
   _DAT_01106134 = 0;
   _DAT_01106138 = 0;
@@ -2711,18 +2730,19 @@ void FUN_00ea6bd0(void)
   _DAT_01106140 = 0xffffffff;
   _DAT_01106144 = 0xffffffff;
   _DAT_01106148 = 1;
-  FUN_0098982e(&LAB_00f01150);
+  Wrap_OnExit(&LAB_00f01150);
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 00ea6e40  FUN_00ea6e40
+// 00ea6e40  Init_ResetGlobalSlots
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI name (med): Resets global slot table to sentinel values */
 
-void FUN_00ea6e40(void)
+void Init_ResetGlobalSlots(void)
 
 {
   void *local_c;
@@ -2733,7 +2753,7 @@ void FUN_00ea6e40(void)
   puStack_8 = &LAB_00e67e3c;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_01106160 = 0;
   _DAT_01106164 = 0;
   _DAT_01106168 = 0;
@@ -2743,7 +2763,7 @@ void FUN_00ea6e40(void)
   _DAT_01106178 = 0xffffffff;
   local_4 = 0;
   _DAT_01106180 = 0xffffffff;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_01106190 = 0;
   _DAT_01106194 = 0;
   _DAT_01106198 = 0;
@@ -2753,7 +2773,7 @@ void FUN_00ea6e40(void)
   _DAT_011061a8 = 0xffffffff;
   local_4._0_1_ = 1;
   _DAT_011061b0 = 0xffffffff;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_011061c0 = 0;
   _DAT_011061c4 = 0;
   _DAT_011061c8 = 0;
@@ -2763,7 +2783,7 @@ void FUN_00ea6e40(void)
   _DAT_011061d8 = 0xffffffff;
   local_4._0_1_ = 2;
   _DAT_011061e0 = 0xffffffff;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_011061f0 = 0;
   _DAT_011061f4 = 0;
   _DAT_011061f8 = 0;
@@ -2773,7 +2793,7 @@ void FUN_00ea6e40(void)
   _DAT_01106208 = 0xffffffff;
   local_4._0_1_ = 3;
   _DAT_01106210 = 0xffffffff;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_01106220 = 0;
   _DAT_01106224 = 0;
   _DAT_01106228 = 0;
@@ -2783,7 +2803,7 @@ void FUN_00ea6e40(void)
   _DAT_01106238 = 0xffffffff;
   local_4._0_1_ = 4;
   _DAT_01106240 = 0xffffffff;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_01106250 = 0;
   _DAT_01106254 = 0;
   _DAT_01106258 = 0;
@@ -2793,7 +2813,7 @@ void FUN_00ea6e40(void)
   _DAT_01106268 = 0xffffffff;
   local_4 = CONCAT31(local_4._1_3_,5);
   _DAT_01106270 = 0xffffffff;
-  FUN_00467320(0);
+  WString_Assign(0);
   _DAT_01106280 = 0;
   _DAT_01106284 = 0;
   _DAT_01106288 = 0;
@@ -2801,18 +2821,19 @@ void FUN_00ea6e40(void)
   _DAT_01106290 = 0xffffffff;
   _DAT_01106294 = 0;
   _DAT_01106298 = 0xffffffff;
-  FUN_0098982e(&LAB_00f01170);
+  Wrap_OnExit(&LAB_00f01170);
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 00eaa0a0  FUN_00eaa0a0
+// 00eaa0a0  Havok_RegisterStorageMeshType
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI name (med): Registers hkStorageMeshShape type name and vtable */
 
-void FUN_00eaa0a0(void)
+void Havok_RegisterStorageMeshType(void)
 
 {
   undefined4 local_80;
@@ -2827,11 +2848,12 @@ void FUN_00eaa0a0(void)
 
 
 
-// 00eaa0e0  FUN_00eaa0e0
+// 00eaa0e0  Havok_RegisterStorageMeshShape
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI name (med): Sets class name and vtable for mesh shape */
 
-void FUN_00eaa0e0(void)
+void Havok_RegisterStorageMeshShape(void)
 
 {
   undefined4 local_90;
@@ -2846,11 +2868,12 @@ void FUN_00eaa0e0(void)
 
 
 
-// 00eaa130  FUN_00eaa130
+// 00eaa130  Shape_RegisterMoppEmbedded
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI name (high): sets hkMoppEmbeddedShape name and vtable pointers */
 
-void FUN_00eaa130(void)
+void Shape_RegisterMoppEmbedded(void)
 
 {
   undefined4 local_90;
@@ -2865,11 +2888,12 @@ void FUN_00eaa130(void)
 
 
 
-// 00eaa180  FUN_00eaa180
+// 00eaa180  HkMeshShape_Ctor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI name (med): Constructs hkMeshShape container */
 
-void FUN_00eaa180(void)
+void HkMeshShape_Ctor(void)
 
 {
   undefined4 local_70;
@@ -2901,11 +2925,12 @@ void hkFastMeshShape::ctor_dtor(void)
 
 
 
-// 00eaa210  FUN_00eaa210
+// 00eaa210  RTTI_InitHkExtendedMesh
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI name (high): sets hkExtendedMeshShape type name */
 
-void FUN_00eaa210(void)
+void RTTI_InitHkExtendedMesh(void)
 
 {
   undefined4 local_70;
@@ -3128,11 +3153,12 @@ void hkAabbPhantom::ctor_dtor(void)
 
 
 
-// 00ee2ed0  FUN_00ee2ed0
+// 00ee2ed0  Havok_RegisterEntityClass
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI name (high): hkThinBoxMotion init and hkEntity name */
 
-void FUN_00ee2ed0(void)
+void Havok_RegisterEntityClass(void)
 
 {
   undefined4 local_210;
@@ -3147,11 +3173,12 @@ void FUN_00ee2ed0(void)
 
 
 
-// 00ee4080  FUN_00ee4080
+// 00ee4080  Havok_InitPairwiseFilter
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI name (high): sets name and vtables for hkPairwiseCollisionFilter */
 
-void FUN_00ee4080(void)
+void Havok_InitPairwiseFilter(void)
 
 {
   undefined4 local_50;
@@ -3183,11 +3210,12 @@ void hkMouseSpringAction::ctor_dtor(void)
 
 
 
-// 00ee4110  FUN_00ee4110
+// 00ee4110  Havok_RegisterDisableCollisionFilter
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI name (med): Registers hkDisableEntityCollisionFilter type name */
 
-void FUN_00ee4110(void)
+void Havok_RegisterDisableCollisionFilter(void)
 
 {
   undefined4 local_50;
@@ -3202,11 +3230,12 @@ void FUN_00ee4110(void)
 
 
 
-// 00ee4150  FUN_00ee4150
+// 00ee4150  Havok_InitConstrainedFilter
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI name (high): Sets hkConstrainedSystemFilter class name and callbacks */
 
-void FUN_00ee4150(void)
+void Havok_InitConstrainedFilter(void)
 
 {
   undefined4 local_50;

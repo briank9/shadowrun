@@ -39,6 +39,8 @@ void DirectX::Mixer::ctor_dtor(void)
 
 // 005364f0  FUN_005364f0
 
+/* AI guess (low): Stub_Empty - Empty function body */
+
 void FUN_005364f0(void)
 
 {
@@ -49,6 +51,8 @@ void FUN_005364f0(void)
 
 // 00536500  FUN_00536500
 
+/* AI guess (low): Unk_Stub_00536500 - Tiny body, no callees */
+
 void FUN_00536500(void)
 
 {
@@ -58,6 +62,8 @@ void FUN_00536500(void)
 
 
 // 005365a0  FUN_005365a0
+
+/* AI guess (low): Buf_ReserveWords - Reserves word range via vtable write helper */
 
 undefined2 * FUN_005365a0(ushort param_1)
 
@@ -83,9 +89,11 @@ undefined2 * FUN_005365a0(ushort param_1)
 
 
 
-// 00536610  FUN_00536610
+// 00536610  Stub_NoOp
 
-void FUN_00536610(void)
+/* AI name (high): empty function body */
+
+void Stub_NoOp(void)
 
 {
   return;
@@ -93,9 +101,11 @@ void FUN_00536610(void)
 
 
 
-// 00536620  FUN_00536620
+// 00536620  Stub_NoOp3
 
-void FUN_00536620(void)
+/* AI name (high): empty body */
+
+void Stub_NoOp3(void)
 
 {
   return;
@@ -139,7 +149,7 @@ void DirectX::DeferredDeleteable::vf00(byte param_1)
   *in_ECX = vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -251,6 +261,8 @@ void DirectX::DeferredDeleteable::ctor_dtor(void)
 
 // 00536840  FUN_00536840
 
+/* AI guess (low): Pool_AllocShortIndex - allocates through vtable and advances counter */
+
 undefined4 FUN_00536840(undefined2 *param_1,ushort param_2)
 
 {
@@ -291,7 +303,7 @@ std::bad_alloc::ctor_dtor
   puStack_8 = &LAB_00e3799b;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  iVar1 = FUN_004665d0(0x18,DAT_011e86d8);
+  iVar1 = Mem_AllocWithTlsHeap(0x18,DAT_011e86d8);
   if (iVar1 == 0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f2b5c,1);
     local_18[0] = vftable;
@@ -319,7 +331,7 @@ void DirectX::StaticIB::vf00(byte param_1)
   DeferredDeleteable::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -346,7 +358,7 @@ int std::bad_alloc::ctor_dtor(int *param_1,undefined4 param_2,ushort *param_3)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   (**(code **)(*param_1 + 0x18))(param_3,2,DAT_01106d90 ^ (uint)(aeStack_16 + -0xe));
-  iVar1 = FUN_004665d0(0x18,DAT_011e86d8);
+  iVar1 = Mem_AllocWithTlsHeap(0x18,DAT_011e86d8);
   if (iVar1 == 0) {
     std::exception::exception(aeStack_16 + -10,&PTR_s_bad_allocation_010f2b5c,1);
                     /* WARNING: Subroutine does not return */
@@ -373,9 +385,11 @@ int std::bad_alloc::ctor_dtor(int *param_1,undefined4 param_2,ushort *param_3)
 
 
 
-// 00536ae0  FUN_00536ae0
+// 00536ae0  Archive_WriteShortPair
 
-void FUN_00536ae0(undefined4 param_1,ushort param_2,ushort param_3)
+/* AI name (med): Writes two 16-bit values through archive stream */
+
+void Archive_WriteShortPair(undefined4 param_1,ushort param_2,ushort param_3)
 
 {
   int in_ECX;
@@ -464,6 +478,7 @@ void DirectX::Rasterizer::vf4D(void)
 // 00536be0  FUN_00536be0
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI guess (low): Global_SetCurrentObject - calls vfunc then stores global pointer */
 
 undefined4 FUN_00536be0(int *param_1)
 
@@ -695,7 +710,7 @@ undefined4 DirectX::EffectIncludeManager::vf01(undefined4 param_1,int param_2)
 {
   if (param_2 + -0x100 != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(param_2 + -0x100,DAT_011e86d8);
+    Mem_FreeOrRelease(param_2 + -0x100,DAT_011e86d8);
   }
   return 0;
 }
@@ -956,9 +971,11 @@ void DirectX::Rasterizer::vf49(undefined4 *param_1,undefined4 param_2)
 
 
 
-// 00537450  FUN_00537450
+// 00537450  Str_CompareOrdinal
 
-undefined4 FUN_00537450(undefined4 *param_1,undefined4 *param_2)
+/* AI name (med): Compares two 16-bit strings, returns sign */
+
+undefined4 Str_CompareOrdinal(undefined4 *param_1,undefined4 *param_2)
 
 {
   byte bVar1;
@@ -991,9 +1008,11 @@ undefined4 FUN_00537450(undefined4 *param_1,undefined4 *param_2)
 
 
 
-// 005374b0  FUN_005374b0
+// 005374b0  RbTree_FindStringKey
 
-undefined4 * FUN_005374b0(undefined4 *param_1)
+/* AI name (med): Tree search by string key */
+
+undefined4 * RbTree_FindStringKey(undefined4 *param_1)
 
 {
   byte bVar1;
@@ -1046,9 +1065,11 @@ LAB_005374f5:
 
 
 
-// 00537520  FUN_00537520
+// 00537520  Map_IterAdvance
 
-void FUN_00537520(void)
+/* AI name (med): Tree iterator step using sentinel flag at 0x15 */
+
+void Map_IterAdvance(void)
 
 {
   char cVar1;
@@ -1122,7 +1143,7 @@ undefined4 DirectX::Rasterizer::vf40(char *param_1)
     if (1 < *(int *)(param_1 + -4)) {
       std::bad_alloc::ctor_dtor(param_1);
     }
-    FUN_00468fd0(uVar3);
+    String_ToLowerInPlace(uVar3);
     if (*param_1 == 'p') {
       pcVar6 = *(code **)(*in_ECX + 0xfc);
     }
@@ -1131,7 +1152,7 @@ undefined4 DirectX::Rasterizer::vf40(char *param_1)
         LVar5 = InterlockedDecrement((LONG *)(param_1 + -4));
         if (LVar5 == 0) {
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(param_1 + -4,DAT_011e86d8);
+          Mem_FreeOrRelease(param_1 + -4,DAT_011e86d8);
         }
         ExceptionList = local_c;
         return 0;
@@ -1139,22 +1160,22 @@ undefined4 DirectX::Rasterizer::vf40(char *param_1)
       pcVar6 = *(code **)(*in_ECX + 0xf8);
     }
     iVar7 = (*pcVar6)(1);
-    cVar2 = FUN_00447a60(&param_1,iVar7);
+    cVar2 = Str_CompareBytes(&param_1,iVar7);
     if (cVar2 == '\0') {
       if ((param_1 != (char *)0x0) &&
          (LVar5 = InterlockedDecrement((LONG *)(param_1 + -4)), LVar5 == 0)) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(param_1 + -4,DAT_011e86d8);
+        Mem_FreeOrRelease(param_1 + -4,DAT_011e86d8);
       }
       ExceptionList = local_c;
       return 1;
     }
     if (param_1[3] <= *(char *)(iVar7 + 3)) {
-      thunk_FUN_004021d0();
+      RefBuf_ReleaseMember();
       ExceptionList = local_c;
       return 1;
     }
-    thunk_FUN_004021d0();
+    RefBuf_ReleaseMember();
   }
   ExceptionList = local_c;
   return 0;
@@ -1162,9 +1183,11 @@ undefined4 DirectX::Rasterizer::vf40(char *param_1)
 
 
 
-// 00537790  FUN_00537790
+// 00537790  Class_ReleaseStr_0x4
 
-void FUN_00537790(void)
+/* AI name (med): releases refcounted string at offset 4 */
+
+void Class_ReleaseStr_0x4(void)
 
 {
   LONG LVar1;
@@ -1174,7 +1197,7 @@ void FUN_00537790(void)
     LVar1 = InterlockedDecrement((LONG *)(*(int *)(in_ECX + 4) + -4));
     if (LVar1 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*(int *)(in_ECX + 4) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(*(int *)(in_ECX + 4) + -4,DAT_011e86d8);
     }
   }
   return;
@@ -1184,10 +1207,12 @@ void FUN_00537790(void)
 
 // 00537840  FUN_00537840
 
+/* AI guess (low): Wrap_ShutdownSubsystem - single call to FUN_00537520 */
+
 void FUN_00537840(void)
 
 {
-  FUN_00537520();
+  Map_IterAdvance();
   return;
 }
 
@@ -1208,7 +1233,7 @@ void DirectX::EffectIncludeManager::ctor_dtor(int *param_1)
     LVar2 = InterlockedDecrement((LONG *)(in_ECX[1] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(in_ECX[1] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(in_ECX[1] + -4,DAT_011e86d8);
     }
   }
   iVar1 = *param_1;
@@ -1263,7 +1288,7 @@ DirectX::EffectIncludeManager::vf00
     if ((local_50 != (char *)0x0) &&
        (LVar2 = InterlockedDecrement((LONG *)(local_50 + -4)), LVar2 == 0)) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_50 + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_50 + -4,DAT_011e86d8);
     }
     local_50 = (char *)*piVar1;
     if (local_50 != (char *)0x0) {
@@ -1271,19 +1296,19 @@ DirectX::EffectIncludeManager::vf00
     }
     if ((param_3 != 0) && (LVar2 = InterlockedDecrement((LONG *)(param_3 + -4)), LVar2 == 0)) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(param_3 + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(param_3 + -4,DAT_011e86d8);
     }
     local_4 = CONCAT31(local_4._1_3_,1);
     if ((param_4 != 0) && (LVar2 = InterlockedDecrement((LONG *)(param_4 + -4)), LVar2 == 0)) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(param_4 + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(param_4 + -4,DAT_011e86d8);
     }
   }
   piVar1 = (int *)std::bad_alloc::ctor_dtor(&param_3);
   if ((local_50 != (char *)0x0) &&
      (LVar2 = InterlockedDecrement((LONG *)(local_50 + -4)), LVar2 == 0)) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(local_50 + -4,DAT_011e86d8);
+    Mem_FreeOrRelease(local_50 + -4,DAT_011e86d8);
   }
   local_50 = (char *)*piVar1;
   if (local_50 != (char *)0x0) {
@@ -1291,7 +1316,7 @@ DirectX::EffectIncludeManager::vf00
   }
   if ((param_3 != 0) && (LVar2 = InterlockedDecrement((LONG *)(param_3 + -4)), LVar2 == 0)) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(param_3 + -4,DAT_011e86d8);
+    Mem_FreeOrRelease(param_3 + -4,DAT_011e86d8);
   }
   local_4c = (undefined **)local_50;
   if (local_50 != (char *)0x0) {
@@ -1301,17 +1326,17 @@ DirectX::EffectIncludeManager::vf00
   if (1 < *(int *)((int)local_4c + -4)) {
     std::bad_alloc::ctor_dtor(local_4c);
   }
-  FUN_00469260();
-  uVar3 = FUN_00469880(&param_3,&local_50);
+  Path_StripToDirectory();
+  uVar3 = String_AssignFromUtf8(&param_3,&local_50);
   local_4._0_1_ = 4;
-  thunk_FUN_0048d6a0(uVar3,0x80000000,1,3,0x8000000,0);
+  File_OpenWithReadOnlyPrompt(uVar3,0x80000000,1,3,0x8000000,0);
   local_4 = CONCAT31(local_4._1_3_,3);
   if ((param_3 != 0) && (LVar2 = InterlockedDecrement((LONG *)(param_3 + -4)), LVar2 == 0)) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(param_3 + -4,DAT_011e86d8);
+    Mem_FreeOrRelease(param_3 + -4,DAT_011e86d8);
   }
   iVar4 = (local_30 - local_2c) + local_24;
-  _Dst = (void *)FUN_004665d0(iVar4 + 0x100,DAT_011e86d8);
+  _Dst = (void *)Mem_AllocWithTlsHeap(iVar4 + 0x100,DAT_011e86d8);
   if (_Dst == (void *)0x0) {
     std::exception::exception((exception *)local_48,&PTR_s_bad_allocation_010f2bac,1);
     local_48[0] = std::bad_alloc::vftable;
@@ -1327,12 +1352,12 @@ DirectX::EffectIncludeManager::vf00
   if ((local_4c != (undefined **)0x0) &&
      (LVar2 = InterlockedDecrement((LONG *)((int)local_4c + -4)), LVar2 == 0)) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680((char *)((int)local_4c + -4),DAT_011e86d8);
+    Mem_FreeOrRelease((char *)((int)local_4c + -4),DAT_011e86d8);
   }
   if ((local_50 != (char *)0x0) &&
      (LVar2 = InterlockedDecrement((LONG *)(local_50 + -4)), LVar2 == 0)) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(local_50 + -4,DAT_011e86d8);
+    Mem_FreeOrRelease(local_50 + -4,DAT_011e86d8);
   }
   local_4 = 0xffffffff;
   IO::Stream::ctor_dtor();
@@ -1399,12 +1424,12 @@ LAB_00537c87:
   }
   puVar7 = (undefined4 *)(param_2 | 0x102);
   param_5 = 0;
-  FUN_00467360(param_1);
+  String_AssignCStr(param_1);
   local_4 = (int *)0x0;
   if (1 < *(int *)(param_2 - 4)) {
     std::bad_alloc::ctor_dtor(param_2);
   }
-  FUN_00469260();
+  Path_StripToDirectory();
   local_3c = EffectIncludeManager::vftable;
   local_38 = param_2;
   if (param_2 != 0) {
@@ -1456,11 +1481,11 @@ LAB_00537d8b:
 LAB_00537dfc:
   if ((unaff_EDI != 0) && (LVar6 = InterlockedDecrement((LONG *)(unaff_EDI + -4)), LVar6 == 0)) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(unaff_EDI + -4,DAT_011e86d8);
+    Mem_FreeOrRelease(unaff_EDI + -4,DAT_011e86d8);
   }
   if ((local_10 != 0) && (LVar6 = InterlockedDecrement((LONG *)(local_10 + -4)), LVar6 == 0)) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(local_10 + -4,DAT_011e86d8);
+    Mem_FreeOrRelease(local_10 + -4,DAT_011e86d8);
   }
   ExceptionList = pvStack_24;
   return iVar5;
@@ -1470,10 +1495,12 @@ LAB_00537dfc:
 
 // 00537ea0  FUN_00537ea0
 
+/* AI guess (low): Wrap_CallUnk531dd0 - forwards call to one helper */
+
 void FUN_00537ea0(void)
 
 {
-  FUN_00531dd0();
+  Tree_IteratorIncrement();
   return;
 }
 
@@ -1481,19 +1508,23 @@ void FUN_00537ea0(void)
 
 // 00537eb0  FUN_00537eb0
 
+/* AI guess (low): Wrap_ShutdownSubsystem - thin wrapper around shutdown helper */
+
 void FUN_00537eb0(void)
 
 {
-  FUN_00537520();
+  Map_IterAdvance();
   return;
 }
 
 
 
-// 00537ec0  FUN_00537ec0
+// 00537ec0  Shared_InitPair
 
-void FUN_00537ec0(undefined4 param_1,undefined4 param_2,undefined4 param_3,int *param_4,
-                 undefined1 param_5)
+/* AI name (med): stores two refcounted pointers with increments */
+
+void Shared_InitPair(undefined4 param_1,undefined4 param_2,undefined4 param_3,int *param_4,
+                    undefined1 param_5)
 
 {
   int iVar1;
@@ -1529,14 +1560,14 @@ int std::bad_alloc::ctor_dtor
   int iVar1;
   undefined **local_c [3];
   
-  iVar1 = FUN_004665d0(0x18,DAT_0127968c);
+  iVar1 = Mem_AllocWithTlsHeap(0x18,DAT_0127968c);
   if (iVar1 == 0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010f2bac,1);
     local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
   }
-  FUN_00537ec0(param_1,param_2,param_3,param_4,param_5);
+  Shared_InitPair(param_1,param_2,param_3,param_4,param_5);
   return iVar1;
 }
 
@@ -1612,12 +1643,12 @@ void std::length_error::ctor_dtor
       }
       else {
         if (piVar7 == (int *)piVar2[2]) {
-          FUN_00531a70(piVar2);
+          Tree_RotateNode(piVar2);
           piVar7 = piVar2;
         }
         *(undefined1 *)(piVar7[1] + 0x14) = 1;
         *(undefined1 *)(*(int *)(piVar7[1] + 4) + 0x14) = 0;
-        FUN_00531b00(*(undefined4 *)(piVar7[1] + 4));
+        RBTree_RelinkNode(*(undefined4 *)(piVar7[1] + 4));
       }
     }
     else {
@@ -1630,7 +1661,7 @@ void std::length_error::ctor_dtor
       }
       else {
         if (piVar7 == (int *)*piVar2) {
-          FUN_00531b00(piVar2);
+          RBTree_RelinkNode(piVar2);
           piVar7 = piVar2;
         }
         *(undefined1 *)(piVar7[1] + 0x14) = 1;
@@ -1668,9 +1699,11 @@ void std::length_error::ctor_dtor
 
 
 
-// 005382d0  FUN_005382d0
+// 005382d0  Map_FindStringKey
 
-void FUN_005382d0(undefined4 *param_1,undefined4 *param_2)
+/* AI name (med): string-keyed tree lookup */
+
+void Map_FindStringKey(undefined4 *param_1,undefined4 *param_2)
 
 {
   byte bVar1;
@@ -1722,7 +1755,7 @@ LAB_00538325:
       bVar7 = true;
       goto LAB_00538358;
     }
-    FUN_00537520();
+    Map_IterAdvance();
   }
   pbVar5 = (byte *)*param_2;
   pbVar2 = (byte *)puVar4[3];
@@ -1757,9 +1790,11 @@ LAB_00538358:
 
 
 
-// 005383e0  FUN_005383e0
+// 005383e0  RbTree_InsertHintStrKey
 
-undefined4 * FUN_005383e0(undefined4 *param_1,int *param_2,undefined4 param_3)
+/* AI name (med): Tree insert-hint by string key */
+
+undefined4 * RbTree_InsertHintStrKey(undefined4 *param_1,int *param_2,undefined4 param_3)
 
 {
   int *piVar1;
@@ -1775,7 +1810,7 @@ undefined4 * FUN_005383e0(undefined4 *param_1,int *param_2,undefined4 param_3)
   }
   piVar1 = *(int **)(in_ECX + 4);
   if (param_2 == (int *)*piVar1) {
-    cVar3 = FUN_00537450(param_3,param_2 + 3);
+    cVar3 = Str_CompareOrdinal(param_3,param_2 + 3);
     if (cVar3 != '\0') {
       std::length_error::ctor_dtor(param_1,1,param_2,param_3);
       return param_1;
@@ -1783,17 +1818,17 @@ undefined4 * FUN_005383e0(undefined4 *param_1,int *param_2,undefined4 param_3)
   }
   else if (param_2 == piVar1) {
     iVar2 = piVar1[2];
-    cVar3 = FUN_00537450(iVar2 + 0xc,param_3);
+    cVar3 = Str_CompareOrdinal(iVar2 + 0xc,param_3);
     if (cVar3 != '\0') {
       std::length_error::ctor_dtor(param_1,0,iVar2,param_3);
       return param_1;
     }
   }
   else {
-    cVar3 = FUN_00537450(param_3,param_2 + 3);
+    cVar3 = Str_CompareOrdinal(param_3,param_2 + 3);
     if (cVar3 != '\0') {
-      FUN_00537520();
-      cVar3 = FUN_00537450(param_2 + 3,param_3);
+      Map_IterAdvance();
+      cVar3 = Str_CompareOrdinal(param_2 + 3,param_3);
       if (cVar3 != '\0') {
         if (*(char *)(param_2[2] + 0x15) == '\0') {
           std::length_error::ctor_dtor(param_1,1,param_2,param_3);
@@ -1803,11 +1838,11 @@ undefined4 * FUN_005383e0(undefined4 *param_1,int *param_2,undefined4 param_3)
         return param_1;
       }
     }
-    cVar3 = FUN_00537450(param_2 + 3,param_3);
+    cVar3 = Str_CompareOrdinal(param_2 + 3,param_3);
     if (cVar3 != '\0') {
-      FUN_00531dd0();
+      Tree_IteratorIncrement();
       if (param_2 != *(int **)(in_ECX + 4)) {
-        cVar3 = FUN_00537450(param_3,param_2 + 3);
+        cVar3 = Str_CompareOrdinal(param_3,param_2 + 3);
         if (cVar3 == '\0') goto LAB_0053855b;
       }
       if (*(char *)(param_2[2] + 0x15) == '\0') {
@@ -1819,16 +1854,18 @@ undefined4 * FUN_005383e0(undefined4 *param_1,int *param_2,undefined4 param_3)
     }
   }
 LAB_0053855b:
-  puVar4 = (undefined4 *)FUN_005382d0(local_8,param_3);
+  puVar4 = (undefined4 *)Map_FindStringKey(local_8,param_3);
   *param_1 = *puVar4;
   return param_1;
 }
 
 
 
-// 00538580  FUN_00538580
+// 00538580  StrMap_GetOrInsertValue
 
-int FUN_00538580(int *param_1)
+/* AI name (med): wide/byte-key tree lookup, returns value+0x10 */
+
+int StrMap_GetOrInsertValue(int *param_1)
 
 {
   byte bVar1;
@@ -1852,7 +1889,7 @@ int FUN_00538580(int *param_1)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(local_18 + -0xc);
   ExceptionList = &local_c;
-  iVar3 = FUN_005374b0(param_1);
+  iVar3 = RbTree_FindStringKey(param_1);
   if (iVar3 != *(int *)(in_ECX + 4)) {
     pbVar7 = *(byte **)(iVar3 + 0xc);
     pbVar4 = (byte *)*param_1;
@@ -1882,9 +1919,9 @@ LAB_005385e6:
   }
   local_14[1] = 0;
   local_4 = CONCAT31(local_4._1_3_,1);
-  piVar6 = (int *)FUN_005383e0(local_18,iVar3,local_14);
+  piVar6 = (int *)RbTree_InsertHintStrKey(local_18,iVar3,local_14);
   iVar3 = *piVar6;
-  FUN_00532960(uVar2);
+  Strings_ReleaseRefPair(uVar2);
 LAB_00538639:
   ExceptionList = local_c;
   return iVar3 + 0x10;
@@ -1892,9 +1929,11 @@ LAB_00538639:
 
 
 
-// 005386d0  FUN_005386d0
+// 005386d0  Shader_BuildFloat2Strings
 
-void FUN_005386d0(void)
+/* AI name (high): Formats "float2(%f, %f)" shader constant strings */
+
+void Shader_BuildFloat2Strings(void)
 
 {
   int iVar1;
@@ -1921,18 +1960,18 @@ void FUN_005386d0(void)
   piVar3 = &local_14;
   uVar6 = CONCAT44(DAT_01101278,&DAT_00f27f54);
   local_4 = 2;
-  FUN_004123b0();
-  FUN_004123b0(&local_18,&DAT_00f27f54,DAT_0110127c,piVar3,uVar6,uVar2);
-  FUN_004123b0(&local_10,"float2(%f, %f)",(double)DAT_01101288,1.0 / (double)DAT_01101288);
-  FUN_00467360();
+  String_FormatVarArgs();
+  String_FormatVarArgs(&local_18,&DAT_00f27f54,DAT_0110127c,piVar3,uVar6,uVar2);
+  String_FormatVarArgs(&local_10,"float2(%f, %f)",(double)DAT_01101288,1.0 / (double)DAT_01101288);
+  String_AssignCStr();
   local_4._0_1_ = 3;
   if (DAT_01279754 != 0) {
-    piVar3 = (int *)FUN_00538580();
+    piVar3 = (int *)StrMap_GetOrInsertValue();
     if (*piVar3 != 0) {
       LVar4 = InterlockedDecrement((LONG *)(*piVar3 + -4));
       if (LVar4 == 0) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*piVar3 + -4,DAT_011e86d8);
+        Mem_FreeOrRelease(*piVar3 + -4,DAT_011e86d8);
       }
     }
     *piVar3 = local_14;
@@ -1945,18 +1984,18 @@ void FUN_005386d0(void)
     LVar4 = InterlockedDecrement((LONG *)(local_1c + -4));
     if (LVar4 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_1c + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_1c + -4,DAT_011e86d8);
     }
   }
-  FUN_00467360();
+  String_AssignCStr();
   local_4._0_1_ = 4;
   if (DAT_01279754 != 0) {
-    piVar3 = (int *)FUN_00538580();
+    piVar3 = (int *)StrMap_GetOrInsertValue();
     if (*piVar3 != 0) {
       LVar4 = InterlockedDecrement((LONG *)(*piVar3 + -4));
       if (LVar4 == 0) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*piVar3 + -4,DAT_011e86d8);
+        Mem_FreeOrRelease(*piVar3 + -4,DAT_011e86d8);
       }
     }
     *piVar3 = local_18;
@@ -1969,19 +2008,19 @@ void FUN_005386d0(void)
     LVar4 = InterlockedDecrement((LONG *)(local_1c + -4));
     if (LVar4 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_1c + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_1c + -4,DAT_011e86d8);
     }
   }
-  FUN_00467360();
+  String_AssignCStr();
   iVar1 = local_10;
   local_4 = CONCAT31(local_4._1_3_,5);
   if (DAT_01279754 != 0) {
-    piVar3 = (int *)FUN_00538580();
+    piVar3 = (int *)StrMap_GetOrInsertValue();
     if (*piVar3 != 0) {
       LVar4 = InterlockedDecrement((LONG *)(*piVar3 + -4));
       if (LVar4 == 0) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*piVar3 + -4,DAT_011e86d8);
+        Mem_FreeOrRelease(*piVar3 + -4,DAT_011e86d8);
       }
     }
     *piVar3 = iVar1;
@@ -1993,14 +2032,14 @@ void FUN_005386d0(void)
     LVar4 = InterlockedDecrement((LONG *)(local_1c + -4));
     if (LVar4 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_1c + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_1c + -4,DAT_011e86d8);
     }
   }
   if (iVar1 != 0) {
     LVar4 = InterlockedDecrement((LONG *)(iVar1 + -4));
     if (LVar4 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680((LONG *)(iVar1 + -4),DAT_011e86d8);
+      Mem_FreeOrRelease((LONG *)(iVar1 + -4),DAT_011e86d8);
     }
   }
   if (local_18 != 0) {
@@ -2008,7 +2047,7 @@ void FUN_005386d0(void)
     LVar4 = InterlockedDecrement(pLVar5);
     if (LVar4 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(pLVar5,DAT_011e86d8);
+      Mem_FreeOrRelease(pLVar5,DAT_011e86d8);
     }
   }
   if (local_14 != 0) {
@@ -2016,7 +2055,7 @@ void FUN_005386d0(void)
     LVar4 = InterlockedDecrement(pLVar5);
     if (LVar4 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(pLVar5,DAT_011e86d8);
+      Mem_FreeOrRelease(pLVar5,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -2041,6 +2080,9 @@ void DirectX::DynamicVB::ctor_dtor(undefined4 param_1,undefined4 param_2)
 
 
 // 005389c0  FUN_005389c0
+
+/* AI guess (low): Dispatch_WithModeFlags - Chooses mode constant 0x1800 or 0x2800, dispatches
+   helper */
 
 void FUN_005389c0(undefined4 param_1,uint param_2)
 
@@ -2087,16 +2129,18 @@ void DirectX::DynamicVB::vf00(byte param_1)
   DeferredDeleteable::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
 
 
 
-// 00538a50  FUN_00538a50
+// 00538a50  Buffer_UploadRange
 
-void FUN_00538a50(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+/* AI name (med): Virtual call with size from element count and stride */
+
+void Buffer_UploadRange(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -2223,7 +2267,7 @@ void std::bad_alloc::ctor_dtor(undefined2 param_1,undefined1 param_2)
   undefined4 *puVar1;
   undefined **local_c [3];
   
-  puVar1 = (undefined4 *)FUN_004665d0(0x14,DAT_0127968c);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x14,DAT_0127968c);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010f2c3c,1);
     local_c[0] = vftable;
@@ -2242,6 +2286,8 @@ void std::bad_alloc::ctor_dtor(undefined2 param_1,undefined1 param_2)
 
 
 // 00538d40  FUN_00538d40
+
+/* AI guess (low): Buffer_WriteIndexAdvance - writes index via vtable, advances counter */
 
 void FUN_00538d40(undefined4 param_1,ushort param_2,undefined4 param_3)
 
@@ -2276,7 +2322,7 @@ void DirectX::StaticVB::vf00(byte param_1)
   DeferredDeleteable::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -2302,7 +2348,7 @@ int * std::bad_alloc::ctor_dtor(int *param_1,undefined4 param_2,undefined **para
   ppuStack_1c = param_3;
   piVar1 = (int *)(**(code **)(*param_1 + 0x18))();
   (**(code **)(*piVar1 + 0x18))(auStack_4,1);
-  iVar2 = FUN_004665d0(0x14,DAT_0127968c);
+  iVar2 = Mem_AllocWithTlsHeap(0x14,DAT_0127968c);
   if (iVar2 == 0) {
     std::exception::exception((exception *)&ppuStack_1c,&PTR_s_bad_allocation_010f2c3c,1);
     ppuStack_1c = vftable;
@@ -2321,6 +2367,8 @@ int * std::bad_alloc::ctor_dtor(int *param_1,undefined4 param_2,undefined **para
 
 
 // 00538ee0  FUN_00538ee0
+
+/* AI guess (low): Surface_CopyRowBlock - row copy via virtual calls and lock */
 
 void FUN_00538ee0(undefined4 param_1,ushort param_2,ushort param_3)
 
@@ -2359,7 +2407,7 @@ std::bad_alloc::ctor_dtor
   undefined4 uVar3;
   undefined **local_c [3];
   
-  iVar1 = FUN_004665d0(0x14,DAT_0127968c);
+  iVar1 = Mem_AllocWithTlsHeap(0x14,DAT_0127968c);
   if (iVar1 == 0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010f2c3c,1);
     local_c[0] = vftable;
@@ -2374,9 +2422,11 @@ std::bad_alloc::ctor_dtor
 
 
 
-// 00539000  FUN_00539000
+// 00539000  ReleaseGlobalPtr_00539000
 
-void FUN_00539000(void)
+/* AI name (med): releases global object via vtable, nulls pointer */
+
+void ReleaseGlobalPtr_00539000(void)
 
 {
   if (DAT_01279894 != (undefined4 *)0x0) {
@@ -2388,12 +2438,14 @@ void FUN_00539000(void)
 
 
 
-// 005391d0  thunk_FUN_00402cf0
+// 005391d0  TableRef_ReleaseEntry
 // (thunk/external - skipped)
 
-// 005391e0  FUN_005391e0
+// 005391e0  Handle_GetValueIfValid
 
-undefined4 FUN_005391e0(void)
+/* AI name (med): Returns stored value when handle matches */
+
+undefined4 Handle_GetValueIfValid(void)
 
 {
   uint *in_ECX;
@@ -2406,12 +2458,14 @@ undefined4 FUN_005391e0(void)
 
 
 
-// 00539240  thunk_FUN_00402cf0
+// 00539240  TableRef_ReleaseEntry
 // (thunk/external - skipped)
 
-// 00539250  FUN_00539250
+// 00539250  HandleTable_ResolveB
 
-undefined4 FUN_00539250(void)
+/* AI name (med): resolves masked handle to table entry */
+
+undefined4 HandleTable_ResolveB(void)
 
 {
   uint *in_ECX;
@@ -2424,27 +2478,14 @@ undefined4 FUN_00539250(void)
 
 
 
-// 005392b0  thunk_FUN_00402cf0
+// 005392b0  TableRef_ReleaseEntry
 // (thunk/external - skipped)
 
-// 005392c0  FUN_005392c0
+// 005392c0  Table_LookupByLow16
 
-undefined4 FUN_005392c0(void)
+/* AI name (med): indexed table lookup by low 16 bits of key */
 
-{
-  uint *in_ECX;
-  
-  if ((&DAT_011e8cf4)[(*in_ECX & 0xffff) * 2] == *in_ECX) {
-    return (&DAT_011e8cf0)[(*in_ECX & 0xffff) * 2];
-  }
-  return 0;
-}
-
-
-
-// 00539340  FUN_00539340
-
-undefined4 FUN_00539340(void)
+undefined4 Table_LookupByLow16(void)
 
 {
   uint *in_ECX;
@@ -2457,9 +2498,28 @@ undefined4 FUN_00539340(void)
 
 
 
-// 005393c0  FUN_005393c0
+// 00539340  Table_GetEntryPtrByKey
 
-undefined4 FUN_005393c0(void)
+/* AI name (med): table lookup validated by stored key */
+
+undefined4 Table_GetEntryPtrByKey(void)
+
+{
+  uint *in_ECX;
+  
+  if ((&DAT_011e8cf4)[(*in_ECX & 0xffff) * 2] == *in_ECX) {
+    return (&DAT_011e8cf0)[(*in_ECX & 0xffff) * 2];
+  }
+  return 0;
+}
+
+
+
+// 005393c0  IdTable_LookupValueB
+
+/* AI name (med): same table lookup as 00441f30 */
+
+undefined4 IdTable_LookupValueB(void)
 
 {
   uint *in_ECX;
@@ -2541,7 +2601,7 @@ void Elemental::ElementalConfig::ctor_dtor(undefined4 param_1)
 {
   undefined4 *in_ECX;
   
-  FUN_0046e410(param_1);
+  Obj_SetField8(param_1);
   *in_ECX = vftable;
   in_ECX[10] = 0;
   in_ECX[0xb] = 0;
@@ -2606,15 +2666,15 @@ void Elemental::ElementalConfig::ctor_dtor(void)
   ExceptionList = &local_c;
   *in_ECX = vftable;
   local_4 = 3;
-  thunk_FUN_00402cf0(uVar1);
+  TableRef_ReleaseEntry(uVar1);
   local_4._0_1_ = 2;
-  thunk_FUN_00402cf0();
+  TableRef_ReleaseEntry();
   local_4._0_1_ = 1;
-  thunk_FUN_00402cf0();
+  TableRef_ReleaseEntry();
   local_4 = (uint)local_4._1_3_ << 8;
-  thunk_FUN_00402cf0();
+  TableRef_ReleaseEntry();
   local_4 = 0xffffffff;
-  FUN_0046dee0();
+  Pool_ReleaseSlotLocked();
   ExceptionList = local_c;
   return;
 }
@@ -2642,7 +2702,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f2c40,1);
     local_18[0] = vftable;
@@ -2651,7 +2711,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"Elemental::ElementalConfig");
+  WString_Assign(L"Elemental::ElementalConfig");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01268cf0,7,0x19,10,&DAT_00f27f70);
@@ -2662,7 +2722,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   DAT_01279880 = 0x3f800000;
@@ -2691,7 +2751,7 @@ void Elemental::ElementalConfig::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -2736,8 +2796,8 @@ void Connect::ParamErrorBase::ctor_dtor(void)
     local_4 = 0;
     ctor_dtor(uVar3);
     local_4 = CONCAT31(local_4._1_3_,1);
-    iVar5 = FUN_0046dfc0(local_6660,&local_6628,4,DAT_01279b38);
-    FUN_0047c770(iVar5);
+    iVar5 = Serial_CreateObjectFromClass(local_6660,&local_6628,4,DAT_01279b38);
+    Handle_AssignNodeRef(iVar5);
     iVar1 = *(int *)(DAT_01279898 + 8);
     local_6668 = *(int *)(iVar1 + 100);
     fVar2 = (float)local_6668;
@@ -2749,7 +2809,7 @@ void Connect::ParamErrorBase::ctor_dtor(void)
       *(undefined4 *)(in_ECX + 0x18) = 0x3f800000;
     }
     else {
-      FUN_00566950(local_6668,*(undefined4 *)(iVar1 + 0x68));
+      Vertex_RescaleToScreen(local_6668,*(undefined4 *)(iVar1 + 0x68));
       fVar2 = (float)*(int *)(iVar1 + 100);
       if (*(int *)(iVar1 + 100) < 0) {
         fVar2 = fVar2 + 4.2949673e+09;
@@ -2764,10 +2824,9 @@ void Connect::ParamErrorBase::ctor_dtor(void)
     local_4 = local_4 & 0xffffff00;
     local_6628 = vftable;
     if (local_6624 != (void *)0x0) {
-      _eh_vector_destructor_iterator_
-                (local_6624,4,*(int *)((int)local_6624 + -4),thunk_FUN_004020f0);
+      _eh_vector_destructor_iterator_(local_6624,4,*(int *)((int)local_6624 + -4),StrBuf_Release);
                     /* WARNING: Subroutine does not return */
-      FUN_00466680((int)local_6624 + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)local_6624 + -4,DAT_011e86d8);
     }
     local_4 = 0xffffffff;
     IO::Stream::ctor_dtor();
@@ -2810,15 +2869,14 @@ void Connect::ParamErrorBase::ctor_dtor(void)
      (*(int *)(in_ECX + 0x30) != 0 || *(int *)(in_ECX + 0x34) != 0)) {
     ctor_dtor(DAT_01106d90 ^ (int)register0x00000010 - 0x663cU);
     local_4 = 0;
-    uVar2 = FUN_0049d0f0((int *)(in_ECX + 0x30),&local_6628);
-    FUN_0047c770(uVar2);
+    uVar2 = Resource_LoadAndPublish((int *)(in_ECX + 0x30),&local_6628);
+    Handle_AssignNodeRef(uVar2);
     local_4 = 0xffffffff;
     local_6628 = vftable;
     if (local_6624 != (void *)0x0) {
-      _eh_vector_destructor_iterator_
-                (local_6624,4,*(int *)((int)local_6624 + -4),thunk_FUN_004020f0);
+      _eh_vector_destructor_iterator_(local_6624,4,*(int *)((int)local_6624 + -4),StrBuf_Release);
                     /* WARNING: Subroutine does not return */
-      FUN_00466680((int)local_6624 + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)local_6624 + -4,DAT_011e86d8);
     }
   }
   local_4 = 0xffffffff;
@@ -2860,15 +2918,14 @@ void Connect::ParamErrorBase::ctor_dtor(void)
      (*(int *)(in_ECX + 0x38) != 0 || *(int *)(in_ECX + 0x3c) != 0)) {
     ctor_dtor(DAT_01106d90 ^ (int)register0x00000010 - 0x663cU);
     local_4 = 0;
-    uVar2 = FUN_0049d0f0((int *)(in_ECX + 0x38),&local_6628);
-    FUN_0047c770(uVar2);
+    uVar2 = Resource_LoadAndPublish((int *)(in_ECX + 0x38),&local_6628);
+    Handle_AssignNodeRef(uVar2);
     local_4 = 0xffffffff;
     local_6628 = vftable;
     if (local_6624 != (void *)0x0) {
-      _eh_vector_destructor_iterator_
-                (local_6624,4,*(int *)((int)local_6624 + -4),thunk_FUN_004020f0);
+      _eh_vector_destructor_iterator_(local_6624,4,*(int *)((int)local_6624 + -4),StrBuf_Release);
                     /* WARNING: Subroutine does not return */
-      FUN_00466680((int)local_6624 + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)local_6624 + -4,DAT_011e86d8);
     }
   }
   local_4 = 0xffffffff;
@@ -2911,15 +2968,14 @@ void Connect::ParamErrorBase::ctor_dtor(void)
     if (*(int *)(in_ECX + 0x40) == 0 && *(int *)(in_ECX + 0x44) == 0) goto LAB_00539fd1;
     ctor_dtor(DAT_01106d90 ^ (int)register0x00000010 - 0x663cU);
     local_4 = 0;
-    piVar2 = (int *)FUN_0049d0f0(in_ECX + 0x40,&local_6628);
-    FUN_0047c770(piVar2);
+    piVar2 = (int *)Resource_LoadAndPublish(in_ECX + 0x40,&local_6628);
+    Handle_AssignNodeRef(piVar2);
     local_4 = 0xffffffff;
     local_6628 = vftable;
     if (local_6624 != (void *)0x0) {
-      _eh_vector_destructor_iterator_
-                (local_6624,4,*(int *)((int)local_6624 + -4),thunk_FUN_004020f0);
+      _eh_vector_destructor_iterator_(local_6624,4,*(int *)((int)local_6624 + -4),StrBuf_Release);
                     /* WARNING: Subroutine does not return */
-      FUN_00466680((int)local_6624 + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)local_6624 + -4,DAT_011e86d8);
     }
     if (piVar2 == (int *)0x0) goto LAB_00539fd1;
   }
@@ -2958,17 +3014,16 @@ void Connect::ParamErrorBase::ctor_dtor(int param_1,int param_2)
   if (param_1 != 0 || param_2 != 0) {
     ctor_dtor(DAT_01106d90 ^ (int)register0x00000010 - 0x6630U);
     local_4 = 0;
-    FUN_0049d0f0(&param_1,&local_6628);
+    Resource_LoadAndPublish(&param_1,&local_6628);
     if (local_661c < 1) {
       FUN_0055e970(&local_6628);
     }
     local_4 = 0xffffffff;
     local_6628 = vftable;
     if (local_6624 != (void *)0x0) {
-      _eh_vector_destructor_iterator_
-                (local_6624,4,*(int *)((int)local_6624 + -4),thunk_FUN_004020f0);
+      _eh_vector_destructor_iterator_(local_6624,4,*(int *)((int)local_6624 + -4),StrBuf_Release);
                     /* WARNING: Subroutine does not return */
-      FUN_00466680((int)local_6624 + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)local_6624 + -4,DAT_011e86d8);
     }
   }
   local_4 = 0xffffffff;
@@ -2979,9 +3034,11 @@ void Connect::ParamErrorBase::ctor_dtor(int param_1,int param_2)
 
 
 
-// 0053a0f0  FUN_0053a0f0
+// 0053a0f0  ParamErr_GetOrCreate
 
-void FUN_0053a0f0(void)
+/* AI name (med): Looks up cached param error, creates Connect::ParamErrorBase if missing */
+
+void ParamErr_GetOrCreate(void)
 
 {
   uint uVar1;
@@ -3005,6 +3062,8 @@ void FUN_0053a0f0(void)
 
 
 // 0053a170  FUN_0053a170
+
+/* AI guess (low): Unk_HandleTableRelease - Handle table index check and list update */
 
 void FUN_0053a170(void)
 
@@ -3060,7 +3119,7 @@ void Connect::ParamErrorBase::ctor_dtor(void)
      (*(int *)(in_ECX + 0x58) != 0 || *(int *)(in_ECX + 0x5c) != 0)) {
     ctor_dtor(DAT_01106d90 ^ (int)register0x00000010 - 0x663cU);
     local_4 = 0;
-    iVar2 = FUN_0049d0f0(in_ECX + 0x58,&local_6628);
+    iVar2 = Resource_LoadAndPublish(in_ECX + 0x58,&local_6628);
     if (iVar2 == 0) {
       *(undefined4 *)(in_ECX + 0x78) = 0;
     }
@@ -3070,10 +3129,9 @@ void Connect::ParamErrorBase::ctor_dtor(void)
     local_4 = 0xffffffff;
     local_6628 = vftable;
     if (local_6624 != (void *)0x0) {
-      _eh_vector_destructor_iterator_
-                (local_6624,4,*(int *)((int)local_6624 + -4),thunk_FUN_004020f0);
+      _eh_vector_destructor_iterator_(local_6624,4,*(int *)((int)local_6624 + -4),StrBuf_Release);
                     /* WARNING: Subroutine does not return */
-      FUN_00466680((int)local_6624 + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)local_6624 + -4,DAT_011e86d8);
     }
   }
   local_4 = 0xffffffff;
@@ -3085,6 +3143,8 @@ void Connect::ParamErrorBase::ctor_dtor(void)
 
 
 // 0053a340  FUN_0053a340
+
+/* AI guess (low): Table_IndexWithOffset - small table lookup plus offset */
 
 int FUN_0053a340(int param_1,int param_2)
 
@@ -3103,9 +3163,11 @@ int FUN_0053a340(int param_1,int param_2)
 
 
 
-// 0053a380  FUN_0053a380
+// 0053a380  Global_ResetFlag_0053a380
 
-void FUN_0053a380(void)
+/* AI name (med): sets global dword to zero */
+
+void Global_ResetFlag_0053a380(void)
 
 {
   DAT_01279898 = 0;
@@ -3114,9 +3176,11 @@ void FUN_0053a380(void)
 
 
 
-// 0053a390  FUN_0053a390
+// 0053a390  Stub_NoOp
 
-void FUN_0053a390(void)
+/* AI name (med): empty function body */
+
+void Stub_NoOp(void)
 
 {
   return;
@@ -3137,9 +3201,11 @@ void Elemental::RenderTargetManager::vf03(undefined4 param_1)
 
 
 
-// 0053a3d0  FUN_0053a3d0
+// 0053a3d0  NoOp_Stub3
 
-void FUN_0053a3d0(void)
+/* AI name (high): empty body returning immediately */
+
+void NoOp_Stub3(void)
 
 {
   return;
@@ -3155,7 +3221,7 @@ void std::bad_alloc::ctor_dtor(undefined4 param_1)
   int iVar1;
   undefined **local_c [3];
   
-  iVar1 = FUN_004665d0(param_1,DAT_0127968c);
+  iVar1 = Mem_AllocWithTlsHeap(param_1,DAT_0127968c);
   if (iVar1 == 0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010f2c6c,1);
     local_c[0] = vftable;
@@ -3411,6 +3477,9 @@ undefined4 Elemental::RenderTargetManager::vf0A(int param_1,int param_2,undefine
 
 // 0053a8a0  FUN_0053a8a0
 
+/* AI guess (low): Draw_SubmitEntry0xA0 - Indexes 0xA0-byte entries, two virtual calls on global
+   object */
+
 void FUN_0053a8a0(int param_1)
 
 {
@@ -3427,6 +3496,9 @@ void FUN_0053a8a0(int param_1)
 
 // 0053a8f0  FUN_0053a8f0
 
+/* AI guess (low): Renderer_SubmitIndexedItem - Computes item offset and submits through renderer
+   vtable */
+
 void FUN_0053a8f0(void)
 
 {
@@ -3440,9 +3512,11 @@ void FUN_0053a8f0(void)
 
 
 
-// 0053a920  FUN_0053a920
+// 0053a920  Draw_SubmitColoredQuad
 
-void FUN_0053a920(uint param_1)
+/* AI name (med): Converts float colors to ARGB, submits draw call */
+
+void Draw_SubmitColoredQuad(uint param_1)
 
 {
   uint uVar1;
@@ -3506,10 +3580,12 @@ LAB_0053aaca:
 
 
 
-// 0053aae0  FUN_0053aae0
+// 0053aae0  Ring_WriteEntry
 
-void FUN_0053aae0(int param_1,int param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5,
-                 undefined4 param_6)
+/* AI name (med): writes four dwords into ring entry at 0x50 stride */
+
+void Ring_WriteEntry(int param_1,int param_2,undefined4 param_3,undefined4 param_4,
+                    undefined4 param_5,undefined4 param_6)
 
 {
   int iVar1;
@@ -3529,10 +3605,12 @@ void FUN_0053aae0(int param_1,int param_2,undefined4 param_3,undefined4 param_4,
 
 
 
-// 0053ab50  FUN_0053ab50
+// 0053ab50  Table_SetEntry50
 
-void FUN_0053ab50(int param_1,int param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5,
-                 undefined4 param_6)
+/* AI name (med): writes four fields into 0x50 stride table entry */
+
+void Table_SetEntry50(int param_1,int param_2,undefined4 param_3,undefined4 param_4,
+                     undefined4 param_5,undefined4 param_6)
 
 {
   int iVar1;
@@ -3554,9 +3632,11 @@ void FUN_0053ab50(int param_1,int param_2,undefined4 param_3,undefined4 param_4,
 
 
 
-// 0053abe0  FUN_0053abe0
+// 0053abe0  Handle_ResolveSelfObj
 
-undefined4 FUN_0053abe0(void)
+/* AI name (med): handle table lookup of own id, returns object */
+
+undefined4 Handle_ResolveSelfObj(void)
 
 {
   uint *in_ECX;
@@ -3569,23 +3649,25 @@ undefined4 FUN_0053abe0(void)
 
 
 
-// 0053ac50  FUN_0053ac50
+// 0053ac50  Obj_FreeOwnedHandle
 
-void FUN_0053ac50(void)
+/* AI name (med): frees owned pointer if nonzero */
+
+void Obj_FreeOwnedHandle(void)
 
 {
   int *in_ECX;
   
   if (*in_ECX != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(*in_ECX,DAT_011e86d8);
   }
   return;
 }
 
 
 
-// 0053ac70  thunk_FUN_00402cf0
+// 0053ac70  TableRef_ReleaseEntry
 // (thunk/external - skipped)
 
 // 0053add0  Elemental::RenderTargetManager::vf05
@@ -3608,6 +3690,8 @@ undefined4 Elemental::RenderTargetManager::vf05(int param_1)
 
 
 // 0053ae30  FUN_0053ae30
+
+/* AI guess (low): Item_RefreshVisual - updates slot, calls draw vtable slot 0x16c */
 
 void FUN_0053ae30(int param_1)
 
@@ -3642,9 +3726,11 @@ void FUN_0053ae30(int param_1)
 
 
 
-// 0053aee0  FUN_0053aee0
+// 0053aee0  Obj_ApplySlotHandles
 
-void FUN_0053aee0(int param_1,int param_2)
+/* AI name (med): resolves three handle slots and applies to object */
+
+void Obj_ApplySlotHandles(int param_1,int param_2)
 
 {
   uint *puVar1;
@@ -3691,9 +3777,11 @@ LAB_0053afa8:
 
 
 
-// 0053b010  FUN_0053b010
+// 0053b010  Class_DestroyMembers
 
-void FUN_0053b010(void)
+/* AI name (med): destroys vector members of object */
+
+void Class_DestroyMembers(void)
 
 {
   int in_ECX;
@@ -3707,20 +3795,22 @@ void FUN_0053b010(void)
   local_4 = 0;
   if (*(int *)(in_ECX + 0x74) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*(int *)(in_ECX + 0x74),DAT_011e86d8);
+    Mem_FreeOrRelease(*(int *)(in_ECX + 0x74),DAT_011e86d8);
   }
-  _eh_vector_destructor_iterator_((void *)(in_ECX + 0x14),4,2,thunk_FUN_00402cf0);
+  _eh_vector_destructor_iterator_((void *)(in_ECX + 0x14),4,2,TableRef_ReleaseEntry);
   local_4 = 0xffffffff;
-  _eh_vector_destructor_iterator_((void *)(in_ECX + 0xc),4,2,thunk_FUN_00402cf0);
+  _eh_vector_destructor_iterator_((void *)(in_ECX + 0xc),4,2,TableRef_ReleaseEntry);
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 0053b150  FUN_0053b150
+// 0053b150  Ctor_InitTwoVectors_0053b150
 
-void FUN_0053b150(void)
+/* AI name (med): constructs two element vectors and zeroes two fields */
+
+void Ctor_InitTwoVectors_0053b150(void)
 
 {
   int in_ECX;
@@ -3733,10 +3823,11 @@ void FUN_0053b150(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   _eh_vector_constructor_iterator_
-            ((void *)(in_ECX + 0xc),4,2,(_func_void_void_ptr *)&LAB_005391c0,thunk_FUN_00402cf0);
+            ((void *)(in_ECX + 0xc),4,2,(_func_void_void_ptr *)&LAB_005391c0,TableRef_ReleaseEntry);
   local_4 = 0;
   _eh_vector_constructor_iterator_
-            ((void *)(in_ECX + 0x14),4,2,(_func_void_void_ptr *)&LAB_0053ad20,thunk_FUN_00402cf0);
+            ((void *)(in_ECX + 0x14),4,2,(_func_void_void_ptr *)&LAB_0053ad20,TableRef_ReleaseEntry)
+  ;
   *(undefined4 *)(in_ECX + 0x74) = 0;
   *(undefined4 *)(in_ECX + 0x78) = 0;
   ExceptionList = local_c;
@@ -3835,7 +3926,7 @@ undefined4 Elemental::RenderTargetManager::vf04(undefined4 param_1,int param_2,i
     iVar1 = in_ECX[2];
     if (param_2 == in_ECX[1]) {
       if (param_3 == 1) {
-        FUN_0053a920(param_2);
+        Draw_SubmitColoredQuad(param_2);
         return 0;
       }
     }
@@ -3847,9 +3938,9 @@ undefined4 Elemental::RenderTargetManager::vf04(undefined4 param_1,int param_2,i
       FUN_0053a8a0(param_2);
       if ((param_3 == 1) || ((*(char *)(param_2 * 0xa0 + iVar1 + 0x2f) != '\0' && (param_3 == 0))))
       {
-        FUN_0053a920(param_2);
+        Draw_SubmitColoredQuad(param_2);
       }
-      FUN_0053aee0(param_1,iVar2);
+      Obj_ApplySlotHandles(param_1,iVar2);
       in_ECX[1] = param_2;
     }
   }
@@ -3858,9 +3949,11 @@ undefined4 Elemental::RenderTargetManager::vf04(undefined4 param_1,int param_2,i
 
 
 
-// 0053b6d0  FUN_0053b6d0
+// 0053b6d0  Vec_DestroyArrayA0
 
-void FUN_0053b6d0(void)
+/* AI name (med): Destroys 0xa0-byte element array then frees */
+
+void Vec_DestroyArrayA0(void)
 
 {
   void *pvVar1;
@@ -3868,9 +3961,9 @@ void FUN_0053b6d0(void)
   
   pvVar1 = (void *)*in_ECX;
   if (pvVar1 != (void *)0x0) {
-    _eh_vector_destructor_iterator_(pvVar1,0xa0,*(int *)((int)pvVar1 + -0x10),FUN_0053b010);
+    _eh_vector_destructor_iterator_(pvVar1,0xa0,*(int *)((int)pvVar1 + -0x10),Class_DestroyMembers);
                     /* WARNING: Subroutine does not return */
-    FUN_00466680((int)pvVar1 + -0x10,DAT_011e86d8);
+    Mem_FreeOrRelease((int)pvVar1 + -0x10,DAT_011e86d8);
   }
   return;
 }
@@ -3888,17 +3981,17 @@ void Elemental::RenderTargetManager::ctor_dtor(void)
   *in_ECX = vftable;
   if (in_ECX[6] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[6],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[6],DAT_011e86d8);
   }
   if (in_ECX[4] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[4],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[4],DAT_011e86d8);
   }
   pvVar1 = (void *)in_ECX[2];
   if (pvVar1 != (void *)0x0) {
-    _eh_vector_destructor_iterator_(pvVar1,0xa0,*(int *)((int)pvVar1 + -0x10),FUN_0053b010);
+    _eh_vector_destructor_iterator_(pvVar1,0xa0,*(int *)((int)pvVar1 + -0x10),Class_DestroyMembers);
                     /* WARNING: Subroutine does not return */
-    FUN_00466680((int)pvVar1 + -0x10,DAT_011e86d8);
+    Mem_FreeOrRelease((int)pvVar1 + -0x10,DAT_011e86d8);
   }
   return;
 }
@@ -3955,7 +4048,7 @@ void std::bad_alloc::ctor_dtor(undefined4 *param_1)
     if ((&DAT_011e8cf4)[(*puVar9 & 0xffff) * 2] != *puVar9) {
       uVar6 = 0;
     }
-    FUN_0047c770(uVar6);
+    Handle_AssignNodeRef(uVar6);
     puVar9 = puVar9 + 1;
     param_1 = (undefined4 *)((int)param_1 + -1);
   } while (param_1 != (undefined4 *)0x0);
@@ -3966,7 +4059,7 @@ void std::bad_alloc::ctor_dtor(undefined4 *param_1)
     if ((&DAT_011e8cf4)[(*puVar9 & 0xffff) * 2] != *puVar9) {
       uVar6 = 0;
     }
-    FUN_0047c770(uVar6);
+    Handle_AssignNodeRef(uVar6);
     puVar9 = puVar9 + 1;
     param_1 = (undefined4 *)((int)param_1 + -1);
   } while (param_1 != (undefined4 *)0x0);
@@ -3996,7 +4089,7 @@ void std::bad_alloc::ctor_dtor(undefined4 *param_1)
     if ((int)uVar2 < 1) {
       if (*piVar1 != 0) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*piVar1,DAT_011e86d8);
+        Mem_FreeOrRelease(*piVar1,DAT_011e86d8);
       }
     }
     else {
@@ -4004,11 +4097,12 @@ void std::bad_alloc::ctor_dtor(undefined4 *param_1)
       if (uVar2 != in_ECX[0x1e]) {
         if (*piVar1 != 0) {
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(*piVar1,DAT_011e86d8);
+          Mem_FreeOrRelease(*piVar1,DAT_011e86d8);
         }
         in_ECX[0x1e] = uVar2;
-        iVar7 = FUN_004665d0((uint)((ulonglong)uVar2 * 0x10) |
-                             -(uint)((int)((ulonglong)uVar2 * 0x10 >> 0x20) != 0),DAT_011e86e0);
+        iVar7 = Mem_AllocWithTlsHeap
+                          ((uint)((ulonglong)uVar2 * 0x10) |
+                           -(uint)((int)((ulonglong)uVar2 * 0x10 >> 0x20) != 0),DAT_011e86e0);
         if (iVar7 == 0) {
           std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010f2c6c,1);
           local_c[0] = vftable;
@@ -4087,9 +4181,10 @@ void std::bad_alloc::ctor_dtor(void)
     if ((int)DAT_01101274 < 1) {
       pvVar1 = (void *)in_ECX[2];
       if (pvVar1 != (void *)0x0) {
-        _eh_vector_destructor_iterator_(pvVar1,0xa0,*(int *)((int)pvVar1 + -0x10),FUN_0053b010);
+        _eh_vector_destructor_iterator_
+                  (pvVar1,0xa0,*(int *)((int)pvVar1 + -0x10),Class_DestroyMembers);
                     /* WARNING: Subroutine does not return */
-        FUN_00466680((int)pvVar1 + -0x10,DAT_011e86d8);
+        Mem_FreeOrRelease((int)pvVar1 + -0x10,DAT_011e86d8);
       }
       in_ECX[2] = 0;
     }
@@ -4103,7 +4198,8 @@ void std::bad_alloc::ctor_dtor(void)
       else {
         local_6c = puVar4 + 4;
         *puVar4 = uVar2;
-        _eh_vector_constructor_iterator_(local_6c,0xa0,uVar2,FUN_0053b150,FUN_0053b010);
+        _eh_vector_constructor_iterator_
+                  (local_6c,0xa0,uVar2,Ctor_InitTwoVectors_0053b150,Class_DestroyMembers);
       }
       if (in_ECX[2] != 0) {
         uVar3 = uVar2;
@@ -4120,9 +4216,10 @@ void std::bad_alloc::ctor_dtor(void)
         }
         pvVar1 = (void *)in_ECX[2];
         if (pvVar1 != (void *)0x0) {
-          _eh_vector_destructor_iterator_(pvVar1,0xa0,*(int *)((int)pvVar1 + -0x10),FUN_0053b010);
+          _eh_vector_destructor_iterator_
+                    (pvVar1,0xa0,*(int *)((int)pvVar1 + -0x10),Class_DestroyMembers);
                     /* WARNING: Subroutine does not return */
-          FUN_00466680((int)pvVar1 + -0x10,DAT_011e86d8);
+          Mem_FreeOrRelease((int)pvVar1 + -0x10,DAT_011e86d8);
         }
       }
       in_ECX[2] = local_6c;
@@ -4198,7 +4295,7 @@ void std::bad_alloc::ctor_dtor(void)
     } while (local_68 < (int)DAT_01101274);
   }
   if (in_ECX[5] != 10) {
-    iVar10 = FUN_004665d0(800,DAT_011e86e0);
+    iVar10 = Mem_AllocWithTlsHeap(800,DAT_011e86e0);
     if (iVar10 == 0) {
       std::exception::exception((exception *)local_44,&PTR_s_bad_allocation_010f2c6c,1);
       local_44[0] = vftable;
@@ -4234,7 +4331,7 @@ void std::bad_alloc::ctor_dtor(void)
       } while (iVar9 != 0);
 LAB_0053c0d5:
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(in_ECX[4],DAT_011e86d8);
+      Mem_FreeOrRelease(in_ECX[4],DAT_011e86d8);
     }
     in_ECX[4] = iVar10;
     in_ECX[5] = 10;
@@ -4277,7 +4374,7 @@ LAB_0053c1d4:
     ExceptionList = local_1c;
     return;
   }
-  iVar10 = FUN_004665d0(3,DAT_011e86e0);
+  iVar10 = Mem_AllocWithTlsHeap(3,DAT_011e86e0);
   if (iVar10 == 0) {
     std::exception::exception((exception *)local_38,&PTR_s_bad_allocation_010f2c6c,1);
     local_38[0] = vftable;
@@ -4290,10 +4387,10 @@ LAB_0053c1d4:
     if (in_ECX[7] != 3) {
       if (in_ECX[6] != 0) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(in_ECX[6],DAT_011e86d8);
+        Mem_FreeOrRelease(in_ECX[6],DAT_011e86d8);
       }
       in_ECX[7] = 3;
-      iVar10 = FUN_004665d0(3,DAT_011e86e0);
+      iVar10 = Mem_AllocWithTlsHeap(3,DAT_011e86e0);
       if (iVar10 == 0) {
         std::exception::exception((exception *)local_2c,&PTR_s_bad_allocation_010f2c6c,1);
         local_2c[0] = vftable;
@@ -4318,19 +4415,21 @@ LAB_0053c1d4:
   } while (iVar9 != 0);
 LAB_0053c15f:
                     /* WARNING: Subroutine does not return */
-  FUN_00466680(in_ECX[6],DAT_011e86d8);
+  Mem_FreeOrRelease(in_ECX[6],DAT_011e86d8);
 }
 
 
 
-// 0053c2e0  FUN_0053c2e0
+// 0053c2e0  Free_WithDecodedHook
 
-void FUN_0053c2e0(undefined4 param_1)
+/* AI name (med): calls helper, then DecodePointer hook */
+
+void Free_WithDecodedHook(undefined4 param_1)
 
 {
   code *pcVar1;
   
-  FUN_00561990(param_1);
+  List_ForEachFilteredRemove(param_1);
   pcVar1 = DecodePointer(DAT_012798a0);
   if (pcVar1 != (code *)0x0) {
     (*pcVar1)(param_1);
@@ -4352,25 +4451,29 @@ void w_memset(void)
 
 
 
-// 0053c530  FUN_0053c530
+// 0053c530  Class_ReleaseOwnedPtr
 
-void FUN_0053c530(void)
+/* AI name (med): frees owned pointer if nonzero */
+
+void Class_ReleaseOwnedPtr(void)
 
 {
   int *in_ECX;
   
   if (*in_ECX != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(*in_ECX,DAT_011e86d8);
   }
   return;
 }
 
 
 
-// 0053c580  FUN_0053c580
+// 0053c580  Table_LookupHandle
 
-undefined4 FUN_0053c580(void)
+/* AI name (med): Looks up handle table entry by index */
+
+undefined4 Table_LookupHandle(void)
 
 {
   uint *in_ECX;
@@ -4383,29 +4486,33 @@ undefined4 FUN_0053c580(void)
 
 
 
-// 0053c7b0  FUN_0053c7b0
+// 0053c7b0  Obj_FreeBuffers2
 
-void FUN_0053c7b0(void)
+/* AI name (med): frees two owned buffer pointers if set */
+
+void Obj_FreeBuffers2(void)
 
 {
   int *in_ECX;
   
   if (in_ECX[2] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[2],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[2],DAT_011e86d8);
   }
   if (*in_ECX != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(*in_ECX,DAT_011e86d8);
   }
   return;
 }
 
 
 
-// 0053c7e0  FUN_0053c7e0
+// 0053c7e0  Global_DestroyIfSet
 
-void FUN_0053c7e0(void)
+/* AI name (med): releases global object via vfunc, clears */
+
+void Global_DestroyIfSet(void)
 
 {
   int *piVar1;
@@ -4415,44 +4522,48 @@ void FUN_0053c7e0(void)
   if (DAT_0127989c == 0) {
     return;
   }
-  piVar1 = (int *)FUN_0053c580();
+  piVar1 = (int *)Table_LookupHandle();
   if (piVar1 != (int *)0x0) {
     (**(code **)(*piVar1 + 0x1c))();
     iVar2 = DAT_0127989c;
   }
                     /* WARNING: Subroutine does not return */
-  FUN_00466680(iVar2,DAT_011e86d8);
+  Mem_FreeOrRelease(iVar2,DAT_011e86d8);
 }
 
 
 
-// 0053c990  FUN_0053c990
+// 0053c990  Class_FreeMembers
 
-void FUN_0053c990(byte param_1)
+/* AI name (med): frees members and optional scalar delete */
+
+void Class_FreeMembers(byte param_1)
 
 {
   int *in_ECX;
   
   if (in_ECX[2] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[2],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[2],DAT_011e86d8);
   }
   if (*in_ECX != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(*in_ECX,DAT_011e86d8);
   }
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
 
 
 
-// 0053c9e0  FUN_0053c9e0
+// 0053c9e0  Vec2_ResizeFill
 
-void FUN_0053c9e0(uint param_1,undefined4 param_2)
+/* AI name (med): Resizes two int arrays with bad_alloc and fill */
+
+void Vec2_ResizeFill(uint param_1,undefined4 param_2)
 
 {
   uint uVar1;
@@ -4475,11 +4586,11 @@ void FUN_0053c9e0(uint param_1,undefined4 param_2)
   if (param_1 != in_ECX[1]) {
     if ((int)param_1 < 1) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*in_ECX,DAT_011e86d8);
+      Mem_FreeOrRelease(*in_ECX,DAT_011e86d8);
     }
     if (*in_ECX != 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*in_ECX,DAT_011e86d8);
+      Mem_FreeOrRelease(*in_ECX,DAT_011e86d8);
     }
     in_ECX[1] = param_1;
     iVar2 = std::bad_alloc::ctor_dtor
@@ -4497,11 +4608,11 @@ void FUN_0053c9e0(uint param_1,undefined4 param_2)
   if (param_1 != in_ECX[3]) {
     if ((int)param_1 < 1) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(in_ECX[2],DAT_011e86d8);
+      Mem_FreeOrRelease(in_ECX[2],DAT_011e86d8);
     }
     if (in_ECX[2] != 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(in_ECX[2],DAT_011e86d8);
+      Mem_FreeOrRelease(in_ECX[2],DAT_011e86d8);
     }
     in_ECX[3] = param_1;
     iVar2 = std::bad_alloc::ctor_dtor
@@ -4536,17 +4647,17 @@ int std::bad_alloc::ctor_dtor(void)
   DAT_012798a8 = iVar1;
   if (bVar2) {
     DAT_012798a0 = DAT_01277958;
-    DAT_01277958 = EncodePointer(FUN_0053c2e0);
-    FUN_0057eab0();
+    DAT_01277958 = EncodePointer(Free_WithDecodedHook);
+    ::Stub_Empty();
     FUN_0057de00();
-    iVar1 = FUN_004665d0(0x10,DAT_01279910);
+    iVar1 = Mem_AllocWithTlsHeap(0x10,DAT_01279910);
     if (iVar1 == 0) {
       std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010f2c9c,1);
       local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
       _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
     }
-    DAT_01279a68 = FUN_0053c9e0(DAT_01101268,0);
+    DAT_01279a68 = Vec2_ResizeFill(DAT_01101268,0);
     ctor_dtor();
     ctor_dtor();
     ctor_dtor();
@@ -4559,7 +4670,7 @@ int std::bad_alloc::ctor_dtor(void)
     ctor_dtor();
     ctor_dtor();
     ctor_dtor();
-    FUN_0053a380();
+    Global_ResetFlag_0053a380();
     ctor_dtor();
     ctor_dtor();
     ctor_dtor();
@@ -4595,68 +4706,70 @@ int std::bad_alloc::ctor_dtor(void)
 
 
 
-// 0053cc90  FUN_0053cc90
+// 0053cc90  Subsystems_ShutdownAll
 
-int FUN_0053cc90(void)
+/* AI name (med): refcount to zero, calls about forty shutdown routines */
+
+int Subsystems_ShutdownAll(void)
 
 {
   DAT_012798a8 = DAT_012798a8 + -1;
   if (DAT_012798a8 == 0) {
-    FUN_00550ba0();
-    FUN_00539000();
-    FUN_005694a0();
-    FUN_0056a810();
-    FUN_005436d0();
+    Cleanup_DeleteGlobalObj_1279ac4();
+    ReleaseGlobalPtr_00539000();
+    Global_ReleaseSingleton_005694a0();
+    Global_ReleaseSingletonD();
+    Global_ReleaseSingleton_012799B8();
     FUN_0056d8c0();
-    FUN_0056e010();
-    FUN_0056dfb0();
-    FUN_0056fca0();
-    FUN_00546a60();
+    Shutdown_ReleaseGlobalObj();
+    Global_ReleaseInstance_0056dfb0();
+    Global_ReleaseSingletonD();
+    Global_ReleaseObject_00546a60();
     FUN_0056fff0();
-    FUN_0053d010();
-    FUN_005704e0();
-    FUN_00565720();
-    FUN_00570ca0();
+    Global_ReleaseSingletons_Pair();
+    Global_ReleasePtr_01279b84();
+    Global_ReleaseInstanceC();
+    Global_ReleaseComObjC();
     FUN_00544040();
-    FUN_005715b0();
-    FUN_00572060();
-    FUN_00572810();
-    FUN_00566440();
-    FUN_00572e90();
+    Global_ReleaseSingleton();
+    Global_ReleaseDtor_2();
+    Singleton_ReleaseC();
+    Global_ReleaseObj01279b38();
+    Singleton_Release_01279b98();
     FUN_00573670();
     FUN_00574c60();
-    FUN_005758e0();
-    FUN_00575d80();
+    Shutdown_ReleaseDat01279ba4();
+    Shutdown_ReleaseDat01279ba8();
     FUN_00576220();
-    FUN_00564bd0();
-    FUN_00577800();
-    FUN_00542fd0();
-    FUN_0053a390();
-    FUN_00577c10();
-    FUN_00562810();
+    Singleton_Destroy3();
+    Shutdown_ReleaseGlobal279bd4();
+    Global_ReleaseSlot9a8();
+    Stub_NoOp();
+    Global_ReleaseSingleton();
+    Global_ReleaseObjectD();
     FUN_005621e0();
-    FUN_0055dfc0();
-    FUN_00578480();
-    FUN_0057b4c0();
-    FUN_0057daa0();
-    FUN_00569140();
-    FUN_00568d30();
-    FUN_00545750();
-    FUN_0055dd30();
+    Singleton_DestroyD();
+    Global_ReleaseSlotbdc();
+    Global_ReleaseAndNull_C();
+    Shutdown_ReleaseGlobalObj();
+    Global_ReleaseAndNull_B();
+    Global_ReleaseSlotb48();
+    Shutdown_ReleaseGlobalObj2();
+    Global_FreeListHead();
     FUN_00543340();
-    FUN_0057de10();
-    FUN_0057eac0();
+    Stub_NoOp_57de10();
+    Stub_NoOp();
     if (DAT_01279a68 != (int *)0x0) {
       if (DAT_01279a68[2] != 0) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(DAT_01279a68[2],DAT_011e86d8);
+        Mem_FreeOrRelease(DAT_01279a68[2],DAT_011e86d8);
       }
       if (*DAT_01279a68 == 0) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(DAT_01279a68,DAT_011e86d8);
+        Mem_FreeOrRelease(DAT_01279a68,DAT_011e86d8);
       }
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*DAT_01279a68,DAT_011e86d8);
+      Mem_FreeOrRelease(*DAT_01279a68,DAT_011e86d8);
     }
     DAT_01277958 = DAT_012798a0;
   }
@@ -4693,17 +4806,17 @@ void Connect::ParamErrorBase::ctor_dtor(void)
   local_10 = DAT_01106d90 ^ (uint)&local_6664;
   uVar1 = DAT_01106d90 ^ (uint)(local_6660 + -8);
   ExceptionList = &local_c;
-  FUN_00467360("global.config");
+  String_AssignCStr("global.config");
   puVar4 = DAT_0127989c;
   local_4 = 0;
   if (DAT_0127989c != (undefined4 *)0x0) {
-    piVar2 = (int *)FUN_0053c580();
+    piVar2 = (int *)Table_LookupHandle();
     if (piVar2 != (int *)0x0) {
       (**(code **)(*piVar2 + 0x1c))();
       puVar4 = DAT_0127989c;
     }
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(puVar4,DAT_011e86d8);
+    Mem_FreeOrRelease(puVar4,DAT_011e86d8);
   }
   if (DAT_0126de9c == 0) {
     if (local_6664 == 0) goto LAB_0053cfae;
@@ -4713,7 +4826,7 @@ void Connect::ParamErrorBase::ctor_dtor(void)
     IO::Resource::ctor_dtor(local_6664,0,1);
     local_4._0_1_ = 1;
     if ((local_6634 != 0) && (local_6648 != 0)) {
-      FUN_004899c0(1);
+      Sync_LockedDispatch(1);
       ctor_dtor(uVar1);
       local_4._0_1_ = 2;
       DAT_0127989c = (undefined4 *)std::bad_alloc::ctor_dtor(4);
@@ -4723,7 +4836,7 @@ void Connect::ParamErrorBase::ctor_dtor(void)
       else {
         *DAT_0127989c = 0;
       }
-      iVar3 = FUN_0046dfc0(local_6660,&local_6628,4,DAT_01279894);
+      iVar3 = Serial_CreateObjectFromClass(local_6660,&local_6628,4,DAT_01279894);
       if (iVar3 == 0) {
         *DAT_0127989c = 0;
       }
@@ -4733,10 +4846,9 @@ void Connect::ParamErrorBase::ctor_dtor(void)
       local_4._0_1_ = 1;
       local_6628 = vftable;
       if (local_6624 != (void *)0x0) {
-        _eh_vector_destructor_iterator_
-                  (local_6624,4,*(int *)((int)local_6624 + -4),thunk_FUN_004020f0);
+        _eh_vector_destructor_iterator_(local_6624,4,*(int *)((int)local_6624 + -4),StrBuf_Release);
                     /* WARNING: Subroutine does not return */
-        FUN_00466680((int)local_6624 + -4,DAT_011e86d8);
+        Mem_FreeOrRelease((int)local_6624 + -4,DAT_011e86d8);
       }
     }
     local_4 = (uint)local_4._1_3_ << 8;
@@ -4746,7 +4858,7 @@ void Connect::ParamErrorBase::ctor_dtor(void)
   }
   if (iVar3 == 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(local_6664 + -4,DAT_011e86d8);
+    Mem_FreeOrRelease(local_6664 + -4,DAT_011e86d8);
   }
 LAB_0053cfae:
   ExceptionList = local_c;
@@ -4756,30 +4868,34 @@ LAB_0053cfae:
 
 
 
-// 0053cfe0  FUN_0053cfe0
+// 0053cfe0  Connect_EnsureInitAndGet
 
-undefined4 FUN_0053cfe0(void)
+/* AI name (med): ensures init then returns connection state */
+
+undefined4 Connect_EnsureInitAndGet(void)
 
 {
   undefined4 uVar1;
   
   if (DAT_0127989c != 0) {
-    uVar1 = FUN_0053c580();
+    uVar1 = Table_LookupHandle();
     return uVar1;
   }
   Connect::ParamErrorBase::ctor_dtor();
   if (DAT_0127989c == 0) {
     return 0;
   }
-  uVar1 = FUN_0053c580();
+  uVar1 = Table_LookupHandle();
   return uVar1;
 }
 
 
 
-// 0053d010  FUN_0053d010
+// 0053d010  Global_ReleaseSingletons_Pair
 
-void FUN_0053d010(void)
+/* AI name (med): deletes two global objects via vtable, nulls both */
+
+void Global_ReleaseSingletons_Pair(void)
 
 {
   if (DAT_01279920 != (undefined4 *)0x0) {
@@ -4812,9 +4928,11 @@ void Elemental::Camera::vf01(undefined4 param_1,undefined4 param_2,undefined4 pa
 // 0053d090  Elemental::Group::vf02
 // (thunk/external - skipped)
 
-// 0053d0a0  FUN_0053d0a0
+// 0053d0a0  Link_SetParentPointer
 
-void FUN_0053d0a0(int param_1)
+/* AI name (med): Stores this in +0x160 and back-pointer in parameter */
+
+void Link_SetParentPointer(int param_1)
 
 {
   int in_ECX;
@@ -4862,20 +4980,23 @@ void Elemental::Camera::vf28(int *param_1)
 
 // 0053d210  FUN_0053d210
 
+/* AI guess (low): Wrap_Call480D20 - thin wrapper calling one routine */
+
 void FUN_0053d210(void)
 
 {
-  FUN_00480d20();
+  Pool_ReleaseNodes();
   return;
 }
 
 
 
-// 0053d3b0  FUN_0053d3b0
+// 0053d3b0  Singleton_InitVec3Default
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI name (med): Lazy init static vector (0,0,1.0) on first call */
 
-undefined4 * FUN_0053d3b0(void)
+undefined4 * Singleton_InitVec3Default(void)
 
 {
   if ((_DAT_01279938 & 1) == 0) {
@@ -4889,11 +5010,12 @@ undefined4 * FUN_0053d3b0(void)
 
 
 
-// 0053d3f0  FUN_0053d3f0
+// 0053d3f0  Singleton_GetDefaultVector
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI name (med): lazy init global default vector constants */
 
-undefined4 * FUN_0053d3f0(void)
+undefined4 * Singleton_GetDefaultVector(void)
 
 {
   if ((_DAT_01279948 & 1) == 0) {
@@ -4907,11 +5029,12 @@ undefined4 * FUN_0053d3f0(void)
 
 
 
-// 0053d440  FUN_0053d440
+// 0053d440  Singleton_GetDefaultVec
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI name (med): Lazily initializes static vector to (0,1,0) */
 
-undefined4 * FUN_0053d440(void)
+undefined4 * Singleton_GetDefaultVec(void)
 
 {
   if ((_DAT_01279958 & 1) == 0) {
@@ -4927,22 +5050,27 @@ undefined4 * FUN_0053d440(void)
 
 // 0053d580  FUN_0053d580
 
+/* AI guess (low): Unk_SetDefaultsAndInit - Stores constant float field then calls init */
+
 void FUN_0053d580(void)
 
 {
   int in_ECX;
   
   *(undefined8 *)(in_ECX + 0x40) = 0x3fa1111120000000;
-  FUN_00671dc0();
+  Timer_AccumulateAndTick();
   return;
 }
 
 
 
-// 0053d8a0  FUN_0053d8a0
+// 0053d8a0  Table_GetRecordFields
 
-void FUN_0053d8a0(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3,undefined4 *param_4,
-                 int param_5)
+/* AI name (med): reads four fields from indexed 0x60-byte record */
+
+void Table_GetRecordFields
+               (undefined4 *param_1,undefined4 *param_2,undefined4 *param_3,undefined4 *param_4,
+               int param_5)
 
 {
   int iVar1;
@@ -4971,25 +5099,29 @@ void Elemental::Camera::vf1B(void)
 
 
 
-// 0053d9c0  FUN_0053d9c0
+// 0053d9c0  Class_FreeMember0x0Alt
 
-void FUN_0053d9c0(void)
+/* AI name (med): Frees owned pointer at member offset 0 if set */
+
+void Class_FreeMember0x0Alt(void)
 
 {
   int *in_ECX;
   
   if (*in_ECX != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(*in_ECX,DAT_011e86d8);
   }
   return;
 }
 
 
 
-// 0053db40  FUN_0053db40
+// 0053db40  Mat4_Copy
 
-void FUN_0053db40(undefined4 *param_1)
+/* AI name (med): copies 16 dwords with reordering */
+
+void Mat4_Copy(undefined4 *param_1)
 
 {
   undefined4 uVar1;
@@ -5055,7 +5187,7 @@ void Generic::FrameClock::vf00(byte param_1)
   Clock::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -5086,7 +5218,7 @@ void std::bad_alloc::ctor_dtor(void)
   uVar1 = DAT_01106d90 ^ (uint)(local_24 + -4);
   ExceptionList = &local_c;
   local_2c = (undefined **)0x0;
-  piVar2 = (int *)FUN_004665d0(0x58,DAT_01279910);
+  piVar2 = (int *)Mem_AllocWithTlsHeap(0x58,DAT_01279910);
   if (piVar2 == (int *)0x0) {
     std::exception::exception((exception *)local_24,&PTR_s_bad_allocation_010f2ca0,1);
     local_24[0] = vftable;
@@ -5109,7 +5241,7 @@ void std::bad_alloc::ctor_dtor(void)
   piVar2[0x15] = 0x3fd00000;
   DAT_01279928 = piVar2;
   (**(code **)(*piVar2 + 4))(uVar1);
-  puVar3 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar3 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar3 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f2ca0,1);
     local_18[0] = vftable;
@@ -5118,7 +5250,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_28 = puVar3;
-  FUN_00467320(L"Elemental::Camera");
+  WString_Assign(L"Elemental::Camera");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_2c = (undefined **)0x1;
   Connect::ClassData::ctor_dtor(&local_30,DAT_01279b84,7,4,0,&DAT_00f280dc);
@@ -5129,7 +5261,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar4 = InterlockedDecrement((LONG *)(local_30 + -4));
     if (LVar4 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_30 + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_30 + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -5138,16 +5270,18 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 0053e250  FUN_0053e250
+// 0053e250  Dtor_FreeOwnedPtrAt8
 
-void FUN_0053e250(void)
+/* AI name (med): Frees pointer at offset 8 if set */
+
+void Dtor_FreeOwnedPtrAt8(void)
 
 {
   int in_ECX;
   
   if (*(int *)(in_ECX + 8) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*(int *)(in_ECX + 8),DAT_011e86d8);
+    Mem_FreeOrRelease(*(int *)(in_ECX + 8),DAT_011e86d8);
   }
   return;
 }
@@ -5172,18 +5306,18 @@ void Elemental::Camera::ctor_dtor(void)
   ExceptionList = &local_c;
   *in_ECX = vftable;
   local_4 = 3;
-  thunk_FUN_00402cf0(uVar1);
+  TableRef_ReleaseEntry(uVar1);
   if (in_ECX[0x60] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x60],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x60],DAT_011e86d8);
   }
   if (in_ECX[0x5d] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x5d],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x5d],DAT_011e86d8);
   }
   if (in_ECX[0x59] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x59],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x59],DAT_011e86d8);
   }
   local_4 = 0xffffffff;
   Group::ctor_dtor();
@@ -5273,11 +5407,13 @@ void Elemental::Camera::vf30(void)
 
 
 
-// 0053e3a0  FUN_0053e3a0
+// 0053e3a0  Camera_SetupOrthoViewport
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI name (med): builds ortho matrix and viewport transform */
 
-void FUN_0053e3a0(undefined4 param_1,undefined4 param_2,float param_3,float param_4,int param_5)
+void Camera_SetupOrthoViewport
+               (undefined4 param_1,undefined4 param_2,float param_3,float param_4,int param_5)
 
 {
   float fVar1;
@@ -5311,8 +5447,9 @@ void FUN_0053e3a0(undefined4 param_1,undefined4 param_2,float param_3,float para
   *(float *)(iVar11 + 0x4c) = fStack_4 * 0.5;
   *(float *)(iVar11 + 0x50) = (-0.0 - fStack_4) * 0.5;
   if (param_5 == 0) {
-    FUN_00bbfaa0(fStack_8 * 0.5,fStack_4 * 0.5,*(undefined4 *)(iVar11 + 0x54),
-                 *(undefined4 *)(iVar11 + 0x58));
+    Basis_BuildFromPoints
+              (fStack_8 * 0.5,fStack_4 * 0.5,*(undefined4 *)(iVar11 + 0x54),
+               *(undefined4 *)(iVar11 + 0x58));
     *(undefined4 *)(*(int *)(in_ECX + 0x180) + 0xc) = *(undefined4 *)(iVar11 + 0x54);
     if ((_DAT_01279948 & 1) == 0) {
       _DAT_01279948 = _DAT_01279948 | 1;
@@ -5417,9 +5554,11 @@ void FUN_0053e3a0(undefined4 param_1,undefined4 param_2,float param_3,float para
 
 
 
-// 0053eeb0  FUN_0053eeb0
+// 0053eeb0  Camera_BuildPerspective
 
-void FUN_0053eeb0(float param_1,float param_2,float *param_3,float param_4,int param_5)
+/* AI name (high): D3DXMatrixPerspectiveLH call with frustum math */
+
+void Camera_BuildPerspective(float param_1,float param_2,float *param_3,float param_4,int param_5)
 
 {
   int iVar1;
@@ -5456,16 +5595,17 @@ void FUN_0053eeb0(float param_1,float param_2,float *param_3,float param_4,int p
     *(float *)(iVar5 + 0x4c) = fStack_4;
     *(float *)(iVar5 + 0x50) = -0.0 - fStack_4;
     if (param_5 == 0) {
-      FUN_00bbf080(fStack_10,fStack_4,*(undefined4 *)(iVar5 + 0x54),*(undefined4 *)(iVar5 + 0x58));
+      Geom_BuildPlaneBasis
+                (fStack_10,fStack_4,*(undefined4 *)(iVar5 + 0x54),*(undefined4 *)(iVar5 + 0x58));
       *(undefined4 *)(*(int *)(in_ECX + 0x180) + 0xc) = *(undefined4 *)(iVar5 + 0x54);
       puVar4 = *(undefined4 **)(in_ECX + 0x180);
-      puVar3 = (undefined4 *)FUN_0053d3f0();
+      puVar3 = (undefined4 *)Singleton_GetDefaultVector();
       *puVar4 = *puVar3;
       puVar4[1] = puVar3[1];
       puVar4[2] = puVar3[2];
       *(float *)(*(int *)(in_ECX + 0x180) + 0x1c) = -0.0 - *(float *)(iVar5 + 0x58);
       iVar1 = *(int *)(in_ECX + 0x180);
-      puVar4 = (undefined4 *)FUN_0053d3b0();
+      puVar4 = (undefined4 *)Singleton_InitVec3Default();
       *(undefined4 *)(iVar1 + 0x10) = *puVar4;
       *(undefined4 *)(iVar1 + 0x14) = puVar4[1];
       *(undefined4 *)(iVar1 + 0x18) = puVar4[2];
@@ -5479,18 +5619,18 @@ void FUN_0053eeb0(float param_1,float param_2,float *param_3,float param_4,int p
       fStack_20 = -0.0 - *(float *)(iVar5 + 0x44);
       fStack_c = uStack_34;
       fStack_4 = fStack_38;
-      FUN_004fd1e0(&fStack_20,(int)register0x00000010 + -0x2c,&fStack_38);
+      Plane_FromThreePoints(&fStack_20,(int)register0x00000010 + -0x2c,&fStack_38);
       fStack_38 = -0.0 - fStack_8;
       fStack_20 = -0.0 - *(float *)(iVar5 + 0x48);
       uStack_34 = fStack_10;
       fStack_8 = fStack_38;
-      FUN_004fd1e0(&fStack_20,(int)register0x00000010 + -0x2c,&fStack_38);
+      Plane_FromThreePoints(&fStack_20,(int)register0x00000010 + -0x2c,&fStack_38);
       fStack_38 = fStack_4;
-      FUN_004fd1e0(&fStack_20,(int)register0x00000010 + -0x2c,&fStack_38);
+      Plane_FromThreePoints(&fStack_20,(int)register0x00000010 + -0x2c,&fStack_38);
       fStack_1c = *(float *)(iVar5 + 0x50);
       fStack_38 = fStack_8;
       uStack_34 = fStack_c;
-      FUN_004fd1e0(&fStack_20,(int)register0x00000010 + -0x2c,&fStack_38);
+      Plane_FromThreePoints(&fStack_20,(int)register0x00000010 + -0x2c,&fStack_38);
       return;
     }
   }
@@ -5499,9 +5639,11 @@ void FUN_0053eeb0(float param_1,float param_2,float *param_3,float param_4,int p
 
 
 
-// 0053f2a0  FUN_0053f2a0
+// 0053f2a0  Geom_TryComputeArcSpan
 
-undefined4 FUN_0053f2a0(float param_1,float param_2,undefined4 param_3)
+/* AI name (med): Computes arc angle via asin and calls helper */
+
+undefined4 Geom_TryComputeArcSpan(float param_1,float param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -5514,16 +5656,19 @@ undefined4 FUN_0053f2a0(float param_1,float param_2,undefined4 param_3)
   param_1 = *(float *)((int)param_1 + 0xc) / param_2;
   fVar2 = (float10)_CIasin();
   param_1 = (float)fVar2 + (float)fVar2;
-  FUN_0053eeb0(param_2 - *(float *)(iVar1 + 0xc),*(float *)(iVar1 + 0xc) + param_2,&param_1,
-               0x3f800000,param_3);
+  Camera_BuildPerspective
+            (param_2 - *(float *)(iVar1 + 0xc),*(float *)(iVar1 + 0xc) + param_2,&param_1,0x3f800000
+             ,param_3);
   return 1;
 }
 
 
 
-// 0053f350  FUN_0053f350
+// 0053f350  Class_SetFieldAndNotifyAll
 
-void FUN_0053f350(undefined4 param_1)
+/* AI name (med): Sets field then loops children calling helper */
+
+void Class_SetFieldAndNotifyAll(undefined4 param_1)
 
 {
   int iVar1;
@@ -5537,8 +5682,9 @@ void FUN_0053f350(undefined4 param_1)
     iVar2 = 0;
     do {
       iVar1 = *(int *)(in_ECX + 0x164) + iVar2;
-      FUN_0053eeb0(*(undefined4 *)(iVar1 + 0x54),*(undefined4 *)(iVar1 + 0x58),iVar1 + 0x5c,
-                   *(undefined4 *)(*(int *)(in_ECX + 0x164) + 0x40 + iVar2),iVar3);
+      Camera_BuildPerspective
+                (*(undefined4 *)(iVar1 + 0x54),*(undefined4 *)(iVar1 + 0x58),iVar1 + 0x5c,
+                 *(undefined4 *)(*(int *)(in_ECX + 0x164) + 0x40 + iVar2),iVar3);
       iVar3 = iVar3 + 1;
       iVar2 = iVar2 + 0x60;
     } while (iVar3 < *(int *)(in_ECX + 0x168));
@@ -5560,14 +5706,14 @@ undefined4 Elemental::Camera::vf27(int param_1)
   uint uVar4;
   int iVar5;
   
-  FUN_0055cc50();
+  Table_ZeroNonPositive();
   (**(code **)(*in_ECX + 0x94))(param_1);
   iVar2 = FUN_0055c9b0(in_ECX);
   if (iVar2 == 0) {
     return 0;
   }
-  FUN_00554150(param_1);
-  uVar3 = thunk_FUN_00404340();
+  Obj_InitOnce(param_1);
+  uVar3 = Handle_ResolveSelf();
   *(undefined4 *)(param_1 + 0x1f8) = uVar3;
   *(char *)(param_1 + 0x1fc) = (char)in_ECX[0x113];
   *(undefined8 *)(param_1 + 0x200) = *(undefined8 *)(in_ECX + 0x7c);
@@ -5589,9 +5735,11 @@ undefined4 Elemental::Camera::vf27(int param_1)
 
 
 
-// 0053f4b0  FUN_0053f4b0
+// 0053f4b0  Projection_ComputeBounds
 
-void FUN_0053f4b0(float *param_1,float *param_2,float *param_3)
+/* AI name (med): Projects transformed points, min/max bounds (body truncated) */
+
+void Projection_ComputeBounds(float *param_1,float *param_2,float *param_3)
 
 {
   float fVar1;
@@ -5703,9 +5851,11 @@ void FUN_0053f4b0(float *param_1,float *param_2,float *param_3)
 
 
 
-// 0053fc80  FUN_0053fc80
+// 0053fc80  Camera_ProjectPoint
 
-undefined4 FUN_0053fc80(float *param_1,float *param_2)
+/* AI name (med): transforms point by matrix, divides by w */
+
+undefined4 Camera_ProjectPoint(float *param_1,float *param_2)
 
 {
   float fVar1;
@@ -5769,9 +5919,11 @@ undefined4 FUN_0053fc80(float *param_1,float *param_2)
 
 
 
-// 005401a0  FUN_005401a0
+// 005401a0  Matrix_TransformPointHomogeneous
 
-void FUN_005401a0(float *param_1,float *param_2)
+/* AI name (med): 4x4 transform with homogeneous divide into output */
+
+void Matrix_TransformPointHomogeneous(float *param_1,float *param_2)
 
 {
   float fVar1;
@@ -5838,9 +5990,11 @@ void FUN_005401a0(float *param_1,float *param_2)
 
 
 
-// 005406c0  FUN_005406c0
+// 005406c0  Struct64_CopyFields
 
-void FUN_005406c0(undefined4 *param_1)
+/* AI name (med): Copies sixteen dwords from source to destination struct */
+
+void Struct64_CopyFields(undefined4 *param_1)
 
 {
   undefined4 uVar1;
@@ -5896,11 +6050,12 @@ void FUN_005406c0(undefined4 *param_1)
 
 
 
-// 00540790  FUN_00540790
+// 00540790  Matrix4_GetIdentitySingleton
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI name (high): lazy init identity 4x4 matrix */
 
-undefined * FUN_00540790(void)
+undefined * Matrix4_GetIdentitySingleton(void)
 
 {
   if ((_DAT_012799a0 & 1) == 0) {
@@ -5927,9 +6082,11 @@ undefined * FUN_00540790(void)
 
 
 
-// 00540970  FUN_00540970
+// 00540970  Array_ResizeStruct0x60
 
-void FUN_00540970(int param_1,uint param_2)
+/* AI name (med): resizes 0x60-byte struct array, moves elements */
+
+void Array_ResizeStruct0x60(int param_1,uint param_2)
 
 {
   int iVar1;
@@ -5940,11 +6097,11 @@ void FUN_00540970(int param_1,uint param_2)
   if (param_2 != in_ECX[1]) {
     if ((int)param_2 < 1) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*in_ECX,DAT_011e86d8);
+      Mem_FreeOrRelease(*in_ECX,DAT_011e86d8);
     }
     if (*in_ECX != 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*in_ECX,DAT_011e86d8);
+      Mem_FreeOrRelease(*in_ECX,DAT_011e86d8);
     }
     in_ECX[1] = param_2;
     iVar2 = std::bad_alloc::ctor_dtor
@@ -5957,7 +6114,7 @@ void FUN_00540970(int param_1,uint param_2)
     puVar3 = (undefined4 *)(param_1 + 0x44);
     while( true ) {
       iVar1 = *in_ECX + (-0x44 - param_1);
-      FUN_005406c0(puVar3 + -0x11);
+      Struct64_CopyFields(puVar3 + -0x11);
       *(undefined4 *)((int)puVar3 + iVar1 + 0x40) = puVar3[-1];
       iVar2 = iVar2 + 1;
       *(undefined4 *)((int)puVar3 + iVar1 + 0x44) = *puVar3;
@@ -5986,7 +6143,7 @@ void Elemental::Camera::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -6005,13 +6162,13 @@ void Elemental::Camera::vf17(uint param_1)
   int in_ECX;
   
   if ((*(byte *)(in_ECX + 0x84) & 2) != 0) {
-    FUN_00514b80(in_ECX + 0xc0);
+    Mat3x4_CopyFromBlock(in_ECX + 0xc0);
     *(uint *)(in_ECX + 0x84) = *(uint *)(in_ECX + 0x84) & 0xfffffffd;
   }
   uVar1 = *(uint *)(in_ECX + 0x10) & 0xffff;
   if (((&DAT_011e8cf4)[uVar1 * 2] == *(int *)(in_ECX + 0x10)) && ((&DAT_011e8cf0)[uVar1 * 2] != 0))
   {
-    iVar2 = FUN_004ce200();
+    iVar2 = Handle_ResolveObject();
     pfVar3 = (float *)(iVar2 + 0x90);
     *(float *)(in_ECX + 0x90) =
          *(float *)(in_ECX + 0xf4) * *(float *)(iVar2 + 0x9c) +
@@ -6062,15 +6219,15 @@ void Elemental::Camera::vf17(uint param_1)
          *(float *)(iVar2 + 0xb0) * *(float *)(in_ECX + 0x11c) + *(float *)(iVar2 + 0xbc);
   }
   else {
-    FUN_00514b80(in_ECX + 0xf0);
+    Mat3x4_CopyFromBlock(in_ECX + 0xf0);
   }
   if ((param_1 & 4) != 0) {
-    FUN_00480c70();
-    piVar4 = (int *)FUN_00480de0();
+    Cache_ReclaimStaleNodes();
+    piVar4 = (int *)Cache_FindNextEntry();
     while (piVar4 != (int *)0x0) {
       (**(code **)(*piVar4 + 0x5c))(param_1);
-      FUN_00480d20();
-      piVar4 = (int *)FUN_00480de0();
+      Pool_ReleaseNodes();
+      piVar4 = (int *)Cache_FindNextEntry();
     }
   }
   return;
@@ -6078,20 +6235,24 @@ void Elemental::Camera::vf17(uint param_1)
 
 
 
-// 00541000  FUN_00541000
+// 00541000  Wrap_ForwardTo47c770
 
-void FUN_00541000(void)
+/* AI name (med): wrapper calling sibling function */
+
+void Wrap_ForwardTo47c770(void)
 
 {
-  FUN_0047c770();
+  Handle_AssignNodeRef();
   return;
 }
 
 
 
-// 00541010  FUN_00541010
+// 00541010  Bounds_ComputeFromPoints
 
-int FUN_00541010(undefined4 *param_1,undefined4 *param_2,float *param_3)
+/* AI name (med): Accumulates min/max over points via callee */
+
+int Bounds_ComputeFromPoints(undefined4 *param_1,undefined4 *param_2,float *param_3)
 
 {
   char cVar1;
@@ -6161,7 +6322,7 @@ int FUN_00541010(undefined4 *param_1,undefined4 *param_2,float *param_3)
   local_8 = local_44;
   local_4 = local_4c;
   do {
-    cVar1 = FUN_0053fc80(puVar4,&local_6c);
+    cVar1 = Camera_ProjectPoint(puVar4,&local_6c);
     if (cVar1 != '\0') {
       if (local_6c < *extraout_EDX) {
         *extraout_EDX = local_6c;
@@ -6191,9 +6352,11 @@ int FUN_00541010(undefined4 *param_1,undefined4 *param_2,float *param_3)
 
 
 
-// 00541220  FUN_00541220
+// 00541220  Bounds_ExpandFromVertex
 
-undefined4 FUN_00541220(undefined4 param_1,undefined4 *param_2,float *param_3)
+/* AI name (med): Gets vertex, grows min and max bounds arrays */
+
+undefined4 Bounds_ExpandFromVertex(undefined4 param_1,undefined4 *param_2,float *param_3)
 
 {
   char cVar1;
@@ -6208,7 +6371,7 @@ undefined4 FUN_00541220(undefined4 param_1,undefined4 *param_2,float *param_3)
   *param_3 = -3.4028235e+38;
   param_3[1] = -3.4028235e+38;
   param_3[2] = -3.4028235e+38;
-  cVar1 = FUN_0053fc80(param_1,&local_c);
+  cVar1 = Camera_ProjectPoint(param_1,&local_c);
   if (cVar1 == '\0') {
     return 0;
   }
@@ -6235,9 +6398,11 @@ undefined4 FUN_00541220(undefined4 param_1,undefined4 *param_2,float *param_3)
 
 
 
-// 00541b30  FUN_00541b30
+// 00541b30  Vector_ResizeVec96
 
-void FUN_00541b30(uint param_1)
+/* AI name (med): resizes 0x60-byte element vector, moves elements */
+
+void Vector_ResizeVec96(uint param_1)
 
 {
   int iVar1;
@@ -6252,7 +6417,7 @@ void FUN_00541b30(uint param_1)
   }
   if ((int)param_1 < 1) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(*in_ECX,DAT_011e86d8);
   }
   iVar1 = std::bad_alloc::ctor_dtor
                     (-(uint)((int)((ulonglong)param_1 * 0x60 >> 0x20) != 0) |
@@ -6272,7 +6437,7 @@ void FUN_00541b30(uint param_1)
       puVar5 = puVar4 + -0x18;
       iVar3 = (int)puVar5 + *in_ECX + (-0x44 - iVar1);
       uVar2 = uVar2 - 1;
-      FUN_005406c0(iVar3);
+      Struct64_CopyFields(iVar3);
       puVar4[-0x19] = *(undefined4 *)(iVar3 + 0x40);
       *puVar5 = *(undefined4 *)(iVar3 + 0x44);
       puVar4[-0x17] = *(undefined4 *)(iVar3 + 0x48);
@@ -6286,14 +6451,16 @@ void FUN_00541b30(uint param_1)
     }
   }
                     /* WARNING: Subroutine does not return */
-  FUN_00466680(*in_ECX,DAT_011e86d8);
+  Mem_FreeOrRelease(*in_ECX,DAT_011e86d8);
 }
 
 
 
-// 00541d30  FUN_00541d30
+// 00541d30  Vec_ConstructFromRange
 
-int FUN_00541d30(undefined4 *param_1)
+/* AI name (med): Constructs vector from iterator range */
+
+int Vec_ConstructFromRange(undefined4 *param_1)
 
 {
   int iVar1;
@@ -6310,7 +6477,7 @@ int FUN_00541d30(undefined4 *param_1)
   if ((in_ECX[3] < iVar1) && (uVar3 = in_ECX[1], uVar3 != in_ECX[3])) {
     if ((int)uVar3 < 1) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(in_ECX[2],DAT_011e86d8);
+      Mem_FreeOrRelease(in_ECX[2],DAT_011e86d8);
     }
     pvVar4 = (void *)std::bad_alloc::ctor_dtor
                                (-(uint)((int)((ulonglong)uVar3 * 4 >> 0x20) != 0) |
@@ -6332,7 +6499,7 @@ int FUN_00541d30(undefined4 *param_1)
         iVar1 = iVar1 + -1;
       }
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(in_ECX[2],DAT_011e86d8);
+      Mem_FreeOrRelease(in_ECX[2],DAT_011e86d8);
     }
     in_ECX[2] = (int)pvVar4;
     in_ECX[3] = uVar3;
@@ -6386,7 +6553,7 @@ void Elemental::Camera::ctor_dtor(undefined4 param_1)
   local_4 = 4;
   if (DAT_0127967c != (int *)0x0) {
     (**(code **)(*DAT_0127967c + 0x154))(in_ECX + 99,uVar1);
-    thunk_FUN_00404ac0();
+    Texture_UpdateUvScrollOffsets();
   }
   if ((((&DAT_011e8cf4)[(in_ECX[0x110] & 0xffff) * 2] == in_ECX[0x110]) &&
       ((&DAT_011e8cf0)[(in_ECX[0x110] & 0xffff) * 2] != 0)) &&
@@ -6420,7 +6587,7 @@ void Elemental::Camera::ctor_dtor(undefined4 param_1)
       } while (iVar7 != 0);
 LAB_00541fc9:
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(in_ECX[0x60],DAT_011e86d8);
+      Mem_FreeOrRelease(in_ECX[0x60],DAT_011e86d8);
     }
     in_ECX[0x60] = iVar3;
     in_ECX[0x61] = 6;
@@ -6450,7 +6617,7 @@ LAB_005420d8:
     puVar4 = puVar5 + -0x18;
     iVar8 = (int)puVar4 + (-0x44 - iVar3) + in_ECX[0x59];
     iVar7 = iVar7 + -1;
-    FUN_005406c0(iVar8);
+    Struct64_CopyFields(iVar8);
     puVar5[-0x19] = *(undefined4 *)(iVar8 + 0x40);
     *puVar4 = *(undefined4 *)(iVar8 + 0x44);
     puVar5[-0x17] = *(undefined4 *)(iVar8 + 0x48);
@@ -6464,7 +6631,7 @@ LAB_005420d8:
   }
 LAB_005420b5:
                     /* WARNING: Subroutine does not return */
-  FUN_00466680(in_ECX[0x59],DAT_011e86d8);
+  Mem_FreeOrRelease(in_ECX[0x59],DAT_011e86d8);
 }
 
 
@@ -6529,7 +6696,7 @@ LAB_005421f1:
     uVar5 = *(undefined4 *)(in_ECX + 0x174);
   }
                     /* WARNING: Subroutine does not return */
-  FUN_00466680(uVar5,DAT_011e86d8);
+  Mem_FreeOrRelease(uVar5,DAT_011e86d8);
 }
 
 
@@ -6562,10 +6729,11 @@ void Elemental::Camera::vf24(void)
     if (uVar1 != *(uint *)(in_ECX + 0x178)) {
       if ((int)uVar1 < 1) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x174),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x174),DAT_011e86d8);
       }
-      pvVar4 = (void *)FUN_004665d0(-(uint)((int)((ulonglong)uVar1 * 4 >> 0x20) != 0) |
-                                    (uint)((ulonglong)uVar1 * 4),DAT_011e86e0);
+      pvVar4 = (void *)Mem_AllocWithTlsHeap
+                                 (-(uint)((int)((ulonglong)uVar1 * 4 >> 0x20) != 0) |
+                                  (uint)((ulonglong)uVar1 * 4),DAT_011e86e0);
       if (pvVar4 == (void *)0x0) {
         std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010f2ca0,1);
         local_c[0] = std::bad_alloc::vftable;
@@ -6589,7 +6757,7 @@ void Elemental::Camera::vf24(void)
         iVar2 = iVar2 + -1;
       }
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*(undefined4 *)(in_ECX + 0x174),DAT_011e86d8);
+      Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x174),DAT_011e86d8);
     }
   }
   *(undefined4 *)(in_ECX + 0x16c) = 0;
@@ -6598,9 +6766,11 @@ void Elemental::Camera::vf24(void)
 
 
 
-// 00542450  FUN_00542450
+// 00542450  Camera_Create
 
-undefined4 FUN_00542450(undefined4 param_1)
+/* AI name (high): Allocates 0x450 bytes, Elemental::Camera constructor */
+
+undefined4 Camera_Create(undefined4 param_1)
 
 {
   int iVar1;
@@ -6642,11 +6812,11 @@ void Elemental::Camera::vf25(undefined4 *param_1)
   
   iVar11 = (int)param_1;
   pfVar14 = (float *)((int)param_1 + 0x30);
-  FUN_00514b80(pfVar14);
-  FUN_00514b80((float *)((int)param_1 + 0x60));
+  Mat3x4_CopyFromBlock(pfVar14);
+  Mat3x4_CopyFromBlock((float *)((int)param_1 + 0x60));
   if (*(int *)((int)param_1 + 0x224) < 1) {
     if (*(int *)(in_ECX + 0x168) < 1) {
-      uVar12 = FUN_00540790();
+      uVar12 = Matrix4_GetIdentitySingleton();
     }
     else {
       uVar12 = *(undefined4 *)(in_ECX + 0x164);
@@ -6655,10 +6825,10 @@ void Elemental::Camera::vf25(undefined4 *param_1)
   else {
     uVar12 = *(undefined4 *)((int)param_1 + 0x220);
   }
-  FUN_005406c0(uVar12);
+  Struct64_CopyFields(uVar12);
   pfVar16 = (float *)(in_ECX + 0x90);
   *(undefined4 *)((int)param_1 + 0x2c) = 0;
-  FUN_00514b80(pfVar16);
+  Mat3x4_CopyFromBlock(pfVar16);
   *(float *)((int)param_1 + 0x60) = *pfVar14;
   *(undefined4 *)((int)param_1 + 100) = *(undefined4 *)((int)param_1 + 0x3c);
   *(undefined4 *)((int)param_1 + 0x68) = *(undefined4 *)((int)param_1 + 0x48);
@@ -6685,14 +6855,14 @@ void Elemental::Camera::vf25(undefined4 *param_1)
   uVar12 = *(undefined4 *)(in_ECX + 0x1a0);
   *(undefined4 *)((int)param_1 + 0x140) = *(undefined4 *)(in_ECX + 0x19c);
   *(undefined4 *)((int)param_1 + 0x144) = uVar12;
-  FUN_005406c0(in_ECX + 0x1b0);
+  Struct64_CopyFields(in_ECX + 0x1b0);
   piVar1 = (int *)((int)param_1 + 0x220);
   if (piVar1 != (int *)(in_ECX + 0x164)) {
     uVar8 = *(uint *)(in_ECX + 0x168);
     if ((int)uVar8 < 1) {
       if (*piVar1 != 0) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*piVar1,DAT_011e86d8);
+        Mem_FreeOrRelease(*piVar1,DAT_011e86d8);
       }
     }
     else {
@@ -6700,7 +6870,7 @@ void Elemental::Camera::vf25(undefined4 *param_1)
       if (uVar8 != *(uint *)((int)param_1 + 0x224)) {
         if (*piVar1 != 0) {
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(*piVar1,DAT_011e86d8);
+          Mem_FreeOrRelease(*piVar1,DAT_011e86d8);
         }
         *(uint *)((int)param_1 + 0x224) = uVar8;
         iVar13 = std::bad_alloc::ctor_dtor
@@ -6713,7 +6883,7 @@ void Elemental::Camera::vf25(undefined4 *param_1)
         param_1 = (undefined4 *)(iVar15 + 0x44);
         while( true ) {
           iVar13 = (-0x44 - iVar15) + *piVar1;
-          FUN_005406c0(param_1 + -0x11);
+          Struct64_CopyFields(param_1 + -0x11);
           *(undefined4 *)((int)param_1 + iVar13 + 0x40) = param_1[-1];
           local_c = local_c + 1;
           *(undefined4 *)((int)param_1 + iVar13 + 0x44) = *param_1;
@@ -6862,9 +7032,11 @@ void Elemental::Camera::vf25(undefined4 *param_1)
 
 
 
-// 00542fd0  FUN_00542fd0
+// 00542fd0  Global_ReleaseSlot9a8
 
-void FUN_00542fd0(void)
+/* AI name (med): releases global object and clears it */
+
+void Global_ReleaseSlot9a8(void)
 
 {
   if (DAT_012799a8 != (undefined4 *)0x0) {
@@ -6925,7 +7097,7 @@ void Elemental::CameraState::vf00(byte param_1)
   FUN_0049bbb0();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -6951,7 +7123,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f2d20,1);
     local_18[0] = vftable;
@@ -6960,7 +7132,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"Elemental::CameraState");
+  WString_Assign(L"Elemental::CameraState");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01277960,7,0x10,0,&PTR_00f281e8);
@@ -6971,7 +7143,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   DAT_012799a4 = 0;
@@ -6993,7 +7165,7 @@ void Elemental::CameraState::vf01(int *param_1,undefined4 param_2,int param_3)
   
   iVar3 = param_3;
   uVar1 = FUN_0048dec0(param_2,DAT_012799a8);
-  FUN_0049b0e0(param_1,uVar1,iVar3);
+  Resource_LoadStreamPos(param_1,uVar1,iVar3);
   if (*(int *)(param_3 + 0xc) < 1) {
     piVar2 = (int *)(**(code **)(*param_1 + 0x18))(in_ECX + 0x48,1);
     piVar2 = (int *)(**(code **)(*piVar2 + 0x18))(in_ECX + 0x40,4);
@@ -7025,6 +7197,8 @@ void Elemental::CameraState::vf02(int *param_1,int param_2)
 
 // 00543320  FUN_00543320
 
+/* AI guess (low): Unk_ResetGlobalFlag - Clears global DAT_012799ac */
+
 void FUN_00543320(void)
 
 {
@@ -7036,9 +7210,11 @@ void FUN_00543320(void)
 
 
 
-// 00543330  FUN_00543330
+// 00543330  ClearGlobal012799ac
 
-void FUN_00543330(void)
+/* AI name (med): Zeroes global DAT_012799ac */
+
+void ClearGlobal012799ac(void)
 
 {
   DAT_012799ac = 0;
@@ -7048,6 +7224,8 @@ void FUN_00543330(void)
 
 
 // 00543340  FUN_00543340
+
+/* AI guess (low): Unk_Misc_00543340 - Small body, no callees */
 
 void FUN_00543340(void)
 
@@ -7083,7 +7261,7 @@ void Elemental::Canvas::ctor_dtor(void)
     (*(code *)**(undefined4 **)in_ECX[6])(1,uVar1);
   }
   local_4 = 0xffffffff;
-  FUN_0046dee0();
+  Pool_ReleaseSlotLocked();
   ExceptionList = local_c;
   return;
 }
@@ -7101,7 +7279,7 @@ undefined4 * Elemental::Canvas::ctor_dtor(undefined4 param_1)
   if (puVar1 == (undefined4 *)0x0) {
     return (undefined4 *)0x0;
   }
-  FUN_0046e410(DAT_012799b4);
+  Obj_SetField8(DAT_012799b4);
   *(undefined1 *)(puVar1 + 5) = 1;
   *(undefined1 *)((int)puVar1 + 0x15) = 1;
   *puVar1 = vftable;
@@ -7212,7 +7390,7 @@ void Elemental::Canvas::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -7255,7 +7433,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f2d4c,1);
     local_18[0] = vftable;
@@ -7264,7 +7442,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"Elemental::Canvas");
+  WString_Assign(L"Elemental::Canvas");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01268cf0,7,0x1e,0,&DAT_00f28260);
@@ -7275,7 +7453,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -7284,9 +7462,11 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 005436d0  FUN_005436d0
+// 005436d0  Global_ReleaseSingleton_012799B8
 
-void FUN_005436d0(void)
+/* AI name (med): Releases global singleton pointer and clears it */
+
+void Global_ReleaseSingleton_012799B8(void)
 
 {
   if (DAT_012799b8 != (undefined4 *)0x0) {
@@ -7310,14 +7490,14 @@ void Elemental::Root::vf02(int *param_1,uint param_2)
   undefined4 uStack_4;
   
   iVar1 = param_2;
-  FUN_00544c20(param_1,param_2);
+  Class_SerializeFlagsBlocks(param_1,param_2);
   if (*(int *)(iVar1 + 0xc) < 1) {
     param_2 = (uint)*(ushort *)(in_ECX + 0xc4);
     (**(code **)(*param_1 + 0x1c))(&param_2,2);
     uVar2 = 0;
     if (unaff_retaddr != 0) {
       do {
-        FUN_0046e150(uStack_4,iVar1);
+        Serialize_WriteRange(uStack_4,iVar1);
         if (0 < *(int *)(iVar1 + 0xc)) {
           return;
         }
@@ -7388,10 +7568,10 @@ void Elemental::Root::ctor_dtor(void)
   }
   if (in_ECX[0x30] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x30],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x30],DAT_011e86d8);
   }
   local_4 = 0xffffffff;
-  FUN_005455d0();
+  Adept_EntityCleanup();
   ExceptionList = local_c;
   return;
 }
@@ -7409,7 +7589,7 @@ undefined4 * Elemental::Root::ctor_dtor(undefined4 param_1)
   if (puVar1 == (undefined4 *)0x0) {
     return (undefined4 *)0x0;
   }
-  FUN_005453a0(DAT_012799b8);
+  Ctor_InitTransformDefaults(DAT_012799b8);
   *puVar1 = vftable;
   puVar1[0x30] = 0;
   puVar1[0x31] = 0;
@@ -7531,7 +7711,7 @@ void Elemental::Root::vf1D(undefined4 param_1,uint param_2)
   
   iVar3 = FUN_00558570(param_2,in_ECX,1);
   if (iVar3 != 0) {
-    FUN_00554150(param_1);
+    Obj_InitOnce(param_1);
     param_2 = 0;
     if (0 < *(int *)(in_ECX + 0xc4)) {
       uVar4 = 0;
@@ -7541,7 +7721,7 @@ void Elemental::Root::vf1D(undefined4 param_1,uint param_2)
         iVar2 = (&DAT_011e8cf0)[uVar4 * 2];
         if ((((&DAT_011e8cf4)[uVar4 * 2] == *puVar1) && (iVar2 != 0)) &&
            (iVar5 = FUN_00558570(iVar3,iVar2,1), iVar5 != 0)) {
-          FUN_00554150(param_1);
+          Obj_InitOnce(param_1);
           FUN_00555780(iVar2,iVar5);
         }
         param_2 = param_2 + 1;
@@ -7573,7 +7753,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f2d70,1);
     local_18[0] = vftable;
@@ -7582,7 +7762,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"Elemental::Root");
+  WString_Assign(L"Elemental::Root");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_012799bc,7,0xe,0,&DAT_00f282d8);
@@ -7593,7 +7773,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -7622,14 +7802,14 @@ void Elemental::Root::vf01(int *param_1,undefined4 param_2,int *param_3)
   piVar6 = param_3;
   piVar9 = param_3;
   uVar3 = FUN_0048dec0(param_2,DAT_012799b8);
-  FUN_00545280(param_1,uVar3,piVar9);
+  Obj_ResetTransformDefaults(param_1,uVar3,piVar9);
   if (piVar6[3] < 1) {
     (**(code **)(*param_1 + 0x18))(&param_2,2);
     uVar8 = (uint)unaff_retaddr;
     if (uVar8 != *(uint *)(in_ECX + 0xc4)) {
       if (uVar8 == 0) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0xc0),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0xc0),DAT_011e86d8);
       }
       pvVar4 = (void *)std::bad_alloc::ctor_dtor(uVar8 * 4,&DAT_011e86e0);
       if (pvVar4 == (void *)0x0) {
@@ -7649,7 +7829,7 @@ void Elemental::Root::vf01(int *param_1,undefined4 param_2,int *param_3)
           uVar2 = uVar2 - 1;
         }
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0xc0),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0xc0),DAT_011e86d8);
       }
       *(void **)(in_ECX + 0xc0) = pvVar4;
       *(uint *)(in_ECX + 0xc4) = uVar8;
@@ -7658,7 +7838,7 @@ void Elemental::Root::vf01(int *param_1,undefined4 param_2,int *param_3)
     if (unaff_retaddr != 0) {
       uVar7 = 0;
       do {
-        iVar5 = FUN_0046dfc0(param_1,piVar6,4,DAT_012799bc);
+        iVar5 = Serial_CreateObjectFromClass(param_1,piVar6,4,DAT_012799bc);
         if (0 < piVar6[3]) {
           return;
         }
@@ -7689,7 +7869,7 @@ void Elemental::Root::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -7724,9 +7904,9 @@ void Elemental::Root::vf23(ushort param_1)
   if (uVar5 != *(uint *)(in_ECX + 0xc4)) {
     if (uVar5 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*(undefined4 *)(in_ECX + 0xc0),DAT_011e86d8);
+      Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0xc0),DAT_011e86d8);
     }
-    pvVar2 = (void *)FUN_004665d0(uVar5 * 4,DAT_011e86e0);
+    pvVar2 = (void *)Mem_AllocWithTlsHeap(uVar5 * 4,DAT_011e86e0);
     if (pvVar2 == (void *)0x0) {
       std::exception::exception((exception *)appuStack_c,&PTR_s_bad_allocation_010f2d70,1);
       appuStack_c[0] = std::bad_alloc::vftable;
@@ -7745,7 +7925,7 @@ void Elemental::Root::vf23(ushort param_1)
         uVar1 = uVar1 - 1;
       }
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*(undefined4 *)(in_ECX + 0xc0),DAT_011e86d8);
+      Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0xc0),DAT_011e86d8);
     }
     *(void **)(in_ECX + 0xc0) = pvVar2;
     *(uint *)(in_ECX + 0xc4) = uVar5;
@@ -7759,6 +7939,8 @@ void Elemental::Root::vf23(ushort param_1)
 
 
 // 00544040  FUN_00544040
+
+/* AI guess (low): Global_ReleaseObj799BC - releases global object via vtable slot 0 */
 
 void FUN_00544040(void)
 
@@ -7834,9 +8016,11 @@ void Adept::SectorMap::vf1C(undefined4 param_1,undefined4 param_2,undefined4 par
 
 
 
-// 005441d0  FUN_005441d0
+// 005441d0  Quat_ToMatrix4x3
 
-void FUN_005441d0(float *param_1)
+/* AI name (high): quaternion to rotation matrix plus translation */
+
+void Quat_ToMatrix4x3(float *param_1)
 
 {
   float fVar1;
@@ -7894,7 +8078,7 @@ void Adept::SectorMap::vf15(void)
   uVar2 = DAT_01106d90 ^ (uint)(auStack_12 + -10);
   ExceptionList = &local_c;
   *(uint *)(in_ECX + 0x84) = *(uint *)(in_ECX + 0x84) | 0x300;
-  FUN_00489070(uVar2);
+  Obj_ClearPtrField(uVar2);
   local_4 = 0;
   uVar3 = FUN_004b5380(local_10);
   local_4._0_1_ = 1;
@@ -7938,7 +8122,7 @@ void Adept::SectorMap::vf13(void)
   puStack_8 = &LAB_00e38480;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00489070(DAT_01106d90 ^ (uint)(auStackY_a8 + 0x88));
+  Obj_ClearPtrField(DAT_01106d90 ^ (uint)(auStackY_a8 + 0x88));
   local_4 = 0;
   uVar2 = FUN_004b5380(local_10);
   local_4._0_1_ = 1;
@@ -8005,6 +8189,8 @@ void Adept::SectorMap::vf18(uint param_1)
 
 // 00544900  FUN_00544900
 
+/* AI guess (low): Unk_RecurseFreeList - Recursive walk over linked nodes */
+
 void FUN_00544900(int *param_1)
 
 {
@@ -8017,6 +8203,8 @@ void FUN_00544900(int *param_1)
 
 
 // 00544930  FUN_00544930
+
+/* AI guess (low): Obj_UpdateIfFlagsIdle - virtual call slot 0x64 when flag bits are idle */
 
 void FUN_00544930(int *param_1)
 
@@ -8031,6 +8219,8 @@ void FUN_00544930(int *param_1)
 
 // 00544960  FUN_00544960
 
+/* AI guess (low): Obj_UpdateIfFlagsIdleB - virtual call slot 0x64 when flag bits are idle */
+
 void FUN_00544960(int *param_1)
 
 {
@@ -8042,9 +8232,11 @@ void FUN_00544960(int *param_1)
 
 
 
-// 00544990  FUN_00544990
+// 00544990  Obj_ClearStateBits
 
-void FUN_00544990(int *param_1)
+/* AI name (med): clears state bits and calls vtable slot 0x64 */
+
+void Obj_ClearStateBits(int *param_1)
 
 {
   if (((param_1[0x21] & 0x18U) == 0) || ((param_1[0x21] & 0x18U) == 8)) {
@@ -8056,9 +8248,11 @@ void FUN_00544990(int *param_1)
 
 
 
-// 005449d0  FUN_005449d0
+// 005449d0  Obj_ClearModeBitsIfIdle
 
-void FUN_005449d0(int *param_1)
+/* AI name (med): Calls virtual 0x64 and clears mode bits when idle */
+
+void Obj_ClearModeBitsIfIdle(int *param_1)
 
 {
   if (((param_1[0x21] & 0x18U) == 0) || ((param_1[0x21] & 0x18U) == 8)) {
@@ -8071,6 +8265,8 @@ void FUN_005449d0(int *param_1)
 
 
 // 00544a10  FUN_00544a10
+
+/* AI guess (low): Obj_ClearPendingFlags - clears state bits, calls vtable 100 */
 
 void FUN_00544a10(int *param_1)
 
@@ -8103,7 +8299,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f2dc8,1);
     local_18[0] = vftable;
@@ -8112,7 +8308,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"Elemental::Element");
+  WString_Assign(L"Elemental::Element");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01268cf0,7,1,0,&DAT_00f28398);
@@ -8123,7 +8319,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -8132,9 +8328,11 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 00544c20  FUN_00544c20
+// 00544c20  Class_SerializeFlagsBlocks
 
-void FUN_00544c20(int *param_1,int param_2)
+/* AI name (med): reads flag then reads 0x30-byte blocks */
+
+void Class_SerializeFlagsBlocks(int *param_1,int param_2)
 
 {
   int in_ECX;
@@ -8172,6 +8370,9 @@ void Adept::SectorMap::vf10(void)
 
 
 // 00544ce0  FUN_00544ce0
+
+/* AI guess (low): Geom_RotateBoxCorners_00544ce0 - quaternion-style rotation and clip bounds over
+   points */
 
 int FUN_00544ce0(int param_1)
 
@@ -8277,11 +8478,12 @@ int FUN_00544ce0(int param_1)
 
 
 
-// 005451f0  FUN_005451f0
+// 005451f0  Mat3x4_GetIdentitySingleton
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI name (high): lazy init static identity matrix, returns pointer */
 
-undefined * FUN_005451f0(void)
+undefined * Mat3x4_GetIdentitySingleton(void)
 
 {
   if ((_DAT_01279a20 & 1) == 0) {
@@ -8304,9 +8506,11 @@ undefined * FUN_005451f0(void)
 
 
 
-// 00545280  FUN_00545280
+// 00545280  Obj_ResetTransformDefaults
 
-void FUN_00545280(int *param_1,undefined4 param_2,int param_3)
+/* AI name (med): sets identity defaults, vtable 0x58 call, then reads blocks */
+
+void Obj_ResetTransformDefaults(int *param_1,undefined4 param_2,int param_3)
 
 {
   uint *puVar1;
@@ -8353,8 +8557,8 @@ void FUN_00545280(int *param_1,undefined4 param_2,int param_3)
       (**(code **)(*param_1 + 0x18))(in_ECX + 0x24,0x30);
     }
     else {
-      uVar3 = FUN_005451f0();
-      FUN_00514b80(uVar3);
+      uVar3 = Mat3x4_GetIdentitySingleton();
+      Mat3x4_CopyFromBlock(uVar3);
     }
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x10,0x30);
     *puVar1 = *puVar1 | 2;
@@ -8365,11 +8569,12 @@ void FUN_00545280(int *param_1,undefined4 param_2,int param_3)
 
 
 
-// 005453a0  FUN_005453a0
+// 005453a0  Ctor_InitTransformDefaults
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI name (med): Initializes many fields with default float constants */
 
-void FUN_005453a0(undefined4 param_1)
+void Ctor_InitTransformDefaults(undefined4 param_1)
 
 {
   int in_ECX;
@@ -8386,7 +8591,7 @@ void FUN_005453a0(undefined4 param_1)
   undefined4 local_18;
   undefined4 local_14;
   
-  FUN_0046e410(param_1);
+  Obj_SetField8(param_1);
   *(undefined4 *)(in_ECX + 0x18) = 0;
   *(undefined4 *)(in_ECX + 0x1c) = 0;
   *(undefined4 *)(in_ECX + 0x20) = 0;
@@ -8458,9 +8663,11 @@ void FUN_005453a0(undefined4 param_1)
 
 
 
-// 005455d0  FUN_005455d0
+// 005455d0  Adept_EntityCleanup
 
-void FUN_005455d0(void)
+/* AI name (med): releases sector map and subsystem refs */
+
+void Adept_EntityCleanup(void)
 
 {
   uint uVar1;
@@ -8484,10 +8691,10 @@ void FUN_005455d0(void)
   {
     Adept::SectorMap::vf10(uVar1);
   }
-  FUN_004756d0();
-  FUN_004756d0();
+  Class_ClearPtrArray();
+  Class_ClearPtrArray();
   local_4 = 0xffffffff;
-  FUN_0046dee0();
+  Pool_ReleaseSlotLocked();
   ExceptionList = local_c;
   return;
 }
@@ -8525,7 +8732,7 @@ void Adept::SectorMap::vf12(int *param_1)
     }
     if (*param_1 != 0) {
       param_1 = *(int **)(*param_1 + 4);
-      FUN_00476050(&param_1);
+      SegArray_PushBack(&param_1);
       return;
     }
   }
@@ -8539,9 +8746,11 @@ void Adept::SectorMap::vf12(int *param_1)
 
 
 
-// 00545750  FUN_00545750
+// 00545750  Shutdown_ReleaseGlobalObj2
 
-void FUN_00545750(void)
+/* AI name (med): releases second global object via vtable slot 0 */
+
+void Shutdown_ReleaseGlobalObj2(void)
 
 {
   if (DAT_01279a70 != (undefined4 *)0x0) {
@@ -8554,6 +8763,8 @@ void FUN_00545750(void)
 
 
 // 00545780  FUN_00545780
+
+/* AI guess (low): Class_CacheSurfaceInfo - caches device values via calls and vtable */
 
 void FUN_00545780(int *param_1)
 
@@ -8574,7 +8785,7 @@ void FUN_00545780(int *param_1)
     *(undefined2 *)(in_ECX + 0x5e) = uVar1;
     uVar1 = (**(code **)(*param_1 + 4))();
     *(undefined2 *)(in_ECX + 0x60) = uVar1;
-    sVar2 = FUN_00bcc9e0();
+    sVar2 = Obj_CountLoaded();
     sVar3 = FUN_00bcc980();
     *(short *)(in_ECX + 0x62) = sVar3 * sVar2;
     uVar1 = (**(code **)(*param_1 + 8))();
@@ -8585,9 +8796,11 @@ void FUN_00545780(int *param_1)
 
 
 
-// 00545820  FUN_00545820
+// 00545820  Stub_Empty
 
-void FUN_00545820(void)
+/* AI name (high): empty function body */
+
+void Stub_Empty(void)
 
 {
   return;
@@ -8612,9 +8825,11 @@ void Elemental::Texture::vf11(void)
 
 
 
-// 00545910  FUN_00545910
+// 00545910  Ctor_ResetCharacterFields
 
-void FUN_00545910(undefined4 param_1)
+/* AI name (med): resets many fields after base call */
+
+void Ctor_ResetCharacterFields(undefined4 param_1)
 
 {
   int in_ECX;
@@ -8655,7 +8870,7 @@ void std::bad_alloc::ctor_dtor(void)
   ExceptionList = &local_c;
   local_4 = 0;
   if (*(int *)(in_ECX + 0x44) != 0) {
-    p_Var2 = (PSINGLE_LIST_ENTRY)FUN_004665d0(8,DAT_01279910);
+    p_Var2 = (PSINGLE_LIST_ENTRY)Mem_AllocWithTlsHeap(8,DAT_01279910);
     if (p_Var2 == (PSINGLE_LIST_ENTRY)0x0) {
       std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f2dd0,1);
       local_18[0] = vftable;
@@ -8666,7 +8881,7 @@ void std::bad_alloc::ctor_dtor(void)
     InterlockedPushEntrySList((PSLIST_HEADER)&DAT_01279670,p_Var2);
   }
   if (*(int *)(in_ECX + 0x40) != 0) {
-    p_Var2 = (PSINGLE_LIST_ENTRY)FUN_004665d0(8,DAT_01279910);
+    p_Var2 = (PSINGLE_LIST_ENTRY)Mem_AllocWithTlsHeap(8,DAT_01279910);
     if (p_Var2 == (PSINGLE_LIST_ENTRY)0x0) {
       std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f2dd0,1);
       local_18[0] = vftable;
@@ -8684,9 +8899,11 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 00545a50  FUN_00545a50
+// 00545a50  Obj_CreateAndRegisterSlot
 
-undefined4 FUN_00545a50(int *param_1)
+/* AI name (med): creates object via vtable, registers in global table */
+
+undefined4 Obj_CreateAndRegisterSlot(int *param_1)
 
 {
   int *piVar1;
@@ -8713,7 +8930,7 @@ undefined4 FUN_00545a50(int *param_1)
     }
     puVar4 = puVar4 + 1;
   } while ((int)puVar4 < 0x1279a68);
-  FUN_00489100();
+  FreeList_ReleaseSlot();
   return 0;
 }
 
@@ -8779,7 +8996,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f2dd0,1);
     local_18[0] = vftable;
@@ -8788,7 +9005,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"Elemental::BaseTexture");
+  WString_Assign(L"Elemental::BaseTexture");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01277960,7,0x11,0,&DAT_00f283c4);
@@ -8799,7 +9016,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   DAT_01279a6c = 0;
@@ -8809,9 +9026,11 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 00545d40  FUN_00545d40
+// 00545d40  Obj_SerializeState
 
-void FUN_00545d40(int *param_1,undefined4 param_2,int param_3)
+/* AI name (med): reads or writes object fields through stream vtable */
+
+void Obj_SerializeState(int *param_1,undefined4 param_2,int param_3)
 
 {
   undefined4 uVar1;
@@ -8821,7 +9040,7 @@ void FUN_00545d40(int *param_1,undefined4 param_2,int param_3)
   
   iVar3 = param_3;
   uVar1 = FUN_0048dec0(param_2,DAT_01279a70);
-  FUN_0049b0e0(param_1,uVar1,iVar3);
+  Resource_LoadStreamPos(param_1,uVar1,iVar3);
   if (*(int *)(param_3 + 0xc) < 1) {
     piVar2 = (int *)(**(code **)(*param_1 + 0x18))(in_ECX + 0x16,4);
     piVar2 = (int *)(**(code **)(*piVar2 + 0x18))(in_ECX + 0x17,2);
@@ -8838,9 +9057,11 @@ void FUN_00545d40(int *param_1,undefined4 param_2,int param_3)
 
 
 
-// 00545e00  FUN_00545e00
+// 00545e00  Class_SerializeFields
 
-void FUN_00545e00(int *param_1,int param_2)
+/* AI name (med): writes many fields through vtable serializer calls */
+
+void Class_SerializeFields(int *param_1,int param_2)
 
 {
   ushort *puVar1;
@@ -8888,7 +9109,7 @@ void FUN_00545e00(int *param_1,int param_2)
     if (*(char *)(in_ECX + 0x68) != '\0') {
       iStack_4c = 0;
       piStack_50 = (int *)0x545e56;
-      cVar7 = FUN_00531500();
+      cVar7 = Stub_ReturnFalse();
       param_1 = (int *)((-(uint)(cVar7 != '\0') & 0xfcf4fbfd) + 0x35545844);
     }
     iStack_4c = 4;
@@ -8950,9 +9171,11 @@ void FUN_00545e00(int *param_1,int param_2)
 
 
 
-// 00545fe0  FUN_00545fe0
+// 00545fe0  String_CompareLess
 
-bool FUN_00545fe0(byte *param_1,int param_2)
+/* AI name (med): Compares two strings, true when first is less */
+
+bool String_CompareLess(byte *param_1,int param_2)
 
 {
   byte bVar1;
@@ -8970,20 +9193,20 @@ bool FUN_00545fe0(byte *param_1,int param_2)
   puStack_8 = &LAB_00e385c8;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_0048a2b0(&param_1,param_1 + 0x10,DAT_01106d90 ^ (int)register0x00000010 - 0x1cU);
+  IO_OpenResourceStream(&param_1,param_1 + 0x10,DAT_01106d90 ^ (int)register0x00000010 - 0x1cU);
   local_4 = 0;
-  FUN_0048a2b0(&local_10,param_2 + 0x10);
+  IO_OpenResourceStream(&local_10,param_2 + 0x10);
   if ((param_1 == (byte *)0x0) || (local_10 == (byte *)0x0)) {
     bVar6 = param_1 != local_10;
     if ((local_10 != (byte *)0x0) &&
        (LVar4 = InterlockedDecrement((LONG *)(local_10 + -4)), LVar4 == 0)) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_10 + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_10 + -4,DAT_011e86d8);
     }
     if ((param_1 != (byte *)0x0) &&
        (LVar4 = InterlockedDecrement((LONG *)(param_1 + -4)), LVar4 == 0)) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(param_1 + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(param_1 + -4,DAT_011e86d8);
     }
     ExceptionList = local_c;
     return bVar6;
@@ -9010,12 +9233,12 @@ LAB_00546075:
   LVar4 = InterlockedDecrement((LONG *)(local_10 + -4));
   if (LVar4 == 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(local_10 + -4,DAT_011e86d8);
+    Mem_FreeOrRelease(local_10 + -4,DAT_011e86d8);
   }
   if ((param_1 != (byte *)0x0) && (LVar4 = InterlockedDecrement((LONG *)(param_1 + -4)), LVar4 == 0)
      ) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(param_1 + -4,DAT_011e86d8);
+    Mem_FreeOrRelease(param_1 + -4,DAT_011e86d8);
   }
   ExceptionList = local_c;
   return iVar3 < 0;
@@ -9023,9 +9246,11 @@ LAB_00546075:
 
 
 
-// 005461a0  FUN_005461a0
+// 005461a0  Class_DestroyMembers
 
-void FUN_005461a0(int param_1)
+/* AI name (med): Destroys members and frees via allocator */
+
+void Class_DestroyMembers(int param_1)
 
 {
   uint uVar1;
@@ -9038,7 +9263,7 @@ void FUN_005461a0(int param_1)
   }
   if ((int)uVar1 < 1) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(*in_ECX,DAT_011e86d8);
   }
   iVar3 = std::bad_alloc::ctor_dtor
                     (-(uint)((int)((ulonglong)uVar1 * 4 >> 0x20) != 0) |
@@ -9057,12 +9282,14 @@ void FUN_005461a0(int param_1)
     uVar2 = uVar2 - 1;
   }
                     /* WARNING: Subroutine does not return */
-  FUN_00466680(*in_ECX,DAT_011e86d8);
+  Mem_FreeOrRelease(*in_ECX,DAT_011e86d8);
 }
 
 
 
 // 00546280  FUN_00546280
+
+/* AI guess (low): Table_SetEntryIfValid - stores pointer in table slot if count below one */
 
 void FUN_00546280(int param_1,int param_2)
 
@@ -9078,9 +9305,11 @@ void FUN_00546280(int param_1,int param_2)
 
 
 
-// 005462c0  FUN_005462c0
+// 005462c0  Class_AcquireLocked
 
-int FUN_005462c0(int *param_1)
+/* AI name (med): Critical section, refcount and allocation */
+
+int Class_AcquireLocked(int *param_1)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -9116,11 +9345,12 @@ int FUN_005462c0(int *param_1)
     do {
       iVar1 = (&DAT_011e8cf0)[(local_18[6] & 0xffffU) * 2];
       if (((((&DAT_011e8cf4)[(local_18[6] & 0xffffU) * 2] == local_18[6]) && (iVar1 != 0)) &&
-          (cVar4 = FUN_00488ca0(DAT_01279a70), cVar4 != '\0')) && (*(int *)(iVar1 + 0x44) != 0)) {
+          (cVar4 = Tree_IsAncestorOf(DAT_01279a70), cVar4 != '\0')) && (*(int *)(iVar1 + 0x44) != 0)
+         ) {
         if ((param_1[1] <= local_28) && (uVar8 != param_1[1])) {
           if ((int)uVar8 < 1) {
                     /* WARNING: Subroutine does not return */
-            FUN_00466680(*param_1,DAT_011e86d8);
+            Mem_FreeOrRelease(*param_1,DAT_011e86d8);
           }
           iVar6 = std::bad_alloc::ctor_dtor
                             (-(uint)((int)((ulonglong)uVar8 * 4 >> 0x20) != 0) |
@@ -9134,7 +9364,7 @@ int FUN_005462c0(int *param_1)
               *(undefined4 *)(iVar6 + (uVar5 - 1) * 4) = *(undefined4 *)(*param_1 + -4 + uVar5 * 4);
             }
                     /* WARNING: Subroutine does not return */
-            FUN_00466680(*param_1,DAT_011e86d8);
+            Mem_FreeOrRelease(*param_1,DAT_011e86d8);
           }
           *param_1 = iVar6;
           param_1[1] = uVar8;
@@ -9177,6 +9407,9 @@ int FUN_005462c0(int *param_1)
 
 // 005464c0  FUN_005464c0
 
+/* AI guess (low): Manager_SumActiveCounts - Locks critical section, sums counts from list entries
+    */
+
 int FUN_005464c0(void)
 
 {
@@ -9210,7 +9443,7 @@ int FUN_005464c0(void)
     do {
       piVar1 = (int *)(&DAT_011e8cf0)[(local_18[6] & 0xffffU) * 2];
       if ((((&DAT_011e8cf4)[(local_18[6] & 0xffffU) * 2] == local_18[6]) && (piVar1 != (int *)0x0))
-         && (cVar4 = FUN_00488ca0(DAT_01279a70), cVar4 != '\0')) {
+         && (cVar4 = Tree_IsAncestorOf(DAT_01279a70), cVar4 != '\0')) {
         iVar6 = (**(code **)(*piVar1 + 0x4c))(uVar5);
         iVar7 = iVar7 + iVar6;
       }
@@ -9249,6 +9482,8 @@ int FUN_005464c0(void)
 
 // 00546600  FUN_00546600
 
+/* AI guess (low): Registry_NotifyActive - Walks registry tree under lock, calls vfunc 0x44 */
+
 void FUN_00546600(void)
 
 {
@@ -9279,7 +9514,7 @@ void FUN_00546600(void)
     do {
       piVar1 = (int *)(&DAT_011e8cf0)[(local_18[6] & 0xffffU) * 2];
       if ((((&DAT_011e8cf4)[(local_18[6] & 0xffffU) * 2] == local_18[6]) && (piVar1 != (int *)0x0))
-         && (cVar4 = FUN_00488ca0(DAT_01279a70), cVar4 != '\0')) {
+         && (cVar4 = Tree_IsAncestorOf(DAT_01279a70), cVar4 != '\0')) {
         (**(code **)(*piVar1 + 0x44))(uVar5);
       }
       if (*(char *)((int)local_18 + 0x21) == '\0') {
@@ -9338,7 +9573,7 @@ void Elemental::Texture::vf10(char param_1)
     FUN_004b52b0(&local_14);
     local_4 = 0;
     if (local_14 == 0) {
-      uVar2 = FUN_00447bb0(local_10,0xffffff9c,FUN_00545a50);
+      uVar2 = FUN_00447bb0(local_10,0xffffff9c,Obj_CreateAndRegisterSlot);
       local_4._0_1_ = 1;
       FUN_00489230(uVar2);
       local_4 = (uint)local_4._1_3_ << 8;
@@ -9347,7 +9582,7 @@ void Elemental::Texture::vf10(char param_1)
       FUN_00486ee0(&local_14);
     }
     if ((param_1 != '\0') && (local_14 != 0)) {
-      FUN_004899c0(1);
+      Sync_LockedDispatch(1);
     }
     local_4 = 0xffffffff;
     FUN_00489250(uVar1);
@@ -9391,15 +9626,15 @@ void Connect::ParamErrorBase::ctor_dtor(int *param_1)
   piVar1 = *(int **)(*param_1 + 8);
   local_6634 = param_1;
   uVar3 = (**(code **)(*piVar1 + 4))(DAT_01106d90 ^ (int)register0x00000010 - 0x6648U);
-  FUN_0049bc20(DAT_0127795c,uVar3);
+  Cache_LookupLocked(DAT_0127795c,uVar3);
   iStack_4 = 0;
   if (iStack_662c == *(int *)(iStack_6630 + 4)) {
     ctor_dtor();
     iStack_4 = CONCAT31(iStack_4._1_3_,1);
-    iVar4 = FUN_0046dfc0(piVar1,&ppuStack_6628,4,DAT_01279a70);
+    iVar4 = Serial_CreateObjectFromClass(piVar1,&ppuStack_6628,4,DAT_01279a70);
     if (0 < iStack_661c) {
-      FUN_0048e5a0();
-      iVar5 = FUN_004811c0(L"%S : failed load, check spew log",piVar1[10]);
+      Stub_ReturnVoid();
+      iVar5 = Stub_ReturnZero_004811c0(L"%S : failed load, check spew log",piVar1[10]);
       if (iVar5 != 0) {
         pcVar2 = (code *)swi(3);
         (*pcVar2)();
@@ -9419,31 +9654,31 @@ void Connect::ParamErrorBase::ctor_dtor(int *param_1)
     lpCriticalSection = (LPCRITICAL_SECTION)(DAT_0127795c + 0xc);
     EnterCriticalSection(lpCriticalSection);
     InterlockedIncrement((LONG *)(iVar5 + 0x24));
-    FUN_0049cf00(uVar3);
+    Map_FindOrInsertValue(uVar3);
     FUN_0049b540(&uStack_6638);
     InterlockedDecrement((LONG *)(iVar5 + 0x24));
     LeaveCriticalSection(lpCriticalSection);
     iStack_4._0_1_ = 1;
-    thunk_FUN_00402cf0();
+    TableRef_ReleaseEntry();
     DAT_01279a6c = DAT_01279a6c + 1;
     *(short *)(iVar4 + 0x66) = DAT_01279a6c;
     iStack_4 = (uint)iStack_4._1_3_ << 8;
     ppuStack_6628 = vftable;
     if (pvStack_6624 != (void *)0x0) {
       _eh_vector_destructor_iterator_
-                (pvStack_6624,4,*(int *)((int)pvStack_6624 + -4),thunk_FUN_004020f0);
+                (pvStack_6624,4,*(int *)((int)pvStack_6624 + -4),StrBuf_Release);
                     /* WARNING: Subroutine does not return */
-      FUN_00466680((int)pvStack_6624 + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)pvStack_6624 + -4,DAT_011e86d8);
     }
     param_1 = local_6634;
   }
   else {
-    iVar4 = FUN_0049b1b0();
+    iVar4 = Handle_ResolveObject();
   }
   if ((*(int **)(*param_1 + 0x1c) != (int *)0x0) && (**(int **)(*param_1 + 0x1c) == 0)) {
-    FUN_0047c770(iVar4);
+    Handle_AssignNodeRef(iVar4);
   }
-  FUN_00489100();
+  FreeList_ReleaseSlot();
   InterlockedDecrement((LONG *)(iStack_6630 + 0x24));
   LeaveCriticalSection((LPCRITICAL_SECTION)(iStack_6630 + 0xc));
   ExceptionList = local_c;
@@ -9453,9 +9688,11 @@ void Connect::ParamErrorBase::ctor_dtor(int *param_1)
 
 
 
-// 00546a60  FUN_00546a60
+// 00546a60  Global_ReleaseObject_00546a60
 
-void FUN_00546a60(void)
+/* AI name (med): releases global object via vtable then clears */
+
+void Global_ReleaseObject_00546a60(void)
 
 {
   if (DAT_01279a78 != (undefined4 *)0x0) {
@@ -9467,9 +9704,11 @@ void FUN_00546a60(void)
 
 
 
-// 00546a90  FUN_00546a90
+// 00546a90  Range_ComputeInvSpans
 
-void FUN_00546a90(void)
+/* AI name (med): computes reciprocal spans with 0.0001 epsilon */
+
+void Range_ComputeInvSpans(void)
 
 {
   int iVar1;
@@ -9534,9 +9773,11 @@ void Elemental::SectorMarkerLight::vf1D(void)
 
 
 
-// 00546c20  FUN_00546c20
+// 00546c20  Class_InitDefaultFloat
 
-void FUN_00546c20(void)
+/* AI name (med): copies field if float zero */
+
+void Class_InitDefaultFloat(void)
 
 {
   int in_ECX;
@@ -9552,6 +9793,7 @@ void FUN_00546c20(void)
 // 00546dd0  FUN_00546dd0
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI guess (low): Singleton_InitZeroPair - Lazy init static pair of zero fields */
 
 undefined4 * FUN_00546dd0(void)
 
@@ -9566,9 +9808,11 @@ undefined4 * FUN_00546dd0(void)
 
 
 
-// 00547b10  FUN_00547b10
+// 00547b10  Basis_Orthonormalize
 
-void FUN_00547b10(void)
+/* AI name (med): normalizes vectors and computes cross product basis */
+
+void Basis_Orthonormalize(void)
 
 {
   float fVar1;
@@ -9598,9 +9842,11 @@ void FUN_00547b10(void)
 
 
 
-// 00547d60  FUN_00547d60
+// 00547d60  Obj_SetFlagBitsAndRefresh
 
-void FUN_00547d60(uint param_1)
+/* AI name (med): sets flag bits, calls vtable slot 0x6c */
+
+void Obj_SetFlagBitsAndRefresh(uint param_1)
 
 {
   int *in_ECX;
@@ -9614,6 +9860,8 @@ void FUN_00547d60(uint param_1)
 
 // 00547d80  FUN_00547d80
 
+/* AI guess (low): Wrap_Unk_0049ce70 - forwards args to 0049ce70 with swapped params */
+
 void FUN_00547d80(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
                  undefined4 param_5,undefined4 param_6)
 
@@ -9625,6 +9873,8 @@ void FUN_00547d80(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 // 00548030  FUN_00548030
+
+/* AI guess (low): Vec4_SetCosAngles - sets two cosines plus two floats */
 
 void FUN_00548030(int param_1,float *param_2)
 
@@ -9644,13 +9894,15 @@ void FUN_00548030(int param_1,float *param_2)
 
 // 005480a0  FUN_005480a0
 
+/* AI guess (low): Wrap_UpdateSubobjectAt400 - forwards subobject at offset 400 then calls */
+
 void FUN_005480a0(undefined4 param_1)
 
 {
   int in_ECX;
   
   FUN_00548030(param_1,in_ECX + 400);
-  FUN_00546a90();
+  Range_ComputeInvSpans();
   return;
 }
 
@@ -9658,19 +9910,23 @@ void FUN_005480a0(undefined4 param_1)
 
 // 005480d0  FUN_005480d0
 
+/* AI guess (low): Wrap_InitAndFlush - Calls init helper then flush helper */
+
 void FUN_005480d0(undefined4 param_1)
 
 {
   int in_ECX;
   
   FUN_00548030(param_1,in_ECX + 0x1a0);
-  FUN_00546a90();
+  Range_ComputeInvSpans();
   return;
 }
 
 
 
 // 00548100  FUN_00548100
+
+/* AI guess (low): Obj_GetIndexedValue - Returns indexed table value when flag 0x2000 set */
 
 int FUN_00548100(int param_1)
 
@@ -9689,9 +9945,11 @@ int FUN_00548100(int param_1)
 
 
 
-// 00548140  FUN_00548140
+// 00548140  Table_ResetEntry
 
-void FUN_00548140(int param_1)
+/* AI name (med): Sets entry field to -1 if index in range */
+
+void Table_ResetEntry(int param_1)
 
 {
   int in_ECX;
@@ -9706,6 +9964,8 @@ void FUN_00548140(int param_1)
 
 // 00548160  FUN_00548160
 
+/* AI guess (low): Class_IsState4 - Compares state field with 4 */
+
 undefined4 FUN_00548160(void)
 
 {
@@ -9713,7 +9973,7 @@ undefined4 FUN_00548160(void)
   int in_ECX;
   
   if (*(int *)(in_ECX + 0x150) == 4) {
-    iVar1 = FUN_00510430();
+    iVar1 = HandleTable_Lookup();
     if (iVar1 != 0) {
       return 1;
     }
@@ -9723,9 +9983,11 @@ undefined4 FUN_00548160(void)
 
 
 
-// 00548190  FUN_00548190
+// 00548190  Obj_SetFlagsNotify
 
-void FUN_00548190(uint param_1)
+/* AI name (med): ORs flag bits, notifies via vfunc */
+
+void Obj_SetFlagsNotify(uint param_1)
 
 {
   int in_ECX;
@@ -9742,9 +10004,11 @@ void FUN_00548190(uint param_1)
 
 
 
-// 005481c0  FUN_005481c0
+// 005481c0  Obj_ClearFlagsAndNotify
 
-void FUN_005481c0(uint param_1)
+/* AI name (med): clears bits in flag word, dispatches notification */
+
+void Obj_ClearFlagsAndNotify(uint param_1)
 
 {
   int in_ECX;
@@ -9761,9 +10025,11 @@ void FUN_005481c0(uint param_1)
 
 
 
-// 005481f0  FUN_005481f0
+// 005481f0  Color_ComputeScaledRGBA
 
-void FUN_005481f0(float *param_1,char param_2)
+/* AI name (med): scales color by flags and fade factors */
+
+void Color_ComputeScaledRGBA(float *param_1,char param_2)
 
 {
   float fVar1;
@@ -9805,9 +10071,11 @@ void FUN_005481f0(float *param_1,char param_2)
 
 
 
-// 00548330  FUN_00548330
+// 00548330  Vec4_MulComponents
 
-void FUN_00548330(int param_1)
+/* AI name (med): Component-wise multiply of four floats, or copies base */
+
+void Vec4_MulComponents(int param_1)
 
 {
   int in_ECX;
@@ -9828,19 +10096,21 @@ void FUN_00548330(int param_1)
 
 
 
-// 00548420  thunk_FUN_00402cf0
+// 00548420  TableRef_ReleaseEntry
 // (thunk/external - skipped)
 
-// 00548460  FUN_00548460
+// 00548460  Wrap_FreeMemberPtr2
 
-void FUN_00548460(void)
+/* AI name (med): frees member pointer if nonzero */
+
+void Wrap_FreeMemberPtr2(void)
 
 {
   int *in_ECX;
   
   if (*in_ECX != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(*in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -9849,6 +10119,8 @@ void FUN_00548460(void)
 
 // 00548490  FUN_00548490
 
+/* AI guess (low): Class_FreeHeapMember - Frees member pointer via FUN_00466680 */
+
 void FUN_00548490(void)
 
 {
@@ -9856,34 +10128,21 @@ void FUN_00548490(void)
   
   if (*in_ECX != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(*in_ECX,DAT_011e86d8);
   }
   return;
 }
 
 
 
-// 005484d0  thunk_FUN_00402cf0
+// 005484d0  TableRef_ReleaseEntry
 // (thunk/external - skipped)
 
-// 005484e0  FUN_005484e0
+// 005484e0  Table_LookupByLow16KeyB
 
-undefined4 FUN_005484e0(void)
+/* AI name (med): table lookup by low 16 bits of key */
 
-{
-  uint *in_ECX;
-  
-  if ((&DAT_011e8cf4)[(*in_ECX & 0xffff) * 2] == *in_ECX) {
-    return (&DAT_011e8cf0)[(*in_ECX & 0xffff) * 2];
-  }
-  return 0;
-}
-
-
-
-// 00548560  FUN_00548560
-
-undefined4 FUN_00548560(void)
+undefined4 Table_LookupByLow16KeyB(void)
 
 {
   uint *in_ECX;
@@ -9896,25 +10155,46 @@ undefined4 FUN_00548560(void)
 
 
 
-// 005485c0  FUN_005485c0
+// 00548560  HandleTable_ResolveC
 
-void FUN_005485c0(void)
+/* AI name (med): resolves masked handle to table entry */
+
+undefined4 HandleTable_ResolveC(void)
+
+{
+  uint *in_ECX;
+  
+  if ((&DAT_011e8cf4)[(*in_ECX & 0xffff) * 2] == *in_ECX) {
+    return (&DAT_011e8cf0)[(*in_ECX & 0xffff) * 2];
+  }
+  return 0;
+}
+
+
+
+// 005485c0  Member_FreeBuffer
+
+/* AI name (med): frees member pointer if nonnull */
+
+void Member_FreeBuffer(void)
 
 {
   int *in_ECX;
   
   if (*in_ECX != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(*in_ECX,DAT_011e86d8);
   }
   return;
 }
 
 
 
-// 005487c0  FUN_005487c0
+// 005487c0  String_AssignResize
 
-int * FUN_005487c0(int *param_1)
+/* AI name (med): resizes and copies byte string via virtual call */
+
+int * String_AssignResize(int *param_1)
 
 {
   int iVar1;
@@ -9928,7 +10208,7 @@ int * FUN_005487c0(int *param_1)
   if (unaff_EBX != unaff_retaddr[1]) {
     if (unaff_EBX < 1) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*unaff_retaddr,DAT_011e86d8);
+      Mem_FreeOrRelease(*unaff_retaddr,DAT_011e86d8);
     }
     iVar3 = std::bad_alloc::ctor_dtor(unaff_EBX,&DAT_011e86e0);
     if (*unaff_retaddr != 0) {
@@ -9941,7 +10221,7 @@ int * FUN_005487c0(int *param_1)
         iVar1 = iVar1 + -1;
       }
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*unaff_retaddr,DAT_011e86d8);
+      Mem_FreeOrRelease(*unaff_retaddr,DAT_011e86d8);
     }
     *unaff_retaddr = iVar3;
     unaff_retaddr[1] = unaff_EBX;
@@ -9954,9 +10234,11 @@ int * FUN_005487c0(int *param_1)
 
 
 
-// 00548870  FUN_00548870
+// 00548870  Archive_WriteVectorBytes_00548870
 
-int * FUN_00548870(int *param_1,int *param_2)
+/* AI name (med): writes count then serializes byte elements via vcall */
+
+int * Archive_WriteVectorBytes_00548870(int *param_1,int *param_2)
 
 {
   int *piVar1;
@@ -9979,11 +10261,12 @@ int * FUN_00548870(int *param_1,int *param_2)
 
 
 
-// 005488f0  FUN_005488f0
+// 005488f0  Singleton_GetHolder
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI name (med): Returns address of global singleton */
 
-undefined4 * FUN_005488f0(void)
+undefined4 * Singleton_GetHolder(void)
 
 {
   if ((_DAT_01279ac0 & 1) == 0) {
@@ -9998,9 +10281,11 @@ undefined4 * FUN_005488f0(void)
 
 
 
-// 00548950  FUN_00548950
+// 00548950  Math_Length
 
-void FUN_00548950(int param_1,float *param_2)
+/* AI name (med): Computes square root via SQRT of helper result */
+
+void Math_Length(int param_1,float *param_2)
 
 {
   undefined4 *in_ECX;
@@ -10009,7 +10294,7 @@ void FUN_00548950(int param_1,float *param_2)
   in_ECX[1] = *(undefined4 *)(param_1 + 0x28);
   in_ECX[2] = *(undefined4 *)(param_1 + 0x2c);
   in_ECX[3] = SQRT(*param_2 * *param_2 + param_2[1] * param_2[1] + param_2[2] * param_2[2]);
-  FUN_00468cc0(param_1);
+  Matrix3x3_ToQuaternion(param_1);
   in_ECX[8] = *param_2;
   in_ECX[9] = param_2[1];
   in_ECX[10] = param_2[2];
@@ -10018,9 +10303,11 @@ void FUN_00548950(int param_1,float *param_2)
 
 
 
-// 00548a10  FUN_00548a10
+// 00548a10  Obj_SetTransform2x12
 
-void FUN_00548a10(undefined4 *param_1)
+/* AI name (med): copies two 12-dword transforms into object */
+
+void Obj_SetTransform2x12(undefined4 *param_1)
 
 {
   int in_ECX;
@@ -10057,6 +10344,8 @@ void FUN_00548a10(undefined4 *param_1)
 
 // 00548c00  FUN_00548c00
 
+/* AI guess (low): Cond_CheckModeAndFlags - state equals 4, flag bit set, two helper checks */
+
 uint FUN_00548c00(void)
 
 {
@@ -10068,8 +10357,8 @@ uint FUN_00548c00(void)
   if ((*(int *)(in_ECX + 0x150) != 4) || ((*(uint *)(in_ECX + 0x84) & 0x1000) == 0)) {
     return in_EAX & 0xffffff00;
   }
-  iVar1 = FUN_005484e0();
-  iVar2 = FUN_00548560();
+  iVar1 = Table_LookupByLow16KeyB();
+  iVar2 = HandleTable_ResolveC();
   if ((iVar1 == 0) || (iVar2 == 0)) {
     return 0;
   }
@@ -10182,7 +10471,7 @@ void Elemental::Light::vf17(undefined4 param_1)
     fVar27 = local_64;
     fStack_14 = fVar22;
     D3DXMatrixPerspectiveLH();
-    FUN_00bbf080(fStack_148,fStack_148,*(undefined4 *)(in_ECX + 0x260),fStack_78);
+    Geom_BuildPlaneBasis(fStack_148,fStack_148,*(undefined4 *)(in_ECX + 0x260),fStack_78);
     fVar26 = 1.0;
     pfVar23 = &fStack_144;
     fVar25 = -0.5;
@@ -10262,9 +10551,11 @@ void Elemental::Light::vf17(undefined4 param_1)
 
 
 
-// 00549f80  FUN_00549f80
+// 00549f80  Texture_BuildUvMatrix
 
-void FUN_00549f80(float *param_1)
+/* AI name (med): wraps uv offsets with fmod, builds scaling matrix */
+
+void Texture_BuildUvMatrix(float *param_1)
 
 {
   undefined1 *puVar1;
@@ -10396,6 +10687,9 @@ void FUN_00549f80(float *param_1)
 
 // 0054ad60  FUN_0054ad60
 
+/* AI guess (low): Geom_BuildArcMatrices_0054ad60 - acos and tan driven matrix build with helper
+   calls */
+
 void FUN_0054ad60(char param_1)
 
 {
@@ -10451,8 +10745,8 @@ void FUN_0054ad60(char param_1)
         local_48 = 0;
         local_44 = 0.0;
         fStack_74 = fVar4;
-        uVar2 = FUN_00548950(&local_70,&fStack_7c);
-        FUN_004ced40(uVar2);
+        uVar2 = Math_Length(&local_70,&fStack_7c);
+        Struct_Copy44Bytes(uVar2);
       }
       else {
         fVar3 = (float10)_CItan();
@@ -10471,8 +10765,8 @@ void FUN_0054ad60(char param_1)
         local_48 = 0;
         fStack_78 = fStack_7c;
         local_44 = fStack_74;
-        uVar2 = FUN_00548950(&local_70,&fStack_7c);
-        FUN_004ced40(uVar2);
+        uVar2 = Math_Length(&local_70,&fStack_7c);
+        Struct_Copy44Bytes(uVar2);
       }
     }
     else {
@@ -10489,8 +10783,8 @@ void FUN_0054ad60(char param_1)
       local_4c = 0;
       local_48 = 0;
       local_44 = fStack_74;
-      uVar2 = FUN_00548950(&local_70,&fStack_7c);
-      FUN_004ced40(uVar2);
+      uVar2 = Math_Length(&local_70,&fStack_7c);
+      Struct_Copy44Bytes(uVar2);
     }
   }
   else {
@@ -10511,7 +10805,7 @@ void FUN_0054ad60(char param_1)
     local_50 = 0x3f800000;
     fVar1 = fVar4 * fVar4;
     local_34 = SQRT(fVar1 + fVar1 + fVar1);
-    FUN_00468cc0(&local_70);
+    Matrix3x3_ToQuaternion(&local_70);
     in_ECX[0x4c] = local_30;
     in_ECX[0x4d] = local_2c;
     in_ECX[0x4e] = local_28;
@@ -10532,9 +10826,11 @@ void FUN_0054ad60(char param_1)
 
 
 
-// 0054b140  FUN_0054b140
+// 0054b140  Color_GetScaledRGBA
 
-void FUN_0054b140(float *param_1,char param_2)
+/* AI name (med): Scales RGBA vector by opacity and fade factors */
+
+void Color_GetScaledRGBA(float *param_1,char param_2)
 
 {
   float fVar1;
@@ -10578,6 +10874,8 @@ void FUN_0054b140(float *param_1,char param_2)
 
 // 0054b280  FUN_0054b280
 
+/* AI guess (low): Unk_Calls_Sqrt_0054b280 - Distance-like value using sqrt and pow */
+
 float10 FUN_0054b280(float *param_1)
 
 {
@@ -10608,6 +10906,8 @@ float10 FUN_0054b280(float *param_1)
 
 // 0054b430  FUN_0054b430
 
+/* AI guess (low): Unk_Vec3FromOffset40 - copies three floats from offset 0x40 and calls helper */
+
 void FUN_0054b430(int param_1)
 
 {
@@ -10624,9 +10924,11 @@ void FUN_0054b430(int param_1)
 
 
 
-// 0054b470  FUN_0054b470
+// 0054b470  Interp_DistanceFraction
 
-float10 FUN_0054b470(float *param_1)
+/* AI name (med): clamped normalized distance with smoothstep */
+
+float10 Interp_DistanceFraction(float *param_1)
 
 {
   float fVar1;
@@ -10665,6 +10967,8 @@ float10 FUN_0054b470(float *param_1)
 
 // 0054b5b0  FUN_0054b5b0
 
+/* AI guess (low): Unk_GetWeightOrOne - Returns 1 when flag set, else computes value from vector */
+
 float10 FUN_0054b5b0(int param_1)
 
 {
@@ -10678,7 +10982,7 @@ float10 FUN_0054b5b0(int param_1)
     local_c = *(undefined4 *)(param_1 + 0x40);
     local_8 = *(undefined4 *)(param_1 + 0x44);
     local_4 = *(undefined4 *)(param_1 + 0x48);
-    fVar1 = (float10)FUN_0054b470(&local_c);
+    fVar1 = (float10)Interp_DistanceFraction(&local_c);
     return fVar1;
   }
   return (float10)1;
@@ -10686,9 +10990,11 @@ float10 FUN_0054b5b0(int param_1)
 
 
 
-// 0054b600  FUN_0054b600
+// 0054b600  Math_Sqrt
 
-float10 FUN_0054b600(float *param_1)
+/* AI name (med): Square root via CIsqrt */
+
+float10 Math_Sqrt(float *param_1)
 
 {
   int in_ECX;
@@ -10707,6 +11013,8 @@ float10 FUN_0054b600(float *param_1)
 
 // 0054b6c0  FUN_0054b6c0
 
+/* AI guess (low): Probe_GetScalarIfEnabled - returns zero when flag set, else distance query */
+
 float10 FUN_0054b6c0(int param_1)
 
 {
@@ -10720,7 +11028,7 @@ float10 FUN_0054b6c0(int param_1)
     local_c = *(undefined4 *)(param_1 + 0x40);
     local_8 = *(undefined4 *)(param_1 + 0x44);
     local_4 = *(undefined4 *)(param_1 + 0x48);
-    fVar1 = (float10)FUN_0054b600(&local_c);
+    fVar1 = (float10)Math_Sqrt(&local_c);
     return fVar1;
   }
   return (float10)0;
@@ -10728,9 +11036,11 @@ float10 FUN_0054b6c0(int param_1)
 
 
 
-// 0054b710  FUN_0054b710
+// 0054b710  Color_ComputeModulated
 
-void FUN_0054b710(float *param_1,int param_2)
+/* AI name (med): Computes color with alpha flag and scale */
+
+void Color_ComputeModulated(float *param_1,int param_2)
 
 {
   float fVar1;
@@ -10801,9 +11111,11 @@ void FUN_0054b710(float *param_1,int param_2)
 
 
 
-// 0054bab0  FUN_0054bab0
+// 0054bab0  Anim_TickTimedState
 
-void FUN_0054bab0(float param_1)
+/* AI name (med): updates timers with sin/cos and state fields */
+
+void Anim_TickTimedState(float param_1)
 
 {
   float fVar1;
@@ -10869,7 +11181,7 @@ void FUN_0054bab0(float param_1)
       fStack_48 = (float)in_ECX[0x146] * fStack_48;
       fVar6 = (float10)_CIcos();
       fStack_44 = (float)fVar6;
-      FUN_004ceb80(in_ECX + 0x3c);
+      Obj_CopyState12(in_ECX + 0x3c);
       fStack_40 = ((fStack_50 * fStack_50 + fStack_44 * fStack_44) - fStack_4c * fStack_4c) -
                   fStack_48 * fStack_48;
       fStack_34 = (fStack_4c * fStack_50 - fStack_44 * fStack_48) * 2.0;
@@ -10878,7 +11190,7 @@ void FUN_0054bab0(float param_1)
                   fStack_48 * fStack_48;
       fStack_38 = (fStack_48 * fStack_50 - fStack_44 * fStack_4c) * 2.0;
       fStack_2c = (fStack_44 * fStack_50 + fStack_48 * fStack_4c) * 2.0;
-      pfVar5 = (float *)FUN_004a0620();
+      pfVar5 = (float *)Singleton_GetGlobalTable();
       fVar1 = *pfVar5;
       fVar2 = pfVar5[1];
       fVar3 = pfVar5[2];
@@ -10902,7 +11214,7 @@ void FUN_0054bab0(float param_1)
       fStack_68 = fStack_6c * fStack_7c - fStack_70 * fStack_78;
       fStack_64 = fStack_74 * fStack_78 - fStack_6c * fStack_80;
       fStack_60 = fStack_70 * fStack_80 - fStack_74 * fStack_7c;
-      thunk_FUN_00404a10(&fStack_80);
+      Obj_SetMatrix3x4FromArray(&fStack_80);
       (**(code **)(*in_ECX + 0x5c))(0xffffffff);
     }
   }
@@ -10912,6 +11224,9 @@ void FUN_0054bab0(float param_1)
 
 
 // 0054c420  FUN_0054c420
+
+/* AI guess (low): Stream_SerializeObjectFields - Writes object fields sequentially through stream
+   vtable */
 
 int * FUN_0054c420(int *param_1,int param_2)
 
@@ -11012,9 +11327,11 @@ int * FUN_0054c420(int *param_1,int param_2)
 
 
 
-// 0054c780  FUN_0054c780
+// 0054c780  Vector_DeserializeResize24
 
-int * FUN_0054c780(int *param_1)
+/* AI name (med): reads count from stream, resizes 24-byte array */
+
+int * Vector_DeserializeResize24(int *param_1)
 
 {
   void *pvVar1;
@@ -11030,7 +11347,7 @@ int * FUN_0054c780(int *param_1)
   if (unaff_EBX != unaff_retaddr[1]) {
     if ((int)unaff_EBX < 1) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*unaff_retaddr,DAT_011e86d8);
+      Mem_FreeOrRelease(*unaff_retaddr,DAT_011e86d8);
     }
     pvVar1 = (void *)std::bad_alloc::ctor_dtor
                                (-(uint)((int)((ulonglong)unaff_EBX * 0x18 >> 0x20) != 0) |
@@ -11061,7 +11378,7 @@ int * FUN_0054c780(int *param_1)
         } while (uVar5 != 0);
       }
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*unaff_retaddr,DAT_011e86d8);
+      Mem_FreeOrRelease(*unaff_retaddr,DAT_011e86d8);
     }
     *unaff_retaddr = (int)pvVar1;
     unaff_retaddr[1] = unaff_EBX;
@@ -11074,14 +11391,16 @@ int * FUN_0054c780(int *param_1)
 
 
 
-// 0054c8c0  FUN_0054c8c0
+// 0054c8c0  Obj_CopyStateFromOther
 
-void FUN_0054c8c0(int param_1)
+/* AI name (med): copies field block from another object */
+
+void Obj_CopyStateFromOther(int param_1)
 
 {
   int in_ECX;
   
-  FUN_00514b80(param_1);
+  Mat3x4_CopyFromBlock(param_1);
   *(undefined4 *)(in_ECX + 0x74) = *(undefined4 *)(param_1 + 0x74);
   *(undefined4 *)(in_ECX + 0x30) = *(undefined4 *)(param_1 + 0x30);
   *(undefined4 *)(in_ECX + 0x34) = *(undefined4 *)(param_1 + 0x34);
@@ -11107,9 +11426,11 @@ void FUN_0054c8c0(int param_1)
 
 
 
-// 0054c950  FUN_0054c950
+// 0054c950  TestNode_ReleaseAndSetKey
 
-void FUN_0054c950(int *param_1)
+/* AI name (med): releases shared node ref, stores key pair */
+
+void TestNode_ReleaseAndSetKey(int *param_1)
 
 {
   int iVar1;
@@ -11136,9 +11457,11 @@ void FUN_0054c950(int *param_1)
 
 
 
-// 0054ca00  FUN_0054ca00
+// 0054ca00  Obj_SetHandleAndNotify_0054ca00
 
-void FUN_0054ca00(int *param_1)
+/* AI name (med): swaps handle with refcount release, notifies if changed */
+
+void Obj_SetHandleAndNotify_0054ca00(int *param_1)
 
 {
   int iVar1;
@@ -11167,6 +11490,8 @@ void FUN_0054ca00(int *param_1)
 
 // 0054cab0  FUN_0054cab0
 
+/* AI guess (low): Obj_ReleaseHandleSetPair - releases handle slot then stores two values */
+
 void FUN_0054cab0(int *param_1,undefined4 param_2)
 
 {
@@ -11188,8 +11513,8 @@ void FUN_0054cab0(int *param_1,undefined4 param_2)
   iVar2 = param_1[1];
   *(int *)(in_ECX + 0x54c) = iVar2;
   if ((iVar1 != DAT_01277b08) || (iVar2 != DAT_01277b0c)) {
-    uVar5 = FUN_0049d0f0((int *)(in_ECX + 0x548),param_2);
-    FUN_0047c770(uVar5);
+    uVar5 = Resource_LoadAndPublish((int *)(in_ECX + 0x548),param_2);
+    Handle_AssignNodeRef(uVar5);
   }
   return;
 }
@@ -11197,6 +11522,8 @@ void FUN_0054cab0(int *param_1,undefined4 param_2)
 
 
 // 0054cb60  FUN_0054cb60
+
+/* AI guess (low): Elemental_LightShaft_Destroy - Destroys light shaft elements and primitives */
 
 void FUN_0054cb60(int *param_1,undefined4 param_2)
 
@@ -11220,11 +11547,11 @@ void FUN_0054cb60(int *param_1,undefined4 param_2)
   iVar1 = param_1[1];
   *(int *)(in_ECX + 0x554) = iVar1;
   if ((iVar5 != DAT_01277b08) || (iVar1 != DAT_01277b0c)) {
-    uVar4 = FUN_0049d0f0((int *)(in_ECX + 0x550),param_2);
-    FUN_0047c770(uVar4);
+    uVar4 = Resource_LoadAndPublish((int *)(in_ECX + 0x550),param_2);
+    Handle_AssignNodeRef(uVar4);
     iVar5 = Elemental::LightShaftElement::ctor_dtor(4);
     uVar4 = Elemental::LightShaftPrimitive::ctor_dtor(4);
-    uVar6 = FUN_00504b30();
+    uVar6 = Table_LookupByHandle();
     FUN_00565710(uVar6);
     if (iVar5 == 0) {
       *(undefined4 *)(in_ECX + 0x4bc) = 0;
@@ -11233,71 +11560,18 @@ void FUN_0054cb60(int *param_1,undefined4 param_2)
       *(undefined4 *)(in_ECX + 0x4bc) = *(undefined4 *)(iVar5 + 4);
     }
     *(undefined4 *)(iVar5 + 0xc4) = *(undefined4 *)(in_ECX + 4);
-    FUN_0047c770(uVar4);
+    Handle_AssignNodeRef(uVar4);
   }
   return;
 }
 
 
 
-// 0054cc70  FUN_0054cc70
+// 0054cc70  Vec_DistanceToTarget
 
-float10 FUN_0054cc70(float param_1,char param_2)
+/* AI name (med): Square-root distance between object and target */
 
-{
-  float fVar1;
-  int in_ECX;
-  float10 fVar2;
-  float fVar3;
-  float fVar4;
-  undefined4 local_c;
-  undefined4 local_8;
-  undefined4 local_4;
-  
-  if (*(char *)(in_ECX + 0x561) != '\0') {
-    return (float10)*(float *)(in_ECX + 0x1c8);
-  }
-  fVar3 = *(float *)(in_ECX + 0xb4) - *(float *)((int)param_1 + 0x40);
-  fVar4 = *(float *)(in_ECX + 0xb8) - *(float *)((int)param_1 + 0x44);
-  fVar1 = *(float *)(in_ECX + 0xbc) - *(float *)((int)param_1 + 0x48);
-  fVar3 = SQRT(fVar3 * fVar3 + fVar4 * fVar4 + fVar1 * fVar1) - *(float *)((int)param_1 + 0x4c);
-  if (fVar3 < 0.0) {
-    fVar3 = 0.0;
-  }
-  fVar4 = *(float *)(in_ECX + 0x1ac) - *(float *)(in_ECX + 0x1a8);
-  if (fVar4 <= 0.0001) {
-    fVar4 = 0.0001;
-  }
-  fVar4 = (*(float *)(in_ECX + 0x1ac) - fVar3) / fVar4;
-  if (0.0 <= fVar4) {
-    if (1.0 < fVar4) {
-      fVar4 = 1.0;
-    }
-  }
-  else {
-    fVar4 = 0.0;
-  }
-  fVar3 = (*(float *)(in_ECX + 0x184) * 0.59 + *(float *)(in_ECX + 0x180) * 0.3 +
-          *(float *)(in_ECX + 0x188) * 0.11) * fVar4 * fVar4;
-  if (*(int *)(in_ECX + 0x150) == 3) {
-    local_c = *(undefined4 *)((int)param_1 + 0x40);
-    local_8 = *(undefined4 *)((int)param_1 + 0x44);
-    local_4 = *(undefined4 *)((int)param_1 + 0x48);
-    fVar2 = (float10)FUN_0054b280(&local_c);
-    fVar3 = (float)(fVar2 * (float10)fVar3);
-  }
-  param_1 = fVar3;
-  if ((param_2 != '\0') && (*(float *)(in_ECX + 0x1c8) <= 1.0)) {
-    return (float10)(param_1 * 1.0);
-  }
-  return (float10)(*(float *)(in_ECX + 0x1c8) * param_1);
-}
-
-
-
-// 0054ceb0  FUN_0054ceb0
-
-float10 FUN_0054ceb0(float param_1,char param_2)
+float10 Vec_DistanceToTarget(float param_1,char param_2)
 
 {
   float fVar1;
@@ -11350,9 +11624,68 @@ float10 FUN_0054ceb0(float param_1,char param_2)
 
 
 
-// 0054d0f0  FUN_0054d0f0
+// 0054ceb0  Light_ComputeFalloff
 
-float10 FUN_0054d0f0(float *param_1,float param_2,char param_3)
+/* AI name (med): Distance falloff with luma-like weights 0.59/0.3/0.11 */
+
+float10 Light_ComputeFalloff(float param_1,char param_2)
+
+{
+  float fVar1;
+  int in_ECX;
+  float10 fVar2;
+  float fVar3;
+  float fVar4;
+  undefined4 local_c;
+  undefined4 local_8;
+  undefined4 local_4;
+  
+  if (*(char *)(in_ECX + 0x561) != '\0') {
+    return (float10)*(float *)(in_ECX + 0x1c8);
+  }
+  fVar3 = *(float *)(in_ECX + 0xb4) - *(float *)((int)param_1 + 0x40);
+  fVar4 = *(float *)(in_ECX + 0xb8) - *(float *)((int)param_1 + 0x44);
+  fVar1 = *(float *)(in_ECX + 0xbc) - *(float *)((int)param_1 + 0x48);
+  fVar3 = SQRT(fVar3 * fVar3 + fVar4 * fVar4 + fVar1 * fVar1) - *(float *)((int)param_1 + 0x4c);
+  if (fVar3 < 0.0) {
+    fVar3 = 0.0;
+  }
+  fVar4 = *(float *)(in_ECX + 0x1ac) - *(float *)(in_ECX + 0x1a8);
+  if (fVar4 <= 0.0001) {
+    fVar4 = 0.0001;
+  }
+  fVar4 = (*(float *)(in_ECX + 0x1ac) - fVar3) / fVar4;
+  if (0.0 <= fVar4) {
+    if (1.0 < fVar4) {
+      fVar4 = 1.0;
+    }
+  }
+  else {
+    fVar4 = 0.0;
+  }
+  fVar3 = (*(float *)(in_ECX + 0x184) * 0.59 + *(float *)(in_ECX + 0x180) * 0.3 +
+          *(float *)(in_ECX + 0x188) * 0.11) * fVar4 * fVar4;
+  if (*(int *)(in_ECX + 0x150) == 3) {
+    local_c = *(undefined4 *)((int)param_1 + 0x40);
+    local_8 = *(undefined4 *)((int)param_1 + 0x44);
+    local_4 = *(undefined4 *)((int)param_1 + 0x48);
+    fVar2 = (float10)FUN_0054b280(&local_c);
+    fVar3 = (float)(fVar2 * (float10)fVar3);
+  }
+  param_1 = fVar3;
+  if ((param_2 != '\0') && (*(float *)(in_ECX + 0x1c8) <= 1.0)) {
+    return (float10)(param_1 * 1.0);
+  }
+  return (float10)(*(float *)(in_ECX + 0x1c8) * param_1);
+}
+
+
+
+// 0054d0f0  Light_ComputeFalloff
+
+/* AI name (med): distance attenuation with 0.59/0.3/0.11 weights */
+
+float10 Light_ComputeFalloff(float *param_1,float param_2,char param_3)
 
 {
   float fVar1;
@@ -11421,9 +11754,11 @@ float10 FUN_0054d0f0(float *param_1,float param_2,char param_3)
 
 
 
-// 0054d410  FUN_0054d410
+// 0054d410  SH_AddDirectionalLight
 
-void FUN_0054d410(int param_1,float *param_2,float param_3)
+/* AI name (high): D3DXSH directional light evaluation and accumulate */
+
+void SH_AddDirectionalLight(int param_1,float *param_2,float param_3)
 
 {
   float fVar1;
@@ -11446,10 +11781,10 @@ void FUN_0054d410(int param_1,float *param_2,float param_3)
   undefined1 local_38 [52];
   
   if ((*(char *)(in_ECX + 0x561) == '\0') &&
-     (fVar3 = (float10)FUN_0054b600(param_2), fVar3 < (float10)0.0001)) {
+     (fVar3 = (float10)Math_Sqrt(param_2), fVar3 < (float10)0.0001)) {
     return;
   }
-  fVar3 = (float10)FUN_0054b470(param_2);
+  fVar3 = (float10)Interp_DistanceFraction(param_2);
   local_98 = (float)(fVar3 * (float10)param_3);
   if (0.0 < local_98) {
     fVar5 = *(float *)(in_ECX + 0x184);
@@ -11492,6 +11827,8 @@ void FUN_0054d410(int param_1,float *param_2,float param_3)
 
 // 0054d6f0  FUN_0054d6f0
 
+/* AI guess (low): Wrap_CopyPos12AndCall - copies three floats then calls FUN_0054d410 */
+
 void FUN_0054d6f0(undefined4 param_1,int param_2,undefined4 param_3)
 
 {
@@ -11502,15 +11839,17 @@ void FUN_0054d6f0(undefined4 param_1,int param_2,undefined4 param_3)
   local_c = *(undefined4 *)(param_2 + 0x40);
   local_8 = *(undefined4 *)(param_2 + 0x44);
   local_4 = *(undefined4 *)(param_2 + 0x48);
-  FUN_0054d410(param_1,&local_c,param_3);
+  SH_AddDirectionalLight(param_1,&local_c,param_3);
   return;
 }
 
 
 
-// 0054d740  FUN_0054d740
+// 0054d740  Matrix_ConcatTransform4x4
 
-void FUN_0054d740(float *param_1)
+/* AI name (med): Multiplies two 4x4 float matrices */
+
+void Matrix_ConcatTransform4x4(float *param_1)
 
 {
   int iVar1;
@@ -11533,13 +11872,13 @@ void FUN_0054d740(float *param_1)
   float local_14;
   
   if (*(int *)(in_ECX + 0x150) == 4) {
-    iVar1 = FUN_00510430();
+    iVar1 = HandleTable_Lookup();
     if (iVar1 != 0) {
-      FUN_005406c0(in_ECX + 0x220);
+      Struct64_CopyFields(in_ECX + 0x220);
       return;
     }
   }
-  FUN_00549f80(&local_50);
+  Texture_BuildUvMatrix(&local_50);
   *param_1 = *(float *)(in_ECX + 0x220) * local_50 + local_40 * *(float *)(in_ECX + 0x224) +
              local_30 * *(float *)(in_ECX + 0x228) + *(float *)(in_ECX + 0x22c) * local_20;
   param_1[4] = *(float *)(in_ECX + 0x234) * local_40 + local_50 * *(float *)(in_ECX + 0x230) +
@@ -11577,9 +11916,11 @@ void FUN_0054d740(float *param_1)
 
 
 
-// 0054ddd0  FUN_0054ddd0
+// 0054ddd0  Vec_DestroyAndFree
 
-void FUN_0054ddd0(void)
+/* AI name (med): Destroys vector elements then frees storage */
+
+void Vec_DestroyAndFree(void)
 
 {
   void *pvVar1;
@@ -11590,16 +11931,18 @@ void FUN_0054ddd0(void)
     _eh_vector_destructor_iterator_
               (pvVar1,8,*(int *)((int)pvVar1 + -4),(_func_void_void_ptr *)&LAB_005485e0);
                     /* WARNING: Subroutine does not return */
-    FUN_00466680((int)pvVar1 + -4,DAT_011e86d8);
+    Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
   }
   return;
 }
 
 
 
-// 0054e130  FUN_0054e130
+// 0054e130  Vector128_Resize
 
-int * FUN_0054e130(int *param_1)
+/* AI name (med): resizes array of 0x80-byte elements */
+
+int * Vector128_Resize(int *param_1)
 
 {
   int iVar1;
@@ -11612,7 +11955,7 @@ int * FUN_0054e130(int *param_1)
   if (unaff_ESI != unaff_retaddr[1]) {
     if ((int)unaff_ESI < 1) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*unaff_retaddr,DAT_011e86d8);
+      Mem_FreeOrRelease(*unaff_retaddr,DAT_011e86d8);
     }
     iVar1 = std::bad_alloc::ctor_dtor
                       (-(uint)((int)((ulonglong)unaff_ESI * 0x80 >> 0x20) != 0) |
@@ -11627,11 +11970,11 @@ int * FUN_0054e130(int *param_1)
         do {
           iVar1 = iVar1 + -0x80;
           uVar2 = uVar2 - 1;
-          FUN_0054c8c0(*unaff_retaddr + iVar1);
+          Obj_CopyStateFromOther(*unaff_retaddr + iVar1);
         } while (uVar2 != 0);
       }
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*unaff_retaddr,DAT_011e86d8);
+      Mem_FreeOrRelease(*unaff_retaddr,DAT_011e86d8);
     }
     *unaff_retaddr = iVar1;
     unaff_retaddr[1] = unaff_ESI;
@@ -11645,6 +11988,8 @@ int * FUN_0054e130(int *param_1)
 
 
 // 0054e220  FUN_0054e220
+
+/* AI guess (low): Serial_ReadEntryArray - reads count then fixed 0x18-byte entries from stream */
 
 int * FUN_0054e220(int *param_1,int *param_2)
 
@@ -11684,9 +12029,11 @@ int * FUN_0054e220(int *param_1,int *param_2)
 
 
 
-// 0054e2e0  FUN_0054e2e0
+// 0054e2e0  Serialize_WriteBlockArray
 
-int * FUN_0054e2e0(int *param_1,int *param_2)
+/* AI name (med): Writes count then loops per-block writes */
+
+int * Serialize_WriteBlockArray(int *param_1,int *param_2)
 
 {
   int *piVar1;
@@ -11728,7 +12075,7 @@ void Elemental::Light::ctor_dtor(undefined4 param_1)
   puStack_8 = &LAB_00e387b0;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00565850(param_1);
+  Transform_ResetDefaults(param_1);
   *in_ECX = (int)vftable;
   in_ECX[0x7d] = 0;
   in_ECX[0x7e] = 0;
@@ -11930,72 +12277,74 @@ void Elemental::Light::ctor_dtor(void)
   in_ECX[0x12e] = 0;
   if (((&DAT_011e8cf4)[(in_ECX[0x12f] & 0xffff) * 2] == in_ECX[0x12f]) &&
      ((&DAT_011e8cf0)[(in_ECX[0x12f] & 0xffff) * 2] != 0)) {
-    piVar4 = (int *)FUN_00548560(uVar2);
+    piVar4 = (int *)HandleTable_ResolveC(uVar2);
     (**(code **)(*piVar4 + 0x1c))();
     in_ECX[0x12f] = 0;
   }
   FUN_004b5090();
   local_4 = CONCAT31(local_4._1_3_,0xb);
-  thunk_FUN_00402cf0();
+  TableRef_ReleaseEntry();
   if (in_ECX[0x14a] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x14a],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x14a],DAT_011e86d8);
   }
   if ((in_ECX[0x132] != 0) &&
      (LVar3 = InterlockedDecrement((LONG *)(in_ECX[0x132] + -4)), LVar3 == 0)) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x132] + -4,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x132] + -4,DAT_011e86d8);
   }
   if ((in_ECX[0x131] != 0) &&
      (LVar3 = InterlockedDecrement((LONG *)(in_ECX[0x131] + -4)), LVar3 == 0)) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x131] + -4,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x131] + -4,DAT_011e86d8);
   }
   if ((in_ECX[0x130] != 0) &&
      (LVar3 = InterlockedDecrement((LONG *)(in_ECX[0x130] + -4)), LVar3 == 0)) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x130] + -4,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x130] + -4,DAT_011e86d8);
   }
   local_4._0_1_ = 6;
-  thunk_FUN_00402cf0();
+  TableRef_ReleaseEntry();
   local_4._0_1_ = 5;
-  thunk_FUN_00402cf0();
+  TableRef_ReleaseEntry();
   local_4._0_1_ = 4;
-  thunk_FUN_00402cf0();
+  TableRef_ReleaseEntry();
   pvVar1 = (void *)in_ECX[0x83];
   local_4 = CONCAT31(local_4._1_3_,3);
   if (pvVar1 != (void *)0x0) {
     _eh_vector_destructor_iterator_
               (pvVar1,8,*(int *)((int)pvVar1 + -4),(_func_void_void_ptr *)&LAB_005485e0);
                     /* WARNING: Subroutine does not return */
-    FUN_00466680((int)pvVar1 + -4,DAT_011e86d8);
+    Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
   }
   if (in_ECX[0x81] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x81],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x81],DAT_011e86d8);
   }
   if (in_ECX[0x7f] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x7f],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x7f],DAT_011e86d8);
   }
   pvVar1 = (void *)in_ECX[0x7d];
   local_4 = (uint)local_4._1_3_ << 8;
   if (pvVar1 != (void *)0x0) {
-    _eh_vector_destructor_iterator_(pvVar1,4,*(int *)((int)pvVar1 + -4),thunk_FUN_004020f0);
+    _eh_vector_destructor_iterator_(pvVar1,4,*(int *)((int)pvVar1 + -4),StrBuf_Release);
                     /* WARNING: Subroutine does not return */
-    FUN_00466680((int)pvVar1 + -4,DAT_011e86d8);
+    Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
   }
   local_4 = 0xffffffff;
-  FUN_00565ae0();
+  Class_ReleaseTableEntry();
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 0054ec40  FUN_0054ec40
+// 0054ec40  Handles_ResizeArray8
 
-void FUN_0054ec40(int param_1)
+/* AI name (med): resizes handle array with release of dropped entries */
+
+void Handles_ResizeArray8(int param_1)
 
 {
   int iVar1;
@@ -12017,7 +12366,7 @@ void FUN_0054ec40(int param_1)
           _eh_vector_destructor_iterator_
                     (pvVar2,8,*(int *)((int)pvVar2 + -4),(_func_void_void_ptr *)&LAB_005485e0);
                     /* WARNING: Subroutine does not return */
-          FUN_00466680((int)pvVar2 + -4,DAT_011e86d8);
+          Mem_FreeOrRelease((int)pvVar2 + -4,DAT_011e86d8);
         }
         *(undefined4 *)(in_ECX + 0x20c) = 0;
       }
@@ -12054,7 +12403,7 @@ void FUN_0054ec40(int param_1)
             _eh_vector_destructor_iterator_
                       (pvVar2,8,*(int *)((int)pvVar2 + -4),(_func_void_void_ptr *)&LAB_005485e0);
                     /* WARNING: Subroutine does not return */
-            FUN_00466680((int)pvVar2 + -4,DAT_011e86d8);
+            Mem_FreeOrRelease((int)pvVar2 + -4,DAT_011e86d8);
           }
         }
         *(uint **)(in_ECX + 0x20c) = local_c;
@@ -12080,15 +12429,17 @@ void FUN_0054ec40(int param_1)
 
 // 0054ee30  FUN_0054ee30
 
+/* AI guess (low): Table_SetSlotValue - sets slot value after helper call */
+
 void FUN_0054ee30(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int iVar1;
   int in_ECX;
   
-  FUN_0054ec40(param_1);
+  Handles_ResizeArray8(param_1);
   iVar1 = *(int *)(in_ECX + 0x20c);
-  FUN_0047c770(param_3);
+  Handle_AssignNodeRef(param_3);
   *(undefined4 *)(iVar1 + param_1 * 8 + 4) = param_2;
   return;
 }
@@ -12096,6 +12447,8 @@ void FUN_0054ee30(int param_1,undefined4 param_2,undefined4 param_3)
 
 
 // 0054f040  FUN_0054f040
+
+/* AI guess (low): Check_FatalOnNull_0054f040 - Calls no-return helper on failure */
 
 void FUN_0054f040(void)
 
@@ -12109,7 +12462,7 @@ void FUN_0054f040(void)
       _eh_vector_destructor_iterator_
                 (pvVar1,8,*(int *)((int)pvVar1 + -4),(_func_void_void_ptr *)&LAB_005485e0);
                     /* WARNING: Subroutine does not return */
-      FUN_00466680((int)pvVar1 + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
     }
     *(undefined4 *)(in_ECX + 0x20c) = 0;
     *(undefined4 *)(in_ECX + 0x210) = 0;
@@ -12119,9 +12472,11 @@ void FUN_0054f040(void)
 
 
 
-// 0054f090  FUN_0054f090
+// 0054f090  Light_Create
 
-undefined4 FUN_0054f090(undefined4 param_1)
+/* AI name (high): Allocates 0x570 bytes, Elemental::Light constructor */
+
+undefined4 Light_Create(undefined4 param_1)
 
 {
   int iVar1;
@@ -12255,7 +12610,7 @@ void sr::srLight::vf23(int param_1)
   if ((*(int *)(param_1 + 0x4c0) != 0) &&
      (LVar3 = InterlockedDecrement((LONG *)(*(int *)(param_1 + 0x4c0) + -4)), LVar3 == 0)) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*(int *)(param_1 + 0x4c0) + -4,DAT_011e86d8);
+    Mem_FreeOrRelease(*(int *)(param_1 + 0x4c0) + -4,DAT_011e86d8);
   }
   iVar2 = *(int *)(in_ECX + 0x4c0);
   *(int *)(param_1 + 0x4c0) = iVar2;
@@ -12265,7 +12620,7 @@ void sr::srLight::vf23(int param_1)
   if ((*(int *)(param_1 + 0x4c4) != 0) &&
      (LVar3 = InterlockedDecrement((LONG *)(*(int *)(param_1 + 0x4c4) + -4)), LVar3 == 0)) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*(int *)(param_1 + 0x4c4) + -4,DAT_011e86d8);
+    Mem_FreeOrRelease(*(int *)(param_1 + 0x4c4) + -4,DAT_011e86d8);
   }
   iVar2 = *(int *)(in_ECX + 0x4c4);
   *(int *)(param_1 + 0x4c4) = iVar2;
@@ -12275,7 +12630,7 @@ void sr::srLight::vf23(int param_1)
   if ((*(int *)(param_1 + 0x4c8) != 0) &&
      (LVar3 = InterlockedDecrement((LONG *)(*(int *)(param_1 + 0x4c8) + -4)), LVar3 == 0)) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*(int *)(param_1 + 0x4c8) + -4,DAT_011e86d8);
+    Mem_FreeOrRelease(*(int *)(param_1 + 0x4c8) + -4,DAT_011e86d8);
   }
   iVar2 = *(int *)(in_ECX + 0x4c8);
   *(int *)(param_1 + 0x4c8) = iVar2;
@@ -12295,8 +12650,8 @@ void sr::srLight::vf23(int param_1)
   *(undefined4 *)(param_1 + 0x148) = *(undefined4 *)(in_ECX + 0x148);
   *(undefined4 *)(param_1 + 0x10) = *(undefined4 *)(in_ECX + 0x10);
   *(undefined4 *)(param_1 + 0x84) = *(undefined4 *)(in_ECX + 0x84);
-  FUN_00514b80(in_ECX + 0x90);
-  FUN_00548a10(in_ECX + 0x90);
+  Mat3x4_CopyFromBlock(in_ECX + 0x90);
+  Obj_SetTransform2x12(in_ECX + 0x90);
   *(undefined4 *)(param_1 + 0x40) = *(undefined4 *)(in_ECX + 0x40);
   *(undefined4 *)(param_1 + 0x44) = *(undefined4 *)(in_ECX + 0x44);
   *(undefined4 *)(param_1 + 0x48) = *(undefined4 *)(in_ECX + 0x48);
@@ -12317,14 +12672,14 @@ void sr::srLight::vf23(int param_1)
   local_4 = 0;
   if (((local_6654 != *(uint *)(param_1 + 0x4b0)) || (local_6658 == (undefined **)0x0)) &&
      ((*(int *)(param_1 + 0x538) != DAT_01277b08 || (*(int *)(param_1 + 0x53c) != DAT_01277b0c)))) {
-    FUN_0054c950(param_1 + 0x538,&local_6628);
+    TestNode_ReleaseAndSetKey(param_1 + 0x538,&local_6628);
   }
   uVar4 = *(uint *)(param_1 + 0x4b4) & 0xffff;
   local_6658 = (undefined **)(&DAT_011e8cf0)[uVar4 * 2];
   local_6654 = (&DAT_011e8cf4)[uVar4 * 2];
   if (((local_6654 != *(uint *)(param_1 + 0x4b4)) || (local_6658 == (undefined **)0x0)) &&
      ((*(int *)(param_1 + 0x540) != DAT_01277b08 || (*(int *)(param_1 + 0x544) != DAT_01277b0c)))) {
-    FUN_0054ca00(param_1 + 0x540,&local_6628);
+    Obj_SetHandleAndNotify_0054ca00(param_1 + 0x540,&local_6628);
   }
   FUN_0049b540(in_ECX + 0x558);
   FUN_0049b540(in_ECX + 0x4b8);
@@ -12334,8 +12689,8 @@ void sr::srLight::vf23(int param_1)
   local_6654 = (&DAT_011e8cf4)[uVar4 * 2];
   if ((local_6654 == *(int *)(in_ECX + 0x4bc)) && (local_6658 != (undefined **)0x0)) {
     iVar2 = Elemental::LightShaftElement::ctor_dtor(4);
-    uVar5 = FUN_00548560();
-    FUN_0056fbe0(uVar5);
+    uVar5 = HandleTable_ResolveC();
+    Obj_CopyAssignFields(uVar5);
     *(undefined4 *)(iVar2 + 0xc4) = *(undefined4 *)(param_1 + 4);
     if (iVar2 == 0) {
       *(undefined4 *)(param_1 + 0x4bc) = 0;
@@ -12351,7 +12706,7 @@ void sr::srLight::vf23(int param_1)
   if (iVar2 != *(int *)(param_1 + 0x52c)) {
     if (iVar2 < 1) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*(undefined4 *)(param_1 + 0x528),DAT_011e86d8);
+      Mem_FreeOrRelease(*(undefined4 *)(param_1 + 0x528),DAT_011e86d8);
     }
     iVar6 = std::bad_alloc::ctor_dtor(iVar2,&DAT_011e86e0);
     if (*(int *)(param_1 + 0x528) != 0) {
@@ -12364,7 +12719,7 @@ void sr::srLight::vf23(int param_1)
              *(undefined1 *)(iVar7 + -1 + *(int *)(param_1 + 0x528));
       }
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*(undefined4 *)(param_1 + 0x528),DAT_011e86d8);
+      Mem_FreeOrRelease(*(undefined4 *)(param_1 + 0x528),DAT_011e86d8);
     }
     *(int *)(param_1 + 0x528) = iVar6;
     *(int *)(param_1 + 0x52c) = iVar2;
@@ -12382,11 +12737,12 @@ void sr::srLight::vf23(int param_1)
   if (puVar8 != *(uint **)(param_1 + 0x208)) {
     if ((int)puVar8 < 1) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*(undefined4 *)(param_1 + 0x204),DAT_011e86d8);
+      Mem_FreeOrRelease(*(undefined4 *)(param_1 + 0x204),DAT_011e86d8);
     }
     local_6658 = (undefined **)
-                 FUN_004665d0((uint)(ZEXT48(puVar8) * 0x18) |
-                              -(uint)((int)(ZEXT48(puVar8) * 0x18 >> 0x20) != 0),DAT_011e86e0);
+                 Mem_AllocWithTlsHeap
+                           ((uint)(ZEXT48(puVar8) * 0x18) |
+                            -(uint)((int)(ZEXT48(puVar8) * 0x18 >> 0x20) != 0),DAT_011e86e0);
     puVar10 = local_6658;
     puVar11 = puVar8;
     if (local_6658 == (undefined **)0x0) {
@@ -12420,7 +12776,7 @@ void sr::srLight::vf23(int param_1)
         } while (puVar11 != (uint *)0x0);
       }
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*(undefined4 *)(param_1 + 0x204),DAT_011e86d8);
+      Mem_FreeOrRelease(*(undefined4 *)(param_1 + 0x204),DAT_011e86d8);
     }
     *(undefined ***)(param_1 + 0x204) = local_6658;
     *(uint **)(param_1 + 0x208) = puVar8;
@@ -12445,11 +12801,12 @@ void sr::srLight::vf23(int param_1)
   if (uVar4 != *(uint *)(param_1 + 0x200)) {
     if ((int)uVar4 < 1) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*(undefined4 *)(param_1 + 0x1fc),DAT_011e86d8);
+      Mem_FreeOrRelease(*(undefined4 *)(param_1 + 0x1fc),DAT_011e86d8);
     }
-    local_665c = (uint *)FUN_004665d0((uint)((ulonglong)uVar4 * 0x80) |
-                                      -(uint)((int)((ulonglong)uVar4 * 0x80 >> 0x20) != 0),
-                                      DAT_011e86e0);
+    local_665c = (uint *)Mem_AllocWithTlsHeap
+                                   ((uint)((ulonglong)uVar4 * 0x80) |
+                                    -(uint)((int)((ulonglong)uVar4 * 0x80 >> 0x20) != 0),
+                                    DAT_011e86e0);
     if (local_665c == (uint *)0x0) {
       std::exception::exception((exception *)local_6634,&PTR_s_bad_allocation_010f2de0,1);
       local_6634[0] = std::bad_alloc::vftable;
@@ -12466,11 +12823,11 @@ void sr::srLight::vf23(int param_1)
         do {
           iVar2 = iVar2 + -0x80;
           uVar13 = uVar13 - 1;
-          FUN_0054c8c0(*(int *)(param_1 + 0x1fc) + iVar2);
+          Obj_CopyStateFromOther(*(int *)(param_1 + 0x1fc) + iVar2);
         } while (uVar13 != 0);
       }
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*(undefined4 *)(param_1 + 0x1fc),DAT_011e86d8);
+      Mem_FreeOrRelease(*(undefined4 *)(param_1 + 0x1fc),DAT_011e86d8);
     }
     *(uint **)(param_1 + 0x1fc) = local_665c;
     *(uint *)(param_1 + 0x200) = uVar4;
@@ -12479,7 +12836,7 @@ void sr::srLight::vf23(int param_1)
   if (0 < *(int *)(param_1 + 0x200)) {
     iVar6 = 0;
     do {
-      FUN_0054c8c0(*(int *)(in_ECX + 0x1fc) + iVar6);
+      Obj_CopyStateFromOther(*(int *)(in_ECX + 0x1fc) + iVar6);
       iVar2 = iVar2 + 1;
       iVar6 = iVar6 + 0x80;
     } while (iVar2 < *(int *)(param_1 + 0x200));
@@ -12490,15 +12847,15 @@ void sr::srLight::vf23(int param_1)
     if ((int)uVar4 < 1) {
       pvVar1 = *(void **)(param_1 + 500);
       if (pvVar1 != (void *)0x0) {
-        _eh_vector_destructor_iterator_(pvVar1,4,*(int *)((int)pvVar1 + -4),thunk_FUN_004020f0);
+        _eh_vector_destructor_iterator_(pvVar1,4,*(int *)((int)pvVar1 + -4),StrBuf_Release);
                     /* WARNING: Subroutine does not return */
-        FUN_00466680((int)pvVar1 + -4,DAT_011e86d8);
+        Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
       }
       *(undefined4 *)(param_1 + 500) = 0;
     }
     else {
       uVar13 = -(uint)((int)((ulonglong)uVar4 * 4 >> 0x20) != 0) | (uint)((ulonglong)uVar4 * 4);
-      puVar8 = (uint *)FUN_004665d0(-(uint)(0xfffffffb < uVar13) | uVar13 + 4,DAT_011e86e0);
+      puVar8 = (uint *)Mem_AllocWithTlsHeap(-(uint)(0xfffffffb < uVar13) | uVar13 + 4,DAT_011e86e0);
       if (puVar8 == (uint *)0x0) {
         std::exception::exception((exception *)local_6640,&PTR_s_bad_allocation_010f2de0,1);
         local_6640[0] = std::bad_alloc::vftable;
@@ -12508,7 +12865,7 @@ void sr::srLight::vf23(int param_1)
       *puVar8 = uVar4;
       local_665c = puVar8 + 1;
       _eh_vector_constructor_iterator_
-                (local_665c,4,uVar4,(_func_void_void_ptr *)&LAB_00410480,thunk_FUN_004020f0);
+                (local_665c,4,uVar4,(_func_void_void_ptr *)&LAB_00410480,StrBuf_Release);
       uVar13 = local_6650;
       if (*(int *)(param_1 + 500) != 0) {
         local_6650 = *(uint *)(param_1 + 0x1f8);
@@ -12522,7 +12879,7 @@ void sr::srLight::vf23(int param_1)
           if ((local_665c[uVar4] != 0) &&
              (LVar3 = InterlockedDecrement((LONG *)(local_665c[uVar4] - 4)), LVar3 == 0)) {
                     /* WARNING: Subroutine does not return */
-            FUN_00466680(local_665c[uVar4] - 4,DAT_011e86d8);
+            Mem_FreeOrRelease(local_665c[uVar4] - 4,DAT_011e86d8);
           }
           uVar13 = *(uint *)(iVar2 + uVar4 * 4);
           local_665c[uVar4] = uVar13;
@@ -12533,9 +12890,9 @@ void sr::srLight::vf23(int param_1)
         pvVar1 = *(void **)(param_1 + 500);
         uVar13 = 0;
         if (pvVar1 != (void *)0x0) {
-          _eh_vector_destructor_iterator_(pvVar1,4,*(int *)((int)pvVar1 + -4),thunk_FUN_004020f0);
+          _eh_vector_destructor_iterator_(pvVar1,4,*(int *)((int)pvVar1 + -4),StrBuf_Release);
                     /* WARNING: Subroutine does not return */
-          FUN_00466680((int)pvVar1 + -4,DAT_011e86d8);
+          Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
         }
       }
       local_6650 = uVar13;
@@ -12551,7 +12908,7 @@ void sr::srLight::vf23(int param_1)
       piVar12 = (int *)(*(int *)(param_1 + 500) + iVar6);
       if ((*piVar12 != 0) && (LVar3 = InterlockedDecrement((LONG *)(*piVar12 + -4)), LVar3 == 0)) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*piVar12 + -4,DAT_011e86d8);
+        Mem_FreeOrRelease(*piVar12 + -4,DAT_011e86d8);
       }
       iVar2 = *(int *)(iVar2 + iVar6);
       *piVar12 = iVar2;
@@ -12564,9 +12921,9 @@ void sr::srLight::vf23(int param_1)
   local_4 = 0xffffffff;
   local_6628 = Connect::ParamErrorBase::vftable;
   if (local_6624 != (void *)0x0) {
-    _eh_vector_destructor_iterator_(local_6624,4,*(int *)((int)local_6624 + -4),thunk_FUN_004020f0);
+    _eh_vector_destructor_iterator_(local_6624,4,*(int *)((int)local_6624 + -4),StrBuf_Release);
                     /* WARNING: Subroutine does not return */
-    FUN_00466680((int)local_6624 + -4,DAT_011e86d8);
+    Mem_FreeOrRelease((int)local_6624 + -4,DAT_011e86d8);
   }
   ExceptionList = local_c;
   __security_check_cookie(local_10 ^ (uint)&local_665c);
@@ -12594,7 +12951,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f2de0,1);
     local_18[0] = vftable;
@@ -12603,18 +12960,18 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"Elemental::Light");
+  WString_Assign(L"Elemental::Light");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01279b34,7,6,0x11,&DAT_00f283f8);
   *puVar1 = Connect::NodeClassData::vftable;
-  puVar1[8] = FUN_0054f090;
+  puVar1[8] = Light_Create;
   DAT_01279a78 = puVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -12633,7 +12990,7 @@ void Elemental::Light::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -12723,7 +13080,7 @@ void Elemental::Light::vf01(int *param_1,uint *param_2,int param_3)
   piStack_48 = (int *)FUN_0048dec0();
   puStack_4c = (uint *)param_1;
   pfStack_50 = (float *)0x54ff61;
-  FUN_00565a20();
+  Obj_CopyStateBlock();
   if (*(int *)(param_3 + 0xc) < 1) {
     piStack_48 = in_ECX + 0x54;
     iStack_44 = 4;
@@ -12757,7 +13114,7 @@ void Elemental::Light::vf01(int *param_1,uint *param_2,int param_3)
     piStack_7c = in_ECX + 0x130;
     piStack_80 = param_1;
     uStack_84 = 0x54fff6;
-    FUN_00490460();
+    Stream_ReadWString();
     piStack_80 = in_ECX + 0x98;
     piStack_7c = (int *)0x4;
     uStack_84 = 0x55000b;
@@ -12769,11 +13126,11 @@ void Elemental::Light::vf01(int *param_1,uint *param_2,int param_3)
     piStack_8c = in_ECX + 0x14a;
     piStack_90 = param_1;
     piStack_94 = (int *)0x55002a;
-    FUN_005487c0();
+    String_AssignResize();
     piStack_94 = in_ECX + 0x81;
     piStack_98 = param_1;
     uStack_9c = 0x550037;
-    FUN_0054c780();
+    Vector_DeserializeResize24();
     piStack_8c = (int *)0x10;
     piStack_90 = in_ECX + 0x68;
     piStack_94 = (int *)0x55004c;
@@ -12825,7 +13182,7 @@ void Elemental::Light::vf01(int *param_1,uint *param_2,int param_3)
     piStack_ec = in_ECX + 0x7f;
     piStack_f0 = param_1;
     uStack_f4 = 0x55011f;
-    FUN_0054e130();
+    Vector128_Resize();
     piStack_ec = (int *)0x4;
     piStack_f0 = in_ECX + 0x75;
     uStack_f4 = 0x550134;
@@ -12861,7 +13218,7 @@ void Elemental::Light::vf01(int *param_1,uint *param_2,int param_3)
     iStack_124 = 4;
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x74);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x7b,4);
-    FUN_00546a90();
+    Range_ComputeInvSpans();
     fVar2 = (float)in_ECX[0x5f];
     *pfVar1 = *pfVar1 * fVar2;
     in_ECX[0x5d] = (int)((float)in_ECX[0x5d] * fVar2);
@@ -12871,8 +13228,8 @@ void Elemental::Light::vf01(int *param_1,uint *param_2,int param_3)
     in_ECX[0x61] = in_ECX[0x5d];
     in_ECX[0x62] = in_ECX[0x5e];
     in_ECX[99] = in_ECX[0x5f];
-    FUN_0054c950(in_ECX + 0x14e,param_3);
-    FUN_0054ca00(in_ECX + 0x150,param_3);
+    TestNode_ReleaseAndSetKey(in_ECX + 0x14e,param_3);
+    Obj_SetHandleAndNotify_0054ca00(in_ECX + 0x150,param_3);
     FUN_0054cab0(in_ECX + 0x152,param_3);
     FUN_0054cb60(in_ECX + 0x154,param_3);
     in_ECX[0x21] = in_ECX[0x21] & 0xffffffefU | 8;
@@ -12887,7 +13244,7 @@ void Elemental::Light::vf01(int *param_1,uint *param_2,int param_3)
                          (float)in_ECX[0x29] * (float)in_ECX[0x49] +
                          (float)in_ECX[0x2c] * (float)in_ECX[0x4a] + (float)in_ECX[0x2f]);
     in_ECX[0x13] = in_ECX[0x4b];
-    FUN_00468cc0(in_ECX + 0x24);
+    Matrix3x3_ToQuaternion(in_ECX + 0x24);
     in_ECX[0x14] = (int)(((float)in_ECX[0x4f] * (float)piStack_110 +
                           fStack_104 * (float)in_ECX[0x4c] + (float)in_ECX[0x4e] * fStack_10c) -
                         (float)in_ECX[0x4d] * fStack_108);
@@ -12920,7 +13277,7 @@ void Elemental::Light::vf01(int *param_1,uint *param_2,int param_3)
         *puVar5 = 4;
         puVar5 = puVar5 + 1;
         _eh_vector_constructor_iterator_
-                  (puVar5,4,iStack_124,(_func_void_void_ptr *)&LAB_00410480,thunk_FUN_004020f0);
+                  (puVar5,4,iStack_124,(_func_void_void_ptr *)&LAB_00410480,StrBuf_Release);
       }
       if (in_ECX[0x7d] != 0) {
         iVar9 = iStack_11c;
@@ -12935,7 +13292,7 @@ void Elemental::Light::vf01(int *param_1,uint *param_2,int param_3)
             if ((puVar5[iVar6] != 0) &&
                (LVar8 = InterlockedDecrement((LONG *)(puVar5[iVar6] + -4)), LVar8 == 0)) {
                     /* WARNING: Subroutine does not return */
-              FUN_00466680(puVar5[iVar6] + -4,DAT_011e86d8);
+              Mem_FreeOrRelease(puVar5[iVar6] + -4,DAT_011e86d8);
             }
             iVar3 = *piVar7;
             puVar5[iVar6] = iVar3;
@@ -12946,9 +13303,9 @@ void Elemental::Light::vf01(int *param_1,uint *param_2,int param_3)
         }
         pvVar4 = (void *)in_ECX[0x7d];
         if (pvVar4 != (void *)0x0) {
-          _eh_vector_destructor_iterator_(pvVar4,4,*(int *)((int)pvVar4 + -4),thunk_FUN_004020f0);
+          _eh_vector_destructor_iterator_(pvVar4,4,*(int *)((int)pvVar4 + -4),StrBuf_Release);
                     /* WARNING: Subroutine does not return */
-          FUN_00466680((int)pvVar4 + -4,DAT_011e86d8);
+          Mem_FreeOrRelease((int)pvVar4 + -4,DAT_011e86d8);
         }
       }
       in_ECX[0x7d] = (int)puVar5;
@@ -12956,11 +13313,11 @@ void Elemental::Light::vf01(int *param_1,uint *param_2,int param_3)
     }
     iVar9 = 0;
     do {
-      FUN_00490460(param_1,in_ECX[0x7d] + iVar9 * 4);
+      Stream_ReadWString(param_1,in_ECX[0x7d] + iVar9 * 4);
       iVar9 = iVar9 + 1;
     } while (iVar9 < 4);
-    FUN_00490460(param_1,in_ECX + 0x131);
-    FUN_00490460(param_1,in_ECX + 0x132);
+    Stream_ReadWString(param_1,in_ECX + 0x131);
+    Stream_ReadWString(param_1,in_ECX + 0x132);
     if (&UNK_00efffff < (undefined *)(*param_2 & 0xfff00000)) {
       (**(code **)(*param_1 + 0x18))(in_ECX + 0x144,0x10);
     }
@@ -13081,7 +13438,7 @@ void Elemental::Light::vf02(int *param_1,int param_2)
     iStack_48 = in_ECX + 0x4c0;
     piStack_4c = param_1;
     uStack_50 = 0x550929;
-    FUN_004904b0();
+    Archive_WriteWString();
     iStack_48 = 4;
     piStack_4c = (int *)(in_ECX + 0x260);
     uStack_50 = 0x55093e;
@@ -13093,7 +13450,7 @@ void Elemental::Light::vf02(int *param_1,int param_2)
     iStack_58 = in_ECX + 0x528;
     piStack_5c = param_1;
     iStack_60 = 0x55095d;
-    FUN_00548870();
+    Archive_WriteVectorBytes_00548870();
     iStack_60 = in_ECX + 0x204;
     piStack_64 = param_1;
     uStack_68 = 0x55096a;
@@ -13149,7 +13506,7 @@ void Elemental::Light::vf02(int *param_1,int param_2)
     iStack_b8 = in_ECX + 0x1fc;
     piStack_bc = param_1;
     uStack_c0 = 0x550a52;
-    FUN_0054e2e0();
+    Serialize_WriteBlockArray();
     iStack_b8 = 4;
     piStack_bc = (int *)(in_ECX + 0x1d4);
     uStack_c0 = 0x550a67;
@@ -13186,11 +13543,11 @@ void Elemental::Light::vf02(int *param_1,int param_2)
     (**(code **)(*param_1 + 0x1c))(&uStack_f0,4);
     iVar1 = 0;
     do {
-      FUN_004904b0(param_1,*(int *)(in_ECX + 500) + iVar1 * 4);
+      Archive_WriteWString(param_1,*(int *)(in_ECX + 500) + iVar1 * 4);
       iVar1 = iVar1 + 1;
     } while (iVar1 < 4);
-    FUN_004904b0(param_1,in_ECX + 0x4c4);
-    FUN_004904b0(param_1,in_ECX + 0x4c8);
+    Archive_WriteWString(param_1,in_ECX + 0x4c4);
+    Archive_WriteWString(param_1,in_ECX + 0x4c8);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x510,0x10);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x1f0,4);
   }
@@ -13199,9 +13556,11 @@ void Elemental::Light::vf02(int *param_1,int param_2)
 
 
 
-// 00550ba0  FUN_00550ba0
+// 00550ba0  Cleanup_DeleteGlobalObj_1279ac4
 
-void FUN_00550ba0(void)
+/* AI name (med): deletes global via vtable then nulls */
+
+void Cleanup_DeleteGlobalObj_1279ac4(void)
 
 {
   if (DAT_01279ac4 != (undefined4 *)0x0) {
@@ -13250,7 +13609,7 @@ void Elemental::EnvMap::ctor_dtor(undefined4 param_1)
 {
   undefined4 *in_ECX;
   
-  FUN_00565850(param_1);
+  Transform_ResetDefaults(param_1);
   *in_ECX = vftable;
   in_ECX[0x55] = 0;
   in_ECX[0x56] = 0;
@@ -13287,12 +13646,12 @@ void Elemental::EnvMap::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(in_ECX[0x58] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(in_ECX[0x58] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(in_ECX[0x58] + -4,DAT_011e86d8);
     }
   }
-  thunk_FUN_00402cf0(uVar1);
+  TableRef_ReleaseEntry(uVar1);
   local_4 = 0xffffffff;
-  FUN_00565ae0();
+  Class_ReleaseTableEntry();
   ExceptionList = local_c;
   return;
 }
@@ -13310,7 +13669,7 @@ void Elemental::EnvMap::vf01(int *param_1,undefined4 param_2,int param_3)
   
   iVar2 = param_3;
   uVar1 = FUN_0048dec0(param_2,DAT_01279ac4);
-  FUN_00565a20(param_1,uVar1,iVar2);
+  Obj_CopyStateBlock(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x150,4);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x158,8);
@@ -13332,16 +13691,18 @@ void Elemental::EnvMap::vf02(int *param_1,int param_2)
   if (*(int *)(param_2 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x150,4);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x158,8);
-    FUN_004903a0(param_1,in_ECX + 0x160);
+    Stream_WriteString(param_1,in_ECX + 0x160);
   }
   return;
 }
 
 
 
-// 00550dc0  FUN_00550dc0
+// 00550dc0  EnvMap_CreateIfAlloc
 
-undefined4 FUN_00550dc0(undefined4 param_1)
+/* AI name (med): allocates 0x170 bytes, constructs EnvMap */
+
+undefined4 EnvMap_CreateIfAlloc(undefined4 param_1)
 
 {
   int iVar1;
@@ -13376,7 +13737,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f2e20,1);
     local_18[0] = vftable;
@@ -13385,18 +13746,18 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"Elemental::EnvMap");
+  WString_Assign(L"Elemental::EnvMap");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01279b34,7,0x5d,1,&DAT_00f28520);
   *puVar1 = Connect::NodeClassData::vftable;
-  puVar1[8] = FUN_00550dc0;
+  puVar1[8] = EnvMap_CreateIfAlloc;
   DAT_01279ac4 = puVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -13415,16 +13776,18 @@ void Elemental::EnvMap::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
 
 
 
-// 00550f20  FUN_00550f20
+// 00550f20  Obj_CopyStateFrom
 
-void FUN_00550f20(int param_1)
+/* AI name (med): Copies fields and sub-objects from another instance */
+
+void Obj_CopyStateFrom(int param_1)
 
 {
   int iVar1;
@@ -13444,8 +13807,8 @@ void FUN_00550f20(int param_1)
   *(undefined4 *)(in_ECX + 0x144) = *(undefined4 *)(param_1 + 0x144);
   *(undefined4 *)(in_ECX + 0x148) = *(undefined4 *)(param_1 + 0x148);
   *(undefined4 *)(in_ECX + 0x10) = *(undefined4 *)(param_1 + 0x10);
-  FUN_00514b80(param_1 + 0x90);
-  FUN_00548a10(in_ECX + 0x90);
+  Mat3x4_CopyFromBlock(param_1 + 0x90);
+  Obj_SetTransform2x12(in_ECX + 0x90);
   *(undefined4 *)(in_ECX + 0x40) = *(undefined4 *)(param_1 + 0x40);
   *(undefined4 *)(in_ECX + 0x44) = *(undefined4 *)(param_1 + 0x44);
   *(undefined4 *)(in_ECX + 0x48) = *(undefined4 *)(param_1 + 0x48);
@@ -13464,7 +13827,7 @@ void FUN_00550f20(int param_1)
     LVar2 = InterlockedDecrement((LONG *)(*(int *)(in_ECX + 0x160) + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*(int *)(in_ECX + 0x160) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(*(int *)(in_ECX + 0x160) + -4,DAT_011e86d8);
     }
   }
   iVar1 = *(int *)(param_1 + 0x160);
@@ -13478,6 +13841,8 @@ void FUN_00550f20(int param_1)
 
 
 // 005511a0  FUN_005511a0
+
+/* AI guess (low): Class_RegisterSlotCounter - helper call, increments counter */
 
 int FUN_005511a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
@@ -13493,13 +13858,15 @@ int FUN_005511a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefi
     *(undefined2 *)(in_ECX + 8) = (undefined2)param_4;
   }
   *(short *)(in_ECX + 10) = *(short *)(in_ECX + 10) + 1;
-  FUN_0057f7c0(param_1,param_3);
+  Table_IndexToPtr16(param_1,param_3);
   return iVar1;
 }
 
 
 
 // 00551260  FUN_00551260
+
+/* AI guess (low): Table_RegisterEntry - Registers entry in table and increments count */
 
 int FUN_00551260(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
@@ -13515,13 +13882,15 @@ int FUN_00551260(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefi
     *(undefined2 *)(in_ECX + 8) = (undefined2)param_4;
   }
   *(short *)(in_ECX + 10) = *(short *)(in_ECX + 10) + 1;
-  FUN_0057f740(param_1,param_3);
+  Calc_OffsetFromIndex(param_1,param_3);
   return iVar1;
 }
 
 
 
 // 005512c0  FUN_005512c0
+
+/* AI guess (low): Unk_CallsPair_005512c0 - Calls two helpers, no strings */
 
 int FUN_005512c0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
@@ -13537,7 +13906,7 @@ int FUN_005512c0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefi
     *(undefined2 *)(in_ECX + 8) = (undefined2)param_4;
   }
   *(short *)(in_ECX + 10) = *(short *)(in_ECX + 10) + 1;
-  FUN_0057f780(param_1,param_3);
+  Table_GetEntryPointerB(param_1,param_3);
   return iVar1;
 }
 
@@ -13557,9 +13926,11 @@ void Elemental::DrawCommand::vf00(void)
 
 
 
-// 00551430  FUN_00551430
+// 00551430  Table_BinarySearchKey
 
-undefined4 FUN_00551430(int param_1,ushort param_2,int param_3)
+/* AI name (high): binary search over key/value pairs */
+
+undefined4 Table_BinarySearchKey(int param_1,ushort param_2,int param_3)
 
 {
   uint uVar1;
@@ -13588,9 +13959,11 @@ undefined4 FUN_00551430(int param_1,ushort param_2,int param_3)
 
 
 
-// 00551710  FUN_00551710
+// 00551710  Ctor_CopyFromSource
 
-void FUN_00551710(int param_1,int param_2)
+/* AI name (med): copies fields from source or defaults */
+
+void Ctor_CopyFromSource(int param_1,int param_2)
 
 {
   int in_ECX;
@@ -13630,9 +14003,11 @@ void FUN_00551710(int param_1,int param_2)
 
 
 
-// 005518d0  FUN_005518d0
+// 005518d0  Check_ConsumePendingFlag
 
-undefined1 FUN_005518d0(void)
+/* AI name (med): returns true when count set, clears global flag */
+
+undefined1 Check_ConsumePendingFlag(void)
 
 {
   int in_ECX;
@@ -13647,6 +14022,8 @@ undefined1 FUN_005518d0(void)
 
 
 // 005518f0  FUN_005518f0
+
+/* AI guess (low): Obj_AnyEntryValid - Loops child entries checking validity helper */
 
 undefined4 FUN_005518f0(void)
 
@@ -13681,9 +14058,11 @@ undefined4 FUN_005518f0(void)
 
 
 
-// 00551950  FUN_00551950
+// 00551950  Sphere_IntersectsList
 
-undefined4 FUN_00551950(float *param_1)
+/* AI name (med): tests point against list of sphere records */
+
+undefined4 Sphere_IntersectsList(float *param_1)
 
 {
   int *piVar1;
@@ -13717,9 +14096,11 @@ undefined4 FUN_00551950(float *param_1)
 
 
 
-// 00551b60  FUN_00551b60
+// 00551b60  Math_Mat4x3Multiply_00551b60
 
-void FUN_00551b60(float *param_1,float *param_2,float *param_3)
+/* AI name (med): unrolled 4x3 float matrix multiply */
+
+void Math_Mat4x3Multiply_00551b60(float *param_1,float *param_2,float *param_3)
 
 {
   float fVar1;
@@ -13820,9 +14201,11 @@ void FUN_00551b60(float *param_1,float *param_2,float *param_3)
 
 
 
-// 00551f10  FUN_00551f10
+// 00551f10  Mat44_Multiply
 
-undefined4 FUN_00551f10(undefined4 param_1,float *param_2,float *param_3)
+/* AI name (high): multiplies two 4x4 float matrices */
+
+undefined4 Mat44_Multiply(undefined4 param_1,float *param_2,float *param_3)
 
 {
   float fVar1;
@@ -13891,15 +14274,17 @@ undefined4 FUN_00551f10(undefined4 param_1,float *param_2,float *param_3)
   local_34 = fVar13 * fVar2 + fVar14 * fVar5 + fVar15 * fVar9;
   local_24 = fVar13 * fVar10 + fVar14 * fVar11 + fVar15 * fVar12;
   local_14 = fVar13 * fVar7 + fVar14 * fVar8 + fVar15 * fVar6 + param_3[0xf];
-  thunk_FUN_004027b0(&local_50);
+  Matrix4_CopyFrom(&local_50);
   return param_1;
 }
 
 
 
-// 005523d0  FUN_005523d0
+// 005523d0  Lookup_IndexByShortId
 
-uint FUN_005523d0(int param_1,undefined4 param_2)
+/* AI name (med): recursive table search for short id */
+
+uint Lookup_IndexByShortId(int param_1,undefined4 param_2)
 
 {
   ushort uVar1;
@@ -13911,8 +14296,9 @@ uint FUN_005523d0(int param_1,undefined4 param_2)
     if (*(int *)(in_ECX + 0x28) < 1) {
       return 0xffffffff;
     }
-    uVar2 = FUN_00551430(*(int *)(param_1 + 0x284) + *(int *)(in_ECX + 0x24) * 8,param_2,
-                         *(int *)(in_ECX + 0x28));
+    uVar2 = Table_BinarySearchKey
+                      (*(int *)(param_1 + 0x284) + *(int *)(in_ECX + 0x24) * 8,param_2,
+                       *(int *)(in_ECX + 0x28));
     return uVar2;
   }
   if (*(short *)(in_ECX + 10) != 0) {
@@ -13933,15 +14319,17 @@ uint FUN_005523d0(int param_1,undefined4 param_2)
   if (*(int *)(in_ECX + 4) == 0) {
     return 0xffffffff;
   }
-  uVar2 = FUN_005523d0(param_1,param_2);
+  uVar2 = Lookup_IndexByShortId(param_1,param_2);
   return uVar2;
 }
 
 
 
-// 00552480  FUN_00552480
+// 00552480  Class_AppendIndexCount
 
-int FUN_00552480(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+/* AI name (med): adds entry, sets first index, increments count */
+
+int Class_AppendIndexCount(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -13955,13 +14343,15 @@ int FUN_00552480(undefined4 param_1,undefined4 param_2,undefined4 param_3)
     *(undefined2 *)(in_ECX + 8) = (undefined2)param_2;
   }
   *(short *)(in_ECX + 10) = *(short *)(in_ECX + 10) + 1;
-  FUN_00514b80(param_3);
+  Mat3x4_CopyFromBlock(param_3);
   return iVar1;
 }
 
 
 
 // 005524f0  FUN_005524f0
+
+/* AI guess (low): Counter_AddEntryWithFirst - increments short counter, stores first key */
 
 int FUN_005524f0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
@@ -13977,120 +14367,17 @@ int FUN_005524f0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
     *(undefined2 *)(in_ECX + 8) = (undefined2)param_2;
   }
   *(short *)(in_ECX + 10) = *(short *)(in_ECX + 10) + 1;
-  FUN_005406c0(param_3);
+  Struct64_CopyFields(param_3);
   return iVar1;
 }
 
 
 
-// 00552560  FUN_00552560
+// 00552560  Pool_AllocSlotAndCopy
 
-ushort * FUN_00552560(int param_1,undefined4 param_2,undefined4 *param_3)
+/* AI name (med): Allocates slot, copies 16-byte item into it */
 
-{
-  ushort *puVar1;
-  int in_ECX;
-  undefined4 *puVar2;
-  
-  puVar1 = (ushort *)FUN_00558880(&param_2,param_2,6,1);
-  if (puVar1 == (ushort *)0x0) {
-    return (ushort *)0x0;
-  }
-  if (*(short *)(in_ECX + 10) == 0) {
-    *(undefined2 *)(in_ECX + 8) = (undefined2)param_2;
-  }
-  *(short *)(in_ECX + 10) = *(short *)(in_ECX + 10) + 1;
-  puVar2 = (undefined4 *)((uint)*puVar1 * 0x10 + *(int *)(param_1 + 0x264));
-  *puVar2 = *param_3;
-  puVar2[1] = param_3[1];
-  puVar2[2] = param_3[2];
-  puVar2[3] = param_3[3];
-  return puVar1;
-}
-
-
-
-// 005525d0  FUN_005525d0
-
-ushort * FUN_005525d0(int param_1,undefined4 param_2,undefined4 *param_3)
-
-{
-  ushort *puVar1;
-  int in_ECX;
-  undefined4 *puVar2;
-  
-  puVar1 = (ushort *)FUN_00558880(&param_2,param_2,4,1);
-  if (puVar1 == (ushort *)0x0) {
-    return (ushort *)0x0;
-  }
-  if (*(short *)(in_ECX + 10) == 0) {
-    *(undefined2 *)(in_ECX + 8) = (undefined2)param_2;
-  }
-  *(short *)(in_ECX + 10) = *(short *)(in_ECX + 10) + 1;
-  puVar2 = (undefined4 *)((uint)*puVar1 * 0x10 + *(int *)(param_1 + 0x264));
-  *puVar2 = *param_3;
-  puVar2[1] = param_3[1];
-  puVar2[2] = param_3[2];
-  puVar2[3] = param_3[3];
-  return puVar1;
-}
-
-
-
-// 00552640  FUN_00552640
-
-ushort * FUN_00552640(int param_1,undefined4 param_2,undefined4 *param_3)
-
-{
-  ushort *puVar1;
-  int in_ECX;
-  undefined4 *puVar2;
-  
-  puVar1 = (ushort *)FUN_00558880(&param_2,param_2,4,1);
-  if (puVar1 == (ushort *)0x0) {
-    return (ushort *)0x0;
-  }
-  if (*(short *)(in_ECX + 10) == 0) {
-    *(undefined2 *)(in_ECX + 8) = (undefined2)param_2;
-  }
-  *(short *)(in_ECX + 10) = *(short *)(in_ECX + 10) + 1;
-  puVar2 = (undefined4 *)((uint)*puVar1 * 0x10 + *(int *)(param_1 + 0x264));
-  *puVar2 = *param_3;
-  puVar2[1] = param_3[1];
-  puVar2[2] = param_3[2];
-  return puVar1;
-}
-
-
-
-// 00552720  FUN_00552720
-
-ushort * FUN_00552720(int param_1,undefined4 param_2,undefined4 *param_3)
-
-{
-  ushort *puVar1;
-  int in_ECX;
-  undefined4 *puVar2;
-  
-  puVar1 = (ushort *)FUN_00558880(&param_2,param_2,4,1);
-  if (puVar1 == (ushort *)0x0) {
-    return (ushort *)0x0;
-  }
-  if (*(short *)(in_ECX + 10) == 0) {
-    *(undefined2 *)(in_ECX + 8) = (undefined2)param_2;
-  }
-  *(short *)(in_ECX + 10) = *(short *)(in_ECX + 10) + 1;
-  puVar2 = (undefined4 *)((uint)*puVar1 * 0x10 + *(int *)(param_1 + 0x264));
-  *puVar2 = *param_3;
-  puVar2[1] = param_3[1];
-  return puVar1;
-}
-
-
-
-// 00552900  FUN_00552900
-
-ushort * FUN_00552900(int param_1,undefined4 param_2,undefined4 *param_3)
+ushort * Pool_AllocSlotAndCopy(int param_1,undefined4 param_2,undefined4 *param_3)
 
 {
   ushort *puVar1;
@@ -14115,9 +14402,124 @@ ushort * FUN_00552900(int param_1,undefined4 param_2,undefined4 *param_3)
 
 
 
-// 00552a50  FUN_00552a50
+// 005525d0  Table_AllocEntry16
 
-ushort * FUN_00552a50(int param_1,undefined4 param_2,undefined4 param_3)
+/* AI name (med): allocates handle, stores 16-byte record in table */
+
+ushort * Table_AllocEntry16(int param_1,undefined4 param_2,undefined4 *param_3)
+
+{
+  ushort *puVar1;
+  int in_ECX;
+  undefined4 *puVar2;
+  
+  puVar1 = (ushort *)FUN_00558880(&param_2,param_2,4,1);
+  if (puVar1 == (ushort *)0x0) {
+    return (ushort *)0x0;
+  }
+  if (*(short *)(in_ECX + 10) == 0) {
+    *(undefined2 *)(in_ECX + 8) = (undefined2)param_2;
+  }
+  *(short *)(in_ECX + 10) = *(short *)(in_ECX + 10) + 1;
+  puVar2 = (undefined4 *)((uint)*puVar1 * 0x10 + *(int *)(param_1 + 0x264));
+  *puVar2 = *param_3;
+  puVar2[1] = param_3[1];
+  puVar2[2] = param_3[2];
+  puVar2[3] = param_3[3];
+  return puVar1;
+}
+
+
+
+// 00552640  Pool_AllocCopy16
+
+/* AI name (med): Allocates 16-byte slot and copies value */
+
+ushort * Pool_AllocCopy16(int param_1,undefined4 param_2,undefined4 *param_3)
+
+{
+  ushort *puVar1;
+  int in_ECX;
+  undefined4 *puVar2;
+  
+  puVar1 = (ushort *)FUN_00558880(&param_2,param_2,4,1);
+  if (puVar1 == (ushort *)0x0) {
+    return (ushort *)0x0;
+  }
+  if (*(short *)(in_ECX + 10) == 0) {
+    *(undefined2 *)(in_ECX + 8) = (undefined2)param_2;
+  }
+  *(short *)(in_ECX + 10) = *(short *)(in_ECX + 10) + 1;
+  puVar2 = (undefined4 *)((uint)*puVar1 * 0x10 + *(int *)(param_1 + 0x264));
+  *puVar2 = *param_3;
+  puVar2[1] = param_3[1];
+  puVar2[2] = param_3[2];
+  return puVar1;
+}
+
+
+
+// 00552720  Pool_AllocAndCopy16
+
+/* AI name (med): allocates pool entry, copies 16 bytes */
+
+ushort * Pool_AllocAndCopy16(int param_1,undefined4 param_2,undefined4 *param_3)
+
+{
+  ushort *puVar1;
+  int in_ECX;
+  undefined4 *puVar2;
+  
+  puVar1 = (ushort *)FUN_00558880(&param_2,param_2,4,1);
+  if (puVar1 == (ushort *)0x0) {
+    return (ushort *)0x0;
+  }
+  if (*(short *)(in_ECX + 10) == 0) {
+    *(undefined2 *)(in_ECX + 8) = (undefined2)param_2;
+  }
+  *(short *)(in_ECX + 10) = *(short *)(in_ECX + 10) + 1;
+  puVar2 = (undefined4 *)((uint)*puVar1 * 0x10 + *(int *)(param_1 + 0x264));
+  *puVar2 = *param_3;
+  puVar2[1] = param_3[1];
+  return puVar1;
+}
+
+
+
+// 00552900  Slots_AddTaggedEntry16
+
+/* AI name (med): Allocates slot, copies 16-byte entry, increments count */
+
+ushort * Slots_AddTaggedEntry16(int param_1,undefined4 param_2,undefined4 *param_3)
+
+{
+  ushort *puVar1;
+  int in_ECX;
+  undefined4 *puVar2;
+  
+  puVar1 = (ushort *)FUN_00558880(&param_2,param_2,6,1);
+  if (puVar1 == (ushort *)0x0) {
+    return (ushort *)0x0;
+  }
+  if (*(short *)(in_ECX + 10) == 0) {
+    *(undefined2 *)(in_ECX + 8) = (undefined2)param_2;
+  }
+  *(short *)(in_ECX + 10) = *(short *)(in_ECX + 10) + 1;
+  puVar2 = (undefined4 *)((uint)*puVar1 * 0x10 + *(int *)(param_1 + 0x264));
+  *puVar2 = *param_3;
+  puVar2[1] = param_3[1];
+  puVar2[2] = param_3[2];
+  puVar2[3] = param_3[3];
+  return puVar1;
+}
+
+
+
+// 00552a50  Table_AppendEntry
+
+/* AI name (med): allocates entry, sets count, stores value at index */
+
+ushort * Table_AppendEntry(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   ushort *puVar1;
@@ -14137,9 +14539,11 @@ ushort * FUN_00552a50(int param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00552ab0  FUN_00552ab0
+// 00552ab0  Slots_AddDwordEntry
 
-ushort * FUN_00552ab0(int param_1,undefined4 param_2,undefined4 param_3)
+/* AI name (med): Allocates slot, stores dword entry, increments count */
+
+ushort * Slots_AddDwordEntry(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   ushort *puVar1;
@@ -14161,6 +14565,8 @@ ushort * FUN_00552ab0(int param_1,undefined4 param_2,undefined4 param_3)
 
 // 00552b10  FUN_00552b10
 
+/* AI guess (low): Unk_IndexAlloc_00552b10 - Table index allocation helper */
+
 ushort * FUN_00552b10(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
@@ -14181,9 +14587,11 @@ ushort * FUN_00552b10(int param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00552b70  FUN_00552b70
+// 00552b70  StringTable_AddWide
 
-ushort * FUN_00552b70(int param_1,undefined4 param_2,wchar_t *param_3)
+/* AI name (med): allocates slot and copies wide string */
+
+ushort * StringTable_AddWide(int param_1,undefined4 param_2,wchar_t *param_3)
 
 {
   wchar_t *_Src;
@@ -14212,9 +14620,11 @@ ushort * FUN_00552b70(int param_1,undefined4 param_2,wchar_t *param_3)
 
 
 
-// 00552c00  FUN_00552c00
+// 00552c00  Pool_AllocAndCopy64
 
-ushort * FUN_00552c00(int param_1,undefined4 param_2,void *param_3)
+/* AI name (med): Allocates slot, copies 64-byte record into table */
+
+ushort * Pool_AllocAndCopy64(int param_1,undefined4 param_2,void *param_3)
 
 {
   ushort *puVar1;
@@ -14234,9 +14644,11 @@ ushort * FUN_00552c00(int param_1,undefined4 param_2,void *param_3)
 
 
 
-// 00552c70  FUN_00552c70
+// 00552c70  Pool_AllocAndCopy16
 
-ushort * FUN_00552c70(int param_1,undefined4 param_2,void *param_3,rsize_t param_4)
+/* AI name (med): allocates 16-byte slot and copies data in */
+
+ushort * Pool_AllocAndCopy16(int param_1,undefined4 param_2,void *param_3,rsize_t param_4)
 
 {
   rsize_t _DstSize;
@@ -14258,9 +14670,11 @@ ushort * FUN_00552c70(int param_1,undefined4 param_2,void *param_3,rsize_t param
 
 
 
-// 00552ce0  FUN_00552ce0
+// 00552ce0  Pool_AllocAndCopyRecords
 
-ushort * FUN_00552ce0(int param_1,undefined4 param_2,void *param_3,int param_4)
+/* AI name (med): allocates pool slots, copies 0x30-byte records */
+
+ushort * Pool_AllocAndCopyRecords(int param_1,undefined4 param_2,void *param_3,int param_4)
 
 {
   int iVar1;
@@ -14283,9 +14697,11 @@ ushort * FUN_00552ce0(int param_1,undefined4 param_2,void *param_3,int param_4)
 
 
 
-// 00552e60  FUN_00552e60
+// 00552e60  Pool_AllocAndCopyBlock
 
-ushort * FUN_00552e60(int param_1,undefined4 param_2,void *param_3,int param_4)
+/* AI name (med): allocates pool block and copies data into buffer */
+
+ushort * Pool_AllocAndCopyBlock(int param_1,undefined4 param_2,void *param_3,int param_4)
 
 {
   int iVar1;
@@ -14308,9 +14724,11 @@ ushort * FUN_00552e60(int param_1,undefined4 param_2,void *param_3,int param_4)
 
 
 
-// 00552ee0  FUN_00552ee0
+// 00552ee0  Table_AppendRecord
 
-ushort * FUN_00552ee0(int param_1,undefined4 param_2,void *param_3,int param_4)
+/* AI name (med): allocates table index and copies record data */
+
+ushort * Table_AppendRecord(int param_1,undefined4 param_2,void *param_3,int param_4)
 
 {
   int iVar1;
@@ -14332,9 +14750,11 @@ ushort * FUN_00552ee0(int param_1,undefined4 param_2,void *param_3,int param_4)
 
 
 
-// 00552f60  FUN_00552f60
+// 00552f60  Mem_CopySafe
 
-ushort * FUN_00552f60(int param_1,undefined4 param_2,void *param_3,int param_4)
+/* AI name (med): memcpy_s copy via helper with size */
+
+ushort * Mem_CopySafe(int param_1,undefined4 param_2,void *param_3,int param_4)
 
 {
   int iVar1;
@@ -14358,13 +14778,15 @@ ushort * FUN_00552f60(int param_1,undefined4 param_2,void *param_3,int param_4)
 
 // 00553040  FUN_00553040
 
+/* AI guess (low): Obj_StoreLookupResult - stores result of lookup call */
+
 void FUN_00553040(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 uVar1;
   int in_ECX;
   
-  uVar1 = FUN_00552480(param_1,0,param_2);
+  uVar1 = Class_AppendIndexCount(param_1,0,param_2);
   *(undefined4 *)(in_ECX + 0x10) = uVar1;
   return;
 }
@@ -14373,13 +14795,15 @@ void FUN_00553040(undefined4 param_1,undefined4 param_2)
 
 // 00553060  FUN_00553060
 
+/* AI guess (low): Obj_SetFieldFromCall0x14 - stores helper result into field at 0x14 */
+
 void FUN_00553060(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 uVar1;
   int in_ECX;
   
-  uVar1 = FUN_00552480(param_1,1,param_2);
+  uVar1 = Class_AppendIndexCount(param_1,1,param_2);
   *(undefined4 *)(in_ECX + 0x14) = uVar1;
   return;
 }
@@ -14387,6 +14811,8 @@ void FUN_00553060(undefined4 param_1,undefined4 param_2)
 
 
 // 00553080  FUN_00553080
+
+/* AI guess (low): Wrap_Call_005524f0 - Thin wrapper around one helper */
 
 void FUN_00553080(undefined4 param_1,undefined4 param_2)
 
@@ -14402,6 +14828,8 @@ void FUN_00553080(undefined4 param_1,undefined4 param_2)
 
 
 // 005530a0  FUN_005530a0
+
+/* AI guess (low): Track_ComputeKeyframePose - interpolates keyframe floats via pose lookup */
 
 undefined4 FUN_005530a0(int param_1,undefined4 param_2,int param_3)
 
@@ -14434,7 +14862,7 @@ undefined4 FUN_005530a0(int param_1,undefined4 param_2,int param_3)
   float local_18;
   float local_14;
   
-  iVar9 = FUN_00552480(param_1,0,param_2);
+  iVar9 = Class_AppendIndexCount(param_1,0,param_2);
   *(int *)(in_ECX + 0x10) = iVar9;
   if (iVar9 == 0) {
     return 0;
@@ -14487,9 +14915,11 @@ undefined4 FUN_005530a0(int param_1,undefined4 param_2,int param_3)
 
 
 
-// 005535c0  FUN_005535c0
+// 005535c0  Mat4_TransformAndClip
 
-undefined4 FUN_005535c0(int param_1,int param_2)
+/* AI name (med): Transforms point by 4x4 matrix, then calls clip helper */
+
+undefined4 Mat4_TransformAndClip(int param_1,int param_2)
 
 {
   float fVar1;
@@ -14569,9 +14999,11 @@ undefined4 FUN_005535c0(int param_1,int param_2)
 
 
 
-// 00553ab0  FUN_00553ab0
+// 00553ab0  Buf_GrowAndCopy
 
-void FUN_00553ab0(int param_1)
+/* AI name (med): Grows buffer with memcpy of previous contents */
+
+void Buf_GrowAndCopy(int param_1)
 
 {
   void *_Dst;
@@ -14616,7 +15048,7 @@ void FUN_00553ab0(int param_1)
     if (uVar7 != *(uint *)(param_1 + 0x288)) {
       if ((int)uVar7 < 1) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(param_1 + 0x284),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(param_1 + 0x284),DAT_011e86d8);
       }
       iVar2 = std::bad_alloc::ctor_dtor
                         (-(uint)((int)((ulonglong)uVar7 * 8 >> 0x20) != 0) |
@@ -14634,7 +15066,7 @@ void FUN_00553ab0(int param_1)
           iVar6 = iVar3;
         }
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(param_1 + 0x284),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(param_1 + 0x284),DAT_011e86d8);
       }
       *(int *)(param_1 + 0x284) = iVar2;
       *(uint *)(param_1 + 0x288) = uVar7;
@@ -14699,7 +15131,7 @@ LAB_00553c92:
     if (uVar7 != *(uint *)(param_1 + 0x288)) {
       if ((int)uVar7 < 1) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(param_1 + 0x284),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(param_1 + 0x284),DAT_011e86d8);
       }
       iVar2 = std::bad_alloc::ctor_dtor
                         (-(uint)((int)((ulonglong)uVar7 * 8 >> 0x20) != 0) |
@@ -14717,7 +15149,7 @@ LAB_00553c92:
           iVar6 = iVar3;
         }
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(param_1 + 0x284),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(param_1 + 0x284),DAT_011e86d8);
       }
       *(int *)(param_1 + 0x284) = iVar2;
       *(uint *)(param_1 + 0x288) = uVar7;
@@ -14737,9 +15169,11 @@ code_r0x00553c69:
 
 
 
-// 00553e40  FUN_00553e40
+// 00553e40  Table_FindEntryUShort
 
-int FUN_00553e40(int param_1,ushort param_2)
+/* AI name (med): scans sorted table for 16-bit key match */
+
+int Table_FindEntryUShort(int param_1,ushort param_2)
 
 {
   int *piVar1;
@@ -14768,6 +15202,8 @@ int FUN_00553e40(int param_1,ushort param_2)
 
 // 00553eb0  FUN_00553eb0
 
+/* AI guess (low): UpdateFlagFromCheck - Sets flag field from check result */
+
 undefined4 FUN_00553eb0(undefined4 param_1)
 
 {
@@ -14787,13 +15223,15 @@ undefined4 FUN_00553eb0(undefined4 param_1)
 
 // 00553ee0  FUN_00553ee0
 
+/* AI guess (low): Obj_SetFlagFromCheck - Calls check helper, stores -1 or 0 in field 0x20 */
+
 undefined4 FUN_00553ee0(undefined4 param_1)
 
 {
   char cVar1;
   int in_ECX;
   
-  cVar1 = FUN_00551950(param_1);
+  cVar1 = Sphere_IntersectsList(param_1);
   if (cVar1 == '\0') {
     *(undefined4 *)(in_ECX + 0x20) = 0;
     return 0;
@@ -14804,14 +15242,16 @@ undefined4 FUN_00553ee0(undefined4 param_1)
 
 
 
-// 00553f30  FUN_00553f30
+// 00553f30  Table_FindEntryByKey
 
-int FUN_00553f30(int param_1,undefined4 param_2)
+/* AI name (med): Looks up key index and returns table entry pointer */
+
+int Table_FindEntryByKey(int param_1,undefined4 param_2)
 
 {
   int iVar1;
   
-  iVar1 = FUN_005523d0(param_1,param_2);
+  iVar1 = Lookup_IndexByShortId(param_1,param_2);
   if (iVar1 == -1) {
     return 0;
   }
@@ -14822,10 +15262,12 @@ int FUN_00553f30(int param_1,undefined4 param_2)
 
 // 00553f60  FUN_00553f60
 
+/* AI guess (low): Wrap_ForwardNoArgs_00552ce0 - Forwards to FUN_00552ce0 */
+
 void FUN_00553f60(void)
 
 {
-  FUN_00552ce0();
+  Pool_AllocAndCopyRecords();
   return;
 }
 
@@ -14833,10 +15275,12 @@ void FUN_00553f60(void)
 
 // 00553fc0  FUN_00553fc0
 
+/* AI guess (low): Wrap_InvokeSubsystem - forwards to subsystem helper */
+
 void FUN_00553fc0(void)
 
 {
-  FUN_00552e60();
+  Pool_AllocAndCopyBlock();
   return;
 }
 
@@ -14844,16 +15288,20 @@ void FUN_00553fc0(void)
 
 // 00553fe0  FUN_00553fe0
 
+/* AI guess (low): Wrap_Forward_00553fe0 - single forwarding call to helper */
+
 void FUN_00553fe0(void)
 
 {
-  FUN_00552ee0();
+  Table_AppendRecord();
   return;
 }
 
 
 
 // 00554020  FUN_00554020
+
+/* AI guess (low): Class_LoadRecordEntry - copies record, calls loaders, purpose partly unclear */
 
 undefined4 FUN_00554020(int param_1,undefined4 *param_2,int param_3)
 
@@ -14889,17 +15337,17 @@ undefined4 FUN_00554020(int param_1,undefined4 *param_2,int param_3)
   local_9c = param_2[9];
   local_98 = param_2[10];
   local_94 = param_2[0xb];
-  iVar1 = FUN_00552480(param_1,0,&local_c0);
+  iVar1 = Class_AppendIndexCount(param_1,0,&local_c0);
   *(int *)(in_ECX + 0x10) = iVar1;
   if (iVar1 == 0) {
     return 0;
   }
   if (param_3 != 0) {
-    thunk_FUN_004027b0(param_3 * 0x60 + *(int *)(param_1 + 0x220));
+    Matrix4_CopyFrom(param_3 * 0x60 + *(int *)(param_1 + 0x220));
     puVar3 = local_90;
-    uVar2 = FUN_005013d0(&local_c0);
-    uVar2 = FUN_00551f10(local_50,uVar2,puVar3);
-    thunk_FUN_004027b0(uVar2);
+    uVar2 = Mat3x4_CopyFrom(&local_c0);
+    uVar2 = Mat44_Multiply(local_50,uVar2,puVar3);
+    Matrix4_CopyFrom(uVar2);
     iVar1 = FUN_005524f0(param_1,3,local_90);
     *(int *)(in_ECX + 0x18) = iVar1;
     if (iVar1 == 0) {
@@ -14911,15 +15359,17 @@ undefined4 FUN_00554020(int param_1,undefined4 *param_2,int param_3)
 
 
 
-// 00554150  FUN_00554150
+// 00554150  Obj_InitOnce
 
-void FUN_00554150(undefined4 param_1)
+/* AI name (med): runs one-time init helper, sets done flag */
+
+void Obj_InitOnce(undefined4 param_1)
 
 {
   int in_ECX;
   
   if (*(char *)(in_ECX + 0xc) == '\0') {
-    FUN_00553ab0(param_1);
+    Buf_GrowAndCopy(param_1);
     *(undefined1 *)(in_ECX + 0xc) = 1;
   }
   return;
@@ -14928,6 +15378,8 @@ void FUN_00554150(undefined4 param_1)
 
 
 // 00554220  FUN_00554220
+
+/* AI guess (low): Lookup_GetValueOrZero - helper lookup, returns value or zero */
 
 undefined4 FUN_00554220(int param_1)
 
@@ -14938,22 +15390,24 @@ undefined4 FUN_00554220(int param_1)
   
   local_4 = 0;
   if (*(int *)(in_ECX + 0x10) != 0) {
-    FUN_0057f620(param_1,&local_4);
+    Table_ComputeEntryPtr(param_1,&local_4);
     return local_4;
   }
-  iVar1 = FUN_005523d0(param_1,0);
+  iVar1 = Lookup_IndexByShortId(param_1,0);
   if ((iVar1 == -1) || (*(int *)(param_1 + 0x274) + iVar1 * 8 == 0)) {
     return 0;
   }
-  FUN_0057f620(param_1,&local_4);
+  Table_ComputeEntryPtr(param_1,&local_4);
   return local_4;
 }
 
 
 
-// 00554290  FUN_00554290
+// 00554290  Table_GetEntryIfPresent
 
-undefined4 FUN_00554290(int param_1)
+/* AI name (med): Returns entry via lookup when present, else zero */
+
+undefined4 Table_GetEntryIfPresent(int param_1)
 
 {
   int iVar1;
@@ -14962,20 +15416,22 @@ undefined4 FUN_00554290(int param_1)
   
   local_4 = 0;
   if (*(int *)(in_ECX + 0x14) != 0) {
-    FUN_0057f620(param_1,&local_4);
+    Table_ComputeEntryPtr(param_1,&local_4);
     return local_4;
   }
-  iVar1 = FUN_005523d0(param_1,1);
+  iVar1 = Lookup_IndexByShortId(param_1,1);
   if ((iVar1 == -1) || (*(int *)(param_1 + 0x274) + iVar1 * 8 == 0)) {
     return 0;
   }
-  FUN_0057f620(param_1,&local_4);
+  Table_ComputeEntryPtr(param_1,&local_4);
   return local_4;
 }
 
 
 
 // 00554300  FUN_00554300
+
+/* AI guess (low): Class_GetSlotValue - dispatches to helper based on field 0x18 */
 
 undefined4 FUN_00554300(int param_1)
 
@@ -14986,29 +15442,31 @@ undefined4 FUN_00554300(int param_1)
   
   local_4 = 0;
   if (*(int *)(in_ECX + 0x18) != 0) {
-    FUN_0057f640(param_1,&local_4);
+    Pool_GetEntryPtr(param_1,&local_4);
     return local_4;
   }
-  iVar1 = FUN_005523d0(param_1,3);
+  iVar1 = Lookup_IndexByShortId(param_1,3);
   if ((iVar1 == -1) || (*(int *)(param_1 + 0x274) + iVar1 * 8 == 0)) {
     return 0;
   }
-  FUN_0057f640(param_1,&local_4);
+  Pool_GetEntryPtr(param_1,&local_4);
   return local_4;
 }
 
 
 
-// 00554370  FUN_00554370
+// 00554370  Mat4x3_Multiply
 
-float * FUN_00554370(float *param_1,undefined4 param_2)
+/* AI name (high): multiplies two 3x4 affine matrices into output */
+
+float * Mat4x3_Multiply(float *param_1,undefined4 param_2)
 
 {
   float *pfVar1;
   float *pfVar2;
   
   pfVar1 = (float *)FUN_00554220(param_2);
-  pfVar2 = (float *)FUN_00554290(param_2);
+  pfVar2 = (float *)Table_GetEntryIfPresent(param_2);
   *param_1 = pfVar2[3] * pfVar1[1] + *pfVar2 * *pfVar1 + pfVar2[6] * pfVar1[2];
   param_1[3] = *pfVar2 * pfVar1[3] + pfVar1[4] * pfVar2[3] + pfVar2[6] * pfVar1[5];
   param_1[6] = *pfVar2 * pfVar1[6] + pfVar1[7] * pfVar2[3] + pfVar2[6] * pfVar1[8];
@@ -15028,9 +15486,11 @@ float * FUN_00554370(float *param_1,undefined4 param_2)
 
 
 
-// 00554760  FUN_00554760
+// 00554760  Mat4_MultiplyTransformPair
 
-void FUN_00554760(float *param_1,undefined4 param_2)
+/* AI name (med): 4x4 transform multiply from two matrix sources */
+
+void Mat4_MultiplyTransformPair(float *param_1,undefined4 param_2)
 
 {
   float fVar1;
@@ -15069,7 +15529,7 @@ void FUN_00554760(float *param_1,undefined4 param_2)
   float *pfVar34;
   
   pfVar33 = (float *)FUN_00554220(param_2);
-  pfVar34 = (float *)FUN_00554290(param_2);
+  pfVar34 = (float *)Table_GetEntryIfPresent(param_2);
   fVar1 = pfVar34[3];
   fVar2 = *pfVar34;
   fVar3 = pfVar33[4];
@@ -15121,6 +15581,8 @@ void FUN_00554760(float *param_1,undefined4 param_2)
 
 // 00554c50  FUN_00554c50
 
+/* AI guess (low): Obj_LookupCachedIndex - Looks up index and caches resolved pointer */
+
 undefined4 FUN_00554c50(int param_1)
 
 {
@@ -15130,15 +15592,15 @@ undefined4 FUN_00554c50(int param_1)
   
   local_4 = 0;
   if (*(int *)(in_ECX + 0x10) != 0) {
-    FUN_0057f740(param_1,&local_4);
+    Calc_OffsetFromIndex(param_1,&local_4);
     return local_4;
   }
-  iVar1 = FUN_005523d0(param_1,0);
+  iVar1 = Lookup_IndexByShortId(param_1,0);
   if ((iVar1 == -1) || (iVar1 = *(int *)(param_1 + 0x274) + iVar1 * 8, iVar1 == 0)) {
     *(undefined4 *)(in_ECX + 0x10) = 0;
     return local_4;
   }
-  FUN_0057f740(param_1,&local_4);
+  Calc_OffsetFromIndex(param_1,&local_4);
   *(int *)(in_ECX + 0x10) = iVar1;
   return local_4;
 }
@@ -15146,6 +15608,8 @@ undefined4 FUN_00554c50(int param_1)
 
 
 // 00554cd0  FUN_00554cd0
+
+/* AI guess (low): Cache_GetCachedLookup - Caches lookup index at +0x14, calls helper 0057F740 */
 
 undefined4 FUN_00554cd0(int param_1)
 
@@ -15156,15 +15620,15 @@ undefined4 FUN_00554cd0(int param_1)
   
   local_4 = 0;
   if (*(int *)(in_ECX + 0x14) != 0) {
-    FUN_0057f740(param_1,&local_4);
+    Calc_OffsetFromIndex(param_1,&local_4);
     return local_4;
   }
-  iVar1 = FUN_005523d0(param_1,1);
+  iVar1 = Lookup_IndexByShortId(param_1,1);
   if ((iVar1 == -1) || (iVar1 = *(int *)(param_1 + 0x274) + iVar1 * 8, iVar1 == 0)) {
     *(undefined4 *)(in_ECX + 0x14) = 0;
     return local_4;
   }
-  FUN_0057f740(param_1,&local_4);
+  Calc_OffsetFromIndex(param_1,&local_4);
   *(int *)(in_ECX + 0x14) = iVar1;
   return local_4;
 }
@@ -15182,6 +15646,8 @@ void Elemental::Snapshot::vf06(void)
 
 
 // 00555330  FUN_00555330
+
+/* AI guess (low): Tree_RelinkNode - Relinks tree node into parent header structure */
 
 void FUN_00555330(int *param_1)
 
@@ -15217,9 +15683,11 @@ void FUN_00555330(int *param_1)
 
 
 
-// 005553d0  FUN_005553d0
+// 005553d0  Tree_IncrementNode
 
-void FUN_005553d0(int param_1)
+/* AI name (med): Walks tree successor until sentinel flag */
+
+void Tree_IncrementNode(int param_1)
 
 {
   int iVar1;
@@ -15237,6 +15705,8 @@ void FUN_005553d0(int param_1)
 
 // 005553f0  FUN_005553f0
 
+/* AI guess (low): Tree_WalkToSentinel - Follows links until sentinel flag set */
+
 void FUN_005553f0(int *param_1)
 
 {
@@ -15253,9 +15723,11 @@ void FUN_005553f0(int *param_1)
 
 
 
-// 00555420  FUN_00555420
+// 00555420  RbTree_IteratorStepNext
 
-void FUN_00555420(void)
+/* AI name (med): Red-black tree iterator increment, sentinel checks */
+
+void RbTree_IteratorStepNext(void)
 
 {
   char cVar1;
@@ -15296,9 +15768,11 @@ void FUN_00555420(void)
 
 
 
-// 00555480  FUN_00555480
+// 00555480  Tree_IterPrev
 
-void FUN_00555480(void)
+/* AI name (med): steps tree iterator to previous node */
+
+void Tree_IterPrev(void)
 
 {
   char cVar1;
@@ -15335,9 +15809,11 @@ void FUN_00555480(void)
 
 
 
-// 00555520  FUN_00555520
+// 00555520  Class_CopyHeaderFields
 
-void FUN_00555520(int param_1)
+/* AI name (med): copies 0x38-byte header fields between objects */
+
+void Class_CopyHeaderFields(int param_1)
 
 {
   int in_ECX;
@@ -15361,9 +15837,11 @@ void FUN_00555520(int param_1)
 
 
 
-// 00555630  FUN_00555630
+// 00555630  SetVec4AtOffset180
 
-void FUN_00555630(undefined4 *param_1)
+/* AI name (med): copies four dwords to fixed offset */
+
+void SetVec4AtOffset180(undefined4 *param_1)
 
 {
   int in_ECX;
@@ -15382,15 +15860,17 @@ void FUN_00555630(undefined4 *param_1)
 void Elemental::DrawCommand::vf01(void)
 
 {
-  FUN_00551710(0,0);
+  Ctor_CopyFromSource(0,0);
   return;
 }
 
 
 
-// 00555740  FUN_00555740
+// 00555740  Container_DeleteAllElements
 
-void FUN_00555740(void)
+/* AI name (med): Deletes each non-null element via vtable */
+
+void Container_DeleteAllElements(void)
 
 {
   undefined4 *puVar1;
@@ -15414,6 +15894,8 @@ void FUN_00555740(void)
 
 
 // 00555780  FUN_00555780
+
+/* AI guess (low): Obj_ReleaseVf74 - Calls virtual slot 0x74 on members */
 
 void FUN_00555780(int *param_1)
 
@@ -15448,7 +15930,7 @@ void Elemental::Snapshot::vf02(void)
   iVar1 = 0;
   if (0 < *(int *)(in_ECX + 0x2e4)) {
     do {
-      FUN_0057de20(in_ECX);
+      Invoke_OptionalCallback(in_ECX);
       FUN_0057e0b0(in_ECX);
       iVar1 = iVar1 + 1;
     } while (iVar1 < *(int *)(in_ECX + 0x2e4));
@@ -15505,6 +15987,8 @@ void Elemental::Snapshot::vf05(void)
 
 // 00555b00  FUN_00555b00
 
+/* AI guess (low): Container_ApplyToChildren - loops child count calling FUN_0057e3c0 */
+
 void FUN_00555b00(undefined4 param_1)
 
 {
@@ -15514,7 +15998,7 @@ void FUN_00555b00(undefined4 param_1)
   iVar1 = 0;
   if (0 < *(int *)(in_ECX + 0x2e4)) {
     do {
-      FUN_0057e3c0(param_1);
+      Vec_ResizeDwordArray(param_1);
       iVar1 = iVar1 + 1;
     } while (iVar1 < *(int *)(in_ECX + 0x2e4));
   }
@@ -15525,18 +16009,22 @@ void FUN_00555b00(undefined4 param_1)
 
 // 00555b40  FUN_00555b40
 
+/* AI guess (low): Wrap_ForwardNoArgs - Single call forward to FUN_0057de40 */
+
 void FUN_00555b40(void)
 
 {
-  FUN_0057de40();
+  GetField0C();
   return;
 }
 
 
 
-// 00555b70  FUN_00555b70
+// 00555b70  Table_LookupValueById_00555b70
 
-undefined4 FUN_00555b70(void)
+/* AI name (med): Indexes table by low 16 bits of key, returns value */
+
+undefined4 Table_LookupValueById_00555b70(void)
 
 {
   uint *in_ECX;
@@ -15549,32 +16037,36 @@ undefined4 FUN_00555b70(void)
 
 
 
-// 00555c50  FUN_00555c50
+// 00555c50  Obj_ReleaseOwnedField0x00
 
-void FUN_00555c50(void)
+/* AI name (med): Frees pointer at this+0 when non-null */
+
+void Obj_ReleaseOwnedField0x00(void)
 
 {
   int *in_ECX;
   
   if (*in_ECX != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(*in_ECX,DAT_011e86d8);
   }
   return;
 }
 
 
 
-// 00555dc0  FUN_00555dc0
+// 00555dc0  Member_FreeBuffer
 
-void FUN_00555dc0(void)
+/* AI name (med): frees member pointer if nonnull (same as 005485c0) */
+
+void Member_FreeBuffer(void)
 
 {
   int *in_ECX;
   
   if (*in_ECX != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(*in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -15583,6 +16075,8 @@ void FUN_00555dc0(void)
 
 // 00555df0  FUN_00555df0
 
+/* AI guess (low): Ptr_FreeIfSet - frees owned pointer if nonzero */
+
 void FUN_00555df0(void)
 
 {
@@ -15590,39 +16084,43 @@ void FUN_00555df0(void)
   
   if (*in_ECX != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(*in_ECX,DAT_011e86d8);
   }
   return;
 }
 
 
 
-// 00555e20  FUN_00555e20
+// 00555e20  Obj_FreeOwnedPtr2
 
-void FUN_00555e20(void)
+/* AI name (med): Frees owned pointer field when non-null */
+
+void Obj_FreeOwnedPtr2(void)
 
 {
   int *in_ECX;
   
   if (*in_ECX != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(*in_ECX,DAT_011e86d8);
   }
   return;
 }
 
 
 
-// 00555e50  FUN_00555e50
+// 00555e50  Member_FreeBuffer
 
-void FUN_00555e50(void)
+/* AI name (med): frees member pointer if nonnull (same as 005485c0) */
+
+void Member_FreeBuffer(void)
 
 {
   int *in_ECX;
   
   if (*in_ECX != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(*in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -15630,6 +16128,8 @@ void FUN_00555e50(void)
 
 
 // 00555ff0  FUN_00555ff0
+
+/* AI guess (low): Tree_SwapNodeWithSuccessor - Swaps tree node position with neighbor */
 
 void FUN_00555ff0(int param_1)
 
@@ -15667,36 +16167,42 @@ void FUN_00555ff0(int param_1)
 
 // 00556040  FUN_00556040
 
+/* AI guess (low): Thunk_ForwardA - single tail call to FUN_00555480 */
+
 void FUN_00556040(void)
 
 {
-  FUN_00555480();
+  Tree_IterPrev();
   return;
 }
 
 
 
-// 00556050  FUN_00556050
+// 00556050  Wrap_ForwardTo555420
 
-void FUN_00556050(void)
+/* AI name (med): wrapper calling sibling function */
+
+void Wrap_ForwardTo555420(void)
 
 {
-  FUN_00555420();
+  RbTree_IteratorStepNext();
   return;
 }
 
 
 
-// 00556b50  FUN_00556b50
+// 00556b50  CopyAssign_Struct
 
-void FUN_00556b50(int param_1)
+/* AI name (med): Copies struct fields including 16-word block */
+
+void CopyAssign_Struct(int param_1)
 
 {
   undefined4 *puVar1;
   int in_ECX;
   int iVar2;
   
-  FUN_00555520(param_1);
+  Class_CopyHeaderFields(param_1);
   *(undefined4 *)(in_ECX + 0x38) = *(undefined4 *)(param_1 + 0x38);
   *(undefined4 *)(in_ECX + 0x3c) = *(undefined4 *)(param_1 + 0x3c);
   *(undefined4 *)(in_ECX + 0x40) = *(undefined4 *)(param_1 + 0x40);
@@ -15713,132 +16219,148 @@ void FUN_00556b50(int param_1)
 
 
 
-// 00556cd0  FUN_00556cd0
+// 00556cd0  Obj_FreeMemberBuffer
 
-void FUN_00556cd0(void)
+/* AI name (med): frees owned buffer at +8 if present */
 
-{
-  int in_ECX;
-  
-  if (*(int *)(in_ECX + 8) != 0) {
-                    /* WARNING: Subroutine does not return */
-    FUN_00466680(*(int *)(in_ECX + 8),DAT_011e86d8);
-  }
-  return;
-}
-
-
-
-// 00556cf0  FUN_00556cf0
-
-void FUN_00556cf0(void)
+void Obj_FreeMemberBuffer(void)
 
 {
   int in_ECX;
   
   if (*(int *)(in_ECX + 8) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*(int *)(in_ECX + 8),DAT_011e86d8);
+    Mem_FreeOrRelease(*(int *)(in_ECX + 8),DAT_011e86d8);
   }
   return;
 }
 
 
 
-// 00556d10  FUN_00556d10
+// 00556cf0  Obj_ReleaseField0x08IfSet
 
-void FUN_00556d10(void)
+/* AI name (med): Frees pointer at this+8 when non-null */
+
+void Obj_ReleaseField0x08IfSet(void)
 
 {
   int in_ECX;
   
   if (*(int *)(in_ECX + 8) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*(int *)(in_ECX + 8),DAT_011e86d8);
+    Mem_FreeOrRelease(*(int *)(in_ECX + 8),DAT_011e86d8);
   }
   return;
 }
 
 
 
-// 00556d30  FUN_00556d30
+// 00556d10  Obj_FreeMember0x08IfSet
 
-void FUN_00556d30(void)
+/* AI name (med): frees member at offset 8 if nonzero */
+
+void Obj_FreeMember0x08IfSet(void)
 
 {
   int in_ECX;
   
   if (*(int *)(in_ECX + 8) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*(int *)(in_ECX + 8),DAT_011e86d8);
+    Mem_FreeOrRelease(*(int *)(in_ECX + 8),DAT_011e86d8);
   }
   return;
 }
 
 
 
-// 00556d50  FUN_00556d50
+// 00556d30  Obj_FreeMemberBuffer2
 
-void FUN_00556d50(void)
+/* AI name (med): frees owned buffer at +8 if present */
+
+void Obj_FreeMemberBuffer2(void)
 
 {
   int in_ECX;
   
   if (*(int *)(in_ECX + 8) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*(int *)(in_ECX + 8),DAT_011e86d8);
+    Mem_FreeOrRelease(*(int *)(in_ECX + 8),DAT_011e86d8);
   }
   return;
 }
 
 
 
-// 00556d70  FUN_00556d70
+// 00556d50  Obj_FreeOwnedPtrAt8
 
-void FUN_00556d70(void)
+/* AI name (med): Frees pointer member at offset 8 if set */
+
+void Obj_FreeOwnedPtrAt8(void)
 
 {
   int in_ECX;
   
   if (*(int *)(in_ECX + 8) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*(int *)(in_ECX + 8),DAT_011e86d8);
+    Mem_FreeOrRelease(*(int *)(in_ECX + 8),DAT_011e86d8);
   }
   return;
 }
 
 
 
-// 00556d90  FUN_00556d90
+// 00556d70  Class_FreeMember8
 
-void FUN_00556d90(void)
+/* AI name (med): frees pointer at offset 8 */
+
+void Class_FreeMember8(void)
 
 {
   int in_ECX;
   
   if (*(int *)(in_ECX + 8) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*(int *)(in_ECX + 8),DAT_011e86d8);
+    Mem_FreeOrRelease(*(int *)(in_ECX + 8),DAT_011e86d8);
   }
   return;
 }
 
 
 
-// 00556dd0  FUN_00556dd0
+// 00556d90  Obj_FreeOwnedBuffer
 
-void FUN_00556dd0(void)
+/* AI name (med): frees owned buffer pointer when set */
+
+void Obj_FreeOwnedBuffer(void)
+
+{
+  int in_ECX;
+  
+  if (*(int *)(in_ECX + 8) != 0) {
+                    /* WARNING: Subroutine does not return */
+    Mem_FreeOrRelease(*(int *)(in_ECX + 8),DAT_011e86d8);
+  }
+  return;
+}
+
+
+
+// 00556dd0  Class_FreeOwnedPtrs
+
+/* AI name (high): frees two owned pointers via FUN_00466680 */
+
+void Class_FreeOwnedPtrs(void)
 
 {
   int *in_ECX;
   
   if (in_ECX[2] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[2],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[2],DAT_011e86d8);
   }
   if (*in_ECX != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(*in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -15862,7 +16384,7 @@ void std::bad_alloc::ctor_dtor(void)
   if (DAT_0110125c != *(uint *)(in_ECX + 0x2e4)) {
     if ((int)DAT_0110125c < 1) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*(undefined4 *)(in_ECX + 0x2e0),DAT_011e86d8);
+      Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x2e0),DAT_011e86d8);
     }
     iVar3 = ctor_dtor(-(uint)((int)((ulonglong)DAT_0110125c * 4 >> 0x20) != 0) |
                       (uint)((ulonglong)DAT_0110125c * 4),&DAT_01279918);
@@ -15877,7 +16399,7 @@ void std::bad_alloc::ctor_dtor(void)
         uVar2 = uVar2 - 1;
       }
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*(undefined4 *)(in_ECX + 0x2e0),DAT_011e86d8);
+      Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x2e0),DAT_011e86d8);
     }
     *(int *)(in_ECX + 0x2e0) = iVar3;
     *(uint *)(in_ECX + 0x2e4) = uVar1;
@@ -15885,7 +16407,7 @@ void std::bad_alloc::ctor_dtor(void)
   if (0 < *(int *)(in_ECX + 0x2e4)) {
     iVar3 = 0;
     do {
-      iVar4 = FUN_004665d0(0x18,DAT_01279910);
+      iVar4 = Mem_AllocWithTlsHeap(0x18,DAT_01279910);
       if (iVar4 == 0) {
         std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010f2e48,1);
         local_c[0] = vftable;
@@ -15901,10 +16423,11 @@ void std::bad_alloc::ctor_dtor(void)
   if (uVar1 != *(uint *)(in_ECX + 0x2ec)) {
     if ((int)uVar1 < 1) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*(undefined4 *)(in_ECX + 0x2e8),DAT_011e86d8);
+      Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x2e8),DAT_011e86d8);
     }
-    iVar3 = FUN_004665d0(-(uint)((int)((ulonglong)uVar1 * 4 >> 0x20) != 0) |
-                         (uint)((ulonglong)uVar1 * 4),DAT_01279918);
+    iVar3 = Mem_AllocWithTlsHeap
+                      (-(uint)((int)((ulonglong)uVar1 * 4 >> 0x20) != 0) |
+                       (uint)((ulonglong)uVar1 * 4),DAT_01279918);
     if (iVar3 == 0) {
       std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010f2e48,1);
       local_c[0] = vftable;
@@ -15922,7 +16445,7 @@ void std::bad_alloc::ctor_dtor(void)
         uVar2 = uVar2 - 1;
       }
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*(undefined4 *)(in_ECX + 0x2e8),DAT_011e86d8);
+      Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x2e8),DAT_011e86d8);
     }
     *(int *)(in_ECX + 0x2e8) = iVar3;
     *(uint *)(in_ECX + 0x2ec) = uVar1;
@@ -15942,6 +16465,8 @@ void std::bad_alloc::ctor_dtor(void)
 
 // 00557030  FUN_00557030
 
+/* AI guess (low): Obj_DeleteSelfNoReturn - Conditional delete, no-return */
+
 void FUN_00557030(void)
 
 {
@@ -15949,7 +16474,7 @@ void FUN_00557030(void)
   
   if (*(int *)(in_ECX + 8) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*(int *)(in_ECX + 8),DAT_011e86d8);
+    Mem_FreeOrRelease(*(int *)(in_ECX + 8),DAT_011e86d8);
   }
   return;
 }
@@ -15957,6 +16482,8 @@ void FUN_00557030(void)
 
 
 // 00557050  FUN_00557050
+
+/* AI guess (low): Obj_ResetFieldsB - Calls helper and clears fields */
 
 void FUN_00557050(void)
 
@@ -15968,7 +16495,7 @@ void FUN_00557050(void)
   
   iVar2 = *(int *)(in_ECX + 0x28c);
   if (iVar2 != 0) {
-    FUN_0057edd0(in_ECX);
+    Fp_SaveStateAndInit(in_ECX);
     iVar3 = *(int *)(in_ECX + 0x294);
     piVar1 = (int *)DAT_0127967c[1];
     (**(code **)(*piVar1 + 0x178))(piVar1,0,iVar3 + 0x30,4);
@@ -15991,6 +16518,8 @@ void FUN_00557050(void)
 
 
 // 00557120  FUN_00557120
+
+/* AI guess (low): Render_SetupProjectionMatrices - builds float matrix constants then loops */
 
 void FUN_00557120(int param_1)
 
@@ -16037,7 +16566,7 @@ void FUN_00557120(int param_1)
   undefined1 local_210 [524];
   
   if (0 < *(int *)(in_ECX + 0x29c)) {
-    FUN_0057eeb0(in_ECX);
+    Shadow_BindCookieTexture(in_ECX);
     local_250 = 0x3f000000;
     piVar1 = (int *)DAT_0127967c[1];
     uStack_28c = 0xbf000000;
@@ -16116,6 +16645,8 @@ void FUN_00557120(int param_1)
 
 // 00558060  FUN_00558060
 
+/* AI guess (low): Buf_FreeAtOffset0C - frees pointer at offset 0x0c */
+
 void FUN_00558060(void)
 
 {
@@ -16123,19 +16654,21 @@ void FUN_00558060(void)
   
   if (*(int *)(in_ECX + 0xc) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*(int *)(in_ECX + 0xc),DAT_011e86d8);
+    Mem_FreeOrRelease(*(int *)(in_ECX + 0xc),DAT_011e86d8);
   }
   return;
 }
 
 
 
-// 005580c0  FUN_005580c0
+// 005580c0  Wrap_00555480
 
-void FUN_005580c0(void)
+/* AI name (med): forwards to FUN_00555480 */
+
+void Wrap_00555480(void)
 
 {
-  FUN_00555480();
+  Tree_IterPrev();
   return;
 }
 
@@ -16143,42 +16676,48 @@ void FUN_005580c0(void)
 
 // 005580d0  FUN_005580d0
 
+/* AI guess (low): Thunk_ForwardB - single tail call to FUN_00555420 */
+
 void FUN_005580d0(void)
 
 {
-  FUN_00555420();
+  RbTree_IteratorStepNext();
   return;
 }
 
 
 
-// 005583a0  FUN_005583a0
+// 005583a0  Obj_DestroyOwnedFields
 
-void FUN_005583a0(byte param_1)
+/* AI name (high): frees two owned pointers, optional delete */
+
+void Obj_DestroyOwnedFields(byte param_1)
 
 {
   int *in_ECX;
   
   if (in_ECX[2] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[2],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[2],DAT_011e86d8);
   }
   if (*in_ECX != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(*in_ECX,DAT_011e86d8);
   }
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
 
 
 
-// 005583f0  FUN_005583f0
+// 005583f0  Pool_AllocNextSlot0x38
 
-int FUN_005583f0(undefined4 param_1)
+/* AI name (med): bumps counter and grows 0x38-stride pool */
+
+int Pool_AllocNextSlot0x38(undefined4 param_1)
 
 {
   uint uVar1;
@@ -16207,7 +16746,7 @@ int FUN_005583f0(undefined4 param_1)
     if (uVar1 != *(uint *)(in_ECX + 0x248)) {
       if ((int)uVar1 < 1) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x244),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x244),DAT_011e86d8);
       }
       pvVar2 = (void *)std::bad_alloc::ctor_dtor
                                  (-(uint)((int)((ulonglong)uVar1 * 0x38 >> 0x20) != 0) |
@@ -16227,11 +16766,11 @@ int FUN_005583f0(undefined4 param_1)
           do {
             iVar4 = iVar4 + -0x38;
             iVar3 = iVar3 + -1;
-            FUN_00555520(*(int *)(in_ECX + 0x244) + iVar4);
+            Class_CopyHeaderFields(*(int *)(in_ECX + 0x244) + iVar4);
           } while (iVar3 != 0);
         }
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x244),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x244),DAT_011e86d8);
       }
       *(void **)(in_ECX + 0x244) = pvVar2;
       *(uint *)(in_ECX + 0x248) = uVar1;
@@ -16239,13 +16778,15 @@ int FUN_005583f0(undefined4 param_1)
   }
   *(int *)(in_ECX + 0x23c) = iVar4 + 1;
   iVar3 = *(int *)(in_ECX + 0x244);
-  FUN_00551710(in_ECX,param_1);
+  Ctor_CopyFromSource(in_ECX,param_1);
   return iVar3 + iVar4 * 0x38;
 }
 
 
 
 // 00558570  FUN_00558570
+
+/* AI guess (low): Obj_SetActiveWithNotify - Updates active object and notifies manager on change */
 
 int FUN_00558570(int param_1,int *param_2,char param_3)
 
@@ -16257,7 +16798,7 @@ int FUN_00558570(int param_1,int *param_2,char param_3)
   if ((param_3 != '\0') && (cVar1 == '\0')) {
     return param_1;
   }
-  iVar2 = FUN_005583f0(param_1);
+  iVar2 = Pool_AllocNextSlot0x38(param_1);
   if ((cVar1 != '\0') && (iVar2 != 0)) {
     (**(code **)(*DAT_012799ac + 0x78))();
   }
@@ -16266,9 +16807,11 @@ int FUN_00558570(int param_1,int *param_2,char param_3)
 
 
 
-// 00558710  FUN_00558710
+// 00558710  Vec_AppendRange12
 
-int FUN_00558710(undefined4 param_1,int param_2)
+/* AI name (med): Grows 12-byte entry array, fills values */
+
+int Vec_AppendRange12(undefined4 param_1,int param_2)
 
 {
   int iVar1;
@@ -16300,7 +16843,7 @@ int FUN_00558710(undefined4 param_1,int param_2)
     if (uVar7 != *(uint *)(in_ECX + 600)) {
       if ((int)uVar7 < 1) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x254),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x254),DAT_011e86d8);
       }
       iVar2 = std::bad_alloc::ctor_dtor
                         (-(uint)((int)((ulonglong)uVar7 * 0xc >> 0x20) != 0) |
@@ -16322,7 +16865,7 @@ int FUN_00558710(undefined4 param_1,int param_2)
           } while (iVar6 != 0);
         }
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x254),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x254),DAT_011e86d8);
       }
       *(int *)(in_ECX + 0x254) = iVar2;
       *(uint *)(in_ECX + 600) = uVar7;
@@ -16345,6 +16888,8 @@ int FUN_00558710(undefined4 param_1,int param_2)
 
 
 // 00558880  FUN_00558880
+
+/* AI guess (low): Array_ReserveAppend - grow-and-append with capacity checks */
 
 undefined2 *
 FUN_00558880(undefined2 *param_1,undefined2 param_2,undefined4 param_3,undefined4 param_4)
@@ -16372,7 +16917,7 @@ FUN_00558880(undefined2 *param_1,undefined2 param_2,undefined4 param_3,undefined
     iVar3 = iVar8;
   }
   *(int *)(in_ECX + 0x28) = iVar3;
-  uVar1 = FUN_0057f540(param_3,param_4);
+  uVar1 = ConstType_ComputeSize(param_3,param_4);
   iVar3 = *(int *)(in_ECX + 0x25c);
   iVar9 = iVar3 + (uVar1 & 0xffff);
   if (*(int *)(in_ECX + 0x260) < iVar9) {
@@ -16393,7 +16938,7 @@ FUN_00558880(undefined2 *param_1,undefined2 param_2,undefined4 param_3,undefined
     if (uVar1 != *(uint *)(in_ECX + 0x268)) {
       if ((int)uVar1 < 1) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x264),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x264),DAT_011e86d8);
       }
       iVar2 = std::bad_alloc::ctor_dtor
                         (-(uint)((int)((ulonglong)uVar1 * 0x10 >> 0x20) != 0) |
@@ -16415,7 +16960,7 @@ FUN_00558880(undefined2 *param_1,undefined2 param_2,undefined4 param_3,undefined
           } while (iVar8 != 0);
         }
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x264),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x264),DAT_011e86d8);
       }
       *(int *)(in_ECX + 0x264) = iVar2;
       *(uint *)(in_ECX + 0x268) = uVar1;
@@ -16432,7 +16977,7 @@ FUN_00558880(undefined2 *param_1,undefined2 param_2,undefined4 param_3,undefined
     if (uVar1 != *(uint *)(in_ECX + 0x278)) {
       if ((int)uVar1 < 1) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x274),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x274),DAT_011e86d8);
       }
       iVar2 = std::bad_alloc::ctor_dtor
                         (-(uint)((int)((ulonglong)uVar1 * 8 >> 0x20) != 0) |
@@ -16457,7 +17002,7 @@ FUN_00558880(undefined2 *param_1,undefined2 param_2,undefined4 param_3,undefined
           } while (iVar8 != 0);
         }
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x274),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x274),DAT_011e86d8);
       }
       *(int *)(in_ECX + 0x274) = iVar2;
       *(uint *)(in_ECX + 0x278) = uVar1;
@@ -16476,9 +17021,11 @@ FUN_00558880(undefined2 *param_1,undefined2 param_2,undefined4 param_3,undefined
 
 
 
-// 00558ce0  FUN_00558ce0
+// 00558ce0  Pool_AllocNextSlot0x90
 
-int FUN_00558ce0(void)
+/* AI name (med): bumps counter and grows 0x90-stride pool */
+
+int Pool_AllocNextSlot0x90(void)
 
 {
   int iVar1;
@@ -16512,7 +17059,7 @@ int FUN_00558ce0(void)
     if (uVar2 != *(uint *)(in_ECX + 0x298)) {
       if ((int)uVar2 < 1) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x294),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x294),DAT_011e86d8);
       }
       iVar3 = std::bad_alloc::ctor_dtor
                         (-(uint)((int)((ulonglong)uVar2 * 0x90 >> 0x20) != 0) |
@@ -16537,7 +17084,7 @@ int FUN_00558ce0(void)
           } while (iVar6 != 0);
         }
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x294),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x294),DAT_011e86d8);
       }
       *(int *)(in_ECX + 0x294) = iVar3;
       *(uint *)(in_ECX + 0x298) = uVar2;
@@ -16549,18 +17096,21 @@ int FUN_00558ce0(void)
 
 
 
-// 00558e30  FUN_00558e30
+// 00558e30  Mat4_BuildRecordTransposed
+
+/* AI name (med): Builds record with transposed 4x4 matrix copies */
 
 undefined4
-FUN_00558e30(undefined4 *param_1,undefined4 *param_2,int param_3,int param_4,undefined4 param_5,
-            undefined4 param_6,undefined4 param_7,undefined4 param_8,undefined4 param_9,
-            undefined4 param_10)
+Mat4_BuildRecordTransposed
+          (undefined4 *param_1,undefined4 *param_2,int param_3,int param_4,undefined4 param_5,
+          undefined4 param_6,undefined4 param_7,undefined4 param_8,undefined4 param_9,
+          undefined4 param_10)
 
 {
   undefined4 *puVar1;
   
   if ((param_3 != 0) && (param_4 != 0)) {
-    puVar1 = (undefined4 *)FUN_00558ce0();
+    puVar1 = (undefined4 *)Pool_AllocNextSlot0x90();
     if (puVar1 != (undefined4 *)0x0) {
       puVar1[0x1e] = param_5;
       puVar1[0x1f] = param_6;
@@ -16606,9 +17156,11 @@ FUN_00558e30(undefined4 *param_1,undefined4 *param_2,int param_3,int param_4,und
 
 
 
-// 00558f50  FUN_00558f50
+// 00558f50  Vec_EmplaceBack0x90_00558f50
 
-int FUN_00558f50(void)
+/* AI name (med): push-back into 0x90-byte element vector with growth */
+
+int Vec_EmplaceBack0x90_00558f50(void)
 
 {
   int iVar1;
@@ -16642,7 +17194,7 @@ int FUN_00558f50(void)
     if (uVar2 != *(uint *)(in_ECX + 0x2a8)) {
       if ((int)uVar2 < 1) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x2a4),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x2a4),DAT_011e86d8);
       }
       iVar3 = std::bad_alloc::ctor_dtor
                         (-(uint)((int)((ulonglong)uVar2 * 0x90 >> 0x20) != 0) |
@@ -16667,7 +17219,7 @@ int FUN_00558f50(void)
           } while (iVar6 != 0);
         }
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x2a4),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x2a4),DAT_011e86d8);
       }
       *(int *)(in_ECX + 0x2a4) = iVar3;
       *(uint *)(in_ECX + 0x2a8) = uVar2;
@@ -16679,18 +17231,21 @@ int FUN_00558f50(void)
 
 
 
-// 005590a0  FUN_005590a0
+// 005590a0  RenderItem_CreateWithMatrix
+
+/* AI name (med): allocates record, copies two matrices and params */
 
 undefined4
-FUN_005590a0(undefined4 *param_1,undefined4 *param_2,int param_3,int param_4,undefined4 param_5,
-            undefined4 param_6,undefined4 param_7,undefined4 param_8,undefined4 param_9,
-            undefined4 param_10)
+RenderItem_CreateWithMatrix
+          (undefined4 *param_1,undefined4 *param_2,int param_3,int param_4,undefined4 param_5,
+          undefined4 param_6,undefined4 param_7,undefined4 param_8,undefined4 param_9,
+          undefined4 param_10)
 
 {
   undefined4 *puVar1;
   
   if ((param_3 != 0) && (param_4 != 0)) {
-    puVar1 = (undefined4 *)FUN_00558f50();
+    puVar1 = (undefined4 *)Vec_EmplaceBack0x90_00558f50();
     if (puVar1 != (undefined4 *)0x0) {
       puVar1[0x1e] = param_5;
       puVar1[0x1f] = param_6;
@@ -16739,6 +17294,7 @@ FUN_005590a0(undefined4 *param_1,undefined4 *param_2,int param_3,int param_4,und
 // 00559370  FUN_00559370
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI guess (low): Unk_ProcessParamList - Calls helpers on params in sequence */
 
 void FUN_00559370(int param_1,int *param_2)
 
@@ -16793,18 +17349,18 @@ void FUN_00559370(int param_1,int *param_2)
   uVar8 = DAT_01106d90 ^ (int)register0x00000010 - 0x210U;
   ExceptionList = &local_1c;
   *(int *)(param_1 + 0x1c) = in_ECX[0x7d];
-  FUN_0056b0e0(uVar8);
+  Obj_InitDefaultTransform(uVar8);
   local_14 = 0;
   (**(code **)(*in_ECX + 0x18))(local_180);
-  FUN_00552720(in_ECX,0x39,auStack_ac);
-  FUN_00552560(in_ECX,0x3a,auStack_94);
+  Pool_AllocAndCopy16(in_ECX,0x39,auStack_ac);
+  Pool_AllocSlotAndCopy(in_ECX,0x3a,auStack_94);
   puStack_18 = (undefined1 *)0xffffffff;
-  FUN_0056b810();
+  Obj_ReleaseChildAndDestroy();
   fStack_1d4 = (float)*(double *)(DAT_0126deec + 0x30);
   fStack_1d0 = (float)*(double *)(DAT_0126deec + 0x40);
   uStack_1cc = 0;
   uStack_1c8 = 0x3f800000;
-  FUN_005525d0(in_ECX,0x10,&fStack_1d4);
+  Table_AllocEntry16(in_ECX,0x10,&fStack_1d4);
   if ((_DAT_01279b00 & 1) == 0) {
     _DAT_01279b00 = _DAT_01279b00 | 1;
     DAT_01279af0 = 0x3f800000;
@@ -16812,7 +17368,7 @@ void FUN_00559370(int param_1,int *param_2)
     DAT_01279af8 = 0x3f800000;
     DAT_01279afc = 0x3f800000;
   }
-  FUN_00552560(in_ECX,0xc,&DAT_01279af0);
+  Pool_AllocSlotAndCopy(in_ECX,0xc,&DAT_01279af0);
   uVar1 = *(undefined8 *)(in_ECX + 0x18);
   pfVar7 = (float *)in_ECX[0x88];
   uVar2 = *(undefined8 *)(in_ECX + 0x1a);
@@ -16870,11 +17426,11 @@ void FUN_00559370(int param_1,int *param_2)
   uStack_1ec = uVar4;
   uStack_1e4 = uVar5;
   uStack_1dc = uVar6;
-  uVar9 = FUN_005451f0();
+  uVar9 = Mat3x4_GetIdentitySingleton();
   FUN_00553040(in_ECX,uVar9);
   FUN_00553080(in_ECX,&fStack_1c4);
   FUN_00553060(in_ECX,&uStack_204);
-  FUN_00552640(in_ECX,4,in_ECX + 0x15);
+  Pool_AllocCopy16(in_ECX,4,in_ECX + 0x15);
   if (param_2 != (int *)0x0) {
     (**(code **)(*DAT_012799ac + 0x7c))();
     (**(code **)(*param_2 + 0xa4))();
@@ -16885,9 +17441,11 @@ void FUN_00559370(int param_1,int *param_2)
 
 
 
-// 00559a10  FUN_00559a10
+// 00559a10  Vec_ReserveRecords88
 
-void FUN_00559a10(int param_1)
+/* AI name (med): grows 0x88-byte record vector */
+
+void Vec_ReserveRecords88(int param_1)
 
 {
   uint uVar1;
@@ -16911,7 +17469,7 @@ void FUN_00559a10(int param_1)
   }
   if ((int)uVar1 < 1) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[2],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[2],DAT_011e86d8);
   }
   pvVar2 = (void *)std::bad_alloc::ctor_dtor
                              (-(uint)((int)((ulonglong)uVar1 * 0x88 >> 0x20) != 0) |
@@ -16936,16 +17494,18 @@ void FUN_00559a10(int param_1)
     do {
       iVar4 = iVar4 + -0x88;
       iVar3 = iVar3 + -1;
-      FUN_00556b50(in_ECX[2] + iVar4);
+      CopyAssign_Struct(in_ECX[2] + iVar4);
     } while (iVar3 != 0);
   }
                     /* WARNING: Subroutine does not return */
-  FUN_00466680(in_ECX[2],DAT_011e86d8);
+  Mem_FreeOrRelease(in_ECX[2],DAT_011e86d8);
 }
 
 
 
 // 00559c50  FUN_00559c50
+
+/* AI guess (low): Node_CopyLinkFields - Copies linked node fields from source */
 
 void FUN_00559c50(undefined4 *param_1,int *param_2)
 
@@ -16987,7 +17547,7 @@ void std::bad_alloc::ctor_dtor(void)
   undefined4 *puVar1;
   undefined **local_c [3];
   
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_011e86e4);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_011e86e4);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010f2e48,1);
     local_c[0] = vftable;
@@ -17008,20 +17568,22 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 00559d50  FUN_00559d50
+// 00559d50  Obj_ScalarDeletingDtor
 
-void FUN_00559d50(byte param_1)
+/* AI name (high): frees member and optionally frees self */
+
+void Obj_ScalarDeletingDtor(byte param_1)
 
 {
   int in_ECX;
   
   if (*(int *)(in_ECX + 0x18) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*(int *)(in_ECX + 0x18),DAT_011e86d8);
+    Mem_FreeOrRelease(*(int *)(in_ECX + 0x18),DAT_011e86d8);
   }
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -17117,18 +17679,18 @@ void std::bad_alloc::ctor_dtor
   in_ECX[0xba] = 0;
   in_ECX[0xbb] = 0;
   local_14 = 0xd;
-  FUN_0053c9e0(DAT_01101268,0);
+  Vec2_ResizeFill(DAT_01101268,0);
   local_14 = CONCAT31(local_14._1_3_,0xe);
-  uVar2 = FUN_005451f0(uVar1);
-  FUN_00514b80(uVar2);
-  uVar2 = FUN_005451f0();
-  FUN_00514b80(uVar2);
-  uVar2 = FUN_005451f0();
-  FUN_00514b80(uVar2);
-  uVar2 = FUN_005451f0();
-  FUN_00514b80(uVar2);
-  uVar2 = FUN_00540790();
-  FUN_005406c0(uVar2);
+  uVar2 = Mat3x4_GetIdentitySingleton(uVar1);
+  Mat3x4_CopyFromBlock(uVar2);
+  uVar2 = Mat3x4_GetIdentitySingleton();
+  Mat3x4_CopyFromBlock(uVar2);
+  uVar2 = Mat3x4_GetIdentitySingleton();
+  Mat3x4_CopyFromBlock(uVar2);
+  uVar2 = Mat3x4_GetIdentitySingleton();
+  Mat3x4_CopyFromBlock(uVar2);
+  uVar2 = Matrix4_GetIdentitySingleton();
+  Struct64_CopyFields(uVar2);
   in_ECX[0x87] = 0xfffffffd;
   if ((int)param_1 < (int)in_ECX[0x93]) {
     in_ECX[0x93] = param_1;
@@ -17136,7 +17698,7 @@ void std::bad_alloc::ctor_dtor
   if ((int)param_1 < (int)in_ECX[0x96]) {
     if ((int)param_1 < 1) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(in_ECX[0x95],DAT_011e86d8);
+      Mem_FreeOrRelease(in_ECX[0x95],DAT_011e86d8);
     }
     iVar3 = ctor_dtor(-(uint)((int)((ulonglong)param_1 * 0xc >> 0x20) != 0) |
                       (uint)((ulonglong)param_1 * 0xc),&DAT_011e86e0);
@@ -17156,7 +17718,7 @@ void std::bad_alloc::ctor_dtor
         } while (uVar1 != 0);
       }
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(in_ECX[0x95],DAT_011e86d8);
+      Mem_FreeOrRelease(in_ECX[0x95],DAT_011e86d8);
     }
     in_ECX[0x95] = iVar3;
     in_ECX[0x96] = param_1;
@@ -17168,7 +17730,7 @@ void std::bad_alloc::ctor_dtor
   if ((int)param_2 < (int)in_ECX[0x8e]) {
     if ((int)param_2 < 1) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(in_ECX[0x8d],DAT_011e86d8);
+      Mem_FreeOrRelease(in_ECX[0x8d],DAT_011e86d8);
     }
     local_64 = (void *)ctor_dtor(-(uint)((int)((ulonglong)param_2 * 0x88 >> 0x20) != 0) |
                                  (uint)((ulonglong)param_2 * 0x88),&DAT_01279918);
@@ -17188,11 +17750,11 @@ void std::bad_alloc::ctor_dtor
         do {
           iVar3 = iVar3 + -0x88;
           uVar1 = uVar1 - 1;
-          FUN_00556b50(in_ECX[0x8d] + iVar3);
+          CopyAssign_Struct(in_ECX[0x8d] + iVar3);
         } while (uVar1 != 0);
       }
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(in_ECX[0x8d],DAT_011e86d8);
+      Mem_FreeOrRelease(in_ECX[0x8d],DAT_011e86d8);
     }
     in_ECX[0x8d] = local_64;
     in_ECX[0x8e] = param_2;
@@ -17204,7 +17766,7 @@ void std::bad_alloc::ctor_dtor
   if ((int)param_3 < (int)in_ECX[0x92]) {
     if ((int)param_3 < 1) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(in_ECX[0x91],DAT_011e86d8);
+      Mem_FreeOrRelease(in_ECX[0x91],DAT_011e86d8);
     }
     local_64 = (void *)ctor_dtor(-(uint)((int)((ulonglong)param_3 * 0x38 >> 0x20) != 0) |
                                  (uint)((ulonglong)param_3 * 0x38),&DAT_01279918);
@@ -17224,11 +17786,11 @@ void std::bad_alloc::ctor_dtor
         do {
           iVar3 = iVar3 + -0x38;
           uVar1 = uVar1 - 1;
-          FUN_00555520(in_ECX[0x91] + iVar3);
+          Class_CopyHeaderFields(in_ECX[0x91] + iVar3);
         } while (uVar1 != 0);
       }
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(in_ECX[0x91],DAT_011e86d8);
+      Mem_FreeOrRelease(in_ECX[0x91],DAT_011e86d8);
     }
     in_ECX[0x91] = local_64;
     in_ECX[0x92] = param_3;
@@ -17240,7 +17802,7 @@ void std::bad_alloc::ctor_dtor
   if ((int)param_5 < (int)in_ECX[0xa2]) {
     if ((int)param_5 < 1) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(in_ECX[0xa1],DAT_011e86d8);
+      Mem_FreeOrRelease(in_ECX[0xa1],DAT_011e86d8);
     }
     iVar3 = ctor_dtor(-(uint)((int)((ulonglong)param_5 * 8 >> 0x20) != 0) |
                       (uint)((ulonglong)param_5 * 8),&DAT_01279918);
@@ -17257,7 +17819,7 @@ void std::bad_alloc::ctor_dtor
         uVar1 = uVar4;
       }
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(in_ECX[0xa1],DAT_011e86d8);
+      Mem_FreeOrRelease(in_ECX[0xa1],DAT_011e86d8);
     }
     in_ECX[0xa1] = iVar3;
     in_ECX[0xa2] = param_5;
@@ -17269,7 +17831,7 @@ void std::bad_alloc::ctor_dtor
   if ((int)param_4 < (int)in_ECX[0x9a]) {
     if ((int)param_4 < 1) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(in_ECX[0x99],DAT_011e86d8);
+      Mem_FreeOrRelease(in_ECX[0x99],DAT_011e86d8);
     }
     iVar3 = ctor_dtor(-(uint)((int)((ulonglong)param_4 * 0x10 >> 0x20) != 0) |
                       (uint)((ulonglong)param_4 * 0x10),&DAT_01279918);
@@ -17288,7 +17850,7 @@ void std::bad_alloc::ctor_dtor
         } while (param_4 != 0);
       }
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(in_ECX[0x99],DAT_011e86d8);
+      Mem_FreeOrRelease(in_ECX[0x99],DAT_011e86d8);
     }
     in_ECX[0x99] = iVar3;
     in_ECX[0x9a] = param_4;
@@ -17330,7 +17892,7 @@ void std::bad_alloc::ctor_dtor
       uVar2 = in_ECX[0x9d];
     }
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(uVar2,DAT_011e86d8);
+    Mem_FreeOrRelease(uVar2,DAT_011e86d8);
   }
 LAB_0055a501:
   in_ECX[0x9c] = param_5;
@@ -17340,7 +17902,7 @@ LAB_0055a501:
   if ((int)param_6 < (int)in_ECX[0xa6]) {
     if ((int)param_6 < 1) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(in_ECX[0xa5],DAT_011e86d8);
+      Mem_FreeOrRelease(in_ECX[0xa5],DAT_011e86d8);
     }
     iVar3 = ctor_dtor(-(uint)((int)((ulonglong)param_6 * 0x90 >> 0x20) != 0) |
                       (uint)((ulonglong)param_6 * 0x90),&DAT_01279918);
@@ -17364,7 +17926,7 @@ LAB_0055a501:
         } while (uVar1 != 0);
       }
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(in_ECX[0xa5],DAT_011e86d8);
+      Mem_FreeOrRelease(in_ECX[0xa5],DAT_011e86d8);
     }
     in_ECX[0xa5] = iVar3;
     in_ECX[0xa6] = param_6;
@@ -17376,7 +17938,7 @@ LAB_0055a501:
   if ((int)param_6 < (int)in_ECX[0xaa]) {
     if ((int)param_6 < 1) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(in_ECX[0xa9],DAT_011e86d8);
+      Mem_FreeOrRelease(in_ECX[0xa9],DAT_011e86d8);
     }
     iVar3 = ctor_dtor(-(uint)((int)((ulonglong)param_6 * 0x90 >> 0x20) != 0) |
                       (uint)((ulonglong)param_6 * 0x90),&DAT_01279918);
@@ -17400,7 +17962,7 @@ LAB_0055a501:
         } while (uVar1 != 0);
       }
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(in_ECX[0xa9],DAT_011e86d8);
+      Mem_FreeOrRelease(in_ECX[0xa9],DAT_011e86d8);
     }
     in_ECX[0xa9] = iVar3;
     in_ECX[0xaa] = param_6;
@@ -17423,7 +17985,7 @@ LAB_0055a501:
   in_ECX[0xb4] = 0xffffffff;
   in_ECX[0xb6] = 0;
   in_ECX[0xb7] = 0;
-  puVar6 = (undefined4 *)FUN_004665d0(0x100,DAT_01279910);
+  puVar6 = (undefined4 *)Mem_AllocWithTlsHeap(0x100,DAT_01279910);
   if (puVar6 == (undefined4 *)0x0) {
     std::exception::exception((exception *)&local_5c,&PTR_s_bad_allocation_010f2e48,1);
     local_5c = vftable;
@@ -17439,7 +18001,7 @@ LAB_0055a501:
   in_ECX[0x84] = puVar6;
   iVar3 = (**(code **)(*DAT_012799ac + 0x40))(1,0);
   ctor_dtor(L"fake_key");
-  FUN_00548190(0x400);
+  Obj_SetFlagsNotify(0x400);
   uVar2 = 0x3f800000;
   if ((_DAT_01279310 & 1) == 0) {
     _DAT_01279310 = _DAT_01279310 | 1;
@@ -17456,13 +18018,13 @@ LAB_0055a501:
   *(undefined4 *)(iVar3 + 0x194) = 0x43b40000;
   *(undefined4 *)(iVar3 + 0x198) = 0x461c4000;
   *(undefined4 *)(iVar3 + 0x19c) = 0x461c4000;
-  FUN_00546a90();
+  Range_ComputeInvSpans();
   FUN_0054ad60(1);
   *(undefined4 *)(iVar3 + 0x1a0) = 0;
   *(undefined4 *)(iVar3 + 0x1a4) = 0x43b40000;
   *(undefined4 *)(iVar3 + 0x1a8) = 0x461c4000;
   *(undefined4 *)(iVar3 + 0x1ac) = 0x461c4000;
-  FUN_00546a90();
+  Range_ComputeInvSpans();
   FUN_0054ad60(1);
   uStack_58 = 0x3f800000;
   uStack_54 = 0;
@@ -17476,13 +18038,13 @@ LAB_0055a501:
   uStack_34 = 0;
   uStack_30 = 0;
   pvStack_2c = (void *)0x0;
-  thunk_FUN_00404a10(&uStack_58);
+  Obj_SetMatrix3x4FromArray(&uStack_58);
   *(undefined1 *)(iVar3 + 0x561) = 1;
   *(undefined4 *)(iVar3 + 0x1c8) = 0xc0000000;
   *(undefined4 *)(in_ECX[0x84] + 0x10) = *(undefined4 *)(iVar3 + 4);
   iVar3 = (**(code **)(*DAT_012799ac + 0x40))(1,0);
   ctor_dtor(L"fill_light");
-  FUN_00548190(0x400);
+  Obj_SetFlagsNotify(0x400);
   if ((_DAT_01279310 & 1) == 0) {
     DAT_01279300 = 0x3f800000;
     _DAT_01279310 = _DAT_01279310 | 1;
@@ -17498,13 +18060,13 @@ LAB_0055a501:
   *(undefined4 *)(iVar3 + 0x194) = 0x43b40000;
   *(undefined4 *)(iVar3 + 0x198) = 0x461c4000;
   *(undefined4 *)(iVar3 + 0x19c) = 0x461c4000;
-  FUN_00546a90();
+  Range_ComputeInvSpans();
   FUN_0054ad60(1);
   *(undefined4 *)(iVar3 + 0x1a0) = 0;
   *(undefined4 *)(iVar3 + 0x1a4) = 0x43b40000;
   *(undefined4 *)(iVar3 + 0x1a8) = 0x461c4000;
   *(undefined4 *)(iVar3 + 0x1ac) = 0x461c4000;
-  FUN_00546a90();
+  Range_ComputeInvSpans();
   FUN_0054ad60(1);
   local_60 = 0x3f800000;
   local_5c = (undefined **)0x0;
@@ -17518,7 +18080,7 @@ LAB_0055a501:
   uStack_3c = 0;
   uStack_38 = 0;
   uStack_34 = 0;
-  thunk_FUN_00404a10(&local_60);
+  Obj_SetMatrix3x4FromArray(&local_60);
   *(undefined1 *)(iVar3 + 0x561) = 0;
   *(undefined4 *)(in_ECX[0x84] + 0x14) = *(undefined4 *)(iVar3 + 4);
   ExceptionList = pvStack_2c;
@@ -17567,12 +18129,12 @@ void Elemental::Snapshot::ctor_dtor(void)
   *in_ECX = vftable;
   local_4 = 0xe;
   if (in_ECX[0x84] != 0) {
-    piVar2 = (int *)FUN_00555b70(uVar1);
+    piVar2 = (int *)Table_LookupValueById_00555b70(uVar1);
     if (piVar2 != (int *)0x0) {
       (**(code **)(*piVar2 + 0x1c))();
       *(undefined4 *)(in_ECX[0x84] + 0x10) = 0;
     }
-    piVar2 = (int *)FUN_00555b70();
+    piVar2 = (int *)Table_LookupValueById_00555b70();
     if (piVar2 != (int *)0x0) {
       (**(code **)(*piVar2 + 0x1c))();
       *(undefined4 *)(in_ECX[0x84] + 0x14) = 0;
@@ -17581,23 +18143,23 @@ void Elemental::Snapshot::ctor_dtor(void)
     if (piVar2 != (int *)0x0) {
       if (piVar2[2] != 0) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(piVar2[2],DAT_011e86d8);
+        Mem_FreeOrRelease(piVar2[2],DAT_011e86d8);
       }
       if (*piVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(piVar2,DAT_011e86d8);
+        Mem_FreeOrRelease(piVar2,DAT_011e86d8);
       }
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*piVar2,DAT_011e86d8);
+      Mem_FreeOrRelease(*piVar2,DAT_011e86d8);
     }
   }
-  FUN_00555740();
+  Container_DeleteAllElements();
   if (0 < (int)in_ECX[0x9b]) {
     in_ECX[0x9b] = 0;
   }
   if (0 < (int)in_ECX[0x9e]) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x9d],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x9d],DAT_011e86d8);
   }
   in_ECX[0x9c] = 0;
   if (0 < (int)in_ECX[0x97]) {
@@ -17605,7 +18167,7 @@ void Elemental::Snapshot::ctor_dtor(void)
   }
   if (0 < (int)in_ECX[0x9a]) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x99],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x99],DAT_011e86d8);
   }
   in_ECX[0x98] = 0;
   if (0 < (int)in_ECX[0x8f]) {
@@ -17613,7 +18175,7 @@ void Elemental::Snapshot::ctor_dtor(void)
   }
   if (0 < (int)in_ECX[0x92]) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x91],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x91],DAT_011e86d8);
   }
   in_ECX[0x90] = 0;
   if (0 < (int)in_ECX[0x8b]) {
@@ -17621,7 +18183,7 @@ void Elemental::Snapshot::ctor_dtor(void)
   }
   if (0 < (int)in_ECX[0x8e]) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x8d],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x8d],DAT_011e86d8);
   }
   in_ECX[0x8c] = 0;
   if (0 < (int)in_ECX[0x93]) {
@@ -17629,7 +18191,7 @@ void Elemental::Snapshot::ctor_dtor(void)
   }
   if (0 < (int)in_ECX[0x96]) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x95],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x95],DAT_011e86d8);
   }
   in_ECX[0x94] = 0;
   if (0 < (int)in_ECX[0xa3]) {
@@ -17637,7 +18199,7 @@ void Elemental::Snapshot::ctor_dtor(void)
   }
   if (0 < (int)in_ECX[0xa6]) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0xa5],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0xa5],DAT_011e86d8);
   }
   in_ECX[0xa4] = 0;
   if (0 < (int)in_ECX[0xa7]) {
@@ -17645,72 +18207,72 @@ void Elemental::Snapshot::ctor_dtor(void)
   }
   if (0 < (int)in_ECX[0xaa]) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0xa9],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0xa9],DAT_011e86d8);
   }
   in_ECX[0xa8] = 0;
   if (in_ECX[0xbe] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0xbe],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0xbe],DAT_011e86d8);
   }
   if (in_ECX[0xbc] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0xbc],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0xbc],DAT_011e86d8);
   }
   if (in_ECX[0xba] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0xba],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0xba],DAT_011e86d8);
   }
   if (in_ECX[0xb8] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0xb8],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0xb8],DAT_011e86d8);
   }
   if (in_ECX[0xae] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0xae],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0xae],DAT_011e86d8);
   }
   if (in_ECX[0xac] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0xac],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0xac],DAT_011e86d8);
   }
   if (in_ECX[0xa9] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0xa9],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0xa9],DAT_011e86d8);
   }
   if (in_ECX[0xa5] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0xa5],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0xa5],DAT_011e86d8);
   }
   if (in_ECX[0xa1] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0xa1],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0xa1],DAT_011e86d8);
   }
   if (in_ECX[0x9d] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x9d],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x9d],DAT_011e86d8);
   }
   if (in_ECX[0x99] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x99],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x99],DAT_011e86d8);
   }
   if (in_ECX[0x95] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x95],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x95],DAT_011e86d8);
   }
   if (in_ECX[0x91] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x91],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x91],DAT_011e86d8);
   }
   if (in_ECX[0x8d] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x8d],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x8d],DAT_011e86d8);
   }
   if (in_ECX[0x88] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x88],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x88],DAT_011e86d8);
   }
   if (in_ECX[0x85] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x85],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x85],DAT_011e86d8);
   }
   ExceptionList = local_c;
   return;
@@ -17747,7 +18309,7 @@ void Elemental::Snapshot::vf01(void)
     if (uVar1 != *(uint *)(in_ECX + 0x238)) {
       if ((int)uVar1 < 1) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x234),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x234),DAT_011e86d8);
       }
       pvVar2 = (void *)std::bad_alloc::ctor_dtor
                                  (-(uint)((int)((ulonglong)uVar1 * 0x88 >> 0x20) != 0) |
@@ -17767,11 +18329,11 @@ void Elemental::Snapshot::vf01(void)
           do {
             iVar9 = iVar9 + -0x88;
             iVar11 = iVar11 + -1;
-            FUN_00556b50(*(int *)(in_ECX + 0x234) + iVar9);
+            CopyAssign_Struct(*(int *)(in_ECX + 0x234) + iVar9);
           } while (iVar11 != 0);
         }
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x234),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x234),DAT_011e86d8);
       }
       *(void **)(in_ECX + 0x234) = pvVar2;
       *(uint *)(in_ECX + 0x238) = uVar1;
@@ -17789,7 +18351,7 @@ void Elemental::Snapshot::vf01(void)
         uVar13 = *(undefined4 *)(in_ECX + 0x244);
 LAB_0055b0d9:
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(uVar13,DAT_011e86d8);
+        Mem_FreeOrRelease(uVar13,DAT_011e86d8);
       }
       pvVar2 = (void *)std::bad_alloc::ctor_dtor
                                  (-(uint)((int)((ulonglong)uVar1 * 0x38 >> 0x20) != 0) |
@@ -17809,7 +18371,7 @@ LAB_0055b0d9:
           do {
             iVar9 = iVar9 + -0x38;
             iVar11 = iVar11 + -1;
-            FUN_00555520(*(int *)(in_ECX + 0x244) + iVar9);
+            Class_CopyHeaderFields(*(int *)(in_ECX + 0x244) + iVar9);
           } while (iVar11 != 0);
         }
         uVar13 = *(undefined4 *)(in_ECX + 0x244);
@@ -17829,7 +18391,7 @@ LAB_0055b0d9:
     if (uVar1 != *(uint *)(in_ECX + 600)) {
       if ((int)uVar1 < 1) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x254),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x254),DAT_011e86d8);
       }
       iVar9 = std::bad_alloc::ctor_dtor
                         (-(uint)((int)((ulonglong)uVar1 * 0xc >> 0x20) != 0) |
@@ -17851,7 +18413,7 @@ LAB_0055b0d9:
           } while (iVar8 != 0);
         }
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x254),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x254),DAT_011e86d8);
       }
       *(int *)(in_ECX + 0x254) = iVar9;
       *(uint *)(in_ECX + 600) = uVar1;
@@ -17867,7 +18429,7 @@ LAB_0055b0d9:
     if (uVar1 != *(uint *)(in_ECX + 0x268)) {
       if ((int)uVar1 < 1) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x264),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x264),DAT_011e86d8);
       }
       iVar9 = std::bad_alloc::ctor_dtor
                         (-(uint)((int)((ulonglong)uVar1 * 0x10 >> 0x20) != 0) |
@@ -17889,7 +18451,7 @@ LAB_0055b0d9:
           } while (iVar8 != 0);
         }
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x264),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x264),DAT_011e86d8);
       }
       *(int *)(in_ECX + 0x264) = iVar9;
       *(uint *)(in_ECX + 0x268) = uVar1;
@@ -17905,7 +18467,7 @@ LAB_0055b0d9:
     if (uVar1 != *(uint *)(in_ECX + 0x278)) {
       if ((int)uVar1 < 1) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x274),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x274),DAT_011e86d8);
       }
       iVar9 = std::bad_alloc::ctor_dtor
                         (-(uint)((int)((ulonglong)uVar1 * 8 >> 0x20) != 0) |
@@ -17930,7 +18492,7 @@ LAB_0055b0d9:
           } while (iVar8 != 0);
         }
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x274),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x274),DAT_011e86d8);
       }
       *(int *)(in_ECX + 0x274) = iVar9;
       *(uint *)(in_ECX + 0x278) = uVar1;
@@ -17948,7 +18510,7 @@ LAB_0055b0d9:
         uVar13 = *(undefined4 *)(in_ECX + 0x294);
 LAB_0055b48b:
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(uVar13,DAT_011e86d8);
+        Mem_FreeOrRelease(uVar13,DAT_011e86d8);
       }
       iVar9 = std::bad_alloc::ctor_dtor
                         (-(uint)((int)((ulonglong)uVar1 * 0x90 >> 0x20) != 0) |
@@ -17991,7 +18553,7 @@ LAB_0055b48b:
         uVar13 = *(undefined4 *)(in_ECX + 0x2a4);
 LAB_0055b55c:
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(uVar13,DAT_011e86d8);
+        Mem_FreeOrRelease(uVar13,DAT_011e86d8);
       }
       iVar9 = std::bad_alloc::ctor_dtor
                         (-(uint)((int)((ulonglong)uVar1 * 0x90 >> 0x20) != 0) |
@@ -18032,7 +18594,7 @@ LAB_0055b55c:
     if (uVar1 != *(uint *)(in_ECX + 0x288)) {
       if ((int)uVar1 < 1) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x284),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x284),DAT_011e86d8);
       }
       iVar9 = std::bad_alloc::ctor_dtor
                         (-(uint)((int)((ulonglong)uVar1 * 8 >> 0x20) != 0) |
@@ -18050,7 +18612,7 @@ LAB_0055b55c:
           iVar8 = iVar6;
         }
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x284),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x284),DAT_011e86d8);
       }
       *(int *)(in_ECX + 0x284) = iVar9;
       *(uint *)(in_ECX + 0x288) = uVar1;
@@ -18063,7 +18625,7 @@ LAB_0055b55c:
     }
     if (0 < *(int *)(in_ECX + 0x238)) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*(undefined4 *)(in_ECX + 0x234),DAT_011e86d8);
+      Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x234),DAT_011e86d8);
     }
     *(undefined4 *)(in_ECX + 0x230) = 0;
     iVar11 = *(int *)(in_ECX + 0x10) * 2 + 2;
@@ -18076,7 +18638,7 @@ LAB_0055b55c:
       if (uVar1 != *(uint *)(in_ECX + 0x238)) {
         if ((int)uVar1 < 1) {
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(*(undefined4 *)(in_ECX + 0x234),DAT_011e86d8);
+          Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x234),DAT_011e86d8);
         }
         pvVar2 = (void *)std::bad_alloc::ctor_dtor
                                    (-(uint)((int)((ulonglong)uVar1 * 0x88 >> 0x20) != 0) |
@@ -18096,11 +18658,11 @@ LAB_0055b55c:
             do {
               iVar11 = iVar11 + -0x88;
               iVar9 = iVar9 + -1;
-              FUN_00556b50(*(int *)(in_ECX + 0x234) + iVar11);
+              CopyAssign_Struct(*(int *)(in_ECX + 0x234) + iVar11);
             } while (iVar9 != 0);
           }
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(*(undefined4 *)(in_ECX + 0x234),DAT_011e86d8);
+          Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x234),DAT_011e86d8);
         }
         *(void **)(in_ECX + 0x234) = pvVar2;
         *(uint *)(in_ECX + 0x238) = uVar1;
@@ -18116,7 +18678,7 @@ LAB_0055b55c:
       if (uVar1 != *(uint *)(in_ECX + 0x238)) {
         if ((int)uVar1 < 1) {
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(*(undefined4 *)(in_ECX + 0x234),DAT_011e86d8);
+          Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x234),DAT_011e86d8);
         }
         pvVar2 = (void *)std::bad_alloc::ctor_dtor
                                    (-(uint)((int)((ulonglong)uVar1 * 0x88 >> 0x20) != 0) |
@@ -18136,11 +18698,11 @@ LAB_0055b55c:
             do {
               iVar9 = iVar9 + -0x88;
               iVar11 = iVar11 + -1;
-              FUN_00556b50(*(int *)(in_ECX + 0x234) + iVar9);
+              CopyAssign_Struct(*(int *)(in_ECX + 0x234) + iVar9);
             } while (iVar11 != 0);
           }
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(*(undefined4 *)(in_ECX + 0x234),DAT_011e86d8);
+          Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x234),DAT_011e86d8);
         }
         *(void **)(in_ECX + 0x234) = pvVar2;
         *(uint *)(in_ECX + 0x238) = uVar1;
@@ -18154,7 +18716,7 @@ LAB_0055b55c:
     }
     if (0 < *(int *)(in_ECX + 0x248)) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*(undefined4 *)(in_ECX + 0x244),DAT_011e86d8);
+      Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x244),DAT_011e86d8);
     }
     *(undefined4 *)(in_ECX + 0x240) = 0;
     iVar11 = *(int *)(in_ECX + 0x14) * 2 + 2;
@@ -18167,7 +18729,7 @@ LAB_0055b55c:
       if (uVar1 != *(uint *)(in_ECX + 0x248)) {
         if ((int)uVar1 < 1) {
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(*(undefined4 *)(in_ECX + 0x244),DAT_011e86d8);
+          Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x244),DAT_011e86d8);
         }
         pvVar2 = (void *)std::bad_alloc::ctor_dtor
                                    (-(uint)((int)((ulonglong)uVar1 * 0x38 >> 0x20) != 0) |
@@ -18187,11 +18749,11 @@ LAB_0055b55c:
             do {
               iVar11 = iVar11 + -0x38;
               iVar9 = iVar9 + -1;
-              FUN_00555520(*(int *)(in_ECX + 0x244) + iVar11);
+              Class_CopyHeaderFields(*(int *)(in_ECX + 0x244) + iVar11);
             } while (iVar9 != 0);
           }
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(*(undefined4 *)(in_ECX + 0x244),DAT_011e86d8);
+          Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x244),DAT_011e86d8);
         }
         *(void **)(in_ECX + 0x244) = pvVar2;
         *(uint *)(in_ECX + 0x248) = uVar1;
@@ -18207,7 +18769,7 @@ LAB_0055b55c:
       if (uVar1 != *(uint *)(in_ECX + 0x248)) {
         if ((int)uVar1 < 1) {
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(*(undefined4 *)(in_ECX + 0x244),DAT_011e86d8);
+          Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x244),DAT_011e86d8);
         }
         pvVar2 = (void *)std::bad_alloc::ctor_dtor
                                    (-(uint)((int)((ulonglong)uVar1 * 0x38 >> 0x20) != 0) |
@@ -18227,11 +18789,11 @@ LAB_0055b55c:
             do {
               iVar9 = iVar9 + -0x38;
               iVar11 = iVar11 + -1;
-              FUN_00555520(*(int *)(in_ECX + 0x244) + iVar9);
+              Class_CopyHeaderFields(*(int *)(in_ECX + 0x244) + iVar9);
             } while (iVar11 != 0);
           }
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(*(undefined4 *)(in_ECX + 0x244),DAT_011e86d8);
+          Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x244),DAT_011e86d8);
         }
         *(void **)(in_ECX + 0x244) = pvVar2;
         *(uint *)(in_ECX + 0x248) = uVar1;
@@ -18245,7 +18807,7 @@ LAB_0055b55c:
     }
     if (0 < *(int *)(in_ECX + 600)) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*(undefined4 *)(in_ECX + 0x254),DAT_011e86d8);
+      Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x254),DAT_011e86d8);
     }
     *(undefined4 *)(in_ECX + 0x250) = 0;
     iVar11 = *(int *)(in_ECX + 0x18) * 2 + 2;
@@ -18260,7 +18822,7 @@ LAB_0055b55c:
           uVar13 = *(undefined4 *)(in_ECX + 0x254);
 LAB_0055bc30:
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(uVar13,DAT_011e86d8);
+          Mem_FreeOrRelease(uVar13,DAT_011e86d8);
         }
         iVar8 = std::bad_alloc::ctor_dtor
                           (-(uint)((int)((ulonglong)uVar1 * 0xc >> 0x20) != 0) |
@@ -18300,7 +18862,7 @@ LAB_0055bc30:
           uVar13 = *(undefined4 *)(in_ECX + 0x254);
 LAB_0055bd10:
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(uVar13,DAT_011e86d8);
+          Mem_FreeOrRelease(uVar13,DAT_011e86d8);
         }
         iVar9 = std::bad_alloc::ctor_dtor
                           (-(uint)((int)((ulonglong)uVar1 * 0xc >> 0x20) != 0) |
@@ -18336,7 +18898,7 @@ LAB_0055bd10:
     }
     if (0 < *(int *)(in_ECX + 0x268)) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*(undefined4 *)(in_ECX + 0x264),DAT_011e86d8);
+      Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x264),DAT_011e86d8);
     }
     *(undefined4 *)(in_ECX + 0x260) = 0;
     iVar11 = *(int *)(in_ECX + 0x1c) * 2 + 2;
@@ -18351,7 +18913,7 @@ LAB_0055bd10:
           uVar13 = *(undefined4 *)(in_ECX + 0x264);
 LAB_0055be34:
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(uVar13,DAT_011e86d8);
+          Mem_FreeOrRelease(uVar13,DAT_011e86d8);
         }
         iVar8 = std::bad_alloc::ctor_dtor
                           (-(uint)((int)((ulonglong)uVar1 * 0x10 >> 0x20) != 0) |
@@ -18391,7 +18953,7 @@ LAB_0055be34:
           uVar13 = *(undefined4 *)(in_ECX + 0x264);
 LAB_0055bf14:
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(uVar13,DAT_011e86d8);
+          Mem_FreeOrRelease(uVar13,DAT_011e86d8);
         }
         iVar9 = std::bad_alloc::ctor_dtor
                           (-(uint)((int)((ulonglong)uVar1 * 0x10 >> 0x20) != 0) |
@@ -18427,7 +18989,7 @@ LAB_0055bf14:
     }
     if (0 < *(int *)(in_ECX + 0x278)) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*(undefined4 *)(in_ECX + 0x274),DAT_011e86d8);
+      Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x274),DAT_011e86d8);
     }
     *(undefined4 *)(in_ECX + 0x270) = 0;
     iVar11 = *(int *)(in_ECX + 0x28) * 2 + 2;
@@ -18440,7 +19002,7 @@ LAB_0055bf14:
       if (uVar1 != *(uint *)(in_ECX + 0x278)) {
         if ((int)uVar1 < 1) {
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(*(undefined4 *)(in_ECX + 0x274),DAT_011e86d8);
+          Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x274),DAT_011e86d8);
         }
         iVar8 = std::bad_alloc::ctor_dtor
                           (-(uint)((int)((ulonglong)uVar1 * 8 >> 0x20) != 0) |
@@ -18464,7 +19026,7 @@ LAB_0055bf14:
             } while (iVar11 != 0);
           }
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(*(undefined4 *)(in_ECX + 0x274),DAT_011e86d8);
+          Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x274),DAT_011e86d8);
         }
         *(int *)(in_ECX + 0x274) = iVar8;
         *(uint *)(in_ECX + 0x278) = uVar1;
@@ -18480,7 +19042,7 @@ LAB_0055bf14:
       if (uVar1 != *(uint *)(in_ECX + 0x278)) {
         if ((int)uVar1 < 1) {
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(*(undefined4 *)(in_ECX + 0x274),DAT_011e86d8);
+          Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x274),DAT_011e86d8);
         }
         iVar9 = std::bad_alloc::ctor_dtor
                           (-(uint)((int)((ulonglong)uVar1 * 8 >> 0x20) != 0) |
@@ -18504,7 +19066,7 @@ LAB_0055bf14:
             } while (iVar8 != 0);
           }
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(*(undefined4 *)(in_ECX + 0x274),DAT_011e86d8);
+          Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x274),DAT_011e86d8);
         }
         *(int *)(in_ECX + 0x274) = iVar9;
         *(uint *)(in_ECX + 0x278) = uVar1;
@@ -18518,7 +19080,7 @@ LAB_0055bf14:
     }
     if (0 < *(int *)(in_ECX + 0x298)) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*(undefined4 *)(in_ECX + 0x294),DAT_011e86d8);
+      Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x294),DAT_011e86d8);
     }
     *(undefined4 *)(in_ECX + 0x290) = 0;
     iVar11 = *(int *)(in_ECX + 0x20) * 2 + 2;
@@ -18531,7 +19093,7 @@ LAB_0055bf14:
       if (uVar1 != *(uint *)(in_ECX + 0x298)) {
         if ((int)uVar1 < 1) {
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(*(undefined4 *)(in_ECX + 0x294),DAT_011e86d8);
+          Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x294),DAT_011e86d8);
         }
         iVar8 = std::bad_alloc::ctor_dtor
                           (-(uint)((int)((ulonglong)uVar1 * 0x90 >> 0x20) != 0) |
@@ -18556,7 +19118,7 @@ LAB_0055bf14:
             } while (iVar11 != 0);
           }
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(*(undefined4 *)(in_ECX + 0x294),DAT_011e86d8);
+          Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x294),DAT_011e86d8);
         }
         *(int *)(in_ECX + 0x294) = iVar8;
         *(uint *)(in_ECX + 0x298) = uVar1;
@@ -18572,7 +19134,7 @@ LAB_0055bf14:
       if (uVar1 != *(uint *)(in_ECX + 0x298)) {
         if ((int)uVar1 < 1) {
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(*(undefined4 *)(in_ECX + 0x294),DAT_011e86d8);
+          Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x294),DAT_011e86d8);
         }
         iVar9 = std::bad_alloc::ctor_dtor
                           (-(uint)((int)((ulonglong)uVar1 * 0x90 >> 0x20) != 0) |
@@ -18597,7 +19159,7 @@ LAB_0055bf14:
             } while (iVar8 != 0);
           }
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(*(undefined4 *)(in_ECX + 0x294),DAT_011e86d8);
+          Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x294),DAT_011e86d8);
         }
         *(int *)(in_ECX + 0x294) = iVar9;
         *(uint *)(in_ECX + 0x298) = uVar1;
@@ -18611,7 +19173,7 @@ LAB_0055bf14:
     }
     if (0 < *(int *)(in_ECX + 0x2a8)) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*(undefined4 *)(in_ECX + 0x2a4),DAT_011e86d8);
+      Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x2a4),DAT_011e86d8);
     }
     *(undefined4 *)(in_ECX + 0x2a0) = 0;
     iVar11 = *(int *)(in_ECX + 0x24) * 2 + 2;
@@ -18624,7 +19186,7 @@ LAB_0055bf14:
       if (uVar1 != *(uint *)(in_ECX + 0x2a8)) {
         if ((int)uVar1 < 1) {
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(*(undefined4 *)(in_ECX + 0x2a4),DAT_011e86d8);
+          Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x2a4),DAT_011e86d8);
         }
         iVar8 = std::bad_alloc::ctor_dtor
                           (-(uint)((int)((ulonglong)uVar1 * 0x90 >> 0x20) != 0) |
@@ -18649,7 +19211,7 @@ LAB_0055bf14:
             } while (iVar11 != 0);
           }
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(*(undefined4 *)(in_ECX + 0x2a4),DAT_011e86d8);
+          Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x2a4),DAT_011e86d8);
         }
         *(int *)(in_ECX + 0x2a4) = iVar8;
         *(uint *)(in_ECX + 0x2a8) = uVar1;
@@ -18665,7 +19227,7 @@ LAB_0055bf14:
       if (uVar1 != *(uint *)(in_ECX + 0x2a8)) {
         if ((int)uVar1 < 1) {
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(*(undefined4 *)(in_ECX + 0x2a4),DAT_011e86d8);
+          Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x2a4),DAT_011e86d8);
         }
         iVar9 = std::bad_alloc::ctor_dtor
                           (-(uint)((int)((ulonglong)uVar1 * 0x90 >> 0x20) != 0) |
@@ -18690,7 +19252,7 @@ LAB_0055bf14:
             } while (iVar8 != 0);
           }
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(*(undefined4 *)(in_ECX + 0x2a4),DAT_011e86d8);
+          Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x2a4),DAT_011e86d8);
         }
         *(int *)(in_ECX + 0x2a4) = iVar9;
         *(uint *)(in_ECX + 0x2a8) = uVar1;
@@ -18703,9 +19265,11 @@ LAB_0055bf14:
 
 
 
-// 0055c5f0  FUN_0055c5f0
+// 0055c5f0  Pool_AllocNextSlot0x88
 
-int FUN_0055c5f0(void)
+/* AI name (med): bumps counter and grows 0x88-stride pool */
+
+int Pool_AllocNextSlot0x88(void)
 
 {
   uint uVar1;
@@ -18734,7 +19298,7 @@ int FUN_0055c5f0(void)
     if (uVar1 != *(uint *)(in_ECX + 0x238)) {
       if ((int)uVar1 < 1) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x234),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x234),DAT_011e86d8);
       }
       pvVar2 = (void *)std::bad_alloc::ctor_dtor
                                  (-(uint)((int)((ulonglong)uVar1 * 0x88 >> 0x20) != 0) |
@@ -18754,11 +19318,11 @@ int FUN_0055c5f0(void)
           do {
             iVar4 = iVar4 + -0x88;
             iVar3 = iVar3 + -1;
-            FUN_00556b50(*(int *)(in_ECX + 0x234) + iVar4);
+            CopyAssign_Struct(*(int *)(in_ECX + 0x234) + iVar4);
           } while (iVar3 != 0);
         }
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x234),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x234),DAT_011e86d8);
       }
       *(void **)(in_ECX + 0x234) = pvVar2;
       *(uint *)(in_ECX + 0x238) = uVar1;
@@ -18770,19 +19334,21 @@ int FUN_0055c5f0(void)
 
 
 
-// 0055c760  FUN_0055c760
+// 0055c760  Obj_CloneRecord
 
-int FUN_0055c760(int param_1)
+/* AI name (med): allocates record and copies 0x40 bytes of fields */
+
+int Obj_CloneRecord(int param_1)
 
 {
   int iVar1;
   undefined4 in_ECX;
   
-  iVar1 = FUN_0055c5f0();
+  iVar1 = Pool_AllocNextSlot0x88();
   if (iVar1 == 0) {
     return 0;
   }
-  FUN_00551710(in_ECX,param_1);
+  Ctor_CopyFromSource(in_ECX,param_1);
   *(undefined4 *)(iVar1 + 0x38) = *(undefined4 *)(param_1 + 0x38);
   *(undefined4 *)(iVar1 + 0x3c) = *(undefined4 *)(param_1 + 0x3c);
   *(undefined4 *)(iVar1 + 0x40) = *(undefined4 *)(param_1 + 0x40);
@@ -18793,6 +19359,8 @@ int FUN_0055c760(int param_1)
 
 
 // 0055c7c0  FUN_0055c7c0
+
+/* AI guess (low): Script_BuildParamList - Builds parameter array from list, resolves each entry */
 
 int FUN_0055c7c0(undefined4 param_1,int *param_2,int param_3,int *param_4)
 
@@ -18806,11 +19374,11 @@ int FUN_0055c7c0(undefined4 param_1,int *param_2,int param_3,int *param_4)
   uint uVar6;
   int iVar7;
   
-  iVar3 = FUN_0055c5f0();
+  iVar3 = Pool_AllocNextSlot0x88();
   if (iVar3 == 0) {
     return 0;
   }
-  FUN_00551710(in_ECX,param_1);
+  Ctor_CopyFromSource(in_ECX,param_1);
   iVar1 = (int)param_4;
   *(int **)(iVar3 + 0x38) = param_2;
   *(int *)(iVar3 + 0x3c) = param_3;
@@ -18831,9 +19399,9 @@ int FUN_0055c7c0(undefined4 param_1,int *param_2,int param_3,int *param_4)
       }
       if (param_2 == (int *)0x0) {
         if (*piVar5 == 7) {
-          iVar4 = FUN_00553f30(in_ECX,(short)*piVar5 + (short)DAT_01101284);
+          iVar4 = Table_FindEntryByKey(in_ECX,(short)*piVar5 + (short)DAT_01101284);
           if (iVar4 == 0) {
-            FUN_0053cfe0();
+            Connect_EnsureInitAndGet();
             param_2 = (int *)Connect::ParamErrorBase::ctor_dtor();
           }
           else {
@@ -18861,13 +19429,15 @@ LAB_0055c8ff:
 
 // 0055c930  FUN_0055c930
 
+/* AI guess (low): Query_FilteredResult - Calls helper then vtable check gating result */
+
 uint FUN_0055c930(int param_1)
 
 {
   char cVar1;
   uint uVar2;
   
-  uVar2 = FUN_0055c760(param_1);
+  uVar2 = Obj_CloneRecord(param_1);
   if (uVar2 == 0) {
     return 0;
   }
@@ -18878,6 +19448,8 @@ uint FUN_0055c930(int param_1)
 
 
 // 0055c970  FUN_0055c970
+
+/* AI guess (low): Wrap_CreateAndPost - Calls unnamed creator then posts result */
 
 void FUN_0055c970(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
@@ -18892,6 +19464,8 @@ void FUN_0055c970(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 // 0055c9b0  FUN_0055c9b0
+
+/* AI guess (low): Pool_AllocateSlotIndex - allocates next slot index from counters */
 
 int FUN_0055c9b0(undefined4 param_1)
 
@@ -18922,7 +19496,7 @@ int FUN_0055c9b0(undefined4 param_1)
     if (uVar1 != *(uint *)(in_ECX + 0x248)) {
       if ((int)uVar1 < 1) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x244),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x244),DAT_011e86d8);
       }
       pvVar2 = (void *)std::bad_alloc::ctor_dtor
                                  (-(uint)((int)((ulonglong)uVar1 * 0x38 >> 0x20) != 0) |
@@ -18942,11 +19516,11 @@ int FUN_0055c9b0(undefined4 param_1)
           do {
             iVar4 = iVar4 + -0x38;
             iVar3 = iVar3 + -1;
-            FUN_00555520(*(int *)(in_ECX + 0x244) + iVar4);
+            Class_CopyHeaderFields(*(int *)(in_ECX + 0x244) + iVar4);
           } while (iVar3 != 0);
         }
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x244),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x244),DAT_011e86d8);
       }
       *(void **)(in_ECX + 0x244) = pvVar2;
       *(uint *)(in_ECX + 0x248) = uVar1;
@@ -18954,7 +19528,7 @@ int FUN_0055c9b0(undefined4 param_1)
   }
   *(int *)(in_ECX + 0x23c) = iVar4 + 1;
   iVar4 = *(int *)(in_ECX + 0x244) + iVar4 * 0x38;
-  FUN_00551710(in_ECX,0);
+  Ctor_CopyFromSource(in_ECX,0);
   FUN_00559370(iVar4,param_1);
   return iVar4;
 }
@@ -18962,6 +19536,8 @@ int FUN_0055c9b0(undefined4 param_1)
 
 
 // 0055cb30  FUN_0055cb30
+
+/* AI guess (low): Wrap_Unk_00558e30 - forwards to 00558e30 after two helper lookups */
 
 void FUN_0055cb30(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
                  undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8,
@@ -18974,17 +19550,20 @@ void FUN_0055cb30(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   
   uVar1 = FUN_00554220(in_ECX);
   uVar2 = FUN_00554300(in_ECX);
-  FUN_00558e30(uVar1,uVar2,param_2,param_3,param_4,param_5,param_6,param_7,param_8,param_9);
+  Mat4_BuildRecordTransposed
+            (uVar1,uVar2,param_2,param_3,param_4,param_5,param_6,param_7,param_8,param_9);
   return;
 }
 
 
 
-// 0055cb90  FUN_0055cb90
+// 0055cb90  Wrap_005590a0
 
-void FUN_0055cb90(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8,
-                 undefined4 param_9)
+/* AI name (med): Calls two getters then forwards to FUN_005590a0 */
+
+void Wrap_005590a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+                  undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8,
+                  undefined4 param_9)
 
 {
   undefined4 uVar1;
@@ -18993,13 +19572,16 @@ void FUN_0055cb90(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   
   uVar1 = FUN_00554220(in_ECX);
   uVar2 = FUN_00554300(in_ECX);
-  FUN_005590a0(uVar1,uVar2,param_2,param_3,param_4,param_5,param_6,param_7,param_8,param_9);
+  RenderItem_CreateWithMatrix
+            (uVar1,uVar2,param_2,param_3,param_4,param_5,param_6,param_7,param_8,param_9);
   return;
 }
 
 
 
 // 0055cbf0  FUN_0055cbf0
+
+/* AI guess (low): Table_SetEntryIfValid - stores pointer into table when parameter nonzero */
 
 void FUN_0055cbf0(int param_1,int param_2)
 
@@ -19017,9 +19599,11 @@ void FUN_0055cbf0(int param_1,int param_2)
 
 
 
-// 0055cc50  FUN_0055cc50
+// 0055cc50  Table_ZeroNonPositive
 
-void FUN_0055cc50(void)
+/* AI name (med): Zeroes entries where source value is below one */
+
+void Table_ZeroNonPositive(void)
 
 {
   int iVar1;
@@ -19062,9 +19646,11 @@ void Havok::hk_00884090_dup(int param_1,undefined4 param_2)
 
 
 
-// 0055cd60  FUN_0055cd60
+// 0055cd60  Buf_CopyAssign
 
-void FUN_0055cd60(int *param_1)
+/* AI name (med): copies byte buffer from source */
+
+void Buf_CopyAssign(int *param_1)
 
 {
   int iVar1;
@@ -19093,9 +19679,11 @@ void FUN_0055cd60(int *param_1)
 
 
 
-// 0055cdc0  FUN_0055cdc0
+// 0055cdc0  List_InitSentinel
 
-void FUN_0055cdc0(void)
+/* AI name (high): initializes sentinel list head node */
+
+void List_InitSentinel(void)
 
 {
   int iVar1;
@@ -19123,7 +19711,7 @@ void Elemental::Snapshot::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -19131,6 +19719,9 @@ void Elemental::Snapshot::vf00(byte param_1)
 
 
 // 0055ce40  FUN_0055ce40
+
+/* AI guess (low): Ctor_InitRangeFromTree_0055ce40 - zeroes pair then fills from tree helper result
+    */
 
 int * FUN_0055ce40(int *param_1,undefined4 param_2)
 
@@ -19151,9 +19742,11 @@ int * FUN_0055ce40(int *param_1,undefined4 param_2)
 
 
 
-// 0055ce80  FUN_0055ce80
+// 0055ce80  Vec_AssignBytes
 
-void FUN_0055ce80(undefined4 *param_1)
+/* AI name (med): Copy-assigns byte vector with reallocation */
+
+void Vec_AssignBytes(undefined4 *param_1)
 
 {
   int *piVar1;
@@ -19169,7 +19762,7 @@ void FUN_0055ce80(undefined4 *param_1)
     if (iVar3 < 1) {
       if (*piVar1 != 0) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*piVar1,DAT_011e86d8);
+        Mem_FreeOrRelease(*piVar1,DAT_011e86d8);
       }
     }
     else {
@@ -19177,7 +19770,7 @@ void FUN_0055ce80(undefined4 *param_1)
       if (iVar3 != in_ECX[3]) {
         if (*piVar1 != 0) {
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(*piVar1,DAT_011e86d8);
+          Mem_FreeOrRelease(*piVar1,DAT_011e86d8);
         }
         in_ECX[3] = iVar3;
         iVar3 = std::bad_alloc::ctor_dtor(iVar3,&DAT_011e86e0);
@@ -19197,9 +19790,11 @@ void FUN_0055ce80(undefined4 *param_1)
 
 
 
-// 0055cf30  FUN_0055cf30
+// 0055cf30  Tree_InitHeadNode
 
-void FUN_0055cf30(void)
+/* AI name (med): head node init, same pattern */
+
+void Tree_InitHeadNode(void)
 
 {
   int iVar1;
@@ -19262,7 +19857,7 @@ void std::out_of_range::ctor_dtor(undefined4 param_1,int *param_2)
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_34,(ThrowInfo *)&DAT_010510f0);
   }
-  FUN_00555480(DAT_01106d90 ^ (uint)(auStackY_f0 + 0x8c));
+  Tree_IterPrev(DAT_01106d90 ^ (uint)(auStackY_f0 + 0x8c));
   piVar6 = (int *)*param_2;
   if (*(char *)((int)piVar6 + 0x21) == '\0') {
     if (*(char *)(param_2[2] + 0x21) == '\0') {
@@ -19298,7 +19893,7 @@ void std::out_of_range::ctor_dtor(undefined4 param_1,int *param_2)
   iVar2 = *(int *)(in_ECX + 4);
   if (*(int **)(iVar2 + 8) == param_2) {
     if (*(char *)((int)piVar6 + 0x21) == '\0') {
-      uVar4 = FUN_005553d0(piVar6);
+      uVar4 = Tree_IncrementNode(piVar6);
       *(undefined4 *)(iVar2 + 8) = uVar4;
     }
     else {
@@ -19368,41 +19963,45 @@ LAB_0055d1ae:
   }
   if (param_2[6] == 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(param_2,DAT_011e86d8);
+    Mem_FreeOrRelease(param_2,DAT_011e86d8);
   }
                     /* WARNING: Subroutine does not return */
-  FUN_00466680(param_2[6],DAT_011e86d8);
+  Mem_FreeOrRelease(param_2[6],DAT_011e86d8);
 }
 
 
 
-// 0055d250  FUN_0055d250
+// 0055d250  Tree_DestroySubtree
 
-void FUN_0055d250(int param_1)
+/* AI name (high): Recursive tree destroy freeing nodes */
+
+void Tree_DestroySubtree(int param_1)
 
 {
   if (*(char *)(param_1 + 0x21) != '\0') {
     return;
   }
-  FUN_0055d250(*(undefined4 *)(param_1 + 8));
+  Tree_DestroySubtree(*(undefined4 *)(param_1 + 8));
   if (*(int *)(param_1 + 0x18) == 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(param_1,DAT_011e86d8);
+    Mem_FreeOrRelease(param_1,DAT_011e86d8);
   }
                     /* WARNING: Subroutine does not return */
-  FUN_00466680(*(int *)(param_1 + 0x18),DAT_011e86d8);
+  Mem_FreeOrRelease(*(int *)(param_1 + 0x18),DAT_011e86d8);
 }
 
 
 
-// 0055d300  FUN_0055d300
+// 0055d300  List_ResetToEmpty
 
-void FUN_0055d300(void)
+/* AI name (med): reinitialises sentinel list head */
+
+void List_ResetToEmpty(void)
 
 {
   int in_ECX;
   
-  FUN_0055d250(*(undefined4 *)(*(int *)(in_ECX + 4) + 4));
+  Tree_DestroySubtree(*(undefined4 *)(*(int *)(in_ECX + 4) + 4));
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
   *(undefined4 *)(in_ECX + 8) = 0;
   *(undefined4 *)*(undefined4 *)(in_ECX + 4) = *(undefined4 *)(in_ECX + 4);
@@ -19412,9 +20011,11 @@ void FUN_0055d300(void)
 
 
 
-// 0055d380  FUN_0055d380
+// 0055d380  Vec_AtChecked
 
-void FUN_0055d380(undefined4 *param_1,int *param_2,int *param_3)
+/* AI name (med): Indexed access throws out_of_range */
+
+void Vec_AtChecked(undefined4 *param_1,int *param_2,int *param_3)
 
 {
   char cVar1;
@@ -19429,7 +20030,7 @@ void FUN_0055d380(undefined4 *param_1,int *param_2,int *param_3)
   piVar6 = *(int **)(in_ECX + 4);
   piVar3 = param_2;
   if ((param_2 == (int *)*piVar6) && (param_3 == piVar6)) {
-    FUN_0055d250(piVar6[1]);
+    Tree_DestroySubtree(piVar6[1]);
     *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
     *(undefined4 *)(in_ECX + 8) = 0;
     *(undefined4 *)*(undefined4 *)(in_ECX + 4) = *(undefined4 *)(in_ECX + 4);
@@ -19495,7 +20096,7 @@ std::bad_alloc::ctor_dtor
   uStack_3c = DAT_01106d90 ^ (uint)(local_2c + 10);
   local_14 = (undefined1 *)&uStack_3c;
   ExceptionList = &local_10;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_011e86e4);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_011e86e4);
   local_18 = puVar1;
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_2c,&PTR_s_bad_allocation_010f2e48,1);
@@ -19512,7 +20113,7 @@ std::bad_alloc::ctor_dtor
   puVar1[5] = param_4[2];
   local_20 = puVar1;
   local_1c = puVar1;
-  FUN_0055cd60(param_4 + 3);
+  Buf_CopyAssign(param_4 + 3);
   *(undefined1 *)(puVar1 + 8) = param_5;
   *(undefined1 *)((int)puVar1 + 0x21) = 0;
   ExceptionList = local_10;
@@ -19529,7 +20130,7 @@ void Catch_All_0055d508(void)
   int unaff_EBP;
   
                     /* WARNING: Subroutine does not return */
-  FUN_00466680(*(undefined4 *)(unaff_EBP + -0x14),DAT_011e86d8);
+  Mem_FreeOrRelease(*(undefined4 *)(unaff_EBP + -0x14),DAT_011e86d8);
 }
 
 
@@ -19660,9 +20261,11 @@ void std::length_error::ctor_dtor
 
 
 
-// 0055d7a0  FUN_0055d7a0
+// 0055d7a0  Tree_LowerBoundByKey
 
-void FUN_0055d7a0(undefined4 *param_1,int *param_2)
+/* AI name (med): lower_bound search by key */
+
+void Tree_LowerBoundByKey(undefined4 *param_1,int *param_2)
 
 {
   undefined4 uVar1;
@@ -19697,7 +20300,7 @@ void FUN_0055d7a0(undefined4 *param_1,int *param_2)
       *param_1 = uVar1;
       return;
     }
-    FUN_00555420();
+    RbTree_IteratorStepNext();
   }
   if (param_2[3] < *piVar3) {
     puVar5 = (undefined4 *)std::length_error::ctor_dtor(&param_2,bVar2,puVar5,piVar3);
@@ -19712,9 +20315,11 @@ void FUN_0055d7a0(undefined4 *param_1,int *param_2)
 
 
 
-// 0055d8a0  FUN_0055d8a0
+// 0055d8a0  RbTree_InitSentinel2
 
-void FUN_0055d8a0(void)
+/* AI name (med): allocates tree head node, sets sentinel links */
+
+void RbTree_InitSentinel2(void)
 
 {
   int iVar1;
@@ -19733,6 +20338,8 @@ void FUN_0055d8a0(void)
 
 
 // 0055d8d0  FUN_0055d8d0
+
+/* AI guess (low): Map_FindOrInsertKey - tree find or insert with key reference */
 
 undefined4 * FUN_0055d8d0(undefined4 *param_1,int *param_2,int *param_3)
 
@@ -19767,7 +20374,7 @@ undefined4 * FUN_0055d8d0(undefined4 *param_1,int *param_2,int *param_3)
     iVar3 = param_2[3];
     iVar4 = iVar3 - iVar2;
     if (iVar2 < iVar3) {
-      FUN_00555420();
+      RbTree_IteratorStepNext();
       if (param_2[3] < iVar2) {
         if (*(char *)(param_2[2] + 0x21) == '\0') {
           std::length_error::ctor_dtor(param_1,1,param_2,param_3);
@@ -19780,7 +20387,7 @@ undefined4 * FUN_0055d8d0(undefined4 *param_1,int *param_2,int *param_3)
       iVar4 = iVar3 - iVar2;
     }
     if (SBORROW4(iVar3,iVar2) != iVar4 < 0) {
-      FUN_00555480();
+      Tree_IterPrev();
       if ((param_2 == *(int **)(in_ECX + 4)) || (iVar2 < param_2[3])) {
         if (*(char *)(param_2[2] + 0x21) == '\0') {
           std::length_error::ctor_dtor(param_1,1,param_2,param_3);
@@ -19791,7 +20398,7 @@ undefined4 * FUN_0055d8d0(undefined4 *param_1,int *param_2,int *param_3)
       }
     }
   }
-  puVar5 = (undefined4 *)FUN_0055d7a0(local_8,param_3);
+  puVar5 = (undefined4 *)Tree_LowerBoundByKey(local_8,param_3);
   *param_1 = *puVar5;
   return param_1;
 }

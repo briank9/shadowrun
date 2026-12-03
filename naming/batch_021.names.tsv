@@ -1,0 +1,301 @@
+address	name	confidence	reason
+00408160	Stub_Empty	low	Empty body, no callees
+00408d80	Unk_TempObjCall_A	low	Two calls on local temporaries, purpose unclear
+0040de20	FinalLoading_ScalarDtor	high	Destructor with delete-flag branch calling free
+004151c0	SharedRefPair_Release	med	Releases two refcounted pointers held by object
+0041d640	Paths_SetPrivateMatchSetupFile	high	Builds PrivateMatch_Setup_Ad.xur path string
+0041ed60	Paths_SetPreBotMatchFile	high	Builds PreBotMatch.xur path string
+00424d90	Paths_SetVignette2File	high	Builds Vignette2.xur path string
+00427280	Reset_ZeroAfterInit	med	Init helper then memset zeroes object
+00427700	Wrap_SetFloatConst	low	Forwards param with fixed float constant
+0042c310	Reset_ZeroAfterInit2	med	Init helper then memset, same as Reset_ZeroAfterInit
+0042fc50	Reset_ZeroAndSetValue	med	Init helper, memset, then stores param value
+004386d0	BitCursor_Advance	med	Advances 32-bit word cursor by signed bit offset
+0043d750	Unk_GetResultViaTempObj	low	Temp objects, returns out-value, purpose unclear
+0043dd10	Unk_SetupWithMask	low	Stores field, mask 0xff, calls three helpers
+00441380	Unk_GetViaOutParam	low	Out-param helper call, returns value
+00441420	Unk_GetClampedNonNeg	low	Returns helper result clamped to zero if negative
+004461e0	Record44_CopyAssign	med	Copy-assigns record with refcounted members
+004469c0	RecordVector_Assign	med	Assigns record vector, destroying surplus elements
+00449630	Mem_CopyDwords	high	Copies N dwords from source, returns end pointer
+0044fbc0	Ctor_KindHeader0x14	low	Zero-inits object, sets kind 0x14 and param
+00450fe0	Unk_TempObjCall_B	low	Temp object init, value lookup, then call
+00451ac0	Unk_TempObjCall_C	low	Temp object init then call on param value
+00453770	Unk_TempObjCallRet	low	Temp object init, returns out-value
+00457150	Vector_AssignRangeCopy	med	Copies range into vector, sets end pointers
+00457330	Lookup_WStrOrDefault	low	Wide-key lookup with fallback to stored value
+0045e920	Array24_CopyRange	med	Copies 24-byte entries, destroys extras
+00463530	Mem_FillDwordsReturnEnd	med	Fills dwords then returns pointer past end
+00467320	WString_Assign	high	Assigns wide string using wcsnlen and allocator
+00469ab0	Str_GetNthToken	high	strtok_s splits string, returns Nth token
+00469e70	WStrList_FindByPrefix	med	Searches wide string list, returns matching entry
+00469f70	Path_NormalizeSlashes	high	Converts forward slashes to backslashes in place
+0046f1c0	Obj_ReleaseField30	med	Releases refcounted pointer at offset 0x30
+00471da0	Tree_PropagateStateFlags	med	Recursively copies flag bytes to child nodes
+00472c90	Log_WriteIfEnabled	med	Writes log line when flags and threshold set
+00473140	LockFreeList_Push	high	CAS loop pushes node onto global list head
+004775b0	PageMgr_GetRequiredPage	med	Finds page or asserts is a required page
+0047b240	Resource_ReleaseRefCount	med	Decrements refcount, frees resource at zero under locks
+00480270	RingQueue_TryPop	high	Locked ring buffer pop, returns success flag
+00480fc0	Node_UnlinkAndDelete	med	Unlinks node from global list, then frees it
+004826f0	Array16_InitRange	med	Zeroes 16-byte entries, asserts on leftovers
+00488660	Math_RoundFloatToInt	high	Rounds float to nearest int, half up
+0048a5b0	Pool_ReleaseSlot	med	Atomic slot release with packed index tags
+004957b0	Obj_SetNameAndFlag	low	Stores string param, sets state flag byte
+00497a30	Wrap_InitThenFinalize	low	Forwards six args to init, then one more call
+0049dcc0	Wrap_0049da70	low	Thin forwarder to FUN_0049da70
+004a8da0	Global_ReleaseAndNull_A	med	Deletes global object via vtable, clears pointer
+004b2600	Math_LerpWithFactor	med	Linear interpolation scaled by helper factor
+004bd4c0	List_RemoveHandle	med	Locked CAS on flags, unlinks handle from list
+004c7060	Wrap_CallWithMember28	low	Forwards to FUN_004c5c20 using member at 0x28
+004d2be0	Subsystems_ShutdownAll	med	Refcount-gated shutdown, releases many globals
+004d5700	Tree_LowerBound	med	Tree search returning first node not less than key
+004daac0	Tree_RelinkNode	low	Relinks tree node with sentinel checks
+004dc000	IdTable_GetValue	med	Handle table lookup with generation check
+004df900	List_InitSentinel	high	Initialises list sentinel with self pointers
+004e6330	Ptr_FreeOwned	med	Frees owned pointer field if non-null
+004eb140	IdTable_GetValue_Dup	med	Same handle lookup as IdTable_GetValue
+004ecb40	IdList_AdvanceValid	med	Advances list past entries with stale handles
+004ed170	List_InsertNewNode	med	Allocates node and links it after tail
+004f0550	Vector_InsertRange	med	Grows vector and inserts N elements
+004f2a70	ParamError_Init	low	Builds Connect ParamError object, purpose unclear
+004f4120	TreeIter_Advance	low	Advances tree iterator to next node
+004fb030	Math_VecTransform_A	low	Large float vector math, no named callees
+004fd420	Math_ClampAbs	low	Short float clamp using ABS
+005327e0	Wrap_00531c30	low	Forwards to FUN_00531c30
+00552f60	Mem_CopySafe	med	memcpy_s copy via helper with size
+00560700	Handle_SetFloatOne	med	Sets float 1.0 at offset 0x1c of resolved object
+00569140	Global_ReleaseAndNull_B	med	Deletes global object via vtable, clears pointer
+0056cd70	Tonemap_Init	med	Initialises Elemental TonemapControl
+00577e90	Wrap_530d60	low	Calls FUN_00530d60 after setup
+0057b4c0	Global_ReleaseAndNull_C	med	Deletes global object via vtable, clears pointer
+00583b40	Locked_CopyState	med	Critical section wraps memmove of state
+00594870	Unk_InitSequence	low	Chain of init helpers, purpose unclear
+00595b40	AIMap_PositionInfo_Init	med	Initialises gaia AIMap position info
+00599050	Array36_CallVirtual0	med	Calls vtable slot 0 on each 36-byte entry
+005a4b30	Array_FillDwords	med	Fills dword range with a value
+005a5200	Handle_ClearMatching	med	Clears handle entries matching a value
+005a5db0	Unk_CallsBC24F0	low	Calls two helpers, no strings, purpose unclear
+005ace90	Wrap_587ab0	low	Forwards to FUN_00587ab0
+005ad6b0	Array16_CopyRange	med	Copies 16-byte records between ranges
+005b1220	Wrap_5b0f40	low	Forwards to FUN_005b0f40
+005b6510	Vector_BuildFromRange	low	Builds vector with length checks, purpose unclear
+005c3b20	Vector_CheckedAppend	low	Length checks then append, purpose unclear
+005cd8b0	Serialize_Fields	med	Calls vtable 0x18 on fields of sizes 8,4,1
+005d1e00	Unk_DispatchMulti	low	Calls four helpers, purpose unclear
+005d25d0	Wrap_5d23f0	low	Forwards to FUN_005d23f0
+005d45a0	Unk_CopyState	low	Copy helper chain, purpose unclear
+005d4cb0	Dtor_FreeIfOwned	low	Calls free helper only
+005d4d10	Wrap_5d4830	low	Forwards to FUN_005d4830
+005db5d0	Parse_IntsFromString	high	sscanf-style %d parsing of integer tuples
+005e6eb0	Copy_8DwordsToObj	low	Copies eight dwords into object
+005e8290	Obj_InitAndLoad	low	Init helpers and load call, purpose unclear
+005e98a0	Scene_UpdateObjects	low	Large dispatcher calling many helpers
+005fbb70	Obj_ReleaseList	low	Releases list members, frees on zero
+00611eb0	Obj_FreeIfNonNull	low	Frees owned pointer on fail path
+00635b50	Unk_ObjCtor_635b50	low	Calls F002 and several init helpers
+00636f80	List_ClearAndFreeNodes	med	Walks list freeing each node via allocator
+00637e50	Obj_ResetDefaults	med	Sets default sentinel values in object
+006381c0	List_UnlinkAndFree	med	Unlinks node, frees it, decrements count
+0063d400	Stub_Empty_B	low	Empty body, no callees
+0064b460	Dyconet_AuthorizeTransaction	high	Logs failed to authorize transaction type
+00656190	Unk_CallsHelper_656190	low	Calls FUN_00636b90, purpose unclear
+0065ee50	Char_SetIfChanged	med	Writes char only when value differs
+00661c30	Netlib_BuildBitstreamMsg	med	Builds Netlib bitstream message
+00671ab0	Timer_QueryFrequency	med	Queries performance frequency, converts to ticks
+00674550	Obj_AllocOrFail	low	Allocates object, fails on bad alloc
+006782f0	Get_Field68	med	Returns dword at offset 0x68
+0067e310	Wrap_67af60	low	Forwards to FUN_0067af60
+00684310	Netlib_MessengerMsg_Build	med	Builds Netlib messenger message from fields
+0068b210	Netlib_HiveTxnRequest_Create	high	Creates DyconetHive transaction request message
+0069d900	Adept_NetworkInit	low	Network init sequence with Adept virtual call
+0069ed40	Netlib_HiveTxnRequest_Create2	med	Creates hive transaction request, variant
+006a1f20	Tree_IterNext	med	Advances tree iterator skipping sentinel nodes
+006a5130	IdTable_GetValue_C	med	Handle table lookup with generation check
+006a5ad0	Wrap_488ca0	low	Forwards to FUN_00488ca0
+006bb1d0	IdTable_GetValue_D	med	Handle table lookup with generation check
+006c1af0	Obj_ReleaseOrFail	low	Releases object and fails on zero refcount
+006da220	Vector_AllocChecked	low	Allocates buffer, bad_alloc on failure
+006dc230	Global_ReleaseAndNull_D	med	Deletes global object via vtable, clears pointer
+006e5350	Global_ReleaseAndNull_E	med	Deletes global object via vtable, clears pointer
+006f6550	Unk_CallsF5BE0	low	Calls FUN_006f5be0, purpose unclear
+006f8a90	Wrap_78e900	low	Forwards to FUN_0078e900
+006faae0	CriticalSection_Init	high	Initialises critical section with length checks
+006fd9c0	IdTable_GetValue_E	med	Handle table lookup with generation check
+007001f0	Handle_GetItemRect	med	Reads 0x40-stride item rect from handle data
+0070a370	Obj_AllocArray	low	Allocates array, bad_alloc on failure
+00720d80	Obj_ReleaseFn	low	Releases via helper, fails on error
+00723ca0	CriticalSection_Destroy	high	DeleteCriticalSection then helper release
+00732290	Bink_PlaybackLoop	med	Bink pause and helper sequence
+00744940	Wrap_744790	low	Forwards to FUN_00744790
+0074de10	Worker_Loop	med	Loop with Sleep and object helpers
+0074f0a0	Vector_BuildFromList	low	Length checks, builds vector from list
+007687c0	Wrap_004ce200	low	Forwards to FUN_004ce200
+00778660	Wrap_7785e0	low	Forwards to FUN_007785e0
+0077b9f0	Stub_ReturnZero	low	Returns zero, no callees
+0077d060	Unk_PackBits_77d060	low	Packs bits, purpose unclear
+0078cd70	Unk_PackBits_78cd70	low	Packs bits, purpose unclear
+0078eb70	Vector_CheckedAt	med	Index lookup with out_of_range check
+0078f220	Obj_AddRef	med	Interlocked increment of refcount
+007924d0	Wrap_791e60	low	Forwards to FUN_00791e60
+007a4780	Array_LoadCombinedFloats	low	Loads floats via vtable calls
+007ab7b0	IdTable_GetValue_F	med	Handle table lookup with generation check
+007af330	Wrap_4f11a0	low	Forwards to FUN_004f11a0
+007b17c0	Obj_FatalCheck	low	Calls fatal helper on failure
+007c58b0	Handle_CallVirtual38	med	Resolves handle and calls vtable slot 0x38
+007e30a0	Unk_Calls_504B30	low	Calls three helpers, purpose unclear
+007eb000	IdTable_GetValue_G	med	Handle table lookup with generation check
+00803960	Global_ReleaseAndNull_F	med	Deletes global object via vtable, clears pointer
+00804fa0	Wrap_BC21C0	low	Forwards to FUN_00bc21c0
+008159b0	Ptr_SetFromParamField4	low	Copies field at param offset 4
+0082b6d0	Refcount_Release	med	Interlocked decrement, frees at zero
+00832150	Global_ReleaseAndNull_G	med	Deletes global object via vtable, clears pointer
+00846c30	Wrap_846290	low	Forwards to FUN_00846290
+0084a020	Obj_BuildFromParts	low	Calls several build helpers, purpose unclear
+00855430	Array16_CopyRange_B	med	Copies 16-byte entries between ranges
+0085e870	Obj_ReleaseOnFail	low	Releases and fails on error
+0085eee0	Vector_AllocInit	low	Allocates vector, bad_alloc on failure
+0086a280	Obj_ReleaseWithCheck	low	Releases object, fails on error
+0086fc30	IdTable_GetValue_H	med	Handle table lookup with generation check
+00883900	Wrap_883420	low	Forwards to FUN_00883420
+008866f0	Wrap_47c770	low	Forwards to FUN_0047c770
+008885d0	Array_GetPairClamped	med	Returns pair at index, clamped to count
+008994e0	Obj_InitWithCheck	low	Init with bad_alloc and fatal path
+0089e770	Global_ReleaseAndNull_H	med	Deletes global object via vtable, clears pointer
+008a0330	Array32_CopyRange	med	Copies 32-byte entries between ranges
+008a6060	Wrap_8a5090	low	Forwards to FUN_008a5090
+008a61f0	Obj_ReleaseOrFail2	low	Releases object, fails on error
+008a6500	Wrap_8a47a0	low	Forwards to FUN_008a47a0
+008a65b0	Wrap_8a4e90	low	Forwards to FUN_008a4e90
+008a7090	Wrap_8a65b0	low	Forwards to FUN_008a65b0
+008b0150	Obj_InitViaHelper	low	Calls helper and fails on error
+008b92b0	Unk_Calls_8a3160	low	Calls two helpers, purpose unclear
+008c25a0	Unk_Calls_4a4620	low	Calls helper, purpose unclear
+008c88b0	Global_ReleaseAndNull_I	med	Deletes global object via vtable, clears pointer
+008cf200	Unk_LargeCalls_bc4a40	low	Long body, calls one helper
+008d83a0	Global_ReleaseAndNull_J	med	Deletes global object via vtable, clears pointer
+008da960	Math_AsinAtan2	med	Calls asin and atan2 intrinsics
+008ef580	Obj_ReleaseFail	low	Releases object, fails on error
+008f2ea0	Unk_Calls_4dbae0	low	Calls two helpers, purpose unclear
+008fa6c0	Vector_CheckedGrow	low	Length checks before growing buffer
+0090e160	Handle_GetPageId	med	Returns page id or -1 when invalid
+00914ed0	Obj_ReleaseFail2	low	Releases object, fails on error
+0091aa70	Vector_AllocOnly	low	Allocates buffer, bad_alloc on failure
+00925f60	Unk_Calls_922ac0	low	Long body, multiple helper calls
+0093ae50	Locked_AssignState	low	Locked assign with length checks and copy
+00941020	Unk_Calls_ab1a0	low	Long body, calls BipedProjectileChange helpers
+00946000	Obj_ReleaseFail3	low	Releases object, fails on error
+009749c0	Wrap_974370	low	Forwards to FUN_00974370
+00975680	Array_DestructElements	med	Vector destructor iterator over elements
+00979b30	Wrap_cd520	low	Forwards to FUN_005cd520
+0098fb60	Locked_UpdateBridge	low	Locked update calling three helpers
+00990270	List_FindByKey	med	Searches two lists for entry with key
+00990340	Wrap_98fc70	low	Forwards to FUN_0098fc70
+00993580	Obj_ZeroInit	med	Zeroes object fields, sets first dword
+00995330	Wwise_Alloc	high	Allocates via AK::MemoryMgr::Malloc
+00998350	Locked_CallsCritSec	low	Critical section wraps several helpers
+00999110	Math_PowCalc	med	Calls pow intrinsic with helper data
+0099c270	Wwise_Free	high	Frees via AK::MemoryMgr::Free
+0099c6a0	Wwise_Malloc_B	high	Allocates via AK::MemoryMgr::Malloc
+0099d820	Wrap_99d720	low	Forwards to FUN_0099d720
+0099f190	List_RemoveValue	med	Removes first matching value from array
+0099f280	Wrap_99f140	low	Forwards to FUN_0099f140
+009a2000	Array20_EraseFront	med	Moves 20-byte entries, shrinks size
+009a3890	Wrap_9a3070	low	Forwards to FUN_009a3070
+009a6820	Math_ClampNaN	low	NaN check and helper call
+009a6f10	Wrap_9a6aa0	low	Forwards to FUN_009a6aa0
+009aaca0	Get_Field18	med	Returns dword at offset 0x18
+009ab300	Unk_Calls_9c7590	low	Calls several helpers, purpose unclear
+009acbd0	Array_NotifyEntries	med	Calls vtable 0x50 on flagged entries
+009add60	Wrap_9ad9f0	low	Forwards to FUN_009ad9f0
+009ae6a0	RefCount_Inc_Wrap	low	Forwards to interlocked increment
+009af380	Wrap_9a9b10	low	Forwards to FUN_009a9b10
+009b0110	RefCount_IncThenCall	low	Interlocked increment then calls helpers
+009b3e40	Unk_Calls_99fa00	low	Calls two helpers, purpose unclear
+009b4520	Wrap_9ac5b0	low	Forwards to FUN_009ac5b0
+009b5f60	Wrap_9c65a0	low	Forwards to FUN_009c65a0
+009b65e0	Wrap_9c6800	low	Forwards to FUN_009c6800
+009b6620	Wrap_9c6830	low	Forwards to FUN_009c6830
+009b81e0	Wrap_9b20e0	low	Forwards to FUN_009b20e0
+009c5450	Wwise_FreeAndNull	med	Frees Wwise allocation, clears pointer
+009c5bd0	Wwise_Free_B	high	Frees via AK::MemoryMgr::Free
+009c6610	Locked_Stub	low	Critical section wrapper, no work
+009c6e40	Locked_FreeEntry	med	Locked free of entry via Wwise allocator
+009c9df0	Unk_FreeChain	low	Calls several helpers and frees
+009ced30	Timer_GetTicks	med	Reads performance counter, converts to ticks
+009d38f0	Obj_SetZeroReturnOne	low	Zeroes field, returns 1
+009df4e0	Math_PowB	low	Calls pow intrinsic, long body
+009e2870	Wrap_9899f6	low	Forwards to FUN_009899f6
+00a3d7a0	Geom_ProcessTriangles	low	Long geometry body, no named callees
+00a4e400	Tls_CopyToThreadBuffer	med	Gets TLS value then memcpy
+00a71400	Geom_SegmentTriangleTest	med	Triangle geometry distance test, squared terms
+00a95c30	Unk_Calls_B3D020	low	Long body, several helpers
+00a98a00	Wrap_bd9100	low	Calls helpers then memcpy
+00ac16e0	Tls_GetValueWrap	low	TLS get then helper
+00accf30	Unk_Calls_acc7d0	low	Calls several helpers, purpose unclear
+00ae3db0	Math_SqrtVec	med	Computes square root of vector length
+00afe240	Unk_Calls_a94ca0	low	Calls helpers with NaN check
+00b05b00	Geom_RaySegmentTest	low	Ray-tetrahedron style test, no callees
+00b2a050	Wrap_A4DC60	low	Forwards to FUN_00a4dc60
+00b2ab20	Wrap_b2a970	low	Forwards to FUN_00b2a970
+00b2c240	Log_FormatIndexPair	med	Formats %d(%d) via TLS buffer
+00b393c0	Unk_Calls_b3a550	low	Long body, calls one helper
+00b3a4c0	Ring_TakeFromBuffer	low	Moves entries from ring buffer to output
+00b3b2e0	Math_SqrtB	low	Square root math, long body
+00b3d700	Wrap_61bf20	low	Forwards to FUN_0061bf20
+00b419b0	Matrix4_Invert	med	4x4 matrix inverse via cofactors
+00b486e0	Wrap_a4d860	low	Forwards to FUN_00a4d860
+00b51300	Tls_GetOrDefault	low	TLS lookup with helper fallback
+00b56740	Havok_ShapeFilter_Init	med	Initialises Havok shape collection filter
+00b58ff0	Get_PtrOffset10	low	Returns object address plus 0x10
+00b5ef80	Geom_BuildMatrix	low	Long geometry math, no callees
+00b6c970	Tls_Unk	low	TLS get and helper calls
+00b71f90	Wrap_A4DC60B	low	Forwards to FUN_00a4dc60
+00b74d47	CriticalSection_InitMemset	high	Initialises critical section and zeroes memory
+00b74e56	CriticalSection_Init2	high	Initialises critical section
+00b75450	Wrap_427700	low	Forwards to FUN_00427700
+00b7563a	Handle_ResolveSlot	med	Validates handle, returns slot fields
+00b75fc2	Get_DAT019872a4	low	Returns global value
+00b764de	Wrap_73e59	low	Calls helpers, purpose unclear
+00b777c9	Wrap_b8d1eb	low	Forwards to FUN_00b8d1eb
+00b79457	Wrap_b80e1d	low	Forwards to FUN_00b80e1d
+00b7b4e9	Unk_Calls_b78d45	low	Calls helpers, purpose unclear
+00b7bad7	Locked_Init	med	Critical section init with memset and increment
+00b7cd23	Wrap_b7c9db	low	Forwards to FUN_00b7c9db
+00b8159e	Wrap_b80311	low	Forwards to FUN_00b80311
+00b8173a	Unk_Calls_b7fd3b	low	Calls several helpers, purpose unclear
+00b85585	Memset_Wrap	low	Calls memset helper
+00b85b0d	Get_DAT01988684	low	Returns global value
+00b8806b	Unk_Calls_b73c80	low	Long body, calls helpers
+00b886cc	Memset_Wrap2	low	memset helper wrap
+00b888ba	Wrap_b854aa	low	Forwards to FUN_00b854aa
+00b88efa	Wrap_b88724	low	Calls helpers, purpose unclear
+00b8be3d	Str_FindWide	low	wcsstr-based search helper
+00b90a0a	Unk_Calls_b8137d	low	Long body, calls helpers
+00b922ac	Wrap_b8f5ea	low	Calls helpers, purpose unclear
+00b98620	Wrap_b9a8c4	low	Calls helpers, purpose unclear
+00b99d8d	Unk_Calls_ba272d	low	Long body, calls helpers
+00b9b92e	Unk_Calls_427720	low	Calls helpers, purpose unclear
+00b9d0da	Wrap_b9bec4	low	Calls helpers, purpose unclear
+00b9de5f	Wrap_b9b416	low	Calls helpers, purpose unclear
+00b9f439	Input_SendInput	high	Calls SendInput Windows API
+00ba1af3	Memset_Wrap3	low	memset helper wrap
+00ba1beb	Unk_Calls_b80808	low	Calls helpers, purpose unclear
+00ba2204	Unk_Calls_ba1ea5	low	Calls helpers, purpose unclear
+00ba2262	Camera_InvertViewMatrix	med	Calls D3DXMatrixInverse and transform coord
+00ba436a	Vec2_NormalizeD3D	med	Uses D3DXVec2Normalize
+00ba4829	COM_AddRefCopy	med	Copies COM pointer, AddRef, E_INVALIDARG on null
+00ba4f00	Obj_CtorDefaults	med	Sets vtable and default float fields
+00ba72b0	Unk_Calls_b8732f	low	Long body, calls helpers
+00baf4c2	Memset_Wrap4	low	memset helper, long body
+00bb196f	Wrap_bb0975	low	Calls helpers, purpose unclear
+00bb58e0	Unk_FloatMath_bb58e0	low	Long float math, no named callees
+00bb70b5	Wrap_bb6e87	low	Calls helpers, purpose unclear
+00bb718d	Unk_Calls_bb6ed4	low	Calls helpers, purpose unclear
+00bc71a0	Obj_FatalCheck2	low	Calls fatal helper on failure
+00bd3980	Ctor_ParamDefaults	low	Zeroes object, sets default floats
+00bdb400	Tls_ResetMemset	low	TLS lookup, memset, helper
+00be0c60	Unk_MathTransform	low	Long matrix math, purpose unclear
+00be57a0	Unk_VecMath	low	Long vector math, purpose unclear
+00be5c00	Unk_Calls_ad4a70	low	Calls helpers, purpose unclear
+00c21700	Wrap_b41340	low	Forwards to FUN_00b41340

@@ -26,7 +26,7 @@ void hkOffsetOnlyStreamWriter::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x18);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x18);
   }
   return;
 }
@@ -100,9 +100,11 @@ float10 hkSimpleWorldRayCaster::vf01(int param_1,int param_2)
 
 
 
-// 00bdb7f0  FUN_00bdb7f0
+// 00bdb7f0  Phys_RayCastSetup
 
-void FUN_00bdb7f0(int *param_1,undefined4 *param_2,int param_3,undefined4 param_4)
+/* AI name (med): raycast setup with TtRayCastSimpl timing tag */
+
+void Phys_RayCastSetup(int *param_1,undefined4 *param_2,int param_3,undefined4 param_4)
 
 {
   undefined4 *puVar1;
@@ -167,10 +169,12 @@ void FUN_00bdb7f0(int *param_1,undefined4 *param_2,int param_3,undefined4 param_
 
 
 
-// 00bdb8f0  FUN_00bdb8f0
+// 00bdb8f0  Raycast_SetupAndCast
 
-void FUN_00bdb8f0(int *param_1,undefined4 *param_2,int param_3,undefined4 param_4,undefined4 param_5
-                 )
+/* AI name (med): Configures ray cast, profiling marker, calls dispatch vtable */
+
+void Raycast_SetupAndCast
+               (int *param_1,undefined4 *param_2,int param_3,undefined4 param_4,undefined4 param_5)
 
 {
   undefined4 *puVar1;
@@ -235,9 +239,12 @@ void FUN_00bdb8f0(int *param_1,undefined4 *param_2,int param_3,undefined4 param_
 
 
 
-// 00bdb9f0  FUN_00bdb9f0
+// 00bdb9f0  RayCast_ComputeGroupBounds
 
-void FUN_00bdb9f0(int *param_1,float *param_2,int param_3,undefined4 param_4,int param_5)
+/* AI name (med): Profiler marker, computes min/max bounds */
+
+void RayCast_ComputeGroupBounds
+               (int *param_1,float *param_2,int param_3,undefined4 param_4,int param_5)
 
 {
   uint uVar1;
@@ -387,7 +394,7 @@ void FUN_00bdb9f0(int *param_1,float *param_2,int param_3,undefined4 param_4,int
   }
   (**(code **)(*param_1 + 0x4c))(&local_30,local_3c);
   while (param_3 = param_3 + -1, -1 < param_3) {
-    FUN_00bdb8f0(param_1,param_2,param_4,iStack_44,param_5);
+    Raycast_SetupAndCast(param_1,param_2,param_4,iStack_44,param_5);
     param_2 = param_2 + 0xc;
     param_5 = param_5 + 0x60;
   }
@@ -409,10 +416,12 @@ void FUN_00bdb9f0(int *param_1,float *param_2,int param_3,undefined4 param_4,int
 
 
 
-// 00bdbd80  FUN_00bdbd80
+// 00bdbd80  Phys_RayCastSetup
 
-void FUN_00bdbd80(int *param_1,undefined4 *param_2,undefined4 param_3,int param_4,undefined4 param_5
-                 ,undefined4 param_6)
+/* AI name (high): TtRayCstFSPSim profiling mark, sets ray cast state */
+
+void Phys_RayCastSetup(int *param_1,undefined4 *param_2,undefined4 param_3,int param_4,
+                      undefined4 param_5,undefined4 param_6)
 
 {
   undefined4 *puVar1;
@@ -492,9 +501,11 @@ void Havok::hk_00bdbe80(void)
 
 
 
-// 00bdbeb0  FUN_00bdbeb0
+// 00bdbeb0  Collision_ProcessPairs
 
-void FUN_00bdbeb0(int *param_1,int param_2,int *param_3)
+/* AI name (med): Iterates pairs, calls vtable on rule match */
+
+void Collision_ProcessPairs(int *param_1,int param_2,int *param_3)
 
 {
   int *piVar1;
@@ -523,6 +534,8 @@ void FUN_00bdbeb0(int *param_1,int param_2,int *param_3)
 
 
 // 00bdbf20  FUN_00bdbf20
+
+/* AI guess (low): Obj_DispatchEntriesVirtual - Loops entries calling virtual slot 0xc */
 
 void FUN_00bdbf20(int *param_1,int param_2)
 
@@ -553,7 +566,7 @@ void hkNullBroadPhaseListener::ctor_dtor(void)
   int iVar2;
   
   TlsGetValue(DAT_0195b754);
-  puVar1 = (undefined4 *)FUN_00a49c70(8,0x1f);
+  puVar1 = (undefined4 *)Alloc_FreeSized(8,0x1f);
   *(undefined2 *)(puVar1 + 1) = 8;
   *(undefined2 *)((int)puVar1 + 6) = 1;
   *puVar1 = vftable;
@@ -578,6 +591,9 @@ void hkNullBroadPhaseListener::ctor_dtor(void)
 
 
 // 00bdc000  FUN_00bdc000
+
+/* AI guess (low): Sort_MergeRangeRecords - Scratch-buffer merge of 8-byte range records (truncated)
+    */
 
 void FUN_00bdc000(int *param_1,int *param_2)
 
@@ -604,7 +620,7 @@ void FUN_00bdc000(int *param_1,int *param_2)
     iVar3 = iVar8;
   }
   if (0x1f < iVar3) {
-    iVar8 = FUN_00a4cbf0(iVar10);
+    iVar8 = Pool_ComputeBucketSize(iVar10);
     piVar4 = TlsGetValue(DAT_0195b754);
     local_10 = piVar4[8];
     uVar9 = iVar8 + 0x10U & 0xfffffff0;
@@ -626,10 +642,10 @@ void FUN_00bdc000(int *param_1,int *param_2)
           uVar6 = uVar9;
           uVar9 = uVar5;
         }
-        iVar10 = FUN_00a4cfd0(uVar6,uVar9);
+        iVar10 = HashTable_FindSlot(uVar6,uVar9);
         if (local_4 < iVar10) {
           uVar5 = iVar8 << 8 | 1;
-          FUN_00a4cef0(uVar6,uVar9,uVar5,(int)uVar5 >> 0x1f);
+          HashTable_InsertKey64(uVar6,uVar9,uVar5,(int)uVar5 >> 0x1f);
         }
         else {
           puVar2 = (uint *)(local_c + 8 + (local_4 + iVar10) * 8);
@@ -654,7 +670,7 @@ void FUN_00bdc000(int *param_1,int *param_2)
           uVar6 = uVar9;
           uVar9 = uVar5;
         }
-        iVar8 = FUN_00a4cfd0(uVar6,uVar9);
+        iVar8 = HashTable_FindSlot(uVar6,uVar9);
         if (local_4 < iVar8) {
           if (param_1 != (int *)iVar10) {
             iVar8 = *param_2;
@@ -667,7 +683,7 @@ void FUN_00bdc000(int *param_1,int *param_2)
           uVar5 = *(uint *)(local_c + 8 + (local_4 + iVar8) * 8);
           piVar4 = (int *)(local_c + 8 + (local_4 + iVar8) * 8);
           if ((uVar5 & 0xff) < 2) {
-            FUN_00a4d140(iVar8);
+            HashTable_EraseSlot(iVar8);
             *(undefined4 *)(*piVar7 + (uVar5 >> 8) * 8) = 0;
           }
           else {
@@ -684,7 +700,7 @@ void FUN_00bdc000(int *param_1,int *param_2)
       if (iVar10 <= iVar8) {
         iVar10 = iVar8;
       }
-      FUN_00a4dbe0(param_2,iVar10,8);
+      Buffer_ReallocWithCopy(param_2,iVar10,8);
     }
     param_2[1] = iVar8;
     iVar8 = 0;
@@ -705,7 +721,7 @@ void FUN_00bdc000(int *param_1,int *param_2)
       if (iVar8 <= iVar10) {
         iVar8 = iVar10;
       }
-      FUN_00a4dbe0(piVar7,iVar8,8);
+      Buffer_ReallocWithCopy(piVar7,iVar8,8);
     }
     piVar7[1] = iVar10;
     FUN_00a4da60();
@@ -763,7 +779,7 @@ void FUN_00bdc000(int *param_1,int *param_2)
     if (iVar8 <= iVar10) {
       iVar8 = iVar10;
     }
-    FUN_00a4dbe0(param_2,iVar8,8);
+    Buffer_ReallocWithCopy(param_2,iVar8,8);
     iVar10 = (int)param_1;
   }
   param_2[1] = iVar10;
@@ -782,7 +798,7 @@ void hkNullBroadPhaseListener::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1f);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1f);
   }
   return;
 }
@@ -979,6 +995,8 @@ void hkNullBroadPhaseListener::vf03(void)
 
 // 00bdcaa0  FUN_00bdcaa0
 
+/* AI guess (low): Physics_ComputeEnergyTerm - computes weighted sum of masses */
+
 float10 FUN_00bdcaa0(int param_1,int param_2)
 
 {
@@ -1002,6 +1020,8 @@ float10 FUN_00bdcaa0(int param_1,int param_2)
 
 
 // 00bdcb90  FUN_00bdcb90
+
+/* AI guess (low): Math_QuadraticForm - Weighted products of two state vectors, summed */
 
 float10 FUN_00bdcb90(int param_1,int param_2,float *param_3)
 
@@ -1027,6 +1047,8 @@ float10 FUN_00bdcb90(int param_1,int param_2,float *param_3)
 
 // 00bdcd20  FUN_00bdcd20
 
+/* AI guess (low): Math_BilinearMatrixDot - accumulates products of two transform matrices */
+
 float10 FUN_00bdcd20(int param_1,int param_2,float *param_3)
 
 {
@@ -1051,6 +1073,8 @@ float10 FUN_00bdcd20(int param_1,int param_2,float *param_3)
 
 // 00bdceb0  FUN_00bdceb0
 
+/* AI guess (low): Physics_ComputeDotTerm - computes weighted dot-product term */
+
 float10 FUN_00bdceb0(int param_1,float *param_2)
 
 {
@@ -1068,6 +1092,8 @@ float10 FUN_00bdceb0(int param_1,float *param_2)
 
 
 // 00bdd160  FUN_00bdd160
+
+/* AI guess (low): Physics_SolveContactBlock - large float block solving contact constraints */
 
 void FUN_00bdd160(int param_1,float param_2,int param_3,int param_4)
 
@@ -1797,6 +1823,8 @@ void Havok::hk_00bdda70(uint param_1,float param_2,float param_3,float param_4,u
 
 // 00bde420  FUN_00bde420
 
+/* AI guess (low): Phys_ComputeMassMatrixRow - computes mass matrix row from inertia terms */
+
 void FUN_00bde420(int param_1,float param_2,int *param_3,int param_4)
 
 {
@@ -2018,9 +2046,11 @@ void Havok::hk_00bde6a0(uint param_1,float param_2,float param_3,float param_4,u
 
 
 
-// 00bdea10  FUN_00bdea10
+// 00bdea10  Phys_ComputeEffectiveMass
 
-float10 FUN_00bdea10(int param_1,int param_2)
+/* AI name (med): effective mass from pair of inertia values */
+
+float10 Phys_ComputeEffectiveMass(int param_1,int param_2)
 
 {
   float *in_ECX;
@@ -2035,10 +2065,12 @@ float10 FUN_00bdea10(int param_1,int param_2)
 
 
 
-// 00bdecc0  FUN_00bdecc0
+// 00bdecc0  Physics_ComputeConstraintJacobian
 
-void FUN_00bdecc0(int param_1,int param_2,float *param_3,float *param_4,float param_5,float *param_6
-                 )
+/* AI name (med): computes constraint axes, effective mass and jacobian */
+
+void Physics_ComputeConstraintJacobian
+               (int param_1,int param_2,float *param_3,float *param_4,float param_5,float *param_6)
 
 {
   float fVar1;
@@ -2107,10 +2139,13 @@ void FUN_00bdecc0(int param_1,int param_2,float *param_3,float *param_4,float pa
 
 
 
-// 00bdef80  FUN_00bdef80
+// 00bdef80  Physics_ComputeConstraintJacobianB
 
-void FUN_00bdef80(int param_1,int param_2,float *param_3,float *param_4,float *param_5,float param_6
-                 ,float param_7,float *param_8)
+/* AI name (med): constraint axes, effective mass, and bias term */
+
+void Physics_ComputeConstraintJacobianB
+               (int param_1,int param_2,float *param_3,float *param_4,float *param_5,float param_6,
+               float param_7,float *param_8)
 
 {
   float fVar1;
@@ -2181,9 +2216,12 @@ void FUN_00bdef80(int param_1,int param_2,float *param_3,float *param_4,float *p
 
 
 
-// 00bdf280  FUN_00bdf280
+// 00bdf280  Physics_ComputeEffectiveMass
 
-void FUN_00bdf280(int param_1,int param_2,float *param_3,float param_4,float *param_5)
+/* AI name (med): Computes effective mass from inertia and inverse mass terms */
+
+void Physics_ComputeEffectiveMass
+               (int param_1,int param_2,float *param_3,float param_4,float *param_5)
 
 {
   float fVar1;
@@ -2239,9 +2277,11 @@ void FUN_00bdf280(int param_1,int param_2,float *param_3,float param_4,float *pa
 
 
 
-// 00bdf490  FUN_00bdf490
+// 00bdf490  Record_WriteTwoVec4AndAdvance
 
-void FUN_00bdf490(float *param_1,float *param_2,undefined4 *param_3)
+/* AI name (med): writes eight floats, advances pointer */
+
+void Record_WriteTwoVec4AndAdvance(float *param_1,float *param_2,undefined4 *param_3)
 
 {
   float *pfVar1;
@@ -2264,6 +2304,8 @@ void FUN_00bdf490(float *param_1,float *param_2,undefined4 *param_3)
 
 
 // 00bdf4f0  FUN_00bdf4f0
+
+/* AI guess (low): Stream_EmitRecord16_00bdf4f0 - writes float record with type byte 0x16 */
 
 void FUN_00bdf4f0(float *param_1,float param_2,undefined4 *param_3)
 
@@ -2294,9 +2336,11 @@ void Havok::hk_00bdf530(void)
 
 
 
-// 00bdf540  FUN_00bdf540
+// 00bdf540  Constraint_ComputeEffectiveMass
 
-void FUN_00bdf540(float *param_1,int param_2,undefined4 *param_3)
+/* AI name (med): Computes inverse effective mass from two inertia tensors and vectors */
+
+void Constraint_ComputeEffectiveMass(float *param_1,int param_2,undefined4 *param_3)
 
 {
   float fVar1;
@@ -2373,9 +2417,11 @@ void FUN_00bdf540(float *param_1,int param_2,undefined4 *param_3)
 
 
 
-// 00bdf7a0  FUN_00bdf7a0
+// 00bdf7a0  Vertex_TransformBatch
 
-void FUN_00bdf7a0(undefined4 *param_1,int param_2,undefined4 *param_3)
+/* AI name (med): transforms vertex array by matrix and normalizes */
+
+void Vertex_TransformBatch(undefined4 *param_1,int param_2,undefined4 *param_3)
 
 {
   float fVar1;
@@ -2463,6 +2509,8 @@ void FUN_00bdf7a0(undefined4 *param_1,int param_2,undefined4 *param_3)
 
 // 00bdfa30  FUN_00bdfa30
 
+/* AI guess (low): Phys_BuildJointMatrices - Builds joint matrices and inverse terms from bodies */
+
 void FUN_00bdfa30(float *param_1,int param_2,undefined4 *param_3)
 
 {
@@ -2547,9 +2595,11 @@ void FUN_00bdfa30(float *param_1,int param_2,undefined4 *param_3)
 
 
 
-// 00bdfd20  FUN_00bdfd20
+// 00bdfd20  Physics_ComputeConstraintJacobianC
 
-void FUN_00bdfd20(float *param_1,int param_2,undefined4 *param_3)
+/* AI name (med): constraint axes and effective mass from body pair */
+
+void Physics_ComputeConstraintJacobianC(float *param_1,int param_2,undefined4 *param_3)
 
 {
   float fVar1;
@@ -2638,6 +2688,9 @@ void FUN_00bdfd20(float *param_1,int param_2,undefined4 *param_3)
 
 // 00be0090  FUN_00be0090
 
+/* AI guess (low): Physics_ComputeEffectiveMass - Computes effective mass from two body inertia
+   terms */
+
 void FUN_00be0090(float param_1)
 
 {
@@ -2718,6 +2771,9 @@ void FUN_00be0090(float param_1)
 
 
 // 00be0360  FUN_00be0360
+
+/* AI guess (low): Constraint_ComputeEffectiveMass - inverse mass terms from two bodies, writes
+   constraint */
 
 void FUN_00be0360(float *param_1,int param_2,undefined4 *param_3,float param_4)
 
@@ -2880,6 +2936,8 @@ void Havok::hk_00be0640(float *param_1,int param_2,float *param_3,float param_4)
 
 // 00be0920  FUN_00be0920
 
+/* AI guess (low): Havok_ComputeConstraintData - computes constraint inertia and jacobian terms */
+
 void FUN_00be0920(float *param_1,int param_2,undefined4 *param_3)
 
 {
@@ -2967,6 +3025,8 @@ void FUN_00be0920(float *param_1,int param_2,undefined4 *param_3)
 
 
 // 00be0c60  FUN_00be0c60
+
+/* AI guess (low): Unk_MathTransform - Long matrix math, purpose unclear */
 
 void FUN_00be0c60(float *param_1,int param_2,undefined4 *param_3)
 
@@ -3223,6 +3283,8 @@ int Havok::hk_00be1510(int param_1,int param_2)
 
 // 00be16f0  FUN_00be16f0
 
+/* AI guess (low): Math_ScoreWeightedDot - Weighted dot product of two vectors */
+
 float10 FUN_00be16f0(int param_1,int param_2,float param_3)
 
 {
@@ -3244,6 +3306,8 @@ float10 FUN_00be16f0(int param_1,int param_2,float param_3)
 
 
 // 00be1800  FUN_00be1800
+
+/* AI guess (low): Math_LengthAndSqrt - Length computed with sqrt helper */
 
 void FUN_00be1800(int param_1,undefined4 param_2,undefined4 param_3)
 
@@ -3303,6 +3367,8 @@ void FUN_00be1800(int param_1,undefined4 param_2,undefined4 param_3)
 
 // 00be1970  FUN_00be1970
 
+/* AI guess (low): Physics_ApplyBodyTransform - Builds body transform and calls helper */
+
 void FUN_00be1970(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
@@ -3335,13 +3401,16 @@ void FUN_00be1970(int param_1,undefined4 param_2,undefined4 param_3)
   local_1c = puVar1[1];
   local_18 = puVar1[2];
   local_14 = puVar1[3];
-  FUN_00bdfd20(&local_40,param_2,param_3);
+  Physics_ComputeConstraintJacobianC(&local_40,param_2,param_3);
   return;
 }
 
 
 
 // 00be1a40  FUN_00be1a40
+
+/* AI guess (low): Math_TransformVerticesAddOffset - transforms four vec3 by matrix and adds offset
+    */
 
 void FUN_00be1a40(int param_1,int param_2)
 
@@ -3397,9 +3466,11 @@ void FUN_00be1a40(int param_1,int param_2)
 
 
 
-// 00be1b60  FUN_00be1b60
+// 00be1b60  Mat_MultiplyTransformChain
 
-void FUN_00be1b60(int param_1,int param_2,int param_3)
+/* AI name (med): Multiplies two 4x4 transform chains into output */
+
+void Mat_MultiplyTransformChain(int param_1,int param_2,int param_3)
 
 {
   float fVar1;
@@ -3484,9 +3555,11 @@ void FUN_00be1b60(int param_1,int param_2,int param_3)
 
 
 
-// 00be1d80  FUN_00be1d80
+// 00be1d80  Xform_TwoPointsMatrix
 
-void FUN_00be1d80(void)
+/* AI name (med): transforms two points by matrix into output fields */
+
+void Xform_TwoPointsMatrix(void)
 
 {
   float fVar1;
@@ -3525,9 +3598,11 @@ void FUN_00be1d80(void)
 
 
 
-// 00be1e80  FUN_00be1e80
+// 00be1e80  Mat34_TransformPair
 
-void FUN_00be1e80(int param_1,int param_2)
+/* AI name (med): transforms two matrices with 3x4 multiply */
+
+void Mat34_TransformPair(int param_1,int param_2)
 
 {
   float fVar1;
@@ -3606,6 +3681,9 @@ void FUN_00be1e80(int param_1,int param_2)
 
 // 00be2050  FUN_00be2050
 
+/* AI guess (low): Xform_ApplyBoneOffsetPair - Applies table-driven offsets to two vectors via
+   helper */
+
 void FUN_00be2050(undefined4 param_1,int param_2,undefined4 param_3)
 
 {
@@ -3644,7 +3722,7 @@ void FUN_00be2050(undefined4 param_1,int param_2,undefined4 param_3)
   local_2c = *(float *)(uVar3 + 4 + unaff_ESI);
   local_28 = *(float *)(uVar3 + 8 + unaff_ESI);
   local_24 = *(float *)(uVar3 + 0xc + unaff_ESI);
-  FUN_00bdf540(&local_40,param_1,param_3);
+  Constraint_ComputeEffectiveMass(&local_40,param_1,param_3);
   local_20 = *(undefined4 *)(uVar3 + unaff_ESI);
   local_1c = *(undefined4 *)(uVar3 + 4 + unaff_ESI);
   local_18 = *(undefined4 *)(uVar3 + 8 + unaff_ESI);
@@ -3653,13 +3731,15 @@ void FUN_00be2050(undefined4 param_1,int param_2,undefined4 param_3)
   local_2c = -*(float *)(uVar4 + 4 + unaff_ESI);
   local_28 = -*(float *)(uVar4 + 8 + unaff_ESI);
   local_24 = -*(float *)(uVar4 + 0xc + unaff_ESI);
-  FUN_00bdf540(&local_40,param_1,param_3);
+  Constraint_ComputeEffectiveMass(&local_40,param_1,param_3);
   return;
 }
 
 
 
 // 00be2140  FUN_00be2140
+
+/* AI guess (low): Unk_ForEachIndexedPair - Loops byte-indexed table invoking helper per pair */
 
 void FUN_00be2140(undefined4 param_1,int param_2,int param_3,undefined4 param_4)
 
@@ -3699,7 +3779,7 @@ void FUN_00be2140(undefined4 param_1,int param_2,int param_3,undefined4 param_4)
       local_1c = puVar2[1];
       local_18 = puVar2[2];
       local_14 = puVar2[3];
-      FUN_00bdf540(&local_40,param_1,param_4);
+      Constraint_ComputeEffectiveMass(&local_40,param_1,param_4);
       uVar3 = uVar3 + 1;
     } while ((int)uVar3 < (int)((uint)*(byte *)(unaff_EDI + 3) + (uint)*(byte *)(unaff_EDI + 2)));
   }
@@ -3709,6 +3789,8 @@ void FUN_00be2140(undefined4 param_1,int param_2,int param_3,undefined4 param_4)
 
 
 // 00be2200  FUN_00be2200
+
+/* AI guess (low): Tree_InsertLeafRecord - moves node entries and inserts record into leaf */
 
 void FUN_00be2200(int param_1,int *param_2)
 
@@ -3746,9 +3828,11 @@ void FUN_00be2200(int param_1,int *param_2)
 
 
 
-// 00be2290  FUN_00be2290
+// 00be2290  Physics_BuildJointJacobianRows
 
-void FUN_00be2290(float *param_1,float *param_2,int param_3,undefined4 *param_4)
+/* AI name (med): Builds constraint Jacobian rows for two bodies from axes */
+
+void Physics_BuildJointJacobianRows(float *param_1,float *param_2,int param_3,undefined4 *param_4)
 
 {
   float *pfVar1;
@@ -3949,6 +4033,8 @@ void Havok::hk_00be2600(float *param_1,float *param_2,int param_3,int param_4)
 
 // 00be2960  FUN_00be2960
 
+/* AI guess (low): Physics_BuildContactJacobian - Builds contact Jacobian rows for two bodies */
+
 void FUN_00be2960(float *param_1,int param_2,undefined4 *param_3)
 
 {
@@ -4026,6 +4112,8 @@ void FUN_00be2960(float *param_1,int param_2,undefined4 *param_3)
 
 // 00be2be0  FUN_00be2be0
 
+/* AI guess (low): Physics_ComputeInverseMass - Computes inverse effective mass for body pair */
+
 void FUN_00be2be0(float *param_1)
 
 {
@@ -4091,9 +4179,11 @@ void FUN_00be2be0(float *param_1)
 
 
 
-// 00be2df0  FUN_00be2df0
+// 00be2df0  Constraint_ComputeEffectiveMass
 
-void FUN_00be2df0(float *param_1,int param_2,float *param_3,float *param_4)
+/* AI name (med): Computes two-body transforms and inverse effective mass */
+
+void Constraint_ComputeEffectiveMass(float *param_1,int param_2,float *param_3,float *param_4)
 
 {
   float fVar1;
@@ -4155,9 +4245,11 @@ void FUN_00be2df0(float *param_1,int param_2,float *param_3,float *param_4)
 
 
 
-// 00be3010  FUN_00be3010
+// 00be3010  Cmd_EmitVertexRecord0E
 
-void FUN_00be3010(float *param_1,int param_2,int param_3,undefined4 *param_4)
+/* AI name (med): Writes vertex record type 0x0e into command buffer */
+
+void Cmd_EmitVertexRecord0E(float *param_1,int param_2,int param_3,undefined4 *param_4)
 
 {
   float fVar1;
@@ -4180,6 +4272,8 @@ void FUN_00be3010(float *param_1,int param_2,int param_3,undefined4 *param_4)
 
 
 // 00be3070  FUN_00be3070
+
+/* AI guess (low): Constraint_ComputeFrames - float frame math on two bodies, body cut */
 
 void FUN_00be3070(int param_1,int param_2,int param_3,undefined4 *param_4)
 
@@ -4286,6 +4380,8 @@ void FUN_00be3070(int param_1,int param_2,int param_3,undefined4 *param_4)
 
 // 00be33f0  FUN_00be33f0
 
+/* AI guess (low): Xform_ComposeAndApply - Composes two transforms and applies via helper */
+
 void FUN_00be33f0(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
@@ -4330,6 +4426,8 @@ void FUN_00be33f0(int param_1,undefined4 param_2,undefined4 param_3)
 
 // 00be3480  FUN_00be3480
 
+/* AI guess (low): Obj_CopyMatrixState - copies matrix rows and calls transform helper */
+
 void FUN_00be3480(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
@@ -4371,6 +4469,8 @@ void FUN_00be3480(int param_1,undefined4 param_2,undefined4 param_3)
 
 
 // 00be3510  FUN_00be3510
+
+/* AI guess (low): Math_ComputeAngleWrap - wraps angle into range via table */
 
 undefined4 FUN_00be3510(int param_1)
 
@@ -4417,10 +4517,10 @@ undefined4 FUN_00be3510(int param_1)
   fVar9 = *(float *)(iVar11 + 8 + in_EDX);
   unaff_ESI[4] = *(undefined4 *)(unaff_EDI + 4);
   unaff_ESI[5] = *(undefined4 *)(unaff_EDI + 8);
-  fVar14 = (float10)FUN_00b3f3d0(fVar6 * fVar3 + fVar2 * fVar5 + fVar1 * fVar4,
-                                 (fVar4 * fVar8 - fVar5 * fVar7) * fVar3 +
-                                 fVar2 * (fVar7 * fVar6 - fVar4 * fVar9) +
-                                 fVar1 * (fVar5 * fVar9 - fVar6 * fVar8));
+  fVar14 = (float10)Math_Atan2Approx(fVar6 * fVar3 + fVar2 * fVar5 + fVar1 * fVar4,
+                                     (fVar4 * fVar8 - fVar5 * fVar7) * fVar3 +
+                                     fVar2 * (fVar7 * fVar6 - fVar4 * fVar9) +
+                                     fVar1 * (fVar5 * fVar9 - fVar6 * fVar8));
   fVar1 = (float)fVar14;
   unaff_ESI[6] = fVar1;
   fVar2 = *(float *)(*(int *)(param_1 + 0x4c) + 4) * -1.0;
@@ -4439,6 +4539,8 @@ undefined4 FUN_00be3510(int param_1)
 
 
 // 00be3700  FUN_00be3700
+
+/* AI guess (low): Physics_BuildBodyInertia - builds body state from shape parameters */
 
 undefined4 FUN_00be3700(int param_1,int param_2,int param_3,int param_4)
 
@@ -4506,12 +4608,12 @@ undefined4 FUN_00be3700(int param_1,int param_2,int param_3,int param_4)
   pfVar12 = (float *)(iVar13 + 4 + param_3);
   pfVar1 = (float *)(iVar13 + 8 + param_3);
   fVar3 = *(float *)(iVar13 + 4 + param_4) * local_50 - *(float *)(iVar13 + param_4) * local_4c;
-  fVar15 = (float10)FUN_00b3f3d0(fVar4 * *pfVar12 + *(float *)(iVar13 + param_3) * fVar5 +
-                                 *pfVar1 * fVar3,
-                                 *pfVar1 * (fVar5 * local_4c - fVar4 * local_50) +
-                                 *pfVar12 * (fVar3 * local_50 - fVar5 * local_48) +
-                                 *(float *)(iVar13 + param_3) *
-                                 (fVar4 * local_48 - fVar3 * local_4c));
+  fVar15 = (float10)Math_Atan2Approx(fVar4 * *pfVar12 + *(float *)(iVar13 + param_3) * fVar5 +
+                                     *pfVar1 * fVar3,
+                                     *pfVar1 * (fVar5 * local_4c - fVar4 * local_50) +
+                                     *pfVar12 * (fVar3 * local_50 - fVar5 * local_48) +
+                                     *(float *)(iVar13 + param_3) *
+                                     (fVar4 * local_48 - fVar3 * local_4c));
   unaff_EDI[6] = (float)fVar15;
   *unaff_EDI = local_50;
   unaff_EDI[1] = local_4c;
@@ -4524,6 +4626,8 @@ undefined4 FUN_00be3700(int param_1,int param_2,int param_3,int param_4)
 
 
 // 00be3960  FUN_00be3960
+
+/* AI guess (low): Geom_BuildTangentFrame - Cross products and normalized basis from vertex pair */
 
 undefined4 FUN_00be3960(int param_1,int param_2,int param_3)
 
@@ -4561,7 +4665,7 @@ undefined4 FUN_00be3960(int param_1,int param_2,int param_3)
   fVar5 = pfVar11[2];
   fVar6 = pfVar12[2];
   fVar13 = (float10)_CIsqrt();
-  fVar14 = (float10)FUN_00b3f3d0((float)fVar13,fVar5 * fVar6 + fVar3 * fVar4 + fVar1 * fVar2);
+  fVar14 = (float10)Math_Atan2Approx((float)fVar13,fVar5 * fVar6 + fVar3 * fVar4 + fVar1 * fVar2);
   fVar1 = *(float *)(&DAT_00ff6bc0 + (uint)bVar7 * 4);
   fVar2 = *(float *)(&DAT_00ff6bb8 + (uint)bVar7 * 4);
   fVar3 = *(float *)(&DAT_00ff6bc4 + (uint)*(byte *)(unaff_EDI + 5) * -4);
@@ -4580,6 +4684,8 @@ undefined4 FUN_00be3960(int param_1,int param_2,int param_3)
 
 
 // 00be3af0  FUN_00be3af0
+
+/* AI guess (low): Stream_WriteRecordTyped - writes three-byte record or calls helper */
 
 void FUN_00be3af0(int param_1)
 
@@ -4605,13 +4711,15 @@ void FUN_00be3af0(int param_1)
   local_4 = (uint)*(byte *)(in_ECX + 4);
   local_10 = (uint)*(byte *)(in_ECX + 3) * 0x10 + param_1;
   local_c = *(undefined4 *)(unaff_ESI + 0x4c);
-  FUN_00bdf7a0(&local_10);
+  Vertex_TransformBatch(&local_10);
   return;
 }
 
 
 
 // 00be3b60  FUN_00be3b60
+
+/* AI guess (low): Wrap_Forward_b3f3d0 - Forwards to FUN_00b3f3d0 */
 
 void FUN_00be3b60(int param_1,int param_2,undefined4 *param_3)
 
@@ -4660,15 +4768,15 @@ void FUN_00be3b60(int param_1,int param_2,undefined4 *param_3)
     pfVar11 = (float *)((uint)(byte)(&DAT_00ff6ba1)[uVar12] + param_2);
     pfVar8 = (float *)((uint)(byte)(&DAT_00ff6ba2)[uVar12] + in_EAX);
     pfVar13 = (float *)(uVar12 * 0x10 + in_EAX);
-    fVar14 = (float10)FUN_00b3f3d0(pfVar8[2] * pfVar11[2] +
-                                   pfVar8[1] * pfVar11[1] +
-                                   *(float *)((uint)(byte)(&DAT_00ff6ba2)[uVar12] + in_EAX) *
-                                   *pfVar11,pfVar11[2] *
-                                            (*pfVar8 * pfVar13[1] - pfVar8[1] * *pfVar13) +
-                                            pfVar11[1] *
-                                            (*pfVar13 * pfVar8[2] - *pfVar8 * pfVar13[2]) +
-                                            *pfVar11 *
-                                            (pfVar8[1] * pfVar13[2] - pfVar8[2] * pfVar13[1]));
+    fVar14 = (float10)Math_Atan2Approx(pfVar8[2] * pfVar11[2] +
+                                       pfVar8[1] * pfVar11[1] +
+                                       *(float *)((uint)(byte)(&DAT_00ff6ba2)[uVar12] + in_EAX) *
+                                       *pfVar11,pfVar11[2] *
+                                                (*pfVar8 * pfVar13[1] - pfVar8[1] * *pfVar13) +
+                                                pfVar11[1] *
+                                                (*pfVar13 * pfVar8[2] - *pfVar8 * pfVar13[2]) +
+                                                *pfVar11 *
+                                                (pfVar8[1] * pfVar13[2] - pfVar8[2] * pfVar13[1]));
     local_2c = (float)fVar14;
     if (*(short *)(unaff_EDI + 8) != 0) {
       fVar1 = *(float *)(*(short *)(unaff_EDI + 8) + 4 + *(int *)(param_1 + 0x4c)) * -1.0;
@@ -4760,6 +4868,8 @@ void FUN_00be3b60(int param_1,int param_2,undefined4 *param_3)
 
 
 // 00be3ff0  FUN_00be3ff0
+
+/* AI guess (low): Constraint_BuildContactBatch - builds contact batch from typed records */
 
 void FUN_00be3ff0(int param_1,int param_2,undefined4 *param_3)
 
@@ -4884,11 +4994,12 @@ void FUN_00be3ff0(int param_1,int param_2,undefined4 *param_3)
       fStack_88 = *(float *)(iVar17 + 4 + unaff_EDI) * local_140 -
                   *(float *)(iVar17 + unaff_EDI) * local_13c;
       fStack_80 = fStack_8c * fVar9 - fStack_88 * local_13c;
-      fVar18 = (float10)FUN_00b3f3d0(fStack_8c * *pfVar1 + *(float *)(iVar17 + param_2) * fStack_90
-                                     + *pfVar2 * fStack_88,
-                                     *pfVar2 * (fStack_90 * local_13c - fStack_8c * local_140) +
-                                     *pfVar1 * (fStack_88 * local_140 - fStack_90 * fVar9) +
-                                     *(float *)(iVar17 + param_2) * fStack_80);
+      fVar18 = (float10)Math_Atan2Approx(fStack_8c * *pfVar1 +
+                                         *(float *)(iVar17 + param_2) * fStack_90 +
+                                         *pfVar2 * fStack_88,
+                                         *pfVar2 * (fStack_90 * local_13c - fStack_8c * local_140) +
+                                         *pfVar1 * (fStack_88 * local_140 - fStack_90 * fVar9) +
+                                         *(float *)(iVar17 + param_2) * fStack_80);
       fVar3 = local_40[iVar13 * 4];
       fVar4 = *(float *)(iVar16 + unaff_EDI);
       fVar5 = local_40[iVar13 * 4 + 1];
@@ -4918,14 +5029,14 @@ void FUN_00be3ff0(int param_1,int param_2,undefined4 *param_3)
       fStack_58 = *(float *)(iVar17 + 4 + unaff_EDI) * fStack_160 -
                   *(float *)(iVar17 + unaff_EDI) * fStack_15c;
       fStack_50 = fStack_5c * fStack_158 - fStack_58 * fStack_15c;
-      fVar19 = (float10)FUN_00b3f3d0(fStack_5c * local_40[iVar14 * 4 + 1] +
-                                     local_40[iVar14 * 4] * fStack_60 +
-                                     local_40[iVar14 * 4 + 2] * fStack_58,
-                                     local_40[iVar14 * 4 + 2] *
-                                     (fStack_15c * fStack_60 - fStack_5c * fStack_160) +
-                                     local_40[iVar14 * 4] * fStack_50 +
-                                     local_40[iVar14 * 4 + 1] *
-                                     (fStack_58 * fStack_160 - fStack_60 * fStack_158));
+      fVar19 = (float10)Math_Atan2Approx(fStack_5c * local_40[iVar14 * 4 + 1] +
+                                         local_40[iVar14 * 4] * fStack_60 +
+                                         local_40[iVar14 * 4 + 2] * fStack_58,
+                                         local_40[iVar14 * 4 + 2] *
+                                         (fStack_15c * fStack_60 - fStack_5c * fStack_160) +
+                                         local_40[iVar14 * 4] * fStack_50 +
+                                         local_40[iVar14 * 4 + 1] *
+                                         (fStack_58 * fStack_160 - fStack_60 * fStack_158));
       fVar3 = (float)fVar19;
       if (*local_120 == '\0') {
         *(float *)(local_148 + iVar15) = (float)fVar18;
@@ -5007,6 +5118,8 @@ void FUN_00be3ff0(int param_1,int param_2,undefined4 *param_3)
 
 // 00be47d0  FUN_00be47d0
 
+/* AI guess (low): Emitter_WriteRecordAndSubmit - writes record fields then submits */
+
 void FUN_00be47d0(int param_1)
 
 {
@@ -5053,6 +5166,9 @@ void FUN_00be47d0(int param_1)
 
 
 // 00be4870  FUN_00be4870
+
+/* AI guess (low): Constraint_ComputeContactFrame - Computes contact basis and effective terms from
+   bodies */
 
 void FUN_00be4870(int param_1,undefined4 *param_2)
 
@@ -5215,6 +5331,9 @@ void FUN_00be4870(int param_1,undefined4 *param_2)
 
 
 // 00be4f80  FUN_00be4f80
+
+/* AI guess (low): Constraint_ComputeContactNormals - normal and separation computation for body
+   pair */
 
 void FUN_00be4f80(int param_1,int param_2,undefined4 *param_3)
 
@@ -5380,6 +5499,8 @@ void FUN_00be4f80(int param_1,int param_2,undefined4 *param_3)
 
 // 00be5760  FUN_00be5760
 
+/* AI guess (low): Log_WriteEntryRecord - Writes log record with id and float value */
+
 void FUN_00be5760(float param_1,undefined1 param_2)
 
 {
@@ -5403,6 +5524,8 @@ void FUN_00be5760(float param_1,undefined1 param_2)
 
 
 // 00be57a0  FUN_00be57a0
+
+/* AI guess (low): Unk_VecMath - Long vector math, purpose unclear */
 
 void FUN_00be57a0(int param_1,int *param_2)
 
@@ -5507,6 +5630,8 @@ void FUN_00be57a0(int param_1,int *param_2)
 
 
 // 00be59d0  FUN_00be59d0
+
+/* AI guess (low): Mesh_BuildVertexRecords - builds vertex records from float attribute arrays */
 
 void FUN_00be59d0(int *param_1)
 
@@ -5615,7 +5740,7 @@ void FUN_00be59d0(int *param_1)
   local_13c = local_13c * local_198;
   local_138 = local_138 * local_198;
   local_134 = local_198 * local_134;
-  FUN_00bdf490(&local_180,&local_190,param_1);
+  Record_WriteTwoVec4AndAdvance(&local_180,&local_190,param_1);
   if (*psVar1 == 0x16) {
     local_1c4 = CONCAT31((int3)((uint)psVar1 >> 8),1);
     FUN_00bf06c0(psVar1,local_70,local_1c4);
@@ -5623,13 +5748,15 @@ void FUN_00be59d0(int *param_1)
   else {
     FUN_00be6010(psVar1,local_19c,local_70,param_1);
   }
-  FUN_00bdf490(&local_1c0,&local_1b0,param_1);
+  Record_WriteTwoVec4AndAdvance(&local_1c0,&local_1b0,param_1);
   return;
 }
 
 
 
 // 00be5c00  FUN_00be5c00
+
+/* AI guess (low): Unk_Calls_ad4a70 - Calls helpers, purpose unclear */
 
 void FUN_00be5c00(undefined4 *param_1,int *param_2)
 
@@ -5686,14 +5813,14 @@ void FUN_00be5c00(undefined4 *param_1,int *param_2)
   *param_2 = (int)(pfVar2 + 4);
   bVar6 = param_1[0x14] == 0;
   if (bVar6) {
-    FUN_00ad4a70(param_1[0xd]);
+    Copy_Struct128(param_1[0xd]);
     local_110 = -local_110;
     param_1[0xd] = local_f0;
     local_10c = -local_10c;
     local_108 = -local_108;
   }
   else {
-    FUN_00ad4a70(param_1[0xc]);
+    Copy_Struct128(param_1[0xc]);
     param_1[0xc] = local_f0;
   }
   local_fc = *(float *)(iVar3 + 0x44);
@@ -5746,6 +5873,8 @@ void Havok::hk_00be5e70(int param_1,undefined4 *param_2,float param_3,undefined1
 
 // 00be5eb0  FUN_00be5eb0
 
+/* AI guess (low): Anim_EmitTrackRow - builds track row values and emits through helpers */
+
 void FUN_00be5eb0(int param_1,int param_2,int param_3,undefined4 *param_4)
 
 {
@@ -5779,8 +5908,9 @@ void FUN_00be5eb0(int param_1,int param_2,int param_3,undefined4 *param_4)
     uVar2 = *param_4;
     local_38 = 0;
     local_34 = 0;
-    FUN_00befff0((uint)*(byte *)(unaff_ESI + 3) * 0x10 + param_3,(float *)(param_2 + 0x30),param_1,
-                 uVar2,local_40);
+    Constraint_ComputeEffectiveMass
+              ((uint)*(byte *)(unaff_ESI + 3) * 0x10 + param_3,(float *)(param_2 + 0x30),param_1,
+               uVar2,local_40);
     local_3c = param_1;
     local_38 = **(undefined4 **)(param_1 + 0x4c);
     local_34 = (*(undefined4 **)(param_1 + 0x4c))[1];
@@ -5803,6 +5933,8 @@ void FUN_00be5eb0(int param_1,int param_2,int param_3,undefined4 *param_4)
 
 
 // 00be6010  FUN_00be6010
+
+/* AI guess (low): Unk_Leaf_00be6010 - Large leaf, no callees or strings */
 
 void FUN_00be6010(undefined2 *param_1,int param_2,float *param_3,int *param_4)
 
@@ -6398,7 +6530,7 @@ code_r0x00be63be:
     local_84c = (undefined4 *)local_760[uVar30 * 4 + 1];
     local_848 = local_760[uVar30 * 4 + 2];
     local_844 = local_760[uVar30 * 4 + 3];
-    FUN_00bdfd20(&local_870,local_8d0,param_4);
+    Physics_ComputeConstraintJacobianC(&local_870,local_8d0,param_4);
     param_1 = param_1 + 2;
     iVar23 = 8;
     goto LAB_00be640d;
@@ -6483,8 +6615,9 @@ code_r0x00be63be:
       local_6d0 = 0;
       local_6cc = 0;
       local_768 = (double)CONCAT44(local_768._4_4_,*param_4);
-      FUN_00befff0(local_760 + (uint)*(byte *)((int)param_1 + 3) * 4,local_780,local_8d0,*param_4,
-                   &local_6d8);
+      Constraint_ComputeEffectiveMass
+                (local_760 + (uint)*(byte *)((int)param_1 + 3) * 4,local_780,local_8d0,*param_4,
+                 &local_6d8);
       local_6d4 = local_8d0;
       local_6d0 = *local_884;
       local_390 = local_780[0] - local_730[0];
@@ -6526,7 +6659,7 @@ code_r0x00be63be:
     local_85c = (float)*(undefined4 *)((int)local_760 + uVar27 + 4);
     local_858 = (float)*(undefined4 *)((int)local_760 + uVar27 + 8);
     local_854 = *(float *)((int)local_760 + uVar27 + 0xc);
-    FUN_00bdf540(&local_870,local_8d0,param_4);
+    Constraint_ComputeEffectiveMass(&local_870,local_8d0,param_4);
     local_850 = *(float *)((int)local_760 + uVar27);
     local_84c = *(undefined4 **)((int)local_760 + uVar27 + 4);
     local_848 = *(float *)((int)local_760 + uVar27 + 8);
@@ -6535,7 +6668,7 @@ code_r0x00be63be:
     local_85c = -*(float *)((int)local_760 + uVar24 + 4);
     local_858 = -*(float *)((int)local_760 + uVar24 + 8);
     local_854 = -*(float *)((int)local_760 + uVar24 + 0xc);
-    FUN_00bdf540(&local_870,local_8d0,param_4);
+    Constraint_ComputeEffectiveMass(&local_870,local_8d0,param_4);
     param_1 = param_1 + 2;
     iVar23 = 0x10;
     goto LAB_00be73b3;
@@ -6558,7 +6691,7 @@ code_r0x00be63be:
         local_84c = *(undefined4 **)((int)local_760 + uVar24 + 4);
         local_848 = *(float *)((int)local_760 + uVar24 + 8);
         local_844 = *(float *)((int)local_760 + uVar24 + 0xc);
-        FUN_00bdf540(&local_870,local_8d0,param_4);
+        Constraint_ComputeEffectiveMass(&local_870,local_8d0,param_4);
         uVar30 = uVar30 + 1;
       } while ((int)uVar30 < (int)((uint)*(byte *)(param_1 + 1) + (uint)*(byte *)((int)param_1 + 3))
               );
@@ -6598,10 +6731,10 @@ code_r0x00be63be:
       local_4d0 = local_34c * local_378 - local_348 * local_37c;
       local_4cc = local_380 * local_348 - local_350 * local_378;
       local_4c8 = local_350 * local_37c - local_380 * local_34c;
-      fVar34 = (float10)FUN_00b3f3d0(local_360 * local_350 + local_35c * local_34c +
-                                     local_348 * local_358,
-                                     local_4c8 * local_358 +
-                                     local_4cc * local_35c + local_4d0 * local_360);
+      fVar34 = (float10)Math_Atan2Approx(local_360 * local_350 + local_35c * local_34c +
+                                         local_348 * local_358,
+                                         local_4c8 * local_358 +
+                                         local_4cc * local_35c + local_4d0 * local_360);
       local_7b8 = (float)fVar34;
       fVar6 = (float)local_884[1] * -1.0;
       if (3.1415927 < fVar6 - local_7b8) {
@@ -6651,14 +6784,14 @@ code_r0x00be63be:
     fStack_28c = local_760[uVar30 * 4] * local_7d8 - local_760[uVar30 * 4 + 2] * local_7e0;
     fStack_288 = local_760[uVar30 * 4 + 1] * local_7e0 - local_760[uVar30 * 4] * local_7dc;
     fStack_280 = local_7d8 * fStack_28c - local_7dc * fStack_288;
-    fVar34 = (float10)FUN_00b3f3d0(local_7b0[uVar30 * 4 + 1] * fStack_28c +
-                                   local_7b0[uVar30 * 4] * fStack_290 +
-                                   local_7b0[uVar30 * 4 + 2] * fStack_288,
-                                   local_7b0[uVar30 * 4] * fStack_280 +
-                                   (local_7e0 * fStack_288 - local_7d8 * fStack_290) *
-                                   local_7b0[uVar30 * 4 + 1] +
-                                   (local_7dc * fStack_290 - local_7e0 * fStack_28c) *
-                                   local_7b0[uVar30 * 4 + 2]);
+    fVar34 = (float10)Math_Atan2Approx(local_7b0[uVar30 * 4 + 1] * fStack_28c +
+                                       local_7b0[uVar30 * 4] * fStack_290 +
+                                       local_7b0[uVar30 * 4 + 2] * fStack_288,
+                                       local_7b0[uVar30 * 4] * fStack_280 +
+                                       (local_7e0 * fStack_288 - local_7d8 * fStack_290) *
+                                       local_7b0[uVar30 * 4 + 1] +
+                                       (local_7dc * fStack_290 - local_7e0 * fStack_28c) *
+                                       local_7b0[uVar30 * 4 + 2]);
     local_7b8 = (float)fVar34;
     local_884 = local_884 + 2;
     local_7d0 = local_7e0;
@@ -6688,7 +6821,8 @@ code_r0x00be63be:
     if (bVar32) {
       bVar8 = *(byte *)((int)param_1 + 5);
       fVar34 = (float10)_CIsqrt();
-      fVar33 = (float10)FUN_00b3f3d0((float)fVar34,fVar2 * fVar5 + fVar3 * fVar7 + fVar4 * fVar6);
+      fVar33 = (float10)Math_Atan2Approx((float)fVar34,fVar2 * fVar5 + fVar3 * fVar7 + fVar4 * fVar6
+                                        );
       local_7b4 = *(float *)(param_1 + 8) * local_890;
       fVar7 = 1.0 / (float)fVar34;
       local_6a0 = fVar18 * fVar7;
@@ -6799,7 +6933,7 @@ LAB_00be7c69:
       local_300 = local_7b0 + (uint)*(byte *)((int)param_1 + 3) * 4;
       pbVar1 = (byte *)(param_1 + 2);
       local_2fc = local_884;
-      FUN_00bdf7a0(&local_300,local_8d0,param_4);
+      Vertex_TransformBatch(&local_300,local_8d0,param_4);
       param_1 = param_1 + 6;
       iVar23 = (uint)*pbVar1 * 8;
     }
@@ -6825,15 +6959,15 @@ LAB_00be7c69:
     fVar3 = *(float *)((int)local_760 + uVar24);
     local_41c = local_760[uVar27 * 4] * fVar7 - fVar3 * local_760[uVar27 * 4 + 2];
     local_418 = fVar3 * local_760[uVar27 * 4 + 1] - local_760[uVar27 * 4] * fVar6;
-    fVar34 = (float10)FUN_00b3f3d0(*(float *)((int)local_7b0 + uVar30 + 8) *
-                                   *(float *)((int)local_760 + uVar24 + 8) +
-                                   *(float *)((int)local_760 + uVar24 + 4) *
-                                   *(float *)((int)local_7b0 + uVar30 + 4) +
-                                   *(float *)((int)local_7b0 + uVar30) *
-                                   *(float *)((int)local_760 + uVar24),
-                                   local_418 * *(float *)((int)local_7b0 + uVar30 + 8) +
-                                   *(float *)((int)local_7b0 + uVar30) * local_420 +
-                                   local_41c * *(float *)((int)local_7b0 + uVar30 + 4));
+    fVar34 = (float10)Math_Atan2Approx(*(float *)((int)local_7b0 + uVar30 + 8) *
+                                       *(float *)((int)local_760 + uVar24 + 8) +
+                                       *(float *)((int)local_760 + uVar24 + 4) *
+                                       *(float *)((int)local_7b0 + uVar30 + 4) +
+                                       *(float *)((int)local_7b0 + uVar30) *
+                                       *(float *)((int)local_760 + uVar24),
+                                       local_418 * *(float *)((int)local_7b0 + uVar30 + 8) +
+                                       *(float *)((int)local_7b0 + uVar30) * local_420 +
+                                       local_41c * *(float *)((int)local_7b0 + uVar30 + 4));
     local_6c4 = (float)fVar34;
     if (param_1[4] != 0) {
       fVar6 = *(float *)((short)param_1[4] + 4 + (int)local_884) * -1.0;
@@ -6990,14 +7124,14 @@ LAB_00be853b:
           fStack_25c = fVar6 * local_6a8 - local_760[iVar13 * 4 + 2] * local_6b0;
           fStack_258 = local_760[iVar13 * 4 + 1] * local_6b0 - fVar6 * local_6ac;
           fStack_250 = fStack_25c * local_6a8 - fStack_258 * local_6ac;
-          fVar34 = (float10)FUN_00b3f3d0(fStack_258 * local_7b0[iVar13 * 4 + 2] +
-                                         fStack_260 * local_7b0[iVar13 * 4] +
-                                         fStack_25c * local_7b0[iVar13 * 4 + 1],
-                                         local_7b0[iVar13 * 4 + 1] *
-                                         (fStack_258 * local_6b0 - fStack_260 * local_6a8) +
-                                         fStack_250 * local_7b0[iVar13 * 4] +
-                                         (fStack_260 * local_6ac - fStack_25c * local_6b0) *
-                                         local_7b0[iVar13 * 4 + 2]);
+          fVar34 = (float10)Math_Atan2Approx(fStack_258 * local_7b0[iVar13 * 4 + 2] +
+                                             fStack_260 * local_7b0[iVar13 * 4] +
+                                             fStack_25c * local_7b0[iVar13 * 4 + 1],
+                                             local_7b0[iVar13 * 4 + 1] *
+                                             (fStack_258 * local_6b0 - fStack_260 * local_6a8) +
+                                             fStack_250 * local_7b0[iVar13 * 4] +
+                                             (fStack_260 * local_6ac - fStack_25c * local_6b0) *
+                                             local_7b0[iVar13 * 4 + 2]);
           fStack_5f4 = (float)fVar34;
           fVar6 = local_550[iVar14 * 4];
           fVar7 = *pfVar22;
@@ -7032,14 +7166,14 @@ LAB_00be853b:
           fStack_22c = fVar6 * fStack_838 - local_760[iVar13 * 4 + 2] * fStack_840;
           fStack_228 = local_760[iVar13 * 4 + 1] * fStack_840 - fVar6 * fStack_83c;
           fStack_220 = fStack_22c * fStack_838 - fStack_228 * fStack_83c;
-          fVar34 = (float10)FUN_00b3f3d0(fStack_228 * local_550[iVar13 * 4 + 2] +
-                                         fStack_230 * local_550[iVar13 * 4] +
-                                         fStack_22c * local_550[iVar13 * 4 + 1],
-                                         local_550[iVar13 * 4 + 1] *
-                                         (fStack_228 * fStack_840 - fStack_230 * fStack_838) +
-                                         fStack_220 * local_550[iVar13 * 4] +
-                                         (fStack_230 * fStack_83c - fStack_22c * fStack_840) *
-                                         local_550[iVar13 * 4 + 2]);
+          fVar34 = (float10)Math_Atan2Approx(fStack_228 * local_550[iVar13 * 4 + 2] +
+                                             fStack_230 * local_550[iVar13 * 4] +
+                                             fStack_22c * local_550[iVar13 * 4 + 1],
+                                             local_550[iVar13 * 4 + 1] *
+                                             (fStack_228 * fStack_840 - fStack_230 * fStack_838) +
+                                             fStack_220 * local_550[iVar13 * 4] +
+                                             (fStack_230 * fStack_83c - fStack_22c * fStack_840) *
+                                             local_550[iVar13 * 4 + 2]);
           fVar6 = (float)fVar34;
           if (*local_768._0_4_ == '\0') {
             *(float *)((int)puVar21 + iVar23 + sVar10) = fStack_5f4;
@@ -7421,7 +7555,7 @@ LAB_00be73b3:
     local_1dc = local_1dc * fVar7;
     local_1d8 = local_1d8 * fVar7;
     local_1d4 = fVar7 * local_1d4;
-    FUN_00bdf490(&local_310,&local_320,param_4);
+    Record_WriteTwoVec4AndAdvance(&local_310,&local_320,param_4);
     if (*psVar16 == 0x16) {
       local_5d4 = CONCAT31(local_5d4._1_3_,1);
       FUN_00bf06c0(psVar16,local_190,local_5d4,param_4);
@@ -7429,7 +7563,7 @@ LAB_00be73b3:
     else {
       FUN_00be6010(psVar16,uVar9,local_190,param_4);
     }
-    FUN_00bdf490(&local_7f0,&local_810,param_4);
+    Record_WriteTwoVec4AndAdvance(&local_7f0,&local_810,param_4);
     param_1 = param_1 + 0x18;
     pfVar22 = local_898;
     pfVar25 = local_894;
@@ -7482,14 +7616,14 @@ LAB_00be73b3:
     FUN_00be5760((uint)*(ushort *)(iVar23 + 6) * 0x20 + 0x30 + iVar23,0x14);
     bVar32 = local_880 == 0;
     if (bVar32) {
-      FUN_00ad4a70(local_89c);
+      Copy_Struct128(local_89c);
       local_690 = -local_690;
       local_89c = local_550;
       local_68c = -local_68c;
       local_688 = -local_688;
     }
     else {
-      FUN_00ad4a70(local_8a0);
+      Copy_Struct128(local_8a0);
       local_8a0 = local_550;
     }
     local_60c = *(float *)(iVar23 + 0x44);
@@ -7544,6 +7678,8 @@ switchD_00be63c0_caseD_0:
 
 // 00bea070  FUN_00bea070
 
+/* AI guess (low): Quat_NormalizeAndBlend - quaternion normalize and blend setup */
+
 void FUN_00bea070(float *param_1,float *param_2,float *param_3,float *param_4,float *param_5,
                  float *param_6,float *param_7)
 
@@ -7590,10 +7726,10 @@ void FUN_00bea070(float *param_1,float *param_2,float *param_3,float *param_4,fl
   fVar1 = local_4c * param_4[2] - local_48 * param_4[1];
   fVar3 = *param_4 * local_48 - local_50 * param_4[2];
   fVar2 = local_50 * param_4[1] - *param_4 * local_4c;
-  fVar10 = (float10)FUN_00b3f3d0(fVar2 * param_3[2] + fVar3 * param_3[1] + *param_3 * fVar1,
-                                 param_3[2] * (fVar1 * local_4c - fVar3 * local_50) +
-                                 param_3[1] * (fVar2 * local_50 - fVar1 * local_48) +
-                                 *param_3 * (fVar3 * local_48 - fVar2 * local_4c));
+  fVar10 = (float10)Math_Atan2Approx(fVar2 * param_3[2] + fVar3 * param_3[1] + *param_3 * fVar1,
+                                     param_3[2] * (fVar1 * local_4c - fVar3 * local_50) +
+                                     param_3[1] * (fVar2 * local_50 - fVar1 * local_48) +
+                                     *param_3 * (fVar3 * local_48 - fVar2 * local_4c));
   *param_6 = (float)fVar10;
   *param_5 = local_50;
   param_5[1] = local_4c;
@@ -7605,6 +7741,8 @@ void FUN_00bea070(float *param_1,float *param_2,float *param_3,float *param_4,fl
 
 
 // 00bea300  FUN_00bea300
+
+/* AI guess (low): Obj_ProcessCompound - Processes compound structure */
 
 void FUN_00bea300(int *param_1,int *param_2)
 
@@ -7703,6 +7841,8 @@ void FUN_00bea300(int *param_1,int *param_2)
 
 // 00bea710  FUN_00bea710
 
+/* AI guess (low): Physics_ComputeJointJacobian - computes joint Jacobian rows from body state */
+
 void FUN_00bea710(float *param_1,int param_2,undefined4 *param_3)
 
 {
@@ -7778,9 +7918,11 @@ void FUN_00bea710(float *param_1,int param_2,undefined4 *param_3)
 
 
 
-// 00bea9e0  FUN_00bea9e0
+// 00bea9e0  Bits_Get2BitField
 
-byte FUN_00bea9e0(char param_1)
+/* AI name (med): extracts 2-bit field from byte */
+
+byte Bits_Get2BitField(char param_1)
 
 {
   byte *in_ECX;
@@ -7791,6 +7933,8 @@ byte FUN_00bea9e0(char param_1)
 
 
 // 00beaa60  FUN_00beaa60
+
+/* AI guess (low): Mass_DotWeightedSix - six-term weighted dot of two body vectors */
 
 float10 FUN_00beaa60(int param_1,int param_2,float *param_3)
 
@@ -7809,6 +7953,8 @@ float10 FUN_00beaa60(int param_1,int param_2,float *param_3)
 
 // 00beab30  FUN_00beab30
 
+/* AI guess (low): Vec6_WeightedDot - six-term weighted dot product of two sets */
+
 float10 FUN_00beab30(int param_1,int param_2,float *param_3)
 
 {
@@ -7824,9 +7970,11 @@ float10 FUN_00beab30(int param_1,int param_2,float *param_3)
 
 
 
-// 00beac00  FUN_00beac00
+// 00beac00  Math_WeightedDot3
 
-float10 FUN_00beac00(int param_1,float *param_2)
+/* AI name (med): Weighted dot product of three components */
+
+float10 Math_WeightedDot3(int param_1,float *param_2)
 
 {
   int in_ECX;
@@ -7839,6 +7987,8 @@ float10 FUN_00beac00(int param_1,float *param_2)
 
 
 // 00beb090  FUN_00beb090
+
+/* AI guess (low): Math_ComputeConstraintError - computes constraint error term from body state */
 
 float10 FUN_00beb090(float *param_1,int param_2,int param_3,int param_4,float param_5,float param_6,
                     float param_7)
@@ -7881,6 +8031,8 @@ float10 FUN_00beb090(float *param_1,int param_2,int param_3,int param_4,float pa
 
 // 00beb3d0  FUN_00beb3d0
 
+/* AI guess (low): Havok_ComputeConstraintError - computes constraint error from body terms */
+
 float10 FUN_00beb3d0(float *param_1,int param_2,int param_3,int param_4,float param_5,float param_6)
 
 {
@@ -7921,6 +8073,8 @@ float10 FUN_00beb3d0(float *param_1,int param_2,int param_3,int param_4,float pa
 
 // 00beb710  FUN_00beb710
 
+/* AI guess (low): Math_ComputeRelativeVelocity - Vector velocity computation with factors */
+
 float10 FUN_00beb710(float *param_1,int param_2,int param_3,int param_4,float param_5,float param_6,
                     float param_7)
 
@@ -7950,6 +8104,8 @@ float10 FUN_00beb710(float *param_1,int param_2,int param_3,int param_4,float pa
 
 // 00beb910  FUN_00beb910
 
+/* AI guess (low): Phys_ComputeRelativeError - dot-product error value from pair of bodies */
+
 float10 FUN_00beb910(float *param_1,int param_2,int param_3,int param_4,float param_5,float param_6)
 
 {
@@ -7977,6 +8133,8 @@ float10 FUN_00beb910(float *param_1,int param_2,int param_3,int param_4,float pa
 
 
 // 00bebb10  FUN_00bebb10
+
+/* AI guess (low): Unk_ProcessBytes2 - Byte processing, no callees */
 
 void FUN_00bebb10(byte *param_1,char param_2,int param_3,int param_4)
 
@@ -8040,9 +8198,11 @@ void FUN_00bebb10(byte *param_1,char param_2,int param_3,int param_4)
 
 
 
-// 00bebc30  FUN_00bebc30
+// 00bebc30  ResetFlagsAndFields
 
-void FUN_00bebc30(byte *param_1,int param_2)
+/* AI name (med): Clears flags and fields when flag set */
+
+void ResetFlagsAndFields(byte *param_1,int param_2)
 
 {
   if (*param_1 != 0) {
@@ -8085,6 +8245,8 @@ void FUN_00bebc30(byte *param_1,int param_2)
 
 // 00bebcd0  FUN_00bebcd0
 
+/* AI guess (low): Pack_CopyTwoBitSelect - selects one of two values by two-bit code */
+
 void FUN_00bebcd0(int param_1,int param_2,int param_3,int param_4)
 
 {
@@ -8103,6 +8265,8 @@ void FUN_00bebcd0(int param_1,int param_2,int param_3,int param_4)
 
 
 // 00bebd30  FUN_00bebd30
+
+/* AI guess (low): Class_BuildLargeParamBlock - large local frame, many stored parameters */
 
 void FUN_00bebd30(undefined4 param_1,int param_2,undefined4 param_3,undefined4 *param_4,int *param_5
                  )
@@ -8355,7 +8519,7 @@ void FUN_00bebd30(undefined4 param_1,int param_2,undefined4 param_3,undefined4 *
   local_198 = *(undefined4 *)(param_2 + 0x3b8);
   local_194 = *(undefined4 *)(param_2 + 0x3bc);
   FUN_00bebb10(param_3,param_1,&local_310,&local_250);
-  FUN_00bebc30(param_3,param_4);
+  ResetFlagsAndFields(param_3,param_4);
   FUN_00c21700(param_2,param_4);
   FUN_00c21be0(local_d0,param_2,*param_5);
   *(undefined4 *)(param_2 + 0xc0) = local_310;
@@ -8407,7 +8571,7 @@ void FUN_00bebd30(undefined4 param_1,int param_2,undefined4 param_3,undefined4 *
   *(undefined4 *)(param_2 + 0x174) = local_25c;
   *(undefined4 *)(param_2 + 0x178) = local_258;
   *(undefined4 *)(param_2 + 0x17c) = local_254;
-  FUN_00c21990(pfVar1,local_d0);
+  Matrix_SubtractBlock(pfVar1,local_d0);
   local_314 = *pfVar1;
   if (local_314 <= 1.1920929e-07) {
     local_314 = 1.1920929e-07;
@@ -8545,6 +8709,8 @@ void FUN_00bebd30(undefined4 param_1,int param_2,undefined4 param_3,undefined4 *
 
 // 00bec940  FUN_00bec940
 
+/* AI guess (low): Phys_AccumulateSolverRows - accumulates solver rows from body pair data */
+
 void FUN_00bec940(int *param_1,int param_2)
 
 {
@@ -8671,6 +8837,8 @@ void FUN_00bec940(int *param_1,int param_2)
 
 // 00bed170  FUN_00bed170
 
+/* AI guess (low): Mesh_ComputeEdgeTerm - Computes edge term from neighbour vertex data */
+
 void FUN_00bed170(int param_1,int param_2,int *param_3,int param_4)
 
 {
@@ -8707,6 +8875,8 @@ void FUN_00bed170(int param_1,int param_2,int *param_3,int param_4)
 
 // 00bed3c0  FUN_00bed3c0
 
+/* AI guess (low): Skel_ComputeDeltas - Accumulates transform deltas per bone */
+
 void FUN_00bed3c0(int param_1,undefined4 *param_2)
 
 {
@@ -8739,7 +8909,7 @@ void FUN_00bed3c0(int param_1,undefined4 *param_2)
     do {
       local_38 = param_2 + 8;
       pfVar2 = (float *)(*(int *)(param_1 + 0x2c) + local_3c);
-      FUN_00c21ce0(&local_30,*(int *)(param_1 + 0x20) + iVar1,param_2);
+      Mat4x4_MultiplyPair(&local_30,*(int *)(param_1 + 0x20) + iVar1,param_2);
       local_30 = *pfVar2 - local_30;
       local_2c = pfVar2[1] - local_2c;
       local_28 = pfVar2[2] - local_28;
@@ -8748,7 +8918,7 @@ void FUN_00bed3c0(int param_1,undefined4 *param_2)
       local_1c = pfVar2[5] - local_1c;
       local_18 = pfVar2[6] - local_18;
       local_14 = pfVar2[7] - local_14;
-      FUN_00c21ce0(local_38,iVar1 + 0xc0 + *(int *)(param_1 + 0x20),&local_30);
+      Mat4x4_MultiplyPair(local_38,iVar1 + 0xc0 + *(int *)(param_1 + 0x20),&local_30);
       local_3c = local_3c + 0x20;
       local_34 = local_34 + 1;
       iVar1 = iVar1 + 0x3c0;
@@ -8761,6 +8931,8 @@ void FUN_00bed3c0(int param_1,undefined4 *param_2)
 
 
 // 00bed4d0  FUN_00bed4d0
+
+/* AI guess (low): Physics_FindMaxPenetration - scans for maximum penetration axis */
 
 void FUN_00bed4d0(int param_1,int *param_2,int *param_3,float *param_4)
 
@@ -8810,7 +8982,7 @@ void FUN_00bed4d0(int param_1,int *param_2,int *param_3,float *param_4)
     local_58 = iVar11 * 0x3c0;
     pfVar10 = (float *)(iVar11 * 0x20 + *(int *)(param_1 + 0x28) + 0x38);
     do {
-      FUN_00c21ce0(local_40 + 4,local_58 + 0x180 + *(int *)(param_1 + 0x20),&local_50);
+      Mat4x4_MultiplyPair(local_40 + 4,local_58 + 0x180 + *(int *)(param_1 + 0x20),&local_50);
       local_50 = pfVar10[-6] - local_40[4];
       iVar8 = 0;
       iVar9 = iVar11 * 0x40;
@@ -8864,6 +9036,9 @@ void FUN_00bed4d0(int param_1,int *param_2,int *param_3,float *param_4)
 
 
 // 00bed6f0  FUN_00bed6f0
+
+/* AI guess (low): Mesh_BuildTangentFrame - Builds tangent frame from triangle data; body truncated
+    */
 
 void FUN_00bed6f0(int *param_1,int *param_2,int *param_3)
 
@@ -9036,7 +9211,7 @@ void FUN_00bed6f0(int *param_1,int *param_2,int *param_3)
   local_258 = 0.0;
   local_25c = 0.0;
   local_260 = 0.0;
-  FUN_00c21ce0(&local_240,param_1[1] * 0x3c0 + -0x240 + param_1[8],&local_270);
+  Mat4x4_MultiplyPair(&local_240,param_1[1] * 0x3c0 + -0x240 + param_1[8],&local_270);
   local_248 = param_1[1];
   pfVar3 = (float *)(local_248 * 0x20 + -0x20 + iVar5 + 0x20);
   local_244 = local_248 + -1;
@@ -9085,7 +9260,7 @@ void FUN_00bed6f0(int *param_1,int *param_2,int *param_3)
       local_260 = 0.0;
     }
     else {
-      FUN_00c21ce0(&local_240,iVar6 + 0x180,&local_270);
+      Mat4x4_MultiplyPair(&local_240,iVar6 + 0x180,&local_270);
       local_270 = local_1f0[-6] - local_240;
       local_26c = local_1f0[-5] - local_23c;
       local_268 = local_1f0[-4] - local_238;
@@ -9148,8 +9323,8 @@ void FUN_00bed6f0(int *param_1,int *param_2,int *param_3)
     else {
       FUN_00c21700(&local_d0,iVar6 + 0x300);
     }
-    FUN_00c21ce0(&local_220,&local_d0,&local_270);
-    FUN_00c21ce0(&local_240,iVar6 + 0x600,&local_1e0);
+    Mat4x4_MultiplyPair(&local_220,&local_d0,&local_270);
+    Mat4x4_MultiplyPair(&local_240,iVar6 + 0x600,&local_1e0);
     local_220 = local_240 + local_220;
     local_21c = local_23c + local_21c;
     local_218 = local_238 + local_218;
@@ -9158,7 +9333,7 @@ void FUN_00bed6f0(int *param_1,int *param_2,int *param_3)
     local_210[1] = local_22c + local_210[1];
     local_210[2] = local_228 + local_210[2];
     local_210[3] = local_224 + local_210[3];
-    FUN_00c21ce0(&local_240,iVar6 + 0x6c0,&local_190);
+    Mat4x4_MultiplyPair(&local_240,iVar6 + 0x6c0,&local_190);
     local_220 = local_240 + local_220;
     local_1a4 = (byte *)(local_1e8 + param_1[9]);
     local_21c = local_23c + local_21c;
@@ -9680,6 +9855,8 @@ void Havok::hk_00bee170(int param_1,float *param_2,int param_3,int param_4,int p
 
 // 00beee20  FUN_00beee20
 
+/* AI guess (low): Matrix_ExpandPowerOfTwo - builds matrix with power-of-two scaling, cut off */
+
 void FUN_00beee20(int param_1,int param_2,int param_3,int param_4)
 
 {
@@ -9931,6 +10108,8 @@ void Havok::hk_00bef1c0(float *param_1,undefined4 param_2,int *param_3)
 
 // 00bef4e0  FUN_00bef4e0
 
+/* AI guess (low): Mat3_MultiplyBlockStore - multiplies 3x3 blocks into 4x4 storage */
+
 void FUN_00bef4e0(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6)
 
 {
@@ -9990,6 +10169,9 @@ void FUN_00bef4e0(int param_1,int param_2,int param_3,int param_4,int param_5,in
 
 
 // 00bef750  FUN_00bef750
+
+/* AI guess (low): Math_AccumulateMatrixRows - Accumulates weighted matrix rows over bone set
+   (truncated) */
 
 void FUN_00bef750(int param_1,float *param_2,int param_3,int param_4,int param_5,int param_6,
                  float *param_7)
@@ -10121,6 +10303,8 @@ void FUN_00bef750(int param_1,float *param_2,int param_3,int param_4,int param_5
 
 // 00befd80  FUN_00befd80
 
+/* AI guess (low): Constraint_ComputeLimitValue - switch on constraint type, clamps limit value */
+
 void FUN_00befd80(float param_1,float *param_2,float *param_3)
 
 {
@@ -10226,9 +10410,12 @@ switchD_00befd97_default:
 
 
 
-// 00befff0  FUN_00befff0
+// 00befff0  Constraint_ComputeEffectiveMass
 
-void FUN_00befff0(float *param_1,float *param_2,int param_3,float *param_4,float *param_5)
+/* AI name (med): Computes effective inverse mass from two bodies */
+
+void Constraint_ComputeEffectiveMass
+               (float *param_1,float *param_2,int param_3,float *param_4,float *param_5)
 
 {
   int iVar1;
@@ -10305,6 +10492,8 @@ void FUN_00befff0(float *param_1,float *param_2,int param_3,float *param_4,float
 
 // 00bf02c0  FUN_00bf02c0
 
+/* AI guess (low): Stream_EmitRecord9_00bf02c0 - writes float record with type byte 9 */
+
 void FUN_00bf02c0(float *param_1,int param_2,int param_3,undefined4 *param_4)
 
 {
@@ -10328,6 +10517,8 @@ void FUN_00bf02c0(float *param_1,int param_2,int param_3,undefined4 *param_4)
 
 
 // 00bf0370  FUN_00bf0370
+
+/* AI guess (low): Solver_ComputeImpulseScalar - Computes scalar impulse from inverse mass terms */
 
 float10 FUN_00bf0370(int param_1,int param_2,float *param_3,float param_4,float param_5)
 
@@ -10358,6 +10549,8 @@ float10 FUN_00bf0370(int param_1,int param_2,float *param_3,float param_4,float 
 
 // 00bf05c0  FUN_00bf05c0
 
+/* AI guess (low): Reset_Fields_bf05c0 - Zeroes three fields of object */
+
 void FUN_00bf05c0(int param_1)
 
 {
@@ -10372,6 +10565,7 @@ void FUN_00bf05c0(int param_1)
 // 00bf06c0  FUN_00bf06c0
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI guess (low): Anim_EvaluateBoneTracks - evaluates bone animation tracks, body cut */
 
 void FUN_00bf06c0(int param_1,int param_2,char param_3,undefined4 *param_4)
 
@@ -10889,6 +11083,8 @@ LAB_00bf1236:
 
 // 00bf1ff0  FUN_00bf1ff0
 
+/* AI guess (low): Quat_NormalizeAndCross - normalizes two vectors and computes cross product */
+
 void FUN_00bf1ff0(float *param_1,float *param_2,float *param_3,float *param_4,float *param_5,
                  float *param_6)
 
@@ -10932,10 +11128,10 @@ void FUN_00bf1ff0(float *param_1,float *param_2,float *param_3,float *param_4,fl
   fVar3 = local_4c * param_4[2] - local_48 * param_4[1];
   fVar2 = *param_4 * local_48 - local_50 * param_4[2];
   fVar1 = param_4[1] * local_50 - *param_4 * local_4c;
-  fVar10 = (float10)FUN_00b3f3d0(fVar2 * param_3[1] + *param_3 * fVar3 + param_3[2] * fVar1,
-                                 param_3[2] * (fVar3 * local_4c - fVar2 * local_50) +
-                                 param_3[1] * (fVar1 * local_50 - fVar3 * local_48) +
-                                 *param_3 * (fVar2 * local_48 - fVar1 * local_4c));
+  fVar10 = (float10)Math_Atan2Approx(fVar2 * param_3[1] + *param_3 * fVar3 + param_3[2] * fVar1,
+                                     param_3[2] * (fVar3 * local_4c - fVar2 * local_50) +
+                                     param_3[1] * (fVar1 * local_50 - fVar3 * local_48) +
+                                     *param_3 * (fVar2 * local_48 - fVar1 * local_4c));
   *param_6 = (float)fVar10;
   *param_5 = local_50;
   param_5[1] = local_4c;
@@ -10947,6 +11143,8 @@ void FUN_00bf1ff0(float *param_1,float *param_2,float *param_3,float *param_4,fl
 
 
 // 00bf2260  FUN_00bf2260
+
+/* AI guess (low): Math_ComputeLinearError - computes linear dot-product error term */
 
 float10 FUN_00bf2260(float *param_1,int param_2,int param_3)
 
@@ -10962,9 +11160,11 @@ float10 FUN_00bf2260(float *param_1,int param_2,int param_3)
 
 
 
-// 00bf2360  FUN_00bf2360
+// 00bf2360  Physics_ComputeConstraintResidual
 
-float10 FUN_00bf2360(float *param_1,int param_2,int param_3)
+/* AI name (med): Computes constraint residual from two body states and vectors */
+
+float10 Physics_ComputeConstraintResidual(float *param_1,int param_2,int param_3)
 
 {
   return (float10)(param_1[7] -
@@ -10977,6 +11177,8 @@ float10 FUN_00bf2360(float *param_1,int param_2,int param_3)
 
 
 // 00bf2400  FUN_00bf2400
+
+/* AI guess (low): Math_ComputePlaneDistanceSum - weighted sum of 14 products */
 
 float10 FUN_00bf2400(float *param_1,int param_2,int param_3)
 
@@ -10997,6 +11199,8 @@ float10 FUN_00bf2400(float *param_1,int param_2,int param_3)
 
 
 // 00bf2520  FUN_00bf2520
+
+/* AI guess (low): Physics_ComputeProjectionTerms - computes two projection terms from body data */
 
 void FUN_00bf2520(float *param_1,int param_2,int param_3,undefined4 param_4,float *param_5)
 
@@ -11024,6 +11228,8 @@ void FUN_00bf2520(float *param_1,int param_2,int param_3,undefined4 param_4,floa
 
 
 // 00bf2700  FUN_00bf2700
+
+/* AI guess (low): Unk_TransformFloats - Transforms floats via params */
 
 void FUN_00bf2700(float *param_1,int param_2,int param_3,undefined4 param_4,float *param_5)
 
@@ -11057,9 +11263,11 @@ void FUN_00bf2700(float *param_1,int param_2,int param_3,undefined4 param_4,floa
 
 
 
-// 00bf2950  FUN_00bf2950
+// 00bf2950  Physics_ApplyImpulsePair
 
-void FUN_00bf2950(float param_1,float *param_2,int param_3,int param_4,float *param_5)
+/* AI name (med): applies scaled impulse to two body velocity sets */
+
+void Physics_ApplyImpulsePair(float param_1,float *param_2,int param_3,int param_4,float *param_5)
 
 {
   float fVar1;
@@ -11112,9 +11320,11 @@ void FUN_00bf2950(float param_1,float *param_2,int param_3,int param_4,float *pa
 
 
 
-// 00bf2ac0  FUN_00bf2ac0
+// 00bf2ac0  Anim_AccumulateBoneWeight
 
-void FUN_00bf2ac0(float param_1,float *param_2,int param_3,int param_4,float *param_5)
+/* AI name (med): accumulates weighted bone transforms into two outputs */
+
+void Anim_AccumulateBoneWeight(float param_1,float *param_2,int param_3,int param_4,float *param_5)
 
 {
   float fVar1;
@@ -11169,6 +11379,8 @@ void FUN_00bf2ac0(float param_1,float *param_2,int param_3,int param_4,float *pa
 
 // 00bf2c30  FUN_00bf2c30
 
+/* AI guess (low): Physics_ApplyImpulse - accumulates impulse into two body velocity sets */
+
 void FUN_00bf2c30(float param_1,float *param_2,int param_3,int param_4,float *param_5)
 
 {
@@ -11204,9 +11416,11 @@ void FUN_00bf2c30(float param_1,float *param_2,int param_3,int param_4,float *pa
 
 
 
-// 00bf2d10  FUN_00bf2d10
+// 00bf2d10  Physics_ApplyImpulsePair
 
-void FUN_00bf2d10(float param_1,float *param_2,int param_3,int param_4,float *param_5)
+/* AI name (med): Applies scaled velocity and angular impulses to two bodies */
+
+void Physics_ApplyImpulsePair(float param_1,float *param_2,int param_3,int param_4,float *param_5)
 
 {
   float fVar1;
@@ -11259,9 +11473,11 @@ void FUN_00bf2d10(float param_1,float *param_2,int param_3,int param_4,float *pa
 
 
 
-// 00bf2e80  FUN_00bf2e80
+// 00bf2e80  Physics_IntegrateStep
 
-void FUN_00bf2e80(float param_1,float *param_2,int param_3,int param_4,float *param_5)
+/* AI name (med): Integrates position and velocity over time step */
+
+void Physics_IntegrateStep(float param_1,float *param_2,int param_3,int param_4,float *param_5)
 
 {
   float fVar1;
@@ -11315,6 +11531,8 @@ void FUN_00bf2e80(float param_1,float *param_2,int param_3,int param_4,float *pa
 
 
 // 00bf2ff0  FUN_00bf2ff0
+
+/* AI guess (low): Unk_ComputeFloats - Computes floats with params */
 
 void FUN_00bf2ff0(float param_1,float param_2,float *param_3,int param_4,int param_5,float *param_6)
 
@@ -11400,9 +11618,11 @@ void FUN_00bf2ff0(float param_1,float param_2,float *param_3,int param_4,int par
 
 
 
-// 00bf32b0  FUN_00bf32b0
+// 00bf32b0  Havok_IntegrateVelocity
 
-void FUN_00bf32b0(float param_1,float *param_2,int param_3,int param_4,float *param_5)
+/* AI name (med): integrates velocities by time step */
+
+void Havok_IntegrateVelocity(float param_1,float *param_2,int param_3,int param_4,float *param_5)
 
 {
   float fVar1;
@@ -11437,9 +11657,11 @@ void FUN_00bf32b0(float param_1,float *param_2,int param_3,int param_4,float *pa
 
 
 
-// 00bf33b0  FUN_00bf33b0
+// 00bf33b0  NoOp_Stub5
 
-void FUN_00bf33b0(void)
+/* AI name (high): Empty function body */
+
+void NoOp_Stub5(void)
 
 {
   return;
@@ -11447,9 +11669,11 @@ void FUN_00bf33b0(void)
 
 
 
-// 00bf33d0  FUN_00bf33d0
+// 00bf33d0  Phys_IntegrateStateStep
 
-void FUN_00bf33d0(int param_1,char param_2)
+/* AI name (med): Integrates state vector by time step with damping */
+
+void Phys_IntegrateStateStep(int param_1,char param_2)
 
 {
   float fVar1;
@@ -11517,6 +11741,8 @@ void FUN_00bf33d0(int param_1,char param_2)
 
 
 // 00bf35d0  FUN_00bf35d0
+
+/* AI guess (low): Physics_SolveChain - iterative solve across chain, body truncated */
 
 void FUN_00bf35d0(int param_1,undefined4 param_2,int param_3,int param_4,int param_5)
 
@@ -11650,6 +11876,8 @@ void FUN_00bf35d0(int param_1,undefined4 param_2,int param_3,int param_4,int par
 
 
 // 00bf3cb0  FUN_00bf3cb0
+
+/* AI guess (low): Solver_ComputeRowJacobian - solver row math over body pairs, jacobian terms */
 
 void FUN_00bf3cb0(int param_1,undefined4 param_2,int param_3,int param_4,int param_5)
 
@@ -11919,6 +12147,8 @@ void FUN_00bf3cb0(int param_1,undefined4 param_2,int param_3,int param_4,int par
 
 // 00bf5220  FUN_00bf5220
 
+/* AI guess (low): Records_ClearByType - loops 0x80-byte records clearing by type byte */
+
 undefined4 FUN_00bf5220(int param_1,char *param_2,char *param_3)
 
 {
@@ -12038,6 +12268,8 @@ undefined4 FUN_00bf5220(int param_1,char *param_2,char *param_3)
 
 
 // 00bf5330  FUN_00bf5330
+
+/* AI guess (low): Physics_ApplyCollisionBlend - accumulates collision contact results */
 
 undefined4 FUN_00bf5330(float *param_1,int param_2,char *param_3,char *param_4,undefined1 *param_5)
 
@@ -12363,6 +12595,8 @@ LAB_00bf5abf:
 
 
 // 00bf5d30  FUN_00bf5d30
+
+/* AI guess (low): Physics_StepSolverPass - large per-body solver pass with arrays */
 
 void FUN_00bf5d30(undefined4 param_1,int param_2,int param_3,int param_4,int param_5)
 
@@ -13475,7 +13709,7 @@ LAB_00bf6c00:
       *local_cc8 = fVar8 + *local_cc8;
       iVar16 = FUN_00c0a880(param_2);
       local_cc8 = local_cc8 + iVar16;
-      pcVar15 = (char *)FUN_00c0a870(&uStack_cb5,local_ccc + 6);
+      pcVar15 = (char *)Copy_Byte(&uStack_cb5,local_ccc + 6);
       local_ccc = local_ccc + 0xc;
       param_2 = param_2 + 0xc;
     } while (*pcVar15 == '\x05');
@@ -13579,7 +13813,7 @@ LAB_00bf6c00:
       *local_cc8 = fVar8 + *local_cc8;
       iVar16 = FUN_00c0a880(param_2);
       local_cc8 = local_cc8 + iVar16;
-      pcVar15 = (char *)FUN_00c0a870(&uStack_cb8,local_ccc + 10);
+      pcVar15 = (char *)Copy_Byte(&uStack_cb8,local_ccc + 10);
       local_ccc = local_ccc + 0x10;
       param_2 = param_2 + 0x10;
     } while (*pcVar15 == '\x06');
@@ -13675,7 +13909,7 @@ LAB_00bf6c00:
       }
       iVar16 = FUN_00c0a880(param_2);
       local_cc8 = local_cc8 + iVar16;
-      pcVar15 = (char *)FUN_00c0a870(&uStack_cb6,local_ccc + 10);
+      pcVar15 = (char *)Copy_Byte(&uStack_cb6,local_ccc + 10);
       local_ccc = local_ccc + 0x10;
       param_2 = param_2 + 0x10;
     } while (*pcVar15 == '\a');
@@ -13739,7 +13973,7 @@ LAB_00bf6c00:
       *local_cc8 = (float)local_ccc + *local_cc8;
       iVar16 = FUN_00c0a880(param_2);
       local_cc8 = local_cc8 + iVar16;
-      pcVar15 = (char *)FUN_00c0a870(&uStack_cb4,local_cc4 + 10);
+      pcVar15 = (char *)Copy_Byte(&uStack_cb4,local_cc4 + 10);
       local_cc4 = local_cc4 + 0x10;
       param_2 = param_2 + 0x10;
     } while (*pcVar15 == '\b');
@@ -13858,7 +14092,7 @@ LAB_00bf6c00:
       *local_cc8 = (float)local_cc4 + *local_cc8;
       iVar16 = FUN_00c0a880(param_2);
       local_cc8 = local_cc8 + iVar16;
-      pcVar15 = (char *)FUN_00c0a870(&uStack_cb2,local_cc0 + 7);
+      pcVar15 = (char *)Copy_Byte(&uStack_cb2,local_cc0 + 7);
       local_cc0 = local_cc0 + 0x14;
       param_2 = param_2 + 0x14;
     } while (*pcVar15 == '\t');
@@ -13949,7 +14183,7 @@ LAB_00bf6c00:
       *local_cc8 = fVar2 + *local_cc8;
       iVar16 = FUN_00c0a880(param_2);
       local_cc8 = local_cc8 + iVar16;
-      pcVar15 = (char *)FUN_00c0a870(&uStack_cb7,local_ccc + 2);
+      pcVar15 = (char *)Copy_Byte(&uStack_cb7,local_ccc + 2);
       local_ccc = local_ccc + 8;
       param_2 = param_2 + 8;
     } while (*pcVar15 == '\v');
@@ -14035,7 +14269,7 @@ LAB_00bf6c00:
       }
       iVar16 = FUN_00c0a880(param_2);
       local_cc8 = local_cc8 + iVar16;
-      pcVar15 = (char *)FUN_00c0a870(&uStack_cb1,local_ccc + 6);
+      pcVar15 = (char *)Copy_Byte(&uStack_cb1,local_ccc + 6);
       local_ccc = local_ccc + 0xc;
       param_2 = param_2 + 0xc;
     } while (*pcVar15 == '\f');
@@ -14076,7 +14310,7 @@ LAB_00bf6c00:
       *local_cc8 = (float)local_ccc + *local_cc8;
       iVar16 = FUN_00c0a880(param_2);
       local_cc8 = local_cc8 + iVar16;
-      pcVar15 = (char *)FUN_00c0a870(&uStack_cba,local_cc0 + 6);
+      pcVar15 = (char *)Copy_Byte(&uStack_cba,local_cc0 + 6);
       local_cc0 = local_cc0 + 0xc;
       param_2 = param_2 + 0xc;
     } while (*pcVar15 == '\r');
@@ -14155,7 +14389,7 @@ LAB_00bf6c00:
       *local_cc8 = (float)local_cc0 + *local_cc8;
       iVar16 = FUN_00c0a880(param_2);
       local_cc8 = local_cc8 + iVar16;
-      pcVar15 = (char *)FUN_00c0a870(&uStack_cb9,local_cc4 + 7);
+      pcVar15 = (char *)Copy_Byte(&uStack_cb9,local_cc4 + 7);
       local_cc4 = local_cc4 + 0x10;
       param_2 = param_2 + 0x10;
     } while (*pcVar15 == '\x0e');
@@ -14841,7 +15075,7 @@ joined_r0x00bf92e1:
     *(float *)(iVar20 + 0x24) = *(float *)(iVar20 + 0x24) + fStack_b2c;
     *(float *)(iVar20 + 0x28) = *(float *)(iVar20 + 0x28) + fStack_b28;
     local_cc8[1] = (float)local_cc4 + local_cc8[1];
-    pcVar15 = (char *)FUN_00c0a870(&uStack_cb3,param_2 + 0x1c);
+    pcVar15 = (char *)Copy_Byte(&uStack_cb3,param_2 + 0x1c);
     cVar13 = *pcVar15;
     param_2 = param_2 + 0x1c;
     goto joined_r0x00bf92e1;
@@ -14904,6 +15138,8 @@ joined_r0x00bf92e1:
 
 
 // 00bfc200  FUN_00bfc200
+
+/* AI guess (low): Img_BlendPixelRows - Blends pixel rows with per-channel math, body cut */
 
 undefined4 FUN_00bfc200(float *param_1,float *param_2,char *param_3,float *param_4)
 
@@ -15649,7 +15885,7 @@ undefined4 FUN_00bfc200(float *param_1,float *param_2,char *param_3,float *param
   float fStack_1c;
   
   if (DAT_019897d8 == '\0') {
-    DAT_019897d8 = FUN_00c1cb60(0);
+    DAT_019897d8 = Havok_CheckComponentsEnabled(0);
     if (DAT_019897d8 == '\0') {
       return 0;
     }
@@ -15841,7 +16077,7 @@ LAB_00bfc312:
       *local_d60 = fVar9 + *local_d60;
       iVar18 = FUN_00c0a880(pfVar27);
       local_d60 = local_d60 + iVar18;
-      pcVar17 = (char *)FUN_00c0a870(&uStack_d4b,local_d64 + 6);
+      pcVar17 = (char *)Copy_Byte(&uStack_d4b,local_d64 + 6);
       local_d64 = local_d64 + 0xc;
       pfVar27 = pfVar27 + 0xc;
     } while (*pcVar17 == '\x05');
@@ -15945,7 +16181,7 @@ LAB_00bfc312:
       *local_d60 = fVar9 + *local_d60;
       iVar18 = FUN_00c0a880(pfVar27);
       local_d60 = local_d60 + iVar18;
-      pcVar17 = (char *)FUN_00c0a870(&uStack_d51,local_d64 + 10);
+      pcVar17 = (char *)Copy_Byte(&uStack_d51,local_d64 + 10);
       local_d64 = local_d64 + 0x10;
       pfVar27 = pfVar27 + 0x10;
     } while (*pcVar17 == '\x06');
@@ -16041,7 +16277,7 @@ LAB_00bfc312:
       }
       iVar18 = FUN_00c0a880(pfVar27);
       local_d60 = local_d60 + iVar18;
-      pcVar17 = (char *)FUN_00c0a870(&uStack_d4f,local_d64 + 10);
+      pcVar17 = (char *)Copy_Byte(&uStack_d4f,local_d64 + 10);
       local_d64 = local_d64 + 0x10;
       pfVar27 = pfVar27 + 0x10;
     } while (*pcVar17 == '\a');
@@ -16105,7 +16341,7 @@ LAB_00bfc312:
       *local_d60 = (float)local_d64 + *local_d60;
       iVar18 = FUN_00c0a880(pfVar27);
       local_d60 = local_d60 + iVar18;
-      pcVar17 = (char *)FUN_00c0a870(&uStack_d50,local_d5c + 10);
+      pcVar17 = (char *)Copy_Byte(&uStack_d50,local_d5c + 10);
       local_d5c = local_d5c + 0x10;
       pfVar27 = pfVar27 + 0x10;
     } while (*pcVar17 == '\b');
@@ -16224,7 +16460,7 @@ LAB_00bfc312:
       *local_d60 = (float)local_d5c + *local_d60;
       iVar18 = FUN_00c0a880(pfVar27);
       local_d60 = local_d60 + iVar18;
-      pcVar17 = (char *)FUN_00c0a870(&uStack_d4d,local_d58 + 7);
+      pcVar17 = (char *)Copy_Byte(&uStack_d4d,local_d58 + 7);
       local_d58 = local_d58 + 0x14;
       pfVar27 = pfVar27 + 0x14;
     } while (*pcVar17 == '\t');
@@ -16321,7 +16557,7 @@ LAB_00bfc312:
       *local_d60 = fVar3 + *local_d60;
       iVar18 = FUN_00c0a880(pfVar27);
       local_d60 = local_d60 + iVar18;
-      pcVar17 = (char *)FUN_00c0a870(&uStack_d4a,local_d64 + 2);
+      pcVar17 = (char *)Copy_Byte(&uStack_d4a,local_d64 + 2);
       local_d64 = local_d64 + 8;
       pfVar27 = pfVar27 + 8;
     } while (*pcVar17 == '\v');
@@ -16407,7 +16643,7 @@ LAB_00bfc312:
       }
       iVar18 = FUN_00c0a880(pfVar27);
       local_d60 = local_d60 + iVar18;
-      pcVar17 = (char *)FUN_00c0a870(&uStack_d52,local_d64 + 6);
+      pcVar17 = (char *)Copy_Byte(&uStack_d52,local_d64 + 6);
       local_d64 = local_d64 + 0xc;
       pfVar27 = pfVar27 + 0xc;
     } while (*pcVar17 == '\f');
@@ -16448,7 +16684,7 @@ LAB_00bfc312:
       *local_d60 = (float)local_d64 + *local_d60;
       iVar18 = FUN_00c0a880(pfVar27);
       local_d60 = local_d60 + iVar18;
-      pcVar17 = (char *)FUN_00c0a870(&uStack_d4c,local_d58 + 6);
+      pcVar17 = (char *)Copy_Byte(&uStack_d4c,local_d58 + 6);
       local_d58 = local_d58 + 0xc;
       pfVar27 = pfVar27 + 0xc;
     } while (*pcVar17 == '\r');
@@ -16527,7 +16763,7 @@ LAB_00bfc312:
       *local_d60 = (float)local_d58 + *local_d60;
       iVar18 = FUN_00c0a880(pfVar27);
       local_d60 = local_d60 + iVar18;
-      pcVar17 = (char *)FUN_00c0a870(&uStack_d4e,local_d5c + 7);
+      pcVar17 = (char *)Copy_Byte(&uStack_d4e,local_d5c + 7);
       local_d5c = local_d5c + 0x10;
       pfVar27 = pfVar27 + 0x10;
     } while (*pcVar17 == '\x0e');
@@ -17199,7 +17435,7 @@ joined_r0x00bfeb6e:
     *(float *)(pcVar35 + 0x24) = fStack_b4c + *(float *)(pcVar35 + 0x24);
     *(float *)(pcVar35 + 0x28) = fStack_b48 + *(float *)(pcVar35 + 0x28);
     local_d60[1] = (float)local_d5c + local_d60[1];
-    pcVar17 = (char *)FUN_00c0a870(&uStack_d53,pfVar27 + 0x1c);
+    pcVar17 = (char *)Copy_Byte(&uStack_d53,pfVar27 + 0x1c);
     cVar12 = *pcVar17;
     pfVar20 = local_d60 + 3;
     pfVar27 = pfVar27 + 0x1c;
@@ -17540,6 +17776,8 @@ LAB_00c01a38:
 
 
 // 00c02460  FUN_00c02460
+
+/* AI guess (low): Physics_BuildJacobian - builds large Jacobian row from body transforms */
 
 undefined4
 FUN_00c02460(int param_1,int param_2,int param_3,float *param_4,int param_5,float *param_6)
@@ -18237,7 +18475,7 @@ FUN_00c02460(int param_1,int param_2,int param_3,float *param_4,int param_5,floa
   float fStack_1c;
   
   if (DAT_019897d8 == '\0') {
-    DAT_019897d8 = FUN_00c1cb60(0);
+    DAT_019897d8 = Havok_CheckComponentsEnabled(0);
     if (DAT_019897d8 == '\0') {
       return 0;
     }
@@ -18323,7 +18561,7 @@ LAB_00c024e0:
       *local_ccc = fVar8 + *local_ccc;
       iVar16 = FUN_00c0a880(param_4);
       local_ccc = local_ccc + iVar16;
-      pcVar15 = (char *)FUN_00c0a870(&uStack_cb7,local_cd0 + 6);
+      pcVar15 = (char *)Copy_Byte(&uStack_cb7,local_cd0 + 6);
       local_cd0 = local_cd0 + 0xc;
       param_4 = param_4 + 0xc;
     } while (*pcVar15 == '\x05');
@@ -18427,7 +18665,7 @@ LAB_00c024e0:
       *local_ccc = fVar8 + *local_ccc;
       iVar16 = FUN_00c0a880(param_4);
       local_ccc = local_ccc + iVar16;
-      pcVar15 = (char *)FUN_00c0a870(&uStack_cbc,local_cd0 + 10);
+      pcVar15 = (char *)Copy_Byte(&uStack_cbc,local_cd0 + 10);
       local_cd0 = local_cd0 + 0x10;
       param_4 = param_4 + 0x10;
     } while (*pcVar15 == '\x06');
@@ -18523,7 +18761,7 @@ LAB_00c024e0:
       }
       iVar16 = FUN_00c0a880(param_4);
       local_ccc = local_ccc + iVar16;
-      pcVar15 = (char *)FUN_00c0a870(&uStack_cba,local_cd0 + 10);
+      pcVar15 = (char *)Copy_Byte(&uStack_cba,local_cd0 + 10);
       local_cd0 = local_cd0 + 0x10;
       param_4 = param_4 + 0x10;
     } while (*pcVar15 == '\a');
@@ -18587,7 +18825,7 @@ LAB_00c024e0:
       *local_ccc = (float)local_cd0 + *local_ccc;
       iVar16 = FUN_00c0a880(param_4);
       local_ccc = local_ccc + iVar16;
-      pcVar15 = (char *)FUN_00c0a870(&uStack_cbe,local_cc8 + 10);
+      pcVar15 = (char *)Copy_Byte(&uStack_cbe,local_cc8 + 10);
       local_cc8 = local_cc8 + 0x10;
       param_4 = param_4 + 0x10;
     } while (*pcVar15 == '\b');
@@ -18706,7 +18944,7 @@ LAB_00c024e0:
       *local_ccc = (float)local_cc8 + *local_ccc;
       iVar16 = FUN_00c0a880(param_4);
       local_ccc = local_ccc + iVar16;
-      pcVar15 = (char *)FUN_00c0a870(&uStack_cb6,local_cc4 + 7);
+      pcVar15 = (char *)Copy_Byte(&uStack_cb6,local_cc4 + 7);
       local_cc4 = local_cc4 + 0x14;
       param_4 = param_4 + 0x14;
     } while (*pcVar15 == '\t');
@@ -18797,7 +19035,7 @@ LAB_00c024e0:
       *local_ccc = fVar2 + *local_ccc;
       iVar16 = FUN_00c0a880(param_4);
       local_ccc = local_ccc + iVar16;
-      pcVar15 = (char *)FUN_00c0a870(&uStack_cb9,local_cd0 + 2);
+      pcVar15 = (char *)Copy_Byte(&uStack_cb9,local_cd0 + 2);
       local_cd0 = local_cd0 + 8;
       param_4 = param_4 + 8;
     } while (*pcVar15 == '\v');
@@ -18883,7 +19121,7 @@ LAB_00c024e0:
       }
       iVar16 = FUN_00c0a880(param_4);
       local_ccc = local_ccc + iVar16;
-      pcVar15 = (char *)FUN_00c0a870(&uStack_cbd,local_cd0 + 6);
+      pcVar15 = (char *)Copy_Byte(&uStack_cbd,local_cd0 + 6);
       local_cd0 = local_cd0 + 0xc;
       param_4 = param_4 + 0xc;
     } while (*pcVar15 == '\f');
@@ -18924,7 +19162,7 @@ LAB_00c024e0:
       *local_ccc = (float)local_cd0 + *local_ccc;
       iVar16 = FUN_00c0a880(param_4);
       local_ccc = local_ccc + iVar16;
-      pcVar15 = (char *)FUN_00c0a870(&uStack_cb8,local_cc4 + 6);
+      pcVar15 = (char *)Copy_Byte(&uStack_cb8,local_cc4 + 6);
       local_cc4 = local_cc4 + 0xc;
       param_4 = param_4 + 0xc;
     } while (*pcVar15 == '\r');
@@ -19003,7 +19241,7 @@ LAB_00c024e0:
       *local_ccc = (float)local_cc4 + *local_ccc;
       iVar16 = FUN_00c0a880(param_4);
       local_ccc = local_ccc + iVar16;
-      pcVar15 = (char *)FUN_00c0a870(&uStack_cbb,local_cc8 + 7);
+      pcVar15 = (char *)Copy_Byte(&uStack_cbb,local_cc8 + 7);
       local_cc8 = local_cc8 + 0x10;
       param_4 = param_4 + 0x10;
     } while (*pcVar15 == '\x0e');
@@ -19689,7 +19927,7 @@ joined_r0x00c04bc1:
     *(float *)(iVar21 + 0x24) = *(float *)(iVar21 + 0x24) + fStack_b2c;
     *(float *)(iVar21 + 0x28) = *(float *)(iVar21 + 0x28) + fStack_b28;
     local_ccc[1] = (float)local_cc8 + local_ccc[1];
-    pcVar15 = (char *)FUN_00c0a870(&uStack_cb5,param_4 + 0x1c);
+    pcVar15 = (char *)Copy_Byte(&uStack_cb5,param_4 + 0x1c);
     cVar13 = *pcVar15;
     param_4 = param_4 + 0x1c;
     goto joined_r0x00c04bc1;
@@ -19752,6 +19990,8 @@ joined_r0x00c04bc1:
 
 
 // 00c07aa0  FUN_00c07aa0
+
+/* AI guess (low): Unk_CallSelfNoop - Structural only, self-call */
 
 void FUN_00c07aa0(undefined4 param_1,undefined4 param_2,float *param_3,int param_4,int param_5,
                  float *param_6)
@@ -19858,6 +20098,8 @@ void FUN_00c07aa0(undefined4 param_1,undefined4 param_2,float *param_3,int param
 
 // 00c07e90  FUN_00c07e90
 
+/* AI guess (low): Obj_ProcessTransform - Processes transform values */
+
 void FUN_00c07e90(int param_1,undefined4 param_2,float *param_3,int param_4,int param_5,
                  float *param_6)
 
@@ -19936,10 +20178,13 @@ void FUN_00c07e90(int param_1,undefined4 param_2,float *param_3,int param_4,int 
 
 
 
-// 00c08270  FUN_00c08270
+// 00c08270  Constraint_ApplyImpulsePair
 
-void FUN_00c08270(undefined4 param_1,undefined4 param_2,float *param_3,int param_4,int param_5,
-                 float *param_6)
+/* AI name (med): Applies impulse to two bodies' velocity and accumulator */
+
+void Constraint_ApplyImpulsePair
+               (undefined4 param_1,undefined4 param_2,float *param_3,int param_4,int param_5,
+               float *param_6)
 
 {
   float fVar1;
@@ -20001,6 +20246,8 @@ void FUN_00c08270(undefined4 param_1,undefined4 param_2,float *param_3,int param
 
 
 // 00c084c0  FUN_00c084c0
+
+/* AI guess (low): Physics_ApplyPairImpulse - applies matrix-weighted impulse to two bodies */
 
 void FUN_00c084c0(int param_1,undefined4 param_2,float *param_3,int param_4,int param_5,
                  float *param_6)
@@ -20083,10 +20330,13 @@ void FUN_00c084c0(int param_1,undefined4 param_2,float *param_3,int param_4,int 
 
 
 
-// 00c08960  FUN_00c08960
+// 00c08960  Physics_ApplyConstraintStep
 
-void FUN_00c08960(undefined4 param_1,undefined4 param_2,float *param_3,int param_4,int param_5,
-                 float *param_6)
+/* AI name (med): computes constraint lambda, updates both bodies */
+
+void Physics_ApplyConstraintStep
+               (undefined4 param_1,undefined4 param_2,float *param_3,int param_4,int param_5,
+               float *param_6)
 
 {
   float fVar1;
@@ -20127,10 +20377,13 @@ void FUN_00c08960(undefined4 param_1,undefined4 param_2,float *param_3,int param
 
 
 
-// 00c08ac0  FUN_00c08ac0
+// 00c08ac0  Physics_ApplyContactImpulse
 
-void FUN_00c08ac0(undefined4 param_1,undefined4 param_2,float *param_3,int param_4,int param_5,
-                 float *param_6)
+/* AI name (med): Applies impulse to two bodies by mass */
+
+void Physics_ApplyContactImpulse
+               (undefined4 param_1,undefined4 param_2,float *param_3,int param_4,int param_5,
+               float *param_6)
 
 {
   float fVar1;
@@ -20197,6 +20450,8 @@ void FUN_00c08ac0(undefined4 param_1,undefined4 param_2,float *param_3,int param
 
 // 00c08d30  FUN_00c08d30
 
+/* AI guess (low): Physics_ApplyImpulsePair - Applies impulse to two bodies, updates velocities */
+
 void FUN_00c08d30(undefined4 param_1,float *param_2,int param_3,int param_4,float *param_5)
 
 {
@@ -20260,6 +20515,8 @@ void FUN_00c08d30(undefined4 param_1,float *param_2,int param_3,int param_4,floa
 
 
 // 00c08fa0  FUN_00c08fa0
+
+/* AI guess (low): Obj_ProcessNaNGuard - Processes values guarding NaN */
 
 void FUN_00c08fa0(undefined4 param_1,float *param_2,int param_3,int param_4,float *param_5)
 
@@ -20438,9 +20695,12 @@ void FUN_00c08fa0(undefined4 param_1,float *param_2,int param_3,int param_4,floa
 
 
 
-// 00c09730  FUN_00c09730
+// 00c09730  Physics_SolveConstraintPair
 
-void FUN_00c09730(undefined4 param_1,float *param_2,int param_3,int param_4,float *param_5)
+/* AI name (med): solves pair constraint with quaternion updates */
+
+void Physics_SolveConstraintPair
+               (undefined4 param_1,float *param_2,int param_3,int param_4,float *param_5)
 
 {
   float fVar1;
@@ -20582,9 +20842,12 @@ void FUN_00c09730(undefined4 param_1,float *param_2,int param_3,int param_4,floa
 
 
 
-// 00c09dc0  FUN_00c09dc0
+// 00c09dc0  Contact_ResolvePenetration
 
-void FUN_00c09dc0(undefined4 param_1,float *param_2,int param_3,int param_4,float *param_5)
+/* AI name (med): computes penetration, applies correction to bodies */
+
+void Contact_ResolvePenetration
+               (undefined4 param_1,float *param_2,int param_3,int param_4,float *param_5)
 
 {
   float fVar1;
@@ -20699,6 +20962,8 @@ void FUN_00c09dc0(undefined4 param_1,float *param_2,int param_3,int param_4,floa
 
 // 00c0a2e0  FUN_00c0a2e0
 
+/* AI guess (low): Physics_ApplyImpulsePair - applies impulse to two bodies */
+
 void FUN_00c0a2e0(undefined4 param_1,undefined4 param_2,float *param_3,int param_4,int param_5,
                  float *param_6)
 
@@ -20771,6 +21036,8 @@ void FUN_00c0a2e0(undefined4 param_1,undefined4 param_2,float *param_3,int param
 
 // 00c0a580  FUN_00c0a580
 
+/* AI guess (low): Physics_ApplyImpulsePair2 - applies impulse to two bodies */
+
 void FUN_00c0a580(undefined4 param_1,undefined4 param_2,float *param_3,int param_4,int param_5,
                  float *param_6)
 
@@ -20821,9 +21088,11 @@ void FUN_00c0a580(undefined4 param_1,undefined4 param_2,float *param_3,int param
 
 
 
-// 00c0a870  FUN_00c0a870
+// 00c0a870  Copy_Byte
 
-void FUN_00c0a870(undefined1 *param_1,undefined1 *param_2)
+/* AI name (med): copies one byte from src to dst */
+
+void Copy_Byte(undefined1 *param_1,undefined1 *param_2)
 
 {
   *param_1 = *param_2;
@@ -20834,6 +21103,8 @@ void FUN_00c0a870(undefined1 *param_1,undefined1 *param_2)
 
 // 00c0a880  FUN_00c0a880
 
+/* AI guess (low): Table_LookupCharFlag - byte-indexed lookup table read */
+
 undefined1 FUN_00c0a880(char *param_1)
 
 {
@@ -20842,9 +21113,11 @@ undefined1 FUN_00c0a880(char *param_1)
 
 
 
-// 00c0a890  FUN_00c0a890
+// 00c0a890  Mat3x4_Multiply
 
-void FUN_00c0a890(float *param_1,float *param_2)
+/* AI name (med): multiplies two 3x4 affine matrices into output (partial) */
+
+void Mat3x4_Multiply(float *param_1,float *param_2)
 
 {
   float fVar1;
@@ -20928,6 +21201,8 @@ void FUN_00c0a890(float *param_1,float *param_2)
 
 
 // 00c0aae0  FUN_00c0aae0
+
+/* AI guess (low): Math_ComputeAabbExtents - computes bounding extents with infinity checks */
 
 void FUN_00c0aae0(float *param_1,int param_2)
 
@@ -21112,6 +21387,9 @@ void FUN_00c0aae0(float *param_1,int param_2)
 
 
 // 00c0af80  FUN_00c0af80
+
+/* AI guess (low): Physics_IntegrateStatesByType - Integrates body states by type flag, updates
+   positions and velocities */
 
 void FUN_00c0af80(float *param_1,float *param_2,char param_3,float *param_4,char *param_5,
                  char *param_6)
@@ -21418,9 +21696,12 @@ LAB_00c0b6b1:
 
 
 
-// 00c0b9e0  FUN_00c0b9e0
+// 00c0b9e0  Math_TransformPoint
 
-void FUN_00c0b9e0(int param_1,int param_2,float *param_3,int param_4,int param_5,float *param_6)
+/* AI name (med): Matrix-vector transform with float math */
+
+void Math_TransformPoint(int param_1,int param_2,float *param_3,int param_4,int param_5,
+                        float *param_6)
 
 {
   float fVar1;
@@ -21486,6 +21767,9 @@ void FUN_00c0b9e0(int param_1,int param_2,float *param_3,int param_4,int param_5
 
 
 // 00c0bd10  FUN_00c0bd10
+
+/* AI guess (low): Physics_SolveContactPair - computes contact impulse for body pair, partial body
+    */
 
 void FUN_00c0bd10(int param_1,int param_2,float *param_3,int param_4,int param_5,float *param_6)
 
@@ -21582,6 +21866,8 @@ void FUN_00c0bd10(int param_1,int param_2,float *param_3,int param_4,int param_5
 
 
 // 00c0c220  FUN_00c0c220
+
+/* AI guess (low): Anim_EvaluateChannelSet - large animation evaluation */
 
 undefined4 FUN_00c0c220(int param_1,int *param_2,float *param_3,int param_4,float *param_5)
 
@@ -22347,7 +22633,7 @@ LAB_00c0c260:
       *local_cb8 = fVar1 + *local_cb8;
       iVar16 = FUN_00c0a880(param_3);
       local_cb8 = local_cb8 + iVar16;
-      pcVar15 = (char *)FUN_00c0a870(&uStack_ca5,pfStack_cbc + 6);
+      pcVar15 = (char *)Copy_Byte(&uStack_ca5,pfStack_cbc + 6);
       pfStack_cbc = pfStack_cbc + 0xc;
       param_3 = param_3 + 0xc;
     } while (*pcVar15 == '\x05');
@@ -22451,7 +22737,7 @@ LAB_00c0c260:
       *local_cb8 = fVar1 + *local_cb8;
       iVar16 = FUN_00c0a880(param_3);
       local_cb8 = local_cb8 + iVar16;
-      pcVar15 = (char *)FUN_00c0a870(&uStack_ca8,pfStack_cbc + 10);
+      pcVar15 = (char *)Copy_Byte(&uStack_ca8,pfStack_cbc + 10);
       pfStack_cbc = pfStack_cbc + 0x10;
       param_3 = param_3 + 0x10;
     } while (*pcVar15 == '\x06');
@@ -22547,7 +22833,7 @@ LAB_00c0c260:
       }
       iVar16 = FUN_00c0a880(param_3);
       local_cb8 = local_cb8 + iVar16;
-      pcVar15 = (char *)FUN_00c0a870(&uStack_ca6,pfStack_cbc + 10);
+      pcVar15 = (char *)Copy_Byte(&uStack_ca6,pfStack_cbc + 10);
       pfStack_cbc = pfStack_cbc + 0x10;
       param_3 = param_3 + 0x10;
     } while (*pcVar15 == '\a');
@@ -22611,7 +22897,7 @@ LAB_00c0c260:
       *local_cb8 = (float)pfStack_cbc + *local_cb8;
       iVar16 = FUN_00c0a880(param_3);
       local_cb8 = local_cb8 + iVar16;
-      pcVar15 = (char *)FUN_00c0a870(&uStack_ca4,pfStack_cb4 + 10);
+      pcVar15 = (char *)Copy_Byte(&uStack_ca4,pfStack_cb4 + 10);
       pfStack_cb4 = pfStack_cb4 + 0x10;
       param_3 = param_3 + 0x10;
     } while (*pcVar15 == '\b');
@@ -22730,7 +23016,7 @@ LAB_00c0c260:
       *local_cb8 = (float)pfStack_cb4 + *local_cb8;
       iVar16 = FUN_00c0a880(param_3);
       local_cb8 = local_cb8 + iVar16;
-      pcVar15 = (char *)FUN_00c0a870(&uStack_ca2,pfStack_cb0 + 7);
+      pcVar15 = (char *)Copy_Byte(&uStack_ca2,pfStack_cb0 + 7);
       pfStack_cb0 = pfStack_cb0 + 0x14;
       param_3 = param_3 + 0x14;
     } while (*pcVar15 == '\t');
@@ -22821,7 +23107,7 @@ LAB_00c0c260:
       *local_cb8 = fVar5 + *local_cb8;
       iVar16 = FUN_00c0a880(param_3);
       local_cb8 = local_cb8 + iVar16;
-      pcVar15 = (char *)FUN_00c0a870(&uStack_ca7,pfStack_cbc + 2);
+      pcVar15 = (char *)Copy_Byte(&uStack_ca7,pfStack_cbc + 2);
       pfStack_cbc = pfStack_cbc + 8;
       param_3 = param_3 + 8;
     } while (*pcVar15 == '\v');
@@ -22907,7 +23193,7 @@ LAB_00c0c260:
       }
       iVar16 = FUN_00c0a880(param_3);
       local_cb8 = local_cb8 + iVar16;
-      pcVar15 = (char *)FUN_00c0a870(&uStack_ca1,pfStack_cbc + 6);
+      pcVar15 = (char *)Copy_Byte(&uStack_ca1,pfStack_cbc + 6);
       pfStack_cbc = pfStack_cbc + 0xc;
       param_3 = param_3 + 0xc;
     } while (*pcVar15 == '\f');
@@ -22948,7 +23234,7 @@ LAB_00c0c260:
       *local_cb8 = (float)pfStack_cbc + *local_cb8;
       iVar16 = FUN_00c0a880(param_3);
       local_cb8 = local_cb8 + iVar16;
-      pcVar15 = (char *)FUN_00c0a870(&uStack_caa,pfStack_cb0 + 6);
+      pcVar15 = (char *)Copy_Byte(&uStack_caa,pfStack_cb0 + 6);
       pfStack_cb0 = pfStack_cb0 + 0xc;
       param_3 = param_3 + 0xc;
     } while (*pcVar15 == '\r');
@@ -23027,7 +23313,7 @@ LAB_00c0c260:
       *local_cb8 = (float)pfStack_cb0 + *local_cb8;
       iVar16 = FUN_00c0a880(param_3);
       local_cb8 = local_cb8 + iVar16;
-      pcVar15 = (char *)FUN_00c0a870(&uStack_ca9,pfStack_cb4 + 7);
+      pcVar15 = (char *)Copy_Byte(&uStack_ca9,pfStack_cb4 + 7);
       pfStack_cb4 = pfStack_cb4 + 0x10;
       param_3 = param_3 + 0x10;
     } while (*pcVar15 == '\x0e');
@@ -23675,7 +23961,7 @@ joined_r0x00c0e941:
     *(float *)(iVar21 + 0x24) = *(float *)(iVar21 + 0x24) + fStack_b1c;
     *(float *)(iVar21 + 0x28) = *(float *)(iVar21 + 0x28) + fStack_b18;
     local_cb8[1] = (float)pfStack_cb4 + local_cb8[1];
-    pcVar15 = (char *)FUN_00c0a870(&uStack_ca3,param_3 + 0x1c);
+    pcVar15 = (char *)Copy_Byte(&uStack_ca3,param_3 + 0x1c);
     cVar12 = *pcVar15;
     param_3 = param_3 + 0x1c;
     goto joined_r0x00c0e941;
@@ -23739,6 +24025,9 @@ joined_r0x00c0e941:
 
 // 00c17b40  FUN_00c17b40
 
+/* AI guess (low): Constraint_ComputeError - Computes constraint error from positions and parameter
+    */
+
 float10 FUN_00c17b40(int param_1,int param_2,float *param_3,float param_4,float param_5)
 
 {
@@ -23755,10 +24044,13 @@ float10 FUN_00c17b40(int param_1,int param_2,float *param_3,float param_4,float 
 
 
 
-// 00c17c50  FUN_00c17c50
+// 00c17c50  Physics_ComputeConstraintRow
 
-void FUN_00c17c50(int param_1,int param_2,float *param_3,float param_4,float param_5,float *param_6,
-                 float *param_7)
+/* AI name (med): computes constraint row coefficients from body data */
+
+void Physics_ComputeConstraintRow
+               (int param_1,int param_2,float *param_3,float param_4,float param_5,float *param_6,
+               float *param_7)
 
 {
   *param_6 = param_4 * param_3[3] -
@@ -23788,6 +24080,8 @@ void FUN_00c17c50(int param_1,int param_2,float *param_3,float param_4,float par
 
 // 00c17e70  FUN_00c17e70
 
+/* AI guess (low): Math_ComputeSeparationTerm - Vector separation term computation */
+
 float10 FUN_00c17e70(int param_1,int param_2,float *param_3,float param_4,float param_5)
 
 {
@@ -23808,6 +24102,8 @@ float10 FUN_00c17e70(int param_1,int param_2,float *param_3,float param_4,float 
 
 // 00c17fa0  FUN_00c17fa0
 
+/* AI guess (low): Math_ConstraintResidual - linear combination of two bodies with scale factor */
+
 float10 FUN_00c17fa0(int param_1,int param_2,float *param_3,float param_4,float param_5)
 
 {
@@ -23821,6 +24117,8 @@ float10 FUN_00c17fa0(int param_1,int param_2,float *param_3,float param_4,float 
 
 
 // 00c18080  FUN_00c18080
+
+/* AI guess (low): Math_LargeMatrixKernel - large unrolled float kernel over matrix blocks */
 
 void FUN_00c18080(int param_1,float *param_2,float *param_3,int param_4)
 
@@ -24366,12 +24664,12 @@ LAB_00c188b8:
   case '\x16':
     local_3c8 = param_3 + 8;
     if (param_3[4] == 0.0) {
-      FUN_00ad4a70(puVar74);
+      Copy_Struct128(puVar74);
       puVar74 = local_90;
       local_2c8 = puVar74;
     }
     else {
-      FUN_00ad4a70(puVar75);
+      Copy_Struct128(puVar75);
       puVar75 = local_90;
       local_2c4 = puVar75;
     }
@@ -24573,18 +24871,18 @@ switchD_00c1815f_caseD_1a:
           *local_3a8 = local_3b4;
           pfVar1 = local_3c8 + local_3d0 * 0x10 + (uint)*(ushort *)(local_3c8 + 1) * 0x13d + 0x11;
           if ((*(byte *)pfVar1 >> ((byte)local_3a0 & 0x1f) & 3) == 3) {
-            fVar76 = (float10)FUN_00a6e3a0(local_3b4,
-                                           (((*(float *)((int)pfVar1 + local_39c + 8) /
-                                             local_3c4[-3]) * *(float *)(param_1 + 0x124)) /
-                                           *(float *)((int)pfVar1 + local_39c + 0x10)) * 1.5);
+            fVar76 = (float10)Max_Float(local_3b4,
+                                        (((*(float *)((int)pfVar1 + local_39c + 8) / local_3c4[-3])
+                                         * *(float *)(param_1 + 0x124)) /
+                                        *(float *)((int)pfVar1 + local_39c + 0x10)) * 1.5);
             local_3b4 = (float)fVar76;
             *local_3a8 = local_3b4;
           }
           if ((*(byte *)pfVar1 >> ((byte)local_3a0 & 0x1f) & 3) == 1) {
-            fVar76 = (float10)FUN_0061ca80(local_3b4,
-                                           (((*(float *)((int)pfVar1 + local_39c + 4) /
-                                             local_3c4[-3]) * *(float *)(param_1 + 0x124)) /
-                                           *(float *)((int)pfVar1 + local_39c + 0x10)) * 1.5);
+            fVar76 = (float10)Math_MinFloat(local_3b4,
+                                            (((*(float *)((int)pfVar1 + local_39c + 4) /
+                                              local_3c4[-3]) * *(float *)(param_1 + 0x124)) /
+                                            *(float *)((int)pfVar1 + local_39c + 0x10)) * 1.5);
             *local_3a8 = (float)fVar76;
           }
           local_3bc = local_3bc + 1;
@@ -24614,6 +24912,8 @@ switchD_00c1815f_caseD_1a:
 
 
 // 00c19c40  FUN_00c19c40
+
+/* AI guess (low): Math_LargeTransformKernel - Large float transform kernel, no clear API */
 
 void FUN_00c19c40(int param_1,float *param_2,float *param_3,int param_4)
 
@@ -25160,12 +25460,12 @@ LAB_00c1a44f:
   case '\x16':
     local_3b4 = param_3 + 8;
     if (param_3[4] == 0.0) {
-      FUN_00ad4a70(puVar75);
+      Copy_Struct128(puVar75);
       puVar75 = auStack_90;
       local_2c0 = puVar75;
     }
     else {
-      FUN_00ad4a70(puVar76);
+      Copy_Struct128(puVar76);
       puVar76 = auStack_90;
       local_2b4 = puVar76;
     }
@@ -25366,25 +25666,24 @@ LAB_00c1b2f2:
           pfStack_3ac[-1] = (float)local_3bc[iStack_384 + 3];
           *pfStack_3ac = fStack_3a8;
           iVar74 = (uint)*(ushort *)(local_3b4 + 1) * 0x4f4 + iStack_3a4 * 0x40;
-          iVar71 = FUN_00bea9e0(iStack_384);
+          iVar71 = Bits_Get2BitField(iStack_384);
           if (iVar71 == 3) {
-            fVar77 = (float10)FUN_00a6e3a0(fStack_3a8,
-                                           (((*(float *)((int)local_3b4 + iStack_394 + iVar74 + 0x4c
-                                                        ) / pfStack_3a0[-3]) *
-                                            *(float *)(param_1 + 0x124)) /
-                                           *(float *)((int)local_3b4 + iStack_394 + iVar74 + 0x54))
-                                           * 1.5);
+            fVar77 = (float10)Max_Float(fStack_3a8,
+                                        (((*(float *)((int)local_3b4 + iStack_394 + iVar74 + 0x4c) /
+                                          pfStack_3a0[-3]) * *(float *)(param_1 + 0x124)) /
+                                        *(float *)((int)local_3b4 + iStack_394 + iVar74 + 0x54)) *
+                                        1.5);
             fStack_3a8 = (float)fVar77;
             *pfStack_3ac = fStack_3a8;
           }
-          iVar71 = FUN_00bea9e0(iStack_384);
+          iVar71 = Bits_Get2BitField(iStack_384);
           if (iVar71 == 1) {
-            fVar77 = (float10)FUN_0061ca80(fStack_3a8,
-                                           (((*(float *)((int)local_3b4 + iStack_394 + iVar74 + 0x48
-                                                        ) / pfStack_3a0[-3]) *
-                                            *(float *)(param_1 + 0x124)) /
-                                           *(float *)((int)local_3b4 + iStack_394 + iVar74 + 0x54))
-                                           * 1.5);
+            fVar77 = (float10)Math_MinFloat(fStack_3a8,
+                                            (((*(float *)((int)local_3b4 +
+                                                         iStack_394 + iVar74 + 0x48) /
+                                              pfStack_3a0[-3]) * *(float *)(param_1 + 0x124)) /
+                                            *(float *)((int)local_3b4 + iStack_394 + iVar74 + 0x54))
+                                            * 1.5);
             *pfStack_3ac = (float)fVar77;
           }
           iStack_384 = iStack_384 + 1;
@@ -25413,9 +25712,11 @@ LAB_00c1b2f2:
 
 
 
-// 00c1b8c0  FUN_00c1b8c0
+// 00c1b8c0  Mat4_Invert
 
-void FUN_00c1b8c0(float *param_1,float param_2,float *param_3)
+/* AI name (high): 4x4 matrix inverse via cofactors */
+
+void Mat4_Invert(float *param_1,float param_2,float *param_3)
 
 {
   float fVar1;
@@ -25496,6 +25797,8 @@ void FUN_00c1b8c0(float *param_1,float param_2,float *param_3)
 
 // 00c1ba80  FUN_00c1ba80
 
+/* AI guess (low): Math_TransformVerticesByMatrixB - transforms three vec3 by matrix into output */
+
 void FUN_00c1ba80(float *param_1,int param_2,int param_3)
 
 {
@@ -25546,6 +25849,8 @@ void FUN_00c1ba80(float *param_1,int param_2,int param_3)
 
 
 // 00c1bb70  FUN_00c1bb70
+
+/* AI guess (low): Unk_Leaf_00c1bb70 - Large leaf, no callees or strings */
 
 void FUN_00c1bb70(float *param_1,float *param_2,float *param_3,int param_4)
 
@@ -25766,6 +26071,9 @@ void FUN_00c1bb70(float *param_1,float *param_2,float *param_3,int param_4)
 
 // 00c1c2c0  FUN_00c1c2c0
 
+/* AI guess (low): Physics_ApplyTransformAccumulate - Applies transform to vectors and accumulates
+   results */
+
 void FUN_00c1c2c0(int param_1,float *param_2,float *param_3,float *param_4)
 
 {
@@ -25837,6 +26145,8 @@ void FUN_00c1c2c0(int param_1,float *param_2,float *param_3,float *param_4)
 
 
 // 00c1c550  FUN_00c1c550
+
+/* AI guess (low): Math_ComputeJacobianRow - computes six-element jacobian row from two bodies */
 
 void FUN_00c1c550(float *param_1,float *param_2,float *param_3,float *param_4)
 
@@ -25911,9 +26221,11 @@ void FUN_00c1c550(float *param_1,float *param_2,float *param_3,float *param_4)
 
 
 
-// 00c1c750  FUN_00c1c750
+// 00c1c750  Physics_ContactImpulseSolve
 
-float10 FUN_00c1c750(int param_1,int param_2,undefined4 param_3,undefined4 param_4)
+/* AI name (med): computes contact impulse with sqrt-based friction clamp */
+
+float10 Physics_ContactImpulseSolve(int param_1,int param_2,undefined4 param_3,undefined4 param_4)
 
 {
   float fVar1;
@@ -25991,14 +26303,15 @@ float10 FUN_00c1c750(int param_1,int param_2,undefined4 param_3,undefined4 param
 
 
 
-// 00c1cb60  FUN_00c1cb60
+// 00c1cb60  Havok_CheckComponentsEnabled
 
 /* WARNING: Removing unreachable block (ram,0x00c1cd01) */
 /* WARNING: Removing unreachable block (ram,0x00c1cd18) */
 /* WARNING: Removing unreachable block (ram,0x00c1cd22) */
 /* WARNING: Removing unreachable block (ram,0x00c1cd31) */
+/* AI name (high): Checks Havok Prime components, logs unavailable */
 
-undefined4 FUN_00c1cb60(int param_1)
+undefined4 Havok_CheckComponentsEnabled(int param_1)
 
 {
   uint uVar1;
@@ -26127,6 +26440,9 @@ LAB_00c1cd95:
 
 
 // 00c1ce10  FUN_00c1ce10
+
+/* AI guess (low): Math_ProjectRelativeDot - dot product of relative position and weights, returns
+   float */
 
 float10 FUN_00c1ce10(int param_1,int param_2,float *param_3)
 
@@ -26294,6 +26610,8 @@ int Havok::hk_00c1cf20(undefined4 param_1,int param_2,int param_3,int param_4,fl
 
 // 00c1d630  FUN_00c1d630
 
+/* AI guess (low): Sort_TripleByDistance - Insertion-style sort of triples by squared distance */
+
 void FUN_00c1d630(int param_1)
 
 {
@@ -26351,9 +26669,11 @@ void FUN_00c1d630(int param_1)
 
 
 
-// 00c1d720  FUN_00c1d720
+// 00c1d720  Plane_TestPointBehind
 
-undefined1 * FUN_00c1d720(undefined1 *param_1)
+/* AI name (med): Tests point against plane, returns side flag */
+
+undefined1 * Plane_TestPointBehind(undefined1 *param_1)
 
 {
   float *in_EAX;
@@ -26371,6 +26691,8 @@ undefined1 * FUN_00c1d720(undefined1 *param_1)
 
 
 // 00c1d790  FUN_00c1d790
+
+/* AI guess (low): Collide_TestSegmentSphere - segment against sphere test with normal math */
 
 void FUN_00c1d790(int param_1)
 
@@ -26490,9 +26812,11 @@ void FUN_00c1d790(int param_1)
 
 
 
-// 00c1dc60  FUN_00c1dc60
+// 00c1dc60  Physics_ComputeEdgeContact
 
-void FUN_00c1dc60(int param_1,float *param_2,float *param_3,float *param_4)
+/* AI name (med): edge-edge contact point from cross products */
+
+void Physics_ComputeEdgeContact(int param_1,float *param_2,float *param_3,float *param_4)
 
 {
   int iVar1;
@@ -26591,9 +26915,11 @@ void FUN_00c1dc60(int param_1,float *param_2,float *param_3,float *param_4)
 
 
 
-// 00c1e230  FUN_00c1e230
+// 00c1e230  Ray_IntersectTriangle
 
-void FUN_00c1e230(int param_1,float *param_2,int param_3,undefined4 param_4,float *param_5)
+/* AI name (med): Barycentric ray-triangle intersection test */
+
+void Ray_IntersectTriangle(int param_1,float *param_2,int param_3,undefined4 param_4,float *param_5)
 
 {
   int iVar1;
@@ -26648,12 +26974,12 @@ void FUN_00c1e230(int param_1,float *param_2,int param_3,undefined4 param_4,floa
    (((int)param_2 - *(int *)(*(int *)(param_1 + 0x38) + 0x48) >> 6) * 0x10 + 0xc +
    *(int *)(*(int *)(param_1 + 0x3c) + 0x24)) = 1;
   iVar1 = *(int *)(param_1 + 0x30);
-  FUN_00c1dc60(param_1,in_ECX,in_EAX,param_4);
+  Physics_ComputeEdgeContact(param_1,in_ECX,in_EAX,param_4);
   if (iVar1 == *(int *)(param_1 + 0x30)) {
-    FUN_00c1dc60(param_1,in_ECX,param_2,param_5);
+    Physics_ComputeEdgeContact(param_1,in_ECX,param_2,param_5);
   }
   if (iVar1 == *(int *)(param_1 + 0x30)) {
-    FUN_00c1dc60(param_1,in_EAX,param_2,param_5);
+    Physics_ComputeEdgeContact(param_1,in_EAX,param_2,param_5);
     return;
   }
   return;
@@ -26662,6 +26988,8 @@ void FUN_00c1e230(int param_1,float *param_2,int param_3,undefined4 param_4,floa
 
 
 // 00c1e5e0  FUN_00c1e5e0
+
+/* AI guess (low): Class_StepStateMachine_c1 - switch state machine over state id 1 to 3 */
 
 void FUN_00c1e5e0(undefined4 *param_1)
 
@@ -26693,7 +27021,7 @@ LAB_00c1e5f0:
   case 2:
     FUN_00c1d790(param_1);
     uVar2 = param_1[1];
-    FUN_00c1d720(&local_4d);
+    Plane_TestPointBehind(&local_4d);
     iVar5 = param_1[0xf];
     if (local_4d == '\0') {
       *(undefined4 *)(iVar5 + 0x10) = local_40;
@@ -26706,13 +27034,13 @@ LAB_00c1e5f0:
       param_1[0xc] = 1;
       return;
     }
-    FUN_00c1dc60(param_1,uVar2,param_1[4],param_1[0xe] + 0x10);
+    Physics_ComputeEdgeContact(param_1,uVar2,param_1[4],param_1[0xe] + 0x10);
     return;
   case 3:
     FUN_00c1d790(param_1);
     puVar6 = param_1 + 1;
-    FUN_00c1d720(&local_50);
-    if ((local_50 == '\0') && (FUN_00c1d720(&local_4f), local_4f == '\0')) {
+    Plane_TestPointBehind(&local_50);
+    if ((local_50 == '\0') && (Plane_TestPointBehind(&local_4f), local_4f == '\0')) {
       iVar5 = param_1[0xf];
       *(undefined4 *)(iVar5 + 0x10) = local_40;
       *(undefined4 *)(iVar5 + 0x14) = local_3c;
@@ -26728,8 +27056,8 @@ LAB_00c1e5f0:
     iVar5 = 0;
     do {
       if ((int)param_1[0xc] < 3) goto LAB_00c1e5f0;
-      FUN_00c1dc60(param_1,*puVar6,param_1[7],param_1[0xe] + 0x10);
-      FUN_00c1d720(&local_4e);
+      Physics_ComputeEdgeContact(param_1,*puVar6,param_1[7],param_1[0xe] + 0x10);
+      Plane_TestPointBehind(&local_4e);
       if (local_4e == '\0') {
         param_1[iVar5 * -3 + 3] = param_1[3];
         param_1[iVar5 * -3 + 4] = param_1[4];
@@ -26745,7 +27073,7 @@ LAB_00c1e5f0:
       puVar6 = puVar6 + 3;
     } while (iVar5 < 2);
     if (2 < (int)param_1[0xc]) {
-      FUN_00c1e230(param_1,param_1[7],1,param_1[0xe] + 0x10,param_1[0xf] + 0x10);
+      Ray_IntersectTriangle(param_1,param_1[7],1,param_1[0xe] + 0x10,param_1[0xf] + 0x10);
       return;
     }
     goto LAB_00c1e5f0;
@@ -26757,9 +27085,9 @@ LAB_00c1e5f0:
   FUN_00c1d630(param_1);
   iVar5 = 0;
   do {
-    FUN_00c1e230(param_1,param_1[10],0,param_1[0xe] + 0x10,local_20);
+    Ray_IntersectTriangle(param_1,param_1[10],0,param_1[0xe] + 0x10,local_20);
     puVar6 = param_1 + iVar5 * 3;
-    FUN_00c1d720(&local_4d);
+    Plane_TestPointBehind(&local_4d);
     if (local_4d == '\0') {
       *puVar6 = param_1[6];
       puVar6[1] = param_1[7];
@@ -26783,15 +27111,15 @@ code_r0x00c1e7cc:
   local_44 = param_1[7];
   local_48 = param_1[10];
   local_4c = (undefined4 *)param_1[0xc];
-  FUN_00c1e230(param_1,local_44,0,&local_40,&local_40);
+  Ray_IntersectTriangle(param_1,local_44,0,&local_40,&local_40);
   if (local_4c == (undefined4 *)param_1[0xc]) {
-    FUN_00c1e230(param_1,local_48,0,&local_40,&local_40);
+    Ray_IntersectTriangle(param_1,local_48,0,&local_40,&local_40);
   }
   if (local_4c == (undefined4 *)param_1[0xc]) {
-    FUN_00c1e230(param_1,local_48,0,&local_40,&local_40);
+    Ray_IntersectTriangle(param_1,local_48,0,&local_40,&local_40);
   }
   if (local_4c == (undefined4 *)param_1[0xc]) {
-    FUN_00c1e230(param_1,local_48,0,&local_40,&local_40);
+    Ray_IntersectTriangle(param_1,local_48,0,&local_40,&local_40);
   }
   iVar5 = param_1[0xf];
   *(undefined4 *)(iVar5 + 0x10) = local_40;
@@ -26836,6 +27164,9 @@ switchD_00c1e5ff_default:
 
 
 // 00c1ea40  FUN_00c1ea40
+
+/* AI guess (low): Solver_ResolveConstraintRows - Iterates constraint rows with NaN and bounds
+   checks (truncated) */
 
 void FUN_00c1ea40(float *param_1,float *param_2)
 
@@ -26972,6 +27303,8 @@ void FUN_00c1ea40(float *param_1,float *param_2)
 
 // 00c1edb0  FUN_00c1edb0
 
+/* AI guess (low): Math_WeightedDot6 - Weighted six-term dot product sum */
+
 float10 FUN_00c1edb0(int param_1,float *param_2)
 
 {
@@ -26989,6 +27322,8 @@ float10 FUN_00c1edb0(int param_1,float *param_2)
 
 
 // 00c1ee80  FUN_00c1ee80
+
+/* AI guess (low): Math_WeightedDot12 - Weighted twelve-term dot product sum */
 
 float10 FUN_00c1ee80(int param_1,int param_2,float *param_3,float *param_4)
 
@@ -27011,9 +27346,11 @@ float10 FUN_00c1ee80(int param_1,int param_2,float *param_3,float *param_4)
 
 
 
-// 00c1f010  FUN_00c1f010
+// 00c1f010  Math_WeightedDot6
 
-float10 FUN_00c1f010(int param_1,float *param_2,float *param_3)
+/* AI name (med): Weighted six-term dot product from two float arrays */
+
+float10 Math_WeightedDot6(int param_1,float *param_2,float *param_3)
 
 {
   float fVar1;
@@ -27029,9 +27366,11 @@ float10 FUN_00c1f010(int param_1,float *param_2,float *param_3)
 
 
 
-// 00c1f0e0  FUN_00c1f0e0
+// 00c1f0e0  Math_Dot12Floats
 
-float10 FUN_00c1f0e0(float *param_1,int param_2,int param_3)
+/* AI name (med): dot product of two 12-element float vectors */
+
+float10 Math_Dot12Floats(float *param_1,int param_2,int param_3)
 
 {
   return (float10)(*(float *)(param_3 + 0x24) * param_1[9] + *(float *)(param_2 + 0x24) * param_1[5]
@@ -27381,7 +27720,8 @@ void Havok::hk_00c1f810(float *param_1,int param_2,int param_3,float *param_4)
   float fStack_1c;
   float fStack_18;
   
-  if ((DAT_019897e0 != '\0') || (DAT_019897e0 = FUN_00c1cb60(2), DAT_019897e0 != '\0')) {
+  if ((DAT_019897e0 != '\0') ||
+     (DAT_019897e0 = Havok_CheckComponentsEnabled(2), DAT_019897e0 != '\0')) {
     local_2c4 = (float *)(param_2 + 0x54);
     pfVar39 = (float *)(param_3 + 0x28);
     pfVar37 = &local_10c;
@@ -27878,6 +28218,8 @@ __time64_t w__time64(void)
 
 // 00c213c0  FUN_00c213c0
 
+/* AI guess (low): Class_NotifyIfSet - Calls notify helper when fields are nonzero */
+
 void FUN_00c213c0(void)
 
 {
@@ -27905,13 +28247,15 @@ void hkBinaryAction::vf05(void)
   if (*(int *)(in_ECX + 8) == 0) {
     return;
   }
-  FUN_00aa7cf0();
+  Obj_UnregisterChild();
   return;
 }
 
 
 
 // 00c21400  FUN_00c21400
+
+/* AI guess (low): Obj_SetOwnedRef - Replaces owned reference and rebinds to parent */
 
 void FUN_00c21400(undefined4 param_1)
 
@@ -27920,15 +28264,15 @@ void FUN_00c21400(undefined4 param_1)
   
   if (*(int *)(in_ECX + 0x18) != 0) {
     if (*(int *)(in_ECX + 8) != 0) {
-      FUN_00aa7ea0(in_ECX,*(int *)(in_ECX + 0x18));
+      Class_RemoveListenerFromSet(in_ECX,*(int *)(in_ECX + 0x18));
     }
-    FUN_00ac1820();
+    Obj_DecrementRefAndRelease();
     *(undefined4 *)(in_ECX + 0x18) = 0;
   }
   *(undefined4 *)(in_ECX + 0x18) = param_1;
   FUN_00ac1810();
   if (*(int *)(in_ECX + 8) != 0) {
-    FUN_00aa58b0(in_ECX,*(undefined4 *)(in_ECX + 0x18));
+    Obj_RegisterChild(in_ECX,*(undefined4 *)(in_ECX + 0x18));
   }
   return;
 }
@@ -27937,6 +28281,8 @@ void FUN_00c21400(undefined4 param_1)
 
 // 00c21450  FUN_00c21450
 
+/* AI guess (low): Obj_SetTargetAndRebind - swaps target pointer, rebinds via helpers */
+
 void FUN_00c21450(undefined4 param_1)
 
 {
@@ -27944,15 +28290,15 @@ void FUN_00c21450(undefined4 param_1)
   
   if (*(int *)(in_ECX + 0x1c) != 0) {
     if (*(int *)(in_ECX + 8) != 0) {
-      FUN_00aa7ea0(in_ECX,*(int *)(in_ECX + 0x1c));
+      Class_RemoveListenerFromSet(in_ECX,*(int *)(in_ECX + 0x1c));
     }
-    FUN_00ac1820();
+    Obj_DecrementRefAndRelease();
     *(undefined4 *)(in_ECX + 0x1c) = 0;
   }
   *(undefined4 *)(in_ECX + 0x1c) = param_1;
   FUN_00ac1810();
   if (*(int *)(in_ECX + 8) != 0) {
-    FUN_00aa58b0(in_ECX,*(undefined4 *)(in_ECX + 0x1c));
+    Obj_RegisterChild(in_ECX,*(undefined4 *)(in_ECX + 0x1c));
   }
   return;
 }
@@ -27999,11 +28345,11 @@ void hkBaseObject::ctor_dtor(void)
   
   *in_ECX = hkBinaryAction::vftable;
   if (in_ECX[6] != 0) {
-    FUN_00ac1820();
+    Obj_DecrementRefAndRelease();
     in_ECX[6] = 0;
   }
   if (in_ECX[7] != 0) {
-    FUN_00ac1820();
+    Obj_DecrementRefAndRelease();
     in_ECX[7] = 0;
   }
   *in_ECX = vftable;
@@ -28020,12 +28366,12 @@ void hkBinaryAction::vf03(int *param_1)
   int in_ECX;
   
   if (param_1[1] == (param_1[2] & 0x3fffffffU)) {
-    FUN_00a4dc60(param_1,4);
+    Buffer_GrowDoubleCopy(param_1,4);
   }
   *(undefined4 *)(*param_1 + param_1[1] * 4) = *(undefined4 *)(in_ECX + 0x18);
   param_1[1] = param_1[1] + 1;
   if (param_1[1] == (param_1[2] & 0x3fffffffU)) {
-    FUN_00a4dc60(param_1,4);
+    Buffer_GrowDoubleCopy(param_1,4);
   }
   *(undefined4 *)(*param_1 + param_1[1] * 4) = *(undefined4 *)(in_ECX + 0x1c);
   param_1[1] = param_1[1] + 1;
@@ -28044,13 +28390,15 @@ void hkUnaryAction::vf05(void)
   if (*(int *)(in_ECX + 8) == 0) {
     return;
   }
-  FUN_00aa7cf0();
+  Obj_UnregisterChild();
   return;
 }
 
 
 
 // 00c215c0  FUN_00c215c0
+
+/* AI guess (low): Wrap_00aa7ea0 - Calls several helpers */
 
 void FUN_00c215c0(undefined4 param_1)
 
@@ -28059,15 +28407,15 @@ void FUN_00c215c0(undefined4 param_1)
   
   if (*(int *)(in_ECX + 0x18) != 0) {
     if (*(int *)(in_ECX + 8) != 0) {
-      FUN_00aa7ea0(in_ECX,*(int *)(in_ECX + 0x18));
+      Class_RemoveListenerFromSet(in_ECX,*(int *)(in_ECX + 0x18));
     }
-    FUN_00ac1820();
+    Obj_DecrementRefAndRelease();
     *(undefined4 *)(in_ECX + 0x18) = 0;
   }
   *(undefined4 *)(in_ECX + 0x18) = param_1;
   FUN_00ac1810();
   if (*(int *)(in_ECX + 8) != 0) {
-    FUN_00aa58b0(in_ECX,*(undefined4 *)(in_ECX + 0x18));
+    Obj_RegisterChild(in_ECX,*(undefined4 *)(in_ECX + 0x18));
   }
   return;
 }
@@ -28105,7 +28453,7 @@ void hkBaseObject::ctor_dtor(void)
   
   *in_ECX = hkUnaryAction::vftable;
   if (in_ECX[6] != 0) {
-    FUN_00ac1820();
+    Obj_DecrementRefAndRelease();
     in_ECX[6] = 0;
   }
   *in_ECX = vftable;
@@ -28122,7 +28470,7 @@ void hkUnaryAction::vf03(int *param_1)
   int in_ECX;
   
   if (param_1[1] == (param_1[2] & 0x3fffffffU)) {
-    FUN_00a4dc60(param_1,4);
+    Buffer_GrowDoubleCopy(param_1,4);
   }
   *(undefined4 *)(*param_1 + param_1[1] * 4) = *(undefined4 *)(in_ECX + 0x18);
   param_1[1] = param_1[1] + 1;
@@ -28132,6 +28480,8 @@ void hkUnaryAction::vf03(int *param_1)
 
 
 // 00c21700  FUN_00c21700
+
+/* AI guess (low): Wrap_b41340 - Forwards to FUN_00b41340 */
 
 void FUN_00c21700(undefined4 param_1,int param_2)
 
@@ -28145,9 +28495,11 @@ void FUN_00c21700(undefined4 param_1,int param_2)
 
 
 
-// 00c21990  FUN_00c21990
+// 00c21990  Matrix_SubtractBlock
 
-void FUN_00c21990(float *param_1,float *param_2)
+/* AI name (med): componentwise subtract of 48 floats */
+
+void Matrix_SubtractBlock(float *param_1,float *param_2)
 
 {
   *param_1 = *param_1 - *param_2;
@@ -28204,6 +28556,8 @@ void FUN_00c21990(float *param_1,float *param_2)
 
 
 // 00c21be0  FUN_00c21be0
+
+/* AI guess (low): Mat_AccumulateBlockJacobian - accumulates 3x3 block terms into six-float rows */
 
 void FUN_00c21be0(int param_1,int param_2,int param_3)
 
@@ -28264,9 +28618,11 @@ void FUN_00c21be0(int param_1,int param_2,int param_3)
 
 
 
-// 00c21ce0  FUN_00c21ce0
+// 00c21ce0  Mat4x4_MultiplyPair
 
-void FUN_00c21ce0(float *param_1,float *param_2,float *param_3)
+/* AI name (high): Multiplies two 4x4 float matrices */
+
+void Mat4x4_MultiplyPair(float *param_1,float *param_2,float *param_3)
 
 {
   float fVar1;
@@ -28349,6 +28705,8 @@ void FUN_00c21ce0(float *param_1,float *param_2,float *param_3)
 
 
 // 00c21f20  FUN_00c21f20
+
+/* AI guess (low): Mat4x4_CopyAndCompute - copies 16 floats to locals then matrix math */
 
 void FUN_00c21f20(float *param_1)
 
@@ -28637,6 +28995,8 @@ void AK::SoundEngine::CancelBankCallbackCookie_dup(undefined4 param_1,undefined4
 
 // 00c22700  FUN_00c22700
 
+/* AI guess (low): Mat_AccumulateBlock2x2 - Accumulates 2x2 block of matrix entries */
+
 void FUN_00c22700(int param_1,int param_2)
 
 {
@@ -28699,6 +29059,8 @@ void FUN_00c22700(int param_1,int param_2)
 
 // 00c22cbb  FUN_00c22cbb
 
+/* AI guess (low): Stub_NoOp_00c22cbb - empty body */
+
 void FUN_00c22cbb(void)
 
 {
@@ -28707,9 +29069,11 @@ void FUN_00c22cbb(void)
 
 
 
-// 00c22cbc  FUN_00c22cbc
+// 00c22cbc  Stub_ReturnVoid3
 
-void FUN_00c22cbc(void)
+/* AI name (med): Empty function body */
+
+void Stub_ReturnVoid3(void)
 
 {
   return;
@@ -28725,7 +29089,7 @@ void FUN_00c22cbc(void)
 void Unwind_00e2a410(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -28736,7 +29100,7 @@ void Unwind_00e2a410(void)
 void Unwind_00e2a41b(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -28747,7 +29111,7 @@ void Unwind_00e2a41b(void)
 void Unwind_00e2a426(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -28802,7 +29166,7 @@ void Unwind_00e2a4e0(void)
 void Unwind_00e2a4eb(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -28813,7 +29177,7 @@ void Unwind_00e2a4eb(void)
 void Unwind_00e2a4f6(void)
 
 {
-  FUN_00637820();
+  Obj_CloseHandleAndFreeNodes();
   return;
 }
 
@@ -28881,7 +29245,7 @@ void Unwind_00e2a53b(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + -0xbb84));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + -0xbb84));
   return;
 }
 
@@ -28936,7 +29300,7 @@ void Unwind_00e2a56a(void)
 void Unwind_00e2a575(void)
 
 {
-  thunk_FUN_00402cf0();
+  TableRef_ReleaseEntry();
   return;
 }
 
@@ -28947,7 +29311,7 @@ void Unwind_00e2a575(void)
 void Unwind_00e2a580(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -28958,7 +29322,7 @@ void Unwind_00e2a580(void)
 void Unwind_00e2a58b(void)
 
 {
-  thunk_FUN_00404290();
+  ReleaseOwnedPtrA();
   return;
 }
 
@@ -28969,7 +29333,7 @@ void Unwind_00e2a58b(void)
 void Unwind_00e2a596(void)
 
 {
-  thunk_FUN_004050d0();
+  Class_FreeArrayMember();
   return;
 }
 
@@ -29024,7 +29388,7 @@ void Unwind_00e2a5c2(void)
 void Unwind_00e2a5cd(void)
 
 {
-  FUN_004806e0();
+  Event_DestroyWithCS();
   return;
 }
 
@@ -29068,7 +29432,7 @@ void Unwind_00e2a5ee(void)
 void Unwind_00e2a5f9(void)
 
 {
-  FUN_004806e0();
+  Event_DestroyWithCS();
   return;
 }
 
@@ -29090,7 +29454,7 @@ void Unwind_00e2a604(void)
 void Unwind_00e2a60f(void)
 
 {
-  FUN_004d9ea0();
+  SyncHandle_Destroy();
   return;
 }
 
@@ -29114,7 +29478,7 @@ void Unwind_00e2a6b0(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + -0x1c));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + -0x1c));
   return;
 }
 
@@ -29337,7 +29701,8 @@ void Unwind_00e2a920(void)
 {
   int unaff_EBP;
   
-  _eh_vector_destructor_iterator_((void *)(*(int *)(unaff_EBP + -0x10) + 0xa4),8,4,FUN_004105d0);
+  _eh_vector_destructor_iterator_
+            ((void *)(*(int *)(unaff_EBP + -0x10) + 0xa4),8,4,Obj_FreeField0x00IfSet);
   return;
 }
 
@@ -29350,7 +29715,7 @@ void Unwind_00e2a960(void)
 {
   int unaff_EBP;
   
-  FUN_0040fbb0(*(undefined4 *)(unaff_EBP + 8));
+  Wrap_RaiseFatalError(*(undefined4 *)(unaff_EBP + 8));
   return;
 }
 
@@ -29363,7 +29728,7 @@ void Unwind_00e2a990(void)
 {
   int unaff_EBP;
   
-  FUN_0040fee0(*(undefined4 *)(unaff_EBP + 8));
+  Wrap_DeleteObject(*(undefined4 *)(unaff_EBP + 8));
   return;
 }
 
@@ -29374,7 +29739,7 @@ void Unwind_00e2a990(void)
 void Unwind_00e2a9c0(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -29385,7 +29750,7 @@ void Unwind_00e2a9c0(void)
 void Unwind_00e2a9f0(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -29396,7 +29761,7 @@ void Unwind_00e2a9f0(void)
 void Unwind_00e2aa20(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -29407,7 +29772,7 @@ void Unwind_00e2aa20(void)
 void Unwind_00e2aa50(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -29429,7 +29794,7 @@ void Unwind_00e2aa80(void)
 void Unwind_00e2aa88(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -29442,7 +29807,8 @@ void Unwind_00e2aab0(void)
 {
   int unaff_EBP;
   
-  _eh_vector_destructor_iterator_((void *)(*(int *)(unaff_EBP + -0x10) + 0xa4),8,4,FUN_004105d0);
+  _eh_vector_destructor_iterator_
+            ((void *)(*(int *)(unaff_EBP + -0x10) + 0xa4),8,4,Obj_FreeField0x00IfSet);
   return;
 }
 
@@ -29453,7 +29819,7 @@ void Unwind_00e2aab0(void)
 void Unwind_00e2aaf0(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -29464,7 +29830,7 @@ void Unwind_00e2aaf0(void)
 void Unwind_00e2ab20(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -29475,7 +29841,7 @@ void Unwind_00e2ab20(void)
 void Unwind_00e2ab2e(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -29486,7 +29852,7 @@ void Unwind_00e2ab2e(void)
 void Unwind_00e2ab3c(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -29497,7 +29863,7 @@ void Unwind_00e2ab3c(void)
 void Unwind_00e2ab4a(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -29508,7 +29874,7 @@ void Unwind_00e2ab4a(void)
 void Unwind_00e2ab80(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -29519,7 +29885,7 @@ void Unwind_00e2ab80(void)
 void Unwind_00e2ab8e(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -29530,7 +29896,7 @@ void Unwind_00e2ab8e(void)
 void Unwind_00e2ab9c(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -29541,7 +29907,7 @@ void Unwind_00e2ab9c(void)
 void Unwind_00e2abaa(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -29554,7 +29920,7 @@ void Unwind_00e2abe0(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + 8));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + 8));
   return;
 }
 
@@ -29565,7 +29931,7 @@ void Unwind_00e2abe0(void)
 void Unwind_00e2ac10(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -29576,7 +29942,7 @@ void Unwind_00e2ac10(void)
 void Unwind_00e2ac18(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -29587,7 +29953,7 @@ void Unwind_00e2ac18(void)
 void Unwind_00e2ac20(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -29598,7 +29964,7 @@ void Unwind_00e2ac20(void)
 void Unwind_00e2ac28(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -29609,7 +29975,7 @@ void Unwind_00e2ac28(void)
 void Unwind_00e2ac30(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -29622,7 +29988,7 @@ void Unwind_00e2ac38(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + 8));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + 8));
   return;
 }
 
@@ -29633,7 +29999,7 @@ void Unwind_00e2ac38(void)
 void Unwind_00e2ac60(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -29644,7 +30010,7 @@ void Unwind_00e2ac60(void)
 void Unwind_00e2ac6b(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -29655,7 +30021,7 @@ void Unwind_00e2ac6b(void)
 void Unwind_00e2ac76(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -29666,7 +30032,7 @@ void Unwind_00e2ac76(void)
 void Unwind_00e2ac84(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -29697,7 +30063,7 @@ void Unwind_00e2ace0(void)
 {
   int unaff_EBP;
   
-  FUN_0040c050(*(undefined4 *)(unaff_EBP + 8));
+  Wrap_FatalExitWithMessage(*(undefined4 *)(unaff_EBP + 8));
   return;
 }
 
@@ -29710,7 +30076,7 @@ void Unwind_00e2ad10(void)
 {
   int unaff_EBP;
   
-  FUN_0040c0a0(*(undefined4 *)(unaff_EBP + 8));
+  Wrap_FreeWithDtorMsg(*(undefined4 *)(unaff_EBP + 8));
   return;
 }
 
@@ -29723,7 +30089,7 @@ void Unwind_00e2ad40(void)
 {
   int unaff_EBP;
   
-  FUN_0040c0f0(*(undefined4 *)(unaff_EBP + 8));
+  Mem_FatalFreeNoReturn(*(undefined4 *)(unaff_EBP + 8));
   return;
 }
 
@@ -29736,7 +30102,7 @@ void Unwind_00e2ad70(void)
 {
   int unaff_EBP;
   
-  FUN_0040c140(*(undefined4 *)(unaff_EBP + 8));
+  Wrap_ScalarDelete(*(undefined4 *)(unaff_EBP + 8));
   return;
 }
 
@@ -29749,7 +30115,7 @@ void Unwind_00e2ada0(void)
 {
   int unaff_EBP;
   
-  FUN_0040d370(*(undefined4 *)(unaff_EBP + 8));
+  Wrap_FreeWithDescriptor(*(undefined4 *)(unaff_EBP + 8));
   return;
 }
 
@@ -29762,7 +30128,7 @@ void Unwind_00e2add0(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + 8));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + 8));
   return;
 }
 
@@ -29775,7 +30141,7 @@ void Unwind_00e2ae00(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + 8));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + 8));
   return;
 }
 
@@ -29786,7 +30152,7 @@ void Unwind_00e2ae00(void)
 void Unwind_00e2ae30(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -29797,7 +30163,7 @@ void Unwind_00e2ae30(void)
 void Unwind_00e2ae60(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -29808,7 +30174,7 @@ void Unwind_00e2ae60(void)
 void Unwind_00e2ae68(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -29819,7 +30185,7 @@ void Unwind_00e2ae68(void)
 void Unwind_00e2ae70(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -29830,7 +30196,7 @@ void Unwind_00e2ae70(void)
 void Unwind_00e2ae78(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -29841,7 +30207,7 @@ void Unwind_00e2ae78(void)
 void Unwind_00e2ae80(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -29881,7 +30247,7 @@ void Unwind_00e2aee0(void)
 void Unwind_00e2aee8(void)
 
 {
-  FUN_0041c1f0();
+  Queue_DrainAndFree();
   return;
 }
 
@@ -29925,7 +30291,7 @@ void Unwind_00e2af30(void)
 void Unwind_00e2af38(void)
 
 {
-  FUN_0041c1f0();
+  Queue_DrainAndFree();
   return;
 }
 
@@ -29969,7 +30335,7 @@ void Unwind_00e2af5f(void)
 void Unwind_00e2af90(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -29980,7 +30346,7 @@ void Unwind_00e2af90(void)
 void Unwind_00e2afc0(void)
 
 {
-  FUN_00415340();
+  XUICommand_Dtor();
   return;
 }
 
@@ -30002,7 +30368,7 @@ void Unwind_00e2aff0(void)
 void Unwind_00e2aff8(void)
 
 {
-  FUN_0041f220();
+  Container_ClearAndFree();
   return;
 }
 
@@ -30013,7 +30379,7 @@ void Unwind_00e2aff8(void)
 void Unwind_00e2b003(void)
 
 {
-  FUN_00413c80();
+  Obj_FreeAtOffset8();
   return;
 }
 
@@ -30024,7 +30390,7 @@ void Unwind_00e2b003(void)
 void Unwind_00e2b030(void)
 
 {
-  FUN_0041f880();
+  Class_DestroyElementArray();
   return;
 }
 
@@ -30035,7 +30401,7 @@ void Unwind_00e2b030(void)
 void Unwind_00e2b03b(void)
 
 {
-  FUN_00413ca0();
+  FreeField0x08_IfSet();
   return;
 }
 
@@ -30046,7 +30412,7 @@ void Unwind_00e2b03b(void)
 void Unwind_00e2b046(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -30057,7 +30423,7 @@ void Unwind_00e2b046(void)
 void Unwind_00e2b070(void)
 
 {
-  FUN_0041f880();
+  Class_DestroyElementArray();
   return;
 }
 
@@ -30068,7 +30434,7 @@ void Unwind_00e2b070(void)
 void Unwind_00e2b07b(void)
 
 {
-  FUN_00413ca0();
+  FreeField0x08_IfSet();
   return;
 }
 
@@ -30079,7 +30445,7 @@ void Unwind_00e2b07b(void)
 void Unwind_00e2b086(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -30090,7 +30456,7 @@ void Unwind_00e2b086(void)
 void Unwind_00e2b0b0(void)
 
 {
-  FUN_00422ac0();
+  Handle_Reset();
   return;
 }
 
@@ -30101,7 +30467,7 @@ void Unwind_00e2b0b0(void)
 void Unwind_00e2b0bb(void)
 
 {
-  FUN_00422a70();
+  Class_ReleaseHandles();
   return;
 }
 
@@ -30112,7 +30478,7 @@ void Unwind_00e2b0bb(void)
 void Unwind_00e2b0c6(void)
 
 {
-  FUN_00422430();
+  Obj_ResetBuffer();
   return;
 }
 
@@ -30123,7 +30489,7 @@ void Unwind_00e2b0c6(void)
 void Unwind_00e2b0d4(void)
 
 {
-  FUN_0041f230();
+  Buffer_FreeAndClear();
   return;
 }
 
@@ -30182,7 +30548,7 @@ void Unwind_00e2b1b0(void)
 {
   int unaff_EBP;
   
-  FUN_0040e4c0(*(undefined4 *)(unaff_EBP + 8));
+  Wrap_DeleteObject(*(undefined4 *)(unaff_EBP + 8));
   return;
 }
 
@@ -30195,7 +30561,7 @@ void Unwind_00e2b1e0(void)
 {
   int unaff_EBP;
   
-  FUN_0040e740(*(undefined4 *)(unaff_EBP + 8));
+  Wrap_DeleteObjectB(*(undefined4 *)(unaff_EBP + 8));
   return;
 }
 
@@ -30208,7 +30574,7 @@ void Unwind_00e2b210(void)
 {
   int unaff_EBP;
   
-  FUN_0040e9c0(*(undefined4 *)(unaff_EBP + 8));
+  Wrap_ScalarDelete(*(undefined4 *)(unaff_EBP + 8));
   return;
 }
 
@@ -30221,7 +30587,7 @@ void Unwind_00e2b240(void)
 {
   int unaff_EBP;
   
-  FUN_0040ec40(*(undefined4 *)(unaff_EBP + 8));
+  Wrap_DeleteObject(*(undefined4 *)(unaff_EBP + 8));
   return;
 }
 
@@ -30234,7 +30600,7 @@ void Unwind_00e2b270(void)
 {
   int unaff_EBP;
   
-  FUN_0040eec0(*(undefined4 *)(unaff_EBP + 8));
+  Wrap_DeleteObject(*(undefined4 *)(unaff_EBP + 8));
   return;
 }
 
@@ -30247,7 +30613,7 @@ void Unwind_00e2b2a0(void)
 {
   int unaff_EBP;
   
-  FUN_0040f140(*(undefined4 *)(unaff_EBP + 8));
+  Wrap_ScalarDelete(*(undefined4 *)(unaff_EBP + 8));
   return;
 }
 
@@ -30291,7 +30657,7 @@ void Unwind_00e2b330(void)
 void Unwind_00e2b338(void)
 
 {
-  FUN_00424030();
+  Dtor_EhVectorMembers();
   return;
 }
 
@@ -30313,7 +30679,7 @@ void Unwind_00e2b360(void)
 void Unwind_00e2b368(void)
 
 {
-  FUN_00424030();
+  Dtor_EhVectorMembers();
   return;
 }
 
@@ -30326,7 +30692,7 @@ void Unwind_00e2b390(void)
 {
   int unaff_EBP;
   
-  FUN_0040f980(*(undefined4 *)(unaff_EBP + 8));
+  Wrap_FreeMemory2(*(undefined4 *)(unaff_EBP + 8));
   return;
 }
 
@@ -30339,7 +30705,7 @@ void Unwind_00e2b3c0(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + 8));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + 8));
   return;
 }
 
@@ -30352,7 +30718,7 @@ void Unwind_00e2b3f0(void)
 {
   int unaff_EBP;
   
-  FUN_0040dee0(*(undefined4 *)(unaff_EBP + 8));
+  Wrap_DeleteObject(*(undefined4 *)(unaff_EBP + 8));
   return;
 }
 
@@ -30383,7 +30749,7 @@ void Unwind_00e2b450(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + -0x1c));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + -0x1c));
   return;
 }
 
@@ -30394,7 +30760,7 @@ void Unwind_00e2b450(void)
 void Unwind_00e2b480(void)
 
 {
-  FUN_00425d50();
+  Obj_DestroyChildPtr();
   return;
 }
 
@@ -30405,7 +30771,7 @@ void Unwind_00e2b480(void)
 void Unwind_00e2b48e(void)
 
 {
-  FUN_00422a70();
+  Class_ReleaseHandles();
   return;
 }
 
@@ -30416,7 +30782,7 @@ void Unwind_00e2b48e(void)
 void Unwind_00e2b49c(void)
 
 {
-  FUN_00422a70();
+  Class_ReleaseHandles();
   return;
 }
 
@@ -30427,7 +30793,7 @@ void Unwind_00e2b49c(void)
 void Unwind_00e2b4aa(void)
 
 {
-  FUN_0041ff60();
+  Buffer_ResetAndFree();
   return;
 }
 
@@ -30438,7 +30804,7 @@ void Unwind_00e2b4aa(void)
 void Unwind_00e2b4b8(void)
 
 {
-  FUN_00422ac0();
+  Handle_Reset();
   return;
 }
 
@@ -30449,7 +30815,7 @@ void Unwind_00e2b4b8(void)
 void Unwind_00e2b4f0(void)
 
 {
-  FUN_00425d50();
+  Obj_DestroyChildPtr();
   return;
 }
 
@@ -30460,7 +30826,7 @@ void Unwind_00e2b4f0(void)
 void Unwind_00e2b4fe(void)
 
 {
-  FUN_00422a70();
+  Class_ReleaseHandles();
   return;
 }
 
@@ -30471,7 +30837,7 @@ void Unwind_00e2b4fe(void)
 void Unwind_00e2b50c(void)
 
 {
-  FUN_00422a70();
+  Class_ReleaseHandles();
   return;
 }
 
@@ -30482,7 +30848,7 @@ void Unwind_00e2b50c(void)
 void Unwind_00e2b51a(void)
 
 {
-  FUN_0041ff60();
+  Buffer_ResetAndFree();
   return;
 }
 
@@ -30495,7 +30861,7 @@ void Unwind_00e2b550(void)
 {
   int unaff_EBP;
   
-  FUN_0040cff0(*(undefined4 *)(unaff_EBP + 8));
+  Wrap_FreeMemory(*(undefined4 *)(unaff_EBP + 8));
   return;
 }
 
@@ -30506,7 +30872,7 @@ void Unwind_00e2b550(void)
 void Unwind_00e2b580(void)
 
 {
-  FUN_00413080();
+  Dtor_ClearVectorMembers();
   return;
 }
 
@@ -30517,7 +30883,7 @@ void Unwind_00e2b580(void)
 void Unwind_00e2b58b(void)
 
 {
-  FUN_00422400();
+  Buffer_ReleaseAndClear_00422400();
   return;
 }
 
@@ -30530,7 +30896,7 @@ void Unwind_00e2b5c0(void)
 {
   int unaff_EBP;
   
-  FUN_0040d3e0(*(undefined4 *)(unaff_EBP + -0x10));
+  Wrap_FreeAndExit(*(undefined4 *)(unaff_EBP + -0x10));
   return;
 }
 
@@ -30554,7 +30920,7 @@ void Unwind_00e2b5f0(void)
 void Unwind_00e2b620(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -30565,7 +30931,7 @@ void Unwind_00e2b620(void)
 void Unwind_00e2b650(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -30576,7 +30942,7 @@ void Unwind_00e2b650(void)
 void Unwind_00e2b658(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -30587,7 +30953,7 @@ void Unwind_00e2b658(void)
 void Unwind_00e2b680(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -30598,7 +30964,7 @@ void Unwind_00e2b680(void)
 void Unwind_00e2b6b0(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -30609,7 +30975,7 @@ void Unwind_00e2b6b0(void)
 void Unwind_00e2b6e0(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -30620,7 +30986,7 @@ void Unwind_00e2b6e0(void)
 void Unwind_00e2b710(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -30631,7 +30997,7 @@ void Unwind_00e2b710(void)
 void Unwind_00e2b718(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -30653,7 +31019,7 @@ void Unwind_00e2b740(void)
 void Unwind_00e2b770(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -30664,7 +31030,7 @@ void Unwind_00e2b770(void)
 void Unwind_00e2b7a0(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -30675,7 +31041,7 @@ void Unwind_00e2b7a0(void)
 void Unwind_00e2b7a8(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -30686,7 +31052,7 @@ void Unwind_00e2b7a8(void)
 void Unwind_00e2b7d0(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -30697,7 +31063,7 @@ void Unwind_00e2b7d0(void)
 void Unwind_00e2b800(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -30708,7 +31074,7 @@ void Unwind_00e2b800(void)
 void Unwind_00e2b808(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -30719,7 +31085,7 @@ void Unwind_00e2b808(void)
 void Unwind_00e2b810(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -30730,7 +31096,7 @@ void Unwind_00e2b810(void)
 void Unwind_00e2b818(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -30741,7 +31107,7 @@ void Unwind_00e2b818(void)
 void Unwind_00e2b820(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -30752,7 +31118,7 @@ void Unwind_00e2b820(void)
 void Unwind_00e2b850(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -30763,7 +31129,7 @@ void Unwind_00e2b850(void)
 void Unwind_00e2b890(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -30785,7 +31151,7 @@ void Unwind_00e2b8c0(void)
 void Unwind_00e2b8f0(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -30796,7 +31162,7 @@ void Unwind_00e2b8f0(void)
 void Unwind_00e2b920(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -30807,7 +31173,7 @@ void Unwind_00e2b920(void)
 void Unwind_00e2b928(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -30818,7 +31184,7 @@ void Unwind_00e2b928(void)
 void Unwind_00e2b930(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -30829,7 +31195,7 @@ void Unwind_00e2b930(void)
 void Unwind_00e2b938(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -30840,7 +31206,7 @@ void Unwind_00e2b938(void)
 void Unwind_00e2b960(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -30851,7 +31217,7 @@ void Unwind_00e2b960(void)
 void Unwind_00e2b990(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -30862,7 +31228,7 @@ void Unwind_00e2b990(void)
 void Unwind_00e2b9c0(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -30873,7 +31239,7 @@ void Unwind_00e2b9c0(void)
 void Unwind_00e2b9f0(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -30884,7 +31250,7 @@ void Unwind_00e2b9f0(void)
 void Unwind_00e2b9f8(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -30895,7 +31261,7 @@ void Unwind_00e2b9f8(void)
 void Unwind_00e2ba00(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -30942,7 +31308,7 @@ void Unwind_00e2ba60(void)
 void Unwind_00e2bab0(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -30953,7 +31319,7 @@ void Unwind_00e2bab0(void)
 void Unwind_00e2bae0(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -30966,7 +31332,7 @@ void Unwind_00e2bb10(void)
 {
   int unaff_EBP;
   
-  FUN_00408a90(*(undefined4 *)(unaff_EBP + -0x1c),*(undefined4 *)(unaff_EBP + -0x18));
+  Stub_NoopB(*(undefined4 *)(unaff_EBP + -0x1c),*(undefined4 *)(unaff_EBP + -0x18));
   return;
 }
 
@@ -30995,7 +31361,7 @@ void Unwind_00e2bb40(void)
 void Unwind_00e2bb70(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31006,7 +31372,7 @@ void Unwind_00e2bb70(void)
 void Unwind_00e2bba0(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -31017,7 +31383,7 @@ void Unwind_00e2bba0(void)
 void Unwind_00e2bbd0(void)
 
 {
-  FUN_0041f3d0();
+  ResetOwnedBufferFieldsA();
   return;
 }
 
@@ -31028,7 +31394,7 @@ void Unwind_00e2bbd0(void)
 void Unwind_00e2bbd8(void)
 
 {
-  FUN_004201b0();
+  Class_ResetAndRelease();
   return;
 }
 
@@ -31039,7 +31405,7 @@ void Unwind_00e2bbd8(void)
 void Unwind_00e2bc00(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31050,7 +31416,7 @@ void Unwind_00e2bc00(void)
 void Unwind_00e2bc08(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31061,7 +31427,7 @@ void Unwind_00e2bc08(void)
 void Unwind_00e2bc10(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -31072,7 +31438,7 @@ void Unwind_00e2bc10(void)
 void Unwind_00e2bc40(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31083,7 +31449,7 @@ void Unwind_00e2bc40(void)
 void Unwind_00e2bc70(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31094,7 +31460,7 @@ void Unwind_00e2bc70(void)
 void Unwind_00e2bca0(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -31105,7 +31471,7 @@ void Unwind_00e2bca0(void)
 void Unwind_00e2bcd0(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -31116,7 +31482,7 @@ void Unwind_00e2bcd0(void)
 void Unwind_00e2bd00(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31204,7 +31570,7 @@ void Unwind_00e2bd84(void)
 void Unwind_00e2bdb0(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31215,7 +31581,7 @@ void Unwind_00e2bdb0(void)
 void Unwind_00e2bdb8(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31226,7 +31592,7 @@ void Unwind_00e2bdb8(void)
 void Unwind_00e2bdc0(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31237,7 +31603,7 @@ void Unwind_00e2bdc0(void)
 void Unwind_00e2bdc8(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31248,7 +31614,7 @@ void Unwind_00e2bdc8(void)
 void Unwind_00e2bdf0(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31259,7 +31625,7 @@ void Unwind_00e2bdf0(void)
 void Unwind_00e2be20(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31270,7 +31636,7 @@ void Unwind_00e2be20(void)
 void Unwind_00e2be28(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31281,7 +31647,7 @@ void Unwind_00e2be28(void)
 void Unwind_00e2be30(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31292,7 +31658,7 @@ void Unwind_00e2be30(void)
 void Unwind_00e2be60(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31303,7 +31669,7 @@ void Unwind_00e2be60(void)
 void Unwind_00e2be90(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31314,7 +31680,7 @@ void Unwind_00e2be90(void)
 void Unwind_00e2bec0(void)
 
 {
-  FUN_00418360();
+  ReleaseSharedString_OffA4();
   return;
 }
 
@@ -31325,7 +31691,7 @@ void Unwind_00e2bec0(void)
 void Unwind_00e2bef0(void)
 
 {
-  FUN_00418360();
+  ReleaseSharedString_OffA4();
   return;
 }
 
@@ -31336,7 +31702,7 @@ void Unwind_00e2bef0(void)
 void Unwind_00e2bf20(void)
 
 {
-  FUN_00418360();
+  ReleaseSharedString_OffA4();
   return;
 }
 
@@ -31347,7 +31713,7 @@ void Unwind_00e2bf20(void)
 void Unwind_00e2bf50(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31358,7 +31724,7 @@ void Unwind_00e2bf50(void)
 void Unwind_00e2bf58(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31369,7 +31735,7 @@ void Unwind_00e2bf58(void)
 void Unwind_00e2bf80(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -31380,7 +31746,7 @@ void Unwind_00e2bf80(void)
 void Unwind_00e2bfb0(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -31391,7 +31757,7 @@ void Unwind_00e2bfb0(void)
 void Unwind_00e2bfb8(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31422,7 +31788,7 @@ void Unwind_00e2c010(void)
 {
   int unaff_EBP;
   
-  FUN_00408a90(*(undefined4 *)(unaff_EBP + -0x10),*(undefined4 *)(unaff_EBP + 4));
+  Stub_NoopB(*(undefined4 *)(unaff_EBP + -0x10),*(undefined4 *)(unaff_EBP + 4));
   return;
 }
 
@@ -31433,7 +31799,7 @@ void Unwind_00e2c010(void)
 void Unwind_00e2c040(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -31444,7 +31810,7 @@ void Unwind_00e2c040(void)
 void Unwind_00e2c048(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -31455,7 +31821,7 @@ void Unwind_00e2c048(void)
 void Unwind_00e2c070(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -31468,7 +31834,7 @@ void Unwind_00e2c0a0(void)
 {
   int unaff_EBP;
   
-  FUN_00408a90(*(undefined4 *)(unaff_EBP + 8),*(undefined4 *)(unaff_EBP + 0x10));
+  Stub_NoopB(*(undefined4 *)(unaff_EBP + 8),*(undefined4 *)(unaff_EBP + 0x10));
   return;
 }
 
@@ -31479,7 +31845,7 @@ void Unwind_00e2c0a0(void)
 void Unwind_00e2c0d0(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -31490,7 +31856,7 @@ void Unwind_00e2c0d0(void)
 void Unwind_00e2c0d8(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -31501,7 +31867,7 @@ void Unwind_00e2c0d8(void)
 void Unwind_00e2c0e0(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31514,7 +31880,7 @@ void Unwind_00e2c110(void)
 {
   int unaff_EBP;
   
-  FUN_00408a90(*(undefined4 *)(unaff_EBP + 0xc),*(undefined4 *)(unaff_EBP + 8));
+  Stub_NoopB(*(undefined4 *)(unaff_EBP + 0xc),*(undefined4 *)(unaff_EBP + 8));
   return;
 }
 
@@ -31525,7 +31891,7 @@ void Unwind_00e2c110(void)
 void Unwind_00e2c140(void)
 
 {
-  FUN_005865e0();
+  StrRef_ReleasePair();
   return;
 }
 
@@ -31536,7 +31902,7 @@ void Unwind_00e2c140(void)
 void Unwind_00e2c170(void)
 
 {
-  FUN_005865e0();
+  StrRef_ReleasePair();
   return;
 }
 
@@ -31547,7 +31913,7 @@ void Unwind_00e2c170(void)
 void Unwind_00e2c1a0(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -31558,7 +31924,7 @@ void Unwind_00e2c1a0(void)
 void Unwind_00e2c1ab(void)
 
 {
-  thunk_FUN_00631560();
+  Network_CheckLockHoldTime();
   return;
 }
 
@@ -31569,7 +31935,7 @@ void Unwind_00e2c1ab(void)
 void Unwind_00e2c1b6(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31580,7 +31946,7 @@ void Unwind_00e2c1b6(void)
 void Unwind_00e2c1c1(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31591,7 +31957,7 @@ void Unwind_00e2c1c1(void)
 void Unwind_00e2c1cc(void)
 
 {
-  FUN_00446a60();
+  Vec_DestroyElements0x2c();
   return;
 }
 
@@ -31602,7 +31968,7 @@ void Unwind_00e2c1cc(void)
 void Unwind_00e2c1d7(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31613,7 +31979,7 @@ void Unwind_00e2c1d7(void)
 void Unwind_00e2c1e2(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31624,7 +31990,7 @@ void Unwind_00e2c1e2(void)
 void Unwind_00e2c1ed(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31635,7 +32001,7 @@ void Unwind_00e2c1ed(void)
 void Unwind_00e2c1f8(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31646,7 +32012,7 @@ void Unwind_00e2c1f8(void)
 void Unwind_00e2c240(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -31657,7 +32023,7 @@ void Unwind_00e2c240(void)
 void Unwind_00e2c270(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -31668,7 +32034,7 @@ void Unwind_00e2c270(void)
 void Unwind_00e2c2a0(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -31681,7 +32047,7 @@ void Unwind_00e2c310(void)
 {
   int unaff_EBP;
   
-  thunk_FUN_00401f40(*(undefined4 *)(unaff_EBP + -0x28));
+  Wrap_FreeWithAllocator(*(undefined4 *)(unaff_EBP + -0x28));
   return;
 }
 
@@ -31703,7 +32069,7 @@ void Unwind_00e2c31b(void)
 void Unwind_00e2c340(void)
 
 {
-  FUN_00422ac0();
+  Handle_Reset();
   return;
 }
 
@@ -31714,7 +32080,7 @@ void Unwind_00e2c340(void)
 void Unwind_00e2c34b(void)
 
 {
-  FUN_00422a70();
+  Class_ReleaseHandles();
   return;
 }
 
@@ -31725,7 +32091,7 @@ void Unwind_00e2c34b(void)
 void Unwind_00e2c356(void)
 
 {
-  FUN_00422430();
+  Obj_ResetBuffer();
   return;
 }
 
@@ -31736,7 +32102,7 @@ void Unwind_00e2c356(void)
 void Unwind_00e2c364(void)
 
 {
-  FUN_0041f230();
+  Buffer_FreeAndClear();
   return;
 }
 
@@ -31747,7 +32113,7 @@ void Unwind_00e2c364(void)
 void Unwind_00e2c372(void)
 
 {
-  FUN_0041f260();
+  Buffer_ReleaseAndClear();
   return;
 }
 
@@ -31758,7 +32124,7 @@ void Unwind_00e2c372(void)
 void Unwind_00e2c3a0(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -31769,7 +32135,7 @@ void Unwind_00e2c3a0(void)
 void Unwind_00e2c3a8(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -31780,7 +32146,7 @@ void Unwind_00e2c3a8(void)
 void Unwind_00e2c3b0(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -31791,7 +32157,7 @@ void Unwind_00e2c3b0(void)
 void Unwind_00e2c3b8(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -31802,7 +32168,7 @@ void Unwind_00e2c3b8(void)
 void Unwind_00e2c3c0(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -31813,7 +32179,7 @@ void Unwind_00e2c3c0(void)
 void Unwind_00e2c3c8(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -31824,7 +32190,7 @@ void Unwind_00e2c3c8(void)
 void Unwind_00e2c3d0(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -31835,7 +32201,7 @@ void Unwind_00e2c3d0(void)
 void Unwind_00e2c3d8(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -31846,7 +32212,7 @@ void Unwind_00e2c3d8(void)
 void Unwind_00e2c3e0(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -31857,7 +32223,7 @@ void Unwind_00e2c3e0(void)
 void Unwind_00e2c3e8(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -31868,7 +32234,7 @@ void Unwind_00e2c3e8(void)
 void Unwind_00e2c3f0(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -31879,7 +32245,7 @@ void Unwind_00e2c3f0(void)
 void Unwind_00e2c3f8(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -31890,7 +32256,7 @@ void Unwind_00e2c3f8(void)
 void Unwind_00e2c400(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31901,7 +32267,7 @@ void Unwind_00e2c400(void)
 void Unwind_00e2c408(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31912,7 +32278,7 @@ void Unwind_00e2c408(void)
 void Unwind_00e2c410(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31923,7 +32289,7 @@ void Unwind_00e2c410(void)
 void Unwind_00e2c418(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31934,7 +32300,7 @@ void Unwind_00e2c418(void)
 void Unwind_00e2c420(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31945,7 +32311,7 @@ void Unwind_00e2c420(void)
 void Unwind_00e2c428(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31956,7 +32322,7 @@ void Unwind_00e2c428(void)
 void Unwind_00e2c430(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31967,7 +32333,7 @@ void Unwind_00e2c430(void)
 void Unwind_00e2c438(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31978,7 +32344,7 @@ void Unwind_00e2c438(void)
 void Unwind_00e2c440(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -31989,7 +32355,7 @@ void Unwind_00e2c440(void)
 void Unwind_00e2c448(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -32000,7 +32366,7 @@ void Unwind_00e2c448(void)
 void Unwind_00e2c450(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -32011,7 +32377,7 @@ void Unwind_00e2c450(void)
 void Unwind_00e2c458(void)
 
 {
-  thunk_FUN_004020f0();
+  StrBuf_Release();
   return;
 }
 
@@ -32022,7 +32388,7 @@ void Unwind_00e2c458(void)
 void Unwind_00e2c480(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -32033,7 +32399,7 @@ void Unwind_00e2c480(void)
 void Unwind_00e2c488(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -32044,7 +32410,7 @@ void Unwind_00e2c488(void)
 void Unwind_00e2c490(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -32055,7 +32421,7 @@ void Unwind_00e2c490(void)
 void Unwind_00e2c498(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -32066,7 +32432,7 @@ void Unwind_00e2c498(void)
 void Unwind_00e2c4a0(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -32077,7 +32443,7 @@ void Unwind_00e2c4a0(void)
 void Unwind_00e2c4a8(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -32088,7 +32454,7 @@ void Unwind_00e2c4a8(void)
 void Unwind_00e2c4b0(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -32099,7 +32465,7 @@ void Unwind_00e2c4b0(void)
 void Unwind_00e2c4b8(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -32110,7 +32476,7 @@ void Unwind_00e2c4b8(void)
 void Unwind_00e2c4c0(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 
@@ -32121,7 +32487,7 @@ void Unwind_00e2c4c0(void)
 void Unwind_00e2c4c8(void)
 
 {
-  thunk_FUN_004021d0();
+  RefBuf_ReleaseMember();
   return;
 }
 

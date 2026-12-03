@@ -1,0 +1,301 @@
+address	name	confidence	reason
+00403020	FasaAnim_InitChannelSet	med	Creates four ChannelData objects into member slots
+00404ac0	Texture_UpdateUvScrollOffsets	med	Computes UV scale and offset from frame counters
+00408060	Stub_ReturnZero	med	Returns constant zero
+004080d0	Stub_ReturnOne	med	Returns constant one
+0040c050	Wrap_FatalExitWithMessage	med	Tail-calls fatal handler with message string
+00411320	List_AdvanceToNextValidNode	med	Walks sentinel-terminated list to next valid node
+00413e20	CStatsList_Destroy	high	Destructs CStatsList then frees object
+00415010	Wrap_CallUnk00411760	low	Single call wrapper, target unidentified
+00418710	Xui_ResolveSceneClassA	med	Looks up XuiScene class via Xui helper
+0041a960	CSettings_Create	high	Allocates CSettings, E_OUTOFMEMORY on failure
+0041ca30	Xui_ResolveSceneClassB	med	Second XuiScene class lookup, same pattern
+004299b0	Obj_ResetAndSetValueA	low	Resets via helper, memsets, stores value
+0042def0	Obj_ResetAndClearFlag	low	Calls reset helper, clears byte at offset 4
+0042e190	Obj_ResetBufferA	low	Calls reset helper then memsets buffer
+00433050	Shell_TransitionToScreen	high	Loads srshell.xzp, plays TransTo transitions
+00437ed0	Obj_ResetAndSetValueB	low	Resets via helper, memsets, stores value
+004387e0	Tree_IteratorIncrement	med	Advances tree iterator to in-order successor
+00441590	Range_IsIndexInSpan	med	Checks index lies inside start+count span
+00451020	Handle_ReadStringById	low	Resolves handle to string via helper calls
+00452240	Str_DupWide	high	Duplicates wide string with heap allocation
+00459700	Vector_ReallocateStorage	med	Grows vector storage, relocates elements with memmove
+00459860	Map_InsertWithHint	med	Inserts into tree using hint comparisons
+0045b6e0	Id_BuildStringAndStore	low	Formats value to string, stores result
+0045cbe0	Wrap_CallB87A87Zero	low	Wrapper calls helper with zero argument
+0045d6b0	Vec_GetIndexedEntry	low	Bounds-checked indexed read from container
+0045e440	Deque_CopyAssign	med	Copy-assigns deque contents, reallocating blocks
+00468b70	Vec_FormatFloatsToWide	high	Formats eleven floats with swprintf %g
+00469300	Path_StripDirectoryPrefix	med	Strips path up to backslash and angle bracket
+0046a030	Path_NormalizeSlashesW	high	Converts backslashes to forward slashes in wide string
+0046a940	Path_ResolveRelativeName	med	Canonicalizes path against .\ and $\ prefixes
+00470520	List_InitSentinelNode	med	Resets intrusive list node to self-linked sentinel
+00471d80	CritSection_ReleaseRef	high	Decrements refcount and leaves critical section
+00473330	Timer_StartAndForward	med	Records QueryPerformanceCounter start, forwards call
+00479410	Preproc_ParseDefineLine	high	Parses #define name and value from text line
+0047ae40	Obj_DecRefAndDelete	high	Decrements count, calls vtable delete at zero
+004851c0	Tree_RelinkNode	med	Splices node in tree during rebalance
+00485c30	Cache_ShutdownEntries	low	Iterates tree entries under critical section
+00488590	Math_IsWithinTolerance	high	Returns whether absolute value is within epsilon
+00495a90	Str_AssignRefCounted	low	Assigns refcounted string, updates reference counts
+0049a890	Test_KeyValueStoreLookups	high	Exercises keyed store lookups and value checks
+0049cae0	HashTable_RehashBuckets	med	Rebuckets entries using modulo 0x133 hashing
+004af540	Global_ReleaseSingletonA	high	Deletes global object via vtable, nulls pointer
+004b5090	Queue_DrainItems	low	Pops ring entries in loop until empty
+004b82a0	Obj_DestroyWithCritSection	high	Deletes critical section then frees owned object
+004d2e70	IO_ResourceManager_Destroy	high	Destructs IO ResourceManager, frees if flagged
+004d40a0	VoiceManager_UnregisterLocalTalker	high	Unregisters local talker from XHV voice engine
+004dd4c0	Thunk_CallDafd0	low	Single call wrapper, target unidentified
+004ea9b0	Value_DecodeXorAndForward	low	XOR-decodes stored value, forwards to helper
+004edc40	Container_InitCriticalSection	med	Initializes container fields and critical section
+004fa960	Global_ConstructStaticA	low	Constructs static object in place
+004ff460	Obj_InitFieldsAfterBase	low	Calls base init then zeros member fields
+0050c1d0	Global_ReleaseSingletonB	high	Deletes global object via vtable, nulls pointer
+0050f740	Global_ReleaseSingletonC	high	Deletes global object via vtable, nulls pointer
+005109d0	Wrap_FatalFreeA	low	Calls fatal free helper on object
+00512df0	VecDtor_DestroyArray	med	Destructs element array via vector iterator dtor
+0051da50	Obj_GetVirtualDelta	med	Calls virtual getter, subtracts stored double
+00521ab0	Unk_Off0x2C_00521ab0	low	Vector op with abs and threshold checks
+00522b70	Obj_ResetTransformDefaults	med	Zeroes fields and sets bounds to float max
+0052cfa0	IntrusivePtr_AssignIncRef	med	Assigns pointer with interlocked increment
+00530d60	Serializer_ReadFourFields	med	Visitor reads sequence of typed fields
+00533c80	Str_AppendBytes	low	Appends bytes into string with length checks
+00541d30	Vec_ConstructFromRange	med	Constructs vector from iterator range
+0054b280	Unk_Calls_Sqrt_0054b280	low	Distance-like value using sqrt and pow
+0054cb60	Elemental_LightShaft_Destroy	low	Destroys light shaft elements and primitives
+00559c50	Node_CopyLinkFields	low	Copies linked node fields from source
+00564840	Wrap_CallUnk00564030	low	Calls helper then fatal free
+0056fca0	Global_ReleaseSingletonD	high	Deletes global object via vtable, nulls pointer
+0057cbf0	Vec_InsertElements	med	Inserts elements into container with bounds checks
+00589840	Obj_IncRefAndAssign	med	Assigns pointer and increments reference count
+0058dce0	Obj_FreeAfterDestroy	med	Destructs object then frees memory
+00592220	Wrap_CallUnk00591e00	low	Forwards four-argument call to helper
+005925d0	Singleton_GetOrCreate	low	Gets singleton, creates via helper if absent
+00593520	Wrap_CallUnk00593460	low	Forwards call to helper after setup
+0059a900	Obj_DestroyAndFree	med	Destructs object then frees memory
+005a5140	Resource_GetValueByIndex	low	Returns value from helper by index
+005a9080	Scene_CallInitSequence	low	Calls series of init helpers
+005ad940	Vec_CopyEntryPair	low	Copies pair of values into output array
+005add60	Vec_CopyTriple	low	Copies three values to output
+005b5fd0	Obj_ReleaseRef	med	Decrements refcount, frees at zero
+005c6690	Container_GetCount	med	Returns element count from begin/end pointers
+005c7c20	Unk_Calls_Child_005c7c20	low	Queries child helpers for state value
+005d22b0	Obj_SetValueForwarded	low	Stores value and forwards to helper
+005d8af0	Bitmask_IsTopBitSet	med	Returns high bit of indexed byte
+005da4a0	Scene_ApplyCommand	low	Dispatches command across several helpers
+005db4b0	AIMap_Update	low	Updates AI map node state via helper
+005db850	AIMap_PositionInfoCopy	med	Copy-constructs AIMap position info array
+005f4af0	Obj_SetFlagAndValue	med	Sets flag byte and stored value
+005f4b60	Obj_SetFlagFromValue	med	Stores dereferenced value and sets flag
+0060d2e0	Unk_Off0x00_0060d2e0	low	Initializes object state fields
+00614fe0	Unk_Calls_ac27d0_00614fe0	low	Calls helper for object update
+0061e020	Unk_Calls_ab2c00_0061e020	low	Updates object from two helper calls
+0062eb50	Wrap_CallD700A	low	Forwards call to helper
+0062ebf0	Wrap_CallD700B	low	Forwards call to helper
+0062fbf0	Wrap_CallD4C0	low	Forwards call to helper after check
+00637fb0	File_ProcessNameCheck	low	Processes filename through helper chain
+006394d0	Thread_CreateEventSetup	med	Creates event and initializes thread state
+0063a270	CritSection_Shutdown	med	Deletes critical section and calls helper
+0063d940	Wrap_CallA980	low	Forwards call to helper
+00640470	Obj_SetPointerFieldA	low	Writes pointer field
+00645d70	Obj_ConfigureDefaults	low	Initializes object fields with defaults
+00653630	Obj_IsNotVirtualEmpty	med	Returns negation of virtual check result
+00658e60	Obj_ApplyCommandIndex	low	Calls helper with index
+0065a260	Obj_CopyFieldsFromSource	low	Copies fields from source object
+0065c540	List_FreeRemainingNodes	med	Frees remaining list nodes, decrements count
+0065d800	Vec_ShiftAndCopy	low	Shifts values through helper
+0065ee60	Obj_GetDefaultOrNodeValue	med	Returns default value or node-stored value
+0065fe70	Obj_ResetRangeFields	low	Resets object state fields
+006624d0	Buf_ClearIfInitialized	med	Clears buffer when flag byte set
+00663350	Stub_NoOp	med	Empty function body
+00672c20	User_GetNameOrUnavailable	med	Reads user name via GetUserNameA
+00689430	Str_ConstructEmpty	low	Constructs string from helper and allocation
+00689e00	Unk_Calls_689020_00689e00	low	Calls nested cleanup helper
+0068afb0	Unk_Calls_64b460_0068afb0	low	Calls cleanup chain helpers
+0068d530	Obj_SetFieldFromParam	low	Sets field from parameter value
+0069ed10	Unk_Calls_69eaf0_0069ed10	low	Calls init helper chain
+006eb080	Math_CosineForVectorA	med	Computes cosine via CIcos for direction vector
+006fd7b0	Wrap_FatalFreeB	low	Calls fatal free helper
+007140a0	Video_OpenLogoBik	med	Opens logo_pc.bik movie via helper
+007154b0	Array_IndexStride0x150	med	Computes element address with 0x150 stride
+00720220	Net_HandleMessage	med	Builds Adept net message and sends bitstream
+00730610	Vec_ConstructArrayElements	med	Constructs array elements with exception handling
+00741e10	Unk_Off0x18_00741e10	low	Initializes six fields at offsets 0x18-0x2C
+0074e5f0	Array_IndexStride0x10	med	Computes element address with 0x10 stride
+00754c70	SoundEngine_ProcessCallbacks	low	Dispatches audio callbacks with RTTI cast
+007564c0	Wrap_FatalFreeC	low	Calls fatal free helper
+00759bc0	Wrap_FatalFreeD	low	Calls fatal free helper
+0075af70	Unk_Calls_480c70_0075af70	low	Updates children via helpers
+0075e090	Unk_Calls_d7e0_0075e090	low	Calls helper with parameter
+007786f0	Vec_InsertWithMemmove	med	Inserts into buffer with memmove and bounds checks
+0077b6e0	Unk_Calls_None_0077b6e0	low	Parses entry, large body, no named callees
+007813e0	Wrap_FatalFreeE	low	Calls fatal free helper
+00783c60	Obj_ConstructFromDefault	low	Constructs object from default values
+007893c0	Obj_ReleaseAndForward	low	Calls helper then forwards call
+007904b0	Obj_CallHelperReturnPtr	low	Calls helper, returns pointer result
+00792280	Obj_ReloadResource	low	Reloads resource via multiple helper calls
+0079f770	Global_ReleaseSingletonE	high	Deletes global object via vtable, nulls pointer
+007aadf0	Obfuscated_Construct	med	Constructs Generic::Obfuscated object
+007ad6c0	Math_ComputeAngleFromVector	low	Computes angle from vector helper result
+007adf50	Net_ProcessIncomingMsg	low	Processes incoming network message
+007af190	Vec_NormalizeFloatCopy	low	Copies and normalizes float vector
+007b4910	Anim_UpdateWithPow	low	Updates animation values using pow
+007b5630	Obj_InitStateAndDefaults	low	Initializes state and default values
+007bc000	Obj_ReleaseAndDestroy	low	Releases object and destroys members
+007c0470	SrTitleStorage_Destroy	med	Destructs srTitleStorage and calls helper
+007c4e70	Scene_SetupAndForward	low	Sets up scene objects, forwards call
+007d13a0	Obj_CallPairInit	low	Calls pair init helpers
+007d5e70	Obj_SetupFromHelpers	low	Sets up object from helper results
+007e6940	Global_ReleaseSingletonF	high	Deletes global object via vtable, nulls pointer
+007ebd40	Obj_DecRefAndFree	med	Decrements refcount, frees at zero
+007f5c00	List_ContainsValue	med	Scans array for value, returns found flag
+00818710	Global_ReleaseSingletonG	high	Deletes global object via vtable, nulls pointer
+0081abc0	Math_ComputeDistanceSquared	low	Computes squared distance from fields
+008209b0	Global_ReleaseSingletonH	high	Deletes global object via vtable, nulls pointer
+00821290	Obj_UpdateFromRange	low	Updates object from range helpers
+0082d190	Obj_SetFieldsFromArgs	low	Sets object fields from arguments
+00845c00	Obj_CalcTransformFromPoints	low	Computes transform from point helpers
+00846010	Obj_UpdateGameState	low	Updates game state via helpers
+008461e0	Vec_CopyThreeFields	low	Copies three fields from source pointers
+00847f80	Obj_ConstructAndReset	low	Constructs object and resets state
+008495a0	Wrap_FatalFreeF	low	Calls fatal free helper
+0084a6a0	Vec_InsertLengthChecked	med	Inserts elements with memmove and length checks
+0084be00	Table_LookupValueById	med	Looks up value in table keyed by 16-bit id
+00856830	Wrap_FatalFreeG	low	Calls fatal free helper
+0085ed60	Container_CountNodes	low	Counts entries via linked-node index
+0086a0a0	Obj_RegisterWithHelpers	low	Registers object with helper calls
+0086dd30	Global_ReleaseSingletonI	high	Deletes global object via vtable, nulls pointer
+00888ac0	Obj_CreateDefault	low	Creates default object via helper
+008894b0	Math_ClampRange	low	Clamps float to range via helper
+0088e3e0	Obj_GetFlagValue	low	Returns flag value field
+0088f0b0	Obj_GetUnkValue	low	Returns value field
+0089a6e0	Global_ReleaseSingletonJ	high	Deletes global object via vtable, nulls pointer
+0089f330	Global_ReleaseSingletonK	high	Deletes global object via vtable, nulls pointer
+008a21f0	Vec_InsertLengthCheck	low	Inserts with length check
+008aea30	Obj_CopyCoordinates	low	Copies coordinate fields
+008afda0	Global_ReleaseSingletonL	high	Deletes global object via vtable, nulls pointer
+008c3a10	Scene_ConfigureObjects	low	Configures scene objects via many helpers
+008ccfd0	Global_ReleaseSingletonM	high	Deletes global object via vtable, nulls pointer
+008daf00	Obj_ForwardCall	low	Forwards call to helper
+00916930	Obj_FieldSetTo	low	Sets field from parameter
+00916bc0	Obj_FieldSetNullify	low	Clears field after helper call
+00936eb0	Obj_UpdateAndForward	low	Updates object and forwards call
+00945c90	Obj_ConstructFromParamBuffer	low	Constructs from parameter buffer
+00959570	Obj_IsIdleFlag	med	Returns whether flag byte is zero
+00974bf0	Obj_ProcessNextRange	low	Processes next range via helper
+00976d30	Ordinal_InitResources	low	Calls ordinal-imported helpers during init
+00978aa0	Obj_ReleaseDetach	low	Releases and detaches object
+00980b10	Vec_ShortToFloatNormalize	med	Converts four shorts to floats divided by 32767
+00980be0	Obj_FlushState	low	Flushes state via helper
+00982c30	Obj_ComputeRange	low	Computes range from field values
+0098da80	Chunk_GetSizeByType	med	Maps chunk type to byte size
+00992c90	Obj_ResetCursorFields	low	Resets cursor fields
+00999b30	Pool_DestroyAndFree	low	Frees pool memory via AK memory manager
+0099b620	AK_MemoryAllocate	low	Allocates via AK memory manager
+0099d530	Obj_DestroyVtableFree	med	Resets vtable pointer, frees object
+0099f900	AK_PoolCreateNamed	med	Creates memory pool named Transitions
+009a3a60	Sound_FadeUpdate	low	Updates sound fade under critical section
+009a4630	Sound_CallPlayer	low	Calls sound player helper
+009a7320	Event_SetAndRecord	low	Sets event and records value
+009a9700	CritSection_EnterLeave	med	Enters and leaves critical section
+009a9a40	Pool_FreeWrapper	low	Frees via helper and memory manager
+009b4de0	Obj_InitTriple	low	Initializes three fields
+009b64d0	Dispatch_ByIndexA	low	Dispatches by index via helpers
+009b67a0	Dispatch_ByIndexB	low	Dispatches by index via helpers
+009b8590	Obj_ProcessPositionUpdate	low	Updates position through helpers
+009b9510	Obj_UpdateEmitter	low	Updates emitter parameters
+009b9930	Obj_ResolveFlag	low	Resolves flag via helper
+009b9bb0	FX_BypassPrerendered	med	Bypasses pre-rendered FX with log message
+009bbf80	Obj_SetLimitValue	low	Sets limit field to 200
+009bd7f0	Obj_ProcessSynchronized	low	Processes object under critical section
+009bd8c0	Obj_ProcessSynchronizedB	low	Processes object under critical section
+009c06a0	Obj_ForwardTriple	low	Forwards three-argument call
+009c14e0	Math_NaNGuardedValue	low	Returns value guarded against NaN
+009c15c0	Obj_GetFloatOrZero	low	Returns float or zero if unset
+009c1c70	Obj_InitPair	low	Initializes two fields
+009c2b20	Obj_AllocOrCreate	low	Allocates or creates object via helpers
+009c6720	CritSection_ReadFlag	low	Reads flag under critical section
+009c6790	CritSection_HelperGuarded	low	Calls helper under critical section
+009c6980	CritSection_SetByteGuarded	low	Sets byte under critical section
+009c7810	Mat3_Multiply	med	Multiplies two 3x3 matrices
+009c91b0	Obj_ProcessIndexed	low	Processes indexed entry via helpers
+009c9b60	Obj_DispatchResult	low	Dispatches and maps result to status
+009ca5f0	Obj_ResolveAndDispatch	low	Resolves and dispatches via helpers
+009ccaf0	Obj_ProcessSequence	low	Processes sequence via helpers
+009cd480	Obj_ReleaseToPool	low	Releases object back to pool
+009cfd20	Obj_InitSubobjects	low	Initializes subobjects via helpers
+009d6160	Obj_ResetFlagFields	low	Resets flag fields
+009d7210	Obj_ReleaseWrapper	low	Releases via helpers
+009da2e0	Obj_CreateAndInit	low	Creates and initializes object
+009e2960	Stub_NoOp2	med	Empty function body
+009e4b60	Mat_TransformVectors	low	Transforms vector array by matrix
+00a3f380	TLS_GetSlotValue	med	Reads thread-local slot value
+00a44390	Obj_GetMemberPtr	low	Returns pointer to member after init
+00a4c7b0	Crc32_StreamWrite	low	Writes data through CRC32 stream
+00a4dad0	Obj_ClearTlsStorage	low	Clears thread-local storage fields
+00a73450	Obj_ProcessAfter	low	Processes object after helper
+00a98b00	Stream_CopyBytes	med	Copies bytes through helper and memcpy
+00aa1870	ClassName_Register	low	Registers class name via helpers
+00ab1470	Obj_ProcessOnce	low	Processes object once via helper
+00aba4d0	Vec_ComputeLength	low	Computes vector length via sqrt
+00ad43a0	Net_SendPacket	low	Sends packet via TLS helper
+00add230	Obj_ProcessRange	low	Processes range via helper
+00aea4c0	Obj_ProcessGeometry	low	Processes geometry data
+00aefae0	Obj_ProcessBytes	low	Processes byte buffer via helper
+00af4bb0	Obj_ProcessThree	low	Processes three arguments via helper
+00b32df0	Obj_ReleaseMemory	low	Releases memory via helper
+00b33e60	Math_ComputeSqrtRange	low	Computes sqrt over range
+00b66eb0	Obj_ProcessFour	low	Processes four arguments via helper
+00b744d5	Editor_PressKeyItem	med	Creates PressKey editor item
+00b75dca	Obj_ParseCommandBuffer	low	Parses command buffer via helpers
+00b765ef	Obj_ProcessEvent	low	Processes event via helper
+00b770fb	Obj_ProcessFlag	low	Processes flag via helper
+00b79ee7	ListItemsEditor_Build	med	Builds ListItemsEditor items layout
+00b7c060	XuiNavButton_Create	med	Creates XuiNavButton and XuiButton controls
+00b7dfce	Obj_ReleaseEvent	low	Releases event via helper
+00b7e6c3	Math_SafeClampFloats	low	Clamps floats guarding NaN
+00b7ed08	Math_Interpolate	low	Interpolates two float values
+00b7f4bf	Obj_CritSectionOp	low	Operates on object under critical section
+00b80073	Obj_CallThunks	low	Calls two thunks
+00b80f6b	Obj_TwoStep	low	Two-step helper call
+00b81416	Obj_ProcessLookup	low	Looks up and processes via helper
+00b84784	CModuleInfo_Register	med	Registers module info into array
+00b87a2c	Obj_ReleaseWithFlag	low	Releases with flag argument
+00b8895c	Obj_ResetMemo	low	Resets memo buffer
+00b8fdad	Obj_ForwardWithCheck	low	Forwards call with check
+00b9011f	Obj_ProcessTls	low	Processes object via TLS helper
+00b925b9	Obj_UpdateSequence	low	Updates sequence via helpers
+00b94de0	Obj_ProcessState	low	Processes state via helpers
+00b97136	Obj_FlushBuffer	low	Flushes buffer via helper
+00b9793b	Buf_AllocateFromPool	med	Bumps pool cursor, returns old pointer or null
+00b97979	Obj_ProcessAlloc	low	Processes allocation via helper
+00b9a75f	Obj_ReadFlagValue	low	Reads value based on flag bit
+00b9de07	Obj_ProcessDeep	low	Processes deep structure via helpers
+00ba022f	Obj_DecRefAndFree2	med	Decrements refcount, frees at zero
+00ba230d	Obj_ProcessWithLookup	low	Processes with lookup helpers
+00ba2387	Vec8_ZeroFill	med	Zeroes eight dwords
+00ba35dc	Obj_ComputeLerp	low	Computes interpolated value
+00ba3a49	Obj_CallVirtualStatus	med	Calls virtual method, maps result to status
+00ba4df6	Obj_InitDefaultsAndVtable	med	Sets vtable and default float fields
+00ba5276	Obj_ProcessSimple	low	Processes simple object via helper
+00ba6083	Obj_ProcessOut	low	Processes and writes output
+00ba92f6	Obj_ProcessShort	low	Processes short values via helpers
+00bad09d	Obj_ProcessOffset	low	Processes object at offset
+00baf028	Obj_ProcessThenFree	low	Processes then calls helper
+00bafc34	Obj_ProcessTimed	low	Processes object with timing parameter
+00bb0239	Obj_ProcessTextSpan	low	Processes text span via helpers
+00bb2b05	Obj_ProcessGrid	low	Processes grid values with floor and ceil
+00bb3089	Obj_ProcessFlag2	low	Processes flag via helpers
+00bb3f0d	Obj_ProcessCopy	low	Copies data with helper
+00bb42de	Obj_ProcessFloats	low	Processes float arguments
+00bb4873	Obj_ProcessFloatsB	low	Processes float arguments
+00bb775a	Obj_ProcessDispatch	low	Dispatches processing via helpers
+00bc0aa0	Obj_ProcessPair	low	Processes pair via helper
+00bcbee0	Obj_ProcessRound	low	Processes values with rounding
+00bcc9e0	Obj_CountLoaded	med	Returns element count or -1 when empty
+00bd63b0	Vec_CopyPairsBackward	med	Copies pairs backward in memory
+00bd9280	Vec2_Assign	med	Copies two-element value
+00bdaea0	Array_IsAllMinusOne	med	Checks array entries are all -1
+00bea300	Obj_ProcessCompound	low	Processes compound structure
+00c07e90	Obj_ProcessTransform	low	Processes transform values
+00c08fa0	Obj_ProcessNaNGuard	low	Processes values guarding NaN

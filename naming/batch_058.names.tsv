@@ -1,0 +1,240 @@
+address	name	confidence	reason
+00403720	Window_UpdateSizeAndPos	med	Window info rect read, FUN_0070cfa0 repaint calls
+004080c0	Stub_ReturnOne	med	Returns constant 1
+00408120	Stub_ReturnZero	med	Returns constant 0
+00414eb0	List_MoveNodeToFront	med	Doubly linked node relink under list head
+0041af00	Str_ReleaseRefAndFree	med	InterlockedDecrement refcount then conditional free
+0041ce30	Xui_RegisterSceneClass	high	Registers L"XuiScene" via FUN_00b7bad7
+0041f2c0	Buf_FreeAndReset	med	Frees pointer then zeroes three fields
+00429980	Init_ZeroStructAndClear	med	Calls FUN_00429870, memset, zeroes first dword
+0042c4e0	SetGlobalFlag_010ef760	low	Sets global DAT_010ef760 to 1
+0042e1e0	Init_PairStruct	med	Init helper, memset, stores two dwords
+00432300	Unk_WrapB7adf4Call	low	Calls two helpers with local buffers
+00432e30	Init_SingleFieldStruct	med	Init helper, memset, stores one dword
+0043d400	Query_ReadPairOut	low	Calls FUN_00b7adf4, copies two out values
+0043e6d0	Query_ReadUintOut	low	Calls FUN_00b7adf4, returns masked value
+00455410	Array_FindPairIndex	med	Linear search of 16-byte entries for pair
+00456360	PtrList_FindPairIndex	med	Linear search through pointer list for pair
+00468f60	Str_ToUpperMbcs	high	_mbsupr_s uppercases string in place
+00469260	Path_StripToDirectory	high	Truncates at brace, keeps folder up to backslash
+00471220	Struct_CopyFieldsFrom	med	Copies fields and memcpy_s of buffer
+004899c0	Sync_LockedDispatch	med	EnterCriticalSection around FUN_004846b0 dispatch
+0048f220	Guid_FormatToWideHex	high	swprintf_s formats 128-bit value as hex
+0049e210	List_ClearNodes	med	Destroys nodes via FUN_0049e1a0, resets sentinel
+004a17b0	Global_ReleaseObj_012779bc	med	Vtable release on global then null
+004a38e0	Thunk_VCall1C_Arg4	low	Virtual call slot 0x1c with constant 4
+004af880	Stub_Empty	med	Empty body
+004afad0	Pair_CompareNotEqual	med	Compares two dword pairs, returns 0 when equal
+004b79f0	List_ClearLocked	med	Critical section, unlink nodes, reset sentinel
+004cc4b0	Tree_DestroyRecursive	med	Recursive node destruction then free
+004ce260	Dtor_FreeOwnedPtr	med	Frees owned pointer if non-null
+004d49a0	List_ClearWithDestroy	med	Destroys node via FUN_004d3c60 then resets sentinel
+004d99a0	RingBuffer_UpdateSignal	med	Critical section, sets or resets event by count
+004e1420	Map_InsertNode	low	Allocates tree node, links into container
+004e16f0	WStrMap_Find	med	Wide-string ordered tree search with FUN_00438410
+004e44e0	Tree_InitSentinel	med	Allocates sentinel node, self-links
+004e4cf0	CritSec_DestroyAndFree	high	DeleteCriticalSection then free
+004e9ca0	Tree_InitSentinelB	med	Allocates sentinel node, self-links (duplicate init)
+00507d60	Frustum_ClipPolygon	med	Plane tests and clipping of polygon points
+00509f30	UI_ApplyLayoutParams	low	Helper calls with layout offsets and vtable calls
+0052c520	Global_ReleaseObj_01279640	med	Vtable release on global then null
+0052f7d0	DInput_ErrorToString	high	Maps DirectInput HRESULT to error strings
+0053e250	Dtor_FreeOwnedPtrAt8	med	Frees pointer at offset 8 if set
+005553d0	Tree_IncrementNode	med	Walks tree successor until sentinel flag
+005553f0	Tree_WalkToSentinel	low	Follows links until sentinel flag set
+00558710	Vec_AppendRange12	med	Grows 12-byte entry array, fills values
+00562860	Thunk_VCallAc_Global	low	Virtual call slot 0xac on global object
+00566950	Vertex_RescaleToScreen	med	Scales vertex coordinates by 2/width and 2/height
+0056d150	Obj_InitWithParam	low	Calls base init, sets two fields
+00576580	GetSingleton_01279bc0	med	Lazy static init returns global struct address
+0057b680	Tree_RotateNode	med	Red-black style rotation of node links
+0057b720	Tree_WalkToSentinelB	low	Walks links until sentinel flag
+005958e0	Camera_BuildCenteredMatrix	low	Builds 4x4 matrix from centered offsets
+0059be20	Queue_DrainUntilEmpty	med	Loops processing items until queue empty
+0059c700	Obj_CreateWithAlloc400	low	Allocates 400-byte object then calls init
+0059e360	Thunk_CallD980	low	Forwards call to FUN_0059d980
+005a5280	Points_FindNearest	med	Finds nearest point in array, copies result
+005a6060	Vec_ClearAndFree	med	Frees array buffer and zeroes pointers
+005be6d0	GetSingleton_01279d90	med	Lazy static init returns global struct address
+005c15b0	Algo_RotateElements4	med	Gcd-based rotation of 4-byte elements
+005d2640	Ctor_InitCriticalSections	med	Initializes two critical sections and state fields
+005d6060	World_UpdateLists	low	Iterates object lists, accumulates timing, calls helpers
+005d9170	Grid_GetCellIndex	med	Bounds-checked 3D grid index computation
+005e0b70	Vec_Resize160Objs	med	Destroys and rebuilds 0x160-byte object array
+005f7320	Vec_GetIteratorAt	low	Computes element index into vector buffer
+005f76e0	Flags_OrWithState	low	ORs flag bits, copies field from parent
+005f8db0	Transform_InitIdentity	med	Sets identity values and global default vector
+00604530	Init_FourSlotsAndRange	low	Initializes four slots and range values
+0060f420	Physics_RayCastClosest	high	Havok closest-hit ray caster with hit outputs
+00619cf0	Tree_InitSentinelCS	med	Sentinel init plus critical section initialization
+0061df40	State_SetKeyedFlag	low	Computes packed key, sets state if changed
+006226b0	Unk_ComputeBoxMatrix	low	Large float math, no clear API evidence
+00631930	Rand_MutateParams	low	rand() driven switch over parameter variants
+006342e0	GameSession_OnServerMigration	high	Migration log strings and server role switch
+00635e70	List_FreeNodes18	med	Walks list freeing 0x18-byte nodes via vtable
+00639840	Crypto_GenerateRandomId	high	CryptGenRandom 8 bytes into struct
+00640c70	Session_FormatDycKey	high	Formats DYC#game or party key string
+006579c0	Session_ReleaseBuffers	med	Releases buffers, iterates list with vtable calls
+00671ea0	Timer_UpdateElapsed	med	QueryPerformanceCounter timing, dispatches callbacks
+00674e80	Net_SetConnectionEnabled	low	Sets flag, configures network timeouts and sockets
+006788e0	Unk_ComputeCountBySwitch	low	Switch maps mode to count, calls vtable
+0067aba0	List_SkipUnflagged	low	Walks list until flag at 0x149 set
+00682800	Stub_Empty	med	Empty body
+00682820	Stub_Empty	med	Empty body
+00686ba0	MirroredSession_RemovePlayer	high	RemovePlayer log string and join state check
+006897f0	Tree_EraseNodeFixup	low	Tree node removal and rebalance links
+0068af70	Wrap_CallWithFlag80000000	low	Calls helper with fixed flag argument
+0068b030	Wrap_CallWithTwoArgs	low	Forwards two arguments to helper
+0068d440	Thunk_VCall17	low	Virtual call slot 0x17 on global object
+00690bd0	PartyUser_MatchesName	med	Scans party users for name match with local user
+006a2150	Tree_FindLowerBoundKey	med	Tree lower-bound search by 64-bit key
+006b3660	Ring_InitBuffers	med	Allocates buffers, critical section, sizes 0x200
+006e0470	Skin_ApplyBoneTransform	med	Transforms vertices by bone matrix via vtable
+006e9250	Global_ReleaseObj_019427b8	med	Vtable release on global then null
+006fbf20	Tree_RotateNodeB	med	Rotation of node links (0x25 sentinel)
+006fdad0	Tree_DestroyRecursiveB	med	Recursive node destruction then free
+007097a0	Tree_InitSentinelC	med	Allocates sentinel node, self-links
+007245b0	Map_InsertAt	low	Tree insert of new node into container
+00738ec0	Table_AddEntries800A	low	Adds two command ids to table
+00745e50	Session_BuildUserList	med	Builds user name list with interlocked refs
+0074d0a0	Array_FillPairs	med	Copies 8-byte pairs into array
+00753200	Session_AdjustPlayerTimers	med	Applies time delta to player entries
+0075b0b0	List_CountMatching	med	Counts list items passing predicate
+00761290	Global_ReleaseObj_0195414c	med	Vtable release on global then null
+00767560	Global_ReleaseObj_0195417c	med	Vtable release on global then null
+007700b0	Getter_GetFlagAt340	low	Returns byte from member object at 0x5e
+007729f0	Actor_ValidateMoveTarget	med	Checks distance and collision rules before move
+0077cec0	Slot_ReleaseMatching	med	Calls slot clear for matching handles
+0077d040	Getter_GetByteAtOffset	low	Returns byte at offset from member pointer
+0077e180	Entity_GetCurrentSlotValue	low	Table lookup returns value or -1
+0077ed20	Entity_SetFlagAndNotify	low	Sets flag byte, optional debug call, vtable notify
+00789430	Pos_StoreAndCheckBounds	low	Stores pair, sets flag if equals globals
+0078eaa0	List_ClearNodesB	med	Destroys nodes via FUN_0078d330, resets sentinel
+00797e60	Dtor_FreeOwnedPtrB	med	Frees owned pointer if non-null
+0079f110	Global_ReleaseObj_01957938	med	Vtable release on global then null
+0079f460	Global_ReleaseObj_0195793c	med	Vtable release on global then null
+007a43d0	Vec_Resize32Byte	med	Grows 32-byte element array, copies elements
+007c00a0	Timer_TickReschedule	med	Advances timer, reschedules at hourly or one second
+007c3a50	GetSingleton_01957a40	med	Lazy static init returns global vector
+007da9e0	Vec_InsertRange	med	Grows vector, memmove, inserts range
+007eabc0	Tree_IncrementNodeB	med	Walks tree successor until sentinel flag
+007efb20	List_ClearNodesC	med	Destroys nodes via FUN_007ef560, resets sentinel
+007f5fa0	Global_ReleaseObj_0195951c	med	Vtable release on global then null
+007f6010	GetSingleton_01959520	med	Lazy static init returns global vector
+00816100	Render_DrawWithTransform	low	Builds matrices and submits draw via vtables
+00829910	Pair_InitFromNode	low	Initializes pair from node and range helper
+0082b380	Check_IsSelectionEmpty	low	Checks container emptiness, calls helper
+0084a920	Array48_GetElementAt	med	Computes address of 48-byte element
+00856b70	Vec_ClearAndFreeB	med	Frees array buffer and zeroes pointers
+0085baa0	Tree_MovePrev	low	Moves tree iterator to predecessor node
+00866430	List_DestroySentinel	med	Unlinks nodes, frees sentinel head
+00866d50	Map_EraseByKey	med	Finds node by key, erases and frees it
+0086a570	Array_FillValue	high	Fills range with a repeated value
+0087dde0	Vec_ClearAndFreeC	med	Frees array buffer and zeroes pointers
+00887120	Dtor_FreeOwnedPtrC	med	Frees owned pointer if non-null
+00887a80	Actor_HasActiveEffect	low	Returns true if effect timer or flag set
+00888130	Tree_WalkLeftToSentinel	low	Walks links until sentinel flag
+0088cf00	Effect_ResetAndApplyDuration	med	Clears effect state, sets duration from table
+0088e2b0	GetHandleField4C8	low	Resolves handle, returns field at 0x4c8
+008a0060	Serialize_ArchiveRecord	med	Writes five fields through archive vtable
+008a03a0	Array_CopyStructs32	med	Copies 32-byte structs with stride
+008a1580	Wrap_ForwardThreeArgs	low	Forwards three arguments to helper
+008a4c70	Vec_ClearAndFreeD	med	Frees array buffer and zeroes pointers
+008b0200	WStrMap_LowerBound	med	Wide-string tree lower_bound search
+008b21d0	WStrMap_Insert	med	Ordered insert with duplicate and length checks
+008b41c0	Global_ReleaseObj_01959e10	med	Vtable release on global then null
+008bc630	Wrap_ForwardTwoArgs	low	Forwards two arguments to helper
+008d0830	Hud_UpdatePlayerStatus	low	Updates status display on state change
+008dc5d0	Flags_ApplyMaskDiff	low	Updates bitmask or calls external setter
+008eb330	Handle_Resolve	med	Validates handle generation, returns pointer
+008f2c50	List_DestroySentinelB	med	Unlinks nodes, frees sentinel head
+00918c50	Map_EraseRange	med	Erases tree range, reports out-of-range
+009242b0	Array_CopyRange56	med	Copies 56-byte elements over range
+00931520	Vec_PushBack4	med	Appends 4-byte value, grows if needed
+00936bb0	Obj_NotifyIfEnabled	low	Calls helper when global flag set
+0093adb0	Dtor_CloseAndFree	med	Calls close helper, then frees member
+0097c4a0	Transform_SetFromAxes	med	Builds transform from three axes and scales
+00989edc	Callbacks_RunRegistered	high	Calls each non-null function pointer in table
+009934f0	StrHash_Lookup	med	Hash bucket lookup of string key
+009944f0	Pool_RemoveById	med	Removes node by id, frees or recycles
+00995a70	Sound_QueueEvent	med	Locked allocation of sound event record
+00995d00	Pool_Destroy	med	Frees all nodes and backing block
+00999980	Pool_DestroyRefItems	med	Releases refcounted items and frees array
+00999ea0	Timer_DeltaSeconds	med	64-bit tick difference divided by frequency
+0099b810	Sound_StartPlayback	high	Starts sound, logs priority-too-low message
+009a84b0	Sound_ShutdownDispatch	low	Calls shutdown and optional cleanup by flag
+009ab240	Wrap_ForwardFiveArgs	low	Forwards five arguments to helper
+009af3e0	Pool_EnsureNodeAvailable	med	Allocates one node if under capacity
+009b4f80	Pool_RemoveNodeByKey	med	Removes node matching key, returns to pool
+009b57c0	Audio_ParseBankHeader	med	Parses bank records, sample rate math
+009b6e30	Node_FindAncestorWithFlag	low	Walks parents to find flagged node
+009bbc10	Getter_GetOrDefaultOne	low	Returns field or default value 1
+009bbc70	Audio_AttachPlayingEvent	low	Vtable calls to attach event instance
+009bd970	Audio_ApplyParamUpdate	med	Switch applies float delta under lock
+009bf2b0	Timer_SetOffsetAndFlag	low	Stores offset, computes derived float
+009c6c20	Audio_SetValueLocked	med	Sets value under critical section
+009cf080	Audio_SetupChannelPointers	med	Sets channel pointers by channel count
+009d1fc0	Audio_ConvertFloatToInt16	high	Packs float samples to int16 with ROUND scale
+009d2ec0	Stream_SetFieldAndFlush	low	Stores field, calls helper with flag bits
+009d5360	Obj_InitVtblWithParam	low	Sets vtable pointers and stores parameter
+009d8e70	Pool_FindFreeRun	med	Searches slot array for free run size
+009da4c0	Event_CreateManualReset	high	CreateEventW manual-reset event handle
+00a3f740	Array70_Resize	med	Resizes 0x70-byte element array, copies entries
+00a487d0	Anim_ComputeBlendedPoses	low	Quaternion blend math over pose array
+00a51210	Havok_WriteObjectArray	med	Havok archive writer over sub-stream array
+00a924e0	Havok_InitFlipCollectors	med	Registers Havok flip collector function table
+00aa1260	Attachment_InitBoneMapping	med	Binds parentWorld and boneIndex attributes
+00ac9240	Havok_RebuildChainList	low	Rebuilds action list by case-based dispatch
+00ae0260	Vec_PushRecord16	med	Appends 16-byte record and marker value
+00ae5790	Geom_ComputeCircumsphere	med	Computes sphere from four points with sqrt
+00af0870	Edge_ProcessSegments	low	Large routine, source e.cpp, no clear API
+00af2f90	Accessor_GetOffset40	low	Returns parameter plus 0x40 offset
+00b264d0	Sort_QuickSortU16Keys	high	Hoare quicksort over 16-bit keyed entries
+00b2ad60	Array_OffsetVec4	med	Adds offset vector to each 16-byte entry
+00b2bcf0	Points_DedupeWithinRadius	med	Removes points closer than radius threshold
+00b30560	Segments_ClipByHeight	low	Clips segment list by height threshold
+00b33400	Dtor_FreeArray16	med	Frees 16-byte element array buffer
+00b3efd0	Math_BisectSolve11	low	Bisection search converging near value 11
+00b4cfb0	Wrap_CallA4D860	low	Forwards to helper FUN_00a4d860
+00b511d0	hkCopier_WritePlainArray	high	Havok plain data array writer, unknown type error
+00b52910	Arena_AllocFromTls	med	Bump allocation from thread-local arena
+00b5dea0	Vec_SetSize	med	Sets size, reserves capacity if needed
+00b66aa0	Havok_BuildConstraintChain	high	Builds chain constraints, unsupported-type error
+00b67bd0	Dtor_FreeArray16B	med	Frees 16-byte element array buffer
+00b762c7	Buf_ReleaseOwned	med	Releases owned pointer and clears fields
+00b7f354	Array_FreeEntries4Fields	med	Frees four fields per entry then base
+00b81017	Check_ValidateAndDispatch	low	Validates via helper, returns error code otherwise
+00b84cee	Thunk_CallB84C52	low	Forwards to helper with zero flag
+00b84e07	Vec_AppendEntry12	med	Appends 12-byte entry, grows storage
+00b8d88f	Deferred_FlushPending	med	Flushes pending call and clears flag
+00b999bf	Sorted_FindStringIndex	med	Binary search over sorted wide strings
+00b99be6	Init_ZeroedObject18	low	Init helper, memset, zeroes dword
+00b9b222	Str_FilterCopyWide	med	Copies wide string filtering CR and chars
+00b9da6f	TextControl_BindSubcontrols	high	Binds Caret, Text, Scroll named subcontrols
+00b9f543	Window_HandleMessage	high	Window message dispatch on WM codes
+00ba033d	Struct_CopyTriple	low	Copies three dwords into member
+00ba1b5a	Init_TypedZeroedObject	low	Init helper with type id 0x7dc, memset
+00ba1b7f	Init_TypedZeroedObjectB	low	Init helper with type id 0x7da, memset
+00ba5f43	Com_CreateObjectWithRef	med	Allocates refcounted object, returns HRESULT
+00ba664e	Com_InitStreamAndCreate	low	Creates stream object via vtable calls
+00ba7467	Obj_SetDefaultField58	low	Sets field from lookup or default global
+00ba9193	Dtor_ScalarDelete	med	Runs cleanup then frees on flag bit
+00bb239e	Layout_ComputeScreenRect	low	Scales rect values by ratio, stores results
+00bb420a	Buf_ReleaseIfAllocated	med	Releases buffer if present, zeroes fields
+00bb4ab2	Table_GetPackedEntry	low	Table lookup returns packed 16-bit pair
+00bb4b13	Texture_EncodeBC1Block	med	Encodes block endpoints with 2/3 interpolation
+00bba899	Ctor_InitSubobjects	low	Sets vtables and subobject pointers
+00bbb6e0	Sync_AcquireWithEvent	med	Resets event, enters critical section, interlocked
+00bc1270	Array_FillRepeat4	high	Copies 4-byte value repeatedly into array
+00bcd490	Resource_ReleaseAndDetach	med	Calls release vtable on member, then detaches
+00bd7c50	Render_CollectDrawItems	low	Builds lists and draw items, bad_alloc paths
+00bdb9f0	RayCast_ComputeGroupBounds	med	Profiler marker, computes min/max bounds
+00bdbeb0	Collision_ProcessPairs	med	Iterates pairs, calls vtable on rule match
+00bed3c0	Skel_ComputeDeltas	low	Accumulates transform deltas per bone
+00c08ac0	Physics_ApplyContactImpulse	med	Applies impulse to two bodies by mass
+00c1cb60	Havok_CheckComponentsEnabled	high	Checks Havok Prime components, logs unavailable
+00c1e230	Ray_IntersectTriangle	med	Barycentric ray-triangle intersection test
+00c1edb0	Math_WeightedDot6	low	Weighted six-term dot product sum
+00c1ee80	Math_WeightedDot12	low	Weighted twelve-term dot product sum
+00c22700	Mat_AccumulateBlock2x2	low	Accumulates 2x2 block of matrix entries
+00e85690	Init_RegisterFuncPtrs01277bc0	low	Stores four function pointers into globals

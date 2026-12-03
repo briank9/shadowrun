@@ -1,0 +1,301 @@
+address	name	confidence	reason
+00407c10	Stub_NoOp_00407c10	low	empty body, returns void
+00407cc0	Stub_ReturnFalse_00407cc0	low	constant return 0 byte
+00407ff0	Stub_ReturnTrue_00407ff0	low	constant return 1
+00418810	Class_ReloadShellSkin	high	srshell.xzp and shell skin xur strings
+00419da0	Wrap_Unk_00411760	low	single call wrapper
+0041f490	Array_ReleaseRefCountedRange	med	InterlockedDecrement loop then free
+0041ffb0	Vector_ReallocInsertFill	med	vector growth, length_error, memmove_s
+00426ec0	InitCreditsFileName	high	builds Credits.xur filename string
+0042d7c0	Init_Quad4Fields	med	memset then stores four dwords
+0042f280	GameListEntry_UpdateStatus	high	RNA/Lineage format strings, status labels
+004302e0	Class_ResetLobbyPanels	low	calls four sibling reset routines
+00430390	Screen_BeginTransition	high	TransTo/EndTransTo and TransBackTo strings
+00432650	Class_SetPendingState	low	flag branch, deferred call and alloc error
+00438300	Class_BuildFlagMask3	med	three bool probes OR into bitmask
+0043a3f0	Bitset_SetSize	med	sets word count and masks trailing bits
+0043d2a0	Class_InitWithValue	low	memset then stores one dword
+0043ddf0	Table_FindWideStringIndex	med	wide string compare loop over table rows
+004449d0	Class_ResetAndNotify	low	two sibling calls on handle
+004451e0	Tree_LowerBoundInt	med	tree search by int key
+00446a70	Vector44_InsertRange	med	growth by 1.5x, 0x2c element size
+00451f30	Class_ResetAndNotify2	low	same shape as 004449d0
+004535c0	Init_Quad5Fields	med	memset then four stores, sibling of 0042d7c0
+00453890	Class_CopyStateFromBlock	med	copies block fields into object offsets
+00455f00	UpperBound_Custom	med	binary search with comparator callback
+004637b0	Vector_CopyRangeToEnd	med	copies range to end pointer
+00466570	Shutdown_TlsAndBuffer	high	TlsFree and free of global buffer
+00468cc0	Matrix3x3_ToQuaternion	high	trace-based rotation matrix to quaternion
+0046eb40	RbTree_IncrementIterator	med	red-black tree successor walk
+00470e20	Class_DeletingDestructor	med	base dtor then conditional free
+00471360	Class_CallVirt1C_Arg4	low	vtable slot 0x1c call with 4
+004767b0	Tree_FindWideStringNode	med	tree lower-bound by wide string key
+00477ce0	Array_SetRefCountedSlot	med	swaps refcounted pointer in array slot
+004789a0	Tree_InitSentinel	med	allocates head node, self-links
+0047b390	Class_CallVirt18_Flag1	low	vtable slot 0x18 call with 1
+0047f0f0	Engine_InitSubsystems	med	sequential subsystem init calls
+00487d20	Class_SerializeFields	med	three vtable 0x18 field transfers
+004880b0	Rng_SeedAndFillTables	high	srand, rand, _time64 seed tables
+00489550	Class_CopyOptionalLabel	med	string 0x66 copied under conditions
+00491eb0	FindNewestFileInList	high	GetFileAttributesExA picks latest timestamp
+00492bb0	SegmentedBuffer_CopyRange	med	copies elements between segmented buffers
+004961f0	Wide_ScanFormatWrapper	med	swscanf_s on wide string member
+00497c30	ShowFatalMessageAndExit	high	LoadString, MessageBox Shadowrun, TerminateProcess
+0049d9c0	Tree_SkipToNextMarked	low	walks links until flagged node
+004a2650	Global_ReleaseObject_779c4	med	vtable dtor on global then null
+004a2890	Class_CallVirt1C_Arg1	low	vtable slot 0x1c call with 1
+004a3870	Class_GetField0x38	low	returns field at offset 0x38
+004a3ac0	Global_ReleaseObject_779d4	med	vtable dtor on global then null
+004a48a0	Wrap_Unk_004a3810	low	forwards two args to one call
+004ab430	Global_ReleaseObject_77a18	med	vtable dtor on global then null
+004ad630	Global_ReleaseObject_77a28	med	vtable dtor on global then null
+004b26d0	Class_GetFloatModulo	low	float fmod of two fields
+004b8a10	Vector_ResizeCount	med	reallocates pointer array to new count
+004cae70	Table_LookupByKey16	med	lookup by low 16 bits with check
+004db190	RbTree_IncrementIterator	med	same body as 0046eb40
+004dd5a0	Class_DestroyAndFree	med	calls cleanup then frees member
+0050ce40	Global_ReleaseObject_792c4	med	vtable dtor on global then null
+0050e300	Class_ReleaseOwnedPtr	med	frees owned pointer if nonzero
+00518210	Class_GetCurrentRowPtr	med	returns row pointer from index or base
+0052cff0	Array_ReleaseRefCountedPairs	med	refcount release loop, stride two pointers
+00534000	Tree_FindInsertPosition	low	tree search with length_error paths
+0053c530	Class_ReleaseOwnedPtr	med	frees owned pointer if nonzero
+00565ae0	Class_ReleaseTableEntry	med	vtable 0x3c call on table entry then cleanup
+005786f0	Shader_CheckModelSupport	high	D3DXGetShaderVersion checks shader model levels
+0057b920	RbTree_IncrementIterator	med	same body as 0046eb40
+0057bb40	Wrap_RbTree_IncrementIterator	med	single call wrapper to tree increment
+00583ac0	Class_RemoveFromListCS	med	critical section, removes value from vector
+00584860	Vector_GetIndexIterator	med	computes element index from vector begin
+005881c0	Class_DispatchStateObjects	med	switch on state, iterates objects per state
+005923f0	Pool_AllocFreeSlot	med	finds free bit slot in ring, sets used
+0059d9e0	RbTree_IncrementIterator	med	same body as 0046eb40
+005a0290	Array_FillCount	med	copies value into n consecutive slots
+005a3200	Vec3_AverageOfList	med	sums vectors over list and divides by count
+005a4070	Wrap_Unk_00bc24f0	low	converts float and forwards to call
+005b10a0	Class_ResetBuffer	med	frees buffer and zeroes three fields
+005b1b60	Vector16_GetIndexIterator	med	computes element index from 16-byte vector
+005b5500	Class_RemoveListener	med	removes object from list, virtual 0xd8 call
+005ba2a0	Tree_FindWideStringNode	med	tree lookup by wide string key
+005c3910	Vector_InsertRangeGrow	med	insert range with growth, length_error guard
+005c70a0	Class_ApplyFromVtbl1CC	low	virtual 0x1cc result copied and passed on
+005cd2e0	Class_ZeroInit	med	zeroes object fields
+005d4aa0	Struct24_CopyFlags	med	loop copies flag bits between 0x24 structs
+005d74c0	Class_ResetBuffer	med	frees buffer and zeroes three fields
+005e7570	Struct_SetFromDefaultsOrParams	med	default table or given params into struct
+005e8c30	Class_ClearFlagsAndCopy	low	clears flag bits then calls copy helper
+005e9320	Bounds_ComputeFromList	med	float min/max bounds over list entries
+005eced0	Debug_DrawPathSegments	med	draws colored debug line segments along path
+005efdb0	Angle_ToOctant	med	quantizes angle into 8 sectors of pi/4
+005f05f0	Class_GetStateSnapshot	med	copies state under critical section from table
+005f2a90	Array_CopyBackward28	med	copies 0x28-byte elements backward in range
+005f4ae0	Class_SetFlag190	low	sets single byte flag at offset 0x190
+005f9870	Class_InitFromParams	med	copies two param blocks into object, clears flags
+00602700	Array_FillDwordCount	med	fills count dwords with value
+0061a6e0	Vector_PushBack	med	appends element with capacity check
+0062f950	Class_ResetSubobject	low	calls reset on subobject at offset 0x44
+00637070	List_ClearNodes	med	walks linked list, frees nodes via allocator
+0063a100	Class_CopyTimerState	low	copies fields into target struct on success
+0063e7a0	Class_FreeBlock39	low	allocator free call with size 0x39
+0064b600	Class_UpdateStateMachine	low	state switch on member fields, small transitions
+0065d760	BitReader_ReadBits64	med	reads 64-bit value from bit stream with shift
+0065ef90	Array_EraseAt16	med	removes 16-byte element and shifts tail
+00660110	UserStorage_CloseFile	high	closed user storage file log, critical section
+00666fd0	Class_IsBusy	low	returns true if either flag byte set
+0066d110	Buffer_SetRangeResize	low	sets range, reallocates when needed
+00671b10	Global_ReleasePair_126deec	med	releases two global objects then nulls
+00672320	Window_SavePlacementToRegistry	high	GetWindowPlacement then RegSetValueEx
+00677fc0	Compat_LoadGraphicsSettings	high	srcompat.dll PCC properties GraphicsLevel etc
+00678a80	RasterizerPC9_DeletingDtor	high	RasterizerPC9 dtor with conditional free
+0067bcd0	Wrap_Unk_0069d240	low	single call wrapper
+0067f9f0	Tree_InitSentinel	med	allocates head node, self-links
+006810f0	Class_LogRoundStart	med	start round log line, state flag update
+00688c20	Table_FindPairLink	med	searches link table by two id pairs
+0068a9c0	Class_CreateObject238	med	allocates 0x238 object and fills fields
+0068add0	Class_SetFlagAndNotify	med	sets flag, sends hive transaction at state 7
+0068b130	Wrap_Class_ForwardToCall	low	forwards to call then passes result on
+0068dac0	Wrap_VirtualSlot10_Global	low	vtable 0x10 call on global object
+0069b9e0	Timer_StartPerfCounter	high	QueryPerformanceCounter start time stored
+006a3750	Tree_FindInsertByPair	med	tree search by pair key, length_error path
+006a4cf0	Class_SetModeVirt5	low	vtable 0xdc call with args 5 and 0
+006a5bf0	Class_SetResourceRefs	low	sets flag bit and two resource fields
+006dad20	Global_ReleaseObject_1942190	med	vtable dtor on global then null
+006eaf90	Class_InitDefaultsFloat1	med	base init then sets default 1.0 floats
+006f5940	Array_CopyPairRange	med	copies 8-byte pairs from range to output
+006f88f0	Class_SelectSlotByThreshold	low	picks slot index by float threshold 650
+006fb470	Global_ReleaseObject_1942c18	med	releases global object then nulls
+006fd830	Table_LookupByKey16	med	same body as 004cae70
+007108c0	Archive_LoadCoreAndGameToc	high	core.toc and game.toc loaded from archive
+00712ac0	Wrap_AllocCtor_00712ac0	low	single bad_alloc ctor call wrapper
+00714300	Audio_UpdateOnStateChange	high	AK SoundEngine render and state transition
+007145e0	Array_DestroyRange0x150	med	destroys 0x150-byte elements backward
+00723cf0	Wrap_Unk_004f7b00	low	single call wrapper
+0072adc0	List_PopFrontFree	med	unlinks list head and frees node
+0072bd20	Class_InitCriticalSection	high	InitializeCriticalSection on member
+0072ca80	Class_LogPlayerDropped	high	srm:playerdropped log and format string
+0072fc30	Class_DestroyObjectArray	med	array destructor iteration then frees
+00734cc0	Class_InvokeLastItem	low	gets last list item, vtable 0x54 call
+007378e0	Array_ResizeDwordPairs	med	grows 8-byte element array, copies old data
+0073b8d0	Screen_BeginTransitionB	high	srshell.xzp and TransTo/TransBackTo strings
+0073df20	Netlib_CreateUserIdentifier	med	allocates 0x2f0 user identifier object
+00741570	Connect_RefreshParamList	med	rebuilds 8-byte param list from source
+007418c0	Vector16_PushBackGrow	med	push into 16-byte element vector, grows
+0074e660	Sort_MedianPartition	med	splits 16-byte range by median for sorting
+0074f540	Netlib_ComputeUserScores	low	float accumulation over users via RTTI cast
+00751610	Class_IsTimerElapsed1s	med	compares time delta against 1.0 threshold
+00753b40	Array_FillRange	med	fills range with one value
+0076aec0	Class_LookupEventId	med	searches user table, default 0xba when missing
+00770760	Ray_IntersectSphere	med	quadratic ray-sphere intersection distance
+00771c20	Class_AssignFromNodeOrNull	med	assigns node value or zero when null
+0077adb0	Class_CollectMatchingLinks	low	loops connections, builds matching entry list
+0077ca30	Wrap_Obfuscated_Ctor	low	single constructor call wrapper
+00789130	Global_ReleaseObject_1957920	med	vtable dtor on global then null
+00797c70	Class_SetSignFloat60	med	stores plus or minus 1.0 by flag
+007a16c0	Class_NotifyMatchingObjects	low	iterates list, notifies matching entries
+007a8f90	Class_ComputeVisibilityFactor	low	flag tests on two 0xf0 records
+007ab6e0	Class_MarkTimestampBit	med	sets bit and timestamp per index
+007b1180	List_ResetSentinel	med	releases head and resets sentinel links
+007d6b90	Class_MakeRangeFromIter	low	builds pair of iterator values
+007d86b0	Class_NotifyIfActive	low	calls notify when iterator not at end
+007d8a20	Class_SetFieldAndInit	low	sets field then constructs subobject
+007d9d40	Class_HandleEventId	med	dispatches event ids 10 and 11
+007d9fd0	Class_ReadBufferedRecord	low	26KB stack buffer, reads record via helper
+007e57b0	Global_ReleaseObject_1957cc0	med	vtable dtor on global then null
+007eef10	Tree_LowerBoundIntKey	med	tree lower-bound by int key
+007f41f0	StringPool_Intern	med	hashed string cache lookup, copies new strings
+0081a040	Array_MoveBackward1C	med	moves 0x1c-byte elements backward
+0082fc80	Table_LookupByKey16	med	same body as 004cae70
+0083cce0	Camera_UpdateFollowPosition	low	normalized vector math on camera offset
+0084d200	Global_ReleaseObject_1959720	med	vtable dtor on global then null
+008575b0	Vector16_InsertRangeGrow	med	inserts 16-byte range with growth
+00862a60	Table_LookupByKey16	med	same body as 004cae70
+00865860	Global_ReleaseObject_1959cb8	med	vtable dtor on global then null
+0087a630	List_EraseNode	med	unlinks node and frees it
+0087b650	List_CopyRangeInsert	med	copies list range, inserting new nodes
+00883b80	Wrap_Unk_00882e90	low	single call wrapper
+00895890	Class_CopyPairFrom	med	copies two fields from source object
+008a0460	Sort_MedianPartition	med	splits 16-byte range by median for sorting
+008a1450	Class_ResetBuffer	med	frees buffer and zeroes three fields
+008a4770	Array_CopyRangeNullable	med	copies range skipping null destinations
+008a5e90	Class_ResetBuffer	med	frees buffer and zeroes three fields
+008a6940	Vector24_InsertRangeGrow	med	inserts 0x18-byte range with growth
+008a7210	Vector52_PopBack	med	destroys last 0x34 element, shrinks end
+008ba010	Class_QueueSlotEvents	low	iterates objects, queues events with float constants
+008c6770	Global_ReleaseObject_1959e74	med	vtable dtor on global then null
+008c71f0	Array_CopyRangeNullable	med	copies range skipping null destinations
+008d03a0	Class_SendOrderFormEvents	high	creates and sends sr::OrderFormsrEvent objects
+008d0e70	Class_TryStartOrderForm	med	checks flags, creates OrderFormsrEvent, sets state
+008d58b0	Class_UpdateTransformFromParent	low	matrix transform math on object fields
+008da1c0	Class_SetPendingParam	low	sets flag 0x341 and stores parameter
+008fe030	Class_ResetBuffer	med	frees buffer and zeroes three fields
+008fe310	Class_ReleaseMemberAndFree	med	releases refcounted member, frees if flagged
+00917410	Wrap_Unk_00916ce0	low	single call wrapper
+0091e140	Array_CopyDwordCount	med	copies count dwords from source
+009225c0	Class_SetEntryFlagByIndex	med	sets flag byte in 0x38-stride entry array
+00924780	Array_CopyRefCountedN	med	copies pointers and increments refcounts
+00924fa0	Array_DestroyRange0x30	med	destroys 0x30-byte elements backward
+00928a60	Class_ReleaseArrayAndFree	med	destroys array contents then frees buffer
+0092aa20	Class_UpdateMotionStep	low	large float motion update, 0x200 stack frame
+0093df90	Array_CopyDwordCount	med	copies count dwords from source
+0093ee70	Class_ResetDefaults	med	sets default float and flag fields
+00944610	Class_UpdateTimersAndState	low	decrements timers and updates per-frame state
+00954660	Wrap_Unk_007abfb0	low	single call wrapper
+0097d7c0	Table_LookupByKey16	med	same body as 004cae70
+009837b0	Class_BuildDebugInfoRows	low	builds debug rows from float conversions
+00987800	Class_AcquireWithTimeout	low	critical section with timed wait loop
+00988748	Wrap_DelayLoadThunk_988748	low	delay-load helper thunk, indirect call
+0098dcb0	Audio_LogMemoryPools	high	AK MemoryMgr pool names enumerated and reported
+00990360	AkPool_AllocNode	med	AK pool allocation pushed onto node list
+009995f0	AkObject_ReleaseAndFree	high	refcount decrement then AK MemoryMgr free
+0099ec30	AkArray_Grow	high	AK MemoryMgr malloc, copy, free old array
+009a3d00	AkArray_FreeBuffer	high	AK MemoryMgr free of buffer, zeroes fields
+009a4230	List_RemoveMatchingPair	med	unlinks node matching two values
+009a6900	Wrap_Unk_009c14e0	low	single call wrapper
+009a7230	Stub_NoOp_009a7230	low	empty body returns
+009a8530	Class_CreateObject44	med	allocates 0x44 object, sets vtable, init
+009aa480	Class_InitVtableAndFields	med	base init, sets vtable and zero fields
+009ad270	Registry_AddObjectById	med	registers object by id, returns error codes
+009ae560	Class_CopyParamsAndDispatch	low	copies nine dwords then calls dispatcher
+009b0050	List_RemoveNode	med	unlinks node by pointer match
+009b7c30	Buffer_Read8Bytes	med	reads 8 bytes from buffer, refills when empty
+009b9b40	Class_SetFlag20AndNotify	low	sets flag bit 0x20 then vtable calls
+009bff70	AkArray_AllocEntries0x18	high	AK MemoryMgr malloc of 0x18-byte entries
+009c0fd0	Class_FindEntryAndRemove	low	finds entry by id, calls removal helper
+009c34a0	Class_RandomOffsetCall	low	rand offset then vtable 0x98 call
+009c36d0	Class_CreateObject50	med	allocates 0x50 object, initializes and checks
+009c5b90	Buffer_Read8Bytes	med	same body as 009b7c30
+009d0190	Anim_BlendMatrixRows	low	long float blend of matrix rows
+009d0620	Class_InitWithCallback	low	sets callback pointer and short fields
+009d2630	Class_CreateTimedObject	med	allocates 0x20 object with GetTickCount stamp
+009d6300	Class_SetPlaybackMode	low	vtable calls selecting mode 0 or 1
+009d7cb0	Decode_Byte8ToFloat	med	converts packed bytes to floats, scale 1/128
+009da520	Class_InitVtableSet1	low	base init then sets three vtable slots
+009da910	Class_InitVtableSet2	low	base init then sets two vtable slots
+009dd070	Class_ReleaseSlotBlocks	med	critical section, AK frees slot blocks, set event
+009ec730	Math_TransformBlock	low	long float transform of block data
+00a0f320	Class_UpdateScrollAndPowLimits	low	float power and clamp of scroll positions
+00a3ecf0	Class_ReleaseTlsBlock	med	TlsGetValue then frees block with size 0x15
+00a47c20	Class_CopyActiveSlots	low	copies flagged 4-float slots between arrays
+00a4b3e0	Global_ReleaseChainHead	low	releases previous chain head, stores new
+00a4c520	Class_FindEntryByPredicate	low	searches entries with predicate callback
+00a4c5e0	Class_DispatchPartitionIndex	low	computes partition index, vtable 0xc call
+00a56d80	Vector_PushBackDword	med	appends dword to array with growth check
+00a71190	Ray_IntersectTriangle	high	Moller-Trumbore ray-triangle intersection math
+00a9a460	Class_WriteConstraintAttrs	high	writes TYPE_ANG and constrained axis attributes
+00aa0630	Class_WriteAttributeValue	med	copies attribute value via vtable 0x10 call
+00aa1b60	Wrap_Unk_00a4d860	low	single call wrapper
+00aa4520	Stub_NoOp_00aa4520	low	empty body returns
+00aa5860	Class_ConditionalCleanup	low	calls cleanup when field 0xa4 set
+00aa7ea0	Class_RemoveListenerFromSet	med	removes entry from set, updates flags, releases TLS
+00aa8320	Class_BuildTlsArgArrays	med	builds TLS-backed arrays then vtable 0x14 call
+00aabf00	Vector_AllocPair8	med	allocates 8-byte element slot from vector
+00ad3a70	Pool_InitBlockHeader	med	sets block header fields and zeroes 0x60 bytes
+00ae0050	Class_PushCodeFlag	low	pushes code value 10 and sets flag
+00ae4370	Transform_CopyOrientation	med	copies two 4-float rows with sign fix
+00b2a620	Topo_CompareEdgePairs	low	compares short index pairs for edge equality
+00b361b0	Havok_ProcessOpcodeStream	med	Havok bytecode opcode switch, e.cpp source
+00b4b9c0	Vector_PushBackPair	med	appends 8-byte pair to vector
+00b4d780	Havok_SerializeTable	low	hkOstream table serialization of int arrays
+00b5def0	Class_AllocTlsArena	med	allocates TLS arena block of param times 0x40
+00b5ec80	Physics_ComputeSphereInertia	med	sphere mass and inertia tensor from radius
+00b71c60	Wrap_Unk_00b71aa0	low	single call wrapper with local buffer
+00b73d70	Class_ReleaseTwoMembers	low	releases two member objects
+00b7845b	Class_DestructWithOptionalFree	med	destructor helper, frees when flag bit set
+00b7894f	Class_InitXuiVtable	low	sets vtable and copies two fields
+00b78cca	Static_GetColorDescriptor	low	static descriptor init, returns table pointer
+00b79bc3	Static_GetDescriptor01987be8	low	static descriptor init, returns table pointer
+00b79e01	Static_InitDirectionDescriptor	high	Direction and ScrollendDirectionEditor descriptor strings
+00b7bffe	Xui_RegisterControlClasses	high	XuiButton and XuiControl class name registration
+00b7fb72	Class_InitTripleAndMemset	low	memset then stores three fields
+00b7fe61	Class_InitZeroMemset	low	memset then clears one field
+00b8002f	Class_IsFlagVisible	low	flag bit test returns visibility
+00b80a16	Class_FindTypeIn4Slots	low	searches four type slots for match
+00b844c2	Xui_LoadObjectById	med	loads object by id, sets flags, error codes
+00b85b13	Global_ReleaseAndNotify	med	clears global, notifies vtable and releases
+00b85c5d	Class_SetTypeAndValue	low	sets type 2 and stores value
+00b88a8a	Class_InitWithDefaultMinusOne	low	memset then stores -1.0 field
+00b88c15	Class_InitPair	low	memset then stores two fields
+00b88d94	Class_GetItemByType	low	fetches 20-byte item by type id
+00b897f7	Class_SetOwnedObject38	med	replaces owned object at 0x38, releases old
+00b8a296	Class_DispatchByType2	low	dispatches to one of two helpers by type
+00b8c95b	Class_UpdateModeFlags	low	switch on mode sets state flags
+00b8cbe0	Class_MarkTreeFlag20Recursive	med	sets flag 0x20 on node and children recursively
+00b9520c	Class_ComputeInverseTransformPoint	med	D3DX matrix inverse and point transform
+00b97193	Class_DeletingDtor2	med	destructor with conditional free
+00b9abbc	Class_InitMemset7d7	low	memset of fixed size block
+00b9d602	Class_GetValueFromType5	low	returns value when type is 5
+00ba2c35	Class_ResetBoundsToLimits	high	sets min and max to float limits
+00ba3e6c	Class_SetSourceHResult	med	stores pointer, returns E_INVALIDARG on null
+00bab610	Class_DeletingDtor3	med	cleanup helper, conditional free
+00baf13d	Class_InitFromCall	low	stores result of call into member
+00bb0fef	Image_ComputeBufferSizes	med	buffer size math from bit depth and flags
+00bb293b	Image_GetScaleRatio	med	scale ratio from two short fields
+00bb3db0	Class_SetFlagAndByte	low	sets flag bit 0x800 and stores byte
+00bb6af3	Image_FilterRows	low	row filter loop over image data
+00bc3430	Array_AllocDwordCount	med	allocates count dwords, sets size and pointer
+00bd9110	Class_GetFirstField	low	returns first field of object
+00bd91c0	Class_GetEntryPtr30	low	index times 0x30 plus base pointer
+00bd92a0	Class_CopyPairFromCall	low	copies field and call result to output pair
+00bda520	Wrap_Unk_00bd9cb0	low	single call wrapper with fixed args
+00bebd30	Class_BuildLargeParamBlock	low	large local frame, many stored parameters
+00c1e5e0	Class_StepStateMachine_c1	low	switch state machine over state id 1 to 3
+00c1f0e0	Math_Dot12Floats	med	dot product of two 12-element float vectors

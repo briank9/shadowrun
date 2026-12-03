@@ -1,0 +1,301 @@
+address	name	confidence	reason
+00403100	Class_ReleaseFourRefs	med	Releases four owned objects via vtable slot 0x1C
+004048b0	Class_ScalarDeletingDtor	med	Releases four owned objects then optional delete
+00407dd0	Stub_ReturnOne_A	low	Returns constant 1 only
+00407ee0	Stub_ReturnOne_B	low	Returns constant 1 only
+00407fd0	Stub_ReturnOne_C	low	Returns constant 1 only
+00411710	RbTree_IncrementIter	med	Red-black tree in-order iterator advance
+00414f70	RbTree_DestroySubtree	med	Recursive tree node destruction via free
+0041a7d0	CPrivateMatch_Create	high	Allocates CPrivateMatch_Setup, E_OUTOFMEMORY on failure
+0041cb30	XuiScene_RegisterClass	high	Registers XuiScene class via FUN_00b7bad7
+0041d4d0	XuiScene_RegisterClassAlt	high	Second XuiScene class registration variant
+0041e440	Server_SetXurPathDedicated	high	Builds DedicatedServer.xur path string
+0041efd0	GameState_UpdateFlags	low	Releases subobjects, updates global state flags
+0041f290	List_InitSentinel	med	Initializes circular list sentinel node
+0041ff30	Wrap_RegisterCallback0041f110	med	Passes FUN_0041f110 to FUN_00672050
+00420340	XuiListItem_RegisterClass	high	Registers XuiListItem class via FUN_00b7bad7
+004224c0	Thunk_Forward0041f490	med	Forwards two args to FUN_0041f490
+004254c0	Obj_ReleaseAndFree	med	Clears fields, frees object or forwards to free
+00428cf0	Thunk_B85cb4Invoke	low	Thin thunk to thunk_FUN_00b85cb4
+004298b0	Obj_ResetAndZero	med	Calls reset helper then memset
+00430eb0	Unk_CleanupAdf1	low	Calls two helpers with local buffers
+00432280	Unk_ClampedResult	low	Helper result clamped to zero if negative
+00435790	Unk_SetFieldReturnOk	low	Stores constant into field, returns 1
+00438090	Unk_CleanupAdf2	low	Calls two helpers with local buffers
+0043d870	Table_LookupSlot0x414	low	Indexed table read at stride 0x418
+00446a60	Vec_DestroyElements0x2c	med	Destroys 0x2c-byte elements then frees buffer
+00451f60	Range_IsIndexValid	med	Checks index within two ranges
+004524d0	Obj_ResetAndStoreA	med	Resets helper object, zeroes, stores value
+004537b0	Unk_FormatThenCallB7	low	Formats value via helper then calls FUN_00b7adf4
+00454190	Msg_HandleTwoCodes	med	Handles two message codes, sets flags
+0045b550	Obj_ResetAndStoreB	med	Resets helper object, zeroes, stores value
+0045c230	Obj_ResetAndStoreC	med	Resets helper object, zeroes, stores value
+0045d350	Unk_CleanupAdf3	low	Calls helper with local buffer then FUN_00b7adf4
+0045ebd0	Wrap_Forward0045e640	med	Calls FUN_0045e640 with third arg repeated
+00465650	Registry_RemoveMarkedEntries	low	Walks list marking and erasing matching entries
+00466c30	Stub_Noop_A	high	Empty function body
+00467b60	Vec3_FormatString	high	Formats three floats as %g strings
+00469ff0	Path_NormalizeSlashes	high	Replaces backslashes with forward slashes
+0046a800	Str_LowerAndTrimBrace	med	Trims string at brace, lowercases result
+0046d9d0	Key_GetUpper12Bits	low	Returns top 12 bits of stored value
+0046da50	Cache_PushSlotLocked	med	Locks slot, stores entry, unlocks
+0046ef70	Wrap_Init0046ec00	med	Forwards to FUN_0046ec00
+00470cc0	List_InitSentinelB	med	Initializes list sentinel with flag
+00475140	Registry_AnyMatchLocked	med	Locked scan of registry, returns true on match
+00475ee0	Vec_GrowReserve	high	Vector reserve/grow with length_error check
+00476c90	SharedPtr_AssignPair	med	Assigns refcounted pointers with interlocked counts
+00481130	Mem_FillSentinelPattern	med	Fills buffer with 0xFFB1 and 0xEE pattern bytes
+00482d20	Obj_FreeBufferAndClear	med	Frees buffer if set, clears three fields
+0048dbb0	File_CompareContents	high	Reads two files in 16KB chunks and compares
+0048dec0	Table_FindIndexBinary	low	Searches table for index by key bits
+0048e500	Table_GetEntryValue	low	Looks up entry value in table
+0049c630	Cache_ReleaseAll	high	Starts cache release, logs Start Release Caches
+004a45e0	Chain_GetRootValue	med	Follows chain to root, returns value
+004a4640	Getter_Field0x44	low	Returns field at offset 0x44
+004ba160	Tree_AccumulateWeights	low	Recursive weight accumulation over tree nodes
+004bd610	Obj_InitAlloc	med	Allocates and zeroes second field
+004beb50	Vec4_Add	high	Component-wise addition of four floats
+004c0360	Quat_LerpNormalize	med	Lerps and normalizes four vector pairs
+004cadd0	Getter_Field0xAc	low	Returns field at offset 0xAC or 0xB0
+004cdcb0	Log_FormatTabLine	high	Formats tab-separated log line with int args
+004d34f0	Unk_RecurseNoop	low	Recursive self-call with no effect
+004d8820	Obj_AllocDefaults	med	Allocates object and initializes fields
+004dc4e0	Obj_DeleteSelf	med	Frees object via FUN_00466680
+004deaa0	Refcounted_ReleaseDelete	med	Decrements refcount, deletes at zero
+004ed840	Cache_UpdateLocked	low	Locked update with four helper calls
+004f6a00	Obj_DestroyAndFree	med	Calls destroy helper then frees
+004f7fb0	Obj_AllocEmpty	low	Allocates object with default fields
+004f8640	Obj_InitCriticalSection	med	Initializes critical section and fields
+004fdb80	Unk_RecurseFloatAdjust	low	Recursive float adjustment
+00509de0	Wrap_InitObj_004f8640	med	Forwards to FUN_004f8640
+00515b20	Obj_ResetFieldsA	low	Resets many fields after helper call
+00530b50	Unk_CallWithConstant	low	Calls helper with constant, returns result
+00544900	Unk_RecurseFreeList	low	Recursive walk over linked nodes
+005488f0	Singleton_GetHolder	med	Returns address of global singleton
+0054b600	Math_Sqrt	med	Square root via CIsqrt
+00555780	Obj_ReleaseVf74	low	Calls virtual slot 0x74 on members
+00557030	Obj_DeleteSelfNoReturn	low	Conditional delete, no-return
+00557050	Obj_ResetFieldsB	low	Calls helper and clears fields
+00559370	Unk_ProcessParamList	low	Calls helpers on params in sequence
+0055d380	Vec_AtChecked	med	Indexed access throws out_of_range
+0055e470	Obj_CtorAllocA	low	Constructs with allocation, may throw
+00572a10	Vec_ScaledLengthCombo	low	Length computation with float fields
+00578ee0	Obj_FreeOnly	low	Frees object via FUN_00466680
+0057b9d0	Wrap_0057b750	med	Forwards to FUN_0057b750
+0057f720	Obj_SetField0x264	low	Writes field at offset 0x264
+00584fc0	Unk_WriteShortFields	low	Writes 16-bit fields then helper
+00588c80	Obj_DestroyByFlag	low	Calls helper, frees if flag set
+00593720	Table_GetEntryByHandle	med	Returns table entry from low 16 bits
+005995b0	Wrap_Forward00598f40	med	Forwards three args to FUN_00598f40
+0059b430	Unk_ConstructFromWString	low	Constructs from wide string via many helpers
+005b27b0	Wrap_005881c0	low	Forwards to FUN_005881c0
+005b5310	SharedPtr_CopyConstruct	med	Copies pointer with interlocked increment
+005b6340	Array_ElemAddr4	med	Base plus index times four
+005bbd50	Obj_CopyThreeFields	low	Copies three pointers with allocation
+005c12a0	Obj_DeleteOnlyB	low	Conditional free via FUN_00466680
+005d23f0	Wrap_Forward005e6eb0	low	Forwards to FUN_005e6eb0
+005e8cb0	Hash_Combine5Fields	med	Packs five ints into hash value
+005ec5a0	Array_ElemAddr8	med	Base plus index times eight
+00602fc0	Array_ElemAddr4B	med	Base plus index times four
+006067c0	Obj_InitFromParams	low	Sets fields and calls helpers
+00619690	Registry_LookupLocked	low	Locked lookup, out_of_range on miss
+0061c580	Unk_RecurseChildren	low	Recursive node walker
+00620570	TLS_GetThreadContext	med	Reads TLS value then helper
+0062ed30	Wrap_0065d6a0	med	Forwards to FUN_0065d6a0
+0062f710	Wrap_0065d700	med	Forwards to FUN_0065d700
+00633ff0	Session_ModifySession	high	Modifies game session, logs error with flags
+006390b0	Obj_ResetFieldsC	low	Resets fields at several offsets
+00639d60	Obj_SetupDispatch	low	Calls two setup helpers
+0063cfc0	Wrap_0062ed70	med	Forwards to FUN_0062ed70
+0063e090	Obj_SetField0x10	low	Writes field at offset 0x10
+0064ea40	Session_HandleBootRequest	high	Handles boot request, logs unknown target
+00658d70	Iter_NextFromFind	low	Advances iterator returned by helper
+006632f0	Getter_ReturnConst0x514	low	Returns constant 0x514
+00664420	Timer_UpdateTimestamps	med	Records timeGetTime-based timestamps
+00667af0	Obj_InitTimerFields	low	Initializes timer fields
+00667c60	Obj_ResetTimerFields	low	Resets timer fields
+00673c10	Shell_LaunchEhShell	high	Launches ehshell.exe via ShellExecute
+0067b470	Obj_ShutdownSubsystems	low	Calls several subsystem shutdown helpers
+0067c830	Unk_UpdateFlag0x149	low	Updates state at offset 0x149
+00681200	Check_IsValidState	low	Returns 0 or 1 from field checks
+006818c0	Vec_CountElems58	med	Element count from size difference over 0x58
+00682790	Unk_SetupCallbackA	low	Single helper call, no other logic
+006894f0	Obj_CtorWithAlloc	low	Constructs with allocation, returns local
+00689e90	Wrap_00686630	med	Forwards to FUN_00686630
+0068fae0	Str_CopyWideClear	med	Zeroes buffer and copies wide string
+0069f4f0	Unk_ConditionalRelease	low	Calls helpers, conditional release
+006a24d0	Unk_CleanupTwo	low	Calls three helpers on member
+006c19c0	Stub_Noop_B	high	Empty function body
+006f3150	Obj_ReleaseArrayLocked	med	Locked release of array, deletes owned objects
+006f6730	Wrap_006f6550	med	Forwards to FUN_006f6550
+006fba80	Stub_Noop_C	high	Empty function body
+006fdd40	Obj_DeleteOnlyC	low	Frees object via FUN_00466680
+00700170	Unk_QueryField005391e0	low	Reads field through helper FUN_005391e0
+00712a00	Unk_AllocTrivial	low	Trivial allocation helper
+0071f370	Getter_FlagByte	low	Returns flag from field
+00723bb0	Obj_DestroyAndFree2	low	Destroys helper then frees
+0072c4d0	Audio_RenderFrame	med	Audio render step via AK SoundEngine
+00732670	Unk_ConvertU64	low	Converts 64-bit value
+00737c90	Unk_UpdateNodeState	low	Updates node via two helpers
+00739190	Getter_Field0xA0	low	Returns field at offset 0xA0
+0073bc30	Shell_TransitionTo	high	Transition to or from state, srshell.xzp names
+00744000	Wrap_00743cb0	low	Forwards to FUN_00743cb0
+00744440	Str_FormatWide	med	Formats wide string with vswprintf_s
+0074f370	Unk_SetStateByFlag	low	Calls two state helpers
+00759c00	Obj_DeleteOnlyD	low	Conditional free via FUN_00466680
+0075d740	Wrap_0075d210	med	Forwards to FUN_0075d210
+0077cfc0	Wrap_00721cc0	low	Forwards to FUN_00721cc0
+0079a160	Unk_NoopOffset1C	low	Empty function with offset field
+0079e220	Wrap_0079df20	med	Forwards to FUN_0079df20
+007a4a70	Vec_DestroyArray	med	Destroys array elements then frees
+007a9780	Flags_TestBit0x9ac	med	Tests bit in mask field 0x9AC
+007a97c0	Flags_TestBit0xae0	med	Tests bit in mask field 0xAE0
+007ac620	Copy_Pair8	low	Copies two 8-byte values
+007bfce0	State_GetKind	low	Returns 1 or 2 by state
+007c0410	Obj_ShutdownAndFree	low	Calls shutdown helpers then frees
+007c1330	Unk_ResetPointers	low	Calls two reset helpers
+007c9540	Vec_ReserveTwo	low	Reserve with length_error check
+007d3530	Physics_ClosestContactQuery	med	Collision query with closest contact collector
+007d5270	Unk_CopyFieldPair	low	Copies one field value
+007d52e0	Unk_CopyFieldPair2	low	Copies one field value
+007de910	Stub_Noop_D	high	Empty function body
+007f2da0	Obj_AllocDefault	low	Allocates object with defaults
+007f5b60	Stub_Noop_E	high	Empty function body
+008014f0	Math_Lerp	med	Lerp between two floats
+008143b0	Vec_CountElems14	med	Element count from size difference over 0x14
+0081a320	Unk_CopyPairs	low	Copies 8-byte pairs
+00820480	Unk_ResetManyFields	low	Resets many fields
+0082cb70	Stub_Noop_F	high	Empty function body
+00832080	Stub_Noop_G	high	Empty function body
+00843de0	Unk_ComputeKeyPair	low	Two char args, helper calls
+0084a0e0	Obj_DeleteOnlyE	low	Conditional free via FUN_00466680
+00850160	Unk_InitWithStruct	low	Calls init helpers with struct
+00851d10	Unk_CallChainA	low	Calls three helpers
+00859e80	Copy_ThreePtrs	low	Copies three pointer values
+0085b560	Stub_Noop_H	high	Empty function body
+0085d540	Wrap_0085baa0	med	Forwards to FUN_0085baa0
+00861ce0	Obj_SetFourFields	low	Writes four fields
+00867540	Unk_BuildFromParams	low	Builds object from params via helpers
+0086b500	Obj_DestroyAndFreeB	low	Calls destroy helper then frees
+00874a20	Table_GetEntryByHandle2	med	Returns table entry from low 16 bits
+00881550	Wrap_0065d700B	low	Forwards to FUN_0065d700
+008862c0	Obj_ResetField0xF8	low	Writes field at offset 0xF8
+008878d0	Unk_ForwardOrdinal	low	Ordinal import forwarded to helper
+00895420	Connect_ParamErrorInit	med	Initializes Connect ParamErrorBase fields
+0089db00	Unk_CopyFieldsFromPtr	low	Copies fields from pointer
+008a0ac0	Vec_TransformHelper	low	Transforms vectors via helper
+008a53c0	Unk_TryProcess	low	Returns success via helper chain
+008aff80	Unk_RecurseNoopB	low	Recursive self-call
+008b05f0	Wrap_008b0200	low	Forwards to FUN_008b0200
+008b31d0	TestNode_Release	med	Decrements refcount on TestNode
+008c5570	State_IsNotFive	low	Compares state to 5
+008c8010	AnimState_Update	med	Calls AnimStateEngine vf1A
+008cd730	Stub_Noop_I	high	Empty function body
+008cfe30	Vec_ComputeNormalize	low	Vector computation with sqrt helpers
+008da1a0	Unk_RecurseOffsets	low	Recursive call with offsets
+008dc7e0	Check_IsZeroByte	low	Returns 1 or masked byte
+008e28c0	Vec_DestroyArrayB	med	Destroys array elements then frees
+008f04c0	Vec_InsertWithGrow	low	Vector insert with length_error check
+008ffdd0	Mem_MoveElements	med	memmove wrapper for element moves
+00917300	Unk_RecurseStateAdvance	low	Recursive state advance
+00925870	Array_ElemAddr4C	low	Base plus index times four
+00940230	Unk_QueryStateCombo	low	Combines helper query results
+00952bb0	Unk_SetFieldsB	low	Writes fields at offsets
+00968600	Unk_UpdateRenderState	low	Updates state via helpers
+0096d2f0	Wrap_00468cc0	med	Forwards to FUN_00468cc0
+00970980	IO_CreateStreamResource	med	Creates IO stream and resource objects
+0098e0d0	AK_AllocWithInit	med	Allocates via AK MemoryMgr::Malloc
+009905c0	Stub_Noop_J	high	Empty function body
+00991ed0	Unk_SetupAkObject	low	Sets up object via helpers
+00993730	Wrap_009934f0	low	Forwards to FUN_009934f0
+00995280	Unk_GetCombinedState	low	Combines two helper results
+0099a820	Unk_LockedUpdate	low	Locked call sequence with helpers
+0099abb0	AK_AllocWithInit2	med	Allocates via AK MemoryMgr::Malloc
+0099eec0	AK_FreeWrapper	med	Calls AK MemoryMgr::Free
+009a04c0	AK_AllocWithInit3	med	Allocates via AK MemoryMgr::Malloc
+009a32e0	AK_AllocArray	med	Allocates array via AK MemoryMgr::Malloc
+009a39c0	Unk_LockedRegister	low	Locked call with helper
+009a4e30	Unk_LockedCompute	low	Locked compute with helpers
+009a8a40	Unk_DispatchFour	low	Dispatches to four helpers
+009aaee0	Unk_CopyBytesStruct	low	Copies struct fields
+009ac8f0	Unk_ForwardReturn	low	Forwards call result
+009afea0	Unk_LookupFlagBits	low	Returns 0x1F or helper result
+009c1020	Unk_ReturnCode0x34	low	Returns constant 0x34 or helper result
+009cccf0	Wrap_009d5050	med	Forwards to FUN_009d5050
+009cde30	Diag_ReportWarningCode	med	Reports Warning text, returns error code
+009cf5a0	Unk_BlendPair	low	Blends float pair
+009d8150	AK_AllocCopy	med	Allocates via AK MemoryMgr::Malloc
+009de4f0	CritSec_Destroy	high	Deletes critical section then helper
+009e52f0	Unk_BlendFloats	low	Blends float arrays
+009f6f10	Unk_VirtualDispatchRet2	low	Virtual dispatch returning 2
+00a5e5e0	TLS_GetPerThreadPtr	med	Reads TLS slot and helper
+00a622f0	Unk_ApplyFlagUpdate	low	Calls two helpers with flag
+00a70c40	Vec_NormalizeHelper	med	Normalizes vector via sqrt
+00a78ca0	Unk_LargeComputeA	low	Large computation with pointer params
+00a7df90	Unk_CollisionCompute	low	Compute with helper, returns flag
+00a8ea10	Unk_LargeComputeB	low	Large computation with pointer params
+00a9b0b0	Atoms_AddBridgeAtom	med	Adds bridgeAtom entries to atoms list
+00a9b390	Atoms_AddBridgeAtomB	med	Adds bridgeAtom entries to atoms list
+00ab5f30	TLS_GetContextA	med	Reads TLS value then helper
+00abbd90	Wrap_00bdfd20	low	Forwards to FUN_00bdfd20
+00ac3640	TLS_GetContextB	med	Reads TLS value then helper
+00ae87d0	Wrap_00b361b0	low	Forwards to FUN_00b361b0
+00b0eb20	Wrap_00b0e9e0	low	Forwards to FUN_00b0e9e0
+00b159b0	Obj_VirtualReset	low	Resets fields, calls virtual slot 0x10
+00b1e1a0	Wrap_00b18550	low	Forwards to FUN_00b18550
+00b33740	TLS_GetContextC	med	Reads TLS value then helper
+00b38be0	Unk_ProcessAllStages	low	Calls many stage helpers
+00b39b50	Str_BuildMessage	low	Builds char string via helpers
+00b41fa0	Wrap_00b41d70	low	Forwards to FUN_00b41d70
+00b46bc0	Unk_CallWithTwoArgs	low	Calls helper with two args
+00b66f60	Unk_DispatchSix	low	Calls six helpers
+00b73f41	Stub_ReturnZero	low	Returns 0
+00b74c39	Unk_CleanupStatic	low	Calls two cleanup helpers
+00b74c98	Obj_ZeroInit	low	Zeroes buffer via helper
+00b752df	Unk_LockedGet	low	Locked read via helper
+00b775c9	Wrap_00b75505	low	Forwards to FUN_00b75505
+00b7b295	Unk_HelperReturnZero	low	Helper calls then returns 0
+00b7d9ad	XuiControl_RegisterClass	high	Registers XuiControl and XuiElement classes
+00b7e55e	Unk_DestroyChild	low	Calls helpers then frees
+00b7e632	Unk_StoreOutput	low	Writes output via pointer
+00b802ef	Wrap_00b7ff23	low	Forwards to helper, FUN_00b7adf4
+00b811e9	Wrap_00b80311	low	Forwards two args to helpers
+00b81211	Wrap_00b8938a	low	Forwards two args to helpers
+00b81b05	Xui_GetProp80	low	Reads property at offset 0x80
+00b82f8b	Xui_CheckHresult	low	Returns HRESULT 0x80300026 on failure
+00b85635	Stub_Noop_L	high	Empty function body
+00b85d70	Unk_ConvertPackedCallback	low	Packs bytes and calls helper
+00b8882e	Xui_ZeroState	low	Zeroes state via helper
+00b89680	Unk_CallAdf	low	Calls helper then FUN_00b7adf4
+00b8a7b5	Xui_UpdateNormalStates	med	Switches button states NormalDisable and NormalHover
+00b8a95f	Unk_ComputeFromParams	low	Calls helpers with parameters
+00b8bb11	Xui_HandleEvent	low	Dispatches event via helpers
+00b8d10c	Xui_UpdateTextBoxParts	med	Handles Caret, Text, ScrollLeft, ScrollRight parts
+00b8e464	Xui_QueryResult	low	Returns zero after helper calls
+00b8f26c	Unk_ClearHandle	low	Clears stored handle pointer
+00b8f41f	Unk_VecNoop	low	Empty vector helper
+00b8f55c	Unk_CallWithIntOut	low	Calls helpers, returns result
+00b93212	Xui_ApplyPropertySet	med	Applies Checkable and SelectedSize property settings
+00b97088	Xui_CleanupNode	low	Calls cleanup helpers
+00b9a72d	Xui_ResetWord	low	Writes zero to word
+00b9ad48	Unk_RecurseNoop2	low	Recursive self-call only
+00b9b57e	Unk_SetFlagsB	low	Writes fields at offsets
+00b9c180	Wrap_00b80311B	low	Forwards to FUN_00b80311
+00b9e687	Unk_CallChainB	low	Calls helpers, returns result
+00ba0a83	Unk_CleanupStatic2	low	Calls cleanup helper
+00ba0b52	Timer_GetTickSnapshot	med	Stores GetTickCount value
+00ba115e	Refcount_ReleaseInterlocked	med	InterlockedDecrement on refcount
+00ba244f	Unk_ReleaseHelpers	low	Calls release helpers
+00ba272d	Unk_LookupPtr	low	Lookup returns pointer
+00ba326f	Unk_RecurseNoop3	low	Recursive self-call only
+00ba7c60	Unk_SetField0x24	low	Writes field at offset 0x24
+00ba9ba3	Unk_CallChainC	low	Calls helpers, returns result
+00bb3020	Unk_CallChainD	low	Calls helpers, returns result
+00bc1ff0	Math_Fmod	med	Floating modulo via CIfmod
+00bcff90	Math_Exp	med	Exponential via CIexp
+00bd3630	Unk_BuildObjects	low	Builds objects via many helpers
+00bd91f0	Array_ElemAddr8B	low	Base plus index times eight
+00bf2700	Unk_TransformFloats	low	Transforms floats via params
+00bf2ff0	Unk_ComputeFloats	low	Computes floats with params
+00c07aa0	Unk_CallSelfNoop	low	Structural only, self-call
+00c215c0	Wrap_00aa7ea0	low	Calls several helpers

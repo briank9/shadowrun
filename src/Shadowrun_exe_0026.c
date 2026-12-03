@@ -39,7 +39,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_011003dc,1);
     local_18[0] = vftable;
@@ -48,7 +48,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::BakedModule");
+  WString_Assign(L"PixelStorm::BakedModule");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01941a80,0xb,0x85,0,&PTR_00f3f69c);
@@ -59,7 +59,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -86,7 +86,7 @@ void PixelStorm::BakedModule::ctor_dtor(void)
   ExceptionList = &local_c;
   *in_ECX = vftable;
   local_4 = 0;
-  thunk_FUN_00402cf0(uVar1);
+  TableRef_ReleaseEntry(uVar1);
   local_4 = 0xffffffff;
   Layer::ctor_dtor();
   ExceptionList = local_c;
@@ -129,7 +129,7 @@ undefined4 PixelStorm::HighCapacityRenderer::vf0D(int param_1)
   LVar1 = InterlockedDecrement((LONG *)(param_1 + -4));
   if (LVar1 == 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680((LONG *)(param_1 + -4),DAT_011e86d8);
+    Mem_FreeOrRelease((LONG *)(param_1 + -4),DAT_011e86d8);
   }
   return 0;
 }
@@ -183,7 +183,7 @@ void PixelStorm::BakedModule::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -204,8 +204,8 @@ void PixelStorm::BakedModule::vf01(int *param_1,undefined4 param_2,int param_3)
     piVar2 = (int *)(in_ECX + 0x58);
     (**(code **)(*param_1 + 0x18))(piVar2,8);
     if ((*piVar2 != DAT_01277b08) || (*(int *)(in_ECX + 0x5c) != DAT_01277b0c)) {
-      uVar1 = FUN_0049d0f0(piVar2,param_3);
-      FUN_0047c770(uVar1);
+      uVar1 = Resource_LoadAndPublish(piVar2,param_3);
+      Handle_AssignNodeRef(uVar1);
     }
     piVar2 = (int *)(**(code **)(*param_1 + 0x18))(in_ECX + 0x48,4);
     piVar2 = (int *)(**(code **)(*piVar2 + 0x18))(in_ECX + 0x4c,1);
@@ -219,6 +219,8 @@ void PixelStorm::BakedModule::vf01(int *param_1,undefined4 param_2,int param_3)
 
 
 // 006b9450  FUN_006b9450
+
+/* AI guess (low): Unk_SetGlobalFlag - Writes global DAT_01941a78 */
 
 void FUN_006b9450(void)
 
@@ -275,7 +277,7 @@ int * PixelStorm::Tracer::vf0E(void)
 {
   int *piVar1;
   
-  piVar1 = (int *)FUN_006b83b0(4);
+  piVar1 = (int *)Tracer_CreateInstance(4);
   (**(code **)(*piVar1 + 0x68))();
   return piVar1;
 }
@@ -320,7 +322,7 @@ void PixelStorm::Tracer::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -346,7 +348,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_011003e0,1);
     local_18[0] = vftable;
@@ -355,7 +357,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::Tracer");
+  WString_Assign(L"PixelStorm::Tracer");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01941a80,0xb,0x7f,4,&DAT_00f3f71c);
@@ -366,7 +368,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -386,37 +388,37 @@ void PixelStorm::Tracer::vf01(int *param_1,undefined4 param_2,int param_3)
   Layer::vf01(param_1,param_2,param_3);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x50,8);
-    uVar1 = FUN_0049d0f0(in_ECX + 0x50,param_3);
+    uVar1 = Resource_LoadAndPublish(in_ECX + 0x50,param_3);
     *(undefined4 *)(in_ECX + 0x48) = uVar1;
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x58,1);
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01942bd0);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01942bd0);
     *(undefined4 *)(in_ECX + 0x5c) = uVar1;
     if (*(int *)(param_3 + 0xc) < 1) {
-      uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+      uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
       *(undefined4 *)(in_ECX + 0x60) = uVar1;
       if (*(int *)(param_3 + 0xc) < 1) {
-        uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+        uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
         *(undefined4 *)(in_ECX + 100) = uVar1;
         if (*(int *)(param_3 + 0xc) < 1) {
-          uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+          uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
           *(undefined4 *)(in_ECX + 0x68) = uVar1;
           if (*(int *)(param_3 + 0xc) < 1) {
-            uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+            uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
             *(undefined4 *)(in_ECX + 0x6c) = uVar1;
             if (*(int *)(param_3 + 0xc) < 1) {
-              uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+              uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
               *(undefined4 *)(in_ECX + 0x70) = uVar1;
               if (*(int *)(param_3 + 0xc) < 1) {
-                uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+                uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
                 *(undefined4 *)(in_ECX + 0x74) = uVar1;
                 if (*(int *)(param_3 + 0xc) < 1) {
-                  uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+                  uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
                   *(undefined4 *)(in_ECX + 0x78) = uVar1;
                   if (*(int *)(param_3 + 0xc) < 1) {
-                    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+                    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
                     *(undefined4 *)(in_ECX + 0x7c) = uVar1;
                     if (*(int *)(param_3 + 0xc) < 1) {
-                      uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+                      uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
                       *(undefined4 *)(in_ECX + 0x80) = uVar1;
                     }
                   }
@@ -444,25 +446,27 @@ void PixelStorm::Tracer::vf02(int *param_1,int param_2)
   if (*(int *)(param_2 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x50,8);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x58,1);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
   }
   return;
 }
 
 
 
-// 006b9990  FUN_006b9990
+// 006b9990  Global_ReleaseComObjD
 
-void FUN_006b9990(void)
+/* AI name (med): calls vtable release then clears global */
+
+void Global_ReleaseComObjD(void)
 
 {
   if (DAT_01941a7c != (undefined4 *)0x0) {
@@ -520,7 +524,7 @@ void PixelStorm::ParticleSystem::ctor_dtor(void)
   ExceptionList = &local_c;
   *in_ECX = vftable;
   local_4 = 0;
-  thunk_FUN_00402cf0(uVar1);
+  TableRef_ReleaseEntry(uVar1);
   local_4 = 0xffffffff;
   Layer::ctor_dtor();
   ExceptionList = local_c;
@@ -538,8 +542,8 @@ void PixelStorm::ParticleSystem::vf02(int *param_1,int param_2)
   
   Layer::vf02(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
-    FUN_006acb40();
-    FUN_0046e150(param_1,param_2);
+    HandleTable_Lookup();
+    Serialize_WriteRange(param_1,param_2);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x4c,4);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x50,4);
   }
@@ -558,7 +562,7 @@ void PixelStorm::ParticleSystem::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -578,8 +582,8 @@ void PixelStorm::ParticleSystem::vf01(int *param_1,uint *param_2,int param_3)
   uVar1 = FUN_0048dec0(param_2,DAT_01941a7c);
   Layer::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
-    uVar1 = FUN_0046dfc0(param_1,param_3,4,DAT_01942188);
-    FUN_0047c770(uVar1);
+    uVar1 = Serial_CreateObjectFromClass(param_1,param_3,4,DAT_01942188);
+    Handle_AssignNodeRef(uVar1);
     if (0xfffff < (*param_2 & 0xfff00000)) {
       (**(code **)(*param_1 + 0x18))(in_ECX + 0x4c,4);
       (**(code **)(*param_1 + 0x18))(in_ECX + 0x50,4);
@@ -609,7 +613,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100404,1);
     local_18[0] = vftable;
@@ -618,7 +622,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::ParticleSystem");
+  WString_Assign(L"PixelStorm::ParticleSystem");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01941a80,0xb,0x77,1,&DAT_00f3f790);
@@ -629,7 +633,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -639,6 +643,8 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 // 006b9db0  FUN_006b9db0
+
+/* AI guess (low): Shutdown_ReleaseObj1941A80 - releases global object via vtable */
 
 void FUN_006b9db0(void)
 
@@ -675,7 +681,7 @@ void PixelStorm::Layer::vf01(undefined4 param_1,undefined4 param_2,int param_3)
   uVar1 = FUN_0048dec0(param_2,DAT_01941a80);
   sr::botPlayer::vf01_dup(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
-    FUN_00490460(param_1,in_ECX + 0x40);
+    Stream_ReadWString(param_1,in_ECX + 0x40);
   }
   return;
 }
@@ -691,7 +697,7 @@ void PixelStorm::Layer::vf02(undefined4 param_1,int param_2)
   
   thunk_FUN_0046df80(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
-    FUN_004904b0(param_1,in_ECX + 0x40);
+    Archive_WriteWString(param_1,in_ECX + 0x40);
   }
   return;
 }
@@ -717,7 +723,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100430,1);
     local_18[0] = vftable;
@@ -726,7 +732,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::Layer");
+  WString_Assign(L"PixelStorm::Layer");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01942bcc,0xb,0x74,0,&DAT_00f3f810);
@@ -737,7 +743,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -753,7 +759,7 @@ void PixelStorm::Layer::ctor_dtor(undefined4 param_1)
 {
   undefined4 *in_ECX;
   
-  FUN_006eb620(param_1);
+  Thunk_Forward0049bb60(param_1);
   *in_ECX = vftable;
   in_ECX[0x10] = 0;
   return;
@@ -774,7 +780,7 @@ void PixelStorm::Layer::ctor_dtor(void)
     LVar1 = InterlockedDecrement((LONG *)(in_ECX[0x10] + -4));
     if (LVar1 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(in_ECX[0x10] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(in_ECX[0x10] + -4,DAT_011e86d8);
     }
   }
   FUN_006eb640();
@@ -796,22 +802,24 @@ void PixelStorm::Layer::vf00(byte param_1)
     LVar1 = InterlockedDecrement((LONG *)(in_ECX[0x10] + -4));
     if (LVar1 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(in_ECX[0x10] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(in_ECX[0x10] + -4,DAT_011e86d8);
     }
   }
   FUN_006eb640();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
 
 
 
-// 006ba040  FUN_006ba040
+// 006ba040  Global_ReleaseObjectE
 
-void FUN_006ba040(void)
+/* AI name (med): Deletes global object at DAT_01941A84 if set */
+
+void Global_ReleaseObjectE(void)
 
 {
   if (DAT_01941a84 != (undefined4 *)0x0) {
@@ -876,6 +884,8 @@ uint PixelStorm::HighCapacityComponent::vf1D(void)
 
 // 006ba0e0  FUN_006ba0e0
 
+/* AI guess (low): Stub_ReturnOne - returns constant one */
+
 undefined1 FUN_006ba0e0(void)
 
 {
@@ -885,6 +895,8 @@ undefined1 FUN_006ba0e0(void)
 
 
 // 006ba0f0  FUN_006ba0f0
+
+/* AI guess (low): Table_GetEntryPtr - computes entry pointer from two fields and index */
 
 int FUN_006ba0f0(int param_1)
 
@@ -916,7 +928,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100438,1);
     local_18[0] = vftable;
@@ -925,7 +937,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::BakedComponent");
+  WString_Assign(L"PixelStorm::BakedComponent");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01279b98,0xb,0x88,0xb,&PTR_00f3f878);
@@ -936,7 +948,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -979,7 +991,7 @@ void PixelStorm::BakedComponent::ctor_dtor(void)
   ExceptionList = &local_c;
   *in_ECX = vftable;
   local_4 = 0;
-  thunk_FUN_00402cf0(uVar1);
+  TableRef_ReleaseEntry(uVar1);
   local_4 = 0xffffffff;
   Elemental::SortedPrimitive::ctor_dtor();
   ExceptionList = local_c;
@@ -1007,15 +1019,16 @@ void PixelStorm::BakedComponent::vf12(uint param_1,int param_2)
   
   iVar3 = param_1;
   if (*(short *)(in_ECX + 0x204) != 0) {
-    uVar5 = FUN_00504b30();
+    uVar5 = Table_LookupByHandle();
     iVar6 = FUN_0055fc70(param_1,param_2);
-    if ((((iVar6 != 0) && (iVar6 = FUN_005583f0(param_2), iVar6 != 0)) &&
-        (iVar7 = FUN_00552c00(param_1,0x11,in_ECX + 0xf0), iVar7 != 0)) &&
+    if ((((iVar6 != 0) && (iVar6 = Pool_AllocNextSlot0x38(param_2), iVar6 != 0)) &&
+        (iVar7 = Pool_AllocAndCopy64(param_1,0x11,in_ECX + 0xf0), iVar7 != 0)) &&
        (cVar4 = FUN_0055e760(param_1,iVar6), cVar4 != '\0')) {
-      FUN_00554150(param_1);
-      iVar7 = FUN_00560770(param_1,iVar6);
+      Obj_InitOnce(param_1);
+      iVar7 = Curve_ComputeSegmentParam(param_1,iVar6);
       uVar2 = **(undefined4 **)(iVar7 + 0x2c);
-      iVar8 = FUN_006ee8a0(*(undefined2 *)(in_ECX + 0x134),*(undefined2 *)(in_ECX + 0x204));
+      iVar8 = Array_ReserveAndAdvance
+                        (*(undefined2 *)(in_ECX + 0x134),*(undefined2 *)(in_ECX + 0x204));
       if ((-1 < iVar8) && (iVar6 = FUN_0055c970(iVar6,in_ECX,uVar5,iVar7,uVar2), iVar6 != 0)) {
         uVar1 = *(ushort *)(in_ECX + 0x206);
         param_2 = 0;
@@ -1038,9 +1051,9 @@ void PixelStorm::BakedComponent::vf12(uint param_1,int param_2)
             _Src = (void *)(*(int *)(in_ECX + 0xe0) + (uint)*(byte *)(in_ECX + 0x140) * 4);
           }
         }
-        FUN_00552ab0(iVar3,0x37,iVar8);
-        FUN_00552ab0(iVar3,0x38,param_2);
-        FUN_00554150(iVar3);
+        Slots_AddDwordEntry(iVar3,0x37,iVar8);
+        Slots_AddDwordEntry(iVar3,0x38,param_2);
+        Obj_InitOnce(iVar3);
       }
     }
   }
@@ -1059,16 +1072,18 @@ void PixelStorm::BakedComponent::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
 
 
 
-// 006ba520  FUN_006ba520
+// 006ba520  Obj_InitFromDescriptor
 
-void FUN_006ba520(int param_1)
+/* AI name (med): copies descriptor fields, resets defaults and buffers */
+
+void Obj_InitFromDescriptor(int param_1)
 
 {
   byte bVar1;
@@ -1090,7 +1105,7 @@ void FUN_006ba520(int param_1)
   *(byte *)(in_ECX + 0x141) = bVar2;
   *(ushort *)(in_ECX + 0x132) = (ushort)bVar1 * (ushort)bVar2;
   FUN_0049b540(param_1 + 0x50);
-  FUN_0047c770(param_1);
+  Handle_AssignNodeRef(param_1);
   *(undefined2 *)(in_ECX + 0x130) = *(undefined2 *)(param_1 + 0x60);
   *(undefined2 *)(in_ECX + 0x204) = 0;
   *(undefined4 *)(in_ECX + 0x180) = 1;
@@ -1156,14 +1171,16 @@ void FUN_006ba520(int param_1)
     uVar8 = *(undefined4 *)(in_ECX + 0xe0);
   }
                     /* WARNING: Subroutine does not return */
-  FUN_00466680(uVar8,DAT_011e86d8);
+  Mem_FreeOrRelease(uVar8,DAT_011e86d8);
 }
 
 
 
-// 006ba790  FUN_006ba790
+// 006ba790  Blend_DecayChannelTimers
 
-void FUN_006ba790(int param_1,float param_2)
+/* AI name (med): decrements per-channel timers, updates blend weights */
+
+void Blend_DecayChannelTimers(int param_1,float param_2)
 
 {
   float fVar1;
@@ -1238,9 +1255,11 @@ void FUN_006ba790(int param_1,float param_2)
 
 
 
-// 006ba9c0  FUN_006ba9c0
+// 006ba9c0  Table_GetEntryAddr
 
-undefined * FUN_006ba9c0(int param_1,int param_2)
+/* AI name (med): Returns table entry address from two indices */
+
+undefined * Table_GetEntryAddr(int param_1,int param_2)
 
 {
   return &DAT_01941ab0 + (param_2 + param_1 * 4) * 0x60;
@@ -1249,6 +1268,8 @@ undefined * FUN_006ba9c0(int param_1,int param_2)
 
 
 // 006ba9f0  FUN_006ba9f0
+
+/* AI guess (low): Unk_ProcessFloatParam - Float parameter processing, no callees */
 
 void FUN_006ba9f0(float param_1)
 
@@ -1294,9 +1315,11 @@ void FUN_006ba9f0(float param_1)
 
 
 
-// 006bab30  FUN_006bab30
+// 006bab30  Vec3_WithinTolerance
 
-undefined4 FUN_006bab30(float *param_1,float *param_2)
+/* AI name (med): Checks each component difference within tolerance */
+
+undefined4 Vec3_WithinTolerance(float *param_1,float *param_2)
 
 {
   float *in_ECX;
@@ -1313,14 +1336,16 @@ undefined4 FUN_006bab30(float *param_1,float *param_2)
 
 
 
-// 006bac80  FUN_006bac80
+// 006bac80  Global_ReleaseSlot941a90
 
-void FUN_006bac80(void)
+/* AI name (med): frees global buffer and releases global object */
+
+void Global_ReleaseSlot941a90(void)
 
 {
   if (DAT_01941aa0 != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(DAT_01941aa0,DAT_011e86d8);
+    Mem_FreeOrRelease(DAT_01941aa0,DAT_011e86d8);
   }
   if (DAT_01941a90 != (undefined4 *)0x0) {
     (**(code **)*DAT_01941a90)(1);
@@ -1332,6 +1357,8 @@ void FUN_006bac80(void)
 
 
 // 006bacf0  FUN_006bacf0
+
+/* AI guess (low): Slot_FindBestCandidate - picks slot by distance and value comparison */
 
 int FUN_006bacf0(int param_1,char param_2)
 
@@ -1378,6 +1405,8 @@ int FUN_006bacf0(int param_1,char param_2)
 
 // 006badc0  FUN_006badc0
 
+/* AI guess (low): Table_WriteRecord0x60 - Writes 0x60-byte record into global table */
+
 void FUN_006badc0(int param_1,undefined4 *param_2,int param_3,undefined4 *param_4,undefined4 param_5
                  )
 
@@ -1420,6 +1449,8 @@ void FUN_006badc0(int param_1,undefined4 *param_2,int param_3,undefined4 *param_
 
 // 006baef0  FUN_006baef0
 
+/* AI guess (low): Check_FourSlotConditions - checks four slots for conditions and totals */
+
 undefined4 FUN_006baef0(int param_1)
 
 {
@@ -1445,11 +1476,11 @@ undefined4 FUN_006baef0(int param_1)
     local_18 = *puVar2;
     local_14 = puVar2[2];
     fVar4 = (float)puVar2[-3] + fVar4;
-    iVar1 = FUN_00552560(param_1,(uVar3 & 0xffff) + 0x25,puVar2 + -6);
+    iVar1 = Pool_AllocSlotAndCopy(param_1,(uVar3 & 0xffff) + 0x25,puVar2 + -6);
     if (iVar1 == 0) {
       return 0;
     }
-    iVar1 = FUN_005525d0(param_1,(uVar3 & 0xffff) + 0x29,&local_20);
+    iVar1 = Table_AllocEntry16(param_1,(uVar3 & 0xffff) + 0x29,&local_20);
     if (iVar1 == 0) break;
     uVar3 = uVar3 + 1;
     puVar2 = puVar2 + 0x18;
@@ -1465,12 +1496,14 @@ undefined4 FUN_006baef0(int param_1)
 
 
 
-// 006baff0  thunk_FUN_00402cf0
+// 006baff0  TableRef_ReleaseEntry
 // (thunk/external - skipped)
 
-// 006bb000  FUN_006bb000
+// 006bb000  Registry_GetValueByKeyC
 
-undefined4 FUN_006bb000(void)
+/* AI name (med): Looks up key in table, returns stored value or zero */
+
+undefined4 Registry_GetValueByKeyC(void)
 
 {
   uint *in_ECX;
@@ -1483,27 +1516,14 @@ undefined4 FUN_006bb000(void)
 
 
 
-// 006bb060  thunk_FUN_00402cf0
+// 006bb060  TableRef_ReleaseEntry
 // (thunk/external - skipped)
 
-// 006bb070  FUN_006bb070
+// 006bb070  Table_LookupB_006bb070
 
-undefined4 FUN_006bb070(void)
+/* AI name (med): table lookup by id, returns mapped value */
 
-{
-  uint *in_ECX;
-  
-  if ((&DAT_011e8cf4)[(*in_ECX & 0xffff) * 2] == *in_ECX) {
-    return (&DAT_011e8cf0)[(*in_ECX & 0xffff) * 2];
-  }
-  return 0;
-}
-
-
-
-// 006bb0f0  FUN_006bb0f0
-
-undefined4 FUN_006bb0f0(void)
+undefined4 Table_LookupB_006bb070(void)
 
 {
   uint *in_ECX;
@@ -1516,12 +1536,31 @@ undefined4 FUN_006bb0f0(void)
 
 
 
-// 006bb150  thunk_FUN_00402cf0
+// 006bb0f0  Table_LookupIdValue_3
+
+/* AI name (med): Table lookup by low 16 bits of key */
+
+undefined4 Table_LookupIdValue_3(void)
+
+{
+  uint *in_ECX;
+  
+  if ((&DAT_011e8cf4)[(*in_ECX & 0xffff) * 2] == *in_ECX) {
+    return (&DAT_011e8cf0)[(*in_ECX & 0xffff) * 2];
+  }
+  return 0;
+}
+
+
+
+// 006bb150  TableRef_ReleaseEntry
 // (thunk/external - skipped)
 
-// 006bb160  FUN_006bb160
+// 006bb160  Registry_GetById
 
-undefined4 FUN_006bb160(void)
+/* AI name (high): looks up object by id in table */
+
+undefined4 Registry_GetById(void)
 
 {
   uint *in_ECX;
@@ -1534,12 +1573,14 @@ undefined4 FUN_006bb160(void)
 
 
 
-// 006bb1c0  thunk_FUN_00402cf0
+// 006bb1c0  TableRef_ReleaseEntry
 // (thunk/external - skipped)
 
-// 006bb1d0  FUN_006bb1d0
+// 006bb1d0  IdTable_GetValue_D
 
-undefined4 FUN_006bb1d0(void)
+/* AI name (med): Handle table lookup with generation check */
+
+undefined4 IdTable_GetValue_D(void)
 
 {
   uint *in_ECX;
@@ -1552,27 +1593,14 @@ undefined4 FUN_006bb1d0(void)
 
 
 
-// 006bb230  thunk_FUN_00402cf0
+// 006bb230  TableRef_ReleaseEntry
 // (thunk/external - skipped)
 
-// 006bb240  FUN_006bb240
+// 006bb240  Handle_ResolveAtOffset0
 
-undefined4 FUN_006bb240(void)
+/* AI name (med): Handle lookup by id at offset 0, object or null */
 
-{
-  uint *in_ECX;
-  
-  if ((&DAT_011e8cf4)[(*in_ECX & 0xffff) * 2] == *in_ECX) {
-    return (&DAT_011e8cf0)[(*in_ECX & 0xffff) * 2];
-  }
-  return 0;
-}
-
-
-
-// 006bb290  FUN_006bb290
-
-undefined4 FUN_006bb290(void)
+undefined4 Handle_ResolveAtOffset0(void)
 
 {
   uint *in_ECX;
@@ -1585,9 +1613,28 @@ undefined4 FUN_006bb290(void)
 
 
 
-// 006bb2e0  FUN_006bb2e0
+// 006bb290  Table_GetValueByWordKey3
 
-undefined4 FUN_006bb2e0(void)
+/* AI name (med): Keyed table lookup on word key at this */
+
+undefined4 Table_GetValueByWordKey3(void)
+
+{
+  uint *in_ECX;
+  
+  if ((&DAT_011e8cf4)[(*in_ECX & 0xffff) * 2] == *in_ECX) {
+    return (&DAT_011e8cf0)[(*in_ECX & 0xffff) * 2];
+  }
+  return 0;
+}
+
+
+
+// 006bb2e0  Handle_LookupObject2
+
+/* AI name (med): looks up object in handle table by id */
+
+undefined4 Handle_LookupObject2(void)
 
 {
   uint *in_ECX;
@@ -1602,6 +1649,8 @@ undefined4 FUN_006bb2e0(void)
 
 // 006bb330  FUN_006bb330
 
+/* AI guess (low): Class_GetValueIfBelowLimit - returns helper value when index below limit */
+
 undefined4 FUN_006bb330(int param_1)
 
 {
@@ -1609,7 +1658,7 @@ undefined4 FUN_006bb330(int param_1)
   int in_ECX;
   
   if (param_1 < *(int *)(in_ECX + 0x108)) {
-    uVar1 = FUN_004dbae0();
+    uVar1 = HandleTable_Resolve();
     return uVar1;
   }
   return 0;
@@ -1624,7 +1673,7 @@ void PixelStorm::Feedback::ctor_dtor(undefined4 param_1)
 {
   undefined4 *in_ECX;
   
-  FUN_0046e410(param_1);
+  Obj_SetField8(param_1);
   *in_ECX = vftable;
   in_ECX[4] = 0;
   in_ECX[5] = 0;
@@ -1743,26 +1792,28 @@ void PixelStorm::Feedback::ctor_dtor(void)
     (**(code **)(*(int *)(&DAT_011e8cf0)[(in_ECX[0x36] & 0xffff) * 2] + 0x1c))(uVar1);
   }
   local_4._0_1_ = 4;
-  thunk_FUN_00402cf0();
+  TableRef_ReleaseEntry();
   local_4._0_1_ = 3;
-  thunk_FUN_00402cf0();
+  TableRef_ReleaseEntry();
   local_4._0_1_ = 2;
-  thunk_FUN_00402cf0();
+  TableRef_ReleaseEntry();
   local_4._0_1_ = 1;
-  thunk_FUN_00402cf0();
+  TableRef_ReleaseEntry();
   local_4 = (uint)local_4._1_3_ << 8;
-  thunk_FUN_00402cf0();
+  TableRef_ReleaseEntry();
   local_4 = 0xffffffff;
-  FUN_0046dee0();
+  Pool_ReleaseSlotLocked();
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 006bb780  FUN_006bb780
+// 006bb780  Event_QueueHandleArgs
 
-void FUN_006bb780(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+/* AI name (med): validates handle then stores three args in new event */
+
+void Event_QueueHandleArgs(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   uint uVar1;
@@ -1772,7 +1823,7 @@ void FUN_006bb780(undefined4 param_1,undefined4 param_2,undefined4 param_3)
   uVar1 = *(uint *)(in_ECX + 0xd8) & 0xffff;
   if (((&DAT_011e8cf4)[uVar1 * 2] == *(int *)(in_ECX + 0xd8)) && ((&DAT_011e8cf0)[uVar1 * 2] != 0))
   {
-    iVar2 = FUN_006bb290();
+    iVar2 = Table_GetValueByWordKey3();
     *(undefined1 *)(iVar2 + 0x60) = 1;
     *(undefined4 *)(iVar2 + 0x70) = param_1;
     *(undefined4 *)(iVar2 + 0x74) = param_2;
@@ -1783,9 +1834,11 @@ void FUN_006bb780(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 006bb800  FUN_006bb800
+// 006bb800  Handle_QueueEventOnObject
 
-void FUN_006bb800(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+/* AI name (med): resolves handle, sets event flag and three params */
+
+void Handle_QueueEventOnObject(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   uint uVar1;
@@ -1795,7 +1848,7 @@ void FUN_006bb800(undefined4 param_1,undefined4 param_2,undefined4 param_3)
   uVar1 = *(uint *)(in_ECX + 0xd8) & 0xffff;
   if (((&DAT_011e8cf4)[uVar1 * 2] == *(int *)(in_ECX + 0xd8)) && ((&DAT_011e8cf0)[uVar1 * 2] != 0))
   {
-    iVar2 = FUN_006bb2e0();
+    iVar2 = Handle_LookupObject2();
     *(undefined1 *)(iVar2 + 0x60) = 1;
     *(undefined4 *)(iVar2 + 0x70) = param_1;
     *(undefined4 *)(iVar2 + 0x74) = param_2;
@@ -1807,6 +1860,8 @@ void FUN_006bb800(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 // 006bb880  FUN_006bb880
+
+/* AI guess (low): Physics_ApplyGroundForce - computes normal force vector, applies helper */
 
 void FUN_006bb880(undefined4 param_1,float *param_2,undefined4 param_3)
 
@@ -1850,6 +1905,8 @@ void FUN_006bb880(undefined4 param_1,float *param_2,undefined4 param_3)
 
 // 006bba60  FUN_006bba60
 
+/* AI guess (low): Handle_DispatchVfunc0xBC - validates handle, calls virtual slot 0xBC */
+
 void FUN_006bba60(int *param_1)
 
 {
@@ -1874,6 +1931,8 @@ void FUN_006bba60(int *param_1)
 
 // 006bbad0  FUN_006bbad0
 
+/* AI guess (low): Calc_ClampedBlendFactors - computes clamped blend factors from two sub-objects */
+
 uint FUN_006bbad0(float *param_1,float param_2,float param_3,float *param_4)
 
 {
@@ -1895,7 +1954,7 @@ uint FUN_006bbad0(float *param_1,float param_2,float param_3,float *param_4)
      ((fVar6 = param_2 / *(float *)(in_ECX + 0x3c), fVar6 <= 1.0 && (bVar2 = false, param_3 != 0.0))
      )) {
     *param_1 = fVar6;
-    fVar5 = (float10)FUN_004662a0();
+    fVar5 = (float10)Wrap_GetScaledValue();
     param_1[2] = (float)fVar5;
     fVar5 = (float10)(**(code **)(**(int **)(iVar1 + 0x40) + 0x2c))(param_1);
     *param_4 = (float)fVar5;
@@ -1915,7 +1974,7 @@ uint FUN_006bbad0(float *param_1,float param_2,float param_3,float *param_4)
       (fVar6 = param_2 / *(float *)(in_ECX + 0x40), fVar6 <= 1.0)) &&
      (bVar2 = false, param_3 != 0.0)) {
     *param_1 = fVar6;
-    fVar5 = (float10)FUN_004662a0();
+    fVar5 = (float10)Wrap_GetScaledValue();
     param_1[2] = (float)fVar5;
     fVar5 = (float10)(**(code **)(**(int **)(iVar1 + 0x44) + 0x2c))(param_1);
     *param_4 = (float)fVar5;
@@ -1932,9 +1991,11 @@ uint FUN_006bbad0(float *param_1,float param_2,float param_3,float *param_4)
 
 
 
-// 006bbcf0  FUN_006bbcf0
+// 006bbcf0  Anim_EvaluateCurveSet
 
-uint FUN_006bbcf0(float *param_1,float param_2,float *param_3)
+/* AI name (med): evaluates curves via handle, clamps output values */
+
+uint Anim_EvaluateCurveSet(float *param_1,float param_2,float *param_3)
 
 {
   int iVar1;
@@ -1957,7 +2018,7 @@ uint FUN_006bbcf0(float *param_1,float param_2,float *param_3)
      ((fVar7 = param_2 / *(float *)(in_ECX + 0x4c), fVar7 <= 1.0 &&
       (bVar2 = false, (float)param_3 != 0.0)))) {
     *param_1 = fVar7;
-    fVar5 = (float10)FUN_004662a0();
+    fVar5 = (float10)Wrap_GetScaledValue();
     param_1[2] = (float)fVar5;
     fVar5 = (float10)(**(code **)(**(int **)(iVar1 + 0x40) + 0x2c))(param_1);
     fVar7 = (float)fVar5;
@@ -1969,7 +2030,7 @@ uint FUN_006bbcf0(float *param_1,float param_2,float *param_3)
       fVar6 = fVar3;
     }
     *param_3 = fVar6;
-    fVar5 = (float10)FUN_004662a0();
+    fVar5 = (float10)Wrap_GetScaledValue();
     param_1[2] = (float)fVar5;
     fVar5 = (float10)(**(code **)(**(int **)(iVar1 + 0x44) + 0x2c))(param_1);
     fVar6 = (float)fVar5;
@@ -1981,7 +2042,7 @@ uint FUN_006bbcf0(float *param_1,float param_2,float *param_3)
       fVar7 = fVar3;
     }
     *param_3 = fVar7;
-    fVar5 = (float10)FUN_004662a0();
+    fVar5 = (float10)Wrap_GetScaledValue();
     param_1[2] = (float)fVar5;
     fVar5 = (float10)(**(code **)(**(int **)(iVar1 + 0x48) + 0x2c))(param_1);
     *param_3 = (float)fVar5;
@@ -1992,7 +2053,7 @@ uint FUN_006bbcf0(float *param_1,float param_2,float *param_3)
       fVar7 = fVar6;
     }
     *param_3 = fVar7;
-    fVar5 = (float10)FUN_004662a0();
+    fVar5 = (float10)Wrap_GetScaledValue();
     param_1[2] = (float)fVar5;
     fVar5 = (float10)(**(code **)(**(int **)(iVar1 + 0x4c) + 0x2c))(param_1);
     *in_stack_0000001c = (float)fVar5;
@@ -2014,6 +2075,9 @@ uint FUN_006bbcf0(float *param_1,float param_2,float *param_3)
 
 
 // 006bc000  FUN_006bc000
+
+/* AI guess (low): Anim_ApplyChannelsWeighted - Evaluates many channel values through vtable and
+   scales by weight */
 
 uint FUN_006bc000(float *param_1,float param_2,float param_3,undefined4 *param_4,int *param_5)
 
@@ -2040,35 +2104,35 @@ uint FUN_006bc000(float *param_1,float param_2,float param_3,undefined4 *param_4
      ((param_2 = param_2 / *(float *)(in_ECX + 0x54), param_2 <= 1.0 &&
       (uStack_1c = (float)(uint)(uint3)uStack_1c, param_3 != 0.0)))) {
     *param_1 = param_2;
-    FUN_004a0620();
+    Singleton_GetGlobalTable();
     param_1[1] = *(float *)(in_ECX + 0x9c);
-    fVar4 = (float10)FUN_004662a0();
+    fVar4 = (float10)Wrap_GetScaledValue();
     piVar2 = *(int **)(iVar1 + 0x40);
     param_1[2] = (float)fVar4;
     (**(code **)(*piVar2 + 0x2c))(param_1);
     param_1[1] = *(float *)(in_ECX + 0xa0);
-    fVar4 = (float10)FUN_004662a0();
+    fVar4 = (float10)Wrap_GetScaledValue();
     piVar2 = *(int **)(iVar1 + 0x44);
     param_1[2] = (float)fVar4;
     (**(code **)(*piVar2 + 0x2c))(param_1);
     param_1[1] = *(float *)(in_ECX + 0xa4);
-    fVar4 = (float10)FUN_004662a0();
+    fVar4 = (float10)Wrap_GetScaledValue();
     piVar2 = *(int **)(iVar1 + 0x48);
     param_1[2] = (float)fVar4;
     fVar4 = (float10)(**(code **)(*piVar2 + 0x2c))(param_1);
-    FUN_0049f800();
+    Static_GetInitBlock();
     param_1[1] = *(float *)(in_ECX + 0xa8);
-    fVar5 = (float10)FUN_004662a0();
+    fVar5 = (float10)Wrap_GetScaledValue();
     piVar2 = *(int **)(iVar1 + 0x4c);
     param_1[2] = (float)fVar5;
     (**(code **)(*piVar2 + 0x2c))(param_1);
     param_1[1] = *(float *)(in_ECX + 0xac);
-    fVar5 = (float10)FUN_004662a0();
+    fVar5 = (float10)Wrap_GetScaledValue();
     piVar2 = *(int **)(iVar1 + 0x50);
     param_1[2] = (float)fVar5;
     (**(code **)(*piVar2 + 0x2c))(param_1);
     param_1[1] = *(float *)(in_ECX + 0xb0);
-    fVar5 = (float10)FUN_004662a0();
+    fVar5 = (float10)Wrap_GetScaledValue();
     piVar2 = *(int **)(iVar1 + 0x54);
     param_1[2] = (float)fVar5;
     (**(code **)(*piVar2 + 0x2c))(param_1);
@@ -2078,37 +2142,37 @@ uint FUN_006bc000(float *param_1,float param_2,float param_3,undefined4 *param_4
       uStack_1c = *(float *)(in_ECX + 0x94) * uStack_1c;
     }
     param_1[1] = *(float *)(in_ECX + 0xb4);
-    fVar5 = (float10)FUN_004662a0();
+    fVar5 = (float10)Wrap_GetScaledValue();
     piVar2 = *(int **)(iVar1 + 0x58);
     param_1[2] = (float)fVar5;
     fVar5 = (float10)(**(code **)(*piVar2 + 0x2c))(param_1);
     *pfStack_4 = (float)fVar5;
     param_1[1] = *(float *)(in_ECX + 0xb8);
-    fVar5 = (float10)FUN_004662a0();
+    fVar5 = (float10)Wrap_GetScaledValue();
     piVar2 = *(int **)(iVar1 + 0x5c);
     param_1[2] = (float)fVar5;
     fVar5 = (float10)(**(code **)(*piVar2 + 0x2c))(param_1);
     pfStack_4[1] = (float)fVar5;
     param_1[1] = *(float *)(in_ECX + 0xbc);
-    fVar5 = (float10)FUN_004662a0();
+    fVar5 = (float10)Wrap_GetScaledValue();
     piVar2 = *(int **)(iVar1 + 0x60);
     param_1[2] = (float)fVar5;
     fVar5 = (float10)(**(code **)(*piVar2 + 0x2c))(param_1);
     pfStack_4[2] = (float)fVar5;
     param_1[1] = *(float *)(in_ECX + 0xc0);
-    fVar5 = (float10)FUN_004662a0();
+    fVar5 = (float10)Wrap_GetScaledValue();
     piVar2 = *(int **)(iVar1 + 100);
     param_1[2] = (float)fVar5;
     fVar5 = (float10)(**(code **)(*piVar2 + 0x2c))(param_1);
     *pfStack_c = (float)fVar5;
     param_1[1] = *(float *)(in_ECX + 0xc4);
-    fVar5 = (float10)FUN_004662a0();
+    fVar5 = (float10)Wrap_GetScaledValue();
     piVar2 = *(int **)(iVar1 + 0x68);
     param_1[2] = (float)fVar5;
     fVar5 = (float10)(**(code **)(*piVar2 + 0x2c))(param_1);
     pfStack_c[1] = (float)fVar5;
     param_1[1] = *(float *)(in_ECX + 200);
-    fVar5 = (float10)FUN_004662a0();
+    fVar5 = (float10)Wrap_GetScaledValue();
     piVar2 = *(int **)(iVar1 + 0x6c);
     param_1[2] = (float)fVar5;
     fVar5 = (float10)(**(code **)(*piVar2 + 0x2c))(param_1);
@@ -2144,7 +2208,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_0110043c,1);
     local_18[0] = vftable;
@@ -2153,7 +2217,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::Feedback");
+  WString_Assign(L"PixelStorm::Feedback");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01268cf0,0xb,0x65,7,&DAT_00f3f934);
@@ -2164,7 +2228,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -2183,7 +2247,7 @@ void PixelStorm::Feedback::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -2239,15 +2303,15 @@ void PixelStorm::Feedback::vf01(int *param_1,uint *param_2,int param_3)
     piVar3 = (int *)(in_ECX + 0x80);
     (**(code **)(*param_1 + 0x18))(piVar3,8);
     if ((*piVar1 != DAT_01277b08) || (*(int *)(in_ECX + 0x14) != DAT_01277b0c)) {
-      uVar4 = FUN_0049d0f0(piVar1,uVar2);
-      FUN_0047c770(uVar4);
+      uVar4 = Resource_LoadAndPublish(piVar1,uVar2);
+      Handle_AssignNodeRef(uVar4);
     }
     if ((*(int *)(in_ECX + 0x18) != DAT_01277b08) || (*(int *)(in_ECX + 0x1c) != DAT_01277b0c)) {
-      uVar4 = FUN_0049d0f0(in_ECX + 0x18,uVar2);
-      FUN_0047c770(uVar4);
+      uVar4 = Resource_LoadAndPublish(in_ECX + 0x18,uVar2);
+      Handle_AssignNodeRef(uVar4);
     }
     if ((*(int *)(in_ECX + 0x20) != DAT_01277b08) || (*(int *)(in_ECX + 0x24) != DAT_01277b0c)) {
-      iVar5 = FUN_0046e420(in_ECX + 0x20,uVar2,4,DAT_019420bc);
+      iVar5 = IO_ConstructStreamAndCall(in_ECX + 0x20,uVar2,4,DAT_019420bc);
       if (iVar5 == 0) {
         *(undefined4 *)(in_ECX + 0xd8) = 0;
       }
@@ -2256,16 +2320,16 @@ void PixelStorm::Feedback::vf01(int *param_1,uint *param_2,int param_3)
       }
     }
     if ((*(int *)(in_ECX + 0x28) != DAT_01277b08) || (*(int *)(in_ECX + 0x2c) != DAT_01277b0c)) {
-      uVar4 = FUN_0049d0f0(in_ECX + 0x28,uVar2);
-      FUN_0047c770(uVar4);
+      uVar4 = Resource_LoadAndPublish(in_ECX + 0x28,uVar2);
+      Handle_AssignNodeRef(uVar4);
     }
     if ((*(int *)(in_ECX + 0x60) != DAT_01277b08) || (*(int *)(in_ECX + 100) != DAT_01277b0c)) {
-      uVar4 = FUN_0049d0f0(in_ECX + 0x60,uVar2);
-      FUN_0047c770(uVar4);
+      uVar4 = Resource_LoadAndPublish(in_ECX + 0x60,uVar2);
+      Handle_AssignNodeRef(uVar4);
     }
     if ((*piVar3 != DAT_01277b08) || (*(int *)(in_ECX + 0x84) != DAT_01277b0c)) {
-      uVar2 = FUN_0049d0f0(piVar3,uVar2);
-      FUN_0047c770(uVar2);
+      uVar2 = Resource_LoadAndPublish(piVar3,uVar2);
+      Handle_AssignNodeRef(uVar2);
     }
     *(undefined4 *)(in_ECX + 0x88) = 0x3f800000;
   }
@@ -2277,6 +2341,7 @@ void PixelStorm::Feedback::vf01(int *param_1,uint *param_2,int param_3)
 // 006bc8e0  FUN_006bc8e0
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI guess (low): Unk_ProcessDispatchMany - Many helper calls, no clear purpose */
 
 uint FUN_006bc8e0(undefined4 param_1,undefined4 *param_2)
 
@@ -2322,7 +2387,7 @@ uint FUN_006bc8e0(undefined4 param_1,undefined4 *param_2)
   local_7c = DAT_012779a8;
   local_78 = DAT_012779ac;
   local_74 = DAT_012779b0;
-  FUN_006bb290();
+  Table_GetValueByWordKey3();
   FUN_004a0bd0(&local_70,param_1,&local_7c,0x38d1b717);
   if ((_DAT_012779a0 & 1) == 0) {
     _DAT_012779a0 = _DAT_012779a0 | 1;
@@ -2333,19 +2398,19 @@ uint FUN_006bc8e0(undefined4 param_1,undefined4 *param_2)
   local_64 = DAT_01277994;
   local_60 = DAT_01277998;
   local_5c = DAT_0127799c;
-  FUN_006bb2e0();
-  FUN_0049fc30(local_4c,param_1,&local_64,0x38d1b717);
+  Handle_LookupObject2();
+  Pose_InterpolateAngles(local_4c,param_1,&local_64,0x38d1b717);
   local_58 = 0x3c23d70a;
   local_54 = 0x3c23d70a;
   local_50 = 0x3c23d70a;
   if ((((ABS(local_70 - local_7c) <= 0.01) && (ABS(local_6c - local_78) <= 0.01)) &&
       (ABS(local_68 - local_74) <= 0.01)) &&
-     (cVar1 = FUN_006bab30(&local_64,&local_58), cVar1 != '\0')) {
-    uVar3 = FUN_005451f0();
-    FUN_00514b80(uVar3);
+     (cVar1 = Vec3_WithinTolerance(&local_64,&local_58), cVar1 != '\0')) {
+    uVar3 = Mat3x4_GetIdentitySingleton();
+    Mat3x4_CopyFromBlock(uVar3);
     return 0;
   }
-  FUN_004f11a0(local_4c);
+  Mat3_SetFromEulerAngles(local_4c);
   *param_2 = local_40;
   param_2[1] = local_3c;
   param_2[2] = local_38;
@@ -2424,7 +2489,7 @@ bool std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 param_2,float param
   undefined4 local_40;
   
   if (DAT_01941aa0 == (float *)0x0) {
-    pfVar16 = (float *)FUN_004665d0(0x30,DAT_011e86d8);
+    pfVar16 = (float *)Mem_AllocWithTlsHeap(0x30,DAT_011e86d8);
     if (pfVar16 == (float *)0x0) {
       std::exception::exception((exception *)local_68,&PTR_s_bad_allocation_0110043c,1);
       local_68[0] = vftable;
@@ -2531,7 +2596,7 @@ bool std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 param_2,float param
     fStack_70 = (float)fVar17 * fStack_70;
     fVar17 = (float10)_CIsin();
     fStack_6c = (float)fVar17 * fStack_6c;
-    FUN_004f11a0(&local_74);
+    Mat3_SetFromEulerAngles(&local_74);
     fVar6 = *DAT_01941aa0;
     fVar7 = DAT_01941aa0[1];
     fVar8 = DAT_01941aa0[2];
@@ -2552,7 +2617,7 @@ bool std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 param_2,float param
     ;
     local_84 = DAT_01941aa0[10] * local_dc + DAT_01941aa0[9] * local_e8 +
                DAT_01941aa0[0xb] * fStack_d0 + fStack_b4;
-    thunk_FUN_00402910(&local_b0);
+    Mat3x4_CopyFrom(&local_b0);
   }
   return !bVar14;
 }
@@ -2562,6 +2627,8 @@ bool std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 param_2,float param
 // 006bd6e0  FUN_006bd6e0
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI guess (low): Orient_UpdateFromVector - Normalizes direction vector, updates orientation fields
+    */
 
 void FUN_006bd6e0(float param_1,float *param_2)
 
@@ -2641,7 +2708,7 @@ void FUN_006bd6e0(float param_1,float *param_2)
       *(undefined4 *)(in_ECX + 0x34) = *(undefined4 *)(in_ECX + 0x8c);
     }
     else {
-      uVar3 = FUN_00487f60();
+      uVar3 = Rand_NextWord();
       uVar3 = uVar3 & 0x80000001;
       if ((int)uVar3 < 0) {
         uVar3 = (uVar3 - 1 | 0xfffffffe) + 1;
@@ -2653,12 +2720,12 @@ void FUN_006bd6e0(float param_1,float *param_2)
     *(float *)(in_ECX + 0x38) = fVar7;
   }
 LAB_006bd9fb:
-  uVar2 = FUN_00487f60();
+  uVar2 = Rand_NextWord();
   *(float *)(in_ECX + 0x98) = (float)uVar2 * DAT_0126e4b8;
   pfVar6 = (float *)(in_ECX + 0x9c);
   iVar5 = 0xc;
   do {
-    uVar2 = FUN_00487f60();
+    uVar2 = Rand_NextWord();
     *pfVar6 = (float)uVar2 * DAT_0126e4b8;
     pfVar6 = pfVar6 + 1;
     iVar5 = iVar5 + -1;
@@ -2697,7 +2764,7 @@ LAB_006bd9fb:
     local_18 = 0;
     local_14 = 0;
     FUN_005294e0(&local_6c,2,1,0);
-    FUN_005cd520(&local_40);
+    Mat3_ToEulerAngles(&local_40);
     uVar3 = *(uint *)(in_ECX + 0xd8) & 0xffff;
     iVar5 = (&DAT_011e8cf0)[uVar3 * 2];
     if (((&DAT_011e8cf4)[uVar3 * 2] == *(int *)(in_ECX + 0xd8)) && (iVar5 != 0)) {
@@ -2720,6 +2787,8 @@ LAB_006bd9fb:
 // 006bdcf0  FUN_006bdcf0
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI guess (low): Actor_UpdateMovementStep - Movement step with timers, trace results and vfunc
+   calls */
 
 bool FUN_006bdcf0(float param_1,float param_2,float param_3,int *param_4,char param_5)
 
@@ -2768,7 +2837,7 @@ bool FUN_006bdcf0(float param_1,float param_2,float param_3,int *param_4,char pa
     else {
       *(float *)(in_ECX + 0x78) = fVar7;
       if (0 < param_4[0x42]) {
-        piVar3 = (int *)FUN_004dbae0();
+        piVar3 = (int *)HandleTable_Resolve();
         if (piVar3 != (int *)0x0) {
           (**(code **)(*piVar3 + 0xc0))();
         }
@@ -2784,7 +2853,7 @@ bool FUN_006bdcf0(float param_1,float param_2,float param_3,int *param_4,char pa
   if ((cVar2 != '\0') && (bVar1 = false, param_3 != 0.0)) {
     (**(code **)(*param_4 + 0x90))(uStack_bc,uStack_c0);
   }
-  puVar4 = (undefined8 *)FUN_005451f0();
+  puVar4 = (undefined8 *)Mat3x4_GetIdentitySingleton();
   uStack_80 = *puVar4;
   uStack_78 = puVar4[1];
   uStack_70 = puVar4[2];
@@ -2875,7 +2944,8 @@ bool FUN_006bdcf0(float param_1,float param_2,float param_3,int *param_4,char pa
     }
     (*pcVar5)(2,fVar7,param_2,param_2);
   }
-  cVar2 = FUN_006bbcf0(local_50,param_2,param_3,&uStack_84,&uStack_88,&uStack_c0,&uStack_bc);
+  cVar2 = Anim_EvaluateCurveSet
+                    (local_50,param_2,param_3,&uStack_84,&uStack_88,&uStack_c0,&uStack_bc);
   if ((cVar2 != '\0') && (bVar1 = false, param_3 != 0.0)) {
     (**(code **)(*param_4 + 0x98))(uStack_84,uStack_88,uStack_c0,uStack_bc);
   }
@@ -2884,9 +2954,11 @@ bool FUN_006bdcf0(float param_1,float param_2,float param_3,int *param_4,char pa
 
 
 
-// 006be210  FUN_006be210
+// 006be210  Global_ReleaseSingleton
 
-void FUN_006be210(void)
+/* AI name (med): releases global holder then nulls it */
+
+void Global_ReleaseSingleton(void)
 
 {
   if (DAT_019420b0 != (undefined4 *)0x0) {
@@ -2926,9 +2998,11 @@ void PixelStorm::RumbleTemplate::ctor_dtor(void)
 
 
 
-// 006be320  FUN_006be320
+// 006be320  Singleton_Destroy5
 
-void FUN_006be320(void)
+/* AI name (med): Calls virtual dtor on global object then nulls it */
+
+void Singleton_Destroy5(void)
 
 {
   if (DAT_019420b4 != (undefined4 *)0x0) {
@@ -2980,9 +3054,11 @@ void PixelStorm::ScreenShakeTemplate::ctor_dtor(void)
 
 
 
-// 006be4d0  FUN_006be4d0
+// 006be4d0  Global_ReleaseObject_006be4d0
 
-void FUN_006be4d0(void)
+/* AI name (med): releases global object and clears pointer */
+
+void Global_ReleaseObject_006be4d0(void)
 
 {
   if (DAT_019420b8 != (undefined4 *)0x0) {
@@ -3026,6 +3102,8 @@ void PixelStorm::StickMoveTemplate::ctor_dtor(void)
 
 // 006be600  FUN_006be600
 
+/* AI guess (low): Global_ReleaseSlot19420bc - Calls release on global slot and nulls it */
+
 void FUN_006be600(void)
 
 {
@@ -3038,9 +3116,11 @@ void FUN_006be600(void)
 
 
 
-// 006be630  FUN_006be630
+// 006be630  Global_ReleaseDtor_4
 
-void FUN_006be630(void)
+/* AI name (med): calls global object vtable dtor then nulls pointer */
+
+void Global_ReleaseDtor_4(void)
 
 {
   if (DAT_019420c0 != (undefined4 *)0x0) {
@@ -3062,7 +3142,7 @@ void PixelStorm::RumbleTemplate::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -3080,11 +3160,11 @@ void PixelStorm::RumbleTemplate::vf01(undefined4 param_1,undefined4 param_2,int 
   
   iVar2 = param_3;
   uVar1 = FUN_0048dec0(param_2,DAT_019420b0);
-  FUN_0049b0e0(param_1,uVar1,iVar2);
+  Resource_LoadStreamPos(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0x40) = uVar1;
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0x44) = uVar1;
   }
   return;
@@ -3099,8 +3179,8 @@ void PixelStorm::RumbleTemplate::vf02(undefined4 param_1,int param_2)
 {
   thunk_FUN_0046df80(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
   }
   return;
 }
@@ -3117,7 +3197,7 @@ void PixelStorm::ScreenShakeTemplate::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -3135,31 +3215,31 @@ void PixelStorm::ScreenShakeTemplate::vf01(undefined4 param_1,undefined4 param_2
   
   iVar2 = param_3;
   uVar1 = FUN_0048dec0(param_2,DAT_019420b4);
-  FUN_0049b0e0(param_1,uVar1,iVar2);
+  Resource_LoadStreamPos(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0x40) = uVar1;
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0x44) = uVar1;
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0x48) = uVar1;
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0x4c) = uVar1;
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0x50) = uVar1;
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0x54) = uVar1;
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0x58) = uVar1;
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0x5c) = uVar1;
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0x60) = uVar1;
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 100) = uVar1;
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0x68) = uVar1;
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0x6c) = uVar1;
   }
   return;
@@ -3174,18 +3254,18 @@ void PixelStorm::ScreenShakeTemplate::vf02(undefined4 param_1,int param_2)
 {
   thunk_FUN_0046df80(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
   }
   return;
 }
@@ -3202,7 +3282,7 @@ void PixelStorm::StickMoveTemplate::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -3220,15 +3300,15 @@ void PixelStorm::StickMoveTemplate::vf01(undefined4 param_1,undefined4 param_2,i
   
   iVar2 = param_3;
   uVar1 = FUN_0048dec0(param_2,DAT_019420b8);
-  FUN_0049b0e0(param_1,uVar1,iVar2);
+  Resource_LoadStreamPos(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0x40) = uVar1;
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0x44) = uVar1;
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0x48) = uVar1;
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0x4c) = uVar1;
   }
   return;
@@ -3243,10 +3323,10 @@ void PixelStorm::StickMoveTemplate::vf02(undefined4 param_1,int param_2)
 {
   thunk_FUN_0046df80(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
   }
   return;
 }
@@ -3264,7 +3344,7 @@ void PixelStorm::DirectionalHitTemplate::vf00(byte param_1)
   FUN_0049bbb0();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -3290,7 +3370,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100464,1);
     local_18[0] = vftable;
@@ -3299,7 +3379,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::RumbleTemplate");
+  WString_Assign(L"PixelStorm::RumbleTemplate");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01277960,0xb,0x69,0,&DAT_00f3f9e0);
@@ -3310,7 +3390,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -3338,7 +3418,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100464,1);
     local_18[0] = vftable;
@@ -3347,7 +3427,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::ScreenShakeTemplate");
+  WString_Assign(L"PixelStorm::ScreenShakeTemplate");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01277960,0xb,0x6b,1,&DAT_00f3f9e4);
@@ -3358,7 +3438,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -3386,7 +3466,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100464,1);
     local_18[0] = vftable;
@@ -3395,7 +3475,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::StickMoveTemplate");
+  WString_Assign(L"PixelStorm::StickMoveTemplate");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01277960,0xb,0x6a,0,&DAT_00f3f9e8);
@@ -3406,7 +3486,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -3428,14 +3508,14 @@ void PixelStorm::CameraSpringTemplate::vf01(undefined4 param_1,undefined4 param_
   uVar1 = FUN_0048dec0(param_2,DAT_019420bc);
   FUN_0046d8a0(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
-    iVar2 = FUN_0046dfc0(param_1,param_3,4,DAT_012779a4);
+    iVar2 = Serial_CreateObjectFromClass(param_1,param_3,4,DAT_012779a4);
     if (iVar2 == 0) {
       *(undefined4 *)(in_ECX + 0xc) = 0;
     }
     else {
       *(undefined4 *)(in_ECX + 0xc) = *(undefined4 *)(iVar2 + 4);
     }
-    iVar2 = FUN_0046dfc0(param_1,param_3,4,DAT_01277990);
+    iVar2 = Serial_CreateObjectFromClass(param_1,param_3,4,DAT_01277990);
     if (iVar2 != 0) {
       *(undefined4 *)(in_ECX + 0x10) = *(undefined4 *)(iVar2 + 4);
       return;
@@ -3457,13 +3537,13 @@ void PixelStorm::CameraSpringTemplate::vf02(undefined4 param_1,int param_2)
   
   FUN_0046df80(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
-    iVar1 = FUN_006bb290();
-    iVar2 = FUN_006bb2e0();
+    iVar1 = Table_GetValueByWordKey3();
+    iVar2 = Handle_LookupObject2();
     if (iVar1 != 0) {
-      FUN_0046e150(param_1,param_2);
+      Serialize_WriteRange(param_1,param_2);
     }
     if (iVar2 != 0) {
-      FUN_0046e150(param_1,param_2);
+      Serialize_WriteRange(param_1,param_2);
     }
   }
   return;
@@ -3501,7 +3581,7 @@ void PixelStorm::CameraSpringTemplate::ctor_dtor(void)
   }
   (**(code **)(*piVar2 + 0x1c))();
   local_4 = 0xffffffff;
-  FUN_0046dee0();
+  Pool_ReleaseSlotLocked();
   ExceptionList = local_c;
   return;
 }
@@ -3559,7 +3639,7 @@ void PixelStorm::DirectionalHitTemplate::vf01(int *param_1,uint *param_2,int par
   
   iVar2 = param_3;
   uVar1 = FUN_0048dec0(param_2,DAT_019420c0);
-  FUN_0049b0e0(param_1,uVar1,iVar2);
+  Resource_LoadStreamPos(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x40,0x10);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x50,4);
@@ -3611,7 +3691,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100464,1);
     local_18[0] = vftable;
@@ -3620,7 +3700,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::CameraSpringTemplate");
+  WString_Assign(L"PixelStorm::CameraSpringTemplate");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01268cf0,0xb,0x6d,0,&DAT_00f3f9ec);
@@ -3631,7 +3711,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -3650,7 +3730,7 @@ void PixelStorm::CameraSpringTemplate::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -3676,7 +3756,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100464,1);
     local_18[0] = vftable;
@@ -3685,7 +3765,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::DirectionalHitTemplate");
+  WString_Assign(L"PixelStorm::DirectionalHitTemplate");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01277960,0xb,0x72,2,&DAT_00f3f9f0);
@@ -3696,7 +3776,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -3705,9 +3785,11 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 006bf610  FUN_006bf610
+// 006bf610  Global_ReleaseInstanceD
 
-void FUN_006bf610(void)
+/* AI name (med): releases global object via virtual deleter */
+
+void Global_ReleaseInstanceD(void)
 
 {
   if (DAT_01942104 != (undefined4 *)0x0) {
@@ -3720,6 +3802,8 @@ void FUN_006bf610(void)
 
 
 // 006bf7f0  FUN_006bf7f0
+
+/* AI guess (low): Ctx_FindMatchingOutput - Searches sub-entries matching id, outputs pair */
 
 void FUN_006bf7f0(undefined4 *param_1,uint param_2,char param_3)
 
@@ -3769,9 +3853,11 @@ void FUN_006bf7f0(undefined4 *param_1,uint param_2,char param_3)
 
 
 
-// 006bf8c0  FUN_006bf8c0
+// 006bf8c0  Packet_FillFromState
 
-void FUN_006bf8c0(uint param_1,char param_2,char param_3,int param_4)
+/* AI name (med): fills packet fields with refcounted state */
+
+void Packet_FillFromState(uint param_1,char param_2,char param_3,int param_4)
 
 {
   bool bVar1;
@@ -3794,7 +3880,7 @@ void FUN_006bf8c0(uint param_1,char param_2,char param_3,int param_4)
   if ((*(int *)(param_4 + 0x10) != 0) &&
      (LVar6 = InterlockedDecrement((LONG *)(*(int *)(param_4 + 0x10) + -4)), LVar6 == 0)) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*(int *)(param_4 + 0x10) + -4,DAT_011e86d8);
+    Mem_FreeOrRelease(*(int *)(param_4 + 0x10) + -4,DAT_011e86d8);
   }
   iVar11 = *(int *)(in_ECX + 0x9c);
   *(int *)(param_4 + 0x10) = iVar11;
@@ -3863,13 +3949,13 @@ void FUN_006bf8c0(uint param_1,char param_2,char param_3,int param_4)
               bVar3 = true;
               *(undefined4 *)(param_4 + 0xc) = *(undefined4 *)(pcVar12 + 0xc);
             }
-            if (((pcVar12[1] != '\0') || (cVar5 = FUN_00466dc0(), cVar5 == '\0')) && (!bVar1)) {
+            if (((pcVar12[1] != '\0') || (cVar5 = Str_IsBlankWide(), cVar5 == '\0')) && (!bVar1)) {
               bVar1 = true;
               if ((*(int *)(param_4 + 0x10) != 0) &&
                  (LVar6 = InterlockedDecrement((LONG *)(*(int *)(param_4 + 0x10) + -4)), LVar6 == 0)
                  ) {
                     /* WARNING: Subroutine does not return */
-                FUN_00466680(*(int *)(param_4 + 0x10) + -4,DAT_011e86d8);
+                Mem_FreeOrRelease(*(int *)(param_4 + 0x10) + -4,DAT_011e86d8);
               }
               iVar8 = *(int *)(pcVar12 + 0x10);
               *(int *)(param_4 + 0x10) = iVar8;
@@ -3907,9 +3993,11 @@ void FUN_006bf8c0(uint param_1,char param_2,char param_3,int param_4)
 
 
 
-// 006bfce0  FUN_006bfce0
+// 006bfce0  Vec4_Resize
 
-int * FUN_006bfce0(int *param_1)
+/* AI name (med): resizes four-byte element vector */
+
+int * Vec4_Resize(int *param_1)
 
 {
   uint uVar1;
@@ -3923,7 +4011,7 @@ int * FUN_006bfce0(int *param_1)
   if (unaff_EBX != unaff_retaddr[1]) {
     if ((int)unaff_EBX < 1) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*unaff_retaddr,DAT_011e86d8);
+      Mem_FreeOrRelease(*unaff_retaddr,DAT_011e86d8);
     }
     iVar3 = std::bad_alloc::ctor_dtor
                       (-(uint)((int)((ulonglong)unaff_EBX * 4 >> 0x20) != 0) |
@@ -3938,7 +4026,7 @@ int * FUN_006bfce0(int *param_1)
         uVar1 = uVar1 - 1;
       }
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*unaff_retaddr,DAT_011e86d8);
+      Mem_FreeOrRelease(*unaff_retaddr,DAT_011e86d8);
     }
     *unaff_retaddr = iVar3;
     unaff_retaddr[1] = unaff_EBX;
@@ -3951,9 +4039,11 @@ int * FUN_006bfce0(int *param_1)
 
 
 
-// 006bfda0  FUN_006bfda0
+// 006bfda0  Archive_WriteIntArray
 
-int * FUN_006bfda0(int *param_1,int *param_2)
+/* AI name (med): Writes count then ints via vtable serializer */
+
+int * Archive_WriteIntArray(int *param_1,int *param_2)
 
 {
   int *piVar1;
@@ -3976,45 +4066,49 @@ int * FUN_006bfda0(int *param_1,int *param_2)
 
 
 
-// 006bfe90  FUN_006bfe90
+// 006bfe90  Obj_VectorScalarDelete
 
-void * FUN_006bfe90(byte param_1)
+/* AI name (high): destroys vector elements then optionally frees self */
+
+void * Obj_VectorScalarDelete(byte param_1)
 
 {
   LONG LVar1;
   void *in_ECX;
   
   if ((param_1 & 2) != 0) {
-    _eh_vector_destructor_iterator_(in_ECX,0x30,*(int *)((int)in_ECX + -4),FUN_006a93a0);
+    _eh_vector_destructor_iterator_(in_ECX,0x30,*(int *)((int)in_ECX + -4),Class_ReleaseOwnedPair);
     if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680((void *)((int)in_ECX + -4),DAT_011e86d8);
+      Mem_FreeOrRelease((void *)((int)in_ECX + -4),DAT_011e86d8);
     }
     return (void *)((int)in_ECX + -4);
   }
   if (*(int *)((int)in_ECX + 0x28) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*(int *)((int)in_ECX + 0x28),DAT_011e86d8);
+    Mem_FreeOrRelease(*(int *)((int)in_ECX + 0x28),DAT_011e86d8);
   }
   if (*(int *)((int)in_ECX + 0x10) != 0) {
     LVar1 = InterlockedDecrement((LONG *)(*(int *)((int)in_ECX + 0x10) + -4));
     if (LVar1 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(*(int *)((int)in_ECX + 0x10) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(*(int *)((int)in_ECX + 0x10) + -4,DAT_011e86d8);
     }
   }
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return in_ECX;
 }
 
 
 
-// 006bffe0  FUN_006bffe0
+// 006bffe0  Archive_SerializeFields
 
-int * FUN_006bffe0(int *param_1,int param_2)
+/* AI name (med): serializes fields via vtable 0x18 reads and helpers */
+
+int * Archive_SerializeFields(int *param_1,int param_2)
 
 {
   (**(code **)(*param_1 + 0x18))(param_2,1);
@@ -4022,10 +4116,10 @@ int * FUN_006bffe0(int *param_1,int param_2)
   (**(code **)(*param_1 + 0x18))(param_2 + 2,1);
   (**(code **)(*param_1 + 0x18))(param_2 + 3,1);
   (**(code **)(*param_1 + 0x18))(param_2 + 8,8);
-  FUN_00490460(param_1,param_2 + 0x10);
+  Stream_ReadWString(param_1,param_2 + 0x10);
   (**(code **)(*param_1 + 0x18))(param_2 + 0x18,8);
   (**(code **)(*param_1 + 0x18))(param_2 + 0x20,8);
-  FUN_006bfce0(param_1,param_2 + 0x28);
+  Vec4_Resize(param_1,param_2 + 0x28);
   return param_1;
 }
 
@@ -4042,7 +4136,7 @@ void Elemental::Ghost::vf03(void)
   
   (*in_EDX)(unaff_EDI + 0x18);
   (**(code **)(*unaff_ESI + 0x18))(unaff_EDI + 0x20,8);
-  FUN_006bfce0();
+  Vec4_Resize();
   return;
 }
 
@@ -4050,10 +4144,12 @@ void Elemental::Ghost::vf03(void)
 
 // 006c0061  FUN_006c0061
 
+/* AI guess (low): Wrap_UpdateBfce0 - Tiny wrapper calling unnamed update helper */
+
 void FUN_006c0061(void)
 
 {
-  FUN_006bfce0();
+  Vec4_Resize();
   return;
 }
 
@@ -4069,18 +4165,20 @@ int * sr::SightCaster::vf05(int *param_1,int param_2)
   (**(code **)(*param_1 + 0x1c))(param_2 + 2,1);
   (**(code **)(*param_1 + 0x1c))(param_2 + 3,1);
   (**(code **)(*param_1 + 0x1c))(param_2 + 8,8);
-  FUN_004904b0(param_1,param_2 + 0x10);
+  Archive_WriteWString(param_1,param_2 + 0x10);
   (**(code **)(*param_1 + 0x1c))(param_2 + 0x18,8);
   (**(code **)(*param_1 + 0x1c))(param_2 + 0x20,8);
-  FUN_006bfda0(param_1,param_2 + 0x28);
+  Archive_WriteIntArray(param_1,param_2 + 0x28);
   return param_1;
 }
 
 
 
-// 006c0100  FUN_006c0100
+// 006c0100  Vec30_Destroy
 
-void FUN_006c0100(void)
+/* AI name (med): destroys 0x30-byte elements and frees */
+
+void Vec30_Destroy(void)
 
 {
   void *pvVar1;
@@ -4088,9 +4186,9 @@ void FUN_006c0100(void)
   
   pvVar1 = (void *)*in_ECX;
   if (pvVar1 != (void *)0x0) {
-    _eh_vector_destructor_iterator_(pvVar1,0x30,*(int *)((int)pvVar1 + -4),FUN_006a93a0);
+    _eh_vector_destructor_iterator_(pvVar1,0x30,*(int *)((int)pvVar1 + -4),Class_ReleaseOwnedPair);
                     /* WARNING: Subroutine does not return */
-    FUN_00466680((int)pvVar1 + -4,DAT_011e86d8);
+    Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
   }
   return;
 }
@@ -4123,22 +4221,22 @@ void PixelStorm::EventModel::ctor_dtor(void)
   pvVar1 = (void *)in_ECX[0x31];
   local_4 = CONCAT31(local_4._1_3_,2);
   if (pvVar1 != (void *)0x0) {
-    _eh_vector_destructor_iterator_(pvVar1,0x30,*(int *)((int)pvVar1 + -4),FUN_006a93a0);
+    _eh_vector_destructor_iterator_(pvVar1,0x30,*(int *)((int)pvVar1 + -4),Class_ReleaseOwnedPair);
                     /* WARNING: Subroutine does not return */
-    FUN_00466680((int)pvVar1 + -4,DAT_011e86d8);
+    Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
   }
   pvVar1 = (void *)in_ECX[0x2f];
   local_4 = CONCAT31(local_4._1_3_,1);
   if (pvVar1 != (void *)0x0) {
-    _eh_vector_destructor_iterator_(pvVar1,0x30,*(int *)((int)pvVar1 + -4),FUN_006a93a0);
+    _eh_vector_destructor_iterator_(pvVar1,0x30,*(int *)((int)pvVar1 + -4),Class_ReleaseOwnedPair);
                     /* WARNING: Subroutine does not return */
-    FUN_00466680((int)pvVar1 + -4,DAT_011e86d8);
+    Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
   }
   if (in_ECX[0x27] != 0) {
     LVar3 = InterlockedDecrement((LONG *)(in_ECX[0x27] + -4));
     if (LVar3 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(in_ECX[0x27] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(in_ECX[0x27] + -4,DAT_011e86d8);
     }
   }
   local_4 = 0xffffffff;
@@ -4159,7 +4257,7 @@ void PixelStorm::EventModel::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -4230,9 +4328,11 @@ void PixelStorm::EventModel::ctor_dtor(undefined4 param_1)
 
 
 
-// 006c04f0  FUN_006c04f0
+// 006c04f0  Archive_ReadSightCasterList
 
-int * FUN_006c04f0(int *param_1,int *param_2)
+/* AI name (med): reads count then loads elements stride 0x30 */
+
+int * Archive_ReadSightCasterList(int *param_1,int *param_2)
 
 {
   int *piVar1;
@@ -4257,9 +4357,11 @@ int * FUN_006c04f0(int *param_1,int *param_2)
 
 
 
-// 006c0560  FUN_006c0560
+// 006c0560  Obj_CopyAssignWithArray
 
-void FUN_006c0560(undefined1 *param_1)
+/* AI name (med): Copy-assigns fields, refcounted string and int array */
+
+void Obj_CopyAssignWithArray(undefined1 *param_1)
 
 {
   int *piVar1;
@@ -4278,7 +4380,7 @@ void FUN_006c0560(undefined1 *param_1)
   if ((*(int *)(in_ECX + 0x10) != 0) &&
      (LVar4 = InterlockedDecrement((LONG *)(*(int *)(in_ECX + 0x10) + -4)), LVar4 == 0)) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*(int *)(in_ECX + 0x10) + -4,DAT_011e86d8);
+    Mem_FreeOrRelease(*(int *)(in_ECX + 0x10) + -4,DAT_011e86d8);
   }
   iVar2 = *(int *)(param_1 + 0x10);
   *(int *)(in_ECX + 0x10) = iVar2;
@@ -4295,7 +4397,7 @@ void FUN_006c0560(undefined1 *param_1)
     if ((int)uVar3 < 1) {
       if (*piVar1 != 0) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*piVar1,DAT_011e86d8);
+        Mem_FreeOrRelease(*piVar1,DAT_011e86d8);
       }
     }
     else {
@@ -4303,7 +4405,7 @@ void FUN_006c0560(undefined1 *param_1)
       if (uVar3 != *(uint *)(in_ECX + 0x2c)) {
         if (*piVar1 != 0) {
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(*piVar1,DAT_011e86d8);
+          Mem_FreeOrRelease(*piVar1,DAT_011e86d8);
         }
         *(uint *)(in_ECX + 0x2c) = uVar3;
         iVar5 = std::bad_alloc::ctor_dtor
@@ -4342,7 +4444,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  local_24[2] = FUN_004665d0(0x28,DAT_012768f0);
+  local_24[2] = Mem_AllocWithTlsHeap(0x28,DAT_012768f0);
   if (local_24[2] == 0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_0110054c,1);
     local_18[0] = vftable;
@@ -4350,7 +4452,7 @@ void std::bad_alloc::ctor_dtor(void)
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
   local_4 = 0;
-  FUN_00467320(L"PixelStorm::Event::Model");
+  WString_Assign(L"PixelStorm::Event::Model");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   DAT_01942104 = Adept::EntityModelClassData::ctor_dtor
@@ -4360,7 +4462,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar1 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar1 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -4393,13 +4495,13 @@ void PixelStorm::EventModel::vf02(int *param_1,int param_2)
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0xac,4);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0xb4,4);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0xb0,4);
-    FUN_006c04f0(param_1,in_ECX + 0xbc);
-    FUN_006c04f0(param_1,in_ECX + 0xc4);
+    Archive_ReadSightCasterList(param_1,in_ECX + 0xbc);
+    Archive_ReadSightCasterList(param_1,in_ECX + 0xc4);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0xcc,4);
-    FUN_006abf30(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0xd8,8);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0xa0,8);
-    FUN_004904b0(param_1,in_ECX + 0x9c);
+    Archive_WriteWString(param_1,in_ECX + 0x9c);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0xb8,1);
   }
   return;
@@ -4407,9 +4509,11 @@ void PixelStorm::EventModel::vf02(int *param_1,int param_2)
 
 
 
-// 006c0a20  FUN_006c0a20
+// 006c0a20  Vec_ResizeStride48
 
-int * FUN_006c0a20(int *param_1)
+/* AI name (med): resizes 0x30-byte element array */
+
+int * Vec_ResizeStride48(int *param_1)
 
 {
   void *pvVar1;
@@ -4428,9 +4532,10 @@ int * FUN_006c0a20(int *param_1)
     if ((int)unaff_EBP < 1) {
       pvVar1 = (void *)*unaff_retaddr;
       if (pvVar1 != (void *)0x0) {
-        _eh_vector_destructor_iterator_(pvVar1,0x30,*(int *)((int)pvVar1 + -4),FUN_006a93a0);
+        _eh_vector_destructor_iterator_
+                  (pvVar1,0x30,*(int *)((int)pvVar1 + -4),Class_ReleaseOwnedPair);
                     /* WARNING: Subroutine does not return */
-        FUN_00466680((int)pvVar1 + -4,DAT_011e86d8);
+        Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
       }
       *unaff_retaddr = 0;
     }
@@ -4446,7 +4551,8 @@ int * FUN_006c0a20(int *param_1)
         puVar4 = puVar2 + 1;
         *puVar2 = unaff_EBP;
         _eh_vector_constructor_iterator_
-                  (puVar4,0x30,unaff_EBP,(_func_void_void_ptr *)&LAB_006a96d0,FUN_006a93a0);
+                  (puVar4,0x30,unaff_EBP,(_func_void_void_ptr *)&LAB_006a96d0,Class_ReleaseOwnedPair
+                  );
       }
       if (*unaff_retaddr != 0) {
         uVar3 = unaff_EBP;
@@ -4458,11 +4564,11 @@ int * FUN_006c0a20(int *param_1)
           do {
             iVar5 = iVar5 + -0x30;
             uVar3 = uVar3 - 1;
-            FUN_006c0560(*unaff_retaddr + iVar5);
+            Obj_CopyAssignWithArray(*unaff_retaddr + iVar5);
           } while (uVar3 != 0);
         }
         if (*unaff_retaddr != 0) {
-          FUN_006bfe90(3);
+          Obj_VectorScalarDelete(3);
         }
       }
       *unaff_retaddr = (int)puVar4;
@@ -4475,7 +4581,7 @@ int * FUN_006c0a20(int *param_1)
   }
   iVar6 = 0;
   do {
-    FUN_006bffe0(piStack_4,*unaff_retaddr + iVar6);
+    Archive_SerializeFields(piStack_4,*unaff_retaddr + iVar6);
     iVar5 = iVar5 + 1;
     iVar6 = iVar6 + 0x30;
   } while (iVar5 < (int)unaff_EBP);
@@ -4512,14 +4618,14 @@ void PixelStorm::EventModel::vf01(int *param_1,uint *param_2,int param_3)
     (**(code **)(*param_1 + 0x18))(in_ECX + 0xac,4);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0xb4,4);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0xb0,4);
-    FUN_006c0a20(param_1,in_ECX + 0xbc);
-    FUN_006c0a20(param_1,in_ECX + 0xc4);
+    Vec_ResizeStride48(param_1,in_ECX + 0xbc);
+    Vec_ResizeStride48(param_1,in_ECX + 0xc4);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0xcc,4);
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a2c);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a2c);
     *(undefined4 *)(in_ECX + 0xd0) = uVar1;
     (**(code **)(*param_1 + 0x18))(in_ECX + 0xd8,8);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0xa0,8);
-    FUN_00490460(param_1,in_ECX + 0x9c);
+    Stream_ReadWString(param_1,in_ECX + 0x9c);
     if (0x11fffff < (*param_2 & 0xfff00000)) {
       (**(code **)(*param_1 + 0x18))(in_ECX + 0xb8,1);
     }
@@ -4529,9 +4635,11 @@ void PixelStorm::EventModel::vf01(int *param_1,uint *param_2,int param_3)
 
 
 
-// 006c0d60  FUN_006c0d60
+// 006c0d60  Global_ReleaseSingleton
 
-void FUN_006c0d60(void)
+/* AI name (med): releases global object pointer */
+
+void Global_ReleaseSingleton(void)
 
 {
   if (DAT_01942108 != (undefined4 *)0x0) {
@@ -4551,7 +4659,7 @@ void PixelStorm::Specification::vf01(undefined4 param_1,undefined4 param_2,undef
   undefined4 uVar1;
   
   uVar1 = FUN_0048dec0(param_2,DAT_01942108);
-  FUN_0049b0e0(param_1,uVar1,param_3);
+  Resource_LoadStreamPos(param_1,uVar1,param_3);
   return;
 }
 
@@ -4579,7 +4687,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100574,1);
     local_18[0] = vftable;
@@ -4588,7 +4696,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::Specification");
+  WString_Assign(L"PixelStorm::Specification");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01277960,0xb,0x2f,0,&DAT_00f3fd0c);
@@ -4599,7 +4707,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -4632,7 +4740,7 @@ void PixelStorm::Specification::ctor_dtor(void)
     _eh_vector_destructor_iterator_
               (pvVar1,4,*(int *)((int)pvVar1 + -4),(_func_void_void_ptr *)&LAB_006b8c90);
                     /* WARNING: Subroutine does not return */
-    FUN_00466680((int)pvVar1 + -4,DAT_011e86d8);
+    Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
   }
   local_4 = 0xffffffff;
   FUN_0049bbb0(uVar2);
@@ -4652,7 +4760,7 @@ void PixelStorm::Specification::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -4720,7 +4828,7 @@ void Connect::ParamErrorBase::ctor_dtor(undefined4 param_1)
         _eh_vector_destructor_iterator_
                   (pvVar1,4,*(int *)((int)pvVar1 + -4),(_func_void_void_ptr *)&LAB_006b8c90);
                     /* WARNING: Subroutine does not return */
-        FUN_00466680((int)pvVar1 + -4,DAT_011e86d8);
+        Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
       }
       puVar4[0x10] = 0;
     }
@@ -4753,7 +4861,7 @@ void Connect::ParamErrorBase::ctor_dtor(undefined4 param_1)
           _eh_vector_destructor_iterator_
                     (pvVar1,4,*(int *)((int)pvVar1 + -4),(_func_void_void_ptr *)&LAB_006b8c90);
                     /* WARNING: Subroutine does not return */
-          FUN_00466680((int)pvVar1 + -4,DAT_011e86d8);
+          Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
         }
       }
       puVar4[0x10] = puVar8;
@@ -4770,11 +4878,11 @@ void Connect::ParamErrorBase::ctor_dtor(undefined4 param_1)
       iStack_6624 = 0;
       FUN_0048e5b0();
       local_c = (void *)CONCAT31(local_c._1_3_,2);
-      uVar6 = FUN_0046dfc0(local_6668,&ppuStack_6630,4,DAT_01941a80);
-      FUN_0047c770(uVar6);
+      uVar6 = Serial_CreateObjectFromClass(local_6668,&ppuStack_6630,4,DAT_01941a80);
+      Handle_AssignNodeRef(uVar6);
       if (0 < iStack_6624) {
-        FUN_0048e5a0();
-        iVar7 = FUN_004811c0(L"%S : failed load, check spew log",local_6640);
+        Stub_ReturnVoid();
+        iVar7 = Stub_ReturnZero_004811c0(L"%S : failed load, check spew log",local_6640);
         if (iVar7 != 0) {
           pcVar2 = (code *)swi(3);
           (*pcVar2)();
@@ -4786,9 +4894,9 @@ void Connect::ParamErrorBase::ctor_dtor(undefined4 param_1)
       if (pvStack_662c != (void *)0x0) {
         iVar9 = (int)pvStack_662c + -4;
         _eh_vector_destructor_iterator_
-                  (pvStack_662c,4,*(int *)((int)pvStack_662c + -4),thunk_FUN_004020f0);
+                  (pvStack_662c,4,*(int *)((int)pvStack_662c + -4),StrBuf_Release);
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(iVar9,DAT_011e86d8);
+        Mem_FreeOrRelease(iVar9,DAT_011e86d8);
       }
       iVar9 = iVar9 + 1;
     } while (iVar9 < (int)unaff_EBP);
@@ -4849,7 +4957,7 @@ void Connect::ParamErrorBase::ctor_dtor(int param_1)
   uVar2 = DAT_01106d90 ^ (uint)(local_6660 + -0xb);
   ExceptionList = &local_c;
   local_667c = param_1;
-  FUN_0049bc20(DAT_0127795c,param_1);
+  Cache_LookupLocked(DAT_0127795c,param_1);
   local_4 = 0;
   if (local_6664 == *(int *)(local_6668 + 4)) {
     IO::Resource::ctor_dtor(param_1,1,1);
@@ -4876,7 +4984,7 @@ void Connect::ParamErrorBase::ctor_dtor(int param_1)
           _eh_vector_destructor_iterator_
                     (pvVar1,4,*(int *)((int)pvVar1 + -4),(_func_void_void_ptr *)&LAB_006b8c90);
                     /* WARNING: Subroutine does not return */
-          FUN_00466680((int)pvVar1 + -4,DAT_011e86d8);
+          Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
         }
         puVar3[0x10] = 0;
       }
@@ -4909,7 +5017,7 @@ void Connect::ParamErrorBase::ctor_dtor(int param_1)
             _eh_vector_destructor_iterator_
                       (pvVar1,4,*(int *)((int)pvVar1 + -4),(_func_void_void_ptr *)&LAB_006b8c90);
                     /* WARNING: Subroutine does not return */
-            FUN_00466680((int)pvVar1 + -4,DAT_011e86d8);
+            Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
           }
         }
         puVar3[0x10] = puVar10;
@@ -4927,11 +5035,11 @@ void Connect::ParamErrorBase::ctor_dtor(int param_1)
         iStack_661c = 0;
         FUN_0048e5b0();
         local_4 = CONCAT31(local_4._1_3_,3);
-        uVar5 = FUN_0046dfc0(local_6660,&ppuStack_6628,4,DAT_01941a80);
-        FUN_0047c770(uVar5);
+        uVar5 = Serial_CreateObjectFromClass(local_6660,&ppuStack_6628,4,DAT_01941a80);
+        Handle_AssignNodeRef(uVar5);
         if (0 < iStack_661c) {
-          FUN_0048e5a0();
-          iVar6 = FUN_004811c0(L"%S : failed load, check spew log",uStack_6638);
+          Stub_ReturnVoid();
+          iVar6 = Stub_ReturnZero_004811c0(L"%S : failed load, check spew log",uStack_6638);
           if (iVar6 != 0) {
             pcVar9 = (code *)swi(3);
             (*pcVar9)();
@@ -4943,9 +5051,9 @@ void Connect::ParamErrorBase::ctor_dtor(int param_1)
         if (pvStack_6624 != (void *)0x0) {
           iVar11 = (int)pvStack_6624 + -4;
           _eh_vector_destructor_iterator_
-                    (pvStack_6624,4,*(int *)((int)pvStack_6624 + -4),thunk_FUN_004020f0);
+                    (pvStack_6624,4,*(int *)((int)pvStack_6624 + -4),StrBuf_Release);
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(iVar11,DAT_011e86d8);
+          Mem_FreeOrRelease(iVar11,DAT_011e86d8);
         }
         iVar11 = iVar11 + 1;
       } while (iVar11 < (int)local_6674);
@@ -4963,7 +5071,7 @@ void Connect::ParamErrorBase::ctor_dtor(int param_1)
     local_4._0_1_ = 4;
     EnterCriticalSection(lpCriticalSection);
     InterlockedIncrement((LONG *)(iVar11 + 0x24));
-    FUN_0049cf00(local_667c);
+    Map_FindOrInsertValue(local_667c);
     uVar8 = uStack_6670;
     uVar2 = uVar2 & 0xffff;
     local_667c = (&DAT_011e8cf0)[uVar2 * 2];
@@ -4974,7 +5082,7 @@ void Connect::ParamErrorBase::ctor_dtor(int param_1)
     else {
       iVar6 = 0;
     }
-    FUN_0047c770(iVar6);
+    Handle_AssignNodeRef(iVar6);
     pcVar9 = InterlockedDecrement_exref;
     InterlockedDecrement((LONG *)(iVar11 + 0x24));
     LeaveCriticalSection(lpCriticalSection);
@@ -4989,7 +5097,7 @@ void Connect::ParamErrorBase::ctor_dtor(int param_1)
     IO::Stream::ctor_dtor();
   }
   else {
-    FUN_0049b1b0();
+    Handle_ResolveObject();
     pcVar9 = InterlockedDecrement_exref;
   }
   (*pcVar9)(local_6668 + 0x24);
@@ -5001,9 +5109,11 @@ void Connect::ParamErrorBase::ctor_dtor(int param_1)
 
 
 
-// 006c19c0  FUN_006c19c0
+// 006c19c0  Stub_Noop_B
 
-void FUN_006c19c0(void)
+/* AI name (high): Empty function body */
+
+void Stub_Noop_B(void)
 
 {
   if (DAT_0194210c != (undefined4 *)0x0) {
@@ -5035,9 +5145,11 @@ void PixelStorm::EffectElement::vf0F(void)
 
 
 
-// 006c1a10  FUN_006c1a10
+// 006c1a10  Flags_SetBitOrClearIdx
 
-void FUN_006c1a10(char param_1,int param_2)
+/* AI name (med): sets or clears one bit in byte flag field */
+
+void Flags_SetBitOrClearIdx(char param_1,int param_2)
 
 {
   int in_ECX;
@@ -5060,6 +5172,8 @@ void FUN_006c1a10(char param_1,int param_2)
 
 // 006c1af0  FUN_006c1af0
 
+/* AI guess (low): Obj_ReleaseOrFail - Releases object and fails on zero refcount */
+
 void FUN_006c1af0(void)
 
 {
@@ -5067,16 +5181,18 @@ void FUN_006c1af0(void)
   
   if (*in_ECX != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(*in_ECX,DAT_011e86d8);
   }
   return;
 }
 
 
 
-// 006c1b30  FUN_006c1b30
+// 006c1b30  Handle_ResolveValue
 
-undefined4 FUN_006c1b30(void)
+/* AI name (high): resolves 16-bit tagged handle to value */
+
+undefined4 Handle_ResolveValue(void)
 
 {
   uint *in_ECX;
@@ -5128,10 +5244,10 @@ void PixelStorm::EffectElement::ctor_dtor(void)
   }
   if (in_ECX[0x30] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x30],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x30],DAT_011e86d8);
   }
   local_4 = 0xffffffff;
-  FUN_005455d0();
+  Adept_EntityCleanup();
   ExceptionList = local_c;
   return;
 }
@@ -5149,7 +5265,7 @@ void PixelStorm::EffectElement::vf01(int *param_1,undefined4 param_2,int param_3
   
   iVar2 = param_3;
   uVar1 = FUN_0048dec0(param_2,DAT_0194210c);
-  FUN_00545280(param_1,uVar1,iVar2);
+  Obj_ResetTransformDefaults(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 200,8);
   }
@@ -5165,7 +5281,7 @@ void PixelStorm::EffectElement::vf02(int *param_1,int param_2)
 {
   int in_ECX;
   
-  FUN_00544c20(param_1,param_2);
+  Class_SerializeFlagsBlocks(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x1c))(in_ECX + 200,8);
   }
@@ -5230,7 +5346,7 @@ void PixelStorm::EffectElement::vf17(undefined4 param_1)
       puVar1 = (uint *)(*(int *)(in_ECX + 0xc0) + iVar6 * 4);
       uVar5 = *puVar1 & 0xffff;
       if ((((&DAT_011e8cf4)[uVar5 * 2] == *puVar1) && ((&DAT_011e8cf0)[uVar5 * 2] != 0)) &&
-         (cVar4 = FUN_00488ca0(DAT_01941a68), cVar4 != '\0')) {
+         (cVar4 = Tree_IsAncestorOf(DAT_01941a68), cVar4 != '\0')) {
         bVar3 = true;
       }
       iVar6 = iVar6 + 1;
@@ -5252,7 +5368,7 @@ void PixelStorm::EffectElement::vf17(undefined4 param_1)
   *(undefined4 *)(in_ECX + 0x40) = local_1c;
   *(undefined4 *)(in_ECX + 0x44) = local_18;
   *(undefined4 *)(in_ECX + 0x48) = local_14;
-  FUN_00468cc0(&local_40);
+  Matrix3x3_ToQuaternion(&local_40);
 LAB_006c1fa0:
   uVar5 = *(uint *)(in_ECX + 0xd0) & 0xffff;
   if (((&DAT_011e8cf4)[uVar5 * 2] == *(int *)(in_ECX + 0xd0)) &&
@@ -5265,6 +5381,9 @@ LAB_006c1fa0:
 
 
 // 006c2000  FUN_006c2000
+
+/* AI guess (low): Obj_CopyStateSnapshot - Copies many state fields into local snapshot before a
+   call */
 
 void FUN_006c2000(int *param_1,undefined4 param_2)
 
@@ -5348,7 +5467,7 @@ void FUN_006c2000(int *param_1,undefined4 param_2)
   *(undefined4 *)(in_ECX + 0x40) = local_ec;
   *(undefined4 *)(in_ECX + 0x44) = local_e8;
   *(undefined4 *)(in_ECX + 0x48) = local_e4;
-  FUN_00468cc0(&local_110);
+  Matrix3x3_ToQuaternion(&local_110);
   local_e0 = local_110;
   local_dc = local_10c;
   local_d8 = local_108;
@@ -5436,9 +5555,11 @@ void FUN_006c2000(int *param_1,undefined4 param_2)
 
 
 
-// 006c2430  FUN_006c2430
+// 006c2430  Handles_DispatchVtbl74
 
-void FUN_006c2430(void)
+/* AI name (med): iterates handle lists calling virtual slot 0x74 */
+
+void Handles_DispatchVtbl74(void)
 
 {
   int iVar1;
@@ -5470,6 +5591,7 @@ void FUN_006c2430(void)
 // 006c2500  FUN_006c2500
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI guess (low): Unk_Leaf_006c2500 - Large leaf, no callees or strings */
 
 char FUN_006c2500(int *param_1,undefined4 *param_2,undefined4 param_3,int param_4,uint param_5,
                  int param_6,undefined4 *param_7,undefined4 *param_8)
@@ -5550,7 +5672,7 @@ char FUN_006c2500(int *param_1,undefined4 *param_2,undefined4 param_3,int param_
   local_e4 = 0;
   if (((&DAT_011e8cf4)[(param_5 & 0xffff) * 2] == param_5) &&
      ((&DAT_011e8cf0)[(param_5 & 0xffff) * 2] != 0)) {
-    iVar13 = FUN_00528510(local_40);
+    iVar13 = Mat4_MultiplyByLookup(local_40);
     local_ec = *(undefined4 *)(iVar13 + 0x24);
     local_e8 = *(undefined4 *)(iVar13 + 0x28);
     local_e4 = *(undefined4 *)(iVar13 + 0x2c);
@@ -5638,7 +5760,7 @@ char FUN_006c2500(int *param_1,undefined4 *param_2,undefined4 param_3,int param_
           iStack_80 = iVar16;
           iStack_7c = iVar14;
           iStack_78 = iVar7;
-          FUN_006ac4f0(&iStack_a0,piVar2 + 0x3c);
+          Sphere_MergeOrCopy(&iStack_a0,piVar2 + 0x3c);
         }
       }
       iVar13 = iVar13 + 1;
@@ -5667,9 +5789,11 @@ LAB_006c2ba9:
 
 
 
-// 006c2bc0  FUN_006c2bc0
+// 006c2bc0  HandleList_NotifyAll
 
-void FUN_006c2bc0(void)
+/* AI name (med): walks handle lists calling vtable 0x78 */
+
+void HandleList_NotifyAll(void)
 
 {
   int iVar1;
@@ -5699,6 +5823,9 @@ void FUN_006c2bc0(void)
 
 
 // 006c2c90  FUN_006c2c90
+
+/* AI guess (low): Class_CheckAllEntriesFlag - Iterates entries calling virtual 0x7c, accumulates
+   flag */
 
 void FUN_006c2c90(void)
 
@@ -5735,6 +5862,8 @@ void FUN_006c2c90(void)
 
 
 // 006c2d20  FUN_006c2d20
+
+/* AI guess (low): List_ProbeEntriesVirtual - Loops entries calling virtual predicate slot 0x84 */
 
 void FUN_006c2d20(void)
 
@@ -5812,6 +5941,9 @@ void PixelStorm::EffectElement::vf1D(int param_1,undefined4 param_2,undefined4 p
 
 // 006c2ee0  FUN_006c2ee0
 
+/* AI guess (low): Scene_CheckAllSubobjectsValid - Loops subobject table, returns 0 if any virtual
+   check fails */
+
 undefined4 FUN_006c2ee0(void)
 
 {
@@ -5839,9 +5971,11 @@ undefined4 FUN_006c2ee0(void)
 
 
 
-// 006c2f70  FUN_006c2f70
+// 006c2f70  Obj_SetParentFromRef
 
-void FUN_006c2f70(int param_1)
+/* AI name (med): stores pointer from reference field or clears */
+
+void Obj_SetParentFromRef(int param_1)
 
 {
   int in_ECX;
@@ -5866,7 +6000,7 @@ void PixelStorm::EffectElement::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -5904,7 +6038,7 @@ int PixelStorm::EffectElement::vf0D(int param_1)
   ExceptionList = &local_c;
   iVar9 = 0;
   local_4 = 0;
-  FUN_00469990(&local_24,1,&DAT_00f3fe18);
+  Str_TokenizeNthWide(&local_24,1,&DAT_00f3fe18);
   local_20 = *(int *)(in_ECX + 0xc4);
   if (0 < local_20) {
     do {
@@ -5930,7 +6064,7 @@ LAB_006c323c:
             if ((param_1 != 0) && (LVar6 = InterlockedDecrement((LONG *)(param_1 + -4)), LVar6 == 0)
                ) {
                     /* WARNING: Subroutine does not return */
-              FUN_00466680(param_1 + -4,DAT_011e86d8);
+              Mem_FreeOrRelease(param_1 + -4,DAT_011e86d8);
             }
             ExceptionList = local_c;
             return iVar3;
@@ -5959,7 +6093,7 @@ LAB_006c31fe:
             if ((local_24 != (ushort *)0x0) &&
                (LVar6 = InterlockedDecrement((LONG *)(local_24 + -2)), LVar6 == 0)) {
                     /* WARNING: Subroutine does not return */
-              FUN_00466680(local_24 + -2,DAT_011e86d8);
+              Mem_FreeOrRelease(local_24 + -2,DAT_011e86d8);
             }
             goto LAB_006c323c;
           }
@@ -5971,11 +6105,11 @@ LAB_006c31fe:
   if ((local_24 != (ushort *)0x0) &&
      (LVar6 = InterlockedDecrement((LONG *)(local_24 + -2)), LVar6 == 0)) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(local_24 + -2,DAT_011e86d8);
+    Mem_FreeOrRelease(local_24 + -2,DAT_011e86d8);
   }
   if ((param_1 != 0) && (LVar6 = InterlockedDecrement((LONG *)(param_1 + -4)), LVar6 == 0)) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(param_1 + -4,DAT_011e86d8);
+    Mem_FreeOrRelease(param_1 + -4,DAT_011e86d8);
   }
   ExceptionList = local_c;
   return 0;
@@ -6002,7 +6136,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_011005a0,1);
     local_18[0] = vftable;
@@ -6011,7 +6145,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::EffectElement");
+  WString_Assign(L"PixelStorm::EffectElement");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_012799bc,0xb,0x21,2,&DAT_00f3fd80);
@@ -6022,7 +6156,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -6074,7 +6208,7 @@ void PixelStorm::EffectElement::vf14(void)
     if (uVar5 != *(uint *)(in_ECX + 0xc4)) {
       if ((int)uVar5 < 1) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0xc0),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0xc0),DAT_011e86d8);
       }
       pvVar3 = (void *)std::bad_alloc::ctor_dtor
                                  (-(uint)((int)((ulonglong)uVar5 * 4 >> 0x20) != 0) |
@@ -6096,7 +6230,7 @@ void PixelStorm::EffectElement::vf14(void)
           uVar2 = uVar2 - 1;
         }
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0xc0),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0xc0),DAT_011e86d8);
       }
       *(void **)(in_ECX + 0xc0) = pvVar3;
       *(uint *)(in_ECX + 0xc4) = uVar5;
@@ -6128,10 +6262,9 @@ void PixelStorm::EffectElement::vf14(void)
     local_4 = 0xffffffff;
     local_6628 = Connect::ParamErrorBase::vftable;
     if (local_6624 != (void *)0x0) {
-      _eh_vector_destructor_iterator_
-                (local_6624,4,*(int *)((int)local_6624 + -4),thunk_FUN_004020f0);
+      _eh_vector_destructor_iterator_(local_6624,4,*(int *)((int)local_6624 + -4),StrBuf_Release);
                     /* WARNING: Subroutine does not return */
-      FUN_00466680((int)local_6624 + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)local_6624 + -4,DAT_011e86d8);
     }
   }
   uVar5 = *(uint *)(in_ECX + 0xd0) & 0xffff;
@@ -6147,9 +6280,11 @@ void PixelStorm::EffectElement::vf14(void)
 
 
 
-// 006c3680  FUN_006c3680
+// 006c3680  Global_ReleaseSingleton
 
-void FUN_006c3680(void)
+/* AI name (med): releases global holder then nulls it */
+
+void Global_ReleaseSingleton(void)
 
 {
   if (DAT_01942110 != (undefined4 *)0x0) {
@@ -6213,7 +6348,7 @@ void PixelStorm::ProjectionComponent::vf00(byte param_1)
   Component::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -6239,7 +6374,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_011005cc,1);
     local_18[0] = vftable;
@@ -6248,7 +6383,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::ProjectionComponent");
+  WString_Assign(L"PixelStorm::ProjectionComponent");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01941a30,0xb,0x7c,0xb,&DAT_00f3fe50);
@@ -6259,7 +6394,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -6310,12 +6445,12 @@ void PixelStorm::ProjectionComponent::vf13(int param_1,int param_2,undefined4 pa
   float local_18;
   float local_14;
   
-  iVar6 = FUN_00553f30(param_1,0x11);
+  iVar6 = Table_FindEntryByKey(param_1,0x11);
   if (iVar6 != 0) {
     FUN_0057f720(param_1,&local_6c);
   }
   puVar5 = local_6c;
-  pfVar7 = (float *)FUN_00554290(param_1);
+  pfVar7 = (float *)Table_GetEntryIfPresent(param_1);
   fVar1 = pfVar7[10];
   fVar11 = -0.0 - pfVar7[9];
   fVar2 = pfVar7[0xb];
@@ -6350,12 +6485,12 @@ void PixelStorm::ProjectionComponent::vf13(int param_1,int param_2,undefined4 pa
     iVar6 = 0;
   }
   (**(code **)(*DAT_0127967c + 300))(*(undefined4 *)(iVar6 + 0x44));
-  FUN_00563510(param_1,local_6c,param_2,iVar3,param_3,*(undefined4 *)(in_ECX + 0xd0),
-               *(short *)(in_ECX + 0x214) * *(short *)(in_ECX + 0x142),&local_68,
-               *(undefined1 *)(in_ECX + 0xed));
+  Draw_DispatchPass(param_1,local_6c,param_2,iVar3,param_3,*(undefined4 *)(in_ECX + 0xd0),
+                    *(short *)(in_ECX + 0x214) * *(short *)(in_ECX + 0x142),&local_68,
+                    *(undefined1 *)(in_ECX + 0xed));
   if (local_68 != 0) {
-    piVar8 = (int *)FUN_006acb40();
-    iVar6 = FUN_00553f30(param_1,0x37);
+    piVar8 = (int *)HandleTable_Lookup();
+    iVar6 = Table_FindEntryByKey(param_1,0x37);
     if (iVar6 == 0) {
       uStack_84 = (uint)*(ushort *)(in_ECX + 0x216);
       puVar10 = (undefined4 *)
@@ -6379,10 +6514,10 @@ void PixelStorm::ProjectionComponent::vf13(int param_1,int param_2,undefined4 pa
       }
     }
     else {
-      FUN_0057f6c0(param_1,apiStack_60);
-      iVar6 = FUN_00553f30(param_1,0x38);
+      Table_ComputeEntryPtr(param_1,apiStack_60);
+      iVar6 = Table_FindEntryByKey(param_1,0x38);
       if (iVar6 != 0) {
-        FUN_0057f6c0(param_1,&piStack_64);
+        Table_ComputeEntryPtr(param_1,&piStack_64);
       }
       uStack_84 = *piStack_64;
       puVar10 = (undefined4 *)(*(int *)(param_1 + 0x34c) + *apiStack_60[0] * 4);
@@ -6405,9 +6540,11 @@ void PixelStorm::ProjectionComponent::vf13(int param_1,int param_2,undefined4 pa
 
 
 
-// 006c3cd0  FUN_006c3cd0
+// 006c3cd0  Shutdown_ReleaseGlobalObj
 
-void FUN_006c3cd0(void)
+/* AI name (med): Releases global object via vtable, nulls pointer */
+
+void Shutdown_ReleaseGlobalObj(void)
 
 {
   if (DAT_01942114 != (undefined4 *)0x0) {
@@ -6478,7 +6615,7 @@ void PixelStorm::LightComponent::vf00(byte param_1)
   Component::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -6504,7 +6641,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100600,1);
     local_18[0] = vftable;
@@ -6513,7 +6650,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::LightComponent");
+  WString_Assign(L"PixelStorm::LightComponent");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01941a30,0xb,0x2e,0xb,&DAT_00f3ff20);
@@ -6524,7 +6661,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -6573,9 +6710,11 @@ void PixelStorm::LightComponent::vf1F(int param_1)
 
 
 
-// 006c3f90  FUN_006c3f90
+// 006c3f90  Singleton_Destroy6
 
-void FUN_006c3f90(void)
+/* AI name (med): Calls virtual dtor on global object then nulls it */
+
+void Singleton_Destroy6(void)
 
 {
   if (DAT_01942118 != (undefined4 *)0x0) {
@@ -6646,16 +6785,18 @@ void PixelStorm::ShapeComponent::vf00(byte param_1)
   Component::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
 
 
 
-// 006c40d0  FUN_006c40d0
+// 006c40d0  Handle_ResolveFromTable_B
 
-undefined4 FUN_006c40d0(void)
+/* AI name (med): looks up tagged handle in global table, duplicate form */
+
+undefined4 Handle_ResolveFromTable_B(void)
 
 {
   uint *in_ECX;
@@ -6687,7 +6828,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_0110062c,1);
     local_18[0] = vftable;
@@ -6696,7 +6837,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::ShapeComponent");
+  WString_Assign(L"PixelStorm::ShapeComponent");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01941a30,0xb,0x27,0xb,&DAT_00f3ffe4);
@@ -6707,7 +6848,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -6730,9 +6871,9 @@ void PixelStorm::ShapeComponent::vf12(undefined4 param_1)
   undefined4 local_4c;
   
   if (*(short *)(in_ECX + 0x214) != 0) {
-    FUN_00554370(local_80,param_1);
+    Mat4x3_Multiply(local_80,param_1);
     uVar2 = *(ushort *)(in_ECX + 0x216);
-    piVar1 = (int *)FUN_006c40d0();
+    piVar1 = (int *)Handle_ResolveFromTable_B();
     puVar3 = (undefined4 *)
              (*(int *)(in_ECX + 0xe0) +
              ((uint)*(ushort *)(in_ECX + 0x144) * (uint)uVar2 + (uint)*(byte *)(in_ECX + 0xfc)) * 4)
@@ -6758,9 +6899,11 @@ void PixelStorm::ShapeComponent::vf12(undefined4 param_1)
 
 
 
-// 006c4420  FUN_006c4420
+// 006c4420  Global_ReleaseComObjE
 
-void FUN_006c4420(void)
+/* AI name (med): calls vtable release then clears global */
+
+void Global_ReleaseComObjE(void)
 
 {
   if (DAT_0194211c != (undefined4 *)0x0) {
@@ -6810,9 +6953,11 @@ undefined4 * PixelStorm::ClusterComponent::ctor_dtor(undefined4 param_1)
 
 
 
-// 006c4500  FUN_006c4500
+// 006c4500  Table_LookupValueById_006c4500
 
-undefined4 FUN_006c4500(void)
+/* AI name (med): Indexes table by low 16 bits of key, returns value */
+
+undefined4 Table_LookupValueById_006c4500(void)
 
 {
   uint *in_ECX;
@@ -6844,7 +6989,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100658,1);
     local_18[0] = vftable;
@@ -6853,7 +6998,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::ClusterComponent");
+  WString_Assign(L"PixelStorm::ClusterComponent");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01941a30,0xb,0x20,0xb,&DAT_00f400a4);
@@ -6864,7 +7009,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -6897,8 +7042,8 @@ void PixelStorm::ClusterComponent::vf12(undefined4 param_1,undefined4 param_2)
       iVar5 = iVar5 + 1;
     } while (iVar5 < *(int *)(in_ECX + 0x148));
   }
-  if (((*(short *)(in_ECX + 0x214) == 0) || (iVar5 = FUN_005583f0(param_2), iVar5 == 0)) ||
-     (iVar1 = FUN_00552c00(param_1,0x11,in_ECX + 0x100), iVar1 == 0)) {
+  if (((*(short *)(in_ECX + 0x214) == 0) || (iVar5 = Pool_AllocNextSlot0x38(param_2), iVar5 == 0))
+     || (iVar1 = Pool_AllocAndCopy64(param_1,0x11,in_ECX + 0x100), iVar1 == 0)) {
     return;
   }
   uVar4 = *(ushort *)(in_ECX + 0x216);
@@ -6914,7 +7059,7 @@ void PixelStorm::ClusterComponent::vf12(undefined4 param_1,undefined4 param_2)
         }
         piVar3[0x40] = *piVar6;
         piVar3[0x41] = piVar6[2];
-        FUN_00554150(param_1);
+        Obj_InitOnce(param_1);
         (**(code **)(*piVar3 + 0x48))(param_1,iVar5);
       }
       piVar6 = piVar6 + *(ushort *)(in_ECX + 0x144);
@@ -7078,7 +7223,7 @@ void PixelStorm::ClusterComponent::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -7394,8 +7539,8 @@ uint PixelStorm::ClusterComponent::vf1A(undefined4 *param_1)
   local_1d0 = local_2ac;
   local_1cc = local_2a8;
   local_1c8 = local_2a4;
-  FUN_006c4500();
-  local_210 = (int *)FUN_006acc30();
+  Table_LookupValueById_006c4500();
+  local_210 = (int *)Table_LookupValueByKey2();
   (**(code **)(*local_210 + 0x40))(in_ECX + 0x40);
   local_210 = (int *)FUN_006acbe0();
   uVar13 = *(ushort *)(in_ECX + 0x50);
@@ -7440,7 +7585,7 @@ LAB_006c6149:
     std::bad_alloc::ctor_dtor(param_1);
     iVar22 = in_ECX[0x52];
     if (0 < iVar22) {
-      FUN_005f4da0(pfVar14);
+      Record44_CopyFrom(pfVar14);
       iVar25 = 0;
       if (0 < iVar22) {
         do {
@@ -7472,7 +7617,7 @@ LAB_006c6149:
               iStack_110 = iStack_240;
               iStack_10c = iStack_23c;
               iStack_108 = iStack_238;
-              FUN_006ac4f0(&fStack_130,piVar16 + 0x58);
+              Sphere_MergeOrCopy(&fStack_130,piVar16 + 0x58);
             }
           }
           iVar25 = iVar25 + 1;
@@ -7638,9 +7783,9 @@ LAB_006c6149:
                 pvVar15 = (void *)piVar16[2];
                 if (pvVar15 != (void *)0x0) {
                   _eh_vector_destructor_iterator_
-                            (pvVar15,4,*(int *)((int)pvVar15 + -4),thunk_FUN_00402cf0);
+                            (pvVar15,4,*(int *)((int)pvVar15 + -4),TableRef_ReleaseEntry);
                     /* WARNING: Subroutine does not return */
-                  FUN_00466680((int *)((int)pvVar15 + -4),DAT_011e86d8);
+                  Mem_FreeOrRelease((int *)((int)pvVar15 + -4),DAT_011e86d8);
                 }
                 piVar16[2] = 0;
               }
@@ -7658,7 +7803,7 @@ LAB_006c6149:
                   puVar21 = puVar21 + 1;
                   _eh_vector_constructor_iterator_
                             (puVar21,4,uStack_354,(_func_void_void_ptr *)&LAB_006acdb0,
-                             thunk_FUN_00402cf0);
+                             TableRef_ReleaseEntry);
                 }
                 if (piVar16[2] != 0) {
                   if (piVar16[3] <= iVar22) {
@@ -7673,9 +7818,9 @@ LAB_006c6149:
                   pvVar15 = (void *)piVar16[2];
                   if (pvVar15 != (void *)0x0) {
                     _eh_vector_destructor_iterator_
-                              (pvVar15,4,*(int *)((int)pvVar15 + -4),thunk_FUN_00402cf0);
+                              (pvVar15,4,*(int *)((int)pvVar15 + -4),TableRef_ReleaseEntry);
                     /* WARNING: Subroutine does not return */
-                    FUN_00466680((int)pvVar15 + -4,DAT_011e86d8);
+                    Mem_FreeOrRelease((int)pvVar15 + -4,DAT_011e86d8);
                   }
                 }
                 piVar16[2] = (int)puVar21;
@@ -7725,7 +7870,7 @@ LAB_006c6149:
           iStack_cc = iStack_28c;
           iStack_c8 = iStack_288;
           iStack_c4 = iStack_284;
-          FUN_006ac4f0(&fStack_ec,iVar22 + 0x160);
+          Sphere_MergeOrCopy(&fStack_ec,iVar22 + 0x160);
           in_ECX[0x5c] = iStack_29c;
           in_ECX[0x5d] = iStack_298;
           in_ECX[0x5e] = iStack_294;
@@ -7754,9 +7899,11 @@ LAB_006c6149:
 
 
 
-// 006c6650  FUN_006c6650
+// 006c6650  Global_ReleaseInstance_006c6650
 
-void FUN_006c6650(void)
+/* AI name (med): Releases global instance pointer with flag 1, clears it */
+
+void Global_ReleaseInstance_006c6650(void)
 
 {
   if (DAT_01942120 != (undefined4 *)0x0) {
@@ -7817,7 +7964,7 @@ void PixelStorm::TubeComponent::vf00(byte param_1)
   Component::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -7843,7 +7990,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100688,1);
     local_18[0] = vftable;
@@ -7852,7 +7999,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::TubeComponent");
+  WString_Assign(L"PixelStorm::TubeComponent");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01941a30,0xb,0x1f,0xb,&DAT_00f4016c);
@@ -7863,7 +8010,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -7907,18 +8054,18 @@ void PixelStorm::TubeComponent::vf12(int param_1,int param_2)
       uStack_10 = 0;
     }
     iVar5 = FUN_0055fc70(param_1,param_2);
-    if ((((iVar5 != 0) && (iVar5 = FUN_005583f0(param_2), iVar5 != 0)) &&
-        (iVar2 = FUN_00552c00(param_1,0x11,in_ECX + 0x100), iVar2 != 0)) &&
+    if ((((iVar5 != 0) && (iVar5 = Pool_AllocNextSlot0x38(param_2), iVar5 != 0)) &&
+        (iVar2 = Pool_AllocAndCopy64(param_1,0x11,in_ECX + 0x100), iVar2 != 0)) &&
        (cVar1 = FUN_0055e760(param_1,param_2), cVar1 != '\0')) {
-      FUN_00554150(param_1);
-      iVar2 = FUN_00560770(param_1,iVar5);
+      Obj_InitOnce(param_1);
+      iVar2 = Curve_ComputeSegmentParam(param_1,iVar5);
       uVar7 = **(undefined4 **)(iVar2 + 0x2c);
       iVar6 = *(ushort *)(in_ECX + 0x214) + 1;
-      iVar3 = FUN_006ee8a0(*(undefined2 *)(in_ECX + 0x144),iVar6);
+      iVar3 = Array_ReserveAndAdvance(*(undefined2 *)(in_ECX + 0x144),iVar6);
       if ((-1 < iVar3) && (iVar5 = FUN_0055c970(iVar5,in_ECX,uStack_10,iVar2,uVar7), iVar5 != 0)) {
         uStack_10 = (uint)*(ushort *)(in_ECX + 0x216);
         param_2 = 0;
-        _Src = (void *)FUN_006acdc0(uStack_10);
+        _Src = (void *)Grid_GetCellAddress(uStack_10);
         _Dst = (undefined4 *)(*(int *)(param_1 + 0x34c) + iVar3 * 4);
         while( true ) {
           if (0.0 < *(float *)((int)_Src + 4)) {
@@ -7938,8 +8085,8 @@ void PixelStorm::TubeComponent::vf12(int param_1,int param_2)
         memcpy_s(_Dst,(iVar6 - param_2) * (uint)*(ushort *)(in_ECX + 0x144) * 4,
                  (void *)(*(int *)(in_ECX + 0xe0) + (uint)*(byte *)(in_ECX + 0xfc) * 4),
                  (uint)*(ushort *)(in_ECX + 0x144) * 4);
-        thunk_FUN_00404230(*(int *)(in_ECX + 0xf4) + 0x90);
-        iVar5 = FUN_006acb40();
+        CopyStruct48_Assign(*(int *)(in_ECX + 0xf4) + 0x90);
+        iVar5 = HandleTable_Lookup();
         if (*(char *)(iVar5 + 0xa0) == '\0') {
           uVar7 = 0;
         }
@@ -7949,9 +8096,9 @@ void PixelStorm::TubeComponent::vf12(int param_1,int param_2)
         *_Dst = uVar7;
         _Dst[2] = *(undefined4 *)(in_ECX + 0x210);
         _Dst[1] = 0x3f800000;
-        FUN_00552ab0(param_1,0x37,iVar3);
-        FUN_00552ab0(param_1,0x38,param_2 + 1);
-        FUN_00554150(param_1);
+        Slots_AddDwordEntry(param_1,0x37,iVar3);
+        Slots_AddDwordEntry(param_1,0x38,param_2 + 1);
+        Obj_InitOnce(param_1);
       }
     }
   }
@@ -8002,7 +8149,7 @@ void PixelStorm::TubeComponent::vf13(int param_1,undefined4 param_2,undefined4 p
   float local_54;
   float fStack_50;
   
-  pfVar4 = (float *)FUN_00554290(param_1);
+  pfVar4 = (float *)Table_GetEntryIfPresent(param_1);
   fVar8 = -0.0 - pfVar4[9];
   fVar1 = pfVar4[10];
   fVar2 = pfVar4[0xb];
@@ -8025,32 +8172,32 @@ void PixelStorm::TubeComponent::vf13(int param_1,undefined4 param_2,undefined4 p
   local_b4 = (void *)(&DAT_011e8cf4)[uVar5 * 2];
   if (((local_b4 == *(void **)(in_ECX + 0xf8)) && ((&DAT_011e8cf0)[uVar5 * 2] != 0)) &&
      (local_7c = local_98, local_70 = local_94, local_64 = local_90,
-     cVar3 = FUN_00488ca0(DAT_01942170), cVar3 != '\0')) {
-    iVar6 = FUN_00553f30(param_1,0x38);
+     cVar3 = Tree_IsAncestorOf(DAT_01942170), cVar3 != '\0')) {
+    iVar6 = Table_FindEntryByKey(param_1,0x38);
     if (iVar6 == 0) {
       local_c0 = (uint)*(ushort *)(in_ECX + 0x214);
     }
     else {
-      FUN_0057f6c0(param_1,&local_9c);
+      Table_ComputeEntryPtr(param_1,&local_9c);
       local_c0 = *local_9c;
     }
-    iVar6 = FUN_00510430();
+    iVar6 = HandleTable_Lookup();
     FUN_00562db0(param_2,param_3,&local_ac);
-    iVar7 = FUN_005103e0();
+    iVar7 = Table_LookupByKeyWord();
     (**(code **)(*DAT_0127967c + 300))(*(undefined4 *)(iVar7 + 0x44));
-    FUN_00563510(param_1,uStack_b0,param_2,local_c0,param_3,*(undefined4 *)(in_ECX + 0xd0),
-                 *(short *)(in_ECX + 0x214) * *(short *)(in_ECX + 0x142),&local_ac,
-                 *(undefined1 *)(in_ECX + 0xed));
+    Draw_DispatchPass(param_1,uStack_b0,param_2,local_c0,param_3,*(undefined4 *)(in_ECX + 0xd0),
+                      *(short *)(in_ECX + 0x214) * *(short *)(in_ECX + 0x142),&local_ac,
+                      *(undefined1 *)(in_ECX + 0xed));
     if (local_ac != 0) {
       iStack_a8 = local_ac;
-      iVar7 = FUN_00553f30(param_1,0x11);
+      iVar7 = Table_FindEntryByKey(param_1,0x11);
       if (iVar7 != 0) {
         FUN_0057f720(param_1,&local_b4);
       }
       _Src = local_b4;
-      iVar7 = FUN_00553f30(param_1,0x37);
+      iVar7 = Table_FindEntryByKey(param_1,0x37);
       if (iVar7 != 0) {
-        FUN_0057f6c0(param_1,apiStack_a4);
+        Table_ComputeEntryPtr(param_1,apiStack_a4);
       }
       pfVar4 = (float *)(*(int *)(param_1 + 0x34c) + *apiStack_a4[0] * 4);
       memcpy_s(&local_54,0x40,_Src,0x40);
@@ -8073,9 +8220,11 @@ void PixelStorm::TubeComponent::vf13(int param_1,undefined4 param_2,undefined4 p
 
 
 
-// 006c6f10  FUN_006c6f10
+// 006c6f10  ReleaseGlobalPtr_006c6f10
 
-void FUN_006c6f10(void)
+/* AI name (med): releases global object via vtable, nulls pointer */
+
+void ReleaseGlobalPtr_006c6f10(void)
 
 {
   if (DAT_01942128 != (undefined4 *)0x0) {
@@ -8139,7 +8288,7 @@ void PixelStorm::ProjectionRenderer::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -8159,7 +8308,7 @@ void PixelStorm::ProjectionRenderer::vf01(undefined4 param_1,undefined4 param_2,
   uVar1 = FUN_0048dec0(param_2,DAT_01942128);
   BillboardRenderer::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0xa8) = uVar1;
   }
   return;
@@ -8174,7 +8323,7 @@ void PixelStorm::ProjectionRenderer::vf02(undefined4 param_1,int param_2)
 {
   BillboardRenderer::vf02(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
-    FUN_006abf30(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
   }
   return;
 }
@@ -8200,7 +8349,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_011006b4,1);
     local_18[0] = vftable;
@@ -8209,7 +8358,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::ProjectionRenderer");
+  WString_Assign(L"PixelStorm::ProjectionRenderer");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_0194217c,0xb,0x7a,9,&DAT_00f40228);
@@ -8220,7 +8369,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -8279,7 +8428,7 @@ void PixelStorm::ProjectionRenderer::vf13
   pfVar1[0x1e] = *pfVar1;
   pfVar1[0x1f] = pfVar1[1];
   pfVar1[0x20] = pfVar1[2];
-  fVar6 = (float)FUN_006b6fd0(param_2);
+  fVar6 = (float)Color_PackRgbaFromFloats(param_2);
   pfVar1[3] = fVar6;
   iVar2 = 1;
   if (1 < *(ushort *)((int)param_1 + 0x142)) {
@@ -8323,9 +8472,11 @@ void PixelStorm::ProjectionRenderer::vf13
 
 
 
-// 006c7820  FUN_006c7820
+// 006c7820  Shutdown_ReleaseDat0194212c
 
-void FUN_006c7820(void)
+/* AI name (med): releases global via vtable, clears pointer */
+
+void Shutdown_ReleaseDat0194212c(void)
 
 {
   if (DAT_0194212c != (undefined4 *)0x0) {
@@ -8389,7 +8540,7 @@ void PixelStorm::LightRenderer::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -8415,7 +8566,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100734,1);
     local_18[0] = vftable;
@@ -8424,7 +8575,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::LightRenderer");
+  WString_Assign(L"PixelStorm::LightRenderer");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01942188,0xb,0x2d,8,&DAT_00f402c4);
@@ -8435,7 +8586,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -8464,7 +8615,7 @@ void PixelStorm::LightRenderer::vf01(int *param_1,undefined4 param_2,int param_3
     *(undefined1 *)(in_ECX + 0x51) = 0;
     *(undefined1 *)(in_ECX + 0x52) = 0;
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x90,1);
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0x94) = uVar1;
     if ((*(int *)(param_3 + 0xc) < 1) && (0x7fffff < (*unaff_retaddr & 0xfff00000))) {
       (**(code **)(*param_1 + 0x18))(in_ECX + 0x98,4);
@@ -8485,7 +8636,7 @@ void PixelStorm::LightRenderer::vf02(int *param_1,int param_2)
   Renderer::vf02(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x90,1);
-    FUN_006abf30(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x98,4);
   }
   return;
@@ -8511,8 +8662,8 @@ void PixelStorm::LightRenderer::vf0F(undefined4 param_1,int param_2,int *param_3
     *param_3 = piVar1[1];
   }
   piVar1[0x72] = *(int *)(in_ECX + 0x98);
-  FUN_00548190(0x400);
-  thunk_FUN_00404a10(*(int *)(param_2 + 0xf4) + 0x90);
+  Obj_SetFlagsNotify(0x400);
+  Obj_SetMatrix3x4FromArray(*(int *)(param_2 + 0xf4) + 0x90);
   (**(code **)(*piVar1 + 0x5c))(0xffffffff);
   return;
 }
@@ -8554,9 +8705,9 @@ void PixelStorm::LightRenderer::vf10
     fVar4 = (float10)(**(code **)(**(int **)(in_ECX + 0x7c) + 0x2c))(param_1);
     piVar1[0x67] = (int)(float)fVar4;
     piVar1[0x6b] = (int)(float)fVar4;
-    FUN_00546a90();
+    Range_ComputeInvSpans();
     FUN_0054ad60(1);
-    thunk_FUN_00404a10(param_5);
+    Obj_SetMatrix3x4FromArray(param_5);
     (**(code **)(*piVar1 + 0x5c))(0xffffffff);
   }
   return;
@@ -8590,27 +8741,29 @@ void PixelStorm::AreaGlowRenderer::vf00(byte param_1)
   BillboardRenderer::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
 
 
 
-// 006c8330  FUN_006c8330
+// 006c8330  Obj_DeletingDestructor
 
-void FUN_006c8330(byte param_1)
+/* AI name (med): frees members, optional delete when flag set */
+
+void Obj_DeletingDestructor(byte param_1)
 
 {
   int *in_ECX;
   
   if (*in_ECX != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(*in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(*in_ECX,DAT_011e86d8);
   }
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -8901,7 +9054,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_30[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_24,&PTR_s_bad_allocation_01100760,1);
     local_24[0] = vftable;
@@ -8910,7 +9063,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_28 = puVar1;
-  FUN_00467320(L"PixelStorm::AreaGlowRenderer");
+  WString_Assign(L"PixelStorm::AreaGlowRenderer");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_30[1] = 1;
   Connect::ClassData::ctor_dtor(local_30,DAT_0194217c,0xb,0x2b,8,&DAT_00f40350);
@@ -8922,10 +9075,10 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_30[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_30[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_30[0] + -4,DAT_011e86d8);
     }
   }
-  piVar3 = (int *)FUN_004665d0(8,DAT_01941a10);
+  piVar3 = (int *)Mem_AllocWithTlsHeap(8,DAT_01941a10);
   if (piVar3 == (int *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100760,1);
     local_18[0] = vftable;
@@ -8972,9 +9125,11 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 006c91a0  FUN_006c91a0
+// 006c91a0  Global_ReleaseSingleton_1942130
 
-void FUN_006c91a0(void)
+/* AI name (med): Releases global objects and frees pointer */
+
+void Global_ReleaseSingleton_1942130(void)
 
 {
   if (DAT_01942130 == (int *)0x0) {
@@ -8987,15 +9142,17 @@ void FUN_006c91a0(void)
   }
   if (*DAT_01942130 == 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(DAT_01942130,DAT_011e86d8);
+    Mem_FreeOrRelease(DAT_01942130,DAT_011e86d8);
   }
                     /* WARNING: Subroutine does not return */
-  FUN_00466680(*DAT_01942130,DAT_011e86d8);
+  Mem_FreeOrRelease(*DAT_01942130,DAT_011e86d8);
 }
 
 
 
 // 006c9200  FUN_006c9200
+
+/* AI guess (low): Singleton_Release01942138 - Releases global object if set, clears pointer */
 
 void FUN_006c9200(void)
 
@@ -9024,9 +9181,11 @@ undefined4 PixelStorm::ShapeRenderer::vf0E(undefined4 param_1)
 
 
 
-// 006c9290  FUN_006c9290
+// 006c9290  Basis_BuildOrthonormal
 
-void FUN_006c9290(float *param_1,float *param_2,int param_3,int param_4)
+/* AI name (med): cross products build orthonormal basis vectors */
+
+void Basis_BuildOrthonormal(float *param_1,float *param_2,int param_3,int param_4)
 
 {
   float *pfVar1;
@@ -9190,7 +9349,7 @@ void PixelStorm::ShapeRenderer::ctor_dtor(void)
     (**(code **)(*(int *)in_ECX[0x2d] + 0x10))();
   }
   local_4 = local_4 & 0xffffff00;
-  thunk_FUN_00402cf0();
+  TableRef_ReleaseEntry();
   local_4 = 0xffffffff;
   Renderer::ctor_dtor();
   ExceptionList = local_c;
@@ -9216,19 +9375,19 @@ void PixelStorm::ShapeRenderer::vf01(int *param_1,undefined4 param_2,int param_3
     *(undefined1 *)(in_ECX + 0x8a) = 4;
     piVar2 = (int *)(**(code **)(*param_1 + 0x18))(in_ECX + 0x9c,1);
     (**(code **)(*piVar2 + 0x18))(in_ECX + 0x90,8);
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0xa4) = uVar1;
     if (*(int *)(param_3 + 0xc) < 1) {
-      uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+      uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
       *(undefined4 *)(in_ECX + 0xa8) = uVar1;
       if (*(int *)(param_3 + 0xc) < 1) {
-        uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+        uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
         *(undefined4 *)(in_ECX + 0xac) = uVar1;
         if (*(int *)(param_3 + 0xc) < 1) {
-          uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+          uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
           *(undefined4 *)(in_ECX + 0xb0) = uVar1;
           if (*(int *)(param_3 + 0xc) < 1) {
-            uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+            uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
             *(undefined4 *)(in_ECX + 0xb4) = uVar1;
             if (*(int *)(param_3 + 0xc) < 1) {
               FUN_005121b0(in_ECX + 0x90,0);
@@ -9255,11 +9414,11 @@ void PixelStorm::ShapeRenderer::vf02(int *param_1,int param_2)
   if (*(int *)(param_2 + 0xc) < 1) {
     piVar1 = (int *)(**(code **)(*param_1 + 0x1c))(in_ECX + 0x9c,1);
     (**(code **)(*piVar1 + 0x1c))(in_ECX + 0x90,8);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
   }
   return;
 }
@@ -9287,11 +9446,11 @@ int PixelStorm::ShapeRenderer::vf0F
     return iVar3;
   }
   Comperand = 0;
-  iVar3 = FUN_00488ca0(DAT_01279b90);
+  iVar3 = Tree_IsAncestorOf(DAT_01279b90);
   if ((char)iVar3 != '\0') {
     if (*(char *)(in_ECX + 0x9c) != '\0') {
       iVar1 = *(int *)(iVar1 + 0x74);
-      iVar3 = FUN_00487f60();
+      iVar3 = Rand_NextWord();
       *(float *)(param_3 + 4) = (float)(iVar3 % iVar1);
       return iVar3 / iVar1;
     }
@@ -9332,15 +9491,15 @@ uint PixelStorm::ShapeRenderer::vf10
   pfVar1 = (float *)(param_3 + 4 + (uint)*(ushort *)(param_2 + 0x146) * 4);
   uVar5 = (uint)CONCAT11((fVar2 == -1.0) << 6 | NAN(fVar2) << 2 | 2U | -1.0 < fVar2,uVar3);
   if (fVar2 == -1.0) {
-    iVar4 = FUN_005122a0();
+    iVar4 = Handle_ResolveSelfD();
     uVar5 = 0;
     if (iVar4 != 0) {
       Comperand = 0;
-      uVar5 = FUN_00488ca0(DAT_01279b90);
+      uVar5 = Tree_IsAncestorOf(DAT_01279b90);
       if ((char)uVar5 != '\0') {
         if (*(char *)(in_ECX + 0x9c) != '\0') {
           iVar4 = *(int *)(iVar4 + 0x74);
-          iVar6 = FUN_00487f60();
+          iVar6 = Rand_NextWord();
           *pfVar1 = (float)(iVar6 % iVar4);
           return iVar6 / iVar4;
         }
@@ -9405,19 +9564,19 @@ void PixelStorm::ShapeRenderer::vf14
   
   local_a8 = (float)(param_4 + 4 + (uint)*(ushort *)(param_2 + 0x146) * 4);
   if (*(float *)(param_4 + 4 + (uint)*(ushort *)(param_2 + 0x146) * 4) != -1.0) {
-    local_a4[0] = FUN_005122a0();
+    local_a4[0] = Handle_ResolveSelfD();
     if (local_a4[0] != 0) {
-      local_ac = (float)FUN_005583f0(param_5);
+      local_ac = (float)Pool_AllocNextSlot0x38(param_5);
       if (local_ac != 0.0) {
         iVar2 = FUN_00553040(param_1,param_6);
         if (iVar2 != 0) {
-          iVar2 = FUN_006acb40();
+          iVar2 = HandleTable_Lookup();
           fVar4 = (float10)(**(code **)(**(int **)(iVar2 + 0x7c) + 0x2c))(param_3);
           fStack_74 = (float)fVar4;
           fStack_68 = 1.0;
           fStack_70 = fStack_74;
           fStack_6c = fStack_74;
-          iVar2 = FUN_005525d0(param_1,10,&fStack_74);
+          iVar2 = Table_AllocEntry16(param_1,10,&fStack_74);
           if (iVar2 != 0) {
             iVar2 = *(int *)(in_ECX + 0x68);
             fVar8 = param_3;
@@ -9428,7 +9587,7 @@ void PixelStorm::ShapeRenderer::vf14
             fVar5 = (float10)(**(code **)(**(int **)(iVar2 + 0x30) + 0x2c))(param_3);
             local_a8 = (float)fVar5;
             local_ac = (float)fVar4;
-            iVar2 = FUN_005525d0(param_1,0xc,&fStack_b4);
+            iVar2 = Table_AllocEntry16(param_1,0xc,&fStack_b4);
             if (iVar2 != 0) {
               fVar4 = (float10)(**(code **)(**(int **)(in_ECX + 0xa4) + 0x2c))(param_3);
               (**(code **)(**(int **)(in_ECX + 0xa8) + 0x2c))(param_3);
@@ -9448,7 +9607,7 @@ void PixelStorm::ShapeRenderer::vf14
               fStack_b0 = fVar6;
               local_ac = fVar9;
               local_a8 = fVar7;
-              iVar2 = FUN_005525d0(param_1,0x45,&fStack_b4);
+              iVar2 = Table_AllocEntry16(param_1,0x45,&fStack_b4);
               if (iVar2 != 0) {
                 local_a4[0] = 0;
                 local_a4[1] = 0;
@@ -9474,12 +9633,12 @@ void PixelStorm::ShapeRenderer::vf14
                 if (iVar2 != 0) {
                   iVar2 = FUN_00552b10(param_1,0x48,&fStack_84);
                   if (iVar2 != 0) {
-                    iVar2 = FUN_005525d0(param_1,0x49,local_a4);
+                    iVar2 = Table_AllocEntry16(param_1,0x49,local_a4);
                     if (iVar2 != 0) {
-                      FUN_00554150(param_1);
-                      cVar1 = FUN_00488ca0(DAT_01279b90);
+                      Obj_InitOnce(param_1);
+                      cVar1 = Tree_IsAncestorOf(DAT_01279b90);
                       if (cVar1 != '\0') {
-                        piVar3 = (int *)FUN_005122a0();
+                        piVar3 = (int *)Handle_ResolveSelfD();
                         (**(code **)(*piVar3 + 0x48))(param_1,unaff_EDI);
                         return;
                       }
@@ -9509,7 +9668,7 @@ void PixelStorm::ShapeRenderer::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -9599,7 +9758,7 @@ void PixelStorm::ShapeRenderer::vf16
     fVar9 = (float10)(**(code **)(**(int **)(iVar8 + 0x48) + 0x2c))(param_3);
     local_b4 = (float)fVar9;
   }
-  FUN_004f11a0(&local_bc);
+  Mat3_SetFromEulerAngles(&local_bc);
   cVar7 = (-(*(char *)((int)in_ECX + 0x53) != '\0') & 2U) + ((char)in_ECX[0x15] != '\0');
   if (cVar7 == '\0') {
     fVar1 = *(float *)(param_6 + 0x10);
@@ -9651,7 +9810,7 @@ LAB_006ca67c:
       goto LAB_006ca67c;
     }
     if (cVar7 == '\x03') {
-      FUN_006c9290(&fStack_7c,param_5,2,1);
+      Basis_BuildOrthonormal(&fStack_7c,param_5,2,1);
     }
   }
   pfVar11 = (float *)&uStack_40;
@@ -9681,7 +9840,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100790,1);
     local_18[0] = vftable;
@@ -9690,7 +9849,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::ShapeRenderer");
+  WString_Assign(L"PixelStorm::ShapeRenderer");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01942188,0xb,0x26,9,&DAT_00f403f4);
@@ -9701,7 +9860,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -9710,9 +9869,11 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 006ca7b0  FUN_006ca7b0
+// 006ca7b0  Singleton_Release_C
 
-void FUN_006ca7b0(void)
+/* AI name (med): calls virtual delete and nulls global */
+
+void Singleton_Release_C(void)
 
 {
   if (DAT_0194213c != (undefined4 *)0x0) {
@@ -9757,7 +9918,7 @@ void PixelStorm::ClusterRenderer::ctor_dtor(void)
   ExceptionList = &local_c;
   *in_ECX = vftable;
   local_4 = 0;
-  thunk_FUN_00402cf0(uVar1);
+  TableRef_ReleaseEntry(uVar1);
   local_4 = 0xffffffff;
   Renderer::ctor_dtor();
   ExceptionList = local_c;
@@ -9773,8 +9934,8 @@ void PixelStorm::ClusterRenderer::vf02(undefined4 param_1,int param_2)
 {
   Renderer::vf02(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
-    FUN_006acb40();
-    FUN_0046e150(param_1,param_2);
+    HandleTable_Lookup();
+    Serialize_WriteRange(param_1,param_2);
   }
   return;
 }
@@ -9791,7 +9952,7 @@ void PixelStorm::ClusterRenderer::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -9815,8 +9976,8 @@ void PixelStorm::ClusterRenderer::vf01(undefined4 param_1,undefined4 param_2,int
     *(undefined1 *)(in_ECX + 0x50) = 0;
     *(undefined1 *)(in_ECX + 0x52) = 0;
     *(undefined1 *)(in_ECX + 0x51) = 0;
-    uVar1 = FUN_0046dfc0(param_1,param_3,4,DAT_01942188);
-    FUN_0047c770(uVar1);
+    uVar1 = Serial_CreateObjectFromClass(param_1,param_3,4,DAT_01942188);
+    Handle_AssignNodeRef(uVar1);
   }
   return;
 }
@@ -9842,7 +10003,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_011007bc,1);
     local_18[0] = vftable;
@@ -9851,7 +10012,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::ClusterRenderer");
+  WString_Assign(L"PixelStorm::ClusterRenderer");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01942188,0xb,0x1d,7,&DAT_00f40498);
@@ -9862,7 +10023,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -9976,10 +10137,10 @@ void PixelStorm::ClusterRenderer::vf0F(undefined4 param_1,int param_2,int param_
   local_14 = 0;
   iVar7 = (**(code **)(*piVar9 + 0x38))(local_6640);
   iStack_676c = iVar7;
-  FUN_0047c770(iVar7);
+  Handle_AssignNodeRef(iVar7);
   if (0 < iStack_6638) {
-    FUN_0048e5a0();
-    iVar8 = FUN_004811c0(L"failed load, check spew log");
+    Stub_ReturnVoid();
+    iVar8 = Stub_ReturnZero_004811c0(L"failed load, check spew log");
     if (iVar8 != 0) {
       pcVar1 = (code *)swi(3);
       (*pcVar1)();
@@ -10074,10 +10235,9 @@ void PixelStorm::ClusterRenderer::vf0F(undefined4 param_1,int param_2,int param_
   uStack_20 = 0xffffffff;
   ppuStack_664c = Connect::ParamErrorBase::vftable;
   if (pvStack_6648 != (void *)0x0) {
-    _eh_vector_destructor_iterator_
-              (pvStack_6648,4,*(int *)((int)pvStack_6648 + -4),thunk_FUN_004020f0);
+    _eh_vector_destructor_iterator_(pvStack_6648,4,*(int *)((int)pvStack_6648 + -4),StrBuf_Release);
                     /* WARNING: Subroutine does not return */
-    FUN_00466680((int)pvStack_6648 + -4,DAT_011e86d8);
+    Mem_FreeOrRelease((int)pvStack_6648 + -4,DAT_011e86d8);
   }
   ExceptionList = pvStack_28;
   __security_check_cookie(uStack_30 ^ (uint)(auStack_6774 + -0xc));
@@ -10114,10 +10274,10 @@ void PixelStorm::HexTubeRenderer::vf00(byte param_1)
   undefined4 *in_ECX;
   
   *in_ECX = vftable;
-  FUN_006d5290();
+  Renderer_ShutdownSubsystems();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -10171,7 +10331,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_30[1] = 0;
-  puVar2 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar2 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar2 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_24,&PTR_s_bad_allocation_011007ec,1);
     local_24[0] = vftable;
@@ -10180,7 +10340,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_28 = puVar2;
-  FUN_00467320(L"PixelStorm::HexTubeRenderer");
+  WString_Assign(L"PixelStorm::HexTubeRenderer");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_30[1] = 1;
   Connect::ClassData::ctor_dtor(local_30,DAT_01942170,0xb,0x1c,8,&DAT_00f4052c);
@@ -10192,10 +10352,10 @@ void std::bad_alloc::ctor_dtor(void)
     LVar3 = InterlockedDecrement((LONG *)(local_30[0] + -4));
     if (LVar3 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_30[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_30[0] + -4,DAT_011e86d8);
     }
   }
-  puVar2 = (undefined4 *)FUN_004665d0(8,DAT_01941a10);
+  puVar2 = (undefined4 *)Mem_AllocWithTlsHeap(8,DAT_01941a10);
   if (puVar2 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_011007ec,1);
     local_18[0] = vftable;
@@ -10232,9 +10392,11 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 006cb950  FUN_006cb950
+// 006cb950  Shutdown_ReleaseGlobalsPair
 
-void FUN_006cb950(void)
+/* AI name (med): releases two globals with object free */
+
+void Shutdown_ReleaseGlobalsPair(void)
 
 {
   if (DAT_01942140 == (int *)0x0) {
@@ -10247,10 +10409,10 @@ void FUN_006cb950(void)
   }
   if (*DAT_01942140 == 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(DAT_01942140,DAT_011e86d8);
+    Mem_FreeOrRelease(DAT_01942140,DAT_011e86d8);
   }
                     /* WARNING: Subroutine does not return */
-  FUN_00466680(*DAT_01942140,DAT_011e86d8);
+  Mem_FreeOrRelease(*DAT_01942140,DAT_011e86d8);
 }
 
 
@@ -10377,7 +10539,7 @@ void PixelStorm::HexTubeRenderer::vf14
     pfVar15[-0x3c] = fVar33 * (fVar12 * fVar17 + fVar19 * fVar13 + fVar18 * fVar14 + fVar20);
     pfVar15[-0x3b] = fVar33 * fVar24;
     pfVar15[-0x3a] = fVar33 * (fVar12 * fVar31 + fVar29 * fVar13 + fVar30 * fVar14 + fVar28);
-    fVar33 = (float)FUN_006b6fd0(param_1);
+    fVar33 = (float)Color_PackRgbaFromFloats(param_1);
     pfVar15[-0xcf] = fVar33;
     if (*(char *)(in_ECX + 0xa1) == '\0') {
       if (*(char *)(in_ECX + 0xa2) != '\0') {
@@ -10496,7 +10658,7 @@ void PixelStorm::HexTubeRenderer::vf14
     pfVar15[0xa8] = (fVar12 * fVar17 + fVar19 * fVar13 + fVar18 * fVar14 + fVar20) * fVar32;
     pfVar15[0xa9] = fVar32 * (fVar12 * fVar27 + fVar25 * fVar13 + fVar26 * fVar14 + fVar24);
     pfVar15[0xaa] = fVar32 * (fVar12 * fVar31 + fVar29 * fVar13 + fVar30 * fVar14 + fVar28);
-    fVar32 = (float)FUN_006b6fd0(param_1);
+    fVar32 = (float)Color_PackRgbaFromFloats(param_1);
     pfVar15[3] = fVar32;
     pfVar15[0x1b] = fVar32;
     pfVar15[0x3f] = fVar32;
@@ -10716,10 +10878,10 @@ void PixelStorm::PentaTubeRenderer::vf00(byte param_1)
   undefined4 *in_ECX;
   
   *in_ECX = vftable;
-  FUN_006d5290();
+  Renderer_ShutdownSubsystems();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -10773,7 +10935,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_30[1] = 0;
-  puVar2 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar2 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar2 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_24,&PTR_s_bad_allocation_01100844,1);
     local_24[0] = vftable;
@@ -10782,7 +10944,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_28 = puVar2;
-  FUN_00467320(L"PixelStorm::PentaTubeRenderer");
+  WString_Assign(L"PixelStorm::PentaTubeRenderer");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_30[1] = 1;
   Connect::ClassData::ctor_dtor(local_30,DAT_01942170,0xb,0x1b,8,&DAT_00f405e8);
@@ -10794,10 +10956,10 @@ void std::bad_alloc::ctor_dtor(void)
     LVar3 = InterlockedDecrement((LONG *)(local_30[0] + -4));
     if (LVar3 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_30[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_30[0] + -4,DAT_011e86d8);
     }
   }
-  puVar2 = (undefined4 *)FUN_004665d0(8,DAT_01941a10);
+  puVar2 = (undefined4 *)Mem_AllocWithTlsHeap(8,DAT_01941a10);
   if (puVar2 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100844,1);
     local_18[0] = vftable;
@@ -10831,9 +10993,11 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 006cdea0  FUN_006cdea0
+// 006cdea0  Global_ReleaseAndClearI
 
-void FUN_006cdea0(void)
+/* AI name (med): releases global, nulls it */
+
+void Global_ReleaseAndClearI(void)
 
 {
   if (DAT_01942148 == (int *)0x0) {
@@ -10846,10 +11010,10 @@ void FUN_006cdea0(void)
   }
   if (*DAT_01942148 == 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(DAT_01942148,DAT_011e86d8);
+    Mem_FreeOrRelease(DAT_01942148,DAT_011e86d8);
   }
                     /* WARNING: Subroutine does not return */
-  FUN_00466680(*DAT_01942148,DAT_011e86d8);
+  Mem_FreeOrRelease(*DAT_01942148,DAT_011e86d8);
 }
 
 
@@ -10975,7 +11139,7 @@ void PixelStorm::PentaTubeRenderer::vf14
          (float)((double)fVar19 * (double)fVar8 + (double)fVar21 * (double)fVar7 +
                  (double)fVar20 * (double)fVar9 + dVar29) * fVar27;
     pfVar10[-0x3a] = (fVar23 * fVar8 + fVar25 * fVar7 + fVar24 * fVar9 + fVar22) * fVar27;
-    fVar27 = (float)FUN_006b6fd0(param_1);
+    fVar27 = (float)Color_PackRgbaFromFloats(param_1);
     pfVar10[-0xab] = fVar27;
     if (*(char *)(in_ECX + 0xa1) == '\0') {
       if (*(char *)(in_ECX + 0xa2) != '\0') {
@@ -11093,7 +11257,7 @@ void PixelStorm::PentaTubeRenderer::vf14
          (float)((double)fVar19 * (double)fVar8 + (double)fVar21 * (double)fVar7 +
                  (double)fVar20 * (double)fVar9 + dVar29) * fVar26;
     pfVar10[0x86] = (fVar23 * fVar8 + fVar25 * fVar7 + fVar24 * fVar9 + fVar22) * fVar26;
-    fVar26 = (float)FUN_006b6fd0(param_1);
+    fVar26 = (float)Color_PackRgbaFromFloats(param_1);
     pfVar10[3] = fVar26;
     pfVar10[0x1b] = fVar26;
     pfVar10[0x3f] = fVar26;
@@ -11283,10 +11447,10 @@ void PixelStorm::SquareTubeRenderer::vf00(byte param_1)
   undefined4 *in_ECX;
   
   *in_ECX = vftable;
-  FUN_006d5290();
+  Renderer_ShutdownSubsystems();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -11340,7 +11504,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_30[1] = 0;
-  puVar2 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar2 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar2 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_24,&PTR_s_bad_allocation_01100874,1);
     local_24[0] = vftable;
@@ -11349,7 +11513,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_28 = puVar2;
-  FUN_00467320(L"PixelStorm::SquareTubeRenderer");
+  WString_Assign(L"PixelStorm::SquareTubeRenderer");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_30[1] = 1;
   Connect::ClassData::ctor_dtor(local_30,DAT_01942170,0xb,0x1a,8,&DAT_00f406a0);
@@ -11361,10 +11525,10 @@ void std::bad_alloc::ctor_dtor(void)
     LVar3 = InterlockedDecrement((LONG *)(local_30[0] + -4));
     if (LVar3 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_30[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_30[0] + -4,DAT_011e86d8);
     }
   }
-  puVar2 = (undefined4 *)FUN_004665d0(8,DAT_01941a10);
+  puVar2 = (undefined4 *)Mem_AllocWithTlsHeap(8,DAT_01941a10);
   if (puVar2 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100874,1);
     local_18[0] = vftable;
@@ -11395,9 +11559,11 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 006cfe70  FUN_006cfe70
+// 006cfe70  Global_ReleaseDualPointers_006cfe70
 
-void FUN_006cfe70(void)
+/* AI name (med): frees global pointer pair, deleting one via vtable */
+
+void Global_ReleaseDualPointers_006cfe70(void)
 
 {
   if (DAT_01942150 == (int *)0x0) {
@@ -11410,10 +11576,10 @@ void FUN_006cfe70(void)
   }
   if (*DAT_01942150 == 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(DAT_01942150,DAT_011e86d8);
+    Mem_FreeOrRelease(DAT_01942150,DAT_011e86d8);
   }
                     /* WARNING: Subroutine does not return */
-  FUN_00466680(*DAT_01942150,DAT_011e86d8);
+  Mem_FreeOrRelease(*DAT_01942150,DAT_011e86d8);
 }
 
 
@@ -11520,7 +11686,7 @@ void PixelStorm::SquareTubeRenderer::vf14
     pfVar6[-0x3c] = fVar23 * (fVar10 * fVar4 + fVar8 * fVar3 + fVar9 * fVar5 + fVar11);
     pfVar6[-0x3b] = (fVar16 * fVar4 + fVar18 * fVar3 + fVar17 * fVar5 + fVar15) * fVar23;
     pfVar6[-0x3a] = (fVar20 * fVar4 + fVar22 * fVar3 + fVar21 * fVar5 + fVar19) * fVar23;
-    fVar23 = (float)FUN_006b6fd0(param_1);
+    fVar23 = (float)Color_PackRgbaFromFloats(param_1);
     pfVar6[-0x87] = fVar23;
     if (*(char *)(in_ECX + 0xa1) == '\0') {
       if (*(char *)(in_ECX + 0xa2) != '\0') {
@@ -11609,7 +11775,7 @@ void PixelStorm::SquareTubeRenderer::vf14
     pfVar6[0x60] = fVar23 * (fVar10 * fVar4 + fVar8 * fVar3 + fVar9 * fVar5 + fVar11);
     pfVar6[0x61] = (fVar16 * fVar4 + fVar18 * fVar3 + fVar17 * fVar5 + fVar15) * fVar23;
     pfVar6[0x62] = (fVar20 * fVar4 + fVar22 * fVar3 + fVar21 * fVar5 + fVar19) * fVar23;
-    fVar23 = (float)FUN_006b6fd0(param_1);
+    fVar23 = (float)Color_PackRgbaFromFloats(param_1);
     pfVar6[3] = fVar23;
     pfVar6[0x1b] = fVar23;
     pfVar6[0x3f] = fVar23;
@@ -11765,10 +11931,10 @@ void PixelStorm::TriTubeRenderer::vf00(byte param_1)
   undefined4 *in_ECX;
   
   *in_ECX = vftable;
-  FUN_006d5290();
+  Renderer_ShutdownSubsystems();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -11822,7 +11988,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_30[1] = 0;
-  puVar2 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar2 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar2 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_24,&PTR_s_bad_allocation_011008a4,1);
     local_24[0] = vftable;
@@ -11831,7 +11997,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_28 = puVar2;
-  FUN_00467320(L"PixelStorm::TriTubeRenderer");
+  WString_Assign(L"PixelStorm::TriTubeRenderer");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_30[1] = 1;
   Connect::ClassData::ctor_dtor(local_30,DAT_01942170,0xb,0x19,8,&DAT_00f40744);
@@ -11843,10 +12009,10 @@ void std::bad_alloc::ctor_dtor(void)
     LVar3 = InterlockedDecrement((LONG *)(local_30[0] + -4));
     if (LVar3 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_30[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_30[0] + -4,DAT_011e86d8);
     }
   }
-  puVar2 = (undefined4 *)FUN_004665d0(8,DAT_01941a10);
+  puVar2 = (undefined4 *)Mem_AllocWithTlsHeap(8,DAT_01941a10);
   if (puVar2 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_011008a4,1);
     local_18[0] = vftable;
@@ -11874,9 +12040,11 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 006d18c0  FUN_006d18c0
+// 006d18c0  ReleaseGlobalPtr_006d18c0
 
-void FUN_006d18c0(void)
+/* AI name (med): releases global object pointers via vtable */
+
+void ReleaseGlobalPtr_006d18c0(void)
 
 {
   if (DAT_01942158 == (int *)0x0) {
@@ -11889,10 +12057,10 @@ void FUN_006d18c0(void)
   }
   if (*DAT_01942158 == 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(DAT_01942158,DAT_011e86d8);
+    Mem_FreeOrRelease(DAT_01942158,DAT_011e86d8);
   }
                     /* WARNING: Subroutine does not return */
-  FUN_00466680(*DAT_01942158,DAT_011e86d8);
+  Mem_FreeOrRelease(*DAT_01942158,DAT_011e86d8);
 }
 
 
@@ -11995,7 +12163,7 @@ void PixelStorm::TriTubeRenderer::vf14
          (float)((double)fVar18 * (double)fVar6 + (double)fVar4 * (double)fVar17 +
                  (double)fVar16 * (double)fVar7 + dVar27) * fVar24;
     pfVar9[-0x3a] = (fVar20 * fVar6 + fVar4 * fVar21 + fVar22 * fVar7 + fVar19) * fVar24;
-    fVar24 = (float)FUN_006b6fd0(param_1);
+    fVar24 = (float)Color_PackRgbaFromFloats(param_1);
     pfVar9[-99] = fVar24;
     if (*(char *)(in_ECX + 0xa1) == '\0') {
       if (*(char *)(in_ECX + 0xa2) != '\0') {
@@ -12056,7 +12224,7 @@ void PixelStorm::TriTubeRenderer::vf14
     pfVar9[0x3d] = fVar24 * (float)((double)fVar18 * (double)fVar6 + (double)fVar4 * (double)fVar17
                                     + (double)fVar16 * (double)fVar7 + dVar27);
     pfVar9[0x3e] = fVar24 * (fVar20 * fVar6 + fVar4 * fVar21 + fVar22 * fVar7 + fVar19);
-    fVar24 = (float)FUN_006b6fd0(param_1);
+    fVar24 = (float)Color_PackRgbaFromFloats(param_1);
     pfVar9[3] = fVar24;
     pfVar9[0x1b] = fVar24;
     pfVar9[0x3f] = fVar24;
@@ -12178,10 +12346,10 @@ void PixelStorm::RibbonCrossRenderer::vf00(byte param_1)
   undefined4 *in_ECX;
   
   *in_ECX = vftable;
-  FUN_006d5290();
+  Renderer_ShutdownSubsystems();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -12235,7 +12403,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_30[1] = 0;
-  puVar2 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar2 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar2 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_24,&PTR_s_bad_allocation_011008d4,1);
     local_24[0] = vftable;
@@ -12244,7 +12412,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_28 = puVar2;
-  FUN_00467320(L"PixelStorm::RibbonCrossRenderer");
+  WString_Assign(L"PixelStorm::RibbonCrossRenderer");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_30[1] = 1;
   Connect::ClassData::ctor_dtor(local_30,DAT_01942170,0xb,0x18,8,&DAT_00f407dc);
@@ -12256,10 +12424,10 @@ void std::bad_alloc::ctor_dtor(void)
     LVar3 = InterlockedDecrement((LONG *)(local_30[0] + -4));
     if (LVar3 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_30[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_30[0] + -4,DAT_011e86d8);
     }
   }
-  puVar2 = (undefined4 *)FUN_004665d0(8,DAT_01941a10);
+  puVar2 = (undefined4 *)Mem_AllocWithTlsHeap(8,DAT_01941a10);
   if (puVar2 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_011008d4,1);
     local_18[0] = vftable;
@@ -12293,9 +12461,11 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 006d2c60  FUN_006d2c60
+// 006d2c60  Shutdown_ReleaseGlobalsPair2
 
-void FUN_006d2c60(void)
+/* AI name (med): releases two globals, same pattern as sibling */
+
+void Shutdown_ReleaseGlobalsPair2(void)
 
 {
   if (DAT_01942160 == (int *)0x0) {
@@ -12308,10 +12478,10 @@ void FUN_006d2c60(void)
   }
   if (*DAT_01942160 == 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(DAT_01942160,DAT_011e86d8);
+    Mem_FreeOrRelease(DAT_01942160,DAT_011e86d8);
   }
                     /* WARNING: Subroutine does not return */
-  FUN_00466680(*DAT_01942160,DAT_011e86d8);
+  Mem_FreeOrRelease(*DAT_01942160,DAT_011e86d8);
 }
 
 
@@ -12438,7 +12608,7 @@ void PixelStorm::RibbonCrossRenderer::vf14
          (float)((double)fVar21 * (double)fVar7 + (double)fVar19 * (double)fVar8 +
                  (double)fVar20 * (double)fVar9 + dVar29) * fVar27;
     pfVar10[-0x16] = (fVar25 * fVar7 + fVar23 * fVar8 + fVar24 * fVar9 + fVar22) * fVar27;
-    fVar27 = (float)FUN_006b6fd0(param_1);
+    fVar27 = (float)Color_PackRgbaFromFloats(param_1);
     pfVar10[-0x87] = fVar27;
     if (*(char *)(in_ECX + 0xa1) == '\0') {
       if (*(char *)(in_ECX + 0xa2) != '\0') {
@@ -12539,7 +12709,7 @@ void PixelStorm::RibbonCrossRenderer::vf14
          (float)((double)fVar21 * (double)fVar7 + (double)fVar19 * (double)fVar8 +
                  (double)fVar20 * (double)fVar9 + dVar29) * fVar26;
     pfVar10[0x86] = (fVar25 * fVar7 + fVar23 * fVar8 + fVar24 * fVar9 + fVar22) * fVar26;
-    fVar26 = (float)FUN_006b6fd0(param_1);
+    fVar26 = (float)Color_PackRgbaFromFloats(param_1);
     pfVar10[3] = fVar26;
     pfVar10[0x1b] = fVar26;
     pfVar10[0x3f] = fVar26;
@@ -12693,10 +12863,10 @@ void PixelStorm::RibbonRenderer::vf00(byte param_1)
   undefined4 *in_ECX;
   
   *in_ECX = vftable;
-  FUN_006d5290();
+  Renderer_ShutdownSubsystems();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -12750,7 +12920,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_30[1] = 0;
-  puVar2 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar2 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar2 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_24,&PTR_s_bad_allocation_01100908,1);
     local_24[0] = vftable;
@@ -12759,7 +12929,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_28 = puVar2;
-  FUN_00467320(L"PixelStorm::RibbonRenderer");
+  WString_Assign(L"PixelStorm::RibbonRenderer");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_30[1] = 1;
   Connect::ClassData::ctor_dtor(local_30,DAT_01942170,0xb,0x17,8,&DAT_00f40880);
@@ -12771,10 +12941,10 @@ void std::bad_alloc::ctor_dtor(void)
     LVar3 = InterlockedDecrement((LONG *)(local_30[0] + -4));
     if (LVar3 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_30[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_30[0] + -4,DAT_011e86d8);
     }
   }
-  puVar2 = (undefined4 *)FUN_004665d0(8,DAT_01941a10);
+  puVar2 = (undefined4 *)Mem_AllocWithTlsHeap(8,DAT_01941a10);
   if (puVar2 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100908,1);
     local_18[0] = vftable;
@@ -12799,9 +12969,11 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 006d48e0  FUN_006d48e0
+// 006d48e0  Global_ReleaseDualPointers_006d48e0
 
-void FUN_006d48e0(void)
+/* AI name (med): frees global pointer pair, deleting one via vtable */
+
+void Global_ReleaseDualPointers_006d48e0(void)
 
 {
   if (DAT_01942168 == (int *)0x0) {
@@ -12814,10 +12986,10 @@ void FUN_006d48e0(void)
   }
   if (*DAT_01942168 == 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(DAT_01942168,DAT_011e86d8);
+    Mem_FreeOrRelease(DAT_01942168,DAT_011e86d8);
   }
                     /* WARNING: Subroutine does not return */
-  FUN_00466680(*DAT_01942168,DAT_011e86d8);
+  Mem_FreeOrRelease(*DAT_01942168,DAT_011e86d8);
 }
 
 
@@ -12908,7 +13080,7 @@ void PixelStorm::RibbonRenderer::vf14
     pfVar6[-0x16] =
          (float)((double)fVar18 * (double)fVar23 + (double)fVar19 * (double)fVar5 +
                  (double)fVar20 * (double)fVar4 + dVar25) * fVar1;
-    fVar23 = (float)FUN_006b6fd0(param_1);
+    fVar23 = (float)Color_PackRgbaFromFloats(param_1);
     pfVar6[-0x1b] = fVar23;
     if (*(char *)(in_ECX + 0xa1) == '\0') {
       if (*(char *)(in_ECX + 0xa2) != '\0') {
@@ -12943,7 +13115,7 @@ void PixelStorm::RibbonRenderer::vf14
     pfVar6[0x19] = (fVar15 * fVar23 + fVar14 * fVar5 + fVar13 * fVar4 + fVar12) * fVar22;
     pfVar6[0x1a] = (float)((double)fVar18 * (double)fVar23 + (double)fVar19 * (double)fVar5 +
                            (double)fVar20 * (double)fVar4 + dVar25) * fVar22;
-    fVar22 = (float)FUN_006b6fd0(param_1);
+    fVar22 = (float)Color_PackRgbaFromFloats(param_1);
     pfVar6[3] = fVar22;
     pfVar6[0x1b] = fVar22;
     (**(code **)(**(int **)(in_ECX + 0x90) + 0x2c))(param_1);
@@ -12989,9 +13161,11 @@ LAB_006d521c:
 
 
 
-// 006d5230  FUN_006d5230
+// 006d5230  Global_ReleaseSingletonB
 
-void FUN_006d5230(void)
+/* AI name (med): releases global object then nulls it */
+
+void Global_ReleaseSingletonB(void)
 
 {
   if (DAT_01942170 != (undefined4 *)0x0) {
@@ -13003,9 +13177,11 @@ void FUN_006d5230(void)
 
 
 
-// 006d5260  FUN_006d5260
+// 006d5260  PixelStormRenderer_Init
 
-void FUN_006d5260(undefined4 param_1)
+/* AI name (high): constructs PixelStorm renderer, zeroes four fields */
+
+void PixelStormRenderer_Init(undefined4 param_1)
 
 {
   int in_ECX;
@@ -13020,9 +13196,11 @@ void FUN_006d5260(undefined4 param_1)
 
 
 
-// 006d5290  FUN_006d5290
+// 006d5290  Renderer_ShutdownSubsystems
 
-void FUN_006d5290(void)
+/* AI name (med): calls four subsystem teardowns then renderer dtor */
+
+void Renderer_ShutdownSubsystems(void)
 
 {
   int in_ECX;
@@ -13081,7 +13259,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100934,1);
     local_18[0] = vftable;
@@ -13090,7 +13268,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::TubeRenderer");
+  WString_Assign(L"PixelStorm::TubeRenderer");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01942188,0xb,0x16,8,&DAT_00f4091c);
@@ -13101,7 +13279,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -13111,6 +13289,8 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 // 006d5450  FUN_006d5450
+
+/* AI guess (low): Renderer_ReadPassConfig - reads renderer config fields via vtable calls */
 
 void FUN_006d5450(int *param_1,undefined4 param_2,int param_3)
 
@@ -13128,16 +13308,16 @@ void FUN_006d5450(int *param_1,undefined4 param_2,int param_3)
     (**(code **)(*param_1 + 0x18))(in_ECX + 0xa0,1);
     piVar2 = (int *)(**(code **)(*param_1 + 0x18))(in_ECX + 0xa1,1);
     (**(code **)(*piVar2 + 0x18))(in_ECX + 0xa2,1);
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0x90) = uVar1;
     if (*(int *)(param_3 + 0xc) < 1) {
-      uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+      uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
       *(undefined4 *)(in_ECX + 0x94) = uVar1;
       if (*(int *)(param_3 + 0xc) < 1) {
-        uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+        uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
         *(undefined4 *)(in_ECX + 0x98) = uVar1;
         if (*(int *)(param_3 + 0xc) < 1) {
-          uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+          uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
           *(undefined4 *)(in_ECX + 0x9c) = uVar1;
         }
       }
@@ -13150,6 +13330,8 @@ void FUN_006d5450(int *param_1,undefined4 param_2,int param_3)
 
 // 006d5540  FUN_006d5540
 
+/* AI guess (low): Renderer_InitDefaults - calls base vf02 then four init helpers */
+
 void FUN_006d5540(int *param_1,int param_2)
 
 {
@@ -13161,10 +13343,10 @@ void FUN_006d5540(int *param_1,int param_2)
     piVar1 = (int *)(**(code **)(*param_1 + 0x1c))(in_ECX + 0xa0,1);
     piVar1 = (int *)(**(code **)(*piVar1 + 0x1c))(in_ECX + 0xa1,1);
     (**(code **)(*piVar1 + 0x1c))(in_ECX + 0xa2,1);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
   }
   return;
 }
@@ -13172,6 +13354,8 @@ void FUN_006d5540(int *param_1,int param_2)
 
 
 // 006d55d0  FUN_006d55d0
+
+/* AI guess (low): Render_ApplyTransformAndDraw - transforms point then virtual draw call */
 
 void FUN_006d55d0(undefined4 param_1,float *param_2,undefined4 param_3,undefined4 *param_4,
                  undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8)
@@ -13224,7 +13408,7 @@ LAB_006d570a:
       goto LAB_006d570a;
     }
     if (cVar1 == '\x03') {
-      FUN_006c9290(&local_4c,param_3,2,1);
+      Basis_BuildOrthonormal(&local_4c,param_3,2,1);
     }
   }
   param_4 = &local_40;
@@ -13236,6 +13420,8 @@ LAB_006d5717:
 
 
 // 006d5740  FUN_006d5740
+
+/* AI guess (low): Singleton_Release01942174 - Releases global object if set, clears pointer */
 
 void FUN_006d5740(void)
 
@@ -13275,7 +13461,7 @@ void PixelStorm::GlowRenderer::vf00(byte param_1)
   BillboardRenderer::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -13301,7 +13487,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100938,1);
     local_18[0] = vftable;
@@ -13310,7 +13496,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::GlowRenderer");
+  WString_Assign(L"PixelStorm::GlowRenderer");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_0194217c,0xb,0x25,8,&DAT_00f40954);
@@ -13321,7 +13507,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -13552,9 +13738,11 @@ void PixelStorm::GlowRenderer::vf13
 
 
 
-// 006d6370  FUN_006d6370
+// 006d6370  Singleton_Release_D
 
-void FUN_006d6370(void)
+/* AI name (med): calls virtual delete and nulls global */
+
+void Singleton_Release_D(void)
 
 {
   if (DAT_01942178 != (undefined4 *)0x0) {
@@ -13608,7 +13796,7 @@ void PixelStorm::CardRenderer::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -13628,7 +13816,7 @@ void PixelStorm::CardRenderer::vf01(undefined4 param_1,undefined4 param_2,int pa
   uVar1 = FUN_0048dec0(param_2,DAT_01942178);
   BillboardRenderer::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0xa8) = uVar1;
   }
   return;
@@ -13643,7 +13831,7 @@ void PixelStorm::CardRenderer::vf02(undefined4 param_1,int param_2)
 {
   BillboardRenderer::vf02(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
-    FUN_006abf30(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
   }
   return;
 }
@@ -13669,7 +13857,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100964,1);
     local_18[0] = vftable;
@@ -13678,7 +13866,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::CardRenderer");
+  WString_Assign(L"PixelStorm::CardRenderer");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_0194217c,0xb,0x15,9,&DAT_00f409e4);
@@ -13689,7 +13877,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -13727,7 +13915,7 @@ void PixelStorm::CardRenderer::vf13
   fVar7 = *(float *)(param_3 + (uint)*(ushort *)(param_1 + 0x146) * 4) * *(float *)(param_3 + 0x40);
   fVar8 = *(float *)(param_3 + (uint)*(ushort *)(param_1 + 0x146) * 4 + 4) *
           *(float *)(param_3 + 0x40);
-  fVar4 = (float)FUN_006b6fd0(param_2);
+  fVar4 = (float)Color_PackRgbaFromFloats(param_2);
   *pfVar1 = param_5[3] * fVar8 + *param_5 * fVar7 + param_5[6] * 0.0 + param_5[9];
   pfVar1[1] = param_5[1] * fVar7 + fVar8 * param_5[4] + param_5[7] * 0.0 + param_5[10];
   pfVar1[2] = param_5[2] * fVar7 + param_5[5] * fVar8 + param_5[8] * 0.0 + param_5[0xb];
@@ -13790,9 +13978,11 @@ void PixelStorm::CardRenderer::vf13
 
 
 
-// 006d6d90  FUN_006d6d90
+// 006d6d90  Cleanup_DeleteGlobalObj_194217c
 
-void FUN_006d6d90(void)
+/* AI name (med): deletes global via vtable then nulls */
+
+void Cleanup_DeleteGlobalObj_194217c(void)
 
 {
   if (DAT_0194217c != (undefined4 *)0x0) {
@@ -13866,7 +14056,7 @@ void PixelStorm::BillboardRenderer::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -13890,22 +14080,22 @@ void PixelStorm::BillboardRenderer::vf01(undefined4 param_1,uint *param_2,int pa
     *(undefined4 *)(in_ECX + 0x4c) = 4;
     *(undefined1 *)(in_ECX + 0x51) = 3;
     *(undefined1 *)(in_ECX + 0x52) = 2;
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0x90) = uVar1;
     if (*(int *)(param_3 + 0xc) < 1) {
-      uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+      uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
       *(undefined4 *)(in_ECX + 0xa0) = uVar1;
       if (*(int *)(param_3 + 0xc) < 1) {
-        uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+        uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
         *(undefined4 *)(in_ECX + 0xa4) = uVar1;
         if (*(int *)(param_3 + 0xc) < 1) {
-          uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+          uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
           *(undefined4 *)(in_ECX + 0x98) = uVar1;
           if (*(int *)(param_3 + 0xc) < 1) {
-            uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+            uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
             *(undefined4 *)(in_ECX + 0x9c) = uVar1;
             if ((*(int *)(param_3 + 0xc) < 1) && (0x5fffff < (*param_2 & 0xfff00000))) {
-              uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+              uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
               *(undefined4 *)(in_ECX + 0x94) = uVar1;
             }
           }
@@ -13925,12 +14115,12 @@ void PixelStorm::BillboardRenderer::vf02(undefined4 param_1,int param_2)
 {
   Renderer::vf02(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
   }
   return;
 }
@@ -13978,7 +14168,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100990,1);
     local_18[0] = vftable;
@@ -13987,7 +14177,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::BillboardRenderer");
+  WString_Assign(L"PixelStorm::BillboardRenderer");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01942188,0xb,0x24,8,&DAT_00f40a70);
@@ -13998,7 +14188,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -14051,7 +14241,7 @@ void PixelStorm::BillboardRenderer::vf13
   pfVar1[0x1e] = *pfVar1;
   pfVar1[0x1f] = pfVar1[1];
   pfVar1[0x20] = pfVar1[2];
-  fVar6 = (float)FUN_006b6fd0(param_2);
+  fVar6 = (float)Color_PackRgbaFromFloats(param_2);
   pfVar1[3] = fVar6;
   iVar2 = 1;
   if (1 < *(ushort *)((int)param_1 + 0x142)) {
@@ -14084,9 +14274,11 @@ void PixelStorm::BillboardRenderer::vf13
 
 
 
-// 006d7740  FUN_006d7740
+// 006d7740  Global_ReleaseSingleton
 
-void FUN_006d7740(void)
+/* AI name (med): releases global holder then nulls it */
+
+void Global_ReleaseSingleton(void)
 
 {
   if (DAT_01942180 != (undefined4 *)0x0) {
@@ -14135,7 +14327,7 @@ void PixelStorm::ShardRenderer::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -14159,7 +14351,7 @@ void PixelStorm::ShardRenderer::vf01(undefined4 param_1,undefined4 param_2,int p
     *(undefined4 *)(in_ECX + 0x4c) = 4;
     *(undefined1 *)(in_ECX + 0x51) = 3;
     *(undefined1 *)(in_ECX + 0x52) = 1;
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0x90) = uVar1;
   }
   return;
@@ -14174,7 +14366,7 @@ void PixelStorm::ShardRenderer::vf02(undefined4 param_1,int param_2)
 {
   Renderer::vf02(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
-    FUN_006abf30(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
   }
   return;
 }
@@ -14218,7 +14410,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100994,1);
     local_18[0] = vftable;
@@ -14227,7 +14419,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::ShardRenderer");
+  WString_Assign(L"PixelStorm::ShardRenderer");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01942188,0xb,0x14,7,&DAT_00f40b08);
@@ -14238,7 +14430,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -14274,7 +14466,7 @@ void PixelStorm::ShardRenderer::vf13
   pfVar1[8] = *param_5 * fVar4 + fVar3 * param_5[3] + param_5[6] * 0.0 + param_5[9];
   pfVar1[9] = param_5[1] * fVar4 + param_5[4] * fVar3 + param_5[7] * 0.0 + param_5[10];
   pfVar1[10] = param_5[5] * fVar3 + fVar4 * param_5[2] + param_5[8] * 0.0 + param_5[0xb];
-  fVar2 = (float)FUN_006b6fd0(param_2);
+  fVar2 = (float)Color_PackRgbaFromFloats(param_2);
   pfVar1[3] = fVar2;
   pfVar1[0xb] = fVar2;
   pfVar1[7] = fVar2;
@@ -14284,9 +14476,11 @@ void PixelStorm::ShardRenderer::vf13
 
 
 
-// 006d7d70  FUN_006d7d70
+// 006d7d70  Global_ReleaseSingleton_01942184
 
-void FUN_006d7d70(void)
+/* AI name (med): Releases global singleton pointer and clears it */
+
+void Global_ReleaseSingleton_01942184(void)
 
 {
   if (DAT_01942184 != (undefined4 *)0x0) {
@@ -14309,7 +14503,7 @@ void PixelStorm::PointRenderer::vf00(byte param_1)
   Renderer::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -14355,7 +14549,7 @@ void PixelStorm::PointRenderer::vf13
   *puVar1 = *(undefined4 *)(param_5 + 0x24);
   puVar1[1] = *(undefined4 *)(param_5 + 0x28);
   puVar1[2] = *(undefined4 *)(param_5 + 0x2c);
-  uVar2 = FUN_006b6fd0(param_2);
+  uVar2 = Color_PackRgbaFromFloats(param_2);
   puVar1[3] = uVar2;
   *param_4 = *param_4 + 0x10;
   return;
@@ -14382,7 +14576,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_011009c0,1);
     local_18[0] = vftable;
@@ -14391,7 +14585,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::PointRenderer");
+  WString_Assign(L"PixelStorm::PointRenderer");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01942188,0xb,0x12,7,&DAT_00f40ba0);
@@ -14402,7 +14596,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -14411,9 +14605,11 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 006d7fe0  FUN_006d7fe0
+// 006d7fe0  Global_ReleaseObj01942188
 
-void FUN_006d7fe0(void)
+/* AI name (med): destroys global object, clears pointer */
+
+void Global_ReleaseObj01942188(void)
 
 {
   if (DAT_01942188 != (undefined4 *)0x0) {
@@ -14433,7 +14629,7 @@ undefined4 PixelStorm::AreaGlowRenderer::vf0E(undefined4 param_1)
   undefined4 uVar1;
   undefined4 in_ECX;
   
-  uVar1 = FUN_006ae780(4);
+  uVar1 = PixelStorm_CreateComponent(4);
   FUN_006add80(in_ECX,param_1);
   return uVar1;
 }
@@ -14470,9 +14666,11 @@ void PixelStorm::LightRenderer::vf13(void)
 
 
 
-// 006d8170  FUN_006d8170
+// 006d8170  Basis_BuildFromNormal
 
-void FUN_006d8170(float *param_1,int param_2,int param_3,int param_4)
+/* AI name (med): builds orthonormal basis from normal via cross products */
+
+void Basis_BuildFromNormal(float *param_1,int param_2,int param_3,int param_4)
 
 {
   float *pfVar1;
@@ -14606,15 +14804,17 @@ LAB_006d88b7:
 
 
 
-// 006d89a0  thunk_FUN_00402cf0
+// 006d89a0  TableRef_ReleaseEntry
 // (thunk/external - skipped)
 
-// 006d89c0  thunk_FUN_00402cf0
+// 006d89c0  TableRef_ReleaseEntry
 // (thunk/external - skipped)
 
-// 006d8a00  FUN_006d8a00
+// 006d8a00  List_ClearAndFreeHeadB
 
-void FUN_006d8a00(void)
+/* AI name (med): resets sentinel list and frees old head */
+
+void List_ClearAndFreeHeadB(void)
 
 {
   int *piVar1;
@@ -14628,7 +14828,7 @@ void FUN_006d8a00(void)
   *(undefined4 *)(in_ECX + 8) = 0;
   if (iVar2 != *(int *)(in_ECX + 4)) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(iVar2,DAT_011e86d8);
+    Mem_FreeOrRelease(iVar2,DAT_011e86d8);
   }
   return;
 }
@@ -14698,13 +14898,13 @@ undefined4 PixelStorm::ProjectionRenderer::vf0D(wchar_t *param_1)
   }
   iVar1 = wcsncmp(param_1,L"emitter",7);
   if (iVar1 == 0) {
-    uVar3 = FUN_006acc30();
+    uVar3 = Table_LookupValueByKey2();
   }
   if (param_1 != (wchar_t *)0x0) {
     LVar2 = InterlockedDecrement((LONG *)(param_1 + -2));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(param_1 + -2,DAT_011e86d8);
+      Mem_FreeOrRelease(param_1 + -2,DAT_011e86d8);
     }
   }
   return uVar3;
@@ -14712,9 +14912,11 @@ undefined4 PixelStorm::ProjectionRenderer::vf0D(wchar_t *param_1)
 
 
 
-// 006d8c70  FUN_006d8c70
+// 006d8c70  List_PopFrontNode
 
-void FUN_006d8c70(int *param_1,int *param_2)
+/* AI name (med): Unlinks node and returns its value */
+
+void List_PopFrontNode(int *param_1,int *param_2)
 
 {
   int in_ECX;
@@ -14723,7 +14925,7 @@ void FUN_006d8c70(int *param_1,int *param_2)
     *(int *)param_2[1] = *param_2;
     *(int *)(*param_2 + 4) = param_2[1];
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(param_2,DAT_011e86d8);
+    Mem_FreeOrRelease(param_2,DAT_011e86d8);
   }
   *param_1 = *param_2;
   return;
@@ -14731,12 +14933,14 @@ void FUN_006d8c70(int *param_1,int *param_2)
 
 
 
-// 006d8cb0  FUN_006d8cb0
+// 006d8cb0  Wrap_0047c770
 
-void FUN_006d8cb0(undefined4 param_1)
+/* AI name (high): tiny wrapper calling 0047c770 */
+
+void Wrap_0047c770(undefined4 param_1)
 
 {
-  FUN_0047c770(param_1);
+  Handle_AssignNodeRef(param_1);
   return;
 }
 
@@ -14744,10 +14948,12 @@ void FUN_006d8cb0(undefined4 param_1)
 
 // 006d8cd0  FUN_006d8cd0
 
+/* AI guess (low): Wrap_Unk0047C770 - single call wrapper */
+
 void FUN_006d8cd0(undefined4 param_1)
 
 {
-  FUN_0047c770(param_1);
+  Handle_AssignNodeRef(param_1);
   return;
 }
 
@@ -14755,14 +14961,16 @@ void FUN_006d8cd0(undefined4 param_1)
 
 // 006d8d00  FUN_006d8d00
 
+/* AI guess (low): Obj_DestroyAndFreeField4B - helper call then frees field 4 */
+
 void FUN_006d8d00(void)
 
 {
   int in_ECX;
   
-  FUN_006d8a00();
+  List_ClearAndFreeHeadB();
                     /* WARNING: Subroutine does not return */
-  FUN_00466680(*(undefined4 *)(in_ECX + 4),DAT_011e86d8);
+  Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 4),DAT_011e86d8);
 }
 
 
@@ -14816,7 +15024,7 @@ void PixelStorm::Renderer::vf02(int *param_1,int param_2)
     if (piVar2 != *(int **)(in_ECX + 0x44)) {
       do {
         piVar2 = (int *)*piVar2;
-        FUN_0046e150(param_1,iVar1);
+        Serialize_WriteRange(param_1,iVar1);
       } while (piVar2 != (int *)*(int *)(in_ECX + 0x44));
     }
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x60,8);
@@ -14829,16 +15037,16 @@ void PixelStorm::Renderer::vf02(int *param_1,int param_2)
     piVar2 = (int *)(**(code **)(*param_1 + 0x1c))(in_ECX + 0x57,1);
     (**(code **)(*piVar2 + 0x1c))(in_ECX + 0x58,1);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x88,2);
-    FUN_006abf30(param_1,iVar1);
-    FUN_006abf30(param_1,iVar1);
-    FUN_006abf30(param_1,iVar1);
-    FUN_006abf30(param_1,iVar1);
-    FUN_006abf30(param_1,iVar1);
-    FUN_006abf30(param_1,iVar1);
+    Stream_WriteLengthPrefixed(param_1,iVar1);
+    Stream_WriteLengthPrefixed(param_1,iVar1);
+    Stream_WriteLengthPrefixed(param_1,iVar1);
+    Stream_WriteLengthPrefixed(param_1,iVar1);
+    Stream_WriteLengthPrefixed(param_1,iVar1);
+    Stream_WriteLengthPrefixed(param_1,iVar1);
     FUN_006acbe0();
-    FUN_0046e150(param_1,iVar1);
-    FUN_006acc30();
-    FUN_0046e150(param_1,iVar1);
+    Serialize_WriteRange(param_1,iVar1);
+    Table_LookupValueByKey2();
+    Serialize_WriteRange(param_1,iVar1);
   }
   return;
 }
@@ -14846,6 +15054,8 @@ void PixelStorm::Renderer::vf02(int *param_1,int param_2)
 
 
 // 006d8f70  FUN_006d8f70
+
+/* AI guess (low): Mat_TransformBoxCorners - matrix transform of corner vectors */
 
 void FUN_006d8f70(undefined4 param_1,undefined4 param_2,float *param_3,undefined4 param_4,
                  int param_5,undefined4 param_6,float *param_7)
@@ -14898,7 +15108,7 @@ void FUN_006d8f70(undefined4 param_1,undefined4 param_2,float *param_3,undefined
   
   uVar6 = (**(code **)(*in_ECX + 0x44))(&local_4c,param_2);
   fStack_58 = 0.0;
-  FUN_004f11a0(uVar6);
+  Mat3_SetFromEulerAngles(uVar6);
   if (((*(char *)((int)in_ECX + 0x56) != '\0') || (*(char *)((int)in_ECX + 0x55) != '\0')) &&
      (param_7 != (float *)0x0)) {
     if (*(char *)((int)in_ECX + 0x56) == '\0') {
@@ -14963,7 +15173,7 @@ void FUN_006d8f70(undefined4 param_1,undefined4 param_2,float *param_3,undefined
     (**(code **)(*in_ECX + 0x4c))(param_1,param_2,param_5,param_6,&fStack_88);
     return;
   }
-  FUN_004ceb80(param_5 + 0x10);
+  Obj_CopyState12(param_5 + 0x10);
   fStack_54 = *param_3 - fStack_64;
   fStack_50 = param_3[1] - fStack_60;
   local_4c = param_3[2] - fStack_5c;
@@ -14973,13 +15183,13 @@ void FUN_006d8f70(undefined4 param_1,undefined4 param_2,float *param_3,undefined
   else {
     if (cVar5 != '\x02') {
       if (cVar5 == '\x03') {
-        FUN_006c9290(&fStack_54,param_4,2,1);
+        Basis_BuildOrthonormal(&fStack_54,param_4,2,1);
       }
       goto LAB_006d9dd1;
     }
     uVar6 = 0;
   }
-  FUN_006d8170(&fStack_54,2,uVar6,0xffffffff);
+  Basis_BuildFromNormal(&fStack_54,2,uVar6,0xffffffff);
 LAB_006d9dd1:
   fStack_48 = fStack_7c * uStack_b4 + fStack_88 * unaff_EBX + fStack_70 * fStack_b0;
   fStack_3c = fStack_7c * fStack_a8 + fStack_88 * fStack_ac + fStack_70 * fStack_a4;
@@ -15007,7 +15217,7 @@ void std::bad_alloc::ctor_dtor(void)
   int iVar1;
   undefined **local_c [3];
   
-  iVar1 = FUN_004665d0(0xc,DAT_01941a10);
+  iVar1 = Mem_AllocWithTlsHeap(0xc,DAT_01941a10);
   if (iVar1 == 0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_011009ec,1);
     local_c[0] = vftable;
@@ -15031,7 +15241,7 @@ void std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 
   undefined4 *puVar1;
   undefined **local_c [3];
   
-  puVar1 = (undefined4 *)FUN_004665d0(0xc,DAT_01941a10);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0xc,DAT_01941a10);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_011009ec,1);
     local_c[0] = vftable;
@@ -15065,6 +15275,8 @@ void PixelStorm::ProjectionRenderer::vf12
 
 // 006da220  FUN_006da220
 
+/* AI guess (low): Vector_AllocChecked - Allocates buffer, bad_alloc on failure */
+
 void FUN_006da220(void)
 
 {
@@ -15081,21 +15293,25 @@ void FUN_006da220(void)
 
 // 006da240  FUN_006da240
 
+/* AI guess (low): Wrap_DtorFreeMember - calls 006d8a00 then frees member */
+
 void FUN_006da240(void)
 
 {
   int in_ECX;
   
-  FUN_006d8a00();
+  List_ClearAndFreeHeadB();
                     /* WARNING: Subroutine does not return */
-  FUN_00466680(*(undefined4 *)(in_ECX + 4),DAT_011e86d8);
+  Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 4),DAT_011e86d8);
 }
 
 
 
-// 006da2a0  FUN_006da2a0
+// 006da2a0  List_PushNodesN
 
-void FUN_006da2a0(int param_1,int param_2,undefined4 param_3)
+/* AI name (med): allocates and links N list nodes */
+
+void List_PushNodesN(int param_1,int param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -15132,7 +15348,7 @@ void Catch_All_006da311(void)
     iVar1 = *(int *)(unaff_EBP + 8);
     iVar2 = *(uint *)(unaff_EBP + -0x18) - *(uint *)(unaff_EBP + 0xc);
     do {
-      FUN_006d8c70(unaff_EBP + 0xc,*(undefined4 *)(iVar1 + 4));
+      List_PopFrontNode(unaff_EBP + 0xc,*(undefined4 *)(iVar1 + 4));
       iVar2 = iVar2 + -1;
     } while (iVar2 != 0);
   }
@@ -15160,7 +15376,7 @@ void PixelStorm::Renderer::ctor_dtor(undefined4 param_1)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStackY_a4 + 0x88);
   ExceptionList = &local_c;
-  FUN_006eb620(param_1);
+  Thunk_Forward0049bb60(param_1);
   local_4 = 0;
   *in_ECX = vftable;
   uVar2 = std::bad_alloc::ctor_dtor(uVar1);
@@ -15212,7 +15428,7 @@ void PixelStorm::Renderer::ctor_dtor(void)
         *(int **)piVar3[1] = piVar1;
         *(int *)(*piVar3 + 4) = piVar3[1];
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(piVar3,DAT_011e86d8);
+        Mem_FreeOrRelease(piVar3,DAT_011e86d8);
       }
       piVar3 = piVar1;
     } while (piVar1 != (int *)in_ECX[0x11]);
@@ -15224,12 +15440,12 @@ void PixelStorm::Renderer::ctor_dtor(void)
   (**(code **)(*(int *)in_ECX[0x1f] + 0x10))();
   (**(code **)(*(int *)in_ECX[0x1a] + 0x10))();
   local_4._0_1_ = 2;
-  thunk_FUN_00402cf0();
+  TableRef_ReleaseEntry();
   local_4 = CONCAT31(local_4._1_3_,1);
-  thunk_FUN_00402cf0();
-  FUN_006d8a00();
+  TableRef_ReleaseEntry();
+  List_ClearAndFreeHeadB();
                     /* WARNING: Subroutine does not return */
-  FUN_00466680(in_ECX[0x11],DAT_011e86d8);
+  Mem_FreeOrRelease(in_ECX[0x11],DAT_011e86d8);
 }
 
 
@@ -15253,7 +15469,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_011009ec,1);
     local_18[0] = vftable;
@@ -15262,7 +15478,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::Renderer");
+  WString_Assign(L"PixelStorm::Renderer");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01942bcc,0xb,0x11,7,&DAT_00f40c30);
@@ -15273,7 +15489,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -15292,7 +15508,7 @@ void PixelStorm::Renderer::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -15318,7 +15534,7 @@ void PixelStorm::Renderer::vf01(int *param_1,undefined4 param_2,int param_3)
   if (*(int *)(iVar2 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(&param_3,4);
     for (piVar5 = param_1; piVar5 != (int *)0x0; piVar5 = (int *)((int)piVar5 + -1)) {
-      FUN_0046dfc0(param_1,iVar2,4,DAT_0194218c);
+      Serial_CreateObjectFromClass(param_1,iVar2,4,DAT_0194218c);
       iVar1 = *(int *)(in_ECX + 0x44);
       iVar3 = std::bad_alloc::ctor_dtor(iVar1,*(undefined4 *)(iVar1 + 4),auStackY_e4 + 0xe0);
       std::length_error::ctor_dtor(1);
@@ -15328,7 +15544,7 @@ void PixelStorm::Renderer::vf01(int *param_1,undefined4 param_2,int param_3)
     piVar5 = (int *)(in_ECX + 0x60);
     (**(code **)(*param_1 + 0x18))(piVar5,8);
     if ((*piVar5 != DAT_01277b08) || (*(int *)(in_ECX + 100) != DAT_01277b0c)) {
-      uVar4 = FUN_0049d0f0(piVar5,iVar2);
+      uVar4 = Resource_LoadAndPublish(piVar5,iVar2);
       *(undefined4 *)(in_ECX + 0x5c) = uVar4;
     }
     puVar6 = (uint *)(in_ECX + 0x4c);
@@ -15352,27 +15568,27 @@ void PixelStorm::Renderer::vf01(int *param_1,undefined4 param_2,int param_3)
     (**(code **)(*piVar5 + 0x18))(in_ECX + 0x58,1);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x88,2);
     *(undefined1 *)(in_ECX + 0x8a) = 0;
-    uVar4 = FUN_006abdb0(param_1,iVar2,DAT_01941a54);
+    uVar4 = ClassFactory_CreateObject(param_1,iVar2,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0x6c) = uVar4;
     if (*(int *)(iVar2 + 0xc) < 1) {
-      uVar4 = FUN_006abdb0(param_1,iVar2,DAT_01941a54);
+      uVar4 = ClassFactory_CreateObject(param_1,iVar2,DAT_01941a54);
       *(undefined4 *)(in_ECX + 0x70) = uVar4;
       if (*(int *)(iVar2 + 0xc) < 1) {
-        uVar4 = FUN_006abdb0(param_1,iVar2,DAT_01941a54);
+        uVar4 = ClassFactory_CreateObject(param_1,iVar2,DAT_01941a54);
         *(undefined4 *)(in_ECX + 0x74) = uVar4;
         if (*(int *)(iVar2 + 0xc) < 1) {
-          uVar4 = FUN_006abdb0(param_1,iVar2,DAT_01941a54);
+          uVar4 = ClassFactory_CreateObject(param_1,iVar2,DAT_01941a54);
           *(undefined4 *)(in_ECX + 0x78) = uVar4;
           if (*(int *)(iVar2 + 0xc) < 1) {
-            uVar4 = FUN_006abdb0(param_1,iVar2,DAT_01941a54);
+            uVar4 = ClassFactory_CreateObject(param_1,iVar2,DAT_01941a54);
             *(undefined4 *)(in_ECX + 0x7c) = uVar4;
             if (*(int *)(iVar2 + 0xc) < 1) {
-              uVar4 = FUN_006abdb0(param_1,iVar2,DAT_01942bd0);
+              uVar4 = ClassFactory_CreateObject(param_1,iVar2,DAT_01942bd0);
               *(undefined4 *)(in_ECX + 0x68) = uVar4;
               if (*(int *)(iVar2 + 0xc) < 1) {
-                uVar4 = FUN_0046dfc0(param_1,iVar2,4,DAT_01942bc8);
-                FUN_006d8cb0(uVar4);
-                uVar4 = FUN_0046dfc0(param_1,iVar2,4,DAT_019421ac);
+                uVar4 = Serial_CreateObjectFromClass(param_1,iVar2,4,DAT_01942bc8);
+                Wrap_0047c770(uVar4);
+                uVar4 = Serial_CreateObjectFromClass(param_1,iVar2,4,DAT_019421ac);
                 FUN_006d8cd0(uVar4);
               }
             }
@@ -15386,9 +15602,11 @@ void PixelStorm::Renderer::vf01(int *param_1,undefined4 param_2,int param_3)
 
 
 
-// 006da9b0  FUN_006da9b0
+// 006da9b0  Singleton_DestroyF
 
-void FUN_006da9b0(void)
+/* AI name (med): releases global object via vtable slot 0 */
+
+void Singleton_DestroyF(void)
 
 {
   if (DAT_0194218c != (undefined4 *)0x0) {
@@ -15420,9 +15638,9 @@ void PixelStorm::SubEffect::ctor_dtor(void)
   local_4 = 1;
   (**(code **)(*(int *)in_ECX[0x14] + 0x10))(uVar1);
   local_4 = local_4 & 0xffffff00;
-  thunk_FUN_00402cf0();
+  TableRef_ReleaseEntry();
   local_4 = 0xffffffff;
-  FUN_0046dee0();
+  Pool_ReleaseSlotLocked();
   ExceptionList = local_c;
   return;
 }
@@ -15443,9 +15661,9 @@ void PixelStorm::SubEffect::vf02(int *param_1,int param_2)
     piVar1 = (int *)(**(code **)(*piVar1 + 0x1c))(in_ECX + 0x20,0x30);
     piVar1 = (int *)(**(code **)(*piVar1 + 0x1c))(in_ECX + 0x14,4);
     (**(code **)(*piVar1 + 0x1c))(in_ECX + 0x18,4);
-    FUN_006abf30(param_1,param_2);
-    FUN_006acb40();
-    FUN_0046e150(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    HandleTable_Lookup();
+    Serialize_WriteRange(param_1,param_2);
   }
   return;
 }
@@ -15462,7 +15680,7 @@ void PixelStorm::SubEffect::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -15487,11 +15705,11 @@ void PixelStorm::SubEffect::vf01(int *param_1,undefined4 param_2,int param_3)
     piVar2 = (int *)(**(code **)(*param_1 + 0x18))(in_ECX + 0x20,0x30);
     piVar2 = (int *)(**(code **)(*piVar2 + 0x18))(in_ECX + 0x14,4);
     (**(code **)(*piVar2 + 0x18))(in_ECX + 0x18,4);
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0x50) = uVar1;
     if (*(int *)(param_3 + 0xc) < 1) {
-      uVar1 = FUN_0046dfc0(param_1,param_3,4,DAT_01942188);
-      FUN_0047c770(uVar1);
+      uVar1 = Serial_CreateObjectFromClass(param_1,param_3,4,DAT_01942188);
+      Handle_AssignNodeRef(uVar1);
     }
   }
   return;
@@ -15518,7 +15736,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_011009f0,1);
     local_18[0] = vftable;
@@ -15527,7 +15745,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::SubEffect");
+  WString_Assign(L"PixelStorm::SubEffect");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01268cf0,0xb,0x23,2,&DAT_00f40ce0);
@@ -15538,7 +15756,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -15547,9 +15765,11 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 006dad20  FUN_006dad20
+// 006dad20  Global_ReleaseObject_1942190
 
-void FUN_006dad20(void)
+/* AI name (med): vtable dtor on global then null */
+
+void Global_ReleaseObject_1942190(void)
 
 {
   if (DAT_01942190 != (undefined4 *)0x0) {
@@ -15582,7 +15802,7 @@ void PixelStorm::Beam::vf00(byte param_1)
   Trail::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -15625,7 +15845,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100a18,1);
     local_18[0] = vftable;
@@ -15634,7 +15854,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::Beam");
+  WString_Assign(L"PixelStorm::Beam");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01942194,0xb,10,0,&DAT_00f40d50);
@@ -15645,7 +15865,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -15737,7 +15957,7 @@ void PixelStorm::Beam::vf11(int param_1,int param_2,undefined4 *param_3)
   local_68 = puVar13[3];
   _local_60 = CONCAT44(*(undefined4 *)(param_1 + 0x14),(int)puVar13[4]);
   local_58 = *(undefined8 *)(param_1 + 0x18);
-  FUN_00514b80(puVar13);
+  Mat3x4_CopyFromBlock(puVar13);
   local_3c = param_3[2];
   local_40 = param_3[1];
   local_38 = *(undefined8 *)(param_3 + 3);
@@ -15765,9 +15985,11 @@ void PixelStorm::Beam::vf11(int param_1,int param_2,undefined4 *param_3)
 
 
 
-// 006db270  FUN_006db270
+// 006db270  Global_ReleaseObjectC
 
-void FUN_006db270(void)
+/* AI name (med): calls vtable deleting slot on global then clears */
+
+void Global_ReleaseObjectC(void)
 
 {
   if (DAT_01942194 != (undefined4 *)0x0) {
@@ -15843,7 +16065,7 @@ void PixelStorm::Trail::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -15861,27 +16083,27 @@ void PixelStorm::Trail::vf01(undefined4 param_1,undefined4 param_2,int param_3)
   
   iVar2 = param_3;
   uVar1 = FUN_0048dec0(param_2,DAT_01942194);
-  FUN_006dff00(param_1,uVar1,iVar2);
+  BotPlayer_InitFromParams(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0x48) = uVar1;
     if (*(int *)(param_3 + 0xc) < 1) {
-      uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+      uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
       *(undefined4 *)(in_ECX + 0x4c) = uVar1;
       if (*(int *)(param_3 + 0xc) < 1) {
-        uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+        uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
         *(undefined4 *)(in_ECX + 0x50) = uVar1;
         if (*(int *)(param_3 + 0xc) < 1) {
-          uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+          uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
           *(undefined4 *)(in_ECX + 0x54) = uVar1;
           if (*(int *)(param_3 + 0xc) < 1) {
-            uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+            uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
             *(undefined4 *)(in_ECX + 0x58) = uVar1;
             if (*(int *)(param_3 + 0xc) < 1) {
-              uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+              uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
               *(undefined4 *)(in_ECX + 0x5c) = uVar1;
               if (*(int *)(param_3 + 0xc) < 1) {
-                uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+                uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
                 *(undefined4 *)(in_ECX + 0x60) = uVar1;
               }
             }
@@ -15902,13 +16124,13 @@ void PixelStorm::Trail::vf02(undefined4 param_1,int param_2)
 {
   thunk_FUN_0046df80(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
   }
   return;
 }
@@ -15934,7 +16156,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100a80,1);
     local_18[0] = vftable;
@@ -15943,7 +16165,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::Trail");
+  WString_Assign(L"PixelStorm::Trail");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_019421ac,0xb,9,0,&DAT_00f40dd0);
@@ -15954,7 +16176,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -16069,14 +16291,14 @@ void PixelStorm::Beam::vf13
   float local_60;
   float fStack_5c;
   
-  FUN_006e0470(param_1,param_2,param_3,param_4,param_5,param_6);
-  uVar31 = FUN_00487f60();
+  Skin_ApplyBoneTransform(param_1,param_2,param_3,param_4,param_5,param_6);
+  uVar31 = Rand_NextWord();
   local_60 = (float)uVar31 * DAT_0126e4b8;
-  uVar31 = FUN_00487f60();
+  uVar31 = Rand_NextWord();
   local_6c = local_60 * 3.1415927 - 1.5707964;
   local_68 = (float)uVar31 * DAT_0126e4b8 * 6.2831855;
   local_64 = *(undefined4 *)((int)param_2 + 8);
-  FUN_005d9200(&local_6c);
+  Math_ComputeDirFromAngles_005d9200(&local_6c);
   fVar33 = param_2;
   fVar32 = (float10)(**(code **)(**(int **)(in_ECX + 0x4c) + 0x2c))();
   fStack_5c = (float)(fVar32 * (float10)fStack_5c);
@@ -16086,11 +16308,11 @@ void PixelStorm::Beam::vf13
   fStack_5c = (float)(fVar32 * (float10)fStack_5c);
   (**(code **)(**(int **)(in_ECX + 0x58) + 0x2c))(param_2);
   (**(code **)(**(int **)(in_ECX + 0x5c) + 0x2c))(param_2);
-  FUN_00487f60();
+  Rand_NextWord();
   _CIcos();
   fVar32 = (float10)_CIsin();
   fVar15 = (float)fVar32;
-  FUN_00487f60();
+  Rand_NextWord();
   fVar32 = (float10)(**(code **)(**(int **)(in_ECX + 0x60) + 0x2c))(param_2);
   iVar16 = *(int *)(param_3 + 0xf4);
   fVar1 = *(float *)(iVar16 + 0x90);
@@ -16178,9 +16400,11 @@ void PixelStorm::Beam::vf13
 
 
 
-// 006dc230  FUN_006dc230
+// 006dc230  Global_ReleaseAndNull_D
 
-void FUN_006dc230(void)
+/* AI name (med): Deletes global object via vtable, clears pointer */
+
+void Global_ReleaseAndNull_D(void)
 
 {
   if (DAT_01942198 != (undefined4 *)0x0) {
@@ -16213,7 +16437,7 @@ void PixelStorm::Singleton::vf00(byte param_1)
   thunk_FUN_006eb640();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -16228,7 +16452,7 @@ void PixelStorm::Singleton::vf01(undefined4 param_1,undefined4 param_2,undefined
   undefined4 uVar1;
   
   uVar1 = FUN_0048dec0(param_2,DAT_01942198);
-  FUN_006dff00(param_1,uVar1,param_3);
+  BotPlayer_InitFromParams(param_1,uVar1,param_3);
   return;
 }
 
@@ -16256,7 +16480,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100a84,1);
     local_18[0] = vftable;
@@ -16265,7 +16489,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::Singleton");
+  WString_Assign(L"PixelStorm::Singleton");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_019421ac,0xb,6,0,&DAT_00f40e58);
@@ -16276,7 +16500,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -16327,7 +16551,7 @@ void PixelStorm::Singleton::vf13
 {
   int iVar1;
   
-  FUN_006e0470(param_1,param_2,param_3,param_4,param_5,param_6);
+  Skin_ApplyBoneTransform(param_1,param_2,param_3,param_4,param_5,param_6);
   iVar1 = *(int *)(param_3 + 0xf4);
   if ((DAT_01277a04 & 1) == 0) {
     DAT_01277a04 = DAT_01277a04 | 1;
@@ -16355,9 +16579,11 @@ void PixelStorm::Singleton::vf13
 
 
 
-// 006dc670  FUN_006dc670
+// 006dc670  Singleton_DestroyG
 
-void FUN_006dc670(void)
+/* AI name (med): releases global object via vtable slot 0 */
+
+void Singleton_DestroyG(void)
 
 {
   if (DAT_0194219c != (undefined4 *)0x0) {
@@ -16413,7 +16639,7 @@ void PixelStorm::EmitterCube::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -16431,30 +16657,30 @@ void PixelStorm::EmitterCube::vf01(undefined4 param_1,undefined4 param_2,int par
   
   iVar2 = param_3;
   uVar1 = FUN_0048dec0(param_2,DAT_0194219c);
-  FUN_006dff00(param_1,uVar1,iVar2);
+  BotPlayer_InitFromParams(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0x48) = uVar1;
     if (*(int *)(param_3 + 0xc) < 1) {
-      uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+      uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
       *(undefined4 *)(in_ECX + 0x4c) = uVar1;
       if (*(int *)(param_3 + 0xc) < 1) {
-        uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+        uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
         *(undefined4 *)(in_ECX + 0x50) = uVar1;
         if (*(int *)(param_3 + 0xc) < 1) {
-          uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+          uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
           *(undefined4 *)(in_ECX + 0x54) = uVar1;
           if (*(int *)(param_3 + 0xc) < 1) {
-            uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+            uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
             *(undefined4 *)(in_ECX + 0x58) = uVar1;
             if (*(int *)(param_3 + 0xc) < 1) {
-              uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+              uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
               *(undefined4 *)(in_ECX + 0x5c) = uVar1;
               if (*(int *)(param_3 + 0xc) < 1) {
-                uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+                uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
                 *(undefined4 *)(in_ECX + 0x60) = uVar1;
                 if (*(int *)(param_3 + 0xc) < 1) {
-                  uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+                  uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
                   *(undefined4 *)(in_ECX + 100) = uVar1;
                 }
               }
@@ -16476,14 +16702,14 @@ void PixelStorm::EmitterCube::vf02(undefined4 param_1,int param_2)
 {
   thunk_FUN_0046df80(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
   }
   return;
 }
@@ -16509,7 +16735,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100aac,1);
     local_18[0] = vftable;
@@ -16518,7 +16744,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::EmitterCube");
+  WString_Assign(L"PixelStorm::EmitterCube");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_019421ac,0xb,0x92,0,&DAT_00f40ee0);
@@ -16529,7 +16755,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -16655,12 +16881,12 @@ void PixelStorm::EmitterCube::vf13
   float fStack_30;
   float fStack_2c;
   
-  FUN_006e0470(param_1,param_2,param_3,param_4,param_5,param_6);
-  uVar20 = FUN_00487f60();
+  Skin_ApplyBoneTransform(param_1,param_2,param_3,param_4,param_5,param_6);
+  uVar20 = Rand_NextWord();
   local_5c = (float)uVar20 * DAT_0126e4b8;
-  uVar20 = FUN_00487f60();
+  uVar20 = Rand_NextWord();
   local_64 = (float)uVar20 * DAT_0126e4b8;
-  uVar20 = FUN_00487f60();
+  uVar20 = Rand_NextWord();
   local_54 = local_64 - 0.5;
   local_60 = (float)uVar20 * DAT_0126e4b8;
   local_50 = local_5c - 0.5;
@@ -16679,9 +16905,9 @@ void PixelStorm::EmitterCube::vf13
   if (fVar22 < 0.0) {
     fVar22 = 0.0;
   }
-  uVar20 = FUN_00487f60();
+  uVar20 = Rand_NextWord();
   local_60 = ((float)uVar20 * DAT_0126e4b8 * fVar22 - 1.5707964) + fVar23;
-  uVar20 = FUN_00487f60();
+  uVar20 = Rand_NextWord();
   local_5c = (float)uVar20 * DAT_0126e4b8 * 6.2831855;
   fVar21 = (float10)(**(code **)(**(int **)(in_ECX + 100) + 0x2c))(param_2);
   local_5c = (float)fVar21;
@@ -16753,7 +16979,7 @@ void PixelStorm::EmitterCube::vf13
   *(float *)(param_4 + 0x3c) =
        ((fVar11 - fVar12) - (fVar5 * fVar23 + fVar13 * fVar6 + fVar7 * fVar22 + fVar9)) * param_6 +
        fVar18;
-  FUN_005d9200(&local_64);
+  Math_ComputeDirFromAngles_005d9200(&local_64);
   fVar13 = fStack_4c * unaff_ESI + local_58 * fVar19 + fStack_40 * unaff_EBX;
   *(float *)(param_4 + 0x48) = fStack_48 * unaff_ESI + local_54 * fVar19 + fStack_3c * unaff_EBX;
   *(float *)(param_4 + 0x44) = fVar13;
@@ -16767,9 +16993,11 @@ void PixelStorm::EmitterCube::vf13
 
 
 
-// 006dd550  FUN_006dd550
+// 006dd550  Global_ReleasePtr_019421a0
 
-void FUN_006dd550(void)
+/* AI name (med): Releases global object via vtable then nulls */
+
+void Global_ReleasePtr_019421a0(void)
 
 {
   if (DAT_019421a0 != (undefined4 *)0x0) {
@@ -16791,11 +17019,11 @@ void PixelStorm::DebrisEmitter::ctor_dtor(void)
   *in_ECX = vftable;
   if (in_ECX[0x1f] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x1f],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x1f],DAT_011e86d8);
   }
   if (in_ECX[0x1d] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x1d],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x1d],DAT_011e86d8);
   }
   Fountain::ctor_dtor();
   return;
@@ -16827,7 +17055,7 @@ void PixelStorm::DebrisEmitter::vf01(int *param_1,undefined4 param_2,int param_3
     if (param_1 != *(int **)(in_ECX + 0x78)) {
       if ((int)param_1 < 1) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x74),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x74),DAT_011e86d8);
       }
       iVar2 = std::bad_alloc::ctor_dtor
                         (-(uint)((int)(ZEXT48(param_1) * 0xc >> 0x20) != 0) |
@@ -16850,7 +17078,7 @@ void PixelStorm::DebrisEmitter::vf01(int *param_1,undefined4 param_2,int param_3
           } while (piVar6 != (int *)0x0);
         }
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x74),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x74),DAT_011e86d8);
       }
       *(int *)(in_ECX + 0x74) = iVar2;
       *(int **)(in_ECX + 0x78) = param_1;
@@ -16867,10 +17095,11 @@ void PixelStorm::DebrisEmitter::vf01(int *param_1,undefined4 param_2,int param_3
     if (param_1 != *(int **)(in_ECX + 0x80)) {
       if ((int)param_1 < 1) {
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x7c),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x7c),DAT_011e86d8);
       }
-      iVar2 = FUN_004665d0(-(uint)((int)(ZEXT48(param_1) * 4 >> 0x20) != 0) |
-                           (uint)(ZEXT48(param_1) * 4),DAT_011e86e0);
+      iVar2 = Mem_AllocWithTlsHeap
+                        (-(uint)((int)(ZEXT48(param_1) * 4 >> 0x20) != 0) |
+                         (uint)(ZEXT48(param_1) * 4),DAT_011e86e0);
       if (iVar2 == 0) {
         std::exception::exception(aeStack_a + -10,&PTR_s_bad_allocation_01100ad8,1);
                     /* WARNING: Subroutine does not return */
@@ -16887,7 +17116,7 @@ void PixelStorm::DebrisEmitter::vf01(int *param_1,undefined4 param_2,int param_3
           piVar6 = (int *)((int)piVar6 + -1);
         }
                     /* WARNING: Subroutine does not return */
-        FUN_00466680(*(undefined4 *)(in_ECX + 0x7c),DAT_011e86d8);
+        Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 0x7c),DAT_011e86d8);
       }
       *(int *)(in_ECX + 0x7c) = iVar2;
       *(int **)(in_ECX + 0x80) = param_1;
@@ -17000,7 +17229,7 @@ void PixelStorm::DebrisEmitter::vf13
       puVar20 = (undefined4 *)(*(int *)(in_ECX + 0x74) + *(int *)(in_ECX + 0x84) * 0xc);
     }
     else {
-      iVar19 = FUN_00487f60();
+      iVar19 = Rand_NextWord();
       *(int *)(in_ECX + 0x84) = iVar19 % (int)fVar16;
       puVar20 = (undefined4 *)(*(int *)(in_ECX + 0x74) + (iVar19 % (int)fVar16) * 0xc);
     }
@@ -17014,9 +17243,9 @@ void PixelStorm::DebrisEmitter::vf13
     if (fVar23 < 0.0) {
       fVar23 = 0.0;
     }
-    uVar18 = FUN_00487f60();
+    uVar18 = Rand_NextWord();
     local_54 = ((float)uVar18 * DAT_0126e4b8 * fVar23 - 1.5707964) + fStack_64;
-    uVar18 = FUN_00487f60();
+    uVar18 = Rand_NextWord();
     local_50 = (float)uVar18 * DAT_0126e4b8 * 6.2831855;
     fVar22 = (float10)(**(code **)(**(int **)(in_ECX + 100) + 0x2c))(param_2);
     local_50 = (float)fVar22;
@@ -17072,7 +17301,7 @@ void PixelStorm::DebrisEmitter::vf13
     *(float *)(param_4 + 0x3c) =
          ((fVar13 - fVar14) - (fVar7 * fVar1 + fVar23 * fVar8 + fVar9 * fVar2 + fVar11)) * param_6 +
          *(float *)(param_4 + 0x3c);
-    FUN_005d9200(&local_58);
+    Math_ComputeDirFromAngles_005d9200(&local_58);
     fVar23 = fStack_64 * fStack_4c + fStack_40 * fVar15 + fStack_34 * fVar16;
     fVar1 = fStack_48 * fStack_64 + fStack_3c * fVar15 + fStack_30 * fVar16;
     fVar16 = fStack_44 * fStack_64 + fStack_38 * fVar15 + fStack_2c * fVar16;
@@ -17104,16 +17333,16 @@ void PixelStorm::DebrisEmitter::vf00(byte param_1)
   *in_ECX = vftable;
   if (in_ECX[0x1f] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x1f],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x1f],DAT_011e86d8);
   }
   if (in_ECX[0x1d] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x1d],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x1d],DAT_011e86d8);
   }
   Fountain::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -17139,7 +17368,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100ad8,1);
     local_18[0] = vftable;
@@ -17148,7 +17377,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::DebrisEmitter");
+  WString_Assign(L"PixelStorm::DebrisEmitter");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_019421a4,0xb,0xb,0,&DAT_00f40f74);
@@ -17159,7 +17388,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -17168,9 +17397,11 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 006de210  FUN_006de210
+// 006de210  Singleton_ReleaseAndClear
 
-void FUN_006de210(void)
+/* AI name (med): Releases global object via vtable, clears pointer */
+
+void Singleton_ReleaseAndClear(void)
 
 {
   if (DAT_019421a4 != (undefined4 *)0x0) {
@@ -17248,7 +17479,7 @@ void PixelStorm::Fountain::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -17266,30 +17497,30 @@ void PixelStorm::Fountain::vf01(undefined4 param_1,undefined4 param_2,int param_
   
   iVar2 = param_3;
   uVar1 = FUN_0048dec0(param_2,DAT_019421a4);
-  FUN_006dff00(param_1,uVar1,iVar2);
+  BotPlayer_InitFromParams(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0x48) = uVar1;
     if (*(int *)(param_3 + 0xc) < 1) {
-      uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+      uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
       *(undefined4 *)(in_ECX + 0x4c) = uVar1;
       if (*(int *)(param_3 + 0xc) < 1) {
-        uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+        uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
         *(undefined4 *)(in_ECX + 0x50) = uVar1;
         if (*(int *)(param_3 + 0xc) < 1) {
-          uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+          uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
           *(undefined4 *)(in_ECX + 0x54) = uVar1;
           if (*(int *)(param_3 + 0xc) < 1) {
-            uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+            uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
             *(undefined4 *)(in_ECX + 0x58) = uVar1;
             if (*(int *)(param_3 + 0xc) < 1) {
-              uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+              uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
               *(undefined4 *)(in_ECX + 0x5c) = uVar1;
               if (*(int *)(param_3 + 0xc) < 1) {
-                uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+                uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
                 *(undefined4 *)(in_ECX + 0x60) = uVar1;
                 if (*(int *)(param_3 + 0xc) < 1) {
-                  uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+                  uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
                   *(undefined4 *)(in_ECX + 100) = uVar1;
                 }
               }
@@ -17311,14 +17542,14 @@ void PixelStorm::Fountain::vf02(undefined4 param_1,int param_2)
 {
   thunk_FUN_0046df80(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
   }
   return;
 }
@@ -17344,7 +17575,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100b28,1);
     local_18[0] = vftable;
@@ -17353,7 +17584,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::Fountain");
+  WString_Assign(L"PixelStorm::Fountain");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_019421ac,0xb,8,0,&DAT_00f41008);
@@ -17364,7 +17595,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -17490,14 +17721,14 @@ void PixelStorm::Fountain::vf13
   float fStack_30;
   float fStack_2c;
   
-  FUN_006e0470(param_1,param_2,param_3,param_4,param_5,param_6);
-  uVar20 = FUN_00487f60();
+  Skin_ApplyBoneTransform(param_1,param_2,param_3,param_4,param_5,param_6);
+  uVar20 = Rand_NextWord();
   local_60 = (float)uVar20 * DAT_0126e4b8;
-  uVar20 = FUN_00487f60();
+  uVar20 = Rand_NextWord();
   local_4c = local_60 * 3.1415927 - 1.5707964;
   local_48 = (float)uVar20 * DAT_0126e4b8 * 6.2831855;
   local_44 = *(float *)((int)param_2 + 8);
-  FUN_005d9200(&local_4c);
+  Math_ComputeDirFromAngles_005d9200(&local_4c);
   fVar23 = param_2;
   fVar21 = (float10)(**(code **)(**(int **)(in_ECX + 0x50) + 0x2c))();
   fStack_5c = (float)(fVar21 * (float10)fStack_5c);
@@ -17511,9 +17742,9 @@ void PixelStorm::Fountain::vf13
   if (fVar22 < 0.0) {
     fVar22 = 0.0;
   }
-  uVar20 = FUN_00487f60();
+  uVar20 = Rand_NextWord();
   fVar6 = (float)uVar20 * DAT_0126e4b8;
-  uVar20 = FUN_00487f60();
+  uVar20 = Rand_NextWord();
   fStack_5c = (float)uVar20 * DAT_0126e4b8 * 6.2831855;
   local_60 = (fVar6 * fVar22 - 1.5707964) + fVar23;
   fVar21 = (float10)(**(code **)(**(int **)(in_ECX + 100) + 0x2c))(param_2);
@@ -17586,7 +17817,7 @@ void PixelStorm::Fountain::vf13
   *(float *)(param_4 + 0x3c) =
        ((fVar12 - fVar13) - (fVar5 * fVar22 + fVar7 * fVar6 + fVar8 * fVar23 + fVar10)) * param_6 +
        fVar18;
-  FUN_005d9200(auStack_64);
+  Math_ComputeDirFromAngles_005d9200(auStack_64);
   fVar22 = local_4c * unaff_ESI + local_58 * fVar19 + fStack_40 * unaff_EBX;
   *(float *)(param_4 + 0x48) = local_48 * unaff_ESI + fStack_54 * fVar19 + fStack_3c * unaff_EBX;
   *(float *)(param_4 + 0x44) = fVar22;
@@ -17600,9 +17831,11 @@ void PixelStorm::Fountain::vf13
 
 
 
-// 006df0f0  FUN_006df0f0
+// 006df0f0  Global_ReleaseSingleton_19421a8
 
-void FUN_006df0f0(void)
+/* AI name (med): Releases global object via vtable slot 0, nulls it */
+
+void Global_ReleaseSingleton_19421a8(void)
 
 {
   if (DAT_019421a8 != (undefined4 *)0x0) {
@@ -17654,7 +17887,7 @@ void PixelStorm::Explosion::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -17672,18 +17905,18 @@ void PixelStorm::Explosion::vf01(undefined4 param_1,undefined4 param_2,int param
   
   iVar2 = param_3;
   uVar1 = FUN_0048dec0(param_2,DAT_019421a8);
-  FUN_006dff00(param_1,uVar1,iVar2);
+  BotPlayer_InitFromParams(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
-    uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+    uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
     *(undefined4 *)(in_ECX + 0x48) = uVar1;
     if (*(int *)(param_3 + 0xc) < 1) {
-      uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+      uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
       *(undefined4 *)(in_ECX + 0x4c) = uVar1;
       if (*(int *)(param_3 + 0xc) < 1) {
-        uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+        uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
         *(undefined4 *)(in_ECX + 0x50) = uVar1;
         if (*(int *)(param_3 + 0xc) < 1) {
-          uVar1 = FUN_006abdb0(param_1,param_3,DAT_01941a54);
+          uVar1 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a54);
           *(undefined4 *)(in_ECX + 0x54) = uVar1;
         }
       }
@@ -17701,10 +17934,10 @@ void PixelStorm::Explosion::vf02(undefined4 param_1,int param_2)
 {
   thunk_FUN_0046df80(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
-    FUN_006abf30(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
+    Stream_WriteLengthPrefixed(param_1,param_2);
   }
   return;
 }
@@ -17730,7 +17963,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100b2c,1);
     local_18[0] = vftable;
@@ -17739,7 +17972,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::Explosion");
+  WString_Assign(L"PixelStorm::Explosion");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_019421ac,0xb,7,0,&DAT_00f41098);
@@ -17750,7 +17983,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -17879,21 +18112,21 @@ void PixelStorm::Explosion::vf13
   float fStack_4c;
   float fStack_1c;
   
-  FUN_006e0470(param_1,param_2,param_3,param_4,param_5,param_6);
-  uVar24 = FUN_00487f60();
+  Skin_ApplyBoneTransform(param_1,param_2,param_3,param_4,param_5,param_6);
+  uVar24 = Rand_NextWord();
   local_7c = (float)uVar24 * DAT_0126e4b8 * 3.1415927 - 1.5707964;
-  uVar24 = FUN_00487f60();
+  uVar24 = Rand_NextWord();
   local_78 = (float)uVar24 * DAT_0126e4b8 * 6.2831855;
   local_74 = *(float *)(param_2 + 8);
-  FUN_005d9200(&local_7c);
+  Math_ComputeDirFromAngles_005d9200(&local_7c);
   fVar25 = (float10)(**(code **)(**(int **)(in_ECX + 0x50) + 0x2c))(param_2);
   fVar15 = (float)fVar25;
   fVar18 = fVar15 * fStack_8c;
   fVar19 = local_88 * fVar15;
   fStack_84 = fVar15 * fStack_84;
-  uVar24 = FUN_00487f60();
+  uVar24 = Rand_NextWord();
   fStack_80 = (float)uVar24 * DAT_0126e4b8 * 3.1415927 - 1.5707964;
-  uVar24 = FUN_00487f60();
+  uVar24 = Rand_NextWord();
   local_7c = (float)uVar24 * DAT_0126e4b8 * 6.2831855;
   fVar25 = (float10)(**(code **)(**(int **)(in_ECX + 0x54) + 0x2c))(param_2);
   local_7c = (float)fVar25;
@@ -17966,7 +18199,7 @@ void PixelStorm::Explosion::vf13
   *(float *)(param_4 + 0x3c) =
        ((fVar13 - fVar14) - (fVar7 * fVar2 + fVar8 * fVar15 + fVar1 * fVar9 + fVar11)) * param_6 +
        fVar22;
-  FUN_005d9200(&fStack_84);
+  Math_ComputeDirFromAngles_005d9200(&fStack_84);
   fVar15 = local_78 * fVar23 + fStack_6c * fVar18 + fStack_60 * fVar19;
   *(float *)(param_4 + 0x48) = local_74 * fVar23 + fStack_68 * fVar18 + fStack_5c * fVar19;
   *(float *)(param_4 + 0x44) = fVar15;
@@ -17980,9 +18213,11 @@ void PixelStorm::Explosion::vf13
 
 
 
-// 006dfea0  FUN_006dfea0
+// 006dfea0  Global_ReleaseInstance_006dfea0
 
-void FUN_006dfea0(void)
+/* AI name (med): Releases global instance pointer with flag 1, clears it */
+
+void Global_ReleaseInstance_006dfea0(void)
 
 {
   if (DAT_019421ac != (undefined4 *)0x0) {
@@ -17996,12 +18231,14 @@ void FUN_006dfea0(void)
 
 // 006dfed0  FUN_006dfed0
 
+/* AI guess (low): Obj_ResetStateFour - Calls helper then sets state fields */
+
 void FUN_006dfed0(undefined4 param_1)
 
 {
   int in_ECX;
   
-  FUN_006eb620(param_1);
+  Thunk_Forward0049bb60(param_1);
   *(undefined1 *)(in_ECX + 0x40) = 4;
   *(undefined4 *)(in_ECX + 0x44) = 0;
   return;
@@ -18012,9 +18249,11 @@ void FUN_006dfed0(undefined4 param_1)
 // 006dfef0  thunk_FUN_006eb640
 // (thunk/external - skipped)
 
-// 006dff00  FUN_006dff00
+// 006dff00  BotPlayer_InitFromParams
 
-void FUN_006dff00(undefined4 param_1,undefined4 param_2,int param_3)
+/* AI name (med): calls botPlayer virtual and sets state */
+
+void BotPlayer_InitFromParams(undefined4 param_1,undefined4 param_2,int param_3)
 
 {
   undefined4 uVar1;
@@ -18054,7 +18293,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100b54,1);
     local_18[0] = vftable;
@@ -18063,7 +18302,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::Emitter");
+  WString_Assign(L"PixelStorm::Emitter");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_01942bcc,0xb,5,0,&DAT_00f41128);
@@ -18074,7 +18313,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -18195,7 +18434,7 @@ LAB_006e018a:
       }
       fVar7 = (float10)(**(code **)(*(int *)pfVar9[0x1f] + 0x2c))(&fStack_78);
       pfVar1[0x10] = (float)fVar7;
-      cVar4 = FUN_00488ca0(DAT_019427c0);
+      cVar4 = Tree_IsAncestorOf(DAT_019427c0);
       if (cVar4 == '\0') {
         puVar6 = *(undefined4 **)(param_3 + 0x20);
       }
@@ -18212,13 +18451,13 @@ LAB_006e018a:
         fStack_9c = pfVar1[0x11];
         fStack_98 = pfVar1[0x12];
         fStack_94 = pfVar1[0x13];
-        FUN_006d8170(&fStack_9c,1,2,0);
+        Basis_BuildFromNormal(&fStack_9c,1,2,0);
       }
       fStack_90 = pfVar1[0xd];
       fStack_8c = pfVar1[0xe];
       fStack_88 = pfVar1[0xf];
       fStack_84 = pfVar1[0x10];
-      FUN_006ac770((undefined4 *)(param_2 + 0x160),&fStack_90);
+      Interp_BlendSampleWithRadius((undefined4 *)(param_2 + 0x160),&fStack_90);
       *(undefined4 *)(param_2 + 0x170) = uStack_70;
       *(undefined4 *)(param_2 + 0x174) = uStack_6c;
       *(undefined4 *)(param_2 + 0x178) = uStack_68;
@@ -18241,6 +18480,9 @@ LAB_006e018a:
 
 
 // 006e0061  FUN_006e0061
+
+/* AI guess (low): Net_ProcessPacketQueue - Advances sequence counters over packet data; truncated
+    */
 
 void FUN_006e0061(float param_1)
 
@@ -18346,7 +18588,7 @@ LAB_006e018a:
       }
       fVar7 = (float10)(**(code **)(*(int *)pfVar8[0x1f] + 0x2c))(&uStack00000064);
       pfVar1[0x10] = (float)fVar7;
-      cVar5 = FUN_00488ca0(DAT_019427c0);
+      cVar5 = Tree_IsAncestorOf(DAT_019427c0);
       if (cVar5 != '\0') {
         _uStack00000010 = *(int *)(iVar4 + 0x2c);
       }
@@ -18355,13 +18597,13 @@ LAB_006e018a:
         uStack00000040 = pfVar1[0x11];
         in_stack_00000044 = pfVar1[0x12];
         in_stack_00000048 = pfVar1[0x13];
-        FUN_006d8170(&uStack00000040,1,2,0);
+        Basis_BuildFromNormal(&uStack00000040,1,2,0);
       }
       uStack0000004c = pfVar1[0xd];
       in_stack_00000050 = pfVar1[0xe];
       in_stack_00000054 = pfVar1[0xf];
       in_stack_00000058 = pfVar1[0x10];
-      FUN_006ac770((undefined4 *)(unaff_ESI + 0x160),&uStack0000004c);
+      Interp_BlendSampleWithRadius((undefined4 *)(unaff_ESI + 0x160),&uStack0000004c);
       *(undefined4 *)(unaff_ESI + 0x170) = in_stack_0000006c;
       *(undefined4 *)(unaff_ESI + 0x174) = in_stack_00000070;
       *(undefined4 *)(unaff_ESI + 0x178) = uStack00000074;
@@ -18383,10 +18625,13 @@ LAB_006e018a:
 
 
 
-// 006e0470  FUN_006e0470
+// 006e0470  Skin_ApplyBoneTransform
 
-void FUN_006e0470(undefined4 param_1,undefined4 param_2,int param_3,int param_4,undefined4 *param_5,
-                 undefined4 param_6)
+/* AI name (med): Transforms vertices by bone matrix via vtable */
+
+void Skin_ApplyBoneTransform
+               (undefined4 param_1,undefined4 param_2,int param_3,int param_4,undefined4 *param_5,
+               undefined4 param_6)
 
 {
   float fVar1;
@@ -18476,6 +18721,8 @@ void FUN_006e0470(undefined4 param_1,undefined4 param_2,int param_3,int param_4,
 
 // 006e07f0  FUN_006e07f0
 
+/* AI guess (low): Singleton_Release019421b0 - Releases global object if set, clears pointer */
+
 void FUN_006e07f0(void)
 
 {
@@ -18501,9 +18748,11 @@ void PixelStorm::HighCapacityEmitterRibbonBone::vf0F(undefined4 *param_1)
 
 
 
-// 006e0850  FUN_006e0850
+// 006e0850  HandleTable_GetPtrC
 
-undefined4 FUN_006e0850(void)
+/* AI name (med): returns table entry when handle id matches */
+
+undefined4 HandleTable_GetPtrC(void)
 
 {
   uint *in_ECX;
@@ -18529,8 +18778,8 @@ void PixelStorm::HighCapacityEmitterRibbonBone::vf02(int *param_1,int param_2)
   if (*(int *)(param_2 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x40,0x18);
     uVar1 = *(undefined4 *)(in_ECX + 0x60);
-    uVar2 = FUN_004903a0(param_1,*(undefined4 *)(in_ECX + 0x58));
-    FUN_004903a0(uVar2,uVar1);
+    uVar2 = Stream_WriteString(param_1,*(undefined4 *)(in_ECX + 0x58));
+    Stream_WriteString(uVar2,uVar1);
   }
   return;
 }
@@ -18570,7 +18819,7 @@ void PixelStorm::HighCapacityEmitterRibbonBone::vf01(int *param_1,undefined4 par
       param_1 = puVar4 + 1;
       *puVar4 = 1;
       _eh_vector_constructor_iterator_
-                (param_1,4,1,(_func_void_void_ptr *)&LAB_004104c0,thunk_FUN_004021d0);
+                (param_1,4,1,(_func_void_void_ptr *)&LAB_004104c0,RefBuf_ReleaseMember);
     }
     if (*(int *)(in_ECX + 0x58) != 0) {
       iVar7 = *(int *)(in_ECX + 0x5c);
@@ -18586,7 +18835,7 @@ LAB_006e0ae6:
           if ((param_1[iVar7] != 0) &&
              (LVar5 = InterlockedDecrement((LONG *)(param_1[iVar7] + -4)), LVar5 == 0)) {
                     /* WARNING: Subroutine does not return */
-            FUN_00466680(param_1[iVar7] + -4,DAT_011e86d8);
+            Mem_FreeOrRelease(param_1[iVar7] + -4,DAT_011e86d8);
           }
           iVar1 = *(int *)(iVar1 + iVar7 * 4);
           param_1[iVar7] = iVar1;
@@ -18598,9 +18847,9 @@ LAB_006e0ae6:
       }
       pvVar2 = *(void **)(in_ECX + 0x58);
       if (pvVar2 != (void *)0x0) {
-        _eh_vector_destructor_iterator_(pvVar2,4,*(int *)((int)pvVar2 + -4),thunk_FUN_004021d0);
+        _eh_vector_destructor_iterator_(pvVar2,4,*(int *)((int)pvVar2 + -4),RefBuf_ReleaseMember);
                     /* WARNING: Subroutine does not return */
-        FUN_00466680((int)pvVar2 + -4,DAT_011e86d8);
+        Mem_FreeOrRelease((int)pvVar2 + -4,DAT_011e86d8);
       }
     }
     *(int **)(in_ECX + 0x58) = param_1;
@@ -18615,7 +18864,7 @@ LAB_006e0ae6:
     param_1 = puVar4 + 1;
     *puVar4 = 1;
     _eh_vector_constructor_iterator_
-              (param_1,4,1,(_func_void_void_ptr *)&LAB_004104c0,thunk_FUN_004021d0);
+              (param_1,4,1,(_func_void_void_ptr *)&LAB_004104c0,RefBuf_ReleaseMember);
   }
   if (*(int *)(in_ECX + 0x60) != 0) {
     iVar7 = *(int *)(in_ECX + 100);
@@ -18631,7 +18880,7 @@ LAB_006e0c00:
         if ((param_1[iVar7] != 0) &&
            (LVar5 = InterlockedDecrement((LONG *)(param_1[iVar7] + -4)), LVar5 == 0)) {
                     /* WARNING: Subroutine does not return */
-          FUN_00466680(param_1[iVar7] + -4,DAT_011e86d8);
+          Mem_FreeOrRelease(param_1[iVar7] + -4,DAT_011e86d8);
         }
         iVar1 = *(int *)(iVar1 + iVar7 * 4);
         param_1[iVar7] = iVar1;
@@ -18643,9 +18892,9 @@ LAB_006e0c00:
     }
     pvVar2 = *(void **)(in_ECX + 0x60);
     if (pvVar2 != (void *)0x0) {
-      _eh_vector_destructor_iterator_(pvVar2,4,*(int *)((int)pvVar2 + -4),thunk_FUN_004021d0);
+      _eh_vector_destructor_iterator_(pvVar2,4,*(int *)((int)pvVar2 + -4),RefBuf_ReleaseMember);
                     /* WARNING: Subroutine does not return */
-      FUN_00466680((int)pvVar2 + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)pvVar2 + -4,DAT_011e86d8);
     }
   }
   *(int **)(in_ECX + 0x60) = param_1;
@@ -18659,9 +18908,11 @@ LAB_006e0c94:
 
 
 
-// 006e0cc0  FUN_006e0cc0
+// 006e0cc0  IntVec_PushBack
 
-int FUN_006e0cc0(undefined4 *param_1)
+/* AI name (med): appends uint to growable vector, reallocating */
+
+int IntVec_PushBack(undefined4 *param_1)
 
 {
   int iVar1;
@@ -18678,7 +18929,7 @@ int FUN_006e0cc0(undefined4 *param_1)
   if ((in_ECX[3] < iVar1) && (uVar3 = in_ECX[1], uVar3 != in_ECX[3])) {
     if ((int)uVar3 < 1) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(in_ECX[2],DAT_011e86d8);
+      Mem_FreeOrRelease(in_ECX[2],DAT_011e86d8);
     }
     pvVar4 = (void *)std::bad_alloc::ctor_dtor
                                (-(uint)((int)((ulonglong)uVar3 * 4 >> 0x20) != 0) |
@@ -18700,7 +18951,7 @@ int FUN_006e0cc0(undefined4 *param_1)
         iVar1 = iVar1 + -1;
       }
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(in_ECX[2],DAT_011e86d8);
+      Mem_FreeOrRelease(in_ECX[2],DAT_011e86d8);
     }
     in_ECX[2] = (int)pvVar4;
     in_ECX[3] = uVar3;
@@ -18722,7 +18973,7 @@ void PixelStorm::HighCapacityEmitterRibbonBone::ctor_dtor(undefined4 param_1)
   undefined4 uVar3;
   undefined4 *in_ECX;
   
-  FUN_006e5f20(param_1);
+  Wrap_006eb620(param_1);
   *in_ECX = vftable;
   in_ECX[0x16] = 0;
   in_ECX[0x17] = 0;
@@ -18775,16 +19026,16 @@ void PixelStorm::HighCapacityEmitterRibbonBone::ctor_dtor(void)
   pvVar1 = (void *)in_ECX[0x18];
   local_4 = 1;
   if (pvVar1 != (void *)0x0) {
-    _eh_vector_destructor_iterator_(pvVar1,4,*(int *)((int)pvVar1 + -4),thunk_FUN_004021d0);
+    _eh_vector_destructor_iterator_(pvVar1,4,*(int *)((int)pvVar1 + -4),RefBuf_ReleaseMember);
                     /* WARNING: Subroutine does not return */
-    FUN_00466680((int)pvVar1 + -4,DAT_011e86d8);
+    Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
   }
   pvVar1 = (void *)in_ECX[0x16];
   local_4 = 0;
   if (pvVar1 != (void *)0x0) {
-    _eh_vector_destructor_iterator_(pvVar1,4,*(int *)((int)pvVar1 + -4),thunk_FUN_004021d0);
+    _eh_vector_destructor_iterator_(pvVar1,4,*(int *)((int)pvVar1 + -4),RefBuf_ReleaseMember);
                     /* WARNING: Subroutine does not return */
-    FUN_00466680((int)pvVar1 + -4,DAT_011e86d8);
+    Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
   }
   local_4 = 0xffffffff;
   thunk_FUN_006eb640(uVar2);
@@ -18905,7 +19156,7 @@ void PixelStorm::HighCapacityEmitterRibbonBone::vf0E
              (local_34 = *(uint *)(iVar10 + 0x294), local_34 != *(uint *)(iVar10 + 0x29c))) {
             if ((int)local_34 < 1) {
                     /* WARNING: Subroutine does not return */
-              FUN_00466680(*(undefined4 *)(iVar10 + 0x298),DAT_011e86d8);
+              Mem_FreeOrRelease(*(undefined4 *)(iVar10 + 0x298),DAT_011e86d8);
             }
             pvVar9 = (void *)std::bad_alloc::ctor_dtor
                                        (-(uint)((int)((ulonglong)local_34 * 4 >> 0x20) != 0) |
@@ -18929,7 +19180,7 @@ void PixelStorm::HighCapacityEmitterRibbonBone::vf0E
                 iVar1 = iVar1 + -1;
               }
                     /* WARNING: Subroutine does not return */
-              FUN_00466680(*(undefined4 *)(iVar10 + 0x298),DAT_011e86d8);
+              Mem_FreeOrRelease(*(undefined4 *)(iVar10 + 0x298),DAT_011e86d8);
             }
             *(void **)(iVar10 + 0x298) = pvVar9;
             *(uint *)(iVar10 + 0x29c) = local_34;
@@ -18947,7 +19198,7 @@ void PixelStorm::HighCapacityEmitterRibbonBone::vf0E
              (local_34 = *(uint *)(iVar10 + 0x2a4), local_34 != *(uint *)(iVar10 + 0x2ac))) {
             if ((int)local_34 < 1) {
                     /* WARNING: Subroutine does not return */
-              FUN_00466680(*(undefined4 *)(iVar10 + 0x2a8),DAT_011e86d8);
+              Mem_FreeOrRelease(*(undefined4 *)(iVar10 + 0x2a8),DAT_011e86d8);
             }
             pvVar9 = (void *)std::bad_alloc::ctor_dtor
                                        (-(uint)((int)((ulonglong)local_34 * 4 >> 0x20) != 0) |
@@ -18971,7 +19222,7 @@ void PixelStorm::HighCapacityEmitterRibbonBone::vf0E
                 iVar1 = iVar1 + -1;
               }
                     /* WARNING: Subroutine does not return */
-              FUN_00466680(*(undefined4 *)(iVar10 + 0x2a8),DAT_011e86d8);
+              Mem_FreeOrRelease(*(undefined4 *)(iVar10 + 0x2a8),DAT_011e86d8);
             }
             *(void **)(iVar10 + 0x2a8) = pvVar9;
             *(uint *)(iVar10 + 0x2ac) = local_34;
@@ -18984,12 +19235,12 @@ void PixelStorm::HighCapacityEmitterRibbonBone::vf0E
       puStack_20 = puVar8;
       puVar8 = puStack_20;
       if (*(int *)(iVar10 + 0x290) != 0) {
-        iVar10 = FUN_006a5050();
-        local_2c = FUN_006a5050();
+        iVar10 = IdTable_LookupValueC();
+        local_2c = IdTable_LookupValueC();
         puVar8 = puStack_20;
         if ((iVar10 != 0) && (local_2c != 0)) {
-          uVar11 = FUN_00518210();
-          FUN_004ceb80(uVar11);
+          uVar11 = Class_GetCurrentRowPtr();
+          Obj_CopyState12(uVar11);
           local_44 = local_74 * 0.0 + local_80 * 0.0 + local_68 * 0.0;
           local_40 = local_7c * 0.0 + local_70 * 0.0 + local_64 * 0.0;
           local_3c = local_78 * 0.0 + local_6c * 0.0 + local_60 * 0.0;
@@ -19033,11 +19284,11 @@ void PixelStorm::HighCapacityEmitterRibbonBone::vf0E
           param_4[4] = 0.0;
           param_4[5] = 0.0;
           param_4[9] = (float)(fVar12 * ((float10)fVar14 - fVar13) + fVar13) - local_30;
-          FUN_006b3c50(param_4);
+          Struct_CopyAssignMixed(param_4);
           pfVar7 = local_24;
           local_24[8] = -1.0;
-          uVar11 = FUN_00518210();
-          thunk_FUN_00402910(uVar11);
+          uVar11 = Class_GetCurrentRowPtr();
+          Mat3x4_CopyFrom(uVar11);
           local_44 = local_74 * 0.0 + local_80 * 0.0 + local_68 * 0.0;
           local_40 = local_7c * 0.0 + local_70 * 0.0 + local_64 * 0.0;
           local_3c = local_78 * 0.0 + local_6c * 0.0 + local_60 * 0.0;
@@ -19066,7 +19317,7 @@ void PixelStorm::HighCapacityEmitterRibbonBone::vf0E
   }
   puStack_20 = puVar8;
   local_14 = 0xffffffff;
-  thunk_FUN_00402cf0();
+  TableRef_ReleaseEntry();
   ExceptionList = local_1c;
   return;
 }
@@ -19083,7 +19334,7 @@ void PixelStorm::HighCapacityEmitterRibbonBone::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -19109,7 +19360,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100b58,1);
     local_18[0] = vftable;
@@ -19118,7 +19369,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::HighCapacityEmitterRibbonBone");
+  WString_Assign(L"PixelStorm::HighCapacityEmitterRibbonBone");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_019421c8,0xb,0xae,0,&DAT_00f41174);
@@ -19129,7 +19380,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -19138,9 +19389,11 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 006e1ad0  FUN_006e1ad0
+// 006e1ad0  Singleton_Destroy7
 
-void FUN_006e1ad0(void)
+/* AI name (med): Calls virtual dtor on global object then nulls it */
+
+void Singleton_Destroy7(void)
 
 {
   if (DAT_019421b4 != (undefined4 *)0x0) {
@@ -19175,7 +19428,7 @@ void PixelStorm::HighCapacityEmitterRibbon::ctor_dtor(undefined4 param_1)
   undefined4 uVar3;
   undefined4 *in_ECX;
   
-  FUN_006e5f20(param_1);
+  Wrap_006eb620(param_1);
   *in_ECX = vftable;
   if ((DAT_01277a04 & 1) == 0) {
     DAT_01277a04 = DAT_01277a04 | 1;
@@ -19214,7 +19467,7 @@ void PixelStorm::HighCapacityEmitterRibbon::vf00(byte param_1)
   thunk_FUN_006eb640();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -19282,16 +19535,16 @@ void PixelStorm::HighCapacityEmitterRibbon::vf0E
   param_4[6] = param_2;
   local_4 = 0;
   param_4[10] = 0.0;
-  uVar7 = FUN_006e6090(uVar8);
+  uVar7 = Rand_LaggedFibonacci(uVar8);
   fVar1 = (*(float *)(param_3 + 0x118) - *(float *)(param_3 + 0x114)) * (float)uVar7 * DAT_01942798
           + *(float *)(param_3 + 0x114);
   *(float *)(param_5 + 4) = 1.0 / fVar1;
   param_4[7] = fVar1;
-  uVar7 = FUN_006e6090();
+  uVar7 = Rand_LaggedFibonacci();
   fVar1 = (*(float *)(param_3 + 0x120) - *(float *)(param_3 + 0x11c)) * (float)uVar7 * DAT_01942798
           + *(float *)(param_3 + 0x11c);
   param_4[8] = fVar1;
-  uVar7 = FUN_006e6090();
+  uVar7 = Rand_LaggedFibonacci();
   param_4[9] = ((*(float *)(param_3 + 0x128) - *(float *)(param_3 + 0x124)) *
                 (float)uVar7 * DAT_01942798 + *(float *)(param_3 + 0x124)) - fVar1;
   fVar1 = param_1[1];
@@ -19306,10 +19559,10 @@ void PixelStorm::HighCapacityEmitterRibbon::vf0E
   param_4[3] = 0.0;
   param_4[4] = 0.0;
   param_4[5] = 0.0;
-  FUN_006b3c50(param_4);
+  Struct_CopyAssignMixed(param_4);
   param_4[0x14] = 0.0 - param_4[8];
   local_4 = 0xffffffff;
-  thunk_FUN_00402cf0();
+  TableRef_ReleaseEntry();
   ExceptionList = local_c;
   return;
 }
@@ -19335,7 +19588,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100bc4,1);
     local_18[0] = vftable;
@@ -19344,7 +19597,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::HighCapacityEmitterRibbon");
+  WString_Assign(L"PixelStorm::HighCapacityEmitterRibbon");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_019421c8,0xb,0xac,0,&DAT_00f41234);
@@ -19355,7 +19608,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -19364,9 +19617,11 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 006e2090  FUN_006e2090
+// 006e2090  Global_ReleaseSingleton_019421B8
 
-void FUN_006e2090(void)
+/* AI name (med): Releases global singleton pointer and clears it */
+
+void Global_ReleaseSingleton_019421B8(void)
 
 {
   if (DAT_019421b8 != (undefined4 *)0x0) {
@@ -19388,7 +19643,7 @@ void PixelStorm::HighCapacityEmitterPointList::ctor_dtor(void)
   *in_ECX = vftable;
   if (in_ECX[0x15] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x15],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x15],DAT_011e86d8);
   }
   in_ECX[0x15] = 0;
   thunk_FUN_006eb640();
@@ -19434,13 +19689,13 @@ void PixelStorm::HighCapacityEmitterPointList::vf00(byte param_1)
   *in_ECX = vftable;
   if (in_ECX[0x15] != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX[0x15],DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX[0x15],DAT_011e86d8);
   }
   in_ECX[0x15] = 0;
   thunk_FUN_006eb640();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -19576,8 +19831,9 @@ void PixelStorm::HighCapacityEmitterPointList::vf01(int *param_1,undefined4 para
     puVar1 = (uint *)(in_ECX + 0x50);
     piVar2 = (int *)(**(code **)(*param_1 + 0x18))(puVar1,4);
     (**(code **)(*piVar2 + 0x18))(in_ECX + 0x4c,4);
-    iVar3 = FUN_004665d0(-(uint)((int)((ulonglong)*puVar1 * 0xc >> 0x20) != 0) |
-                         (uint)((ulonglong)*puVar1 * 0xc),DAT_011e86d8);
+    iVar3 = Mem_AllocWithTlsHeap
+                      (-(uint)((int)((ulonglong)*puVar1 * 0xc >> 0x20) != 0) |
+                       (uint)((ulonglong)*puVar1 * 0xc),DAT_011e86d8);
     iVar4 = 0;
     if (iVar3 == 0) {
       std::exception::exception((exception *)&ppuStack_ac,&PTR_s_bad_allocation_01100bfc,1);
@@ -19697,7 +19953,7 @@ void PixelStorm::HighCapacityEmitterPointList::vf0E
       (iVar15 = (&DAT_011e8cf0)[(param_7 & 0xffff) * 2],
       (&DAT_011e8cf4)[(param_7 & 0xffff) * 2] == param_7)) && (iVar15 != 0)) {
     if (*(int *)(in_ECX + 0x4c) == 0) {
-      iVar15 = FUN_006e6090(uVar14);
+      iVar15 = Rand_LaggedFibonacci(uVar14);
       iVar15 = iVar15 % *(int *)(in_ECX + 0x50);
     }
     else {
@@ -19707,16 +19963,16 @@ void PixelStorm::HighCapacityEmitterPointList::vf0E
       }
       iVar15 = *(int *)(iVar15 + 0x2c0);
     }
-    uVar13 = FUN_006e6090(uVar14);
+    uVar13 = Rand_LaggedFibonacci(uVar14);
     iVar15 = iVar15 * 0xc;
     fVar4 = ((*(float *)(in_ECX + 0x8c) - *(float *)(in_ECX + 0x88)) * (float)uVar13 * DAT_01942798
              + *(float *)(in_ECX + 0x40) + *(float *)(in_ECX + 0x88) +
             *(float *)(iVar15 + *(int *)(in_ECX + 0x54))) * *(float *)(in_ECX + 0x58);
-    uVar13 = FUN_006e6090();
+    uVar13 = Rand_LaggedFibonacci();
     fVar5 = ((*(float *)(in_ECX + 0x94) - *(float *)(in_ECX + 0x90)) * (float)uVar13 * DAT_01942798
              + *(float *)(in_ECX + 0x44) + *(float *)(in_ECX + 0x90) +
             *(float *)(iVar15 + 4 + *(int *)(in_ECX + 0x54))) * *(float *)(in_ECX + 0x5c);
-    uVar13 = FUN_006e6090();
+    uVar13 = Rand_LaggedFibonacci();
     fVar6 = ((*(float *)(in_ECX + 0x9c) - *(float *)(in_ECX + 0x98)) * (float)uVar13 * DAT_01942798
              + *(float *)(in_ECX + 0x48) + *(float *)(in_ECX + 0x98) +
             *(float *)(iVar15 + 8 + *(int *)(in_ECX + 0x54))) * *(float *)(in_ECX + 0x60);
@@ -19754,30 +20010,30 @@ void PixelStorm::HighCapacityEmitterPointList::vf0E
       param_4[1] = fVar5;
       param_4[2] = fVar6;
     }
-    uVar13 = FUN_006e6090();
+    uVar13 = Rand_LaggedFibonacci();
     fVar4 = *(float *)(in_ECX + 0x74);
     fVar1 = (float)uVar13 * DAT_01942798;
     fVar5 = *(float *)(in_ECX + 0x70);
-    uVar13 = FUN_006e6090();
+    uVar13 = Rand_LaggedFibonacci();
     fVar6 = *(float *)(in_ECX + 0x7c);
     fVar2 = (float)uVar13 * DAT_01942798;
     fVar7 = *(float *)(in_ECX + 0x78);
-    uVar13 = FUN_006e6090();
+    uVar13 = Rand_LaggedFibonacci();
     fVar8 = *(float *)(in_ECX + 0x84);
     fVar3 = (float)uVar13 * DAT_01942798;
     fVar9 = *(float *)(in_ECX + 0x80);
     param_4[6] = param_2;
     param_4[10] = 0.0;
-    uVar13 = FUN_006e6090();
+    uVar13 = Rand_LaggedFibonacci();
     fVar12 = (*(float *)(param_3 + 0x118) - *(float *)(param_3 + 0x114)) *
              (float)uVar13 * DAT_01942798 + *(float *)(param_3 + 0x114);
     *(float *)(param_5 + 4) = 1.0 / fVar12;
     param_4[7] = fVar12;
-    uVar13 = FUN_006e6090();
+    uVar13 = Rand_LaggedFibonacci();
     fVar12 = (*(float *)(param_3 + 0x120) - *(float *)(param_3 + 0x11c)) *
              (float)uVar13 * DAT_01942798 + *(float *)(param_3 + 0x11c);
     param_4[8] = fVar12;
-    uVar13 = FUN_006e6090();
+    uVar13 = Rand_LaggedFibonacci();
     param_4[9] = ((*(float *)(param_3 + 0x128) - *(float *)(param_3 + 0x124)) *
                   (float)uVar13 * DAT_01942798 + *(float *)(param_3 + 0x124)) - fVar12;
     param_4[3] = (fVar4 - fVar5) * fVar1 + local_30 + fVar5;
@@ -19785,7 +20041,7 @@ void PixelStorm::HighCapacityEmitterPointList::vf0E
     param_4[5] = (fVar8 - fVar9) * fVar3 + local_28 + fVar9;
   }
   local_4 = 0xffffffff;
-  thunk_FUN_00402cf0();
+  TableRef_ReleaseEntry();
   ExceptionList = local_c;
   return;
 }
@@ -19811,7 +20067,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100bfc,1);
     local_18[0] = vftable;
@@ -19820,7 +20076,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::HighCapacityEmitterPointList");
+  WString_Assign(L"PixelStorm::HighCapacityEmitterPointList");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_019421c8,0xb,0xaa,0,&DAT_00f412e4);
@@ -19831,7 +20087,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -19840,9 +20096,11 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 006e2f20  FUN_006e2f20
+// 006e2f20  Singleton_Release_E
 
-void FUN_006e2f20(void)
+/* AI name (med): calls virtual delete and nulls global */
+
+void Singleton_Release_E(void)
 
 {
   if (DAT_019421bc != (undefined4 *)0x0) {
@@ -19958,8 +20216,8 @@ void PixelStorm::HighCapacityEmitterBone::vf02(int *param_1,int param_2)
     if (0 < iVar5) {
       do {
         iVar1 = *(int *)(in_ECX + 0x48);
-        uVar3 = FUN_004903a0(param_1,*(int *)(in_ECX + 0x40) + iVar4 * 4);
-        FUN_004903a0(uVar3,iVar1 + iVar4 * 4);
+        uVar3 = Stream_WriteString(param_1,*(int *)(in_ECX + 0x40) + iVar4 * 4);
+        Stream_WriteString(uVar3,iVar1 + iVar4 * 4);
         iVar4 = iVar4 + 1;
       } while (iVar4 < iVar5);
     }
@@ -20056,9 +20314,9 @@ void PixelStorm::HighCapacityEmitterBone::vf01(int *param_1,undefined4 param_2,i
       if ((int)uVar10 < 1) {
         pvVar1 = *(void **)(in_ECX + 0x40);
         if (pvVar1 != (void *)0x0) {
-          _eh_vector_destructor_iterator_(pvVar1,4,*(int *)((int)pvVar1 + -4),thunk_FUN_004021d0);
+          _eh_vector_destructor_iterator_(pvVar1,4,*(int *)((int)pvVar1 + -4),RefBuf_ReleaseMember);
                     /* WARNING: Subroutine does not return */
-          FUN_00466680((int)pvVar1 + -4,DAT_011e86d8);
+          Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
         }
         *(undefined4 *)(in_ECX + 0x40) = 0;
       }
@@ -20074,7 +20332,7 @@ void PixelStorm::HighCapacityEmitterBone::vf01(int *param_1,undefined4 param_2,i
           puVar13 = puVar5 + 1;
           *puVar5 = uVar10;
           _eh_vector_constructor_iterator_
-                    (puVar13,4,uVar10,(_func_void_void_ptr *)&LAB_004104c0,thunk_FUN_004021d0);
+                    (puVar13,4,uVar10,(_func_void_void_ptr *)&LAB_004104c0,RefBuf_ReleaseMember);
         }
         if (*(int *)(in_ECX + 0x40) != 0) {
           param_1 = piVar3;
@@ -20087,7 +20345,7 @@ void PixelStorm::HighCapacityEmitterBone::vf01(int *param_1,undefined4 param_2,i
             if ((puVar13[uVar10] != 0) &&
                (LVar6 = InterlockedDecrement((LONG *)(puVar13[uVar10] - 4)), LVar6 == 0)) {
                     /* WARNING: Subroutine does not return */
-              FUN_00466680(puVar13[uVar10] - 4,DAT_011e86d8);
+              Mem_FreeOrRelease(puVar13[uVar10] - 4,DAT_011e86d8);
             }
             uVar8 = *(uint *)(iVar9 + uVar10 * 4);
             puVar13[uVar10] = uVar8;
@@ -20097,9 +20355,10 @@ void PixelStorm::HighCapacityEmitterBone::vf01(int *param_1,undefined4 param_2,i
           }
           pvVar1 = *(void **)(in_ECX + 0x40);
           if (pvVar1 != (void *)0x0) {
-            _eh_vector_destructor_iterator_(pvVar1,4,*(int *)((int)pvVar1 + -4),thunk_FUN_004021d0);
+            _eh_vector_destructor_iterator_
+                      (pvVar1,4,*(int *)((int)pvVar1 + -4),RefBuf_ReleaseMember);
                     /* WARNING: Subroutine does not return */
-            FUN_00466680((int)pvVar1 + -4,DAT_011e86d8);
+            Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
           }
           piVar3 = param_1;
         }
@@ -20113,9 +20372,9 @@ void PixelStorm::HighCapacityEmitterBone::vf01(int *param_1,undefined4 param_2,i
       if ((int)uVar12 < 1) {
         pvVar1 = *(void **)(in_ECX + 0x48);
         if (pvVar1 != (void *)0x0) {
-          _eh_vector_destructor_iterator_(pvVar1,4,*(int *)((int)pvVar1 + -4),thunk_FUN_004021d0);
+          _eh_vector_destructor_iterator_(pvVar1,4,*(int *)((int)pvVar1 + -4),RefBuf_ReleaseMember);
                     /* WARNING: Subroutine does not return */
-          FUN_00466680((int)pvVar1 + -4,DAT_011e86d8);
+          Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
         }
         *(undefined4 *)(in_ECX + 0x48) = 0;
       }
@@ -20132,7 +20391,7 @@ void PixelStorm::HighCapacityEmitterBone::vf01(int *param_1,undefined4 param_2,i
           puVar13 = puVar5 + 1;
           *puVar5 = uVar12;
           _eh_vector_constructor_iterator_
-                    (puVar13,4,uVar12,(_func_void_void_ptr *)&LAB_004104c0,thunk_FUN_004021d0);
+                    (puVar13,4,uVar12,(_func_void_void_ptr *)&LAB_004104c0,RefBuf_ReleaseMember);
           uVar12 = uVar11;
         }
         if (*(int *)(in_ECX + 0x48) != 0) {
@@ -20147,7 +20406,7 @@ void PixelStorm::HighCapacityEmitterBone::vf01(int *param_1,undefined4 param_2,i
             if ((puVar13[uVar11] != 0) &&
                (LVar6 = InterlockedDecrement((LONG *)(puVar13[uVar11] - 4)), LVar6 == 0)) {
                     /* WARNING: Subroutine does not return */
-              FUN_00466680(puVar13[uVar11] - 4,DAT_011e86d8);
+              Mem_FreeOrRelease(puVar13[uVar11] - 4,DAT_011e86d8);
             }
             uVar8 = *(uint *)(iVar9 + uVar11 * 4);
             puVar13[uVar11] = uVar8;
@@ -20157,9 +20416,10 @@ void PixelStorm::HighCapacityEmitterBone::vf01(int *param_1,undefined4 param_2,i
           }
           pvVar1 = *(void **)(in_ECX + 0x48);
           if (pvVar1 != (void *)0x0) {
-            _eh_vector_destructor_iterator_(pvVar1,4,*(int *)((int)pvVar1 + -4),thunk_FUN_004021d0);
+            _eh_vector_destructor_iterator_
+                      (pvVar1,4,*(int *)((int)pvVar1 + -4),RefBuf_ReleaseMember);
                     /* WARNING: Subroutine does not return */
-            FUN_00466680((int)pvVar1 + -4,DAT_011e86d8);
+            Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
           }
         }
         *(uint **)(in_ECX + 0x48) = puVar13;
@@ -20188,7 +20448,7 @@ void PixelStorm::HighCapacityEmitterBone::ctor_dtor(undefined4 param_1)
 {
   undefined4 *in_ECX;
   
-  FUN_006e5f20(param_1);
+  Wrap_006eb620(param_1);
   *in_ECX = vftable;
   in_ECX[0x10] = 0;
   in_ECX[0x11] = 0;
@@ -20232,16 +20492,16 @@ void PixelStorm::HighCapacityEmitterBone::ctor_dtor(void)
   pvVar1 = (void *)in_ECX[0x12];
   local_4 = 1;
   if (pvVar1 != (void *)0x0) {
-    _eh_vector_destructor_iterator_(pvVar1,4,*(int *)((int)pvVar1 + -4),thunk_FUN_004021d0);
+    _eh_vector_destructor_iterator_(pvVar1,4,*(int *)((int)pvVar1 + -4),RefBuf_ReleaseMember);
                     /* WARNING: Subroutine does not return */
-    FUN_00466680((int)pvVar1 + -4,DAT_011e86d8);
+    Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
   }
   pvVar1 = (void *)in_ECX[0x10];
   local_4 = 0;
   if (pvVar1 != (void *)0x0) {
-    _eh_vector_destructor_iterator_(pvVar1,4,*(int *)((int)pvVar1 + -4),thunk_FUN_004021d0);
+    _eh_vector_destructor_iterator_(pvVar1,4,*(int *)((int)pvVar1 + -4),RefBuf_ReleaseMember);
                     /* WARNING: Subroutine does not return */
-    FUN_00466680((int)pvVar1 + -4,DAT_011e86d8);
+    Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
   }
   local_4 = 0xffffffff;
   thunk_FUN_006eb640(uVar2);
@@ -20365,7 +20625,7 @@ void PixelStorm::HighCapacityEmitterBone::vf0E
                ) {
               if ((int)local_6c < 1) {
                     /* WARNING: Subroutine does not return */
-                FUN_00466680(*(undefined4 *)((int)fVar4 + 0x298),DAT_011e86d8);
+                Mem_FreeOrRelease(*(undefined4 *)((int)fVar4 + 0x298),DAT_011e86d8);
               }
               pvVar11 = (void *)std::bad_alloc::ctor_dtor
                                           (-(uint)((int)((ulonglong)local_6c * 4 >> 0x20) != 0) |
@@ -20389,17 +20649,17 @@ void PixelStorm::HighCapacityEmitterBone::vf0E
                   iVar12 = iVar12 + -1;
                 }
                     /* WARNING: Subroutine does not return */
-                FUN_00466680(*(undefined4 *)((int)fVar4 + 0x298),DAT_011e86d8);
+                Mem_FreeOrRelease(*(undefined4 *)((int)fVar4 + 0x298),DAT_011e86d8);
               }
               *(void **)((int)fVar4 + 0x298) = pvVar11;
               *(uint *)((int)fVar4 + 0x29c) = local_6c;
             }
             *(int *)((int)fVar4 + 0x290) = local_68 + 1;
             *(uint *)(*(int *)((int)fVar4 + 0x298) + local_68 * 4) = local_34;
-            iVar12 = FUN_00518210();
+            iVar12 = Class_GetCurrentRowPtr();
             uVar2 = *(undefined8 *)(iVar12 + 0x20);
             uVar3 = *(undefined8 *)(iVar12 + 0x28);
-            iVar12 = FUN_00518210();
+            iVar12 = Class_GetCurrentRowPtr();
             fStack_11c = (float)((ulonglong)uVar2 >> 0x20);
             fStack_ec = (float)((ulonglong)*(undefined8 *)(iVar12 + 0x20) >> 0x20);
             local_64 = fStack_ec - fStack_11c;
@@ -20421,7 +20681,7 @@ void PixelStorm::HighCapacityEmitterBone::vf0E
             {
               if ((int)local_34 < 1) {
                     /* WARNING: Subroutine does not return */
-                FUN_00466680(*(undefined4 *)((int)fVar4 + 0x2b8),DAT_011e86d8);
+                Mem_FreeOrRelease(*(undefined4 *)((int)fVar4 + 0x2b8),DAT_011e86d8);
               }
               local_28 = (float)std::bad_alloc::ctor_dtor
                                           (-(uint)((int)((ulonglong)local_34 * 4 >> 0x20) != 0) |
@@ -20437,7 +20697,7 @@ void PixelStorm::HighCapacityEmitterBone::vf0E
                   iVar12 = iVar12 + -1;
                 }
                     /* WARNING: Subroutine does not return */
-                FUN_00466680(*(undefined4 *)((int)fVar4 + 0x2b8),DAT_011e86d8);
+                Mem_FreeOrRelease(*(undefined4 *)((int)fVar4 + 0x2b8),DAT_011e86d8);
               }
               *(float *)((int)fVar4 + 0x2b8) = local_28;
               *(uint *)((int)fVar4 + 700) = local_34;
@@ -20452,24 +20712,24 @@ void PixelStorm::HighCapacityEmitterBone::vf0E
       }
       puStack_20 = puVar8;
       if (*(int *)((int)fVar4 + 0x290) != 0) {
-        iVar12 = FUN_00487f60();
+        iVar12 = Rand_NextWord();
         local_28 = (float)((iVar12 % *(int *)((int)fVar4 + 0x290)) * 4);
-        local_34 = FUN_006a5050();
+        local_34 = IdTable_LookupValueC();
         if (local_34 != 0) {
-          uVar9 = FUN_006e6090();
+          uVar9 = Rand_LaggedFibonacci();
           local_28 = *(float *)(*(int *)((int)fVar4 + 0x2b8) + (int)local_28) *
                      (float)uVar9 * DAT_01942798;
-          uVar9 = FUN_006e6090();
+          uVar9 = Rand_LaggedFibonacci();
           local_64 = ((float)uVar9 * DAT_01942798 - 0.5) * *(float *)(in_ECX + 0x5c) +
                      *(float *)(in_ECX + 0x50);
-          uVar9 = FUN_006e6090();
+          uVar9 = Rand_LaggedFibonacci();
           local_60 = ((float)uVar9 * DAT_01942798 - 0.5) * *(float *)(in_ECX + 0x60) +
                      *(float *)(in_ECX + 0x54) + local_28;
-          uVar9 = FUN_006e6090();
+          uVar9 = Rand_LaggedFibonacci();
           local_5c = ((float)uVar9 * DAT_01942798 - 0.5) * *(float *)(in_ECX + 100) +
                      *(float *)(in_ECX + 0x58);
-          uVar13 = FUN_00518210();
-          FUN_004ceb80(uVar13);
+          uVar13 = Class_GetCurrentRowPtr();
+          Obj_CopyState12(uVar13);
           fVar6 = local_d4 * local_60 + local_e0 * local_64 + local_c8 * local_5c;
           fVar4 = local_d0 * local_60 + local_dc * local_64 + local_c4 * local_5c;
           local_50 = local_cc * local_60 + local_d8 * local_64 + local_c0 * local_5c;
@@ -20511,27 +20771,27 @@ void PixelStorm::HighCapacityEmitterBone::vf0E
             param_4[2] = (((local_94 * fVar4 + local_98 * fVar7 + local_90 * fVar6) -
                           local_98 * local_8c) - local_94 * local_88) - local_90 * local_84;
           }
-          uVar9 = FUN_006e6090();
+          uVar9 = Rand_LaggedFibonacci();
           local_78 = (*(float *)(in_ECX + 0x78) - *(float *)(in_ECX + 0x74)) *
                      (float)uVar9 * DAT_01942798 + *(float *)(in_ECX + 0x74) + local_30;
-          uVar9 = FUN_006e6090();
+          uVar9 = Rand_LaggedFibonacci();
           local_74 = (*(float *)(in_ECX + 0x80) - *(float *)(in_ECX + 0x7c)) *
                      (float)uVar9 * DAT_01942798 + *(float *)(in_ECX + 0x7c) + local_2c;
-          uVar9 = FUN_006e6090();
+          uVar9 = Rand_LaggedFibonacci();
           local_70 = (*(float *)(in_ECX + 0x88) - *(float *)(in_ECX + 0x84)) *
                      (float)uVar9 * DAT_01942798 + *(float *)(in_ECX + 0x84) + local_28;
           param_4[6] = param_2;
           param_4[10] = 0.0;
-          uVar9 = FUN_006e6090();
+          uVar9 = Rand_LaggedFibonacci();
           fVar4 = (*(float *)(param_3 + 0x118) - *(float *)(param_3 + 0x114)) *
                   (float)uVar9 * DAT_01942798 + *(float *)(param_3 + 0x114);
           *(float *)(param_5 + 4) = 1.0 / fVar4;
           param_4[7] = fVar4;
-          uVar9 = FUN_006e6090();
+          uVar9 = Rand_LaggedFibonacci();
           local_28 = (*(float *)(param_3 + 0x120) - *(float *)(param_3 + 0x11c)) *
                      (float)uVar9 * DAT_01942798 + *(float *)(param_3 + 0x11c);
           param_4[8] = local_28;
-          uVar9 = FUN_006e6090();
+          uVar9 = Rand_LaggedFibonacci();
           param_4[9] = ((*(float *)(param_3 + 0x128) - *(float *)(param_3 + 0x124)) *
                         (float)uVar9 * DAT_01942798 + *(float *)(param_3 + 0x124)) - local_28;
           param_4[3] = local_78;
@@ -20542,7 +20802,7 @@ void PixelStorm::HighCapacityEmitterBone::vf0E
     }
   }
   local_14 = 0xffffffff;
-  thunk_FUN_00402cf0();
+  TableRef_ReleaseEntry();
   ExceptionList = local_1c;
   return;
 }
@@ -20559,7 +20819,7 @@ void PixelStorm::HighCapacityEmitterBone::vf00(byte param_1)
   ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }
@@ -20585,7 +20845,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_24[1] = 0;
-  puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
+  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01100c38,1);
     local_18[0] = vftable;
@@ -20594,7 +20854,7 @@ void std::bad_alloc::ctor_dtor(void)
   }
   local_4 = 0;
   local_1c = puVar1;
-  FUN_00467320(L"PixelStorm::HighCapacityEmitterBone");
+  WString_Assign(L"PixelStorm::HighCapacityEmitterBone");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(local_24,DAT_019421c8,0xb,0xa8,0,&DAT_00f413a4);
@@ -20605,7 +20865,7 @@ void std::bad_alloc::ctor_dtor(void)
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar2 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00466680(local_24[0] + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(local_24[0] + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -20614,9 +20874,11 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 006e4550  FUN_006e4550
+// 006e4550  Global_ReleaseSingleton_019421c0
 
-void FUN_006e4550(void)
+/* AI name (med): calls vtable slot 0 on global, clears pointer */
+
+void Global_ReleaseSingleton_019421c0(void)
 
 {
   if (DAT_019421c0 != (undefined4 *)0x0) {
@@ -20663,7 +20925,7 @@ void PixelStorm::HighCapacityEmitterSphere::vf00(byte param_1)
   thunk_FUN_006eb640();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
+    Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
   }
   return;
 }

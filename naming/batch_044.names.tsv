@@ -1,0 +1,301 @@
+address	name	confidence	reason
+004025c0	Vec4_CopyFrom	med	copies four dwords from argument into this
+00403300	Wrap_SoundEngine_RenderAudio	high	calls AK SoundEngine RenderAudio
+00407cd0	Stub_NoOp_407cd0	high	empty body returns immediately
+00408070	Stub_ReturnTrue_408070	med	always returns 1
+00415000	Wrap_Unk_411710	low	calls one unnamed function
+00417b70	XuiList_RegisterClass	med	XuiList string plus class descriptor lookup
+00421f30	Frame_UpdateStateMachine	med	per-frame state machine with audio and render calls
+00423df0	Class_ReleaseBufferAndFree	med	frees member buffer, zeroes fields, optional delete
+00429870	Class_InitTaggedRecord	med	zeroes fields, stores tag 0x14 and ECX
+0042a920	Shell_TransitionTo	high	srshell.xzp load plus TransTo/TransBackTo strings
+0042fb80	Reset_ClearAfterCleanup	med	calls cleanup then memset
+00431750	Unk_SetVariantProp	low	variant setter via unnamed calls
+00435c90	Shell_TransitionTo_B	high	srshell.xzp transition, second screen global
+00444630	Class_ProcessTwoPairs	low	loops two entries calling unnamed processor
+0044f740	Reset_SetValue	med	calls reset helper, memset, stores value
+00450cf0	Class_InitTaggedRecord_B	med	duplicate of 00429870 tag init
+004537f0	Unk_CallWithLocalCtx	low	unnamed helper calls with local context
+0045f830	Wrap_Unk_0045f660	low	passes unnamed call result to another function
+00463380	List_InitSentinel	med	allocates sentinel node and self-links it
+00466360	Tls_InitGlobals	high	allocates TLS slot and creates a pool
+00468fd0	String_ToLowerInPlace	high	_mbslwr_s lowercases string in place
+0046c970	Class_InitAllocHolder	med	allocates holder and zeroes fields
+0046d980	Class_VCallSlot18	med	virtual call slot 0x18 with fixed argument 4
+00472e20	Class_ConstructFromResource	low	resource construction with stack cookie
+00476230	RbTree_Min	med	walks left child until sentinel
+004763a0	RbTree_IncrementIter	med	red-black tree in-order iterator increment
+0047aae0	Thread_RunTaskWithTls	med	sets TLS value, runs vtable task, clears
+00480100	Buffer_ShutdownAndFree	med	memset of big buffer then free
+00480730	Stub_NoOp_480730	high	empty body returns immediately
+00485070	Class_FreeMember	med	frees pointer member when nonzero
+0048a3f0	Pool_Init	high	POOL magic, size-class setup of pool block
+0048ac00	Pool_AllocSized	med	size-class pool allocation under critical sections
+00494ca0	SharedPtr_Assign	med	InterlockedIncrement/Decrement shared pointer assignment
+0049b150	CritSection_ReleaseGuard	med	InterlockedDecrement then LeaveCriticalSection
+0049ce70	Unk_ForwardCallWithGuard	low	calls unnamed helpers with guard object
+0049e750	Random_RollRangePair	med	RNG-based min/max float pair generation
+004a4870	Identity_Return	high	returns its argument unchanged
+004ac8f0	Class_UpdateTimedState	low	state update with timer comparison
+004b3e20	Singleton_Release	med	calls virtual delete and nulls global
+004b67a0	RbTree_AdvanceRight	med	moves to right child then leftmost valid
+004b8530	Stub_NoOp_4b8530	high	empty body returns immediately
+004bf430	Rig_FindAppropriate	high	searches rig table, error Didn't find appropriate rig
+004c0130	Vec4_UnpackSnorm16	med	converts four shorts to floats divided by 32767
+004ca030	Key_CompareNotEqual	med	field-by-field compare of 16-field key
+004d5860	List_InitSentinel_B	med	duplicate sentinel list init of 00463380
+004da590	RbTree_Min_B	med	duplicate leftmost walk of 00476230
+004daa60	RbTree_AdvanceRight_B	med	duplicate of 004b67a0
+004dd420	List_ClearAndFree	med	frees list chain and resets head
+004ef8a0	Buffer_ResetFields	med	frees buffer and zeroes three fields
+00504b30	Table_LookupByHandle	med	indexed table lookup with key verification
+00512280	Class_SetPairAt28c	low	stores two values at offsets 0x28c
+005182a0	Tree_CountNodesRecursive	med	recursive counting via virtual calls
+0052d400	Adept_CreateDataAggregate	high	Adept FDataAggregate allocation and constructor
+0052de50	Stream_ReadBlock	high	ReadFile or memory read at offset
+00530840	Class_VCallSlot30	low	virtual call slot 0x30
+005327b0	Wrap_Unk_532330	low	calls one unnamed function
+00535090	Tree_InitSentinel	med	allocates sentinel node and self-links
+00537ec0	Shared_InitPair	med	stores two refcounted pointers with increments
+005382d0	Map_FindStringKey	med	string-keyed tree lookup
+00538ee0	Surface_CopyRowBlock	low	row copy via virtual calls and lock
+0053b010	Class_DestroyMembers	med	destroys vector members of object
+0053c990	Class_FreeMembers	med	frees members and optional scalar delete
+00556d70	Class_FreeMember8	med	frees pointer at offset 8
+005765d0	Class_FreeHandle	med	frees pointer member at offset 0
+005784b0	Util_IsNull	high	returns whether argument is zero
+00579130	Table_BinarySearchKey	med	binary search over sorted 12-byte entries
+0057a100	Class_DestroyArrayAndFree	med	destroys vector array elements then frees block
+0057de10	Stub_NoOp_57de10	high	empty body returns immediately
+0057f540	ConstType_ComputeSize	med	switch on constant type returns size; Bad constant type
+00581da0	Class_PopulateFromCollections	low	two loops over unnamed collection accessors
+00584900	Vector_PushBackDword	med	append element, reallocate when capacity full
+00585030	Queue_PushMessage	med	ring buffer enqueue under critical section
+00588960	Map_FindOrInsertStringKey	med	string-keyed map find-or-insert, returns value offset
+00589950	Array_ConstructRangeEnd	med	constructs range via helper, returns end pointer
+00594cc0	Unk_LookupAndApply	low	unnamed lookup then conditional apply call
+00598270	Vec3_ToYawPitch	med	atan2 angle extraction from vector into two floats
+00599380	AIMap_ConstructPositionInfos	high	loops constructing gaia AIMap_PositionInfo objects
+0059ab10	Class_SyncCursor	low	copies field +0x10 into +0x14 when different
+0059af50	Vector_PushBackPtr	med	append pointer, reallocate when capacity full
+0059df10	List_InsertUniqueCode	med	inserts value into 20-slot 0xff-terminated list
+005a2d90	Class_ForEachEntityNotify	low	iterates object lists calling virtual slot 0xd4
+005a5110	Table_SetSlotFromNode	med	stores node value or zero into indexed table slot
+005b2470	Class_SetFromHandleLookup	low	handle lookup then forwards result to helper
+005b7d90	Singleton_Release_B	med	calls virtual delete and nulls global, duplicate of 004b3e20
+005b8cf0	Wrap_Unk_5b88d0	low	calls one unnamed function
+005bfa90	Bounds_InitToFloatMax	med	sets vector to FLT_MAX flags, clears counters
+005c11f0	Wrap_CtorCall_005c11f0	low	calls ctor helper and returns first argument
+005cadf0	Array_FindPtrIter	med	computes index of pointer in array, stores iterator
+005cd670	Class_SetSharedPtr16c	med	releases old refcounted pointer, addrefs new one
+005ceaa0	Table_LookupByHandle_B	med	handle table lookup, duplicate of 00504b30
+005d4f90	Buffer_ResetFields_B	med	frees buffer and zeroes three fields, duplicate
+005dabf0	Map_ProbeForTile0xfef	low	probes tile value 0xfef across three steps
+005dfb80	Array_FindPtrIter_B	med	duplicate of 005cadf0 with other helper
+005e8a10	Parse_IntQuad_Line	med	swscanf %d %d %d %d then sixteen helper calls
+005f16e0	Class_ReleaseLockWrap	low	locks, conditional update, LeaveCriticalSection
+005f4da0	Record44_CopyFrom	med	copies eleven dwords into this
+005f77a0	Class_UpdateMaxAndTag	low	updates max value and tag field
+005ff070	Vec3_ComputeScaledDirections	low	float vector math with normalization and rotation
+00602200	Class_FreeHandle_B	med	frees pointer member at offset 0, duplicate
+0060b930	Class_InitDefaults	med	zeroes fields, copies defaults, calls init 0xfe
+00614fc0	Class_ForwardVCall4c	low	calls unnamed then virtual slot 0x4c
+00618820	Wrap_Unk_618530	low	calls one unnamed function
+006217e0	Class_RefreshChildrenState	low	refreshes child lists and state flags
+00628410	Class_HasPendingSet	low	returns whether field at 0x8c is nonzero
+006317e0	Wrap_VCall10_Arg16	low	virtual slot 0x10 call with argument 16
+0063fed0	Wrap_VCall10	low	virtual slot 0x10 call with no arguments
+00646d60	Net_CreateNetworkAddress	high	allocates and constructs Netlib NetworkAddress
+0064d270	Net_UpdateMigrationState	high	migration string and timer state logic
+006562f0	List_RemoveNodeByKey	med	finds node by key, unlinks and frees it
+00661a00	Wrap_Unk_661820	low	calls one unnamed function
+00667200	Class_SetPendingParam	low	stores parameter and sets pending flag
+00669540	Net_AckFragmentsByKey	high	fragment acknowledged log, removes matching queue entries
+0066bfc0	Class_InitDefaultsBounds	low	sets default float fields then unnamed init calls
+0067fc40	List_EraseNode	med	unlinks circular list node, frees it, updates count
+00689280	Class_CloseHandleAndCleanup	med	calls cleanup helper then CloseHandle
+006a0870	Class_InitFromSource48	med	zeroes fields, copies pair from source offset 0x48
+006a8f20	Class_ToggleActiveSubobject	low	toggles state flag, calls virtual slot 0xdc
+006ca7b0	Singleton_Release_C	med	calls virtual delete and nulls global
+006d6370	Singleton_Release_D	med	calls virtual delete and nulls global
+006e2f20	Singleton_Release_E	med	calls virtual delete and nulls global
+006e6090	Rand_LaggedFibonacci	med	lagged xor generator with interlocked index advance
+006e7050	Singleton_Release_F	med	calls virtual delete and nulls global
+006ee8a0	Array_ReserveAndAdvance	med	grows buffer capacity and advances end index
+006f7fd0	Table_LookupByHandle_C	med	handle table lookup, duplicate of 00504b30
+006fcf90	Array_RemoveAtIndex	med	shifts elements left and decrements count
+00712860	Wrap_CtorCall_712860	low	calls one constructor helper with fixed args
+00722600	Net_BuildTechMessage	med	builds network message with tech string field
+007279f0	Table_LookupByHandle_D	med	handle table lookup, duplicate of 00504b30
+00731590	Class_ResetAllFields	med	zeroes about forty fields to defaults
+00734b70	Class_CheckLastChildFlag	low	calls virtual slot 0x5c on last child
+00746440	Class_ForwardToSubobject90	low	forwards call to unnamed helper at offset 0x90
+00747540	Vector_InsertRange	med	reserves and moves elements for range insert
+0074b970	Class_SetStateIndex	low	stores state index, selects offset, calls slot 0x30
+00763000	Buffer_ResetFields_C	med	frees buffer and zeroes three fields
+00768100	Scene_UpdateEntitiesRender	low	iterates entities calling render and visibility helpers
+007701a0	Class_GetFlagFromSubobject	low	reads flag byte from nested subobject at 0x404
+00775040	Class_SetEndpointsFromNodes	low	copies node values and handle lookup result
+0077ead0	Class_IsEntityInRange	med	checks entity id then range threshold via vtable
+007813a0	List_ClearAndFree_B	med	frees list chain and resets head, duplicate
+00791430	Class_FreeBlockWithDtor	med	destroys block via helper then frees it
+00797970	Table_ReadRecordPairs	med	reads 0x20-stride record pairs, selects by mode
+0079e760	Vector_ResizeFill20	med	resizes 0x14-byte element vector with fill value
+007a5e70	Bitfield_SetUnorm10Field	med	packs float times 1023 into 10-bit field
+007aca10	Record_CopyWithFlags	low	copies six dwords and merges flag bits
+007c27e0	Class_SetFromHandleLookup_B	low	handle lookup, stores value, forwards call
+007c3110	Class_GetStateOrDefault	low	returns state from subobject or default two
+007e2ca0	Singleton_Release_G	med	calls virtual delete and nulls global
+007ff7b0	Class_DestroyArrayAndFree_B	med	destroys vector array elements then frees block
+00802770	Class_CopyStateFromHandle	low	handle lookup, virtual call, copies three dwords
+0081ef40	Wrap_Unk_81d070	low	calls one unnamed function
+00832e50	Util_CopyDwordRange	high	copy loop over dword range, skipping null output
+008387f0	Util_CopyRecord12Range	high	copy loop over 12-byte records
+00839730	Buffer_ResetFields_D	med	frees buffer and zeroes three fields, duplicate
+0083ca80	Singleton_Release_H	med	calls virtual delete and nulls global
+00846be0	Buffer_ResetFields_E	med	frees buffer and zeroes three fields, duplicate
+0084d060	Buffer_ResetFields_F	med	frees buffer and zeroes three fields, duplicate
+00858b70	Wrap_Unk_8586a0	low	calls one unnamed function with fixed offset
+0085d360	List_RelinkNode	low	relinks circular list node before neighbor
+00863640	Stream_TransferBytes	low	computes transfer size from bit masks, calls copy
+0087c470	Singleton_Release_I	med	calls virtual delete and nulls global
+008893d0	Wrap_Unk_888240	low	calls one unnamed function
+0088aaf0	Mat_ComputeBlendedTransform	low	long float math building transform into local frame
+0088d730	Class_GetFlagByHandle	low	handle lookup returns flag byte or default
+0088deb0	Class_BuildAimRecord	low	fills record from position offsets and handle data
+0088e160	Class_HasValidHandle44c	low	handle lookup returns whether entry is valid
+0089deb0	Wrap_Unk_89d820	low	calls one unnamed function
+0089ff50	Util_MoveBackRecord32	med	copies 0x20-byte records backward in range
+0089ffe0	Class_SerializeFields	med	writes fields through stream vtable by version
+008a1d00	Buffer_ResetFields_G	med	frees buffer and zeroes three fields, duplicate
+008a2100	Buffer_ResetFields_H	med	frees buffer and zeroes three fields, duplicate
+008c0fc0	Class_SetActiveStateSlot	low	updates state flags and selects indexed entry
+008c9aa0	Class_UpdateAttachedPoint	low	computes vector from fields and calls helper
+008cf4d0	Class_SetPivotAndOffset	low	stores pivot pointer and three offset floats
+008d4460	Class_ResetListHead	low	zeroes second field and calls list reset
+008f29b0	Entity_ComputeBoundingSphere	med	computes center and radius from entity bounds
+008f95b0	Class_DestroyCriticalSection	high	DeleteCriticalSection then unnamed cleanup
+008ffb40	Class_FindEntryByKey	med	scans entry list comparing key, returns value
+009098f0	Class_ResetPairFields	low	zeroes two fields at 0x180 and 0x184
+00915a00	Vector_InsertRange44	med	reserves and moves 0x44-byte records for insert
+00916da0	RbTree_DecrementIter	med	red-black tree in-order iterator decrement
+00917420	Wrap_Unk_916d40	low	calls one unnamed function
+00918840	Iter_InitFromListBegin	med	initializes iterator from first list node
+00919740	Iter_InitFromLookup	low	initializes iterator from unnamed lookup result
+0091a890	Tree_InitSentinel_B	med	allocates sentinel node and self-links, duplicate
+0091f940	Util_FillPairRange	med	fills range of 8-byte pairs from source
+009233f0	Class_HandleEvent0x51	low	dispatches event code 0x51 through vtable calls
+009445d0	List_SpliceAfter	low	allocates node and relinks list pointers
+00959a60	Class_PushPositionHistory	low	shifts position history ring and stores new entry
+00959e00	Mat_MultiplyQuatPose	low	quaternion and matrix multiply into twelve floats
+00970dd0	Class_ApplyStateTransition	low	large state update with optional transition helpers
+0098ea50	Event_PostMessageWithPayload	med	builds message with string payload, signals event
+00992530	Thread_MessageLoopWait	med	srand from time, WaitForMultipleObjects loop
+00992df0	Class_SetTwoFields18	low	stores two parameters, returns one
+00995ee0	Thread_ShutdownSignal	high	SetEvent, WaitForSingleObject, CloseHandle sequence
+00998430	Sound_LookupOrCreate	med	looks up or creates sound object under critical section
+0099b700	Sound_StartPlayback	high	Sound did not start: Priority was too low message
+009a03b0	Class_ApplyToTwoSlots	low	calls two helpers with offsets 8 and 0x14
+009a31c0	MemMgr_AssignArray	high	AK MemoryMgr Malloc and copy of array
+009a6dc0	MemMgr_FreeBufferReset	high	AK MemoryMgr Free of buffer then reset
+009aaa60	AK_CreateSoundObject	med	allocates 0x28-byte object, initializes, sets vtable
+009ae8d0	Pool_InitFreeList70	med	allocates 0x70-byte node pool and links free list
+009b2f00	Sound_SetVolumeParam	med	sets volume value and schedules update event
+009b4300	Table_FindKeyWithFlag	med	searches 12-byte entries by key and flag bit
+009b4d60	Class_ForEachActiveCall40	low	loops entries calling virtual slot 0x40 when active
+009b4e20	Class_ForEachActiveCall4c	low	loops entries calling virtual slot 0x4c with argument
+009b74c0	Class_NotifyLevelsCall94	low	loops levels calling virtual slot 0x94 with args
+009b8430	Class_DestroyAkResources	med	frees AK MemoryMgr buffers and resets owned pointers
+009c18c0	Class_DestroyPackfileWriter	med	frees buffer then calls packfile writer dtor
+009c1e50	Class_InitBaseWithFlags	low	base init then sets vtable and flag bits
+009c2470	AK_CreateObject24	med	allocates 0x24-byte object via AK memory manager
+009c40b0	AK_CreateObject50	med	allocates 0x50-byte object, initializes, checks result
+009c5ec0	Class_InitVtableBase	low	base init then sets two vtable pointers
+009c7d30	MemMgr_CreateEnginePools	high	AK CreatePool calls for Lower Engine named pools
+009c7f70	MemMgr_AllocPagesBySize	med	AK Malloc of page-sized blocks by index
+009c9910	MemMgr_FreeListBuffer	high	AK MemoryMgr Free of list buffer then reset
+009c9cf0	AK_CreateObject8c	med	allocates 0x8c-byte object, initializes, registers
+009ce590	Class_SetFlagOne4	low	sets field at offset 4 to one
+009d34e0	Sound_CreateByType	med	dispatches on type bits to create sound objects
+009d41a0	Audio_InterpolateSamples	med	linear interpolation of float samples with fractional phase
+009d46b0	Audio_InitDecoderFormat	med	sets 48000 Hz format and selects decode routine
+009d9f00	Sound_CreateCodecObject	low	allocates 0xa0-byte object via vtable selection
+009da8d0	Class_DestroyLockedObject	med	resets vtables, deletes critical section, frees
+009dada0	Event_SignalOnFirstRef	med	interlocked increment, SetEvent on first reference
+009dd780	List_CollectActiveCount	med	filters list entries under critical section, returns count
+009e1220	Util_NextPrimeAtLeast	high	searches odd divisors to find next prime
+00a47110	Mat_BuildBatchArrays	low	resizes arrays and fills four-wide float rows
+00a47a20	Arena_AllocNodes	med	TLS arena bump allocation with grow callback
+00a4afd0	Tls_ShutdownThreadState	med	releases TLS thread state and runs cleanup
+00a4b350	Engine_Shutdown	med	shuts down engine state when DAT flag set
+00a4deb0	String_CompareIgnoreCase	high	case-insensitive ordered string compare
+00a4e3d0	Tls_AllocArenaBlock	med	TLS lookup then arena block allocation
+00a513c0	Class_GetInvertedMask8	low	returns bitwise NOT of field at offset 8
+00a5fe80	Arena_FreeIndexed	low	TLS arena free with index shifted by five
+00a65610	Util_FindFirstRoundedStep	low	steps from 0 by 0.01 until rounded value nonzero
+00a6b6c0	Havok_CreateShapeFilter	high	Havok shape collection filter construction
+00a6cd60	Havok_RayCastProfiled	high	Havok raycast with TtRayCast profiling markers
+00a732c0	Havok_RegisterFlipAgents	high	registers symmetric agent flip collectors for body pair
+00a842e0	Havok_RegisterHeightFieldAgents	high	registers flip collectors for heightfield agent pair
+00a99e40	Havok_SetStiffSpringLength	high	TYPE_STIFF_SPRING type lookup and length property
+00a9a3c0	Havok_SetFreeRotationAxis	high	TYPE_2D_ANG type lookup and freeRotationAxis property
+00a9bf60	Havok_ReadBasisAtoms	high	reads atoms basisA and perpToAxle values from XML
+00aae220	Arena_FreeIndexed16	low	TLS arena free with index shifted by four
+00ab9ee0	Vec_AppendAndAccumulate	low	appends 16-byte value and accumulates running sqrt sum
+00abcb20	Mat_ComposeFromTransform	low	copies transform fields and composes matrix via helper
+00ac23d0	Class_GetMaskBits28	low	stores two low bits of nested field or zero
+00ac38e0	Arena_FreeIndexed30	low	TLS arena free with masked count, then resets fields
+00acc780	Class_ForEachChildCall4	low	iterates children backward calling virtual slot 4
+00aef560	Mat_SetFixedPointBounds	low	sets fixed-point scale values and calls helper
+00b19280	Vector_ReserveNext8	med	returns next eight-byte slot, growing when full
+00b25f40	Vector_PushBackPair8	med	appends two dwords to eight-byte element array
+00b2c2b0	Array_CompactZeroW16	med	compacts sixteen-byte records keeping zero-w entries
+00b3a3f0	Node_TraverseResolveChildren	low	recursive child traversal with state codes 1 2 4
+00b60960	Phys_ComputeSweepProfile	low	computes sweep profile via transform and NaN checks
+00b71920	Class_ForEachChildCall28	low	iterates children calling virtual slot 0x28, leaves lock
+00b75ade	Table_CheckHandleOwner	med	validates handle index and owner value
+00b7f68e	Array_RemoveAtIndex12	med	memmoves two parallel arrays and shrinks count
+00b811c1	Handle_LookupAndSetValue	low	lookup then forwards to helper or returns error
+00b83298	Handle_LookupAndCall	low	lookup then forwards to helper, error on miss
+00b85b7a	Node_FindAncestorValue	low	walks parent chain until nonzero field found
+00b884c1	Class_ZeroAndStore	low	memset helper then stores argument into target
+00b8a4f0	Ui_UpdateItemState	low	updates item state, handles flags and helper calls
+00b8d1eb	Class_ResetHandleState	low	releases old handle by state, resets state fields
+00b8e0ea	Ui_CreateTabPage	med	creates Tab%u page with name and selection
+00b9742e	Array_CloneDwords	med	allocates and copies dword array from source
+00b98c8a	Class_InitOnceGuard	low	one-time init with 0xaabbccdd magic value
+00b98f8e	Class_ClearFlag20	low	clears flag bit 0x20 after helper returns valid
+00b99c03	Array_TruncateShorts	med	truncates short array to given count
+00b9a5b0	Wrap_Unk_b9a4ce	low	calls unnamed lookup and helper with temp output
+00b9cfd8	Class_SetWordValueCopy	med	replaces owned word buffer, copies value, notifies
+00b9e021	Ui_SetWideTextLength	low	sets wide text state and computes string length
+00b9ee76	Ui_EditControlAttributeTable	high	builds attribute table with TextLimit and ReadOnly keys
+00b9fbc3	Wrap_Unk_b9f9c3	low	calls one unnamed function with pair argument
+00b9ffd9	Stream_GetOffsetFromTable	low	calls table vtable slot 0x20 and adds base offset
+00ba162e	Stream_SeekToPosition	med	seek by begin, current or end with range check
+00ba187a	Parse_CommaSeparatedPair	med	splits wide string at comma and builds pair object
+00ba6157	Class_DestroyBaseA	low	resets vtable, calls base cleanup, sets base vtable
+00ba6188	Class_DestroyBaseB	low	resets vtable, calls base cleanup, sets base vtable
+00ba619e	Class_ScalarDeletingDtor	med	calls destructor then frees when flag bit set
+00ba61b9	Class_DestroyBaseC	low	resets vtable, calls base cleanup, sets base vtable
+00ba7de6	Table_FindIndexByKey	med	linear search of pointer table for key match
+00babd5d	Pool_ReleaseExpiredEntries	med	locks list, releases entries matching age or state
+00bac176	Class_SetRangeFields3	low	stores three fields at offsets 0x40 to 0x48
+00bad75b	Image_ComputeRowStride	med	derives format flags, bits per pixel and stride
+00baf3f0	Class_GetFloatFromLookup	low	looks up value and returns it as float
+00bb0bad	Image_ConvertBitDepthRows	med	copies bit-packed rows between one and two bit depths
+00bb159c	Ctx_LongjmpOnFailure	med	checks flags then longjmp to saved context
+00bb223e	Class_CopyHeaderBlock	low	copies 64 dwords from object into caller buffer
+00bb2f1b	Class_AddRefReturn0	med	increments reference count at offset 0x10, returns zero
+00bb6c85	Class_CopyFromRecord	low	copies fields from record via helper call
+00bc14d0	Vector_EmplaceIter	low	inserts element into vector and returns iterator
+00bc9930	Anim_RecordSample	low	stores pose samples and timing into sample buffer
+00bcbd50	Image_PackFloatRgbaToDword	med	packs float RGBA to bytes into 32-bit pixels
+00bce4a0	Class_DestroyAndFree	med	calls cleanup then frees owned pointer
+00bd6140	Util_CopyPairRange	high	copies eight-byte pairs over range into output
+00bd63a0	Wrap_Unk_bd5d50	low	calls one unnamed function
+00bd9080	Xml_FindChildNode	low	looks up named child node and stores offsets
+00bd9100	Class_GetValue0	low	returns first dword of object
+00bdaa50	Hash_InitSlots	med	stores table pointer and fills slots with minus one
+00bdaf60	Hash_InsertStringKey	med	hashes string key, probes, stores key and value
+00bec940	Phys_AccumulateSolverRows	low	accumulates solver rows from body pair data

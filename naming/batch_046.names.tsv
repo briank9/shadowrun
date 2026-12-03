@@ -1,0 +1,301 @@
+address	name	confidence	reason
+00407cf0	Stub_ReturnOne	high	Body only returns constant 1
+00408100	Stub_Noop	high	Empty void body
+00414aa0	Class_FreeMember4AndExit	med	Calls helper then noreturn free of member at +4
+00415750	Xui_HasListItemClass	high	XuiListItem class-name lookup via FUN_00b7bad7
+00418610	Xui_HasSceneClass	high	XuiScene class-name lookup via FUN_00b7bad7
+0041d740	Paths_SetBotsXurPath	high	Builds Bots.xur path into global buffer
+0041d7d0	Xui_HasSceneClass2	high	XuiScene class-name lookup via FUN_00b7bad7
+0041dfd0	Xui_HasSceneClass3	high	XuiScene class-name lookup via FUN_00b7bad7
+0041e720	Xui_HasSceneClass4	high	XuiScene class-name lookup via FUN_00b7bad7
+0041ee60	Paths_SetBotDifficultyPath	high	Builds Training_BotDifficulty.xur path into global
+0041ef60	Xui_HasListClass	high	XuiList class-name lookup via FUN_00b7bad7
+004201b0	Class_ResetAndRelease	med	Releases refcounted pointers and zeroes fields
+00421670	UIShell_EnterScreen	med	Loads srshell.xzp, runs TransTo/TransBackTo animation
+00422a70	Class_ReleaseHandles	med	Releases member at +4 and zeroes fields
+00428d10	Class_ResetAndSetFirst	med	Resets via helper, memset, stores one field
+00429a90	Class_ResetAndSetPair	med	Resets via helper, memset, stores two fields
+0042aac0	UIShell_EnterScreen2	med	Twin of 00421670 using different shell state
+0042c500	Class_IsStateActive	med	Field +0xf60 not 0 or 1 returns true
+0042c620	Class_UpdateIfReady	low	Conditional call to helper after predicate
+0042fd40	Xui_ReadUintProperty	med	Reads value via helper, then XUI getter call
+004352b0	Xui_ReadUintProperty2	med	Reads value via helper, then XUI getter call
+00435720	Class_CloseAndReturnZero	med	Calls two cleanup helpers, returns 0
+0043a6c0	Array_CopyRefsAddRef	med	Copies pointer array and increments refcounts
+0043bcb0	StringMap_Find	med	Tree search comparing wide strings, returns node
+0043d180	Class_ResetZeroed	med	Calls reset helper then memset
+0043d820	Class_ComputeSlotPtr	med	Computes slot pointer with stride 0x418
+00450f30	Xui_ReadIntClamped	low	Reads int via helper, clamps negatives to zero
+00455160	Class_SetDirtyFlag	med	Calls helper then sets flag at +0x1fd
+00455310	Class_SetMappedState	med	Maps param through 6-entry table, sets state
+00457de0	Class_ScalarDtor	high	Destructor helper then conditional free of this
+00459c90	Netlib_KeyPairArrayResize	high	Resizes array of 0x148-byte KeyPair elements
+0045da70	Range_ApplyEach8	low	Loops 8-byte elements calling helper, accumulates
+0045dfe0	Vec_AssignRange8	med	Assigns 8-byte element range, reallocates tail
+004605e0	Array_CopyFill40	med	Copies 20-byte records in loop from source
+0046b9c0	Class_InitLockBuckets	med	Initializes critical section and bucket array
+0046f790	Class_ReleaseRefThenDelete	med	Decrements refcount, conditional free of this
+004730c0	Class_SetFlagPairNotify	low	Sets two flag bits then calls notify helper
+00475550	Global_FreeSingleton	med	Frees global pointer if non-null
+00478d00	Tree_EraseRange	high	Red-black tree range erase
+0048cce0	Class_ReleasePairArray	med	Releases refcounted pairs then frees array
+0048ff60	Wrap_ComputeAndStore	low	Calls helper then stores result via wrapper
+00491800	Pool_TryTakeFreeBlock	med	Locks, checks emergency block, signals event
+004940f0	Class_SetRefStringAtIndex	med	Grows array, swaps refcounted string at index
+00496850	Class_AssignRefString	med	Assigns refcounted string from helper result
+0049ac40	Tree_FindLeftmost	med	Walks left links until sentinel flag
+004a3900	Class_SetBoundsPair	low	Stores two fields at +0x3c and +0x40
+004b2490	Global_DeleteSingleton	med	Deletes global object via vtable, nulls pointer
+004cc420	Wrap_ForwardCc190	low	Single forwarding call to helper
+004cee30	Class_CopyStateFromParam	med	Copies 11 state fields from source, sets defaults
+004d4450	Voice_SetAudibility	high	VoiceManager::SetAudibility string and XHV checks
+004dbf80	Class_FreeOwnedBuffer	med	Frees owned pointer if non-null
+004dc930	Wrap_ForwardDb590	low	Single forwarding call to helper
+004dda20	Wrap_ForwardDb2f0	low	Single forwarding call to helper
+004deec0	Tree_EraseRange2	med	Red-black tree range erase, variant
+004e1e50	Sound_PostPlayEvent	high	Formats Play_%s and posts sound event
+004e2ad0	Tree_FindOrInsertPos	med	Tree search returning insert position for key
+004e4510	Adept_WSoundIO_Dtor	high	WSoundIO destructor, conditional free
+004e4f60	Unk_Misc_004e4f60	low	Few lines, no strings or APIs visible
+004ee770	Unk_ListLink_004ee770	low	Pointer fixup with allocator destructor
+004f14e0	Unk_ReturnField_004f14e0	low	Returns value with no visible strings
+004f4840	Wrap_ForwardF4120	low	Single forwarding call to helper
+004f5940	Class_AddToCounter	low	Adds parameter to counter field
+004f61f0	Spew_WriteRecord	high	Formats tab-separated line and writes to Spew file
+004f65c0	Spew_OpenFile	high	Opens Spew file with CreateFileW, error message
+005003a0	Unk_FloatParam_005003a0	low	Float-parameter routine, no callees visible
+0051af70	Unk_Empty_0051af70	low	Small body, no callees or strings
+00520280	Unk_Forward_00520280	low	Calls two helpers after a parameter
+005324a0	Wrap_ForwardToHelper_531c30	low	Single forwarding call to helper
+00536500	Unk_Stub_00536500	low	Tiny body, no callees
+0053a170	Unk_HandleTableRelease	low	Handle table index check and list update
+0053f350	Class_SetFieldAndNotifyAll	med	Sets field then loops children calling helper
+00543340	Unk_Misc_00543340	low	Small body, no callees
+005461a0	Class_DestroyMembers	med	Destroys members and frees via allocator
+00548160	Class_IsState4	low	Compares state field with 4
+0054cc70	Vec_DistanceToTarget	med	Square-root distance between object and target
+00552b10	Unk_IndexAlloc_00552b10	low	Table index allocation helper
+00561fd0	Tree_FindNodeValuePtr	med	Sorted-tree lookup returning value pointer
+0056d5c0	Unk_Wrap_0056d5c0	low	Calls helper after setup
+0057e100	Unk_SortedScan_0057e100	low	Scans sorted array with helper compares
+005810b0	Class_ScalarDtor2	med	Destructor with conditional free of this
+00585340	Table_LookupLocked	med	Locked lookup of 16-byte table entries by key
+00585950	Class_InitLimitAndValue	low	Sets limit 8 and stores parameter
+005865c0	Wrap_ForwardWithParam	low	Forwards parameter to helper call
+0058e7f0	Class_FreeBufferReset	med	Frees buffer at +4 and zeroes fields
+00591920	Class_VectorDtor	high	Vector destructor helper then free
+005946b0	Class_GetEntryPtr900	low	Computes entry pointer with stride 900
+00594920	Unk_Dispatch_00594920	low	Calls three helpers with many parameters
+0059c030	Unk_FloatUpdate_0059c030	low	Float state update calling many helpers
+0059ef50	Vec_IsWithinRadius	med	Compares float vector distance to radius
+005a02c0	Vec_InsertAt	med	Inserts element into array with memmove
+005a5030	Array_FindIndex	med	Linear search of uint array for value
+005ade80	Wrap_ForwardAd8e0	low	Forwarding call with parameters to helper
+005c27b0	Wrap_ForwardBf7e0	low	Forwarding call with parameters to helper
+005d57c0	gaia_AIMap_Dtor	high	Deletes critical sections and AIMap path members
+005d6260	Class_UpdateTimers	low	Queries performance counter and updates timers
+005db110	Class_ProcessEntries160	low	Iterates 0x160-byte entries calling helpers
+005df640	Class_FreeArrayItem	low	Frees item from array by index
+005e7d30	Unk_Dispatch_005e7d30	low	Calls helpers, returns status code
+005ee850	Unk_FloatParam_005ee850	low	Float-parameter routine, no callees visible
+00603150	Class_DestroyWithFree	med	Destroys helper then frees member at +4
+00603260	Vec_Reserve	med	Resets vector and allocates capacity
+00608660	Parse_ReadIntTriple	high	sscanf of three integers into fields
+00608d60	Unk_CompareUintPair	low	Compares two uint pairs and char flag
+00609a00	WaitQueue_Signal	med	Waits on and releases semaphore for queue
+0061a320	Wrap_ForwardA4d860	low	Single forwarding call to helper
+0061e1f0	Unk_FloatTable_0061e1f0	low	Float routine with table lookups
+0062ff40	Class_ResetPendingState	med	Clears pending state fields, calls helper
+00635610	GameSession_CreateOrJoin	high	Creates or joins live session, logs XSession errors
+006423c0	Timer_StampNow	high	Stores timeGetTime stamp into fields
+00654a70	Unk_PacketInit_00654a70	low	Copies packet fields from source struct
+0065c4d0	Unk_ListFlush_0065c4d0	low	Iterates list calling flush helpers
+0065cec0	Bitstream_ReadBits	med	Reads bits from buffer with shift masks
+0065e380	Netlib_CreateMoniker	med	Allocates and constructs Netlib moniker
+00661b20	Class_GetField4	med	Returns field at offset 4
+00663320	Class_GetAlignedBytes	med	Returns bit count rounded to bytes
+00663b20	Pool_PopAndZero16	med	Pops pool slot and zeroes 16 bytes
+006697b0	Net_HandleFragmentLost	high	Logs fragment lost in outbound queue
+00670af0	Unk_ReturnPointer_00670af0	low	Returns pointer from field
+006720b0	Window_ComputeOuterRect	high	AdjustWindowRect for client size
+00673fd0	App_InitCommandLine	high	CoCreateInstance and parses command line args
+006789d0	Wrap_VcallAt8c	low	Calls vtable slot 0x8c with parameters
+00679630	Timer_GetMilliseconds	high	QueryPerformanceCounter converted to milliseconds
+0067c1a0	Wrap_VcallAt2c	low	Calls vtable slot 0x2c then helper
+0067e440	List_Clear	med	Releases list nodes via helpers
+0067e600	Netlib_KeyPair_Dtor	high	Netlib KeyPair destructor
+0067fa20	Tree_EraseRange3	med	Tree range erase variant with node release
+006896d0	Wrap_ForwardWith3	low	Forwards three parameters to helper
+006979b0	Audio_ProcessFrame	med	AK sound engine calls with state checks
+0069f1c0	Unk_Stub_0069f1c0	low	Tiny body, no callees
+006b2770	Class_DestroyMember4	med	Helper call then frees member at +4
+006b3410	List_UnlinkNode	med	Unlinks node from doubly linked list
+006e8a10	Unk_Empty_006e8a10	low	Small body, no callees
+006e9aa0	Unk_Empty_006e9aa0	low	Small body, no callees
+006ef820	Class_UpdateLocked	low	Locks section, increments counter, calls helpers
+006efc20	Class_VectorDtor2	med	Vector destructor helper then free
+006f0ad0	Paths_InitAppDataFolders	high	Creates Shadowrun AppData folder and ini paths
+00700330	Unk_HandleTableOp_00700330	low	Handle table check then helper call
+007086d0	List_DestroyNodes	med	Destroys list nodes and frees memory
+00708a30	List_EraseRange	med	Erases list range and frees nodes
+0070c330	Wrap_VcallAt30	low	Calls vtable slot 0x30 with parameters
+00713bd0	Unk_StateTransition_00713bd0	low	Vtable state check then sets state fields
+007214e0	Net_HandleMessage	med	Dispatches NetMessage fields and bitstream reads
+0072afe0	Wrap_ForwardF4b00	low	Single forwarding call to helper
+00731630	Class_ReleaseResources	low	Calls vtable release slots on two members
+007319a0	Unk_Init_007319a0	low	Vtable calls then forwards to release
+00735de0	Vec_ConstructRange	med	Constructs vector from source range
+00735e10	Vec_InsertAt2	med	Inserts element into array with memmove
+00736100	Vec_GetEndPtr	low	Returns end pointer after size check
+00756760	Array_CopyRange4	med	Copies 4-byte elements in loop
+0076c420	Text_UnmappedLabel	high	Returns localized UNMAPPED label per language
+0076ec10	Unk_Empty_0076ec10	low	Tiny body, no callees
+0077e230	Handle_GetState	low	Handle table lookup returns state field
+00781480	Class_DestroyMember4b	low	Helper call then frees member at +4
+0078ae90	Class_InitLink	med	Sets self-link fields
+007907a0	Tree_FindOrInsert	med	Tree search with insert on missing key
+00790b40	Tree_GetNodeValue	low	Returns value from tree node
+00790bc0	Class_InitIdle	med	Sets fields to initial idle values
+00790d60	Tree_InsertKey	med	Tree insert with key comparison helpers
+00797680	Class_ClearPendingFlag	med	Clears flag at +0x1a8
+0079d120	Wrap_ForwardB0_78bb50	low	Single forwarding call to helper
+0079e290	Class_ResetBuffer2	med	Frees buffer at +4 and zeroes fields
+007a06a0	Unk_FloatCompare_007a06a0	low	Float state with helper comparisons
+007a44e0	Class_ReadStreamVal	low	Reads values via vtable then stores
+007ab6b0	Class_SetBitAndValue	low	Sets bitmask bit and stores 8-byte value
+007aba10	Unk_ReturnZero_007aba10	low	Tiny body, no callees
+007aec50	Unk_Transform_007aec50	low	Transform computation with helper calls
+007b5230	Class_CopyIterators	low	Copies two iterator fields from list
+007c2ee0	Unk_VcallCheck_007c2ee0	low	Vtable predicate then helper call
+007c7630	Class_InsertAtIndex	low	Inserts value into array at index
+007cb160	Unk_GrowFloatArray_007cb160	low	Grows float array to size 8
+007cd330	App_UnloadShellState	high	Logs unloading shell state, sets reset values
+007d5dd0	Unk_ForwardD54c0_007d5dd0	low	Calls helper and returns status
+007d6d10	Tree_FindOrInsert2	med	Tree search with insert, variant
+007d8500	Class_SetEnabledVcall	low	Vtable call with enable parameters
+007f6150	Unk_BuildTransform_007f6150	low	Builds transform from fields then helper
+0080a510	Unk_Empty_0080a510	low	Tiny body, no callees
+0081a440	Unk_VectorMath_0081a440	low	Vector math with helper lookups
+00825010	Unk_Empty_00825010	low	Tiny body, no callees
+008313b0	Wrap_VcallAt270	low	Vtable slot 0x270 call
+00843b90	Handle_GetIndexValue	low	Handle table lookup returns field
+0084bc10	Wrap_ForwardBb80	low	Single forwarding call with flag
+00855b90	Array_CopyRange4b	med	Copies 4-byte elements in loop
+00859e10	Array_CopyRange12	med	Copies 12-byte elements in loop
+00860bd0	Wrap_VcallAt2cB	low	Forwards to vtable slot 0x2c
+00863b90	Unk_ReturnZero_00863b90	low	Returns value, no callees visible
+0086b5c0	Class_ResetBuffer3	med	Frees buffer at +4 and zeroes fields
+0087d020	Unk_BitCount_0087d020	low	Counts bits from masked fields
+0088eb60	Unk_FloatRange_0088eb60	low	Float range/timeline update
+00895a50	Tree_InsertEmplace	med	Tree insert via helper, out_of_range path
+00895b70	Unk_Dispatch_00895b70	low	Many helper calls, state dispatch
+0089b390	Tree_InsertEmplace2	med	Tree insert variant with out_of_range path
+008a1290	Unk_CopyPairs_008a1290	low	Copies 8-byte pairs via helper
+008a3dd0	Unk_ReturnZero_008a3dd0	low	Tiny body, no callees
+008b98a0	Class_ResetBuffer4	med	Frees buffer at +8 and zeroes
+008d1820	Unk_Math6Float_008d1820	low	Six-float math routine
+008fad90	Lookup_IndexByNameI	med	Case-insensitive name lookup over list
+00900ff0	Vec_InitRange	med	Initializes vector slot from range
+00901040	Vec_InitRange2	med	Initializes vector slot from range, variant
+00908f10	Unk_Empty_00908f10	low	Tiny body, no callees
+0090e7c0	Unk_ReturnZero_0090e7c0	low	Tiny body returns value
+00914d80	Vec_AssignFromRange	med	Assigns vector from source range
+00918880	Wrap_ForwardFrom17200	low	Single forwarding call to helper
+0091aaa0	Class_DestroyWithFree2	med	Helper call then frees member at +4
+00922d40	Class_DestroyAndFree	med	Helper calls then frees via allocator
+00923670	Unk_Dispatch_00923670	low	Many helper calls, sets state index
+0093f770	Unk_SetDefaults_0093f770	low	Sets default float and helper calls
+00952bd0	Class_SetPendingParam	med	Sets pending flag and parameter when idle
+00954630	List_InitIterator	low	Initializes iterator pair from list
+009552e0	Vec_InitRange20	low	Initializes array of 20-byte elements
+009617a0	Unk_FloatRange_009617a0	low	Float range/timeline update
+009909e0	Audio_ReleaseNode	med	Releases audio node via helper and AK vtable
+00992640	AK_MemoryAlloc	high	Wrapper around AK memory manager Malloc
+00997040	Unk_LockedScan_00997040	low	Locked list scan with helper
+00997760	Class_DestroyLocks	med	Deletes several critical sections and helper
+00998a40	Audio_FreeBlock	med	Returns block to AK allocator pool
+009a0990	Unk_AudioAllocFree_009a0990	low	AK Malloc and Free combined helper
+009a1160	Unk_AudioBuild_009a1160	low	Builds audio structure with flags
+009a1a40	Hash_Lookup31	med	Hash bucket lookup with modulo 31
+009a3690	Audio_AllocNode	med	AK Malloc of list node
+009a63d0	Unk_FloatHelper_009a63d0	low	Float helper call wrapper
+009a9a80	Audio_FreeList	med	Frees list entries via AK free
+009a9e70	Unk_Empty_009a9e70	low	Small body, no callees
+009b10e0	Audio_FreeBlock2	med	Returns pool block to AK allocator
+009b1150	Audio_FreeBlock3	med	Returns pool block to AK allocator, variant
+009bb0e0	Unk_VcallPair_009bb0e0	low	Vtable calls on two objects
+009bba30	Class_SetState3	low	Sets state field to 3
+009be500	Unk_InterlockedCall_009be500	low	Interlocked increment and helper calls
+009c5290	Class_SetHalfwordPair	low	Stores 16-bit value into two fields
+009c9480	Unk_FreeDispatch_009c9480	low	Helper dispatch with AK free calls
+009d7370	Class_ResetBuffer5	med	Frees buffer at +0x18 and resets
+009d9060	Class_DestroyLock	med	Deletes critical section at +0x24
+009f6080	Class_UpdateChildren	low	Calls vtable update slots on child object
+00a405e0	Vec_ScaleCombine	low	Float scaling via helper
+00a4e320	Tls_CopyBuffer	low	TLS lookup and buffer copy helper
+00a4eab0	Wrap_ForwardA4e400	low	Single forwarding call to helper
+00a878a0	Wrap_ForwardA90fe0	low	Single forwarding call to helper
+00a8db10	Wrap_ForwardA90fe0_2	low	Single forwarding call to helper
+00a9a160	Physics_SetFrictionParams	high	Havok linear friction string keys TYPE_LIN_FRICTION
+00aa00e0	Tls_ResetBuffer	med	TLS buffer reset and allocation helper
+00aa0940	Physics_SetForceLimits	high	Sets minForce and maxForce parameters
+00aa4330	Unk_StringOut_00aa4330	low	Vtable calls writing string output
+00aabfb0	Class_DestroyMembers2	low	Calls destructor helper on members
+00aac1f0	Class_DestroyMembers3	low	Calls destructor helper on members
+00ac0740	Tls_GetCurrent	low	TLS lookup returns current slot
+00ac3780	Tls_ReleaseSlot	low	TLS lookup and counter update
+00ac3820	Tls_ReleaseSlot2	low	TLS lookup and counter update
+00ad00d0	Physics_UpdateMotionStep	med	Havok motion update with hkMaxSizeMotion helpers
+00ae28f0	Class_GetField0xE0	med	Returns field at offset 0xe0
+00ae7c50	Class_ResetCounters	med	Zeroes counter fields, helper and TLS
+00ae9130	Physics_ProjectPoint	low	Vector projection with helper
+00aef470	Physics_ProjectPoint2	low	Vector projection with helper, variant
+00af1cd0	Unk_ScaleSetup_00af1cd0	low	Sets fields and reciprocal scale factor
+00af6b00	Unk_FloatSolver_00af6b00	low	Large float computation routine
+00afb2e0	Unk_FloatSolver_00afb2e0	low	Large float computation routine
+00b15a80	Unk_FloatBytes_00b15a80	low	Float array with byte flags
+00b2fd10	Unk_CopyArray_00b2fd10	low	Copies array elements with helpers
+00b335e0	Tls_ResetCache	low	TLS cache reset helper
+00b41490	Math_ClampFloatSafe	med	NaN and absolute value float clamp
+00b442e0	Unk_Empty_00b442e0	low	Small body, no callees
+00b4c1b0	Unk_TlsCall_00b4c1b0	low	TLS lookup and helper call
+00b4d1e0	Class_DestroyMembers4	low	Calls destructor helper on members
+00b4e090	Wrap_ForwardBdb2f0	low	Single forwarding call to helper
+00b5f630	Vec_ComputeScaled	low	Computes scaled float vector outputs
+00b70b50	Class_ShutdownChildren	med	Leaves critical section, shuts down children
+00b75378	Unk_StringResize_00b75378	low	String resize helper
+00b767d8	Unk_Dispatch_00b767d8	low	Helper dispatch
+00b77898	Unk_Dispatch_00b77898	low	Helper call on param type check
+00b78437	Class_DtorMaybeFree	low	Helper then conditional free
+00b7847c	Class_DtorMaybeFree2	low	Helper then conditional free
+00b7ad10	Class_DtorMaybeFree3	low	Helper then conditional free
+00b7bdd2	Unk_RefCountHandle_00b7bdd2	low	Refcount increment and decrement helpers
+00b831e4	Unk_ReturnPointer_00b831e4	low	Returns pointer from helper
+00b843d8	Unk_Dispatch_00b843d8	low	Helper dispatch
+00b86dc9	Wrap_ForwardB86d2d	low	Forwarding call to helper
+00b885d3	Class_ResetZeroed2	low	Calls helper then memset
+00b88690	Class_ResetZeroed3	low	Calls helper then memset
+00b89365	Unk_Xui_00b89365	low	Helper call with XUI getter
+00b8c991	Unk_Dispatch_00b8c991	low	Helper dispatch with callees
+00b8ef49	Unk_Dispatch_00b8ef49	low	Helper dispatch
+00b958d8	Unk_Dispatch_00b958d8	low	Large helper dispatch
+00b982a0	Unk_Dispatch_00b982a0	low	Helper dispatch returning pointer
+00b9a07d	Unk_Dispatch_00b9a07d	low	Helper dispatch with byte flags
+00b9b0f0	Unk_Empty_00b9b0f0	low	Small body, no callees
+00b9d4f6	Unk_Field_00b9d4f6	low	Small body storing parameter
+00b9d861	Class_ResetFields	med	Zeroes fields then helper call
+00b9e2ff	Unk_ComputeRef_00b9e2ff	low	Helper compute and store
+00ba2a2e	Unk_VcallRead_00ba2a2e	low	Vtable call on object
+00ba47d5	Unk_Dispatch_00ba47d5	low	Helper dispatch
+00ba4d5f	Wrap_ForwardBa2b29	low	Forwarding call to helper
+00ba6060	Unk_Dispatch_00ba6060	low	Helper dispatch
+00ba66cf	Unk_VcallDispatch_00ba66cf	low	Vtable dispatch on object
+00ba85b8	Wrap_ForwardBa740a	low	Forwarding call to helper
+00bb4ef2	Unk_CopyBuffer_00bb4ef2	low	Buffer copy via memcpy and helper
+00bca9b0	Wrap_ForwardBc96b0	low	Forwarding call with 8-byte params
+00bcbea0	Wrap_VcallAt10	low	Vtable call with parameters
+00bd6fb0	Tree_FindOrInsert3	med	Tree search with insert on missing key
+00bd9140	Unk_ReturnField_00bd9140	low	Returns int from field
+00bd9ac0	Class_ExitCriticalAndReset	med	Resets fields and leaves critical section
+00bdac00	Alloc_CustomVtable	med	Allocates through object vtable slots
+00c0b9e0	Math_TransformPoint	med	Matrix-vector transform with float math

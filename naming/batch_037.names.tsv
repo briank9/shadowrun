@@ -1,0 +1,301 @@
+address	name	confidence	reason
+00402210	Startup_LoadExeDirAndRun	med	Gets exe path via GetModuleFileNameW then runs startup
+004058c0	Vec_PushBackPtr	med	Grow-and-append pointer array with bad_alloc fallback
+00407a20	Stub_Empty	low	Empty function body
+00407f00	Stub_ReturnOne	med	Always returns constant 1
+0040dd50	CAsserts_ScalarDtor	med	Calls CAsserts dtor, deletes when flag bit set
+00419f00	Wrap_DtorThenDelete	med	Calls helper cleanup then delete on flag bit
+0041ac80	CSettings_Video_Advanced_Create	high	Allocates 0xC0 bytes and constructs CSettings_Video_Advanced
+0041f6f0	InitConnectingUiPath	high	Builds UI_beta SRConnecting.xur path into global
+00422430	Obj_ResetBuffer	med	Frees pointer at +4 and zeroes three fields
+00423340	Render_UpdateViewTransform	med	QueryPerformanceCounter timing plus viewport scale matrix setup
+00423690	SceneMgr_SetActiveView	med	Swaps active view pointer and calls virtual update
+00423f10	Wrap_ScalarDtor_422E20	med	Calls cleanup helper then deletes on flag bit
+004273a0	Wrap_ReadSettingValue	low	Calls two helpers, returns out value
+0042e2f0	Wrap_ReadSettingPair	low	Calls helper, writes second out value via ESI
+0042edb0	Table_LoadPathEntry	med	Copies table entry and wide path with wcscpy_s
+00430090	Obj_InitDefaultFlag	low	Stores global default into field, sets out flag
+00432190	Obj_InitWithValue	low	Calls init helpers then stores parameter
+00435750	Table_GetEntryPtr	med	Indexes fixed 0x418-byte record table by counter
+0043a770	BitSet_BuildFreeMask	med	Loops bit array building mask of clear bits
+0044a000	Array_IndexOfRecord	med	Computes record index of pointer in 0x18-stride array
+0044ed90	Buffer_ClearBlocks	med	Zeroes repeated 0x1A70-byte blocks in loop
+00450ec0	Wrap_ReadSettingPair2	low	Same shape as Wrap_ReadSettingPair
+00451d30	Msg_InitHeader	med	Zeroes struct and stores type 0x14 header
+00452490	Msg_InitHeader2	med	Identical to Msg_InitHeader
+00453150	Obj_SetRectAndFlags	low	Copies two rect-like payloads into object fields
+00453600	Wrap_SendValueMsg	low	Builds value and forwards through message helpers
+00455180	SharedPtr_AssignField1D0	med	Refcount swap of pointer field at +0x1D0
+0045dca0	PairArray_CopyRefCounted	med	Copies pointer pairs incrementing refcounts
+0045fe80	Input_IsSpecialCode	med	Range test on key code values
+00463c50	Vec_InsertRange	med	Grows vector storage and inserts a range
+00466f50	Struct16_Copy	med	Copies four dwords between structs
+00476720	List_MoveNode	med	Relinks node within doubly linked list
+00477260	SharedPtr_ReleaseField0C	high	Decrements refcount at +0xC and frees at zero
+0047a300	Obj_ResetFields0C	med	Zeroes fields 0x0C through 0x28
+0047f320	Wrap_FlushIfEnabled	low	Calls flush routine when global flag is set
+004829d0	Array_CopyRange16	med	Loops 0x10-stride range calling element helper
+00484760	Msg_GetStringIfEnabled	low	Fetches string 0x69 when flags set, then calls helper
+00487630	Crypto_ReleaseKeyAndContext	high	CryptDestroyKey then CryptReleaseContext
+00487f60	Rand_NextWord	med	Lagged table PRNG using InterlockedCompareExchange
+004885f0	Math_SignWithEpsilon	high	Returns -1, 0 or 1 comparing against negated epsilon
+0048b350	File_ReadAt	high	SetFilePointer then ReadFile or ReadFileEx
+0048d650	File_ClearReadOnlyDispatch	high	GetFileAttributesA and clears read-only bit by mode
+0048e6e0	ErrorList_Print	high	Prints ERRORS header then each error string
+00495640	Str_AssignRefCounted	med	Assigns string pointer with refcount handling
+00498120	Heap_DecommitRange	high	VirtualFree of 0x50000 blocks under critical section
+0049bfe0	List_InitSentinel	med	Allocates and initialises circular list sentinel
+0049dc20	Wrap_Reset_49DA70	low	Single call wrapper to reset helper
+004a26e0	Singleton_Destroy	med	Calls virtual dtor on global object then nulls it
+004a46c0	Obj_GetFlagChained	med	Recurses through child pointer then reads flag byte at 0xA5
+004ab5d0	Obj_ZeroInit	med	Zeroes two dword fields and returns this
+004ab610	Wrap_Identity	high	Returns its argument unchanged
+004ae120	Obj_GetRangePair	med	Reads a pair of values from selected sub-record
+004af890	Cam_CheckVisibilityState	low	Virtual calls on child objects deciding return flag
+004b2450	Math_LerpRandom	med	Interpolates between two floats using random word
+004b7500	Tree_FreeNodeRecursive	high	Recurses child links, releases refcount, frees node
+004b9450	Obj_ClearField0x24	high	Zeroes single dword at offset 0x24
+004ba990	Vec_CopyAssign	med	Copies vector contents resizing storage as needed
+004bef60	Quat_SlerpNormalize	med	Interpolates quaternions with sign fix and normalization
+004ce960	Struct_CopyDwords	med	Copies 0x34 bytes of dword fields between structs
+004d4940	List_AdvanceIterator	med	Walks list skipping sentinel nodes to next valid node
+004d4ab0	List_FreeNodesRecursive	high	Recursively frees list nodes except sentinel
+004d5a90	List_InitSentinel2	med	Allocates sentinel node and resets list links
+004e0f40	Sound_PostEventWithMaterial	high	AK SoundEngine PostEvent with material switch
+004e2930	Obj_ResetAndOptionalDelete	med	Releases pointer field, zeroes fields, deletes on flag
+004e9bd0	Pair_ConstructFromLookup	low	Builds two-value pair via lookup helper
+004ec030	List_PopFrontFree	med	Unlinks first list node and frees it
+004f5460	Wrap_DestroyAndFree	med	Calls helper destroy on owned object then frees
+004fc8b0	Struct_CopyTwoVec3	med	Copies two 3-float vectors into object
+0050c8b0	Singleton_Destroy2	med	Calls virtual dtor on global object then nulls it
+0050f8c0	Obj_FreeOwnedPtr	med	Frees owned pointer field when non-null
+00522930	Vec3_GetOrDefault	med	Fills output vectors, resetting when sentinel values found
+005274a0	Quad_RecursiveSplitTest	med	Recursively subdivides rectangle range testing plane sides
+0052a950	Archive_ReadPolymorphicObject	high	Reads class id and creates object, error strings on failure
+0052af70	Archive_WriteObjectData	med	Writes header matrices and record data to archive
+00536ae0	Archive_WriteShortPair	med	Writes two 16-bit values through archive stream
+00548100	Obj_GetIndexedValue	low	Returns indexed table value when flag 0x2000 set
+0054b140	Color_GetScaledRGBA	med	Scales RGBA vector by opacity and fade factors
+00551260	Table_RegisterEntry	low	Registers entry in table and increments count
+005518f0	Obj_AnyEntryValid	low	Loops child entries checking validity helper
+00554c50	Obj_LookupCachedIndex	low	Looks up index and caches resolved pointer
+00555e20	Obj_FreeOwnedPtr2	med	Frees owned pointer field when non-null
+00558e30	Mat4_BuildRecordTransposed	med	Builds record with transposed 4x4 matrix copies
+00561f40	Vec_DestroyAndFree	med	Destroys vector elements then frees owned storage
+00562db0	Table_GetIdAndFlag	low	Reads table entry and resolves flag byte
+00564bd0	Singleton_Destroy3	med	Calls virtual dtor on global object then nulls it
+00565160	Obj_SerializeFields	med	Serializes field blocks to archive stream
+00567f20	Tile_QueryGridRegion	low	Snaps position to grid and queries cells
+0056d020	Obj_SetBlendTransition	med	Sets blend ratio between two objects
+00573350	Str_ResizeCopy	med	Resizes byte buffer and copies old contents
+00579700	Obj_FreeOwnedPtr3	med	Frees owned pointer at offset 0x18 when set
+0057f840	Obj_DispatchSetValue	low	Dispatches virtual setter by type field
+005801f0	SharedPtrs_ReleaseAll	high	Releases six refcounted pointer members
+00580390	Wrap_ScalarDtor580170	med	Calls cleanup helper then deletes on flag bit
+00581820	Param_RegisterDescriptor	med	Reads description and defaultValue fields of parameter
+00581f20	Subsystem_ShutdownAll	high	Refcounted global shutdown calling many subsystem teardowns
+00586c70	Obj_InitWithParam	low	Stores parameter, zeroes field, calls init helper
+0058b690	Singleton_Destroy4	med	Calls virtual dtor on global object then nulls it
+0058cc20	Array_CopyTriples	med	Copies 16-byte records between ranges
+0058dee0	Array_MoveBackward	med	Moves 16-byte records backward in range
+00590ef0	Node_FindLowestCost	med	Finds node with minimum virtual cost value
+005a43c0	Vec3_AverageActivePoints	med	Averages positions of active children
+005a6580	Obj_ResetThreeFields	med	Frees owned pointer then zeroes three fields
+005b4b60	Obj_GetFirstChild	low	Returns first child when count nonzero
+005c6500	Obj_IncRefCountField	low	Increments counter at offset 0xB0
+005ce770	Cmp_CompareSortKey	low	Compares sort keys with tie-break on float
+005d46f0	Wrap_Call4320Zeros	low	Forwards to helper with zero trailing args
+005d6d60	List_MoveNode2	med	Relinks node within doubly linked list
+005da6c0	Grid_TryNeighborCell	med	Computes neighbour grid cell and inserts entry
+005e7ff0	Cfg_ParseIntLine	med	Parses integer with swscanf then reads 16 items
+005e9000	Vec_InsertRange2	med	Grows 0x24-stride vector and inserts range
+005ea900	Wrap_AIMapPosInfoDtor	high	Calls gaia AIMap_PositionInfo destructor
+005ee1e0	AIMap_EvaluateCandidates	low	Computes candidate distances and walks path entries
+005eff40	Obj_ResetCollections	med	Calls two cleanup helpers and zeroes head field
+00608470	Cmp_EqualTriplet	low	Compares three dwords against offset block
+00609820	Quat_NormalizeOrIdentity	high	Normalizes quaternion or resets to identity
+006187a0	List_MoveNode3	med	Relinks node within doubly linked list
+0062f8c0	Guid_FormatString	high	Formats GUID as braced hex string
+006300b0	Sound_FindSlotForSource	low	Renders audio then matches source in four slots
+00636660	Net_FlushPendingSend	low	Socket send and receive calls with mode checks
+00636fd0	List_PushBackNode	med	Allocates node and links it at list tail
+006372a0	List_InitGlobalHead	med	Initialises list head and stores global pointer
+0063dd20	Wrap_NotifyType17_A	low	Forwards type 0x17 notification via vtable
+0063e360	Wrap_NotifyType17_B	low	Forwards type 0x17 notification via vtable
+0063e4e0	Wrap_NotifyType17_C	low	Forwards type 0x17 notification via vtable
+00641d70	Cond_CompareAttrState	low	Compares attribute values from two tables
+0064a990	Obj_UpdateOnStateSeven	low	Conditionally updates child when state equals seven
+0064c9a0	Net_SetTargetBandwidth	high	Sets target bandwidth and logs kbps message
+00656990	Net_AllocRecvBuffer	med	Allocates receive buffer and sets up socket state
+0065a7c0	Net_FindMatchingPeer	low	Searches peer list matching ids and address fields
+0065d660	BitWriter_WriteBits	med	Writes bit field into bit buffer with overflow flag
+0065d880	BitWriter_Write32	med	Writes 32 bits into bit buffer with overflow flag
+0065ef10	Array_FindMaxRecordIndex	low	Scans 16-byte records returning index of maximum
+00663b30	Sim_PopPacketFromQueue	high	Pops simulated packet and logs send or receive queue
+00664100	Sim_EnqueuePacketWithLoss	high	Simulates latency and loss with rand and timeGetTime
+0066a230	Net_InitDefaultParams	med	Sets default timeouts and reliability constants
+0066a800	Net_SerializeAndSendBitstream	med	Writes packet to Netlib bitstream then sends it
+0067c160	Obj_SetFieldThenInit	low	Stores parameter then calls init helper
+0067fb50	List_EraseRange	med	Erases list range and resets sentinel links
+006815d0	Wrap_NotifyType17_D	low	Forwards type 0x17 notification via vtable
+006abb80	Stub_Empty2	low	Empty function body
+006ac0a0	Stub_Empty3	low	Empty function body
+006be320	Singleton_Destroy5	med	Calls virtual dtor on global object then nulls it
+006c3f90	Singleton_Destroy6	med	Calls virtual dtor on global object then nulls it
+006e1ad0	Singleton_Destroy7	med	Calls virtual dtor on global object then nulls it
+006f38c0	Process_ManageChildExit	low	Locks, checks process exit code and cleans up
+006f85e0	Array_CopyDwords	med	Copies dword range to destination array
+006fa1f0	Pool_ClearBuckets	med	Locks and frees pointer buckets then resets lists
+00708290	List_EraseRange2	med	Erases list range and resets sentinel links
+00708350	List_InitSentinel3	med	Allocates sentinel node and resets list links
+00712aa0	Wrap_CallBadAlloc	low	Calls bad_alloc helper with constant arguments
+00712b60	Wrap_CleanupIfFlag	low	Runs cleanup when flag set then helper call
+007161f0	Wrap_Forward714C00	low	Forwards three arguments to helper unchanged
+00727840	Net_IsSessionActive	med	Returns true when session flags and handles are set
+0072d650	Net_SendHiveTransactionRequest	high	Builds DyconetHiveTransactionRequest message when state seven
+00732e60	Obj_InitDefaultTables	low	Initialises large default tables and object fields
+00736320	Sound_CancelBankCallbacks	med	Clears bank callbacks and cancels pending sound cookies
+0073fee0	Wrap_DispatchType3	low	Dispatches type 3 message based on mode field
+00746470	Obj_SelectAndForward	low	Picks one of two offset blocks then forwards call
+00753b20	Array_FillDwords	med	Fills dword range with a single value
+007577e0	Obj_LookupAndCall	low	Looks up table entry and invokes helper
+0075ec60	Vec_PushBackDword	med	Appends dword to vector growing when needed
+0077bc10	Singleton_Destroy8	med	Calls virtual dtor on global object then nulls it
+0077bfb0	Stats_GetCounterByIndex	med	Switch returning per-index counter sums
+0078b610	List_NextValidNode	med	Advances list iterator skipping sentinel nodes
+00791c00	Array_ForEachRecord	med	Calls helper for each 0x10-byte record in range
+007923f0	Wrap_Forward791C30	low	Forwards two arguments to helper unchanged
+007a4820	Archive_WriteEntryArray	med	Writes 0x20-stride entry array to archive
+007a6440	Obj_BuildStateFlags	low	Builds flag bits from object state and position
+007a7e00	Wrap_Forward7A61F0	low	Calls helper with no arguments
+007a8c50	Path_UpdateOpenNode	low	Looks up path node and updates cost with timeout
+007ab5c0	Obj_TestSlotFlagBit	med	Tests per-slot bit in flag byte of linked entry
+007b2e40	Obj_DecrementTimer	med	Subtracts delta from timer field clamped by helper
+007d1660	Render_UpdateBucketsIfChanged	low	Recomputes distance buckets when value changes
+007dd650	Obj_GetFloatFromArray	low	Returns float from one of two arrays by flag
+007efd10	Map_FindOrInsertPtr	med	Tree lookup returning value slot for key
+007f9760	Singleton_Destroy9	med	Calls virtual dtor on global object then nulls it
+00809360	Obj_UpdateWorldMatrix	low	Computes transform from object matrices and bounds
+0081d190	Obj_UpdateAnimTime	med	Computes animation time from rate and base values
+00824120	Singleton_Destroy10	med	Calls virtual dtor on global object then nulls it
+0082a7a0	Tree_IteratorPrev	med	Decrements tree iterator to previous node
+0082c840	Singleton_Destroy11	med	Calls virtual dtor on global object then nulls it
+00846330	Actor_FindNearestByFilter	med	Scans object list for nearest entry matching filter mode
+00855920	Array_CopyBackward8	med	Copies 8-byte records backward into destination
+00855d40	Obj_ResetThreeFields2	med	Frees owned pointer then zeroes three fields
+00856c00	Vec_InsertRangeDword	med	Grows dword vector and inserts moved range
+00858aa0	Obj_DispatchRecordWrite	low	Dispatches to one of two record writers by flag
+008663f0	List_EraseNode	med	Unlinks node from list and frees it
+00871ac0	Singleton_Destroy12	med	Calls virtual dtor on global object then nulls it
+008799e0	Table_GetByHandle	med	Returns table entry when handle generation matches
+0088d7f0	Ai_UpdateTargetState	low	Large target and state update with sound checks
+0088f2f0	Tree_FreeNodeRecursive2	high	Recursively frees tree nodes except sentinel
+00890cb0	Wrap_GetOrdinal5020Value	low	Returns Ordinal_5020 result when handle valid
+00897af0	Obj_ResetThreeFields3	med	Frees owned pointer then zeroes three fields
+008a02e0	Array_CopyRecords32	med	Copies 32-byte records between ranges
+008a5bb0	Wrap_Forward8A46D0	low	Forwards arguments to helper with repeated value
+008a6c10	Vec_InsertRange16	med	Grows 16-byte record vector and inserts range
+008a7c80	Ctx_ProcessPendingRequests	low	Very large routine with vtable calls and locals
+008af5b0	Array_CopyDwordsN	med	Copies N dwords and returns end pointer
+008bcf30	Singleton_Destroy13	med	Calls virtual dtor on global object then nulls it
+008c2610	Obj_PropagateOwnerField	low	Propagates owner value through linked child objects
+008c9830	Obj_InitRecordFromParams	low	Initialises record fields from parameters
+008d73e0	Connect_InitParamError	med	Constructs ParamErrorBase then walks error entries
+008fdd00	Wrap_ForwardWithFlags	low	Forwards to helper with fixed flag arguments
+00921a50	Trigger_CheckRegionHit	low	Switch on mode testing position against bounds
+00924b70	Obj_ResetThreeFields4	med	Frees owned pointer then zeroes three fields
+009427d0	Player_UpdateSpeedScale	low	Computes speed scale from vehicle values and state flags
+00951b70	Wrap_Call0063B2B0	low	Forwards to helper with object's first field
+00952180	Cfg_LoadFieldSet	low	Reads sequence of config fields from archive
+0095a400	Anim_ComputeBoneTransform	med	Blends transform pair per bone using quaternion math
+0096e2c0	StrTable_FindByKey	med	Binary search over sorted byte-string table
+00988450	Obj_GetFlag7D	low	Returns byte flag at offset 0x7D
+0098e7f0	Ipc_PostIntMessage	high	Queues int message and signals event
+0098eef0	Ipc_PostStringMessage	high	Queues wide string message and signals event
+0098fbf0	Ipc_ShutdownChannel	high	Signals event, waits, closes event handles
+009906d0	CritSectObj_Dtor	med	Sets vtable, deletes critical section, optional free
+00993ef0	Table_RemoveEntryFree	med	Finds matching entry, frees buffer and compacts table
+00996f70	Sound_UnloadAllBanks	high	Unloads sound banks via AK SoundEngine UnloadBank
+00998ab0	Sound_FreePoolBlocks	high	Frees AK memory pool blocks and resets counts
+0099cf40	Sound_StopAllPlaying	med	Under lock calls stop on every active sound object
+0099d940	Pool_AllocNode	med	Takes node from free list or allocates via AK MemoryMgr
+009a1cf0	Sound_RemoveFromHashList	med	Removes matching entry from per-bucket linked lists
+009a3de0	Pool_AllocNode2	med	Same free-list then AK allocation pattern
+009a8050	Vec_ReleaseAllItems	med	Calls release virtual on each item and resets end
+009af3a0	Pool_PopFreeSlot	low	Returns next slot index from free storage
+009b9c90	Obj_SetOwnerAndNotify	low	Swaps owner link and calls notify virtuals
+009bb8e0	Sound_SendEventParams	med	Builds parameter block and posts sound event
+009bf400	Obj_ZeroInitState	med	Sets vtable and zeroes object state fields
+009bf460	Rand_PickIndexFromTable	med	Picks random slot and marks used entry
+009bf5a0	Obj_FreeBuffers2	med	Frees two AK memory buffers and clears pointers
+009c0220	Obj_SetBoundAndRefresh	low	Replaces bound value and refreshes via helpers
+009c0e10	Sound_ApplyRtpcFlags	low	Applies RTPC values by flag mask with AK lookups
+009c1280	Obj_FreeAkBuffer	med	Frees AK memory buffer and nulls pointer
+009c68f0	Obj_SetFieldLocked	med	Sets field inside critical section
+009c92e0	Sound_GetEntryValueById	med	Looks up entry by id returning its value
+009ccc10	Sound_HandleStateTransition	low	Frees buffer or dispatches state handler by index
+009cd150	Sound_CreatePlaybackNodes	low	Allocates playback node objects in sequence
+009d2f00	Msg_HandleTypeWithCleanup	low	Dispatches message type and runs cleanup
+00a08a00	Terrain_CountBlockBits	low	Loops block masks counting 0x20-bit groups
+00a10f90	CritSectObj_Create	med	Allocates 0x28-byte object with critical section
+00a43a20	Anim_CopyBoneSet	low	Copies per-bone transform data by flag
+00a4b940	Flag_SetTrue	low	Writes value one to byte pointer
+00a4d140	HashTable_EraseSlot	med	Erases hash slot and back-shifts following entries
+00a5a9a0	Vec_PushBackDword2	med	Appends dword growing storage when full
+00a8e630	Sorted_MergeWithTlsBuffer	low	Merges two sorted arrays using thread-local scratch buffer
+00a96050	Phys_ComputeContactResponse	low	Computes contact and transform response for pair
+00a96b80	Serialize_GainParams	high	Serializes ascendingGain and descendingGain fields
+00a99030	Serialize_ThreadLockFields	high	Serializes threadId lockBitStack and lockCount fields
+00a9afd0	Serialize_AtomsBridge	high	Serializes atoms and bridgeAtom entries
+00aa6b30	Phys_UpdatePhantomFilter	high	Profiler-marked broadphase update of phantom filters
+00abc030	Phys_AppendContactPoint	low	Appends contact entry with offsets to buffer
+00ac44d0	Vec_ResetAndFree	med	Frees TLS-backed storage and resets vector fields
+00ac8c60	Obj_DecRefAndRelease	med	Decrements short refcount and releases on zero
+00ad1030	Stub_Empty4	low	Empty function body
+00ae35b0	Mat_ComposeFromBasis	low	Builds transform matrix from two direction vectors
+00ae4e60	Mat_OrthonormalizeBasis	med	Gram-Schmidt orthonormalisation of basis vectors
+00ae6ab0	Phys_ConvertAndSubmit	low	Repacks float array to 16-byte stride then submits
+00b064b0	Math_ComputeBlendByMode	low	Switch computing vector or quaternion blend by mode
+00b29ff0	Vec_PushBackRecord32	med	Appends 0x20-byte record to growable array
+00b3b000	Plane_FromThreePoints	high	Computes unit plane normal and offset from three points
+00b46600	Layout_GetMemberSize	high	Havok structureLayout getMemberSize switch by type
+00b4d1a0	Vec_PushBackPtr2	med	Appends pointer to growable array
+00b74a59	Obj_InitFourDwords	med	Allocates 16 bytes and stores four dword values
+00b74ff9	Cfg_ParseHexValue	high	swscanf parses 0x hex value and stores it
+00b764a8	Wrap_DtorThenDelete2	med	Calls destructor helper then deletes on flag bit
+00b764f9	Wrap_DtorThenDelete3	med	Calls destructor helper then deletes on flag bit
+00b770ca	Prop_SetValueIfTypeTwo	low	Sets field from variant when type tag equals two
+00b7744d	Prop_GetValueIfTypeFive	low	Calls helper when variant type tag equals five
+00b785bf	Ctx_LoadSevenFields	low	Loads seven fields from helper lookups
+00b7a16b	PropTable_InitDescriptors	high	Builds property descriptors RangeMin RangeMax Value Step
+00b7fe7e	Wrap_AllocAndInit2B	low	Allocates 0x2B object and stores parameter
+00b80cf3	Prop_LookupValue	med	Looks up property record and returns its value
+00b81ac1	Prop_GetDwordByName	med	Finds named property and writes its dword value
+00b87e56	Wrap_VirtualCall20	low	Calls virtual slot 0x20 with six arguments
+00b88534	Obj_InitPairWithType3	low	Allocates object type 3 and stores two values
+00b88e4b	Wrap_GetValueViaHelper	low	Calls helper and returns resulting value
+00b88ed4	Wrap_SetValueViaHelper	low	Passes value to helper then converts result
+00b8a9ea	Node_CountChildren	med	Iterates child nodes counting them
+00b8cd71	UiSlider_UpdateThumbPosition	high	Computes slider thumb position from value range
+00b8d864	Wrap_UiCallWithBuffer	low	Fills local 64-byte buffer then forwards to helper
+00b96848	TextBuf_InsertWide	med	Shifts wide string buffer and updates length
+00b97252	Obj_DecRefAndFree	med	Decrements refcount and destroys object at zero
+00b9b623	Obj_SetFieldNotify	low	Stores field and notifies owner when changed
+00b9bec4	Clipboard_CopyTextCRLF	high	Copies wide text to clipboard converting LF to CRLF
+00ba1a86	Msg_InitHeader3	med	Zeroes struct and stores type 0x14 header
+00ba4d24	Wrap_ForwardIfNonZero	low	Calls helper only when first argument nonzero
+00ba546a	Curve_SampleKeyframes	low	Samples keyframe curve values at interval positions
+00ba7c18	Obj_ComputeScrollOffset	low	Computes offset from floor and helper values
+00ba7e4d	List_InsertAfter	med	Inserts node at head of linked list
+00ba80cc	KeyCode_LookupPair	med	Binary search of 16-bit key table returning two bytes
+00ba90f7	HashTable_FindOrInsertWord	med	Hash bucket lookup then allocates entry on miss
+00bac8ce	Array_ZipCallPairs	med	Iterates two arrays calling helper per pair
+00baca79	Obj_ResetPreservingIds	med	Clears object state keeping two saved id fields
+00bacdf0	Obj_GetFieldsByFlag	low	Returns field pointers when flag bit set
+00baef69	Cmp_EightByteKey	low	Compares up to eight bytes against static key table
+00bb0917	Obj_NeedsRefresh	low	Checks flag bits then compares stored value
+00bb7fe4	RingBuf_CopyAndCompact	med	Copies stream data and compacts ring indices
+00bb8875	Stream_InitState	med	Resets stream buffer fields and flags
+00bd6720	Array_CopyDwordsCount	med	Copies count dwords skipping null destinations
+00bd9190	Obj_OffsetFromBase	low	Returns base pointer plus offset argument
+00be5760	Log_WriteEntryRecord	low	Writes log record with id and float value

@@ -11,7 +11,7 @@ void hkBaseObject::ctor_dtor(void)
   uVar1 = in_ECX[5];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
+    Pool_FreeBlock(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
   }
   *in_ECX = vftable;
   return;
@@ -30,7 +30,7 @@ void hkBaseObject::ctor_dtor(void)
   uVar1 = in_ECX[5];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
+    Pool_FreeBlock(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
   }
   *in_ECX = vftable;
   return;
@@ -160,12 +160,12 @@ void hkSymmetricAgentLinearCast<hkMultiRayConvexAgent>::vf00(byte param_1)
   uVar1 = in_ECX[5];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
+    Pool_FreeBlock(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
   }
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -183,12 +183,12 @@ void hkMultiRayConvexAgent::vf00(byte param_1)
   uVar1 = in_ECX[5];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
+    Pool_FreeBlock(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
   }
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -274,7 +274,7 @@ void hkBaseObject::ctor_dtor(void)
   uVar1 = in_ECX[5];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
+    Pool_FreeBlock(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
   }
   *in_ECX = vftable;
   return;
@@ -293,12 +293,12 @@ void hkSymmetricAgent<hkMultiRayConvexAgent>::vf00(byte param_1)
   uVar1 = in_ECX[5];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
+    Pool_FreeBlock(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
   }
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -946,9 +946,11 @@ void Havok::hk_00a77af0(int *param_1,int *param_2,int param_3,int *param_4)
 
 
 
-// 00a77f20  FUN_00a77f20
+// 00a77f20  Havok_RegisterCollectorTable
 
-void FUN_00a77f20(void)
+/* AI name (med): registers collector callbacks into agent table */
+
+void Havok_RegisterCollectorTable(void)
 
 {
   undefined1 *local_14;
@@ -1064,7 +1066,7 @@ void hkMultiSphereTriangleAgent::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -1119,7 +1121,7 @@ void hkSymmetricAgentLinearCast<hkMultiSphereTriangleAgent>::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -1427,6 +1429,9 @@ void hkCapsuleTriangleAgent::vf06(undefined4 param_1)
 
 // 00a78a10  FUN_00a78a10
 
+/* AI guess (low): Math_Mat4TransformPairs_00a78a10 - matrix transform of point pairs using 4x4
+   values */
+
 void FUN_00a78a10(int *param_1,int *param_2,int param_3,undefined4 param_4,undefined4 param_5,
                  undefined4 param_6)
 
@@ -1523,6 +1528,8 @@ void FUN_00a78a10(int *param_1,int *param_2,int param_3,undefined4 param_4,undef
 
 
 // 00a78ca0  FUN_00a78ca0
+
+/* AI guess (low): Unk_LargeComputeA - Large computation with pointer params */
 
 undefined4
 FUN_00a78ca0(int *param_1,int *param_2,int param_3,undefined4 param_4,undefined4 *param_5)
@@ -2230,9 +2237,11 @@ void Havok::hk_00a79b40(int *param_1,int *param_2,int param_3,int *param_4)
 
 
 
-// 00a79e80  FUN_00a79e80
+// 00a79e80  Havok_RegisterAgentFlipCollectors
 
-void FUN_00a79e80(void)
+/* AI name (med): Registers symmetric agent flip collector callbacks */
+
+void Havok_RegisterAgentFlipCollectors(void)
 
 {
   undefined1 *local_14;
@@ -2348,7 +2357,7 @@ void hkCapsuleTriangleAgent::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -2365,17 +2374,20 @@ void hkSymmetricAgentLinearCast<hkCapsuleTriangleAgent>::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
 
 
 
-// 00a7a100  FUN_00a7a100
+// 00a7a100  Matrix_MultiplyTransformed
 
-void FUN_00a7a100(int *param_1,int *param_2,int param_3,undefined4 param_4,undefined4 param_5,
-                 undefined4 param_6)
+/* AI name (med): 4x4 matrix multiply */
+
+void Matrix_MultiplyTransformed
+               (int *param_1,int *param_2,int param_3,undefined4 param_4,undefined4 param_5,
+               undefined4 param_6)
 
 {
   float fVar1;
@@ -2470,6 +2482,8 @@ void FUN_00a7a100(int *param_1,int *param_2,int param_3,undefined4 param_4,undef
 
 
 // 00a7a390  FUN_00a7a390
+
+/* AI guess (low): Geom_ComputeIntersection - float geometry test on two transform inputs */
 
 undefined4
 FUN_00a7a390(int *param_1,int *param_2,int param_3,undefined4 param_4,undefined4 *param_5)
@@ -3050,7 +3064,7 @@ void Havok::hk_00a7ae00(int *param_1,int *param_2,undefined4 param_3,int *param_
   local_8c = local_70[1] - local_7c;
   local_88 = local_70[2] - local_78;
   local_84 = local_70[3] - local_74;
-  FUN_00af8be0(local_70 + 4,&local_a0,&local_80,&local_90,local_40);
+  Math_ClosestPointsSegments(local_70 + 4,&local_a0,&local_80,&local_90,local_40);
   fVar5 = *(float *)(iVar12 + 0x10) + *(float *)(iVar11 + 0x10);
   if (local_20 < fVar5 * fVar5) {
     (**(code **)(*param_4 + 4))(param_1,param_2);
@@ -3081,6 +3095,8 @@ void hkCapsuleCapsuleAgent::vf02
 
 
 // 00a7b1d0  FUN_00a7b1d0
+
+/* AI guess (low): Math_TransformPointsByMatrix - Transforms point set by matrix, body cut */
 
 void FUN_00a7b1d0(int *param_1)
 
@@ -3183,9 +3199,11 @@ void FUN_00a7b1d0(int *param_1)
 
 
 
-// 00a7b460  FUN_00a7b460
+// 00a7b460  Mat4_MultiplyTransform
 
-void FUN_00a7b460(int param_1,undefined4 param_2)
+/* AI name (med): Multiplies vector block by matrix fields, stores results */
+
+void Mat4_MultiplyTransform(int param_1,undefined4 param_2)
 
 {
   float fVar1;
@@ -3407,6 +3425,9 @@ void hkCapsuleCapsuleAgent::vf03(int *param_1,int *param_2,int param_3,int *para
 
 // 00a7ba20  FUN_00a7ba20
 
+/* AI guess (low): Skin_ComputeBoneMatrices - Transforms bone matrices with TtCaps profiling marker;
+   truncated */
+
 void FUN_00a7ba20(int *param_1,int *param_2,int param_3,int *param_4)
 
 {
@@ -3529,9 +3550,11 @@ void FUN_00a7ba20(int *param_1,int *param_2,int param_3,int *param_4)
 
 
 
-// 00a7bd40  FUN_00a7bd40
+// 00a7bd40  Havok_RegisterCollisionCallbacks
 
-void FUN_00a7bd40(void)
+/* AI name (med): sets callback table entries for collision types */
+
+void Havok_RegisterCollisionCallbacks(void)
 
 {
   undefined1 *local_14;
@@ -3563,7 +3586,7 @@ void hkCapsuleCapsuleAgent::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -3783,7 +3806,7 @@ void Havok::hk_00a7c300(int *param_1,int *param_2,undefined4 param_3,int *param_
   iVar2 = param_1[2];
   iVar3 = *param_1;
   iVar4 = *param_2;
-  FUN_00b3c030(param_2[2],(float *)(iVar2 + 0x30));
+  Vec3_TransformPoint(param_2[2],(float *)(iVar2 + 0x30));
   local_40 = ABS(local_30);
   local_3c = ABS(local_2c);
   local_38 = ABS(local_28);
@@ -3871,7 +3894,7 @@ void hkSphereBoxAgent::vf05(int *param_1,int *param_2,int param_3,int *param_4)
   }
   iVar2 = param_1[2];
   pfVar3 = (float *)*param_4;
-  FUN_00b3c030(param_2[2],(float *)(iVar2 + 0x30));
+  Vec3_TransformPoint(param_2[2],(float *)(iVar2 + 0x30));
   fVar6 = ABS(local_20[0]);
   iVar4 = *param_2;
   fVar7 = ABS(local_20[1]);
@@ -4021,7 +4044,7 @@ void hkSphereBoxAgent::vf03(int *param_1,int *param_2,int param_3,int *param_4)
   iVar2 = param_1[2];
   local_20 = param_1;
   local_1c = param_2;
-  FUN_00b3c030(param_2[2],(float *)(iVar2 + 0x30));
+  Vec3_TransformPoint(param_2[2],(float *)(iVar2 + 0x30));
   fVar6 = ABS(local_50[0]);
   iVar3 = *param_2;
   iVar4 = *param_1;
@@ -4161,7 +4184,7 @@ void Havok::hk_00a7ce50(int *param_1,int *param_2,int param_3,int *param_4)
   iVar2 = param_1[2];
   local_20 = param_1;
   local_1c = param_2;
-  FUN_00b3c030(param_2[2],(float *)(iVar2 + 0x30));
+  Vec3_TransformPoint(param_2[2],(float *)(iVar2 + 0x30));
   fVar6 = ABS(local_50[0]);
   iVar3 = *param_2;
   iVar4 = *param_1;
@@ -4256,9 +4279,11 @@ LAB_00a7d281:
 
 
 
-// 00a7d2c0  FUN_00a7d2c0
+// 00a7d2c0  Havok_RegisterAgentCollectors
 
-void FUN_00a7d2c0(void)
+/* AI name (med): registers collision agent collector function tables */
+
+void Havok_RegisterAgentCollectors(void)
 
 {
   undefined1 *local_14;
@@ -4374,7 +4399,7 @@ void hkSphereBoxAgent::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -4391,7 +4416,7 @@ void hkSymmetricAgentLinearCast<hkSphereBoxAgent>::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -4436,9 +4461,12 @@ void hkSymmetricAgentFlipBodyCollector::ctor_dtor
 
 
 
-// 00a7d590  FUN_00a7d590
+// 00a7d590  Collision_ContactNormal
 
-void FUN_00a7d590(undefined1 *param_1,int *param_2,int *param_3,int param_4,float *param_5)
+/* AI name (med): computes contact normal and penetration from box extents */
+
+void Collision_ContactNormal
+               (undefined1 *param_1,int *param_2,int *param_3,int param_4,float *param_5)
 
 {
   float fVar1;
@@ -4458,7 +4486,7 @@ void FUN_00a7d590(undefined1 *param_1,int *param_2,int *param_3,int param_4,floa
   float local_20 [7];
   
   iVar2 = param_2[2];
-  FUN_00b3c030(param_3[2],(float *)(iVar2 + 0x30));
+  Vec3_TransformPoint(param_3[2],(float *)(iVar2 + 0x30));
   fVar5 = ABS(local_20[0]);
   iVar3 = *param_3;
   iVar4 = *param_2;
@@ -4788,6 +4816,8 @@ void Havok::hk_00a7de30(int *param_1,int *param_2,undefined4 param_3,int *param_
 
 // 00a7df90  FUN_00a7df90
 
+/* AI guess (low): Unk_CollisionCompute - Compute with helper, returns flag */
+
 char FUN_00a7df90(int *param_1,int *param_2,int param_3,undefined4 param_4,float *param_5)
 
 {
@@ -5100,9 +5130,11 @@ void Havok::hk_00a7e430(int *param_1,int *param_2,int param_3,int *param_4)
 
 
 
-// 00a7e6e0  FUN_00a7e6e0
+// 00a7e6e0  Havok_RegisterCollisionAgents
 
-void FUN_00a7e6e0(void)
+/* AI name (high): Registers Havok symmetric agent and collector tables */
+
+void Havok_RegisterCollisionAgents(void)
 
 {
   undefined1 *local_14;
@@ -5218,7 +5250,7 @@ void hkSphereTriangleAgent::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -5273,7 +5305,7 @@ void hkSymmetricAgentLinearCast<hkSphereTriangleAgent>::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -5281,6 +5313,8 @@ void hkSymmetricAgentLinearCast<hkSphereTriangleAgent>::vf00(byte param_1)
 
 
 // 00a7e9d0  FUN_00a7e9d0
+
+/* AI guess (low): Wrap_Call_00af95f0 - Thin wrapper around one helper */
 
 char FUN_00a7e9d0(int *param_1,int *param_2,int param_3,undefined4 param_4,float *param_5)
 
@@ -5683,7 +5717,7 @@ void Havok::hk_00a7f180(int *param_1,int *param_2,undefined4 param_3,int *param_
     pfVar10 = pfVar10 + -4;
     pfVar11 = pfVar11 + -4;
   }
-  FUN_00af8ec0((float *)(iVar6 + 0x30),local_30,local_20,&local_80);
+  Geo_ClosestPointOnSegment((float *)(iVar6 + 0x30),local_30,local_20,&local_80);
   local_40 = local_80 - *(float *)(iVar6 + 0x30);
   local_3c = local_7c - *(float *)(iVar6 + 0x34);
   local_38 = local_78 - *(float *)(iVar6 + 0x38);
@@ -5717,6 +5751,8 @@ void hkSphereCapsuleAgent::vf02
 
 
 // 00a7f3e0  FUN_00a7f3e0
+
+/* AI guess (low): Mat_TransformAABB - four by four matrix transform of bounds, truncated */
 
 undefined4 FUN_00a7f3e0(int *param_1,int *param_2,int param_3,float *param_4)
 
@@ -5791,7 +5827,7 @@ undefined4 FUN_00a7f3e0(int *param_1,int *param_2,int param_3,float *param_4)
     pfVar7 = pfVar7 + -4;
     pfVar8 = pfVar8 + -4;
   } while (-1 < iVar9);
-  FUN_00af8ec0(pfVar11,&local_30,local_20,&local_40);
+  Geo_ClosestPointOnSegment(pfVar11,&local_30,local_20,&local_40);
   local_70[0] = *pfVar11 - local_40;
   local_70[1] = *(float *)(iVar6 + 0x34) - local_3c;
   local_70[2] = *(float *)(iVar6 + 0x38) - local_38;
@@ -5954,7 +5990,7 @@ void hkSphereCapsuleAgent::vf03(int *param_1,int *param_2,int param_3,int *param
     pfVar10 = pfVar10 + -4;
     pfVar11 = pfVar11 + -4;
   }
-  FUN_00af8ec0(pfVar14,&local_30,local_20,&local_60);
+  Geo_ClosestPointOnSegment(pfVar14,&local_30,local_20,&local_60);
   local_b0[0] = *pfVar14 - local_60;
   local_b0[1] = *(float *)(iVar6 + 0x34) - local_5c;
   local_b0[2] = *(float *)(iVar6 + 0x38) - local_58;
@@ -6125,7 +6161,7 @@ void Havok::hk_00a7fc40(int *param_1,int *param_2,int param_3,int *param_4)
     pfVar10 = pfVar10 + -4;
     pfVar11 = pfVar11 + -4;
   }
-  FUN_00af8ec0(pfVar14,&local_30,local_20,&local_60);
+  Geo_ClosestPointOnSegment(pfVar14,&local_30,local_20,&local_60);
   local_b0[0] = *pfVar14 - local_60;
   local_b0[1] = *(float *)(iVar6 + 0x34) - local_5c;
   local_b0[2] = *(float *)(iVar6 + 0x38) - local_58;
@@ -6199,9 +6235,11 @@ void Havok::hk_00a7fc40(int *param_1,int *param_2,int param_3,int *param_4)
 
 
 
-// 00a800d0  FUN_00a800d0
+// 00a800d0  Havok_RegisterAgentCollectors
 
-void FUN_00a800d0(void)
+/* AI name (med): registers symmetric agent collector callbacks */
+
+void Havok_RegisterAgentCollectors(void)
 
 {
   undefined1 *local_14;
@@ -6317,7 +6355,7 @@ void hkSphereCapsuleAgent::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -6372,7 +6410,7 @@ void hkSymmetricAgentLinearCast<hkSphereCapsuleAgent>::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -6380,6 +6418,8 @@ void hkSymmetricAgentLinearCast<hkSphereCapsuleAgent>::vf00(byte param_1)
 
 
 // 00a803a0  FUN_00a803a0
+
+/* AI guess (low): Skin_ComputeJointPose - matrix products over skin joints, fills pose output */
 
 undefined4 FUN_00a803a0(int *param_1,int *param_2,int param_3,float *param_4)
 
@@ -6454,7 +6494,7 @@ undefined4 FUN_00a803a0(int *param_1,int *param_2,int param_3,float *param_4)
     pfVar7 = pfVar7 + -4;
     pfVar8 = pfVar8 + -4;
   } while (-1 < iVar9);
-  FUN_00af8ec0(pfVar11,&local_30,local_20,&local_40);
+  Geo_ClosestPointOnSegment(pfVar11,&local_30,local_20,&local_40);
   local_70[0] = *pfVar11 - local_40;
   local_70[1] = *(float *)(iVar6 + 0x34) - local_3c;
   local_70[2] = *(float *)(iVar6 + 0x38) - local_38;
@@ -6611,7 +6651,7 @@ void hkSphereCapsuleAgent::vf05(int *param_1,int *param_2,int param_3,int *param
     pfVar12 = pfVar12 + -4;
     pfVar13 = pfVar13 + -4;
   }
-  FUN_00af8ec0(pfVar16,&local_30,local_20,&local_40);
+  Geo_ClosestPointOnSegment(pfVar16,&local_30,local_20,&local_40);
   local_70[0] = *pfVar16 - local_40;
   local_70[1] = *(float *)(iVar7 + 0x34) - local_3c;
   local_70[2] = *(float *)(iVar7 + 0x38) - local_38;
@@ -7044,9 +7084,11 @@ void hkSphereSphereAgent::vf03(int *param_1,int *param_2,int param_3,int *param_
 
 
 
-// 00a81400  FUN_00a81400
+// 00a81400  Sphere_SphereContactResult
 
-void FUN_00a81400(int *param_1,int *param_2,int param_3,int *param_4)
+/* AI name (med): sphere-sphere contact computation */
+
+void Sphere_SphereContactResult(int *param_1,int *param_2,int param_3,int *param_4)
 
 {
   float fVar1;
@@ -7146,9 +7188,11 @@ void hkSphereSphereAgent::vf02
 
 
 
-// 00a81620  FUN_00a81620
+// 00a81620  Havok_RegisterCollectorCallbacks
 
-void FUN_00a81620(void)
+/* AI name (med): Sets Havok collector callbacks and registers them */
+
+void Havok_RegisterCollectorCallbacks(void)
 
 {
   undefined1 *local_14;
@@ -7162,7 +7206,7 @@ void FUN_00a81620(void)
   local_3 = 0;
   local_14 = &LAB_00a80e80;
   local_10 = Havok::hk_00a80ec0;
-  local_c = FUN_00a81400;
+  local_c = Sphere_SphereContactResult;
   local_8 = hkSimpleClosestContactCollector::ctor_dtor;
   FUN_00a90fe0(&local_14,3,3);
   return;
@@ -7180,16 +7224,19 @@ void hkSphereSphereAgent::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
 
 
 
-// 00a816b0  FUN_00a816b0
+// 00a816b0  Collide_SphereSphereTest
 
-void FUN_00a816b0(undefined1 *param_1,int *param_2,int *param_3,int param_4,float *param_5)
+/* AI name (med): sphere overlap test, writes contact */
+
+void Collide_SphereSphereTest
+               (undefined1 *param_1,int *param_2,int *param_3,int param_4,float *param_5)
 
 {
   float fVar1;
@@ -7251,6 +7298,9 @@ void FUN_00a816b0(undefined1 *param_1,int *param_2,int *param_3,int param_4,floa
 
 
 // 00a818a0  FUN_00a818a0
+
+/* AI guess (low): Obj_InitFromMatricesAndSums - copies two matrices and computes derived sums into
+   fields */
 
 void FUN_00a818a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
                  undefined4 param_5,undefined4 *param_6,undefined4 param_7,undefined4 *param_8,
@@ -7651,7 +7701,7 @@ void Havok::hk_00a821c0(int *param_1,int *param_2,int param_3,int *param_4)
   local_b4 = local_c0;
   local_90 = local_c0;
   FUN_00a82560();
-  iVar15 = FUN_00afcd60(&local_c0);
+  iVar15 = Physics_TestObbSeparation(&local_c0);
   if (iVar15 == 0) {
     (**(code **)(*param_4 + 4))(param_1,param_2);
   }
@@ -7680,9 +7730,11 @@ void hkBoxBoxAgent::vf02(undefined4 param_1,undefined4 param_2,undefined4 param_
 
 
 
-// 00a824d0  FUN_00a824d0
+// 00a824d0  Havok_RegisterCallbacks
 
-void FUN_00a824d0(void)
+/* AI name (med): registers four collision callbacks */
+
+void Havok_RegisterCallbacks(void)
 
 {
   undefined1 *local_14;
@@ -7714,7 +7766,7 @@ void hkBoxBoxAgent::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -7722,6 +7774,9 @@ void hkBoxBoxAgent::vf00(byte param_1)
 
 
 // 00a82560  FUN_00a82560
+
+/* AI guess (low): Geom_ComputeTransformedOffset_00a82560 - copies vectors and computes dot-product
+   offsets */
 
 void FUN_00a82560(void)
 
@@ -7755,6 +7810,8 @@ void FUN_00a82560(void)
 
 // 00a82610  FUN_00a82610
 
+/* AI guess (low): Obj_IsEmptyFlag - reads flag via helper, stores boolean */
+
 void FUN_00a82610(undefined4 param_1)
 
 {
@@ -7762,7 +7819,7 @@ void FUN_00a82610(undefined4 param_1)
   int in_ECX;
   
   FUN_00a82560();
-  iVar1 = FUN_00afcd60(in_ECX + 0x80);
+  iVar1 = Physics_TestObbSeparation(in_ECX + 0x80);
   *(bool *)param_1 = iVar1 == 0;
   return;
 }
@@ -7779,7 +7836,7 @@ void hkPredGskfAgent::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -7787,6 +7844,8 @@ void hkPredGskfAgent::vf00(byte param_1)
 
 
 // 00a82800  FUN_00a82800
+
+/* AI guess (low): Skeleton_ApplyMatrixChain - Chains transform matrices over bone list */
 
 void FUN_00a82800(byte *param_1,undefined4 *param_2,int *param_3,int *param_4,float param_5,
                  int param_6)
@@ -7887,9 +7946,11 @@ void FUN_00a82800(byte *param_1,undefined4 *param_2,int *param_3,int *param_4,fl
 
 
 
-// 00a82b80  FUN_00a82b80
+// 00a82b80  Havok_RegisterCollisionCallbacks
 
-void FUN_00a82b80(void)
+/* AI name (med): builds callback table and registers */
+
+void Havok_RegisterCollisionCallbacks(void)
 
 {
   undefined1 *local_14;
@@ -8010,7 +8071,8 @@ LAB_00a82d89:
     if ((*pfVar4 < fVar3) && (*(float *)(in_ECX + 0x1c) * 0.5 < fVar3)) {
       *(float *)(in_ECX + 0x2c) = fVar3;
       if (*(char *)(in_ECX + 0x32) != '\0') {
-        FUN_00b0d1b0(in_ECX + 0x30,*(undefined4 *)(in_ECX + 8),*(undefined4 *)(param_4 + 4));
+        Slots_ReleaseAllEntries
+                  (in_ECX + 0x30,*(undefined4 *)(in_ECX + 8),*(undefined4 *)(param_4 + 4));
       }
       goto LAB_00a83364;
     }
@@ -8141,8 +8203,8 @@ LAB_00a82d89:
       local_364 = param_2;
       local_36c = param_2[1];
       local_374 = param_1;
-      FUN_00b3f820((int)param_1[2] + 0x40,*(undefined4 *)(param_3 + 0x20),local_150);
-      FUN_00b3f820((int)param_2[2] + 0x40,*(undefined4 *)(param_3 + 0x20),&local_340);
+      Quat_SlerpPose((int)param_1[2] + 0x40,*(undefined4 *)(param_3 + 0x20),local_150);
+      Quat_SlerpPose((int)param_2[2] + 0x40,*(undefined4 *)(param_3 + 0x20),&local_340);
       local_2d0 = (uint)*(byte *)(in_ECX + 0x14);
       local_2cc = (uint)*(byte *)(in_ECX + 0x15);
       local_2c8 = (uint)*(byte *)(in_ECX + 0x16);
@@ -8229,7 +8291,7 @@ void hkHeightFieldAgent::ctor_dtor
         if (iVar3 <= iVar2) {
           iVar3 = iVar2;
         }
-        FUN_00a4dbe0(piVar1,iVar3,2);
+        Buffer_ReallocWithCopy(piVar1,iVar3,2);
       }
       for (; iVar4 < iVar2; iVar4 = iVar4 + 1) {
         *(undefined2 *)(*piVar1 + iVar4 * 2) = 0xffff;
@@ -8842,9 +8904,11 @@ void hkHeightFieldAgent::vf03
 
 
 
-// 00a842e0  FUN_00a842e0
+// 00a842e0  Havok_RegisterHeightFieldAgents
 
-void FUN_00a842e0(void)
+/* AI name (high): registers flip collectors for heightfield agent pair */
+
+void Havok_RegisterHeightFieldAgents(void)
 
 {
   undefined1 *local_14;
@@ -8882,7 +8946,7 @@ void hkHeightFieldRayForwardingCollector::vf01(byte param_1)
   
   *in_ECX = hkRayHitCollector::vftable;
   if ((param_1 & 1) != 0) {
-    thunk_FUN_00401f40();
+    Wrap_FreeWithAllocator();
   }
   return;
 }
@@ -8951,7 +9015,7 @@ void hkBaseObject::ctor_dtor(void)
   uVar1 = in_ECX[5];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
+    Pool_FreeBlock(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
   }
   *in_ECX = vftable;
   return;
@@ -8971,12 +9035,12 @@ void hkHeightFieldAgent::vf00(byte param_1)
   uVar1 = in_ECX[5];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
+    Pool_FreeBlock(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
   }
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -9300,7 +9364,7 @@ void hkBaseObject::ctor_dtor(void)
   uVar1 = in_ECX[5];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
+    Pool_FreeBlock(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
   }
   *in_ECX = vftable;
   return;
@@ -9393,12 +9457,12 @@ void hkSymmetricAgentLinearCast<hkHeightFieldAgent>::vf00(byte param_1)
   uVar1 = in_ECX[5];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
+    Pool_FreeBlock(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
   }
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -9484,7 +9548,7 @@ void hkBaseObject::ctor_dtor(void)
   uVar1 = in_ECX[5];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
+    Pool_FreeBlock(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
   }
   *in_ECX = vftable;
   return;
@@ -9542,12 +9606,12 @@ void hkSymmetricAgent<hkHeightFieldAgent>::vf00(byte param_1)
   uVar1 = in_ECX[5];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
+    Pool_FreeBlock(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
   }
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -9648,7 +9712,7 @@ void hkConvexListAgent::vf06(undefined4 param_1)
     (**(code **)*in_ECX)(1);
     return;
   }
-  FUN_00b0d1b0(in_ECX + 0xc);
+  Slots_ReleaseAllEntries(in_ECX + 0xc);
   (**(code **)*in_ECX)(1);
   return;
 }
@@ -9727,7 +9791,7 @@ void hkClosestCdPointCollector::ctor_dtor
       if (*(float *)(*param_2 + 0x18) < local_54) {
         local_20 = param_1;
         local_1c = param_2;
-        FUN_00a523a0(local_70);
+        Struct32_CopyFields(local_70);
         (**(code **)(*param_4 + 4))(local_40);
       }
       else {
@@ -10088,7 +10152,7 @@ LAB_00a85b2b:
               fVar11 * *(float *)(in_ECX + 0x20) + *(float *)(in_ECX + 0x24) * fVar10 + fVar5),
        *(float *)(param_3 + 4) < *(float *)(in_ECX + 0x2c))) {
       if (*(char *)(in_ECX + 0x32) != '\0') {
-        FUN_00b0d1b0(in_ECX + 0x30,*(undefined4 *)(in_ECX + 8),param_4[1]);
+        Slots_ReleaseAllEntries(in_ECX + 0x30,*(undefined4 *)(in_ECX + 8),param_4[1]);
       }
       goto LAB_00a85e55;
     }
@@ -10130,7 +10194,7 @@ LAB_00a85b2b:
       if (-(fVar2 + fVar2) <= *(float *)(in_ECX + 0x2c)) goto LAB_00a85e55;
     }
     Havok::hk_00a869f0(param_1,param_2,param_4,local_1144);
-    FUN_00b0d1b0(in_ECX + 0x30,*(undefined4 *)(in_ECX + 8),param_4[1]);
+    Slots_ReleaseAllEntries(in_ECX + 0x30,*(undefined4 *)(in_ECX + 8),param_4[1]);
     puVar4 = (undefined4 *)(in_ECX + 0x30);
     *(undefined1 *)(in_ECX + 0x84) = 0;
     if (puVar4 != (undefined4 *)0x0) {
@@ -10138,7 +10202,7 @@ LAB_00a85b2b:
       *(undefined4 *)(in_ECX + 0x34) = 0;
       *(undefined4 *)(in_ECX + 0x38) = 0x80000000;
     }
-    FUN_00af68b0(puVar4);
+    Mem_AllocTlsSlot(puVar4);
     *(undefined4 *)(in_ECX + 0x3c) = 0;
     *(undefined2 *)(in_ECX + 0x86) = 0x19;
   } while( true );
@@ -10158,7 +10222,7 @@ hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor
   
   if (param_4 == 0) {
     TlsGetValue(DAT_0195b754);
-    iVar1 = FUN_00a49c70(0x38,0x1d);
+    iVar1 = Alloc_FreeSized(0x38,0x1d);
     *(undefined2 *)(iVar1 + 4) = 0x38;
     puVar2 = (undefined4 *)hkShapeCollectionAgent::ctor_dtor(param_1,param_2,param_3,0);
     return puVar2;
@@ -10166,14 +10230,14 @@ hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor
   iVar1 = (**(code **)(**(int **)(param_3 + 0xc) + 8))(param_2,param_1,param_3);
   if (iVar1 == 0) {
     TlsGetValue(DAT_0195b754);
-    iVar1 = FUN_00a49c70(0x90,0x1d);
+    iVar1 = Alloc_FreeSized(0x90,0x1d);
     *(undefined2 *)(iVar1 + 4) = 0x90;
     puVar2 = (undefined4 *)hkConvexListAgent::ctor_dtor(param_1,param_2,param_3,param_4);
     return puVar2;
   }
   if (iVar1 == 1) {
     TlsGetValue(DAT_0195b754);
-    puVar2 = (undefined4 *)FUN_00a49c70(0x38,0x1d);
+    puVar2 = (undefined4 *)Alloc_FreeSized(0x38,0x1d);
     *(undefined2 *)(puVar2 + 1) = 0x38;
     hkShapeCollectionAgent::ctor_dtor(param_2,param_1,param_3,param_1);
     *puVar2 = vftable;
@@ -10181,7 +10245,7 @@ hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor
   }
   if (iVar1 == 2) {
     TlsGetValue(DAT_0195b754);
-    puVar2 = (undefined4 *)FUN_00a49c70(0x80,0x1d);
+    puVar2 = (undefined4 *)Alloc_FreeSized(0x80,0x1d);
     *(undefined2 *)(puVar2 + 1) = 0x80;
     hkGskfAgent::ctor_dtor(param_1,param_2,param_1);
     *puVar2 = hkPredGskfAgent::vftable;
@@ -10204,7 +10268,7 @@ hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor
   
   if (param_4 == 0) {
     TlsGetValue(DAT_0195b754);
-    puVar2 = (undefined4 *)FUN_00a49c70(0x38,0x1d);
+    puVar2 = (undefined4 *)Alloc_FreeSized(0x38,0x1d);
     *(undefined2 *)(puVar2 + 1) = 0x38;
     hkShapeCollectionAgent::ctor_dtor(param_2,param_1,param_3,0);
     *puVar2 = vftable;
@@ -10213,7 +10277,7 @@ hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor
   iVar1 = (**(code **)(**(int **)(param_3 + 0xc) + 8))(param_1,param_2,param_3);
   if (iVar1 == 0) {
     TlsGetValue(DAT_0195b754);
-    puVar2 = (undefined4 *)FUN_00a49c70(0x90,0x1d);
+    puVar2 = (undefined4 *)Alloc_FreeSized(0x90,0x1d);
     *(undefined2 *)(puVar2 + 1) = 0x90;
     hkConvexListAgent::ctor_dtor(param_2,param_1,param_3,param_1);
     *puVar2 = hkSymmetricAgent<hkConvexListAgent>::vftable;
@@ -10221,14 +10285,14 @@ hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor
   }
   if (iVar1 == 1) {
     TlsGetValue(DAT_0195b754);
-    iVar1 = FUN_00a49c70(0x38,0x1d);
+    iVar1 = Alloc_FreeSized(0x38,0x1d);
     *(undefined2 *)(iVar1 + 4) = 0x38;
     puVar2 = (undefined4 *)hkShapeCollectionAgent::ctor_dtor(param_1,param_2,param_3,param_4);
     return puVar2;
   }
   if (iVar1 == 2) {
     TlsGetValue(DAT_0195b754);
-    puVar2 = (undefined4 *)FUN_00a49c70(0x80,0x1d);
+    puVar2 = (undefined4 *)Alloc_FreeSized(0x80,0x1d);
     *(undefined2 *)(puVar2 + 1) = 0x80;
     hkGskfAgent::ctor_dtor(param_1,param_2,param_1);
     *puVar2 = hkPredGskfAgent::vftable;
@@ -10252,7 +10316,7 @@ hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor
   
   if (param_4 == 0) {
     TlsGetValue(DAT_0195b754);
-    iVar1 = FUN_00a49c70(0x38,0x1d);
+    iVar1 = Alloc_FreeSized(0x38,0x1d);
     *(undefined2 *)(iVar1 + 4) = 0x38;
     puVar2 = (undefined4 *)hkShapeCollectionAgent::ctor_dtor(param_1,param_2,param_3,0);
     return puVar2;
@@ -10260,7 +10324,7 @@ hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor
   iVar1 = (**(code **)(**(int **)(param_3 + 0xc) + 8))(param_1,param_2,param_3);
   if (iVar1 == 0) {
     TlsGetValue(DAT_0195b754);
-    puVar2 = (undefined4 *)FUN_00a49c70(0x90,0x1d);
+    puVar2 = (undefined4 *)Alloc_FreeSized(0x90,0x1d);
     *(undefined2 *)(puVar2 + 1) = 0x90;
     hkConvexListAgent::ctor_dtor(param_2,param_1,param_3,param_1);
     *puVar2 = hkSymmetricAgent<hkConvexListAgent>::vftable;
@@ -10268,7 +10332,7 @@ hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor
   }
   if (iVar1 == 1) {
     TlsGetValue(DAT_0195b754);
-    iVar1 = FUN_00a49c70(0x38,0x1d);
+    iVar1 = Alloc_FreeSized(0x38,0x1d);
     *(undefined2 *)(iVar1 + 4) = 0x38;
     puVar2 = (undefined4 *)hkShapeCollectionAgent::ctor_dtor(param_1,param_2,param_3,param_4);
     return puVar2;
@@ -10277,14 +10341,14 @@ hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor
     iVar1 = (**(code **)(**(int **)(param_3 + 0xc) + 8))(param_2,param_1,param_3);
     if (iVar1 == 0) {
       TlsGetValue(DAT_0195b754);
-      iVar1 = FUN_00a49c70(0x90,0x1d);
+      iVar1 = Alloc_FreeSized(0x90,0x1d);
       *(undefined2 *)(iVar1 + 4) = 0x90;
       puVar2 = (undefined4 *)hkConvexListAgent::ctor_dtor(param_1,param_2,param_3,param_4);
       return puVar2;
     }
     if (iVar1 == 1) {
       TlsGetValue(DAT_0195b754);
-      puVar2 = (undefined4 *)FUN_00a49c70(0x38,0x1d);
+      puVar2 = (undefined4 *)Alloc_FreeSized(0x38,0x1d);
       *(undefined2 *)(puVar2 + 1) = 0x38;
       hkShapeCollectionAgent::ctor_dtor(param_2,param_1,param_3,unaff_EBX);
       *puVar2 = vftable;
@@ -10292,7 +10356,7 @@ hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor
     }
     if (iVar1 == 2) {
       TlsGetValue(DAT_0195b754);
-      puVar2 = (undefined4 *)FUN_00a49c70(0x80,0x1d);
+      puVar2 = (undefined4 *)Alloc_FreeSized(0x80,0x1d);
       *(undefined2 *)(puVar2 + 1) = 0x80;
       hkGskfAgent::ctor_dtor(param_1,param_2,param_4);
       *puVar2 = hkPredGskfAgent::vftable;
@@ -10304,9 +10368,11 @@ hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor
 
 
 
-// 00a862c0  FUN_00a862c0
+// 00a862c0  Havok_RegisterShapeAgents
 
-void FUN_00a862c0(void)
+/* AI name (med): Registers Havok shape agent collector entries */
+
+void Havok_RegisterShapeAgents(void)
 
 {
   code *local_14;
@@ -10572,7 +10638,7 @@ void hkContactMgr::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x20);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x20);
   }
   return;
 }
@@ -10612,7 +10678,7 @@ void hkConvexListAgent::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -10797,7 +10863,7 @@ void hkMapPointsToSubShapeContactMgr::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x20);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x20);
   }
   return;
 }
@@ -10929,7 +10995,7 @@ void hkSymmetricAgentLinearCast<hkConvexListAgent>::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -11051,7 +11117,7 @@ void hkSymmetricAgent<hkConvexListAgent>::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -11346,6 +11412,8 @@ void hkListAgent::vf05(int param_1,int *param_2,int param_3,undefined4 param_4)
 
 // 00a878a0  FUN_00a878a0
 
+/* AI guess (low): Wrap_ForwardA90fe0 - Single forwarding call to helper */
+
 void FUN_00a878a0(void)
 
 {
@@ -11386,7 +11454,7 @@ void hkBaseObject::ctor_dtor(void)
   iVar1 = in_ECX[6];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[4],iVar1 * 4,0x15);
+    Pool_FreeBlock(in_ECX[4],iVar1 * 4,0x15);
   }
   *in_ECX = vftable;
   return;
@@ -11405,7 +11473,7 @@ void hkBaseObject::ctor_dtor(void)
   iVar1 = in_ECX[6];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[4],iVar1 * 4,0x15);
+    Pool_FreeBlock(in_ECX[4],iVar1 * 4,0x15);
   }
   *in_ECX = vftable;
   return;
@@ -11424,12 +11492,12 @@ void hkListAgent::vf00(byte param_1)
   iVar1 = in_ECX[6];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[4],iVar1 * 4,0x15);
+    Pool_FreeBlock(in_ECX[4],iVar1 * 4,0x15);
   }
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -11523,12 +11591,12 @@ void hkSymmetricAgentLinearCast<hkListAgent>::vf00(byte param_1)
   iVar1 = in_ECX[6];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[4],iVar1 * 4,0x15);
+    Pool_FreeBlock(in_ECX[4],iVar1 * 4,0x15);
   }
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -11676,7 +11744,7 @@ void hkBaseObject::ctor_dtor(void)
   iVar1 = in_ECX[6];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[4],iVar1 * 4,0x15);
+    Pool_FreeBlock(in_ECX[4],iVar1 * 4,0x15);
   }
   *in_ECX = vftable;
   return;
@@ -11695,12 +11763,12 @@ void hkSymmetricAgent<hkListAgent>::vf00(byte param_1)
   iVar1 = in_ECX[6];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[4],iVar1 * 4,0x15);
+    Pool_FreeBlock(in_ECX[4],iVar1 * 4,0x15);
   }
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -11803,6 +11871,9 @@ void hkPhantomAgent::ctor_dtor(int *param_1,int *param_2,undefined4 param_3)
 
 // 00a88200  FUN_00a88200
 
+/* AI guess (low): Collision_RegisterAgentTable_00a88200 - registers collision agent table entries
+    */
+
 void FUN_00a88200(void)
 
 {
@@ -11836,7 +11907,7 @@ void hkPhantomAgent::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -11947,7 +12018,7 @@ undefined4 * hkTransformAgent::ctor_dtor(int *param_1,int *param_2,int *param_3,
   undefined1 local_d0 [204];
   
   TlsGetValue(DAT_0195b754);
-  puVar3 = (undefined4 *)FUN_00a49c70(0x10,0x1d);
+  puVar3 = (undefined4 *)Alloc_FreeSized(0x10,0x1d);
   puVar3[2] = param_4;
   *(undefined2 *)(puVar3 + 1) = 0x10;
   *(undefined2 *)((int)puVar3 + 6) = 1;
@@ -12031,8 +12102,8 @@ void hkTransformAgent::vf05(int *param_1,undefined4 param_2,undefined4 param_3,u
   local_7c = *(undefined4 *)(iVar3 + 0x54);
   local_78 = *(undefined4 *)(iVar3 + 0x58);
   local_74 = *(undefined4 *)(iVar3 + 0x5c);
-  FUN_0061bff0(iVar3 + 0x60,iVar2 + 0x20);
-  FUN_0061bff0(iVar3 + 0x70,iVar2 + 0x20);
+  Quat_Multiply(iVar3 + 0x60,iVar2 + 0x20);
+  Quat_Multiply(iVar3 + 0x70,iVar2 + 0x20);
   local_d8 = *(float *)(iVar3 + 0x80) - *(float *)(iVar2 + 0x60);
   local_d4 = *(float *)(iVar3 + 0x84) - *(float *)(iVar2 + 100);
   local_e0 = *(float *)(iVar3 + 0x88) - *(float *)(iVar2 + 0x68);
@@ -12264,7 +12335,7 @@ undefined4 * hkTransformAgent::ctor_dtor(int *param_1,int *param_2,int *param_3,
   undefined1 local_d0 [204];
   
   TlsGetValue(DAT_0195b754);
-  puVar3 = (undefined4 *)FUN_00a49c70(0x10,0x1d);
+  puVar3 = (undefined4 *)Alloc_FreeSized(0x10,0x1d);
   puVar3[2] = param_4;
   *(undefined2 *)(puVar3 + 1) = 0x10;
   *(undefined2 *)((int)puVar3 + 6) = 1;
@@ -12293,9 +12364,11 @@ undefined4 * hkTransformAgent::ctor_dtor(int *param_1,int *param_2,int *param_3,
 
 
 
-// 00a88aa0  FUN_00a88aa0
+// 00a88aa0  Havok_RegisterAgentFunctions
 
-void FUN_00a88aa0(void)
+/* AI name (med): registers Havok agent callbacks in table */
+
+void Havok_RegisterAgentFunctions(void)
 
 {
   code *local_14;
@@ -12457,7 +12530,7 @@ void hkTransformAgent::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -12735,7 +12808,7 @@ void hkSymmetricAgentLinearCast<hkTransformAgent>::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -12863,7 +12936,7 @@ void hkSymmetricAgent<hkTransformAgent>::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -13355,7 +13428,7 @@ LAB_00a89f17:
       if (iVar4 == -1) {
         piVar3 = piVar8;
         if (*(uint *)(in_ECX + 0x10) == (*(uint *)(in_ECX + 0x14) & 0x3fffffff)) {
-          FUN_00a4dc60((int *)(in_ECX + 0xc),8);
+          Buffer_GrowDoubleCopy((int *)(in_ECX + 0xc),8);
         }
         puVar1 = (undefined4 *)(*(int *)(in_ECX + 0xc) + *(int *)(in_ECX + 0x10) * 8);
         *(int *)(in_ECX + 0x10) = *(int *)(in_ECX + 0x10) + 1;
@@ -13430,7 +13503,7 @@ hkShapeCollectionAgent::ctor_dtor(undefined4 *param_1,int *param_2,int *param_3,
     if (iVar5 <= uStack_238) {
       iVar5 = uStack_238;
     }
-    FUN_00a4dbe0(piVar1,iVar5,8);
+    Buffer_ReallocWithCopy(piVar1,iVar5,8);
   }
   uVar6 = (**(code **)(*piVar4 + 8))();
   if (uStack_238 < 1) {
@@ -13465,9 +13538,11 @@ hkShapeCollectionAgent::ctor_dtor(undefined4 *param_1,int *param_2,int *param_3,
 
 
 
-// 00a8a290  FUN_00a8a290
+// 00a8a290  Havok_RegisterSymmetricAgents
 
-void FUN_00a8a290(void)
+/* AI name (med): Registers symmetric agent flip collector functions */
+
+void Havok_RegisterSymmetricAgents(void)
 
 {
   undefined1 *local_14;
@@ -13496,16 +13571,18 @@ void FUN_00a8a290(void)
 
 
 
-// 00a8a380  FUN_00a8a380
+// 00a8a380  Vector_PushBack8
 
-int FUN_00a8a380(void)
+/* AI name (med): appends 8-byte element, grows when full */
+
+int Vector_PushBack8(void)
 
 {
   int iVar1;
   int *in_ECX;
   
   if (in_ECX[1] == (in_ECX[2] & 0x3fffffffU)) {
-    FUN_00a4dc60();
+    Buffer_GrowDoubleCopy();
   }
   iVar1 = in_ECX[1];
   in_ECX[1] = iVar1 + 1;
@@ -13525,12 +13602,12 @@ void hkShapeCollectionAgent::vf00(byte param_1)
   iVar1 = in_ECX[5];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],iVar1 * 8,0x15);
+    Pool_FreeBlock(in_ECX[3],iVar1 * 8,0x15);
   }
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -13642,9 +13719,11 @@ void hkSymmetricAgentFlipCastCollector::ctor_dtor
 
 
 
-// 00a8a5e0  FUN_00a8a5e0
+// 00a8a5e0  Havok_RegisterAgentCallbacks
 
-void FUN_00a8a5e0(void)
+/* AI name (med): registers three collision agent callbacks */
+
+void Havok_RegisterAgentCallbacks(void)
 
 {
   undefined1 *local_14;
@@ -13692,7 +13771,7 @@ void hkBaseObject::ctor_dtor(void)
   uVar1 = in_ECX[5];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
+    Pool_FreeBlock(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
   }
   *in_ECX = vftable;
   return;
@@ -13712,12 +13791,12 @@ void hkBvTreeAgent::vf00(byte param_1)
   uVar1 = in_ECX[5];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
+    Pool_FreeBlock(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
   }
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -13763,6 +13842,8 @@ void Havok::hk_00a8a840(undefined4 *param_1,int param_2,int param_3,undefined4 p
 
 
 // 00a8aac0  FUN_00a8aac0
+
+/* AI guess (low): Wrap_00a90fe0 - Calls FUN_00a90fe0 only */
 
 void FUN_00a8aac0(void)
 
@@ -13812,7 +13893,7 @@ void hkBaseObject::ctor_dtor(void)
   uVar1 = in_ECX[5];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
+    Pool_FreeBlock(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
   }
   *in_ECX = vftable;
   return;
@@ -13832,7 +13913,7 @@ void hkBaseObject::ctor_dtor(void)
   uVar1 = in_ECX[5];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
+    Pool_FreeBlock(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
   }
   *in_ECX = vftable;
   return;
@@ -13965,12 +14046,12 @@ void hkSymmetricAgentLinearCast<hkMoppAgent>::vf00(byte param_1)
   uVar1 = in_ECX[5];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
+    Pool_FreeBlock(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
   }
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -13989,12 +14070,12 @@ void hkMoppAgent::vf00(byte param_1)
   uVar1 = in_ECX[5];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
+    Pool_FreeBlock(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
   }
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -14081,7 +14162,7 @@ void hkBaseObject::ctor_dtor(void)
   uVar1 = in_ECX[5];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
+    Pool_FreeBlock(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
   }
   *in_ECX = vftable;
   return;
@@ -14101,12 +14182,12 @@ void hkSymmetricAgent<hkMoppAgent>::vf00(byte param_1)
   uVar1 = in_ECX[5];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
+    Pool_FreeBlock(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
   }
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -14303,9 +14384,11 @@ void hkBvTreeAgent::ctor_dtor(undefined4 param_1)
 
 
 
-// 00a8b540  FUN_00a8b540
+// 00a8b540  Havok_CollideBvTreeAgent
 
-void FUN_00a8b540(int *param_1,undefined4 *param_2,int *param_3,undefined4 param_4)
+/* AI name (med): hkSymmetricAgent BV tree collision processing */
+
+void Havok_CollideBvTreeAgent(int *param_1,undefined4 *param_2,int *param_3,undefined4 param_4)
 
 {
   undefined4 uVar1;
@@ -14438,7 +14521,7 @@ void FUN_00a8b540(int *param_1,undefined4 *param_2,int *param_3,undefined4 param
       return;
     }
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(puStack_274,(int)puVar2 * 4,0x15);
+    Pool_FreeBlock(puStack_274,(int)puVar2 * 4,0x15);
     return;
   }
   puStack_494 = (uint *)(**(code **)(*piVar22 + 0x10))();
@@ -14505,7 +14588,7 @@ LAB_00a8b7ea:
               if (iVar11 < iVar19) {
                 iVar12 = iVar19;
               }
-              FUN_00a4dbe0(piVar22,iVar12,0xc);
+              Buffer_ReallocWithCopy(piVar22,iVar12,0xc);
             }
             iVar12 = iVar26 * 0xc;
             iVar19 = iVar12 + *piVar22;
@@ -14586,7 +14669,7 @@ LAB_00a8b7ea:
     if ((int)fStack_270 < (int)fVar7) {
       fVar6 = fVar7;
     }
-    FUN_00a4dbe0(&local_4c4,fVar6,0xc);
+    Buffer_ReallocWithCopy(&local_4c4,fVar6,0xc);
   }
   fStack_4c0 = fStack_270;
   puVar28 = local_4c4;
@@ -14669,12 +14752,12 @@ joined_r0x00a8bc92:
     else {
       TlsGetValue(DAT_0195b754);
       pfVar29 = pfVar15;
-      FUN_00a49ce0(pfVar15[3],uVar4 * 0xc,0x15);
+      Pool_FreeBlock(pfVar15[3],uVar4 * 0xc,0x15);
       pfVar23 = pfVar15;
       pfVar15 = pfVar29;
     }
     TlsGetValue(DAT_0195b754);
-    fVar7 = (float)FUN_00a49c70((int)fStack_4c0 * 0xc,0x15);
+    fVar7 = (float)Alloc_FreeSized((int)fStack_4c0 * 0xc,0x15);
     pfVar23[3] = fVar7;
     pfVar23[5] = (float)((uint)pfVar23[5] & 0x40000000 | (uint)fStack_4c0);
   }
@@ -14700,7 +14783,7 @@ joined_r0x00a8bc92:
   if (-1 < (int)uStack_4bc) {
     uVar4 = uStack_4bc & 0x3fffffff;
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(local_4c4,uVar4 * 0xc,0x15);
+    Pool_FreeBlock(local_4c4,uVar4 * 0xc,0x15);
   }
 LAB_00a8be4c:
   puVar2 = puStack_26c;
@@ -14708,7 +14791,7 @@ LAB_00a8be4c:
     return;
   }
   TlsGetValue(DAT_0195b754);
-  FUN_00a49ce0(puStack_274,(int)puVar2 * 4,0x15);
+  Pool_FreeBlock(puStack_274,(int)puVar2 * 4,0x15);
   return;
 joined_r0x00a8bc6f:
   for (; puVar14 != puVar27; puVar14 = puVar14 + 3) {
@@ -15190,7 +15273,7 @@ LAB_00a8cb6a:
               if ((int)piStack_6a0 < (int)piVar28) {
                 piVar11 = piVar28;
               }
-              FUN_00a4dbe0(piVar15,piVar11,0xc);
+              Buffer_ReallocWithCopy(piVar15,piVar11,0xc);
             }
             iVar6 = iVar27 * 0xc;
             iVar21 = iVar6 + *piVar15;
@@ -15275,7 +15358,7 @@ LAB_00a8cb6a:
     if ((int)fStack_428 < (int)fVar23) {
       fVar13 = fVar23;
     }
-    FUN_00a4dbe0(&local_74c,fVar13,0xc);
+    Buffer_ReallocWithCopy(&local_74c,fVar13,0xc);
   }
   local_748 = fStack_428;
   piStack_6a0 = piStack_64c;
@@ -15359,10 +15442,10 @@ joined_r0x00a8d085:
   if ((int)uVar9 < (int)local_748) {
     if (-1 < (int)*(uint *)(iVar27 + 0x14)) {
       TlsGetValue(DAT_0195b754);
-      FUN_00a49ce0(*(undefined4 *)(iVar27 + 0xc),uVar9 * 0xc,0x15);
+      Pool_FreeBlock(*(undefined4 *)(iVar27 + 0xc),uVar9 * 0xc,0x15);
     }
     TlsGetValue(DAT_0195b754);
-    uVar14 = FUN_00a49c70((int)local_748 * 0xc,0x15);
+    uVar14 = Alloc_FreeSized((int)local_748 * 0xc,0x15);
     *(undefined4 *)(iVar27 + 0xc) = uVar14;
     *(uint *)(iVar27 + 0x14) = *(uint *)(iVar27 + 0x14) & 0x40000000 | (uint)local_748;
   }
@@ -15389,12 +15472,12 @@ joined_r0x00a8d085:
   if (-1 < (int)local_744) {
     uVar9 = (uint)local_744 & 0x3fffffff;
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(local_74c,uVar9 * 0xc,0x15);
+    Pool_FreeBlock(local_74c,uVar9 * 0xc,0x15);
   }
 joined_r0x00a8d254:
   if (-1 < iStack_424) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(piStack_42c,iStack_424 * 4,0x15);
+    Pool_FreeBlock(piStack_42c,iStack_424 * 4,0x15);
   }
   piVar12 = *(int **)(local_6d4 + 0xc);
   piVar15 = piVar12 + *(int *)(local_6d4 + 0x10) * 3;
@@ -15513,7 +15596,7 @@ void Havok::hk_00a8d380(int *param_1,undefined4 *param_2,int *param_3,undefined4
   }
   if (-1 < (int)local_420) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(puStack_428,(int)puVar3 * 4,0x15);
+    Pool_FreeBlock(puStack_428,(int)puVar3 * 4,0x15);
   }
   return;
 }
@@ -15593,7 +15676,7 @@ void Havok::hk_00a8d560(undefined4 *param_1,undefined4 *param_2,int *param_3,und
   }
   if (-1 < (int)puStack_42c) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(puStack_434,(int)puVar3 * 4,0x15);
+    Pool_FreeBlock(puStack_434,(int)puVar3 * 4,0x15);
   }
   return;
 }
@@ -15674,7 +15757,7 @@ void Havok::hk_00a8d770(undefined4 *param_1,undefined4 *param_2,int *param_3,int
   }
   if (-1 < (int)puStack_42c) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(puStack_434,(int)puVar3 * 4,0x15);
+    Pool_FreeBlock(puStack_434,(int)puVar3 * 4,0x15);
   }
   return;
 }
@@ -15718,6 +15801,8 @@ void hkBvTreeAgent::vf02(undefined4 param_1,undefined4 param_2,undefined4 param_
 
 
 // 00a8db10  FUN_00a8db10
+
+/* AI guess (low): Wrap_ForwardA90fe0_2 - Single forwarding call to helper */
 
 void FUN_00a8db10(void)
 
@@ -15824,6 +15909,8 @@ void Havok::hk_00a8df20(undefined4 *param_1,int param_2,int param_3,float *param
 
 // 00a8e0a0  FUN_00a8e0a0
 
+/* AI guess (low): Unk_InitWithTempBuffer - Calls 00B3D020, then virtual 0x18 with 76-byte temp */
+
 void FUN_00a8e0a0(undefined4 *param_1,int param_2,int param_3,undefined4 param_4)
 
 {
@@ -15836,10 +15923,13 @@ void FUN_00a8e0a0(undefined4 *param_1,int param_2,int param_3,undefined4 param_4
 
 
 
-// 00a8e0f0  FUN_00a8e0f0
+// 00a8e0f0  Set_MergeSortedRecords
 
-void FUN_00a8e0f0(int *param_1,int *param_2,int *param_3,undefined4 param_4,undefined4 param_5,
-                 undefined4 param_6,undefined4 param_7,undefined4 *param_8)
+/* AI name (med): merges sorted 3-dword record sets */
+
+void Set_MergeSortedRecords
+               (int *param_1,int *param_2,int *param_3,undefined4 param_4,undefined4 param_5,
+               undefined4 param_6,undefined4 param_7,undefined4 *param_8)
 
 {
   int *piVar1;
@@ -15919,7 +16009,7 @@ LAB_00a8e12d:
             if (iVar4 <= iVar8) {
               iVar4 = iVar8;
             }
-            FUN_00a4dbe0(piVar1,iVar4,0xc);
+            Buffer_ReallocWithCopy(piVar1,iVar4,0xc);
           }
           iVar11 = iVar11 * 0xc;
           iVar6 = iVar3 + -1;
@@ -15975,9 +16065,11 @@ LAB_00a8e12d:
 
 
 
-// 00a8e380  FUN_00a8e380
+// 00a8e380  Alloc_TlsBumpAllocate
 
-void FUN_00a8e380(uint param_1)
+/* AI name (med): Bump allocator from TLS heap, grows when needed */
+
+void Alloc_TlsBumpAllocate(uint param_1)
 
 {
   uint uVar1;
@@ -16007,9 +16099,11 @@ void FUN_00a8e380(uint param_1)
 
 
 
-// 00a8e450  FUN_00a8e450
+// 00a8e450  Vec_ResizeCopy12
 
-void FUN_00a8e450(int *param_1)
+/* AI name (med): resizes 12-byte element buffer, copies entries */
+
+void Vec_ResizeCopy12(int *param_1)
 
 {
   int iVar1;
@@ -16022,10 +16116,10 @@ void FUN_00a8e450(int *param_1)
   if ((int)uVar4 < param_1[1]) {
     if (-1 < in_ECX[2]) {
       TlsGetValue(DAT_0195b754);
-      FUN_00a49ce0(*in_ECX,uVar4 * 0xc,0x15);
+      Pool_FreeBlock(*in_ECX,uVar4 * 0xc,0x15);
     }
     TlsGetValue(DAT_0195b754);
-    iVar1 = FUN_00a49c70(param_1[1] * 0xc,0x15);
+    iVar1 = Alloc_FreeSized(param_1[1] * 0xc,0x15);
     *in_ECX = iVar1;
     in_ECX[2] = in_ECX[2] & 0x40000000U | param_1[1];
   }
@@ -16059,7 +16153,7 @@ void hkBaseObject::ctor_dtor(void)
   uVar1 = in_ECX[5];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
+    Pool_FreeBlock(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
   }
   *in_ECX = vftable;
   return;
@@ -16091,12 +16185,12 @@ void hkSymmetricAgentLinearCast<hkBvTreeAgent>::vf00(byte param_1)
   uVar1 = in_ECX[5];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
+    Pool_FreeBlock(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
   }
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -16104,6 +16198,9 @@ void hkSymmetricAgentLinearCast<hkBvTreeAgent>::vf00(byte param_1)
 
 
 // 00a8e630  FUN_00a8e630
+
+/* AI guess (low): Sorted_MergeWithTlsBuffer - Merges two sorted arrays using thread-local scratch
+   buffer */
 
 void FUN_00a8e630(int *param_1,int *param_2,int *param_3,undefined4 param_4,int *param_5,
                  undefined4 param_6,undefined4 param_7,undefined4 *param_8)
@@ -16156,7 +16253,7 @@ void FUN_00a8e630(int *param_1,int *param_2,int *param_3,undefined4 param_4,int 
     if ((int)uVar8 <= (int)uVar10) {
       uVar8 = uVar10;
     }
-    FUN_00a4dbe0(&local_10,uVar8,0xc);
+    Buffer_ReallocWithCopy(&local_10,uVar8,0xc);
   }
   local_c = uVar10;
   local_24 = local_10;
@@ -16244,10 +16341,10 @@ LAB_00a8e855:
   if ((int)uVar8 < (int)local_c) {
     if (-1 < param_1[2]) {
       TlsGetValue(DAT_0195b754);
-      FUN_00a49ce0(*param_1,uVar8 * 0xc,0x15);
+      Pool_FreeBlock(*param_1,uVar8 * 0xc,0x15);
     }
     TlsGetValue(DAT_0195b754);
-    iVar6 = FUN_00a49c70(local_c * 0xc,0x15);
+    iVar6 = Alloc_FreeSized(local_c * 0xc,0x15);
     *param_1 = iVar6;
     param_1[2] = param_1[2] & 0x40000000U | local_c;
   }
@@ -16274,7 +16371,7 @@ LAB_00a8e855:
   if (-1 < (int)local_8) {
     uVar8 = local_8 & 0x3fffffff;
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(local_10,uVar8 * 0xc,0x15);
+    Pool_FreeBlock(local_10,uVar8 * 0xc,0x15);
   }
   return;
 joined_r0x00a8e831:
@@ -16289,6 +16386,8 @@ joined_r0x00a8e831:
 
 
 // 00a8ea10  FUN_00a8ea10
+
+/* AI guess (low): Unk_LargeComputeB - Large computation with pointer params */
 
 void FUN_00a8ea10(int *param_1,undefined4 *param_2,int *param_3,undefined4 param_4)
 
@@ -16709,7 +16808,7 @@ void FUN_00a8ea10(int *param_1,undefined4 *param_2,int *param_3,undefined4 param
       if ((int)pfStack_228 < (int)pfVar11) {
         pfVar12 = pfVar11;
       }
-      FUN_00a4dbe0(&local_51c,pfVar12,0xc);
+      Buffer_ReallocWithCopy(&local_51c,pfVar12,0xc);
     }
     local_518 = pfStack_228;
     piStack_494 = piStack_44c;
@@ -16801,10 +16900,10 @@ void FUN_00a8ea10(int *param_1,undefined4 *param_2,int *param_3,undefined4 param
     if ((int)uVar17 < (int)local_518) {
       if (-1 < unaff_EBX[5]) {
         TlsGetValue(DAT_0195b754);
-        FUN_00a49ce0(unaff_EBX[3],uVar17 * 0xc,0x15);
+        Pool_FreeBlock(unaff_EBX[3],uVar17 * 0xc,0x15);
       }
       TlsGetValue(DAT_0195b754);
-      iVar26 = FUN_00a49c70((int)local_518 * 0xc,0x15);
+      iVar26 = Alloc_FreeSized((int)local_518 * 0xc,0x15);
       unaff_EBX[3] = iVar26;
       unaff_EBX[5] = unaff_EBX[5] & 0x40000000U | (uint)local_518;
     }
@@ -16832,7 +16931,7 @@ void FUN_00a8ea10(int *param_1,undefined4 *param_2,int *param_3,undefined4 param
     if (-1 < (int)fStack_514) {
       uVar17 = (uint)fStack_514 & 0x3fffffff;
       TlsGetValue(DAT_0195b754);
-      FUN_00a49ce0(local_51c,uVar17 * 0xc,0x15);
+      Pool_FreeBlock(local_51c,uVar17 * 0xc,0x15);
       iVar26 = iStack_224;
     }
   }
@@ -16902,7 +17001,7 @@ LAB_00a8f602:
               if ((int)piStack_494 < (int)piVar1) {
                 piVar15 = piVar1;
               }
-              FUN_00a4dbe0(piVar10,piVar15,0xc);
+              Buffer_ReallocWithCopy(piVar10,piVar15,0xc);
             }
             iVar5 = iVar26 * 0xc;
             iVar18 = iVar5 + *piVar10;
@@ -16957,7 +17056,7 @@ LAB_00a8f602:
 joined_r0x00a8fce9:
   if (-1 < iVar26) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(pfStack_22c,iVar26 * 4,0x15);
+    Pool_FreeBlock(pfStack_22c,iVar26 * 4,0x15);
   }
   return;
 }
@@ -16976,7 +17075,7 @@ void hkBaseObject::ctor_dtor(void)
   uVar1 = in_ECX[5];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
+    Pool_FreeBlock(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
   }
   *in_ECX = vftable;
   return;
@@ -16996,12 +17095,12 @@ void hkSymmetricAgent<hkBvTreeAgent>::vf00(byte param_1)
   uVar1 = in_ECX[5];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
+    Pool_FreeBlock(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
   }
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -17245,9 +17344,11 @@ void Havok::hk_00a90180(void)
 
 
 
-// 00a902e0  FUN_00a902e0
+// 00a902e0  Obj_SetFlag1ce2
 
-void FUN_00a902e0(undefined1 param_1)
+/* AI name (med): stores byte into field 0x1ce2 */
+
+void Obj_SetFlag1ce2(undefined1 param_1)
 
 {
   int in_ECX;
@@ -17258,9 +17359,11 @@ void FUN_00a902e0(undefined1 param_1)
 
 
 
-// 00a902f0  FUN_00a902f0
+// 00a902f0  Table_SwapRefSlots
 
-void FUN_00a902f0(int param_1,int param_2,int param_3)
+/* AI name (med): swaps refcounted pointers between two table slots */
+
+void Table_SwapRefSlots(int param_1,int param_2,int param_3)
 
 {
   int *piVar1;
@@ -17358,10 +17461,13 @@ void hkCollisionDispatcher::vf01(int *param_1)
 
 
 
-// 00a904b0  FUN_00a904b0
+// 00a904b0  Collision_FillAgentTable_00a904b0
 
-void FUN_00a904b0(int param_1,undefined4 param_2,int param_3,int param_4,undefined4 param_5,
-                 undefined4 param_6,int param_7,int param_8)
+/* AI name (high): fills collision agent table; override warning string */
+
+void Collision_FillAgentTable_00a904b0
+               (int param_1,undefined4 param_2,int param_3,int param_4,undefined4 param_5,
+               undefined4 param_6,int param_7,int param_8)
 
 {
   undefined4 *puVar1;
@@ -17387,10 +17493,12 @@ void FUN_00a904b0(int param_1,undefined4 param_2,int param_3,int param_4,undefin
     do {
       puVar1 = (undefined4 *)(*(int *)(in_ECX + 0x1ce4) + local_420 * 8);
       if (*(int *)(*(int *)(in_ECX + 0x1ce4) + 4 + local_420 * 8) == param_3) {
-        FUN_00a904b0(param_1,param_2,*puVar1,param_4,param_5,param_6,param_7,param_8 + 1);
+        Collision_FillAgentTable_00a904b0
+                  (param_1,param_2,*puVar1,param_4,param_5,param_6,param_7,param_8 + 1);
       }
       if (puVar1[1] == param_4) {
-        FUN_00a904b0(param_1,param_2,param_3,*puVar1,param_5,param_6,param_7,param_8 + 1);
+        Collision_FillAgentTable_00a904b0
+                  (param_1,param_2,param_3,*puVar1,param_5,param_6,param_7,param_8 + 1);
       }
       local_420 = local_420 + 1;
     } while (local_420 < *(int *)(in_ECX + 0x1ce8));
@@ -17422,10 +17530,10 @@ void FUN_00a904b0(int param_1,undefined4 param_2,int param_3,int param_4,undefin
           *(undefined1 *)(local_408 + local_420) = (undefined1)param_2;
           if (param_7 != 0) {
             if ((*(char *)(in_ECX + 0x1ce2) != '\0') && (pcVar7[1] < local_41c)) {
-              uVar2 = FUN_00a940b0((int)pcVar7[-1]);
-              uVar3 = FUN_00a940b0((int)*pcVar7);
-              uVar4 = FUN_00a940b0(param_3);
-              uVar5 = FUN_00a940b0(param_4);
+              uVar2 = Debug_HavokShapeTypeName((int)pcVar7[-1]);
+              uVar3 = Debug_HavokShapeTypeName((int)*pcVar7);
+              uVar4 = Debug_HavokShapeTypeName(param_3);
+              uVar5 = Debug_HavokShapeTypeName(param_4);
               w__vsnprintf(local_400,1000,
                            "Agent handling types <%s-%s> would override more specialized agent <%s-%s>\nMaybe the order of registering your collision agent is wrong, make sure you register your alternate type agents first"
                            ,uVar4,uVar5,uVar2,uVar3);
@@ -17449,6 +17557,8 @@ void FUN_00a904b0(int param_1,undefined4 param_2,int param_3,int param_4,undefin
 
 
 // 00a90720  FUN_00a90720
+
+/* AI guess (low): Graph_PropagateFlagMask - Recursively ORs flag masks along linked nodes */
 
 void FUN_00a90720(int param_1,int param_2,int param_3)
 
@@ -17655,16 +17765,16 @@ void Havok::hk_00a90f50(void)
   iVar1 = *(int *)(in_ECX + 0x1cf0);
   if (iVar1 != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49f00(iVar1);
+    Heap_FreeWithPoison(iVar1);
     uVar2 = *(undefined4 *)(in_ECX + 0x1cf4);
     TlsGetValue(DAT_0195b754);
-    FUN_00a49f00(uVar2);
+    Heap_FreeWithPoison(uVar2);
     uVar2 = *(undefined4 *)(in_ECX + 0x1cf8);
     TlsGetValue(DAT_0195b754);
-    FUN_00a49f00(uVar2);
+    Heap_FreeWithPoison(uVar2);
     uVar2 = *(undefined4 *)(in_ECX + 0x1cfc);
     TlsGetValue(DAT_0195b754);
-    FUN_00a49f00(uVar2);
+    Heap_FreeWithPoison(uVar2);
     *(undefined4 *)(in_ECX + 0x1cf0) = 0;
     *(undefined4 *)(in_ECX + 0x1cf4) = 0;
     *(undefined4 *)(in_ECX + 0x1cf8) = 0;
@@ -17676,6 +17786,8 @@ void Havok::hk_00a90f50(void)
 
 
 // 00a90fe0  FUN_00a90fe0
+
+/* AI guess (low): Physics_AddCollectorEntries - Registers collector entries at fixed offsets */
 
 void FUN_00a90fe0(undefined4 *param_1,undefined4 param_2,undefined4 param_3)
 
@@ -17690,14 +17802,18 @@ void FUN_00a90fe0(undefined4 *param_1,undefined4 param_2,undefined4 param_3)
   *(undefined4 *)(iVar1 + 8) = param_1[2];
   *(undefined4 *)(iVar1 + 0xc) = param_1[3];
   *(undefined4 *)(iVar1 + 0x10) = param_1[4];
-  FUN_00a904b0(in_ECX + 0xea0,1,param_2,param_3,param_2,param_3,*(undefined4 *)(in_ECX + 0x1cf8),0);
-  FUN_00a904b0(in_ECX + 0x194,*(undefined4 *)(in_ECX + 400),param_2,param_3,param_2,param_3,
-               *(undefined4 *)(in_ECX + 0x1cf0),0);
+  Collision_FillAgentTable_00a904b0
+            (in_ECX + 0xea0,1,param_2,param_3,param_2,param_3,*(undefined4 *)(in_ECX + 0x1cf8),0);
+  Collision_FillAgentTable_00a904b0
+            (in_ECX + 0x194,*(undefined4 *)(in_ECX + 400),param_2,param_3,param_2,param_3,
+             *(undefined4 *)(in_ECX + 0x1cf0),0);
   if (*(char *)((int)param_1 + 0x11) != '\0') {
-    FUN_00a904b0(in_ECX + 0x12a0,1,param_2,param_3,param_2,param_3,*(undefined4 *)(in_ECX + 0x1cfc),
-                 0);
-    FUN_00a904b0(in_ECX + 0x594,*(undefined4 *)(in_ECX + 400),param_2,param_3,param_2,param_3,
-                 *(undefined4 *)(in_ECX + 0x1cf4),0);
+    Collision_FillAgentTable_00a904b0
+              (in_ECX + 0x12a0,1,param_2,param_3,param_2,param_3,*(undefined4 *)(in_ECX + 0x1cfc),0)
+    ;
+    Collision_FillAgentTable_00a904b0
+              (in_ECX + 0x594,*(undefined4 *)(in_ECX + 400),param_2,param_3,param_2,param_3,
+               *(undefined4 *)(in_ECX + 0x1cf4),0);
   }
   *(int *)(in_ECX + 400) = *(int *)(in_ECX + 400) + 1;
   return;
@@ -17705,9 +17821,11 @@ void FUN_00a90fe0(undefined4 *param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00a910c0  FUN_00a910c0
+// 00a910c0  Havok_RecordContactPair
 
-void FUN_00a910c0(undefined4 *param_1,int param_2,int param_3)
+/* AI name (med): records contact pair into buffer */
+
+void Havok_RecordContactPair(undefined4 *param_1,int param_2,int param_3)
 
 {
   int in_ECX;
@@ -17736,11 +17854,13 @@ void FUN_00a910c0(undefined4 *param_1,int param_2,int param_3)
       puVar2 = puVar2 + 1;
       puVar3 = puVar3 + 1;
     }
-    FUN_00a904b0(in_ECX + 0xea0,*(undefined4 *)(in_ECX + 0xe94),param_3,param_2,param_3,param_2,
-                 *(undefined4 *)(in_ECX + 0x1cf8),0);
+    Collision_FillAgentTable_00a904b0
+              (in_ECX + 0xea0,*(undefined4 *)(in_ECX + 0xe94),param_3,param_2,param_3,param_2,
+               *(undefined4 *)(in_ECX + 0x1cf8),0);
     if (local_24 != '\0') {
-      FUN_00a904b0(in_ECX + 0x12a0,*(undefined4 *)(in_ECX + 0xe94),param_3,param_2,param_3,param_2,
-                   *(undefined4 *)(in_ECX + 0x1cfc),0);
+      Collision_FillAgentTable_00a904b0
+                (in_ECX + 0x12a0,*(undefined4 *)(in_ECX + 0xe94),param_3,param_2,param_3,param_2,
+                 *(undefined4 *)(in_ECX + 0x1cfc),0);
     }
     *(int *)(in_ECX + 0xe94) = *(int *)(in_ECX + 0xe94) + 1;
     local_20 = 1;
@@ -17752,11 +17872,13 @@ void FUN_00a910c0(undefined4 *param_1,int param_2,int param_3)
     puVar2 = puVar2 + 1;
     puVar3 = puVar3 + 1;
   }
-  FUN_00a904b0(in_ECX + 0xea0,*(undefined4 *)(in_ECX + 0xe94),param_2,param_3,param_2,param_3,
-               *(undefined4 *)(in_ECX + 0x1cf8),0);
+  Collision_FillAgentTable_00a904b0
+            (in_ECX + 0xea0,*(undefined4 *)(in_ECX + 0xe94),param_2,param_3,param_2,param_3,
+             *(undefined4 *)(in_ECX + 0x1cf8),0);
   if (local_24 != '\0') {
-    FUN_00a904b0(in_ECX + 0x12a0,*(undefined4 *)(in_ECX + 0xe94),param_2,param_3,param_2,param_3,
-                 *(undefined4 *)(in_ECX + 0x1cfc),0);
+    Collision_FillAgentTable_00a904b0
+              (in_ECX + 0x12a0,*(undefined4 *)(in_ECX + 0xe94),param_2,param_3,param_2,param_3,
+               *(undefined4 *)(in_ECX + 0x1cfc),0);
   }
   *(int *)(in_ECX + 0xe94) = *(int *)(in_ECX + 0xe94) + 1;
   return;
@@ -17764,9 +17886,11 @@ void FUN_00a910c0(undefined4 *param_1,int param_2,int param_3)
 
 
 
-// 00a91220  FUN_00a91220
+// 00a91220  List_UpsertPairUnique
 
-void FUN_00a91220(int param_1,int param_2)
+/* AI name (med): removes existing pair, appends new */
+
+void List_UpsertPairUnique(int param_1,int param_2)
 
 {
   undefined4 *puVar1;
@@ -17797,7 +17921,7 @@ void FUN_00a91220(int param_1,int param_2)
   }
   FUN_00a90720(param_1,param_2,0);
   if (*(uint *)(in_ECX + 0x1ce8) == (*(uint *)(in_ECX + 0x1cec) & 0x3fffffff)) {
-    FUN_00a4dc60((int *)(in_ECX + 0x1ce4),8);
+    Buffer_GrowDoubleCopy((int *)(in_ECX + 0x1ce4),8);
   }
   piVar2 = (int *)(*(int *)(in_ECX + 0x1ce4) + *(int *)(in_ECX + 0x1ce8) * 8);
   *(int *)(in_ECX + 0x1ce8) = *(int *)(in_ECX + 0x1ce8) + 1;
@@ -17914,7 +18038,7 @@ void hkBaseObject::ctor_dtor(void)
   iVar3 = in_ECX[0x73b];
   if (-1 < iVar3) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[0x739],iVar3 * 8,0x15);
+    Pool_FreeBlock(in_ECX[0x739],iVar3 * 8,0x15);
   }
   *in_ECX = vftable;
   return;
@@ -17922,16 +18046,18 @@ void hkBaseObject::ctor_dtor(void)
 
 
 
-// 00a91560  FUN_00a91560
+// 00a91560  Vector8_Append
 
-int FUN_00a91560(void)
+/* AI name (med): Appends eight-byte element, returns pointer */
+
+int Vector8_Append(void)
 
 {
   int iVar1;
   int *in_ECX;
   
   if (in_ECX[1] == (in_ECX[2] & 0x3fffffffU)) {
-    FUN_00a4dc60();
+    Buffer_GrowDoubleCopy();
   }
   iVar1 = in_ECX[1];
   in_ECX[1] = iVar1 + 1;
@@ -17950,7 +18076,7 @@ void hkCollisionDispatcher::vf00(byte param_1)
   hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
   }
   return;
 }
@@ -18518,7 +18644,7 @@ hkMultiSphereAgent::ctor_dtor(int *param_1,int *param_2,int *param_3,undefined4 
     if (iVar8 <= iVar6) {
       iVar8 = iVar6;
     }
-    FUN_00a4dbe0(piVar1,iVar8,8);
+    Buffer_ReallocWithCopy(piVar1,iVar8,8);
   }
   hkSphereShape::ctor_dtor(0);
   Havok::hk_00a88c20(param_1[2]);
@@ -18571,9 +18697,11 @@ hkMultiSphereAgent::ctor_dtor(int *param_1,int *param_2,int *param_3,undefined4 
 
 
 
-// 00a924e0  FUN_00a924e0
+// 00a924e0  Havok_InitFlipCollectors
 
-void FUN_00a924e0(void)
+/* AI name (med): Registers Havok flip collector function table */
+
+void Havok_InitFlipCollectors(void)
 
 {
   undefined1 *local_14;
@@ -18718,7 +18846,7 @@ void hkBaseObject::ctor_dtor(void)
   iVar1 = in_ECX[5];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],iVar1 * 8,0x15);
+    Pool_FreeBlock(in_ECX[3],iVar1 * 8,0x15);
   }
   *in_ECX = vftable;
   return;
@@ -18737,7 +18865,7 @@ void hkBaseObject::ctor_dtor(void)
   iVar1 = in_ECX[5];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],iVar1 * 8,0x15);
+    Pool_FreeBlock(in_ECX[3],iVar1 * 8,0x15);
   }
   *in_ECX = vftable;
   return;
@@ -18867,12 +18995,12 @@ void hkSymmetricAgentLinearCast<hkMultiSphereAgent>::vf00(byte param_1)
   iVar1 = in_ECX[5];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],iVar1 * 8,0x15);
+    Pool_FreeBlock(in_ECX[3],iVar1 * 8,0x15);
   }
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -18890,12 +19018,12 @@ void hkMultiSphereAgent::vf00(byte param_1)
   iVar1 = in_ECX[5];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],iVar1 * 8,0x15);
+    Pool_FreeBlock(in_ECX[3],iVar1 * 8,0x15);
   }
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -18981,7 +19109,7 @@ void hkBaseObject::ctor_dtor(void)
   iVar1 = in_ECX[5];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],iVar1 * 8,0x15);
+    Pool_FreeBlock(in_ECX[3],iVar1 * 8,0x15);
   }
   *in_ECX = vftable;
   return;
@@ -19000,12 +19128,12 @@ void hkSymmetricAgent<hkMultiSphereAgent>::vf00(byte param_1)
   iVar1 = in_ECX[5];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],iVar1 * 8,0x15);
+    Pool_FreeBlock(in_ECX[3],iVar1 * 8,0x15);
   }
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -19644,9 +19772,11 @@ void Havok::hk_00a93850(int *param_1,int *param_2,int *param_3,undefined4 param_
 
 
 
-// 00a93970  FUN_00a93970
+// 00a93970  Physics_RegisterFlipCollectors
 
-void FUN_00a93970(void)
+/* AI name (med): Registers Havok symmetric flip collector function tables */
+
+void Physics_RegisterFlipCollectors(void)
 
 {
   undefined1 *local_14;
@@ -19685,7 +19815,7 @@ void hkBvAgent::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -19920,7 +20050,7 @@ void hkSymmetricAgentLinearCast<hkBvAgent>::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -20005,43 +20135,47 @@ void hkSymmetricAgent<hkBvAgent>::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
 
 
 
-// 00a93fe0  FUN_00a93fe0
+// 00a93fe0  Havok_RegisterAgentPairs
 
-void FUN_00a93fe0(void)
+/* AI name (med): registers a list of agent type pairs */
+
+void Havok_RegisterAgentPairs(void)
 
 {
-  FUN_00a91220(3,1);
-  FUN_00a91220(5,1);
-  FUN_00a91220(6,1);
-  FUN_00a91220(7,1);
-  FUN_00a91220(4,1);
-  FUN_00a91220(8,1);
-  FUN_00a91220(9,1);
-  FUN_00a91220(0xc,1);
-  FUN_00a91220(0xd,1);
-  FUN_00a91220(0xf,1);
-  FUN_00a91220(0x12,2);
-  FUN_00a91220(10,2);
-  FUN_00a91220(0x1b,0x13);
-  FUN_00a91220(0xb,0x13);
-  FUN_00a91220(1,0x18);
-  FUN_00a91220(0x1a,0x15);
-  FUN_00a91220(0x16,0x15);
+  List_UpsertPairUnique(3,1);
+  List_UpsertPairUnique(5,1);
+  List_UpsertPairUnique(6,1);
+  List_UpsertPairUnique(7,1);
+  List_UpsertPairUnique(4,1);
+  List_UpsertPairUnique(8,1);
+  List_UpsertPairUnique(9,1);
+  List_UpsertPairUnique(0xc,1);
+  List_UpsertPairUnique(0xd,1);
+  List_UpsertPairUnique(0xf,1);
+  List_UpsertPairUnique(0x12,2);
+  List_UpsertPairUnique(10,2);
+  List_UpsertPairUnique(0x1b,0x13);
+  List_UpsertPairUnique(0xb,0x13);
+  List_UpsertPairUnique(1,0x18);
+  List_UpsertPairUnique(0x1a,0x15);
+  List_UpsertPairUnique(0x16,0x15);
   return;
 }
 
 
 
-// 00a940b0  FUN_00a940b0
+// 00a940b0  Debug_HavokShapeTypeName
 
-char * FUN_00a940b0(undefined4 param_1)
+/* AI name (high): maps Havok shape type id to name string */
+
+char * Debug_HavokShapeTypeName(undefined4 param_1)
 
 {
   switch(param_1) {
@@ -20550,6 +20684,8 @@ void hkSimpleClosestContactCollector::ctor_dtor
 
 // 00a94ca0  FUN_00a94ca0
 
+/* AI guess (low): Str_ScanPrefixLoop - Loops over characters of parameter string, cut body */
+
 void FUN_00a94ca0(undefined1 *param_1,char *param_2)
 
 {
@@ -20575,6 +20711,8 @@ void FUN_00a94ca0(undefined1 *param_1,char *param_2)
 
 // 00a94ce0  FUN_00a94ce0
 
+/* AI guess (low): Struct_ResetShortFields - Zeroes short and byte fields of struct */
+
 void FUN_00a94ce0(void)
 
 {
@@ -20596,9 +20734,11 @@ void FUN_00a94ce0(void)
 
 
 
-// 00a94d10  FUN_00a94d10
+// 00a94d10  Havok_PushSlotIfFree
 
-uint FUN_00a94d10(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
+/* AI name (med): appends entry to eight-slot array if space */
+
+uint Havok_PushSlotIfFree(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
 
 {
   byte bVar1;
@@ -20625,6 +20765,8 @@ uint FUN_00a94d10(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
 
 // 00a94d60  FUN_00a94d60
 
+/* AI guess (low): Unk_Leaf_00a94d60 - Small leaf, no callees or strings */
+
 void FUN_00a94d60(int param_1)
 
 {
@@ -20646,7 +20788,7 @@ void hkPredGskfAgent::vf06(undefined4 param_1)
 {
   undefined4 *in_ECX;
   
-  FUN_00b0d1b0(in_ECX + 0xc,in_ECX[2],param_1);
+  Slots_ReleaseAllEntries(in_ECX + 0xc,in_ECX[2],param_1);
   (**(code **)*in_ECX)(1);
   return;
 }
@@ -20758,13 +20900,13 @@ hkGskfAgent::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 param_3,
   
   if (param_4 == 0) {
     TlsGetValue(DAT_0195b754);
-    iVar2 = FUN_00a49c70(0x30,0x1d);
+    iVar2 = Alloc_FreeSized(0x30,0x1d);
     *(undefined2 *)(iVar2 + 4) = 0x30;
     puVar1 = (undefined4 *)hkGskBaseAgent::ctor_dtor(param_1,param_2,0);
     return puVar1;
   }
   TlsGetValue(DAT_0195b754);
-  puVar1 = (undefined4 *)FUN_00a49c70(0x80,0x1d);
+  puVar1 = (undefined4 *)Alloc_FreeSized(0x80,0x1d);
   *(undefined2 *)(puVar1 + 1) = 0x80;
   hkGskBaseAgent::ctor_dtor(param_1,param_2,param_4);
   *puVar1 = vftable;
@@ -20774,9 +20916,11 @@ hkGskfAgent::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 param_3,
 
 
 
-// 00a94f30  FUN_00a94f30
+// 00a94f30  Havok_RegisterCollisionAgents
 
-void FUN_00a94f30(void)
+/* AI name (high): Registers Havok collision agent and collector callbacks */
+
+void Havok_RegisterCollisionAgents(void)
 
 {
   code *local_14;
@@ -20903,7 +21047,7 @@ void hkGskfAgent::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -21376,6 +21520,8 @@ void Havok::hk_00a95860(int *param_1,int *param_2,int param_3,int *param_4)
 
 // 00a95c30  FUN_00a95c30
 
+/* AI guess (low): Unk_Calls_B3D020 - Long body, several helpers */
+
 void FUN_00a95c30(undefined1 *param_1,int *param_2,int *param_3,int param_4,float *param_5)
 
 {
@@ -21548,7 +21694,7 @@ void hkGskBaseAgent::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -21556,6 +21702,8 @@ void hkGskBaseAgent::vf00(byte param_1)
 
 
 // 00a96050  FUN_00a96050
+
+/* AI guess (low): Phys_ComputeContactResponse - Computes contact and transform response for pair */
 
 void FUN_00a96050(undefined1 *param_1,int *param_2,int *param_3,int param_4,float *param_5)
 
@@ -21645,6 +21793,9 @@ void FUN_00a96050(undefined1 *param_1,int *param_2,int *param_3,int param_4,floa
 
 // 00a962e0  FUN_00a962e0
 
+/* AI guess (low): Havok_ProcessContactPair - Calls Havok pair helpers, computes contact depth and
+   normal */
+
 void FUN_00a962e0(undefined1 *param_1,int *param_2,undefined4 *param_3,float *param_4,int param_5,
                  int param_6,float *param_7)
 
@@ -21717,6 +21868,8 @@ void hkFlagCdBodyPairCollector::vf01(void)
 
 // 00a96520  FUN_00a96520
 
+/* AI guess (low): Unk_Leaf_00a96520 - Small leaf, no callees or strings */
+
 undefined ** FUN_00a96520(void)
 
 {
@@ -21785,7 +21938,7 @@ void hkNullAgent::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
   }
   return;
 }
@@ -21824,15 +21977,17 @@ void Havok::hk_00a96790(void)
   local_24 = &LAB_00a96640;
   local_20 = &LAB_00a96660;
   local_14 = 1;
-  FUN_00a910c0(&local_40,0xffffffff,0xffffffff);
+  Havok_RecordContactPair(&local_40,0xffffffff,0xffffffff);
   return;
 }
 
 
 
-// 00a968a0  FUN_00a968a0
+// 00a968a0  Config_SetDeactivationFrames
 
-void FUN_00a968a0(undefined4 param_1,undefined4 param_2)
+/* AI name (med): Sets deactivationNumInactiveFrames config value */
+
+void Config_SetDeactivationFrames(undefined4 param_1,undefined4 param_2)
 
 {
   byte bVar1;
@@ -21862,9 +22017,11 @@ void FUN_00a968a0(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00a96af0  FUN_00a96af0
+// 00a96af0  Anim_ReadAttributes
 
-void FUN_00a96af0(undefined4 param_1,undefined4 param_2)
+/* AI name (high): reads "filename", "animationName", "flags" attributes */
+
+void Anim_ReadAttributes(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -21874,8 +22031,8 @@ void FUN_00a96af0(undefined4 param_1,undefined4 param_2)
   
   FUN_00bd9080(param_1,"filename");
   FUN_00bd9080(param_2,"animationName");
-  puVar1 = (undefined4 *)FUN_00bd9120(0);
-  puVar2 = (undefined4 *)FUN_00bd9120(0);
+  puVar1 = (undefined4 *)Index_GetDwordPtr(0);
+  puVar2 = (undefined4 *)Index_GetDwordPtr(0);
   *puVar2 = *puVar1;
   FUN_00bd9080(param_1,"continueMotionAtEnd");
   FUN_00bd9080(param_2,"flags");
@@ -21889,9 +22046,11 @@ void FUN_00a96af0(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00a96b80  FUN_00a96b80
+// 00a96b80  Serialize_GainParams
 
-void FUN_00a96b80(undefined4 param_1,undefined4 param_2)
+/* AI name (high): Serializes ascendingGain and descendingGain fields */
+
+void Serialize_GainParams(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -21914,6 +22073,8 @@ void FUN_00a96b80(undefined4 param_1,undefined4 param_2)
 
 // 00a96c10  FUN_00a96c10
 
+/* AI guess (low): Vec_Pair_ForwardCompare - reads two value pairs then forwards to helper */
+
 void FUN_00a96c10(undefined4 param_1)
 
 {
@@ -21933,15 +22094,17 @@ void FUN_00a96c10(undefined4 param_1)
   local_18 = *puVar1;
   iVar2 = FUN_00bd92a0(local_8);
   local_14 = *(undefined4 *)(iVar2 + 4);
-  FUN_00a96b80(&local_10,&local_18,param_1);
+  Serialize_GainParams(&local_10,&local_18,param_1);
   return;
 }
 
 
 
-// 00a96d20  FUN_00a96d20
+// 00a96d20  Audio_CopyControlDataGains
 
-void FUN_00a96d20(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+/* AI name (high): copies controlData gains values by string keys */
+
+void Audio_CopyControlDataGains(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 *puVar1;
@@ -21970,9 +22133,11 @@ void FUN_00a96d20(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00a97100  FUN_00a97100
+// 00a97100  Anim_BuildBoneBitmask
 
-void FUN_00a97100(undefined4 param_1,undefined4 param_2)
+/* AI name (high): lowerBodyBones, keyframedBones strings */
+
+void Anim_BuildBoneBitmask(undefined4 param_1,undefined4 param_2)
 
 {
   uint *puVar1;
@@ -21994,7 +22159,7 @@ void FUN_00a97100(undefined4 param_1,undefined4 param_2)
       sVar2 = *(short *)(*piVar4 + iVar7 * 2);
       iVar6 = (int)sVar2;
       if ((int)(piVar5[2] & 0x7fffffffU) <= iVar6) {
-        FUN_00bd9350(iVar6 + 1,0);
+        Bitset_ResizeAndFill(iVar6 + 1,0);
       }
       puVar1 = (uint *)(*piVar5 + (iVar6 >> 5) * 4);
       iVar7 = iVar7 + 1;
@@ -22006,9 +22171,11 @@ void FUN_00a97100(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00a971a0  FUN_00a971a0
+// 00a971a0  Anim_MarkKeyframedBones
 
-void FUN_00a971a0(undefined4 param_1,undefined4 param_2)
+/* AI name (high): Marks keyframedBones bits from source bone list */
+
+void Anim_MarkKeyframedBones(undefined4 param_1,undefined4 param_2)
 
 {
   uint *puVar1;
@@ -22028,7 +22195,7 @@ void FUN_00a971a0(undefined4 param_1,undefined4 param_2)
     do {
       iVar3 = *(int *)(*piVar4 + iVar6 * 4);
       if ((int)(piVar5[2] & 0x7fffffffU) <= iVar3) {
-        FUN_00bd9350(iVar3 + 1,0);
+        Bitset_ResizeAndFill(iVar3 + 1,0);
       }
       puVar1 = (uint *)(*piVar5 + (iVar3 >> 5) * 4);
       iVar6 = iVar6 + 1;
@@ -22040,9 +22207,11 @@ void FUN_00a971a0(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00a97240  FUN_00a97240
+// 00a97240  Havok_SerializeAttributeMap
 
-void FUN_00a97240(undefined4 param_1,undefined4 param_2)
+/* AI name (med): Writes attributes and assignments into Havok archive */
+
+void Havok_SerializeAttributeMap(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 uVar1;
@@ -22073,7 +22242,7 @@ void FUN_00a97240(undefined4 param_1,undefined4 param_2)
       uVar3 = *(undefined4 *)(*piVar7 + iVar9 * 4);
       uVar1 = *(undefined4 *)(*piVar6 + iVar9 * 4);
       if (piVar8[1] == (piVar8[2] & 0x3fffffffU)) {
-        FUN_00a4dc60(piVar8,8);
+        Buffer_GrowDoubleCopy(piVar8,8);
       }
       iVar4 = piVar8[1];
       iVar5 = *piVar8;
@@ -22088,9 +22257,11 @@ void FUN_00a97240(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00a97320  FUN_00a97320
+// 00a97320  Vec_AppendTwoShorts
 
-void FUN_00a97320(undefined4 param_1)
+/* AI name (med): appends two 16-bit values to vector */
+
+void Vec_AppendTwoShorts(undefined4 param_1)
 
 {
   undefined4 in_EAX;
@@ -22108,12 +22279,12 @@ void FUN_00a97320(undefined4 param_1)
     piVar2[2] = -0x80000000;
   }
   if (piVar2[1] == (piVar2[2] & 0x3fffffffU)) {
-    FUN_00a4dc60(piVar2,2);
+    Buffer_GrowDoubleCopy(piVar2,2);
   }
   *(undefined2 *)(*piVar2 + piVar2[1] * 2) = *puVar1;
   piVar2[1] = piVar2[1] + 1;
   if (piVar2[1] == (piVar2[2] & 0x3fffffffU)) {
-    FUN_00a4dc60(piVar2,2);
+    Buffer_GrowDoubleCopy(piVar2,2);
   }
   *(undefined2 *)(*piVar2 + piVar2[1] * 2) = puVar1[1];
   piVar2[1] = piVar2[1] + 1;
@@ -22124,22 +22295,26 @@ void FUN_00a97320(undefined4 param_1)
 
 // 00a973d0  FUN_00a973d0
 
+/* AI guess (low): Unk_RepeatCall7 - calls one helper seven times */
+
 void FUN_00a973d0(undefined4 param_1,undefined4 param_2)
 
 {
-  FUN_00a97320(param_2);
-  FUN_00a97320(param_2);
-  FUN_00a97320(param_2);
-  FUN_00a97320(param_2);
-  FUN_00a97320(param_2);
-  FUN_00a97320(param_2);
-  FUN_00a97320(param_2);
+  Vec_AppendTwoShorts(param_2);
+  Vec_AppendTwoShorts(param_2);
+  Vec_AppendTwoShorts(param_2);
+  Vec_AppendTwoShorts(param_2);
+  Vec_AppendTwoShorts(param_2);
+  Vec_AppendTwoShorts(param_2);
+  Vec_AppendTwoShorts(param_2);
   return;
 }
 
 
 
 // 00a97440  FUN_00a97440
+
+/* AI guess (low): Anim_ProcessKeyPairs - Reads two key pairs and calls helper */
 
 void FUN_00a97440(undefined4 param_1)
 
@@ -22166,9 +22341,11 @@ void FUN_00a97440(undefined4 param_1)
 
 
 
-// 00a974b0  FUN_00a974b0
+// 00a974b0  Anim_SerializeBoneInfo
 
-void FUN_00a974b0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+/* AI name (med): Serializes animationBoneInfo and ragdollBoneInfo fields */
+
+void Anim_SerializeBoneInfo(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 uVar1;
@@ -22185,9 +22362,11 @@ void FUN_00a974b0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00a975a0  FUN_00a975a0
+// 00a975a0  Vec8_PushBack
 
-void FUN_00a975a0(undefined4 *param_1)
+/* AI name (med): Appends two-dword element to vector */
+
+void Vec8_PushBack(undefined4 *param_1)
 
 {
   int iVar1;
@@ -22195,7 +22374,7 @@ void FUN_00a975a0(undefined4 *param_1)
   int *in_ECX;
   
   if (in_ECX[1] == (in_ECX[2] & 0x3fffffffU)) {
-    FUN_00a4dc60();
+    Buffer_GrowDoubleCopy();
   }
   iVar1 = in_ECX[1];
   iVar2 = *in_ECX;
@@ -22207,9 +22386,11 @@ void FUN_00a975a0(undefined4 *param_1)
 
 
 
-// 00a976e0  FUN_00a976e0
+// 00a976e0  Loop_ForEachPairCallback
 
-void FUN_00a976e0(undefined4 param_1,code *param_2)
+/* AI name (med): loops two arrays with callback */
+
+void Loop_ForEachPairCallback(undefined4 param_1,code *param_2)
 
 {
   int *piVar1;
@@ -22233,8 +22414,8 @@ void FUN_00a976e0(undefined4 param_1,code *param_2)
   local_18 = 0;
   iVar3 = FUN_00bd92a0(local_20);
   local_14 = *(undefined4 *)(iVar3 + 4);
-  iVar3 = FUN_00a4c5a0();
-  local_20[0] = FUN_00a4c5a0();
+  iVar3 = Get_Field0x08();
+  local_20[0] = Get_Field0x08();
   iVar5 = 0;
   if (0 < piVar1[1]) {
     local_2c = 0;
@@ -22252,9 +22433,11 @@ void FUN_00a976e0(undefined4 param_1,code *param_2)
 
 
 
-// 00a977b0  FUN_00a977b0
+// 00a977b0  Physics_WriteSubpartsSerialize
 
-void FUN_00a977b0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+/* AI name (med): Writes triangles and shapes subparts attributes */
+
+void Physics_WriteSubpartsSerialize(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 uVar1;
@@ -22264,19 +22447,21 @@ void FUN_00a977b0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
   uVar1 = param_3;
   FUN_00bd9080(param_2,"trianglesSubparts");
   FUN_00bd9080(param_1,"trianglesSubparts");
-  FUN_00a976e0(uVar1,puVar2);
+  Loop_ForEachPairCallback(uVar1,puVar2);
   puVar2 = &LAB_00a975e0;
   FUN_00bd9080(param_2,"shapesSubparts");
   FUN_00bd9080(param_1,"shapesSubparts");
-  FUN_00a976e0(param_3,puVar2);
+  Loop_ForEachPairCallback(param_3,puVar2);
   return;
 }
 
 
 
-// 00a979f0  FUN_00a979f0
+// 00a979f0  Anim_BindInterleavedAnimation
 
-void FUN_00a979f0(undefined4 param_1,undefined4 param_2)
+/* AI name (high): references HK_INTERLEAVED_ANIMATION string */
+
+void Anim_BindInterleavedAnimation(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -22287,15 +22472,15 @@ void FUN_00a979f0(undefined4 param_1,undefined4 param_2)
   undefined4 local_18;
   undefined4 local_14;
   
-  FUN_00bd9280(param_2);
-  FUN_00bd9280(param_2);
-  FUN_00bd90c0(local_20,local_1c,&DAT_00fc896c);
+  Vec2_Assign(param_2);
+  Vec2_Assign(param_2);
+  Symbol_LookupStringOffset(local_20,local_1c,&DAT_00fc896c);
   puVar1 = &local_24;
   pcVar2 = "HK_INTERLEAVED_ANIMATION";
   FUN_00bd9210("HK_INTERLEAVED_ANIMATION",puVar1);
   FUN_00a50050();
   FUN_00a511c0(pcVar2,puVar1);
-  FUN_00bd90c0(local_18,local_14,&DAT_00fc896c);
+  Symbol_LookupStringOffset(local_18,local_14,&DAT_00fc896c);
   puVar1 = (undefined4 *)FUN_00bd9160(0);
   *puVar1 = local_24;
   return;
@@ -22306,6 +22491,7 @@ void FUN_00a979f0(undefined4 param_1,undefined4 param_2)
 // 00a97b80  FUN_00a97b80
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* AI guess (low): Callback_InvokeScoped - scoped lock, calls FUN_00b4da10 with context */
 
 undefined4 FUN_00a97b80(undefined4 param_1,undefined4 param_2)
 
@@ -22317,22 +22503,24 @@ undefined4 FUN_00a97b80(undefined4 param_1,undefined4 param_2)
     _DAT_01984eb8 = _DAT_01984eb8 | 1;
   }
   if (DAT_01984eb4 == '\0') {
-    FUN_00b4d580(&PTR_DAT_00fd9318);
+    List_ForEachLocked(&PTR_DAT_00fd9318);
     DAT_01984eb4 = '\x01';
   }
-  FUN_00a98820(param_1);
+  Obj_RebuildPairList(param_1);
   _DAT_01984ea8 = local_c;
   uVar1 = FUN_00b4da10(param_1,param_2,&PTR_DAT_00fe6494);
   _DAT_01984ea8 = (undefined1 *)0x0;
-  FUN_00a4d8b0();
+  Tls_GetCurrentSlot();
   return uVar1;
 }
 
 
 
-// 00a97c00  FUN_00a97c00
+// 00a97c00  Anim_ParseDeltaCompressedHeader
 
-void FUN_00a97c00(undefined4 param_1,undefined4 param_2,int *param_3)
+/* AI name (high): parses HK_DELTA_COMPRESSED_ANIMATION header fields */
+
+void Anim_ParseDeltaCompressedHeader(undefined4 param_1,undefined4 param_2,int *param_3)
 
 {
   uint uVar1;
@@ -22368,65 +22556,65 @@ void FUN_00a97c00(undefined4 param_1,undefined4 param_2,int *param_3)
   undefined4 local_10;
   undefined4 local_c;
   
-  FUN_00bd9280(param_1);
-  FUN_00bd9280(param_2);
-  FUN_00bd9280(param_2);
-  FUN_00bd90c0(local_58,local_54,&DAT_00fc896c);
+  Vec2_Assign(param_1);
+  Vec2_Assign(param_2);
+  Vec2_Assign(param_2);
+  Symbol_LookupStringOffset(local_58,local_54,&DAT_00fc896c);
   piVar2 = &local_5c;
   pcVar13 = "HK_DELTA_COMPRESSED_ANIMATION";
   FUN_00bd9210("HK_DELTA_COMPRESSED_ANIMATION",piVar2);
   FUN_00a50050();
   FUN_00a511c0(pcVar13,piVar2);
-  FUN_00bd90c0(local_50,local_4c,&DAT_00fc896c);
+  Symbol_LookupStringOffset(local_50,local_4c,&DAT_00fc896c);
   piVar2 = (int *)FUN_00bd9160(0);
   *piVar2 = local_5c;
-  FUN_00bd90c0(local_38,local_34,"qFormat");
+  Symbol_LookupStringOffset(local_38,local_34,"qFormat");
   FUN_00bd92a0(&local_40);
-  FUN_00bd90c0(local_50,local_4c,"qFormat");
+  Symbol_LookupStringOffset(local_50,local_4c,"qFormat");
   FUN_00bd92a0(&local_48);
-  FUN_00bd90c0(local_40,local_3c,"offset");
+  Symbol_LookupStringOffset(local_40,local_3c,"offset");
   iVar3 = FUN_00bd9100();
   uVar1 = *(uint *)(iVar3 + 4);
-  FUN_00bd90c0(local_48,local_44,&DAT_00fc8b48);
+  Symbol_LookupStringOffset(local_48,local_44,&DAT_00fc8b48);
   puVar4 = (uint *)FUN_00bd9160(0);
   *puVar4 = uVar1;
   local_14 = (void *)0x0;
   local_10 = 0;
   local_c = 0x80000000;
-  FUN_00bd90c0(local_48,local_44,"offsetIdx");
-  FUN_00bd90c0(local_40,local_3c,"offset");
-  iVar3 = FUN_00a98900(&local_30,uVar1 * 4,&local_14,0,local_24);
-  FUN_00bd90c0(local_48,local_44,"scaleIdx");
-  FUN_00bd90c0(local_40,local_3c,"scale");
-  iVar5 = FUN_00a98900(&local_30,uVar1 * 4,&local_14,iVar3,local_24);
-  FUN_00bd90c0(local_50,local_4c,"staticDOFsIdx");
-  FUN_00bd90c0(local_38,local_34,"staticDOFs");
+  Symbol_LookupStringOffset(local_48,local_44,"offsetIdx");
+  Symbol_LookupStringOffset(local_40,local_3c,"offset");
+  iVar3 = Buffer_AppendBytes(&local_30,uVar1 * 4,&local_14,0,local_24);
+  Symbol_LookupStringOffset(local_48,local_44,"scaleIdx");
+  Symbol_LookupStringOffset(local_40,local_3c,"scale");
+  iVar5 = Buffer_AppendBytes(&local_30,uVar1 * 4,&local_14,iVar3,local_24);
+  Symbol_LookupStringOffset(local_50,local_4c,"staticDOFsIdx");
+  Symbol_LookupStringOffset(local_38,local_34,"staticDOFs");
   iVar6 = FUN_00a98980(&local_30,&local_14,iVar3 + iVar5,local_24);
   iVar6 = iVar3 + iVar5 + iVar6;
-  FUN_00bd90c0(local_50,local_4c,"staticMaskIdx");
-  FUN_00bd90c0(local_38,local_34,"staticMask");
+  Symbol_LookupStringOffset(local_50,local_4c,"staticMaskIdx");
+  Symbol_LookupStringOffset(local_38,local_34,"staticMask");
   iVar3 = FUN_00a98a00(&local_30,&local_14,iVar6,local_24);
   iVar6 = iVar6 + iVar3;
-  FUN_00bd90c0(local_48,local_44,"bitWidthIdx");
-  FUN_00bd90c0(local_48,local_44,"maxBitWidth");
-  FUN_00bd90c0(local_40,local_3c,"bitWidth");
+  Symbol_LookupStringOffset(local_48,local_44,"bitWidthIdx");
+  Symbol_LookupStringOffset(local_48,local_44,"maxBitWidth");
+  Symbol_LookupStringOffset(local_40,local_3c,"bitWidth");
   puVar7 = (undefined1 *)FUN_00bd91a0(0);
-  iVar3 = FUN_00a98bb0(&local_58,uVar1,*puVar7,&local_14,iVar6,&local_30);
-  FUN_00bd90c0(local_50,local_4c,"quantizedDataIdx");
-  FUN_00bd90c0(local_38,local_34,"quantizedData");
-  FUN_00a98a80(&local_30,&local_14,iVar6 + iVar3,local_24);
+  iVar3 = Buffer_AppendFillOrCopy(&local_58,uVar1,*puVar7,&local_14,iVar6,&local_30);
+  Symbol_LookupStringOffset(local_50,local_4c,"quantizedDataIdx");
+  Symbol_LookupStringOffset(local_38,local_34,"quantizedData");
+  Buf_AppendRawBytes(&local_30,&local_14,iVar6 + iVar3,local_24);
   iVar5 = 0;
-  FUN_00bd90c0(local_50,local_4c,"numberOfPoses");
-  FUN_00bd90c0(local_50,local_4c,"blockSize");
+  Symbol_LookupStringOffset(local_50,local_4c,"numberOfPoses");
+  Symbol_LookupStringOffset(local_50,local_4c,"blockSize");
   piVar2 = (int *)FUN_00bd9160(0);
   iVar3 = *piVar2;
   piVar2 = (int *)FUN_00bd9160(0);
   local_5c = *piVar2 % iVar3;
-  FUN_00bd90c0(local_48,local_44,"preserved");
+  Symbol_LookupStringOffset(local_48,local_44,"preserved");
   pbVar8 = (byte *)FUN_00bd91a0(0);
   pvVar10 = local_14;
   local_2f = *pbVar8;
-  FUN_00bd90c0(local_48,local_44,"bitWidthIdx");
+  Symbol_LookupStringOffset(local_48,local_44,"bitWidthIdx");
   piVar2 = (int *)FUN_00bd9160(0);
   uVar12 = 0;
   if (uVar1 != 0) {
@@ -22438,34 +22626,36 @@ void FUN_00a97c00(undefined4 param_1,undefined4 param_2,int *param_3)
       iVar5 = iVar5 + ((int)(iVar3 + (iVar3 >> 0x1f & 7U)) >> 3) + local_58;
     } while (uVar12 < uVar1);
   }
-  FUN_00bd90c0(local_50,local_4c,"lastBlockSize");
+  Symbol_LookupStringOffset(local_50,local_4c,"lastBlockSize");
   piVar2 = (int *)FUN_00bd9160(0);
   *piVar2 = iVar5;
-  FUN_00bd90c0(local_50,local_4c,"dataBuffer");
+  Symbol_LookupStringOffset(local_50,local_4c,"dataBuffer");
   puVar9 = (undefined4 *)FUN_00bd91f0(0);
   uVar11 = local_10;
   puVar9[1] = local_10;
   TlsGetValue(DAT_0195b754);
-  pvVar10 = (void *)FUN_00a49c70(uVar11,0x36);
+  pvVar10 = (void *)Alloc_FreeSized(uVar11,0x36);
   *puVar9 = pvVar10;
   memcpy(pvVar10,local_14,puVar9[1]);
-  FUN_00bd90c0(local_50,local_4c,"dataBuffer");
+  Symbol_LookupStringOffset(local_50,local_4c,"dataBuffer");
   iVar3 = *param_3;
   uVar11 = FUN_00bd9110();
   (**(code **)(iVar3 + 0x10))(*puVar9,uVar11);
   (**(code **)(*param_3 + 0xc))(*puVar9,puVar9[1],0x36);
   if (-1 < (int)uStack_20) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(uStack_28,uStack_20 & 0x3fffffff,0x15);
+    Pool_FreeBlock(uStack_28,uStack_20 & 0x3fffffff,0x15);
   }
   return;
 }
 
 
 
-// 00a98100  FUN_00a98100
+// 00a98100  HkAnim_SerializeWaveletData
 
-void FUN_00a98100(undefined4 param_1,undefined4 param_2,int *param_3)
+/* AI name (high): HK_WAVELET_COMPRESSED_ANIMATION and qFormat strings */
+
+void HkAnim_SerializeWaveletData(undefined4 param_1,undefined4 param_2,int *param_3)
 
 {
   undefined4 *puVar1;
@@ -22499,108 +22689,113 @@ void FUN_00a98100(undefined4 param_1,undefined4 param_2,int *param_3)
   undefined4 local_10;
   undefined4 local_c;
   
-  FUN_00bd9280(param_2);
-  FUN_00bd9280(param_1);
-  FUN_00bd9280(param_2);
-  FUN_00bd90c0(local_34,local_30,&DAT_00fc896c);
+  Vec2_Assign(param_2);
+  Vec2_Assign(param_1);
+  Vec2_Assign(param_2);
+  Symbol_LookupStringOffset(local_34,local_30,&DAT_00fc896c);
   puVar1 = &local_58;
   pcVar11 = "HK_WAVELET_COMPRESSED_ANIMATION";
   FUN_00bd9210("HK_WAVELET_COMPRESSED_ANIMATION",puVar1);
   FUN_00a50050();
   FUN_00a511c0(pcVar11,puVar1);
-  FUN_00bd90c0(local_54,local_50,&DAT_00fc896c);
+  Symbol_LookupStringOffset(local_54,local_50,&DAT_00fc896c);
   puVar1 = (undefined4 *)FUN_00bd9160(0);
   *puVar1 = local_58;
-  FUN_00bd90c0(local_44,local_40,"qFormat");
+  Symbol_LookupStringOffset(local_44,local_40,"qFormat");
   FUN_00bd92a0(&local_3c);
-  FUN_00bd90c0(local_54,local_50,"qFormat");
+  Symbol_LookupStringOffset(local_54,local_50,"qFormat");
   FUN_00bd92a0(&local_4c);
-  FUN_00bd90c0(local_3c,local_38,"offset");
+  Symbol_LookupStringOffset(local_3c,local_38,"offset");
   iVar2 = FUN_00bd9100();
   iVar2 = *(int *)(iVar2 + 4);
-  FUN_00bd90c0(local_4c,local_48,&DAT_00fc8b48);
+  Symbol_LookupStringOffset(local_4c,local_48,&DAT_00fc8b48);
   piVar3 = (int *)FUN_00bd9160(0);
   *piVar3 = iVar2;
   local_14 = (void *)0x0;
   local_10 = 0;
   local_c = 0x80000000;
-  FUN_00bd90c0(local_4c,local_48,"offsetIdx");
-  FUN_00bd90c0(local_3c,local_38,"offset");
-  iVar4 = FUN_00a98900(local_2c,iVar2 * 4,&local_14,0,local_24);
-  FUN_00bd90c0(local_4c,local_48,"scaleIdx");
-  FUN_00bd90c0(local_3c,local_38,"scale");
-  iVar5 = FUN_00a98900(local_2c,iVar2 * 4,&local_14,iVar4,local_24);
-  FUN_00bd90c0(local_54,local_50,"staticDOFsIdx");
-  FUN_00bd90c0(local_44,local_40,"staticDOFs");
+  Symbol_LookupStringOffset(local_4c,local_48,"offsetIdx");
+  Symbol_LookupStringOffset(local_3c,local_38,"offset");
+  iVar4 = Buffer_AppendBytes(local_2c,iVar2 * 4,&local_14,0,local_24);
+  Symbol_LookupStringOffset(local_4c,local_48,"scaleIdx");
+  Symbol_LookupStringOffset(local_3c,local_38,"scale");
+  iVar5 = Buffer_AppendBytes(local_2c,iVar2 * 4,&local_14,iVar4,local_24);
+  Symbol_LookupStringOffset(local_54,local_50,"staticDOFsIdx");
+  Symbol_LookupStringOffset(local_44,local_40,"staticDOFs");
   iVar6 = FUN_00a98980(local_2c,&local_14,iVar4 + iVar5,local_24);
   iVar6 = iVar4 + iVar5 + iVar6;
-  FUN_00bd90c0(local_54,local_50,"blockIndexIdx");
-  FUN_00bd90c0(local_44,local_40,"blockIndex");
-  uVar7 = FUN_00a98b00(local_2c,&local_14,iVar6,local_24);
-  FUN_00bd90c0(local_54,local_50,"blockIndexSize");
+  Symbol_LookupStringOffset(local_54,local_50,"blockIndexIdx");
+  Symbol_LookupStringOffset(local_44,local_40,"blockIndex");
+  uVar7 = Stream_CopyBytes(local_2c,&local_14,iVar6,local_24);
+  Symbol_LookupStringOffset(local_54,local_50,"blockIndexSize");
   puVar8 = (uint *)FUN_00bd9160(0);
   *puVar8 = uVar7 >> 2;
   iVar6 = iVar6 + uVar7;
-  FUN_00bd90c0(local_54,local_50,"staticMaskIdx");
-  FUN_00bd90c0(local_44,local_40,"staticMask");
+  Symbol_LookupStringOffset(local_54,local_50,"staticMaskIdx");
+  Symbol_LookupStringOffset(local_44,local_40,"staticMask");
   iVar4 = FUN_00a98a00(local_2c,&local_14,iVar6,local_24);
   iVar6 = iVar6 + iVar4;
-  FUN_00bd90c0(local_4c,local_48,"bitWidthIdx");
-  FUN_00bd90c0(local_4c,local_48,"maxBitWidth");
-  FUN_00bd90c0(local_3c,local_38,"bitWidth");
+  Symbol_LookupStringOffset(local_4c,local_48,"bitWidthIdx");
+  Symbol_LookupStringOffset(local_4c,local_48,"maxBitWidth");
+  Symbol_LookupStringOffset(local_3c,local_38,"bitWidth");
   puVar9 = (undefined1 *)FUN_00bd91a0(0);
-  iVar2 = FUN_00a98bb0(&local_34,iVar2,*puVar9,&local_14,iVar6,local_2c);
-  FUN_00bd90c0(local_54,local_50,"quantizedDataIdx");
-  FUN_00bd90c0(local_44,local_40,"quantizedData");
-  uVar10 = FUN_00a98a80(local_2c,&local_14,iVar6 + iVar2,local_24);
-  FUN_00bd90c0(local_54,local_50,"quantizedDataSize");
+  iVar2 = Buffer_AppendFillOrCopy(&local_34,iVar2,*puVar9,&local_14,iVar6,local_2c);
+  Symbol_LookupStringOffset(local_54,local_50,"quantizedDataIdx");
+  Symbol_LookupStringOffset(local_44,local_40,"quantizedData");
+  uVar10 = Buf_AppendRawBytes(local_2c,&local_14,iVar6 + iVar2,local_24);
+  Symbol_LookupStringOffset(local_54,local_50,"quantizedDataSize");
   puVar1 = (undefined4 *)FUN_00bd9160(0);
   *puVar1 = uVar10;
-  FUN_00bd90c0(local_54,local_50,"dataBuffer");
+  Symbol_LookupStringOffset(local_54,local_50,"dataBuffer");
   puVar1 = (undefined4 *)FUN_00bd91f0(0);
   uVar10 = local_10;
   puVar1[1] = local_10;
   TlsGetValue(DAT_0195b754);
-  _Dst = (void *)FUN_00a49c70(uVar10,0x36);
+  _Dst = (void *)Alloc_FreeSized(uVar10,0x36);
   *puVar1 = _Dst;
   memcpy(_Dst,local_14,puVar1[1]);
-  FUN_00bd90c0(local_54,local_50,"dataBuffer");
+  Symbol_LookupStringOffset(local_54,local_50,"dataBuffer");
   iVar2 = *param_3;
   uVar10 = FUN_00bd9110();
   (**(code **)(iVar2 + 0x10))(*puVar1,uVar10);
   (**(code **)(*param_3 + 0xc))(*puVar1,puVar1[1],0x36);
   if (-1 < (int)uStack_20) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(uStack_28,uStack_20 & 0x3fffffff,0x15);
+    Pool_FreeBlock(uStack_28,uStack_20 & 0x3fffffff,0x15);
   }
   return;
 }
 
 
 
-// 00a986c0  FUN_00a986c0
+// 00a986c0  Wrap_00a4d860
 
-void FUN_00a986c0(void)
+/* AI name (high): tiny wrapper calling 00a4d860 */
+
+void Wrap_00a4d860(void)
 
 {
-  FUN_00a4d860();
+  Pool_AllocZero0x80();
   return;
 }
 
 
 
-// 00a98820  FUN_00a98820
+// 00a98820  Obj_RebuildPairList
 
-void FUN_00a98820(int *param_1)
+/* AI name (med): Resets list, re-adds id and value pairs */
+
+void Obj_RebuildPairList(int *param_1)
 
 {
   int iVar1;
   
-  FUN_00a4d860();
+  Pool_AllocZero0x80();
   iVar1 = 0;
   if (0 < param_1[1]) {
     do {
-      FUN_00a4cc80(*(undefined4 *)(*param_1 + iVar1 * 8),*(undefined4 *)(*param_1 + 4 + iVar1 * 8));
+      HashSet_Insert(*(undefined4 *)(*param_1 + iVar1 * 8),*(undefined4 *)(*param_1 + 4 + iVar1 * 8)
+                    );
       iVar1 = iVar1 + 1;
     } while (iVar1 < param_1[1]);
   }
@@ -22609,9 +22804,11 @@ void FUN_00a98820(int *param_1)
 
 
 
-// 00a98900  FUN_00a98900
+// 00a98900  Buffer_AppendBytes
 
-uint FUN_00a98900(undefined4 param_1,size_t param_2,int *param_3,int param_4)
+/* AI name (med): grows buffer and memcpy appends bytes */
+
+uint Buffer_AppendBytes(undefined4 param_1,size_t param_2,int *param_3,int param_4)
 
 {
   undefined4 *puVar1;
@@ -22628,7 +22825,7 @@ uint FUN_00a98900(undefined4 param_1,size_t param_2,int *param_3,int param_4)
     if (iVar2 <= iVar4) {
       iVar2 = iVar4;
     }
-    FUN_00a4dbe0(param_3,iVar2,1);
+    Buffer_ReallocWithCopy(param_3,iVar2,1);
   }
   param_3[1] = iVar4;
   memcpy((void *)(*param_3 + param_4),(void *)*puVar1,param_2);
@@ -22640,6 +22837,8 @@ uint FUN_00a98900(undefined4 param_1,size_t param_2,int *param_3,int param_4)
 
 
 // 00a98980  FUN_00a98980
+
+/* AI guess (low): Unk_Dispatch_00a98980 - Calls three helpers, no strings */
 
 size_t FUN_00a98980(undefined4 param_1,int *param_2,int param_3)
 
@@ -22658,7 +22857,7 @@ size_t FUN_00a98980(undefined4 param_1,int *param_2,int param_3)
     if (iVar2 <= iVar4) {
       iVar2 = iVar4;
     }
-    FUN_00a4dbe0(param_2,iVar2,1);
+    Buffer_ReallocWithCopy(param_2,iVar2,1);
   }
   param_2[1] = iVar4;
   memcpy((void *)(*param_2 + param_3),(void *)*puVar1,_Size);
@@ -22670,6 +22869,8 @@ size_t FUN_00a98980(undefined4 param_1,int *param_2,int param_3)
 
 
 // 00a98a00  FUN_00a98a00
+
+/* AI guess (low): Wrap_bd9100 - Calls helpers then memcpy */
 
 uint FUN_00a98a00(undefined4 param_1,int *param_2,int param_3)
 
@@ -22690,7 +22891,7 @@ uint FUN_00a98a00(undefined4 param_1,int *param_2,int param_3)
     if (iVar3 <= iVar6) {
       iVar3 = iVar6;
     }
-    FUN_00a4dbe0(param_2,iVar3,1);
+    Buffer_ReallocWithCopy(param_2,iVar3,1);
   }
   param_2[1] = iVar6;
   memcpy((void *)(*param_2 + param_3),(void *)*puVar2,iVar1 * 2);
@@ -22701,9 +22902,11 @@ uint FUN_00a98a00(undefined4 param_1,int *param_2,int param_3)
 
 
 
-// 00a98a80  FUN_00a98a80
+// 00a98a80  Buf_AppendRawBytes
 
-uint FUN_00a98a80(undefined4 param_1,int *param_2,int param_3)
+/* AI name (med): appends raw blob to buffer, stores offset */
+
+uint Buf_AppendRawBytes(undefined4 param_1,int *param_2,int param_3)
 
 {
   size_t _Size;
@@ -22722,7 +22925,7 @@ uint FUN_00a98a80(undefined4 param_1,int *param_2,int param_3)
     if (iVar2 <= iVar4) {
       iVar2 = iVar4;
     }
-    FUN_00a4dbe0(param_2,iVar2,1);
+    Buffer_ReallocWithCopy(param_2,iVar2,1);
   }
   param_2[1] = iVar4;
   memcpy((void *)(*param_2 + param_3),(void *)*puVar1,_Size);
@@ -22733,9 +22936,11 @@ uint FUN_00a98a80(undefined4 param_1,int *param_2,int param_3)
 
 
 
-// 00a98b00  FUN_00a98b00
+// 00a98b00  Stream_CopyBytes
 
-size_t FUN_00a98b00(undefined4 param_1,int *param_2,int param_3)
+/* AI name (med): Copies bytes through helper and memcpy */
+
+size_t Stream_CopyBytes(undefined4 param_1,int *param_2,int param_3)
 
 {
   size_t _Size;
@@ -22752,7 +22957,7 @@ size_t FUN_00a98b00(undefined4 param_1,int *param_2,int param_3)
     if (iVar2 <= iVar4) {
       iVar2 = iVar4;
     }
-    FUN_00a4dbe0(param_2,iVar2,1);
+    Buffer_ReallocWithCopy(param_2,iVar2,1);
   }
   param_2[1] = iVar4;
   memcpy((void *)(*param_2 + param_3),(void *)*puVar1,_Size);
@@ -22763,9 +22968,12 @@ size_t FUN_00a98b00(undefined4 param_1,int *param_2,int param_3)
 
 
 
-// 00a98bb0  FUN_00a98bb0
+// 00a98bb0  Buffer_AppendFillOrCopy
 
-uint FUN_00a98bb0(undefined4 param_1,size_t param_2,byte param_3,int *param_4,int param_5)
+/* AI name (med): appends bytes to growable buffer, copy or fill */
+
+uint Buffer_AppendFillOrCopy
+               (undefined4 param_1,size_t param_2,byte param_3,int *param_4,int param_5)
 
 {
   undefined4 *puVar1;
@@ -22782,7 +22990,7 @@ uint FUN_00a98bb0(undefined4 param_1,size_t param_2,byte param_3,int *param_4,in
     if (iVar2 <= iVar5) {
       iVar2 = iVar5;
     }
-    FUN_00a4dbe0(param_4,iVar2,1);
+    Buffer_ReallocWithCopy(param_4,iVar2,1);
   }
   param_4[1] = iVar5;
   if (puVar1[1] == param_2) {
@@ -22798,9 +23006,11 @@ uint FUN_00a98bb0(undefined4 param_1,size_t param_2,byte param_3,int *param_4,in
 
 
 
-// 00a98e80  FUN_00a98e80
+// 00a98e80  Ragdoll_CopyGainParams
 
-void FUN_00a98e80(undefined4 param_1,undefined4 param_2)
+/* AI name (med): Copies onOffGain and ascending/descending gain config values */
+
+void Ragdoll_CopyGainParams(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -22837,9 +23047,11 @@ void FUN_00a98e80(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00a99030  FUN_00a99030
+// 00a99030  Serialize_ThreadLockFields
 
-void FUN_00a99030(undefined4 param_1,undefined4 param_2)
+/* AI name (high): Serializes threadId lockBitStack and lockCount fields */
+
+void Serialize_ThreadLockFields(undefined4 param_1,undefined4 param_2)
 
 {
   char *pcVar1;
@@ -22870,9 +23082,11 @@ void FUN_00a99030(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00a990e0  FUN_00a990e0
+// 00a990e0  Sync_MultithreadLockForward
 
-void FUN_00a990e0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+/* AI name (high): multithreadLock string then forwards to helper */
+
+void Sync_MultithreadLockForward(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 *puVar1;
@@ -22889,15 +23103,17 @@ void FUN_00a990e0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
   local_10 = *puVar1;
   iVar2 = FUN_00bd92a0(local_8);
   local_c = *(undefined4 *)(iVar2 + 4);
-  FUN_00a99030(local_8,&local_10,param_3);
+  Serialize_ThreadLockFields(local_8,&local_10,param_3);
   return;
 }
 
 
 
-// 00a997e0  FUN_00a997e0
+// 00a997e0  Simulation_ParseSettings
 
-void FUN_00a997e0(undefined4 param_1,undefined4 param_2)
+/* AI name (high): parses simulationType and frame sync settings */
+
+void Simulation_ParseSettings(undefined4 param_1,undefined4 param_2)
 
 {
   char *pcVar1;
@@ -22953,6 +23169,8 @@ void FUN_00a997e0(undefined4 param_1,undefined4 param_2)
 
 // 00a999b0  FUN_00a999b0
 
+/* AI guess (low): Obj_ComputeLastIndexOffset - Returns offset plus field value */
+
 int FUN_00a999b0(void)
 
 {
@@ -22968,15 +23186,17 @@ int FUN_00a999b0(void)
   iVar2 = FUN_00bd9210();
   uVar1 = *(ushort *)(iVar2 + 0x12);
   FUN_00a50040();
-  iVar2 = FUN_00a4c5a0();
+  iVar2 = Get_Field0x08();
   return iVar2 + (uint)uVar1;
 }
 
 
 
-// 00a99a50  FUN_00a99a50
+// 00a99a50  HkConstraint_WriteBridgeType
 
-void FUN_00a99a50(undefined4 param_1)
+/* AI name (high): TYPE_BRIDGE and constraintData strings */
+
+void HkConstraint_WriteBridgeType(undefined4 param_1)
 
 {
   int iVar1;
@@ -22990,7 +23210,7 @@ void FUN_00a99a50(undefined4 param_1)
   
   uVar2 = param_1;
   if (DAT_01161abc == -1) {
-    FUN_00bd90c0(*in_EAX,in_EAX[1],&DAT_00fc896c);
+    Symbol_LookupStringOffset(*in_EAX,in_EAX[1],&DAT_00fc896c);
     puVar4 = &param_1;
     pcVar6 = "TYPE_BRIDGE";
     FUN_00bd9210("TYPE_BRIDGE",puVar4);
@@ -22998,11 +23218,11 @@ void FUN_00a99a50(undefined4 param_1)
     FUN_00a511c0(pcVar6,puVar4);
     DAT_01161abc = (short)param_1;
   }
-  FUN_00bd90c0(*in_EAX,in_EAX[1],&DAT_00fc896c);
+  Symbol_LookupStringOffset(*in_EAX,in_EAX[1],&DAT_00fc896c);
   psVar3 = (short *)FUN_00bd9170(0);
   *psVar3 = DAT_01161abc;
-  FUN_00bd90c0(*in_EAX,in_EAX[1],"constraintData");
-  puVar4 = (undefined4 *)FUN_00bd9120(0);
+  Symbol_LookupStringOffset(*in_EAX,in_EAX[1],"constraintData");
+  puVar4 = (undefined4 *)Index_GetDwordPtr(0);
   *puVar4 = uVar2;
   iVar1 = *unaff_EDI;
   uVar5 = FUN_00bd9110();
@@ -23012,9 +23232,11 @@ void FUN_00a99a50(undefined4 param_1)
 
 
 
-// 00a99b10  FUN_00a99b10
+// 00a99b10  Havok_SetLocalTransforms
 
-void FUN_00a99b10(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
+/* AI name (med): writes two transforms into type set */
+
+void Havok_SetLocalTransforms(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
   short *psVar1;
@@ -23026,7 +23248,7 @@ void FUN_00a99b10(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
   
   puVar3 = param_1;
   if (DAT_01161ac0 == -1) {
-    FUN_00bd90c0(*param_1,param_1[1],&DAT_00fc896c);
+    Symbol_LookupStringOffset(*param_1,param_1[1],&DAT_00fc896c);
     puVar5 = &param_1;
     pcVar6 = "TYPE_SET_LOCAL_TRANSFORMS";
     FUN_00bd9210("TYPE_SET_LOCAL_TRANSFORMS",puVar5);
@@ -23034,19 +23256,19 @@ void FUN_00a99b10(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
     FUN_00a511c0(pcVar6,puVar5);
     DAT_01161ac0 = (short)param_1;
   }
-  FUN_00bd90c0(*puVar3,puVar3[1],&DAT_00fc896c);
+  Symbol_LookupStringOffset(*puVar3,puVar3[1],&DAT_00fc896c);
   psVar1 = (short *)FUN_00bd9170(0);
   *psVar1 = DAT_01161ac0;
-  FUN_00bd90c0(*puVar3,puVar3[1],"transformA");
-  puVar2 = (undefined4 *)FUN_00bd91d0(0);
+  Symbol_LookupStringOffset(*puVar3,puVar3[1],"transformA");
+  puVar2 = (undefined4 *)Array_GetElement0x40(0);
   puVar5 = param_2;
   for (iVar4 = 0x10; iVar4 != 0; iVar4 = iVar4 + -1) {
     *puVar2 = *puVar5;
     puVar5 = puVar5 + 1;
     puVar2 = puVar2 + 1;
   }
-  FUN_00bd90c0(*puVar3,puVar3[1],"transformB");
-  puVar3 = (undefined4 *)FUN_00bd91d0(0);
+  Symbol_LookupStringOffset(*puVar3,puVar3[1],"transformB");
+  puVar3 = (undefined4 *)Array_GetElement0x40(0);
   for (iVar4 = 0x10; iVar4 != 0; iVar4 = iVar4 + -1) {
     *puVar3 = *param_3;
     param_3 = param_3 + 1;
@@ -23057,9 +23279,11 @@ void FUN_00a99b10(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
 
 
 
-// 00a99bf0  FUN_00a99bf0
+// 00a99bf0  Serialize_LocalTranslations
 
-void FUN_00a99bf0(undefined4 *param_1)
+/* AI name (med): writes two translation blocks to type-set record */
+
+void Serialize_LocalTranslations(undefined4 *param_1)
 
 {
   short *psVar1;
@@ -23071,7 +23295,7 @@ void FUN_00a99bf0(undefined4 *param_1)
   
   puVar3 = param_1;
   if (DAT_01161ac4 == -1) {
-    FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+    Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
     puVar2 = &param_1;
     pcVar4 = "TYPE_SET_LOCAL_TRANSLATIONS";
     FUN_00bd9210("TYPE_SET_LOCAL_TRANSLATIONS",puVar2);
@@ -23079,16 +23303,16 @@ void FUN_00a99bf0(undefined4 *param_1)
     FUN_00a511c0(pcVar4,puVar2);
     DAT_01161ac4 = (short)param_1;
   }
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
   psVar1 = (short *)FUN_00bd9170(0);
   *psVar1 = DAT_01161ac4;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"translationA");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"translationA");
   puVar2 = (undefined4 *)FUN_00bd91b0(0);
   *puVar2 = *puVar3;
   puVar2[1] = puVar3[1];
   puVar2[2] = puVar3[2];
   puVar2[3] = puVar3[3];
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"translationB");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"translationB");
   puVar3 = (undefined4 *)FUN_00bd91b0(0);
   *puVar3 = *unaff_EDI;
   puVar3[1] = unaff_EDI[1];
@@ -23099,9 +23323,11 @@ void FUN_00a99bf0(undefined4 *param_1)
 
 
 
-// 00a99ce0  FUN_00a99ce0
+// 00a99ce0  Serialize_WriteRotationsAction
 
-void FUN_00a99ce0(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
+/* AI name (high): Writes TYPE_SET_LOCAL_ROTATIONS with rotationA and B */
+
+void Serialize_WriteRotationsAction(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
   short *psVar1;
@@ -23113,7 +23339,7 @@ void FUN_00a99ce0(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
   
   puVar3 = param_1;
   if (DAT_01161ac8 == -1) {
-    FUN_00bd90c0(*param_1,param_1[1],&DAT_00fc896c);
+    Symbol_LookupStringOffset(*param_1,param_1[1],&DAT_00fc896c);
     puVar5 = &param_1;
     pcVar6 = "TYPE_SET_LOCAL_ROTATIONS";
     FUN_00bd9210("TYPE_SET_LOCAL_ROTATIONS",puVar5);
@@ -23121,19 +23347,19 @@ void FUN_00a99ce0(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
     FUN_00a511c0(pcVar6,puVar5);
     DAT_01161ac8 = (short)param_1;
   }
-  FUN_00bd90c0(*puVar3,puVar3[1],&DAT_00fc896c);
+  Symbol_LookupStringOffset(*puVar3,puVar3[1],&DAT_00fc896c);
   psVar1 = (short *)FUN_00bd9170(0);
   *psVar1 = DAT_01161ac8;
-  FUN_00bd90c0(*puVar3,puVar3[1],"rotationA");
-  puVar2 = (undefined4 *)FUN_00bd91e0(0);
+  Symbol_LookupStringOffset(*puVar3,puVar3[1],"rotationA");
+  puVar2 = (undefined4 *)Vec_IndexStride48(0);
   puVar5 = param_2;
   for (iVar4 = 0xc; iVar4 != 0; iVar4 = iVar4 + -1) {
     *puVar2 = *puVar5;
     puVar5 = puVar5 + 1;
     puVar2 = puVar2 + 1;
   }
-  FUN_00bd90c0(*puVar3,puVar3[1],"rotationB");
-  puVar3 = (undefined4 *)FUN_00bd91e0(0);
+  Symbol_LookupStringOffset(*puVar3,puVar3[1],"rotationB");
+  puVar3 = (undefined4 *)Vec_IndexStride48(0);
   for (iVar4 = 0xc; iVar4 != 0; iVar4 = iVar4 + -1) {
     *puVar3 = *param_3;
     param_3 = param_3 + 1;
@@ -23144,9 +23370,11 @@ void FUN_00a99ce0(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
 
 
 
-// 00a99dc0  FUN_00a99dc0
+// 00a99dc0  Physics_GetBallSocketTypeId
 
-void FUN_00a99dc0(void)
+/* AI name (high): TYPE_BALL_SOCKET registration string */
+
+void Physics_GetBallSocketTypeId(void)
 
 {
   short *psVar1;
@@ -23155,7 +23383,7 @@ void FUN_00a99dc0(void)
   short local_c [6];
   
   if (DAT_01161acc == -1) {
-    FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+    Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
     psVar1 = local_c;
     pcVar2 = "TYPE_BALL_SOCKET";
     FUN_00bd9210("TYPE_BALL_SOCKET",local_c);
@@ -23163,7 +23391,7 @@ void FUN_00a99dc0(void)
     FUN_00a511c0(pcVar2,psVar1);
     DAT_01161acc = local_c[0];
   }
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
   psVar1 = (short *)FUN_00bd9170(0);
   *psVar1 = DAT_01161acc;
   return;
@@ -23171,9 +23399,11 @@ void FUN_00a99dc0(void)
 
 
 
-// 00a99e40  FUN_00a99e40
+// 00a99e40  Havok_SetStiffSpringLength
 
-void FUN_00a99e40(undefined4 param_1)
+/* AI name (high): TYPE_STIFF_SPRING type lookup and length property */
+
+void Havok_SetStiffSpringLength(undefined4 param_1)
 
 {
   short *psVar1;
@@ -23183,7 +23413,7 @@ void FUN_00a99e40(undefined4 param_1)
   short local_c [6];
   
   if (DAT_01161ad0 == -1) {
-    FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+    Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
     psVar1 = local_c;
     pcVar3 = "TYPE_STIFF_SPRING";
     FUN_00bd9210("TYPE_STIFF_SPRING",local_c);
@@ -23191,10 +23421,10 @@ void FUN_00a99e40(undefined4 param_1)
     FUN_00a511c0(pcVar3,psVar1);
     DAT_01161ad0 = local_c[0];
   }
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
   psVar1 = (short *)FUN_00bd9170(0);
   *psVar1 = DAT_01161ad0;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"length");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"length");
   puVar2 = (undefined4 *)FUN_00bd9150(0);
   *puVar2 = param_1;
   return;
@@ -23202,9 +23432,11 @@ void FUN_00a99e40(undefined4 param_1)
 
 
 
-// 00a99ee0  FUN_00a99ee0
+// 00a99ee0  Xml_WriteLinearTypeAxis
 
-void FUN_00a99ee0(undefined1 param_1)
+/* AI name (med): writes TYPE_LIN type and axisIndex attributes */
+
+void Xml_WriteLinearTypeAxis(undefined1 param_1)
 
 {
   short *psVar1;
@@ -23214,7 +23446,7 @@ void FUN_00a99ee0(undefined1 param_1)
   short local_c [6];
   
   if (DAT_01161ad4 == -1) {
-    FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+    Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
     psVar1 = local_c;
     pcVar3 = "TYPE_LIN";
     FUN_00bd9210("TYPE_LIN",local_c);
@@ -23222,10 +23454,10 @@ void FUN_00a99ee0(undefined1 param_1)
     FUN_00a511c0(pcVar3,psVar1);
     DAT_01161ad4 = local_c[0];
   }
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
   psVar1 = (short *)FUN_00bd9170(0);
   *psVar1 = DAT_01161ad4;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"axisIndex");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"axisIndex");
   puVar2 = (undefined1 *)FUN_00bd91a0(0);
   *puVar2 = param_1;
   return;
@@ -23233,9 +23465,11 @@ void FUN_00a99ee0(undefined1 param_1)
 
 
 
-// 00a99f80  FUN_00a99f80
+// 00a99f80  Serialize_WriteLinSoftConstraint
 
-void FUN_00a99f80(undefined1 param_1,undefined4 param_2,undefined4 param_3)
+/* AI name (high): Writes TYPE_LIN_SOFT with axisIndex and damping */
+
+void Serialize_WriteLinSoftConstraint(undefined1 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 uVar1;
@@ -23247,7 +23481,7 @@ void FUN_00a99f80(undefined1 param_1,undefined4 param_2,undefined4 param_3)
   short local_c [6];
   
   if (DAT_01161ad8 == -1) {
-    FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+    Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
     psVar2 = local_c;
     pcVar5 = "TYPE_LIN_SOFT";
     FUN_00bd9210("TYPE_LIN_SOFT",local_c);
@@ -23255,17 +23489,17 @@ void FUN_00a99f80(undefined1 param_1,undefined4 param_2,undefined4 param_3)
     FUN_00a511c0(pcVar5,psVar2);
     DAT_01161ad8 = local_c[0];
   }
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
   psVar2 = (short *)FUN_00bd9170(0);
   *psVar2 = DAT_01161ad8;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"axisIndex");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"axisIndex");
   puVar3 = (undefined1 *)FUN_00bd91a0(0);
   *puVar3 = param_1;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fd2c40);
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fd2c40);
   puVar4 = (undefined4 *)FUN_00bd9150(0);
   uVar1 = unaff_ESI[1];
   *puVar4 = param_2;
-  FUN_00bd90c0(*unaff_ESI,uVar1,"damping");
+  Symbol_LookupStringOffset(*unaff_ESI,uVar1,"damping");
   puVar4 = (undefined4 *)FUN_00bd9150(0);
   *puVar4 = param_3;
   return;
@@ -23273,9 +23507,11 @@ void FUN_00a99f80(undefined1 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00a9a070  FUN_00a9a070
+// 00a9a070  Serialize_WriteLinLimitConstraint
 
-void FUN_00a9a070(undefined1 param_1,undefined4 param_2,undefined4 param_3)
+/* AI name (high): Writes TYPE_LIN_LIMIT with axisIndex fields */
+
+void Serialize_WriteLinLimitConstraint(undefined1 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 uVar1;
@@ -23287,7 +23523,7 @@ void FUN_00a9a070(undefined1 param_1,undefined4 param_2,undefined4 param_3)
   short local_c [6];
   
   if (DAT_01161adc == -1) {
-    FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+    Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
     psVar2 = local_c;
     pcVar5 = "TYPE_LIN_LIMIT";
     FUN_00bd9210("TYPE_LIN_LIMIT",local_c);
@@ -23295,17 +23531,17 @@ void FUN_00a9a070(undefined1 param_1,undefined4 param_2,undefined4 param_3)
     FUN_00a511c0(pcVar5,psVar2);
     DAT_01161adc = local_c[0];
   }
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
   psVar2 = (short *)FUN_00bd9170(0);
   *psVar2 = DAT_01161adc;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"axisIndex");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"axisIndex");
   puVar3 = (undefined1 *)FUN_00bd91a0(0);
   *puVar3 = param_1;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fd2214);
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fd2214);
   puVar4 = (undefined4 *)FUN_00bd9150(0);
   uVar1 = unaff_ESI[1];
   *puVar4 = param_2;
-  FUN_00bd90c0(*unaff_ESI,uVar1,&DAT_00fd2210);
+  Symbol_LookupStringOffset(*unaff_ESI,uVar1,&DAT_00fd2210);
   puVar4 = (undefined4 *)FUN_00bd9150(0);
   *puVar4 = param_3;
   return;
@@ -23313,9 +23549,11 @@ void FUN_00a9a070(undefined1 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00a9a160  FUN_00a9a160
+// 00a9a160  Physics_SetFrictionParams
 
-void FUN_00a9a160(undefined1 param_1,undefined1 param_2,undefined4 param_3)
+/* AI name (high): Havok linear friction string keys TYPE_LIN_FRICTION */
+
+void Physics_SetFrictionParams(undefined1 param_1,undefined1 param_2,undefined4 param_3)
 
 {
   short *psVar1;
@@ -23326,7 +23564,7 @@ void FUN_00a9a160(undefined1 param_1,undefined1 param_2,undefined4 param_3)
   short local_c [6];
   
   if (DAT_01161ae0 == -1) {
-    FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+    Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
     psVar1 = local_c;
     pcVar4 = "TYPE_LIN_FRICTION";
     FUN_00bd9210("TYPE_LIN_FRICTION",local_c);
@@ -23334,16 +23572,16 @@ void FUN_00a9a160(undefined1 param_1,undefined1 param_2,undefined4 param_3)
     FUN_00a511c0(pcVar4,psVar1);
     DAT_01161ae0 = local_c[0];
   }
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
   psVar1 = (short *)FUN_00bd9170(0);
   *psVar1 = DAT_01161ae0;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"isEnabled");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"isEnabled");
   puVar2 = (undefined1 *)FUN_00bd91a0(0);
   *puVar2 = param_1;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"frictionAxis");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"frictionAxis");
   puVar2 = (undefined1 *)FUN_00bd91a0(0);
   *puVar2 = param_2;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"maxFrictionForce");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"maxFrictionForce");
   puVar3 = (undefined4 *)FUN_00bd9150(0);
   *puVar3 = param_3;
   return;
@@ -23351,10 +23589,13 @@ void FUN_00a9a160(undefined1 param_1,undefined1 param_2,undefined4 param_3)
 
 
 
-// 00a9a250  FUN_00a9a250
+// 00a9a250  Serialize_WriteLinMotorState
 
-void FUN_00a9a250(undefined1 param_1,undefined1 param_2,undefined2 param_3,undefined2 param_4,
-                 undefined4 param_5,undefined4 param_6)
+/* AI name (high): Writes TYPE_LIN_MOTOR attributes: isEnabled, motorAxis, targetPosition */
+
+void Serialize_WriteLinMotorState
+               (undefined1 param_1,undefined1 param_2,undefined2 param_3,undefined2 param_4,
+               undefined4 param_5,undefined4 param_6)
 
 {
   undefined4 uVar1;
@@ -23367,7 +23608,7 @@ void FUN_00a9a250(undefined1 param_1,undefined1 param_2,undefined2 param_3,undef
   short local_14 [8];
   
   if (DAT_01161ae4 == -1) {
-    FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+    Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
     psVar2 = local_14;
     pcVar6 = "TYPE_LIN_MOTOR";
     FUN_00bd9210("TYPE_LIN_MOTOR",psVar2);
@@ -23375,36 +23616,38 @@ void FUN_00a9a250(undefined1 param_1,undefined1 param_2,undefined2 param_3,undef
     FUN_00a511c0(pcVar6,psVar2);
     DAT_01161ae4 = local_14[0];
   }
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
   psVar2 = (short *)FUN_00bd9170(0);
   *psVar2 = DAT_01161ae4;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"isEnabled");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"isEnabled");
   puVar3 = (undefined1 *)FUN_00bd9140(0);
   *puVar3 = param_1;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"motorAxis");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"motorAxis");
   puVar3 = (undefined1 *)FUN_00bd91a0(0);
   *puVar3 = param_2;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"initializedOffset");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"initializedOffset");
   puVar4 = (undefined2 *)FUN_00bd9170(0);
   *puVar4 = param_3;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"previousTargetPositionOffset");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"previousTargetPositionOffset");
   puVar4 = (undefined2 *)FUN_00bd9170(0);
   *puVar4 = param_4;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"targetPosition");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"targetPosition");
   puVar5 = (undefined4 *)FUN_00bd9150(0);
   uVar1 = unaff_ESI[1];
   *puVar5 = param_5;
-  FUN_00bd90c0(*unaff_ESI,uVar1,"motor");
-  puVar5 = (undefined4 *)FUN_00bd9120(0);
+  Symbol_LookupStringOffset(*unaff_ESI,uVar1,"motor");
+  puVar5 = (undefined4 *)Index_GetDwordPtr(0);
   *puVar5 = param_6;
   return;
 }
 
 
 
-// 00a9a3c0  FUN_00a9a3c0
+// 00a9a3c0  Havok_SetFreeRotationAxis
 
-void FUN_00a9a3c0(undefined1 param_1)
+/* AI name (high): TYPE_2D_ANG type lookup and freeRotationAxis property */
+
+void Havok_SetFreeRotationAxis(undefined1 param_1)
 
 {
   short *psVar1;
@@ -23414,7 +23657,7 @@ void FUN_00a9a3c0(undefined1 param_1)
   short local_c [6];
   
   if (DAT_01161ae8 == -1) {
-    FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+    Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
     psVar1 = local_c;
     pcVar3 = "TYPE_2D_ANG";
     FUN_00bd9210("TYPE_2D_ANG",local_c);
@@ -23422,10 +23665,10 @@ void FUN_00a9a3c0(undefined1 param_1)
     FUN_00a511c0(pcVar3,psVar1);
     DAT_01161ae8 = local_c[0];
   }
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
   psVar1 = (short *)FUN_00bd9170(0);
   *psVar1 = DAT_01161ae8;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"freeRotationAxis");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"freeRotationAxis");
   puVar2 = (undefined1 *)FUN_00bd91a0(0);
   *puVar2 = param_1;
   return;
@@ -23433,9 +23676,11 @@ void FUN_00a9a3c0(undefined1 param_1)
 
 
 
-// 00a9a460  FUN_00a9a460
+// 00a9a460  Class_WriteConstraintAttrs
 
-void FUN_00a9a460(undefined1 param_1,undefined1 param_2)
+/* AI name (high): writes TYPE_ANG and constrained axis attributes */
+
+void Class_WriteConstraintAttrs(undefined1 param_1,undefined1 param_2)
 
 {
   short *psVar1;
@@ -23445,7 +23690,7 @@ void FUN_00a9a460(undefined1 param_1,undefined1 param_2)
   short local_c [6];
   
   if (DAT_01161aec == -1) {
-    FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+    Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
     psVar1 = local_c;
     pcVar3 = "TYPE_ANG";
     FUN_00bd9210("TYPE_ANG",local_c);
@@ -23453,13 +23698,13 @@ void FUN_00a9a460(undefined1 param_1,undefined1 param_2)
     FUN_00a511c0(pcVar3,psVar1);
     DAT_01161aec = local_c[0];
   }
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
   psVar1 = (short *)FUN_00bd9170(0);
   *psVar1 = DAT_01161aec;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"firstConstrainedAxis");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"firstConstrainedAxis");
   puVar2 = (undefined1 *)FUN_00bd91a0(0);
   *puVar2 = param_1;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"numConstrainedAxes");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"numConstrainedAxes");
   puVar2 = (undefined1 *)FUN_00bd91a0(0);
   *puVar2 = param_2;
   return;
@@ -23467,10 +23712,13 @@ void FUN_00a9a460(undefined1 param_1,undefined1 param_2)
 
 
 
-// 00a9a530  FUN_00a9a530
+// 00a9a530  Havok_SetAngularLimitProps
 
-void FUN_00a9a530(undefined1 param_1,undefined1 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5)
+/* AI name (high): Sets TYPE_ANG_LIMIT properties by name */
+
+void Havok_SetAngularLimitProps
+               (undefined1 param_1,undefined1 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5)
 
 {
   undefined4 uVar1;
@@ -23482,7 +23730,7 @@ void FUN_00a9a530(undefined1 param_1,undefined1 param_2,undefined4 param_3,undef
   short local_c [6];
   
   if (DAT_01161af0 == -1) {
-    FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+    Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
     psVar2 = local_c;
     pcVar5 = "TYPE_ANG_LIMIT";
     FUN_00bd9210("TYPE_ANG_LIMIT",local_c);
@@ -23490,24 +23738,24 @@ void FUN_00a9a530(undefined1 param_1,undefined1 param_2,undefined4 param_3,undef
     FUN_00a511c0(pcVar5,psVar2);
     DAT_01161af0 = local_c[0];
   }
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
   psVar2 = (short *)FUN_00bd9170(0);
   *psVar2 = DAT_01161af0;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"isEnabled");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"isEnabled");
   puVar3 = (undefined1 *)FUN_00bd91a0(0);
   *puVar3 = param_1;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"limitAxis");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"limitAxis");
   puVar3 = (undefined1 *)FUN_00bd91a0(0);
   *puVar3 = param_2;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"minAngle");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"minAngle");
   puVar4 = (undefined4 *)FUN_00bd9150(0);
   uVar1 = unaff_ESI[1];
   *puVar4 = param_3;
-  FUN_00bd90c0(*unaff_ESI,uVar1,"maxAngle");
+  Symbol_LookupStringOffset(*unaff_ESI,uVar1,"maxAngle");
   puVar4 = (undefined4 *)FUN_00bd9150(0);
   uVar1 = *unaff_ESI;
   *puVar4 = param_4;
-  FUN_00bd90c0(uVar1,unaff_ESI[1],"angularLimitsTauFactor");
+  Symbol_LookupStringOffset(uVar1,unaff_ESI[1],"angularLimitsTauFactor");
   puVar4 = (undefined4 *)FUN_00bd9150(0);
   *puVar4 = param_5;
   return;
@@ -23515,10 +23763,13 @@ void FUN_00a9a530(undefined1 param_1,undefined1 param_2,undefined4 param_3,undef
 
 
 
-// 00a9a670  FUN_00a9a670
+// 00a9a670  Physics_WriteTwistLimitAttrs
 
-void FUN_00a9a670(undefined1 param_1,undefined1 param_2,undefined1 param_3,undefined4 param_4,
-                 undefined4 param_5,undefined4 param_6)
+/* AI name (high): Writes TYPE_TWIST_LIMIT attributes: isEnabled, axes, angles, tau */
+
+void Physics_WriteTwistLimitAttrs
+               (undefined1 param_1,undefined1 param_2,undefined1 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6)
 
 {
   undefined4 uVar1;
@@ -23530,7 +23781,7 @@ void FUN_00a9a670(undefined1 param_1,undefined1 param_2,undefined1 param_3,undef
   short local_14 [8];
   
   if (DAT_01161af4 == -1) {
-    FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+    Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
     psVar2 = local_14;
     pcVar5 = "TYPE_TWIST_LIMIT";
     FUN_00bd9210("TYPE_TWIST_LIMIT",psVar2);
@@ -23538,27 +23789,27 @@ void FUN_00a9a670(undefined1 param_1,undefined1 param_2,undefined1 param_3,undef
     FUN_00a511c0(pcVar5,psVar2);
     DAT_01161af4 = local_14[0];
   }
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
   psVar2 = (short *)FUN_00bd9170(0);
   *psVar2 = DAT_01161af4;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"isEnabled");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"isEnabled");
   puVar3 = (undefined1 *)FUN_00bd91a0(0);
   *puVar3 = param_1;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"twistAxis");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"twistAxis");
   puVar3 = (undefined1 *)FUN_00bd91a0(0);
   *puVar3 = param_2;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"refAxis");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"refAxis");
   puVar3 = (undefined1 *)FUN_00bd91a0(0);
   *puVar3 = param_3;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"minAngle");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"minAngle");
   puVar4 = (undefined4 *)FUN_00bd9150(0);
   uVar1 = unaff_ESI[1];
   *puVar4 = param_4;
-  FUN_00bd90c0(*unaff_ESI,uVar1,"maxAngle");
+  Symbol_LookupStringOffset(*unaff_ESI,uVar1,"maxAngle");
   puVar4 = (undefined4 *)FUN_00bd9150(0);
   uVar1 = *unaff_ESI;
   *puVar4 = param_5;
-  FUN_00bd90c0(uVar1,unaff_ESI[1],"angularLimitsTauFactor");
+  Symbol_LookupStringOffset(uVar1,unaff_ESI[1],"angularLimitsTauFactor");
   puVar4 = (undefined4 *)FUN_00bd9150(0);
   *puVar4 = param_6;
   return;
@@ -23566,10 +23817,13 @@ void FUN_00a9a670(undefined1 param_1,undefined1 param_2,undefined1 param_3,undef
 
 
 
-// 00a9a7d0  FUN_00a9a7d0
+// 00a9a7d0  Physics_WriteConeLimitAttrs
 
-void FUN_00a9a7d0(undefined1 param_1,undefined1 param_2,undefined1 param_3,undefined1 param_4,
-                 undefined4 param_5,undefined4 param_6,undefined4 param_7)
+/* AI name (high): Writes cone-limit attributes such as isEnabled and minAngle */
+
+void Physics_WriteConeLimitAttrs
+               (undefined1 param_1,undefined1 param_2,undefined1 param_3,undefined1 param_4,
+               undefined4 param_5,undefined4 param_6,undefined4 param_7)
 
 {
   undefined4 uVar1;
@@ -23581,7 +23835,7 @@ void FUN_00a9a7d0(undefined1 param_1,undefined1 param_2,undefined1 param_3,undef
   short local_14 [8];
   
   if (DAT_01161af8 == -1) {
-    FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+    Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
     psVar2 = local_14;
     pcVar5 = "TYPE_CONE_LIMIT";
     FUN_00bd9210("TYPE_CONE_LIMIT",psVar2);
@@ -23589,30 +23843,30 @@ void FUN_00a9a7d0(undefined1 param_1,undefined1 param_2,undefined1 param_3,undef
     FUN_00a511c0(pcVar5,psVar2);
     DAT_01161af8 = local_14[0];
   }
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
   psVar2 = (short *)FUN_00bd9170(0);
   *psVar2 = DAT_01161af8;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"isEnabled");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"isEnabled");
   puVar3 = (undefined1 *)FUN_00bd91a0(0);
   *puVar3 = param_1;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"twistAxisInA");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"twistAxisInA");
   puVar3 = (undefined1 *)FUN_00bd91a0(0);
   *puVar3 = param_2;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"refAxisInB");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"refAxisInB");
   puVar3 = (undefined1 *)FUN_00bd91a0(0);
   *puVar3 = param_3;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"angleMeasurementMode");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"angleMeasurementMode");
   puVar3 = (undefined1 *)FUN_00bd91a0(0);
   *puVar3 = param_4;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"minAngle");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"minAngle");
   puVar4 = (undefined4 *)FUN_00bd9150(0);
   uVar1 = unaff_ESI[1];
   *puVar4 = param_5;
-  FUN_00bd90c0(*unaff_ESI,uVar1,"maxAngle");
+  Symbol_LookupStringOffset(*unaff_ESI,uVar1,"maxAngle");
   puVar4 = (undefined4 *)FUN_00bd9150(0);
   uVar1 = *unaff_ESI;
   *puVar4 = param_6;
-  FUN_00bd90c0(uVar1,unaff_ESI[1],"angularLimitsTauFactor");
+  Symbol_LookupStringOffset(uVar1,unaff_ESI[1],"angularLimitsTauFactor");
   puVar4 = (undefined4 *)FUN_00bd9150(0);
   *puVar4 = param_7;
   return;
@@ -23620,9 +23874,12 @@ void FUN_00a9a7d0(undefined1 param_1,undefined1 param_2,undefined1 param_3,undef
 
 
 
-// 00a9a960  FUN_00a9a960
+// 00a9a960  Physics_WriteAngFrictionProps
 
-void FUN_00a9a960(undefined1 param_1,undefined1 param_2,undefined1 param_3,undefined4 param_4)
+/* AI name (high): Writes angular friction named properties to config */
+
+void Physics_WriteAngFrictionProps
+               (undefined1 param_1,undefined1 param_2,undefined1 param_3,undefined4 param_4)
 
 {
   short *psVar1;
@@ -23633,7 +23890,7 @@ void FUN_00a9a960(undefined1 param_1,undefined1 param_2,undefined1 param_3,undef
   short local_c [6];
   
   if (DAT_01161afc == -1) {
-    FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+    Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
     psVar1 = local_c;
     pcVar4 = "TYPE_ANG_FRICTION";
     FUN_00bd9210("TYPE_ANG_FRICTION",local_c);
@@ -23641,19 +23898,19 @@ void FUN_00a9a960(undefined1 param_1,undefined1 param_2,undefined1 param_3,undef
     FUN_00a511c0(pcVar4,psVar1);
     DAT_01161afc = local_c[0];
   }
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
   psVar1 = (short *)FUN_00bd9170(0);
   *psVar1 = DAT_01161afc;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"isEnabled");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"isEnabled");
   puVar2 = (undefined1 *)FUN_00bd91a0(0);
   *puVar2 = param_1;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"firstFrictionAxis");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"firstFrictionAxis");
   puVar2 = (undefined1 *)FUN_00bd91a0(0);
   *puVar2 = param_2;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"numFrictionAxes");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"numFrictionAxes");
   puVar2 = (undefined1 *)FUN_00bd91a0(0);
   *puVar2 = param_3;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"maxFrictionTorque");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"maxFrictionTorque");
   puVar3 = (undefined4 *)FUN_00bd9150(0);
   *puVar3 = param_4;
   return;
@@ -23661,10 +23918,13 @@ void FUN_00a9a960(undefined1 param_1,undefined1 param_2,undefined1 param_3,undef
 
 
 
-// 00a9aa80  FUN_00a9aa80
+// 00a9aa80  Havok_SetAngMotorAttributes
 
-void FUN_00a9aa80(undefined1 param_1,undefined1 param_2,undefined2 param_3,undefined2 param_4,
-                 undefined2 param_5,undefined4 param_6,undefined4 param_7)
+/* AI name (high): sets TYPE_ANG_MOTOR and motor attribute names */
+
+void Havok_SetAngMotorAttributes
+               (undefined1 param_1,undefined1 param_2,undefined2 param_3,undefined2 param_4,
+               undefined2 param_5,undefined4 param_6,undefined4 param_7)
 
 {
   undefined4 uVar1;
@@ -23677,7 +23937,7 @@ void FUN_00a9aa80(undefined1 param_1,undefined1 param_2,undefined2 param_3,undef
   short local_14 [8];
   
   if (DAT_01161b00 == -1) {
-    FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+    Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
     psVar2 = local_14;
     pcVar6 = "TYPE_ANG_MOTOR";
     FUN_00bd9210("TYPE_ANG_MOTOR",psVar2);
@@ -23685,40 +23945,43 @@ void FUN_00a9aa80(undefined1 param_1,undefined1 param_2,undefined2 param_3,undef
     FUN_00a511c0(pcVar6,psVar2);
     DAT_01161b00 = local_14[0];
   }
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],&DAT_00fc896c);
   psVar2 = (short *)FUN_00bd9170(0);
   *psVar2 = DAT_01161b00;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"isEnabled");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"isEnabled");
   puVar3 = (undefined1 *)FUN_00bd9140(0);
   *puVar3 = param_1;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"motorAxis");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"motorAxis");
   puVar3 = (undefined1 *)FUN_00bd91a0(0);
   *puVar3 = param_2;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"initializedOffset");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"initializedOffset");
   puVar4 = (undefined2 *)FUN_00bd9170(0);
   *puVar4 = param_3;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"previousTargetAngleOffset");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"previousTargetAngleOffset");
   puVar4 = (undefined2 *)FUN_00bd9170(0);
   *puVar4 = param_4;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"correspondingAngLimitSolverResultOffset");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"correspondingAngLimitSolverResultOffset");
   puVar4 = (undefined2 *)FUN_00bd9170(0);
   *puVar4 = param_5;
-  FUN_00bd90c0(*unaff_ESI,unaff_ESI[1],"targetAngle");
+  Symbol_LookupStringOffset(*unaff_ESI,unaff_ESI[1],"targetAngle");
   puVar5 = (undefined4 *)FUN_00bd9150(0);
   uVar1 = unaff_ESI[1];
   *puVar5 = param_6;
-  FUN_00bd90c0(*unaff_ESI,uVar1,"motor");
-  puVar5 = (undefined4 *)FUN_00bd9120(0);
+  Symbol_LookupStringOffset(*unaff_ESI,uVar1,"motor");
+  puVar5 = (undefined4 *)Index_GetDwordPtr(0);
   *puVar5 = param_7;
   return;
 }
 
 
 
-// 00a9ac10  FUN_00a9ac10
+// 00a9ac10  RagdollMotor_SetParams
 
-void FUN_00a9ac10(undefined4 *param_1,undefined1 param_2,undefined2 param_3,undefined2 param_4,
-                 undefined4 *param_5,undefined4 *param_6)
+/* AI name (high): sets TYPE_RAGDOLL_MOTOR attributes and motor values */
+
+void RagdollMotor_SetParams
+               (undefined4 *param_1,undefined1 param_2,undefined2 param_3,undefined2 param_4,
+               undefined4 *param_5,undefined4 *param_6)
 
 {
   short *psVar1;
@@ -23730,7 +23993,7 @@ void FUN_00a9ac10(undefined4 *param_1,undefined1 param_2,undefined2 param_3,unde
   short local_14 [8];
   
   if (DAT_01161b04 == -1) {
-    FUN_00bd90c0(*param_1,param_1[1],&DAT_00fc896c);
+    Symbol_LookupStringOffset(*param_1,param_1[1],&DAT_00fc896c);
     psVar1 = local_14;
     pcVar6 = "TYPE_RAGDOLL_MOTOR";
     FUN_00bd9210("TYPE_RAGDOLL_MOTOR",psVar1);
@@ -23738,33 +24001,33 @@ void FUN_00a9ac10(undefined4 *param_1,undefined1 param_2,undefined2 param_3,unde
     FUN_00a511c0(pcVar6,psVar1);
     DAT_01161b04 = local_14[0];
   }
-  FUN_00bd90c0(*param_1,param_1[1],&DAT_00fc896c);
+  Symbol_LookupStringOffset(*param_1,param_1[1],&DAT_00fc896c);
   psVar1 = (short *)FUN_00bd9170(0);
   *psVar1 = DAT_01161b04;
-  FUN_00bd90c0(*param_1,param_1[1],"isEnabled");
+  Symbol_LookupStringOffset(*param_1,param_1[1],"isEnabled");
   puVar2 = (undefined1 *)FUN_00bd9140(0);
   *puVar2 = param_2;
-  FUN_00bd90c0(*param_1,param_1[1],"initializedOffset");
+  Symbol_LookupStringOffset(*param_1,param_1[1],"initializedOffset");
   puVar3 = (undefined2 *)FUN_00bd9170(0);
   *puVar3 = param_3;
-  FUN_00bd90c0(*param_1,param_1[1],"previousTargetAnglesOffset");
+  Symbol_LookupStringOffset(*param_1,param_1[1],"previousTargetAnglesOffset");
   puVar3 = (undefined2 *)FUN_00bd9170(0);
   *puVar3 = param_4;
-  FUN_00bd90c0(*param_1,param_1[1],"targetFrameAinB");
+  Symbol_LookupStringOffset(*param_1,param_1[1],"targetFrameAinB");
   puVar4 = (undefined4 *)FUN_00bd91c0(0);
   for (iVar5 = 0xc; iVar5 != 0; iVar5 = iVar5 + -1) {
     *puVar4 = *param_5;
     param_5 = param_5 + 1;
     puVar4 = puVar4 + 1;
   }
-  FUN_00bd90c0(*param_1,param_1[1],"motors");
-  puVar4 = (undefined4 *)FUN_00bd9120(0);
+  Symbol_LookupStringOffset(*param_1,param_1[1],"motors");
+  puVar4 = (undefined4 *)Index_GetDwordPtr(0);
   *puVar4 = *param_6;
-  FUN_00bd90c0(*param_1,param_1[1],"motors");
-  puVar4 = (undefined4 *)FUN_00bd9120(1);
+  Symbol_LookupStringOffset(*param_1,param_1[1],"motors");
+  puVar4 = (undefined4 *)Index_GetDwordPtr(1);
   *puVar4 = param_6[1];
-  FUN_00bd90c0(*param_1,param_1[1],"motors");
-  puVar4 = (undefined4 *)FUN_00bd9120(2);
+  Symbol_LookupStringOffset(*param_1,param_1[1],"motors");
+  puVar4 = (undefined4 *)Index_GetDwordPtr(2);
   *puVar4 = param_6[2];
   return;
 }

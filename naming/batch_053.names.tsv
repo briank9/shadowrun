@@ -1,0 +1,301 @@
+address	name	confidence	reason
+00407a60	Wrap_ReturnConst8876086c_A	low	Tiny wrapper returning constant 0x8876086c
+00407aa0	Wrap_ReturnConst8876086c_B	low	Tiny wrapper returning constant 0x8876086c
+00414150	CSRScoreBoardList_ScalarDtor	med	Calls CSRScoreBoardList dtor then conditional free
+004156b0	RefBuf_ReleaseAtOffset8	med	InterlockedDecrement on buffer refcount at offset 8
+00418c20	UI_OnKeyMessage	high	GetKeyState/ToUnicode modifiers and Xui class checks
+0041ddd0	XuiScene_IsClassRegistered	med	Looks up L"XuiScene" class via FUN_00b7bad7
+00427340	Init_ZeroAndSetPair	low	Memset-style init then stores two fields
+00428ca0	Init_TaggedDefault	low	Zeroes fields and stores tag 0x14
+004298f0	Init_ZeroAndSetFirst_A	low	Memset-style init then stores one field
+00429920	Init_ZeroAndSetFirst_B	low	Memset-style init then stores one field
+0042e410	GetIntOrNeg1	low	Calls helper; returns value or -1 on failure
+0042e9e0	Global_ClearFlag_011dcdcc	low	Sets global DAT_011dcdcc to zero
+0042fcb0	Init_ZeroAndSetFirst_C	low	Memset-style init then stores one field
+0042feb0	Xui_InvokeWithScratch	low	Two helper calls with local scratch buffers
+00431000	Handle_CloseAndZero	low	Calls helper on handle then zeroes it
+00433390	Shell_LoadAndTransition	high	Loads srshell.xzp; TransTo/TransBackTo transition strings
+00435320	Xui_ApplyFrom004351a0	low	Helper call then Xui call with scratch buffer
+00435440	Xui_ApplyFrom00435250	low	Helper call then Xui call with scratch buffer
+0043ab70	SharedPtr_AssignAddRef	med	Copies pointer with InterlockedIncrement refcount
+0043e6a0	Xui_ApplyFrom0043e640	low	Helper call then Xui call with scratch buffer
+0043fe90	Transition_SetupNamedTrack	med	Formats "%s%s" and "end%s%s" track names
+004408a0	Loadout_PickUniqueItem	med	Random pick avoiding repeats; sniperrifle/dwarf4/economy1 strings
+004412a0	GetPairFromEntry	low	Helper fills two outputs, error code on failure
+00450580	Probe_TwoStageThenFallback	low	Tries three helpers in sequence
+00450d30	Init_ZeroAndSetFirst_D	low	Memset-style init then stores one field
+00451d70	Init_ZeroAll	low	Memset-style init only
+00457d30	Sort_InsertionWithComparator	med	Insertion-style sort using comparator function pointer
+00457ec0	Vector_RotateElements	med	Memmove-based rotate of 4-byte element ranges
+00458450	Vector8_Reserve	med	Grows 8-byte element vector with bad_alloc check
+00461e70	Copy_Array40ByteElements	med	Copies 5-dword elements in a loop
+00464e10	Settings_BuildControlsPage	high	Builds btn_ControlsN and txt_settings_* layout entries
+00469ca0	Enumerate_UntilNullIndexed	med	Loops indexed lookup with refcounts until null
+0046b860	Unpack_U16TypeAndValue	med	Splits 16-bit value into 2-bit type and 13-bit value
+0046e710	List_SkipSentinels	low	Walks linked list to node with flag set
+00470460	Tree_EraseRange	med	Tree erase with out_of_range check and node free
+00475580	Snapshot_CopyPerSlotUnderLock	med	Copies per-slot values under critical section
+0047b680	Task_RunWithTlsCounter	low	Job runner with TLS lookup and counters
+004873d0	List_InitSentinel	med	Initialises circular list head node
+00487af0	Crc32_Update	high	CRC-32 table update over byte buffer
+0048beb0	Fs_CreateDirectoryRecursive	high	CreateDirectoryA with recursive parent creation
+0048fb60	Setter_CopyField44	low	Copies field at offset 0x44 from other object
+00493260	Container_ForEachElement	med	Iterates container calling element callback
+00495430	Str_ParseIntAtField8	high	Calls w__wtoi on string at offset 8
+004a47e0	Wrap_ForwardTo004a38a0	low	Forwards both args to one helper
+004a8d40	Global_ReleaseSingleton	med	Calls vtable release on global object, clears pointer
+004ab420	Setter_Field24	low	Stores parameter at offset 0x24
+004ac9b0	Anim_ComputeWrappedFraction	low	Wraps float fraction via virtual calls
+004c0b20	Geom_BuildFromParams	low	Large float geometry routine, no clear strings
+004c95c0	Unk_Alloc_004c95c0	low	Allocation with bad_alloc check, no other evidence
+004d4df0	Netlib_CheckUserIdentifier	low	Calls UserIdentifier ctor/dtor helper
+004d9f30	Event_SignalUnderLock	med	SetEvent under critical section
+004dc0e0	Release_DecrementAndUnlock	med	InterlockedDecrement then LeaveCriticalSection
+004df3b0	Lock_EnterAndAddRef	low	EnterCriticalSection with interlocked increment
+004eb8c0	Wrap_CheckedCall_004eb2d0	low	Calls helper with fatal check on failure
+004ee5f0	Check_FatalOnNull_004ee5f0	low	Calls no-return helper on failure
+004f0300	Table_LockedLookup	low	Lookup under critical section with fatal check
+004fcc40	Check_FatalOnNull_004fcc40	low	Calls no-return helper on failure
+005071e0	Dispatch_InitTwoStages	low	Calls two helpers in sequence
+0050f4f0	Unk_Fatal_0050f4f0	low	Large routine with fatal path, no other evidence
+00518d30	SharedBuf_CopyRef	med	Interlocked increment/decrement refcount with fatal free
+0051fc10	Unk_Leaf_0051fc10	low	Small leaf, no callees or strings
+00526cf0	Unk_Leaf_00526cf0	low	Small leaf, no callees or strings
+0052c9a0	SharedBuf_ReleaseRef	med	Interlocked decrement with fatal free on zero
+0052cdf0	Ref_SwapIncDec	low	Interlocked increment then decrement with fatal check
+00548950	Math_Length	med	Computes square root via SQRT of helper result
+0054f040	Check_FatalOnNull_0054f040	low	Calls no-return helper on failure
+005512c0	Unk_CallsPair_005512c0	low	Calls two helpers, no strings
+00553080	Wrap_Call_005524f0	low	Thin wrapper around one helper
+00565710	Wrap_Call_0047c770	low	Thin wrapper around one helper
+005621e0	Init_WithFatalCheck	low	Helper call with fatal check on failure
+00566d40	Unk_Forward_00566d40	low	Forwards to one helper, no other evidence
+0057e460	Obj_ValidateOrFatal	low	Validation path with fatal check
+00585920	Wrap_Call_00588ef0	low	Thin wrapper around one helper
+00588410	SharedBuf_CopyWithAddRef	med	Interlocked increment on copied buffer reference
+0058c4e0	Check_FatalOnNull_0058c4e0	low	Calls no-return helper on failure
+0058ee70	Wrap_Call_0058cc20	low	Thin wrapper around one helper
+0058f370	String_AppendChecked	med	length_error and bad_alloc checks, string copy helpers
+0058fd60	Wrap_Call_0058f5d0	low	Thin wrapper around one helper
+00594a40	Unk_CallsTriple_00594a40	low	Calls three helpers, no strings
+005961f0	Unk_Leaf_005961f0	low	Leaf routine, no callees or strings
+0059c860	CriticalSection_DestroyWrapper	med	DeleteCriticalSection then helper cleanup
+0059de80	Unk_CallsPair_0059de80	low	Calls two helpers, no strings
+005a4c50	Unk_Leaf_005a4c50	low	Small leaf, no callees or strings
+005a6760	Vector_AppendCheckedMemmove	med	length_error check then memmove_s copy
+005aad90	Unk_Leaf_005aad90	low	Small leaf, no callees or strings
+005c63c0	Unk_CallsPair_005c63c0	low	Calls two helpers, no strings
+005cd340	Unk_Leaf_005cd340	low	Small leaf, no callees or strings
+005d8d90	Unk_Leaf_005d8d90	low	Small leaf, no callees or strings
+005d8f00	Str_FormatAndStore	low	Calls string format helper with two args
+005db210	Math_ComputeDistance	med	Square root of vector helper results
+005db430	Unk_CallsPair_005db430	low	Calls two helpers, no strings
+005fbfd0	AIMap_InitPositionInfo	med	Constructs AIMap_PositionInfo with bad_alloc check
+00602bf0	Unk_Leaf_00602bf0	low	Small leaf, no callees or strings
+006083c0	Wrap_Call_00608e70	low	Thin wrapper around one helper
+0060c200	Unk_Leaf_0060c200	low	Small leaf, no callees or strings
+006104f0	Unk_Alloc_006104f0	low	Allocation with bad_alloc check, no other evidence
+00611dc0	Check_FatalOnNull_00611dc0	low	Calls no-return helper on failure
+006317a0	Unk_Leaf_006317a0	low	Small leaf, no callees or strings
+00639c80	Unk_CallsPair_00639c80	low	Calls two helpers, no strings
+0063a1f0	Moniker_Init	med	Moniker constructor helper
+0063a8c0	Net_UnregisterKeyLogged	high	Logs "XNetUnregisterKey %s failed with result:%d"
+0063acd0	Net_LockedForwardCall	low	Helper call under lock with unlock
+00645e20	Unk_CallsPair_00645e20	low	Calls two helpers, no strings
+00646030	Replication_AddTransactionLogged	high	Logs "adding transaction number %d of type %s"
+0065d250	Unk_Leaf_0065d250	low	Small leaf, no callees or strings
+00661b30	Unk_Leaf_00661b30	low	Small leaf, no callees or strings
+00662b10	Bitstream_WriteObject	med	Bitstream virtual calls to serialize an object
+0066a5e0	Unk_CallsPair_0066a5e0	low	Calls two helpers, no strings
+00670d70	Wrap_Call_00670c30	low	Thin wrapper around one helper
+00671a00	Unk_CallsPair_00671a00	low	Calls two helpers, no strings
+00673800	Unk_CallsPair_00673800	low	Calls two helpers, no strings
+00673fb0	Wrap_Call_00673f40	low	Thin wrapper around one helper
+00674230	Registry_SetStringValue	high	Calls RegSetValueExA
+006789f0	Unk_Leaf_006789f0	low	Small leaf, no callees or strings
+0067e330	Unk_CallsOne_0067e330	low	Calls one helper, no strings
+006892e0	Event_CreateNamed	med	Calls CreateEventA via helper
+0068ce40	Unk_Leaf_0068ce40	low	Small leaf, no callees or strings
+0069d4d0	CriticalSection_LockedCall	low	Helper call under critical section
+0069d700	Unk_LockedCall_0069d700	low	Helper call under critical section with fatal check
+0069f240	Unk_CallsPair_0069f240	low	Calls two helpers, no strings
+006a5a70	Wrap_Call_00488ca0	low	Thin wrapper around one helper
+006c2500	Unk_Leaf_006c2500	low	Large leaf, no callees or strings
+006edca0	Unk_Leaf_006edca0	low	Small leaf, no callees or strings
+006f3be0	Server_AllocConsoleAndTitle	high	AllocConsole, SetConsoleTitleA, "Shadowrun Dedicated Server"
+006f7cc0	Unk_Leaf_006f7cc0	low	Leaf routine, no callees or strings
+00704cd0	Check_FatalOnNull_00704cd0	low	Calls no-return helper on failure
+0072c060	Unk_Leaf_0072c060	low	Large leaf, no callees or strings
+0072f2a0	Unk_Leaf_0072f2a0	low	Small leaf, no callees or strings
+007392d0	Net_GameSearchStop	high	Logs "quick match stopped" for network:GameSearch
+00743ec0	Unk_Leaf_00743ec0	low	Small leaf, no callees or strings
+007461e0	Wrap_Call_00745e50	low	Thin wrapper around one helper
+0074dc90	Unk_CallsOne_0074dc90	low	Calls one helper, no strings
+0076eb60	Wrap_Call_00611d40	low	Thin wrapper around one helper
+0077ce80	Wrap_Call_00721990	low	Thin wrapper around one helper
+0077e050	Unk_CallsTriple_0077e050	low	Calls three helpers, no strings
+0077ee60	Unk_Leaf_0077ee60	low	Small leaf, no callees or strings
+007821d0	Unk_Leaf_007821d0	low	Small leaf, no callees or strings
+00786bc0	Unk_Leaf_00786bc0	low	Small leaf, no callees or strings
+0078c740	Wrap_Call_0078b710	low	Thin wrapper around one helper
+0078d370	Wrap_Call_0078c4e0	low	Thin wrapper around one helper
+0078e610	Unk_CallsTriple_0078e610	low	Calls three helpers, no strings
+00790a80	Wrap_Call_007904b0	low	Thin wrapper around one helper
+00790ca0	Wrap_Call_0078f220	low	Thin wrapper around one helper
+0079df20	Unk_Leaf_0079df20	low	Small leaf, no callees or strings
+007a1f50	Unk_Alloc_007a1f50	low	Allocation with bad_alloc check, no other evidence
+007a62d0	Unk_Leaf_007a62d0	low	Leaf routine, no callees or strings
+007b0570	Unk_Leaf_007b0570	low	Small leaf, no callees or strings
+007cc240	Unk_Dispatch_007cc240	low	Dispatches to many helpers, no strings
+007ce070	Net_HandleConnectionEvent	low	DyconetConnectionIdentifier plus several helpers
+007d6bd0	Wrap_Call_007d52e0	low	Thin wrapper around one helper
+007d8920	Unk_CallsTriple_007d8920	low	Calls three helpers, no strings
+007eab70	Unk_Leaf_007eab70	low	Small leaf, no callees or strings
+007eae10	Unk_Leaf_007eae10	low	Small leaf, no callees or strings
+007eaed0	Unk_Leaf_007eaed0	low	Small leaf, no callees or strings
+007eafc0	Check_FatalOnNull_007eafc0	low	Calls no-return helper on failure
+007ebb10	Wrap_Call_007eb570	low	Thin wrapper around one helper
+007f7130	Rand_ChooseAndCall	low	Random index then helper call
+0080ab10	Unk_CallsPair_0080ab10	low	Calls two helpers, no strings
+00832000	Unk_Leaf_00832000	low	Small leaf, no callees or strings
+00836f90	Unk_Leaf_00836f90	low	Small leaf, no callees or strings
+00837510	Unk_Leaf_00837510	low	Small leaf, no callees or strings
+0083dac0	Unk_Leaf_0083dac0	low	Large leaf, no callees or strings
+008460f0	Check_FatalOnNull_008460f0	low	Calls no-return helper on failure
+00849240	Unk_Leaf_00849240	low	Small leaf, no callees or strings
+0084c920	Unk_Leaf_0084c920	low	Small leaf, no callees or strings
+0084e180	Wrap_Call_0084dfc0	low	Thin wrapper around one helper
+00855950	Unk_Leaf_00855950	low	Small leaf, no callees or strings
+008562e0	Unk_Dispatch_008562e0	low	Dispatches to many helpers, no strings
+00858bb0	Wrap_Call_008588d0	low	Thin wrapper around one helper
+00859dc0	Unk_Leaf_00859dc0	low	Small leaf, no callees or strings
+00859ed0	Unk_Leaf_00859ed0	low	Small leaf, no callees or strings
+00862f60	Unk_Leaf_00862f60	low	Small leaf, no callees or strings
+00863950	Wrap_Call_00863720	low	Thin wrapper around one helper
+00882bd0	Unk_Leaf_00882bd0	low	Small leaf, no callees or strings
+00885d70	Unk_Leaf_00885d70	low	Large leaf, no callees or strings
+00887a70	Unk_Leaf_00887a70	low	Small leaf, no callees or strings
+008976b0	Check_FatalOnNull_008976b0	low	Calls no-return helper on failure
+00897a00	Net_CreateConnectionIdentifier	med	Builds DyconetConnectionIdentifier and helpers
+008a95c0	Wrap_Call_008a7770	low	Thin wrapper around one helper
+008ae890	Unk_CallsOne_008ae890	low	Calls one helper, no strings
+008b3790	Unk_Alloc_008b3790	low	Allocation and fatal path, no other evidence
+008babd0	Vector_ReserveChecked	med	length_error and bad_alloc checks on reserve
+008bbaa0	Unk_Vector_008bbaa0	low	length_error check then one helper
+008c0b20	Wrap_Call_008c0ad0	low	Thin wrapper around one helper
+008fdd30	Wrap_Call_00789fc0	low	Thin wrapper around one helper
+00902070	Wrap_Call_004462f0	low	Thin wrapper around one helper
+00906030	Unk_Leaf_00906030	low	Small leaf, no callees or strings
+0090c970	Unk_Leaf_0090c970	low	Small leaf, no callees or strings
+00919870	Unk_Alloc_00919870	low	bad_alloc check, no other evidence
+0091abc0	Unk_CallsCheck_0091abc0	low	Helper call with fatal check
+0091e720	Wrap_Call_0091e170	low	Thin wrapper around one helper
+009388c0	Unk_Release_009388c0	low	Refcount decrement then helper calls
+009922a0	MemoryMgr_FreeBlockAndUnlink	med	Calls MemoryMgr::Free after unlink helpers
+00992940	MemoryMgr_FreeSimple	med	Calls MemoryMgr::Free
+00994010	Wrap_Call_009c9230	low	Thin wrapper around one helper
+009979d0	Wrap_Call_00996d10	low	Thin wrapper around one helper
+00998ba0	Unk_Leaf_00998ba0	low	Small leaf, no callees or strings
+0099bec0	MemoryMgr_FreeWrapper	med	Calls MemoryMgr::Free
+0099e630	MemoryMgr_FreeAndCall	low	MemoryMgr::Free then one helper
+0099f140	Wrap_Call_0099ec30	low	Thin wrapper around one helper
+009a1e80	MemoryMgr_FreeAndCall_009a1e80	low	MemoryMgr::Free then one helper
+009a8770	Wrap_Call_0099ffb0	low	Thin wrapper around one helper
+009ac7d0	Unk_Leaf_009ac7d0	low	Small leaf, no callees or strings
+009ad9f0	Unk_Dispatch_009ad9f0	low	Dispatches to several helpers, no strings
+009b01f0	Wrap_Call_009afa70	low	Thin wrapper around one helper
+009b1f30	MemoryMgr_ReallocBlock	med	MemoryMgr::Malloc then Free on old block
+009b4c70	Unk_Leaf_009b4c70	low	Small leaf, no callees or strings
+009b5180	Unk_CallsPair_009b5180	low	Calls two helpers, no strings
+009b6830	Unk_Dispatch_009b6830	low	MemoryMgr::Free plus two helpers
+009bb640	Wrap_Call_009a1ab0	low	Thin wrapper around one helper
+009be810	Unk_Locked_009be810	low	Many helpers under critical section
+009bf940	Unk_CallsPair_009bf940	low	Calls two helpers, no strings
+009c4160	Unk_Dispatch_009c4160	low	Dispatches to several helpers, no strings
+009c4fd0	Unk_Leaf_009c4fd0	low	Small leaf, no callees or strings
+009c6f00	Wrap_Call_009a97c0	low	Thin wrapper around one helper
+009c9ca0	Wrap_Call_009c9a60	low	Thin wrapper around one helper
+009cb300	Wrap_Call_009cb0a0	low	Thin wrapper around one helper
+009cb4f0	Wrap_Call_009cb390	low	Thin wrapper around one helper
+009ce650	MemoryMgr_FreeList	med	Calls MemoryMgr::Free in a loop
+009ce9a0	Wrap_Call_009c7950	low	Thin wrapper around one helper
+009d2930	Unk_Leaf_009d2930	low	Small leaf, no callees or strings
+009d3700	Wrap_Call_009bba30	low	Thin wrapper around one helper
+009e0660	Wrap_Call_009899f6	low	Thin wrapper around one helper
+009e2e00	Unk_Dispatch_009e2e00	low	Calls two helpers, no strings
+009e36e0	Unk_Leaf_009e36e0	low	Large leaf, no callees or strings
+009f6040	Unk_Leaf_009f6040	low	Small leaf, no callees or strings
+00a0e989	Unk_Leaf_00a0e989	low	Leaf routine, no callees or strings
+00a4a500	Log_FormatMessage	med	vsnprintf-based message formatting
+00a4afa0	Tls_SetSlotAndInit	med	TlsSetValue with slot init helper
+00a4cd00	Unk_Leaf_00a4cd00	low	Small leaf, no callees or strings
+00a4d300	Unk_Leaf_00a4d300	low	Leaf routine, no callees or strings
+00a4d8b0	Tls_GetCurrentSlot	med	TlsGetValue with slot helper
+00a4dd00	Tls_GetSlotChecked	med	TlsGetValue with two slot helpers
+00a4e530	Unk_Tls_00a4e530	low	TlsGetValue with slot helpers, large body
+00a6ce70	Raycast_GetCachedTlsEntry	med	Tag string "TtRayCstCached" with TlsGetValue
+00a7e9d0	Wrap_Call_00af95f0	low	Thin wrapper around one helper
+00a94d60	Unk_Leaf_00a94d60	low	Small leaf, no callees or strings
+00a96520	Unk_Leaf_00a96520	low	Small leaf, no callees or strings
+00a98980	Unk_Dispatch_00a98980	low	Calls three helpers, no strings
+00aa5730	Wrap_Call_00aa56b0	low	Thin wrapper around one helper
+00ab3460	Unk_Dispatch_00ab3460	low	Dispatches to many helpers, no strings
+00ab5eb0	Unk_Wrap_00ab5eb0	low	Thin wrapper around one helper
+00ab6400	Unk_Leaf_00ab6400	low	Large leaf, no callees or strings
+00ac2400	Unk_CallsPair_00ac2400	low	Calls two helpers, no strings
+00ac3d80	Unk_Leaf_00ac3d80	low	Small leaf, no callees or strings
+00acc130	Unk_Leaf_00acc130	low	Small leaf, no callees or strings
+00acc330	Wrap_Call_00acc130	low	Thin wrapper around one helper
+00acd5e0	Unk_Dispatch_00acd5e0	low	Calls three helpers, no strings
+00af33c0	Wrap_Call_00a910c0	low	Thin wrapper around one helper
+00af4fd0	Wrap_Call_00af68b0	low	Thin wrapper around one helper
+00b11a30	Physics_BuildCollisionGroup	low	Havok-style helper calls, no strings
+00b1dea0	Tls_GetSlotWrapper	low	TlsGetValue wrapper with slot helper
+00b30100	Unk_Tls_00b30100	low	TlsGetValue with helpers, large body
+00b4e380	Unk_Tls_00b4e380	low	TlsGetValue with slot helpers
+00b5e2f0	Unk_Dispatch_00b5e2f0	low	Calls four helpers, no strings
+00b5ed30	Unk_Leaf_00b5ed30	low	Leaf routine, no callees or strings
+00b73f9e	Unk_Leaf_00b73f9e	low	Leaf routine, no callees or strings
+00b75993	Wrap_Call_00b751cb	low	Thin wrapper around one helper
+00b75b31	Unk_Leaf_00b75b31	low	Small leaf, no callees or strings
+00b75c57	Unk_Dispatch_00b75c57	low	Calls three helpers, no strings
+00b768cb	Unk_Leaf_00b768cb	low	Small leaf, no callees or strings
+00b772f0	Wrap_Call_00b74b10	low	Thin wrapper around one helper
+00b77e62	Unk_CallsPair_00b77e62	low	Calls two helpers, no strings
+00b7c6da	Xui_CreateElementByClass	high	Looks up L"XuiImage" and L"XuiElement" classes
+00b7df70	Unk_Leaf_00b7df70	low	Small leaf, no callees or strings
+00b7ecc0	Unk_Dispatch_00b7ecc0	low	Calls three helpers, no strings
+00b7fbcb	Unk_ClearAfterInit_00b7fbcb	low	Memset-style init helper
+00b820ff	Unk_Leaf_00b820ff	low	Leaf routine, no callees or strings
+00b83101	Unk_Dispatch_00b83101	low	Calls several helpers, no strings
+00b854aa	Timer_GetTickLocked	med	GetTickCount under critical section
+00b85da5	Unk_CallsPair_00b85da5	low	Calls two helpers, no strings
+00b868c7	Unk_Leaf_00b868c7	low	Small leaf, no callees or strings
+00b86cdd	Unk_CallsPair_00b86cdd	low	Calls two helpers, no strings
+00b8897d	Unk_ClearAfterInit_00b8897d	low	Memset-style init helper
+00b889ec	Unk_ClearAfterInit_00b889ec	low	Memset-style init helper
+00b8bc38	Unk_Dispatch_00b8bc38	low	Dispatches to several helpers, no strings
+00b8d332	Unk_CallsPair_00b8d332	low	Calls two helpers, no strings
+00b94bee	Unk_CallsPair_00b94bee	low	Calls two helpers, no strings
+00b95883	Unk_CallsPair_00b95883	low	Calls two helpers, no strings
+00b991da	Unk_CallsPair_00b991da	low	Calls two helpers, no strings
+00b9ae97	Unk_CallsPair_00b9ae97	low	Calls two helpers, no strings
+00b9b124	Wrap_Call_00427720	low	Thin wrapper around one helper
+00b9e956	Unk_CallsPair_00b9e956	low	Calls two helpers, no strings
+00b9edd4	Xui_CandidateListClassLookup	med	Looks up XuiHorzCandidateList and XuiCandidateList classes
+00ba2407	Unk_Dispatch_00ba2407	low	Calls three helpers, no strings
+00ba33da	Wrap_Call_00ba3379	low	Thin wrapper around one helper
+00ba5f91	Unk_Dispatch_00ba5f91	low	Calls three helpers, no strings
+00ba8ee1	Unk_Dispatch_00ba8ee1	low	Dispatches to many helpers, no strings
+00bafbdb	Unk_Dispatch_00bafbdb	low	Calls four helpers, no strings
+00bb32d5	Wrap_Call_00bb90cd	low	Thin wrapper around one helper
+00bb3e87	Unk_Leaf_00bb3e87	low	Small leaf, no callees or strings
+00bb6ca5	Unk_Leaf_00bb6ca5	low	Leaf routine, no callees or strings
+00bb75a1	Unk_CallsPair_00bb75a1	low	Calls two helpers, no strings
+00bca6d0	Unk_Dispatch_00bca6d0	low	Calls three helpers, no strings
+00bcde70	Check_FatalOnNull_00bcde70	low	Calls no-return helper on failure
+00bce250	Check_FatalOnNull_00bce250	low	Calls no-return helper on failure
+00bd7b20	Unk_CallsPair_00bd7b20	low	Calls two helpers, no strings
+00bdaa90	Unk_Leaf_00bdaa90	low	Leaf routine, no callees or strings
+00be6010	Unk_Leaf_00be6010	low	Large leaf, no callees or strings
+00c1bb70	Unk_Leaf_00c1bb70	low	Large leaf, no callees or strings

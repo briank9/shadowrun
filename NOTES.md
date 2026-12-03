@@ -109,3 +109,4 @@ Recommended: separate STANDARD Windows account `decomp` for agents + SSH (contai
   RTM .42 vs SP1 .762 not distinguishable from Rich - test both); ~160 objs from VS2003 7.10 builds 3077/4035 (prob. middleware libs e.g. Havok -> skip).
   Needed: VS2005 cl.exe/link.exe (user's own legit copy), flags found by trial. Approach: reccmp-style project (annotations
   `// FUNCTION: SHADOWRUN 0x...`, recompile + compare per function, as LEGO Island decomp does) driven by agents.
+- 2026-12-03: HAIKU NAMING PASS 1: 58 batches x 300 (naming/, INSTRUCTIONS.md), 17,339 functions: high 1,589 / med 9,054 / low 6,696. ~3 min per batch per agent, ~230K Haiku tokens per batch, ran 8-20 agents in parallel. tools/ApplyNames.java applied high+med as names (10,643), low as comments. Unnamed FUN_ now 6,696. NEXT: pass 2 on the low ones with neighbours named, then quality spot-check.

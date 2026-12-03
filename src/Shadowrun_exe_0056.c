@@ -2,21 +2,25 @@
 
 // 00b3d2b0  FUN_00b3d2b0
 
+/* AI guess (low): Matrix_CopyPairTransform - forwards two transform helpers */
+
 void FUN_00b3d2b0(undefined4 param_1,undefined4 param_2)
 
 {
   undefined1 local_50 [76];
   
-  FUN_00b3ce60(param_2);
+  Matrix_ComputeNegatedRotation(param_2);
   FUN_00b3cf00(param_1,local_50);
   return;
 }
 
 
 
-// 00b3d2e0  FUN_00b3d2e0
+// 00b3d2e0  Xform_ApplyMatrixToVec4Array
 
-void FUN_00b3d2e0(float *param_1,int param_2,int param_3,int param_4)
+/* AI name (med): applies 3x3 transform to array of vec4 entries */
+
+void Xform_ApplyMatrixToVec4Array(float *param_1,int param_2,int param_3,int param_4)
 
 {
   float fVar1;
@@ -64,9 +68,11 @@ void FUN_00b3d2e0(float *param_1,int param_2,int param_3,int param_4)
 
 
 
-// 00b3d450  FUN_00b3d450
+// 00b3d450  Quat_FromAxisAngle
 
-void FUN_00b3d450(float *param_1)
+/* AI name (med): Builds quaternion from axis and angle via sin and cos */
+
+void Quat_FromAxisAngle(float *param_1)
 
 {
   float fVar1;
@@ -93,7 +99,7 @@ char * Havok::hk_00b3d4c0(char *param_1)
 {
   float *in_ECX;
   
-  FUN_00b3be40(param_1);
+  Float4_IsFinite(param_1);
   if ((*param_1 != '\0') &&
      (ABS((in_ECX[3] * in_ECX[3] + in_ECX[2] * in_ECX[2] + *in_ECX * *in_ECX + in_ECX[1] * in_ECX[1]
           ) - 1.0) < 0.001)) {
@@ -106,9 +112,11 @@ char * Havok::hk_00b3d4c0(char *param_1)
 
 
 
-// 00b3d540  FUN_00b3d540
+// 00b3d540  Mat_ToQuaternion
 
-void FUN_00b3d540(float *param_1)
+/* AI name (high): rotation matrix to quaternion conversion */
+
+void Mat_ToQuaternion(float *param_1)
 
 {
   int iVar1;
@@ -156,10 +164,12 @@ void FUN_00b3d540(float *param_1)
 
 // 00b3d6e0  FUN_00b3d6e0
 
+/* AI guess (low): Wrap_Forward_b3d540 - Forwards to FUN_00b3d540 */
+
 void FUN_00b3d6e0(void)
 
 {
-  FUN_00b3d540();
+  Mat_ToQuaternion();
   return;
 }
 
@@ -167,11 +177,13 @@ void FUN_00b3d6e0(void)
 
 // 00b3d700  FUN_00b3d700
 
+/* AI guess (low): Wrap_61bf20 - Forwards to FUN_0061bf20 */
+
 void FUN_00b3d700(void)
 
 {
-  FUN_00b3d540();
-  FUN_0061bf20();
+  Mat_ToQuaternion();
+  Quat_Normalize();
   return;
 }
 
@@ -212,7 +224,7 @@ void Havok::hk_00b3d720(float *param_1,float *param_2,float param_3)
     local_14 = param_3 * param_2[3] + fVar1 * param_1[3];
   }
   else {
-    FUN_0061b5f0(fVar1);
+    Math_SafeAcos(fVar1);
     fVar6 = (float10)_CIsqrt();
     fVar7 = (float10)_CIsin();
     fVar5 = (float)fVar7 * (1.0 / (float)fVar6);
@@ -242,9 +254,11 @@ void Havok::hk_00b3d720(float *param_1,float *param_2,float param_3)
 
 
 
-// 00b3d9b0  FUN_00b3d9b0
+// 00b3d9b0  Vec3_OrthoBasis
 
-void FUN_00b3d9b0(float *param_1)
+/* AI name (med): Builds vector orthogonal to input */
+
+void Vec3_OrthoBasis(float *param_1)
 
 {
   bool bVar1;
@@ -349,10 +363,10 @@ void Havok::hk_00b3daf0(float *param_1)
     local_30[0] = 0.0;
     local_30[bVar5] = param_1[uVar4];
     local_30[uVar4] = -param_1[bVar5];
-    FUN_00b3d450(local_30,0x40490fdb);
+    Quat_FromAxisAngle(local_30,0x40490fdb);
     return;
   }
-  fVar6 = (float10)FUN_0061b5f0(fVar1);
+  fVar6 = (float10)Math_SafeAcos(fVar1);
   local_40 = local_30[2] * param_1[1] - local_30[1] * param_1[2];
   local_3c = local_30[0] * param_1[2] - *param_1 * local_30[2];
   local_38 = local_30[1] * *param_1 - param_1[1] * local_30[0];
@@ -365,7 +379,7 @@ void Havok::hk_00b3daf0(float *param_1)
   local_3c = local_34 * local_3c;
   local_38 = local_34 * local_38;
   local_34 = local_34 * 0.0;
-  FUN_00b3d450(&local_40,(float)fVar6);
+  Quat_FromAxisAngle(&local_40,(float)fVar6);
   return;
 }
 
@@ -396,8 +410,8 @@ void Havok::hk_00b3de40(float *param_1,float *param_2,float *param_3)
   local_1c = -param_2[1];
   local_18 = -param_2[2];
   local_14 = param_2[3];
-  FUN_0061bff0(&local_20,in_ECX);
-  fVar1 = (float10)FUN_0061c3b0();
+  Quat_Multiply(&local_20,in_ECX);
+  fVar1 = (float10)Math_AngleFromCos();
   *param_3 = (float)fVar1;
   if ((param_1[2] * local_28 + *param_1 * local_30 + param_1[1] * local_2c) * local_24 < 0.0) {
     *param_3 = -(float)fVar1;
@@ -408,9 +422,11 @@ void Havok::hk_00b3de40(float *param_1,float *param_2,float *param_3)
 
 
 
-// 00b3dfe0  FUN_00b3dfe0
+// 00b3dfe0  Mat_ScaleColumnsByReciprocal
 
-void FUN_00b3dfe0(int param_1,int param_2,uint param_3)
+/* AI name (med): divides matrix columns by per-column values */
+
+void Mat_ScaleColumnsByReciprocal(int param_1,int param_2,uint param_3)
 
 {
   float *pfVar1;
@@ -524,7 +540,7 @@ void FUN_00b3dfe0(int param_1,int param_2,uint param_3)
     } while (local_38 != 0);
   }
   for (param_3 = param_3 & 3; param_3 != 0; param_3 = param_3 - 1) {
-    FUN_0061bf20();
+    Quat_Normalize();
   }
   return;
 }
@@ -554,12 +570,14 @@ void Havok::hk_00b3e3d0(int param_1)
 
 // 00b3e410  FUN_00b3e410
 
+/* AI guess (low): Copy_Vec4FromHelper - calls helper then copies four dwords */
+
 void FUN_00b3e410(int param_1)
 
 {
   undefined4 *in_ECX;
   
-  FUN_00b42520(in_ECX + 4);
+  Math_QuaternionToMatrix(in_ECX + 4);
   *(undefined4 *)(param_1 + 0x30) = *in_ECX;
   *(undefined4 *)(param_1 + 0x34) = in_ECX[1];
   *(undefined4 *)(param_1 + 0x38) = in_ECX[2];
@@ -569,9 +587,11 @@ void FUN_00b3e410(int param_1)
 
 
 
-// 00b3e490  FUN_00b3e490
+// 00b3e490  Transform_IsApproxEqual
 
-void FUN_00b3e490(undefined1 *param_1,float *param_2,float param_3)
+/* AI name (med): per-component absolute diff against epsilon */
+
+void Transform_IsApproxEqual(undefined1 *param_1,float *param_2,float param_3)
 
 {
   float fVar1;
@@ -670,6 +690,9 @@ void FUN_00b3e490(undefined1 *param_1,float *param_2,float param_3)
 
 // 00b3e7f0  FUN_00b3e7f0
 
+/* AI guess (low): Obj_BuildTransformAndApply - Builds transform from object fields, calls apply
+   helper */
+
 void FUN_00b3e7f0(undefined4 param_1)
 
 {
@@ -692,7 +715,7 @@ void FUN_00b3e7f0(undefined4 param_1)
   undefined4 local_44;
   undefined1 local_40 [60];
   
-  FUN_00b42520(in_ECX + 4);
+  Math_QuaternionToMatrix(in_ECX + 4);
   local_ac = 0;
   local_a8 = 0;
   local_a4 = 0;
@@ -710,13 +733,15 @@ void FUN_00b3e7f0(undefined4 param_1)
   local_50 = *in_ECX;
   local_48 = in_ECX[2];
   local_44 = in_ECX[3];
-  FUN_00b3cc20(param_1);
+  Mat44_CopyFromThis(param_1);
   return;
 }
 
 
 
 // 00b3e920  FUN_00b3e920
+
+/* AI guess (low): Havok_CopyQueryResult - copies query result into output */
 
 void FUN_00b3e920(undefined4 param_1,undefined4 param_2)
 
@@ -755,9 +780,11 @@ void FUN_00b3e920(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00b3e9b0  FUN_00b3e9b0
+// 00b3e9b0  Math_QuatToInverseMatrix
 
-void FUN_00b3e9b0(float *param_1)
+/* AI name (med): Converts quaternion and offsets to inverse matrix */
+
+void Math_QuatToInverseMatrix(float *param_1)
 
 {
   float fVar1;
@@ -801,12 +828,14 @@ void FUN_00b3e9b0(float *param_1)
 
 // 00b3ebd0  FUN_00b3ebd0
 
+/* AI guess (low): Wrap_ComputeIntoLocal - builds local buffer then calls helper */
+
 void FUN_00b3ebd0(undefined1 param_1)
 
 {
   undefined1 local_40 [64];
   
-  FUN_00b3cc20(local_40);
+  Mat44_CopyFromThis(local_40);
   FUN_00b3e920(&param_1,local_40);
   return;
 }
@@ -815,21 +844,25 @@ void FUN_00b3ebd0(undefined1 param_1)
 
 // 00b3ec00  FUN_00b3ec00
 
+/* AI guess (low): Wrap_InitAndApply - init helper then apply helper */
+
 void FUN_00b3ec00(void)
 
 {
   undefined1 local_40 [64];
   
   FUN_00b3e7f0(local_40);
-  FUN_00b3cc90(local_40);
+  Matrix4_CopyFromAffine(local_40);
   return;
 }
 
 
 
-// 00b3ec30  FUN_00b3ec30
+// 00b3ec30  Vec4_ScaledSum
 
-void FUN_00b3ec30(float *param_1,float *param_2,float *param_3,int *param_4)
+/* AI name (med): computes rounded scaled sums of four components */
+
+void Vec4_ScaledSum(float *param_1,float *param_2,float *param_3,int *param_4)
 
 {
   float fVar1;
@@ -950,6 +983,8 @@ float10 Havok::hk_00b3ed00(void)
 
 // 00b3efd0  FUN_00b3efd0
 
+/* AI guess (low): Math_BisectSolve11 - Bisection search converging near value 11 */
+
 float10 FUN_00b3efd0(void)
 
 {
@@ -976,9 +1011,11 @@ float10 FUN_00b3efd0(void)
 
 
 
-// 00b3f0e0  FUN_00b3f0e0
+// 00b3f0e0  Pack_Float4ToUint32
 
-uint FUN_00b3f0e0(float *param_1)
+/* AI name (med): Scales four floats by 116.36 and packs into uint32 */
+
+uint Pack_Float4ToUint32(float *param_1)
 
 {
   return ((((uint)(param_1[3] * 116.36363 + 196736.5) & 0xffffffc0) << 8 |
@@ -989,11 +1026,12 @@ uint FUN_00b3f0e0(float *param_1)
 
 
 
-// 00b3f180  FUN_00b3f180
+// 00b3f180  Rand_NextFloat
 
 /* WARNING: Removing unreachable block (ram,0x00b3f1a8) */
+/* AI name (high): linear congruential generator returns float */
 
-float10 FUN_00b3f180(void)
+float10 Rand_NextFloat(void)
 
 {
   DAT_01164290 = DAT_01164290 * -0x3e39b193 + 0x3039 & 0x7fffffff;
@@ -1003,6 +1041,8 @@ float10 FUN_00b3f180(void)
 
 
 // 00b3f260  FUN_00b3f260
+
+/* AI guess (low): Unk_ReturnIndexLookup - Returns index for uint key */
 
 int FUN_00b3f260(uint param_1)
 
@@ -1059,9 +1099,11 @@ int Havok::hk_00b3f340(uint param_1)
 
 
 
-// 00b3f3d0  FUN_00b3f3d0
+// 00b3f3d0  Math_Atan2Approx
 
-float10 FUN_00b3f3d0(float param_1,float param_2)
+/* AI name (med): polynomial atan2 approximation */
+
+float10 Math_Atan2Approx(float param_1,float param_2)
 
 {
   float fVar1;
@@ -1091,9 +1133,11 @@ float10 FUN_00b3f3d0(float param_1,float param_2)
 
 
 
-// 00b3f500  FUN_00b3f500
+// 00b3f500  Math_SlerpQuaternion
 
-void FUN_00b3f500(int param_1,float param_2,float *param_3)
+/* AI name (med): Quaternion normalize and spherical interpolation */
+
+void Math_SlerpQuaternion(int param_1,float param_2,float *param_3)
 
 {
   float fVar1;
@@ -1167,6 +1211,8 @@ void FUN_00b3f500(int param_1,float param_2,float *param_3)
 
 // 00b3f740  FUN_00b3f740
 
+/* AI guess (low): Obj_SetTwoFields0x4c - stores two values at offsets 0x4c and 0x5c */
+
 void FUN_00b3f740(undefined4 param_1,undefined4 param_2,int param_3)
 
 {
@@ -1210,9 +1256,11 @@ void Havok::hk_00b3f760(float *param_1,int param_2)
 
 
 
-// 00b3f820  FUN_00b3f820
+// 00b3f820  Quat_SlerpPose
 
-void FUN_00b3f820(float *param_1,float param_2,float *param_3)
+/* AI name (med): Interpolates pose by quaternion blend and renormalizes */
+
+void Quat_SlerpPose(float *param_1,float param_2,float *param_3)
 
 {
   float fVar1;
@@ -1281,7 +1329,7 @@ void FUN_00b3f820(float *param_1,float param_2,float *param_3)
   local_3c = fVar2 * local_3c;
   local_38 = fVar2 * local_38;
   local_34 = fVar2 * local_34;
-  FUN_00b42520(&local_40);
+  Math_QuaternionToMatrix(&local_40);
   fVar2 = 1.0 - fVar1;
   param_3[0xc] = param_1[4] * fVar1 + fVar2 * *param_1;
   param_3[0xd] = param_1[5] * fVar1 + param_1[1] * fVar2;
@@ -1299,9 +1347,11 @@ void FUN_00b3f820(float *param_1,float param_2,float *param_3)
 
 
 
-// 00b3fb80  FUN_00b3fb80
+// 00b3fb80  Blend_DualQuaternion
 
-void FUN_00b3fb80(float *param_1,float param_2,float param_3,float *param_4)
+/* AI name (med): blends dual quaternions */
+
+void Blend_DualQuaternion(float *param_1,float param_2,float param_3,float *param_4)
 
 {
   float fVar1;
@@ -1370,7 +1420,7 @@ void FUN_00b3fb80(float *param_1,float param_2,float param_3,float *param_4)
   local_3c = fVar2 * local_3c;
   local_38 = fVar2 * local_38;
   local_34 = fVar2 * local_34;
-  FUN_00b42520(&local_40);
+  Math_QuaternionToMatrix(&local_40);
   fVar2 = 1.0 - fVar1;
   param_4[0xc] = param_1[4] * fVar1 + fVar2 * *param_1;
   param_4[0xd] = param_1[5] * fVar1 + param_1[1] * fVar2;
@@ -1388,9 +1438,11 @@ void FUN_00b3fb80(float *param_1,float param_2,float param_3,float *param_4)
 
 
 
-// 00b3fef0  FUN_00b3fef0
+// 00b3fef0  Quat_Slerp
 
-void FUN_00b3fef0(float *param_1,float param_2,float *param_3)
+/* AI name (med): quaternion interpolation with normalize */
+
+void Quat_Slerp(float *param_1,float param_2,float *param_3)
 
 {
   float fVar1;
@@ -1457,7 +1509,7 @@ void FUN_00b3fef0(float *param_1,float param_2,float *param_3)
   local_3c = fVar1 * local_3c;
   local_38 = local_38 * fVar1;
   local_34 = fVar1 * local_34;
-  FUN_00b42520(&local_40);
+  Math_QuaternionToMatrix(&local_40);
   fVar1 = 1.0 - param_2;
   param_3[0xc] = param_1[4] * param_2 + fVar1 * *param_1;
   param_3[0xd] = param_1[5] * param_2 + param_1[1] * fVar1;
@@ -1555,7 +1607,7 @@ void Havok::hk_00b40240(float param_1,float *param_2)
   param_2[0x25] = param_2[0x25] * fVar2;
   param_2[0x26] = param_2[0x26] * fVar2;
   param_2[0x27] = fVar2 * param_2[0x27];
-  FUN_00b42520(pfVar1);
+  Math_QuaternionToMatrix(pfVar1);
   fVar2 = param_2[0x20];
   fVar3 = param_2[0x21];
   fVar4 = param_2[0x22];
@@ -1569,6 +1621,9 @@ void Havok::hk_00b40240(float param_1,float *param_2)
 
 
 // 00b40600  FUN_00b40600
+
+/* AI guess (low): Math_QuatIntegrateNormalize_00b40600 - quaternion integration with normalization
+    */
 
 void FUN_00b40600(float param_1,float *param_2)
 
@@ -1652,7 +1707,7 @@ void FUN_00b40600(float param_1,float *param_2)
   param_2[0x13] = param_2[0x17];
   param_2[0x13] = param_1;
   param_2[0x17] = 0.0;
-  FUN_00b42520(pfVar1);
+  Math_QuaternionToMatrix(pfVar1);
   fVar2 = param_2[0x20];
   fVar3 = param_2[0x21];
   fVar4 = param_2[0x22];
@@ -1687,7 +1742,7 @@ void Havok::hk_00b409c0(float *param_1,float *param_2,float *param_3)
   param_3[0x1d] = param_2[1];
   param_3[0x1e] = param_2[2];
   param_3[0x1f] = param_2[3];
-  FUN_00b42520(param_2);
+  Math_QuaternionToMatrix(param_2);
   param_3[0xc] = *param_1;
   param_3[0xd] = param_1[1];
   param_3[0xe] = param_1[2];
@@ -1736,7 +1791,7 @@ void Havok::hk_00b40b10(float *param_1,int param_2)
   *(undefined4 *)(param_2 + 0x94) = 0;
   *(undefined4 *)(param_2 + 0x90) = 0;
   FUN_00b3d6e0(param_1);
-  FUN_005048d0(param_1);
+  Mat4_Copy(param_1);
   *(undefined4 *)(param_2 + 0x60) = local_20;
   *(undefined4 *)(param_2 + 100) = local_1c;
   *(undefined4 *)(param_2 + 0x68) = local_18;
@@ -1825,6 +1880,8 @@ void Havok::hk_00b40d80(undefined4 param_1,int param_2)
 
 // 00b40da0  FUN_00b40da0
 
+/* AI guess (low): Pose_UpdateFromParams - updates pose fields from inputs */
+
 void FUN_00b40da0(float *param_1,float *param_2,float *param_3,float *param_4)
 
 {
@@ -1855,8 +1912,8 @@ void FUN_00b40da0(float *param_1,float *param_2,float *param_3,float *param_4)
   param_4[0x1d] = param_3[1];
   param_4[0x1e] = param_3[2];
   param_4[0x1f] = param_3[3];
-  FUN_0061c1d0(param_3,param_4 + 0x18);
-  fVar5 = (float10)FUN_0061c3b0();
+  Quat_Multiply(param_3,param_4 + 0x18);
+  fVar5 = (float10)Math_AngleFromCos();
   fVar2 = (float)fVar5;
   if (fVar2 == 0.0) {
     local_24 = 0.0;
@@ -1865,7 +1922,7 @@ void FUN_00b40da0(float *param_1,float *param_2,float *param_3,float *param_4)
     local_30 = 0.0;
   }
   else {
-    FUN_0061c440(&local_30);
+    Quat_NormalizeHemisphere(&local_30);
   }
   param_4[0x24] = local_30 * fVar2;
   param_4[0x25] = local_2c * fVar2;
@@ -1874,7 +1931,7 @@ void FUN_00b40da0(float *param_1,float *param_2,float *param_3,float *param_4)
   param_4[0x27] = fVar2;
   param_4[0x13] = *param_1;
   param_4[0x17] = param_1[3];
-  FUN_00b42520(pfVar1);
+  Math_QuaternionToMatrix(pfVar1);
   fVar2 = param_4[0x20];
   fVar3 = param_4[0x21];
   fVar4 = param_4[0x22];
@@ -1887,9 +1944,11 @@ void FUN_00b40da0(float *param_1,float *param_2,float *param_3,float *param_4)
 
 
 
-// 00b40f60  FUN_00b40f60
+// 00b40f60  Quat_SlerpTransform
 
-void FUN_00b40f60(float *param_1,float param_2,float *param_3)
+/* AI name (med): blends transform by quaternion slerp */
+
+void Quat_SlerpTransform(float *param_1,float param_2,float *param_3)
 
 {
   float fVar1;
@@ -1956,7 +2015,7 @@ void FUN_00b40f60(float *param_1,float param_2,float *param_3)
   local_3c = fVar1 * local_3c;
   local_38 = local_38 * fVar1;
   local_34 = fVar1 * local_34;
-  FUN_00b42520(&local_40);
+  Math_QuaternionToMatrix(&local_40);
   fVar1 = 1.0 - param_2;
   param_3[0xc] = param_2 * param_1[4] + fVar1 * *param_1;
   param_3[0xd] = param_1[5] * param_2 + param_1[1] * fVar1;
@@ -1974,9 +2033,11 @@ void FUN_00b40f60(float *param_1,float param_2,float *param_3)
 
 
 
-// 00b41300  FUN_00b41300
+// 00b41300  Swap_FieldPairs
 
-void FUN_00b41300(void)
+/* AI name (med): Swaps four field pairs between this and source */
+
+void Swap_FieldPairs(void)
 
 {
   undefined4 uVar1;
@@ -1997,6 +2058,8 @@ void FUN_00b41300(void)
 
 
 // 00b41340  FUN_00b41340
+
+/* AI guess (low): Obj_CopyPartialState_00b41340 - copies eleven fields from source state */
 
 void FUN_00b41340(undefined4 *param_1)
 
@@ -2020,9 +2083,11 @@ void FUN_00b41340(undefined4 *param_1)
 
 
 
-// 00b41390  FUN_00b41390
+// 00b41390  Mat3x4_ScaleCopy
 
-void FUN_00b41390(float param_1,float *param_2)
+/* AI name (med): scales twelve floats by scalar into output */
+
+void Mat3x4_ScaleCopy(float param_1,float *param_2)
 
 {
   float *in_ECX;
@@ -2044,9 +2109,11 @@ void FUN_00b41390(float param_1,float *param_2)
 
 
 
-// 00b41490  FUN_00b41490
+// 00b41490  Math_ClampFloatSafe
 
-void FUN_00b41490(undefined1 *param_1,float *param_2,float param_3)
+/* AI name (med): NaN and absolute value float clamp */
+
+void Math_ClampFloatSafe(undefined1 *param_1,float *param_2,float param_3)
 
 {
   float fVar1;
@@ -2159,9 +2226,11 @@ void Havok::hk_00b41770(float *param_1)
 
 
 
-// 00b417e0  FUN_00b417e0
+// 00b417e0  Math_InvertMatrix4x4
 
-undefined4 FUN_00b417e0(float param_1)
+/* AI name (high): Computes 4x4 matrix inverse with determinant check */
+
+undefined4 Math_InvertMatrix4x4(float param_1)
 
 {
   float fVar1;
@@ -2241,9 +2310,11 @@ undefined4 FUN_00b417e0(float param_1)
 
 
 
-// 00b419b0  FUN_00b419b0
+// 00b419b0  Matrix4_Invert
 
-void FUN_00b419b0(void)
+/* AI name (med): 4x4 matrix inverse via cofactors */
+
+void Matrix4_Invert(void)
 
 {
   float fVar1;
@@ -2314,9 +2385,11 @@ void FUN_00b419b0(void)
 
 
 
-// 00b41b20  FUN_00b41b20
+// 00b41b20  Mat12_AddAssign
 
-void FUN_00b41b20(float *param_1)
+/* AI name (med): Adds twelve floats from source into destination */
+
+void Mat12_AddAssign(float *param_1)
 
 {
   float *in_ECX;
@@ -2338,9 +2411,11 @@ void FUN_00b41b20(float *param_1)
 
 
 
-// 00b41b90  FUN_00b41b90
+// 00b41b90  Mat3x4_Subtract
 
-void FUN_00b41b90(float *param_1)
+/* AI name (med): Subtracts 12-dword matrix from this matrix component-wise */
+
+void Mat3x4_Subtract(float *param_1)
 
 {
   float *in_ECX;
@@ -2362,9 +2437,11 @@ void FUN_00b41b90(float *param_1)
 
 
 
-// 00b41c00  FUN_00b41c00
+// 00b41c00  Mat3x4_ScaleAll
 
-void FUN_00b41c00(float param_1)
+/* AI name (med): Scales 12 float matrix members by parameter */
+
+void Mat3x4_ScaleAll(float param_1)
 
 {
   float *in_ECX;
@@ -2387,6 +2464,8 @@ void FUN_00b41c00(float param_1)
 
 
 // 00b41c70  FUN_00b41c70
+
+/* AI guess (low): Mat_TransformKeyBlock - Transforms 3x4 key block by matrix rows */
 
 void FUN_00b41c70(int param_1,float *param_2,int param_3)
 
@@ -2442,13 +2521,15 @@ void FUN_00b41c70(int param_1,float *param_2,int param_3)
 void AK::SoundEngine::RenderAudio_dup(void)
 
 {
-  FUN_00b419b0();
+  Matrix4_Invert();
   return;
 }
 
 
 
 // 00b41d70  FUN_00b41d70
+
+/* AI guess (low): Mat_TransformVecArray - Transforms vector array by matrix */
 
 void FUN_00b41d70(float *param_1,int param_2)
 
@@ -2500,9 +2581,11 @@ void FUN_00b41d70(float *param_1,int param_2)
 
 
 
-// 00b41e60  FUN_00b41e60
+// 00b41e60  Mat4_TransformVec4Block
 
-void FUN_00b41e60(float *param_1,int param_2)
+/* AI name (med): Four-by-four matrix transform of vector into output floats */
+
+void Mat4_TransformVec4Block(float *param_1,int param_2)
 
 {
   float fVar1;
@@ -2556,6 +2639,8 @@ void FUN_00b41e60(float *param_1,int param_2)
 
 // 00b41fa0  FUN_00b41fa0
 
+/* AI guess (low): Wrap_00b41d70 - Forwards to FUN_00b41d70 */
+
 void FUN_00b41fa0(undefined4 param_1)
 
 {
@@ -2593,13 +2678,15 @@ void FUN_00b41fa0(undefined4 param_1)
 
 // 00b42020  FUN_00b42020
 
+/* AI guess (low): Wrap_ProcessAndCopy - forwards to two helpers with buffer */
+
 void FUN_00b42020(undefined4 param_1)
 
 {
   undefined4 in_ECX;
   undefined1 local_40 [60];
   
-  FUN_00b41e60(in_ECX,param_1);
+  Mat4_TransformVec4Block(in_ECX,param_1);
   FUN_00b41d70(param_1,local_40);
   return;
 }
@@ -2638,9 +2725,11 @@ void Havok::hk_00b42050(undefined4 *param_1,undefined4 *param_2)
 
 
 
-// 00b420c0  FUN_00b420c0
+// 00b420c0  Anim_SlerpTransformPose
 
-void FUN_00b420c0(float param_1,float *param_2)
+/* AI name (med): blends two transforms, slerps rotation and lerps translation */
+
+void Anim_SlerpTransformPose(float param_1,float *param_2)
 
 {
   float fVar1;
@@ -2669,7 +2758,7 @@ void FUN_00b420c0(float param_1,float *param_2)
   local_1c = fVar3 * local_1c;
   local_18 = fVar3 * local_18;
   local_14 = fVar3 * local_14;
-  FUN_00b42520(&local_20);
+  Math_QuaternionToMatrix(&local_20);
   param_2[0xc] = fVar1 * in_ECX[4] + fVar2 * *in_ECX;
   param_2[0xd] = in_ECX[5] * fVar1 + in_ECX[1] * fVar2;
   param_2[0xe] = in_ECX[6] * fVar1 + in_ECX[2] * fVar2;
@@ -2687,6 +2776,9 @@ void FUN_00b420c0(float param_1,float *param_2)
 
 
 // 00b422c0  FUN_00b422c0
+
+/* AI guess (low): Math_InterpolateAndNormalize_00b422c0 - interpolates quaternion and applies
+   offsets */
 
 void FUN_00b422c0(float param_1,float *param_2)
 
@@ -2717,7 +2809,7 @@ void FUN_00b422c0(float param_1,float *param_2)
   local_1c = fVar3 * local_1c;
   local_18 = fVar3 * local_18;
   local_14 = fVar3 * local_14;
-  FUN_00b42520(&local_20);
+  Math_QuaternionToMatrix(&local_20);
   param_2[0xc] = fVar1 * in_ECX[4] + fVar2 * *in_ECX;
   param_2[0xd] = in_ECX[5] * fVar1 + in_ECX[1] * fVar2;
   param_2[0xe] = in_ECX[6] * fVar1 + in_ECX[2] * fVar2;
@@ -2742,7 +2834,7 @@ void Havok::hk_00b424c0(undefined4 *param_1,undefined4 param_2)
   int in_ECX;
   
   hk_00b42050(param_1,param_2);
-  FUN_00b42520(param_2);
+  Math_QuaternionToMatrix(param_2);
   *(undefined4 *)(in_ECX + 0x30) = *param_1;
   *(undefined4 *)(in_ECX + 0x34) = param_1[1];
   *(undefined4 *)(in_ECX + 0x38) = param_1[2];
@@ -2757,9 +2849,11 @@ void Havok::hk_00b424c0(undefined4 *param_1,undefined4 param_2)
 
 
 
-// 00b42520  FUN_00b42520
+// 00b42520  Math_QuaternionToMatrix
 
-void FUN_00b42520(float *param_1)
+/* AI name (med): Quaternion to 3x4 rotation matrix */
+
+void Math_QuaternionToMatrix(float *param_1)
 
 {
   float fVar1;
@@ -2806,13 +2900,15 @@ void FUN_00b42520(float *param_1)
 
 // 00b42640  FUN_00b42640
 
+/* AI guess (low): Wrap_Unk_00b3d450 - calls 00b3d450 then helper */
+
 void FUN_00b42640(undefined4 param_1,undefined4 param_2)
 
 {
   undefined1 local_20 [28];
   
-  FUN_00b3d450(param_1,param_2);
-  FUN_00b42520(local_20);
+  Quat_FromAxisAngle(param_1,param_2);
+  Math_QuaternionToMatrix(local_20);
   return;
 }
 
@@ -2868,6 +2964,9 @@ void Havok::hk_00b42680(undefined1 *param_1,float param_2)
 
 // 00b42880  FUN_00b42880
 
+/* AI guess (low): Wrap_ResetThenFlush_00b42880 - Calls two helpers with local buffer, no other
+   logic */
+
 void FUN_00b42880(void)
 
 {
@@ -2875,13 +2974,15 @@ void FUN_00b42880(void)
   undefined1 local_20 [28];
   
   FUN_00b3d700(in_ECX);
-  FUN_00b42520(local_20);
+  Math_QuaternionToMatrix(local_20);
   return;
 }
 
 
 
 // 00b42930  FUN_00b42930
+
+/* AI guess (low): Unk_ProcessLargeBlock - Large block processing, no clear callees */
 
 void FUN_00b42930(undefined4 param_1,undefined4 *param_2)
 
@@ -2975,7 +3076,7 @@ void FUN_00b42930(undefined4 param_1,undefined4 *param_2)
   undefined4 local_18;
   undefined4 local_14;
   
-  FUN_00b3cc90(param_1);
+  Matrix4_CopyFromAffine(param_1);
   *param_2 = local_20;
   iVar9 = 0;
   param_2[1] = local_1c;
@@ -3018,8 +3119,8 @@ void FUN_00b42930(undefined4 param_1,undefined4 *param_2)
     local_5c = local_ec;
     local_58 = local_e8;
     local_54 = local_e4;
-    FUN_00b417e0(0x34000000);
-    FUN_00b41300();
+    Math_InvertMatrix4x4(0x34000000);
+    Swap_FieldPairs();
     local_e0 = local_b0;
     local_dc = (float)local_ac;
     local_d8 = (float)local_a8;
@@ -3032,11 +3133,11 @@ void FUN_00b42930(undefined4 param_1,undefined4 *param_2)
     local_bc = (float)local_8c;
     local_b8 = (float)local_88;
     local_b4 = (float)local_84;
-    FUN_00b41b20(&local_80);
-    FUN_00b41390(0x3f000000,&local_e0);
+    Mat12_AddAssign(&local_80);
+    Mat3x4_ScaleCopy(0x3f000000,&local_e0);
     iVar9 = iVar9 + 1;
     if (0x1d < iVar9) break;
-    pcVar5 = (char *)FUN_00b41490(&local_141,&local_b0,0x34000000);
+    pcVar5 = (char *)Math_ClampFloatSafe(&local_141,&local_b0,0x34000000);
   } while (*pcVar5 == '\0');
   param_2[0x28] = local_110;
   param_2[0x29] = local_10c;
@@ -3119,12 +3220,12 @@ void FUN_00b42930(undefined4 param_1,undefined4 *param_2)
   param_2[5] = fStack_11c;
   param_2[6] = fStack_118;
   param_2[7] = uStack_114;
-  FUN_0061bf20();
+  Quat_Normalize();
   fStack_120 = -(float)param_2[4];
   fStack_11c = -(float)param_2[5];
   fStack_118 = -(float)param_2[6];
   uStack_114 = param_2[7];
-  FUN_00b42520(&fStack_120);
+  Math_QuaternionToMatrix(&fStack_120);
   FUN_00b41d70(&local_e0,&local_50);
   param_2[8] = param_2[0x10];
   param_2[9] = param_2[0x15];
@@ -3162,7 +3263,7 @@ void FUN_00b42930(undefined4 param_1,undefined4 *param_2)
   local_cc = 1.0 / (float)param_2[9];
   local_b8 = 1.0 / (float)param_2[10];
   FUN_00b41d70(&local_e0,param_2 + 0x10);
-  pcVar5 = (char *)FUN_00b41490(&local_141,&DAT_01164200,0x3a83126f);
+  pcVar5 = (char *)Math_ClampFloatSafe(&local_141,&DAT_01164200,0x3a83126f);
   *(bool *)((int)param_2 + 0x31) = *pcVar5 == '\0';
   return;
 }
@@ -3170,6 +3271,9 @@ void FUN_00b42930(undefined4 param_1,undefined4 *param_2)
 
 
 // 00b43230  FUN_00b43230
+
+/* AI guess (low): Math_CopyMatrix3x4AndApply - Copies twelve floats into local buffer then helper
+    */
 
 void FUN_00b43230(undefined4 *param_1,undefined4 param_2)
 
@@ -3236,9 +3340,11 @@ void Havok::hk_00b432f0(int param_1)
 
 
 
-// 00b43340  FUN_00b43340
+// 00b43340  Class_ApplyPerItemTransform
 
-void FUN_00b43340(int param_1)
+/* AI name (med): loops items applying transform via virtuals */
+
+void Class_ApplyPerItemTransform(int param_1)
 
 {
   int iVar1;
@@ -3267,6 +3373,8 @@ void FUN_00b43340(int param_1)
 
 // 00b433d0  FUN_00b433d0
 
+/* AI guess (low): Module_InitAndSetup - initializes module objects and sets state */
+
 undefined4 FUN_00b433d0(undefined4 param_1,char param_2)
 
 {
@@ -3291,7 +3399,7 @@ undefined4 FUN_00b433d0(undefined4 param_1,char param_2)
     iVar2 = 0;
     if (0 < iVar1) {
       do {
-        FUN_00aa6d70(*(undefined4 *)(*(int *)(in_ECX + 8) + iVar2 * 4),1,0);
+        Physics_UpdateEntityFilter(*(undefined4 *)(*(int *)(in_ECX + 8) + iVar2 * 4),1,0);
         iVar2 = iVar2 + 1;
       } while (iVar2 < iVar1);
     }
@@ -3302,6 +3410,8 @@ undefined4 FUN_00b433d0(undefined4 param_1,char param_2)
 
 
 // 00b43460  FUN_00b43460
+
+/* AI guess (low): Class_ProcessPending - iterates pending entries then finishes call */
 
 undefined4 FUN_00b43460(void)
 
@@ -3316,11 +3426,11 @@ undefined4 FUN_00b43460(void)
   iVar1 = 0;
   if (0 < *(int *)(in_ECX + 0x18)) {
     do {
-      FUN_00aa9d80(&local_1,*(undefined4 *)(*(int *)(in_ECX + 0x14) + iVar1 * 4));
+      Havok_RemoveFromWorld(&local_1,*(undefined4 *)(*(int *)(in_ECX + 0x14) + iVar1 * 4));
       iVar1 = iVar1 + 1;
     } while (iVar1 < *(int *)(in_ECX + 0x18));
   }
-  FUN_00aa77f0(*(undefined4 *)(in_ECX + 8),*(undefined4 *)(in_ECX + 0xc));
+  Havok_ProfiledStepBroadPhase(*(undefined4 *)(in_ECX + 8),*(undefined4 *)(in_ECX + 0xc));
   return 0;
 }
 
@@ -3359,7 +3469,7 @@ void Havok::hk_00b434c0(int param_1,undefined4 param_2)
   
   hk_00b432f0(param_1);
   iVar7 = *(int *)(*(int *)(in_ECX + 0x20) + 0x10);
-  FUN_00b3e9b0(param_2);
+  Math_QuatToInverseMatrix(param_2);
   if (0 < iVar7) {
     fVar5 = local_44 * local_44;
     local_18 = (double)fVar5;
@@ -3378,7 +3488,7 @@ void Havok::hk_00b434c0(int param_1,undefined4 param_2)
       pfVar6[-9] = local_5c + fVar2 + fVar2;
       pfVar6[-8] = local_58 + fVar1 + fVar1;
       pfVar6[-7] = local_54 + fVar5 + fVar5;
-      FUN_0061bff0(&local_50,pfVar6 + -6);
+      Quat_Multiply(&local_50,pfVar6 + -6);
       iVar7 = iVar7 + -1;
       pfVar6[-2] = local_40 * pfVar6[-2];
       pfVar6[-1] = pfVar6[-1] * local_3c;
@@ -3395,6 +3505,8 @@ void Havok::hk_00b434c0(int param_1,undefined4 param_2)
 
 
 // 00b43750  FUN_00b43750
+
+/* AI guess (low): Skeleton_ApplyNodeTransforms - applies quaternion transforms to node list */
 
 void FUN_00b43750(int param_1,float *param_2)
 
@@ -3443,12 +3555,12 @@ void FUN_00b43750(int param_1,float *param_2)
       local_3c = param_2[1] + fVar6 + fVar6;
       local_38 = fVar5 + fVar5 + param_2[2];
       local_34 = param_2[3] + fVar2 + fVar2;
-      FUN_0061bff0(pfVar1,pfVar10 + 2);
+      Quat_Multiply(pfVar1,pfVar10 + 2);
       local_20 = pfVar10[6] * param_2[8];
       local_1c = pfVar10[7] * param_2[9];
       local_18 = pfVar10[8] * param_2[10];
       local_14 = pfVar10[9] * param_2[0xb];
-      FUN_0061bf20();
+      Quat_Normalize();
       FUN_00ab3590(&local_40,local_30);
       FUN_00ac27d0();
       (**(code **)(*(int *)(iVar4 + 0xa0) + 0x3c))(&DAT_00feaf50);
@@ -3489,10 +3601,10 @@ void hkRagdollInstance::ctor_dtor(int *param_1,int *param_2,undefined4 param_3)
   if ((int)(uVar2 & 0x3fffffff) < param_1[1]) {
     if ((uVar2 & 0x80000000) == 0) {
       TlsGetValue(DAT_0195b754);
-      FUN_00a49ce0(in_ECX[2],uVar2 * 4,0x15);
+      Pool_FreeBlock(in_ECX[2],uVar2 * 4,0x15);
     }
     TlsGetValue(DAT_0195b754);
-    uVar3 = FUN_00a49c70(param_1[1] * 4,0x15);
+    uVar3 = Alloc_FreeSized(param_1[1] * 4,0x15);
     in_ECX[2] = uVar3;
     in_ECX[4] = in_ECX[4] & 0x40000000 | param_1[1];
   }
@@ -3511,10 +3623,10 @@ void hkRagdollInstance::ctor_dtor(int *param_1,int *param_2,undefined4 param_3)
   if ((int)(uVar2 & 0x3fffffff) < param_2[1]) {
     if (-1 < (int)uVar2) {
       TlsGetValue(DAT_0195b754);
-      FUN_00a49ce0(in_ECX[5],uVar2 * 4,0x15);
+      Pool_FreeBlock(in_ECX[5],uVar2 * 4,0x15);
     }
     TlsGetValue(DAT_0195b754);
-    uVar3 = FUN_00a49c70(param_2[1] * 4,0x15);
+    uVar3 = Alloc_FreeSized(param_2[1] * 4,0x15);
     in_ECX[5] = uVar3;
     in_ECX[7] = in_ECX[7] & 0x40000000 | param_2[1];
   }
@@ -3565,7 +3677,7 @@ void hkBaseObject::ctor_dtor(void)
   *in_ECX = hkRagdollInstance::vftable;
   if (0 < (int)in_ECX[3]) {
     do {
-      FUN_00ac1820();
+      Obj_DecrementRefAndRelease();
       iVar2 = iVar2 + 1;
     } while (iVar2 < (int)in_ECX[3]);
   }
@@ -3584,12 +3696,12 @@ void hkBaseObject::ctor_dtor(void)
   iVar2 = in_ECX[7];
   if (-1 < iVar2) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[5],iVar2 * 4,0x15);
+    Pool_FreeBlock(in_ECX[5],iVar2 * 4,0x15);
   }
   iVar2 = in_ECX[4];
   if (-1 < iVar2) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[2],iVar2 * 4,0x15);
+    Pool_FreeBlock(in_ECX[2],iVar2 * 4,0x15);
   }
   *in_ECX = vftable;
   return;
@@ -3642,7 +3754,7 @@ undefined4 hkRagdollInstance::vf02(void)
     if ((int)uVar4 <= (int)uVar2) {
       uVar4 = uVar2;
     }
-    FUN_00a4dbe0(&local_20,uVar4,4);
+    Buffer_ReallocWithCopy(&local_20,uVar4,4);
   }
   local_10 = 0;
   local_c = 0;
@@ -3665,7 +3777,7 @@ undefined4 hkRagdollInstance::vf02(void)
     if ((int)uVar4 <= (int)uVar1) {
       uVar4 = uVar1;
     }
-    FUN_00a4dbe0(&local_10,uVar4,4);
+    Buffer_ReallocWithCopy(&local_10,uVar4,4);
   }
   iVar8 = 0;
   local_c = uVar1;
@@ -3691,13 +3803,13 @@ undefined4 hkRagdollInstance::vf02(void)
     } while (iVar8 < (int)uVar1);
   }
   TlsGetValue(DAT_0195b754);
-  iVar8 = FUN_00a49c70(0x24,0xd);
+  iVar8 = Alloc_FreeSized(0x24,0xd);
   *(undefined2 *)(iVar8 + 4) = 0x24;
   uVar5 = ctor_dtor(&local_20,&local_10,*(undefined4 *)(in_ECX + 0x20));
   iVar8 = 0;
   if (0 < (int)uVar2) {
     do {
-      FUN_00ac1820();
+      Obj_DecrementRefAndRelease();
       iVar8 = iVar8 + 1;
     } while (iVar8 < (int)uVar2);
   }
@@ -3722,7 +3834,7 @@ undefined4 hkRagdollInstance::vf02(void)
   uVar4 = local_8;
   if (-1 < (int)local_8) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(local_10,uVar4 * 4,0x15);
+    Pool_FreeBlock(local_10,uVar4 * 4,0x15);
   }
   iVar8 = local_14;
   piVar3 = TlsGetValue(DAT_0195b754);
@@ -3733,16 +3845,18 @@ undefined4 hkRagdollInstance::vf02(void)
   uVar4 = local_18;
   if (-1 < (int)local_18) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(local_20,uVar4 * 4,0x15);
+    Pool_FreeBlock(local_20,uVar4 * 4,0x15);
   }
   return uVar5;
 }
 
 
 
-// 00b44110  FUN_00b44110
+// 00b44110  Arena_Allocate
 
-void FUN_00b44110(uint param_1)
+/* AI name (med): TLS arena bump allocation with fallback to heap */
+
+void Arena_Allocate(uint param_1)
 
 {
   uint uVar1;
@@ -3772,9 +3886,11 @@ void FUN_00b44110(uint param_1)
 
 
 
-// 00b441e0  FUN_00b441e0
+// 00b441e0  Pool_AllocTlsDwords_00b441e0
 
-void FUN_00b441e0(uint param_1)
+/* AI name (med): allocates TLS scratch array of dwords with header flag */
+
+void Pool_AllocTlsDwords_00b441e0(uint param_1)
 
 {
   uint uVar1;
@@ -3814,7 +3930,7 @@ void hkRagdollInstance::vf00(byte param_1)
   hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0xd);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 4),0xd);
   }
   return;
 }
@@ -3822,6 +3938,8 @@ void hkRagdollInstance::vf00(byte param_1)
 
 
 // 00b442e0  FUN_00b442e0
+
+/* AI guess (low): Unk_Empty_00b442e0 - Small body, no callees */
 
 void FUN_00b442e0(void)
 
@@ -3846,6 +3964,8 @@ void FUN_00b442e0(void)
 
 
 // 00b443e0  FUN_00b443e0
+
+/* AI guess (low): Wrap_Unk00b44c80 - single forwarding call */
 
 void FUN_00b443e0(void)
 
@@ -3908,9 +4028,11 @@ void Havok::hk_00b44400(undefined4 param_1,undefined4 param_2,undefined4 *param_
 
 
 
-// 00b444b0  FUN_00b444b0
+// 00b444b0  Class_ResizeItemList
 
-void FUN_00b444b0(int param_1,undefined4 param_2,undefined4 param_3)
+/* AI name (med): resizes item list and updates buffer */
+
+void Class_ResizeItemList(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int *piVar1;
@@ -3935,7 +4057,7 @@ void FUN_00b444b0(int param_1,undefined4 param_2,undefined4 param_3)
     if (iVar3 <= param_1) {
       iVar3 = param_1;
     }
-    FUN_00a4dbe0((undefined4 *)(in_ECX + 0x28),iVar3,0x40);
+    Buffer_ReallocWithCopy((undefined4 *)(in_ECX + 0x28),iVar3,0x40);
   }
   *(int *)(in_ECX + 0x2c) = param_1;
   FUN_00b44c80(piVar1,*(undefined4 *)(in_ECX + 0x28));
@@ -3945,6 +4067,8 @@ void FUN_00b444b0(int param_1,undefined4 param_2,undefined4 param_3)
 
 
 // 00b445b0  FUN_00b445b0
+
+/* AI guess (low): Init_BoneTransform - zeroes fields, base init call */
 
 void FUN_00b445b0(int param_1)
 
@@ -3965,7 +4089,7 @@ void FUN_00b445b0(int param_1)
   in_ECX[0xb] = 0;
   in_ECX[0xc] = 0x80000000;
   if ((in_ECX[2] & 0x3fffffff) == 0) {
-    FUN_00a4dbe0();
+    Buffer_ReallocWithCopy();
   }
   in_ECX[1] = 1;
   puVar1 = (undefined4 *)FUN_00b442e0();
@@ -3975,8 +4099,9 @@ void FUN_00b445b0(int param_1)
     puVar1 = puVar1 + 1;
     puVar3 = puVar3 + 1;
   }
-  FUN_00b444b0(*(undefined4 *)(param_1 + 0xc),*(undefined4 *)(param_1 + 8),
-               *(undefined4 *)(*(int *)(param_1 + 0x20) + 4));
+  Class_ResizeItemList
+            (*(undefined4 *)(param_1 + 0xc),*(undefined4 *)(param_1 + 8),
+             *(undefined4 *)(*(int *)(param_1 + 0x20) + 4));
   return;
 }
 
@@ -3994,33 +4119,35 @@ void Havok::hk_00b44650(void)
   iVar2 = 0;
   if (0 < (int)in_ECX[6]) {
     do {
-      FUN_00ac1820();
+      Obj_DecrementRefAndRelease();
       iVar2 = iVar2 + 1;
     } while (iVar2 < (int)in_ECX[6]);
   }
   iVar2 = in_ECX[0xc];
   if (-1 < iVar2) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[10],iVar2 << 6,0x15);
+    Pool_FreeBlock(in_ECX[10],iVar2 << 6,0x15);
   }
   iVar2 = in_ECX[5];
   if (-1 < iVar2) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],iVar2 * 4,0x15);
+    Pool_FreeBlock(in_ECX[3],iVar2 * 4,0x15);
   }
   uVar1 = in_ECX[2];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(*in_ECX,(uVar1 & 0x3fffffff) * 0x30,0x15);
+    Pool_FreeBlock(*in_ECX,(uVar1 & 0x3fffffff) * 0x30,0x15);
   }
   return;
 }
 
 
 
-// 00b447a0  FUN_00b447a0
+// 00b447a0  Class_FreeTlsBuffer
 
-void FUN_00b447a0(void)
+/* AI name (med): frees TLS-tracked buffer of 0x40 units */
+
+void Class_FreeTlsBuffer(void)
 
 {
   int iVar1;
@@ -4029,7 +4156,7 @@ void FUN_00b447a0(void)
   iVar1 = in_ECX[2];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(*in_ECX,iVar1 << 6,0x15);
+    Pool_FreeBlock(*in_ECX,iVar1 << 6,0x15);
   }
   return;
 }
@@ -4037,6 +4164,8 @@ void FUN_00b447a0(void)
 
 
 // 00b44840  FUN_00b44840
+
+/* AI guess (low): Dtor_FreeIndexedBuffer64 - frees indexed buffer via helper when index valid */
 
 void FUN_00b44840(void)
 
@@ -4047,22 +4176,24 @@ void FUN_00b44840(void)
   iVar1 = in_ECX[2];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(*in_ECX,iVar1 << 6,0x15);
+    Pool_FreeBlock(*in_ECX,iVar1 << 6,0x15);
   }
   return;
 }
 
 
 
-// 00b44870  FUN_00b44870
+// 00b44870  Vec_SetSizeChecked
 
-void FUN_00b44870(int param_1)
+/* AI name (med): sets size after capacity check */
+
+void Vec_SetSizeChecked(int param_1)
 
 {
   int in_ECX;
   
   if ((int)(*(uint *)(in_ECX + 8) & 0x3fffffff) < param_1) {
-    FUN_00a4dbe0();
+    Buffer_ReallocWithCopy();
   }
   *(int *)(in_ECX + 4) = param_1;
   return;
@@ -4071,6 +4202,8 @@ void FUN_00b44870(int param_1)
 
 
 // 00b448b0  FUN_00b448b0
+
+/* AI guess (low): Obj_DispatchChildrenByType - iterates children, dispatches by type ids 2 and 7 */
 
 void FUN_00b448b0(int param_1)
 
@@ -4106,6 +4239,8 @@ void FUN_00b448b0(int param_1)
 
 
 // 00b44930  FUN_00b44930
+
+/* AI guess (low): Phys_DispatchByType - iterates children dispatching by shape type */
 
 void FUN_00b44930(int param_1)
 
@@ -4167,8 +4302,8 @@ void Havok::hk_00b449a0(int param_1,int param_2)
         if (iVar3 == 2) {
           FUN_00b3d6e0(piVar2 + 8);
           FUN_00b3d6e0(piVar2 + 0x18);
-          FUN_0061bff0(iVar5 + 0x10,auStack_70);
-          FUN_00ac4600(auStack_60,auStack_90);
+          Quat_Multiply(iVar5 + 0x10,auStack_70);
+          Vec4_CrossAndDot(auStack_60,auStack_90);
           aiStack_a4[1] = 0x3f800000;
           aiStack_a4[2] = 0;
           aiStack_a4[3] = 0;
@@ -4177,7 +4312,7 @@ void Havok::hk_00b449a0(int param_1,int param_2)
           piVar2[0x2b] = aiStack_a4[0];
         }
         else if (iVar3 == 7) {
-          FUN_00b42520(iVar5 + 0x10);
+          Math_QuaternionToMatrix(iVar5 + 0x10);
           FUN_00ae32b0(auStack_40);
         }
       }
@@ -4238,6 +4373,8 @@ void Havok::hk_00b44ad0(float *param_1,float *param_2)
 
 
 // 00b44c80  FUN_00b44c80
+
+/* AI guess (low): Copy_SnapshotStateToBuffer - Copies per-object state fields into buffer */
 
 void FUN_00b44c80(int *param_1,int param_2)
 
@@ -4459,7 +4596,7 @@ void Havok::hk_00b44e90(int *param_1,float *param_2,float *param_3,int param_4)
       pfVar7[-9] = pfVar5[1] + local_12c;
       pfVar7[-8] = pfVar5[2] + local_128;
       pfVar7[-7] = pfVar5[3] + local_124;
-      FUN_0061bff0(pfVar1,pfVar6 + 2);
+      Quat_Multiply(pfVar1,pfVar6 + 2);
       pfVar7[-2] = pfVar6[6] * pfVar5[8];
       pfVar7[-1] = pfVar5[9] * pfVar6[7];
       *pfVar7 = pfVar5[10] * pfVar6[8];
@@ -4518,7 +4655,7 @@ void Havok::hk_00b44e90(int *param_1,float *param_2,float *param_3,int param_4)
         local_3c = local_9c + local_bc;
         local_38 = local_98 + local_b8;
         local_34 = local_94 + local_b4;
-        FUN_0061bff0(&local_90,pfVar6 + 2);
+        Quat_Multiply(&local_90,pfVar6 + 2);
         local_20 = pfVar6[6];
         local_1c = pfVar6[7];
         local_18 = pfVar6[8];
@@ -4936,6 +5073,8 @@ void Havok::hk_00b45780(float param_1,int param_2,int *param_3,int param_4,int p
 
 // 00b465e0  FUN_00b465e0
 
+/* AI guess (low): Obj_AssignGlobalDefault - Stores global default value into object */
+
 void FUN_00b465e0(void)
 
 {
@@ -4949,6 +5088,8 @@ void FUN_00b465e0(void)
 
 // 00b465f0  FUN_00b465f0
 
+/* AI guess (low): Obj_StoreFirstDword - Copies first dword from argument into target */
+
 void FUN_00b465f0(undefined4 *param_1)
 
 {
@@ -4960,11 +5101,12 @@ void FUN_00b465f0(undefined4 *param_1)
 
 
 
-// 00b46600  FUN_00b46600
+// 00b46600  Layout_GetMemberSize
 
-/* Source: t.cpp */
+/* Source: t.cpp
+   AI name (high): Havok structureLayout getMemberSize switch by type */
 
-uint FUN_00b46600(int param_1,byte *param_2,undefined4 param_3)
+uint Layout_GetMemberSize(int param_1,byte *param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -4992,10 +5134,10 @@ uint FUN_00b46600(int param_1,byte *param_2,undefined4 param_3)
   case 0x11:
   case 0x12:
   case 0x18:
-    uVar2 = FUN_00a50080();
+    uVar2 = Type_ComputeElementSize();
     return uVar2;
   case 0x13:
-    uVar2 = FUN_00b46600(param_1,param_2,*(undefined1 *)(param_1 + 0xd));
+    uVar2 = Layout_GetMemberSize(param_1,param_2,*(undefined1 *)(param_1 + 0xd));
     return uVar2;
   case 0x14:
   case 0x15:
@@ -5011,7 +5153,7 @@ uint FUN_00b46600(int param_1,byte *param_2,undefined4 param_3)
     return 0;
   case 0x19:
     FUN_00a50040();
-    uVar2 = FUN_00a4c5a0();
+    uVar2 = Get_Field0x08();
     break;
   case 0x1b:
     return (uint)*param_2 * 2 + 4;
@@ -5019,7 +5161,7 @@ uint FUN_00b46600(int param_1,byte *param_2,undefined4 param_3)
     return (uint)*param_2 * 2;
   default:
     hkErrStream::ctor_dtor(local_200,0x200);
-    FUN_00a4a3f0("Unknown class member type in structureLayout::getMemberSize().");
+    Log_WriteStringOrNull("Unknown class member type in structureLayout::getMemberSize().");
     (**(code **)(*DAT_0195b8f4 + 8))(3,0x50a18b58,local_200,".\\util\\hkStructureLayout.cpp",0xbc);
     hkBaseObject::ctor_dtor();
     return 0;
@@ -5035,6 +5177,8 @@ uint FUN_00b46600(int param_1,byte *param_2,undefined4 param_3)
 
 
 // 00b467c0  FUN_00b467c0
+
+/* AI guess (low): Tree_ComputeMaxDepthByType - recursive switch on node type returning max depth */
 
 int FUN_00b467c0(int param_1,uint param_2,int param_3)
 
@@ -5134,6 +5278,7 @@ int FUN_00b467c0(int param_1,uint param_2,int param_3)
 /* WARNING: Removing unreachable block (ram,0x00b46a88) */
 /* WARNING: Removing unreachable block (ram,0x00b46970) */
 /* WARNING: Removing unreachable block (ram,0x00b46a90) */
+/* AI guess (low): Class_RecurseSubtreeSize - recursive walk over class tree entries */
 
 void FUN_00b46890(int param_1,undefined4 param_2,int param_3)
 
@@ -5146,7 +5291,7 @@ void FUN_00b46890(int param_1,undefined4 param_2,int param_3)
   
   iVar1 = param_3;
   iVar4 = param_1;
-  FUN_00a4cc80(param_1,0);
+  HashSet_Insert(param_1,0);
   param_1 = FUN_00a4c480();
   iVar5 = 0;
   if (0 < param_1) {
@@ -5174,6 +5319,8 @@ void FUN_00b46890(int param_1,undefined4 param_2,int param_3)
 
 // 00b46ad0  FUN_00b46ad0
 
+/* AI guess (low): Cache_CheckSizeAndGrow - size compare, grow helper */
+
 void FUN_00b46ad0(undefined4 param_1,int param_2)
 
 {
@@ -5190,6 +5337,8 @@ void FUN_00b46ad0(undefined4 param_1,int param_2)
 
 // 00b46bc0  FUN_00b46bc0
 
+/* AI guess (low): Unk_CallWithTwoArgs - Calls helper with two args */
+
 void FUN_00b46bc0(int param_1,int param_2,int param_3)
 
 {
@@ -5203,7 +5352,7 @@ void FUN_00b46bc0(int param_1,int param_2,int param_3)
   iVar3 = in_ECX[1];
   iVar4 = param_3 + iVar3;
   if ((int)(in_ECX[2] & 0x3fffffffU) < iVar4) {
-    FUN_00a4dbe0();
+    Buffer_ReallocWithCopy();
   }
   iVar2 = *in_ECX;
   iVar1 = iVar2 + (param_1 + param_3) * 4;
@@ -5243,7 +5392,7 @@ void hkObjectInspector::ObjectListener::vf00(byte param_1)
   
   *in_ECX = vftable;
   if ((param_1 & 1) != 0) {
-    thunk_FUN_00401f40();
+    Wrap_FreeWithAllocator();
   }
   return;
 }
@@ -5319,7 +5468,7 @@ int hkBinaryPackfileReader::vf0B(undefined4 param_1)
   if (0 < *(int *)(*(int *)(in_ECX + 0x18) + 0x14)) {
     iVar2 = 0;
     do {
-      iVar1 = FUN_00a4de70(*(int *)(in_ECX + 0x1c) + iVar2,param_1);
+      iVar1 = Str_CompareOrdinal(*(int *)(in_ECX + 0x1c) + iVar2,param_1);
       if (iVar1 == 0) {
         return iVar3;
       }
@@ -5332,9 +5481,11 @@ int hkBinaryPackfileReader::vf0B(undefined4 param_1)
 
 
 
-// 00b46f00  FUN_00b46f00
+// 00b46f00  Obj_SetDataOrDefault
 
-void FUN_00b46f00(void)
+/* AI name (med): Sets data name or default based on sign of indices */
+
+void Obj_SetDataOrDefault(void)
 
 {
   int iVar1;
@@ -5415,15 +5566,15 @@ _anon_859F87D3::PackfilePointersMapListener::vf01
         }
       }
       else {
-        FUN_00b49ed0(puVar1[1],*(undefined4 *)(in_ECX + 0xc),*(undefined4 *)(in_ECX + 0x10),
-                     *(undefined4 *)(in_ECX + 0x14));
+        Havok_LoadVersioned(puVar1[1],*(undefined4 *)(in_ECX + 0xc),*(undefined4 *)(in_ECX + 0x10),
+                            *(undefined4 *)(in_ECX + 0x14));
         pcVar3 = (char *)FUN_00a4c5c0(&param_3);
         if (*pcVar3 != '\0') {
-          uVar4 = FUN_00a4cd40(iVar5,0);
+          uVar4 = HashTable_FindValue(iVar5,0);
           uVar4 = (**(code **)(**(int **)(in_ECX + 8) + 0xc))(uVar4);
           puVar1[1] = uVar4;
-          FUN_00b49ed0(uVar4,*(undefined4 *)(in_ECX + 0xc),*(undefined4 *)(in_ECX + 0x10),
-                       *(undefined4 *)(in_ECX + 0x14));
+          Havok_LoadVersioned(uVar4,*(undefined4 *)(in_ECX + 0xc),*(undefined4 *)(in_ECX + 0x10),
+                              *(undefined4 *)(in_ECX + 0x14));
         }
         local_4 = local_4 + 1;
       }
@@ -5459,13 +5610,13 @@ int * hkClassNameRegistry::ctor_dtor(void)
   local_30 = 0;
   if (*(int *)(in_ECX[6] + 0xc) < 4) {
     uVar1 = (**(code **)(*in_ECX + 0x20))("Havok-4.0.0-b1");
-    iVar2 = FUN_00a4de70(uVar1);
+    iVar2 = Str_CompareOrdinal(uVar1);
     if (iVar2 == 0) goto LAB_00b471a6;
     iVar2 = (**(code **)(*in_ECX + 0x2c))("__classindex__");
     if (((iVar2 < 0) || (*(int *)(iVar2 * 0x30 + 0x18 + in_ECX[7]) == 0)) ||
        (*(int *)(in_ECX[8] + iVar2 * 4) == 0)) goto LAB_00b4735b;
     TlsGetValue(DAT_0195b754);
-    iVar3 = FUN_00a49c70(0x14,0x13);
+    iVar3 = Alloc_FreeSized(0x14,0x13);
     *(undefined2 *)(iVar3 + 4) = 0x14;
     piVar4 = (int *)ctor_dtor();
     iVar3 = *(int *)(in_ECX[8] + iVar2 * 4);
@@ -5480,7 +5631,7 @@ int * hkClassNameRegistry::ctor_dtor(void)
         if (iVar5 != 0) {
           local_30 = local_30 + 1;
           uVar1 = (**(code **)(*in_ECX + 0x20))(in_ECX + 2);
-          FUN_00b49ed0(iVar5,*(undefined4 *)(in_ECX[6] + 0xc),uVar1);
+          Havok_LoadVersioned(iVar5,*(undefined4 *)(in_ECX[6] + 0xc),uVar1);
           iVar6 = *piVar4;
           uVar1 = FUN_00a4c2c0();
           (**(code **)(iVar6 + 8))(iVar5,uVar1);
@@ -5493,7 +5644,7 @@ int * hkClassNameRegistry::ctor_dtor(void)
   else {
 LAB_00b471a6:
     TlsGetValue(DAT_0195b754);
-    piVar4 = (int *)FUN_00a49c70(0x14,0x13);
+    piVar4 = (int *)Alloc_FreeSized(0x14,0x13);
     *(undefined2 *)(piVar4 + 1) = 0x14;
     *(undefined2 *)((int)piVar4 + 6) = 1;
     *piVar4 = (int)vftable;
@@ -5513,17 +5664,18 @@ LAB_00b471a6:
               iVar3 = puStack_2c[-2];
               if (iVar3 != -1) {
                 uVar1 = (**(code **)(*in_ECX + 0x30))(puStack_2c[-1],*puStack_2c);
-                iVar6 = FUN_00a4de70(uVar1,"hkClass");
+                iVar6 = Str_CompareOrdinal(uVar1,"hkClass");
                 if (iVar6 == 0) {
                   iVar3 = iVar3 + iVar2;
                   uVar1 = FUN_00a4c2c0();
-                  iVar6 = FUN_00a4de70(uVar1,"hkClass");
-                  if (((iVar6 != 0) && (iVar6 = FUN_00a4de70(uVar1,"hkClassMember"), iVar6 != 0)) &&
-                     ((iVar6 = FUN_00a4de70(uVar1,"hkClassEnum"), iVar6 != 0 &&
-                      (iVar6 = FUN_00a4de70(uVar1,"hkClassEnumItem"), iVar6 != 0)))) {
+                  iVar6 = Str_CompareOrdinal(uVar1,"hkClass");
+                  if (((iVar6 != 0) &&
+                      (iVar6 = Str_CompareOrdinal(uVar1,"hkClassMember"), iVar6 != 0)) &&
+                     ((iVar6 = Str_CompareOrdinal(uVar1,"hkClassEnum"), iVar6 != 0 &&
+                      (iVar6 = Str_CompareOrdinal(uVar1,"hkClassEnumItem"), iVar6 != 0)))) {
                     local_30 = local_30 + 1;
                     uVar1 = (**(code **)(*in_ECX + 0x20))(in_ECX + 2);
-                    FUN_00b49ed0(iVar3,*(undefined4 *)(in_ECX[6] + 0xc),uVar1);
+                    Havok_LoadVersioned(iVar3,*(undefined4 *)(in_ECX[6] + 0xc),uVar1);
                     iVar6 = *piVar4;
                     uVar1 = FUN_00a4c2c0();
                     (**(code **)(iVar6 + 8))(iVar3,uVar1);
@@ -5569,7 +5721,7 @@ LAB_00b4734f:
   piStack_34 = piVar4;
 LAB_00b4735b:
   uVar1 = (**(code **)(*in_ECX + 0x20))();
-  piVar4 = (int *)FUN_00b4ed10(uVar1);
+  piVar4 = (int *)Havok_GetClassRegistry(uVar1);
   if (((piStack_34 != (int *)0x0) && ((short)piStack_34[1] != 0)) &&
      (*(short *)((int)piStack_34 + 6) = *(short *)((int)piStack_34 + 6) + -1,
      *(short *)((int)piStack_34 + 6) == 0)) {
@@ -5688,7 +5840,7 @@ undefined4 hkBinaryPackfileReader::vf0A(int *param_1)
     if (iVar2 <= iVar3) {
       iVar2 = iVar3;
     }
-    FUN_00a4dbe0(in_ECX + 8,iVar2,4);
+    Buffer_ReallocWithCopy(in_ECX + 8,iVar2,4);
   }
   in_ECX[9] = iVar3;
   local_44 = 0;
@@ -5759,7 +5911,7 @@ int hkBinaryPackfileReader::vf06(void)
   
   if (in_ECX[0x1c] == 0) {
     piVar1 = (int *)hkClassNameRegistry::ctor_dtor();
-    FUN_00a4d860();
+    Pool_AllocZero0x80();
     local_44 = 0;
     if (0 < *(int *)(in_ECX[6] + 0x14)) {
       local_4c = 0;
@@ -5776,11 +5928,12 @@ int hkBinaryPackfileReader::vf06(void)
               if (iVar2 != -1) {
                 uVar3 = (**(code **)(*in_ECX + 0x30))(puVar7[-1],*puVar7);
                 uVar4 = (**(code **)(*local_48 + 0xc))(uVar3);
-                iVar5 = FUN_00a4de70("hkClass",uVar3);
-                if ((((iVar5 != 0) && (iVar5 = FUN_00a4de70("hkClassMember",uVar3), iVar5 != 0)) &&
-                    (iVar5 = FUN_00a4de70("hkClassEnum",uVar3), iVar5 != 0)) &&
-                   (iVar5 = FUN_00a4de70("hkClassEnumItem",uVar3), iVar5 != 0)) {
-                  FUN_00a4cc80(iVar2 + iVar8,uVar4);
+                iVar5 = Str_CompareOrdinal("hkClass",uVar3);
+                if ((((iVar5 != 0) &&
+                     (iVar5 = Str_CompareOrdinal("hkClassMember",uVar3), iVar5 != 0)) &&
+                    (iVar5 = Str_CompareOrdinal("hkClassEnum",uVar3), iVar5 != 0)) &&
+                   (iVar5 = Str_CompareOrdinal("hkClassEnumItem",uVar3), iVar5 != 0)) {
+                  HashSet_Insert(iVar2 + iVar8,uVar4);
                 }
               }
               iVar2 = *(int *)(iVar11 + 0x24) - *(int *)(iVar11 + 0x20);
@@ -5796,7 +5949,7 @@ int hkBinaryPackfileReader::vf06(void)
     pvVar6 = TlsGetValue(DAT_0195b754);
     puVar7 = *(undefined4 **)((int)pvVar6 + 0x48);
     if (puVar7 == (undefined4 *)0x0) {
-      puVar7 = (undefined4 *)FUN_00a49b60(2);
+      puVar7 = (undefined4 *)Pool_InsertNodeBucket(2);
     }
     else {
       *(int *)((int)pvVar6 + 0x4c) = *(int *)((int)pvVar6 + 0x4c) + -1;
@@ -5816,7 +5969,7 @@ int hkBinaryPackfileReader::vf06(void)
     uVar3 = *(undefined4 *)(in_ECX[6] + 0xc);
     pppuStack_1c = &local_30;
     ppuStack_24 = _anon_859F87D3::PackfileObjectsCollector::vftable;
-    FUN_00a4d860();
+    Pool_AllocZero0x80();
     piStack_4 = in_ECX + 2;
     uStack_2c = uStack_2c & 0x7fffffff;
     uVar10 = *(uint *)(in_ECX[0x1c] + 8) & 0x3fffffff;
@@ -5827,7 +5980,7 @@ int hkBinaryPackfileReader::vf06(void)
       if (uStack_2c < uVar10) {
         uStack_2c = uVar10;
       }
-      FUN_00a4dbe0(in_ECX[0x1c],uStack_2c,8);
+      Buffer_ReallocWithCopy(in_ECX[0x1c],uStack_2c,8);
     }
     iVar8 = *(int *)(in_ECX[6] + 0x20);
     iVar2 = *(int *)(in_ECX[6] + 0x24);
@@ -5856,9 +6009,9 @@ int hkBinaryPackfileReader::vf06(void)
        *(short *)((int)piVar1 + 6) == 0)) {
       (**(code **)*piVar1)(1);
     }
-    FUN_00a4d8b0();
+    Tls_GetCurrentSlot();
     local_30 = hkObjectInspector::ObjectListener::vftable;
-    FUN_00a4d8b0();
+    Tls_GetCurrentSlot();
   }
   return in_ECX[0x1c];
 }
@@ -5890,10 +6043,10 @@ undefined4 Havok::hk_00b47970(int *param_1)
   piVar4 = param_1;
   if (param_1 == (int *)0x0) {
     TlsGetValue(DAT_0195b754);
-    piVar4 = (int *)FUN_00a49ed0(0x40,5);
+    piVar4 = (int *)Pool_AllocTaggedBlock(0x40,5);
     iVar5 = *(int *)(in_ECX + 0x14);
     if (*(uint *)(iVar5 + 0x1c) == (*(uint *)(iVar5 + 0x20) & 0x3fffffff)) {
-      FUN_00a4dc60((int *)(iVar5 + 0x18),4);
+      Buffer_GrowDoubleCopy((int *)(iVar5 + 0x18),4);
     }
     *(int **)(*(int *)(iVar5 + 0x18) + *(int *)(iVar5 + 0x1c) * 4) = piVar4;
     *(int *)(iVar5 + 0x1c) = *(int *)(iVar5 + 0x1c) + 1;
@@ -5927,10 +6080,10 @@ undefined4 Havok::hk_00b47a50(int *param_1,int param_2)
   if (param_2 == 0) {
     iVar1 = *(int *)(*(int *)(in_ECX + 0x18) + 0x14);
     TlsGetValue(DAT_0195b754);
-    param_2 = FUN_00a49ed0(iVar1 * 0x30,5);
+    param_2 = Pool_AllocTaggedBlock(iVar1 * 0x30,5);
     iVar1 = *(int *)(in_ECX + 0x14);
     if (*(uint *)(iVar1 + 0x1c) == (*(uint *)(iVar1 + 0x20) & 0x3fffffff)) {
-      FUN_00a4dc60((int *)(iVar1 + 0x18),4);
+      Buffer_GrowDoubleCopy((int *)(iVar1 + 0x18),4);
     }
     *(int *)(*(int *)(iVar1 + 0x18) + *(int *)(iVar1 + 0x1c) * 4) = param_2;
     *(int *)(iVar1 + 0x1c) = *(int *)(iVar1 + 0x1c) + 1;
@@ -5950,7 +6103,7 @@ undefined4 Havok::hk_00b47a50(int *param_1,int param_2)
       if (iVar3 <= iVar1) {
         iVar3 = iVar1;
       }
-      FUN_00a4dbe0((int *)(in_ECX + 0x20),iVar3,4);
+      Buffer_ReallocWithCopy((int *)(in_ECX + 0x20),iVar3,4);
     }
     for (; iVar5 < iVar1; iVar5 = iVar5 + 1) {
       *(undefined4 *)(*(int *)(in_ECX + 0x20) + iVar5 * 4) = 0;
@@ -5974,9 +6127,11 @@ undefined4 Havok::hk_00b47a50(int *param_1,int param_2)
 
 
 
-// 00b47b60  FUN_00b47b60
+// 00b47b60  Vec_RemoveAndFreePtr
 
-void FUN_00b47b60(int param_1)
+/* AI name (med): Removes pointer from array by swap, frees storage */
+
+void Vec_RemoveAndFreePtr(int param_1)
 
 {
   int iVar1;
@@ -5997,21 +6152,23 @@ void FUN_00b47b60(int param_1)
     *(undefined4 *)(*(int *)(in_ECX + 0x18) + iVar1 * 4) =
          *(undefined4 *)(*(int *)(in_ECX + 0x18) + *(int *)(in_ECX + 0x1c) * 4);
     TlsGetValue(DAT_0195b754);
-    FUN_00a49f00(param_1);
+    Heap_FreeWithPoison(param_1);
   }
   return;
 }
 
 
 
-// 00b47bb0  FUN_00b47bb0
+// 00b47bb0  Array_ReleaseSlot
 
-undefined4 FUN_00b47bb0(int param_1)
+/* AI name (med): releases slot and clears entry */
+
+undefined4 Array_ReleaseSlot(int param_1)
 
 {
   int in_ECX;
   
-  FUN_00b47b60(*(undefined4 *)(*(int *)(in_ECX + 0x20) + param_1 * 4));
+  Vec_RemoveAndFreePtr(*(undefined4 *)(*(int *)(in_ECX + 0x20) + param_1 * 4));
   *(undefined4 *)(*(int *)(in_ECX + 0x20) + param_1 * 4) = 0;
   return 0;
 }
@@ -6054,7 +6211,7 @@ undefined4 Havok::hk_00b47be0(int *param_1)
                 iVar1 = iVar1 + local_c;
                 iVar3 = (**(code **)(*piVar4 + 0xc))(iVar1,uVar2);
                 if (iVar3 != 0) {
-                  FUN_00a4cc80(iVar1,iVar3);
+                  HashSet_Insert(iVar1,iVar3);
                 }
               }
               iVar1 = *(int *)(iVar5 + 0x24) - *(int *)(iVar5 + 0x20);
@@ -6086,7 +6243,7 @@ undefined4 Havok::hk_00b47be0(int *param_1)
                           (*(undefined4 *)(*(int *)(iVar1 + 0x28) + iVar5 * 4),
                            *(undefined4 *)(*(int *)(iVar1 + 0x28) + 4 + (iVar3 + iVar5) * 4));
         if (iVar3 != 0) {
-          FUN_00a4cc80(*(undefined4 *)(*(int *)(iVar1 + 0x28) + iVar5 * 4),iVar3);
+          HashSet_Insert(*(undefined4 *)(*(int *)(iVar1 + 0x28) + iVar5 * 4),iVar3);
         }
         iVar3 = *(int *)(iVar1 + 0x30);
         iVar5 = iVar5 + 1;
@@ -6122,13 +6279,13 @@ _anon_859F87D3::PackfileObjectsCollector::vf01(undefined4 param_1,int param_2,in
   
   piVar2 = *(int **)(in_ECX + 4);
   if (piVar2[1] == (piVar2[2] & 0x3fffffffU)) {
-    FUN_00a4dc60(piVar2,8);
+    Buffer_GrowDoubleCopy(piVar2,8);
   }
   puVar1 = (undefined4 *)(*piVar2 + piVar2[1] * 8);
   piVar2[1] = piVar2[1] + 1;
   puVar1[1] = param_2;
   *puVar1 = param_1;
-  FUN_00a4cc80(param_1,2);
+  HashSet_Insert(param_1,2);
   iVar6 = 0;
   param_2 = 0;
   if (0 < param_3[1]) {
@@ -6154,11 +6311,11 @@ LAB_00b47e2e:
           iVar6 = param_2;
           goto LAB_00b47e2e;
         }
-        uVar4 = FUN_00a4cd40(iVar3,*(undefined4 *)(iVar5 + 4));
+        uVar4 = HashTable_FindValue(iVar3,*(undefined4 *)(iVar5 + 4));
         *(undefined4 *)(iVar5 + 4) = uVar4;
-        FUN_00a4cc80(iVar3,1);
-        FUN_00b49ed0(*(undefined4 *)(iVar5 + 4),*(undefined4 *)(in_ECX + 0x18),
-                     *(undefined4 *)(in_ECX + 0x1c),*(undefined4 *)(in_ECX + 0x20));
+        HashSet_Insert(iVar3,1);
+        Havok_LoadVersioned(*(undefined4 *)(iVar5 + 4),*(undefined4 *)(in_ECX + 0x18),
+                            *(undefined4 *)(in_ECX + 0x1c),*(undefined4 *)(in_ECX + 0x20));
         iVar6 = param_2 + 1;
         param_2 = iVar6;
       }
@@ -6211,7 +6368,7 @@ undefined4 hkBinaryPackfileReader::vf03(int param_1,int param_2)
     iVar4 = *(int *)(in_ECX[0x1d] + 0x38);
   }
   if ((param_1 != 0) && (iVar4 != 0)) {
-    iVar4 = FUN_00a4de70(param_1,iVar4);
+    iVar4 = Str_CompareOrdinal(param_1,iVar4);
     if (iVar4 != 0) {
       return 0;
     }
@@ -6245,10 +6402,10 @@ undefined4 Havok::hk_00b47f10(int *param_1,int param_2,int param_3)
   iVar2 = *(int *)(iVar4 + 0x2c);
   if (param_3 == 0) {
     TlsGetValue(DAT_0195b754);
-    param_3 = FUN_00a49ed0(iVar2,5);
+    param_3 = Pool_AllocTaggedBlock(iVar2,5);
     iVar1 = in_ECX[5];
     if (*(uint *)(iVar1 + 0x1c) == (*(uint *)(iVar1 + 0x20) & 0x3fffffff)) {
-      FUN_00a4dc60((int *)(iVar1 + 0x18),4);
+      Buffer_GrowDoubleCopy((int *)(iVar1 + 0x18),4);
     }
     *(int *)(*(int *)(iVar1 + 0x18) + *(int *)(iVar1 + 0x1c) * 4) = param_3;
     *(int *)(iVar1 + 0x1c) = *(int *)(iVar1 + 0x1c) + 1;
@@ -6295,7 +6452,7 @@ void hkBinaryPackfileReader::BinaryPackfileData::ctor_dtor(void)
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
   *in_ECX = hkPackfileReader::vftable;
-  FUN_00a4d860();
+  Pool_AllocZero0x80();
   *in_ECX = hkBinaryPackfileReader::vftable;
   in_ECX[6] = 0;
   in_ECX[7] = 0;
@@ -6306,7 +6463,7 @@ void hkBinaryPackfileReader::BinaryPackfileData::ctor_dtor(void)
   in_ECX[0x1c] = 0;
   in_ECX[0x1d] = 0;
   TlsGetValue(DAT_0195b754);
-  puVar1 = (undefined4 *)FUN_00a49c70(0x48,0x13);
+  puVar1 = (undefined4 *)Alloc_FreeSized(0x48,0x13);
   *(undefined2 *)(puVar1 + 1) = 0x48;
   hkPackfileData::ctor_dtor();
   *puVar1 = vftable;
@@ -6341,9 +6498,9 @@ void hkBaseObject::ctor_dtor(void)
   iVar2 = in_ECX[10];
   if (-1 < iVar2) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[8],iVar2 * 4,0x15);
+    Pool_FreeBlock(in_ECX[8],iVar2 * 4,0x15);
   }
-  FUN_00a4d8b0();
+  Tls_GetCurrentSlot();
   *in_ECX = vftable;
   return;
 }
@@ -6409,7 +6566,7 @@ int hkBinaryPackfileReader::vf07(void)
     return in_ECX[0x1d];
   }
   TlsGetValue(DAT_0195b754);
-  iVar1 = FUN_00a49c70(0x3c,0x13);
+  iVar1 = Alloc_FreeSized(0x3c,0x13);
   *(undefined2 *)(iVar1 + 4) = 0x3c;
   iVar1 = hkPackfileObjectUpdateTracker::ctor_dtor(in_ECX[5]);
   in_ECX[0x1d] = iVar1;
@@ -6512,7 +6669,7 @@ void hkObjectInspector::ObjectListener::ctor_dtor(void)
 {
   undefined4 *in_ECX;
   
-  FUN_00a4d8b0();
+  Tls_GetCurrentSlot();
   *in_ECX = vftable;
   return;
 }
@@ -6545,9 +6702,11 @@ undefined4 hkBinaryPackfileReader::BinaryPackfileData::vf02(void)
 
 
 
-// 00b48680  FUN_00b48680
+// 00b48680  Wrap_Forward00bdb2f0
 
-void FUN_00b48680(void)
+/* AI name (med): forwards to FUN_00bdb2f0 */
+
+void Wrap_Forward00bdb2f0(void)
 
 {
   FUN_00bdb2f0();
@@ -6558,21 +6717,25 @@ void FUN_00b48680(void)
 
 // 00b486a0  FUN_00b486a0
 
+/* AI guess (low): Thunk_ForwardA4d860 - single forward call */
+
 void FUN_00b486a0(void)
 
 {
-  FUN_00a4d860();
+  Pool_AllocZero0x80();
   return;
 }
 
 
 
-// 00b486c0  FUN_00b486c0
+// 00b486c0  Wrap_ForwardTo_a4d860
 
-void FUN_00b486c0(void)
+/* AI name (med): wrapper calling sibling function */
+
+void Wrap_ForwardTo_a4d860(void)
 
 {
-  FUN_00a4d860();
+  Pool_AllocZero0x80();
   return;
 }
 
@@ -6580,10 +6743,12 @@ void FUN_00b486c0(void)
 
 // 00b486e0  FUN_00b486e0
 
+/* AI guess (low): Wrap_a4d860 - Forwards to FUN_00a4d860 */
+
 void FUN_00b486e0(void)
 
 {
-  FUN_00a4d860();
+  Pool_AllocZero0x80();
   return;
 }
 
@@ -6632,7 +6797,7 @@ void hkBaseObject::ctor_dtor(void)
 {
   undefined4 *in_ECX;
   
-  FUN_00bdb340();
+  Tls_AllocArray12();
   *in_ECX = vftable;
   return;
 }
@@ -6647,7 +6812,7 @@ void hkClassNameRegistry::vf02(undefined4 param_1,int param_2)
   if (param_2 == 0) {
     param_2 = FUN_00a4c2c0();
   }
-  FUN_00bdaf60(param_2,param_1);
+  Hash_InsertStringKey(param_2,param_1);
   return;
 }
 
@@ -6673,13 +6838,13 @@ void hkRenamedClassNameRegistry::vf05(char param_1)
   undefined4 uVar2;
   undefined4 uVar3;
   
-  uVar1 = FUN_00bdaea0();
+  uVar1 = Array_IsAllMinusOne();
   FUN_00bdaf40(&param_1,uVar1);
   while (param_1 != '\0') {
     uVar2 = FUN_00bdaed0(uVar1);
     uVar3 = FUN_00bdaec0(uVar1);
-    FUN_00bdaf60(uVar3,uVar2);
-    uVar1 = FUN_00bdaf10(uVar1);
+    Hash_InsertStringKey(uVar3,uVar2);
+    uVar1 = Array_SkipFreeSlots(uVar1);
     FUN_00bdaf40(&param_1,uVar1);
   }
   return;
@@ -6694,11 +6859,11 @@ void hkClassNameRegistry::vf00(byte param_1)
 {
   undefined4 *in_ECX;
   
-  FUN_00bdb340();
+  Tls_AllocArray12();
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x13);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x13);
   }
   return;
 }
@@ -6715,7 +6880,7 @@ void hkObjectUpdateTracker::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x13);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x13);
   }
   return;
 }
@@ -6729,10 +6894,10 @@ void _anon_859F87D3::PackfileObjectsCollector::vf00(byte param_1)
 {
   undefined4 *in_ECX;
   
-  FUN_00a4d8b0();
+  Tls_GetCurrentSlot();
   *in_ECX = hkObjectInspector::ObjectListener::vftable;
   if ((param_1 & 1) != 0) {
-    thunk_FUN_00401f40();
+    Wrap_FreeWithAllocator();
   }
   return;
 }
@@ -6748,7 +6913,7 @@ void _anon_859F87D3::PackfilePointersMapListener::vf00(byte param_1)
   
   *in_ECX = hkObjectInspector::ObjectListener::vftable;
   if ((param_1 & 1) != 0) {
-    thunk_FUN_00401f40();
+    Wrap_FreeWithAllocator();
   }
   return;
 }
@@ -6764,7 +6929,7 @@ void hkPackfileReader::ctor_dtor(void)
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
   *in_ECX = vftable;
-  FUN_00a4d860();
+  Pool_AllocZero0x80();
   return;
 }
 
@@ -6777,7 +6942,7 @@ void hkBaseObject::ctor_dtor(void)
 {
   undefined4 *in_ECX;
   
-  FUN_00a4d8b0();
+  Tls_GetCurrentSlot();
   *in_ECX = vftable;
   return;
 }
@@ -6794,22 +6959,24 @@ void hkBinaryPackfileReader::BinaryPackfileData::vf00(byte param_1)
   hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x13);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 4),0x13);
   }
   return;
 }
 
 
 
-// 00b48da0  FUN_00b48da0
+// 00b48da0  Vec_PushBackDword
 
-void FUN_00b48da0(undefined4 *param_1)
+/* AI name (med): Push-back of dword with growth helper */
+
+void Vec_PushBackDword(undefined4 *param_1)
 
 {
   int *in_ECX;
   
   if (in_ECX[1] == (in_ECX[2] & 0x3fffffffU)) {
-    FUN_00a4dc60();
+    Buffer_GrowDoubleCopy();
   }
   *(undefined4 *)(*in_ECX + in_ECX[1] * 4) = *param_1;
   in_ECX[1] = in_ECX[1] + 1;
@@ -6825,30 +6992,32 @@ void hkPackfileReader::vf00(byte param_1)
 {
   undefined4 *in_ECX;
   
-  FUN_00a4d8b0();
+  Tls_GetCurrentSlot();
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),6);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),6);
   }
   return;
 }
 
 
 
-// 00b49170  FUN_00b49170
+// 00b49170  Buffer_FreeTlsStride8
 
-void FUN_00b49170(void)
+/* AI name (med): frees TLS buffer with stride 8 */
+
+void Buffer_FreeTlsStride8(void)
 
 {
   int iVar1;
   undefined4 *in_ECX;
   
-  FUN_00a4d8b0();
+  Tls_GetCurrentSlot();
   iVar1 = in_ECX[2];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(*in_ECX,iVar1 * 8,0x15);
+    Pool_FreeBlock(*in_ECX,iVar1 * 8,0x15);
   }
   return;
 }
@@ -6867,7 +7036,7 @@ void Havok::hk_00b491b0(byte param_1)
   iVar1 = in_ECX[2];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(*in_ECX,iVar1 * 8,0x15);
+    Pool_FreeBlock(*in_ECX,iVar1 * 8,0x15);
   }
   if ((param_1 & 1) != 0) {
     pvVar2 = TlsGetValue(DAT_0195b754);
@@ -6885,6 +7054,8 @@ void Havok::hk_00b491b0(byte param_1)
 
 // 00b49260  FUN_00b49260
 
+/* AI guess (low): Obj_InitWithSentinel - Zeroes fields, sets sentinel values, calls helper */
+
 void FUN_00b49260(void)
 
 {
@@ -6893,7 +7064,7 @@ void FUN_00b49260(void)
   *in_ECX = 0;
   in_ECX[1] = 0;
   in_ECX[2] = 0x80000000;
-  FUN_00a4d860();
+  Pool_AllocZero0x80();
   in_ECX[6] = 0xffffffff;
   return;
 }
@@ -6914,9 +7085,9 @@ void hkPackfileObjectUpdateTracker::ctor_dtor(undefined4 param_1)
   in_ECX[3] = 0;
   in_ECX[4] = 0;
   in_ECX[5] = 0x80000000;
-  FUN_00a4d860();
+  Pool_AllocZero0x80();
   in_ECX[9] = 0xffffffff;
-  FUN_00a4d860();
+  Pool_AllocZero0x80();
   if (*(short *)(in_ECX[2] + 4) != 0) {
     psVar1 = (short *)(in_ECX[2] + 6);
     *psVar1 = *psVar1 + 1;
@@ -6928,16 +7099,18 @@ void hkPackfileObjectUpdateTracker::ctor_dtor(undefined4 param_1)
 
 
 
-// 00b493b0  FUN_00b493b0
+// 00b493b0  Vec_AllocNextSlot
 
-int FUN_00b493b0(void)
+/* AI name (med): grows and returns next 8-byte slot */
+
+int Vec_AllocNextSlot(void)
 
 {
   int iVar1;
   int *in_ECX;
   
   if (in_ECX[1] == (in_ECX[2] & 0x3fffffffU)) {
-    FUN_00a4dc60();
+    Buffer_GrowDoubleCopy();
   }
   iVar1 = in_ECX[1];
   in_ECX[1] = iVar1 + 1;
@@ -6951,7 +7124,7 @@ int FUN_00b493b0(void)
 void hkPackfileObjectUpdateTracker::vf06(void)
 
 {
-  FUN_00a4cc80();
+  HashSet_Insert();
   return;
 }
 
@@ -6968,16 +7141,18 @@ void hkPackfileObjectUpdateTracker::vf07(void)
 
 
 
-// 00b49420  FUN_00b49420
+// 00b49420  Vec_PushRecord12_00b49420
 
-void FUN_00b49420(undefined4 *param_1)
+/* AI name (med): appends 12-byte record with growth check */
+
+void Vec_PushRecord12_00b49420(undefined4 *param_1)
 
 {
   undefined4 *puVar1;
   int *in_ECX;
   
   if (in_ECX[1] == (in_ECX[2] & 0x3fffffffU)) {
-    FUN_00a4dc60();
+    Buffer_GrowDoubleCopy();
   }
   puVar1 = (undefined4 *)(*in_ECX + in_ECX[1] * 0xc);
   *puVar1 = *param_1;
@@ -6989,9 +7164,11 @@ void FUN_00b49420(undefined4 *param_1)
 
 
 
-// 00b494b0  FUN_00b494b0
+// 00b494b0  Pool_PopFreeIndex
 
-uint FUN_00b494b0(void)
+/* AI name (med): pops index from free list or allocates next */
+
+uint Pool_PopFreeIndex(void)
 
 {
   uint uVar1;
@@ -7004,7 +7181,7 @@ uint FUN_00b494b0(void)
   }
   uVar1 = in_ECX[1];
   if (uVar1 == (in_ECX[2] & 0x3fffffffU)) {
-    FUN_00a4dc60();
+    Buffer_GrowDoubleCopy();
   }
   in_ECX[1] = in_ECX[1] + 1;
   return uVar1;
@@ -7022,7 +7199,7 @@ void hkPackfileObjectUpdateTracker::vf02(undefined4 param_1)
   
   iVar1 = *(int *)(in_ECX + 8);
   if (*(uint *)(iVar1 + 0x1c) == (*(uint *)(iVar1 + 0x20) & 0x3fffffff)) {
-    FUN_00a4dc60((int *)(iVar1 + 0x18),4);
+    Buffer_GrowDoubleCopy((int *)(iVar1 + 0x18),4);
   }
   *(undefined4 *)(*(int *)(iVar1 + 0x18) + *(int *)(iVar1 + 0x1c) * 4) = param_1;
   *(int *)(iVar1 + 0x1c) = *(int *)(iVar1 + 0x1c) + 1;
@@ -7042,7 +7219,7 @@ void hkPackfileObjectUpdateTracker::vf03(undefined4 param_1,undefined4 param_2,u
   
   iVar2 = *(int *)(in_ECX + 8);
   if (*(uint *)(iVar2 + 0x28) == (*(uint *)(iVar2 + 0x2c) & 0x3fffffff)) {
-    FUN_00a4dc60((int *)(iVar2 + 0x24),0xc);
+    Buffer_GrowDoubleCopy((int *)(iVar2 + 0x24),0xc);
   }
   puVar1 = (undefined4 *)(*(int *)(iVar2 + 0x24) + *(int *)(iVar2 + 0x28) * 0xc);
   *puVar1 = param_1;
@@ -7069,9 +7246,9 @@ void hkPackfileObjectUpdateTracker::vf05(int param_1,int param_2)
     iVar1 = FUN_00a4c2c0();
     in_ECX[0xe] = iVar1;
   }
-  iVar1 = FUN_00a4cd40(param_1,0xffffffff);
+  iVar1 = HashTable_FindValue(param_1,0xffffffff);
   if (param_2 != 0) {
-    FUN_00a4cc80(param_2,iVar1);
+    HashSet_Insert(param_2,iVar1);
   }
   if (iVar1 != -1) {
     iVar2 = in_ECX[3];
@@ -7112,12 +7289,12 @@ void Havok::hk_00b49690(undefined4 param_1,undefined4 *param_2)
   int *in_ECX;
   uint uVar4;
   
-  uVar3 = FUN_00a4cd40(param_1,0xffffffff);
+  uVar3 = HashTable_FindValue(param_1,0xffffffff);
   uVar4 = in_ECX[6];
   if (uVar4 == 0xffffffff) {
     uVar4 = in_ECX[1];
     if (uVar4 == (in_ECX[2] & 0x3fffffffU)) {
-      FUN_00a4dc60();
+      Buffer_GrowDoubleCopy();
     }
     in_ECX[1] = in_ECX[1] + 1;
   }
@@ -7128,7 +7305,7 @@ void Havok::hk_00b49690(undefined4 param_1,undefined4 *param_2)
   puVar1 = (undefined4 *)(*in_ECX + uVar4 * 8);
   puVar1[1] = uVar3;
   *puVar1 = uVar2;
-  FUN_00a4cc80(param_1,uVar4);
+  HashSet_Insert(param_1,uVar4);
   return;
 }
 
@@ -7186,7 +7363,7 @@ void hkPackfileObjectUpdateTracker::vf04(int param_1,int *param_2)
   
   piVar2 = param_2;
   iVar1 = *param_2;
-  if ((iVar1 != 0) && (iVar3 = FUN_00a4cd40(iVar1,0xffffffff), iVar3 != -1)) {
+  if ((iVar1 != 0) && (iVar3 = HashTable_FindValue(iVar1,0xffffffff), iVar3 != -1)) {
     do {
       if (*(int **)(*(int *)(in_ECX + 0xc) + iVar3 * 8) == piVar2) {
         if (param_1 == iVar1) {
@@ -7223,12 +7400,12 @@ void hkBaseObject::ctor_dtor(void)
      *(short *)((int)puVar1 + 6) == 0)) {
     (**(code **)*puVar1)(1);
   }
-  FUN_00a4d8b0();
-  FUN_00a4d8b0();
+  Tls_GetCurrentSlot();
+  Tls_GetCurrentSlot();
   iVar2 = in_ECX[5];
   if (-1 < iVar2) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],iVar2 * 8,0x15);
+    Pool_FreeBlock(in_ECX[3],iVar2 * 8,0x15);
   }
   *in_ECX = vftable;
   return;
@@ -7246,7 +7423,7 @@ void hkPackfileObjectUpdateTracker::vf00(byte param_1)
   hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x13);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 4),0x13);
   }
   return;
 }
@@ -7263,7 +7440,7 @@ void hkBinaryPackfileReader::vf00(byte param_1)
   hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),6);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 4),6);
   }
   return;
 }
@@ -7271,6 +7448,8 @@ void hkBinaryPackfileReader::vf00(byte param_1)
 
 
 // 00b499f0  FUN_00b499f0
+
+/* AI guess (low): Map_FindMatchingValueByKey - Searches list for key and compares entry values */
 
 undefined4 FUN_00b499f0(undefined4 param_1,int param_2)
 
@@ -7300,7 +7479,7 @@ undefined4 FUN_00b499f0(undefined4 param_1,int param_2)
           iVar1 = FUN_00a4c2c0();
         }
       }
-      iVar1 = FUN_00a4de70(param_1,iVar1);
+      iVar1 = Str_CompareOrdinal(param_1,iVar1);
       if (iVar1 == 0) {
         return *(undefined4 *)(iVar2 * 0x10 + 8 + *in_ECX);
       }
@@ -7314,6 +7493,8 @@ undefined4 FUN_00b499f0(undefined4 param_1,int param_2)
 
 
 // 00b49a80  FUN_00b49a80
+
+/* AI guess (low): Map_FindFirstMatch - finds matching list entry and returns value */
 
 undefined4 FUN_00b49a80(undefined4 param_1,int param_2)
 
@@ -7334,7 +7515,7 @@ undefined4 FUN_00b49a80(undefined4 param_1,int param_2)
   if (iVar2 < in_ECX[1]) {
     iVar3 = iVar2 << 4;
     do {
-      iVar1 = FUN_00a4de70(param_1,*(undefined4 *)(iVar3 + *in_ECX));
+      iVar1 = Str_CompareOrdinal(param_1,*(undefined4 *)(iVar3 + *in_ECX));
       if (iVar1 == 0) {
         return *(undefined4 *)(iVar2 * 0x10 + 8 + *in_ECX);
       }
@@ -7347,9 +7528,11 @@ undefined4 FUN_00b49a80(undefined4 param_1,int param_2)
 
 
 
-// 00b49b20  FUN_00b49b20
+// 00b49b20  Reflection_WalkClassHierarchy
 
-void FUN_00b49b20(int param_1,undefined4 param_2)
+/* AI name (med): walks class tree for hasVtable and interface counts */
+
+void Reflection_WalkClassHierarchy(int param_1,undefined4 param_2)
 
 {
   int *piVar1;
@@ -7358,12 +7541,12 @@ void FUN_00b49b20(int param_1,undefined4 param_2)
   undefined4 uVar4;
   int iVar5;
   
-  uVar2 = FUN_00a4cd40(param_1,0);
+  uVar2 = HashTable_FindValue(param_1,0);
   while( true ) {
     if ((uVar2 & 1) != 0) {
       return;
     }
-    FUN_00a4cc80(param_1,uVar2 | 1);
+    HashSet_Insert(param_1,uVar2 | 1);
     iVar3 = FUN_00a4c520("hasVtable");
     uVar2 = (uint)*(ushort *)(iVar3 + 0x12);
     iVar3 = FUN_00a4c2e0();
@@ -7381,31 +7564,33 @@ void FUN_00b49b20(int param_1,undefined4 param_2)
     }
     *(undefined4 *)(param_1 + uVar2) = 0;
     iVar5 = 0;
-    iVar3 = FUN_00a4c500();
+    iVar3 = Getter_ReturnField1C();
     if (0 < iVar3) {
       do {
-        iVar3 = FUN_00a4c510(iVar5);
+        iVar3 = Vec_ElementAt0x14(iVar5);
         if (*(int *)(iVar3 + 4) != 0) {
           uVar4 = FUN_00a50040(param_2);
-          FUN_00b49b20(uVar4);
+          Reflection_WalkClassHierarchy(uVar4);
         }
         iVar5 = iVar5 + 1;
-        iVar3 = FUN_00a4c500();
+        iVar3 = Getter_ReturnField1C();
       } while (iVar5 < iVar3);
     }
     iVar3 = FUN_00a4c2e0();
     if (iVar3 == 0) break;
     param_1 = FUN_00a4c2e0();
-    uVar2 = FUN_00a4cd40(param_1,0);
+    uVar2 = HashTable_FindValue(param_1,0);
   }
   return;
 }
 
 
 
-// 00b49c20  FUN_00b49c20
+// 00b49c20  Havok_ConstraintInit
 
-void FUN_00b49c20(void)
+/* AI name (med): hkConstraintInstance setup with helper calls */
+
+void Havok_ConstraintInit(void)
 
 {
   undefined4 in_EAX;
@@ -7414,13 +7599,13 @@ void FUN_00b49c20(void)
   int iVar3;
   int iVar4;
   
-  uVar1 = FUN_00a4cd40(in_EAX,0);
+  uVar1 = HashTable_FindValue(in_EAX,0);
   if ((uVar1 & 4) == 0) {
-    FUN_00a4cc80(in_EAX,uVar1 | 4);
+    HashSet_Insert(in_EAX,uVar1 | 4);
     uVar2 = FUN_00a4c2c0("hkConstraintInstance");
-    iVar3 = FUN_00a4de70(uVar2);
+    iVar3 = Str_CompareOrdinal(uVar2);
     if (iVar3 == 0) {
-      iVar3 = FUN_00a4c510(2);
+      iVar3 = Vec_ElementAt0x14(2);
       iVar4 = FUN_00a4c4a0(4);
       *(undefined1 *)((uint)*(ushort *)(iVar4 + 0x12) + iVar3) = 0x19;
     }
@@ -7449,6 +7634,8 @@ void hkPackfileReader::vf04(undefined4 param_1)
 
 // 00b49e20  FUN_00b49e20
 
+/* AI guess (low): Graph_VisitRecursive - Recursively walks node graph setting visit flags */
+
 void FUN_00b49e20(undefined4 param_1,undefined4 param_2)
 
 {
@@ -7457,15 +7644,15 @@ void FUN_00b49e20(undefined4 param_1,undefined4 param_2)
   undefined4 uVar3;
   int iVar4;
   
-  uVar1 = FUN_00a4cd40(param_1,0);
+  uVar1 = HashTable_FindValue(param_1,0);
   if ((uVar1 & 2) == 0) {
     do {
-      FUN_00a4cc80(param_1,uVar1 | 2);
+      HashSet_Insert(param_1,uVar1 | 2);
       iVar4 = 0;
-      iVar2 = FUN_00a4c500();
+      iVar2 = Getter_ReturnField1C();
       if (0 < iVar2) {
         do {
-          iVar2 = FUN_00a4c510(iVar4);
+          iVar2 = Vec_ElementAt0x14(iVar4);
           if (*(int *)(iVar2 + 4) != 0) {
             uVar3 = FUN_00a50040(param_2);
             FUN_00b49e20(uVar3);
@@ -7475,7 +7662,7 @@ void FUN_00b49e20(undefined4 param_1,undefined4 param_2)
             *(undefined1 *)(iVar2 + 0xd) = 0;
           }
           iVar4 = iVar4 + 1;
-          iVar2 = FUN_00a4c500();
+          iVar2 = Getter_ReturnField1C();
         } while (iVar4 < iVar2);
       }
       iVar2 = FUN_00a4c2e0();
@@ -7483,7 +7670,7 @@ void FUN_00b49e20(undefined4 param_1,undefined4 param_2)
         return;
       }
       param_1 = FUN_00a4c2e0();
-      uVar1 = FUN_00a4cd40(param_1,0);
+      uVar1 = HashTable_FindValue(param_1,0);
     } while ((uVar1 & 2) == 0);
   }
   return;
@@ -7491,22 +7678,24 @@ void FUN_00b49e20(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00b49ed0  FUN_00b49ed0
+// 00b49ed0  Havok_LoadVersioned
 
-void FUN_00b49ed0(undefined4 param_1,int param_2,undefined4 param_3,undefined4 param_4)
+/* AI name (high): Loads Havok data checking version string */
+
+void Havok_LoadVersioned(undefined4 param_1,int param_2,undefined4 param_3,undefined4 param_4)
 
 {
   int iVar1;
   
   if (param_2 == 1) {
-    FUN_00b49b20(param_1,param_4);
+    Reflection_WalkClassHierarchy(param_1,param_4);
   }
   else if (3 < param_2) goto LAB_00b49efe;
   FUN_00b49e20(param_1,param_4);
 LAB_00b49efe:
-  iVar1 = FUN_00a4de70(param_3,"Havok-3.0.0");
+  iVar1 = Str_CompareOrdinal(param_3,"Havok-3.0.0");
   if (iVar1 == 0) {
-    FUN_00b49c20();
+    Havok_ConstraintInit();
   }
   return;
 }
@@ -7572,7 +7761,7 @@ void Havok::hk_00b49fa0(int param_1)
   (**(code **)(**(int **)(param_1 + 0x1c) + 0xc))(&local_8,5);
   uVar2 = FUN_00a4c2c0();
   iVar3 = (**(code **)(**(int **)(param_1 + 0x1c) + 0x1c))();
-  FUN_00bdaf60(uVar2,iVar3 - param_1);
+  Hash_InsertStringKey(uVar2,iVar3 - param_1);
   iVar3 = **(int **)(param_1 + 0x1c);
   iVar4 = FUN_00a4e000(uVar2);
   (**(code **)(iVar3 + 0xc))(uVar2,iVar4 + 1);
@@ -7600,7 +7789,7 @@ void Havok::hk_00b4a050(int param_1)
     if (iVar3 <= iVar4) {
       iVar3 = iVar4;
     }
-    FUN_00a4dbe0(piVar2,iVar3,0x30);
+    Buffer_ReallocWithCopy(piVar2,iVar3,0x30);
   }
   *(int *)(param_1 + 8) = iVar4;
   memset((void *)*piVar2,-1,iVar4 * 0x30);
@@ -7676,7 +7865,7 @@ void Havok::hk_00b4a0d0(undefined4 param_1,undefined4 param_2)
   local_4c = 0;
   local_44 = 0;
   (**(code **)(*unaff_EDI + 8))(param_1,&local_40,&DAT_01986924,&local_74);
-  FUN_00b50730();
+  Dtor_FreeTlsArrays();
   return;
 }
 
@@ -7736,7 +7925,7 @@ void Havok::hk_00b4a1d0(int param_1,undefined4 param_2)
       local_6c = 0x80000000;
       iVar6 = piVar1[1] * 3;
       if (0 < iVar6) {
-        FUN_00a4dbe0(&local_74,iVar6,4);
+        Buffer_ReallocWithCopy(&local_74,iVar6,4);
         iVar3 = 0;
         do {
           *(undefined4 *)(local_74 + iVar3 * 4) = 0xffffffff;
@@ -7748,7 +7937,7 @@ void Havok::hk_00b4a1d0(int param_1,undefined4 param_2)
       if (0 < piVar1[1]) {
         iVar6 = 0;
         do {
-          iVar3 = FUN_00a4cd40(*(undefined4 *)(iVar7 + 4 + *piVar1),0xfffffffd);
+          iVar3 = HashTable_FindValue(*(undefined4 *)(iVar7 + 4 + *piVar1),0xfffffffd);
           if ((-1 < iVar3) && (-1 < *(int *)(*(int *)(param_1 + 0x10) + iVar3 * 8))) {
             *(int *)(iVar6 + local_74) = *(int *)(iVar7 + *piVar1) - *(int *)(local_58 + 0x14);
             *(undefined4 *)(iVar6 + 4 + local_74) =
@@ -7767,7 +7956,7 @@ void Havok::hk_00b4a1d0(int param_1,undefined4 param_2)
       iVar6 = local_74;
       if (-1 < local_74) {
         TlsGetValue(DAT_0195b754);
-        FUN_00a49ce0(local_7c,iVar6 * 4,0x15);
+        Pool_FreeBlock(local_7c,iVar6 * 4,0x15);
       }
       iVar6 = *(int *)(param_1 + 4) + local_84;
       piVar1 = (int *)(local_80 + 0x18 + *(int *)(param_1 + 0x3c));
@@ -7776,7 +7965,7 @@ void Havok::hk_00b4a1d0(int param_1,undefined4 param_2)
       uStack_68 = 0x80000000;
       uVar2 = piVar1[1] * 3;
       if (0 < (int)uVar2) {
-        FUN_00a4dbe0(&local_70,((int)uVar2 < 0) - 1 & uVar2,4);
+        Buffer_ReallocWithCopy(&local_70,((int)uVar2 < 0) - 1 & uVar2,4);
       }
       iVar7 = 0;
       local_6c = uVar2;
@@ -7797,7 +7986,7 @@ void Havok::hk_00b4a1d0(int param_1,undefined4 param_2)
       iVar6 = iStack_60;
       if (-1 < iStack_60) {
         TlsGetValue(DAT_0195b754);
-        FUN_00a49ce0(uStack_68,iVar6 * 4,0x15);
+        Pool_FreeBlock(uStack_68,iVar6 * 4,0x15);
       }
       local_7c = local_7c + 0x30;
       local_78 = local_78 + 0x34;
@@ -7826,7 +8015,7 @@ void Havok::hk_00b4a1d0(int param_1,undefined4 param_2)
       (**(code **)(*(int *)(param_1 + 0x20) + 8))
                 (*(undefined4 *)(param_1 + 0x1c),*(int *)(param_1 + 4) + iVar7,&DAT_01986900,
                  &uStack_4c);
-      FUN_00b50730();
+      Dtor_FreeTlsArrays();
       iVar6 = iVar6 + 1;
       iVar7 = iVar7 + 0x30;
     } while (iVar6 < *(int *)(param_1 + 8));
@@ -7836,12 +8025,12 @@ void Havok::hk_00b4a1d0(int param_1,undefined4 param_2)
   puVar5 = (undefined4 *)hk_00b50a40();
   hkOArchive::ctor_dtor
             (*(undefined4 *)(param_1 + 0x1c),(char)((uint)*puVar5 >> 8) != DAT_01164460._1_1_);
-  FUN_00a50e10(*(undefined4 *)(*(int *)(param_1 + 0x10) + *(int *)(in_ECX + 0x80) * 8));
-  FUN_00a50e10(*(undefined4 *)(*(int *)(param_1 + 0x10) + 4 + *(int *)(in_ECX + 0x80) * 8));
-  FUN_00a50e10(0);
+  Stream_WriteByte(*(undefined4 *)(*(int *)(param_1 + 0x10) + *(int *)(in_ECX + 0x80) * 8));
+  Stream_WriteByte(*(undefined4 *)(*(int *)(param_1 + 0x10) + 4 + *(int *)(in_ECX + 0x80) * 8));
+  Stream_WriteByte(0);
   uVar4 = FUN_00a4c2c0();
   uVar4 = FUN_00bdb0f0(uVar4,0xffffffff);
-  FUN_00a50e10(uVar4);
+  Stream_WriteByte(uVar4);
   hkBaseObject::ctor_dtor();
   hkBaseObject::ctor_dtor();
   return;
@@ -7850,6 +8039,8 @@ void Havok::hk_00b4a1d0(int param_1,undefined4 param_2)
 
 
 // 00b4a5e0  FUN_00b4a5e0
+
+/* AI guess (low): Buffer_AllocFillBytes - allocates buffer and fills with 0xff */
 
 void FUN_00b4a5e0(void)
 
@@ -7873,7 +8064,7 @@ void FUN_00b4a5e0(void)
       if (0x3f < in_EAX) {
         iVar2 = in_EAX;
       }
-      FUN_00a4dbe0(&puStack_2c,iVar2,1);
+      Buffer_ReallocWithCopy(&puStack_2c,iVar2,1);
     }
     iVar2 = 0;
     if (0 < in_EAX) {
@@ -7890,7 +8081,7 @@ void FUN_00b4a5e0(void)
   if (-1 < (int)uStack_24) {
     uVar1 = uStack_24 & 0x3fffffff;
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(puStack_2c,uVar1,0x15);
+    Pool_FreeBlock(puStack_2c,uVar1,0x15);
   }
   return;
 }
@@ -7955,12 +8146,12 @@ void Havok::hk_00b4a6a0(int *param_1)
     hk_00b49fa0(param_1,apuStack_14[iVar10],*(undefined4 *)(iVar9 + 0x14));
     iVar10 = iVar10 + 1;
   } while (iVar10 < 4);
-  uVar3 = FUN_00bdaea0();
+  uVar3 = Array_IsAllMinusOne();
   FUN_00bdaf40((int)&uStack_90 + 3,uVar3);
   while (uStack_90._3_1_ != '\0') {
     uVar4 = FUN_00bdaed0(uVar3);
     hk_00b49fa0(param_1,uVar4,*(undefined4 *)(iVar9 + 0x14));
-    uVar3 = FUN_00bdaf10(uVar3);
+    uVar3 = Array_SkipFreeSlots(uVar3);
     FUN_00bdaf40((int)&uStack_90 + 3,uVar3);
   }
   piVar11 = (int *)param_1[7];
@@ -7979,7 +8170,7 @@ void Havok::hk_00b4a6a0(int *param_1)
   if (-1 < (int)auStack_70[1]) {
     uVar5 = auStack_70[1] & 0x3fffffff;
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(puStack_74,uVar5,0x15);
+    Pool_FreeBlock(puStack_74,uVar5,0x15);
   }
   iVar10 = (**(code **)(*(int *)param_1[7] + 0x1c))();
   iVar10 = iVar10 - *(int *)(iVar9 + 0x14);
@@ -7995,7 +8186,7 @@ void Havok::hk_00b4a6a0(int *param_1)
     if (iVar10 <= iVar9) {
       iVar10 = iVar9;
     }
-    FUN_00a4dbe0(param_1 + 4,iVar10,8);
+    Buffer_ReallocWithCopy(param_1 + 4,iVar10,8);
   }
   param_1[5] = iVar9;
   piStack_84 = (int *)param_1[2];
@@ -8004,7 +8195,7 @@ void Havok::hk_00b4a6a0(int *param_1)
   if ((int)piStack_84 < iVar9) {
     iVar9 = iVar9 - (int)piStack_84;
     do {
-      FUN_00b50730();
+      Dtor_FreeTlsArrays();
       iVar9 = iVar9 + -1;
     } while (iVar9 != 0);
   }
@@ -8021,7 +8212,7 @@ void Havok::hk_00b4a6a0(int *param_1)
       param_1[0x10] = 0;
       param_1[0x11] = -0x80000000;
       if (0 < (int)uVar6) {
-        FUN_00a4dbe0(piVar11,uVar6 & ((int)uVar6 < 0) - 1,0x34);
+        Buffer_ReallocWithCopy(piVar11,uVar6 & ((int)uVar6 < 0) - 1,0x34);
       }
       if (0 < iVar9) {
         puVar8 = (undefined4 *)(*piVar11 + 0x14);
@@ -8049,13 +8240,13 @@ void Havok::hk_00b4a6a0(int *param_1)
       if (0 < iVar9) {
         iStack_88 = iVar9;
         do {
-          FUN_00b50730();
+          Dtor_FreeTlsArrays();
           iStack_88 = iStack_88 + -1;
         } while (iStack_88 != 0);
       }
       if (((uint)puStack_7c & 0x80000000) == 0) {
         TlsGetValue(DAT_0195b754);
-        FUN_00a49ce0(apuStack_14[0],((uint)puStack_7c & 0x3fffffff) * 0x34,0x15);
+        Pool_FreeBlock(apuStack_14[0],((uint)puStack_7c & 0x3fffffff) * 0x34,0x15);
       }
     }
     if (iVar9 < (int)piStack_84) {
@@ -8160,11 +8351,11 @@ void Havok::hk_00b4a6a0(int *param_1)
         iStack_78 = local_8c + 0x20;
         iVar9 = iStack_88 * 0xc;
         do {
-          iVar10 = FUN_00a4cd40(*(undefined4 *)(iStack_3c + 4 + iVar9),0);
+          iVar10 = HashTable_FindValue(*(undefined4 *)(iStack_3c + 4 + iVar9),0);
           if (iVar10 != 0) {
             piVar11 = (int *)(iStack_3c + iVar9);
             if (uStack_20 == (uStack_1c & 0x3fffffff)) {
-              FUN_00a4dc60(&iStack_24,8);
+              Buffer_GrowDoubleCopy(&iStack_24,8);
             }
             piVar1 = (int *)(iStack_24 + uStack_20 * 8);
             uStack_20 = uStack_20 + 1;
@@ -8186,7 +8377,7 @@ void Havok::hk_00b4a6a0(int *param_1)
       hkOArchive::ctor_dtor(param_1[7],(char)param_1[0x12]);
       iVar9 = (**(code **)(*(int *)param_1[7] + 0x1c))();
       *(int *)(iStack_80 + 0x18) = iVar9 - *(int *)(iStack_80 + 0x14);
-      FUN_00a50ad0(iStack_48,4,iStack_44 * 2);
+      Mem_CopyEndianSwapped(iStack_48,4,iStack_44 * 2);
       piVar11 = (int *)param_1[7];
       uVar5 = (**(code **)(*piVar11 + 0x1c))();
       puStack_74 = auStack_68;
@@ -8203,7 +8394,7 @@ void Havok::hk_00b4a6a0(int *param_1)
       if (-1 < (int)auStack_70[1]) {
         uVar5 = auStack_70[1] & 0x3fffffff;
         TlsGetValue(DAT_0195b754);
-        FUN_00a49ce0(puStack_74,uVar5,0x15);
+        Pool_FreeBlock(puStack_74,uVar5,0x15);
       }
       iVar9 = (**(code **)(*(int *)param_1[7] + 0x1c))();
       *(int *)(iStack_80 + 0x1c) = iVar9 - *(int *)(iStack_80 + 0x14);
@@ -8236,7 +8427,7 @@ void Havok::hk_00b4a6a0(int *param_1)
       if (-1 < (int)puStack_74) {
         uVar5 = (uint)puStack_74 & 0x3fffffff;
         TlsGetValue(DAT_0195b754);
-        FUN_00a49ce0(puStack_7c,uVar5,0x15);
+        Pool_FreeBlock(puStack_7c,uVar5,0x15);
       }
       iVar9 = (**(code **)(*(int *)param_1[7] + 0x1c))();
       *(int *)(iStack_88 + 0x20) = iVar9 - *(int *)(iStack_88 + 0x14);
@@ -8267,7 +8458,7 @@ void Havok::hk_00b4a6a0(int *param_1)
       if (-1 < (int)puStack_7c) {
         uVar5 = (uint)puStack_7c & 0x3fffffff;
         TlsGetValue(DAT_0195b754);
-        FUN_00a49ce0(piStack_84,uVar5,0x15);
+        Pool_FreeBlock(piStack_84,uVar5,0x15);
       }
       iVar9 = (**(code **)(*(int *)param_1[7] + 0x1c))();
       *(int *)(uStack_90 + 0x24) = iVar9 - *(int *)(uStack_90 + 0x14);
@@ -8285,13 +8476,14 @@ void Havok::hk_00b4a6a0(int *param_1)
       if (iVar9 <= iVar10) {
         iStack_88 = unaff_ESI + 0x14;
         do {
-          iVar10 = FUN_00a4cd40(*(undefined4 *)(*(int *)(unaff_ESI + 0x2c) + iVar9 * 4),0xffffffff);
+          iVar10 = HashTable_FindValue(*(undefined4 *)(*(int *)(unaff_ESI + 0x2c) + iVar9 * 4),
+                                       0xffffffff);
           if ((-1 < iVar10) &&
              (*(int *)(*(int *)(unaff_ESI + 8) + 0x10 + iVar10 * 0x18) == unaff_EBX)) {
             uVar3 = *(undefined4 *)
                      (*(int *)(unaff_ESI + 0x2c) + 4 + (*(int *)(unaff_ESI + 0x34) + iVar9) * 4);
             bVar2 = true;
-            FUN_00a50e10(*(undefined4 *)(param_1[4] + 4 + iVar10 * 8));
+            Stream_WriteByte(*(undefined4 *)(param_1[4] + 4 + iVar10 * 8));
             iVar10 = FUN_00a4e000(uVar3);
             hkSubStreamWriter::vf03_dup(uVar3,iVar10 + 1);
             piVar11 = (int *)param_1[7];
@@ -8310,7 +8502,7 @@ void Havok::hk_00b4a6a0(int *param_1)
             if (-1 < (int)puStack_7c) {
               uVar5 = (uint)puStack_7c & 0x3fffffff;
               TlsGetValue(DAT_0195b754);
-              FUN_00a49ce0(piStack_84,uVar5,0x15);
+              Pool_FreeBlock(piStack_84,uVar5,0x15);
             }
           }
           iVar10 = *(int *)(unaff_ESI + 0x34);
@@ -8325,7 +8517,7 @@ void Havok::hk_00b4a6a0(int *param_1)
           }
         } while (iVar9 <= iVar10);
         if (bVar2) {
-          FUN_00a50e10(0xffffffff);
+          Stream_WriteByte(0xffffffff);
           piVar11 = (int *)param_1[7];
           uVar5 = (**(code **)(*piVar11 + 0x1c))();
           piStack_84 = &iStack_78;
@@ -8342,7 +8534,7 @@ void Havok::hk_00b4a6a0(int *param_1)
           if (-1 < (int)puStack_7c) {
             uVar5 = (uint)puStack_7c & 0x3fffffff;
             TlsGetValue(DAT_0195b754);
-            FUN_00a49ce0(piStack_84,uVar5,0x15);
+            Pool_FreeBlock(piStack_84,uVar5,0x15);
           }
         }
       }
@@ -8352,7 +8544,7 @@ void Havok::hk_00b4a6a0(int *param_1)
       if (0 < iStack_30) {
         do {
           iVar9 = iStack_34 + iVar10 * 8;
-          FUN_00a50e10(*(undefined4 *)(iStack_34 + iVar10 * 8));
+          Stream_WriteByte(*(undefined4 *)(iStack_34 + iVar10 * 8));
           iVar12 = FUN_00a4e000(*(undefined4 *)(iVar9 + 4));
           hkSubStreamWriter::vf03_dup(*(undefined4 *)(iVar9 + 4),iVar12 + 1);
           piVar11 = (int *)param_1[7];
@@ -8371,13 +8563,13 @@ void Havok::hk_00b4a6a0(int *param_1)
           if (-1 < (int)puStack_7c) {
             uVar5 = (uint)puStack_7c & 0x3fffffff;
             TlsGetValue(DAT_0195b754);
-            FUN_00a49ce0(piStack_84,uVar5,0x15);
+            Pool_FreeBlock(piStack_84,uVar5,0x15);
           }
           iVar10 = iVar10 + 1;
         } while (iVar10 < iStack_30);
       }
       if (iStack_30 != 0) {
-        FUN_00a50e10(0xffffffff);
+        Stream_WriteByte(0xffffffff);
         iVar9 = *(int *)(param_1[0xf] + 0x24 + unaff_EBP);
         piVar11 = (int *)(param_1[0xf] + 0x24 + unaff_EBP);
         *piVar11 = iStack_34;
@@ -8404,13 +8596,13 @@ void Havok::hk_00b4a6a0(int *param_1)
         if (-1 < (int)puStack_7c) {
           uVar5 = (uint)puStack_7c & 0x3fffffff;
           TlsGetValue(DAT_0195b754);
-          FUN_00a49ce0(piStack_84,uVar5,0x15);
+          Pool_FreeBlock(piStack_84,uVar5,0x15);
         }
       }
       iVar9 = (**(code **)(*(int *)param_1[7] + 0x1c))();
       *(int *)(iStack_80 + 0x2c) = iVar9 - *(int *)(iStack_80 + 0x14);
       hkBaseObject::ctor_dtor();
-      FUN_00b50730();
+      Dtor_FreeTlsArrays();
       piStack_84 = (int *)((int)piStack_84 + 1);
     } while ((int)piStack_84 < param_1[2]);
   }
@@ -8457,6 +8649,8 @@ undefined4 hkBinaryPackfileWriter::vf06(int *param_1,undefined4 param_2)
 
 // 00b4b420  FUN_00b4b420
 
+/* AI guess (low): Thunk_ForwardM - single tail call to FUN_00bdb2f0 */
+
 void FUN_00b4b420(void)
 
 {
@@ -8477,16 +8671,18 @@ void hkBinaryPackfileWriter::vf00(byte param_1)
   hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),6);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),6);
   }
   return;
 }
 
 
 
-// 00b4b9c0  FUN_00b4b9c0
+// 00b4b9c0  Vector_PushBackPair
 
-void FUN_00b4b9c0(undefined4 *param_1)
+/* AI name (med): appends 8-byte pair to vector */
+
+void Vector_PushBackPair(undefined4 *param_1)
 
 {
   int iVar1;
@@ -8494,7 +8690,7 @@ void FUN_00b4b9c0(undefined4 *param_1)
   int *in_ECX;
   
   if (in_ECX[1] == (in_ECX[2] & 0x3fffffffU)) {
-    FUN_00a4dc60();
+    Buffer_GrowDoubleCopy();
   }
   iVar1 = in_ECX[1];
   iVar2 = *in_ECX;
@@ -8506,16 +8702,18 @@ void FUN_00b4b9c0(undefined4 *param_1)
 
 
 
-// 00b4ba30  FUN_00b4ba30
+// 00b4ba30  Pool_AllocEntry8
 
-int FUN_00b4ba30(void)
+/* AI name (med): allocates 8-byte pool entry */
+
+int Pool_AllocEntry8(void)
 
 {
   int iVar1;
   int *in_ECX;
   
   if (in_ECX[1] == (in_ECX[2] & 0x3fffffffU)) {
-    FUN_00a4dc60();
+    Buffer_GrowDoubleCopy();
   }
   iVar1 = in_ECX[1];
   in_ECX[1] = iVar1 + 1;
@@ -8526,6 +8724,8 @@ int FUN_00b4ba30(void)
 
 // 00b4bcd0  FUN_00b4bcd0
 
+/* AI guess (low): Pool_ReleaseBlock34 - Frees block of 0x34 units via TLS allocator */
+
 void FUN_00b4bcd0(void)
 
 {
@@ -8535,7 +8735,7 @@ void FUN_00b4bcd0(void)
   uVar1 = in_ECX[2];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(*in_ECX,(uVar1 & 0x3fffffff) * 0x34,0x15);
+    Pool_FreeBlock(*in_ECX,(uVar1 & 0x3fffffff) * 0x34,0x15);
   }
   return;
 }
@@ -8657,16 +8857,18 @@ void hkSubStreamWriter::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x18);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x18);
   }
   return;
 }
 
 
 
-// 00b4be30  FUN_00b4be30
+// 00b4be30  Vector_PushBackPair8
 
-void FUN_00b4be30(undefined4 param_1,undefined4 param_2)
+/* AI name (med): Appends two dwords to 8-byte element vector, grows when full */
+
+void Vector_PushBackPair8(undefined4 param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -8674,7 +8876,7 @@ void FUN_00b4be30(undefined4 param_1,undefined4 param_2)
   int *in_ECX;
   
   if (in_ECX[1] == (in_ECX[2] & 0x3fffffffU)) {
-    FUN_00a4dc60();
+    Buffer_GrowDoubleCopy();
   }
   iVar1 = in_ECX[1];
   iVar2 = *in_ECX;
@@ -8686,9 +8888,11 @@ void FUN_00b4be30(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00b4c0d0  FUN_00b4c0d0
+// 00b4c0d0  Mem_FreeTlsBuffer_00b4c0d0
 
-void FUN_00b4c0d0(void)
+/* AI name (med): frees TLS-owned 0x34-stride buffer */
+
+void Mem_FreeTlsBuffer_00b4c0d0(void)
 
 {
   uint uVar1;
@@ -8697,16 +8901,18 @@ void FUN_00b4c0d0(void)
   uVar1 = in_ECX[2];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(*in_ECX,(uVar1 & 0x3fffffff) * 0x34,0x15);
+    Pool_FreeBlock(*in_ECX,(uVar1 & 0x3fffffff) * 0x34,0x15);
   }
   return;
 }
 
 
 
-// 00b4c100  FUN_00b4c100
+// 00b4c100  Bounds_ResetMinMax
 
-void FUN_00b4c100(void)
+/* AI name (med): sets min to 0 and max to 0x80000000 sentinel */
+
+void Bounds_ResetMinMax(void)
 
 {
   undefined4 *in_ECX;
@@ -8731,6 +8937,8 @@ void FUN_00b4c100(void)
 
 // 00b4c1b0  FUN_00b4c1b0
 
+/* AI guess (low): Unk_TlsCall_00b4c1b0 - TLS lookup and helper call */
+
 void FUN_00b4c1b0(void)
 
 {
@@ -8741,14 +8949,14 @@ void FUN_00b4c1b0(void)
   iVar2 = in_ECX[1];
   if (0 < iVar2) {
     do {
-      FUN_00b50730();
+      Dtor_FreeTlsArrays();
       iVar2 = iVar2 + -1;
     } while (iVar2 != 0);
   }
   uVar1 = in_ECX[2];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(*in_ECX,(uVar1 & 0x3fffffff) * 0x34,0x15);
+    Pool_FreeBlock(*in_ECX,(uVar1 & 0x3fffffff) * 0x34,0x15);
   }
   return;
 }
@@ -8792,26 +9000,26 @@ void Havok::hk_00b4c350(void)
   iVar2 = *(int *)(in_ECX + 0x40);
   if (0 < iVar2) {
     do {
-      FUN_00b50730();
+      Dtor_FreeTlsArrays();
       iVar2 = iVar2 + -1;
     } while (iVar2 != 0);
   }
   uVar1 = *(uint *)(in_ECX + 0x44);
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(*(undefined4 *)(in_ECX + 0x3c),(uVar1 & 0x3fffffff) * 0x34,0x15);
+    Pool_FreeBlock(*(undefined4 *)(in_ECX + 0x3c),(uVar1 & 0x3fffffff) * 0x34,0x15);
   }
-  FUN_00bdb340();
+  Tls_AllocArray12();
   hkBaseObject::ctor_dtor();
   iVar2 = *(int *)(in_ECX + 0x18);
   if (-1 < iVar2) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(*(undefined4 *)(in_ECX + 0x10),iVar2 * 8,0x15);
+    Pool_FreeBlock(*(undefined4 *)(in_ECX + 0x10),iVar2 * 8,0x15);
   }
   uVar1 = *(uint *)(in_ECX + 0xc);
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(*(undefined4 *)(in_ECX + 4),(uVar1 & 0x3fffffff) * 0x30,0x15);
+    Pool_FreeBlock(*(undefined4 *)(in_ECX + 4),(uVar1 & 0x3fffffff) * 0x30,0x15);
   }
   return;
 }
@@ -8851,8 +9059,8 @@ void hkBinaryPackfileWriter::vf03(undefined4 param_1,undefined4 param_2,undefine
 void hkBinaryPackfileWriter::vf04(undefined4 param_1,undefined4 param_2)
 
 {
-  FUN_00a4cc80(param_1,0xfffffffe);
-  FUN_00a4cc80(param_1,param_2);
+  HashSet_Insert(param_1,0xfffffffe);
+  HashSet_Insert(param_1,param_2);
   return;
 }
 
@@ -8863,17 +9071,18 @@ void hkBinaryPackfileWriter::vf04(undefined4 param_1,undefined4 param_2)
 void hkBinaryPackfileWriter::vf05(void)
 
 {
-  FUN_00a4cc80();
+  HashSet_Insert();
   return;
 }
 
 
 
-// 00b4c6e0  FUN_00b4c6e0
+// 00b4c6e0  Havok_ResolveClassMetadata
 
-/* Source: r.cpp */
+/* Source: r.cpp
+   AI name (high): Resolves hkClass metadata with conflict error string */
 
-undefined4 FUN_00b4c6e0(undefined4 *param_1)
+undefined4 Havok_ResolveClassMetadata(undefined4 *param_1)
 
 {
   undefined4 uVar1;
@@ -8883,7 +9092,7 @@ undefined4 FUN_00b4c6e0(undefined4 *param_1)
   undefined1 local_200 [512];
   
   uVar1 = FUN_00a4c2c0("hkClass");
-  iVar2 = FUN_00a4de70(uVar1);
+  iVar2 = Str_CompareOrdinal(uVar1);
   if (iVar2 == 0) {
     uVar1 = FUN_00a4c2c0();
     iVar2 = FUN_00bdb0f0(uVar1,0);
@@ -8892,42 +9101,45 @@ undefined4 FUN_00b4c6e0(undefined4 *param_1)
       iVar4 = FUN_00a4c7b0(0);
       if (iVar4 != iVar3) {
         hkErrStream::ctor_dtor(local_200,0x200);
-        FUN_00a4a3f0(
-                    "Conflicting metadata found. Perhaps you have called setContents on data which has not been updated to the current version."
-                    );
+        Log_WriteStringOrNull
+                  (
+                  "Conflicting metadata found. Perhaps you have called setContents on data which has not been updated to the current version."
+                  );
         (**(code **)(*DAT_0195b8f4 + 8))
                   (3,0x2518721c,local_200,".\\packfile\\hkPackfileWriter.cpp",0xb0);
         hkBaseObject::ctor_dtor();
       }
-      uVar1 = FUN_00a4cd40(iVar2,0xffffffff);
-      FUN_00a4cc80(param_1,uVar1);
-      FUN_00a4cc80(param_1,iVar2);
+      uVar1 = HashTable_FindValue(iVar2,0xffffffff);
+      HashSet_Insert(param_1,uVar1);
+      HashSet_Insert(param_1,iVar2);
       return 0;
     }
     uVar1 = FUN_00a4c2c0();
   }
   else {
     uVar1 = FUN_00a4c2c0("hkClassEnum");
-    iVar2 = FUN_00a4de70(uVar1);
+    iVar2 = Str_CompareOrdinal(uVar1);
     if (iVar2 != 0) {
       return 1;
     }
     iVar2 = FUN_00bdb0f0(*param_1,0);
     if (iVar2 != 0) {
-      uVar1 = FUN_00a4cd40(iVar2,0xffffffff);
-      FUN_00a4cc80(param_1,uVar1);
-      FUN_00a4cc80(param_1,iVar2);
+      uVar1 = HashTable_FindValue(iVar2,0xffffffff);
+      HashSet_Insert(param_1,uVar1);
+      HashSet_Insert(param_1,iVar2);
       return 0;
     }
     uVar1 = *param_1;
   }
-  FUN_00bdaf60(uVar1,param_1);
+  Hash_InsertStringKey(uVar1,param_1);
   return 1;
 }
 
 
 
 // 00b4c860  FUN_00b4c860
+
+/* AI guess (low): Array_PushMappedValue - maps value through lookup then appends to array */
 
 undefined4 FUN_00b4c860(undefined4 param_1)
 
@@ -8938,15 +9150,15 @@ undefined4 FUN_00b4c860(undefined4 param_1)
   int in_ECX;
   
   uVar1 = param_1;
-  iVar2 = FUN_00bdb0b0(param_1,&param_1);
+  iVar2 = Table_GetIndexedValue(param_1,&param_1);
   if (iVar2 == 0) {
     return param_1;
   }
   uVar3 = FUN_00a4e320(uVar1);
   uVar1 = *(undefined4 *)(in_ECX + 0x60);
-  FUN_00bdaf60(uVar3,uVar1);
+  Hash_InsertStringKey(uVar3,uVar1);
   if (*(uint *)(in_ECX + 0x60) == (*(uint *)(in_ECX + 100) & 0x3fffffff)) {
-    FUN_00a4dc60((int *)(in_ECX + 0x5c),4);
+    Buffer_GrowDoubleCopy((int *)(in_ECX + 0x5c),4);
   }
   *(undefined4 *)(*(int *)(in_ECX + 0x5c) + *(int *)(in_ECX + 0x60) * 4) = uVar3;
   *(int *)(in_ECX + 0x60) = *(int *)(in_ECX + 0x60) + 1;
@@ -8957,13 +9169,15 @@ undefined4 FUN_00b4c860(undefined4 param_1)
 
 // 00b4c8d0  FUN_00b4c8d0
 
+/* AI guess (low): Types_ResolveOrReport - resolves type lookups, reports via types error string */
+
 void FUN_00b4c8d0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int iVar1;
   undefined4 uVar2;
   
-  iVar1 = FUN_00a4cd40(param_1,0xffffffff);
+  iVar1 = HashTable_FindValue(param_1,0xffffffff);
   if (iVar1 == -1) {
     uVar2 = FUN_00a4c2c0();
     iVar1 = FUN_00bdb0f0(uVar2,0xffffffff);
@@ -8977,19 +9191,19 @@ void FUN_00b4c8d0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
       }
       uVar2 = FUN_00a4c2c0();
       uVar2 = FUN_00a4c2c0(uVar2);
-      iVar1 = FUN_00a4de70(uVar2);
+      iVar1 = Str_CompareOrdinal(uVar2);
       if (iVar1 == 0) {
         FUN_00b4c860(PTR_s___types___011646a0);
       }
       uVar2 = FUN_00a4c2c0();
       uVar2 = FUN_00a4c2c0(uVar2);
-      iVar1 = FUN_00a4de70(uVar2);
+      iVar1 = Str_CompareOrdinal(uVar2);
       if (iVar1 == 0) {
         FUN_00b4c860(PTR_s___types___011646a0);
       }
       uVar2 = FUN_00a4c2c0();
       uVar2 = FUN_00a4c2c0(uVar2);
-      iVar1 = FUN_00a4de70(uVar2);
+      iVar1 = Str_CompareOrdinal(uVar2);
       if (iVar1 == 0) {
         FUN_00b4c860(PTR_s___types___011646a0);
         return;
@@ -9002,10 +9216,13 @@ void FUN_00b4c8d0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00b4c9f0  FUN_00b4c9f0
+// 00b4c9f0  Queue_AppendRecordTyped
 
-void FUN_00b4c9f0(undefined4 param_1,undefined *param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5)
+/* AI name (med): appends 0x18-byte record, counts by list type */
+
+void Queue_AppendRecordTyped
+               (undefined4 param_1,undefined *param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5)
 
 {
   undefined4 *puVar1;
@@ -9014,7 +9231,7 @@ void FUN_00b4c9f0(undefined4 param_1,undefined *param_2,undefined4 param_3,undef
   
   uVar2 = FUN_00b4c8d0(param_3,param_4,param_5);
   if (*(uint *)(in_ECX + 0xc) == (*(uint *)(in_ECX + 0x10) & 0x3fffffff)) {
-    FUN_00a4dc60((int *)(in_ECX + 8),0x18);
+    Buffer_GrowDoubleCopy((int *)(in_ECX + 8),0x18);
   }
   puVar1 = (undefined4 *)(*(int *)(in_ECX + 8) + *(int *)(in_ECX + 0xc) * 0x18);
   *puVar1 = param_1;
@@ -9061,7 +9278,7 @@ void hkBinaryPackfileWriter::vf08(undefined4 param_1,undefined4 param_2)
   undefined4 uVar1;
   
   uVar1 = FUN_00b4c860(param_2);
-  FUN_00a4cc80(param_1,uVar1);
+  HashSet_Insert(param_1,uVar1);
   return;
 }
 
@@ -9077,7 +9294,7 @@ void hkBinaryPackfileWriter::vf09(undefined4 param_1,undefined4 param_2)
   
   uVar1 = FUN_00b4c860(param_2);
   uVar2 = FUN_00a4c2c0();
-  FUN_00bdaf60(uVar2,uVar1);
+  Hash_InsertStringKey(uVar2,uVar1);
   return;
 }
 
@@ -9095,12 +9312,12 @@ void hkPackfileWriter::ctor_dtor(void)
   in_ECX[2] = 0;
   in_ECX[3] = 0;
   in_ECX[4] = 0x80000000;
-  FUN_00a4d860();
-  FUN_00a4d860();
-  FUN_00a4d860();
+  Pool_AllocZero0x80();
+  Pool_AllocZero0x80();
+  Pool_AllocZero0x80();
   FUN_00bdb2f0();
   FUN_00bdb2f0();
-  FUN_00a4d860();
+  Pool_AllocZero0x80();
   in_ECX[0x17] = 0;
   in_ECX[0x18] = 0;
   in_ECX[0x19] = 0x80000000;
@@ -9112,11 +9329,11 @@ void hkPackfileWriter::ctor_dtor(void)
   in_ECX[0x21] = 0xffffffff;
   in_ECX[0x22] = 0;
   in_ECX[0x23] = 0;
-  FUN_00a4d860();
+  Pool_AllocZero0x80();
   FUN_00bdb2f0();
-  FUN_00a4cc80(&DAT_0195b830,0xffffffff);
-  FUN_00a4cc80(&DAT_0195b7e8,0xffffffff);
-  FUN_00a4cc80(&DAT_0195b854,0xffffffff);
+  HashSet_Insert(&DAT_0195b830,0xffffffff);
+  HashSet_Insert(&DAT_0195b7e8,0xffffffff);
+  HashSet_Insert(&DAT_0195b854,0xffffffff);
   return;
 }
 
@@ -9138,33 +9355,33 @@ void hkBaseObject::ctor_dtor(void)
     do {
       uVar1 = *(undefined4 *)(in_ECX[0x17] + iVar3 * 4);
       TlsGetValue(DAT_0195b754);
-      FUN_00a49f00(uVar1);
+      Heap_FreeWithPoison(uVar1);
       iVar3 = iVar3 + 1;
     } while (iVar3 < (int)in_ECX[0x18]);
   }
-  FUN_00bdb340();
-  FUN_00a4d8b0();
+  Tls_AllocArray12();
+  Tls_GetCurrentSlot();
   iVar3 = in_ECX[0x1f];
   if (-1 < iVar3) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[0x1d],iVar3 * 8,0x15);
+    Pool_FreeBlock(in_ECX[0x1d],iVar3 * 8,0x15);
   }
-  FUN_00bdb340();
+  Tls_AllocArray12();
   iVar3 = in_ECX[0x19];
   if (-1 < iVar3) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[0x17],iVar3 * 4,0x15);
+    Pool_FreeBlock(in_ECX[0x17],iVar3 * 4,0x15);
   }
-  FUN_00a4d8b0();
-  FUN_00bdb340();
-  FUN_00bdb340();
-  FUN_00a4d8b0();
-  FUN_00a4d8b0();
-  FUN_00a4d8b0();
+  Tls_GetCurrentSlot();
+  Tls_AllocArray12();
+  Tls_AllocArray12();
+  Tls_GetCurrentSlot();
+  Tls_GetCurrentSlot();
+  Tls_GetCurrentSlot();
   uVar2 = in_ECX[4];
   if (-1 < (int)uVar2) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[2],(uVar2 & 0x3fffffff) * 0x18,0x15);
+    Pool_FreeBlock(in_ECX[2],(uVar2 & 0x3fffffff) * 0x18,0x15);
   }
   *in_ECX = vftable;
   return;
@@ -9173,6 +9390,8 @@ void hkBaseObject::ctor_dtor(void)
 
 
 // 00b4cd60  FUN_00b4cd60
+
+/* AI guess (low): Hk_ProcessGraphRecursive - recursive havok object walk over children */
 
 void FUN_00b4cd60(int param_1,int param_2,int *param_3,int *param_4,undefined4 param_5)
 
@@ -9210,24 +9429,24 @@ void FUN_00b4cd60(int param_1,int param_2,int *param_3,int *param_4,undefined4 p
       (**(code **)(*param_4 + 4))(&param_1,&local_38);
     }
     if (param_1 == 0) {
-      FUN_00a4cc80(iVar7,0xffffffff);
+      HashSet_Insert(iVar7,0xffffffff);
       return;
     }
-    iVar6 = FUN_00b4c6e0(param_1,local_38);
+    iVar6 = Havok_ResolveClassMetadata(param_1,local_38);
     if (iVar6 == 0) {
       return;
     }
     if ((iVar7 != param_1) && (iVar6 = FUN_00a4cd00(param_1), iVar6 <= *(int *)(in_ECX + 0x1c))) {
       return;
     }
-    FUN_00a4cc80(iVar7,*(undefined4 *)(in_ECX + 0xc));
+    HashSet_Insert(iVar7,*(undefined4 *)(in_ECX + 0xc));
     if (param_1 != iVar7) {
-      FUN_00a4cc80(param_1,*(undefined4 *)(in_ECX + 0xc));
-      FUN_00a4cc80(param_1,iVar7);
+      HashSet_Insert(param_1,*(undefined4 *)(in_ECX + 0xc));
+      HashSet_Insert(param_1,iVar7);
     }
     uVar3 = param_5;
-    FUN_00b4c9f0(param_1,local_38,iVar7,param_2,param_5);
-    FUN_00b4c100();
+    Queue_AppendRecordTyped(param_1,local_38,iVar7,param_2,param_5);
+    Bounds_ResetMinMax();
     hkBaseObject::ctor_dtor(param_1,local_38,auStack_34);
     iVar7 = 0;
     if (0 < iStack_24) {
@@ -9245,13 +9464,13 @@ void FUN_00b4cd60(int param_1,int param_2,int *param_3,int *param_4,undefined4 p
       } while (iVar7 < iStack_24);
     }
     FUN_00b4cd60(local_38,&DAT_0195b854,param_3,param_4,PTR_s___types___011646a0);
-    FUN_00b50730();
+    Dtor_FreeTlsArrays();
     return;
   }
 LAB_00b4cf0c:
-  FUN_00a4cc80(iVar7,0xffffffff);
+  HashSet_Insert(iVar7,0xffffffff);
   if (*(uint *)(in_ECX + 0x78) == (*(uint *)(in_ECX + 0x7c) & 0x3fffffff)) {
-    FUN_00a4dc60((int *)(in_ECX + 0x74),8);
+    Buffer_GrowDoubleCopy((int *)(in_ECX + 0x74),8);
   }
   iVar4 = *(int *)(in_ECX + 0x78);
   iVar1 = *(int *)(in_ECX + 0x74);
@@ -9273,9 +9492,9 @@ void hkBinaryPackfileWriter::vf02
   int in_ECX;
   
   FUN_00b4cd60(param_1,param_2,param_3,param_4,PTR_s___data___0116469c);
-  uVar1 = FUN_00a4cd40(param_1,0xffffffff);
+  uVar1 = HashTable_FindValue(param_1,0xffffffff);
   *(undefined4 *)(in_ECX + 0x80) = uVar1;
-  uVar1 = FUN_00a4cd40(param_2,0xffffffff);
+  uVar1 = HashTable_FindValue(param_2,0xffffffff);
   *(undefined4 *)(in_ECX + 0x84) = uVar1;
   return;
 }
@@ -9284,27 +9503,33 @@ void hkBinaryPackfileWriter::vf02
 
 // 00b4cfb0  FUN_00b4cfb0
 
+/* AI guess (low): Wrap_CallA4D860 - Forwards to helper FUN_00a4d860 */
+
 void FUN_00b4cfb0(void)
 
 {
-  FUN_00a4d860();
+  Pool_AllocZero0x80();
   return;
 }
 
 
 
-// 00b4cfd0  FUN_00b4cfd0
+// 00b4cfd0  Thunk_00A4D860
 
-void FUN_00b4cfd0(void)
+/* AI name (med): Forwards call to 00A4D860 */
+
+void Thunk_00A4D860(void)
 
 {
-  FUN_00a4d860();
+  Pool_AllocZero0x80();
   return;
 }
 
 
 
 // 00b4cff0  FUN_00b4cff0
+
+/* AI guess (low): Wrap_CallBdb2f0 - forwards to helper with no arguments */
 
 void FUN_00b4cff0(void)
 
@@ -9317,10 +9542,12 @@ void FUN_00b4cff0(void)
 
 // 00b4d020  FUN_00b4d020
 
+/* AI guess (low): Wrap_Unk00a4d860 - Tiny wrapper around unnamed helper */
+
 void FUN_00b4d020(void)
 
 {
-  FUN_00a4d860();
+  Pool_AllocZero0x80();
   return;
 }
 
@@ -9328,18 +9555,22 @@ void FUN_00b4d020(void)
 
 // 00b4d070  FUN_00b4d070
 
+/* AI guess (low): Wrap_Forward_00b4d070 - single forwarding call to helper */
+
 void FUN_00b4d070(void)
 
 {
-  FUN_00a4d860();
+  Pool_AllocZero0x80();
   return;
 }
 
 
 
-// 00b4d0a0  FUN_00b4d0a0
+// 00b4d0a0  Wrap_00bdb2f0
 
-void FUN_00b4d0a0(void)
+/* AI name (high): tiny wrapper calling 00bdb2f0 */
+
+void Wrap_00bdb2f0(void)
 
 {
   FUN_00bdb2f0();
@@ -9348,16 +9579,18 @@ void FUN_00b4d0a0(void)
 
 
 
-// 00b4d140  FUN_00b4d140
+// 00b4d140  Array_PushBack24
 
-void FUN_00b4d140(undefined4 *param_1)
+/* AI name (med): appends 0x18-byte record */
+
+void Array_PushBack24(undefined4 *param_1)
 
 {
   undefined4 *puVar1;
   int *in_ECX;
   
   if (in_ECX[1] == (in_ECX[2] & 0x3fffffffU)) {
-    FUN_00a4dc60();
+    Buffer_GrowDoubleCopy();
   }
   puVar1 = (undefined4 *)(*in_ECX + in_ECX[1] * 0x18);
   *puVar1 = *param_1;
@@ -9372,15 +9605,17 @@ void FUN_00b4d140(undefined4 *param_1)
 
 
 
-// 00b4d1a0  FUN_00b4d1a0
+// 00b4d1a0  Vec_PushBackPtr2
 
-void FUN_00b4d1a0(undefined4 *param_1)
+/* AI name (med): Appends pointer to growable array */
+
+void Vec_PushBackPtr2(undefined4 *param_1)
 
 {
   int *in_ECX;
   
   if (in_ECX[1] == (in_ECX[2] & 0x3fffffffU)) {
-    FUN_00a4dc60();
+    Buffer_GrowDoubleCopy();
   }
   *(undefined4 *)(*in_ECX + in_ECX[1] * 4) = *param_1;
   in_ECX[1] = in_ECX[1] + 1;
@@ -9391,6 +9626,8 @@ void FUN_00b4d1a0(undefined4 *param_1)
 
 // 00b4d1e0  FUN_00b4d1e0
 
+/* AI guess (low): Class_DestroyMembers4 - Calls destructor helper on members */
+
 void FUN_00b4d1e0(undefined4 *param_1)
 
 {
@@ -9399,7 +9636,7 @@ void FUN_00b4d1e0(undefined4 *param_1)
   int *in_ECX;
   
   if (in_ECX[1] == (in_ECX[2] & 0x3fffffffU)) {
-    FUN_00a4dc60();
+    Buffer_GrowDoubleCopy();
   }
   iVar1 = in_ECX[1];
   iVar2 = *in_ECX;
@@ -9421,7 +9658,7 @@ void hkPackfileWriter::vf00(byte param_1)
   hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),6);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 4),6);
   }
   return;
 }
@@ -9429,6 +9666,8 @@ void hkPackfileWriter::vf00(byte param_1)
 
 
 // 00b4d3a0  FUN_00b4d3a0
+
+/* AI guess (low): Serialize_CopyBufferAttr - Copies named buffer attribute when flag set */
 
 void FUN_00b4d3a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
@@ -9446,7 +9685,7 @@ void FUN_00b4d3a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
     pcVar1 = (char *)FUN_00bd90f0(local_11);
     if (*pcVar1 != '\0') {
       FUN_00bd9210();
-      _Size = FUN_00a50080();
+      _Size = Type_ComputeElementSize();
       _Src = (void *)FUN_00bd9100();
       _Dst = (void *)FUN_00bd9100();
       memcpy(_Dst,_Src,_Size);
@@ -9457,9 +9696,11 @@ void FUN_00b4d3a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00b4d460  FUN_00b4d460
+// 00b4d460  Map_FindNextOccupied
 
-int FUN_00b4d460(int param_1)
+/* AI name (med): iterates hash slots returning occupied entry */
+
+int Map_FindNextOccupied(int param_1)
 
 {
   undefined4 uVar1;
@@ -9470,14 +9711,14 @@ int FUN_00b4d460(int param_1)
   FUN_00bdb2f0();
   while (param_1 != 0) {
     uVar1 = FUN_00a4c2c0();
-    FUN_00bdaf60(uVar1,param_1);
+    Hash_InsertStringKey(uVar1,param_1);
     param_1 = FUN_00a4c2d0();
   }
   iVar3 = *(int *)(in_ECX + 4);
   iVar2 = *(int *)(iVar3 + 0xc);
   while( true ) {
     if (iVar2 == 0) {
-      FUN_00bdb340();
+      Tls_AllocArray12();
       return 0;
     }
     iVar2 = FUN_00bdb0f0(iVar2,0);
@@ -9485,15 +9726,17 @@ int FUN_00b4d460(int param_1)
     iVar2 = *(int *)(iVar3 + 0x20);
     iVar3 = iVar3 + 0x14;
   }
-  FUN_00bdb340();
+  Tls_AllocArray12();
   return iVar3;
 }
 
 
 
-// 00b4d4f0  FUN_00b4d4f0
+// 00b4d4f0  Havok_BufferedStreamWrite
 
-void FUN_00b4d4f0(undefined4 param_1)
+/* AI name (med): constructs buffered stream writer, writes entries */
+
+void Havok_BufferedStreamWrite(undefined4 param_1)
 
 {
   undefined4 uVar1;
@@ -9504,7 +9747,7 @@ void FUN_00b4d4f0(undefined4 param_1)
   undefined1 local_1c [28];
   
   uVar5 = 0;
-  uVar1 = FUN_00a4c5a0(0);
+  uVar1 = Get_Field0x08(0);
   hkBufferedStreamWriter::ctor_dtor(param_1,uVar1,uVar5);
   iVar4 = 0;
   iVar2 = FUN_00a4c480();
@@ -9526,9 +9769,11 @@ void FUN_00b4d4f0(undefined4 param_1)
 
 
 
-// 00b4d580  FUN_00b4d580
+// 00b4d580  List_ForEachLocked
 
-void FUN_00b4d580(int *param_1)
+/* AI name (med): iterates linked list calling helper */
+
+void List_ForEachLocked(int *param_1)
 
 {
   int iVar1;
@@ -9536,20 +9781,22 @@ void FUN_00b4d580(int *param_1)
   undefined1 local_c [12];
   
   FUN_00b465e0();
-  FUN_00a4d860();
+  Pool_AllocZero0x80();
   iVar2 = 0;
   for (iVar1 = *param_1; iVar1 != 0; iVar1 = param_1[iVar1]) {
     FUN_00b46ad0(iVar1,local_c);
     iVar1 = iVar2 + 1;
     iVar2 = iVar2 + 1;
   }
-  FUN_00a4d8b0();
+  Tls_GetCurrentSlot();
   return;
 }
 
 
 
 // 00b4d5d0  FUN_00b4d5d0
+
+/* AI guess (low): Unk_ForEachEntryCopy - Loops entries calling helpers to copy values */
 
 void FUN_00b4d5d0(int param_1,undefined4 param_2,int *param_3,int param_4)
 
@@ -9640,7 +9887,7 @@ LAB_00b4d722:
           iVar1 = FUN_00a4c480();
         } while (local_18 < iVar1);
       }
-      iVar1 = FUN_00a4c5a0();
+      iVar1 = Get_Field0x08();
       param_1 = param_1 + iVar1;
       local_14 = local_14 + -1;
     } while (local_14 != 0);
@@ -9651,6 +9898,8 @@ LAB_00b4d722:
 
 
 // 00b4d780  FUN_00b4d780
+
+/* AI guess (low): Havok_SerializeTable - hkOstream table serialization of int arrays */
 
 void * FUN_00b4d780(int *param_1,int *param_2,int *param_3)
 
@@ -9692,7 +9941,7 @@ void * FUN_00b4d780(int *param_1,int *param_2,int *param_3)
   local_34[10] = 0;
   local_34[0xb] = 0x80000000;
   local_34[0xc] = 0;
-  FUN_00a4d860();
+  Pool_AllocZero0x80();
   if (0 < in_EAX[1]) {
     do {
       iVar5 = *(int *)(*in_EAX + iVar7 * 4) * 8;
@@ -9703,7 +9952,7 @@ void * FUN_00b4d780(int *param_1,int *param_2,int *param_3)
       puVar4 = (uint *)(*param_2 + iVar5);
       uVar6 = puVar4[1];
       *puVar4 = local_6c;
-      FUN_00a4cc80(*puVar8,local_6c);
+      HashSet_Insert(*puVar8,local_6c);
       hkObjectCopier::vf02(*puVar8,puVar8[1],local_50,uVar6,local_34);
       hkBaseObject::ctor_dtor();
       iVar7 = iVar7 + 1;
@@ -9712,18 +9961,18 @@ void * FUN_00b4d780(int *param_1,int *param_2,int *param_3)
   uVar6 = local_6c;
   iVar7 = 0;
   if (local_6c == 0) {
-    FUN_00a4d8b0();
-    FUN_00b50730();
+    Tls_GetCurrentSlot();
+    Dtor_FreeTlsArrays();
     hkBaseObject::ctor_dtor();
     if ((local_68 & 0x80000000) == 0) {
       uVar6 = local_68 & 0x3fffffff;
       TlsGetValue(DAT_0195b754);
-      FUN_00a49ce0(local_70,uVar6,0x15);
+      Pool_FreeBlock(local_70,uVar6,0x15);
     }
     return (void *)0x0;
   }
   TlsGetValue(DAT_0195b754);
-  _Dst = (void *)FUN_00a49ed0(uVar6,5);
+  _Dst = (void *)Pool_AllocTaggedBlock(uVar6,5);
   (**(code **)(*param_3 + 8))(_Dst);
   memcpy(_Dst,local_74,local_70);
   iVar5 = 0;
@@ -9754,13 +10003,13 @@ void * FUN_00b4d780(int *param_1,int *param_2,int *param_3)
       iVar5 = iVar5 + 0xc;
     } while (iVar7 < local_34[3]);
   }
-  FUN_00a4d8b0();
-  FUN_00b50730();
+  Tls_GetCurrentSlot();
+  Dtor_FreeTlsArrays();
   hkBaseObject::ctor_dtor();
   if (-1 < (int)local_6c) {
     uVar6 = local_6c & 0x3fffffff;
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(local_74,uVar6,0x15);
+    Pool_FreeBlock(local_74,uVar6,0x15);
   }
   return _Dst;
 }
@@ -9768,6 +10017,8 @@ void * FUN_00b4d780(int *param_1,int *param_2,int *param_3)
 
 
 // 00b4da10  FUN_00b4da10
+
+/* AI guess (low): ClassRegistry_BuildTable - Builds Havok class name registry table */
 
 undefined4 FUN_00b4da10(int *param_1,int *param_2,undefined4 *param_3)
 
@@ -9801,7 +10052,7 @@ undefined4 FUN_00b4da10(int *param_1,int *param_2,undefined4 *param_3)
   undefined1 local_24 [32];
   int *local_4;
   
-  uVar2 = FUN_00b4ed10(param_3[3]);
+  uVar2 = Havok_GetClassRegistry(param_3[3]);
   hkClassNameRegistry::ctor_dtor(*param_3,uVar2);
   local_3c = 0;
   local_38 = 0;
@@ -9818,7 +10069,7 @@ undefined4 FUN_00b4da10(int *param_1,int *param_2,undefined4 *param_3)
   local_4c = -0x80000000;
   if (0 < local_50) {
     TlsGetValue(DAT_0195b754);
-    local_54 = (undefined4 *)FUN_00a49c70(param_1[1] * 8,0x15);
+    local_54 = (undefined4 *)Alloc_FreeSized(param_1[1] * 8,0x15);
     local_50 = param_1[1];
     local_4c = local_50;
   }
@@ -9852,7 +10103,7 @@ undefined4 FUN_00b4da10(int *param_1,int *param_2,undefined4 *param_3)
         if ((uVar1 & 2) == 0) {
           if ((uVar1 & 8) == 0) {
             if ((uVar1 & 4) != 0) {
-              FUN_00b4d4f0(local_54[iVar6 * 2],local_54[iVar6 * 2 + 1],uVar2);
+              Havok_BufferedStreamWrite(local_54[iVar6 * 2],local_54[iVar6 * 2 + 1],uVar2);
               pcVar4 = (char *)FUN_00a4c5c0(&uStack_7d);
               if (*pcVar4 != '\0') {
                 (**(code **)(*param_2 + 0x1c))(local_54[iVar6 * 2]);
@@ -9864,7 +10115,7 @@ undefined4 FUN_00b4da10(int *param_1,int *param_2,undefined4 *param_3)
           }
           else {
             if (local_68 == (local_64 & 0x3fffffff)) {
-              FUN_00a4dc60(&local_6c,4);
+              Buffer_GrowDoubleCopy(&local_6c,4);
             }
             *(int *)(local_6c + local_68 * 4) = local_7c;
             local_68 = local_68 + 1;
@@ -9872,7 +10123,7 @@ undefined4 FUN_00b4da10(int *param_1,int *param_2,undefined4 *param_3)
         }
         if ((*(byte *)(local_74 + 2) & 0x20) != 0) {
           if (local_5c == (local_58 & 0x3fffffff)) {
-            FUN_00a4dc60(&local_60,4);
+            Buffer_GrowDoubleCopy(&local_60,4);
           }
           *(int *)(local_60 + local_5c * 4) = local_7c;
           local_5c = local_5c + 1;
@@ -9881,7 +10132,7 @@ undefined4 FUN_00b4da10(int *param_1,int *param_2,undefined4 *param_3)
       else {
         (**(code **)(*param_2 + 0x1c))(*(undefined4 *)(iVar7 + *param_1));
         if (local_44 == (local_40 & 0x3fffffff)) {
-          FUN_00a4dc60(&local_48,4);
+          Buffer_GrowDoubleCopy(&local_48,4);
         }
         *(int *)(local_48 + local_44 * 4) = local_7c;
         local_44 = local_44 + 1;
@@ -9901,7 +10152,7 @@ undefined4 FUN_00b4da10(int *param_1,int *param_2,undefined4 *param_3)
   uVar1 = local_58;
   if (-1 < (int)local_58) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(local_60,uVar1 * 4,0x15);
+    Pool_FreeBlock(local_60,uVar1 * 4,0x15);
   }
   local_78 = 0;
   if (0 < local_38) {
@@ -9943,32 +10194,34 @@ undefined4 FUN_00b4da10(int *param_1,int *param_2,undefined4 *param_3)
   }
   if (-1 < iVar7) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(local_54,iVar7 * 8,0x15);
+    Pool_FreeBlock(local_54,iVar7 * 8,0x15);
   }
   uVar1 = local_40;
   if (-1 < (int)local_40) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(local_48,uVar1 * 4,0x15);
+    Pool_FreeBlock(local_48,uVar1 * 4,0x15);
   }
   uVar1 = local_64;
   if (-1 < (int)local_64) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(local_6c,uVar1 * 4,0x15);
+    Pool_FreeBlock(local_6c,uVar1 * 4,0x15);
   }
-  FUN_00bdb340();
+  Tls_AllocArray12();
   iVar7 = local_34;
   if (-1 < local_34) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(local_3c,iVar7 * 4,0x15);
+    Pool_FreeBlock(local_3c,iVar7 * 4,0x15);
   }
-  FUN_00bdb340();
-  FUN_00bdb340();
+  Tls_AllocArray12();
+  Tls_AllocArray12();
   return 0;
 }
 
 
 
 // 00b4e060  FUN_00b4e060
+
+/* AI guess (low): Wrap_Unk00bdb2f0 - single forwarding call */
 
 void FUN_00b4e060(void)
 
@@ -9980,6 +10233,8 @@ void FUN_00b4e060(void)
 
 
 // 00b4e090  FUN_00b4e090
+
+/* AI guess (low): Wrap_ForwardBdb2f0 - Single forwarding call to helper */
 
 void FUN_00b4e090(void)
 
@@ -10008,7 +10263,7 @@ undefined4 * hkClassNameRegistry::ctor_dtor(int *param_1,undefined4 param_2)
   if (param_1 != (int *)0x0) {
     iVar2 = *param_1;
     while (iVar2 != 0) {
-      FUN_00bdaf60(iVar2,param_1[1]);
+      Hash_InsertStringKey(iVar2,param_1[1]);
       piVar1 = param_1 + 2;
       param_1 = param_1 + 2;
       iVar2 = *piVar1;
@@ -10042,12 +10297,12 @@ void hkRenamedClassNameRegistry::vf00(byte param_1)
 {
   undefined4 *in_ECX;
   
-  FUN_00bdb340();
-  FUN_00bdb340();
+  Tls_AllocArray12();
+  Tls_AllocArray12();
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x13);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x13);
   }
   return;
 }
@@ -10055,6 +10310,8 @@ void hkRenamedClassNameRegistry::vf00(byte param_1)
 
 
 // 00b4e2c0  FUN_00b4e2c0
+
+/* AI guess (low): Map_BuildIndexList - loops entries, looks up keys, appends indices */
 
 undefined4 FUN_00b4e2c0(undefined4 param_1,int *param_2,int *param_3)
 
@@ -10076,18 +10333,18 @@ undefined4 FUN_00b4e2c0(undefined4 param_1,int *param_2,int *param_3)
   do {
     uVar5 = *(undefined4 *)(*param_2 + 4 + iVar6 * 8);
     uVar2 = FUN_00a4c2c0();
-    iVar3 = FUN_00bdb0b0(uVar2,&param_3);
+    iVar3 = Table_GetIndexedValue(uVar2,&param_3);
     if (iVar3 == 0) {
       piVar4 = param_3;
     }
     else {
-      piVar4 = (int *)FUN_00b4d460(uVar5);
+      piVar4 = (int *)Map_FindNextOccupied(uVar5);
       uVar5 = FUN_00a4c2c0();
-      FUN_00bdaf60(uVar5,piVar4);
+      Hash_InsertStringKey(uVar5,piVar4);
     }
     if (piVar4 != (int *)0x0) {
       if (piVar1[1] == (piVar1[2] & 0x3fffffffU)) {
-        FUN_00a4dc60(piVar1,4);
+        Buffer_GrowDoubleCopy(piVar1,4);
       }
       *(int *)(*piVar1 + piVar1[1] * 4) = iVar6;
       piVar1[1] = piVar1[1] + 1;
@@ -10100,6 +10357,8 @@ undefined4 FUN_00b4e2c0(undefined4 param_1,int *param_2,int *param_3)
 
 
 // 00b4e380  FUN_00b4e380
+
+/* AI guess (low): Unk_Tls_00b4e380 - TlsGetValue with slot helpers */
 
 void FUN_00b4e380(int *param_1)
 
@@ -10114,10 +10373,10 @@ void FUN_00b4e380(int *param_1)
   if ((int)(uVar1 & 0x3fffffff) < param_1[1]) {
     if (-1 < (int)uVar1) {
       TlsGetValue(DAT_0195b754);
-      FUN_00a49ce0(*in_ECX,uVar1 * 8,0x15);
+      Pool_FreeBlock(*in_ECX,uVar1 * 8,0x15);
     }
     TlsGetValue(DAT_0195b754);
-    iVar2 = FUN_00a49c70(param_1[1] * 8,0x15);
+    iVar2 = Alloc_FreeSized(param_1[1] * 8,0x15);
     *in_ECX = iVar2;
     in_ECX[2] = in_ECX[2] & 0x40000000U | param_1[1];
   }
@@ -10140,10 +10399,12 @@ void FUN_00b4e380(int *param_1)
 
 // 00b4e480  FUN_00b4e480
 
+/* AI guess (low): Thunk_00a4d860 - tail-calls FUN_00a4d860 only */
+
 void FUN_00b4e480(void)
 
 {
-  FUN_00a4d860();
+  Pool_AllocZero0x80();
   return;
 }
 
@@ -10159,16 +10420,18 @@ void hkResource::vf03(void)
 
 
 
-// 00b4e600  FUN_00b4e600
+// 00b4e600  Pool_Alloc8C
 
-int FUN_00b4e600(void)
+/* AI name (med): Allocates 8-byte slot from pool */
+
+int Pool_Alloc8C(void)
 
 {
   int iVar1;
   int *in_ECX;
   
   if (in_ECX[1] == (in_ECX[2] & 0x3fffffffU)) {
-    FUN_00a4dc60();
+    Buffer_GrowDoubleCopy();
   }
   iVar1 = in_ECX[1];
   in_ECX[1] = iVar1 + 1;
@@ -10177,16 +10440,18 @@ int FUN_00b4e600(void)
 
 
 
-// 00b4e630  FUN_00b4e630
+// 00b4e630  Vector_AppendSlot8
 
-int FUN_00b4e630(void)
+/* AI name (med): grows vector and returns pointer to new 8-byte slot */
+
+int Vector_AppendSlot8(void)
 
 {
   int iVar1;
   int *in_ECX;
   
   if (in_ECX[1] == (in_ECX[2] & 0x3fffffffU)) {
-    FUN_00a4dc60();
+    Buffer_GrowDoubleCopy();
   }
   iVar1 = in_ECX[1];
   in_ECX[1] = iVar1 + 1;
@@ -10205,7 +10470,7 @@ void hkResource::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x13);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x13);
   }
   return;
 }
@@ -10265,7 +10530,7 @@ void Havok::hk_00b4e790(undefined4 param_1,undefined4 param_2)
   int in_ECX;
   
   if (*(uint *)(in_ECX + 0x34) == (*(uint *)(in_ECX + 0x38) & 0x3fffffff)) {
-    FUN_00a4dc60((int *)(in_ECX + 0x30),8);
+    Buffer_GrowDoubleCopy((int *)(in_ECX + 0x30),8);
   }
   puVar1 = (undefined4 *)(*(int *)(in_ECX + 0x30) + *(int *)(in_ECX + 0x34) * 8);
   *(int *)(in_ECX + 0x34) = *(int *)(in_ECX + 0x34) + 1;
@@ -10285,7 +10550,7 @@ void Havok::hk_00b4e7d0(undefined4 param_1,undefined4 param_2)
   int in_ECX;
   
   if (*(uint *)(in_ECX + 0x40) == (*(uint *)(in_ECX + 0x44) & 0x3fffffff)) {
-    FUN_00a4dc60((int *)(in_ECX + 0x3c),8);
+    Buffer_GrowDoubleCopy((int *)(in_ECX + 0x3c),8);
   }
   puVar1 = (undefined4 *)(*(int *)(in_ECX + 0x3c) + *(int *)(in_ECX + 0x40) * 8);
   *(int *)(in_ECX + 0x40) = *(int *)(in_ECX + 0x40) + 1;
@@ -10306,7 +10571,7 @@ void hkPackfileData::ctor_dtor(void)
   *(undefined2 *)((int)in_ECX + 6) = 1;
   *in_ECX = vftable;
   in_ECX[2] = 0;
-  FUN_00a4d860();
+  Pool_AllocZero0x80();
   in_ECX[6] = 0;
   in_ECX[7] = 0;
   in_ECX[8] = 0x80000000;
@@ -10344,7 +10609,7 @@ void hkBaseObject::ctor_dtor(void)
   iVar6 = 0;
   if (0 < (int)in_ECX[7]) {
     do {
-      FUN_00a49f00(*(undefined4 *)(in_ECX[6] + iVar6 * 4));
+      Heap_FreeWithPoison(*(undefined4 *)(in_ECX[6] + iVar6 * 4));
       iVar6 = iVar6 + 1;
     } while (iVar6 < (int)in_ECX[7]);
   }
@@ -10353,8 +10618,8 @@ void hkBaseObject::ctor_dtor(void)
     iVar4 = 0;
     do {
       iVar1 = in_ECX[9];
-      FUN_00a49ce0(*(undefined4 *)(iVar1 + iVar4),*(undefined4 *)(iVar1 + 4 + iVar4),
-                   *(undefined4 *)(iVar1 + 8 + iVar4));
+      Pool_FreeBlock(*(undefined4 *)(iVar1 + iVar4),*(undefined4 *)(iVar1 + 4 + iVar4),
+                     *(undefined4 *)(iVar1 + 8 + iVar4));
       iVar6 = iVar6 + 1;
       iVar4 = iVar4 + 0xc;
     } while (iVar6 < (int)in_ECX[10]);
@@ -10362,28 +10627,28 @@ void hkBaseObject::ctor_dtor(void)
   }
   uVar2 = in_ECX[2];
   (*pcVar5)(DAT_0195b754);
-  FUN_00a49f00(uVar2);
+  Heap_FreeWithPoison(uVar2);
   iVar6 = in_ECX[0x11];
   if (-1 < iVar6) {
     (*pcVar5)(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[0xf],iVar6 * 8,0x15);
+    Pool_FreeBlock(in_ECX[0xf],iVar6 * 8,0x15);
   }
   iVar6 = in_ECX[0xe];
   if (-1 < iVar6) {
     (*pcVar5)(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[0xc],iVar6 * 8,0x15);
+    Pool_FreeBlock(in_ECX[0xc],iVar6 * 8,0x15);
   }
   uVar3 = in_ECX[0xb];
   if (-1 < (int)uVar3) {
     (*pcVar5)(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[9],(uVar3 & 0x3fffffff) * 0xc,0x15);
+    Pool_FreeBlock(in_ECX[9],(uVar3 & 0x3fffffff) * 0xc,0x15);
   }
   iVar6 = in_ECX[8];
   if (-1 < iVar6) {
     (*pcVar5)(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[6],iVar6 * 4,0x15);
+    Pool_FreeBlock(in_ECX[6],iVar6 * 4,0x15);
   }
-  FUN_00a4d8b0();
+  Tls_GetCurrentSlot();
   *in_ECX = vftable;
   return;
 }
@@ -10405,10 +10670,10 @@ void hkBinaryPackfileReader::BinaryPackfileData::vf04(int *param_1,int *param_2)
   if ((int)(uVar1 & 0x3fffffff) < *(int *)(in_ECX + 0x34)) {
     if (-1 < (int)uVar1) {
       TlsGetValue(DAT_0195b754);
-      FUN_00a49ce0(*param_1,uVar1 * 8,0x15);
+      Pool_FreeBlock(*param_1,uVar1 * 8,0x15);
     }
     TlsGetValue(DAT_0195b754);
-    iVar2 = FUN_00a49c70(*(int *)(in_ECX + 0x34) * 8,0x15);
+    iVar2 = Alloc_FreeSized(*(int *)(in_ECX + 0x34) * 8,0x15);
     *param_1 = iVar2;
     param_1[2] = param_1[2] & 0x40000000U | *(uint *)(in_ECX + 0x34);
   }
@@ -10428,10 +10693,10 @@ void hkBinaryPackfileReader::BinaryPackfileData::vf04(int *param_1,int *param_2)
   if ((int)(uVar1 & 0x3fffffff) < *(int *)(in_ECX + 0x40)) {
     if (-1 < (int)uVar1) {
       TlsGetValue(DAT_0195b754);
-      FUN_00a49ce0(*param_2,uVar1 * 8,0x15);
+      Pool_FreeBlock(*param_2,uVar1 * 8,0x15);
     }
     TlsGetValue(DAT_0195b754);
-    iVar2 = FUN_00a49c70(*(int *)(in_ECX + 0x40) * 8,0x15);
+    iVar2 = Alloc_FreeSized(*(int *)(in_ECX + 0x40) * 8,0x15);
     *param_2 = iVar2;
     param_2[2] = param_2[2] & 0x40000000U | *(uint *)(in_ECX + 0x40);
   }
@@ -10452,9 +10717,11 @@ void hkBinaryPackfileReader::BinaryPackfileData::vf04(int *param_1,int *param_2)
 
 
 
-// 00b4ead0  FUN_00b4ead0
+// 00b4ead0  Vec_AssignPairs
 
-void FUN_00b4ead0(int *param_1)
+/* AI name (med): assigns 8-byte pairs */
+
+void Vec_AssignPairs(int *param_1)
 
 {
   uint uVar1;
@@ -10467,10 +10734,10 @@ void FUN_00b4ead0(int *param_1)
   if ((int)(uVar1 & 0x3fffffff) < param_1[1]) {
     if (-1 < (int)uVar1) {
       TlsGetValue(DAT_0195b754);
-      FUN_00a49ce0(*in_ECX,uVar1 * 8,0x15);
+      Pool_FreeBlock(*in_ECX,uVar1 * 8,0x15);
     }
     TlsGetValue(DAT_0195b754);
-    iVar2 = FUN_00a49c70(param_1[1] * 8,0x15);
+    iVar2 = Alloc_FreeSized(param_1[1] * 8,0x15);
     *in_ECX = iVar2;
     in_ECX[2] = in_ECX[2] & 0x40000000U | param_1[1];
   }
@@ -10491,9 +10758,11 @@ void FUN_00b4ead0(int *param_1)
 
 
 
-// 00b4eb70  FUN_00b4eb70
+// 00b4eb70  Vec_AssignCopyPairs8
 
-void FUN_00b4eb70(int *param_1)
+/* AI name (med): Assigns 8-byte pairs with TLS reallocation */
+
+void Vec_AssignCopyPairs8(int *param_1)
 
 {
   uint uVar1;
@@ -10506,10 +10775,10 @@ void FUN_00b4eb70(int *param_1)
   if ((int)(uVar1 & 0x3fffffff) < param_1[1]) {
     if (-1 < (int)uVar1) {
       TlsGetValue(DAT_0195b754);
-      FUN_00a49ce0(*in_ECX,uVar1 * 8,0x15);
+      Pool_FreeBlock(*in_ECX,uVar1 * 8,0x15);
     }
     TlsGetValue(DAT_0195b754);
-    iVar2 = FUN_00a49c70(param_1[1] * 8,0x15);
+    iVar2 = Alloc_FreeSized(param_1[1] * 8,0x15);
     *in_ECX = iVar2;
     in_ECX[2] = in_ECX[2] & 0x40000000U | param_1[1];
   }
@@ -10540,7 +10809,7 @@ void hkPackfileData::vf00(byte param_1)
   hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x13);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 4),0x13);
   }
   return;
 }
@@ -10548,6 +10817,8 @@ void hkPackfileData::vf00(byte param_1)
 
 
 // 00b4ecc0  FUN_00b4ecc0
+
+/* AI guess (low): List_ForEachLockedCall - walks list calling helper with lock held */
 
 void FUN_00b4ecc0(void)
 
@@ -10558,7 +10829,7 @@ void FUN_00b4ecc0(void)
   undefined1 local_c [12];
   
   FUN_00b465e0();
-  FUN_00a4d860();
+  Pool_AllocZero0x80();
   iVar2 = *in_EAX;
   while (iVar2 != 0) {
     FUN_00b46ad0(iVar2,local_c);
@@ -10566,15 +10837,17 @@ void FUN_00b4ecc0(void)
     in_EAX = in_EAX + 1;
     iVar2 = *piVar1;
   }
-  FUN_00a4d8b0();
+  Tls_GetCurrentSlot();
   return;
 }
 
 
 
-// 00b4ed10  FUN_00b4ed10
+// 00b4ed10  Havok_GetClassRegistry
 
-int * FUN_00b4ed10(int *param_1)
+/* AI name (med): looks up class registry by Havok version strings */
+
+int * Havok_GetClassRegistry(int *param_1)
 
 {
   int iVar1;
@@ -10582,32 +10855,32 @@ int * FUN_00b4ed10(int *param_1)
   undefined **ppuVar3;
   
   piVar2 = param_1;
-  iVar1 = FUN_00bdb0b0(param_1,&param_1);
+  iVar1 = Table_GetIndexedValue(param_1,&param_1);
   if (iVar1 == 0) {
     return param_1;
   }
   ppuVar3 = &PTR_s_Havok_3_0_0_00f2f0a0;
   do {
-    iVar1 = FUN_00a4de70(piVar2,*ppuVar3);
+    iVar1 = Str_CompareOrdinal(piVar2,*ppuVar3);
     if (iVar1 == 0) {
-      iVar1 = FUN_00a4de70(piVar2,"Havok-4.5.0-r1");
+      iVar1 = Str_CompareOrdinal(piVar2,"Havok-4.5.0-r1");
       if (iVar1 == 0) {
         piVar2 = (int *)(**(code **)(*DAT_0198694c + 0xc))();
         if ((short)piVar2[1] != 0) {
           *(short *)((int)piVar2 + 6) = *(short *)((int)piVar2 + 6) + 1;
-          FUN_00bdaf60(*ppuVar3,piVar2);
+          Hash_InsertStringKey(*ppuVar3,piVar2);
           return piVar2;
         }
       }
       else {
         TlsGetValue(DAT_0195b754);
-        iVar1 = FUN_00a49c70(0x14,0x13);
+        iVar1 = Alloc_FreeSized(0x14,0x13);
         *(undefined2 *)(iVar1 + 4) = 0x14;
         piVar2 = (int *)hkClassNameRegistry::ctor_dtor();
         FUN_00b4ecc0();
         (**(code **)(*piVar2 + 0x10))(ppuVar3[1]);
       }
-      FUN_00bdaf60(*ppuVar3,piVar2);
+      Hash_InsertStringKey(*ppuVar3,piVar2);
       return piVar2;
     }
     ppuVar3 = ppuVar3 + 2;
@@ -10668,7 +10941,7 @@ void hkBaseObject::ctor_dtor(void)
   
   *in_ECX = hkVersionRegistry::vftable;
   uStack_4 = in_ECX;
-  uVar2 = FUN_00bdaea0();
+  uVar2 = Array_IsAllMinusOne();
   FUN_00bdaf40((int)&uStack_4 + 3,uVar2);
   if (uStack_4._3_1_ != '\0') {
     do {
@@ -10678,16 +10951,16 @@ void hkBaseObject::ctor_dtor(void)
          *(short *)((int)puVar3 + 6) == 0)) {
         (**(code **)*puVar3)(1);
       }
-      uVar2 = FUN_00bdaf10(uVar2);
+      uVar2 = Array_SkipFreeSlots(uVar2);
       FUN_00bdaf40((int)&uStack_4 + 3,uVar2);
     } while (uStack_4._3_1_ != '\0');
   }
   Havok::hk_00bdb290();
-  FUN_00bdb340();
+  Tls_AllocArray12();
   iVar1 = in_ECX[4];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[2],iVar1 * 4,0x15);
+    Pool_FreeBlock(in_ECX[2],iVar1 * 4,0x15);
   }
   *in_ECX = vftable;
   return;
@@ -10696,6 +10969,8 @@ void hkBaseObject::ctor_dtor(void)
 
 
 // 00b4ef60  FUN_00b4ef60
+
+/* AI guess (low): Collision_PartitionPairsByBounds - Partitions element pairs into two lists */
 
 undefined4 FUN_00b4ef60(undefined4 param_1,undefined4 param_2,int *param_3)
 
@@ -10724,7 +10999,7 @@ undefined4 FUN_00b4ef60(undefined4 param_1,undefined4 param_2,int *param_3)
   int local_8;
   int local_4;
   
-  iVar6 = FUN_00a4de70(param_1,param_2);
+  iVar6 = Str_CompareOrdinal(param_1,param_2);
   if (iVar6 == 0) {
     return 0;
   }
@@ -10733,7 +11008,7 @@ undefined4 FUN_00b4ef60(undefined4 param_1,undefined4 param_2,int *param_3)
   local_8 = 0;
   local_4 = -0x80000000;
   if (0 < iVar6) {
-    FUN_00a4dbe0(&local_c,iVar6,4);
+    Buffer_ReallocWithCopy(&local_c,iVar6,4);
     iVar7 = 0;
     do {
       *(undefined4 *)(local_c + iVar7 * 4) = 0xffffffff;
@@ -10750,13 +11025,14 @@ undefined4 FUN_00b4ef60(undefined4 param_1,undefined4 param_2,int *param_3)
   local_8 = iVar6;
   if (0 < *(int *)(in_ECX + 0xc)) {
     do {
-      iVar6 = FUN_00a4de70(param_2,*(undefined4 *)(*(int *)(*(int *)(in_ECX + 8) + iVar7 * 4) + 4));
+      iVar6 = Str_CompareOrdinal(param_2,*(undefined4 *)
+                                          (*(int *)(*(int *)(in_ECX + 8) + iVar7 * 4) + 4));
       if (iVar6 == 0) {
-        iVar6 = FUN_00a4de70(param_1,**(undefined4 **)(*(int *)(in_ECX + 8) + iVar7 * 4));
+        iVar6 = Str_CompareOrdinal(param_1,**(undefined4 **)(*(int *)(in_ECX + 8) + iVar7 * 4));
         if (iVar6 == 0) {
           iVar6 = *(int *)(in_ECX + 8);
           if (param_3[1] == (param_3[2] & 0x3fffffffU)) {
-            FUN_00a4dc60(param_3,4);
+            Buffer_GrowDoubleCopy(param_3,4);
           }
           uVar1 = local_28;
           *(undefined4 *)(*param_3 + param_3[1] * 4) = *(undefined4 *)(iVar6 + iVar7 * 4);
@@ -10764,20 +11040,20 @@ undefined4 FUN_00b4ef60(undefined4 param_1,undefined4 param_2,int *param_3)
           pcVar10 = TlsGetValue_exref;
           if (-1 < (int)local_28) {
             TlsGetValue(DAT_0195b754);
-            FUN_00a49ce0(local_30,uVar1 * 4,0x15);
+            Pool_FreeBlock(local_30,uVar1 * 4,0x15);
           }
           if (-1 < (int)local_1c) goto LAB_00b4f3da;
           goto LAB_00b4f3f2;
         }
         if (local_2c == (local_28 & 0x3fffffff)) {
-          FUN_00a4dc60(&local_30,4);
+          Buffer_GrowDoubleCopy(&local_30,4);
         }
         *(int *)(local_30 + local_2c * 4) = iVar7;
         local_2c = local_2c + 1;
       }
       else {
         if (local_20 == (local_1c & 0x3fffffff)) {
-          FUN_00a4dc60(&local_24,4);
+          Buffer_GrowDoubleCopy(&local_24,4);
         }
         *(int *)(local_24 + local_20 * 4) = iVar7;
         local_20 = local_20 + 1;
@@ -10817,16 +11093,18 @@ undefined4 FUN_00b4ef60(undefined4 param_1,undefined4 param_2,int *param_3)
             local_2c = uVar2;
             local_30 = iVar8;
             iVar6 = *(int *)(local_30 + iVar9 * 4);
-            iVar8 = FUN_00a4de70(*(undefined4 *)(*(int *)(*(int *)(in_ECX + 8) + iVar7 * 4) + 4),
-                                 **(undefined4 **)(*(int *)(in_ECX + 8) + iVar6 * 4));
+            iVar8 = Str_CompareOrdinal(*(undefined4 *)
+                                        (*(int *)(*(int *)(in_ECX + 8) + iVar7 * 4) + 4),
+                                       **(undefined4 **)(*(int *)(in_ECX + 8) + iVar6 * 4));
             if (iVar8 == 0) {
               *(int *)(local_c + iVar7 * 4) = iVar6;
-              iVar6 = FUN_00a4de70(**(undefined4 **)(*(int *)(in_ECX + 8) + iVar7 * 4),param_1);
+              iVar6 = Str_CompareOrdinal(**(undefined4 **)(*(int *)(in_ECX + 8) + iVar7 * 4),param_1
+                                        );
               pcVar10 = TlsGetValue_exref;
               uVar2 = local_10;
               if (iVar6 == 0) goto joined_r0x00b4f31c;
               if (local_14 == (local_10 & 0x3fffffff)) {
-                FUN_00a4dc60(&local_18,4);
+                Buffer_GrowDoubleCopy(&local_18,4);
               }
               *(int *)(local_18 + local_14 * 4) = iVar7;
               local_14 = local_14 + 1;
@@ -10848,7 +11126,7 @@ undefined4 FUN_00b4ef60(undefined4 param_1,undefined4 param_2,int *param_3)
       local_10 = uVar3;
       if (-1 < (int)uVar3) {
         TlsGetValue(DAT_0195b754);
-        FUN_00a49ce0(local_18,uVar3 * 4,0x15);
+        Pool_FreeBlock(local_18,uVar3 * 4,0x15);
       }
     }
   }
@@ -10856,17 +11134,17 @@ undefined4 FUN_00b4ef60(undefined4 param_1,undefined4 param_2,int *param_3)
   local_2c = 0;
   if (-1 < (int)local_28) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(local_30,uVar1 * 4,0x15);
+    Pool_FreeBlock(local_30,uVar1 * 4,0x15);
   }
   uVar1 = local_1c;
   if (-1 < (int)local_1c) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(local_24,uVar1 * 4,0x15);
+    Pool_FreeBlock(local_24,uVar1 * 4,0x15);
   }
   iVar6 = local_4;
   if (-1 < local_4) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(local_c,iVar6 * 4,0x15);
+    Pool_FreeBlock(local_c,iVar6 * 4,0x15);
   }
   return 1;
 joined_r0x00b4f31c:
@@ -10876,7 +11154,7 @@ joined_r0x00b4f31c:
     if (iVar7 == -1) break;
     iVar6 = *(int *)(in_ECX + 8);
     if (param_3[1] == (param_3[2] & 0x3fffffffU)) {
-      FUN_00a4dc60(param_3,4);
+      Buffer_GrowDoubleCopy(param_3,4);
     }
     *(undefined4 *)(*param_3 + param_3[1] * 4) = *(undefined4 *)(iVar6 + iVar7 * 4);
     param_3[1] = param_3[1] + 1;
@@ -10886,24 +11164,24 @@ joined_r0x00b4f31c:
   }
   if (-1 < (int)uVar2) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(local_18,uVar2 * 4,0x15);
+    Pool_FreeBlock(local_18,uVar2 * 4,0x15);
   }
   uVar1 = local_28;
   if (-1 < (int)local_28) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(local_30,uVar1 * 4,0x15);
+    Pool_FreeBlock(local_30,uVar1 * 4,0x15);
   }
   if (-1 < (int)local_1c) {
 LAB_00b4f3da:
     uVar1 = local_1c;
     (*pcVar10)(DAT_0195b754);
-    FUN_00a49ce0(local_24,uVar1 * 4,0x15);
+    Pool_FreeBlock(local_24,uVar1 * 4,0x15);
   }
 LAB_00b4f3f2:
   iVar6 = local_4;
   if (-1 < local_4) {
     (*pcVar10)(DAT_0195b754);
-    FUN_00a49ce0(local_10,iVar6 * 4,0x15);
+    Pool_FreeBlock(local_10,iVar6 * 4,0x15);
   }
   return 0;
 }
@@ -10911,6 +11189,8 @@ LAB_00b4f3f2:
 
 
 // 00b4f480  FUN_00b4f480
+
+/* AI guess (low): Wrap_CallBDB2F0 - thin wrapper forwarding to FUN_00bdb2f0 */
 
 void FUN_00b4f480(void)
 
@@ -10931,22 +11211,24 @@ void hkSingleton<hkVersionRegistry>::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x16);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x16);
   }
   return;
 }
 
 
 
-// 00b4f650  FUN_00b4f650
+// 00b4f650  Vec_PushBackDword
 
-void FUN_00b4f650(undefined4 *param_1)
+/* AI name (med): pushes dword into array, grows via 00a4dc60 */
+
+void Vec_PushBackDword(undefined4 *param_1)
 
 {
   int *in_ECX;
   
   if (in_ECX[1] == (in_ECX[2] & 0x3fffffffU)) {
-    FUN_00a4dc60();
+    Buffer_GrowDoubleCopy();
   }
   *(undefined4 *)(*in_ECX + in_ECX[1] * 4) = *param_1;
   in_ECX[1] = in_ECX[1] + 1;
@@ -10965,7 +11247,7 @@ void hkVersionRegistry::vf00(byte param_1)
   hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x16);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 4),0x16);
   }
   return;
 }
@@ -10973,6 +11255,8 @@ void hkVersionRegistry::vf00(byte param_1)
 
 
 // 00b4f740  FUN_00b4f740
+
+/* AI guess (low): Iter_AnyTrueWithStride - loops with stride returning true if any match */
 
 undefined4 FUN_00b4f740(int param_1,undefined4 param_2,undefined4 param_3)
 
@@ -10982,7 +11266,7 @@ undefined4 FUN_00b4f740(int param_1,undefined4 param_2,undefined4 param_3)
   int unaff_EBX;
   int iVar3;
   
-  iVar1 = FUN_00a4c5a0();
+  iVar1 = Get_Field0x08();
   iVar3 = 0;
   if (0 < unaff_EBX) {
     do {
@@ -10999,9 +11283,11 @@ undefined4 FUN_00b4f740(int param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00b4f790  FUN_00b4f790
+// 00b4f790  Vec_AppendFillPairs
 
-void FUN_00b4f790(int param_1,undefined4 param_2)
+/* AI name (med): Appends count pairs filled with value and key */
+
+void Vec_AppendFillPairs(int param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -11013,7 +11299,7 @@ void FUN_00b4f790(int param_1,undefined4 param_2)
   iVar2 = in_EAX[1];
   iVar1 = unaff_EBX + iVar2;
   if ((int)(in_EAX[2] & 0x3fffffffU) < iVar1) {
-    FUN_00a4dbe0();
+    Buffer_ReallocWithCopy();
   }
   iVar2 = *in_EAX + iVar2 * 8;
   iVar3 = 0;
@@ -11033,6 +11319,8 @@ void FUN_00b4f790(int param_1,undefined4 param_2)
 
 // 00b4f7f0  FUN_00b4f7f0
 
+/* AI guess (low): Vec_InsertPairs - inserts count pair entries at index */
+
 void FUN_00b4f7f0(int param_1)
 
 {
@@ -11045,7 +11333,7 @@ void FUN_00b4f7f0(int param_1)
   iVar1 = in_EAX[1];
   iVar3 = unaff_EBX + iVar1;
   if ((int)(in_EAX[2] & 0x3fffffffU) < iVar3) {
-    FUN_00a4dbe0();
+    Buffer_ReallocWithCopy();
   }
   in_EAX[1] = iVar3;
   iVar3 = *in_EAX + iVar1 * 8;
@@ -11067,7 +11355,9 @@ void FUN_00b4f7f0(int param_1)
 
 // 00b4f850  FUN_00b4f850
 
-/* Source: r.cpp */
+/* Source: r.cpp
+   AI guess (low): Render_WalkCommandList - walks command list with switch on node type, source
+   r.cpp */
 
 undefined4 FUN_00b4f850(int param_1,undefined4 param_2,undefined4 param_3)
 
@@ -11119,18 +11409,18 @@ undefined4 FUN_00b4f850(int param_1,undefined4 param_2,undefined4 param_3)
             FUN_00a50060();
           }
           uVar2 = FUN_00a50040();
-          FUN_00b4f790(piVar4,uVar2);
+          Vec_AppendFillPairs(piVar4,uVar2);
         }
         break;
       case 0x16:
       case 0x17:
       case 0x1a:
-        iVar1 = FUN_00a50290();
+        iVar1 = Getter_ByteAt0xD();
         piVar5 = (int *)*piVar4;
         if (piVar5 != (int *)0x0) {
           if (iVar1 == 0x14) {
             uVar2 = FUN_00a50040();
-            FUN_00b4f790(*piVar4,uVar2);
+            Vec_AppendFillPairs(*piVar4,uVar2);
           }
           else {
             if (iVar1 == 0x19) {
@@ -11171,7 +11461,7 @@ LAB_00b4f9b8:
         break;
       default:
         hkErrStream::ctor_dtor(local_200,0x200);
-        FUN_00a4a3f0("Unknown class member found during write of data.");
+        Log_WriteStringOrNull("Unknown class member found during write of data.");
         (**(code **)(*DAT_0195b8f4 + 8))
                   (3,0x641e3e03,local_200,".\\util\\hkObjectInspector.cpp",0xfd);
         hkBaseObject::ctor_dtor();
@@ -11187,6 +11477,8 @@ LAB_00b4f9b8:
 
 
 // 00b4faa0  FUN_00b4faa0
+
+/* AI guess (low): Tree_RecursiveFindLeaf - recursive traversal calling match callback */
 
 undefined4 FUN_00b4faa0(undefined4 param_1,undefined4 param_2,int *param_3)
 
@@ -11210,7 +11502,7 @@ joined_r0x00b4fb72:
     if (-1 < iVar4) {
       local_4 = iVar4;
       TlsGetValue(DAT_0195b754);
-      FUN_00a49ce0(local_c,iVar4 * 8,0x15);
+      Pool_FreeBlock(local_c,iVar4 * 8,0x15);
     }
     return 1;
   }
@@ -11231,7 +11523,7 @@ joined_r0x00b4fb72:
   iVar4 = local_4;
   if (-1 < local_4) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(local_c,iVar4 * 8,0x15);
+    Pool_FreeBlock(local_c,iVar4 * 8,0x15);
   }
   return 0;
 }
@@ -11271,7 +11563,7 @@ void Havok::hk_00b4fd70(int param_1,int *param_2)
       }
       iVar7 = iVar7 + 4 + uVar5;
       if (param_2[1] == (param_2[2] & 0x3fffffffU)) {
-        FUN_00a4dc60(param_2,8);
+        Buffer_GrowDoubleCopy(param_2,8);
       }
       piVar2 = (int *)(*param_2 + param_2[1] * 8);
       param_2[1] = param_2[1] + 1;
@@ -11317,7 +11609,7 @@ void Havok::hk_00b4fe20(int param_1,int *param_2)
       }
       iVar7 = iVar7 + 4 + uVar5;
       if (param_2[1] == (param_2[2] & 0x3fffffffU)) {
-        FUN_00a4dc60(param_2,8);
+        Buffer_GrowDoubleCopy(param_2,8);
       }
       piVar2 = (int *)(*param_2 + param_2[1] * 8);
       param_2[1] = param_2[1] + 1;
@@ -11356,6 +11648,8 @@ void hkBuiltinTypeRegistry::vf05(undefined4 param_1,undefined4 param_2)
 
 // 00b4fff0  FUN_00b4fff0
 
+/* AI guess (low): Wrap_CallBdb2f0 - tail-calls FUN_00bdb2f0 */
+
 void FUN_00b4fff0(void)
 
 {
@@ -11382,16 +11676,20 @@ void hkFinishLoadedObjectRegistry::ctor_dtor(void)
 
 // 00b500c0  FUN_00b500c0
 
+/* AI guess (low): Wrap_ForwardRelease_00b500c0 - Forwards pointer pair to release helper */
+
 void FUN_00b500c0(undefined4 *param_1)
 
 {
-  FUN_00bdaf60(*param_1,param_1);
+  Hash_InsertStringKey(*param_1,param_1);
   return;
 }
 
 
 
 // 00b500e0  FUN_00b500e0
+
+/* AI guess (low): Registry_LookupAndInvoke - looks up registry entry and invokes its callback */
 
 int FUN_00b500e0(undefined4 param_1,undefined4 param_2)
 
@@ -11416,13 +11714,13 @@ void hkRenamedClassNameRegistry::vf05_dup(char param_1)
   undefined4 uVar2;
   undefined4 uVar3;
   
-  uVar1 = FUN_00bdaea0();
+  uVar1 = Array_IsAllMinusOne();
   FUN_00bdaf40(&param_1,uVar1);
   while (param_1 != '\0') {
     uVar2 = FUN_00bdaed0(uVar1);
     uVar3 = FUN_00bdaec0(uVar1);
-    FUN_00bdaf60(uVar3,uVar2);
-    uVar1 = FUN_00bdaf10(uVar1);
+    Hash_InsertStringKey(uVar3,uVar2);
+    uVar1 = Array_SkipFreeSlots(uVar1);
     FUN_00bdaf40(&param_1,uVar1);
   }
   return;
@@ -11437,7 +11735,7 @@ void hkBaseObject::ctor_dtor(void)
 {
   undefined4 *in_ECX;
   
-  FUN_00bdb340();
+  Tls_AllocArray12();
   *in_ECX = vftable;
   return;
 }
@@ -11453,7 +11751,7 @@ void hkVtableClassRegistry::ctor_dtor(void)
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
   *in_ECX = vftable;
-  FUN_00a4d860();
+  Pool_AllocZero0x80();
   return;
 }
 
@@ -11464,7 +11762,7 @@ void hkVtableClassRegistry::ctor_dtor(void)
 void hkVtableClassRegistry::vf02(void)
 
 {
-  FUN_00a4cc80();
+  HashSet_Insert();
   return;
 }
 
@@ -11475,7 +11773,7 @@ void hkVtableClassRegistry::vf02(void)
 void hkVtableClassRegistry::vf03(undefined4 *param_1)
 
 {
-  FUN_00a4cd40(*param_1,0);
+  HashTable_FindValue(*param_1,0);
   return;
 }
 
@@ -11488,7 +11786,7 @@ void hkBaseObject::ctor_dtor(void)
 {
   undefined4 *in_ECX;
   
-  FUN_00a4d8b0();
+  Tls_GetCurrentSlot();
   *in_ECX = vftable;
   return;
 }
@@ -11505,7 +11803,7 @@ void hkSingleton<hkBuiltinTypeRegistry>::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x16);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x16);
   }
   return;
 }
@@ -11519,11 +11817,11 @@ void hkFinishLoadedObjectRegistry::vf00(byte param_1)
 {
   undefined4 *in_ECX;
   
-  FUN_00bdb340();
+  Tls_AllocArray12();
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x13);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x13);
   }
   return;
 }
@@ -11537,11 +11835,11 @@ void hkVtableClassRegistry::vf00(byte param_1)
 {
   undefined4 *in_ECX;
   
-  FUN_00a4d8b0();
+  Tls_GetCurrentSlot();
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x13);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x13);
   }
   return;
 }
@@ -11627,7 +11925,7 @@ void hkDefaultBuiltinTypeRegistry::vf00(byte param_1)
   hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x16);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 4),0x16);
   }
   return;
 }
@@ -11644,16 +11942,18 @@ void hkBuiltinTypeRegistry::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x16);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x16);
   }
   return;
 }
 
 
 
-// 00b50590  FUN_00b50590
+// 00b50590  Thunk_00BDB2F0
 
-void FUN_00b50590(void)
+/* AI name (med): Forwards call to 00BDB2F0 */
+
+void Thunk_00BDB2F0(void)
 
 {
   FUN_00bdb2f0();
@@ -11675,7 +11975,7 @@ void hkRelocationInfo::StringPool::ctor_dtor(undefined4 param_1,undefined4 param
   
   if (*(int *)(in_ECX + 0x30) == 0) {
     TlsGetValue(DAT_0195b754);
-    puVar2 = (undefined4 *)FUN_00a49c70(0x14,5);
+    puVar2 = (undefined4 *)Alloc_FreeSized(0x14,5);
     *(undefined2 *)(puVar2 + 1) = 0x14;
     *(undefined2 *)((int)puVar2 + 6) = 1;
     *puVar2 = vftable;
@@ -11683,16 +11983,16 @@ void hkRelocationInfo::StringPool::ctor_dtor(undefined4 param_1,undefined4 param
     *(undefined4 **)(in_ECX + 0x30) = puVar2;
   }
   uVar4 = param_2;
-  iVar3 = FUN_00bdb0b0(param_2,&param_2);
+  iVar3 = Table_GetIndexedValue(param_2,&param_2);
   if (iVar3 == 0) {
     uVar4 = param_2;
   }
   else {
     uVar4 = FUN_00a4e320(uVar4);
-    FUN_00bdaf60(uVar4,uVar4);
+    Hash_InsertStringKey(uVar4,uVar4);
   }
   if (*(uint *)(in_ECX + 0x28) == (*(uint *)(in_ECX + 0x2c) & 0x3fffffff)) {
-    FUN_00a4dc60((int *)(in_ECX + 0x24),8);
+    Buffer_GrowDoubleCopy((int *)(in_ECX + 0x24),8);
   }
   iVar3 = *(int *)(in_ECX + 0x28);
   iVar1 = *(int *)(in_ECX + 0x24);
@@ -11704,9 +12004,11 @@ void hkRelocationInfo::StringPool::ctor_dtor(undefined4 param_1,undefined4 param
 
 
 
-// 00b50730  FUN_00b50730
+// 00b50730  Dtor_FreeTlsArrays
 
-void FUN_00b50730(void)
+/* AI name (med): frees four TLS-allocated arrays */
+
+void Dtor_FreeTlsArrays(void)
 
 {
   int iVar1;
@@ -11719,22 +12021,22 @@ void FUN_00b50730(void)
   iVar1 = in_ECX[0xb];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[9],iVar1 * 8,0x15);
+    Pool_FreeBlock(in_ECX[9],iVar1 * 8,0x15);
   }
   iVar1 = in_ECX[8];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[6],iVar1 * 8,0x15);
+    Pool_FreeBlock(in_ECX[6],iVar1 * 8,0x15);
   }
   uVar2 = in_ECX[5];
   if (-1 < (int)uVar2) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar2 & 0x3fffffff) * 0xc,0x15);
+    Pool_FreeBlock(in_ECX[3],(uVar2 & 0x3fffffff) * 0xc,0x15);
   }
   iVar1 = in_ECX[2];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(*in_ECX,iVar1 * 8,0x15);
+    Pool_FreeBlock(*in_ECX,iVar1 * 8,0x15);
   }
   return;
 }
@@ -11756,9 +12058,11 @@ void hkRelocationInfo::StringPool::ctor_dtor(void)
 
 
 
-// 00b50870  FUN_00b50870
+// 00b50870  Vec_PushBackPair
 
-void FUN_00b50870(undefined4 *param_1)
+/* AI name (med): appends 8-byte pair to vector */
+
+void Vec_PushBackPair(undefined4 *param_1)
 
 {
   int iVar1;
@@ -11766,7 +12070,7 @@ void FUN_00b50870(undefined4 *param_1)
   int *in_ECX;
   
   if (in_ECX[1] == (in_ECX[2] & 0x3fffffffU)) {
-    FUN_00a4dc60();
+    Buffer_GrowDoubleCopy();
   }
   iVar1 = in_ECX[1];
   iVar2 = *in_ECX;
@@ -11791,19 +12095,19 @@ void hkBaseObject::ctor_dtor(void)
   
   *in_ECX = hkRelocationInfo::StringPool::vftable;
   local_4 = in_ECX;
-  uVar1 = FUN_00bdaea0();
+  uVar1 = Array_IsAllMinusOne();
   FUN_00bdaf40(&local_5,uVar1);
   if (local_5 != '\0') {
     do {
       uVar2 = FUN_00bdaec0(uVar1);
       TlsGetValue(DAT_0195b754);
-      FUN_00a49f00(uVar2);
-      uVar1 = FUN_00bdaf10(uVar1);
+      Heap_FreeWithPoison(uVar2);
+      uVar1 = Array_SkipFreeSlots(uVar1);
       FUN_00bdaf40(&local_5,uVar1);
     } while (local_5 != '\0');
     in_ECX = local_4;
   }
-  FUN_00bdb340();
+  Tls_AllocArray12();
   *in_ECX = vftable;
   return;
 }
@@ -11820,7 +12124,7 @@ void hkRelocationInfo::StringPool::vf00(byte param_1)
   hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),5);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 4),5);
   }
   return;
 }
@@ -11889,7 +12193,7 @@ bool hkPlatformObjectWriter::vf02
   hkOffsetOnlyStreamWriter::ctor_dtor();
   if (*(int *)(in_ECX + 0xc) != 0) {
     uVar2 = FUN_00a4c2c0("hkClass");
-    iVar3 = FUN_00a4de70(uVar2);
+    iVar3 = Str_CompareOrdinal(uVar2);
     if (iVar3 == 0) {
       uVar2 = Havok::hk_00b50f10(param_2,*(int *)(in_ECX + 8) + 0xc);
       uVar6 = 0;
@@ -11910,7 +12214,7 @@ bool hkPlatformObjectWriter::vf02
       uStack_4 = 0;
       (**(code **)(**(int **)(in_ECX + 8) + 8))(uVar2,param_3,param_1,uVar1,&uStack_34);
       param_1 = local_44;
-      FUN_00b50730();
+      Dtor_FreeTlsArrays();
     }
   }
   (**(code **)(**(int **)(in_ECX + 8) + 8))(param_2,param_3,param_1,uVar1,param_4);
@@ -11934,7 +12238,7 @@ void hkPlatformObjectWriter::ctor_dtor(undefined4 param_1)
   *(undefined2 *)((int)in_ECX + 6) = 1;
   *in_ECX = vftable;
   TlsGetValue(DAT_0195b754);
-  iVar1 = FUN_00a49c70(0x18,0x13);
+  iVar1 = Alloc_FreeSized(0x18,0x13);
   *(undefined2 *)(iVar1 + 4) = 0x18;
   FUN_00b465f0(&DAT_01164460);
   iVar1 = hkObjectCopier::ctor_dtor(local_4,param_1,0);
@@ -11946,15 +12250,15 @@ void hkPlatformObjectWriter::ctor_dtor(undefined4 param_1)
     pvVar2 = TlsGetValue(DAT_0195b754);
     puVar3 = *(undefined4 **)((int)pvVar2 + 0x58);
     if (puVar3 == (undefined4 *)0x0) {
-      puVar3 = (undefined4 *)FUN_00a49b60(4);
+      puVar3 = (undefined4 *)Pool_InsertNodeBucket(4);
     }
     else {
       *(int *)((int)pvVar2 + 0x5c) = *(int *)((int)pvVar2 + 0x5c) + -1;
       *(undefined4 *)((int)pvVar2 + 0x58) = *puVar3;
     }
     if (puVar3 != (undefined4 *)0x0) {
-      FUN_00a4d860();
-      FUN_00a4d860();
+      Pool_AllocZero0x80();
+      Pool_AllocZero0x80();
       puVar3[6] = 0;
       puVar3[7] = 0;
       puVar3[8] = 0x80000000;
@@ -12003,10 +12307,12 @@ void hkBaseObject::ctor_dtor(void)
 
 // 00b50ce0  FUN_00b50ce0
 
+/* AI guess (low): Wrap_Unk00a4d860 - single forwarding call */
+
 void FUN_00b50ce0(void)
 
 {
-  FUN_00a4d860();
+  Pool_AllocZero0x80();
   return;
 }
 
@@ -12028,7 +12334,7 @@ undefined4 Havok::hk_00b50f10(undefined4 param_1)
   }
   uVar2 = hk_00b52ca0(uVar2,&DAT_0195b854);
   if (*(uint *)(in_ECX + 0x1c) == (*(uint *)(in_ECX + 0x20) & 0x3fffffff)) {
-    FUN_00a4dc60((int *)(in_ECX + 0x18),4);
+    Buffer_GrowDoubleCopy((int *)(in_ECX + 0x18),4);
   }
   *(undefined4 *)(*(int *)(in_ECX + 0x18) + *(int *)(in_ECX + 0x1c) * 4) = uVar2;
   *(int *)(in_ECX + 0x1c) = *(int *)(in_ECX + 0x1c) + 1;
@@ -12048,7 +12354,7 @@ void hkObjectWriter::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),6);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),6);
   }
   return;
 }
@@ -12069,17 +12375,17 @@ void Havok::hk_00b50fd0(void)
     do {
       uVar1 = *(undefined4 *)(*(int *)(in_ECX + 0x18) + iVar2 * 4);
       TlsGetValue(DAT_0195b754);
-      FUN_00a49f00(uVar1);
+      Heap_FreeWithPoison(uVar1);
       iVar2 = iVar2 + 1;
     } while (iVar2 < *(int *)(in_ECX + 0x1c));
   }
   iVar2 = *(int *)(in_ECX + 0x20);
   if (-1 < iVar2) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(*(undefined4 *)(in_ECX + 0x18),iVar2 * 4,0x15);
+    Pool_FreeBlock(*(undefined4 *)(in_ECX + 0x18),iVar2 * 4,0x15);
   }
-  FUN_00a4d8b0();
-  FUN_00a4d8b0();
+  Tls_GetCurrentSlot();
+  Tls_GetCurrentSlot();
   return;
 }
 
@@ -12087,13 +12393,15 @@ void Havok::hk_00b50fd0(void)
 
 // 00b51050  FUN_00b51050
 
+/* AI guess (low): Obj_ResetRange - calls two helpers then resets three fields */
+
 void FUN_00b51050(void)
 
 {
   int in_ECX;
   
-  FUN_00a4d860();
-  FUN_00a4d860();
+  Pool_AllocZero0x80();
+  Pool_AllocZero0x80();
   *(undefined4 *)(in_ECX + 0x18) = 0;
   *(undefined4 *)(in_ECX + 0x1c) = 0;
   *(undefined4 *)(in_ECX + 0x20) = 0x80000000;
@@ -12112,7 +12420,7 @@ void hkPlatformObjectWriter::vf00(byte param_1)
   hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),6);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 4),6);
   }
   return;
 }
@@ -12133,6 +12441,8 @@ void hkBaseObject::ctor_dtor(void)
 
 
 // 00b51170  FUN_00b51170
+
+/* AI guess (low): Query_ValueOrOne - Returns one if helper is zero, else helper result */
 
 undefined4 FUN_00b51170(void)
 
@@ -12168,11 +12478,12 @@ void hkObjectCopier::ctor_dtor(undefined4 *param_1,undefined4 *param_2,undefined
 
 
 
-// 00b511d0  FUN_00b511d0
+// 00b511d0  hkCopier_WritePlainArray
 
-/* Source: r.cpp */
+/* Source: r.cpp
+   AI name (high): Havok plain data array writer, unknown type error */
 
-void FUN_00b511d0(undefined4 param_1,undefined4 param_2)
+void hkCopier_WritePlainArray(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 in_EAX;
@@ -12203,11 +12514,11 @@ void FUN_00b511d0(undefined4 param_1,undefined4 param_2)
     in_ECX = in_ECX * (in_EDX >> 2);
     in_EDX = 4;
 switchD_00b511e5_caseD_1:
-    FUN_00a50ad0(param_2,in_EDX,in_ECX);
+    Mem_CopyEndianSwapped(param_2,in_EDX,in_ECX);
     return;
   default:
     hkErrStream::ctor_dtor(local_200,0x200);
-    FUN_00a4a3f0("Unknown class member found during write of plain data array.");
+    Log_WriteStringOrNull("Unknown class member found during write of plain data array.");
     (**(code **)(*DAT_0195b8f4 + 8))(3,0x747e1e03,local_200,".\\copier\\hkObjectCopier.cpp",0xfb);
     hkBaseObject::ctor_dtor();
     return;
@@ -12217,6 +12528,8 @@ switchD_00b511e5_caseD_1:
 
 
 // 00b512a0  FUN_00b512a0
+
+/* AI guess (low): Havok_StreamWriteEntry - Appends entry to array, writes via substream writer */
 
 undefined4 FUN_00b512a0(undefined4 param_1)
 
@@ -12230,7 +12543,7 @@ undefined4 FUN_00b512a0(undefined4 param_1)
   piVar3 = (int *)FUN_00a50cd0();
   uVar4 = (**(code **)(*piVar3 + 0x1c))();
   if (unaff_ESI[1] == (unaff_ESI[2] & 0x3fffffffU)) {
-    FUN_00a4dc60();
+    Buffer_GrowDoubleCopy();
   }
   iVar1 = unaff_ESI[1];
   iVar2 = *unaff_ESI;
@@ -12246,6 +12559,8 @@ undefined4 FUN_00b512a0(undefined4 param_1)
 
 // 00b51300  FUN_00b51300
 
+/* AI guess (low): Tls_GetOrDefault - TLS lookup with helper fallback */
+
 void FUN_00b51300(undefined4 param_1,int param_2)
 
 {
@@ -12258,7 +12573,7 @@ void FUN_00b51300(undefined4 param_1,int param_2)
   int unaff_EDI;
   
   if (param_2 == 4) {
-    FUN_00a50ad0(unaff_EBX,4,unaff_EDI);
+    Mem_CopyEndianSwapped(unaff_EBX,4,unaff_EDI);
     return;
   }
   piVar2 = TlsGetValue(DAT_0195b754);
@@ -12279,7 +12594,7 @@ void FUN_00b51300(undefined4 param_1,int param_2)
       iVar4 = iVar4 + 1;
     } while (iVar4 < unaff_EDI);
   }
-  FUN_00a50ad0(iVar3,param_2,unaff_EDI);
+  Mem_CopyEndianSwapped(iVar3,param_2,unaff_EDI);
   piVar2 = TlsGetValue(DAT_0195b754);
   piVar2[8] = iVar3;
   if (iVar3 == piVar2[10]) {
@@ -12290,9 +12605,11 @@ void FUN_00b51300(undefined4 param_1,int param_2)
 
 
 
-// 00b513a0  FUN_00b513a0
+// 00b513a0  Buf_ResizeZeroFillTls
 
-void FUN_00b513a0(int *param_1)
+/* AI name (med): TLS scratch buffer resize with zero fill and copy */
+
+void Buf_ResizeZeroFillTls(int *param_1)
 
 {
   uint in_EAX;
@@ -12329,7 +12646,7 @@ void FUN_00b513a0(int *param_1)
       if ((int)uVar4 <= (int)in_EAX) {
         uVar4 = in_EAX;
       }
-      FUN_00a4dbe0(&iStack_10,uVar4,1);
+      Buffer_ReallocWithCopy(&iStack_10,uVar4,1);
     }
     for (; iVar3 < (int)in_EAX; iVar3 = iVar3 + 1) {
       *(undefined1 *)(iVar3 + iStack_10) = 0;
@@ -12348,7 +12665,7 @@ void FUN_00b513a0(int *param_1)
   if (-1 < (int)uStack_8) {
     uVar4 = uStack_8 & 0x3fffffff;
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(iStack_10,uVar4,0x15);
+    Pool_FreeBlock(iStack_10,uVar4,0x15);
   }
   return;
 }
@@ -12357,7 +12674,8 @@ void FUN_00b513a0(int *param_1)
 
 // 00b514d0  FUN_00b514d0
 
-/* Source: r.cpp */
+/* Source: r.cpp
+   AI guess (low): Render_DispatchByType - switch on type byte, source r.cpp */
 
 void FUN_00b514d0(undefined4 param_1,int param_2)
 
@@ -12404,11 +12722,11 @@ void FUN_00b514d0(undefined4 param_1,int param_2)
   case '\x11':
   case '\x12':
   case '\x18':
-    uVar7 = FUN_00a50080();
+    uVar7 = Type_ComputeElementSize();
     break;
   default:
     hkErrStream::ctor_dtor(local_200,0x200);
-    FUN_00a4a3f0("Unknown class member type found!");
+    Log_WriteStringOrNull("Unknown class member type found!");
     (**(code **)(*DAT_0195b8f4 + 8))(3,0x5ef4e5a4,local_200,".\\copier\\hkObjectCopier.cpp",0xa9);
     hkBaseObject::ctor_dtor();
     break;
@@ -12439,7 +12757,7 @@ void FUN_00b514d0(undefined4 param_1,int param_2)
       local_201 = 0;
       local_20c = 0;
       hkSubStreamWriter::vf03_dup(&local_20c,uVar7);
-      FUN_00a50e30(0x80000000);
+      Stream_WriteU8(0x80000000);
       return;
     }
     break;
@@ -12447,11 +12765,11 @@ void FUN_00b514d0(undefined4 param_1,int param_2)
     FUN_00a50040();
     iVar2 = FUN_00a50060();
     if (iVar2 == 0) {
-      uVar7 = FUN_00a4c5a0();
+      uVar7 = Get_Field0x08();
     }
     else {
       iVar2 = FUN_00a50060();
-      iVar3 = FUN_00a4c5a0();
+      iVar3 = Get_Field0x08();
       uVar7 = iVar3 * iVar2;
     }
     break;
@@ -12487,7 +12805,7 @@ void FUN_00b514d0(undefined4 param_1,int param_2)
       if ((int)uVar6 <= (int)uVar7) {
         uVar6 = uVar7;
       }
-      FUN_00a4dbe0(&local_21c,uVar6,1);
+      Buffer_ReallocWithCopy(&local_21c,uVar6,1);
     }
     for (; (int)uVar5 < (int)uVar7; uVar5 = uVar5 + 1) {
       *(undefined1 *)(uVar5 + local_21c) = 0;
@@ -12504,7 +12822,7 @@ void FUN_00b514d0(undefined4 param_1,int param_2)
   if (-1 < (int)local_21c) {
     uVar7 = local_21c & 0x3fffffff;
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(unaff_ESI,uVar7,0x15);
+    Pool_FreeBlock(unaff_ESI,uVar7,0x15);
   }
   return;
 }
@@ -12513,7 +12831,8 @@ void FUN_00b514d0(undefined4 param_1,int param_2)
 
 // 00b517a0  FUN_00b517a0
 
-/* Source: r.cpp */
+/* Source: r.cpp
+   AI guess (low): Scene_WalkTypedNodes - Walks typed nodes via switch, body partial */
 
 int FUN_00b517a0(int param_1,undefined4 param_2,undefined4 param_3)
 
@@ -12586,8 +12905,8 @@ int FUN_00b517a0(int param_1,undefined4 param_2,undefined4 param_3)
         case '\x12':
           FUN_00b51170();
           FUN_00b51170();
-          FUN_00a50080();
-          FUN_00b511d0(param_3,iVar3);
+          Type_ComputeElementSize();
+          hkCopier_WritePlainArray(param_3,iVar3);
           break;
         case '\x13':
           if (((*(byte *)(in_ECX + 0x10) & 1) == 0) ||
@@ -12621,7 +12940,7 @@ int FUN_00b517a0(int param_1,undefined4 param_2,undefined4 param_3)
           if (cVar1 == '\x1b') {
             uStack_224 = 0;
             uStack_220 = 0;
-            FUN_00a50ad0(&uStack_224,*(undefined1 *)(in_ECX + 0xc),1);
+            Mem_CopyEndianSwapped(&uStack_224,*(undefined1 *)(in_ECX + 0xc),1);
             uVar9 = *(uint *)(iVar3 + 8);
           }
           else {
@@ -12629,10 +12948,10 @@ int FUN_00b517a0(int param_1,undefined4 param_2,undefined4 param_3)
           }
           uStack_234 = 0;
           uStack_230 = 0;
-          FUN_00a50ad0(&uStack_234,*(undefined1 *)(in_ECX + 0xc),1);
-          FUN_00a50e10(uVar9);
+          Mem_CopyEndianSwapped(&uStack_234,*(undefined1 *)(in_ECX + 0xc),1);
+          Stream_WriteByte(uVar9);
           if (*(char *)(puVar5 + 3) == '\x16') {
-            FUN_00a50e10(uVar9 | 0xc0000000);
+            Stream_WriteByte(uVar9 | 0xc0000000);
           }
           break;
         case '\x18':
@@ -12644,24 +12963,24 @@ int FUN_00b517a0(int param_1,undefined4 param_2,undefined4 param_3)
           }
           uStack_248 = FUN_00a50050();
           uStack_24c = FUN_00a50050();
-          iVar6 = FUN_00a50080();
+          iVar6 = Type_ComputeElementSize();
           iVar6 = iVar6 / iStack_244;
           if (0 < iVar4) {
             do {
               uVar7 = FUN_00a502d0(iVar3);
               uStack_250 = 0;
-              iVar8 = FUN_00a51180(uVar7,&uStack_238);
+              iVar8 = Map_LookupLinearPair(uVar7,&uStack_238);
               if (iVar8 == 0) {
                 FUN_00a511c0(uStack_238,&uStack_250);
               }
               if (iVar6 == 1) {
-                FUN_00a50a80(uStack_250);
+                Stream_WriteByte(uStack_250);
               }
               else if (iVar6 == 2) {
                 FUN_00a50dd0(uStack_250);
               }
               else if (iVar6 == 4) {
-                FUN_00a50e10(uStack_250);
+                Stream_WriteByte(uStack_250);
               }
               iVar3 = iVar3 + iVar6;
               iVar4 = iVar4 + -1;
@@ -12680,7 +12999,7 @@ int FUN_00b517a0(int param_1,undefined4 param_2,undefined4 param_3)
           if (0 < iVar4) {
             do {
               uVar7 = uStack_24c;
-              iVar8 = FUN_00a4c5a0();
+              iVar8 = Get_Field0x08();
               FUN_00b517a0(iVar8 * iVar6 + iVar3,uVar7,param_3,uStack_248);
               iVar6 = iVar6 + 1;
             } while (iVar6 < iVar4);
@@ -12698,7 +13017,7 @@ int FUN_00b517a0(int param_1,undefined4 param_2,undefined4 param_3)
           }
           if (0 < iVar3) {
             do {
-              FUN_00a50ad0(&uStack_21c,*(undefined1 *)(in_ECX + 0xc),2);
+              Mem_CopyEndianSwapped(&uStack_21c,*(undefined1 *)(in_ECX + 0xc),2);
               iVar3 = iVar3 + -1;
             } while (iVar3 != 0);
           }
@@ -12710,7 +13029,7 @@ int FUN_00b517a0(int param_1,undefined4 param_2,undefined4 param_3)
           break;
         default:
           hkErrStream::ctor_dtor(auStack_200,0x200);
-          FUN_00a4a3f0("Unknown class member found during write of data.");
+          Log_WriteStringOrNull("Unknown class member found during write of data.");
           (**(code **)(*DAT_0195b8f4 + 8))
                     (3,0x641e3e03,auStack_200,".\\copier\\hkObjectCopier.cpp",0x1bc);
           hkBaseObject::ctor_dtor();
@@ -12725,7 +13044,7 @@ int FUN_00b517a0(int param_1,undefined4 param_2,undefined4 param_3)
   }
   piVar2 = (int *)FUN_00a50cd0();
   iVar4 = *piVar2;
-  iVar6 = FUN_00a4c5a0(0);
+  iVar6 = Get_Field0x08(0);
   (**(code **)(iVar4 + 0x18))(iVar6 + iVar3);
   return iVar3;
 }
@@ -12734,7 +13053,8 @@ int FUN_00b517a0(int param_1,undefined4 param_2,undefined4 param_3)
 
 // 00b51c90  FUN_00b51c90
 
-/* Source: r.cpp */
+/* Source: r.cpp
+   AI guess (low): Track_DispatchByType - dispatches list entries by record type 1-15 */
 
 void FUN_00b51c90(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,int param_5,
                  int param_6,int param_7)
@@ -12778,7 +13098,7 @@ void FUN_00b51c90(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
   if (param_7 == 0) {
     uVar3 = FUN_00a4c2c0();
     if (*(uint *)(param_6 + 0x1c) == (*(uint *)(param_6 + 0x20) & 0x3fffffff)) {
-      FUN_00a4dc60((int *)(param_6 + 0x18),8);
+      Buffer_GrowDoubleCopy((int *)(param_6 + 0x18),8);
     }
     iVar4 = *(int *)(param_6 + 0x1c);
     iVar16 = *(int *)(param_6 + 0x18);
@@ -12844,7 +13164,7 @@ void FUN_00b51c90(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
                     else {
                       uVar3 = 0;
                     }
-                    FUN_00b52800(iVar10 + param_5,iVar16,uVar3);
+                    Vec_PushBackRecord12(iVar10 + param_5,iVar16,uVar3);
                   }
                 }
                 local_23c = local_23c + 1;
@@ -12859,7 +13179,7 @@ void FUN_00b51c90(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
                 piVar9 = (int *)FUN_00a50cd0();
                 uVar2 = *(ushort *)((int)puVar5 + 0x12);
                 uVar3 = (**(code **)(*piVar9 + 0x1c))();
-                FUN_00b4be30((uint)uVar2 + param_5,uVar3);
+                Vector_PushBackPair8((uint)uVar2 + param_5,uVar3);
                 iVar4 = 0;
                 uStack_224 = 0;
                 uStack_220 = 0;
@@ -12869,7 +13189,7 @@ void FUN_00b51c90(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
                     piVar9 = (int *)FUN_00a50cd0();
                     uVar3 = *(undefined4 *)(*piVar15 + iVar4 * 4);
                     uVar7 = (**(code **)(*piVar9 + 0x1c))(uVar3,uVar6);
-                    FUN_00b52800(uVar7,uVar3,uVar6);
+                    Vec_PushBackRecord12(uVar7,uVar3,uVar6);
                     hkSubStreamWriter::vf03_dup(&uStack_224,*(undefined1 *)(in_ECX + 0xc));
                     iVar4 = iVar4 + 1;
                   } while (iVar4 < piVar15[1]);
@@ -12879,7 +13199,7 @@ void FUN_00b51c90(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
                 piVar9 = (int *)FUN_00a50cd0();
                 uVar2 = *(ushort *)((int)puVar5 + 0x12);
                 uVar3 = (**(code **)(*piVar9 + 0x1c))();
-                FUN_00b4be30((uint)uVar2 + param_5,uVar3);
+                Vector_PushBackPair8((uint)uVar2 + param_5,uVar3);
                 iVar16 = 0;
                 uStack_22c = 0;
                 uStack_228 = 0;
@@ -12904,7 +13224,7 @@ void FUN_00b51c90(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
               else if (cVar1 == '\x19') {
                 piVar9 = (int *)FUN_00a50cd0();
                 iVar16 = (**(code **)(*piVar9 + 0x1c))();
-                FUN_00b4be30((uint)*(ushort *)((int)puVar5 + 0x12) + param_5,iVar16);
+                Vector_PushBackPair8((uint)*(ushort *)((int)puVar5 + 0x12) + param_5,iVar16);
                 uVar3 = FUN_00a50040();
                 uVar6 = FUN_00a50040();
                 iVar4 = *piVar15;
@@ -12914,7 +13234,7 @@ void FUN_00b51c90(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
                     uVar7 = uVar3;
                     uVar18 = param_3;
                     uVar19 = uVar6;
-                    iVar17 = FUN_00a4c5a0(uVar3,param_3,uVar6);
+                    iVar17 = Get_Field0x08(uVar3,param_3,uVar6);
                     FUN_00b517a0(iVar17 * iVar10 + iVar4,uVar7,uVar18,uVar19);
                     iVar10 = iVar10 + 1;
                   } while (iVar10 < piVar15[1]);
@@ -12924,12 +13244,12 @@ void FUN_00b51c90(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
                   do {
                     iVar17 = param_6;
                     iVar12 = param_7;
-                    iVar8 = FUN_00a4c5a0(param_6,param_7);
+                    iVar8 = Get_Field0x08(param_6,param_7);
                     iVar8 = iVar8 * iVar10 + iVar16;
                     uVar7 = uVar3;
                     uVar18 = param_3;
                     uVar19 = uVar6;
-                    iVar11 = FUN_00a4c5a0(uVar3,param_3,uVar6,iVar8);
+                    iVar11 = Get_Field0x08(uVar3,param_3,uVar6,iVar8);
                     FUN_00b51c90(iVar11 * iVar10 + iVar4,uVar7,uVar18,uVar19,iVar8,iVar17,iVar12);
                     iVar10 = iVar10 + 1;
                   } while (iVar10 < piVar15[1]);
@@ -12938,7 +13258,7 @@ void FUN_00b51c90(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
               else if (cVar1 == '\x1c') {
                 piVar9 = (int *)FUN_00a50cd0();
                 iVar4 = (**(code **)(*piVar9 + 0x1c))();
-                FUN_00b4be30((uint)*(ushort *)((int)puVar5 + 0x12) + param_5,iVar4);
+                Vector_PushBackPair8((uint)*(ushort *)((int)puVar5 + 0x12) + param_5,iVar4);
                 iVar10 = 0;
                 iVar16 = 0;
                 if (0 < piVar15[1]) {
@@ -12947,16 +13267,18 @@ void FUN_00b51c90(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
                     uStack_218 = 0;
                     uStack_214 = 0;
                     uStack_210 = 0;
-                    FUN_00a50ad0(&uStack_21c,*(undefined1 *)(in_ECX + 0xc),2);
+                    Mem_CopyEndianSwapped(&uStack_21c,*(undefined1 *)(in_ECX + 0xc),2);
                     iVar16 = iVar16 + 1;
                   } while (iVar16 < piVar15[1]);
                   if (0 < piVar15[1]) {
                     do {
                       iVar16 = (uint)*(byte *)(in_ECX + 0xc) * iVar10 * 2;
-                      FUN_00b52800(iVar16 + iVar4,*(undefined4 *)(*piVar15 + iVar10 * 8),
-                                   *(undefined4 *)(*piVar15 + 4 + iVar10 * 8));
-                      FUN_00b52800((uint)*(byte *)(in_ECX + 0xc) + iVar16 + iVar4,
-                                   *(undefined4 *)(*piVar15 + 4 + iVar10 * 8),&DAT_0195b854);
+                      Vec_PushBackRecord12
+                                (iVar16 + iVar4,*(undefined4 *)(*piVar15 + iVar10 * 8),
+                                 *(undefined4 *)(*piVar15 + 4 + iVar10 * 8));
+                      Vec_PushBackRecord12
+                                ((uint)*(byte *)(in_ECX + 0xc) + iVar16 + iVar4,
+                                 *(undefined4 *)(*piVar15 + 4 + iVar10 * 8),&DAT_0195b854);
                       iVar10 = iVar10 + 1;
                     } while (iVar10 < piVar15[1]);
                   }
@@ -12966,13 +13288,13 @@ void FUN_00b51c90(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
                 piVar9 = (int *)FUN_00a50cd0();
                 uVar2 = *(ushort *)((int)puVar5 + 0x12);
                 uVar3 = (**(code **)(*piVar9 + 0x1c))();
-                FUN_00b4be30((uint)uVar2 + param_5,uVar3);
+                Vector_PushBackPair8((uint)uVar2 + param_5,uVar3);
                 if (*(char *)((int)puVar5 + 0xd) == '\x1e') {
                   FUN_00b51300(param_3,*(undefined1 *)(in_ECX + 0xc));
                 }
                 else {
                   FUN_00a502a0(*piVar15);
-                  FUN_00b511d0(param_3);
+                  hkCopier_WritePlainArray(param_3);
                 }
               }
             }
@@ -12989,10 +13311,10 @@ void FUN_00b51c90(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
             iVar4 = 0;
             if (0 < local_23c) {
               do {
-                iVar17 = FUN_00a4c5a0();
+                iVar17 = Get_Field0x08();
                 iVar16 = param_6;
                 iVar10 = param_7;
-                iVar12 = FUN_00a4c5a0(param_6,param_7);
+                iVar12 = Get_Field0x08(param_6,param_7);
                 FUN_00b51c90((int *)(iVar17 * iVar4 + (int)piVar15),uVar3,param_3,uVar6,
                              iVar12 * iVar4 + (uint)uVar2 + param_5,iVar16,iVar10);
                 iVar4 = iVar4 + 1;
@@ -13002,11 +13324,13 @@ void FUN_00b51c90(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
           case '\x1b':
             iVar4 = *piVar15;
             if (iVar4 != 0) {
-              FUN_00b52800((uint)*(ushort *)((int)puVar5 + 0x12) + param_5,iVar4,&DAT_0195b854);
+              Vec_PushBackRecord12
+                        ((uint)*(ushort *)((int)puVar5 + 0x12) + param_5,iVar4,&DAT_0195b854);
               piVar9 = (int *)FUN_00a50cd0();
               iVar10 = (**(code **)(*piVar9 + 0x1c))();
-              FUN_00b4be30((uint)*(ushort *)((int)puVar5 + 0x12) +
-                           (uint)*(byte *)(in_ECX + 0xc) + param_5,iVar10);
+              Vector_PushBackPair8
+                        ((uint)*(ushort *)((int)puVar5 + 0x12) +
+                         (uint)*(byte *)(in_ECX + 0xc) + param_5,iVar10);
               iVar16 = piVar15[1];
               iVar17 = 0;
               if (0 < piVar15[2]) {
@@ -13014,7 +13338,7 @@ void FUN_00b51c90(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
                   iVar12 = iVar4;
                   uVar3 = param_3;
                   iVar8 = iVar4;
-                  iVar11 = FUN_00a4c5a0(iVar4,param_3,iVar4);
+                  iVar11 = Get_Field0x08(iVar4,param_3,iVar4);
                   FUN_00b517a0(iVar11 * iVar17 + iVar16,iVar12,uVar3,iVar8);
                   iVar17 = iVar17 + 1;
                 } while (iVar17 < piVar15[2]);
@@ -13024,12 +13348,12 @@ void FUN_00b51c90(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
                 do {
                   iVar11 = param_6;
                   iVar20 = param_7;
-                  iVar12 = FUN_00a4c5a0(param_6,param_7);
+                  iVar12 = Get_Field0x08(param_6,param_7);
                   iVar13 = iVar12 * iVar17 + iVar10;
                   iVar12 = iVar4;
                   uVar3 = param_3;
                   iVar8 = iVar4;
-                  iVar14 = FUN_00a4c5a0(iVar4,param_3,iVar4,iVar13);
+                  iVar14 = Get_Field0x08(iVar4,param_3,iVar4,iVar13);
                   FUN_00b51c90(iVar14 * iVar17 + iVar16,iVar12,uVar3,iVar8,iVar13,iVar11,iVar20);
                   iVar17 = iVar17 + 1;
                 } while (iVar17 < piVar15[2]);
@@ -13049,13 +13373,15 @@ void FUN_00b51c90(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
                 iVar16 = *(int *)((uint)*(byte *)(in_ECX + 8) * local_244 + (int)piVar15);
                 iVar10 = *(int *)((int)piVar15 + (uint)*(byte *)(in_ECX + 8) * iVar4 * 2);
                 if (iVar10 != 0) {
-                  FUN_00b52800((uint)*(ushort *)((int)puVar5 + 0x12) + param_5 +
-                               (uint)*(byte *)(in_ECX + 0xc) * iVar4 * 2,iVar10,iVar16);
+                  Vec_PushBackRecord12
+                            ((uint)*(ushort *)((int)puVar5 + 0x12) + param_5 +
+                             (uint)*(byte *)(in_ECX + 0xc) * iVar4 * 2,iVar10,iVar16);
                 }
                 if (iVar16 != 0) {
-                  FUN_00b52800((uint)*(ushort *)((int)puVar5 + 0x12) +
-                               (uint)*(byte *)(in_ECX + 0xc) * local_244 + param_5,iVar16,
-                               &DAT_0195b854);
+                  Vec_PushBackRecord12
+                            ((uint)*(ushort *)((int)puVar5 + 0x12) +
+                             (uint)*(byte *)(in_ECX + 0xc) * local_244 + param_5,iVar16,
+                             &DAT_0195b854);
                 }
                 local_244 = local_244 + 2;
                 iVar4 = iVar4 + 1;
@@ -13069,13 +13395,13 @@ void FUN_00b51c90(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
             break;
           default:
             hkErrStream::ctor_dtor(local_200,0x200);
-            FUN_00a4a3f0("Unknown class member found during write of data.");
+            Log_WriteStringOrNull("Unknown class member found during write of data.");
             (**(code **)(*DAT_0195b8f4 + 8))
                       (3,0x641e3e05,local_200,".\\copier\\hkObjectCopier.cpp",0x306);
             hkBaseObject::ctor_dtor();
           }
           uVar3 = FUN_00a50cd0();
-          FUN_00b513a0(uVar3);
+          Buf_ResizeZeroFillTls(uVar3);
         }
       }
       local_230 = local_230 + 1;
@@ -13107,9 +13433,9 @@ bool hkObjectCopier::vf02
   uVar4 = param_4;
   uVar2 = param_2;
   param_3 = FUN_00b517a0(param_1,param_2,local_10,param_4);
-  FUN_00b513a0(uVar3);
+  Buf_ResizeZeroFillTls(uVar3);
   FUN_00b51c90(param_1,uVar2,local_10,uVar4,param_3,param_5,0);
-  FUN_00b513a0(uVar3);
+  Buf_ResizeZeroFillTls(uVar3);
   pcVar5 = (char *)Havok::hk_00a50cb0(&param_1);
   cVar1 = *pcVar5;
   hkBaseObject::ctor_dtor();
@@ -13138,23 +13464,25 @@ void hkObjectCopier::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x13);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x13);
   }
   return;
 }
 
 
 
-// 00b52700  FUN_00b52700
+// 00b52700  Vec12_PushBack
 
-void FUN_00b52700(undefined4 *param_1)
+/* AI name (med): appends 12-byte item, growing when full */
+
+void Vec12_PushBack(undefined4 *param_1)
 
 {
   undefined4 *puVar1;
   int *in_ECX;
   
   if (in_ECX[1] == (in_ECX[2] & 0x3fffffffU)) {
-    FUN_00a4dc60();
+    Buffer_GrowDoubleCopy();
   }
   puVar1 = (undefined4 *)(*in_ECX + in_ECX[1] * 0xc);
   *puVar1 = *param_1;
@@ -13168,6 +13496,8 @@ void FUN_00b52700(undefined4 *param_1)
 
 // 00b52750  FUN_00b52750
 
+/* AI guess (low): Class_DestroyMember3 - Calls member destroy helper FUN_00a4dc60 */
+
 void FUN_00b52750(undefined4 *param_1)
 
 {
@@ -13176,7 +13506,7 @@ void FUN_00b52750(undefined4 *param_1)
   int *in_ECX;
   
   if (in_ECX[1] == (in_ECX[2] & 0x3fffffffU)) {
-    FUN_00a4dc60();
+    Buffer_GrowDoubleCopy();
   }
   iVar1 = in_ECX[1];
   iVar2 = *in_ECX;
@@ -13188,16 +13518,18 @@ void FUN_00b52750(undefined4 *param_1)
 
 
 
-// 00b52800  FUN_00b52800
+// 00b52800  Vec_PushBackRecord12
 
-void FUN_00b52800(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+/* AI name (med): appends 12-byte record, grows when full */
+
+void Vec_PushBackRecord12(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 *puVar1;
   int in_ECX;
   
   if (*(uint *)(in_ECX + 0x10) == (*(uint *)(in_ECX + 0x14) & 0x3fffffff)) {
-    FUN_00a4dc60((int *)(in_ECX + 0xc),0xc);
+    Buffer_GrowDoubleCopy((int *)(in_ECX + 0xc),0xc);
   }
   puVar1 = (undefined4 *)(*(int *)(in_ECX + 0xc) + *(int *)(in_ECX + 0x10) * 0xc);
   *puVar1 = param_1;
@@ -13209,9 +13541,11 @@ void FUN_00b52800(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00b52910  FUN_00b52910
+// 00b52910  Arena_AllocFromTls
 
-void FUN_00b52910(uint param_1)
+/* AI name (med): Bump allocation from thread-local arena */
+
+void Arena_AllocFromTls(uint param_1)
 
 {
   uint uVar1;
@@ -13243,6 +13577,8 @@ void FUN_00b52910(uint param_1)
 
 // 00b529d0  FUN_00b529d0
 
+/* AI guess (low): Array_ForEachCallCallback - Walks null-terminated pairs invoking callback */
+
 void FUN_00b529d0(int *param_1,int param_2)
 
 {
@@ -13267,16 +13603,18 @@ void FUN_00b529d0(int *param_1,int param_2)
 
 
 
-// 00b52bb0  FUN_00b52bb0
+// 00b52bb0  Vec_PushBack0xc
 
-void FUN_00b52bb0(undefined4 *param_1)
+/* AI name (med): appends 0xc-byte record to array */
+
+void Vec_PushBack0xc(undefined4 *param_1)
 
 {
   undefined4 *puVar1;
   int *in_ECX;
   
   if (in_ECX[1] == (in_ECX[2] & 0x3fffffffU)) {
-    FUN_00a4dc60();
+    Buffer_GrowDoubleCopy();
   }
   puVar1 = (undefined4 *)(*in_ECX + in_ECX[1] * 0xc);
   *puVar1 = *param_1;
@@ -13354,11 +13692,11 @@ void * Havok::hk_00b52ca0(undefined4 param_1,undefined4 param_2,int param_3,int 
   local_9c = 0;
   local_98 = 0;
   local_94 = 0x80000000;
-  FUN_00a4dc60(&local_9c,8);
+  Buffer_GrowDoubleCopy(&local_9c,8);
   *(undefined4 *)(local_9c + local_98 * 8) = param_1;
   *(undefined4 *)(local_9c + 4 + local_98 * 8) = param_2;
   local_98 = local_98 + 1;
-  FUN_00a4d860();
+  Pool_AllocZero0x80();
   local_90 = 0;
   local_8c = 0;
   local_88 = 0x80000000;
@@ -13370,7 +13708,7 @@ void * Havok::hk_00b52ca0(undefined4 param_1,undefined4 param_2,int param_3,int 
     do {
       sVar2 = *(size_t *)(local_9c + local_a0 * 8);
       uVar5 = *(undefined4 *)(local_9c + 4 + local_a0 * 8);
-      FUN_00a4cc80(sVar2,local_80);
+      HashSet_Insert(sVar2,local_80);
       iVar8 = local_58;
       pcVar4 = (char *)FUN_00a4c5c0(local_75);
       if (*pcVar4 != '\0') {
@@ -13379,7 +13717,7 @@ void * Havok::hk_00b52ca0(undefined4 param_1,undefined4 param_2,int param_3,int 
       sVar3 = local_80;
       sStack_4 = FUN_00a4c2c0();
       if (local_8c == (local_88 & 0x3fffffff)) {
-        FUN_00a4dc60(&local_90,0xc);
+        Buffer_GrowDoubleCopy(&local_90,0xc);
       }
       psVar1 = (size_t *)(local_90 + local_8c * 0xc);
       *psVar1 = sVar3;
@@ -13393,11 +13731,11 @@ void * Havok::hk_00b52ca0(undefined4 param_1,undefined4 param_2,int param_3,int 
           iVar10 = *(int *)(iVar9 + 4 + local_5c);
           if (iVar10 != 0) {
             uVar5 = *(undefined4 *)(iVar9 + 8 + local_5c);
-            if ((param_3 == 0) || (iVar6 = FUN_00a4cd40(iVar10,0), iVar6 == 0)) {
+            if ((param_3 == 0) || (iVar6 = HashTable_FindValue(iVar10,0), iVar6 == 0)) {
               iVar6 = FUN_00a4cd00(iVar10);
               if (iStack_6c < iVar6) {
                 if (local_98 == (local_94 & 0x3fffffff)) {
-                  FUN_00a4dc60(&local_9c,8);
+                  Buffer_GrowDoubleCopy(&local_9c,8);
                 }
                 *(int *)(local_9c + local_98 * 8) = iVar10;
                 *(undefined4 *)(local_9c + 4 + local_98 * 8) = uVar5;
@@ -13422,25 +13760,25 @@ void * Havok::hk_00b52ca0(undefined4 param_1,undefined4 param_2,int param_3,int 
     if ((local_88 & 0x80000000) == 0) {
       uVar7 = local_88 & 0x3fffffff;
       TlsGetValue(DAT_0195b754);
-      FUN_00a49ce0(local_90,uVar7 * 0xc,0x15);
+      Pool_FreeBlock(local_90,uVar7 * 0xc,0x15);
     }
-    FUN_00a4d8b0();
+    Tls_GetCurrentSlot();
     uVar7 = local_94;
     if ((local_94 & 0x80000000) == 0) {
       TlsGetValue(DAT_0195b754);
-      FUN_00a49ce0(local_9c,uVar7 * 8,0x15);
+      Pool_FreeBlock(local_9c,uVar7 * 8,0x15);
     }
-    FUN_00b50730();
+    Dtor_FreeTlsArrays();
     hkBaseObject::ctor_dtor();
     if ((local_7c & 0x80000000) == 0) {
       uVar7 = local_7c & 0x3fffffff;
       TlsGetValue(DAT_0195b754);
-      FUN_00a49ce0(local_84,uVar7,0x15);
+      Pool_FreeBlock(local_84,uVar7,0x15);
     }
     return (void *)0x0;
   }
   TlsGetValue(DAT_0195b754);
-  _Dst = (void *)FUN_00a49ed0(sVar2,5);
+  _Dst = (void *)Pool_AllocTaggedBlock(sVar2,5);
   memcpy(_Dst,local_84,local_80);
   iVar9 = 0;
   if (0 < local_64) {
@@ -13457,7 +13795,7 @@ void * Havok::hk_00b52ca0(undefined4 param_1,undefined4 param_2,int param_3,int 
     iVar9 = 0;
     do {
       iVar10 = *(int *)(local_5c + 4 + iVar9);
-      iVar6 = FUN_00a4cd40(iVar10,0xffffffff);
+      iVar6 = HashTable_FindValue(iVar10,0xffffffff);
       if (iVar6 != -1) {
         iVar10 = iVar6 + (int)_Dst;
       }
@@ -13469,7 +13807,8 @@ void * Havok::hk_00b52ca0(undefined4 param_1,undefined4 param_2,int param_3,int 
   if ((param_3 != 0) && (iVar9 = 0, 0 < (int)local_8c)) {
     iVar10 = 0;
     do {
-      FUN_00a4cc80(*(undefined4 *)(local_90 + 4 + iVar10),*(int *)(local_90 + iVar10) + (int)_Dst);
+      HashSet_Insert(*(undefined4 *)(local_90 + 4 + iVar10),*(int *)(local_90 + iVar10) + (int)_Dst)
+      ;
       iVar9 = iVar9 + 1;
       iVar10 = iVar10 + 0xc;
     } while (iVar9 < (int)local_8c);
@@ -13487,20 +13826,20 @@ void * Havok::hk_00b52ca0(undefined4 param_1,undefined4 param_2,int param_3,int 
   if ((local_88 & 0x80000000) == 0) {
     uVar7 = local_88 & 0x3fffffff;
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(local_90,uVar7 * 0xc,0x15);
+    Pool_FreeBlock(local_90,uVar7 * 0xc,0x15);
   }
-  FUN_00a4d8b0();
+  Tls_GetCurrentSlot();
   uVar7 = local_94;
   if ((local_94 & 0x80000000) == 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(local_9c,uVar7 * 8,0x15);
+    Pool_FreeBlock(local_9c,uVar7 * 8,0x15);
   }
-  FUN_00b50730();
+  Dtor_FreeTlsArrays();
   hkBaseObject::ctor_dtor();
   if ((local_7c & 0x80000000) == 0) {
     uVar7 = local_7c & 0x3fffffff;
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(local_84,uVar7,0x15);
+    Pool_FreeBlock(local_84,uVar7,0x15);
   }
   return _Dst;
 }
@@ -13508,6 +13847,8 @@ void * Havok::hk_00b52ca0(undefined4 param_1,undefined4 param_2,int param_3,int 
 
 
 // 00b53230  FUN_00b53230
+
+/* AI guess (low): Wrap_CallVirtual50 - Calls helper, then vtable slot 0x50 with arguments */
 
 void FUN_00b53230(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
@@ -13540,9 +13881,11 @@ void hkSpringAction::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 
 
 
 
-// 00b532f0  FUN_00b532f0
+// 00b532f0  Phys_ComputeDistanceCached
 
-void FUN_00b532f0(undefined4 param_1,undefined4 param_2)
+/* AI name (med): Computes vector pair distance and caches result */
+
+void Phys_ComputeDistanceCached(undefined4 param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -13550,8 +13893,8 @@ void FUN_00b532f0(undefined4 param_1,undefined4 param_2)
   float10 fVar2;
   
   iVar1 = *(int *)(in_ECX + 0x1c);
-  FUN_00b3c030(*(int *)(in_ECX + 0x18) + 0xb0,param_1);
-  FUN_00b3c030(iVar1 + 0xb0,param_2);
+  Vec3_TransformPoint(*(int *)(in_ECX + 0x18) + 0xb0,param_1);
+  Vec3_TransformPoint(iVar1 + 0xb0,param_2);
   fVar2 = (float10)_CIsqrt();
   *(float *)(in_ECX + 0x50) = (float)fVar2;
   return;
@@ -13559,9 +13902,11 @@ void FUN_00b532f0(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00b53390  FUN_00b53390
+// 00b53390  Obj_SetPlanePairAndDistance
 
-void FUN_00b53390(undefined4 *param_1,undefined4 *param_2)
+/* AI name (med): stores two planes and computes distance */
+
+void Obj_SetPlanePairAndDistance(undefined4 *param_1,undefined4 *param_2)
 
 {
   int iVar1;
@@ -13577,8 +13922,8 @@ void FUN_00b53390(undefined4 *param_1,undefined4 *param_2)
   *(undefined4 *)(in_ECX + 0x44) = param_2[1];
   *(undefined4 *)(in_ECX + 0x48) = param_2[2];
   *(undefined4 *)(in_ECX + 0x4c) = param_2[3];
-  FUN_00b3bfa0(*(int *)(in_ECX + 0x18) + 0xb0,param_1);
-  FUN_00b3bfa0(iVar1 + 0xb0,param_2);
+  Mat34_TransformPoint(*(int *)(in_ECX + 0x18) + 0xb0,param_1);
+  Mat34_TransformPoint(iVar1 + 0xb0,param_2);
   fVar2 = (float10)_CIsqrt();
   *(float *)(in_ECX + 0x50) = (float)fVar2;
   return;
@@ -13596,7 +13941,7 @@ int hkSpringAction::vf06(int *param_1,int param_2)
   
   if ((param_1[1] == 2) && (*(int *)(param_2 + 4) == 0)) {
     TlsGetValue(DAT_0195b754);
-    iVar1 = FUN_00a49c70(0x60,0x27);
+    iVar1 = Alloc_FreeSized(0x60,0x27);
     *(undefined2 *)(iVar1 + 4) = 0x60;
     iVar1 = ctor_dtor(*(undefined4 *)*param_1,((undefined4 *)*param_1)[1],
                       *(undefined4 *)(in_ECX + 0x10));
@@ -13659,8 +14004,8 @@ void hkSpringAction::vf02(int param_1)
   
   iVar3 = *(int *)(in_ECX + 0x1c);
   iVar4 = *(int *)(in_ECX + 0x18);
-  FUN_00b3bfa0(iVar4 + 0xb0,in_ECX + 0x30);
-  FUN_00b3bfa0(iVar3 + 0xb0,in_ECX + 0x40);
+  Mat34_TransformPoint(iVar4 + 0xb0,in_ECX + 0x30);
+  Mat34_TransformPoint(iVar3 + 0xb0,in_ECX + 0x40);
   fVar11 = (float10)_CIsqrt();
   fVar1 = (float)fVar11;
   if (0.001 <= fVar1) {
@@ -13712,7 +14057,7 @@ void hkBinaryAction::vf00(byte param_1)
   hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x27);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 4),0x27);
   }
   return;
 }
@@ -13729,7 +14074,7 @@ void hkSpringAction::vf00(byte param_1)
   hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x27);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 4),0x27);
   }
   return;
 }
@@ -13749,14 +14094,14 @@ void hkBaseObject::ctor_dtor(void)
   *in_ECX = hkSerializedDisplayRbTransforms::vftable;
   if (0 < iVar2) {
     do {
-      FUN_00ac1820();
+      Obj_DecrementRefAndRelease();
       iVar2 = iVar2 + -1;
     } while (iVar2 != 0);
   }
   uVar1 = in_ECX[4];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[2],((uVar1 & 0x3fffffff) + uVar1 * 4) * 0x10,0x15);
+    Pool_FreeBlock(in_ECX[2],((uVar1 & 0x3fffffff) + uVar1 * 4) * 0x10,0x15);
   }
   *in_ECX = vftable;
   return;
@@ -13774,7 +14119,7 @@ void hkSerializedDisplayRbTransforms::vf00(byte param_1)
   hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0xc);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 4),0xc);
   }
   return;
 }
@@ -13806,7 +14151,7 @@ void hkBaseObject::ctor_dtor(void)
   iVar2 = in_ECX[4];
   if (-1 < iVar2) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[2],iVar2 * 4,0x15);
+    Pool_FreeBlock(in_ECX[2],iVar2 * 4,0x15);
   }
   *in_ECX = vftable;
   return;
@@ -13824,7 +14169,7 @@ void hkSerializedDisplayMarkerList::vf00(byte param_1)
   hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0xc);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 4),0xc);
   }
   return;
 }
@@ -13841,7 +14186,7 @@ void hkSerializedDisplayMarker::vf00(byte param_1)
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),5);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),5);
   }
   return;
 }
@@ -13884,7 +14229,7 @@ int hkReorientAction::vf06(undefined4 *param_1,int param_2)
   
   if ((param_1[1] == 1) && (*(int *)(param_2 + 4) == 0)) {
     TlsGetValue(DAT_0195b754);
-    iVar1 = FUN_00a49c70(0x50,0x27);
+    iVar1 = Alloc_FreeSized(0x50,0x27);
     *(undefined2 *)(iVar1 + 4) = 0x50;
     iVar1 = ctor_dtor(*(undefined4 *)*param_1,in_ECX + 0x20,in_ECX + 0x30,
                       *(undefined4 *)(in_ECX + 0x40),*(undefined4 *)(in_ECX + 0x44));
@@ -14067,7 +14412,7 @@ void hkUnaryAction::vf00(byte param_1)
   hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x27);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 4),0x27);
   }
   return;
 }
@@ -14084,7 +14429,7 @@ void hkReorientAction::vf00(byte param_1)
   hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x27);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 4),0x27);
   }
   return;
 }
@@ -14092,6 +14437,8 @@ void hkReorientAction::vf00(byte param_1)
 
 
 // 00b546c0  FUN_00b546c0
+
+/* AI guess (low): Collect_ChildValues - gathers nonzero values from child list into vector */
 
 void FUN_00b546c0(int param_1,int param_2,int *param_3)
 
@@ -14110,7 +14457,7 @@ void FUN_00b546c0(int param_1,int param_2,int *param_3)
       iVar3 = *(int *)(*(int *)(*piVar2 + 0x18) + 0x40 + (param_2 + piVar2[1] * 0x14) * 4);
       if (iVar3 != 0) {
         if (param_3[1] == (param_3[2] & 0x3fffffffU)) {
-          FUN_00a4dc60(param_3,4);
+          Buffer_GrowDoubleCopy(param_3,4);
         }
         *(int *)(*param_3 + param_3[1] * 4) = iVar3;
         param_3[1] = param_3[1] + 1;
@@ -14164,17 +14511,17 @@ void hkBaseObject::ctor_dtor(void)
   iVar4 = in_ECX[10];
   if (-1 < iVar4) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[8],iVar4 * 4,0x15);
+    Pool_FreeBlock(in_ECX[8],iVar4 * 4,0x15);
   }
   iVar4 = in_ECX[7];
   if (-1 < iVar4) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[5],iVar4 * 8,0x15);
+    Pool_FreeBlock(in_ECX[5],iVar4 * 8,0x15);
   }
   uVar2 = in_ECX[4];
   if (-1 < (int)uVar2) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[2],(uVar2 & 0x3fffffff) * 0xc,0x15);
+    Pool_FreeBlock(in_ECX[2],(uVar2 & 0x3fffffff) * 0xc,0x15);
   }
   *in_ECX = vftable;
   return;
@@ -14182,9 +14529,11 @@ void hkBaseObject::ctor_dtor(void)
 
 
 
-// 00b55170  FUN_00b55170
+// 00b55170  Array_ScaleByCount
 
-void FUN_00b55170(undefined4 param_1,undefined4 param_2,float param_3,float param_4)
+/* AI name (med): divides two values by element count, stores per element */
+
+void Array_ScaleByCount(undefined4 param_1,undefined4 param_2,float param_3,float param_4)
 
 {
   int iVar1;
@@ -14212,19 +14561,21 @@ void FUN_00b55170(undefined4 param_1,undefined4 param_2,float param_3,float para
   }
   if (-1 < local_4) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(local_c,iVar2 * 4,0x15);
+    Pool_FreeBlock(local_c,iVar2 * 4,0x15);
   }
   return;
 }
 
 
 
-// 00b55270  FUN_00b55270
+// 00b55270  Wrap_Unk_00a4d860
 
-void FUN_00b55270(void)
+/* AI name (med): Tiny wrapper around FUN_00a4d860 */
+
+void Wrap_Unk_00a4d860(void)
 
 {
-  FUN_00a4d860();
+  Pool_AllocZero0x80();
   return;
 }
 
@@ -14232,13 +14583,15 @@ void FUN_00b55270(void)
 
 // 00b55460  FUN_00b55460
 
+/* AI guess (low): Vec_PushBackDwordC - appends dword to vector, grows when full */
+
 void FUN_00b55460(undefined4 *param_1)
 
 {
   int *in_ECX;
   
   if (in_ECX[1] == (in_ECX[2] & 0x3fffffffU)) {
-    FUN_00a4dc60();
+    Buffer_GrowDoubleCopy();
   }
   *(undefined4 *)(*in_ECX + in_ECX[1] * 4) = *param_1;
   in_ECX[1] = in_ECX[1] + 1;
@@ -14247,16 +14600,18 @@ void FUN_00b55460(undefined4 *param_1)
 
 
 
-// 00b554a0  FUN_00b554a0
+// 00b554a0  Pool_AllocSlot12
 
-int FUN_00b554a0(void)
+/* AI name (med): allocates next 0xc-byte slot */
+
+int Pool_AllocSlot12(void)
 
 {
   int iVar1;
   int *in_ECX;
   
   if (in_ECX[1] == (in_ECX[2] & 0x3fffffffU)) {
-    FUN_00a4dc60();
+    Buffer_GrowDoubleCopy();
   }
   iVar1 = in_ECX[1];
   in_ECX[1] = iVar1 + 1;
@@ -14275,7 +14630,7 @@ void hkPoweredChainMapper::vf00(byte param_1)
   hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x2a);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 4),0x2a);
   }
   return;
 }
@@ -14283,6 +14638,8 @@ void hkPoweredChainMapper::vf00(byte param_1)
 
 
 // 00b558a0  FUN_00b558a0
+
+/* AI guess (low): Obj_EnsureWorldInfo - creates world info once then runs update helpers */
 
 void FUN_00b558a0(void)
 
@@ -14293,21 +14650,23 @@ void FUN_00b558a0(void)
   
   if (*(int *)(in_ECX + 8) == 0) {
     TlsGetValue(DAT_0195b754);
-    iVar1 = FUN_00a49c70(0xd0,0x13);
+    iVar1 = Alloc_FreeSized(0xd0,0x13);
     *(undefined2 *)(iVar1 + 4) = 0xd0;
     uVar2 = hkWorldCinfo::ctor_dtor();
     *(undefined4 *)(in_ECX + 8) = uVar2;
   }
-  FUN_00aa5040(*(undefined4 *)(in_ECX + 8));
-  FUN_00aa6260(in_ECX + 0xc);
+  Anim_SaveStateSnapshot(*(undefined4 *)(in_ECX + 8));
+  Physics_AddSystem(in_ECX + 0xc);
   return;
 }
 
 
 
-// 00b55900  FUN_00b55900
+// 00b55900  Physics_CreateWorldFilter
 
-int FUN_00b55900(char param_1)
+/* AI name (med): Creates hkWorld shape filter and registers entries */
+
+int Physics_CreateWorldFilter(char param_1)
 
 {
   int iVar1;
@@ -14319,13 +14678,13 @@ int FUN_00b55900(char param_1)
   hkWorldCinfo::ctor_dtor();
   if (*(int *)(in_ECX + 8) == 0) {
     TlsGetValue(DAT_0195b754);
-    iVar1 = FUN_00a49c70(800,0x2d);
+    iVar1 = Alloc_FreeSized(800,0x2d);
     *(undefined2 *)(iVar1 + 4) = 800;
     puVar2 = local_e0;
   }
   else {
     TlsGetValue(DAT_0195b754);
-    iVar1 = FUN_00a49c70(800,0x2d);
+    iVar1 = Alloc_FreeSized(800,0x2d);
     *(undefined2 *)(iVar1 + 4) = 800;
     puVar2 = *(undefined1 **)(in_ECX + 8);
   }
@@ -14336,12 +14695,12 @@ int FUN_00b55900(char param_1)
   iVar3 = 0;
   if (0 < *(int *)(in_ECX + 0x10)) {
     do {
-      FUN_00aa9e70(*(undefined4 *)(*(int *)(in_ECX + 0xc) + iVar3 * 4));
+      Obj_ClearSubsystemLists(*(undefined4 *)(*(int *)(in_ECX + 0xc) + iVar3 * 4));
       iVar3 = iVar3 + 1;
     } while (iVar3 < *(int *)(in_ECX + 0x10));
   }
   if ((*(int *)(in_ECX + 8) != 0) && (*(int *)(*(int *)(in_ECX + 8) + 0x54) != 0)) {
-    FUN_00aa98b0(0,1);
+    World_UpdateFilterTree(0,1);
   }
   return iVar1;
 }
@@ -14349,6 +14708,8 @@ int FUN_00b55900(char param_1)
 
 
 // 00b55a60  FUN_00b55a60
+
+/* AI guess (low): List_FindFirstMatching - Returns first list entry passing predicate */
 
 undefined4 FUN_00b55a60(undefined4 param_1)
 
@@ -14361,7 +14722,7 @@ undefined4 FUN_00b55a60(undefined4 param_1)
   if (0 < *(int *)(in_ECX + 0x10)) {
     do {
       iVar1 = *(int *)(*(int *)(*(int *)(in_ECX + 0xc) + iVar2 * 4) + 0x38);
-      if ((iVar1 != 0) && (iVar1 = FUN_00a4deb0(iVar1,param_1), iVar1 == 0)) {
+      if ((iVar1 != 0) && (iVar1 = String_CompareIgnoreCase(iVar1,param_1), iVar1 == 0)) {
         return *(undefined4 *)(*(int *)(in_ECX + 0xc) + iVar2 * 4);
       }
       iVar2 = iVar2 + 1;
@@ -14403,7 +14764,7 @@ void hkBaseObject::ctor_dtor(void)
   iVar2 = in_ECX[5];
   if (-1 < iVar2) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],iVar2 * 4,0x15);
+    Pool_FreeBlock(in_ECX[3],iVar2 * 4,0x15);
   }
   *in_ECX = vftable;
   return;
@@ -14421,7 +14782,7 @@ void hkPhysicsData::vf00(byte param_1)
   hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0xc);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 4),0xc);
   }
   return;
 }
@@ -14483,7 +14844,7 @@ void hkEntityListener::vf00(byte param_1)
   
   *in_ECX = vftable;
   if ((param_1 & 1) != 0) {
-    thunk_FUN_00401f40();
+    Wrap_FreeWithAllocator();
   }
   return;
 }
@@ -14615,9 +14976,11 @@ undefined4 hkPairwiseCollisionFilter::vf02(void)
 
 
 
-// 00b56740  FUN_00b56740
+// 00b56740  Havok_ShapeFilter_Init
 
-undefined4 FUN_00b56740(void)
+/* AI name (med): Initialises Havok shape collection filter */
+
+undefined4 Havok_ShapeFilter_Init(void)
 
 {
   undefined4 local_50;
@@ -14689,7 +15052,7 @@ void hkBaseObject::ctor_dtor(void)
   iVar5 = in_ECX[0xf];
   if (-1 < iVar5) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[0xd],iVar5 * 8,0x15);
+    Pool_FreeBlock(in_ECX[0xd],iVar5 * 8,0x15);
   }
   *puVar1 = hkEntityListener::vftable;
   in_ECX[5] = hkRayCollidableFilter::vftable;
@@ -14702,9 +15065,11 @@ void hkBaseObject::ctor_dtor(void)
 
 
 
-// 00b569a0  FUN_00b569a0
+// 00b569a0  Vector_PushBackPair8Byte
 
-void FUN_00b569a0(undefined4 *param_1)
+/* AI name (med): appends two-dword pair to vector, grows when full */
+
+void Vector_PushBackPair8Byte(undefined4 *param_1)
 
 {
   int iVar1;
@@ -14712,7 +15077,7 @@ void FUN_00b569a0(undefined4 *param_1)
   int *in_ECX;
   
   if (in_ECX[1] == (in_ECX[2] & 0x3fffffffU)) {
-    FUN_00a4dc60();
+    Buffer_GrowDoubleCopy();
   }
   iVar1 = in_ECX[1];
   iVar2 = *in_ECX;
@@ -14817,7 +15182,7 @@ void hkPairwiseCollisionFilter::vf00(byte param_1)
   hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
   }
   return;
 }
@@ -14875,9 +15240,11 @@ void hkMouseSpringAction::ctor_dtor(undefined4 param_1)
 
 
 
-// 00b56cd0  FUN_00b56cd0
+// 00b56cd0  Obj_UpdateCachedVec3
 
-void FUN_00b56cd0(float *param_1)
+/* AI name (med): compares three floats to cached values, updates on change */
+
+void Obj_UpdateCachedVec3(float *param_1)
 
 {
   byte bVar1;
@@ -14940,7 +15307,7 @@ int hkMouseSpringAction::vf06(undefined4 *param_1,int param_2)
   
   if ((param_1[1] == 1) && (*(int *)(param_2 + 4) == 0)) {
     TlsGetValue(DAT_0195b754);
-    iVar1 = FUN_00a49c70(0x50,0x27);
+    iVar1 = Alloc_FreeSized(0x50,0x27);
     *(undefined2 *)(iVar1 + 4) = 0x50;
     iVar1 = ctor_dtor(*(undefined4 *)*param_1);
     *(undefined4 *)(iVar1 + 0x20) = *(undefined4 *)(in_ECX + 0x20);
@@ -15023,7 +15390,7 @@ void hkMouseSpringAction::vf02(int param_1)
   undefined1 auStack_44 [64];
   
   iVar3 = *(int *)(in_ECX + 0x18);
-  FUN_00b3bfa0(iVar3 + 0xb0,in_ECX + 0x20);
+  Mat34_TransformPoint(iVar3 + 0xb0,in_ECX + 0x20);
   local_120 = local_110 - *(float *)(in_ECX + 0x30);
   local_11c = local_10c - *(float *)(in_ECX + 0x34);
   local_118 = local_108 - *(float *)(in_ECX + 0x38);
@@ -15050,8 +15417,8 @@ void hkMouseSpringAction::vf02(int param_1)
   fStack_dc = fStack_17c;
   FUN_00b41d70(auStack_d4,auStack_74);
   FUN_00b41d70(auStack_a4,auStack_d4);
-  FUN_00b41b90(auStack_44);
-  iVar7 = FUN_00b417e0(0x33d6bf95);
+  Mat3x4_Subtract(auStack_44);
+  iVar7 = Math_InvertMatrix4x4(0x33d6bf95);
   if (iVar7 == 0) {
     fStack_17c = *(float *)(in_ECX + 0x4c);
     fStack_164 = fStack_17c * *(float *)(iVar3 + 0x180);
@@ -15082,7 +15449,7 @@ void hkMouseSpringAction::vf02(int param_1)
     fVar5 = local_178 * local_178;
     fVar2 = fStack_17c * fStack_17c;
     fVar4 = fStack_174 * fStack_174;
-    fVar8 = (float10)FUN_00aa3900();
+    fVar8 = (float10)Math_ReciprocalOrZero();
     fVar6 = *(float *)(param_1 + 8) * (float)fVar8 * *(float *)(in_ECX + 0x48);
     if (fVar6 * fVar6 < fVar4 + fVar5 + fVar2) {
       fVar8 = (float10)_CIsqrt();
@@ -15110,7 +15477,7 @@ void hkMouseSpringAction::vf00(byte param_1)
   hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x27);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 4),0x27);
   }
   return;
 }
@@ -15118,6 +15485,8 @@ void hkMouseSpringAction::vf00(byte param_1)
 
 
 // 00b57340  FUN_00b57340
+
+/* AI guess (low): Wrap_ForwardToSubobject58 - Calls helper then forwards to vtable slot 0x58 */
 
 void FUN_00b57340(undefined4 param_1,undefined4 param_2)
 
@@ -15176,7 +15545,7 @@ int hkMotorAction::vf06(undefined4 *param_1,int param_2)
   
   if ((param_1[1] == 1) && (*(int *)(param_2 + 4) == 0)) {
     TlsGetValue(DAT_0195b754);
-    iVar1 = FUN_00a49c70(0x40,0x27);
+    iVar1 = Alloc_FreeSized(0x40,0x27);
     *(undefined2 *)(iVar1 + 4) = 0x40;
     iVar1 = ctor_dtor(*(undefined4 *)*param_1,in_ECX + 0x20,*(undefined4 *)(in_ECX + 0x30),
                       *(undefined4 *)(in_ECX + 0x34));
@@ -15241,7 +15610,7 @@ void hkMotorAction::vf00(byte param_1)
   hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x27);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 4),0x27);
   }
   return;
 }
@@ -15541,9 +15910,11 @@ undefined4 hkGroupCollisionFilter::vf01(undefined4 param_1,int param_2,int param
 
 
 
-// 00b57a70  FUN_00b57a70
+// 00b57a70  Havok_CreateShapeFilter
 
-undefined4 FUN_00b57a70(void)
+/* AI name (high): Constructs hkShapeCollectionFilter object */
+
+undefined4 Havok_CreateShapeFilter(void)
 
 {
   undefined4 local_d0;
@@ -15631,7 +16002,7 @@ void hkGroupCollisionFilter::vf00(byte param_1)
   hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
   }
   return;
 }
@@ -15760,6 +16131,8 @@ void hkDisableEntityCollisionFilter::vf02(int param_1)
 
 // 00b57d70  FUN_00b57d70
 
+/* AI guess (low): Set_AddUniqueAndCheck - Adds handle to set if absent, sets result flag */
+
 void FUN_00b57d70(undefined1 *param_1,int param_2)
 
 {
@@ -15783,7 +16156,7 @@ LAB_00b57d7c:
     } while (iVar1 < *(int *)(in_ECX + 0x38));
   }
   if (*(uint *)(in_ECX + 0x38) == (*(uint *)(in_ECX + 0x3c) & 0x3fffffff)) {
-    FUN_00a4dc60((int *)(in_ECX + 0x34),4);
+    Buffer_GrowDoubleCopy((int *)(in_ECX + 0x34),4);
   }
   *(int *)(*(int *)(in_ECX + 0x34) + *(int *)(in_ECX + 0x38) * 4) = param_2;
   *(int *)(in_ECX + 0x38) = *(int *)(in_ECX + 0x38) + 1;
@@ -15795,14 +16168,14 @@ LAB_00b57d7c:
       iVar1 = iVar1 + 1;
       piVar2 = piVar2 + 1;
       if ((int)(uint)*(ushort *)(param_2 + 0x1e4) <= iVar1) {
-        FUN_00ac2680(iVar3);
+        Vec_InsertPtrSlot(iVar3);
         *param_1 = 1;
         return;
       }
     }
     if (-1 < iVar1) goto LAB_00b57e0f;
   }
-  FUN_00ac2680(iVar3);
+  Vec_InsertPtrSlot(iVar3);
 LAB_00b57e0f:
   *param_1 = 1;
   return;
@@ -15810,9 +16183,11 @@ LAB_00b57e0f:
 
 
 
-// 00b57e40  FUN_00b57e40
+// 00b57e40  hkShapeCollectionFilter_Make
 
-undefined4 FUN_00b57e40(void)
+/* AI name (high): Havok shape collection filter constructor call */
+
+undefined4 hkShapeCollectionFilter_Make(void)
 
 {
   undefined4 local_50;
@@ -15868,7 +16243,7 @@ void hkBaseObject::ctor_dtor(void)
   iVar5 = in_ECX[0xf];
   if (-1 < iVar5) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[0xd],iVar5 * 4,0x15);
+    Pool_FreeBlock(in_ECX[0xd],iVar5 * 4,0x15);
   }
   *puVar1 = hkEntityListener::vftable;
   in_ECX[5] = hkRayCollidableFilter::vftable;
@@ -15974,7 +16349,7 @@ void hkDisableEntityCollisionFilter::vf00(byte param_1)
   hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
   }
   return;
 }
@@ -16015,7 +16390,7 @@ int hkDashpotAction::vf06(int *param_1,int param_2)
   
   if ((param_1[1] == 2) && (*(int *)(param_2 + 4) == 0)) {
     TlsGetValue(DAT_0195b754);
-    iVar1 = FUN_00a49c70(0x60,0x27);
+    iVar1 = Alloc_FreeSized(0x60,0x27);
     *(undefined2 *)(iVar1 + 4) = 0x60;
     iVar1 = ctor_dtor(*(undefined4 *)*param_1,((undefined4 *)*param_1)[1],
                       *(undefined4 *)(in_ECX + 0x10));
@@ -16088,8 +16463,8 @@ void hkDashpotAction::vf02(int param_1)
   iVar10 = *(int *)(in_ECX + 0x18);
   fVar13 = *(float *)(param_1 + 8) * 151.0;
   iVar11 = *(int *)(in_ECX + 0x1c);
-  FUN_00b3bfa0(iVar10 + 0xb0,in_ECX + 0x20);
-  FUN_00b3bfa0(iVar11 + 0xb0,in_ECX + 0x30);
+  Mat34_TransformPoint(iVar10 + 0xb0,in_ECX + 0x20);
+  Mat34_TransformPoint(iVar11 + 0xb0,in_ECX + 0x30);
   pfVar16 = (float *)(in_ECX + 0x50);
   fVar1 = *(float *)(iVar10 + 0x180);
   fVar2 = *(float *)(iVar11 + 0x180);
@@ -16142,7 +16517,7 @@ void hkDashpotAction::vf00(byte param_1)
   hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x27);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 4),0x27);
   }
   return;
 }
@@ -16178,7 +16553,7 @@ void hkConstraintListener::vf00(byte param_1)
   
   *in_ECX = vftable;
   if ((param_1 & 1) != 0) {
-    thunk_FUN_00401f40();
+    Wrap_FreeWithAllocator();
   }
   return;
 }
@@ -16371,6 +16746,8 @@ void hkConstrainedSystemFilter::vf02(void)
 
 // 00b58790  FUN_00b58790
 
+/* AI guess (low): Wrap_MakeShapeFilter - Constructs shape collection filter, returns result */
+
 undefined4 FUN_00b58790(void)
 
 {
@@ -16472,7 +16849,7 @@ void hkConstrainedSystemFilter::vf00(byte param_1)
   hkConstraintListener::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
   }
   return;
 }
@@ -16509,7 +16886,7 @@ int hkAngularDashpotAction::vf06(int *param_1,int param_2)
   
   if ((param_1[1] == 2) && (*(int *)(param_2 + 4) == 0)) {
     TlsGetValue(DAT_0195b754);
-    iVar1 = FUN_00a49c70(0x40,0x27);
+    iVar1 = Alloc_FreeSized(0x40,0x27);
     *(undefined2 *)(iVar1 + 4) = 0x40;
     iVar1 = ctor_dtor(*(undefined4 *)*param_1,((undefined4 *)*param_1)[1],
                       *(undefined4 *)(in_ECX + 0x10));
@@ -16557,17 +16934,17 @@ void hkAngularDashpotAction::vf02(int param_1)
   fVar4 = *(float *)(param_1 + 8) * 200.0;
   iVar2 = *(int *)(in_ECX + 0x18);
   iVar3 = *(int *)(in_ECX + 0x1c);
-  FUN_0061bff0(iVar3 + 0x120,in_ECX + 0x20);
+  Quat_Multiply(iVar3 + 0x120,in_ECX + 0x20);
   local_40 = -local_20;
   local_3c = -local_1c;
   local_38 = -local_18;
   local_34 = local_14;
-  FUN_0061bff0(iVar2 + 0x120,&local_40);
+  Quat_Multiply(iVar2 + 0x120,&local_40);
   local_40 = *(float *)(iVar2 + 400) - *(float *)(iVar3 + 400);
   local_3c = *(float *)(iVar2 + 0x194) - *(float *)(iVar3 + 0x194);
   local_38 = *(float *)(iVar2 + 0x198) - *(float *)(iVar3 + 0x198);
   local_34 = *(float *)(iVar2 + 0x19c) - *(float *)(iVar3 + 0x19c);
-  fVar5 = (float10)FUN_0061c3b0();
+  fVar5 = (float10)Math_AngleFromCos();
   fVar1 = (float)fVar5;
   local_44 = 0.0;
   local_48 = 0.0;
@@ -16612,7 +16989,7 @@ void hkAngularDashpotAction::vf00(byte param_1)
   hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x27);
+    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 4),0x27);
   }
   return;
 }
@@ -16674,7 +17051,7 @@ void hkPhantomListener::vf00(byte param_1)
   
   *in_ECX = vftable;
   if ((param_1 & 1) != 0) {
-    thunk_FUN_00401f40();
+    Wrap_FreeWithAllocator();
   }
   return;
 }
@@ -16727,9 +17104,11 @@ void Havok::hk_00b58db0(int param_1,uint param_2,float *param_3)
 
 
 
-// 00b58f30  FUN_00b58f30
+// 00b58f30  Obj_CopyState13Dwords
 
-void FUN_00b58f30(undefined4 *param_1)
+/* AI name (med): copies thirteen dwords of state */
+
+void Obj_CopyState13Dwords(undefined4 *param_1)
 
 {
   undefined4 *in_ECX;
@@ -16754,6 +17133,8 @@ void FUN_00b58f30(undefined4 *param_1)
 
 // 00b58fb0  FUN_00b58fb0
 
+/* AI guess (low): Get_ComputedOffset30 - returns pointer offset computed from nested field */
+
 int FUN_00b58fb0(void)
 
 {
@@ -16765,6 +17146,8 @@ int FUN_00b58fb0(void)
 
 
 // 00b58fc0  FUN_00b58fc0
+
+/* AI guess (low): Obj_CallWithSummedFields - calls helper with sum of two float fields */
 
 void FUN_00b58fc0(undefined4 param_1)
 
@@ -16778,6 +17161,8 @@ void FUN_00b58fc0(undefined4 param_1)
 
 
 // 00b58ff0  FUN_00b58ff0
+
+/* AI guess (low): Get_PtrOffset10 - Returns object address plus 0x10 */
 
 int FUN_00b58ff0(void)
 
@@ -16806,6 +17191,8 @@ void Havok::hk_00b59000(undefined4 *param_1)
 
 
 // 00b59020  FUN_00b59020
+
+/* AI guess (low): Getter_Field30 - returns field +0x30 */
 
 undefined4 FUN_00b59020(void)
 
@@ -16885,7 +17272,7 @@ void Havok::hk_00b59160(float param_1)
   iVar3 = (int)param_1;
   FUN_00ac1810();
   if (*(int *)(in_ECX + 0x30) != 0) {
-    FUN_00ac1820();
+    Obj_DecrementRefAndRelease();
   }
   *(undefined4 *)(in_ECX + 0x10) = *(undefined4 *)((int)param_1 + 0x10);
   *(undefined4 *)(in_ECX + 0x14) = *(undefined4 *)((int)param_1 + 0x14);
@@ -16961,13 +17348,15 @@ void Havok::hk_00b59160(float param_1)
       piVar2 = piVar2 + 4;
     } while (iVar1 < iVar3);
   }
-  FUN_00ac1870(0x1300,in_ECX,0);
+  Vec_AddUnique(0x1300,in_ECX,0);
   return;
 }
 
 
 
 // 00b59380  FUN_00b59380
+
+/* AI guess (low): Class_AddRayHit - tests dot product and appends normalized hit vector */
 
 undefined2 FUN_00b59380(float param_1,int *param_2)
 
@@ -16985,11 +17374,11 @@ undefined2 FUN_00b59380(float param_1,int *param_2)
           *unaff_EDI * *pfVar3 + *(float *)(*param_2 + 4 + iVar2) * unaff_EDI[1];
   if ((0.01 < fVar1) && (fVar1 < param_1)) {
     if (param_2[1] == (param_2[2] & 0x3fffffffU)) {
-      FUN_00a4dc60(param_2,0x40);
+      Buffer_GrowDoubleCopy(param_2,0x40);
     }
     pfVar3 = (float *)(param_2[1] * 0x40 + *param_2);
     param_2[1] = param_2[1] + 1;
-    FUN_00b58f30(*param_2 + iVar2);
+    Obj_CopyState13Dwords(*param_2 + iVar2);
     fVar1 = -fVar1;
     *pfVar3 = *pfVar3 + fVar1 * *unaff_EDI;
     pfVar3[1] = fVar1 * unaff_EDI[1] + pfVar3[1];
@@ -17241,7 +17630,7 @@ void Havok::hk_00b59900(int param_1,float *param_2)
         piVar4 = *(int **)(*(char *)(iVar5 + 0x10) + iVar5 + 0x4c);
 LAB_00b59950:
         if (*piVar4 != 0x1300) goto code_r0x00b59958;
-        FUN_0060c720(local_58,0x1300);
+        Table_FindPairByKey(local_58,0x1300);
         iVar5 = *(int *)(in_ECX + 0x84);
         while (iVar5 = iVar5 + -1, -1 < iVar5) {
           if (*(int *)(*(int *)(in_ECX + 0x80) + iVar5 * 4) != 0) {
@@ -17376,6 +17765,8 @@ LAB_00b59e59:
 
 // 00b59e80  FUN_00b59e80
 
+/* AI guess (low): Obj_NotifyChildrenReverse - loops child array in reverse calling vtable slot 4 */
+
 void FUN_00b59e80(undefined4 param_1,undefined4 param_2)
 
 {
@@ -17391,9 +17782,11 @@ void FUN_00b59e80(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00b59ec0  FUN_00b59ec0
+// 00b59ec0  Obj_ForEachCallVtable8
 
-void FUN_00b59ec0(undefined4 param_1)
+/* AI name (med): loops children calling vtable slot eight */
+
+void Obj_ForEachCallVtable8(undefined4 param_1)
 
 {
   int iVar1;
@@ -17408,9 +17801,11 @@ void FUN_00b59ec0(undefined4 param_1)
 
 
 
-// 00b59ef0  FUN_00b59ef0
+// 00b59ef0  Obj_NotifyChildrenReverse
 
-void FUN_00b59ef0(undefined4 param_1)
+/* AI name (med): Iterates child array in reverse calling vtable 0xC */
+
+void Obj_NotifyChildrenReverse(undefined4 param_1)
 
 {
   int iVar1;
@@ -17433,7 +17828,7 @@ void Havok::hk_00b59f20(undefined4 param_1)
   int in_ECX;
   
   if (*(uint *)(in_ECX + 0x84) == (*(uint *)(in_ECX + 0x88) & 0x3fffffff)) {
-    FUN_00a4dc60((int *)(in_ECX + 0x80),4);
+    Buffer_GrowDoubleCopy((int *)(in_ECX + 0x80),4);
   }
   *(undefined4 *)(*(int *)(in_ECX + 0x80) + *(int *)(in_ECX + 0x84) * 4) = param_1;
   *(int *)(in_ECX + 0x84) = *(int *)(in_ECX + 0x84) + 1;
@@ -17892,26 +18287,26 @@ void hkBaseObject::ctor_dtor(void)
   }
   in_ECX[0x27] = 0;
   Havok::hk_00ac18d0(local_8,0x1300);
-  FUN_00ac1820();
+  Obj_DecrementRefAndRelease();
   iVar3 = in_ECX[0x28];
   if (-1 < iVar3) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[0x26],iVar3 * 4,0x15);
+    Pool_FreeBlock(in_ECX[0x26],iVar3 * 4,0x15);
   }
   iVar3 = in_ECX[0x25];
   if (-1 < iVar3) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[0x23],iVar3 * 4,0x15);
+    Pool_FreeBlock(in_ECX[0x23],iVar3 * 4,0x15);
   }
   iVar3 = in_ECX[0x22];
   if (-1 < iVar3) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[0x20],iVar3 * 4,0x15);
+    Pool_FreeBlock(in_ECX[0x20],iVar3 * 4,0x15);
   }
   uVar2 = in_ECX[0x1f];
   if (-1 < (int)uVar2) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[0x1d],(uVar2 & 0x3fffffff) * 0x30,0x15);
+    Pool_FreeBlock(in_ECX[0x1d],(uVar2 & 0x3fffffff) * 0x30,0x15);
   }
   in_ECX[3] = hkPhantomListener::vftable;
   *puVar1 = hkEntityListener::vftable;
@@ -18182,7 +18577,7 @@ void Havok::hk_00b5a910(int param_1,undefined4 param_2,int param_3,int param_4)
             fStack_88 = fVar4 * pfVar1[10] + pfVar1[8] * fStack_168 + pfVar1[9] * fVar3;
             uStack_84 = 0;
             (**(code **)(**(int **)*piVar8 + 0x1c))(&uStack_161,&fStack_a0,auStack_60);
-            FUN_00b70cf0(&fStack_1a0,&fStack_190,0xffffff00,0);
+            Group_ForEachChildCallAndLeave(&fStack_1a0,&fStack_190,0xffffff00,0);
             if (1.0 <= fStack_50) {
               iVar16 = (iStack_1d8 + -1) * 0x40;
               iVar9 = iVar16 + iStack_1dc;
@@ -18215,7 +18610,7 @@ void Havok::hk_00b5a910(int param_1,undefined4 param_2,int param_3,int param_4)
         if (iVar17 < (int)(uVar13 * 2)) {
           iVar17 = uVar13 * 2;
         }
-        FUN_00a4dbe0(&iStack_1dc,iVar17,0x40);
+        Buffer_ReallocWithCopy(&iStack_1dc,iVar17,0x40);
       }
       pvVar7 = TlsGetValue(DAT_0195b8f8);
       puVar10 = *(undefined4 **)((int)pvVar7 + 4);
@@ -18384,7 +18779,7 @@ void Havok::hk_00b5a910(int param_1,undefined4 param_2,int param_3,int param_4)
             (**(code **)(**(int **)(in_ECX[0x20] + iVar17 * 4) + 8))(puVar10);
           }
           if (in_ECX[0x1e] == (in_ECX[0x1f] & 0x3fffffffU)) {
-            FUN_00a4dc60(in_ECX + 0x1d,0x30);
+            Buffer_GrowDoubleCopy(in_ECX + 0x1d,0x30);
           }
           iVar17 = in_ECX[0x1e];
           in_ECX[0x1e] = iVar17 + 1;
@@ -18418,9 +18813,9 @@ void Havok::hk_00b5a910(int param_1,undefined4 param_2,int param_3,int param_4)
                   piVar14 = piVar14 + 1;
                 } while (iVar16 < in_ECX[0x24]);
               }
-              FUN_00ac2680(in_ECX + 2);
+              Vec_InsertPtrSlot(in_ECX + 2);
               if (in_ECX[0x24] == (in_ECX[0x25] & 0x3fffffffU)) {
-                FUN_00a4dc60(piVar8,4);
+                Buffer_GrowDoubleCopy(piVar8,4);
               }
               *(int *)(*piVar8 + in_ECX[0x24] * 4) = iVar17;
               in_ECX[0x24] = in_ECX[0x24] + 1;
@@ -18444,7 +18839,7 @@ LAB_00b5b6ca:
               }
               hk_00ac3f90(in_ECX + 3);
               if (in_ECX[0x27] == (in_ECX[0x28] & 0x3fffffffU)) {
-                FUN_00a4dc60(piVar8,4);
+                Buffer_GrowDoubleCopy(piVar8,4);
               }
               *(int *)(*piVar8 + in_ECX[0x27] * 4) = iVar17;
               in_ECX[0x27] = in_ECX[0x27] + 1;
@@ -18478,7 +18873,7 @@ LAB_00b5b75f:
       uVar13 = uStack_68;
       if (-1 < (int)uStack_68) {
         TlsGetValue(DAT_0195b754);
-        FUN_00a49ce0(iVar17,uVar13 << 4,0x15);
+        Pool_FreeBlock(iVar17,uVar13 << 4,0x15);
       }
       iVar17 = iStack_1d0;
       piVar8 = TlsGetValue(DAT_0195b754);
@@ -18489,7 +18884,7 @@ LAB_00b5b75f:
       uVar13 = uStack_1d4;
       if (-1 < (int)uStack_1d4) {
         TlsGetValue(DAT_0195b754);
-        FUN_00a49ce0(iStack_1dc,uVar13 << 6,0x15);
+        Pool_FreeBlock(iStack_1dc,uVar13 << 6,0x15);
       }
       local_1c4 = local_1c4 + 1;
     } while (1.1920929e-07 < local_1e0);
@@ -18545,7 +18940,7 @@ void hkAllCdPointCollector::ctor_dtor(int param_1)
   if (-1 < (int)puStack_1a4) {
     uVar2 = (uint)puStack_1a4 & 0x3fffffff;
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(uStack_1ac,uVar2 * 0x30,0x15);
+    Pool_FreeBlock(uStack_1ac,uVar2 * 0x30,0x15);
   }
   return;
 }
@@ -18670,7 +19065,7 @@ void Havok::hk_00b5ba00(float *param_1,undefined4 *param_2,undefined4 param_3)
     if ((int)(uVar8 * 2) <= iVar12) {
       iVar19 = iVar12;
     }
-    FUN_00a4dbe0(&local_d0,iVar19,0x40);
+    Buffer_ReallocWithCopy(&local_d0,iVar19,0x40);
   }
   uVar8 = in_ECX[0x19] + local_cc;
   pcStack_b0 = (char *)0x0;
@@ -18738,7 +19133,7 @@ void Havok::hk_00b5ba00(float *param_1,undefined4 *param_2,undefined4 param_3)
     if (iStack_14 < iVar19) {
       iVar13 = iVar19;
     }
-    FUN_00a4dbe0(&iStack_c0,iVar13,0x10);
+    Buffer_ReallocWithCopy(&iStack_c0,iVar13,0x10);
   }
   iVar19 = iStack_14;
   iStack_bc = iVar12;
@@ -18748,7 +19143,7 @@ void Havok::hk_00b5ba00(float *param_1,undefined4 *param_2,undefined4 param_3)
     if (iStack_14 < iVar12) {
       iVar13 = iVar12;
     }
-    FUN_00a4dbe0(&pcStack_b0,iVar13,0x10);
+    Buffer_ReallocWithCopy(&pcStack_b0,iVar13,0x10);
   }
   iVar12 = iStack_14;
   iStack_ac = iVar19;
@@ -18758,7 +19153,7 @@ void Havok::hk_00b5ba00(float *param_1,undefined4 *param_2,undefined4 param_3)
     if (iStack_14 < iVar19) {
       iVar13 = iVar19;
     }
-    FUN_00a4dbe0(&local_d0,iVar13,0x40);
+    Buffer_ReallocWithCopy(&local_d0,iVar13,0x40);
   }
   iVar19 = 0;
   if (0 < iStack_14) {
@@ -18901,7 +19296,7 @@ LAB_00b5c1c4:
   uVar8 = uStack_b8;
   if (-1 < (int)uStack_b8) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(iStack_c0,uVar8 << 4,0x15);
+    Pool_FreeBlock(iStack_c0,uVar8 << 4,0x15);
   }
   pcVar15 = pcStack_a4;
   piVar6 = TlsGetValue(DAT_0195b754);
@@ -18912,7 +19307,7 @@ LAB_00b5c1c4:
   uVar8 = uStack_a8;
   if (-1 < (int)uStack_a8) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(pcStack_b0,uVar8 << 4,0x15);
+    Pool_FreeBlock(pcStack_b0,uVar8 << 4,0x15);
   }
   iVar12 = local_c4;
   piVar6 = TlsGetValue(DAT_0195b754);
@@ -18923,16 +19318,18 @@ LAB_00b5c1c4:
   uVar8 = local_c8;
   if (-1 < (int)local_c8) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(local_d0,uVar8 << 6,0x15);
+    Pool_FreeBlock(local_d0,uVar8 << 6,0x15);
   }
   return;
 }
 
 
 
-// 00b5c2e0  FUN_00b5c2e0
+// 00b5c2e0  Perf_CheckRdtscSupport
 
-void FUN_00b5c2e0(float *param_1,undefined1 *param_2)
+/* AI name (med): Checks TtcheckSupport via rdtsc */
+
+void Perf_CheckRdtscSupport(float *param_1,undefined1 *param_2)
 
 {
   uint uVar1;
@@ -19033,7 +19430,7 @@ void FUN_00b5c2e0(float *param_1,undefined1 *param_2)
     if ((int)(uVar9 * 2) <= iVar11) {
       iVar8 = iVar11;
     }
-    FUN_00a4dbe0(&local_c0,iVar8,0x40);
+    Buffer_ReallocWithCopy(&local_c0,iVar8,0x40);
   }
   uVar9 = in_ECX[0x19] + local_bc;
   pcStack_b0 = (char *)0x0;
@@ -19056,7 +19453,7 @@ void FUN_00b5c2e0(float *param_1,undefined1 *param_2)
     if (iVar8 <= iVar11) {
       iVar8 = iVar11;
     }
-    FUN_00a4dbe0(&pcStack_b0,iVar8,0x10);
+    Buffer_ReallocWithCopy(&pcStack_b0,iVar8,0x10);
   }
   uStack_54 = 0;
   uStack_58 = 0;
@@ -19165,7 +19562,7 @@ LAB_00b5c821:
   uVar9 = uStack_a8;
   if (-1 < (int)uStack_a8) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(pcStack_b0,uVar9 << 4,0x15);
+    Pool_FreeBlock(pcStack_b0,uVar9 << 4,0x15);
   }
   iVar11 = local_b4;
   piVar7 = TlsGetValue(DAT_0195b754);
@@ -19176,7 +19573,7 @@ LAB_00b5c821:
   uVar9 = local_b8;
   if (-1 < (int)local_b8) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(local_c0,uVar9 << 6,0x15);
+    Pool_FreeBlock(local_c0,uVar9 << 6,0x15);
   }
   return;
 }
@@ -19437,7 +19834,7 @@ LAB_00b5cdf3:
             (**(code **)(**(int **)(*(int *)(in_ECX + 0x80) + iVar9 * 4) + 8))(puVar5);
           }
           if (*(uint *)(in_ECX + 0x78) == (*(uint *)(in_ECX + 0x7c) & 0x3fffffff)) {
-            FUN_00a4dc60((int *)(in_ECX + 0x74),0x30);
+            Buffer_GrowDoubleCopy((int *)(in_ECX + 0x74),0x30);
           }
           puVar12 = (undefined4 *)(*(int *)(in_ECX + 0x78) * 0x30 + *(int *)(in_ECX + 0x74));
           *(int *)(in_ECX + 0x78) = *(int *)(in_ECX + 0x78) + 1;
@@ -19493,7 +19890,7 @@ LAB_00b5cdf3:
         (**(code **)(**(int **)(*(int *)(in_ECX + 0x80) + iVar9 * 4) + 8))(puVar10);
       }
       if (*(uint *)(in_ECX + 0x78) == (*(uint *)(in_ECX + 0x7c) & 0x3fffffff)) {
-        FUN_00a4dc60((int *)(in_ECX + 0x74),0x30);
+        Buffer_GrowDoubleCopy((int *)(in_ECX + 0x74),0x30);
       }
       puVar5 = (undefined4 *)(*(int *)(in_ECX + 0x78) * 0x30 + *(int *)(in_ECX + 0x74));
       *(int *)(in_ECX + 0x78) = *(int *)(in_ECX + 0x78) + 1;
@@ -19570,9 +19967,9 @@ LAB_00b5d1db:
             piVar8 = piVar8 + 1;
           } while (iVar6 < *(int *)(in_ECX + 0x90));
         }
-        FUN_00ac2680(in_ECX + 8);
+        Vec_InsertPtrSlot(in_ECX + 8);
         if (*(uint *)(in_ECX + 0x90) == (*(uint *)(in_ECX + 0x94) & 0x3fffffff)) {
-          FUN_00a4dc60(piVar3,4);
+          Buffer_GrowDoubleCopy(piVar3,4);
         }
         *(int *)(*piVar3 + *(int *)(in_ECX + 0x90) * 4) = iVar11;
         *(int *)(in_ECX + 0x90) = *(int *)(in_ECX + 0x90) + 1;
@@ -19596,7 +19993,7 @@ LAB_00b5d274:
         }
         Havok::hk_00ac3f90(in_ECX + 0xc);
         if (*(uint *)(in_ECX + 0x9c) == (*(uint *)(in_ECX + 0xa0) & 0x3fffffff)) {
-          FUN_00a4dc60(piVar3,4);
+          Buffer_GrowDoubleCopy(piVar3,4);
         }
         *(int *)(*piVar3 + *(int *)(in_ECX + 0x9c) * 4) = iVar11;
         *(int *)(in_ECX + 0x9c) = *(int *)(in_ECX + 0x9c) + 1;
@@ -19613,7 +20010,7 @@ LAB_00b5d2e5:
   }
   if (-1 < (int)(uVar2 | 0x80000000)) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(param_1,(uVar2 & 0x3fffffff) * 0x30,0x15);
+    Pool_FreeBlock(param_1,(uVar2 & 0x3fffffff) * 0x30,0x15);
   }
   return;
 code_r0x00b5d141:
@@ -19659,14 +20056,14 @@ void hkCdPointCollector::ctor_dtor(undefined4 param_1,undefined4 param_2)
   if (-1 < (int)local_338) {
     uVar1 = local_338 & 0x3fffffff;
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(local_340,uVar1 * 0x30,0x15);
+    Pool_FreeBlock(local_340,uVar1 * 0x30,0x15);
   }
   local_350 = vftable;
   local_1b0 = hkAllCdPointCollector::vftable;
   if (-1 < (int)local_198) {
     uVar1 = local_198 & 0x3fffffff;
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(local_1a0,uVar1 * 0x30,0x15);
+    Pool_FreeBlock(local_1a0,uVar1 * 0x30,0x15);
   }
   return;
 }
@@ -19696,7 +20093,7 @@ void hkAllCdPointCollector::ctor_dtor(undefined4 param_1,undefined4 param_2)
   if (-1 < (int)local_198) {
     uVar1 = local_198 & 0x3fffffff;
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(local_1a0,uVar1 * 0x30,0x15);
+    Pool_FreeBlock(local_1a0,uVar1 * 0x30,0x15);
   }
   return;
 }
@@ -19759,16 +20156,18 @@ float10 Havok::hk_00b5d530(int param_1,int param_2)
 
 
 
-// 00b5d8a0  FUN_00b5d8a0
+// 00b5d8a0  Pool_AllocElem64
 
-int FUN_00b5d8a0(void)
+/* AI name (med): takes next 0x40-byte element from pool */
+
+int Pool_AllocElem64(void)
 
 {
   int iVar1;
   int *in_ECX;
   
   if (in_ECX[1] == (in_ECX[2] & 0x3fffffffU)) {
-    FUN_00a4dc60();
+    Buffer_GrowDoubleCopy();
   }
   iVar1 = in_ECX[1];
   in_ECX[1] = iVar1 + 1;
@@ -19777,9 +20176,11 @@ int FUN_00b5d8a0(void)
 
 
 
-// 00b5da60  FUN_00b5da60
+// 00b5da60  Vector_PushBack48Byte
 
-void FUN_00b5da60(undefined4 *param_1)
+/* AI name (med): appends 48-byte entry to vector, grows if full */
+
+void Vector_PushBack48Byte(undefined4 *param_1)
 
 {
   int iVar1;
@@ -19787,7 +20188,7 @@ void FUN_00b5da60(undefined4 *param_1)
   int *in_ECX;
   
   if (in_ECX[1] == (in_ECX[2] & 0x3fffffffU)) {
-    FUN_00a4dc60();
+    Buffer_GrowDoubleCopy();
   }
   iVar1 = in_ECX[1];
   in_ECX[1] = iVar1 + 1;
@@ -19809,15 +20210,17 @@ void FUN_00b5da60(undefined4 *param_1)
 
 
 
-// 00b5dae0  FUN_00b5dae0
+// 00b5dae0  Vec_PushBackDwordB
 
-void FUN_00b5dae0(undefined4 *param_1)
+/* AI name (med): Appends dword element to array */
+
+void Vec_PushBackDwordB(undefined4 *param_1)
 
 {
   int *in_ECX;
   
   if (in_ECX[1] == (in_ECX[2] & 0x3fffffffU)) {
-    FUN_00a4dc60();
+    Buffer_GrowDoubleCopy();
   }
   *(undefined4 *)(*in_ECX + in_ECX[1] * 4) = *param_1;
   in_ECX[1] = in_ECX[1] + 1;
@@ -19828,6 +20231,8 @@ void FUN_00b5dae0(undefined4 *param_1)
 
 // 00b5dd70  FUN_00b5dd70
 
+/* AI guess (low): Array64_FreeIfSet - frees array if allocated */
+
 void FUN_00b5dd70(void)
 
 {
@@ -19837,7 +20242,7 @@ void FUN_00b5dd70(void)
   iVar1 = in_ECX[2];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(*in_ECX,iVar1 << 6,0x15);
+    Pool_FreeBlock(*in_ECX,iVar1 << 6,0x15);
   }
   return;
 }
@@ -19845,6 +20250,8 @@ void FUN_00b5dd70(void)
 
 
 // 00b5ddd0  FUN_00b5ddd0
+
+/* AI guess (low): Obj_FreeTlsBlock16 - TLS lookup then frees 16-byte blocks */
 
 void FUN_00b5ddd0(void)
 
@@ -19855,16 +20262,18 @@ void FUN_00b5ddd0(void)
   iVar1 = in_ECX[2];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(*in_ECX,iVar1 << 4,0x15);
+    Pool_FreeBlock(*in_ECX,iVar1 << 4,0x15);
   }
   return;
 }
 
 
 
-// 00b5de40  FUN_00b5de40
+// 00b5de40  Obj_FreeStorage0x40
 
-void FUN_00b5de40(void)
+/* AI name (med): Frees storage of 0x40-byte element blocks */
+
+void Obj_FreeStorage0x40(void)
 
 {
   int iVar1;
@@ -19873,16 +20282,18 @@ void FUN_00b5de40(void)
   iVar1 = in_ECX[2];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(*in_ECX,iVar1 << 6,0x15);
+    Pool_FreeBlock(*in_ECX,iVar1 << 6,0x15);
   }
   return;
 }
 
 
 
-// 00b5de70  FUN_00b5de70
+// 00b5de70  Pool_FreeBlock0x10Alt
 
-void FUN_00b5de70(void)
+/* AI name (med): TLS lookup then frees 16-byte stride block */
+
+void Pool_FreeBlock0x10Alt(void)
 
 {
   int iVar1;
@@ -19891,22 +20302,24 @@ void FUN_00b5de70(void)
   iVar1 = in_ECX[2];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(*in_ECX,iVar1 << 4,0x15);
+    Pool_FreeBlock(*in_ECX,iVar1 << 4,0x15);
   }
   return;
 }
 
 
 
-// 00b5dea0  FUN_00b5dea0
+// 00b5dea0  Vec_SetSize
 
-void FUN_00b5dea0(int param_1)
+/* AI name (med): Sets size, reserves capacity if needed */
+
+void Vec_SetSize(int param_1)
 
 {
   int in_ECX;
   
   if ((int)(*(uint *)(in_ECX + 8) & 0x3fffffff) < param_1) {
-    FUN_00a4dbe0();
+    Buffer_ReallocWithCopy();
   }
   *(int *)(in_ECX + 4) = param_1;
   return;

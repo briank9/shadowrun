@@ -1,0 +1,301 @@
+address	name	confidence	reason
+00404ec0	Sync_CriticalSectionCountLoop	low	Enter/leave critical section around counter loop, no clear purpose
+00407c70	Stub_ReturnTrue_00407c70	low	Returns constant 1, no callees
+00407d10	Stub_Noop_00407d10	low	Empty body, immediate return
+00407db0	Stub_ReturnTrue_00407db0	low	Returns constant 1, no callees
+00407ef0	Stub_ReturnTrue_00407ef0	low	Returns constant 1, no callees
+004113f0	List_RelinkNodeToFront	med	Doubly linked list node relink, head pointer in ECX
+00415ac0	Xui_CheckListClassId	med	Xui class lookup with string XuiList
+00419eb0	Class_ReleaseRefAndFree	med	InterlockedDecrement refcount then conditional free
+0041ab10	Settings_CreateXboxButtons	med	Allocates CSettings_Control_Xbox_Buttons object
+0041d080	Xui_CheckSceneClassId	med	Xui class lookup with string XuiScene
+0041db40	Settings_SetXboxConfigPath	high	Builds Settings_Control_Xbox.xur path string
+0041e1d0	Xui_CheckSceneClassId2	med	Xui class lookup with string XuiScene, second variant
+0041ea60	Match_SetLoadingScenePath	high	Builds MatchLoading.xur path string
+004277e0	Timer_ResetRoundTimer	med	Calls with string round_timer
+00429bd0	Xui_QueryPairValues	low	Calls helper then copies two out values
+00437ff0	Struct_ClearAndSetPair	med	Helper call, memset, stores two dwords
+0043ca30	Class_CommitAndSetFlag	low	Calls member helper, sets out flag to 1
+0043d6b0	Util_InitAndQuery	low	Two helper calls, no clear purpose
+0043eef0	Struct_ClearAndSetByte	med	Helper call, memset, stores byte at +4
+004410b0	Struct_ClearAndSetDword	med	Helper call, memset, stores dword
+00441300	Util_GetQueryValue	low	Helper calls then returns local value
+004503c0	Struct_ClearAndSetDword2	med	Helper call, memset, stores dword
+00451b30	Unk_TryStagedInit	low	Chain of three helpers with early exits
+0045c900	Task_RunAndWaitFlag	med	Runs worker callback then spins until flag set
+0045cbf0	Class_ForwardVtbl08	low	Virtual call result forwarded to helper
+0045d150	Struct_ClearAndSetPtr	med	Helper call, memset, stores pointer
+00466dc0	Str_IsBlankWide	high	Skips space and tab, tests for null terminator
+00469bd0	Refstr_FindNullIndex	low	Loops refcounted strings until null entry found
+0046a070	Parse_Matrix16FromString	med	swscanf of 11 or 16 floats, transform update
+0046ec00	Tree_IteratorNext	med	Tree in-order successor walk with sentinel flag
+00471380	Wrap_VCall1C_Arg4	low	Virtual call slot 0x1C with constant 4
+00471c30	Class_ResetStatusM14	low	Virtual call then sets status to -0x14
+00472900	Log_PrintFormatted	high	Format string %d:%d:%s: %s, debug log output
+004749c0	Url_SplitHostAndPath	med	Parses http:// prefix and host colon split
+004768d0	Array_RemoveAtShift	med	Refcounted array element removal with shift
+0047fff0	Session_CreateShadowrun	high	Creates session named Shadowrun
+004811e0	Stub_ReturnZero_004811e0	low	Returns constant 0, no callees
+004827d0	Util_MaybeCallSub_004822b0	low	Conditional call to helper on flag
+00484af0	Tree_IteratorNextB	med	Tree successor walk with different flag offset
+00485100	Tree_FindKeyPair	med	Binary tree lower-bound search by two keys
+00489080	Pool_TryAcquireSlot	med	InterlockedCompareExchange on slot table entry
+0048e5b0	Class_ResetFlags	low	Zeroes three fields in object
+00492cb0	Wrap_ForwardCall492bb0	low	Forwards seven args to FUN_00492bb0
+0049d0c0	List_InitSentinel	med	Allocates sentinel node, sets self links
+004a47c0	Wrap_ForwardTwoArgs_004a37b0	low	Forwards two args to FUN_004a37b0
+004b5380	Pool_AcquireLoop	low	Loops acquiring pool slots, releases on exit
+004b56c0	Class_CloseAndFree	med	Ordinal_5017 call on member then conditional free
+004b57a0	Class_ReleaseHandleMember	med	Frees member pointer if nonzero
+004bf5e0	Rig_FindAppropriate	high	String Didn't find appropriate rig, searches rig table
+004d1ef0	Vec_ResizeElements34	med	Resizes 0x34-byte element vector with ctor iterator
+004d2030	Vec_ReserveElements34	med	Grows 0x34-byte element vector, copies old items
+004d4900	Wrap_ForwardStop_004d3b30	low	Forwards to FUN_004d3b30, no args
+004d9390	Voice_CreateXHVEngine	high	XHVCreateEngine call with failure log
+004dc290	Tree_RelinkNode	med	Tree node relink with flag at offset 0x15
+004e05d0	Class_InitAllocField	low	Allocates object and stores pointer
+004e9570	Wrap_ForwardNoArgs_004e9150	low	Forwards call to FUN_004e9150
+004eaa20	Class_GetFieldPtr	low	Returns pointer built from argument
+004ec570	Class_ResetThreeParts	low	Three helper calls on object parts
+004ee7c0	Class_CopyFromPtr	low	Allocates then copies pointer value
+004f4470	Unk_ClearField	low	Clears one field, no callees
+005008d0	Unk_ProcessFloatInput	low	Passes float input to FUN_004fd420
+00509fa0	Class_SetFromParam	low	Forwards int param to FUN_004f7a30
+0050e8e0	Stub_ReturnFalse	low	Returns constant 0 byte
+0051b5e0	Class_InitAlloc_0051b5e0	low	Allocation constructor, no other clues
+0051bff0	Struct_CopyTriple	low	Copies three dwords between pointers
+00543320	Unk_ResetGlobalFlag	low	Clears global DAT_012799ac
+005462c0	Class_AcquireLocked	med	Critical section, refcount and allocation
+00548490	Class_FreeHeapMember	low	Frees member pointer via FUN_00466680
+00553f60	Wrap_ForwardNoArgs_00552ce0	low	Forwards to FUN_00552ce0
+0057edd0	Fp_SaveStateAndInit	med	FPStateSaver with six init calls
+00586e20	Wrap_ForwardNoArgs_005861a0	low	Forwards to FUN_005861a0
+0058d4a0	Struct_CopyWithOffset	low	Copies three fields with offset
+00594d20	Unk_DispatchFour	low	Calls four subsystem helpers
+005951c0	Tls_GetSlotAndCall	med	TlsGetValue then helper call
+00598600	Stub_ReturnZero_00598600	low	Returns zero, no callees
+0059b960	Class_ProcessAndRelease	low	Many calls with refcount release
+005a3130	Class_ProcessWithTriple	low	Helper triple pattern then FUN_005a42c0
+005ae190	Wrap_ForwardThreeArgs_005ad6f0	low	Forwards three args to FUN_005ad6f0
+005c2ab0	Class_ProcessDispatch	low	Triple helper pattern then FUN_004e9f90
+005c3020	Wrap_ForwardThreeArgs_005c27e0	low	Forwards three args to FUN_005c27e0
+005c5260	Wrap_ForwardOneArg_005c3910	low	Forwards one arg to FUN_005c3910
+005c8520	Class_ReleaseRefAndCleanup	med	Releases refcount, calls cleanup helper
+005cac20	Sync_LockedCallUnderCS	med	Critical section around FUN_00488ca0 call
+005ce9d0	Unk_ClearBitfield	low	Clears bits in uint field
+005cfe00	Unk_ConvertDoubleCall	low	Passes double to FUN_005bf2d0
+005cfe80	Class_SetFloatField	low	Stores float into struct field
+005d8aa0	Unk_GetFlagByte	low	Returns byte flag from struct
+005d8c20	Parse_Ints14FromString	med	swscanf of 14 ints from string
+005daab0	Wrap_Forward_521ab0	low	Forwards to FUN_00521ab0
+005daad0	Unk_ComputeWithFloatArr	low	Float compute calls FUN_00598270 and FUN_005efc80
+005dafd0	Wrap_Forward_522930	low	Forwards to FUN_00522930
+005eab80	Lookup_FindIndexInTable	low	Searches global table DAT_01279d80
+005ec640	Wrap_Forward_5926c0	low	Forwards to FUN_005926c0
+005efc30	Struct_CopyGlobalPair	low	Copies two dwords from global pair
+005f7760	Unk_ClearFieldsB	low	Single-argument store, no callees
+005f8860	Vec_InsertElementsAt	med	Length check, memmove insert of elements
+005f9470	Unk_AbsComputation	low	Abs-based math, no clear purpose
+005f9bf0	Vec_ConstructElements	low	Iterator constructs elements via FUN_005e86f0
+00603520	Vec_ResizeInsert	med	Length check, reallocates and inserts elements
+00609050	Unk_SubmitWithFloats	low	Float data forwarded to two helpers
+006158b0	Class_FreeMemberIfSet	low	Frees member via FUN_00466680
+0061cc80	Wrap_Forward_a4dbe0	low	Forwards to FUN_00a4dbe0
+0062eb10	Wrap_Forward_65d700	low	Forwards to FUN_0065d700
+0062fa50	Wrap_Forward_65d6a0	low	Forwards to FUN_0065d6a0
+00630f40	Class_DestroyArrayCleanup	low	Destructor iterator then two cleanup helpers
+006325c0	Timer_QueryPerfCounter	high	QueryPerformanceFrequency and QueryPerformanceCounter
+00632780	Net_SetupTrunkPort	med	Netlib TrunkPortAddress setup
+0063a2d0	Sync_CheckAndLeave	low	Critical section check then leave
+00645ef0	Unk_ResetGlobal_0153caa8	low	Writes global DAT_0153caa8
+0065d2f0	Math_ShiftU64Pair	med	64-bit shift helpers __aullshr and __allshl
+00668ec0	Unk_ClearFieldsC	low	Clears fields, no callees
+0067d340	Buf_CopyAppend	med	memcpy after size growth helper
+0067eb10	Net_DestroyWrapperMessage	med	Destroys PCNetwork WrapperMessage object
+0067f2b0	Class_InitAlloc_0067f2b0	low	Allocation constructor, no other clues
+0067fe80	Class_ReleaseAndCall	low	Calls FUN_0067fc40 then frees member
+0067ff50	Unk_InitFromPrimitive	low	Initializes from CONCAT31 primitive, allocates
+00681550	Unk_SetGlobal_0153caa8	low	Writes global DAT_0153caa8
+00686550	Unk_ComputeInt3Args	low	Returns int from three args, no callees
+00689a60	Struct_CopyVec	low	Copies element block to new buffer
+0068fb20	Str_CopyWideLimited	med	memset then wcsncpy_s limited copy
+0069ba20	Timer_ElapsedSeconds	med	QueryPerformanceCounter then float conversion
+0069faa0	Unk_InitAndCall	low	Allocates and calls FUN_004e8df0
+006a3940	Vec_AssignFromRange	low	Length check then range assign
+006a4480	Wrap_Forward_62ed70	low	Forwards to FUN_0062ed70
+006add80	Class_ProcessCallFloats	low	Float helper call on DAT_011e8cf0 table
+006b9450	Unk_SetGlobalFlag	low	Writes global DAT_01941a78
+006ba9f0	Unk_ProcessFloatParam	low	Float parameter processing, no callees
+006bc8e0	Unk_ProcessDispatchMany	low	Many helper calls, no clear purpose
+006eec40	Locale_IsEnUs	med	Compares wide string against EN_us
+006f1fe0	Vec_DestroyArray	low	Destructor iterator then free
+006fb7e0	Unk_ProcessField	low	Field processing, no callees
+00705c40	Class_ReallocMember	low	Frees and reallocates member
+0070ce10	Unk_InitSubsystems	low	Calls three subsystem init helpers
+0071efa0	Struct_CopyTriplePtr	low	Copies three pointer values
+00720700	Class_ApplyTwoStep	low	Two helper calls on table entries
+0072f8d0	Connect_InitParamError	med	Constructs Connect ParamErrorBase object
+00739170	Stub_ReturnZero_00739170	low	Returns zero, no callees
+0073ca00	State_TransitionTo	med	Srshell.xzp TransTo and TransBackTo state strings
+0074ea90	Struct_CopyVectors	low	Copies two 8-byte vectors
+00751eb0	Audio_RenderUpdate	med	AK SoundEngine RenderAudio call
+00756610	Struct_CopyTriplePtr2	low	Copies three pointer values
+0075de10	Vec_ResizeToCount	med	Length check, reallocates to requested count
+0076af90	Class_FreeMemberIfSet2	low	Frees member via FUN_00466680
+00772cb0	Unk_ProcessTwoCalls	low	Two helper calls with result return
+007782c0	Unk_SetFieldPtr	low	Sets field through pointer
+00781460	Class_CloseAndFree2	low	Calls FUN_007813a0 then frees member
+00797cd0	Unk_ClearPtr	low	Clears pointer field
+0079a080	Unk_ForwardWithGlobal	low	Forwards to FUN_007c58b0 with global
+0079df70	Struct_CopyTriplePtr3	low	Copies three pointer values
+007a8510	Unk_ProcessUintPair	low	Processes two uint values
+007aa740	Struct_CopyTriple8	low	Copies three 8-byte values
+007b53a0	Class_InitAlloc_007b53a0	low	Allocation constructor, no other clues
+007b5480	Vec_GetAtChecked	med	Out_of_range check then element access
+007da4f0	Struct_CopyTriplePtr4	low	Copies three pointer values
+007eb520	Unk_ProcessNoCalls	low	Multi-branch logic, no external callees
+007ec110	Wrap_Forward_7eb4b0	low	Forwards to FUN_007eb4b0
+007fdfe0	Unk_ClearGlobal_01959554	low	Writes global DAT_01959554
+00805170	Unk_InitMany	low	Many subsystem calls, no clear purpose
+00838820	Struct_CopyTriple8B	low	Copies three 8-byte values
+00839820	Wrap_Forward_8395f0	low	Forwards to FUN_008395f0
+0083a2b0	Unk_DispatchFive	low	Five helper calls, no clear purpose
+0083b8c0	Unk_ClearGlobal_019596d4	low	Writes global DAT_019596d4
+00842e50	Unk_ClearGlobal_019596f8	low	Writes global DAT_019596f8
+00845340	Struct_CopyTriplePtr5	low	Copies three pointer values
+00845a60	Class_FreeMemberIfSet3	low	Frees member via FUN_00466680
+00846210	Unk_ProcessPtrs	low	Pointer processing, no clear purpose
+0084a600	Wrap_Forward_8496b0	low	Forwards to FUN_008496b0
+0084dfc0	Vec_InsertElementsAtB	med	Length check, memmove insert of elements
+0085d610	Wrap_Forward_85bb90	low	Forwards to FUN_0085bb90
+00862ea0	Lookup_GetHandle	low	Global table lookup returns uint
+00867660	Scene_ProcessFrame	low	Many subsystem calls, frame processing
+00868870	Unk_ClearGlobal_01959cbc	low	Writes global DAT_01959cbc
+0086a5a0	Struct_CopyTriplePtr6	low	Copies three pointer values
+0086b200	Buf_CopyBytes	med	memmove_s byte copy between buffers
+0086c030	Wrap_Forward_86bad0	low	Forwards to FUN_0086bad0
+008736b0	Order_FormSrEvent	med	OrderFormsrEvent object creation and dispatch
+008832b0	Lookup_GetValue	low	Global table lookup returns value
+00887930	Wrap_Forward_8630f0	low	Forwards to FUN_008630f0
+00887a00	Unk_SetByte	low	Stores byte argument, no callees
+008887b0	Unk_LockedUpdate	low	Locked helper update on global table
+0088cea0	Lookup_GetFlag	low	Global table lookup returns flag
+0088e610	Unk_ProcessFloatSet	low	Float set on global DAT_01277b08
+008a1480	Class_FreeMemberIfSet4	low	Frees member via FUN_00466680
+008ac960	Class_FreeMemberIfSet5	low	Frees member via FUN_00466680
+008b9c20	Unk_ProcessWithCallbacks	low	Several helper and callback calls
+008bc4e0	Wrap_Forward_8bbaa0	low	Forwards to FUN_008bbaa0
+008c0ad0	Unk_ProcessFour	low	Four helper calls, no clear purpose
+008c5330	Anim_ForwardStateEngine	low	Calls AnimStateEngine vtable slot 1C
+008c8510	Class_FreeMemberIfSet6	low	Frees member via FUN_00466680
+008cbd90	Class_InitAlloc_008cbd90	low	Allocation constructor, no other clues
+008cf580	Unk_SetGlobal_01279074	low	Writes global DAT_01279074
+008d7070	Thunk_00402cf0	low	Thunk to FUN_00402cf0
+008e8270	Phys_RayCastHitTest	med	Ray caster and hit collector objects
+009064e0	Unk_ClearGlobal_0195a170	low	Writes global DAT_0195a170
+00914a90	Class_FreeMemberIfSet7	low	Frees member via FUN_00466680
+009177d0	Wrap_Forward_916ce0	low	Forwards to FUN_00916ce0
+00918890	Wrap_Forward_917250	low	Forwards to FUN_00917250
+0091de90	Unk_ClearFieldsC	low	Field clearing, no callees
+00922df0	Class_SwapRefCounted	low	Refcount swap then FUN_0047c770 call
+00940c10	Unk_LockedInit	low	Locked helper call then FUN_0074c0d0
+00946630	Vec_ResizeAt	low	Length check, reallocates via FUN_00946240
+00959be0	Unk_ClearFieldsD	low	Field clearing, no callees
+00968530	Unk_ProcessTwo	low	Calls FUN_00967180 and FUN_007ab4a0
+00976670	Unk_ClearFieldsE	low	Field clearing, no callees
+00977fb0	Unk_InitWithGlobals	low	Calls with globals DAT_01106ab8 and DAT_01959e8c
+00979000	Unk_ProcessBlock	low	Block processing with FUN_00978f70 call
+0097dfa0	Struct_CopyFields	low	Copies fields between pointers
+0098f800	Sync_DestroyAndFree	med	DeleteCriticalSection then helper cleanup
+009928b0	Unk_ReturnInt_009928b0	low	Returns int, no callees
+009973f0	Wrap_Forward_996db0	low	Forwards to FUN_00996db0
+009977c0	Wrap_Forward_997160	low	Forwards to FUN_00997160
+0099a920	Sync_LockedCallB9C92E0	med	Wide EnterCriticalSection around helper call
+0099d300	Mem_AllocAkPool	med	AK::MemoryMgr::Malloc allocation wrapper
+0099fe20	Mem_FreeAkPool	med	AK::MemoryMgr::Free release wrapper
+009a3290	Unk_GetElement	low	Returns pointer into table by index
+009a4a10	Audio_ProcessAndFree	low	Critical section then helper and free
+009a4e00	Unk_ClearFieldsF	low	Field clearing, no callees
+009a5a20	Audio_PlayEvent	low	Critical section, many audio helper calls
+009a5bb0	Audio_LockedQuery	low	Critical section around query helpers
+009a9b50	Unk_SetFieldsB	low	Stores arguments, no callees
+009aa900	Audio_ReleaseAndFree	low	Critical section, helper then AK free
+009b66e0	Wrap_Forward_9c68c0	low	Forwards to FUN_009c68c0 then helper
+009b6720	Wrap_Forward_9c68f0	low	Forwards to FUN_009c68f0 then helper
+009b9d90	Stub_Noop_009b9d90	low	Empty body, no callees
+009b9da0	Unk_SetWord	low	Stores word argument, no callees
+009be270	Class_DestroyAndFree	low	Calls destroy helper then FUN_009c7610
+009bf220	Class_DestroyAndFreeB	low	Calls destroy helper then FUN_009c7610
+009c06e0	Wrap_Forward_9c00c0	low	Forwards to FUN_009c00c0
+009c3f50	Rand_SetSeedRange	low	Calls rand and helper to set integer
+009c7e90	Wrap_Forward_9cf4d0	low	Forwards to FUN_009cf4d0
+009c9fe0	Mem_FreeAkPoolB	med	AK::MemoryMgr::Free release wrapper
+009cc770	Class_ReleaseMany	low	Several helper calls then AK free
+009ce8a0	Unk_InitSequence	low	Helper calls in fixed sequence
+009d59e0	Math_ComputeRatio64	med	64-bit multiply and divide helpers
+009d6eb0	Str_FormatUint	med	swprintf with format %u
+009de3d0	Wrap_Forward_9de060	low	Forwards to FUN_009de060
+009e2bc0	Unk_ClearFieldsG	low	Field clearing, no callees
+00a06e10	Class_InitCriticalSection	med	InitializeCriticalSection on new object
+00a0e810	Wrap_Forward_a0eeb0	low	Forwards to FUN_00a0eeb0
+00a4e000	Str_ParseHelper	low	Char string helper, no clear purpose
+00a4e2c0	Str_CopyWithLimit	low	Char string copy helper
+00a50140	Unk_ProcessNamed	low	Helper calls and global DAT_00fcad6a
+00a511c0	Wrap_Forward_a4deb0	low	Forwards to FUN_00a4deb0
+00a64620	Tls_GetFloatAndCompute	med	TlsGetValue then float math helper
+00aa0e40	Havok_SetConstraintLimits	med	Havok constraint limit strings coneMinAngle, planeMaxAngle
+00aa44d0	Wrap_Forward_ac7390	low	Forwards to FUN_00ac7390
+00aa5660	Wrap_Forward_ac8ce0	low	Forwards to FUN_00ac8ce0
+00aac270	Class_DestroyMember	low	Calls member destroy helper FUN_00a4dc60
+00ab5e80	Tls_GetSlotAndCall	low	TlsGetValue then FUN_00a49ce0 call
+00ac15e0	Class_DestroyMember2	low	Calls member destroy helper FUN_00a4dc60
+00acca80	Unk_ProcessThree	low	Three helper calls, no clear purpose
+00ae7a30	Havok_CreateConvexHull	high	Havok strings LtCreateConvex, StHull, Stplanes
+00af9fa0	Unk_Vec3Math	low	Float vector math, no callees
+00afcb60	Unk_ProcessBytes	low	Byte processing, no callees
+00b17860	Tls_GetAndRelease	low	TlsGetValue and helper release
+00b3c140	Unk_CopyFloatVector	low	Copies float vector values
+00b3cf00	Vec3_Transform	low	Float transform by int index
+00b3d1a0	Wrap_Forward_b3cf00	low	Forwards to FUN_00b3cf00
+00b3d6e0	Wrap_Forward_b3d540	low	Forwards to FUN_00b3d540
+00b3f260	Unk_ReturnIndexLookup	low	Returns index for uint key
+00b42930	Unk_ProcessLargeBlock	low	Large block processing, no clear callees
+00b49c20	Havok_ConstraintInit	med	hkConstraintInstance setup with helper calls
+00b52750	Class_DestroyMember3	low	Calls member destroy helper FUN_00a4dc60
+00b5ec20	Unk_ClearFieldsH	low	Field clearing, no callees
+00b647e0	Class_DestroyMember4	low	Calls member destroy helper FUN_00a4dc60
+00b75ba6	Unk_GetCachedValue	low	Returns cached value for id
+00b76620	Wrap_ForwardStopB	low	Forwards to FUN_00b74cf2 and FUN_00427720
+00b76e47	Unk_ForwardCleanup	low	Thunk call and FUN_009de820 helper
+00b78e26	Lookup_GetTableEntry	low	Returns table entry pointer
+00b7cdf1	Wrap_Forward_b7cd35	low	Forwards to FUN_00b7cd35
+00b7daf7	Xui_GetCommonListClass	med	Xui class lookup strings XuiCommonList, XuiList
+00b7f130	Xui_LockedInit	low	Critical section around FUN_00b7ed08
+00b7f182	Unk_ProcessTwoB	low	Two helper calls, no clear purpose
+00b813d2	Unk_ProcessDispatch	low	Dispatch helper calls, no clear purpose
+00b81b38	Unk_ProcessThreeB	low	Three helper calls, no clear purpose
+00b8381d	Unk_ProcessFourB	low	Four helper calls, no clear purpose
+00b8575b	Unk_ProcessThreeC	low	Three helper calls including FUN_00b75ba6
+00b888f4	Wrap_Forward_b8551d	low	Forwards to FUN_00b8551d
+00b8b1b6	Unk_ProcessFloatPair	low	Float params with helper calls
+00b91c5f	Unk_ProcessThreeD	low	Three helper calls, no clear purpose
+00b91ec1	Tls_GetAndProcess	low	w_TlsGetValue then helper calls
+00b94c37	Wrap_Forward_b91bf4	low	Forwards to FUN_00b91bf4
+00b975f4	Unk_ProcessUintOut	low	Uint input, output pointer write
+00b9af5c	Unk_ProcessPair	low	Helper calls on int pair
+00b9c26c	Wrap_Forward_ba5f43	low	Forwards to FUN_00ba5f43
+00b9e3bb	Ime_CandidateListUpdate	med	GetKeyboardLayout and XuiHorzCandidateList strings
+00b9ed97	Unk_ProcessFourB2	low	Four helper calls, no clear purpose
+00ba1e7f	Wrap_Forward_ba1ba0	low	Forwards to FUN_00ba1ba0
+00ba204f	Unk_ProcessTwoC	low	Two helper calls, no clear purpose
+00ba67be	Unk_ProcessLookup	low	Helper calls with lookup table
+00bb1291	Exc_JumpToHandler	med	w_longjmp unwind to handler, helper calls
+00bb3068	Wrap_Forward_bb2fb9	low	Forwards to FUN_00bb2fb9
+00bb6ed4	Unk_ProcessTwoD	low	Two helper calls, no clear purpose
+00bc21c0	Math_FmodAbsWrap	low	CIfmod and abs helper on floats
+00bc4a10	Unk_ClearFieldsI	low	Field clearing, no callees
+00bce510	Wrap_Forward_bce040	low	Forwards to FUN_00bce040
+00bd0360	Math_PowFloat	med	CIpow float power call
+00bdab80	Class_DestroyMemberPair	low	Helper and member destroy calls
+00be3b60	Wrap_Forward_b3f3d0	low	Forwards to FUN_00b3f3d0
+00bebb10	Unk_ProcessBytes2	low	Byte processing, no callees
