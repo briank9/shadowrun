@@ -1841,7 +1841,7 @@ void Unwind_00e6c94b(void)
 void Unwind_00e6c956(void)
 
 {
-  FUN_00bce510();
+  Obj_ClearListHeadAndFree();
   return;
 }
 
@@ -1874,7 +1874,7 @@ void Unwind_00e6c98b(void)
 void Unwind_00e6c996(void)
 
 {
-  FUN_00bce510();
+  Obj_ClearListHeadAndFree();
   return;
 }
 

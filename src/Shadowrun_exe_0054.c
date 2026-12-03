@@ -110,7 +110,8 @@ void Havok::hk_00abdb90(undefined4 param_1,undefined4 param_2)
 // 00abdbd0  FUN_00abdbd0
 
 /* AI guess (low): Obj_UpdateSlots - Loop updating slot pointers and calls helper
-   AI guess (low): Obj_UpdateSlotsFromParent - Loops two slots, updates from parent, calls helper */
+   AI guess (low): Obj_UpdateSlotsFromParent - Loops two slots, updates from parent, calls helper
+   AI guess (low): Obj_UpdateSlotsFromParent - loops two slots, updates from parent, calls helper */
 
 void FUN_00abdbd0(void)
 
@@ -1475,7 +1476,7 @@ void hkBreakableConstraintData::vf07(int param_1,undefined4 param_2)
   *(undefined4 *)(pcVar3 + 0x30) = *(undefined4 *)(iVar2 + 0x28);
   (**(code **)(**(int **)(in_ECX + 0x18) + 0x28))(local_18);
   if (*psStack_c == 0x16) {
-    FUN_00bf06c0(psStack_c,param_1,1);
+    Anim_EvaluateBoneTracks(psStack_c,param_1,1);
     return;
   }
   FUN_00be6010(psStack_c,uStack_8,param_1,param_1);
@@ -1760,7 +1761,7 @@ void hkThinBoxMotion::vf05(float *param_1)
   *param_1 = 1.0 / fVar1;
   param_1[5] = 1.0 / fVar2;
   param_1[10] = 1.0 / fVar3;
-  FUN_00b42020(in_ECX + 0x10);
+  Thunk_ProcessAndCopy(in_ECX + 0x10);
   return;
 }
 
@@ -6664,12 +6665,13 @@ void hkMultiThreadedSimulation::MtBroadPhaseBorderListener::vf03(int *param_1)
 
 
 
-// 00ac7020  FUN_00ac7020
+// 00ac7020  Obj_ZeroField0xFC
 
 /* AI guess (low): Unk_SetField0xFC - zeroes field at offset 0xFC
-   AI guess (low): Obj_ZeroField0xFC - Zeroes single field at offset 0xFC */
+   AI guess (low): Obj_ZeroField0xFC - Zeroes single field at offset 0xFC
+   AI name (med): zeroes single field at offset 0xFC */
 
-void FUN_00ac7020(void)
+void Obj_ZeroField0xFC(void)
 
 {
   int in_ECX;
@@ -8321,7 +8323,7 @@ LAB_00ac94c5:
         Obj_DecRefAndRelease();
         break;
       case 0xf:
-        FUN_00aa7fc0(*(undefined4 *)(puVar1 + 4),*(undefined2 *)(puVar1 + 8));
+        Phys_QueryWithTempArena(*(undefined4 *)(puVar1 + 4),*(undefined2 *)(puVar1 + 8));
         piVar10 = *(int **)(puVar1 + 4);
         piVar9 = piVar10 + *(ushort *)(puVar1 + 8);
         for (; piVar10 < piVar9; piVar10 = piVar10 + 1) {
@@ -10852,7 +10854,7 @@ void Scene_NotifyChildren(int param_1,undefined4 param_2)
 void Havok::hk_00acce90(undefined4 param_1,undefined4 param_2)
 
 {
-  FUN_00adf2f0(param_1,param_2);
+  Render_BuildDrawListEntry(param_1,param_2);
   List_NotifyReverseVtbl04(param_1,param_2);
   return;
 }
@@ -10871,7 +10873,7 @@ undefined4 Obj_RunScopedUpdate(int param_1,undefined4 param_2,int param_3)
   int *piVar1;
   
   *(int *)(param_1 + 0x80) = *(int *)(param_1 + 0x80) + 1;
-  FUN_00adf2f0(param_1,param_2);
+  Render_BuildDrawListEntry(param_1,param_2);
   if (param_3 != 0) {
     List_NotifyReverseVtbl04(param_1,param_2);
   }
@@ -12544,7 +12546,8 @@ void Phys_NotifyContactListeners(int param_1,int param_2,int *param_3)
 // 00acf250  FUN_00acf250
 
 /* AI guess (low): Phys_SortContactsByAxis - Sorts pointer array using TLS scratch, truncated body
-   AI guess (low): Phys_SortContactsByAxis - Pointer array sort via TLS scratch, body truncated */
+   AI guess (low): Phys_SortContactsByAxis - Pointer array sort via TLS scratch, body truncated
+   AI guess (low): Phys_SortContactsByAxis - pointer array sort via TLS scratch, truncated */
 
 void FUN_00acf250(int param_1,int param_2,int *param_3,undefined4 *param_4)
 
@@ -13314,7 +13317,7 @@ void Physics_UpdateMotionStep(int param_1,uint param_2,undefined4 param_3,undefi
           do {
             puVar3 = *(undefined4 **)(local_98 + iVar9 * 4);
             *(int *)(iVar2 + 0x80) = *(int *)(iVar2 + 0x80) + 1;
-            FUN_00adf2f0(iVar2,puVar3);
+            Render_BuildDrawListEntry(iVar2,puVar3);
             piVar1 = (int *)(iVar2 + 0x80);
             *piVar1 = *piVar1 + -1;
             if (((*piVar1 == 0) && (*(int *)(iVar2 + 0x7c) != 0)) &&
@@ -15788,7 +15791,7 @@ void Havok::hk_00ad4020(int param_1,int *param_2,int param_3,int *param_4)
       }
       psVar14 = *(short **)(*(int *)(iVar8 + 0x28) + 0xc);
       if (*psVar14 == 0x16) {
-        FUN_00bf06c0(psVar14,iVar7,1);
+        Anim_EvaluateBoneTracks(psVar14,iVar7,1);
       }
       else {
         FUN_00be6010(psVar14,*(undefined2 *)(*(int *)(iVar8 + 0x28) + 0x10),iVar7,&param_3);
@@ -15872,7 +15875,8 @@ undefined4 Pool_InitHeaderAndFree(undefined4 param_1)
 // 00ad43a0  FUN_00ad43a0
 
 /* AI guess (low): Net_SendPacket - Sends packet via TLS helper
-   AI guess (low): Skin_BuildBoneRecords - Builds bone records via TLS buffers, body truncated */
+   AI guess (low): Skin_BuildBoneRecords - Builds bone records via TLS buffers, body truncated
+   AI guess (low): Skin_BuildBoneRecords - builds bone records via TLS buffers, body truncated */
 
 undefined4
 FUN_00ad43a0(undefined4 param_1,undefined4 param_2,int param_3,int param_4,int *param_5,int param_6)
@@ -16053,7 +16057,7 @@ LAB_00ad4430:
                     psVar3 = (short *)piVar5[3];
                     if (*psVar3 == 0x16) {
                       uStack_42c = CONCAT31(uStack_42c._1_3_,1);
-                      FUN_00bf06c0(psVar3,param_3,uStack_42c,&local_458);
+                      Anim_EvaluateBoneTracks(psVar3,param_3,uStack_42c,&local_458);
                     }
                     else {
                       FUN_00be6010(psVar3,(short)piVar5[4],param_3,&local_458);
@@ -16099,7 +16103,7 @@ LAB_00ad4430:
               psVar3 = (short *)puVar1[3];
               if (*psVar3 == 0x16) {
                 local_444 = (int *)CONCAT31(local_444._1_3_,1);
-                FUN_00bf06c0(psVar3,param_3,local_444,&local_458);
+                Anim_EvaluateBoneTracks(psVar3,param_3,local_444,&local_458);
               }
               else {
                 FUN_00be6010(psVar3,*(undefined2 *)(puVar1 + 4),param_3,&local_458);
@@ -16114,7 +16118,7 @@ LAB_00ad4430:
             TlsGetValue(DAT_0195b754);
             Pool_FreeBlock(local_420,uVar8 * 4,0x15);
           }
-          local_444 = (int *)FUN_00bfc200(param_2,local_448,pfVar14,local_440);
+          local_444 = (int *)Img_BlendPixelRows(param_2,local_448,pfVar14,local_440);
           pvVar4 = TlsGetValue(DAT_0195b8f8);
           puVar1 = *(undefined4 **)((int)pvVar4 + 4);
           if (puVar1 < *(undefined4 **)((int)pvVar4 + 0xc)) {
@@ -16653,7 +16657,8 @@ void Havok::hk_00ad59c0(undefined4 *param_1,int *param_2,int param_3,int param_4
 // 00ad60d0  FUN_00ad60d0
 
 /* AI guess (low): Unk_LargeBlend_00ad60d0 - large byte and float blend routine, body cut
-   AI guess (low): Anim_BlendPoseLarge - Large byte and float blend routine, body truncated */
+   AI guess (low): Anim_BlendPoseLarge - Large byte and float blend routine, body truncated
+   AI guess (low): Anim_BlendPoseLarge - large byte and float blend routine, body cut */
 
 uint FUN_00ad60d0(int param_1,undefined4 *param_2,float *param_3,int *param_4,int param_5,
                  int param_6)
@@ -17503,7 +17508,8 @@ Joints_UpdateTransformsByType
 // 00ad7d80  FUN_00ad7d80
 
 /* AI guess (low): Calc_CollisionBlend - large float math, body truncated
-   AI guess (low): Collision_BlendBodyPose - Large float blend math, body truncated */
+   AI guess (low): Collision_BlendBodyPose - Large float blend math, body truncated
+   AI guess (low): Collision_BlendBodyPose - large float blend math, body truncated */
 
 uint FUN_00ad7d80(int param_1,undefined4 *param_2,int param_3,int *param_4,int param_5,int param_6)
 
@@ -18675,8 +18681,9 @@ void Solver_IntegrateLtWithTiming(int *param_1,undefined4 param_2,int param_3,un
       uVar7 = uVar7 - 1;
     } while (uVar7 != 0);
   }
-  FUN_00c02460(*param_1 + 0x1a0,*(undefined4 *)(param_3 + 0x10),*(undefined4 *)(param_3 + 0x18),
-               uVar2,uVar3,iVar4);
+  Physics_BuildJacobianRow
+            (*param_1 + 0x1a0,*(undefined4 *)(param_3 + 0x10),*(undefined4 *)(param_3 + 0x18),uVar2,
+             uVar3,iVar4);
   pvVar6 = TlsGetValue(DAT_0195b8f8);
   puVar8 = *(undefined4 **)((int)pvVar6 + 4);
   if (puVar8 < *(undefined4 **)((int)pvVar6 + 0xc)) {
@@ -18740,7 +18747,7 @@ void Physics_IntegrateSolveExport(int *param_1,undefined4 param_2,int param_3,un
       uVar6 = uVar6 - 1;
     } while (uVar6 != 0);
   }
-  FUN_00bfc200(*param_1 + 0x1a0,iVar3 + iVar1,iVar2 + iVar1,iVar8);
+  Img_BlendPixelRows(*param_1 + 0x1a0,iVar3 + iVar1,iVar2 + iVar1,iVar8);
   iVar1 = *(int *)(param_3 + 8);
   local_8e = *(undefined2 *)(param_3 + 2);
   local_80 = *(undefined4 *)(iVar1 + 0x6c);
@@ -18806,7 +18813,7 @@ void Anim_CopyEntriesToState(void)
       *(undefined4 *)(unaff_ESI + 0x58) = puVar4[2];
       psVar2 = (short *)*puVar4;
       if (*psVar2 == 0x16) {
-        FUN_00bf06c0(psVar2);
+        Anim_EvaluateBoneTracks(psVar2);
       }
       else {
         FUN_00be6010(psVar2,*(undefined2 *)(puVar4 + 5));
@@ -21301,13 +21308,14 @@ undefined4 Table_FindEntryByKeyXor(uint param_1,undefined4 param_2)
 
 
 
-// 00adf2f0  FUN_00adf2f0
+// 00adf2f0  Render_BuildDrawListEntry
 
 /* AI guess (low): Render_BuildDrawListEntry - fills draw entry from object and material pair
    AI guess (low): Render_BuildDrawListEntry - Fills draw entry from object and material pair,
-   truncated */
+   truncated
+   AI name (med): fills draw entry from object and material pair */
 
-void FUN_00adf2f0(undefined4 param_1,int *param_2)
+void Render_BuildDrawListEntry(undefined4 param_1,int *param_2)
 
 {
   uint *puVar1;

@@ -3770,7 +3770,8 @@ void Quat_FromAxisAngle(float *param_1)
 // 00bc4a10  FUN_00bc4a10
 
 /* AI guess (low): Unk_ClearFieldsI - Field clearing, no callees
-   AI guess (low): Copy_SixDwords - Copies six dwords between structs */
+   AI guess (low): Copy_SixDwords - Copies six dwords between structs
+   AI guess (low): Copy_SixDwords - Copies six dwords between structs; no callees */
 
 void FUN_00bc4a10(undefined4 *param_1)
 
@@ -7728,12 +7729,13 @@ void Image_PackFloatRgbaToDword(void)
 
 
 
-// 00bcbea0  FUN_00bcbea0
+// 00bcbea0  Image_ReloadPackedRgba
 
 /* AI guess (low): Wrap_VcallAt10 - Vtable call with parameters
-   AI guess (low): Image_ReloadPackedRgba - Releases handle, calls vtable, packs float RGBA */
+   AI guess (low): Image_ReloadPackedRgba - Releases handle, calls vtable, packs float RGBA
+   AI name (med): Releases global handle, vtable call, packs float RGBA */
 
-void FUN_00bcbea0(undefined4 param_1)
+void Image_ReloadPackedRgba(undefined4 param_1)
 
 {
   int *in_ECX;
@@ -7971,7 +7973,7 @@ void Image_CopyChannelRows(void)
       (**(code **)(*DAT_0127967c + 0xd8))(piVar3);
     }
     else {
-      iVar6 = FUN_00bcc9b0();
+      iVar6 = Obj_QueryVirtual0cValueOrNeg1();
       if (0 < iVar6) {
         iVar6 = 0;
         do {
@@ -7987,7 +7989,7 @@ void Image_CopyChannelRows(void)
             } while (iVar10 < iVar11);
           }
           iVar6 = iVar6 + 1;
-          iVar11 = FUN_00bcc9b0();
+          iVar11 = Obj_QueryVirtual0cValueOrNeg1();
         } while (iVar6 < iVar11);
       }
     }
@@ -8424,12 +8426,13 @@ undefined4 Obj_QueryVirtual0cOrNeg1(void)
 
 
 
-// 00bcc9b0  FUN_00bcc9b0
+// 00bcc9b0  Obj_QueryVirtual0cValueOrNeg1
 
 /* AI guess (low): Get_ObjectValueOrMinusOne - returns value from vtable 0xc or -1
-   AI guess (low): Obj_QueryVirtual0cValueOrNeg1 - Returns vtable slot 0xc value or -1 */
+   AI guess (low): Obj_QueryVirtual0cValueOrNeg1 - Returns vtable slot 0xc value or -1
+   AI name (med): Returns vtable slot 0xC value, or -1 if unset */
 
-undefined4 FUN_00bcc9b0(void)
+undefined4 Obj_QueryVirtual0cValueOrNeg1(void)
 
 {
   int *in_ECX;
@@ -8468,12 +8471,13 @@ int Obj_CountLoaded(void)
 
 
 
-// 00bcca10  FUN_00bcca10
+// 00bcca10  Obj_InvokeVirtual0cIfEnabled
 
 /* AI guess (low): Obj_InvokeIfEnabled - invokes vtable slot when enabled flag set
-   AI guess (low): Obj_InvokeVirtual0cIfEnabled - Invokes vtable slot 0xc when enabled */
+   AI guess (low): Obj_InvokeVirtual0cIfEnabled - Invokes vtable slot 0xc when enabled
+   AI name (med): Invokes vtable slot 0xC only when enabled flag set */
 
-undefined4 FUN_00bcca10(void)
+undefined4 Obj_InvokeVirtual0cIfEnabled(void)
 
 {
   int *in_ECX;
@@ -9999,12 +10003,13 @@ void Obj_InitAllocNode(void)
 
 
 
-// 00bce510  FUN_00bce510
+// 00bce510  Obj_ClearListHeadAndFree
 
 /* AI guess (low): Wrap_Forward_bce040 - Forwards to FUN_00bce040
-   AI guess (low): Obj_ClearListHeadAndFreeB - Clears list head and frees owned pointer */
+   AI guess (low): Obj_ClearListHeadAndFreeB - Clears list head and frees owned pointer
+   AI name (med): Clears list head via helper, then frees owned pointer */
 
-void FUN_00bce510(void)
+void Obj_ClearListHeadAndFree(void)
 
 {
   int in_ECX;
@@ -12499,7 +12504,7 @@ void Obj_ReleaseOptionalSubsystem(void)
 void Thunk_ForwardInner(void)
 
 {
-  FUN_005d4120();
+  Obj_UpdateCachedFlags();
   return;
 }
 
@@ -12653,12 +12658,14 @@ void Track_ComputeDirectionToTarget(float *param_1,undefined4 *param_2)
 
 
 
-// 00bd3630  FUN_00bd3630
+// 00bd3630  Obj_BeginStateTransitionFromBounds
 
 /* AI guess (low): Unk_BuildObjects - Builds objects via many helpers
-   AI guess (low): Obj_BuildBoundsAndUpdate - Builds bounds objects via many helper calls */
+   AI guess (low): Obj_BuildBoundsAndUpdate - Builds bounds objects via many helper calls
+   AI name (med): Resets bounds, begins state transition, updates locked state */
 
-void FUN_00bd3630(int *param_1,undefined4 *param_2,undefined4 *param_3,undefined4 param_4)
+void Obj_BeginStateTransitionFromBounds
+               (int *param_1,undefined4 *param_2,undefined4 *param_3,undefined4 param_4)
 
 {
   int iVar1;
@@ -12699,10 +12706,10 @@ void FUN_00bd3630(int *param_1,undefined4 *param_2,undefined4 *param_3,undefined
       }
       if (*(char *)(iVar1 + 0x14 + iVar4) != '\0') {
         Bounds_ResetMinMax(uVar2);
-        FUN_00594c20(param_2,*(undefined4 *)(param_1[0x76] + 0x178),local_e0,1,1);
+        Obj_SearchRankIfValid(param_2,*(undefined4 *)(param_1[0x76] + 0x178),local_e0,1,1);
         if (local_dc != -1) {
           Bounds_ResetMinMax(uVar2);
-          FUN_00594c20(param_3,*(undefined4 *)(param_1[0x76] + 0x178),local_100,1,0);
+          Obj_SearchRankIfValid(param_3,*(undefined4 *)(param_1[0x76] + 0x178),local_100,1,0);
           if (((local_fc != -1) && (*(int *)(in_ECX[10] + 0x164) != 1)) &&
              (*(int *)(in_ECX[10] + 0xb0) != 0)) {
             Obj_ResetDefaults();
@@ -13118,14 +13125,14 @@ void Light_ComputeCoefficients(float *param_1,float *param_2,int param_3)
   fVar4 = *(float *)(in_ECX + 0x54) * param_1[1] + *param_1 * *(float *)(in_ECX + 0x50) +
           *(float *)(in_ECX + 0x58) * param_1[2];
   if ((*(byte *)((int)*(short *)(in_ECX + 0x18) + *(int *)(param_3 + 0x1c)) & 2) != 0) {
-    FUN_00a43420((int)*(short *)(in_ECX + 0x18));
+    Skel_UpdateFlaggedBones((int)*(short *)(in_ECX + 0x18));
   }
   iVar10 = (int)*(short *)(in_ECX + 0x18);
   if ((*(byte *)(iVar10 + *(int *)(param_3 + 0x1c)) & 2) == 0) {
     pfVar11 = (float *)(iVar10 * 0x30 + *(int *)(param_3 + 0x10));
   }
   else {
-    pfVar11 = (float *)FUN_00a43420(iVar10);
+    pfVar11 = (float *)Skel_UpdateFlaggedBones(iVar10);
   }
   local_c0 = *pfVar11;
   local_bc = pfVar11[1];
@@ -13143,11 +13150,11 @@ void Light_ComputeCoefficients(float *param_1,float *param_2,int param_3)
   local_5c = local_bc;
   local_58 = local_b8;
   local_54 = local_b4;
-  FUN_00b3c240(pfVar1,&local_c0);
+  Math_ApplyQuatDelta(pfVar1,&local_c0);
   local_f1 = *(char *)(param_1 + 0x18) != '\0';
   if (local_f1) {
-    FUN_00b3c240(&local_60,in_ECX + 0x30);
-    FUN_00b3c240(pfVar1,local_30);
+    Math_ApplyQuatDelta(&local_60,in_ECX + 0x30);
+    Math_ApplyQuatDelta(pfVar1,local_30);
     pcVar12 = (char *)Physics_SweepHitTest
                                 (&local_a5,param_1[0x19],&local_80,local_20,&local_a0,&local_d0);
     if (*pcVar12 != '\0') {
@@ -13186,7 +13193,7 @@ void Light_ComputeCoefficients(float *param_1,float *param_2,int param_3)
       local_98 = *(float *)(in_ECX + 0x48) * local_a4 +
                  *(float *)(in_ECX + 0x48) * fVar13 + local_98;
       local_94 = *(float *)(in_ECX + 0x4c) * local_a4 + local_84;
-      FUN_00b3c240(in_ECX + 0xc0,&local_a0);
+      Math_ApplyQuatDelta(in_ECX + 0xc0,&local_a0);
       fVar4 = fVar4 - *(float *)(in_ECX + 0x60);
       local_90 = fVar4 * fVar8 + local_90;
       local_8c = fVar9 * fVar4 + local_8c;
@@ -13548,12 +13555,13 @@ void Wrap_ListPopFront(void)
 
 
 
-// 00bd6060  FUN_00bd6060
+// 00bd6060  Wrap_TreeIterNextA
 
 /* AI guess (low): Wrap_CallBd5d50 - forwards to helper with no arguments
-   AI guess (low): Wrap_TreeIterNextA - Forwards to tree iterator next */
+   AI guess (low): Wrap_TreeIterNextA - Forwards to tree iterator next
+   AI name (med): Single forward to tree iterator next */
 
-void FUN_00bd6060(void)
+void Wrap_TreeIterNextA(void)
 
 {
   Tree_IterNextB();
@@ -13610,12 +13618,13 @@ void Wrap_00bd5cf0(void)
 
 
 
-// 00bd63a0  FUN_00bd63a0
+// 00bd63a0  Wrap_TreeIterNextB
 
 /* AI guess (low): Wrap_Unk_bd5d50 - calls one unnamed function
-   AI guess (low): Wrap_TreeIterNextB - Forwards to tree iterator next */
+   AI guess (low): Wrap_TreeIterNextB - Forwards to tree iterator next
+   AI name (med): Single forward to tree iterator next (duplicate of A) */
 
-void FUN_00bd63a0(void)
+void Wrap_TreeIterNextB(void)
 
 {
   Tree_IterNextB();
@@ -15563,21 +15572,21 @@ void Physics_JointSolverProfileStep(undefined1 *param_1,short *param_2,int param
     local_8c = (float *)(iVar8 * 0x30 + *(int *)(param_3 + 0x10));
   }
   else {
-    local_8c = (float *)FUN_00a43420(iVar8);
+    local_8c = (float *)Skel_UpdateFlaggedBones(iVar8);
   }
   iVar8 = (int)param_2[1];
   if ((*(byte *)(iVar8 + *(int *)(param_3 + 0x1c)) & 2) == 0) {
     pfVar10 = (float *)(iVar8 * 0x30 + *(int *)(param_3 + 0x10));
   }
   else {
-    pfVar10 = (float *)FUN_00a43420(iVar8);
+    pfVar10 = (float *)Skel_UpdateFlaggedBones(iVar8);
   }
   iVar8 = (int)param_2[2];
   if ((*(byte *)(iVar8 + *(int *)(param_3 + 0x1c)) & 2) == 0) {
     pfVar9 = (float *)(iVar8 * 0x30 + *(int *)(param_3 + 0x10));
   }
   else {
-    pfVar9 = (float *)FUN_00a43420(iVar8);
+    pfVar9 = (float *)Skel_UpdateFlaggedBones(iVar8);
   }
   local_60 = *pfVar10 - *local_8c;
   local_5c = pfVar10[1] - local_8c[1];
@@ -15684,14 +15693,14 @@ void Physics_JointSolverProfileStep(undefined1 *param_1,short *param_2,int param
     pfVar10 = (float *)(iVar8 * 0x30 + *(int *)(param_3 + 0x10));
   }
   else {
-    pfVar10 = (float *)FUN_00a43420(iVar8);
+    pfVar10 = (float *)Skel_UpdateFlaggedBones(iVar8);
   }
   iVar8 = (int)param_2[2];
   if ((*(byte *)(iVar8 + *(int *)(param_3 + 0x1c)) & 2) == 0) {
     pfVar9 = (float *)(iVar8 * 0x30 + *(int *)(param_3 + 0x10));
   }
   else {
-    pfVar9 = (float *)FUN_00a43420(iVar8);
+    pfVar9 = (float *)Skel_UpdateFlaggedBones(iVar8);
   }
   local_70._0_4_ = *pfVar9 - *pfVar10;
   local_70._4_4_ = pfVar9[1] - pfVar10[1];
@@ -15925,7 +15934,8 @@ void Ptr_WriteNonNullFlag(undefined4 param_1)
 // 00bd9100  FUN_00bd9100
 
 /* AI guess (low): Class_GetValue0 - returns first dword of object
-   AI guess (low): Obj_GetFirstDwordA - Returns first dword of object */
+   AI guess (low): Obj_GetFirstDwordA - Returns first dword of object
+   AI guess (low): Obj_GetFirstDwordA - Returns first dword of object; no other context */
 
 undefined4 FUN_00bd9100(void)
 
@@ -15940,7 +15950,8 @@ undefined4 FUN_00bd9100(void)
 // 00bd9110  FUN_00bd9110
 
 /* AI guess (low): Class_GetFirstField - returns first field of object
-   AI guess (low): Obj_GetFirstDwordB - Returns first dword of object */
+   AI guess (low): Obj_GetFirstDwordB - Returns first dword of object
+   AI guess (low): Obj_GetFirstDwordB - Returns first dword of object; no other context */
 
 undefined4 FUN_00bd9110(void)
 
@@ -15983,7 +15994,8 @@ int Array_AddressOfElement(int param_1)
 // 00bd9140  FUN_00bd9140
 
 /* AI guess (low): Unk_ReturnField_00bd9140 - Returns int from field
-   AI guess (low): Obj_ReturnFieldPlusArg - Returns stored field plus argument */
+   AI guess (low): Obj_ReturnFieldPlusArg - Returns stored field plus argument
+   AI guess (low): Obj_ReturnFieldPlusArg - Returns stored field plus argument; no callees */
 
 int FUN_00bd9140(int param_1)
 
@@ -16013,7 +16025,8 @@ int Array_ElementAddr4(int param_1)
 // 00bd9160  FUN_00bd9160
 
 /* AI guess (low): Getter_IndexedDwordAddr - returns table base plus index times four
-   AI guess (low): Getter_ElementAddr4B - Returns base plus index times four */
+   AI guess (low): Getter_ElementAddr4B - Returns base plus index times four
+   AI guess (low): Getter_IndexedDwordAddr - Returns table base plus index times four */
 
 int FUN_00bd9160(int param_1)
 
@@ -16028,7 +16041,8 @@ int FUN_00bd9160(int param_1)
 // 00bd9170  FUN_00bd9170
 
 /* AI guess (low): Getter_OffsetPointer2 - Returns base pointer plus twice the index
-   AI guess (low): Getter_OffsetPointer2 - Returns base plus index times two */
+   AI guess (low): Getter_OffsetPointer2 - Returns base plus index times two
+   AI guess (low): Getter_OffsetPointer2 - Returns base pointer plus index times two */
 
 int FUN_00bd9170(int param_1)
 
@@ -16043,7 +16057,9 @@ int FUN_00bd9170(int param_1)
 // 00bd9180  FUN_00bd9180
 
 /* AI guess (low): Getter_ArrayPlusIdx2 - Returns base pointer plus index times two
-   AI guess (low): Getter_ElementAddr2 - Returns base plus index times two */
+   AI guess (low): Getter_ElementAddr2 - Returns base plus index times two
+   AI guess (low): Getter_ElementAddr2 - Returns base pointer plus index times two (duplicate form)
+    */
 
 int FUN_00bd9180(int param_1)
 
@@ -16058,7 +16074,8 @@ int FUN_00bd9180(int param_1)
 // 00bd9190  FUN_00bd9190
 
 /* AI guess (low): Obj_OffsetFromBase - Returns base pointer plus offset argument
-   AI guess (low): Getter_OffsetAddA - Returns base plus argument offset */
+   AI guess (low): Getter_OffsetAddA - Returns base plus argument offset
+   AI guess (low): Getter_OffsetAddA - Returns stored base plus argument offset */
 
 int FUN_00bd9190(int param_1)
 
@@ -16073,7 +16090,8 @@ int FUN_00bd9190(int param_1)
 // 00bd91a0  FUN_00bd91a0
 
 /* AI guess (low): Getter_OffsetAdd - returns stored base plus parameter
-   AI guess (low): Getter_OffsetAddB - Returns base plus argument offset */
+   AI guess (low): Getter_OffsetAddB - Returns base plus argument offset
+   AI guess (low): Getter_OffsetAddB - Returns stored base plus argument offset (duplicate form) */
 
 int FUN_00bd91a0(int param_1)
 
@@ -16175,7 +16193,8 @@ int Array_GetSlotAddr_00bd9200(int param_1)
 // 00bd9210  FUN_00bd9210
 
 /* AI guess (low): Unk_GetField0x04 - Returns dword at offset 4
-   AI guess (low): Obj_GetField0x04 - Returns dword at offset 4 */
+   AI guess (low): Obj_GetField0x04 - Returns dword at offset 4
+   AI guess (low): Obj_GetField0x04 - Returns dword at offset 4; no callees */
 
 undefined4 FUN_00bd9210(void)
 
@@ -16228,12 +16247,13 @@ void Vec2_Assign(undefined4 *param_1)
 
 
 
-// 00bd92a0  FUN_00bd92a0
+// 00bd92a0  Obj_CopyPairFromCall
 
 /* AI guess (low): Class_CopyPairFromCall - copies field and call result to output pair
-   AI guess (low): Obj_CopyPairFromCall - Copies field and call result into output pair */
+   AI guess (low): Obj_CopyPairFromCall - Copies field and call result into output pair
+   AI name (med): Copies field and accessor result into output pair */
 
-void FUN_00bd92a0(undefined4 *param_1)
+void Obj_CopyPairFromCall(undefined4 *param_1)
 
 {
   undefined4 uVar1;
@@ -17744,7 +17764,8 @@ void Array_IsAllMinusOne(void)
 // 00bdaec0  FUN_00bdaec0
 
 /* AI guess (low): Vec_GetAtOffset - Returns dword at computed index offset
-   AI guess (low): Vec_GetDwordAtOffset - Returns dword at computed index offset */
+   AI guess (low): Vec_GetDwordAtOffset - Returns dword at computed index offset
+   AI guess (low): Vec_GetDwordAtOffset - Returns dword at computed index offset; no callees */
 
 undefined4 FUN_00bdaec0(int param_1)
 
@@ -17759,7 +17780,8 @@ undefined4 FUN_00bdaec0(int param_1)
 // 00bdaed0  FUN_00bdaed0
 
 /* AI guess (low): Array_GetByOffset - Reads dword from array using stored stride
-   AI guess (low): Vec_GetDwordAtOffsetB - Reads dword from array using stored stride */
+   AI guess (low): Vec_GetDwordAtOffsetB - Reads dword from array using stored stride
+   AI guess (low): Vec_GetDwordAtOffsetB - Reads dword from array via stored stride; no callees */
 
 undefined4 FUN_00bdaed0(int param_1)
 

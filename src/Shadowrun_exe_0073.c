@@ -5412,7 +5412,7 @@ void Unwind_00e4fe06(void)
 void Unwind_00e4fe40(void)
 
 {
-  FUN_0049bbb0();
+  Class_ClearTwoArraysRelease();
   return;
 }
 
@@ -5423,7 +5423,7 @@ void Unwind_00e4fe40(void)
 void Unwind_00e4fe70(void)
 
 {
-  FUN_0049bbb0();
+  Class_ClearTwoArraysRelease();
   return;
 }
 

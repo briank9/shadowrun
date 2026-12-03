@@ -140,12 +140,13 @@ void Curve_ComputeRampParams(float *param_1,int param_2)
 
 
 
-// 00a0f320  FUN_00a0f320
+// 00a0f320  Curve_ComputeScrollLimits
 
 /* AI guess (low): Class_UpdateScrollAndPowLimits - float power and clamp of scroll positions
-   AI guess (low): Curve_ComputeScrollLimits - power and clamp of scroll positions, derives ratio */
+   AI guess (low): Curve_ComputeScrollLimits - power and clamp of scroll positions, derives ratio
+   AI name (med): power and clamp of scroll positions, derives ratio */
 
-void FUN_00a0f320(float *param_1,int param_2)
+void Curve_ComputeScrollLimits(float *param_1,int param_2)
 
 {
   int iVar1;
@@ -944,13 +945,14 @@ void Buffer_ApplyFadeRamp(int *param_1)
 
 
 
-// 00a115b0  FUN_00a115b0
+// 00a115b0  Anim_ExpSmoothingUpdate
 
 /* WARNING: Removing unreachable block (ram,0x00a118e7) */
 /* AI guess (low): Anim_ExpSmoothing - exp2 smoothing with rate constant, updates state
-   AI guess (low): Anim_ExpSmoothingUpdate - exp2 smoothing with rate constant, updates state */
+   AI guess (low): Anim_ExpSmoothingUpdate - exp2 smoothing with rate constant, updates state
+   AI name (med): exp2 smoothing with rate constant, updates state */
 
-undefined4 FUN_00a115b0(int *param_1,float *param_2,char param_3)
+undefined4 Anim_ExpSmoothingUpdate(int *param_1,float *param_2,char param_3)
 
 {
   float *pfVar1;
@@ -1216,7 +1218,7 @@ undefined4 Audio_InitBufferTables(undefined4 *param_1,undefined4 param_2,int *pa
   fVar9 = (float10)fscale((float10)1 + fVar10,fVar9);
   in_ECX[0x11] = (int)(float)fVar9;
   if ((cVar8 == '\0') || (in_ECX[8] == 1)) {
-    in_ECX[2] = (int)FUN_00a115b0;
+    in_ECX[2] = (int)Anim_ExpSmoothingUpdate;
     iVar4 = (**(code **)*param_1)(in_ECX[8] * 0xc);
     in_ECX[0xe] = iVar4;
     if (iVar4 == 0) {
@@ -1352,7 +1354,7 @@ undefined4 Audio_ReleaseBuffers(int *param_1)
 
 /* AI guess (low): Ease_UpdatePowerInterp - power curve interpolation with state update
    AI guess (low): Curve_UpdatePowerInterp - power curve interpolation with state update, fade ramp
-    */
+   AI guess (low): Curve_UpdatePowerInterp - power curve interpolation with fade ramp */
 
 undefined4 FUN_00a123b0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
@@ -1465,13 +1467,14 @@ void Obj_InitCritSecFields(int param_1)
 
 
 
-// 00a127a0  FUN_00a127a0
+// 00a127a0  Factory_CreateCritSecObject
 
 /* AI guess (low): Factory_CreateTypedObject - Allocates 0x34-byte object then initialises it
    AI guess (low): Factory_CreateCritSecObject - allocates 0x34-byte object then initializes
-   critical section fields */
+   critical section fields
+   AI name (med): allocates 0x34-byte object then initializes fields */
 
-undefined4 FUN_00a127a0(undefined4 *param_1)
+undefined4 Factory_CreateCritSecObject(undefined4 *param_1)
 
 {
   int iVar1;
@@ -3239,9 +3242,9 @@ void FUN_00a3d7a0(int param_1,int param_2,int param_3,int param_4,int param_5)
       local_15c = *(float *)(iVar9 + 8);
       local_158 = *(float *)(iVar9 + 0xc);
       for (iVar9 = (int)local_180 + -2; 0 < iVar9; iVar9 = iVar9 + -1) {
-        FUN_00b3c240(*(short *)((int)local_184 + iVar9 * 2) * 0x30 + param_3,&fStack_164);
+        Math_ApplyQuatDelta(*(short *)((int)local_184 + iVar9 * 2) * 0x30 + param_3,&fStack_164);
       }
-      FUN_00b3c240(pfVar14,&fStack_164);
+      Math_ApplyQuatDelta(pfVar14,&fStack_164);
       pfVar19 = (float *)(sVar3 * 0x30 + param_2);
       local_a4 = 0xbf000000;
       fVar11 = pfVar19[7];
@@ -3495,7 +3498,7 @@ void Havok::hk_00a3e940(undefined4 param_1,undefined4 param_2,undefined4 param_3
   
   puVar3 = (undefined4 *)hk_00a443a0();
   uVar1 = *puVar3;
-  puVar3 = (undefined4 *)FUN_00a44390();
+  puVar3 = (undefined4 *)Skel_GetPoseMemberPtr();
   uVar2 = *puVar3;
   puVar3 = (undefined4 *)hk_00a43d20();
   FUN_00a3d7a0(param_1,uVar1,uVar2,*puVar3,param_4);
@@ -6071,12 +6074,13 @@ void Table_CopyAndMarkDirty(void)
 
 
 
-// 00a43420  FUN_00a43420
+// 00a43420  Skel_UpdateFlaggedBones
 
 /* AI guess (low): Skeleton_UpdateTransforms - updates bone transforms from flagged entries
-   AI guess (low): Skel_UpdateFlaggedBones - updates bone transforms from flagged entries */
+   AI guess (low): Skel_UpdateFlaggedBones - updates bone transforms from flagged entries
+   AI name (med): updates bone transforms from flagged entries */
 
-int FUN_00a43420(int param_1)
+int Skel_UpdateFlaggedBones(int param_1)
 
 {
   float *pfVar1;
@@ -6157,11 +6161,12 @@ LAB_00a43482:
 
 
 
-// 00a436f0  FUN_00a436f0
+// 00a436f0  Anim_ApplyBonePoseBlend
 
-/* AI guess (low): Anim_ApplyBonePoseBlend - blends bone transforms from quaternion weights */
+/* AI guess (low): Anim_ApplyBonePoseBlend - blends bone transforms from quaternion weights
+   AI name (med): blends bone transforms from quaternion weights */
 
-void FUN_00a436f0(void)
+void Anim_ApplyBonePoseBlend(void)
 
 {
   undefined4 *puVar1;
@@ -6262,12 +6267,13 @@ void FUN_00a436f0(void)
 
 
 
-// 00a43a20  FUN_00a43a20
+// 00a43a20  Anim_CopyBoneSet
 
 /* AI guess (low): Anim_CopyBoneSet - Copies per-bone transform data by flag
-   AI guess (low): Anim_CopyBoneSet - copies per-bone transform data where flag set */
+   AI guess (low): Anim_CopyBoneSet - copies per-bone transform data where flag set
+   AI name (med): copies per-bone transform data where flag set */
 
-void FUN_00a43a20(void)
+void Anim_CopyBoneSet(void)
 
 {
   float *pfVar1;
@@ -6349,19 +6355,20 @@ void FUN_00a43a20(void)
 
 
 
-// 00a43cf0  FUN_00a43cf0
+// 00a43cf0  Skel_InitStateArray
 
 /* AI guess (low): Init_FillStateArray - Fills state array with value 2 and sets flags
-   AI guess (low): Skel_InitStateArray - fills state array with value 2 and sets flags */
+   AI guess (low): Skel_InitStateArray - fills state array with value 2 and sets flags
+   AI name (med): fills state array with 2 and sets flags */
 
-int * FUN_00a43cf0(void)
+int * Skel_InitStateArray(void)
 
 {
   int iVar1;
   int iVar2;
   int *in_ECX;
   
-  FUN_00a436f0();
+  Anim_ApplyBonePoseBlend();
   iVar1 = *(int *)(*in_ECX + 0x10);
   iVar2 = 0;
   if (0 < iVar1) {
@@ -6386,7 +6393,7 @@ int * Havok::hk_00a43d20(void)
   int iVar2;
   int *in_ECX;
   
-  FUN_00a43a20();
+  Anim_CopyBoneSet();
   iVar1 = *(int *)(*in_ECX + 0x10);
   iVar2 = 0;
   if (0 < iVar1) {
@@ -6425,7 +6432,7 @@ void Havok::hk_00a44010(void)
   int local_5c;
   
   iVar4 = *(int *)(*in_ECX + 0x10);
-  FUN_00a43a20();
+  Anim_CopyBoneSet();
   local_5c = 0;
   if (0 < iVar4) {
     iVar14 = 0;
@@ -6490,17 +6497,18 @@ void Havok::hk_00a44010(void)
 
 
 
-// 00a44390  FUN_00a44390
+// 00a44390  Skel_GetPoseMemberPtr
 
 /* AI guess (low): Obj_GetMemberPtr - Returns pointer to member after init
-   AI guess (low): Skel_GetPoseMemberPtr - runs pose update then returns member pointer */
+   AI guess (low): Skel_GetPoseMemberPtr - runs pose update then returns member pointer
+   AI name (med): runs pose update then returns member pointer */
 
-int FUN_00a44390(void)
+int Skel_GetPoseMemberPtr(void)
 
 {
   int in_ECX;
   
-  FUN_00a436f0();
+  Anim_ApplyBonePoseBlend();
   return in_ECX + 4;
 }
 
@@ -6513,18 +6521,19 @@ int Havok::hk_00a443a0(void)
 {
   int in_ECX;
   
-  FUN_00a43a20();
+  Anim_CopyBoneSet();
   return in_ECX + 0x10;
 }
 
 
 
-// 00a443b0  FUN_00a443b0
+// 00a443b0  Skel_UpdateBoneChain
 
 /* AI guess (low): Skel_UpdateBoneChain - Walks bone table updating 0x30-byte transforms
-   AI guess (low): Skel_UpdateBoneChain - walks bone table updating 0x30-byte transforms */
+   AI guess (low): Skel_UpdateBoneChain - walks bone table updating 0x30-byte transforms
+   AI name (med): walks bone table updating 0x30-byte transforms */
 
-int FUN_00a443b0(int param_1)
+int Skel_UpdateBoneChain(int param_1)
 
 {
   byte *pbVar1;
@@ -6601,7 +6610,7 @@ int FUN_00a443b0(int param_1)
               iVar13 = iVar12 * 0x30 + iVar8;
             }
             else {
-              iVar13 = FUN_00a43420(iVar12);
+              iVar13 = Skel_UpdateFlaggedBones(iVar12);
             }
             pfVar15 = (float *)(in_ECX[1] + iVar16);
             Math_QuatToInverseMatrix(iVar13);
@@ -6663,7 +6672,7 @@ int FUN_00a443b0(int param_1)
         iVar14 = iVar14 * 0x30 + in_ECX[4];
       }
       else {
-        iVar14 = FUN_00a43420(iVar14);
+        iVar14 = Skel_UpdateFlaggedBones(iVar14);
       }
       pfVar17 = (float *)(in_ECX[1] + param_1 * 0x30);
       Math_QuatToInverseMatrix(iVar14);
@@ -6741,7 +6750,7 @@ int FUN_00a449c0(int param_1,int param_2)
     while (iVar13 = iVar13 + 1, iVar13 < iVar8) {
       if (*(short *)(*(int *)(*in_ECX + 4) + iVar13 * 2) == param_1) {
         if ((*(byte *)(iVar13 + in_ECX[7]) & 2) != 0) {
-          FUN_00a43420(iVar13);
+          Skel_UpdateFlaggedBones(iVar13);
         }
         *(undefined1 *)(iVar13 + in_ECX[7]) = 1;
         *(undefined1 *)((int)in_ECX + 0x29) = 0;
@@ -6784,7 +6793,7 @@ int FUN_00a449c0(int param_1,int param_2)
                 iVar15 = iVar14 * 0x30 + iVar9;
               }
               else {
-                iVar15 = FUN_00a43420(iVar14);
+                iVar15 = Skel_UpdateFlaggedBones(iVar14);
               }
               pfVar16 = (float *)(in_ECX[1] + iVar17);
               Math_QuatToInverseMatrix(iVar15);
@@ -6831,7 +6840,7 @@ int FUN_00a449c0(int param_1,int param_2)
     }
   }
   if ((*(byte *)(param_1 + in_ECX[7]) & 2) != 0) {
-    FUN_00a43420(param_1);
+    Skel_UpdateFlaggedBones(param_1);
   }
   *(undefined1 *)(param_1 + in_ECX[7]) = 1;
   *(undefined1 *)((int)in_ECX + 0x29) = 0;
@@ -6876,7 +6885,8 @@ void FUN_00a44e50(int param_1,uint param_2,int param_3)
 
 // 00a44ef0  FUN_00a44ef0
 
-/* AI guess (low): Geom_CountBitFlags - counts flag bit patterns over array */
+/* AI guess (low): Geom_CountBitFlags - counts flag bit patterns over array
+   AI guess (low): Geom_ComputeBitStats - counts flag bit patterns, calls field counter */
 
 void FUN_00a44ef0(int param_1,uint param_2,int *param_3)
 
@@ -7077,7 +7087,8 @@ void Havok::hk_00a45810(uint *param_1,undefined4 *param_2,int param_3)
 
 /* Source: s.cpp
    AI guess (low): Audio_ProcessSourceBlock - large float block processing in s.cpp
-   AI guess (low): Audio_ProcessSourceBlock - large float block processing, source file s.cpp */
+   AI guess (low): Audio_ProcessSourceBlock - large float block processing, source file s.cpp
+   AI guess (low): Audio_ProcessSourceBlock - large float block processing, source s.cpp */
 
 void FUN_00a459e0(int *param_1,int param_2,undefined4 *param_3)
 
@@ -8111,12 +8122,13 @@ void Arena_AllocNodes(uint param_1)
 
 
 
-// 00a47c20  FUN_00a47c20
+// 00a47c20  Anim_CopyActiveSlots
 
 /* AI guess (low): Class_CopyActiveSlots - copies flagged 4-float slots between arrays
-   AI guess (low): Anim_CopyActiveSlots - copies flagged four-float slots between arrays */
+   AI guess (low): Anim_CopyActiveSlots - copies flagged four-float slots between arrays
+   AI name (med): copies flagged four-float slots between arrays */
 
-void FUN_00a47c20(int param_1,int param_2)
+void Anim_CopyActiveSlots(int param_1,int param_2)
 
 {
   int iVar1;
@@ -8272,11 +8284,12 @@ void FUN_00a482c0(int param_1,int param_2,float *param_3,int param_4,int param_5
 
 
 
-// 00a48500  FUN_00a48500
+// 00a48500  Anim_ComputeSkinTransforms
 
-/* AI guess (low): Anim_ComputeSkinTransforms - computes bone transforms from weighted matrices */
+/* AI guess (low): Anim_ComputeSkinTransforms - computes bone transforms from weighted matrices
+   AI name (med): computes bone transforms from weighted matrices */
 
-void FUN_00a48500(int param_1,int param_2,int param_3,int param_4,int param_5)
+void Anim_ComputeSkinTransforms(int param_1,int param_2,int param_3,int param_4,int param_5)
 
 {
   float fVar1;
@@ -8464,7 +8477,7 @@ void FUN_00a48a00(int param_1,undefined4 param_2,int param_3,int param_4)
 
 /* AI guess (low): Skin_TransformQuatBlend - Applies quaternion-style deformation to vertex entries
    AI guess (low): Skin_TransformQuatBlend - applies quaternion-style deformation to vertex entries
-    */
+   AI guess (low): Skin_TransformQuatBlend - quaternion-style deformation of vertex entries */
 
 void FUN_00a48c60(int param_1,int param_2)
 
@@ -8600,7 +8613,7 @@ void Skel_ApplyWeightedTransforms(int param_1,int param_2,int param_3)
 
 /* AI guess (low): Chain_HasLinkOrEnd - Walks index chain until target or end, sets result flag
    AI guess (low): Str_WalkIndexChainUntil - walks index chain until target or end, sets result flag
-    */
+   AI guess (low): Chain_HasLinkOrEnd - walks index chain until target or end */
 
 void FUN_00a490b0(undefined4 param_1,int param_2,ushort param_3,ushort param_4)
 
@@ -11403,12 +11416,13 @@ LAB_00a4c43f:
 
 
 
-// 00a4c480  FUN_00a4c480
+// 00a4c480  Table_SumChainCounts
 
 /* AI guess (low): Table_SumChainCounts - Sums counts along chain nodes
-   AI guess (low): Table_SumChainCounts - sums counts along chain nodes */
+   AI guess (low): Table_SumChainCounts - sums counts along chain nodes
+   AI name (med): sums counts along chain nodes */
 
-int FUN_00a4c480(void)
+int Table_SumChainCounts(void)
 
 {
   int iVar1;
@@ -11424,12 +11438,13 @@ int FUN_00a4c480(void)
 
 
 
-// 00a4c4a0  FUN_00a4c4a0
+// 00a4c4a0  Table_EntryAtOffset
 
 /* AI guess (low): Unk_SumChainOffsets - Walks chain summing offsets
-   AI guess (low): Table_EntryAtOffset - walks chain summing offsets to locate entry */
+   AI guess (low): Table_EntryAtOffset - walks chain summing offsets to locate entry
+   AI name (med): walks chain summing offsets to locate entry */
 
-int FUN_00a4c4a0(int param_1)
+int Table_EntryAtOffset(int param_1)
 
 {
   int iVar1;
@@ -11454,7 +11469,7 @@ int FUN_00a4c4a0(int param_1)
 
 
 
-// 00a4c4f0  thunk_FUN_00a4c4a0
+// 00a4c4f0  Table_EntryAtOffset
 // (thunk/external - skipped)
 
 // 00a4c500  Getter_ReturnField1C
@@ -11500,7 +11515,7 @@ undefined4 * Table_FindEntryByNameB(undefined4 param_1)
   undefined4 *puVar4;
   
   iVar3 = 0;
-  iVar1 = FUN_00a4c480();
+  iVar1 = Table_SumChainCounts();
   if (0 < iVar1) {
     do {
       iVar2 = *(int *)(in_ECX + 0x1c);
@@ -11524,7 +11539,7 @@ LAB_00a4c55f:
         return puVar4;
       }
       iVar3 = iVar3 + 1;
-      iVar1 = FUN_00a4c480();
+      iVar1 = Table_SumChainCounts();
     } while (iVar3 < iVar1);
   }
   return (undefined4 *)0x0;
@@ -12161,12 +12176,13 @@ void HashTable_EraseSlot(uint param_1)
 
 
 
-// 00a4d300  FUN_00a4d300
+// 00a4d300  Hash_RebuildWithRehash
 
 /* AI guess (low): Unk_Leaf_00a4d300 - Leaf routine, no callees or strings
-   AI guess (low): Hash_RebuildWithRehash - rehashes entries into table using golden-ratio hash */
+   AI guess (low): Hash_RebuildWithRehash - rehashes entries into table using golden-ratio hash
+   AI name (med): rehashes entries using golden-ratio constant 0x9e3779b1 */
 
-void FUN_00a4d300(undefined1 *param_1)
+void Hash_RebuildWithRehash(undefined1 *param_1)
 
 {
   uint uVar1;
@@ -14672,12 +14688,13 @@ int Type_ComputeElementSize(void)
 
 
 
-// 00a50140  FUN_00a50140
+// 00a50140  Type_ComputeSizeRecursive
 
 /* AI guess (low): Unk_ProcessNamed - Helper calls and global DAT_00fcad6a
-   AI guess (low): Type_ComputeSizeRecursive - helper calls, maps type byte with special cases */
+   AI guess (low): Type_ComputeSizeRecursive - helper calls, maps type byte with special cases
+   AI name (med): recursive type size with special-case type codes */
 
-uint FUN_00a50140(void)
+uint Type_ComputeSizeRecursive(void)
 
 {
   byte bVar1;
@@ -14698,17 +14715,17 @@ uint FUN_00a50140(void)
   else if (uVar2 == 0x19) {
     uVar2 = 1;
     iVar5 = 0;
-    iVar3 = FUN_00a4c480();
+    iVar3 = Table_SumChainCounts();
     if (0 < iVar3) {
       do {
-        FUN_00a4c4a0(iVar5);
-        iVar3 = FUN_00a50140();
+        Table_EntryAtOffset(iVar5);
+        iVar3 = Type_ComputeSizeRecursive();
         if ((int)uVar2 < iVar3) {
-          FUN_00a4c4a0(iVar5);
-          uVar2 = FUN_00a50140();
+          Table_EntryAtOffset(iVar5);
+          uVar2 = Type_ComputeSizeRecursive();
         }
         iVar5 = iVar5 + 1;
-        iVar3 = FUN_00a4c480();
+        iVar3 = Table_SumChainCounts();
       } while (iVar5 < iVar3);
     }
   }
@@ -14740,12 +14757,13 @@ undefined1 Getter_ByteAt0xD(void)
 
 
 
-// 00a502a0  FUN_00a502a0
+// 00a502a0  Type_GetCode
 
 /* AI guess (low): Type_GetCode - Maps type byte to code with special cases
-   AI guess (low): Type_GetCode - maps type byte to code with special cases */
+   AI guess (low): Type_GetCode - maps type byte to code with special cases
+   AI name (med): maps type byte to code with special cases */
 
-int FUN_00a502a0(void)
+int Type_GetCode(void)
 
 {
   byte bVar1;
@@ -17859,7 +17877,8 @@ void Mat4_TransformDirection(float *param_1,float *param_2)
 
 // 00a55800  FUN_00a55800
 
-/* AI guess (low): Vec_NormalizeTransformed - computes vector from table coefficients, normalizes */
+/* AI guess (low): Vec_NormalizeTransformed - computes vector from table coefficients, normalizes
+   AI guess (low): Vec_NormalizeTransformed - vector from table coefficients, normalized */
 
 void FUN_00a55800(float *param_1,float *param_2,int param_3,int param_4,float *param_5)
 

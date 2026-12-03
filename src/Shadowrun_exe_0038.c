@@ -1235,12 +1235,13 @@ uint Container_CountNodes(void)
 
 
 
-// 0085ed80  FUN_0085ed80
+// 0085ed80  Iter_CopyRangeFromContainer
 
 /* AI guess (low): Obj_CopyPairFields - Copies two fields from source object into output
-   AI guess (low): Iter_CopyRangeFromContainer - copies two fields from source container */
+   AI guess (low): Iter_CopyRangeFromContainer - copies two fields from source container
+   AI name (med): Copies two fields from source container into output */
 
-void FUN_0085ed80(int *param_1)
+void Iter_CopyRangeFromContainer(int *param_1)
 
 {
   int in_ECX;
@@ -1507,7 +1508,7 @@ void Class_NotifyEachChild(undefined4 param_1)
   undefined4 *local_8;
   undefined4 *local_4;
   
-  FUN_0085ed80(local_c);
+  Iter_CopyRangeFromContainer(local_c);
   for (; local_8 != local_4; local_8 = local_8 + 1) {
     piVar1 = (int *)*local_8;
     Player_UpdateRespawnPose(param_1);
@@ -1533,7 +1534,7 @@ void Array_CallVirtualIfNotFlag(undefined4 param_1)
   undefined4 *local_8;
   undefined4 *local_4;
   
-  FUN_0085ed80(local_c);
+  Iter_CopyRangeFromContainer(local_c);
   puVar3 = local_8;
   while (puVar3 != local_4) {
     piVar1 = (int *)*puVar3;
@@ -1613,7 +1614,7 @@ void Packet_ReadWithBitset(int param_1,uint param_2)
   }
   uVar5 = param_2;
   if (local_4e == '\0') {
-    FUN_0085ed80(local_18);
+    Iter_CopyRangeFromContainer(local_18);
     uVar8 = param_2;
     for (; local_14 != local_10; local_14 = local_14 + 1) {
       (**(code **)(*(int *)*local_14 + 0x1c))(uVar8);
@@ -1788,7 +1789,7 @@ LAB_0085f667:
   bVar10 = 0;
   local_4f = 0;
   *(double *)(uVar5 + 8) = dVar4 / 1000.0;
-  FUN_0085ed80(local_24);
+  Iter_CopyRangeFromContainer(local_24);
   if (local_20 != local_1c) {
     do {
       piVar11 = (int *)*local_20;
@@ -2036,7 +2037,7 @@ void Vec_ForEachCallVtable28(undefined4 param_1)
   undefined4 *local_8;
   undefined4 *local_4;
   
-  FUN_0085ed80(local_c);
+  Iter_CopyRangeFromContainer(local_c);
   for (; local_8 != local_4; local_8 = local_8 + 1) {
     (**(code **)(*(int *)*local_8 + 0x28))(param_1);
   }
@@ -2057,7 +2058,7 @@ void Obj_ForEachCallVfunc2c(undefined4 param_1)
   undefined4 *local_8;
   undefined4 *local_4;
   
-  FUN_0085ed80(local_c);
+  Iter_CopyRangeFromContainer(local_c);
   for (; local_8 != local_4; local_8 = local_8 + 1) {
     (**(code **)(*(int *)*local_8 + 0x2c))(param_1);
   }
@@ -2078,7 +2079,7 @@ void Dispatch_ForEachCall0x30(undefined4 param_1)
   undefined4 *local_8;
   undefined4 *local_4;
   
-  FUN_0085ed80(local_c);
+  Iter_CopyRangeFromContainer(local_c);
   for (; local_8 != local_4; local_8 = local_8 + 1) {
     (**(code **)(*(int *)*local_8 + 0x30))(param_1);
   }
@@ -2418,7 +2419,7 @@ LAB_008601d6:
     if (param_2 == '\0') {
       if (0 < local_e0) {
         do {
-          FUN_0085ed80(local_c0);
+          Iter_CopyRangeFromContainer(local_c0);
           if (local_bc != local_b8) {
             iVar8 = local_ec * 3;
             piVar6 = local_bc;
@@ -2450,7 +2451,7 @@ LAB_008601d6:
     }
     else if (0 < local_e0) {
       do {
-        FUN_0085ed80(local_cc);
+        Iter_CopyRangeFromContainer(local_cc);
         piVar6 = local_c8;
         if (local_c8 != local_c4) {
           do {
@@ -2506,7 +2507,7 @@ LAB_008601d6:
       do {
         cStack_f5 = '\0';
         iVar8 = 0;
-        FUN_0085ed80(auStack_a8);
+        Iter_CopyRangeFromContainer(auStack_a8);
         if (piStack_a4 != piStack_a0) {
           do {
             iVar3 = *piStack_a4;
@@ -2524,7 +2525,7 @@ LAB_008601d6:
             Bitset_AppendBit(&cStack_f5);
           }
           _DAT_01943020 = _DAT_01943020 + 1;
-          FUN_0085ed80(auStack_9c);
+          Iter_CopyRangeFromContainer(auStack_9c);
           if (piStack_98 != piStack_94) {
             do {
               *(short *)(&DAT_01942fc0 + *(int *)(*piStack_98 + 100) * 2) =
@@ -2536,7 +2537,7 @@ LAB_008601d6:
         else {
           Obj_SerializeStateRecord(param_1,&local_90);
           _DAT_0194301c = _DAT_0194301c + 1;
-          FUN_0085ed80(auStack_b4);
+          Iter_CopyRangeFromContainer(auStack_b4);
           piVar6 = piStack_b0;
           if (piStack_b0 != piStack_ac) {
             do {
@@ -2752,7 +2753,7 @@ void Obj_NotifyAllChildren(undefined4 param_1)
   iVar4 = 0;
   if (0 < iVar1) {
     do {
-      FUN_0085ed80(local_c);
+      Iter_CopyRangeFromContainer(local_c);
       puVar3 = local_4;
       puVar5 = local_8;
       if (local_8 != local_4) {
@@ -2793,7 +2794,7 @@ void Class_ForEachVcall2c(undefined4 param_1)
   iVar4 = 0;
   if (0 < iVar1) {
     do {
-      FUN_0085ed80(local_c);
+      Iter_CopyRangeFromContainer(local_c);
       puVar3 = local_4;
       puVar5 = local_8;
       if (local_8 != local_4) {
@@ -2833,7 +2834,7 @@ void Obj_BroadcastToListeners(undefined4 param_1)
   iVar4 = 0;
   if (0 < iVar1) {
     do {
-      FUN_0085ed80(local_c);
+      Iter_CopyRangeFromContainer(local_c);
       puVar3 = local_4;
       puVar5 = local_8;
       if (local_8 != local_4) {
@@ -2893,7 +2894,7 @@ undefined4 Obj_HashSignature(void)
   local_20 = 0;
   if (0 < *(int *)(in_ECX + 4)) {
     do {
-      FUN_0085ed80(local_18);
+      Iter_CopyRangeFromContainer(local_18);
       puVar2 = local_10;
       puVar6 = local_14;
       if (local_14 != local_10) {
@@ -3190,7 +3191,7 @@ void World_LogUpdateBanner(void)
           (*(char *)(iVar1 + 0xb) != '\0')) && (*(int *)(iVar1 + 0x6c) <= piVar7[1])) {
         Log_PrintFormatted(piVar7,"SLOT %d -----------------------------",iVar5);
       }
-      FUN_0085ed80(auStack_24);
+      Iter_CopyRangeFromContainer(auStack_24);
       puVar3 = puStack_1c;
       puVar8 = puStack_20;
       if (puStack_20 != puStack_1c) {
@@ -3729,7 +3730,7 @@ void Class_ReleaseObjectVector(void)
   uVar3 = DAT_01106d90 ^ (uint)(auStackY_b8 + 0x8c);
   ExceptionList = &local_c;
   local_4 = 0;
-  FUN_0085ed80(local_18);
+  Iter_CopyRangeFromContainer(local_18);
   for (; local_14 != local_10; local_14 = local_14 + 1) {
     puVar2 = (undefined4 *)*local_14;
     piVar1 = puVar2 + 0x77;
@@ -7986,7 +7987,7 @@ void Scene_ProcessProximityEvents(void)
             uStack_20 = *(undefined4 *)(iVar8 + 0xb4);
             uStack_1c = *(undefined4 *)(iVar8 + 0xb8);
             uStack_18 = *(undefined4 *)(iVar8 + 0xbc);
-            FUN_0077d520(auStack_14);
+            Obj_CopyVec3Field0xBD0(auStack_14);
             iVar8 = Handle_ResolveObject();
             uStack_2c = *(undefined4 *)(iVar8 + 0xb4);
             uStack_28 = *(undefined4 *)(iVar8 + 0xb8);
@@ -8075,7 +8076,7 @@ void Actor_UpdateBleedOut(void)
              (((char)piVar9[0x241] == '\0' && (cVar5 = Ai_SearchReachableRecursive(), cVar5 == '\0')
               ))) {
             Handle_ResolveObject();
-            FUN_0077d520();
+            Obj_CopyVec3Field0xBD0();
             Handle_ResolveObject();
             cVar5 = Test_WithinDistanceAndAngle();
             if (cVar5 != '\0') {
@@ -8197,7 +8198,8 @@ LAB_00867e50:
 
 /* WARNING: Function: __alloca_probe replaced with injection: alloca_probe */
 /* AI guess (low): Unk_LargeStackRoutine - large stack buffer routine with handle lookups
-   AI guess (low): Scene_BuildLargeTargetList - large stack buffer routine with handle lookups */
+   AI guess (low): Scene_BuildLargeTargetList - large stack buffer routine with handle lookups
+   AI guess (low): Unk_LargeStackRoutine - large stack buffer with handle lookups, structure only */
 
 void FUN_00867f40(int param_1,undefined4 param_2)
 
@@ -9126,12 +9128,13 @@ void sr::Ghost::vf18(void)
 
 
 
-// 008694d0  FUN_008694d0
+// 008694d0  Stat_ComputeDeltaFromFields
 
 /* AI guess (low): Unk_ComputeStatDelta - computes float delta from stat fields
-   AI guess (low): Stat_ComputeDeltaFromFields - float delta from stat fields */
+   AI guess (low): Stat_ComputeDeltaFromFields - float delta from stat fields
+   AI name (med): float delta from two stat fields minus helper value */
 
-float10 FUN_008694d0(void)
+float10 Stat_ComputeDeltaFromFields(void)
 
 {
   uint uVar1;
@@ -9215,7 +9218,7 @@ void sr::Ghost::vf17(float param_1)
     }
     break;
   case 5:
-    fVar6 = (float10)FUN_008694d0();
+    fVar6 = (float10)Stat_ComputeDeltaFromFields();
     if ((float)fVar6 <= 0.0) {
       fVar7 = 0.0;
       *(undefined1 *)(in_ECX + 0x38) = 1;
@@ -13219,7 +13222,7 @@ void Vector_GrowAndCopy12(undefined4 param_1,int param_2,undefined4 param_3,unde
   if (cVar4 == '\0') {
     cVar4 = Cache_IsEntryTypeTwo(param_2);
     if (cVar4 == '\0') {
-      FUN_004e9ec0(param_2);
+      Lookup_IsKeyEmptySentinel(param_2);
       param_2 = 2;
     }
     else {
@@ -13630,7 +13633,7 @@ LAB_0087171d:
               iVar17 = Table_GetEntryIfValidB();
               if (iVar17 != 0) {
                 Entity_GetPositionWithOffset(&fStack_24);
-                FUN_0077d520(auStack_18);
+                Obj_CopyVec3Field0xBD0(auStack_18);
                 Entity_GetPositionWithOffset(&fStack_30);
                 fStack_54 = fStack_30 - fStack_24;
                 fStack_50 = fStack_2c - fStack_20;
@@ -14786,7 +14789,7 @@ void Update_SyncWorldState(void)
       iVar3 = Table_LookupByKey16();
       if (((local_d5 == '\0') && (iVar3 != 0)) &&
          (cVar1 = Tree_IsAncestorOf(DAT_01279334), cVar1 != '\0')) {
-        FUN_0077d520(auStack_90);
+        Obj_CopyVec3Field0xBD0(auStack_90);
         uVar6 = Class_GetCurrentRowPtr();
         Obj_CopyState12(uVar6);
         Matrix_BuildOrthonormalFrame(auStack_90,1,2,0);
@@ -15543,7 +15546,7 @@ void sr::Glider::vf28(undefined4 param_1)
     if (*(char *)(iVar5 + 0xcfc) != '\0') {
       Camera_ApplyModeState(0);
       uVar4 = HandleTable_ResolveE();
-      FUN_007ad000(uVar4);
+      Ai_ProcessAlertState(uVar4);
       *(undefined1 *)(in_ECX + 0x48) = 1;
       *(undefined4 *)(in_ECX + 0x4c) = *(undefined4 *)(iVar3 + 0xe8);
       return;
@@ -16988,7 +16991,7 @@ void std::bad_alloc::ctor_dtor(void)
       ((int *)(&DAT_011e8cf0)[uVar2 * 2] == (int *)0x0)) ||
      (cVar1 = (**(code **)(*(int *)(&DAT_011e8cf0)[uVar2 * 2] + 0xe0))
                         (DAT_01106d90 ^ (uint)(auStack_82 + -0xe)), cVar1 == '\0')) {
-    puVar3 = (undefined4 *)FUN_007d6dd0(local_5c);
+    puVar3 = (undefined4 *)Surface_ComputeNormalOrDown(local_5c);
     *(undefined4 *)(in_ECX + 0xd8) = *puVar3;
     *(undefined4 *)(in_ECX + 0xdc) = puVar3[1];
     *(undefined4 *)(in_ECX + 0xe0) = puVar3[2];

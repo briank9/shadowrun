@@ -315,7 +315,7 @@ void sr::Condition_Device::vf33(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_005b2870();
+  iVar1 = Handle_StateOutputByTag();
   if (*(char *)(in_ECX + 0x68) == '\0') {
     *(bool *)(in_ECX + 0x21) = *(int *)(iVar1 + 0x78) == 8;
     return;
@@ -1871,7 +1871,7 @@ void sr::Condition_Control::vf33(void)
   ExceptionList = &local_14;
   iVar3 = FUN_005b28d0(DAT_01106d90 ^ (uint)(auStack_36 + -10));
   if (iVar3 == 1) {
-    FUN_005b2870();
+    Handle_StateOutputByTag();
     cVar1 = Tree_IsAncestorOf(DAT_019579e8);
     if (cVar1 != '\0') {
       if ((*(char *)(in_ECX + 0x6c) == '\0') &&
@@ -5670,12 +5670,13 @@ void sr::LoadOutPref::ctor_dtor(void)
 
 
 
-// 008a2720  FUN_008a2720
+// 008a2720  Wrap_Vector16ResizeA
 
 /* AI guess (low): Wrap_CallWithFlags - forwards with constant arguments
-   AI guess (low): Wrap_Vector16ResizeA - resize helper with constant arguments */
+   AI guess (low): Wrap_Vector16ResizeA - resize helper with constant arguments
+   AI name (med): resize helper with constant arguments */
 
-void FUN_008a2720(undefined4 param_1)
+void Wrap_Vector16ResizeA(undefined4 param_1)
 
 {
   Vector16_Resize(param_1,0x270f00000000,0xffffffff00000000);
@@ -5737,12 +5738,13 @@ void sr::LoadOutPref::vf00(byte param_1)
 
 
 
-// 008a2860  FUN_008a2860
+// 008a2860  Wrap_Vector16ResizeB
 
 /* AI guess (low): Wrap_WaitDefaultTimeout - calls FUN_008a2180 with fixed timeout
-   AI guess (low): Wrap_Vector16ResizeB - same constant resize as 008a2720 */
+   AI guess (low): Wrap_Vector16ResizeB - same constant resize as 008a2720
+   AI name (med): same constant resize as 008a2720 */
 
-void FUN_008a2860(undefined4 param_1)
+void Wrap_Vector16ResizeB(undefined4 param_1)
 
 {
   Vector16_Resize(param_1,0x270f00000000,0xffffffff00000000);
@@ -6392,12 +6394,13 @@ undefined4 Handle_ResolveObjectC(void)
 
 
 
-// 008a3dd0  FUN_008a3dd0
+// 008a3dd0  Lookup_GetValueByHandle
 
 /* AI guess (low): Unk_ReturnZero_008a3dd0 - Tiny body, no callees
-   AI guess (low): Lookup_GetValueByHandleB - same handle lookup as 008832b0 */
+   AI guess (low): Lookup_GetValueByHandleB - same handle lookup as 008832b0
+   AI name (med): handle table lookup returns stored value or zero */
 
-undefined4 FUN_008a3dd0(void)
+undefined4 Lookup_GetValueByHandle(void)
 
 {
   uint *in_ECX;
@@ -7180,7 +7183,7 @@ undefined4 Obj_CanProcessTimedRequest(int param_1,int param_2)
     if (iVar2 != *(int *)(in_ECX + 0x8c)) {
       do {
         iVar3 = Handle_ResolveObjectC();
-        if ((((iVar3 == param_2) && (iVar3 = FUN_008a3dd0(), iVar3 != 0)) &&
+        if ((((iVar3 == param_2) && (iVar3 = Lookup_GetValueByHandle(), iVar3 != 0)) &&
             (*(int *)(param_1 + 0x10) <= *(int *)(iVar3 + 0x10))) && (*(int *)(param_1 + 0x10) != 7)
            ) {
           return 0;
@@ -9162,7 +9165,8 @@ void Connect::ParamErrorBase::ctor_dtor(int *param_1)
 /* WARNING: Removing unreachable block (ram,0x008a8ce7) */
 /* AI guess (low): Ctx_ProcessPendingRequests - Very large routine with vtable calls and locals
    AI guess (low): Ctx_ProcessPendingRequests - very large routine with vtable calls, dead blocks
-   removed */
+   removed
+   AI guess (low): Unk_ProcessPendingLarge - very large routine with vtable calls, structure only */
 
 void FUN_008a7c80(int *param_1,undefined4 param_2,int param_3,int param_4,undefined4 param_5,
                  int *param_6,int param_7,int *param_8,int param_9,undefined4 *param_10)
@@ -10847,7 +10851,7 @@ LAB_008aab3a:
         iVar7 = *(int *)(local_254 + 0x18);
 LAB_008aab41:
         if (iVar7 != -1) {
-          uVar10 = FUN_008b9dd0(local_24c);
+          uVar10 = Getter_LookupMapValueByHandle(local_24c);
           cVar4 = Lookup_PairMatchesMapped(*(undefined4 *)(*piVar18 + 0x14),uVar10);
           if (((cVar4 != '\0') &&
               (iVar7 = *piVar18, acStack_54[iStack_23c * 9 + *(int *)(iVar7 + 0x10)] == '\0')) &&
@@ -10957,7 +10961,7 @@ LAB_008aae9b:
             iVar9 = *(int *)(local_254 + 0x18);
           }
           if (local_244 == 0) {
-            uVar10 = FUN_008b9dd0(local_24c);
+            uVar10 = Getter_LookupMapValueByHandle(local_24c);
           }
           else {
             uVar10 = Obj_GetChildValue(local_244);
@@ -11313,7 +11317,7 @@ void AI_FindNearestTargetDistance(int param_1,float param_2,char param_3)
         if (0 < iStack_28) {
           do {
             iVar5 = List_GetNthValidEntry(iVar10);
-            pcVar6 = (char *)FUN_0077ee60(param_2);
+            pcVar6 = (char *)Lookup_FindPtrByHandle(param_2);
             if (pcVar6 != (char *)0x0) {
               if (*pcVar6 != '\0') {
                 uVar7 = *(uint *)(iVar5 + 0x11c) & 0xffff;
@@ -11371,7 +11375,7 @@ void AI_FindNearestTargetDistance(int param_1,float param_2,char param_3)
         if (0 < iStack_1c) {
           do {
             iVar5 = List_GetNthValidEntry(iStack_38);
-            pcVar6 = (char *)FUN_0077ee60(iVar3);
+            pcVar6 = (char *)Lookup_FindPtrByHandle(iVar3);
             if (pcVar6 != (char *)0x0) {
               if (*pcVar6 != '\0') {
                 uVar7 = *(uint *)(iVar5 + 0x11c) & 0xffff;
@@ -11513,7 +11517,7 @@ void Target_FindNearestCandidate(int param_1)
         if (0 < iStack_24) {
           do {
             iVar2 = List_GetNthValidEntry(iVar7);
-            pcVar3 = (char *)FUN_0077ee60(param_1);
+            pcVar3 = (char *)Lookup_FindPtrByHandle(param_1);
             if ((pcVar3 != (char *)0x0) && (*pcVar3 != '\0')) {
               uVar5 = *(uint *)(iVar2 + 0x11c) & 0xffff;
               iStack_14 = (&DAT_011e8cf0)[uVar5 * 2];
@@ -13909,12 +13913,13 @@ void Wrap_Forward00480d20(void)
 
 
 
-// 008aff80  FUN_008aff80
+// 008aff80  TreeIter_WalkToFlaggedLeft
 
 /* AI guess (low): Unk_RecurseNoopB - Recursive self-call
-   AI guess (low): Tree_WalkLeftToSentinelB - same sentinel walk as 00888130 */
+   AI guess (low): Tree_WalkLeftToSentinelB - same sentinel walk as 00888130
+   AI name (med): walks links until flag at +0x15 is set */
 
-void FUN_008aff80(int *param_1)
+void TreeIter_WalkToFlaggedLeft(int *param_1)
 
 {
   char cVar1;
@@ -13969,12 +13974,13 @@ void Tree_RemoveAndRelink(int *param_1)
 
 
 
-// 008b0050  FUN_008b0050
+// 008b0050  TreeIter_SeekFlaggedRight
 
 /* AI guess (low): TreeIter_SeekFlaggedB - walks links until flag at +0x15 is set
-   AI guess (low): TreeIter_SeekFlaggedB - walks links until flag at +0x15 set */
+   AI guess (low): TreeIter_SeekFlaggedB - walks links until flag at +0x15 set
+   AI name (med): walks links until flag at +0x15 is set */
 
-void FUN_008b0050(int param_1)
+void TreeIter_SeekFlaggedRight(int param_1)
 
 {
   int iVar1;
@@ -14192,12 +14198,13 @@ void Tree_RotateNodeLinks(int param_1)
 
 
 
-// 008b0330  FUN_008b0330
+// 008b0330  Wrap_TreeIterIncrementC
 
 /* AI guess (low): Thunk_ForwardInner - Single forwarding call to FUN_008b00a0
-   AI guess (low): Wrap_TreeIterIncrementD - single forward to tree iterator increment */
+   AI guess (low): Wrap_TreeIterIncrementD - single forward to tree iterator increment
+   AI name (high): forwards directly to Tree_IteratorIncrement */
 
-void FUN_008b0330(void)
+void Wrap_TreeIterIncrementC(void)
 
 {
   Tree_IteratorIncrement();
@@ -14228,12 +14235,13 @@ void Ref_ReleaseString(void)
 
 
 
-// 008b0440  FUN_008b0440
+// 008b0440  Wrap_TreeIterDecrementC
 
 /* AI guess (low): Wrap_Unk008b0280 - single call wrapper
-   AI guess (low): Wrap_TreeIterDecrementE - single forward to tree iterator decrement */
+   AI guess (low): Wrap_TreeIterDecrementE - single forward to tree iterator decrement
+   AI name (high): forwards directly to Tree_IteratorDecrement */
 
-void FUN_008b0440(void)
+void Wrap_TreeIterDecrementC(void)
 
 {
   Tree_IteratorDecrement();
@@ -14242,12 +14250,13 @@ void FUN_008b0440(void)
 
 
 
-// 008b0480  FUN_008b0480
+// 008b0480  Wrap_TreeIterIncrementD
 
 /* AI guess (low): Wrap_Unk008b00a0 - Tiny wrapper around unnamed helper
-   AI guess (low): Wrap_TreeIterIncrementE - tiny wrapper around tree iterator increment */
+   AI guess (low): Wrap_TreeIterIncrementE - tiny wrapper around tree iterator increment
+   AI name (high): forwards directly to Tree_IteratorIncrement */
 
-void FUN_008b0480(void)
+void Wrap_TreeIterIncrementD(void)
 
 {
   Tree_IteratorIncrement();
@@ -14278,12 +14287,13 @@ void Obj_ReleaseRefcountedMember(void)
 
 
 
-// 008b05d0  FUN_008b05d0
+// 008b05d0  Wrap_TreeIterDecrementD
 
 /* AI guess (low): Wrap_Unk008b0280 - single forwarding call
-   AI guess (low): Wrap_TreeIterDecrementF - single forward to tree iterator decrement */
+   AI guess (low): Wrap_TreeIterDecrementF - single forward to tree iterator decrement
+   AI name (high): forwards directly to Tree_IteratorDecrement */
 
-void FUN_008b05d0(void)
+void Wrap_TreeIterDecrementD(void)
 
 {
   Tree_IteratorDecrement();
@@ -14849,12 +14859,13 @@ void Iter_InitFromListHead(int *param_1)
 
 
 
-// 008b1360  FUN_008b1360
+// 008b1360  Wrap_TreeIterDecrementE
 
 /* AI guess (low): Wrap_Unk_008b0280 - forwards to 008b0280
-   AI guess (low): Wrap_TreeIterDecrementG - forwards to tree iterator decrement */
+   AI guess (low): Wrap_TreeIterDecrementG - forwards to tree iterator decrement
+   AI name (high): forwards directly to Tree_IteratorDecrement */
 
-void FUN_008b1360(void)
+void Wrap_TreeIterDecrementE(void)
 
 {
   Tree_IteratorDecrement();
@@ -15076,7 +15087,7 @@ void sr::srCinema::vf18(void)
     }
     Obj_SetMatrix3x4FromArray(*(int *)(in_ECX + 0x84) + 0x170);
     Table_GetRecordFields(&local_2c,&local_30,local_24,local_28,0);
-    fVar8 = (float10)FUN_00978820();
+    fVar8 = (float10)Getter_FloatAt2D0();
     local_34 = (float)fVar8;
     Camera_BuildPerspective
               (local_2c,local_30,&local_34,*(undefined4 *)(*(int *)(in_ECX + 0x84) + 0x32c),0);
@@ -15451,7 +15462,7 @@ void std::out_of_range::ctor_dtor(undefined4 param_1,int *param_2)
   puVar1 = *(undefined4 **)(in_ECX + 4);
   if ((int *)*puVar1 == param_2) {
     if (*(char *)((int)piVar7 + 0x15) == '\0') {
-      piVar3 = (int *)FUN_008aff80(piVar7);
+      piVar3 = (int *)TreeIter_WalkToFlaggedLeft(piVar7);
     }
     else {
       piVar3 = piVar5;
@@ -15461,7 +15472,7 @@ void std::out_of_range::ctor_dtor(undefined4 param_1,int *param_2)
   iVar2 = *(int *)(in_ECX + 4);
   if (*(int **)(iVar2 + 8) == param_2) {
     if (*(char *)((int)piVar7 + 0x15) == '\0') {
-      uVar4 = FUN_008b0050(piVar7);
+      uVar4 = TreeIter_SeekFlaggedRight(piVar7);
       *(undefined4 *)(iVar2 + 8) = uVar4;
     }
     else {
@@ -16348,6 +16359,7 @@ void Class_SetScaledField(float param_1)
 
 /* AI guess (low): Unk_ConstructWithAllocs - Constructs object with allocation and helper calls
    AI guess (low): Obj_ConstructWithAllocs - constructs with allocation and helper calls, truncated
+   AI guess (low): Obj_CopyFieldsAfterAlloc - allocation helpers then copies fields, body truncated
     */
 
 void FUN_008b2e70(undefined4 *param_1,undefined4 *param_2)
@@ -16637,10 +16649,10 @@ void Vec_ResizeRecords0x18(uint param_1,int param_2)
             puVar5 = puVar2 + -6;
             iVar4 = (int)puVar5 + *in_ECX + (-8 - (int)local_8);
             param_2 = param_2 + -1;
-            FUN_0049b540(iVar4);
+            Handle_AssignNodeRefChecked(iVar4);
             *(undefined1 *)(puVar2 + -7) = *(undefined1 *)(iVar4 + 4);
             *puVar5 = *(uint *)(iVar4 + 8);
-            FUN_0049b540(iVar4 + 0xc);
+            Handle_AssignNodeRefChecked(iVar4 + 0xc);
             *(undefined1 *)(puVar2 + -4) = *(undefined1 *)(iVar4 + 0x10);
             puVar2[-3] = *(uint *)(iVar4 + 0x14);
             puVar2 = puVar5;
@@ -16784,10 +16796,10 @@ void Vec24_GrowAndMoveEntries(int param_1)
         puVar7 = puVar3 + -6;
         iVar6 = in_ECX[2] + (-8 - (int)local_c) + (int)puVar7;
         iVar5 = iVar5 + -1;
-        FUN_0049b540(iVar6);
+        Handle_AssignNodeRefChecked(iVar6);
         *(undefined1 *)(puVar3 + -7) = *(undefined1 *)(iVar6 + 4);
         *puVar7 = *(uint *)(iVar6 + 8);
-        FUN_0049b540(iVar6 + 0xc);
+        Handle_AssignNodeRefChecked(iVar6 + 0xc);
         *(undefined1 *)(puVar3 + -4) = *(undefined1 *)(iVar6 + 0x10);
         puVar3[-3] = *(uint *)(iVar6 + 0x14);
         if (iVar5 == 0) break;
@@ -16915,10 +16927,10 @@ void sr::CameraPath::vf01(int *param_1,uint *param_2,int param_3)
                     puVar14 = puVar10 + -6;
                     iVar13 = (int)puVar14 + *(int *)(in_ECX + 0x28) + (int)uStack_6640;
                     iVar9 = iVar9 + -1;
-                    FUN_0049b540(iVar13);
+                    Handle_AssignNodeRefChecked(iVar13);
                     *(undefined1 *)(puVar10 + -7) = *(undefined1 *)(iVar13 + 4);
                     *puVar14 = *(uint *)(iVar13 + 8);
-                    FUN_0049b540(iVar13 + 0xc);
+                    Handle_AssignNodeRefChecked(iVar13 + 0xc);
                     *(undefined1 *)(puVar10 + -4) = *(undefined1 *)(iVar13 + 0x10);
                     puVar10[-3] = *(uint *)(iVar13 + 0x14);
                     if (iVar9 == 0) break;
@@ -18871,7 +18883,7 @@ LAB_008b6ccd:
       } while (local_6c < uVar9);
       if (0.0 < local_70) {
         Bounds_ResetMinMax();
-        FUN_00595d60(param_2,4,auStack_20,1,1);
+        Obj_SlotClaimIfValid(param_2,4,auStack_20,1,1);
         if (iStack_1c != -1) {
           *param_2 = uStack_c;
           param_2[1] = uStack_8;
@@ -19021,7 +19033,7 @@ undefined4 * Query_FindNearestEntryInRange(undefined4 *param_1,float *param_2)
     } while (uVar9 < uVar8);
     if (0.0 < (float)param_1) {
       Bounds_ResetMinMax();
-      FUN_00595d60(puVar4,0,local_20,1,1);
+      Obj_SlotClaimIfValid(puVar4,0,local_20,1,1);
       if (local_1c != -1) {
         *puVar4 = local_c;
         puVar4[1] = local_8;

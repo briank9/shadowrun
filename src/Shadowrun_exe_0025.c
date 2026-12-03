@@ -523,7 +523,7 @@ void PortAddr_DtorCookie(int param_1)
   local_c = ExceptionList;
   local_10 = DAT_01106d90 ^ (uint)local_98;
   ExceptionList = &local_c;
-  cVar1 = FUN_0063d190(DAT_01106d90 ^ (uint)(local_98 + -8));
+  cVar1 = Obj_GetFlagAF8(DAT_01106d90 ^ (uint)(local_98 + -8));
   if (cVar1 != '\0') {
     Netlib::PortAddress::ctor_dtor();
     local_4 = 0;
@@ -643,7 +643,7 @@ void Netlib::KeyPair::ctor_dtor(int param_1)
   local_1a4 = 0x80000000;
   local_2c4 = (char *)((uint)local_2c4 & 0xffffff00);
   local_2c0 = local_2c0 & 0xffffff00;
-  cVar3 = FUN_0063d190();
+  cVar3 = Obj_GetFlagAF8();
   if (cVar3 == '\0') {
     uStack_2c8 = 3;
     piVar9 = DAT_0193f898;
@@ -928,7 +928,7 @@ void Party_HandleKickRequest(int param_1)
     pcVar6 = "Received a PartyRequestKickMessage from %s, who is not the party leader";
   }
   else {
-    cVar3 = FUN_0063d190();
+    cVar3 = Obj_GetFlagAF8();
     if (cVar3 == '\0') {
       piVar5 = DAT_0193f91c;
       if (DAT_0193f91c == (int *)0x0) {
@@ -1690,7 +1690,7 @@ void PCNetwork::PartyUserCreateRequestMessage::vf01(int param_1)
     Wrap_0062ed70(in_ECX + 0x60);
   }
   else {
-    FUN_0063cfa0(in_ECX + 0x60);
+    Wrap_WriteBitsCode5(in_ECX + 0x60);
   }
   if (*(int *)(param_1 + 4) == 2) {
     Wrap_CallFlag3_0062f780(in_ECX + 0xa8);
@@ -3251,7 +3251,7 @@ void Server_LogOpenStatus(int param_1)
       return;
     }
     ppuStack_98 = (undefined1 **)0x6958ce;
-    cVar1 = FUN_0063d190();
+    cVar1 = Obj_GetFlagAF8();
     if (cVar1 == '\0') {
       ppuStack_98 = &puStack_38;
       puStack_38 = (undefined1 *)0x1;
@@ -3272,7 +3272,7 @@ void Server_LogOpenStatus(int param_1)
   if ((*(byte *)(in_ECX + 0x4d1) & 8) != 0) {
     in_ECX[0x4d1] = 0;
     ppuStack_98 = (undefined1 **)0x694e1c;
-    cVar1 = FUN_0063d190();
+    cVar1 = Obj_GetFlagAF8();
     if (cVar1 == '\0') {
       puVar6 = DAT_0193fb3c;
       if (DAT_0193fb3c == (undefined *)0x0) {
@@ -3950,7 +3950,7 @@ void Party_ProcessStateUpdate(int param_1)
           }
         }
         else {
-          cVar1 = FUN_0063d190();
+          cVar1 = Obj_GetFlagAF8();
           if (cVar1 == '\0') {
             if (DAT_0193fc20 == (undefined *)0x0) {
               CritSect_EnterAddRef();
@@ -4062,7 +4062,7 @@ void Party_ProcessStateUpdate(int param_1)
           in_ECX[0x4d1] = 0;
         }
         else {
-          cVar1 = FUN_0063d190();
+          cVar1 = Obj_GetFlagAF8();
           if (cVar1 == '\0') {
             uStack_20 = 3;
             Party_SendAuthorityResponse();
@@ -4215,7 +4215,7 @@ void Party_HandleDestinationRequest(char *param_1)
     ExceptionList = local_c;
     return;
   }
-  cVar2 = FUN_0063d190();
+  cVar2 = Obj_GetFlagAF8();
   if (cVar2 == '\0') {
     piVar6 = DAT_0193fc74;
     if (DAT_0193fc74 == (int *)0x0) {
@@ -4764,7 +4764,7 @@ void Netlib::KeyPair::ctor_dtor(int param_1)
     pcVar13 = "Received a PartyMemberResponseMessage from someone who is not a party member";
   }
   else {
-    cVar3 = FUN_0063d190();
+    cVar3 = Obj_GetFlagAF8();
     puVar7 = DAT_0193fe1c;
     puVar8 = DAT_0193fe0c;
     puVar9 = DAT_0193fddc;
@@ -5009,7 +5009,7 @@ void Netlib::KeyPair::ctor_dtor(int param_1)
         goto LAB_00697834;
       }
     }
-    cVar3 = FUN_0063d190();
+    cVar3 = Obj_GetFlagAF8();
     if (cVar3 != '\0') {
       piVar5 = DAT_0193fd8c;
       if (DAT_0193fd8c == (int *)0x0) {
@@ -5917,7 +5917,7 @@ LAB_00698746:
           iVar5 = 0;
 LAB_0069874b:
           if (iVar5 == 0) {
-            cVar4 = FUN_0063d190();
+            cVar4 = Obj_GetFlagAF8();
             if (cVar4 == '\0') {
               uVar2 = *(undefined4 *)(*(int *)(in_ECX + 0xca8) + 0xb08);
               cVar4 = Obj_HasActiveSubobjFlag();
@@ -8776,7 +8776,7 @@ void PCNetwork::GameUserTransaction::vf01(int param_1)
       Wrap_0062ed70(in_ECX + 0x170);
     }
     else {
-      FUN_0063cfa0(in_ECX + 0x170);
+      Wrap_WriteBitsCode5(in_ECX + 0x170);
     }
     if (*(int *)(param_1 + 4) == 2) {
       Wrap_CallFlag3_0062f780(in_ECX + 0x1b8);
@@ -9613,7 +9613,8 @@ void Counter_DecrementIfPositive(void)
 
 // 0069d240  FUN_0069d240
 
-/* AI guess (low): Unk_IncField0x0C - increments field at offset 0x0C */
+/* AI guess (low): Unk_IncField0x0C - increments field at offset 0x0C
+   AI guess (low): Unk_IncField0x0C - Increments field at offset 0x0C; structural only */
 
 void FUN_0069d240(void)
 
@@ -10666,7 +10667,7 @@ void PCNetwork::GameClientTransaction::vf01(int param_1)
     Wrap_0062ed70(in_ECX + 0xd4);
   }
   else {
-    FUN_0063cfa0(in_ECX + 0xd4);
+    Wrap_WriteBitsCode5(in_ECX + 0xd4);
   }
   iVar2 = *piVar1;
   if (iVar2 == 0) {
@@ -12001,7 +12002,7 @@ void Game_HandleStatusChange(int param_1)
       *(undefined1 *)(in_ECX + 2) = 1;
       in_ECX[3] = 0x40a00000;
     }
-    cVar3 = FUN_0063d190(uVar4);
+    cVar3 = Obj_GetFlagAF8(uVar4);
     if ((((cVar3 != '\0') && (DAT_0193e588 == 7)) && (cVar3 = Class_IsStateActive(), cVar3 == '\0'))
        && (DAT_0193f480 != 1)) {
       uStack_c0 = 0;
@@ -12713,7 +12714,7 @@ void PCNetwork::PartyClientTransaction::vf01(int param_1)
     Wrap_0062ed70(in_ECX + 0xd4);
   }
   else {
-    FUN_0063cfa0(in_ECX + 0xd4);
+    Wrap_WriteBitsCode5(in_ECX + 0xd4);
   }
   if (*piVar1 == 0) {
     if (*(int *)(param_1 + 4) == 2) {
@@ -12968,7 +12969,7 @@ void PCNetwork::PartyUserTransaction::vf01(int param_1)
       Wrap_0062ed70(in_ECX + 0x170);
     }
     else {
-      FUN_0063cfa0(in_ECX + 0x170);
+      Wrap_WriteBitsCode5(in_ECX + 0x170);
     }
     if (*(int *)(param_1 + 4) == 2) {
       Wrap_CallFlag3_0062f780(in_ECX + 0x1b8);
@@ -13875,7 +13876,7 @@ void Adept::PlayerIdentifier::ctor_dtor(int param_1)
   while (puVar3 != puVar2) {
     local_58 = puVar3[3];
     Bits_MaskLowAndStore(&local_58,3);
-    FUN_0051fcc0(param_1,puVar3 + 4);
+    Wrap_MaskLowAndStore8(param_1,puVar3 + 4);
     if (*(char *)((int)puVar3 + 0x15) == '\0') {
       puVar4 = (undefined4 *)puVar3[2];
       if (*(char *)((int)puVar4 + 0x15) == '\0') {
@@ -13904,7 +13905,7 @@ void Adept::PlayerIdentifier::ctor_dtor(int param_1)
   puVar3 = (undefined4 *)*puVar2;
   while (puVar3 != puVar2) {
     if (*(int *)(param_1 + 4) == 2) {
-      FUN_0067a080(puVar3 + 4);
+      Wrap_BitstreamReadU64IfZero(puVar3 + 4);
     }
     else {
       Thunk_0065D2F0(puVar3 + 4);
@@ -13939,7 +13940,7 @@ void Adept::PlayerIdentifier::ctor_dtor(int param_1)
   local_c = 0;
   local_8 = 0x80000000;
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_0067a080(&local_54);
+    Wrap_BitstreamReadU64IfZero(&local_54);
   }
   else {
     Thunk_0065D2F0(&local_54);
@@ -13948,7 +13949,7 @@ void Adept::PlayerIdentifier::ctor_dtor(int param_1)
   puVar3 = (undefined4 *)*puVar2;
   while (puVar3 != puVar2) {
     if (*(int *)(param_1 + 4) == 2) {
-      FUN_0067a080(puVar3 + 4);
+      Wrap_BitstreamReadU64IfZero(puVar3 + 4);
     }
     else {
       Thunk_0065D2F0(puVar3 + 4);
@@ -14000,7 +14001,7 @@ void Adept::PlayerIdentifier::ctor_dtor(int param_1)
   local_c = 0;
   local_8 = 0x80000000;
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_0067a080(&local_54);
+    Wrap_BitstreamReadU64IfZero(&local_54);
     __security_check_cookie(local_4 ^ (uint)&local_58);
     return;
   }
@@ -15114,7 +15115,7 @@ void Adept::PlayerIdentifier::ctor_dtor(int param_1)
     local_50 = 0;
     local_54 = vftable;
     if (*(int *)(param_1 + 4) == 2) {
-      FUN_0067a080(local_5c + 2);
+      Wrap_BitstreamReadU64IfZero(local_5c + 2);
     }
     else {
       Thunk_0065D2F0(local_5c + 2);
@@ -15130,7 +15131,7 @@ void Adept::PlayerIdentifier::ctor_dtor(int param_1)
     local_50 = 0;
     local_54 = vftable;
     if (*(int *)(param_1 + 4) == 2) {
-      FUN_0067a080(local_5c + 2);
+      Wrap_BitstreamReadU64IfZero(local_5c + 2);
     }
     else {
       Thunk_0065D2F0(local_5c + 2);
@@ -20488,7 +20489,7 @@ LAB_006ae981:
               iVar2 = piVar10[3];
             }
             while (iVar2 != 0) {
-              FUN_0049b540(piVar10[2] + (iVar2 + -1) * 4);
+              Handle_AssignNodeRefChecked(piVar10[2] + (iVar2 + -1) * 4);
               iVar2 = iVar2 + -1;
             }
             pvVar3 = (void *)piVar10[2];
@@ -21414,7 +21415,7 @@ LAB_006b0f3c:
                     iVar18 = piVar20[3];
                   }
                   while (iVar18 != 0) {
-                    FUN_0049b540(piVar20[2] + (iVar18 + -1) * 4);
+                    Handle_AssignNodeRefChecked(piVar20[2] + (iVar18 + -1) * 4);
                     iVar18 = iVar18 + -1;
                   }
                   pvVar13 = (void *)piVar20[2];
@@ -21430,7 +21431,7 @@ LAB_006b0f3c:
               piVar20[3] = uVar25;
             }
             *piVar20 = iVar12 + 1;
-            FUN_0049b540(iVar11 + iVar17);
+            Handle_AssignNodeRefChecked(iVar11 + iVar17);
             puVar22 = (uint *)(in_ECX[0x54] + iVar32 * 4);
             if ((((&DAT_011e8cf4)[(*puVar22 & 0xffff) * 2] == *puVar22) &&
                 ((&DAT_011e8cf0)[(*puVar22 & 0xffff) * 2] != 0)) &&

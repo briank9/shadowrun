@@ -1109,7 +1109,7 @@ void Obj_InitFromDescriptor(int param_1)
   bVar2 = *(byte *)(param_1 + 0x4e);
   *(byte *)(in_ECX + 0x141) = bVar2;
   *(ushort *)(in_ECX + 0x132) = (ushort)bVar1 * (ushort)bVar2;
-  FUN_0049b540(param_1 + 0x50);
+  Handle_AssignNodeRefChecked(param_1 + 0x50);
   Handle_AssignNodeRef(param_1);
   *(undefined2 *)(in_ECX + 0x130) = *(undefined2 *)(param_1 + 0x60);
   *(undefined2 *)(in_ECX + 0x204) = 0;
@@ -3010,7 +3010,7 @@ void PixelStorm::RumbleTemplate::ctor_dtor(void)
   (**(code **)(*(int *)in_ECX[0x10] + 0x10))(uVar1);
   (**(code **)(*(int *)in_ECX[0x11] + 0x10))();
   local_4 = 0xffffffff;
-  FUN_0049bbb0();
+  Class_ClearTwoArraysRelease();
   ExceptionList = local_c;
   return;
 }
@@ -3066,7 +3066,7 @@ void PixelStorm::ScreenShakeTemplate::ctor_dtor(void)
     (**(code **)(*(int *)in_ECX[0x1b] + 0x10))();
   }
   local_4 = 0xffffffff;
-  FUN_0049bbb0();
+  Class_ClearTwoArraysRelease();
   ExceptionList = local_c;
   return;
 }
@@ -3112,7 +3112,7 @@ void PixelStorm::StickMoveTemplate::ctor_dtor(void)
   (**(code **)(*(int *)in_ECX[0x12] + 0x10))();
   (**(code **)(*(int *)in_ECX[0x13] + 0x10))();
   local_4 = 0xffffffff;
-  FUN_0049bbb0();
+  Class_ClearTwoArraysRelease();
   ExceptionList = local_c;
   return;
 }
@@ -3361,7 +3361,7 @@ void PixelStorm::DirectionalHitTemplate::vf00(byte param_1)
   undefined4 *in_ECX;
   
   *in_ECX = vftable;
-  FUN_0049bbb0();
+  Class_ClearTwoArraysRelease();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
@@ -4765,7 +4765,7 @@ void PixelStorm::Specification::ctor_dtor(void)
     Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
   }
   local_4 = 0xffffffff;
-  FUN_0049bbb0(uVar2);
+  Class_ClearTwoArraysRelease(uVar2);
   ExceptionList = local_c;
   return;
 }
@@ -4875,7 +4875,7 @@ void Connect::ParamErrorBase::ctor_dtor(undefined4 param_1)
           uVar3 = puVar4[0x11];
         }
         while (uVar3 != 0) {
-          FUN_0049b540(puVar4[0x10] + (uVar3 - 1) * 4);
+          Handle_AssignNodeRefChecked(puVar4[0x10] + (uVar3 - 1) * 4);
           uVar3 = uVar3 - 1;
         }
         pvVar1 = (void *)puVar4[0x10];
@@ -5031,7 +5031,7 @@ void Connect::ParamErrorBase::ctor_dtor(int param_1)
             uVar8 = uVar2;
           }
           while (uVar8 != 0) {
-            FUN_0049b540(puVar3[0x10] + (uVar8 - 1) * 4);
+            Handle_AssignNodeRefChecked(puVar3[0x10] + (uVar8 - 1) * 4);
             uVar8 = uVar8 - 1;
           }
           pvVar1 = (void *)puVar3[0x10];
@@ -5616,7 +5616,8 @@ void Handles_DispatchVtbl74(void)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* AI guess (low): Unk_Leaf_006c2500 - Large leaf, no callees or strings
-   AI guess (low): Unk_LargeLeaf_006c2500 - large leaf function, no callees or strings */
+   AI guess (low): Unk_LargeLeaf_006c2500 - large leaf function, no callees or strings
+   AI guess (low): Unk_LargeLeaf_006c2500 - Large leaf routine, no clear callees; body cut */
 
 char FUN_006c2500(int *param_1,undefined4 *param_2,undefined4 param_3,int param_4,uint param_5,
                  int param_6,undefined4 *param_7,undefined4 *param_8)
@@ -7840,7 +7841,7 @@ LAB_006c6149:
                   if (iVar22 != 0) {
                     do {
                       iVar22 = iVar22 + -1;
-                      FUN_0049b540(piVar16[2] + iVar22 * 4);
+                      Handle_AssignNodeRefChecked(piVar16[2] + iVar22 * 4);
                     } while (iVar22 != 0);
                   }
                   pvVar15 = (void *)piVar16[2];
@@ -7857,7 +7858,7 @@ LAB_006c6149:
             }
           }
           *piVar16 = iStack_218 + 1;
-          FUN_0049b540(pfStack_350);
+          Handle_AssignNodeRefChecked(pfStack_350);
           iStack_35c = (&DAT_011e8cf0)[((uint)*pfStack_350 & 0xffff) * 2];
           fStack_358 = (float)(&DAT_011e8cf4)[((uint)*pfStack_350 & 0xffff) * 2];
           if (((fStack_358 == *pfStack_350) && (iStack_35c != 0)) &&

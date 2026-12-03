@@ -241,14 +241,15 @@ void Physics_ApplyRandomizedImpact(float param_1)
 
 
 
-// 007d2750  FUN_007d2750
+// 007d2750  Physics_UpdateBodyPose
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* AI guess (low): Physics_UpdateBodyPose - large float math on body transform state
    AI guess (low): Physics_UpdateBodyPose - Large float math on body transform state, purpose
-   unclear */
+   unclear
+   AI name (med): Large float math on body transform state; flag parameter */
 
-void FUN_007d2750(int param_1,char param_2)
+void Physics_UpdateBodyPose(int param_1,char param_2)
 
 {
   code *pcVar1;
@@ -661,7 +662,7 @@ void Actor_TickTimersAndStats(int param_1,float param_2)
     fStack_28 = fStack_28 * 0.5;
     uStack_24 = 1;
 LAB_007d3266:
-    FUN_007d2750(param_1,uStack_24);
+    Physics_UpdateBodyPose(param_1,uStack_24);
   }
   in_ECX[0x242] = (int)fStack_28;
 LAB_007d3281:
@@ -2707,12 +2708,13 @@ undefined4 Map_CheckRangeNonEmpty(undefined1 param_1)
 
 
 
-// 007d5e70  FUN_007d5e70
+// 007d5e70  Table_LookupPairHandle
 
 /* AI guess (low): Obj_SetupFromHelpers - Sets up object from helper results
-   AI guess (low): Obj_SetupFromHelpers - Sets up object from helper results, body cut */
+   AI guess (low): Obj_SetupFromHelpers - Sets up object from helper results, body cut
+   AI name (med): Map lower-bound lookup then table lookup by id */
 
-undefined4 FUN_007d5e70(undefined4 param_1)
+undefined4 Table_LookupPairHandle(undefined4 param_1)
 
 {
   int iVar1;
@@ -3468,15 +3470,16 @@ void Tree_FindOrInsert2(undefined4 *param_1,int *param_2)
 
 
 
-// 007d6dd0  FUN_007d6dd0
+// 007d6dd0  Surface_ComputeNormalOrDown
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* AI guess (low): Surface_ComputeNormalOrDown - Computes surface normal, defaults to down vector
    (truncated)
    AI guess (low): Surface_ComputeNormalOrDown - Computes surface normal, defaults to down vector,
-   truncated */
+   truncated
+   AI name (med): Computes surface normal, defaults to down vector; truncated */
 
-float * FUN_007d6dd0(float *param_1)
+float * Surface_ComputeNormalOrDown(float *param_1)
 
 {
   float fVar1;
@@ -4024,7 +4027,7 @@ float10 Havok::hk_007d81a0(void)
     }
     cVar1 = Game_CanActivateFeature();
     if (cVar1 != '\0') {
-      iVar2 = FUN_007d5e70(0x10);
+      iVar2 = Table_LookupPairHandle(0x10);
       return (float10)*(float *)(iVar2 + 0xc4);
     }
   }
@@ -4102,7 +4105,7 @@ float10 Havok::hk_007d82c0(void)
     }
     cVar1 = Game_CanActivateFeature();
     if (cVar1 != '\0') {
-      iVar2 = FUN_007d5e70(0x10);
+      iVar2 = Table_LookupPairHandle(0x10);
       return (float10)*(float *)(iVar2 + 0xb8);
     }
   }
@@ -4990,7 +4993,7 @@ void Ai_UpdateAlertState(undefined4 param_1)
       Class_SetBitAndValue(0xb,uVar1);
       if (cVar4 != '\0') {
         Obj_UpdateStateSlot();
-        iVar3 = FUN_007d5e70(0xb);
+        iVar3 = Table_LookupPairHandle(0xb);
         if (*(float *)(iVar3 + 0xe0) < *(float *)(in_ECX + 0xc70)) {
           if (*(int *)(iVar3 + 0xe4) <= *(int *)(in_ECX + 0x8cc)) {
             return;
@@ -13710,7 +13713,7 @@ void Global_ReleaseSingletonF(void)
 void sr::DeviceModel::vf10(undefined4 param_1)
 
 {
-  FUN_008ce330(param_1);
+  Serial_WriteVectorBlock(param_1);
   return;
 }
 

@@ -200,13 +200,13 @@ void std::bad_alloc::ctor_dtor(char *param_1)
 
 
 
-// 0049b540  FUN_0049b540
+// 0049b540  Handle_AssignNodeRefChecked
 
 /* AI guess (low): Unk_CallCleanupIfValid - Calls 0047C770 on both branches, table check
    AI guess (low): Handle_AssignNodeRefChecked - Table check then Handle_AssignNodeRef on both paths
-    */
+   AI name (med): table check then handle node-ref assign on both paths */
 
-void FUN_0049b540(uint *param_1)
+void Handle_AssignNodeRefChecked(uint *param_1)
 
 {
   if ((&DAT_011e8cf4)[(*param_1 & 0xffff) * 2] == *param_1) {
@@ -286,7 +286,8 @@ void Obj_ScalarDelete(byte param_1)
 // 0049b780  FUN_0049b780
 
 /* AI guess (low): Wrap_HeapRelease - single call wrapper to heap helper
-   AI guess (low): Wrap_TreeIterAdvance_49b780 - Single call wrapper, purpose unclear */
+   AI guess (low): Wrap_TreeIterAdvance_49b780 - Single call wrapper, purpose unclear
+   AI guess (low): Wrap_TreeIterAdvanceA - single call wrapper to tree iterator increment */
 
 void FUN_0049b780(void)
 
@@ -319,7 +320,8 @@ void Iter_InitLocked(int param_1)
 // 0049b8d0  FUN_0049b8d0
 
 /* AI guess (low): Wrap_ResetSubsystem - thin wrapper around reset helper
-   AI guess (low): Wrap_TreeIterAdvance_49b8d0 - Single call wrapper, purpose unclear */
+   AI guess (low): Wrap_TreeIterAdvance_49b8d0 - Single call wrapper, purpose unclear
+   AI guess (low): Wrap_TreeIterAdvanceB - single call wrapper to tree iterator increment */
 
 void FUN_0049b8d0(void)
 
@@ -469,12 +471,13 @@ void Class_InitDefaults(undefined4 param_1)
 
 
 
-// 0049bbb0  FUN_0049bbb0
+// 0049bbb0  Class_ClearTwoArraysRelease
 
 /* AI guess (low): Unk_CleanupTwoStep - stack buffer, two calls then cleanup, purpose unclear
-   AI guess (low): Class_ClearTwoArraysRelease - Two array clears then pool slot release */
+   AI guess (low): Class_ClearTwoArraysRelease - Two array clears then pool slot release
+   AI name (med): queue drain, two array clears, pool slot release */
 
-void FUN_0049bbb0(void)
+void Class_ClearTwoArraysRelease(void)
 
 {
   undefined1 auStackY_9c [128];
@@ -1561,7 +1564,7 @@ void Sync_InvokeLocked(undefined4 param_1,undefined4 param_2)
   EnterCriticalSection((LPCRITICAL_SECTION)(in_ECX + 0xc));
   InterlockedIncrement((LONG *)(in_ECX + 0x24));
   Map_FindOrInsertValue(param_1);
-  FUN_0049b540(param_2);
+  Handle_AssignNodeRefChecked(param_2);
   InterlockedDecrement((LONG *)(in_ECX + 0x24));
   LeaveCriticalSection((LPCRITICAL_SECTION)(in_ECX + 0xc));
   return;
@@ -1644,7 +1647,7 @@ int Resource_LoadAndPublish(undefined4 param_1,int param_2)
     EnterCriticalSection(lpCriticalSection);
     InterlockedIncrement((LONG *)(iVar4 + 0x24));
     Map_FindOrInsertValue(param_1);
-    FUN_0049b540(&local_50);
+    Handle_AssignNodeRefChecked(&local_50);
     InterlockedDecrement((LONG *)(iVar4 + 0x24));
     LeaveCriticalSection(lpCriticalSection);
     local_4._0_1_ = 1;
@@ -1725,7 +1728,7 @@ void Connect::ParamErrorBase::ctor_dtor(int *param_1)
     EnterCriticalSection(lpCriticalSection);
     InterlockedIncrement((LONG *)(iVar4 + 0x24));
     Map_FindOrInsertValue(uVar3);
-    FUN_0049b540(&uStack_6638);
+    Handle_AssignNodeRefChecked(&uStack_6638);
     InterlockedDecrement((LONG *)(iVar4 + 0x24));
     LeaveCriticalSection(lpCriticalSection);
     iStack_4._0_1_ = 1;
@@ -3992,7 +3995,8 @@ void sr::ObjectApplyCallback::vf00_dup(void)
 // 004a1220  FUN_004a1220
 
 /* AI guess (low): Unk_GetField0x24 - returns field at offset 0x24
-   AI guess (low): Unk_GetField0x24 - Returns field at offset 0x24 */
+   AI guess (low): Unk_GetField0x24 - Returns field at offset 0x24
+   AI guess (low): Unk_GetField0x24 - returns field at offset 0x24, no other evidence */
 
 undefined4 FUN_004a1220(void)
 
@@ -4118,12 +4122,13 @@ undefined1 Anim::AnimTransHolderState::vf18(void)
 
 
 
-// 004a1350  FUN_004a1350
+// 004a1350  Wrap_VCall18_Arg4A
 
 /* AI guess (low): Wrap_VtblCall18 - vtable slot 0x18 call with fixed argument
-   AI guess (low): Wrap_VCall18_Arg4_004a1350 - Virtual slot 0x18 call with constant 4 */
+   AI guess (low): Wrap_VCall18_Arg4_004a1350 - Virtual slot 0x18 call with constant 4
+   AI name (med): vtable slot 0x18 call with constant 4 */
 
-void FUN_004a1350(int *param_1,undefined4 param_2)
+void Wrap_VCall18_Arg4A(int *param_1,undefined4 param_2)
 
 {
   (**(code **)(*param_1 + 0x18))(param_2,4);
@@ -5389,12 +5394,13 @@ void Anim::AnimMultiHolder::vf0D(undefined4 param_1,undefined4 param_2)
 
 
 
-// 004a2830  FUN_004a2830
+// 004a2830  Wrap_VCall18_Arg4B
 
 /* AI guess (low): Wrap_VCall18_Arg4 - virtual slot 0x18 call with arg 4
-   AI guess (low): Wrap_VCall18_Arg4_004a2830 - Virtual slot 0x18 call with constant 4 */
+   AI guess (low): Wrap_VCall18_Arg4_004a2830 - Virtual slot 0x18 call with constant 4
+   AI name (med): vtable slot 0x18 call with constant 4 */
 
-void FUN_004a2830(int *param_1,undefined4 param_2)
+void Wrap_VCall18_Arg4B(int *param_1,undefined4 param_2)
 
 {
   (**(code **)(*param_1 + 0x18))(param_2,4);
@@ -5403,12 +5409,13 @@ void FUN_004a2830(int *param_1,undefined4 param_2)
 
 
 
-// 004a2850  FUN_004a2850
+// 004a2850  Wrap_VCall1C_Arg4A
 
 /* AI guess (low): Wrap_VCall1C_004a2850 - Single virtual call at slot 0x1c with constant 4
-   AI guess (low): Wrap_VCall1C_Arg4_004a2850 - Virtual slot 0x1c call with constant 4 */
+   AI guess (low): Wrap_VCall1C_Arg4_004a2850 - Virtual slot 0x1c call with constant 4
+   AI name (med): vtable slot 0x1c call with constant 4 */
 
-void FUN_004a2850(int *param_1,undefined4 param_2)
+void Wrap_VCall1C_Arg4A(int *param_1,undefined4 param_2)
 
 {
   (**(code **)(*param_1 + 0x1c))(param_2,4);
@@ -5417,12 +5424,13 @@ void FUN_004a2850(int *param_1,undefined4 param_2)
 
 
 
-// 004a2870  FUN_004a2870
+// 004a2870  Wrap_VCall18_Arg1A
 
 /* AI guess (low): Obj_VCallSlot18Arg1 - virtual slot 0x18 call with arg 1
-   AI guess (low): Wrap_VCall18_Arg1_004a2870 - Virtual slot 0x18 call with constant 1 */
+   AI guess (low): Wrap_VCall18_Arg1_004a2870 - Virtual slot 0x18 call with constant 1
+   AI name (med): vtable slot 0x18 call with constant 1 */
 
-void FUN_004a2870(int *param_1,undefined4 param_2)
+void Wrap_VCall18_Arg1A(int *param_1,undefined4 param_2)
 
 {
   (**(code **)(*param_1 + 0x18))(param_2,1);
@@ -5431,12 +5439,13 @@ void FUN_004a2870(int *param_1,undefined4 param_2)
 
 
 
-// 004a2890  FUN_004a2890
+// 004a2890  Wrap_VCall1C_Arg1A
 
 /* AI guess (low): Class_CallVirt1C_Arg1 - vtable slot 0x1c call with 1
-   AI guess (low): Wrap_VCall1C_Arg1_004a2890 - Virtual slot 0x1c call with constant 1 */
+   AI guess (low): Wrap_VCall1C_Arg1_004a2890 - Virtual slot 0x1c call with constant 1
+   AI name (med): vtable slot 0x1c call with constant 1 */
 
-void FUN_004a2890(int *param_1,undefined4 param_2)
+void Wrap_VCall1C_Arg1A(int *param_1,undefined4 param_2)
 
 {
   (**(code **)(*param_1 + 0x1c))(param_2,1);
@@ -5998,12 +6007,13 @@ void Obj_CallVtbl18Flag1(int *param_1,undefined4 param_2)
 
 
 
-// 004a2f90  FUN_004a2f90
+// 004a2f90  Wrap_VCall1C_Arg1B
 
 /* AI guess (low): Wrap_FreeViaVtable - Vtable call with flag 1 on parameter
-   AI guess (low): Wrap_VCall1C_Arg1_004a2f90 - Virtual slot 0x1c call with constant 1 */
+   AI guess (low): Wrap_VCall1C_Arg1_004a2f90 - Virtual slot 0x1c call with constant 1
+   AI name (med): vtable slot 0x1c call with constant 1 */
 
-void FUN_004a2f90(int *param_1,undefined4 param_2)
+void Wrap_VCall1C_Arg1B(int *param_1,undefined4 param_2)
 
 {
   (**(code **)(*param_1 + 0x1c))(param_2,1);
@@ -6443,12 +6453,13 @@ void Wrap_VirtualCall0x18(int *param_1,undefined4 param_2)
 
 
 
-// 004a37d0  FUN_004a37d0
+// 004a37d0  Wrap_VCall1C_Arg4B
 
 /* AI guess (low): Wrap_VtblCall1c - vtable slot 0x1c call with fixed argument
-   AI guess (low): Wrap_VCall1C_Arg4_004a37d0 - Virtual slot 0x1c call with constant 4 */
+   AI guess (low): Wrap_VCall1C_Arg4_004a37d0 - Virtual slot 0x1c call with constant 4
+   AI name (med): vtable slot 0x1c call with constant 4 */
 
-void FUN_004a37d0(int *param_1,undefined4 param_2)
+void Wrap_VCall1C_Arg4B(int *param_1,undefined4 param_2)
 
 {
   (**(code **)(*param_1 + 0x1c))(param_2,4);
@@ -6457,12 +6468,13 @@ void FUN_004a37d0(int *param_1,undefined4 param_2)
 
 
 
-// 004a37f0  FUN_004a37f0
+// 004a37f0  Wrap_VCall18_Arg4C
 
 /* AI guess (low): Wrap_VirtualSlot18 - calls virtual slot 0x18 with constant 4
-   AI guess (low): Wrap_VCall18_Arg4_004a37f0 - Virtual slot 0x18 call with constant 4 */
+   AI guess (low): Wrap_VCall18_Arg4_004a37f0 - Virtual slot 0x18 call with constant 4
+   AI name (med): vtable slot 0x18 call with constant 4 */
 
-void FUN_004a37f0(int *param_1,undefined4 param_2)
+void Wrap_VCall18_Arg4C(int *param_1,undefined4 param_2)
 
 {
   (**(code **)(*param_1 + 0x18))(param_2,4);
@@ -6471,12 +6483,13 @@ void FUN_004a37f0(int *param_1,undefined4 param_2)
 
 
 
-// 004a3810  FUN_004a3810
+// 004a3810  Wrap_VCall1C_Arg4C
 
 /* AI guess (low): Wrap_FreeViaVtable - Vtable call with flag 4 on parameter
-   AI guess (low): Wrap_VCall1C_Arg4_004a3810 - Virtual slot 0x1c call with constant 4 */
+   AI guess (low): Wrap_VCall1C_Arg4_004a3810 - Virtual slot 0x1c call with constant 4
+   AI name (med): vtable slot 0x1c call with constant 4 */
 
-void FUN_004a3810(int *param_1,undefined4 param_2)
+void Wrap_VCall1C_Arg4C(int *param_1,undefined4 param_2)
 
 {
   (**(code **)(*param_1 + 0x1c))(param_2,4);
@@ -6502,12 +6515,13 @@ void Obj_SetField8C90(undefined4 param_1,undefined4 param_2)
 
 
 
-// 004a3850  FUN_004a3850
+// 004a3850  Unk_IsField0x24Eq6
 
 /* AI guess (low): Unk_IsState0x24Is6 - Returns true when field at +0x24 equals 6
-   AI guess (low): Unk_IsField0x24Eq6 - Returns whether field at 0x24 equals 6 */
+   AI guess (low): Unk_IsField0x24Eq6 - Returns whether field at 0x24 equals 6
+   AI name (med): returns true when field at +0x24 equals 6 */
 
-bool FUN_004a3850(void)
+bool Unk_IsField0x24Eq6(void)
 
 {
   int in_ECX;
@@ -6520,7 +6534,8 @@ bool FUN_004a3850(void)
 // 004a3860  FUN_004a3860
 
 /* AI guess (low): Unk_GetFlagA4 - returns byte at offset 0xa4
-   AI guess (low): Unk_GetByteA4 - Returns byte at offset 0xa4 */
+   AI guess (low): Unk_GetByteA4 - Returns byte at offset 0xa4
+   AI guess (low): Unk_GetByteA4 - returns byte at offset 0xa4, no other evidence */
 
 undefined1 FUN_004a3860(void)
 
@@ -6535,7 +6550,8 @@ undefined1 FUN_004a3860(void)
 // 004a3870  FUN_004a3870
 
 /* AI guess (low): Class_GetField0x38 - returns field at offset 0x38
-   AI guess (low): Unk_GetField0x38 - Returns field at offset 0x38 */
+   AI guess (low): Unk_GetField0x38 - Returns field at offset 0x38
+   AI guess (low): Unk_GetField0x38 - returns field at offset 0x38, no other evidence */
 
 undefined4 FUN_004a3870(void)
 
@@ -6573,12 +6589,13 @@ void Stream_WriteDword(int *param_1,undefined4 param_2)
 
 
 
-// 004a38c0  FUN_004a38c0
+// 004a38c0  Wrap_VCall18_Arg4D
 
 /* AI guess (low): Obj_CallVtable18 - vtable slot 0x18 call with constant 4
-   AI guess (low): Wrap_VCall18_Arg4_004a38c0 - Virtual slot 0x18 call with constant 4 */
+   AI guess (low): Wrap_VCall18_Arg4_004a38c0 - Virtual slot 0x18 call with constant 4
+   AI name (med): vtable slot 0x18 call with constant 4 */
 
-void FUN_004a38c0(int *param_1,undefined4 param_2)
+void Wrap_VCall18_Arg4D(int *param_1,undefined4 param_2)
 
 {
   (**(code **)(*param_1 + 0x18))(param_2,4);
@@ -6587,12 +6604,13 @@ void FUN_004a38c0(int *param_1,undefined4 param_2)
 
 
 
-// 004a38e0  FUN_004a38e0
+// 004a38e0  Wrap_VCall1C_Arg4D
 
 /* AI guess (low): Thunk_VCall1C_Arg4 - Virtual call slot 0x1c with constant 4
-   AI guess (low): Wrap_VCall1C_Arg4_004a38e0 - Virtual slot 0x1c call with constant 4 */
+   AI guess (low): Wrap_VCall1C_Arg4_004a38e0 - Virtual slot 0x1c call with constant 4
+   AI name (med): vtable slot 0x1c call with constant 4 */
 
-void FUN_004a38e0(int *param_1,undefined4 param_2)
+void Wrap_VCall1C_Arg4D(int *param_1,undefined4 param_2)
 
 {
   (**(code **)(*param_1 + 0x1c))(param_2,4);
@@ -6601,12 +6619,13 @@ void FUN_004a38e0(int *param_1,undefined4 param_2)
 
 
 
-// 004a3900  FUN_004a3900
+// 004a3900  Obj_SetBoundsPair
 
 /* AI guess (low): Class_SetBoundsPair - Stores two fields at +0x3c and +0x40
-   AI guess (low): Obj_SetBoundsPair - Stores two fields at 0x3c and 0x40 */
+   AI guess (low): Obj_SetBoundsPair - Stores two fields at 0x3c and 0x40
+   AI name (med): stores two fields at +0x3c and +0x40 */
 
-void FUN_004a3900(undefined4 param_1,undefined4 param_2)
+void Obj_SetBoundsPair(undefined4 param_1,undefined4 param_2)
 
 {
   int in_ECX;
@@ -6762,7 +6781,8 @@ void Anim::AnimState::vf10(void)
 // 004a3a40  FUN_004a3a40
 
 /* AI guess (low): Obj_GetField0x0D - Returns byte at offset 0x0D
-   AI guess (low): Unk_GetByte0x0D - Returns byte at offset 0x0D */
+   AI guess (low): Unk_GetByte0x0D - Returns byte at offset 0x0D
+   AI guess (low): Unk_GetByte0x0D - returns byte at offset 0x0D, no other evidence */
 
 undefined1 FUN_004a3a40(void)
 
@@ -6803,7 +6823,8 @@ void Anim::AnimTransHolderState::vf12(void)
 // 004a3aa0  FUN_004a3aa0
 
 /* AI guess (low): GetFlagByte0x0E - returns byte at offset 0x0E
-   AI guess (low): Unk_GetByte0x0E - Returns byte at offset 0x0E */
+   AI guess (low): Unk_GetByte0x0E - Returns byte at offset 0x0E
+   AI guess (low): Unk_GetByte0x0E - returns byte at offset 0x0E, no other evidence */
 
 undefined1 FUN_004a3aa0(void)
 
@@ -7186,7 +7207,8 @@ void Obj_SetLinkedNode(int param_1)
 // 004a4050  FUN_004a4050
 
 /* AI guess (low): Obj_SetPairField40And94 - stores same value at two structural offsets
-   AI guess (low): Unk_SetField40And94 - Stores same value at offsets 0x40 and 0x94 */
+   AI guess (low): Unk_SetField40And94 - Stores same value at offsets 0x40 and 0x94
+   AI guess (low): Unk_SetField40And94 - stores same value at offsets 0x40 and 0x94 */
 
 void FUN_004a4050(undefined4 param_1)
 
@@ -7561,7 +7583,8 @@ undefined4 Getter_Parent(void)
 // 004a4640  FUN_004a4640
 
 /* AI guess (low): Getter_Field0x44 - Returns field at offset 0x44
-   AI guess (low): Unk_GetField0x44 - Returns field at offset 0x44 */
+   AI guess (low): Unk_GetField0x44 - Returns field at offset 0x44
+   AI guess (low): Unk_GetField0x44 - returns field at offset 0x44, no other evidence */
 
 undefined4 FUN_004a4640(void)
 
@@ -7668,12 +7691,13 @@ void Anim::AnimAction::ctor_dtor(void)
 
 
 
-// 004a4780  FUN_004a4780
+// 004a4780  Thunk_ForwardVCall18A
 
 /* AI guess (low): Thunk_Unk4a3880 - Forwards two args to FUN_004a3880
-   AI guess (low): Thunk_VCall18B_004a4780 - Forwards two args to one helper */
+   AI guess (low): Thunk_VCall18B_004a4780 - Forwards two args to one helper
+   AI name (med): forwards two args to one helper */
 
-void FUN_004a4780(undefined4 param_1,undefined4 param_2)
+void Thunk_ForwardVCall18A(undefined4 param_1,undefined4 param_2)
 
 {
   Wrap_VCall18B(param_1,param_2);
@@ -7682,26 +7706,28 @@ void FUN_004a4780(undefined4 param_1,undefined4 param_2)
 
 
 
-// 004a47a0  FUN_004a47a0
+// 004a47a0  Thunk_ForwardVCall18B
 
 /* AI guess (low): Wrap_Call004a38c0 - Forwards two parameters to unidentified routine
-   AI guess (low): Wrap_Forward_004a47a0 - Forwards two parameters to FUN_004a38c0 */
+   AI guess (low): Wrap_Forward_004a47a0 - Forwards two parameters to FUN_004a38c0
+   AI name (med): forwards two args to vcall helper 004a38c0 */
 
-void FUN_004a47a0(undefined4 param_1,undefined4 param_2)
+void Thunk_ForwardVCall18B(undefined4 param_1,undefined4 param_2)
 
 {
-  FUN_004a38c0(param_1,param_2);
+  Wrap_VCall18_Arg4D(param_1,param_2);
   return;
 }
 
 
 
-// 004a47c0  FUN_004a47c0
+// 004a47c0  Thunk_ForwardVCall18C
 
 /* AI guess (low): Wrap_ForwardTwoArgs_004a37b0 - Forwards two args to FUN_004a37b0
-   AI guess (low): Wrap_Forward_004a47c0 - Forwards two parameters to virtual-slot helper */
+   AI guess (low): Wrap_Forward_004a47c0 - Forwards two parameters to virtual-slot helper
+   AI name (med): forwards two args to virtual-slot helper */
 
-void FUN_004a47c0(undefined4 param_1,undefined4 param_2)
+void Thunk_ForwardVCall18C(undefined4 param_1,undefined4 param_2)
 
 {
   Wrap_VirtualCall0x18(param_1,param_2);
@@ -7724,29 +7750,31 @@ void Wrap_WriteDword_004a47e0(undefined4 param_1,undefined4 param_2)
 
 
 
-// 004a4800  FUN_004a4800
+// 004a4800  Thunk_ForwardVCall1CA
 
 /* AI guess (low): Wrap_Forward38e0 - single forwarding call with two args
-   AI guess (low): Wrap_Forward_004a4800 - Single forwarding call with two args */
+   AI guess (low): Wrap_Forward_004a4800 - Single forwarding call with two args
+   AI name (med): forwards two args to vcall helper 004a38e0 */
 
-void FUN_004a4800(undefined4 param_1,undefined4 param_2)
+void Thunk_ForwardVCall1CA(undefined4 param_1,undefined4 param_2)
 
 {
-  FUN_004a38e0(param_1,param_2);
+  Wrap_VCall1C_Arg4D(param_1,param_2);
   return;
 }
 
 
 
-// 004a4820  FUN_004a4820
+// 004a4820  Thunk_ForwardVCall1CB
 
 /* AI guess (low): Wrap_Forward2_004a4820 - forwards two args to helper
-   AI guess (low): Wrap_Forward_004a4820 - Forwards two args to helper */
+   AI guess (low): Wrap_Forward_004a4820 - Forwards two args to helper
+   AI name (med): forwards two args to vcall helper 004a37d0 */
 
-void FUN_004a4820(undefined4 param_1,undefined4 param_2)
+void Thunk_ForwardVCall1CB(undefined4 param_1,undefined4 param_2)
 
 {
-  FUN_004a37d0(param_1,param_2);
+  Wrap_VCall1C_Arg4B(param_1,param_2);
   return;
 }
 
@@ -7800,29 +7828,31 @@ undefined4 Identity_Return(undefined4 param_1)
 
 
 
-// 004a4880  FUN_004a4880
+// 004a4880  Thunk_ForwardVCall18D
 
 /* AI guess (low): Wrap_ForwardTwoArgs - Thin wrapper forwarding to 004a37f0
-   AI guess (low): Wrap_Forward_004a4880 - Thin wrapper forwarding two args */
+   AI guess (low): Wrap_Forward_004a4880 - Thin wrapper forwarding two args
+   AI name (med): forwards two args to vcall helper 004a37f0 */
 
-void FUN_004a4880(undefined4 param_1,undefined4 param_2)
+void Thunk_ForwardVCall18D(undefined4 param_1,undefined4 param_2)
 
 {
-  FUN_004a37f0(param_1,param_2);
+  Wrap_VCall18_Arg4C(param_1,param_2);
   return;
 }
 
 
 
-// 004a48a0  FUN_004a48a0
+// 004a48a0  Thunk_ForwardVCall1CC
 
 /* AI guess (low): Wrap_Unk_004a3810 - forwards two args to one call
-   AI guess (low): Wrap_Forward_004a48a0 - Forwards two args to one call */
+   AI guess (low): Wrap_Forward_004a48a0 - Forwards two args to one call
+   AI name (med): forwards two args to vcall helper 004a3810 */
 
-void FUN_004a48a0(undefined4 param_1,undefined4 param_2)
+void Thunk_ForwardVCall1CC(undefined4 param_1,undefined4 param_2)
 
 {
-  FUN_004a3810(param_1,param_2);
+  Wrap_VCall1C_Arg4C(param_1,param_2);
   return;
 }
 
@@ -8198,7 +8228,7 @@ void Anim::AnimTransition::vf0F(void)
           }
         }
         else {
-          FUN_004a3900(local_68,local_6c);
+          Obj_SetBoundsPair(local_68,local_6c);
         }
       }
       (**(code **)(*local_28 + 0x3c))(0,0);
@@ -8848,12 +8878,13 @@ undefined4 * Init_ZeroDwordReturnThis(void)
 
 
 
-// 004a6dd0  FUN_004a6dd0
+// 004a6dd0  Ctor_ForwardReturnThis
 
 /* AI guess (low): Thunk_00409340 - Forwards param to helper, returns this pointer
-   AI guess (low): Ctor_ForwardReturnThis - Forwards param to helper, returns this pointer */
+   AI guess (low): Ctor_ForwardReturnThis - Forwards param to helper, returns this pointer
+   AI name (med): forwards param to helper, returns this pointer */
 
-undefined4 FUN_004a6dd0(undefined4 param_1)
+undefined4 Ctor_ForwardReturnThis(undefined4 param_1)
 
 {
   undefined4 in_ECX;
@@ -8957,7 +8988,7 @@ void Anim::AnimState::ctor_dtor(undefined4 param_1)
   *(undefined1 *)((int)in_ECX + 0x19) = 0;
   in_ECX[7] = 1;
   *(undefined1 *)((int)in_ECX + 0xb) = 1;
-  FUN_004a6dd0(0);
+  Ctor_ForwardReturnThis(0);
   *(undefined1 *)(in_ECX + 3) = 0;
   ExceptionList = local_c;
   return;
@@ -8991,7 +9022,7 @@ void Anim::AnimState::vf01(undefined4 param_1,uint *param_2,int param_3)
     Obj_CallVtbl18Flag1(param_1,in_ECX + 0x18);
     Obj_CallVtbl18Flag1(param_1,in_ECX + 0x19);
     piVar1 = (int *)(in_ECX + 0x1c);
-    FUN_004a2830(param_1,piVar1);
+    Wrap_VCall18_Arg4B(param_1,piVar1);
     if ((*param_2 & 0xfff00000) < 0x800000) {
       puVar5 = &param_3;
     }
@@ -9020,14 +9051,14 @@ void Anim::AnimState::vf02(undefined4 param_1,int param_2)
   
   Stream_WriteOwnerPointer(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
-    FUN_004a2f90(param_1,in_ECX + 8);
-    FUN_004a2f90(param_1,in_ECX + 9);
-    FUN_004a2f90(param_1,in_ECX + 10);
+    Wrap_VCall1C_Arg1B(param_1,in_ECX + 8);
+    Wrap_VCall1C_Arg1B(param_1,in_ECX + 9);
+    Wrap_VCall1C_Arg1B(param_1,in_ECX + 10);
     Obj_CallVirt1CArg4C(param_1,in_ECX + 0x14);
-    FUN_004a2f90(param_1,in_ECX + 0x18);
-    FUN_004a2f90(param_1,in_ECX + 0x19);
-    FUN_004a2850(param_1,in_ECX + 0x1c);
-    FUN_004a2f90(param_1,in_ECX + 0xb);
+    Wrap_VCall1C_Arg1B(param_1,in_ECX + 0x18);
+    Wrap_VCall1C_Arg1B(param_1,in_ECX + 0x19);
+    Wrap_VCall1C_Arg4A(param_1,in_ECX + 0x1c);
+    Wrap_VCall1C_Arg1B(param_1,in_ECX + 0xb);
     Wrap_CallVirtual1C(param_1,in_ECX + 0xc);
   }
   return;
@@ -9074,7 +9105,7 @@ void Anim::AnimHolderState::vf01(undefined4 param_1,undefined4 param_2,undefined
   cVar1 = Container_HasEntries();
   if (cVar1 == '\0') {
     local_9 = '\x01';
-    FUN_004a2870(param_1,&local_9);
+    Wrap_VCall18_Arg1A(param_1,&local_9);
     if (local_9 != '\0') {
       uVar3 = Archive_CreateClassInstance(param_1,param_3,DAT_01277a68);
       *(undefined4 *)(in_ECX + 0x24) = uVar3;
@@ -9085,11 +9116,11 @@ void Anim::AnimHolderState::vf01(undefined4 param_1,undefined4 param_2,undefined
     }
     Wrap_VCall18(param_1,&local_8);
     *(undefined4 *)(in_ECX + 0x28) = local_8;
-    FUN_004a2870(param_1,in_ECX + 0x2d);
-    FUN_004a2870(param_1,in_ECX + 0x2e);
-    FUN_004a1350(param_1,in_ECX + 0x30);
-    FUN_004a1350(param_1,in_ECX + 0x34);
-    FUN_004a1350(param_1,in_ECX + 0x38);
+    Wrap_VCall18_Arg1A(param_1,in_ECX + 0x2d);
+    Wrap_VCall18_Arg1A(param_1,in_ECX + 0x2e);
+    Wrap_VCall18_Arg4A(param_1,in_ECX + 0x30);
+    Wrap_VCall18_Arg4A(param_1,in_ECX + 0x34);
+    Wrap_VCall18_Arg4A(param_1,in_ECX + 0x38);
   }
   return;
 }
@@ -9114,11 +9145,11 @@ void Anim::AnimHolderState::vf02(undefined4 param_1,undefined4 param_2)
     local_8 = *(int *)(in_ECX + 0x24);
     if (local_8 == 0) {
       local_a = 0;
-      FUN_004a2890(param_1,&local_a);
+      Wrap_VCall1C_Arg1A(param_1,&local_a);
     }
     else {
       local_9 = 1;
-      FUN_004a2890(param_1,&local_9);
+      Wrap_VCall1C_Arg1A(param_1,&local_9);
       Archive_WriteSizedBlock(param_1,param_2);
       cVar1 = Container_HasEntries();
       if (cVar1 != '\0') {
@@ -9127,8 +9158,8 @@ void Anim::AnimHolderState::vf02(undefined4 param_1,undefined4 param_2)
     }
     local_10 = *(undefined4 *)(in_ECX + 0x28);
     Obj_CallVirt1CArg4(param_1,&local_10);
-    FUN_004a2890(param_1,in_ECX + 0x2d);
-    FUN_004a2890(param_1,in_ECX + 0x2e);
+    Wrap_VCall1C_Arg1A(param_1,in_ECX + 0x2d);
+    Wrap_VCall1C_Arg1A(param_1,in_ECX + 0x2e);
     Obj_CallVirt1CArg4B(param_1,in_ECX + 0x30);
     Obj_CallVirt1CArg4B(param_1,in_ECX + 0x34);
     Obj_CallVirt1CArg4B(param_1,in_ECX + 0x38);
@@ -9237,14 +9268,14 @@ void Anim::AnimTransition::vf01(undefined4 param_1,undefined4 param_2,undefined4
     *(undefined4 *)(in_ECX + 0x28) = local_8;
     *(undefined4 *)(in_ECX + 0x2c) = local_c;
     local_d = '\0';
-    FUN_004a2870(param_1,&local_d);
+    Wrap_VCall18_Arg1A(param_1,&local_d);
     if (local_d != '\0') {
       uVar3 = ClassFactory_CreateObject(param_1,param_3,DAT_01941a2c);
       *(undefined4 *)(in_ECX + 0x3c) = uVar3;
     }
-    FUN_004a2870(param_1,in_ECX + 0xa6);
+    Wrap_VCall18_Arg1A(param_1,in_ECX + 0xa6);
     Wrap_VCall18(param_1,in_ECX + 0x48);
-    FUN_004a2870(param_1,in_ECX + 0xa9);
+    Wrap_VCall18_Arg1A(param_1,in_ECX + 0xa9);
     Wrap_VCall18B(param_1,in_ECX + 0x4c);
     Wrap_VCall18(param_1,in_ECX + 0x50);
     Wrap_VCall18(param_1,in_ECX + 0x54);
@@ -9258,21 +9289,21 @@ void Anim::AnimTransition::vf01(undefined4 param_1,undefined4 param_2,undefined4
       Wrap_VCall18(param_1,in_ECX + 100);
     }
     Wrap_VCall18(param_1,in_ECX + 0x60);
-    FUN_004a2870(param_1,in_ECX + 0xa7);
+    Wrap_VCall18_Arg1A(param_1,in_ECX + 0xa7);
     uVar4 = Key_GetUpper12Bits();
     if (uVar4 < 0x14) {
-      FUN_004a2870(param_1,&local_f);
+      Wrap_VCall18_Arg1A(param_1,&local_f);
       if (local_f == '\0') {
         *(undefined4 *)(in_ECX + 0x8c) = 0;
       }
     }
     else {
-      FUN_004a38c0(param_1,in_ECX + 0x8c);
+      Wrap_VCall18_Arg4D(param_1,in_ECX + 0x8c);
     }
-    FUN_004a2870(param_1,in_ECX + 0xa8);
+    Wrap_VCall18_Arg1A(param_1,in_ECX + 0xa8);
     Wrap_VirtualCall0x18(param_1,in_ECX + 0x34);
     local_e = '\x01';
-    FUN_004a2870(param_1,&local_e);
+    Wrap_VCall18_Arg1A(param_1,&local_e);
     if (local_e != '\0') {
       uVar3 = Archive_CreateClassInstance(param_1,param_3,DAT_01277a68);
       *(undefined4 *)(in_ECX + 0x38) = uVar3;
@@ -9310,16 +9341,16 @@ void Anim::AnimTransition::vf02(undefined4 param_1,undefined4 param_2)
     local_c = *(int *)(in_ECX + 0x3c);
     if (local_c == 0) {
       local_16 = 0;
-      FUN_004a2890(param_1,&local_16);
+      Wrap_VCall1C_Arg1A(param_1,&local_16);
     }
     else {
       local_15 = 1;
-      FUN_004a2890(param_1,&local_15);
+      Wrap_VCall1C_Arg1A(param_1,&local_15);
       Stream_WriteLengthPrefixed(param_1,param_2);
     }
-    FUN_004a2890(param_1,in_ECX + 0xa6);
+    Wrap_VCall1C_Arg1A(param_1,in_ECX + 0xa6);
     Obj_CallVirt1CArg4(param_1,in_ECX + 0x48);
-    FUN_004a2890(param_1,in_ECX + 0xa9);
+    Wrap_VCall1C_Arg1A(param_1,in_ECX + 0xa9);
     Stream_WriteDword(param_1,in_ECX + 0x4c);
     Obj_CallVirt1CArg4(param_1,in_ECX + 0x50);
     Obj_CallVirt1CArg4(param_1,in_ECX + 0x54);
@@ -9327,18 +9358,18 @@ void Anim::AnimTransition::vf02(undefined4 param_1,undefined4 param_2)
     Obj_CallVirt1CArg4(param_1,in_ECX + 0x5c);
     Obj_CallVirt1CArg4(param_1,in_ECX + 100);
     Obj_CallVirt1CArg4(param_1,in_ECX + 0x60);
-    FUN_004a2890(param_1,in_ECX + 0xa7);
-    FUN_004a38e0(param_1,in_ECX + 0x8c);
-    FUN_004a2890(param_1,in_ECX + 0xa8);
-    FUN_004a37d0(param_1,in_ECX + 0x34);
+    Wrap_VCall1C_Arg1A(param_1,in_ECX + 0xa7);
+    Wrap_VCall1C_Arg4D(param_1,in_ECX + 0x8c);
+    Wrap_VCall1C_Arg1A(param_1,in_ECX + 0xa8);
+    Wrap_VCall1C_Arg4B(param_1,in_ECX + 0x34);
     local_8 = *(int *)(in_ECX + 0x38);
     if (local_8 == 0) {
       local_18 = 0;
-      FUN_004a2890(param_1,&local_18);
+      Wrap_VCall1C_Arg1A(param_1,&local_18);
     }
     else {
       local_17 = 1;
-      FUN_004a2890(param_1,&local_17);
+      Wrap_VCall1C_Arg1A(param_1,&local_17);
       Archive_WriteSizedBlock(param_1,param_2);
       Container_HasEntries();
     }
@@ -9627,7 +9658,7 @@ float10 Anim::AnimTransition::vf0B(void)
   char cVar1;
   float10 fVar2;
   
-  cVar1 = FUN_004a3850();
+  cVar1 = Unk_IsField0x24Eq6();
   if (cVar1 == '\0') {
     fVar2 = (float10)AnimState_ComputeBlendWeight();
   }
@@ -9667,7 +9698,7 @@ void Anim::AnimAction::vf01(undefined4 param_1,undefined4 param_2,undefined4 par
   AnimTransition::vf01(param_1,uVar2,param_3);
   cVar1 = Container_HasEntries();
   if (cVar1 == '\0') {
-    FUN_004a37f0(param_1,in_ECX + 0xac);
+    Wrap_VCall18_Arg4C(param_1,in_ECX + 0xac);
   }
   return;
 }
@@ -9685,7 +9716,7 @@ void Anim::AnimAction::vf02(undefined4 param_1,undefined4 param_2)
   AnimTransition::vf02(param_1,param_2);
   cVar1 = Container_HasEntries();
   if (cVar1 == '\0') {
-    FUN_004a3810(param_1,in_ECX + 0xac);
+    Wrap_VCall1C_Arg4C(param_1,in_ECX + 0xac);
   }
   return;
 }
@@ -11963,7 +11994,8 @@ void std::bad_alloc::ctor_dtor(void)
 // 004ab420  FUN_004ab420
 
 /* AI guess (low): Setter_Field24 - Stores parameter at offset 0x24
-   AI guess (low): Unk_SetField0x24 - Stores parameter at offset 0x24 */
+   AI guess (low): Unk_SetField0x24 - Stores parameter at offset 0x24
+   AI guess (low): Unk_SetField0x24 - stores parameter at offset 0x24, no other evidence */
 
 void FUN_004ab420(undefined4 param_1)
 
@@ -12088,7 +12120,8 @@ int ArrayElemPtr_Stride4(int param_1)
 // 004ab570  FUN_004ab570
 
 /* AI guess (low): Unk_GetField0x18 - returns member at offset 0x18
-   AI guess (low): Unk_GetField0x18 - Returns member at offset 0x18 */
+   AI guess (low): Unk_GetField0x18 - Returns member at offset 0x18
+   AI guess (low): Unk_GetField0x18 - returns member at offset 0x18, no other evidence */
 
 undefined4 FUN_004ab570(void)
 
@@ -12117,7 +12150,8 @@ int Array_GetElementPtr(int param_1)
 // 004ab5b0  FUN_004ab5b0
 
 /* AI guess (low): Accessor_GetField4 - returns field at offset 4
-   AI guess (low): Unk_GetField0x04 - Returns field at offset 4 */
+   AI guess (low): Unk_GetField0x04 - Returns field at offset 4
+   AI guess (low): Accessor_GetField0x04 - returns field at offset 4, no other evidence */
 
 undefined4 FUN_004ab5b0(void)
 
@@ -15125,12 +15159,13 @@ void Anim::AnimStateEngine::vf1F
 
 
 
-// 004af700  FUN_004af700
+// 004af700  Wrap_VCall74NullGuard
 
 /* AI guess (low): Wrap_CallVtbl0x74 - Null-checked vtable call at slot 0x74
-   AI guess (low): Wrap_VCall74_NullGuard - Null-checked vtable call at slot 0x74 */
+   AI guess (low): Wrap_VCall74_NullGuard - Null-checked vtable call at slot 0x74
+   AI name (med): null-checked vtable call at slot 0x74 */
 
-undefined4 FUN_004af700(void)
+undefined4 Wrap_VCall74NullGuard(void)
 
 {
   undefined4 uVar1;
@@ -15269,12 +15304,13 @@ void Stub_Empty(void)
 
 
 
-// 004af890  FUN_004af890
+// 004af890  Obj_CheckVisibilityState
 
 /* AI guess (low): Cam_CheckVisibilityState - Virtual calls on child objects deciding return flag
-   AI guess (low): Obj_CheckVisibilityState - Virtual calls on child objects decide flag */
+   AI guess (low): Obj_CheckVisibilityState - Virtual calls on child objects decide flag
+   AI name (med): virtual calls on children decide visibility flag */
 
-undefined4 FUN_004af890(void)
+undefined4 Obj_CheckVisibilityState(void)
 
 {
   int *piVar1;

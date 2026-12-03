@@ -393,12 +393,13 @@ undefined4 Obj_IsInActiveSlot(void)
 
 
 
-// 004b0610  FUN_004b0610
+// 004b0610  Obj_GetActiveFlagByte
 
 /* AI guess (low): Class_GetStateFlagByte - checks state and returns flag byte
-   AI guess (low): Obj_GetActiveFlagByte - Checks state and returns flag byte */
+   AI guess (low): Obj_GetActiveFlagByte - Checks state and returns flag byte
+   AI name (med): checks ancestor state, returns flag byte 0x84 */
 
-uint FUN_004b0610(void)
+uint Obj_GetActiveFlagByte(void)
 
 {
   int *piVar1;
@@ -4242,12 +4243,13 @@ void Queue_DrainItems(void)
 
 
 
-// 004b5140  FUN_004b5140
+// 004b5140  Range_AcquireAllLocked
 
 /* AI guess (low): Table_ApplyRangeLocked - Loops table entries under locks
-   AI guess (low): Range_AcquireAll_004b5140 - Loops range calling pool acquire, returns 0 or 1 */
+   AI guess (low): Range_AcquireAll_004b5140 - Loops range calling pool acquire, returns 0 or 1
+   AI name (med): loops table range under locks, pool acquire */
 
-undefined4 FUN_004b5140(int *param_1)
+undefined4 Range_AcquireAllLocked(int *param_1)
 
 {
   int *piVar1;
@@ -7499,7 +7501,8 @@ undefined4 Range_ContainsIndex(uint param_1)
 // 004b89f0  FUN_004b89f0
 
 /* AI guess (low): Unk_TableOffset2x - computes offset from table entry times two
-   AI guess (low): Unk_TableOffset2x - Computes table offset from entry times two */
+   AI guess (low): Unk_TableOffset2x - Computes table offset from entry times two
+   AI guess (low): Unk_TableOffset2x - table entry times two plus base, no other evidence */
 
 int FUN_004b89f0(int param_1)
 
@@ -7781,7 +7784,7 @@ void FasaAnim::RedirectionTable::ctor_dtor(void)
                     /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX[0x18],DAT_011e86d8);
   }
-  FUN_0049bbb0();
+  Class_ClearTwoArraysRelease();
   return;
 }
 
@@ -7799,7 +7802,7 @@ void FasaAnim::RedirectionTable::vf00(byte param_1)
                     /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX[0x18],DAT_011e86d8);
   }
-  FUN_0049bbb0();
+  Class_ClearTwoArraysRelease();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
@@ -9646,7 +9649,8 @@ void Archive_ReadVolumeHeader(int param_1,int *param_2)
 
 // 004bbde0  FUN_004bbde0
 
-/* AI guess (low): Unk_BuildStackTable - Large stack-table function, body truncated in view */
+/* AI guess (low): Unk_BuildStackTable - Large stack-table function, body truncated in view
+   AI guess (low): Unk_BuildStackTable - large stack-table function; body truncated in view */
 
 void FUN_004bbde0(int param_1,int *param_2)
 
@@ -10251,7 +10255,7 @@ void FasaAnim::CachableAnim::ctor_dtor(void)
   local_4 = local_4 & 0xffffff00;
   _eh_vector_destructor_iterator_(in_ECX + 0x10,200,2,ClassDtor_ReleaseMembers);
   local_4 = 0xffffffff;
-  FUN_0049bbb0();
+  Class_ClearTwoArraysRelease();
   ExceptionList = local_c;
   return;
 }
@@ -12819,7 +12823,8 @@ void Quat_LerpNormalize(float *param_1,float *param_2,float *param_3,float *para
 
 // 004c0b20  FUN_004c0b20
 
-/* AI guess (low): Geom_BuildFromParams - Large float geometry routine, no clear strings */
+/* AI guess (low): Geom_BuildFromParams - Large float geometry routine, no clear strings
+   AI guess (low): Geom_BuildFromParams - large float geometry routine; body truncated */
 
 void FUN_004c0b20(float param_1,int param_2,int param_3)
 
@@ -14493,14 +14498,15 @@ void Vector24_Destroy(void)
 
 
 
-// 004c5c20  FUN_004c5c20
+// 004c5c20  Mesh_ProcessTriangleBatch
 
 /* AI guess (low): Mesh_ProcessTriangleBatch - large float/short geometry loop, truncated body
    AI guess (low): Mesh_ProcessTriangleBatch - Large float and short geometry loop, truncated body
-    */
+   AI name (med): float and short geometry loop, truncated body */
 
-int FUN_004c5c20(int param_1,int param_2,uint param_3,int param_4,char param_5,char param_6,
-                uint param_7)
+int Mesh_ProcessTriangleBatch
+              (int param_1,int param_2,uint param_3,int param_4,char param_5,char param_6,
+              uint param_7)
 
 {
   short *psVar1;
@@ -15150,7 +15156,7 @@ void Wrap_CallWithMember28
 {
   int in_ECX;
   
-  FUN_004c5c20(param_1,param_2,*(undefined4 *)(in_ECX + 0x28),param_3,param_4,0,0);
+  Mesh_ProcessTriangleBatch(param_1,param_2,*(undefined4 *)(in_ECX + 0x28),param_3,param_4,0,0);
   return;
 }
 
@@ -17464,12 +17470,13 @@ void Class_RunWithFlagSet(undefined4 param_1)
 
 
 
-// 004cadd0  FUN_004cadd0
+// 004cadd0  Obj_GetFieldByIndexAC
 
 /* AI guess (low): Getter_Field0xAc - Returns field at offset 0xAC or 0xB0
-   AI guess (low): Obj_GetFieldByIndexAC - Returns field 0xAC, 0xB0 or 0xB4 by index */
+   AI guess (low): Obj_GetFieldByIndexAC - Returns field 0xAC, 0xB0 or 0xB4 by index
+   AI name (med): returns field 0xAC, 0xB0 or 0xB4 by index */
 
-undefined4 FUN_004cadd0(int *param_1)
+undefined4 Obj_GetFieldByIndexAC(int *param_1)
 
 {
   int in_ECX;

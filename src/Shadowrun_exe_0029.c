@@ -1075,7 +1075,7 @@ void Config_CopyWithDefaults(int param_1,uint param_2)
     local_4f = *(undefined1 *)(param_2 + 0x38);
     local_38 = *(undefined4 *)(param_2 + 0x40);
     local_34 = *(undefined4 *)(param_2 + 0x44);
-    local_4e = FUN_0073ff70(4);
+    local_4e = Getter_CheckSlotFlag0xA3(4);
     if ((&local_1c != (undefined4 **)(param_2 + 0xa4)) &&
        (uVar2 = *(uint *)(param_2 + 0xa8), 0 < (int)uVar2)) {
       puVar4 = *(undefined4 **)(param_2 + 0xa4);
@@ -1520,11 +1520,12 @@ undefined4 Stub_ReturnZero_00739170(void)
 
 
 
-// 00739190  FUN_00739190
+// 00739190  Getter_Field0xA0
 
-/* AI guess (low): Getter_Field0xA0 - Returns field at offset 0xA0 */
+/* AI guess (low): Getter_Field0xA0 - Returns field at offset 0xA0
+   AI name (med): Returns field at offset 0xA0 via pointer */
 
-undefined4 FUN_00739190(void)
+undefined4 Getter_Field0xA0(void)
 
 {
   char *in_ECX;
@@ -1588,12 +1589,13 @@ void GameSearch_Stop(void)
 
 
 
-// 007392b0  FUN_007392b0
+// 007392b0  Obj_CallVtbl8IfIdle
 
 /* AI guess (low): Obj_CallVtbl8IfIdle - Calls vtable slot 8 when flag byte is clear
-   AI guess (low): Obj_CallVtbl8IfIdle - Calls vtable slot 8 when flag byte clear */
+   AI guess (low): Obj_CallVtbl8IfIdle - Calls vtable slot 8 when flag byte clear
+   AI name (med): Calls vtable slot 8 when flag byte is clear */
 
-void FUN_007392b0(void)
+void Obj_CallVtbl8IfIdle(void)
 
 {
   int in_ECX;
@@ -3283,12 +3285,13 @@ void std::length_error::ctor_dtor(void)
 
 
 
-// 0073b8b0  FUN_0073b8b0
+// 0073b8b0  Check_ElemCountGt3
 
 /* AI guess (low): Check_ElemCountGt3 - Returns whether element count exceeds three
-   AI guess (low): Check_ElemCountGt3 - Element count compared to three */
+   AI guess (low): Check_ElemCountGt3 - Element count compared to three
+   AI name (med): Element count of found slot compared to three */
 
-bool FUN_0073b8b0(undefined4 param_1)
+bool Check_ElemCountGt3(undefined4 param_1)
 
 {
   uint *puVar1;
@@ -4122,7 +4125,7 @@ void sr::XUISingleIntCommand::vf00(void)
     pppuVar4 = (undefined ***)(iVar2 + 0x50);
     pcStack_204 = (undefined1 *)0x73ceaf;
     pppuStack_200 = pppuVar4;
-    cVar1 = FUN_0073b8b0();
+    cVar1 = Check_ElemCountGt3();
     if (cVar1 == '\0') {
       iVar6 = in_ECX + 8;
       pcStack_204 = (char *)0x73cebe;
@@ -4183,7 +4186,7 @@ void sr::XUISingleIntCommand::vf00(void)
         piStack_1e4 = (int *)&puStack_214;
         uStack_4 = CONCAT31(uStack_4._1_3_,5);
         pppuStack_208 = pppuVar4;
-        FUN_00744e10(&puStack_214,puStack_1d8,iStack_1d4);
+        Lookup_GetRangeByIndex(&puStack_214,puStack_1d8,iStack_1d4);
         Dyconet_CreateHiveRequestMsg();
         pppuStack_200 = (undefined ***)0x73cff3;
         RefBuf_ReleaseMember();
@@ -5683,12 +5686,13 @@ void Globals_FreeTwo(void)
 
 
 
-// 0073eb30  FUN_0073eb30
+// 0073eb30  Locked_ChunkArrayPush4
 
 /* AI guess (low): Locked_ProcessValue - Under critical section, calls processing helper
-   AI guess (low): Locked_ProcessValue - Critical section around processing helper call */
+   AI guess (low): Locked_ProcessValue - Critical section around processing helper call
+   AI name (med): Pushes value into chunk array under critical section */
 
-void FUN_0073eb30(undefined1 param_1)
+void Locked_ChunkArrayPush4(undefined1 param_1)
 
 {
   LPCRITICAL_SECTION in_ECX;
@@ -6394,12 +6398,13 @@ void Serialize_EntryCountAndFields(undefined4 param_1,int *param_2)
 
 
 
-// 0073ff70  FUN_0073ff70
+// 0073ff70  Getter_CheckSlotFlag0xA3
 
 /* AI guess (low): Getter_CheckSlotFlag0xA3 - Checks slot via vtable, returns flag at 0xA3
-   AI guess (low): Getter_CheckSlotFlag0xA3 - Checks slot via vtable, returns flag 0xA3 */
+   AI guess (low): Getter_CheckSlotFlag0xA3 - Checks slot via vtable, returns flag 0xA3
+   AI name (med): Checks slot via vtable, returns flag at 0xA3 */
 
-undefined1 FUN_0073ff70(uint param_1)
+undefined1 Getter_CheckSlotFlag0xA3(uint param_1)
 
 {
   char cVar1;
@@ -7687,12 +7692,13 @@ void Config_InitDefaults(int param_1)
 
 
 
-// 00741e10  FUN_00741e10
+// 00741e10  Obj_ClampFieldsDefaults
 
 /* AI guess (low): Unk_Off0x18_00741e10 - Initializes six fields at offsets 0x18-0x2C
-   AI guess (low): Obj_InitFieldsOff18 - Initializes six fields at offsets 0x18-0x2C */
+   AI guess (low): Obj_InitFieldsOff18 - Initializes six fields at offsets 0x18-0x2C
+   AI name (med): Clamps six small fields to valid 0 or 1 range */
 
-void FUN_00741e10(void)
+void Obj_ClampFieldsDefaults(void)
 
 {
   int *piVar1;
@@ -8173,7 +8179,7 @@ LAB_007427c8:
   if (s___AVDyconetIdentifier_Netlib___010ffff0 + 0xf < (char *)(*param_2 & 0xfff00000)) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0xf0,4);
   }
-  FUN_00741e10();
+  Obj_ClampFieldsDefaults();
   uVar2 = Str_HashWideBounded512(*(undefined4 *)(in_ECX + 0x14));
   *(undefined4 *)(in_ECX + 0x98) = uVar2;
   pcVar1 = (code *)**(undefined4 **)(in_ECX + 0x50);
@@ -8791,13 +8797,14 @@ void Singleton_Release_01953f78(void)
 
 
 
-// 00743940  FUN_00743940
+// 00743940  Select_FieldByRangeBand
 
 /* AI guess (low): Select_FieldByRangeBand - Returns one of three fields depending on parameter
    range
-   AI guess (low): Select_FieldByRangeBand - Returns one of three fields by parameter range */
+   AI guess (low): Select_FieldByRangeBand - Returns one of three fields by parameter range
+   AI name (med): Returns one of three fields chosen by parameter range */
 
-undefined4 FUN_00743940(int param_1)
+undefined4 Select_FieldByRangeBand(int param_1)
 
 {
   int in_ECX;
@@ -8813,12 +8820,13 @@ undefined4 FUN_00743940(int param_1)
 
 
 
-// 00743970  FUN_00743970
+// 00743970  Class_SelectTierValue
 
 /* AI guess (low): Class_SelectTierValue - returns field chosen by index range
-   AI guess (low): Class_SelectTierValue - Returns field chosen by index range */
+   AI guess (low): Class_SelectTierValue - Returns field chosen by index range
+   AI name (med): Returns field chosen by index range */
 
-undefined4 FUN_00743970(int param_1)
+undefined4 Class_SelectTierValue(int param_1)
 
 {
   int in_ECX;
@@ -8935,12 +8943,13 @@ LAB_00743d10:
 
 
 
-// 00743ec0  FUN_00743ec0
+// 00743ec0  Mem_FillDwordRange
 
 /* AI guess (low): Unk_Leaf_00743ec0 - Small leaf, no callees or strings
-   AI guess (low): Unk_CopyPairLeaf00743ec0 - Small leaf copying pair to output params */
+   AI guess (low): Unk_CopyPairLeaf00743ec0 - Small leaf copying pair to output params
+   AI name (med): Fills dword range with value from third argument */
 
-void FUN_00743ec0(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
+void Mem_FillDwordRange(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
   for (; param_1 != param_2; param_1 = param_1 + 1) {
@@ -9655,12 +9664,13 @@ undefined4 Vec_GetEntryField18(uint *param_1)
 
 
 
-// 00744e10  FUN_00744e10
+// 00744e10  Lookup_GetRangeByIndex
 
 /* AI guess (low): Lookup_GetRangeByIndex - reads pair from one of two arrays by index
-   AI guess (low): Lookup_GetRangeByIndex - Reads pair from one of two arrays by index */
+   AI guess (low): Lookup_GetRangeByIndex - Reads pair from one of two arrays by index
+   AI name (med): Reads pair from one of two arrays by index */
 
-void FUN_00744e10(undefined4 *param_1,int param_2)
+void Lookup_GetRangeByIndex(undefined4 *param_1,int param_2)
 
 {
   undefined4 uVar1;
@@ -10961,7 +10971,7 @@ LAB_00746268:
   local_4 = 1;
   String_AssignCStr(&DAT_00f1fdc0);
   local_4._0_1_ = 2;
-  puVar4 = (undefined4 *)FUN_0046a2d0(&local_18,&param_3,local_14,uVar3);
+  puVar4 = (undefined4 *)Obj_CtorDtorReturnFirst(&local_18,&param_3,local_14,uVar3);
   local_4 = CONCAT31(local_4._1_3_,3);
   RefBuf_AssignFromCtorResult(*puVar4);
   if (local_18 != 0) {
@@ -10987,7 +10997,7 @@ LAB_00746268:
   if (cVar2 == '\0') {
     String_AssignCStr(&DAT_00f1fdc0);
     local_4._0_1_ = 5;
-    puVar4 = (undefined4 *)FUN_0046a2d0(&local_18,&param_3,&param_2);
+    puVar4 = (undefined4 *)Obj_CtorDtorReturnFirst(&local_18,&param_3,&param_2);
     local_4._0_1_ = 6;
     RefBuf_AssignFromCtorResult(*puVar4);
     if (local_18 != 0) {
@@ -11759,14 +11769,14 @@ void Vector_InsertRange(int param_1,uint param_2,undefined4 *param_3)
       Copy_DwordsFromSrc(*(int *)(in_ECX + 8),param_2 - (*(int *)(in_ECX + 8) - param_1 >> 2),
                          &param_3);
       *(int *)(in_ECX + 8) = *(int *)(in_ECX + 8) + iVar2;
-      FUN_00743ec0(param_1,*(int *)(in_ECX + 8) + param_2 * -4,&param_3);
+      Mem_FillDwordRange(param_1,*(int *)(in_ECX + 8) + param_2 * -4,&param_3);
       return;
     }
     iVar4 = iVar1 + param_2 * -4;
     uVar3 = w_memmove_s(iVar4,iVar1,iVar1);
     *(undefined4 *)(in_ECX + 8) = uVar3;
     w_memmove_s(param_1,iVar4,iVar1);
-    FUN_00743ec0(param_1,iVar2 + param_1,&param_3);
+    Mem_FillDwordRange(param_1,iVar2 + param_1,&param_3);
   }
   return;
 }
@@ -13935,7 +13945,7 @@ void Players_InitAppearanceTable(int param_1)
       local_18 = &local_44;
       puVar7[0x38] = *(undefined4 *)(iVar3 + 0xb8);
       local_44 = (undefined4 ***)local_14[0];
-      uVar2 = FUN_0073ff70();
+      uVar2 = Getter_CheckSlotFlag0xA3();
       local_28[-4] = uVar2;
       *local_28 = *(undefined1 *)(iVar3 + 0x38);
       local_28[4] = *(undefined1 *)(iVar3 + 0x39);
@@ -14664,7 +14674,7 @@ void App_StartupInit(void)
   }
   (**(code **)(*DAT_01279680 + 0x40))();
   if (DAT_0193e588 == 7) {
-    cVar1 = FUN_0063d190();
+    cVar1 = Obj_GetFlagAF8();
     if (cVar1 != '\0') {
       uStack_1c = 3;
       Wrap_AuthorizeUserSlot(&uStack_1c);
@@ -14867,7 +14877,7 @@ void Frame_UpdateTimeTrack(char param_1,char param_2)
     iVar5 = Obj_GetSubobjectAt0xFB8();
     bVar8 = *(int *)(iVar5 + 4) == 0;
     if ((*(int *)(iVar7 + 0xa8) != 9) ||
-       (((*(int *)(iVar5 + 4) == 2 && (cVar3 = FUN_0063d190(), cVar3 == '\0')) ||
+       (((*(int *)(iVar5 + 4) == 2 && (cVar3 = Obj_GetFlagAF8(), cVar3 == '\0')) ||
         (*(char *)(iVar7 + 0xe0) == '\0')))) goto LAB_0074ced2;
   }
   bVar8 = true;
@@ -15457,13 +15467,14 @@ void Sort_CompareSwapThree
 
 
 
-// 0074dc90  FUN_0074dc90
+// 0074dc90  Heap_SiftDownPairs
 
 /* AI guess (low): Unk_CallsOne_0074dc90 - Calls one helper, no strings
-   AI guess (low): Wrap_Fwd_0074dc90 - Calls one helper, no strings */
+   AI guess (low): Wrap_Fwd_0074dc90 - Calls one helper, no strings
+   AI name (med): Sift-down over 16-byte pairs with compare callback */
 
-void FUN_0074dc90(int param_1,int param_2,int param_3,undefined8 param_4,undefined8 param_5,
-                 code *param_6)
+void Heap_SiftDownPairs(int param_1,int param_2,int param_3,undefined8 param_4,undefined8 param_5,
+                       code *param_6)
 
 {
   undefined8 uVar1;
@@ -15858,8 +15869,8 @@ void Sort_HeapBuildPhase(int param_1,int param_2,undefined4 param_3)
     iVar3 = iVar2 * 0x10 + param_1;
     do {
       iVar2 = iVar2 + -1;
-      FUN_0074dc90(param_1,iVar2,iVar1,*(undefined8 *)(iVar3 + -0x10),*(undefined8 *)(iVar3 + -8),
-                   param_3);
+      Heap_SiftDownPairs(param_1,iVar2,iVar1,*(undefined8 *)(iVar3 + -0x10),
+                         *(undefined8 *)(iVar3 + -8),param_3);
       iVar3 = iVar3 + -0x10;
     } while (0 < iVar2);
   }
@@ -15954,7 +15965,7 @@ undefined4 Game_UnloadGameState(undefined *param_1)
   Worker_Loop(local_1c);
   Session_ResetState(0,0);
   Subsystems_ShutdownAll();
-  if ((DAT_0193e588 == 7) && (cVar2 = FUN_0063d190(), cVar2 != '\0')) {
+  if ((DAT_0193e588 == 7) && (cVar2 = Obj_GetFlagAF8(), cVar2 != '\0')) {
     uStack_18 = 1;
     Wrap_AuthorizeUserSlot(&uStack_18);
   }
@@ -16406,7 +16417,7 @@ void Sort_HeapSortRange(undefined8 *param_1,int param_2,undefined4 param_3)
     uVar2 = *(undefined8 *)((int)param_1 + param_2 + -8);
     *(undefined8 *)((int)param_1 + param_2 + -0x10) = *param_1;
     *(undefined8 *)((int)param_1 + param_2 + -8) = param_1[1];
-    FUN_0074dc90(param_1,0,param_2 + -0x10 >> 4,uVar1,uVar2,param_3);
+    Heap_SiftDownPairs(param_1,0,param_2 + -0x10 >> 4,uVar1,uVar2,param_3);
   }
   return;
 }
@@ -16867,7 +16878,7 @@ void Session_UpdateRemotePlayers(void)
         }
       } while (iVar9 != iVar5 + 0x60);
     }
-    cVar3 = FUN_0063d190();
+    cVar3 = Obj_GetFlagAF8();
     if (cVar3 != '\0') {
       PCNetwork::TeamIdentifier::ctor_dtor();
       cVar3 = Query_IsListEmpty();
@@ -16913,7 +16924,7 @@ void Session_UpdateRemotePlayers(void)
           if (cVar3 == '\0') {
             (**(code **)(*in_ECX + 0x90))();
             (**(code **)(DAT_0193e520 + 0x1c))();
-            uVar8 = FUN_00743970();
+            uVar8 = Class_SelectTierValue();
             if (DAT_01942c0c != '\0') {
               uVar8 = 0;
             }
@@ -17717,12 +17728,13 @@ void std::bad_alloc::ctor_dtor(char *param_1)
 
 
 
-// 007515e0  FUN_007515e0
+// 007515e0  Obj_CompareRefPair
 
 /* AI guess (low): Obj_CompareRefPair - compares two stored values to argument
-   AI guess (low): Obj_CompareRefPair - Compares two stored values to argument */
+   AI guess (low): Obj_CompareRefPair - Compares two stored values to argument
+   AI name (med): Compares two stored values to argument pair */
 
-undefined4 FUN_007515e0(int param_1)
+undefined4 Obj_CompareRefPair(int param_1)
 
 {
   int *piVar1;
@@ -18666,7 +18678,7 @@ void sr::srGameType::vf54(void)
   int *in_ECX;
   
   if (DAT_0193e588 == 7) {
-    uVar1 = FUN_0063d190();
+    uVar1 = Obj_GetFlagAF8();
     *(undefined1 *)((int)in_ECX + 0x5b) = uVar1;
     cVar2 = Team_GetIdentifierIfAvailable();
     if ((cVar2 != '\0') &&
@@ -21442,7 +21454,7 @@ void sr::srGameType::vf79(void)
   uStack_4 = 0;
   if (DAT_0193e588 == 7) {
     ppppuStack_d4 = (undefined4 ****)0x756c80;
-    cVar2 = FUN_0063d190();
+    cVar2 = Obj_GetFlagAF8();
     uStack_b2 = 1;
     if (cVar2 == '\0') goto LAB_00756c89;
   }
@@ -22185,7 +22197,7 @@ void sr::srGameType::vf5C(void)
     cVar3 = Obj_IsValidStateFlags();
     if (cVar3 != '\0') {
       piStack_3c = (int *)0x757cc9;
-      cVar3 = FUN_0063d190();
+      cVar3 = Obj_GetFlagAF8();
       if (cVar3 == '\0') {
         piVar5 = &DAT_0153cdc0;
         do {
@@ -22519,13 +22531,13 @@ void sr::srGameType::vfA0
   local_4 = 0;
   Netlib::Bitstream::vf03(0);
   if (local_4048 == 2) {
-    FUN_0067a080(param_1);
+    Wrap_BitstreamReadU64IfZero(param_1);
   }
   else {
     Thunk_0065D2F0(param_1);
   }
   if (local_4048 == 2) {
-    FUN_0067a080(param_2);
+    Wrap_BitstreamReadU64IfZero(param_2);
   }
   else {
     Thunk_0065D2F0(param_2);
@@ -22657,13 +22669,13 @@ void Adept::PlayerIdentifier::ctor_dtor(undefined4 param_1,undefined4 param_2,in
   local_ac = 0;
   local_b0 = vftable;
   if (*(int *)(param_3 + 4) == 2) {
-    FUN_0067a080(&local_60);
+    Wrap_BitstreamReadU64IfZero(&local_60);
   }
   else {
     Thunk_0065D2F0(&local_60);
   }
   if (*(int *)(param_3 + 4) == 2) {
-    FUN_0067a080(&local_b0);
+    Wrap_BitstreamReadU64IfZero(&local_b0);
   }
   else {
     Thunk_0065D2F0(&local_b0);
@@ -22969,7 +22981,7 @@ LAB_00758e2c:
                   piVar6[0x118] = piVar6[0x118] + 1;
                   piVar6[0x119] = piVar6[0x119] + 1;
                   if (local_148 == 0x13) {
-                    pcVar8 = (char *)FUN_0077ee60(local_13c);
+                    pcVar8 = (char *)Lookup_FindPtrByHandle(local_13c);
                     if (*pcVar8 == '\0') {
                       WString_Assign(&DAT_00f0d35c);
                       puVar23 = auStack_128;
@@ -23476,7 +23488,7 @@ void sr::srGameType::vf88(float param_1,float *param_2)
     cVar4 = Accessor_GetByte0x9ca(uVar5);
     if (cVar4 == '\0') {
       fVar1 = *pfVar3;
-      fVar10 = (float10)FUN_008dc620();
+      fVar10 = (float10)Prop_ReadFloat0x29c();
       param_1 = (float)((float10)fVar1 / fVar10);
       if (*(float *)(in_ECX + 0x1bc) <= param_1) {
         iVar6 = List_FindByKeyPair(pfVar3 + 2);
@@ -24728,12 +24740,13 @@ int Pool_SumNodeCounts(void)
 
 
 
-// 0075af70  FUN_0075af70
+// 0075af70  Cache_CountUnsettledEntries
 
 /* AI guess (low): Unk_Calls_480c70_0075af70 - Updates children via helpers
-   AI guess (low): Entities_UpdateChildren - Updates children via helpers, cache walk */
+   AI guess (low): Entities_UpdateChildren - Updates children via helpers, cache walk
+   AI name (med): Counts cache entries failing threshold and virtual check */
 
-int FUN_0075af70(void)
+int Cache_CountUnsettledEntries(void)
 
 {
   int *piVar1;
@@ -24784,7 +24797,7 @@ undefined4 Wrap_0075af70(undefined4 param_1)
   if (iVar1 == 0) {
     return 0;
   }
-  uVar2 = FUN_0075af70(iVar1);
+  uVar2 = Cache_CountUnsettledEntries(iVar1);
   return uVar2;
 }
 
@@ -24964,7 +24977,7 @@ int Find_UniqueMatchingEntry(void)
   if (0 < iVar1) {
     do {
       uVar2 = HandleTable_ResolveIndexed(iVar4);
-      iVar1 = FUN_0075af70(uVar2);
+      iVar1 = Cache_CountUnsettledEntries(uVar2);
       if (iVar1 != 0) {
         if (iVar3 != 0) {
           return 0;
@@ -25084,7 +25097,7 @@ void sr::srGameType::vf3D(int param_1,undefined4 param_2)
         }
       }
       else {
-        cVar2 = FUN_00409420();
+        cVar2 = IsDefaultSentinelState();
         if (cVar2 == '\0') {
           local_268 = in_ECX[0x57];
           local_264 = 7;
@@ -25105,7 +25118,7 @@ void sr::srGameType::vf3D(int param_1,undefined4 param_2)
     }
     (**(code **)(*in_ECX + 0x218))(param_1,&local_268,param_2,&local_264);
     if (((local_258 != 0) && ((char)param_2 == '\0')) &&
-       ((cVar2 = FUN_007515e0(&local_100), cVar2 != '\0' && (local_26e == '\0')))) {
+       ((cVar2 = Obj_CompareRefPair(&local_100), cVar2 != '\0' && (local_26e == '\0')))) {
       cVar2 = Cache_IsEntryTypeTwo(param_1 + 0x80);
       if (cVar2 == '\0') {
         uStack_1f8 = 0;
@@ -27181,12 +27194,13 @@ void Catch_All_0075e019(void)
 
 
 
-// 0075e090  FUN_0075e090
+// 0075e090  Vec_InsertFillDwordWrap
 
 /* AI guess (low): Unk_Calls_d7e0_0075e090 - Calls helper with parameter
-   AI guess (low): Vec_InsertFillDwordWrap - Calls helper with parameter, fill insert */
+   AI guess (low): Vec_InsertFillDwordWrap - Calls helper with parameter, fill insert
+   AI name (med): Calls fill-insert helper and recomputes element pointer */
 
-void FUN_0075e090(int *param_1,int param_2,undefined4 param_3)
+void Vec_InsertFillDwordWrap(int *param_1,int param_2,undefined4 param_3)
 
 {
   int in_ECX;

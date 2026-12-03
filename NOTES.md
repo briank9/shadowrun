@@ -123,3 +123,9 @@ Recommended: separate STANDARD Windows account `decomp` for agents + SSH (contai
   parallel (~3-4 min, ~200K tokens each, ~1M total) + Ghidra apply + re-export (~20 min, VM must be off/suspended) + push.
   Expect only ~half of the 1,389 to get a med name (hardest ones: no strings/callers, tiny helpers); the rest are better
   left until struct/class recovery makes them readable - a pass 4 would not help much.
+- 2026-12-03: HAIKU NAMING PASS 3 (naming/pass3/, 5 batches, ~3 min): the 1,389 pass-2 lows -> high 15 / med 1,007 / low 367.
+  Applied (`NAMING_DIR=naming/pass3 tools/run_applynames.sh`): 1,022 renamed. UNNAMED FUN_ NOW 367 (from 17,339 at start of AI naming).
+  NAMING PHASE DONE. Totals: pass 1 10,643 + pass 2 5,307 + pass 3 1,022 = 16,972 AI names. Leave the 367 for after struct recovery.
+  User HAS a VS2005 copy (for matching later; not needed yet).
+  RESUME NEXT: (1) mark Wwise as library (Wwise:: namespace, like MarkLibDup Havok); (2) struct/class recovery (core classes by
+  Claude, rest Haiku); (3) source-file split; (4) PC setup + VS2005 -> matching.

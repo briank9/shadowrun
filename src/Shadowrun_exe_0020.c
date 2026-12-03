@@ -351,11 +351,12 @@ void Obj_SetPairAtIndex(int param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 0060c200  FUN_0060c200
+// 0060c200  Obj_WriteTwoVec4AtIndex
 
-/* AI guess (low): Unk_Leaf_0060c200 - Small leaf, no callees or strings */
+/* AI guess (low): Unk_Leaf_0060c200 - Small leaf, no callees or strings
+   AI name (med): Writes two 4-float vectors at index times 0x40 */
 
-void FUN_0060c200(int param_1,undefined4 *param_2,undefined4 *param_3)
+void Obj_WriteTwoVec4AtIndex(int param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
   undefined4 *puVar1;
@@ -931,12 +932,13 @@ undefined4 Widget_UpdateFromSource(undefined4 param_1)
 
 
 
-// 0060d2e0  FUN_0060d2e0
+// 0060d2e0  Obj_InitDefaultState
 
 /* AI guess (low): Unk_Off0x00_0060d2e0 - Initializes object state fields
-   AI guess (low): Obj_InitDefaultState - Initializes object state fields, no callees */
+   AI guess (low): Obj_InitDefaultState - Initializes object state fields, no callees
+   AI name (med): Copies sixteen state fields from parameter block */
 
-void FUN_0060d2e0(undefined4 *param_1)
+void Obj_InitDefaultState(undefined4 *param_1)
 
 {
   undefined4 *in_ECX;
@@ -1257,7 +1259,7 @@ void CopyStateFromSource(int param_1)
   int in_ECX;
   
   *(undefined4 *)(in_ECX + 4) = *(undefined4 *)(param_1 + 4);
-  FUN_0060d2e0(param_1 + 0x10);
+  Obj_InitDefaultState(param_1 + 0x10);
   *(undefined4 *)(in_ECX + 0x60) = *(undefined4 *)(param_1 + 0x60);
   *(undefined4 *)(in_ECX + 0x70) = *(undefined4 *)(param_1 + 0x70);
   return;
@@ -1343,7 +1345,7 @@ void Vector_ResizeEhElems128(uint param_1)
             iVar2 = *in_ECX + (-4 - (int)local_c);
             *puVar5 = *(uint *)((int)puVar5 + iVar2 + 4);
             uVar4 = uVar4 - 1;
-            FUN_0060d2e0((int)puVar5 + iVar2 + 0x10);
+            Obj_InitDefaultState((int)puVar5 + iVar2 + 0x10);
             puVar3[-9] = *(uint *)((int)puVar5 + iVar2 + 0x60);
             puVar3[-5] = *(uint *)((int)puVar5 + iVar2 + 0x70);
             if (uVar4 == 0) break;
@@ -1448,7 +1450,7 @@ void Havok::GroupRayCaster::ctor_dtor(uint param_1)
           puVar8 = puVar4 + -0x20;
           iVar7 = in_ECX[4] + (-4 - (int)local_1c);
           *puVar8 = *(uint *)(iVar7 + 4 + (int)puVar8);
-          FUN_0060d2e0((int)puVar8 + iVar7 + 0x10);
+          Obj_InitDefaultState((int)puVar8 + iVar7 + 0x10);
           puVar4[-9] = *(uint *)((int)puVar8 + iVar7 + 0x60);
           puVar4[-5] = *(uint *)((int)puVar8 + iVar7 + 0x70);
           if (param_1 == 0) break;
@@ -2554,7 +2556,7 @@ void gaia::gaiaWorld::vf55(float param_1)
   iVar2 = *(int *)(DAT_01279050 + 0x24) + 1;
   fStack_3c = param_1;
   iStack_34 = iVar2;
-  FUN_00aa44e0();
+  Thunk_CallAc7020();
   for (; 0 < iVar2; iVar2 = iVar2 + -1) {
     Queue_PushEventPair(&LAB_0060e050,&uStack_40);
   }
@@ -2894,7 +2896,8 @@ void Havok::CharacterPhantomCollector::vf00(byte param_1)
 
 // 006104f0  FUN_006104f0
 
-/* AI guess (low): Unk_Alloc_006104f0 - Allocation with bad_alloc check, no other evidence */
+/* AI guess (low): Unk_Alloc_006104f0 - Allocation with bad_alloc check, no other evidence
+   AI guess (low): Init_AllocSentinelB - Allocates object, zeroes field, sets sentinel -1 */
 
 void FUN_006104f0(void)
 
@@ -5640,12 +5643,13 @@ void Class_ForwardVCall4c(void)
 
 
 
-// 00614fe0  FUN_00614fe0
+// 00614fe0  Obj_UpdateViaHelper
 
 /* AI guess (low): Unk_Calls_ac27d0_00614fe0 - Calls helper for object update
-   AI guess (low): Obj_UpdateViaHelper - Calls helper for object update, no strings */
+   AI guess (low): Obj_UpdateViaHelper - Calls helper for object update, no strings
+   AI name (med): Registers object in idle list then virtual update */
 
-void FUN_00614fe0(void)
+void Obj_UpdateViaHelper(void)
 
 {
   int in_ECX;
@@ -10168,7 +10172,7 @@ void Havok::HKFootIKData::vf00(byte param_1)
   undefined4 *in_ECX;
   
   *in_ECX = vftable;
-  FUN_0049bbb0();
+  Class_ClearTwoArraysRelease();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
@@ -10597,7 +10601,8 @@ void Quat_NormalizeHemisphere(float *param_1)
 // 0061c580  FUN_0061c580
 
 /* AI guess (low): Unk_RecurseChildren - Recursive node walker
-   AI guess (low): Node_RecurseChildren - Recursive node walker, no callees named */
+   AI guess (low): Node_RecurseChildren - Recursive node walker, no callees named
+   AI guess (low): Node_CopyBlock16 - Copies sixteen dwords between blocks; no recursion */
 
 void FUN_0061c580(undefined4 *param_1)
 
@@ -11282,12 +11287,13 @@ void State_SetKeyedFlag(int param_1,int param_2)
 
 
 
-// 0061e020  FUN_0061e020
+// 0061e020  Obj_UpdateFromPhysicsFilter
 
 /* AI guess (low): Unk_Calls_ab2c00_0061e020 - Updates object from two helper calls
-   AI guess (low): Obj_UpdateFromPhysicsFilter - Updates object from two helper calls */
+   AI guess (low): Obj_UpdateFromPhysicsFilter - Updates object from two helper calls
+   AI name (med): Updates object from two helper calls; sends motion command */
 
-void FUN_0061e020(int param_1)
+void Obj_UpdateFromPhysicsFilter(int param_1)
 
 {
   int in_ECX;
@@ -11357,7 +11363,8 @@ void Havok::hk_0061e080(float *param_1,int param_2)
 
 // 0061e1f0  FUN_0061e1f0
 
-/* AI guess (low): Unk_FloatTable_0061e1f0 - Float routine with table lookups */
+/* AI guess (low): Unk_FloatTable_0061e1f0 - Float routine with table lookups
+   AI guess (low): Handle_FloatTableCompute - Float routine with handle table lookups; body cut */
 
 void FUN_0061e1f0(float *param_1,int param_2)
 
@@ -13192,7 +13199,7 @@ void Class_RefreshChildrenState(int param_1)
       iVar2 = 0;
       if (0 < *(int *)(*(int *)(iVar1 + 0x20) + 0x10)) {
         do {
-          FUN_0061e020(*(undefined4 *)(*(int *)(iVar1 + 8) + iVar2 * 4));
+          Obj_UpdateFromPhysicsFilter(*(undefined4 *)(*(int *)(iVar1 + 8) + iVar2 * 4));
           iVar1 = *(int *)(in_ECX + 0x1c);
           iVar2 = iVar2 + 1;
         } while (iVar2 < *(int *)(*(int *)(iVar1 + 0x20) + 0x10));
@@ -13372,7 +13379,7 @@ void Sim_ApplyStateTransition(int param_1,int param_2,char param_3)
       }
       if (0 < *(int *)(*(int *)(*(int *)(in_ECX + 0x1c) + 0x20) + 0x10)) {
         do {
-          FUN_0061e020();
+          Obj_UpdateFromPhysicsFilter();
           iVar5 = iVar5 + 1;
         } while (iVar5 < *(int *)(*(int *)(*(int *)(in_ECX + 0x1c) + 0x20) + 0x10));
       }
@@ -13462,7 +13469,7 @@ LAB_00622117:
     Struct_CopyWithZeroTail(in_ECX + 0x40,&local_8c);
     Struct_CopyWithZeroTail(in_ECX + 0x50,&local_a4);
     if ((param_2 == 4) || (param_2 == 2)) {
-      FUN_00b448b0();
+      Obj_DispatchChildrenByType();
       *(undefined1 *)(in_ECX + 0x68) = 1;
       iVar5 = 0;
       if (0 < *(int *)(*(int *)(*(int *)(in_ECX + 0x1c) + 0x20) + 0x10)) {
@@ -13760,7 +13767,8 @@ void Havok::hk_00622520(int param_1)
 
 // 006226b0  FUN_006226b0
 
-/* AI guess (low): Unk_ComputeBoxMatrix - Large float math, no clear API evidence */
+/* AI guess (low): Unk_ComputeBoxMatrix - Large float math, no clear API evidence
+   AI guess (low): Geom_ComputeBoxMatrix - Large float math building box matrix; no API evidence */
 
 void FUN_006226b0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
                  char param_5)
@@ -14006,10 +14014,10 @@ void FUN_006226b0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
     uVar2 = *(undefined4 *)(*(int *)(*(int *)(DAT_012790c4 + 0x154) + 8) + 0x10);
     Thunk_AnimSlerpTransformPose(uVar2,local_a0);
     fStack_6c = fStack_6c - 0.2;
-    FUN_00aaeae0(local_a0);
+    Obj_ApplyHalfScaleTransform(local_a0);
     Thunk_AnimSlerpTransformPose(uVar2,auStack_60);
     fStack_2c = fStack_2c - 0.2;
-    FUN_00aaeae0(auStack_60);
+    Obj_ApplyHalfScaleTransform(auStack_60);
     local_14._0_1_ = 1;
     CriticalSection_ReleaseSignal();
     local_14 = (uint)local_14._1_3_ << 8;
@@ -14451,11 +14459,11 @@ void std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 param_2)
   uStack_4 = 0xffffffff;
   *(int **)(in_ECX + 0x38) = piVar3;
   Table_CopyAndMarkDirty();
-  FUN_00a43a20();
+  Anim_CopyBoneSet();
   Table_CopyAndMarkDirty();
-  FUN_00a43a20();
+  Anim_CopyBoneSet();
   Table_CopyAndMarkDirty();
-  FUN_00a43a20();
+  Anim_CopyBoneSet();
   pvVar4 = TlsGetValue(DAT_0195b754);
   puVar5 = *(undefined4 **)((int)pvVar4 + 0x60);
   if (puVar5 == (undefined4 *)0x0) {
@@ -14807,7 +14815,7 @@ LAB_00624575:
     local_14 = CONCAT31(local_14._1_3_,4);
     iStack_160 = local_208;
     Havok::hk_00a432a0(&iStack_160);
-    piStack_c4 = (int *)FUN_00a44390();
+    piStack_c4 = (int *)Skel_GetPoseMemberPtr();
     local_1e4 = 0xbf000000;
     uVar2 = **(undefined4 **)(in_ECX + 0xdc);
     fVar1 = fStack_a4 * fStack_a4;
@@ -15619,7 +15627,8 @@ void Havok::hk_00626710(float param_1,float param_2)
   fVar4 = (1.0 - param_1) * 0.0 + param_1 * 120.0;
   if ((0.0 < fVar4) || (*(char *)(in_ECX + 0x68) == '\0')) {
     if ((0.0 < fVar4) && (*(char *)(in_ECX + 0x68) == '\0')) {
-      FUN_00b448b0(*(undefined4 *)(in_ECX + 0x1c),DAT_01106d90 ^ (int)register0x00000010 - 0x2cU);
+      Obj_DispatchChildrenByType
+                (*(undefined4 *)(in_ECX + 0x1c),DAT_01106d90 ^ (int)register0x00000010 - 0x2cU);
       *(undefined1 *)(in_ECX + 0x68) = 1;
     }
   }
@@ -15699,7 +15708,7 @@ LAB_00626a31:
           local_18 = local_18 + 1;
         }
 LAB_006268bf:
-        iVar6 = FUN_00ae29b0();
+        iVar6 = Obj_GetField0xE8();
         if (iVar6 != 0) {
           iVar7 = 0;
           if (0 < (int)local_18) {
@@ -16138,7 +16147,7 @@ void Havok::hk_00626b60(undefined4 param_1,int param_2,float param_3)
   }
   if (iVar5 != 4) {
     if (iVar5 == 2) {
-      puVar6 = (undefined4 *)FUN_00a44390();
+      puVar6 = (undefined4 *)Skel_GetPoseMemberPtr();
       puVar10 = (undefined4 *)**(undefined4 **)(in_ECX + 0x30);
       *puVar10 = 0x3e2e147b;
       puVar10[1] = 0;
@@ -16175,7 +16184,7 @@ void Havok::hk_00626b60(undefined4 param_1,int param_2,float param_3)
     }
     goto LAB_006281a0;
   }
-  piVar3 = (int *)FUN_00a44390();
+  piVar3 = (int *)Skel_GetPoseMemberPtr();
   uVar1 = *(uint *)(*(int *)(in_ECX + 0x28) + 0x10);
   TlsGetValue(DAT_0195b754);
   iVar5 = Alloc_FreeSized(uVar1 * 0x30,0x15);

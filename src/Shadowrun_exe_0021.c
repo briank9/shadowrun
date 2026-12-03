@@ -2033,13 +2033,14 @@ void Class_DestroyArrayCleanup(void)
 
 
 
-// 00630fd0  FUN_00630fd0
+// 00630fd0  Net_CleanupOrdinals
 
 /* AI guess (low): Net_CleanupOrdinals_00630fd0 - calls ordinal-imported cleanup helpers, clears
    byte
-   AI guess (low): Net_CleanupOrdinals - Calls ordinal-imported cleanup helpers, clears state */
+   AI guess (low): Net_CleanupOrdinals - Calls ordinal-imported cleanup helpers, clears state
+   AI name (med): Calls ordinal-imported cleanup helpers, clears state byte */
 
-void FUN_00630fd0(void)
+void Net_CleanupOrdinals(void)
 
 {
   undefined1 *in_ECX;
@@ -2402,11 +2403,12 @@ void Network_CheckLockHoldTime(void)
 
 
 
-// 006317a0  FUN_006317a0
+// 006317a0  Global_VCall10Code16
 
-/* AI guess (low): Unk_Leaf_006317a0 - Small leaf, no callees or strings */
+/* AI guess (low): Unk_Leaf_006317a0 - Small leaf, no callees or strings
+   AI name (med): Vtable slot 0x10 call with code 0x16 on global object */
 
-void FUN_006317a0(undefined4 param_1)
+void Global_VCall10Code16(undefined4 param_1)
 
 {
   (**(code **)(*DAT_0153caa8 + 0x10))(param_1,0x16);
@@ -3014,7 +3016,7 @@ undefined1 Net_InitSprockets(void)
   *(undefined1 *)(in_ECX + 9) = 1;
   *(undefined4 *)(in_ECX + 0x2c1228) = 0;
   *(undefined4 *)(in_ECX + 0x2c122c) = 0x80000000;
-  FUN_0065f670(in_ECX + 0xa928,in_ECX + 0xb8);
+  Obj_InitRefPair(in_ECX + 0xa928,in_ECX + 0xb8);
   iVar2 = (**(code **)(*DAT_0153caa8 + 0xc))(0x1c,0x1e);
   local_c._0_1_ = 1;
   if (iVar2 != 0) {
@@ -3885,7 +3887,8 @@ void Netlib::Logger::ctor_dtor(void)
 // 00633280  FUN_00633280
 
 /* AI guess (low): Unk_GetGlobal0153b588 - Returns value of global; structural only
-   AI guess (low): Unk_GetGlobal0153b588 - Returns value of global, structural only */
+   AI guess (low): Unk_GetGlobal0153b588 - Returns value of global, structural only
+   AI guess (low): Getter_GlobalB588 - Returns value of global DAT_0153B588; structural only */
 
 undefined4 FUN_00633280(void)
 
@@ -5141,12 +5144,13 @@ void Unk_SetFlag0x20D(void)
 
 
 
-// 00634c90  FUN_00634c90
+// 00634c90  Obj_SetFields1C50_54
 
 /* AI guess (low): Unk_SetFields0x1C_0x50 - stores three fields at offsets 0x1C,0x50,0x54
-   AI guess (low): Unk_SetFields0x1C_0x50 - Stores three fields at offsets 0x1C, 0x50, 0x54 */
+   AI guess (low): Unk_SetFields0x1C_0x50 - Stores three fields at offsets 0x1C, 0x50, 0x54
+   AI name (med): Stores three fields at offsets 0x1C, 0x50, 0x54 */
 
-void FUN_00634c90(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Obj_SetFields1C50_54(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -5702,11 +5706,12 @@ void Netlib::UserIdentifier::ctor_dtor(int param_1,undefined4 param_2)
 
 
 
-// 00635b50  FUN_00635b50
+// 00635b50  Obj_CtorInitF002
 
-/* AI guess (low): Unk_ObjCtor_635b50 - Calls F002 and several init helpers */
+/* AI guess (low): Unk_ObjCtor_635b50 - Calls F002 and several init helpers
+   AI name (med): Calls F002 then several init helpers */
 
-void FUN_00635b50(void *param_1,int *param_2,int param_3,bool param_4,bool param_5,bool param_6)
+void Obj_CtorInitF002(void *param_1,int *param_2,int param_3,bool param_4,bool param_5,bool param_6)
 
 {
   bool bVar1;
@@ -5927,12 +5932,13 @@ void Ctor_InitListHead(void)
 
 
 
-// 00635f20  FUN_00635f20
+// 00635f20  List_ClearAllWrap
 
 /* AI guess (low): Unk_CleanupCall00635a90 - calls helper then cleanup routine
-   AI guess (low): Unk_CleanupCall00635a90 - Calls helper then cleanup routine, no strings */
+   AI guess (low): Unk_CleanupCall00635a90 - Calls helper then cleanup routine, no strings
+   AI name (med): Calls empty helper then clears all list nodes */
 
-void FUN_00635f20(void)
+void List_ClearAllWrap(void)
 
 {
   undefined1 auStack_e [2];
@@ -6078,7 +6084,7 @@ void Handles_CloseAll(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_4 = 5;
-  FUN_00635f20(DAT_01106d90 ^ (uint)(auStack_e + -6));
+  List_ClearAllWrap(DAT_01106d90 ^ (uint)(auStack_e + -6));
   local_4._0_1_ = 4;
   w_CloseHandle();
   local_4._0_1_ = 3;
@@ -6335,11 +6341,11 @@ void Net_FlushPendingSend(void)
           *(undefined4 *)(in_ECX + 0x4c) = 0;
           if (*piVar2 == 0) {
             Ordinal_5277(iVar5,0x800a,1);
-            uVar4 = FUN_00668ec0();
+            uVar4 = Obj_ClearDescriptorFields();
             iVar5 = Ordinal_5327(*(undefined4 *)(in_ECX + 0x1c),1,piVar1,in_ECX + 0x4c,uVar4);
           }
           else {
-            uVar4 = FUN_00668ec0();
+            uVar4 = Obj_ClearDescriptorFields();
             iVar5 = Ordinal_5325(*(undefined4 *)(in_ECX + 0x1c),1,piVar1,uVar4);
           }
         }
@@ -6349,11 +6355,11 @@ void Net_FlushPendingSend(void)
           *(int *)(in_ECX + 0x44) = piVar2[0x15];
           *(undefined4 *)(in_ECX + 0x4c) = 0;
           if (*piVar2 == 0) {
-            uVar4 = FUN_00668ec0();
+            uVar4 = Obj_ClearDescriptorFields();
             iVar5 = Ordinal_5326(*(undefined4 *)(in_ECX + 0x1c),1,piVar1,in_ECX + 0x4c,uVar4);
           }
           else {
-            uVar4 = FUN_00668ec0();
+            uVar4 = Obj_ClearDescriptorFields();
             iVar5 = Ordinal_5336(*(undefined4 *)(in_ECX + 0x1c),1,piVar1,uVar4);
           }
         }
@@ -6431,7 +6437,7 @@ void Class_CopyStateAndInit
   *(undefined8 *)(in_ECX + 0xaa) = *(undefined8 *)(param_6 + 0x4e);
   *(undefined8 *)(in_ECX + 0xb2) = *(undefined8 *)(param_6 + 0x56);
   *(undefined2 *)(in_ECX + 0xba) = *(undefined2 *)(param_6 + 0x5e);
-  FUN_00635b50(param_1,param_2,param_3,param_4,param_5,1);
+  Obj_CtorInitF002(param_1,param_2,param_3,param_4,param_5,1);
   return;
 }
 
@@ -6481,7 +6487,7 @@ void Session_CopyConfigFields
   *(undefined8 *)(in_ECX + 0xaa) = *(undefined8 *)(param_8 + 0x4e);
   *(undefined8 *)(in_ECX + 0xb2) = *(undefined8 *)(param_8 + 0x56);
   *(undefined2 *)(in_ECX + 0xba) = *(undefined2 *)(param_8 + 0x5e);
-  FUN_00635b50(param_1,param_2,param_3,param_6,param_7,0);
+  Obj_CtorInitF002(param_1,param_2,param_3,param_6,param_7,0);
   return;
 }
 
@@ -7749,7 +7755,7 @@ LAB_00638517:
         }
       }
       else {
-        uVar4 = FUN_00668ec0();
+        uVar4 = Obj_ClearDescriptorFields();
         iVar3 = Ordinal_5292(local_78,local_18,local_14,uVar4);
         *(undefined1 *)(in_ECX + 0x1d8) = 1;
         if (iVar3 != 0x3e5) {
@@ -7843,7 +7849,7 @@ LAB_0063879f:
         }
       }
       else {
-        uVar4 = FUN_00668ec0();
+        uVar4 = Obj_ClearDescriptorFields();
         iVar3 = Ordinal_5293(uStack_74,*(undefined4 *)(in_ECX + 800),1,in_ECX + 0x324,uVar4);
         *(undefined1 *)(in_ECX + 0x2c8) = 1;
         if (iVar3 != 0x3e5) {
@@ -10280,7 +10286,7 @@ void LiveUser_SetProperty(undefined4 *param_1)
   ExceptionList = &local_c;
   if (*(char *)(in_ECX + 4) == '\0') {
     uVar1 = *param_1;
-    pvVar3 = (void *)FUN_00668ec0();
+    pvVar3 = (void *)Obj_ClearDescriptorFields();
     Ordinal_5293(uVar1,in_ECX[1],4,in_ECX + 2);
     ExceptionList = pvVar3;
     return;
@@ -10368,7 +10374,7 @@ void UserCtx_SetLiveContext(undefined4 *param_1)
   ExceptionList = &local_c;
   if (*(char *)(in_ECX + 4) == '\0') {
     uVar1 = *param_1;
-    uVar4 = FUN_00668ec0();
+    uVar4 = Obj_ClearDescriptorFields();
     Ordinal_5292(uVar1,in_ECX[1],in_ECX[2],uVar4);
     ExceptionList = pvVar3;
     return;
@@ -10563,7 +10569,7 @@ void Net_UpdateTimers(void)
       Ordinal_5281();
       uVar3 = (**(code **)(*DAT_0153caa8 + 0xc))(*puVar1);
       *(undefined4 *)(in_ECX + 0xbf4) = uVar3;
-      uVar3 = FUN_00668ec0();
+      uVar3 = Obj_ClearDescriptorFields();
       iVar4 = Ordinal_5281(0,1,(undefined4 *)(in_ECX + 0xba0),1,(undefined4 *)(in_ECX + 0xbf8),
                            puVar1,*(undefined4 *)(in_ECX + 0xbf4),uVar3);
       if (iVar4 != 0x3e5) {
@@ -10881,12 +10887,13 @@ void Wrap_ReadU64IfZero(int param_1)
 
 
 
-// 0063cfa0  FUN_0063cfa0
+// 0063cfa0  Wrap_WriteBitsCode5
 
 /* AI guess (low): Unk_CallHelperNoArgs - calls helper on both branches of a test
-   AI guess (low): Wrap_CallNoArgBranch - both branches call one helper, no args */
+   AI guess (low): Wrap_CallNoArgBranch - both branches call one helper, no args
+   AI name (med): Both branches call Wrap_WriteBitsCode5_0062eb40 */
 
-void FUN_0063cfa0(int param_1)
+void Wrap_WriteBitsCode5(int param_1)
 
 {
   if (param_1 == 0) {
@@ -11124,12 +11131,13 @@ undefined1 Netlib::DyconetConnection::vf1B(void)
 
 
 
-// 0063d190  FUN_0063d190
+// 0063d190  Obj_GetFlagAF8
 
 /* AI guess (low): Unk_GetFlagFromEcx - Returns flag from object field, body unclear
-   AI guess (low): Obj_GetFlagAF8 - returns byte field at 0xAF8 */
+   AI guess (low): Obj_GetFlagAF8 - returns byte field at 0xAF8
+   AI name (med): Returns byte field at offset 0xAF8 */
 
-undefined1 FUN_0063d190(void)
+undefined1 Obj_GetFlagAF8(void)
 
 {
   int in_ECX;
@@ -11216,7 +11224,8 @@ void Noop_Void_4(void)
 // 0063d230  FUN_0063d230
 
 /* AI guess (low): Stub_Empty_0063d230 - empty function body
-   AI guess (low): Stub_Empty_0063d230 - empty body */
+   AI guess (low): Stub_Empty_0063d230 - empty body
+   AI guess (low): Stub_NoOp_0063d230 - Empty function body */
 
 void FUN_0063d230(void)
 
@@ -11317,7 +11326,8 @@ void Netlib::DyconetConnection::vf0F(undefined4 *param_1)
 // 0063d400  FUN_0063d400
 
 /* AI guess (low): Stub_Empty_B - Empty body, no callees
-   AI guess (low): Stub_Empty_0063d400 - empty body */
+   AI guess (low): Stub_Empty_0063d400 - empty body
+   AI guess (low): Stub_NoOp_0063d400 - Empty function body */
 
 void FUN_0063d400(void)
 
@@ -11374,12 +11384,13 @@ undefined4 Obj_GetNestedDword8(void)
 
 
 
-// 0063d490  FUN_0063d490
+// 0063d490  Obj_GetDwordAt0xE28
 
 /* AI guess (low): Get_Value0xe28 - returns dword at offset 0xe28
-   AI guess (low): Obj_GetDwordAt0xE28 - returns dword at offset 0xE28 */
+   AI guess (low): Obj_GetDwordAt0xE28 - returns dword at offset 0xE28
+   AI name (med): Returns dword at offset 0xE28 */
 
-undefined4 FUN_0063d490(void)
+undefined4 Obj_GetDwordAt0xE28(void)
 
 {
   int in_ECX;
@@ -11903,12 +11914,13 @@ void Netlib_SendOpcode17(undefined4 param_1)
 
 
 
-// 0063e090  FUN_0063e090
+// 0063e090  Global_VCall10Code17
 
 /* AI guess (low): Obj_SetField0x10 - Writes field at offset 0x10
-   AI guess (low): Wrap_VCall10_Code17_6 - vtable slot 0x10 call with code 0x17 */
+   AI guess (low): Wrap_VCall10_Code17_6 - vtable slot 0x10 call with code 0x17
+   AI name (med): Vtable slot 0x10 call with code 0x17 on global object */
 
-void FUN_0063e090(undefined4 param_1)
+void Global_VCall10Code17(undefined4 param_1)
 
 {
   (**(code **)(*DAT_0153caa8 + 0x10))(param_1,0x17);
@@ -15564,7 +15576,8 @@ void Netlib::PipeMessageClass<Netlib::StartReplicationRequestMessage>::vf00(byte
 // 00642e80  FUN_00642e80
 
 /* AI guess (low): Wrap_VCallSlot10 - vtable call slot 0x10 with no arguments
-   AI guess (low): Wrap_VCall10_3 - vtable slot 0x10 call, no arguments */
+   AI guess (low): Wrap_VCall10_3 - vtable slot 0x10 call, no arguments
+   AI guess (low): Global_VCall10_A - Vtable slot 0x10 call on global object, no args */
 
 void FUN_00642e80(void)
 
@@ -15678,7 +15691,8 @@ void Netlib::PipeMessageClass<Netlib::StartReplicationResponseMessage>::vf00(byt
 // 006430c0  FUN_006430c0
 
 /* AI guess (low): Global_CallVirtual10 - calls virtual slot 0x10 on global object
-   AI guess (low): Wrap_VCall10_4 - vtable slot 0x10 call on global object */
+   AI guess (low): Wrap_VCall10_4 - vtable slot 0x10 call on global object
+   AI guess (low): Global_VCall10_B - Vtable slot 0x10 call on global object, no args */
 
 void FUN_006430c0(void)
 
@@ -15815,7 +15829,8 @@ void NetMessage_DispatchQueue(int param_1)
 // 00643310  FUN_00643310
 
 /* AI guess (low): Wrap_InvokeVtable10 - calls vtable slot 0x10 on global object
-   AI guess (low): Wrap_VCall10_5 - vtable slot 0x10 call on global object */
+   AI guess (low): Wrap_VCall10_5 - vtable slot 0x10 call on global object
+   AI guess (low): Global_VCall10_C - Vtable slot 0x10 call on global object, no args */
 
 void FUN_00643310(void)
 
@@ -15932,7 +15947,8 @@ void Netlib::PipeMessageClass<Netlib::StopReplicationResponseMessage>::vf00(byte
 // 00643550  FUN_00643550
 
 /* AI guess (low): Wrap_VirtualCall10Global - virtual call on global object
-   AI guess (low): Wrap_VCall10_6 - virtual call on global object */
+   AI guess (low): Wrap_VCall10_6 - virtual call on global object
+   AI guess (low): Global_VCall10_D - Vtable slot 0x10 call on global object, no args */
 
 void FUN_00643550(void)
 

@@ -1901,7 +1901,7 @@ void Adept::ComponentModel::ctor_dtor(void)
     ;
   }
   local_4 = 0xffffffff;
-  FUN_0049bbb0();
+  Class_ClearTwoArraysRelease();
   ExceptionList = local_c;
   return;
 }
@@ -4171,7 +4171,7 @@ void Adept::Decal::ctor_dtor(void)
     Mem_FreeOrRelease(in_ECX[0x12],DAT_011e86d8);
   }
   local_4 = 0xffffffff;
-  FUN_0049bbb0();
+  Class_ClearTwoArraysRelease();
   ExceptionList = local_c;
   return;
 }
@@ -5446,7 +5446,7 @@ void Adept::WeaponElement::vf17(uint param_1)
   uVar1 = *(uint *)(in_ECX + 0x84);
   Obj_ResetThreeFieldsFlags();
   Xform_UpdateWorldMatrix(1);
-  FUN_00513b00(param_1);
+  Obj_NotifyIfFlag1(param_1);
   if (((*(char *)(in_ECX + 0x208) == '\0') && ((uVar1 & 2) != 0)) && ((param_1 & 4) != 0)) {
     Skel_ComposeBoneMatrices();
     if (1 < *(int *)(in_ECX + 0x1d8)) {
@@ -5666,7 +5666,7 @@ void Adept::WeaponElement::vf27(undefined4 param_1)
           uVar5 = uVar3;
         }
         while (uVar5 != 0) {
-          FUN_0049b540(*(int *)(in_ECX + 0x230) + (uVar5 - 1) * 4);
+          Handle_AssignNodeRefChecked(*(int *)(in_ECX + 0x230) + (uVar5 - 1) * 4);
           uVar5 = uVar5 - 1;
         }
         pvVar2 = *(void **)(in_ECX + 0x230);
@@ -5763,7 +5763,7 @@ void Adept::WeaponElement::vf26(int *param_1)
           uVar8 = uVar2;
         }
         while (uVar8 != 0) {
-          FUN_0049b540(*(int *)(in_ECX + 0x230) + (uVar8 - 1) * 4);
+          Handle_AssignNodeRefChecked(*(int *)(in_ECX + 0x230) + (uVar8 - 1) * 4);
           uVar8 = uVar8 - 1;
         }
         pvVar5 = *(void **)(in_ECX + 0x230);
@@ -5949,7 +5949,7 @@ void Adept::BipedElement::vf17(uint param_1)
       CriticalSection_ReleaseSignal();
     }
     Xform_UpdateWorldMatrix(1);
-    FUN_00513b00(param_1);
+    Obj_NotifyIfFlag1(param_1);
   }
   return;
 }
@@ -6212,7 +6212,7 @@ void Vec4_GrowAndAssign(int param_1)
           iVar1 = in_ECX[3];
         }
         while (iVar1 != 0) {
-          FUN_0049b540(in_ECX[2] + (iVar1 + -1) * 4);
+          Handle_AssignNodeRefChecked(in_ECX[2] + (iVar1 + -1) * 4);
           iVar1 = iVar1 + -1;
         }
         pvVar3 = (void *)in_ECX[2];
@@ -6662,12 +6662,13 @@ void Mat34_TransformBatch(float *param_1,int param_2,int param_3)
 
 
 
-// 00513b00  FUN_00513b00
+// 00513b00  Obj_NotifyIfFlag1
 
 /* AI guess (low): Obj_NotifyVirtualIfFlag - bit test on arg, virtual call on global
-   AI guess (low): Obj_NotifyIfFlag1 - returns unless bit0 set; virtual call on global */
+   AI guess (low): Obj_NotifyIfFlag1 - returns unless bit0 set; virtual call on global
+   AI name (med): Returns unless bit0 set, then virtual call on global */
 
-void FUN_00513b00(uint param_1)
+void Obj_NotifyIfFlag1(uint param_1)
 
 {
   int in_ECX;
@@ -8094,7 +8095,7 @@ void Adept::RootJointElement::vf01(int *param_1,undefined4 param_2,int param_3)
             uVar1 = *(uint *)(in_ECX + 500);
           }
           while (uVar1 != 0) {
-            FUN_0049b540(*(int *)(in_ECX + 0x1f0) + (uVar1 - 1) * 4);
+            Handle_AssignNodeRefChecked(*(int *)(in_ECX + 0x1f0) + (uVar1 - 1) * 4);
             uVar1 = uVar1 - 1;
           }
           pvVar4 = *(void **)(in_ECX + 0x1f0);
@@ -10290,7 +10291,7 @@ void Adept::Shape::vf01(int *param_1,undefined4 param_2,int param_3)
             uVar2 = uVar8;
           }
           while (uVar2 != 0) {
-            FUN_0049b540(*(int *)(in_ECX + 0x158) + (uVar2 - 1) * 4);
+            Handle_AssignNodeRefChecked(*(int *)(in_ECX + 0x158) + (uVar2 - 1) * 4);
             uVar2 = uVar2 - 1;
           }
           pvVar4 = *(void **)(in_ECX + 0x158);
@@ -10526,7 +10527,7 @@ int Vec_ResizeRefcounted(int param_1)
           uVar3 = uVar1;
         }
         while (uVar3 != 0) {
-          FUN_0049b540(in_ECX[0x56] + (uVar3 - 1) * 4);
+          Handle_AssignNodeRefChecked(in_ECX[0x56] + (uVar3 - 1) * 4);
           uVar3 = uVar3 - 1;
         }
         pvVar2 = (void *)in_ECX[0x56];
@@ -10541,7 +10542,7 @@ int Vec_ResizeRefcounted(int param_1)
     }
     in_ECX[0x57] = uVar1;
   }
-  FUN_0049b540(&param_1);
+  Handle_AssignNodeRefChecked(&param_1);
   local_4 = 0xffffffff;
   TableRef_ReleaseEntry();
   iVar5 = (**(code **)(*in_ECX + 0x8c))();
@@ -11096,7 +11097,8 @@ void Adept::Cinema::vf00(byte param_1)
 // 0051b5e0  FUN_0051b5e0
 
 /* AI guess (low): Class_InitAlloc_0051b5e0 - Allocation constructor, no other clues
-   AI guess (low): Obj_InitAllocSentinel - allocates bad_alloc-type object, sets sentinel -1 */
+   AI guess (low): Obj_InitAllocSentinel - allocates bad_alloc-type object, sets sentinel -1
+   AI guess (low): Obj_InitAllocSentinel - Allocates object, zeroes field, sets sentinel -1 */
 
 void FUN_0051b5e0(void)
 

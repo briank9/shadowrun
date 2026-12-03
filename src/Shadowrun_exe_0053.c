@@ -71,7 +71,7 @@ void Serialize_AtomsBridge(undefined4 param_1,undefined4 *param_2)
   uVar2 = *param_2;
   puVar1 = local_10;
   Xml_FindChildOffsetPair(local_8,"bridgeAtom");
-  FUN_00bd92a0(puVar1);
+  Obj_CopyPairFromCall(puVar1);
   HkConstraint_WriteBridgeType(uVar2);
   return;
 }
@@ -97,7 +97,7 @@ void Xml_WriteBridgeAtom(undefined4 param_1,undefined4 *param_2)
   uVar2 = *param_2;
   puVar1 = local_10;
   Xml_FindChildOffsetPair(local_8,"bridgeAtom");
-  FUN_00bd92a0(puVar1);
+  Obj_CopyPairFromCall(puVar1);
   HkConstraint_WriteBridgeType(uVar2);
   return;
 }
@@ -123,7 +123,7 @@ void Atoms_AddBridgeAtom(undefined4 param_1,undefined4 *param_2)
   uVar2 = *param_2;
   puVar1 = local_10;
   Xml_FindChildOffsetPair(local_8,"bridgeAtom");
-  FUN_00bd92a0(puVar1);
+  Obj_CopyPairFromCall(puVar1);
   HkConstraint_WriteBridgeType(uVar2);
   return;
 }
@@ -173,7 +173,7 @@ void Physics_LoadBallSocketConfig(undefined4 param_1,undefined4 param_2)
     DAT_01161b1c = FUN_00a999b0();
   }
   Symbol_LookupStringOffset(local_70,local_6c,"basisB");
-  FUN_00bd92a0(&local_68);
+  Obj_CopyPairFromCall(&local_68);
   Symbol_LookupStringOffset(local_68,local_64,&DAT_00fcfbe0);
   pfVar1 = (float *)Array_ElementAddr16(0);
   local_38 = *pfVar1;
@@ -194,7 +194,7 @@ void Physics_LoadBallSocketConfig(undefined4 param_1,undefined4 param_2)
   uVar2 = FUN_00bd9110(&local_38);
   puVar7 = local_50;
   Xml_FindChildOffsetPair(local_48,"rotations");
-  uVar3 = FUN_00bd92a0(puVar7);
+  uVar3 = Obj_CopyPairFromCall(puVar7);
   Serialize_WriteRotationsAction(uVar3,uVar2);
   Symbol_LookupStringOffset(local_70,local_6c,"angularLimitsTauFactor");
   Symbol_LookupStringOffset(local_70,local_6c,"maxAngle");
@@ -209,12 +209,12 @@ void Physics_LoadBallSocketConfig(undefined4 param_1,undefined4 param_2)
   uVar9 = 0;
   uVar8 = 1;
   Xml_FindChildOffsetPair(local_40,"angLimit");
-  FUN_00bd92a0(puVar7);
+  Obj_CopyPairFromCall(puVar7);
   Havok_SetAngularLimitProps(uVar8,uVar9,uVar10,uVar3,uVar2);
   uVar2 = 0;
   puVar7 = local_40;
   Xml_FindChildOffsetPair(local_48,"2dAng");
-  FUN_00bd92a0(puVar7);
+  Obj_CopyPairFromCall(puVar7);
   Havok_SetFreeRotationAxis(uVar2);
   return;
 }
@@ -241,7 +241,7 @@ void Atoms_AddBridgeAtomB(undefined4 param_1,undefined4 *param_2)
   uVar2 = *param_2;
   puVar1 = local_10;
   Xml_FindChildOffsetPair(local_8,"bridgeAtom");
-  FUN_00bd92a0(puVar1);
+  Obj_CopyPairFromCall(puVar1);
   HkConstraint_WriteBridgeType(uVar2);
   return;
 }
@@ -268,7 +268,7 @@ void Serialize_WriteAtomsNode(undefined4 param_1,undefined4 *param_2)
   uVar2 = *param_2;
   puVar1 = local_10;
   Xml_FindChildOffsetPair(local_8,"bridgeAtom");
-  FUN_00bd92a0(puVar1);
+  Obj_CopyPairFromCall(puVar1);
   HkConstraint_WriteBridgeType(uVar2);
   return;
 }
@@ -295,7 +295,7 @@ void Serialize_WriteAtomsBridge(undefined4 param_1,undefined4 *param_2)
   uVar2 = *param_2;
   puVar1 = local_10;
   Xml_FindChildOffsetPair(local_8,"bridgeAtom");
-  FUN_00bd92a0(puVar1);
+  Obj_CopyPairFromCall(puVar1);
   HkConstraint_WriteBridgeType(uVar2);
   return;
 }
@@ -333,7 +333,7 @@ void Physics_LoadPulleyConstraint_00a9b510(undefined4 param_1,undefined4 param_2
   uVar1 = Array_ElementAddr16(0);
   puVar5 = local_20;
   Xml_FindChildOffsetPair(local_28,"translations");
-  FUN_00bd92a0(puVar5);
+  Obj_CopyPairFromCall(puVar5);
   Serialize_LocalTranslations(uVar1);
   Symbol_LookupStringOffset(local_48,local_44,"leverageOnBodyB");
   Symbol_LookupStringOffset(local_48,local_44,"ropeLength");
@@ -347,7 +347,7 @@ void Physics_LoadPulleyConstraint_00a9b510(undefined4 param_1,undefined4 param_2
   uVar4 = Array_ElementAddr16(0);
   puVar5 = local_18;
   Xml_FindChildOffsetPair(local_10,"pulley");
-  FUN_00bd92a0(puVar5);
+  Obj_CopyPairFromCall(puVar5);
   Pulley_WriteParams(uVar4,uVar6,uVar1);
   return;
 }
@@ -423,7 +423,7 @@ void Xml_WriteAtomBasisFrame(undefined4 param_1,undefined4 param_2)
     DAT_01161b30 = FUN_00a999b0();
   }
   Symbol_LookupStringOffset(local_e8,local_e4,"basisA");
-  FUN_00bd92a0(&local_d8);
+  Obj_CopyPairFromCall(&local_d8);
   Symbol_LookupStringOffset(local_d8,local_d4,"twistAxis");
   pfVar1 = (float *)Array_ElementAddr16(0);
   local_d0 = *pfVar1;
@@ -452,7 +452,7 @@ void Xml_WriteAtomBasisFrame(undefined4 param_1,undefined4 param_2)
   local_1c = local_bc;
   local_18 = local_b8;
   Symbol_LookupStringOffset(local_e8,local_e4,"basisB");
-  FUN_00bd92a0(&local_d8);
+  Obj_CopyPairFromCall(&local_d8);
   Symbol_LookupStringOffset(local_d8,local_d4,"twistAxis");
   pfVar1 = (float *)Array_ElementAddr16(0);
   local_d0 = *pfVar1;
@@ -484,28 +484,28 @@ void Xml_WriteAtomBasisFrame(undefined4 param_1,undefined4 param_2)
   local_4c = local_bc;
   local_48 = local_b8;
   Xml_FindChildOffsetPair(local_88,"rotations");
-  uVar2 = FUN_00bd92a0(pfVar1);
+  uVar2 = Obj_CopyPairFromCall(pfVar1);
   Serialize_WriteRotationsAction(uVar2,pfVar9,pfVar12);
-  FUN_00bd92a0(&local_c0);
+  Obj_CopyPairFromCall(&local_c0);
   puVar3 = &local_78;
   pcVar10 = "AXIS_TWIST";
   Table_FindEntryByName(&DAT_00fd0e84);
   Table_FindNameIgnoreCase(pcVar10,puVar3);
-  FUN_00bd92a0(&local_c0);
+  Obj_CopyPairFromCall(&local_c0);
   puVar3 = &local_74;
   pcVar10 = "AXIS_PLANES";
   Table_FindEntryByName(&DAT_00fd0e84);
   Table_FindNameIgnoreCase(pcVar10,puVar3);
-  puVar3 = (undefined4 *)FUN_00bd92a0(&local_c0);
+  puVar3 = (undefined4 *)Obj_CopyPairFromCall(&local_c0);
   Symbol_LookupStringOffset(*puVar3,puVar3[1],"coneLimit");
-  FUN_00bd92a0(local_88);
+  Obj_CopyPairFromCall(local_88);
   puVar3 = local_e0;
   pcVar10 = "ZERO_WHEN_VECTORS_ALIGNED";
   Table_FindEntryByName("MeasurementMode");
   Table_FindNameIgnoreCase(pcVar10,puVar3);
-  puVar3 = (undefined4 *)FUN_00bd92a0(&local_c0);
+  puVar3 = (undefined4 *)Obj_CopyPairFromCall(&local_c0);
   Symbol_LookupStringOffset(*puVar3,puVar3[1],"coneLimit");
-  FUN_00bd92a0(local_88);
+  Obj_CopyPairFromCall(local_88);
   puVar3 = &local_d8;
   pcVar10 = "ZERO_WHEN_VECTORS_PERPENDICULAR";
   Table_FindEntryByName("MeasurementMode");
@@ -523,7 +523,7 @@ void Xml_WriteAtomBasisFrame(undefined4 param_1,undefined4 param_2)
   uVar7 = 1;
   uVar6 = local_78;
   Xml_FindChildOffsetPair(&local_d0,"twistLimit");
-  FUN_00bd92a0(pfVar1);
+  Obj_CopyPairFromCall(pfVar1);
   Physics_WriteTwistLimitAttrs(uVar7,uVar6,local_74,uVar8,uVar11,uVar2);
   Symbol_LookupStringOffset(local_e8,local_e4,"angularLimitsTauFactor");
   Symbol_LookupStringOffset(local_e8,local_e4,"coneMinAngle");
@@ -536,7 +536,7 @@ void Xml_WriteAtomBasisFrame(undefined4 param_1,undefined4 param_2)
   uVar6 = 1;
   uVar8 = local_78;
   Xml_FindChildOffsetPair(&local_a0,"coneLimit");
-  FUN_00bd92a0(pfVar1);
+  Obj_CopyPairFromCall(pfVar1);
   Physics_WriteConeLimitAttrs(uVar6,local_78,uVar8,local_e0[0],uVar7,uVar11,uVar2);
   Symbol_LookupStringOffset(local_e8,local_e4,"angularLimitsTauFactor");
   Symbol_LookupStringOffset(local_e8,local_e4,"planeMaxAngle");
@@ -546,7 +546,7 @@ void Xml_WriteAtomBasisFrame(undefined4 param_1,undefined4 param_2)
   Array_ElementAddr4(0);
   pfVar1 = &local_d0;
   Xml_FindChildOffsetPair(&local_a0,"planesLimit");
-  FUN_00bd92a0(pfVar1);
+  Obj_CopyPairFromCall(pfVar1);
   Physics_WriteConeLimitAttrs();
   return;
 }
@@ -573,7 +573,7 @@ void Atoms_WriteBridgeAtom(undefined4 param_1,undefined4 *param_2)
   uVar2 = *param_2;
   puVar1 = local_10;
   Xml_FindChildOffsetPair(local_8,"bridgeAtom");
-  FUN_00bd92a0(puVar1);
+  Obj_CopyPairFromCall(puVar1);
   HkConstraint_WriteBridgeType(uVar2);
   return;
 }
@@ -606,14 +606,14 @@ void Havok_SerializeConstraintAtoms(undefined4 param_1,undefined4 param_2)
   uVar1 = Array_ElementAddr16(0);
   puVar3 = local_18;
   Xml_FindChildOffsetPair(local_10,"pivots");
-  FUN_00bd92a0(puVar3);
+  Obj_CopyPairFromCall(puVar3);
   Serialize_LocalTranslations(uVar1);
   Symbol_LookupStringOffset(local_38,local_34,"springLength");
   puVar2 = (undefined4 *)Array_ElementAddr4(0);
   uVar1 = *puVar2;
   puVar3 = local_10;
   Xml_FindChildOffsetPair(local_18,"spring");
-  FUN_00bd92a0(puVar3);
+  Obj_CopyPairFromCall(puVar3);
   Havok_SetStiffSpringLength(uVar1);
   return;
 }
@@ -636,13 +636,15 @@ void Havok_WriteMotorType(int param_1,undefined4 param_2)
   undefined4 uVar7;
   
   iVar1 = param_1;
-  pcVar3 = (char *)FUN_00a9fce0(&param_1,*(undefined4 *)(param_1 + 4),
-                                "hkSpringDamperConstraintMotor");
+  pcVar3 = (char *)Iter_FindMatchingString
+                             (&param_1,*(undefined4 *)(param_1 + 4),"hkSpringDamperConstraintMotor")
+  ;
   if (*pcVar3 == '\0') {
-    pcVar3 = (char *)FUN_00a9fce0(&param_1,*(undefined4 *)(iVar1 + 4),"hkVelocityConstraintMotor");
+    pcVar3 = (char *)Iter_FindMatchingString
+                               (&param_1,*(undefined4 *)(iVar1 + 4),"hkVelocityConstraintMotor");
     if (*pcVar3 == '\0') {
-      pcVar3 = (char *)FUN_00a9fce0(&param_1,*(undefined4 *)(iVar1 + 4),"hkPositionConstraintMotor")
-      ;
+      pcVar3 = (char *)Iter_FindMatchingString
+                                 (&param_1,*(undefined4 *)(iVar1 + 4),"hkPositionConstraintMotor");
       pcVar6 = "TYPE_POSITION";
       if (*pcVar3 == '\0') {
         pcVar6 = "TYPE_INVALID";
@@ -739,7 +741,7 @@ void Havok_ReadBasisAtoms(undefined4 param_1,undefined4 param_2)
     DAT_01161b3c = FUN_00a999b0();
   }
   Symbol_LookupStringOffset(local_b0,local_ac,"basisA");
-  FUN_00bd92a0(&local_b8);
+  Obj_CopyPairFromCall(&local_b8);
   Symbol_LookupStringOffset(local_b8,local_b4,&DAT_00fcfbe0);
   puVar1 = (undefined4 *)Array_ElementAddr16(0);
   local_48 = *puVar1;
@@ -765,7 +767,7 @@ void Havok_ReadBasisAtoms(undefined4 param_1,undefined4 param_2)
   local_10 = puVar1[2];
   local_c = puVar1[3];
   Symbol_LookupStringOffset(local_b0,local_ac,"basisB");
-  FUN_00bd92a0(&local_b8);
+  Obj_CopyPairFromCall(&local_b8);
   Symbol_LookupStringOffset(local_b8,local_b4,&DAT_00fcfbe0);
   pfVar2 = (float *)Array_ElementAddr16(0);
   local_88 = *pfVar2;
@@ -790,7 +792,7 @@ void Havok_ReadBasisAtoms(undefined4 param_1,undefined4 param_2)
   local_4c = puVar1[3];
   puVar6 = local_a0;
   Xml_FindChildOffsetPair(local_c0,"transforms");
-  uVar3 = FUN_00bd92a0(puVar6);
+  uVar3 = Obj_CopyPairFromCall(puVar6);
   Havok_SetLocalTransforms(uVar3);
   uVar12 = 0;
   uVar11 = 0;
@@ -801,7 +803,7 @@ void Havok_ReadBasisAtoms(undefined4 param_1,undefined4 param_2)
   puVar6 = local_a0;
   uVar7 = extraout_ECX & 0xffffff00;
   Xml_FindChildOffsetPair(local_c0,"angMotor");
-  FUN_00bd92a0(puVar6);
+  Obj_CopyPairFromCall(puVar6);
   Havok_SetAngMotorAttributes(uVar7,uVar3,uVar8,uVar9,uVar10,uVar11,uVar12);
   Symbol_LookupStringOffset(local_b0,local_ac,"maxFrictionTorque");
   puVar1 = (undefined4 *)Array_ElementAddr4(0);
@@ -811,7 +813,7 @@ void Havok_ReadBasisAtoms(undefined4 param_1,undefined4 param_2)
   uVar8 = 1;
   puVar6 = local_a0;
   Xml_FindChildOffsetPair(&local_b8,"angFriction");
-  FUN_00bd92a0(puVar6);
+  Obj_CopyPairFromCall(puVar6);
   Physics_WriteAngFrictionProps(uVar8,uVar9,uVar10,uVar3);
   Symbol_LookupStringOffset(local_b0,local_ac,"angularLimitsTauFactor");
   Symbol_LookupStringOffset(local_b0,local_ac,"maxAngle");
@@ -826,16 +828,16 @@ void Havok_ReadBasisAtoms(undefined4 param_1,undefined4 param_2)
   uVar11 = 0;
   uVar10 = 1;
   Xml_FindChildOffsetPair(local_98,"angLimit");
-  FUN_00bd92a0(puVar6);
+  Obj_CopyPairFromCall(puVar6);
   Havok_SetAngularLimitProps(uVar10,uVar11,uVar9,uVar8,uVar3);
   uVar3 = 0;
   puVar6 = local_98;
   Xml_FindChildOffsetPair(local_90,"2dAng");
-  FUN_00bd92a0(puVar6);
+  Obj_CopyPairFromCall(puVar6);
   Havok_SetFreeRotationAxis(uVar3);
   puVar6 = local_98;
   Xml_FindChildOffsetPair(local_90,"ballSocket");
-  FUN_00bd92a0(puVar6);
+  Obj_CopyPairFromCall(puVar6);
   Physics_GetBallSocketTypeId();
   return;
 }
@@ -899,18 +901,18 @@ LAB_00a9c493:
   puVar8 = local_20;
   uVar14 = local_60;
   Xml_FindChildOffsetPair(local_28,"angMotor");
-  FUN_00bd92a0(puVar8);
+  Obj_CopyPairFromCall(puVar8);
   Havok_SetAngMotorAttributes(uVar14,uVar9,uVar10,uVar11,uVar12,uVar6,uVar13);
   Symbol_LookupStringOffset(local_50,local_4c,"motor");
   piVar3 = (int *)Index_GetDwordPtr(0);
   if (*piVar3 != 0) {
     puVar8 = local_20;
     Xml_FindChildOffsetPair(local_28,"angMotor");
-    puVar4 = (undefined4 *)FUN_00bd92a0(puVar8);
+    puVar4 = (undefined4 *)Obj_CopyPairFromCall(puVar8);
     Symbol_LookupStringOffset(*puVar4,puVar4[1],"motor");
     puVar8 = local_30;
     Xml_FindChildOffsetPair(local_38,"angMotor");
-    puVar4 = (undefined4 *)FUN_00bd92a0(puVar8);
+    puVar4 = (undefined4 *)Obj_CopyPairFromCall(puVar8);
     Symbol_LookupStringOffset(*puVar4,puVar4[1],"motor");
     iVar1 = *param_3;
     puVar4 = (undefined4 *)Index_GetDwordPtr(0);
@@ -925,7 +927,7 @@ LAB_00a9c493:
   uVar13 = 0;
   puVar8 = local_20;
   Xml_FindChildOffsetPair(local_28,"angFriction");
-  FUN_00bd92a0(puVar8);
+  Obj_CopyPairFromCall(puVar8);
   Physics_WriteAngFrictionProps(uVar7,uVar13,uVar14,uVar6);
   Symbol_LookupStringOffset(local_50,local_4c,"ignoreLimits");
   pcVar2 = (char *)FUN_00bd9140(0);
@@ -954,7 +956,7 @@ LAB_00a9c493:
   uVar10 = 0;
   uVar9 = 1;
   Xml_FindChildOffsetPair(auStack_10,"angLimit");
-  FUN_00bd92a0(puVar8);
+  Obj_CopyPairFromCall(puVar8);
   Havok_SetAngularLimitProps(uVar9,uVar10,uVar13,uVar6,uVar14);
   return;
 }
@@ -1089,7 +1091,7 @@ void Joint_LoadFromNodeTree(undefined4 param_1,undefined4 param_2)
     DAT_01161b40 = FUN_00a999b0();
   }
   Symbol_LookupStringOffset(local_98,local_94,"basisA");
-  FUN_00bd92a0(&local_e0);
+  Obj_CopyPairFromCall(&local_e0);
   Symbol_LookupStringOffset(local_e0,local_dc,"perpToAxle1");
   pfVar3 = (float *)Array_ElementAddr16(0);
   local_d0 = *pfVar3;
@@ -1128,7 +1130,7 @@ void Joint_LoadFromNodeTree(undefined4 param_1,undefined4 param_2)
   local_18 = local_b8;
   local_14 = local_b4;
   Symbol_LookupStringOffset(local_98,local_94,"basisB");
-  FUN_00bd92a0(&local_e0);
+  Obj_CopyPairFromCall(&local_e0);
   Symbol_LookupStringOffset(local_e0,local_dc,&DAT_00fcfbe0);
   pfVar3 = (float *)Array_ElementAddr16(0);
   local_d0 = *pfVar3;
@@ -1195,16 +1197,16 @@ void Joint_LoadFromNodeTree(undefined4 param_1,undefined4 param_2)
   fStack_6c = local_e0;
   fStack_68 = local_ec[0];
   Xml_FindChildOffsetPair(local_ec,"transforms");
-  uVar5 = FUN_00bd92a0(pfVar9);
+  uVar5 = Obj_CopyPairFromCall(pfVar9);
   Havok_SetLocalTransforms(uVar5,pfVar10,pfVar3);
   uVar5 = 0;
   pfVar3 = &local_e0;
   Xml_FindChildOffsetPair(local_ec,"2dAng");
-  FUN_00bd92a0(pfVar3);
+  Obj_CopyPairFromCall(pfVar3);
   Havok_SetFreeRotationAxis(uVar5);
   pfVar3 = &local_e0;
   Xml_FindChildOffsetPair(local_ec,"ballSocket");
-  FUN_00bd92a0(pfVar3);
+  Obj_CopyPairFromCall(pfVar3);
   Physics_GetBallSocketTypeId();
   return;
 }
@@ -1366,12 +1368,12 @@ void Joint_ParseAttributes(undefined4 param_1,undefined4 param_2)
   fStack_9c = local_f8[0];
   fStack_98 = local_f0;
   Xml_FindChildOffsetPair(&local_f0,"transforms");
-  uVar5 = FUN_00bd92a0(pfVar9);
+  uVar5 = Obj_CopyPairFromCall(pfVar9);
   Havok_SetLocalTransforms(uVar5,puVar3,pfVar4);
   uVar5 = 0;
   pfVar4 = local_f8;
   Xml_FindChildOffsetPair(&local_f0,&DAT_00fd0cf8);
-  FUN_00bd92a0(pfVar4);
+  Obj_CopyPairFromCall(pfVar4);
   Xml_WriteLinearTypeAxis(uVar5);
   return;
 }
@@ -1459,7 +1461,7 @@ void HkAnim_WriteAtomsBlock(undefined4 param_1,undefined4 param_2)
     DAT_01161b48 = FUN_00a999b0();
   }
   Symbol_LookupStringOffset(local_f4,local_f0,"basisA");
-  FUN_00bd92a0(&local_e8);
+  Obj_CopyPairFromCall(&local_e8);
   Symbol_LookupStringOffset(local_e8,local_e4,"pivot");
   puVar1 = (undefined4 *)Array_ElementAddr16(0);
   local_d0 = *puVar1;
@@ -1498,7 +1500,7 @@ void HkAnim_WriteAtomsBlock(undefined4 param_1,undefined4 param_2)
   local_2c = local_bc[0];
   local_28 = local_ec;
   Symbol_LookupStringOffset(local_f4,local_f0,"basisB");
-  FUN_00bd92a0(&local_e8);
+  Obj_CopyPairFromCall(&local_e8);
   Symbol_LookupStringOffset(local_e8,local_e4,"pivot");
   puVar1 = (undefined4 *)Array_ElementAddr16(0);
   local_d0 = *puVar1;
@@ -1540,7 +1542,7 @@ void HkAnim_WriteAtomsBlock(undefined4 param_1,undefined4 param_2)
   local_6c = local_bc[0];
   local_68 = local_fc[0];
   Xml_FindChildOffsetPair(local_a0,"transforms");
-  uVar4 = FUN_00bd92a0(puVar1);
+  uVar4 = Obj_CopyPairFromCall(puVar1);
   Havok_SetLocalTransforms(uVar4,pfVar3,pfVar2);
   local_90 = local_e0;
   pfVar2 = &local_e0;
@@ -1564,7 +1566,7 @@ void HkAnim_WriteAtomsBlock(undefined4 param_1,undefined4 param_2)
   local_68 = local_fc[0];
   local_64 = 0;
   Xml_FindChildOffsetPair(local_a0,"ragdollMotors");
-  uVar4 = FUN_00bd92a0(puVar1);
+  uVar4 = Obj_CopyPairFromCall(puVar1);
   RagdollMotor_SetParams(uVar4,puVar8,uVar10,uVar12,pfVar3,pfVar2);
   Symbol_LookupStringOffset(local_f4,local_f0,"maxFrictionTorque");
   puVar1 = (undefined4 *)Array_ElementAddr4(0);
@@ -1574,28 +1576,28 @@ void HkAnim_WriteAtomsBlock(undefined4 param_1,undefined4 param_2)
   uVar10 = 1;
   puVar1 = &local_d0;
   Xml_FindChildOffsetPair(local_a0,"angFriction");
-  FUN_00bd92a0(puVar1);
+  Obj_CopyPairFromCall(puVar1);
   Physics_WriteAngFrictionProps(uVar10,uVar12,uVar13,uVar4);
-  FUN_00bd92a0(&local_d0);
+  Obj_CopyPairFromCall(&local_d0);
   pfVar2 = &local_ec;
   pcVar14 = "AXIS_TWIST";
   Table_FindEntryByName(&DAT_00fd0e84);
   Table_FindNameIgnoreCase(pcVar14,pfVar2);
-  FUN_00bd92a0(&local_d0);
+  Obj_CopyPairFromCall(&local_d0);
   pfVar2 = local_fc;
   pcVar14 = "AXIS_PLANES";
   Table_FindEntryByName(&DAT_00fd0e84);
   Table_FindNameIgnoreCase(pcVar14,pfVar2);
-  puVar1 = (undefined4 *)FUN_00bd92a0(&local_d0);
+  puVar1 = (undefined4 *)Obj_CopyPairFromCall(&local_d0);
   Symbol_LookupStringOffset(*puVar1,puVar1[1],"coneLimit");
-  FUN_00bd92a0(local_a0);
+  Obj_CopyPairFromCall(local_a0);
   pfVar2 = local_bc;
   pcVar14 = "ZERO_WHEN_VECTORS_ALIGNED";
   Table_FindEntryByName("MeasurementMode");
   Table_FindNameIgnoreCase(pcVar14,pfVar2);
-  puVar1 = (undefined4 *)FUN_00bd92a0(&local_d0);
+  puVar1 = (undefined4 *)Obj_CopyPairFromCall(&local_d0);
   Symbol_LookupStringOffset(*puVar1,puVar1[1],"coneLimit");
-  FUN_00bd92a0(local_a0);
+  Obj_CopyPairFromCall(local_a0);
   puVar1 = &local_e8;
   pcVar14 = "ZERO_WHEN_VECTORS_PERPENDICULAR";
   Table_FindEntryByName("MeasurementMode");
@@ -1614,7 +1616,7 @@ void HkAnim_WriteAtomsBlock(undefined4 param_1,undefined4 param_2)
   fVar7 = local_ec;
   fVar9 = local_fc[0];
   Xml_FindChildOffsetPair(&local_e0,"twistLimit");
-  FUN_00bd92a0(pfVar2);
+  Obj_CopyPairFromCall(pfVar2);
   Physics_WriteTwistLimitAttrs(uVar13,fVar7,fVar9,uVar12,uVar10,uVar4);
   Symbol_LookupStringOffset(local_f4,local_f0,"angularLimitsTauFactor");
   Symbol_LookupStringOffset(local_f4,local_f0,"coneMinAngle");
@@ -1629,7 +1631,7 @@ void HkAnim_WriteAtomsBlock(undefined4 param_1,undefined4 param_2)
   fVar9 = local_ec;
   fVar11 = local_bc[0];
   Xml_FindChildOffsetPair(&local_b0,"coneLimit");
-  FUN_00bd92a0(pfVar2);
+  Obj_CopyPairFromCall(pfVar2);
   Physics_WriteConeLimitAttrs(uVar12,fVar7,fVar9,fVar11,uVar13,uVar10,uVar4);
   Symbol_LookupStringOffset(local_f4,local_f0,"angularLimitsTauFactor");
   Symbol_LookupStringOffset(local_f4,local_f0,"planeMaxAngle");
@@ -1645,11 +1647,11 @@ void HkAnim_WriteAtomsBlock(undefined4 param_1,undefined4 param_2)
   fVar7 = local_ec;
   fVar9 = local_fc[0];
   Xml_FindChildOffsetPair(&local_b0,"planesLimit");
-  FUN_00bd92a0(pfVar2);
+  Obj_CopyPairFromCall(pfVar2);
   Physics_WriteConeLimitAttrs(uVar13,fVar7,fVar9,local_e8,uVar12,uVar10,uVar4);
   pfVar2 = &local_e0;
   Xml_FindChildOffsetPair(&local_b0,"ballSocket");
-  FUN_00bd92a0(pfVar2);
+  Obj_CopyPairFromCall(pfVar2);
   Physics_GetBallSocketTypeId();
   return;
 }
@@ -1727,21 +1729,21 @@ void Physics_ReadRagdollMotorAttrs(undefined4 param_1,undefined4 param_2,int *pa
   puVar2 = local_64;
   iVar6 = local_90;
   Xml_FindChildOffsetPair(local_84,"ragdollMotors");
-  uVar3 = FUN_00bd92a0(puVar2);
+  uVar3 = Obj_CopyPairFromCall(puVar2);
   RagdollMotor_SetParams(uVar3,iVar6,uVar9,uVar10,puVar8,puVar1);
   piVar4 = local_84;
   Xml_FindChildOffsetPair(local_8c,"ragdollMotors");
-  puVar1 = (undefined4 *)FUN_00bd92a0(piVar4);
+  puVar1 = (undefined4 *)Obj_CopyPairFromCall(piVar4);
   Symbol_LookupStringOffset(*puVar1,puVar1[1],"motors");
   piVar4 = (int *)Index_GetDwordPtr(0);
   if (*piVar4 != 0) {
     piVar4 = local_8c;
     Xml_FindChildOffsetPair(local_5c,"ragdollMotors");
-    puVar1 = (undefined4 *)FUN_00bd92a0(piVar4);
+    puVar1 = (undefined4 *)Obj_CopyPairFromCall(piVar4);
     Symbol_LookupStringOffset(*puVar1,puVar1[1],"motors");
     puVar2 = local_54;
     Xml_FindChildOffsetPair(local_4c,"ragdollMotors");
-    puVar1 = (undefined4 *)FUN_00bd92a0(puVar2);
+    puVar1 = (undefined4 *)Obj_CopyPairFromCall(puVar2);
     Symbol_LookupStringOffset(*puVar1,puVar1[1],"motors");
     iVar6 = *param_3;
     puVar1 = (undefined4 *)Index_GetDwordPtr(0);
@@ -1750,18 +1752,18 @@ void Physics_ReadRagdollMotorAttrs(undefined4 param_1,undefined4 param_2,int *pa
   }
   puVar1 = local_4c;
   Xml_FindChildOffsetPair(local_54,"ragdollMotors");
-  puVar1 = (undefined4 *)FUN_00bd92a0(puVar1);
+  puVar1 = (undefined4 *)Obj_CopyPairFromCall(puVar1);
   Symbol_LookupStringOffset(*puVar1,puVar1[1],"motors");
   piVar4 = (int *)Index_GetDwordPtr(1);
   if (*piVar4 != 0) {
     puVar1 = local_4c;
     Xml_FindChildOffsetPair(local_54,"ragdollMotors");
-    puVar1 = (undefined4 *)FUN_00bd92a0(puVar1);
+    puVar1 = (undefined4 *)Obj_CopyPairFromCall(puVar1);
     Symbol_LookupStringOffset(*puVar1,puVar1[1],"motors");
     iVar5 = FUN_00bd9110();
     puVar2 = local_5c;
     Xml_FindChildOffsetPair(local_8c,"ragdollMotors");
-    puVar1 = (undefined4 *)FUN_00bd92a0(puVar2);
+    puVar1 = (undefined4 *)Obj_CopyPairFromCall(puVar2);
     Symbol_LookupStringOffset(*puVar1,puVar1[1],"motors");
     iVar6 = *param_3;
     puVar1 = (undefined4 *)Index_GetDwordPtr(1);
@@ -1769,18 +1771,18 @@ void Physics_ReadRagdollMotorAttrs(undefined4 param_1,undefined4 param_2,int *pa
   }
   puVar1 = local_4c;
   Xml_FindChildOffsetPair(local_54,"ragdollMotors");
-  puVar1 = (undefined4 *)FUN_00bd92a0(puVar1);
+  puVar1 = (undefined4 *)Obj_CopyPairFromCall(puVar1);
   Symbol_LookupStringOffset(*puVar1,puVar1[1],"motors");
   piVar4 = (int *)Index_GetDwordPtr(2);
   if (*piVar4 != 0) {
     puVar1 = local_4c;
     Xml_FindChildOffsetPair(local_54,"ragdollMotors");
-    puVar1 = (undefined4 *)FUN_00bd92a0(puVar1);
+    puVar1 = (undefined4 *)Obj_CopyPairFromCall(puVar1);
     Symbol_LookupStringOffset(*puVar1,puVar1[1],"motors");
     iVar5 = FUN_00bd9110();
     puVar2 = local_5c;
     Xml_FindChildOffsetPair(local_8c,"ragdollMotors");
-    puVar1 = (undefined4 *)FUN_00bd92a0(puVar2);
+    puVar1 = (undefined4 *)Obj_CopyPairFromCall(puVar2);
     Symbol_LookupStringOffset(*puVar1,puVar1[1],"motors");
     iVar6 = *param_3;
     puVar1 = (undefined4 *)Index_GetDwordPtr(2);
@@ -1794,7 +1796,7 @@ void Physics_ReadRagdollMotorAttrs(undefined4 param_1,undefined4 param_2,int *pa
   uVar9 = 0;
   puVar1 = local_4c;
   Xml_FindChildOffsetPair(local_54,"angFriction");
-  FUN_00bd92a0(puVar1);
+  Obj_CopyPairFromCall(puVar1);
   Physics_WriteAngFrictionProps(uVar7,uVar9,uVar10,uVar3);
   return;
 }
@@ -1873,7 +1875,7 @@ void Ragdoll_ParseConstraintAtoms(undefined4 param_1,undefined4 param_2,int *par
     DAT_01161b4c = FUN_00a999b0();
   }
   Symbol_LookupStringOffset(local_108,local_104,"basisB");
-  FUN_00bd92a0(&local_130);
+  Obj_CopyPairFromCall(&local_130);
   Symbol_LookupStringOffset(local_130,local_12c,"pivot");
   puVar4 = (undefined4 *)Array_ElementAddr16(0);
   local_b0 = *puVar4;
@@ -1977,7 +1979,7 @@ void Ragdoll_ParseConstraintAtoms(undefined4 param_1,undefined4 param_2,int *par
   uStack_b8 = local_a8;
   uStack_b4 = local_a4;
   Symbol_LookupStringOffset(local_108,local_104,"basisA");
-  FUN_00bd92a0(&local_130);
+  Obj_CopyPairFromCall(&local_130);
   Symbol_LookupStringOffset(local_130,local_12c,"pivot");
   pfVar5 = (float *)Array_ElementAddr16(0);
   local_120 = *pfVar5;
@@ -2003,7 +2005,7 @@ void Ragdoll_ParseConstraintAtoms(undefined4 param_1,undefined4 param_2,int *par
   fStack_48 = local_118;
   fStack_44 = local_114;
   Xml_FindChildOffsetPair(local_128,"transforms");
-  uVar6 = FUN_00bd92a0(ppuVar15);
+  uVar6 = Obj_CopyPairFromCall(ppuVar15);
   Havok_SetLocalTransforms(uVar6,puVar17,pfVar5);
   Symbol_LookupStringOffset(local_108,local_104,"motor");
   piVar7 = (int *)Index_GetDwordPtr(0);
@@ -2021,21 +2023,21 @@ void Ragdoll_ParseConstraintAtoms(undefined4 param_1,undefined4 param_2,int *par
   pfVar5 = local_a0;
   puVar4 = local_130;
   Xml_FindChildOffsetPair(&local_90,"motor");
-  FUN_00bd92a0(pfVar5);
+  Obj_CopyPairFromCall(pfVar5);
   Serialize_WriteLinMotorState(puVar4,uVar13,uVar14,uVar16,uVar6,uVar18);
   pfVar5 = &local_90;
   Xml_FindChildOffsetPair(local_a0,"motor");
-  puVar4 = (undefined4 *)FUN_00bd92a0(pfVar5);
+  puVar4 = (undefined4 *)Obj_CopyPairFromCall(pfVar5);
   Symbol_LookupStringOffset(*puVar4,puVar4[1],"motor");
   piVar7 = (int *)Index_GetDwordPtr(0);
   if (*piVar7 != 0) {
     pfVar5 = &local_90;
     Xml_FindChildOffsetPair(local_a0,"motor");
-    puVar4 = (undefined4 *)FUN_00bd92a0(pfVar5);
+    puVar4 = (undefined4 *)Obj_CopyPairFromCall(pfVar5);
     Symbol_LookupStringOffset(*puVar4,puVar4[1],"motor");
     puVar4 = &local_b0;
     Xml_FindChildOffsetPair(&local_120,"motor");
-    puVar4 = (undefined4 *)FUN_00bd92a0(puVar4);
+    puVar4 = (undefined4 *)Obj_CopyPairFromCall(puVar4);
     Symbol_LookupStringOffset(*puVar4,puVar4[1],"motor");
     iVar1 = *param_3;
     local_130 = (undefined4 *)Index_GetDwordPtr(0);
@@ -2049,23 +2051,23 @@ void Ragdoll_ParseConstraintAtoms(undefined4 param_1,undefined4 param_2,int *par
   uVar18 = 0;
   pfVar5 = &local_120;
   Xml_FindChildOffsetPair(&local_b0,"friction");
-  FUN_00bd92a0(pfVar5);
+  Obj_CopyPairFromCall(pfVar5);
   Physics_SetFrictionParams(uVar10,uVar18,uVar6);
   uVar18 = 3;
   uVar6 = 0;
   pfVar5 = &local_120;
   Xml_FindChildOffsetPair(&local_b0,&DAT_00fd0cd4);
-  FUN_00bd92a0(pfVar5);
+  Obj_CopyPairFromCall(pfVar5);
   Class_WriteConstraintAttrs(uVar6,uVar18);
   uVar6 = 1;
   pfVar5 = &local_120;
   Xml_FindChildOffsetPair(&local_b0,&DAT_00fd0ccc);
-  FUN_00bd92a0(pfVar5);
+  Obj_CopyPairFromCall(pfVar5);
   Xml_WriteLinearTypeAxis(uVar6);
   uVar6 = 2;
   pfVar5 = &local_120;
   Xml_FindChildOffsetPair(&local_b0,&DAT_00fd0cc4);
-  FUN_00bd92a0(pfVar5);
+  Obj_CopyPairFromCall(pfVar5);
   Xml_WriteLinearTypeAxis(uVar6);
   Symbol_LookupStringOffset(local_108,local_104,"maxLimit");
   Symbol_LookupStringOffset(local_108,local_104,"minLimit");
@@ -2076,7 +2078,7 @@ void Ragdoll_ParseConstraintAtoms(undefined4 param_1,undefined4 param_2,int *par
   pfVar5 = &local_120;
   uVar13 = 0;
   Xml_FindChildOffsetPair(&local_b0,"linLimit");
-  FUN_00bd92a0(pfVar5);
+  Obj_CopyPairFromCall(pfVar5);
   Serialize_WriteLinLimitConstraint(uVar13,uVar18,uVar6);
   return;
 }
@@ -2151,7 +2153,7 @@ void Load_AtomsBasisPivot(undefined4 param_1,undefined4 param_2)
     DAT_01161b50 = FUN_00a999b0();
   }
   Symbol_LookupStringOffset(local_d0,local_cc,"basisA");
-  FUN_00bd92a0(&local_100);
+  Obj_CopyPairFromCall(&local_100);
   Symbol_LookupStringOffset(local_100,local_fc,"pivot");
   pfVar3 = (float *)Array_ElementAddr16(0);
   local_f0 = *pfVar3;
@@ -2175,7 +2177,7 @@ void Load_AtomsBasisPivot(undefined4 param_1,undefined4 param_2)
   local_78 = local_e8;
   local_74 = local_e4;
   Symbol_LookupStringOffset(local_d0,local_cc,"basisB");
-  FUN_00bd92a0(&local_100);
+  Obj_CopyPairFromCall(&local_100);
   Symbol_LookupStringOffset(local_100,local_fc,"pivot");
   puVar4 = (undefined4 *)Array_ElementAddr16(0);
   local_20 = *puVar4;
@@ -2242,7 +2244,7 @@ void Load_AtomsBasisPivot(undefined4 param_1,undefined4 param_2)
   fStack_4c = local_100;
   fStack_48 = local_f8[0];
   Xml_FindChildOffsetPair(local_f8,"suspensionBase");
-  uVar5 = FUN_00bd92a0(pfVar10);
+  uVar5 = Obj_CopyPairFromCall(pfVar10);
   Havok_SetLocalTransforms(uVar5,pfVar3,pfVar13);
   Symbol_LookupStringOffset(local_d0,local_cc,"suspensionMaxLimit");
   Symbol_LookupStringOffset(local_d0,local_cc,"suspensionMinLimit");
@@ -2253,7 +2255,7 @@ void Load_AtomsBasisPivot(undefined4 param_1,undefined4 param_2)
   uVar12 = *puVar6;
   uVar11 = 0;
   Xml_FindChildOffsetPair(&local_f0,"lin0Limit");
-  FUN_00bd92a0(pfVar3);
+  Obj_CopyPairFromCall(pfVar3);
   Serialize_WriteLinLimitConstraint(uVar11,uVar12,uVar5);
   Symbol_LookupStringOffset(local_d0,local_cc,"suspensionDamping");
   Symbol_LookupStringOffset(local_d0,local_cc,"suspensionStrength");
@@ -2261,20 +2263,20 @@ void Load_AtomsBasisPivot(undefined4 param_1,undefined4 param_2)
   Array_ElementAddr4(0);
   pfVar3 = &local_f0;
   Xml_FindChildOffsetPair(&local_e0,"lin0Soft");
-  FUN_00bd92a0(pfVar3);
+  Obj_CopyPairFromCall(pfVar3);
   Serialize_WriteLinSoftConstraint();
   uVar5 = 1;
   pfVar3 = &local_f0;
   Xml_FindChildOffsetPair(&local_100,&DAT_00fd0cc4);
-  FUN_00bd92a0(pfVar3);
+  Obj_CopyPairFromCall(pfVar3);
   Xml_WriteLinearTypeAxis(uVar5);
   uVar5 = 2;
   pfVar3 = &local_f0;
   Xml_FindChildOffsetPair(&local_100,&DAT_00fd0c48);
-  FUN_00bd92a0(pfVar3);
+  Obj_CopyPairFromCall(pfVar3);
   Xml_WriteLinearTypeAxis(uVar5);
   Symbol_LookupStringOffset(local_d0,local_cc,"basisA");
-  FUN_00bd92a0(&local_100);
+  Obj_CopyPairFromCall(&local_100);
   Symbol_LookupStringOffset(local_100,local_fc,&DAT_00fcfbe0);
   pfVar3 = (float *)Array_ElementAddr16(0);
   local_f0 = *pfVar3;
@@ -2327,7 +2329,7 @@ void Load_AtomsBasisPivot(undefined4 param_1,undefined4 param_2)
   fStack_4c = local_100;
   fStack_48 = local_f8[0];
   Symbol_LookupStringOffset(local_d0,local_cc,"basisB");
-  FUN_00bd92a0(&local_100);
+  Obj_CopyPairFromCall(&local_100);
   Symbol_LookupStringOffset(local_100,local_fc,"referenceAxle");
   pfVar3 = (float *)Array_ElementAddr16(0);
   local_f0 = *pfVar3;
@@ -2432,12 +2434,12 @@ void Load_AtomsBasisPivot(undefined4 param_1,undefined4 param_2)
   pfVar13 = &local_70;
   pfVar10 = &local_f0;
   Xml_FindChildOffsetPair(&local_100,"steeringBase");
-  uVar5 = FUN_00bd92a0(pfVar10);
+  uVar5 = Obj_CopyPairFromCall(pfVar10);
   Serialize_WriteRotationsAction(uVar5,pfVar13,pfVar3);
   uVar5 = 0;
   pfVar3 = &local_f0;
   Xml_FindChildOffsetPair(&local_100,"2dAng");
-  FUN_00bd92a0(pfVar3);
+  Obj_CopyPairFromCall(pfVar3);
   Havok_SetFreeRotationAxis(uVar5);
   return;
 }
@@ -2465,10 +2467,10 @@ void Physics_CopyAttributesByType(undefined4 *param_1,undefined4 *param_2)
   undefined1 local_10 [12];
   
   local_34 = 0;
-  iVar1 = FUN_00a4c480();
+  iVar1 = Table_SumChainCounts();
   if (0 < iVar1) {
     do {
-      puVar2 = (undefined4 *)FUN_00a4c4a0(local_34);
+      puVar2 = (undefined4 *)Table_EntryAtOffset(local_34);
       iVar1 = Table_FindEntryByNameB(*puVar2);
       if (((iVar1 != 0) && (*(char *)(puVar2 + 3) == *(char *)(iVar1 + 0xc))) &&
          (*(char *)((int)puVar2 + 0xd) == *(char *)(iVar1 + 0xd))) {
@@ -2503,14 +2505,14 @@ void Physics_CopyAttributesByType(undefined4 *param_1,undefined4 *param_2)
             memcpy(_Dst,_Src,_Size);
             break;
           case 0x19:
-            uVar5 = FUN_00bd92a0(local_18);
-            uVar6 = FUN_00bd92a0(local_10);
+            uVar5 = Obj_CopyPairFromCall(local_18);
+            uVar6 = Obj_CopyPairFromCall(local_10);
             Physics_CopyAttributesByType(uVar6,uVar5);
           }
         }
       }
       local_34 = local_34 + 1;
-      iVar1 = FUN_00a4c480();
+      iVar1 = Table_SumChainCounts();
     } while (local_34 < iVar1);
   }
   return;
@@ -2553,8 +2555,8 @@ void Havok_SetupMotionParams(undefined4 param_1,undefined4 param_2)
   *puVar2 = uVar1;
   Symbol_LookupStringOffset(local_40,local_3c,"motionState");
   Symbol_LookupStringOffset(local_38,local_34,"motionState");
-  uVar3 = FUN_00bd92a0(local_20);
-  uVar4 = FUN_00bd92a0(&local_18);
+  uVar3 = Obj_CopyPairFromCall(local_20);
+  uVar4 = Obj_CopyPairFromCall(&local_18);
   Physics_CopyAttributesByType(uVar4,uVar3);
   Symbol_LookupStringOffset(local_40,local_3c,"linearDamping");
   puVar5 = (undefined4 *)Array_ElementAddr4(0);
@@ -2688,13 +2690,13 @@ int Havok_ImportKeyedEntries(int *param_1,undefined4 param_2)
 
 
 
-// 00a9fce0  FUN_00a9fce0
+// 00a9fce0  Iter_FindMatchingString
 
 /* AI guess (low): Class_TryDrainAll - loops helper calls until none remain
    AI guess (low): Iter_FindMatchingString - Loops string compare over iterator, stores bool result
-    */
+   AI name (med): string compare loop over iterator, stores bool result */
 
-void FUN_00a9fce0(undefined4 param_1,int param_2,undefined4 param_3)
+void Iter_FindMatchingString(undefined4 param_1,int param_2,undefined4 param_3)
 
 {
   undefined4 uVar1;
@@ -3005,11 +3007,11 @@ void Anim_CopyNamedVariantPairs(undefined4 param_1,undefined4 param_2,undefined4
     iVar7 = 0;
     if (0 < piVar3[1]) {
       do {
-        iVar4 = FUN_00bd92a0(local_18);
+        iVar4 = Obj_CopyPairFromCall(local_18);
         uVar1 = *(undefined4 *)(iVar4 + 4);
         iVar5 = Get_Field0x08();
         iVar4 = *local_40;
-        iVar6 = FUN_00bd92a0(local_10);
+        iVar6 = Obj_CopyPairFromCall(local_10);
         local_3c = *(undefined4 *)(iVar6 + 4);
         iVar6 = Get_Field0x08();
         local_28 = iVar6 * iVar7 + *local_44;
@@ -3096,7 +3098,8 @@ void Physics_SetForceLimits(undefined4 param_1,undefined4 param_2)
 // 00aa0ba0  FUN_00aa0ba0
 
 /* AI guess (low): Anim_ResetNamedVariantCount - Checks "namedVariants" flag then zeroes count
-   AI guess (low): Obj_ClearCountIfFlag - Reads flag via helper, zeroes count when set */
+   AI guess (low): Obj_ClearCountIfFlag - Reads flag via helper, zeroes count when set
+   AI guess (low): Obj_ClearCountIfFlag - reads flag via helper, zeroes count when set */
 
 void FUN_00aa0ba0(void)
 
@@ -3165,9 +3168,9 @@ void Vehicle_ProcessWheelsInfo(undefined4 param_1,undefined4 param_2)
   iVar5 = 0;
   iVar1 = Array_ElementAddr8(0);
   local_34 = (int *)Array_ElementAddr8(0);
-  FUN_00bd92a0(local_10);
+  Obj_CopyPairFromCall(local_10);
   local_28 = 0;
-  iVar2 = FUN_00bd92a0(local_30);
+  iVar2 = Obj_CopyPairFromCall(local_30);
   local_24 = *(undefined4 *)(iVar2 + 4);
   Get_Field0x08();
   local_30[0] = Get_Field0x08();
@@ -3324,8 +3327,8 @@ void Anim_CopyHeaderFields(undefined4 param_1,undefined4 param_2)
   int *piVar4;
   undefined1 local_11 [17];
   
-  FUN_00b4d3a0(param_1,"period",param_2,"duration");
-  FUN_00b4d3a0(param_1,"animationTracks",param_2,"annotationTracks");
+  Serialize_CopyBufferAttr(param_1,"period",param_2,"duration");
+  Serialize_CopyBufferAttr(param_1,"animationTracks",param_2,"annotationTracks");
   Xml_FindChildNode(param_1,"numberOfBoneTracks");
   Xml_FindChildNode(param_2,"numberOfTracks");
   pcVar2 = (char *)Ptr_WriteNonNullFlag(local_11);
@@ -3401,7 +3404,7 @@ void Attachment_InitBoneMapping(undefined4 param_1,undefined4 param_2)
   undefined2 *puVar1;
   undefined2 *puVar2;
   
-  FUN_00b4d3a0(param_1,"parentWorld",param_2,"boneFromAttachment");
+  Serialize_CopyBufferAttr(param_1,"parentWorld",param_2,"boneFromAttachment");
   Xml_FindChildNode(param_1,"boneIndex");
   Xml_FindChildNode(param_2,"boneIndex");
   puVar1 = (undefined2 *)FUN_00bd9160(0);
@@ -3472,7 +3475,7 @@ void Anim_LoadSkeletonHierarchy(undefined4 param_1,undefined4 param_2,int *param
   int iVar8;
   undefined1 local_11 [17];
   
-  FUN_00b4d3a0(param_1,"hierarchy",param_2,"parentIndices");
+  Serialize_CopyBufferAttr(param_1,"hierarchy",param_2,"parentIndices");
   Xml_FindChildNode(param_1,"bones");
   Xml_FindChildNode(param_2,"referencePose");
   pcVar2 = (char *)Ptr_WriteNonNullFlag(local_11);
@@ -3603,7 +3606,7 @@ void Havok_ExportNamedVariants(int *param_1,int *param_2)
         if (iVar2 == 0) {
           Xml_FindChildNode(*param_1 + local_20 * 8,"namedVariants");
           Array_ElementAddr8(0);
-          iVar2 = FUN_00bd92a0(local_10);
+          iVar2 = Obj_CopyPairFromCall(local_10);
           Iter_RegisterClassNames(*(undefined4 *)(iVar2 + 4),param_2);
         }
         uVar1 = Accessor_ReadFirstDword("hkRootLevelContainerNamedVariant");
@@ -4153,7 +4156,8 @@ void Havok::hk_00aa2060(float *param_1,uint param_2)
 // 00aa2870  FUN_00aa2870
 
 /* AI guess (low): Math_AbsArrayMedian - Computes absolute values into temp array, truncated body
-   AI guess (low): Math_AbsArrayMedian - Abs values to temp array, body truncated */
+   AI guess (low): Math_AbsArrayMedian - Abs values to temp array, body truncated
+   AI guess (low): Math_AbsArrayMedian - absolute values into temp array, body truncated */
 
 void FUN_00aa2870(int param_1,float param_2,float param_3)
 
@@ -5191,7 +5195,8 @@ void Havok::hk_00aa4320(void)
 // 00aa4330  FUN_00aa4330
 
 /* AI guess (low): Unk_StringOut_00aa4330 - Vtable calls writing string output
-   AI guess (low): Stream_WriteValueVtbl - Vtable-driven write sequence with conditional calls */
+   AI guess (low): Stream_WriteValueVtbl - Vtable-driven write sequence with conditional calls
+   AI guess (low): Stream_WriteValueVtbl - vtable-driven write sequence with conditional calls */
 
 void FUN_00aa4330(void)
 
@@ -5281,15 +5286,16 @@ void Thunk_SyncIncrementAndUnlock(void)
 
 
 
-// 00aa44e0  FUN_00aa44e0
+// 00aa44e0  Thunk_CallAc7020
 
 /* AI guess (low): Wrap_CallAc7020 - forwards to helper with no arguments
-   AI guess (low): Thunk_Unk_00ac7020 - Forwards to unnamed helper, no arguments */
+   AI guess (low): Thunk_Unk_00ac7020 - Forwards to unnamed helper, no arguments
+   AI name (med): forwards to helper with no arguments */
 
-void FUN_00aa44e0(void)
+void Thunk_CallAc7020(void)
 
 {
-  FUN_00ac7020();
+  Obj_ZeroField0xFC();
   return;
 }
 
@@ -7672,13 +7678,13 @@ LAB_00aa7ed8:
 
 
 
-// 00aa7fc0  FUN_00aa7fc0
+// 00aa7fc0  Phys_QueryWithTempArena
 
 /* AI guess (low): Phys_QueryWithTempArena - allocates temp arrays from TLS arena, recurses
    AI guess (low): Phys_QueryWithTempArena - Allocates temp arrays from TLS arena, recursive query
-    */
+   AI name (med): allocates temp arrays from TLS arena, recurses */
 
-void FUN_00aa7fc0(int param_1,uint param_2)
+void Phys_QueryWithTempArena(int param_1,uint param_2)
 
 {
   int *piVar1;
@@ -9038,7 +9044,7 @@ void Obj_ClearSubsystemLists(int param_1)
                *(char *)(param_1 + 0x40) != '\0');
   }
   if (0 < *(int *)(param_1 + 0x30)) {
-    FUN_00aa7fc0(*(undefined4 *)(param_1 + 0x2c),*(int *)(param_1 + 0x30));
+    Phys_QueryWithTempArena(*(undefined4 *)(param_1 + 0x2c),*(int *)(param_1 + 0x30));
   }
   iVar1 = 0;
   if (0 < *(int *)(param_1 + 0x24)) {
@@ -9061,13 +9067,13 @@ void Obj_ClearSubsystemLists(int param_1)
 
 
 
-// 00aa9f00  FUN_00aa9f00
+// 00aa9f00  Havok_ProcessCollisionBatch
 
 /* AI guess (low): Havok_ProcessCollisionBatch - processes arrays of collision entries
    AI guess (low): Havok_ProcessCollisionBatch - Processes arrays of collision entries and children
-    */
+   AI name (med): processes collision entry arrays and children */
 
-void FUN_00aa9f00(int param_1)
+void Havok_ProcessCollisionBatch(int param_1)
 
 {
   undefined4 uVar1;
@@ -10812,13 +10818,13 @@ undefined4 CustomCachingShapePhantom::vf02(int param_1)
 
 
 
-// 00aaeae0  FUN_00aaeae0
+// 00aaeae0  Obj_ApplyHalfScaleTransform
 
 /* AI guess (low): Obj_ApplyHalfScaleTransform - calls transform helper with half scale factor
    AI guess (low): Obj_ApplyHalfScaleTransform - Mat4 copy, transform helper with half-scale factor
-    */
+   AI name (med): transform helper called with half scale factor */
 
-void FUN_00aaeae0(undefined4 param_1)
+void Obj_ApplyHalfScaleTransform(undefined4 param_1)
 
 {
   int in_ECX;
@@ -16030,7 +16036,7 @@ void hkPointToPathConstraintData::vf07(int param_1,undefined4 param_2)
     fVar8 = (float10)(**(code **)(iVar3 + 0x1c))((float)fVar8);
     fStack_120 = (float)fVar8;
     fStack_128 = fVar4;
-    FUN_00be0c60(auStack_154,param_1,param_2);
+    Constraint_ComputeJacobianFrame(auStack_154,param_1,param_2);
   }
   return;
 }
@@ -17258,7 +17264,7 @@ void hkMalleableConstraintData::vf07(undefined4 *param_1,undefined4 param_2)
   local_50 = fVar1 * local_50;
   (**(code **)(*piVar2 + 0x28))(local_88);
   if (*psStack_7c == 0x16) {
-    FUN_00bf06c0(psStack_7c,auStack_74,1,param_2);
+    Anim_EvaluateBoneTracks(psStack_7c,auStack_74,1,param_2);
     return;
   }
   FUN_00be6010(psStack_7c,uStack_78,auStack_74,param_2);
@@ -19352,7 +19358,7 @@ void Physics_CopyNodeAndDispatch
   local_34 = param_4[7];
   local_20 = *puVar1;
   local_1c = puVar1[1];
-  FUN_00be0c60(&local_50,param_5,param_6);
+  Constraint_ComputeJacobianFrame(&local_50,param_5,param_6);
   param_4[0x2e] = param_4[0x2e] + 1;
   return;
 }

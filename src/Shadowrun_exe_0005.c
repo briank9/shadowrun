@@ -1567,12 +1567,13 @@ undefined4 * Table_FindStringEntry_00469d70(undefined4 *param_1,char *param_2)
 
 
 
-// 00469e40  FUN_00469e40
+// 00469e40  Wrap_FindStringEntry
 
 /* AI guess (low): Wrap_AssignWString - forwards to string assign helper
-   AI guess (low): Wrap_FindStringEntry - Forwards to string-entry lookup helper */
+   AI guess (low): Wrap_FindStringEntry - Forwards to string-entry lookup helper
+   AI name (med): forwards to string-entry lookup helper */
 
-undefined4 FUN_00469e40(undefined4 param_1,undefined4 *param_2)
+undefined4 Wrap_FindStringEntry(undefined4 param_1,undefined4 *param_2)
 
 {
   Table_FindStringEntry_00469d70(param_1,*param_2);
@@ -1855,12 +1856,13 @@ undefined4 Quat_ParseEulerDegrees(undefined4 *param_1,float *param_2)
 
 
 
-// 0046a2d0  FUN_0046a2d0
+// 0046a2d0  Obj_CtorDtorReturnFirst
 
 /* AI guess (low): Wrap_ReleaseFirstReturn - calls cleanup on params, returns first arg
-   AI guess (low): Obj_CtorDtorReturnFirst - Calls ctor_dtor helper on params, returns first arg */
+   AI guess (low): Obj_CtorDtorReturnFirst - Calls ctor_dtor helper on params, returns first arg
+   AI name (med): calls ctor_dtor helper on params, returns first arg */
 
-undefined4 FUN_0046a2d0(undefined4 param_1,undefined4 *param_2,undefined4 *param_3)
+undefined4 Obj_CtorDtorReturnFirst(undefined4 param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
   std::bad_alloc::ctor_dtor(*param_2,*param_3);
@@ -1869,12 +1871,13 @@ undefined4 FUN_0046a2d0(undefined4 param_1,undefined4 *param_2,undefined4 *param
 
 
 
-// 0046a300  FUN_0046a300
+// 0046a300  Obj_CtorDtorReturnFirstB
 
 /* AI guess (low): Wrap_CtorDtorForward - forwards to ctor_dtor helper, returns first arg
-   AI guess (low): Obj_CtorDtorReturnFirstB - Forwards to ctor_dtor helper, returns first arg */
+   AI guess (low): Obj_CtorDtorReturnFirstB - Forwards to ctor_dtor helper, returns first arg
+   AI name (med): forwards to ctor_dtor helper, returns first arg */
 
-undefined4 FUN_0046a300(undefined4 param_1,undefined4 *param_2,undefined4 param_3)
+undefined4 Obj_CtorDtorReturnFirstB(undefined4 param_1,undefined4 *param_2,undefined4 param_3)
 
 {
   std::bad_alloc::ctor_dtor(*param_2,param_3);
@@ -2030,7 +2033,7 @@ int * StrNormalizeLowerCase(int *param_1)
   }
   _Str = strstr((char *)*param_1,"{");
   if (_Str == (char *)0x0) {
-    piVar4 = (int *)FUN_0046a2d0(local_18,DAT_0127668c);
+    piVar4 = (int *)Obj_CtorDtorReturnFirst(local_18,DAT_0127668c);
     if (*param_1 != 0) {
       LVar5 = InterlockedDecrement((LONG *)(*param_1 + -4));
       if (LVar5 == 0) {
@@ -2062,7 +2065,7 @@ int * StrNormalizeLowerCase(int *param_1)
     std::bad_alloc::ctor_dtor(_Str,sVar3 + 1);
     *_Str = '\0';
     local_4 = 1;
-    piVar4 = (int *)FUN_0046a2d0(local_18,DAT_0127668c);
+    piVar4 = (int *)Obj_CtorDtorReturnFirst(local_18,DAT_0127668c);
     if (*param_1 != 0) {
       LVar5 = InterlockedDecrement((LONG *)(*param_1 + -4));
       if (LVar5 == 0) {
@@ -2240,7 +2243,7 @@ LAB_0046a99b:
       sVar8 = strnlen(".\\",0x7fffffff);
       std::bad_alloc::ctor_dtor(&DAT_00f1b134,sVar8 + 1);
       local_4 = CONCAT31(local_4._1_3_,2);
-      uVar9 = FUN_0046a300(&param_2,local_14,*param_1 + sVar6);
+      uVar9 = Obj_CtorDtorReturnFirstB(&param_2,local_14,*param_1 + sVar6);
       SmartPtr_Assign(uVar9);
       goto LAB_0046ab3a;
     }
@@ -2248,7 +2251,7 @@ LAB_0046a99b:
   sVar6 = strnlen("$\\",0x7fffffff);
   std::bad_alloc::ctor_dtor(&DAT_00f1b130,sVar6 + 1);
   local_4 = CONCAT31(local_4._1_3_,3);
-  piVar4 = (int *)FUN_0046a2d0(&param_2,local_14,param_1);
+  piVar4 = (int *)Obj_CtorDtorReturnFirst(&param_2,local_14,param_1);
   if (*param_1 != 0) {
     LVar5 = InterlockedDecrement((LONG *)(*param_1 + -4));
     if (LVar5 == 0) {
@@ -2378,7 +2381,7 @@ LAB_0046acdb:
   if ((cVar2 == '$') && (pcVar4[1] == '\\')) {
     iVar5 = strncmp(pcVar4 + 2,"content\\",8);
     if (iVar5 == 0) {
-      uVar6 = FUN_0046a300(&local_18,DAT_0127668c,*in_ECX + 10);
+      uVar6 = Obj_CtorDtorReturnFirstB(&local_18,DAT_0127668c,*in_ECX + 10);
       SmartPtr_Assign(uVar6);
       if ((local_18 != 0) && (LVar7 = InterlockedDecrement((LONG *)(local_18 + -4)), LVar7 == 0)) {
                     /* WARNING: Subroutine does not return */
@@ -2394,7 +2397,7 @@ LAB_0046acdb:
       if (cVar2 == '<') {
         uVar6 = String_AssignFromWide(local_14,DAT_01276684);
         local_4 = CONCAT31(local_4._1_3_,2);
-        uVar6 = FUN_0046a300(&local_18,uVar6,*in_ECX + 1);
+        uVar6 = Obj_CtorDtorReturnFirstB(&local_18,uVar6,*in_ECX + 1);
         SmartPtr_Assign(uVar6);
         if ((local_18 != 0) && (LVar7 = InterlockedDecrement((LONG *)(local_18 + -4)), LVar7 == 0))
         {
@@ -2421,7 +2424,7 @@ LAB_0046acdb:
         }
       }
       else if (cVar2 == '\"') {
-        uVar6 = FUN_0046a300(local_14,&param_2,pcVar4 + 1);
+        uVar6 = Obj_CtorDtorReturnFirstB(local_14,&param_2,pcVar4 + 1);
         SmartPtr_Assign(uVar6);
         if ((local_14[0] != 0) &&
            (LVar7 = InterlockedDecrement((LONG *)(local_14[0] + -4)), LVar7 == 0)) {
@@ -2444,13 +2447,13 @@ LAB_0046acdb:
       else {
         cVar2 = String_IsBlankWs();
         if (cVar2 == '\0') {
-          uVar6 = FUN_0046a300(local_14,&param_2,extraout_EDX);
+          uVar6 = Obj_CtorDtorReturnFirstB(local_14,&param_2,extraout_EDX);
           SmartPtr_Assign(uVar6);
         }
         else {
           uVar6 = String_AssignFromWide(&local_18,DAT_01276684);
           local_4._0_1_ = 3;
-          uVar6 = FUN_0046a300(local_14,uVar6,*in_ECX);
+          uVar6 = Obj_CtorDtorReturnFirstB(local_14,uVar6,*in_ECX);
           SmartPtr_Assign(uVar6);
           RefBuf_ReleaseMember();
           local_4 = CONCAT31(local_4._1_3_,1);
@@ -2461,7 +2464,7 @@ LAB_0046acdb:
     }
     puVar10 = &param_2;
   }
-  uVar6 = FUN_0046a300(&local_18,puVar10,pcVar4 + 2);
+  uVar6 = Obj_CtorDtorReturnFirstB(&local_18,puVar10,pcVar4 + 2);
   SmartPtr_Assign(uVar6);
   if ((local_18 != 0) && (LVar7 = InterlockedDecrement((LONG *)(local_18 + -4)), LVar7 == 0)) {
                     /* WARNING: Subroutine does not return */
@@ -8872,7 +8875,7 @@ undefined4 Str_BuildFromWideKey(undefined4 param_1)
   uVar1 = String_AssignFromWide
                     (&local_10,DAT_01276684,DAT_01106d90 ^ (int)register0x00000010 - 0x14U);
   local_4 = 0;
-  FUN_0046a300(param_1,uVar1,&DAT_00f1b750);
+  Obj_CtorDtorReturnFirstB(param_1,uVar1,&DAT_00f1b750);
   if (local_10 != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_10 + -4));
     if (LVar2 == 0) {
@@ -8910,7 +8913,7 @@ undefined4 Str_SanitizePathChars(int *param_1)
   iVar1 = Singleton_GetLazy(DAT_01106d90 ^ (int)register0x00000010 - 0x20U);
   uVar2 = String_AssignCStr(*(undefined4 *)(iVar1 + 4));
   local_4 = 0;
-  piVar3 = (int *)FUN_0046a300(&local_14,uVar2,&DAT_00f1b758);
+  piVar3 = (int *)Obj_CtorDtorReturnFirstB(&local_14,uVar2,&DAT_00f1b758);
   if (*param_1 != 0) {
     LVar4 = InterlockedDecrement((LONG *)(*param_1 + -4));
     if (LVar4 == 0) {
@@ -9030,7 +9033,7 @@ undefined1 Session_StartWithDelay(int param_1)
   uStack_18 = 0;
   puStack_8 = (undefined1 *)CONCAT31(puStack_8._1_3_,2);
   Str_SanitizePathChars(&uStack_18);
-  piVar4 = (int *)FUN_0046a2d0(aiStack_14,&uStack_18,aiStack_14 + -2);
+  piVar4 = (int *)Obj_CtorDtorReturnFirst(aiStack_14,&uStack_18,aiStack_14 + -2);
   if (unaff_retaddr != 0) {
     LVar5 = InterlockedDecrement((LONG *)(unaff_retaddr + -4));
     if (LVar5 == 0) {
@@ -9129,13 +9132,13 @@ void Dump_ProcessPendingSdmp(void)
   if (DAT_01268d44 != (int *)0x0) {
     uVar4 = Str_BuildFromWideKey(&local_7c,DAT_01106d90 ^ (uint)(local_80 + -0x3c));
     local_4 = 0;
-    FUN_0046a300(&local_a4,uVar4,&DAT_00f1b794);
+    Obj_CtorDtorReturnFirstB(&local_a4,uVar4,&DAT_00f1b794);
     local_4._0_1_ = 2;
     if ((local_7c != 0) && (LVar5 = InterlockedDecrement((LONG *)(local_7c + -4)), LVar5 == 0)) {
                     /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(local_7c + -4,DAT_011e86d8);
     }
-    uVar4 = FUN_0046a300(&local_84,&local_a4,"*.sdmp.txt");
+    uVar4 = Obj_CtorDtorReturnFirstB(&local_84,&local_a4,"*.sdmp.txt");
     local_4._0_1_ = 3;
     Dir_EnumerateFiles(uVar4,0);
     local_4._0_1_ = 5;
@@ -9155,7 +9158,7 @@ void Dump_ProcessPendingSdmp(void)
       if (cVar3 != '\0') break;
       uVar4 = w_InterlockedIncrement(&local_a0);
       local_4 = CONCAT31(local_4._1_3_,7);
-      puVar6 = (undefined4 *)FUN_0046a2d0(&local_94,&local_a4,uVar4);
+      puVar6 = (undefined4 *)Obj_CtorDtorReturnFirst(&local_94,&local_a4,uVar4);
       pbVar7 = (byte *)*puVar6;
       pbVar10 = *(byte **)(DAT_01268d40 + 0x20);
       if (pbVar7 == (byte *)0x0) {
@@ -9199,7 +9202,7 @@ LAB_00473d35:
         local_a8 = 0;
         local_4 = CONCAT31(local_4._1_3_,9);
         Str_SanitizePathChars(&local_a8);
-        piVar8 = (int *)FUN_0046a2d0(&local_88,&local_a8,&local_ac);
+        piVar8 = (int *)Obj_CtorDtorReturnFirst(&local_88,&local_a8,&local_ac);
         if ((local_ac != 0) && (LVar5 = InterlockedDecrement((LONG *)(local_ac + -4)), LVar5 == 0))
         {
                     /* WARNING: Subroutine does not return */
@@ -9216,7 +9219,7 @@ LAB_00473d35:
         }
         uVar4 = w_InterlockedIncrement(&local_98);
         local_4._0_1_ = 10;
-        puVar6 = (undefined4 *)FUN_0046a2d0(&local_9c,&local_a4,uVar4);
+        puVar6 = (undefined4 *)Obj_CtorDtorReturnFirst(&local_9c,&local_a4,uVar4);
         local_4 = CONCAT31(local_4._1_3_,0xb);
         uVar4 = (**(code **)(*piVar9 + 0x50))("Shadowrun",*puVar6,local_ac,0,0);
         if ((unaff_EBX != 0) && (LVar5 = InterlockedDecrement((LONG *)(unaff_EBX + -4)), LVar5 == 0)
@@ -9245,7 +9248,7 @@ LAB_00473d35:
       }
       Obj_IncrementCounter2c();
     }
-    uVar4 = FUN_0046a300(&local_98,&local_a4,"*.blog");
+    uVar4 = Obj_CtorDtorReturnFirstB(&local_98,&local_a4,"*.blog");
     local_4._0_1_ = 0xc;
     Dir_EnumerateFiles(uVar4,0);
     local_4._0_1_ = 0xe;
@@ -9265,7 +9268,7 @@ LAB_00473d35:
       if (cVar3 != '\0') break;
       uVar4 = w_InterlockedIncrement(&local_a0);
       local_4 = CONCAT31(local_4._1_3_,0x10);
-      puVar6 = (undefined4 *)FUN_0046a2d0(&local_88,&local_a4,uVar4);
+      puVar6 = (undefined4 *)Obj_CtorDtorReturnFirst(&local_88,&local_a4,uVar4);
       pbVar7 = (byte *)*puVar6;
       pbVar10 = *(byte **)(DAT_01268d40 + 0x20);
       if (pbVar7 == (byte *)0x0) {
@@ -9309,7 +9312,7 @@ LAB_00474073:
         local_a8 = 0;
         local_4 = CONCAT31(local_4._1_3_,0x12);
         Str_SanitizePathChars(&local_a8);
-        piVar9 = (int *)FUN_0046a2d0(&local_94,&local_a8,&local_ac);
+        piVar9 = (int *)Obj_CtorDtorReturnFirst(&local_94,&local_a8,&local_ac);
         if ((local_ac != 0) && (LVar5 = InterlockedDecrement((LONG *)(local_ac + -4)), LVar5 == 0))
         {
                     /* WARNING: Subroutine does not return */
@@ -9328,7 +9331,7 @@ LAB_00474073:
           piVar9 = &local_ac;
         }
         else {
-          piVar9 = (int *)FUN_0046a300(&local_8c,&local_ac,"cmp.blog");
+          piVar9 = (int *)Obj_CtorDtorReturnFirstB(&local_8c,&local_ac,"cmp.blog");
           local_90 = local_90 | 1;
         }
         iVar2 = *piVar9;
@@ -9344,7 +9347,7 @@ LAB_00474073:
         }
         uVar4 = w_InterlockedIncrement(local_78);
         local_4._0_1_ = 0x14;
-        puVar6 = (undefined4 *)FUN_0046a2d0(local_80,&local_a4,uVar4);
+        puVar6 = (undefined4 *)Obj_CtorDtorReturnFirst(local_80,&local_a4,uVar4);
         piVar9 = local_74;
         local_4 = CONCAT31(local_4._1_3_,0x15);
         uVar4 = (**(code **)(*local_74 + 0x50))("Shadowrun",*puVar6,iVar2,0,DAT_01268d4d);
@@ -9436,7 +9439,7 @@ void Session_CreateShadowrunInstance(int param_1)
     local_14 = 0;
     local_4 = CONCAT31(local_4._1_3_,2);
     Str_SanitizePathChars(&local_14);
-    piVar3 = (int *)FUN_0046a2d0(&local_10,&local_14,&local_18);
+    piVar3 = (int *)Obj_CtorDtorReturnFirst(&local_10,&local_14,&local_18);
     if (local_18 != 0) {
       LVar4 = InterlockedDecrement((LONG *)(local_18 + -4));
       if (LVar4 == 0) {
@@ -9559,11 +9562,11 @@ undefined4 Path_ReplaceSepsAndAssign(undefined4 param_1,undefined4 param_2,int *
   String_ReplaceChar(0x20,0x5f);
   String_ReplaceChar(0x2f,0x2d);
   String_ReplaceChar(0x3a,0x2d);
-  uVar2 = FUN_0046a2d0(&local_10,param_1,&local_1c);
+  uVar2 = Obj_CtorDtorReturnFirst(&local_10,param_1,&local_1c);
   local_4._0_1_ = 1;
-  uVar2 = FUN_0046a300(&local_14,uVar2,&DAT_00f1b798);
+  uVar2 = Obj_CtorDtorReturnFirstB(&local_14,uVar2,&DAT_00f1b798);
   local_4 = CONCAT31(local_4._1_3_,2);
-  piVar3 = (int *)FUN_0046a2d0(&local_18,uVar2,param_2);
+  piVar3 = (int *)Obj_CtorDtorReturnFirst(&local_18,uVar2,param_2);
   if (*param_3 != 0) {
     LVar4 = InterlockedDecrement((LONG *)(*param_3 + -4));
     if (LVar4 == 0) {
@@ -9645,7 +9648,7 @@ void Logger_InitGlobal(void)
       local_4._0_1_ = 4;
       uVar2 = Str_BuildFromWideKey();
       local_4._0_1_ = 5;
-      uVar2 = FUN_0046a300(&local_10,uVar2,&DAT_00f1b794,piVar6,uVar1);
+      uVar2 = Obj_CtorDtorReturnFirstB(&local_10,uVar2,&DAT_00f1b794,piVar6,uVar1);
       local_4 = CONCAT31(local_4._1_3_,6);
       Path_ReplaceSepsAndAssign(uVar2,&local_18,&local_1c);
       pcVar5 = InterlockedDecrement_exref;
@@ -9664,7 +9667,7 @@ void Logger_InitGlobal(void)
       local_4._0_1_ = 1;
       uVar2 = Str_BuildFromWideKey();
       local_4._0_1_ = 2;
-      uVar2 = FUN_0046a300(&local_14,uVar2,&DAT_00f1b794,piVar6,uVar1);
+      uVar2 = Obj_CtorDtorReturnFirstB(&local_14,uVar2,&DAT_00f1b794,piVar6,uVar1);
       local_4 = CONCAT31(local_4._1_3_,3);
       Path_ReplaceSepsAndAssign(uVar2,&local_18,&local_1c);
       pcVar5 = InterlockedDecrement_exref;
@@ -11396,12 +11399,13 @@ undefined1 File_WriteBufferedUnicode(int param_1,int param_2,int param_3)
 
 
 
-// 00477160  FUN_00477160
+// 00477160  Obj_CtorDtorReturnFirstC
 
 /* AI guess (low): Wrap_ConstructAndReturn - calls constructor helper, returns first param
-   AI guess (low): Obj_CtorDtorReturnFirstC - Calls constructor helper, returns first param */
+   AI guess (low): Obj_CtorDtorReturnFirstC - Calls constructor helper, returns first param
+   AI name (med): calls constructor helper, returns first param */
 
-undefined4 FUN_00477160(undefined4 param_1,undefined4 *param_2,undefined4 param_3)
+undefined4 Obj_CtorDtorReturnFirstC(undefined4 param_1,undefined4 *param_2,undefined4 param_3)
 
 {
   std::bad_alloc::ctor_dtor(*param_2,param_3);
@@ -12453,15 +12457,15 @@ LAB_004784eb:
           local_4._0_1_ = 5;
           uVar8 = String_AssignFromWide(local_14,*param_4 + 4);
           local_4._0_1_ = 6;
-          uVar9 = FUN_0046a300(local_18,iVar5,&DAT_00f1b800);
+          uVar9 = Obj_CtorDtorReturnFirstB(local_18,iVar5,&DAT_00f1b800);
           local_4._0_1_ = 7;
-          uVar8 = FUN_0046a2d0(local_1c,uVar9,uVar8);
+          uVar8 = Obj_CtorDtorReturnFirst(local_1c,uVar9,uVar8);
           local_4._0_1_ = 8;
-          uVar8 = FUN_00477160(local_20,uVar8,0x5d);
+          uVar8 = Obj_CtorDtorReturnFirstC(local_20,uVar8,0x5d);
           local_4._0_1_ = 9;
-          uVar4 = FUN_0046a2d0(local_24,uVar8,uVar4);
+          uVar4 = Obj_CtorDtorReturnFirst(local_24,uVar8,uVar4);
           local_4._0_1_ = 10;
-          uVar4 = FUN_00477160(local_28,uVar4,0x7d);
+          uVar4 = Obj_CtorDtorReturnFirstC(local_28,uVar4,0x7d);
           local_4 = CONCAT31(local_4._1_3_,0xb);
           SharedPtr_AssignPair(uVar4);
           RefBuf_ReleaseMember();
@@ -13837,15 +13841,15 @@ void Str_ComposeTagged(int *param_1,int param_2)
   local_4._0_1_ = 3;
   uVar3 = String_AssignFromWide(&local_18,param_1 + 1);
   local_4._0_1_ = 4;
-  uVar4 = FUN_0046a300(&local_1c,*param_1 + 0x24,&DAT_00f1b800);
+  uVar4 = Obj_CtorDtorReturnFirstB(&local_1c,*param_1 + 0x24,&DAT_00f1b800);
   local_4._0_1_ = 5;
-  uVar3 = FUN_0046a2d0(&local_20,uVar4,uVar3);
+  uVar3 = Obj_CtorDtorReturnFirst(&local_20,uVar4,uVar3);
   local_4._0_1_ = 6;
-  uVar3 = FUN_0046a300(&local_24,uVar3,&DAT_00f1b8a0);
+  uVar3 = Obj_CtorDtorReturnFirstB(&local_24,uVar3,&DAT_00f1b8a0);
   local_4._0_1_ = 7;
-  uVar2 = FUN_0046a2d0(&local_28,uVar3,uVar2);
+  uVar2 = Obj_CtorDtorReturnFirst(&local_28,uVar3,uVar2);
   local_4._0_1_ = 8;
-  uVar2 = FUN_0046a300(&param_2,uVar2,&DAT_00f1b89c);
+  uVar2 = Obj_CtorDtorReturnFirstB(&param_2,uVar2,&DAT_00f1b89c);
   local_4 = CONCAT31(local_4._1_3_,9);
   SharedPtr_AssignPair(uVar2);
   if (param_2 != 0) {
@@ -15574,7 +15578,7 @@ void FasaAnim::Rig::ctor_dtor(void)
     (**(code **)(*(int *)in_ECX[0x11] + 0x1c))();
   }
   local_4 = 0xffffffff;
-  FUN_0049bbb0();
+  Class_ClearTwoArraysRelease();
   ExceptionList = local_c;
   return;
 }
@@ -16965,13 +16969,13 @@ void std::bad_alloc::ctor_dtor(void)
     iVar2 = Singleton_GetLazy();
     uVar3 = String_AssignCStr(*(undefined4 *)(iVar2 + 4));
     local_4._0_1_ = 2;
-    uVar3 = FUN_0046a300(&local_1c,uVar3,&DAT_00f1b758);
+    uVar3 = Obj_CtorDtorReturnFirstB(&local_1c,uVar3,&DAT_00f1b758);
     local_4._0_1_ = 3;
-    uVar3 = FUN_0046a2d0(&local_20,uVar3,&local_30);
+    uVar3 = Obj_CtorDtorReturnFirst(&local_20,uVar3,&local_30);
     local_4._0_1_ = 4;
-    uVar3 = FUN_0046a300(&local_24,uVar3,&DAT_00f1b798);
+    uVar3 = Obj_CtorDtorReturnFirstB(&local_24,uVar3,&DAT_00f1b798);
     local_4 = CONCAT31(local_4._1_3_,5);
-    piVar4 = (int *)FUN_0046a300(&local_2c,uVar3,"mem.blog");
+    piVar4 = (int *)Obj_CtorDtorReturnFirstB(&local_2c,uVar3,"mem.blog");
     piVar6 = DAT_01268e54 + 1;
     if (*piVar6 != 0) {
       LVar5 = InterlockedDecrement((LONG *)(*piVar6 + -4));

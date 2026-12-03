@@ -2157,7 +2157,8 @@ void Netlib::Packet::vf04(void)
 // 006632f0  FUN_006632f0
 
 /* AI guess (low): Getter_ReturnConst0x514 - Returns constant 0x514
-   AI guess (low): Getter_Const0x514 - returns constant 0x514 */
+   AI guess (low): Getter_Const0x514 - returns constant 0x514
+   AI guess (low): Getter_Const514 - Returns constant 0x514 */
 
 undefined4 FUN_006632f0(void)
 
@@ -2549,7 +2550,8 @@ void Netlib::Packet::vf02(void)
 // 00663970  FUN_00663970
 
 /* AI guess (low): Getter_ConstB4 - returns constant 0xb4
-   AI guess (low): Getter_ConstB4 - returns constant 0xB4 */
+   AI guess (low): Getter_ConstB4 - returns constant 0xB4
+   AI guess (low): Getter_ConstB4 - Returns constant 0xB4 */
 
 undefined4 FUN_00663970(void)
 
@@ -6396,12 +6398,13 @@ void Network_StartQosListener(undefined8 *param_1)
 
 
 
-// 00668ec0  FUN_00668ec0
+// 00668ec0  Obj_ClearDescriptorFields
 
 /* AI guess (low): Unk_ClearFieldsC - Clears fields, no callees
-   AI guess (low): Obj_ClearDescriptorFields - clears fields, sets flag to one */
+   AI guess (low): Obj_ClearDescriptorFields - clears fields, sets flag to one
+   AI name (med): Clears descriptor fields and sets flag to one */
 
-void FUN_00668ec0(void)
+void Obj_ClearDescriptorFields(void)
 
 {
   undefined1 *in_ECX;
@@ -6665,12 +6668,13 @@ void Obj_ReleaseMember38(void)
 
 
 
-// 006691c0  FUN_006691c0
+// 006691c0  Range_ShiftWindowByTwo
 
 /* AI guess (low): Range_ShiftWindowByTwo - adjusts two window fields by two
-   AI guess (low): Range_ShiftWindow - adjusts two window fields by two */
+   AI guess (low): Range_ShiftWindow - adjusts two window fields by two
+   AI name (med): Adjusts two window fields by plus and minus two */
 
-void FUN_006691c0(int param_1)
+void Range_ShiftWindowByTwo(int param_1)
 
 {
   *(int *)(param_1 + 0x20) = *(int *)(param_1 + 0x20) + 2;
@@ -7825,7 +7829,7 @@ void Wrap_Unk_006699a0(void)
 void Wrap_RangeShiftWindow(void)
 
 {
-  FUN_006691c0();
+  Range_ShiftWindowByTwo();
   return;
 }
 
@@ -7847,7 +7851,8 @@ void Wrap_CheckFragmentsInFlight(undefined4 param_1,undefined4 param_2,undefined
 
 // 0066a6b0  FUN_0066a6b0
 
-/* AI guess (low): Stub_NoOp_0066a6b0 - empty void body */
+/* AI guess (low): Stub_NoOp_0066a6b0 - empty void body
+   AI guess (low): Stub_NoOp_0066a6b0 - Empty void body */
 
 void FUN_0066a6b0(void)
 
@@ -19585,12 +19590,13 @@ void Thunk_0065D2F0(int param_1)
 
 
 
-// 0067a080  FUN_0067a080
+// 0067a080  Wrap_BitstreamReadU64IfZero
 
 /* AI guess (low): Thunk_Unk_0065d3a0 - both branches tail-call thunk to FUN_0065d3a0
-   AI guess (low): Thunk_ReadU64IfZero - both branches tail-call Bitstream_ReadU64 */
+   AI guess (low): Thunk_ReadU64IfZero - both branches tail-call Bitstream_ReadU64
+   AI name (med): Both branches tail-call Bitstream_ReadU64 */
 
-void FUN_0067a080(int param_1)
+void Wrap_BitstreamReadU64IfZero(int param_1)
 
 {
   if (param_1 == 0) {
@@ -20338,7 +20344,7 @@ void PCNetwork::WrapperMessage::vf01(int param_1)
     Wrap_0062ed70(in_ECX + 0x68);
   }
   else {
-    FUN_0063cfa0(in_ECX + 0x68);
+    Wrap_WriteBitsCode5(in_ECX + 0x68);
   }
   piVar1 = (int *)(in_ECX + 0xb4);
   if (*(int *)(iVar2 + 4) == 2) {

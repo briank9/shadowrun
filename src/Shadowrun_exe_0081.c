@@ -1458,7 +1458,7 @@ void Unwind_00e6626b(void)
 void Unwind_00e662a0(void)
 
 {
-  FUN_0049bbb0();
+  Class_ClearTwoArraysRelease();
   return;
 }
 

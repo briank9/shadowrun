@@ -2642,12 +2642,13 @@ int w_towlower(wint_t *param_1)
 
 
 
-// 00bab855  FUN_00bab855
+// 00bab855  Math_SumRoundedPairs
 
 /* AI guess (low): Sum_WithHelperLoop - Sums array values with per-item helper call
-   AI guess (low): Math_SumRoundedPairs - Sums rounded values with stored terms over count */
+   AI guess (low): Math_SumRoundedPairs - Sums rounded values with stored terms over count
+   AI name (med): Loops rounding helper, sums rounded values with stored terms */
 
-int FUN_00bab855(int param_1,int param_2)
+int Math_SumRoundedPairs(int param_1,int param_2)
 
 {
   int iVar1;
@@ -2817,7 +2818,7 @@ int Map_FindAndRefLocked(int *param_1,undefined4 param_2,int param_3,undefined4 
   
   if ((param_3 != 0) && (param_4 != (undefined4 *)0x0)) {
     *param_4 = 0;
-    uVar2 = FUN_00bab855(param_2,param_3);
+    uVar2 = Math_SumRoundedPairs(param_2,param_3);
     lpCriticalSection = (LPCRITICAL_SECTION)(param_1 + 0x19);
     EnterCriticalSection(lpCriticalSection);
     iVar3 = Hash_FindEntryLocked(param_2,param_3,uVar2);
@@ -3188,7 +3189,7 @@ int HashTable_InsertOrRef(int *param_1,undefined4 param_2,int param_3,int param_
   }
   else {
     *param_5 = 0;
-    uVar2 = FUN_00bab855(param_2,param_3);
+    uVar2 = Math_SumRoundedPairs(param_2,param_3);
     lpCriticalSection = (LPCRITICAL_SECTION)(param_1 + 0x19);
     EnterCriticalSection(lpCriticalSection);
     iVar3 = Hash_FindEntryLocked(param_2,param_3,uVar2);
@@ -3581,7 +3582,7 @@ void Png_ReadChunks(int param_1,int param_2)
       Stream_WriteControlPacket(iVar1,param_2,uVar2);
     }
     else {
-      FUN_00bb196f(iVar1,param_2,uVar2);
+      Stream_ValidateAndWriteBytes(iVar1,param_2,uVar2);
     }
   }
   if (((*(uint *)(iVar1 + 0x58) & 1) == 0) ||
@@ -3903,7 +3904,7 @@ void Png_ProcessChunks(int param_1,undefined4 param_2)
       Stream_WriteControlPacket(iVar2,param_2,iVar3);
     }
     else {
-      FUN_00bb196f(iVar2,param_2,iVar3);
+      Stream_ValidateAndWriteBytes(iVar2,param_2,iVar3);
     }
     if ((*(byte *)(iVar2 + 0x58) & 0x10) != 0) {
       return;
@@ -4323,7 +4324,8 @@ void Buf_SwapEndianChannels(int *param_1,undefined1 *param_2)
 // 00bad09d  FUN_00bad09d
 
 /* AI guess (low): Obj_ProcessOffset - Processes object at offset
-   AI guess (low): Obj_SetFlag0x400 - Sets bit 0x400 in flags field only */
+   AI guess (low): Obj_SetFlag0x400 - Sets bit 0x400 in flags field only
+   AI guess (low): Obj_SetFlag0x400 - Sets bit 0x400 in flags field; no other context */
 
 void FUN_00bad09d(int param_1)
 
@@ -4717,7 +4719,8 @@ void Obj_SetFlag0x1000(int param_1)
 // 00bad73f  FUN_00bad73f
 
 /* AI guess (low): Setter_SetFlag0x1000 - sets bit 0x1000 in flags field
-   AI guess (low): Obj_SetFlag0x1000 - Sets bit 0x1000 in flags field only */
+   AI guess (low): Obj_SetFlag0x1000 - Sets bit 0x1000 in flags field only
+   AI guess (low): Obj_SetFlag0x1000 - Sets bit 0x1000 in flags field; no other context */
 
 void FUN_00bad73f(int param_1)
 
@@ -6705,12 +6708,13 @@ void Wrap_StoreResultFromHelper(undefined4 param_1,undefined4 param_2,int param_
 
 
 
-// 00baf355  FUN_00baf355
+// 00baf355  Metric_GetScaledFloatA
 
 /* AI guess (low): Unk_QueryFloatValue - queries value and returns as float
-   AI guess (low): Wrap_QueryFloatA - Calls query helper, returns result as float */
+   AI guess (low): Wrap_QueryFloatA - Calls query helper, returns result as float
+   AI name (med): Calls scaled-float helper, caches result, returns float */
 
-float10 FUN_00baf355(void)
+float10 Metric_GetScaledFloatA(void)
 
 {
   int iVar1;
@@ -6727,12 +6731,13 @@ float10 FUN_00baf355(void)
 
 
 
-// 00baf374  FUN_00baf374
+// 00baf374  Metric_GetScaledFloatB
 
 /* AI guess (low): Wrap_GetFloatResult - calls helper, returns float value
-   AI guess (low): Wrap_GetFloatResultA - Calls helper, returns float result */
+   AI guess (low): Wrap_GetFloatResultA - Calls helper, returns float result
+   AI name (med): Calls scaled-float helper, caches result, returns float */
 
-float10 FUN_00baf374(void)
+float10 Metric_GetScaledFloatB(void)
 
 {
   int iVar1;
@@ -6749,12 +6754,13 @@ float10 FUN_00baf374(void)
 
 
 
-// 00baf393  FUN_00baf393
+// 00baf393  Metric_GetScaledFloatC
 
 /* AI guess (low): Query_ReadFloatValue - Calls helper and returns float result
-   AI guess (low): Query_ReadFloatB - Calls helper, returns float result */
+   AI guess (low): Query_ReadFloatB - Calls helper, returns float result
+   AI name (med): Calls scaled-float helper, caches result, returns float */
 
-float10 FUN_00baf393(void)
+float10 Metric_GetScaledFloatC(void)
 
 {
   int iVar1;
@@ -6793,12 +6799,13 @@ float10 Image_GetScaleRatioFloat(void)
 
 
 
-// 00baf3d1  FUN_00baf3d1
+// 00baf3d1  Layout_GetNormalizedFloat
 
 /* AI guess (low): Get_FloatFromHelper - returns float value from helper lookup
-   AI guess (low): Query_GetFloatLookupA - Lookup helper result returned as float */
+   AI guess (low): Query_GetFloatLookupA - Lookup helper result returned as float
+   AI name (med): Calls normalized-value helper, caches result, returns float */
 
-float10 FUN_00baf3d1(void)
+float10 Layout_GetNormalizedFloat(void)
 
 {
   int iVar1;
@@ -6815,12 +6822,13 @@ float10 FUN_00baf3d1(void)
 
 
 
-// 00baf3f0  FUN_00baf3f0
+// 00baf3f0  Calc_GetScaledLengthFromFont
 
 /* AI guess (low): Class_GetFloatFromLookup - looks up value and returns it as float
-   AI guess (low): Query_GetFloatLookupB - Lookup helper result returned as float */
+   AI guess (low): Query_GetFloatLookupB - Lookup helper result returned as float
+   AI name (med): Calls font length helper, caches result, returns float */
 
-float10 FUN_00baf3f0(void)
+float10 Calc_GetScaledLengthFromFont(void)
 
 {
   int iVar1;
@@ -7085,12 +7093,13 @@ int Calc_SevenMinusRoundedMax(void)
 
 
 
-// 00baf6c9  FUN_00baf6c9
+// 00baf6c9  Calc_SevenMinusRounded
 
 /* AI guess (low): Calc_SevenMinusHelper - returns seven minus helper result
-   AI guess (low): Calc_SevenMinusRounded - Returns seven minus helper rounding result */
+   AI guess (low): Calc_SevenMinusRounded - Returns seven minus helper rounding result
+   AI name (med): Returns seven minus rounded helper value */
 
-int FUN_00baf6c9(void)
+int Calc_SevenMinusRounded(void)
 
 {
   int iVar1;
@@ -7481,9 +7490,9 @@ undefined4 Buffer_AllocMaxPairFromList(void)
       if (uVar4 <= uVar1) {
         uVar4 = Calc_SevenMinusRoundedMax();
       }
-      uVar1 = FUN_00baf6c9();
+      uVar1 = Calc_SevenMinusRounded();
       if (uVar3 <= uVar1) {
-        uVar3 = FUN_00baf6c9();
+        uVar3 = Calc_SevenMinusRounded();
       }
       piVar5 = (int *)*piVar5;
     } while (piVar5 != (int *)0x0);
@@ -7497,13 +7506,14 @@ undefined4 Buffer_AllocMaxPairFromList(void)
 
 
 
-// 00bafc34  FUN_00bafc34
+// 00bafc34  Obj_LoadTimedSlots
 
 /* AI guess (low): Obj_ProcessTimed - Processes object with timing parameter
    AI guess (low): Obj_LoadTimedSlots - Allocates and loads timed slot entries via helpers
-   (truncated) */
+   (truncated)
+   AI name (med): Allocates timed slot entries via font cache; body truncated */
 
-void FUN_00bafc34(int param_1,float param_2,undefined4 param_3)
+void Obj_LoadTimedSlots(int param_1,float param_2,undefined4 param_3)
 
 {
   undefined4 *puVar1;
@@ -7642,34 +7652,39 @@ LAB_00bafda9:
             in_ECX[0xc] = 0;
           }
         }
-        fVar9 = (float10)FUN_00baf355();
+        fVar9 = (float10)Metric_GetScaledFloatA();
         local_218 = (float)fVar9;
-        if ((in_ECX[0xc] != 0) && (fVar9 = (float10)FUN_00baf355(), (float10)local_218 <= fVar9)) {
-          fVar9 = (float10)FUN_00baf355();
+        if ((in_ECX[0xc] != 0) &&
+           (fVar9 = (float10)Metric_GetScaledFloatA(), (float10)local_218 <= fVar9)) {
+          fVar9 = (float10)Metric_GetScaledFloatA();
           local_218 = (float)fVar9;
         }
-        fVar9 = (float10)FUN_00baf374();
+        fVar9 = (float10)Metric_GetScaledFloatB();
         local_21c = (float)fVar9;
-        if ((in_ECX[0xc] != 0) && (fVar9 = (float10)FUN_00baf374(), (float10)local_21c <= fVar9)) {
-          fVar9 = (float10)FUN_00baf374();
+        if ((in_ECX[0xc] != 0) &&
+           (fVar9 = (float10)Metric_GetScaledFloatB(), (float10)local_21c <= fVar9)) {
+          fVar9 = (float10)Metric_GetScaledFloatB();
           local_21c = (float)fVar9;
         }
-        fVar9 = (float10)FUN_00baf3d1();
+        fVar9 = (float10)Layout_GetNormalizedFloat();
         local_228 = (float)fVar9;
-        if ((in_ECX[0xc] != 0) && (fVar9 = (float10)FUN_00baf3d1(), (float10)local_228 <= fVar9)) {
-          fVar9 = (float10)FUN_00baf3d1();
+        if ((in_ECX[0xc] != 0) &&
+           (fVar9 = (float10)Layout_GetNormalizedFloat(), (float10)local_228 <= fVar9)) {
+          fVar9 = (float10)Layout_GetNormalizedFloat();
           local_228 = (float)fVar9;
         }
-        fVar9 = (float10)FUN_00baf3f0();
+        fVar9 = (float10)Calc_GetScaledLengthFromFont();
         local_220 = (float)fVar9;
-        if ((in_ECX[0xc] != 0) && (fVar9 = (float10)FUN_00baf3f0(), (float10)local_220 <= fVar9)) {
-          fVar9 = (float10)FUN_00baf3f0();
+        if ((in_ECX[0xc] != 0) &&
+           (fVar9 = (float10)Calc_GetScaledLengthFromFont(), (float10)local_220 <= fVar9)) {
+          fVar9 = (float10)Calc_GetScaledLengthFromFont();
           local_220 = (float)fVar9;
         }
-        fVar9 = (float10)FUN_00baf393();
+        fVar9 = (float10)Metric_GetScaledFloatC();
         local_224 = (float)fVar9;
-        if ((in_ECX[0xc] != 0) && (fVar9 = (float10)FUN_00baf393(), (float10)local_224 <= fVar9)) {
-          fVar9 = (float10)FUN_00baf393();
+        if ((in_ECX[0xc] != 0) &&
+           (fVar9 = (float10)Metric_GetScaledFloatC(), (float10)local_224 <= fVar9)) {
+          fVar9 = (float10)Metric_GetScaledFloatC();
           local_224 = (float)fVar9;
         }
         fVar9 = (float10)Image_GetScaleRatioFloat();
@@ -7762,7 +7777,7 @@ int Obj_AllocScaledNode(undefined4 param_1,float param_2,byte param_3,undefined4
       if ((param_3 & 4) != 0) {
         bVar2 = bVar2 | 2;
       }
-      iVar1 = FUN_00bafc34(param_1,(*(float *)(in_ECX + 8) * param_2) / 72.0,bVar2);
+      iVar1 = Obj_LoadTimedSlots(param_1,(*(float *)(in_ECX + 8) * param_2) / 72.0,bVar2);
       if (-1 < iVar1) {
         *_Dst = *(undefined4 *)(in_ECX + 0x1c);
         *(undefined4 **)(in_ECX + 0x1c) = _Dst;
@@ -7845,7 +7860,7 @@ Render_ScheduleSlotDraw
   }
   else {
     uVar1 = Calc_SevenMinusRoundedMax();
-    iVar2 = FUN_00baf6c9(uVar1);
+    iVar2 = Calc_SevenMinusRounded(uVar1);
     Buffer_AllocAlignedPair(iVar2 + param_9 * 8,uVar1);
     uVar1 = Render_DrawRectIntoSlot
                       (param_2,param_3,param_4,param_5,param_6,param_7,param_8,param_9,param_10,
@@ -9508,12 +9523,13 @@ LAB_00bb1924:
 
 
 
-// 00bb196f  FUN_00bb196f
+// 00bb196f  Stream_ValidateAndWriteBytes
 
 /* AI guess (low): Wrap_bb0975 - Calls helpers, purpose unclear
-   AI guess (low): Stream_ValidateAndWrite - Validates characters then conditionally writes bytes */
+   AI guess (low): Stream_ValidateAndWrite - Validates characters then conditionally writes bytes
+   AI name (med): Validates four-char tag, sets flag, writes bytes to stream */
 
-void FUN_00bb196f(int param_1,int param_2,undefined4 param_3)
+void Stream_ValidateAndWriteBytes(int param_1,int param_2,undefined4 param_3)
 
 {
   Check_FourCharTagOrLongjmp(param_1,(byte *)(param_1 + 0x10c));
@@ -11897,7 +11913,8 @@ void Image_SetupDescriptor
 // 00bb3d8a  FUN_00bb3d8a
 
 /* AI guess (low): Obj_SetFlagAndPayload - Sets flag 8 and stores payload fields
-   AI guess (low): Obj_SetFlag8AndPayload - Sets bit 0x8 and stores payload fields */
+   AI guess (low): Obj_SetFlag8AndPayload - Sets bit 0x8 and stores payload fields
+   AI guess (low): Obj_SetFlag8AndPayload - Sets bit 0x8 and stores payload fields; no callees */
 
 void FUN_00bb3d8a(int param_1,int param_2,undefined4 param_3,undefined2 param_4)
 
@@ -12038,7 +12055,8 @@ void ListUnlinkNode(int *param_1)
 // 00bb3ed4  FUN_00bb3ed4
 
 /* AI guess (low): Pair6_Init - Initializes six fields from two parameters
-   AI guess (low): Obj_InitPairFields - Stores six fields from two parameters */
+   AI guess (low): Obj_InitPairFields - Stores six fields from two parameters
+   AI guess (low): Obj_InitHeaderPairFields - Stores six fields from two parameters; no callees */
 
 void FUN_00bb3ed4(undefined4 *param_1,undefined4 param_2,undefined4 param_3)
 
@@ -12270,7 +12288,7 @@ undefined4 Buffer_AllocAndReadRange_00bb40ba(int *param_1,uint param_2,uint para
     }
   }
   else {
-    iVar4 = FUN_00b868a4(param_1[1],param_4);
+    iVar4 = Wrap_VCall20IfValid(param_1[1],param_4);
     if (iVar4 < 0) {
       return 0xffffffff;
     }
@@ -12294,7 +12312,7 @@ void Buf_FreeOrRelease(int *param_1,undefined4 param_2)
       SafeFree_Object(param_2);
     }
     else {
-      FUN_00b868c7(param_1[1],param_2);
+      Wrap_VCall24IfValid(param_1[1],param_2);
     }
   }
   return;
@@ -13789,7 +13807,8 @@ undefined4 Table_LookupEntryAndApply(int *param_1,undefined4 param_2,undefined4 
 // 00bb58e0  FUN_00bb58e0
 
 /* AI guess (low): Unk_FloatMath_bb58e0 - Long float math, no named callees
-   AI guess (low): Geom_ComputeFloatBlock - Long float math block, no named callees (truncated) */
+   AI guess (low): Geom_ComputeFloatBlock - Long float math block, no named callees (truncated)
+   AI guess (low): Geom_ComputeFloatBlock - Long float math block, no named callees; truncated */
 
 undefined4 FUN_00bb58e0(int param_1,int param_2,undefined4 param_3,undefined1 *param_4,int param_5)
 
@@ -15677,12 +15696,13 @@ void Wrap_InsertSortedRecord(void)
 
 
 
-// 00bb75a1  FUN_00bb75a1
+// 00bb75a1  Raster_FlushSpanCoverage
 
 /* AI guess (low): Unk_CallsPair_00bb75a1 - Calls two helpers, no strings
-   AI guess (low): Raster_FlushSpanCoverage - Calls vtable, advances events, emits coverage spans */
+   AI guess (low): Raster_FlushSpanCoverage - Calls vtable, advances events, emits coverage spans
+   AI name (med): Calls vtable, advances timeline events, frees list nodes; truncated */
 
-int FUN_00bb75a1(ushort param_1,ushort *param_2)
+int Raster_FlushSpanCoverage(ushort param_1,ushort *param_2)
 
 {
   ushort *puVar1;
@@ -15823,7 +15843,7 @@ int Raster_RenderSpanRect
     if (-1 < iVar1) {
       iVar1 = Span_ProcessRunsCallback(param_4,param_1 + 0x20,1,&LAB_00bb7732,local_8);
       if (-1 < iVar1) {
-        iVar1 = FUN_00bb75a1(*(undefined2 *)(param_1 + 0x42),param_5);
+        iVar1 = Raster_FlushSpanCoverage(*(undefined2 *)(param_1 + 0x42),param_5);
       }
     }
     Obj_ReleaseListsAndFree();
@@ -15999,7 +16019,7 @@ LAB_00bb7afa:
       }
       if (iVar2 == 1) {
         if (param_2 == 1) {
-          FUN_00bbac4c(puVar1);
+          Bits_WriteCodewordTrailer(puVar1);
         }
         else {
           BitWriter_WriteBits(puVar1,0,0,0);
@@ -18247,7 +18267,8 @@ LAB_00bba631:
 // 00bba6e5  FUN_00bba6e5
 
 /* AI guess (low): Audio_ComputeLevelFlag_00bba6e5 - sums ushort tables and sets level flag
-   AI guess (low): Compress_SetBlockTypeFlag - Sums ushort tables and sets block-type flag byte */
+   AI guess (low): Compress_SetBlockTypeFlag - Sums ushort tables and sets block-type flag byte
+   AI guess (low): Compress_SetBlockTypeFlag - Sums three ushort tables, sets one flag byte */
 
 void FUN_00bba6e5(void)
 
@@ -18618,12 +18639,13 @@ void BitWriter_WriteBits(int param_1,undefined4 param_2,undefined4 param_3,int p
 
 
 
-// 00bbac4c  FUN_00bbac4c
+// 00bbac4c  Bits_WriteCodewordTrailer
 
 /* AI guess (low): Bits_WriteCodewords - bit-packing writer with 16-bit words
-   AI guess (low): Huffman_WriteBlockTrailer - Bit-packs codewords into 16-bit output words */
+   AI guess (low): Huffman_WriteBlockTrailer - Bit-packs codewords into 16-bit output words
+   AI name (med): Bit-packs codewords into 16-bit output, flushes bytes */
 
-void FUN_00bbac4c(int param_1)
+void Bits_WriteCodewordTrailer(int param_1)
 
 {
   int iVar1;

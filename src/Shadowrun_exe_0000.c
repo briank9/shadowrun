@@ -2363,7 +2363,9 @@ void Vec_PushBackPtr(undefined4 param_1)
 /* WARNING: Function: __alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* AI guess (low): Unk_LargeStackParser - large stack frame; body truncated, only params visible
-   AI guess (low): Unk_LargeStackParser - Body truncated; only large stack frame visible */
+   AI guess (low): Unk_LargeStackParser - Body truncated; only large stack frame visible
+   AI guess (low): Unk_ParseWithLargeFrame - large stack frame; body truncated, only params visible
+    */
 
 void FUN_00405aa0(int param_1,char *param_2)
 
@@ -3429,7 +3431,8 @@ undefined4 DirectX::Rasterizer::vf2A_dup(void)
 
 // 00407ad0  FUN_00407ad0
 
-/* AI guess (low): Unk_GetField0x20 - Returns dword at this+0x20, no other evidence */
+/* AI guess (low): Unk_GetField0x20 - Returns dword at this+0x20, no other evidence
+   AI guess (low): Unk_GetField0x20 - returns dword at this+0x20, no other evidence */
 
 undefined4 FUN_00407ad0(void)
 
@@ -4977,7 +4980,8 @@ void Netlib::UserIdentifier::ctor_dtor(undefined4 param_1,undefined4 param_2)
 // 004089b0  FUN_004089b0
 
 /* AI guess (low): Unk_IsActiveByFlags0x44_0x4e - returns 1 if either flag byte set
-   AI guess (low): Unk_IsFlag0x44Or0x4e - Returns 1 if either byte flag 0x44 or 0x4e set */
+   AI guess (low): Unk_IsFlag0x44Or0x4e - Returns 1 if either byte flag 0x44 or 0x4e set
+   AI guess (low): Unk_IsFlag0x44Or0x4e - returns 1 if byte flags 0x44 or 0x4e set */
 
 undefined4 FUN_004089b0(void)
 
@@ -5278,12 +5282,13 @@ int Query_GetPairFromHandle(undefined4 param_1,undefined4 *param_2,undefined4 *p
 
 
 
-// 00408d80  FUN_00408d80
+// 00408d80  Wrap_InitStoreDwordInvoke
 
 /* AI guess (low): Unk_TempObjCall_A - Two calls on local temporaries, purpose unclear
-   AI guess (low): Xui_CallWithScratch_00408d80 - Two calls on local temporaries, purpose unclear */
+   AI guess (low): Xui_CallWithScratch_00408d80 - Two calls on local temporaries, purpose unclear
+   AI name (med): init helper on temp, then handle invoke */
 
-void FUN_00408d80(undefined4 param_1)
+void Wrap_InitStoreDwordInvoke(undefined4 param_1)
 
 {
   undefined1 local_18 [4];
@@ -5693,13 +5698,13 @@ void Assign_FromOptionalField4(int param_1)
 
 
 
-// 00409420  FUN_00409420
+// 00409420  IsDefaultSentinelState
 
 /* AI guess (low): Unk_IsDefaultSentinelState - compares two fields to default sentinel values
    AI guess (low): Unk_IsDefaultSentinelState - Compares fields +0x48 and +0x4c to default sentinels
-    */
+   AI name (med): compares fields 0x48 and 0x4c to sentinel values */
 
-undefined4 FUN_00409420(void)
+undefined4 IsDefaultSentinelState(void)
 
 {
   int in_ECX;
@@ -5766,7 +5771,7 @@ undefined4 CXUIBaseSpinnerItem::vf01(int param_1)
     return uVar1;
   }
   if (*(int *)(param_1 + 4) == 0xb) {
-    uVar1 = FUN_004280a0(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar1 = Obj_QueryStringTypeFlags(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
     return uVar1;
   }
   return 0;
@@ -5782,7 +5787,7 @@ undefined4 CXUIBaseSpinnerArrow::vf01(int param_1)
   undefined4 uVar1;
   
   if (*(int *)(param_1 + 4) == 0x802) {
-    uVar1 = FUN_00428100();
+    uVar1 = Obj_ForwardRecordViaHandle();
     return uVar1;
   }
   return 0;
@@ -9433,7 +9438,9 @@ undefined4 CBotTraining::vf01(int param_1)
 
 /* AI guess (low): Unk_CheckFlags0x6ccAnd0x6d6 - two byte flags tested at ECX offsets
    AI guess (low): Unk_BothFlags0x6ccAnd0x6d6Clear - Returns 1 if byte flags at 0x6cc and 0x6d6
-   clear */
+   clear
+   AI guess (low): Unk_BothFlags0x6ccAnd0x6d6Clear - returns 1 if byte flags 0x6cc and 0x6d6 clear
+    */
 
 undefined4 FUN_0040f8e0(void)
 
@@ -9926,7 +9933,7 @@ void Class_NotifyIfActiveTarget(void)
   int in_ECX;
   
   if ((DAT_011e5708 != 0) && (*(int *)(in_ECX + 0x68) == DAT_011e5708)) {
-    FUN_00408d80(*(undefined4 *)(DAT_011e5708 + 0x15d0));
+    Wrap_InitStoreDwordInvoke(*(undefined4 *)(DAT_011e5708 + 0x15d0));
   }
   return;
 }
@@ -9976,7 +9983,8 @@ void Timer_InitQPCAt0x20(void)
 // 00410280  FUN_00410280
 
 /* AI guess (low): Unk_SetField0x6C - Stores parameter at offset 0x6C
-   AI guess (low): Unk_SetField0x6C - Stores parameter at this+0x6C */
+   AI guess (low): Unk_SetField0x6C - Stores parameter at this+0x6C
+   AI guess (low): Unk_SetField0x6C - stores parameter at this+0x6C */
 
 void FUN_00410280(undefined4 param_1)
 
@@ -9991,7 +9999,8 @@ void FUN_00410280(undefined4 param_1)
 
 // 00410290  FUN_00410290
 
-/* AI guess (low): Unk_SetField0x70 - Stores parameter at this+0x70 */
+/* AI guess (low): Unk_SetField0x70 - Stores parameter at this+0x70
+   AI guess (low): Unk_SetField0x70 - stores parameter at this+0x70 */
 
 void FUN_00410290(undefined4 param_1)
 
@@ -10039,14 +10048,14 @@ void Ctl_ActivateCurrentItem(void)
     if (*(int *)(in_ECX + 0x68) != 0) {
       iVar1 = Handle_FindSlotForValue(*(undefined4 *)(*(int *)(in_ECX + 0x68) + 4));
       if (iVar1 == 0) {
-        FUN_00b84861(*(undefined4 *)(*(int *)(in_ECX + 0x68) + 4),1);
+        Tree_EnumerateAllChildren(*(undefined4 *)(*(int *)(in_ECX + 0x68) + 4),1);
       }
     }
   }
   else {
     iVar1 = Handle_FindSlotForValue(*(undefined4 *)(*(int *)(in_ECX + 100) + 4));
     if (iVar1 == 0) {
-      FUN_00b84861(*(undefined4 *)(*(int *)(in_ECX + 100) + 4),1);
+      Tree_EnumerateAllChildren(*(undefined4 *)(*(int *)(in_ECX + 100) + 4),1);
       return;
     }
   }
@@ -10080,7 +10089,7 @@ void Obj_UpdateChildStateAndSync(void)
     if (iVar2 != 0) goto LAB_004103b1;
     iVar2 = *(int *)(in_ECX + 100);
   }
-  FUN_00b84861(*(undefined4 *)(iVar2 + 4),1);
+  Tree_EnumerateAllChildren(*(undefined4 *)(iVar2 + 4),1);
 LAB_004103b1:
   if (*(int *)(in_ECX + 100) != 0) {
     Wrap_ZeroInitSetValue_00408cc0(local_18,0);

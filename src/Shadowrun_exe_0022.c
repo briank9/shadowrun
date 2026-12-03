@@ -12680,7 +12680,7 @@ undefined4 Netlib::GameSearch::vf05(void)
   uStack_54 = 0x7f;
   iVar2 = (**(code **)(*DAT_0153caa8 + 0xc))(*piVar6);
   in_ECX[0x33] = iVar2;
-  uVar3 = FUN_00668ec0();
+  uVar3 = Obj_ClearDescriptorFields();
   piVar4 = in_ECX + 0x3c;
   iVar2 = Ordinal_5321(in_ECX[0x35],uStack_44,0x19,(short)in_ECX[0x36],
                        *(undefined2 *)((int)in_ECX + 0xda),piVar4,in_ECX + 0x37,piVar6,in_ECX[0x33],
@@ -15715,7 +15715,7 @@ LAB_00657d56:
           if (*(int *)(in_ECX + 0xbc) == 0) {
             return 1;
           }
-          uVar3 = FUN_00668ec0();
+          uVar3 = Obj_ClearDescriptorFields();
           iVar5 = *(int *)(in_ECX + 200) * 0xc4;
           iVar5 = Ordinal_5320(*(undefined4 *)(iVar5 + 0x1c + *(int *)(in_ECX + 0xb4)),
                                *(undefined4 *)(iVar5 + 0x20 + *(int *)(in_ECX + 0xb4)),
@@ -17585,7 +17585,7 @@ void Netlib::StartReplicationResponseMessage::ctor_dtor(void)
   puStack_8 = &LAB_00e44aae;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  iVar1 = FUN_0063d490(DAT_01106d90 ^ (int)register0x00000010 - 0x2cU);
+  iVar1 = Obj_GetDwordAt0xE28(DAT_01106d90 ^ (int)register0x00000010 - 0x2cU);
   local_1c = *(undefined4 *)(in_ECX + 0xb08);
   local_20 = DAT_0153dcb4;
   local_18 = 0;
@@ -19234,7 +19234,7 @@ void Netlib::Moniker::ctor_dtor
   *(undefined1 *)((int)in_ECX + 0xb16) = 0;
   *(undefined1 *)((int)in_ECX + 0xb15) = 0;
   *(undefined1 *)(in_ECX + 0x2c5) = 0;
-  cVar2 = FUN_0063d190();
+  cVar2 = Obj_GetFlagAF8();
   if ((cVar2 != '\0') && (*(char *)(in_ECX + 0x6c) == '\0')) {
     StartReplicationRequestMessage::ctor_dtor();
   }
@@ -19305,7 +19305,7 @@ void Netlib::ReplicationMessage::ctor_dtor(void)
   puStack_8 = &LAB_00e44d26;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  iVar9 = FUN_0063d490(DAT_01106d90 ^ (uint)(auStack_5e + -0x12));
+  iVar9 = Obj_GetDwordAt0xE28(DAT_01106d90 ^ (uint)(auStack_5e + -0x12));
   cVar8 = Obj_HasActiveSubobjFlag();
   if (cVar8 == '\0') {
     uVar1 = in_ECX[0x2c6];
@@ -19474,7 +19474,7 @@ void Net_FlushPendingOnClose(int param_1)
   undefined4 local_8;
   undefined4 local_4;
   
-  FUN_0063d490();
+  Obj_GetDwordAt0xE28();
   if (*(char *)(param_1 + 0x10) == '\0') {
     List_ForEachNotify(param_1 + 0x20,param_1 + 0x18);
   }
@@ -19971,7 +19971,8 @@ void Netlib::Bitstream::vf03(char param_1)
 // 0065ce30  FUN_0065ce30
 
 /* AI guess (low): Unk_SetField0x14 - stores one dword at offset 0x14
-   AI guess (low): Field_Set14_A - stores one dword at offset 0x14 */
+   AI guess (low): Field_Set14_A - stores one dword at offset 0x14
+   AI guess (low): Unk_SetField0x14A - Stores one dword at offset 0x14; structural only */
 
 void FUN_0065ce30(undefined4 param_1)
 
@@ -20224,7 +20225,8 @@ void BitReader_SetPosition(uint param_1)
 // 0065d230  FUN_0065d230
 
 /* AI guess (low): Field_Set14 - stores value at offset 0x14
-   AI guess (low): Field_Set14_B - stores value at offset 0x14 */
+   AI guess (low): Field_Set14_B - stores value at offset 0x14
+   AI guess (low): Unk_SetField0x14B - Stores one dword at offset 0x14; structural only */
 
 void FUN_0065d230(undefined4 param_1)
 
@@ -20240,7 +20242,8 @@ void FUN_0065d230(undefined4 param_1)
 // 0065d240  FUN_0065d240
 
 /* AI guess (low): Unk_StoreWordViaPtr - stores word through indirect pointer
-   AI guess (low): Field_StoreWordViaPtr - stores word through indirect pointer */
+   AI guess (low): Field_StoreWordViaPtr - stores word through indirect pointer
+   AI guess (low): Unk_StoreWordViaPtr0x8 - Stores word through pointer at offset 0x8 */
 
 void FUN_0065d240(undefined2 param_1)
 
@@ -22186,7 +22189,7 @@ void Net_ProcessSessionState(void)
   iVar6 = DAT_0153b258;
   local_4 = DAT_01106d90 ^ (uint)&local_5c;
   if ((DAT_0153b258 != 0) && (local_54 = DAT_0153b258, *(int *)(DAT_0153b258 + 0x68) == 7)) {
-    iVar3 = FUN_0063d490();
+    iVar3 = Obj_GetDwordAt0xE28();
     iVar3 = *(int *)(iVar3 + 8);
     uVar1 = *(uint *)(iVar3 + 0x260);
     if (iVar3 == -0x264) {
@@ -22221,7 +22224,7 @@ void Net_ProcessSessionState(void)
         BandwidthTest_Stop();
       }
     }
-    cVar2 = FUN_0063d190();
+    cVar2 = Obj_GetFlagAF8();
     if (cVar2 != '\0') {
       if (*in_ECX == '\0') {
         if ((uVar1 < 3) && (uVar1 == 0)) goto LAB_0065f303;
@@ -22426,12 +22429,13 @@ void Netlib::Packet::vf00(byte param_1)
 
 
 
-// 0065f670  FUN_0065f670
+// 0065f670  Obj_InitRefPair
 
 /* AI guess (low): Obj_InitPairAndFlag - Stores two params, global value and refcount-like flag
-   AI guess (low): Obj_InitRefPair - stores two params, global value, refcount flag */
+   AI guess (low): Obj_InitRefPair - stores two params, global value, refcount flag
+   AI name (med): Stores two params, global value and refcount flag */
 
-void FUN_0065f670(undefined4 param_1,undefined4 param_2)
+void Obj_InitRefPair(undefined4 param_1,undefined4 param_2)
 
 {
   undefined1 *in_ECX;
@@ -22899,7 +22903,8 @@ void Netlib::UserIdentifier::ctor_dtor(void)
 // 0065ff60  FUN_0065ff60
 
 /* AI guess (low): Stub_EmptyLoop_0065ff60 - Loop with no body, no side effects
-   AI guess (low): Stub_EmptyLoop_0065ff60 - loop with empty body */
+   AI guess (low): Stub_EmptyLoop_0065ff60 - loop with empty body
+   AI guess (low): Stub_EmptyLoop_0065ff60 - Loop with empty body, no side effects */
 
 void FUN_0065ff60(void)
 
@@ -23218,7 +23223,7 @@ void Net_UpdatePeriodicSends_00660410(void)
       iVar5 = (**(code **)(*DAT_0153caa8 + 0xc))(in_ECX[2]);
       in_ECX[3] = iVar5;
       uVar2 = *(undefined4 *)(*in_ECX + 0x50);
-      uVar6 = FUN_00668ec0();
+      uVar6 = Obj_ClearDescriptorFields();
       Ordinal_5345(uVar2,in_ECX + 4,in_ECX[2],in_ECX[3],0x14,in_ECX + 0x10c,uVar6);
     }
   }
@@ -23228,7 +23233,7 @@ void Net_UpdatePeriodicSends_00660410(void)
       in_ECX[0x112] = iVar1;
       in_ECX[0x113] = iVar7;
       uVar2 = *(undefined4 *)(*in_ECX + 0x50);
-      FUN_00668ec0();
+      Obj_ClearDescriptorFields();
       Ordinal_5305(uVar2,in_ECX + 4,in_ECX[2],in_ECX[3]);
     }
   }
@@ -23409,7 +23414,7 @@ void Net_UpdatePeriodicSends_00660410(void)
           iVar7 = (**(code **)(*DAT_0153caa8 + 0xc))(in_ECX[2]);
           in_ECX[3] = iVar7;
           uVar2 = *(undefined4 *)(*in_ECX + 0x50);
-          uVar6 = FUN_00668ec0();
+          uVar6 = Obj_ClearDescriptorFields();
           Ordinal_5345(uVar2,in_ECX + 4,in_ECX[2],in_ECX[3],0x14,in_ECX + 0x10c,uVar6);
           puVar9 = DAT_0153e1a8;
           if (DAT_0153e1a8 == (undefined *)0x0) {

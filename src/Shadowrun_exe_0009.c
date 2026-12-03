@@ -687,7 +687,7 @@ void Adept::SectorMap::vf02(int *param_1,int param_2)
   
   iVar2 = param_2;
   piVar1 = param_1;
-  FUN_004f7a30(param_1,param_2);
+  Obj_SerializeFlagsPair(param_1,param_2);
   if (*(int *)(iVar2 + 0xc) < 1) {
     Serialize_WriteRange(piVar1,iVar2);
     param_1 = *(int **)(in_ECX + 0x178);
@@ -1017,11 +1017,12 @@ void Adept::SectorMap::vf1D(int param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 004cfc60  FUN_004cfc60
+// 004cfc60  Param_ReportIfMismatch
 
-/* AI guess (low): Param_ReportIfMismatch - Table check then calls parameter error routine */
+/* AI guess (low): Param_ReportIfMismatch - Table check then calls parameter error routine
+   AI name (med): table check then parameter error routine */
 
-void FUN_004cfc60(void)
+void Param_ReportIfMismatch(void)
 
 {
   uint uVar1;
@@ -1038,12 +1039,13 @@ void FUN_004cfc60(void)
 
 
 
-// 004cfcc0  FUN_004cfcc0
+// 004cfcc0  Container_ShutdownIfMatch
 
 /* AI guess (low): Table_InvokeOnMatch - Indexed table match then calls handler
-   AI guess (low): Container_ShutdownIfMatch - Indexed table match then calls shutdown helper */
+   AI guess (low): Container_ShutdownIfMatch - Indexed table match then calls shutdown helper
+   AI name (med): Indexed table match then calls container shutdown helper */
 
-void FUN_004cfcc0(void)
+void Container_ShutdownIfMatch(void)
 
 {
   uint uVar1;
@@ -4450,7 +4452,7 @@ void Netlib::UserTransaction::vf01(int param_1)
       Wrap_0062ed70(in_ECX + 0x170);
     }
     else {
-      FUN_0063cfa0(in_ECX + 0x170);
+      Wrap_WriteBitsCode5(in_ECX + 0x170);
     }
     if (*(int *)(param_1 + 4) == 2) {
       Wrap_CallFlag3_0062f780(in_ECX + 0x1b8);
@@ -8345,7 +8347,7 @@ void Event_SignalUnderLock(void)
       }
       LeaveCriticalSection(lpCriticalSection);
       if (iVar2 == iVar1) break;
-      FUN_004cfc60(&local_20,&local_50,0);
+      Param_ReportIfMismatch(&local_20,&local_50,0);
       EnterCriticalSection(lpCriticalSection);
       in_ECX[6] = in_ECX[6] + 1;
       LeaveCriticalSection(lpCriticalSection);
@@ -8410,7 +8412,8 @@ undefined4 Adept::DecalThread::vf01(void)
 // 004da1a0  FUN_004da1a0
 
 /* AI guess (low): Unk_SetField0x1C - stores argument at offset 0x1C
-   AI guess (low): Unk_SetField0x1C - Stores argument at offset 0x1C */
+   AI guess (low): Unk_SetField0x1C - Stores argument at offset 0x1C
+   AI guess (low): Unk_SetField0x1C - Stores argument at offset 0x1C; structural only */
 
 void FUN_004da1a0(undefined4 param_1)
 
@@ -9423,7 +9426,9 @@ float10 w__CIsqrt(void)
 
 // 004dbac0  FUN_004dbac0
 
-/* AI guess (low): Unk_AssignFromNode0x4 - Null-or-assign from node pointer at +0x4 */
+/* AI guess (low): Unk_AssignFromNode0x4 - Null-or-assign from node pointer at +0x4
+   AI guess (low): Unk_AssignFromNode0x4 - Null-or-assign from node pointer at +4; structural only
+    */
 
 void FUN_004dbac0(int param_1)
 
@@ -14838,7 +14843,8 @@ void Adept::WSoundManager::vf04(void)
 
 // 004e20e0  FUN_004e20e0
 
-/* AI guess (low): Ctrl_UpdateTimedPose - Timed pose update, body cut at 80 lines */
+/* AI guess (low): Ctrl_UpdateTimedPose - Timed pose update, body cut at 80 lines
+   AI guess (low): Ctrl_UpdateTimedPose - Timed pose update loop; body cut */
 
 void FUN_004e20e0(void)
 

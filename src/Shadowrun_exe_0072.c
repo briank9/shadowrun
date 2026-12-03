@@ -2958,7 +2958,7 @@ void Unwind_00e4ab9b(void)
 void Unwind_00e4abd0(void)
 
 {
-  FUN_0049bbb0();
+  Class_ClearTwoArraysRelease();
   return;
 }
 
@@ -2969,7 +2969,7 @@ void Unwind_00e4abd0(void)
 void Unwind_00e4ac00(void)
 
 {
-  FUN_0049bbb0();
+  Class_ClearTwoArraysRelease();
   return;
 }
 
@@ -2980,7 +2980,7 @@ void Unwind_00e4ac00(void)
 void Unwind_00e4ac30(void)
 
 {
-  FUN_0049bbb0();
+  Class_ClearTwoArraysRelease();
   return;
 }
 
@@ -3256,7 +3256,7 @@ void Unwind_00e4ae6b(void)
 void Unwind_00e4aea0(void)
 
 {
-  FUN_0049bbb0();
+  Class_ClearTwoArraysRelease();
   return;
 }
 

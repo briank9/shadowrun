@@ -266,13 +266,13 @@ undefined4 Class_GetHandleData(undefined4 param_1,int param_2)
   local_4._0_1_ = 2;
   cVar4 = String_IsBlankWs(uVar5);
   if (cVar4 == '\0') {
-    uVar6 = FUN_0046a300(&local_18,&local_2c,&DAT_00f1fdc0);
+    uVar6 = Obj_CtorDtorReturnFirstB(&local_18,&local_2c,&DAT_00f1fdc0);
     local_4._0_1_ = 4;
-    uVar6 = FUN_0046a2d0(&local_1c,uVar6,&local_24);
+    uVar6 = Obj_CtorDtorReturnFirst(&local_1c,uVar6,&local_24);
     local_4._0_1_ = 5;
-    uVar6 = FUN_0046a300(&local_20,uVar6,&DAT_00f1fdc0);
+    uVar6 = Obj_CtorDtorReturnFirstB(&local_20,uVar6,&DAT_00f1fdc0);
     local_4 = CONCAT31(local_4._1_3_,6);
-    FUN_0046a2d0(param_1,uVar6,&param_2);
+    Obj_CtorDtorReturnFirst(param_1,uVar6,&param_2);
     if ((local_20 != 0) && (LVar7 = InterlockedDecrement((LONG *)(local_20 + -4)), LVar7 == 0)) {
                     /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(local_20 + -4,DAT_011e86d8);
@@ -305,9 +305,9 @@ undefined4 Class_GetHandleData(undefined4 param_1,int param_2)
     }
   }
   else {
-    uVar6 = FUN_0046a300(&local_28,&local_2c,&DAT_00f1fdc0);
+    uVar6 = Obj_CtorDtorReturnFirstB(&local_28,&local_2c,&DAT_00f1fdc0);
     local_4 = CONCAT31(local_4._1_3_,3);
-    FUN_0046a2d0(param_1,uVar6,&local_24);
+    Obj_CtorDtorReturnFirst(param_1,uVar6,&local_24);
     if ((local_28 != 0) && (LVar7 = InterlockedDecrement((LONG *)(local_28 + -4)), LVar7 == 0)) {
                     /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(local_28 + -4,DAT_011e86d8);
@@ -397,7 +397,7 @@ undefined4 Adept::GameType::vf48(int param_1)
     iVar7 = InterlockedDecrement((LONG *)(local_2c + -4));
     goto LAB_004e7ef7;
   }
-  uVar8 = FUN_0046a300(&local_18,&local_2c,&DAT_00f1bd00);
+  uVar8 = Obj_CtorDtorReturnFirstB(&local_18,&local_2c,&DAT_00f1bd00);
   local_4 = CONCAT31(local_4._1_3_,1);
   local_28 = 1;
   puVar9 = (undefined4 *)(**(code **)(*DAT_0126de9c + 4))(&local_1c,uVar8);
@@ -411,7 +411,7 @@ LAB_004e7fe9:
     bVar4 = true;
   }
   else {
-    uVar8 = FUN_0046a300(&iStack_20,&local_2c,".data");
+    uVar8 = Obj_CtorDtorReturnFirstB(&iStack_20,&local_2c,".data");
     local_4 = 3;
     local_28 = 7;
     puVar9 = (undefined4 *)(**(code **)(*DAT_0126de9c + 4))(&iStack_24,uVar8);
@@ -524,7 +524,7 @@ undefined4 Adept::GameType::vf47(int param_1)
     iVar7 = InterlockedDecrement((LONG *)(local_2c + -4));
     goto LAB_004e81a7;
   }
-  uVar8 = FUN_0046a300(&local_18,&local_2c,&DAT_00f1bd00);
+  uVar8 = Obj_CtorDtorReturnFirstB(&local_18,&local_2c,&DAT_00f1bd00);
   local_4 = CONCAT31(local_4._1_3_,1);
   local_28 = 1;
   puVar9 = (undefined4 *)(**(code **)(*DAT_0126de9c + 4))(&local_1c,uVar8);
@@ -538,7 +538,7 @@ LAB_004e8299:
     bVar4 = true;
   }
   else {
-    uVar8 = FUN_0046a300(&iStack_20,&local_2c,".data");
+    uVar8 = Obj_CtorDtorReturnFirstB(&iStack_20,&local_2c,".data");
     local_4 = 3;
     local_28 = 7;
     puVar9 = (undefined4 *)(**(code **)(*DAT_0126de9c + 4))(&iStack_24,uVar8);
@@ -1964,12 +1964,13 @@ void std::length_error::ctor_dtor
 
 
 
-// 004e9ec0  FUN_004e9ec0
+// 004e9ec0  Lookup_IsKeyEmptySentinel
 
 /* AI guess (low): Lookup_IsTileEmpty - looks up key from two bytes, checks sentinel 0xfe
-   AI guess (low): Lookup_IsKeyEmptySentinel - Looks up key from two bytes, checks sentinel 0xfe */
+   AI guess (low): Lookup_IsKeyEmptySentinel - Looks up key from two bytes, checks sentinel 0xfe
+   AI name (med): Two-byte key lookup, checks sentinel 0xfe */
 
-bool FUN_004e9ec0(int *param_1)
+bool Lookup_IsKeyEmptySentinel(int *param_1)
 
 {
   int *piVar1;
@@ -2054,10 +2055,10 @@ void Handle_ResetSlot(uint *param_1)
 
 {
   if ((&DAT_011e8cf4)[(*param_1 & 0xffff) * 2] == *param_1) {
-    FUN_004e9ec0();
+    Lookup_IsKeyEmptySentinel();
     return;
   }
-  FUN_004e9ec0();
+  Lookup_IsKeyEmptySentinel();
   return;
 }
 
@@ -2081,13 +2082,14 @@ void Table_CheckAndRelease(uint *param_1)
 
 
 
-// 004ea0d0  FUN_004ea0d0
+// 004ea0d0  Wrap_CacheIsEntryTypeTwo
 
 /* AI guess (low): Wrap_004e9f90 - Calls FUN_004e9f90 on both branches
    AI guess (low): Wrap_CacheIsEntryTypeTwo_004ea0d0 - Calls entry-type-two helper on both branches
-   of compare */
+   of compare
+   AI name (med): Calls entry-type-two helper on both branches */
 
-void FUN_004ea0d0(uint *param_1)
+void Wrap_CacheIsEntryTypeTwo(uint *param_1)
 
 {
   if ((&DAT_011e8cf4)[(*param_1 & 0xffff) * 2] == *param_1) {
@@ -2128,13 +2130,13 @@ int Map_LookupTwoByteKey(int *param_1)
 
 
 
-// 004ea1c0  FUN_004ea1c0
+// 004ea1c0  Wrap_MapLookupTwoByteKey
 
 /* AI guess (low): Class_InvokeHelper - calls helper on both branches of a compare
    AI guess (low): Map_LookupTwoByteKeyWrap - Calls two-byte key lookup on both branches of compare
-    */
+   AI name (med): Calls two-byte key lookup on both branches */
 
-void FUN_004ea1c0(uint *param_1)
+void Wrap_MapLookupTwoByteKey(uint *param_1)
 
 {
   if ((&DAT_011e8cf4)[(*param_1 & 0xffff) * 2] == *param_1) {
@@ -2563,6 +2565,8 @@ void Obj_ClearPoisonAAAA_004eaa00(void)
 
 /* AI guess (low): Class_GetFieldPtr - Returns pointer built from argument
    AI guess (low): Obj_VirtualSerializeSelf_004eaa20 - Virtual call with four-byte argument, returns
+   pointer
+   AI guess (low): Obj_VirtualSerializeReturn - Virtual call with four-byte argument, returns
    pointer */
 
 int * FUN_004eaa20(int *param_1)
@@ -5310,7 +5314,8 @@ uint Adept::BackgroundTasks::vf01(void)
 // 004ee770  FUN_004ee770
 
 /* AI guess (low): Unk_ListLink_004ee770 - Pointer fixup with allocator destructor
-   AI guess (low): Node_SelfLinkAlloc - Allocates node and self-links its pointer fields */
+   AI guess (low): Node_SelfLinkAlloc - Allocates node and self-links its pointer fields
+   AI guess (low): Node_SelfLinkAlloc - Allocates node and self-links pointer fields */
 
 void FUN_004ee770(void)
 
@@ -7920,12 +7925,14 @@ void Connect::ParamErrorBase::ctor_dtor
 
 
 
-// 004f2a70  FUN_004f2a70
+// 004f2a70  Connect_ParamErrorInit
 
 /* AI guess (low): ParamError_Init - Builds Connect ParamError object, purpose unclear
-   AI guess (low): Connect_ParamErrorInit - Builds Connect ParamError object, purpose unclear */
+   AI guess (low): Connect_ParamErrorInit - Builds Connect ParamError object, purpose unclear
+   AI name (med): Builds Connect ParamError base object from quaternion */
 
-void FUN_004f2a70(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void Connect_ParamErrorInit
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined1 local_20 [28];
@@ -11678,13 +11685,13 @@ void Obj_RefreshCachedState(undefined4 param_1,undefined4 param_2,int param_3)
 
 
 
-// 004f7a30  FUN_004f7a30
+// 004f7a30  Obj_SerializeFlagsPair
 
 /* AI guess (low): Obj_HandleEventCheck - forwards event then conditional handler call
    AI guess (low): Obj_SerializeFlagsPair - Serializes flag blocks then conditional pair array write
-    */
+   AI name (med): Serializes flag blocks then conditional pair array write */
 
-void FUN_004f7a30(undefined4 param_1,int param_2)
+void Obj_SerializeFlagsPair(undefined4 param_1,int param_2)
 
 {
   int in_ECX;
@@ -13243,7 +13250,9 @@ void Global_ConstructStaticA(void)
 
 // 004fb030  FUN_004fb030
 
-/* AI guess (low): Math_VecTransform_A - Large float vector math, no named callees */
+/* AI guess (low): Math_VecTransform_A - Large float vector math, no named callees
+   AI guess (low): Geom_QuatToMatrixTransform - Quaternion-derived matrix float transform, no named
+   callees */
 
 undefined4 FUN_004fb030(float *param_1)
 
@@ -13709,7 +13718,8 @@ undefined4 Collision_OBBOverlapTest(float *param_1)
 // 004fdb80  FUN_004fdb80
 
 /* AI guess (low): Unk_RecurseFloatAdjust - Recursive float adjustment
-   AI guess (low): Unk_RecurseFloatAdjust - Float adjustment with clamps, purpose unclear */
+   AI guess (low): Unk_RecurseFloatAdjust - Float adjustment with clamps, purpose unclear
+   AI guess (low): Geom_ClampToOBB - OBB-style projection and clamp, no named callees */
 
 void FUN_004fdb80(float *param_1)
 
@@ -14839,13 +14849,13 @@ void Vec_ResizeMin6Vec4(undefined4 param_1)
 
 
 
-// 005008d0  FUN_005008d0
+// 005008d0  Geom_ClassifyOBBPlanes
 
 /* AI guess (low): Unk_ProcessFloatInput - Passes float input to FUN_004fd420
    AI guess (low): Geom_ClassifyOBBPlanes - Six projections against float input, builds side bitmask
-    */
+   AI name (med): Six projections against OBB, builds side bitmask */
 
-undefined4 FUN_005008d0(int param_1,float *param_2)
+undefined4 Geom_ClassifyOBBPlanes(int param_1,float *param_2)
 
 {
   int iVar1;
@@ -15553,7 +15563,7 @@ void Stream_SerializeChannelRecords(int *param_1,int param_2)
   undefined1 auStackY_e0 [128];
   int iVar4;
   
-  FUN_004f7a30(param_1,param_2);
+  Obj_SerializeFlagsPair(param_1,param_2);
   iVar2 = 0;
   if (*(int *)(param_2 + 0xc) < 1) {
     piVar1 = (int *)(**(code **)(*param_1 + 0x1c))(in_ECX + 0x140,2);
@@ -15864,7 +15874,7 @@ void sr::srSector::vf32(int param_1,undefined4 param_2,float *param_3,int param_
       local_118 = 0;
       local_144 = uVar6;
       if (local_f0[0] < fVar7) {
-        cVar5 = FUN_005008d0(iVar15,local_f0);
+        cVar5 = Geom_ClassifyOBBPlanes(iVar15,local_f0);
         if ((cVar5 != '\0') &&
            (cVar5 = Plane_ComputeFromTriangles(local_13c,&local_a8), cVar5 != '\0')) {
           uVar12 = 1;
@@ -15941,7 +15951,7 @@ LAB_00502853:
                     pfVar13[0xf];
             iVar15 = local_150 + (int)local_13c;
             if (local_f0[0] < fVar7) {
-              cVar5 = FUN_005008d0(pfVar13,local_f0);
+              cVar5 = Geom_ClassifyOBBPlanes(pfVar13,local_f0);
               if ((cVar5 != '\0') &&
                  (cVar5 = Plane_ComputeFromTriangles(iVar15,&local_a8), cVar5 != '\0')) {
                 local_118 = local_118 + 1;
@@ -16473,7 +16483,7 @@ void sr::srSector::vf31(int param_1,undefined4 param_2,int *param_3,int param_4,
         local_88 = 0;
         local_b0 = uVar5;
         if (*param_9 < fVar2) {
-          cVar4 = FUN_005008d0(iVar6,param_9);
+          cVar4 = Geom_ClassifyOBBPlanes(iVar6,param_9);
           if ((cVar4 != '\0') &&
              (cVar4 = Plane_ComputeFromTriangles(local_a8,&local_84), cVar4 != '\0')) {
             uVar7 = 1;
@@ -16550,7 +16560,7 @@ LAB_00503b70:
               fVar2 = *(float *)(iVar8 + 0x34) * local_38 + local_3c * *(float *)(iVar8 + 0x30) +
                       *(float *)(iVar8 + 0x38) * local_34 + *(float *)(iVar8 + 0x3c);
               if (*param_9 < fVar2) {
-                cVar4 = FUN_005008d0(iVar8,param_9);
+                cVar4 = Geom_ClassifyOBBPlanes(iVar8,param_9);
                 if ((cVar4 != '\0') &&
                    (cVar4 = Plane_ComputeFromTriangles(iVar6,&local_84), cVar4 != '\0')) {
                   local_88 = local_88 + 1;
@@ -19056,7 +19066,8 @@ LAB_00508314:
 // 00508340  FUN_00508340
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-/* AI guess (low): Unk_FloatSolveTransform - Large float transform solve, many locals */
+/* AI guess (low): Unk_FloatSolveTransform - Large float transform solve, many locals
+   AI guess (low): Unk_FloatSolveTransform - Large float transform solve; many locals */
 
 uint FUN_00508340(int param_1,float param_2,float *param_3,undefined4 param_4,int param_5)
 
@@ -19792,7 +19803,7 @@ void Class_SetFromParam(int *param_1,int param_2)
   int *piVar1;
   int in_ECX;
   
-  FUN_004f7a30(param_1,param_2);
+  Obj_SerializeFlagsPair(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
     piVar1 = (int *)(**(code **)(*param_1 + 0x1c))(in_ECX + 0x120,2);
     piVar1 = (int *)(**(code **)(*piVar1 + 0x1c))(in_ECX + 0x122,2);

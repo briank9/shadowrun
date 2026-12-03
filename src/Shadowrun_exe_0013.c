@@ -1210,12 +1210,13 @@ void Class_ReleaseStr_0x4(void)
 
 
 
-// 00537840  FUN_00537840
+// 00537840  Wrap_MapIterAdvance_A
 
 /* AI guess (low): Wrap_ShutdownSubsystem - single call to FUN_00537520
-   AI guess (low): Wrap_MapIterAdvance_A - single call forward to Map_IterAdvance */
+   AI guess (low): Wrap_MapIterAdvance_A - single call forward to Map_IterAdvance
+   AI name (med): Single forward to Map_IterAdvance */
 
-void FUN_00537840(void)
+void Wrap_MapIterAdvance_A(void)
 
 {
   Map_IterAdvance();
@@ -1290,7 +1291,7 @@ DirectX::EffectIncludeManager::vf00
     param_4 = 0;
     local_4 = 2;
     std::bad_alloc::ctor_dtor(iVar4 + -0x100);
-    piVar1 = (int *)FUN_0046a300(&param_3,&param_4,param_3);
+    piVar1 = (int *)Obj_CtorDtorReturnFirstB(&param_3,&param_4,param_3);
     if ((local_50 != (char *)0x0) &&
        (LVar2 = InterlockedDecrement((LONG *)(local_50 + -4)), LVar2 == 0)) {
                     /* WARNING: Subroutine does not return */
@@ -1499,12 +1500,13 @@ LAB_00537dfc:
 
 
 
-// 00537ea0  FUN_00537ea0
+// 00537ea0  Wrap_TreeIterIncrement_B
 
 /* AI guess (low): Wrap_CallUnk531dd0 - forwards call to one helper
-   AI guess (low): Wrap_TreeIncrement_C - forwards to tree increment helper */
+   AI guess (low): Wrap_TreeIncrement_C - forwards to tree increment helper
+   AI name (med): Single forward to tree iterator increment */
 
-void FUN_00537ea0(void)
+void Wrap_TreeIterIncrement_B(void)
 
 {
   Tree_IteratorIncrement();
@@ -1513,12 +1515,13 @@ void FUN_00537ea0(void)
 
 
 
-// 00537eb0  FUN_00537eb0
+// 00537eb0  Wrap_MapIterAdvance_B
 
 /* AI guess (low): Wrap_ShutdownSubsystem - thin wrapper around shutdown helper
-   AI guess (low): Wrap_MapIterAdvance_B - thin wrapper around Map_IterAdvance */
+   AI guess (low): Wrap_MapIterAdvance_B - thin wrapper around Map_IterAdvance
+   AI name (med): Single forward to Map_IterAdvance */
 
-void FUN_00537eb0(void)
+void Wrap_MapIterAdvance_B(void)
 
 {
   Map_IterAdvance();
@@ -3154,11 +3157,12 @@ void Connect::ParamErrorBase::ctor_dtor(void)
 
 
 
-// 0053a340  FUN_0053a340
+// 0053a340  Table_IndexWithOffset
 
-/* AI guess (low): Table_IndexWithOffset - small table lookup plus offset */
+/* AI guess (low): Table_IndexWithOffset - small table lookup plus offset
+   AI name (med): Small table lookup of 0,1,3,6 plus offset */
 
-int FUN_0053a340(int param_1,int param_2)
+int Table_IndexWithOffset(int param_1,int param_2)
 
 {
   int aiStack_14 [5];
@@ -4997,12 +5001,13 @@ void Elemental::Camera::vf28(int *param_1)
 
 
 
-// 0053d210  FUN_0053d210
+// 0053d210  Wrap_PoolReleaseNodes
 
 /* AI guess (low): Wrap_Call480D20 - thin wrapper calling one routine
-   AI guess (low): Wrap_PoolReleaseNodes2 - thin wrapper calling Pool_ReleaseNodes */
+   AI guess (low): Wrap_PoolReleaseNodes2 - thin wrapper calling Pool_ReleaseNodes
+   AI name (med): Single forward to Pool_ReleaseNodes */
 
-void FUN_0053d210(void)
+void Wrap_PoolReleaseNodes(void)
 
 {
   Pool_ReleaseNodes();
@@ -5068,12 +5073,13 @@ undefined4 * Singleton_GetDefaultVec(void)
 
 
 
-// 0053d580  FUN_0053d580
+// 0053d580  Timer_InitDefaults
 
 /* AI guess (low): Unk_SetDefaultsAndInit - Stores constant float field then calls init
-   AI guess (low): Timer_InitDefaults - stores constant float field then calls Timer init */
+   AI guess (low): Timer_InitDefaults - stores constant float field then calls Timer init
+   AI name (med): Stores constant float field then calls timer tick */
 
-void FUN_0053d580(void)
+void Timer_InitDefaults(void)
 
 {
   int in_ECX;
@@ -7115,7 +7121,7 @@ void Elemental::CameraState::vf00(byte param_1)
   undefined4 *in_ECX;
   
   *in_ECX = vftable;
-  FUN_0049bbb0();
+  Class_ClearTwoArraysRelease();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
@@ -7219,7 +7225,8 @@ void Elemental::CameraState::vf02(int *param_1,int param_2)
 // 00543320  FUN_00543320
 
 /* AI guess (low): Unk_ResetGlobalFlag - Clears global DAT_012799ac
-   AI guess (low): Global_ClearDAT012799AC - clears global DAT_012799AC */
+   AI guess (low): Global_ClearDAT012799AC - clears global DAT_012799AC
+   AI guess (low): Global_SetFlag012799AC - Stores ECX value into global DAT_012799AC */
 
 void FUN_00543320(void)
 
@@ -8807,11 +8814,11 @@ void Class_CacheSurfaceInfo(int *param_1)
   
   *(int **)(in_ECX + 0x44) = param_1;
   if (param_1 != (int *)0x0) {
-    uVar4 = FUN_00bcca10();
+    uVar4 = Obj_InvokeVirtual0cIfEnabled();
     *(undefined4 *)(in_ECX + 0x58) = uVar4;
     uVar1 = Obj_QueryVirtual0cOrNeg1();
     *(undefined2 *)(in_ECX + 0x5c) = uVar1;
-    uVar1 = FUN_00bcc9b0();
+    uVar1 = Obj_QueryVirtual0cValueOrNeg1();
     *(undefined2 *)(in_ECX + 0x5e) = uVar1;
     uVar1 = (**(code **)(*param_1 + 4))();
     *(undefined2 *)(in_ECX + 0x60) = uVar1;
@@ -8922,7 +8929,7 @@ void std::bad_alloc::ctor_dtor(void)
     InterlockedPushEntrySList((PSLIST_HEADER)&DAT_01279670,p_Var2);
   }
   local_4 = 0xffffffff;
-  FUN_0049bbb0(uVar1);
+  Class_ClearTwoArraysRelease(uVar1);
   ExceptionList = local_c;
   return;
 }
@@ -9687,7 +9694,7 @@ void Connect::ParamErrorBase::ctor_dtor(int *param_1)
     EnterCriticalSection(lpCriticalSection);
     InterlockedIncrement((LONG *)(iVar5 + 0x24));
     Map_FindOrInsertValue(uVar3);
-    FUN_0049b540(&uStack_6638);
+    Handle_AssignNodeRefChecked(&uStack_6638);
     InterlockedDecrement((LONG *)(iVar5 + 0x24));
     LeaveCriticalSection(lpCriticalSection);
     iStack_4._0_1_ = 1;
@@ -9891,13 +9898,15 @@ void Obj_SetFlagBitsAndRefresh(uint param_1)
 
 
 
-// 00547d80  FUN_00547d80
+// 00547d80  Wrap_CacheFindOrCreatePush
 
 /* AI guess (low): Wrap_Unk_0049ce70 - forwards args to 0049ce70 with swapped params
-   AI guess (low): Wrap_Unk0049ce70 - forwards args to 0049CE70 with swapped parameters */
+   AI guess (low): Wrap_Unk0049ce70 - forwards args to 0049CE70 with swapped parameters
+   AI name (med): Forwards arguments to Cache_FindOrCreatePush */
 
-void FUN_00547d80(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5,undefined4 param_6)
+void Wrap_CacheFindOrCreatePush
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6)
 
 {
   Cache_FindOrCreatePush(param_1,param_2,param_3,param_4,param_6,param_5);
@@ -9927,12 +9936,13 @@ void Vec4_SetCosAngles(int param_1,float *param_2)
 
 
 
-// 005480a0  FUN_005480a0
+// 005480a0  Wrap_SetCosAnglesAt400
 
 /* AI guess (low): Wrap_UpdateSubobjectAt400 - forwards subobject at offset 400 then calls
-   AI guess (low): Wrap_UpdateSubobjectAt400 - forwards subobject at offset 400 then range update */
+   AI guess (low): Wrap_UpdateSubobjectAt400 - forwards subobject at offset 400 then range update
+   AI name (med): Sets cos angles at offset 400, then range update */
 
-void FUN_005480a0(undefined4 param_1)
+void Wrap_SetCosAnglesAt400(undefined4 param_1)
 
 {
   int in_ECX;
@@ -9944,12 +9954,13 @@ void FUN_005480a0(undefined4 param_1)
 
 
 
-// 005480d0  FUN_005480d0
+// 005480d0  Wrap_SetCosAnglesAt1A0
 
 /* AI guess (low): Wrap_InitAndFlush - Calls init helper then flush helper
-   AI guess (low): Wrap_InitAndFlush - calls init helper then range update */
+   AI guess (low): Wrap_InitAndFlush - calls init helper then range update
+   AI name (med): Sets cos angles at offset 0x1A0, then range update */
 
-void FUN_005480d0(undefined4 param_1)
+void Wrap_SetCosAnglesAt1A0(undefined4 param_1)
 
 {
   int in_ECX;
@@ -10947,12 +10958,13 @@ float10 Geom_SmoothFalloffDistance(float *param_1)
 
 
 
-// 0054b430  FUN_0054b430
+// 0054b430  Geom_SmoothFalloffFromOffset40
 
 /* AI guess (low): Unk_Vec3FromOffset40 - copies three floats from offset 0x40 and calls helper
-   AI guess (low): Unk_Vec3FromOffset40 - copies three floats from offset 0x40, calls helper */
+   AI guess (low): Unk_Vec3FromOffset40 - copies three floats from offset 0x40, calls helper
+   AI name (med): Copies vector at offset 0x40, calls smooth falloff */
 
-void FUN_0054b430(int param_1)
+void Geom_SmoothFalloffFromOffset40(int param_1)
 
 {
   undefined4 local_c;
@@ -11009,12 +11021,13 @@ float10 Interp_DistanceFraction(float *param_1)
 
 
 
-// 0054b5b0  FUN_0054b5b0
+// 0054b5b0  Interp_DistanceFractionIfEnabled
 
 /* AI guess (low): Unk_GetWeightOrOne - Returns 1 when flag set, else computes value from vector
-   AI guess (low): Unk_GetWeightOrOne - returns 1 when flag set, else distance value */
+   AI guess (low): Unk_GetWeightOrOne - returns 1 when flag set, else distance value
+   AI name (med): Returns 1 when flag set, else distance fraction */
 
-float10 FUN_0054b5b0(int param_1)
+float10 Interp_DistanceFractionIfEnabled(int param_1)
 
 {
   int in_ECX;
@@ -11056,12 +11069,13 @@ float10 Math_Sqrt(float *param_1)
 
 
 
-// 0054b6c0  FUN_0054b6c0
+// 0054b6c0  Probe_LengthIfEnabled
 
 /* AI guess (low): Probe_GetScalarIfEnabled - returns zero when flag set, else distance query
-   AI guess (low): Probe_GetScalarIfEnabled - returns zero when flag set, else length query */
+   AI guess (low): Probe_GetScalarIfEnabled - returns zero when flag set, else length query
+   AI name (med): Returns 0 when flag set, else vector length */
 
-float10 FUN_0054b6c0(int param_1)
+float10 Probe_LengthIfEnabled(int param_1)
 
 {
   int in_ECX;
@@ -11601,7 +11615,7 @@ void Elemental_LightShaft_Reinit(int *param_1,undefined4 param_2)
     iVar5 = Elemental::LightShaftElement::ctor_dtor(4);
     uVar4 = Elemental::LightShaftPrimitive::ctor_dtor(4);
     uVar6 = Table_LookupByHandle();
-    FUN_00565710(uVar6);
+    Wrap_HandleAssignNodeRef(uVar6);
     if (iVar5 == 0) {
       *(undefined4 *)(in_ECX + 0x4bc) = 0;
     }
@@ -12444,7 +12458,7 @@ void Handles_ResizeArray8(int param_1)
             do {
               uVar7 = uVar7 - 1;
               iVar1 = *(int *)(in_ECX + 0x20c) + uVar7 * 8;
-              FUN_0049b540(iVar1);
+              Handle_AssignNodeRefChecked(iVar1);
               puVar3[-1] = *(uint *)(iVar1 + 4);
               puVar3 = puVar3 + -2;
             } while (uVar7 != 0);
@@ -12716,8 +12730,8 @@ void sr::srLight::vf23(int param_1)
   *(undefined4 *)(param_1 + 0x60) = *(undefined4 *)(in_ECX + 0x60);
   *(undefined4 *)(param_1 + 100) = *(undefined4 *)(in_ECX + 100);
   *(undefined4 *)(param_1 + 0x68) = *(undefined4 *)(in_ECX + 0x68);
-  FUN_0049b540(in_ECX + 0x4b0);
-  FUN_0049b540(in_ECX + 0x4b4);
+  Handle_AssignNodeRefChecked(in_ECX + 0x4b0);
+  Handle_AssignNodeRefChecked(in_ECX + 0x4b4);
   Connect::ParamErrorBase::ctor_dtor();
   uVar4 = *(uint *)(param_1 + 0x4b0) & 0xffff;
   local_6658 = (undefined **)(&DAT_011e8cf0)[uVar4 * 2];
@@ -12734,8 +12748,8 @@ void sr::srLight::vf23(int param_1)
      ((*(int *)(param_1 + 0x540) != DAT_01277b08 || (*(int *)(param_1 + 0x544) != DAT_01277b0c)))) {
     Obj_SetHandleAndNotify_0054ca00(param_1 + 0x540,&local_6628);
   }
-  FUN_0049b540(in_ECX + 0x558);
-  FUN_0049b540(in_ECX + 0x4b8);
+  Handle_AssignNodeRefChecked(in_ECX + 0x558);
+  Handle_AssignNodeRefChecked(in_ECX + 0x4b8);
   *(undefined4 *)(param_1 + 0x55c) = *(undefined4 *)(in_ECX + 0x55c);
   uVar4 = *(uint *)(in_ECX + 0x4bc) & 0xffff;
   local_6658 = (undefined **)(&DAT_011e8cf0)[uVar4 * 2];
@@ -13873,7 +13887,7 @@ void Obj_CopyStateFrom(int param_1)
   *(undefined4 *)(in_ECX + 0x60) = *(undefined4 *)(param_1 + 0x60);
   *(undefined4 *)(in_ECX + 100) = *(undefined4 *)(param_1 + 100);
   *(undefined4 *)(in_ECX + 0x68) = *(undefined4 *)(param_1 + 0x68);
-  FUN_0049b540(param_1 + 0x154);
+  Handle_AssignNodeRefChecked(param_1 + 0x154);
   *(undefined4 *)(in_ECX + 0x158) = *(undefined4 *)(param_1 + 0x158);
   *(undefined4 *)(in_ECX + 0x15c) = *(undefined4 *)(param_1 + 0x15c);
   if (*(int *)(in_ECX + 0x160) != 0) {
@@ -17381,13 +17395,14 @@ RenderItem_CreateWithMatrix
 
 
 
-// 00559370  FUN_00559370
+// 00559370  Obj_InitFromParamList
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* AI guess (low): Unk_ProcessParamList - Calls helpers on params in sequence
-   AI guess (low): Obj_InitFromParamList - calls helpers on params in sequence */
+   AI guess (low): Obj_InitFromParamList - calls helpers on params in sequence
+   AI name (med): Init defaults, pool allocs and table entry from params */
 
-void FUN_00559370(int param_1,int *param_2)
+void Obj_InitFromParamList(int param_1,int *param_2)
 
 {
   undefined8 uVar1;
@@ -19625,7 +19640,7 @@ int Pool_AllocateSlotIndex(undefined4 param_1)
   *(int *)(in_ECX + 0x23c) = iVar4 + 1;
   iVar4 = *(int *)(in_ECX + 0x244) + iVar4 * 0x38;
   Ctor_CopyFromSource(in_ECX,0);
-  FUN_00559370(iVar4,param_1);
+  Obj_InitFromParamList(iVar4,param_1);
   return iVar4;
 }
 

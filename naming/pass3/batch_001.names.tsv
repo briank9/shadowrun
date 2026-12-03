@@ -1,0 +1,301 @@
+address	name	confidence	reason
+00405aa0	Unk_ParseWithLargeFrame	low	large stack frame; body truncated, only params visible
+00407ad0	Unk_GetField0x20	low	returns dword at this+0x20, no other evidence
+004089b0	Unk_IsFlag0x44Or0x4e	low	returns 1 if byte flags 0x44 or 0x4e set
+00408d80	Wrap_InitStoreDwordInvoke	med	init helper on temp, then handle invoke
+00409420	IsDefaultSentinelState	med	compares fields 0x48 and 0x4c to sentinel values
+0040f8e0	Unk_BothFlags0x6ccAnd0x6d6Clear	low	returns 1 if byte flags 0x6cc and 0x6d6 clear
+00410280	Unk_SetField0x6C	low	stores parameter at this+0x6C
+00410290	Unk_SetField0x70	low	stores parameter at this+0x70
+00414420	Unk_UpdateRetryCounters	low	retry counters and state flags; purpose unclear
+00427340	Init_ObjectHeaderStorePair	med	header init, memset, stores two dword fields
+004273a0	Wrap_ReadResultViaHandle	med	reset temp, handle invoke, returns out value
+004273d0	Wrap_InitFirstInvoke	med	init temp, then handle invoke, no result
+00427400	Wrap_ReadPairOutViaHandle	med	handle invoke; second result written to out pointer
+00427470	Wrap_QueryMaskedByStatus	med	handle invoke result masked by status
+004274b0	Wrap_ObjHeaderInvoke	med	object header init on temp, then handle invoke
+00427b20	Mgr_ResolveNamedEntryAndWalk	med	guarded check, named-entry lookup, then child walk
+00427bd0	Ctrl_UpdateSelectionState	med	flag and handle state machine on input slot
+00427e70	Xui_QueryControlIntFlagOut	med	queries control int; sets output flag if zero
+004280a0	Obj_QueryStringTypeFlags	med	string property lookup, type check, writes two flags
+00428100	Obj_ForwardRecordViaHandle	med	string property lookup, forwards copied record to invoke
+004287e0	Wrap_ObjZeroSetInvoke	med	object init on temp, then handle invoke
+00428d70	Wrap_ResetSetFirstInvoke	med	class reset and set first, then handle invoke
+004298f0	Init_ZeroFillStoreDword_004298f0	med	reset helper, memset, stores one dword
+00429920	Init_ZeroFillStoreDword_00429920	med	reset helper, memset, stores one dword
+004299b0	Init_ZeroFillStoreDword_004299b0	med	reset helper, memset, stores one dword
+004299e0	Init_ZeroFillOnly_004299e0	med	reset helper then memset, no store
+00429a60	Init_ZeroFillStoreDword_00429a60	med	reset helper, memset, stores one dword
+00429b50	Query_MaskedFlagByAncestors	low	ancestor-visit helper, returns status-masked flag
+00429b90	Class_SetValueById	med	builds value and calls helper by id
+00429c30	Wrap_ReadOutViaHandle_00429c30	med	reset temp, handle invoke, returns out value
+00429c60	Wrap_StoreFirstInvoke_00429c60	med	store-first init on temp, then handle invoke
+00429cb0	Lookup_ReadOutByHandle_00429cb0	med	reset helper, handle lookup, writes out pointer
+00429cf0	Wrap_ObjResetInvoke_00429cf0	med	reset helper on temp, then handle invoke
+00429d20	Wrap_ReadHandleValue_00429d20	med	reset temp, handle invoke, returns stored value
+00429d90	Wrap_InitQuadThenInvoke	med	quad init, helper lookup, then invoke on temp buffer
+00429dd0	Wrap_StoreDwordInvoke_00429dd0	med	store-dword init on temp, then handle invoke
+00429e00	Wrap_ResetSetPairInvoke	med	pair reset on temp, then handle invoke
+0042bbd0	Unk_BuildSlotTableFromGlobals	low	fills struct from global tables; large branchy body
+0042c2b0	Init_ZeroFillStoreTag_0042c2b0	med	tag init helper, memset, stores one dword
+0042c370	Wrap_InitValueAInvoke	med	init helper on temp, then handle invoke
+0042c3a0	Wrap_ReadFirstOutViaHandle	med	reset helper, handle invoke, writes out pointer
+0042c420	Wrap_CtorPtrFieldAInvoke	med	ctor pointer-field init on temp, then invoke
+0042d800	Wrap_ObjResetStoreInvoke	med	reset helper on temp, then handle invoke
+0042d830	Xui_RefreshHandleRect	med	builds quad rect, then handle-based call
+0042e100	Init_ZeroFillStoreTagOwner_0042e100	med	owner tag init, memset, stores one dword
+0042e190	Init_ZeroFillOnly_0042e190	med	owner tag init then memset, no store
+0042e2c0	Wrap_ClearSetValueInvoke	med	clear and set init on temp, then invoke
+0042e2f0	Wrap_ReadOutPairViaHandle	med	clear state, handle invoke, writes second out
+0042e330	Wrap_StoreDwordThenInvoke	med	dword init helper, then handle invoke
+0042e360	Wrap_ReadStoredValueViaHandle	med	clear and store value, handle invoke, returns it
+0042e450	Wrap_CtorPtrFieldBInvoke	med	ctor pointer-field init on temp, then invoke
+0042e480	Wrap_ResetSetValueInvoke	med	reset and set value on temp, then invoke
+0042e4b0	Wrap_PairStructInvoke	med	pair-struct init on temp, then invoke
+0042e560	Probe_InvokeFallbackChainA	med	tries first helper, falls back to second on failure
+0042ea70	Unk_StoreGlobalFloatAndFlag	low	stores global float at +4, sets flag, returns 0
+0042fba0	Init_ZeroFillStoreDword_0042fba0	med	ctor tag init, memset, stores one dword
+0042fbd0	Init_ZeroFillStoreDword_0042fbd0	med	ctor tag init, memset, stores one dword
+0042fc00	Init_ZeroFillStoreDword_0042fc00	med	ctor tag init, memset, stores one dword
+0042fcb0	Init_ZeroFillStoreDword_0042fcb0	med	ctor tag init, memset, stores one dword
+0042fd70	Wrap_StoreDwordInvoke_0042fd70	med	dword store init on temp, then handle invoke
+0042fde0	Wrap_ZeroSetValueInvoke	med	reset and set value on temp, then invoke
+0042fe10	Wrap_ReadStoredValueViaHandleB	med	init temp, handle invoke, returns stored value
+0042fe80	Wrap_ObjResetSetInvoke	med	object reset and set on temp, then invoke
+0042feb0	Wrap_ZeroStoreInvoke_0042feb0	med	zero-store init on temp, then handle invoke
+0042fee0	Wrap_ObjResetPairInvoke	med	object reset on pair temp, then handle invoke
+00430bd0	Init_ZeroFillOnly_00430bd0	med	base reset then memset, no store
+00430c70	Init_ZeroFillStoreDword_00430c70	med	base reset, memset, stores one dword
+00430cf0	Init_ZeroFillStoreDword_00430cf0	med	base reset, memset, stores one dword
+00430d90	Wrap_ObjResetStore2Invoke	med	object reset-store on temp, then handle invoke
+00430dc0	Wrap_ReadOutPairViaHandleB	med	two reads via helper, returns first, writes out
+00430e00	Wrap_StoreParamInvokeA	med	base store init on temp, then handle invoke
+00430eb0	Wrap_StoreParamInvokeB	med	base store init on temp, then handle invoke
+00430ee0	Wrap_Vec4ClearHandleInvoke	med	vec4 clear, handle lookup, then invoke
+00430f20	Wrap_Vec4ClearHandleInvokeB	med	vec4 clear, handle lookup, then invoke
+00432190	Init_ZeroFillStoreDword_00432190	med	init helpers, memset, stores parameter
+004321c0	Init_ZeroFillOnly_004321c0	med	init helper then memset, no store
+004321e0	Init_ZeroFillStoreDword_004321e0	med	init helper, memset, stores one value
+00432210	Wrap_ReadOutViaHandle_00432210	med	helper calls, writes out pointer, returns local
+00432250	Wrap_InitClassThenInvoke	med	class reset and set value, then invoke
+00432280	Wrap_ReadClampedHandleValue	med	handle value clamped to zero when negative
+004322c0	Lookup_GetValueOrNeg1A	med	lookup helper; returns value or -1 on failure
+00432300	Wrap_StoreFieldInvoke	med	field store init on temp, then invoke
+00432370	Probe_FallbackChainB	med	three-step fallback sequence
+00432e60	Wrap_ObjInitZeroInvoke	med	object init-zero on temp, then handle query
+00433d00	Init_ZeroFillStoreDword_00433d00	med	base init, memset, stores one value
+00433db0	Init_ZeroFillStoreDword_00433db0	med	base init, memset, stores first field
+00433de0	Init_ZeroFillOnly_00433de0	med	base reset then memset, no store
+00433ed0	Wrap_InitSetValueInvoke	med	init-and-set on temp, then handle invoke
+00433f00	Wrap_ReadOutViaHandleC	med	helper reads, writes out pointer, returns local
+00433f40	Wrap_SetFirstInvoke	med	reset-set-first on temp, then invoke
+00433fb0	Wrap_ReadClampedIndex	med	helper result clamped to nonnegative
+00434030	Wrap_ObjResetSetValueBInvoke	med	object reset-set on temp, then invoke
+00434060	Wrap_ResetInitSetInvoke	med	reset-init-set on temp, then invoke
+00434090	Wrap_PairInitInvoke	med	pair init on temp, then handle invoke
+004340c0	Wrap_PairInitMemsetInvoke	med	init pair with memset, then invoke
+004340f0	Wrap_InitFourFieldsHandleInvoke	med	four-field init, handle lookup, then invoke
+00434170	Probe_FallbackChainC	med	three helper probes; returns first usable result
+00435130	Init_ZeroFromHelperA	med	base helper then memset, no store
+00435180	Init_ZeroFillOnly_00435180	med	base reset then memset, no store
+00435280	Init_ZeroFillStorePair_00435280	med	base init, memset, stores two values
+004352e0	Lookup_ReadOutViaHandle_004352e0	med	helper call, optional out-store, returns value
+00435320	Wrap_InitSlotInvoke	med	slot init on temp, then handle invoke
+00435350	Wrap_ReadAssignedValue	med	assign-reset temp, handle invoke, returns value
+00435400	Lookup_GetValueOrNeg1B	med	queries value; returns -1 on failure
+00435440	Wrap_ResetStoreHandleBInvoke	med	reset-store on temp, then handle invoke
+00435470	Wrap_PairStoreInvoke	med	pair-store init on temp, then invoke
+00436ed0	Init_ZeroFillStoreDword_00436ed0	med	init helper, memset, stores parameter
+00436f30	Wrap_StoreDwordInvokeC	med	store-dword init on temp, then invoke
+00437ed0	Init_ZeroFillStoreDword_00437ed0	med	reset helper, memset, stores one value
+00437f00	Init_ZeroFillStoreDword_00437f00	med	reset helper, memset, stores first dword
+00437f60	Init_ZeroFillStoreDword_00437f60	med	reset helper, memset, stores one dword
+00438020	Wrap_InitFieldInvoke	med	field init on temp, then handle invoke
+00438050	Wrap_ZeroStructReadOut	med	zero struct, helper, writes out pointer, returns
+00438090	Wrap_StoreDwordInvokeD	med	dword store init on temp, then invoke
+004380c0	Wrap_ReadStoredValueViaHandleC	med	query helper, then returns stored value
+00438130	Wrap_StoreDwordInvokeE	med	dword store init on temp, then invoke
+00438160	Wrap_CtorHandleReadOut	med	handle ctor on temp, invoke, returns value
+00438190	Wrap_ClearSetPairInvoke	med	clear-set pair on temp, then invoke
+004381f0	Wrap_ResetSetValue2Invoke	med	reset-set on temp, then invoke, no result
+00438220	Wrap_InitPairInvoke	med	init pair on temp, then XUI query invoke
+0043d1a0	Init_ZeroFillStoreDword_0043d1a0	med	reset helper, memset, stores parameter
+0043d250	Init_ZeroFillStoreDword_0043d250	med	reset helper, memset, stores parameter
+0043d2a0	Init_ZeroFillStoreDword_0043d2a0	med	memset then stores one dword
+0043d380	Query_MaskedAncestorFlag	med	ancestor-visit helper, returns status-masked value
+0043d460	Wrap_ZeroInitSetInvoke	med	zero-init set on temp, then invoke
+0043d4b0	Wrap_ZeroInitOutInvoke	med	zero init, invoke, writes optional out pointer
+0043d4f0	Wrap_ClassSetDwordInvoke	med	class reset-set-dword on temp, then invoke
+0043d520	Wrap_InitAndReadValue	med	init-and-set temp, invoke, returns value
+0043d5d0	Lookup_GetValueOrNeg1C	med	reset-zero, invoke; returns -1 on failure
+0043d610	Wrap_StoreFirstReadDiscard	med	dword store, invoke; result unused
+0043d640	Wrap_Vec3NegInitReadValue	med	Vec3 init to -1, ancestor helper, returns value
+0043d680	Wrap_ReadZeroedValue	med	zeroed reset, handle invoke, returns value
+0043d6b0	Wrap_StoreFirstInvokeB	med	first-store init on temp, then invoke
+0043d6e0	Query_MaskedUintViaHandle	med	scratch reset, handle invoke, masked uint result
+0043d720	Wrap_InitZeroedPairInvoke	med	zeroed pair init on temp, then XUI query
+0043d750	Wrap_Vec3NegReadOut	med	Vec3 init to -1, ancestor helper, returns out
+0043d7d0	Probe_FallbackChainD	med	first helper, falls back to second on failure
+0043dd10	Obj_StoreParamAndInit	med	stores field, reads input slot, calls three helpers
+0043e6a0	Wrap_ResetStoreKeyInvoke	med	reset-store key on temp, then handle invoke
+0043e6d0	Query_ReadMaskedUintViaHandleB	med	ctor byte init, handle invoke, masked result
+0043ee70	Init_ZeroAfterTagInit	med	tag-14 init helper then memset, no store
+0043efb0	Wrap_SetHandleBInvoke	med	ctor handle on temp, then handle invoke
+0043efe0	Query_ReadMaskedByCompare	med	struct clear, handle invoke, masked result
+00440500	Init_ZeroFillStoreParam_00440500	med	tagged init helper, memset, stores parameter
+00440570	Wrap_StoreParamInvokeC	med	param-store init on temp, then invoke
+004405a0	Wrap_ResolveAndInvokeVec4	med	resolve helper then invoke with four-dword temp
+00440f90	Init_ZeroFillOnly_00440f90	med	header init then memset, no store
+00441140	Init_ZeroFillOnly_00441140	med	header init then memset, no store
+00441220	Query_MaskedBoolByAncestors	med	ancestor-visit helper, masked boolean result
+00441260	Wrap_SetValueAndInvoke	med	init then store param on temp, then handle invoke
+00441300	Query_GetValueByHandle	med	clear block, handle invoke, returns value
+00441330	Wrap_ClearStoreInvokeC	med	clear-store init on temp, then invoke
+00441360	Xui_ForwardHeaderToTreeWalk	med	header value passed to handle refcount walk
+004413c0	Wrap_ClearSetDwordInvoke	med	clear-set-dword on temp, then invoke
+004413f0	Lookup_GetValueByHandle	med	zero-init-set-first, handle lookup, returns value
+004414e0	Wrap_DwordFieldInvokeB	med	dword-field init on temp, then invoke
+00441510	Wrap_Vec4LookupConvert	med	vec4 init, handle lookup, then conversion call
+00441550	Query_ReadFloatByHandle	med	Vec3 default init, handle query, returns local
+004415d0	Probe_TryPrimaryThenSecondary	med	primary init, falls back to second on failure
+00444930	Init_Tag14StoreOwnerA	med	zeroes fields, sets tag 0x14, stores owner
+004449d0	Wrap_InitSlotCInvoke	med	slot init on temp, then handle invoke
+00445540	Init_Tag14StoreOwnerB	med	zeroes fields, sets tag 0x14, stores owner
+00445640	Vec3_GetFieldByHandle	med	Vec3 defaults, handle lookup, returns field
+00445680	Query_InvokeWithZeroedStruct	med	zeroed four-field struct, handle invoke
+004456c0	Wrap_ZeroSetValueInvokeB	med	zero-init set on temp, then handle invoke
+004489f0	Wrap_CopyRecordBackward	med	forwards to backward record copy helper
+00449a10	Wrap_CopyRecords6	med	forwards three args to record copy helper
+0044e540	Init_Tag14StoreOwnerC	med	zeroes fields, sets tag 0x14, stores owner
+0044e5e0	Wrap_SetFirstInvoke_0044e5e0	med	init-set-first on temp, then handle invoke
+0044eb40	Wrap_ZeroSetDwordInvoke	med	zero-set-dword on temp, then handle invoke
+0044eb70	Wrap_ReadResetSetResult	med	reset-set on temp, handle invoke, returns value
+0044f770	Wrap_SetValueInvoke	med	reset-set value on temp, then handle invoke
+0044fc20	Init_ZeroFillStoreKind_0044fc20	med	kind header init, memset, stores value
+0044fc70	Init_ZeroFillStoreKind_0044fc70	med	kind header init, memset, stores value
+0044fca0	Wrap_GetFieldAfterReset	med	reset init, handle invoke, returns field
+0044fcd0	Wrap_StoreKindInvoke	med	kind store init on temp, then handle invoke
+0044fd00	Query_ReadCachedValue	med	ctor state reset, handle invoke, returns value
+0044fd30	Wrap_StoreKindInvokeB	med	kind store init on temp, then handle invoke
+004503f0	Wrap_ZeroSetFirstInvoke	med	zero-set-first on temp, then handle invoke
+00450460	Wrap_ResetStoreDwordInvoke	med	dword reset-store on temp, then handle invoke
+00450510	Wrap_ClearSetDwordInvoke2	med	clear-set-dword on temp, then handle invoke
+00450580	Probe_TryStagedInit	med	three helpers tried in sequence, first usable result
+00450d30	Init_ZeroFillStoreDword_00450d30	med	tagged init helper, memset, stores one field
+00450d60	Init_ZeroFillOnly_00450d60	med	tagged init helper then memset, no store
+00450de0	Init_ZeroFillOnly_00450de0	med	tagged init helper then memset, no store
+00450ec0	Wrap_ReadPairWithOptionalOut	med	reset helper, handle invoke, optional out store
+00450f00	Wrap_InitSlotDInvoke	med	slot zero-store on temp, then handle invoke
+00450fb0	Wrap_SetFirstInvokeB	med	reset-set-first on temp, then handle invoke
+00450fe0	Wrap_Vec4TempInvoke	med	vec4 temp init, handle lookup, then invoke
+00451020	Query_ReadVec3ResultByHandle	med	Vec3 init, handle helper chain, returns value
+004510a0	Probe_PrimaryOrFallbackB	med	picks primary helper result, else fallback
+004518c0	Init_Tag14StoreOwnerD	med	same tag-14 owner init body as neighbours
+00451900	Wrap_ZeroAfterTag14Init	med	calls tag-14 owner init, then memset
+00451980	Init_ZeroFillOnly_00451980	med	tag-14 owner init then memset, no store
+004519d0	Query_GetValueWithOptOut	med	reset helper, handle invoke, optional out store
+00451a10	Wrap_InitDwordFormatInvoke	med	dword-field init on temp, then handle invoke
+00451ac0	Wrap_ResetInitSetInvokeB	med	reset-init-set on temp, then handle invoke
+00451b30	Probe_TryStagedInitB	med	three helpers in sequence with early exits
+00451d70	Init_HeaderZeroOnly	med	header init helper then memset, no store
+00451d90	Init_HeaderStoreFirstA	med	header init, memset, stores one field
+00451dc0	Init_HeaderStoreFirstB	med	header init, memset, stores one field
+00451e80	Wrap_StoreFirstInvokeC	med	first-field store on temp, then handle invoke
+00451f30	Wrap_InitMemsetInvoke	med	memset init on temp, then handle invoke
+00451fa0	Probe_FirstValidResult	med	three calls; returns first valid result
+00452530	Wrap_ResetStoreAInvoke	med	reset-store on temp, then handle invoke
+00453360	Init_Tag14Header	med	zeroes fields, sets tag 0x14, stores one field
+004534b0	Init_Tag14HeaderStoreValue	med	tag-14 header init, memset, stores one value
+00453600	Wrap_SendValueByHandle	med	zero-init temp, stores value, handle invoke
+00453640	Wrap_ResetSetBInvoke	med	reset-set on temp, then handle invoke
+00453670	Wrap_ForwardHeaderToTreeWalk	med	header result passed to refcount walk
+00453690	Query_ReadPairIntoOutPtr	med	reset helper, handle invoke, writes out pointer
+004536d0	Wrap_ResetStoreInvoke	med	reset-store on temp, then handle invoke
+00453700	Query_ReturnFieldAfterScratch	med	store-init helper, handle invoke, returns field
+00453770	Wrap_Vec3NegReadOutB	med	Vec3 init to -1, handle helper, returns value
+004537b0	Wrap_Quad5TempInvoke	med	five-field temp init, handle lookup, then invoke
+004537f0	Ctor_PtrFieldCInvoke	med	ctor pointer-field init on temp, then invoke
+00453820	Query_InitPairAndInvoke	med	ctor pair init on temp, then invoke
+00453850	Query_ZeroPairAndInvoke	med	zero pair init on temp, then handle invoke
+004554e0	Obj_CopyFieldAndSucceed	med	copies this-field to output, returns success
+00455500	Str_ConstructFromTwoParams	low	constructs string-like object from two params
+0045b510	Init_HeaderSize14	med	zeroes fields, stores size 0x14
+0045b5b0	Init_ZeroFillStoreFirstB	med	header init, memset, stores one value
+0045b670	Wrap_ResetStoreBInvoke	med	reset-store on temp, then handle invoke
+0045b6a0	Query_GetVec3NegOneByHandle	med	Vec3 init to -1, handle helper, returns dword
+0045b6e0	Wrap_ResetVec4Invoke	med	Vec4 reset on temp, then handle invoke
+0045b720	Wrap_ZeroAndInvokeHandle	med	zero-store init on temp, then handle invoke
+0045b750	Wrap_ZeroedValueInvokeC	med	zeroed init on temp, then handle invoke
+0045c1c0	Init_Tag14Entry	med	zeroes fields and sets tag 0x14
+0045d180	Init_Node14StorePair	med	node tag init, memset, stores two values
+0045d230	Query_ReadPairFirstValue	med	pair query via helper, writes out, returns first
+0045d270	Wrap_ResetSetValueInvokeB	med	reset-set value on temp, then handle invoke
+0045d2e0	Query_Vec4NegOneThenInvoke	med	Vec4 init to -1, handle helper, returns field
+0045d320	Wrap_NodeInitInvoke	med	node init on temp, then handle invoke
+0045d350	Wrap_InitPairZeroedInvoke	med	pair zero-init on temp, then handle invoke
+0045e880	Ctx_FlushEntry	med	copy-assign, then helper calls chosen by flag
+0045f660	Init_TypedHeader14	med	writes header type 0x14 and one field
+0045f6d0	Init_ResetStoreTyped	med	typed header init, memset, stores parameter
+0045f830	Wrap_ForwardTypedHeaderToWalk	med	typed header result passed to refcount walk
+0045f850	Query_InitFromDwordAndInvoke	med	dword init helper, then handle invoke
+0045f900	Wrap_SetValue1Invoke	med	value-1 init on temp, then handle invoke
+0045f930	Wrap_Init4FieldsInvoke	med	four-field init, handle lookup, then invoke
+0045f970	Wrap_StoreTypedInvoke	med	typed header store on temp, then invoke
+0045f9e0	Probe_TryThreeStepSequence	med	three-step fallback sequence, first usable result
+00463c30	Class_AssignPtrCopyFrom	med	copies pointer from param, calls vector copy helper
+00469e40	Wrap_FindStringEntry	med	forwards to string-entry lookup helper
+0046a2d0	Obj_CtorDtorReturnFirst	med	calls ctor_dtor helper on params, returns first arg
+0046a300	Obj_CtorDtorReturnFirstB	med	forwards to ctor_dtor helper, returns first arg
+00477160	Obj_CtorDtorReturnFirstC	med	calls constructor helper, returns first param
+00490fa0	Obj_StoreResultZeroNext	med	stores helper result at +4, zeroes +8
+00495880	Str_ProbeFlagsRefCopy	med	refcounted pointer copied around flag probe helper
+004993d0	Pair_InitDefault	med	stores ctor result at +4, zero at +8
+0049a220	Range_AcquireAllPool	med	loops range calling pool acquire, returns 0 or 1
+0049a580	Ring_CountAcquired	med	loops ring entries counting successful acquires
+0049b540	Handle_AssignNodeRefChecked	med	table check then handle node-ref assign on both paths
+0049b780	Wrap_TreeIterAdvanceA	low	single call wrapper to tree iterator increment
+0049b8d0	Wrap_TreeIterAdvanceB	low	single call wrapper to tree iterator increment
+0049bbb0	Class_ClearTwoArraysRelease	med	queue drain, two array clears, pool slot release
+004a1220	Unk_GetField0x24	low	returns field at offset 0x24, no other evidence
+004a1350	Wrap_VCall18_Arg4A	med	vtable slot 0x18 call with constant 4
+004a2830	Wrap_VCall18_Arg4B	med	vtable slot 0x18 call with constant 4
+004a2850	Wrap_VCall1C_Arg4A	med	vtable slot 0x1c call with constant 4
+004a2870	Wrap_VCall18_Arg1A	med	vtable slot 0x18 call with constant 1
+004a2890	Wrap_VCall1C_Arg1A	med	vtable slot 0x1c call with constant 1
+004a2f90	Wrap_VCall1C_Arg1B	med	vtable slot 0x1c call with constant 1
+004a37d0	Wrap_VCall1C_Arg4B	med	vtable slot 0x1c call with constant 4
+004a37f0	Wrap_VCall18_Arg4C	med	vtable slot 0x18 call with constant 4
+004a3810	Wrap_VCall1C_Arg4C	med	vtable slot 0x1c call with constant 4
+004a3850	Unk_IsField0x24Eq6	med	returns true when field at +0x24 equals 6
+004a3860	Unk_GetByteA4	low	returns byte at offset 0xa4, no other evidence
+004a3870	Unk_GetField0x38	low	returns field at offset 0x38, no other evidence
+004a38c0	Wrap_VCall18_Arg4D	med	vtable slot 0x18 call with constant 4
+004a38e0	Wrap_VCall1C_Arg4D	med	vtable slot 0x1c call with constant 4
+004a3900	Obj_SetBoundsPair	med	stores two fields at +0x3c and +0x40
+004a3a40	Unk_GetByte0x0D	low	returns byte at offset 0x0D, no other evidence
+004a3aa0	Unk_GetByte0x0E	low	returns byte at offset 0x0E, no other evidence
+004a4050	Unk_SetField40And94	low	stores same value at offsets 0x40 and 0x94
+004a4640	Unk_GetField0x44	low	returns field at offset 0x44, no other evidence
+004a4780	Thunk_ForwardVCall18A	med	forwards two args to one helper
+004a47a0	Thunk_ForwardVCall18B	med	forwards two args to vcall helper 004a38c0
+004a47c0	Thunk_ForwardVCall18C	med	forwards two args to virtual-slot helper
+004a4800	Thunk_ForwardVCall1CA	med	forwards two args to vcall helper 004a38e0
+004a4820	Thunk_ForwardVCall1CB	med	forwards two args to vcall helper 004a37d0
+004a4880	Thunk_ForwardVCall18D	med	forwards two args to vcall helper 004a37f0
+004a48a0	Thunk_ForwardVCall1CC	med	forwards two args to vcall helper 004a3810
+004a6dd0	Ctor_ForwardReturnThis	med	forwards param to helper, returns this pointer
+004ab420	Unk_SetField0x24	low	stores parameter at offset 0x24, no other evidence
+004ab570	Unk_GetField0x18	low	returns member at offset 0x18, no other evidence
+004ab5b0	Accessor_GetField0x04	low	returns field at offset 4, no other evidence
+004af700	Wrap_VCall74NullGuard	med	null-checked vtable call at slot 0x74
+004af890	Obj_CheckVisibilityState	med	virtual calls on children decide visibility flag
+004b0610	Obj_GetActiveFlagByte	med	checks ancestor state, returns flag byte 0x84
+004b5140	Range_AcquireAllLocked	med	loops table range under locks, pool acquire
+004b89f0	Unk_TableOffset2x	low	table entry times two plus base, no other evidence
+004bbde0	Unk_BuildStackTable	low	large stack-table function; body truncated in view
+004c0b20	Geom_BuildFromParams	low	large float geometry routine; body truncated
+004c1a00	Unk_FloatMath_004c1a00	low	large float math body, cut off, purpose unclear
+004c5c20	Mesh_ProcessTriangleBatch	med	float and short geometry loop, truncated body
+004c7090	Unk_ProcessSkinnedGeometry	low	large float math, structural only
+004cadd0	Obj_GetFieldByIndexAC	med	returns field 0xAC, 0xB0 or 0xB4 by index
+004cfc60	Param_ReportIfMismatch	med	table check then parameter error routine

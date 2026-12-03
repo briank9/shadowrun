@@ -673,7 +673,7 @@ int sr::srGameTypeSP::vf6C(void)
   cVar2 = (**(code **)(*in_ECX + 0x1a8))();
   if (cVar2 != '\0') {
     uVar3 = HandleTable_ResolveIndexed(0);
-    iVar4 = FUN_0075af70(uVar3);
+    iVar4 = Cache_CountUnsettledEntries(uVar3);
     if (iVar4 == 0) {
       (**(code **)(*in_ECX + 0x1a0))();
     }
@@ -1133,12 +1133,13 @@ void Obj_CullIfSceneAvailable(int param_1)
 
 
 
-// 008b92e0  FUN_008b92e0
+// 008b92e0  Scene_CullIfAvailable
 
 /* AI guess (low): Wrap_ForwardIfAvailable - calls helper only when available
-   AI guess (low): Obj_CullIfSceneAvailableB - same as 008b92b0 with mode 0x6c */
+   AI guess (low): Obj_CullIfSceneAvailableB - same as 008b92b0 with mode 0x6c
+   AI name (med): calls cull helper only when scene object exists */
 
-void FUN_008b92e0(int param_1)
+void Scene_CullIfAvailable(int param_1)
 
 {
   int iVar1;
@@ -1605,12 +1606,13 @@ undefined4 Obj_GetChildValue(int param_1)
 
 
 
-// 008b9dd0  FUN_008b9dd0
+// 008b9dd0  Getter_LookupMapValueByHandle
 
 /* AI guess (low): Getter_LookupFieldValue - looks up object, returns field value
-   AI guess (low): Getter_LookupFieldValueB - same lookup as 008b9da0 */
+   AI guess (low): Getter_LookupFieldValueB - same lookup as 008b9da0
+   AI name (med): handle lookup then two-byte map lookup */
 
-undefined4 FUN_008b9dd0(int param_1)
+undefined4 Getter_LookupMapValueByHandle(int param_1)
 
 {
   int iVar1;
@@ -1954,7 +1956,7 @@ void Trigger_CheckAndFire(int param_1)
   piVar1 = (int *)(&DAT_011e8cf0)[uVar3 * 2];
   if (((((&DAT_011e8cf4)[uVar3 * 2] == *(int *)(param_1 + 0xf90)) && (piVar1 != (int *)0x0)) &&
       (cVar2 = (**(code **)(*piVar1 + 0x80))(), cVar2 != '\0')) &&
-     (((cVar2 = FUN_007821d0(*(undefined4 *)(in_ECX + 0x50)), cVar2 == '\0' &&
+     (((cVar2 = Query_FindNearEntryByRadius(*(undefined4 *)(in_ECX + 0x50)), cVar2 == '\0' &&
        (cVar2 = (**(code **)(*piVar1 + 0x4c))(), cVar2 != '\0')) &&
       (iVar4 = IdTable_LookupValue(), iVar4 != 0)))) {
     Find_ObjectByKey(6);
@@ -2331,12 +2333,13 @@ LAB_008bb262:
 
 
 
-// 008bb4f0  FUN_008bb4f0
+// 008bb4f0  Buf_FreeAndResetB
 
 /* AI guess (low): Class_FreeAndClearB - frees first field and zeroes three fields
-   AI guess (low): Class_FreeMemberIfSet6 - frees first field and zeroes three fields */
+   AI guess (low): Class_FreeMemberIfSet6 - frees first field and zeroes three fields
+   AI name (med): frees first field and zeroes three fields */
 
-void FUN_008bb4f0(void)
+void Buf_FreeAndResetB(void)
 
 {
   int in_ECX;
@@ -2959,12 +2962,13 @@ void Vec_ResizeRecords8(uint param_1,undefined1 param_2)
 
 
 
-// 008bbe70  FUN_008bbe70
+// 008bbe70  Wrap_CopyRecords12Bytes
 
 /* AI guess (low): Wrap_Call8BAEE0 - thin wrapper calling one routine
-   AI guess (low): Wrap_CopyRecords12B - thin wrapper over 12-byte record copy */
+   AI guess (low): Wrap_CopyRecords12B - thin wrapper over 12-byte record copy
+   AI name (high): forwards to 12-byte record copy helper */
 
-void FUN_008bbe70(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Wrap_CopyRecords12Bytes(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   Copy_Records12Bytes(param_1,param_2,param_3);
@@ -3075,7 +3079,7 @@ void Vec16_Insert(int param_1,uint param_2,undefined8 *param_3)
     }
     iVar2 = *(int *)(in_ECX + 8);
     if ((uint)(iVar2 - param_1 >> 4) < param_2) {
-      FUN_008bbe70(param_1,iVar2,param_2 * 0x10 + param_1);
+      Wrap_CopyRecords12Bytes(param_1,iVar2,param_2 * 0x10 + param_1);
       local_8 = 2;
       Vec_EmplaceIndex16(*(int *)(in_ECX + 8),param_2 - (*(int *)(in_ECX + 8) - param_1 >> 4),
                          &local_24);
@@ -3085,7 +3089,7 @@ void Vec16_Insert(int param_1,uint param_2,undefined8 *param_3)
       return;
     }
     iVar5 = iVar2 + param_2 * -0x10;
-    uVar3 = FUN_008bbe70(iVar5,iVar2,iVar2);
+    uVar3 = Wrap_CopyRecords12Bytes(iVar5,iVar2,iVar2);
     *(undefined4 *)(in_ECX + 8) = uVar3;
     Array_CopyBackward10(param_1,iVar5,iVar2);
     Array_CopyVec3Pairs(param_1,param_2 * 0x10 + param_1,&local_24);
@@ -4449,7 +4453,8 @@ void Obj_DeletingDestructorB(byte param_1)
 // 008bd9d0  FUN_008bd9d0
 
 /* AI guess (low): Unk_BuildContactSet - large body truncated, builds contact set
-   AI guess (low): Contact_BuildSet - builds contact set, large body truncated */
+   AI guess (low): Contact_BuildSet - builds contact set, large body truncated
+   AI guess (low): Contact_BuildSet - builds contact set, body truncated */
 
 void FUN_008bd9d0(void)
 
@@ -6695,7 +6700,8 @@ void sr::MeleeComboHolder::vf02(int *param_1,int param_2)
 // 008c0ad0  FUN_008c0ad0
 
 /* AI guess (low): Unk_ProcessFour - Four helper calls, no clear purpose
-   AI guess (low): Obj_ProcessStateTransition - four helper calls, purpose unclear */
+   AI guess (low): Obj_ProcessStateTransition - four helper calls, purpose unclear
+   AI guess (low): Obj_ApplyPendingAction - state check then handle lookup and instance action */
 
 void FUN_008c0ad0(void)
 
@@ -6723,12 +6729,13 @@ void FUN_008c0ad0(void)
 
 
 
-// 008c0b20  FUN_008c0b20
+// 008c0b20  Class_UpdateFlagsOnThreshold
 
 /* AI guess (low): Wrap_Call_008c0ad0 - Thin wrapper around one helper
-   AI guess (low): Class_UpdateFlagsOnThreshold - checks threshold then toggles flags, truncated */
+   AI guess (low): Class_UpdateFlagsOnThreshold - checks threshold then toggles flags, truncated
+   AI name (med): compares threshold then toggles flags, calls 008c0ad0 */
 
-void FUN_008c0b20(void)
+void Class_UpdateFlagsOnThreshold(void)
 
 {
   float fVar1;
@@ -7047,7 +7054,7 @@ LAB_008c1132:
     }
     else {
       (**(code **)(*in_ECX + 0x38))();
-      FUN_008c0b20(param_1);
+      Class_UpdateFlagsOnThreshold(param_1);
     }
     if (0 < in_ECX[7]) {
       piVar3 = in_ECX + 2;
@@ -7175,7 +7182,7 @@ uint Input_IsReservedKey(void)
   int iVar2;
   uint uVar3;
   
-  iVar1 = FUN_004af700();
+  iVar1 = Wrap_VCall74NullGuard();
   iVar2 = Obj_GetActiveIndex();
   uVar3 = Obj_GetNestedField34();
   if (((((iVar1 == -1) && (iVar2 == -1)) || (uVar3 == 0x13)) ||
@@ -7229,7 +7236,7 @@ undefined4 Check_IsModeCodePair(void)
   int iVar1;
   int iVar2;
   
-  iVar1 = FUN_004af700();
+  iVar1 = Wrap_VCall74NullGuard();
   iVar2 = Obj_GetActiveIndex();
   if (((((iVar1 == 0x18) || (iVar1 == 0x19)) || (iVar1 == 10)) ||
       ((iVar1 == 0xb || (iVar2 == 0x18)))) || ((iVar2 == 0x19 || ((iVar2 == 10 || (iVar2 == 0xb)))))
@@ -7251,7 +7258,7 @@ bool Class_IsStateSeven(void)
 {
   int iVar1;
   
-  iVar1 = FUN_004af700();
+  iVar1 = Wrap_VCall74NullGuard();
   Obj_GetActiveIndex();
   return iVar1 == 7;
 }
@@ -7284,7 +7291,7 @@ bool Anim_IsAirOrSpecialState(void)
   int in_ECX;
   
   if (*(int *)(in_ECX + 100) == 0) {
-    iVar1 = FUN_004af700();
+    iVar1 = Wrap_VCall74NullGuard();
     if (iVar1 - 0xdU < 2) {
       return true;
     }
@@ -10195,7 +10202,7 @@ void Anim_ForwardStateEngine(undefined4 param_1)
 {
   undefined4 uVar1;
   
-  uVar1 = FUN_004af700();
+  uVar1 = Wrap_VCall74NullGuard();
   Anim::AnimStateEngine::vf1C(param_1,uVar1);
   return;
 }
@@ -10211,7 +10218,7 @@ void Anim_UpdateStateEngine(undefined4 param_1)
 {
   int iVar1;
   
-  iVar1 = FUN_004af700();
+  iVar1 = Wrap_VCall74NullGuard();
   if (iVar1 == -1) {
     Obj_GetActiveIndex();
   }
@@ -10715,9 +10722,9 @@ undefined4 sr::srBipedAnimStateEngine::vf26(undefined4 param_1)
     return 0;
   }
   cVar1 = (**(code **)(*in_ECX + 0x94))();
-  iVar2 = FUN_004af700();
+  iVar2 = Wrap_VCall74NullGuard();
   if ((((in_ECX[0x15] == -1) || (in_ECX[0x15] == -2)) && (in_ECX[0x19] == 0)) && (cVar1 != '\0')) {
-    iVar3 = FUN_004af700();
+    iVar3 = Wrap_VCall74NullGuard();
     if (0x16 < iVar3) {
       *(undefined1 *)(in_ECX + 0x1d) = 1;
     }
@@ -11422,12 +11429,13 @@ void sr::BipedFacialExpression::vf02(int *param_1,int param_2)
 
 
 
-// 008c6ed0  FUN_008c6ed0
+// 008c6ed0  Buf_FreeAndResetC
 
 /* AI guess (low): Class_FreeAndClearC - frees first field and zeroes three fields
-   AI guess (low): Class_FreeMemberIfSet7 - frees first field and zeroes three fields */
+   AI guess (low): Class_FreeMemberIfSet7 - frees first field and zeroes three fields
+   AI name (med): frees first field and zeroes three fields */
 
-void FUN_008c6ed0(void)
+void Buf_FreeAndResetC(void)
 
 {
   int in_ECX;
@@ -14641,7 +14649,9 @@ void std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 
 // 008cbd90  FUN_008cbd90
 
 /* AI guess (low): Class_InitAlloc_008cbd90 - Allocation constructor, no other clues
-   AI guess (low): Class_InitAllocMember - allocation constructor stores member, zeroes next */
+   AI guess (low): Class_InitAllocMember - allocation constructor stores member, zeroes next
+   AI guess (low): Class_InitAllocMember - allocation constructor stores member, zeroes next field
+    */
 
 void FUN_008cbd90(void)
 
@@ -15947,13 +15957,14 @@ void sr::Device::vf02(int *param_1,int param_2)
 
 
 
-// 008ce330  FUN_008ce330
+// 008ce330  Serial_WriteVectorBlock
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* AI guess (low): Serial_WriteVectorBlock - calls vtable writes for params, body cut
-   AI guess (low): Serial_WriteVectorBlock - calls vtable writes for parameters, body cut */
+   AI guess (low): Serial_WriteVectorBlock - calls vtable writes for parameters, body cut
+   AI name (med): writes state header and vector fields via vtable */
 
-void FUN_008ce330(int *param_1,undefined4 param_2)
+void Serial_WriteVectorBlock(int *param_1,undefined4 param_2)
 
 {
   undefined1 *puStack_98;
@@ -16330,12 +16341,13 @@ void Thunk_PoolReleaseNodes(void)
 
 
 
-// 008cf150  FUN_008cf150
+// 008cf150  Wrap_WriteBits32
 
 /* AI guess (low): Wrap_WriteWithFlag20 - forwards to write helper with constant 0x20
-   AI guess (low): Wrap_WriteBits32B - forwards to bitstream write of 32 bits */
+   AI guess (low): Wrap_WriteBits32B - forwards to bitstream write of 32 bits
+   AI name (high): forwards to bitstream write of 32 bits */
 
-void FUN_008cf150(undefined4 param_1,undefined4 param_2)
+void Wrap_WriteBits32(undefined4 param_1,undefined4 param_2)
 
 {
   Bitstream_WriteBits(&param_2,0x20);
@@ -16344,12 +16356,13 @@ void FUN_008cf150(undefined4 param_1,undefined4 param_2)
 
 
 
-// 008cf170  FUN_008cf170
+// 008cf170  Bitstream_ReadU32Checked
 
 /* AI guess (low): Unk_AllocWithDefault0x20 - Calls helper with 0x20 and stores result
-   AI guess (low): Bitstream_ReadU32CheckedB - reads 32 bits via checked helper, same as 00881570 */
+   AI guess (low): Bitstream_ReadU32CheckedB - reads 32 bits via checked helper, same as 00881570
+   AI name (high): reads 32 bits via checked bitstream helper */
 
-void FUN_008cf170(undefined4 param_1,undefined4 *param_2)
+void Bitstream_ReadU32Checked(undefined4 param_1,undefined4 *param_2)
 
 {
   undefined4 local_4;

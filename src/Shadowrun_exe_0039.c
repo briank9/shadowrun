@@ -98,7 +98,7 @@ void sr::Minion::vf2F(float *param_1,undefined4 param_2)
       fVar4 = SQRT(fVar1 * fVar1 + fVar2 * fVar2 + fVar3 * fVar3);
       fVar5 = 1.0 / fVar4;
       Bounds_ResetMinMax();
-      FUN_00594c20(&local_7c,4,local_4c,1,0);
+      Obj_SearchRankIfValid(&local_7c,4,local_4c,1,0);
       local_98 = fVar4;
       for (iVar8 = 10;
           (((local_48 == -1 || (cVar7 = FUN_00594be0(local_4c,0xff3,&DAT_01279e9c), cVar7 == '\0'))
@@ -110,17 +110,17 @@ void sr::Minion::vf2F(float *param_1,undefined4 param_2)
         local_78 = fVar2 * fVar5 * fVar6 + param_1[1];
         local_74 = fVar3 * fVar5 * fVar6 + param_1[2];
         Bounds_ResetMinMax();
-        cVar7 = FUN_00595d60(&local_7c,4,auStack_20,0,1);
+        cVar7 = Obj_SlotClaimIfValid(&local_7c,4,auStack_20,0,1);
         if (cVar7 == '\0') {
           if (iStack_1c != -1) {
-            FUN_00595d60(auStack_c,4,auStack_20,0,1);
+            Obj_SlotClaimIfValid(auStack_c,4,auStack_20,0,1);
             goto LAB_0087a115;
           }
         }
         else {
 LAB_0087a115:
           if (iStack_1c != -1) {
-            FUN_00594c20(auStack_c,4,local_4c,1,0);
+            Obj_SearchRankIfValid(auStack_c,4,local_4c,1,0);
           }
         }
       }
@@ -760,8 +760,8 @@ LAB_0087afb5:
       Bounds_ResetMinMax();
       fStack_c0 = fStack_c0 + 1.0;
       Event_DispatchIfListening(&fStack_c4,auStack_4c,4);
-      if ((iStack_48 != -1) && (cVar2 = FUN_00594b50(auStack_4c), cVar2 != '\0')) {
-        FUN_00594c00(auStack_4c,auStack_4c,1,1);
+      if ((iStack_48 != -1) && (cVar2 = Wrap_CullTestCandidateScore(auStack_4c), cVar2 != '\0')) {
+        Wrap_SlotTryClaimCell(auStack_4c,auStack_4c,1,1);
         fStack_c4 = fStack_38;
         fStack_c0 = fStack_34;
         fStack_bc = fStack_30;
@@ -1551,12 +1551,13 @@ void sr::Minion::vf17(float param_1)
 
 
 
-// 0087c400  FUN_0087c400
+// 0087c400  List_ResetAndCopyRange
 
 /* AI guess (low): Obj_ForwardToSubsystem - calls helper then forwards to subsystem with arguments
-   AI guess (low): List_ResetThenInsertAlt - same body as 0087c2f0 reset-and-insert */
+   AI guess (low): List_ResetThenInsertAlt - same body as 0087c2f0 reset-and-insert
+   AI name (med): clears list then copies range into it */
 
-void FUN_0087c400(undefined4 param_1,undefined4 param_2)
+void List_ResetAndCopyRange(undefined4 param_1,undefined4 param_2)
 
 {
   int in_ECX;
@@ -1945,7 +1946,8 @@ void Obj_ChangeLinkedTarget(int param_1)
 // 0087cd20  FUN_0087cd20
 
 /* AI guess (low): Wrap_CallAfterLookup - calls FUN_004ea990 in both branches of lookup
-   AI guess (low): Wrap_DecodeFieldAfterLookup - both lookup branches call the same decode helper */
+   AI guess (low): Wrap_DecodeFieldAfterLookup - both lookup branches call the same decode helper
+   AI guess (low): Wrap_DecodeFieldByHandleA - both lookup branches call same decode helper */
 
 void FUN_0087cd20(void)
 
@@ -2116,12 +2118,13 @@ void sr::Ghost::vf1F(void)
 
 
 
-// 0087d020  FUN_0087d020
+// 0087d020  Entry_GetXorFieldValue
 
 /* AI guess (low): Unk_BitCount_0087d020 - Counts bits from masked fields
-   AI guess (low): Entry_GetXorFieldValue - XOR of two masked entry fields, no strings */
+   AI guess (low): Entry_GetXorFieldValue - XOR of two masked entry fields, no strings
+   AI name (med): XOR-select of two masked entry fields via handle */
 
-float10 FUN_0087d020(void)
+float10 Entry_GetXorFieldValue(void)
 
 {
   uint uVar1;
@@ -3091,7 +3094,7 @@ void List_ForEachCallback(undefined4 param_1,undefined4 param_2)
   
   Iter_InitRange(local_c);
   for (; local_8 != local_4; local_8 = local_8 + 4) {
-    FUN_00982c30(in_ECX,param_1,param_2);
+    Obj_SetSlotRangeAndFlags(in_ECX,param_1,param_2);
   }
   return;
 }
@@ -3113,7 +3116,7 @@ void List_ForEachCallItems(void)
   
   Iter_InitRange(local_c);
   for (; local_8 != local_4; local_8 = local_8 + 4) {
-    FUN_00982500(in_ECX);
+    Wrap_SetBitForObjectA(in_ECX);
   }
   return;
 }
@@ -3155,7 +3158,7 @@ void Iter_ForEachCall(void)
   
   Iter_InitRange(local_c);
   for (; local_8 != local_4; local_8 = local_8 + 4) {
-    FUN_00982540(in_ECX,*(undefined1 *)(in_ECX + 0xb8));
+    Obj_InitAndSetupSlots(in_ECX,*(undefined1 *)(in_ECX + 0xb8));
   }
   return;
 }
@@ -4802,12 +4805,13 @@ void sr::Reflexes::vf2D(char param_1)
 
 
 
-// 00880dc0  FUN_00880dc0
+// 00880dc0  Entry_GetXorFieldValueRaw
 
 /* AI guess (low): Table_GetMaskedValue - table lookup, returns xor-select of two fields
-   AI guess (low): Entry_GetXorFieldValueB - XOR-select of two entry fields, same as 0087d020 */
+   AI guess (low): Entry_GetXorFieldValueB - XOR-select of two entry fields, same as 0087d020
+   AI name (med): same XOR-select as 0087d020 without float conversion */
 
-uint FUN_00880dc0(void)
+uint Entry_GetXorFieldValueRaw(void)
 
 {
   uint uVar1;
@@ -6703,12 +6707,13 @@ void Obj_SetIdDerivedField(int param_1)
 
 
 
-// 00883870  FUN_00883870
+// 00883870  Wrap_TreeIterIncrementA
 
 /* AI guess (low): Wrap_ForwardStep - forwards to FUN_00882e90
-   AI guess (low): Wrap_TreeIterIncrementB - same forwarding as 008833c0 */
+   AI guess (low): Wrap_TreeIterIncrementB - same forwarding as 008833c0
+   AI name (high): forwards directly to Tree_IterIncrement */
 
-void FUN_00883870(void)
+void Wrap_TreeIterIncrementA(void)
 
 {
   Tree_IterIncrement();
@@ -6717,12 +6722,13 @@ void FUN_00883870(void)
 
 
 
-// 008838f0  FUN_008838f0
+// 008838f0  Wrap_TreeIterDecrementA
 
 /* AI guess (low): Wrap_Unk00882f30 - Tiny wrapper around unnamed helper
-   AI guess (low): Wrap_TreeIterDecrementB - same forwarding as 00883410 */
+   AI guess (low): Wrap_TreeIterDecrementB - same forwarding as 00883410
+   AI name (high): forwards directly to Tree_DecrementIterator */
 
-void FUN_008838f0(void)
+void Wrap_TreeIterDecrementA(void)
 
 {
   Tree_DecrementIterator();
@@ -6784,19 +6790,20 @@ void Node_UpdateWorldTransform(void)
       return;
     }
     Matrix_CopyTransform(local_50,in_ECX + 0x40);
-    FUN_00aaeae0(local_50);
+    Obj_ApplyHalfScaleTransform(local_50);
   }
   return;
 }
 
 
 
-// 00883b80  FUN_00883b80
+// 00883b80  Wrap_TreeIterIncrementB
 
 /* AI guess (low): Wrap_Unk_00882e90 - single call wrapper
-   AI guess (low): Wrap_TreeIterIncrementC - same forwarding as 008833c0 */
+   AI guess (low): Wrap_TreeIterIncrementC - same forwarding as 008833c0
+   AI name (high): forwards directly to Tree_IterIncrement */
 
-void FUN_00883b80(void)
+void Wrap_TreeIterIncrementB(void)
 
 {
   Tree_IterIncrement();
@@ -8473,13 +8480,14 @@ void sr::SegmentSet::vf18(void)
 
 
 
-// 00885d70  FUN_00885d70
+// 00885d70  Vtx_WriteHalfFloatVertex
 
 /* AI guess (low): Unk_Leaf_00885d70 - Large leaf, no callees or strings
    AI guess (low): Vtx_WriteHalfFloatVertex - fills vertex slots with half-float conversions,
-   indexed table */
+   indexed table
+   AI name (med): converts floats to half-float vertex slots via D3DX */
 
-void FUN_00885d70(int param_1)
+void Vtx_WriteHalfFloatVertex(int param_1)
 
 {
   int iVar1;
@@ -9035,7 +9043,7 @@ LAB_00886a7d:
   }
   iVar3 = 0;
   do {
-    FUN_00885d70(iVar3);
+    Vtx_WriteHalfFloatVertex(iVar3);
     iVar3 = iVar3 + 1;
   } while (iVar3 < 15000);
   if (*(int *)(in_ECX + 0xfc) == 0x9c4) {
@@ -9984,7 +9992,8 @@ void Class_SetHoldTimer(float param_1)
 // 00887a70  FUN_00887a70
 
 /* AI guess (low): Unk_Leaf_00887a70 - Small leaf, no callees or strings
-   AI guess (low): Obj_SetField408 - stores parameter at offset 0x408, no callees */
+   AI guess (low): Obj_SetField408 - stores parameter at offset 0x408, no callees
+   AI guess (low): Obj_SetField0x408 - stores parameter at offset 0x408, no callees */
 
 void FUN_00887a70(undefined4 param_1)
 
@@ -11108,12 +11117,13 @@ void Tree_UnlinkAndInsertNode_008892c0(int *param_1)
 
 
 
-// 008893d0  FUN_008893d0
+// 008893d0  Wrap_TreeIterDecrementB
 
 /* AI guess (low): Wrap_Unk_888240 - calls one unnamed function
-   AI guess (low): Wrap_TreeIterDecrementC - single forward call to iterator decrement helper */
+   AI guess (low): Wrap_TreeIterDecrementC - single forward call to iterator decrement helper
+   AI name (high): forwards directly to Tree_IteratorDecrement */
 
-void FUN_008893d0(void)
+void Wrap_TreeIterDecrementB(void)
 
 {
   Tree_IteratorDecrement();
@@ -11429,7 +11439,7 @@ void sr::Weapon::vf28(void)
 
 /* AI guess (low): Class_ConditionalCall - calls helper on both branches of a compare
    AI guess (low): Wrap_DecodeFieldAfterLookupB - both lookup branches call the same decode helper
-    */
+   AI guess (low): Wrap_DecodeFieldByHandleB - both lookup branches call same decode helper */
 
 void FUN_008899f0(void)
 
@@ -12558,12 +12568,13 @@ void Geom_ApplyOffsetClamp(float *param_1,float *param_2)
 
 
 
-// 0088d5b0  FUN_0088d5b0
+// 0088d5b0  Wrap_Lerp_Vec2PairZero
 
 /* AI guess (low): Wrap_CallWithZeroLocal - Calls helper with zeroed local argument
-   AI guess (low): Wrap_Vec2PairZeroLocal - calls helper with zeroed local argument */
+   AI guess (low): Wrap_Vec2PairZeroLocal - calls helper with zeroed local argument
+   AI name (med): calls Lerp_Vec2Pair with zeroed local argument */
 
-void FUN_0088d5b0(undefined4 param_1,undefined4 param_2)
+void Wrap_Lerp_Vec2PairZero(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 local_4;
@@ -13408,12 +13419,13 @@ void Log_BipedWeaponSlotMismatch(undefined4 param_1,int param_2,int param_3,char
 
 
 
-// 0088e610  FUN_0088e610
+// 0088e610  Obj_ProcessFloatSetEvent
 
 /* AI guess (low): Unk_ProcessFloatSet - Float set on global DAT_01277b08
-   AI guess (low): Obj_ProcessFloatSetEvent - float set handling on global DAT_01277b08 pair */
+   AI guess (low): Obj_ProcessFloatSetEvent - float set handling on global DAT_01277b08 pair
+   AI name (med): float set handling against global pair, indexed lookup */
 
-void FUN_0088e610(float *param_1)
+void Obj_ProcessFloatSetEvent(float *param_1)
 
 {
   float fVar1;
@@ -13636,12 +13648,13 @@ void FUN_0088e610(float *param_1)
 
 
 
-// 0088eb60  FUN_0088eb60
+// 0088eb60  Obj_ProcessFloatSetEventB
 
 /* AI guess (low): Unk_FloatRange_0088eb60 - Float range/timeline update
-   AI guess (low): Obj_ProcessFloatSetEventB - near copy of 0088e610 with different offsets */
+   AI guess (low): Obj_ProcessFloatSetEventB - near copy of 0088e610 with different offsets
+   AI name (med): near copy of 0088e610 with different offsets */
 
-void FUN_0088eb60(float *param_1)
+void Obj_ProcessFloatSetEventB(float *param_1)
 
 {
   float fVar1;
@@ -15916,7 +15929,8 @@ void Entity_UpdateLinkedRefs(int param_1)
 // 00892090  FUN_00892090
 
 /* AI guess (low): Unk_HandleThenCall00863070 - checks handle, calls helper with zeros
-   AI guess (low): Handle_CallHelperZeroArgs - checks handle, calls helper with zero arguments */
+   AI guess (low): Handle_CallHelperZeroArgs - checks handle, calls helper with zero arguments
+   AI guess (low): Handle_SetMaskedFlagsZero - handle check then Obj_SetMaskedFlags with zeros */
 
 void FUN_00892090(void)
 
@@ -18970,12 +18984,13 @@ void Vec_FreeAndClearC(void)
 
 
 
-// 008976b0  FUN_008976b0
+// 008976b0  Buf_FreeAndResetA
 
 /* AI guess (low): Check_FatalOnNull_008976b0 - Calls no-return helper on failure
-   AI guess (low): Buf_FreeAndResetB - same free-and-zero body as 00895860 */
+   AI guess (low): Buf_FreeAndResetB - same free-and-zero body as 00895860
+   AI name (med): frees buffer via Mem_FreeOrRelease and zeroes fields */
 
-void FUN_008976b0(void)
+void Buf_FreeAndResetA(void)
 
 {
   int in_ECX;
@@ -19459,7 +19474,7 @@ void Motion_UpdateLargeState(undefined4 param_1,int *param_2,char param_3)
   local_67c4 = 0;
   local_14 = 1;
   local_67ec = in_ECX;
-  FUN_00943210(&local_67a8,local_67d0,in_ECX + 0x4b8,in_ECX + 0x4cc);
+  Physics_ProbeBodyPairs(&local_67a8,local_67d0,in_ECX + 0x4b8,in_ECX + 0x4cc);
   uVar6 = uStack_680c;
   local_67e0 = 3;
   uStack_680c = uStack_680c & 0xffffff;
@@ -20271,7 +20286,7 @@ undefined4 Obj_InitWithCheck(void)
   local_3c = 0;
   local_38 = 0;
   local_4._0_1_ = 3;
-  FUN_00943210(local_54,local_44,local_20,local_34);
+  Physics_ProbeBodyPairs(local_54,local_44,local_20,local_34);
   puVar2 = local_4c;
   if ((local_50 == (uint *)0x0) || (puVar1 = local_50, (int)local_4c - (int)local_50 >> 2 == 0)) {
     if (local_40 != 0) {

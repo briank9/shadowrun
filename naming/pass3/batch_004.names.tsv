@@ -1,0 +1,301 @@
+address	name	confidence	reason
+009fd1f0	Filter_ProcessFloatBlocks	low	large float block math with many locals, body cut
+00a014d0	Filter_ProcessBlocksMode8	low	float transform over arrays, mode 8 handler
+00a06610	Obj_SetVtableStub	med	sets vtable then calls no-op stub
+00a07020	Filter_ComputeBlockOffsets	med	computes block offsets in 0x400-byte steps
+00a08a00	Filter_CountBlockBits	med	loops block masks counting 0x20-bit groups
+00a0a500	Mix_ProcessBlockMix	low	blocked float loop over mix buffers and counters
+00a0c180	Skin_BlendTransforms	low	blends bone transforms per vertex, body cut
+00a0e810	Class_ResetDefaults	med	resets vtable and clears many fields to defaults
+00a0e989	Obj_SetDefaultsOrForward	low	sets defaults on flag, else forwards to virtual
+00a0f320	Curve_ComputeScrollLimits	med	power and clamp of scroll positions, derives ratio
+00a102a0	Curve_ComputeEnvelopeParams	low	pow-based envelope from two curve sources
+00a115b0	Anim_ExpSmoothingUpdate	med	exp2 smoothing with rate constant, updates state
+00a123b0	Curve_UpdatePowerInterp	low	power curve interpolation with fade ramp
+00a127a0	Factory_CreateCritSecObject	med	allocates 0x34-byte object then initializes fields
+00a129d9	Unk_Func_00a129d9	low	decompile failed, no body available
+00a24687	Unk_Func_00a24687	low	decompile failed, no body available
+00a3d7a0	Geom_ProcessTriangles	low	long geometry body, no named callees
+00a43420	Skel_UpdateFlaggedBones	med	updates bone transforms from flagged entries
+00a436f0	Anim_ApplyBonePoseBlend	med	blends bone transforms from quaternion weights
+00a43a20	Anim_CopyBoneSet	med	copies per-bone transform data where flag set
+00a43cf0	Skel_InitStateArray	med	fills state array with 2 and sets flags
+00a44390	Skel_GetPoseMemberPtr	med	runs pose update then returns member pointer
+00a443b0	Skel_UpdateBoneChain	med	walks bone table updating 0x30-byte transforms
+00a449c0	Graph_UpdateNodeRelations	low	updates node links and flags over index range
+00a44e50	Geom_CountBitFieldsPerNode	low	parses ushort flag array into per-field counts
+00a44ef0	Geom_ComputeBitStats	low	counts flag bit patterns, calls field counter
+00a459e0	Audio_ProcessSourceBlock	low	large float block processing, source s.cpp
+00a47110	Mat_BuildBatchArrays	low	resizes arrays and fills four-wide float rows
+00a47c20	Anim_CopyActiveSlots	med	copies flagged four-float slots between arrays
+00a482c0	Ragdoll_UpdateBoneTransforms	low	per-bone transform update with quaternion helpers
+00a48500	Anim_ComputeSkinTransforms	med	computes bone transforms from weighted matrices
+00a487d0	Anim_ComputeBlendedPoses	low	quaternion blend math over pose array
+00a48a00	Anim_ComputeBoneTransforms	low	loops computing transform per bone
+00a48c60	Skin_TransformQuatBlend	low	quaternion-style deformation of vertex entries
+00a490b0	Chain_HasLinkOrEnd	low	walks index chain until target or end
+00a49bd0	Pool_BatchRelease	low	pulls up to four nodes, calls virtual slot 8
+00a4b3e0	Ref_SwapChainHead	low	releases previous chain head, stores new head
+00a4c480	Table_SumChainCounts	med	sums counts along chain nodes
+00a4c4a0	Table_EntryAtOffset	med	walks chain summing offsets to locate entry
+00a4c5e0	Table_DispatchPartitionEntry	low	computes partition index, calls vtable slot 0xc
+00a4d300	Hash_RebuildWithRehash	med	rehashes entries using golden-ratio constant 0x9e3779b1
+00a50140	Type_ComputeSizeRecursive	med	recursive type size with special-case type codes
+00a502a0	Type_GetCode	med	maps type byte to code with special cases
+00a554b0	Quat_MulAxisTable	low	quaternion product with axis table, normalizes result
+00a55800	Vec_NormalizeTransformed	low	vector from table coefficients, normalized
+00a615b0	Color_UnpackSwizzle	low	bit-shuffles packed color words into float fields
+00a622f0	Mesh_BuildNeighborIndexTable	med	computes index offsets, fills neighbor index table
+00a71070	Collide_ComputeSixteenBitMask	med	segment test then three five-bit mask updates
+00a78a10	Xform_TransformPointPairs	low	matrix transform of point pairs using 4x4 values
+00a78ca0	Xform_TransformPointPairsB	low	large matrix transform with pointer params
+00a7a390	Xform_TransformPointPairsC	low	float transform on two inputs, pair outputs
+00a7b1d0	Math_TransformPointsByMatrix	low	transforms point set by matrix, body truncated
+00a7df90	Collision_SweepHullHit	low	computes hull hit with helper, returns flag
+00a7e9d0	Collision_SweepHullHitB	low	hull hit computation variant, returns flag
+00a7f3e0	Mat_TransformAabbClosestPoint	low	transforms bounds by matrix, closest point on segment
+00a803a0	Skin_ComputeJointPose	low	matrix products over skin joints, closest point step
+00a818a0	Obj_InitFromMatricesAndSums	med	copies two matrices and derived sums into fields
+00a82560	Geom_ComputeTransformedOffset	low	copies vectors and computes dot-product offsets
+00a82800	Skeleton_ApplyMatrixChain	low	chains transform matrices over bone list
+00a8e0a0	Obj_InitWithTempCall	low	calls helper then virtual slot 0x18 with temp
+00a8ea10	Xform_LargeComputeB	low	large computation with pointer params, body cut
+00a94ca0	Table_ContainsTwoCharKey	med	loops entries comparing two-character key
+00a94d60	Array_RemoveSlotSwapLast	med	copies last slot into removed index, decrements count
+00a999b0	Obj_GetOffsetPlusField	low	returns helper offset plus ushort field
+00a9fce0	Iter_FindMatchingString	med	string compare loop over iterator, stores bool result
+00aa0ba0	Obj_ClearCountIfFlag	low	reads flag via helper, zeroes count when set
+00aa2870	Math_AbsArrayMedian	low	absolute values into temp array, body truncated
+00aa4330	Stream_WriteValueVtbl	low	vtable-driven write sequence with conditional calls
+00aa44e0	Thunk_CallAc7020	med	forwards to helper with no arguments
+00aa7fc0	Phys_QueryWithTempArena	med	allocates temp arrays from TLS arena, recurses
+00aa9f00	Havok_ProcessCollisionBatch	med	processes collision entry arrays and children
+00aaeae0	Obj_ApplyHalfScaleTransform	med	transform helper called with half scale factor
+00abdbd0	Obj_UpdateSlotsFromParent	low	loops two slots, updates from parent, calls helper
+00ac7020	Obj_ZeroField0xFC	med	zeroes single field at offset 0xFC
+00acf250	Phys_SortContactsByAxis	low	pointer array sort via TLS scratch, truncated
+00ad43a0	Skin_BuildBoneRecords	low	builds bone records via TLS buffers, body truncated
+00ad60d0	Anim_BlendPoseLarge	low	large byte and float blend routine, body cut
+00ad7d80	Collision_BlendBodyPose	low	large float blend math, body truncated
+00adf2f0	Render_BuildDrawListEntry	med	fills draw entry from object and material pair
+00ae1060	Bounds_ComputeLocalExtents	low	large float loop over local buffers, body truncated
+00ae29b0	Obj_GetField0xE8	med	returns dword at offset 0xE8
+00ae6be0	Math_ComputeEnvelopeStep	low	float envelope math via helper transform
+00ae8890	Math_TransformVertexBatchA	low	fixed-point 2^24 vertex batch transform, truncated
+00ae8ce0	Math_TransformVertexBatchB	low	near-copy of batch transform, fixed-point scale
+00aea4c0	Obj_ProcessGeometry	low	inlined geometry processing, source e.inl
+00aeb6e0	Math_InlineTransformBlock	low	inline math block from e.inl, body cut
+00aecba0	Math_LargeSolver	low	large float solver with local arrays, body cut
+00aedbb0	Solver_RunSteps	low	large inlined solver with local work arrays
+00aeec00	Skel_PackTransformsFloat	low	packs transform rows into float blocks with scale
+00aef040	Grid_BuildFromBoxes	low	fills float grid table from boxes, body cut
+00af0870	Edge_ProcessSegments	low	large routine, source e.cpp, no clear API
+00af3680	Physics_BuildSweep	low	large sweep math, body truncated
+00af6b00	Collision_SolveSweepPairs	low	float routine over pair arrays, truncated
+00af7e00	Physics_ProcessTriangleSet	low	triangle-set routine with stack buffers
+00af9fa0	Geom_SegmentPairDistance	low	float vector math on two segments
+00afb2e0	Collision_SolveSweepPairsB	low	float routine over parameter pairs, truncated
+00afe920	Math_EvalCurveLoop	low	float curve evaluation loop, truncated
+00b07ea0	Physics_MeshPairCollide	low	large mesh pair math, body truncated
+00b09360	Unk_ShiftStateBlocks	low	large float routine shifting state blocks, body cut
+00b0b5a0	Solver_StepStateMachine	low	switch state machine with float ops, body cut
+00b0c840	Geom_ComputeTriangleFrame	low	builds triangle edge vectors and frame, truncated
+00b0cca0	Collision_SolveTetraContact	low	tetrahedron cross products and contact weights
+00b0d7c0	Collide_ProcessPrimitiveSwitch	low	switch on primitive type, distance test, outputs
+00b0eb80	Script_ExecuteOpcodeSwitch	low	dispatches byte opcodes through large switch
+00b113b0	Physics_ComputeBodyDeltas	low	per-body delta vectors computed from scales
+00b114a0	Math_DotAndLengthPair	low	two dot products with sqrt-scaled outputs
+00b115d0	Phys_ComputeEdgeSeparation	low	float math on two transform sets, returns separation
+00b117e0	Geom_ComputeSignedVolume	low	signed distance-like value from vector inputs
+00b11a30	Physics_BuildCollisionGroup	low	collision group build via helper calls
+00b11cd0	Anim_ComputeLocalTransform	low	transforms point through matrices and bone offsets
+00b12170	Phys_SolveIslandStep	low	iterative solver step over contacts
+00b12630	Geom_ComputeTransformParams	low	many float inputs, computes transform parameters
+00b13700	Math_LargeTransform	low	large float transform with stack buffers
+00b15a80	Unk_CopyFloatsWithFlags	low	float array copy controlled by byte flags
+00b16ee0	Phys_ProcessCollisionPair	low	collision pair processed via Havok helper calls
+00b17dd0	Phys_DispatchContactPair	low	dispatches pair by type code, body cut
+00b18320	Ctrl_RemoveEntryAndDispatch	low	dispatches by type code, removes entry from table
+00b18550	Physics_DispatchConstraintType	low	switch on constraint type and dispatch
+00b192b0	Array_PushDword	med	appends dword, grows buffer when full
+00b1dd30	Array_AllocNextSlot12	med	grows if full, returns next 12-byte slot
+00b1e8e0	Phys_SampleCollidingBodies	low	stack buffer and TLS allocator for body collision tests
+00b265f0	Broadphase_CollectBitPairs	med	walks bitmask and appends matching pair records
+00b26730	Mask_UpdateEntryList	med	walks bitmask entries updating index lists
+00b26970	Broadphase_CollectBitmaskPairs	med	collects matching pairs from four-bit masks
+00b26bb0	Broadphase_BuildCellMask	low	cell bounds built using per-thread scratch memory
+00b29100	Edge_FindClosestPair	low	scans pairs for closest points, NAN sentinels
+00b29770	Physics_FindBestSupportPair	low	searches best point pair, dot threshold 0.9
+00b2ae90	Geom_ClipPolygonPair	low	polygon pair computation with helper calls
+00b2b6d0	Geom_HullExtremeWalk	med	walks hull neighbours by dot product
+00b2c7a0	Physics_PairCandidates	low	candidate pair list building, body truncated
+00b2ca40	Geom_BuildPlaneSetPairs	low	plane pairs built with thread-local scratch storage
+00b2dd10	Math_SolveFactorSystem	low	square root and loop-based linear solve
+00b2e2f0	Physics_ResolveContactPairs	low	contact pair loop with epsilon checks
+00b2eb10	Geom_SampleCurveOrWeights	low	samples curve data with weight computations
+00b2fd10	Array_CopyRemapIndices	low	copies array elements with helper index remap
+00b2fed0	Geom_BuildTempAndRelease	low	builds temporary state then frees TLS scratch
+00b30100	Pair_BuildTlsWorkBuffers	low	TLS work buffers and helpers, large body
+00b30700	Physics_ProcessPairContact	low	pair processing with tolerance and contact helper
+00b30850	Graph_FloodMarkState	med	flood traversal marking node states
+00b309d0	Graph_MarkVisitedEntries	low	marks and walks entry graph, updates visit flags
+00b30d50	Entries_ScoreMatchingWeights	low	loops entries scoring with helper weights, sorts
+00b30fc0	Serialize_ComplexBuffers	low	large buffer serializer with many local arrays
+00b31bf0	Physics_SolveZeroRowSet	low	collects zero rows and applies solver step
+00b32220	Filter_BuildCoefTable	low	entry table filled from constant float coefficients
+00b33e60	Math_ComputeSqrtRange	low	computes sqrt over a range of points
+00b34720	Vm_RunOpcodeLoop	low	interprets opcode bytes in dispatch loop
+00b35180	Unk_InitSceneQuery	low	initializes query object, calls helper, body cut
+00b353f0	Stream_DecodeOpStream	low	switch decoder over packed opcode stream, source e.cpp
+00b360b0	Spatial_InitGridBounds	med	initializes bounds and fixed-point scale tables
+00b37ab0	Xform_CopyCandidateSet	low	copies four matrices, tests candidates over tries
+00b37d10	Geom_ComputeSignedDistance	low	signed plane distance between vectors
+00b37e20	Geom_ProjectPointOnBounds	low	projects point onto bounds using sqrt
+00b38340	Thunk_CheckDistanceAndPush	low	calls distance helper then push helper
+00b383a0	Ai_StateMachineStep	low	switch-driven state machine step, purpose unclear
+00b38be0	Ai_ProcessAllStages	low	calls many stage helpers in a loop
+00b393c0	Grid_SetupFromInputs	low	copies inputs into fields, calls grid init
+00b39c70	Class_CheckAllPairsMatch	low	pairwise checks over array, returns boolean
+00b3a010	Mesh_BuildAndQueryPoints	low	builds temporary point list, runs query helpers
+00b3a3f0	Node_TraverseResolveChildren	low	recursive child traversal with state codes
+00b3a4c0	Ring_TakeFromBuffer	med	moves entries from ring buffer to output
+00b3a670	Mesh_WalkNeighborTriangles	med	walks neighbor triangle chain with area test
+00b3a7e0	Capsule_ClosestPointPair	low	finds closest segment pair
+00b3ab80	Calc_RangeCheckedCall	low	sets min and max floats, calls helper on success
+00b3abf0	Mesh_BuildTrianglesFromPolygon	low	triangle normals and links built from polygon
+00b3b2e0	Mesh_BuildTrianglesB	low	square root math, triangle build, long body
+00b3b800	Mat_ComposeTransformBlock	low	composes transform block from table entries
+00b3c240	Math_ApplyQuatDelta	med	applies quaternion-style delta to four floats
+00b3c430	Calc_DualQuatFromPose	low	quaternion-like pose built from matrix and vectors
+00b3cd30	Bounds_ClassifyBox	low	classifies box overlap with bit flags
+00b3cf00	Vec4_TransformBlock	low	float transform by int index, accumulates offsets
+00b3d020	Math_TransformVerticesByMatrix	low	transforms four vec3 by matrix, stores offsets
+00b3d2b0	Matrix_CopyPairTransform	low	forwards two transform helpers
+00b3e410	Copy_Vec4FromHelper	low	calls helper then copies four dwords
+00b3e7f0	Obj_BuildTransformAndApply	low	builds transform from object fields, calls apply
+00b3e920	Query_CopyResult	low	copies query result into output fields
+00b3ebd0	Thunk_ComputeIntoLocal	med	builds local buffer then calls helper
+00b3ec00	Thunk_InitAndApplyTransform	med	init helper then apply helper
+00b3efd0	Math_BisectSolve11	low	bisection search converging near value 11
+00b3f260	Math_FloatBitsToIndex	low	returns index for uint key, bit manipulation
+00b40da0	Pose_UpdateFromParams	low	updates pose fields from inputs, quaternion math
+00b41340	Obj_CopyPartialState	low	copies eleven fields from source state
+00b41c70	Mat_TransformKeyBlock	low	transforms 3x4 key block by matrix rows
+00b41d70	Mat_TransformVecArray	low	transforms vector array by matrix
+00b42020	Thunk_ProcessAndCopy	med	forwards to two helpers with buffer
+00b42640	Quat_FromAxisAngleToMatrix	med	axis-angle to quaternion, then quaternion to matrix
+00b42930	Unk_ProcessLargeBlock	low	large block processing, no clear callees
+00b43230	Math_CopyMatrix3x4AndApply	med	copies twelve floats into buffer then helper
+00b433d0	Module_InitAndSetup	low	initializes module objects and sets state
+00b43460	Class_ProcessPending	low	iterates pending entries then finishes call
+00b43750	Skeleton_ApplyNodeTransforms	low	applies quaternion transforms to node list
+00b445b0	Init_BoneTransform	low	zeroes fields, base init call
+00b448b0	Obj_DispatchChildrenByType	med	iterates children, dispatches by type ids 2 and 7
+00b44930	Phys_DispatchByType	low	iterates children dispatching by shape type
+00b44c80	Copy_SnapshotStateToBuffer	low	copies per-object state fields into buffer
+00b465e0	Obj_StoreGlobalDefault	low	stores global default value into object
+00b465f0	Obj_StoreFirstDword	low	copies first dword from argument into target
+00b467c0	Tree_ComputeMaxDepthByType	med	recursive switch on node type returns max depth
+00b46890	Class_RecurseSubtreeSize	low	recursive walk over class tree entries
+00b46ad0	Cache_CheckSizeAndGrow	low	size compare then grow helper
+00b46bc0	Array_InsertShiftRange	med	shifts array elements and inserts range
+00b49260	Obj_InitWithSentinel	low	zeroes fields, sets sentinel values, calls pool
+00b499f0	Map_FindMatchingValueByKey	low	searches list for key and compares entry values
+00b49a80	Map_FindFirstMatch	low	finds matching list entry, returns value
+00b49e20	Graph_VisitRecursive	med	recursively walks node graph setting visit flags
+00b4c1b0	Obj_ReleaseArraysAndPool	med	frees per-child arrays then pool block
+00b4c860	Array_PushMappedValue	low	maps value through lookup, appends to array
+00b4cd60	Graph_ProcessRecursive	low	recursive object walk over children
+00b4d3a0	Serialize_CopyBufferAttr	med	copies named buffer attribute when flag set
+00b4d5d0	Record_ForEachCopyValues	low	loops entries calling helpers to copy values
+00b4d780	Serialize_TableOfInts	med	serializes int array table through substream writer
+00b4e380	Array_ResizeCopyPairs	low	reallocates and copies pair array
+00b4ecc0	List_ForEachLockedCall	low	walks list calling helper with lock held
+00b4ef60	Collision_PartitionPairsByBounds	low	partitions element pairs into two lists
+00b4f740	Iter_AnyTrueWithStride	low	loops with stride, returns true if any match
+00b4f7f0	Vec_InsertPairs	med	inserts count pair entries at index
+00b4faa0	Tree_RecursiveFindLeaf	med	recursive traversal calling match callback
+00b500e0	Registry_LookupAndInvoke	med	looks up registry entry and invokes its callback
+00b51050	Obj_ResetRange	low	calls two helpers then resets three fields
+00b51170	Query_ValueOrOne	med	returns one if helper is zero, else helper result
+00b512a0	Stream_WriteEntry	low	appends entry to array, writes via substream writer
+00b51300	Mem_CopyEndianSwapTls	low	TLS lookup with endian-swap copy helper
+00b517a0	Scene_WalkTypedNodes	low	walks typed nodes via switch, body partial
+00b51c90	Track_DispatchByType	low	dispatches list entries by record type 1-15
+00b546c0	Collect_ChildValues	med	gathers nonzero child values into vector
+00b558a0	Obj_EnsureWorldInfo	med	creates world info once, runs update helpers
+00b55a60	List_FindFirstMatching	med	returns first entry matching name, case ignored
+00b58790	Collision_MakeShapeFilter	low	constructs shape collection filter, returns result
+00b58fc0	Obj_CallWithSummedFields	low	calls helper with sum of two float fields
+00b59380	Class_AddRayHit	med	tests dot product, appends normalized hit vector
+00b5dfc0	Buf_AllocTls	med	allocates TLS-backed buffer for vector
+00b5e2f0	Quat_SlerpSetup	low	calls four helpers, quaternion setup with scale
+00b5ec20	Obj_ClearFieldsH	low	field clearing, no callees
+00b5ed30	Geom_LeafDistanceCheck	low	leaf routine, no callees or strings
+00b5ef80	Geom_BuildMatrix	low	long geometry math, no callees
+00b5f630	Vec_ComputeScaled	low	computes scaled float vector outputs
+00b5f930	Math_BuildQuatFromBasis	low	builds quaternion from params via sqrt, body cut
+00b5ffd0	Geometry_ComputeClipVolume	low	computes cube and volume terms, returns flag
+00b60140	Math_WeightedCentroidMatrix	med	accumulates weighted centroid over element array
+00b60960	Phys_ComputeSweepProfile	low	sweep profile via transform and NaN checks
+00b60be0	Phys_SolveSweepProfileCheck	low	iterative solver step over local tables
+00b60e60	Sampling_BuildParamArray	low	allocates parameter array for sampling, body cut
+00b60e79	Geom_BuildConvexHullStrided	low	copies strided vertex records, builds convex hull
+00b61490	Math_ComputeCurveSpline	low	large float curve computation with spline terms
+00b62bd0	Math_BuildOrientation	low	vector math building orientation, partial body
+00b63610	Phys_ComputeStateFrame	low	large local-state computation, purpose unclear
+00b641a0	Calc_ScaledTransformUpdate	low	builds transform, scales by bound, updates
+00b64350	Anim_BlendStepUpdate	low	resets blend state, applies step to pose
+00b66930	Physics_ApplyContactPair	low	computes contact data for two bodies
+00b669d0	Physics_ComputeJointPair	low	computes joint transforms for two bodies
+00b66eb0	Phys_CollectPairsByKey	low	collects matching pairs into two arrays
+00b66f60	Phys_DispatchRagdollPair	low	ragdoll constraint dispatch via six helpers
+00b67162	Phys_BuildIndexedList	low	builds indexed list from stacked input
+00b6c970	Buffer_ResizeMatrixStates	low	resizes state buffer, copies matrix state
+00b70d50	Math_TwoStepQuatDispatch	low	calls helper twice then final dispatch
+00b70da0	Thunk_BuildTwoPartRequest	low	builds two parts with helpers, one finishing call
+00b71340	Thunk_InitVariantValue	low	transforms point then forwards variant value
+00b71380	Geom_ComputeBoxPlaneTest	med	computes box corners and plane distances
+00b71c60	Thunk_CallB71aa0	low	single call wrapper with local buffer
+00b73d85	Slot_ReplaceWithRelease	med	calls lookup, releases old value, stores new
+00b73dec	Obj_SetFieldWithReplace	med	stores field, replaces slot when present
+00b73e1d	Obj_ValidateFlagTransition	med	validates flag change then calls helper
+00b73e79	Stream_OpenOrCloseState	low	opens or closes stream state via helper calls
+00b73f9e	Unk_LookupIndexedEntry	low	leaf lookup comparing sorted keys
+00b74098	Unk_LookupIndexedEntryB	low	indexed entry lookup via virtual call
+00b740df	Table_GetEntryWithStatus	med	indexes table, returns status code or helper result
+00b74a8f	Alloc_ZeroTaggedStore	med	allocates zeroed block with tag 0x12
+00b74c15	Obj_ResetDefaults	med	zeroes fields, sets default flag and counts
+00b74c39	Unk_CleanupStatic	low	calls two cleanup helpers
+00b752df	Unk_LockedGet	low	locked read via helper, critical section
+00b75378	Str_ResizeCopyWide	low	wide string resize helper
+00b755d5	Parse_ReadUintOrZero	med	helper call, error returns zero
+00b75693	Lookup_CopyWithBounds	low	lookup and copy with bounds checks
+00b75b31	Lookup_FindByValue	low	searches list for matching value
+00b75ba6	Lookup_GetCachedValue	low	returns cached value for id
+00b75c57	Dispatch_CompareAndApply	low	compares string, assigns, applies pending sync
+00b75c8a	Wrap_CallB75c57WithZero	med	forwards parameter with zero flag
+00b75c98	Get_Global019872a0	med	returns global at DAT_019872a0
+00b75fc2	Get_Global019872a4	med	returns global at DAT_019872a4
+00b765d4	Dtor_NoOpAndMaybeFree	med	calls no-op stub, frees when flag set
+00b765ef	Dtor_NoOpAndMaybeFreeB	med	calls no-op stub, frees when flag set
+00b76665	Obj_ReleaseMember4	med	calls helper then frees member at offset 4
+00b7775c	Wrap_CallB74c15	med	calls FUN_00b74c15 only
+00b7b7b4	Wrap_B74a8fAndInvoke	med	calls B74a8f then invokes resource chain
+00b7cd23	Wrap_ResolveOrCreateEntry	med	forwards to Ui_ResolveOrCreateEntry with flag 1
+00b7cdf1	Wrap_OpenWithFlagsZero	med	forwards to Obj_OpenWithFlagsAndInit with zero flags
+00b7df70	Get_Field0x34	med	returns dword at offset 0x34
+00b800f2	Thunk_ForwardAnimInitCurveKeys	med	forwards five arguments to Anim_InitCurveKeys
+00b8019f	Xui_InvokeAfterTypedInit	med	typed record init, handle lookup, invokes chain
+00b801ce	Xui_FormatStringProperty	med	record init, handle lookup, invokes formatter
+00b8027c	Lookup_GetValueWithFetch	med	allocates zeroed value, invokes chain, returns it
+00b802a1	Wrap_InitWithFlags1f	med	allocates type 0x1f record, forwards to helper
+00b802ca	Lookup_GetValueByHandle	med	status record init, resolves handle, returns value
+00b802ef	Wrap_InvokeWithStatus	med	status block init, invokes handle chain
+00b80385	Wrap_LookupStringResult	med	record init, invokes chain, returns result
+00b803aa	Obj_AllocZeroed0x1CAndInvoke	med	allocates 0x1c zeroed object, invokes handle chain
+00b8099a	Get_Global019885c4	med	returns global dword at DAT_019885c4
+00b809bb	Wrap_RegisterSlotFF	med	calls Xui_RegisterSlot with fixed 0xff
+00b80e1d	Get_GlobalCachedValue	low	returns cached global at DAT_01988578
+00b811e9	Wrap_CopyFromMember16	med	looks up entry, forwards to copy helper
+00b81211	Wrap_Forward00b8938a	med	looks up entry, forwards to helper

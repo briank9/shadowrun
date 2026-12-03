@@ -1,0 +1,190 @@
+address	name	confidence	reason
+00b81f31	Wrap_ObjCopyAndRelease	med	Single call forwarding two args to Obj_CopyAndReleaseChild
+00b83085	Graph_FindPathIfNonNull	med	Null check, then forwards to Graph_FindPathRecursive
+00b830aa	Dispatch_ByIndexIfNonNull	med	Returns zero on null, else dispatches by index
+00b8335a	Thunk_PathJoinWideStrings	med	Forwards four args to Path_JoinWideStrings
+00b84080	Wrap_LoadResourceByNameNoFlag	med	Forwards to Resource_LoadByName with zero flag
+00b84306	Xui_CreateTransitionByName	med	Looks up element, creates transition flags 4 and 2
+00b84861	Tree_EnumerateAllChildren	med	Forwards to recursive child enumeration with flag 0xFF
+00b84c34	Wrap_CreateAndStoreHandle	med	Forwards five args to Xui_CreateAndStoreHandle
+00b84cee	Wrap_EntryLockedUpdate	med	Forwards to Entry_LockedUpdateChecked with zero flag
+00b8542c	Unk_ClearGlobal01988668	low	Clears global DAT_01988668; no other context
+00b85663	Unk_InitPairAfterStub	low	Stub call, memset, stores two fields
+00b85795	Resource_GetValueByHandle	med	Resolves handle via invoke chain, returns stored value
+00b85aec	Tree_WalkValidateAndReset	med	Tree walk result; on success clears active target
+00b85b0d	Unk_GetGlobal01988684	low	Returns global dword DAT_01988684; no context
+00b85ba6	Wrap_ReleaseGlobalRef	med	Releases global reference DAT_01988680
+00b868a4	Wrap_VCall20IfValid	med	Null and zero check, then vtable slot 0x20 call
+00b868c7	Wrap_VCall24IfValid	med	Null check, then vtable slot 0x24 call
+00b884c1	Rec_InitTag04StoreOne	med	Record init tag 4, memset, stores one value
+00b88534	Rec_InitTag03StorePair	med	Record init tag 3, memset, stores two values
+00b8855d	Rec_InitTag06Zeroed	med	Record init tag 6 then memset only
+00b885d3	Rec_InitTag18Zeroed	med	Record init tag 0x18, memset, zeroes first field
+00b885f0	Rec_InitTag22Zeroed	med	Record init tag 0x22, memset, zeroes first field
+00b8860d	Rec_InitTag803StoreOne	med	Record init tag 0x803, stores one value
+00b88632	Rec_InitTag804StoreFive	med	Record init tag 0x804, stores five values
+00b88672	Rec_InitTag1BZeroed	med	Record init tag 0x1B then memset only
+00b88690	Rec_InitTag0EStorePair	med	Record init helper, memset, stores pair of values
+00b886cc	Rec_InitTag02StoreOne	med	Calls tag-2 init helper, memset, stores one value
+00b886f8	Rec_InitTag03StoreOne	med	Calls tag-3 init helper, memset, stores one value
+00b88724	Rec_InitTag04StoreTwo	med	Calls tag-4 init helper, memset, stores two values
+00b88782	Rec_InitTag07StoreByte	med	Calls tag-7 init helper, stores value and byte flag
+00b887b5	Rec_InitTag06StoreTwo	med	Calls tag-6 init helper, memset, stores two values
+00b887e8	Rec_InitTag7D0Zeroed	med	Record init tag 2000 (0x7D0) then memset only
+00b88809	Rec_InitTag7D1StoreOne	med	Record init tag 0x7D1, memset, stores one value
+00b8882e	Rec_InitTag7D2Zeroed	med	Record init tag 0x7D2 then memset only
+00b88874	Rec_InitTag7F7Zeroed	med	Record init tag 0x7F7 then memset only
+00b88895	Rec_InitTag7F8StoreOne	med	Record init tag 0x7F8, memset, stores one value
+00b8890f	Rec_InitTag7D6Zeroed	med	Record init tag 0x7D6 then memset only
+00b88930	Rec_InitTag7D6StoreFlagAndValue	med	Record init tag 0x7D6, stores flag 1 and parameter
+00b8895c	Rec_InitTag7D7Zeroed	med	Record init tag 0x7D7 then memset only
+00b8897d	Rec_InitTag7D8StoreOne	med	Record init tag 0x7D8, memset, stores one value
+00b889a2	Rec_InitTag7D9StoreOne	med	Record init tag 0x7D9, memset, stores one value
+00b889c7	Rec_InitTag7DcStoreOne	med	Record init tag 0x7DC, memset, stores one value
+00b889ec	Rec_InitTag7DaZeroed	med	Record init tag 0x7DA then memset only
+00b88a0d	Rec_InitTag7DbStoreOne	med	Record init tag 0x7DB, memset, stores one value
+00b88a32	Rec_InitTag7DdStoreTwo	med	Record init tag 0x7DD, memset, stores two values
+00b88a5e	Rec_InitTag7DeStoreTwo	med	Record init tag 0x7DE, memset, stores two values
+00b88a8a	Rec_InitTag7DfStoreThreeDefault	med	Record init tag 0x7DF, stores three values and default -1.0
+00b88ac6	Rec_InitTag7E1StoreThree	med	Record init tag 0x7E1, memset, stores three values
+00b88af9	Rec_InitTag7E0StoreFour	med	Record init tag 0x7E0, memset, stores four values
+00b88b33	Err_InitTag7E2StoreSix	med	Record init tag 0x7E2, stores six fields
+00b88bca	Rec_InitTag7E8StoreOne	med	Record init tag 0x7E8, memset, stores one value
+00b88bef	Rec_InitTag7E5StoreByte	med	Record init tag 0x7E5, memset, stores byte flag
+00b88c15	Rec_InitTag7E6StorePair	med	Record init tag 0x7E6, memset, stores two fields
+00b88c6d	Rec_InitTag7E7StoreOne	med	Record init tag 0x7E7, memset, stores one value
+00b88c92	Rec_InitTag7ECStoreOne	med	Record init tag 0x7EC, memset, stores one value
+00b88cea	Rec_InitTag0BStoreOne	med	Calls tag-0xB init helper, memset, stores one value
+00b88e4b	Resource_GetValueByHandleWithBlockB	med	Zeroed block, invokes handle chain, returns stored value
+00b88e70	Resource_InvokeChainInitOneField	med	Initialises one-field struct, then invokes handle chain
+00b88ed4	Resource_InvokeChainWithValue	med	Passes value to init helper, then invokes handle chain
+00b88efa	Tree_InitPairThenVisitAncestors	med	Initialises pair, then visits ancestors with callback
+00b88f28	Resource_GetValueAfterInitC	med	Init helper, invokes handle chain, returns value
+00b8914d	Resource_InvokeChainWithMsgObj	med	Allocates 0x7DB message object, invokes handle chain
+00b89173	Resource_InvokeChainWithPair	med	Sets pair via 7E4 helper, invokes handle chain
+00b89365	Resource_GetValueAfterZeroInit7D2	med	Zeroes 0x7D2 helper object, returns value from chain
+00b8939d	Resource_InvokeChainInit7D3	med	Sets value via 7D3 helper, invokes handle chain
+00b893c3	Resource_GetValueAfterZeroInit7F7	med	Zeroes 0x7F7 helper object, returns value from chain
+00b893e8	Resource_InvokeChainInit7F8	med	Calls 7F8 init helper, then invokes handle chain
+00b894d2	Resource_InvokeChainInitEmpty	med	Zeroed empty helper object, invokes handle chain
+00b894f4	Resource_InvokeChainInit7D6Id	med	Sets id via 7D6 helper, invokes handle chain
+00b8951a	Resource_GetValueAfterZeroInit7D0	med	Zeroes 2000-byte helper object, returns value from chain
+00b8953f	Resource_InvokeChainInit7D1	med	Calls 7D1 init helper, then invokes handle chain
+00b89605	Resource_InvokeChainInit7DdPair	med	Calls 7DD pair init helper, then invokes handle chain
+00b8962e	Resource_InvokeChainInit7DePair	med	Calls 7DE pair init helper, then invokes handle chain
+00b89657	Resource_GetValueAfterInit7E3	med	Stores 0x7E3 object via helper, returns chain value
+00b89680	Resource_GetValueAfterInit7E8	med	Zeroed 0x7E8 helper object, invokes handle chain, returns value
+00b896a9	Resource_InvokeChainInit7E0	med	Stores four values via 7E0 helper, then invokes handle chain
+00b896dc	Resource_InvokeChainInit7E2	med	Initialises six-field 7E2 object, then invokes handle chain
+00b898dd	Api_TryStagesReturnFirst	med	Tries value setter, then range check, then fallback stage
+00b899d8	Resource_InvokeChainInit804Five	med	Initialises five-field 0x804 object, then invokes handle chain
+00b89b0a	Resource_GetValueAfterZeroInit1B	med	Zeroes 0x1B helper object, invokes handle chain, returns value
+00b89ba1	Resource_InvokeChainInit7E7	med	Calls 7E7 init helper, then invokes handle chain
+00b8a2de	Query_StringPropThenVisitAncestors	med	Queries string property, stores pair, visits ancestors if found
+00b8a378	Query_StringPropSetByteVisit	med	Queries string property, sets byte flag, visits ancestors if found
+00b8bc38	Xui_OnEventMessage	med	Dispatches Xui event codes 0, 5, 0x28, 0x29 to handlers
+00b8c991	Layout_ComputeVisibleIndex	med	Walks frame values against pair, returns visible index
+00b8f693	Xform_ComputeCompound	low	Large float transform math; body cut off in dump
+00b98b77	Rec_InitTag14WithValue	med	Zeroes record, sets tag 0x14 and stores value
+00b98ba5	Rec_InitTag7F6Zeroed	med	Record init tag 0x7F6 then memset only
+00b98bc6	Rec_InitTag7FaStoreOne	med	Record init tag 0x7FA, memset, stores one value
+00b98beb	Rec_InitTag7F9Zeroed	med	Record init tag 0x7F9 then memset only
+00b98c31	Rec_InitTag7FcZeroed	med	Record init tag 0x7FC then memset only
+00b98c5e	Resource_GetValueAfterZeroInit7F6	med	Zeroes 0x7F6 helper object, invokes handle chain, returns value
+00b98cb5	Query_InvokeChainWithStringValue	med	Stores string via helper, then invokes handle chain
+00b98d66	Resource_InvokeChainInit7FaValue	med	Calls 7FA init helper, then invokes handle chain
+00b98eb2	Resource_InvokeChainInit7F4	med	Initialises record tag 0x7F4, then invokes handle chain
+00b98eda	Resource_InvokeChainInit7F5	med	Initialises record tag 0x7F5, then invokes handle chain
+00b99ba1	Rec_InitTag14WithValueB	med	Zeroes record, sets tag 0x14 and stores value (duplicate)
+00b99be6	Rec_InitTag18ZeroedB	med	Record init tag 0x18, memset, zeroes dword
+00b9a72d	Rec_ZeroFiveFields	med	Writes zero to five record fields; no tag set
+00b9ab04	Rec_InitTag14WithValueC	med	Zeroes record, sets tag 0x14 and stores value (duplicate)
+00b9ab32	Rec_InitTag06ZeroedB	med	Record init tag 6 via helper, then memset only
+00b9ab50	Rec_InitTag12StoreOne	med	Record init tag 0x12 via helper, memset, stores one value
+00b9ab72	Rec_InitTag0EStoreTwo	med	Record init tag 0xE, memset, stores two values
+00b9abbc	Rec_InitTag7D7ZeroedB	med	Record init tag 0x7D7 then memset only
+00b9ac02	Rec_InitTag7DaZeroedB	med	Record init tag 0x7DA then memset only
+00b9ac23	Rec_InitTag7DbStoreOneB	med	Record init tag 0x7DB, memset, stores one value
+00b9ac84	Rec_InitTag7E0StoreFourB	med	Record init tag 0x7E0, memset, stores four values
+00b9acbe	Rec_InitTag7E7StoreOneB	med	Record init tag 0x7E7, memset, stores one value
+00b9ae97	Resource_InvokeChainInit12StoreOne	med	Stores value via 0x12 init helper, then invokes handle chain
+00b9aefd	Resource_InvokeChainGetWithOutPtr	med	Zeroed 7D7 helper, invokes chain, writes out pointer value
+00b9af2b	Resource_InvokeChainInitLargeBlock	med	Initialises large block, then invokes handle chain
+00b9affe	Resource_InvokeChainInit7DbValue	med	Calls 7DB init helper with value, then invokes handle chain
+00b9b03c	Resource_GetValueAfterVec3Zero	med	Sets zero vector, invokes handle chain, returns value
+00b9b06d	Resource_InvokeChainInit7E0Four	med	Calls 7E0 four-value init helper, then invokes handle chain
+00b9b5f3	Obj_InitPairFromHandleVisit	med	Derives handle from object, inits pair, visits ancestors
+00b9c56e	Class_IsReadyCheck	med	Checks readiness flag, then queries result value
+00b9cbc9	Obj_ProcessPendingEntry	low	Walks pending entries, rebuilds strings; body truncated
+00b9de07	Caret_SetPositionFromX	med	Finds char index at X in range, sets clamped position
+00b9e2ff	Ref_ComputeOffsetStep	med	Table default check, then computes stride offset step
+00b9fa8b	Unk_GetField4	low	Returns dword at offset 4; no other context
+00b9fd85	WStr_AssignAtSubobj8	med	Assigns wide string to subobject at offset 8
+00ba1beb	Obj_CheckAndLoadValue	med	Table lookup; loads value when slot not found
+00ba204f	Obj_StepValueFromRecord	med	Divides record field by -0x78, applies step helper
+00ba230d	Obj_InvertViewIfMode	med	Checks stored value, sets mode flag, inverts view matrix
+00ba2a2e	Obj_SetIndexIfChanged	med	Calls vtable slot 0x20 only when index value changes
+00ba42d8	Unk_GetGlobal01988BA4	low	Returns global dword DAT_01988BA4; no context
+00ba5778	Image_ComputeRegionMean	low	Float math over array region; body partially shown
+00bab855	Math_SumRoundedPairs	med	Loops rounding helper, sums rounded values with stored terms
+00bad09d	Obj_SetFlag0x400	low	Sets bit 0x400 in flags field; no other context
+00bad73f	Obj_SetFlag0x1000	low	Sets bit 0x1000 in flags field; no other context
+00baf355	Metric_GetScaledFloatA	med	Calls scaled-float helper, caches result, returns float
+00baf374	Metric_GetScaledFloatB	med	Calls scaled-float helper, caches result, returns float
+00baf393	Metric_GetScaledFloatC	med	Calls scaled-float helper, caches result, returns float
+00baf3d1	Layout_GetNormalizedFloat	med	Calls normalized-value helper, caches result, returns float
+00baf3f0	Calc_GetScaledLengthFromFont	med	Calls font length helper, caches result, returns float
+00baf6c9	Calc_SevenMinusRounded	med	Returns seven minus rounded helper value
+00bafc34	Obj_LoadTimedSlots	med	Allocates timed slot entries via font cache; body truncated
+00bb196f	Stream_ValidateAndWriteBytes	med	Validates four-char tag, sets flag, writes bytes to stream
+00bb3d8a	Obj_SetFlag8AndPayload	low	Sets bit 0x8 and stores payload fields; no callees
+00bb3db0	Obj_SetFlag0x800AndByte	low	Sets bit 0x800 and stores one byte field
+00bb3ed4	Obj_InitHeaderPairFields	low	Stores six fields from two parameters; no callees
+00bb58e0	Geom_ComputeFloatBlock	low	Long float math block, no named callees; truncated
+00bb65a4	Obj_InitHeaderZeroTail	low	Sets first dword, zeroes remaining header fields
+00bb663e	Obj_ClearByte0x14	low	Clears one flag byte, returns zero
+00bb75a1	Raster_FlushSpanCoverage	med	Calls vtable, advances timeline events, frees list nodes; truncated
+00bba6e5	Compress_SetBlockTypeFlag	low	Sums three ushort tables, sets one flag byte
+00bbac4c	Bits_WriteCodewordTrailer	med	Bit-packs codewords into 16-bit output, flushes bytes
+00bc4a10	Copy_SixDwords	low	Copies six dwords between structs; no callees
+00bcbea0	Image_ReloadPackedRgba	med	Releases global handle, vtable call, packs float RGBA
+00bcc9b0	Obj_QueryVirtual0cValueOrNeg1	med	Returns vtable slot 0xC value, or -1 if unset
+00bcca10	Obj_InvokeVirtual0cIfEnabled	med	Invokes vtable slot 0xC only when enabled flag set
+00bce510	Obj_ClearListHeadAndFree	med	Clears list head via helper, then frees owned pointer
+00bd3630	Obj_BeginStateTransitionFromBounds	med	Resets bounds, begins state transition, updates locked state
+00bd6060	Wrap_TreeIterNextA	med	Single forward to tree iterator next
+00bd63a0	Wrap_TreeIterNextB	med	Single forward to tree iterator next (duplicate of A)
+00bd9100	Obj_GetFirstDwordA	low	Returns first dword of object; no other context
+00bd9110	Obj_GetFirstDwordB	low	Returns first dword of object; no other context
+00bd9140	Obj_ReturnFieldPlusArg	low	Returns stored field plus argument; no callees
+00bd9160	Getter_IndexedDwordAddr	low	Returns table base plus index times four
+00bd9170	Getter_OffsetPointer2	low	Returns base pointer plus index times two
+00bd9180	Getter_ElementAddr2	low	Returns base pointer plus index times two (duplicate form)
+00bd9190	Getter_OffsetAddA	low	Returns stored base plus argument offset
+00bd91a0	Getter_OffsetAddB	low	Returns stored base plus argument offset (duplicate form)
+00bd9210	Obj_GetField0x04	low	Returns dword at offset 4; no callees
+00bd92a0	Obj_CopyPairFromCall	med	Copies field and accessor result into output pair
+00bdaec0	Vec_GetDwordAtOffset	low	Returns dword at computed index offset; no callees
+00bdaed0	Vec_GetDwordAtOffsetB	low	Reads dword from array via stored stride; no callees
+00be0c60	Constraint_ComputeJacobianFrame	med	Matrix math on two bodies using inverse-mass terms; truncated
+00be47d0	Phys_SubmitJointRecord	med	Writes joint record fields, then builds joint matrices
+00be57a0	Mesh_ExpandBoundsByScaledVerts	med	Min-updates bounds per vertex using scaled offsets
+00be5c00	Constraint_BuildLinkRecord	med	Writes type-0x14 link record, copies struct, writes record
+00be6010	Unk_Leaf_00be6010	low	Large leaf; body truncated, no named callees
+00bea300	Body_BuildPairJacobianBlock	med	Packs body pair transform state into 16-float block
+00bebd30	Class_BuildLargeParamBlock	low	Large local frame of stored parameters; truncated, no callees
+00bed6f0	Mesh_BuildTangentFrame	med	Builds tangent frame from triangle data; body truncated
+00beee20	Matrix_BuildPowerOfTwoCase	med	Power-of-two test, then builds scaled matrix; truncated
+00bef750	Math_AccumulateMatrixRows	med	Accumulates weighted matrix rows over bone set; truncated
+00bf05c0	Unk_ZeroFields0x0C0x140x1C	low	Zeroes three object fields; no callees
+00bf06c0	Anim_EvaluateBoneTracks	med	Evaluates bone animation tracks, emits 0x14 record; truncated
+00bf35d0	Solver_UpdateChainRows	med	Iterative chain solve over rows; body truncated
+00bf5d30	Physics_StepSolverPass	med	Per-body solver pass, accumulates row terms; truncated
+00bfc200	Img_BlendPixelRows	med	Blends pixel rows with per-channel math; truncated
+00c02460	Physics_BuildJacobianRow	med	Builds large Jacobian row from body transforms; truncated
+00c0c220	Anim_EvaluateChannelSet	med	Large animation channel evaluation; body truncated
+00c18080	Math_LargeMatrixKernel	low	Large unrolled float kernel over matrix blocks; no callees
+00c19c40	Math_LargeTransformKernel	low	Large float transform kernel; no named callees
+00c1bb70	Physics_BuildJointFrame	med	Builds joint frame from two body vectors via cross products
+00c1ea40	Solver_ResolveConstraintRows	med	Iterates constraint rows with NaN and bounds checks; truncated
+00c21f20	Mat4x4_CopyAndCompute	low	Copies 16 floats to locals, then matrix math; no callees

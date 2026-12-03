@@ -153,7 +153,7 @@ int std::bad_alloc::ctor_dtor(undefined4 param_1)
   iVar6 = 0;
   if (0 < iVar8) {
     do {
-      cVar2 = FUN_005e8740(param_1);
+      cVar2 = Match_Pattern3x16(param_1);
       if (cVar2 != '\0') {
         piVar3 = (int *)(iVar6 * 0xd0 + *(int *)(in_ECX + 0x24) + 0xcc);
         *piVar3 = *piVar3 + 1;
@@ -420,13 +420,13 @@ uint AIMap_GetPositionInfo
 
 
 
-// 00595cf0  FUN_00595cf0
+// 00595cf0  Cmd_EvaluateWithFlagB
 
 /* AI guess (low): Unk_LookupAndCheckFlag - lookup helper, returns flag or result
    AI guess (low): Cmd_EvaluateWithFlagAlt - Dispatches event, returns flag-masked or helper result
-    */
+   AI name (med): Dispatches event, returns flag-masked or cull test result */
 
-uint FUN_00595cf0(undefined4 param_1,undefined4 param_2)
+uint Cmd_EvaluateWithFlagB(undefined4 param_1,undefined4 param_2)
 
 {
   uint uVar1;
@@ -444,14 +444,15 @@ uint FUN_00595cf0(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00595d60  FUN_00595d60
+// 00595d60  Obj_SlotClaimIfValid
 
 /* AI guess (low): Class_ProcessIfValid - returns sentinel when field is -1 else processes
-   AI guess (low): Obj_ProcessIfValidB - Returns sentinel if handle is -1, else calls helper */
+   AI guess (low): Obj_ProcessIfValidB - Returns sentinel if handle is -1, else calls helper
+   AI name (med): Returns sentinel if handle is -1, else claims slot */
 
 undefined4
-FUN_00595d60(undefined4 param_1,undefined4 param_2,int param_3,undefined4 param_4,undefined4 param_5
-            )
+Obj_SlotClaimIfValid
+          (undefined4 param_1,undefined4 param_2,int param_3,undefined4 param_4,undefined4 param_5)
 
 {
   undefined4 uVar1;
@@ -494,7 +495,7 @@ Vec_ConvertWithLookup(undefined4 *param_1,undefined4 param_2,undefined4 *param_3
   iVar3 = Hull_FindContainingIndex(param_3,param_4);
   if (((iVar2 != -1) && (iVar3 == iVar2)) &&
      (iVar2 = Path_FindNearestCell(param_2,param_3,param_4), iVar2 != -1)) {
-    iVar2 = FUN_005eab80(iVar2);
+    iVar2 = Lookup_EntryAddrFromHandle(iVar2);
     Bounds_ResetMinMax();
     Obj_DecodePackedFields(*(undefined4 *)(iVar2 + 4),local_20);
     *param_1 = local_c;
@@ -630,7 +631,7 @@ bool hkSimpleClosestContactCollector::ctor_dtor(undefined4 param_1)
   local_2c = local_9c;
   local_28 = local_98;
   local_24 = local_94;
-  FUN_00aaeae0(&local_60);
+  Obj_ApplyHalfScaleTransform(&local_60);
   local_90 = vftable;
   local_88 = 0;
   local_64 = 0x7f7fffee;
@@ -671,12 +672,13 @@ ushort Tile_GetIndexValue(int *param_1)
 
 
 
-// 005961f0  FUN_005961f0
+// 005961f0  Table_TestCellFlagBit
 
 /* AI guess (low): Unk_Leaf_005961f0 - Leaf routine, no callees or strings
-   AI guess (low): Table_TestCellFlagBit - Three-level table lookup, tests bit flag */
+   AI guess (low): Table_TestCellFlagBit - Three-level table lookup, tests bit flag
+   AI name (med): Three-level table lookup, tests bit flag */
 
-uint FUN_005961f0(int *param_1)
+uint Table_TestCellFlagBit(int *param_1)
 
 {
   int in_ECX;
@@ -1999,12 +2001,13 @@ undefined4 gaia::State_Migrate::vf39(void)
 
 
 
-// 00598540  FUN_00598540
+// 00598540  Scale_VirtCallTimesFloat
 
 /* AI guess (low): Scale_CallAndMulFloat - vtable call result scaled by float member
-   AI guess (low): Scale_VirtCallTimesFloat - Virtual call result scaled by float member */
+   AI guess (low): Scale_VirtCallTimesFloat - Virtual call result scaled by float member
+   AI name (med): Virtual call result scaled by float member */
 
-float10 FUN_00598540(undefined4 param_1)
+float10 Scale_VirtCallTimesFloat(undefined4 param_1)
 
 {
   int in_ECX;
@@ -3647,15 +3650,16 @@ void gaia::EncounterList::ctor_dtor(void)
 
 
 
-// 0059ab10  FUN_0059ab10
+// 0059ab10  Obj_SyncField14From10
 
 /* WARNING: Removing unreachable block (ram,0x0059ab21) */
 /* WARNING: Removing unreachable block (ram,0x0059ab22) */
 /* WARNING: Removing unreachable block (ram,0x0059ab30) */
 /* AI guess (low): Class_SyncCursor - copies field +0x10 into +0x14 when different
-   AI guess (low): Obj_SyncField14From10 - Copies field +0x10 into +0x14 when different */
+   AI guess (low): Obj_SyncField14From10 - Copies field +0x10 into +0x14 when different
+   AI name (med): Copies field +0x10 into +0x14 when different */
 
-void FUN_0059ab10(void)
+void Obj_SyncField14From10(void)
 
 {
   int in_ECX;
@@ -4232,12 +4236,13 @@ void gaia::Encounter::vf4F(int param_1)
 
 
 
-// 0059b670  FUN_0059b670
+// 0059b670  Obj_SetPathAndQuery
 
 /* AI guess (low): Obj_QueryResultWithCleanup - query call with refcount release on exit
-   AI guess (low): Obj_SetPathAndQuery - Path query with refcount cleanup on exit */
+   AI guess (low): Obj_SetPathAndQuery - Path query with refcount cleanup on exit
+   AI name (med): Path query with refcount cleanup on exit */
 
-int FUN_0059b670(undefined4 *param_1)
+int Obj_SetPathAndQuery(undefined4 *param_1)
 
 {
   char cVar1;
@@ -4256,7 +4261,7 @@ int FUN_0059b670(undefined4 *param_1)
   local_4 = 0;
   cVar1 = Str_IsBlankWide(DAT_01106d90 ^ (int)register0x00000010 - 0x1cU);
   if (cVar1 == '\0') {
-    iVar3 = FUN_005bbad0(param_1);
+    iVar3 = Guard_LockedFindHandle(param_1);
     if (iVar3 == 0) {
       SmartPtr_AssignRefcounted(in_ECX + 0x168);
       SharedStr_Assign(&DAT_00f29dd8);
@@ -4556,7 +4561,7 @@ void Container_ForEachApply(undefined4 param_1)
   iVar1 = Cache_FindNextEntry();
   while (iVar1 != 0) {
     Pool_ReleaseNodes();
-    FUN_005a3130(param_1);
+    Cache_ForEachApplyScene(param_1);
     iVar1 = Cache_FindNextEntry();
   }
   return;
@@ -4934,7 +4939,7 @@ void gaia::Encounter::vf56(char param_1)
     Counter_DecClampZero();
     return;
   }
-  FUN_005c6500();
+  Obj_IncCounter0xB0();
   return;
 }
 
@@ -6169,13 +6174,13 @@ void Fill_DwordValueRangeB(undefined4 *param_1,undefined4 *param_2,undefined4 *p
 
 
 
-// 0059de80  FUN_0059de80
+// 0059de80  Slots_ClassifyTwoCounts
 
 /* AI guess (low): Unk_CallsPair_0059de80 - Calls two helpers, no strings
    AI guess (low): Slots_ClassifyTwoCounts - Counts two predicate hits over 20 slots, returns class
-    */
+   AI name (med): Counts two predicate hits over 20 slots, returns class */
 
-int FUN_0059de80(undefined4 param_1)
+int Slots_ClassifyTwoCounts(undefined4 param_1)
 
 {
   char cVar1;
@@ -9467,8 +9472,8 @@ void gaia::Platoon::vf4F(int *param_1)
   ExceptionList = &local_c;
   if (*(char *)(DAT_0126de9c + 0x20) == '\0') {
     uVar1 = HandleTable_ResolveSlot(DAT_01106d90 ^ (int)register0x00000010 - 0x18U);
-    FUN_005a4ce0(uVar1);
-    FUN_005a4d10(in_ECX);
+    Class_SetPtrField360(uVar1);
+    Class_SetOptionalField35c(in_ECX);
     local_10 = *(int *)(in_ECX + 0x168);
     local_4 = 0;
     if (local_10 != 0) {
@@ -9650,7 +9655,7 @@ void gaia::Platoon::vf01(int *param_1,undefined4 param_2,int param_3)
           }
         }
         MissCineCoreAI::vf4F();
-        FUN_005a4d10();
+        Class_SetOptionalField35c();
         (**(code **)(*piVar1 + 0x1a8))();
         uStack_4 = 0xffffffff;
         ppuStack_6628 = Connect::ParamErrorBase::vftable;
@@ -9895,7 +9900,7 @@ void Queue_DrainAndSet(int param_1)
   iVar1 = Cache_FindNextEntry();
   while (iVar1 != 0) {
     Pool_ReleaseNodes();
-    FUN_005a4ce0(param_1);
+    Class_SetPtrField360(param_1);
     iVar1 = Cache_FindNextEntry();
   }
   return;
@@ -9922,12 +9927,13 @@ void gaia::Platoon::vf3F(undefined4 param_1)
 
 
 
-// 005a3130  FUN_005a3130
+// 005a3130  Cache_ForEachApplyScene
 
 /* AI guess (low): Class_ProcessWithTriple - Helper triple pattern then FUN_005a42c0
-   AI guess (low): Cache_ForEachApplyScene42c0 - Iterates cache entries calling FUN_005a42c0 */
+   AI guess (low): Cache_ForEachApplyScene42c0 - Iterates cache entries calling FUN_005a42c0
+   AI name (med): Iterates cache entries and applies scene flag */
 
-void FUN_005a3130(undefined4 param_1)
+void Cache_ForEachApplyScene(undefined4 param_1)
 
 {
   int iVar1;
@@ -9958,7 +9964,7 @@ void Cache_ForEachResetFlag(void)
   iVar1 = Cache_FindNextEntry();
   while (iVar1 != 0) {
     Pool_ReleaseNodes();
-    FUN_005a3940();
+    Obj_SetFlagResetCounter();
     iVar1 = Cache_FindNextEntry();
   }
   return;
@@ -10276,12 +10282,13 @@ void Singleton_ReleaseDestroyB(void)
 // 005a3930  gaia::AI::vf31
 // (thunk/external - skipped)
 
-// 005a3940  FUN_005a3940
+// 005a3940  Obj_SetFlagResetCounter
 
 /* AI guess (low): Reset_FlagAndCounter - sets flag 0x280, clears counter 0x198
-   AI guess (low): Obj_SetFlagResetCounter - Sets flag 0x280, clears counter 0x198 */
+   AI guess (low): Obj_SetFlagResetCounter - Sets flag 0x280, clears counter 0x198
+   AI name (med): Sets flag 0x280, clears counter 0x198 */
 
-void FUN_005a3940(void)
+void Obj_SetFlagResetCounter(void)
 
 {
   int in_ECX;
@@ -10380,12 +10387,13 @@ undefined4 * Vec3_GetFloatMaxStatic(void)
 
 
 
-// 005a4070  FUN_005a4070
+// 005a4070  Wrap_RandCheckThreshold
 
 /* AI guess (low): Wrap_Unk_00bc24f0 - converts float and forwards to call
-   AI guess (low): Thunk_Conv_Float_00bc24f0 - Converts float and forwards to unnamed helper */
+   AI guess (low): Thunk_Conv_Float_00bc24f0 - Converts float and forwards to unnamed helper
+   AI name (med): Converts float and forwards to Rand_CheckCachedThreshold */
 
-void FUN_005a4070(double *param_1,undefined4 param_2)
+void Wrap_RandCheckThreshold(double *param_1,undefined4 param_2)
 
 {
   param_1 = (double *)(float)*param_1;
@@ -10518,7 +10526,7 @@ void Scene_ApplyFlagToEntries(char param_1)
         if (param_1 == '\0') {
           cVar1 = (**(code **)(*piVar3 + 0x18c))();
           if (cVar1 != '\0') {
-            FUN_005bdd70(0xbf800000);
+            Wrap_ObjSetPendingValueFlag(0xbf800000);
           }
         }
         else {
@@ -10795,12 +10803,13 @@ void Array_CopyDwordsNullable(undefined4 *param_1,undefined4 *param_2,undefined4
 
 
 
-// 005a4ce0  FUN_005a4ce0
+// 005a4ce0  Class_SetPtrField360
 
 /* AI guess (low): Unk_SetField0x360 - stores param+4 into offset 0x360
-   AI guess (low): Class_SetPtrField360 - Stores param+4 into offset 0x360, or zero */
+   AI guess (low): Class_SetPtrField360 - Stores param+4 into offset 0x360, or zero
+   AI name (med): Stores param+4 into offset 0x360, or zero */
 
-void FUN_005a4ce0(int param_1)
+void Class_SetPtrField360(int param_1)
 
 {
   int in_ECX;
@@ -10815,12 +10824,13 @@ void FUN_005a4ce0(int param_1)
 
 
 
-// 005a4d10  FUN_005a4d10
+// 005a4d10  Class_SetOptionalField35c
 
 /* AI guess (low): Class_SetOptionalPtr - stores field from param or zero
-   AI guess (low): Class_SetOptionalField35c - Stores param+4 into offset 0x35c, or zero */
+   AI guess (low): Class_SetOptionalField35c - Stores param+4 into offset 0x35c, or zero
+   AI name (med): Stores param+4 into offset 0x35C, or zero */
 
-void FUN_005a4d10(int param_1)
+void Class_SetOptionalField35c(int param_1)
 
 {
   int in_ECX;
@@ -11060,13 +11070,13 @@ void Table_SetSlotFromNode(int param_1,int param_2)
 
 
 
-// 005a5140  FUN_005a5140
+// 005a5140  Table_TestLookupMatch
 
 /* AI guess (low): Resource_GetValueByIndex - Returns value from helper by index
    AI guess (low): Table_TestLookupMatch - Compares table lookup result against param, returns flag
-    */
+   AI name (med): Compares table lookup result against param, returns flag */
 
-uint FUN_005a5140(int param_1,uint param_2)
+uint Table_TestLookupMatch(int param_1,uint param_2)
 
 {
   int iVar1;
@@ -12188,12 +12198,13 @@ void Catch_All_005a6a4a(void)
 
 
 
-// 005a6a70  FUN_005a6a70
+// 005a6a70  Init_SetNullAndSentinel
 
 /* AI guess (low): Init_NullAndMinusOne - sets pointer null and field to -1
-   AI guess (low): Init_SetNullAndSentinel - Sets pointer null and field to -1 */
+   AI guess (low): Init_SetNullAndSentinel - Sets pointer null and field to -1
+   AI name (med): Sets pointer null and field to -1 */
 
-void FUN_005a6a70(void)
+void Init_SetNullAndSentinel(void)
 
 {
   undefined4 uVar1;
@@ -14027,7 +14038,7 @@ void Mode_DispatchByState(void)
   int iVar1;
   
   Obj_CheckStateAndDispatch();
-  iVar1 = FUN_005b2470();
+  iVar1 = Class_LazyHandleFromLookup();
   if (iVar1 == 5) {
     Queue_DrainUntilEmpty();
     return;
@@ -14037,7 +14048,7 @@ void Mode_DispatchByState(void)
     return;
   }
   if (iVar1 == 7) {
-    FUN_005a3940();
+    Obj_SetFlagResetCounter();
     return;
   }
   return;
@@ -14055,13 +14066,13 @@ void State_DispatchByMode(void)
   int iVar1;
   
   Obj_CheckStateAndDispatch();
-  iVar1 = FUN_005b2470();
+  iVar1 = Class_LazyHandleFromLookup();
   if (iVar1 == 5) {
     Container_ForEachApply(0);
   }
   else {
     if (iVar1 == 6) {
-      FUN_005a3130(0);
+      Cache_ForEachApplyScene(0);
       return;
     }
     if (iVar1 == 7) {
@@ -14085,13 +14096,13 @@ void Scene_DispatchModeInit(void)
   int iVar1;
   
   Obj_CheckStateAndDispatch();
-  iVar1 = FUN_005b2470();
+  iVar1 = Class_LazyHandleFromLookup();
   if (iVar1 == 5) {
     Container_ForEachApply(1);
   }
   else {
     if (iVar1 == 6) {
-      FUN_005a3130(1);
+      Cache_ForEachApplyScene(1);
       return;
     }
     if (iVar1 == 7) {
@@ -14116,7 +14127,7 @@ undefined4 Mode_CallIfType5to7(void)
   int iVar2;
   
   piVar1 = (int *)Obj_CheckStateAndDispatch();
-  iVar2 = FUN_005b2470();
+  iVar2 = Class_LazyHandleFromLookup();
   if (((iVar2 == 5) || (iVar2 == 6)) || (iVar2 == 7)) {
     (**(code **)(*piVar1 + 0x148))();
   }
@@ -14137,7 +14148,7 @@ undefined4 State_NotifyIfActive(void)
   int iVar2;
   
   piVar1 = (int *)Obj_CheckStateAndDispatch();
-  iVar2 = FUN_005b2470();
+  iVar2 = Class_LazyHandleFromLookup();
   if (((iVar2 == 5) || (iVar2 == 6)) || (iVar2 == 7)) {
     (**(code **)(*piVar1 + 0x14c))();
   }
@@ -14725,7 +14736,7 @@ void gaia::Action_Migrate::vf33(void)
     uVar1 = State_GetOutputForMode(uVar1);
     uVar2 = Handle_ResolveSelfPtr();
     uVar2 = State_GetOutputForMode(uVar2);
-    uVar3 = FUN_005b2470();
+    uVar3 = Class_LazyHandleFromLookup();
     switch(uVar3) {
     case 2:
       Obj_ProcessWithPathSep(uVar1,uVar2);

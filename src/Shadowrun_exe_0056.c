@@ -695,7 +695,8 @@ void Transform_IsApproxEqual(undefined1 *param_1,float *param_2,float param_3)
 // 00b3e7f0  FUN_00b3e7f0
 
 /* AI guess (low): Obj_BuildTransformAndApply - Builds transform from object fields, calls apply
-   helper */
+   helper
+   AI guess (low): Obj_BuildTransformAndApply - builds transform from object fields, calls apply */
 
 void FUN_00b3e7f0(undefined4 param_1)
 
@@ -746,7 +747,8 @@ void FUN_00b3e7f0(undefined4 param_1)
 // 00b3e920  FUN_00b3e920
 
 /* AI guess (low): Havok_CopyQueryResult - copies query result into output
-   AI guess (low): Query_CopyResult - Copies query result into output */
+   AI guess (low): Query_CopyResult - Copies query result into output
+   AI guess (low): Query_CopyResult - copies query result into output fields */
 
 void FUN_00b3e920(undefined4 param_1,undefined4 param_2)
 
@@ -831,12 +833,13 @@ void Math_QuatToInverseMatrix(float *param_1)
 
 
 
-// 00b3ebd0  FUN_00b3ebd0
+// 00b3ebd0  Thunk_ComputeIntoLocal
 
 /* AI guess (low): Wrap_ComputeIntoLocal - builds local buffer then calls helper
-   AI guess (low): Wrap_ComputeIntoLocal - Builds local buffer then calls helper */
+   AI guess (low): Wrap_ComputeIntoLocal - Builds local buffer then calls helper
+   AI name (med): builds local buffer then calls helper */
 
-void FUN_00b3ebd0(undefined1 param_1)
+void Thunk_ComputeIntoLocal(undefined1 param_1)
 
 {
   undefined1 local_40 [64];
@@ -848,12 +851,13 @@ void FUN_00b3ebd0(undefined1 param_1)
 
 
 
-// 00b3ec00  FUN_00b3ec00
+// 00b3ec00  Thunk_InitAndApplyTransform
 
 /* AI guess (low): Wrap_InitAndApply - init helper then apply helper
-   AI guess (low): Thunk_InitAndApplyTransform - Init helper then apply helper */
+   AI guess (low): Thunk_InitAndApplyTransform - Init helper then apply helper
+   AI name (med): init helper then apply helper */
 
-void FUN_00b3ec00(void)
+void Thunk_InitAndApplyTransform(void)
 
 {
   undefined1 local_40 [64];
@@ -990,7 +994,8 @@ float10 Havok::hk_00b3ed00(void)
 
 // 00b3efd0  FUN_00b3efd0
 
-/* AI guess (low): Math_BisectSolve11 - Bisection search converging near value 11 */
+/* AI guess (low): Math_BisectSolve11 - Bisection search converging near value 11
+   AI guess (low): Math_BisectSolve11 - bisection search converging near value 11 */
 
 float10 FUN_00b3efd0(void)
 
@@ -1049,7 +1054,8 @@ float10 Rand_NextFloat(void)
 
 // 00b3f260  FUN_00b3f260
 
-/* AI guess (low): Unk_ReturnIndexLookup - Returns index for uint key */
+/* AI guess (low): Unk_ReturnIndexLookup - Returns index for uint key
+   AI guess (low): Math_FloatBitsToIndex - returns index for uint key, bit manipulation */
 
 int FUN_00b3f260(uint param_1)
 
@@ -1889,7 +1895,8 @@ void Havok::hk_00b40d80(undefined4 param_1,int param_2)
 // 00b40da0  FUN_00b40da0
 
 /* AI guess (low): Pose_UpdateFromParams - updates pose fields from inputs
-   AI guess (low): Pose_UpdateFromParams - Updates pose fields from inputs */
+   AI guess (low): Pose_UpdateFromParams - Updates pose fields from inputs
+   AI guess (low): Pose_UpdateFromParams - updates pose fields from inputs, quaternion math */
 
 void FUN_00b40da0(float *param_1,float *param_2,float *param_3,float *param_4)
 
@@ -2069,7 +2076,8 @@ void Swap_FieldPairs(void)
 // 00b41340  FUN_00b41340
 
 /* AI guess (low): Obj_CopyPartialState_00b41340 - copies eleven fields from source state
-   AI guess (low): Obj_CopyPartialState - Copies eleven fields from source state */
+   AI guess (low): Obj_CopyPartialState - Copies eleven fields from source state
+   AI guess (low): Obj_CopyPartialState - copies eleven fields from source state */
 
 void FUN_00b41340(undefined4 *param_1)
 
@@ -2475,7 +2483,8 @@ void Mat3x4_ScaleAll(float param_1)
 
 // 00b41c70  FUN_00b41c70
 
-/* AI guess (low): Mat_TransformKeyBlock - Transforms 3x4 key block by matrix rows */
+/* AI guess (low): Mat_TransformKeyBlock - Transforms 3x4 key block by matrix rows
+   AI guess (low): Mat_TransformKeyBlock - transforms 3x4 key block by matrix rows */
 
 void FUN_00b41c70(int param_1,float *param_2,int param_3)
 
@@ -2539,7 +2548,8 @@ void AK::SoundEngine::RenderAudio_dup(void)
 
 // 00b41d70  FUN_00b41d70
 
-/* AI guess (low): Mat_TransformVecArray - Transforms vector array by matrix */
+/* AI guess (low): Mat_TransformVecArray - Transforms vector array by matrix
+   AI guess (low): Mat_TransformVecArray - transforms vector array by matrix */
 
 void FUN_00b41d70(float *param_1,int param_2)
 
@@ -2687,12 +2697,13 @@ void Thunk_MatTransformVecArray_00b41fa0(undefined4 param_1)
 
 
 
-// 00b42020  FUN_00b42020
+// 00b42020  Thunk_ProcessAndCopy
 
 /* AI guess (low): Wrap_ProcessAndCopy - forwards to two helpers with buffer
-   AI guess (low): Thunk_ProcessAndCopy_00b42020 - Forwards to two helpers with buffer */
+   AI guess (low): Thunk_ProcessAndCopy_00b42020 - Forwards to two helpers with buffer
+   AI name (med): forwards to two helpers with buffer */
 
-void FUN_00b42020(undefined4 param_1)
+void Thunk_ProcessAndCopy(undefined4 param_1)
 
 {
   undefined4 in_ECX;
@@ -2911,12 +2922,13 @@ void Math_QuaternionToMatrix(float *param_1)
 
 
 
-// 00b42640  FUN_00b42640
+// 00b42640  Quat_FromAxisAngleToMatrix
 
 /* AI guess (low): Wrap_Unk_00b3d450 - calls 00b3d450 then helper
-   AI guess (low): Thunk_CallB3d450Then_00b42640 - Calls 00b3d450 then a helper */
+   AI guess (low): Thunk_CallB3d450Then_00b42640 - Calls 00b3d450 then a helper
+   AI name (med): axis-angle to quaternion, then quaternion to matrix */
 
-void FUN_00b42640(undefined4 param_1,undefined4 param_2)
+void Quat_FromAxisAngleToMatrix(undefined4 param_1,undefined4 param_2)
 
 {
   undefined1 local_20 [28];
@@ -2998,7 +3010,8 @@ void Thunk_ResetThenFlush_00b42880(void)
 // 00b42930  FUN_00b42930
 
 /* AI guess (low): Unk_ProcessLargeBlock - Large block processing, no clear callees
-   AI guess (low): Unk_ProcessLargeBlock_00b42930 - Large block processing, no clear callees */
+   AI guess (low): Unk_ProcessLargeBlock_00b42930 - Large block processing, no clear callees
+   AI guess (low): Unk_ProcessLargeBlock - large block processing, no clear callees */
 
 void FUN_00b42930(undefined4 param_1,undefined4 *param_2)
 
@@ -3286,12 +3299,13 @@ void FUN_00b42930(undefined4 param_1,undefined4 *param_2)
 
 
 
-// 00b43230  FUN_00b43230
+// 00b43230  Math_CopyMatrix3x4AndApply
 
 /* AI guess (low): Math_CopyMatrix3x4AndApply - Copies twelve floats into local buffer then helper
-   AI guess (low): Math_CopyMatrix3x4AndApply - Copies twelve floats into buffer then helper */
+   AI guess (low): Math_CopyMatrix3x4AndApply - Copies twelve floats into buffer then helper
+   AI name (med): copies twelve floats into buffer then helper */
 
-void FUN_00b43230(undefined4 *param_1,undefined4 param_2)
+void Math_CopyMatrix3x4AndApply(undefined4 *param_1,undefined4 param_2)
 
 {
   undefined4 local_50;
@@ -4224,12 +4238,13 @@ void Vec_SetSizeChecked(int param_1)
 
 
 
-// 00b448b0  FUN_00b448b0
+// 00b448b0  Obj_DispatchChildrenByType
 
 /* AI guess (low): Obj_DispatchChildrenByType - iterates children, dispatches by type ids 2 and 7
-   AI guess (low): Obj_DispatchChildrenByType - Iterates children, dispatches by type ids 2 and 7 */
+   AI guess (low): Obj_DispatchChildrenByType - Iterates children, dispatches by type ids 2 and 7
+   AI name (med): iterates children, dispatches by type ids 2 and 7 */
 
-void FUN_00b448b0(int param_1)
+void Obj_DispatchChildrenByType(int param_1)
 
 {
   int iVar1;
@@ -4399,7 +4414,8 @@ void Havok::hk_00b44ad0(float *param_1,float *param_2)
 
 // 00b44c80  FUN_00b44c80
 
-/* AI guess (low): Copy_SnapshotStateToBuffer - Copies per-object state fields into buffer */
+/* AI guess (low): Copy_SnapshotStateToBuffer - Copies per-object state fields into buffer
+   AI guess (low): Copy_SnapshotStateToBuffer - copies per-object state fields into buffer */
 
 void FUN_00b44c80(int *param_1,int param_2)
 
@@ -5098,7 +5114,8 @@ void Havok::hk_00b45780(float param_1,int param_2,int *param_3,int param_4,int p
 
 // 00b465e0  FUN_00b465e0
 
-/* AI guess (low): Obj_AssignGlobalDefault - Stores global default value into object */
+/* AI guess (low): Obj_AssignGlobalDefault - Stores global default value into object
+   AI guess (low): Obj_StoreGlobalDefault - stores global default value into object */
 
 void FUN_00b465e0(void)
 
@@ -5113,7 +5130,8 @@ void FUN_00b465e0(void)
 
 // 00b465f0  FUN_00b465f0
 
-/* AI guess (low): Obj_StoreFirstDword - Copies first dword from argument into target */
+/* AI guess (low): Obj_StoreFirstDword - Copies first dword from argument into target
+   AI guess (low): Obj_StoreFirstDword - copies first dword from argument into target */
 
 void FUN_00b465f0(undefined4 *param_1)
 
@@ -5201,12 +5219,13 @@ uint Layout_GetMemberSize(int param_1,byte *param_2,undefined4 param_3)
 
 
 
-// 00b467c0  FUN_00b467c0
+// 00b467c0  Tree_ComputeMaxDepthByType
 
 /* AI guess (low): Tree_ComputeMaxDepthByType - recursive switch on node type returning max depth
-   AI guess (low): Tree_ComputeMaxDepthByType - Recursive switch on node type returns max depth */
+   AI guess (low): Tree_ComputeMaxDepthByType - Recursive switch on node type returns max depth
+   AI name (med): recursive switch on node type returns max depth */
 
-int FUN_00b467c0(int param_1,uint param_2,int param_3)
+int Tree_ComputeMaxDepthByType(int param_1,uint param_2,int param_3)
 
 {
   int iVar1;
@@ -5235,7 +5254,7 @@ int FUN_00b467c0(int param_1,uint param_2,int param_3)
     case 0x11:
     case 0x12:
     case 0x18:
-      iVar2 = FUN_00a50140();
+      iVar2 = Type_ComputeSizeRecursive();
       return iVar2;
     case 0x13:
       param_2 = (uint)*(byte *)(param_1 + 0xd);
@@ -5255,16 +5274,16 @@ int FUN_00b467c0(int param_1,uint param_2,int param_3)
       iVar2 = 1;
       Accessor_GetField4();
       iVar3 = 0;
-      iVar1 = FUN_00a4c480();
+      iVar1 = Table_SumChainCounts();
       if (0 < iVar1) {
         do {
-          iVar1 = FUN_00a4c4a0(iVar3);
-          iVar1 = FUN_00b467c0(iVar1,*(undefined1 *)(iVar1 + 0xc),param_3);
+          iVar1 = Table_EntryAtOffset(iVar3);
+          iVar1 = Tree_ComputeMaxDepthByType(iVar1,*(undefined1 *)(iVar1 + 0xc),param_3);
           if (iVar2 < iVar1) {
             iVar2 = iVar1;
           }
           iVar3 = iVar3 + 1;
-          iVar1 = FUN_00a4c480();
+          iVar1 = Table_SumChainCounts();
         } while (iVar3 < iVar1);
       }
       return iVar2;
@@ -5319,11 +5338,11 @@ void FUN_00b46890(int param_1,undefined4 param_2,int param_3)
   iVar1 = param_3;
   iVar4 = param_1;
   HashSet_Insert(param_1,0);
-  param_1 = FUN_00a4c480();
+  param_1 = Table_SumChainCounts();
   iVar5 = 0;
   if (0 < param_1) {
     do {
-      iVar2 = thunk_FUN_00a4c4a0(iVar5);
+      iVar2 = Table_EntryAtOffset(iVar5);
       if (*(int *)(iVar2 + 4) != 0) {
         uVar3 = Accessor_GetField4();
         iVar2 = Hash_ProbeSlotIndex(uVar3);
@@ -5336,7 +5355,7 @@ void FUN_00b46890(int param_1,undefined4 param_2,int param_3)
     } while (iVar5 < param_1);
   }
   while (param_1 = iVar4, param_1 != 0) {
-    FUN_00b46bc0(0,&param_1,1);
+    Array_InsertShiftRange(0,&param_1,1);
     iVar4 = Accessor_ReadField4();
   }
   return;
@@ -5347,7 +5366,8 @@ void FUN_00b46890(int param_1,undefined4 param_2,int param_3)
 // 00b46ad0  FUN_00b46ad0
 
 /* AI guess (low): Cache_CheckSizeAndGrow - size compare, grow helper
-   AI guess (low): Cache_CheckSizeAndGrow - Size compare, grow helper */
+   AI guess (low): Cache_CheckSizeAndGrow - Size compare, grow helper
+   AI guess (low): Cache_CheckSizeAndGrow - size compare then grow helper */
 
 void FUN_00b46ad0(undefined4 param_1,int param_2)
 
@@ -5363,12 +5383,13 @@ void FUN_00b46ad0(undefined4 param_1,int param_2)
 
 
 
-// 00b46bc0  FUN_00b46bc0
+// 00b46bc0  Array_InsertShiftRange
 
 /* AI guess (low): Unk_CallWithTwoArgs - Calls helper with two args
-   AI guess (low): Unk_CallWithTwoArgs_00b46bc0 - Calls helper with two args */
+   AI guess (low): Unk_CallWithTwoArgs_00b46bc0 - Calls helper with two args
+   AI name (med): shifts array elements and inserts range */
 
-void FUN_00b46bc0(int param_1,int param_2,int param_3)
+void Array_InsertShiftRange(int param_1,int param_2,int param_3)
 
 {
   int iVar1;
@@ -6032,7 +6053,7 @@ int hkBinaryPackfileReader::vf06(void)
       pcVar9 = *(code **)(*in_ECX + 0x30);
     }
     uVar4 = (*pcVar9)(iVar8,iVar2);
-    FUN_00b4faa0(uVar4,uVar3,&local_30);
+    Tree_RecursiveFindLeaf(uVar4,uVar3,&local_30);
     if (((short)piVar1[1] != 0) &&
        (*(short *)((int)piVar1 + 6) = *(short *)((int)piVar1 + 6) + -1,
        *(short *)((int)piVar1 + 6) == 0)) {
@@ -6679,7 +6700,7 @@ int hkBinaryPackfileReader::vf07(void)
     local_20 = _anon_859F87D3::PackfilePointersMapListener::vftable;
     piStack_18 = piVar5;
     uVar3 = (**(code **)(*piVar5 + 0xc))(*(undefined4 *)(iStack_1c + 0x38));
-    FUN_00b4faa0(*(undefined4 *)(in_ECX[0x1d] + 0x34),uVar3,&local_24);
+    Tree_RecursiveFindLeaf(*(undefined4 *)(in_ECX[0x1d] + 0x34),uVar3,&local_24);
     if (((short)piVar5[1] != 0) &&
        (*(short *)((int)piVar5 + 6) = *(short *)((int)piVar5 + 6) + -1,
        *(short *)((int)piVar5 + 6) == 0)) {
@@ -7085,7 +7106,8 @@ void Havok::hk_00b491b0(byte param_1)
 
 // 00b49260  FUN_00b49260
 
-/* AI guess (low): Obj_InitWithSentinel - Zeroes fields, sets sentinel values, calls helper */
+/* AI guess (low): Obj_InitWithSentinel - Zeroes fields, sets sentinel values, calls helper
+   AI guess (low): Obj_InitWithSentinel - zeroes fields, sets sentinel values, calls pool */
 
 void FUN_00b49260(void)
 
@@ -7481,7 +7503,8 @@ void hkBinaryPackfileReader::vf00(byte param_1)
 // 00b499f0  FUN_00b499f0
 
 /* AI guess (low): Map_FindMatchingValueByKey - Searches list for key and compares entry values
-   AI guess (low): Map_FindMatchingValueByKey - Searches list for key, compares entry values */
+   AI guess (low): Map_FindMatchingValueByKey - Searches list for key, compares entry values
+   AI guess (low): Map_FindMatchingValueByKey - searches list for key and compares entry values */
 
 undefined4 FUN_00b499f0(undefined4 param_1,int param_2)
 
@@ -7527,7 +7550,8 @@ undefined4 FUN_00b499f0(undefined4 param_1,int param_2)
 // 00b49a80  FUN_00b49a80
 
 /* AI guess (low): Map_FindFirstMatch - finds matching list entry and returns value
-   AI guess (low): Map_FindFirstMatch - Finds matching list entry, returns value */
+   AI guess (low): Map_FindFirstMatch - Finds matching list entry, returns value
+   AI guess (low): Map_FindFirstMatch - finds matching list entry, returns value */
 
 undefined4 FUN_00b49a80(undefined4 param_1,int param_2)
 
@@ -7639,7 +7663,7 @@ void Havok_ConstraintInit(void)
     iVar3 = Str_CompareOrdinal(uVar2);
     if (iVar3 == 0) {
       iVar3 = Vec_ElementAt0x14(2);
-      iVar4 = FUN_00a4c4a0(4);
+      iVar4 = Table_EntryAtOffset(4);
       *(undefined1 *)((uint)*(ushort *)(iVar4 + 0x12) + iVar3) = 0x19;
     }
   }
@@ -7665,11 +7689,12 @@ void hkPackfileReader::vf04(undefined4 param_1)
 
 
 
-// 00b49e20  FUN_00b49e20
+// 00b49e20  Graph_VisitRecursive
 
-/* AI guess (low): Graph_VisitRecursive - Recursively walks node graph setting visit flags */
+/* AI guess (low): Graph_VisitRecursive - Recursively walks node graph setting visit flags
+   AI name (med): recursively walks node graph setting visit flags */
 
-void FUN_00b49e20(undefined4 param_1,undefined4 param_2)
+void Graph_VisitRecursive(undefined4 param_1,undefined4 param_2)
 
 {
   uint uVar1;
@@ -7688,7 +7713,7 @@ void FUN_00b49e20(undefined4 param_1,undefined4 param_2)
           iVar2 = Vec_ElementAt0x14(iVar4);
           if (*(int *)(iVar2 + 4) != 0) {
             uVar3 = Accessor_GetField4(param_2);
-            FUN_00b49e20(uVar3);
+            Graph_VisitRecursive(uVar3);
           }
           if ((*(char *)(iVar2 + 0xc) == '\x14') && (*(char *)(iVar2 + 0xd) == '\x02')) {
             *(undefined1 *)(iVar2 + 0xc) = 0x1d;
@@ -7724,7 +7749,7 @@ void Havok_LoadVersioned(undefined4 param_1,int param_2,undefined4 param_3,undef
     Reflection_WalkClassHierarchy(param_1,param_4);
   }
   else if (3 < param_2) goto LAB_00b49efe;
-  FUN_00b49e20(param_1,param_4);
+  Graph_VisitRecursive(param_1,param_4);
 LAB_00b49efe:
   iVar1 = Str_CompareOrdinal(param_3,"Havok-3.0.0");
   if (iVar1 == 0) {
@@ -8972,12 +8997,13 @@ void Bounds_ResetMinMax(void)
 
 
 
-// 00b4c1b0  FUN_00b4c1b0
+// 00b4c1b0  Obj_ReleaseArraysAndPool
 
 /* AI guess (low): Unk_TlsCall_00b4c1b0 - TLS lookup and helper call
-   AI guess (low): Tls_CallHelperCached - TLS lookup and helper call */
+   AI guess (low): Tls_CallHelperCached - TLS lookup and helper call
+   AI name (med): frees per-child arrays then pool block */
 
-void FUN_00b4c1b0(void)
+void Obj_ReleaseArraysAndPool(void)
 
 {
   uint uVar1;
@@ -9178,7 +9204,8 @@ undefined4 Havok_ResolveClassMetadata(undefined4 *param_1)
 // 00b4c860  FUN_00b4c860
 
 /* AI guess (low): Array_PushMappedValue - maps value through lookup then appends to array
-   AI guess (low): Array_PushMappedValue - Maps value through lookup, appends to array */
+   AI guess (low): Array_PushMappedValue - Maps value through lookup, appends to array
+   AI guess (low): Array_PushMappedValue - maps value through lookup, appends to array */
 
 undefined4 FUN_00b4c860(undefined4 param_1)
 
@@ -9432,7 +9459,8 @@ void hkBaseObject::ctor_dtor(void)
 // 00b4cd60  FUN_00b4cd60
 
 /* AI guess (low): Hk_ProcessGraphRecursive - recursive havok object walk over children
-   AI guess (low): Graph_ProcessRecursive - Recursive object walk over children */
+   AI guess (low): Graph_ProcessRecursive - Recursive object walk over children
+   AI guess (low): Graph_ProcessRecursive - recursive object walk over children */
 
 void FUN_00b4cd60(int param_1,int param_2,int *param_3,int *param_4,undefined4 param_5)
 
@@ -9712,11 +9740,13 @@ void hkPackfileWriter::vf00(byte param_1)
 
 
 
-// 00b4d3a0  FUN_00b4d3a0
+// 00b4d3a0  Serialize_CopyBufferAttr
 
-/* AI guess (low): Serialize_CopyBufferAttr - Copies named buffer attribute when flag set */
+/* AI guess (low): Serialize_CopyBufferAttr - Copies named buffer attribute when flag set
+   AI name (med): copies named buffer attribute when flag set */
 
-void FUN_00b4d3a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void Serialize_CopyBufferAttr
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   char *pcVar1;
@@ -9797,17 +9827,17 @@ void Havok_BufferedStreamWrite(undefined4 param_1)
   uVar1 = Get_Field0x08(0);
   hkBufferedStreamWriter::ctor_dtor(param_1,uVar1,uVar5);
   iVar4 = 0;
-  iVar2 = FUN_00a4c480();
+  iVar2 = Table_SumChainCounts();
   if (0 < iVar2) {
     do {
-      puVar3 = (undefined4 *)FUN_00a4c4a0(iVar4);
+      puVar3 = (undefined4 *)Table_EntryAtOffset(iVar4);
       iVar2 = Table_FindEntryByNameB(*puVar3);
       if (iVar2 == 0) {
         hkBufferedStreamWriter::vf06(*(undefined2 *)((int)puVar3 + 0x12),0);
         FUN_00a4c5e0(iVar4,local_1c);
       }
       iVar4 = iVar4 + 1;
-      iVar2 = FUN_00a4c480();
+      iVar2 = Table_SumChainCounts();
     } while (iVar4 < iVar2);
   }
   hkBaseObject::ctor_dtor();
@@ -9844,7 +9874,8 @@ void List_ForEachLocked(int *param_1)
 // 00b4d5d0  FUN_00b4d5d0
 
 /* AI guess (low): Unk_ForEachEntryCopy - Loops entries calling helpers to copy values
-   AI guess (low): Unk_ForEachEntryCopy_00b4d5d0 - Loops entries calling helpers to copy values */
+   AI guess (low): Unk_ForEachEntryCopy_00b4d5d0 - Loops entries calling helpers to copy values
+   AI guess (low): Record_ForEachCopyValues - loops entries calling helpers to copy values */
 
 void FUN_00b4d5d0(int param_1,undefined4 param_2,int *param_3,int param_4)
 
@@ -9862,10 +9893,10 @@ void FUN_00b4d5d0(int param_1,undefined4 param_2,int *param_3,int param_4)
     local_14 = param_4;
     do {
       local_18 = 0;
-      iVar1 = FUN_00a4c480();
+      iVar1 = Table_SumChainCounts();
       if (0 < iVar1) {
         do {
-          iVar1 = FUN_00a4c4a0(local_18);
+          iVar1 = Table_EntryAtOffset(local_18);
           Record_SetOffsetFromHeader(param_1,iVar1);
           piVar5 = param_3;
           switch(*(undefined1 *)(iVar1 + 0xc)) {
@@ -9932,7 +9963,7 @@ LAB_00b4d722:
             }
           }
           local_18 = local_18 + 1;
-          iVar1 = FUN_00a4c480();
+          iVar1 = Table_SumChainCounts();
         } while (local_18 < iVar1);
       }
       iVar1 = Get_Field0x08();
@@ -9945,12 +9976,13 @@ LAB_00b4d722:
 
 
 
-// 00b4d780  FUN_00b4d780
+// 00b4d780  Serialize_TableOfInts
 
 /* AI guess (low): Havok_SerializeTable - hkOstream table serialization of int arrays
-   AI guess (low): Serialize_TableOfInts - Serializes int array table through substream writer */
+   AI guess (low): Serialize_TableOfInts - Serializes int array table through substream writer
+   AI name (med): serializes int array table through substream writer */
 
-void * FUN_00b4d780(int *param_1,int *param_2,int *param_3)
+void * Serialize_TableOfInts(int *param_1,int *param_2,int *param_3)
 
 {
   int iVar1;
@@ -10190,7 +10222,7 @@ undefined4 ClassRegistry_BuildTable(int *param_1,int *param_2,undefined4 *param_
       local_78 = local_78 + 1;
     } while (local_78 < local_38);
   }
-  FUN_00b4d780(&local_54,param_1,param_2);
+  Serialize_TableOfInts(&local_54,param_1,param_2);
   iVar7 = 0;
   if (0 < (int)local_5c) {
     do {
@@ -10412,7 +10444,8 @@ undefined4 Map_BuildIndexList(undefined4 param_1,int *param_2,int *param_3)
 // 00b4e380  FUN_00b4e380
 
 /* AI guess (low): Unk_Tls_00b4e380 - TlsGetValue with slot helpers
-   AI guess (low): Tls_GetOrCreateSlot - TlsGetValue with slot helpers */
+   AI guess (low): Tls_GetOrCreateSlot - TlsGetValue with slot helpers
+   AI guess (low): Array_ResizeCopyPairs - reallocates and copies pair array */
 
 void FUN_00b4e380(int *param_1)
 
@@ -11026,7 +11059,8 @@ void hkBaseObject::ctor_dtor(void)
 
 // 00b4ef60  FUN_00b4ef60
 
-/* AI guess (low): Collision_PartitionPairsByBounds - Partitions element pairs into two lists */
+/* AI guess (low): Collision_PartitionPairsByBounds - Partitions element pairs into two lists
+   AI guess (low): Collision_PartitionPairsByBounds - partitions element pairs into two lists */
 
 undefined4 FUN_00b4ef60(undefined4 param_1,undefined4 param_2,int *param_3)
 
@@ -11314,7 +11348,8 @@ void hkVersionRegistry::vf00(byte param_1)
 // 00b4f740  FUN_00b4f740
 
 /* AI guess (low): Iter_AnyTrueWithStride - loops with stride returning true if any match
-   AI guess (low): Iter_AnyTrueWithStride - Loops with stride, returns true if any match */
+   AI guess (low): Iter_AnyTrueWithStride - Loops with stride, returns true if any match
+   AI guess (low): Iter_AnyTrueWithStride - loops with stride, returns true if any match */
 
 undefined4 FUN_00b4f740(int param_1,undefined4 param_2,undefined4 param_3)
 
@@ -11375,12 +11410,13 @@ void Vec_AppendFillPairs(int param_1,undefined4 param_2)
 
 
 
-// 00b4f7f0  FUN_00b4f7f0
+// 00b4f7f0  Vec_InsertPairs
 
 /* AI guess (low): Vec_InsertPairs - inserts count pair entries at index
-   AI guess (low): Vec_InsertPairs - Inserts count pair entries at index */
+   AI guess (low): Vec_InsertPairs - Inserts count pair entries at index
+   AI name (med): inserts count pair entries at index */
 
-void FUN_00b4f7f0(int param_1)
+void Vec_InsertPairs(int param_1)
 
 {
   int iVar1;
@@ -11431,10 +11467,10 @@ undefined4 Render_WalkCommandList(int param_1,undefined4 param_2,undefined4 para
   undefined1 local_200 [512];
   
   local_210 = 0;
-  iVar1 = FUN_00a4c480();
+  iVar1 = Table_SumChainCounts();
   if (0 < iVar1) {
     do {
-      iVar1 = FUN_00a4c4a0(local_210);
+      iVar1 = Table_EntryAtOffset(local_210);
       piVar4 = (int *)((uint)*(ushort *)(iVar1 + 0x12) + param_1);
       uVar2 = param_3;
       switch(*(undefined1 *)(iVar1 + 0xc)) {
@@ -11517,7 +11553,7 @@ LAB_00b4f95b:
         }
         piVar5 = piVar4;
 LAB_00b4f9b8:
-        FUN_00b4f7f0(piVar5);
+        Vec_InsertPairs(piVar5);
         break;
       default:
         hkErrStream::ctor_dtor(local_200,0x200);
@@ -11528,7 +11564,7 @@ LAB_00b4f9b8:
         return 1;
       }
       local_210 = local_210 + 1;
-      iVar1 = FUN_00a4c480();
+      iVar1 = Table_SumChainCounts();
     } while (local_210 < iVar1);
   }
   return 0;
@@ -11536,12 +11572,13 @@ LAB_00b4f9b8:
 
 
 
-// 00b4faa0  FUN_00b4faa0
+// 00b4faa0  Tree_RecursiveFindLeaf
 
 /* AI guess (low): Tree_RecursiveFindLeaf - recursive traversal calling match callback
-   AI guess (low): Tree_RecursiveFindLeaf - Recursive traversal calling match callback */
+   AI guess (low): Tree_RecursiveFindLeaf - Recursive traversal calling match callback
+   AI name (med): recursive traversal calling match callback */
 
-undefined4 FUN_00b4faa0(undefined4 param_1,undefined4 param_2,int *param_3)
+undefined4 Tree_RecursiveFindLeaf(undefined4 param_1,undefined4 param_2,int *param_3)
 
 {
   int *piVar1;
@@ -11573,7 +11610,7 @@ joined_r0x00b4fb72:
     do {
       piVar1 = *(int **)(iVar4 + iVar2 * 8);
       if (*piVar1 != 0) {
-        iVar3 = FUN_00b4faa0(*piVar1,*(undefined4 *)(iVar4 + 4 + iVar2 * 8),param_3);
+        iVar3 = Tree_RecursiveFindLeaf(*piVar1,*(undefined4 *)(iVar4 + 4 + iVar2 * 8),param_3);
         iVar4 = local_4;
         if (iVar3 == 1) goto joined_r0x00b4fb72;
         iVar4 = local_c;
@@ -11750,12 +11787,13 @@ void Thunk_HashInsertStringKey_00b500c0(undefined4 *param_1)
 
 
 
-// 00b500e0  FUN_00b500e0
+// 00b500e0  Registry_LookupAndInvoke
 
 /* AI guess (low): Registry_LookupAndInvoke - looks up registry entry and invokes its callback
-   AI guess (low): Registry_LookupAndInvoke - Looks up registry entry and invokes its callback */
+   AI guess (low): Registry_LookupAndInvoke - Looks up registry entry and invokes its callback
+   AI name (med): looks up registry entry and invokes its callback */
 
-int FUN_00b500e0(undefined4 param_1,undefined4 param_2)
+int Registry_LookupAndInvoke(undefined4 param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -12506,11 +12544,12 @@ void hkBaseObject::ctor_dtor(void)
 
 
 
-// 00b51170  FUN_00b51170
+// 00b51170  Query_ValueOrOne
 
-/* AI guess (low): Query_ValueOrOne - Returns one if helper is zero, else helper result */
+/* AI guess (low): Query_ValueOrOne - Returns one if helper is zero, else helper result
+   AI name (med): returns one if helper is zero, else helper result */
 
-undefined4 FUN_00b51170(void)
+undefined4 Query_ValueOrOne(void)
 
 {
   int iVar1;
@@ -12596,7 +12635,8 @@ switchD_00b511e5_caseD_1:
 // 00b512a0  FUN_00b512a0
 
 /* AI guess (low): Havok_StreamWriteEntry - Appends entry to array, writes via substream writer
-   AI guess (low): Stream_WriteEntry - Appends entry to array, writes via substream writer */
+   AI guess (low): Stream_WriteEntry - Appends entry to array, writes via substream writer
+   AI guess (low): Stream_WriteEntry - appends entry to array, writes via substream writer */
 
 undefined4 FUN_00b512a0(undefined4 param_1)
 
@@ -12626,7 +12666,8 @@ undefined4 FUN_00b512a0(undefined4 param_1)
 
 // 00b51300  FUN_00b51300
 
-/* AI guess (low): Tls_GetOrDefault - TLS lookup with helper fallback */
+/* AI guess (low): Tls_GetOrDefault - TLS lookup with helper fallback
+   AI guess (low): Mem_CopyEndianSwapTls - TLS lookup with endian-swap copy helper */
 
 void FUN_00b51300(undefined4 param_1,int param_2)
 
@@ -12900,7 +12941,8 @@ void Render_DispatchByType(undefined4 param_1,int param_2)
 // 00b517a0  FUN_00b517a0
 
 /* Source: r.cpp
-   AI guess (low): Scene_WalkTypedNodes - Walks typed nodes via switch, body partial */
+   AI guess (low): Scene_WalkTypedNodes - Walks typed nodes via switch, body partial
+   AI guess (low): Scene_WalkTypedNodes - walks typed nodes via switch, body partial */
 
 int FUN_00b517a0(int param_1,undefined4 param_2,undefined4 param_3)
 
@@ -12940,10 +12982,10 @@ int FUN_00b517a0(int param_1,undefined4 param_2,undefined4 param_3)
   iVar3 = (**(code **)(*piVar2 + 0x1c))();
   iStack_254 = 0;
   iStack_23c = iVar3;
-  iVar4 = FUN_00a4c480();
+  iVar4 = Table_SumChainCounts();
   if (0 < iVar4) {
     while( true ) {
-      puVar5 = (undefined4 *)FUN_00a4c4a0(iStack_254);
+      puVar5 = (undefined4 *)Table_EntryAtOffset(iStack_254);
       (**(code **)(*piVar2 + 0x18))((uint)*(ushort *)((int)puVar5 + 0x12) + iVar3,0);
       iVar3 = Table_FindEntryByNameB(*puVar5);
       if (((iVar3 == 0) || (cVar1 = *(char *)(puVar5 + 3), *(char *)(iVar3 + 0xc) != cVar1)) ||
@@ -12971,8 +13013,8 @@ int FUN_00b517a0(int param_1,undefined4 param_2,undefined4 param_3)
         case '\x10':
         case '\x11':
         case '\x12':
-          FUN_00b51170();
-          FUN_00b51170();
+          Query_ValueOrOne();
+          Query_ValueOrOne();
           Type_ComputeElementSize();
           hkCopier_WritePlainArray(param_3,iVar3);
           break;
@@ -13023,8 +13065,8 @@ int FUN_00b517a0(int param_1,undefined4 param_2,undefined4 param_3)
           }
           break;
         case '\x18':
-          iStack_244 = FUN_00b51170();
-          iVar6 = FUN_00b51170();
+          iStack_244 = Query_ValueOrOne();
+          iVar6 = Query_ValueOrOne();
           iVar4 = iStack_244;
           if (iVar6 <= iStack_244) {
             iVar4 = iVar6;
@@ -13058,8 +13100,8 @@ int FUN_00b517a0(int param_1,undefined4 param_2,undefined4 param_3)
         case '\x19':
           uStack_24c = Accessor_GetField4();
           uStack_248 = Accessor_GetField4();
-          iVar4 = FUN_00b51170();
-          iVar6 = FUN_00b51170();
+          iVar4 = Query_ValueOrOne();
+          iVar6 = Query_ValueOrOne();
           if (iVar6 < iVar4) {
             iVar4 = iVar6;
           }
@@ -13078,8 +13120,8 @@ int FUN_00b517a0(int param_1,undefined4 param_2,undefined4 param_3)
           uStack_218 = 0;
           uStack_214 = 0;
           uStack_210 = 0;
-          iVar4 = FUN_00b51170();
-          iVar3 = FUN_00b51170();
+          iVar4 = Query_ValueOrOne();
+          iVar3 = Query_ValueOrOne();
           if (iVar4 <= iVar3) {
             iVar3 = iVar4;
           }
@@ -13091,8 +13133,8 @@ int FUN_00b517a0(int param_1,undefined4 param_2,undefined4 param_3)
           }
           break;
         case '\x1e':
-          FUN_00b51170();
-          FUN_00b51170();
+          Query_ValueOrOne();
+          Query_ValueOrOne();
           FUN_00b51300(param_3,*(undefined1 *)(in_ECX + 0xc));
           break;
         default:
@@ -13104,7 +13146,7 @@ int FUN_00b517a0(int param_1,undefined4 param_2,undefined4 param_3)
         }
       }
       iStack_254 = iStack_254 + 1;
-      iVar4 = FUN_00a4c480();
+      iVar4 = Table_SumChainCounts();
       iVar3 = iStack_23c;
       if (iVar4 <= iStack_254) break;
       piVar2 = local_240;
@@ -13177,10 +13219,10 @@ void FUN_00b51c90(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
   }
   param_7 = param_7 + 1;
   local_230 = 0;
-  iVar4 = FUN_00a4c480();
+  iVar4 = Table_SumChainCounts();
   if (0 < iVar4) {
     do {
-      puVar5 = (undefined4 *)FUN_00a4c4a0(local_230);
+      puVar5 = (undefined4 *)Table_EntryAtOffset(local_230);
       iVar4 = Table_FindEntryByNameB(*puVar5);
       if (iVar4 != 0) {
         piVar15 = (int *)((uint)*(ushort *)(iVar4 + 0x12) + param_1);
@@ -13211,8 +13253,8 @@ void FUN_00b51c90(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
           case '\x1e':
             break;
           case '\x14':
-            local_234 = FUN_00b51170();
-            iVar16 = FUN_00b51170();
+            local_234 = Query_ValueOrOne();
+            iVar16 = Query_ValueOrOne();
             if (iVar16 < local_234) {
               local_234 = iVar16;
             }
@@ -13362,7 +13404,7 @@ void FUN_00b51c90(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
                   FUN_00b51300(param_3,*(undefined1 *)(in_ECX + 0xc));
                 }
                 else {
-                  FUN_00a502a0(*piVar15);
+                  Type_GetCode(*piVar15);
                   hkCopier_WritePlainArray(param_3);
                 }
               }
@@ -13372,8 +13414,8 @@ void FUN_00b51c90(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
             uVar3 = Accessor_GetField4();
             uVar6 = Accessor_GetField4();
             uVar2 = *(ushort *)((int)puVar5 + 0x12);
-            local_23c = FUN_00b51170();
-            iVar4 = FUN_00b51170();
+            local_23c = Query_ValueOrOne();
+            iVar4 = Query_ValueOrOne();
             if (iVar4 <= local_23c) {
               local_23c = iVar4;
             }
@@ -13430,8 +13472,8 @@ void FUN_00b51c90(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
             }
             break;
           case '\x1c':
-            local_23c = FUN_00b51170();
-            iVar4 = FUN_00b51170();
+            local_23c = Query_ValueOrOne();
+            iVar4 = Query_ValueOrOne();
             if (iVar4 <= local_23c) {
               local_23c = iVar4;
             }
@@ -13474,7 +13516,7 @@ void FUN_00b51c90(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
         }
       }
       local_230 = local_230 + 1;
-      iVar4 = FUN_00a4c480();
+      iVar4 = Table_SumChainCounts();
     } while (local_230 < iVar4);
   }
   return;
@@ -14508,12 +14550,13 @@ void hkReorientAction::vf00(byte param_1)
 
 
 
-// 00b546c0  FUN_00b546c0
+// 00b546c0  Collect_ChildValues
 
 /* AI guess (low): Collect_ChildValues - gathers nonzero values from child list into vector
-   AI guess (low): Collect_ChildValues - Gathers nonzero child values into vector */
+   AI guess (low): Collect_ChildValues - Gathers nonzero child values into vector
+   AI name (med): gathers nonzero child values into vector */
 
-void FUN_00b546c0(int param_1,int param_2,int *param_3)
+void Collect_ChildValues(int param_1,int param_2,int *param_3)
 
 {
   int *piVar1;
@@ -14619,7 +14662,7 @@ void Array_ScaleByCount(undefined4 param_1,undefined4 param_2,float param_3,floa
   local_c = 0;
   local_8 = 0;
   local_4 = -0x80000000;
-  FUN_00b546c0(param_1,param_2,&local_c);
+  Collect_ChildValues(param_1,param_2,&local_c);
   iVar2 = local_4;
   if (local_8 != 0) {
     iVar3 = 0;
@@ -14711,12 +14754,13 @@ void hkPoweredChainMapper::vf00(byte param_1)
 
 
 
-// 00b558a0  FUN_00b558a0
+// 00b558a0  Obj_EnsureWorldInfo
 
 /* AI guess (low): Obj_EnsureWorldInfo - creates world info once then runs update helpers
-   AI guess (low): Obj_EnsureWorldInfo - Creates world info once, runs update helpers */
+   AI guess (low): Obj_EnsureWorldInfo - Creates world info once, runs update helpers
+   AI name (med): creates world info once, runs update helpers */
 
-void FUN_00b558a0(void)
+void Obj_EnsureWorldInfo(void)
 
 {
   int iVar1;
@@ -14782,11 +14826,12 @@ int Physics_CreateWorldFilter(char param_1)
 
 
 
-// 00b55a60  FUN_00b55a60
+// 00b55a60  List_FindFirstMatching
 
-/* AI guess (low): List_FindFirstMatching - Returns first list entry passing predicate */
+/* AI guess (low): List_FindFirstMatching - Returns first list entry passing predicate
+   AI name (med): returns first entry matching name, case ignored */
 
-undefined4 FUN_00b55a60(undefined4 param_1)
+undefined4 List_FindFirstMatching(undefined4 param_1)
 
 {
   int iVar1;
@@ -16824,7 +16869,8 @@ void hkConstrainedSystemFilter::vf02(void)
 // 00b58790  FUN_00b58790
 
 /* AI guess (low): Wrap_MakeShapeFilter - Constructs shape collection filter, returns result
-   AI guess (low): Collision_MakeShapeFilter - Constructs shape collection filter, returns result */
+   AI guess (low): Collision_MakeShapeFilter - Constructs shape collection filter, returns result
+   AI guess (low): Collision_MakeShapeFilter - constructs shape collection filter, returns result */
 
 undefined4 FUN_00b58790(void)
 
@@ -17436,12 +17482,13 @@ void Havok::hk_00b59160(float param_1)
 
 
 
-// 00b59380  FUN_00b59380
+// 00b59380  Class_AddRayHit
 
 /* AI guess (low): Class_AddRayHit - tests dot product and appends normalized hit vector
-   AI guess (low): Class_AddRayHit - Tests dot product, appends normalized hit vector */
+   AI guess (low): Class_AddRayHit - Tests dot product, appends normalized hit vector
+   AI name (med): tests dot product, appends normalized hit vector */
 
-undefined2 FUN_00b59380(float param_1,int *param_2)
+undefined2 Class_AddRayHit(float param_1,int *param_2)
 
 {
   float fVar1;
@@ -18600,7 +18647,7 @@ void Havok::hk_00b5a910(int param_1,undefined4 param_2,int param_3,int param_4)
           (**(code **)(*in_ECX + 0xc))
                     (in_ECX[0x1d] + uStack_1cc,iVar17 + iStack_1dc,
                      *(float *)(param_1 + 8) - local_1e0);
-          cVar6 = FUN_00b59380(in_ECX[0x29],&iStack_1dc);
+          cVar6 = Class_AddRayHit(in_ECX[0x29],&iStack_1dc);
           if (cVar6 != '\0') {
             afStack_1c0[3] = *(float *)(iVar17 + 0xc + iStack_1dc);
             afStack_1c0[0] = -*(float *)(iVar17 + iStack_1dc);
@@ -18772,7 +18819,7 @@ void Havok::hk_00b5a910(int param_1,undefined4 param_2,int param_3,int param_4)
         } while (-1 < iVar17);
       }
       iStack_10c = iStack_1c8;
-      FUN_00c1ea40(&uStack_100,&fStack_130);
+      Solver_ResolveConstraintRows(&uStack_100,&fStack_130);
       pvVar7 = TlsGetValue(DAT_0195b8f8);
       puVar10 = *(undefined4 **)((int)pvVar7 + 4);
       if (puVar10 < *(undefined4 **)((int)pvVar7 + 0xc)) {
@@ -19136,7 +19183,7 @@ void Havok::hk_00b5ba00(float *param_1,undefined4 *param_2,undefined4 param_3)
     local_d4 = 0;
     do {
       (**(code **)(*in_ECX + 0xc))(in_ECX[0x1d] + (int)local_d8,local_d4 + local_d0,0);
-      FUN_00b59380(in_ECX[0x29],&local_d0);
+      Class_AddRayHit(in_ECX[0x29],&local_d0);
       local_d4 = local_d4 + 0x40;
       local_d8 = (float)((int)local_d8 + 0x30);
       iVar12 = iVar12 + 1;
@@ -19261,7 +19308,7 @@ void Havok::hk_00b5ba00(float *param_1,undefined4 *param_2,undefined4 param_3)
     } while (iVar19 < iStack_14);
   }
   local_cc = iVar12;
-  FUN_00c1ea40(&uStack_60,auStack_90);
+  Solver_ResolveConstraintRows(&uStack_60,auStack_90);
   param_2[0xb] = 0;
   param_2[10] = 0;
   param_2[9] = 0;
@@ -19501,7 +19548,7 @@ void Perf_CheckRdtscSupport(float *param_1,undefined1 *param_2)
     local_c4 = 0;
     do {
       (**(code **)(*in_ECX + 0xc))(in_ECX[0x1d] + local_c8,local_c4 + local_c0,0);
-      FUN_00b59380(in_ECX[0x29],&local_c0);
+      Class_AddRayHit(in_ECX[0x29],&local_c0);
       local_c4 = local_c4 + 0x40;
       local_c8 = local_c8 + 0x30;
       iVar11 = iVar11 + 1;
@@ -19565,7 +19612,7 @@ void Perf_CheckRdtscSupport(float *param_1,undefined1 *param_2)
   while (iVar8 = iVar8 + -1, -1 < iVar8) {
     (**(code **)(**(int **)(in_ECX[0x20] + iVar8 * 4) + 4))(in_ECX + 0x1d,&uStack_60);
   }
-  FUN_00c1ea40(&uStack_60,auStack_90);
+  Solver_ResolveConstraintRows(&uStack_60,auStack_90);
   fStack_80 = fStack_80 - (float)in_ECX[4];
   fStack_7c = fStack_7c - (float)in_ECX[5];
   fStack_78 = fStack_78 - (float)in_ECX[6];

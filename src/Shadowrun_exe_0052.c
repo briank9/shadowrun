@@ -5764,7 +5764,8 @@ void hkSphereCapsuleAgent::vf02
 
 /* AI guess (low): Mat_TransformAABB - four by four matrix transform of bounds, truncated
    AI guess (low): Geo_AabbClosestPoint - four by four transform of bounds, closest point on segment
-    */
+   AI guess (low): Mat_TransformAabbClosestPoint - transforms bounds by matrix, closest point on
+   segment */
 
 undefined4 FUN_00a7f3e0(int *param_1,int *param_2,int param_3,float *param_4)
 
@@ -7310,14 +7311,16 @@ void Collide_SphereSphereTest
 
 
 
-// 00a818a0  FUN_00a818a0
+// 00a818a0  Obj_InitFromMatricesAndSums
 
 /* AI guess (low): Obj_InitFromMatricesAndSums - copies two matrices and computes derived sums into
-   fields */
+   fields
+   AI name (med): copies two matrices and derived sums into fields */
 
-void FUN_00a818a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5,undefined4 *param_6,undefined4 param_7,undefined4 *param_8,
-                 undefined4 param_9,undefined4 *param_10,undefined4 param_11)
+void Obj_InitFromMatricesAndSums
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 *param_6,undefined4 param_7,undefined4 *param_8,
+               undefined4 param_9,undefined4 *param_10,undefined4 param_11)
 
 {
   undefined4 uVar1;
@@ -16411,7 +16414,8 @@ joined_r0x00a8e831:
 // 00a8ea10  FUN_00a8ea10
 
 /* AI guess (low): Unk_LargeComputeB - Large computation with pointer params
-   AI guess (low): Xform_LargeComputeB - large computation with pointer params, float pipeline */
+   AI guess (low): Xform_LargeComputeB - large computation with pointer params, float pipeline
+   AI guess (low): Xform_LargeComputeB - large computation with pointer params, body cut */
 
 void FUN_00a8ea10(int *param_1,undefined4 *param_2,int *param_3,undefined4 param_4)
 
@@ -20709,12 +20713,13 @@ void hkSimpleClosestContactCollector::ctor_dtor
 
 
 
-// 00a94ca0  FUN_00a94ca0
+// 00a94ca0  Table_ContainsTwoCharKey
 
 /* AI guess (low): Str_ScanPrefixLoop - Loops over characters of parameter string, cut body
-   AI guess (low): Table_ContainsTwoCharKey - loops entries comparing two-character key */
+   AI guess (low): Table_ContainsTwoCharKey - loops entries comparing two-character key
+   AI name (med): loops entries comparing two-character key */
 
-void FUN_00a94ca0(undefined1 *param_1,char *param_2)
+void Table_ContainsTwoCharKey(undefined1 *param_1,char *param_2)
 
 {
   int iVar1;
@@ -20781,7 +20786,7 @@ uint Havok_PushSlotIfFree(undefined4 param_1,undefined4 param_2,undefined4 *para
   if (8 < bVar1) {
     return 0xffffffff;
   }
-  pcVar3 = (char *)FUN_00a94ca0(&param_3,param_3);
+  pcVar3 = (char *)Table_ContainsTwoCharKey(&param_3,param_3);
   if ((*pcVar3 == '\0') && (uVar4 = (uint)bVar1, uVar4 < 8)) {
     *(undefined4 *)(in_ECX + uVar4 * 4) = *puVar2;
     *(char *)(in_ECX + 0x21) = *(char *)(in_ECX + 0x21) + '\x01';
@@ -20792,12 +20797,13 @@ uint Havok_PushSlotIfFree(undefined4 param_1,undefined4 param_2,undefined4 *para
 
 
 
-// 00a94d60  FUN_00a94d60
+// 00a94d60  Array_RemoveSlotSwapLast
 
 /* AI guess (low): Unk_Leaf_00a94d60 - Small leaf, no callees or strings
-   AI guess (low): Unk_RemoveSlotFromCount - Copies last array slot, decrements count byte */
+   AI guess (low): Unk_RemoveSlotFromCount - Copies last array slot, decrements count byte
+   AI name (med): copies last slot into removed index, decrements count */
 
-void FUN_00a94d60(int param_1)
+void Array_RemoveSlotSwapLast(int param_1)
 
 {
   int in_ECX;
@@ -22124,13 +22130,13 @@ void Serialize_ReadGainParamPairs(undefined4 param_1)
   undefined4 local_c;
   undefined1 local_8 [8];
   
-  puVar1 = (undefined4 *)FUN_00bd92a0(local_8);
+  puVar1 = (undefined4 *)Obj_CopyPairFromCall(local_8);
   local_10 = *puVar1;
-  iVar2 = FUN_00bd92a0(local_8);
+  iVar2 = Obj_CopyPairFromCall(local_8);
   local_c = *(undefined4 *)(iVar2 + 4);
-  puVar1 = (undefined4 *)FUN_00bd92a0(local_8);
+  puVar1 = (undefined4 *)Obj_CopyPairFromCall(local_8);
   local_18 = *puVar1;
-  iVar2 = FUN_00bd92a0(local_8);
+  iVar2 = Obj_CopyPairFromCall(local_8);
   local_14 = *(undefined4 *)(iVar2 + 4);
   Serialize_GainParams(&local_10,&local_18,param_1);
   return;
@@ -22155,13 +22161,13 @@ void Audio_CopyControlDataGains(undefined4 param_1,undefined4 param_2,undefined4
   
   Xml_FindChildNode(param_1,"controlData");
   Xml_FindChildNode(param_2,"controlData");
-  puVar1 = (undefined4 *)FUN_00bd92a0(local_10);
+  puVar1 = (undefined4 *)Obj_CopyPairFromCall(local_10);
   local_18 = *puVar1;
-  iVar2 = FUN_00bd92a0(local_10);
+  iVar2 = Obj_CopyPairFromCall(local_10);
   local_14 = *(undefined4 *)(iVar2 + 4);
-  puVar1 = (undefined4 *)FUN_00bd92a0(local_10);
+  puVar1 = (undefined4 *)Obj_CopyPairFromCall(local_10);
   local_20 = *puVar1;
-  iVar2 = FUN_00bd92a0(local_10);
+  iVar2 = Obj_CopyPairFromCall(local_10);
   local_1c = *(undefined4 *)(iVar2 + 4);
   Xml_FindChildNode(&local_20,"gains");
   Xml_FindChildNode(&local_18,"gains");
@@ -22367,13 +22373,13 @@ void Anim_ReadKeyPairsAndAppend(undefined4 param_1)
   undefined4 local_c;
   undefined1 local_8 [8];
   
-  puVar1 = (undefined4 *)FUN_00bd92a0(local_8);
+  puVar1 = (undefined4 *)Obj_CopyPairFromCall(local_8);
   local_10 = *puVar1;
-  iVar2 = FUN_00bd92a0(local_8);
+  iVar2 = Obj_CopyPairFromCall(local_8);
   local_c = *(undefined4 *)(iVar2 + 4);
-  puVar1 = (undefined4 *)FUN_00bd92a0(local_8);
+  puVar1 = (undefined4 *)Obj_CopyPairFromCall(local_8);
   local_18 = *puVar1;
-  iVar2 = FUN_00bd92a0(local_8);
+  iVar2 = Obj_CopyPairFromCall(local_8);
   local_14 = *(undefined4 *)(iVar2 + 4);
   Vec_AppendTwoShortsSeven(&local_10,&local_18,param_1);
   return;
@@ -22448,11 +22454,11 @@ void Loop_ForEachPairCallback(undefined4 param_1,code *param_2)
   piVar1 = (int *)Array_ElementAddr8(0);
   piVar2 = (int *)Array_ElementAddr8(0);
   local_10 = 0;
-  iVar3 = FUN_00bd92a0(local_20);
+  iVar3 = Obj_CopyPairFromCall(local_20);
   local_c = *(undefined4 *)(iVar3 + 4);
   iVar4 = 0;
   local_18 = 0;
-  iVar3 = FUN_00bd92a0(local_20);
+  iVar3 = Obj_CopyPairFromCall(local_20);
   local_14 = *(undefined4 *)(iVar3 + 4);
   iVar3 = Get_Field0x08();
   local_20[0] = Get_Field0x08();
@@ -22610,9 +22616,9 @@ void Anim_ParseDeltaCompressedHeader(undefined4 param_1,undefined4 param_2,int *
   piVar2 = (int *)FUN_00bd9160(0);
   *piVar2 = local_5c;
   Symbol_LookupStringOffset(local_38,local_34,"qFormat");
-  FUN_00bd92a0(&local_40);
+  Obj_CopyPairFromCall(&local_40);
   Symbol_LookupStringOffset(local_50,local_4c,"qFormat");
-  FUN_00bd92a0(&local_48);
+  Obj_CopyPairFromCall(&local_48);
   Symbol_LookupStringOffset(local_40,local_3c,"offset");
   iVar3 = FUN_00bd9100();
   uVar1 = *(uint *)(iVar3 + 4);
@@ -22743,9 +22749,9 @@ void HkAnim_SerializeWaveletData(undefined4 param_1,undefined4 param_2,int *para
   puVar1 = (undefined4 *)FUN_00bd9160(0);
   *puVar1 = local_58;
   Symbol_LookupStringOffset(local_44,local_40,"qFormat");
-  FUN_00bd92a0(&local_3c);
+  Obj_CopyPairFromCall(&local_3c);
   Symbol_LookupStringOffset(local_54,local_50,"qFormat");
-  FUN_00bd92a0(&local_4c);
+  Obj_CopyPairFromCall(&local_4c);
   Symbol_LookupStringOffset(local_3c,local_38,"offset");
   iVar2 = FUN_00bd9100();
   iVar2 = *(int *)(iVar2 + 4);
@@ -23140,11 +23146,11 @@ void Sync_MultithreadLockForward(undefined4 param_1,undefined4 param_2,undefined
   
   Xml_FindChildNode(param_1,"multithreadLock");
   Xml_FindChildNode(param_2,"multithreadLock");
-  FUN_00bd92a0(local_8);
-  FUN_00bd92a0(local_8);
-  puVar1 = (undefined4 *)FUN_00bd92a0(local_8);
+  Obj_CopyPairFromCall(local_8);
+  Obj_CopyPairFromCall(local_8);
+  puVar1 = (undefined4 *)Obj_CopyPairFromCall(local_8);
   local_10 = *puVar1;
-  iVar2 = FUN_00bd92a0(local_8);
+  iVar2 = Obj_CopyPairFromCall(local_8);
   local_c = *(undefined4 *)(iVar2 + 4);
   Serialize_ThreadLockFields(local_8,&local_10,param_3);
   return;
@@ -23213,7 +23219,8 @@ void Simulation_ParseSettings(undefined4 param_1,undefined4 param_2)
 // 00a999b0  FUN_00a999b0
 
 /* AI guess (low): Obj_ComputeLastIndexOffset - Returns offset plus field value
-   AI guess (low): Obj_GetOffsetPlusField - Returns helper offset plus ushort field */
+   AI guess (low): Obj_GetOffsetPlusField - Returns helper offset plus ushort field
+   AI guess (low): Obj_GetOffsetPlusField - returns helper offset plus ushort field */
 
 int FUN_00a999b0(void)
 
@@ -23223,9 +23230,9 @@ int FUN_00a999b0(void)
   undefined4 *puVar3;
   undefined1 local_8 [8];
   
-  FUN_00bd92a0(local_8);
-  iVar2 = FUN_00a4c480();
-  puVar3 = (undefined4 *)FUN_00a4c4a0(iVar2 + -1);
+  Obj_CopyPairFromCall(local_8);
+  iVar2 = Table_SumChainCounts();
+  puVar3 = (undefined4 *)Table_EntryAtOffset(iVar2 + -1);
   Xml_FindChildOffsetPair(local_8,*puVar3);
   iVar2 = FUN_00bd9210();
   uVar1 = *(ushort *)(iVar2 + 0x12);

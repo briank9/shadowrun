@@ -4621,7 +4621,7 @@ void Unwind_00e644f3(void)
 void Unwind_00e644fe(void)
 
 {
-  FUN_008bb4f0();
+  Buf_FreeAndResetB();
   return;
 }
 
@@ -4632,7 +4632,7 @@ void Unwind_00e644fe(void)
 void Unwind_00e64509(void)
 
 {
-  FUN_008bb4f0();
+  Buf_FreeAndResetB();
   return;
 }
 

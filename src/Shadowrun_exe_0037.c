@@ -189,7 +189,7 @@ void Scene_UpdateAndPickTarget(void)
           do {
             Pool_ReleaseNodes();
             cVar2 = (**(code **)(*piVar3 + 0xec))();
-            if ((cVar2 == '\0') && (cVar2 = FUN_007701a0(), cVar2 == '\0')) {
+            if ((cVar2 == '\0') && (cVar2 = Class_GetNestedFlag404(), cVar2 == '\0')) {
               if (iVar5 == 0) {
                 Game_UpdateStateAfterChecks(0);
                 return;
@@ -1086,11 +1086,11 @@ int * Ai_FindNearestCandidateScored(float *param_1,int param_2)
         cVar5 = Get_ObjFlag0x5DOrZero();
         goto LAB_00845ca8;
       case 3:
-        cVar5 = FUN_007700b0();
+        cVar5 = Getter_GetFlagAt340();
         if (cVar5 != '\0') goto LAB_00845cac;
         break;
       case 4:
-        cVar5 = FUN_007700b0();
+        cVar5 = Getter_GetFlagAt340();
 LAB_00845ca8:
         if (cVar5 == '\0') {
 LAB_00845cac:
@@ -1164,7 +1164,7 @@ LAB_00845df0:
     case 3:
       goto switchD_00845e20_caseD_3;
     case 4:
-      cVar1 = FUN_007700b0();
+      cVar1 = Getter_GetFlagAt340();
       break;
     default:
       goto switchD_00845e20_default;
@@ -1175,7 +1175,7 @@ switchD_00845e20_default:
     }
   } while( true );
 switchD_00845e20_caseD_3:
-  cVar1 = FUN_007700b0();
+  cVar1 = Getter_GetFlagAt340();
   if (cVar1 == '\0') {
     return piVar2;
   }
@@ -1254,12 +1254,13 @@ undefined4 Scene_HasActiveCandidate(void)
 
 
 
-// 00846010  FUN_00846010
+// 00846010  Obj_UpdateGameState
 
 /* AI guess (low): Obj_UpdateGameState - Updates game state via helpers
-   AI guess (low): Obj_UpdateGameState - updates state via helpers, partial */
+   AI guess (low): Obj_UpdateGameState - updates state via helpers, partial
+   AI name (med): Updates game state via cache walk and helpers */
 
-void FUN_00846010(void)
+void Obj_UpdateGameState(void)
 
 {
   char cVar1;
@@ -1274,7 +1275,7 @@ void FUN_00846010(void)
     if (iVar2 != 0) {
       while( true ) {
         Pool_ReleaseNodes();
-        cVar1 = FUN_0084a020();
+        cVar1 = Ai_TrySelectNearestAndSet();
         if (cVar1 != '\0') break;
         iVar2 = Cache_FindNextEntry();
         if (iVar2 == 0) {
@@ -1373,12 +1374,13 @@ void Vec_CopyThreeFields(undefined4 *param_1,undefined4 *param_2,undefined4 *par
 
 
 
-// 00846210  FUN_00846210
+// 00846210  Array_CopyRecords16Reverse
 
 /* AI guess (low): Unk_ProcessPtrs - Pointer processing, no clear purpose
-   AI guess (low): Array_CopyRecords16Reverse - reverse-order 16-byte record copy */
+   AI guess (low): Array_CopyRecords16Reverse - reverse-order 16-byte record copy
+   AI name (med): Reverse-order 16-byte record copy */
 
-void FUN_00846210(int param_1,int param_2,undefined4 *param_3)
+void Array_CopyRecords16Reverse(int param_1,int param_2,undefined4 *param_3)
 
 {
   undefined4 *puVar1;
@@ -1458,7 +1460,7 @@ void sr::srPlatoon::vf33(void)
   if (cVar1 == '\0') {
     return;
   }
-  FUN_00846010();
+  Obj_UpdateGameState();
   return;
 }
 
@@ -1500,11 +1502,11 @@ int * Actor_FindNearestByFilter(float *param_1,undefined4 param_2)
         cVar5 = Get_ObjFlag0x5DOrZero();
         goto LAB_008463e2;
       case 3:
-        cVar5 = FUN_007700b0();
+        cVar5 = Getter_GetFlagAt340();
         if (cVar5 != '\0') goto LAB_008463e6;
         break;
       case 4:
-        cVar5 = FUN_007700b0();
+        cVar5 = Getter_GetFlagAt340();
 LAB_008463e2:
         if (cVar5 == '\0') {
 LAB_008463e6:
@@ -1545,12 +1547,13 @@ LAB_0084649f:
 
 
 
-// 00846530  FUN_00846530
+// 00846530  Ai_UpdateLinkStateMachine
 
 /* AI guess (low): Unk_UpdateStateMachine - State machine over entries with state codes 2 and 0xc
-   AI guess (low): Ai_UpdateLinkStateMachine - state machine over entries, codes 2 and 0xc */
+   AI guess (low): Ai_UpdateLinkStateMachine - state machine over entries, codes 2 and 0xc
+   AI name (med): State machine over entries with state codes 2 and 0xC */
 
-void FUN_00846530(void)
+void Ai_UpdateLinkStateMachine(void)
 
 {
   char cVar1;
@@ -1855,7 +1858,7 @@ undefined4 sr::srPlatoon::vf32(void)
   gaia::Platoon::vf32();
   cVar1 = (**(code **)(*in_ECX + 0x108))();
   if (cVar1 != '\0') {
-    FUN_00846530();
+    Ai_UpdateLinkStateMachine();
   }
   return 1;
 }
@@ -2174,12 +2177,13 @@ void Pending_FlushAndClear(void)
 
 
 
-// 00847040  FUN_00847040
+// 00847040  Obj_ComputeBoundsMinMax
 
 /* AI guess (low): Bounds_ComputeMinMax - computes min and max bounds via vtable query
-   AI guess (low): Obj_ComputeBoundsMinMax - min/max bounds via vtable query */
+   AI guess (low): Obj_ComputeBoundsMinMax - min/max bounds via vtable query
+   AI name (med): Computes min and max bounds via vtable query */
 
-int * FUN_00847040(void)
+int * Obj_ComputeBoundsMinMax(void)
 
 {
   int iVar1;
@@ -2511,7 +2515,7 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   iVar4 = *in_ECX;
-  uVar3 = FUN_005c7c20(1,DAT_01106d90 ^ (uint)(aeStack_16 + -10));
+  uVar3 = Obj_GetLazyChildA(1,DAT_01106d90 ^ (uint)(aeStack_16 + -10));
   (**(code **)(iVar4 + 0x1c4))(uVar3);
   in_ECX[0x82] = iStack_4;
   Pending_FlushAndClear();
@@ -2826,7 +2830,7 @@ void Vec_InsertRange16(int param_1,uint param_2,undefined4 *param_3)
     iVar5 = iVar2 + param_2 * -0x10;
     uVar3 = Wrap_CopyRange16(iVar5,iVar2,iVar2);
     *(undefined4 *)(in_ECX + 8) = uVar3;
-    FUN_00846210(param_1,iVar5,iVar2);
+    Array_CopyRecords16Reverse(param_1,iVar5,iVar2);
     Vec_CopyThreeFields(param_1,param_2 * 0x10 + param_1,&local_24);
   }
   ExceptionList = local_10;
@@ -3363,10 +3367,10 @@ void sr::srSquad::vf80(void)
   int in_ECX;
   
   if ((&DAT_011e8cf4)[(*(uint *)(in_ECX + 0x35c) & 0xffff) * 2] == *(int *)(in_ECX + 0x35c)) {
-    FUN_00847040(in_ECX);
+    Obj_ComputeBoundsMinMax(in_ECX);
     return;
   }
-  FUN_00847040(in_ECX);
+  Obj_ComputeBoundsMinMax(in_ECX);
   return;
 }
 
@@ -3963,12 +3967,13 @@ int * Scan_FindFarthestToPoint(float *param_1)
 
 
 
-// 0084a020  FUN_0084a020
+// 0084a020  Ai_TrySelectNearestAndSet
 
 /* AI guess (low): Obj_BuildFromParts - Calls several build helpers, purpose unclear
-   AI guess (low): Ai_TrySelectNearestAndSet - scene count, average point, nearest search */
+   AI guess (low): Ai_TrySelectNearestAndSet - scene count, average point, nearest search
+   AI name (med): Scene count, average point, nearest entry search */
 
-undefined4 FUN_0084a020(void)
+undefined4 Ai_TrySelectNearestAndSet(void)
 
 {
   char cVar1;
@@ -6698,7 +6703,7 @@ void Level_ProcessEntityList(void)
   iVar1 = Cache_FindNextEntry();
   while (iVar1 != 0) {
     Pool_ReleaseNodes();
-    FUN_00847040(iVar1);
+    Obj_ComputeBoundsMinMax(iVar1);
     iVar1 = Pool_ReleaseInactiveNodes();
     if (iVar1 != 0) {
       Cache_ReclaimStaleNodes();
@@ -8315,12 +8320,13 @@ void Obj_ResetTo1IfZero(void)
 
 
 
-// 00850160  FUN_00850160
+// 00850160  Ai_BeginTimedState
 
 /* AI guess (low): Unk_InitWithStruct - Calls init helpers with struct
-   AI guess (low): Ai_BeginTimedState - sets fields and timestamp, calls init helpers */
+   AI guess (low): Ai_BeginTimedState - sets fields and timestamp, calls init helpers
+   AI name (med): Sets fields and timestamp, calls init helpers */
 
-void FUN_00850160(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined1 param_4)
+void Ai_BeginTimedState(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined1 param_4)
 
 {
   undefined8 uVar1;
@@ -8389,12 +8395,13 @@ LAB_008502ef:
 
 
 
-// 00850310  FUN_00850310
+// 00850310  Ai_BuildTargetLists
 
 /* AI guess (low): Unk_AllocAndPopulate - Allocation and population with several helpers
-   AI guess (low): Ai_BuildTargetLists - allocation and population with helpers */
+   AI guess (low): Ai_BuildTargetLists - allocation and population with helpers
+   AI name (med): Allocation and population of target lists with helpers */
 
-void FUN_00850310(void)
+void Ai_BuildTargetLists(void)
 
 {
   int iVar1;
@@ -8429,7 +8436,7 @@ void FUN_00850310(void)
     Vec_AppendFromList(local_1c);
     iVar6 = local_14;
     for (iVar1 = local_18; iVar1 != iVar6; iVar1 = iVar1 + 4) {
-      FUN_005c0860(0);
+      Obj_SetPtrField284(0);
     }
     local_4 = 0xffffffff;
     if (local_18 != 0) {
@@ -8601,7 +8608,7 @@ void Ai_BuildCandidateSet(void)
     Vec_AppendFromList(local_1c);
     iVar6 = local_14;
     for (iVar1 = local_18; iVar1 != iVar6; iVar1 = iVar1 + 4) {
-      FUN_005c0860(0);
+      Obj_SetPtrField284(0);
     }
     local_4 = 0xffffffff;
     if (local_18 != 0) {
@@ -8971,7 +8978,7 @@ code_r0x0085113b:
   case 0:
   case 2:
     if (*(char *)(in_ECX + 0xb0) != '\0') {
-      FUN_00850310();
+      Ai_BuildTargetLists();
       return 1;
     }
     goto code_r0x00851147;
@@ -8983,7 +8990,7 @@ code_r0x00851197:
     break;
   case 3:
     if (*(char *)(in_ECX + 0xb0) != '\0') {
-      FUN_00850310();
+      Ai_BuildTargetLists();
       return 1;
     }
     goto code_r0x0085113b;
@@ -9132,8 +9139,8 @@ LAB_00851356:
     *(undefined1 *)(in_ECX + 0xb1) = uVar2;
   }
   if (*(char *)(in_ECX + 0xb7) != '\0') {
-    FUN_00850160(*(undefined4 *)(in_ECX + 0xd0),*(undefined4 *)(in_ECX + 0xd4),
-                 *(undefined4 *)(in_ECX + 0xd8),*(undefined1 *)(in_ECX + 0xb6));
+    Ai_BeginTimedState(*(undefined4 *)(in_ECX + 0xd0),*(undefined4 *)(in_ECX + 0xd4),
+                       *(undefined4 *)(in_ECX + 0xd8),*(undefined1 *)(in_ECX + 0xb6));
     *(undefined1 *)(in_ECX + 0xb7) = 0;
     *(undefined1 *)(in_ECX + 0xb8) = 0;
   }
@@ -9472,12 +9479,13 @@ void Ai_SelectTargetState(void)
 
 
 
-// 00851d10  FUN_00851d10
+// 00851d10  Scene_CountNotMatchingFirst
 
 /* AI guess (low): Unk_CallChainA - Calls three helpers
-   AI guess (low): Scene_CountNotMatchingFirst - calls list lookup and count helpers */
+   AI guess (low): Scene_CountNotMatchingFirst - calls list lookup and count helpers
+   AI name (med): Calls list lookup and count helpers */
 
-void FUN_00851d10(void)
+void Scene_CountNotMatchingFirst(void)
 
 {
   List_GetNthValidEntry(0);
@@ -9637,7 +9645,7 @@ void Layout_ApplyAdaptiveSize(void)
     if (iVar7 != 0) {
       uVar3 = List_GetNthValidEntry(0);
       iVar7 = Count_EntriesNotMatching(1);
-      if ((iVar7 != 1) || (iVar4 = FUN_0075af70(iVar4), iVar4 < 2)) {
+      if ((iVar7 != 1) || (iVar4 = Cache_CountUnsettledEntries(iVar4), iVar4 < 2)) {
         *(undefined4 *)(in_ECX + 0xd8) = 0xffffffff;
         *(undefined4 *)(in_ECX + 0xbc) = 0;
         cVar1 = (**(code **)(*piVar8 + 0x274))();
@@ -9926,7 +9934,7 @@ void AI_PickNearestTarget(void)
           if (cVar3 != '\0') {
             uStack_48 = uStack_48 / 1.5;
           }
-          cVar3 = FUN_007700b0();
+          cVar3 = Getter_GetFlagAt340();
           if (cVar3 == '\0') {
             uStack_48 = uStack_48 * 3.0;
           }
@@ -10324,7 +10332,7 @@ undefined1 sr::teame_ctfAttack::vf32(void)
     switch(*(undefined4 *)(in_ECX + 0x44)) {
     case 1:
       AI_PickNearestTarget();
-      iVar4 = FUN_00851d10();
+      iVar4 = Scene_CountNotMatchingFirst();
       if (iVar4 == 0) {
         Obj_RebuildSlotsAndCommit();
         Seq_AdvanceTimedStep();
@@ -10594,11 +10602,11 @@ void Net_ProcessPendingPairs(undefined4 param_1,undefined4 param_2,undefined4 pa
   piVar3 = (int *)List_GetNthValidEntry(param_3);
   std::bad_alloc::ctor_dtor(0xc);
   std::bad_alloc::ctor_dtor(0xc);
-  FUN_00846530();
-  FUN_00846530();
+  Ai_UpdateLinkStateMachine();
+  Ai_UpdateLinkStateMachine();
   piVar4 = (int *)(**(code **)(*piVar4 + 0x154))();
   Class_SetHandle(*piVar4 == 0);
-  iVar5 = FUN_004cadd0(&fStack_1c);
+  iVar5 = Obj_GetFieldByIndexAC(&fStack_1c);
   if (((iVar5 < 2) || (iVar5 == 5)) || (param_4 != '\0')) {
     (**(code **)(*piVar2 + 0x204))(auStack_c,&fStack_18,(int)&uStack_20 + 3);
     if ((DAT_01279ce8 & 1) == 0) {
@@ -11602,13 +11610,15 @@ void sr::teamMapData::ctor_dtor(void)
 
 
 
-// 008562e0  FUN_008562e0
+// 008562e0  Ai_ComputeDistanceWeight
 
 /* AI guess (low): Unk_Dispatch_008562e0 - Dispatches to many helpers, no strings
-   AI guess (low): Ai_ComputeDistanceWeight - distance-band multiplier, many helpers */
+   AI guess (low): Ai_ComputeDistanceWeight - distance-band multiplier, many helpers
+   AI name (med): Distance-band multiplier from nearest entry and stats */
 
-float10 FUN_008562e0(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                    undefined1 param_5)
+float10 Ai_ComputeDistanceWeight
+                  (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+                  undefined1 param_5)
 
 {
   float fVar1;
@@ -13273,7 +13283,8 @@ Ai_CollectFilteredCandidates(int *param_1,float param_2,char param_3,char param_
            ((*(char *)(iVar5 + 0x25) == param_4 &&
             ((*(char *)(iVar5 + 0x24) == param_3 && (cVar4 = Table_CheckEntryFlag(), cVar4 == '\0'))
             )))) && (iVar5 = Pool_ReleaseInactiveNodes(), iVar5 != 0)) &&
-         (fVar8 = (float10)FUN_008562e0(*piVar7,uVar1,local_38,uVar2), 0.0 < (float)fVar8)) {
+         (fVar8 = (float10)Ai_ComputeDistanceWeight(*piVar7,uVar1,local_38,uVar2),
+         0.0 < (float)fVar8)) {
         Vec8_PushBack();
       }
     }
@@ -13419,7 +13430,7 @@ Ai_CollectWeightedCandidates(int *param_1,undefined4 *param_2,int param_3,char p
 
 
 
-// 008588d0  FUN_008588d0
+// 008588d0  Ai_FindSiblingCandidates
 
 /* WARNING: Removing unreachable block (ram,0x008589eb) */
 /* WARNING: Removing unreachable block (ram,0x008589de) */
@@ -13429,9 +13440,10 @@ Ai_CollectWeightedCandidates(int *param_1,undefined4 *param_2,int param_3,char p
 /* WARNING: Removing unreachable block (ram,0x00858a49) */
 /* WARNING: Removing unreachable block (ram,0x00858a50) */
 /* AI guess (low): Array_FindMatchingEntries - scans array for matching key fields, calls helper
-   AI guess (low): Ai_FindSiblingCandidates - scans array for matching key fields */
+   AI guess (low): Ai_FindSiblingCandidates - scans array for matching key fields
+   AI name (med): Scans array for matching key fields, pushes candidates */
 
-undefined4 FUN_008588d0(int param_1,int param_2)
+undefined4 Ai_FindSiblingCandidates(int param_1,int param_2)
 
 {
   int *piVar1;
@@ -13539,7 +13551,7 @@ void Wrap_FindMatchingAt30(undefined4 param_1)
 {
   int in_ECX;
   
-  FUN_008588d0(in_ECX + 0x30,param_1);
+  Ai_FindSiblingCandidates(in_ECX + 0x30,param_1);
   return;
 }
 
@@ -13555,7 +13567,7 @@ void Wrap_FindMatchingAt40(undefined4 param_1)
 {
   int in_ECX;
   
-  FUN_008588d0(in_ECX + 0x40,param_1);
+  Ai_FindSiblingCandidates(in_ECX + 0x40,param_1);
   return;
 }
 
@@ -13571,7 +13583,7 @@ void Wrap_FindMatchingAt50(undefined4 param_1)
 {
   int in_ECX;
   
-  FUN_008588d0(in_ECX + 0x50,param_1);
+  Ai_FindSiblingCandidates(in_ECX + 0x50,param_1);
   return;
 }
 
@@ -13587,7 +13599,7 @@ void Wrap_FindMatchingAt60(undefined4 param_1)
 {
   int in_ECX;
   
-  FUN_008588d0(in_ECX + 0x60,param_1);
+  Ai_FindSiblingCandidates(in_ECX + 0x60,param_1);
   return;
 }
 
@@ -14433,7 +14445,7 @@ int Stats_AverageOverList(undefined1 param_1)
     do {
       Pool_ReleaseNodes();
       local_14 = local_14 + 1.0;
-      iVar1 = FUN_0059de80(&param_1);
+      iVar1 = Slots_ClassifyTwoCounts(&param_1);
       local_18 = (float)iVar1 + local_18;
       iVar1 = Cache_FindNextEntry();
     } while (iVar1 != 0);

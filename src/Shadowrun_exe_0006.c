@@ -2765,7 +2765,7 @@ undefined1 IO::Stream::ctor_dtor(int param_1,int *param_2,int param_3)
   if (iVar16 != 0) {
     InterlockedIncrement((LONG *)(iVar16 + -4));
   }
-  uVar8 = FUN_0046a300(&local_e4,piVar3,&DAT_00f1bd00,uVar6);
+  uVar8 = Obj_CtorDtorReturnFirstB(&local_e4,piVar3,&DAT_00f1bd00,uVar6);
   local_4 = CONCAT31(local_4._1_3_,1);
   (**(code **)(*DAT_0126de9c + 4))(local_114,uVar8);
   local_c = (void *)CONCAT31(local_c._1_3_,3);
@@ -3025,7 +3025,7 @@ LAB_004868b9:
               local_c._0_1_ = 8;
               bVar5 = F003(in_ECX,appuStack_b0,std::bad_alloc::ctor_dtor,Map_FindRecordByKey64);
               if (bVar5) {
-                uVar11 = FUN_0046a300(&uStack_f4,in_ECX + 0x2c,".data");
+                uVar11 = Obj_CtorDtorReturnFirstB(&uStack_f4,in_ECX + 0x2c,".data");
                 local_c = (void *)CONCAT31(local_c._1_3_,9);
                 (**(code **)(*DAT_0126de9c + 4))(&local_e4,uVar11);
                 pvStack_14 = (void *)CONCAT31(pvStack_14._1_3_,0xb);
@@ -11096,12 +11096,13 @@ undefined4 List_PopFront(void)
 
 
 
-// 00490fa0  FUN_00490fa0
+// 00490fa0  Obj_StoreResultZeroNext
 
 /* AI guess (low): Init_FieldPairZero - stores helper result, zeroes next field
-   AI guess (low): Obj_StoreResultZeroNext - Stores helper result, zeroes next field */
+   AI guess (low): Obj_StoreResultZeroNext - Stores helper result, zeroes next field
+   AI name (med): stores helper result at +4, zeroes +8 */
 
-void FUN_00490fa0(void)
+void Obj_StoreResultZeroNext(void)
 
 {
   undefined4 uVar1;
@@ -14593,12 +14594,13 @@ void Obj_SetIntAsWideString(undefined4 param_1)
 
 
 
-// 00495880  FUN_00495880
+// 00495880  Str_ProbeFlagsRefCopy
 
 /* AI guess (low): Wrap_CallWithRefCopy - copies refcounted pointer around helper call
-   AI guess (low): Str_ProbeFlagsRefCopy - Copies refcounted pointer around flag probe helper */
+   AI guess (low): Str_ProbeFlagsRefCopy - Copies refcounted pointer around flag probe helper
+   AI name (med): refcounted pointer copied around flag probe helper */
 
-undefined1 FUN_00495880(undefined4 param_1)
+undefined1 Str_ProbeFlagsRefCopy(undefined4 param_1)
 
 {
   undefined1 uVar1;
@@ -17626,12 +17628,13 @@ void List_LowerBoundCompare
 
 
 
-// 004993d0  FUN_004993d0
+// 004993d0  Pair_InitDefault
 
 /* AI guess (low): Pair_InitDefault - sets first field from ctor, second to zero
-   AI guess (low): Pair_InitDefault - Stores ctor result at +4, zero at +8 */
+   AI guess (low): Pair_InitDefault - Stores ctor result at +4, zero at +8
+   AI name (med): stores ctor result at +4, zero at +8 */
 
-void FUN_004993d0(void)
+void Pair_InitDefault(void)
 
 {
   undefined4 uVar1;
@@ -18311,12 +18314,13 @@ void Deque_ClearElements(void)
 
 
 
-// 0049a220  FUN_0049a220
+// 0049a220  Range_AcquireAllPool
 
 /* AI guess (low): Collection_CompareAll - iterates items calling compare helper
-   AI guess (low): Range_AcquireAll_0049a220 - Loops range calling pool acquire, returns 0 or 1 */
+   AI guess (low): Range_AcquireAll_0049a220 - Loops range calling pool acquire, returns 0 or 1
+   AI name (med): loops range calling pool acquire, returns 0 or 1 */
 
-undefined4 FUN_0049a220(int *param_1)
+undefined4 Range_AcquireAllPool(int *param_1)
 
 {
   int *piVar1;
@@ -18476,12 +18480,13 @@ undefined4 RingQueue_Pop(undefined4 param_1)
 
 
 
-// 0049a580  FUN_0049a580
+// 0049a580  Ring_CountAcquired
 
 /* AI guess (low): Container_CountFiltered - iterates container counting matching entries
-   AI guess (low): Ring_CountAcquired - Loops ring entries counting successful acquires */
+   AI guess (low): Ring_CountAcquired - Loops ring entries counting successful acquires
+   AI name (med): loops ring entries counting successful acquires */
 
-int FUN_0049a580(void)
+int Ring_CountAcquired(void)
 
 {
   uint uVar1;

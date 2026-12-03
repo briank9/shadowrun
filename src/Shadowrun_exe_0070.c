@@ -7,7 +7,7 @@ void Unwind_00e41893(void)
 {
   int unaff_EBP;
   
-  FUN_006317a0(*(undefined4 *)(unaff_EBP + -0x10));
+  Global_VCall10Code16(*(undefined4 *)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2177,7 +2177,7 @@ void Unwind_00e431d8(void)
 {
   int unaff_EBP;
   
-  FUN_0063e090(*(undefined4 *)(unaff_EBP + -0x10));
+  Global_VCall10Code17(*(undefined4 *)(unaff_EBP + -0x10));
   return;
 }
 

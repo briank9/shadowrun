@@ -1589,7 +1589,7 @@ LAB_0070f671:
     Ui_ToggleFlagState();
   }
   else {
-    cVar6 = FUN_00734b70();
+    cVar6 = Class_CheckLastChildFlag();
     if (cVar6 == '\0') goto LAB_0070f671;
     iVar14 = (**(code **)(*piVar5 + 0x1c))();
     iVar14 = iVar14 * 0xa0 + piVar5[2];
@@ -2327,7 +2327,7 @@ void Resources_LoadLocaleStrings(void)
   local_4._0_1_ = 3;
   uVar5 = String_AssignCStr(&DAT_00f1b758);
   local_4._0_1_ = 4;
-  puVar6 = (undefined4 *)FUN_0046a2d0(&local_18,uVar5,uVar3);
+  puVar6 = (undefined4 *)Obj_CtorDtorReturnFirst(&local_18,uVar5,uVar3);
   local_4 = CONCAT31(local_4._1_3_,5);
   RefBuf_AssignFromCtorResult(*puVar6);
   if ((local_18 != 0) && (LVar4 = InterlockedDecrement((LONG *)(local_18 + -4)), LVar4 == 0)) {
@@ -3257,7 +3257,7 @@ undefined1 Gate_QueryIfReady(void)
   undefined1 uVar1;
   
   if ((DAT_01942c0c == '\0') && (DAT_0194352c != 0)) {
-    uVar1 = FUN_00734c50();
+    uVar1 = Obj_IsLastEntryCurrent();
     return uVar1;
   }
   return 0;
@@ -3287,7 +3287,7 @@ void Wrap_CallIfEnabled(undefined4 param_1)
   char cVar1;
   
   if (DAT_0194352c != 0) {
-    cVar1 = FUN_00734be0();
+    cVar1 = Class_IsLastEqualsGlobal();
     if (cVar1 == '\0') {
       UI_OnSelectionChanged(param_1);
     }
@@ -3307,7 +3307,7 @@ void Net_ForwardIfConnected(undefined4 param_1)
   char cVar1;
   
   if (DAT_0194352c != 0) {
-    cVar1 = FUN_00734be0();
+    cVar1 = Class_IsLastEqualsGlobal();
     if (cVar1 != '\0') {
       UI_OnSelectionChanged(param_1);
     }
@@ -4738,7 +4738,7 @@ LAB_0071389c:
       }
     }
     else {
-      FUN_007392b0();
+      Obj_CallVtbl8IfIdle();
     }
   }
   *(undefined1 *)(piVar13 + 0x72) = 0;
@@ -4779,7 +4779,7 @@ void UI_BuildNameEntries(void)
   iVar4 = piVar1[0x73];
   DAT_011b63e0 = 0;
   if (DAT_0193e588 == 7) {
-    cVar2 = FUN_0063d190();
+    cVar2 = Obj_GetFlagAF8();
     if (cVar2 != '\0') {
       iVar7 = DAT_011b63e0 * 0x418;
       (&DAT_011b5af0)[DAT_011b63e0] = 8;
@@ -4792,7 +4792,7 @@ void UI_BuildNameEntries(void)
       pwVar3 = (wchar_t *)Obf_DecodeFieldValue();
       wcscpy_s((wchar_t *)(&DAT_011a8e40 + iVar7),0x104,pwVar3);
     }
-    if ((((DAT_0193e588 == 7) && (cVar2 = FUN_0063d190(), cVar2 != '\0')) &&
+    if ((((DAT_0193e588 == 7) && (cVar2 = Obj_GetFlagAF8(), cVar2 != '\0')) &&
         (uStack_4 = 0, DAT_0127905c != (int *)0x0)) && (iVar4 != 1)) {
       iVar4 = (**(code **)(*DAT_0127905c + 0xd0))();
       iVar7 = 0;
@@ -4902,7 +4902,7 @@ void Class_DispatchIfReady(undefined4 param_1)
     return;
   }
   if (DAT_0194352c != 0) {
-    cVar2 = FUN_00734be0();
+    cVar2 = Class_IsLastEqualsGlobal();
     if (cVar2 != '\0') {
       UI_OnSelectionChanged(uVar1);
     }
@@ -5658,7 +5658,7 @@ void Game_LoadLevelPath(void)
   ExceptionList = &local_c;
   (**(code **)(*DAT_01277b7c + 0x90))(DAT_01106d90 ^ (int)register0x00000010 - 0x30U);
   uStack_4 = 0;
-  cVar6 = FUN_0063d190();
+  cVar6 = Obj_GetFlagAF8();
   iVar20 = DAT_0193f658;
   if (cVar6 == '\0') {
     uVar8 = Obf_DecodeFieldValue();
@@ -6014,7 +6014,7 @@ undefined4 Game_RefreshLaunchState(void)
       StrBuf_Release();
       goto LAB_00715988;
     }
-    if ((DAT_0193e588 == 7) && (cVar5 = FUN_0063d190(), cVar5 == '\0')) {
+    if ((DAT_0193e588 == 7) && (cVar5 = Obj_GetFlagAF8(), cVar5 == '\0')) {
       piVar9 = (int *)Obj_GetSubobjectAt0xFB8();
       if (*piVar9 != 1) {
         uVar8 = Obf_DecodeFieldValue();
@@ -6025,7 +6025,7 @@ undefined4 Game_RefreshLaunchState(void)
       cVar5 = Query_IsListEmpty();
       if ((cVar5 != '\0') || (cVar5 = Obj_IsStateTwo(), cVar5 != '\0')) {
         uVar8 = (**(code **)(DAT_0193e520 + 0x1c))();
-        uVar8 = FUN_00743970(uVar8);
+        uVar8 = Class_SelectTierValue(uVar8);
         fStack_24 = 0.0;
         uStack_4 = 4;
         IntToWString(&fStack_24,uVar8);
@@ -6068,7 +6068,7 @@ undefined4 Game_RefreshLaunchState(void)
     }
   }
   if (cVar5 == '\0') {
-    if (((DAT_0193e588 == 7) && (cVar5 = FUN_0063d190(), cVar5 == '\0')) &&
+    if (((DAT_0193e588 == 7) && (cVar5 = Obj_GetFlagAF8(), cVar5 == '\0')) &&
        (piVar9 = (int *)Obj_GetSubobjectAt0xFB8(), *piVar9 != 1)) {
       bVar1 = true;
       DAT_011b63dd = 1;
@@ -6136,7 +6136,7 @@ LAB_00715988:
     return 0;
   }
   if (DAT_0193e588 == 7) {
-    cVar5 = FUN_0063d190();
+    cVar5 = Obj_GetFlagAF8();
     if (cVar5 != '\0') {
       *(undefined1 *)((int)piVar4 + 0x1c7) = 0;
       UI_BuildNameEntries();
@@ -6258,7 +6258,7 @@ LAB_00715c8c:
   DAT_011b63f1 = 0;
   if (DAT_0193e588 == 7) {
     DAT_011b63ef = State_IsReadyOrFinished();
-    DAT_011b63f1 = FUN_0063d190();
+    DAT_011b63f1 = Obj_GetFlagAF8();
     cVar3 = Obj_IsStateTwo();
     if (cVar3 != '\0') {
       DAT_011b63ef = 0;
@@ -9813,7 +9813,7 @@ int Engine_ShutdownAllSubsystems(void)
     Global_ReleaseObject_1957920();
     Global_ReleaseObject_1942c18();
     Singleton_ReleaseDAT_019430c4();
-    FUN_00734060();
+    Global_ReleaseObj1943530();
     Singleton_ReleaseObjVtbl4();
     iVar1 = DAT_01957c54;
     if (DAT_01957c54 != 0) {
@@ -10114,7 +10114,7 @@ void std::bad_alloc::ctor_dtor(void)
 undefined4 sr::srResourceManager::vf00(undefined4 param_1)
 
 {
-  FUN_005c11f0(param_1,DAT_01276684,0xf4644c);
+  Wrap_CtorCallReturnArg(param_1,DAT_01276684,0xf4644c);
   return param_1;
 }
 
@@ -10985,12 +10985,13 @@ void sr::ObjectManager::vf1D(void)
 
 
 
-// 0071f370  FUN_0071f370
+// 0071f370  Query_IsSpecialTypeFlag
 
 /* AI guess (low): Getter_FlagByte - Returns flag from field
-   AI guess (low): Query_IsSpecialTypeFlag - Structural: flag bits and type-code comparisons only */
+   AI guess (low): Query_IsSpecialTypeFlag - Structural: flag bits and type-code comparisons only
+   AI name (med): Type code and flag bit comparisons on node fields */
 
-uint FUN_0071f370(int param_1)
+uint Query_IsSpecialTypeFlag(int param_1)
 
 {
   ushort uVar1;
@@ -11412,7 +11413,7 @@ LAB_0071fcc4:
         Wrap_0062ed70(param_1 + 0x98);
       }
       else {
-        FUN_0063cfa0(param_1 + 0x98);
+        Wrap_WriteBitsCode5(param_1 + 0x98);
       }
       local_40b4[0] = (undefined1)local_40ac;
       BitWriter_WriteBits(local_40b4,8);
@@ -12166,12 +12167,13 @@ undefined4 Table_GetValueByKeyAt8B(void)
 
 
 
-// 00720d80  FUN_00720d80
+// 00720d80  Obj_ResetListAndFree
 
 /* AI guess (low): Obj_ReleaseFn - Releases via helper, fails on error
-   AI guess (low): Obj_ResetListAndFree - Resets list head then frees old storage */
+   AI guess (low): Obj_ResetListAndFree - Resets list head then frees old storage
+   AI name (med): Resets list head then frees old storage */
 
-void FUN_00720d80(void)
+void Obj_ResetListAndFree(void)
 
 {
   int *piVar1;
@@ -12222,7 +12224,7 @@ void Dtor_ReleaseMemory_720e20(void)
 {
   int in_ECX;
   
-  FUN_00720d80();
+  Obj_ResetListAndFree();
                     /* WARNING: Subroutine does not return */
   Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 4),DAT_011e86d8);
 }
@@ -12393,7 +12395,7 @@ void Obj_ClearListAndFree(void)
       }
     } while (piVar3 != (int *)*(int *)(in_ECX + 0x184));
   }
-  FUN_00720d80();
+  Obj_ResetListAndFree();
   return;
 }
 
@@ -12452,7 +12454,7 @@ void Net_SendPurchaseWeaponMessage
   }
   Netlib::Bitstream::vf03(0);
   if (local_4048 == 2) {
-    FUN_0067a080(param_1 + 0x10);
+    Wrap_BitstreamReadU64IfZero(param_1 + 0x10);
   }
   else {
     Thunk_0065D2F0(param_1 + 0x10);
@@ -12541,7 +12543,7 @@ void Net_HandleMessage(int param_1,int *param_2,undefined4 param_3)
       local_4 = 0;
       Netlib::Bitstream::vf03(0);
       if (local_4048 == 2) {
-        FUN_0067a080(param_1 + 0x10);
+        Wrap_BitstreamReadU64IfZero(param_1 + 0x10);
       }
       else {
         Thunk_0065D2F0(param_1 + 0x10);
@@ -12599,7 +12601,7 @@ void Adept::PlayerIdentifier::ctor_dtor(undefined4 param_1,undefined4 param_2,in
   local_68 = 0;
   local_64 = 0;
   if (*(int *)(param_3 + 4) == 2) {
-    FUN_0067a080(&local_54);
+    Wrap_BitstreamReadU64IfZero(&local_54);
   }
   else {
     Thunk_0065D2F0(&local_54);
@@ -12665,13 +12667,13 @@ void Net_SendPairPositionMessage(int param_1,int param_2,undefined4 param_3)
   local_4 = 0;
   Netlib::Bitstream::vf03(0);
   if (local_4048 == 2) {
-    FUN_0067a080(param_1 + 0x10);
+    Wrap_BitstreamReadU64IfZero(param_1 + 0x10);
   }
   else {
     Thunk_0065D2F0(param_1 + 0x10);
   }
   if (local_4048 == 2) {
-    FUN_0067a080(param_2 + 0x10);
+    Wrap_BitstreamReadU64IfZero(param_2 + 0x10);
   }
   else {
     Thunk_0065D2F0(param_2 + 0x10);
@@ -12729,7 +12731,7 @@ void Net_SendControlMapping
     uStack_4 = 1;
     Netlib::Bitstream::vf03(0);
     if (iStack_4048 == 2) {
-      FUN_0067a080(param_1 + 0x10);
+      Wrap_BitstreamReadU64IfZero(param_1 + 0x10);
     }
     else {
       Thunk_0065D2F0(param_1 + 0x10);
@@ -12737,7 +12739,7 @@ void Net_SendControlMapping
     Wrap_BitstreamWrite32B(L"control_mapping",param_2);
     Wrap_BitstreamWrite32(L"tech",param_3);
     Wrap_BitstreamWrite32(L"magic",param_4);
-    FUN_008cf150(L"grenade",param_5);
+    Wrap_WriteBits32(L"grenade",param_5);
     Netlib::Bitstream::vf04();
     AK::SoundEngine::RenderAudio_dup();
     uStack_4._0_1_ = 2;
@@ -12790,7 +12792,7 @@ void Net_SendControlMapping
     uStack_4 = 1;
     Netlib::Bitstream::vf03(0);
     if (iStack_4048 == 2) {
-      FUN_0067a080(param_1 + 0x10);
+      Wrap_BitstreamReadU64IfZero(param_1 + 0x10);
     }
     else {
       Thunk_0065D2F0(param_1 + 0x10);
@@ -12798,7 +12800,7 @@ void Net_SendControlMapping
     Wrap_BitstreamWrite32B(L"control_mapping",param_2);
     Wrap_BitstreamWrite32(L"tech",param_3);
     Wrap_BitstreamWrite32(L"magic",param_4);
-    FUN_008cf150(L"grenade",param_5);
+    Wrap_WriteBits32(L"grenade",param_5);
     Netlib::Bitstream::vf04();
     AK::SoundEngine::RenderAudio_dup();
     uStack_4._0_1_ = 2;
@@ -12856,7 +12858,7 @@ void Net_SendControlMapping
     uStack_4 = 1;
     Netlib::Bitstream::vf03(0);
     if (iStack_4048 == 2) {
-      FUN_0067a080(param_1 + 0x10);
+      Wrap_BitstreamReadU64IfZero(param_1 + 0x10);
     }
     else {
       Thunk_0065D2F0(param_1 + 0x10);
@@ -12939,7 +12941,7 @@ void NetMsg_SendControlMapping
     uStack_4 = 1;
     Netlib::Bitstream::vf03(0);
     if (iStack_4048 == 2) {
-      FUN_0067a080(param_1 + 0x10);
+      Wrap_BitstreamReadU64IfZero(param_1 + 0x10);
     }
     else {
       Thunk_0065D2F0(param_1 + 0x10);
@@ -13022,7 +13024,7 @@ void Adept::PlayerIdentifier::ctor_dtor(undefined4 param_1,undefined4 param_2,in
   local_40e8 = 0;
   local_40ec = vftable;
   if (*(int *)(param_3 + 4) == 2) {
-    FUN_0067a080(&local_40ec);
+    Wrap_BitstreamReadU64IfZero(&local_40ec);
   }
   else {
     Thunk_0065D2F0(&local_40ec);
@@ -13032,7 +13034,7 @@ void Adept::PlayerIdentifier::ctor_dtor(undefined4 param_1,undefined4 param_2,in
   local_4098 = 0;
   local_409c = vftable;
   if (*(int *)(param_3 + 4) == 2) {
-    FUN_0067a080(&local_409c);
+    Wrap_BitstreamReadU64IfZero(&local_409c);
   }
   else {
     Thunk_0065D2F0(&local_409c);
@@ -13063,7 +13065,7 @@ void Adept::PlayerIdentifier::ctor_dtor(undefined4 param_1,undefined4 param_2,in
     uStack_4 = 0;
     Netlib::Bitstream::vf03(0);
     if (iStack_4048 == 2) {
-      FUN_0067a080(&local_40ec);
+      Wrap_BitstreamReadU64IfZero(&local_40ec);
     }
     else {
       Thunk_0065D2F0(&local_40ec);
@@ -13119,7 +13121,7 @@ void Adept::PlayerIdentifier::ctor_dtor(undefined4 param_1,undefined4 param_2,in
     uStack_5c = 0;
     ppuStack_60 = vftable;
     if (*(int *)(param_3 + 4) == 2) {
-      FUN_0067a080(&ppuStack_60);
+      Wrap_BitstreamReadU64IfZero(&ppuStack_60);
     }
     else {
       Thunk_0065D2F0(&ppuStack_60);
@@ -13127,7 +13129,7 @@ void Adept::PlayerIdentifier::ctor_dtor(undefined4 param_1,undefined4 param_2,in
     Wrap_BitstreamRead32(L"control_mapping",&uStack_68);
     Bitstream_ReadU32Checked(L"tech",&uStack_70);
     Bitstream_ReadU32Checked(L"magic",&uStack_64);
-    FUN_008cf170(L"grenade",&uStack_6c);
+    Bitstream_ReadU32Checked(L"grenade",&uStack_6c);
     iVar1 = List_FindByKeyPair(&ppuStack_60);
     if (iVar1 != 0) {
       Gated_Call0x721b20(uStack_68,uStack_70,uStack_64,uStack_6c);
@@ -13179,7 +13181,7 @@ void Adept::PlayerIdentifier::ctor_dtor(undefined4 param_1,undefined4 param_2,in
     uStack_5c = 0;
     ppuStack_60 = vftable;
     if (*(int *)(param_3 + 4) == 2) {
-      FUN_0067a080(&ppuStack_60);
+      Wrap_BitstreamReadU64IfZero(&ppuStack_60);
     }
     else {
       Thunk_0065D2F0(&ppuStack_60);
@@ -13187,7 +13189,7 @@ void Adept::PlayerIdentifier::ctor_dtor(undefined4 param_1,undefined4 param_2,in
     Wrap_BitstreamRead32(L"control_mapping",&uStack_68);
     Bitstream_ReadU32Checked(L"tech",&uStack_70);
     Bitstream_ReadU32Checked(L"magic",&uStack_64);
-    FUN_008cf170(L"grenade",&uStack_6c);
+    Bitstream_ReadU32Checked(L"grenade",&uStack_6c);
     iVar1 = List_FindByKeyPair(&ppuStack_60);
     if (iVar1 != 0) {
       Dispatch_SelectTarget(uStack_68,uStack_70,uStack_64,uStack_6c);
@@ -13218,7 +13220,7 @@ void Adept::PlayerIdentifier::ctor_dtor(undefined4 param_1,undefined4 param_2,in
   local_50 = 0;
   local_54 = vftable;
   if (*(int *)(param_3 + 4) == 2) {
-    FUN_0067a080(&local_54);
+    Wrap_BitstreamReadU64IfZero(&local_54);
   }
   else {
     Thunk_0065D2F0(&local_54);
@@ -13804,7 +13806,7 @@ void sr::ObjectManager::vf24(void)
   puStack_10 = &LAB_00e4f06e;
   local_14 = ExceptionList;
   ExceptionList = &local_14;
-  cVar2 = FUN_0063d190(DAT_01106d90 ^ (uint)(auStack_3e + -10));
+  cVar2 = Obj_GetFlagAF8(DAT_01106d90 ^ (uint)(auStack_3e + -10));
   *(char *)(in_ECX + 0x10d) = cVar2;
   Pool_SetBitmapFreeList(1,cVar2 != '\0');
   if (DAT_0127905c != 0) {
@@ -14174,7 +14176,7 @@ void Netlib::DyconetConnectionIndex::ctor_dtor(undefined4 param_1,undefined4 par
     Wrap_0062ed70(&local_4c);
   }
   else {
-    FUN_0063cfa0(&local_4c);
+    Wrap_WriteBitsCode5(&local_4c);
   }
   BitReader_ReadBits((int)&uStack_60 + 2,8);
   BitReader_ReadBits((int)&uStack_60 + 3,8);
@@ -14196,12 +14198,13 @@ void Netlib::DyconetConnectionIndex::ctor_dtor(undefined4 param_1,undefined4 par
 
 
 
-// 00723b50  FUN_00723b50
+// 00723b50  Obj_InitAllocZeroTail
 
 /* AI guess (low): Init_AllocAndZeroTail - Allocates object and zeroes trailing field
-   AI guess (low): Obj_InitAllocCounter - Allocates then zeroes trailing counter field */
+   AI guess (low): Obj_InitAllocCounter - Allocates then zeroes trailing counter field
+   AI name (med): Allocates object and zeroes trailing field */
 
-void FUN_00723b50(void)
+void Obj_InitAllocZeroTail(void)
 
 {
   undefined4 uVar1;
@@ -14224,19 +14227,20 @@ void Wrap_FreeMemberObject(void)
 {
   int in_ECX;
   
-  FUN_00720d80();
+  Obj_ResetListAndFree();
                     /* WARNING: Subroutine does not return */
   Mem_FreeOrRelease(*(undefined4 *)(in_ECX + 4),DAT_011e86d8);
 }
 
 
 
-// 00723b90  FUN_00723b90
+// 00723b90  Class_InitAllocField
 
 /* AI guess (low): Class_InitAllocField - allocates field via helper and zeroes counter
-   AI guess (low): Class_InitAllocField - Allocates field via helper, zeroes counter */
+   AI guess (low): Class_InitAllocField - Allocates field via helper, zeroes counter
+   AI name (med): Allocates field via helper and zeroes counter */
 
-void FUN_00723b90(void)
+void Class_InitAllocField(void)
 
 {
   undefined4 uVar1;
@@ -14701,12 +14705,13 @@ void sr::ObjectManager::vf13(void)
 
 
 
-// 00724520  FUN_00724520
+// 00724520  Obj_InitAllocSentinelM1
 
 /* AI guess (low): Obj_InitWithSentinel - allocates buffer, sets sentinel field to -1
-   AI guess (low): Obj_InitAllocSentinelM1 - Allocates buffer, sentinel field set to -1 */
+   AI guess (low): Obj_InitAllocSentinelM1 - Allocates buffer, sentinel field set to -1
+   AI name (med): Allocates buffer, sets sentinel field to -1 */
 
-void FUN_00724520(void)
+void Obj_InitAllocSentinelM1(void)
 
 {
   undefined4 uVar1;
@@ -14748,12 +14753,13 @@ void List_PushBackNode(int param_1)
 
 
 
-// 00724590  FUN_00724590
+// 00724590  Obj_InitAllocIndexNeg1
 
 /* AI guess (low): Obj_InitIndexNeg1 - Sets two fields to zero and index to -1
-   AI guess (low): Obj_InitAllocIndexNeg1 - Zeroes two fields, index set to -1 */
+   AI guess (low): Obj_InitAllocIndexNeg1 - Zeroes two fields, index set to -1
+   AI name (med): Zeroes two fields, index set to -1 */
 
-void FUN_00724590(void)
+void Obj_InitAllocIndexNeg1(void)
 
 {
   undefined4 uVar1;
@@ -14796,12 +14802,13 @@ void Map_InsertNode(int param_1)
 
 
 
-// 00724600  FUN_00724600
+// 00724600  Obj_InitAllocSentinelM1B
 
 /* AI guess (low): Init_ResetWithSentinelMinus1B - Zeroes fields, sets sentinel -1 at offset 0xC
-   AI guess (low): Obj_InitAllocSentinelM1B - Zeroes fields, sentinel -1 at offset 0xC */
+   AI guess (low): Obj_InitAllocSentinelM1B - Zeroes fields, sentinel -1 at offset 0xC
+   AI name (med): Zeroes fields, sentinel -1 at offset 0xC; same as sibling */
 
-void FUN_00724600(void)
+void Obj_InitAllocSentinelM1B(void)
 
 {
   undefined4 uVar1;
@@ -14941,12 +14948,13 @@ void Vector_ReserveAndInsert2(int param_1,uint param_2,undefined4 *param_3)
 
 
 
-// 00724880  FUN_00724880
+// 00724880  Obj_InitAllocSentinelM1C
 
 /* AI guess (low): Obj_InitWithSentinel - zeroes fields, sets minus one sentinel
-   AI guess (low): Obj_InitAllocSentinelM1C - Zeroes fields, sentinel -1, extra default field */
+   AI guess (low): Obj_InitAllocSentinelM1C - Zeroes fields, sentinel -1, extra default field
+   AI name (med): Zeroes fields, sentinel -1, plus extra default field */
 
-void FUN_00724880(void)
+void Obj_InitAllocSentinelM1C(void)
 
 {
   undefined4 uVar1;
@@ -15230,7 +15238,7 @@ int * Session_HandlePlayerIdentifier
       else {
         uVar3 = (**(code **)(*piVar5 + 300))();
         Bounds_ResetMinMax();
-        cVar2 = FUN_00594c20(param_2,uVar3,&piStack_ac,1,0);
+        cVar2 = Obj_SearchRankIfValid(param_2,uVar3,&piStack_ac,1,0);
         if (cVar2 == '\0') {
           puVar7 = auStack_5c;
           Table_GetRowAddrByType(0,uVar3);
@@ -15749,7 +15757,7 @@ void Adept::PlayerIdentifier::ctor_dtor(undefined4 param_1,undefined4 param_2,in
   if (*(int *)(param_3 + 4) == 2) {
     pppiStack_a7c0 = (int ***)&local_a6b4;
     pppiStack_a7c4 = (int ***)0x725a08;
-    FUN_0067a080();
+    Wrap_BitstreamReadU64IfZero();
   }
   else {
     pppiStack_a7c0 = (int ***)&local_a6b4;
@@ -16042,7 +16050,7 @@ LAB_00725fb1:
   if (local_a660 == 2) {
     pppiStack_a7c0 = (int ***)&local_a6b4;
     pppiStack_a7c4 = (int ***)0x725ffb;
-    FUN_0067a080();
+    Wrap_BitstreamReadU64IfZero();
   }
   else {
     pppiStack_a7c0 = (int ***)&local_a6b4;
@@ -16118,7 +16126,7 @@ void Adept::PlayerIdentifier::ctor_dtor(undefined4 param_1,undefined4 param_2,in
   if (*(int *)(param_3 + 4) == 2) {
     pppuStack_4128 = &local_409c;
     piStack_412c = (int *)0x7260fd;
-    FUN_0067a080();
+    Wrap_BitstreamReadU64IfZero();
   }
   else {
     pppuStack_4128 = &local_409c;
@@ -16219,7 +16227,7 @@ void Adept::PlayerIdentifier::ctor_dtor(undefined4 param_1,undefined4 param_2,in
     if (iStack_4048 == 2) {
       pppuStack_4128 = &local_409c;
       piStack_412c = (int *)0x726345;
-      FUN_0067a080();
+      Wrap_BitstreamReadU64IfZero();
     }
     else {
       pppuStack_4128 = &local_409c;
@@ -16719,7 +16727,7 @@ void sr::ObjectManager::vf00(int param_1)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   if (*(char *)(in_ECX + 0x10d) != '\0') {
-    cVar3 = FUN_0071f370(param_1);
+    cVar3 = Query_IsSpecialTypeFlag(param_1);
     if (cVar3 != '\0') {
       iVar4 = std::bad_alloc::ctor_dtor(0x40);
       local_4 = 0;
@@ -16803,7 +16811,7 @@ void sr::ObjectManager::vf02(int *param_1,undefined4 param_2)
   uVar2 = DAT_01106d90 ^ (int)register0x00000010 - 0x14U;
   ExceptionList = &local_c;
   if (*(char *)(in_ECX + 0x10d) != '\0') {
-    cVar1 = FUN_0071f370(param_1);
+    cVar1 = Query_IsSpecialTypeFlag(param_1);
     if (cVar1 != '\0') {
       iVar3 = std::bad_alloc::ctor_dtor(0x14);
       local_4 = 0;
@@ -16848,7 +16856,7 @@ void sr::ObjectManager::vf23(undefined4 param_1,undefined4 param_2)
   uVar2 = DAT_01106d90 ^ (int)register0x00000010 - 0x14U;
   ExceptionList = &local_c;
   if (*(char *)(in_ECX + 0x10d) != '\0') {
-    cVar1 = FUN_0071f370(param_1);
+    cVar1 = Query_IsSpecialTypeFlag(param_1);
     if (cVar1 != '\0') {
       iVar3 = std::bad_alloc::ctor_dtor(0x14,uVar2);
       local_4 = 0;
@@ -16930,7 +16938,7 @@ void sr::ObjectManager::vf01(int param_1)
   uVar4 = DAT_01106d90 ^ (uint)(auStackY_a0 + 0x88);
   ExceptionList = &local_c;
   if (*(char *)(in_ECX + 0x10d) != '\0') {
-    cVar3 = FUN_0071f370(param_1);
+    cVar3 = Query_IsSpecialTypeFlag(param_1);
     if (cVar3 != '\0') {
       iVar5 = std::bad_alloc::ctor_dtor(0x10);
       local_4 = 0;
@@ -17026,7 +17034,7 @@ void Adept::PlayerIdentifier::ctor_dtor(undefined4 param_1,undefined4 param_2,in
   local_4098 = 0;
   local_409c = vftable;
   if (*(int *)(param_3 + 4) == 2) {
-    FUN_0067a080(&local_409c);
+    Wrap_BitstreamReadU64IfZero(&local_409c);
   }
   else {
     Thunk_0065D2F0(&local_409c);
@@ -17079,7 +17087,7 @@ void Adept::PlayerIdentifier::ctor_dtor(undefined4 param_1,undefined4 param_2,in
       cVar3 = FUN_0077d060(local_410c);
     }
     else {
-      cVar3 = FUN_0077d040(local_4108);
+      cVar3 = Getter_GetByteAtOffset(local_4108);
     }
     if (cVar3 != '\0') goto LAB_00727302;
   }
@@ -17088,7 +17096,7 @@ void Adept::PlayerIdentifier::ctor_dtor(undefined4 param_1,undefined4 param_2,in
       cVar3 = FUN_0077d060(local_410c);
     }
     else {
-      cVar3 = FUN_0077d040(local_4108);
+      cVar3 = Getter_GetByteAtOffset(local_4108);
     }
     if (cVar3 == '\0') {
 LAB_00727302:
@@ -17155,7 +17163,7 @@ LAB_00727302:
   uStack_4 = 2;
   Netlib::Bitstream::vf03(0);
   if (iStack_4048 == 2) {
-    FUN_0067a080(&local_409c);
+    Wrap_BitstreamReadU64IfZero(&local_409c);
   }
   else {
     Thunk_0065D2F0(&local_409c);
@@ -17251,7 +17259,7 @@ void std::bad_alloc::ctor_dtor(int param_1,int param_2,int param_3)
         }
         cVar2 = Obj_IsValueBelowThreshold(uVar5);
         if ((cVar2 == '\0') && (!bVar9)) {
-          FUN_008da1c0(0);
+          Class_SetPendingParam(0);
           break;
         }
         iVar3 = Cache_FindNextEntry();
@@ -17310,12 +17318,13 @@ undefined4 * Static_InitBoundsVector(void)
 
 
 
-// 00727950  FUN_00727950
+// 00727950  Class_CopyFieldOrNull
 
 /* AI guess (low): Class_CopyFieldOrZero - copies field from param or sets null
-   AI guess (low): Class_CopyFieldOrNull - Copies field from parameter or sets null */
+   AI guess (low): Class_CopyFieldOrNull - Copies field from parameter or sets null
+   AI name (med): Copies field from parameter or sets null */
 
-void FUN_00727950(int param_1)
+void Class_CopyFieldOrNull(int param_1)
 
 {
   undefined4 *in_ECX;
@@ -18781,12 +18790,13 @@ void Shader_BindPixelOffsetTexCoords
 
 
 
-// 0072a540  FUN_0072a540
+// 0072a540  Ptr_CopyFromNodeOrNull
 
 /* AI guess (low): Ptr_CopyFromNodeField4 - copies pointer from node +4 or nulls it
-   AI guess (low): Ptr_CopyFromNodeOrNull - Copies pointer from node field or nulls */
+   AI guess (low): Ptr_CopyFromNodeOrNull - Copies pointer from node field or nulls
+   AI name (med): Copies pointer from node field +4 or nulls it */
 
-void FUN_0072a540(int param_1)
+void Ptr_CopyFromNodeOrNull(int param_1)
 
 {
   undefined4 *in_ECX;
@@ -19782,7 +19792,8 @@ undefined4 Factory_CreateMultipassCamera(undefined4 param_1)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* AI guess (low): Unk_Leaf_0072c060 - Large leaf, no callees or strings
-   AI guess (low): Unk_ClearGlobalBlock0072c060 - Large leaf zeroing global fields, no callees */
+   AI guess (low): Unk_ClearGlobalBlock0072c060 - Large leaf zeroing global fields, no callees
+   AI guess (low): Global_ClearBlockFields - Zeroes many global fields; no callees */
 
 void FUN_0072c060(void)
 
@@ -20000,7 +20011,7 @@ void Audio_RenderFrame(void)
   ExceptionList = &local_c;
   AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_1a + -10));
   uStack_4 = 0;
-  cVar1 = FUN_0063d190();
+  cVar1 = Obj_GetFlagAF8();
   if (cVar1 != '\0') {
     uStack_14 = *(undefined4 *)(DAT_01279fd8 + 0x2d0);
     iVar2 = Cache_GetOrCreateEntry(&uStack_14);
@@ -20936,7 +20947,7 @@ LAB_0072d860:
         }
         do {
           puVar1 = (undefined1 *)((int)&uStack_30 + iVar9);
-          uVar3 = FUN_0077d040();
+          uVar3 = Getter_GetByteAtOffset();
           iVar9 = iVar9 + 1;
           *puVar1 = uVar3;
         } while (iVar9 < 10);
@@ -25397,12 +25408,13 @@ void Init_ResetAndStoreDword(undefined4 *param_1,undefined4 param_2)
 
 
 
-// 00734060  FUN_00734060
+// 00734060  Global_ReleaseObj1943530
 
 /* AI guess (low): Global_ReleaseObj1943530 - releases global object via vtable slot 0
-   AI guess (low): Global_ReleaseObj1943530 - Releases global object via vtable slot 0 */
+   AI guess (low): Global_ReleaseObj1943530 - Releases global object via vtable slot 0
+   AI name (med): Releases global object via vtable slot 0 */
 
-void FUN_00734060(void)
+void Global_ReleaseObj1943530(void)
 
 {
   if (DAT_01943530 != (undefined4 *)0x0) {
@@ -25414,12 +25426,13 @@ void FUN_00734060(void)
 
 
 
-// 00734080  FUN_00734080
+// 00734080  Flag_CallIfSet
 
 /* AI guess (low): Flag_CallIfSet - calls helper when global flag is set
-   AI guess (low): Flag_CallIfSet - Calls helper when global flag is set */
+   AI guess (low): Flag_CallIfSet - Calls helper when global flag is set
+   AI name (med): Calls helper when global flag is set */
 
-void FUN_00734080(void)
+void Flag_CallIfSet(void)
 
 {
   if (DAT_011e6da8 == 0) {
@@ -25431,12 +25444,13 @@ void FUN_00734080(void)
 
 
 
-// 00734090  FUN_00734090
+// 00734090  Query_IsStateFlagSet
 
 /* AI guess (low): Query_IsMainThreadReady - Returns whether state flag matches expected value
-   AI guess (low): Query_IsStateFlagSet - Returns whether state flag matches expected value */
+   AI guess (low): Query_IsStateFlagSet - Returns whether state flag matches expected value
+   AI name (med): Returns whether state flag matches expected value */
 
-uint FUN_00734090(void)
+uint Query_IsStateFlagSet(void)
 
 {
   uint in_EAX;
@@ -25471,12 +25485,13 @@ bool Net_IsSessionReady(void)
 
 
 
-// 007340f0  FUN_007340f0
+// 007340f0  State_GetCurrentFlag
 
 /* AI guess (low): Unk_GetCurrentStateFlag - compares global state pointers, returns flag
-   AI guess (low): State_GetCurrentFlag - Compares global state pointers, returns flag */
+   AI guess (low): State_GetCurrentFlag - Compares global state pointers, returns flag
+   AI name (med): Compares global state pointers, returns flag */
 
-int FUN_007340f0(void)
+int State_GetCurrentFlag(void)
 
 {
   int iVar1;
@@ -25747,12 +25762,13 @@ int Shell_TransitionToScreen2(undefined4 param_1,undefined4 param_2,char param_3
 
 
 
-// 00734b70  FUN_00734b70
+// 00734b70  Class_CheckLastChildFlag
 
 /* AI guess (low): Class_CheckLastChildFlag - calls virtual slot 0x5c on last child
-   AI guess (low): Class_CheckLastChildFlag - Virtual slot 0x5c on last child */
+   AI guess (low): Class_CheckLastChildFlag - Virtual slot 0x5c on last child
+   AI name (med): Calls virtual slot 0x5C on last child entry */
 
-undefined4 FUN_00734b70(void)
+undefined4 Class_CheckLastChildFlag(void)
 
 {
   int iVar1;
@@ -25791,12 +25807,13 @@ undefined4 FUN_00734b70(void)
 
 
 
-// 00734be0  FUN_00734be0
+// 00734be0  Class_IsLastEqualsGlobal
 
 /* AI guess (low): Class_IsLastEqualsGlobal - checks last vector element against global value
-   AI guess (low): Class_IsLastEqualsGlobal - Last vector element compared to global value */
+   AI guess (low): Class_IsLastEqualsGlobal - Last vector element compared to global value
+   AI name (med): Last vector element compared to global value */
 
-undefined4 FUN_00734be0(void)
+undefined4 Class_IsLastEqualsGlobal(void)
 
 {
   int iVar1;
@@ -25832,12 +25849,13 @@ undefined4 FUN_00734be0(void)
 
 
 
-// 00734c50  FUN_00734c50
+// 00734c50  Obj_IsLastEntryCurrent
 
 /* AI guess (low): Obj_IsLastEntryCurrent - Checks last list entry equals global value
-   AI guess (low): Obj_IsLastEntryCurrent - Last list entry compared to global value */
+   AI guess (low): Obj_IsLastEntryCurrent - Last list entry compared to global value
+   AI name (med): Last list entry compared to global current value */
 
-undefined4 FUN_00734c50(void)
+undefined4 Obj_IsLastEntryCurrent(void)
 
 {
   int iVar1;
@@ -26445,7 +26463,7 @@ void sr::XUIHudManager::ctor_dtor(void)
   in_ECX[0x12] = 0;
   in_ECX[0x13] = 0;
   local_4 = 0xffffffff;
-  FUN_0049bbb0();
+  Class_ClearTwoArraysRelease();
   ExceptionList = local_c;
   return;
 }
@@ -27447,12 +27465,12 @@ void Node_ApplyTransformAndUpdate(int *param_1)
       if (piVar4 != (int *)0x0) {
         Class_SetDirectionSign(*(undefined4 *)(iVar1 + 0x18));
         Class_SetSignFloat60(*(undefined4 *)(iVar1 + 0x1c));
-        FUN_00797ca0(*(undefined4 *)(iVar1 + 0x20));
-        FUN_00797cd0(*(undefined4 *)(iVar1 + 0x24));
-        FUN_00797d00(*(undefined4 *)(iVar1 + 0x28));
-        FUN_00797d30(*(undefined4 *)(iVar1 + 0x2c));
-        FUN_00797d60(*(undefined4 *)(iVar1 + 0x30));
-        FUN_00797d90(*(undefined4 *)(iVar1 + 0x34));
+        Setter_SignFloat0x70(*(undefined4 *)(iVar1 + 0x20));
+        Setter_SignFloat0x6C(*(undefined4 *)(iVar1 + 0x24));
+        Setter_SignFloat0x7C(*(undefined4 *)(iVar1 + 0x28));
+        Setter_SignFloat0x78(*(undefined4 *)(iVar1 + 0x2c));
+        Setter_SignFloat0x88(*(undefined4 *)(iVar1 + 0x30));
+        Setter_SignFloat0x84(*(undefined4 *)(iVar1 + 0x34));
         Obj_SetByteAt0x90(*(undefined1 *)(iVar1 + 0x38));
         FUN_007976d0(*(undefined4 *)(iVar1 + 0x3c));
         FUN_007976e0(*(undefined4 *)(iVar1 + 0x40));

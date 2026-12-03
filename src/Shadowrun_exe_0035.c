@@ -309,7 +309,7 @@ LAB_008110bf:
       }
       else {
 LAB_0081132a:
-        FUN_00bd3630(piVar3,&fStack_3c,&fStack_30,&DAT_01279ea0);
+        Obj_BeginStateTransitionFromBounds(piVar3,&fStack_3c,&fStack_30,&DAT_01279ea0);
       }
       if (*(int *)(in_ECX[0x1c] + 0x164) == 2) {
         Track_ComputeDirectionToTarget(&fStack_3c,auStack_24 + -0x24);
@@ -385,7 +385,7 @@ LAB_008113dd:
   }
   else {
 LAB_008115fd:
-    FUN_00bd3630(piVar3,&fStack_3c,in_ECX + 0x22,&DAT_01279ea0);
+    Obj_BeginStateTransitionFromBounds(piVar3,&fStack_3c,in_ECX + 0x22,&DAT_01279ea0);
   }
   if (*(int *)(in_ECX[0x1c] + 0x164) == 2) {
     Track_ComputeDirectionToTarget(&fStack_3c,&fStack_30);
@@ -1969,7 +1969,7 @@ void gaia::AIMap_PositionInfo::ctor_dtor(void)
       fStack_100 = pfVar8[1];
       fStack_fc = pfVar8[2];
       Bounds_ResetMinMax();
-      FUN_00595d60(&fStack_104,*(undefined4 *)(piVar11[0x76] + 0x178),auStack_a4,1,1);
+      Obj_SlotClaimIfValid(&fStack_104,*(undefined4 *)(piVar11[0x76] + 0x178),auStack_a4,1,1);
       iVar9 = (**(code **)(*piVar11 + 0x1cc))();
       local_110 = *(int **)(iVar9 + 0x24);
       fStack_108 = *(float *)(iVar9 + 0x2c);
@@ -2075,9 +2075,9 @@ undefined4 sr::Bot_Flag::vf32(void)
           if (((iVar9 != 0) && ((cVar4 = Getter_FlagAt0x443(), cVar4 == '\0' || (iVar9 != iVar8))))
              && (cVar4 = (**(code **)(*(int *)piVar10[0x60] + 0xc))(0x40400000), cVar4 != '\0')) {
             uStack_18 = *(undefined8 *)(piVar10 + 0xc);
-            cVar4 = FUN_005a4070(&uStack_18,0x3f800000);
+            cVar4 = Wrap_RandCheckThreshold(&uStack_18,0x3f800000);
             if (cVar4 != '\0') {
-              FUN_00772cb0(4);
+              Action_TryCommitIfUsable(4);
               dVar1 = *(double *)(piVar10 + 0xc);
               *(undefined1 *)(in_ECX + 0x58) = 0;
               *(float *)(in_ECX + 0x54) = (float)dVar1;
@@ -2093,7 +2093,7 @@ undefined4 sr::Bot_Flag::vf32(void)
         }
       }
       else {
-        FUN_00770080(4);
+        Setter_SetCfgField348(4);
       }
       GetField0x1D0();
       cVar4 = Actor_GetStateFlag();
@@ -2667,7 +2667,7 @@ LAB_00814e11:
         }
       }
       else {
-        FUN_00770080(4);
+        Setter_SetCfgField348(4);
       }
     }
   }
@@ -3880,7 +3880,8 @@ float * Search_NearestTargetInRadius
               fStack_28 = *(float *)(iVar6 + 0xb8);
               fStack_24 = *(float *)(iVar6 + 0xbc);
               Bounds_ResetMinMax();
-              FUN_00594c20(&fStack_2c,*(undefined4 *)((int)param_1[0x76] + 0x178),auStack_20,0,0);
+              Obj_SearchRankIfValid
+                        (&fStack_2c,*(undefined4 *)((int)param_1[0x76] + 0x178),auStack_20,0,0);
               if ((iStack_1c != -1) &&
                  ((fStack_28 - fStack_8) * (fStack_28 - fStack_8) +
                   (fStack_2c - fStack_c) * (fStack_2c - fStack_c) +
@@ -3900,7 +3901,7 @@ float * Search_NearestTargetInRadius
                   pfVar2[1] = fStack_28;
                   *param_4 = cVar3;
                   pfVar2[2] = fStack_24;
-                  FUN_00727950(iVar5);
+                  Class_CopyFieldOrNull(iVar5);
                   local_40 = fVar1;
                 }
               }
@@ -4052,7 +4053,7 @@ LAB_00816cb6:
       iVar7 = Handle_FindMatchingEntry(&fStack_50,0,0);
       if (iVar5 != 0) {
         uVar4 = (**(code **)(*piVar9 + 0x154))();
-        iVar8 = FUN_0059de80(uVar4);
+        iVar8 = Slots_ClassifyTwoCounts(uVar4);
         if (iVar8 == 0) {
           if ((iVar5 != iVar7) && (10.0 < fVar13)) goto LAB_008170f8;
           fVar13 = fVar13 * 10.0;
@@ -4355,7 +4356,7 @@ undefined4 sr::Bot_Resurrection::vf32(void)
       Actor_ComputeAimPoint();
     }
     else {
-      FUN_00772cb0(6);
+      Action_TryCommitIfUsable(6);
       *(undefined4 *)(piVar8[0x76] + 0x204) = 0;
       iVar7 = (**(code **)(*piVar8 + 600))();
       if (((iVar7 != 0) &&
@@ -4580,7 +4581,7 @@ undefined4 sr::Bot_Gust::vf32(void)
         return 1;
       }
       if ((float)in_ECX[0x14] + 0.5 < fVar7) {
-        FUN_00772cb0(5);
+        Action_TryCommitIfUsable(5);
         return 1;
       }
       return 1;
@@ -4609,7 +4610,7 @@ undefined4 sr::Bot_Gust::vf32(void)
         return 1;
       }
     }
-    FUN_00772cb0(5);
+    Action_TryCommitIfUsable(5);
   }
   return 1;
 }
@@ -4810,7 +4811,7 @@ undefined4 sr::Bot_Ghost::vf32(void)
   }
   cVar2 = Check_CanUseActionSlot(4);
   if (cVar2 != '\0') {
-    FUN_00772cb0(4);
+    Action_TryCommitIfUsable(4);
     dVar1 = *(double *)(iVar4 + 0x30);
     *(undefined1 *)(in_ECX + 0x4c) = 0;
     *(float *)(in_ECX + 0x48) = (float)dVar1;
@@ -4852,7 +4853,7 @@ float10 sr::Bot_Ghost::vf3B(void)
          (0.5 < *(float *)(iVar3 + 0x4e0) / *(float *)(iVar3 + 0x4e4))))))) {
       local_14 = (int)*(undefined8 *)(piVar5 + 0xc);
       uStack_10 = (undefined4)((ulonglong)*(undefined8 *)(piVar5 + 0xc) >> 0x20);
-      cVar1 = FUN_005a4070(&local_14,0x3f800000);
+      cVar1 = Wrap_RandCheckThreshold(&local_14,0x3f800000);
       if (cVar1 != '\0') goto LAB_008184e9;
     }
     if ((((*(char *)(iVar3 + 0x440) != '\0') && (*(int *)(iVar3 + 0x468) == 0)) &&
@@ -4864,7 +4865,7 @@ float10 sr::Bot_Ghost::vf3B(void)
       if (cVar1 == '\0') {
         uStack_10 = (undefined4)*(undefined8 *)(piVar5 + 0xc);
         uStack_c = (undefined4)((ulonglong)*(undefined8 *)(piVar5 + 0xc) >> 0x20);
-        cVar1 = FUN_005a4070(&uStack_10,0x3f800000);
+        cVar1 = Wrap_RandCheckThreshold(&uStack_10,0x3f800000);
         if (cVar1 != '\0') {
 LAB_008184e9:
           return (float10)*(float *)(in_ECX + 0x2c);
@@ -5228,7 +5229,7 @@ LAB_00818c84:
       *(undefined4 *)(in_ECX + 0x5c) = uVar5;
     }
     else {
-      iVar4 = FUN_005c2290(*(int *)(in_ECX + 0x5c));
+      iVar4 = Table_ValidateSlotMatch(*(int *)(in_ECX + 0x5c));
       if (iVar4 == 0) {
 LAB_00818cfe:
         *(undefined4 *)(in_ECX + 0x5c) = 0xffffffff;
@@ -5309,7 +5310,7 @@ undefined4 sr::Bot_Minion::vf32(void)
           in_ECX[0x18] = (int)(float)*(double *)(piVar5 + 0xc);
         }
         if ((double)(float)in_ECX[0x18] + 1.0 < *(double *)(piVar5 + 0xc)) {
-          FUN_00772cb0(0);
+          Action_TryCommitIfUsable(0);
           *(undefined1 *)(in_ECX + 0x16) = 1;
         }
       }
@@ -5329,7 +5330,7 @@ undefined4 sr::Bot_Minion::vf32(void)
           in_ECX[0x18] = (int)(float)*(double *)(piVar5 + 0xc);
         }
         if ((double)(float)in_ECX[0x18] + 1.0 < *(double *)(piVar5 + 0xc)) {
-          FUN_00772cb0(0);
+          Action_TryCommitIfUsable(0);
           return 1;
         }
       }
@@ -5548,9 +5549,9 @@ undefined4 sr::Bot_Hologram::vf32(void)
       fStack_48 = *(float *)(iVar5 + 0x28) + fVar12;
       fStack_44 = *(float *)(iVar5 + 0x2c) + fVar13;
       Bounds_ResetMinMax();
-      FUN_00594c70(&local_4c,0,&uStack_28);
-      if ((iStack_24 != -1) && (cVar3 = FUN_00594b50(&uStack_28), cVar3 != '\0')) {
-        FUN_00594c00(&uStack_2c,&uStack_2c,1,1);
+      Tile_ProbeIfValid(&local_4c,0,&uStack_28);
+      if ((iStack_24 != -1) && (cVar3 = Wrap_CullTestCandidateScore(&uStack_28), cVar3 != '\0')) {
+        Wrap_SlotTryClaimCell(&uStack_2c,&uStack_2c,1,1);
         Timer_TryTickInterval(0xd);
       }
     }
@@ -6166,12 +6167,13 @@ int Obj_GetStateOffset(void)
 
 
 
-// 0081a440  FUN_0081a440
+// 0081a440  Obj_ComputeAimVector
 
 /* AI guess (low): Unk_VectorMath_0081a440 - Vector math with helper lookups
-   AI guess (low): Obj_ComputeAimVector - vector math with helper lookups */
+   AI guess (low): Obj_ComputeAimVector - vector math with helper lookups
+   AI name (med): Vector math with helper lookups for aim direction */
 
-void FUN_0081a440(void)
+void Obj_ComputeAimVector(void)
 
 {
   float fVar1;
@@ -6642,7 +6644,7 @@ LAB_0081b283:
         }
         (**(code **)(*piVar3 + 0x1e8))(&fStack_10);
       }
-      FUN_0081a440();
+      Obj_ComputeAimVector();
       if ((((*(char *)(piVar3[0x76] + 0x1e7) == '\0') ||
            (cVar2 = (**(code **)(*(int *)piVar3[0x60] + 0xc))(0x40000000), cVar2 != '\0')) ||
           (*(char *)(iStack_40 + 0x4dc) != '\0')) || (cVar2 = Getter_FlagAt0x443(), cVar2 == '\0'))
@@ -9811,12 +9813,13 @@ void sr::State_Evade::vf37(void)
 
 
 
-// 00820480  FUN_00820480
+// 00820480  Obj_ResetProximityFlags
 
 /* AI guess (low): Unk_ResetManyFields - Resets many fields
-   AI guess (low): Obj_ResetProximityFlags - resets many fields, loops neighbour list */
+   AI guess (low): Obj_ResetProximityFlags - resets many fields, loops neighbour list
+   AI name (med): Resets fields, loops neighbour list by distance */
 
-void FUN_00820480(void)
+void Obj_ResetProximityFlags(void)
 
 {
   float *pfVar1;
@@ -9944,7 +9947,7 @@ void sr::State_Evade::vf36(void)
   *(float *)(in_ECX + 0x74) = (float)*(double *)(iVar2 + 0x30);
   (**(code **)(**(int **)(iVar2 + 0x184) + 0xc))(1);
   Obj_UpdateTimeoutFlag();
-  FUN_00820480();
+  Obj_ResetProximityFlags();
   if ((*(char *)(in_ECX + 0x81) != '\0') && ((DAT_01279ce8 & 1) == 0)) {
     DAT_01279ce8 = DAT_01279ce8 | 1;
     DAT_01279cdc = 0x7f7fffff;
@@ -10804,7 +10807,7 @@ undefined4 sr::State_Panic::vf32(void)
                 uStack_34 = *(undefined4 *)(iVar8 + 0x2c);
                 GetField0x1D0(&uStack_3c,0);
                 uVar5 = Accessor_GetPlus8();
-                cVar2 = FUN_00595390(uVar5);
+                cVar2 = Dispatch_ForTypeGroup(uVar5);
                 if (cVar2 != '\0') {
                   if ((*(char *)(in_ECX + 0x96) == '\0') ||
                      (cVar2 = Cleanup_CallsAndFree(&fStack_54,iVar6,0), cVar2 == '\0')) {
@@ -10932,7 +10935,7 @@ LAB_00821df8:
       iVar8 = (**(code **)(*piVar4 + 0x1cc))();
       iVar9 = Class_SelectSubobjectByFlag();
       if (*(int *)(*(int *)(in_ECX + 0xe8) + 0x164) == 3) {
-        FUN_00bd3630(piVar4,iVar8 + 0x24,iVar9 + 0x24,iVar6 + 0x470);
+        Obj_BeginStateTransitionFromBounds(piVar4,iVar8 + 0x24,iVar9 + 0x24,iVar6 + 0x470);
       }
       if (*(int *)(*(int *)(in_ECX + 0xe8) + 0x164) == 2) {
         Track_ComputeDirectionToTarget(iVar8 + 0x24,&uStack_1c);
@@ -11517,12 +11520,12 @@ float10 sr::State_Berserk::vf3B(void)
           if (((*(char *)(in_ECX + 0x41) != '\0') && ((char)piVar3[0x52] != '\0')) &&
              (cVar1 = Getter_Flag0x442(), cVar1 != '\0')) {
             uStack_38 = *(undefined8 *)(piVar6 + 0xc);
-            cVar1 = FUN_005a4070(&uStack_38,0x3f800000);
+            cVar1 = Wrap_RandCheckThreshold(&uStack_38,0x3f800000);
             if (cVar1 != '\0') goto LAB_00822fb9;
           }
           if ((*(char *)(in_ECX + 0x42) != '\0') && ((char)piVar3[0x52] == '\0')) {
             uStack_30 = *(undefined8 *)(piVar6 + 0xc);
-            cVar1 = FUN_005a4070(&uStack_30,0x3f800000);
+            cVar1 = Wrap_RandCheckThreshold(&uStack_30,0x3f800000);
             if (cVar1 != '\0') goto LAB_00822fb9;
           }
           if (*(char *)(in_ECX + 0x46) != '\0') {
@@ -11531,7 +11534,7 @@ float10 sr::State_Berserk::vf3B(void)
             }
             else {
               uStack_28 = *(undefined8 *)(piVar6 + 0xc);
-              cVar1 = FUN_005a4070(&uStack_28,0x3f800000);
+              cVar1 = Wrap_RandCheckThreshold(&uStack_28,0x3f800000);
               if (cVar1 != '\0') {
                 return (float10)*(float *)(in_ECX + 0x2c);
               }
@@ -11542,7 +11545,7 @@ float10 sr::State_Berserk::vf3B(void)
               (fVar7 = (float10)Vec_GetCachedLength(), fVar7 < (float10)*(float *)(in_ECX + 0x78))))
              ) {
             uStack_20 = *(undefined8 *)(piVar6 + 0xc);
-            cVar1 = FUN_005a4070(&uStack_20,0x3f800000);
+            cVar1 = Wrap_RandCheckThreshold(&uStack_20,0x3f800000);
             if (cVar1 != '\0') goto LAB_00822fb9;
           }
         }
@@ -11552,14 +11555,14 @@ float10 sr::State_Berserk::vf3B(void)
           fVar7 < (float10)*(float *)(in_ECX + 0x70))) &&
          (cVar1 = (**(code **)(*(int *)piVar6[0x60] + 0xc))(0x3f800000), cVar1 != '\0')) {
         uStack_18 = *(undefined8 *)(piVar6 + 0xc);
-        cVar1 = FUN_005a4070(&uStack_18,0x3f800000);
+        cVar1 = Wrap_RandCheckThreshold(&uStack_18,0x3f800000);
         if (cVar1 != '\0') goto LAB_00822fb9;
       }
       if (((piVar3 != (int *)0x0) && (*(char *)(in_ECX + 0x41) != '\0')) &&
          ((cVar1 = (**(code **)(*piVar3 + 0x10))(), cVar1 != '\0' &&
           (cVar1 = Getter_Flag0x442(), cVar1 != '\0')))) {
         uStack_10 = *(undefined8 *)(piVar6 + 0xc);
-        cVar1 = FUN_005a4070(&uStack_10,0x3f800000);
+        cVar1 = Wrap_RandCheckThreshold(&uStack_10,0x3f800000);
         if (cVar1 != '\0') goto LAB_00822fb9;
       }
     }
@@ -11937,10 +11940,10 @@ void Obj_SwapAttachedChildren(int *param_1,int param_2)
   int in_ECX;
   
   if (param_1 == (int *)0x0) {
-    param_1 = (int *)FUN_005c7c20();
+    param_1 = (int *)Obj_GetLazyChildA();
   }
   if (param_2 == 0) {
-    param_2 = FUN_005c7c50();
+    param_2 = Obj_GetLazyChildB();
   }
   if (param_1 != (int *)0x0) {
     (**(code **)(*param_1 + 0xe4))();
@@ -13112,16 +13115,16 @@ undefined4 sr::Action_Threat::vf32(void)
           Obj_EnsureRegistered(iVar4);
           break;
         case 2:
-          FUN_005c0860(iVar4);
+          Obj_SetPtrField284(iVar4);
           break;
         case 3:
           Pool_ReleaseIfRegistered(iVar4);
           break;
         case 4:
-          FUN_005c0860(0);
+          Obj_SetPtrField284(0);
           break;
         case 5:
-          FUN_005c0860(0);
+          Obj_SetPtrField284(0);
           List_UnlinkAll();
           break;
         case 6:
@@ -16676,7 +16679,7 @@ void sr::Action_Effect::vf33(void)
             ExceptionList = local_14;
             return;
           }
-          iVar2 = FUN_005b2470();
+          iVar2 = Class_LazyHandleFromLookup();
           if (iVar2 == 1) {
             uVar3 = Obj_CheckStateAndDispatch();
             std::bad_alloc::ctor_dtor(uVar3);

@@ -7513,13 +7513,14 @@ void MeshShape::vf06(undefined4 param_1,float param_2,float *param_3)
 
 
 
-// 00a622f0  FUN_00a622f0
+// 00a622f0  Mesh_BuildNeighborIndexTable
 
 /* AI guess (low): Unk_ApplyFlagUpdate - Calls two helpers with flag
    AI guess (low): Mesh_BuildNeighborIndexTable - computes index offsets, fills table via neighbor
-   helper */
+   helper
+   AI name (med): computes index offsets, fills neighbor index table */
 
-void FUN_00a622f0(undefined4 param_1,undefined1 param_2)
+void Mesh_BuildNeighborIndexTable(undefined4 param_1,undefined1 param_2)
 
 {
   undefined2 uVar1;
@@ -7570,8 +7571,9 @@ void FUN_00a622f0(undefined4 param_1,undefined1 param_2)
     if (0 < *(int *)(local_8 + 0x18 + *(int *)(in_ECX + 0x34))) {
       do {
         iVar6 = *(int *)(in_ECX + 0x40);
-        uVar1 = FUN_00a71070(local_4 << (0x20U - (char)*(undefined4 *)(in_ECX + 0x30) & 0x1f) |
-                             uVar3,param_1);
+        uVar1 = Collide_ComputeSixteenBitMask
+                          (local_4 << (0x20U - (char)*(undefined4 *)(in_ECX + 0x30) & 0x1f) | uVar3,
+                           param_1);
         *(undefined2 *)(iVar6 + iVar5 * 2) = uVar1;
         uVar3 = uVar3 + 1;
         iVar5 = iVar5 + 1;
@@ -9061,8 +9063,9 @@ void Table_BuildPrefixIndex(undefined4 param_1,undefined1 param_2)
     if (0 < *(int *)(local_8 + 0x18 + *(int *)(in_ECX + 0x34))) {
       do {
         iVar6 = *(int *)(in_ECX + 0x4c);
-        uVar1 = FUN_00a71070(local_4 << (0x20U - (char)*(undefined4 *)(in_ECX + 0x30) & 0x1f) |
-                             uVar3,param_1);
+        uVar1 = Collide_ComputeSixteenBitMask
+                          (local_4 << (0x20U - (char)*(undefined4 *)(in_ECX + 0x30) & 0x1f) | uVar3,
+                           param_1);
         *(undefined2 *)(iVar6 + iVar5 * 2) = uVar1;
         uVar3 = uVar3 + 1;
         iVar5 = iVar5 + 1;
@@ -17425,13 +17428,14 @@ void Collide_UpdateFiveBitMask(int *param_1,int param_2,int param_3,int param_4,
 
 
 
-// 00a71070  FUN_00a71070
+// 00a71070  Collide_ComputeSixteenBitMask
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* AI guess (low): Ui_LookupCachedValue - Calls two virtuals, builds key, returns cached value
-   AI guess (low): Collide_ComputeSixteenBitMask - segment test then three five-bit mask updates */
+   AI guess (low): Collide_ComputeSixteenBitMask - segment test then three five-bit mask updates
+   AI name (med): segment test then three five-bit mask updates */
 
-uint FUN_00a71070(undefined4 param_1,int *param_2)
+uint Collide_ComputeSixteenBitMask(undefined4 param_1,int *param_2)
 
 {
   int *piVar1;

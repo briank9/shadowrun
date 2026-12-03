@@ -4040,7 +4040,7 @@ undefined4 Ai_CheckStateThreshold(int param_1,int param_2,char param_3)
     if (param_1 == 0) {
       return 0;
     }
-    iVar2 = FUN_004af700();
+    iVar2 = Wrap_VCall74NullGuard();
     iVar3 = Obj_GetActiveIndex();
     if (iVar2 == 7) {
       if (param_3 == '\0') {
@@ -4056,7 +4056,7 @@ undefined4 Ai_CheckStateThreshold(int param_1,int param_2,char param_3)
     if (param_2 == 0) {
       return 0;
     }
-    iVar2 = FUN_004af700();
+    iVar2 = Wrap_VCall74NullGuard();
     iVar3 = Obj_GetActiveIndex();
     if (iVar2 == 7) {
       if (param_3 == '\0') {
@@ -4214,7 +4214,7 @@ void Weapon_RefreshOrderForm(void)
 
 /* AI guess (low): Unk_SetDefaults_0093f770 - Sets default float and helper calls
    AI guess (low): Unk_SetDefaults_0093f770 - Sets default float and calls helpers, structural only
-    */
+   AI guess (low): Obj_SetDefaultsAndReset - sets default float, resets flag, calls helpers */
 
 void FUN_0093f770(void)
 
@@ -4804,7 +4804,8 @@ uint Gate_CheckAndCall(undefined4 param_1)
 // 00940230  FUN_00940230
 
 /* AI guess (low): Unk_QueryStateCombo - Combines helper query results
-   AI guess (low): Unk_QueryStateCombo - Combines helper query results, structural only */
+   AI guess (low): Unk_QueryStateCombo - Combines helper query results, structural only
+   AI guess (low): Getter_QueryStateValue - combines helper query results, structure only */
 
 uint FUN_00940230(void)
 
@@ -5135,7 +5136,8 @@ undefined4 Party_CountEligibleMembers(void)
 // 00940730  FUN_00940730
 
 /* AI guess (low): Math_NanCheckPack - Packs values with NAN check
-   AI guess (low): State_PackWithNanCheck - Packs state values with NaN check, structural guess */
+   AI guess (low): State_PackWithNanCheck - Packs state values with NaN check, structural guess
+   AI guess (low): State_PackWithNanCheck - packs state values with NaN check, structure only */
 
 undefined4 FUN_00940730(char param_1)
 
@@ -6405,7 +6407,7 @@ void Anim_CheckAndFlushState(int param_1,int param_2,char param_3)
   cVar1 = State_IsBusyOrPending();
   if (cVar1 == '\0') {
     if (param_1 != 0) {
-      iVar2 = FUN_004af700();
+      iVar2 = Wrap_VCall74NullGuard();
       iVar3 = Obj_GetActiveIndex();
       if (iVar2 == 7) {
         return;
@@ -6416,7 +6418,7 @@ void Anim_CheckAndFlushState(int param_1,int param_2,char param_3)
     }
   }
   else if (param_2 != 0) {
-    iVar2 = FUN_004af700();
+    iVar2 = Wrap_VCall74NullGuard();
     iVar3 = Obj_GetActiveIndex();
     if (iVar2 == 7) {
       return;
@@ -6458,7 +6460,7 @@ void Player_UpdateSpeedScale(char param_1)
     cVar2 = Obj_IsStateNotThree(0x13);
     cVar3 = Class_GetFlag2C(0x13);
     if ((cVar2 != '\0') && (cVar2 = Check_SubobjectReady(), cVar2 == '\0')) {
-      iVar4 = FUN_007d5e70(0x13);
+      iVar4 = Table_LookupPairHandle(0x13);
       if (cVar3 == '\0') {
         local_8 = *(float *)(iVar4 + 0xfc);
       }
@@ -6842,13 +6844,14 @@ void Camera_ComputeViewTransform(int *param_1)
 
 
 
-// 00943210  FUN_00943210
+// 00943210  Physics_ProbeBodyPairs
 
 /* AI guess (low): Physics_ProbeBodyPairs - quaternion math then body pair collector query, partial
    AI guess (low): Physics_ProbeBodyPairs - Quaternion math then body pair collector query, partial
-    */
+   AI name (med): quaternion math then Havok body pair collector query */
 
-undefined4 FUN_00943210(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+undefined4
+Physics_ProbeBodyPairs(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   int iVar1;
@@ -7806,7 +7809,7 @@ void Biped_UpdateStateMachine(int param_1)
   local_38 = (float)(&DAT_011e8cf0)[(*puVar3 & 0xffff) * 2];
   local_34 = (&DAT_011e8cf4)[(*puVar3 & 0xffff) * 2];
   if (((local_34 == *puVar3) && (local_38 != 0.0)) && ((char)in_ECX[0x20d] != '\a')) {
-    iVar4 = FUN_004af700();
+    iVar4 = Wrap_VCall74NullGuard();
     iVar5 = Obj_GetActiveIndex();
     if (((iVar4 == 0xe) || (iVar4 == 0x40)) &&
        ((iVar5 != 0xe &&
@@ -10722,7 +10725,7 @@ void Netlib::UserIdentifier::ctor_dtor(int *param_1)
   puVar8 = (undefined1 *)((int)in_ECX + 0x113);
   param_1 = (int *)0xa;
   do {
-    uVar2 = FUN_0077d040(puVar8 + (-0x109 - (int)in_ECX));
+    uVar2 = Getter_GetByteAtOffset(puVar8 + (-0x109 - (int)in_ECX));
     *puVar8 = uVar2;
     puVar8 = puVar8 + 1;
     param_1 = (int *)((int)param_1 + -1);
@@ -11722,7 +11725,7 @@ void sr::BipedProjectileChange::vf02(int param_1)
   if (*(char *)(in_ECX + 0x32) != '\0') {
     local_84[0] = (uint)*(ushort *)(in_ECX + 0xe);
     BitWriter_WriteBits(local_84,0x10);
-    FUN_008cf150(L"projectileType",*(undefined4 *)(in_ECX + 0x10));
+    Wrap_WriteBits32(L"projectileType",*(undefined4 *)(in_ECX + 0x10));
     local_94[0] = *(undefined1 *)(in_ECX + 0x14);
     BitWriter_WriteBits(local_94,8);
     if (*(int *)(param_1 + 4) == 2) {
@@ -11841,7 +11844,7 @@ void sr::BipedProjectileChange::vf03(int param_1)
   }
   else {
     BitStream_ReadBitsU16(in_ECX + 0xe,0x10);
-    FUN_008cf170(L"projectileType",in_ECX + 0x10);
+    Bitstream_ReadU32Checked(L"projectileType",in_ECX + 0x10);
     BitReader_ReadBits(in_ECX + 0x14,8);
     if (*(int *)(param_1 + 4) == 2) {
       BitStream_ReadBool();
@@ -12781,7 +12784,7 @@ void sr::PlayerAddedChange::vf02(int param_1)
     Wrap_ShiftU64Pair(in_ECX + 0x60);
   }
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_0067a080(in_ECX + 0x10);
+    Wrap_BitstreamReadU64IfZero(in_ECX + 0x10);
   }
   else {
     Thunk_0065D2F0(in_ECX + 0x10);
@@ -12874,7 +12877,7 @@ void sr::PlayerAddedChange::vf03(int param_1)
     Wrap_ShiftU64Pair(in_ECX + 0x60);
   }
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_0067a080(in_ECX + 0x10);
+    Wrap_BitstreamReadU64IfZero(in_ECX + 0x10);
   }
   else {
     Thunk_0065D2F0(in_ECX + 0x10);
@@ -12987,7 +12990,7 @@ void sr::PlayerAbandonedChange::vf02(int param_1)
     Log_PrintFormatted(piVar3,"PlayerAbandonedChange Encode: %s",in_ECX + 0x14);
   }
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_0067a080(in_ECX + 0x10);
+    Wrap_BitstreamReadU64IfZero(in_ECX + 0x10);
   }
   else {
     Thunk_0065D2F0(in_ECX + 0x10);
@@ -13020,7 +13023,7 @@ void sr::PlayerAbandonedChange::vf03(int param_1)
   StateOfTheWorldChange::vf03(param_1);
   puVar1 = (undefined4 *)(in_ECX + 0x10);
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_0067a080(puVar1);
+    Wrap_BitstreamReadU64IfZero(puVar1);
   }
   else {
     Thunk_0065D2F0(puVar1);
@@ -13100,7 +13103,7 @@ void sr::PlayerAlignmentChange::vf02(int param_1)
                        *(undefined4 *)(in_ECX + 0x60));
   }
   if (*(int *)(iVar2 + 4) == 2) {
-    FUN_0067a080(in_ECX + 0x10);
+    Wrap_BitstreamReadU64IfZero(in_ECX + 0x10);
   }
   else {
     Thunk_0065D2F0(in_ECX + 0x10);
@@ -13135,7 +13138,7 @@ void sr::PlayerAlignmentChange::vf03(int param_1)
   StateOfTheWorldChange::vf03(param_1);
   puVar1 = (undefined4 *)(in_ECX + 0x10);
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_0067a080(puVar1);
+    Wrap_BitstreamReadU64IfZero(puVar1);
   }
   else {
     Thunk_0065D2F0(puVar1);
@@ -13211,7 +13214,7 @@ void sr::PlayerRemovedChange::vf02(int param_1)
     Log_PrintFormatted(piVar2,"PlayerRemovedChange - Encode: %s",in_ECX + 0x14);
   }
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_0067a080(in_ECX + 0x10);
+    Wrap_BitstreamReadU64IfZero(in_ECX + 0x10);
     ExceptionList = local_c;
     return;
   }
@@ -13243,7 +13246,7 @@ void sr::PlayerRemovedChange::vf03(int param_1)
   ExceptionList = &local_c;
   puVar1 = (undefined4 *)(in_ECX + 0x10);
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_0067a080(puVar1);
+    Wrap_BitstreamReadU64IfZero(puVar1);
   }
   else {
     Thunk_0065D2F0(puVar1);
@@ -13320,7 +13323,7 @@ void sr::PlayerConnectToWorldChange::vf02(int param_1)
   }
   iVar2 = in_ECX + 0x10;
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_0067a080(iVar2);
+    Wrap_BitstreamReadU64IfZero(iVar2);
   }
   else {
     Thunk_0065D2F0(iVar2);
@@ -13383,7 +13386,7 @@ void sr::PlayerConnectToWorldChange::vf03(int param_1)
   ExceptionList = &local_c;
   puVar1 = (undefined4 *)(in_ECX + 0x10);
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_0067a080(puVar1);
+    Wrap_BitstreamReadU64IfZero(puVar1);
   }
   else {
     Thunk_0065D2F0(puVar1);
@@ -13576,7 +13579,7 @@ void sr::PlayerBindBipedChange::vf02(int param_1)
                        *(undefined2 *)(in_ECX + 0x60),*(undefined1 *)(in_ECX + 0x62));
   }
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_0067a080(in_ECX + 0x10);
+    Wrap_BitstreamReadU64IfZero(in_ECX + 0x10);
   }
   else {
     Thunk_0065D2F0(in_ECX + 0x10);
@@ -13641,7 +13644,7 @@ void sr::PlayerBindBipedChange::vf03(int param_1)
   ExceptionList = &local_c;
   puVar1 = (undefined4 *)(in_ECX + 0x10);
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_0067a080(puVar1);
+    Wrap_BitstreamReadU64IfZero(puVar1);
   }
   else {
     Thunk_0065D2F0(puVar1);
@@ -14277,7 +14280,7 @@ void sr::PlayerSpectatorChange::vf02(int param_1)
   }
   iVar3 = in_ECX + 0x10;
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_0067a080(iVar3);
+    Wrap_BitstreamReadU64IfZero(iVar3);
   }
   else {
     Thunk_0065D2F0(iVar3);
@@ -14339,7 +14342,7 @@ void sr::PlayerSpectatorChange::vf03(int param_1)
   StateOfTheWorldChange::vf03(param_1);
   puVar1 = (undefined4 *)(in_ECX + 0x10);
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_0067a080(puVar1);
+    Wrap_BitstreamReadU64IfZero(puVar1);
   }
   else {
     Thunk_0065D2F0(puVar1);
@@ -14467,7 +14470,7 @@ void sr::PlayerInventoryChange::vf02(int param_1)
                        ,in_ECX + 0x14,pwVar3,local_14,local_18,*(undefined4 *)(in_ECX + 0x70));
   }
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_0067a080(in_ECX + 0x10);
+    Wrap_BitstreamReadU64IfZero(in_ECX + 0x10);
   }
   else {
     Thunk_0065D2F0(in_ECX + 0x10);
@@ -14516,7 +14519,7 @@ void sr::PlayerInventoryChange::vf03(int param_1)
   ExceptionList = &local_c;
   StateOfTheWorldChange::vf03(param_1);
   if (*(int *)(iVar4 + 4) == 2) {
-    FUN_0067a080(in_ECX + 0x10);
+    Wrap_BitstreamReadU64IfZero(in_ECX + 0x10);
   }
   else {
     Thunk_0065D2F0(in_ECX + 0x10);
@@ -15064,7 +15067,7 @@ void sr::PlayerRespawnSync::vf02(int param_1)
     Log_PrintFormatted(piVar3,"PlayerRespawnSync Encode: %s",in_ECX + 0x14);
   }
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_0067a080(in_ECX + 0x10);
+    Wrap_BitstreamReadU64IfZero(in_ECX + 0x10);
   }
   else {
     Thunk_0065D2F0(in_ECX + 0x10);
@@ -15097,7 +15100,7 @@ void sr::PlayerRespawnSync::vf03(int param_1)
   StateOfTheWorldChange::vf03(param_1);
   puVar1 = (undefined4 *)(in_ECX + 0x10);
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_0067a080(puVar1);
+    Wrap_BitstreamReadU64IfZero(puVar1);
   }
   else {
     Thunk_0065D2F0(puVar1);
@@ -16284,7 +16287,7 @@ void std::bad_alloc::ctor_dtor(int param_1)
     Pool_ReleaseNodes();
     local_38 = (undefined **)0xa;
     do {
-      cVar2 = FUN_0077d040(local_38);
+      cVar2 = Getter_GetByteAtOffset(local_38);
       if (cVar2 != '\0') {
         local_34 = (undefined4 *)Slot_ClassifyIndex(local_38);
         puVar4 = (undefined4 *)Mem_AllocWithTlsHeap(0x78,DAT_01942e4c);
@@ -18250,13 +18253,13 @@ undefined4 Slots_FindMatchingId(int *param_1)
 
 
 
-// 00952bb0  FUN_00952bb0
+// 00952bb0  Obj_SetValue0x344IfNotLocked
 
 /* AI guess (low): Unk_SetFieldsB - Writes fields at offsets
    AI guess (low): Obj_SetValue0x344IfNotLocked - Sets pending flag and value when lock byte clear
-    */
+   AI name (med): sets pending flag and value when lock byte clear */
 
-void FUN_00952bb0(undefined4 param_1)
+void Obj_SetValue0x344IfNotLocked(undefined4 param_1)
 
 {
   int in_ECX;
@@ -18771,7 +18774,7 @@ void sr::srAIEntity::vf02(void)
       (cVar3 = (**(code **)(**(int **)(in_ECX + 0x14) + 0xe0))(), cVar3 != '\0')))) {
     fVar15 = (float)*(double *)(*(int *)(in_ECX + 0x14) + 0x30);
     if ((*(float *)(in_ECX + 0x340) == 0.0) || (1.0 <= fVar15 - *(float *)(in_ECX + 0x340))) {
-      cVar3 = FUN_0077d040();
+      cVar3 = Getter_GetByteAtOffset();
       if (cVar3 != '\0') {
         cVar3 = Obj_IsStateNotThree();
         if (cVar3 == '\0') {
@@ -18779,7 +18782,7 @@ void sr::srAIEntity::vf02(void)
         }
         uVar12 = 1;
       }
-      cVar3 = FUN_0077d040();
+      cVar3 = Getter_GetByteAtOffset();
       if ((cVar3 != '\0') && (uVar12 < 3)) {
         cVar3 = Obj_IsStateNotThree();
         if (cVar3 == '\0') {
@@ -18787,7 +18790,7 @@ void sr::srAIEntity::vf02(void)
         }
         uVar12 = uVar12 + 1;
       }
-      cVar3 = FUN_0077d040();
+      cVar3 = Getter_GetByteAtOffset();
       if ((cVar3 != '\0') && (uVar12 < 3)) {
         cVar3 = Obj_IsStateNotThree();
         if (cVar3 == '\0') {
@@ -18795,7 +18798,7 @@ void sr::srAIEntity::vf02(void)
         }
         uVar12 = uVar12 + 1;
       }
-      cVar3 = FUN_0077d040();
+      cVar3 = Getter_GetByteAtOffset();
       if ((cVar3 != '\0') && (uVar12 < 3)) {
         cVar3 = Obj_IsStateNotThree();
         if (cVar3 == '\0') {
@@ -18849,10 +18852,10 @@ LAB_00953c9f:
     *(undefined1 *)(in_ECX + 0x193) = 0;
   }
   if (*(char *)(in_ECX + 0x194) != '\0') {
-    FUN_008dc5d0();
+    Prop_WriteFloat0x284();
     *(undefined1 *)(in_ECX + 0x194) = 0;
   }
-  cVar3 = FUN_007701a0();
+  cVar3 = Class_GetNestedFlag404();
   if (cVar3 == '\0') goto LAB_00953e66;
   bVar2 = false;
   if (*(short *)(*(int *)(in_ECX + 0x1d4) + 0x44c) != 0) {
@@ -18874,7 +18877,7 @@ LAB_00953d78:
   if (((*(float *)(in_ECX + 0x138) < *(float *)(in_ECX + 0x13c)) &&
       (iVar8 = Hull_FindContainingIndex(), iVar8 == -1)) || (bVar2)) {
     Obj_ResetDefaults();
-    fVar14 = (float10)FUN_008dc580();
+    fVar14 = (float10)Prop_ReadFloat0x284();
     fStack_34 = (float)(fVar14 + (float10)10.0);
     puVar9 = (undefined4 *)Singleton_GetGlobalTable();
     uStack_4c = *puVar9;
@@ -18987,7 +18990,7 @@ LAB_00953e66:
     Obj_ResetDefaults();
     fStack_84 = *(float *)(in_ECX + 0x1c0);
     if (fStack_84 == -1.0) {
-      fVar14 = (float10)FUN_008dc580();
+      fVar14 = (float10)Prop_ReadFloat0x284();
       fStack_84 = (float)fVar14;
     }
     if ((DAT_012779b4 & 1) == 0) {
@@ -19860,9 +19863,9 @@ void sr::srAIEntity::vf01(void)
   }
   iVar9 = HandleTable_ResolveE();
   *(undefined1 *)(in_ECX + 0x404) = *(undefined1 *)(iVar9 + 0x9ca);
-  fVar21 = (float10)FUN_008dc580();
+  fVar21 = (float10)Prop_ReadFloat0x284();
   *(float *)(in_ECX + 0x138) = (float)fVar21;
-  fVar21 = (float10)FUN_008dc620();
+  fVar21 = (float10)Prop_ReadFloat0x29c();
   *(float *)(in_ECX + 0x13c) = (float)fVar21;
   *(undefined4 *)(in_ECX + 0x140) = *(undefined4 *)(iVar9 + 0xa4);
   *(int *)(in_ECX + 0x150) = piVar13[0xee];
@@ -20098,7 +20101,7 @@ LAB_009557aa:
           (iVar17 = (**(code **)(*piVar20 + 0x50))(), iVar17 == 3)) &&
          (iVar17 = (**(code **)(*piVar20 + 0x50))(), *(int *)(in_ECX + 0x388 + iVar17 * 4) == 0)) {
         dStack_1a8 = (double)*(float *)(in_ECX + 0x358);
-        fVar21 = (float10)FUN_0087d020();
+        fVar21 = (float10)Entry_GetXorFieldValue();
         if ((float10)dStack_1a8 - fVar21 < (float10)*(int *)(in_ECX + 0x204)) {
           iVar17 = (**(code **)(*piVar20 + 0x50))();
           *(undefined4 *)(in_ECX + 0x388 + iVar17 * 4) = 1;
@@ -21050,7 +21053,7 @@ LAB_00957918:
     local_18 = local_18 + 10.0;
     (**(code **)(*piVar4 + 0x230))();
   }
-  cVar1 = FUN_007701a0();
+  cVar1 = Class_GetNestedFlag404();
   if ((cVar1 != '\0') && (*(char *)(piVar7[0x76] + 0x404) != '\0')) {
     local_18 = local_18 + 10000.0;
   }
@@ -21313,9 +21316,9 @@ void sr::srThreat::vf07(void)
       in_ECX[0x139] = 0x3f800000;
     }
     else {
-      fVar4 = (float10)FUN_008dc580();
+      fVar4 = (float10)Prop_ReadFloat0x284();
       in_ECX[0x138] = (int)(float)fVar4;
-      fVar4 = (float10)FUN_008dc620();
+      fVar4 = (float10)Prop_ReadFloat0x29c();
       in_ECX[0x139] = (int)(float)fVar4;
     }
     cVar1 = Tree_IsAncestorOf(DAT_019579e8);
@@ -21460,7 +21463,7 @@ undefined4 sr::srThreat::vf05(void)
   else {
     piVar10 = (int *)0x0;
   }
-  cVar4 = FUN_007701a0();
+  cVar4 = Class_GetNestedFlag404();
   if ((cVar4 != '\0') && (*(char *)((int)in_ECX + 0x446) == '\0')) {
     iVar5 = Obj_EnsureRegistered();
     if ((iVar5 == 0) &&
@@ -22507,7 +22510,7 @@ int Anim_ComputeBoneTransform(int param_1)
       iVar12 = iVar12 * 0x30 + in_ECX[4];
     }
     else {
-      iVar12 = FUN_00a43420(iVar12);
+      iVar12 = Skel_UpdateFlaggedBones(iVar12);
     }
     pfVar14 = (float *)(in_ECX[1] + iVar13);
     Math_QuatToInverseMatrix(iVar12);
@@ -22622,7 +22625,7 @@ void Skeleton_UpdateBoneTransforms(int param_1)
               iVar15 = iVar14 * 0x30 + iVar13;
             }
             else {
-              iVar15 = FUN_00a43420(iVar14);
+              iVar15 = Skel_UpdateFlaggedBones(iVar14);
             }
             pfVar16 = (float *)(in_ECX[1] + iVar17);
             Math_QuatToInverseMatrix(iVar15);
@@ -22764,7 +22767,7 @@ void Skeleton_BlendBones(int param_1,undefined4 *param_2)
               iVar15 = iVar14 * 0x30 + iVar12;
             }
             else {
-              iVar15 = FUN_00a43420(iVar14);
+              iVar15 = Skel_UpdateFlaggedBones(iVar14);
             }
             pfVar17 = (float *)(in_ECX[1] + iVar18);
             Math_QuatToInverseMatrix(iVar15);
@@ -22986,7 +22989,8 @@ void Obj_ReleaseTableEntries(void)
 
 // 0095bc00  FUN_0095bc00
 
-/* AI guess (low): Unk_ComputeFloatBlock - Large float math block, structural only */
+/* AI guess (low): Unk_ComputeFloatBlock - Large float math block, structural only
+   AI guess (low): Unk_ComputeFloatBlock - large float math block, structure only */
 
 void FUN_0095bc00(int param_1)
 
@@ -23466,7 +23470,7 @@ void FUN_0095bc00(int param_1)
         iVar12 = iVar12 * 0x30 + piVar13[4];
       }
       else {
-        iVar12 = FUN_00a43420(iVar12);
+        iVar12 = Skel_UpdateFlaggedBones(iVar12);
       }
       Struct_Copy48Bytes(iVar12);
       iVar12 = (int)*(short *)(*(int *)(in_ECX + 0x664) + 0x18);
@@ -23474,7 +23478,7 @@ void FUN_0095bc00(int param_1)
         iVar12 = iVar12 * 0x30 + piVar13[4];
       }
       else {
-        iVar12 = FUN_00a43420(iVar12);
+        iVar12 = Skel_UpdateFlaggedBones(iVar12);
       }
       Struct_Copy48Bytes(iVar12);
       if (*(char *)(iVar14 + 0x40) != '\0') {
@@ -23565,7 +23569,7 @@ void FUN_0095bc00(int param_1)
                     iVar10 = iVar12 * 0x30 + local_604;
                   }
                   else {
-                    iVar10 = FUN_00a43420(iVar12);
+                    iVar10 = Skel_UpdateFlaggedBones(iVar12);
                   }
                   pfVar16 = (float *)(piVar13[1] + local_7a4);
                   Math_QuatToInverseMatrix(iVar10);
@@ -23703,7 +23707,7 @@ void FUN_0095bc00(int param_1)
       FUN_0061e1f0(&local_5f0,**(undefined4 **)(*(int *)(iVar11 + 0x8c) + 0xdc));
       Xform_InitFromSource(&local_790,&local_5f0);
       Handle_ResolveObject();
-      piVar13 = (int *)FUN_00a44390();
+      piVar13 = (int *)Skel_GetPoseMemberPtr();
       iVar14 = (int)*(short *)(*(int *)(in_ECX + 0x660) + 0x14);
       uVar8 = *(undefined4 *)(*(int *)(*(int *)(iVar11 + 0x8c) + 0xdc) + iVar14 * 4);
       fVar17 = local_774 * local_774;
@@ -24064,7 +24068,7 @@ undefined4 Item_ClassifyPickupType(undefined1 *param_1)
      (*(int *)(in_ECX + 0x78) == 5)) {
     if (((*(int *)(iVar1 + 0x54) == -1) || (*(int *)(iVar1 + 0x54) == -2)) &&
        (*(int *)(iVar1 + 100) == 0)) {
-      iVar1 = FUN_004af700();
+      iVar1 = Wrap_VCall74NullGuard();
     }
     else {
       iVar1 = Obj_GetActiveIndex();
@@ -24516,7 +24520,7 @@ void Obj_HandleStateSwitch(undefined4 param_1)
   if ((in_ECX[0x1e] == 8) && (iVar2 = Handle_ReturnValueIfLive(), iVar2 != 0)) {
     if (((*(int *)(iVar2 + 0x54) == -1) || (*(int *)(iVar2 + 0x54) == -2)) &&
        (*(int *)(iVar2 + 100) == 0)) {
-      uVar3 = FUN_004af700();
+      uVar3 = Wrap_VCall74NullGuard();
     }
     else {
       uVar3 = Obj_GetActiveIndex();
@@ -25685,7 +25689,7 @@ void std::bad_alloc::ctor_dtor(int param_1)
     iVar3 = 0;
     if (0 < *(int *)(param_1 + 0x20)) {
       do {
-        FUN_0088e610(local_120);
+        Obj_ProcessFloatSetEvent(local_120);
         local_120 = (float *)((int)local_120 + 0x40);
         iVar3 = iVar3 + 1;
       } while (iVar3 < *(int *)(param_1 + 0x20));
@@ -25958,7 +25962,7 @@ void std::bad_alloc::ctor_dtor(int param_1)
     iVar3 = 0;
     if (0 < *(int *)(param_1 + 0x20)) {
       do {
-        FUN_0088eb60(local_120);
+        Obj_ProcessFloatSetEventB(local_120);
         local_120 = (float *)((int)local_120 + 0x40);
         iVar3 = iVar3 + 1;
       } while (iVar3 < *(int *)(param_1 + 0x20));
@@ -26069,7 +26073,7 @@ void sr::Biped::vf8F(undefined4 param_1)
     piVar3 = (int *)Handle_LookupEntry();
     if (piVar3 != (int *)0x0) {
       Ai_UpdateSubtasks(unaff_retaddr);
-      iVar4 = FUN_004af700();
+      iVar4 = Wrap_VCall74NullGuard();
       if ((iVar4 != 0xe) ||
          (fVar7 = (float10)Obj_GetNormalizedValue(), fVar7 <= (float10)0.8500000238418579)) {
         uVar2 = 0;
@@ -26202,7 +26206,7 @@ void sr::Biped::vf8D(void)
     *(undefined1 *)(in_ECX + 0x709) = 0;
     if (((*(int *)((int)local_10 + 0x54) == -1) || (*(int *)((int)local_10 + 0x54) == -2)) &&
        (*(int *)((int)local_10 + 100) == 0)) {
-      iVar5 = FUN_004af700();
+      iVar5 = Wrap_VCall74NullGuard();
     }
     else {
       iVar5 = Obj_GetActiveIndex();
@@ -26306,7 +26310,7 @@ void sr::Biped::vf8C(void)
 LAB_0096554f:
   (*pcVar4)(fVar5,uVar6);
   *(undefined1 *)((int)in_ECX + 0x386) = 0;
-  if ((in_ECX[0x1e] == 4) && (iVar3 = FUN_004af700(), iVar3 == 0)) {
+  if ((in_ECX[0x1e] == 4) && (iVar3 = Wrap_VCall74NullGuard(), iVar3 == 0)) {
     (**(code **)(*in_ECX + 0x134))(1);
   }
   return;
@@ -26547,7 +26551,7 @@ undefined4 Action_ClassifyId(char param_1)
   if (cVar2 != '\0') {
     return 3;
   }
-  iVar3 = FUN_004af700();
+  iVar3 = Wrap_VCall74NullGuard();
   if (iVar3 == -1) {
     iVar3 = Obj_GetActiveIndex();
   }
@@ -26601,7 +26605,7 @@ void Table_SelectMinMaxByMode(int param_1,int *param_2,undefined4 *param_3)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_004af700();
+  iVar1 = Wrap_VCall74NullGuard();
   *param_2 = iVar1;
   if (iVar1 == -1) {
     iVar1 = Obj_GetActiveIndex();

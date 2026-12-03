@@ -91,7 +91,7 @@ void Elemental::ConstantTable::ctor_dtor(void)
     Mem_FreeOrRelease((int)pvVar2 + -4,DAT_011e86d8);
   }
   local_4 = 0xffffffff;
-  FUN_0049bbb0(uVar3);
+  Class_ClearTwoArraysRelease(uVar3);
   ExceptionList = local_c;
   return;
 }
@@ -1333,7 +1333,7 @@ int Elemental::RasterizerElemental::vf0E(void)
     DAT_01279308 = 0x3f800000;
     DAT_0127930c = 0x3f800000;
   }
-  FUN_00bcbea0(0x20,&DAT_01279300);
+  Image_ReloadPackedRgba(0x20,&DAT_01279300);
   uVar4 = Texture::ctor_dtor(4);
   Class_CacheSurfaceInfo(uVar3);
   Handle_AssignNodeRef(uVar4);
@@ -1357,7 +1357,7 @@ int Elemental::RasterizerElemental::vf0E(void)
       DAT_01279ab8 = 0;
       DAT_01279abc = 0x3f800000;
     }
-    FUN_00bcbea0(0x20,&DAT_01279ab0);
+    Image_ReloadPackedRgba(0x20,&DAT_01279ab0);
     uVar4 = Texture::ctor_dtor(4);
     Class_CacheSurfaceInfo(uVar3);
     Handle_AssignNodeRef(uVar4);
@@ -1376,7 +1376,7 @@ int Elemental::RasterizerElemental::vf0E(void)
       local_28 = 0x3f000000;
       local_14 = 0xffffffff;
       local_24 = 0x3f800000;
-      FUN_00bcbea0(0x20,&local_30);
+      Image_ReloadPackedRgba(0x20,&local_30);
       uVar4 = Texture::ctor_dtor(4);
       Class_CacheSurfaceInfo(uVar3);
       Handle_AssignNodeRef(uVar4);
@@ -4954,7 +4954,7 @@ void Event_AddHandleAndSignal(HANDLE param_1)
           *piVar3 = (int)param_1;
           *(int **)(iVar1 + 8) = piVar3 + 1;
         }
-        FUN_005d4110();
+        Obj_ClearField0xB0();
         LeaveCriticalSection(lpCriticalSection);
         param_1 = *(HANDLE *)(in_ECX + 0x1c);
                     /* WARNING: Could not recover jumptable at 0x00584b6e. Too many branches */
@@ -4965,7 +4965,7 @@ void Event_AddHandleAndSignal(HANDLE param_1)
       if ((HANDLE)*piVar3 == param_1) break;
       piVar3 = piVar3 + 1;
     }
-    FUN_005d4110();
+    Obj_ClearField0xB0();
 LAB_00584b16:
     LeaveCriticalSection(lpCriticalSection);
   }
@@ -5595,7 +5595,7 @@ undefined4 gaia::HavokManager::vf01(void)
             do {
               AIMap_SetNodeEntry(iVar7,CONCAT22(uStack_23e,local_240),
                                  CONCAT22(uStack_23c,uStack_23e));
-              FUN_0060c200(iVar7,local_230,puVar8);
+              Obj_WriteTwoVec4AtIndex(iVar7,local_230,puVar8);
               iVar7 = iVar7 + 1;
               puVar8 = puVar8 + 0x10;
             } while (iVar7 < local_1cc);
@@ -5689,12 +5689,13 @@ void Class_InitLimitAndValue(undefined4 param_1)
 
 
 
-// 00585990  FUN_00585990
+// 00585990  Wrap_PoolReleaseNodes_B
 
 /* AI guess (low): Wrap_CallInit480d20Alt - single forwarding call
-   AI guess (low): Wrap_PoolReleaseNodes3 - single forward to Pool_ReleaseNodes */
+   AI guess (low): Wrap_PoolReleaseNodes3 - single forward to Pool_ReleaseNodes
+   AI name (med): Single forward to Pool_ReleaseNodes */
 
-void FUN_00585990(void)
+void Wrap_PoolReleaseNodes_B(void)
 
 {
   Pool_ReleaseNodes();
@@ -6664,12 +6665,13 @@ void Obj_ReleasePtrAt0(void)
 
 
 
-// 00586b50  FUN_00586b50
+// 00586b50  Wrap_RbTreeIterPrev
 
 /* AI guess (low): Wrap_Call5861A0 - thin wrapper calling one routine
-   AI guess (low): Thunk_RbTreeIterPrevC - single call wrapper to RbTree_IterPrev_C */
+   AI guess (low): Thunk_RbTreeIterPrevC - single call wrapper to RbTree_IterPrev_C
+   AI name (med): Single forward to RbTree_IterPrev_C */
 
-void FUN_00586b50(void)
+void Wrap_RbTreeIterPrev(void)
 
 {
   RbTree_IterPrev_C();
@@ -6700,12 +6702,13 @@ void StrBuf_ReleaseField0C(void)
 
 
 
-// 00586be0  FUN_00586be0
+// 00586be0  Wrap_TreeIncrementIter_B
 
 /* AI guess (low): Wrap_Forward005862b0 - thunk forwarding to FUN_005862b0
-   AI guess (low): Thunk_TreeIncrement_E - forwards to tree increment helper */
+   AI guess (low): Thunk_TreeIncrement_E - forwards to tree increment helper
+   AI name (med): Single forward to tree iterator increment */
 
-void FUN_00586be0(void)
+void Wrap_TreeIncrementIter_B(void)
 
 {
   Tree_IncrementIterator();
@@ -6732,12 +6735,13 @@ void Obj_InitWithParamCache(undefined4 param_1)
 
 
 
-// 00586cc0  FUN_00586cc0
+// 00586cc0  Wrap_RbTreeIterPrev_B
 
 /* AI guess (low): Thunk_ResetState005861A0 - Forwards to state reset routine
-   AI guess (low): Thunk_IterPrevC_B - forwards to RbTree_IterPrev_C */
+   AI guess (low): Thunk_IterPrevC_B - forwards to RbTree_IterPrev_C
+   AI name (med): Single forward to RbTree_IterPrev_C */
 
-void FUN_00586cc0(void)
+void Wrap_RbTreeIterPrev_B(void)
 
 {
   RbTree_IterPrev_C();
@@ -6851,12 +6855,13 @@ void Iter_InitRange(int *param_1)
 
 
 
-// 00586e20  FUN_00586e20
+// 00586e20  Wrap_RbTreeIterPrev_C
 
 /* AI guess (low): Wrap_ForwardNoArgs_005861a0 - Forwards to FUN_005861a0
-   AI guess (low): Wrap_IterPrevC_C - forwards to RbTree_IterPrev_C */
+   AI guess (low): Wrap_IterPrevC_C - forwards to RbTree_IterPrev_C
+   AI name (med): Single forward to RbTree_IterPrev_C */
 
-void FUN_00586e20(void)
+void Wrap_RbTreeIterPrev_C(void)
 
 {
   RbTree_IterPrev_C();
@@ -10698,12 +10703,13 @@ int Vec_GetCount(void)
 
 
 
-// 0058bef0  FUN_0058bef0
+// 0058bef0  Wrap_PoolReleaseNodes_C
 
 /* AI guess (low): Thunk_ClearB - calls FUN_00480d20 only
-   AI guess (low): Thunk_ClearB - calls Pool_ReleaseNodes only */
+   AI guess (low): Thunk_ClearB - calls Pool_ReleaseNodes only
+   AI name (med): Single forward to Pool_ReleaseNodes */
 
-void FUN_0058bef0(void)
+void Wrap_PoolReleaseNodes_C(void)
 
 {
   Pool_ReleaseNodes();
@@ -11934,7 +11940,7 @@ void Connect::ParamErrorBase::ctor_dtor(void)
         IO::Resource::ctor_dtor(piVar4,1,1);
         local_4._0_1_ = 2;
         piVar3 = (int *)Serial_CreateObjectFromClass(local_6660,&local_6628,4,DAT_01279c60);
-        FUN_0059ab10();
+        Obj_SyncField14From10();
         (**(code **)(*piVar3 + 0x1c))();
         local_4 = CONCAT31(local_4._1_3_,1);
         IO::Stream::ctor_dtor();
@@ -12403,12 +12409,13 @@ void Thunk_Array_CopyTriples(undefined4 param_1,undefined4 param_2,undefined4 pa
 
 
 
-// 0058eea0  FUN_0058eea0
+// 0058eea0  Wrap_PairsCopyNonNull
 
 /* AI guess (low): Wrap_Unk0058cc60 - single forwarding call
-   AI guess (low): Thunk_Unk_0058cc60 - Single forwarding call to unnamed helper */
+   AI guess (low): Thunk_Unk_0058cc60 - Single forwarding call to unnamed helper
+   AI name (med): Single forward to Pairs_CopyNonNull */
 
-void FUN_0058eea0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Wrap_PairsCopyNonNull(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   Pairs_CopyNonNull(param_1,param_2,param_3);
@@ -12524,12 +12531,13 @@ void gaia::CSoundArea::ctor_dtor(void)
 
 
 
-// 0058f120  FUN_0058f120
+// 0058f120  Init_SetSentinelMinus1
 
 /* AI guess (low): Obj_InitDefaults - sets member and two fields to -1 and zero
-   AI guess (low): Init_SetSentinelMinus1 - Zeroes field, sets sentinel -1 at offset 0xC */
+   AI guess (low): Init_SetSentinelMinus1 - Zeroes field, sets sentinel -1 at offset 0xC
+   AI name (med): Zeroes field, sets sentinel -1 at offset 0xC */
 
-void FUN_0058f120(void)
+void Init_SetSentinelMinus1(void)
 
 {
   undefined4 uVar1;
@@ -13096,7 +13104,7 @@ void Vec_InsertGrow8(int param_1,uint param_2,undefined4 *param_3)
     }
     iVar5 = *(int *)(in_ECX + 8);
     if ((uint)(iVar5 - param_1 >> 3) < uVar6) {
-      FUN_0058eea0(param_1,iVar5,uVar6 * 8 + param_1);
+      Wrap_PairsCopyNonNull(param_1,iVar5,uVar6 * 8 + param_1);
       local_8 = 2;
       Vec_EmplaceAdvance8(*(int *)(in_ECX + 8),param_2 - (*(int *)(in_ECX + 8) - param_1 >> 3),
                           &local_20);
@@ -13106,7 +13114,7 @@ void Vec_InsertGrow8(int param_1,uint param_2,undefined4 *param_3)
       return;
     }
     iVar4 = iVar5 + uVar6 * -8;
-    uVar2 = FUN_0058eea0(iVar4,iVar5,iVar5);
+    uVar2 = Wrap_PairsCopyNonNull(iVar4,iVar5,iVar5);
     *(undefined4 *)(in_ECX + 8) = uVar2;
     Copy_BackwardPairs(param_1,iVar4,iVar5);
     Struct_CopyPairRange(param_1,uVar6 * 8 + param_1,&local_20);
@@ -14712,13 +14720,13 @@ void Obj_ResetAndFree(void)
 
 
 
-// 005921e0  FUN_005921e0
+// 005921e0  Bits_ReadMemberAndAdvance
 
 /* AI guess (low): Out_SetFromMemberAndZero - calls helper then writes member and zero to out params
    AI guess (low): Bits_ReadMemberAndAdvance - Advances position, writes member and zero to output
-    */
+   AI name (med): Advances bit position, writes member and zero outputs */
 
-void FUN_005921e0(undefined4 *param_1,undefined4 param_2)
+void Bits_ReadMemberAndAdvance(undefined4 *param_1,undefined4 param_2)
 
 {
   undefined4 uVar1;
@@ -14902,12 +14910,14 @@ void Rng_ModuloIndexPick(void)
 
 
 
-// 005924f0  FUN_005924f0
+// 005924f0  Bitset_ResizeCopyBack
 
 /* AI guess (low): Vector_RebuildAndReplace - rebuilds element array and swaps in result
-   AI guess (low): Bitset_ResizeCopyBack - Rebuilds bit array via copy, resize and reposition */
+   AI guess (low): Bitset_ResizeCopyBack - Rebuilds bit array via copy, resize and reposition
+   AI name (med): Rebuilds bit array via copy, resize and reposition */
 
-void FUN_005924f0(int *param_1,int param_2,int param_3,undefined4 param_4,undefined4 param_5)
+void Bitset_ResizeCopyBack
+               (int *param_1,int param_2,int param_3,undefined4 param_4,undefined4 param_5)
 
 {
   int *in_ECX;
@@ -14992,7 +15002,8 @@ undefined * Pool_PickRandomSlot(void)
 // 00592650  FUN_00592650
 
 /* AI guess (low): Init_ResetWithSentinelMinus1 - Zeroes fields, sets sentinel -1 at offset 0xC
-   AI guess (low): Init_SetSentinelMinus1_Alt - Same body as Init_SetSentinelMinus1 (duplicate) */
+   AI guess (low): Init_SetSentinelMinus1_Alt - Same body as Init_SetSentinelMinus1 (duplicate)
+   AI guess (low): Init_ResetSentinelMinus1 - Same body as Init_SetSentinelMinus1; duplicate */
 
 void FUN_00592650(void)
 
@@ -15226,7 +15237,7 @@ void Connect::ParamErrorBase::ctor_dtor(void)
       } while (puVar4 != local_6664);
     }
     piVar2 = local_6670;
-    FUN_0059ab10();
+    Obj_SyncField14From10();
     (**(code **)(*piVar2 + 0x1c))();
     local_4 = local_4 & 0xffffff00;
     IO::Stream::ctor_dtor();
@@ -15514,7 +15525,7 @@ void Bitset_ResizeOrTruncate(uint param_1,undefined4 param_2)
     local_8 = in_ECX[2];
     local_4 = 0;
     Bits_AdvancePosition(param_1);
-    FUN_005924f0(&local_8,local_8,local_4,uVar4,uVar3);
+    Bitset_ResizeCopyBack(&local_8,local_8,local_4,uVar4,uVar3);
   }
   return;
 }
@@ -15724,12 +15735,13 @@ LAB_005932ff:
 
 
 
-// 00593460  FUN_00593460
+// 00593460  Obj_SetWStringConfig
 
 /* AI guess (low): Obj_ApplyStringConfig - Handles string param then calls helpers
-   AI guess (low): Obj_SetWStringConfig - Assigns wide string, queues it, advances position */
+   AI guess (low): Obj_SetWStringConfig - Assigns wide string, queues it, advances position
+   AI name (med): Assigns wide string, queues it, advances bit position */
 
-void FUN_00593460(int param_1)
+void Obj_SetWStringConfig(int param_1)
 
 {
   LONG LVar1;
@@ -15770,12 +15782,13 @@ void FUN_00593460(int param_1)
 
 
 
-// 00593520  FUN_00593520
+// 00593520  Obj_ApplyStringIfActive
 
 /* AI guess (low): Wrap_CallUnk00593460 - Forwards call to helper after setup
-   AI guess (low): Obj_ApplyIfActive - Calls string config only when field 0x128 is set */
+   AI guess (low): Obj_ApplyIfActive - Calls string config only when field 0x128 is set
+   AI name (med): Calls string config only when field 0x128 is set */
 
-void FUN_00593520(void)
+void Obj_ApplyStringIfActive(void)
 
 {
   int in_ECX;
@@ -15783,7 +15796,7 @@ void FUN_00593520(void)
   if (*(int *)(in_ECX + 0x128) == 0) {
     return;
   }
-  FUN_00593460();
+  Obj_SetWStringConfig();
   return;
 }
 
@@ -16478,12 +16491,13 @@ void Obj_FreeMemberPtr_005945a0(void)
 
 
 
-// 00594660  FUN_00594660
+// 00594660  Wrap_MeshRefreshSection
 
 /* AI guess (low): Wrap_CallDa2d0 - forwards two args to helper, no other logic
-   AI guess (low): Wrap_Unk_005da2d0 - Forwards two args to unnamed helper */
+   AI guess (low): Wrap_Unk_005da2d0 - Forwards two args to unnamed helper
+   AI name (med): Single forward to Mesh_RefreshSection */
 
-void FUN_00594660(undefined4 param_1,undefined4 param_2)
+void Wrap_MeshRefreshSection(undefined4 param_1,undefined4 param_2)
 
 {
   Mesh_RefreshSection(param_1,param_2);
@@ -16492,12 +16506,13 @@ void FUN_00594660(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00594690  FUN_00594690
+// 00594690  Wrap_MapClearTileBits
 
 /* AI guess (low): Wrap_Forward_00594690 - Forwards single argument to helper, no other work
-   AI guess (low): Wrap_Unk_005da3a0 - Forwards one arg to unnamed helper */
+   AI guess (low): Wrap_Unk_005da3a0 - Forwards one arg to unnamed helper
+   AI name (med): Single forward to Map_ClearTileBits */
 
-void FUN_00594690(undefined4 param_1)
+void Wrap_MapClearTileBits(undefined4 param_1)
 
 {
   Map_ClearTileBits(param_1);
@@ -16537,13 +16552,15 @@ void AIMap_PositionInfo_Dtor(void)
 
 
 
-// 00594730  FUN_00594730
+// 00594730  Cmp_ContactTimeFromEvents
 
 /* AI guess (low): Text_CompareTokens - Converts two inputs then compares resulting values
-   AI guess (low): Cmp_ResolvePair_5de8f0 - Resolves two handles, then calls compare helper */
+   AI guess (low): Cmp_ResolvePair_5de8f0 - Resolves two handles, then calls compare helper
+   AI name (med): Dispatches two events then computes contact time */
 
-uint FUN_00594730(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8)
+uint Cmp_ContactTimeFromEvents
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8)
 
 {
   uint uVar1;
@@ -16565,13 +16582,15 @@ uint FUN_00594730(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 005947d0  FUN_005947d0
+// 005947d0  Cmp_HitBoxSweepFromEvents
 
 /* AI guess (low): Compare_ResolvedPairs - Resolves two ids then calls comparison helper
-   AI guess (low): Cmp_ResolvePair_5ded50 - Resolves two handles, then calls compare helper */
+   AI guess (low): Cmp_ResolvePair_5ded50 - Resolves two handles, then calls compare helper
+   AI name (med): Dispatches two events then box sweep check */
 
-uint FUN_005947d0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5,undefined4 param_6,undefined4 param_7)
+uint Cmp_HitBoxSweepFromEvents
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6,undefined4 param_7)
 
 {
   uint uVar1;
@@ -16593,14 +16612,16 @@ uint FUN_005947d0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00594870  FUN_00594870
+// 00594870  Cmp_PhysicsSweepFromEvents
 
 /* AI guess (low): Unk_InitSequence - Chain of init helpers, purpose unclear
-   AI guess (low): Cmp_ResolvePair_5e2d30 - Resolves two handles, then calls nine-arg helper */
+   AI guess (low): Cmp_ResolvePair_5e2d30 - Resolves two handles, then calls nine-arg helper
+   AI name (med): Dispatches two events then segment sweep */
 
-uint FUN_00594870(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8,
-                 undefined4 param_9)
+uint Cmp_PhysicsSweepFromEvents
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8,
+               undefined4 param_9)
 
 {
   uint uVar1;
@@ -16622,13 +16643,15 @@ uint FUN_00594870(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00594920  FUN_00594920
+// 00594920  Cmp_CollideTimeFromEvents
 
 /* AI guess (low): Unk_Dispatch_00594920 - Calls three helpers with many parameters
-   AI guess (low): Cmp_ResolvePair_5df1b0 - Resolves two handles, then calls helper */
+   AI guess (low): Cmp_ResolvePair_5df1b0 - Resolves two handles, then calls helper
+   AI name (med): Dispatches two events then time-to-contact */
 
-uint FUN_00594920(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5,undefined4 param_6)
+uint Cmp_CollideTimeFromEvents
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6)
 
 {
   uint uVar1;
@@ -16650,13 +16673,15 @@ uint FUN_00594920(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 005949b0  FUN_005949b0
+// 005949b0  Cmp_GridNeighborFromEvents
 
 /* AI guess (low): Cmp_ResolvePairAndCompare - Resolves two keys then compares them
-   AI guess (low): Cmp_ResolvePair_5e57d0 - Resolves two handles, compares via helper */
+   AI guess (low): Cmp_ResolvePair_5e57d0 - Resolves two handles, compares via helper
+   AI name (med): Dispatches two events then grid neighbor search */
 
-uint FUN_005949b0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 *param_4,
-                 undefined4 param_5)
+uint Cmp_GridNeighborFromEvents
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 *param_4,
+               undefined4 param_5)
 
 {
   uint uVar1;
@@ -16678,13 +16703,15 @@ uint FUN_005949b0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00594a40  FUN_00594a40
+// 00594a40  Cmp_AiPathStepFromEvents
 
 /* AI guess (low): Unk_CallsTriple_00594a40 - Calls three helpers, no strings
-   AI guess (low): Cmp_ResolvePair_5e3f10 - Resolves two handles, then calls helper */
+   AI guess (low): Cmp_ResolvePair_5e3f10 - Resolves two handles, then calls helper
+   AI name (med): Dispatches two events then AI path step */
 
-uint FUN_00594a40(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5,undefined4 param_6,undefined4 param_7)
+uint Cmp_AiPathStepFromEvents
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6,undefined4 param_7)
 
 {
   uint uVar1;
@@ -16706,12 +16733,13 @@ uint FUN_00594a40(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00594b00  FUN_00594b00
+// 00594b00  Wrap_LayoutTryPlaceItem
 
 /* AI guess (low): Thunk_ForwardD - single tail call to FUN_005dc230
-   AI guess (low): Thunk_Unk_005dc230 - Single tail call to unnamed helper */
+   AI guess (low): Thunk_Unk_005dc230 - Single tail call to unnamed helper
+   AI name (med): Single tail call to Layout_TryPlaceItem */
 
-void FUN_00594b00(void)
+void Wrap_LayoutTryPlaceItem(void)
 
 {
   Layout_TryPlaceItem();
@@ -16735,12 +16763,13 @@ void Thunk_Grid_TryNeighborCell
 
 
 
-// 00594b50  FUN_00594b50
+// 00594b50  Wrap_CullTestCandidateScore
 
 /* AI guess (low): Thunk_ForwardE - single tail call to FUN_005da8e0
-   AI guess (low): Thunk_Unk_005da8e0 - Single tail call to unnamed helper */
+   AI guess (low): Thunk_Unk_005da8e0 - Single tail call to unnamed helper
+   AI name (med): Single tail call to Cull_TestCandidateScore */
 
-void FUN_00594b50(void)
+void Wrap_CullTestCandidateScore(void)
 
 {
   Cull_TestCandidateScore();
@@ -16749,12 +16778,14 @@ void FUN_00594b50(void)
 
 
 
-// 00594b70  FUN_00594b70
+// 00594b70  Cmd_EvaluateWithFlagA
 
 /* AI guess (low): Cmd_EvaluateWithFlag - Runs helper calls and returns flag-masked result
-   AI guess (low): Cmd_EvaluateWithFlag - Dispatches event, returns flag-masked or helper result */
+   AI guess (low): Cmd_EvaluateWithFlag - Dispatches event, returns flag-masked or helper result
+   AI name (med): Dispatches event, returns flag-masked or helper result */
 
-uint FUN_00594b70(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+uint Cmd_EvaluateWithFlagA
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   uint uVar1;
@@ -16764,7 +16795,7 @@ uint FUN_00594b70(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   Event_DispatchIfListening(param_1,local_20,param_2);
   uVar1 = Key4_Equals(&DAT_010f4004);
   if ((char)uVar1 == '\0') {
-    uVar1 = FUN_005daa10(local_20,param_3,param_4);
+    uVar1 = Wrap_AiCheckFlagsForTarget(local_20,param_3,param_4);
     return uVar1;
   }
   return uVar1 & 0xffffff00;
@@ -16775,23 +16806,25 @@ uint FUN_00594b70(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 // 00594be0  FUN_00594be0
 
 /* AI guess (low): Wrap_ResetSubsystemB - thin wrapper around reset helper
-   AI guess (low): Thunk_Unk_005daa10 - Single call to unnamed helper */
+   AI guess (low): Thunk_Unk_005daa10 - Single call to unnamed helper
+   AI guess (low): Wrap_ResetSubsystemB - Single call to unnamed reset helper */
 
 void FUN_00594be0(void)
 
 {
-  FUN_005daa10();
+  Wrap_AiCheckFlagsForTarget();
   return;
 }
 
 
 
-// 00594c00  FUN_00594c00
+// 00594c00  Wrap_SlotTryClaimCell
 
 /* AI guess (low): Wrap_ForwardDbb80 - Forwards to FUN_005dbb80
-   AI guess (low): Thunk_Unk_005dbb80 - Single call to unnamed helper */
+   AI guess (low): Thunk_Unk_005dbb80 - Single call to unnamed helper
+   AI name (med): Single tail call to Slot_TryClaimCell */
 
-void FUN_00594c00(void)
+void Wrap_SlotTryClaimCell(void)
 
 {
   Slot_TryClaimCell();
@@ -16800,14 +16833,15 @@ void FUN_00594c00(void)
 
 
 
-// 00594c20  FUN_00594c20
+// 00594c20  Obj_SearchRankIfValid
 
 /* AI guess (low): Wrap_ProcessIfValid - calls helper, returns -256 if handle field is -1
-   AI guess (low): Obj_ProcessIfValid - Returns sentinel if handle is -1, else calls helper */
+   AI guess (low): Obj_ProcessIfValid - Returns sentinel if handle is -1, else calls helper
+   AI name (med): Returns sentinel if handle is -1, else search rank */
 
 undefined4
-FUN_00594c20(undefined4 param_1,undefined4 param_2,int param_3,undefined4 param_4,undefined4 param_5
-            )
+Obj_SearchRankIfValid
+          (undefined4 param_1,undefined4 param_2,int param_3,undefined4 param_4,undefined4 param_5)
 
 {
   undefined4 uVar1;
@@ -16822,12 +16856,13 @@ FUN_00594c20(undefined4 param_1,undefined4 param_2,int param_3,undefined4 param_
 
 
 
-// 00594c70  FUN_00594c70
+// 00594c70  Tile_ProbeIfValid
 
 /* AI guess (low): Stream_ReadOrError - read helper returning 0xFFFFFF00 on sentinel
-   AI guess (low): Tile_ProbeIfValid - Returns sentinel if handle is -1, else probes tile */
+   AI guess (low): Tile_ProbeIfValid - Returns sentinel if handle is -1, else probes tile
+   AI name (med): Returns sentinel if handle is -1, else tile probe */
 
-undefined4 FUN_00594c70(undefined4 param_1,undefined4 param_2,int param_3)
+undefined4 Tile_ProbeIfValid(undefined4 param_1,undefined4 param_2,int param_3)
 
 {
   undefined4 uVar1;
@@ -16842,12 +16877,14 @@ undefined4 FUN_00594c70(undefined4 param_1,undefined4 param_2,int param_3)
 
 
 
-// 00594cc0  FUN_00594cc0
+// 00594cc0  Cmd_ApplyRandomCandidateIfValid
 
 /* AI guess (low): Unk_LookupAndApply - unnamed lookup then conditional apply call
-   AI guess (low): Cmd_ApplyIfHandleValid - Looks up and applies helper when handle valid */
+   AI guess (low): Cmd_ApplyIfHandleValid - Looks up and applies helper when handle valid
+   AI name (med): Dispatches event, applies random candidate when valid */
 
-void FUN_00594cc0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void Cmd_ApplyRandomCandidateIfValid
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined1 local_20 [4];
@@ -16863,12 +16900,14 @@ void FUN_00594cc0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00594d20  FUN_00594d20
+// 00594d20  Motion_SweepIfValid
 
 /* AI guess (low): Unk_DispatchFour - Calls four subsystem helpers
-   AI guess (low): Unk_DispatchFour - Calls four subsystem helpers in sequence */
+   AI guess (low): Unk_DispatchFour - Calls four subsystem helpers in sequence
+   AI name (med): Dispatches event, sweep steps check when valid */
 
-uint FUN_00594d20(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+uint Motion_SweepIfValid(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4
+                        )
 
 {
   uint uVar1;
@@ -17045,22 +17084,23 @@ void Queue_DrainTypeCounts(void)
 
 
 
-// 00595390  FUN_00595390
+// 00595390  Dispatch_ForTypeGroup
 
 /* AI guess (low): Dispatch_TypeGroup - same call for types 1,3,4 and default
-   AI guess (low): Dispatch_ForTypeGroup - Same helper call on all type branches */
+   AI guess (low): Dispatch_ForTypeGroup - Same helper call on all type branches
+   AI name (med): Same helper call on all type branches */
 
-void FUN_00595390(int *param_1)
+void Dispatch_ForTypeGroup(int *param_1)
 
 {
   int iVar1;
   
   iVar1 = *param_1;
   if (((iVar1 == 1) || (iVar1 == 4)) || (iVar1 == 3)) {
-    FUN_005daad0();
+    Dir_CheckQuantizedAngle();
     return;
   }
-  FUN_005daad0();
+  Dir_CheckQuantizedAngle();
   return;
 }
 

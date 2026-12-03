@@ -1397,7 +1397,7 @@ undefined4 CXUIBaseSpinner::vf01(int param_1)
     return uVar2;
   }
   if (iVar1 == 0x7d8) {
-    uVar2 = FUN_00427e70(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar2 = Xui_QueryControlIntFlagOut(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
     return uVar2;
   }
   if (iVar1 == 0x802) {
@@ -2708,7 +2708,8 @@ undefined4 Audio_RenderFrameCheck(void)
 // 00414420  FUN_00414420
 
 /* AI guess (low): Unk_UpdateStateRetryCounter - state flags and retry counters, no strings
-   AI guess (low): State_UpdateRetryCounters - State flags and retry counters; no strings */
+   AI guess (low): State_UpdateRetryCounters - State flags and retry counters; no strings
+   AI guess (low): Unk_UpdateRetryCounters - retry counters and state flags; purpose unclear */
 
 void FUN_00414420(void)
 
@@ -2724,7 +2725,7 @@ void FUN_00414420(void)
   uint local_4;
   
   bVar7 = DAT_0109ac44 != 2;
-  if ((DAT_0194352c == 0) || (cVar3 = FUN_00734be0(), cVar3 == '\0')) {
+  if ((DAT_0194352c == 0) || (cVar3 = Class_IsLastEqualsGlobal(), cVar3 == '\0')) {
     bVar1 = false;
   }
   else {
@@ -2738,9 +2739,9 @@ void FUN_00414420(void)
      (((local_4 = *(uint *)(DAT_01279fd8 + 0x2d0), local_4 < 4 && ((int)local_4 < 5)) &&
       ((&DAT_0153cdc0)[local_4] != 0)))) {
     Cache_GetOrCreateEntry(&local_4);
-    cVar3 = FUN_0073ff70(4);
+    cVar3 = Getter_CheckSlotFlag0xA3(4);
     if (cVar3 == '\0') {
-      if ((DAT_0109ac5c == 2) && (cVar3 = FUN_0073ff70(local_4), cVar3 != '\0')) {
+      if ((DAT_0109ac5c == 2) && (cVar3 = Getter_CheckSlotFlag0xA3(local_4), cVar3 != '\0')) {
         DAT_0109ac5c = 0;
         return;
       }
@@ -6675,8 +6676,8 @@ void UI_OnKeyMessage(int param_1,UINT param_2,ushort param_3,undefined4 param_4)
       }
       DAT_011b640c = 2;
       if (local_10e != L'\x1b') {
-        uVar8 = FUN_00b8099a();
-        uVar8 = FUN_00b755d5(uVar8);
+        uVar8 = Get_Global019885c4();
+        uVar8 = Parse_ReadUintOrZero(uVar8);
         uVar9 = Class_LookupFieldIfNonNull(L"XuiButton");
         iVar7 = Tree_HasAncestor(uVar8,uVar9);
         if (iVar7 == 0) {
@@ -6841,7 +6842,7 @@ LAB_00419141:
   }
   local_14 = DAT_011b641c;
   local_10 = DAT_011b6420;
-  iVar2 = FUN_00b85aec(*(undefined4 *)(iVar2 + 4),local_34);
+  iVar2 = Tree_WalkValidateAndReset(*(undefined4 *)(iVar2 + 4),local_34);
   if (iVar2 < 0) {
     return 0;
   }
@@ -6885,7 +6886,8 @@ bool Menu_HandleInputMessage(int param_1,undefined4 param_2,undefined4 param_3)
   }
   if (((param_1 == 0x5815) || (param_1 == 0x5801)) &&
      ((DAT_0194352c != 0 &&
-      ((cVar1 = FUN_00734be0(), cVar1 != '\0' && (cVar1 = FUN_00734090(), cVar1 != '\0')))))) {
+      ((cVar1 = Class_IsLastEqualsGlobal(), cVar1 != '\0' &&
+       (cVar1 = Query_IsStateFlagSet(), cVar1 != '\0')))))) {
     Net_ForwardIfConnected(param_3);
     return true;
   }
@@ -6911,8 +6913,8 @@ LAB_00419333:
   local_2 = (undefined1)param_3;
   local_4 = (undefined2)param_2;
   local_8[0] = (undefined2)param_1;
-  uVar2 = FUN_00b8099a();
-  uVar3 = FUN_00b755d5(uVar2);
+  uVar2 = Get_Global019885c4();
+  uVar3 = Parse_ReadUintOrZero(uVar2);
   uVar4 = Class_LookupFieldIfNonNull(L"XuiButton");
   iVar5 = Tree_HasAncestor(uVar3,uVar4);
   if (iVar5 == 0) {
@@ -6951,8 +6953,8 @@ LAB_00419333:
     uVar4 = Class_LookupFieldIfNonNull(L"XuiEdit");
     iVar5 = Tree_HasAncestor(uVar3,uVar4);
     if (iVar5 != 0) {
-      uVar2 = FUN_00b83085(uVar2,param_1 != 0x5810,0,1);
-      FUN_00b809bb(uVar2);
+      uVar2 = Graph_FindPathIfNonNull(uVar2,param_1 != 0x5810,0,1);
+      Wrap_RegisterSlotFF(uVar2);
       return false;
     }
   }
@@ -12082,7 +12084,7 @@ void std::bad_alloc::ctor_dtor
     }
     Proxy_CallVtableSlot30(0);
     if (*(int *)(&DAT_010f07a4 + (uint)DAT_01268cf8 * 0x14) != 9) {
-      FUN_00b75c8a((&PTR_u_EN_US_010f07a0)[(uint)DAT_01268cf8 * 5]);
+      Wrap_CallB75c57WithZero((&PTR_u_EN_US_010f07a0)[(uint)DAT_01268cf8 * 5]);
     }
     *(undefined4 *)(DAT_011b63d8 + 0x38) = 0xffffffff;
     Class_ReloadShellSkin();
@@ -14281,7 +14283,7 @@ undefined4 CXUIDedicatedServerList::vf01(int param_1)
     return uVar3;
   }
   if ((iVar1 == 0x7dc) && (**(int **)(param_1 + 0x10) == 0)) {
-    uVar3 = FUN_004554e0(*(int **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = Obj_CopyFieldAndSucceed(*(int **)(param_1 + 0x10),param_1 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
@@ -14510,7 +14512,7 @@ void GameFlow_UpdateState(void)
     return;
   }
   if (DAT_0109ac44 == 2) {
-    FUN_00734080();
+    Flag_CallIfSet();
     if (piVar1 != (int *)0x0) {
       (**(code **)(*piVar1 + 0x10))();
     }

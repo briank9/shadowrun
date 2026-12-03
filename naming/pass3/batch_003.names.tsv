@@ -1,0 +1,301 @@
+address	name	confidence	reason
+00867f40	Unk_LargeStackRoutine	low	large stack buffer with handle lookups, structure only
+008694d0	Stat_ComputeDeltaFromFields	med	float delta from two stat fields minus helper value
+0087c400	List_ResetAndCopyRange	med	clears list then copies range into it
+0087cd20	Wrap_DecodeFieldByHandleA	low	both lookup branches call same decode helper
+0087d020	Entry_GetXorFieldValue	med	XOR-select of two masked entry fields via handle
+00880dc0	Entry_GetXorFieldValueRaw	med	same XOR-select as 0087d020 without float conversion
+00883870	Wrap_TreeIterIncrementA	high	forwards directly to Tree_IterIncrement
+008838f0	Wrap_TreeIterDecrementA	high	forwards directly to Tree_DecrementIterator
+00883b80	Wrap_TreeIterIncrementB	high	forwards directly to Tree_IterIncrement
+00885d70	Vtx_WriteHalfFloatVertex	med	converts floats to half-float vertex slots via D3DX
+00887a70	Obj_SetField0x408	low	stores parameter at offset 0x408, no callees
+008893d0	Wrap_TreeIterDecrementB	high	forwards directly to Tree_IteratorDecrement
+008899f0	Wrap_DecodeFieldByHandleB	low	both lookup branches call same decode helper
+0088d5b0	Wrap_Lerp_Vec2PairZero	med	calls Lerp_Vec2Pair with zeroed local argument
+0088e610	Obj_ProcessFloatSetEvent	med	float set handling against global pair, indexed lookup
+0088eb60	Obj_ProcessFloatSetEventB	med	near copy of 0088e610 with different offsets
+00892090	Handle_SetMaskedFlagsZero	low	handle check then Obj_SetMaskedFlags with zeros
+008976b0	Buf_FreeAndResetA	med	frees buffer via Mem_FreeOrRelease and zeroes fields
+008a2720	Wrap_Vector16ResizeA	med	resize helper with constant arguments
+008a2860	Wrap_Vector16ResizeB	med	same constant resize as 008a2720
+008a3dd0	Lookup_GetValueByHandle	med	handle table lookup returns stored value or zero
+008a7c80	Unk_ProcessPendingLarge	low	very large routine with vtable calls, structure only
+008aff80	TreeIter_WalkToFlaggedLeft	med	walks links until flag at +0x15 is set
+008b0050	TreeIter_SeekFlaggedRight	med	walks links until flag at +0x15 is set
+008b0330	Wrap_TreeIterIncrementC	high	forwards directly to Tree_IteratorIncrement
+008b0440	Wrap_TreeIterDecrementC	high	forwards directly to Tree_IteratorDecrement
+008b0480	Wrap_TreeIterIncrementD	high	forwards directly to Tree_IteratorIncrement
+008b05d0	Wrap_TreeIterDecrementD	high	forwards directly to Tree_IteratorDecrement
+008b1360	Wrap_TreeIterDecrementE	high	forwards directly to Tree_IteratorDecrement
+008b2e70	Obj_CopyFieldsAfterAlloc	low	allocation helpers then copies fields, body truncated
+008b92e0	Scene_CullIfAvailable	med	calls cull helper only when scene object exists
+008b9dd0	Getter_LookupMapValueByHandle	med	handle lookup then two-byte map lookup
+008bb4f0	Buf_FreeAndResetB	med	frees first field and zeroes three fields
+008bbe70	Wrap_CopyRecords12Bytes	high	forwards to 12-byte record copy helper
+008bd9d0	Contact_BuildSet	low	builds contact set, body truncated
+008be6e0	Mat_ComputeLargeTransform	low	large float and stack-array math, body cut
+008c0ad0	Obj_ApplyPendingAction	low	state check then handle lookup and instance action
+008c0b20	Class_UpdateFlagsOnThreshold	med	compares threshold then toggles flags, calls 008c0ad0
+008c6ed0	Buf_FreeAndResetC	med	frees first field and zeroes three fields
+008cbd90	Class_InitAllocMember	low	allocation constructor stores member, zeroes next field
+008ce330	Serial_WriteVectorBlock	med	writes state header and vector fields via vtable
+008cf150	Wrap_WriteBits32	high	forwards to bitstream write of 32 bits
+008cf170	Bitstream_ReadU32Checked	high	reads 32 bits via checked bitstream helper
+008d1820	Calc_SixFloatPipeline	low	six-float math routine, body truncated
+008da1a0	Class_SetFlag340AndParam	med	sets flag byte at 0x340 and stores parameter at 0xA8
+008da1c0	Class_SetPendingParam	med	sets flag byte at 0x341 and stores parameter at 0xA8
+008da1f0	Obj_SetField0x324	low	stores parameter into field 0x324
+008daf00	Record_InitAndLink	low	static init of record globals, stores pointer and links
+008dc580	Prop_ReadFloat0x284	med	reads masked bits as float or calls ordinal helper
+008dc5d0	Prop_WriteFloat0x284	med	writes masked bits or calls ordinal setter
+008dc620	Prop_ReadFloat0x29c	med	reads masked bits as float or calls ordinal helper
+008e28a0	Obj_CopyHeaderFields	med	copies three int fields from source object
+008e3900	Obj_AllocFieldAndZeroTail	med	allocates object and zeroes trailing field
+008eba60	Ai_EvaluateCandidateCost	low	evaluates candidate with weights, purpose unclear
+008edaa0	Unk_EvaluateStateTransition	low	evaluates transition with many parameters, structure only
+008f04c0	List_InsertNodeAndLink	low	inserts list node, sets fields, calls vtable helpers
+008f2ea0	Obj_ActivateAndNotify	med	sets active flags, calls field setter on success
+008f3340	Obj_AllocFieldAndZeroTailB	med	allocates object and zeroes trailing field
+008f33c0	Render_ProcessMeshBatch	low	large float math over mesh batch, body cut
+008fe360	Physics_UpdateBodyState	low	large float math update on body state, body cut
+0090c970	Prop_ReadFloat0x48C	med	reads masked bits as float or calls ordinal helper
+00924500	Obj_CopyBasicFieldsA	med	copies two fields from source, same shape as 008e28a0
+00924520	Obj_CopyBasicFieldsB	med	copies two fields from owner, same shape as 00924500
+0092cf20	Geom_ProcessSegment	low	large float geometry routine, body cut
+0092f040	Geom_ComputeLargeTransform	low	large float transform computation, body cut
+009316c0	Geom_ComputeFrameTransform	low	large float math with transform outputs, body cut
+0093f770	Obj_SetDefaultsAndReset	low	sets default float, resets flag, calls helpers
+00940230	Getter_QueryStateValue	low	combines helper query results, structure only
+00940730	State_PackWithNanCheck	low	packs state values with NaN check, structure only
+00943210	Physics_ProbeBodyPairs	med	quaternion math then Havok body pair collector query
+00952bb0	Obj_SetValue0x344IfNotLocked	med	sets pending flag and value when lock byte clear
+0095bc00	Unk_ComputeFloatBlock	low	large float math block, structure only
+009656a0	Geom_ComputeDistanceAdjust	low	triangle distance and normal math, purpose partly unclear
+00968600	Render_UpdateStateFromHelpers	low	updates render state via helpers, large float body
+00976670	Buf_CopyTailDwords32	med	copies 0x1f dwords plus word from offset 0x7e
+00976690	Buf_ShiftWordsBack	med	shifts word entries back by 0x7e offset
+00977fb0	Unk_UpdateThresholdCounters	low	threshold check, counter updates, pool release calls
+00978690	Init_ResetBoundsAndFlag	med	resets bounds, zeroes two fields, sets flag
+00978720	Getter_StringAt0xC	med	returns pointer to field at offset 0xC after optional lerp
+00978820	Getter_FloatAt2D0	med	returns float at 0x2d0 after optional lerp
+00978850	Getter_InlineStringAt0xC	med	returns inline string at +0xC after optional call
+00978aa0	Obj_SetDetachedRef	med	sets flag and stores pointer from argument
+00978f70	Obj_InitWithBounds	med	copies position and bounds vectors, calls Struct_Init7Fields
+00979000	Unk_ResetBlockDefaults	low	resets block fields, default bounds and flags
+00979770	Obj_InitFromRefAndFlags	med	sets defaults from reference, stores flag bytes
+00979ac0	Wrap_CopyBoundsAndInit	med	copies 12 dwords, stores bounds, calls init helper
+0097aee0	Anim_UpdateStateTimer	med	timer state check transitions to idle state
+0097b520	Anim_AdvanceFadeProgress	med	advances float progress by state value, clamps at 1
+0097c5c0	Obj_InitWithPairRefsKind1	med	zeroes fields, stores two refs, calls transform init
+0097c760	Obj_InitWithPairRefsKind2	med	zeroes fields, stores refs with kind 2, transform init
+0097c830	Obj_InitWithPairRefsKind3	med	zeroes fields, stores refs with kind 2 layout, transform init
+0097cb00	Struct_CopyByteFields	med	copies struct fields including single byte fields
+0097de10	Math_RoundPairToInt	med	rounds float pairs to integers with half offset
+00980be0	Obj_FlushStateDefaults	med	zeroes state, copies defaults, calls quantize helper
+00982500	Wrap_SetBitForObjectA	med	forwards to flag-set helper with fixed arguments
+00982540	Obj_InitAndSetupSlots	med	sets flag bits then sets dirty flags for slots
+00982c30	Obj_SetSlotRangeAndFlags	med	stores range values into slot table, sets flags
+00986000	Wrap_ReleaseBySize	med	conditional forward to release helper by size
+00988450	Getter_FlagByte7D	med	returns byte flag at offset 0x7D
+00988460	Getter_FlagByte7E	med	returns byte flag at offset 0x7E
+0098b4b0	Msg_BuildTagAndSend	med	builds three-value tagged message, sends via helper
+0098b5d0	Msg_SendTaggedValue	med	builds tagged 0x10 record and sends it
+0098c740	Obj_InitDefaults0x4C	med	sets vtable and zeroes fields
+0098fcc0	Query_GetSubobjectIdOrNeg1	med	returns id from subobject or -1
+0098ffe0	Obj_ResetCountersAndRetry	med	zeroes counters, calls pool init, retries once
+00990310	Obj_InitWithRefParam	med	sets vtables, stores parameter, bumps refcount
+00990340	Wrap_ReleaseVtableAndFree	med	forwards to vtable release helper
+00990d00	Queue_RemoveMatchingNodes	med	walks list removing nodes matching owner, returns to pool
+00991970	Lists_FilterMoveNodes	med	walks two lists, flags or moves filtered nodes
+00991db0	Obj_FilterAndMoveListEntries	med	walks two lists, filters and moves matching entries
+00992080	Audio_ForEachMatching5011	med	iterates entries, calls helper on type 0x5011
+009921e0	Audio_FindMatchingEntries	med	iterates entries, frees those matching predicate
+00992720	Class_AddToField10	med	adds parameter to field at offset 0x10
+009928b0	Cursor_NextIndexLeaf	low	returns next int from cursor table, no callees
+00992c90	Obj_ResetCursorFields	med	resets cursor fields
+00992df0	Class_SetTwoFields18	med	stores two parameters, returns one
+00994010	Handles_SetFlagForMatchingOwner	med	finds list node by id, sets byte, notifies owner
+00994360	Wrap_ForwardFiveArgsReorder	med	forwards five args reordered to array assign helper
+00994f70	Obj_SetPointerReplace	med	sets pointer, releasing previous if set
+00995280	Vec20_AppendSlot	med	grows vector by 20-byte slot and returns it
+00995e90	Table_LookupEntryWithIndex	med	indexed table lookup with -1 sentinel handling
+00997040	Table_LockedScanStrHash	med	locked list scan using string hash lookup
+009973f0	Vec_AppendQwordSlot	med	grows qword vector and returns new slot
+009977c0	Wrap_IntArrayAppend	med	appends int to int array via grow helper
+009979d0	Map_FindOrInsertPairValue	med	finds pair by key or appends new pair slot
+00998350	Stream_LoadAndCacheBuffer	med	stream buffer load, hash table cache, header parse
+00998ba0	List_MoveAllToFreeList	med	moves all list nodes onto free list
+00999a30	Str_SetOwnedWideLocked	med	locks critical section, sets owned wide string, unlocks
+00999e10	Obj_InitAllocatorPool	med	initializes pool via allocator calls, starts worker
+0099a2f0	Sound_FreeBufferAndReset	med	frees owned buffer and resets pointers
+0099a5c0	Wrap_LockedVecEraseStride40	med	locks critical section, erases stride-40 entries
+0099a8e0	Wrap_ForwardLockedAudioPlay	med	locks, plays event with stored params, unlocks
+0099b920	Wrap_DispatchTypeThree	med	calls dispatch helper with constant type 3
+0099bf60	Query_CheckContainsKey	med	returns one or two from pool lookup result
+0099cf20	Wrap_AllocAudio8Bytes	med	allocates 8 bytes via audio allocator wrapper
+0099d6c0	Map_FindNestedValue	med	two-level map lookup returning value
+0099d820	Table_RemoveAllNestedEntries	med	removes all nested entries for each table pair
+0099ddb0	Table_CheckPairRelation	med	finds table pair, checks two map insert results
+0099e470	Pool_AllocNodeResult	med	null check, pool node copy, maps to result codes
+0099e980	Buffer_InitIfBothNonZero	med	calls buffer init helper only when both params nonzero
+0099ea70	Sound_StopIfTypeOne	med	returns code 0x26 or 1, stops when type is one
+0099eaa0	Sound_HandleTypeTwoCommand	med	forwards type-2 command to subsystem, returns code
+0099ed70	Obj_InitVtableZero	med	sets vtable and zeroes four fields
+0099f0e0	Obj_DecRefAndFinish	med	decrements byte counter, finishes via array remove at zero
+0099f140	Vec_AppendDwordSlot	med	grows array by dword slot and stores parameter
+0099f280	Set_AddUniqueWithLimit	med	adds value to small array if absent and room remains
+0099f3b0	Obj_IncrementByte3A	med	increments byte counter at offset 0x3A
+0099f3c0	Obj_IsStateType5	med	returns true when state field equals 5
+0099f3e0	Obj_SetStateCode6	med	stores state value 6
+0099f410	Class_PromoteStateThreeToFour	med	changes state value 3 to 4
+0099f9d0	Timer_DecrementAndExpire	med	decrements counter, sets state 6 at zero
+009a0340	Counter_FindAndIncrement	med	finds value in array, adjusts two byte counters
+009a03b0	Class_ApplyToTwoSlots	med	calls timed-entry update helper for two slot offsets
+009a0ad0	Obj_InitWithOptionalSetup	med	sets fields, reserves ring buffer when flag nonzero
+009a0b40	Audio_AllocInitRecord80	low	allocation check then zero-record constructor call
+009a0cc0	Event_BuildRecord	med	counts active entries, builds event payload in ring buffer
+009a1160	Audio_WriteStateRecord	med	reserves ring buffer and writes global state block
+009a18e0	Audio_CheckAndApply	med	hash lookup, then sets field 0x4C on success
+009a1cb0	Audio_CheckWithStruct	med	validates handle then compares struct key fields
+009a1e10	Map_FindKeyOrDefault	med	searches list by key, falls back to pool allocation
+009a24f0	Pool_FindNextNonEmpty	med	scans bucket array for first nonempty entry
+009a3290	Table_FindEntryByKeyPair	med	hashed lookup matching two key fields
+009a33d0	Obj_ResetIndexIfSet	med	clears hash buckets and resets index to -1
+009a3890	Wrap_IntArrayAppendB	med	forwards to int array grow helper, returns slot
+009a3b70	Table_GetValueWithFlag	med	looks up value with fallback, sets flag output
+009a4610	List_InsertSortedByte	med	forwards byte argument to sorted insert helper
+009a4630	List_RemoveMatchingByte	med	forwards byte argument to matching-pair remove helper
+009a4e00	List_MoveAllToFreeListB	med	moves all list nodes onto free list
+009a63d0	Curve_EvaluateByMode	med	easing curve interpolation selected by mode switch
+009a6810	Wrap_CurveEvaluateA	high	single tail call to Curve_EvaluateClamped
+009a68f0	Wrap_CurveEvalInterp	high	forwards to Curve_EvalInterp
+009a6900	Wrap_CurveEvaluateB	high	single call to Curve_EvaluateClamped
+009a6f10	Ctor_RetryZeroAudioObject	med	retries audio object constructor up to four times
+009a82d0	Id_ResolveStatusCode	med	maps id to status via hash lookup and pool slot
+009a84b0	Sound_ShutdownDispatch	med	releases audio object array, optional cleanup by flag
+009a8770	Obj_ClearListValueAndFlag	med	removes list value if set, clears handle and flag bit
+009a87f0	Pair_AssignFromPtr	med	assigns two fields from pointer, adds counter reference
+009a8830	Get_FlagAndValue	med	returns field and writes low bit flag out
+009a8850	Getter_GetFlagAndValueB	med	writes flag bit to out pointer, returns dword at 0x38
+009a88e0	Obj_SetField0x98	med	stores parameter at offset 0x98
+009a8900	Obj_SetFlagA1	med	stores byte flag at offset 0xA1
+009a8920	Obj_SetRangeAndClearFlag	med	stores two fields and clears flag byte
+009a8940	Obj_SetField0x9C	med	stores value at offset 0x9C
+009a8970	Obj_SetFlag0x98	med	sets dword at offset 0x98 to one
+009a8980	Handle_ReleaseIfFlagged	med	releases handle from list when flag bit set
+009a8a40	Obj_SetOwnedHandleAndFlags	med	swaps owned handle, updates list and counter flags
+009a8b60	Stream_RewindCursor	med	calls slot helper then steps cursor back 0x14
+009a8db0	Obj_ReleaseOptionalSub	med	releases subobject if present, then clears it
+009a9790	Obj_CtorBaseWithFields	med	sets vtable, stores unique id, zeroes fields
+009a9b50	Pack_BitFieldsWord	med	packs six small inputs into one bit-field word
+009a9e70	Audio_InitObjectDefaults	med	sets vtable, default rate 48000 and flags
+009aa2a0	Vec_AppendPairSlot	med	grows pair vector and returns new slot
+009aa560	Obj_CallVtbl1cWithRecord	med	builds local record, calls vtable slot 0x1C
+009aa5a0	Obj_SendInitMessage	med	builds init message record, calls vtable slot 0x1C
+009aa5e0	Msg_SendHeaderRecord	med	builds four-field header record, sends via vtable
+009aa620	Class_SendEventRecord	med	builds event record, calls vtable slot 0x30
+009aa660	Obj_InvokeVirtual30	med	builds argument block, virtual call slot 0x30
+009aa6a0	Msg_SendTwoArgs	med	builds two-argument message, virtual dispatch slot 0x30
+009aa6e0	Msg_PostTypedRecord	med	builds typed record, calls vtable slot 0x30
+009aab70	Obj_ClearCounterAndFlag	med	zeroes counter and flag byte
+009aabf0	Getter_FloatField10	med	returns float at offset 0x10
+009aac50	Accessor_GetSignedNibble	med	returns sign-extended low 4 bits of field
+009aadb0	Obj_GetFieldBits0x20	med	extracts bit field from offset 0x20
+009aae60	Obj_GetFieldNibble20	med	returns signed 4-bit field from offset 0x20
+009aaee0	Obj_UnpackNibbleFields	med	copies fields, unpacks nibble flags, checks length
+009ab210	Wrap_ResetOwnedBuffer	med	forwards four arguments to buffer reset helper
+009ab240	Wrap_ResetSourceState	med	forwards five arguments to audio source reset
+009ab300	Obj_CreateAndRegister	med	allocates 0xE0 object, constructs, inserts into hash bucket
+009ab930	Getter_GetLow4Bits0xE4	med	returns sign-extended low nibble of field 0xE4
+009abeb0	Counter_TickAndCheck	med	updates timer counters, returns state value
+009abfa0	Obj_UpdatePlayState	med	updates play state and index via lookup
+009ac350	Stat_ComputeWithRand	med	adds offsets plus random jitter, clamps negative to zero
+009ac720	Obj_ConstructBaseB	med	sets vtables and default field values in base constructor
+009ac7d0	Obj_DispatchToListItems	med	loops list calling vtable 0x1C until one fails
+009ac8f0	Obj_ForwardListCallUntilFail	med	forwards call across list until result not one
+009accc0	Obj_CreateWithAlloc	med	allocates 0xF0 object, constructs and initializes state
+009ad9f0	Obj_ReleaseAllChunksAndBuffers	med	releases list items, chunks, and buffers
+009add60	Obj_StopIfActiveAndRelease	med	stops if active flag set, then releases buffers
+009ae420	Sound_ResetVtablesAndCleanup	med	resets vtables then runs stop and buffer release
+009ae560	Class_CopyParamsAndDispatch	med	copies nine dwords, calls event queue dispatcher
+009af380	Wrap_ReleaseIfSet	med	releases referenced object if set, then clears
+009af3a0	Pool_PopFreeSlot	med	grows dword vector and returns next slot
+009af580	Obj_InitDefaultsCtor	med	sets vtables and default field values
+009afb50	Wrap_CallVf148	med	forwards arguments to virtual slot 0x148
+009afea0	Pool_LookupOrAllocSlot	med	finds bucket entry, allocates slot if absent
+009b01f0	Pool_AllocNodeFromFreeList	med	allocates pool node and moves it to active list
+009b5fd0	Class_GetLinkedSourceRate	med	returns float at offset 0x1C of linked object
+009b6330	Obj_ForwardToVtblA8And134	med	calls two virtual methods with forwarded arguments
+009b7e20	Class_ProcessNodeChainAlloc	low	walks node chain calling virtuals, body truncated
+009bb7e0	Pool_AllocPairTypeTwo	med	forwards constant 2 to pool helper, returns one
+009bbb80	Accessor_GetNestedField0c	med	returns field at offset 0x0C of nested object
+009ca8c0	Scene_ProcessListAndDraw	low	loops scene list with bounds and draw helpers, truncated
+009ccfe0	Obj_UpdateIfActive	med	updates playback state when slot set and state not 2
+009ce580	Unk_SetStateField4To3	med	sets field at offset 4 to 3, returns one
+009ce590	Unk_SetStateField4To1	med	sets field at offset 4 to 1
+009cf5a0	Mix_AccumulateWeightedBlock	med	strided float accumulate with optional ramp, updates pointers
+009cf6b0	Mix_AccumulateWeightedVectors	med	accumulates weighted vector products over four-float stride
+009cf860	Filter_ProcessBlockFloats	med	fourteen-float block math with strided buffer updates
+009cfb90	Filter_ApplyScaledOffsetPair	med	scales two offsets by 1/512 and applies via accumulator
+009cfc20	Filter_ProcessHalfBlock	med	two scaled filter passes with 0.7071 factor
+009cfca0	Filter_ApplyDeltaPairTwice	med	fixed-point deltas applied twice through accumulator
+009cfd20	Filter_ApplySixStages	med	six sequential accumulator stages from segment deltas
+009cfe00	Filter_ProcessBlockSeq	med	scaled filter passes with 1/512 step, then mixing
+009cfee0	Filter_ApplySixStagesRotated	med	six accumulator calls on rotated values
+009cffe0	Filter_ApplySummedOffsets	med	sums offset terms and applies them via accumulator
+009d0090	Interp_ScaleSamplesRamp	med	scales sample pairs by linear ramp with 1/512 step
+009d0190	Filter_BlendSegmentRows	low	long float blend of matrix rows after segment setup
+009d0620	Filter_InitSixStageHandler	med	stores six-stage handler and copies record fields
+009d06c0	Filter_InitCallbackRecord	med	stores callback and copies record fields
+009d0700	Filter_InitFromParamBlock	med	initializes handler fields from parameter block
+009d1a00	Obj_ClampFieldsIfFlag	med	clamps two floats when flag bit set, adds counter
+009d1b00	Obj_InitDefaultRange	med	sets vtable, default range floats and zeroed fields
+009d2930	Obj_ResetStateDefaultsFlag	med	zeroes fields and sets flag byte to one
+009d2ec0	Stream_SetFieldAndFlush	med	stores field, calls helper with mode bits
+009d34a0	Obj_ResetCountAndRebuild	med	zeroes count at offset 0x18, calls rebuild helper
+009d3630	Obj_ForwardCallAndFinish	med	forwards to helper then virtual call, returns one
+009d3650	Audio_ComputeRoundedPowState	med	power computation, rounds result, updates state helpers
+009d3740	Obj_InitVtableWithParam	med	sets vtable, stores parameter, sets flag byte
+009d38f0	Obj_ZeroFieldReturnOne	med	zeroes field, returns one
+009d3960	Obj_ResetThreeFields	med	zeroes three fields
+009d39f0	Obj_ZeroFields10And14	med	zeroes two fields at offsets 0x10 and 0x14
+009d3a00	Obj_ClearField4ReturnOne	med	clears field at offset 4, returns one
+009d4720	Motion_SetSmoothingParam	med	clamps to plus or minus 2400, computes smoothing values
+009d4890	Obj_SetVtableOnly	med	sets vtable pointer only
+009d5230	Obj_GetSubFlagByte	med	returns byte flag from sub-object at offset 0xC0
+009d5270	Obj_InitVtablesClearFlag	med	sets two vtable pointers and clears flag byte
+009d5360	Obj_InitVtblWithParam	med	sets vtable pointers and stores one parameter
+009d53f0	Obj_InitVtablesTwoParams	med	sets vtable pointers and stores two parameters
+009d5960	Obj_InitDerivedDefaults	med	runs base init, sets vtable, zeroes derived fields
+009d6160	Obj_ResetFlagFields	med	sets flag field to one, calls two helpers
+009d7120	Obj_InitStreamDefaults	med	base init, zeroes stream fields, sets vtable
+009d7210	Obj_DeletingReleaseStream	med	releases stream buffer list, optional delete
+009d7400	Obj_ResetVtableAndBase	med	sets vtable pointers and calls base reset
+009d8240	Obj_InitWithPortFlags	med	calls base init, copies port value, reads flags for id
+009d8cd0	Obj_InitZeroDefaults	med	zeroes fields and sets one field to 1
+009d8d90	Array_PropagateCarry	med	propagates positive values through int array
+009da360	Obj_ResetVtablesB	med	inits critical sections, sets two vtable pointers
+009da470	Obj_InitVtablesBase	med	inits critical sections, sets vtables for base
+009da520	Obj_InitVtableSet1	med	base init then sets three vtable slots
+009da830	Wrap_DestroyLockedObject	med	forwards to locked-object destroy helper
+009da910	Obj_InitVtableSet2	med	base init then sets two vtable slots
+009de3d0	Array8_AllocNextSlot	med	grows array if needed, returns next 8-byte slot
+009de450	Stream_NextDword	med	returns next dword slot from buffer, grows if needed
+009df4e0	Envelope_InitParamsB	low	pow-based envelope setup, long body
+009e0660	Audio_SetRangeFromValue	med	stores range values and computes rounded offset
+009e25a0	Obj_CopyEightFieldsAndNotify	med	copies eight fields from source, vtable hooks
+009e3640	Bitmask_ComputeRunsA	med	computes bit run lengths over fixed-size array
+009e36e0	Bitmask_ComputeRunsB	med	computes bit run lengths over second fixed-size array
+009e42b0	Bucket_ComputeSizes16	med	loops sixteen entries computing bucket sizes
+009e4350	Bitmask_CountAligned	med	computes 32-bit aligned fill counts over eight entries
+009e4800	Mix_ScaleChannelBlend	med	scales float arrays by factor with unrolled loops
+009e4b60	Mix_AccumulateChannelGainAdd	med	weighted add of float arrays with unrolled loops
+009e52f0	Mix_BlendFloatArrays	med	blends float arrays with two-gain ramp, ring slot setup
+009e7930	Filter_ProcessBlocksA	med	filter block processing in 0x400-sample chunks
+009e99e0	Filter_ProcessBlocksB	med	filter block processing in 0x400-sample chunks, second variant
+009ec730	Math_TransformBlockFloat	med	long float transform of block data
+009f07d0	Geom_ComputeContactPoints	med	float contact computation with local arrays
+009f6040	Obj_ReleaseChildAndVtable	med	releases child object and sets vtable
+009f8040	Filter_ProcessBlocksRampA	med	spatial bound loop, mode 1 block processor
+009fa290	Filter_ProcessBlocksRampB	med	large float pipeline, mode 2 block processor

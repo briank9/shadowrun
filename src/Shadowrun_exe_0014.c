@@ -326,12 +326,13 @@ undefined4 HandleTable_Resolve(void)
 
 
 
-// 0055e470  FUN_0055e470
+// 0055e470  Vec_ResizeRealloc
 
 /* AI guess (low): Obj_CtorAllocA - Constructs with allocation, may throw
-   AI guess (low): Obj_CtorAllocA - constructs with allocation, may throw */
+   AI guess (low): Obj_CtorAllocA - constructs with allocation, may throw
+   AI name (med): Resizes pointer array, copies elements, frees old block */
 
-int * FUN_0055e470(int *param_1)
+int * Vec_ResizeRealloc(int *param_1)
 
 {
   uint uVar1;
@@ -681,7 +682,7 @@ undefined4 Elemental::ShaderBall::vf0F(int *param_1)
           uVar6 = uVar9;
         }
         for (; uVar6 != 0; uVar6 = uVar6 - 1) {
-          FUN_0049b540(*param_1 + (uVar6 - 1) * 4);
+          Handle_AssignNodeRefChecked(*param_1 + (uVar6 - 1) * 4);
         }
         pvVar2 = (void *)*param_1;
         if (pvVar2 != (void *)0x0) {
@@ -926,7 +927,7 @@ void Vec_Resize0x18(uint param_1)
             puVar4 = (uint *)((int)puVar5 + *in_ECX + (-8 - (int)local_8));
             uVar3 = uVar3 - 1;
             puVar2[-8] = *puVar4;
-            FUN_0049b540(puVar4 + 1);
+            Handle_AssignNodeRefChecked(puVar4 + 1);
             *puVar5 = puVar4[2];
             puVar2[-5] = puVar4[3];
             puVar2[-4] = puVar4[4];
@@ -1070,7 +1071,7 @@ void Elemental::ShaderBall::vf01(int *param_1,undefined4 param_2,int param_3)
               iVar14 = (-8 - (int)puStack_c) + *(int *)(in_ECX + 0x40);
               puVar3[-8] = *(uint *)((int)puVar15 + (-8 - (int)puStack_c) + *(int *)(in_ECX + 0x40))
               ;
-              FUN_0049b540((int)puVar15 + iVar14 + 4);
+              Handle_AssignNodeRefChecked((int)puVar15 + iVar14 + 4);
               *puVar15 = *(uint *)((int)puVar15 + iVar14 + 8);
               puVar3[-5] = *(uint *)((int)puVar15 + iVar14 + 0xc);
               puVar3[-4] = *(uint *)((int)puVar15 + iVar14 + 0x10);
@@ -1114,7 +1115,7 @@ void Elemental::ShaderBall::vf01(int *param_1,undefined4 param_2,int param_3)
         iVar14 = iVar14 + 0x18;
       } while (iStack_4 < (int)uStack_8);
     }
-    FUN_0055e470(param_1,in_ECX + 0x48);
+    Vec_ResizeRealloc(param_1,in_ECX + 0x48);
     piVar4 = (int *)(in_ECX + 0x50);
     Vector_ResizeCopy16(param_1,piVar4);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x80,4);
@@ -1291,7 +1292,7 @@ void Elemental::ShaderBall::ctor_dtor(void)
     Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
   }
   local_4 = 0xffffffff;
-  FUN_0049bbb0();
+  Class_ClearTwoArraysRelease();
   ExceptionList = local_c;
   return;
 }
@@ -1522,7 +1523,7 @@ void Connect::ParamErrorBase::ctor_dtor(int *param_1)
     EnterCriticalSection(lpCriticalSection);
     InterlockedIncrement((LONG *)(iVar4 + 0x24));
     Map_FindOrInsertValue(uVar3);
-    FUN_0049b540(&uStack_663c);
+    Handle_AssignNodeRefChecked(&uStack_663c);
     InterlockedDecrement((LONG *)(iVar4 + 0x24));
     LeaveCriticalSection(lpCriticalSection);
     iStack_4._0_1_ = 1;
@@ -2095,12 +2096,13 @@ void Obj_InitFromParent(int param_1)
 
 
 
-// 00560bc0  FUN_00560bc0
+// 00560bc0  Wrap_TreeIteratorNext
 
 /* AI guess (low): Wrap_Call560110 - thin wrapper forwarding to FUN_00560110
-   AI guess (low): Wrap_TreeNext_C - thin wrapper forwarding to tree next helper */
+   AI guess (low): Wrap_TreeNext_C - thin wrapper forwarding to tree next helper
+   AI name (med): Single forward to tree iterator next */
 
-void FUN_00560bc0(void)
+void Wrap_TreeIteratorNext(void)
 
 {
   Tree_IteratorNext();
@@ -4176,12 +4178,13 @@ void Tree_RotateNode(int *param_1)
 
 
 
-// 00563800  FUN_00563800
+// 00563800  Wrap_TreeIterDecrement
 
 /* AI guess (low): Wrap_ClearSubsystemA - thin wrapper around clear helper
-   AI guess (low): Wrap_TreeDecrement_C - thin wrapper around tree decrement helper */
+   AI guess (low): Wrap_TreeDecrement_C - thin wrapper around tree decrement helper
+   AI name (med): Single forward to tree iterator decrement */
 
-void FUN_00563800(void)
+void Wrap_TreeIterDecrement(void)
 
 {
   TreeIter_Decrement();
@@ -4190,12 +4193,13 @@ void FUN_00563800(void)
 
 
 
-// 00563920  FUN_00563920
+// 00563920  Wrap_TreeIterIncrement_005636c0
 
 /* AI guess (low): Wrap_Unk005636c0 - thin wrapper around FUN_005636c0
-   AI guess (low): Wrap_TreeIncrement_D - thin wrapper forwarding to Tree_IteratorIncrement */
+   AI guess (low): Wrap_TreeIncrement_D - thin wrapper forwarding to Tree_IteratorIncrement
+   AI name (med): Single forward to tree iterator increment */
 
-void FUN_00563920(void)
+void Wrap_TreeIterIncrement_005636c0(void)
 
 {
   Tree_IteratorIncrement_005636c0();
@@ -4204,12 +4208,13 @@ void FUN_00563920(void)
 
 
 
-// 00563940  FUN_00563940
+// 00563940  Wrap_TreeIterDecrement_B
 
 /* AI guess (low): Wrap_ClearSubsystemB - thin wrapper, identical to sibling
-   AI guess (low): Wrap_TreeDecrement_D - thin wrapper, identical to sibling */
+   AI guess (low): Wrap_TreeDecrement_D - thin wrapper, identical to sibling
+   AI name (med): Identical to sibling decrement wrapper */
 
-void FUN_00563940(void)
+void Wrap_TreeIterDecrement_B(void)
 
 {
   TreeIter_Decrement();
@@ -4276,12 +4281,13 @@ void std::bad_alloc::ctor_dtor
 
 
 
-// 00563a30  FUN_00563a30
+// 00563a30  Wrap_TreeIterIncrementB
 
 /* AI guess (low): Wrap_Unk005636c0 - single forwarding call
-   AI guess (low): Wrap_TreeIncrement_E - single forwarding call to tree increment */
+   AI guess (low): Wrap_TreeIncrement_E - single forwarding call to tree increment
+   AI name (med): Single forward to tree iterator increment */
 
-void FUN_00563a30(void)
+void Wrap_TreeIterIncrementB(void)
 
 {
   Tree_IteratorIncrement_005636c0();
@@ -4593,12 +4599,13 @@ LAB_00563e7e:
 
 
 
-// 00563f30  FUN_00563f30
+// 00563f30  Wrap_TreeIterIncrementC
 
 /* AI guess (low): Wrap_CallCleanup_00563f30 - forwards to cleanup helper
-   AI guess (low): Wrap_TreeIncrement_F - forwards to tree increment helper */
+   AI guess (low): Wrap_TreeIncrement_F - forwards to tree increment helper
+   AI name (med): Single forward to tree iterator increment */
 
-void FUN_00563f30(void)
+void Wrap_TreeIterIncrementC(void)
 
 {
   Tree_IteratorIncrement_005636c0();
@@ -5043,7 +5050,7 @@ void Connect::ParamErrorBase::ctor_dtor(int *param_1)
     EnterCriticalSection(lpCriticalSection);
     InterlockedIncrement((LONG *)(iVar4 + 0x24));
     Map_FindOrInsertValue(uVar3);
-    FUN_0049b540(&uStack_663c);
+    Handle_AssignNodeRefChecked(&uStack_663c);
     InterlockedDecrement((LONG *)(iVar4 + 0x24));
     LeaveCriticalSection(lpCriticalSection);
     iStack_4._0_1_ = 1;
@@ -5098,12 +5105,13 @@ void List_InitSentinel(void)
 
 
 
-// 00564840  FUN_00564840
+// 00564840  Tree_EraseRangeFree
 
 /* AI guess (low): Wrap_CallUnk00564030 - Calls helper then fatal free
-   AI guess (low): Wrap_TreeEraseFree - calls tree erase helper then frees pointer */
+   AI guess (low): Wrap_TreeEraseFree - calls tree erase helper then frees pointer
+   AI name (med): Erases tree range then frees node pointer */
 
-void FUN_00564840(void)
+void Tree_EraseRangeFree(void)
 
 {
   int in_ECX;
@@ -5690,12 +5698,13 @@ void Reset_RenderState(undefined4 param_1)
 
 
 
-// 00565710  FUN_00565710
+// 00565710  Wrap_HandleAssignNodeRef
 
 /* AI guess (low): Wrap_Call_0047c770 - Thin wrapper around one helper
-   AI guess (low): Wrap_HandleAssign_B - thin wrapper around Handle_AssignNodeRef */
+   AI guess (low): Wrap_HandleAssign_B - thin wrapper around Handle_AssignNodeRef
+   AI name (med): Single forward to Handle_AssignNodeRef */
 
-void FUN_00565710(void)
+void Wrap_HandleAssignNodeRef(void)
 
 {
   Handle_AssignNodeRef();
@@ -8098,7 +8107,7 @@ void Elemental::TonemapEvent::ctor_dtor(void)
   in_ECX[0x10] = 0;
   in_ECX[0x2d] = 0;
   local_4 = 0xffffffff;
-  FUN_0049bbb0();
+  Class_ClearTwoArraysRelease();
   ExceptionList = local_c;
   return;
 }
@@ -9032,7 +9041,7 @@ void Elemental::TonemapControl::ctor_dtor(void)
   local_4 = 0;
   Obj_ReleaseChildAndDestroy(uVar1);
   local_4 = 0xffffffff;
-  FUN_0049bbb0();
+  Class_ClearTwoArraysRelease();
   ExceptionList = local_c;
   return;
 }
@@ -9594,8 +9603,8 @@ void Obj_CopyStateFromSource(int *param_1)
   int in_ECX;
   
   Struct_CopyFromDwords(*param_1 + 0x50);
-  FUN_0049b540(param_1 + 2);
-  FUN_0049b540(param_1 + 3);
+  Handle_AssignNodeRefChecked(param_1 + 2);
+  Handle_AssignNodeRefChecked(param_1 + 3);
   *(int *)(in_ECX + 0x10) = param_1[4];
   *(int *)(in_ECX + 0x14) = param_1[5];
   *(int *)(in_ECX + 0x18) = param_1[6];
@@ -9850,7 +9859,7 @@ void Connect::ParamErrorBase::ctor_dtor(int *param_1)
     EnterCriticalSection(lpCriticalSection);
     InterlockedIncrement((LONG *)(iVar4 + 0x24));
     Map_FindOrInsertValue(uVar3);
-    FUN_0049b540(&uStack_663c);
+    Handle_AssignNodeRefChecked(&uStack_663c);
     InterlockedDecrement((LONG *)(iVar4 + 0x24));
     LeaveCriticalSection(lpCriticalSection);
     iStack_4._0_1_ = 1;
@@ -11033,7 +11042,7 @@ void Obj_CopyAssignFields(int param_1)
 {
   int in_ECX;
   
-  FUN_0049b540(param_1 + 0xc0);
+  Handle_AssignNodeRefChecked(param_1 + 0xc0);
   *(undefined4 *)(in_ECX + 0xc4) = *(undefined4 *)(param_1 + 0xc4);
   *(undefined4 *)(in_ECX + 0x74) = *(undefined4 *)(param_1 + 0x74);
   *(undefined4 *)(in_ECX + 0x10) = *(undefined4 *)(param_1 + 0x10);
@@ -11144,7 +11153,7 @@ void Elemental::LightShaft::ctor_dtor(void)
   local_4 = 0;
   TableRef_ReleaseEntry(uVar1);
   local_4 = 0xffffffff;
-  FUN_0049bbb0();
+  Class_ClearTwoArraysRelease();
   ExceptionList = local_c;
   return;
 }
@@ -12546,7 +12555,7 @@ void Vector_ResizeEhElems12(uint param_1)
             puVar5 = puVar2 + -3;
             iVar4 = (int)puVar5 + *in_ECX + (-8 - (int)local_8);
             uVar3 = uVar3 - 1;
-            FUN_0049b540(iVar4);
+            Handle_AssignNodeRefChecked(iVar4);
             puVar2[-4] = *(uint *)(iVar4 + 4);
             *puVar5 = *(uint *)(iVar4 + 8);
             puVar2 = puVar5;
@@ -12641,7 +12650,7 @@ void Elemental::LOD::vf01(int *param_1,undefined4 param_2,int param_3)
               puVar7 = puVar3 + -3;
               iVar5 = (int)puVar7 + *(int *)(in_ECX + 0x70) + (-8 - (int)uStack_c);
               uVar4 = uVar4 - 1;
-              FUN_0049b540(iVar5);
+              Handle_AssignNodeRefChecked(iVar5);
               puVar3[-4] = *(uint *)(iVar5 + 4);
               *puVar7 = *(uint *)(iVar5 + 8);
               if (uVar4 == 0) break;
@@ -13083,7 +13092,7 @@ void Elemental::AtomList::vf01(int *param_1,undefined4 param_2,int *param_3)
             uVar4 = unaff_retaddr;
           }
           while (uVar4 != 0) {
-            FUN_0049b540(*(int *)(in_ECX + 0x70) + (uVar4 - 1) * 4);
+            Handle_AssignNodeRefChecked(*(int *)(in_ECX + 0x70) + (uVar4 - 1) * 4);
             uVar4 = uVar4 - 1;
           }
           pvVar1 = *(void **)(in_ECX + 0x70);
@@ -16601,7 +16610,7 @@ void Connect::ParamErrorBase::ctor_dtor(int *param_1)
     EnterCriticalSection(lpCriticalSection);
     InterlockedIncrement((LONG *)(iVar4 + 0x24));
     Map_FindOrInsertValue(uVar3);
-    FUN_0049b540(&uStack_663c);
+    Handle_AssignNodeRefChecked(&uStack_663c);
     InterlockedDecrement((LONG *)(iVar4 + 0x24));
     LeaveCriticalSection(lpCriticalSection);
     iStack_4._0_1_ = 1;
@@ -16681,7 +16690,7 @@ void std::bad_alloc::ctor_dtor(void)
     in_ECX[0x11] = 0;
   }
   local_4 = 0xffffffff;
-  FUN_0049bbb0(uVar1);
+  Class_ClearTwoArraysRelease(uVar1);
   ExceptionList = local_c;
   return;
 }
@@ -16979,7 +16988,7 @@ void Connect::ParamErrorBase::ctor_dtor(int *param_1)
     EnterCriticalSection(lpCriticalSection);
     InterlockedIncrement((LONG *)(iVar4 + 0x24));
     Map_FindOrInsertValue(uVar3);
-    FUN_0049b540(&uStack_663c);
+    Handle_AssignNodeRefChecked(&uStack_663c);
     InterlockedDecrement((LONG *)(iVar4 + 0x24));
     LeaveCriticalSection(lpCriticalSection);
     iStack_4._0_1_ = 1;
@@ -19122,12 +19131,13 @@ LAB_0057bf2b:
 
 
 
-// 0057bf60  FUN_0057bf60
+// 0057bf60  Wrap_RbTreeIncrementIter
 
 /* AI guess (low): Wrap_CallB920 - single forwarding call
-   AI guess (low): Wrap_RbTreeIncrement_D - single forwarding call to RbTree increment */
+   AI guess (low): Wrap_RbTreeIncrement_D - single forwarding call to RbTree increment
+   AI name (med): Single forward to RbTree iterator increment */
 
-void FUN_0057bf60(void)
+void Wrap_RbTreeIncrementIter(void)
 
 {
   RbTree_IncrementIterator();
@@ -20180,7 +20190,7 @@ void Connect::ParamErrorBase::ctor_dtor(int *param_1)
     EnterCriticalSection(lpCriticalSection);
     InterlockedIncrement((LONG *)(iVar4 + 0x24));
     Map_FindOrInsertValue(uVar3);
-    FUN_0049b540(&uStack_663c);
+    Handle_AssignNodeRefChecked(&uStack_663c);
     InterlockedDecrement((LONG *)(iVar4 + 0x24));
     LeaveCriticalSection(lpCriticalSection);
     iStack_4._0_1_ = 1;

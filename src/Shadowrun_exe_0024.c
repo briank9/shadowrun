@@ -2613,7 +2613,7 @@ void Net_BuildSignedReport(void)
   local_10 = DAT_01106d90 ^ (uint)&local_404;
   ExceptionList = &local_c;
   if ((((DAT_0193e588 == 7) &&
-       (cVar2 = FUN_0063d190(DAT_01106d90 ^ (uint)(local_3fc + -5)), cVar2 != '\0')) &&
+       (cVar2 = Obj_GetFlagAF8(DAT_01106d90 ^ (uint)(local_3fc + -5)), cVar2 != '\0')) &&
       (DAT_0193e588 != 0)) && (DAT_0193e52c == 0)) {
     Netlib::KeyPair::ctor_dtor();
     local_3fc[1] = 0x41444731;
@@ -4249,7 +4249,7 @@ void PCNetwork::GameConnection::vf10(void)
   int in_ECX;
   
   Netlib::DyconetConnection::vf10();
-  cVar1 = FUN_0063d190();
+  cVar1 = Obj_GetFlagAF8();
   if (cVar1 != '\0') {
     Session_ModifySession(*(undefined1 *)(in_ECX + 0x1140));
   }
@@ -4513,7 +4513,7 @@ void Class_LogRoundStart(void)
     Net_StartSessionReport_00634930();
   }
   if (in_ECX[0x39f] == 2) {
-    cVar2 = FUN_0063d190();
+    cVar2 = Obj_GetFlagAF8();
     if (cVar2 != '\0') {
       cVar2 = (**(code **)(*in_ECX + 0x20))();
       if ((cVar2 != '\0') && (DAT_010fc7f0 != '\0')) {
@@ -4608,7 +4608,7 @@ void GameConn_EndRound(void)
       Flags_SetFlag0x20D();
     }
     if (in_ECX[0x39f] == 2) {
-      cVar2 = FUN_0063d190();
+      cVar2 = Obj_GetFlagAF8();
       if (cVar2 != '\0') {
         cVar2 = (**(code **)(*in_ECX + 0x20))();
         if (((cVar2 != '\0') && (DAT_010fc7f0 != '\0')) && (DAT_010fc8c8 != '\0')) {
@@ -4668,7 +4668,7 @@ void GameConn_ResetRoundState(void)
       Unk_SetFlag0x20D();
     }
     if (in_ECX[0x39f] == 2) {
-      cVar2 = FUN_0063d190();
+      cVar2 = Obj_GetFlagAF8();
       if (cVar2 != '\0') {
         cVar2 = (**(code **)(*in_ECX + 0x20))();
         if (((cVar2 != '\0') && (DAT_010fc7f0 != '\0')) && (DAT_010fc8c8 != '\0')) {
@@ -4701,7 +4701,8 @@ int PCNetwork::GameConnection::vf09(void)
 // 00681550  FUN_00681550
 
 /* AI guess (low): Unk_SetGlobal_0153caa8 - Writes global DAT_0153caa8
-   AI guess (low): Wrap_VCall10_Code17_B - vtable slot 0x10 call with code 0x17 */
+   AI guess (low): Wrap_VCall10_Code17_B - vtable slot 0x10 call with code 0x17
+   AI guess (low): Global_VCall10Code17_B - Vtable slot 0x10 call with code 0x17 on global */
 
 void FUN_00681550(undefined4 param_1)
 
@@ -5040,7 +5041,8 @@ void Obj_CopyStateFrom(int param_1)
 // 00682310  FUN_00682310
 
 /* AI guess (low): Wrap_VCall10_2 - vtable slot 0x10 call, no arguments
-   AI guess (low): Wrap_VCall10_7 - vtable slot 0x10 call, no arguments */
+   AI guess (low): Wrap_VCall10_7 - vtable slot 0x10 call, no arguments
+   AI guess (low): Global_VCall10_E - Vtable slot 0x10 call on global object, no args */
 
 void FUN_00682310(void)
 
@@ -5119,7 +5121,8 @@ void Netlib::Moniker::ctor_dtor(undefined4 param_1,undefined4 *param_2,undefined
 // 00682430  FUN_00682430
 
 /* AI guess (low): Global_CallVtableC - vtable call on global object
-   AI guess (low): Wrap_VCall10_8 - vtable call on global object */
+   AI guess (low): Wrap_VCall10_8 - vtable call on global object
+   AI guess (low): Global_VCall10_F - Vtable slot 0x10 call on global object, no args */
 
 void FUN_00682430(void)
 
@@ -5190,7 +5193,8 @@ void Netlib::Moniker::ctor_dtor(undefined4 param_1,undefined4 *param_2)
 // 00682560  FUN_00682560
 
 /* AI guess (low): Vfunc_Invoke10_Global - Virtual call at slot 0x10 on global object
-   AI guess (low): Wrap_VCall10_9 - virtual call slot 0x10 on global object */
+   AI guess (low): Wrap_VCall10_9 - virtual call slot 0x10 on global object
+   AI guess (low): Global_VCall10_G - Vtable slot 0x10 call on global object, no args */
 
 void FUN_00682560(void)
 
@@ -6775,7 +6779,7 @@ void PCNetwork::GameUserCreateRequestMessage::vf01(int param_1)
     Wrap_0062ed70(in_ECX + 0x60);
   }
   else {
-    FUN_0063cfa0(in_ECX + 0x60);
+    Wrap_WriteBitsCode5(in_ECX + 0x60);
   }
   if (*(int *)(param_1 + 4) == 2) {
     Wrap_CallFlag3_0062f780(in_ECX + 0xa8);
@@ -6838,7 +6842,7 @@ void Session_CreateMirrored(undefined4 param_1)
     if (cVar2 != '\0') {
       iVar3 = w_Ordinal_1083();
       if (iVar3 == 0) {
-        FUN_00634c90(*(undefined4 *)(in_ECX + 0x30),in_ECX + 0x7c,0);
+        Obj_SetFields1C50_54(*(undefined4 *)(in_ECX + 0x30),in_ECX + 0x7c,0);
         iVar3 = (**(code **)(*DAT_0153caa8 + 0xc))(0x58,0x67);
         if (iVar3 == 0) {
           param_1 = 0;
@@ -7047,7 +7051,8 @@ void PCNetwork::TeamIdentifier::ctor_dtor(int param_1,undefined4 param_2)
   local_4 = DAT_01106d90 ^ (uint)&local_50;
   local_50 = param_2;
   iVar3 = Obj_GetNestedPtrPlus8();
-  if (((*(int *)(in_ECX + 0x68) == 7) && (cVar2 = FUN_0063d190(), cVar2 != '\0')) && (iVar3 != 0)) {
+  if (((*(int *)(in_ECX + 0x68) == 7) && (cVar2 = Obj_GetFlagAF8(), cVar2 != '\0')) && (iVar3 != 0))
+  {
     iVar1 = *(int *)(iVar3 + 0x54);
     while (iVar1 != iVar3 + 0x60) {
       iVar4 = __RTDynamicCast(*(undefined4 *)(iVar1 + 0x50),0,&Netlib::User::RTTI_Type_Descriptor,
@@ -7358,7 +7363,7 @@ void Netlib::UserIdentifier::ctor_dtor(int param_1)
                        ,param_1 + 0x1c,local_dc,param_1 + 0x6c,local_e0);
     in_ECX = local_e4;
   }
-  cVar4 = FUN_0063d190();
+  cVar4 = Obj_GetFlagAF8();
   if (cVar4 == '\0') {
     uVar7 = 3;
   }
@@ -8973,7 +8978,7 @@ void PCNetwork::TeamIdentifier::ctor_dtor(void)
   undefined1 uStack_44;
   uint uStack_4;
   
-  if (((*(int *)(in_ECX + 0x68) == 7) && (cVar2 = FUN_0063d190(), cVar2 != '\0')) &&
+  if (((*(int *)(in_ECX + 0x68) == 7) && (cVar2 = Obj_GetFlagAF8(), cVar2 != '\0')) &&
      (iVar3 = Obj_GetNestedPtrPlus8(), iVar3 != 0)) {
     for (iVar1 = *(int *)(iVar3 + 0x54); iVar1 != iVar3 + 0x60; iVar1 = *(int *)(iVar1 + 0x54)) {
       iVar4 = __RTDynamicCast(*(undefined4 *)(iVar1 + 0x50),0,&Netlib::User::RTTI_Type_Descriptor,
@@ -9024,8 +9029,8 @@ void Balance_CheckTeamRebalance(char param_1)
   local_10 = DAT_01106d90 ^ (uint)&local_68;
   ExceptionList = &local_c;
   iVar3 = Obj_GetNestedPtrPlus8(DAT_01106d90 ^ (uint)(auStack_58 + -0x20));
-  if ((((*(int *)(in_ECX + 0x68) == 7) && (cVar2 = FUN_0063d190(), cVar2 != '\0')) && (iVar3 != 0))
-     && (*(int *)(in_ECX + 0x10) == 0)) {
+  if ((((*(int *)(in_ECX + 0x68) == 7) && (cVar2 = Obj_GetFlagAF8(), cVar2 != '\0')) && (iVar3 != 0)
+      ) && (*(int *)(in_ECX + 0x10) == 0)) {
     local_5c = 0;
     local_60 = 0;
     local_64 = 0.0;
@@ -9447,8 +9452,8 @@ void PCNetwork::TeamIdentifier::ctor_dtor(void)
   local_10 = DAT_01106d90 ^ (uint)&local_b90;
   ExceptionList = &local_c;
   iVar3 = Obj_GetNestedPtrPlus8(DAT_01106d90 ^ (uint)(local_b30 + -0x70));
-  if ((((*(int *)(in_ECX + 0x68) == 7) && (cVar2 = FUN_0063d190(), cVar2 != '\0')) && (iVar3 != 0))
-     && ((*(int *)(in_ECX + 0xf60) == 0 || (*(int *)(in_ECX + 0xf60) == 1)))) {
+  if ((((*(int *)(in_ECX + 0x68) == 7) && (cVar2 = Obj_GetFlagAF8(), cVar2 != '\0')) && (iVar3 != 0)
+      ) && ((*(int *)(in_ECX + 0xf60) == 0 || (*(int *)(in_ECX + 0xf60) == 1)))) {
     iVar6 = *(int *)(iVar3 + 0xc0);
     uVar9 = iVar6 + 1U >> 1;
     local_b84 = iVar6;
@@ -9632,7 +9637,8 @@ void PCNetwork::TeamIdentifier::ctor_dtor(char param_1)
   ExceptionList = &local_c;
   local_2ec = in_ECX;
   iVar5 = Obj_GetNestedPtrPlus8(DAT_01106d90 ^ (int)register0x00000010 - 0x310U);
-  if (((*(int *)(in_ECX + 0x68) == 7) && (cVar4 = FUN_0063d190(), cVar4 != '\0')) && (iVar5 != 0)) {
+  if (((*(int *)(in_ECX + 0x68) == 7) && (cVar4 = Obj_GetFlagAF8(), cVar4 != '\0')) && (iVar5 != 0))
+  {
     local_2f0 = 0.0;
     local_2f4 = 0.0;
     local_2fc = 0.0;
@@ -10155,7 +10161,7 @@ undefined1 Team_GetIdentifierIfAvailable(void)
 {
   char cVar1;
   
-  cVar1 = FUN_0063d190();
+  cVar1 = Obj_GetFlagAF8();
   if (cVar1 == '\0') {
     return 0;
   }
@@ -10628,7 +10634,7 @@ void Class_CloseHandleAndCleanup(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_4 = 0;
-  FUN_00635f20(DAT_01106d90 ^ (uint)(auStack_e + -6));
+  List_ClearAllWrap(DAT_01106d90 ^ (uint)(auStack_e + -6));
   local_4 = 0xffffffff;
   w_CloseHandle();
   ExceptionList = local_c;
@@ -11243,12 +11249,13 @@ void Buf_ReleaseAndClear5(void)
 
 
 
-// 00689e00  FUN_00689e00
+// 00689e00  Vec_SyncEndAfterCopy
 
 /* AI guess (low): Unk_Calls_689020_00689e00 - Calls nested cleanup helper
-   AI guess (low): Vec_SyncEndAfterCopy - copies block and updates end pointer when different */
+   AI guess (low): Vec_SyncEndAfterCopy - copies block and updates end pointer when different
+   AI name (med): Copies 58-byte records and updates end pointer when different */
 
-void FUN_00689e00(void)
+void Vec_SyncEndAfterCopy(void)
 
 {
   int iVar1;
@@ -12287,7 +12294,7 @@ void Class_SetFlagAndNotify(undefined4 param_1)
   
   if ((*(char *)(in_ECX + 0x1140) != (char)param_1) &&
      (*(char *)(in_ECX + 0x1140) = (char)param_1, *(int *)(in_ECX + 0x68) == 7)) {
-    cVar1 = FUN_0063d190();
+    cVar1 = Obj_GetFlagAF8();
     if (cVar1 != '\0') {
       Session_ModifySession(*(undefined1 *)(in_ECX + 0x1140));
       uVar2 = Factory_NewTxnType0xC(param_1);
@@ -12738,9 +12745,9 @@ void Net_HandleRequestVote(int param_1)
     Log_PrintFormatted(piVar5,"%s: received request vote",*(undefined4 *)(in_ECX + 0x6f8));
   }
   if ((*(int *)(in_ECX + 0xf60) == 0) || (*(int *)(in_ECX + 0xf60) == 1)) {
-    cVar4 = FUN_0063d190();
+    cVar4 = Obj_GetFlagAF8();
     if ((cVar4 != '\0') && (*(char *)(in_ECX + 0x1081) == '\0')) {
-      FUN_00689e00();
+      Vec_SyncEndAfterCopy();
       uVar1 = *(undefined1 *)(param_1 + 0xb0);
       piVar5 = (int *)Timer_GetTickStamp(local_14);
       fVar3 = (float)*piVar5;
@@ -13166,7 +13173,7 @@ void PCNetwork::GameConnection::vf0B
   *(undefined4 *)(in_ECX + 0x113c) = 0;
   if ((*(char *)(in_ECX + 0x1140) != '\x10') &&
      (*(undefined1 *)(in_ECX + 0x1140) = 0x10, *(int *)(in_ECX + 0x68) == 7)) {
-    cVar1 = FUN_0063d190();
+    cVar1 = Obj_GetFlagAF8();
     if (cVar1 != '\0') {
       Session_ModifySession(*(undefined1 *)(in_ECX + 0x1140));
       uVar2 = Factory_NewTxnType0xC(0x10);
@@ -13245,7 +13252,7 @@ void Netlib::UserIdentifier::ctor_dtor(void)
     *(float *)(in_ECX + 0x1084) = fVar7;
   }
 LAB_0068bcfc:
-  cVar1 = FUN_0063d190();
+  cVar1 = Obj_GetFlagAF8();
   if (cVar1 == '\0') goto LAB_0068c1e2;
   piVar2 = (int *)Timer_GetTickStamp(&local_15c);
   fVar7 = (float)*piVar2;
@@ -13781,7 +13788,7 @@ void Netlib::UserIdentifier::ctor_dtor(int param_1)
     Log_PrintFormatted(piVar5,"%s: received cast vote",*(undefined4 *)(in_ECX + 0x6f8));
   }
   if (((*(int *)(in_ECX + 0xf60) == 0) || (*(int *)(in_ECX + 0xf60) == 1)) &&
-     ((cVar2 = FUN_0063d190(), cVar2 != '\0' && (*(char *)(in_ECX + 0x1081) != '\0')))) {
+     ((cVar2 = Obj_GetFlagAF8(), cVar2 != '\0' && (*(char *)(in_ECX + 0x1081) != '\0')))) {
     for (iVar3 = *(int *)(in_ECX + 0xf9c); iVar3 != *(int *)(in_ECX + 4000); iVar3 = iVar3 + 0x58) {
       if (param_1 == -0x18) {
         piVar5 = (int *)0x0;
@@ -13906,7 +13913,8 @@ void PCNetwork::PartyConnection::vf0C(void)
 // 0068cdb0  FUN_0068cdb0
 
 /* AI guess (low): Unk_SetField0x1340 - Stores parameter at +0x1340
-   AI guess (low): Unk_SetField0x1340 - stores parameter at offset 0x1340 */
+   AI guess (low): Unk_SetField0x1340 - stores parameter at offset 0x1340
+   AI guess (low): Unk_SetField0x1340 - Stores parameter at offset 0x1340; structural only */
 
 void FUN_0068cdb0(undefined4 param_1)
 
@@ -13976,7 +13984,8 @@ undefined1 Get_Byte0x12DC(void)
 // 0068ce40  FUN_0068ce40
 
 /* AI guess (low): Unk_Leaf_0068ce40 - Small leaf, no callees or strings
-   AI guess (low): Unk_SetByteField0x12dc - stores byte at offset 0x12dc */
+   AI guess (low): Unk_SetByteField0x12dc - stores byte at offset 0x12dc
+   AI guess (low): Unk_SetByteField0x12DC - Stores byte at offset 0x12DC; structural only */
 
 void FUN_0068ce40(undefined1 param_1)
 
@@ -16823,7 +16832,7 @@ void Netlib_OnMessageDispatch(int param_1)
     Wrap_0062ed70(in_ECX + 0x10);
     return;
   }
-  FUN_0063cfa0(in_ECX + 0x10);
+  Wrap_WriteBitsCode5(in_ECX + 0x10);
   return;
 }
 

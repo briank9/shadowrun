@@ -6121,7 +6121,7 @@ void Class_UpdateLocked(void)
     puStack_1c = auStack_5c;
     local_4 = CONCAT31(local_4._1_3_,2);
     piStack_50 = (int *)uVar3;
-    FUN_00744e10(auStack_5c,puStack_14,iStack_10);
+    Lookup_GetRangeByIndex(auStack_5c,puStack_14,iStack_10);
     Dyconet_CreateHiveRequestMsg();
     if (iStack_2c != 0) {
       piStack_4c = (int *)0x6ef9a5;
@@ -6364,7 +6364,7 @@ void sr::DSManager::vf00(void)
     SHGetFolderPathW(0,0x801a,0,0,local_218,DAT_01106d90 ^ (uint)(aWStack_418 + -0xc));
     WString_Assign(local_218);
     uStack_4 = 0;
-    piVar1 = (int *)FUN_005c11f0(&iStack_41c,&uStack_420,L"\\Microsoft\\Shadowrun");
+    piVar1 = (int *)Wrap_CtorCallReturnArg(&iStack_41c,&uStack_420,L"\\Microsoft\\Shadowrun");
     if (uStack_420 != (LPCWSTR)0x0) {
       LVar2 = InterlockedDecrement((LONG *)(uStack_420 + -2));
       if (LVar2 == 0) {
@@ -6384,7 +6384,7 @@ void sr::DSManager::vf00(void)
       }
     }
     CreateDirectoryW(uStack_420,(LPSECURITY_ATTRIBUTES)0x0);
-    piVar1 = (int *)FUN_005c11f0(&iStack_41c,&uStack_420,L"\\Players.ini");
+    piVar1 = (int *)Wrap_CtorCallReturnArg(&iStack_41c,&uStack_420,L"\\Players.ini");
     if (uStack_420 != (LPCWSTR)0x0) {
       LVar2 = InterlockedDecrement((LONG *)(uStack_420 + -2));
       if (LVar2 == 0) {
@@ -6479,7 +6479,8 @@ void Paths_InitShadowrunDirs(void)
     SHGetFolderPathW(0,0x801a,0,0,local_218);
     WString_Assign(auStack_22c);
     uStack_18 = 0;
-    puVar3 = (undefined4 *)FUN_005c11f0(&uStack_44c,aWStack_418 + -0x16,L"\\Microsoft\\Shadowrun");
+    puVar3 = (undefined4 *)
+             Wrap_CtorCallReturnArg(&uStack_44c,aWStack_418 + -0x16,L"\\Microsoft\\Shadowrun");
     if ((unaff_ESI != 0) && (LVar4 = InterlockedDecrement((LONG *)(unaff_ESI + -4)), LVar4 == 0)) {
                     /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(unaff_ESI + -4,DAT_011e86d8);
@@ -6493,7 +6494,8 @@ void Paths_InitShadowrunDirs(void)
       Mem_FreeOrRelease(uStack_44c - 4,DAT_011e86d8);
     }
     CreateDirectoryW(pWVar1,(LPSECURITY_ATTRIBUTES)0x0);
-    puVar3 = (undefined4 *)FUN_005c11f0(&uStack_44c,aWStack_418 + -0x16,L"\\DedicatedServer.ini");
+    puVar3 = (undefined4 *)
+             Wrap_CtorCallReturnArg(&uStack_44c,aWStack_418 + -0x16,L"\\DedicatedServer.ini");
     if ((pWVar1 != (LPCWSTR)0x0) &&
        (LVar4 = InterlockedDecrement((LONG *)(pWVar1 + -2)), LVar4 == 0)) {
                     /* WARNING: Subroutine does not return */
@@ -6509,7 +6511,8 @@ void Paths_InitShadowrunDirs(void)
     }
     WString_Assign(auStack_22c);
     uStack_18 = CONCAT31(uStack_18._1_3_,1);
-    puVar3 = (undefined4 *)FUN_005c11f0(&uStack_44c,aWStack_418 + -0x18,L"\\Microsoft\\Shadowrun");
+    puVar3 = (undefined4 *)
+             Wrap_CtorCallReturnArg(&uStack_44c,aWStack_418 + -0x18,L"\\Microsoft\\Shadowrun");
     if ((unaff_EDI != 0) && (LVar4 = InterlockedDecrement((LONG *)(unaff_EDI + -4)), LVar4 == 0)) {
                     /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(unaff_EDI + -4,DAT_011e86d8);
@@ -6523,7 +6526,7 @@ void Paths_InitShadowrunDirs(void)
       Mem_FreeOrRelease(uStack_44c - 4,DAT_011e86d8);
     }
     CreateDirectoryW(pWVar2,(LPSECURITY_ATTRIBUTES)0x0);
-    puVar3 = (undefined4 *)FUN_005c11f0(&uStack_44c,aWStack_418 + -0x18,L"\\MapList.ini");
+    puVar3 = (undefined4 *)Wrap_CtorCallReturnArg(&uStack_44c,aWStack_418 + -0x18,L"\\MapList.ini");
     if ((pWVar2 != (LPCWSTR)0x0) &&
        (LVar4 = InterlockedDecrement((LONG *)(pWVar2 + -2)), LVar4 == 0)) {
                     /* WARNING: Subroutine does not return */
@@ -6850,7 +6853,7 @@ void Paths_InitAppDataFolders(void)
     SHGetFolderPathW(0,0x801a,0,0,local_418,DAT_01106d90 ^ (uint)(apWStack_420 + -6));
     WString_Assign(local_418);
     uStack_4 = 0;
-    piVar1 = (int *)FUN_005c11f0(&pWStack_424,&pWStack_428,L"\\Microsoft\\Shadowrun");
+    piVar1 = (int *)Wrap_CtorCallReturnArg(&pWStack_424,&pWStack_428,L"\\Microsoft\\Shadowrun");
     if ((pWStack_428 != (LPCWSTR)0x0) &&
        (LVar2 = InterlockedDecrement((LONG *)(pWStack_428 + -2)), LVar2 == 0)) {
                     /* WARNING: Subroutine does not return */
@@ -6866,7 +6869,7 @@ void Paths_InitAppDataFolders(void)
       Mem_FreeOrRelease(pWStack_424 + -2,DAT_011e86d8);
     }
     CreateDirectoryW(pWStack_428,(LPSECURITY_ATTRIBUTES)0x0);
-    piVar1 = (int *)FUN_005c11f0(&pWStack_424,&pWStack_428,L"\\DedicatedServer.ini");
+    piVar1 = (int *)Wrap_CtorCallReturnArg(&pWStack_424,&pWStack_428,L"\\DedicatedServer.ini");
     if ((pWStack_428 != (LPCWSTR)0x0) &&
        (LVar2 = InterlockedDecrement((LONG *)(pWStack_428 + -2)), LVar2 == 0)) {
                     /* WARNING: Subroutine does not return */
@@ -6884,7 +6887,7 @@ void Paths_InitAppDataFolders(void)
     lpFileName = pWStack_428;
     WString_Assign(local_418);
     uStack_4 = CONCAT31(uStack_4._1_3_,1);
-    piVar1 = (int *)FUN_005c11f0(&pWStack_424,apWStack_420,L"\\Microsoft\\Shadowrun");
+    piVar1 = (int *)Wrap_CtorCallReturnArg(&pWStack_424,apWStack_420,L"\\Microsoft\\Shadowrun");
     if ((apWStack_420[0] != (LPCWSTR)0x0) &&
        (LVar2 = InterlockedDecrement((LONG *)(apWStack_420[0] + -2)), LVar2 == 0)) {
                     /* WARNING: Subroutine does not return */
@@ -6900,7 +6903,7 @@ void Paths_InitAppDataFolders(void)
       Mem_FreeOrRelease(pWStack_424 + -2,DAT_011e86d8);
     }
     CreateDirectoryW(apWStack_420[0],(LPSECURITY_ATTRIBUTES)0x0);
-    piVar1 = (int *)FUN_005c11f0(&pWStack_424,apWStack_420,L"\\MapList.ini");
+    piVar1 = (int *)Wrap_CtorCallReturnArg(&pWStack_424,apWStack_420,L"\\MapList.ini");
     if ((apWStack_420[0] != (LPCWSTR)0x0) &&
        (LVar2 = InterlockedDecrement((LONG *)(apWStack_420[0] + -2)), LVar2 == 0)) {
                     /* WARNING: Subroutine does not return */
@@ -7427,7 +7430,7 @@ void Profile_LoadOldestGamertag_006f1a80(LPCWSTR param_1)
       SHGetFolderPathW(0,0x801a,0,0,local_218,DAT_01106d90 ^ (uint)(local_858 + -0x14));
       WString_Assign(local_218);
       local_4 = 0;
-      uVar2 = FUN_005c11f0(&local_870,&pWStack_868,L"\\Microsoft\\Shadowrun");
+      uVar2 = Wrap_CtorCallReturnArg(&local_870,&pWStack_868,L"\\Microsoft\\Shadowrun");
       SmartPtr_AssignRefcounted(uVar2);
       if ((local_870 != 0) && (LVar7 = InterlockedDecrement((LONG *)(local_870 + -4)), LVar7 == 0))
       {
@@ -7435,7 +7438,7 @@ void Profile_LoadOldestGamertag_006f1a80(LPCWSTR param_1)
         Mem_FreeOrRelease(local_870 + -4,DAT_011e86d8);
       }
       CreateDirectoryW(pWStack_868,(LPSECURITY_ATTRIBUTES)0x0);
-      uVar2 = FUN_005c11f0(&local_870,&pWStack_868,L"\\Players.ini");
+      uVar2 = Wrap_CtorCallReturnArg(&local_870,&pWStack_868,L"\\Players.ini");
       SmartPtr_AssignRefcounted(uVar2);
       if ((local_870 != 0) && (LVar7 = InterlockedDecrement((LONG *)(local_870 + -4)), LVar7 == 0))
       {
@@ -7701,7 +7704,7 @@ void Shell_LoadProfilePaths(void)
       SHGetFolderPathW(0,0x801a,0,0,local_218,uVar3);
       WString_Assign(local_218);
       uStack_4 = 0;
-      uVar4 = FUN_005c11f0(&iStack_224,&uStack_22c,L"\\Microsoft\\Shadowrun");
+      uVar4 = Wrap_CtorCallReturnArg(&iStack_224,&uStack_22c,L"\\Microsoft\\Shadowrun");
       SmartPtr_AssignRefcounted(uVar4);
       if (iStack_224 != 0) {
         LVar5 = InterlockedDecrement((LONG *)(iStack_224 + -4));
@@ -7715,7 +7718,7 @@ void Shell_LoadProfilePaths(void)
         InterlockedIncrement((LONG *)(uStack_22c + -4));
       }
       uStack_4 = CONCAT31(uStack_4._1_3_,1);
-      uVar4 = FUN_005c11f0(&iStack_21c,&uStack_22c,L"\\DedicatedServer.ini");
+      uVar4 = Wrap_CtorCallReturnArg(&iStack_21c,&uStack_22c,L"\\DedicatedServer.ini");
       SmartPtr_AssignRefcounted(uVar4);
       if (iStack_21c != 0) {
         LVar5 = InterlockedDecrement((LONG *)(iStack_21c + -4));
@@ -7724,7 +7727,7 @@ void Shell_LoadProfilePaths(void)
           Mem_FreeOrRelease(iStack_21c + -4,DAT_011e86d8);
         }
       }
-      uVar4 = FUN_005c11f0(&iStack_220,&iStack_228,L"\\Players.ini");
+      uVar4 = Wrap_CtorCallReturnArg(&iStack_220,&iStack_228,L"\\Players.ini");
       SmartPtr_AssignRefcounted(uVar4);
       if (iStack_220 != 0) {
         LVar5 = InterlockedDecrement((LONG *)(iStack_220 + -4));
@@ -8909,7 +8912,7 @@ LAB_006f3dad:
       SHGetFolderPathW(0,0x801a,0,0,auStack_22c);
       WString_Assign(auStack_22c);
       uStack_18 = 8;
-      uVar3 = FUN_005c11f0(&iStack_310,&uStack_330,L"\\Microsoft\\Shadowrun");
+      uVar3 = Wrap_CtorCallReturnArg(&iStack_310,&uStack_330,L"\\Microsoft\\Shadowrun");
       SmartPtr_AssignRefcounted(uVar3);
       if ((iStack_310 != 0) && (LVar4 = InterlockedDecrement((LONG *)(iStack_310 + -4)), LVar4 == 0)
          ) {
@@ -8917,7 +8920,7 @@ LAB_006f3dad:
         Mem_FreeOrRelease(iStack_310 + -4,DAT_011e86d8);
       }
       CreateDirectoryW(uStack_330,(LPSECURITY_ATTRIBUTES)0x0);
-      uVar3 = FUN_005c11f0(auStack_31c + -0xc,&uStack_330,L"\\DedicatedServer.ini");
+      uVar3 = Wrap_CtorCallReturnArg(auStack_31c + -0xc,&uStack_330,L"\\DedicatedServer.ini");
       SmartPtr_AssignRefcounted(uVar3);
       if ((unaff_ESI != 0) && (LVar4 = InterlockedDecrement((LONG *)(unaff_ESI + -4)), LVar4 == 0))
       {
@@ -15523,7 +15526,7 @@ void AreaCache_QueryAndDispatch(undefined4 param_1,int param_2)
             ExceptionList = local_c;
             return;
           }
-          FUN_00547d80(iVar2 + 0x158,0);
+          Wrap_CacheFindOrCreatePush(iVar2 + 0x158,0);
           piVar3 = (int *)Handle_GetValueIfValid();
           if (piVar3 == (int *)0x0) {
             ExceptionList = local_c;
@@ -17386,8 +17389,8 @@ switchD_007042ee_caseD_1:
                       break;
                     case 3:
                       if ((cVar7 == '\0') ||
-                         (fVar18 = (float10)FUN_0054b430(local_194), (float10)0 < fVar18))
-                      goto switchD_007042ee_caseD_1;
+                         (fVar18 = (float10)Geom_SmoothFalloffFromOffset40(local_194),
+                         (float10)0 < fVar18)) goto switchD_007042ee_caseD_1;
                       break;
                     case 4:
                       if (((*(uint *)(iVar12 + 0x84) & 0x200000) == 0) ||
@@ -17742,7 +17745,7 @@ LAB_007049d8:
     *(undefined4 *)(iVar8 + 0x8c) = DAT_01279bcc;
     Connect_EnsureInitAndGet();
     uVar7 = Connect_RefreshHandle184();
-    FUN_00565710(uVar7);
+    Wrap_HandleAssignNodeRef(uVar7);
   }
   return;
 }
@@ -18546,7 +18549,7 @@ void sr::srLightManager::vf2F(undefined4 param_1,int param_2)
           uVar4 = uVar1;
         }
         while (uVar4 != 0) {
-          FUN_0049b540(*(int *)(in_ECX + 0xe4) + (uVar4 - 1) * 4);
+          Handle_AssignNodeRefChecked(*(int *)(in_ECX + 0xe4) + (uVar4 - 1) * 4);
           uVar4 = uVar4 - 1;
         }
         pvVar2 = *(void **)(in_ECX + 0xe4);
@@ -18681,7 +18684,7 @@ void Mat_UpdateFrameTable(int param_1,int param_2,int param_3,int *param_4,char 
         local_2a8 = pfVar4[2] * local_2b8;
         local_2a4 = pfVar4[3] * local_2b8;
         if (*(char *)((int)param_4 + 0xdf) != '\0') {
-          fVar16 = (float10)FUN_0054b5b0(param_2);
+          fVar16 = (float10)Interp_DistanceFractionIfEnabled(param_2);
           local_2dc = (float)fVar16;
           local_2b0 = local_2dc * local_2b0;
           local_2ac = local_2ac * local_2dc;
@@ -19224,7 +19227,7 @@ LAB_007079c0:
           uVar6 = uVar4;
         }
         while (uVar6 != 0) {
-          FUN_0049b540(*(int *)(in_ECX + 0xd4) + (uVar6 - 1) * 4);
+          Handle_AssignNodeRefChecked(*(int *)(in_ECX + 0xd4) + (uVar6 - 1) * 4);
           uVar6 = uVar6 - 1;
         }
         pvVar2 = *(void **)(in_ECX + 0xd4);

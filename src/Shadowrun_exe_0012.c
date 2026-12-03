@@ -23,12 +23,13 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 0051fcc0  FUN_0051fcc0
+// 0051fcc0  Wrap_MaskLowAndStore8
 
 /* AI guess (low): Wrap_ReleaseBlock8 - forwards 8-byte release
-   AI guess (low): Wrap_MaskLowAndStore8 - passes 8-byte mask to Bits_MaskLowAndStore */
+   AI guess (low): Wrap_MaskLowAndStore8 - passes 8-byte mask to Bits_MaskLowAndStore
+   AI name (med): Passes 8-byte value to Bits_MaskLowAndStore */
 
-void FUN_0051fcc0(undefined4 param_1,undefined4 *param_2)
+void Wrap_MaskLowAndStore8(undefined4 param_1,undefined4 *param_2)
 
 {
   param_2 = (undefined4 *)*param_2;
@@ -224,13 +225,14 @@ void Adept::Team::vf02(int *param_1,int param_2)
 
 
 
-// 00520020  FUN_00520020
+// 00520020  Obj_SerializeHeaderSeq
 
 /* AI guess (low): Unk_InitSequence_00520020 - Decrements field, calls vtable, runs two init helpers
    AI guess (low): Obj_SerializeHeaderSequence - decrements counter, writes header via stream
-   helpers */
+   helpers
+   AI name (med): Decrements counter, writes header via stream helpers */
 
-void FUN_00520020(void)
+void Obj_SerializeHeaderSeq(void)
 
 {
   code *in_EDX;
@@ -4309,7 +4311,7 @@ void Adept::Hell::vf01(undefined4 param_1,undefined4 param_2,int param_3)
 
 
 
-// 00526760  thunk_FUN_004f7a30
+// 00526760  Obj_SerializeFlagsPair
 // (thunk/external - skipped)
 
 // 00526770  Adept::Hell::vf23
@@ -4783,7 +4785,7 @@ void Adept::CellBlock::vf02(int *param_1,int param_2)
   int iVar2;
   undefined4 uVar3;
   
-  FUN_004f7a30(param_1,param_2);
+  Obj_SerializeFlagsPair(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
     uVar3 = 1;
     piVar1 = (int *)(**(code **)(*param_1 + 0x1c))(in_ECX + 0x128,1);
@@ -6095,12 +6097,13 @@ int Adept::Entity::vf37(int param_1)
 
 
 
-// 005293e0  FUN_005293e0
+// 005293e0  Obj_CallVirtualChain98Then_B4
 
 /* AI guess (low): Obj_ForwardVirtualCall - chains two virtual calls, slots 0x98 and 0xb4
-   AI guess (low): Obj_CallVirtualChain98Then_B4 - chains vtable calls at slots 0x98 and 0xB4 */
+   AI guess (low): Obj_CallVirtualChain98Then_B4 - chains vtable calls at slots 0x98 and 0xB4
+   AI name (med): Chains vtable calls at slots 0x98 and 0xB4 */
 
-void FUN_005293e0(void)
+void Obj_CallVirtualChain98Then_B4(void)
 
 {
   int *piVar1;
@@ -8848,12 +8851,13 @@ int * Ref_AssignRetainRelease(int *param_1,int param_2,int param_3)
 
 
 
-// 0052ce80  FUN_0052ce80
+// 0052ce80  Wrap_StrRangeCopyBackward
 
 /* AI guess (low): Wrap_CopyRangeDefault - wrapper with fixed arguments
-   AI guess (low): Wrap_StrRangeCopyBackward - forwards fixed arguments to StrRange_CopyBackward */
+   AI guess (low): Wrap_StrRangeCopyBackward - forwards fixed arguments to StrRange_CopyBackward
+   AI name (med): Forwards fixed arguments to StrRange_CopyBackward */
 
-void FUN_0052ce80(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Wrap_StrRangeCopyBackward(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   StrRange_CopyBackward(param_1,param_2,param_3,param_3,param_3,0);
@@ -9269,7 +9273,7 @@ void Vec_GrowAndInsertRange(int param_1,uint param_2,int *param_3)
         iVar2 = iVar6 + uVar7 * -8;
         uVar3 = Wrap_ForwardCall0052cfa0(iVar2,iVar6,iVar6);
         *(undefined4 *)(in_ECX + 8) = uVar3;
-        FUN_0052ce80(param_1,iVar2,iVar6);
+        Wrap_StrRangeCopyBackward(param_1,iVar2,iVar6);
         Array_AssignRefcounted(param_1,uVar7 * 8 + param_1,&local_28);
       }
     }
@@ -10266,7 +10270,7 @@ void Adept::AdeptShellData::ctor_dtor(void)
   undefined4 *in_ECX;
   
   *in_ECX = vftable;
-  FUN_0049bbb0();
+  Class_ClearTwoArraysRelease();
   return;
 }
 
@@ -10280,7 +10284,7 @@ void Adept::AdeptShellData::vf00(byte param_1)
   undefined4 *in_ECX;
   
   *in_ECX = vftable;
-  FUN_0049bbb0();
+  Class_ClearTwoArraysRelease();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
@@ -11700,7 +11704,8 @@ void Obj_VirtualCall18(int *param_1,undefined4 param_2)
 // 00530960  FUN_00530960
 
 /* AI guess (low): Getter_ReadFirstDword - Returns first dword of object
-   AI guess (low): Getter_ReadFirstDword - returns first dword of object */
+   AI guess (low): Getter_ReadFirstDword - returns first dword of object
+   AI guess (low): Getter_ReadFirstDwordB - Returns first dword of object; duplicate of 00530930 */
 
 undefined4 FUN_00530960(void)
 
@@ -13444,12 +13449,13 @@ void List_ClearAndFreeHead_00532820(void)
 
 
 
-// 00532950  FUN_00532950
+// 00532950  Wrap_TreeIterIncrement
 
 /* AI guess (low): Wrap_ForwardTo31dd0 - Forwards to FUN_00531dd0
-   AI guess (low): Wrap_TreeIncrement_B - forwards to tree increment helper */
+   AI guess (low): Wrap_TreeIncrement_B - forwards to tree increment helper
+   AI name (med): Single forward to tree iterator increment */
 
-void FUN_00532950(void)
+void Wrap_TreeIterIncrement(void)
 
 {
   Tree_IteratorIncrement();
@@ -13555,12 +13561,13 @@ void Wrap_Call_005322e0(void)
 
 
 
-// 00532af0  FUN_00532af0
+// 00532af0  Wrap_RBTreeIncrement_A
 
 /* AI guess (low): Wrap_Forward_00532af0 - single forwarding call to helper
-   AI guess (low): Wrap_RBTreeIncrement_B - single forward to RBTree_Increment */
+   AI guess (low): Wrap_RBTreeIncrement_B - single forward to RBTree_Increment
+   AI name (med): Single forward to RBTree_Increment */
 
-void FUN_00532af0(void)
+void Wrap_RBTreeIncrement_A(void)
 
 {
   RBTree_Increment();
@@ -14078,12 +14085,13 @@ void Thunk_Forward005322e0(void)
 
 
 
-// 00533400  FUN_00533400
+// 00533400  Wrap_RBTreeIncrement_B
 
 /* AI guess (low): Wrap_CallCleanup_00533400 - forwards to cleanup helper
-   AI guess (low): Wrap_RBTreeIncrement_C - single forward to RBTree_Increment */
+   AI guess (low): Wrap_RBTreeIncrement_C - single forward to RBTree_Increment
+   AI name (med): Single forward to RBTree_Increment */
 
-void FUN_00533400(void)
+void Wrap_RBTreeIncrement_B(void)
 
 {
   RBTree_Increment();

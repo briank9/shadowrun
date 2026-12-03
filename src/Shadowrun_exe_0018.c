@@ -571,12 +571,13 @@ void Sort_HeapSortDwords(undefined4 *param_1,int param_2,undefined4 param_3)
 
 
 
-// 005c3b20  FUN_005c3b20
+// 005c3b20  List_AppendNodeAt180
 
 /* AI guess (low): Vector_CheckedAppend - Length checks then append, purpose unclear
-   AI guess (low): List_AppendNodeAt180 - Appends node to list at offset 0x180 with length check */
+   AI guess (low): List_AppendNodeAt180 - Appends node to list at offset 0x180 with length check
+   AI name (med): Appends node to list at offset 0x180 with length check */
 
-void FUN_005c3b20(int param_1)
+void List_AppendNodeAt180(int param_1)
 
 {
   int iVar1;
@@ -699,7 +700,7 @@ void gaia::MoverAI::vf88(int *param_1)
     if (iVar1 != 0) {
       InterlockedIncrement((LONG *)(iVar1 + -4));
     }
-    FUN_005c3b20(param_1);
+    List_AppendNodeAt180(param_1);
     (**(code **)(*(int *)in_ECX[0x76] + 4))();
     (**(code **)(*in_ECX + 0x1c8))();
     (**(code **)(*(int *)in_ECX[0x61] + 4))();
@@ -1540,14 +1541,15 @@ void gaia::MoverAI::vf68(undefined4 param_1)
 
 
 
-// 005c4e00  FUN_005c4e00
+// 005c4e00  Entity_SelectTargetCandidate
 
 /* AI guess (low): Entity_SelectTargetCandidate - scans candidate list with state checks, purpose
    unclear
    AI guess (low): Entity_SelectTargetCandidate - Scans candidate list with state checks, purpose
-   unclear */
+   unclear
+   AI name (med): Scans candidate list with state checks, returns best match */
 
-int * FUN_005c4e00(int *param_1)
+int * Entity_SelectTargetCandidate(int *param_1)
 
 {
   char cVar1;
@@ -1644,7 +1646,7 @@ LAB_005c4f36:
     WString_Assign(L"new threat - ");
     uStack_4 = 0;
     uVar4 = Obj_GetTypeName(uVar2);
-    FUN_005c11f0(&iStack_18,&uStack_1c,uVar4);
+    Wrap_CtorCallReturnArg(&iStack_18,&uStack_1c,uVar4);
     if ((iStack_18 != 0) && (LVar5 = InterlockedDecrement((LONG *)(iStack_18 + -4)), LVar5 == 0)) {
                     /* WARNING: Subroutine does not return */
       Mem_FreeOrRelease(iStack_18 + -4,DAT_011e86d8);
@@ -1680,7 +1682,7 @@ int Threat_AttachTarget(int param_1,undefined4 param_2)
   if (param_1 != 0) {
     Obj_SetRefAndTimeField(param_1,param_2);
   }
-  iVar2 = FUN_005c4e00(iVar1);
+  iVar2 = Entity_SelectTargetCandidate(iVar1);
   if (iVar2 != iVar1) {
     gaia::Threat::ctor_dtor();
                     /* WARNING: Subroutine does not return */
@@ -1712,7 +1714,7 @@ int Threat_TryAdd(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
   if (param_1 != 0) {
     Obj_SetRefAndTimeField(param_1,param_2);
   }
-  iVar2 = FUN_005c4e00(iVar1);
+  iVar2 = Entity_SelectTargetCandidate(iVar1);
   if (iVar2 != iVar1) {
     gaia::Threat::ctor_dtor();
                     /* WARNING: Subroutine does not return */
@@ -1741,7 +1743,7 @@ int Threat_LookupAndWrap(undefined4 param_1,undefined4 param_2,undefined4 param_
   if (iVar1 == 0) {
     return 0;
   }
-  iVar2 = FUN_005c4e00(iVar1);
+  iVar2 = Entity_SelectTargetCandidate(iVar1);
   if (iVar2 != iVar1) {
     gaia::Threat::ctor_dtor();
                     /* WARNING: Subroutine does not return */
@@ -1895,9 +1897,9 @@ void gaia::MoverAI::vf23(float param_1)
       cVar4 = Node_GetFlagByType(*(undefined4 *)(in_ECX[0x76] + 0x178));
       if (cVar4 != '\0') {
         Bounds_ResetMinMax();
-        cVar4 = FUN_00595cf0(&uStack_48,*(undefined4 *)(in_ECX[0x76] + 0x178));
+        cVar4 = Cmd_EvaluateWithFlagB(&uStack_48,*(undefined4 *)(in_ECX[0x76] + 0x178));
         if (cVar4 == '\0') {
-          FUN_00594c20(&uStack_48,*(undefined4 *)(in_ECX[0x76] + 0x178),auStack_20,1,0);
+          Obj_SearchRankIfValid(&uStack_48,*(undefined4 *)(in_ECX[0x76] + 0x178),auStack_20,1,0);
         }
         if (iStack_1c != -1) {
           fStack_40 = fStack_4;
@@ -2540,13 +2542,13 @@ void gaia::MoverAI::vf01(int *param_1,int param_2,int param_3)
 
 
 
-// 005c63c0  FUN_005c63c0
+// 005c63c0  Ai_CheckActiveTargetDist
 
 /* AI guess (low): Unk_CallsPair_005c63c0 - Calls two helpers, no strings
    AI guess (low): Ai_CheckActiveTargetDist - Calls active target helper, then distance check helper
-    */
+   AI name (med): Active target helper then radius distance check */
 
-undefined4 FUN_005c63c0(undefined4 param_1)
+undefined4 Ai_CheckActiveTargetDist(undefined4 param_1)
 
 {
   int iVar1;
@@ -2657,12 +2659,13 @@ void gaia::Encounter::vf72(void)
 
 
 
-// 005c6500  FUN_005c6500
+// 005c6500  Obj_IncCounter0xB0
 
 /* AI guess (low): Obj_IncRefCountField - Increments counter at offset 0xB0
-   AI guess (low): Obj_IncCounter0xB0 - Increments counter at offset 0xB0 */
+   AI guess (low): Obj_IncCounter0xB0 - Increments counter at offset 0xB0
+   AI name (med): Increments counter at offset 0xB0 */
 
-void FUN_005c6500(void)
+void Obj_IncCounter0xB0(void)
 
 {
   int in_ECX;
@@ -3356,12 +3359,13 @@ LAB_005c7c07:
 
 
 
-// 005c7c20  FUN_005c7c20
+// 005c7c20  Obj_GetLazyChildA
 
 /* AI guess (low): Unk_Calls_Child_005c7c20 - Queries child helpers for state value
-   AI guess (low): Obj_GetLazyChildA - Lazy cached lookup by key string, stored at 0x120 */
+   AI guess (low): Obj_GetLazyChildA - Lazy cached lookup by key string, stored at 0x120
+   AI name (med): Lazy cached lookup by key string, stored at 0x120 */
 
-undefined4 FUN_005c7c20(void)
+undefined4 Obj_GetLazyChildA(void)
 
 {
   undefined4 uVar1;
@@ -3377,12 +3381,13 @@ undefined4 FUN_005c7c20(void)
 
 
 
-// 005c7c50  FUN_005c7c50
+// 005c7c50  Obj_GetLazyChildB
 
 /* AI guess (low): Obj_GetLazyCachedValue - lazy-init getter caches value at 0x124
-   AI guess (low): Obj_GetLazyChildB - Lazy cached lookup by key string, stored at 0x124 */
+   AI guess (low): Obj_GetLazyChildB - Lazy cached lookup by key string, stored at 0x124
+   AI name (med): Lazy cached lookup by key string, stored at 0x124 */
 
-undefined4 FUN_005c7c50(void)
+undefined4 Obj_GetLazyChildB(void)
 
 {
   undefined4 uVar1;
@@ -7531,12 +7536,13 @@ void Timer_ScopedAccumulate(char param_1)
 
 
 
-// 005cd450  FUN_005cd450
+// 005cd450  Calc_RemainingTimeDelta
 
 /* AI guess (low): Calc_ComputeRemainingDelta - Float arithmetic on fields; structural only
-   AI guess (low): Calc_RemainingTimeDelta - Float arithmetic on fields, structural only */
+   AI guess (low): Calc_RemainingTimeDelta - Float arithmetic on fields, structural only
+   AI name (med): Float arithmetic on time fields, returns remaining delta */
 
-float10 FUN_005cd450(void)
+float10 Calc_RemainingTimeDelta(void)
 
 {
   double *in_ECX;
@@ -7555,13 +7561,14 @@ float10 FUN_005cd450(void)
 
 
 
-// 005cd4a0  FUN_005cd4a0
+// 005cd4a0  Init_EntityFields
 
 /* AI guess (low): Init_EntityFields - stores eight parameters into object fields
-   AI guess (low): Init_EntityFields - Stores eight parameters into object fields */
+   AI guess (low): Init_EntityFields - Stores eight parameters into object fields
+   AI name (med): Stores eight parameters into object fields */
 
-void FUN_005cd4a0(undefined1 param_1,undefined4 *param_2,undefined1 param_3,undefined4 *param_4,
-                 int param_5,undefined4 *param_6,undefined4 *param_7,undefined1 param_8)
+void Init_EntityFields(undefined1 param_1,undefined4 *param_2,undefined1 param_3,undefined4 *param_4
+                      ,int param_5,undefined4 *param_6,undefined4 *param_7,undefined1 param_8)
 
 {
   undefined4 uVar1;
@@ -8115,7 +8122,7 @@ std::bad_alloc::ctor_dtor
   local_14 = 0;
   uVar2 = gaia::OrderFormAI::ctor_dtor(param_3,1,0,local_50,param_1,param_2);
   local_14 = 0xffffffff;
-  FUN_005cd4a0(param_6,param_7,param_8,param_9,param_10,param_11,param_12,param_13);
+  Init_EntityFields(param_6,param_7,param_8,param_9,param_10,param_11,param_12,param_13);
   ExceptionList = local_1c;
   return uVar2;
 }
@@ -8518,12 +8525,13 @@ wchar_t * gaia::Threat::vf02(undefined4 param_1)
 
 
 
-// 005ce9d0  FUN_005ce9d0
+// 005ce9d0  Bitfield_MergeLowNibble
 
 /* AI guess (low): Unk_ClearBitfield - Clears bits in uint field
-   AI guess (low): Bitfield_MergeLowNibble - Merges four flag bits into uint field */
+   AI guess (low): Bitfield_MergeLowNibble - Merges four flag bits into uint field
+   AI name (med): Merges four flag bits from second field into uint field */
 
-void FUN_005ce9d0(uint *param_1)
+void Bitfield_MergeLowNibble(uint *param_1)
 
 {
   uint *in_ECX;
@@ -9092,7 +9100,7 @@ LAB_005cf690:
     }
   }
   else {
-    iVar6 = FUN_005c2290(in_ECX[0x115]);
+    iVar6 = Table_ValidateSlotMatch(in_ECX[0x115]);
     if (iVar6 == 0) {
       in_ECX[0x115] = -1;
 LAB_005cf8bb:
@@ -9850,7 +9858,7 @@ void gaia::Threat::vf07(void)
       in_ECX[0x54] = puVar5[1];
       in_ECX[0x55] = puVar5[2];
       uVar6 = (**(code **)(*piVar4 + 0x210))(auStack_4);
-      FUN_005ce9d0(uVar6);
+      Bitfield_MergeLowNibble(uVar6);
       GetField0x1D0();
       cVar1 = Actor_GetStateFlag();
       if (cVar1 != '\0') {
@@ -10305,7 +10313,8 @@ void Stub_Empty(void)
 // 005d1a80  FUN_005d1a80
 
 /* AI guess (low): Unk_SetField0x1A0 - stores constant 2 into one field
-   AI guess (low): Unk_SetField0x1A0 - Stores constant 2 into one field */
+   AI guess (low): Unk_SetField0x1A0 - Stores constant 2 into one field
+   AI guess (low): Init_SetField0x1A0Two - Stores constant 2 into one field; structural only */
 
 void FUN_005d1a80(void)
 
@@ -10419,11 +10428,12 @@ void Init_StoreField20(undefined4 param_1,undefined4 param_2)
 
 
 
-// 005d1e00  FUN_005d1e00
+// 005d1e00  Obj_ResetSlotsAndCopy
 
-/* AI guess (low): Unk_DispatchMulti - Calls four helpers, purpose unclear */
+/* AI guess (low): Unk_DispatchMulti - Calls four helpers, purpose unclear
+   AI name (med): Zeroes sixteen slot records, sentinel fill, block copy */
 
-void FUN_005d1e00(undefined4 param_1)
+void Obj_ResetSlotsAndCopy(undefined4 param_1)
 
 {
   int in_ECX;
@@ -11308,8 +11318,9 @@ LAB_005d2f78:
       fVar12 = (float10)(*local_920)(local_928,local_930,in_ECX + 0x33,puVar5,in_ECX + 0x4c,uVar11);
       local_924 = (float)fVar12;
       if (0.0 < local_924) {
-        FUN_005d1e00(*(short *)(local_928[8] + (int)local_930 * 2) * 900 +
-                     *(int *)(**(int **)(DAT_01279d80 + 0x3c0) + 0x18));
+        Obj_ResetSlotsAndCopy
+                  (*(short *)(local_928[8] + (int)local_930 * 2) * 900 +
+                   *(int *)(**(int **)(DAT_01279d80 + 0x3c0) + 0x18));
         iVar7 = 0;
         do {
           cVar1 = Ai_CheckFlagsForTarget(0x10,local_918,in_ECX + 0x4c);
@@ -11344,8 +11355,9 @@ LAB_005d3246:
   local_920 = (code *)0x0;
   do {
     if ((*(char *)((int)in_ECX + 0x559) != '\0') || (*local_91c == -1)) break;
-    FUN_005d1e00(*(short *)(local_928[8] + *local_91c * 2) * 900 +
-                 *(int *)(**(int **)(DAT_01279d80 + 0x3c0) + 0x18));
+    Obj_ResetSlotsAndCopy
+              (*(short *)(local_928[8] + *local_91c * 2) * 900 +
+               *(int *)(**(int **)(DAT_01279d80 + 0x3c0) + 0x18));
     puStack_8fc = auStack_718;
     local_924 = 0.0;
     iStack_904 = 0;
@@ -11817,12 +11829,13 @@ void SetStateB0Three(void)
 
 
 
-// 005d4110  FUN_005d4110
+// 005d4110  Obj_ClearField0xB0
 
 /* AI guess (low): Class_ClearField0xB0 - zeroes one dword field
-   AI guess (low): Obj_ClearField0xB0 - Zeroes one dword field at 0xB0 */
+   AI guess (low): Obj_ClearField0xB0 - Zeroes one dword field at 0xB0
+   AI name (med): Zeroes one dword field at offset 0xB0 */
 
-void FUN_005d4110(void)
+void Obj_ClearField0xB0(void)
 
 {
   int in_ECX;
@@ -11833,12 +11846,13 @@ void FUN_005d4110(void)
 
 
 
-// 005d4120  FUN_005d4120
+// 005d4120  Obj_UpdateCachedFlags
 
 /* AI guess (low): Obj_UpdateCachedFlags - conditional delegate call or sets three flag bytes
-   AI guess (low): Obj_UpdateCachedFlags - Delegates when field zero, else sets three flag bytes */
+   AI guess (low): Obj_UpdateCachedFlags - Delegates when field zero, else sets three flag bytes
+   AI name (med): Delegates state copy when field zero, else sets flag bytes */
 
-void FUN_005d4120(void)
+void Obj_UpdateCachedFlags(void)
 
 {
   int in_ECX;
@@ -12056,13 +12070,13 @@ void Util_CopyPairRange16(undefined8 *param_1,undefined8 *param_2,undefined8 *pa
 
 
 
-// 005d45a0  FUN_005d45a0
+// 005d45a0  Obj_CopyFlagsFromRecord
 
 /* AI guess (low): Unk_CopyState - Copy helper chain, purpose unclear
    AI guess (low): Obj_CopyFlagsFromRecord - Copy helper chain with flag bit merge, purpose unclear
-    */
+   AI name (med): Copies record then merges flag bits */
 
-void FUN_005d45a0(int param_1)
+void Obj_CopyFlagsFromRecord(int param_1)
 
 {
   uint uVar1;
@@ -12117,12 +12131,13 @@ void Thunk_Copy_FlaggedRecords(undefined4 param_1,undefined4 param_2,undefined4 
 
 
 
-// 005d47d0  FUN_005d47d0
+// 005d47d0  Obj_GuardedCopyState
 
 /* AI guess (low): Wrap_GuardedCall_005d47d0 - calls helper only when flag is nonzero
-   AI guess (low): Obj_GuardedCopyState - Calls state copy helper only when flag is nonzero */
+   AI guess (low): Obj_GuardedCopyState - Calls state copy helper only when flag is nonzero
+   AI name (med): Calls state copy helper only when flag is nonzero */
 
-void FUN_005d47d0(int param_1,undefined4 param_2)
+void Obj_GuardedCopyState(int param_1,undefined4 param_2)
 
 {
   void *local_c;
@@ -12134,7 +12149,7 @@ void FUN_005d47d0(int param_1,undefined4 param_2)
   ExceptionList = &local_c;
   local_4 = 0;
   if (param_1 != 0) {
-    FUN_005d45a0(param_2);
+    Obj_CopyFlagsFromRecord(param_2);
   }
   ExceptionList = local_c;
   return;
@@ -12759,7 +12774,7 @@ void Vec_InsertRange0x24(int param_1,uint param_2,undefined4 param_3)
   uStack_48 = DAT_01106d90 ^ (uint)(local_38 + 0x34);
   local_14 = (undefined1 *)&uStack_48;
   ExceptionList = &local_10;
-  FUN_005d45a0(param_3);
+  Obj_CopyFlagsFromRecord(param_3);
   iVar2 = *(int *)(in_ECX + 4);
   if (iVar2 == 0) {
     uVar5 = 0;
@@ -13243,7 +13258,7 @@ void Debug_DrawBoxLocked(undefined4 param_1,uint param_2)
     *(int *)(in_ECX + 0xab0) = *(int *)(in_ECX + 0xab0) + 1;
     pvVar4 = TlsGetValue(DAT_01268dec);
     *(LPVOID *)(in_ECX + 0xab4) = pvVar4;
-    FUN_005e98a0(param_1,param_2);
+    Scene_UpdateObjects(param_1,param_2);
     if ((*(int *)(in_ECX + 0xa4c) != 0) &&
        (param_2 < (uint)((*(int *)(in_ECX + 0xa50) - *(int *)(in_ECX + 0xa4c)) / 0x24))) {
       iVar2 = *(int *)(in_ECX + 0xa4c);
@@ -15825,12 +15840,13 @@ uint Wstr_CompareFixed16(int param_1)
 
 
 
-// 005d8d90  FUN_005d8d90
+// 005d8d90  Vfunc_InvokeArray16B
 
 /* AI guess (low): Unk_Leaf_005d8d90 - Small leaf, no callees or strings
-   AI guess (low): Vfunc_InvokeArray16B - Calls vtable slot 0x1C sixteen times, step two */
+   AI guess (low): Vfunc_InvokeArray16B - Calls vtable slot 0x1C sixteen times, step two
+   AI name (med): Calls vtable slot 0x1C sixteen times with step two */
 
-void FUN_005d8d90(int *param_1)
+void Vfunc_InvokeArray16B(int *param_1)
 
 {
   int in_ECX;
@@ -16308,8 +16324,9 @@ void Mesh_RefreshSection(int param_1,undefined4 param_2)
   uint local_4;
   
   local_4 = DAT_01106d90 ^ (uint)local_388;
-  FUN_005d1e00(*(short *)(*(int *)(in_ECX + 0x20) + *(int *)(param_1 + 8) * 2) * 900 +
-               *(int *)(**(int **)(DAT_01279d80 + 0x3c0) + 0x18));
+  Obj_ResetSlotsAndCopy
+            (*(short *)(*(int *)(in_ECX + 0x20) + *(int *)(param_1 + 8) * 2) * 900 +
+             *(int *)(**(int **)(DAT_01279d80 + 0x3c0) + 0x18));
   Table_SetWordEntry(*(undefined4 *)(param_1 + 0x10),param_2);
   Class_DecEntryCount900((int)*(short *)(*(int *)(in_ECX + 0x20) + *(int *)(param_1 + 8) * 2));
   iVar1 = *(int *)(param_1 + 8);
@@ -16342,8 +16359,9 @@ void Map_ClearTileBits(int param_1)
   
   local_4 = DAT_01106d90 ^ (uint)&local_38c;
   local_38c = in_ECX;
-  FUN_005d1e00(*(short *)(*(int *)(in_ECX + 0x20) + *(int *)(param_1 + 8) * 2) * 900 +
-               *(int *)(**(int **)(DAT_01279d80 + 0x3c0) + 0x18));
+  Obj_ResetSlotsAndCopy
+            (*(short *)(*(int *)(in_ECX + 0x20) + *(int *)(param_1 + 8) * 2) * 900 +
+             *(int *)(**(int **)(DAT_01279d80 + 0x3c0) + 0x18));
   uVar1 = *(undefined4 *)(param_1 + 0x10);
   iVar2 = *(int *)(param_1 + 0xc);
   uVar5 = ~(ushort)(1 << ((byte)uVar1 & 0x1f));
@@ -16574,12 +16592,13 @@ uint Cull_TestCandidateScore(int param_1)
 
 
 
-// 005daa10  FUN_005daa10
+// 005daa10  Wrap_AiCheckFlagsForTarget
 
 /* AI guess (low): Wrap_Forward005fd010 - Thin wrapper forwarding to 005fd010
-   AI guess (low): Thunk_Forward_005fd010 - Thin wrapper forwarding to unnamed helper */
+   AI guess (low): Thunk_Forward_005fd010 - Thin wrapper forwarding to unnamed helper
+   AI name (med): Forwards target field to Ai_CheckFlagsForTarget */
 
-void FUN_005daa10(int param_1,undefined4 param_2,undefined4 param_3)
+void Wrap_AiCheckFlagsForTarget(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   Ai_CheckFlagsForTarget(*(undefined4 *)(param_1 + 0x10),param_2,param_3);
@@ -16605,12 +16624,13 @@ ushort Map_GetTileIdMasked(int param_1)
 
 
 
-// 005daab0  FUN_005daab0
+// 005daab0  Wrap_GeomTestOrientedBoxList
 
 /* AI guess (low): Wrap_Forward_521ab0 - Forwards to FUN_00521ab0
-   AI guess (low): Thunk_Forward_521ab0 - Forwards directly to unnamed helper */
+   AI guess (low): Thunk_Forward_521ab0 - Forwards directly to unnamed helper
+   AI name (med): Single forward to Geom_TestOrientedBoxList */
 
-void FUN_005daab0(void)
+void Wrap_GeomTestOrientedBoxList(void)
 
 {
   Geom_TestOrientedBoxList();
@@ -16619,12 +16639,13 @@ void FUN_005daab0(void)
 
 
 
-// 005daad0  FUN_005daad0
+// 005daad0  Dir_CheckQuantizedAngle
 
 /* AI guess (low): Unk_ComputeWithFloatArr - Float compute calls FUN_00598270 and FUN_005efc80
-   AI guess (low): Dir_CheckQuantizedAngle - Computes quantized direction, calls two helpers */
+   AI guess (low): Dir_CheckQuantizedAngle - Computes quantized direction, calls two helpers
+   AI name (med): Computes yaw sector and quantized direction, then checks */
 
-bool FUN_005daad0(int param_1,float *param_2,undefined4 param_3)
+bool Dir_CheckQuantizedAngle(int param_1,float *param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -16762,7 +16783,7 @@ uint Tile_HasEnoughNeighbors(int *param_1)
           param_1 = (int *)((int)param_1 + 1);
         }
         else {
-          cVar4 = FUN_005daa10(&local_20,0xff3,&DAT_01279e9c);
+          cVar4 = Wrap_AiCheckFlagsForTarget(&local_20,0xff3,&DAT_01279e9c);
           if (cVar4 != '\0') {
             local_28 = local_28 + 1;
           }
@@ -17555,9 +17576,9 @@ undefined4 Probe_AnyModeSucceeds(undefined4 param_1,int param_2,undefined4 param
        (cVar1 = Ai_CheckFlagsForTarget(*(undefined4 *)(param_2 + 0x10),0xff3,&DAT_01279e9c),
        cVar1 == '\0')) &&
       ((cVar1 = Grid_TryNeighborCell(param_1,param_2,param_3,2), cVar1 == '\0' ||
-       (cVar1 = FUN_005daa10(param_2,0xff3,&DAT_01279e9c), cVar1 == '\0')))) &&
+       (cVar1 = Wrap_AiCheckFlagsForTarget(param_2,0xff3,&DAT_01279e9c), cVar1 == '\0')))) &&
      ((cVar1 = Grid_TryNeighborCell(param_1,param_2,param_3,0), cVar1 == '\0' ||
-      (cVar1 = FUN_005daa10(param_2,0xff3,&DAT_01279e9c), cVar1 == '\0')))) {
+      (cVar1 = Wrap_AiCheckFlagsForTarget(param_2,0xff3,&DAT_01279e9c), cVar1 == '\0')))) {
     return 0;
   }
   return 1;

@@ -969,7 +969,7 @@ void Msg_SendToObject(int param_1,undefined4 param_2,undefined4 param_3)
     if (*(char *)(*(int *)(in_ECX + 0x44) + 0x34) == -1) {
       return;
     }
-    FUN_009a1e10(in_ECX);
+    Map_FindKeyOrDefault(in_ECX);
     iVar4 = *(int *)(in_ECX + 0x44);
   }
   else {
@@ -1005,6 +1005,7 @@ void Msg_SendToObject(int param_1,undefined4 param_2,undefined4 param_3)
 /* AI guess (low): Class_ProcessNodeChain - iterates node chain calling virtuals and allocating
    items
    AI guess (low): Class_ProcessNodeChainAlloc - Walks node chain, allocates items; body truncated
+   AI guess (low): Class_ProcessNodeChainAlloc - walks node chain calling virtuals, body truncated
     */
 
 int FUN_009b7e20(int param_1,undefined4 *param_2,undefined4 *param_3,undefined4 *param_4,
@@ -1055,9 +1056,9 @@ int FUN_009b7e20(int param_1,undefined4 *param_2,undefined4 *param_3,undefined4 
           piStack_28 = (int *)0x9b7f41;
           (**(code **)(*piVar4 + 8))();
           piStack_28 = (int *)0x9b7f48;
-          iVar5 = FUN_009ab930();
+          iVar5 = Getter_GetLow4Bits0xE4();
           piStack_28 = (int *)0x9b7f53;
-          piVar4 = (int *)FUN_009ac350();
+          piVar4 = (int *)Stat_ComputeWithRand();
           if (iVar3 != -1) {
             iStack_2c = 0;
             puStack_30 = (undefined4 *)0x5011;
@@ -1078,22 +1079,22 @@ int FUN_009b7e20(int param_1,undefined4 *param_2,undefined4 *param_3,undefined4 
               iVar3 = Wrap_AkMalloc_009c7590();
               if (iVar3 != 0) {
                 puStack_30 = (undefined4 *)0x9b7fbb;
-                iVar3 = FUN_00990310();
+                iVar3 = Obj_InitWithRefParam();
                 if (iVar3 != 0) {
                   iStack_2c = param_7;
                   puStack_30 = (undefined4 *)0x9b7fd1;
-                  FUN_009a8940();
+                  Obj_SetField0x9C();
                   iStack_2c = param_6;
                   puStack_30 = (undefined4 *)0x9b7fdd;
-                  FUN_009a8900();
+                  Obj_SetFlagA1();
                   iStack_2c = (int)param_5;
                   puStack_30 = (undefined4 *)0x9b7fe9;
-                  FUN_009a88e0();
+                  Obj_SetField0x98();
                   puStack_30 = (undefined4 *)(uint)*(byte *)(param_2 + 3);
                   iStack_34 = *param_2;
                   uStack_38 = 0x9b7ffe;
                   iStack_2c = iVar3;
-                  FUN_009a8a40();
+                  Obj_SetOwnedHandleAndFlags();
                   iStack_34 = param_2[1];
                   puStack_30 = (undefined4 *)(uint)*(byte *)((int)param_2 + 0xd);
                   uStack_38 = 0x9b8014;
@@ -1101,7 +1102,7 @@ int FUN_009b7e20(int param_1,undefined4 *param_2,undefined4 *param_3,undefined4 
                   Obj_SetOwnerLinked();
                   iStack_2c = param_2[2];
                   puStack_30 = (undefined4 *)0x9b8023;
-                  FUN_009a87f0();
+                  Pair_AssignFromPtr();
                   iStack_2c = 0;
                   puStack_30 = (undefined4 *)0x0;
                   iVar1 = *piVar6;
@@ -1553,7 +1554,7 @@ void Obj_UpdatePairOffsetA(undefined4 param_1,float param_2,float param_3)
   Fixed_ConvertTenthsToShort(param_1);
   cVar1 = Mode_MapStateToValue(1);
   if (cVar1 != '\0') {
-    FUN_009aa660(0.0 - (float)(int)*(short *)(in_ECX + 0x50) * 0.1,0,0);
+    Obj_InvokeVirtual30(0.0 - (float)(int)*(short *)(in_ECX + 0x50) * 0.1,0,0);
   }
   *(undefined2 *)(in_ECX + 0x50) = 0;
   if (((param_2 != 0.0) || (param_3 != 0.0)) || (*(int *)(in_ECX + 0x80) != 0)) {
@@ -1582,7 +1583,7 @@ void Obj_UpdatePairOffsetB(undefined4 param_1,float param_2,float param_3)
   Fixed_ConvertTenthsToShort(param_1);
   cVar1 = Mode_MapStateToValue(0x4000);
   if (cVar1 != '\0') {
-    FUN_009aa6e0(0.0 - (float)(int)*(short *)(in_ECX + 0x52) * 0.1,0,0);
+    Msg_PostTypedRecord(0.0 - (float)(int)*(short *)(in_ECX + 0x52) * 0.1,0,0);
   }
   *(undefined2 *)(in_ECX + 0x52) = 0;
   if (((param_2 != 0.0) || (param_3 != 0.0)) || (*(int *)(in_ECX + 0x80) != 0)) {
@@ -1610,7 +1611,7 @@ void Obj_SetPriorityWithDelta(int param_1,int param_2,int param_3)
   
   cVar1 = Mode_MapStateToValue(4);
   if (cVar1 != '\0') {
-    FUN_009aa620(param_1 - *(short *)(in_ECX + 0x54),0,0);
+    Class_SendEventRecord(param_1 - *(short *)(in_ECX + 0x54),0,0);
   }
   *(short *)(in_ECX + 0x54) = (short)param_1;
   if (((param_2 != 0) || (param_3 != 0)) || (*(int *)(in_ECX + 0x80) != 0)) {
@@ -1715,7 +1716,7 @@ Transform_ApplyOffsets
     }
     else {
       if ((param_2 & 1) != 0) {
-        iVar3 = FUN_009aac50();
+        iVar3 = Accessor_GetSignedNibble();
         if (iVar3 == 1) {
           uVar5 = param_2 & 0xfffffffe;
         }
@@ -1729,14 +1730,14 @@ Transform_ApplyOffsets
         param_1[2] = (float)((int)param_1[2] + *(int *)(in_ECX[8] + 0xc));
       }
       if ((uVar5 & 0x2000) != 0) {
-        iVar3 = FUN_009aadb0();
+        iVar3 = Obj_GetFieldBits0x20();
         if (iVar3 == 1) {
           uVar5 = uVar5 & 0xffffdfff;
         }
         param_1[3] = *(float *)(in_ECX[8] + 0x10) + param_1[3];
       }
       if ((uVar5 & 0x4000) != 0) {
-        iVar3 = FUN_009aae60();
+        iVar3 = Obj_GetFieldNibble20();
         if (iVar3 == 1) {
           uVar5 = uVar5 & 0xffffbfff;
         }
@@ -1844,22 +1845,22 @@ void Struct_ReleaseFourHandles(void)
   if (*(int *)(in_ECX + 0x20) != 0) {
     iVar1 = *(int *)(*(int *)(in_ECX + 0x20) + 0x14);
     if (iVar1 != 0) {
-      FUN_0099f3e0(iVar1);
+      Obj_SetStateCode6(iVar1);
       *(undefined4 *)(*(int *)(in_ECX + 0x20) + 0x14) = 0;
     }
     iVar1 = *(int *)(*(int *)(in_ECX + 0x20) + 0x18);
     if (iVar1 != 0) {
-      FUN_0099f3e0(iVar1);
+      Obj_SetStateCode6(iVar1);
       *(undefined4 *)(*(int *)(in_ECX + 0x20) + 0x18) = 0;
     }
     iVar1 = *(int *)(*(int *)(in_ECX + 0x20) + 0x20);
     if (iVar1 != 0) {
-      FUN_0099f3e0(iVar1);
+      Obj_SetStateCode6(iVar1);
       *(undefined4 *)(*(int *)(in_ECX + 0x20) + 0x20) = 0;
     }
     iVar1 = *(int *)(*(int *)(in_ECX + 0x20) + 0x1c);
     if (iVar1 != 0) {
-      FUN_0099f3e0(iVar1);
+      Obj_SetStateCode6(iVar1);
       *(undefined4 *)(*(int *)(in_ECX + 0x20) + 0x1c) = 0;
     }
   }
@@ -1883,18 +1884,18 @@ void Node_SetChannelsEnabled(char param_1)
     iVar1 = *(int *)(*(int *)(in_ECX + 0x20) + 0x18);
     if (param_1 == '\0') {
       if (iVar1 != 0) {
-        FUN_0099f410(iVar1);
+        Class_PromoteStateThreeToFour(iVar1);
       }
       iVar1 = *(int *)(*(int *)(in_ECX + 0x20) + 0x20);
       if (iVar1 != 0) {
-        FUN_0099f410(iVar1);
+        Class_PromoteStateThreeToFour(iVar1);
       }
       iVar1 = *(int *)(*(int *)(in_ECX + 0x20) + 0x14);
       if (iVar1 != 0) {
-        FUN_0099f410(iVar1);
+        Class_PromoteStateThreeToFour(iVar1);
       }
       if (*(int *)(*(int *)(in_ECX + 0x20) + 0x1c) != 0) {
-        FUN_0099f410();
+        Class_PromoteStateThreeToFour();
         return;
       }
     }
@@ -1943,17 +1944,17 @@ undefined4 Mode_MapStateToValue(int param_1)
   }
   if (param_1 < 0x2001) {
     if (param_1 == 0x2000) {
-      param_1 = FUN_009aadb0();
+      param_1 = Obj_GetFieldBits0x20();
     }
     else if (param_1 == 1) {
-      param_1 = FUN_009aac50();
+      param_1 = Accessor_GetSignedNibble();
     }
     else if (param_1 == 4) {
       param_1 = GetFieldBits0x20();
     }
   }
   else if (param_1 == 0x4000) {
-    param_1 = FUN_009aae60();
+    param_1 = Obj_GetFieldNibble20();
   }
   if (param_1 == 1) {
     return 0;
@@ -2008,7 +2009,7 @@ void Obj_RampFloatToTarget(int param_1,float param_2,int param_3,undefined4 para
       }
       fVar1 = *(float *)(param_1 + 0x24);
       *(float *)(param_1 + 0x24) = local_10;
-      FUN_009aa660(local_10 - fVar1,*(undefined4 *)(param_1 + 0xc),0);
+      Obj_InvokeVirtual30(local_10 - fVar1,*(undefined4 *)(param_1 + 0xc),0);
     }
   }
   return;
@@ -2062,7 +2063,7 @@ void Obj_SetValueWithModeRamp(int param_1,float param_2,int param_3,undefined4 p
       }
       fVar1 = *(float *)(param_1 + 0x28);
       *(float *)(param_1 + 0x28) = local_10;
-      FUN_009aa6e0(local_10 - fVar1,*(undefined4 *)(param_1 + 0xc),0);
+      Msg_PostTypedRecord(local_10 - fVar1,*(undefined4 *)(param_1 + 0xc),0);
     }
   }
   return;
@@ -2115,7 +2116,7 @@ void Playback_SetRangeValue(int param_1,float param_2,int param_3,undefined4 par
       }
       fVar1 = *(float *)(param_1 + 0x2c);
       *(float *)(param_1 + 0x2c) = local_10;
-      FUN_009aa6a0(local_10 - fVar1,*(undefined4 *)(param_1 + 0xc),0);
+      Msg_SendTwoArgs(local_10 - fVar1,*(undefined4 *)(param_1 + 0xc),0);
     }
   }
   return;
@@ -2175,7 +2176,7 @@ void Obj_SetIntValueWithMode(int param_1,int param_2,int param_3,undefined4 para
         return;
       }
       *(int *)(param_1 + 0x30) = local_10;
-      FUN_009aa620(local_10 - local_1c[2],*(undefined4 *)(param_1 + 0xc),0);
+      Class_SendEventRecord(local_10 - local_1c[2],*(undefined4 *)(param_1 + 0xc),0);
     }
   }
   return;
@@ -2607,21 +2608,21 @@ Param_ApplyTypedUpdate
   switch(param_2) {
   case 0:
     fVar4 = (float10)Track_SumSegmentMetric(param_1,param_5,param_3);
-    FUN_009aa660((float)((float10)param_4 - fVar4),param_5,param_6);
+    Obj_InvokeVirtual30((float)((float10)param_4 - fVar4),param_5,param_6);
     return 1;
   case 1:
     fVar4 = (float10)Track_SumSegmentMetric(param_1,param_5,param_3);
-    FUN_009aa6e0((float)((float10)param_4 - fVar4),param_5,param_6);
+    Msg_PostTypedRecord((float)((float10)param_4 - fVar4),param_5,param_6);
     return 1;
   case 2:
     Track_SumSegmentMetric(param_1,param_5,param_3);
     iVar1 = Math_RoundToInt64(param_5,param_6);
     iVar2 = Math_RoundToInt64();
-    FUN_009aa620(iVar2 - iVar1,param_5,param_6);
+    Class_SendEventRecord(iVar2 - iVar1,param_5,param_6);
     return 1;
   case 3:
     fVar4 = (float10)Track_SumSegmentMetric(param_1,param_5,param_3);
-    FUN_009aa6a0((float)((float10)param_4 - fVar4),param_5,param_6);
+    Msg_SendTwoArgs((float)((float10)param_4 - fVar4),param_5,param_6);
     return 1;
   default:
     return 2;
@@ -2639,7 +2640,7 @@ Param_ApplyTypedUpdate
   case 10:
   case 0xe:
     if (param_2 == 0xe) {
-      fVar4 = (float10)FUN_009b5fd0();
+      fVar4 = (float10)Class_GetLinkedSourceRate();
     }
     else {
       fVar4 = (float10)Obj_GetSubobjectFloat0x2c();
@@ -3434,7 +3435,7 @@ undefined4 Array_RemoveEntryByValue(int param_1)
     } while (piVar2 != piVar1);
     if ((piVar2 != piVar1) && (piVar2 + 1 != (int *)0x0)) {
       if ((*(byte *)(piVar2 + 3) & 1) == 0) {
-        FUN_009aab70();
+        Obj_ClearCounterAndFlag();
         (**(code **)(*(int *)piVar2[1] + 8))();
       }
       Vec_EraseValue(param_1);
@@ -3929,12 +3930,13 @@ void Dtor_DispatchListenersDelete(byte param_1)
 
 
 
-// 009bb7e0  FUN_009bb7e0
+// 009bb7e0  Pool_AllocPairTypeTwo
 
 /* AI guess (low): Wrap_Unk_0099bd40 - Forwards constant 2 to helper, returns one
-   AI guess (low): Pool_AllocPairTypeTwo - Forwards constant 2 to pool helper, returns one */
+   AI guess (low): Pool_AllocPairTypeTwo - Forwards constant 2 to pool helper, returns one
+   AI name (med): forwards constant 2 to pool helper, returns one */
 
-undefined4 FUN_009bb7e0(void)
+undefined4 Pool_AllocPairTypeTwo(void)
 
 {
   Pool_AllocAndStorePair(2);
@@ -4222,12 +4224,13 @@ undefined4 Stream_ReadNextSliceDescriptor(undefined4 *param_1)
 
 
 
-// 009bbb80  FUN_009bbb80
+// 009bbb80  Accessor_GetNestedField0c
 
 /* AI guess (low): Accessor_GetNestedField_009bbb80 - returns field from nested object at 0x0C
-   AI guess (low): Accessor_GetNestedField0c - Returns field at +0x0C of nested object */
+   AI guess (low): Accessor_GetNestedField0c - Returns field at +0x0C of nested object
+   AI name (med): returns field at offset 0x0C of nested object */
 
-undefined4 FUN_009bbb80(void)
+undefined4 Accessor_GetNestedField0c(void)
 
 {
   int in_ECX;
@@ -4369,7 +4372,7 @@ undefined4 Audio_AttachPlayingEvent(void)
     if (iVar2 != 0) {
       *(undefined4 *)(in_ECX + 0xc4) = *(undefined4 *)(iVar4 + 0xc);
       *(int *)(in_ECX + 200) = iVar2;
-      FUN_0099bf60(piVar1,iVar2);
+      Query_CheckContainsKey(piVar1,iVar2);
     }
   }
   uVar3 = (**(code **)(**(int **)(in_ECX + 0x60) + 0xf4))(local_10,*(undefined4 *)(in_ECX + 0x80));
@@ -4380,7 +4383,7 @@ undefined4 Audio_AttachPlayingEvent(void)
       *(undefined4 *)(in_ECX + 0xb4) = unaff_EDI;
       *(int *)(in_ECX + 0xb8) = iVar4;
       *(undefined1 *)(in_ECX + 0xc0) = local_10[0];
-      uVar3 = FUN_0099bf60(unaff_ESI,iVar4);
+      uVar3 = Query_CheckContainsKey(unaff_ESI,iVar4);
     }
   }
   return uVar3;
@@ -4712,7 +4715,7 @@ undefined4 Player_ResetVolumeAndStop(char param_1)
       Obj_TransitionState1To2(*(int *)(in_ECX + 0x50));
     }
     if (*(int *)(in_ECX + 0x110) != 0) {
-      FUN_0099ea70(*(int *)(in_ECX + 0x110));
+      Sound_StopIfTypeOne(*(int *)(in_ECX + 0x110));
     }
   }
   LeaveCriticalSection((LPCRITICAL_SECTION)(in_ECX + 0x118));
@@ -4733,12 +4736,12 @@ undefined4 Obj_ClearPendingFlag(void)
   EnterCriticalSection((LPCRITICAL_SECTION)(in_ECX + 0x118));
   if ((-1 < *(char *)(in_ECX + 0xac)) && ((*(byte *)(in_ECX + 0xad) & 2) != 0)) {
     if (*(int *)(in_ECX + 0x110) != 0) {
-      FUN_0099eaa0(*(int *)(in_ECX + 0x110));
+      Sound_HandleTypeTwoCommand(*(int *)(in_ECX + 0x110));
     }
     *(byte *)(in_ECX + 0xad) = *(byte *)(in_ECX + 0xad) & 0xfd;
     Pool_AllocAndStorePair(5);
     if (*(int *)(in_ECX + 0x50) != 0) {
-      FUN_0099f410(*(int *)(in_ECX + 0x50));
+      Class_PromoteStateThreeToFour(*(int *)(in_ECX + 0x50));
     }
   }
   LeaveCriticalSection((LPCRITICAL_SECTION)(in_ECX + 0x118));
@@ -5550,7 +5553,7 @@ int Session_JoinOrAttachPlayer(int *param_1)
     if (*(int *)(in_ECX + 0x110) != 0) {
       Obj_SetField64(*(undefined4 *)(*(int *)(in_ECX + 0x60) + 0xc));
       Obj_SetField68(*(undefined4 *)(in_ECX + 0x48));
-      FUN_0099f280(*(undefined4 *)(in_ECX + 0x110),in_ECX);
+      Set_AddUniqueWithLimit(*(undefined4 *)(in_ECX + 0x110),in_ECX);
     }
   }
   uVar4 = Audio_TryEachHandler(in_ECX + 0xdc,in_ECX + 0xe0);
@@ -5581,7 +5584,7 @@ undefined4 Class_ApplyStateTransition(int *param_1,char param_2)
       Obj_TransitionState1To2(*(int *)(in_ECX + 0x50));
     }
     if (*(int *)(in_ECX + 0x110) != 0) {
-      FUN_0099ea70(*(int *)(in_ECX + 0x110));
+      Sound_StopIfTypeOne(*(int *)(in_ECX + 0x110));
     }
   }
   else {
@@ -6226,9 +6229,9 @@ int Obj_ProcessPendingStates(undefined4 param_1)
     return iVar2;
   }
   if (in_ECX[0x14] != 0) {
-    iVar2 = FUN_009a0340(in_ECX[0x14],in_ECX + 1);
+    iVar2 = Counter_FindAndIncrement(in_ECX[0x14],in_ECX + 1);
     if (iVar2 == 1) {
-      cVar1 = FUN_0099f3c0(in_ECX[0x14]);
+      cVar1 = Obj_IsStateType5(in_ECX[0x14]);
       if (cVar1 == '\0') {
         (**(code **)(*in_ECX + 0x28))(0xe,0xffffffff);
       }
@@ -6250,9 +6253,9 @@ LAB_009be34c:
     }
   }
   if (in_ECX[0x15] != 0) {
-    iVar2 = FUN_009a0340(in_ECX[0x15],in_ECX + 1);
+    iVar2 = Counter_FindAndIncrement(in_ECX[0x15],in_ECX + 1);
     if (iVar2 == 1) {
-      cVar1 = FUN_0099f3c0(in_ECX[0x15]);
+      cVar1 = Obj_IsStateType5(in_ECX[0x15]);
       if (cVar1 == '\0') {
         (**(code **)(*in_ECX + 0x28))(0xe,0xffffffff);
         goto LAB_009be3d5;
@@ -6452,12 +6455,12 @@ void Queue_DrainPending(char param_1)
           if (piVar2 != (int *)0x0) {
             *(undefined1 *)(*(int *)(in_ECX + 0x14c) + 0x14f + in_ECX) = (undefined1)local_4;
             *(int *)(in_ECX + 0x194) = piVar2[3];
-            uVar3 = FUN_009ab930();
+            uVar3 = Getter_GetLow4Bits0xE4();
             uVar3 = *(uint *)(in_ECX + 0x198) ^ (*(uint *)(in_ECX + 0x198) ^ uVar3) & 0xf;
             *(uint *)(in_ECX + 0x198) = uVar3;
             iVar5 = (int)(uVar3 << 0x1c) >> 0x1c;
             if (((iVar5 == 1) || (iVar5 == 2)) || (iVar5 == 4)) {
-              uVar4 = FUN_009ac350();
+              uVar4 = Stat_ComputeWithRand();
               *(undefined4 *)(in_ECX + 400) = uVar4;
             }
             else {
@@ -6553,21 +6556,21 @@ void Voice_CreateInstanceLocked(int param_1)
     else {
       iVar2 = Wrap_AkMalloc_009c7590(0x38,DAT_01106dd8);
       if (iVar2 != 0) {
-        iVar2 = FUN_00990310(*(undefined4 *)(in_ECX + 0x80));
+        iVar2 = Obj_InitWithRefParam(*(undefined4 *)(in_ECX + 0x80));
         if (iVar2 != 0) {
           piVar3[0x2a] = *(int *)(in_ECX + 0xd0);
           Buf_CopyLengthPrefixed(in_ECX + 0x14c);
           (**(code **)(*piVar3 + 0x14))(*(undefined4 *)(in_ECX + 0x194));
           Obj_SetOwnerLinked(*(undefined4 *)(in_ECX + 0x54),*(byte *)(in_ECX + 0x58) >> 1 & 1,iVar2)
           ;
-          FUN_009a87f0(in_ECX + 0x110);
+          Pair_AssignFromPtr(in_ECX + 0x110);
           if (((byte)*(undefined4 *)(in_ECX + 0x198) & 0xf) == 1) {
             iVar5 = *(int *)(in_ECX + 400);
             if (param_1 / 2 <= *(int *)(in_ECX + 400)) {
               iVar5 = param_1 / 2;
             }
             uVar4 = Audio_MsToSamples(param_1 - iVar5);
-            FUN_009a8920(in_ECX,iVar5);
+            Obj_SetRangeAndClearFlag(in_ECX,iVar5);
           }
           else {
             iVar5 = Audio_MsToSamples(*(undefined4 *)(in_ECX + 400));
@@ -6648,14 +6651,14 @@ void Voice_CreateChildLocked(void)
   Buf_CopyLengthPrefixed(in_ECX + 0x14c);
   (**(code **)(*piVar2 + 0x14))(*(undefined4 *)(in_ECX + 0x194));
   iVar3 = Wrap_AkMalloc_009c7590(0x38,DAT_01106dd8);
-  if ((iVar3 != 0) && (iVar3 = FUN_00990310(*(undefined4 *)(in_ECX + 0x80)), iVar3 != 0)) {
-    FUN_009a8a40(*(undefined4 *)(in_ECX + 0x50),*(byte *)(in_ECX + 0x58) & 1,iVar3);
+  if ((iVar3 != 0) && (iVar3 = Obj_InitWithRefParam(*(undefined4 *)(in_ECX + 0x80)), iVar3 != 0)) {
+    Obj_SetOwnedHandleAndFlags(*(undefined4 *)(in_ECX + 0x50),*(byte *)(in_ECX + 0x58) & 1,iVar3);
     Obj_SetOwnerLinked(*(undefined4 *)(in_ECX + 0x54),*(byte *)(in_ECX + 0x58) >> 1 & 1,iVar3);
-    FUN_009a87f0(in_ECX + 0x110);
+    Pair_AssignFromPtr(in_ECX + 0x110);
     if ((*(byte *)(in_ECX + 0xad) & 2) != 0) {
-      FUN_009a8970();
+      Obj_SetFlag0x98();
     }
-    FUN_009a8940(*(undefined4 *)(in_ECX + 0x5c));
+    Obj_SetField0x9C(*(undefined4 *)(in_ECX + 0x5c));
     *(int **)(iVar3 + 8) = piVar2;
     *(undefined4 *)(iVar3 + 0x18) = *(undefined4 *)(in_ECX + 0x38);
     *(undefined4 *)(iVar3 + 0x1c) = *(undefined4 *)(in_ECX + 0x3c);
@@ -6754,13 +6757,13 @@ void Voice_CreateAndStartFromHash(void)
         (**(code **)(*piVar3 + 0x14))(piVar2[3]);
         iVar4 = Wrap_AkMalloc_009c7590(0x38,DAT_01106dd8);
         if (iVar4 != 0) {
-          iVar4 = FUN_00990310(in_ECX[0x20]);
+          iVar4 = Obj_InitWithRefParam(in_ECX[0x20]);
           if (iVar4 != 0) {
-            FUN_009a8a40(in_ECX[0x14],*(byte *)(in_ECX + 0x16) & 1,iVar4);
+            Obj_SetOwnedHandleAndFlags(in_ECX[0x14],*(byte *)(in_ECX + 0x16) & 1,iVar4);
             Obj_SetOwnerLinked(in_ECX[0x15],*(byte *)(in_ECX + 0x16) >> 1 & 1,iVar4);
-            FUN_009a87f0(in_ECX + 0x44);
+            Pair_AssignFromPtr(in_ECX + 0x44);
             if ((*(byte *)(in_ECX + 0x2b) & 0x40) != 0) {
-              FUN_009a8900(*(byte *)(in_ECX + 0x67) & 1);
+              Obj_SetFlagA1(*(byte *)(in_ECX + 0x67) & 1);
               (**(code **)(*piVar3 + 0x18))(0x400,0,0);
             }
             iVar5 = (int)(in_ECX[0x66] << 0x1c) >> 0x1c;
@@ -6770,7 +6773,7 @@ void Voice_CreateAndStartFromHash(void)
               (**(code **)(iVar5 + 0x18))(uVar6);
             }
             else if (iVar5 == 3) {
-              FUN_009a8940(in_ECX[0x17]);
+              Obj_SetField0x9C(in_ECX[0x17]);
             }
             *(int **)(iVar4 + 8) = piVar3;
             *(undefined4 *)(iVar4 + 0x18) = in_ECX[0xe];
@@ -6850,7 +6853,7 @@ undefined4 Queue_PushStateEvent(undefined4 param_1,undefined1 param_2,undefined4
   }
   *(int *)(in_ECX + 0x140) = iVar1;
   if (iVar1 != 0) {
-    puVar2 = (undefined4 *)FUN_00995280();
+    puVar2 = (undefined4 *)Vec20_AppendSlot();
     if (puVar2 != (undefined4 *)0x0) {
       *puVar2 = *param_3;
       puVar2[1] = param_3[1];
@@ -7515,8 +7518,9 @@ undefined1 Anim_UpdateFraction(float param_1)
     *(float *)(in_ECX + 0x20) = param_1;
     if (param_1 < 1.0) {
       if ((*(byte *)(in_ECX + 0x38) & 1) == 0) {
-        fVar5 = (float10)FUN_009a63d0(param_1,*(undefined4 *)(in_ECX + 8),
-                                      *(undefined4 *)(in_ECX + 0xc),*(undefined4 *)(in_ECX + 4));
+        fVar5 = (float10)Curve_EvaluateByMode
+                                   (param_1,*(undefined4 *)(in_ECX + 8),
+                                    *(undefined4 *)(in_ECX + 0xc),*(undefined4 *)(in_ECX + 4));
       }
       else {
         fVar5 = (float10)Math_AmplitudeToDecibels_009a6910
@@ -7915,11 +7919,11 @@ int Obj_SetBoundAndRefresh(int param_1)
   iVar2 = 1;
   if (iVar1 != param_1) {
     if (iVar1 != 0) {
-      FUN_009a4630(in_ECX,iVar1);
+      List_RemoveMatchingByte(in_ECX,iVar1);
     }
     *(int *)(in_ECX + 0x24) = param_1;
     if (param_1 != 0) {
-      iVar2 = FUN_009a4610(in_ECX,param_1);
+      iVar2 = List_InsertSortedByte(in_ECX,param_1);
       if (iVar2 != 1) {
         *(undefined4 *)(in_ECX + 0x24) = 0;
       }
@@ -8297,7 +8301,7 @@ void Audio_DestroyEntryTable(void)
     in_ECX[7] = 0;
     List_RemoveByIdLocked(in_ECX);
     if (in_ECX[9] != 0) {
-      FUN_009a4630(in_ECX,in_ECX[9]);
+      List_RemoveMatchingByte(in_ECX,in_ECX[9]);
     }
   }
   iVar2 = in_ECX[5];
@@ -8624,7 +8628,7 @@ Sound_ApplyRtpcByFlags
   }
   if ((*(int *)(in_ECX + 0x24) != 0) && (piVar5[3] != 0)) {
     param_3._0_1_ = '\x01';
-    cVar3 = FUN_009a3b70(*(int *)(in_ECX + 0x24),uVar2,&param_1,&param_3);
+    cVar3 = Table_GetValueWithFlag(*(int *)(in_ECX + 0x24),uVar2,&param_1,&param_3);
     if (cVar3 == '\0') {
       param_1 = *(int *)(in_ECX + 0x28);
       param_3._0_1_ = '\0';
@@ -9186,7 +9190,7 @@ void Ctor_SetVtblZeroThreeFields(undefined4 param_1,undefined4 param_2)
 {
   undefined4 *in_ECX;
   
-  FUN_009a9790(param_1,param_2);
+  Obj_CtorBaseWithFields(param_1,param_2);
   *in_ECX = &PTR_Dtor_FreeBufferAndBase_00f64748;
   in_ECX[9] = 0;
   in_ECX[10] = 0;
@@ -9526,7 +9530,7 @@ void Ctor_InitBaseWithFlags(undefined4 param_1,undefined4 param_2)
 {
   undefined4 *in_ECX;
   
-  FUN_009a9790(param_1,param_2);
+  Obj_CtorBaseWithFields(param_1,param_2);
   *in_ECX = &PTR_Havok_PackfileWriterDtor_00f647c0;
   in_ECX[9] = 0;
   in_ECX[10] = 0;
@@ -9552,7 +9556,7 @@ undefined4 * Factory_CreateObj34(undefined4 param_1,undefined4 param_2)
   if (puVar1 == (undefined4 *)0x0) {
     return (undefined4 *)0x0;
   }
-  FUN_009a9790(param_1,param_2);
+  Obj_CtorBaseWithFields(param_1,param_2);
   *puVar1 = &PTR_Havok_PackfileWriterDtor_00f647c0;
   puVar1[9] = 0;
   puVar1[10] = 0;
@@ -9621,8 +9625,9 @@ undefined4 Audio_BuildAndPostEventParams(int param_1)
     puVar4 = puVar4 + 1;
     puVar5 = puVar5 + 1;
   }
-  uVar2 = FUN_0098fcc0(*(undefined4 *)(param_1 + 0x18),*(undefined4 *)(param_1 + 0x1c),
-                       *(undefined4 *)(param_1 + 0x20),*(undefined4 *)(param_1 + 0x24),0x13);
+  uVar2 = Query_GetSubobjectIdOrNeg1
+                    (*(undefined4 *)(param_1 + 0x18),*(undefined4 *)(param_1 + 0x1c),
+                     *(undefined4 *)(param_1 + 0x20),*(undefined4 *)(param_1 + 0x24),0x13);
   Event_AllocQueueAndSignal(*(undefined4 *)(param_1 + 0x28),uVar2);
   Cmd_QueueAndSignal(0x3ec);
   return 0xf;
@@ -9821,7 +9826,7 @@ undefined4 * AK_CreateObject24(undefined4 param_1,undefined4 param_2)
   if (puVar1 == (undefined4 *)0x0) {
     return (undefined4 *)0x0;
   }
-  FUN_009a9790(param_1,param_2);
+  Obj_CtorBaseWithFields(param_1,param_2);
   *puVar1 = &PTR_Obj_DeleteBase_00f64830;
   Hash_InsertBucket();
   return puVar1;
@@ -9902,7 +9907,7 @@ undefined4 * Factory_CreateObj2c(undefined4 param_1,undefined4 param_2)
   if (puVar1 == (undefined4 *)0x0) {
     return (undefined4 *)0x0;
   }
-  FUN_009a9790(param_1,param_2);
+  Obj_CtorBaseWithFields(param_1,param_2);
   *puVar1 = &PTR_Dtor_HkBinaryPackfileWriter_00f64860;
   puVar1[9] = 0;
   puVar1[10] = 0;
@@ -9945,7 +9950,7 @@ undefined4 * Factory_CreateObj2cSentinel(undefined4 param_1,undefined4 param_2)
   if (puVar1 == (undefined4 *)0x0) {
     return (undefined4 *)0x0;
   }
-  FUN_009a9790(param_1,param_2);
+  Obj_CtorBaseWithFields(param_1,param_2);
   *puVar1 = &PTR_Havok_PackfileWriterDtor_00f64890;
   puVar1[9] = 0xffffffff;
   puVar1[10] = 0;
@@ -9988,7 +9993,7 @@ undefined4 * Factory_CreateObj28(undefined4 param_1,undefined4 param_2)
   if (puVar1 == (undefined4 *)0x0) {
     return (undefined4 *)0x0;
   }
-  FUN_009a9790(param_1,param_2);
+  Obj_CtorBaseWithFields(param_1,param_2);
   *puVar1 = &PTR_PackfileWriter_DeletingDtor_00f648c0;
   puVar1[9] = 0;
   Hash_InsertBucket();
@@ -10042,23 +10047,23 @@ undefined4 Msg_DispatchByType(int param_1)
           if (*(int *)(in_ECX + 0x14) == 0x20081) {
             Audio_RemoveMatchingEvents(*(undefined4 *)(iVar2 + 0x10),uVar1);
             if (piVar4 != (int *)0x0) {
-              FUN_009aa560(uVar1);
+              Obj_CallVtbl1cWithRecord(uVar1);
               goto LAB_009c2a27;
             }
           }
           else if (*(int *)(in_ECX + 0x14) == 0x30081) {
-            FUN_00991970(*(undefined4 *)(iVar2 + 0x10),uVar1,1);
+            Lists_FilterMoveNodes(*(undefined4 *)(iVar2 + 0x10),uVar1,1);
             if (piVar4 != (int *)0x0) {
-              FUN_009aa5a0(uVar1);
+              Obj_SendInitMessage(uVar1);
 LAB_009c2a27:
               (**(code **)(*piVar4 + 8))();
             }
           }
           else {
             Voice_RemoveMatchingEntries(*(undefined4 *)(iVar2 + 0x10),uVar1,0);
-            FUN_00992080(*(undefined4 *)(iVar2 + 0x10),uVar1,0);
+            Audio_ForEachMatching5011(*(undefined4 *)(iVar2 + 0x10),uVar1,0);
             if (piVar4 != (int *)0x0) {
-              FUN_009aa5e0(uVar1);
+              Msg_SendHeaderRecord(uVar1);
               goto LAB_009c2a27;
             }
           }
@@ -10070,7 +10075,7 @@ LAB_009c2a27:
           List_RemoveByOwnerId(*(undefined4 *)(iVar2 + 0xc));
         }
         else {
-          FUN_00990d00(*(undefined4 *)(iVar2 + 0xc));
+          Queue_RemoveMatchingNodes(*(undefined4 *)(iVar2 + 0xc));
         }
         piVar5 = piVar5 + 1;
       } while (piVar5 != (int *)piVar3[6]);
@@ -10096,7 +10101,7 @@ undefined4 * Factory_CreateObj30(undefined4 param_1,undefined4 param_2)
   if (puVar1 == (undefined4 *)0x0) {
     return (undefined4 *)0x0;
   }
-  FUN_009a9790(param_1,param_2);
+  Obj_CtorBaseWithFields(param_1,param_2);
   *puVar1 = &PTR_Packfile_WriterDestructor_00f648f0;
   puVar1[9] = 0;
   puVar1[10] = 0;
@@ -10315,7 +10320,7 @@ undefined4 * Ctor_AllocObject0x24(undefined4 param_1,undefined4 param_2)
   if (puVar1 == (undefined4 *)0x0) {
     return (undefined4 *)0x0;
   }
-  FUN_009a9790(param_1,param_2);
+  Obj_CtorBaseWithFields(param_1,param_2);
   *puVar1 = &PTR_hkBinaryPackfileWriter_Dtor_00f64978;
   Hash_InsertBucket();
   return puVar1;
@@ -12022,7 +12027,7 @@ undefined4 Cleanup_RemoveNodesThenDispatchMode(int param_1,int param_2)
     return uVar1;
   }
   if (param_2 == 1) {
-    uVar1 = FUN_0099e470(in_ECX,param_1);
+    uVar1 = Pool_AllocNodeResult(in_ECX,param_1);
     return uVar1;
   }
   return 0x1f;
@@ -12062,7 +12067,7 @@ void Ctor_SetVtblAfterBase(undefined4 param_1,undefined4 param_2)
 {
   undefined4 *in_ECX;
   
-  FUN_009a9790(param_1,param_2);
+  Obj_CtorBaseWithFields(param_1,param_2);
   *in_ECX = &PTR_Writer_DeletingDestructor_00f64ec8;
   return;
 }
@@ -12131,23 +12136,23 @@ void Obj_ReleaseFiveMembers(void)
   *in_ECX = &PTR_LAB_00f64efc;
   in_ECX[1] = &PTR_LAB_00f64ef8;
   if (in_ECX[4] != 0) {
-    FUN_0099f3e0(in_ECX[4]);
+    Obj_SetStateCode6(in_ECX[4]);
     in_ECX[4] = 0;
   }
   if (in_ECX[5] != 0) {
-    FUN_0099f3e0(in_ECX[5]);
+    Obj_SetStateCode6(in_ECX[5]);
     in_ECX[5] = 0;
   }
   if (in_ECX[6] != 0) {
-    FUN_0099f3e0(in_ECX[6]);
+    Obj_SetStateCode6(in_ECX[6]);
     in_ECX[6] = 0;
   }
   if (in_ECX[7] != 0) {
-    FUN_0099f3e0(in_ECX[7]);
+    Obj_SetStateCode6(in_ECX[7]);
     in_ECX[7] = 0;
   }
   if (in_ECX[8] != 0) {
-    FUN_0099f3e0(in_ECX[8]);
+    Obj_SetStateCode6(in_ECX[8]);
     in_ECX[8] = 0;
   }
   in_ECX[1] = &PTR_LAB_00f62e0c;
@@ -12213,7 +12218,7 @@ undefined4 Obj_ReleaseHandleAtOffset8(void)
   int in_ECX;
   
   if (*(int *)(in_ECX + 8) != 0) {
-    FUN_0099f3e0(*(int *)(in_ECX + 8));
+    Obj_SetStateCode6(*(int *)(in_ECX + 8));
     *(undefined4 *)(in_ECX + 8) = 0;
   }
   return 1;
@@ -12653,9 +12658,10 @@ void Audio_ForwardParamsToSound(undefined4 param_1,undefined4 param_2)
 {
   int in_ECX;
   
-  FUN_0099e980(param_1,*(undefined4 *)(in_ECX + 0x74),*(undefined4 *)(in_ECX + 0x78),
-               *(undefined4 *)(in_ECX + 100),*(undefined1 *)(in_ECX + 0x62),
-               *(undefined1 *)(in_ECX + 0xe),param_2);
+  Buffer_InitIfBothNonZero
+            (param_1,*(undefined4 *)(in_ECX + 0x74),*(undefined4 *)(in_ECX + 0x78),
+             *(undefined4 *)(in_ECX + 100),*(undefined1 *)(in_ECX + 0x62),
+             *(undefined1 *)(in_ECX + 0xe),param_2);
   return;
 }
 
@@ -14448,7 +14454,7 @@ void Audio_CollectVoiceStates(undefined4 *param_1)
         }
         else {
           param_1[1] = *(undefined4 *)(*(int *)(iVar4 + 0x80) + 0xd0);
-          uVar5 = FUN_009bbb80();
+          uVar5 = Accessor_GetNestedField0c();
           param_1[2] = uVar5;
           param_1[3] = uVar3;
           *param_1 = *(undefined4 *)(iVar1 + 0xc);

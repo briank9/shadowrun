@@ -5847,12 +5847,13 @@ void sr::HUDReticle::vf02(int *param_1,int param_2)
 
 
 
-// 0090c970  FUN_0090c970
+// 0090c970  Prop_ReadFloat0x48C
 
 /* AI guess (low): Unk_Leaf_0090c970 - Small leaf, no callees or strings
-   AI guess (low): Prop_ReadFloat0x48C - Returns float from bit masks or ordinal helper */
+   AI guess (low): Prop_ReadFloat0x48C - Returns float from bit masks or ordinal helper
+   AI name (med): reads masked bits as float or calls ordinal helper */
 
-float10 FUN_0090c970(void)
+float10 Prop_ReadFloat0x48C(void)
 
 {
   int in_ECX;
@@ -6046,7 +6047,7 @@ LAB_0090cde3:
     uStack_28 = uStack_98;
     fStack_24 = fStack_94;
     if (*(int *)((int)local_50._0_4_ + 0x428) != 0) {
-      fVar12 = (float10)FUN_0090c970();
+      fVar12 = (float10)Prop_ReadFloat0x48C();
       fVar15 = (float)fVar12;
       if (0.0 <= fVar15) {
         if (100.0 < fVar15) {
@@ -6100,7 +6101,7 @@ LAB_0090cde3:
     afStack_78[2] = 0.0;
     afStack_78[3] = 0.0;
     Geom_ApplyOffsetClamp(&fStack_44,&fStack_5c);
-    FUN_0088d5b0(afStack_78,afStack_78 + 2);
+    Wrap_Lerp_Vec2PairZero(afStack_78,afStack_78 + 2);
     pfVar11 = &fStack_40;
     if (fStack_40 <= fStack_44) {
       pfVar11 = &fStack_44;
@@ -7584,7 +7585,7 @@ undefined4 sr::HUDBinding::vf12(float param_1,float param_2,char param_3)
             }
           }
           else {
-            cVar5 = FUN_0077d040(*(int *)(puVar3 + iVar7 + 0x20));
+            cVar5 = Getter_GetByteAtOffset(*(int *)(puVar3 + iVar7 + 0x20));
             if (cVar5 != '\0') {
               *(undefined1 *)(in_ECX + 0xc1) = 1;
               return 1;
@@ -7846,7 +7847,7 @@ void Collision_TestSweep(float *param_1,undefined4 param_2,char param_3,char par
             fVar12 = (float10)Prop_GetProgressFraction();
             local_9c = (float)fVar12;
             bVar11 = 1.0 <= local_9c;
-            FUN_0087d020();
+            Entry_GetXorFieldValue();
             iVar8 = Math_RoundDoubleToInt64();
             local_54 = iVar8;
             if (iVar2 < iVar8) {
@@ -7892,7 +7893,7 @@ void Collision_TestSweep(float *param_1,undefined4 param_2,char param_3,char par
         }
         else {
           local_b9 = *(char *)(iVar8 + 0x2c);
-          local_50 = FUN_00880dc0();
+          local_50 = Entry_GetXorFieldValueRaw();
           Handle_InvokeIfValid();
           std::bad_alloc::ctor_dtor();
           fVar12 = (float10)Timer_GetElapsedRatioB();
@@ -10520,7 +10521,7 @@ LAB_00913ffc:
           fVar11 = (float10)Prop_GetProgressFraction();
           local_8c = (float)fVar11;
           local_a2 = 1.0 <= local_8c;
-          FUN_0087d020();
+          Entry_GetXorFieldValue();
           iVar3 = Math_RoundDoubleToInt64();
           iVar9 = iVar3;
           if (iVar2 < iVar3) {
@@ -10535,7 +10536,7 @@ LAB_00913ffc:
           fVar11 = (float10)Timer_GetElapsedRatioB();
           local_8c = (float)fVar11;
           local_a2 = local_8c < 1.0;
-          local_58 = FUN_00880dc0();
+          local_58 = Entry_GetXorFieldValueRaw();
           iVar8 = Map_FindValueByByte(uVar4);
 LAB_0091424d:
           local_a2 = !local_a2;
@@ -21796,7 +21797,7 @@ void Input_HandleSlotHotkey(int param_1)
   }
   iVar1 = *(int *)(in_ECX + 0x1b8) + *(int *)(in_ECX + 0xe0) * 0x38;
   if (*(char *)(*(int *)(in_ECX + 0x1b8) + 0x34 + *(int *)(in_ECX + 0xe0) * 0x38) == '\0') {
-    cVar3 = FUN_0077d040(*(undefined4 *)(iVar1 + 4));
+    cVar3 = Getter_GetByteAtOffset(*(undefined4 *)(iVar1 + 4));
     if (cVar3 == '\0') {
       iVar1 = *(int *)(*(int *)(in_ECX + 0x1b8) + 0x1c + *(int *)(in_ECX + 0xe0) * 0x38);
       iVar6 = w_Ordinal_5020();
@@ -21941,7 +21942,7 @@ void CopyAssign_RefCountedFields(undefined4 *param_1)
   in_ECX[4] = param_1[4];
   in_ECX[5] = param_1[5];
   in_ECX[6] = param_1[6];
-  FUN_0049b540(param_1 + 7);
+  Handle_AssignNodeRefChecked(param_1 + 7);
   in_ECX[8] = param_1[8];
   in_ECX[9] = param_1[9];
   *(undefined1 *)(in_ECX + 10) = *(undefined1 *)(param_1 + 10);
@@ -21979,7 +21980,7 @@ void Class_CopyAssignRef(int *param_1)
   in_ECX[5] = param_1[5];
   in_ECX[6] = param_1[6];
   in_ECX[7] = param_1[7];
-  FUN_0049b540(param_1 + 8);
+  Handle_AssignNodeRefChecked(param_1 + 8);
   in_ECX[9] = param_1[9];
   in_ECX[10] = param_1[10];
   in_ECX[0xb] = param_1[0xb];
@@ -22180,12 +22181,13 @@ uint sr::HUDBuy::vf14(int param_1)
 
 
 
-// 00924500  FUN_00924500
+// 00924500  Obj_CopyBasicFieldsA
 
 /* AI guess (low): Obj_CopyBasicFields - copies three fields from source
-   AI guess (low): Obj_CopyBasicFieldsB - Copies two fields from source object, sibling shape */
+   AI guess (low): Obj_CopyBasicFieldsB - Copies two fields from source object, sibling shape
+   AI name (med): copies two fields from source, same shape as 008e28a0 */
 
-void FUN_00924500(int *param_1)
+void Obj_CopyBasicFieldsA(int *param_1)
 
 {
   int in_ECX;
@@ -22200,12 +22202,13 @@ void FUN_00924500(int *param_1)
 
 
 
-// 00924520  FUN_00924520
+// 00924520  Obj_CopyBasicFieldsB
 
 /* AI guess (low): Struct_CopyRangeFields - Copies two fields from owner, sets first word
-   AI guess (low): Obj_CopyRangeFieldsB - Copies two fields from owner, sets first word */
+   AI guess (low): Obj_CopyRangeFieldsB - Copies two fields from owner, sets first word
+   AI name (med): copies two fields from owner, same shape as 00924500 */
 
-void FUN_00924520(int *param_1)
+void Obj_CopyBasicFieldsB(int *param_1)
 
 {
   int in_ECX;
@@ -22444,7 +22447,7 @@ uint Grid_FindRectContaining(float param_1,float param_2)
   undefined1 local_c [12];
   
   iVar5 = 0;
-  pfVar2 = (float *)FUN_00924500(local_c);
+  pfVar2 = (float *)Obj_CopyBasicFieldsA(local_c);
   fVar1 = *pfVar2;
   if (fVar1 != 0.0) {
     for (pfVar2 = (float *)pfVar2[1]; pfVar2 != *(float **)((int)fVar1 + 8); pfVar2 = pfVar2 + 4) {
@@ -22479,7 +22482,7 @@ void Hitbox_FindContainingRect(float param_1,float param_2)
   undefined1 local_c [12];
   
   iVar5 = 0;
-  piVar2 = (int *)FUN_00924500(local_c);
+  piVar2 = (int *)Obj_CopyBasicFieldsA(local_c);
   if (*piVar2 != 0) {
     pfVar3 = (float *)piVar2[1];
     pfVar1 = *(float **)(*piVar2 + 8);
@@ -28208,7 +28211,7 @@ LAB_0092c1a4:
                 iVar9 = *(int *)(iVar11 + 0x24 + *(int *)(in_ECX + 0x188));
                 iVar11 = *(int *)(iVar11 + 0x20 + *(int *)(in_ECX + 0x188));
                 ppuStack_224 = (undefined1 **)0x92ccb2;
-                iVar10 = FUN_0077e050();
+                iVar10 = Entity_CallThreeHelpers();
                 uStack_1f8 = (float)(int)(((float)iVar10 /
                                           (float)*(int *)(*(int *)(in_ECX + 0xe0) * 0x30 + 0x20 +
                                                          *(int *)(in_ECX + 0x188))) *
@@ -28299,7 +28302,8 @@ LAB_0092c1a4:
 // 0092cf20  FUN_0092cf20
 
 /* AI guess (low): Geom_ProcessSegment - Large float geometry routine; body cut
-   AI guess (low): Geom_ProcessSegment - Large float geometry routine, body cut */
+   AI guess (low): Geom_ProcessSegment - Large float geometry routine, body cut
+   AI guess (low): Geom_ProcessSegment - large float geometry routine, body cut */
 
 void FUN_0092cf20(float param_1,float param_2,undefined4 param_3,int param_4)
 
@@ -29063,7 +29067,8 @@ LAB_0092f00c:
 // 0092f040  FUN_0092f040
 
 /* AI guess (low): Geom_ComputeLargeTransform - Large float transform, body cut at 80 lines
-   AI guess (low): Geom_ComputeLargeTransform - Large float transform computation, body cut */
+   AI guess (low): Geom_ComputeLargeTransform - Large float transform computation, body cut
+   AI guess (low): Geom_ComputeLargeTransform - large float transform computation, body cut */
 
 int * FUN_0092f040(float param_1,float param_2,undefined4 param_3,int param_4)
 
@@ -29503,7 +29508,7 @@ LAB_0092fcef:
           if (((int)uVar4 < *(int *)(iVar13 + 0x1c)) || (*(char *)(iVar13 + 0x35) != '\0')) {
             bVar1 = true;
           }
-          cVar2 = FUN_0077d040(*(undefined4 *)(iVar13 + 4));
+          cVar2 = Getter_GetByteAtOffset(*(undefined4 *)(iVar13 + 4));
 LAB_0092ffe7:
           if (cVar2 == '\0') {
             if (bVar1) {
@@ -29580,7 +29585,7 @@ LAB_0092ffe7:
           iVar5 = iStack_21c * 0x38;
           iVar13 = *(int *)(in_ECX + 0x1b8) + iVar5;
           if (*(char *)(iVar13 + 0x34) == '\0') {
-            cVar2 = FUN_0077d040(*(undefined4 *)(iVar13 + 4));
+            cVar2 = Getter_GetByteAtOffset(*(undefined4 *)(iVar13 + 4));
 LAB_00930200:
             if (cVar2 == '\0') goto LAB_00930261;
           }
@@ -29616,7 +29621,7 @@ LAB_00930261:
         bVar1 = false;
         cStack_225 = '\0';
         if (*(char *)(iVar13 + 0x34 + *(int *)(in_ECX + 0x1b8)) == '\0') {
-          cVar2 = FUN_0077d040(*(undefined4 *)(iVar5 + 4));
+          cVar2 = Getter_GetByteAtOffset(*(undefined4 *)(iVar5 + 4));
           if (cVar2 == '\0') {
             if (*(char *)(param_4 + 0x444) == '\0') {
               uVar4 = ~*(uint *)(param_4 + 0x454) & *(uint *)(param_4 + 0x440) |
@@ -30114,7 +30119,8 @@ void sr::HUDBuy::vf00(byte param_1)
 /* WARNING: Removing unreachable block (ram,0x00931750) */
 /* WARNING: Removing unreachable block (ram,0x0093175e) */
 /* AI guess (low): Geom_ComputeFrameTransform - large float math on inputs with transform outputs
-   AI guess (low): Geom_ComputeFrameTransform - Large float math on inputs with transform outputs */
+   AI guess (low): Geom_ComputeFrameTransform - Large float math on inputs with transform outputs
+   AI guess (low): Geom_ComputeFrameTransform - large float math with transform outputs, body cut */
 
 void FUN_009316c0(float param_1,float param_2,int param_3,int param_4)
 
@@ -30636,7 +30642,7 @@ LAB_009329ac:
             iVar4 = iVar4 + 0x38;
           } while (iVar4 != iStack_7c);
         }
-        piVar5 = (int *)FUN_00924520(&local_f8);
+        piVar5 = (int *)Obj_CopyBasicFieldsB(&local_f8);
         if (*piVar5 != 0) {
           iStack_7c = *(int *)(*piVar5 + 8);
           iVar4 = piVar5[1];
@@ -30655,7 +30661,7 @@ LAB_009329ac:
             else {
 LAB_00932b16:
               if (iStack_138 == *(int *)(in_ECX + 0xe0)) {
-                cVar3 = FUN_0077d040(*(undefined4 *)(iVar4 + 4));
+                cVar3 = Getter_GetByteAtOffset(*(undefined4 *)(iVar4 + 4));
                 if (cVar3 == '\0') {
                   uVar6 = *(undefined4 *)(in_ECX + 0x3a4);
                 }
@@ -30664,7 +30670,7 @@ LAB_00932b16:
                 }
               }
               else {
-                cVar3 = FUN_0077d040(*(undefined4 *)(iVar4 + 4));
+                cVar3 = Getter_GetByteAtOffset(*(undefined4 *)(iVar4 + 4));
                 if (cVar3 == '\0') {
                   uVar6 = *(undefined4 *)(in_ECX + 0x39c);
                 }
@@ -32169,7 +32175,7 @@ void sr::HUDEssence::vf0F(void)
           puStack_bc = (undefined1 *)0x9356a8;
           iVar4 = Map_CheckRangeNonEmpty();
           if (iVar4 != 0) {
-            iVar4 = FUN_00880dc0();
+            iVar4 = Entry_GetXorFieldValueRaw();
             puStack_bc = (undefined1 *)0x9356c8;
             puVar7 = (undefined4 *)Get_IndexedEntryAddr();
             pppppuStack_30 = (undefined4 *****)*puVar7;
@@ -32206,7 +32212,7 @@ void sr::HUDEssence::vf0F(void)
             ExceptionList = local_1c;
             return;
           }
-          iVar2 = FUN_00880dc0();
+          iVar2 = Entry_GetXorFieldValueRaw();
           if (iVar2 == 0) {
             ExceptionList = local_1c;
             return;
@@ -32282,7 +32288,7 @@ void sr::HUDEssence::vf0F(void)
             ExceptionList = local_1c;
             return;
           }
-          FUN_0087d020();
+          Entry_GetXorFieldValue();
           iVar2 = Math_RoundDoubleToInt64();
           if (iVar2 == 0) {
             ExceptionList = local_1c;
@@ -33401,8 +33407,8 @@ void sr::HUDHealth::vf0F(void)
   local_48 = *(float *)(in_ECX + 0x10);
   local_44 = *(float *)(in_ECX + 0x14);
   HUD_ComputeLayoutX(&local_38);
-  fVar4 = (float10)FUN_008dc580();
-  fVar5 = (float10)FUN_008dc620();
+  fVar4 = (float10)Prop_ReadFloat0x284();
+  fVar5 = (float10)Prop_ReadFloat0x29c();
   fVar6 = (float)((float10)(double)fVar4 / fVar5);
   if (fVar6 < 0.0) {
     fVar6 = 0.0;
@@ -33514,8 +33520,8 @@ void sr::HUDHealth::vf0E(undefined4 param_1)
         *(undefined4 *)(in_ECX + 0xe8) = 0;
         *(undefined4 *)(in_ECX + 0x1a8) = 0;
         *(undefined4 *)(in_ECX + 0xf4) = 0;
-        fVar2 = (float10)FUN_008dc580();
-        fVar3 = (float10)FUN_008dc620();
+        fVar2 = (float10)Prop_ReadFloat0x284();
+        fVar3 = (float10)Prop_ReadFloat0x29c();
         fVar4 = (float)((float10)(double)fVar2 / fVar3);
         *(float *)(in_ECX + 0xf0) = fVar4;
         if (fVar4 < 0.0) {

@@ -5231,7 +5231,7 @@ void Unwind_00e32860(void)
 void Unwind_00e32890(void)
 
 {
-  FUN_0049bbb0();
+  Class_ClearTwoArraysRelease();
   return;
 }
 
@@ -5253,7 +5253,7 @@ void Unwind_00e32898(void)
 void Unwind_00e328c0(void)
 
 {
-  FUN_0049bbb0();
+  Class_ClearTwoArraysRelease();
   return;
 }
 

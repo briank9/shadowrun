@@ -34,11 +34,12 @@ void Class_AllocTlsArena(uint param_1)
 
 
 
-// 00b5dfc0  FUN_00b5dfc0
+// 00b5dfc0  Buf_AllocTls
 
-/* AI guess (low): Buf_AllocTls - Allocates TLS-backed buffer for vector */
+/* AI guess (low): Buf_AllocTls - Allocates TLS-backed buffer for vector
+   AI name (med): allocates TLS-backed buffer for vector */
 
-void FUN_00b5dfc0(uint param_1)
+void Buf_AllocTls(uint param_1)
 
 {
   uint uVar1;
@@ -198,7 +199,8 @@ void Havok::hk_00b5e2a0(void)
 // 00b5e2f0  FUN_00b5e2f0
 
 /* AI guess (low): Unk_Dispatch_00b5e2f0 - Calls four helpers, no strings
-   AI guess (low): Unk_DispatchFourHelpers_00b5e2f0 - Calls four helpers, no strings */
+   AI guess (low): Unk_DispatchFourHelpers_00b5e2f0 - Calls four helpers, no strings
+   AI guess (low): Quat_SlerpSetup - calls four helpers, quaternion setup with scale */
 
 void FUN_00b5e2f0(float *param_1,float *param_2,float *param_3,undefined4 param_4,float param_5)
 
@@ -424,7 +426,8 @@ void Havok::hk_00b5e910(float *param_1,float *param_2,float param_3,int param_4)
 // 00b5ec20  FUN_00b5ec20
 
 /* AI guess (low): Unk_ClearFieldsH - Field clearing, no callees
-   AI guess (low): Unk_ClearFieldsH_00b5ec20 - Field clearing, no callees */
+   AI guess (low): Unk_ClearFieldsH_00b5ec20 - Field clearing, no callees
+   AI guess (low): Obj_ClearFieldsH - field clearing, no callees */
 
 void FUN_00b5ec20(void)
 
@@ -500,7 +503,8 @@ undefined4 Physics_ComputeSphereInertia(float param_1,float param_2,float *param
 // 00b5ed30  FUN_00b5ed30
 
 /* AI guess (low): Unk_Leaf_00b5ed30 - Leaf routine, no callees or strings
-   AI guess (low): Geom_LeafDistanceCheck_00b5ed30 - Leaf routine, no callees or strings */
+   AI guess (low): Geom_LeafDistanceCheck_00b5ed30 - Leaf routine, no callees or strings
+   AI guess (low): Geom_LeafDistanceCheck - leaf routine, no callees or strings */
 
 undefined4 FUN_00b5ed30(float *param_1,float param_2,float *param_3)
 
@@ -617,7 +621,8 @@ void Scale_FieldAndNotify(float param_1)
 
 // 00b5ef80  FUN_00b5ef80
 
-/* AI guess (low): Geom_BuildMatrix - Long geometry math, no callees */
+/* AI guess (low): Geom_BuildMatrix - Long geometry math, no callees
+   AI guess (low): Geom_BuildMatrix - long geometry math, no callees */
 
 void FUN_00b5ef80(int param_1)
 
@@ -803,7 +808,8 @@ void Mat_CalcCubicCoefs(float *param_1,float *param_2)
 
 // 00b5f630  FUN_00b5f630
 
-/* AI guess (low): Vec_ComputeScaled - Computes scaled float vector outputs */
+/* AI guess (low): Vec_ComputeScaled - Computes scaled float vector outputs
+   AI guess (low): Vec_ComputeScaled - computes scaled float vector outputs */
 
 void FUN_00b5f630(float param_1,float param_2,float *param_3,float *param_4)
 
@@ -1138,7 +1144,8 @@ undefined4 Geom_SphereCapVolume(float param_1,float param_2,float param_3,float 
 // 00b5ffd0  FUN_00b5ffd0
 
 /* AI guess (low): Geometry_ComputeClipVolume - Computes cube and volume terms, returns success flag
-   AI guess (low): Geometry_ComputeClipVolume - Computes cube and volume terms, returns flag */
+   AI guess (low): Geometry_ComputeClipVolume - Computes cube and volume terms, returns flag
+   AI guess (low): Geometry_ComputeClipVolume - computes cube and volume terms, returns flag */
 
 undefined4 FUN_00b5ffd0(float *param_1,float param_2,float param_3,float *param_4)
 
@@ -1184,12 +1191,13 @@ undefined4 FUN_00b5ffd0(float *param_1,float param_2,float param_3,float *param_
 
 
 
-// 00b60140  FUN_00b60140
+// 00b60140  Math_WeightedCentroidMatrix
 
 /* AI guess (low): Math_WeightedCentroidMatrix - accumulates weighted centroid over element array
-   AI guess (low): Math_WeightedCentroidMatrix - Accumulates weighted centroid over element array */
+   AI guess (low): Math_WeightedCentroidMatrix - Accumulates weighted centroid over element array
+   AI name (med): accumulates weighted centroid over element array */
 
-undefined4 FUN_00b60140(int *param_1,float *param_2)
+undefined4 Math_WeightedCentroidMatrix(int *param_1,float *param_2)
 
 {
   float fVar1;
@@ -1281,7 +1289,7 @@ undefined4 FUN_00b60140(int *param_1,float *param_2)
           local_1c = *(undefined4 *)(iVar3 + 0x44);
           local_18 = *(undefined4 *)(iVar3 + 0x48);
           local_14 = *(undefined4 *)(iVar3 + 0x4c);
-          FUN_00b42020(iVar3 + 0x50);
+          Thunk_ProcessAndCopy(iVar3 + 0x50);
           Mat34_TransformPoint(iVar4 + *param_1 + 0x50,iVar4 + *param_1 + 0x10);
           local_50 = local_50 - fVar2 * local_60;
           local_4c = local_4c - local_5c * fVar2;
@@ -1514,7 +1522,8 @@ void Geom_ComputeTriangleNormals(int *param_1,float *param_2)
 // 00b60960  FUN_00b60960
 
 /* AI guess (low): Phys_ComputeSweepProfile - computes sweep profile via transform and NaN checks
-   AI guess (low): Phys_ComputeSweepProfile - Sweep profile via transform and NaN checks */
+   AI guess (low): Phys_ComputeSweepProfile - Sweep profile via transform and NaN checks
+   AI guess (low): Phys_ComputeSweepProfile - sweep profile via transform and NaN checks */
 
 void FUN_00b60960(undefined4 *param_1,float param_2,float *param_3)
 
@@ -1636,7 +1645,8 @@ void FUN_00b60960(undefined4 *param_1,float param_2,float *param_3)
 // 00b60be0  FUN_00b60be0
 
 /* AI guess (low): Unk_SolveTableStep - iterative solver step over local tables, purpose unclear
-   AI guess (low): Unk_SolveTableStep_00b60be0 - Iterative solver step over local tables */
+   AI guess (low): Unk_SolveTableStep_00b60be0 - Iterative solver step over local tables
+   AI guess (low): Phys_SolveSweepProfileCheck - iterative solver step over local tables */
 
 undefined4 FUN_00b60be0(undefined4 *param_1,float param_2,float *param_3)
 
@@ -1756,7 +1766,8 @@ undefined4 FUN_00b60be0(undefined4 *param_1,float param_2,float *param_3)
 
 // 00b60e60  FUN_00b60e60
 
-/* AI guess (low): Sampling_BuildParamArray - Allocates parameter array for sampling; body cut */
+/* AI guess (low): Sampling_BuildParamArray - Allocates parameter array for sampling; body cut
+   AI guess (low): Sampling_BuildParamArray - allocates parameter array for sampling, body cut */
 
 undefined4 FUN_00b60e60(undefined4 *param_1,int param_2,uint param_3,float param_4,int param_5)
 
@@ -1875,7 +1886,9 @@ undefined4 FUN_00b60e60(undefined4 *param_1,int param_2,uint param_3,float param
 // 00b60e79  FUN_00b60e79
 
 /* AI guess (low): Class_BuildVertexStrides - copies strided vertex records into buffer
-   AI guess (low): Class_BuildVertexStrides - Copies strided vertex records into buffer */
+   AI guess (low): Class_BuildVertexStrides - Copies strided vertex records into buffer
+   AI guess (low): Geom_BuildConvexHullStrided - copies strided vertex records, builds convex hull
+    */
 
 undefined4
 FUN_00b60e79(undefined1 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
@@ -2151,7 +2164,8 @@ Buffer_CopyStridedVec4(undefined4 *param_1,int param_2,int param_3,float param_4
 
 // 00b61490  FUN_00b61490
 
-/* AI guess (low): Math_ComputeCurveSpline - Large float curve computation with spline terms */
+/* AI guess (low): Math_ComputeCurveSpline - Large float curve computation with spline terms
+   AI guess (low): Math_ComputeCurveSpline - large float curve computation with spline terms */
 
 undefined4
 FUN_00b61490(float *param_1,float *param_2,float *param_3,float param_4,float param_5,float *param_6
@@ -2840,7 +2854,7 @@ LAB_00b6244e:
   uStack_1cc = uStack_1cc + 1;
   Struct_CopyFromSource(&fStack_260);
   Mat4_Copy(auStack_210);
-  FUN_00b60140(&puStack_1d0,param_5);
+  Math_WeightedCentroidMatrix(&puStack_1d0,param_5);
   uVar5 = uStack_1c8;
   if (-1 < (int)uStack_1c8) {
     uVar6 = uStack_1c8 & 0x3fffffff;
@@ -3003,7 +3017,7 @@ FUN_00b62bd0(float *param_1,float *param_2,float param_3,float param_4,undefined
       pfVar8[4] = 0.0;
       *pfVar8 = fVar2;
       pfVar8[1] = param_4;
-      FUN_00b60140(&puStack_b0,param_5);
+      Math_WeightedCentroidMatrix(&puStack_b0,param_5);
       uVar6 = uStack_a8;
       if (-1 < (int)uStack_a8) {
         uVar7 = uStack_a8 & 0x3fffffff;
@@ -3523,7 +3537,7 @@ switchD_00b636b8_caseD_e:
     local_3dc = local_3dc + 1;
     Struct_CopyFromSource(auStack_2a0);
     Mat4_Copy(auStack_250);
-    FUN_00b60140(&local_3e0,param_3);
+    Math_WeightedCentroidMatrix(&local_3e0,param_3);
     uVar1 = local_3d8;
     if (-1 < (int)local_3d8) {
       uVar6 = local_3d8 & 0x3fffffff;
@@ -3738,7 +3752,8 @@ void Sort_IndexArrayScratch(int param_1,uint param_2,undefined4 param_3,undefine
 // 00b641a0  FUN_00b641a0
 
 /* AI guess (low): Calc_ScaledTransformUpdate - builds transform, scales by bound and updates
-   AI guess (low): Calc_ScaledTransformUpdate - Builds transform, scales by bound, updates */
+   AI guess (low): Calc_ScaledTransformUpdate - Builds transform, scales by bound, updates
+   AI guess (low): Calc_ScaledTransformUpdate - builds transform, scales by bound, updates */
 
 void FUN_00b641a0(undefined4 param_1,float param_2,int param_3)
 
@@ -4203,7 +4218,7 @@ Havok_GetConstraintMotorParams(int *param_1,int *param_2,undefined4 *param_3,und
   if (iVar1 == 7) {
     iVar1 = Class_GetField0xE0();
     *param_2 = iVar1;
-    uVar2 = FUN_00ae29b0();
+    uVar2 = Obj_GetField0xE8();
     *param_3 = uVar2;
     uVar2 = Obj_GetField0xE4();
     *param_4 = uVar2;
@@ -5145,7 +5160,8 @@ void Swap_Vec4(undefined4 *param_1,undefined4 *param_2)
 
 // 00b66930  FUN_00b66930
 
-/* AI guess (low): Physics_ApplyContactPair - Computes contact data for two bodies */
+/* AI guess (low): Physics_ApplyContactPair - Computes contact data for two bodies
+   AI guess (low): Physics_ApplyContactPair - computes contact data for two bodies */
 
 void FUN_00b66930(int param_1,int param_2,undefined4 param_3)
 
@@ -5387,7 +5403,8 @@ LAB_00b66e11:
 
 // 00b66eb0  FUN_00b66eb0
 
-/* AI guess (low): Obj_ProcessFour - Processes four arguments via helper */
+/* AI guess (low): Obj_ProcessFour - Processes four arguments via helper
+   AI guess (low): Phys_CollectPairsByKey - collects matching pairs into two arrays */
 
 void FUN_00b66eb0(int *param_1,uint param_2,int *param_3,int *param_4)
 
@@ -5426,7 +5443,8 @@ void FUN_00b66eb0(int *param_1,uint param_2,int *param_3,int *param_4)
 // 00b66f60  FUN_00b66f60
 
 /* AI guess (low): Unk_DispatchSix - Calls six helpers
-   AI guess (low): Unk_DispatchSix_00b66f60 - Calls six helpers */
+   AI guess (low): Unk_DispatchSix_00b66f60 - Calls six helpers
+   AI guess (low): Phys_DispatchRagdollPair - ragdoll constraint dispatch via six helpers */
 
 undefined4 FUN_00b66f60(int param_1,int param_2)
 
@@ -5503,7 +5521,8 @@ undefined4 FUN_00b66f60(int param_1,int param_2)
 /* WARNING: Removing unreachable block (ram,0x00b677e5) */
 /* WARNING: Removing unreachable block (ram,0x00b67914) */
 /* AI guess (low): Havok_BuildIndexedList - builds indexed list from stacked input, many params
-   AI guess (low): Phys_BuildIndexedList - Builds indexed list from stacked input */
+   AI guess (low): Phys_BuildIndexedList - Builds indexed list from stacked input
+   AI guess (low): Phys_BuildIndexedList - builds indexed list from stacked input */
 
 undefined4
 FUN_00b67162(undefined4 param_1,undefined4 param_2,int param_3,undefined4 param_4,int param_5,
@@ -8565,7 +8584,8 @@ void hkVehicleInstance::vf00(byte param_1)
 // 00b6c970  FUN_00b6c970
 
 /* AI guess (low): Tls_Unk - TLS get and helper calls
-   AI guess (low): Tls_ProcessSlots - TLS get and helper calls */
+   AI guess (low): Tls_ProcessSlots - TLS get and helper calls
+   AI guess (low): Buffer_ResizeMatrixStates - resizes state buffer, copies matrix state */
 
 void FUN_00b6c970(int *param_1)
 
@@ -10935,7 +10955,8 @@ void Group_ForEachChildCallAndLeave
 // 00b70d50  FUN_00b70d50
 
 /* AI guess (low): Unk_TwoStepDispatch - Calls helper twice then a final dispatch
-   AI guess (low): Unk_TwoStepDispatch_00b70d50 - Calls helper twice then final dispatch */
+   AI guess (low): Unk_TwoStepDispatch_00b70d50 - Calls helper twice then final dispatch
+   AI guess (low): Math_TwoStepQuatDispatch - calls helper twice then final dispatch */
 
 void FUN_00b70d50(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
                  undefined4 param_5)
@@ -10944,8 +10965,8 @@ void FUN_00b70d50(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   undefined1 local_30 [16];
   undefined1 local_20 [28];
   
-  FUN_00b3c240(param_1,param_2);
-  FUN_00b3c240(param_1,param_3);
+  Math_ApplyQuatDelta(param_1,param_2);
+  Math_ApplyQuatDelta(param_1,param_3);
   Group_ForEachChildCallAndLeave(local_20,local_30,param_4,param_5);
   return;
 }
@@ -10956,7 +10977,8 @@ void FUN_00b70d50(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 /* AI guess (low): Wrap_BuildTwoPartRequest_00b70da0 - Builds two parts with helpers, then calls one
    finishing helper
-   AI guess (low): Wrap_BuildTwoPartRequest - Builds two parts with helpers, one finishing call */
+   AI guess (low): Wrap_BuildTwoPartRequest - Builds two parts with helpers, one finishing call
+   AI guess (low): Thunk_BuildTwoPartRequest - builds two parts with helpers, one finishing call */
 
 void FUN_00b70da0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
                  undefined4 param_5)
@@ -10966,9 +10988,9 @@ void FUN_00b70da0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   undefined1 local_50 [16];
   undefined1 local_40 [60];
   
-  FUN_00b3ebd0(param_1);
-  FUN_00b3c240(local_40,param_2);
-  FUN_00b3c240(local_40,param_3);
+  Thunk_ComputeIntoLocal(param_1);
+  Math_ApplyQuatDelta(local_40,param_2);
+  Math_ApplyQuatDelta(local_40,param_3);
   Group_ForEachChildCallAndLeave(local_50,local_60,param_4,param_5);
   return;
 }
@@ -11167,7 +11189,7 @@ void Thunk_ForwardTwo_00b71300
 {
   undefined1 local_20 [28];
   
-  FUN_00b3c240(param_1,param_2);
+  Math_ApplyQuatDelta(param_1,param_2);
   Axis_ProcessThreeSweeps(local_20,param_3,param_4,param_5);
   return;
 }
@@ -11178,7 +11200,7 @@ void Thunk_ForwardTwo_00b71300
 
 /* AI guess (low): Wrap_InitVariantValue - initializes helper then forwards variant value
    AI guess (low): Thunk_InitVariantValue_00b71340 - Initializes helper then forwards variant value
-    */
+   AI guess (low): Thunk_InitVariantValue - transforms point then forwards variant value */
 
 void FUN_00b71340(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
                  undefined4 param_5)
@@ -11193,12 +11215,14 @@ void FUN_00b71340(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00b71380  FUN_00b71380
+// 00b71380  Geom_ComputeBoxPlaneTest
 
 /* AI guess (low): Geom_ComputeBoxPlaneTest - computes box corners and plane distances
-   AI guess (low): Geom_ComputeBoxPlaneTest - Computes box corners and plane distances */
+   AI guess (low): Geom_ComputeBoxPlaneTest - Computes box corners and plane distances
+   AI name (med): computes box corners and plane distances */
 
-void FUN_00b71380(float *param_1,float *param_2,float param_3,undefined4 param_4,undefined4 param_5)
+void Geom_ComputeBoxPlaneTest
+               (float *param_1,float *param_2,float param_3,undefined4 param_4,undefined4 param_5)
 
 {
   float fVar1;
@@ -11509,7 +11533,7 @@ void Quat_TransformAndEmit
   float local_24;
   undefined1 local_20 [28];
   
-  FUN_00b3c240(param_1,param_2);
+  Math_ApplyQuatDelta(param_1,param_2);
   fVar1 = *(float *)(param_1 + 0x1c);
   fVar2 = fVar1 * fVar1;
   fVar3 = *(float *)(param_1 + 0x18) * param_3[2] +
@@ -11534,7 +11558,8 @@ void Quat_TransformAndEmit
 // 00b71c60  FUN_00b71c60
 
 /* AI guess (low): Wrap_Unk_00b71aa0 - single call wrapper with local buffer
-   AI guess (low): Thunk_CallB71aa0_00b71c60 - Single call wrapper with local buffer */
+   AI guess (low): Thunk_CallB71aa0_00b71c60 - Single call wrapper with local buffer
+   AI guess (low): Thunk_CallB71aa0 - single call wrapper with local buffer */
 
 void FUN_00b71c60(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
                  undefined4 param_5)
@@ -11542,7 +11567,7 @@ void FUN_00b71c60(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 {
   undefined1 local_40 [60];
   
-  FUN_00b3ebd0(param_1);
+  Thunk_ComputeIntoLocal(param_1);
   Quat_TransformAndEmit(local_40,param_2,param_3,param_4,param_5);
   return;
 }
@@ -11593,22 +11618,22 @@ void Debug_DrawAxes(undefined4 param_1,undefined4 param_2,undefined4 param_3)
   local_88 = 0;
   local_8c = 0;
   local_90 = 0;
-  FUN_00b3c240(param_1,&local_90);
+  Math_ApplyQuatDelta(param_1,&local_90);
   local_90 = param_2;
   local_8c = 0;
   local_88 = 0;
   local_84 = 0;
-  FUN_00b3c240(param_1,&local_90);
+  Math_ApplyQuatDelta(param_1,&local_90);
   local_90 = 0;
   local_8c = param_2;
   local_88 = 0;
   local_84 = 0;
-  FUN_00b3c240(param_1,&local_90);
+  Math_ApplyQuatDelta(param_1,&local_90);
   local_90 = 0;
   local_8c = 0;
   local_88 = param_2;
   local_84 = 0;
-  FUN_00b3c240(param_1,&local_90);
+  Math_ApplyQuatDelta(param_1,&local_90);
   local_40 = local_70 - local_80;
   local_3c = local_6c - local_7c;
   local_38 = local_68 - local_78;
@@ -11639,7 +11664,7 @@ void Thunk_CallB3ebd0AndB71ca0(undefined4 param_1,undefined4 param_2,undefined4 
 {
   undefined1 local_40 [60];
   
-  FUN_00b3ebd0(param_1);
+  Thunk_ComputeIntoLocal(param_1);
   Debug_DrawAxes(local_40,param_2,param_3);
   return;
 }
@@ -11895,12 +11920,13 @@ void Class_ReleaseTwoMembers(void)
 
 
 
-// 00b73d85  FUN_00b73d85
+// 00b73d85  Slot_ReplaceWithRelease
 
 /* AI guess (low): Slot_ReplaceWithRelease - calls lookup, releases old value, stores new
-   AI guess (low): Slot_ReplaceWithRelease - Calls lookup, releases old value, stores new */
+   AI guess (low): Slot_ReplaceWithRelease - Calls lookup, releases old value, stores new
+   AI name (med): calls lookup, releases old value, stores new */
 
-int FUN_00b73d85(undefined4 param_1,undefined4 param_2,int param_3)
+int Slot_ReplaceWithRelease(undefined4 param_1,undefined4 param_2,int param_3)
 
 {
   int iVar1;
@@ -11938,19 +11964,21 @@ void Holder_ReleaseTwoFields(void)
 
 
 
-// 00b73dec  FUN_00b73dec
+// 00b73dec  Obj_SetFieldWithReplace
 
 /* AI guess (low): Obj_SetFieldWithReplace - stores field and replaces slot when present
-   AI guess (low): Obj_SetFieldWithReplace - Stores field and replaces slot when present */
+   AI guess (low): Obj_SetFieldWithReplace - Stores field and replaces slot when present
+   AI name (med): stores field, replaces slot when present */
 
-int FUN_00b73dec(undefined4 param_1)
+int Obj_SetFieldWithReplace(undefined4 param_1)
 
 {
   int iVar1;
   int in_ECX;
   
   if ((*(int *)(in_ECX + 0x10) == 0) ||
-     (iVar1 = FUN_00b73d85(*(undefined4 *)(in_ECX + 0xc),param_1,*(undefined4 *)(in_ECX + 0x14)),
+     (iVar1 = Slot_ReplaceWithRelease
+                        (*(undefined4 *)(in_ECX + 0xc),param_1,*(undefined4 *)(in_ECX + 0x14)),
      -1 < iVar1)) {
     *(undefined4 *)(in_ECX + 8) = param_1;
     return 0;
@@ -11960,19 +11988,21 @@ int FUN_00b73dec(undefined4 param_1)
 
 
 
-// 00b73e1d  FUN_00b73e1d
+// 00b73e1d  Obj_ValidateFlagTransition
 
 /* AI guess (low): Obj_ValidateFlagTransition - validates flag change then calls helper
-   AI guess (low): Obj_ValidateFlagTransition - Validates flag change then calls helper */
+   AI guess (low): Obj_ValidateFlagTransition - Validates flag change then calls helper
+   AI name (med): validates flag change then calls helper */
 
-int FUN_00b73e1d(uint param_1)
+int Obj_ValidateFlagTransition(uint param_1)
 
 {
   int iVar1;
   int in_ECX;
   
   if (((*(int *)(in_ECX + 0x10) == 0) || (((*(uint *)(in_ECX + 0x14) ^ param_1) & 0xe) == 0)) ||
-     (iVar1 = FUN_00b73d85(*(undefined4 *)(in_ECX + 0xc),*(undefined4 *)(in_ECX + 8),param_1),
+     (iVar1 = Slot_ReplaceWithRelease
+                        (*(undefined4 *)(in_ECX + 0xc),*(undefined4 *)(in_ECX + 8),param_1),
      -1 < iVar1)) {
     *(uint *)(in_ECX + 0x14) = param_1;
     return 0;
@@ -12002,7 +12032,8 @@ void Class_ReleaseAndReset(void)
 // 00b73e79  FUN_00b73e79
 
 /* AI guess (low): Stream_OpenOrCloseState - Opens or closes stream state via helper calls
-   AI guess (low): Stream_OpenOrCloseState - Opens or closes stream state via helpers */
+   AI guess (low): Stream_OpenOrCloseState - Opens or closes stream state via helpers
+   AI guess (low): Stream_OpenOrCloseState - opens or closes stream state via helper calls */
 
 int FUN_00b73e79(int param_1)
 
@@ -12078,7 +12109,8 @@ void Obj_DestructorReleaseChild(void)
 // 00b73f9e  FUN_00b73f9e
 
 /* AI guess (low): Unk_Leaf_00b73f9e - Leaf routine, no callees or strings
-   AI guess (low): Unk_LeafLookup_00b73f9e - Leaf routine, no callees or strings */
+   AI guess (low): Unk_LeafLookup_00b73f9e - Leaf routine, no callees or strings
+   AI guess (low): Unk_LookupIndexedEntry - leaf lookup comparing sorted keys */
 
 undefined4 FUN_00b73f9e(ushort *param_1,undefined4 *param_2)
 
@@ -12192,7 +12224,8 @@ LAB_00b74073:
 // 00b74098  FUN_00b74098
 
 /* AI guess (low): Unk_LookupIndexedEntry - Looks up indexed entry via virtual call
-   AI guess (low): Unk_LookupIndexedEntry_00b74098 - Looks up indexed entry via virtual call */
+   AI guess (low): Unk_LookupIndexedEntry_00b74098 - Looks up indexed entry via virtual call
+   AI guess (low): Unk_LookupIndexedEntryB - indexed entry lookup via virtual call */
 
 undefined4 FUN_00b74098(uint param_1,int *param_2)
 
@@ -12217,12 +12250,13 @@ undefined4 FUN_00b74098(uint param_1,int *param_2)
 
 
 
-// 00b740df  FUN_00b740df
+// 00b740df  Table_GetEntryWithStatus
 
 /* AI guess (low): Table_GetEntryWithStatus - Indexes table and returns status code or helper result
-   AI guess (low): Table_GetEntryWithStatus - Indexes table, returns status or helper result */
+   AI guess (low): Table_GetEntryWithStatus - Indexes table, returns status or helper result
+   AI name (med): indexes table, returns status code or helper result */
 
-undefined4 FUN_00b740df(uint param_1)
+undefined4 Table_GetEntryWithStatus(uint param_1)
 
 {
   code *pcVar1;
@@ -12595,12 +12629,13 @@ void Obj_InitFourDwords(undefined4 param_1,undefined4 param_2,undefined4 param_3
 
 
 
-// 00b74a8f  FUN_00b74a8f
+// 00b74a8f  Alloc_ZeroTaggedStore
 
 /* AI guess (low): Alloc_ZeroTaggedStore - allocates zeroed block with tag 0x12
-   AI guess (low): Alloc_ZeroTaggedStore - Allocates zeroed block with tag 0x12 */
+   AI guess (low): Alloc_ZeroTaggedStore - Allocates zeroed block with tag 0x12
+   AI name (med): allocates zeroed block with tag 0x12 */
 
-void FUN_00b74a8f(undefined4 param_1)
+void Alloc_ZeroTaggedStore(undefined4 param_1)
 
 {
   undefined4 *unaff_EBX;
@@ -12714,12 +12749,13 @@ void Ctor_InitBuffer2016(undefined4 param_1,undefined4 param_2,undefined4 param_
 
 
 
-// 00b74c15  FUN_00b74c15
+// 00b74c15  Obj_ResetDefaults
 
 /* AI guess (low): Obj_ResetDefaults - zeroes fields, sets default flag and counts
-   AI guess (low): Obj_ResetDefaults - Zeroes fields, sets default flag and counts */
+   AI guess (low): Obj_ResetDefaults - Zeroes fields, sets default flag and counts
+   AI name (med): zeroes fields, sets default flag and counts */
 
-void FUN_00b74c15(void)
+void Obj_ResetDefaults(void)
 
 {
   undefined4 *in_ECX;
@@ -12740,7 +12776,8 @@ void FUN_00b74c15(void)
 // 00b74c39  FUN_00b74c39
 
 /* AI guess (low): Unk_CleanupStatic - Calls two cleanup helpers
-   AI guess (low): Unk_CleanupStatic_00b74c39 - Calls two cleanup helpers */
+   AI guess (low): Unk_CleanupStatic_00b74c39 - Calls two cleanup helpers
+   AI guess (low): Unk_CleanupStatic - calls two cleanup helpers */
 
 void FUN_00b74c39(void)
 
@@ -13163,7 +13200,8 @@ switchD_00b75222_default:
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* AI guess (low): Unk_LockedGet - Locked read via helper
-   AI guess (low): Unk_LockedGet_00b752df - Locked read via helper */
+   AI guess (low): Unk_LockedGet_00b752df - Locked read via helper
+   AI guess (low): Unk_LockedGet - locked read via helper, critical section */
 
 int FUN_00b752df(int param_1)
 
@@ -13211,7 +13249,8 @@ void Pool_FreeSlotLocked(uint param_1)
 
 // 00b75378  FUN_00b75378
 
-/* AI guess (low): Unk_StringResize_00b75378 - String resize helper */
+/* AI guess (low): Unk_StringResize_00b75378 - String resize helper
+   AI guess (low): Str_ResizeCopyWide - wide string resize helper */
 
 undefined4 FUN_00b75378(int *param_1,short *param_2)
 
@@ -13477,12 +13516,13 @@ undefined4 Handle_ResolveTableEntry(uint param_1,undefined4 *param_2)
 
 
 
-// 00b755d5  FUN_00b755d5
+// 00b755d5  Parse_ReadUintOrZero
 
 /* AI guess (low): Parse_ReadUintOrZero - helper call, error returns zero
-   AI guess (low): Parse_ReadUintOrZero - Helper call, error returns zero */
+   AI guess (low): Parse_ReadUintOrZero - Helper call, error returns zero
+   AI name (med): helper call, error returns zero */
 
-undefined4 FUN_00b755d5(undefined4 param_1)
+undefined4 Parse_ReadUintOrZero(undefined4 param_1)
 
 {
   int iVar1;
@@ -13549,7 +13589,8 @@ undefined4 Handle_ResolveSlot(uint param_1,undefined4 *param_2)
 // 00b75693  FUN_00b75693
 
 /* AI guess (low): Unk_LookupAndCopy - Lookup and copy with bounds checks
-   AI guess (low): Unk_LookupAndCopy_00b75693 - Lookup and copy with bounds checks */
+   AI guess (low): Unk_LookupAndCopy_00b75693 - Lookup and copy with bounds checks
+   AI guess (low): Lookup_CopyWithBounds - lookup and copy with bounds checks */
 
 undefined4 FUN_00b75693(uint param_1,ushort *param_2,undefined4 *param_3)
 
@@ -13775,7 +13816,8 @@ bool Table_CheckHandleOwner(uint param_1,int param_2)
 // 00b75b31  FUN_00b75b31
 
 /* AI guess (low): Unk_Leaf_00b75b31 - Small leaf, no callees or strings
-   AI guess (low): Unk_LeafLookup_00b75b31 - Small leaf, no callees or strings */
+   AI guess (low): Unk_LeafLookup_00b75b31 - Small leaf, no callees or strings
+   AI guess (low): Lookup_FindByValue - searches list for matching value */
 
 undefined4 FUN_00b75b31(uint param_1,int param_2)
 
@@ -13805,7 +13847,8 @@ undefined4 FUN_00b75b31(uint param_1,int param_2)
 // 00b75ba6  FUN_00b75ba6
 
 /* AI guess (low): Unk_GetCachedValue - Returns cached value for id
-   AI guess (low): Unk_GetCachedValue_00b75ba6 - Returns cached value for id */
+   AI guess (low): Unk_GetCachedValue_00b75ba6 - Returns cached value for id
+   AI guess (low): Lookup_GetCachedValue - returns cached value for id */
 
 undefined4 FUN_00b75ba6(uint param_1)
 
@@ -13873,7 +13916,8 @@ LAB_00b75c43:
 // 00b75c57  FUN_00b75c57
 
 /* AI guess (low): Unk_Dispatch_00b75c57 - Calls three helpers, no strings
-   AI guess (low): Unk_CallThreeHelpers_00b75c57 - Calls three helpers, no strings */
+   AI guess (low): Unk_CallThreeHelpers_00b75c57 - Calls three helpers, no strings
+   AI guess (low): Dispatch_CompareAndApply - compares string, assigns, applies pending sync */
 
 void FUN_00b75c57(undefined4 param_1,byte param_2)
 
@@ -13892,12 +13936,13 @@ void FUN_00b75c57(undefined4 param_1,byte param_2)
 
 
 
-// 00b75c8a  FUN_00b75c8a
+// 00b75c8a  Wrap_CallB75c57WithZero
 
 /* AI guess (low): Wrap_Call00b75c57 - Forwards parameter with zero to unidentified routine
-   AI guess (low): Wrap_CallB75c57WithZero - Forwards parameter with zero to FUN_00b75c57 */
+   AI guess (low): Wrap_CallB75c57WithZero - Forwards parameter with zero to FUN_00b75c57
+   AI name (med): forwards parameter with zero flag */
 
-void FUN_00b75c8a(undefined4 param_1)
+void Wrap_CallB75c57WithZero(undefined4 param_1)
 
 {
   FUN_00b75c57(param_1,0);
@@ -13906,12 +13951,13 @@ void FUN_00b75c8a(undefined4 param_1)
 
 
 
-// 00b75c98  FUN_00b75c98
+// 00b75c98  Get_Global019872a0
 
 /* AI guess (low): Get_GlobalXuiHandle - Returns global XUI handle value
-   AI guess (low): Get_Global019872a0 - Returns global at DAT_019872a0 */
+   AI guess (low): Get_Global019872a0 - Returns global at DAT_019872a0
+   AI name (med): returns global at DAT_019872a0 */
 
-undefined4 FUN_00b75c98(void)
+undefined4 Get_Global019872a0(void)
 
 {
   return DAT_019872a0;
@@ -14107,12 +14153,13 @@ LAB_00b75f8e:
 
 
 
-// 00b75fc2  FUN_00b75fc2
+// 00b75fc2  Get_Global019872a4
 
 /* AI guess (low): Get_DAT019872a4 - Returns global value
-   AI guess (low): Get_Global019872a4 - Returns global at DAT_019872a4 */
+   AI guess (low): Get_Global019872a4 - Returns global at DAT_019872a4
+   AI name (med): returns global at DAT_019872a4 */
 
-undefined4 FUN_00b75fc2(void)
+undefined4 Get_Global019872a4(void)
 
 {
   return DAT_019872a4;
@@ -14444,12 +14491,13 @@ void Dtor_ReleaseMember4AndFree(byte param_1)
 
 
 
-// 00b765d4  FUN_00b765d4
+// 00b765d4  Dtor_NoOpAndMaybeFree
 
 /* AI guess (low): Dtor_ScalarDeletingB - Runs cleanup helper and frees when flag set
-   AI guess (low): Dtor_NoOpAndMaybeFree - Calls no-op stub then frees when flagged */
+   AI guess (low): Dtor_NoOpAndMaybeFree - Calls no-op stub then frees when flagged
+   AI name (med): calls no-op stub, frees when flag set */
 
-void FUN_00b765d4(byte param_1)
+void Dtor_NoOpAndMaybeFree(byte param_1)
 
 {
   undefined4 in_ECX;
@@ -14463,12 +14511,13 @@ void FUN_00b765d4(byte param_1)
 
 
 
-// 00b765ef  FUN_00b765ef
+// 00b765ef  Dtor_NoOpAndMaybeFreeB
 
 /* AI guess (low): Obj_ProcessEvent - Processes event via helper
-   AI guess (low): Dtor_NoOpAndMaybeFreeB - Calls no-op stub then frees when flagged */
+   AI guess (low): Dtor_NoOpAndMaybeFreeB - Calls no-op stub then frees when flagged
+   AI name (med): calls no-op stub, frees when flag set */
 
-void FUN_00b765ef(byte param_1)
+void Dtor_NoOpAndMaybeFreeB(byte param_1)
 
 {
   undefined4 in_ECX;
@@ -14517,12 +14566,13 @@ void Obj_FreeMemberBuffer(void)
 
 
 
-// 00b76665  FUN_00b76665
+// 00b76665  Obj_ReleaseMember4
 
 /* AI guess (low): Holder_ReleaseAfterCall - calls helper then releases member
-   AI guess (low): Obj_ReleaseMember4AfterB8d1eb - Calls B8d1eb then releases member at +4 */
+   AI guess (low): Obj_ReleaseMember4AfterB8d1eb - Calls B8d1eb then releases member at +4
+   AI name (med): calls helper then frees member at offset 4 */
 
-void FUN_00b76665(void)
+void Obj_ReleaseMember4(void)
 
 {
   int in_ECX;
@@ -14570,7 +14620,8 @@ void Obj_AssignWStrIfInRange(undefined4 param_1)
   int in_ECX;
   
   if ((*(int *)(in_ECX + 0x10) == 0) ||
-     (iVar1 = FUN_00b73d85(param_1,*(undefined4 *)(in_ECX + 8),*(undefined4 *)(in_ECX + 0x14)),
+     (iVar1 = Slot_ReplaceWithRelease
+                        (param_1,*(undefined4 *)(in_ECX + 8),*(undefined4 *)(in_ECX + 0x14)),
      -1 < iVar1)) {
     WStr_AssignAlloc(in_ECX + 0xc,param_1);
     return;
@@ -14620,7 +14671,7 @@ int Prop_ForwardIfTag4(undefined4 param_1,int param_2,int *param_3)
       iVar1 = -0x7ff8ffa9;
     }
     else {
-      iVar1 = FUN_00b73dec(param_3[1]);
+      iVar1 = Obj_SetFieldWithReplace(param_3[1]);
     }
   }
   return iVar1;
@@ -14644,7 +14695,7 @@ int Prop_ForwardIfTag3(undefined4 param_1,int param_2,int *param_3)
       iVar1 = -0x7ff8ffa9;
     }
     else {
-      iVar1 = FUN_00b73e1d(param_3[1]);
+      iVar1 = Obj_ValidateFlagTransition(param_3[1]);
     }
   }
   return iVar1;
@@ -14975,7 +15026,7 @@ int Prop_ForwardIfTag4B(undefined4 param_1,int param_2,int *param_3)
       iVar1 = -0x7ff8ffa9;
     }
     else {
-      iVar1 = FUN_00b73dec(param_3[1]);
+      iVar1 = Obj_SetFieldWithReplace(param_3[1]);
     }
   }
   return iVar1;
@@ -14999,7 +15050,7 @@ int Prop_ForwardIfTag3B(undefined4 param_1,int param_2,int *param_3)
       iVar1 = -0x7ff8ffa9;
     }
     else {
-      iVar1 = FUN_00b73e1d(param_3[1]);
+      iVar1 = Obj_ValidateFlagTransition(param_3[1]);
     }
   }
   return iVar1;
@@ -15764,7 +15815,7 @@ void XuiControl_InitDefaults(void)
 {
   int in_ECX;
   
-  FUN_00b74c15();
+  Obj_ResetDefaults();
   *(undefined4 *)(in_ECX + 0x8c) = 0;
   *(undefined4 *)(in_ECX + 0x90) = 0;
   *(undefined4 *)(in_ECX + 0x94) = 0;
@@ -15891,15 +15942,16 @@ undefined * Prop_InitSizeModeDescriptors(undefined4 *param_1)
 
 
 
-// 00b7775c  FUN_00b7775c
+// 00b7775c  Wrap_CallB74c15
 
 /* AI guess (low): Wrap_00b74c15 - Calls FUN_00b74c15 only
-   AI guess (low): Wrap_CallB74c15 - Calls FUN_00b74c15 only */
+   AI guess (low): Wrap_CallB74c15 - Calls FUN_00b74c15 only
+   AI name (med): calls FUN_00b74c15 only */
 
-void FUN_00b7775c(void)
+void Wrap_CallB74c15(void)
 
 {
-  FUN_00b74c15();
+  Obj_ResetDefaults();
   return;
 }
 
@@ -16805,7 +16857,7 @@ void Dtor_ReleaseMemberAndMaybeFree(byte param_1)
 {
   undefined4 in_ECX;
   
-  FUN_00b76665();
+  Obj_ReleaseMember4();
   if ((param_1 & 1) != 0) {
     SafeFree_Object(in_ECX);
   }
@@ -18961,7 +19013,7 @@ undefined4 Dtor_ReleaseMemberAndFree(int param_1)
 
 {
   if (param_1 != 0) {
-    FUN_00b76665();
+    Obj_ReleaseMember4();
     SafeFree_Object(param_1);
   }
   return 0;

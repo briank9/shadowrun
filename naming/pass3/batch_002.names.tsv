@@ -1,0 +1,301 @@
+address	name	confidence	reason
+004cfcc0	Container_ShutdownIfMatch	med	Indexed table match then calls container shutdown helper
+004da1a0	Unk_SetField0x1C	low	Stores argument at offset 0x1C; structural only
+004dbac0	Unk_AssignFromNode0x4	low	Null-or-assign from node pointer at +4; structural only
+004e20e0	Ctrl_UpdateTimedPose	low	Timed pose update loop; body cut
+004e9230	Obj_VirtualSerializeSelf	low	Virtual call with four-byte argument
+004e9ec0	Lookup_IsKeyEmptySentinel	med	Two-byte key lookup, checks sentinel 0xfe
+004ea0d0	Wrap_CacheIsEntryTypeTwo	med	Calls entry-type-two helper on both branches
+004ea1c0	Wrap_MapLookupTwoByteKey	med	Calls two-byte key lookup on both branches
+004eaa20	Obj_VirtualSerializeReturn	low	Virtual call with four-byte argument, returns pointer
+004ee770	Node_SelfLinkAlloc	low	Allocates node and self-links pointer fields
+004f2a70	Connect_ParamErrorInit	med	Builds Connect ParamError base object from quaternion
+004f7a30	Obj_SerializeFlagsPair	med	Serializes flag blocks then conditional pair array write
+004fb030	Geom_QuatToMatrixTransform	low	Quaternion-derived matrix float transform, no named callees
+004fdb80	Geom_ClampToOBB	low	OBB-style projection and clamp, no named callees
+005008d0	Geom_ClassifyOBBPlanes	med	Six projections against OBB, builds side bitmask
+00508340	Unk_FloatSolveTransform	low	Large float transform solve; many locals
+00513b00	Obj_NotifyIfFlag1	med	Returns unless bit0 set, then virtual call on global
+0051b5e0	Obj_InitAllocSentinel	low	Allocates object, zeroes field, sets sentinel -1
+0051fcc0	Wrap_MaskLowAndStore8	med	Passes 8-byte value to Bits_MaskLowAndStore
+00520020	Obj_SerializeHeaderSeq	med	Decrements counter, writes header via stream helpers
+005293e0	Obj_CallVirtualChain98Then_B4	med	Chains vtable calls at slots 0x98 and 0xB4
+0052ce80	Wrap_StrRangeCopyBackward	med	Forwards fixed arguments to StrRange_CopyBackward
+00530930	Unk_ReadEcxDword	low	Returns first dword of ECX object; structural only
+00530960	Getter_ReadFirstDwordB	low	Returns first dword of object; duplicate of 00530930
+00532950	Wrap_TreeIterIncrement	med	Single forward to tree iterator increment
+00532af0	Wrap_RBTreeIncrement_A	med	Single forward to RBTree_Increment
+00533400	Wrap_RBTreeIncrement_B	med	Single forward to RBTree_Increment
+00537840	Wrap_MapIterAdvance_A	med	Single forward to Map_IterAdvance
+00537ea0	Wrap_TreeIterIncrement_B	med	Single forward to tree iterator increment
+00537eb0	Wrap_MapIterAdvance_B	med	Single forward to Map_IterAdvance
+0053a340	Table_IndexWithOffset	med	Small table lookup of 0,1,3,6 plus offset
+0053d210	Wrap_PoolReleaseNodes	med	Single forward to Pool_ReleaseNodes
+0053d580	Timer_InitDefaults	med	Stores constant float field then calls timer tick
+00543320	Global_SetFlag012799AC	low	Stores ECX value into global DAT_012799AC
+00547d80	Wrap_CacheFindOrCreatePush	med	Forwards arguments to Cache_FindOrCreatePush
+005480a0	Wrap_SetCosAnglesAt400	med	Sets cos angles at offset 400, then range update
+005480d0	Wrap_SetCosAnglesAt1A0	med	Sets cos angles at offset 0x1A0, then range update
+0054b430	Geom_SmoothFalloffFromOffset40	med	Copies vector at offset 0x40, calls smooth falloff
+0054b5b0	Interp_DistanceFractionIfEnabled	med	Returns 1 when flag set, else distance fraction
+0054b6c0	Probe_LengthIfEnabled	med	Returns 0 when flag set, else vector length
+00559370	Obj_InitFromParamList	med	Init defaults, pool allocs and table entry from params
+0055e470	Vec_ResizeRealloc	med	Resizes pointer array, copies elements, frees old block
+00560bc0	Wrap_TreeIteratorNext	med	Single forward to tree iterator next
+00563800	Wrap_TreeIterDecrement	med	Single forward to tree iterator decrement
+00563920	Wrap_TreeIterIncrement_005636c0	med	Single forward to tree iterator increment
+00563940	Wrap_TreeIterDecrement_B	med	Identical to sibling decrement wrapper
+00563a30	Wrap_TreeIterIncrementB	med	Single forward to tree iterator increment
+00563f30	Wrap_TreeIterIncrementC	med	Single forward to tree iterator increment
+00564840	Tree_EraseRangeFree	med	Erases tree range then frees node pointer
+00565710	Wrap_HandleAssignNodeRef	med	Single forward to Handle_AssignNodeRef
+0057bf60	Wrap_RbTreeIncrementIter	med	Single forward to RbTree iterator increment
+00585990	Wrap_PoolReleaseNodes_B	med	Single forward to Pool_ReleaseNodes
+00586b50	Wrap_RbTreeIterPrev	med	Single forward to RbTree_IterPrev_C
+00586be0	Wrap_TreeIncrementIter_B	med	Single forward to tree iterator increment
+00586cc0	Wrap_RbTreeIterPrev_B	med	Single forward to RbTree_IterPrev_C
+00586e20	Wrap_RbTreeIterPrev_C	med	Single forward to RbTree_IterPrev_C
+0058bef0	Wrap_PoolReleaseNodes_C	med	Single forward to Pool_ReleaseNodes
+0058eea0	Wrap_PairsCopyNonNull	med	Single forward to Pairs_CopyNonNull
+0058f120	Init_SetSentinelMinus1	med	Zeroes field, sets sentinel -1 at offset 0xC
+005921e0	Bits_ReadMemberAndAdvance	med	Advances bit position, writes member and zero outputs
+005924f0	Bitset_ResizeCopyBack	med	Rebuilds bit array via copy, resize and reposition
+00592650	Init_ResetSentinelMinus1	low	Same body as Init_SetSentinelMinus1; duplicate
+00593460	Obj_SetWStringConfig	med	Assigns wide string, queues it, advances bit position
+00593520	Obj_ApplyStringIfActive	med	Calls string config only when field 0x128 is set
+00594660	Wrap_MeshRefreshSection	med	Single forward to Mesh_RefreshSection
+00594690	Wrap_MapClearTileBits	med	Single forward to Map_ClearTileBits
+00594730	Cmp_ContactTimeFromEvents	med	Dispatches two events then computes contact time
+005947d0	Cmp_HitBoxSweepFromEvents	med	Dispatches two events then box sweep check
+00594870	Cmp_PhysicsSweepFromEvents	med	Dispatches two events then segment sweep
+00594920	Cmp_CollideTimeFromEvents	med	Dispatches two events then time-to-contact
+005949b0	Cmp_GridNeighborFromEvents	med	Dispatches two events then grid neighbor search
+00594a40	Cmp_AiPathStepFromEvents	med	Dispatches two events then AI path step
+00594b00	Wrap_LayoutTryPlaceItem	med	Single tail call to Layout_TryPlaceItem
+00594b50	Wrap_CullTestCandidateScore	med	Single tail call to Cull_TestCandidateScore
+00594b70	Cmd_EvaluateWithFlagA	med	Dispatches event, returns flag-masked or helper result
+00594be0	Wrap_ResetSubsystemB	low	Single call to unnamed reset helper
+00594c00	Wrap_SlotTryClaimCell	med	Single tail call to Slot_TryClaimCell
+00594c20	Obj_SearchRankIfValid	med	Returns sentinel if handle is -1, else search rank
+00594c70	Tile_ProbeIfValid	med	Returns sentinel if handle is -1, else tile probe
+00594cc0	Cmd_ApplyRandomCandidateIfValid	med	Dispatches event, applies random candidate when valid
+00594d20	Motion_SweepIfValid	med	Dispatches event, sweep steps check when valid
+00595390	Dispatch_ForTypeGroup	med	Same helper call on all type branches
+00595cf0	Cmd_EvaluateWithFlagB	med	Dispatches event, returns flag-masked or cull test result
+00595d60	Obj_SlotClaimIfValid	med	Returns sentinel if handle is -1, else claims slot
+005961f0	Table_TestCellFlagBit	med	Three-level table lookup, tests bit flag
+00598540	Scale_VirtCallTimesFloat	med	Virtual call result scaled by float member
+0059ab10	Obj_SyncField14From10	med	Copies field +0x10 into +0x14 when different
+0059b670	Obj_SetPathAndQuery	med	Path query with refcount cleanup on exit
+0059de80	Slots_ClassifyTwoCounts	med	Counts two predicate hits over 20 slots, returns class
+005a3130	Cache_ForEachApplyScene	med	Iterates cache entries and applies scene flag
+005a3940	Obj_SetFlagResetCounter	med	Sets flag 0x280, clears counter 0x198
+005a4070	Wrap_RandCheckThreshold	med	Converts float and forwards to Rand_CheckCachedThreshold
+005a4ce0	Class_SetPtrField360	med	Stores param+4 into offset 0x360, or zero
+005a4d10	Class_SetOptionalField35c	med	Stores param+4 into offset 0x35C, or zero
+005a5140	Table_TestLookupMatch	med	Compares table lookup result against param, returns flag
+005a6a70	Init_SetNullAndSentinel	med	Sets pointer null and field to -1
+005acef0	Value_EvaluateByHandleState	med	Looks up handle in table then evaluates by state
+005ade80	Array_CopyAndReturnEnd16	med	Copies range via helper, returns base plus index times 16
+005ae120	Field_AssignUintRealloc	med	Conditional reassign via copy helper, stores value
+005aeaa0	Wrap_ObjInitFromString	med	Single forward to Obj_InitFromString
+005b1220	Array_CopyN12AndOffset16	med	Copies range via helper, returns base plus index times 16
+005b2330	Obj_DispatchStateCheck	med	Looks up object and dispatches on state code 0xC
+005b2470	Class_LazyHandleFromLookup	med	Handle lookup then forwards result to lazy handle helper
+005b27b0	Obj_DispatchStateByHandle	med	Handle lookup then forwards to state dispatch
+005b2870	Handle_StateOutputByTag	med	Looks up tagged table entry, passes to state output helper
+005b28d0	Class_GetLazyHandleAlt	low	Same body shape as Class_LazyHandleFromLookup
+005bbad0	Guard_LockedFindHandle	med	Blank-string guard then locked handle lookup
+005bc7a0	Init_AllocSentinelCount	med	Allocates member, zeroes count, sets -1 sentinel
+005bcbb0	Unk_AllocProbeAndGet	low	Allocation probe then returns second helper result
+005bdd70	Wrap_ObjSetPendingValueFlag	med	Single forward to Obj_SetPendingValueFlag
+005bebf0	Cmp_IfaceCompareForward	med	Virtual call then forwards six args to compare helper
+005c0860	Obj_SetPtrField284	med	Stores pointer from node field at +4, or zero
+005c11f0	Wrap_CtorCallReturnArg	med	Calls ctor helper and returns first argument
+005c2290	Table_ValidateSlotMatch	med	Table lookup, field compare, then virtual validity check
+005c3b20	List_AppendNodeAt180	med	Appends node to list at offset 0x180 with length check
+005c4e00	Entity_SelectTargetCandidate	med	Scans candidate list with state checks, returns best match
+005c63c0	Ai_CheckActiveTargetDist	med	Active target helper then radius distance check
+005c6500	Obj_IncCounter0xB0	med	Increments counter at offset 0xB0
+005c7c20	Obj_GetLazyChildA	med	Lazy cached lookup by key string, stored at 0x120
+005c7c50	Obj_GetLazyChildB	med	Lazy cached lookup by key string, stored at 0x124
+005cd310	Stub_NoOp_005cd310	low	Empty void body
+005cd340	Stub_NoOp_005cd340	low	Empty leaf function
+005cd450	Calc_RemainingTimeDelta	med	Float arithmetic on time fields, returns remaining delta
+005cd4a0	Init_EntityFields	med	Stores eight parameters into object fields
+005ce9d0	Bitfield_MergeLowNibble	med	Merges four flag bits from second field into uint field
+005d1a80	Init_SetField0x1A0Two	low	Stores constant 2 into one field; structural only
+005d1e00	Obj_ResetSlotsAndCopy	med	Zeroes sixteen slot records, sentinel fill, block copy
+005d4110	Obj_ClearField0xB0	med	Zeroes one dword field at offset 0xB0
+005d4120	Obj_UpdateCachedFlags	med	Delegates state copy when field zero, else sets flag bytes
+005d45a0	Obj_CopyFlagsFromRecord	med	Copies record then merges flag bits
+005d47d0	Obj_GuardedCopyState	med	Calls state copy helper only when flag is nonzero
+005d8d90	Vfunc_InvokeArray16B	med	Calls vtable slot 0x1C sixteen times with step two
+005daa10	Wrap_AiCheckFlagsForTarget	med	Forwards target field to Ai_CheckFlagsForTarget
+005daab0	Wrap_GeomTestOrientedBoxList	med	Single forward to Geom_TestOrientedBoxList
+005daad0	Dir_CheckQuantizedAngle	med	Computes yaw sector and quantized direction, then checks
+005e5ca0	Grid_ProcessAllCellsLoop	med	Large loop over grid cells with ushort tables; body cut
+005e7d30	Table_DispatchStatusPair	med	Calls pair lookup helpers, returns status code
+005e81f0	Slots_CleanupSixteen	med	Loops sixteen slots calling draw helper and visibility mask
+005e8290	Slots_AnyVisibleCheck	med	Loops sixteen slots, returns true if any visible
+005e8740	Match_Pattern3x16	med	Matches three ints then sixteen 3-element entries
+005e8aa0	Slots_HighlightSixteen	med	Loops sixteen slots, highlights matching entries
+005e98a0	Scene_UpdateObjects	med	Large dispatcher over scene object list; body cut
+005eab80	Lookup_EntryAddrFromHandle	med	Computes table entry address from packed handle bits
+005ee850	Unk_FloatRoutine_005ee850	low	Float-parameter routine, no clear callees; large
+005f09c0	Calc_PairDeltaVector	med	Vector math on two transforms; body partial
+005f1b70	Frame_ProcessLarge	low	Large float-heavy routine; body cut
+005f7760	Unk_OrField0x20	low	ORs argument into field at offset 0x20; structural only
+005f9470	Geom_BuildBasisFromPoints	med	Builds basis vectors and angle fields from three points
+005f9970	Score_ComputeWeighted	med	Weighted sum of two indices and float terms
+005f99e0	Score_ComputeTileCost	med	Linear tile cost formula with special-case return
+005f9ae0	Score_ComputeSlotRank	med	Same formula as Score_ComputeTileCost; duplicate
+005fcb10	Obj_RunStepSequenceA	low	Sequence of six calls on same argument
+005fcb50	Input_ApplyMappedKeySteps	med	Repeated mapped-key helper calls on same argument
+005fda70	Geom_ProbeSegmentFloats	med	Float probe with stack arrays along segment; truncated
+005fe840	Phys_ProcessTraceResult	med	Large trace routine clearing outputs; truncated
+00602bf0	Mem_CopyBackwardDwords	med	Copies dwords backwards from end pointer
+00609050	Angle_SubmitWithFloats	med	Angle and phase values forwarded to two helpers
+0060c200	Obj_WriteTwoVec4AtIndex	med	Writes two 4-float vectors at index times 0x40
+0060d2e0	Obj_InitDefaultState	med	Copies sixteen state fields from parameter block
+006104f0	Init_AllocSentinelB	low	Allocates object, zeroes field, sets sentinel -1
+00614fe0	Obj_UpdateViaHelper	med	Registers object in idle list then virtual update
+0061c580	Node_CopyBlock16	low	Copies sixteen dwords between blocks; no recursion
+0061e020	Obj_UpdateFromPhysicsFilter	med	Updates object from two helper calls; sends motion command
+0061e1f0	Handle_FloatTableCompute	low	Float routine with handle table lookups; body cut
+006226b0	Geom_ComputeBoxMatrix	low	Large float math building box matrix; no API evidence
+00630fd0	Net_CleanupOrdinals	med	Calls ordinal-imported cleanup helpers, clears state byte
+006317a0	Global_VCall10Code16	med	Vtable slot 0x10 call with code 0x16 on global object
+00633280	Getter_GlobalB588	low	Returns value of global DAT_0153B588; structural only
+00634c90	Obj_SetFields1C50_54	med	Stores three fields at offsets 0x1C, 0x50, 0x54
+00635b50	Obj_CtorInitF002	med	Calls F002 then several init helpers
+00635f20	List_ClearAllWrap	med	Calls empty helper then clears all list nodes
+0063cfa0	Wrap_WriteBitsCode5	med	Both branches call Wrap_WriteBitsCode5_0062eb40
+0063d190	Obj_GetFlagAF8	med	Returns byte field at offset 0xAF8
+0063d230	Stub_NoOp_0063d230	low	Empty function body
+0063d400	Stub_NoOp_0063d400	low	Empty function body
+0063d490	Obj_GetDwordAt0xE28	med	Returns dword at offset 0xE28
+0063e090	Global_VCall10Code17	med	Vtable slot 0x10 call with code 0x17 on global object
+00642e80	Global_VCall10_A	low	Vtable slot 0x10 call on global object, no args
+006430c0	Global_VCall10_B	low	Vtable slot 0x10 call on global object, no args
+00643310	Global_VCall10_C	low	Vtable slot 0x10 call on global object, no args
+00643550	Global_VCall10_D	low	Vtable slot 0x10 call on global object, no args
+0065ce30	Unk_SetField0x14A	low	Stores one dword at offset 0x14; structural only
+0065d230	Unk_SetField0x14B	low	Stores one dword at offset 0x14; structural only
+0065d240	Unk_StoreWordViaPtr0x8	low	Stores word through pointer at offset 0x8
+0065f670	Obj_InitRefPair	med	Stores two params, global value and refcount flag
+0065ff60	Stub_EmptyLoop_0065ff60	low	Loop with empty body, no side effects
+006632f0	Getter_Const514	low	Returns constant 0x514
+00663970	Getter_ConstB4	low	Returns constant 0xB4
+00668ec0	Obj_ClearDescriptorFields	med	Clears descriptor fields and sets flag to one
+006691c0	Range_ShiftWindowByTwo	med	Adjusts two window fields by plus and minus two
+0066a6b0	Stub_NoOp_0066a6b0	low	Empty void body
+0067a080	Wrap_BitstreamReadU64IfZero	med	Both branches tail-call Bitstream_ReadU64
+00681550	Global_VCall10Code17_B	low	Vtable slot 0x10 call with code 0x17 on global
+00682310	Global_VCall10_E	low	Vtable slot 0x10 call on global object, no args
+00682430	Global_VCall10_F	low	Vtable slot 0x10 call on global object, no args
+00682560	Global_VCall10_G	low	Vtable slot 0x10 call on global object, no args
+00689e00	Vec_SyncEndAfterCopy	med	Copies 58-byte records and updates end pointer when different
+0068cdb0	Unk_SetField0x1340	low	Stores parameter at offset 0x1340; structural only
+0068ce40	Unk_SetByteField0x12DC	low	Stores byte at offset 0x12DC; structural only
+0069d240	Unk_IncField0x0C	low	Increments field at offset 0x0C; structural only
+006c2500	Unk_LargeLeaf_006c2500	low	Large leaf routine, no clear callees; body cut
+0071f370	Query_IsSpecialTypeFlag	med	Type code and flag bit comparisons on node fields
+00720d80	Obj_ResetListAndFree	med	Resets list head then frees old storage
+00723b50	Obj_InitAllocZeroTail	med	Allocates object and zeroes trailing field
+00723b90	Class_InitAllocField	med	Allocates field via helper and zeroes counter
+00724520	Obj_InitAllocSentinelM1	med	Allocates buffer, sets sentinel field to -1
+00724590	Obj_InitAllocIndexNeg1	med	Zeroes two fields, index set to -1
+00724600	Obj_InitAllocSentinelM1B	med	Zeroes fields, sentinel -1 at offset 0xC; same as sibling
+00724880	Obj_InitAllocSentinelM1C	med	Zeroes fields, sentinel -1, plus extra default field
+00727950	Class_CopyFieldOrNull	med	Copies field from parameter or sets null
+0072a540	Ptr_CopyFromNodeOrNull	med	Copies pointer from node field +4 or nulls it
+0072c060	Global_ClearBlockFields	low	Zeroes many global fields; no callees
+00734060	Global_ReleaseObj1943530	med	Releases global object via vtable slot 0
+00734080	Flag_CallIfSet	med	Calls helper when global flag is set
+00734090	Query_IsStateFlagSet	med	Returns whether state flag matches expected value
+007340f0	State_GetCurrentFlag	med	Compares global state pointers, returns flag
+00734b70	Class_CheckLastChildFlag	med	Calls virtual slot 0x5C on last child entry
+00734be0	Class_IsLastEqualsGlobal	med	Last vector element compared to global value
+00734c50	Obj_IsLastEntryCurrent	med	Last list entry compared to global current value
+00739190	Getter_Field0xA0	med	Returns field at offset 0xA0 via pointer
+007392b0	Obj_CallVtbl8IfIdle	med	Calls vtable slot 8 when flag byte is clear
+0073b8b0	Check_ElemCountGt3	med	Element count of found slot compared to three
+0073eb30	Locked_ChunkArrayPush4	med	Pushes value into chunk array under critical section
+0073ff70	Getter_CheckSlotFlag0xA3	med	Checks slot via vtable, returns flag at 0xA3
+00741e10	Obj_ClampFieldsDefaults	med	Clamps six small fields to valid 0 or 1 range
+00743940	Select_FieldByRangeBand	med	Returns one of three fields chosen by parameter range
+00743970	Class_SelectTierValue	med	Returns field chosen by index range
+00743ec0	Mem_FillDwordRange	med	Fills dword range with value from third argument
+00744e10	Lookup_GetRangeByIndex	med	Reads pair from one of two arrays by index
+0074dc90	Heap_SiftDownPairs	med	Sift-down over 16-byte pairs with compare callback
+007515e0	Obj_CompareRefPair	med	Compares two stored values to argument pair
+0075af70	Cache_CountUnsettledEntries	med	Counts cache entries failing threshold and virtual check
+0075e090	Vec_InsertFillDwordWrap	med	Calls fill-insert helper and recomputes element pointer
+0076ec10	Stub_Empty_0076ec10	low	Tiny empty body, no callees
+00770060	Getter_HasFlag0x368	med	Returns whether nested field at 0x368 is set
+00770080	Setter_SetCfgField348	med	Stores parameter at offset 0x348 of sub-object
+007700b0	Getter_GetFlagAt340	med	Returns byte from member object at 0x5E
+00770150	Obj_GetNestedFlag16A	med	Returns flag byte from nested object at 0x16A
+007701a0	Class_GetNestedFlag404	med	Reads flag byte from nested subobject at 0x404
+00771310	Flag_SetByte54	med	Sets byte flag at offset 0x54 of sub-object
+00772cb0	Action_TryCommitIfUsable	med	Checks action slot, commits and stores result
+00775e80	Unk_ProcessTransformBlock	low	Large truncated float math and vtable calls
+007782c0	Obj_CopyFieldsPtr	low	Copies two fields from source object; structural
+0077b6e0	Lookup_SwitchCode64000	low	Switch on code; returns 64000 for one case
+0077d040	Getter_GetByteAtOffset	med	Returns byte at offset from member pointer
+0077d060	Bits_PackFlags_77d060	low	Packs bits from member table; purpose unclear
+0077d520	Obj_CopyVec3Field0xBD0	med	Copies three dwords from fields at 0xBD0
+0077e050	Entity_CallThreeHelpers	med	Calls three helpers via handle table lookup
+0077ee60	Lookup_FindPtrByHandle	med	Searches pointer list for entry matching handle
+007821d0	Query_FindNearEntryByRadius	med	Finds first valid entry within squared radius
+00786bc0	Lookup_FindInGlobalTable	med	Searches global table for entry matching key pair
+0078cd70	Handle_ReadByteAt0xC	low	Reads byte at offset 0xC of table entry
+0078d000	Obj_BuildObjectSetup	low	Builds object with allocation and helpers; large
+0078e610	Cache_AnyEntryAccepts	med	Cache walk calling virtual check, returns true if any accepts
+00797670	Unk_SetFlag0x1A8	low	Stores 1 at offset 0x1A8; structural only
+007976c0	Unk_SetByte0x91	low	Stores byte parameter at offset 0x91; structural only
+007976d0	Unk_SetDword0x17C	low	Stores dword parameter at offset 0x17C; structural only
+007976e0	Class_SetValue180	low	Stores value at offset 0x180; structural only
+007976f0	Obj_SetField0x184	low	Stores parameter at offset 0x184; structural only
+00797ca0	Setter_SignFloat0x70	med	Stores plus or minus one float at 0x70 by flag
+00797cd0	Setter_SignFloat0x6C	med	Stores plus or minus one float at 0x6C by flag
+00797d00	Setter_SignFloat0x7C	med	Stores plus or minus one float at 0x7C by flag
+00797d30	Setter_SignFloat0x78	med	Stores plus or minus one float at 0x78 by flag
+00797d60	Setter_SignFloat0x88	med	Stores plus or minus one float at 0x88 by flag
+00797d90	Setter_SignFloat0x84	med	Stores plus or minus one float at 0x84 by flag
+007a1f50	Init_AllocSentinelD	low	Allocates object, zeroes field, sets sentinel -1; duplicate
+007a44e0	Vec_ReadStreamRecords32	med	Reads stream into resized 32-byte record array
+007ad000	Ai_ProcessAlertState	med	Large AI state update calling alert and subobject helpers
+007b53a0	Class_InitAllocZero	med	Allocates member and zeroes second field
+007c4cf0	Obj_QueryFlagAndOutput	low	Returns flag and fills output bytes; purpose unclear
+007cc240	Curve_BlendSegmentUpdate	med	Quaternion angle blend, segment parameter and range uniforms
+007cdbf0	Frame_DispatchAndSignal	med	Frame timing, virtual handle loop, signals event; body cut
+007d0400	Frame_UpdateTimingAndDispatch	med	Timing, allocation, several helper dispatches; partly unclear
+007d0d30	Obj_SetCachedField984	med	Stores value into cached field at 0x984
+007d2750	Physics_UpdateBodyPose	med	Large float math on body transform state; flag parameter
+007d5e70	Table_LookupPairHandle	med	Map lower-bound lookup then table lookup by id
+007d6dd0	Surface_ComputeNormalOrDown	med	Computes surface normal, defaults to down vector; truncated
+007f5640	Resource_LoadMaskedCount	med	Calls loader then masks result by count sign
+007f76b0	Motion_UpdateVectors	low	Large float update of motion state vectors
+007fb920	Vec3_ComputeOffsetDot	med	Normalizes offset vector, dot product into output array
+00804fa0	Angle_SmallDeltaOrCompare	med	Returns 1 if small delta, else angle tolerance check
+00805170	Actor_TryStartAction	med	Randomized timing and state checks, starts action
+0080ab10	Actor_UpdateTargetTick	med	Calls many actor helpers for target update
+0081a440	Obj_ComputeAimVector	med	Vector math with helper lookups for aim direction
+00820480	Obj_ResetProximityFlags	med	Resets fields, loops neighbour list by distance
+0082d190	Obj_SetFieldsFromArgs	med	Sets object fields from arguments via vtable calls
+0083b9d0	Obj_SelectFloatByFlags	med	Returns float chosen by flag bytes from component values
+0083dac0	Actor_UpdateSnapshotVectors	med	Large leaf updating vector snapshots from state
+0083ef60	Render_SetupJobParams	med	Builds job parameters and calls render helpers; body cut
+00846010	Obj_UpdateGameState	med	Updates game state via cache walk and helpers
+00846210	Array_CopyRecords16Reverse	med	Reverse-order 16-byte record copy
+00846530	Ai_UpdateLinkStateMachine	med	State machine over entries with state codes 2 and 0xC
+00847040	Obj_ComputeBoundsMinMax	med	Computes min and max bounds via vtable query
+0084a020	Ai_TrySelectNearestAndSet	med	Scene count, average point, nearest entry search
+00850160	Ai_BeginTimedState	med	Sets fields and timestamp, calls init helpers
+00850310	Ai_BuildTargetLists	med	Allocation and population of target lists with helpers
+00851d10	Scene_CountNotMatchingFirst	med	Calls list lookup and count helpers
+008562e0	Ai_ComputeDistanceWeight	med	Distance-band multiplier from nearest entry and stats
+008588d0	Ai_FindSiblingCandidates	med	Scans array for matching key fields, pushes candidates
+0085ed80	Iter_CopyRangeFromContainer	med	Copies two fields from source container into output
