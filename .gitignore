@@ -1,0 +1,8 @@
+# Game files (Microsoft copyrighted) - never commit
+bin/
+# Ghidra project database (large, binary)
+ghidra/
+*.gpr
+*.rep/
+.DS_Store
+logs/
