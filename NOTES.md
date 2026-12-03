@@ -119,3 +119,7 @@ Recommended: separate STANDARD Windows account `decomp` for agents + SSH (contai
   RESUME (user: pass 3 another day): pass 3 = the 1,389 lows (5 batches, same flow: build batches from src/ FUN_ list,
   naming/pass3/, NAMING_DIR=naming/pass3). Then: mark Wwise, struct/class recovery, source-file split; matching blocked on
   user's VS2005 cl.exe + PC setup.
+- 2026-12-03 PASS 3 ESTIMATE (asked by user, not run yet): ~25 min total = build 5 batches (~1 min) + 5 Haiku agents in
+  parallel (~3-4 min, ~200K tokens each, ~1M total) + Ghidra apply + re-export (~20 min, VM must be off/suspended) + push.
+  Expect only ~half of the 1,389 to get a med name (hardest ones: no strings/callers, tiny helpers); the rest are better
+  left until struct/class recovery makes them readable - a pass 4 would not help much.
