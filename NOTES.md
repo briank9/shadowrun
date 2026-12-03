@@ -157,3 +157,14 @@ Recommended: separate STANDARD Windows account `decomp` for agents + SSH (contai
   (107/469/279/255/223/83/38/5/1/1 per depth), 125 with multiple/virtual inheritance. Verified against hand work
   (Entity->Component->Receiver->Connect::Node; Biped->sr::Object->Havok::Collidable). Struct layer 1 runs one
   depth level at a time (bases first) - 10 waves, no Ghidra needed between waves (agents read base specs as TSV).
+- 2026-12-03 ESTIMATE TO BYTE MATCHING (from measured pace: Ghidra run 5-6 min; Haiku 300 names/3 min, 10 structs/2 min;
+  Claude ~2-5 min per class at evidence depth). Matching works PER FUNCTION (compile one function, compare bytes) -> structs
+  and the source-file split are NOT on the critical path to the first match.
+  Facts for the harness: exe KEEPS its .reloc table (0x96200 bytes) -> absolute addresses can be masked exactly when
+  comparing; /GS is on (security cookie DAT_01106d90 xor stack); C++ EH on (ExceptionList frames).
+  Plan: S1 struct layer 1 (Haiku, 10 depth waves, ~1.5 h agents + review + 1 Ghidra run).
+        S2 matching harness on the Mac side (PE/COFF reader, reloc masking, per-function compare, score) + user installs
+        VS2005 (PC, or Parallels Win11 VM - x86 emulation, try first; needs VM OFF only during Ghidra runs).
+        S3 compiler flags by trial on ~20 small functions (VS2005 RTM vs SP1, /O1 /O2 /Oy /Ob /GS /EH) -> FIRST MATCH.
+        S4 agent loop (local Ollama on PC + Haiku + Claude for hard ones), measure matches/hour -> real estimate for the grind.
+  => first byte-matched function in ~3 sessions after VS2005 is installed; struct layer 2 (core classes) runs alongside.
