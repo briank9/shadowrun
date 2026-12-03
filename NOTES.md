@@ -168,3 +168,12 @@ Recommended: separate STANDARD Windows account `decomp` for agents + SSH (contai
         S3 compiler flags by trial on ~20 small functions (VS2005 RTM vs SP1, /O1 /O2 /Oy /Ob /GS /EH) -> FIRST MATCH.
         S4 agent loop (local Ollama on PC + Haiku + Claude for hard ones), measure matches/hour -> real estimate for the grind.
   => first byte-matched function in ~3 sessions after VS2005 is installed; struct layer 2 (core classes) runs alongside.
+- 2026-12-03 ~17:00 SESSION END (user: save here). Step times told to user:
+  S1 struct layer 1 ~1.5 h (Haiku ~109 batches x 10 classes, 15 parallel, 10 depth waves ~45 min + checks ~25 min +
+  1 Ghidra run 6 min + spot-check 10 min; ~9M Haiku tokens). S2 matching harness ~2 h (tool 1-1.5 h + self-test 15 min
+  + cl.exe hookup Mac->VM 30 min); user installs VS2005 in parallel (~1 h; Parallels Win11 VM first, PC fallback +1 h).
+  Both ~3-3.5 h if user installs VS2005 while S1 runs.
+  RESUME: "continue the Shadowrun decomp" -> S1: build per-depth class lists from src/class_hierarchy.tsv (skip hk/Havok/
+  AK/Wwise/std), write tools/structs/INSTRUCTIONS.md v2 (base specs given, only own fields above base size), run Haiku
+  waves base-first into tools/structs/layer1/, then ApplyStructs (SKIP_FIX=1 tools/run_structs.sh - note: ApplyStructs
+  reads tools/structs/*.tsv only, point it at layer1 too). Regenerate the tmp src copy for agents from current src/.
