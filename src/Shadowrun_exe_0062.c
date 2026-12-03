@@ -15423,7 +15423,7 @@ LAB_00bd81ad:
 // 00bd8236  MSVCR80.DLL::_isnan
 // (thunk/external - skipped)
 
-// 00bd8250  Cmd_QueueAndSignal
+// 00bd8250  Wwise::Cmd_QueueAndSignal
 // (thunk/external - skipped)
 
 // 00bd8256  D3DX9_31.DLL::D3DXQuaternionSlerp

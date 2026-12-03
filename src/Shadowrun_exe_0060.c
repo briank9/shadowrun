@@ -8977,7 +8977,7 @@ void Obj_ReleaseItemsAndFree(byte param_1)
     }
   }
   else {
-    Loop_CallNTimes(in_ECX,0x10,*(undefined4 *)(in_ECX + -4),&LAB_00ba23e6);
+    Wwise::Loop_CallNTimes(in_ECX,0x10,*(undefined4 *)(in_ECX + -4),&LAB_00ba23e6);
     if ((param_1 & 1) != 0) {
       SafeFree_Object((undefined4 *)(in_ECX + -4));
     }

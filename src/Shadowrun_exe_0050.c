@@ -1,10 +1,10 @@
 // Ghidra decompile of Shadowrun.exe - chunk 50
 
-// 00a0eeb0  Class_ResetNineFields
+// 00a0eeb0  Wwise::Class_ResetNineFields
 
 /* AI name (med): zeroes nine dword fields */
 
-void Class_ResetNineFields(void)
+void Wwise::Class_ResetNineFields(void)
 
 {
   undefined4 *in_ECX;
@@ -23,12 +23,12 @@ void Class_ResetNineFields(void)
 
 
 
-// 00a0f070  Curve_ComputeRampParams
+// 00a0f070  Wwise::Curve_ComputeRampParams
 
 /* AI guess (low): Curve_ComputeRampParams - computes ramp parameters from sampled curve values
    AI name (med): computes ramp parameters from sampled curve values */
 
-void Curve_ComputeRampParams(float *param_1,int param_2)
+void Wwise::Curve_ComputeRampParams(float *param_1,int param_2)
 
 {
   int iVar1;
@@ -140,13 +140,13 @@ void Curve_ComputeRampParams(float *param_1,int param_2)
 
 
 
-// 00a0f320  Curve_ComputeScrollLimits
+// 00a0f320  Wwise::Curve_ComputeScrollLimits
 
 /* AI guess (low): Class_UpdateScrollAndPowLimits - float power and clamp of scroll positions
    AI guess (low): Curve_ComputeScrollLimits - power and clamp of scroll positions, derives ratio
    AI name (med): power and clamp of scroll positions, derives ratio */
 
-void Curve_ComputeScrollLimits(float *param_1,int param_2)
+void Wwise::Curve_ComputeScrollLimits(float *param_1,int param_2)
 
 {
   int iVar1;
@@ -277,11 +277,11 @@ void Curve_ComputeScrollLimits(float *param_1,int param_2)
 
 
 
-// 00a0fde0  Curve_ComputeSlopeParams
+// 00a0fde0  Wwise::Curve_ComputeSlopeParams
 
 /* AI name (med): Computes curve slope and sample step from float fields */
 
-void Curve_ComputeSlopeParams(float *param_1,int param_2)
+void Wwise::Curve_ComputeSlopeParams(float *param_1,int param_2)
 
 {
   int iVar1;
@@ -449,12 +449,12 @@ void Curve_ComputeSlopeParams(float *param_1,int param_2)
 
 
 
-// 00a102a0  FUN_00a102a0
+// 00a102a0  Wwise::FUN_00a102a0
 
 /* AI guess (low): Audio_ComputeEnvelope - pow-based envelope from two curve sources
    AI guess (low): Curve_ComputeEnvelopeParams - pow-based envelope from two curve sources */
 
-void FUN_00a102a0(float *param_1,int param_2)
+void Wwise::FUN_00a102a0(float *param_1,int param_2)
 
 {
   int iVar1;
@@ -638,9 +638,9 @@ void FUN_00a102a0(float *param_1,int param_2)
 
 
 
-// 00a10c80  w_DeleteCriticalSection
+// 00a10c80  Wwise::w_DeleteCriticalSection
 
-void w_DeleteCriticalSection(void)
+void Wwise::w_DeleteCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -652,11 +652,11 @@ void w_DeleteCriticalSection(void)
 
 
 
-// 00a10d80  Obj_ReplaceChildAndRelease
+// 00a10d80  Wwise::Obj_ReplaceChildAndRelease
 
 /* AI name (med): releases old child and stores new one */
 
-undefined4 Obj_ReplaceChildAndRelease(int *param_1)
+undefined4 Wwise::Obj_ReplaceChildAndRelease(int *param_1)
 
 {
   int *in_ECX;
@@ -671,12 +671,12 @@ undefined4 Obj_ReplaceChildAndRelease(int *param_1)
 
 
 
-// 00a10de0  Buffer_ZeroFillRange
+// 00a10de0  Wwise::Buffer_ZeroFillRange
 
 /* AI guess (low): Buffer_ZeroFillOrAlloc - zero fill or alloc path
    AI name (med): zero-fills buffer range or allocates, tracks byte count */
 
-undefined4 Buffer_ZeroFillRange(undefined4 *param_1)
+undefined4 Wwise::Buffer_ZeroFillRange(undefined4 *param_1)
 
 {
   int *piVar1;
@@ -738,9 +738,9 @@ undefined4 Buffer_ZeroFillRange(undefined4 *param_1)
 
 
 
-// 00a10f50  w_InitializeCriticalSection
+// 00a10f50  Wwise::w_InitializeCriticalSection
 
-void w_InitializeCriticalSection(int param_1)
+void Wwise::w_InitializeCriticalSection(int param_1)
 
 {
   undefined4 *in_ECX;
@@ -756,11 +756,11 @@ void w_InitializeCriticalSection(int param_1)
 
 
 
-// 00a10f90  CritSectObj_Create
+// 00a10f90  Wwise::CritSectObj_Create
 
 /* AI name (med): Allocates 0x28-byte object with critical section */
 
-undefined4 * CritSectObj_Create(undefined4 *param_1)
+undefined4 * Wwise::CritSectObj_Create(undefined4 *param_1)
 
 {
   undefined4 *puVar1;
@@ -781,9 +781,9 @@ undefined4 * CritSectObj_Create(undefined4 *param_1)
 
 
 
-// 00a10fe0  w_DeleteCriticalSection
+// 00a10fe0  Wwise::w_DeleteCriticalSection
 
-undefined4 w_DeleteCriticalSection(int *param_1)
+undefined4 Wwise::w_DeleteCriticalSection(int *param_1)
 
 {
   undefined4 *in_ECX;
@@ -798,9 +798,9 @@ undefined4 w_DeleteCriticalSection(int *param_1)
 
 
 
-// 00a110f0  w_InitializeCriticalSection
+// 00a110f0  Wwise::w_InitializeCriticalSection
 
-void w_InitializeCriticalSection(void)
+void Wwise::w_InitializeCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -813,11 +813,11 @@ void w_InitializeCriticalSection(void)
 
 
 
-// 00a111b0  Obj_SnapshotState6
+// 00a111b0  Wwise::Obj_SnapshotState6
 
 /* AI name (med): Calls virtuals around copy of six state values */
 
-void Obj_SnapshotState6(int *param_1)
+void Wwise::Obj_SnapshotState6(int *param_1)
 
 {
   int *in_ECX;
@@ -835,11 +835,11 @@ void Obj_SnapshotState6(int *param_1)
 
 
 
-// 00a11380  Vec_ScaleRows
+// 00a11380  Wwise::Vec_ScaleRows
 
 /* AI name (med): scales float rows by factor */
 
-void Vec_ScaleRows(int *param_1)
+void Wwise::Vec_ScaleRows(int *param_1)
 
 {
   float *pfVar1;
@@ -878,11 +878,11 @@ void Vec_ScaleRows(int *param_1)
 
 
 
-// 00a11440  Buffer_ApplyFadeRamp
+// 00a11440  Wwise::Buffer_ApplyFadeRamp
 
 /* AI name (med): applies stepped fade gain across float buffers */
 
-void Buffer_ApplyFadeRamp(int *param_1)
+void Wwise::Buffer_ApplyFadeRamp(int *param_1)
 
 {
   float *pfVar1;
@@ -945,14 +945,14 @@ void Buffer_ApplyFadeRamp(int *param_1)
 
 
 
-// 00a115b0  Anim_ExpSmoothingUpdate
+// 00a115b0  Wwise::Anim_ExpSmoothingUpdate
 
 /* WARNING: Removing unreachable block (ram,0x00a118e7) */
 /* AI guess (low): Anim_ExpSmoothing - exp2 smoothing with rate constant, updates state
    AI guess (low): Anim_ExpSmoothingUpdate - exp2 smoothing with rate constant, updates state
    AI name (med): exp2 smoothing with rate constant, updates state */
 
-undefined4 Anim_ExpSmoothingUpdate(int *param_1,float *param_2,char param_3)
+undefined4 Wwise::Anim_ExpSmoothingUpdate(int *param_1,float *param_2,char param_3)
 
 {
   float *pfVar1;
@@ -1164,11 +1164,12 @@ LAB_00a11684:
 
 
 
-// 00a11f60  Audio_InitBufferTables
+// 00a11f60  Wwise::Audio_InitBufferTables
 
 /* AI name (med): Allocates buffers and computes exponential gain tables */
 
-undefined4 Audio_InitBufferTables(undefined4 *param_1,undefined4 param_2,int *param_3,int *param_4)
+undefined4
+Wwise::Audio_InitBufferTables(undefined4 *param_1,undefined4 param_2,int *param_3,int *param_4)
 
 {
   float fVar1;
@@ -1312,11 +1313,11 @@ LAB_00a121ff:
 
 
 
-// 00a12260  Audio_ReleaseBuffers
+// 00a12260  Wwise::Audio_ReleaseBuffers
 
 /* AI name (med): Releases allocated buffers through allocator vtable */
 
-undefined4 Audio_ReleaseBuffers(int *param_1)
+undefined4 Wwise::Audio_ReleaseBuffers(int *param_1)
 
 {
   undefined4 *in_ECX;
@@ -1350,13 +1351,13 @@ undefined4 Audio_ReleaseBuffers(int *param_1)
 
 
 
-// 00a123b0  FUN_00a123b0
+// 00a123b0  Wwise::FUN_00a123b0
 
 /* AI guess (low): Ease_UpdatePowerInterp - power curve interpolation with state update
    AI guess (low): Curve_UpdatePowerInterp - power curve interpolation with state update, fade ramp
    AI guess (low): Curve_UpdatePowerInterp - power curve interpolation with fade ramp */
 
-undefined4 FUN_00a123b0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+undefined4 Wwise::FUN_00a123b0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   float fVar1;
@@ -1407,9 +1408,9 @@ undefined4 FUN_00a123b0(undefined4 param_1,undefined4 param_2,undefined4 param_3
 
 
 
-// 00a125d0  w_DeleteCriticalSection
+// 00a125d0  Wwise::w_DeleteCriticalSection
 
-void w_DeleteCriticalSection(void)
+void Wwise::w_DeleteCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -1421,11 +1422,11 @@ void w_DeleteCriticalSection(void)
 
 
 
-// 00a125f0  Obj_LoadStateFromRecord
+// 00a125f0  Wwise::Obj_LoadStateFromRecord
 
 /* AI name (med): copies fields from record, calls virtual hooks */
 
-undefined4 Obj_LoadStateFromRecord(int *param_1)
+undefined4 Wwise::Obj_LoadStateFromRecord(int *param_1)
 
 {
   int *in_ECX;
@@ -1444,11 +1445,11 @@ undefined4 Obj_LoadStateFromRecord(int *param_1)
 
 
 
-// 00a12750  Obj_InitCritSecFields
+// 00a12750  Wwise::Obj_InitCritSecFields
 
 /* AI name (med): initializes critical section and copies fields */
 
-void Obj_InitCritSecFields(int param_1)
+void Wwise::Obj_InitCritSecFields(int param_1)
 
 {
   undefined4 *in_ECX;
@@ -1467,14 +1468,14 @@ void Obj_InitCritSecFields(int param_1)
 
 
 
-// 00a127a0  Factory_CreateCritSecObject
+// 00a127a0  Wwise::Factory_CreateCritSecObject
 
 /* AI guess (low): Factory_CreateTypedObject - Allocates 0x34-byte object then initialises it
    AI guess (low): Factory_CreateCritSecObject - allocates 0x34-byte object then initializes
    critical section fields
    AI name (med): allocates 0x34-byte object then initializes fields */
 
-undefined4 Factory_CreateCritSecObject(undefined4 *param_1)
+undefined4 Wwise::Factory_CreateCritSecObject(undefined4 *param_1)
 
 {
   int iVar1;
@@ -1491,9 +1492,9 @@ undefined4 Factory_CreateCritSecObject(undefined4 *param_1)
 
 
 
-// 00a127d0  w_DeleteCriticalSection
+// 00a127d0  Wwise::w_DeleteCriticalSection
 
-undefined4 w_DeleteCriticalSection(int *param_1)
+undefined4 Wwise::w_DeleteCriticalSection(int *param_1)
 
 {
   undefined4 *in_ECX;
@@ -1508,9 +1509,9 @@ undefined4 w_DeleteCriticalSection(int *param_1)
 
 
 
-// 00a12800  w_InitializeCriticalSection
+// 00a12800  Wwise::w_InitializeCriticalSection
 
-void w_InitializeCriticalSection(void)
+void Wwise::w_InitializeCriticalSection(void)
 
 {
   undefined4 *in_ECX;

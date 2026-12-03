@@ -16452,7 +16452,7 @@ void Adept::WSoundIO::ctor_dtor(void)
   *in_ECX = vftable;
   local_4 = 3;
   if (in_ECX[1] != -1) {
-    Table_CallIndexedHandler(in_ECX[1],uVar2);
+    Wwise::Table_CallIndexedHandler(in_ECX[1],uVar2);
   }
   Tree_DestroySubtree(*(undefined4 *)(in_ECX[3] + 4));
   *(undefined4 *)(in_ECX[3] + 4) = in_ECX[3];
@@ -16919,7 +16919,7 @@ LAB_004e4cdf:
   AVar2 = 0;
   if (iVar1 != 0) {
     param_2 = 0x19;
-    AVar2 = MemoryMgr_InitIfNeeded(&param_2);
+    AVar2 = Wwise::MemoryMgr_InitIfNeeded(&param_2);
     if (AVar2 == 1) {
       *(undefined1 *)(in_ECX + 0xc) = 1;
     }
@@ -16929,7 +16929,7 @@ LAB_004e4cdf:
     if (*(char *)(in_ECX + 0xc) != '\0') {
       local_48 = *(undefined4 *)(in_ECX + 0x10);
       local_44 = 0x8000;
-      iVar1 = StreamMgr_GetOrCreate(&local_48);
+      iVar1 = Wwise::StreamMgr_GetOrCreate(&local_48);
       *(int *)(in_ECX + 0x14) = iVar1;
       AVar2 = 0;
       if (iVar1 != 0) {

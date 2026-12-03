@@ -27,7 +27,7 @@ AKRESULT __cdecl AK::SoundEngine::SetListenerPosition(AkListenerPosition *param_
     param_1 = param_1 + 4;
     puVar3 = puVar3 + 1;
   }
-  AVar1 = Lock_WriteWordAndCall(local_3c,0x38);
+  AVar1 = Wwise::Lock_WriteWordAndCall(local_3c,0x38);
   return AVar1;
 }
 
@@ -70,7 +70,7 @@ AK::SoundEngine::SetListenerSpatialization(ulong param_1,bool param_2,AkSpeakerV
     local_20 = *(undefined4 *)(param_3 + 0x10);
     local_1c = *(undefined4 *)(param_3 + 0x14);
   }
-  AVar1 = Lock_WriteWordAndCall(local_3c,0x24);
+  AVar1 = Wwise::Lock_WriteWordAndCall(local_3c,0x24);
   return AVar1;
 }
 
@@ -95,7 +95,7 @@ AKRESULT __cdecl AK::SoundEngine::SetRTPCValue(ulong param_1,float param_2,ulong
   local_34 = param_2;
   local_3a = 2;
   local_30 = param_3;
-  AVar1 = Lock_WriteWordAndCall(local_3c,0x10);
+  AVar1 = Wwise::Lock_WriteWordAndCall(local_3c,0x10);
   return AVar1;
 }
 
@@ -120,18 +120,18 @@ AKRESULT __cdecl AK::SoundEngine::SetSwitch(ulong param_1,ulong param_2,ulong pa
   local_34 = param_1;
   local_3a = 4;
   local_30 = param_2;
-  AVar1 = Lock_WriteWordAndCall(local_3c,0x10);
+  AVar1 = Wwise::Lock_WriteWordAndCall(local_3c,0x10);
   return AVar1;
 }
 
 
 
-// 0098b4b0  Msg_BuildTagAndSend
+// 0098b4b0  Wwise::Msg_BuildTagAndSend
 
 /* AI guess (low): Msg_BuildTagAndSend - Builds three-value message, sends via helper
    AI name (med): builds three-value tagged message, sends via helper */
 
-void Msg_BuildTagAndSend(undefined4 param_1,undefined4 param_2,undefined1 param_3)
+void Wwise::Msg_BuildTagAndSend(undefined4 param_1,undefined4 param_2,undefined1 param_3)
 
 {
   undefined1 local_3c [2];
@@ -161,9 +161,9 @@ ulong __cdecl AK::SoundEngine::RTPCNameToID(wchar_t *param_1)
   
                     /* 0x58b4f0  34  ?RTPCNameToID@SoundEngine@AK@@YAKPB_W@Z */
   if (((DAT_0195ae2c == 0) || (*(int *)(DAT_0195ae2c + 0x2fc) == 0)) ||
-     (uVar1 = Wrap_StrHashLookup(param_1), uVar1 == 0xffffffff)) {
-    Cmd_QueueAndSignal(0x44c);
-    Log_PostMonitorWideMsg(L"Unknown RTPC name : ",param_1);
+     (uVar1 = Wwise::Wrap_StrHashLookup(param_1), uVar1 == 0xffffffff)) {
+    Wwise::Cmd_QueueAndSignal(0x44c);
+    Wwise::Log_PostMonitorWideMsg(L"Unknown RTPC name : ",param_1);
     return 0xffffffff;
   }
   return uVar1;
@@ -182,9 +182,9 @@ ulong __cdecl AK::SoundEngine::SwitchGroupNameToID(wchar_t *param_1)
   
                     /* 0x58b530  60  ?SwitchGroupNameToID@SoundEngine@AK@@YAKPB_W@Z */
   if (((DAT_0195ae2c == 0) || (*(int *)(DAT_0195ae2c + 0x308) == 0)) ||
-     (uVar1 = Wrap_StrHashLookup(param_1), uVar1 == 0xffffffff)) {
-    Cmd_QueueAndSignal(0x44c);
-    Log_PostMonitorWideMsg(L"Unknown switch group name : ",param_1);
+     (uVar1 = Wwise::Wrap_StrHashLookup(param_1), uVar1 == 0xffffffff)) {
+    Wwise::Cmd_QueueAndSignal(0x44c);
+    Wwise::Log_PostMonitorWideMsg(L"Unknown switch group name : ",param_1);
     return 0xffffffff;
   }
   return uVar1;
@@ -203,9 +203,9 @@ ulong __cdecl AK::SoundEngine::StateGroupNameToID(wchar_t *param_1)
   
                     /* 0x58b570  57  ?StateGroupNameToID@SoundEngine@AK@@YAKPB_W@Z */
   if (((DAT_0195ae2c == 0) || (*(int *)(DAT_0195ae2c + 0x304) == 0)) ||
-     (uVar1 = Wrap_StrHashLookup(param_1), uVar1 == 0xffffffff)) {
-    Cmd_QueueAndSignal(0x44c);
-    Log_PostMonitorWideMsg(L"Unknown state group name : ",param_1);
+     (uVar1 = Wwise::Wrap_StrHashLookup(param_1), uVar1 == 0xffffffff)) {
+    Wwise::Cmd_QueueAndSignal(0x44c);
+    Wwise::Log_PostMonitorWideMsg(L"Unknown state group name : ",param_1);
     return 0xffffffff;
   }
   return uVar1;
@@ -226,19 +226,19 @@ ulong __cdecl AK::SoundEngine::EnvNameToID(wchar_t *param_1)
   if (DAT_0195ae50 == 0) {
     return 0xffffffff;
   }
-  uVar1 = Env_FindByNameOrError(param_1);
+  uVar1 = Wwise::Env_FindByNameOrError(param_1);
   return uVar1;
 }
 
 
 
-// 0098b5d0  Msg_SendTaggedValue
+// 0098b5d0  Wwise::Msg_SendTaggedValue
 
 /* AI guess (low): Msg_SendTaggedValue - builds tagged 0x10 record and sends it
    AI guess (low): Msg_SendTaggedValue - Builds tagged 0x10 record and sends it
    AI name (med): builds tagged 0x10 record and sends it */
 
-void Msg_SendTaggedValue(undefined4 param_1)
+void Wwise::Msg_SendTaggedValue(undefined4 param_1)
 
 {
   undefined1 local_3c [2];
@@ -253,11 +253,11 @@ void Msg_SendTaggedValue(undefined4 param_1)
 
 
 
-// 0098b600  Msg_SendCode0x11
+// 0098b600  Wwise::Msg_SendCode0x11
 
 /* AI name (med): Builds message with code 0x11 and sends */
 
-void Msg_SendCode0x11(undefined4 param_1)
+void Wwise::Msg_SendCode0x11(undefined4 param_1)
 
 {
   undefined1 local_3c [2];
@@ -309,7 +309,7 @@ AK::SoundEngine::SetGameObjectEnvironmentsValues
     param_2 = param_2 + 1;
     pAVar4 = pAVar4 + 1;
   }
-  AVar1 = Lock_WriteWordAndCall(local_3c,0x3c);
+  AVar1 = Wwise::Lock_WriteWordAndCall(local_3c,0x3c);
   return AVar1;
 }
 
@@ -333,7 +333,7 @@ AKRESULT __cdecl AK::SoundEngine::SetGameObjectDryLevelValue(ulong param_1,float
   local_34 = param_2;
   local_3a = 0xc;
   local_38 = param_1;
-  AVar1 = Lock_WriteWordAndCall(local_3c,0xc);
+  AVar1 = Wwise::Lock_WriteWordAndCall(local_3c,0xc);
   return AVar1;
 }
 
@@ -356,7 +356,7 @@ AKRESULT __cdecl AK::SoundEngine::SetEnvironmentVolume(ulong param_1,float param
   local_34 = param_2;
   local_3a = 0xd;
   local_38 = param_1;
-  AVar1 = Lock_WriteWordAndCall(local_3c,0xc);
+  AVar1 = Wwise::Lock_WriteWordAndCall(local_3c,0xc);
   return AVar1;
 }
 
@@ -379,7 +379,7 @@ AKRESULT __cdecl AK::SoundEngine::BypassEnvironment(ulong param_1,bool param_2)
   local_34 = param_2;
   local_3a = 0xe;
   local_38 = param_1;
-  AVar1 = Lock_WriteWordAndCall(local_3c,0xc);
+  AVar1 = Wwise::Lock_WriteWordAndCall(local_3c,0xc);
   return AVar1;
 }
 
@@ -410,7 +410,7 @@ AK::SoundEngine::SetObjectObstructionAndOcclusion
   local_3a = 0xf;
   local_30 = param_3;
   local_2c = param_4;
-  AVar1 = Lock_WriteWordAndCall(local_3c,0x14);
+  AVar1 = Wwise::Lock_WriteWordAndCall(local_3c,0x14);
   return AVar1;
 }
 
@@ -425,7 +425,7 @@ void __cdecl AK::SoundEngine::CancelEventCallbackCookie(void *param_1)
 {
                     /* 0x58b760  4  ?CancelEventCallbackCookie@SoundEngine@AK@@YAXPAX@Z */
   if (DAT_0195ae54 != 0) {
-    Table_ClearEntriesById(param_1);
+    Wwise::Table_ClearEntriesById(param_1);
   }
   return;
 }
@@ -441,7 +441,7 @@ void __cdecl AK::SoundEngine::CancelEventCallback(ulong param_1)
 {
                     /* 0x58b780  3  ?CancelEventCallback@SoundEngine@AK@@YAXK@Z */
   if (DAT_0195ae54 != 0) {
-    Obj_ClearFlagByKey(param_1);
+    Wwise::Obj_ClearFlagByKey(param_1);
   }
   return;
 }
@@ -458,8 +458,9 @@ ulong __cdecl AK::SoundEngine::EventNameToID(wchar_t *param_1)
   ulong uVar1;
   
                     /* 0x58b7a0  10  ?EventNameToID@SoundEngine@AK@@YAKPB_W@Z */
-  if ((DAT_0195ae3c == 0) || (uVar1 = Table_LockedScanStrHash(param_1), uVar1 == 0xffffffff)) {
-    Log_PostMonitorWideMsg(L"Unknown Event name : ",param_1);
+  if ((DAT_0195ae3c == 0) || (uVar1 = Wwise::Table_LockedScanStrHash(param_1), uVar1 == 0xffffffff))
+  {
+    Wwise::Log_PostMonitorWideMsg(L"Unknown Event name : ",param_1);
     return 0xffffffff;
   }
   return uVar1;
@@ -481,7 +482,7 @@ AKRESULT __cdecl AK::SoundEngine::GetSourcePlayPosition(ulong param_1,long *para
   if (param_2 == (long *)0x0) {
     return 0x1f;
   }
-  AVar1 = Net_QueryLatencyEstimate(param_1,param_2);
+  AVar1 = Wwise::Net_QueryLatencyEstimate(param_1,param_2);
   return AVar1;
 }
 
@@ -507,7 +508,7 @@ AKRESULT __cdecl AK::SoundEngine::RegisterGameObj(ulong param_1)
   local_38 = param_1;
   local_3a = 5;
   local_34 = 0;
-  AVar1 = Lock_WriteWordAndCall(local_3c,0xc);
+  AVar1 = Wwise::Lock_WriteWordAndCall(local_3c,0xc);
   return AVar1;
 }
 
@@ -536,9 +537,9 @@ AKRESULT __cdecl AK::SoundEngine::RegisterGameObj(ulong param_1,char *param_2)
     local_34 = 0;
   }
   else {
-    local_34 = Thunk_CopyStringToPacket(param_1,param_2);
+    local_34 = Wwise::Thunk_CopyStringToPacket(param_1,param_2);
   }
-  AVar1 = Lock_WriteWordAndCall(local_3c,0xc);
+  AVar1 = Wwise::Lock_WriteWordAndCall(local_3c,0xc);
   return AVar1;
 }
 
@@ -562,7 +563,7 @@ AKRESULT __cdecl AK::SoundEngine::UnregisterGameObj(ulong param_1)
   }
   local_38 = param_1;
   local_3a = 6;
-  AVar1 = Lock_WriteWordAndCall(local_3c,8);
+  AVar1 = Wwise::Lock_WriteWordAndCall(local_3c,8);
   return AVar1;
 }
 
@@ -583,7 +584,7 @@ AKRESULT __cdecl AK::SoundEngine::UnregisterAllGameObj(void)
                     /* 0x58b8d0  68  ?UnregisterAllGameObj@SoundEngine@AK@@YA?AW4AKRESULT@@XZ */
   local_3a = 6;
   local_38 = 0xffffffff;
-  AVar1 = Lock_WriteWordAndCall(local_3c,8);
+  AVar1 = Wwise::Lock_WriteWordAndCall(local_3c,8);
   return AVar1;
 }
 
@@ -602,7 +603,7 @@ AKRESULT __cdecl AK::SoundEngine::ClearBanks(void)
   if (DAT_0195ae3c == 0) {
     return 2;
   }
-  AVar1 = Sound_UnloadAllBanks();
+  AVar1 = Wwise::Sound_UnloadAllBanks();
   return AVar1;
 }
 
@@ -621,19 +622,19 @@ AKRESULT __cdecl AK::SoundEngine::SetBankLoadIOSettings(float param_1,char param
                     /* 0x58b940  41  ?SetBankLoadIOSettings@SoundEngine@AK@@YA?AW4AKRESULT@@MC@Z */
   AVar1 = 2;
   if (DAT_0195ae3c != 0) {
-    AVar1 = Class_SetValueAndKind(param_1,_param_2);
+    AVar1 = Wwise::Class_SetValueAndKind(param_1,_param_2);
   }
   return AVar1;
 }
 
 
 
-// 0098b9a0  Wrap_QueueRemoveById
+// 0098b9a0  Wwise::Wrap_QueueRemoveById
 
 /* AI guess (low): Wrap_00997b90 - Calls FUN_00997b90 only
    AI name (med): Forwards to 00997b90; queue removal by id */
 
-void Wrap_QueueRemoveById
+void Wwise::Wrap_QueueRemoveById
                (undefined4 param_1,char param_2,undefined4 param_3,undefined4 param_4,
                undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8)
 
@@ -706,7 +707,7 @@ AK::SoundEngine::LoadBank
   puStack_2c = param_5;
   pwStack_30 = param_1;
   uStack_34 = 0x98ba30;
-  AVar1 = Map_GetOrCreateWideId();
+  AVar1 = Wwise::Map_GetOrCreateWideId();
   if (AVar1 == 1) {
     local_20 = *param_5;
     local_18 = param_3;
@@ -723,7 +724,7 @@ AK::SoundEngine::LoadBank
       puVar3 = puVar3 + 1;
       puVar4 = puVar4 + 1;
     }
-    AVar1 = Queue_RemoveEntriesById();
+    AVar1 = Wwise::Queue_RemoveEntriesById();
   }
   return AVar1;
 }
@@ -760,7 +761,7 @@ AK::SoundEngine::LoadBank
                        ?LoadBank@SoundEngine@AK@@YA?AW4AKRESULT@@KP6AXKW4AkBankStatus@@JPAX@Z1JAAK@Z
                         */
   uStack_2c = 0x98baa0;
-  local_20 = Id_AllocNextTagged();
+  local_20 = Wwise::Id_AllocNextTagged();
   *param_5 = local_20;
   local_10 = 0;
   local_14 = param_4;
@@ -776,7 +777,7 @@ AK::SoundEngine::LoadBank
     puVar3 = puVar3 + 1;
     puVar4 = puVar4 + 1;
   }
-  AVar1 = Queue_RemoveEntriesById();
+  AVar1 = Wwise::Queue_RemoveEntriesById();
   return AVar1;
 }
 
@@ -812,7 +813,7 @@ AK::SoundEngine::LoadBank
                        ?LoadBank@SoundEngine@AK@@YA?AW4AKRESULT@@PAXKP6AXKW4AkBankStatus@@J0@Z0JAAK@Z
                         */
   uStack_2c = 0x98bb10;
-  local_20 = NextIdWithHighBit();
+  local_20 = Wwise::NextIdWithHighBit();
   *param_6 = local_20;
   local_14 = param_5;
   local_10 = 0;
@@ -828,7 +829,7 @@ AK::SoundEngine::LoadBank
     puVar3 = puVar3 + 1;
     puVar4 = puVar4 + 1;
   }
-  AVar1 = Queue_RemoveEntriesById();
+  AVar1 = Wwise::Queue_RemoveEntriesById();
   return AVar1;
 }
 
@@ -870,7 +871,7 @@ AK::SoundEngine::UnloadBank
   pp_Stack_30 = &local_24;
   pwStack_34 = param_1;
   uStack_38 = 0x98bb94;
-  local_10 = Map_GetOrCreateWideId();
+  local_10 = Wwise::Map_GetOrCreateWideId();
   if (local_10 == 1) {
     local_20[1] = param_2;
     local_c = 0;
@@ -886,7 +887,7 @@ AK::SoundEngine::UnloadBank
       pp_Var2 = pp_Var2 + 1;
       puVar3 = puVar3 + 1;
     }
-    local_10 = Queue_RemoveEntriesById();
+    local_10 = Wwise::Queue_RemoveEntriesById();
   }
   return local_10;
 }
@@ -935,7 +936,7 @@ AK::SoundEngine::UnloadBank
     puVar3 = puVar3 + 1;
     puVar4 = puVar4 + 1;
   }
-  AVar1 = Queue_RemoveEntriesById();
+  AVar1 = Wwise::Queue_RemoveEntriesById();
   return AVar1;
 }
 
@@ -949,18 +950,18 @@ void __cdecl AK::SoundEngine::CancelBankCallbackCookie(void *param_1)
 
 {
                     /* 0x58bc60  2  ?CancelBankCallbackCookie@SoundEngine@AK@@YAXPAX@Z */
-  Pool_ReleaseWithLock(param_1);
+  Wwise::Pool_ReleaseWithLock(param_1);
   return;
 }
 
 
 
-// 0098bd10  Audio_CreateMemoryPools
+// 0098bd10  Wwise::Audio_CreateMemoryPools
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* AI name (high): creates AK memory pools named Default, Lists, AudioLib */
 
-undefined4 Audio_CreateMemoryPools(void)
+undefined4 Wwise::Audio_CreateMemoryPools(void)
 
 {
   ulong uVar1;
@@ -1001,11 +1002,11 @@ undefined4 Audio_CreateMemoryPools(void)
 
 
 
-// 0098bdf0  AudioPools_Destroy
+// 0098bdf0  Wwise::AudioPools_Destroy
 
 /* AI name (high): Destroys three AK memory pools, resets ids */
 
-void AudioPools_Destroy(void)
+void Wwise::AudioPools_Destroy(void)
 
 {
   if (DAT_01106dd4 != -1) {
@@ -1025,12 +1026,12 @@ void AudioPools_Destroy(void)
 
 
 
-// 0098be50  Audio_EnsureInitState
+// 0098be50  Wwise::Audio_EnsureInitState
 
 /* AI guess (low): Audio_EnsureInitState - checks state, allocates pool, returns status code
    AI name (med): Checks state, allocates pools, starts thread */
 
-char Audio_EnsureInitState(undefined4 param_1)
+char Wwise::Audio_EnsureInitState(undefined4 param_1)
 
 {
   int iVar1;
@@ -1061,11 +1062,11 @@ LAB_0098bec3:
 
 
 
-// 0098bfb0  Obj_ZeroFields0x08
+// 0098bfb0  Wwise::Obj_ZeroFields0x08
 
 /* AI name (med): zeroes seven fields starting at +8 */
 
-void Obj_ZeroFields0x08(void)
+void Wwise::Obj_ZeroFields0x08(void)
 
 {
   int in_ECX;
@@ -1082,12 +1083,12 @@ void Obj_ZeroFields0x08(void)
 
 
 
-// 0098c110  Wait_PollUntilNonZero
+// 0098c110  Wwise::Wait_PollUntilNonZero
 
 /* AI guess (low): Wait_PollUntilNonZero - Sleep(0) loop until lookup returns nonzero
    AI name (med): Sleep(0) polling loop until lookup returns nonzero */
 
-void Wait_PollUntilNonZero(int param_1)
+void Wwise::Wait_PollUntilNonZero(int param_1)
 
 {
   int iVar1;
@@ -1129,17 +1130,17 @@ AKRESULT __cdecl AK::SoundEngine::SetRTPCValue(wchar_t *param_1,float param_2,ul
   
                     /* 0x58c170  52  ?SetRTPCValue@SoundEngine@AK@@YA?AW4AKRESULT@@PB_WMK@Z */
   if ((DAT_0195ae2c != 0) && (*(int *)(DAT_0195ae2c + 0x2fc) != 0)) {
-    local_38 = Wrap_StrHashLookup(param_1);
+    local_38 = Wwise::Wrap_StrHashLookup(param_1);
     if (local_38 != -1) {
       local_30 = param_3;
       local_3a = 2;
       local_34 = param_2;
-      AVar1 = Lock_WriteWordAndCall(local_3c,0x10);
+      AVar1 = Wwise::Lock_WriteWordAndCall(local_3c,0x10);
       return AVar1;
     }
   }
-  Cmd_QueueAndSignal(0x44c);
-  Log_PostMonitorWideMsg(L"Unknown RTPC name : ",param_1);
+  Wwise::Cmd_QueueAndSignal(0x44c);
+  Wwise::Log_PostMonitorWideMsg(L"Unknown RTPC name : ",param_1);
   return 0xf;
 }
 
@@ -1164,7 +1165,7 @@ AKRESULT __cdecl AK::SoundEngine::SetState(ulong param_1,ulong param_2)
   local_3a = 3;
   local_38 = param_1;
   local_30 = 0;
-  AVar1 = Lock_WriteWordAndCall(local_3c,0x10);
+  AVar1 = Wwise::Lock_WriteWordAndCall(local_3c,0x10);
   return AVar1;
 }
 
@@ -1200,7 +1201,7 @@ AK::SoundEngine::LoadBank(wchar_t *param_1,long param_2,AkBankStatus *param_3,ul
                     /* 0x58c230  26
                        ?LoadBank@SoundEngine@AK@@YA?AW4AKRESULT@@PB_WJAAW4AkBankStatus@@AAK@Z */
   if (DAT_0195ae3c != 0) {
-    iVar1 = Map_GetOrCreateWideId();
+    iVar1 = Wwise::Map_GetOrCreateWideId();
     if (iVar1 == 1) {
       auStackY_5c[3] = 0x98c260;
       local_30 = CreateEventW((LPSECURITY_ATTRIBUTES)0x0,1,0,(LPCWSTR)0x0);
@@ -1221,7 +1222,7 @@ AK::SoundEngine::LoadBank(wchar_t *param_1,long param_2,AkBankStatus *param_3,ul
           puVar4 = puVar4 + 1;
           puVar5 = puVar5 + 1;
         }
-        AVar2 = Queue_RemoveEntriesById();
+        AVar2 = Wwise::Queue_RemoveEntriesById();
         if (AVar2 != 1) {
           CloseHandle(local_30);
           return AVar2;
@@ -1237,7 +1238,7 @@ AK::SoundEngine::LoadBank(wchar_t *param_1,long param_2,AkBankStatus *param_3,ul
         }
         else {
           AVar2 = 2;
-          Pool_ReleaseWithLock();
+          Wwise::Pool_ReleaseWithLock();
         }
         CloseHandle(local_30);
         return AVar2;
@@ -1279,7 +1280,7 @@ AK::SoundEngine::LoadBank(ulong param_1,long param_2,AkBankStatus *param_3,ulong
   
                     /* 0x58c350  22
                        ?LoadBank@SoundEngine@AK@@YA?AW4AKRESULT@@KJAAW4AkBankStatus@@AAK@Z */
-  uVar1 = Id_AllocNextTagged();
+  uVar1 = Wwise::Id_AllocNextTagged();
   *param_4 = uVar1;
   auStackY_58[3] = 0x98c374;
   local_30 = CreateEventW((LPSECURITY_ATTRIBUTES)0x0,1,0,(LPCWSTR)0x0);
@@ -1302,7 +1303,7 @@ AK::SoundEngine::LoadBank(ulong param_1,long param_2,AkBankStatus *param_3,ulong
     puVar5 = puVar5 + 1;
     puVar6 = puVar6 + 1;
   }
-  AVar2 = Queue_RemoveEntriesById();
+  AVar2 = Wwise::Queue_RemoveEntriesById();
   if (AVar2 != 1) {
     CloseHandle(local_30);
     return AVar2;
@@ -1318,7 +1319,7 @@ AK::SoundEngine::LoadBank(ulong param_1,long param_2,AkBankStatus *param_3,ulong
   }
   else {
     AVar2 = 2;
-    Pool_ReleaseWithLock();
+    Wwise::Pool_ReleaseWithLock();
   }
   CloseHandle(local_30);
   return AVar2;
@@ -1357,7 +1358,7 @@ AK::SoundEngine::LoadBank
   
                     /* 0x58c470  24
                        ?LoadBank@SoundEngine@AK@@YA?AW4AKRESULT@@PAXKJAAW4AkBankStatus@@AAK@Z */
-  uVar1 = NextIdWithHighBit();
+  uVar1 = Wwise::NextIdWithHighBit();
   *param_5 = uVar1;
   auStackY_58[3] = 0x98c494;
   local_30 = CreateEventW((LPSECURITY_ATTRIBUTES)0x0,1,0,(LPCWSTR)0x0);
@@ -1380,7 +1381,7 @@ AK::SoundEngine::LoadBank
     puVar5 = puVar5 + 1;
     puVar6 = puVar6 + 1;
   }
-  AVar2 = Queue_RemoveEntriesById();
+  AVar2 = Wwise::Queue_RemoveEntriesById();
   if (AVar2 != 1) {
     CloseHandle(local_30);
     return AVar2;
@@ -1396,7 +1397,7 @@ AK::SoundEngine::LoadBank
   }
   else {
     AVar2 = 2;
-    Pool_ReleaseWithLock();
+    Wwise::Pool_ReleaseWithLock();
   }
   CloseHandle(local_30);
   return AVar2;
@@ -1451,7 +1452,7 @@ AKRESULT __cdecl AK::SoundEngine::UnloadBank(ulong param_1,AkBankStatus *param_2
       puVar5 = puVar5 + 1;
     }
     local_24 = &local_30;
-    iVar2 = Queue_RemoveEntriesById();
+    iVar2 = Wwise::Queue_RemoveEntriesById();
     if (iVar2 == 1) {
       DVar1 = WaitForSingleObject(local_30,0xffffffff);
       if (DVar1 == 0) {
@@ -1467,7 +1468,7 @@ AKRESULT __cdecl AK::SoundEngine::UnloadBank(ulong param_1,AkBankStatus *param_2
       }
       else {
         AVar4 = 2;
-        Pool_ReleaseWithLock();
+        Wwise::Pool_ReleaseWithLock();
       }
       CloseHandle(local_30);
       return AVar4;
@@ -1500,7 +1501,7 @@ AKRESULT __cdecl AK::SoundEngine::PostMsgMonitor(wchar_t *param_1)
   }
   sVar2 = wcslen(param_1);
   uVar4 = sVar2 + 1 & 0xffff;
-  Wait_PollUntilNonZero(uVar4 * 2 + 10);
+  Wwise::Wait_PollUntilNonZero(uVar4 * 2 + 10);
   if (local_8 != (undefined4 *)0x0) {
     *local_8 = 0x10000;
     local_8[1] = DAT_0195aeec;
@@ -1516,7 +1517,7 @@ AKRESULT __cdecl AK::SoundEngine::PostMsgMonitor(wchar_t *param_1)
       param_1 = (wchar_t *)((int)param_1 + 1);
       puVar5 = (undefined4 *)((int)puVar5 + 1);
     }
-    Buffer_AdvanceAllocPointer(local_8,local_4);
+    Wwise::Buffer_AdvanceAllocPointer(local_8,local_4);
     SetEvent(*(HANDLE *)(iVar1 + 0xc));
   }
   return 1;
@@ -1524,13 +1525,13 @@ AKRESULT __cdecl AK::SoundEngine::PostMsgMonitor(wchar_t *param_1)
 
 
 
-// 0098c740  Obj_InitDefaults0x4C
+// 0098c740  Wwise::Obj_InitDefaults0x4C
 
 /* AI guess (low): Obj_InitDefaults0x4C - Sets vtable and zeroes fields
    AI guess (low): Obj_InitDefaults0x4C - Sets vtable, zeroes fields
    AI name (med): sets vtable and zeroes fields */
 
-void Obj_InitDefaults0x4C(void)
+void Wwise::Obj_InitDefaults0x4C(void)
 
 {
   undefined4 *in_ECX;
@@ -1560,12 +1561,12 @@ void Obj_InitDefaults0x4C(void)
 
 
 
-// 0098c920  Timer_InitFrequency
+// 0098c920  Wwise::Timer_InitFrequency
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* AI name (high): QueryPerformanceFrequency to ms, resets timer fields */
 
-void Timer_InitFrequency(void)
+void Wwise::Timer_InitFrequency(void)
 
 {
   longlong lVar1;
@@ -1602,7 +1603,7 @@ AKRESULT __cdecl AK::SoundEngine::UnloadBank(wchar_t *param_1,AkBankStatus *para
                        ?UnloadBank@SoundEngine@AK@@YA?AW4AKRESULT@@PB_WAAW4AkBankStatus@@PAJ@Z */
   local_4 = 0;
   if (DAT_0195ae3c != 0) {
-    iVar1 = Map_GetOrCreateWideId(param_1,&local_4);
+    iVar1 = Wwise::Map_GetOrCreateWideId(param_1,&local_4);
     if (iVar1 == 1) {
       AVar2 = UnloadBank(local_4,param_2,param_3);
       return AVar2;
@@ -1613,9 +1614,9 @@ AKRESULT __cdecl AK::SoundEngine::UnloadBank(wchar_t *param_1,AkBankStatus *para
 
 
 
-// 0098c9f0  w_InitializeCriticalSection
+// 0098c9f0  Wwise::w_InitializeCriticalSection
 
-void w_InitializeCriticalSection(void)
+void Wwise::w_InitializeCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -1631,11 +1632,11 @@ void w_InitializeCriticalSection(void)
 
 
 
-// 0098ca50  CriticalObj_Dtor
+// 0098ca50  Wwise::CriticalObj_Dtor
 
 /* AI name (med): Deletes critical section, resets vtable, optional free */
 
-void CriticalObj_Dtor(byte param_1)
+void Wwise::CriticalObj_Dtor(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -1650,11 +1651,11 @@ void CriticalObj_Dtor(byte param_1)
 
 
 
-// 0098ca80  HashTable_FindAndRef
+// 0098ca80  Wwise::HashTable_FindAndRef
 
 /* AI name (med): locked hash lookup, bumps match refcount */
 
-PRTL_CRITICAL_SECTION_DEBUG HashTable_FindAndRef(_LIST_ENTRY *param_1)
+PRTL_CRITICAL_SECTION_DEBUG Wwise::HashTable_FindAndRef(_LIST_ENTRY *param_1)
 
 {
   PRTL_CRITICAL_SECTION_DEBUG p_Var1;
@@ -1683,11 +1684,11 @@ LAB_0098caae:
 
 
 
-// 0098cae0  HashTable_FindAndRef
+// 0098cae0  Wwise::HashTable_FindAndRef
 
 /* AI name (med): locked hash lookup, increments refcount */
 
-PRTL_CRITICAL_SECTION_DEBUG HashTable_FindAndRef(_LIST_ENTRY *param_1)
+PRTL_CRITICAL_SECTION_DEBUG Wwise::HashTable_FindAndRef(_LIST_ENTRY *param_1)
 
 {
   PRTL_CRITICAL_SECTION_DEBUG p_Var1;
@@ -1716,11 +1717,11 @@ LAB_0098cb0e:
 
 
 
-// 0098cb40  HashTable_FindAndRef
+// 0098cb40  Wwise::HashTable_FindAndRef
 
 /* AI name (med): Hash bucket lookup, increments reference count */
 
-PRTL_CRITICAL_SECTION_DEBUG HashTable_FindAndRef(_LIST_ENTRY *param_1)
+PRTL_CRITICAL_SECTION_DEBUG Wwise::HashTable_FindAndRef(_LIST_ENTRY *param_1)
 
 {
   PRTL_CRITICAL_SECTION_DEBUG p_Var1;
@@ -1749,12 +1750,12 @@ LAB_0098cb6e:
 
 
 
-// 0098cba0  Hash_LookupLockedRef
+// 0098cba0  Wwise::Hash_LookupLockedRef
 
 /* AI guess (low): Hash_LookupLockedRef - locked hash bucket lookup, increments count
    AI name (med): Locked hash bucket lookup, increments count */
 
-PRTL_CRITICAL_SECTION_DEBUG Hash_LookupLockedRef(_LIST_ENTRY *param_1)
+PRTL_CRITICAL_SECTION_DEBUG Wwise::Hash_LookupLockedRef(_LIST_ENTRY *param_1)
 
 {
   PRTL_CRITICAL_SECTION_DEBUG p_Var1;
@@ -1783,11 +1784,11 @@ LAB_0098cbce:
 
 
 
-// 0098cc00  HashTable_FindAddRef
+// 0098cc00  Wwise::HashTable_FindAddRef
 
 /* AI name (med): Locks table, finds node, increments refcount */
 
-PRTL_CRITICAL_SECTION_DEBUG HashTable_FindAddRef(_LIST_ENTRY *param_1)
+PRTL_CRITICAL_SECTION_DEBUG Wwise::HashTable_FindAddRef(_LIST_ENTRY *param_1)
 
 {
   PRTL_CRITICAL_SECTION_DEBUG p_Var1;
@@ -1816,11 +1817,11 @@ LAB_0098cc2e:
 
 
 
-// 0098cc90  Pool_DrainFreeList
+// 0098cc90  Wwise::Pool_DrainFreeList
 
 /* AI name (med): Drains free list, frees out-of-pool entries */
 
-void Pool_DrainFreeList(void)
+void Wwise::Pool_DrainFreeList(void)
 
 {
   undefined4 *puVar1;
@@ -1868,13 +1869,13 @@ ulong __cdecl AK::SoundEngine::SwitchNameToID(ulong param_1,wchar_t *param_2)
         puVar2 = puVar2 + 2;
       } while (puVar2 != puVar1);
       if (((puVar2 != puVar1) && (puVar2 != (ulong *)0xfffffffc)) &&
-         (uVar3 = Wrap_StrHashLookup(param_2), uVar3 != 0xffffffff)) {
+         (uVar3 = Wwise::Wrap_StrHashLookup(param_2), uVar3 != 0xffffffff)) {
         return uVar3;
       }
     }
   }
-  Cmd_QueueAndSignal(0x44c);
-  Log_PostMonitorWideMsg(L"Unknown switch name : ",param_2);
+  Wwise::Cmd_QueueAndSignal(0x44c);
+  Wwise::Log_PostMonitorWideMsg(L"Unknown switch name : ",param_2);
   return 0xffffffff;
 }
 
@@ -1901,13 +1902,13 @@ ulong __cdecl AK::SoundEngine::StateNameToID(ulong param_1,wchar_t *param_2)
         puVar2 = puVar2 + 2;
       } while (puVar2 != puVar1);
       if (((puVar2 != puVar1) && (puVar2 != (ulong *)0xfffffffc)) &&
-         (uVar3 = Wrap_StrHashLookup(param_2), uVar3 != 0xffffffff)) {
+         (uVar3 = Wwise::Wrap_StrHashLookup(param_2), uVar3 != 0xffffffff)) {
         return uVar3;
       }
     }
   }
-  Cmd_QueueAndSignal(0x44c);
-  Log_PostMonitorWideMsg(L"Unknown state name : ",param_2);
+  Wwise::Cmd_QueueAndSignal(0x44c);
+  Wwise::Log_PostMonitorWideMsg(L"Unknown state name : ",param_2);
   return 0xffffffff;
 }
 
@@ -1951,18 +1952,18 @@ AK::SoundEngine::PostEvent
     local_28 = *(undefined4 *)(param_6 + 8);
     local_24 = *(undefined4 *)(param_6 + 0xc);
   }
-  local_38 = HashTable_FindAndRef(param_1);
+  local_38 = Wwise::HashTable_FindAndRef(param_1);
   if (local_38 == 0) {
-    Cmd_QueueAndSignal(0x44c);
+    Wwise::Cmd_QueueAndSignal(0x44c);
   }
   else {
     DAT_0195aeb8 = DAT_0195aeb8 + 1;
     local_34 = param_2;
     local_20 = DAT_0195aeb8;
-    iVar1 = Lock_WriteWordAndCall(local_3c,0x24);
+    iVar1 = Wwise::Lock_WriteWordAndCall(local_3c,0x24);
     if (iVar1 == 1) {
       if ((DAT_0195ae54 == 0) ||
-         (iVar1 = Sound_QueueEvent(&local_38,param_4,param_5,param_3), iVar1 == 1)) {
+         (iVar1 = Wwise::Sound_QueueEvent(&local_38,param_4,param_5,param_3), iVar1 == 1)) {
         return local_20;
       }
       return 0;
@@ -1992,10 +1993,10 @@ AK::SoundEngine::PostEvent
                        ?PostEvent@SoundEngine@AK@@YAKPB_WKKP6AXKKKKPAX1K@Z1PAUAkCustomParamType@@@Z
                         */
   if (DAT_0195ae3c != 0) {
-    uVar1 = Table_LockedScanStrHash(param_1);
+    uVar1 = Wwise::Table_LockedScanStrHash(param_1);
     if (uVar1 != 0xffffffff) goto LAB_0098cedb;
   }
-  Log_PostMonitorWideMsg(L"Unknown Event name : ",param_1);
+  Wwise::Log_PostMonitorWideMsg(L"Unknown Event name : ",param_1);
   uVar1 = 0xffffffff;
 LAB_0098cedb:
   uVar1 = PostEvent(uVar1,param_2,param_3,param_4,param_5,param_6);
@@ -2004,12 +2005,12 @@ LAB_0098cedb:
 
 
 
-// 0098cef0  Init_CreateSubsystemChain
+// 0098cef0  Wwise::Init_CreateSubsystemChain
 
 /* AI guess (low): Init_CreateSubsystemChain - initializes subsystems in sequence, stores handles
    AI name (med): Initializes subsystems in sequence, stores handles */
 
-char Init_CreateSubsystemChain(undefined4 *param_1)
+char Wwise::Init_CreateSubsystemChain(undefined4 *param_1)
 
 {
   char cVar1;
@@ -2189,11 +2190,11 @@ LAB_0098d1cc:
 
 
 
-// 0098d2e0  Pool_FreeAll
+// 0098d2e0  Wwise::Pool_FreeAll
 
 /* AI name (med): frees all pool blocks and resets counts */
 
-undefined4 Pool_FreeAll(void)
+undefined4 Wwise::Pool_FreeAll(void)
 
 {
   undefined4 *puVar1;
@@ -2230,11 +2231,11 @@ void __cdecl AK::SoundEngine::Term(void)
 {
                     /* 0x58d360  63  ?Term@SoundEngine@AK@@YAXXZ */
   if (DAT_0195ae30 != (undefined4 *)0x0) {
-    Ipc_ShutdownChannel();
+    Wwise::Ipc_ShutdownChannel();
   }
-  Class_ResetLockedState();
+  Wwise::Class_ResetLockedState();
   if (DAT_0195ae30 != (undefined4 *)0x0) {
-    Wrap_ShutdownSevenSubsystems();
+    Wwise::Wrap_ShutdownSevenSubsystems();
     if (DAT_0195ae30 != (undefined4 *)0x0) {
       (**(code **)*DAT_0195ae30)(1);
     }
@@ -2242,7 +2243,7 @@ void __cdecl AK::SoundEngine::Term(void)
     DAT_0195ae30 = (undefined4 *)0x0;
   }
   if (DAT_0195ae3c != (undefined4 *)0x0) {
-    Pool_DestroyAndFree();
+    Wwise::Pool_DestroyAndFree();
     if (DAT_0195ae3c != (undefined4 *)0x0) {
       (**(code **)*DAT_0195ae3c)(1);
     }
@@ -2250,7 +2251,7 @@ void __cdecl AK::SoundEngine::Term(void)
     DAT_0195ae3c = (undefined4 *)0x0;
   }
   if (DAT_0195ae34 != (undefined4 *)0x0) {
-    Obj_ResetAndFreeBuffer();
+    Wwise::Obj_ResetAndFreeBuffer();
     if (DAT_0195ae34 != (undefined4 *)0x0) {
       (**(code **)*DAT_0195ae34)(1);
     }
@@ -2258,7 +2259,7 @@ void __cdecl AK::SoundEngine::Term(void)
     DAT_0195ae34 = (undefined4 *)0x0;
   }
   if (DAT_0195ae44 != (undefined4 *)0x0) {
-    Pool_DestroyAllItems();
+    Wwise::Pool_DestroyAllItems();
     if (DAT_0195ae44 != (undefined4 *)0x0) {
       (**(code **)*DAT_0195ae44)(1);
     }
@@ -2266,7 +2267,7 @@ void __cdecl AK::SoundEngine::Term(void)
     DAT_0195ae44 = (undefined4 *)0x0;
   }
   if (DAT_0195ae40 != (undefined4 *)0x0) {
-    Audio_DestroyPathPools();
+    Wwise::Audio_DestroyPathPools();
     if (DAT_0195ae40 != (undefined4 *)0x0) {
       (**(code **)*DAT_0195ae40)(1);
     }
@@ -2274,7 +2275,7 @@ void __cdecl AK::SoundEngine::Term(void)
     DAT_0195ae40 = (undefined4 *)0x0;
   }
   if (DAT_0195ae38 != (undefined4 *)0x0) {
-    Audio_ResetVoiceSlot();
+    Wwise::Audio_ResetVoiceSlot();
     if (DAT_0195ae38 != (undefined4 *)0x0) {
       (**(code **)*DAT_0195ae38)(1);
     }
@@ -2282,7 +2283,7 @@ void __cdecl AK::SoundEngine::Term(void)
     DAT_0195ae38 = (undefined4 *)0x0;
   }
   if (DAT_0195ae54 != (undefined4 *)0x0) {
-    List_ReleaseAllThenFlush();
+    Wwise::List_ReleaseAllThenFlush();
     if (DAT_0195ae54 != (undefined4 *)0x0) {
       (**(code **)*DAT_0195ae54)(1);
     }
@@ -2290,7 +2291,7 @@ void __cdecl AK::SoundEngine::Term(void)
     DAT_0195ae54 = (undefined4 *)0x0;
   }
   if (DAT_0195ae58 != (undefined4 *)0x0) {
-    Pool_ReleaseBufferLocked();
+    Wwise::Pool_ReleaseBufferLocked();
     if (DAT_0195ae58 != (undefined4 *)0x0) {
       (**(code **)*DAT_0195ae58)(1);
     }
@@ -2298,7 +2299,7 @@ void __cdecl AK::SoundEngine::Term(void)
     DAT_0195ae58 = (undefined4 *)0x0;
   }
   if (DAT_0195ae50 != (undefined4 *)0x0) {
-    Audio_ResetPool();
+    Wwise::Audio_ResetPool();
     if (DAT_0195ae50 != (undefined4 *)0x0) {
       (**(code **)*DAT_0195ae50)(1);
     }
@@ -2306,27 +2307,27 @@ void __cdecl AK::SoundEngine::Term(void)
     DAT_0195ae50 = (undefined4 *)0x0;
   }
   if (DAT_0195ae4c != (undefined4 *)0x0) {
-    Audio_DestroyStreamPools();
+    Wwise::Audio_DestroyStreamPools();
     if (DAT_0195ae4c != (undefined4 *)0x0) {
       (**(code **)*DAT_0195ae4c)(1);
     }
     MemoryMgr::Free(DAT_01106dd0,DAT_0195ae4c);
     DAT_0195ae4c = (undefined4 *)0x0;
   }
-  Pool_DestroyBuffers();
+  Wwise::Pool_DestroyBuffers();
   if (DAT_0195ae2c != 0) {
-    Audio_FreeBuffersAll();
-    Singleton_ReleaseI();
+    Wwise::Audio_FreeBuffersAll();
+    Wwise::Singleton_ReleaseI();
     DAT_0195ae2c = 0;
   }
   if (DAT_0195ae48 != 0) {
-    Audio_ShutdownStreamMgr();
+    Wwise::Audio_ShutdownStreamMgr();
   }
-  Global_FreeAudioBuffer();
+  Wwise::Global_FreeAudioBuffer();
   DAT_0195ae48 = 0;
-  Stub_NoOp_009A7230();
-  Pool_FreeAll();
-  AudioPools_Destroy();
+  Wwise::Stub_NoOp_009A7230();
+  Wwise::Pool_FreeAll();
+  Wwise::AudioPools_Destroy();
   DAT_0195ae7c = 0;
   return;
 }
@@ -2351,9 +2352,9 @@ AKRESULT __cdecl AK::SoundEngine::SetSwitch(wchar_t *param_1,wchar_t *param_2,ul
   
                     /* 0x58d620  56  ?SetSwitch@SoundEngine@AK@@YA?AW4AKRESULT@@PB_W0K@Z */
   if (((DAT_0195ae2c == 0) || (*(int *)(DAT_0195ae2c + 0x308) == 0)) ||
-     (uVar1 = Wrap_StrHashLookup(param_1), uVar1 == 0xffffffff)) {
-    Cmd_QueueAndSignal(0x44c);
-    Log_PostMonitorWideMsg(L"Unknown switch group name : ",param_1);
+     (uVar1 = Wwise::Wrap_StrHashLookup(param_1), uVar1 == 0xffffffff)) {
+    Wwise::Cmd_QueueAndSignal(0x44c);
+    Wwise::Log_PostMonitorWideMsg(L"Unknown switch group name : ",param_1);
     uVar1 = 0xffffffff;
   }
   local_30 = SwitchNameToID(uVar1,param_2);
@@ -2363,7 +2364,7 @@ AKRESULT __cdecl AK::SoundEngine::SetSwitch(wchar_t *param_1,wchar_t *param_2,ul
   local_38 = param_3;
   local_3a = 4;
   local_34 = uVar1;
-  AVar2 = Lock_WriteWordAndCall(local_3c,0x10);
+  AVar2 = Wwise::Lock_WriteWordAndCall(local_3c,0x10);
   return AVar2;
 }
 
@@ -2386,9 +2387,9 @@ AKRESULT __cdecl AK::SoundEngine::SetState(wchar_t *param_1,wchar_t *param_2)
   
                     /* 0x58d6c0  54  ?SetState@SoundEngine@AK@@YA?AW4AKRESULT@@PB_W0@Z */
   if (((DAT_0195ae2c == 0) || (*(int *)(DAT_0195ae2c + 0x304) == 0)) ||
-     (uVar1 = Wrap_StrHashLookup(param_1), uVar1 == 0xffffffff)) {
-    Cmd_QueueAndSignal(0x44c);
-    Log_PostMonitorWideMsg(L"Unknown state group name : ",param_1);
+     (uVar1 = Wwise::Wrap_StrHashLookup(param_1), uVar1 == 0xffffffff)) {
+    Wwise::Cmd_QueueAndSignal(0x44c);
+    Wwise::Log_PostMonitorWideMsg(L"Unknown state group name : ",param_1);
     uVar1 = 0xffffffff;
   }
   local_34 = StateNameToID(uVar1,param_2);
@@ -2398,7 +2399,7 @@ AKRESULT __cdecl AK::SoundEngine::SetState(wchar_t *param_1,wchar_t *param_2)
   local_3a = 3;
   local_30 = 0;
   local_38 = uVar1;
-  AVar2 = Lock_WriteWordAndCall(local_3c,0x10);
+  AVar2 = Wwise::Lock_WriteWordAndCall(local_3c,0x10);
   return AVar2;
 }
 
@@ -2435,10 +2436,10 @@ ulong __cdecl AK::SoundEngine::PostEvent(wchar_t *param_1,ulong param_2,AkCustom
   
                     /* 0x58d780  32  ?PostEvent@SoundEngine@AK@@YAKPB_WKPAUAkCustomParamType@@@Z */
   if (DAT_0195ae3c != 0) {
-    uVar1 = Table_LockedScanStrHash(param_1);
+    uVar1 = Wwise::Table_LockedScanStrHash(param_1);
     if (uVar1 != 0xffffffff) goto LAB_0098d7ab;
   }
-  Log_PostMonitorWideMsg(L"Unknown Event name : ",param_1);
+  Wwise::Log_PostMonitorWideMsg(L"Unknown Event name : ",param_1);
   uVar1 = 0xffffffff;
 LAB_0098d7ab:
   uVar1 = PostEvent(uVar1,param_2,0,
@@ -2460,15 +2461,15 @@ void __cdecl AK::SoundEngine::StopAll(void)
   int *piVar2;
   
                     /* 0x58d7d0  59  ?StopAll@SoundEngine@AK@@YAXXZ */
-  Log_PostMonitorWideMsg(L"Manual request : ",L"Stopping all");
-  piVar1 = (int *)Obj_AllocAndRegisterHashed(0);
-  piVar2 = (int *)Class_CreateObject44(0x1020,0);
-  Id_ResolveStatusCode(piVar2[3]);
+  Wwise::Log_PostMonitorWideMsg(L"Manual request : ",L"Stopping all");
+  piVar1 = (int *)Wwise::Obj_AllocAndRegisterHashed(0);
+  piVar2 = (int *)Wwise::Class_CreateObject44(0x1020,0);
+  Wwise::Id_ResolveStatusCode(piVar2[3]);
   PostEvent(piVar1[3],0xffffffff,0,(_func_void_ulong_ulong_ulong_ulong_void_ptr_void_ptr_ulong *)0x0
             ,(void *)0x0,(AkCustomParamType *)0x0);
   (**(code **)(*piVar1 + 8))();
   (**(code **)(*piVar2 + 8))();
-  Queue_TryPostSignal();
+  Wwise::Queue_TryPostSignal();
   return;
 }
 
@@ -2509,17 +2510,17 @@ AKRESULT __cdecl AK::SoundEngine::Init(AkInitSettings *param_1,AkPlatformInitSet
     }
     AVar5 = 2;
     if (DAT_0195ae7c == '\0') {
-      iVar3 = Audio_CreateMemoryPools();
+      iVar3 = Wwise::Audio_CreateMemoryPools();
       if (iVar3 == 1) {
-        AVar5 = Init_CreateSubsystemChain(param_1);
-        if ((AVar5 == 1) && (AVar5 = Audio_EnsureInitState(param_2), AVar5 == 1)) {
+        AVar5 = Wwise::Init_CreateSubsystemChain(param_1);
+        if ((AVar5 == 1) && (AVar5 = Wwise::Audio_EnsureInitState(param_2), AVar5 == 1)) {
           DAT_0195ae7c = 1;
           return 1;
         }
         Term();
       }
       if (DAT_0195ae7c == '\0') {
-        AudioPools_Destroy();
+        Wwise::AudioPools_Destroy();
       }
     }
     return AVar5;
@@ -2529,11 +2530,11 @@ AKRESULT __cdecl AK::SoundEngine::Init(AkInitSettings *param_1,AkPlatformInitSet
 
 
 
-// 0098da30  Str_WideToAnsiCopy
+// 0098da30  Wwise::Str_WideToAnsiCopy
 
 /* AI name (high): WideCharToMultiByte copy with length clamp */
 
-void Str_WideToAnsiCopy(wchar_t *param_1,uint param_2,LPSTR param_3)
+void Wwise::Str_WideToAnsiCopy(wchar_t *param_1,uint param_2,LPSTR param_3)
 
 {
   size_t sVar1;
@@ -2553,11 +2554,11 @@ void Str_WideToAnsiCopy(wchar_t *param_1,uint param_2,LPSTR param_3)
 
 
 
-// 0098da80  Chunk_GetSizeByType
+// 0098da80  Wwise::Chunk_GetSizeByType
 
 /* AI name (med): Maps chunk type to byte size */
 
-int Chunk_GetSizeByType(int *param_1)
+int Wwise::Chunk_GetSizeByType(int *param_1)
 
 {
   int iVar1;
@@ -2633,9 +2634,9 @@ int Chunk_GetSizeByType(int *param_1)
 
 
 
-// 0098dbc0  w_InitializeCriticalSection
+// 0098dbc0  Wwise::w_InitializeCriticalSection
 
-void w_InitializeCriticalSection(void)
+void Wwise::w_InitializeCriticalSection(void)
 
 {
   int in_ECX;
@@ -2648,9 +2649,9 @@ void w_InitializeCriticalSection(void)
 
 
 
-// 0098dbf0  w_DeleteCriticalSection
+// 0098dbf0  Wwise::w_DeleteCriticalSection
 
-void w_DeleteCriticalSection(void)
+void Wwise::w_DeleteCriticalSection(void)
 
 {
   int in_ECX;
@@ -2662,11 +2663,11 @@ void w_DeleteCriticalSection(void)
 
 
 
-// 0098dc70  Global_FreeAudioBuffer
+// 0098dc70  Wwise::Global_FreeAudioBuffer
 
 /* AI name (med): Frees global AK memory block and nulls it */
 
-void Global_FreeAudioBuffer(void)
+void Wwise::Global_FreeAudioBuffer(void)
 
 {
   if (DAT_0195aee0 != (void *)0x0) {
@@ -2679,12 +2680,12 @@ void Global_FreeAudioBuffer(void)
 
 
 
-// 0098dcb0  Audio_LogMemoryPools
+// 0098dcb0  Wwise::Audio_LogMemoryPools
 
 /* WARNING: Function: __alloca_probe replaced with injection: alloca_probe */
 /* AI name (high): AK MemoryMgr pool names enumerated and reported */
 
-void Audio_LogMemoryPools(undefined4 *param_1)
+void Wwise::Audio_LogMemoryPools(undefined4 *param_1)
 
 {
   uint uVar1;
@@ -2725,11 +2726,11 @@ void Audio_LogMemoryPools(undefined4 *param_1)
 
 
 
-// 0098dd50  Audio_EnumerateStreams
+// 0098dd50  Wwise::Audio_EnumerateStreams
 
 /* AI name (high): AK::IAkStreamMgr enumeration */
 
-void Audio_EnumerateStreams(undefined4 *param_1)
+void Wwise::Audio_EnumerateStreams(undefined4 *param_1)
 
 {
   int *piVar1;
@@ -2758,11 +2759,11 @@ void Audio_EnumerateStreams(undefined4 *param_1)
 
 
 
-// 0098dde0  Audio_EnumStreamDevices
+// 0098dde0  Wwise::Audio_EnumStreamDevices
 
 /* AI name (med): Enumerates stream manager devices via virtual calls */
 
-void Audio_EnumStreamDevices(void)
+void Wwise::Audio_EnumStreamDevices(void)
 
 {
   int *piVar1;
@@ -2809,11 +2810,11 @@ void Audio_EnumStreamDevices(void)
 
 
 
-// 0098df10  Log_PostMonitorWideMsg
+// 0098df10  Wwise::Log_PostMonitorWideMsg
 
 /* AI name (high): joins two wide strings and posts sound monitor message */
 
-void Log_PostMonitorWideMsg(wchar_t *param_1,wchar_t *param_2)
+void Wwise::Log_PostMonitorWideMsg(wchar_t *param_1,wchar_t *param_2)
 
 {
   size_t sVar1;
@@ -2835,12 +2836,12 @@ void Log_PostMonitorWideMsg(wchar_t *param_1,wchar_t *param_2)
 
 
 
-// 0098df90  Thunk_CopyStringToPacket
+// 0098df90  Wwise::Thunk_CopyStringToPacket
 
 /* AI guess (low): Thunk_Unk_00993770 - Single forwarding call to another function
    AI name (med): Forwards to string-to-packet copy helper */
 
-void Thunk_CopyStringToPacket(undefined4 param_1,undefined4 param_2)
+void Wwise::Thunk_CopyStringToPacket(undefined4 param_1,undefined4 param_2)
 
 {
   AK_CopyStringToPacket(param_1,param_2);
@@ -2849,11 +2850,11 @@ void Thunk_CopyStringToPacket(undefined4 param_1,undefined4 param_2)
 
 
 
-// 0098e0d0  AK_AllocWithInit
+// 0098e0d0  Wwise::AK_AllocWithInit
 
 /* AI name (med): Allocates via AK MemoryMgr::Malloc */
 
-undefined4 AK_AllocWithInit(int param_1,undefined4 param_2,long param_3)
+undefined4 Wwise::AK_AllocWithInit(int param_1,undefined4 param_2,long param_3)
 
 {
   int *piVar1;
@@ -2900,11 +2901,11 @@ undefined4 AK_AllocWithInit(int param_1,undefined4 param_2,long param_3)
 
 
 
-// 0098e3a0  Queue_ReadHeadIndexLocked
+// 0098e3a0  Wwise::Queue_ReadHeadIndexLocked
 
 /* AI name (med): critical section guarded read of head index */
 
-int Queue_ReadHeadIndexLocked(void)
+int Wwise::Queue_ReadHeadIndexLocked(void)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -2925,12 +2926,12 @@ int Queue_ReadHeadIndexLocked(void)
 
 
 
-// 0098e440  Registry_EnumerateAndDispatch
+// 0098e440  Wwise::Registry_EnumerateAndDispatch
 
 /* WARNING: Function: __alloca_probe replaced with injection: alloca_probe */
 /* AI name (med): Walks callback table dispatching named entries */
 
-void Registry_EnumerateAndDispatch(undefined4 *param_1)
+void Wwise::Registry_EnumerateAndDispatch(undefined4 *param_1)
 
 {
   char cVar1;
@@ -2985,11 +2986,11 @@ void Registry_EnumerateAndDispatch(undefined4 *param_1)
 
 
 
-// 0098e540  Scene_ForEachQueuedCall
+// 0098e540  Wwise::Scene_ForEachQueuedCall
 
 /* AI name (med): locks section, invokes callback per queued entry */
 
-void Scene_ForEachQueuedCall(undefined4 *param_1)
+void Wwise::Scene_ForEachQueuedCall(undefined4 *param_1)
 
 {
   int iVar1;
@@ -3033,7 +3034,7 @@ void Scene_ForEachQueuedCall(undefined4 *param_1)
 
 
 
-// 0098e630  Pool_FlushEntriesWithCallbacks
+// 0098e630  Wwise::Pool_FlushEntriesWithCallbacks
 
 /* WARNING: Function: __alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Unable to track spacebase fully for stack */
@@ -3041,7 +3042,7 @@ void Scene_ForEachQueuedCall(undefined4 *param_1)
    callbacks
    AI name (med): Locks two sections, copies entries, invokes callbacks */
 
-undefined1 Pool_FlushEntriesWithCallbacks(void)
+undefined1 Wwise::Pool_FlushEntriesWithCallbacks(void)
 
 {
   int iVar1;
@@ -3122,11 +3123,11 @@ LAB_0098e710:
 
 
 
-// 0098e730  Thread_MonitorLoop
+// 0098e730  Wwise::Thread_MonitorLoop
 
 /* AI name (high): WaitForMultipleObjects loop */
 
-void Thread_MonitorLoop(int param_1)
+void Wwise::Thread_MonitorLoop(int param_1)
 
 {
   char cVar1;
@@ -3150,11 +3151,11 @@ void Thread_MonitorLoop(int param_1)
 
 
 
-// 0098e790  Cmd_QueueAndSignal
+// 0098e790  Wwise::Cmd_QueueAndSignal
 
 /* AI name (med): allocates command record, queues it, signals event */
 
-void Cmd_QueueAndSignal(undefined4 param_1)
+void Wwise::Cmd_QueueAndSignal(undefined4 param_1)
 
 {
   int iVar1;
@@ -3175,11 +3176,11 @@ void Cmd_QueueAndSignal(undefined4 param_1)
 
 
 
-// 0098e7f0  Ipc_PostIntMessage
+// 0098e7f0  Wwise::Ipc_PostIntMessage
 
 /* AI name (high): Queues int message and signals event */
 
-void Ipc_PostIntMessage(undefined4 param_1,undefined4 param_2)
+void Wwise::Ipc_PostIntMessage(undefined4 param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -3201,11 +3202,11 @@ void Ipc_PostIntMessage(undefined4 param_1,undefined4 param_2)
 
 
 
-// 0098e850  Event_AllocQueueAndSignal
+// 0098e850  Wwise::Event_AllocQueueAndSignal
 
 /* AI name (med): Allocates 0x50 event record, queues it, signals event handle */
 
-void Event_AllocQueueAndSignal
+void Wwise::Event_AllocQueueAndSignal
                (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
                undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8)
 
@@ -3247,11 +3248,12 @@ void Event_AllocQueueAndSignal
 
 
 
-// 0098e8f0  Event_PostWideString
+// 0098e8f0  Wwise::Event_PostWideString
 
 /* AI name (med): Allocates event node with wide string, signals event */
 
-void Event_PostWideString(undefined4 param_1,undefined4 param_2,undefined4 param_3,wchar_t *param_4)
+void Wwise::Event_PostWideString
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,wchar_t *param_4)
 
 {
   int iVar1;
@@ -3288,11 +3290,11 @@ void Event_PostWideString(undefined4 param_1,undefined4 param_2,undefined4 param
 
 
 
-// 0098e990  Msg_QueueAndSignal
+// 0098e990  Wwise::Msg_QueueAndSignal
 
 /* AI name (med): allocates message, queues, sets event */
 
-void Msg_QueueAndSignal(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Wwise::Msg_QueueAndSignal(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -3315,11 +3317,11 @@ void Msg_QueueAndSignal(undefined4 param_1,undefined4 param_2,undefined4 param_3
 
 
 
-// 0098e9f0  Cmd_QueueAndSignal2
+// 0098e9f0  Wwise::Cmd_QueueAndSignal2
 
 /* AI name (med): queues command with three parameters, signals event */
 
-void Cmd_QueueAndSignal2(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Wwise::Cmd_QueueAndSignal2(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -3342,11 +3344,11 @@ void Cmd_QueueAndSignal2(undefined4 param_1,undefined4 param_2,undefined4 param_
 
 
 
-// 0098ea50  Event_PostMessageWithPayload
+// 0098ea50  Wwise::Event_PostMessageWithPayload
 
 /* AI name (med): builds message with string payload, signals event */
 
-void Event_PostMessageWithPayload(char param_1,undefined4 param_2,int param_3)
+void Wwise::Event_PostMessageWithPayload(char param_1,undefined4 param_2,int param_3)
 
 {
   char cVar1;
@@ -3404,11 +3406,11 @@ void Event_PostMessageWithPayload(char param_1,undefined4 param_2,int param_3)
 
 
 
-// 0098eb20  Msg_PostEvent4
+// 0098eb20  Wwise::Msg_PostEvent4
 
 /* AI name (med): Allocates message type 4, queues it, signals event */
 
-void Msg_PostEvent4(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Wwise::Msg_PostEvent4(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -3431,13 +3433,14 @@ void Msg_PostEvent4(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 0098eb80  Msg_PostEventSeven
+// 0098eb80  Wwise::Msg_PostEventSeven
 
 /* AI guess (low): Msg_PostEventSeven - Allocates message with seven args, queues, signals; body cut
    AI name (med): Allocates seven-arg message, queues, signals event */
 
-void Msg_PostEventSeven(undefined4 param_1,uint param_2,undefined4 param_3,undefined4 param_4,
-                       undefined4 param_5,undefined4 param_6,undefined4 param_7)
+void Wwise::Msg_PostEventSeven
+               (undefined4 param_1,uint param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6,undefined4 param_7)
 
 {
   int iVar1;
@@ -3466,12 +3469,13 @@ void Msg_PostEventSeven(undefined4 param_1,uint param_2,undefined4 param_3,undef
 
 
 
-// 0098ec10  Msg_PostWithEvent
+// 0098ec10  Wwise::Msg_PostWithEvent
 
 /* AI name (med): allocates 0xf8 message, fills fields, signals event */
 
-void Msg_PostWithEvent(undefined4 param_1,uint param_2,undefined4 param_3,undefined4 param_4,
-                      undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8)
+void Wwise::Msg_PostWithEvent
+               (undefined4 param_1,uint param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8)
 
 {
   int iVar1;
@@ -3501,11 +3505,11 @@ void Msg_PostWithEvent(undefined4 param_1,uint param_2,undefined4 param_3,undefi
 
 
 
-// 0098eca0  Queue_PostEventMessage
+// 0098eca0  Wwise::Queue_PostEventMessage
 
 /* AI name (med): Allocates 0xF8 message, enqueues, signals event */
 
-void Queue_PostEventMessage
+void Wwise::Queue_PostEventMessage
                (undefined4 param_1,uint param_2,undefined4 param_3,undefined4 param_4,
                undefined4 param_5,undefined4 param_6,undefined4 param_7)
 
@@ -3536,11 +3540,11 @@ void Queue_PostEventMessage
 
 
 
-// 0098ed30  Thread_PostMessage
+// 0098ed30  Wwise::Thread_PostMessage
 
 /* AI name (high): allocates message, SetEvent */
 
-void Thread_PostMessage(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Wwise::Thread_PostMessage(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -3563,12 +3567,12 @@ void Thread_PostMessage(undefined4 param_1,undefined4 param_2,undefined4 param_3
 
 
 
-// 0098ed90  Cmd_QueueAndSignal3
+// 0098ed90  Wwise::Cmd_QueueAndSignal3
 
 /* AI name (med): queues command with four parameters, signals event */
 
-void Cmd_QueueAndSignal3(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4
-                        )
+void Wwise::Cmd_QueueAndSignal3
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   int iVar1;
@@ -3591,11 +3595,11 @@ void Cmd_QueueAndSignal3(undefined4 param_1,undefined4 param_2,undefined4 param_
 
 
 
-// 0098edf0  Event_QueueAndSignal
+// 0098edf0  Wwise::Event_QueueAndSignal
 
 /* AI name (high): allocates 0xf8 event, fills fields, SetEvent on thread */
 
-void Event_QueueAndSignal
+void Wwise::Event_QueueAndSignal
                (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
                undefined4 param_5,undefined4 param_6)
 
@@ -3623,11 +3627,11 @@ void Event_QueueAndSignal
 
 
 
-// 0098ee70  Msg_PostEventToQueue
+// 0098ee70  Wwise::Msg_PostEventToQueue
 
 /* AI name (med): allocates 0xf8 message, fills, signals event */
 
-void Msg_PostEventToQueue
+void Wwise::Msg_PostEventToQueue
                (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
                undefined4 param_5,undefined4 param_6)
 
@@ -3655,11 +3659,11 @@ void Msg_PostEventToQueue
 
 
 
-// 0098eef0  Ipc_PostStringMessage
+// 0098eef0  Wwise::Ipc_PostStringMessage
 
 /* AI name (high): Queues wide string message and signals event */
 
-void Ipc_PostStringMessage(undefined4 param_1,wchar_t *param_2)
+void Wwise::Ipc_PostStringMessage(undefined4 param_1,wchar_t *param_2)
 
 {
   int iVar1;
@@ -3699,11 +3703,11 @@ void Ipc_PostStringMessage(undefined4 param_1,wchar_t *param_2)
 
 
 
-// 0098ef90  Audio_QueueEventMessage
+// 0098ef90  Wwise::Audio_QueueEventMessage
 
 /* AI name (med): builds event message with string payload, signals event */
 
-void Audio_QueueEventMessage
+void Wwise::Audio_QueueEventMessage
                (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
                undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8)
 
@@ -3765,11 +3769,11 @@ void Audio_QueueEventMessage
 
 
 
-// 0098f070  Alloc_AkMemMalloc
+// 0098f070  Wwise::Alloc_AkMemMalloc
 
 /* AI name (med): Allocates through AK memory manager */
 
-undefined4 Alloc_AkMemMalloc(void)
+undefined4 Wwise::Alloc_AkMemMalloc(void)
 
 {
   undefined4 *puVar1;
@@ -3789,11 +3793,11 @@ undefined4 Alloc_AkMemMalloc(void)
 
 
 
-// 0098f110  Obj_InitCritSecs
+// 0098f110  Wwise::Obj_InitCritSecs
 
 /* AI name (med): sets vtables, initializes critical sections */
 
-void Obj_InitCritSecs(void)
+void Wwise::Obj_InitCritSecs(void)
 
 {
   undefined4 *in_ECX;
@@ -3819,11 +3823,11 @@ void Obj_InitCritSecs(void)
 
 
 
-// 0098f190  Global_GetOrCreateObj
+// 0098f190  Wwise::Global_GetOrCreateObj
 
 /* AI name (med): lazily creates global object */
 
-void Global_GetOrCreateObj(void)
+void Wwise::Global_GetOrCreateObj(void)
 
 {
   int iVar1;
@@ -3841,11 +3845,11 @@ void Global_GetOrCreateObj(void)
 
 
 
-// 0098f1d0  Thread_InitMonitor
+// 0098f1d0  Wwise::Thread_InitMonitor
 
 /* AI name (high): CreatePool, CreateEventW, CreateThread */
 
-char Thread_InitMonitor(void)
+char Wwise::Thread_InitMonitor(void)
 
 {
   HANDLE pvVar1;
@@ -3898,11 +3902,11 @@ char Thread_InitMonitor(void)
 
 
 
-// 0098f330  Pool_AllocNode
+// 0098f330  Wwise::Pool_AllocNode
 
 /* AI name (med): Pops free node or allocates from memory manager */
 
-int Pool_AllocNode(void)
+int Wwise::Pool_AllocNode(void)
 
 {
   undefined4 *puVar1;
@@ -3936,11 +3940,11 @@ LAB_0098f35c:
 
 
 
-// 0098f3c0  Map_FindOrInsertKey
+// 0098f3c0  Wwise::Map_FindOrInsertKey
 
 /* AI name (med): Finds key in list or inserts new pair */
 
-int * Map_FindOrInsertKey(int param_1,int param_2)
+int * Wwise::Map_FindOrInsertKey(int param_1,int param_2)
 
 {
   undefined4 *puVar1;
@@ -3973,11 +3977,11 @@ LAB_0098f3dd:
 
 
 
-// 0098f410  Pool_RemoveAndFreeNode
+// 0098f410  Wwise::Pool_RemoveAndFreeNode
 
 /* AI name (med): unlinks matching node, frees or returns it to free list */
 
-void Pool_RemoveAndFreeNode(int param_1)
+void Wwise::Pool_RemoveAndFreeNode(int param_1)
 
 {
   int *piVar1;
@@ -4020,11 +4024,11 @@ void Pool_RemoveAndFreeNode(int param_1)
 
 
 
-// 0098f490  Pool_ReleaseFreeList
+// 0098f490  Wwise::Pool_ReleaseFreeList
 
 /* AI name (med): frees pooled nodes or returns them to free list */
 
-void Pool_ReleaseFreeList(void)
+void Wwise::Pool_ReleaseFreeList(void)
 
 {
   undefined4 *puVar1;
@@ -4050,11 +4054,11 @@ void Pool_ReleaseFreeList(void)
 
 
 
-// 0098f600  Stream_UpdateFlagsAndNotify
+// 0098f600  Wwise::Stream_UpdateFlagsAndNotify
 
 /* AI name (med): recomputes flags under lock, notifies stream manager */
 
-void Stream_UpdateFlagsAndNotify(undefined4 param_1)
+void Wwise::Stream_UpdateFlagsAndNotify(undefined4 param_1)
 
 {
   undefined4 *puVar1;
@@ -4080,11 +4084,11 @@ void Stream_UpdateFlagsAndNotify(undefined4 param_1)
 
 
 
-// 0098f680  MemPool_Destroy
+// 0098f680  Wwise::MemPool_Destroy
 
 /* AI name (med): Frees pool chunks and list nodes through memory manager */
 
-undefined4 MemPool_Destroy(void)
+undefined4 Wwise::MemPool_Destroy(void)
 
 {
   undefined4 *puVar1;
@@ -4112,11 +4116,11 @@ undefined4 MemPool_Destroy(void)
 
 
 
-// 0098f6f0  Audio_ShutdownStreamMgr
+// 0098f6f0  Wwise::Audio_ShutdownStreamMgr
 
 /* AI name (high): signals event, closes handles, destroys AK pools */
 
-void Audio_ShutdownStreamMgr(void)
+void Wwise::Audio_ShutdownStreamMgr(void)
 
 {
   int iVar1;
@@ -4148,11 +4152,11 @@ void Audio_ShutdownStreamMgr(void)
 
 
 
-// 0098f7b0  Dtor_DeleteFourCriticalSections
+// 0098f7b0  Wwise::Dtor_DeleteFourCriticalSections
 
 /* AI name (high): Deletes four critical sections and resets vtables */
 
-void Dtor_DeleteFourCriticalSections(void)
+void Wwise::Dtor_DeleteFourCriticalSections(void)
 
 {
   undefined4 *in_ECX;
@@ -4170,11 +4174,11 @@ void Dtor_DeleteFourCriticalSections(void)
 
 
 
-// 0098f800  Sync_DestroyAndFree
+// 0098f800  Wwise::Sync_DestroyAndFree
 
 /* AI name (med): DeleteCriticalSection then helper cleanup */
 
-void Sync_DestroyAndFree(byte param_1)
+void Wwise::Sync_DestroyAndFree(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -4195,11 +4199,11 @@ void Sync_DestroyAndFree(byte param_1)
 
 
 
-// 0098fa00  Class_ReleaseRefAndFree
+// 0098fa00  Wwise::Class_ReleaseRefAndFree
 
 /* AI name (med): decrements refcount, destroys and frees at zero */
 
-void Class_ReleaseRefAndFree(void)
+void Wwise::Class_ReleaseRefAndFree(void)
 
 {
   int iVar1;
@@ -4216,9 +4220,9 @@ void Class_ReleaseRefAndFree(void)
 
 
 
-// 0098fa40  w_QueryPerformanceCounter
+// 0098fa40  Wwise::w_QueryPerformanceCounter
 
-void w_QueryPerformanceCounter(void)
+void Wwise::w_QueryPerformanceCounter(void)
 
 {
   uint *puVar1;
@@ -4241,11 +4245,11 @@ void w_QueryPerformanceCounter(void)
 
 
 
-// 0098fa70  Queue_TryPostSignal
+// 0098fa70  Wwise::Queue_TryPostSignal
 
 /* AI name (med): Under lock checks queue, sets event if data */
 
-undefined4 Queue_TryPostSignal(void)
+undefined4 Wwise::Queue_TryPostSignal(void)
 
 {
   bool bVar1;
@@ -4275,12 +4279,12 @@ undefined4 Queue_TryPostSignal(void)
 
 
 
-// 0098faf0  Lock_WriteWordAndCall
+// 0098faf0  Wwise::Lock_WriteWordAndCall
 
 /* AI guess (low): Lock_WriteWordAndCall - locks, calls FUN_00992b20, unlocks
    AI name (med): Locks, calls helper, appends chunk, unlocks */
 
-undefined4 Lock_WriteWordAndCall(undefined2 *param_1,undefined4 param_2)
+undefined4 Wwise::Lock_WriteWordAndCall(undefined2 *param_1,undefined4 param_2)
 
 {
   undefined4 uVar1;
@@ -4295,12 +4299,12 @@ undefined4 Lock_WriteWordAndCall(undefined2 *param_1,undefined4 param_2)
 
 
 
-// 0098fb60  Locked_UpdateBridge
+// 0098fb60  Wwise::Locked_UpdateBridge
 
 /* AI guess (low): Locked_UpdateBridge - Locked update calling three helpers
    AI name (med): Locked update calling registry unregister */
 
-void Locked_UpdateBridge(void)
+void Wwise::Locked_UpdateBridge(void)
 
 {
   ushort uVar1;
@@ -4340,11 +4344,11 @@ void Locked_UpdateBridge(void)
 
 
 
-// 0098fbf0  Ipc_ShutdownChannel
+// 0098fbf0  Wwise::Ipc_ShutdownChannel
 
 /* AI name (high): Signals event, waits, closes event handles */
 
-void Ipc_ShutdownChannel(void)
+void Wwise::Ipc_ShutdownChannel(void)
 
 {
   int in_ECX;
@@ -4364,11 +4368,11 @@ void Ipc_ShutdownChannel(void)
 
 
 
-// 0098fc70  Obj_ReleaseVtableAndFree
+// 0098fc70  Wwise::Obj_ReleaseVtableAndFree
 
 /* AI name (med): resets vtable and releases owned object */
 
-void Obj_ReleaseVtableAndFree(void)
+void Wwise::Obj_ReleaseVtableAndFree(void)
 
 {
   undefined4 *puVar1;
@@ -4389,13 +4393,13 @@ void Obj_ReleaseVtableAndFree(void)
 
 
 
-// 0098fcc0  Query_GetSubobjectIdOrNeg1
+// 0098fcc0  Wwise::Query_GetSubobjectIdOrNeg1
 
 /* AI guess (low): Query_GetSubobjectId - returns id from subobject or -1
    AI guess (low): Query_GetSubobjectIdOrNeg1 - Returns id from subobject or -1
    AI name (med): returns id from subobject or -1 */
 
-undefined4 Query_GetSubobjectIdOrNeg1(void)
+undefined4 Wwise::Query_GetSubobjectIdOrNeg1(void)
 
 {
   int in_ECX;
@@ -4408,11 +4412,11 @@ undefined4 Query_GetSubobjectIdOrNeg1(void)
 
 
 
-// 0098fd90  Pool_InitFixedNodes
+// 0098fd90  Wwise::Pool_InitFixedNodes
 
 /* AI name (med): allocates node array and links free nodes */
 
-undefined4 Pool_InitFixedNodes(int param_1,undefined4 param_2,long param_3)
+undefined4 Wwise::Pool_InitFixedNodes(int param_1,undefined4 param_2,long param_3)
 
 {
   int *piVar1;
@@ -4459,12 +4463,12 @@ undefined4 Pool_InitFixedNodes(int param_1,undefined4 param_2,long param_3)
 
 
 
-// 0098ffe0  Obj_ResetCountersAndRetry
+// 0098ffe0  Wwise::Obj_ResetCountersAndRetry
 
 /* AI guess (low): Obj_ResetCountersAndRetry - Zeroes counters, calls helper, retries once
    AI name (med): zeroes counters, calls pool init, retries once */
 
-void Obj_ResetCountersAndRetry(void)
+void Wwise::Obj_ResetCountersAndRetry(void)
 
 {
   int iVar1;
@@ -4484,11 +4488,11 @@ void Obj_ResetCountersAndRetry(void)
 
 
 
-// 00990030  AudioEvent_Destroy
+// 00990030  Wwise::AudioEvent_Destroy
 
 /* AI name (med): Stops audio event, frees via memory manager */
 
-void AudioEvent_Destroy(void *param_1)
+void Wwise::AudioEvent_Destroy(void *param_1)
 
 {
   undefined4 uVar1;
@@ -4515,12 +4519,12 @@ void AudioEvent_Destroy(void *param_1)
 
 
 
-// 009900c0  Audio_PostEventWithParams
+// 009900c0  Wwise::Audio_PostEventWithParams
 
 /* AI guess (low): Audio_PostEventWithParams - Builds nine-dword parameter block, posts event
    AI name (med): Builds nine-dword parameter block, posts event */
 
-void Audio_PostEventWithParams(int param_1)
+void Wwise::Audio_PostEventWithParams(int param_1)
 
 {
   undefined4 uVar1;
@@ -4560,11 +4564,11 @@ void Audio_PostEventWithParams(int param_1)
 
 
 
-// 00990150  Event_DispatchWithArgs
+// 00990150  Wwise::Event_DispatchWithArgs
 
 /* AI name (med): builds argument block and dispatches event */
 
-void Event_DispatchWithArgs(int param_1,int param_2,char param_3)
+void Wwise::Event_DispatchWithArgs(int param_1,int param_2,char param_3)
 
 {
   char cVar1;
@@ -4644,11 +4648,11 @@ LAB_0099020b:
 
 
 
-// 00990270  List_FindByKey
+// 00990270  Wwise::List_FindByKey
 
 /* AI name (med): Searches two lists for entry with key */
 
-undefined4 List_FindByKey(int param_1)
+undefined4 Wwise::List_FindByKey(int param_1)
 
 {
   undefined4 *puVar1;
@@ -4672,11 +4676,11 @@ LAB_009902a9:
 
 
 
-// 009902b0  List_ProcessByClass0x5011
+// 009902b0  Wwise::List_ProcessByClass0x5011
 
 /* AI name (med): Iterates two lists, calls handler for type 0x5011 */
 
-void List_ProcessByClass0x5011(undefined4 param_1)
+void Wwise::List_ProcessByClass0x5011(undefined4 param_1)
 
 {
   undefined4 *puVar1;
@@ -4699,13 +4703,13 @@ void List_ProcessByClass0x5011(undefined4 param_1)
 
 
 
-// 00990310  Obj_InitWithRefParam
+// 00990310  Wwise::Obj_InitWithRefParam
 
 /* AI guess (low): Obj_InitWithRefParam - Sets vtables, stores parameter and bumps refcount
    AI guess (low): Obj_InitWithRefParam - Sets vtables, stores parameter, bumps refcount
    AI name (med): sets vtables, stores parameter, bumps refcount */
 
-void Obj_InitWithRefParam(int param_1)
+void Wwise::Obj_InitWithRefParam(int param_1)
 
 {
   undefined4 *in_ECX;
@@ -4722,13 +4726,13 @@ void Obj_InitWithRefParam(int param_1)
 
 
 
-// 00990340  Wrap_ReleaseVtableAndFree
+// 00990340  Wwise::Wrap_ReleaseVtableAndFree
 
 /* AI guess (low): Wrap_98fc70 - Forwards to FUN_0098fc70
    AI guess (low): Wrap_ReleaseVtableAndFree - Forwards to 0098fc70 release
    AI name (med): forwards to vtable release helper */
 
-void Wrap_ReleaseVtableAndFree(byte param_1)
+void Wwise::Wrap_ReleaseVtableAndFree(byte param_1)
 
 {
   Obj_ReleaseVtableAndFree();
@@ -4740,11 +4744,11 @@ void Wrap_ReleaseVtableAndFree(byte param_1)
 
 
 
-// 00990360  AkPool_AllocNode
+// 00990360  Wwise::AkPool_AllocNode
 
 /* AI name (med): AK pool allocation pushed onto node list */
 
-undefined4 AkPool_AllocNode(void)
+undefined4 Wwise::AkPool_AllocNode(void)
 
 {
   undefined4 *puVar1;
@@ -4764,9 +4768,9 @@ undefined4 AkPool_AllocNode(void)
 
 
 
-// 00990430  w_DeleteCriticalSection
+// 00990430  Wwise::w_DeleteCriticalSection
 
-void w_DeleteCriticalSection(void)
+void Wwise::w_DeleteCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -4779,11 +4783,11 @@ void w_DeleteCriticalSection(void)
 
 
 
-// 009904c0  FreeList_Insert
+// 009904c0  Wwise::FreeList_Insert
 
 /* AI name (med): pool insert with Malloc fallback */
 
-undefined4 FreeList_Insert(uint param_1,undefined4 *param_2)
+undefined4 Wwise::FreeList_Insert(uint param_1,undefined4 *param_2)
 
 {
   undefined4 *puVar1;
@@ -4842,11 +4846,11 @@ LAB_009904f4:
 
 
 
-// 009905c0  Stub_Noop_J
+// 009905c0  Wwise::Stub_Noop_J
 
 /* AI name (high): Empty function body */
 
-void Stub_Noop_J(void)
+void Wwise::Stub_Noop_J(void)
 
 {
   int *piVar1;
@@ -4866,11 +4870,11 @@ void Stub_Noop_J(void)
 
 
 
-// 009905f0  Sound_RemoveAndFreeNode
+// 009905f0  Wwise::Sound_RemoveAndFreeNode
 
 /* AI name (med): Unlinks Wwise node and frees its memory */
 
-void Sound_RemoveAndFreeNode(undefined4 param_1,int *param_2,int *param_3,int *param_4)
+void Wwise::Sound_RemoveAndFreeNode(undefined4 param_1,int *param_2,int *param_3,int *param_4)
 
 {
   int iVar1;
@@ -4899,11 +4903,11 @@ void Sound_RemoveAndFreeNode(undefined4 param_1,int *param_2,int *param_3,int *p
 
 
 
-// 00990660  Obj_InitWithCriticalSection
+// 00990660  Wwise::Obj_InitWithCriticalSection
 
 /* AI name (med): InitializeCriticalSection and zeroes state fields */
 
-void Obj_InitWithCriticalSection(void)
+void Wwise::Obj_InitWithCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -4935,11 +4939,11 @@ void Obj_InitWithCriticalSection(void)
 
 
 
-// 009906d0  CritSectObj_Dtor
+// 009906d0  Wwise::CritSectObj_Dtor
 
 /* AI name (med): Sets vtable, deletes critical section, optional free */
 
-void CritSectObj_Dtor(byte param_1)
+void Wwise::CritSectObj_Dtor(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -4955,11 +4959,11 @@ void CritSectObj_Dtor(byte param_1)
 
 
 
-// 00990710  Timer_ExpireListNodes
+// 00990710  Wwise::Timer_ExpireListNodes
 
 /* AI name (med): walks timer list, expires nodes by time */
 
-void Timer_ExpireListNodes(void)
+void Wwise::Timer_ExpireListNodes(void)
 
 {
   undefined4 *puVar1;
@@ -4990,11 +4994,11 @@ void Timer_ExpireListNodes(void)
 
 
 
-// 00990780  Audio_ProcessSoundInstance
+// 00990780  Wwise::Audio_ProcessSoundInstance
 
 /* AI name (med): Audio instance timing and sample math, then frees instance */
 
-void Audio_ProcessSoundInstance(void *param_1)
+void Wwise::Audio_ProcessSoundInstance(void *param_1)
 
 {
   undefined4 uVar1;
@@ -5039,12 +5043,12 @@ void Audio_ProcessSoundInstance(void *param_1)
 
 
 
-// 009908a0  Thread_SubmitRequest
+// 009908a0  Wwise::Thread_SubmitRequest
 
 /* AI guess (low): Thread_SubmitRequest - helper calls, 9-dword request
    AI name (med): Builds nine-dword request, inserts to free list */
 
-undefined4 Thread_SubmitRequest(undefined4 param_1,int param_2,undefined4 param_3)
+undefined4 Wwise::Thread_SubmitRequest(undefined4 param_1,int param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -5092,12 +5096,12 @@ undefined4 Thread_SubmitRequest(undefined4 param_1,int param_2,undefined4 param_
 
 
 
-// 00990940  Audio_UpdateAndPostEvent
+// 00990940  Wwise::Audio_UpdateAndPostEvent
 
 /* AI guess (low): Audio_UpdateAndPostEvent - adds timer delta, posts event via AK helpers
    AI name (med): Adds timer delta, posts event via AK helpers */
 
-undefined4 Audio_UpdateAndPostEvent(int param_1)
+undefined4 Wwise::Audio_UpdateAndPostEvent(int param_1)
 
 {
   int iVar1;
@@ -5144,11 +5148,11 @@ undefined4 Audio_UpdateAndPostEvent(int param_1)
 
 
 
-// 009909e0  Audio_ReleaseNode
+// 009909e0  Wwise::Audio_ReleaseNode
 
 /* AI name (med): Releases audio node via helper and AK vtable */
 
-void Audio_ReleaseNode(void)
+void Wwise::Audio_ReleaseNode(void)
 
 {
   void *pvVar1;
@@ -5186,11 +5190,11 @@ void Audio_ReleaseNode(void)
 
 
 
-// 00990a80  Class_FreeAllNodesToPool
+// 00990a80  Wwise::Class_FreeAllNodesToPool
 
 /* AI name (med): releases list nodes and returns them to pool */
 
-void Class_FreeAllNodesToPool(void)
+void Wwise::Class_FreeAllNodesToPool(void)
 
 {
   void *pvVar1;
@@ -5228,11 +5232,11 @@ void Class_FreeAllNodesToPool(void)
 
 
 
-// 00990b20  AK_RemoveEntriesByOwner
+// 00990b20  Wwise::AK_RemoveEntriesByOwner
 
 /* AI name (med): removes matching entries from two lists, frees them */
 
-undefined4 AK_RemoveEntriesByOwner(int param_1)
+undefined4 Wwise::AK_RemoveEntriesByOwner(int param_1)
 
 {
   void *pvVar1;
@@ -5304,11 +5308,11 @@ undefined4 AK_RemoveEntriesByOwner(int param_1)
 
 
 
-// 00990c70  List_RemoveByOwnerId
+// 00990c70  Wwise::List_RemoveByOwnerId
 
 /* AI name (med): removes list entries matching id and calls helper */
 
-undefined4 List_RemoveByOwnerId(int param_1)
+undefined4 Wwise::List_RemoveByOwnerId(int param_1)
 
 {
   int *piVar1;
@@ -5355,13 +5359,13 @@ undefined4 List_RemoveByOwnerId(int param_1)
 
 
 
-// 00990d00  Queue_RemoveMatchingNodes
+// 00990d00  Wwise::Queue_RemoveMatchingNodes
 
 /* AI guess (low): Queue_RemoveMatchingNodes - Walks list removing nodes matching owner, returns to
    pool
    AI name (med): walks list removing nodes matching owner, returns to pool */
 
-undefined4 Queue_RemoveMatchingNodes(int param_1)
+undefined4 Wwise::Queue_RemoveMatchingNodes(int param_1)
 
 {
   int iVar1;
@@ -5406,11 +5410,11 @@ joined_r0x00990d0c:
 
 
 
-// 00990d80  Sound_RemoveObjectsById
+// 00990d80  Wwise::Sound_RemoveObjectsById
 
 /* AI name (med): Removes sound objects matching id from both lists */
 
-void Sound_RemoveObjectsById(int param_1)
+void Wwise::Sound_RemoveObjectsById(int param_1)
 
 {
   void *pvVar1;
@@ -5482,11 +5486,11 @@ void Sound_RemoveObjectsById(int param_1)
 
 
 
-// 00990ec0  Audio_RemoveEntriesForId
+// 00990ec0  Wwise::Audio_RemoveEntriesForId
 
 /* AI name (med): removes matching sound entries from two lists, frees them */
 
-void Audio_RemoveEntriesForId(int param_1)
+void Wwise::Audio_RemoveEntriesForId(int param_1)
 
 {
   void *pvVar1;
@@ -5574,12 +5578,12 @@ void Audio_RemoveEntriesForId(int param_1)
 
 
 
-// 00991060  Set_ContainsAndNotify
+// 00991060  Wwise::Set_ContainsAndNotify
 
 /* AI guess (low): Set_ContainsAndNotify - searches nested sets by value, notifies on hit
    AI name (med): Searches nested sets by value, notifies on hit */
 
-undefined4 Set_ContainsAndNotify(int param_1,int param_2)
+undefined4 Wwise::Set_ContainsAndNotify(int param_1,int param_2)
 
 {
   int *piVar1;
@@ -5637,12 +5641,12 @@ undefined4 Set_ContainsAndNotify(int param_1,int param_2)
 
 
 
-// 00991130  Set_ContainsEntry
+// 00991130  Wwise::Set_ContainsEntry
 
 /* AI guess (low): Set_ContainsEntry - checks whether one entry belongs to other container
    AI name (med): Checks whether entry belongs to other container */
 
-undefined1 Set_ContainsEntry(int param_1,int param_2)
+undefined1 Wwise::Set_ContainsEntry(int param_1,int param_2)
 
 {
   int iVar1;
@@ -5684,11 +5688,11 @@ LAB_0099119f:
 
 
 
-// 009911b0  ObjList_RemoveAndRecycle
+// 009911b0  Wwise::ObjList_RemoveAndRecycle
 
 /* AI name (med): unlinks node by id, recycles to free list */
 
-undefined4 ObjList_RemoveAndRecycle(int param_1)
+undefined4 Wwise::ObjList_RemoveAndRecycle(int param_1)
 
 {
   int iVar1;
@@ -5752,11 +5756,11 @@ undefined4 ObjList_RemoveAndRecycle(int param_1)
 
 
 
-// 009912a0  List_RemoveAndFreeEntry
+// 009912a0  Wwise::List_RemoveAndFreeEntry
 
 /* AI name (med): removes matching entry from lists, frees memory */
 
-undefined4 List_RemoveAndFreeEntry(void *param_1)
+undefined4 Wwise::List_RemoveAndFreeEntry(void *param_1)
 
 {
   undefined4 *puVar1;
@@ -5815,11 +5819,11 @@ undefined4 List_RemoveAndFreeEntry(void *param_1)
 
 
 
-// 009913b0  MemPool_DestroyB
+// 009913b0  Wwise::MemPool_DestroyB
 
 /* AI name (med): Second pool teardown, same pattern on other pool */
 
-undefined4 MemPool_DestroyB(void)
+undefined4 Wwise::MemPool_DestroyB(void)
 
 {
   undefined4 *puVar1;
@@ -5847,12 +5851,12 @@ undefined4 MemPool_DestroyB(void)
 
 
 
-// 00991420  Wrap_ShutdownSevenSubsystems
+// 00991420  Wwise::Wrap_ShutdownSevenSubsystems
 
 /* AI guess (low): Wrap_ShutdownSevenSubsystems - calls seven subsystem routines in sequence
    AI name (med): Calls seven subsystem shutdown routines in sequence */
 
-void Wrap_ShutdownSevenSubsystems(void)
+void Wwise::Wrap_ShutdownSevenSubsystems(void)
 
 {
   Ipc_ShutdownChannel();
@@ -5867,11 +5871,11 @@ void Wrap_ShutdownSevenSubsystems(void)
 
 
 
-// 00991460  Audio_ProcessCommandQueue
+// 00991460  Wwise::Audio_ProcessCommandQueue
 
 /* AI name (med): drains action queue, reports invalid game object */
 
-undefined4 Audio_ProcessCommandQueue(void)
+undefined4 Wwise::Audio_ProcessCommandQueue(void)
 
 {
   ushort *puVar1;
@@ -6070,13 +6074,13 @@ LAB_00991898:
 
 
 
-// 00991970  Lists_FilterMoveNodes
+// 00991970  Wwise::Lists_FilterMoveNodes
 
 /* AI guess (low): Lists_FilterMoveNodes - Walks two lists, flags or moves nodes matching filter
    AI guess (low): Lists_FilterMoveNodes - Walks two lists, flags or moves filtered nodes
    AI name (med): walks two lists, flags or moves filtered nodes */
 
-undefined4 Lists_FilterMoveNodes(int param_1,int param_2,char param_3)
+undefined4 Wwise::Lists_FilterMoveNodes(int param_1,int param_2,char param_3)
 
 {
   undefined4 *puVar1;
@@ -6134,11 +6138,11 @@ undefined4 Lists_FilterMoveNodes(int param_1,int param_2,char param_3)
 
 
 
-// 00991aa0  List_RemoveMatching0x5011
+// 00991aa0  Wwise::List_RemoveMatching0x5011
 
 /* AI name (med): Iterates two lists removing matching 0x5011 entries */
 
-undefined4 List_RemoveMatching0x5011(int param_1,int param_2)
+undefined4 Wwise::List_RemoveMatching0x5011(int param_1,int param_2)
 
 {
   int iVar1;
@@ -6199,11 +6203,11 @@ undefined4 List_RemoveMatching0x5011(int param_1,int param_2)
 
 
 
-// 00991c00  Audio_RemoveMatchingEvents
+// 00991c00  Wwise::Audio_RemoveMatchingEvents
 
 /* AI name (med): removes list entries matching filter, frees each entry */
 
-undefined4 Audio_RemoveMatchingEvents(int param_1,int param_2)
+undefined4 Wwise::Audio_RemoveMatchingEvents(int param_1,int param_2)
 
 {
   void *pvVar1;
@@ -6288,14 +6292,14 @@ undefined4 Audio_RemoveMatchingEvents(int param_1,int param_2)
 
 
 
-// 00991db0  Obj_FilterAndMoveListEntries
+// 00991db0  Wwise::Obj_FilterAndMoveListEntries
 
 /* AI guess (low): Obj_FilterAndMoveListEntries - walks two lists, filters and moves matching
    entries
    AI guess (low): Obj_FilterAndMoveListEntries - Walks two lists, filters and moves entries
    AI name (med): walks two lists, filters and moves matching entries */
 
-undefined4 Obj_FilterAndMoveListEntries(int param_1,undefined4 param_2,char param_3)
+undefined4 Wwise::Obj_FilterAndMoveListEntries(int param_1,undefined4 param_2,char param_3)
 
 {
   undefined4 *puVar1;
@@ -6351,12 +6355,12 @@ undefined4 Obj_FilterAndMoveListEntries(int param_1,undefined4 param_2,char para
 
 
 
-// 00991ed0  Audio_SetupObjectAndRemove
+// 00991ed0  Wwise::Audio_SetupObjectAndRemove
 
 /* AI guess (low): Unk_SetupAkObject - Sets up object via helpers
    AI name (med): Sets up object via event dispatch and unregister */
 
-undefined4 Audio_SetupObjectAndRemove(int param_1,undefined4 param_2)
+undefined4 Wwise::Audio_SetupObjectAndRemove(int param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -6408,11 +6412,11 @@ undefined4 Audio_SetupObjectAndRemove(int param_1,undefined4 param_2)
 
 
 
-// 00991fe0  Voice_RemoveMatchingEntries
+// 00991fe0  Wwise::Voice_RemoveMatchingEntries
 
 /* AI name (med): Walks voice list releasing entries matching filter */
 
-undefined4 Voice_RemoveMatchingEntries(int param_1,int param_2,char param_3)
+undefined4 Wwise::Voice_RemoveMatchingEntries(int param_1,int param_2,char param_3)
 
 {
   int iVar1;
@@ -6460,14 +6464,14 @@ undefined4 Voice_RemoveMatchingEntries(int param_1,int param_2,char param_3)
 
 
 
-// 00992080  Audio_ForEachMatching5011
+// 00992080  Wwise::Audio_ForEachMatching5011
 
 /* AI guess (low): Audio_ForEachMatching5011 - iterates entries matching params, calls helper on
    0x5011
    AI guess (low): Audio_ForEachMatching5011 - Iterates entries matching params, calls helper
    AI name (med): iterates entries, calls helper on type 0x5011 */
 
-undefined4 Audio_ForEachMatching5011(int param_1,int param_2)
+undefined4 Wwise::Audio_ForEachMatching5011(int param_1,int param_2)
 
 {
   undefined4 *puVar1;
@@ -6492,11 +6496,11 @@ undefined4 Audio_ForEachMatching5011(int param_1,int param_2)
 
 
 
-// 009920f0  List_RemoveMatchingEntries
+// 009920f0  Wwise::List_RemoveMatchingEntries
 
 /* AI name (med): removes entries matching filter with callbacks */
 
-undefined4 List_RemoveMatchingEntries(int param_1,undefined4 param_2,char param_3)
+undefined4 Wwise::List_RemoveMatchingEntries(int param_1,undefined4 param_2,char param_3)
 
 {
   int iVar1;
@@ -6543,12 +6547,12 @@ joined_r0x009920fc:
 
 
 
-// 00992180  ObjList_ForEachMatchingType
+// 00992180  Wwise::ObjList_ForEachMatchingType
 
 /* AI guess (low): ObjList_ForEachMatchingType - loops list, calls FUN_009a8980 for type 0x5011
    AI name (med): Loops list, calls helper for type 0x5011 */
 
-undefined4 ObjList_ForEachMatchingType(int param_1,undefined4 param_2)
+undefined4 Wwise::ObjList_ForEachMatchingType(int param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -6570,13 +6574,13 @@ undefined4 ObjList_ForEachMatchingType(int param_1,undefined4 param_2)
 
 
 
-// 009921e0  Audio_FindMatchingEntries
+// 009921e0  Wwise::Audio_FindMatchingEntries
 
 /* AI guess (low): Audio_FindMatchingEntries - iterates entries checking match with helper predicate
    AI guess (low): Audio_FindMatchingEntries - Iterates entries, checks match with predicate
    AI name (med): iterates entries, frees those matching predicate */
 
-undefined4 Audio_FindMatchingEntries(undefined4 param_1)
+undefined4 Wwise::Audio_FindMatchingEntries(undefined4 param_1)
 
 {
   void *pvVar1;
@@ -6621,11 +6625,11 @@ undefined4 Audio_FindMatchingEntries(undefined4 param_1)
 
 
 
-// 009922a0  MemoryMgr_FreeBlockAndUnlink
+// 009922a0  Wwise::MemoryMgr_FreeBlockAndUnlink
 
 /* AI name (med): Calls MemoryMgr::Free after unlink helpers */
 
-undefined4 MemoryMgr_FreeBlockAndUnlink(undefined4 param_1)
+undefined4 Wwise::MemoryMgr_FreeBlockAndUnlink(undefined4 param_1)
 
 {
   void *pvVar1;
@@ -6670,11 +6674,11 @@ undefined4 MemoryMgr_FreeBlockAndUnlink(undefined4 param_1)
 
 
 
-// 009923f0  Sched_RunTimedLoop
+// 009923f0  Wwise::Sched_RunTimedLoop
 
 /* AI name (high): critical section loop with QueryPerformanceCounter timing */
 
-void Sched_RunTimedLoop(void)
+void Wwise::Sched_RunTimedLoop(void)
 
 {
   int iVar1;
@@ -6719,11 +6723,11 @@ void Sched_RunTimedLoop(void)
 
 
 
-// 00992530  Thread_MessageLoopWait
+// 00992530  Wwise::Thread_MessageLoopWait
 
 /* AI name (med): srand from time, WaitForMultipleObjects loop */
 
-undefined4 Thread_MessageLoopWait(int param_1)
+undefined4 Wwise::Thread_MessageLoopWait(int param_1)
 
 {
   bool bVar1;
@@ -6758,11 +6762,11 @@ LAB_0099258b:
 
 
 
-// 009925b0  Thread_StartWithEvents
+// 009925b0  Wwise::Thread_StartWithEvents
 
 /* AI name (high): Creates two events and worker thread, sets priority and affinity */
 
-void Thread_StartWithEvents(void)
+void Wwise::Thread_StartWithEvents(void)
 
 {
   HANDLE pvVar1;
@@ -6784,11 +6788,11 @@ void Thread_StartWithEvents(void)
 
 
 
-// 00992640  AK_MemoryAlloc
+// 00992640  Wwise::AK_MemoryAlloc
 
 /* AI name (high): Wrapper around AK memory manager Malloc */
 
-void AK_MemoryAlloc(long param_1,ulong param_2)
+void Wwise::AK_MemoryAlloc(long param_1,ulong param_2)
 
 {
   void *pvVar1;
@@ -6805,11 +6809,11 @@ void AK_MemoryAlloc(long param_1,ulong param_2)
 
 
 
-// 00992680  Audio_FreeBuffer
+// 00992680  Wwise::Audio_FreeBuffer
 
 /* AI name (med): frees AK memory buffer if set */
 
-void Audio_FreeBuffer(long param_1)
+void Wwise::Audio_FreeBuffer(long param_1)
 
 {
   int in_ECX;
@@ -6823,11 +6827,11 @@ void Audio_FreeBuffer(long param_1)
 
 
 
-// 009926b0  RingBuf_TryReserve
+// 009926b0  Wwise::RingBuf_TryReserve
 
 /* AI name (med): critical section, reserves space in ring buffer */
 
-uint RingBuf_TryReserve(int param_1)
+uint Wwise::RingBuf_TryReserve(int param_1)
 
 {
   uint uVar1;
@@ -6856,13 +6860,13 @@ LAB_0099270a:
 
 
 
-// 00992720  Class_AddToField10
+// 00992720  Wwise::Class_AddToField10
 
 /* AI guess (low): Class_AddToField10 - adds parameter to field at offset 0x10
    AI guess (low): Class_AddToField10 - Adds parameter to field at offset 0x10
    AI name (med): adds parameter to field at offset 0x10 */
 
-void Class_AddToField10(int param_1)
+void Wwise::Class_AddToField10(int param_1)
 
 {
   int in_ECX;
@@ -6873,11 +6877,11 @@ void Class_AddToField10(int param_1)
 
 
 
-// 009927c0  Vec8_GrowCapacity
+// 009927c0  Wwise::Vec8_GrowCapacity
 
 /* AI name (med): reallocates 8-byte element array with more space */
 
-undefined4 Vec8_GrowCapacity(int param_1)
+undefined4 Wwise::Vec8_GrowCapacity(int param_1)
 
 {
   int iVar1;
@@ -6913,11 +6917,11 @@ undefined4 Vec8_GrowCapacity(int param_1)
 
 
 
-// 00992850  Buffer_AdvanceAllocPointer
+// 00992850  Wwise::Buffer_AdvanceAllocPointer
 
 /* AI name (med): critical section guarded allocation pointer update */
 
-void Buffer_AdvanceAllocPointer(int param_1,int param_2)
+void Wwise::Buffer_AdvanceAllocPointer(int param_1,int param_2)
 
 {
   int iVar1;
@@ -6941,13 +6945,13 @@ void Buffer_AdvanceAllocPointer(int param_1,int param_2)
 
 
 
-// 009928b0  FUN_009928b0
+// 009928b0  Wwise::FUN_009928b0
 
 /* AI guess (low): Unk_ReturnInt_009928b0 - Returns int, no callees
    AI guess (low): Unk_ReturnIntLeaf_009928B0 - Returns int, no callees
    AI guess (low): Cursor_NextIndexLeaf - returns next int from cursor table, no callees */
 
-int FUN_009928b0(void)
+int Wwise::FUN_009928b0(void)
 
 {
   int iVar1;
@@ -6971,11 +6975,11 @@ int FUN_009928b0(void)
 
 
 
-// 009928f0  Ring_NextEntry
+// 009928f0  Wwise::Ring_NextEntry
 
 /* AI name (med): advances ring iterator over table entries */
 
-int Ring_NextEntry(int *param_1)
+int Wwise::Ring_NextEntry(int *param_1)
 
 {
   int iVar1;
@@ -7004,11 +7008,11 @@ int Ring_NextEntry(int *param_1)
 
 
 
-// 00992940  MemoryMgr_FreeSimple
+// 00992940  Wwise::MemoryMgr_FreeSimple
 
 /* AI name (med): Calls MemoryMgr::Free */
 
-undefined4 MemoryMgr_FreeSimple(void)
+undefined4 Wwise::MemoryMgr_FreeSimple(void)
 
 {
   void *pvVar1;
@@ -7027,11 +7031,11 @@ undefined4 MemoryMgr_FreeSimple(void)
 
 
 
-// 00992980  Pool_Take8Byte
+// 00992980  Wwise::Pool_Take8Byte
 
 /* AI name (med): takes 8-byte slot from pool if capacity remains */
 
-uint Pool_Take8Byte(void)
+uint Wwise::Pool_Take8Byte(void)
 
 {
   char cVar1;
@@ -7052,12 +7056,12 @@ uint Pool_Take8Byte(void)
 
 
 
-// 009929c0  Deque_PushFront
+// 009929c0  Wwise::Deque_PushFront
 
 /* AI guess (low): Deque_PushFront - grows and shifts 8-byte ring entries
    AI name (med): Grows and shifts 8-byte ring entries */
 
-int Deque_PushFront(int param_1)
+int Wwise::Deque_PushFront(int param_1)
 
 {
   char cVar1;
@@ -7084,11 +7088,11 @@ int Deque_PushFront(int param_1)
 
 
 
-// 00992a30  Mem_PreallocPool
+// 00992a30  Wwise::Mem_PreallocPool
 
 /* AI name (high): AK::MemoryMgr::Malloc loop */
 
-undefined4 Mem_PreallocPool(void)
+undefined4 Wwise::Mem_PreallocPool(void)
 
 {
   undefined4 *puVar1;
@@ -7123,11 +7127,11 @@ undefined4 Mem_PreallocPool(void)
 
 
 
-// 00992ac0  AK_FreeBlockList
+// 00992ac0  Wwise::AK_FreeBlockList
 
 /* AI name (med): Frees each block in list then the list */
 
-void AK_FreeBlockList(void)
+void Wwise::AK_FreeBlockList(void)
 
 {
   void *pvVar1;
@@ -7154,11 +7158,11 @@ void AK_FreeBlockList(void)
 
 
 
-// 00992b20  Chunks_Append
+// 00992b20  Wwise::Chunks_Append
 
 /* AI name (med): appends data into 2048-byte chunk allocator */
 
-undefined4 Chunks_Append(undefined4 *param_1,uint param_2)
+undefined4 Wwise::Chunks_Append(undefined4 *param_1,uint param_2)
 
 {
   undefined4 *puVar1;
@@ -7224,11 +7228,11 @@ undefined4 Chunks_Append(undefined4 *param_1,uint param_2)
 
 
 
-// 00992c10  Obj_ZeroInit11
+// 00992c10  Wwise::Obj_ZeroInit11
 
 /* AI name (med): zeroes eleven-field record */
 
-void Obj_ZeroInit11(void)
+void Wwise::Obj_ZeroInit11(void)
 
 {
   undefined4 *in_ECX;
@@ -7248,11 +7252,11 @@ void Obj_ZeroInit11(void)
 
 
 
-// 00992c40  Stub_NoOp
+// 00992c40  Wwise::Stub_NoOp
 
 /* AI name (med): empty body */
 
-void Stub_NoOp(void)
+void Wwise::Stub_NoOp(void)
 
 {
   return;
@@ -7260,11 +7264,11 @@ void Stub_NoOp(void)
 
 
 
-// 00992c50  Obj_InitOnce
+// 00992c50  Wwise::Obj_InitOnce
 
 /* AI name (med): Initializes object fields once, returns status code */
 
-undefined4 Obj_InitOnce(undefined4 param_1)
+undefined4 Wwise::Obj_InitOnce(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -7285,12 +7289,12 @@ undefined4 Obj_InitOnce(undefined4 param_1)
 
 
 
-// 00992c90  Obj_ResetCursorFields
+// 00992c90  Wwise::Obj_ResetCursorFields
 
 /* AI guess (low): Obj_ResetCursorFields - Resets cursor fields
    AI name (med): resets cursor fields */
 
-void Obj_ResetCursorFields(void)
+void Wwise::Obj_ResetCursorFields(void)
 
 {
   undefined4 *in_ECX;
@@ -7303,11 +7307,11 @@ void Obj_ResetCursorFields(void)
 
 
 
-// 00992ca0  Mem_FreeAkBufferReset
+// 00992ca0  Wwise::Mem_FreeAkBufferReset
 
 /* AI name (med): frees AK memory buffer and zeroes pointer fields */
 
-undefined4 Mem_FreeAkBufferReset(void)
+undefined4 Wwise::Mem_FreeAkBufferReset(void)
 
 {
   undefined4 *in_ECX;
@@ -7322,11 +7326,11 @@ undefined4 Mem_FreeAkBufferReset(void)
 
 
 
-// 00992cd0  Class_SetValueAndKind
+// 00992cd0  Wwise::Class_SetValueAndKind
 
 /* AI name (med): validates range and stores float value and kind byte */
 
-undefined4 Class_SetValueAndKind(float param_1,char param_2)
+undefined4 Wwise::Class_SetValueAndKind(float param_1,char param_2)
 
 {
   int in_ECX;
@@ -7341,11 +7345,11 @@ undefined4 Class_SetValueAndKind(float param_1,char param_2)
 
 
 
-// 00992d10  Stream_LoadWithBuffer
+// 00992d10  Wwise::Stream_LoadWithBuffer
 
 /* AI name (med): Loads stream via stream manager and allocates buffer */
 
-int Stream_LoadWithBuffer(undefined4 param_1)
+int Wwise::Stream_LoadWithBuffer(undefined4 param_1)
 
 {
   int *piVar1;
@@ -7400,13 +7404,13 @@ int Stream_LoadWithBuffer(undefined4 param_1)
 
 
 
-// 00992df0  Class_SetTwoFields18
+// 00992df0  Wwise::Class_SetTwoFields18
 
 /* AI guess (low): Class_SetTwoFields18 - stores two parameters, returns one
    AI guess (low): Class_SetTwoFields18 - Stores two params, returns one
    AI name (med): stores two parameters, returns one */
 
-undefined4 Class_SetTwoFields18(undefined4 param_1,undefined4 param_2)
+undefined4 Wwise::Class_SetTwoFields18(undefined4 param_1,undefined4 param_2)
 
 {
   int in_ECX;
@@ -7418,11 +7422,11 @@ undefined4 Class_SetTwoFields18(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00992e10  Stream_OpenFileIdBuffer
+// 00992e10  Wwise::Stream_OpenFileIdBuffer
 
 /* AI name (high): FileID format string, buffer allocation */
 
-int Stream_OpenFileIdBuffer(undefined4 param_1)
+int Wwise::Stream_OpenFileIdBuffer(undefined4 param_1)
 
 {
   int *piVar1;
@@ -7479,12 +7483,12 @@ int Stream_OpenFileIdBuffer(undefined4 param_1)
 
 
 
-// 00992f10  Class_ResetHandleField
+// 00992f10  Wwise::Class_ResetHandleField
 
 /* AI guess (low): Class_ResetHandleField - releases handle via vtable and zeroes fields
    AI name (med): Releases handle via vtable, zeroes fields */
 
-undefined4 Class_ResetHandleField(void)
+undefined4 Wwise::Class_ResetHandleField(void)
 
 {
   int in_ECX;
@@ -7500,11 +7504,11 @@ undefined4 Class_ResetHandleField(void)
 
 
 
-// 00992f40  MemMgr_FreeBuffer
+// 00992f40  Wwise::MemMgr_FreeBuffer
 
 /* AI name (med): frees AK memory buffer, clears pointer */
 
-void MemMgr_FreeBuffer(void)
+void Wwise::MemMgr_FreeBuffer(void)
 
 {
   int in_ECX;
@@ -7518,11 +7522,11 @@ void MemMgr_FreeBuffer(void)
 
 
 
-// 00992f70  Stream_ReadBytes
+// 00992f70  Wwise::Stream_ReadBytes
 
 /* AI name (med): reads from buffer or stream, error codes */
 
-int Stream_ReadBytes(undefined4 *param_1,uint param_2,uint *param_3)
+int Wwise::Stream_ReadBytes(undefined4 *param_1,uint param_2,uint *param_3)
 
 {
   int *piVar1;
@@ -7648,11 +7652,11 @@ int Stream_ReadBytes(undefined4 *param_1,uint param_2,uint *param_3)
 
 
 
-// 00993190  Stream_ReadChecked
+// 00993190  Wwise::Stream_ReadChecked
 
 /* AI name (med): reads and checks read result size */
 
-int Stream_ReadChecked(undefined4 param_1,int param_2)
+int Wwise::Stream_ReadChecked(undefined4 param_1,int param_2)
 
 {
   int iVar1;
@@ -7668,11 +7672,11 @@ int Stream_ReadChecked(undefined4 param_1,int param_2)
 
 
 
-// 009931d0  Stream_ReadBufferedChunk
+// 009931d0  Wwise::Stream_ReadBufferedChunk
 
 /* AI name (med): Reads bytes through buffered stream vtable calls */
 
-uint Stream_ReadBufferedChunk(uint param_1,uint *param_2)
+uint Wwise::Stream_ReadBufferedChunk(uint param_1,uint *param_2)
 
 {
   uint *puVar1;
@@ -7747,11 +7751,11 @@ uint Stream_ReadBufferedChunk(uint param_1,uint *param_2)
 
 
 
-// 00993340  Stream_GetBufferPointer
+// 00993340  Wwise::Stream_GetBufferPointer
 
 /* AI name (med): allocates and returns stream buffer */
 
-int Stream_GetBufferPointer(uint param_1)
+int Wwise::Stream_GetBufferPointer(uint param_1)
 
 {
   uint uVar1;
@@ -7788,11 +7792,11 @@ int Stream_GetBufferPointer(uint param_1)
 
 
 
-// 009934f0  StrHash_Lookup
+// 009934f0  Wwise::StrHash_Lookup
 
 /* AI name (med): Hash bucket lookup of string key */
 
-int StrHash_Lookup(uint param_1,ushort *param_2)
+int Wwise::StrHash_Lookup(uint param_1,ushort *param_2)
 
 {
   int *piVar1;
@@ -7837,11 +7841,11 @@ int StrHash_Lookup(uint param_1,ushort *param_2)
 
 
 
-// 00993580  Obj_ZeroInit
+// 00993580  Wwise::Obj_ZeroInit
 
 /* AI name (med): Zeroes object fields, sets first dword */
 
-undefined4 Obj_ZeroInit(undefined4 param_1)
+undefined4 Wwise::Obj_ZeroInit(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -7884,11 +7888,11 @@ undefined4 Obj_ZeroInit(undefined4 param_1)
 
 
 
-// 00993640  AK_FreeHashBuckets
+// 00993640  Wwise::AK_FreeHashBuckets
 
 /* AI name (med): Frees 32 hash bucket chains */
 
-void AK_FreeHashBuckets(void)
+void Wwise::AK_FreeHashBuckets(void)
 
 {
   undefined4 *puVar1;
@@ -7916,12 +7920,12 @@ void AK_FreeHashBuckets(void)
 
 
 
-// 00993730  Wrap_StrHashLookup
+// 00993730  Wwise::Wrap_StrHashLookup
 
 /* AI guess (low): Wrap_009934f0 - Forwards to FUN_009934f0
    AI name (med): Forwards to 009934f0; string hash lookup */
 
-void Wrap_StrHashLookup(ushort *param_1)
+void Wwise::Wrap_StrHashLookup(ushort *param_1)
 
 {
   ushort uVar1;
@@ -7942,14 +7946,14 @@ void Wrap_StrHashLookup(ushort *param_1)
 
 
 
-// 00993760  Obj_ZeroInit
+// 00993760  Wwise::Obj_ZeroInit
 // (thunk/external - skipped)
 
-// 00993770  AK_CopyStringToPacket
+// 00993770  Wwise::AK_CopyStringToPacket
 
 /* AI name (med): copies string into allocated sound-engine packet */
 
-void AK_CopyStringToPacket(undefined4 param_1,char *param_2)
+void Wwise::AK_CopyStringToPacket(undefined4 param_1,char *param_2)
 
 {
   char cVar1;
@@ -7979,11 +7983,11 @@ void AK_CopyStringToPacket(undefined4 param_1,char *param_2)
 
 
 
-// 00993810  HashTable_InsertBucket31
+// 00993810  Wwise::HashTable_InsertBucket31
 
 /* AI name (med): inserts node into 31-bucket hash table */
 
-undefined4 HashTable_InsertBucket31(undefined4 *param_1)
+undefined4 Wwise::HashTable_InsertBucket31(undefined4 *param_1)
 
 {
   int in_ECX;
@@ -7996,11 +8000,11 @@ undefined4 HashTable_InsertBucket31(undefined4 *param_1)
 
 
 
-// 00993840  Obj_ReleaseHandle
+// 00993840  Wwise::Obj_ReleaseHandle
 
 /* AI name (med): releases handle when set, resets to -1 */
 
-void Obj_ReleaseHandle(void)
+void Wwise::Obj_ReleaseHandle(void)
 
 {
   int *in_ECX;
@@ -8014,11 +8018,11 @@ void Obj_ReleaseHandle(void)
 
 
 
-// 009938a0  HashTable_EraseKey
+// 009938a0  Wwise::HashTable_EraseKey
 
 /* AI name (med): Finds bucket entry by key, frees it, decrements count */
 
-void HashTable_EraseKey(uint param_1)
+void Wwise::HashTable_EraseKey(uint param_1)
 
 {
   int *piVar1;
@@ -8050,11 +8054,11 @@ void HashTable_EraseKey(uint param_1)
 
 
 
-// 00993900  Class_ReleaseIfSet
+// 00993900  Wwise::Class_ReleaseIfSet
 
 /* AI name (med): releases resource unless slot is -1 */
 
-void Class_ReleaseIfSet(void)
+void Wwise::Class_ReleaseIfSet(void)
 
 {
   int *in_ECX;
@@ -8068,14 +8072,14 @@ void Class_ReleaseIfSet(void)
 
 
 
-// 00993920  HashTable_EraseKey
+// 00993920  Wwise::HashTable_EraseKey
 // (thunk/external - skipped)
 
-// 009939c0  Env_FindByNameOrError
+// 009939c0  Wwise::Env_FindByNameOrError
 
 /* AI name (high): Finds environment by name, reports unknown name error */
 
-int Env_FindByNameOrError(undefined4 param_1)
+int Wwise::Env_FindByNameOrError(undefined4 param_1)
 
 {
   int iVar1;
@@ -8091,11 +8095,11 @@ int Env_FindByNameOrError(undefined4 param_1)
 
 
 
-// 00993a10  Curve_EvaluateKeyedFloat
+// 00993a10  Wwise::Curve_EvaluateKeyedFloat
 
 /* AI name (med): Piecewise keyed curve evaluation over float keys */
 
-float10 Curve_EvaluateKeyedFloat(float param_1)
+float10 Wwise::Curve_EvaluateKeyedFloat(float param_1)
 
 {
   float fVar1;
@@ -8162,11 +8166,11 @@ LAB_00993b01:
 
 
 
-// 00993b40  Buf_FreeAndZero
+// 00993b40  Wwise::Buf_FreeAndZero
 
 /* AI name (med): frees buffer pointer and zeroes two count fields */
 
-undefined4 Buf_FreeAndZero(void)
+undefined4 Wwise::Buf_FreeAndZero(void)
 
 {
   undefined4 *in_ECX;
@@ -8182,11 +8186,11 @@ undefined4 Buf_FreeAndZero(void)
 
 
 
-// 00993bb0  Pool_InitFreeList
+// 00993bb0  Wwise::Pool_InitFreeList
 
 /* AI name (med): Allocates entry pool via MemoryMgr, links free list */
 
-undefined4 Pool_InitFreeList(int param_1,undefined4 param_2,long param_3)
+undefined4 Wwise::Pool_InitFreeList(int param_1,undefined4 param_2,long param_3)
 
 {
   int *piVar1;
@@ -8233,11 +8237,11 @@ undefined4 Pool_InitFreeList(int param_1,undefined4 param_2,long param_3)
 
 
 
-// 00993e10  Obj_InitFieldsAndBuffer
+// 00993e10  Wwise::Obj_InitFieldsAndBuffer
 
 /* AI name (med): zeroes fields and sets buffer with size */
 
-void Obj_InitFieldsAndBuffer(void)
+void Wwise::Obj_InitFieldsAndBuffer(void)
 
 {
   int in_ECX;
@@ -8250,11 +8254,11 @@ void Obj_InitFieldsAndBuffer(void)
 
 
 
-// 00993e90  Map_LookupPairById
+// 00993e90  Wwise::Map_LookupPairById
 
 /* AI name (med): Finds entry by id and returns two fields */
 
-undefined4 Map_LookupPairById(int param_1,undefined4 *param_2,undefined4 *param_3)
+undefined4 Wwise::Map_LookupPairById(int param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
   undefined4 *puVar1;
@@ -8277,11 +8281,11 @@ undefined4 Map_LookupPairById(int param_1,undefined4 *param_2,undefined4 *param_
 
 
 
-// 00993ef0  Table_RemoveEntryFree
+// 00993ef0  Wwise::Table_RemoveEntryFree
 
 /* AI name (med): Finds matching entry, frees buffer and compacts table */
 
-undefined4 Table_RemoveEntryFree(int param_1,int param_2,int param_3)
+undefined4 Wwise::Table_RemoveEntryFree(int param_1,int param_2,int param_3)
 
 {
   int *piVar1;
@@ -8319,11 +8323,11 @@ LAB_00993f74:
 
 
 
-// 00993fa0  List_SetValueById
+// 00993fa0  Wwise::List_SetValueById
 
 /* AI name (med): Finds node by id and sets its value */
 
-undefined4 List_SetValueById(int param_1,undefined4 param_2)
+undefined4 Wwise::List_SetValueById(int param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -8343,11 +8347,11 @@ undefined4 List_SetValueById(int param_1,undefined4 param_2)
 
 
 
-// 00993fe0  Class_FindValueById
+// 00993fe0  Wwise::Class_FindValueById
 
 /* AI name (med): list search by id returns stored float value */
 
-float10 Class_FindValueById(int param_1)
+float10 Wwise::Class_FindValueById(int param_1)
 
 {
   undefined4 *puVar1;
@@ -8366,13 +8370,13 @@ float10 Class_FindValueById(int param_1)
 
 
 
-// 00994010  Handles_SetFlagForMatchingOwner
+// 00994010  Wwise::Handles_SetFlagForMatchingOwner
 
 /* AI guess (low): Wrap_Call_009c9230 - Thin wrapper around one helper
    AI guess (low): Wrap_Call_009C9230 - Thin wrapper around one helper
    AI name (med): finds list node by id, sets byte, notifies owner */
 
-undefined4 Handles_SetFlagForMatchingOwner(int param_1,undefined4 param_2)
+undefined4 Wwise::Handles_SetFlagForMatchingOwner(int param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -8393,11 +8397,11 @@ undefined4 Handles_SetFlagForMatchingOwner(int param_1,undefined4 param_2)
 
 
 
-// 00994050  Map_GetFlagForId
+// 00994050  Wwise::Map_GetFlagForId
 
 /* AI name (med): looks up id in list, returns stored flag or default */
 
-undefined4 Map_GetFlagForId(int param_1)
+undefined4 Wwise::Map_GetFlagForId(int param_1)
 
 {
   undefined4 *puVar1;
@@ -8419,12 +8423,12 @@ undefined4 Map_GetFlagForId(int param_1)
 
 
 
-// 00994080  Class_GetFlagGatedValue
+// 00994080  Wwise::Class_GetFlagGatedValue
 
 /* AI guess (low): Class_GetFlagGatedValue - returns helper value only when flag byte set
    AI name (med): Returns curve value only when flag byte set */
 
-float10 Class_GetFlagGatedValue(int param_1,int param_2,undefined4 param_3)
+float10 Wwise::Class_GetFlagGatedValue(int param_1,int param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -8439,11 +8443,11 @@ float10 Class_GetFlagGatedValue(int param_1,int param_2,undefined4 param_3)
 
 
 
-// 009940c0  AkArray_AssignCopy
+// 009940c0  Wwise::AkArray_AssignCopy
 
 /* AI name (med): Replaces buffer with malloc copy of input */
 
-undefined4 AkArray_AssignCopy(undefined4 *param_1,int param_2,undefined4 param_3)
+undefined4 Wwise::AkArray_AssignCopy(undefined4 *param_1,int param_2,undefined4 param_3)
 
 {
   undefined4 *puVar1;
@@ -8486,11 +8490,11 @@ undefined4 AkArray_AssignCopy(undefined4 *param_1,int param_2,undefined4 param_3
 
 
 
-// 00994170  Audio_FreeBufferAK
+// 00994170  Wwise::Audio_FreeBufferAK
 
 /* AI name (med): Frees AK memory buffer and clears fields */
 
-undefined4 Audio_FreeBufferAK(void)
+undefined4 Wwise::Audio_FreeBufferAK(void)
 
 {
   void *pvVar1;
@@ -8509,11 +8513,11 @@ undefined4 Audio_FreeBufferAK(void)
 
 
 
-// 009941c0  Sound_GrowNodePool
+// 009941c0  Wwise::Sound_GrowNodePool
 
 /* AI name (med): Allocates pool node and pushes onto free list */
 
-undefined4 Sound_GrowNodePool(void)
+undefined4 Wwise::Sound_GrowNodePool(void)
 
 {
   undefined4 *puVar1;
@@ -8533,11 +8537,11 @@ undefined4 Sound_GrowNodePool(void)
 
 
 
-// 00994260  Pool_GrowRecordArray
+// 00994260  Wwise::Pool_GrowRecordArray
 
 /* AI name (med): reallocates 0x1C-byte record array, copies old records */
 
-undefined4 Pool_GrowRecordArray(int param_1)
+undefined4 Wwise::Pool_GrowRecordArray(int param_1)
 
 {
   int iVar1;
@@ -8586,13 +8590,13 @@ undefined4 Pool_GrowRecordArray(int param_1)
 
 
 
-// 00994360  Wrap_ForwardFiveArgsReorder
+// 00994360  Wwise::Wrap_ForwardFiveArgsReorder
 
 /* AI guess (low): Wrap_Forward_00994360 - forwards five args to helper with reordered parameters
    AI guess (low): Wrap_ForwardFiveArgsReorder - Forwards five args reordered to helper
    AI name (med): forwards five args reordered to array assign helper */
 
-void Wrap_ForwardFiveArgsReorder
+void Wwise::Wrap_ForwardFiveArgsReorder
                (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
                undefined4 param_5)
 
@@ -8603,11 +8607,11 @@ void Wrap_ForwardFiveArgsReorder
 
 
 
-// 009943c0  Pool_AllocNode18
+// 009943c0  Wwise::Pool_AllocNode18
 
 /* AI name (med): allocates 0x18-byte node from free list or heap */
 
-int Pool_AllocNode18(void)
+int Wwise::Pool_AllocNode18(void)
 
 {
   undefined4 *puVar1;
@@ -8641,11 +8645,11 @@ LAB_009943ec:
 
 
 
-// 00994430  Pool_Alloc1C
+// 00994430  Wwise::Pool_Alloc1C
 
 /* AI name (med): Allocates 0x1C-byte slot from pool */
 
-uint Pool_Alloc1C(void)
+uint Wwise::Pool_Alloc1C(void)
 
 {
   uint uVar1;
@@ -8672,11 +8676,11 @@ uint Pool_Alloc1C(void)
 
 
 
-// 00994490  Pool_DrainAndFreeNodes_00994490
+// 00994490  Wwise::Pool_DrainAndFreeNodes_00994490
 
 /* AI name (med): drains node list, frees or returns nodes to pool */
 
-void Pool_DrainAndFreeNodes_00994490(void)
+void Wwise::Pool_DrainAndFreeNodes_00994490(void)
 
 {
   undefined4 *puVar1;
@@ -8702,11 +8706,11 @@ void Pool_DrainAndFreeNodes_00994490(void)
 
 
 
-// 009944f0  Pool_RemoveById
+// 009944f0  Wwise::Pool_RemoveById
 
 /* AI name (med): Removes node by id, frees or recycles */
 
-undefined4 Pool_RemoveById(int param_1)
+undefined4 Wwise::Pool_RemoveById(int param_1)
 
 {
   int *piVar1;
@@ -8752,13 +8756,13 @@ undefined4 Pool_RemoveById(int param_1)
 
 
 
-// 009945a0  Class_RegisterResourceEntry
+// 009945a0  Wwise::Class_RegisterResourceEntry
 
 /* AI guess (low): Class_RegisterResourceEntry - creates entry and registers it with helpers
    AI name (med): Creates entry, registers via table helpers */
 
 undefined4
-Class_RegisterResourceEntry
+Wwise::Class_RegisterResourceEntry
           (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
           undefined4 param_5,int param_6,int param_7)
 
@@ -8786,11 +8790,11 @@ Class_RegisterResourceEntry
 
 
 
-// 00994640  Pool_FreeAllNodes
+// 00994640  Wwise::Pool_FreeAllNodes
 
 /* AI name (high): Frees pool nodes through AK MemoryMgr::Free */
 
-undefined4 Pool_FreeAllNodes(void)
+undefined4 Wwise::Pool_FreeAllNodes(void)
 
 {
   undefined4 *puVar1;
@@ -8818,11 +8822,11 @@ undefined4 Pool_FreeAllNodes(void)
 
 
 
-// 009946b0  Audio_ResetPool
+// 009946b0  Wwise::Audio_ResetPool
 
 /* AI name (med): frees pooled audio buffers and resets */
 
-undefined4 Audio_ResetPool(void)
+undefined4 Wwise::Audio_ResetPool(void)
 
 {
   void *pvVar1;
@@ -8879,12 +8883,12 @@ undefined4 Audio_ResetPool(void)
 
 
 
-// 00994780  Factory_RegisterAndInit
+// 00994780  Wwise::Factory_RegisterAndInit
 
 /* AI guess (low): Factory_RegisterAndInit - creates object, registers and initializes it
    AI name (med): Creates, registers, initializes object via pool */
 
-int Factory_RegisterAndInit
+int Wwise::Factory_RegisterAndInit
               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
@@ -8920,11 +8924,11 @@ int Factory_RegisterAndInit
 
 
 
-// 009948d0  Pool_InitFreeList
+// 009948d0  Wwise::Pool_InitFreeList
 
 /* AI name (med): Allocates 8-byte entry pool via MemoryMgr, links free list */
 
-undefined4 Pool_InitFreeList(int param_1,undefined4 param_2,long param_3)
+undefined4 Wwise::Pool_InitFreeList(int param_1,undefined4 param_2,long param_3)
 
 {
   int *piVar1;
@@ -8971,11 +8975,11 @@ undefined4 Pool_InitFreeList(int param_1,undefined4 param_2,long param_3)
 
 
 
-// 00994a70  Obj_ReleaseAndClear
+// 00994a70  Wwise::Obj_ReleaseAndClear
 
 /* AI name (med): Calls release helper when pointer set, then clears it */
 
-void Obj_ReleaseAndClear(void)
+void Wwise::Obj_ReleaseAndClear(void)
 
 {
   int *in_ECX;
@@ -8989,11 +8993,11 @@ void Obj_ReleaseAndClear(void)
 
 
 
-// 00994c00  Pool_ReleaseNode
+// 00994c00  Wwise::Pool_ReleaseNode
 
 /* AI name (med): returns node to pool free list or frees block */
 
-void Pool_ReleaseNode(int *param_1,int *param_2)
+void Wwise::Pool_ReleaseNode(int *param_1,int *param_2)
 
 {
   int *in_ECX;
@@ -9020,9 +9024,9 @@ void Pool_ReleaseNode(int *param_1,int *param_2)
 
 
 
-// 00994cc0  TnT::CExecuteScriptRequest::vf00_dup
+// 00994cc0  Wwise::TnT__CExecuteScriptRequest_vf00_dup
 
-void TnT::CExecuteScriptRequest::vf00_dup(byte param_1)
+void Wwise::TnT__CExecuteScriptRequest_vf00_dup(byte param_1)
 
 {
   Obj_CallSlot4IfSet();
@@ -9034,11 +9038,11 @@ void TnT::CExecuteScriptRequest::vf00_dup(byte param_1)
 
 
 
-// 00994cf0  Table_ClearEntriesById
+// 00994cf0  Wwise::Table_ClearEntriesById
 
 /* AI name (med): locks table, clears entries matching id */
 
-void Table_ClearEntriesById(int param_1)
+void Wwise::Table_ClearEntriesById(int param_1)
 
 {
   undefined4 *puVar1;
@@ -9057,12 +9061,12 @@ void Table_ClearEntriesById(int param_1)
 
 
 
-// 00994d30  Obj_ClearFlagByKey
+// 00994d30  Wwise::Obj_ClearFlagByKey
 
 /* AI guess (low): Obj_ClearFlagByKey - Finds entry by key under lock, clears flag
    AI name (med): Locked lookup by key, clears flag */
 
-void Obj_ClearFlagByKey(int param_1)
+void Wwise::Obj_ClearFlagByKey(int param_1)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -9088,11 +9092,11 @@ void Obj_ClearFlagByKey(int param_1)
 
 
 
-// 00994d80  Lookup_ReadFlagsForId
+// 00994d80  Wwise::Lookup_ReadFlagsForId
 
 /* AI name (med): Finds node by id, writes two flag bytes */
 
-void Lookup_ReadFlagsForId(int param_1,undefined1 *param_2,undefined1 *param_3)
+void Wwise::Lookup_ReadFlagsForId(int param_1,undefined1 *param_2,undefined1 *param_3)
 
 {
   undefined4 *puVar1;
@@ -9125,13 +9129,13 @@ LAB_00994d9d:
 
 
 
-// 00994de0  Events_DispatchToListenerList
+// 00994de0  Wwise::Events_DispatchToListenerList
 
 /* AI guess (low): Events_DispatchToListeners - walks listener list, invokes callback and sends
    event
    AI name (med): Walks listeners, invokes callback, sends event */
 
-void Events_DispatchToListenerList(int param_1,int param_2)
+void Wwise::Events_DispatchToListenerList(int param_1,int param_2)
 
 {
   int iVar1;
@@ -9191,11 +9195,11 @@ LAB_00994e06:
 
 
 
-// 00994ea0  Map_ContainsLocked
+// 00994ea0  Wwise::Map_ContainsLocked
 
 /* AI name (med): Locked search for matching id in list */
 
-bool Map_ContainsLocked(int param_1)
+bool Wwise::Map_ContainsLocked(int param_1)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -9219,11 +9223,11 @@ bool Map_ContainsLocked(int param_1)
 
 
 
-// 00994f00  Registry_IncrementRefById
+// 00994f00  Wwise::Registry_IncrementRefById
 
 /* AI name (med): locked lookup then increment count */
 
-void Registry_IncrementRefById(int param_1)
+void Wwise::Registry_IncrementRefById(int param_1)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -9253,11 +9257,11 @@ void Registry_IncrementRefById(int param_1)
 
 
 
-// 00994f50  Obj_ReleaseOwnedPtr
+// 00994f50  Wwise::Obj_ReleaseOwnedPtr
 
 /* AI name (med): releases owned pointer through helper, clears it */
 
-void Obj_ReleaseOwnedPtr(void)
+void Wwise::Obj_ReleaseOwnedPtr(void)
 
 {
   int *in_ECX;
@@ -9271,13 +9275,13 @@ void Obj_ReleaseOwnedPtr(void)
 
 
 
-// 00994f70  Obj_SetPointerReplace
+// 00994f70  Wwise::Obj_SetPointerReplace
 
 /* AI guess (low): Obj_SetPointerReplace - Sets pointer, calling helper first if already set
    AI guess (low): Obj_SetPointerReplace - Sets pointer, releasing previous if set
    AI name (med): sets pointer, releasing previous if set */
 
-void Obj_SetPointerReplace(int param_1)
+void Wwise::Obj_SetPointerReplace(int param_1)
 
 {
   int *in_ECX;
@@ -9293,11 +9297,11 @@ void Obj_SetPointerReplace(int param_1)
 
 
 
-// 00995040  Pool_GrowFreeList
+// 00995040  Wwise::Pool_GrowFreeList
 
 /* AI name (med): allocates one more node into free list */
 
-undefined4 Pool_GrowFreeList(void)
+undefined4 Wwise::Pool_GrowFreeList(void)
 
 {
   undefined4 *puVar1;
@@ -9317,11 +9321,11 @@ undefined4 Pool_GrowFreeList(void)
 
 
 
-// 00995080  Vector_Resize20
+// 00995080  Wwise::Vector_Resize20
 
 /* AI name (med): reallocates 20-byte element array, moves contents */
 
-undefined4 Vector_Resize20(int param_1)
+undefined4 Wwise::Vector_Resize20(int param_1)
 
 {
   int iVar1;
@@ -9369,11 +9373,11 @@ undefined4 Vector_Resize20(int param_1)
 
 
 
-// 00995190  Pool8_Alloc
+// 00995190  Wwise::Pool8_Alloc
 
 /* AI name (med): free-list pool allocator via AK::MemoryMgr::Malloc */
 
-undefined4 * Pool8_Alloc(undefined4 param_1)
+undefined4 * Wwise::Pool8_Alloc(undefined4 param_1)
 
 {
   int iVar1;
@@ -9410,11 +9414,11 @@ LAB_009951bc:
 
 
 
-// 00995200  List_EraseById
+// 00995200  Wwise::List_EraseById
 
 /* AI name (med): finds node by id, erases it, returns found code */
 
-undefined4 List_EraseById(int param_1)
+undefined4 Wwise::List_EraseById(int param_1)
 
 {
   int *piVar1;
@@ -9442,12 +9446,12 @@ undefined4 List_EraseById(int param_1)
 
 
 
-// 00995280  Vec20_AppendSlot
+// 00995280  Wwise::Vec20_AppendSlot
 
 /* AI guess (low): Unk_GetCombinedState - Combines two helper results
    AI name (med): grows vector by 20-byte slot and returns it */
 
-uint Vec20_AppendSlot(void)
+uint Wwise::Vec20_AppendSlot(void)
 
 {
   uint uVar1;
@@ -9471,11 +9475,11 @@ uint Vec20_AppendSlot(void)
 
 
 
-// 009952e0  Pool_FreeAllNodes
+// 009952e0  Wwise::Pool_FreeAllNodes
 
 /* AI name (med): frees list nodes back to pool or allocator */
 
-void Pool_FreeAllNodes(void)
+void Wwise::Pool_FreeAllNodes(void)
 
 {
   undefined4 *puVar1;
@@ -9501,11 +9505,11 @@ void Pool_FreeAllNodes(void)
 
 
 
-// 00995330  Wwise_Alloc
+// 00995330  Wwise::Wwise_Alloc
 
 /* AI name (high): Allocates via AK::MemoryMgr::Malloc */
 
-undefined4 Wwise_Alloc(void)
+undefined4 Wwise::Wwise_Alloc(void)
 
 {
   undefined4 *puVar1;
@@ -9531,12 +9535,12 @@ undefined4 Wwise_Alloc(void)
 
 
 
-// 009953f0  Table_ProcessKeyedEntry
+// 009953f0  Wwise::Table_ProcessKeyedEntry
 
 /* AI guess (low): Table_ProcessKeyedEntry - under lock, finds keyed entry and calls helper
    AI name (med): Locked keyed entry lookup then helper call */
 
-undefined4 Table_ProcessKeyedEntry(int param_1,undefined4 param_2)
+undefined4 Wwise::Table_ProcessKeyedEntry(int param_1,undefined4 param_2)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -9568,11 +9572,11 @@ LAB_00995449:
 
 
 
-// 00995460  Pool_AllocAndCopy5Dwords
+// 00995460  Wwise::Pool_AllocAndCopy5Dwords
 
 /* AI name (med): allocates from pool and copies five dwords */
 
-void Pool_AllocAndCopy5Dwords(undefined4 *param_1)
+void Wwise::Pool_AllocAndCopy5Dwords(undefined4 *param_1)
 
 {
   undefined4 *puVar1;
@@ -9590,11 +9594,11 @@ void Pool_AllocAndCopy5Dwords(undefined4 *param_1)
 
 
 
-// 00995490  Pool_FreeAll_995490
+// 00995490  Wwise::Pool_FreeAll_995490
 
 /* AI name (med): frees all pool blocks and resets counts */
 
-undefined4 Pool_FreeAll_995490(void)
+undefined4 Wwise::Pool_FreeAll_995490(void)
 
 {
   undefined4 *puVar1;
@@ -9622,11 +9626,11 @@ undefined4 Pool_FreeAll_995490(void)
 
 
 
-// 00995500  Pool_InitFreeList
+// 00995500  Wwise::Pool_InitFreeList
 
 /* AI name (high): allocates pool of 0x60 entries via AK MemoryMgr */
 
-undefined4 Pool_InitFreeList(int param_1,undefined4 param_2,long param_3)
+undefined4 Wwise::Pool_InitFreeList(int param_1,undefined4 param_2,long param_3)
 
 {
   undefined4 *puVar1;
@@ -9679,11 +9683,11 @@ undefined4 Pool_InitFreeList(int param_1,undefined4 param_2,long param_3)
 
 
 
-// 00995600  List_PopFreeNode
+// 00995600  Wwise::List_PopFreeNode
 
 /* AI name (med): pops node from free list and returns payload pointer */
 
-int List_PopFreeNode(void)
+int Wwise::List_PopFreeNode(void)
 
 {
   undefined4 *puVar1;
@@ -9710,12 +9714,12 @@ int List_PopFreeNode(void)
 
 
 
-// 00995670  Wrap_AllocCapacity64
+// 00995670  Wwise::Wrap_AllocCapacity64
 
 /* AI guess (low): Wrap_AllocCapacity64 - forwards allocation of size 0x40
    AI name (med): Forwards allocation of size 0x40 */
 
-void Wrap_AllocCapacity64(void)
+void Wwise::Wrap_AllocCapacity64(void)
 
 {
   Pool_InitFreeList(0x40,0xffffffff,DAT_01106dd4);
@@ -9724,12 +9728,12 @@ void Wrap_AllocCapacity64(void)
 
 
 
-// 00995690  Session_UpdateMemberStatus
+// 00995690  Wwise::Session_UpdateMemberStatus
 
 /* AI guess (low): Session_UpdateMemberStatus - Updates session member under critical section
    AI name (med): Updates session member under critical section */
 
-void Session_UpdateMemberStatus
+void Wwise::Session_UpdateMemberStatus
                (int param_1,undefined4 param_2,int param_3,undefined4 param_4,undefined4 param_5)
 
 {
@@ -9854,12 +9858,12 @@ void Session_UpdateMemberStatus
 
 
 
-// 00995910  Pool_FindOrAllocateNode
+// 00995910  Wwise::Pool_FindOrAllocateNode
 
 /* AI guess (low): Pool_FindOrAllocateNode - finds node by key or allocates from free list
    AI name (med): Finds node by key or allocates from free list */
 
-undefined4 * Pool_FindOrAllocateNode(int param_1)
+undefined4 * Wwise::Pool_FindOrAllocateNode(int param_1)
 
 {
   undefined4 *puVar1;
@@ -9906,11 +9910,11 @@ LAB_00995936:
 
 
 
-// 00995990  Pool_RemoveNodeByKey
+// 00995990  Wwise::Pool_RemoveNodeByKey
 
 /* AI name (med): Removes list node matching key, frees it or returns to pool */
 
-void Pool_RemoveNodeByKey(int param_1)
+void Wwise::Pool_RemoveNodeByKey(int param_1)
 
 {
   int *piVar1;
@@ -9953,11 +9957,11 @@ void Pool_RemoveNodeByKey(int param_1)
 
 
 
-// 00995a10  AKPool_DrainFreeList24
+// 00995a10  Wwise::AKPool_DrainFreeList24
 
 /* AI name (med): drains list and frees 0x18-stride nodes via memory manager */
 
-void AKPool_DrainFreeList24(void)
+void Wwise::AKPool_DrainFreeList24(void)
 
 {
   undefined4 *puVar1;
@@ -9984,11 +9988,12 @@ void AKPool_DrainFreeList24(void)
 
 
 
-// 00995a70  Sound_QueueEvent
+// 00995a70  Wwise::Sound_QueueEvent
 
 /* AI name (med): Locked allocation of sound event record */
 
-undefined4 Sound_QueueEvent(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+undefined4
+Wwise::Sound_QueueEvent(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -10023,13 +10028,13 @@ undefined4 Sound_QueueEvent(int *param_1,undefined4 param_2,undefined4 param_3,u
 
 
 
-// 00995b30  Events_DispatchToListenerEntry
+// 00995b30  Wwise::Events_DispatchToListenerEntry
 
 /* AI guess (low): Event_DispatchToListeners - Looks up listener entry, invokes callback and sends
    message
    AI name (med): Looks up listener entry, invokes callback, sends */
 
-void Events_DispatchToListenerEntry(int param_1,int param_2)
+void Wwise::Events_DispatchToListenerEntry(int param_1,int param_2)
 
 {
   int in_ECX;
@@ -10096,11 +10101,11 @@ LAB_00995b81:
 
 
 
-// 00995c30  Registry_RemoveLocked
+// 00995c30  Wwise::Registry_RemoveLocked
 
 /* AI name (med): under critical section, finds entry by id and removes */
 
-void Registry_RemoveLocked(int param_1,undefined4 param_2)
+void Wwise::Registry_RemoveLocked(int param_1,undefined4 param_2)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -10129,11 +10134,11 @@ void Registry_RemoveLocked(int param_1,undefined4 param_2)
 
 
 
-// 00995ca0  Registry_UnregisterEntry
+// 00995ca0  Wwise::Registry_UnregisterEntry
 
 /* AI name (med): locked list search and decrement */
 
-void Registry_UnregisterEntry(int param_1)
+void Wwise::Registry_UnregisterEntry(int param_1)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -10162,11 +10167,11 @@ void Registry_UnregisterEntry(int param_1)
 
 
 
-// 00995d00  Pool_Destroy
+// 00995d00  Wwise::Pool_Destroy
 
 /* AI name (med): Frees all nodes and backing block */
 
-undefined4 Pool_Destroy(void)
+undefined4 Wwise::Pool_Destroy(void)
 
 {
   undefined4 *puVar1;
@@ -10194,11 +10199,11 @@ undefined4 Pool_Destroy(void)
 
 
 
-// 00995d70  List_ReleaseAllThenFlush
+// 00995d70  Wwise::List_ReleaseAllThenFlush
 
 /* AI name (med): releases each list entry then flushes */
 
-void List_ReleaseAllThenFlush(void)
+void Wwise::List_ReleaseAllThenFlush(void)
 
 {
   int in_ECX;
@@ -10217,14 +10222,14 @@ void List_ReleaseAllThenFlush(void)
 
 
 
-// 00995e90  Table_LookupEntryWithIndex
+// 00995e90  Wwise::Table_LookupEntryWithIndex
 
 /* AI guess (low): Table_LookupEntryWithIndex_00995e90 - indexed table lookup with sentinel -1
    handling
    AI guess (low): Table_LookupEntryWithIndex - Indexed table lookup with -1 sentinel
    AI name (med): indexed table lookup with -1 sentinel handling */
 
-int Table_LookupEntryWithIndex(int param_1,undefined4 *param_2,undefined1 *param_3)
+int Wwise::Table_LookupEntryWithIndex(int param_1,undefined4 *param_2,undefined1 *param_3)
 
 {
   int iVar1;
@@ -10248,11 +10253,11 @@ int Table_LookupEntryWithIndex(int param_1,undefined4 *param_2,undefined1 *param
 
 
 
-// 00995ee0  Thread_ShutdownSignal
+// 00995ee0  Wwise::Thread_ShutdownSignal
 
 /* AI name (high): SetEvent, WaitForSingleObject, CloseHandle sequence */
 
-undefined4 Thread_ShutdownSignal(void)
+undefined4 Wwise::Thread_ShutdownSignal(void)
 
 {
   int in_ECX;
@@ -10276,11 +10281,11 @@ undefined4 Thread_ShutdownSignal(void)
 
 
 
-// 00995f60  Sound_LoadBankHeader
+// 00995f60  Wwise::Sound_LoadBankHeader
 
 /* AI name (high): parses AKBK/BKHD bank header */
 
-int Sound_LoadBankHeader(int *param_1)
+int Wwise::Sound_LoadBankHeader(int *param_1)
 
 {
   int *piVar1;
@@ -10363,11 +10368,11 @@ int Sound_LoadBankHeader(int *param_1)
 
 
 
-// 00996100  AK_InitMemoryPool
+// 00996100  Wwise::AK_InitMemoryPool
 
 /* AI name (high): creates AK memory pool, names it, allocates buffer */
 
-AKRESULT AK_InitMemoryPool(uint param_1,int param_2,wchar_t *param_3)
+AKRESULT Wwise::AK_InitMemoryPool(uint param_1,int param_2,wchar_t *param_3)
 
 {
   int iVar1;
@@ -10448,12 +10453,12 @@ LAB_009961d8:
 
 
 
-// 00996240  Stream_ReadNestedRecords
+// 00996240  Wwise::Stream_ReadNestedRecords
 
 /* AI guess (low): Stream_ReadNestedRecords - Reads record groups from stream with helpers
    AI name (med): Reads record groups from stream via helpers */
 
-int Stream_ReadNestedRecords(int param_1)
+int Wwise::Stream_ReadNestedRecords(int param_1)
 
 {
   int iVar1;
@@ -10522,12 +10527,12 @@ int Stream_ReadNestedRecords(int param_1)
 
 
 
-// 00996400  Audio_ReadPackedStreamData
+// 00996400  Wwise::Audio_ReadPackedStreamData
 
 /* AI guess (low): Audio_ReadPackedStreamData - reads stream blocks with memory manager allocs
    AI name (med): Reads stream blocks with memory manager allocs */
 
-int Audio_ReadPackedStreamData(int param_1)
+int Wwise::Audio_ReadPackedStreamData(int param_1)
 
 {
   int iVar1;
@@ -10583,11 +10588,11 @@ int Audio_ReadPackedStreamData(int param_1)
 
 
 
-// 00996540  NextIdWithHighBit
+// 00996540  Wwise::NextIdWithHighBit
 
 /* AI name (med): Returns incrementing id with top bit set */
 
-uint NextIdWithHighBit(void)
+uint Wwise::NextIdWithHighBit(void)
 
 {
   uint uVar1;
@@ -10599,11 +10604,11 @@ uint NextIdWithHighBit(void)
 
 
 
-// 00996560  Id_AllocNextTagged
+// 00996560  Wwise::Id_AllocNextTagged
 
 /* AI name (med): Returns next counter value with 0x40000000 tag bit */
 
-uint Id_AllocNextTagged(void)
+uint Wwise::Id_AllocNextTagged(void)
 
 {
   uint uVar1;
@@ -10615,11 +10620,11 @@ uint Id_AllocNextTagged(void)
 
 
 
-// 009965b0  Lookup_FindByKey
+// 009965b0  Wwise::Lookup_FindByKey
 
 /* AI name (med): list search by key, returns payload */
 
-undefined4 * Lookup_FindByKey(int param_1)
+undefined4 * Wwise::Lookup_FindByKey(int param_1)
 
 {
   undefined4 *puVar1;
@@ -10638,11 +10643,11 @@ undefined4 * Lookup_FindByKey(int param_1)
 
 
 
-// 00996630  Sound_InitIndexedPool
+// 00996630  Wwise::Sound_InitIndexedPool
 
 /* AI name (med): Initialises indexed entry pool with links */
 
-undefined4 Sound_InitIndexedPool(int param_1,undefined4 param_2,long param_3)
+undefined4 Wwise::Sound_InitIndexedPool(int param_1,undefined4 param_2,long param_3)
 
 {
   int *piVar1;
@@ -10689,11 +10694,11 @@ undefined4 Sound_InitIndexedPool(int param_1,undefined4 param_2,long param_3)
 
 
 
-// 00996820  Pool_InitFreeList36
+// 00996820  Wwise::Pool_InitFreeList36
 
 /* AI name (high): allocates 0x24-stride pool and links free list */
 
-undefined4 Pool_InitFreeList36(int param_1,undefined4 param_2,long param_3)
+undefined4 Wwise::Pool_InitFreeList36(int param_1,undefined4 param_2,long param_3)
 
 {
   int *piVar1;
@@ -10740,11 +10745,11 @@ undefined4 Pool_InitFreeList36(int param_1,undefined4 param_2,long param_3)
 
 
 
-// 00996d10  Vec8_GrowCapacity
+// 00996d10  Wwise::Vec8_GrowCapacity
 
 /* AI name (med): reallocates 8-byte element array (same as 009927c0) */
 
-undefined4 Vec8_GrowCapacity(int param_1)
+undefined4 Wwise::Vec8_GrowCapacity(int param_1)
 
 {
   int iVar1;
@@ -10780,11 +10785,11 @@ undefined4 Vec8_GrowCapacity(int param_1)
 
 
 
-// 00996db0  Vec_GrowQword
+// 00996db0  Wwise::Vec_GrowQword
 
 /* AI name (med): reallocates 8-byte element array with added capacity */
 
-undefined4 Vec_GrowQword(int param_1)
+undefined4 Wwise::Vec_GrowQword(int param_1)
 
 {
   int iVar1;
@@ -10820,11 +10825,11 @@ undefined4 Vec_GrowQword(int param_1)
 
 
 
-// 00996ee0  Obj_DeleteLocks
+// 00996ee0  Wwise::Obj_DeleteLocks
 
 /* AI name (med): Deletes four critical sections and resets vtable */
 
-void Obj_DeleteLocks(void)
+void Wwise::Obj_DeleteLocks(void)
 
 {
   undefined4 *in_ECX;
@@ -10841,11 +10846,11 @@ void Obj_DeleteLocks(void)
 
 
 
-// 00996f20  Table_LookupUnderLock
+// 00996f20  Wwise::Table_LookupUnderLock
 
 /* AI name (med): critical section lookup of entry by key value */
 
-undefined4 Table_LookupUnderLock(int param_1)
+undefined4 Wwise::Table_LookupUnderLock(int param_1)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -10876,11 +10881,11 @@ LAB_00996f4b:
 
 
 
-// 00996f70  Sound_UnloadAllBanks
+// 00996f70  Wwise::Sound_UnloadAllBanks
 
 /* AI name (high): Unloads sound banks via AK SoundEngine UnloadBank */
 
-AKRESULT Sound_UnloadAllBanks(void)
+AKRESULT Wwise::Sound_UnloadAllBanks(void)
 
 {
   int iVar1;
@@ -10928,13 +10933,13 @@ AKRESULT Sound_UnloadAllBanks(void)
 
 
 
-// 00997040  Table_LockedScanStrHash
+// 00997040  Wwise::Table_LockedScanStrHash
 
 /* AI guess (low): Unk_LockedScan_00997040 - Locked list scan with helper
    AI guess (low): Table_LockedScanStrHash - Locked list scan with string hash helper
    AI name (med): locked list scan using string hash lookup */
 
-int Table_LockedScanStrHash(ushort *param_1)
+int Wwise::Table_LockedScanStrHash(ushort *param_1)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -10972,11 +10977,11 @@ int Table_LockedScanStrHash(ushort *param_1)
 
 
 
-// 00997120  Buffer_FreeAndClear
+// 00997120  Wwise::Buffer_FreeAndClear
 
 /* AI name (med): frees memory buffer via MemoryMgr, zeroes */
 
-undefined4 Buffer_FreeAndClear(void)
+undefined4 Wwise::Buffer_FreeAndClear(void)
 
 {
   void *pvVar1;
@@ -10995,11 +11000,11 @@ undefined4 Buffer_FreeAndClear(void)
 
 
 
-// 00997160  IntArray_Grow
+// 00997160  Wwise::IntArray_Grow
 
 /* AI name (med): reallocates int array with extra capacity */
 
-undefined4 IntArray_Grow(int param_1)
+undefined4 Wwise::IntArray_Grow(int param_1)
 
 {
   int iVar1;
@@ -11032,11 +11037,11 @@ undefined4 IntArray_Grow(int param_1)
 
 
 
-// 00997230  Buffer_ResetAndFree
+// 00997230  Wwise::Buffer_ResetAndFree
 
 /* AI name (med): frees buffer and resets pointers */
 
-undefined4 Buffer_ResetAndFree(void)
+undefined4 Wwise::Buffer_ResetAndFree(void)
 
 {
   void *pvVar1;
@@ -11055,11 +11060,11 @@ undefined4 Buffer_ResetAndFree(void)
 
 
 
-// 00997270  Pool_Take4Byte
+// 00997270  Wwise::Pool_Take4Byte
 
 /* AI name (med): takes 4-byte slot from pool if capacity remains */
 
-uint Pool_Take4Byte(void)
+uint Wwise::Pool_Take4Byte(void)
 
 {
   char cVar1;
@@ -11080,11 +11085,11 @@ uint Pool_Take4Byte(void)
 
 
 
-// 009972d0  MemPool_PushNodeAlloc
+// 009972d0  Wwise::MemPool_PushNodeAlloc
 
 /* AI name (med): Allocates 8-byte node from pool and pushes onto list */
 
-undefined4 MemPool_PushNodeAlloc(void)
+undefined4 Wwise::MemPool_PushNodeAlloc(void)
 
 {
   undefined4 *puVar1;
@@ -11104,11 +11109,11 @@ undefined4 MemPool_PushNodeAlloc(void)
 
 
 
-// 00997310  Pool_GrowIfUnderLimit
+// 00997310  Wwise::Pool_GrowIfUnderLimit
 
 /* AI name (med): allocates pool block when count is under limit */
 
-undefined4 Pool_GrowIfUnderLimit(void)
+undefined4 Wwise::Pool_GrowIfUnderLimit(void)
 
 {
   undefined4 *puVar1;
@@ -11128,11 +11133,11 @@ undefined4 Pool_GrowIfUnderLimit(void)
 
 
 
-// 00997350  Pool_ReleaseNode
+// 00997350  Wwise::Pool_ReleaseNode
 
 /* AI name (med): Unlinks node, frees to memory manager or returns to pool */
 
-void Pool_ReleaseNode(int *param_1,int *param_2)
+void Wwise::Pool_ReleaseNode(int *param_1,int *param_2)
 
 {
   int *in_ECX;
@@ -11159,11 +11164,11 @@ void Pool_ReleaseNode(int *param_1,int *param_2)
 
 
 
-// 009973b0  Pool8_Allocate
+// 009973b0  Wwise::Pool8_Allocate
 
 /* AI name (med): returns next 8-byte slot, grows pool when full */
 
-uint Pool8_Allocate(void)
+uint Wwise::Pool8_Allocate(void)
 
 {
   char cVar1;
@@ -11184,13 +11189,13 @@ uint Pool8_Allocate(void)
 
 
 
-// 009973f0  Vec_AppendQwordSlot
+// 009973f0  Wwise::Vec_AppendQwordSlot
 
 /* AI guess (low): Wrap_Forward_996db0 - Forwards to FUN_00996db0
    AI guess (low): Wrap_Vec_GrowQword - Forwards to qword vector grow helper
    AI name (med): grows qword vector and returns new slot */
 
-uint Vec_AppendQwordSlot(void)
+uint Wwise::Vec_AppendQwordSlot(void)
 
 {
   char cVar1;
@@ -11211,11 +11216,11 @@ uint Vec_AppendQwordSlot(void)
 
 
 
-// 00997430  Pool_AllocNodeIfBelowMax
+// 00997430  Wwise::Pool_AllocNodeIfBelowMax
 
 /* AI name (med): allocates node if below max */
 
-undefined4 Pool_AllocNodeIfBelowMax(void)
+undefined4 Wwise::Pool_AllocNodeIfBelowMax(void)
 
 {
   undefined4 *puVar1;
@@ -11235,11 +11240,11 @@ undefined4 Pool_AllocNodeIfBelowMax(void)
 
 
 
-// 009974a0  Init_AudioObjectBase
+// 009974a0  Wwise::Init_AudioObjectBase
 
 /* AI name (med): sets vtable, fields, calls FUN_009aa450 */
 
-void Init_AudioObjectBase(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Wwise::Init_AudioObjectBase(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 *in_ECX;
@@ -11260,11 +11265,11 @@ void Init_AudioObjectBase(undefined4 param_1,undefined4 param_2,undefined4 param
 
 
 
-// 00997520  Array_ReleaseObjectsAndFree
+// 00997520  Wwise::Array_ReleaseObjectsAndFree
 
 /* AI name (med): releases each object then frees array buffer */
 
-void Array_ReleaseObjectsAndFree(void)
+void Wwise::Array_ReleaseObjectsAndFree(void)
 
 {
   int *piVar1;
@@ -11295,11 +11300,11 @@ void Array_ReleaseObjectsAndFree(void)
 
 
 
-// 00997590  Vec_NotifyAndFreeEntries_00997590
+// 00997590  Wwise::Vec_NotifyAndFreeEntries_00997590
 
 /* AI name (med): locked virtual notify over entries then frees buffer */
 
-void Vec_NotifyAndFreeEntries_00997590(void)
+void Wwise::Vec_NotifyAndFreeEntries_00997590(void)
 
 {
   int *piVar1;
@@ -11330,11 +11335,11 @@ void Vec_NotifyAndFreeEntries_00997590(void)
 
 
 
-// 00997600  List_ServiceAndRelease
+// 00997600  Wwise::List_ServiceAndRelease
 
 /* AI name (med): walks entries calling vtable 0xc, releases finished entries */
 
-void List_ServiceAndRelease(void)
+void Wwise::List_ServiceAndRelease(void)
 
 {
   int *piVar1;
@@ -11370,11 +11375,11 @@ void List_ServiceAndRelease(void)
 
 
 
-// 009976a0  Obj_InitWithCriticalSections
+// 009976a0  Wwise::Obj_InitWithCriticalSections
 
 /* AI name (med): vtable init, critical sections, zero fields */
 
-void Obj_InitWithCriticalSections(void)
+void Wwise::Obj_InitWithCriticalSections(void)
 
 {
   undefined4 *in_ECX;
@@ -11412,11 +11417,11 @@ void Obj_InitWithCriticalSections(void)
 
 
 
-// 00997760  Class_DestroyLocks
+// 00997760  Wwise::Class_DestroyLocks
 
 /* AI name (med): Deletes several critical sections and helper */
 
-void Class_DestroyLocks(byte param_1)
+void Wwise::Class_DestroyLocks(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -11436,13 +11441,13 @@ void Class_DestroyLocks(byte param_1)
 
 
 
-// 009977c0  Wrap_IntArrayAppend
+// 009977c0  Wwise::Wrap_IntArrayAppend
 
 /* AI guess (low): Wrap_Forward_997160 - Forwards to FUN_00997160
    AI guess (low): Wrap_IntArrayGrow - Forwards to int array grow helper
    AI name (med): appends int to int array via grow helper */
 
-undefined4 * Wrap_IntArrayAppend(undefined4 param_1)
+undefined4 * Wwise::Wrap_IntArrayAppend(undefined4 param_1)
 
 {
   undefined4 *puVar1;
@@ -11467,11 +11472,11 @@ undefined4 * Wrap_IntArrayAppend(undefined4 param_1)
 
 
 
-// 00997810  Pool_AllocNode8
+// 00997810  Wwise::Pool_AllocNode8
 
 /* AI name (med): Takes free node or allocates 8-byte node */
 
-undefined4 * Pool_AllocNode8(undefined4 param_1)
+undefined4 * Wwise::Pool_AllocNode8(undefined4 param_1)
 
 {
   int iVar1;
@@ -11508,11 +11513,11 @@ LAB_0099783c:
 
 
 
-// 00997880  AK_FreeMemoryPool
+// 00997880  Wwise::AK_FreeMemoryPool
 
 /* AI name (high): drains free list via AK MemoryMgr::Free */
 
-void AK_FreeMemoryPool(void)
+void Wwise::AK_FreeMemoryPool(void)
 
 {
   undefined4 *puVar1;
@@ -11538,11 +11543,11 @@ void AK_FreeMemoryPool(void)
 
 
 
-// 00997900  Pool_AllocNode
+// 00997900  Wwise::Pool_AllocNode
 
 /* AI name (med): Takes node from free list or allocates via AK MemoryMgr */
 
-undefined4 * Pool_AllocNode(undefined4 *param_1)
+undefined4 * Wwise::Pool_AllocNode(undefined4 *param_1)
 
 {
   int iVar1;
@@ -11585,13 +11590,13 @@ LAB_0099792c:
 
 
 
-// 009979d0  Map_FindOrInsertPairValue
+// 009979d0  Wwise::Map_FindOrInsertPairValue
 
 /* AI guess (low): Wrap_Call_00996d10 - Thin wrapper around one helper
    AI guess (low): Wrap_Call_00996D10 - Thin wrapper; calls 8-byte vector grow
    AI name (med): finds pair by key or appends new pair slot */
 
-int * Map_FindOrInsertPairValue(int param_1,int param_2)
+int * Wwise::Map_FindOrInsertPairValue(int param_1,int param_2)
 
 {
   int *piVar1;
@@ -11636,11 +11641,11 @@ int * Map_FindOrInsertPairValue(int param_1,int param_2)
 
 
 
-// 00997a90  Pool_AllocNode12
+// 00997a90  Wwise::Pool_AllocNode12
 
 /* AI name (med): takes node from free list or allocates 12 bytes */
 
-int Pool_AllocNode12(void)
+int Wwise::Pool_AllocNode12(void)
 
 {
   undefined4 *puVar1;
@@ -11674,11 +11679,11 @@ LAB_00997abc:
 
 
 
-// 00997b00  Pool_ReleaseList
+// 00997b00  Wwise::Pool_ReleaseList
 
 /* AI name (med): returns list nodes to pool or frees */
 
-void Pool_ReleaseList(void)
+void Wwise::Pool_ReleaseList(void)
 
 {
   undefined4 *puVar1;
@@ -11704,11 +11709,11 @@ void Pool_ReleaseList(void)
 
 
 
-// 00997b90  Queue_RemoveEntriesById
+// 00997b90  Wwise::Queue_RemoveEntriesById
 
 /* AI name (med): Removes matching entries, frees them, signals event */
 
-int Queue_RemoveEntriesById(int param_1)
+int Wwise::Queue_RemoveEntriesById(int param_1)
 
 {
   int *piVar1;
@@ -11792,11 +11797,11 @@ LAB_00997d04:
 
 
 
-// 00997d20  Callback_DispatchIfPending
+// 00997d20  Wwise::Callback_DispatchIfPending
 
 /* AI name (med): under lock, checks pending entry and invokes callback */
 
-void Callback_DispatchIfPending(undefined4 *param_1,undefined4 param_2)
+void Wwise::Callback_DispatchIfPending(undefined4 *param_1,undefined4 param_2)
 
 {
   bool bVar1;
@@ -11822,11 +11827,11 @@ void Callback_DispatchIfPending(undefined4 *param_1,undefined4 param_2)
 
 
 
-// 00997da0  Pool_ReleaseWithLock
+// 00997da0  Wwise::Pool_ReleaseWithLock
 
 /* AI name (med): Locks, clears matching entries and releases node */
 
-void Pool_ReleaseWithLock(int param_1)
+void Wwise::Pool_ReleaseWithLock(int param_1)
 
 {
   undefined4 *puVar1;
@@ -11849,11 +11854,11 @@ void Pool_ReleaseWithLock(int param_1)
 
 
 
-// 00997e10  Bank_Unload
+// 00997e10  Wwise::Bank_Unload
 
 /* AI name (high): unloads bank, rejects init bank while others loaded */
 
-AKRESULT Bank_Unload(int param_1,undefined4 param_2,undefined4 param_3)
+AKRESULT Wwise::Bank_Unload(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -11928,11 +11933,11 @@ AKRESULT Bank_Unload(int param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00998030  Vec_PushPointer
+// 00998030  Wwise::Vec_PushPointer
 
 /* AI name (med): appends pointer to array, checks capacity first */
 
-void Vec_PushPointer(int param_1,undefined4 param_2)
+void Wwise::Vec_PushPointer(int param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -11959,11 +11964,11 @@ void Vec_PushPointer(int param_1,undefined4 param_2)
 
 
 
-// 00998080  Table_AcquireEntryRef
+// 00998080  Wwise::Table_AcquireEntryRef
 
 /* AI name (med): Finds table entry and increments refcount */
 
-int Table_AcquireEntryRef(int param_1,int param_2,int *param_3,int *param_4)
+int Wwise::Table_AcquireEntryRef(int param_1,int param_2,int *param_3,int *param_4)
 
 {
   int *piVar1;
@@ -12000,11 +12005,11 @@ int Table_AcquireEntryRef(int param_1,int param_2,int *param_3,int *param_4)
 
 
 
-// 00998120  Sound_GetOrCreateObject
+// 00998120  Wwise::Sound_GetOrCreateObject
 
 /* AI name (med): looks up or creates object via cache */
 
-int Sound_GetOrCreateObject(int param_1,undefined4 param_2,undefined4 *param_3)
+int Wwise::Sound_GetOrCreateObject(int param_1,undefined4 param_2,undefined4 *param_3)
 
 {
   undefined4 uVar1;
@@ -12042,13 +12047,13 @@ LAB_009981ec:
 
 
 
-// 00998210  Resource_LoadByIdCheck
+// 00998210  Wwise::Resource_LoadByIdCheck
 
 /* AI guess (low): Resource_LoadByIdCheck - Looks up resource by id, loads or queues it, returns
    status
    AI name (med): Looks up resource by id, loads or queues it */
 
-int Resource_LoadByIdCheck(int param_1,undefined4 param_2,undefined4 param_3)
+int Wwise::Resource_LoadByIdCheck(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 uVar1;
@@ -12100,12 +12105,12 @@ LAB_00998337:
 
 
 
-// 00998350  Stream_LoadAndCacheBuffer
+// 00998350  Wwise::Stream_LoadAndCacheBuffer
 
 /* AI guess (low): Locked_CallsCritSec - Critical section wraps several helpers
    AI name (med): stream buffer load, hash table cache, header parse */
 
-int Stream_LoadAndCacheBuffer(int param_1,undefined4 param_2)
+int Wwise::Stream_LoadAndCacheBuffer(int param_1,undefined4 param_2)
 
 {
   undefined4 uVar1;
@@ -12142,11 +12147,11 @@ LAB_00998411:
 
 
 
-// 00998430  Sound_LookupOrCreate
+// 00998430  Wwise::Sound_LookupOrCreate
 
 /* AI name (med): looks up or creates sound object under critical section */
 
-int Sound_LookupOrCreate(int param_1,undefined4 param_2)
+int Wwise::Sound_LookupOrCreate(int param_1,undefined4 param_2)
 
 {
   undefined4 uVar1;
@@ -12183,12 +12188,12 @@ LAB_009984ef:
 
 
 
-// 00998510  Resolve_ObjectById
+// 00998510  Wwise::Resolve_ObjectById
 
 /* AI guess (low): Resolve_ObjectById - looks up id in tables, locks, returns status
    AI name (med): Looks up id in tables under lock, returns status */
 
-int Resolve_ObjectById(int param_1,undefined4 param_2)
+int Wwise::Resolve_ObjectById(int param_1,undefined4 param_2)
 
 {
   undefined4 uVar1;
@@ -12225,11 +12230,11 @@ LAB_009985cf:
 
 
 
-// 009985f0  Bank_LoadById
+// 009985f0  Wwise::Bank_LoadById
 
 /* AI name (med): looks up bank by id, loads or queues it */
 
-int Bank_LoadById(int param_1,undefined4 param_2)
+int Wwise::Bank_LoadById(int param_1,undefined4 param_2)
 
 {
   undefined4 uVar1;
@@ -12266,12 +12271,12 @@ LAB_009986af:
 
 
 
-// 009986d0  Resource_LoadOrCreate
+// 009986d0  Wwise::Resource_LoadOrCreate
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* AI name (med): Looks up resource, creates and caches under lock */
 
-int Resource_LoadOrCreate(int param_1,undefined4 param_2)
+int Wwise::Resource_LoadOrCreate(int param_1,undefined4 param_2)
 
 {
   undefined4 uVar1;
@@ -12314,11 +12319,11 @@ LAB_009987b1:
 
 
 
-// 009987d0  Resource_LookupOrCreate
+// 009987d0  Wwise::Resource_LookupOrCreate
 
 /* AI name (med): Looks up resource by id, creates entry if missing */
 
-int Resource_LookupOrCreate(int param_1,undefined4 param_2)
+int Wwise::Resource_LookupOrCreate(int param_1,undefined4 param_2)
 
 {
   undefined4 uVar1;
@@ -12357,12 +12362,12 @@ LAB_0099889e:
 
 
 
-// 009988c0  Network_HandleMessageType4
+// 009988c0  Wwise::Network_HandleMessageType4
 
 /* AI guess (low): Network_HandleMessageType4 - resolves object and calls handler
    AI name (med): Resolves object, calls handler for message type 4 */
 
-int Network_HandleMessageType4(int param_1,undefined4 param_2)
+int Wwise::Network_HandleMessageType4(int param_1,undefined4 param_2)
 
 {
   undefined4 uVar1;
@@ -12402,11 +12407,11 @@ LAB_00998989:
 
 
 
-// 009989a0  Map_FindOrInsertKeyB
+// 009989a0  Wwise::Map_FindOrInsertKeyB
 
 /* AI name (med): Finds key in list or inserts new pair */
 
-int * Map_FindOrInsertKeyB(int param_1,int param_2)
+int * Wwise::Map_FindOrInsertKeyB(int param_1,int param_2)
 
 {
   undefined4 *puVar1;
@@ -12439,11 +12444,11 @@ LAB_009989bd:
 
 
 
-// 009989f0  List_RemoveAndRecycle
+// 009989f0  Wwise::List_RemoveAndRecycle
 
 /* AI name (med): unlinks matching node and pushes to free list */
 
-void List_RemoveAndRecycle(int param_1)
+void Wwise::List_RemoveAndRecycle(int param_1)
 
 {
   int *piVar1;
@@ -12481,11 +12486,11 @@ void List_RemoveAndRecycle(int param_1)
 
 
 
-// 00998a40  Audio_FreeBlock
+// 00998a40  Wwise::Audio_FreeBlock
 
 /* AI name (med): Returns block to AK allocator pool */
 
-undefined4 Audio_FreeBlock(void)
+undefined4 Wwise::Audio_FreeBlock(void)
 
 {
   undefined4 *puVar1;
@@ -12513,11 +12518,11 @@ undefined4 Audio_FreeBlock(void)
 
 
 
-// 00998ab0  Sound_FreePoolBlocks
+// 00998ab0  Wwise::Sound_FreePoolBlocks
 
 /* AI name (high): Frees AK memory pool blocks and resets counts */
 
-undefined4 Sound_FreePoolBlocks(void)
+undefined4 Wwise::Sound_FreePoolBlocks(void)
 
 {
   undefined4 *puVar1;
@@ -12545,11 +12550,11 @@ undefined4 Sound_FreePoolBlocks(void)
 
 
 
-// 00998b20  PairVec_FindOrAppend
+// 00998b20  Wwise::PairVec_FindOrAppend
 
 /* AI name (med): searches pair vector for key or appends new pair */
 
-int * PairVec_FindOrAppend(int param_1,int param_2)
+int * Wwise::PairVec_FindOrAppend(int param_1,int param_2)
 
 {
   int *piVar1;
@@ -12594,12 +12599,12 @@ int * PairVec_FindOrAppend(int param_1,int param_2)
 
 
 
-// 00998ba0  List_MoveAllToFreeList
+// 00998ba0  Wwise::List_MoveAllToFreeList
 
 /* AI guess (low): Unk_Leaf_00998ba0 - Small leaf, no callees or strings
    AI name (med): moves all list nodes onto free list */
 
-void List_MoveAllToFreeList(void)
+void Wwise::List_MoveAllToFreeList(void)
 
 {
   int *piVar1;
@@ -12619,11 +12624,11 @@ void List_MoveAllToFreeList(void)
 
 
 
-// 00998bd0  AudioMem_ReleasePools
+// 00998bd0  Wwise::AudioMem_ReleasePools
 
 /* AI name (med): releases audio memory pools under critical section */
 
-void AudioMem_ReleasePools(char param_1)
+void Wwise::AudioMem_ReleasePools(char param_1)
 
 {
   undefined4 uVar1;
@@ -12671,11 +12676,11 @@ void AudioMem_ReleasePools(char param_1)
 
 
 
-// 00998cf0  Network_ProcessMessageList
+// 00998cf0  Wwise::Network_ProcessMessageList
 
 /* AI name (med): dispatches typed messages from stream */
 
-int Network_ProcessMessageList(undefined4 param_1,undefined4 param_2)
+int Wwise::Network_ProcessMessageList(undefined4 param_1,undefined4 param_2)
 
 {
   char cVar1;
@@ -12745,11 +12750,11 @@ int Network_ProcessMessageList(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00998ec0  Stream_ReadPairTable
+// 00998ec0  Wwise::Stream_ReadPairTable
 
 /* AI name (med): Reads count then 8-byte entries via allocator */
 
-int Stream_ReadPairTable(int *param_1)
+int Wwise::Stream_ReadPairTable(int *param_1)
 
 {
   int *piVar1;
@@ -12796,11 +12801,11 @@ int Stream_ReadPairTable(int *param_1)
 
 
 
-// 00998fc0  Bank_ParseChunkRecords
+// 00998fc0  Wwise::Bank_ParseChunkRecords
 
 /* AI name (med): Reads chunk headers by type and stores parsed sections */
 
-int Bank_ParseChunkRecords(int param_1,int param_2)
+int Wwise::Bank_ParseChunkRecords(int param_1,int param_2)
 
 {
   int iVar1;
@@ -12860,12 +12865,12 @@ int Bank_ParseChunkRecords(int param_1,int param_2)
 
 
 
-// 00999110  Math_PowCalc
+// 00999110  Wwise::Math_PowCalc
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* AI name (med): Calls pow intrinsic with helper data */
 
-int Math_PowCalc(int param_1,uint param_2)
+int Wwise::Math_PowCalc(int param_1,uint param_2)
 
 {
   char cVar1;
@@ -12988,11 +12993,11 @@ LAB_009993aa:
 
 
 
-// 009994c0  Str_SetOwnedWide
+// 009994c0  Wwise::Str_SetOwnedWide
 
 /* AI name (med): copies wide string into owned buffer, frees old entry */
 
-undefined4 Str_SetOwnedWide(int param_1,wchar_t *param_2,undefined4 *param_3)
+undefined4 Wwise::Str_SetOwnedWide(int param_1,wchar_t *param_2,undefined4 *param_3)
 
 {
   size_t sVar1;
@@ -13031,11 +13036,11 @@ LAB_009994f6:
 
 
 
-// 00999580  Pool_FreeAllBlocks
+// 00999580  Wwise::Pool_FreeAllBlocks
 
 /* AI name (high): frees pool blocks via AK memory manager */
 
-undefined4 Pool_FreeAllBlocks(void)
+undefined4 Wwise::Pool_FreeAllBlocks(void)
 
 {
   undefined4 *puVar1;
@@ -13063,11 +13068,11 @@ undefined4 Pool_FreeAllBlocks(void)
 
 
 
-// 009995f0  AkObject_ReleaseAndFree
+// 009995f0  Wwise::AkObject_ReleaseAndFree
 
 /* AI name (high): refcount decrement then AK MemoryMgr free */
 
-undefined4 AkObject_ReleaseAndFree(undefined4 param_1)
+undefined4 Wwise::AkObject_ReleaseAndFree(undefined4 param_1)
 
 {
   LONG LVar1;
@@ -13087,11 +13092,11 @@ undefined4 AkObject_ReleaseAndFree(undefined4 param_1)
 
 
 
-// 00999640  List_FreeAllNodes
+// 00999640  Wwise::List_FreeAllNodes
 
 /* AI name (med): Frees every list node then calls cleanup */
 
-void List_FreeAllNodes(int *param_1)
+void Wwise::List_FreeAllNodes(int *param_1)
 
 {
   param_1 = (int *)*param_1;
@@ -13107,12 +13112,12 @@ void List_FreeAllNodes(int *param_1)
 
 
 
-// 00999680  Audio_SubmitEventWithDedupe
+// 00999680  Wwise::Audio_SubmitEventWithDedupe
 
 /* AI guess (low): Audio_SubmitEventWithDedupe - looks up event id, dispatches or posts it
    AI name (med): Looks up event id, dispatches or posts it */
 
-int Audio_SubmitEventWithDedupe
+int Wwise::Audio_SubmitEventWithDedupe
               (uint param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
               undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8,
               int *param_9)
@@ -13248,11 +13253,11 @@ LAB_0099990c:
 
 
 
-// 00999980  Pool_DestroyRefItems
+// 00999980  Wwise::Pool_DestroyRefItems
 
 /* AI name (med): Releases refcounted items and frees array */
 
-undefined4 Pool_DestroyRefItems(void)
+undefined4 Wwise::Pool_DestroyRefItems(void)
 
 {
   undefined4 *puVar1;
@@ -13291,13 +13296,13 @@ undefined4 Pool_DestroyRefItems(void)
 
 
 
-// 00999a30  Str_SetOwnedWideLocked
+// 00999a30  Wwise::Str_SetOwnedWideLocked
 
 /* AI guess (low): CriticalSection_CallWrapped - locks and forwards call
    AI guess (low): CriticalSection_CallWrapped - Locks, sets wide string, unlocks
    AI name (med): locks critical section, sets owned wide string, unlocks */
 
-undefined4 Str_SetOwnedWideLocked(undefined4 param_1,undefined4 param_2)
+undefined4 Wwise::Str_SetOwnedWideLocked(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 uVar1;
@@ -13311,11 +13316,11 @@ undefined4 Str_SetOwnedWideLocked(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00999a70  Map_GetOrCreateWideId
+// 00999a70  Wwise::Map_GetOrCreateWideId
 
 /* AI name (med): finds wide string id or creates new entry */
 
-int Map_GetOrCreateWideId(wchar_t *param_1,int *param_2)
+int Wwise::Map_GetOrCreateWideId(wchar_t *param_1,int *param_2)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -13352,12 +13357,12 @@ int Map_GetOrCreateWideId(wchar_t *param_1,int *param_2)
 
 
 
-// 00999b30  Pool_DestroyAndFree
+// 00999b30  Wwise::Pool_DestroyAndFree
 
 /* AI guess (low): Pool_DestroyAndFree - Frees pool memory via AK memory manager
    AI name (med): Frees pool memory via AK memory manager */
 
-undefined4 Pool_DestroyAndFree(void)
+undefined4 Wwise::Pool_DestroyAndFree(void)
 
 {
   void *pvVar1;
@@ -13382,14 +13387,14 @@ undefined4 Pool_DestroyAndFree(void)
 
 
 
-// 00999bb0  Audio_ProcessQueueEntry
+// 00999bb0  Wwise::Audio_ProcessQueueEntry
 
 /* WARNING: Removing unreachable block (ram,0x00999ce7) */
 /* AI guess (low): Audio_ProcessQueueEntry - Critical-section queue processing with dispatch;
    truncated
    AI name (med): Critical-section queue processing, pool release, bank unload */
 
-int Audio_ProcessQueueEntry(void)
+int Wwise::Audio_ProcessQueueEntry(void)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -13479,11 +13484,11 @@ int Audio_ProcessQueueEntry(void)
 
 
 
-// 00999d50  Thread_WaitTwoHandles
+// 00999d50  Wwise::Thread_WaitTwoHandles
 
 /* AI name (high): Waits on two handles dispatching event one */
 
-undefined4 Thread_WaitTwoHandles(int param_1)
+undefined4 Wwise::Thread_WaitTwoHandles(int param_1)
 
 {
   DWORD DVar1;
@@ -13504,11 +13509,11 @@ undefined4 Thread_WaitTwoHandles(int param_1)
 
 
 
-// 00999db0  Worker_StartThread
+// 00999db0  Wwise::Worker_StartThread
 
 /* AI name (high): creates two events and worker thread via CreateThread */
 
-char Worker_StartThread(void)
+char Wwise::Worker_StartThread(void)
 
 {
   HANDLE pvVar1;
@@ -13528,13 +13533,13 @@ char Worker_StartThread(void)
 
 
 
-// 00999e10  Obj_InitAllocatorPool
+// 00999e10  Wwise::Obj_InitAllocatorPool
 
 /* AI guess (low): Obj_InitAllocatorPool - initializes pool fields via allocator calls
    AI guess (low): Obj_InitAllocatorPool - Initializes pool fields via allocator calls
    AI name (med): initializes pool via allocator calls, starts worker */
 
-void Obj_InitAllocatorPool(void)
+void Wwise::Obj_InitAllocatorPool(void)
 
 {
   int iVar1;
@@ -13564,12 +13569,12 @@ void Obj_InitAllocatorPool(void)
 
 
 
-// 00999ea0  Timer_DeltaSeconds
+// 00999ea0  Wwise::Timer_DeltaSeconds
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* AI name (med): 64-bit tick difference divided by frequency */
 
-float10 Timer_DeltaSeconds(uint *param_1,uint *param_2)
+float10 Wwise::Timer_DeltaSeconds(uint *param_1,uint *param_2)
 
 {
   return (float10)CONCAT44((param_1[1] - param_2[1]) - (uint)(*param_1 < *param_2),
@@ -13578,11 +13583,11 @@ float10 Timer_DeltaSeconds(uint *param_1,uint *param_2)
 
 
 
-// 00999f60  Vec_PopRecord28
+// 00999f60  Wwise::Vec_PopRecord28
 
 /* AI name (med): Pops 0x28-byte record from end of vector */
 
-void Vec_PopRecord28(undefined4 *param_1,undefined4 *param_2)
+void Wwise::Vec_PopRecord28(undefined4 *param_1,undefined4 *param_2)
 
 {
   int in_ECX;
@@ -13608,11 +13613,11 @@ void Vec_PopRecord28(undefined4 *param_1,undefined4 *param_2)
 
 
 
-// 0099a010  AK_GrowPool
+// 0099a010  Wwise::AK_GrowPool
 
 /* AI name (med): grows node pool and copies existing entries */
 
-undefined4 AK_GrowPool(int param_1)
+undefined4 Wwise::AK_GrowPool(int param_1)
 
 {
   int iVar1;
@@ -13657,11 +13662,11 @@ undefined4 AK_GrowPool(int param_1)
 
 
 
-// 0099a0e0  Pool_AllocBlock
+// 0099a0e0  Wwise::Pool_AllocBlock
 
 /* AI name (med): allocates 0x140 block via AK MemoryMgr under lock */
 
-undefined4 Pool_AllocBlock(void)
+undefined4 Wwise::Pool_AllocBlock(void)
 
 {
   void *pvVar1;
@@ -13680,11 +13685,11 @@ undefined4 Pool_AllocBlock(void)
 
 
 
-// 0099a170  Pool_Alloc0x28
+// 0099a170  Wwise::Pool_Alloc0x28
 
 /* AI name (med): Allocates 0x28-byte slot from pool */
 
-uint Pool_Alloc0x28(void)
+uint Wwise::Pool_Alloc0x28(void)
 
 {
   uint uVar1;
@@ -13705,9 +13710,9 @@ uint Pool_Alloc0x28(void)
 
 
 
-// 0099a1c0  w_InitializeCriticalSection
+// 0099a1c0  Wwise::w_InitializeCriticalSection
 
-void w_InitializeCriticalSection(void)
+void Wwise::w_InitializeCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -13722,9 +13727,9 @@ void w_InitializeCriticalSection(void)
 
 
 
-// 0099a1f0  w_DeleteCriticalSection
+// 0099a1f0  Wwise::w_DeleteCriticalSection
 
-void w_DeleteCriticalSection(void)
+void Wwise::w_DeleteCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -13738,11 +13743,11 @@ void w_DeleteCriticalSection(void)
 
 
 
-// 0099a250  Table_FindOrAddEntry
+// 0099a250  Wwise::Table_FindOrAddEntry
 
 /* AI name (med): Finds entry by key or allocates new one */
 
-int * Table_FindOrAddEntry(int param_1)
+int * Wwise::Table_FindOrAddEntry(int param_1)
 
 {
   int *piVar1;
@@ -13770,11 +13775,11 @@ int * Table_FindOrAddEntry(int param_1)
 
 
 
-// 0099a2a0  Vec_EraseStride40
+// 0099a2a0  Wwise::Vec_EraseStride40
 
 /* AI name (med): erases 0x28-byte element by shifting remaining entries */
 
-int * Vec_EraseStride40(int param_1)
+int * Wwise::Vec_EraseStride40(int param_1)
 
 {
   int *piVar1;
@@ -13809,12 +13814,12 @@ int * Vec_EraseStride40(int param_1)
 
 
 
-// 0099a2f0  Sound_FreeBufferAndReset
+// 0099a2f0  Wwise::Sound_FreeBufferAndReset
 
 /* AI guess (low): Sound_FreeBufferAndReset - Frees owned buffer and resets pointers
    AI name (med): frees owned buffer and resets pointers */
 
-undefined4 Sound_FreeBufferAndReset(void)
+undefined4 Wwise::Sound_FreeBufferAndReset(void)
 
 {
   void *pvVar1;
@@ -13833,11 +13838,11 @@ undefined4 Sound_FreeBufferAndReset(void)
 
 
 
-// 0099a330  Obj_DestroyWithCS
+// 0099a330  Wwise::Obj_DestroyWithCS
 
 /* AI name (med): resets vtable, deletes critical section, optional free */
 
-void Obj_DestroyWithCS(byte param_1)
+void Wwise::Obj_DestroyWithCS(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -13854,11 +13859,11 @@ void Obj_DestroyWithCS(byte param_1)
 
 
 
-// 0099a370  Pool_ReleaseBufferLocked
+// 0099a370  Wwise::Pool_ReleaseBufferLocked
 
 /* AI name (med): Frees pooled buffer under critical section */
 
-undefined4 Pool_ReleaseBufferLocked(void)
+undefined4 Wwise::Pool_ReleaseBufferLocked(void)
 
 {
   void *pvVar1;
@@ -13879,11 +13884,11 @@ undefined4 Pool_ReleaseBufferLocked(void)
 
 
 
-// 0099a3c0  Table_FindEntryLocked
+// 0099a3c0  Wwise::Table_FindEntryLocked
 
 /* AI name (med): critical section guarded search of 0x28-byte entries */
 
-int * Table_FindEntryLocked(int param_1)
+int * Wwise::Table_FindEntryLocked(int param_1)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -13911,11 +13916,11 @@ int * Table_FindEntryLocked(int param_1)
 
 
 
-// 0099a420  Table_UpsertWithTimestamp
+// 0099a420  Wwise::Table_UpsertWithTimestamp
 
 /* AI name (med): Critical-section upsert of entry, records performance counter */
 
-undefined4 Table_UpsertWithTimestamp(int param_1,int *param_2,int param_3)
+undefined4 Wwise::Table_UpsertWithTimestamp(int param_1,int *param_2,int param_3)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -13956,11 +13961,11 @@ LAB_0099a465:
 
 
 
-// 0099a4c0  Net_QueryLatencyEstimate
+// 0099a4c0  Wwise::Net_QueryLatencyEstimate
 
 /* AI name (med): Performance counter latency with critical section */
 
-undefined4 Net_QueryLatencyEstimate(int param_1,uint *param_2)
+undefined4 Wwise::Net_QueryLatencyEstimate(int param_1,uint *param_2)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -14003,13 +14008,13 @@ undefined4 Net_QueryLatencyEstimate(int param_1,uint *param_2)
 
 
 
-// 0099a5c0  Wrap_LockedVecEraseStride40
+// 0099a5c0  Wwise::Wrap_LockedVecEraseStride40
 
 /* AI guess (low): Wrap_LockedCall_0099a2a0 - locks critical section, calls helper, returns one
    AI guess (low): Wrap_LockedCall_0099A2A0 - Locks, calls helper, returns one
    AI name (med): locks critical section, erases stride-40 entries */
 
-undefined4 Wrap_LockedVecEraseStride40(undefined4 param_1)
+undefined4 Wwise::Wrap_LockedVecEraseStride40(undefined4 param_1)
 
 {
   int in_ECX;
@@ -14022,12 +14027,12 @@ undefined4 Wrap_LockedVecEraseStride40(undefined4 param_1)
 
 
 
-// 0099a660  Score_ComputeWithCandidates
+// 0099a660  Wwise::Score_ComputeWithCandidates
 
 /* AI guess (low): Score_ComputeWithCandidates - computes bounded score from candidate list
    AI name (med): Computes bounded score from candidate list, vec3 distance */
 
-uint Score_ComputeWithCandidates(int param_1)
+uint Wwise::Score_ComputeWithCandidates(int param_1)
 
 {
   undefined1 uVar1;
@@ -14096,42 +14101,42 @@ LAB_0099a768:
 
 
 
-// 0099a780  Handles_ForEachMatchingNotify
+// 0099a780  Wwise::Handles_ForEachMatchingNotify
 // (thunk/external - skipped)
 
 // 0099a790  AK::SoundEngine::CancelBankCallbackCookie_dup
 // (thunk/external - skipped)
 
-// 0099a7a0  Handles_ForEachMatchingIdApply
+// 0099a7a0  Wwise::Handles_ForEachMatchingIdApply
 // (thunk/external - skipped)
 
 // 0099a7b0  AK::SoundEngine::CancelBankCallbackCookie_dup
 // (thunk/external - skipped)
 
-// 0099a7c0  Audio_ForEachMatchingId
+// 0099a7c0  Wwise::Audio_ForEachMatchingId
 // (thunk/external - skipped)
 
 // 0099a7d0  AK::SoundEngine::CancelBankCallbackCookie_dup
 // (thunk/external - skipped)
 
-// 0099a7e0  Handles_ForEachMatchingIdApplyB
+// 0099a7e0  Wwise::Handles_ForEachMatchingIdApplyB
 // (thunk/external - skipped)
 
 // 0099a7f0  AK::SoundEngine::CancelBankCallbackCookie_dup
 // (thunk/external - skipped)
 
-// 0099a800  Handles_ForEachMatchingIdNotify
+// 0099a800  Wwise::Handles_ForEachMatchingIdNotify
 // (thunk/external - skipped)
 
-// 0099a810  Wrap_ForwardIfGlobalSet
+// 0099a810  Wwise::Wrap_ForwardIfGlobalSet
 // (thunk/external - skipped)
 
-// 0099a820  Audio_LockedRemoveMatching
+// 0099a820  Wwise::Audio_LockedRemoveMatching
 
 /* AI guess (low): Unk_LockedUpdate - Locked call sequence with helpers
    AI name (med): Locked sound entry value lookup and removal */
 
-void Audio_LockedRemoveMatching(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Wwise::Audio_LockedRemoveMatching(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -14147,11 +14152,11 @@ void Audio_LockedRemoveMatching(undefined4 param_1,undefined4 param_2,undefined4
 
 
 
-// 0099a860  Lock_CallUnderCriticalSection
+// 0099a860  Wwise::Lock_CallUnderCriticalSection
 
 /* AI name (med): calls helper while holding critical section */
 
-void Lock_CallUnderCriticalSection(undefined4 param_1,undefined4 param_2)
+void Wwise::Lock_CallUnderCriticalSection(undefined4 param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -14167,12 +14172,12 @@ void Lock_CallUnderCriticalSection(undefined4 param_1,undefined4 param_2)
 
 
 
-// 0099a890  Audio_PlayEventLocked
+// 0099a890  Wwise::Audio_PlayEventLocked
 
 /* AI guess (low): Audio_PlayEventLocked - critical section guarded call with event parameters
    AI name (med): Guarded call with event value lookup */
 
-void Audio_PlayEventLocked(undefined4 param_1,int param_2)
+void Wwise::Audio_PlayEventLocked(undefined4 param_1,int param_2)
 
 {
   int iVar1;
@@ -14190,14 +14195,14 @@ void Audio_PlayEventLocked(undefined4 param_1,int param_2)
 
 
 
-// 0099a8e0  Wrap_ForwardLockedAudioPlay
+// 0099a8e0  Wwise::Wrap_ForwardLockedAudioPlay
 
 /* AI guess (low): Wrap_ForwardLocked_0099a8e0 - Enters critical section, forwards parameters,
    leaves
    AI guess (low): Wrap_ForwardLocked_0099A8E0 - Locks, forwards parameters, unlocks
    AI name (med): locks, plays event with stored params, unlocks */
 
-void Wrap_ForwardLockedAudioPlay(int param_1)
+void Wwise::Wrap_ForwardLockedAudioPlay(int param_1)
 
 {
   int iVar1;
@@ -14215,11 +14220,11 @@ void Wrap_ForwardLockedAudioPlay(int param_1)
 
 
 
-// 0099a920  Sync_LockedCallB9C92E0
+// 0099a920  Wwise::Sync_LockedCallB9C92E0
 
 /* AI name (med): Wide EnterCriticalSection around helper call */
 
-void Sync_LockedCallB9C92E0
+void Wwise::Sync_LockedCallB9C92E0
                (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
@@ -14236,11 +14241,11 @@ void Sync_LockedCallB9C92E0
 
 
 
-// 0099a950  Global_CallLockedHandler
+// 0099a950  Wwise::Global_CallLockedHandler
 
 /* AI name (med): locked handler dispatch with three args */
 
-void Global_CallLockedHandler(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Wwise::Global_CallLockedHandler(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 *puVar1;
@@ -14256,15 +14261,15 @@ void Global_CallLockedHandler(undefined4 param_1,undefined4 param_2,undefined4 p
 
 
 
-// 0099a980  Audio_StopMatchingId
+// 0099a980  Wwise::Audio_StopMatchingId
 // (thunk/external - skipped)
 
-// 0099a9a0  Class_LockedForward
+// 0099a9a0  Wwise::Class_LockedForward
 
 /* AI guess (low): Class_LockedForward - enters critical section, forwards to helper
    AI name (med): Locks, field lookup for id, removes matching entry */
 
-void Class_LockedForward(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Wwise::Class_LockedForward(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -14280,12 +14285,12 @@ void Class_LockedForward(undefined4 param_1,undefined4 param_2,undefined4 param_
 
 
 
-// 0099a9e0  Net_UpdateEntry
+// 0099a9e0  Wwise::Net_UpdateEntry
 
 /* AI guess (low): Net_UpdateEntry - Locks and forwards entry fields to helper
    AI name (med): Locks, forwards entry fields to helper */
 
-void Net_UpdateEntry(undefined4 param_1,int param_2)
+void Wwise::Net_UpdateEntry(undefined4 param_1,int param_2)
 
 {
   int iVar1;
@@ -14303,9 +14308,9 @@ void Net_UpdateEntry(undefined4 param_1,int param_2)
 
 
 
-// 0099aa60  w_EnterCriticalSection
+// 0099aa60  Wwise::w_EnterCriticalSection
 
-undefined4 w_EnterCriticalSection(void)
+undefined4 Wwise::w_EnterCriticalSection(void)
 
 {
   EnterCriticalSection((LPCRITICAL_SECTION)&DAT_0195af04);
@@ -14314,9 +14319,9 @@ undefined4 w_EnterCriticalSection(void)
 
 
 
-// 0099aa80  w_LeaveCriticalSection
+// 0099aa80  Wwise::w_LeaveCriticalSection
 
-undefined4 w_LeaveCriticalSection(void)
+undefined4 Wwise::w_LeaveCriticalSection(void)
 
 {
   LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_0195af04);
@@ -14325,11 +14330,11 @@ undefined4 w_LeaveCriticalSection(void)
 
 
 
-// 0099abb0  AK_AllocWithInit2
+// 0099abb0  Wwise::AK_AllocWithInit2
 
 /* AI name (med): Allocates via AK MemoryMgr::Malloc */
 
-undefined4 AK_AllocWithInit2(int param_1,undefined4 param_2,long param_3)
+undefined4 Wwise::AK_AllocWithInit2(int param_1,undefined4 param_2,long param_3)
 
 {
   int *piVar1;
@@ -14376,11 +14381,11 @@ undefined4 AK_AllocWithInit2(int param_1,undefined4 param_2,long param_3)
 
 
 
-// 0099acb0  Pool_InitNodes0xC
+// 0099acb0  Wwise::Pool_InitNodes0xC
 
 /* AI name (med): allocates node pool of 0xC-byte entries and links them */
 
-undefined4 Pool_InitNodes0xC(int param_1,undefined4 param_2,long param_3)
+undefined4 Wwise::Pool_InitNodes0xC(int param_1,undefined4 param_2,long param_3)
 
 {
   int *piVar1;
@@ -14427,11 +14432,11 @@ undefined4 Pool_InitNodes0xC(int param_1,undefined4 param_2,long param_3)
 
 
 
-// 0099ad80  AK_InitBlockPool
+// 0099ad80  Wwise::AK_InitBlockPool
 
 /* AI name (med): initializes block pool with allocator */
 
-undefined4 AK_InitBlockPool(int param_1,undefined4 param_2,long param_3)
+undefined4 Wwise::AK_InitBlockPool(int param_1,undefined4 param_2,long param_3)
 
 {
   int *piVar1;
@@ -14478,11 +14483,11 @@ undefined4 AK_InitBlockPool(int param_1,undefined4 param_2,long param_3)
 
 
 
-// 0099b100  Pool_InitStandardPools
+// 0099b100  Wwise::Pool_InitStandardPools
 
 /* AI name (med): Initializes several pools and a default record */
 
-int Pool_InitStandardPools(undefined4 param_1)
+int Wwise::Pool_InitStandardPools(undefined4 param_1)
 
 {
   int iVar1;
@@ -14523,11 +14528,11 @@ int Pool_InitStandardPools(undefined4 param_1)
 
 
 
-// 0099b1e0  Queue_PushLockedTail
+// 0099b1e0  Wwise::Queue_PushLockedTail
 
 /* AI name (high): appends node to tail under critical section */
 
-undefined4 Queue_PushLockedTail(int param_1,undefined4 param_2,int param_3)
+undefined4 Wwise::Queue_PushLockedTail(int param_1,undefined4 param_2,int param_3)
 
 {
   undefined4 uVar1;
@@ -14553,13 +14558,14 @@ undefined4 Queue_PushLockedTail(int param_1,undefined4 param_2,int param_3)
 
 
 
-// 0099b270  Audio_DispatchByTypeId
+// 0099b270  Wwise::Audio_DispatchByTypeId
 
 /* AI guess (low): Audio_DispatchByTypeId - iterates entries dispatching by op code 3 4 5
    AI name (med): Iterates entries, dispatching by op codes 3, 4, 5 */
 
 undefined4
-Audio_DispatchByTypeId(int param_1,int param_2,int param_3,undefined4 param_4,undefined4 param_5)
+Wwise::Audio_DispatchByTypeId
+          (int param_1,int param_2,int param_3,undefined4 param_4,undefined4 param_5)
 
 {
   int iVar1;
@@ -14585,11 +14591,11 @@ Audio_DispatchByTypeId(int param_1,int param_2,int param_3,undefined4 param_4,un
 
 
 
-// 0099b350  Voice_StealLowestPriority
+// 0099b350  Wwise::Voice_StealLowestPriority
 
 /* AI name (med): scans voices, steals lowest priority */
 
-bool Voice_StealLowestPriority(char param_1,int param_2,undefined4 param_3)
+bool Wwise::Voice_StealLowestPriority(char param_1,int param_2,undefined4 param_3)
 
 {
   int *piVar1;
@@ -14624,11 +14630,11 @@ bool Voice_StealLowestPriority(char param_1,int param_2,undefined4 param_3)
 
 
 
-// 0099b4e0  Pool_AllocNode
+// 0099b4e0  Wwise::Pool_AllocNode
 
 /* AI name (med): Allocates pool node from memory manager when available */
 
-undefined4 Pool_AllocNode(void)
+undefined4 Wwise::Pool_AllocNode(void)
 
 {
   undefined4 *puVar1;
@@ -14648,12 +14654,12 @@ undefined4 Pool_AllocNode(void)
 
 
 
-// 0099b580  AK_TryGrowPool
+// 0099b580  Wwise::AK_TryGrowPool
 
 /* AI guess (low): AK_TryGrowPool - allocates a pool chunk when under limit
    AI name (med): Allocates pool chunk when under limit */
 
-undefined4 AK_TryGrowPool(void)
+undefined4 Wwise::AK_TryGrowPool(void)
 
 {
   undefined4 *puVar1;
@@ -14673,12 +14679,12 @@ undefined4 AK_TryGrowPool(void)
 
 
 
-// 0099b620  AK_MemoryAllocate
+// 0099b620  Wwise::AK_MemoryAllocate
 
 /* AI guess (low): AK_MemoryAllocate - Allocates via AK memory manager
    AI name (high): Allocates via AK memory manager */
 
-undefined4 AK_MemoryAllocate(void)
+undefined4 Wwise::AK_MemoryAllocate(void)
 
 {
   undefined4 *puVar1;
@@ -14698,11 +14704,11 @@ undefined4 AK_MemoryAllocate(void)
 
 
 
-// 0099b700  Sound_StartPlayback
+// 0099b700  Wwise::Sound_StartPlayback
 
 /* AI name (high): Sound did not start: Priority was too low message */
 
-undefined4 Sound_StartPlayback(int *param_1,undefined4 param_2,undefined4 param_3)
+undefined4 Wwise::Sound_StartPlayback(int *param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined1 uVar1;
@@ -14748,13 +14754,14 @@ undefined4 Sound_StartPlayback(int *param_1,undefined4 param_2,undefined4 param_
 
 
 
-// 0099b810  Sound_StartPlayback
+// 0099b810  Wwise::Sound_StartPlayback
 
 /* AI name (high): Starts sound, logs priority-too-low message */
 
 undefined4
-Sound_StartPlayback(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                   undefined4 param_5,undefined4 param_6)
+Wwise::Sound_StartPlayback
+          (int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5,
+          undefined4 param_6)
 
 {
   undefined1 uVar1;
@@ -14794,13 +14801,13 @@ Sound_StartPlayback(int *param_1,undefined4 param_2,undefined4 param_3,undefined
 
 
 
-// 0099b920  Wrap_DispatchTypeThree
+// 0099b920  Wwise::Wrap_DispatchTypeThree
 
 /* AI guess (low): Wrap_CallWithTypeThree - Thin wrapper calling helper with constant type 3
    AI guess (low): Wrap_CallWithTypeThree - Calls helper with constant type 3
    AI name (med): calls dispatch helper with constant type 3 */
 
-void Wrap_DispatchTypeThree(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Wwise::Wrap_DispatchTypeThree(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   Audio_DispatchByTypeId(3,param_1,param_2,param_3,0);
@@ -14809,12 +14816,12 @@ void Wrap_DispatchTypeThree(undefined4 param_1,undefined4 param_2,undefined4 par
 
 
 
-// 0099b940  Registry_ForEachMatchingDispatch
+// 0099b940  Wwise::Registry_ForEachMatchingDispatch
 
 /* AI guess (low): Registry_ForEachMatchingDispatch - locks registry, dispatches to matching entries
    AI name (med): Locks registry, dispatches to matching entries */
 
-undefined4 Registry_ForEachMatchingDispatch(int param_1,int param_2,undefined4 param_3)
+undefined4 Wwise::Registry_ForEachMatchingDispatch(int param_1,int param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -14832,12 +14839,12 @@ undefined4 Registry_ForEachMatchingDispatch(int param_1,int param_2,undefined4 p
 
 
 
-// 0099b9a0  Lookup_NotifyMatchingEntries
+// 0099b9a0  Wwise::Lookup_NotifyMatchingEntries
 
 /* AI name (med): Under lock, notifies entries matching key pair */
 
 undefined4
-Lookup_NotifyMatchingEntries(int param_1,int param_2,undefined4 param_3,undefined4 param_4)
+Wwise::Lookup_NotifyMatchingEntries(int param_1,int param_2,undefined4 param_3,undefined4 param_4)
 
 {
   int iVar1;
@@ -14855,11 +14862,11 @@ Lookup_NotifyMatchingEntries(int param_1,int param_2,undefined4 param_3,undefine
 
 
 
-// 0099ba80  Pool_AllocNode
+// 0099ba80  Wwise::Pool_AllocNode
 
 /* AI name (med): Reuses free-list node or allocates new pool node */
 
-int Pool_AllocNode(void)
+int Wwise::Pool_AllocNode(void)
 
 {
   undefined4 *puVar1;
@@ -14893,11 +14900,11 @@ LAB_0099baac:
 
 
 
-// 0099bb20  AK_AllocFromPool
+// 0099bb20  Wwise::AK_AllocFromPool
 
 /* AI name (med): allocates node from pool, growing when needed */
 
-int * AK_AllocFromPool(int *param_1)
+int * Wwise::AK_AllocFromPool(int *param_1)
 
 {
   int *piVar1;
@@ -14930,11 +14937,11 @@ LAB_0099bb4c:
 
 
 
-// 0099bb90  Pool_AllocNode20
+// 0099bb90  Wwise::Pool_AllocNode20
 
 /* AI name (med): takes node from free list or allocates 20 bytes */
 
-int Pool_AllocNode20(void)
+int Wwise::Pool_AllocNode20(void)
 
 {
   undefined4 *puVar1;
@@ -14968,11 +14975,11 @@ LAB_0099bbbc:
 
 
 
-// 0099bc20  AK_FreeAllPool3
+// 0099bc20  Wwise::AK_FreeAllPool3
 
 /* AI name (med): frees pool nodes back to allocator */
 
-void AK_FreeAllPool3(void)
+void Wwise::AK_FreeAllPool3(void)
 
 {
   undefined4 *puVar1;
@@ -14998,11 +15005,11 @@ void AK_FreeAllPool3(void)
 
 
 
-// 0099bc80  Pool_FreeNodeList
+// 0099bc80  Wwise::Pool_FreeNodeList
 
 /* AI name (med): frees list nodes outside pool block range */
 
-void Pool_FreeNodeList(void)
+void Wwise::Pool_FreeNodeList(void)
 
 {
   undefined4 *puVar1;
@@ -15028,11 +15035,11 @@ void Pool_FreeNodeList(void)
 
 
 
-// 0099bce0  Pool_FreeListDrain
+// 0099bce0  Wwise::Pool_FreeListDrain
 
 /* AI name (med): drains free list, frees or returns to pool */
 
-void Pool_FreeListDrain(void)
+void Wwise::Pool_FreeListDrain(void)
 
 {
   undefined4 *puVar1;
@@ -15058,11 +15065,11 @@ void Pool_FreeListDrain(void)
 
 
 
-// 0099bd40  Pool_AllocAndStorePair
+// 0099bd40  Wwise::Pool_AllocAndStorePair
 
 /* AI name (med): allocates node and stores two values */
 
-undefined4 Pool_AllocAndStorePair(undefined4 param_1,undefined4 param_2)
+undefined4 Wwise::Pool_AllocAndStorePair(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -15078,13 +15085,14 @@ undefined4 Pool_AllocAndStorePair(undefined4 param_1,undefined4 param_2)
 
 
 
-// 0099bd70  Pool_AllocRecord4Dwords
+// 0099bd70  Wwise::Pool_AllocRecord4Dwords
 
 /* AI guess (low): Pool_AllocRecord4Dwords - Allocates record and stores four dword values
    AI name (med): Allocates record, stores four dwords */
 
 undefined4
-Pool_AllocRecord4Dwords(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+Wwise::Pool_AllocRecord4Dwords
+          (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined4 *puVar1;
@@ -15102,11 +15110,11 @@ Pool_AllocRecord4Dwords(undefined4 param_1,undefined4 param_2,undefined4 param_3
 
 
 
-// 0099bdb0  Sound_ProcessCommandQueue
+// 0099bdb0  Wwise::Sound_ProcessCommandQueue
 
 /* AI name (high): Dispatches queued sound commands by type then frees */
 
-void Sound_ProcessCommandQueue(void)
+void Wwise::Sound_ProcessCommandQueue(void)
 
 {
   int *piVar1;
@@ -15162,11 +15170,11 @@ void Sound_ProcessCommandQueue(void)
 
 
 
-// 0099bec0  MemoryMgr_FreeWrapper
+// 0099bec0  Wwise::MemoryMgr_FreeWrapper
 
 /* AI name (med): Calls MemoryMgr::Free */
 
-void MemoryMgr_FreeWrapper(int param_1)
+void Wwise::MemoryMgr_FreeWrapper(int param_1)
 
 {
   undefined4 *puVar1;
@@ -15207,13 +15215,13 @@ void MemoryMgr_FreeWrapper(int param_1)
 
 
 
-// 0099bf60  Query_CheckContainsKey
+// 0099bf60  Wwise::Query_CheckContainsKey
 
 /* AI guess (low): Query_CheckContainsKey - wrapper returning one or two from lookup result
    AI guess (low): Query_CheckContainsKey - Returns one or two from lookup result
    AI name (med): returns one or two from pool lookup result */
 
-int Query_CheckContainsKey(undefined4 param_1,undefined4 param_2)
+int Wwise::Query_CheckContainsKey(undefined4 param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -15228,11 +15236,11 @@ int Query_CheckContainsKey(undefined4 param_1,undefined4 param_2)
 
 
 
-// 0099bf90  Audio_RemoveEntryByKey
+// 0099bf90  Wwise::Audio_RemoveEntryByKey
 
 /* AI name (med): locks list, unlinks matching entry, frees node */
 
-undefined4 Audio_RemoveEntryByKey(int param_1)
+undefined4 Wwise::Audio_RemoveEntryByKey(int param_1)
 
 {
   undefined4 *puVar1;
@@ -15275,11 +15283,11 @@ undefined4 Audio_RemoveEntryByKey(int param_1)
 
 
 
-// 0099c060  AkPool_FreeAllBlocks
+// 0099c060  Wwise::AkPool_FreeAllBlocks
 
 /* AI name (med): Frees all pool blocks via AK memory manager */
 
-undefined4 AkPool_FreeAllBlocks(void)
+undefined4 Wwise::AkPool_FreeAllBlocks(void)
 
 {
   undefined4 *puVar1;
@@ -15307,11 +15315,11 @@ undefined4 AkPool_FreeAllBlocks(void)
 
 
 
-// 0099c0d0  Pool_FreeAll
+// 0099c0d0  Wwise::Pool_FreeAll
 
 /* AI name (med): Frees all pool nodes and buffer, resets counters */
 
-undefined4 Pool_FreeAll(void)
+undefined4 Wwise::Pool_FreeAll(void)
 
 {
   undefined4 *puVar1;
@@ -15339,11 +15347,11 @@ undefined4 Pool_FreeAll(void)
 
 
 
-// 0099c140  Pool_Destroy
+// 0099c140  Wwise::Pool_Destroy
 
 /* AI name (high): frees pool blocks via AK MemoryMgr::Free */
 
-undefined4 Pool_Destroy(void)
+undefined4 Wwise::Pool_Destroy(void)
 
 {
   undefined4 *puVar1;
@@ -15371,11 +15379,11 @@ undefined4 Pool_Destroy(void)
 
 
 
-// 0099c1b0  Audio_FindOrCreateEntry
+// 0099c1b0  Wwise::Audio_FindOrCreateEntry
 
 /* AI name (med): finds entry by id or allocates tag three entry */
 
-undefined4 Audio_FindOrCreateEntry(int param_1)
+undefined4 Wwise::Audio_FindOrCreateEntry(int param_1)
 
 {
   undefined4 *puVar1;
@@ -15408,11 +15416,11 @@ LAB_0099c1d2:
 
 
 
-// 0099c270  Wwise_Free
+// 0099c270  Wwise::Wwise_Free
 
 /* AI name (high): Frees via AK::MemoryMgr::Free */
 
-undefined4 Wwise_Free(void)
+undefined4 Wwise::Wwise_Free(void)
 
 {
   undefined4 *puVar1;
@@ -15437,11 +15445,11 @@ undefined4 Wwise_Free(void)
 
 
 
-// 0099c2e0  Class_ResetLockedState
+// 0099c2e0  Wwise::Class_ResetLockedState
 
 /* AI name (med): locks, resets sub-state, then unlocks */
 
-undefined4 Class_ResetLockedState(void)
+undefined4 Wwise::Class_ResetLockedState(void)
 
 {
   EnterCriticalSection((LPCRITICAL_SECTION)&DAT_0195af04);
@@ -15459,11 +15467,11 @@ undefined4 Class_ResetLockedState(void)
 
 
 
-// 0099c340  Audio_FlushPendingPool
+// 0099c340  Wwise::Audio_FlushPendingPool
 
 /* AI name (med): Drains pending pool list, frees via AK memory manager */
 
-void Audio_FlushPendingPool(void)
+void Wwise::Audio_FlushPendingPool(void)
 
 {
   undefined4 *puVar1;
@@ -15534,11 +15542,11 @@ void Audio_FlushPendingPool(void)
 
 
 
-// 0099c530  Pool_InitFreeList
+// 0099c530  Wwise::Pool_InitFreeList
 
 /* AI name (med): allocates pool block and links free list */
 
-undefined4 Pool_InitFreeList(int param_1,undefined4 param_2,long param_3)
+undefined4 Wwise::Pool_InitFreeList(int param_1,undefined4 param_2,long param_3)
 
 {
   int *piVar1;
@@ -15585,11 +15593,11 @@ undefined4 Pool_InitFreeList(int param_1,undefined4 param_2,long param_3)
 
 
 
-// 0099c6a0  Wwise_Malloc_B
+// 0099c6a0  Wwise::Wwise_Malloc_B
 
 /* AI name (high): Allocates via AK::MemoryMgr::Malloc */
 
-undefined4 Wwise_Malloc_B(int param_1,undefined4 param_2,long param_3)
+undefined4 Wwise::Wwise_Malloc_B(int param_1,undefined4 param_2,long param_3)
 
 {
   int *piVar1;
@@ -15636,11 +15644,11 @@ undefined4 Wwise_Malloc_B(int param_1,undefined4 param_2,long param_3)
 
 
 
-// 0099ca20  Vec12_RemoveLast
+// 0099ca20  Wwise::Vec12_RemoveLast
 
 /* AI name (med): Removes last 0xc-byte element and shifts */
 
-void Vec12_RemoveLast(undefined4 *param_1,undefined4 *param_2)
+void Wwise::Vec12_RemoveLast(undefined4 *param_1,undefined4 *param_2)
 
 {
   int in_ECX;
@@ -15666,11 +15674,11 @@ void Vec12_RemoveLast(undefined4 *param_1,undefined4 *param_2)
 
 
 
-// 0099cbd0  Audio_GrowEntryArray16
+// 0099cbd0  Wwise::Audio_GrowEntryArray16
 
 /* AI name (med): reallocates 0x10-stride entry array with copy */
 
-undefined4 Audio_GrowEntryArray16(int param_1)
+undefined4 Wwise::Audio_GrowEntryArray16(int param_1)
 
 {
   undefined4 *puVar1;
@@ -15712,11 +15720,11 @@ undefined4 Audio_GrowEntryArray16(int param_1)
 
 
 
-// 0099cca0  Pool_ReleaseNode_0099cca0
+// 0099cca0  Wwise::Pool_ReleaseNode_0099cca0
 
 /* AI name (med): unlinks node from list and returns it to pool */
 
-void Pool_ReleaseNode_0099cca0(int *param_1,int *param_2)
+void Wwise::Pool_ReleaseNode_0099cca0(int *param_1,int *param_2)
 
 {
   int *in_ECX;
@@ -15743,11 +15751,11 @@ void Pool_ReleaseNode_0099cca0(int *param_1,int *param_2)
 
 
 
-// 0099cd20  Array_GrowRecords12
+// 0099cd20  Wwise::Array_GrowRecords12
 
 /* AI name (med): Grows 12-byte record array, copies old entries, frees old buffer */
 
-undefined4 Array_GrowRecords12(int param_1)
+undefined4 Wwise::Array_GrowRecords12(int param_1)
 
 {
   undefined4 *puVar1;
@@ -15790,11 +15798,11 @@ undefined4 Array_GrowRecords12(int param_1)
 
 
 
-// 0099cde0  Array8_Grow
+// 0099cde0  Wwise::Array8_Grow
 
 /* AI name (med): Grows eight-byte entry array via memory manager */
 
-undefined4 Array8_Grow(int param_1)
+undefined4 Wwise::Array8_Grow(int param_1)
 
 {
   int iVar1;
@@ -15830,13 +15838,13 @@ undefined4 Array8_Grow(int param_1)
 
 
 
-// 0099cf20  Wrap_AllocAudio8Bytes
+// 0099cf20  Wwise::Wrap_AllocAudio8Bytes
 
 /* AI guess (low): Wrap_AudioReset - forwards to FUN_0099c6a0
    AI guess (low): Wrap_AudioReset - Forwards to 0099c6a0 reset
    AI name (med): allocates 8 bytes via audio allocator wrapper */
 
-void Wrap_AllocAudio8Bytes(void)
+void Wwise::Wrap_AllocAudio8Bytes(void)
 
 {
   Wwise_Malloc_B(8,0xffffffff,DAT_01106dd4);
@@ -15845,11 +15853,11 @@ void Wrap_AllocAudio8Bytes(void)
 
 
 
-// 0099cf40  Sound_StopAllPlaying
+// 0099cf40  Wwise::Sound_StopAllPlaying
 
 /* AI name (med): Under lock calls stop on every active sound object */
 
-undefined4 Sound_StopAllPlaying(void)
+undefined4 Wwise::Sound_StopAllPlaying(void)
 
 {
   int *piVar1;
@@ -15888,11 +15896,11 @@ undefined4 Sound_StopAllPlaying(void)
 
 
 
-// 0099d050  Map_NotifyMatchingListeners
+// 0099d050  Wwise::Map_NotifyMatchingListeners
 
 /* AI name (med): Walks listener list, notifies matching entries */
 
-undefined4 Map_NotifyMatchingListeners(int param_1,int param_2,int param_3)
+undefined4 Wwise::Map_NotifyMatchingListeners(int param_1,int param_2,int param_3)
 
 {
   int in_ECX;
@@ -15916,11 +15924,11 @@ undefined4 Map_NotifyMatchingListeners(int param_1,int param_2,int param_3)
 
 
 
-// 0099d0e0  Vec_EraseValue
+// 0099d0e0  Wwise::Vec_EraseValue
 
 /* AI name (med): Finds pointer value in vector and erases it */
 
-void Vec_EraseValue(int param_1)
+void Wwise::Vec_EraseValue(int param_1)
 
 {
   int in_ECX;
@@ -15954,11 +15962,11 @@ void Vec_EraseValue(int param_1)
 
 
 
-// 0099d220  Buf_FreeAndZeroB
+// 0099d220  Wwise::Buf_FreeAndZeroB
 
 /* AI name (med): frees buffer pointer and zeroes fields */
 
-undefined4 Buf_FreeAndZeroB(void)
+undefined4 Wwise::Buf_FreeAndZeroB(void)
 
 {
   void *pvVar1;
@@ -15977,11 +15985,11 @@ undefined4 Buf_FreeAndZeroB(void)
 
 
 
-// 0099d260  Pool_Alloc16
+// 0099d260  Wwise::Pool_Alloc16
 
 /* AI name (med): pops a 16-byte item from pool, returns pointer */
 
-uint Pool_Alloc16(void)
+uint Wwise::Pool_Alloc16(void)
 
 {
   char cVar1;
@@ -16002,11 +16010,11 @@ uint Pool_Alloc16(void)
 
 
 
-// 0099d300  Mem_AllocAkPool
+// 0099d300  Wwise::Mem_AllocAkPool
 
 /* AI name (med): AK::MemoryMgr::Malloc allocation wrapper */
 
-undefined4 Mem_AllocAkPool(void)
+undefined4 Wwise::Mem_AllocAkPool(void)
 
 {
   undefined4 *puVar1;
@@ -16026,11 +16034,11 @@ undefined4 Mem_AllocAkPool(void)
 
 
 
-// 0099d380  Pool_TakeNodeOrFail
+// 0099d380  Wwise::Pool_TakeNodeOrFail
 
 /* AI name (med): returns next buffer entry if under limit */
 
-uint Pool_TakeNodeOrFail(void)
+uint Wwise::Pool_TakeNodeOrFail(void)
 
 {
   uint uVar1;
@@ -16051,11 +16059,11 @@ uint Pool_TakeNodeOrFail(void)
 
 
 
-// 0099d3d0  Pool_Alloc8
+// 0099d3d0  Wwise::Pool_Alloc8
 
 /* AI name (med): Allocates 8-byte slot from pool */
 
-uint Pool_Alloc8(void)
+uint Wwise::Pool_Alloc8(void)
 
 {
   char cVar1;
@@ -16076,11 +16084,11 @@ uint Pool_Alloc8(void)
 
 
 
-// 0099d410  Pool_AllocNode12
+// 0099d410  Wwise::Pool_AllocNode12
 
 /* AI name (med): Allocates 12-byte node from pool with cap */
 
-undefined4 Pool_AllocNode12(void)
+undefined4 Wwise::Pool_AllocNode12(void)
 
 {
   undefined4 *puVar1;
@@ -16100,11 +16108,11 @@ undefined4 Pool_AllocNode12(void)
 
 
 
-// 0099d530  Obj_DestroyVtableFree
+// 0099d530  Wwise::Obj_DestroyVtableFree
 
 /* AI name (med): Resets vtable pointer, frees object */
 
-void Obj_DestroyVtableFree(byte param_1)
+void Wwise::Obj_DestroyVtableFree(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -16118,11 +16126,11 @@ void Obj_DestroyVtableFree(byte param_1)
 
 
 
-// 0099d560  Obj_InitVtableAndCounters
+// 0099d560  Wwise::Obj_InitVtableAndCounters
 
 /* AI name (med): sets vtable pointer and zeroes counters */
 
-void Obj_InitVtableAndCounters(void)
+void Wwise::Obj_InitVtableAndCounters(void)
 
 {
   undefined4 *in_ECX;
@@ -16140,11 +16148,11 @@ void Obj_InitVtableAndCounters(void)
 
 
 
-// 0099d5c0  Map_SetValueByKey
+// 0099d5c0  Wwise::Map_SetValueByKey
 
 /* AI name (med): finds key in pair list and sets value slot */
 
-undefined4 Map_SetValueByKey(int param_1,undefined4 param_2)
+undefined4 Wwise::Map_SetValueByKey(int param_1,undefined4 param_2)
 
 {
   int *piVar1;
@@ -16168,11 +16176,11 @@ undefined4 Map_SetValueByKey(int param_1,undefined4 param_2)
 
 
 
-// 0099d640  Table_LookupWithDefault
+// 0099d640  Wwise::Table_LookupWithDefault
 
 /* AI name (med): Searches pair table for key, else default value */
 
-undefined4 Table_LookupWithDefault(int param_1)
+undefined4 Wwise::Table_LookupWithDefault(int param_1)
 
 {
   int *piVar1;
@@ -16195,11 +16203,11 @@ undefined4 Table_LookupWithDefault(int param_1)
 
 
 
-// 0099d680  Map_GetOrDefault
+// 0099d680  Wwise::Map_GetOrDefault
 
 /* AI name (med): finds mapped value by key, else default */
 
-undefined4 Map_GetOrDefault(int param_1)
+undefined4 Wwise::Map_GetOrDefault(int param_1)
 
 {
   int *piVar1;
@@ -16222,13 +16230,13 @@ undefined4 Map_GetOrDefault(int param_1)
 
 
 
-// 0099d6c0  Map_FindNestedValue
+// 0099d6c0  Wwise::Map_FindNestedValue
 
 /* AI guess (low): Map_FindNestedValue - Two-level map lookup returning value
    AI guess (low): Map_FindNestedValue - Two-level map lookup returns value
    AI name (med): two-level map lookup returning value */
 
-int Map_FindNestedValue(int param_1,int param_2)
+int Wwise::Map_FindNestedValue(int param_1,int param_2)
 
 {
   int *piVar1;
@@ -16261,12 +16269,12 @@ LAB_0099d6e6:
 
 
 
-// 0099d720  Table_RemoveNestedEntry
+// 0099d720  Wwise::Table_RemoveNestedEntry
 
 /* AI guess (low): Table_RemoveNestedEntry - finds nested entry by two keys, releases it
    AI name (med): Finds nested entry by two keys, releases it */
 
-undefined4 Table_RemoveNestedEntry(int param_1,int param_2)
+undefined4 Wwise::Table_RemoveNestedEntry(int param_1,int param_2)
 
 {
   int *piVar1;
@@ -16312,13 +16320,13 @@ LAB_0099d747:
 
 
 
-// 0099d820  Table_RemoveAllNestedEntries
+// 0099d820  Wwise::Table_RemoveAllNestedEntries
 
 /* AI guess (low): Wrap_99d720 - Forwards to FUN_0099d720
    AI guess (low): Wrap_NestedRemove - Forwards to nested entry remove
    AI name (med): removes all nested entries for each table pair */
 
-undefined4 Table_RemoveAllNestedEntries(void)
+undefined4 Wwise::Table_RemoveAllNestedEntries(void)
 
 {
   int iVar1;
@@ -16348,11 +16356,11 @@ undefined4 Table_RemoveAllNestedEntries(void)
 
 
 
-// 0099d890  Pool_FindOrAllocSlot
+// 0099d890  Wwise::Pool_FindOrAllocSlot
 
 /* AI name (med): Finds key slot in 16-byte pool, allocates one if absent */
 
-int * Pool_FindOrAllocSlot(int param_1)
+int * Wwise::Pool_FindOrAllocSlot(int param_1)
 
 {
   int *piVar1;
@@ -16395,11 +16403,11 @@ int * Pool_FindOrAllocSlot(int param_1)
 
 
 
-// 0099d900  Vec_ClearAndFreeBuffer_0099d900
+// 0099d900  Wwise::Vec_ClearAndFreeBuffer_0099d900
 
 /* AI name (med): frees buffer and zeroes vector fields */
 
-undefined4 Vec_ClearAndFreeBuffer_0099d900(void)
+undefined4 Wwise::Vec_ClearAndFreeBuffer_0099d900(void)
 
 {
   void *pvVar1;
@@ -16418,11 +16426,11 @@ undefined4 Vec_ClearAndFreeBuffer_0099d900(void)
 
 
 
-// 0099d940  Pool_AllocNode
+// 0099d940  Wwise::Pool_AllocNode
 
 /* AI name (med): Takes node from free list or allocates via AK MemoryMgr */
 
-undefined4 * Pool_AllocNode(undefined4 param_1)
+undefined4 * Wwise::Pool_AllocNode(undefined4 param_1)
 
 {
   int iVar1;
@@ -16459,11 +16467,11 @@ LAB_0099d96c:
 
 
 
-// 0099d9b0  List_FindAndRemoveNode
+// 0099d9b0  Wwise::List_FindAndRemoveNode
 
 /* AI name (med): Finds node matching key and removes it */
 
-undefined4 List_FindAndRemoveNode(int param_1)
+undefined4 Wwise::List_FindAndRemoveNode(int param_1)
 
 {
   int *piVar1;
@@ -16491,11 +16499,11 @@ undefined4 List_FindAndRemoveNode(int param_1)
 
 
 
-// 0099d9f0  Find_PairStride12
+// 0099d9f0  Wwise::Find_PairStride12
 
 /* AI name (med): linear search over pairs */
 
-int * Find_PairStride12(int param_1,int param_2)
+int * Wwise::Find_PairStride12(int param_1,int param_2)
 
 {
   int *piVar1;
@@ -16513,11 +16521,11 @@ int * Find_PairStride12(int param_1,int param_2)
 
 
 
-// 0099da30  Map_FindOrInsertTriple
+// 0099da30  Wwise::Map_FindOrInsertTriple
 
 /* AI name (med): finds or inserts triple-keyed map entry */
 
-int * Map_FindOrInsertTriple(int param_1,int param_2,int param_3)
+int * Wwise::Map_FindOrInsertTriple(int param_1,int param_2,int param_3)
 
 {
   int *piVar1;
@@ -16548,11 +16556,11 @@ int * Map_FindOrInsertTriple(int param_1,int param_2,int param_3)
 
 
 
-// 0099daf0  Buffer_FreeAndClear2
+// 0099daf0  Wwise::Buffer_FreeAndClear2
 
 /* AI name (med): frees memory buffer via MemoryMgr, zeroes */
 
-undefined4 Buffer_FreeAndClear2(void)
+undefined4 Wwise::Buffer_FreeAndClear2(void)
 
 {
   void *pvVar1;
@@ -16571,11 +16579,11 @@ undefined4 Buffer_FreeAndClear2(void)
 
 
 
-// 0099db30  PairList_InsertOrUpdate
+// 0099db30  Wwise::PairList_InsertOrUpdate
 
 /* AI name (med): inserts key and value pair, grows via FUN_0099cde0 */
 
-int * PairList_InsertOrUpdate(int param_1,int param_2)
+int * Wwise::PairList_InsertOrUpdate(int param_1,int param_2)
 
 {
   int *piVar1;
@@ -16620,11 +16628,11 @@ int * PairList_InsertOrUpdate(int param_1,int param_2)
 
 
 
-// 0099dbe0  Pool_AllocNodeCopy
+// 0099dbe0  Wwise::Pool_AllocNodeCopy
 
 /* AI name (med): Pops free node and copies eight-byte value */
 
-undefined4 * Pool_AllocNodeCopy(undefined4 *param_1)
+undefined4 * Wwise::Pool_AllocNodeCopy(undefined4 *param_1)
 
 {
   int iVar1;
@@ -16663,11 +16671,11 @@ LAB_0099dc0c:
 
 
 
-// 0099dc60  Pool_DrainFreeList
+// 0099dc60  Wwise::Pool_DrainFreeList
 
 /* AI name (med): Frees list nodes back to pool or free list */
 
-void Pool_DrainFreeList(void)
+void Wwise::Pool_DrainFreeList(void)
 
 {
   undefined4 *puVar1;
@@ -16693,11 +16701,11 @@ void Pool_DrainFreeList(void)
 
 
 
-// 0099dcb0  Pool_FlushFreeList
+// 0099dcb0  Wwise::Pool_FlushFreeList
 
 /* AI name (med): drains free list, frees entries outside pool block */
 
-void Pool_FlushFreeList(void)
+void Wwise::Pool_FlushFreeList(void)
 
 {
   undefined4 *puVar1;
@@ -16723,12 +16731,12 @@ void Pool_FlushFreeList(void)
 
 
 
-// 0099dd10  PairList_FindAndDispatch
+// 0099dd10  Wwise::PairList_FindAndDispatch
 
 /* AI guess (low): PairList_FindAndDispatch - searches pair list, dispatches on match
    AI name (med): Searches pair list, dispatches on match */
 
-undefined4 PairList_FindAndDispatch(int param_1,undefined4 param_2)
+undefined4 Wwise::PairList_FindAndDispatch(int param_1,undefined4 param_2)
 
 {
   int *piVar1;
@@ -16752,11 +16760,11 @@ undefined4 PairList_FindAndDispatch(int param_1,undefined4 param_2)
 
 
 
-// 0099dd60  Table_RemoveKeyIfFound
+// 0099dd60  Wwise::Table_RemoveKeyIfFound
 
 /* AI name (med): Searches key pairs, removes match, else error 0x14 */
 
-undefined4 Table_RemoveKeyIfFound(int param_1,undefined4 param_2)
+undefined4 Wwise::Table_RemoveKeyIfFound(int param_1,undefined4 param_2)
 
 {
   int *piVar1;
@@ -16780,14 +16788,14 @@ undefined4 Table_RemoveKeyIfFound(int param_1,undefined4 param_2)
 
 
 
-// 0099ddb0  Table_CheckPairRelation
+// 0099ddb0  Wwise::Table_CheckPairRelation
 
 /* AI guess (low): Table_CheckPairRelation - Finds table pair and checks two helper results
    AI guess (low): Table_CheckPairRelation - Finds table pair, checks two helper results
    AI name (med): finds table pair, checks two map insert results */
 
 undefined4
-Table_CheckPairRelation
+Wwise::Table_CheckPairRelation
           (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,char param_5)
 
 {
@@ -16818,12 +16826,12 @@ Table_CheckPairRelation
 
 
 
-// 0099dea0  Obj_BuildAndDispatchRecord
+// 0099dea0  Wwise::Obj_BuildAndDispatchRecord
 
 /* AI guess (low): Obj_BuildAndDispatchRecord - builds record with float constants and dispatches
    AI name (med): Builds record with float constants, dispatches listeners */
 
-void Obj_BuildAndDispatchRecord(int param_1,int param_2,char param_3)
+void Wwise::Obj_BuildAndDispatchRecord(int param_1,int param_2,char param_3)
 
 {
   int *piVar1;
@@ -17035,11 +17043,11 @@ LAB_0099e2b8:
 
 
 
-// 0099e330  Audio_SetStateGroup
+// 0099e330  Wwise::Audio_SetStateGroup
 
 /* AI name (high): AK SoundEngine SetState with group and state */
 
-undefined4 Audio_SetStateGroup(ulong param_1,ulong param_2,undefined4 param_3)
+undefined4 Wwise::Audio_SetStateGroup(ulong param_1,ulong param_2,undefined4 param_3)
 
 {
   int *piVar1;
@@ -17099,12 +17107,12 @@ LAB_0099e39a:
 
 
 
-// 0099e470  Pool_AllocNodeResult
+// 0099e470  Wwise::Pool_AllocNodeResult
 
 /* AI guess (low): Result_MapCodeFromCall - Null check, helper call, maps to result codes
    AI name (med): null check, pool node copy, maps to result codes */
 
-undefined4 Pool_AllocNodeResult(int param_1,undefined4 param_2)
+undefined4 Wwise::Pool_AllocNodeResult(int param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -17125,11 +17133,11 @@ undefined4 Pool_AllocNodeResult(int param_1,undefined4 param_2)
 
 
 
-// 0099e4c0  Pool_RemoveNodesByValue
+// 0099e4c0  Wwise::Pool_RemoveNodesByValue
 
 /* AI name (med): removes list nodes matching value, frees */
 
-undefined4 Pool_RemoveNodesByValue(int param_1)
+undefined4 Wwise::Pool_RemoveNodesByValue(int param_1)
 
 {
   undefined4 *puVar1;
@@ -17172,11 +17180,11 @@ undefined4 Pool_RemoveNodesByValue(int param_1)
 
 
 
-// 0099e550  Pool_ClearChunks
+// 0099e550  Wwise::Pool_ClearChunks
 
 /* AI name (med): frees pool chunks via memory manager */
 
-undefined4 Pool_ClearChunks(void)
+undefined4 Wwise::Pool_ClearChunks(void)
 
 {
   undefined4 *puVar1;
@@ -17204,11 +17212,11 @@ undefined4 Pool_ClearChunks(void)
 
 
 
-// 0099e5c0  Pool_FreeAllNodes
+// 0099e5c0  Wwise::Pool_FreeAllNodes
 
 /* AI name (med): frees linked pool nodes and backing block */
 
-undefined4 Pool_FreeAllNodes(void)
+undefined4 Wwise::Pool_FreeAllNodes(void)
 
 {
   undefined4 *puVar1;
@@ -17236,12 +17244,12 @@ undefined4 Pool_FreeAllNodes(void)
 
 
 
-// 0099e630  MemoryMgr_FreeAndCall
+// 0099e630  Wwise::MemoryMgr_FreeAndCall
 
 /* AI guess (low): MemoryMgr_FreeAndCall - MemoryMgr::Free then one helper
    AI name (med): MemoryMgr Free then one helper */
 
-void MemoryMgr_FreeAndCall(void)
+void Wwise::MemoryMgr_FreeAndCall(void)
 
 {
   void *pvVar1;
@@ -17269,11 +17277,11 @@ void MemoryMgr_FreeAndCall(void)
 
 
 
-// 0099e690  Map_FindOrCreateEntry
+// 0099e690  Wwise::Map_FindOrCreateEntry
 
 /* AI name (med): finds entry by key, creates 0x48 object */
 
-int Map_FindOrCreateEntry(int param_1)
+int Wwise::Map_FindOrCreateEntry(int param_1)
 
 {
   int *piVar1;
@@ -17321,11 +17329,11 @@ int Map_FindOrCreateEntry(int param_1)
 
 
 
-// 0099e830  ObjList_FreeMatchingEntries
+// 0099e830  Wwise::ObjList_FreeMatchingEntries
 
 /* AI name (med): frees entries via AK::MemoryMgr::Free when flagged */
 
-undefined4 ObjList_FreeMatchingEntries(char param_1)
+undefined4 Wwise::ObjList_FreeMatchingEntries(char param_1)
 
 {
   undefined4 *puVar1;
@@ -17377,11 +17385,11 @@ undefined4 ObjList_FreeMatchingEntries(char param_1)
 
 
 
-// 0099e900  Obj_ResetAndFreeBuffer
+// 0099e900  Wwise::Obj_ResetAndFreeBuffer
 
 /* AI name (med): frees buffer and resets fields */
 
-void Obj_ResetAndFreeBuffer(void)
+void Wwise::Obj_ResetAndFreeBuffer(void)
 
 {
   void *pvVar1;
@@ -17403,11 +17411,11 @@ void Obj_ResetAndFreeBuffer(void)
 
 
 
-// 0099e970  Counter_IncrementByte0x30
+// 0099e970  Wwise::Counter_IncrementByte0x30
 
 /* AI name (med): Increments byte counter at offset 0x30 */
 
-void Counter_IncrementByte0x30(int param_1)
+void Wwise::Counter_IncrementByte0x30(int param_1)
 
 {
   *(char *)(param_1 + 0x30) = *(char *)(param_1 + 0x30) + '\x01';
@@ -17416,14 +17424,14 @@ void Counter_IncrementByte0x30(int param_1)
 
 
 
-// 0099e980  Buffer_InitIfBothNonZero
+// 0099e980  Wwise::Buffer_InitIfBothNonZero
 
 /* AI guess (low): Wrap_IfNonZeroCall - calls helper if both params nonzero
    AI guess (low): Wrap_IfBothNonZeroCall - Calls helper if both params nonzero
    AI name (med): calls buffer init helper only when both params nonzero */
 
 undefined4
-Buffer_InitIfBothNonZero
+Wwise::Buffer_InitIfBothNonZero
           (undefined4 param_1,int param_2,int param_3,undefined4 param_4,undefined4 param_5,
           undefined4 param_6,undefined4 param_7)
 
@@ -17439,12 +17447,12 @@ Buffer_InitIfBothNonZero
 
 
 
-// 0099e9c0  Stream_ReadBlockHeader
+// 0099e9c0  Wwise::Stream_ReadBlockHeader
 
 /* AI guess (low): Stream_ReadBlockHeader - copies block header fields and runs flag helpers
    AI name (med): Copies block header fields, runs flag helpers */
 
-undefined4 Stream_ReadBlockHeader(int param_1,uint *param_2)
+undefined4 Wwise::Stream_ReadBlockHeader(int param_1,uint *param_2)
 
 {
   uint uVar1;
@@ -17473,13 +17481,13 @@ undefined4 Stream_ReadBlockHeader(int param_1,uint *param_2)
 
 
 
-// 0099ea70  Sound_StopIfTypeOne
+// 0099ea70  Wwise::Sound_StopIfTypeOne
 
 /* AI guess (low): Audio_StopOnPredicate - returns code 0x26 or 1
    AI guess (low): Audio_StopOnPredicate - Returns code 0x26 or 1
    AI name (med): returns code 0x26 or 1, stops when type is one */
 
-undefined4 Sound_StopIfTypeOne(int param_1)
+undefined4 Wwise::Sound_StopIfTypeOne(int param_1)
 
 {
   undefined4 uVar1;
@@ -17494,12 +17502,12 @@ undefined4 Sound_StopIfTypeOne(int param_1)
 
 
 
-// 0099eaa0  Sound_HandleTypeTwoCommand
+// 0099eaa0  Wwise::Sound_HandleTypeTwoCommand
 
 /* AI guess (low): Sound_HandleTypeTwoCommand - Forwards type-2 command to subsystem
    AI name (med): forwards type-2 command to subsystem, returns code */
 
-undefined4 Sound_HandleTypeTwoCommand(int param_1)
+undefined4 Wwise::Sound_HandleTypeTwoCommand(int param_1)
 
 {
   undefined4 uVar1;
@@ -17514,11 +17522,11 @@ undefined4 Sound_HandleTypeTwoCommand(int param_1)
 
 
 
-// 0099ec30  AkArray_Grow
+// 0099ec30  Wwise::AkArray_Grow
 
 /* AI name (high): AK MemoryMgr malloc, copy, free old array */
 
-undefined4 AkArray_Grow(int param_1)
+undefined4 Wwise::AkArray_Grow(int param_1)
 
 {
   int iVar1;
@@ -17551,13 +17559,13 @@ undefined4 AkArray_Grow(int param_1)
 
 
 
-// 0099ed70  Obj_InitVtableZero
+// 0099ed70  Wwise::Obj_InitVtableZero
 
 /* AI guess (low): Obj_InitVtableZero - sets vtable and zeroes four fields
    AI guess (low): Obj_InitVtableZero - Sets vtable, zeroes four fields
    AI name (med): sets vtable and zeroes four fields */
 
-void Obj_InitVtableZero(void)
+void Wwise::Obj_InitVtableZero(void)
 
 {
   undefined4 *in_ECX;
@@ -17572,11 +17580,11 @@ void Obj_InitVtableZero(void)
 
 
 
-// 0099eda0  Audio_InitPathPool
+// 0099eda0  Wwise::Audio_InitPathPool
 
 /* AI name (high): Creates AK memory pool named Paths and allocates array */
 
-undefined4 Audio_InitPathPool(int param_1)
+undefined4 Wwise::Audio_InitPathPool(int param_1)
 
 {
   int iVar1;
@@ -17609,12 +17617,12 @@ undefined4 Audio_InitPathPool(int param_1)
 
 
 
-// 0099ee30  ObjList_ForEachTypeOne
+// 0099ee30  Wwise::ObjList_ForEachTypeOne
 
 /* AI guess (low): ObjList_ForEachTypeOne - loops list, calls FUN_009bf940 for type one
    AI name (med): Loops list, calls helper for type one */
 
-void ObjList_ForEachTypeOne(undefined4 param_1)
+void Wwise::ObjList_ForEachTypeOne(undefined4 param_1)
 
 {
   int in_ECX;
@@ -17634,11 +17642,11 @@ void ObjList_ForEachTypeOne(undefined4 param_1)
 
 
 
-// 0099eec0  AK_FreeWrapper
+// 0099eec0  Wwise::AK_FreeWrapper
 
 /* AI name (med): Calls AK MemoryMgr::Free */
 
-undefined4 AK_FreeWrapper(void)
+undefined4 Wwise::AK_FreeWrapper(void)
 
 {
   void *pvVar1;
@@ -17657,12 +17665,12 @@ undefined4 AK_FreeWrapper(void)
 
 
 
-// 0099ef60  Pool_TakeNextSlot
+// 0099ef60  Wwise::Pool_TakeNextSlot
 
 /* AI guess (low): Pool_TakeNextSlot - returns next slot from array, grows when empty
    AI name (med): Returns next slot from array, grows when empty */
 
-uint Pool_TakeNextSlot(void)
+uint Wwise::Pool_TakeNextSlot(void)
 
 {
   char cVar1;
@@ -17683,11 +17691,11 @@ uint Pool_TakeNextSlot(void)
 
 
 
-// 0099eff0  Pool_DestroyAllItems
+// 0099eff0  Wwise::Pool_DestroyAllItems
 
 /* AI name (med): Calls item destructors, frees buffers and pool */
 
-void Pool_DestroyAllItems(void)
+void Wwise::Pool_DestroyAllItems(void)
 
 {
   undefined4 *puVar1;
@@ -17723,11 +17731,11 @@ void Pool_DestroyAllItems(void)
 
 
 
-// 0099f070  Array_RemoveValueAndFree
+// 0099f070  Wwise::Array_RemoveValueAndFree
 
 /* AI name (med): removes element and frees it */
 
-undefined4 Array_RemoveValueAndFree(int param_1)
+undefined4 Wwise::Array_RemoveValueAndFree(int param_1)
 
 {
   int *piVar1;
@@ -17759,13 +17767,13 @@ undefined4 Array_RemoveValueAndFree(int param_1)
 
 
 
-// 0099f0e0  Obj_DecRefAndFinish
+// 0099f0e0  Wwise::Obj_DecRefAndFinish
 
 /* AI guess (low): Obj_DecRefAndFinish - Decrements byte counter at +0x30, finishes when zero
    AI guess (low): Obj_DecRefAndFinish - Decrements byte counter at 0x30, finishes at zero
    AI name (med): decrements byte counter, finishes via array remove at zero */
 
-undefined4 Obj_DecRefAndFinish(int param_1)
+undefined4 Wwise::Obj_DecRefAndFinish(int param_1)
 
 {
   undefined4 uVar1;
@@ -17782,13 +17790,13 @@ undefined4 Obj_DecRefAndFinish(int param_1)
 
 
 
-// 0099f140  Vec_AppendDwordSlot
+// 0099f140  Wwise::Vec_AppendDwordSlot
 
 /* AI guess (low): Wrap_Call_0099ec30 - Thin wrapper around one helper
    AI guess (low): Wrap_Call_0099EC30 - Thin wrapper around one helper
    AI name (med): grows array by dword slot and stores parameter */
 
-undefined4 * Vec_AppendDwordSlot(undefined4 param_1)
+undefined4 * Wwise::Vec_AppendDwordSlot(undefined4 param_1)
 
 {
   undefined4 *puVar1;
@@ -17813,11 +17821,11 @@ undefined4 * Vec_AppendDwordSlot(undefined4 param_1)
 
 
 
-// 0099f190  List_RemoveValue
+// 0099f190  Wwise::List_RemoveValue
 
 /* AI name (med): Removes first matching value from array */
 
-undefined4 List_RemoveValue(int param_1)
+undefined4 Wwise::List_RemoveValue(int param_1)
 
 {
   int *piVar1;
@@ -17846,11 +17854,11 @@ undefined4 List_RemoveValue(int param_1)
 
 
 
-// 0099f210  Registry_AddObject
+// 0099f210  Wwise::Registry_AddObject
 
 /* AI name (med): creates object and appends to registry */
 
-int Registry_AddObject(undefined4 param_1)
+int Wwise::Registry_AddObject(undefined4 param_1)
 
 {
   int *piVar1;
@@ -17877,13 +17885,13 @@ int Registry_AddObject(undefined4 param_1)
 
 
 
-// 0099f280  Set_AddUniqueWithLimit
+// 0099f280  Wwise::Set_AddUniqueWithLimit
 
 /* AI guess (low): Wrap_99f140 - Forwards to FUN_0099f140
    AI guess (low): Wrap_99F140 - Forwards to 0099f140
    AI name (med): adds value to small array if absent and room remains */
 
-undefined4 Set_AddUniqueWithLimit(int param_1,int param_2)
+undefined4 Wwise::Set_AddUniqueWithLimit(int param_1,int param_2)
 
 {
   undefined4 uVar1;
@@ -17907,11 +17915,11 @@ undefined4 Set_AddUniqueWithLimit(int param_1,int param_2)
 
 
 
-// 0099f300  Obj_DecrementRefOrError
+// 0099f300  Wwise::Obj_DecrementRefOrError
 
 /* AI name (med): decrements counter, releases when zero, else error */
 
-undefined4 Obj_DecrementRefOrError(int param_1,undefined4 param_2)
+undefined4 Wwise::Obj_DecrementRefOrError(int param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -17933,13 +17941,13 @@ undefined4 Obj_DecrementRefOrError(int param_1,undefined4 param_2)
 
 
 
-// 0099f3b0  Obj_IncrementByte3A
+// 0099f3b0  Wwise::Obj_IncrementByte3A
 
 /* AI guess (low): Obj_IncrementByte3A_0099f3b0 - increments byte counter at offset 0x3A
    AI guess (low): Obj_IncrementByte3A - Increments byte counter at offset 0x3A
    AI name (med): increments byte counter at offset 0x3A */
 
-void Obj_IncrementByte3A(int param_1)
+void Wwise::Obj_IncrementByte3A(int param_1)
 
 {
   *(char *)(param_1 + 0x3a) = *(char *)(param_1 + 0x3a) + '\x01';
@@ -17948,13 +17956,13 @@ void Obj_IncrementByte3A(int param_1)
 
 
 
-// 0099f3c0  Obj_IsStateType5
+// 0099f3c0  Wwise::Obj_IsStateType5
 
 /* AI guess (low): Obj_IsStateType5 - returns true when state field equals 5
    AI guess (low): Obj_IsStateType5 - Returns true when state field equals 5
    AI name (med): returns true when state field equals 5 */
 
-bool Obj_IsStateType5(int param_1)
+bool Wwise::Obj_IsStateType5(int param_1)
 
 {
   return *(int *)(param_1 + 0x34) == 5;
@@ -17962,13 +17970,13 @@ bool Obj_IsStateType5(int param_1)
 
 
 
-// 0099f3e0  Obj_SetStateCode6
+// 0099f3e0  Wwise::Obj_SetStateCode6
 
 /* AI guess (low): Obj_SetStateCode6 - stores state value 6
    AI guess (low): Obj_SetStateCode6 - Stores state value 6
    AI name (med): stores state value 6 */
 
-void Obj_SetStateCode6(int param_1)
+void Wwise::Obj_SetStateCode6(int param_1)
 
 {
   *(undefined4 *)(param_1 + 0x34) = 6;
@@ -17977,11 +17985,11 @@ void Obj_SetStateCode6(int param_1)
 
 
 
-// 0099f3f0  Obj_TransitionState1To2
+// 0099f3f0  Wwise::Obj_TransitionState1To2
 
 /* AI name (med): advances state from 1 to 2 if set */
 
-void Obj_TransitionState1To2(int param_1)
+void Wwise::Obj_TransitionState1To2(int param_1)
 
 {
   if (*(int *)(param_1 + 0x34) == 1) {
@@ -17992,13 +18000,13 @@ void Obj_TransitionState1To2(int param_1)
 
 
 
-// 0099f410  Class_PromoteStateThreeToFour
+// 0099f410  Wwise::Class_PromoteStateThreeToFour
 
 /* AI guess (low): Class_PromoteStateThreeToFour - changes state value 3 to 4
    AI guess (low): Class_PromoteStateThreeToFour - Changes state value 3 to 4
    AI name (med): changes state value 3 to 4 */
 
-void Class_PromoteStateThreeToFour(int param_1)
+void Wwise::Class_PromoteStateThreeToFour(int param_1)
 
 {
   if (*(int *)(param_1 + 0x34) == 3) {
@@ -18009,11 +18017,11 @@ void Class_PromoteStateThreeToFour(int param_1)
 
 
 
-// 0099f430  Serialize_SwapTypedField
+// 0099f430  Wwise::Serialize_SwapTypedField
 
 /* AI name (med): switch converts field by type */
 
-void Serialize_SwapTypedField(undefined4 param_1,float *param_2)
+void Wwise::Serialize_SwapTypedField(undefined4 param_1,float *param_2)
 
 {
   undefined1 uVar1;
@@ -18087,11 +18095,11 @@ void Serialize_SwapTypedField(undefined4 param_1,float *param_2)
 
 
 
-// 0099f7a0  Vec_GrowDwords_0099f7a0
+// 0099f7a0  Wwise::Vec_GrowDwords_0099f7a0
 
 /* AI name (med): grows dword array by count with allocation and copy */
 
-undefined4 Vec_GrowDwords_0099f7a0(int param_1)
+undefined4 Wwise::Vec_GrowDwords_0099f7a0(int param_1)
 
 {
   int iVar1;
@@ -18124,11 +18132,11 @@ undefined4 Vec_GrowDwords_0099f7a0(int param_1)
 
 
 
-// 0099f8c0  Obj_InitDefaultsCtor
+// 0099f8c0  Wwise::Obj_InitDefaultsCtor
 
 /* AI name (med): sets vtable and zeroes default fields */
 
-void Obj_InitDefaultsCtor(void)
+void Wwise::Obj_InitDefaultsCtor(void)
 
 {
   undefined4 *in_ECX;
@@ -18147,11 +18155,11 @@ void Obj_InitDefaultsCtor(void)
 
 
 
-// 0099f900  AK_PoolCreateNamed
+// 0099f900  Wwise::AK_PoolCreateNamed
 
 /* AI name (med): Creates memory pool named Transitions */
 
-undefined4 AK_PoolCreateNamed(int param_1)
+undefined4 Wwise::AK_PoolCreateNamed(int param_1)
 
 {
   int iVar1;
@@ -18194,13 +18202,13 @@ undefined4 AK_PoolCreateNamed(int param_1)
 
 
 
-// 0099f9d0  Timer_DecrementAndExpire
+// 0099f9d0  Wwise::Timer_DecrementAndExpire
 
 /* AI guess (low): Timer_DecrementAndExpire - decrements counter, sets state 6 at zero
    AI guess (low): Timer_DecrementAndExpire - Decrements counter, sets state 6 at zero
    AI name (med): decrements counter, sets state 6 at zero */
 
-void Timer_DecrementAndExpire(int param_1)
+void Wwise::Timer_DecrementAndExpire(int param_1)
 
 {
   if (*(char *)(param_1 + 0x3a) != '\0') {

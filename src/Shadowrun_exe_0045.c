@@ -22198,7 +22198,7 @@ AKRESULT __cdecl AK::SoundEngine::RenderAudio(void)
   AKRESULT AVar1;
   
                     /* 0x58b2d0  39  ?RenderAudio@SoundEngine@AK@@YA?AW4AKRESULT@@XZ */
-  AVar1 = Queue_TryPostSignal();
+  AVar1 = Wwise::Queue_TryPostSignal();
   return AVar1;
 }
 
@@ -22238,7 +22238,7 @@ AK::SoundEngine::RegisterPlugin
      (param_5 == (_func_IAkPluginParam_ptr_IAkPluginMemAlloc_ptr *)0x0)) {
     return 0x1f;
   }
-  iVar2 = Map_InsertOrUpdateTriple(iVar2,param_4,param_5);
+  iVar2 = Wwise::Map_InsertOrUpdateTriple(iVar2,param_4,param_5);
   return 2 - (iVar2 != 0);
 }
 
@@ -22274,7 +22274,7 @@ AK::SoundEngine::RegisterCodec
   if ((param_3 == (_func_void_ptr_void_ptr *)0x0) || (param_4 == (_func_void_ptr_void_ptr *)0x0)) {
     return 0x1f;
   }
-  iVar2 = Table_InsertOrUpdatePair12(iVar2,param_3,param_4);
+  iVar2 = Wwise::Table_InsertOrUpdatePair12(iVar2,param_3,param_4);
   return 2 - (iVar2 != 0);
 }
 
@@ -22308,7 +22308,7 @@ AKRESULT __cdecl AK::SoundEngine::SetPosition(ulong param_1,AkSoundPosition *par
     puVar3 = puVar3 + 1;
   }
   local_10 = param_3;
-  AVar1 = Lock_WriteWordAndCall(local_3c,0x30);
+  AVar1 = Wwise::Lock_WriteWordAndCall(local_3c,0x30);
   return AVar1;
 }
 
@@ -22331,7 +22331,7 @@ AKRESULT __cdecl AK::SoundEngine::SetActiveListeners(ulong param_1,ulong param_2
   local_34 = param_2;
   local_3a = 8;
   local_38 = param_1;
-  AVar1 = Lock_WriteWordAndCall(local_3c,0xc);
+  AVar1 = Wwise::Lock_WriteWordAndCall(local_3c,0xc);
   return AVar1;
 }
 

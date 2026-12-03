@@ -15074,7 +15074,7 @@ void Obj_DestructFree(byte param_1)
     }
   }
   else {
-    Loop_CallNTimes(in_ECX,0xc,*(undefined4 *)(in_ECX + -4),&LAB_00b74d40);
+    Wwise::Loop_CallNTimes(in_ECX,0xc,*(undefined4 *)(in_ECX + -4),&LAB_00b74d40);
     if ((param_1 & 1) != 0) {
       SafeFree_Object((undefined4 *)(in_ECX + -4));
     }
@@ -15101,7 +15101,7 @@ void Dtor_ResetArrayOrHandle(byte param_1)
     }
   }
   else {
-    Loop_CallNTimes(in_ECX,0x14,*(undefined4 *)(in_ECX + -4),Thunk_VariantResetHandle);
+    Wwise::Loop_CallNTimes(in_ECX,0x14,*(undefined4 *)(in_ECX + -4),Thunk_VariantResetHandle);
     if ((param_1 & 1) != 0) {
       SafeFree_Object((undefined4 *)(in_ECX + -4));
     }

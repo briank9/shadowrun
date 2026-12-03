@@ -1,11 +1,11 @@
 // Ghidra decompile of Shadowrun.exe - chunk 48
 
-// 009b66e0  Cmd_SendCode0aSetField2c
+// 009b66e0  Wwise::Cmd_SendCode0aSetField2c
 
 /* AI guess (low): Wrap_Forward_9c68c0 - Forwards to FUN_009c68c0 then helper
    AI name (med): If enabled, sets field 0x2C under lock, routes 0x0A */
 
-undefined4 Cmd_SendCode0aSetField2c(undefined4 param_1)
+undefined4 Wwise::Cmd_SendCode0aSetField2c(undefined4 param_1)
 
 {
   undefined4 uVar1;
@@ -21,12 +21,12 @@ undefined4 Cmd_SendCode0aSetField2c(undefined4 param_1)
 
 
 
-// 009b6720  Cmd_SendCode0bSetField
+// 009b6720  Wwise::Cmd_SendCode0bSetField
 
 /* AI guess (low): Wrap_Forward_9c68f0 - Forwards to FUN_009c68f0 then helper
    AI name (med): If enabled, sets field under lock, routes 0x0B */
 
-undefined4 Cmd_SendCode0bSetField(int param_1)
+undefined4 Wwise::Cmd_SendCode0bSetField(int param_1)
 
 {
   undefined4 uVar1;
@@ -42,12 +42,12 @@ undefined4 Cmd_SendCode0bSetField(int param_1)
 
 
 
-// 009b6760  Cmd_SendCode14SetField58
+// 009b6760  Wwise::Cmd_SendCode14SetField58
 
 /* AI guess (low): Cmd_CheckAndDispatch - returns status when field empty, else dispatches
    AI name (med): If enabled, sets field 0x58 under lock, routes 0x14 */
 
-undefined4 Cmd_SendCode14SetField58(undefined4 param_1)
+undefined4 Wwise::Cmd_SendCode14SetField58(undefined4 param_1)
 
 {
   undefined4 uVar1;
@@ -63,12 +63,12 @@ undefined4 Cmd_SendCode14SetField58(undefined4 param_1)
 
 
 
-// 009b67a0  Cmd_SendCode15SetField
+// 009b67a0  Wwise::Cmd_SendCode15SetField
 
 /* AI guess (low): Dispatch_ByIndexB - Dispatches by index via helpers
    AI name (med): If enabled, sets class field under lock, routes 0x15 */
 
-undefined4 Cmd_SendCode15SetField(undefined4 param_1)
+undefined4 Wwise::Cmd_SendCode15SetField(undefined4 param_1)
 
 {
   undefined4 uVar1;
@@ -84,12 +84,12 @@ undefined4 Cmd_SendCode15SetField(undefined4 param_1)
 
 
 
-// 009b67e0  Cmd_SendCode25SetByte
+// 009b67e0  Wwise::Cmd_SendCode25SetByte
 
 /* AI guess (low): Event_SendParam0x25 - sends event code 0x25 with value
    AI name (med): If enabled, sets byte under lock, routes 0x25 */
 
-undefined4 Cmd_SendCode25SetByte(uint param_1)
+undefined4 Wwise::Cmd_SendCode25SetByte(uint param_1)
 
 {
   undefined4 uVar1;
@@ -105,12 +105,12 @@ undefined4 Cmd_SendCode25SetByte(uint param_1)
 
 
 
-// 009b6830  Cmd_SendCode28FreeAndSetGlobal
+// 009b6830  Wwise::Cmd_SendCode28FreeAndSetGlobal
 
 /* AI guess (low): Unk_Dispatch_009b6830 - MemoryMgr::Free plus two helpers
    AI name (med): Frees owned buffer, sets global field, routes message 0x28 */
 
-undefined4 Cmd_SendCode28FreeAndSetGlobal(int param_1)
+undefined4 Wwise::Cmd_SendCode28FreeAndSetGlobal(int param_1)
 
 {
   undefined4 uVar1;
@@ -130,11 +130,11 @@ undefined4 Cmd_SendCode28FreeAndSetGlobal(int param_1)
 
 
 
-// 009b68a0  Event_SendOpcode26
+// 009b68a0  Wwise::Event_SendOpcode26
 
 /* AI name (med): conditional opcode 0x26 dispatch */
 
-undefined4 Event_SendOpcode26(uint param_1)
+undefined4 Wwise::Event_SendOpcode26(uint param_1)
 
 {
   undefined4 uVar1;
@@ -150,12 +150,12 @@ undefined4 Event_SendOpcode26(uint param_1)
 
 
 
-// 009b68f0  Cmd_SendCode27SetValue
+// 009b68f0  Wwise::Cmd_SendCode27SetValue
 
 /* AI guess (low): Audio_SendCommand27 - Forwards command 0x27 with float argument when member set
    AI name (med): If enabled, sets value under lock, routes 0x27 */
 
-undefined4 Cmd_SendCode27SetValue(int param_1)
+undefined4 Wwise::Cmd_SendCode27SetValue(int param_1)
 
 {
   undefined4 uVar1;
@@ -171,12 +171,12 @@ undefined4 Cmd_SendCode27SetValue(int param_1)
 
 
 
-// 009b6930  Obj_ResetThenInitBuffers
+// 009b6930  Wwise::Obj_ResetThenInitBuffers
 
 /* AI guess (low): Dispatch_IfHasBuffer - virtual call then buffer-dependent dispatch
    AI name (med): Virtual reset, then initializes buffers from table if present */
 
-undefined4 Obj_ResetThenInitBuffers(void)
+undefined4 Wwise::Obj_ResetThenInitBuffers(void)
 
 {
   undefined4 uVar1;
@@ -192,11 +192,11 @@ undefined4 Obj_ResetThenInitBuffers(void)
 
 
 
-// 009b69b0  Obj_ApplyAttributeFlags
+// 009b69b0  Wwise::Obj_ApplyAttributeFlags
 
 /* AI name (med): applies attribute flag bits to parameter setters */
 
-undefined4 Obj_ApplyAttributeFlags(undefined4 param_1)
+undefined4 Wwise::Obj_ApplyAttributeFlags(undefined4 param_1)
 
 {
   undefined4 uVar1;
@@ -290,12 +290,12 @@ undefined4 Obj_ApplyAttributeFlags(undefined4 param_1)
 
 
 
-// 009b6b80  Node_GetRootIdAndValue
+// 009b6b80  Wwise::Node_GetRootIdAndValue
 
 /* AI guess (low): Tree_FindRootValue - Walks parent links to root and returns fields
    AI name (med): Walks parent chain to root, returns id and value fields */
 
-undefined2 Node_GetRootIdAndValue(uint *param_1)
+undefined2 Wwise::Node_GetRootIdAndValue(uint *param_1)
 
 {
   byte bVar1;
@@ -313,11 +313,11 @@ undefined2 Node_GetRootIdAndValue(uint *param_1)
 
 
 
-// 009b6d10  Stub_NoopE
+// 009b6d10  Wwise::Stub_NoopE
 
 /* AI name (high): empty function */
 
-void Stub_NoopE(void)
+void Wwise::Stub_NoopE(void)
 
 {
   return;
@@ -325,12 +325,12 @@ void Stub_NoopE(void)
 
 
 
-// 009b6d70  Node_FindRecursiveWithFlags
+// 009b6d70  Wwise::Node_FindRecursiveWithFlags
 
 /* AI guess (low): Node_FindRecursive - Recursive lookup through parent chain with flags
    AI name (med): Recursive parent-chain lookup honouring flag bits */
 
-char Node_FindRecursiveWithFlags(int param_1,char param_2,char param_3)
+char Wwise::Node_FindRecursiveWithFlags(int param_1,char param_2,char param_3)
 
 {
   char cVar1;
@@ -359,12 +359,12 @@ char Node_FindRecursiveWithFlags(int param_1,char param_2,char param_3)
 
 
 
-// 009b6de0  Node_FindContainingKeyUpwards
+// 009b6de0  Wwise::Node_FindContainingKeyUpwards
 
 /* AI guess (low): Wrap_009b3020 - Calls FUN_009b3020 only
    AI name (med): Walks parents, checks list membership for key */
 
-char Node_FindContainingKeyUpwards(int param_1)
+char Wwise::Node_FindContainingKeyUpwards(int param_1)
 
 {
   bool bVar1;
@@ -388,12 +388,12 @@ char Node_FindContainingKeyUpwards(int param_1)
 
 
 
-// 009b6e30  Node_FindAncestorSlotWithField
+// 009b6e30  Wwise::Node_FindAncestorSlotWithField
 
 /* AI guess (low): Node_FindAncestorWithFlag - Walks parents to find flagged node
    AI name (med): Walks parents for node with nonzero field, returns slot */
 
-int Node_FindAncestorSlotWithField(void)
+int Wwise::Node_FindAncestorSlotWithField(void)
 
 {
   int iVar1;
@@ -413,11 +413,11 @@ int Node_FindAncestorSlotWithField(void)
 
 
 
-// 009b7010  Vec_GrowBy8
+// 009b7010  Wwise::Vec_GrowBy8
 
 /* AI name (med): grows array by count */
 
-undefined4 Vec_GrowBy8(int param_1)
+undefined4 Wwise::Vec_GrowBy8(int param_1)
 
 {
   int iVar1;
@@ -453,11 +453,11 @@ undefined4 Vec_GrowBy8(int param_1)
 
 
 
-// 009b70b0  Vector_ResizePairs8
+// 009b70b0  Wwise::Vector_ResizePairs8
 
 /* AI name (med): grows vector of 8-byte pairs, copies old data */
 
-undefined4 Vector_ResizePairs8(int param_1)
+undefined4 Wwise::Vector_ResizePairs8(int param_1)
 
 {
   int iVar1;
@@ -493,12 +493,12 @@ undefined4 Vector_ResizePairs8(int param_1)
 
 
 
-// 009b7220  Obj_InitVtblZeroThreeFields
+// 009b7220  Wwise::Obj_InitVtblZeroThreeFields
 
 /* AI guess (low): Obj_InitVtableZeroB - base init call, sets vtable, zeroes three fields
    AI name (med): Runs base init, sets vtable, zeroes three fields */
 
-void Obj_InitVtblZeroThreeFields(void)
+void Wwise::Obj_InitVtblZeroThreeFields(void)
 
 {
   undefined4 *in_ECX;
@@ -513,12 +513,12 @@ void Obj_InitVtblZeroThreeFields(void)
 
 
 
-// 009b7250  Dtor_DestroyMembersDelete
+// 009b7250  Wwise::Dtor_DestroyMembersDelete
 
 /* AI guess (low): Class_DeletingDtorH - base cleanup helper then conditional free
    AI name (med): Destroys members, optional delete by flag bit */
 
-void Dtor_DestroyMembersDelete(byte param_1)
+void Wwise::Dtor_DestroyMembersDelete(byte param_1)
 
 {
   Obj_DestroyMembers();
@@ -530,11 +530,11 @@ void Dtor_DestroyMembersDelete(byte param_1)
 
 
 
-// 009b7280  Obj_DestroyMembers
+// 009b7280  Wwise::Obj_DestroyMembers
 
 /* AI name (med): resets vtable, frees member buffer, calls 009c65a0 */
 
-void Obj_DestroyMembers(void)
+void Wwise::Obj_DestroyMembers(void)
 
 {
   undefined4 *in_ECX;
@@ -552,11 +552,11 @@ void Obj_DestroyMembers(void)
 
 
 
-// 009b7310  Class_BroadcastToEntries
+// 009b7310  Wwise::Class_BroadcastToEntries
 
 /* AI name (med): calls vtable slot 0xA8 for each valid entry */
 
-void Class_BroadcastToEntries(undefined4 param_1,undefined4 param_2)
+void Wwise::Class_BroadcastToEntries(undefined4 param_1,undefined4 param_2)
 
 {
   int *in_ECX;
@@ -576,13 +576,13 @@ void Class_BroadcastToEntries(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009b73e0  Children_ForEachVf84Flagged
+// 009b73e0  Wwise::Children_ForEachVf84Flagged
 
 /* AI guess (low): Dispatch_FlaggedEntries - Iterates entries, calls virtual slot 0x84 on flagged
    ones
    AI name (med): Calls virtual 0x84 on flagged entries and self */
 
-void Children_ForEachVf84Flagged(undefined4 param_1,undefined4 param_2)
+void Wwise::Children_ForEachVf84Flagged(undefined4 param_1,undefined4 param_2)
 
 {
   int *in_ECX;
@@ -605,11 +605,11 @@ void Children_ForEachVf84Flagged(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009b7440  Obj_BroadcastSignal
+// 009b7440  Wwise::Obj_BroadcastSignal
 
 /* AI name (med): loops channels sending signal via vtable */
 
-void Obj_BroadcastSignal(undefined4 param_1,undefined4 param_2)
+void Wwise::Obj_BroadcastSignal(undefined4 param_1,undefined4 param_2)
 
 {
   int *in_ECX;
@@ -633,12 +633,12 @@ void Obj_BroadcastSignal(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009b74c0  Children_ForEachVf94NonZero
+// 009b74c0  Wwise::Children_ForEachVf94NonZero
 
 /* AI guess (low): Class_NotifyLevelsCall94 - loops levels calling virtual slot 0x94 with args
    AI name (med): Calls virtual 0x94 on entries with nonzero float */
 
-void Children_ForEachVf94NonZero(undefined4 param_1,undefined4 param_2)
+void Wwise::Children_ForEachVf94NonZero(undefined4 param_1,undefined4 param_2)
 
 {
   int *in_ECX;
@@ -662,12 +662,12 @@ void Children_ForEachVf94NonZero(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009b7540  Children_ForEachVf9cNonZero
+// 009b7540  Wwise::Children_ForEachVf9cNonZero
 
 /* AI guess (low): Dispatch_ForEachChannel - invokes virtual on each active channel
    AI name (med): Calls virtual 0x9C on entries with nonzero float */
 
-void Children_ForEachVf9cNonZero(undefined4 param_1,undefined4 param_2)
+void Wwise::Children_ForEachVf9cNonZero(undefined4 param_1,undefined4 param_2)
 
 {
   int *in_ECX;
@@ -691,11 +691,11 @@ void Children_ForEachVf9cNonZero(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009b76c0  Class_LazyCreateChild
+// 009b76c0  Wwise::Class_LazyCreateChild
 
 /* AI name (med): creates 0x88 child object once and stores it */
 
-undefined4 Class_LazyCreateChild(void)
+undefined4 Wwise::Class_LazyCreateChild(void)
 
 {
   undefined4 *puVar1;
@@ -722,12 +722,12 @@ undefined4 Class_LazyCreateChild(void)
 
 
 
-// 009b7740  Obj_ReleaseThenSetFlag
+// 009b7740  Wwise::Obj_ReleaseThenSetFlag
 
 /* AI guess (low): Obj_SetFlagAfterInit - calls init helper then sets flag bit 0
    AI name (med): Runs release helper, then sets flag bit 0 at +0x88 */
 
-void Obj_ReleaseThenSetFlag(void)
+void Wwise::Obj_ReleaseThenSetFlag(void)
 
 {
   int in_ECX;
@@ -739,11 +739,11 @@ void Obj_ReleaseThenSetFlag(void)
 
 
 
-// 009b7760  Obj_EnsureSubobject
+// 009b7760  Wwise::Obj_EnsureSubobject
 
 /* AI name (med): allocates 0x80-byte subobject with vtable if missing */
 
-void Obj_EnsureSubobject(undefined4 param_1,int *param_2,char param_3)
+void Wwise::Obj_EnsureSubobject(undefined4 param_1,int *param_2,char param_3)
 
 {
   undefined4 *puVar1;
@@ -775,11 +775,11 @@ void Obj_EnsureSubobject(undefined4 param_1,int *param_2,char param_3)
 
 
 
-// 009b7a60  Stream_ReadPackedRecord
+// 009b7a60  Wwise::Stream_ReadPackedRecord
 
 /* AI name (med): Reads dword, word, dword and two bytes, sets fields */
 
-undefined4 Stream_ReadPackedRecord(int *param_1,int *param_2)
+undefined4 Wwise::Stream_ReadPackedRecord(int *param_1,int *param_2)
 
 {
   char cVar1;
@@ -816,11 +816,11 @@ undefined4 Stream_ReadPackedRecord(int *param_1,int *param_2)
 
 
 
-// 009b7bc0  Buffer_FreeAndReset
+// 009b7bc0  Wwise::Buffer_FreeAndReset
 
 /* AI name (med): Frees owned buffer and zeroes pointer fields */
 
-undefined4 Buffer_FreeAndReset(void)
+undefined4 Wwise::Buffer_FreeAndReset(void)
 
 {
   void *pvVar1;
@@ -839,11 +839,11 @@ undefined4 Buffer_FreeAndReset(void)
 
 
 
-// 009b7c30  Buffer_Read8Bytes
+// 009b7c30  Wwise::Buffer_Read8Bytes
 
 /* AI name (med): reads 8 bytes from buffer, refills when empty */
 
-uint Buffer_Read8Bytes(void)
+uint Wwise::Buffer_Read8Bytes(void)
 
 {
   char cVar1;
@@ -864,11 +864,11 @@ uint Buffer_Read8Bytes(void)
 
 
 
-// 009b7c80  Pool_AllocSlot8
+// 009b7c80  Wwise::Pool_AllocSlot8
 
 /* AI name (med): allocates 8-byte pool slot */
 
-uint Pool_AllocSlot8(void)
+uint Wwise::Pool_AllocSlot8(void)
 
 {
   char cVar1;
@@ -889,12 +889,12 @@ uint Pool_AllocSlot8(void)
 
 
 
-// 009b7cc0  Ctor_InitObjectFieldsAndVtbl
+// 009b7cc0  Wwise::Ctor_InitObjectFieldsAndVtbl
 
 /* AI guess (low): Wrap_009ba5a0 - Calls FUN_009ba5a0 only
    AI name (med): Runs base ctor, sets vtable, zeroes object fields */
 
-void Ctor_InitObjectFieldsAndVtbl(undefined4 param_1)
+void Wwise::Ctor_InitObjectFieldsAndVtbl(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -923,12 +923,12 @@ void Ctor_InitObjectFieldsAndVtbl(undefined4 param_1)
 
 
 
-// 009b7d40  Node_VisitChainEnsureSubobject
+// 009b7d40  Wwise::Node_VisitChainEnsureSubobject
 
 /* AI guess (low): Sound_ForEachVisitNode - Walks node chain visiting each entry
    AI name (med): Walks node chain, ensures subobject until flagged node */
 
-void Node_VisitChainEnsureSubobject(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Wwise::Node_VisitChainEnsureSubobject(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -942,11 +942,11 @@ void Node_VisitChainEnsureSubobject(undefined4 param_1,undefined4 param_2,undefi
 
 
 
-// 009b7d80  Msg_SendToObject
+// 009b7d80  Wwise::Msg_SendToObject
 
 /* AI name (med): sends message 0x65 to object */
 
-void Msg_SendToObject(int param_1,undefined4 param_2,undefined4 param_3)
+void Wwise::Msg_SendToObject(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int *piVar1;
@@ -999,7 +999,7 @@ void Msg_SendToObject(int param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 009b7e20  FUN_009b7e20
+// 009b7e20  Wwise::FUN_009b7e20
 
 /* WARNING: Removing unreachable block (ram,0x009b8067) */
 /* AI guess (low): Class_ProcessNodeChain - iterates node chain calling virtuals and allocating
@@ -1008,8 +1008,8 @@ void Msg_SendToObject(int param_1,undefined4 param_2,undefined4 param_3)
    AI guess (low): Class_ProcessNodeChainAlloc - walks node chain calling virtuals, body truncated
     */
 
-int FUN_009b7e20(int param_1,undefined4 *param_2,undefined4 *param_3,undefined4 *param_4,
-                int *param_5,undefined4 param_6,undefined4 param_7)
+int Wwise::FUN_009b7e20(int param_1,undefined4 *param_2,undefined4 *param_3,undefined4 *param_4,
+                       int *param_5,undefined4 param_6,undefined4 param_7)
 
 {
   int iVar1;
@@ -1203,12 +1203,12 @@ int FUN_009b7e20(int param_1,undefined4 *param_2,undefined4 *param_3,undefined4 
 
 
 
-// 009b8160  Node_GetFlagByIdOrDefault
+// 009b8160  Wwise::Node_GetFlagByIdOrDefault
 
 /* AI guess (low): Class_GetRtpcFlagForId - Looks up id and returns flag from entry; structural
    AI name (med): Finds id in list and returns flag byte, else default */
 
-uint Node_GetFlagByIdOrDefault(int param_1)
+uint Wwise::Node_GetFlagByIdOrDefault(int param_1)
 
 {
   int *piVar1;
@@ -1257,12 +1257,12 @@ uint Node_GetFlagByIdOrDefault(int param_1)
 
 
 
-// 009b81e0  Vec_RemoveValueAndNotify
+// 009b81e0  Wwise::Vec_RemoveValueAndNotify
 
 /* AI guess (low): Wrap_9b20e0 - Forwards to FUN_009b20e0
    AI name (med): Removes dword value from vector, notifies virtual on success */
 
-int Vec_RemoveValueAndNotify(undefined4 param_1)
+int Wwise::Vec_RemoveValueAndNotify(undefined4 param_1)
 
 {
   int iVar1;
@@ -1277,11 +1277,11 @@ int Vec_RemoveValueAndNotify(undefined4 param_1)
 
 
 
-// 009b8210  Obj_GetOrCreateChild
+// 009b8210  Wwise::Obj_GetOrCreateChild
 
 /* AI name (med): Lazily creates 0x24-byte child object */
 
-bool Obj_GetOrCreateChild(void)
+bool Wwise::Obj_GetOrCreateChild(void)
 
 {
   undefined4 *puVar1;
@@ -1310,11 +1310,11 @@ bool Obj_GetOrCreateChild(void)
 
 
 
-// 009b82a0  Vec4_FindOrAppendPair
+// 009b82a0  Wwise::Vec4_FindOrAppendPair
 
 /* AI name (med): finds id pair in vector or appends new entry */
 
-int * Vec4_FindOrAppendPair(int param_1,undefined2 param_2)
+int * Wwise::Vec4_FindOrAppendPair(int param_1,undefined2 param_2)
 
 {
   int *piVar1;
@@ -1359,11 +1359,11 @@ int * Vec4_FindOrAppendPair(int param_1,undefined2 param_2)
 
 
 
-// 009b8320  Array8_RemoveByKey
+// 009b8320  Wwise::Array8_RemoveByKey
 
 /* AI name (med): finds entry by key and shifts array down */
 
-void Array8_RemoveByKey(int param_1)
+void Wwise::Array8_RemoveByKey(int param_1)
 
 {
   int in_ECX;
@@ -1397,11 +1397,11 @@ void Array8_RemoveByKey(int param_1)
 
 
 
-// 009b8370  Buffer_FreeAndReset
+// 009b8370  Wwise::Buffer_FreeAndReset
 
 /* AI name (med): frees buffer and clears three fields */
 
-undefined4 Buffer_FreeAndReset(void)
+undefined4 Wwise::Buffer_FreeAndReset(void)
 
 {
   void *pvVar1;
@@ -1420,11 +1420,11 @@ undefined4 Buffer_FreeAndReset(void)
 
 
 
-// 009b83b0  PairList_InsertOrUpdateB
+// 009b83b0  Wwise::PairList_InsertOrUpdateB
 
 /* AI name (med): duplicate of 0099db30 pair insert */
 
-int * PairList_InsertOrUpdateB(int param_1,int param_2)
+int * Wwise::PairList_InsertOrUpdateB(int param_1,int param_2)
 
 {
   int *piVar1;
@@ -1469,11 +1469,11 @@ int * PairList_InsertOrUpdateB(int param_1,int param_2)
 
 
 
-// 009b8430  Class_DestroyAkResources
+// 009b8430  Wwise::Class_DestroyAkResources
 
 /* AI name (med): frees AK MemoryMgr buffers and resets owned pointers */
 
-void Class_DestroyAkResources(void)
+void Wwise::Class_DestroyAkResources(void)
 
 {
   void *pvVar1;
@@ -1540,12 +1540,12 @@ void Class_DestroyAkResources(void)
 
 
 
-// 009b8590  Obj_UpdatePairOffsetA
+// 009b8590  Wwise::Obj_UpdatePairOffsetA
 
 /* AI guess (low): Obj_ProcessPositionUpdate - Updates position through helpers
    AI name (med): Updates float pair on child, adjusts short delta via helper */
 
-void Obj_UpdatePairOffsetA(undefined4 param_1,float param_2,float param_3)
+void Wwise::Obj_UpdatePairOffsetA(undefined4 param_1,float param_2,float param_3)
 
 {
   char cVar1;
@@ -1569,12 +1569,12 @@ void Obj_UpdatePairOffsetA(undefined4 param_1,float param_2,float param_3)
 
 
 
-// 009b8650  Obj_UpdatePairOffsetB
+// 009b8650  Wwise::Obj_UpdatePairOffsetB
 
 /* AI guess (low): Obj_SetPairAndUpdate - Updates two float fields and a short, calls helpers
    AI name (med): Updates second float pair on child, adjusts short delta */
 
-void Obj_UpdatePairOffsetB(undefined4 param_1,float param_2,float param_3)
+void Wwise::Obj_UpdatePairOffsetB(undefined4 param_1,float param_2,float param_3)
 
 {
   char cVar1;
@@ -1598,12 +1598,12 @@ void Obj_UpdatePairOffsetB(undefined4 param_1,float param_2,float param_3)
 
 
 
-// 009b8720  Obj_SetPriorityWithDelta
+// 009b8720  Wwise::Obj_SetPriorityWithDelta
 
 /* AI guess (low): Class_SetPriorityWithDelta - sets short field, delta update
    AI name (med): Sets short field with delta helper, stores two ints on child */
 
-void Obj_SetPriorityWithDelta(int param_1,int param_2,int param_3)
+void Wwise::Obj_SetPriorityWithDelta(int param_1,int param_2,int param_3)
 
 {
   char cVar1;
@@ -1626,11 +1626,11 @@ void Obj_SetPriorityWithDelta(int param_1,int param_2,int param_3)
 
 
 
-// 009b8bc0  Queue_PushPointer
+// 009b8bc0  Wwise::Queue_PushPointer
 
 /* AI name (med): Pushes pointer into array growing when needed */
 
-undefined4 Queue_PushPointer(undefined4 param_1)
+undefined4 Wwise::Queue_PushPointer(undefined4 param_1)
 
 {
   undefined4 *puVar1;
@@ -1660,11 +1660,11 @@ undefined4 Queue_PushPointer(undefined4 param_1)
 
 
 
-// 009b8dd0  Dtor_ScalarDeleting
+// 009b8dd0  Wwise::Dtor_ScalarDeleting
 
 /* AI name (med): Calls cleanup then frees when flag bit0 */
 
-void Dtor_ScalarDeleting(byte param_1)
+void Wwise::Dtor_ScalarDeleting(byte param_1)
 
 {
   Class_DestroyAkResources();
@@ -1676,12 +1676,12 @@ void Dtor_ScalarDeleting(byte param_1)
 
 
 
-// 009b8e00  Transform_ApplyOffsets
+// 009b8e00  Wwise::Transform_ApplyOffsets
 
 /* AI name (med): applies offset flags to vector */
 
 undefined4
-Transform_ApplyOffsets
+Wwise::Transform_ApplyOffsets
           (float *param_1,uint param_2,undefined4 param_3,int param_4,undefined4 param_5,
           float *param_6,undefined4 param_7)
 
@@ -1832,11 +1832,11 @@ LAB_009b9141:
 
 
 
-// 009b9220  Struct_ReleaseFourHandles
+// 009b9220  Wwise::Struct_ReleaseFourHandles
 
 /* AI name (med): releases four handles and zeroes them */
 
-void Struct_ReleaseFourHandles(void)
+void Wwise::Struct_ReleaseFourHandles(void)
 
 {
   int iVar1;
@@ -1869,12 +1869,12 @@ void Struct_ReleaseFourHandles(void)
 
 
 
-// 009b92a0  Node_SetChannelsEnabled
+// 009b92a0  Wwise::Node_SetChannelsEnabled
 
 /* AI guess (low): Node_ApplyChannelsEnable - enable/disable child channels
    AI name (med): Enables or disables child channel objects by flag */
 
-void Node_SetChannelsEnabled(char param_1)
+void Wwise::Node_SetChannelsEnabled(char param_1)
 
 {
   int iVar1;
@@ -1922,12 +1922,12 @@ void Node_SetChannelsEnabled(char param_1)
 
 
 
-// 009b9370  Mode_MapStateToValue
+// 009b9370  Wwise::Mode_MapStateToValue
 
 /* AI guess (low): Mode_MapStateToValue - maps numeric mode code via helper calls
    AI name (med): Maps mode code via helpers, returns success status */
 
-undefined4 Mode_MapStateToValue(int param_1)
+undefined4 Wwise::Mode_MapStateToValue(int param_1)
 
 {
   char cVar1;
@@ -1964,11 +1964,12 @@ undefined4 Mode_MapStateToValue(int param_1)
 
 
 
-// 009b93f0  Obj_RampFloatToTarget
+// 009b93f0  Wwise::Obj_RampFloatToTarget
 
 /* AI name (med): interpolates float toward target, schedules ramp */
 
-void Obj_RampFloatToTarget(int param_1,float param_2,int param_3,undefined4 param_4,int param_5)
+void Wwise::Obj_RampFloatToTarget
+               (int param_1,float param_2,int param_3,undefined4 param_4,int param_5)
 
 {
   float fVar1;
@@ -2017,12 +2018,13 @@ void Obj_RampFloatToTarget(int param_1,float param_2,int param_3,undefined4 para
 
 
 
-// 009b9510  Obj_SetValueWithModeRamp
+// 009b9510  Wwise::Obj_SetValueWithModeRamp
 
 /* AI guess (low): Obj_UpdateEmitter - Updates emitter parameters
    AI name (med): Sets value by mode 0/1/2 with optional ramp request */
 
-void Obj_SetValueWithModeRamp(int param_1,float param_2,int param_3,undefined4 param_4,int param_5)
+void Wwise::Obj_SetValueWithModeRamp
+               (int param_1,float param_2,int param_3,undefined4 param_4,int param_5)
 
 {
   float fVar1;
@@ -2071,11 +2073,12 @@ void Obj_SetValueWithModeRamp(int param_1,float param_2,int param_3,undefined4 p
 
 
 
-// 009b9630  Playback_SetRangeValue
+// 009b9630  Wwise::Playback_SetRangeValue
 
 /* AI name (med): sets range value, posts event or updates directly */
 
-void Playback_SetRangeValue(int param_1,float param_2,int param_3,undefined4 param_4,int param_5)
+void Wwise::Playback_SetRangeValue
+               (int param_1,float param_2,int param_3,undefined4 param_4,int param_5)
 
 {
   float fVar1;
@@ -2124,13 +2127,14 @@ void Playback_SetRangeValue(int param_1,float param_2,int param_3,undefined4 par
 
 
 
-// 009b9740  Obj_SetIntValueWithMode
+// 009b9740  Wwise::Obj_SetIntValueWithMode
 
 /* AI guess (low): Audio_SetRtpcValue - sets parameter value with optional ramp, purpose partly
    unclear
    AI name (med): Sets int value by mode 0/1/2 with clamp and ramp */
 
-void Obj_SetIntValueWithMode(int param_1,int param_2,int param_3,undefined4 param_4,int param_5)
+void Wwise::Obj_SetIntValueWithMode
+               (int param_1,int param_2,int param_3,undefined4 param_4,int param_5)
 
 {
   undefined4 uVar1;
@@ -2184,11 +2188,11 @@ void Obj_SetIntValueWithMode(int param_1,int param_2,int param_3,undefined4 para
 
 
 
-// 009b9860  Audio_SetGainFromByte
+// 009b9860  Wwise::Audio_SetGainFromByte
 
 /* AI name (med): converts gain byte to float and calls audio setter */
 
-void Audio_SetGainFromByte(undefined4 *param_1,char param_2,undefined4 param_3,int param_4)
+void Wwise::Audio_SetGainFromByte(undefined4 *param_1,char param_2,undefined4 param_3,int param_4)
 
 {
   undefined4 uVar1;
@@ -2228,12 +2232,13 @@ void Audio_SetGainFromByte(undefined4 *param_1,char param_2,undefined4 param_3,i
 
 
 
-// 009b9930  State_ResolveAndSetCurrent
+// 009b9930  Wwise::State_ResolveAndSetCurrent
 
 /* AI guess (low): Obj_ResolveFlag - Resolves flag via helper
    AI name (med): Looks up state by id, creates and sets current state */
 
-int State_ResolveAndSetCurrent(int param_1,char param_2,undefined4 param_3,undefined4 param_4)
+int Wwise::State_ResolveAndSetCurrent
+              (int param_1,char param_2,undefined4 param_3,undefined4 param_4)
 
 {
   int iVar1;
@@ -2279,12 +2284,12 @@ int State_ResolveAndSetCurrent(int param_1,char param_2,undefined4 param_3,undef
 
 
 
-// 009b9a40  State_ClearCurrentReleaseOld
+// 009b9a40  Wwise::State_ClearCurrentReleaseOld
 
 /* AI guess (low): Obj_ResetCurrentState - calls virtual slots and resets state fields
    AI name (med): Releases current state object, resets id to -1 */
 
-undefined4 State_ClearCurrentReleaseOld(char param_1)
+undefined4 Wwise::State_ClearCurrentReleaseOld(char param_1)
 
 {
   int *in_ECX;
@@ -2306,13 +2311,13 @@ undefined4 State_ClearCurrentReleaseOld(char param_1)
 
 
 
-// 009b9a90  Dispatch_CheckFlagAndForwardVf70
+// 009b9a90  Wwise::Dispatch_CheckFlagAndForwardVf70
 
 /* AI guess (low): Dispatch_CheckFlagAndForward - checks flag bit then forwards through vtable
    AI name (med): Checks flag and current state, forwards through virtual 0x70 */
 
 undefined4
-Dispatch_CheckFlagAndForwardVf70
+Wwise::Dispatch_CheckFlagAndForwardVf70
           (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
           undefined4 param_5)
 
@@ -2333,11 +2338,11 @@ Dispatch_CheckFlagAndForwardVf70
 
 
 
-// 009b9af0  Bank_SetEditable
+// 009b9af0  Wwise::Bank_SetEditable
 
 /* AI name (high): warns about rendered source effects in Wwise bank */
 
-undefined4 Bank_SetEditable(undefined4 param_1,char param_2)
+undefined4 Wwise::Bank_SetEditable(undefined4 param_1,char param_2)
 
 {
   int in_ECX;
@@ -2355,12 +2360,12 @@ undefined4 Bank_SetEditable(undefined4 param_1,char param_2)
 
 
 
-// 009b9b40  Obj_SetFlag20AndNotify
+// 009b9b40  Wwise::Obj_SetFlag20AndNotify
 
 /* AI guess (low): Class_SetFlag20AndNotify - sets flag bit 0x20 then vtable calls
    AI name (med): Sets or clears flag bit 0x20, posts message, notifies virtuals */
 
-undefined4 Obj_SetFlag20AndNotify(undefined1 param_1,undefined4 param_2)
+undefined4 Wwise::Obj_SetFlag20AndNotify(undefined1 param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -2380,11 +2385,12 @@ undefined4 Obj_SetFlag20AndNotify(undefined1 param_1,undefined4 param_2)
 
 
 
-// 009b9bb0  FX_BypassPrerendered
+// 009b9bb0  Wwise::FX_BypassPrerendered
 
 /* AI name (med): Bypasses pre-rendered FX with log message */
 
-undefined4 FX_BypassPrerendered(undefined4 param_1,undefined4 param_2,int param_3,char param_4)
+undefined4
+Wwise::FX_BypassPrerendered(undefined4 param_1,undefined4 param_2,int param_3,char param_4)
 
 {
   undefined4 uVar1;
@@ -2423,12 +2429,12 @@ LAB_009b9c52:
 
 
 
-// 009b9c70  Fx_ForwardBypassFromFlag
+// 009b9c70  Wwise::Fx_ForwardBypassFromFlag
 
 /* AI guess (low): Call_WithFlagBit5C - Forwards call using flag bit from offset 0x5C
    AI name (med): Forwards bypass call with flag bit 5 from +0x5C */
 
-void Fx_ForwardBypassFromFlag(undefined4 param_1)
+void Wwise::Fx_ForwardBypassFromFlag(undefined4 param_1)
 
 {
   int in_ECX;
@@ -2439,12 +2445,12 @@ void Fx_ForwardBypassFromFlag(undefined4 param_1)
 
 
 
-// 009b9c90  Obj_SetOwnerAndNotify
+// 009b9c90  Wwise::Obj_SetOwnerAndNotify
 
 /* AI guess (low): Obj_SetOwnerAndNotify - Swaps owner link and calls notify virtuals
    AI name (med): Swaps owner link in table, notifies virtuals */
 
-void Obj_SetOwnerAndNotify(int param_1)
+void Wwise::Obj_SetOwnerAndNotify(int param_1)
 
 {
   int iVar1;
@@ -2471,12 +2477,12 @@ void Obj_SetOwnerAndNotify(int param_1)
 
 
 
-// 009b9d00  Obj_ClearOwnerAndNotify
+// 009b9d00  Wwise::Obj_ClearOwnerAndNotify
 
 /* AI guess (low): Obj_ResetAndVirtualRelease - releases item, clears field, vtable call
    AI name (med): Removes owner key from table, clears it, notifies virtual */
 
-void Obj_ClearOwnerAndNotify(void)
+void Wwise::Obj_ClearOwnerAndNotify(void)
 
 {
   int *in_ECX;
@@ -2494,12 +2500,12 @@ void Obj_ClearOwnerAndNotify(void)
 
 
 
-// 009b9d90  Wrap_CallVf40
+// 009b9d90  Wwise::Wrap_CallVf40
 
 /* AI guess (low): Stub_Noop_009b9d90 - Empty body, no callees
    AI name (med): Forwards to virtual 0x40 only */
 
-void Wrap_CallVf40(void)
+void Wwise::Wrap_CallVf40(void)
 
 {
   int *in_ECX;
@@ -2512,12 +2518,12 @@ void Wrap_CallVf40(void)
 
 
 
-// 009b9da0  Obj_SetWordField58
+// 009b9da0  Wwise::Obj_SetWordField58
 
 /* AI guess (low): Unk_SetWord - Stores word argument, no callees
    AI name (med): Stores word argument into field at +0x58 */
 
-void Obj_SetWordField58(undefined2 param_1)
+void Wwise::Obj_SetWordField58(undefined2 param_1)
 
 {
   int in_ECX;
@@ -2528,12 +2534,12 @@ void Obj_SetWordField58(undefined2 param_1)
 
 
 
-// 009b9db0  Flags_ToggleBit1
+// 009b9db0  Wwise::Flags_ToggleBit1
 
 /* AI guess (low): Class_ToggleFlagBit1 - flips bit 1 of flags byte at +0x5c
    AI name (med): Flips bit 1 of flags byte at +0x5C */
 
-void Flags_ToggleBit1(char param_1)
+void Wwise::Flags_ToggleBit1(char param_1)
 
 {
   int in_ECX;
@@ -2545,12 +2551,12 @@ void Flags_ToggleBit1(char param_1)
 
 
 
-// 009b9dd0  Flags_SetBit0
+// 009b9dd0  Wwise::Flags_SetBit0
 
 /* AI guess (low): Flag_SetBit0 - Sets or clears bit 0 of flag byte
    AI name (med): Sets or clears bit 0 of flags byte at +0x5C */
 
-void Flags_SetBit0(byte param_1)
+void Wwise::Flags_SetBit0(byte param_1)
 
 {
   int in_ECX;
@@ -2561,11 +2567,11 @@ void Flags_SetBit0(byte param_1)
 
 
 
-// 009b9df0  Node_GetInheritedByteValue
+// 009b9df0  Wwise::Node_GetInheritedByteValue
 
 /* AI name (med): Walks parent chain to read byte value */
 
-uint Node_GetInheritedByteValue(char *param_1)
+uint Wwise::Node_GetInheritedByteValue(char *param_1)
 
 {
   char cVar1;
@@ -2589,12 +2595,12 @@ uint Node_GetInheritedByteValue(char *param_1)
 
 
 
-// 009b9f50  Param_ApplyTypedUpdate
+// 009b9f50  Wwise::Param_ApplyTypedUpdate
 
 /* AI name (med): Switch on parameter type, applies typed value update */
 
 undefined4
-Param_ApplyTypedUpdate
+Wwise::Param_ApplyTypedUpdate
           (undefined4 param_1,int param_2,undefined4 param_3,float param_4,undefined4 param_5,
           undefined4 param_6)
 
@@ -2672,12 +2678,13 @@ switchD_009b9f6e_caseD_b:
 
 
 
-// 009ba130  Msg_RouteWhitelistedIds
+// 009ba130  Wwise::Msg_RouteWhitelistedIds
 
 /* AI name (med): Switch on message id, forwards via vtable */
 
 undefined4
-Msg_RouteWhitelistedIds(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+Wwise::Msg_RouteWhitelistedIds
+          (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   int *in_ECX;
@@ -2711,11 +2718,11 @@ Msg_RouteWhitelistedIds(undefined4 param_1,undefined4 param_2,undefined4 param_3
 
 
 
-// 009ba1a0  Class_SetChannelFlag
+// 009ba1a0  Wwise::Class_SetChannelFlag
 
 /* AI name (med): sets bit, dispatches vtable */
 
-void Class_SetChannelFlag
+void Wwise::Class_SetChannelFlag
                (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
                undefined4 param_5,undefined4 param_6,undefined4 param_7)
 
@@ -2738,11 +2745,11 @@ void Class_SetChannelFlag
 
 
 
-// 009ba240  Class_ClearChannelFlag
+// 009ba240  Wwise::Class_ClearChannelFlag
 
 /* AI name (med): clears bit, dispatches vtable */
 
-undefined4 Class_ClearChannelFlag(int param_1,undefined4 param_2,undefined4 param_3)
+undefined4 Wwise::Class_ClearChannelFlag(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 uVar1;
@@ -2769,12 +2776,12 @@ LAB_009ba294:
 
 
 
-// 009ba2e0  Obj_EnsureLazyAllocExtra
+// 009ba2e0  Wwise::Obj_EnsureLazyAllocExtra
 
 /* AI guess (low): Obj_EnsureLazyCreate_009ba2e0 - lazily creates 0x24-byte object with vtable
    AI name (med): Lazily allocates 0x24-byte helper object with vtable */
 
-bool Obj_EnsureLazyAllocExtra(void)
+bool Wwise::Obj_EnsureLazyAllocExtra(void)
 
 {
   undefined4 *puVar1;
@@ -2802,11 +2809,11 @@ bool Obj_EnsureLazyAllocExtra(void)
 
 
 
-// 009ba470  Array_GrowRecords0x1C
+// 009ba470  Wwise::Array_GrowRecords0x1C
 
 /* AI name (med): grows 28-byte record array */
 
-undefined4 Array_GrowRecords0x1C(int param_1)
+undefined4 Wwise::Array_GrowRecords0x1C(int param_1)
 
 {
   int iVar1;
@@ -2855,11 +2862,11 @@ undefined4 Array_GrowRecords0x1C(int param_1)
 
 
 
-// 009ba5a0  Ctor_InitVtableAndFields
+// 009ba5a0  Wwise::Ctor_InitVtableAndFields
 
 /* AI name (med): sets vtable pointers and zeroes object fields */
 
-void Ctor_InitVtableAndFields(undefined4 param_1)
+void Wwise::Ctor_InitVtableAndFields(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -2894,12 +2901,12 @@ void Ctor_InitVtableAndFields(undefined4 param_1)
 
 
 
-// 009ba620  Obj_SetFieldByIndex4
+// 009ba620  Wwise::Obj_SetFieldByIndex4
 
 /* AI guess (low): Setter_FieldByIndex4 - stores argument into one of four fields by index
    AI name (med): Stores value into one of four fields by index */
 
-void Obj_SetFieldByIndex4(undefined4 param_1,undefined4 param_2)
+void Wwise::Obj_SetFieldByIndex4(undefined4 param_1,undefined4 param_2)
 
 {
   char cVar1;
@@ -2926,12 +2933,12 @@ void Obj_SetFieldByIndex4(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009ba690  Obj_GetFieldByIndex4
+// 009ba690  Wwise::Obj_GetFieldByIndex4
 
 /* AI guess (low): Get_FieldByIndexSwitch - switch returns one of four fields by index
    AI name (med): Returns one of four fields by index, else zero */
 
-undefined4 Obj_GetFieldByIndex4(undefined4 param_1)
+undefined4 Wwise::Obj_GetFieldByIndex4(undefined4 param_1)
 
 {
   char cVar1;
@@ -2955,11 +2962,11 @@ undefined4 Obj_GetFieldByIndex4(undefined4 param_1)
 
 
 
-// 009ba6f0  Float_SetIfChanged
+// 009ba6f0  Wwise::Float_SetIfChanged
 
 /* AI name (med): stores float and returns changed flags */
 
-ushort Float_SetIfChanged(float param_1)
+ushort Wwise::Float_SetIfChanged(float param_1)
 
 {
   float fVar1;
@@ -2986,11 +2993,11 @@ ushort Float_SetIfChanged(float param_1)
 
 
 
-// 009ba740  Dword_SetIfChanged
+// 009ba740  Wwise::Dword_SetIfChanged
 
 /* AI name (med): stores dword and returns changed flag */
 
-uint Dword_SetIfChanged(int param_1)
+uint Wwise::Dword_SetIfChanged(int param_1)
 
 {
   int iVar1;
@@ -3008,12 +3015,12 @@ uint Dword_SetIfChanged(int param_1)
 
 
 
-// 009ba770  Obj_SetFloatReturnChanged
+// 009ba770  Wwise::Obj_SetFloatReturnChanged
 
 /* AI guess (low): Obj_SetFloatReturnChanged - stores float value and returns change flags
    AI name (med): Stores float at +8, returns change flags from compare */
 
-ushort Obj_SetFloatReturnChanged(float param_1)
+ushort Wwise::Obj_SetFloatReturnChanged(float param_1)
 
 {
   float fVar1;
@@ -3040,13 +3047,13 @@ ushort Obj_SetFloatReturnChanged(float param_1)
 
 
 
-// 009ba7c0  Obj_SetFloatAt10ReturnChanged
+// 009ba7c0  Wwise::Obj_SetFloatAt10ReturnChanged
 
 /* AI guess (low): Value_CompareUpdateFloat - Compares stored float to argument, updates it, returns
    flag
    AI name (med): Stores float at +0x10, returns change flags from compare */
 
-ushort Obj_SetFloatAt10ReturnChanged(float param_1)
+ushort Wwise::Obj_SetFloatAt10ReturnChanged(float param_1)
 
 {
   float fVar1;
@@ -3073,11 +3080,11 @@ ushort Obj_SetFloatAt10ReturnChanged(float param_1)
 
 
 
-// 009ba810  Queue_DrainViaVirtual
+// 009ba810  Wwise::Queue_DrainViaVirtual
 
 /* AI name (med): repeatedly calls vtable 0xE8 until queue empty */
 
-undefined4 Queue_DrainViaVirtual(void)
+undefined4 Wwise::Queue_DrainViaVirtual(void)
 
 {
   int iVar1;
@@ -3093,11 +3100,11 @@ undefined4 Queue_DrainViaVirtual(void)
 
 
 
-// 009ba9a0  Stream_ReadCommandBlocks
+// 009ba9a0  Wwise::Stream_ReadCommandBlocks
 
 /* AI name (med): Reads count then 6-dword command blocks from stream */
 
-undefined4 Stream_ReadCommandBlocks(int *param_1,int *param_2)
+undefined4 Wwise::Stream_ReadCommandBlocks(int *param_1,int *param_2)
 
 {
   int iVar1;
@@ -3144,11 +3151,11 @@ undefined4 Stream_ReadCommandBlocks(int *param_1,int *param_2)
 
 
 
-// 009bab30  Class_FreeAkBuffer2
+// 009bab30  Wwise::Class_FreeAkBuffer2
 
 /* AI name (med): frees AK memory buffer and zeroes fields */
 
-undefined4 Class_FreeAkBuffer2(void)
+undefined4 Wwise::Class_FreeAkBuffer2(void)
 
 {
   void *pvVar1;
@@ -3167,11 +3174,11 @@ undefined4 Class_FreeAkBuffer2(void)
 
 
 
-// 009bab70  Pool_Alloc28
+// 009bab70  Wwise::Pool_Alloc28
 
 /* AI name (med): pops a 0x1C-byte item from pool, zeroes fields */
 
-uint Pool_Alloc28(void)
+uint Wwise::Pool_Alloc28(void)
 
 {
   uint uVar1;
@@ -3198,11 +3205,11 @@ uint Pool_Alloc28(void)
 
 
 
-// 009bac70  Table_FindOrAppendEntry16
+// 009bac70  Wwise::Table_FindOrAppendEntry16
 
 /* AI name (med): Finds or appends 16-byte table entry */
 
-int * Table_FindOrAppendEntry16(int param_1,int param_2,int param_3,int param_4)
+int * Wwise::Table_FindOrAppendEntry16(int param_1,int param_2,int param_3,int param_4)
 
 {
   int *piVar1;
@@ -3252,12 +3259,12 @@ int * Table_FindOrAppendEntry16(int param_1,int param_2,int param_3,int param_4)
 
 
 
-// 009bad10  Obj_ResetAndFreeBuffers
+// 009bad10  Wwise::Obj_ResetAndFreeBuffers
 
 /* AI guess (low): Obj_InitVtableAndFields - sets vtables and initial counters
    AI name (med): Frees buffers, clears lists, releases handles and sub-objects */
 
-void Obj_ResetAndFreeBuffers(void)
+void Wwise::Obj_ResetAndFreeBuffers(void)
 
 {
   void *pvVar1;
@@ -3321,18 +3328,18 @@ void Obj_ResetAndFreeBuffers(void)
     }
     AK::MemoryMgr::Free(DAT_01106dd8,(void *)in_ECX[8]);
   }
-  hkBinaryPackfileWriter::ctor_dtor_dup();
+  hkBinaryPackfileWriter_ctor_dtor_dup();
   return;
 }
 
 
 
-// 009baf10  Table_AddEntryWithNotify
+// 009baf10  Wwise::Table_AddEntryWithNotify
 
 /* AI guess (low): Obj_BeginEndSequence - virtual begin, helper, virtual end
    AI name (med): Virtual pre-call, table find-or-append, virtual post-call */
 
-undefined4 Table_AddEntryWithNotify(undefined4 param_1)
+undefined4 Wwise::Table_AddEntryWithNotify(undefined4 param_1)
 
 {
   int *in_ECX;
@@ -3349,12 +3356,12 @@ undefined4 Table_AddEntryWithNotify(undefined4 param_1)
 
 
 
-// 009baf70  Obj_ApplyNewChildEntry
+// 009baf70  Wwise::Obj_ApplyNewChildEntry
 
 /* AI guess (low): Obj_ApplyNewChild - calls virtuals and attaches child object
    AI name (med): Validates id, adds table entry, sets id, notifies */
 
-undefined4 Obj_ApplyNewChildEntry(undefined4 param_1,int param_2)
+undefined4 Wwise::Obj_ApplyNewChildEntry(undefined4 param_1,int param_2)
 
 {
   int iVar1;
@@ -3379,13 +3386,13 @@ undefined4 Obj_ApplyNewChildEntry(undefined4 param_1,int param_2)
 
 
 
-// 009bb000  Obj_BindEntryFromHashTable
+// 009bb000  Wwise::Obj_BindEntryFromHashTable
 
 /* AI guess (low): Obj_BindWithCallbacks - Looks up object, binds via callbacks, returns status
    codes
    AI name (med): Looks up hash entry, adds table entry, sets id */
 
-undefined4 Obj_BindEntryFromHashTable(undefined4 param_1,int param_2)
+undefined4 Wwise::Obj_BindEntryFromHashTable(undefined4 param_1,int param_2)
 
 {
   int *piVar1;
@@ -3414,12 +3421,12 @@ undefined4 Obj_BindEntryFromHashTable(undefined4 param_1,int param_2)
 
 
 
-// 009bb0e0  Array_RemoveEntryByValue
+// 009bb0e0  Wwise::Array_RemoveEntryByValue
 
 /* AI guess (low): Unk_VcallPair_009bb0e0 - Vtable calls on two objects
    AI name (med): Finds value in array, releases child, erases it */
 
-undefined4 Array_RemoveEntryByValue(int param_1)
+undefined4 Wwise::Array_RemoveEntryByValue(int param_1)
 
 {
   int *piVar1;
@@ -3449,11 +3456,11 @@ undefined4 Array_RemoveEntryByValue(int param_1)
 
 
 
-// 009bb160  Net_DeserializeMessageHeader
+// 009bb160  Wwise::Net_DeserializeMessageHeader
 
 /* AI name (med): reads header bytes and flags from stream */
 
-void Net_DeserializeMessageHeader(int *param_1,int *param_2,undefined4 param_3)
+void Wwise::Net_DeserializeMessageHeader(int *param_1,int *param_2,undefined4 param_3)
 
 {
   undefined1 uVar1;
@@ -3542,12 +3549,12 @@ void Net_DeserializeMessageHeader(int *param_1,int *param_2,undefined4 param_3)
 
 
 
-// 009bb340  Dtor_ResetBuffersAndFree
+// 009bb340  Wwise::Dtor_ResetBuffersAndFree
 
 /* AI guess (low): Class_ShutdownAndMaybeFree - Calls shutdown helper then optional free by flag
    AI name (med): Runs buffer reset helper, optional delete by flag */
 
-void Dtor_ResetBuffersAndFree(byte param_1)
+void Wwise::Dtor_ResetBuffersAndFree(byte param_1)
 
 {
   Obj_ResetAndFreeBuffers();
@@ -3559,11 +3566,11 @@ void Dtor_ResetBuffersAndFree(byte param_1)
 
 
 
-// 009bb360  SetNineDwordsAndField48
+// 009bb360  Wwise::SetNineDwordsAndField48
 
 /* AI name (med): Copies nine dwords, sets field at +0x48 */
 
-void SetNineDwordsAndField48(undefined4 *param_1,undefined4 param_2)
+void Wwise::SetNineDwordsAndField48(undefined4 *param_1,undefined4 param_2)
 
 {
   int in_ECX;
@@ -3582,12 +3589,12 @@ void SetNineDwordsAndField48(undefined4 *param_1,undefined4 param_2)
 
 
 
-// 009bb380  Obj_SetField4c
+// 009bb380  Wwise::Obj_SetField4c
 
 /* AI guess (low): Obj_SetField4c - stores parameter into field at 0x4c
    AI name (med): Stores argument into field at +0x4C */
 
-void Obj_SetField4c(undefined4 param_1)
+void Wwise::Obj_SetField4c(undefined4 param_1)
 
 {
   int in_ECX;
@@ -3598,11 +3605,11 @@ void Obj_SetField4c(undefined4 param_1)
 
 
 
-// 009bb390  Obj_CopyUpTo4Records
+// 009bb390  Wwise::Obj_CopyUpTo4Records
 
 /* AI name (med): Copies up to four twelve-byte records, clears rest */
 
-undefined4 Obj_CopyUpTo4Records(undefined4 *param_1,uint param_2)
+undefined4 Wwise::Obj_CopyUpTo4Records(undefined4 *param_1,uint param_2)
 
 {
   undefined4 *puVar1;
@@ -3642,12 +3649,12 @@ undefined4 Obj_CopyUpTo4Records(undefined4 *param_1,uint param_2)
 
 
 
-// 009bb410  Obj_SetField8cReturnOne
+// 009bb410  Wwise::Obj_SetField8cReturnOne
 
 /* AI guess (low): Unk_SetField0x8C - stores argument at offset 0x8C, returns 1
    AI name (med): Stores argument into field at +0x8C, returns one */
 
-undefined4 Obj_SetField8cReturnOne(undefined4 param_1)
+undefined4 Wwise::Obj_SetField8cReturnOne(undefined4 param_1)
 
 {
   int in_ECX;
@@ -3658,11 +3665,11 @@ undefined4 Obj_SetField8cReturnOne(undefined4 param_1)
 
 
 
-// 009bb430  Obj_SetSlotPair8
+// 009bb430  Wwise::Obj_SetSlotPair8
 
 /* AI name (med): stores value pair into eight-slot arrays */
 
-undefined4 Obj_SetSlotPair8(uint param_1,undefined4 param_2,undefined4 param_3)
+undefined4 Wwise::Obj_SetSlotPair8(uint param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -3677,12 +3684,12 @@ undefined4 Obj_SetSlotPair8(uint param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 009bb4a0  Obj_InitDefaultFieldsAndTable
+// 009bb4a0  Wwise::Obj_InitDefaultFieldsAndTable
 
 /* AI guess (low): Class_InitDefaultsB - zeroes fields and copies nine default dwords
    AI name (med): Zeroes fields, copies nine default dwords, sets sentinels */
 
-undefined4 Obj_InitDefaultFieldsAndTable(void)
+undefined4 Wwise::Obj_InitDefaultFieldsAndTable(void)
 
 {
   int in_ECX;
@@ -3741,11 +3748,11 @@ undefined4 Obj_InitDefaultFieldsAndTable(void)
 
 
 
-// 009bb570  Class_CtorWithId
+// 009bb570  Wwise::Class_CtorWithId
 
 /* AI name (med): sets vtable, zeroes fields, stores id param */
 
-void Class_CtorWithId(undefined4 param_1)
+void Wwise::Class_CtorWithId(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -3765,11 +3772,11 @@ void Class_CtorWithId(undefined4 param_1)
 
 
 
-// 009bb5c0  Buffer_Reset
+// 009bb5c0  Wwise::Buffer_Reset
 
 /* AI name (med): frees buffer and zeroes fields */
 
-undefined4 Buffer_Reset(void)
+undefined4 Wwise::Buffer_Reset(void)
 
 {
   void *pvVar1;
@@ -3788,12 +3795,12 @@ undefined4 Buffer_Reset(void)
 
 
 
-// 009bb600  List_FindKeyOrAllocNode
+// 009bb600  Wwise::List_FindKeyOrAllocNode
 
 /* AI guess (low): List_FindKeyOrFallback - Searches list by key, else calls 009A1AB0
    AI name (med): Searches list by key, allocates node when not found */
 
-void List_FindKeyOrAllocNode(int param_1)
+void Wwise::List_FindKeyOrAllocNode(int param_1)
 
 {
   int *piVar1;
@@ -3818,12 +3825,12 @@ void List_FindKeyOrAllocNode(int param_1)
 
 
 
-// 009bb640  List_AllocNodeForEach
+// 009bb640  Wwise::List_AllocNodeForEach
 
 /* AI guess (low): Wrap_Call_009a1ab0 - Thin wrapper around one helper
    AI name (med): Allocates node for each list entry */
 
-void List_AllocNodeForEach(void)
+void Wwise::List_AllocNodeForEach(void)
 
 {
   undefined4 *puVar1;
@@ -3838,11 +3845,11 @@ void List_AllocNodeForEach(void)
 
 
 
-// 009bb670  Registry_DispatchToListeners
+// 009bb670  Wwise::Registry_DispatchToListeners
 
 /* AI name (med): iterates listeners, dispatches virtual */
 
-void Registry_DispatchToListeners(void)
+void Wwise::Registry_DispatchToListeners(void)
 
 {
   undefined4 *puVar1;
@@ -3885,12 +3892,12 @@ LAB_009bb6e0:
 
 
 
-// 009bb700  Dtor_DispatchListenersFreeBuffer
+// 009bb700  Wwise::Dtor_DispatchListenersFreeBuffer
 
 /* AI guess (low): Audio_DestroyBufferedObj - destructor frees buffer and resets vtable
    AI name (med): Dispatches listeners, frees owned buffer, resets vtable */
 
-void Dtor_DispatchListenersFreeBuffer(void)
+void Wwise::Dtor_DispatchListenersFreeBuffer(void)
 
 {
   void *pvVar1;
@@ -3913,12 +3920,12 @@ void Dtor_DispatchListenersFreeBuffer(void)
 
 
 
-// 009bb760  Dtor_DispatchListenersDelete
+// 009bb760  Wwise::Dtor_DispatchListenersDelete
 
 /* AI guess (low): Class_DeletingDtorI - base cleanup helper then conditional free
    AI name (med): Runs listener dispatch teardown, optional delete by flag */
 
-void Dtor_DispatchListenersDelete(byte param_1)
+void Wwise::Dtor_DispatchListenersDelete(byte param_1)
 
 {
   Dtor_DispatchListenersFreeBuffer();
@@ -3930,13 +3937,13 @@ void Dtor_DispatchListenersDelete(byte param_1)
 
 
 
-// 009bb7e0  Pool_AllocPairTypeTwo
+// 009bb7e0  Wwise::Pool_AllocPairTypeTwo
 
 /* AI guess (low): Wrap_Unk_0099bd40 - Forwards constant 2 to helper, returns one
    AI guess (low): Pool_AllocPairTypeTwo - Forwards constant 2 to pool helper, returns one
    AI name (med): forwards constant 2 to pool helper, returns one */
 
-undefined4 Pool_AllocPairTypeTwo(void)
+undefined4 Wwise::Pool_AllocPairTypeTwo(void)
 
 {
   Pool_AllocAndStorePair(2);
@@ -3945,11 +3952,11 @@ undefined4 Pool_AllocPairTypeTwo(void)
 
 
 
-// 009bb800  Obj_SetFlagC0
+// 009bb800  Wwise::Obj_SetFlagC0
 
 /* AI name (med): stores byte at offset 0xC0 */
 
-void Obj_SetFlagC0(undefined4 param_1,undefined1 param_2)
+void Wwise::Obj_SetFlagC0(undefined4 param_1,undefined1 param_2)
 
 {
   int in_ECX;
@@ -3960,11 +3967,11 @@ void Obj_SetFlagC0(undefined4 param_1,undefined1 param_2)
 
 
 
-// 009bb810  Obj_SetFlag10AndNotify
+// 009bb810  Wwise::Obj_SetFlag10AndNotify
 
 /* AI name (med): sets flag bit 0x10 once and calls vtable notify */
 
-void Obj_SetFlag10AndNotify(void)
+void Wwise::Obj_SetFlag10AndNotify(void)
 
 {
   int in_ECX;
@@ -3978,12 +3985,12 @@ void Obj_SetFlag10AndNotify(void)
 
 
 
-// 009bb840  Node_QueryFlagIfEnabled
+// 009bb840  Wwise::Node_QueryFlagIfEnabled
 
 /* AI guess (low): Obj_QueryConditional - Returns helper result when field nonzero
    AI name (med): If enabled field set, returns recursive flag lookup result */
 
-uint Node_QueryFlagIfEnabled(undefined4 param_1)
+uint Wwise::Node_QueryFlagIfEnabled(undefined4 param_1)
 
 {
   uint in_EAX;
@@ -3999,12 +4006,12 @@ uint Node_QueryFlagIfEnabled(undefined4 param_1)
 
 
 
-// 009bb860  Wrap_CallNodeRootValue
+// 009bb860  Wwise::Wrap_CallNodeRootValue
 
 /* AI guess (low): Wrap_Call6B80 - thin wrapper forwarding to FUN_009b6b80
    AI name (med): Thin wrapper forwarding to root id/value lookup */
 
-void Wrap_CallNodeRootValue(void)
+void Wwise::Wrap_CallNodeRootValue(void)
 
 {
   Node_GetRootIdAndValue();
@@ -4013,11 +4020,11 @@ void Wrap_CallNodeRootValue(void)
 
 
 
-// 009bb8e0  Sound_SendEventParams
+// 009bb8e0  Wwise::Sound_SendEventParams
 
 /* AI name (med): Builds parameter block and posts sound event */
 
-void Sound_SendEventParams(int param_1)
+void Wwise::Sound_SendEventParams(int param_1)
 
 {
   int in_ECX;
@@ -4062,11 +4069,11 @@ void Sound_SendEventParams(int param_1)
 
 
 
-// 009bb9c0  Thunk_Forward0099bd70
+// 009bb9c0  Wwise::Thunk_Forward0099bd70
 
 /* AI name (high): forwards to helper then returns one */
 
-undefined4 Thunk_Forward0099bd70(void)
+undefined4 Wwise::Thunk_Forward0099bd70(void)
 
 {
   Pool_AllocRecord4Dwords();
@@ -4075,12 +4082,12 @@ undefined4 Thunk_Forward0099bd70(void)
 
 
 
-// 009bb9e0  State_SetThreeAndInit
+// 009bb9e0  Wwise::State_SetThreeAndInit
 
 /* AI guess (low): SetStateThreeAndNotify - Sets state to three then invokes helper
    AI name (med): Sets state field to 3, then runs init helper */
 
-void State_SetThreeAndInit(void)
+void Wwise::State_SetThreeAndInit(void)
 
 {
   int in_ECX;
@@ -4092,12 +4099,12 @@ void State_SetThreeAndInit(void)
 
 
 
-// 009bba00  State_ClearField0xa8
+// 009bba00  Wwise::State_ClearField0xa8
 
 /* AI guess (low): Obj_ClearField0xA8 - Clears field at +0xA8
    AI name (med): Clears state field at +0xA8, returns one */
 
-undefined4 State_ClearField0xa8(void)
+undefined4 Wwise::State_ClearField0xa8(void)
 
 {
   int in_ECX;
@@ -4108,12 +4115,12 @@ undefined4 State_ClearField0xa8(void)
 
 
 
-// 009bba10  State_EnableAndInit
+// 009bba10  Wwise::State_EnableAndInit
 
 /* AI guess (low): Obj_EnableAndInit - sets flag at +0xA8 and calls init helper
    AI name (med): Sets state field to 1, then runs init helper */
 
-void State_EnableAndInit(void)
+void Wwise::State_EnableAndInit(void)
 
 {
   int in_ECX;
@@ -4125,12 +4132,12 @@ void State_EnableAndInit(void)
 
 
 
-// 009bba30  State_SetThreeAndInitB
+// 009bba30  Wwise::State_SetThreeAndInitB
 
 /* AI guess (low): Class_SetState3 - Sets state field to 3
    AI name (med): Duplicate of sibling: sets state 3, runs init helper */
 
-void State_SetThreeAndInitB(void)
+void Wwise::State_SetThreeAndInitB(void)
 
 {
   int in_ECX;
@@ -4142,11 +4149,11 @@ void State_SetThreeAndInitB(void)
 
 
 
-// 009bba50  Obj_SetStateThree
+// 009bba50  Wwise::Obj_SetStateThree
 
 /* AI name (med): stores state value 3 */
 
-void Obj_SetStateThree(void)
+void Wwise::Obj_SetStateThree(void)
 
 {
   int in_ECX;
@@ -4157,11 +4164,11 @@ void Obj_SetStateThree(void)
 
 
 
-// 009bba60  State_HandleCommand
+// 009bba60  Wwise::State_HandleCommand
 
 /* AI name (med): switch on command, calls vtable methods */
 
-void State_HandleCommand(undefined4 param_1,int param_2,undefined4 param_3)
+void Wwise::State_HandleCommand(undefined4 param_1,int param_2,undefined4 param_3)
 
 {
   int *in_ECX;
@@ -4193,12 +4200,12 @@ void State_HandleCommand(undefined4 param_1,int param_2,undefined4 param_3)
 
 
 
-// 009bbb00  Stream_ReadNextSliceDescriptor
+// 009bbb00  Wwise::Stream_ReadNextSliceDescriptor
 
 /* AI guess (low): Stream_ReadNextSlice - reads next stream descriptor fields
    AI name (med): Reads next stream descriptor fields into output record */
 
-undefined4 Stream_ReadNextSliceDescriptor(undefined4 *param_1)
+undefined4 Wwise::Stream_ReadNextSliceDescriptor(undefined4 *param_1)
 
 {
   int iVar1;
@@ -4224,13 +4231,13 @@ undefined4 Stream_ReadNextSliceDescriptor(undefined4 *param_1)
 
 
 
-// 009bbb80  Accessor_GetNestedField0c
+// 009bbb80  Wwise::Accessor_GetNestedField0c
 
 /* AI guess (low): Accessor_GetNestedField_009bbb80 - returns field from nested object at 0x0C
    AI guess (low): Accessor_GetNestedField0c - Returns field at +0x0C of nested object
    AI name (med): returns field at offset 0x0C of nested object */
 
-undefined4 Accessor_GetNestedField0c(void)
+undefined4 Wwise::Accessor_GetNestedField0c(void)
 
 {
   int in_ECX;
@@ -4240,12 +4247,12 @@ undefined4 Accessor_GetNestedField0c(void)
 
 
 
-// 009bbb90  Obj_QueryPropertyVf6c
+// 009bbb90  Wwise::Obj_QueryPropertyVf6c
 
 /* AI guess (low): Obj_QueryProperty - calls vfunc 0x6c, stores result
    AI name (med): Calls nested object virtual 0x6C, stores result */
 
-undefined4 * Obj_QueryPropertyVf6c(undefined4 *param_1)
+undefined4 * Wwise::Obj_QueryPropertyVf6c(undefined4 *param_1)
 
 {
   undefined4 uVar1;
@@ -4258,12 +4265,12 @@ undefined4 * Obj_QueryPropertyVf6c(undefined4 *param_1)
 
 
 
-// 009bbbb0  Wrap_CallInitReturnOne
+// 009bbbb0  Wwise::Wrap_CallInitReturnOne
 
 /* AI guess (low): Wrap_Unk_0099bd70 - Forwards to helper, returns one
    AI name (med): Calls helper, returns one */
 
-undefined4 Wrap_CallInitReturnOne(void)
+undefined4 Wwise::Wrap_CallInitReturnOne(void)
 
 {
   Pool_AllocRecord4Dwords();
@@ -4272,12 +4279,12 @@ undefined4 Wrap_CallInitReturnOne(void)
 
 
 
-// 009bbbe0  Wrap_CallSetPair20
+// 009bbbe0  Wwise::Wrap_CallSetPair20
 
 /* AI guess (low): Wrap_CallUnk9a9cf0 - forwards call to one helper
    AI name (med): Forwards call to Obj_SetPair20 helper */
 
-void Wrap_CallSetPair20(void)
+void Wwise::Wrap_CallSetPair20(void)
 
 {
   Obj_SetPair20();
@@ -4286,12 +4293,12 @@ void Wrap_CallSetPair20(void)
 
 
 
-// 009bbc10  Getter_GetOrDefaultOne
+// 009bbc10  Wwise::Getter_GetOrDefaultOne
 
 /* AI guess (low): Getter_GetOrDefaultOne - Returns field or default value 1
    AI name (med): Returns field from sub-object or default value one */
 
-undefined4 Getter_GetOrDefaultOne(void)
+undefined4 Wwise::Getter_GetOrDefaultOne(void)
 
 {
   undefined4 uVar1;
@@ -4306,12 +4313,12 @@ undefined4 Getter_GetOrDefaultOne(void)
 
 
 
-// 009bbc20  Snapshot_CopyAndCacheHandles
+// 009bbc20  Wwise::Snapshot_CopyAndCacheHandles
 
 /* AI guess (low): Snapshot_CopyAndCacheHandles - copies 12 dwords, resolves four handles
    AI name (med): Copies twelve dwords, clears entries whose ids are flagged */
 
-void Snapshot_CopyAndCacheHandles(int *param_1)
+void Wwise::Snapshot_CopyAndCacheHandles(int *param_1)
 
 {
   char cVar1;
@@ -4343,12 +4350,12 @@ void Snapshot_CopyAndCacheHandles(int *param_1)
 
 
 
-// 009bbc70  Audio_AttachPlayingEvent
+// 009bbc70  Wwise::Audio_AttachPlayingEvent
 
 /* AI guess (low): Audio_AttachPlayingEvent - Vtable calls to attach event instance
    AI name (med): Attaches playing event instance and sets slot references */
 
-undefined4 Audio_AttachPlayingEvent(void)
+undefined4 Wwise::Audio_AttachPlayingEvent(void)
 
 {
   int *piVar1;
@@ -4391,11 +4398,11 @@ undefined4 Audio_AttachPlayingEvent(void)
 
 
 
-// 009bbd50  Class_ReleaseChildren
+// 009bbd50  Wwise::Class_ReleaseChildren
 
 /* AI name (med): releases two child objects and clears slots */
 
-undefined4 Class_ReleaseChildren(void)
+undefined4 Wwise::Class_ReleaseChildren(void)
 
 {
   int *piVar1;
@@ -4422,11 +4429,11 @@ undefined4 Class_ReleaseChildren(void)
 
 
 
-// 009bbdd0  Dtor_ReleaseTwoRefs
+// 009bbdd0  Wwise::Dtor_ReleaseTwoRefs
 
 /* AI name (med): releases two referenced objects if set */
 
-void Dtor_ReleaseTwoRefs(void)
+void Wwise::Dtor_ReleaseTwoRefs(void)
 
 {
   int in_ECX;
@@ -4442,12 +4449,12 @@ void Dtor_ReleaseTwoRefs(void)
 
 
 
-// 009bbe10  Audio_DispatchSlotCall
+// 009bbe10  Wwise::Audio_DispatchSlotCall
 
 /* AI guess (low): Audio_DispatchSlotCall_009bbe10 - selects slot by pointer match and calls helper
    AI name (med): Picks matching slot by pointer, calls helper with params */
 
-undefined4 Audio_DispatchSlotCall(int *param_1)
+undefined4 Wwise::Audio_DispatchSlotCall(int *param_1)
 
 {
   undefined4 uVar1;
@@ -4473,12 +4480,12 @@ undefined4 Audio_DispatchSlotCall(int *param_1)
 
 
 
-// 009bbe70  Audio_RemoveSlotEntryById
+// 009bbe70  Wwise::Audio_RemoveSlotEntryById
 
 /* AI guess (low): Dispatch_ForSlotId - Compares id with two slots, forwards to helper on match
    AI name (med): Matches slot id, removes matching entry from slot */
 
-undefined4 Audio_RemoveSlotEntryById(int param_1,undefined4 param_2,undefined4 param_3)
+undefined4 Wwise::Audio_RemoveSlotEntryById(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 uVar1;
@@ -4497,9 +4504,9 @@ undefined4 Audio_RemoveSlotEntryById(int param_1,undefined4 param_2,undefined4 p
 
 
 
-// 009bbed0  w_EnterCriticalSection
+// 009bbed0  Wwise::w_EnterCriticalSection
 
-undefined4 w_EnterCriticalSection(void)
+undefined4 Wwise::w_EnterCriticalSection(void)
 
 {
   int in_ECX;
@@ -4510,9 +4517,9 @@ undefined4 w_EnterCriticalSection(void)
 
 
 
-// 009bbef0  w_LeaveCriticalSection
+// 009bbef0  Wwise::w_LeaveCriticalSection
 
-undefined4 w_LeaveCriticalSection(void)
+undefined4 Wwise::w_LeaveCriticalSection(void)
 
 {
   int in_ECX;
@@ -4523,12 +4530,12 @@ undefined4 w_LeaveCriticalSection(void)
 
 
 
-// 009bbf80  Audio_ForwardCallToSlotById
+// 009bbf80  Wwise::Audio_ForwardCallToSlotById
 
 /* AI guess (low): Obj_SetLimitValue - Sets limit field to 200
    AI name (med): Matches slot id, forwards call to slot object */
 
-void Audio_ForwardCallToSlotById
+void Wwise::Audio_ForwardCallToSlotById
                (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
@@ -4546,12 +4553,12 @@ void Audio_ForwardCallToSlotById
 
 
 
-// 009bbfd0  Obj_NotifyTargetIfSet
+// 009bbfd0  Wwise::Obj_NotifyTargetIfSet
 
 /* AI guess (low): Obj_NotifyTargetIfSet - Calls virtual notify on target when target and key set
    AI name (med): Notifies target virtual when target and key are set */
 
-void Obj_NotifyTargetIfSet(void)
+void Wwise::Obj_NotifyTargetIfSet(void)
 
 {
   int in_ECX;
@@ -4565,11 +4572,11 @@ void Obj_NotifyTargetIfSet(void)
 
 
 
-// 009bc050  Vec_RemoveRecordAt
+// 009bc050  Wwise::Vec_RemoveRecordAt
 
 /* AI name (med): Removes 12-byte record by shifting tail down */
 
-void Vec_RemoveRecordAt(undefined4 *param_1,undefined4 *param_2)
+void Wwise::Vec_RemoveRecordAt(undefined4 *param_1,undefined4 *param_2)
 
 {
   int in_ECX;
@@ -4595,12 +4602,12 @@ void Vec_RemoveRecordAt(undefined4 *param_1,undefined4 *param_2)
 
 
 
-// 009bc180  Obj_UpdateRandomSumAndNotify
+// 009bc180  Wwise::Obj_UpdateRandomSumAndNotify
 
 /* AI guess (low): Obj_UpdateFlagsLocked - locks section, copies word, sets flag, notifies
    AI name (med): Locks, stores randomized sum, sets flag 4, notifies queue */
 
-undefined4 Obj_UpdateRandomSumAndNotify(void)
+undefined4 Wwise::Obj_UpdateRandomSumAndNotify(void)
 
 {
   undefined2 uVar1;
@@ -4621,11 +4628,11 @@ undefined4 Obj_UpdateRandomSumAndNotify(void)
 
 
 
-// 009bc1f0  Class_ReleaseResources
+// 009bc1f0  Wwise::Class_ReleaseResources
 
 /* AI name (med): locks, releases handles and sets state flags */
 
-undefined4 Class_ReleaseResources(int param_1,char param_2)
+undefined4 Wwise::Class_ReleaseResources(int param_1,char param_2)
 
 {
   int iVar1;
@@ -4691,13 +4698,13 @@ undefined4 Class_ReleaseResources(int param_1,char param_2)
 
 
 
-// 009bc350  Player_ResetVolumeAndStop
+// 009bc350  Wwise::Player_ResetVolumeAndStop
 
 /* AI guess (low): Player_ResetVolumeAndStop - Locks, sets flag and volume sentinel, stops
    sub-players
    AI name (med): Locks, sets flag 2, resets volume sentinels, stops sub-players */
 
-undefined4 Player_ResetVolumeAndStop(char param_1)
+undefined4 Wwise::Player_ResetVolumeAndStop(char param_1)
 
 {
   int in_ECX;
@@ -4724,11 +4731,11 @@ undefined4 Player_ResetVolumeAndStop(char param_1)
 
 
 
-// 009bc3e0  Obj_ClearPendingFlag
+// 009bc3e0  Wwise::Obj_ClearPendingFlag
 
 /* AI name (med): under lock, clears pending flag and releases handles */
 
-undefined4 Obj_ClearPendingFlag(void)
+undefined4 Wwise::Obj_ClearPendingFlag(void)
 
 {
   int in_ECX;
@@ -4750,11 +4757,11 @@ undefined4 Obj_ClearPendingFlag(void)
 
 
 
-// 009bc460  Audio_SetParamById
+// 009bc460  Wwise::Audio_SetParamById
 
 /* AI name (med): switch on parameter id, forwards value to setter */
 
-void Audio_SetParamById(float param_1,undefined4 param_2)
+void Wwise::Audio_SetParamById(float param_1,undefined4 param_2)
 
 {
   uint3 uVar3;
@@ -4901,13 +4908,13 @@ void Audio_SetParamById(float param_1,undefined4 param_2)
 
 
 
-// 009bc850  Mix_ComputeVolumeDb
+// 009bc850  Wwise::Mix_ComputeVolumeDb
 
 /* AI guess (low): Light_ComputeIntensity - multiplies color factors, adds offsets, writes two
    floats
    AI name (med): Multiplies color factors, writes two dB-style volume floats */
 
-void Mix_ComputeVolumeDb(void)
+void Wwise::Mix_ComputeVolumeDb(void)
 
 {
   float fVar1;
@@ -4941,12 +4948,12 @@ void Mix_ComputeVolumeDb(void)
 
 
 
-// 009bc920  Obj_ClearFlagAndNotify
+// 009bc920  Wwise::Obj_ClearFlagAndNotify
 
 /* AI guess (low): Obj_ClearFlagAndNotify - Clears flag under critical section, then notifies target
    AI name (med): Clears flag under lock, then notifies target virtual */
 
-void Obj_ClearFlagAndNotify(void)
+void Wwise::Obj_ClearFlagAndNotify(void)
 
 {
   int in_ECX;
@@ -4963,11 +4970,11 @@ void Obj_ClearFlagAndNotify(void)
 
 
 
-// 009bc970  Obj_LockedResetCurrentEntry
+// 009bc970  Wwise::Obj_LockedResetCurrentEntry
 
 /* AI name (med): locks, releases current entry and resets slot */
 
-void Obj_LockedResetCurrentEntry(undefined4 param_1)
+void Wwise::Obj_LockedResetCurrentEntry(undefined4 param_1)
 
 {
   undefined4 *puVar1;
@@ -4994,11 +5001,12 @@ void Obj_LockedResetCurrentEntry(undefined4 param_1)
 
 
 
-// 009bcb00  Audio_StartVoice
+// 009bcb00  Wwise::Audio_StartVoice
 
 /* AI name (med): starts voice with volume derived from byte */
 
-void Audio_StartVoice(char param_1,uint param_2,undefined4 param_3,undefined4 param_4,byte param_5)
+void Wwise::Audio_StartVoice
+               (char param_1,uint param_2,undefined4 param_3,undefined4 param_4,byte param_5)
 
 {
   byte bVar1;
@@ -5069,11 +5077,11 @@ void Audio_StartVoice(char param_1,uint param_2,undefined4 param_3,undefined4 pa
 
 
 
-// 009bcc70  Obj_GetSumUnderLock
+// 009bcc70  Wwise::Obj_GetSumUnderLock
 
 /* AI name (med): sums two fields while holding critical section */
 
-int Obj_GetSumUnderLock(void)
+int Wwise::Obj_GetSumUnderLock(void)
 
 {
   int iVar1;
@@ -5089,12 +5097,12 @@ int Obj_GetSumUnderLock(void)
 
 
 
-// 009bcca0  Playback_UpdateStateAndClamp
+// 009bcca0  Wwise::Playback_UpdateStateAndClamp
 
 /* AI guess (low): Game_UpdateBufferPlayback - locks, updates playback state and clamps values
    AI name (med): Locks, updates playback state, clamps values to plus or minus 100 */
 
-undefined4 Playback_UpdateStateAndClamp(uint param_1)
+undefined4 Wwise::Playback_UpdateStateAndClamp(uint param_1)
 
 {
   float *pfVar1;
@@ -5300,12 +5308,12 @@ LAB_009bce62:
 
 
 
-// 009bd0c0  Obj_DispatchMatchingEntries
+// 009bd0c0  Wwise::Obj_DispatchMatchingEntries
 
 /* AI guess (low): Obj_DispatchMatchingEntries - walks two lists, dispatches matching entries
    AI name (med): Walks two entry lists, dispatches entries matching object id */
 
-undefined4 Obj_DispatchMatchingEntries(void)
+undefined4 Wwise::Obj_DispatchMatchingEntries(void)
 
 {
   int iVar1;
@@ -5339,11 +5347,11 @@ undefined4 Obj_DispatchMatchingEntries(void)
 
 
 
-// 009bd1b0  Vec_EraseAt0xc
+// 009bd1b0  Wwise::Vec_EraseAt0xc
 
 /* AI name (med): Erases 0xc-byte element by shifting tail down */
 
-undefined4 * Vec_EraseAt0xc(undefined4 *param_1,undefined4 param_2)
+undefined4 * Wwise::Vec_EraseAt0xc(undefined4 *param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -5371,11 +5379,11 @@ undefined4 * Vec_EraseAt0xc(undefined4 *param_1,undefined4 param_2)
 
 
 
-// 009bd260  Buffer_FreeAndClear
+// 009bd260  Wwise::Buffer_FreeAndClear
 
 /* AI name (med): Frees buffer and zeroes pointer fields */
 
-undefined4 Buffer_FreeAndClear(void)
+undefined4 Wwise::Buffer_FreeAndClear(void)
 
 {
   void *pvVar1;
@@ -5394,11 +5402,11 @@ undefined4 Buffer_FreeAndClear(void)
 
 
 
-// 009bd310  Ctor_CriticalSectionObj_009bd310
+// 009bd310  Wwise::Ctor_CriticalSectionObj_009bd310
 
 /* AI name (med): sets vtables, inits two critical sections and fields */
 
-void Ctor_CriticalSectionObj_009bd310
+void Wwise::Ctor_CriticalSectionObj_009bd310
                (int *param_1,undefined4 param_2,int param_3,undefined4 *param_4,uint *param_5,
                undefined4 param_6,undefined1 param_7)
 
@@ -5501,12 +5509,12 @@ void Ctor_CriticalSectionObj_009bd310
 
 
 
-// 009bd4d0  Session_JoinOrAttachPlayer
+// 009bd4d0  Wwise::Session_JoinOrAttachPlayer
 
 /* AI guess (low): Session_JoinOrAttach - attaches player to session candidate
    AI name (med): Attaches player to session candidate, creates registry entry */
 
-int Session_JoinOrAttachPlayer(int *param_1)
+int Wwise::Session_JoinOrAttachPlayer(int *param_1)
 
 {
   int *piVar1;
@@ -5563,11 +5571,11 @@ int Session_JoinOrAttachPlayer(int *param_1)
 
 
 
-// 009bd630  Class_ApplyStateTransition
+// 009bd630  Wwise::Class_ApplyStateTransition
 
 /* AI name (med): locks, sets flags, dispatches state transitions */
 
-undefined4 Class_ApplyStateTransition(int *param_1,char param_2)
+undefined4 Wwise::Class_ApplyStateTransition(int *param_1,char param_2)
 
 {
   int in_ECX;
@@ -5599,12 +5607,12 @@ undefined4 Class_ApplyStateTransition(int *param_1,char param_2)
 
 
 
-// 009bd6f0  Player_TryStartSequence
+// 009bd6f0  Wwise::Player_TryStartSequence
 
 /* AI guess (low): Player_TryStartSequence - Locks, sets flag, starts or queues sequence
    AI name (med): Locks, sets flag 1, starts voice or queues sequence */
 
-undefined4 Player_TryStartSequence(int *param_1)
+undefined4 Wwise::Player_TryStartSequence(int *param_1)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -5642,12 +5650,12 @@ undefined4 Player_TryStartSequence(int *param_1)
 
 
 
-// 009bd7f0  Player_StartVoiceSynchronized
+// 009bd7f0  Wwise::Player_StartVoiceSynchronized
 
 /* AI guess (low): Obj_ProcessSynchronized - Processes object under critical section
    AI name (med): Locks, increments counter, starts voice or runs virtual */
 
-undefined4 Player_StartVoiceSynchronized(int *param_1)
+undefined4 Wwise::Player_StartVoiceSynchronized(int *param_1)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -5679,12 +5687,12 @@ undefined4 Player_StartVoiceSynchronized(int *param_1)
 
 
 
-// 009bd8c0  Player_StopVoiceSynchronized
+// 009bd8c0  Wwise::Player_StopVoiceSynchronized
 
 /* AI guess (low): Obj_ProcessSynchronizedB - Processes object under critical section
    AI name (med): Decrements counter, stops voice or resets volume */
 
-undefined4 Player_StopVoiceSynchronized(int *param_1,char param_2)
+undefined4 Wwise::Player_StopVoiceSynchronized(int *param_1,char param_2)
 
 {
   int *in_ECX;
@@ -5710,11 +5718,11 @@ undefined4 Player_StopVoiceSynchronized(int *param_1,char param_2)
 
 
 
-// 009bd970  Audio_ApplyParamUpdate
+// 009bd970  Wwise::Audio_ApplyParamUpdate
 
 /* AI name (med): Switch applies float delta under lock */
 
-void Audio_ApplyParamUpdate(undefined4 *param_1)
+void Wwise::Audio_ApplyParamUpdate(undefined4 *param_1)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -5747,11 +5755,11 @@ void Audio_ApplyParamUpdate(undefined4 *param_1)
 
 
 
-// 009bda10  Vec_CompactFlaggedItems
+// 009bda10  Wwise::Vec_CompactFlaggedItems
 
 /* AI name (med): compacts twelve-byte items, dropping flagged entries */
 
-void Vec_CompactFlaggedItems(void)
+void Wwise::Vec_CompactFlaggedItems(void)
 
 {
   int iVar1;
@@ -5780,12 +5788,12 @@ void Vec_CompactFlaggedItems(void)
 
 
 
-// 009bda70  Obj_UpdateStateAndCopy
+// 009bda70  Wwise::Obj_UpdateStateAndCopy
 
 /* AI guess (low): Obj_UpdateStateAndCopy - runs compact, virtual update, copies state fields
    AI name (med): Compacts list, runs virtual update, copies state fields */
 
-undefined4 Obj_UpdateStateAndCopy(undefined4 *param_1)
+undefined4 Wwise::Obj_UpdateStateAndCopy(undefined4 *param_1)
 
 {
   undefined4 uVar1;
@@ -5807,11 +5815,11 @@ undefined4 Obj_UpdateStateAndCopy(undefined4 *param_1)
 
 
 
-// 009bdaf0  Obj_CopySnapshotLocked
+// 009bdaf0  Wwise::Obj_CopySnapshotLocked
 
 /* AI name (med): locks, copies transform fields into snapshot */
 
-undefined4 Obj_CopySnapshotLocked(undefined4 *param_1)
+undefined4 Wwise::Obj_CopySnapshotLocked(undefined4 *param_1)
 
 {
   int iVar1;
@@ -5900,11 +5908,11 @@ LAB_009bdc79:
 
 
 
-// 009bdcb0  Timer_GetCachedValue
+// 009bdcb0  Wwise::Timer_GetCachedValue
 
 /* AI name (med): locked read of cached float */
 
-float10 Timer_GetCachedValue(void)
+float10 Wwise::Timer_GetCachedValue(void)
 
 {
   float fVar1;
@@ -5931,11 +5939,11 @@ float10 Timer_GetCachedValue(void)
 
 
 
-// 009bdd20  Class_GetTotalLength
+// 009bdd20  Wwise::Class_GetTotalLength
 
 /* AI name (med): critical section, sums fields */
 
-int Class_GetTotalLength(void)
+int Wwise::Class_GetTotalLength(void)
 
 {
   int iVar1;
@@ -5964,12 +5972,12 @@ int Class_GetTotalLength(void)
 
 
 
-// 009bdd90  Player_SetFlag8AndStart
+// 009bdd90  Wwise::Player_SetFlag8AndStart
 
 /* AI guess (low): Obj_SetFlagAndSubmit - Sets flag 8 and calls submit helper
    AI name (med): Sets flag 8, starts sequence with mode 4 */
 
-void Player_SetFlag8AndStart(void)
+void Wwise::Player_SetFlag8AndStart(void)
 
 {
   int in_ECX;
@@ -5985,11 +5993,11 @@ void Player_SetFlag8AndStart(void)
 
 
 
-// 009bddc0  List_RemoveNode
+// 009bddc0  Wwise::List_RemoveNode
 
 /* AI name (med): removes node from singly linked list */
 
-undefined4 List_RemoveNode(int param_1)
+undefined4 Wwise::List_RemoveNode(int param_1)
 
 {
   int iVar1;
@@ -6023,12 +6031,12 @@ undefined4 List_RemoveNode(int param_1)
 
 
 
-// 009bde20  Obj_DestroyWithCritSection
+// 009bde20  Wwise::Obj_DestroyWithCritSection
 
 /* AI guess (low): Obj_DestroyWithCritSection - Critical section teardown of sub-objects
    AI name (med): Locked teardown: releases lists, children, events, refs */
 
-void Obj_DestroyWithCritSection(void)
+void Wwise::Obj_DestroyWithCritSection(void)
 
 {
   void *pvVar1;
@@ -6154,12 +6162,12 @@ void Obj_DestroyWithCritSection(void)
 
 
 
-// 009be130  Queue_ReinsertLocked
+// 009be130  Wwise::Queue_ReinsertLocked
 
 /* AI guess (low): Queue_ReinsertLocked - Under lock reinserts or removes entry by flag
    AI name (med): Under lock, reinserts or erases queued entry by flag */
 
-void Queue_ReinsertLocked(undefined4 param_1,undefined4 *param_2,char param_3)
+void Wwise::Queue_ReinsertLocked(undefined4 param_1,undefined4 *param_2,char param_3)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -6195,12 +6203,12 @@ void Queue_ReinsertLocked(undefined4 param_1,undefined4 *param_2,char param_3)
 
 
 
-// 009be270  Dtor_DestroyWithCritSectionDelete
+// 009be270  Wwise::Dtor_DestroyWithCritSectionDelete
 
 /* AI guess (low): Class_DestroyAndFree - Calls destroy helper then FUN_009c7610
    AI name (med): Runs locked destroy helper, optional delete by flag */
 
-void Dtor_DestroyWithCritSectionDelete(byte param_1)
+void Wwise::Dtor_DestroyWithCritSectionDelete(byte param_1)
 
 {
   Obj_DestroyWithCritSection();
@@ -6212,12 +6220,12 @@ void Dtor_DestroyWithCritSectionDelete(byte param_1)
 
 
 
-// 009be2d0  Obj_ProcessPendingStates
+// 009be2d0  Wwise::Obj_ProcessPendingStates
 
 /* AI guess (low): Obj_ProcessPendingStates - updates two pending state handles by result
    AI name (med): Processes two pending state handles by helper result */
 
-int Obj_ProcessPendingStates(undefined4 param_1)
+int Wwise::Obj_ProcessPendingStates(undefined4 param_1)
 
 {
   char cVar1;
@@ -6286,11 +6294,11 @@ LAB_009be3d5:
 
 
 
-// 009be410  Buffer_CopyTwoSizedBlocks
+// 009be410  Wwise::Buffer_CopyTwoSizedBlocks
 
 /* AI name (med): Copies two length-prefixed blocks into object fields */
 
-void Buffer_CopyTwoSizedBlocks(uint *param_1)
+void Wwise::Buffer_CopyTwoSizedBlocks(uint *param_1)
 
 {
   int in_ECX;
@@ -6336,11 +6344,11 @@ void Buffer_CopyTwoSizedBlocks(uint *param_1)
 
 
 
-// 009be490  Obj_SetFlagBit1UnderLock
+// 009be490  Wwise::Obj_SetFlagBit1UnderLock
 
 /* AI name (med): sets flag bit under critical section */
 
-void Obj_SetFlagBit1UnderLock(char param_1)
+void Wwise::Obj_SetFlagBit1UnderLock(char param_1)
 
 {
   int in_ECX;
@@ -6354,11 +6362,11 @@ void Obj_SetFlagBit1UnderLock(char param_1)
 
 
 
-// 009be4c0  CSGuard_SetStateLocked
+// 009be4c0  Wwise::CSGuard_SetStateLocked
 
 /* AI name (med): enter/leave critical section around state set */
 
-void CSGuard_SetStateLocked(int param_1)
+void Wwise::CSGuard_SetStateLocked(int param_1)
 
 {
   int in_ECX;
@@ -6374,12 +6382,12 @@ void CSGuard_SetStateLocked(int param_1)
 
 
 
-// 009be500  Ctor_CriticalSectionObjFromParams
+// 009be500  Wwise::Ctor_CriticalSectionObjFromParams
 
 /* AI guess (low): Unk_InterlockedCall_009be500 - Interlocked increment and helper calls
    AI name (med): Constructs critical-section object, copies params, sets vtables */
 
-void Ctor_CriticalSectionObjFromParams
+void Wwise::Ctor_CriticalSectionObjFromParams
                (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 *param_4,
                undefined4 param_5,undefined4 param_6,byte param_7,undefined4 param_8,
                undefined4 param_9)
@@ -6426,11 +6434,11 @@ void Ctor_CriticalSectionObjFromParams
 
 
 
-// 009be600  Queue_DrainPending
+// 009be600  Wwise::Queue_DrainPending
 
 /* AI name (med): locks and processes pending queue entries */
 
-void Queue_DrainPending(char param_1)
+void Wwise::Queue_DrainPending(char param_1)
 
 {
   int iVar1;
@@ -6516,12 +6524,12 @@ LAB_009be775:
 
 
 
-// 009be810  Voice_CreateInstanceLocked
+// 009be810  Wwise::Voice_CreateInstanceLocked
 
 /* AI guess (low): Unk_Locked_009be810 - Many helpers under critical section
    AI name (med): Under lock, creates instance type 0x5011 with copied payload */
 
-void Voice_CreateInstanceLocked(int param_1)
+void Wwise::Voice_CreateInstanceLocked(int param_1)
 
 {
   int *piVar1;
@@ -6611,12 +6619,12 @@ LAB_009be857:
 
 
 
-// 009bea50  Voice_CreateChildLocked
+// 009bea50  Wwise::Voice_CreateChildLocked
 
 /* AI guess (low): Obj_CreateLockedChild - under lock, creates child object and links it
    AI name (med): Under lock, creates child instance in mode 3 and links it */
 
-void Voice_CreateChildLocked(void)
+void Wwise::Voice_CreateChildLocked(void)
 
 {
   int *piVar1;
@@ -6681,12 +6689,12 @@ void Voice_CreateChildLocked(void)
 
 
 
-// 009bec10  Sound_ResetAndReleaseLocked
+// 009bec10  Wwise::Sound_ResetAndReleaseLocked
 
 /* AI guess (low): Sound_ResetAndSetupLocked - Locks, resets state and runs setup routine
    AI name (med): Locks, resets state, releases resource, runs release helper */
 
-undefined4 Sound_ResetAndReleaseLocked(undefined4 param_1,undefined4 param_2)
+undefined4 Wwise::Sound_ResetAndReleaseLocked(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 uVar1;
@@ -6708,12 +6716,12 @@ undefined4 Sound_ResetAndReleaseLocked(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009bec80  Voice_CreateAndStartFromHash
+// 009bec80  Wwise::Voice_CreateAndStartFromHash
 
 /* AI guess (low): Voice_CreateAndStart - sets vtables, creates instance type 0x5011, starts it
    AI name (med): Sets vtables, locks, looks up hash, creates and starts instance */
 
-void Voice_CreateAndStartFromHash(void)
+void Wwise::Voice_CreateAndStartFromHash(void)
 
 {
   int *piVar1;
@@ -6823,11 +6831,11 @@ LAB_009beefb:
 
 
 
-// 009bf100  Queue_PushStateEvent
+// 009bf100  Wwise::Queue_PushStateEvent
 
 /* AI name (med): takes critical section, stores event state, signals update */
 
-undefined4 Queue_PushStateEvent(undefined4 param_1,undefined1 param_2,undefined4 *param_3)
+undefined4 Wwise::Queue_PushStateEvent(undefined4 param_1,undefined1 param_2,undefined4 *param_3)
 
 {
   int iVar1;
@@ -6876,12 +6884,12 @@ undefined4 Queue_PushStateEvent(undefined4 param_1,undefined1 param_2,undefined4
 
 
 
-// 009bf220  Dtor_VoiceCreateAndStartDelete
+// 009bf220  Wwise::Dtor_VoiceCreateAndStartDelete
 
 /* AI guess (low): Class_DestroyAndFreeB - Calls destroy helper then FUN_009c7610
    AI name (med): Runs voice create-and-start teardown, optional delete by flag */
 
-void Dtor_VoiceCreateAndStartDelete(byte param_1)
+void Wwise::Dtor_VoiceCreateAndStartDelete(byte param_1)
 
 {
   Voice_CreateAndStartFromHash();
@@ -6893,12 +6901,12 @@ void Dtor_VoiceCreateAndStartDelete(byte param_1)
 
 
 
-// 009bf290  Sound_SetStateTwoAndValue
+// 009bf290  Wwise::Sound_SetStateTwoAndValue
 
 /* AI guess (low): Sound_SetStateAndValue - Stores value and sets state to two
    AI name (med): Stores value at +0x48 and sets state to 2 */
 
-void Sound_SetStateTwoAndValue(undefined4 param_1)
+void Wwise::Sound_SetStateTwoAndValue(undefined4 param_1)
 
 {
   int in_ECX;
@@ -6910,12 +6918,12 @@ void Sound_SetStateTwoAndValue(undefined4 param_1)
 
 
 
-// 009bf2b0  Timer_SetOffsetAndDerivedRate
+// 009bf2b0  Wwise::Timer_SetOffsetAndDerivedRate
 
 /* AI guess (low): Timer_SetOffsetAndFlag - Stores offset, computes derived float
    AI name (med): Stores offset, updates counters, computes derived rate float */
 
-void Timer_SetOffsetAndDerivedRate(int param_1)
+void Wwise::Timer_SetOffsetAndDerivedRate(int param_1)
 
 {
   float fVar1;
@@ -6937,12 +6945,12 @@ void Timer_SetOffsetAndDerivedRate(int param_1)
 
 
 
-// 009bf300  Flag_IsField4Zero
+// 009bf300  Wwise::Flag_IsField4Zero
 
 /* AI guess (low): Unk_IsZeroField4 - true when field at offset 4 is zero
    AI name (med): Returns true when field at +4 is zero */
 
-bool Flag_IsField4Zero(void)
+bool Wwise::Flag_IsField4Zero(void)
 
 {
   int in_ECX;
@@ -6952,11 +6960,11 @@ bool Flag_IsField4Zero(void)
 
 
 
-// 009bf350  Buffer_ZeroFill
+// 009bf350  Wwise::Buffer_ZeroFill
 
 /* AI name (med): zeroes byte buffer for length field */
 
-void Buffer_ZeroFill(void)
+void Wwise::Buffer_ZeroFill(void)
 
 {
   uint uVar1;
@@ -6976,12 +6984,12 @@ void Buffer_ZeroFill(void)
 
 
 
-// 009bf3a0  Obj_SetField64
+// 009bf3a0  Wwise::Obj_SetField64
 
 /* AI guess (low): Unk_SetField0x64 - stores argument at offset 0x64
    AI name (med): Stores argument into field at +0x64 */
 
-void Obj_SetField64(undefined4 param_1)
+void Wwise::Obj_SetField64(undefined4 param_1)
 
 {
   int in_ECX;
@@ -6992,12 +7000,12 @@ void Obj_SetField64(undefined4 param_1)
 
 
 
-// 009bf3b0  Obj_SetField68
+// 009bf3b0  Wwise::Obj_SetField68
 
 /* AI guess (low): Unk_SetField0x68 - Stores parameter at +0x68
    AI name (med): Stores argument into field at +0x68 */
 
-void Obj_SetField68(undefined4 param_1)
+void Wwise::Obj_SetField68(undefined4 param_1)
 
 {
   int in_ECX;
@@ -7008,12 +7016,12 @@ void Obj_SetField68(undefined4 param_1)
 
 
 
-// 009bf3c0  Obj_SetByteField21
+// 009bf3c0  Wwise::Obj_SetByteField21
 
 /* AI guess (low): Unk_SetByteField0x21 - Stores argument byte at offset 0x21
    AI name (med): Stores byte argument into field at +0x21 */
 
-void Obj_SetByteField21(undefined1 param_1)
+void Wwise::Obj_SetByteField21(undefined1 param_1)
 
 {
   int in_ECX;
@@ -7024,11 +7032,11 @@ void Obj_SetByteField21(undefined1 param_1)
 
 
 
-// 009bf400  Obj_ZeroInitState
+// 009bf400  Wwise::Obj_ZeroInitState
 
 /* AI name (med): Sets vtable and zeroes object state fields */
 
-void Obj_ZeroInitState(void)
+void Wwise::Obj_ZeroInitState(void)
 
 {
   undefined4 *in_ECX;
@@ -7059,11 +7067,11 @@ void Obj_ZeroInitState(void)
 
 
 
-// 009bf460  Rand_PickIndexFromTable
+// 009bf460  Wwise::Rand_PickIndexFromTable
 
 /* AI name (med): Picks random slot and marks used entry */
 
-undefined4 Rand_PickIndexFromTable(void)
+undefined4 Wwise::Rand_PickIndexFromTable(void)
 
 {
   bool bVar1;
@@ -7115,11 +7123,11 @@ LAB_009bf4ad:
 
 
 
-// 009bf4f0  Class_ForEachEntryCall
+// 009bf4f0  Wwise::Class_ForEachEntryCall
 
 /* AI name (med): iterates entry range calling helper per entry */
 
-void Class_ForEachEntryCall(void)
+void Wwise::Class_ForEachEntryCall(void)
 
 {
   int in_ECX;
@@ -7138,11 +7146,11 @@ void Class_ForEachEntryCall(void)
 
 
 
-// 009bf530  Vec_FreeBufferAndReset
+// 009bf530  Wwise::Vec_FreeBufferAndReset
 
 /* AI name (med): frees buffer and clears three fields */
 
-undefined4 Vec_FreeBufferAndReset(void)
+undefined4 Wwise::Vec_FreeBufferAndReset(void)
 
 {
   void *pvVar1;
@@ -7161,11 +7169,11 @@ undefined4 Vec_FreeBufferAndReset(void)
 
 
 
-// 009bf5a0  Obj_FreeBuffers2
+// 009bf5a0  Wwise::Obj_FreeBuffers2
 
 /* AI name (med): Frees two AK memory buffers and clears pointers */
 
-void Obj_FreeBuffers2(void)
+void Wwise::Obj_FreeBuffers2(void)
 
 {
   void *pvVar1;
@@ -7189,11 +7197,11 @@ void Obj_FreeBuffers2(void)
 
 
 
-// 009bf5f0  Stream_InitCurveSegment
+// 009bf5f0  Wwise::Stream_InitCurveSegment
 
 /* AI name (med): initializes curve cursor from data header values */
 
-undefined4 Stream_InitCurveSegment(int param_1)
+undefined4 Wwise::Stream_InitCurveSegment(int param_1)
 
 {
   int *piVar1;
@@ -7257,13 +7265,14 @@ undefined4 Stream_InitCurveSegment(int param_1)
 
 
 
-// 009bf700  Buffer_InitFromPool
+// 009bf700  Wwise::Buffer_InitFromPool
 
 /* AI name (med): sets buffer fields, allocates from AK pool */
 
 undefined4
-Buffer_InitFromPool(int param_1,ulong param_2,uint param_3,undefined1 param_4,undefined1 param_5,
-                   ushort *param_6)
+Wwise::Buffer_InitFromPool
+          (int param_1,ulong param_2,uint param_3,undefined1 param_4,undefined1 param_5,
+          ushort *param_6)
 
 {
   ushort uVar1;
@@ -7303,12 +7312,12 @@ Buffer_InitFromPool(int param_1,ulong param_2,uint param_3,undefined1 param_4,un
 
 
 
-// 009bf7b0  Stream_AdvanceCursorWrap
+// 009bf7b0  Wwise::Stream_AdvanceCursorWrap
 
 /* AI guess (low): Stream_AdvanceCursor - cyclic cursor advance with flag-dependent wrap
    AI name (med): Cyclic cursor advance with flag-dependent wrap or random pick */
 
-undefined4 Stream_AdvanceCursorWrap(void)
+undefined4 Wwise::Stream_AdvanceCursorWrap(void)
 
 {
   uint uVar1;
@@ -7347,12 +7356,12 @@ undefined4 Stream_AdvanceCursorWrap(void)
 
 
 
-// 009bf830  Cursor_AdvanceEntryCopy
+// 009bf830  Wwise::Cursor_AdvanceEntryCopy
 
 /* AI guess (low): Cursor_AdvanceEntry - Advances index and copies 0x10-byte entry
    AI name (med): Advances index, copies 0x10-byte entry, derives timing values */
 
-void Cursor_AdvanceEntryCopy(void)
+void Wwise::Cursor_AdvanceEntryCopy(void)
 
 {
   float fVar1;
@@ -7415,12 +7424,12 @@ void Cursor_AdvanceEntryCopy(void)
 
 
 
-// 009bf940  Cursor_EvaluateAndSetTriple
+// 009bf940  Wwise::Cursor_EvaluateAndSetTriple
 
 /* AI guess (low): Unk_CallsPair_009bf940 - Calls two helpers, no strings
    AI name (med): Interpolates three values per item, sets config triples */
 
-void Cursor_EvaluateAndSetTriple(uint param_1)
+void Wwise::Cursor_EvaluateAndSetTriple(uint param_1)
 
 {
   float fVar1;
@@ -7467,12 +7476,12 @@ void Cursor_EvaluateAndSetTriple(uint param_1)
 
 
 
-// 009bfa20  Obj_InitBaseVtblZero
+// 009bfa20  Wwise::Obj_InitBaseVtblZero
 
 /* AI guess (low): Class_InitBase - sets vtable and zeroes base fields
    AI name (med): Sets base vtable and zeroes base fields */
 
-void Obj_InitBaseVtblZero(void)
+void Wwise::Obj_InitBaseVtblZero(void)
 
 {
   undefined4 *in_ECX;
@@ -7492,11 +7501,11 @@ void Obj_InitBaseVtblZero(void)
 
 
 
-// 009bfa60  Anim_UpdateFraction
+// 009bfa60  Wwise::Anim_UpdateFraction
 
 /* AI name (med): computes timeline fraction, notifies subscribers */
 
-undefined1 Anim_UpdateFraction(float param_1)
+undefined1 Wwise::Anim_UpdateFraction(float param_1)
 
 {
   float fVar1;
@@ -7569,12 +7578,12 @@ LAB_009bfb0a:
 
 
 
-// 009bfbf0  Obj_ResetFieldsDefault
+// 009bfbf0  Wwise::Obj_ResetFieldsDefault
 
 /* AI guess (low): Obj_ResetFieldsDefault - resets several fields to default values
    AI name (med): Resets several state fields to default values */
 
-void Obj_ResetFieldsDefault(void)
+void Wwise::Obj_ResetFieldsDefault(void)
 
 {
   int in_ECX;
@@ -7591,11 +7600,11 @@ void Obj_ResetFieldsDefault(void)
 
 
 
-// 009bfc20  Pool_FreeBufferAndReset
+// 009bfc20  Wwise::Pool_FreeBufferAndReset
 
 /* AI name (med): Frees buffer via pool and resets fields */
 
-undefined4 Pool_FreeBufferAndReset(void)
+undefined4 Wwise::Pool_FreeBufferAndReset(void)
 
 {
   void *pvVar1;
@@ -7614,11 +7623,11 @@ undefined4 Pool_FreeBufferAndReset(void)
 
 
 
-// 009bfc60  Obj_FreeBufferAndReset
+// 009bfc60  Wwise::Obj_FreeBufferAndReset
 
 /* AI name (med): frees buffer and zeroes fields */
 
-undefined4 Obj_FreeBufferAndReset(void)
+undefined4 Wwise::Obj_FreeBufferAndReset(void)
 
 {
   void *pvVar1;
@@ -7637,11 +7646,11 @@ undefined4 Obj_FreeBufferAndReset(void)
 
 
 
-// 009bfca0  Param_ReadTypedRangeValue
+// 009bfca0  Wwise::Param_ReadTypedRangeValue
 
 /* AI name (med): Switch on type tag, converts values to floats */
 
-undefined4 Param_ReadTypedRangeValue(int *param_1,int param_2)
+undefined4 Wwise::Param_ReadTypedRangeValue(int *param_1,int param_2)
 
 {
   byte bVar1;
@@ -7728,11 +7737,11 @@ undefined4 Param_ReadTypedRangeValue(int *param_1,int param_2)
 
 
 
-// 009bff00  Obj_ReleaseAndReset
+// 009bff00  Wwise::Obj_ReleaseAndReset
 
 /* AI name (med): calls helper if set, clears pointer */
 
-undefined4 Obj_ReleaseAndReset(undefined4 param_1)
+undefined4 Wwise::Obj_ReleaseAndReset(undefined4 param_1)
 
 {
   undefined4 uVar1;
@@ -7748,11 +7757,11 @@ undefined4 Obj_ReleaseAndReset(undefined4 param_1)
 
 
 
-// 009bff70  AkArray_AllocEntries0x18
+// 009bff70  Wwise::AkArray_AllocEntries0x18
 
 /* AI name (high): AK MemoryMgr malloc of 0x18-byte entries */
 
-undefined4 AkArray_AllocEntries0x18(int param_1)
+undefined4 Wwise::AkArray_AllocEntries0x18(int param_1)
 
 {
   void *pvVar1;
@@ -7772,12 +7781,12 @@ undefined4 AkArray_AllocEntries0x18(int param_1)
 
 
 
-// 009c0060  Entries_ForEachVf40Active
+// 009c0060  Wwise::Entries_ForEachVf40Active
 
 /* AI guess (low): Vec_CallEntryUpdate - iterates entries calling vtable slot 0x40
    AI name (med): Calls virtual 0x40 on active entries */
 
-void Entries_ForEachVf40Active(void)
+void Wwise::Entries_ForEachVf40Active(void)
 
 {
   int *piVar1;
@@ -7799,12 +7808,12 @@ void Entries_ForEachVf40Active(void)
 
 
 
-// 009c00c0  Entries_ForEachVf30Active
+// 009c00c0  Wwise::Entries_ForEachVf30Active
 
 /* AI guess (low): Entries_NotifyAll - Iterates 0x18-byte entries calling virtual 0x30
    AI name (med): Calls virtual 0x30 with argument on active entries */
 
-void Entries_ForEachVf30Active(undefined4 param_1)
+void Wwise::Entries_ForEachVf30Active(undefined4 param_1)
 
 {
   int *piVar1;
@@ -7826,12 +7835,12 @@ void Entries_ForEachVf30Active(undefined4 param_1)
 
 
 
-// 009c0100  Table_FindActiveEntry
+// 009c0100  Wwise::Table_FindActiveEntry
 
 /* AI guess (low): Table_FindActiveNode - scans table for node with nonzero flag
    AI name (med): Scans entry table for node with nonzero flag */
 
-uint Table_FindActiveEntry(void)
+uint Wwise::Table_FindActiveEntry(void)
 
 {
   uint uVar1;
@@ -7850,11 +7859,11 @@ uint Table_FindActiveEntry(void)
 
 
 
-// 009c0130  Stream_ParseRecords
+// 009c0130  Wwise::Stream_ParseRecords
 
 /* AI name (med): parses packed records and calls handler */
 
-undefined4 Stream_ParseRecords(int *param_1,int *param_2)
+undefined4 Wwise::Stream_ParseRecords(int *param_1,int *param_2)
 
 {
   int iVar1;
@@ -7903,12 +7912,12 @@ undefined4 Stream_ParseRecords(int *param_1,int *param_2)
 
 
 
-// 009c0220  Obj_SetBoundAndRefresh
+// 009c0220  Wwise::Obj_SetBoundAndRefresh
 
 /* AI guess (low): Obj_SetBoundAndRefresh - Replaces bound value and refreshes via helpers
    AI name (med): Replaces bound value, releases old, refreshes entries */
 
-int Obj_SetBoundAndRefresh(int param_1)
+int Wwise::Obj_SetBoundAndRefresh(int param_1)
 
 {
   int iVar1;
@@ -7935,12 +7944,12 @@ int Obj_SetBoundAndRefresh(int param_1)
 
 
 
-// 009c02a0  Entries_ForEachVf34Evaluated
+// 009c02a0  Wwise::Entries_ForEachVf34Evaluated
 
 /* AI guess (low): List_NotifyEntries - Iterates entries calling virtual slot 0x34
    AI name (med): Evaluates curve, calls virtual 0x34 on active entries */
 
-void Entries_ForEachVf34Evaluated(int param_1,undefined4 param_2)
+void Wwise::Entries_ForEachVf34Evaluated(int param_1,undefined4 param_2)
 
 {
   int *piVar1;
@@ -7977,11 +7986,11 @@ void Entries_ForEachVf34Evaluated(int param_1,undefined4 param_2)
 
 
 
-// 009c0340  Buffer_ResetAndFree2
+// 009c0340  Wwise::Buffer_ResetAndFree2
 
 /* AI name (med): frees buffer, zeroes fields */
 
-undefined4 Buffer_ResetAndFree2(undefined4 param_1)
+undefined4 Wwise::Buffer_ResetAndFree2(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -8005,11 +8014,11 @@ undefined4 Buffer_ResetAndFree2(undefined4 param_1)
 
 
 
-// 009c03c0  Hash_InsertLocked
+// 009c03c0  Wwise::Hash_InsertLocked
 
 /* AI name (med): critical section insert into mod-31 bucket */
 
-void Hash_InsertLocked(PRTL_CRITICAL_SECTION_DEBUG param_1)
+void Wwise::Hash_InsertLocked(PRTL_CRITICAL_SECTION_DEBUG param_1)
 
 {
   LPCRITICAL_SECTION in_ECX;
@@ -8026,11 +8035,11 @@ void Hash_InsertLocked(PRTL_CRITICAL_SECTION_DEBUG param_1)
 
 
 
-// 009c0480  Vec_GrowElems24
+// 009c0480  Wwise::Vec_GrowElems24
 
 /* AI name (med): grows array of 24-byte elements */
 
-undefined4 Vec_GrowElems24(int param_1)
+undefined4 Wwise::Vec_GrowElems24(int param_1)
 
 {
   int iVar1;
@@ -8080,12 +8089,12 @@ undefined4 Vec_GrowElems24(int param_1)
 
 
 
-// 009c0660  Entries_NotifyType0Args
+// 009c0660  Wwise::Entries_NotifyType0Args
 
 /* AI guess (low): Wrap_009c00c0 - builds local triple and forwards
    AI name (med): Builds three-argument record type 0, notifies entries */
 
-void Entries_NotifyType0Args(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Wwise::Entries_NotifyType0Args(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 local_14;
@@ -8105,12 +8114,12 @@ void Entries_NotifyType0Args(undefined4 param_1,undefined4 param_2,undefined4 pa
 
 
 
-// 009c06a0  Entries_NotifyType1Args
+// 009c06a0  Wwise::Entries_NotifyType1Args
 
 /* AI guess (low): Obj_ForwardTriple - Forwards three-argument call
    AI name (med): Builds three-argument record type 1, notifies entries */
 
-void Entries_NotifyType1Args(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Wwise::Entries_NotifyType1Args(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 local_14;
@@ -8130,12 +8139,12 @@ void Entries_NotifyType1Args(undefined4 param_1,undefined4 param_2,undefined4 pa
 
 
 
-// 009c06e0  Entries_NotifyType2Args
+// 009c06e0  Wwise::Entries_NotifyType2Args
 
 /* AI guess (low): Wrap_Forward_9c00c0 - Forwards to FUN_009c00c0
    AI name (med): Builds three-argument record type 2, notifies entries */
 
-void Entries_NotifyType2Args(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Wwise::Entries_NotifyType2Args(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 local_14;
@@ -8155,12 +8164,12 @@ void Entries_NotifyType2Args(undefined4 param_1,undefined4 param_2,undefined4 pa
 
 
 
-// 009c0720  Entries_NotifyType3Args
+// 009c0720  Wwise::Entries_NotifyType3Args
 
 /* AI guess (low): Audio_QueueCommandWithArgs - Builds three-argument command record and queues it
    AI name (med): Builds three-argument record type 3, notifies entries */
 
-void Entries_NotifyType3Args(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Wwise::Entries_NotifyType3Args(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 local_14;
@@ -8180,11 +8189,11 @@ void Entries_NotifyType3Args(undefined4 param_1,undefined4 param_2,undefined4 pa
 
 
 
-// 009c07a0  Vec24_PopBack
+// 009c07a0  Wwise::Vec24_PopBack
 
 /* AI name (med): pops 0x18-byte element from vector */
 
-void Vec24_PopBack(undefined4 *param_1,undefined4 *param_2)
+void Wwise::Vec24_PopBack(undefined4 *param_1,undefined4 *param_2)
 
 {
   int in_ECX;
@@ -8210,11 +8219,11 @@ void Vec24_PopBack(undefined4 *param_1,undefined4 *param_2)
 
 
 
-// 009c07f0  Buffer_FreeAndClear_009c07f0
+// 009c07f0  Wwise::Buffer_FreeAndClear_009c07f0
 
 /* AI name (med): frees buffer through AK pool, clears fields */
 
-undefined4 Buffer_FreeAndClear_009c07f0(void)
+undefined4 Wwise::Buffer_FreeAndClear_009c07f0(void)
 
 {
   void *pvVar1;
@@ -8233,12 +8242,12 @@ undefined4 Buffer_FreeAndClear_009c07f0(void)
 
 
 
-// 009c0830  Registry_RemoveByIdLocked
+// 009c0830  Wwise::Registry_RemoveByIdLocked
 
 /* AI guess (low): Lock_CallLockedWithArgB - Enters critical section, calls helper, leaves
    AI name (med): Enters critical section, removes registry id, leaves */
 
-void Registry_RemoveByIdLocked(undefined4 param_1)
+void Wwise::Registry_RemoveByIdLocked(undefined4 param_1)
 
 {
   LPCRITICAL_SECTION in_ECX;
@@ -8251,11 +8260,11 @@ void Registry_RemoveByIdLocked(undefined4 param_1)
 
 
 
-// 009c0860  Pool_AllocRecord
+// 009c0860  Wwise::Pool_AllocRecord
 
 /* AI name (med): allocates 0x18-byte record from pool */
 
-uint Pool_AllocRecord(void)
+uint Wwise::Pool_AllocRecord(void)
 
 {
   uint uVar1;
@@ -8284,11 +8293,11 @@ uint Pool_AllocRecord(void)
 
 
 
-// 009c08c0  Audio_DestroyEntryTable
+// 009c08c0  Wwise::Audio_DestroyEntryTable
 
 /* AI name (med): Frees entry table of 0x18 entries */
 
-void Audio_DestroyEntryTable(void)
+void Wwise::Audio_DestroyEntryTable(void)
 
 {
   void *pvVar1;
@@ -8338,13 +8347,13 @@ void Audio_DestroyEntryTable(void)
 
 
 
-// 009c09d0  Param_ApplyCurveModeSwitch
+// 009c09d0  Wwise::Param_ApplyCurveModeSwitch
 
 /* AI guess (low): Param_ApplyCurveSwitch - switch on mode, applies curve value through helpers
    AI name (med): Switch on mode, applies curve value via notify helpers */
 
 undefined4
-Param_ApplyCurveModeSwitch
+Wwise::Param_ApplyCurveModeSwitch
           (undefined4 param_1,undefined4 param_2,undefined4 param_3,float param_4,undefined4 param_5
           ,undefined4 param_6)
 
@@ -8379,11 +8388,11 @@ Param_ApplyCurveModeSwitch
 
 
 
-// 009c0bb0  Table_EraseRecord18
+// 009c0bb0  Wwise::Table_EraseRecord18
 
 /* AI name (med): Finds key in 0x18-byte table and erases record */
 
-undefined4 Table_EraseRecord18(int param_1)
+undefined4 Wwise::Table_EraseRecord18(int param_1)
 
 {
   undefined4 uVar1;
@@ -8415,12 +8424,12 @@ undefined4 Table_EraseRecord18(int param_1)
 
 
 
-// 009c0c20  Obj_TryAttachTargetEntry
+// 009c0c20  Wwise::Obj_TryAttachTargetEntry
 
 /* AI guess (low): Obj_TryAttachTarget - validates target object and attaches on match
    AI name (med): Validates target object and attaches it on match */
 
-int Obj_TryAttachTargetEntry(int param_1)
+int Wwise::Obj_TryAttachTargetEntry(int param_1)
 
 {
   int *piVar1;
@@ -8461,11 +8470,11 @@ int Obj_TryAttachTargetEntry(int param_1)
 
 
 
-// 009c0cc0  Table_FindOrInsertEntry
+// 009c0cc0  Wwise::Table_FindOrInsertEntry
 
 /* AI name (med): finds entry by key or inserts new slot */
 
-int * Table_FindOrInsertEntry(int param_1)
+int * Wwise::Table_FindOrInsertEntry(int param_1)
 
 {
   int *piVar1;
@@ -8493,11 +8502,11 @@ int * Table_FindOrInsertEntry(int param_1)
 
 
 
-// 009c0d10  Vec24_EraseByKey
+// 009c0d10  Wwise::Vec24_EraseByKey
 
 /* AI name (med): erases 24-byte element matching key */
 
-int * Vec24_EraseByKey(int param_1)
+int * Wwise::Vec24_EraseByKey(int param_1)
 
 {
   int *piVar1;
@@ -8532,11 +8541,11 @@ int * Vec24_EraseByKey(int param_1)
 
 
 
-// 009c0d60  Wrap_DtorMaybeFree
+// 009c0d60  Wwise::Wrap_DtorMaybeFree
 
 /* AI name (med): calls 009c08c0 then frees when flagged */
 
-void Wrap_DtorMaybeFree(byte param_1)
+void Wwise::Wrap_DtorMaybeFree(byte param_1)
 
 {
   Audio_DestroyEntryTable();
@@ -8548,11 +8557,11 @@ void Wrap_DtorMaybeFree(byte param_1)
 
 
 
-// 009c0d80  Registry_CreateEntry
+// 009c0d80  Wwise::Registry_CreateEntry
 
 /* AI name (med): allocates entry, inserts into 31-bucket table */
 
-undefined4 * Registry_CreateEntry(undefined4 param_1)
+undefined4 * Wwise::Registry_CreateEntry(undefined4 param_1)
 
 {
   int iVar1;
@@ -8584,13 +8593,13 @@ undefined4 * Registry_CreateEntry(undefined4 param_1)
 
 
 
-// 009c0e10  Sound_ApplyRtpcByFlags
+// 009c0e10  Wwise::Sound_ApplyRtpcByFlags
 
 /* AI guess (low): Sound_ApplyRtpcFlags - Applies RTPC values by flag mask with AK lookups
    AI name (med): Applies RTPC values selected by flag mask via lookups */
 
 undefined4
-Sound_ApplyRtpcByFlags
+Wwise::Sound_ApplyRtpcByFlags
           (int param_1,float *param_2,uint param_3,undefined4 param_4,undefined4 param_5)
 
 {
@@ -8644,12 +8653,12 @@ Sound_ApplyRtpcByFlags
 
 
 
-// 009c0f60  Obj_SetActiveSlotsAndAttach
+// 009c0f60  Wwise::Obj_SetActiveSlotsAndAttach
 
 /* AI guess (low): Obj_SetActiveSlots - sets field and updates slots via helper calls
    AI name (med): Clears old slots, sets active set, attaches entries */
 
-void Obj_SetActiveSlotsAndAttach(int param_1)
+void Wwise::Obj_SetActiveSlotsAndAttach(int param_1)
 
 {
   int in_ECX;
@@ -8680,12 +8689,12 @@ void Obj_SetActiveSlotsAndAttach(int param_1)
 
 
 
-// 009c0fd0  Entries_FindByIdAndAttach
+// 009c0fd0  Wwise::Entries_FindByIdAndAttach
 
 /* AI guess (low): Class_FindEntryAndRemove - finds entry by id, calls removal helper
    AI name (med): Finds entry by id, attaches target when found */
 
-void Entries_FindByIdAndAttach(int param_1)
+void Wwise::Entries_FindByIdAndAttach(int param_1)
 
 {
   int *piVar1;
@@ -8707,12 +8716,12 @@ void Entries_FindByIdAndAttach(int param_1)
 
 
 
-// 009c1020  Entries_FindOrInsertAndAssign
+// 009c1020  Wwise::Entries_FindOrInsertAndAssign
 
 /* AI guess (low): Unk_ReturnCode0x34 - Returns constant 0x34 or helper result
    AI name (med): Finds or inserts entry, attaches, assigns array, notifies */
 
-int Entries_FindOrInsertAndAssign(int param_1,undefined4 param_2,undefined4 param_3)
+int Wwise::Entries_FindOrInsertAndAssign(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -8746,12 +8755,12 @@ int Entries_FindOrInsertAndAssign(int param_1,undefined4 param_2,undefined4 para
 
 
 
-// 009c10c0  Stream_ParseBlobRecord
+// 009c10c0  Wwise::Stream_ParseBlobRecord
 
 /* AI guess (low): Stream_ParseBlobRecord - parses packed stream records into struct fields
    AI name (med): Parses packed stream records into id, curve and array fields */
 
-int Stream_ParseBlobRecord(int *param_1,int *param_2)
+int Wwise::Stream_ParseBlobRecord(int *param_1,int *param_2)
 
 {
   float fVar1;
@@ -8808,11 +8817,11 @@ int Stream_ParseBlobRecord(int *param_1,int *param_2)
 
 
 
-// 009c11d0  Curve_BuildSampleTable
+// 009c11d0  Wwise::Curve_BuildSampleTable
 
 /* AI name (med): Fills float sample table by calling callback across range */
 
-undefined4 Curve_BuildSampleTable(void)
+undefined4 Wwise::Curve_BuildSampleTable(void)
 
 {
   int iVar1;
@@ -8853,11 +8862,11 @@ undefined4 Curve_BuildSampleTable(void)
 
 
 
-// 009c1280  Obj_FreeAkBuffer
+// 009c1280  Wwise::Obj_FreeAkBuffer
 
 /* AI name (med): Frees AK memory buffer and nulls pointer */
 
-void Obj_FreeAkBuffer(void)
+void Wwise::Obj_FreeAkBuffer(void)
 
 {
   int in_ECX;
@@ -8871,11 +8880,11 @@ void Obj_FreeAkBuffer(void)
 
 
 
-// 009c12b0  Curve_EvalInterp
+// 009c12b0  Wwise::Curve_EvalInterp
 
 /* AI name (med): linear interpolation over float table at parameter */
 
-float10 Curve_EvalInterp(float param_1)
+float10 Wwise::Curve_EvalInterp(float param_1)
 
 {
   float fVar1;
@@ -8897,12 +8906,12 @@ float10 Curve_EvalInterp(float param_1)
 
 
 
-// 009c1470  Obj_InitWithVtableFields
+// 009c1470  Wwise::Obj_InitWithVtableFields
 
 /* AI guess (low): Obj_InitWithVtable - Sets vtable and stores three init fields
    AI name (med): Sets vtable and stores three init fields */
 
-void Obj_InitWithVtableFields
+void Wwise::Obj_InitWithVtableFields
                (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
                undefined1 param_5)
 
@@ -8921,12 +8930,12 @@ void Obj_InitWithVtableFields
 
 
 
-// 009c14e0  Curve_EvaluateClamped
+// 009c14e0  Wwise::Curve_EvaluateClamped
 
 /* AI guess (low): Math_NaNGuardedValue - Returns value guarded against NaN
    AI name (med): Evaluates curve value with range clamping and NaN guard */
 
-float10 Curve_EvaluateClamped(float param_1)
+float10 Wwise::Curve_EvaluateClamped(float param_1)
 
 {
   float fVar1;
@@ -8946,12 +8955,12 @@ float10 Curve_EvaluateClamped(float param_1)
 
 
 
-// 009c1590  Getter_FieldOrMinusOne
+// 009c1590  Wwise::Getter_FieldOrMinusOne
 
 /* AI guess (low): Getter_FieldOrMinusOne - returns field or -1 when null
    AI name (med): Returns field of pointed object, or -1 when null */
 
-undefined4 Getter_FieldOrMinusOne(void)
+undefined4 Wwise::Getter_FieldOrMinusOne(void)
 
 {
   int *in_ECX;
@@ -8964,12 +8973,12 @@ undefined4 Getter_FieldOrMinusOne(void)
 
 
 
-// 009c15a0  Getter_TotalDelayOrZero
+// 009c15a0  Wwise::Getter_TotalDelayOrZero
 
 /* AI guess (low): Obj_GetOptionalFloat - returns float if pointer set else zero
    AI name (med): Returns total audio delay if pointer set, else zero */
 
-float10 Getter_TotalDelayOrZero(void)
+float10 Wwise::Getter_TotalDelayOrZero(void)
 
 {
   int *in_ECX;
@@ -8984,12 +8993,12 @@ float10 Getter_TotalDelayOrZero(void)
 
 
 
-// 009c15c0  Getter_TotalWeightOrZero
+// 009c15c0  Wwise::Getter_TotalWeightOrZero
 
 /* AI guess (low): Obj_GetFloatOrZero - Returns float or zero if unset
    AI name (med): Returns total node weight if pointer set, else zero */
 
-float10 Getter_TotalWeightOrZero(void)
+float10 Wwise::Getter_TotalWeightOrZero(void)
 
 {
   int *in_ECX;
@@ -9004,12 +9013,12 @@ float10 Getter_TotalWeightOrZero(void)
 
 
 
-// 009c15e0  Getter_IsInstanceIfSet
+// 009c15e0  Wwise::Getter_IsInstanceIfSet
 
 /* AI guess (low): Wrap_QueryIfHandleValid - returns zero if handle null, else FUN_009b3110
    AI name (med): Returns instance-check result when handle set, else zero */
 
-undefined1 Getter_IsInstanceIfSet(void)
+undefined1 Wwise::Getter_IsInstanceIfSet(void)
 
 {
   undefined1 uVar1;
@@ -9024,12 +9033,12 @@ undefined1 Getter_IsInstanceIfSet(void)
 
 
 
-// 009c15f0  Ref_GetOrDefaultSentinel
+// 009c15f0  Wwise::Ref_GetOrDefaultSentinel
 
 /* AI guess (low): Ref_GetOrDefault - returns sentinel defaults or calls virtual slot 0xf4
    AI name (med): Returns sentinel defaults when null, else calls virtual 0xF4 */
 
-void Ref_GetOrDefaultSentinel(undefined4 *param_1)
+void Wwise::Ref_GetOrDefaultSentinel(undefined4 *param_1)
 
 {
   int *in_ECX;
@@ -9047,12 +9056,12 @@ void Ref_GetOrDefaultSentinel(undefined4 *param_1)
 
 
 
-// 009c1630  Getter_HasValidIndexIfSet
+// 009c1630  Wwise::Getter_HasValidIndexIfSet
 
 /* AI guess (low): Obj_CheckHelperIfSet - returns helper result if pointer set
    AI name (med): Returns valid-index check result if pointer set, else zero */
 
-undefined1 Getter_HasValidIndexIfSet(void)
+undefined1 Wwise::Getter_HasValidIndexIfSet(void)
 
 {
   undefined1 uVar1;
@@ -9072,18 +9081,18 @@ undefined1 Getter_HasValidIndexIfSet(void)
 void AK::SoundEngine::RenderAudio_dup(void)
 
 {
-  List_RemoveByIdLocked();
+  Wwise::List_RemoveByIdLocked();
   return;
 }
 
 
 
-// 009c1650  Entries_DispatchWithParam
+// 009c1650  Wwise::Entries_DispatchWithParam
 
 /* AI guess (low): Obj_ForEachEntry - iterates list entries calling helper
    AI name (med): Iterates list entries dispatching with parameter when nonzero */
 
-undefined4 Entries_DispatchWithParam(int param_1)
+undefined4 Wwise::Entries_DispatchWithParam(int param_1)
 
 {
   int iVar1;
@@ -9111,12 +9120,12 @@ undefined4 Entries_DispatchWithParam(int param_1)
 
 
 
-// 009c16d0  Global_DispatchMatchingId
+// 009c16d0  Wwise::Global_DispatchMatchingId
 
 /* AI guess (low): Audio_DispatchToMatchingEntries - walks list calling match handler on param
    AI name (med): Walks global list, dispatches entries matching the id */
 
-undefined4 Global_DispatchMatchingId(int param_1,int param_2)
+undefined4 Wwise::Global_DispatchMatchingId(int param_1,int param_2)
 
 {
   int iVar1;
@@ -9144,11 +9153,11 @@ undefined4 Global_DispatchMatchingId(int param_1,int param_2)
 
 
 
-// 009c1760  Obj_SetVtable
+// 009c1760  Wwise::Obj_SetVtable
 
 /* AI name (med): stores vtable pointer */
 
-void Obj_SetVtable(void)
+void Wwise::Obj_SetVtable(void)
 
 {
   undefined4 *in_ECX;
@@ -9159,11 +9168,11 @@ void Obj_SetVtable(void)
 
 
 
-// 009c17c0  Init_UniqueIdObject
+// 009c17c0  Wwise::Init_UniqueIdObject
 
 /* AI name (med): sets vtable, assigns unique id */
 
-void Init_UniqueIdObject(uint param_1)
+void Wwise::Init_UniqueIdObject(uint param_1)
 
 {
   undefined4 *in_ECX;
@@ -9180,12 +9189,12 @@ void Init_UniqueIdObject(uint param_1)
 
 
 
-// 009c1880  Ctor_SetVtblZeroThreeFields
+// 009c1880  Wwise::Ctor_SetVtblZeroThreeFields
 
 /* AI guess (low): Ctor_SetVtableAndZero - Runs base constructor, sets vtable, zeroes fields
    AI name (med): Runs base constructor, sets vtable, zeroes three fields */
 
-void Ctor_SetVtblZeroThreeFields(undefined4 param_1,undefined4 param_2)
+void Wwise::Ctor_SetVtblZeroThreeFields(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *in_ECX;
@@ -9200,11 +9209,11 @@ void Ctor_SetVtblZeroThreeFields(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c18c0  Class_DestroyPackfileWriter
+// 009c18c0  Wwise::Class_DestroyPackfileWriter
 
 /* AI name (med): frees buffer then calls packfile writer dtor */
 
-void Class_DestroyPackfileWriter(void)
+void Wwise::Class_DestroyPackfileWriter(void)
 
 {
   void *pvVar1;
@@ -9219,17 +9228,17 @@ void Class_DestroyPackfileWriter(void)
     in_ECX[0xb] = 0;
     in_ECX[9] = 0;
   }
-  hkBinaryPackfileWriter::ctor_dtor_dup();
+  hkBinaryPackfileWriter_ctor_dtor_dup();
   return;
 }
 
 
 
-// 009c1910  Dtor_FreeBufferAndBase
+// 009c1910  Wwise::Dtor_FreeBufferAndBase
 
 /* AI name (med): resets vtable, frees buffer, calls base dtor */
 
-void Dtor_FreeBufferAndBase(byte param_1)
+void Wwise::Dtor_FreeBufferAndBase(byte param_1)
 
 {
   void *pvVar1;
@@ -9244,7 +9253,7 @@ void Dtor_FreeBufferAndBase(byte param_1)
     in_ECX[0xb] = 0;
     in_ECX[9] = 0;
   }
-  hkBinaryPackfileWriter::ctor_dtor_dup();
+  hkBinaryPackfileWriter_ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     Stub_NoOp();
   }
@@ -9253,9 +9262,9 @@ void Dtor_FreeBufferAndBase(byte param_1)
 
 
 
-// 009c1ad0  hkBinaryPackfileWriter::ctor_dtor_dup
+// 009c1ad0  Wwise::hkBinaryPackfileWriter_ctor_dtor_dup
 
-void hkBinaryPackfileWriter::ctor_dtor_dup(void)
+void Wwise::hkBinaryPackfileWriter_ctor_dtor_dup(void)
 
 {
   undefined4 *in_ECX;
@@ -9267,12 +9276,12 @@ void hkBinaryPackfileWriter::ctor_dtor_dup(void)
 
 
 
-// 009c1ae0  Dtor_DestroyPackfileWriterDelete
+// 009c1ae0  Wwise::Dtor_DestroyPackfileWriterDelete
 
 /* AI guess (low): Obj_VtableDeletingDestructor - Sets vtable, runs base cleanup, frees when flagged
    AI name (med): Sets vtable, runs writer destroy helper, optional delete */
 
-void Dtor_DestroyPackfileWriterDelete(byte param_1)
+void Wwise::Dtor_DestroyPackfileWriterDelete(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -9287,13 +9296,13 @@ void Dtor_DestroyPackfileWriterDelete(byte param_1)
 
 
 
-// 009c1b30  Stream_ReadHeaderAndDispatch
+// 009c1b30  Wwise::Stream_ReadHeaderAndDispatch
 
 /* AI guess (low): Stream_ReadHeaderAndDispatch_009c1b30 - reads header dwords and byte, then
    dispatches virtual
    AI name (med): Reads three header dwords and a byte, dispatches virtuals */
 
-undefined4 Stream_ReadHeaderAndDispatch(int *param_1,int *param_2)
+undefined4 Wwise::Stream_ReadHeaderAndDispatch(int *param_1,int *param_2)
 
 {
   byte bVar1;
@@ -9327,11 +9336,11 @@ undefined4 Stream_ReadHeaderAndDispatch(int *param_1,int *param_2)
 
 
 
-// 009c1bc0  Obj_CtorDerived
+// 009c1bc0  Wwise::Obj_CtorDerived
 
 /* AI name (med): sets vtable, calls base ctor 009c1880 */
 
-void Obj_CtorDerived(undefined4 param_1,undefined4 param_2)
+void Wwise::Obj_CtorDerived(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *in_ECX;
@@ -9348,12 +9357,12 @@ void Obj_CtorDerived(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c1c00  Event_EmitRecordVf1c
+// 009c1c00  Wwise::Event_EmitRecordVf1c
 
 /* AI guess (low): Event_EmitRecord - builds record, posts through vfunc
    AI name (med): Builds event record with random offset, posts to global listener */
 
-void Event_EmitRecordVf1c(undefined4 param_1,int param_2)
+void Wwise::Event_EmitRecordVf1c(undefined4 param_1,int param_2)
 
 {
   int in_ECX;
@@ -9380,12 +9389,12 @@ void Event_EmitRecordVf1c(undefined4 param_1,int param_2)
 
 
 
-// 009c1c70  Event_EmitRecordVf20
+// 009c1c70  Wwise::Event_EmitRecordVf20
 
 /* AI guess (low): Obj_InitPair - Initializes two fields
    AI name (med): Builds event record with random offset, posts via virtual 0x20 */
 
-void Event_EmitRecordVf20(undefined4 param_1,undefined4 param_2)
+void Wwise::Event_EmitRecordVf20(undefined4 param_1,undefined4 param_2)
 
 {
   int in_ECX;
@@ -9412,12 +9421,12 @@ void Event_EmitRecordVf20(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c1cd0  Obj_ForwardToHandleVf1c
+// 009c1cd0  Wwise::Obj_ForwardToHandleVf1c
 
 /* AI guess (low): Obj_ForwardToHandleVirtual - Resolves handle, calls virtual method with arguments
    AI name (med): Resolves handle, builds record, calls virtual 0x1C */
 
-undefined4 Obj_ForwardToHandleVf1c(undefined4 param_1,undefined4 param_2)
+undefined4 Wwise::Obj_ForwardToHandleVf1c(undefined4 param_1,undefined4 param_2)
 
 {
   int *piVar1;
@@ -9449,31 +9458,31 @@ undefined4 Obj_ForwardToHandleVf1c(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c1d60  hkBinaryPackfileWriter::ctor_dtor_dup
+// 009c1d60  Wwise::hkBinaryPackfileWriter_ctor_dtor_dup
 
-void hkBinaryPackfileWriter::ctor_dtor_dup(void)
+void Wwise::hkBinaryPackfileWriter_ctor_dtor_dup(void)
 
 {
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_Havok_PackfileWriterDtor_00f647c0;
-  ctor_dtor_dup();
+  hkBinaryPackfileWriter_ctor_dtor_dup();
   return;
 }
 
 
 
-// 009c1d80  Havok_PackfileWriterDtor
+// 009c1d80  Wwise::Havok_PackfileWriterDtor
 
 /* AI name (med): Havok packfile writer destructor */
 
-void Havok_PackfileWriterDtor(byte param_1)
+void Wwise::Havok_PackfileWriterDtor(byte param_1)
 
 {
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_Havok_PackfileWriterDtor_00f647c0;
-  hkBinaryPackfileWriter::ctor_dtor_dup();
+  hkBinaryPackfileWriter_ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     Stub_NoOp();
   }
@@ -9482,11 +9491,11 @@ void Havok_PackfileWriterDtor(byte param_1)
 
 
 
-// 009c1dd0  Archive_ReadHeaderAndDispatch
+// 009c1dd0  Wwise::Archive_ReadHeaderAndDispatch
 
 /* AI name (med): reads three dwords and byte, then dispatches handler */
 
-void Archive_ReadHeaderAndDispatch(int *param_1,int *param_2)
+void Wwise::Archive_ReadHeaderAndDispatch(int *param_1,int *param_2)
 
 {
   byte bVar1;
@@ -9520,12 +9529,12 @@ void Archive_ReadHeaderAndDispatch(int *param_1,int *param_2)
 
 
 
-// 009c1e50  Ctor_InitBaseWithFlags
+// 009c1e50  Wwise::Ctor_InitBaseWithFlags
 
 /* AI guess (low): Class_InitBaseWithFlags - base init then sets vtable and flag bits
    AI name (med): Runs base init, sets vtable, sets flag bits */
 
-void Ctor_InitBaseWithFlags(undefined4 param_1,undefined4 param_2)
+void Wwise::Ctor_InitBaseWithFlags(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *in_ECX;
@@ -9541,13 +9550,13 @@ void Ctor_InitBaseWithFlags(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c1e90  Factory_CreateObj34
+// 009c1e90  Wwise::Factory_CreateObj34
 
 /* AI guess (low): Obj_CreateWithVtable_009c1e90 - allocates 0x34-byte object and sets vtable and
    flags
    AI name (med): Allocates 0x34-byte object, sets vtable and flags, inserts */
 
-undefined4 * Factory_CreateObj34(undefined4 param_1,undefined4 param_2)
+undefined4 * Wwise::Factory_CreateObj34(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -9568,12 +9577,12 @@ undefined4 * Factory_CreateObj34(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c1ef0  Audio_BuildAndPostEventParams
+// 009c1ef0  Wwise::Audio_BuildAndPostEventParams
 
 /* AI guess (low): Audio_BuildAndPostEvent - builds parameter block and posts event
    AI name (med): Builds parameter block and posts event, queues command 0x3EC */
 
-undefined4 Audio_BuildAndPostEventParams(int param_1)
+undefined4 Wwise::Audio_BuildAndPostEventParams(int param_1)
 
 {
   int *piVar1;
@@ -9635,11 +9644,11 @@ undefined4 Audio_BuildAndPostEventParams(int param_1)
 
 
 
-// 009c2030  Alloc_CreateObject0x34
+// 009c2030  Wwise::Alloc_CreateObject0x34
 
 /* AI name (med): allocates 0x34 object, sets vtable, calls init */
 
-undefined4 * Alloc_CreateObject0x34(undefined4 param_1,undefined4 param_2)
+undefined4 * Wwise::Alloc_CreateObject0x34(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -9657,11 +9666,11 @@ undefined4 * Alloc_CreateObject0x34(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c2090  Class_DtorWithOptFree2
+// 009c2090  Wwise::Class_DtorWithOptFree2
 
 /* AI name (med): resets vtable, calls cleanup, optional free */
 
-void Class_DtorWithOptFree2(byte param_1)
+void Wwise::Class_DtorWithOptFree2(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -9676,11 +9685,11 @@ void Class_DtorWithOptFree2(byte param_1)
 
 
 
-// 009c20f0  Audio_DispatchCommandId
+// 009c20f0  Wwise::Audio_DispatchCommandId
 
 /* AI name (med): Dispatches audio command by id range */
 
-undefined4 Audio_DispatchCommandId(int param_1)
+undefined4 Wwise::Audio_DispatchCommandId(int param_1)
 
 {
   int iVar1;
@@ -9813,11 +9822,11 @@ LAB_009c236c:
 
 
 
-// 009c2470  AK_CreateObject24
+// 009c2470  Wwise::AK_CreateObject24
 
 /* AI name (med): allocates 0x24-byte object via AK memory manager */
 
-undefined4 * AK_CreateObject24(undefined4 param_1,undefined4 param_2)
+undefined4 * Wwise::AK_CreateObject24(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -9834,17 +9843,17 @@ undefined4 * AK_CreateObject24(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c24b0  Obj_DeleteBase
+// 009c24b0  Wwise::Obj_DeleteBase
 
 /* AI name (med): resets vtable, runs base dtor, frees if flagged */
 
-void Obj_DeleteBase(byte param_1)
+void Wwise::Obj_DeleteBase(byte param_1)
 
 {
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_Obj_DeleteBase_00f64830;
-  hkBinaryPackfileWriter::ctor_dtor_dup();
+  hkBinaryPackfileWriter_ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     Stub_NoOp();
   }
@@ -9853,12 +9862,12 @@ void Obj_DeleteBase(byte param_1)
 
 
 
-// 009c24e0  Net_QueryAndRemoveMatching
+// 009c24e0  Wwise::Net_QueryAndRemoveMatching
 
 /* AI guess (low): Net_QueryAndSendInfo - queries object, sends info, returns result code
    AI name (med): Queries handle with code 3, removes matching 0x5011 entry */
 
-int Net_QueryAndRemoveMatching(int param_1)
+int Wwise::Net_QueryAndRemoveMatching(int param_1)
 
 {
   int *piVar1;
@@ -9893,12 +9902,12 @@ int Net_QueryAndRemoveMatching(int param_1)
 
 
 
-// 009c2600  Factory_CreateObj2c
+// 009c2600  Wwise::Factory_CreateObj2c
 
 /* AI guess (low): Obj_CreateWithVtable2c - allocates 0x2c object, sets vtable, initializes
    AI name (med): Allocates 0x2C-byte object, sets vtable, inserts into hash */
 
-undefined4 * Factory_CreateObj2c(undefined4 param_1,undefined4 param_2)
+undefined4 * Wwise::Factory_CreateObj2c(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -9917,17 +9926,17 @@ undefined4 * Factory_CreateObj2c(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c2670  Dtor_HkBinaryPackfileWriter
+// 009c2670  Wwise::Dtor_HkBinaryPackfileWriter
 
 /* AI name (med): resets vtable, runs base dtor, optional free */
 
-void Dtor_HkBinaryPackfileWriter(byte param_1)
+void Wwise::Dtor_HkBinaryPackfileWriter(byte param_1)
 
 {
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_Dtor_HkBinaryPackfileWriter_00f64860;
-  hkBinaryPackfileWriter::ctor_dtor_dup();
+  hkBinaryPackfileWriter_ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     Stub_NoOp();
   }
@@ -9936,12 +9945,12 @@ void Dtor_HkBinaryPackfileWriter(byte param_1)
 
 
 
-// 009c2750  Factory_CreateObj2cSentinel
+// 009c2750  Wwise::Factory_CreateObj2cSentinel
 
 /* AI guess (low): Obj_Create2C - Allocates 0x2c object, sets vtable and default ids
    AI name (med): Allocates 0x2C-byte object with sentinel id, inserts */
 
-undefined4 * Factory_CreateObj2cSentinel(undefined4 param_1,undefined4 param_2)
+undefined4 * Wwise::Factory_CreateObj2cSentinel(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -9960,17 +9969,17 @@ undefined4 * Factory_CreateObj2cSentinel(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c27c0  Havok_PackfileWriterDtor
+// 009c27c0  Wwise::Havok_PackfileWriterDtor
 
 /* AI name (high): hkBinaryPackfileWriter destructor with optional free */
 
-void Havok_PackfileWriterDtor(byte param_1)
+void Wwise::Havok_PackfileWriterDtor(byte param_1)
 
 {
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_Havok_PackfileWriterDtor_00f64890;
-  hkBinaryPackfileWriter::ctor_dtor_dup();
+  hkBinaryPackfileWriter_ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     Stub_NoOp();
   }
@@ -9979,12 +9988,12 @@ void Havok_PackfileWriterDtor(byte param_1)
 
 
 
-// 009c28b0  Factory_CreateObj28
+// 009c28b0  Wwise::Factory_CreateObj28
 
 /* AI guess (low): Obj_CreateWithInit - Allocates 0x28 object and initialises it
    AI name (med): Allocates 0x28-byte object, sets vtable, inserts into hash */
 
-undefined4 * Factory_CreateObj28(undefined4 param_1,undefined4 param_2)
+undefined4 * Wwise::Factory_CreateObj28(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -10002,17 +10011,17 @@ undefined4 * Factory_CreateObj28(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c2900  PackfileWriter_DeletingDtor
+// 009c2900  Wwise::PackfileWriter_DeletingDtor
 
 /* AI name (med): Havok packfile writer destructor, frees when flagged */
 
-void PackfileWriter_DeletingDtor(byte param_1)
+void Wwise::PackfileWriter_DeletingDtor(byte param_1)
 
 {
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_PackfileWriter_DeletingDtor_00f648c0;
-  hkBinaryPackfileWriter::ctor_dtor_dup();
+  hkBinaryPackfileWriter_ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     Stub_NoOp();
   }
@@ -10021,11 +10030,11 @@ void PackfileWriter_DeletingDtor(byte param_1)
 
 
 
-// 009c2930  Msg_DispatchByType
+// 009c2930  Wwise::Msg_DispatchByType
 
 /* AI name (med): dispatches children by message type */
 
-undefined4 Msg_DispatchByType(int param_1)
+undefined4 Wwise::Msg_DispatchByType(int param_1)
 
 {
   undefined4 uVar1;
@@ -10087,12 +10096,12 @@ LAB_009c2a27:
 
 
 
-// 009c2b20  Factory_CreateObj30
+// 009c2b20  Wwise::Factory_CreateObj30
 
 /* AI guess (low): Obj_AllocOrCreate - Allocates or creates object via helpers
    AI name (med): Allocates 0x30-byte object, sets vtable, inserts into hash */
 
-undefined4 * Factory_CreateObj30(undefined4 param_1,undefined4 param_2)
+undefined4 * Wwise::Factory_CreateObj30(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -10112,17 +10121,17 @@ undefined4 * Factory_CreateObj30(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c2ba0  Packfile_WriterDestructor
+// 009c2ba0  Wwise::Packfile_WriterDestructor
 
 /* AI name (med): Havok packfile writer teardown, optional delete */
 
-void Packfile_WriterDestructor(byte param_1)
+void Wwise::Packfile_WriterDestructor(byte param_1)
 
 {
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_Packfile_WriterDestructor_00f648f0;
-  hkBinaryPackfileWriter::ctor_dtor_dup();
+  hkBinaryPackfileWriter_ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     Stub_NoOp();
   }
@@ -10131,11 +10140,11 @@ void Packfile_WriterDestructor(byte param_1)
 
 
 
-// 009c2c40  Rand_FloatInRange
+// 009c2c40  Wwise::Rand_FloatInRange
 
 /* AI name (high): random float between min and max fields */
 
-float10 Rand_FloatInRange(float *param_1)
+float10 Wwise::Rand_FloatInRange(float *param_1)
 
 {
   float fVar1;
@@ -10155,18 +10164,18 @@ float10 Rand_FloatInRange(float *param_1)
 
 
 
-// 009c2cb0  Dtor_ResetVtblAndDelete
+// 009c2cb0  Wwise::Dtor_ResetVtblAndDelete
 
 /* AI guess (low): Obj_DestroyWithVtableB - resets vtable, destructs base, optional free
    AI name (med): Resets vtable, runs writer destructor, optional delete */
 
-void Dtor_ResetVtblAndDelete(byte param_1)
+void Wwise::Dtor_ResetVtblAndDelete(byte param_1)
 
 {
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_Dtor_ResetVtblAndDelete_00f64920;
-  hkBinaryPackfileWriter::ctor_dtor_dup();
+  hkBinaryPackfileWriter_ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     Stub_NoOp();
   }
@@ -10175,11 +10184,11 @@ void Dtor_ResetVtblAndDelete(byte param_1)
 
 
 
-// 009c2db0  Timer_ScheduleWithJitter
+// 009c2db0  Wwise::Timer_ScheduleWithJitter
 
 /* AI name (med): adds random jitter via rand, calls virtual slot 0x9c */
 
-void Timer_ScheduleWithJitter(int *param_1)
+void Wwise::Timer_ScheduleWithJitter(int *param_1)
 
 {
   int iVar1;
@@ -10201,12 +10210,12 @@ void Timer_ScheduleWithJitter(int *param_1)
 
 
 
-// 009c2e30  Rand_CallVf9cWithJitter
+// 009c2e30  Wwise::Rand_CallVf9cWithJitter
 
 /* AI guess (low): Obj_RandomizedCallVirtual9c - adds random jitter then calls vtable slot 0x9c
    AI name (med): Adds random jitter to value, calls virtual 0x9C */
 
-void Rand_CallVf9cWithJitter(int *param_1,undefined4 param_2)
+void Wwise::Rand_CallVf9cWithJitter(int *param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -10228,12 +10237,12 @@ void Rand_CallVf9cWithJitter(int *param_1,undefined4 param_2)
 
 
 
-// 009c2eb0  Rand_CallVfA0WithOffset
+// 009c2eb0  Wwise::Rand_CallVfA0WithOffset
 
 /* AI guess (low): Rng_SetRandomOffset - random offset then vtable 0xa0 call
    AI name (med): Adds random offset, calls virtual 0xA0 */
 
-void Rand_CallVfA0WithOffset(int *param_1)
+void Wwise::Rand_CallVfA0WithOffset(int *param_1)
 
 {
   int iVar1;
@@ -10252,12 +10261,12 @@ void Rand_CallVfA0WithOffset(int *param_1)
 
 
 
-// 009c2f80  Rand_CallVfA0WithOffsetB
+// 009c2f80  Wwise::Rand_CallVfA0WithOffsetB
 
 /* AI guess (low): Obj_RandomizedCallVirtualA0 - adds random jitter then calls vtable slot 0xa0
    AI name (med): Duplicate of sibling: random offset, calls virtual 0xA0 */
 
-void Rand_CallVfA0WithOffsetB(int *param_1)
+void Wwise::Rand_CallVfA0WithOffsetB(int *param_1)
 
 {
   int iVar1;
@@ -10276,13 +10285,13 @@ void Rand_CallVfA0WithOffsetB(int *param_1)
 
 
 
-// 009c30e0  Factory_CreateObj50Checked
+// 009c30e0  Wwise::Factory_CreateObj50Checked
 
 /* AI guess (low): Obj_CreateWithVtable0x50 - Allocates 0x50 object, initializes, validates via
    callee
    AI name (med): Allocates 0x50-byte object, initializes, validates via helper */
 
-int * Factory_CreateObj50Checked(undefined4 param_1,undefined4 param_2)
+int * Wwise::Factory_CreateObj50Checked(undefined4 param_1,undefined4 param_2)
 
 {
   int *piVar1;
@@ -10307,11 +10316,11 @@ int * Factory_CreateObj50Checked(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c3190  Ctor_AllocObject0x24
+// 009c3190  Wwise::Ctor_AllocObject0x24
 
 /* AI name (med): allocates 0x24 object, sets vtable and base init */
 
-undefined4 * Ctor_AllocObject0x24(undefined4 param_1,undefined4 param_2)
+undefined4 * Wwise::Ctor_AllocObject0x24(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -10328,17 +10337,17 @@ undefined4 * Ctor_AllocObject0x24(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c3200  hkBinaryPackfileWriter_Dtor
+// 009c3200  Wwise::hkBinaryPackfileWriter_Dtor
 
 /* AI name (high): sets vtable, calls base dtor, optional free */
 
-void hkBinaryPackfileWriter_Dtor(byte param_1)
+void Wwise::hkBinaryPackfileWriter_Dtor(byte param_1)
 
 {
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_hkBinaryPackfileWriter_Dtor_00f64978;
-  hkBinaryPackfileWriter::ctor_dtor_dup();
+  hkBinaryPackfileWriter_ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     Stub_NoOp();
   }
@@ -10347,12 +10356,12 @@ void hkBinaryPackfileWriter_Dtor(byte param_1)
 
 
 
-// 009c3230  Obj_SetChildFlagVfCc
+// 009c3230  Wwise::Obj_SetChildFlagVfCc
 
 /* AI guess (low): Obj_SetFlagOnChild - sets child flag via vtable 0xcc
    AI name (med): Looks up handle, sets child flag via virtual 0xCC */
 
-undefined4 Obj_SetChildFlagVfCc(void)
+undefined4 Wwise::Obj_SetChildFlagVfCc(void)
 
 {
   int *piVar1;
@@ -10370,17 +10379,17 @@ undefined4 Obj_SetChildFlagVfCc(void)
 
 
 
-// 009c32b0  PackfileWriter_Destroy
+// 009c32b0  Wwise::PackfileWriter_Destroy
 
 /* AI name (med): resets vtable, runs base teardown, frees if flagged */
 
-void PackfileWriter_Destroy(byte param_1)
+void Wwise::PackfileWriter_Destroy(byte param_1)
 
 {
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_PackfileWriter_Destroy_00f649a8;
-  hkBinaryPackfileWriter::ctor_dtor_dup();
+  hkBinaryPackfileWriter_ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     Stub_NoOp();
   }
@@ -10389,11 +10398,11 @@ void PackfileWriter_Destroy(byte param_1)
 
 
 
-// 009c33a0  Obj_SetRandomizedValue
+// 009c33a0  Wwise::Obj_SetRandomizedValue
 
 /* AI name (med): Adds rand-based offset, calls virtual setter */
 
-void Obj_SetRandomizedValue(int *param_1)
+void Wwise::Obj_SetRandomizedValue(int *param_1)
 
 {
   int iVar1;
@@ -10415,12 +10424,12 @@ void Obj_SetRandomizedValue(int *param_1)
 
 
 
-// 009c3420  Rand_CallVf94WithJitter
+// 009c3420  Wwise::Rand_CallVf94WithJitter
 
 /* AI guess (low): Timer_SetJitteredInterval - Adds rand jitter, calls virtual 0x94
    AI name (med): Adds random jitter to value, calls virtual 0x94 */
 
-void Rand_CallVf94WithJitter(int *param_1,undefined4 param_2)
+void Wwise::Rand_CallVf94WithJitter(int *param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -10442,12 +10451,12 @@ void Rand_CallVf94WithJitter(int *param_1,undefined4 param_2)
 
 
 
-// 009c34a0  Rand_CallVf98WithOffset
+// 009c34a0  Wwise::Rand_CallVf98WithOffset
 
 /* AI guess (low): Class_RandomOffsetCall - rand offset then vtable 0x98 call
    AI name (med): Adds random offset, calls virtual 0x98 */
 
-void Rand_CallVf98WithOffset(int *param_1)
+void Wwise::Rand_CallVf98WithOffset(int *param_1)
 
 {
   int iVar1;
@@ -10466,11 +10475,11 @@ void Rand_CallVf98WithOffset(int *param_1)
 
 
 
-// 009c3570  Obj_ScheduleWithRandomJitter
+// 009c3570  Wwise::Obj_ScheduleWithRandomJitter
 
 /* AI name (med): Calls vtable 0x98 with rand-based time jitter */
 
-void Obj_ScheduleWithRandomJitter(int *param_1)
+void Wwise::Obj_ScheduleWithRandomJitter(int *param_1)
 
 {
   int iVar1;
@@ -10489,11 +10498,11 @@ void Obj_ScheduleWithRandomJitter(int *param_1)
 
 
 
-// 009c36d0  Class_CreateObject50
+// 009c36d0  Wwise::Class_CreateObject50
 
 /* AI name (med): allocates 0x50 object, initializes and checks */
 
-int * Class_CreateObject50(undefined4 param_1,undefined4 param_2)
+int * Wwise::Class_CreateObject50(undefined4 param_1,undefined4 param_2)
 
 {
   int *piVar1;
@@ -10518,17 +10527,17 @@ int * Class_CreateObject50(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c3770  HkPackfileWriter_Init
+// 009c3770  Wwise::HkPackfileWriter_Init
 
 /* AI name (high): sets vtable, hkBinaryPackfileWriter ctor call */
 
-void HkPackfileWriter_Init(byte param_1)
+void Wwise::HkPackfileWriter_Init(byte param_1)
 
 {
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_HkPackfileWriter_Init_00f64a00;
-  hkBinaryPackfileWriter::ctor_dtor_dup();
+  hkBinaryPackfileWriter_ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     Stub_NoOp();
   }
@@ -10537,12 +10546,12 @@ void HkPackfileWriter_Init(byte param_1)
 
 
 
-// 009c3860  Rand_CallVf84WithJitter
+// 009c3860  Wwise::Rand_CallVf84WithJitter
 
 /* AI guess (low): Audio_SetRandomizedRange - Calls vtable with randomized offsets from rand
    AI name (med): Two random offsets, calls virtual 0x84 with five args */
 
-void Rand_CallVf84WithJitter(int *param_1)
+void Wwise::Rand_CallVf84WithJitter(int *param_1)
 
 {
   int iVar1;
@@ -10569,11 +10578,11 @@ void Rand_CallVf84WithJitter(int *param_1)
 
 
 
-// 009c3910  Obj_RandomOffsetCall
+// 009c3910  Wwise::Obj_RandomOffsetCall
 
 /* AI name (med): adds rand-based offsets and calls vtable slot 0x84 */
 
-void Obj_RandomOffsetCall(int *param_1,undefined4 param_2)
+void Wwise::Obj_RandomOffsetCall(int *param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -10600,11 +10609,11 @@ void Obj_RandomOffsetCall(int *param_1,undefined4 param_2)
 
 
 
-// 009c39c0  Obj_SetRandomizedValue
+// 009c39c0  Wwise::Obj_SetRandomizedValue
 
 /* AI name (med): adds random jitter, calls vtable slot 0x88 */
 
-void Obj_SetRandomizedValue(int *param_1)
+void Wwise::Obj_SetRandomizedValue(int *param_1)
 
 {
   int iVar1;
@@ -10623,11 +10632,11 @@ void Obj_SetRandomizedValue(int *param_1)
 
 
 
-// 009c3a90  Obj_SetRandomizedValue2
+// 009c3a90  Wwise::Obj_SetRandomizedValue2
 
 /* AI name (med): Adds rand-based offset, calls alternate virtual setter */
 
-void Obj_SetRandomizedValue2(int *param_1)
+void Wwise::Obj_SetRandomizedValue2(int *param_1)
 
 {
   int iVar1;
@@ -10646,12 +10655,12 @@ void Obj_SetRandomizedValue2(int *param_1)
 
 
 
-// 009c3bf0  Factory_CreateObj50Init
+// 009c3bf0  Wwise::Factory_CreateObj50Init
 
 /* AI guess (low): Sound_CreateCheckedSubobject - Creates 0x50-byte subobject and validates init
    AI name (med): Allocates 0x50-byte object, initializes, validates via helper */
 
-int * Factory_CreateObj50Init(undefined4 param_1,undefined4 param_2)
+int * Wwise::Factory_CreateObj50Init(undefined4 param_1,undefined4 param_2)
 
 {
   int *piVar1;
@@ -10676,17 +10685,17 @@ int * Factory_CreateObj50Init(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c3c90  Dtor_HkBinaryPackfileWriter
+// 009c3c90  Wwise::Dtor_HkBinaryPackfileWriter
 
 /* AI name (high): Sets vtable, calls hkBinaryPackfileWriter destructor */
 
-void Dtor_HkBinaryPackfileWriter(byte param_1)
+void Wwise::Dtor_HkBinaryPackfileWriter(byte param_1)
 
 {
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_Dtor_HkBinaryPackfileWriter_00f64a58;
-  hkBinaryPackfileWriter::ctor_dtor_dup();
+  hkBinaryPackfileWriter_ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     Stub_NoOp();
   }
@@ -10695,12 +10704,12 @@ void Dtor_HkBinaryPackfileWriter(byte param_1)
 
 
 
-// 009c3d80  Rand_CallVf8cWithJitter
+// 009c3d80  Wwise::Rand_CallVf8cWithJitter
 
 /* AI guess (low): Audio_PlayRandomVariant - picks random index, sends play event
    AI name (med): Random jitter into value, sends virtual 0x8C with zero */
 
-void Rand_CallVf8cWithJitter(int *param_1)
+void Wwise::Rand_CallVf8cWithJitter(int *param_1)
 
 {
   int iVar1;
@@ -10722,12 +10731,12 @@ void Rand_CallVf8cWithJitter(int *param_1)
 
 
 
-// 009c3e00  Rand_CallVf8cWithJitterB
+// 009c3e00  Wwise::Rand_CallVf8cWithJitterB
 
 /* AI guess (low): Random_SetLevel - random offset, then set via vfunc 0x8c
    AI name (med): Random jitter with parameter, calls virtual 0x8C */
 
-void Rand_CallVf8cWithJitterB(int *param_1,undefined4 param_2)
+void Wwise::Rand_CallVf8cWithJitterB(int *param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -10749,12 +10758,12 @@ void Rand_CallVf8cWithJitterB(int *param_1,undefined4 param_2)
 
 
 
-// 009c3e80  Rand_CallVf90WithOffset
+// 009c3e80  Wwise::Rand_CallVf90WithOffset
 
 /* AI guess (low): Rand_InvokeWithJitter - Adds random jitter to value, invokes virtual slot
    AI name (med): Adds random offset, calls virtual 0x90 */
 
-void Rand_CallVf90WithOffset(int *param_1)
+void Wwise::Rand_CallVf90WithOffset(int *param_1)
 
 {
   int iVar1;
@@ -10773,12 +10782,12 @@ void Rand_CallVf90WithOffset(int *param_1)
 
 
 
-// 009c3f50  Rand_CallVf90WithOffsetB
+// 009c3f50  Wwise::Rand_CallVf90WithOffsetB
 
 /* AI guess (low): Rand_SetSeedRange - Calls rand and helper to set integer
    AI name (med): Duplicate of sibling: random offset, calls virtual 0x90 */
 
-void Rand_CallVf90WithOffsetB(int *param_1)
+void Wwise::Rand_CallVf90WithOffsetB(int *param_1)
 
 {
   int iVar1;
@@ -10797,11 +10806,11 @@ void Rand_CallVf90WithOffsetB(int *param_1)
 
 
 
-// 009c40b0  AK_CreateObject50
+// 009c40b0  Wwise::AK_CreateObject50
 
 /* AI name (med): allocates 0x50-byte object, initializes, checks result */
 
-int * AK_CreateObject50(undefined4 param_1,undefined4 param_2)
+int * Wwise::AK_CreateObject50(undefined4 param_1,undefined4 param_2)
 
 {
   int *piVar1;
@@ -10826,12 +10835,12 @@ int * AK_CreateObject50(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c4160  Factory_CreateObj40
+// 009c4160  Wwise::Factory_CreateObj40
 
 /* AI guess (low): Unk_Dispatch_009c4160 - Dispatches to several helpers, no strings
    AI name (med): Allocates 0x40-byte object, initializes, validates via helper */
 
-int * Factory_CreateObj40(undefined4 param_1,undefined4 param_2)
+int * Wwise::Factory_CreateObj40(undefined4 param_1,undefined4 param_2)
 
 {
   int *piVar1;
@@ -10852,17 +10861,17 @@ int * Factory_CreateObj40(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c41c0  Havok_PackfileWriterDtor
+// 009c41c0  Wwise::Havok_PackfileWriterDtor
 
 /* AI name (high): hkBinaryPackfileWriter destructor */
 
-void Havok_PackfileWriterDtor(byte param_1)
+void Wwise::Havok_PackfileWriterDtor(byte param_1)
 
 {
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_Havok_PackfileWriterDtor_00f64ab0;
-  hkBinaryPackfileWriter::ctor_dtor_dup();
+  hkBinaryPackfileWriter_ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     Stub_NoOp();
   }
@@ -10871,12 +10880,12 @@ void Havok_PackfileWriterDtor(byte param_1)
 
 
 
-// 009c41f0  Rand_CallVfA4WithOffset
+// 009c41f0  Wwise::Rand_CallVfA4WithOffset
 
 /* AI guess (low): Obj_SendRandomOffset - computes random offset, invokes virtual send
    AI name (med): Adds random offset, calls virtual 0xA4 with zero */
 
-void Rand_CallVfA4WithOffset(int *param_1)
+void Wwise::Rand_CallVfA4WithOffset(int *param_1)
 
 {
   int iVar1;
@@ -10895,12 +10904,12 @@ void Rand_CallVfA4WithOffset(int *param_1)
 
 
 
-// 009c4260  Rand_CallVfA4WithOffsetB
+// 009c4260  Wwise::Rand_CallVfA4WithOffsetB
 
 /* AI guess (low): Rand_DispatchValue - Random offset then virtual dispatch call
    AI name (med): Random offset with parameter, calls virtual 0xA4 */
 
-void Rand_CallVfA4WithOffsetB(int *param_1,undefined4 param_2)
+void Wwise::Rand_CallVfA4WithOffsetB(int *param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -10919,12 +10928,12 @@ void Rand_CallVfA4WithOffsetB(int *param_1,undefined4 param_2)
 
 
 
-// 009c42d0  Rand_CallVfA8WithOffset
+// 009c42d0  Wwise::Rand_CallVfA8WithOffset
 
 /* AI guess (low): Rand_CallSlotWithOffset - random offset then vtable slot 0xa8 call
    AI name (med): Adds random offset, calls virtual 0xA8 with zero */
 
-void Rand_CallVfA8WithOffset(int *param_1)
+void Wwise::Rand_CallVfA8WithOffset(int *param_1)
 
 {
   int iVar1;
@@ -10943,11 +10952,11 @@ void Rand_CallVfA8WithOffset(int *param_1)
 
 
 
-// 009c4340  Timer_SendWithJitter
+// 009c4340  Wwise::Timer_SendWithJitter
 
 /* AI name (med): adds random jitter via rand, calls virtual slot 0xa8 */
 
-void Timer_SendWithJitter(int *param_1,undefined4 param_2)
+void Wwise::Timer_SendWithJitter(int *param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -10966,12 +10975,12 @@ void Timer_SendWithJitter(int *param_1,undefined4 param_2)
 
 
 
-// 009c44b0  Rand_CallVfACWithOffset
+// 009c44b0  Wwise::Rand_CallVfACWithOffset
 
 /* AI guess (low): Timer_CallJitteredVirtual - Adds rand jitter, calls virtual 0xAC
    AI name (med): Adds random offset, calls virtual 0xAC */
 
-void Rand_CallVfACWithOffset(int *param_1)
+void Wwise::Rand_CallVfACWithOffset(int *param_1)
 
 {
   int iVar1;
@@ -10990,12 +10999,12 @@ void Rand_CallVfACWithOffset(int *param_1)
 
 
 
-// 009c4570  Factory_CreateObj48
+// 009c4570  Wwise::Factory_CreateObj48
 
 /* AI guess (low): Sound_CreateSubobject48 - Creates 0x48-byte subobject with vtable and flag
    AI name (med): Allocates 0x48-byte object, sets vtable and flag, inserts */
 
-undefined4 * Factory_CreateObj48(undefined4 param_1,undefined4 param_2)
+undefined4 * Wwise::Factory_CreateObj48(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -11013,17 +11022,17 @@ undefined4 * Factory_CreateObj48(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c46c0  HkPackfileWriterAlt_Init
+// 009c46c0  Wwise::HkPackfileWriterAlt_Init
 
 /* AI name (med): sets vtable, packfile writer ctor call */
 
-void HkPackfileWriterAlt_Init(byte param_1)
+void Wwise::HkPackfileWriterAlt_Init(byte param_1)
 
 {
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_HkPackfileWriterAlt_Init_00f64b08;
-  hkBinaryPackfileWriter::ctor_dtor_dup();
+  hkBinaryPackfileWriter_ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     Stub_NoOp();
   }
@@ -11032,11 +11041,11 @@ void HkPackfileWriterAlt_Init(byte param_1)
 
 
 
-// 009c4780  Factory_CreateObj44
+// 009c4780  Wwise::Factory_CreateObj44
 
 /* AI name (med): allocates 0x44-byte object, sets vtable, initializes */
 
-undefined4 * Factory_CreateObj44(undefined4 param_1,undefined4 param_2)
+undefined4 * Wwise::Factory_CreateObj44(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -11053,17 +11062,17 @@ undefined4 * Factory_CreateObj44(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c4900  Packfile_WriterDestructorB
+// 009c4900  Wwise::Packfile_WriterDestructorB
 
 /* AI name (med): Havok packfile writer teardown, optional delete */
 
-void Packfile_WriterDestructorB(byte param_1)
+void Wwise::Packfile_WriterDestructorB(byte param_1)
 
 {
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_Packfile_WriterDestructorB_00f64b44;
-  hkBinaryPackfileWriter::ctor_dtor_dup();
+  hkBinaryPackfileWriter_ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     Stub_NoOp();
   }
@@ -11072,11 +11081,11 @@ void Packfile_WriterDestructorB(byte param_1)
 
 
 
-// 009c4970  Get_EmbeddedAt24
+// 009c4970  Wwise::Get_EmbeddedAt24
 
 /* AI name (med): returns this+0x24 */
 
-int Get_EmbeddedAt24(void)
+int Wwise::Get_EmbeddedAt24(void)
 
 {
   int in_ECX;
@@ -11086,12 +11095,12 @@ int Get_EmbeddedAt24(void)
 
 
 
-// 009c4ac0  Ctor_InitVtblDefaultFieldsB
+// 009c4ac0  Wwise::Ctor_InitVtblDefaultFieldsB
 
 /* AI guess (low): Obj_ConstructDefaults_009c4ac0 - Sets vtable pointers and default field values
    AI name (med): Runs base init, sets vtables, sets default field values */
 
-void Ctor_InitVtblDefaultFieldsB(undefined4 param_1)
+void Wwise::Ctor_InitVtblDefaultFieldsB(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -11108,11 +11117,12 @@ void Ctor_InitVtblDefaultFieldsB(undefined4 param_1)
 
 
 
-// 009c4b90  Class_BroadcastToMatching
+// 009c4b90  Wwise::Class_BroadcastToMatching
 
 /* AI name (med): Walks list, forwards call to entries matching id */
 
-void Class_BroadcastToMatching(undefined4 param_1,int param_2,undefined4 param_3,undefined4 param_4)
+void Wwise::Class_BroadcastToMatching
+               (undefined4 param_1,int param_2,undefined4 param_3,undefined4 param_4)
 
 {
   int iVar1;
@@ -11128,11 +11138,11 @@ void Class_BroadcastToMatching(undefined4 param_1,int param_2,undefined4 param_3
 
 
 
-// 009c4df0  Getter_RandomizedSum
+// 009c4df0  Wwise::Getter_RandomizedSum
 
 /* AI name (med): adds random jitter to two fields */
 
-int Getter_RandomizedSum(void)
+int Wwise::Getter_RandomizedSum(void)
 
 {
   short sVar1;
@@ -11148,12 +11158,12 @@ int Getter_RandomizedSum(void)
 
 
 
-// 009c4e70  Dtor_ResetVtblDestroyAkRes
+// 009c4e70  Wwise::Dtor_ResetVtblDestroyAkRes
 
 /* AI guess (low): Obj_InitBaseWithVtable - Sets vtables, zeroes field, calls base init
    AI name (med): Resets vtables, zeroes field, destroys Ak resources */
 
-void Dtor_ResetVtblDestroyAkRes(void)
+void Wwise::Dtor_ResetVtblDestroyAkRes(void)
 
 {
   undefined4 *in_ECX;
@@ -11167,12 +11177,12 @@ void Dtor_ResetVtblDestroyAkRes(void)
 
 
 
-// 009c4e90  Dtor_ResetVtblDestroyAkResDelete
+// 009c4e90  Wwise::Dtor_ResetVtblDestroyAkResDelete
 
 /* AI guess (low): Unk_ChainThree - Chains three helper calls
    AI name (med): Resets vtables, destroys Ak resources, optional delete */
 
-void Dtor_ResetVtblDestroyAkResDelete(byte param_1)
+void Wwise::Dtor_ResetVtblDestroyAkResDelete(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -11189,12 +11199,12 @@ void Dtor_ResetVtblDestroyAkResDelete(byte param_1)
 
 
 
-// 009c4ed0  Registry_BroadcastToSubscribers
+// 009c4ed0  Wwise::Registry_BroadcastToSubscribers
 
 /* AI guess (low): Registry_BroadcastCreate - iterates subscribers, creates shared object
    AI name (med): Iterates subscribers, looks up handle, notifies each matching one */
 
-undefined4 Registry_BroadcastToSubscribers(int param_1,undefined4 param_2)
+undefined4 Wwise::Registry_BroadcastToSubscribers(int param_1,undefined4 param_2)
 
 {
   int in_ECX;
@@ -11223,11 +11233,11 @@ undefined4 Registry_BroadcastToSubscribers(int param_1,undefined4 param_2)
 
 
 
-// 009c4f40  AkObj_DeleteAndFree
+// 009c4f40  Wwise::AkObj_DeleteAndFree
 
 /* AI name (med): Calls virtual destructor then frees via AK pool */
 
-void AkObj_DeleteAndFree(void)
+void Wwise::AkObj_DeleteAndFree(void)
 
 {
   undefined4 *in_ECX;
@@ -11241,12 +11251,12 @@ void AkObj_DeleteAndFree(void)
 
 
 
-// 009c4f70  Bitset_SetBit
+// 009c4f70  Wwise::Bitset_SetBit
 
 /* WARNING: Removing unreachable block (ram,0x009c4f89) */
 /* AI name (high): sets bit at index in byte array */
 
-void Bitset_SetBit(ushort param_1)
+void Wwise::Bitset_SetBit(ushort param_1)
 
 {
   int in_ECX;
@@ -11259,13 +11269,13 @@ void Bitset_SetBit(ushort param_1)
 
 
 
-// 009c4fd0  Bitmap_TestBit
+// 009c4fd0  Wwise::Bitmap_TestBit
 
 /* WARNING: Removing unreachable block (ram,0x009c4feb) */
 /* AI guess (low): Unk_Leaf_009c4fd0 - Small leaf, no callees or strings
    AI name (med): Tests one bit in bitmap indexed by halfword argument */
 
-bool Bitmap_TestBit(ushort param_1)
+bool Wwise::Bitmap_TestBit(ushort param_1)
 
 {
   int in_ECX;
@@ -11276,11 +11286,11 @@ bool Bitmap_TestBit(ushort param_1)
 
 
 
-// 009c5010  Bitset_ResetWithSize
+// 009c5010  Wwise::Bitset_ResetWithSize
 
 /* AI name (med): zeroes bitset, sets size */
 
-void Bitset_ResetWithSize(int param_1)
+void Wwise::Bitset_ResetWithSize(int param_1)
 
 {
   int in_ECX;
@@ -11302,12 +11312,12 @@ void Bitset_ResetWithSize(int param_1)
 
 
 
-// 009c5040  Bitset_SetBit
+// 009c5040  Wwise::Bitset_SetBit
 
 /* WARNING: Removing unreachable block (ram,0x009c5059) */
 /* AI name (high): sets bit at index in byte array */
 
-void Bitset_SetBit(ushort param_1)
+void Wwise::Bitset_SetBit(ushort param_1)
 
 {
   int in_ECX;
@@ -11320,12 +11330,12 @@ void Bitset_SetBit(ushort param_1)
 
 
 
-// 009c5070  Bitset_ClearBit
+// 009c5070  Wwise::Bitset_ClearBit
 
 /* WARNING: Removing unreachable block (ram,0x009c5089) */
 /* AI name (med): clears one bit in byte array */
 
-void Bitset_ClearBit(ushort param_1)
+void Wwise::Bitset_ClearBit(ushort param_1)
 
 {
   int in_ECX;
@@ -11338,12 +11348,12 @@ void Bitset_ClearBit(ushort param_1)
 
 
 
-// 009c50a0  Bitmask_TestBitUshort
+// 009c50a0  Wwise::Bitmask_TestBitUshort
 
 /* WARNING: Removing unreachable block (ram,0x009c50bb) */
 /* AI name (med): Tests bit for ushort index in bitmap at offset */
 
-bool Bitmask_TestBitUshort(ushort param_1)
+bool Wwise::Bitmask_TestBitUshort(ushort param_1)
 
 {
   int in_ECX;
@@ -11354,11 +11364,11 @@ bool Bitmask_TestBitUshort(ushort param_1)
 
 
 
-// 009c5100  AkObj_DeleteAndFree_2
+// 009c5100  Wwise::AkObj_DeleteAndFree_2
 
 /* AI name (med): Calls virtual destructor then frees via AK pool */
 
-void AkObj_DeleteAndFree_2(void)
+void Wwise::AkObj_DeleteAndFree_2(void)
 
 {
   undefined4 *in_ECX;
@@ -11372,11 +11382,11 @@ void AkObj_DeleteAndFree_2(void)
 
 
 
-// 009c51a0  Obj_InitVtableFlagFfff
+// 009c51a0  Wwise::Obj_InitVtableFlagFfff
 
 /* AI name (med): sets vtable, flag byte and -1 field */
 
-void Obj_InitVtableFlagFfff(void)
+void Wwise::Obj_InitVtableFlagFfff(void)
 
 {
   undefined4 *in_ECX;
@@ -11389,12 +11399,12 @@ void Obj_InitVtableFlagFfff(void)
 
 
 
-// 009c5290  Obj_InitFromHalfwordId
+// 009c5290  Wwise::Obj_InitFromHalfwordId
 
 /* AI guess (low): Class_SetHalfwordPair - Stores 16-bit value into two fields
    AI name (med): Sets vtable and derived fields from halfword argument */
 
-void Obj_InitFromHalfwordId(ushort param_1)
+void Wwise::Obj_InitFromHalfwordId(ushort param_1)
 
 {
   undefined4 *in_ECX;
@@ -11415,11 +11425,11 @@ void Obj_InitFromHalfwordId(ushort param_1)
 
 
 
-// 009c52d0  Buffer_AllocZeroBits
+// 009c52d0  Wwise::Buffer_AllocZeroBits
 
 /* AI name (med): Allocates and zeroes bit buffer sized from count */
 
-undefined4 Buffer_AllocZeroBits(void)
+undefined4 Wwise::Buffer_AllocZeroBits(void)
 
 {
   undefined4 *puVar1;
@@ -11455,11 +11465,11 @@ undefined4 Buffer_AllocZeroBits(void)
 
 
 
-// 009c5360  Pool_ReleaseNodesToFree
+// 009c5360  Wwise::Pool_ReleaseNodesToFree
 
 /* AI name (med): Drains list, frees nodes outside pool range */
 
-void Pool_ReleaseNodesToFree(void)
+void Wwise::Pool_ReleaseNodesToFree(void)
 
 {
   undefined4 *puVar1;
@@ -11485,11 +11495,11 @@ void Pool_ReleaseNodesToFree(void)
 
 
 
-// 009c53b0  Pool_ReleaseBuffers
+// 009c53b0  Wwise::Pool_ReleaseBuffers
 
 /* AI name (med): frees pool buffers and resets counters */
 
-undefined4 Pool_ReleaseBuffers(void)
+undefined4 Wwise::Pool_ReleaseBuffers(void)
 
 {
   undefined4 *puVar1;
@@ -11517,11 +11527,11 @@ undefined4 Pool_ReleaseBuffers(void)
 
 
 
-// 009c5420  Dtor_FreeBufferAndBase
+// 009c5420  Wwise::Dtor_FreeBufferAndBase
 
 /* AI name (med): frees buffer, base cleanup, vtable reset */
 
-void Dtor_FreeBufferAndBase(void)
+void Wwise::Dtor_FreeBufferAndBase(void)
 
 {
   undefined4 *in_ECX;
@@ -11537,11 +11547,11 @@ void Dtor_FreeBufferAndBase(void)
 
 
 
-// 009c5450  Wwise_FreeAndNull
+// 009c5450  Wwise::Wwise_FreeAndNull
 
 /* AI name (med): Frees Wwise allocation, clears pointer */
 
-void Wwise_FreeAndNull(byte param_1)
+void Wwise::Wwise_FreeAndNull(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -11560,12 +11570,12 @@ void Wwise_FreeAndNull(byte param_1)
 
 
 
-// 009c5810  Obj_InitVtblZeroThree
+// 009c5810  Wwise::Obj_InitVtblZeroThree
 
 /* AI guess (low): Init_VtableObject_9c5810 - Sets vtable and zeroes three fields
    AI name (med): Sets vtable and zeroes three fields */
 
-void Obj_InitVtblZeroThree(void)
+void Wwise::Obj_InitVtblZeroThree(void)
 
 {
   undefined4 *in_ECX;
@@ -11579,11 +11589,11 @@ void Obj_InitVtblZeroThree(void)
 
 
 
-// 009c5910  Vec_GrowSlots8B
+// 009c5910  Wwise::Vec_GrowSlots8B
 
 /* AI name (med): Reallocates 8-byte slot array with copy */
 
-undefined4 Vec_GrowSlots8B(int param_1)
+undefined4 Wwise::Vec_GrowSlots8B(int param_1)
 
 {
   int iVar1;
@@ -11619,11 +11629,11 @@ undefined4 Vec_GrowSlots8B(int param_1)
 
 
 
-// 009c59a0  Array_GrowDwords
+// 009c59a0  Wwise::Array_GrowDwords
 
 /* AI name (med): Grows dword array by count, copies old values, frees old */
 
-undefined4 Array_GrowDwords(int param_1)
+undefined4 Wwise::Array_GrowDwords(int param_1)
 
 {
   int iVar1;
@@ -11656,11 +11666,11 @@ undefined4 Array_GrowDwords(int param_1)
 
 
 
-// 009c5a30  Obj_ResetAndSetVtbl
+// 009c5a30  Wwise::Obj_ResetAndSetVtbl
 
 /* AI name (med): Sets vtable pointer and zeroes three fields */
 
-void Obj_ResetAndSetVtbl(void)
+void Wwise::Obj_ResetAndSetVtbl(void)
 
 {
   undefined4 *in_ECX;
@@ -11674,11 +11684,11 @@ void Obj_ResetAndSetVtbl(void)
 
 
 
-// 009c5b50  AkBuf_FreeAndClear
+// 009c5b50  Wwise::AkBuf_FreeAndClear
 
 /* AI name (med): Frees buffer via AK pool and clears fields */
 
-undefined4 AkBuf_FreeAndClear(void)
+undefined4 Wwise::AkBuf_FreeAndClear(void)
 
 {
   void *pvVar1;
@@ -11697,11 +11707,11 @@ undefined4 AkBuf_FreeAndClear(void)
 
 
 
-// 009c5b90  Buffer_Read8Bytes
+// 009c5b90  Wwise::Buffer_Read8Bytes
 
 /* AI name (med): same body as 009b7c30 */
 
-uint Buffer_Read8Bytes(void)
+uint Wwise::Buffer_Read8Bytes(void)
 
 {
   char cVar1;
@@ -11722,11 +11732,11 @@ uint Buffer_Read8Bytes(void)
 
 
 
-// 009c5bd0  Wwise_Free_B
+// 009c5bd0  Wwise::Wwise_Free_B
 
 /* AI name (high): Frees via AK::MemoryMgr::Free */
 
-undefined4 Wwise_Free_B(void)
+undefined4 Wwise::Wwise_Free_B(void)
 
 {
   void *pvVar1;
@@ -11745,11 +11755,11 @@ undefined4 Wwise_Free_B(void)
 
 
 
-// 009c5c10  Pool_AllocNextSlot
+// 009c5c10  Wwise::Pool_AllocNextSlot
 
 /* AI name (med): returns next free slot index, grows if needed */
 
-uint Pool_AllocNextSlot(void)
+uint Wwise::Pool_AllocNextSlot(void)
 
 {
   char cVar1;
@@ -11770,11 +11780,11 @@ uint Pool_AllocNextSlot(void)
 
 
 
-// 009c5c50  Obj_FreeBufferAndSelf
+// 009c5c50  Wwise::Obj_FreeBufferAndSelf
 
 /* AI name (med): Frees owned buffer, calls destructor, frees object */
 
-void Obj_FreeBufferAndSelf(void)
+void Wwise::Obj_FreeBufferAndSelf(void)
 
 {
   void *pvVar1;
@@ -11797,11 +11807,11 @@ void Obj_FreeBufferAndSelf(void)
 
 
 
-// 009c5d00  Obj_ScalarDeletingFreeB
+// 009c5d00  Wwise::Obj_ScalarDeletingFreeB
 
 /* AI name (med): frees buffer then delete-this */
 
-void Obj_ScalarDeletingFreeB(void)
+void Wwise::Obj_ScalarDeletingFreeB(void)
 
 {
   void *pvVar1;
@@ -11824,11 +11834,11 @@ void Obj_ScalarDeletingFreeB(void)
 
 
 
-// 009c5d50  Pool_AllocSlot
+// 009c5d50  Wwise::Pool_AllocSlot
 
 /* AI name (med): returns next pointer slot, grows pool when full */
 
-undefined4 * Pool_AllocSlot(undefined4 param_1)
+undefined4 * Wwise::Pool_AllocSlot(undefined4 param_1)
 
 {
   undefined4 *puVar1;
@@ -11853,12 +11863,12 @@ undefined4 * Pool_AllocSlot(undefined4 param_1)
 
 
 
-// 009c5e00  Packfile_ValidateHeader
+// 009c5e00  Wwise::Packfile_ValidateHeader
 
 /* AI guess (low): Packfile_ValidateHeader - validates section type and returns error code
    AI name (med): Validates section type, sizes and table entries, returns error code */
 
-undefined4 Packfile_ValidateHeader(int *param_1)
+undefined4 Wwise::Packfile_ValidateHeader(int *param_1)
 
 {
   int *piVar1;
@@ -11899,12 +11909,12 @@ undefined4 Packfile_ValidateHeader(int *param_1)
 
 
 
-// 009c5ec0  Ctor_InitVtblBaseZeroThree
+// 009c5ec0  Wwise::Ctor_InitVtblBaseZeroThree
 
 /* AI guess (low): Class_InitVtableBase - base init then sets two vtable pointers
    AI name (med): Runs base init, zeroes three fields, sets vtables */
 
-void Ctor_InitVtblBaseZeroThree(undefined4 param_1)
+void Wwise::Ctor_InitVtblBaseZeroThree(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -11920,12 +11930,12 @@ void Ctor_InitVtblBaseZeroThree(undefined4 param_1)
 
 
 
-// 009c5f00  Dtor_ResetVtblReleaseBuffer
+// 009c5f00  Wwise::Dtor_ResetVtblReleaseBuffer
 
 /* AI guess (low): Obj_ResetVtableAndBase - sets vtables then calls base teardown
    AI name (med): Sets vtables, releases buffer and base */
 
-void Dtor_ResetVtblReleaseBuffer(void)
+void Wwise::Dtor_ResetVtblReleaseBuffer(void)
 
 {
   undefined4 *in_ECX;
@@ -11938,11 +11948,11 @@ void Dtor_ResetVtblReleaseBuffer(void)
 
 
 
-// 009c5f20  Obj_DestructorScalar_009c5f20
+// 009c5f20  Wwise::Obj_DestructorScalar_009c5f20
 
 /* AI name (med): Resets vtable, runs base cleanup, frees when flag set */
 
-void Obj_DestructorScalar_009c5f20(byte param_1)
+void Wwise::Obj_DestructorScalar_009c5f20(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -11958,11 +11968,11 @@ void Obj_DestructorScalar_009c5f20(byte param_1)
 
 
 
-// 009c5f50  Obj_SetVtableOnly
+// 009c5f50  Wwise::Obj_SetVtableOnly
 
 /* AI name (med): sets vtable pointer only */
 
-void Obj_SetVtableOnly(void)
+void Wwise::Obj_SetVtableOnly(void)
 
 {
   undefined4 *in_ECX;
@@ -11973,12 +11983,12 @@ void Obj_SetVtableOnly(void)
 
 
 
-// 009c5f60  Dtor_SetVtblOnly
+// 009c5f60  Wwise::Dtor_SetVtblOnly
 
 /* AI guess (low): Dtor_NoOpBase - sets vtable only
    AI name (med): Sets vtable pointer only */
 
-void Dtor_SetVtblOnly(void)
+void Wwise::Dtor_SetVtblOnly(void)
 
 {
   undefined4 *in_ECX;
@@ -11989,12 +11999,12 @@ void Dtor_SetVtblOnly(void)
 
 
 
-// 009c5f70  Cleanup_RemoveListAndPoolNodes
+// 009c5f70  Wwise::Cleanup_RemoveListAndPoolNodes
 
 /* AI guess (low): Class_ResetTwoSubsystems - calls two subsystem reset helpers
    AI name (med): Removes list entries by id and pool nodes by value */
 
-void Cleanup_RemoveListAndPoolNodes(void)
+void Wwise::Cleanup_RemoveListAndPoolNodes(void)
 
 {
   undefined4 in_ECX;
@@ -12006,12 +12016,12 @@ void Cleanup_RemoveListAndPoolNodes(void)
 
 
 
-// 009c5f90  Cleanup_RemoveNodesThenDispatchMode
+// 009c5f90  Wwise::Cleanup_RemoveNodesThenDispatchMode
 
 /* AI guess (low): Sound_DispatchMode - dispatches on mode, calls FUN_009a51b0 or FUN_0099e470
    AI name (med): Removes list and pool entries, then dispatches on mode */
 
-undefined4 Cleanup_RemoveNodesThenDispatchMode(int param_1,int param_2)
+undefined4 Wwise::Cleanup_RemoveNodesThenDispatchMode(int param_1,int param_2)
 
 {
   undefined4 uVar1;
@@ -12035,11 +12045,11 @@ undefined4 Cleanup_RemoveNodesThenDispatchMode(int param_1,int param_2)
 
 
 
-// 009c6000  Dispatch_ByMode
+// 009c6000  Wwise::Dispatch_ByMode
 
 /* AI name (med): chooses backend by mode argument */
 
-undefined4 Dispatch_ByMode(undefined4 param_1,undefined4 param_2,int param_3)
+undefined4 Wwise::Dispatch_ByMode(undefined4 param_1,undefined4 param_2,int param_3)
 
 {
   undefined4 uVar1;
@@ -12057,12 +12067,12 @@ undefined4 Dispatch_ByMode(undefined4 param_1,undefined4 param_2,int param_3)
 
 
 
-// 009c6070  Ctor_SetVtblAfterBase
+// 009c6070  Wwise::Ctor_SetVtblAfterBase
 
 /* AI guess (low): Obj_SetVtableAfterBase - Calls base helper then sets vtable pointer
    AI name (med): Runs base helper, then sets writer vtable */
 
-void Ctor_SetVtblAfterBase(undefined4 param_1,undefined4 param_2)
+void Wwise::Ctor_SetVtblAfterBase(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *in_ECX;
@@ -12074,17 +12084,17 @@ void Ctor_SetVtblAfterBase(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c60e0  Writer_DeletingDestructor
+// 009c60e0  Wwise::Writer_DeletingDestructor
 
 /* AI name (med): sets vtable, releases writer, optional delete */
 
-void Writer_DeletingDestructor(byte param_1)
+void Wwise::Writer_DeletingDestructor(byte param_1)
 
 {
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_Writer_DeletingDestructor_00f64ec8;
-  hkBinaryPackfileWriter::ctor_dtor_dup();
+  hkBinaryPackfileWriter_ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     Stub_NoOp();
   }
@@ -12093,12 +12103,12 @@ void Writer_DeletingDestructor(byte param_1)
 
 
 
-// 009c6140  Ctor_SetVtblsAndDefaults
+// 009c6140  Wwise::Ctor_SetVtblsAndDefaults
 
 /* AI guess (low): Ctor_SetVTablesAndDefaults - Sets vtables, zeroes fields, sets flags
    AI name (med): Sets vtables, zeroes fields, stores flags and parameters */
 
-void Ctor_SetVtblsAndDefaults(undefined4 param_1,undefined4 param_2,undefined1 param_3)
+void Wwise::Ctor_SetVtblsAndDefaults(undefined4 param_1,undefined4 param_2,undefined1 param_3)
 
 {
   undefined4 *in_ECX;
@@ -12124,11 +12134,11 @@ void Ctor_SetVtblsAndDefaults(undefined4 param_1,undefined4 param_2,undefined1 p
 
 
 
-// 009c6190  Obj_ReleaseFiveMembers
+// 009c6190  Wwise::Obj_ReleaseFiveMembers
 
 /* AI name (med): releases five owned members and resets vtable */
 
-void Obj_ReleaseFiveMembers(void)
+void Wwise::Obj_ReleaseFiveMembers(void)
 
 {
   undefined4 *in_ECX;
@@ -12161,11 +12171,11 @@ void Obj_ReleaseFiveMembers(void)
 
 
 
-// 009c6480  Obj_InitWithVtables
+// 009c6480  Wwise::Obj_InitWithVtables
 
 /* AI name (med): sets vtables and initializes fields */
 
-void Obj_InitWithVtables(undefined4 param_1,undefined1 param_2)
+void Wwise::Obj_InitWithVtables(undefined4 param_1,undefined1 param_2)
 
 {
   undefined4 *in_ECX;
@@ -12191,11 +12201,11 @@ void Obj_InitWithVtables(undefined4 param_1,undefined1 param_2)
 
 
 
-// 009c64d0  Obj_ScalarDeletingDtor
+// 009c64d0  Wwise::Obj_ScalarDeletingDtor
 
 /* AI name (med): runs destructor helper then frees if flagged */
 
-void Obj_ScalarDeletingDtor(byte param_1)
+void Wwise::Obj_ScalarDeletingDtor(byte param_1)
 
 {
   Obj_ReleaseFiveMembers();
@@ -12207,12 +12217,12 @@ void Obj_ScalarDeletingDtor(byte param_1)
 
 
 
-// 009c64f0  Obj_ReleaseHandleAtOffset8
+// 009c64f0  Wwise::Obj_ReleaseHandleAtOffset8
 
 /* AI guess (low): Wrap_0099f3e0 - Calls FUN_0099f3e0 only
    AI name (med): Releases handle at +8 via helper, clears it */
 
-undefined4 Obj_ReleaseHandleAtOffset8(void)
+undefined4 Wwise::Obj_ReleaseHandleAtOffset8(void)
 
 {
   int in_ECX;
@@ -12226,12 +12236,12 @@ undefined4 Obj_ReleaseHandleAtOffset8(void)
 
 
 
-// 009c6520  Obj_InitWithHandle
+// 009c6520  Wwise::Obj_InitWithHandle
 
 /* AI guess (low): Obj_InitWithHandle - zeroes fields and stores handle parameter
    AI name (med): Zeroes fields and stores handle parameter */
 
-undefined4 Obj_InitWithHandle(undefined4 param_1)
+undefined4 Wwise::Obj_InitWithHandle(undefined4 param_1)
 
 {
   int in_ECX;
@@ -12244,11 +12254,11 @@ undefined4 Obj_InitWithHandle(undefined4 param_1)
 
 
 
-// 009c65a0  Obj_SetVtableOnly
+// 009c65a0  Wwise::Obj_SetVtableOnly
 
 /* AI name (med): sets vtable pointer and nothing else */
 
-void Obj_SetVtableOnly(void)
+void Wwise::Obj_SetVtableOnly(void)
 
 {
   undefined4 *in_ECX;
@@ -12259,11 +12269,11 @@ void Obj_SetVtableOnly(void)
 
 
 
-// 009c65b0  Buffer_FreeTwoLocked
+// 009c65b0  Wwise::Buffer_FreeTwoLocked
 
 /* AI name (med): Locks, frees two buffers and resets fields */
 
-void Buffer_FreeTwoLocked(void)
+void Wwise::Buffer_FreeTwoLocked(void)
 
 {
   int in_ECX;
@@ -12285,12 +12295,12 @@ void Buffer_FreeTwoLocked(void)
 
 
 
-// 009c6610  Locked_SetField8
+// 009c6610  Wwise::Locked_SetField8
 
 /* AI guess (low): Locked_Stub - Critical section wrapper, no work
    AI name (med): Stores value at +8 under critical section */
 
-undefined4 Locked_SetField8(undefined4 param_1)
+undefined4 Wwise::Locked_SetField8(undefined4 param_1)
 
 {
   int in_ECX;
@@ -12303,11 +12313,11 @@ undefined4 Locked_SetField8(undefined4 param_1)
 
 
 
-// 009c6640  Config_SetTriple
+// 009c6640  Wwise::Config_SetTriple
 
 /* AI name (med): locked stores three values */
 
-undefined4 Config_SetTriple(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+undefined4 Wwise::Config_SetTriple(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -12322,11 +12332,11 @@ undefined4 Config_SetTriple(undefined4 param_1,undefined4 param_2,undefined4 par
 
 
 
-// 009c66c0  Locked_SetByteField
+// 009c66c0  Wwise::Locked_SetByteField
 
 /* AI name (med): critical section guarded byte field store */
 
-undefined4 Locked_SetByteField(undefined1 param_1)
+undefined4 Wwise::Locked_SetByteField(undefined1 param_1)
 
 {
   int in_ECX;
@@ -12339,11 +12349,11 @@ undefined4 Locked_SetByteField(undefined1 param_1)
 
 
 
-// 009c66f0  Set_FlagByteLocked
+// 009c66f0  Wwise::Set_FlagByteLocked
 
 /* AI name (med): sets byte under critical section */
 
-undefined4 Set_FlagByteLocked(undefined1 param_1)
+undefined4 Wwise::Set_FlagByteLocked(undefined1 param_1)
 
 {
   int in_ECX;
@@ -12356,12 +12366,12 @@ undefined4 Set_FlagByteLocked(undefined1 param_1)
 
 
 
-// 009c6720  Locked_SetByteFieldE
+// 009c6720  Wwise::Locked_SetByteFieldE
 
 /* AI guess (low): CritSection_ReadFlag - Reads flag under critical section
    AI name (med): Stores byte at +0xE under critical section */
 
-undefined4 Locked_SetByteFieldE(undefined1 param_1)
+undefined4 Wwise::Locked_SetByteFieldE(undefined1 param_1)
 
 {
   int in_ECX;
@@ -12374,12 +12384,12 @@ undefined4 Locked_SetByteFieldE(undefined1 param_1)
 
 
 
-// 009c6750  Locked_SetHalfRadDeltaAt10
+// 009c6750  Wwise::Locked_SetHalfRadDeltaAt10
 
 /* AI guess (low): Param_SetHalfValue - under critical section stores half of computed value
    AI name (med): Under lock, stores half of converted delta at +0x10 */
 
-undefined4 Locked_SetHalfRadDeltaAt10(undefined4 param_1)
+undefined4 Wwise::Locked_SetHalfRadDeltaAt10(undefined4 param_1)
 
 {
   int in_ECX;
@@ -12394,12 +12404,12 @@ undefined4 Locked_SetHalfRadDeltaAt10(undefined4 param_1)
 
 
 
-// 009c6790  Locked_SetHalfRadDeltaAt14
+// 009c6790  Wwise::Locked_SetHalfRadDeltaAt14
 
 /* AI guess (low): CritSection_HelperGuarded - Calls helper under critical section
    AI name (med): Under lock, stores half of converted delta at +0x14 */
 
-undefined4 Locked_SetHalfRadDeltaAt14(undefined4 param_1)
+undefined4 Wwise::Locked_SetHalfRadDeltaAt14(undefined4 param_1)
 
 {
   int in_ECX;
@@ -12414,11 +12424,11 @@ undefined4 Locked_SetHalfRadDeltaAt14(undefined4 param_1)
 
 
 
-// 009c67d0  Obj_SetFieldUnderLock
+// 009c67d0  Wwise::Obj_SetFieldUnderLock
 
 /* AI name (med): locks global, stores field, unlocks */
 
-undefined4 Obj_SetFieldUnderLock(undefined4 param_1)
+undefined4 Wwise::Obj_SetFieldUnderLock(undefined4 param_1)
 
 {
   int in_ECX;
@@ -12431,11 +12441,11 @@ undefined4 Obj_SetFieldUnderLock(undefined4 param_1)
 
 
 
-// 009c6800  Setter_LockedSetField0x1c
+// 009c6800  Wwise::Setter_LockedSetField0x1c
 
 /* AI name (med): under lock, stores dword at offset 0x1c */
 
-undefined4 Setter_LockedSetField0x1c(undefined4 param_1)
+undefined4 Wwise::Setter_LockedSetField0x1c(undefined4 param_1)
 
 {
   int in_ECX;
@@ -12448,11 +12458,11 @@ undefined4 Setter_LockedSetField0x1c(undefined4 param_1)
 
 
 
-// 009c6830  SetField20_Locked
+// 009c6830  Wwise::SetField20_Locked
 
 /* AI name (med): stores value at +0x20 under critical section */
 
-undefined4 SetField20_Locked(undefined4 param_1)
+undefined4 Wwise::SetField20_Locked(undefined4 param_1)
 
 {
   int in_ECX;
@@ -12465,11 +12475,11 @@ undefined4 SetField20_Locked(undefined4 param_1)
 
 
 
-// 009c6860  Locked_SetDwordField24
+// 009c6860  Wwise::Locked_SetDwordField24
 
 /* AI name (med): critical section guarded dword field store */
 
-undefined4 Locked_SetDwordField24(undefined4 param_1)
+undefined4 Wwise::Locked_SetDwordField24(undefined4 param_1)
 
 {
   int in_ECX;
@@ -12482,12 +12492,12 @@ undefined4 Locked_SetDwordField24(undefined4 param_1)
 
 
 
-// 009c6890  Locked_SetField28
+// 009c6890  Wwise::Locked_SetField28
 
 /* AI guess (low): Global_SetFieldLocked - locks critical section, stores field value
    AI name (med): Stores value at +0x28 under critical section */
 
-undefined4 Locked_SetField28(undefined4 param_1)
+undefined4 Wwise::Locked_SetField28(undefined4 param_1)
 
 {
   int in_ECX;
@@ -12500,11 +12510,11 @@ undefined4 Locked_SetField28(undefined4 param_1)
 
 
 
-// 009c68c0  Setter_LockedSetField0x2c
+// 009c68c0  Wwise::Setter_LockedSetField0x2c
 
 /* AI name (med): under lock, stores dword at offset 0x2c */
 
-undefined4 Setter_LockedSetField0x2c(undefined4 param_1)
+undefined4 Wwise::Setter_LockedSetField0x2c(undefined4 param_1)
 
 {
   int in_ECX;
@@ -12517,11 +12527,11 @@ undefined4 Setter_LockedSetField0x2c(undefined4 param_1)
 
 
 
-// 009c68f0  Obj_SetFieldLocked
+// 009c68f0  Wwise::Obj_SetFieldLocked
 
 /* AI name (med): Sets field inside critical section */
 
-undefined4 Obj_SetFieldLocked(undefined4 param_1)
+undefined4 Wwise::Obj_SetFieldLocked(undefined4 param_1)
 
 {
   int in_ECX;
@@ -12534,11 +12544,11 @@ undefined4 Obj_SetFieldLocked(undefined4 param_1)
 
 
 
-// 009c6920  Setter_LockedField0x58
+// 009c6920  Wwise::Setter_LockedField0x58
 
 /* AI name (med): Under critical section, sets field at 0x58 */
 
-undefined4 Setter_LockedField0x58(undefined4 param_1)
+undefined4 Wwise::Setter_LockedField0x58(undefined4 param_1)
 
 {
   int in_ECX;
@@ -12551,11 +12561,11 @@ undefined4 Setter_LockedField0x58(undefined4 param_1)
 
 
 
-// 009c6950  Class_SetFieldLocked
+// 009c6950  Wwise::Class_SetFieldLocked
 
 /* AI name (med): Sets field under critical section, returns 1 */
 
-undefined4 Class_SetFieldLocked(undefined4 param_1)
+undefined4 Wwise::Class_SetFieldLocked(undefined4 param_1)
 
 {
   int in_ECX;
@@ -12568,12 +12578,12 @@ undefined4 Class_SetFieldLocked(undefined4 param_1)
 
 
 
-// 009c6980  Locked_SetModeResetDefaults
+// 009c6980  Wwise::Locked_SetModeResetDefaults
 
 /* AI guess (low): CritSection_SetByteGuarded - Sets byte under critical section
    AI name (med): Under lock, on change to zero resets volume-related fields */
 
-undefined4 Locked_SetModeResetDefaults(char param_1)
+undefined4 Wwise::Locked_SetModeResetDefaults(char param_1)
 
 {
   int in_ECX;
@@ -12597,11 +12607,11 @@ undefined4 Locked_SetModeResetDefaults(char param_1)
 
 
 
-// 009c69e0  Setter_ByteUnderLock
+// 009c69e0  Wwise::Setter_ByteUnderLock
 
 /* AI name (med): Sets byte flag under critical section */
 
-undefined4 Setter_ByteUnderLock(undefined1 param_1)
+undefined4 Wwise::Setter_ByteUnderLock(undefined1 param_1)
 
 {
   int in_ECX;
@@ -12614,11 +12624,11 @@ undefined4 Setter_ByteUnderLock(undefined1 param_1)
 
 
 
-// 009c6a10  Lock_SetGlobalField
+// 009c6a10  Wwise::Lock_SetGlobalField
 
 /* AI name (med): Critical section guarded field store */
 
-undefined4 Lock_SetGlobalField(undefined4 param_1)
+undefined4 Wwise::Lock_SetGlobalField(undefined4 param_1)
 
 {
   int in_ECX;
@@ -12631,11 +12641,11 @@ undefined4 Lock_SetGlobalField(undefined4 param_1)
 
 
 
-// 009c6a40  CriticalLock_SetFlag
+// 009c6a40  Wwise::CriticalLock_SetFlag
 
 /* AI name (med): sets flag byte under critical section */
 
-undefined4 CriticalLock_SetFlag(undefined1 param_1)
+undefined4 Wwise::CriticalLock_SetFlag(undefined1 param_1)
 
 {
   int in_ECX;
@@ -12648,12 +12658,12 @@ undefined4 CriticalLock_SetFlag(undefined1 param_1)
 
 
 
-// 009c6a70  Audio_ForwardParamsToSound
+// 009c6a70  Wwise::Audio_ForwardParamsToSound
 
 /* AI guess (low): Audio_ForwardParams - forwards fields to sound call
    AI name (med): Forwards stored fields to sound engine call */
 
-void Audio_ForwardParamsToSound(undefined4 param_1,undefined4 param_2)
+void Wwise::Audio_ForwardParamsToSound(undefined4 param_1,undefined4 param_2)
 
 {
   int in_ECX;
@@ -12667,12 +12677,12 @@ void Audio_ForwardParamsToSound(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c6aa0  Arrays_BroadcastValueField
+// 009c6aa0  Wwise::Arrays_BroadcastValueField
 
 /* AI guess (low): Arr_BroadcastValueField - Stores field value into entries of each array
    AI name (med): Stores value field into last entry of each array */
 
-void Arrays_BroadcastValueField(void)
+void Wwise::Arrays_BroadcastValueField(void)
 
 {
   int iVar1;
@@ -12695,12 +12705,12 @@ void Arrays_BroadcastValueField(void)
 
 
 
-// 009c6ae0  Struct_CopyFromBlock30
+// 009c6ae0  Wwise::Struct_CopyFromBlock30
 
 /* AI guess (low): Struct_CopyFromBlock30 - copies thirty dwords and stores self pointer
    AI name (med): Copies thirty dwords from source block, stores self pointer */
 
-void Struct_CopyFromBlock30(undefined4 *param_1)
+void Wwise::Struct_CopyFromBlock30(undefined4 *param_1)
 
 {
   undefined4 *in_ECX;
@@ -12724,11 +12734,11 @@ void Struct_CopyFromBlock30(undefined4 *param_1)
 
 
 
-// 009c6b30  Obj_InitFromGlobalDefaults
+// 009c6b30  Wwise::Obj_InitFromGlobalDefaults
 
 /* AI name (med): initializes fields from global defaults */
 
-void Obj_InitFromGlobalDefaults(void)
+void Wwise::Obj_InitFromGlobalDefaults(void)
 
 {
   undefined4 *in_ECX;
@@ -12774,14 +12784,14 @@ void Obj_InitFromGlobalDefaults(void)
 
 
 
-// 009c6c10  Buffer_FreeTwoLocked
+// 009c6c10  Wwise::Buffer_FreeTwoLocked
 // (thunk/external - skipped)
 
-// 009c6c20  Audio_SetValueLocked
+// 009c6c20  Wwise::Audio_SetValueLocked
 
 /* AI name (med): Sets value under critical section */
 
-undefined4 Audio_SetValueLocked(undefined4 param_1)
+undefined4 Wwise::Audio_SetValueLocked(undefined4 param_1)
 
 {
   int in_ECX;
@@ -12795,11 +12805,11 @@ undefined4 Audio_SetValueLocked(undefined4 param_1)
 
 
 
-// 009c6c50  Buffers_InitFromTable
+// 009c6c50  Wwise::Buffers_InitFromTable
 
 /* AI name (med): allocates buffers and copies table entries under lock */
 
-undefined4 Buffers_InitFromTable(int param_1,uint param_2,int param_3,uint param_4)
+undefined4 Wwise::Buffers_InitFromTable(int param_1,uint param_2,int param_3,uint param_4)
 
 {
   uint uVar1;
@@ -12851,12 +12861,12 @@ LAB_009c6d38:
 
 
 
-// 009c6d60  Table_SetEntryLocked
+// 009c6d60  Wwise::Table_SetEntryLocked
 
 /* AI name (med): locks, validates index, stores four fields */
 
 undefined4
-Table_SetEntryLocked
+Wwise::Table_SetEntryLocked
           (uint param_1,uint param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5,
           undefined4 param_6)
 
@@ -12885,9 +12895,9 @@ Table_SetEntryLocked
 
 
 
-// 009c6e00  w_EnterCriticalSection
+// 009c6e00  Wwise::w_EnterCriticalSection
 
-void w_EnterCriticalSection(char param_1)
+void Wwise::w_EnterCriticalSection(char param_1)
 
 {
   int in_ECX;
@@ -12908,11 +12918,11 @@ void w_EnterCriticalSection(char param_1)
 
 
 
-// 009c6e40  Locked_FreeEntry
+// 009c6e40  Wwise::Locked_FreeEntry
 
 /* AI name (med): Locked free of entry via Wwise allocator */
 
-int Locked_FreeEntry(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+int Wwise::Locked_FreeEntry(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -12938,9 +12948,9 @@ int Locked_FreeEntry(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 009c6ec0  hkBinaryPackfileWriter::ctor_dtor_dup
+// 009c6ec0  Wwise::hkBinaryPackfileWriter_ctor_dtor_dup
 
-void hkBinaryPackfileWriter::ctor_dtor_dup(void)
+void Wwise::hkBinaryPackfileWriter_ctor_dtor_dup(void)
 
 {
   undefined4 *in_ECX;
@@ -12952,11 +12962,11 @@ void hkBinaryPackfileWriter::ctor_dtor_dup(void)
 
 
 
-// 009c6ed0  Dtor_ReleaseBase
+// 009c6ed0  Wwise::Dtor_ReleaseBase
 
 /* AI name (med): resets vtable, base cleanup, optional free */
 
-void Dtor_ReleaseBase(byte param_1)
+void Wwise::Dtor_ReleaseBase(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -12971,12 +12981,12 @@ void Dtor_ReleaseBase(byte param_1)
 
 
 
-// 009c6f00  Hash_InsertAndZeroFields
+// 009c6f00  Wwise::Hash_InsertAndZeroFields
 
 /* AI guess (low): Wrap_Call_009a97c0 - Thin wrapper around one helper
    AI name (med): Inserts into hash bucket, zeroes three fields */
 
-undefined4 Hash_InsertAndZeroFields(void)
+undefined4 Wwise::Hash_InsertAndZeroFields(void)
 
 {
   int in_ECX;
@@ -12990,11 +13000,11 @@ undefined4 Hash_InsertAndZeroFields(void)
 
 
 
-// 009c6f40  Stream_ReadVoiceHeader
+// 009c6f40  Wwise::Stream_ReadVoiceHeader
 
 /* AI name (med): reads three dwords and a byte from stream */
 
-undefined4 Stream_ReadVoiceHeader(int *param_1,int *param_2)
+undefined4 Wwise::Stream_ReadVoiceHeader(int *param_1,int *param_2)
 
 {
   byte bVar1;
@@ -13028,12 +13038,12 @@ undefined4 Stream_ReadVoiceHeader(int *param_1,int *param_2)
 
 
 
-// 009c6fc0  Ctor_DerivedDefaults
+// 009c6fc0  Wwise::Ctor_DerivedDefaults
 
 /* AI guess (low): Ctor_DerivedDefaults - base init then sets default fields
    AI name (med): Runs base constructor, sets derived vtable and defaults */
 
-void Ctor_DerivedDefaults(undefined4 param_1,undefined4 param_2)
+void Wwise::Ctor_DerivedDefaults(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *in_ECX;
@@ -13049,12 +13059,12 @@ void Ctor_DerivedDefaults(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c7000  Dispatch_MessageTypeSwitch
+// 009c7000  Wwise::Dispatch_MessageTypeSwitch
 
 /* AI guess (low): Wrap_0098ca80 - Calls FUN_0098ca80 only
    AI name (med): Switch on message type, forwards to handle virtuals */
 
-undefined4 Dispatch_MessageTypeSwitch(int param_1)
+undefined4 Wwise::Dispatch_MessageTypeSwitch(int param_1)
 
 {
   int iVar1;
@@ -13302,11 +13312,11 @@ LAB_009c71dc:
 
 
 
-// 009c7590  Wrap_AkMalloc_009c7590
+// 009c7590  Wwise::Wrap_AkMalloc_009c7590
 
 /* AI name (med): forwards allocation to AK MemoryMgr::Malloc */
 
-void Wrap_AkMalloc_009c7590(ulong param_1,long param_2)
+void Wwise::Wrap_AkMalloc_009c7590(ulong param_1,long param_2)
 
 {
   AK::MemoryMgr::Malloc(param_2,param_1);
@@ -13315,11 +13325,11 @@ void Wrap_AkMalloc_009c7590(ulong param_1,long param_2)
 
 
 
-// 009c7610  Stub_NoOp
+// 009c7610  Wwise::Stub_NoOp
 
 /* AI name (high): Empty function body, returns immediately */
 
-void Stub_NoOp(void)
+void Wwise::Stub_NoOp(void)
 
 {
   return;
@@ -13327,11 +13337,11 @@ void Stub_NoOp(void)
 
 
 
-// 009c7630  Math_DegToRadDelta
+// 009c7630  Wwise::Math_DegToRadDelta
 
 /* AI name (med): Subtracts integer angle from float and converts degrees to radians */
 
-float10 Math_DegToRadDelta(float param_1)
+float10 Wwise::Math_DegToRadDelta(float param_1)
 
 {
   int iVar1;
@@ -13342,11 +13352,11 @@ float10 Math_DegToRadDelta(float param_1)
 
 
 
-// 009c7690  Vec3_Length
+// 009c7690  Wwise::Vec3_Length
 
 /* AI name (high): Computes Euclidean length of three floats */
 
-float10 Vec3_Length(float *param_1)
+float10 Wwise::Vec3_Length(float *param_1)
 
 {
   return SQRT((float10)param_1[2] * (float10)param_1[2] +
@@ -13355,11 +13365,11 @@ float10 Vec3_Length(float *param_1)
 
 
 
-// 009c76c0  Math_Dot3_009c76c0
+// 009c76c0  Wwise::Math_Dot3_009c76c0
 
 /* AI name (high): three-component dot product of float vectors */
 
-float10 Math_Dot3_009c76c0(float *param_1,float *param_2)
+float10 Wwise::Math_Dot3_009c76c0(float *param_1,float *param_2)
 
 {
   return (float10)*param_1 * (float10)*param_2 +
@@ -13368,11 +13378,11 @@ float10 Math_Dot3_009c76c0(float *param_1,float *param_2)
 
 
 
-// 009c76e0  Vec3_Cross
+// 009c76e0  Wwise::Vec3_Cross
 
 /* AI name (high): computes cross product of two vec3 inputs */
 
-void Vec3_Cross(float *param_1,float *param_2,float *param_3)
+void Wwise::Vec3_Cross(float *param_1,float *param_2,float *param_3)
 
 {
   float fVar1;
@@ -13400,11 +13410,11 @@ void Vec3_Cross(float *param_1,float *param_2,float *param_3)
 
 
 
-// 009c7740  Vec3_Distance
+// 009c7740  Wwise::Vec3_Distance
 
 /* AI name (high): Euclidean distance between two vectors */
 
-float10 Vec3_Distance(float *param_1,float *param_2)
+float10 Wwise::Vec3_Distance(float *param_1,float *param_2)
 
 {
   return SQRT(((float10)*param_1 - (float10)*param_2) * ((float10)*param_1 - (float10)*param_2) +
@@ -13416,11 +13426,12 @@ float10 Vec3_Distance(float *param_1,float *param_2)
 
 
 
-// 009c7780  Math_LerpClamped
+// 009c7780  Wwise::Math_LerpClamped
 
 /* AI name (med): linear interpolation with clamp */
 
-float10 Math_LerpClamped(float param_1,float param_2,float param_3,float param_4,float param_5)
+float10 Wwise::Math_LerpClamped
+                  (float param_1,float param_2,float param_3,float param_4,float param_5)
 
 {
   if ((!NAN(param_5) && !NAN(param_1)) && param_5 < param_1 != (param_5 == param_1)) {
@@ -13436,11 +13447,11 @@ float10 Math_LerpClamped(float param_1,float param_2,float param_3,float param_4
 
 
 
-// 009c7810  Mat3_Multiply
+// 009c7810  Wwise::Mat3_Multiply
 
 /* AI name (med): Multiplies two 3x3 matrices */
 
-void Mat3_Multiply(float *param_1,float *param_2,float *param_3)
+void Wwise::Mat3_Multiply(float *param_1,float *param_2,float *param_3)
 
 {
   *param_3 = param_2[6] * param_1[2] + param_1[1] * param_2[3] + *param_1 * *param_2;
@@ -13457,11 +13468,11 @@ void Mat3_Multiply(float *param_1,float *param_2,float *param_3)
 
 
 
-// 009c7950  Audio_DbToLinear
+// 009c7950  Wwise::Audio_DbToLinear
 
 /* AI name (high): converts dB to linear gain via lookup table */
 
-float10 Audio_DbToLinear(float param_1)
+float10 Wwise::Audio_DbToLinear(float param_1)
 
 {
   int iVar1;
@@ -13485,12 +13496,12 @@ float10 Audio_DbToLinear(float param_1)
 
 
 
-// 009c79d0  Math_Log10Fast
+// 009c79d0  Wwise::Math_Log10Fast
 
 /* WARNING: Removing unreachable block (ram,0x009c7a29) */
 /* AI name (med): Approximates log10 via series expansion on float bits */
 
-float10 Math_Log10Fast(uint param_1)
+float10 Wwise::Math_Log10Fast(uint param_1)
 
 {
   float10 fVar1;
@@ -13504,11 +13515,11 @@ float10 Math_Log10Fast(uint param_1)
 
 
 
-// 009c7a50  Vec3_Normalize
+// 009c7a50  Wwise::Vec3_Normalize
 
 /* AI name (high): normalizes three-float vector, skipping zero length */
 
-void Vec3_Normalize(float *param_1)
+void Wwise::Vec3_Normalize(float *param_1)
 
 {
   float fVar1;
@@ -13526,12 +13537,12 @@ void Vec3_Normalize(float *param_1)
 
 
 
-// 009c7ba0  Ctor_ZeroFieldsAndRecord
+// 009c7ba0  Wwise::Ctor_ZeroFieldsAndRecord
 
 /* AI guess (low): Obj_ConstructDefaults - Sets vtable and zeroes fields
    AI name (med): Sets vtable, zeroes fields, resets record helper */
 
-void Ctor_ZeroFieldsAndRecord(void)
+void Wwise::Ctor_ZeroFieldsAndRecord(void)
 
 {
   undefined4 *in_ECX;
@@ -13550,11 +13561,11 @@ void Ctor_ZeroFieldsAndRecord(void)
 
 
 
-// 009c7bf0  Obj_CleanupAndResetVtable
+// 009c7bf0  Wwise::Obj_CleanupAndResetVtable
 
 /* AI name (med): cleanup helper then resets vtable pointer */
 
-void Obj_CleanupAndResetVtable(void)
+void Wwise::Obj_CleanupAndResetVtable(void)
 
 {
   undefined4 *in_ECX;
@@ -13566,11 +13577,11 @@ void Obj_CleanupAndResetVtable(void)
 
 
 
-// 009c7ce0  Window_InitForegroundInfo
+// 009c7ce0  Wwise::Window_InitForegroundInfo
 
 /* AI name (high): Zeroes struct, stores GetForegroundWindow handle and defaults */
 
-void Window_InitForegroundInfo(undefined4 *param_1)
+void Wwise::Window_InitForegroundInfo(undefined4 *param_1)
 
 {
   HWND pHVar1;
@@ -13593,12 +13604,12 @@ void Window_InitForegroundInfo(undefined4 *param_1)
 
 
 
-// 009c7d30  MemMgr_CreateEnginePools
+// 009c7d30  Wwise::MemMgr_CreateEnginePools
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* AI name (high): AK CreatePool calls for Lower Engine named pools */
 
-undefined4 MemMgr_CreateEnginePools(void)
+undefined4 Wwise::MemMgr_CreateEnginePools(void)
 
 {
   ulong uVar1;
@@ -13640,12 +13651,12 @@ undefined4 MemMgr_CreateEnginePools(void)
 
 
 
-// 009c7e90  Ctor_ZeroRecordVtbl
+// 009c7e90  Wwise::Ctor_ZeroRecordVtbl
 
 /* AI guess (low): Wrap_Forward_9cf4d0 - Forwards to FUN_009cf4d0
    AI name (med): Sets vtable, zeroes two fields, resets record helper */
 
-void Ctor_ZeroRecordVtbl(void)
+void Wwise::Ctor_ZeroRecordVtbl(void)
 
 {
   undefined4 *in_ECX;
@@ -13659,12 +13670,12 @@ void Ctor_ZeroRecordVtbl(void)
 
 
 
-// 009c7eb0  Global_CallVf8
+// 009c7eb0  Wwise::Global_CallVf8
 
 /* AI guess (low): Wrap_CallGlobalVtbl8 - calls virtual slot 8 on global object
    AI name (med): Calls virtual 0x8 on global object */
 
-void Global_CallVf8(void)
+void Wwise::Global_CallVf8(void)
 
 {
                     /* WARNING: Could not recover jumptable at 0x009c7eb8. Too many branches */
@@ -13680,7 +13691,7 @@ void Global_CallVf8(void)
 void AK::SoundEngine::CancelBankCallbackCookie_dup(undefined4 param_1)
 
 {
-  Class_SetGainAt0xA0FromDb(param_1);
+  Wwise::Class_SetGainAt0xA0FromDb(param_1);
   return;
 }
 
@@ -13691,7 +13702,7 @@ void AK::SoundEngine::CancelBankCallbackCookie_dup(undefined4 param_1)
 void AK::SoundEngine::CancelBankCallbackCookie_dup(undefined4 param_1)
 
 {
-  w__CIpow(param_1);
+  Wwise::w__CIpow(param_1);
   return;
 }
 
@@ -13702,7 +13713,7 @@ void AK::SoundEngine::CancelBankCallbackCookie_dup(undefined4 param_1)
 void AK::SoundEngine::CancelBankCallbackCookie_dup(undefined4 param_1)
 
 {
-  Class_SetGainAt0xACFromDb(param_1);
+  Wwise::Class_SetGainAt0xACFromDb(param_1);
   return;
 }
 
@@ -13713,18 +13724,18 @@ void AK::SoundEngine::CancelBankCallbackCookie_dup(undefined4 param_1)
 void AK::SoundEngine::CancelBankCallbackCookie_dup(undefined4 param_1)
 
 {
-  w__CIpow(param_1);
+  Wwise::w__CIpow(param_1);
   return;
 }
 
 
 
-// 009c7f50  Wrap_ForwardIfGlobalSet
+// 009c7f50  Wwise::Wrap_ForwardIfGlobalSet
 
 /* AI guess (low): Wrap_ConditionalForward_009c7f50 - forwards to FUN_009d0b00 when flag set
    AI name (med): Forwards to helper when global flag is set */
 
-void Wrap_ForwardIfGlobalSet(undefined4 param_1)
+void Wwise::Wrap_ForwardIfGlobalSet(undefined4 param_1)
 
 {
   if (DAT_0195afdc != 0) {
@@ -13735,11 +13746,11 @@ void Wrap_ForwardIfGlobalSet(undefined4 param_1)
 
 
 
-// 009c7f70  MemMgr_AllocPagesBySize
+// 009c7f70  Wwise::MemMgr_AllocPagesBySize
 
 /* AI name (med): AK Malloc of page-sized blocks by index */
 
-void MemMgr_AllocPagesBySize(ushort param_1)
+void Wwise::MemMgr_AllocPagesBySize(ushort param_1)
 
 {
   uint uVar1;
@@ -13755,11 +13766,11 @@ void MemMgr_AllocPagesBySize(ushort param_1)
 
 
 
-// 009c7fa0  Pool_StoreOrFreeSlot
+// 009c7fa0  Wwise::Pool_StoreOrFreeSlot
 
 /* AI name (med): stores pointer in free slot or frees block */
 
-void Pool_StoreOrFreeSlot(ushort param_1,void *param_2)
+void Wwise::Pool_StoreOrFreeSlot(ushort param_1,void *param_2)
 
 {
   if ((&DAT_0195aff4)[param_1] == 0) {
@@ -13772,9 +13783,9 @@ void Pool_StoreOrFreeSlot(ushort param_1,void *param_2)
 
 
 
-// 009c7fd0  w_EnterCriticalSection
+// 009c7fd0  Wwise::w_EnterCriticalSection
 
-void w_EnterCriticalSection(void)
+void Wwise::w_EnterCriticalSection(void)
 
 {
   EnterCriticalSection((LPCRITICAL_SECTION)&DAT_0195b018);
@@ -13783,9 +13794,9 @@ void w_EnterCriticalSection(void)
 
 
 
-// 009c7fe0  w_LeaveCriticalSection
+// 009c7fe0  Wwise::w_LeaveCriticalSection
 
-void w_LeaveCriticalSection(void)
+void Wwise::w_LeaveCriticalSection(void)
 
 {
   LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_0195b018);
@@ -13794,12 +13805,12 @@ void w_LeaveCriticalSection(void)
 
 
 
-// 009c7ff0  Getter_ActiveCueValue
+// 009c7ff0  Wwise::Getter_ActiveCueValue
 
 /* AI guess (low): Getter_ActiveCueValue - Returns value at 0xB0 of global object unless state 2
    AI name (med): Returns global field 0xB0 unless state is 2 */
 
-undefined4 Getter_ActiveCueValue(void)
+undefined4 Wwise::Getter_ActiveCueValue(void)
 
 {
   if ((DAT_0195afdc == 0) || (*(int *)(DAT_0195afdc + 4) == 2)) {
@@ -13810,11 +13821,11 @@ undefined4 Getter_ActiveCueValue(void)
 
 
 
-// 009c8020  Audio_ReleaseHandle
+// 009c8020  Wwise::Audio_ReleaseHandle
 
 /* AI name (med): vtable release then MemoryMgr free of handle */
 
-undefined4 Audio_ReleaseHandle(undefined4 *param_1)
+undefined4 Wwise::Audio_ReleaseHandle(undefined4 *param_1)
 
 {
   undefined4 uVar1;
@@ -13830,12 +13841,12 @@ undefined4 Audio_ReleaseHandle(undefined4 *param_1)
 
 
 
-// 009c80c0  Global_QueryFlagsVf4
+// 009c80c0  Wwise::Global_QueryFlagsVf4
 
 /* AI guess (low): Global_QueryFlagsVf4 - queries global via virtual slot four
    AI name (med): Queries global object via virtual 0x4 */
 
-void Global_QueryFlagsVf4(void)
+void Wwise::Global_QueryFlagsVf4(void)
 
 {
   uint local_4;
@@ -13847,11 +13858,11 @@ void Global_QueryFlagsVf4(void)
 
 
 
-// 009c8140  Obj_DestroyAndFree_009c8140
+// 009c8140  Wwise::Obj_DestroyAndFree_009c8140
 
 /* AI name (med): cleanup helper then frees owned object */
 
-void Obj_DestroyAndFree_009c8140(undefined4 *param_1)
+void Wwise::Obj_DestroyAndFree_009c8140(undefined4 *param_1)
 
 {
   Audio_TeardownVoice();
@@ -13864,11 +13875,11 @@ void Obj_DestroyAndFree_009c8140(undefined4 *param_1)
 
 
 
-// 009c8170  Obj_CopyAndBuildSlotTable
+// 009c8170  Wwise::Obj_CopyAndBuildSlotTable
 
 /* AI name (med): Copies fields, builds four-entry id to value table */
 
-void Obj_CopyAndBuildSlotTable(int *param_1)
+void Wwise::Obj_CopyAndBuildSlotTable(int *param_1)
 
 {
   int iVar1;
@@ -13943,11 +13954,11 @@ LAB_009c824b:
 
 
 
-// 009c8310  List_PushFrontCounted
+// 009c8310  Wwise::List_PushFrontCounted
 
 /* AI name (med): Pushes node to list head and bumps count */
 
-void List_PushFrontCounted(int param_1)
+void Wwise::List_PushFrontCounted(int param_1)
 
 {
   int *in_ECX;
@@ -13967,11 +13978,11 @@ void List_PushFrontCounted(int param_1)
 
 
 
-// 009c8340  List_PushBackNode
+// 009c8340  Wwise::List_PushBackNode
 
 /* AI name (med): appends node to intrusive list, increments count */
 
-void List_PushBackNode(int param_1)
+void Wwise::List_PushBackNode(int param_1)
 
 {
   int *in_ECX;
@@ -13991,11 +14002,11 @@ void List_PushBackNode(int param_1)
 
 
 
-// 009c8370  Pool_PopNode
+// 009c8370  Wwise::Pool_PopNode
 
 /* AI name (med): pops node from free list, decrements count */
 
-undefined4 Pool_PopNode(void)
+undefined4 Wwise::Pool_PopNode(void)
 
 {
   int iVar1;
@@ -14018,11 +14029,11 @@ undefined4 Pool_PopNode(void)
 
 
 
-// 009c85a0  Pool_InitNodes24
+// 009c85a0  Wwise::Pool_InitNodes24
 
 /* AI name (med): allocates 24-byte nodes and links free list */
 
-undefined4 Pool_InitNodes24(int param_1,undefined4 param_2,long param_3)
+undefined4 Wwise::Pool_InitNodes24(int param_1,undefined4 param_2,long param_3)
 
 {
   int *piVar1;
@@ -14069,11 +14080,11 @@ undefined4 Pool_InitNodes24(int param_1,undefined4 param_2,long param_3)
 
 
 
-// 009c8880  Array_GrowByCount
+// 009c8880  Wwise::Array_GrowByCount
 
 /* AI name (med): grows int array via AK MemoryMgr, copies old entries */
 
-undefined4 Array_GrowByCount(int param_1)
+undefined4 Wwise::Array_GrowByCount(int param_1)
 
 {
   int iVar1;
@@ -14106,11 +14117,11 @@ undefined4 Array_GrowByCount(int param_1)
 
 
 
-// 009c8960  Pool_GrowOne
+// 009c8960  Wwise::Pool_GrowOne
 
 /* AI name (med): allocates new node if under limit */
 
-undefined4 Pool_GrowOne(void)
+undefined4 Wwise::Pool_GrowOne(void)
 
 {
   undefined4 *puVar1;
@@ -14130,11 +14141,11 @@ undefined4 Pool_GrowOne(void)
 
 
 
-// 009c89f0  Obj_DtorOptionalFree
+// 009c89f0  Wwise::Obj_DtorOptionalFree
 
 /* AI name (med): Runs base destructor, resets vtable, optional free */
 
-void Obj_DtorOptionalFree(byte param_1)
+void Wwise::Obj_DtorOptionalFree(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -14149,12 +14160,12 @@ void Obj_DtorOptionalFree(byte param_1)
 
 
 
-// 009c8a40  Dtor_ResetVtblAndDeleteB
+// 009c8a40  Wwise::Dtor_ResetVtblAndDeleteB
 
 /* AI guess (low): Obj_ResetVtableFree - resets vtable pointers, optional free
    AI name (med): Resets vtable pointers, optional delete by flag */
 
-void Dtor_ResetVtblAndDeleteB(byte param_1)
+void Wwise::Dtor_ResetVtblAndDeleteB(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -14169,12 +14180,12 @@ void Dtor_ResetVtblAndDeleteB(byte param_1)
 
 
 
-// 009c8a70  Obj_InitDefaultsWithVtable
+// 009c8a70  Wwise::Obj_InitDefaultsWithVtable
 
 /* AI guess (low): Obj_InitDefaultsWithVtable - sets vtables and zeroes state fields
    AI name (med): Sets vtables and zeroes state fields */
 
-void Obj_InitDefaultsWithVtable(void)
+void Wwise::Obj_InitDefaultsWithVtable(void)
 
 {
   undefined4 *in_ECX;
@@ -14194,12 +14205,12 @@ void Obj_InitDefaultsWithVtable(void)
 
 
 
-// 009c8ab0  Dtor_CleanupVtableAndDelete
+// 009c8ab0  Wwise::Dtor_CleanupVtableAndDelete
 
 /* AI guess (low): Obj_DtorVtableChain - Resets vtable chain then frees base
    AI name (med): Resets vtable chain, cleanup helper, optional delete */
 
-void Dtor_CleanupVtableAndDelete(byte param_1)
+void Wwise::Dtor_CleanupVtableAndDelete(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -14215,12 +14226,12 @@ void Dtor_CleanupVtableAndDelete(byte param_1)
 
 
 
-// 009c8b20  Audio_InitSoundEngine
+// 009c8b20  Wwise::Audio_InitSoundEngine
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* AI name (high): CoInitializeEx and sound engine init sequence, stream manager */
 
-int Audio_InitSoundEngine(undefined4 *param_1)
+int Wwise::Audio_InitSoundEngine(undefined4 *param_1)
 
 {
   uint uVar1;
@@ -14327,11 +14338,11 @@ LAB_009c8d2c:
 
 
 
-// 009c8d40  Obj_ScalarDtorA
+// 009c8d40  Wwise::Obj_ScalarDtorA
 
 /* AI name (med): dtor then delete-this on flag */
 
-void Obj_ScalarDtorA(byte param_1)
+void Wwise::Obj_ScalarDtorA(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -14346,12 +14357,12 @@ void Obj_ScalarDtorA(byte param_1)
 
 
 
-// 009c8d70  Audio_GetOrCreateSingleton
+// 009c8d70  Wwise::Audio_GetOrCreateSingleton
 
 /* AI guess (low): Audio_GetOrCreateSingleton - Lazily creates shared object, replacing old
    AI name (med): Lazily creates shared timed object, replacing previous one */
 
-undefined1 * Audio_GetOrCreateSingleton(void)
+undefined1 * Wwise::Audio_GetOrCreateSingleton(void)
 
 {
   int iVar1;
@@ -14375,11 +14386,11 @@ undefined1 * Audio_GetOrCreateSingleton(void)
 
 
 
-// 009c8e00  Counter_IncrementGlobal
+// 009c8e00  Wwise::Counter_IncrementGlobal
 
 /* AI name (high): increments global counter by one */
 
-void Counter_IncrementGlobal(void)
+void Wwise::Counter_IncrementGlobal(void)
 
 {
   DAT_0195afe4 = DAT_0195afe4 + 1;
@@ -14388,11 +14399,11 @@ void Counter_IncrementGlobal(void)
 
 
 
-// 009c8e10  List_SumShortField0C
+// 009c8e10  Wwise::List_SumShortField0C
 
 /* AI name (med): sums 16-bit field at offset 0x0C across list */
 
-short List_SumShortField0C(void)
+short Wwise::List_SumShortField0C(void)
 
 {
   int *piVar1;
@@ -14411,12 +14422,12 @@ short List_SumShortField0C(void)
 
 
 
-// 009c8e40  Audio_CollectVoiceStates
+// 009c8e40  Wwise::Audio_CollectVoiceStates
 
 /* AI guess (low): Audio_CollectVoiceStates - walks voice list filling state records
    AI name (med): Walks voice list, fills state records with volume and flags */
 
-void Audio_CollectVoiceStates(undefined4 *param_1)
+void Wwise::Audio_CollectVoiceStates(undefined4 *param_1)
 
 {
   int iVar1;
@@ -14487,12 +14498,12 @@ void Audio_CollectVoiceStates(undefined4 *param_1)
 
 
 
-// 009c8fb0  Handles_ForEachMatchingNotify
+// 009c8fb0  Wwise::Handles_ForEachMatchingNotify
 
 /* AI guess (low): Handles_ForEachNotify - iterates registry entries matching id, calls FUN_009ce950
    AI name (med): Iterates registry entries matching id, notifies each */
 
-void Handles_ForEachMatchingNotify(int param_1,undefined4 param_2)
+void Wwise::Handles_ForEachMatchingNotify(int param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -14521,12 +14532,12 @@ void Handles_ForEachMatchingNotify(int param_1,undefined4 param_2)
 
 
 
-// 009c9030  Handles_ForEachMatchingIdApply
+// 009c9030  Wwise::Handles_ForEachMatchingIdApply
 
 /* AI guess (low): Audio_ForEachMatchingId - Iterates list applying callback on id match
    AI name (med): Iterates handle lists, applies power helper on matching id */
 
-void Handles_ForEachMatchingIdApply(int param_1,undefined4 param_2)
+void Wwise::Handles_ForEachMatchingIdApply(int param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -14555,11 +14566,11 @@ void Handles_ForEachMatchingIdApply(int param_1,undefined4 param_2)
 
 
 
-// 009c90b0  Audio_ForEachMatchingId
+// 009c90b0  Wwise::Audio_ForEachMatchingId
 
 /* AI name (med): walks lists calling helper on matching id */
 
-void Audio_ForEachMatchingId(int param_1,undefined4 param_2)
+void Wwise::Audio_ForEachMatchingId(int param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -14588,12 +14599,12 @@ void Audio_ForEachMatchingId(int param_1,undefined4 param_2)
 
 
 
-// 009c9130  Handles_ForEachMatchingIdApplyB
+// 009c9130  Wwise::Handles_ForEachMatchingIdApplyB
 
 /* AI guess (low): Obj_ApplyPowForMatching - Iterates containers, applies power helper on matches
    AI name (med): Duplicate of sibling: applies helper on matching id */
 
-void Handles_ForEachMatchingIdApplyB(int param_1,undefined4 param_2)
+void Wwise::Handles_ForEachMatchingIdApplyB(int param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -14622,12 +14633,12 @@ void Handles_ForEachMatchingIdApplyB(int param_1,undefined4 param_2)
 
 
 
-// 009c91b0  Handles_ForEachMatchingIdNotify
+// 009c91b0  Wwise::Handles_ForEachMatchingIdNotify
 
 /* AI guess (low): Obj_ProcessIndexed - Processes indexed entry via helpers
    AI name (med): Iterates handle lists, notifies entries matching id */
 
-void Handles_ForEachMatchingIdNotify(int param_1,undefined4 param_2)
+void Wwise::Handles_ForEachMatchingIdNotify(int param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -14656,13 +14667,13 @@ void Handles_ForEachMatchingIdNotify(int param_1,undefined4 param_2)
 
 
 
-// 009c9230  Handles_NotifyMatchingOwner
+// 009c9230  Wwise::Handles_NotifyMatchingOwner
 
 /* AI guess (low): Audio_NotifyMatchingOwner_009c9230 - walks list and notifies entries with
    matching owner
    AI name (med): Walks list, notifies entries whose owner matches */
 
-void Handles_NotifyMatchingOwner(int param_1,undefined4 param_2)
+void Wwise::Handles_NotifyMatchingOwner(int param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -14677,11 +14688,11 @@ void Handles_NotifyMatchingOwner(int param_1,undefined4 param_2)
 
 
 
-// 009c9260  Audio_StopMatchingId
+// 009c9260  Wwise::Audio_StopMatchingId
 
 /* AI name (med): walks list calling stop helper on matching id */
 
-void Audio_StopMatchingId(int param_1)
+void Wwise::Audio_StopMatchingId(int param_1)
 
 {
   int *piVar1;
@@ -14700,12 +14711,12 @@ void Audio_StopMatchingId(int param_1)
 
 
 
-// 009c92a0  Handles_ForEachCallRange
+// 009c92a0  Wwise::Handles_ForEachCallRange
 
 /* AI guess (low): Range_ForEachCall - Calls helper for each pointer in range
    AI name (med): Calls helper for each pointer in range */
 
-void Handles_ForEachCallRange(void)
+void Wwise::Handles_ForEachCallRange(void)
 
 {
   int iVar1;
@@ -14723,11 +14734,11 @@ void Handles_ForEachCallRange(void)
 
 
 
-// 009c92e0  Sound_GetEntryValueById
+// 009c92e0  Wwise::Sound_GetEntryValueById
 
 /* AI name (med): Looks up entry by id returning its value */
 
-undefined4 Sound_GetEntryValueById(int param_1)
+undefined4 Wwise::Sound_GetEntryValueById(int param_1)
 
 {
   int iVar1;
@@ -14750,11 +14761,11 @@ undefined4 Sound_GetEntryValueById(int param_1)
 
 
 
-// 009c9320  List_GetFieldForId
+// 009c9320  Wwise::List_GetFieldForId
 
 /* AI name (med): finds list entry by id, returns field */
 
-undefined4 List_GetFieldForId(int param_1)
+undefined4 Wwise::List_GetFieldForId(int param_1)
 
 {
   undefined4 *puVar1;
@@ -14780,11 +14791,11 @@ undefined4 List_GetFieldForId(int param_1)
 
 
 
-// 009c9350  Lookup_FindMatchingNode
+// 009c9350  Wwise::Lookup_FindMatchingNode
 
 /* AI name (med): searches hash lists for node matching key */
 
-undefined4 Lookup_FindMatchingNode(int *param_1)
+undefined4 Wwise::Lookup_FindMatchingNode(int *param_1)
 
 {
   int iVar1;
@@ -14827,12 +14838,12 @@ undefined4 Lookup_FindMatchingNode(int *param_1)
 
 
 
-// 009c9400  Scene_FindOwnerOfTarget
+// 009c9400  Wwise::Scene_FindOwnerOfTarget
 
 /* AI guess (low): Scene_FindOwnerOfTarget - finds parent holding matching sub-object
    AI name (med): Finds parent entry holding matching sub-object, returns status */
 
-undefined4 Scene_FindOwnerOfTarget(int param_1,int *param_2,int *param_3)
+undefined4 Wwise::Scene_FindOwnerOfTarget(int param_1,int *param_2,int *param_3)
 
 {
   int iVar1;
@@ -14867,12 +14878,12 @@ undefined4 Scene_FindOwnerOfTarget(int param_1,int *param_2,int *param_3)
 
 
 
-// 009c9480  Factory_CreateVoiceObj500
+// 009c9480  Wwise::Factory_CreateVoiceObj500
 
 /* AI guess (low): Unk_FreeDispatch_009c9480 - Helper dispatch with AK free calls
    AI name (med): Allocates 500-byte voice object, starts or kills it, cleans up on fail */
 
-int Factory_CreateVoiceObj500(int param_1,undefined4 param_2,undefined4 *param_3)
+int Wwise::Factory_CreateVoiceObj500(int param_1,undefined4 param_2,undefined4 *param_3)
 
 {
   undefined4 *puVar1;
@@ -14916,11 +14927,11 @@ int Factory_CreateVoiceObj500(int param_1,undefined4 param_2,undefined4 *param_3
 
 
 
-// 009c9570  List_FreeOwnedObjects
+// 009c9570  Wwise::List_FreeOwnedObjects
 
 /* AI name (med): virtual-deletes each owned object in list */
 
-void List_FreeOwnedObjects(void)
+void Wwise::List_FreeOwnedObjects(void)
 
 {
   undefined4 *puVar1;
@@ -14943,11 +14954,11 @@ void List_FreeOwnedObjects(void)
 
 
 
-// 009c9600  List_RemoveNode
+// 009c9600  Wwise::List_RemoveNode
 
 /* AI name (med): unlinks matching node from list, decrements count */
 
-undefined4 List_RemoveNode(int param_1)
+undefined4 Wwise::List_RemoveNode(int param_1)
 
 {
   int iVar1;
@@ -14986,11 +14997,11 @@ undefined4 List_RemoveNode(int param_1)
 
 
 
-// 009c9690  Pool_AllocDwordSlot
+// 009c9690  Wwise::Pool_AllocDwordSlot
 
 /* AI name (med): allocates dword slot from pool array */
 
-uint Pool_AllocDwordSlot(void)
+uint Wwise::Pool_AllocDwordSlot(void)
 
 {
   char cVar1;
@@ -15011,11 +15022,11 @@ uint Pool_AllocDwordSlot(void)
 
 
 
-// 009c96d0  Pool_AllocFromFreeList
+// 009c96d0  Wwise::Pool_AllocFromFreeList
 
 /* AI name (med): Takes node from free list, else allocates from manager */
 
-int Pool_AllocFromFreeList(void)
+int Wwise::Pool_AllocFromFreeList(void)
 
 {
   undefined4 *puVar1;
@@ -15049,11 +15060,11 @@ LAB_009c96fc:
 
 
 
-// 009c9830  List_DestroyAllNodes
+// 009c9830  Wwise::List_DestroyAllNodes
 
 /* AI name (med): pops and frees nodes until empty, then frees self */
 
-void List_DestroyAllNodes(undefined4 *param_1)
+void Wwise::List_DestroyAllNodes(undefined4 *param_1)
 
 {
   int iVar1;
@@ -15093,12 +15104,12 @@ void List_DestroyAllNodes(undefined4 *param_1)
 
 
 
-// 009c98d0  Array_FlushPendingLists
+// 009c98d0  Wwise::Array_FlushPendingLists
 
 /* AI guess (low): Array_FlushPending - flushes pending entries
    AI name (med): Destroys all pending list nodes and resets list end */
 
-void Array_FlushPendingLists(void)
+void Wwise::Array_FlushPendingLists(void)
 
 {
   undefined4 *puVar1;
@@ -15118,11 +15129,11 @@ void Array_FlushPendingLists(void)
 
 
 
-// 009c9910  MemMgr_FreeListBuffer
+// 009c9910  Wwise::MemMgr_FreeListBuffer
 
 /* AI name (high): AK MemoryMgr Free of list buffer then reset */
 
-undefined4 MemMgr_FreeListBuffer(void)
+undefined4 Wwise::MemMgr_FreeListBuffer(void)
 
 {
   void *pvVar1;
@@ -15141,11 +15152,11 @@ undefined4 MemMgr_FreeListBuffer(void)
 
 
 
-// 009c9950  Pool_AllocPtrSlot
+// 009c9950  Wwise::Pool_AllocPtrSlot
 
 /* AI name (med): pops pointer slot from pool, stores value */
 
-undefined4 * Pool_AllocPtrSlot(undefined4 param_1)
+undefined4 * Wwise::Pool_AllocPtrSlot(undefined4 param_1)
 
 {
   undefined4 *puVar1;
@@ -15170,11 +15181,11 @@ undefined4 * Pool_AllocPtrSlot(undefined4 param_1)
 
 
 
-// 009c99a0  Map_FindOrInsertKeyValue
+// 009c99a0  Wwise::Map_FindOrInsertKeyValue
 
 /* AI name (med): Finds key in list or inserts new key-value node */
 
-int * Map_FindOrInsertKeyValue(int param_1,int param_2)
+int * Wwise::Map_FindOrInsertKeyValue(int param_1,int param_2)
 
 {
   undefined4 *puVar1;
@@ -15207,11 +15218,11 @@ LAB_009c99bd:
 
 
 
-// 009c9a60  Pool_AllocNodeCopy
+// 009c9a60  Wwise::Pool_AllocNodeCopy
 
 /* AI name (med): Pops free node, copies five dwords into it */
 
-undefined4 * Pool_AllocNodeCopy(undefined4 *param_1)
+undefined4 * Wwise::Pool_AllocNodeCopy(undefined4 *param_1)
 
 {
   int iVar1;
@@ -15242,11 +15253,11 @@ undefined4 * Pool_AllocNodeCopy(undefined4 *param_1)
 
 
 
-// 009c9ad0  Pool_DrainFreeList12
+// 009c9ad0  Wwise::Pool_DrainFreeList12
 
 /* AI name (med): Frees 12-byte nodes back to pool */
 
-void Pool_DrainFreeList12(void)
+void Wwise::Pool_DrainFreeList12(void)
 
 {
   undefined4 *puVar1;
@@ -15272,11 +15283,11 @@ void Pool_DrainFreeList12(void)
 
 
 
-// 009c9b30  List_MoveAllToFreeList
+// 009c9b30  Wwise::List_MoveAllToFreeList
 
 /* AI name (med): moves all list nodes to free list */
 
-void List_MoveAllToFreeList(void)
+void Wwise::List_MoveAllToFreeList(void)
 
 {
   int *piVar1;
@@ -15296,12 +15307,12 @@ void List_MoveAllToFreeList(void)
 
 
 
-// 009c9b60  Req_PostRecordCodeFromFlag
+// 009c9b60  Wwise::Req_PostRecordCodeFromFlag
 
 /* AI guess (low): Obj_DispatchResult - Dispatches and maps result to status
    AI name (med): Builds request record, copies node, returns status code */
 
-undefined4 Req_PostRecordCodeFromFlag(undefined4 param_1,char param_2)
+undefined4 Wwise::Req_PostRecordCodeFromFlag(undefined4 param_1,char param_2)
 
 {
   int iVar1;
@@ -15327,12 +15338,12 @@ undefined4 Req_PostRecordCodeFromFlag(undefined4 param_1,char param_2)
 
 
 
-// 009c9bc0  Lookup_ProbeRecordCode2
+// 009c9bc0  Wwise::Lookup_ProbeRecordCode2
 
 /* AI guess (low): Lookup_ProbeResult - probes lookup and returns status code
    AI name (med): Builds record with code 2, probes pool, returns status */
 
-int Lookup_ProbeRecordCode2(undefined4 param_1)
+int Wwise::Lookup_ProbeRecordCode2(undefined4 param_1)
 
 {
   int iVar1;
@@ -15353,12 +15364,12 @@ int Lookup_ProbeRecordCode2(undefined4 param_1)
 
 
 
-// 009c9c00  Req_PostRecordCode5
+// 009c9c00  Wwise::Req_PostRecordCode5
 
 /* AI guess (low): Req_SubmitStructAndResult - fills struct, submits, maps result to 1/2
    AI name (med): Builds request record with code 5, returns status */
 
-undefined4 Req_PostRecordCode5(undefined4 param_1)
+undefined4 Wwise::Req_PostRecordCode5(undefined4 param_1)
 
 {
   int iVar1;
@@ -15384,12 +15395,12 @@ undefined4 Req_PostRecordCode5(undefined4 param_1)
 
 
 
-// 009c9c50  Audio_PostRecordCode3
+// 009c9c50  Wwise::Audio_PostRecordCode3
 
 /* AI guess (low): Audio_CreateEventHandle - builds event arguments and calls helper
    AI name (med): Builds request record with code 3, returns status */
 
-undefined4 Audio_PostRecordCode3(undefined4 param_1)
+undefined4 Wwise::Audio_PostRecordCode3(undefined4 param_1)
 
 {
   int iVar1;
@@ -15415,12 +15426,12 @@ undefined4 Audio_PostRecordCode3(undefined4 param_1)
 
 
 
-// 009c9ca0  Audio_PostRecordCode4
+// 009c9ca0  Wwise::Audio_PostRecordCode4
 
 /* AI guess (low): Wrap_Call_009c9a60 - Thin wrapper around one helper
    AI name (med): Builds request record with code 4, returns status */
 
-undefined4 Audio_PostRecordCode4(undefined4 param_1)
+undefined4 Wwise::Audio_PostRecordCode4(undefined4 param_1)
 
 {
   int iVar1;
@@ -15446,11 +15457,11 @@ undefined4 Audio_PostRecordCode4(undefined4 param_1)
 
 
 
-// 009c9cf0  AK_CreateObject8c
+// 009c9cf0  Wwise::AK_CreateObject8c
 
 /* AI name (med): allocates 0x8c-byte object, initializes, registers */
 
-undefined4 * AK_CreateObject8c(undefined4 param_1)
+undefined4 * Wwise::AK_CreateObject8c(undefined4 param_1)
 
 {
   undefined4 *puVar1;
@@ -15509,12 +15520,12 @@ LAB_009c9d75:
 
 
 
-// 009c9df0  Pool_FreeEntriesStateTwo
+// 009c9df0  Wwise::Pool_FreeEntriesStateTwo
 
 /* AI guess (low): Unk_FreeChain - Calls several helpers and frees
    AI name (med): Unlinks and frees list entries whose state is two */
 
-void Pool_FreeEntriesStateTwo(int param_1)
+void Wwise::Pool_FreeEntriesStateTwo(int param_1)
 
 {
   undefined4 *puVar1;
@@ -15578,11 +15589,11 @@ void Pool_FreeEntriesStateTwo(int param_1)
 
 
 
-// 009c9f10  Audio_CreateChannelObject
+// 009c9f10  Wwise::Audio_CreateChannelObject
 
 /* AI name (med): Allocates 0x78 object, initializes, releases on failure */
 
-undefined4 * Audio_CreateChannelObject(undefined4 param_1,undefined4 param_2)
+undefined4 * Wwise::Audio_CreateChannelObject(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -15631,11 +15642,11 @@ LAB_009c9f7f:
 
 
 
-// 009c9fe0  Mem_FreeAkPoolB
+// 009c9fe0  Wwise::Mem_FreeAkPoolB
 
 /* AI name (med): AK::MemoryMgr::Free release wrapper */
 
-void Mem_FreeAkPoolB(int param_1)
+void Wwise::Mem_FreeAkPoolB(int param_1)
 
 {
   int *piVar1;
@@ -15678,11 +15689,11 @@ void Mem_FreeAkPoolB(int param_1)
 
 
 
-// 009ca060  Pool_FreeAllBlocks
+// 009ca060  Wwise::Pool_FreeAllBlocks
 
 /* AI name (med): Frees all pool blocks and resets counters */
 
-undefined4 Pool_FreeAllBlocks(void)
+undefined4 Wwise::Pool_FreeAllBlocks(void)
 
 {
   undefined4 *puVar1;
@@ -15710,11 +15721,11 @@ undefined4 Pool_FreeAllBlocks(void)
 
 
 
-// 009ca0d0  Pool_ReleaseBuffer
+// 009ca0d0  Wwise::Pool_ReleaseBuffer
 
 /* AI name (med): Frees buffer and resets fields when present */
 
-undefined4 Pool_ReleaseBuffer(void)
+undefined4 Wwise::Pool_ReleaseBuffer(void)
 
 {
   int in_ECX;
@@ -15732,12 +15743,12 @@ undefined4 Pool_ReleaseBuffer(void)
 
 
 
-// 009ca110  Audio_ShutdownEngine_009ca110
+// 009ca110  Wwise::Audio_ShutdownEngine_009ca110
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* AI name (high): frees pools, uninitialises COM and destroys memory pools */
 
-undefined4 Audio_ShutdownEngine_009ca110(void)
+undefined4 Wwise::Audio_ShutdownEngine_009ca110(void)
 
 {
   bool bVar1;
@@ -15813,12 +15824,12 @@ undefined4 Audio_ShutdownEngine_009ca110(void)
 
 
 
-// 009ca2c0  Registry_FindAndActivate
+// 009ca2c0  Wwise::Registry_FindAndActivate
 
 /* AI guess (low): Registry_FindAndActivate - searches registry by id, activates match
    AI name (med): Finds registry entry by id, creates object, activates source */
 
-int Registry_FindAndActivate(void)
+int Wwise::Registry_FindAndActivate(void)
 
 {
   char cVar1;
@@ -15863,11 +15874,11 @@ int Registry_FindAndActivate(void)
 
 
 
-// 009ca3a0  Pool_RemoveFinished
+// 009ca3a0  Wwise::Pool_RemoveFinished
 
 /* AI name (med): removes finished entries from list */
 
-void Pool_RemoveFinished(void)
+void Wwise::Pool_RemoveFinished(void)
 
 {
   int iVar1;
@@ -15896,11 +15907,11 @@ void Pool_RemoveFinished(void)
 
 
 
-// 009ca420  Registry_FindOrCreate
+// 009ca420  Wwise::Registry_FindOrCreate
 
 /* AI name (med): finds entry by key, creates through factory if missing */
 
-int * Registry_FindOrCreate(int param_1)
+int * Wwise::Registry_FindOrCreate(int param_1)
 
 {
   undefined4 *puVar1;

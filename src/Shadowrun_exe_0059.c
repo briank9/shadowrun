@@ -15938,7 +15938,7 @@ void Obj_DestroyWithOptionalFree(byte param_1)
     }
   }
   else {
-    Loop_CallNTimes(in_ECX,0x10,*(undefined4 *)(in_ECX + -4),&LAB_00b9712f);
+    Wwise::Loop_CallNTimes(in_ECX,0x10,*(undefined4 *)(in_ECX + -4),&LAB_00b9712f);
     if ((param_1 & 1) != 0) {
       SafeFree_Object((undefined4 *)(in_ECX + -4));
     }
@@ -15964,7 +15964,7 @@ void Class_DeletingDtor2(byte param_1)
     }
   }
   else {
-    Loop_CallNTimes(in_ECX,0x20,*(undefined4 *)(in_ECX + -4),&LAB_00b97114);
+    Wwise::Loop_CallNTimes(in_ECX,0x20,*(undefined4 *)(in_ECX + -4),&LAB_00b97114);
     if ((param_1 & 1) != 0) {
       SafeFree_Object((undefined4 *)(in_ECX + -4));
     }
