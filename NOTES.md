@@ -1,0 +1,83 @@
+# Shadowrun decomp - project notes
+
+Last updated: 2026-12-03. Newest entries at the bottom of "Log".
+
+## Goal
+GFWL (Games for Windows Live) is dead, so the 2007 PC game can't be played.
+1. Decompile Shadowrun.exe (own copy) -> fix / replace GFWL.
+2. Later: Linux port, Vulkan renderer, new (original) maps.
+3. Get local AI agents on the PC + other people (who own the game) helping.
+
+## Layout
+| Path | What | In git? |
+|---|---|---|
+| `bin/` | full game folder, 2.9 GB (from own install via Windows 11 VM, moved from ~/Downloads/Shadowrun) | NO - never commit |
+| `ghidra/` | Ghidra 12.2 project database | no |
+| `logs/` | Ghidra run log | no |
+| `src/` | exported decompiled C (84 files, 500 functions each) + `Shadowrun_exe_functions.tsv` index | yes |
+| `tools/run_ghidra.sh` | headless import + analysis + export (12 GB heap, JDK 25 from Homebrew) | yes |
+| `tools/ExportDecompiled.java` | Ghidra post-script: decompile every function to src/ | yes |
+
+Remote: github.com/briank9/shadowrun (PRIVATE). User OK'd pushing here.
+Re-run: shut down the Parallels VM first (memory), then `tools/run_ghidra.sh > logs/ghidra.log 2>&1` (~20-30 min).
+
+## What we know about the binary
+- `Shadowrun.exe`: PE32 i386, 17.5 MB, `.text` 11 MB (0x00401000). Built with Visual Studio 2005 (imports MSVCR80/MSVCP80).
+- NOT encrypted (code entropy 5.8 bits/byte), no SecuROM/SafeDisc/TAGES strings.
+- Debug path inside: `e:\SR\sr\binaries\Shadowrun.pdb` - but no PDB shipped -> all functions unnamed.
+- Renderer is **Direct3D 9** (d3d9.dll + d3dx9_31.dll), NOT DX10 (I said DX10 earlier - wrong).
+  -> BO1 port's D3D9-on-Metal layer may carry over; DXVK also handles D3D9 for Linux/Vulkan.
+- 116 imports from `xlive.dll` (GFWL, by ordinal) = the surface a GFWL replacement must cover.
+- Other imports: binkw32 (video), DINPUT8, XINPUT1_3, WSOCK32, WINMM, PCCompat.dll.
+- Game DLLs also worth decompiling later: `srsw_shadowrun.dll`, `srcompat.dll`, `PCCompat.dll`.
+
+## Decompile result (2026-12-03, commit 91439db)
+- 42,307 functions found; 41,703 exported; 6 failed to decompile.
+- ~1.42M lines of C. Raw: names are FUN_xxxxxxxx.
+- Next cleanup (in Ghidra): name functions starting from the xlive imports, Win32 calls and debug/assert strings; rebuild structs.
+
+## Options discussed for fixing GFWL
+1. Existing community fix: "Project Raven" (from memory, not checked - user prefers no web search).
+2. Our own `xlive.dll` replacement: fake local profile + stub achievements/marketplace (bots/offline ~days),
+   then LAN/direct-IP networking over plain UDP (~1-2 weeks), online matchmaking needs a small server (biggest).
+3. Linux + Vulkan cheap path: Wine/Proton + DXVK + our xlive.dll (no decompile needed).
+4. Full native port from the decompile: months (3-6 rough), like BO1 but without a ready decompile.
+
+## Collaboration plan: local agents on PC + helpers
+Tool looked at: github.com/FlyPhantomFly/Function_2_C_Decompiler (MIT, 0-star fork of decomp.wtf by i12bp8).
+- What it does: AI agents write C per function, compiled with the ORIGINAL compiler, judged byte-for-byte (matching decomp).
+  Supports local models (Ollama/LM Studio/llama.cpp), `decomp host` rooms for others (only work shared, never the game).
+- Limits for us: Linux x86-64 only (no macOS) -> run on PC in WSL2; built mainly for consoles; x86 guide covers MSVC 4.x-7.1,
+  compiler pack has only Xbox 360 MSVC -> we must supply **VS2005 cl.exe** for matching; no Shadowrun project on decomp.dev (not fully checked).
+- Trust: installed via curl|bash from an unaffiliated fork -> read installer/code first, or use upstream decomp.wtf.
+- Matching is not required for our goals (GFWL fix/port works from functional decompile, like BO1), but it's the clean way for helpers:
+  each helper writes NEW C tested against THEIR OWN copy. Keep the raw Ghidra dump (src/) to user + Claude only.
+
+PC: 24 GB VRAM. Suggested local models (from knowledge, may be newer ones): Qwen3-Coder 30B-A3B (Q4 ~18 GB, fast),
+Qwen2.5-Coder 32B (Q4 ~20 GB), Devstral Small 24B. Local models for small functions / naming; Claude for hard matches.
+
+### PC setup steps (user does the admin parts once)
+Recommended: separate STANDARD Windows account `decomp` for agents + SSH (contains agent-run code and helper connections).
+1. Admin PowerShell (own account): create user
+   `$pw = Read-Host -AsSecureString "Password for decomp"; New-LocalUser -Name "decomp" -Password $pw -FullName "Decomp agents"; Add-LocalGroupMember -Group "Users" -Member "decomp"`
+2. Admin: `Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0; Start-Service sshd; Set-Service -Name sshd -StartupType Automatic; wsl --install --no-distribution` -> restart.
+3. Log in once as `decomp`; normal PowerShell: `mkdir $HOME\.ssh -Force` then add the Mac key to `$HOME\.ssh\authorized_keys`:
+   `ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMKZnJx3GPS//CKFC8BTrhxIclqwGaFI8t8mVrnqdch0 boros-mac-to-pc` (Mac side: ~/.ssh/boros_pc_ed25519).
+   (Standard account -> NOT administrators_authorized_keys.)
+4. Install Ollama from the user's own account (GPU system-wide).
+5. User sends PC IP (`ipconfig`) -> Claude SSHes in as `decomp`: Ubuntu in WSL, review + install tool, Ollama model, Shadowrun project, `decomp host` private room.
+   Same SSH access can serve the Boros Windows build.
+
+### Open questions for the user
+- PC IP once SSH is on.
+- VS2005 (Pro or Express) install/disc for cl.exe?
+- Who are the helpers; do they each own Shadowrun PC?
+- Hosting over internet: router port vs Tailscale.
+
+## Log
+- 2026-12-02: discussed MW2019 (not feasible / declined: Arxan stripping, leaked dev builds); moved to Shadowrun.
+  Found game in Windows 11 VM; user moved it to ~/Downloads/Shadowrun -> moved into bin/. First checks done.
+  Repo set up; user denied first push, then OK'd pushing to private repo; setup pushed (969a093).
+- 2026-12-03: Ghidra run done (no limits, 12 GB heap, VM off) -> src/ pushed (91439db).
+  Looked at Function_2_C_Decompiler; plan for PC agents + helpers; user has 24 GB VRAM; recommended separate `decomp` account.
+  RESUME: waiting for user to do PC setup steps 1-4 and send IP + answers to open questions.
