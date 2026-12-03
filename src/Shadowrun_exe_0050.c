@@ -23,11 +23,12 @@ void Class_ResetNineFields(void)
 
 
 
-// 00a0f070  FUN_00a0f070
+// 00a0f070  Curve_ComputeRampParams
 
-/* AI guess (low): Curve_ComputeRampParams - computes ramp parameters from sampled curve values */
+/* AI guess (low): Curve_ComputeRampParams - computes ramp parameters from sampled curve values
+   AI name (med): computes ramp parameters from sampled curve values */
 
-void FUN_00a0f070(float *param_1,int param_2)
+void Curve_ComputeRampParams(float *param_1,int param_2)
 
 {
   int iVar1;
@@ -141,7 +142,8 @@ void FUN_00a0f070(float *param_1,int param_2)
 
 // 00a0f320  FUN_00a0f320
 
-/* AI guess (low): Class_UpdateScrollAndPowLimits - float power and clamp of scroll positions */
+/* AI guess (low): Class_UpdateScrollAndPowLimits - float power and clamp of scroll positions
+   AI guess (low): Curve_ComputeScrollLimits - power and clamp of scroll positions, derives ratio */
 
 void FUN_00a0f320(float *param_1,int param_2)
 
@@ -448,7 +450,8 @@ void Curve_ComputeSlopeParams(float *param_1,int param_2)
 
 // 00a102a0  FUN_00a102a0
 
-/* AI guess (low): Audio_ComputeEnvelope - pow-based envelope from two curve sources */
+/* AI guess (low): Audio_ComputeEnvelope - pow-based envelope from two curve sources
+   AI guess (low): Curve_ComputeEnvelopeParams - pow-based envelope from two curve sources */
 
 void FUN_00a102a0(float *param_1,int param_2)
 
@@ -667,11 +670,12 @@ undefined4 Obj_ReplaceChildAndRelease(int *param_1)
 
 
 
-// 00a10de0  FUN_00a10de0
+// 00a10de0  Buffer_ZeroFillRange
 
-/* AI guess (low): Buffer_ZeroFillOrAlloc - zero fill or alloc path */
+/* AI guess (low): Buffer_ZeroFillOrAlloc - zero fill or alloc path
+   AI name (med): zero-fills buffer range or allocates, tracks byte count */
 
-undefined4 FUN_00a10de0(undefined4 *param_1)
+undefined4 Buffer_ZeroFillRange(undefined4 *param_1)
 
 {
   int *piVar1;
@@ -943,7 +947,8 @@ void Buffer_ApplyFadeRamp(int *param_1)
 // 00a115b0  FUN_00a115b0
 
 /* WARNING: Removing unreachable block (ram,0x00a118e7) */
-/* AI guess (low): Anim_ExpSmoothing - exp2 smoothing with rate constant, updates state */
+/* AI guess (low): Anim_ExpSmoothing - exp2 smoothing with rate constant, updates state
+   AI guess (low): Anim_ExpSmoothingUpdate - exp2 smoothing with rate constant, updates state */
 
 undefined4 FUN_00a115b0(int *param_1,float *param_2,char param_3)
 
@@ -1345,7 +1350,9 @@ undefined4 Audio_ReleaseBuffers(int *param_1)
 
 // 00a123b0  FUN_00a123b0
 
-/* AI guess (low): Ease_UpdatePowerInterp - power curve interpolation with state update */
+/* AI guess (low): Ease_UpdatePowerInterp - power curve interpolation with state update
+   AI guess (low): Curve_UpdatePowerInterp - power curve interpolation with state update, fade ramp
+    */
 
 undefined4 FUN_00a123b0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
@@ -1460,7 +1467,9 @@ void Obj_InitCritSecFields(int param_1)
 
 // 00a127a0  FUN_00a127a0
 
-/* AI guess (low): Factory_CreateTypedObject - Allocates 0x34-byte object then initialises it */
+/* AI guess (low): Factory_CreateTypedObject - Allocates 0x34-byte object then initialises it
+   AI guess (low): Factory_CreateCritSecObject - allocates 0x34-byte object then initializes
+   critical section fields */
 
 undefined4 FUN_00a127a0(undefined4 *param_1)
 
@@ -2981,7 +2990,8 @@ void hkBaseObject::ctor_dtor(void)
 
 // 00a3d7a0  FUN_00a3d7a0
 
-/* AI guess (low): Geom_ProcessTriangles - Long geometry body, no named callees */
+/* AI guess (low): Geom_ProcessTriangles - Long geometry body, no named callees
+   AI guess (low): Geom_ProcessTriangles - long geometry body, no named callees */
 
 void FUN_00a3d7a0(int param_1,int param_2,int param_3,int param_4,int param_5)
 
@@ -3564,11 +3574,12 @@ void Class_ReleaseTlsBlock(void)
 
 
 
-// 00a3ed20  FUN_00a3ed20
+// 00a3ed20  Pool_ReleaseTlsBlock
 
-/* AI guess (low): Pool_ReleaseTlsBlock - Releases TLS block sized by count field */
+/* AI guess (low): Pool_ReleaseTlsBlock - Releases TLS block sized by count field
+   AI name (med): gets TLS value and frees block sized by count */
 
-void FUN_00a3ed20(void)
+void Pool_ReleaseTlsBlock(void)
 
 {
   uint uVar1;
@@ -3646,11 +3657,12 @@ void Buffer_FreeTlsStride64(void)
 
 
 
-// 00a3eee0  FUN_00a3eee0
+// 00a3eee0  Pool_FreeTlsBlockAlt
 
-/* AI guess (low): Class_FreeTlsBuffer - gets TLS value and frees buffer */
+/* AI guess (low): Class_FreeTlsBuffer - gets TLS value and frees buffer
+   AI name (med): gets TLS value, frees block sized by count, duplicate */
 
-void FUN_00a3eee0(void)
+void Pool_FreeTlsBlockAlt(void)
 
 {
   uint uVar1;
@@ -4325,11 +4337,12 @@ void Havok::hk_00a40570(float param_1,float param_2,int param_3,int *param_4,flo
 
 
 
-// 00a405e0  FUN_00a405e0
+// 00a405e0  Xform_SlerpBlend
 
-/* AI guess (low): Vec_ScaleCombine - Float scaling via helper */
+/* AI guess (low): Vec_ScaleCombine - Float scaling via helper
+   AI name (med): blends two transforms with quaternion normalize */
 
-void FUN_00a405e0(float *param_1,float *param_2,float param_3)
+void Xform_SlerpBlend(float *param_1,float *param_2,float param_3)
 
 {
   float fVar1;
@@ -6060,7 +6073,8 @@ void Table_CopyAndMarkDirty(void)
 
 // 00a43420  FUN_00a43420
 
-/* AI guess (low): Skeleton_UpdateTransforms - updates bone transforms from flagged entries */
+/* AI guess (low): Skeleton_UpdateTransforms - updates bone transforms from flagged entries
+   AI guess (low): Skel_UpdateFlaggedBones - updates bone transforms from flagged entries */
 
 int FUN_00a43420(int param_1)
 
@@ -6250,7 +6264,8 @@ void FUN_00a436f0(void)
 
 // 00a43a20  FUN_00a43a20
 
-/* AI guess (low): Anim_CopyBoneSet - Copies per-bone transform data by flag */
+/* AI guess (low): Anim_CopyBoneSet - Copies per-bone transform data by flag
+   AI guess (low): Anim_CopyBoneSet - copies per-bone transform data where flag set */
 
 void FUN_00a43a20(void)
 
@@ -6336,7 +6351,8 @@ void FUN_00a43a20(void)
 
 // 00a43cf0  FUN_00a43cf0
 
-/* AI guess (low): Init_FillStateArray - Fills state array with value 2 and sets flags */
+/* AI guess (low): Init_FillStateArray - Fills state array with value 2 and sets flags
+   AI guess (low): Skel_InitStateArray - fills state array with value 2 and sets flags */
 
 int * FUN_00a43cf0(void)
 
@@ -6476,7 +6492,8 @@ void Havok::hk_00a44010(void)
 
 // 00a44390  FUN_00a44390
 
-/* AI guess (low): Obj_GetMemberPtr - Returns pointer to member after init */
+/* AI guess (low): Obj_GetMemberPtr - Returns pointer to member after init
+   AI guess (low): Skel_GetPoseMemberPtr - runs pose update then returns member pointer */
 
 int FUN_00a44390(void)
 
@@ -6504,7 +6521,8 @@ int Havok::hk_00a443a0(void)
 
 // 00a443b0  FUN_00a443b0
 
-/* AI guess (low): Skel_UpdateBoneChain - Walks bone table updating 0x30-byte transforms */
+/* AI guess (low): Skel_UpdateBoneChain - Walks bone table updating 0x30-byte transforms
+   AI guess (low): Skel_UpdateBoneChain - walks bone table updating 0x30-byte transforms */
 
 int FUN_00a443b0(int param_1)
 
@@ -6679,7 +6697,8 @@ int FUN_00a443b0(int param_1)
 
 // 00a449c0  FUN_00a449c0
 
-/* AI guess (low): Graph_UpdateNodeRelations - updates node links and flags over range */
+/* AI guess (low): Graph_UpdateNodeRelations - updates node links and flags over range
+   AI guess (low): Graph_UpdateNodeRelations - updates node links and flags over index range */
 
 int FUN_00a449c0(int param_1,int param_2)
 
@@ -6823,7 +6842,8 @@ int FUN_00a449c0(int param_1,int param_2)
 
 // 00a44e50  FUN_00a44e50
 
-/* AI guess (low): Unk_ParseUshortArray - Parses ushort array into fields */
+/* AI guess (low): Unk_ParseUshortArray - Parses ushort array into fields
+   AI guess (low): Geom_CountBitFieldsPerNode - parses ushort flag array into per-field counts */
 
 void FUN_00a44e50(int param_1,uint param_2,int param_3)
 
@@ -7056,7 +7076,8 @@ void Havok::hk_00a45810(uint *param_1,undefined4 *param_2,int param_3)
 // 00a459e0  FUN_00a459e0
 
 /* Source: s.cpp
-   AI guess (low): Audio_ProcessSourceBlock - large float block processing in s.cpp */
+   AI guess (low): Audio_ProcessSourceBlock - large float block processing in s.cpp
+   AI guess (low): Audio_ProcessSourceBlock - large float block processing, source file s.cpp */
 
 void FUN_00a459e0(int *param_1,int param_2,undefined4 *param_3)
 
@@ -8092,7 +8113,8 @@ void Arena_AllocNodes(uint param_1)
 
 // 00a47c20  FUN_00a47c20
 
-/* AI guess (low): Class_CopyActiveSlots - copies flagged 4-float slots between arrays */
+/* AI guess (low): Class_CopyActiveSlots - copies flagged 4-float slots between arrays
+   AI guess (low): Anim_CopyActiveSlots - copies flagged four-float slots between arrays */
 
 void FUN_00a47c20(int param_1,int param_2)
 
@@ -8323,7 +8345,8 @@ void FUN_00a48500(int param_1,int param_2,int param_3,int param_4,int param_5)
 
 // 00a487d0  FUN_00a487d0
 
-/* AI guess (low): Anim_ComputeBlendedPoses - Quaternion blend math over pose array */
+/* AI guess (low): Anim_ComputeBlendedPoses - Quaternion blend math over pose array
+   AI guess (low): Anim_ComputeBlendedPoses - quaternion blend math over pose array */
 
 void FUN_00a487d0(int param_1,float *param_2,int param_3,int param_4)
 
@@ -8376,7 +8399,8 @@ void FUN_00a487d0(int param_1,float *param_2,int param_3,int param_4)
 
 // 00a48a00  FUN_00a48a00
 
-/* AI guess (low): Anim_ComputeBoneTransforms - Loops computing transform per bone */
+/* AI guess (low): Anim_ComputeBoneTransforms - Loops computing transform per bone
+   AI guess (low): Anim_ComputeBoneTransforms - loops computing transform per bone */
 
 void FUN_00a48a00(int param_1,undefined4 param_2,int param_3,int param_4)
 
@@ -8439,6 +8463,7 @@ void FUN_00a48a00(int param_1,undefined4 param_2,int param_3,int param_4)
 // 00a48c60  FUN_00a48c60
 
 /* AI guess (low): Skin_TransformQuatBlend - Applies quaternion-style deformation to vertex entries
+   AI guess (low): Skin_TransformQuatBlend - applies quaternion-style deformation to vertex entries
     */
 
 void FUN_00a48c60(int param_1,int param_2)
@@ -8573,7 +8598,9 @@ void Skel_ApplyWeightedTransforms(int param_1,int param_2,int param_3)
 
 // 00a490b0  FUN_00a490b0
 
-/* AI guess (low): Chain_HasLinkOrEnd - Walks index chain until target or end, sets result flag */
+/* AI guess (low): Chain_HasLinkOrEnd - Walks index chain until target or end, sets result flag
+   AI guess (low): Str_WalkIndexChainUntil - walks index chain until target or end, sets result flag
+    */
 
 void FUN_00a490b0(undefined4 param_1,int param_2,ushort param_3,ushort param_4)
 
@@ -8604,11 +8631,12 @@ void FUN_00a490b0(undefined4 param_1,int param_2,ushort param_3,ushort param_4)
 
 
 
-// 00a49120  FUN_00a49120
+// 00a49120  Index_BuildMatchingList
 
-/* AI guess (low): Index_BuildMatchingList - builds list of matching indices via TLS buffer */
+/* AI guess (low): Index_BuildMatchingList - builds list of matching indices via TLS buffer
+   AI name (med): builds list of matching indices via TLS scratch buffer */
 
-void FUN_00a49120(int param_1,short param_2,int *param_3)
+void Index_BuildMatchingList(int param_1,short param_2,int *param_3)
 
 {
   uint uVar1;
@@ -9625,7 +9653,7 @@ void Log_FormatMessage(undefined4 param_1)
   uStack_4 = 0xa4a31a;
   w__vsnprintf(local_2728,0x2728,&DAT_00fca580,param_1);
   iVar1 = **(int **)(in_ECX + 8);
-  uVar2 = FUN_00a4e000(local_2728);
+  uVar2 = Str_CountChars(local_2728);
   (**(code **)(iVar1 + 0xc))(local_2728,uVar2);
   return;
 }
@@ -9661,7 +9689,7 @@ void Log_WriteStringOrNull(int param_1)
     return;
   }
   iVar1 = **(int **)(in_ECX + 8);
-  uVar2 = FUN_00a4e000(param_1);
+  uVar2 = Str_CountChars(param_1);
   (**(code **)(iVar1 + 0xc))(param_1,uVar2);
   return;
 }
@@ -9685,7 +9713,7 @@ void Log_FormatAndWrite(short param_1)
   uStack_4 = 0xa4a44a;
   w__vsnprintf(local_2728,0x2728,&DAT_00fca584,(int)param_1);
   iVar1 = **(int **)(in_ECX + 8);
-  uVar2 = FUN_00a4e000(local_2728);
+  uVar2 = Str_CountChars(local_2728);
   (**(code **)(iVar1 + 0xc))(local_2728,uVar2);
   return;
 }
@@ -9709,7 +9737,7 @@ void Log_FormatAndWrite(undefined2 param_1)
   uStack_4 = 0xa4a4aa;
   w__vsnprintf(local_2728,0x2728,&DAT_00fca588,param_1);
   iVar1 = **(int **)(in_ECX + 8);
-  uVar2 = FUN_00a4e000(local_2728);
+  uVar2 = Str_CountChars(local_2728);
   (**(code **)(iVar1 + 0xc))(local_2728,uVar2);
   return;
 }
@@ -9733,7 +9761,7 @@ void Log_FormatMessage(undefined4 param_1)
   uStack_4 = 0xa4a50a;
   w__vsnprintf(local_2728,0x2728,&DAT_00fca584,param_1);
   iVar1 = **(int **)(in_ECX + 8);
-  uVar2 = FUN_00a4e000(local_2728);
+  uVar2 = Str_CountChars(local_2728);
   (**(code **)(iVar1 + 0xc))(local_2728,uVar2);
   return;
 }
@@ -9757,7 +9785,7 @@ void Log_FormatAndWrite(undefined4 param_1)
   uStack_4 = 0xa4a56a;
   w__vsnprintf(local_2728,0x2728,&DAT_00fca588,param_1);
   iVar1 = **(int **)(in_ECX + 8);
-  uVar2 = FUN_00a4e000(local_2728);
+  uVar2 = Str_CountChars(local_2728);
   (**(code **)(iVar1 + 0xc))(local_2728,uVar2);
   return;
 }
@@ -9781,7 +9809,7 @@ void Log_FormatFloat(float param_1)
   uStack_4 = 0xa4a5ca;
   w__vsnprintf(local_2728,0x2728,&DAT_00f1b6f0,(double)param_1);
   iVar1 = **(int **)(in_ECX + 8);
-  uVar2 = FUN_00a4e000(local_2728);
+  uVar2 = Str_CountChars(local_2728);
   (**(code **)(iVar1 + 0xc))(local_2728,uVar2);
   return;
 }
@@ -9805,7 +9833,7 @@ void Stream_WriteInt64(undefined4 param_1,undefined4 param_2)
   uStack_4 = 0xa4a62a;
   w__vsnprintf(local_2728,0x2728,"%I64i",param_1,param_2);
   iVar1 = **(int **)(in_ECX + 8);
-  uVar2 = FUN_00a4e000(local_2728);
+  uVar2 = Str_CountChars(local_2728);
   (**(code **)(iVar1 + 0xc))(local_2728,uVar2);
   return;
 }
@@ -9829,7 +9857,7 @@ void Log_FormatU64Value(undefined4 param_1,undefined4 param_2)
   uStack_4 = 0xa4a68a;
   w__vsnprintf(local_2728,0x2728,"%I64u",param_1,param_2);
   iVar1 = **(int **)(in_ECX + 8);
-  uVar2 = FUN_00a4e000(local_2728);
+  uVar2 = Str_CountChars(local_2728);
   (**(code **)(iVar1 + 0xc))(local_2728,uVar2);
   return;
 }
@@ -9852,7 +9880,7 @@ void Log_FormatAndWrite(int param_1,char *param_2,char param_3)
   uStack_4 = 0xa4a6ea;
   _vsnprintf(local_2728,0x2728,param_2,&param_3);
   iVar1 = **(int **)(param_1 + 8);
-  uVar2 = FUN_00a4e000(local_2728);
+  uVar2 = Str_CountChars(local_2728);
   (**(code **)(iVar1 + 0xc))(local_2728,uVar2);
   return;
 }
@@ -9898,11 +9926,12 @@ void hkBaseObject::ctor_dtor(void)
 
 
 
-// 00a4a8a0  FUN_00a4a8a0
+// 00a4a8a0  Wrap_CallVtbl0C
 
-/* AI guess (low): Wrap_CallVtbl0C - Calls virtual slot with stored argument */
+/* AI guess (low): Wrap_CallVtbl0C - Calls virtual slot with stored argument
+   AI name (med): calls virtual slot 0xc with stored argument */
 
-void FUN_00a4a8a0(int *param_1)
+void Wrap_CallVtbl0C(int *param_1)
 
 {
   int in_ECX;
@@ -10392,7 +10421,8 @@ undefined4 Engine_Shutdown(void)
 
 // 00a4b3e0  FUN_00a4b3e0
 
-/* AI guess (low): Global_ReleaseChainHead - releases previous chain head, stores new */
+/* AI guess (low): Global_ReleaseChainHead - releases previous chain head, stores new
+   AI guess (low): Ref_SwapChainHead - releases previous chain head, stores new head */
 
 void FUN_00a4b3e0(undefined4 param_1)
 
@@ -10643,11 +10673,12 @@ void Havok::hk_00a4b930(undefined1 *param_1)
 
 
 
-// 00a4b940  FUN_00a4b940
+// 00a4b940  Flag_SetTrue
 
-/* AI guess (low): Flag_SetTrue - Writes value one to byte pointer */
+/* AI guess (low): Flag_SetTrue - Writes value one to byte pointer
+   AI name (high): writes value one to byte pointer */
 
-void FUN_00a4b940(undefined1 *param_1)
+void Flag_SetTrue(undefined1 *param_1)
 
 {
   *param_1 = 1;
@@ -11220,13 +11251,14 @@ void hkDefaultError::vf00(byte param_1)
 
 
 
-// 00a4c270  FUN_00a4c270
+// 00a4c270  Obj_StoreNineFields
 
-/* AI guess (low): Obj_StoreNineFields - Stores nine parameters into consecutive fields */
+/* AI guess (low): Obj_StoreNineFields - Stores nine parameters into consecutive fields
+   AI name (med): stores nine parameters into consecutive fields */
 
-void FUN_00a4c270(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8,
-                 undefined4 param_9,undefined4 param_10)
+void Obj_StoreNineFields(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4
+                        ,undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8
+                        ,undefined4 param_9,undefined4 param_10)
 
 {
   undefined4 *in_ECX;
@@ -11245,11 +11277,12 @@ void FUN_00a4c270(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00a4c2c0  FUN_00a4c2c0
+// 00a4c2c0  Accessor_ReadFirstDword
 
-/* AI guess (low): Accessor_ReadFirstDword - Returns first dword of object */
+/* AI guess (low): Accessor_ReadFirstDword - Returns first dword of object
+   AI name (med): returns first dword of object */
 
-undefined4 FUN_00a4c2c0(void)
+undefined4 Accessor_ReadFirstDword(void)
 
 {
   undefined4 *in_ECX;
@@ -11259,11 +11292,12 @@ undefined4 FUN_00a4c2c0(void)
 
 
 
-// 00a4c2d0  FUN_00a4c2d0
+// 00a4c2d0  Accessor_ReadField4
 
-/* AI guess (low): Unk_GetField0x04 - Returns dword at offset 4 */
+/* AI guess (low): Unk_GetField0x04 - Returns dword at offset 4
+   AI name (med): returns dword at offset 4 */
 
-undefined4 FUN_00a4c2d0(void)
+undefined4 Accessor_ReadField4(void)
 
 {
   int in_ECX;
@@ -11273,11 +11307,12 @@ undefined4 FUN_00a4c2d0(void)
 
 
 
-// 00a4c2e0  FUN_00a4c2e0
+// 00a4c2e0  Accessor_ReadField4B
 
-/* AI guess (low): Wrap_GetField4 - returns field at offset 4 */
+/* AI guess (low): Wrap_GetField4 - returns field at offset 4
+   AI name (med): returns field at offset 4, duplicate accessor */
 
-undefined4 FUN_00a4c2e0(void)
+undefined4 Accessor_ReadField4B(void)
 
 {
   int in_ECX;
@@ -11321,11 +11356,12 @@ int List_SumChildSizes(void)
 
 
 
-// 00a4c400  FUN_00a4c400
+// 00a4c400  Table_FindEntryByName
 
-/* AI guess (low): Table_FindMatchingEntry - Loops table chain comparing entries via helper */
+/* AI guess (low): Table_FindMatchingEntry - Loops table chain comparing entries via helper
+   AI name (med): walks table entries comparing names ordinally */
 
-undefined4 * FUN_00a4c400(undefined4 param_1)
+undefined4 * Table_FindEntryByName(undefined4 param_1)
 
 {
   int iVar1;
@@ -11369,7 +11405,8 @@ LAB_00a4c43f:
 
 // 00a4c480  FUN_00a4c480
 
-/* AI guess (low): Table_SumChainCounts - Sums counts along chain nodes */
+/* AI guess (low): Table_SumChainCounts - Sums counts along chain nodes
+   AI guess (low): Table_SumChainCounts - sums counts along chain nodes */
 
 int FUN_00a4c480(void)
 
@@ -11389,7 +11426,8 @@ int FUN_00a4c480(void)
 
 // 00a4c4a0  FUN_00a4c4a0
 
-/* AI guess (low): Unk_SumChainOffsets - Walks chain summing offsets */
+/* AI guess (low): Unk_SumChainOffsets - Walks chain summing offsets
+   AI guess (low): Table_EntryAtOffset - walks chain summing offsets to locate entry */
 
 int FUN_00a4c4a0(int param_1)
 
@@ -11447,11 +11485,12 @@ int Vec_ElementAt0x14(int param_1)
 
 
 
-// 00a4c520  FUN_00a4c520
+// 00a4c520  Table_FindEntryByNameB
 
-/* AI guess (low): Class_FindEntryByPredicate - searches entries with predicate callback */
+/* AI guess (low): Class_FindEntryByPredicate - searches entries with predicate callback
+   AI name (med): searches entries by ordinal name compare, chained variant */
 
-undefined4 * FUN_00a4c520(undefined4 param_1)
+undefined4 * Table_FindEntryByNameB(undefined4 param_1)
 
 {
   int iVar1;
@@ -11507,11 +11546,12 @@ undefined4 Get_Field0x08(void)
 
 
 
-// 00a4c5b0  FUN_00a4c5b0
+// 00a4c5b0  Obj_SetField8
 
-/* AI guess (low): Class_SetField8 - stores single dword at offset 0x08 */
+/* AI guess (low): Class_SetField8 - stores single dword at offset 0x08
+   AI name (med): stores single dword at offset 0x08 */
 
-void FUN_00a4c5b0(undefined4 param_1)
+void Obj_SetField8(undefined4 param_1)
 
 {
   int in_ECX;
@@ -11522,11 +11562,12 @@ void FUN_00a4c5b0(undefined4 param_1)
 
 
 
-// 00a4c5c0  FUN_00a4c5c0
+// 00a4c5c0  List_GetLastNodeFlag
 
-/* AI guess (low): List_LastNodeFlag - walks to last node, returns its flag */
+/* AI guess (low): List_LastNodeFlag - walks to last node, returns its flag
+   AI name (med): walks to last node, returns its flag */
 
-void FUN_00a4c5c0(undefined4 param_1)
+void List_GetLastNodeFlag(undefined4 param_1)
 
 {
   int iVar1;
@@ -11546,7 +11587,8 @@ void FUN_00a4c5c0(undefined4 param_1)
 
 // 00a4c5e0  FUN_00a4c5e0
 
-/* AI guess (low): Class_DispatchPartitionIndex - computes partition index, vtable 0xc call */
+/* AI guess (low): Class_DispatchPartitionIndex - computes partition index, vtable 0xc call
+   AI guess (low): Table_DispatchPartitionEntry - computes partition index, calls vtable slot 0xc */
 
 undefined4 FUN_00a4c5e0(int param_1,int *param_2)
 
@@ -11614,21 +11656,21 @@ void Havok_SerializeTree(int param_1)
       puVar4 = (undefined4 *)(*(int *)(in_ECX + 0x18) + param_1);
       if (((puVar4[1] != 0) && (*(char *)(puVar4 + 3) != '\x14')) &&
          (*(char *)((int)puVar4 + 0xd) != '\x14')) {
-        for (iVar3 = FUN_00a50040(); iVar3 != 0; iVar3 = *(int *)(iVar3 + 4)) {
+        for (iVar3 = Accessor_GetField4(); iVar3 != 0; iVar3 = *(int *)(iVar3 + 4)) {
           Havok_SerializeTree(uVar1);
         }
       }
       if (*(char *)(puVar4 + 3) == '\x18') {
         uVar2 = uVar1;
-        FUN_00a50050(uVar1);
+        Accessor_GetField8(uVar1);
         Havok_WriteObjectArray(uVar2);
       }
-      uVar2 = FUN_00a4e000(*puVar4);
+      uVar2 = Str_CountChars(*puVar4);
       hkSubStreamWriter::vf03_dup(*puVar4,uVar2);
-      FUN_00a50dd0(*(undefined1 *)(puVar4 + 3));
-      FUN_00a50dd0(*(undefined1 *)((int)puVar4 + 0xd));
-      FUN_00a50dd0(*(undefined2 *)((int)puVar4 + 0xe));
-      FUN_00a50dd0(*(undefined2 *)(puVar4 + 4));
+      Wrap_WriteEndianByte(*(undefined1 *)(puVar4 + 3));
+      Wrap_WriteEndianByte(*(undefined1 *)((int)puVar4 + 0xd));
+      Wrap_WriteEndianByte(*(undefined2 *)((int)puVar4 + 0xe));
+      Wrap_WriteEndianByte(*(undefined2 *)(puVar4 + 4));
       param_1 = param_1 + 0x14;
       local_14 = local_14 + 1;
     } while (local_14 < *(int *)(in_ECX + 0x1c));
@@ -11640,11 +11682,12 @@ void Havok_SerializeTree(int param_1)
 
 
 
-// 00a4c7b0  FUN_00a4c7b0
+// 00a4c7b0  Havok_Crc32SerializeTree
 
-/* AI guess (low): Crc32_StreamWrite - Writes data through CRC32 stream */
+/* AI guess (low): Crc32_StreamWrite - Writes data through CRC32 stream
+   AI name (med): writes serialized tree through CRC32 stream */
 
-void FUN_00a4c7b0(byte param_1)
+void Havok_Crc32SerializeTree(byte param_1)
 
 {
   int in_ECX;
@@ -11660,7 +11703,7 @@ void FUN_00a4c7b0(byte param_1)
       in_ECX = *(int *)(in_ECX + 4);
     }
   }
-  FUN_00a513c0();
+  Class_GetInvertedMask8();
   return;
 }
 
@@ -11776,11 +11819,12 @@ void HashSet_Insert(uint param_1,undefined4 param_2)
 
 
 
-// 00a4cd00  FUN_00a4cd00
+// 00a4cd00  Hash_ProbeSlotIndex
 
-/* AI guess (low): Unk_Leaf_00a4cd00 - Small leaf, no callees or strings */
+/* AI guess (low): Unk_Leaf_00a4cd00 - Small leaf, no callees or strings
+   AI name (med): golden-ratio hash probe for slot index */
 
-uint FUN_00a4cd00(uint param_1)
+uint Hash_ProbeSlotIndex(uint param_1)
 
 {
   uint uVar1;
@@ -11926,7 +11970,7 @@ void HashTable_InsertKey64(uint param_1,uint param_2,undefined4 param_3,undefine
   int iVar4;
   
   if (in_ECX[2] < in_ECX[1] * 2) {
-    FUN_00a4dad0(in_ECX[2] * 2 + 2);
+    Hash_ResizeAndReinsert(in_ECX[2] * 2 + 2);
   }
   uVar1 = in_ECX[2];
   uVar3 = __allmul(param_1 >> 4 | param_2 << 0x1c,param_2 >> 4,0x9e3779b1,0);
@@ -12119,7 +12163,8 @@ void HashTable_EraseSlot(uint param_1)
 
 // 00a4d300  FUN_00a4d300
 
-/* AI guess (low): Unk_Leaf_00a4d300 - Leaf routine, no callees or strings */
+/* AI guess (low): Unk_Leaf_00a4d300 - Leaf routine, no callees or strings
+   AI guess (low): Hash_RebuildWithRehash - rehashes entries into table using golden-ratio hash */
 
 void FUN_00a4d300(undefined1 *param_1)
 
@@ -12280,11 +12325,12 @@ void Array_ReallocWithTls(undefined4 *param_1)
 
 
 
-// 00a4da60  FUN_00a4da60
+// 00a4da60  Pool_FreeTlsBlockIfValid
 
-/* AI guess (low): Alloc_FreeTlsBlockIfValid - reads TLS value and frees block when flag clear */
+/* AI guess (low): Alloc_FreeTlsBlockIfValid - reads TLS value and frees block when flag clear
+   AI name (med): reads TLS value and frees block when flag clear */
 
-void FUN_00a4da60(void)
+void Pool_FreeTlsBlockIfValid(void)
 
 {
   int iVar1;
@@ -12302,11 +12348,12 @@ void FUN_00a4da60(void)
 
 
 
-// 00a4dad0  FUN_00a4dad0
+// 00a4dad0  Hash_ResizeAndReinsert
 
-/* AI guess (low): Obj_ClearTlsStorage - Clears thread-local storage fields */
+/* AI guess (low): Obj_ClearTlsStorage - Clears thread-local storage fields
+   AI name (med): reallocates hash table and reinserts 64-bit keys */
 
-void FUN_00a4dad0(undefined4 *param_1)
+void Hash_ResizeAndReinsert(undefined4 *param_1)
 
 {
   uint uVar1;
@@ -12605,11 +12652,12 @@ void Havok::hk_00a4dfe0(undefined4 param_1,undefined4 param_2,int param_3)
 
 
 
-// 00a4e000  FUN_00a4e000
+// 00a4e000  Str_CountChars
 
-/* AI guess (low): Str_ParseHelper - Char string helper, no clear purpose */
+/* AI guess (low): Str_ParseHelper - Char string helper, no clear purpose
+   AI name (high): counts characters up to null terminator */
 
-int FUN_00a4e000(char *param_1)
+int Str_CountChars(char *param_1)
 
 {
   char *pcVar1;
@@ -12640,11 +12688,12 @@ int FUN_00a4e000(char *param_1)
 // 00a4e110  MSVCR80.DLL::memset
 // (thunk/external - skipped)
 
-// 00a4e2c0  FUN_00a4e2c0
+// 00a4e2c0  Str_MatchPrefixAt
 
-/* AI guess (low): Str_CopyWithLimit - Char string copy helper */
+/* AI guess (low): Str_CopyWithLimit - Char string copy helper
+   AI name (med): compares string against buffer prefix, sets result byte */
 
-void FUN_00a4e2c0(undefined1 *param_1,char *param_2)
+void Str_MatchPrefixAt(undefined1 *param_1,char *param_2)
 
 {
   char cVar1;
@@ -12679,11 +12728,12 @@ LAB_00a4e2e4:
 
 
 
-// 00a4e320  FUN_00a4e320
+// 00a4e320  Str_DuplicateToTls
 
-/* AI guess (low): Tls_CopyBuffer - TLS lookup and buffer copy helper */
+/* AI guess (low): Tls_CopyBuffer - TLS lookup and buffer copy helper
+   AI name (med): copies string into thread-local pool allocation */
 
-void FUN_00a4e320(char *param_1)
+void Str_DuplicateToTls(char *param_1)
 
 {
   char cVar1;
@@ -12773,11 +12823,12 @@ void Tls_AllocHeader(int param_1)
 
 
 
-// 00a4e530  FUN_00a4e530
+// 00a4e530  Str_FormatPrintfTls
 
-/* AI guess (low): Unk_Tls_00a4e530 - TlsGetValue with slot helpers, large body */
+/* AI guess (low): Unk_Tls_00a4e530 - TlsGetValue with slot helpers, large body
+   AI name (med): vsnprintf loop with growing thread-local buffer */
 
-void FUN_00a4e530(int *param_1,char *param_2,char param_3)
+void Str_FormatPrintfTls(int *param_1,char *param_2,char param_3)
 
 {
   int iVar1;
@@ -13061,11 +13112,12 @@ void Str_ToLowerInPlace(int *param_1)
 
 
 
-// 00a4eab0  FUN_00a4eab0
+// 00a4eab0  Str_ReplaceCharInTls
 
-/* AI guess (low): Wrap_ForwardA4e400 - Single forwarding call to helper */
+/* AI guess (low): Wrap_ForwardA4e400 - Single forwarding call to helper
+   AI name (med): copies string to TLS buffer, replaces matching chars */
 
-void FUN_00a4eab0(int *param_1,char param_2,undefined1 param_3,int param_4)
+void Str_ReplaceCharInTls(int *param_1,char param_2,undefined1 param_3,int param_4)
 
 {
   int iVar1;
@@ -14506,11 +14558,12 @@ void hkSocket::vf00(byte param_1)
 
 
 
-// 00a50040  FUN_00a50040
+// 00a50040  Accessor_GetField4
 
-/* AI guess (low): Class_GetField4 - returns dword at offset 0x04 */
+/* AI guess (low): Class_GetField4 - returns dword at offset 0x04
+   AI name (med): returns dword at offset 0x04 */
 
-undefined4 FUN_00a50040(void)
+undefined4 Accessor_GetField4(void)
 
 {
   int in_ECX;
@@ -14520,11 +14573,12 @@ undefined4 FUN_00a50040(void)
 
 
 
-// 00a50050  FUN_00a50050
+// 00a50050  Accessor_GetField8
 
-/* AI guess (low): Getter_Field8 - returns dword at offset 0x8 */
+/* AI guess (low): Getter_Field8 - returns dword at offset 0x8
+   AI name (med): returns dword at offset 0x08 */
 
-undefined4 FUN_00a50050(void)
+undefined4 Accessor_GetField8(void)
 
 {
   int in_ECX;
@@ -14534,11 +14588,12 @@ undefined4 FUN_00a50050(void)
 
 
 
-// 00a50060  FUN_00a50060
+// 00a50060  Accessor_GetShortField0E
 
-/* AI guess (low): GetShortField0x0E - returns signed short at offset 0x0E */
+/* AI guess (low): GetShortField0x0E - returns signed short at offset 0x0E
+   AI name (med): returns signed short at offset 0x0E */
 
-int FUN_00a50060(void)
+int Accessor_GetShortField0E(void)
 
 {
   int in_ECX;
@@ -14619,7 +14674,8 @@ int Type_ComputeElementSize(void)
 
 // 00a50140  FUN_00a50140
 
-/* AI guess (low): Unk_ProcessNamed - Helper calls and global DAT_00fcad6a */
+/* AI guess (low): Unk_ProcessNamed - Helper calls and global DAT_00fcad6a
+   AI guess (low): Type_ComputeSizeRecursive - helper calls, maps type byte with special cases */
 
 uint FUN_00a50140(void)
 
@@ -14686,7 +14742,8 @@ undefined1 Getter_ByteAt0xD(void)
 
 // 00a502a0  FUN_00a502a0
 
-/* AI guess (low): Type_GetCode - Maps type byte to code with special cases */
+/* AI guess (low): Type_GetCode - Maps type byte to code with special cases
+   AI guess (low): Type_GetCode - maps type byte to code with special cases */
 
 int FUN_00a502a0(void)
 
@@ -14708,11 +14765,12 @@ int FUN_00a502a0(void)
 
 
 
-// 00a502d0  FUN_00a502d0
+// 00a502d0  Read_SignedByWidth
 
-/* AI guess (low): Read_SignedByWidth - reads signed value by byte width */
+/* AI guess (low): Read_SignedByWidth - reads signed value by byte width
+   AI name (med): reads signed value by element byte width */
 
-int FUN_00a502d0(int *param_1)
+int Read_SignedByWidth(int *param_1)
 
 {
   int iVar1;
@@ -14732,11 +14790,12 @@ int FUN_00a502d0(int *param_1)
 
 
 
-// 00a50350  FUN_00a50350
+// 00a50350  Chunk_CopyByMask
 
-/* AI guess (low): Chunk_CopyByMask - copies chunk selected by bitmask from buffer */
+/* AI guess (low): Chunk_CopyByMask - copies chunk selected by bitmask from buffer
+   AI name (med): copies chunk selected by bitmask from buffer */
 
-undefined4 FUN_00a50350(uint param_1,void *param_2)
+undefined4 Chunk_CopyByMask(uint param_1,void *param_2)
 
 {
   char *pcVar1;
@@ -14809,7 +14868,7 @@ int Type_ClassifyName(char *param_1)
     local_8 = &DAT_0195b910;
   }
   else {
-    iVar3 = FUN_00a4e000(param_1);
+    iVar3 = Str_CountChars(param_1);
     iVar5 = Tls_AllocHeader(iVar3);
     local_8 = (undefined *)(iVar5 + 0xc);
     memcpy(local_8,param_1,iVar3 + 1);
@@ -14990,11 +15049,12 @@ undefined4 Havok::hk_00a50cb0(undefined4 param_1)
 
 
 
-// 00a50cd0  FUN_00a50cd0
+// 00a50cd0  Accessor_GetField8B
 
-/* AI guess (low): Accessor_GetField8 - Returns field at offset 8 */
+/* AI guess (low): Accessor_GetField8 - Returns field at offset 8
+   AI name (med): returns field at offset 8, duplicate accessor */
 
-undefined4 FUN_00a50cd0(void)
+undefined4 Accessor_GetField8B(void)
 
 {
   int in_ECX;
@@ -15044,11 +15104,12 @@ void hkBaseObject::ctor_dtor(void)
 
 
 
-// 00a50dd0  FUN_00a50dd0
+// 00a50dd0  Wrap_WriteEndianByte
 
-/* AI guess (low): Wrap_WriteTypedByte - Tiny wrapper writing one byte with type codes */
+/* AI guess (low): Wrap_WriteTypedByte - Tiny wrapper writing one byte with type codes
+   AI name (med): writes one byte through endian-swap copy helper */
 
-void FUN_00a50dd0(undefined1 param_1)
+void Wrap_WriteEndianByte(undefined1 param_1)
 
 {
   Mem_CopyEndianSwapped(&param_1,2,1);
@@ -15147,11 +15208,12 @@ undefined4 Map_LookupLinearPair(int param_1,int *param_2)
 
 
 
-// 00a511c0  FUN_00a511c0
+// 00a511c0  Table_FindNameIgnoreCase
 
-/* AI guess (low): Wrap_Forward_a4deb0 - Forwards to FUN_00a4deb0 */
+/* AI guess (low): Wrap_Forward_a4deb0 - Forwards to FUN_00a4deb0
+   AI name (med): searches name table ignoring case, returns value */
 
-undefined4 FUN_00a511c0(undefined4 param_1,undefined4 *param_2)
+undefined4 Table_FindNameIgnoreCase(undefined4 param_1,undefined4 *param_2)
 
 {
   int iVar1;
@@ -15191,7 +15253,7 @@ void Havok_WriteObjectArray(undefined4 param_1)
   
   hkOArchive::ctor_dtor(param_1,(uint)in_ECX & 0xffffff00);
   uVar1 = *in_ECX;
-  uVar4 = FUN_00a4e000(uVar1);
+  uVar4 = Str_CountChars(uVar1);
   hkSubStreamWriter::vf03_dup(uVar1,uVar4);
   iVar2 = in_ECX[2];
   iVar5 = 0;
@@ -15199,7 +15261,7 @@ void Havok_WriteObjectArray(undefined4 param_1)
     do {
       iVar3 = in_ECX[1];
       uVar1 = *(undefined4 *)(iVar3 + 4 + iVar5 * 8);
-      uVar4 = FUN_00a4e000(uVar1);
+      uVar4 = Str_CountChars(uVar1);
       hkSubStreamWriter::vf03_dup(uVar1,uVar4);
       Stream_WriteByte(*(undefined4 *)(iVar3 + iVar5 * 8));
       iVar5 = iVar5 + 1;
@@ -15223,7 +15285,7 @@ void Crc32_InitAndRun(void)
   
   hkCrc32StreamWriter::ctor_dtor(0);
   Havok_WriteObjectArray(local_c);
-  FUN_00a513c0();
+  Class_GetInvertedMask8();
   return;
 }
 
@@ -15309,11 +15371,12 @@ int hkCrc32StreamWriter::vf03(int param_1,int param_2)
 
 
 
-// 00a513c0  FUN_00a513c0
+// 00a513c0  Class_GetInvertedMask8
 
-/* AI guess (low): Class_GetInvertedMask8 - returns bitwise NOT of field at offset 8 */
+/* AI guess (low): Class_GetInvertedMask8 - returns bitwise NOT of field at offset 8
+   AI name (med): returns bitwise NOT of field at offset 8 */
 
-uint FUN_00a513c0(void)
+uint Class_GetInvertedMask8(void)
 
 {
   int in_ECX;
@@ -17339,7 +17402,7 @@ hkTriangleShape::vf0D
   }
   iVar10 = *(int *)(&DAT_0110f648 + (int)local_70 * 4);
   fVar1 = param_7[3];
-  FUN_00b3c140(param_4,param_7);
+  Vec3_CopyFloats(param_4,param_7);
   Havok::hk_00a53c20((float *)(in_ECX + 0x20));
   iVar11 = (iVar10 + 2) * 0x10;
   iVar12 = iVar11 + in_ECX;
@@ -17709,7 +17772,8 @@ void Quat_MultiplyNormalize(float *param_1,float *param_2,int param_3,int param_
 
 // 00a554b0  FUN_00a554b0
 
-/* AI guess (low): Math_QuatMulAxis - quaternion product with axis table, normalizes result */
+/* AI guess (low): Math_QuatMulAxis - quaternion product with axis table, normalizes result
+   AI guess (low): Quat_MulAxisTable - quaternion product with axis table, normalizes result */
 
 void FUN_00a554b0(float *param_1,float *param_2,int param_3,int param_4,float *param_5)
 

@@ -1,0 +1,97 @@
+address	name	confidence	reason
+00be3b60	Constraint_WriteAngleRow	med	Atan2 angle wrapped to pi range, writes type-3 record
+00be3ff0	Constraint_BuildContactBatch	med	Writes contact batch records from typed constraint data
+00be47d0	Emitter_SubmitFloatRecord	low	Writes record fields then calls submit helper
+00be4870	Constraint_ComputeContactFrame	med	Normalizes body offsets into contact basis vectors
+00be4f80	Constraint_ComputeContactNormals	med	Normalizes body-pair offsets for normals and separation
+00be5760	Emitter_WriteFloatRecord	med	Writes record header, float value and two shorts
+00be57a0	Mesh_ExpandBoundsByScaledVerts	low	Min-updates bounds per vertex using scaled offsets
+00be59d0	Mesh_BuildVertexRecords	med	Builds vertex records from float attribute arrays
+00be5c00	Constraint_BuildLinkRecord	low	Writes type-0x14 record, calls struct copy helper
+00be5eb0	Constraint_EmitEffectiveRow	med	Computes effective mass, emits row via helpers
+00be6010	Unk_Leaf_00be6010	low	Large leaf, body truncated, no named callees
+00bea070	Quat_ComputeTwistAngle	med	Quaternion normalize and blend, Atan2 angle output
+00bea300	Body_BuildPairJacobianBlock	low	Packs body pair transform state into 16-float block
+00bea710	Physics_ComputeJointJacobian	med	Builds joint Jacobian rows from body state
+00beaa60	Mass_DotWeightedSix	med	Six-term inverse-mass weighted dot product
+00beab30	Vec6_WeightedDot	med	Six-term weighted dot product of body vectors
+00beb090	Math_ComputeConstraintError	med	Constraint error term from body state, scaled
+00beb3d0	Constraint_ComputeErrorTermB	med	Constraint error variant with alternate term ordering
+00beb710	Constraint_ComputeRelVelocity	med	Relative velocity term from two bodies with factors
+00beb910	Constraint_ComputeRelVelocityErr	med	Relative velocity error against param_1[7] baseline
+00bebb10	Mat_ResetByMaskFlags	med	Zeros blocks per mask bits, sets identity diagonal
+00bebcd0	Pack_SelectTwoBitValue	med	Selects one of two stored values by 2-bit code
+00bebd30	Class_BuildLargeParamBlock	low	Large local frame, many stored parameters, truncated
+00bec940	Solver_AccumulateRowTerms	med	Accumulates solver row terms over body pairs
+00bed170	Constraint_ComputeEdgeRow	med	Edge constraint term from neighbour vertex data
+00bed3c0	Skel_ComputeBoneDeltas	med	Accumulates per-bone transform deltas via 4x4 multiply
+00bed4d0	Physics_FindMaxPenetration	med	Scans bodies for max penetration axis, 1.05 margin
+00bed6f0	Mesh_BuildTangentFrame	low	Tangent frame from triangle data, body truncated
+00beee20	Matrix_BuildPowerOfTwoCase	low	Power-of-two test then builds scaled matrix, cut off
+00bef4e0	Mat3_MultiplyBlockStore	med	Multiplies 3x3 blocks into 4x4 storage
+00bef750	Math_AccumulateMatrixRows	low	Accumulates weighted matrix rows over bones, truncated
+00befd80	Constraint_ComputeLimitValue	med	Switches on constraint type, clamps limit value
+00bf02c0	Emitter_WriteType9Record	med	Stores scaled floats and writes type-9 record
+00bf0370	Solver_ComputeImpulseScalar	med	Scalar impulse from inverse mass terms
+00bf05c0	Unk_ZeroFields0x0C0x140x1C	low	Zeroes three object fields, no callees
+00bf06c0	Anim_EvaluateBoneTracks	low	Evaluates bone tracks and emits record, body cut
+00bf1ff0	Quat_NormalizeBlendAngle	med	Normalizes two quaternions, blends, computes Atan2 angle
+00bf2260	Math_ComputeLinearError	med	Linear dot-product error term from body pair
+00bf2400	Math_ComputeWeightedErrorSum	med	Weighted sum of fourteen body-pair products
+00bf2520	Physics_ComputeProjectionPair	med	Computes two projection terms from body pair
+00bf2700	Physics_ComputeProjectionTriple	med	Computes three projection terms from body pair
+00bf2c30	Physics_ApplyImpulse	med	Accumulates impulse into two body velocity sets
+00bf2ff0	Physics_ApplyImpulseRowPair	med	Applies impulse rows to two bodies, truncated
+00bf35d0	Solver_UpdateChainRows	low	Iterative chain solve over rows, body truncated
+00bf3cb0	Solver_ComputeRowJacobian	med	Solver row Jacobian terms over body pairs
+00bf5220	Records_ClearByType	med	Clears 0x80-byte records by type byte
+00bf5330	Physics_ApplyCollisionBlend	med	Accumulates collision contact results into body state
+00bf5d30	Physics_StepSolverPass	low	Large per-body solver pass, body truncated
+00bfc200	Img_BlendPixelRows	low	Per-channel pixel row blend, body truncated
+00c02460	Physics_BuildJacobianRow	low	Large Jacobian row from body transforms, truncated
+00c07aa0	Constraint_ApplyContactImpulse	med	Applies positive-side penetration impulse to body pair
+00c07e90	Constraint_ApplyLimitImpulse	med	Two-sided limit impulse applied to body pair
+00c084c0	Physics_ApplyPairImpulse	med	Matrix-weighted impulse applied to two bodies
+00c08d30	Physics_ApplyScalarImpulsePair	med	Applies scalar impulse to two bodies, updates velocities
+00c08fa0	Physics_ApplyClampedContactImpulse	med	Contact impulse with NaN guard and clamp
+00c0a2e0	Physics_ApplyClampedImpulsePair	med	Clamps impulse magnitude then applies to pair
+00c0a580	Physics_ApplyClampedImpulseScalar	med	Clamped scalar impulse applied to two bodies
+00c0a880	Table_LookupByteFlag	med	Returns table entry indexed by byte value
+00c0aae0	Math_ComputeAabbExtents	med	Bounding extents with infinity and NaN checks
+00c0af80	Physics_IntegrateStateList	med	Integrates body state records by type flag
+00c0bd10	Physics_SolveContactPair	med	Contact impulse for body pair with clamp, partial
+00c0c220	Anim_EvaluateChannelSet	low	Large animation evaluation, body truncated
+00c17b40	Constraint_ComputeErrorScaled	med	Constraint error from positions times scale
+00c17e70	Constraint_ComputeSeparationTerm	med	Separation term from two body positions
+00c17fa0	Constraint_ComputeResidualTerm	med	Linear residual combination of two bodies
+00c18080	Math_LargeMatrixKernel	low	Large unrolled matrix kernel, no strings
+00c19c40	Math_LargeTransformKernel	low	Large float transform kernel, no clear API
+00c1ba80	Math_TransformThreeVec3ByMatrix	med	Transforms three vec3 by matrix into output
+00c1bb70	Physics_BuildJointFrame	low	Builds joint frame from two body vectors, large leaf
+00c1c2c0	Physics_ApplyTransformAccumulate	med	Applies body transform to vectors, accumulates results
+00c1c550	Math_ComputeJacobianRow	med	Six-element Jacobian row from two bodies
+00c1ce10	Math_ComputeRelativeDotSum	med	Dot of relative position and weights, returns float
+00c1d630	Sort_BodyPairsByDistance	med	Insertion-style sort of triples by squared distance
+00c1d790	Collide_TestSegmentSphere	med	Segment against sphere test with normal math
+00c1e5e0	Collide_StepStateMachine	med	Switches collision state machine over state ids
+00c1ea40	Solver_ResolveConstraintRows	low	Iterates constraint rows with NaN checks, truncated
+00c1edb0	Math_WeightedDot6	med	Six-term weighted dot product of two vectors
+00c1ee80	Math_WeightedDot12	med	Twelve-term weighted dot product of two bodies
+00c213c0	Obj_NotifyIfFieldsSet	med	Calls notify helper when fields are nonzero
+00c21400	Obj_ReplaceRef0x18	med	Replaces owned reference at 0x18, rebinds to parent
+00c21450	Obj_ReplaceRef0x1C	med	Replaces owned reference at 0x1C, rebinds to parent
+00c215c0	Obj_ReplaceRef0x18Dup	med	Identical to 00c21400, same 0x18 field
+00c21700	Wrap_ClearFourSlots_b41340	med	Forwards four calls to FUN_00b41340 at offsets
+00c21be0	Mat_AccumulateBlockJacobian	med	Accumulates 3x3 block terms into six-float rows
+00c21f20	Mat4x4_CopyAndCompute	low	Copies 16 floats to locals, then matrix math
+00c22700	Mat_AccumulateBlock2x2	med	Same accumulation pattern as 00c21be0
+00c22cbb	Stub_Empty_00c22cbb	high	Empty body, returns immediately
+00e84030	Wrap_EncodeDescriptor1002A	med	Forwards constant arguments to Encode_DescriptorBits
+00e84060	Wrap_EncodeDescriptor1002B	med	Forwards constant arguments to Encode_DescriptorBits
+00e84150	Wrap_EncodeDescriptor1002C	med	Forwards constant arguments to Encode_DescriptorBits
+00e84180	Wrap_EncodeDescriptor1002D	med	Forwards constant arguments to Encode_DescriptorBits
+00e85690	Init_StoreFourHandlers01277bc0	med	Stores four function pointers into globals
+00e96d20	Init_SetHandlerTable	med	Stores four global function pointers, zeroes slots
+00e96df0	Init_SetStaticTablesA	med	Stores four static table pointers, zeroes slots
+00e96ec0	Init_SetStaticTablesB	med	Sets four static table pointers, zeroes slots
+00e9b6a0	Init_ConstructStaticVectorTable	med	Constructs 0x1ff vector table, registers exit hook

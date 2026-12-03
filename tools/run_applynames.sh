@@ -8,5 +8,5 @@ exec /opt/homebrew/Cellar/ghidra/12.2/libexec/support/analyzeHeadless \
   "$PWD/ghidra" Shadowrun \
   -process Shadowrun.exe -noanalysis \
   -scriptPath "$PWD/tools" \
-  -postScript ApplyNames.java "$PWD/naming" \
+  -postScript ApplyNames.java "$PWD/${NAMING_DIR:-naming}" \
   -postScript ExportDecompiled.java "$PWD/src"

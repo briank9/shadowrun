@@ -30,7 +30,7 @@ void Class_InitDefaults(void)
   *(undefined4 *)(in_ECX + 0x24) = 0;
   *(undefined4 *)(in_ECX + 0x30) = DAT_01277b08;
   *(undefined4 *)(in_ECX + 0x34) = DAT_01277b0c;
-  FUN_004e8df0(0xfe);
+  Class_SetHandle(0xfe);
   return;
 }
 
@@ -49,7 +49,7 @@ void Havok::BaseRayCaster::ctor_dtor
   in_ECX[0xd] = 0;
   in_ECX[0x10] = DAT_01277b08;
   in_ECX[0x11] = DAT_01277b0c;
-  FUN_004e8df0(0xfe);
+  Class_SetHandle(0xfe);
   in_ECX[4] = *param_3;
   in_ECX[5] = param_3[1];
   in_ECX[6] = param_3[2];
@@ -177,11 +177,12 @@ float10 Math_SqrtScaledByField_0060baf0(void)
 
 
 
-// 0060bba0  FUN_0060bba0
+// 0060bba0  Accessor_GetFloat70
 
-/* AI guess (low): Obj_GetFloat70 - returns float at +0x70 */
+/* AI guess (low): Obj_GetFloat70 - returns float at +0x70
+   AI name (med): Returns float at offset 0x70 */
 
-float10 FUN_0060bba0(void)
+float10 Accessor_GetFloat70(void)
 
 {
   int in_ECX;
@@ -242,26 +243,28 @@ void Vec3_TransformAndNormalize(float *param_1)
 
 
 
-// 0060bdf0  FUN_0060bdf0
+// 0060bdf0  Wrap_ReleaseMember0xB0
 
-/* AI guess (low): Wrap_ReleaseMember0xB0 - calls FUN_00611d40 on member +0xb0 */
+/* AI guess (low): Wrap_ReleaseMember0xB0 - calls FUN_00611d40 on member +0xb0
+   AI name (med): Calls release helper on member at offset 0xB0 */
 
-void FUN_0060bdf0(void)
+void Wrap_ReleaseMember0xB0(void)
 
 {
   int in_ECX;
   
-  FUN_00611d40(*(undefined4 *)(in_ECX + 0xb0));
+  Check_MatchTypeAndDispatch(*(undefined4 *)(in_ECX + 0xb0));
   return;
 }
 
 
 
-// 0060be00  FUN_0060be00
+// 0060be00  Buf_GetEndPtr
 
-/* AI guess (low): Buf_GetEndPtr - returns base pointer plus byte offset */
+/* AI guess (low): Buf_GetEndPtr - returns base pointer plus byte offset
+   AI name (med): Returns base pointer plus byte offset */
 
-int FUN_0060be00(void)
+int Buf_GetEndPtr(void)
 
 {
   int in_ECX;
@@ -271,11 +274,12 @@ int FUN_0060be00(void)
 
 
 
-// 0060be10  FUN_0060be10
+// 0060be10  Math_SqrtScaledByTable
 
-/* AI guess (low): Math_SqrtScaledByTable - sqrt times table entry */
+/* AI guess (low): Math_SqrtScaledByTable - sqrt times table entry
+   AI name (med): Square root times table entry */
 
-float10 FUN_0060be10(int param_1)
+float10 Math_SqrtScaledByTable(int param_1)
 
 {
   int in_ECX;
@@ -314,11 +318,12 @@ void Vec4_LerpFromTable(int param_1,undefined4 param_2)
 
 
 
-// 0060c190  FUN_0060c190
+// 0060c190  AIMap_SetNodeEntry
 
-/* AI guess (low): AIMap_SetNodeEntry - sets flag and two shorts in table entry */
+/* AI guess (low): AIMap_SetNodeEntry - sets flag and two shorts in table entry
+   AI name (med): Sets flag and two shorts in table entry */
 
-void FUN_0060c190(int param_1,undefined2 param_2,undefined2 param_3)
+void AIMap_SetNodeEntry(int param_1,undefined2 param_2,undefined2 param_3)
 
 {
   int in_ECX;
@@ -370,11 +375,12 @@ void FUN_0060c200(int param_1,undefined4 *param_2,undefined4 *param_3)
 
 
 
-// 0060c280  FUN_0060c280
+// 0060c280  Table_HasEntry
 
-/* AI guess (low): Table_HasEntry - returns nonzero flag from table */
+/* AI guess (low): Table_HasEntry - returns nonzero flag from table
+   AI name (med): Returns nonzero flag from table */
 
-undefined4 FUN_0060c280(int param_1)
+undefined4 Table_HasEntry(int param_1)
 
 {
   int in_ECX;
@@ -417,16 +423,17 @@ void Anim_LerpPoseAndApply(int param_1,undefined4 param_2)
 
 
 
-// 0060c490  FUN_0060c490
+// 0060c490  Table_ReleaseEntry80
 
-/* AI guess (low): Table_ReleaseEntry80 - Calls helper on table entry at stride 0x80 */
+/* AI guess (low): Table_ReleaseEntry80 - Calls helper on table entry at stride 0x80
+   AI name (med): Calls helper on table entry at stride 0x80 */
 
-void FUN_0060c490(int param_1)
+void Table_ReleaseEntry80(int param_1)
 
 {
   int in_ECX;
   
-  FUN_00611d40(*(undefined4 *)(param_1 * 0x80 + 0x60 + *(int *)(in_ECX + 0x10)));
+  Check_MatchTypeAndDispatch(*(undefined4 *)(param_1 * 0x80 + 0x60 + *(int *)(in_ECX + 0x10)));
   return;
 }
 
@@ -603,8 +610,8 @@ float10 Havok::AdeptWorldRayCaster::vf01(int param_1,int param_2)
     local_58[0] = (int *)*piVar10;
     if ((local_58[0] != (int *)0x0) && (!bVar4)) {
       if (((char)piVar10[6] == '\x01') && ((int)(char)piVar10[4] + (int)piVar10 != 0)) {
-        FUN_00aa3940(*(undefined4 *)(*(int *)(*(int *)(DAT_012790c4 + 0x154) + 8) + 0x10),&local_50)
-        ;
+        Thunk_AnimSlerpTransformPose
+                  (*(undefined4 *)(*(int *)(*(int *)(DAT_012790c4 + 0x154) + 8) + 0x10),&local_50);
       }
       else {
         Mat4_Copy(piVar10[2]);
@@ -900,11 +907,12 @@ void Havok::RayCaster::vf00(byte param_1)
 
 
 
-// 0060d130  FUN_0060d130
+// 0060d130  Widget_UpdateFromSource
 
-/* AI guess (low): Widget_UpdateFromSource - Calls helpers then virtual 0x140 notify */
+/* AI guess (low): Widget_UpdateFromSource - Calls helpers then virtual 0x140 notify
+   AI name (med): Calls helpers then virtual notify at 0x140 */
 
-undefined4 FUN_0060d130(undefined4 param_1)
+undefined4 Widget_UpdateFromSource(undefined4 param_1)
 
 {
   int iVar1;
@@ -914,7 +922,7 @@ undefined4 FUN_0060d130(undefined4 param_1)
   piVar2 = *(int **)(in_ECX + 0xb0);
   iVar1 = *piVar2;
   TlsPool_AllocBlock(param_1,iVar1,in_ECX + 0x80,*(int *)(iVar1 + 0xc) == 0x1b);
-  piVar2 = (int *)FUN_00611d40(piVar2);
+  piVar2 = (int *)Check_MatchTypeAndDispatch(piVar2);
   if (piVar2 != (int *)0x0) {
     (**(code **)(*piVar2 + 0x140))(param_1);
   }
@@ -925,7 +933,8 @@ undefined4 FUN_0060d130(undefined4 param_1)
 
 // 0060d2e0  FUN_0060d2e0
 
-/* AI guess (low): Unk_Off0x00_0060d2e0 - Initializes object state fields */
+/* AI guess (low): Unk_Off0x00_0060d2e0 - Initializes object state fields
+   AI guess (low): Obj_InitDefaultState - Initializes object state fields, no callees */
 
 void FUN_0060d2e0(undefined4 *param_1)
 
@@ -1515,11 +1524,12 @@ void Havok::GroupRayCaster::vf00(byte param_1)
 
 
 
-// 0060e0d0  FUN_0060e0d0
+// 0060e0d0  Wrap_TailPoolReleaseNodes
 
-/* AI guess (low): Wrap_IterAdvance - tail-calls FUN_00480d20 */
+/* AI guess (low): Wrap_IterAdvance - tail-calls FUN_00480d20
+   AI name (med): Tail-calls 00480d20 which releases pool nodes */
 
-void FUN_0060e0d0(void)
+void Wrap_TailPoolReleaseNodes(void)
 
 {
   Pool_ReleaseNodes();
@@ -1575,11 +1585,12 @@ void hkBaseObject::ctor_dtor(void)
 
 
 
-// 0060e590  FUN_0060e590
+// 0060e590  Thunk_Sync_ResetEventAndEnter
 
-/* AI guess (low): Thunk_Unk_bbb660 - Forwards to FUN_00bbb660 only */
+/* AI guess (low): Thunk_Unk_bbb660 - Forwards to FUN_00bbb660 only
+   AI name (high): Forwards to 00bbb660 only */
 
-void FUN_0060e590(void)
+void Thunk_Sync_ResetEventAndEnter(void)
 
 {
   Sync_ResetEventAndEnter();
@@ -1588,11 +1599,12 @@ void FUN_0060e590(void)
 
 
 
-// 0060e5b0  FUN_0060e5b0
+// 0060e5b0  Thunk_CriticalSection_ReleaseSignal
 
-/* AI guess (low): Thunk_00bbb6a0 - Forwards call to FUN_00bbb6a0 */
+/* AI guess (low): Thunk_00bbb6a0 - Forwards call to FUN_00bbb6a0
+   AI name (high): Forwards call to 00bbb6a0 only */
 
-void FUN_0060e5b0(void)
+void Thunk_CriticalSection_ReleaseSignal(void)
 
 {
   CriticalSection_ReleaseSignal();
@@ -1805,11 +1817,12 @@ void Havok::AdeptWorldRayCaster::ctor_dtor(int *param_1)
 
 
 
-// 0060eaa0  FUN_0060eaa0
+// 0060eaa0  Obj_LockCallUnlock
 
-/* AI guess (low): Obj_LockCallUnlock - locks, virtual call on member, unlocks, returns flag */
+/* AI guess (low): Obj_LockCallUnlock - locks, virtual call on member, unlocks, returns flag
+   AI name (med): Locks, virtual call on member, unlocks, returns flag */
 
-bool FUN_0060eaa0(int param_1)
+bool Obj_LockCallUnlock(int param_1)
 
 {
   Obj_RegisterChild(*(undefined4 *)(param_1 + 0x118));
@@ -1820,11 +1833,12 @@ bool FUN_0060eaa0(int param_1)
 
 
 
-// 0060ebf0  FUN_0060ebf0
+// 0060ebf0  Tls_FormatAndSend
 
-/* AI guess (low): Tls_FormatAndSend - Reads TLS value then calls send helper */
+/* AI guess (low): Tls_FormatAndSend - Reads TLS value then calls send helper
+   AI name (med): Reads TLS value then calls send helper */
 
-void FUN_0060ebf0(int param_1)
+void Tls_FormatAndSend(int param_1)
 
 {
   TlsGetValue(DAT_0195b754);
@@ -1949,7 +1963,7 @@ void Havok::World::vf01(undefined4 param_1,undefined4 param_2,int param_3)
   uVar1 = DAT_01106d90 ^ (uint)(auStack_f6 + -10);
   ExceptionList = &local_1c;
   iVar3 = param_3;
-  uVar2 = FUN_0048dec0(param_2,DAT_01279f3c);
+  uVar2 = Table_FindIndexBinary(param_2,DAT_01279f3c);
   hk_004f16b0(param_1,uVar2,iVar3);
   if (*(int *)(param_3 + 0xc) < 1) {
     hkWorldCinfo::ctor_dtor(uVar1);
@@ -1972,7 +1986,7 @@ void Havok::World::vf01(undefined4 param_1,undefined4 param_2,int param_3)
     local_14 = (uint)local_14._1_3_ << 8;
     *(undefined4 *)(in_ECX + 0x154) = uVar2;
     Sync_ResetEventAndEnter();
-    FUN_00a6d830(*(undefined4 *)(*(int *)(in_ECX + 0x154) + 0x70));
+    Havok_RegisterAllAgents(*(undefined4 *)(*(int *)(in_ECX + 0x154) + 0x70));
     CriticalSection_ReleaseSignal();
   }
   ExceptionList = local_1c;
@@ -2255,11 +2269,11 @@ Physics_RayCastClosest
       Vec3_TransformAndNormalize(param_7);
     }
     if (param_6 != (undefined4 *)0x0) {
-      uVar2 = FUN_0060bdf0();
+      uVar2 = Wrap_ReleaseMember0xB0();
       *param_6 = uVar2;
     }
     if (param_8 != (undefined4 *)0x0) {
-      FUN_0060be00();
+      Buf_GetEndPtr();
       pcVar3 = (char *)List_ContainsIntValue(&local_119,2);
       if (*pcVar3 == '\0') {
         *param_8 = 0xffffffff;
@@ -2270,7 +2284,7 @@ Physics_RayCastClosest
       }
     }
     if (param_9 != (undefined4 *)0x0) {
-      puVar4 = (undefined4 *)FUN_0060d130(local_118);
+      puVar4 = (undefined4 *)Widget_UpdateFromSource(local_118);
       *param_9 = *puVar4;
     }
   }
@@ -2299,7 +2313,7 @@ void Stream_WriteEntryHeader(int *param_1,uint param_2)
     (**(code **)(*param_1 + 0x1c))(&DAT_01277b08,8);
     return;
   }
-  FUN_0062dfb0(*(int *)(iVar1 + 0x10));
+  Obj_GetValueAt08(*(int *)(iVar1 + 0x10));
   (**(code **)(*param_1 + 0x1c))(auStack_6 + -10,8);
   return;
 }
@@ -2527,7 +2541,7 @@ void gaia::gaiaWorld::vf55(float param_1)
     uVar3 = *(uint *)(iVar2 + 0xa0) & 0xffff;
     piVar6 = (int *)(&DAT_011e8cf0)[uVar3 * 2];
     if (((((&DAT_011e8cf4)[uVar3 * 2] == *(int *)(iVar2 + 0xa0)) && (piVar6 != (int *)0x0)) &&
-        ((char)piVar6[0xf] != '\0')) && (cVar1 = FUN_006283f0(), cVar1 == '\0')) {
+        ((char)piVar6[0xf] != '\0')) && (cVar1 = Obj_CallIfHandleSet(), cVar1 == '\0')) {
       (**(code **)(*piVar6 + 0x44))(iVar2,param_1);
     }
     iVar2 = Cache_FindNextEntry();
@@ -3051,7 +3065,7 @@ void Havok::WorldModel::vf01(undefined4 param_1,undefined4 param_2,undefined4 pa
 {
   undefined4 uVar1;
   
-  uVar1 = FUN_0048dec0(param_2,DAT_01279f40);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_01279f40);
   Adept::WorldModel::vf01(param_1,uVar1,param_3);
   return;
 }
@@ -3303,7 +3317,7 @@ void Havok::Collidable::vf01(undefined4 param_1,undefined4 param_2,int param_3)
   uVar1 = DAT_01106d90 ^ (uint)(local_44 + -0xc);
   ExceptionList = &local_c;
   iVar3 = param_3;
-  uVar2 = FUN_0048dec0(param_2,DAT_01279f44);
+  uVar2 = Table_FindIndexBinary(param_2,DAT_01279f44);
   Adept::Entity::vf01(param_1,uVar2,iVar3);
   if (*(int *)(param_3 + 0xc) < 1) {
     iVar3 = Table_LookupByKeyWord2(uVar1);
@@ -3593,12 +3607,13 @@ void Havok::Collidable::vf55(undefined4 param_1,undefined4 param_2,undefined4 pa
 
 
 
-// 006116b0  FUN_006116b0
+// 006116b0  Pose_QueryAndForward
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-/* AI guess (low): Pose_QueryAndForward - zeroes outputs then calls virtual query */
+/* AI guess (low): Pose_QueryAndForward - zeroes outputs then calls virtual query
+   AI name (med): Zeroes outputs then calls virtual query */
 
-void FUN_006116b0(undefined4 *param_1,undefined4 *param_2)
+void Pose_QueryAndForward(undefined4 *param_1,undefined4 *param_2)
 
 {
   int in_ECX;
@@ -3741,7 +3756,7 @@ void Havok::Collidable::vf4C(uint param_1,int *param_2)
         local_84[10] = *(undefined4 *)(iVar7 + 0x24);
         local_58 = *(undefined4 *)(iVar7 + 0x28);
         local_54 = *(undefined4 *)(iVar7 + 0x2c);
-        FUN_005294e0(iVar7 + 0x18,1,0,2);
+        Matrix_BuildOrthonormalFrame(iVar7 + 0x18,1,0,2);
         (**(code **)(*in_ECX + 0x8c))(local_50,uVar2);
         iVar7 = *param_2;
         puVar3 = (uint *)std::bad_alloc::ctor_dtor(0xe0);
@@ -3751,8 +3766,8 @@ void Havok::Collidable::vf4C(uint param_1,int *param_2)
         }
         else {
           piVar4 = (int *)PixelStorm::OrderFormEffect::ctor_dtor
-                                    (local_94,iVar7 + 0x10 + local_94,3,0,local_84,0,0,FUN_006aad60)
-          ;
+                                    (local_94,iVar7 + 0x10 + local_94,3,0,local_84,0,0,
+                                     Obj_ProcessAndSerialize);
         }
         iVar7 = *piVar4;
         iVar6 = 0;
@@ -3865,11 +3880,12 @@ undefined4 Handle_GetField0x7C(void)
 
 
 
-// 00611d40  FUN_00611d40
+// 00611d40  Check_MatchTypeAndDispatch
 
-/* AI guess (low): Check_MatchTypeAndDispatch - type byte check then helper dispatch */
+/* AI guess (low): Check_MatchTypeAndDispatch - type byte check then helper dispatch
+   AI name (med): Type byte check then table dispatch helpers */
 
-undefined4 FUN_00611d40(int param_1)
+undefined4 Check_MatchTypeAndDispatch(int param_1)
 
 {
   char cVar1;
@@ -3899,11 +3915,12 @@ undefined4 FUN_00611d40(int param_1)
 
 
 
-// 00611dc0  FUN_00611dc0
+// 00611dc0  Check_FatalOnNull_00611dc0
 
-/* AI guess (low): Check_FatalOnNull_00611dc0 - Calls no-return helper on failure */
+/* AI guess (low): Check_FatalOnNull_00611dc0 - Calls no-return helper on failure
+   AI name (med): Calls no-return helper on failure path */
 
-void FUN_00611dc0(void)
+void Check_FatalOnNull_00611dc0(void)
 
 {
   int *in_ECX;
@@ -3921,11 +3938,12 @@ void FUN_00611dc0(void)
 
 
 
-// 00611eb0  FUN_00611eb0
+// 00611eb0  Obj_FreeIfNonNull
 
-/* AI guess (low): Obj_FreeIfNonNull - Frees owned pointer on fail path */
+/* AI guess (low): Obj_FreeIfNonNull - Frees owned pointer on fail path
+   AI name (med): Frees owned pointer on fail path */
 
-void FUN_00611eb0(void)
+void Obj_FreeIfNonNull(void)
 
 {
   int in_ECX;
@@ -4298,8 +4316,8 @@ void Havok::SkeletonGlue::vf02(int *param_1,int param_2)
         do {
           (**(code **)(*param_1 + 0x1c))(*(int *)(in_ECX + 0x34) + iVar2 * 4,4);
           puVar1 = (undefined4 *)
-                   FUN_0062dfb0(*(undefined4 *)
-                                 (*(int *)(*(int *)(in_ECX + 0x2c) + iVar2 * 4) + 0x10));
+                   Obj_GetValueAt08(*(undefined4 *)
+                                     (*(int *)(*(int *)(in_ECX + 0x2c) + iVar2 * 4) + 0x10));
           uStack_20 = *puVar1;
           piStack_1c = (int *)puVar1[1];
           (**(code **)(*param_1 + 0x1c))(&uStack_20,8);
@@ -4563,7 +4581,8 @@ LAB_00612cb8:
   fVar1 = pfVar8[10];
   local_b4 = in_ECX;
   if (iVar9 != 0) {
-    FUN_00aa3940(*(undefined4 *)(*(int *)(*(int *)(DAT_012790c4 + 0x154) + 8) + 0x10),local_50);
+    Thunk_AnimSlerpTransformPose
+              (*(undefined4 *)(*(int *)(*(int *)(DAT_012790c4 + 0x154) + 8) + 0x10),local_50);
     hk_00609ef0(&local_f0,local_50);
     local_a0 = param_1[4];
     fVar1 = *param_1;
@@ -4750,7 +4769,7 @@ void Havok::SkeletonGlue::vf13(undefined4 param_1,int param_2)
         hk_00ab3530(local_30);
         hk_00ab3560(local_20);
         if (*(char *)(in_ECX + 0x20) != '\0') {
-          FUN_00aa47b0(iVar3,1);
+          Sim_StepBodyGuarded(iVar3,1);
         }
         local_58 = local_58 + 1;
       } while (local_58 < *(int *)(in_ECX + 0x24));
@@ -4776,7 +4795,7 @@ void Havok::SkeletonGlue::vf14(undefined4 param_1,undefined4 param_2)
   if (0 < *(int *)(in_ECX + 0x24)) {
     do {
       if (*(char *)(in_ECX + 0x20) != '\0') {
-        FUN_00aa48d0(&param_1,*(undefined4 *)(*(int *)(in_ECX + 0x2c) + iVar2 * 4));
+        Sim_RunGuardedUpdate(&param_1,*(undefined4 *)(*(int *)(in_ECX + 0x2c) + iVar2 * 4));
       }
       hk_00ac18d0(local_8,0);
       iVar2 = iVar2 + 1;
@@ -4974,7 +4993,7 @@ void Havok::hk_00613b00(float *param_1,char param_2,float param_3)
           local_2c = local_6c;
           local_28 = local_68;
           local_24 = local_64;
-          FUN_00b3d6e0(&local_50);
+          Thunk_MatToQuaternion_00b3d6e0(&local_50);
           hk_00b5e910(&local_a0,local_20,local_d8,local_d4);
         }
         iVar8 = iVar8 + 1;
@@ -5119,7 +5138,7 @@ void Havok::SkeletonGlue::ctor_dtor(void)
     Mem_FreeOrRelease(in_ECX[0xb],DAT_011e86d8);
   }
   local_4 = 0xffffffff;
-  FUN_006182c0();
+  Dtor_ReleaseOptionalField();
   ExceptionList = local_c;
   return;
 }
@@ -5310,7 +5329,7 @@ void Havok::SkeletonGlue::vf01(int *param_1,undefined4 param_2,int param_3)
   local_1c = ExceptionList;
   ExceptionList = &local_1c;
   piStack_11c = DAT_01279f48;
-  piStack_11c = (int *)FUN_0048dec0(param_2);
+  piStack_11c = (int *)Table_FindIndexBinary(param_2);
   hk_00618a00(param_1);
   if (*(int *)(param_3 + 0xc) < 1) {
     piStack_11c = &local_f8;
@@ -5564,16 +5583,17 @@ void hkEntityActivationListener::vf00(byte param_1)
 
 
 
-// 00614f80  FUN_00614f80
+// 00614f80  Wrap_CallVirt44AfterInit
 
-/* AI guess (low): Wrap_CallVirt44AfterInit - init helper then virtual call */
+/* AI guess (low): Wrap_CallVirt44AfterInit - init helper then virtual call
+   AI name (med): Init helper then virtual call */
 
-void FUN_00614f80(void)
+void Wrap_CallVirt44AfterInit(void)
 
 {
   int in_ECX;
   
-  FUN_00ac27d0();
+  Obj_RegisterInListIfIdle();
                     /* WARNING: Could not recover jumptable at 0x00614f98. Too many branches */
                     /* WARNING: Treating indirect jump as call */
   (**(code **)(*(int *)(in_ECX + 0xa0) + 0x44))();
@@ -5582,16 +5602,17 @@ void FUN_00614f80(void)
 
 
 
-// 00614fa0  FUN_00614fa0
+// 00614fa0  Wrap_FlushVtbl48
 
-/* AI guess (low): Wrap_Flush_Vtbl48 - flush helper then virtual call slot 0x48 */
+/* AI guess (low): Wrap_Flush_Vtbl48 - flush helper then virtual call slot 0x48
+   AI name (med): Flush helper then virtual call slot 0x48 */
 
-void FUN_00614fa0(void)
+void Wrap_FlushVtbl48(void)
 
 {
   int in_ECX;
   
-  FUN_00ac27d0();
+  Obj_RegisterInListIfIdle();
                     /* WARNING: Could not recover jumptable at 0x00614fb8. Too many branches */
                     /* WARNING: Treating indirect jump as call */
   (**(code **)(*(int *)(in_ECX + 0xa0) + 0x48))();
@@ -5600,16 +5621,17 @@ void FUN_00614fa0(void)
 
 
 
-// 00614fc0  FUN_00614fc0
+// 00614fc0  Class_ForwardVCall4c
 
-/* AI guess (low): Class_ForwardVCall4c - calls unnamed then virtual slot 0x4c */
+/* AI guess (low): Class_ForwardVCall4c - calls unnamed then virtual slot 0x4c
+   AI name (med): Calls helper then virtual slot 0x4c */
 
-void FUN_00614fc0(void)
+void Class_ForwardVCall4c(void)
 
 {
   int in_ECX;
   
-  FUN_00ac27d0();
+  Obj_RegisterInListIfIdle();
                     /* WARNING: Could not recover jumptable at 0x00614fd8. Too many branches */
                     /* WARNING: Treating indirect jump as call */
   (**(code **)(*(int *)(in_ECX + 0xa0) + 0x4c))();
@@ -5620,14 +5642,15 @@ void FUN_00614fc0(void)
 
 // 00614fe0  FUN_00614fe0
 
-/* AI guess (low): Unk_Calls_ac27d0_00614fe0 - Calls helper for object update */
+/* AI guess (low): Unk_Calls_ac27d0_00614fe0 - Calls helper for object update
+   AI guess (low): Obj_UpdateViaHelper - Calls helper for object update, no strings */
 
 void FUN_00614fe0(void)
 
 {
   int in_ECX;
   
-  FUN_00ac27d0();
+  Obj_RegisterInListIfIdle();
                     /* WARNING: Could not recover jumptable at 0x00614ff8. Too many branches */
                     /* WARNING: Treating indirect jump as call */
   (**(code **)(*(int *)(in_ECX + 0xa0) + 0x3c))();
@@ -5636,16 +5659,17 @@ void FUN_00614fe0(void)
 
 
 
-// 00615000  FUN_00615000
+// 00615000  Wrap_ForwardVcall_00615000
 
-/* AI guess (low): Wrap_ForwardVcall_00615000 - calls helper then virtual slot on member */
+/* AI guess (low): Wrap_ForwardVcall_00615000 - calls helper then virtual slot on member
+   AI name (med): Calls helper then virtual slot on member */
 
-void FUN_00615000(void)
+void Wrap_ForwardVcall_00615000(void)
 
 {
   int in_ECX;
   
-  FUN_00ac27d0();
+  Obj_RegisterInListIfIdle();
                     /* WARNING: Could not recover jumptable at 0x00615018. Too many branches */
                     /* WARNING: Treating indirect jump as call */
   (**(code **)(*(int *)(in_ECX + 0xa0) + 0x40))();
@@ -5722,7 +5746,7 @@ void Havok::RigidBodyGlue::vf14(undefined4 param_1,undefined4 param_2)
     List_RemoveEntry(DAT_01279f4c);
     hk_00ac22b0(DAT_01279f50);
   }
-  FUN_00aa48d0(&param_2,uVar1);
+  Sim_RunGuardedUpdate(&param_2,uVar1);
   *(undefined4 *)(in_ECX + 0x28) = 0;
   return;
 }
@@ -5775,11 +5799,11 @@ void Havok::RigidBodyGlue::vf17(undefined4 param_1,undefined4 param_2)
   iVar1 = *(int *)(in_ECX + 0x18);
   Struct_CopyWithZeroTail(local_30,param_1);
   Struct_CopyWithZeroTail(local_20,param_2);
-  FUN_00ac27d0();
+  Obj_RegisterInListIfIdle();
   (**(code **)(*(int *)(iVar1 + 0xa0) + 0x3c))(local_30);
-  FUN_00ac27d0();
+  Obj_RegisterInListIfIdle();
   (**(code **)(*(int *)(iVar1 + 0xa0) + 0x40))(auStack_24);
-  FUN_00ac27d0();
+  Obj_RegisterInListIfIdle();
   return;
 }
 
@@ -5807,9 +5831,9 @@ void Havok::RigidBodyGlue::vf18(undefined4 param_1)
   local_2c = local_1c * *(float *)(iVar1 + 0x184);
   local_28 = local_18 * *(float *)(iVar1 + 0x188);
   local_24 = local_14 * *(float *)(iVar1 + 0x18c);
-  FUN_00ac27d0();
+  Obj_RegisterInListIfIdle();
   (**(code **)(*(int *)(iVar1 + 0xa0) + 0x3c))(&local_30);
-  FUN_00ac27d0();
+  Obj_RegisterInListIfIdle();
   return;
 }
 
@@ -5842,9 +5866,9 @@ void Havok::RigidBodyGlue::vf19(float *param_1,float param_2)
   }
   iVar1 = in_ECX[6];
   Struct_CopyWithZeroTail(auStack_28,local_38 + -2);
-  FUN_00ac27d0();
+  Obj_RegisterInListIfIdle();
   (**(code **)(*(int *)(iVar1 + 0xa0) + 0x3c))(auStack_28);
-  FUN_00ac27d0();
+  Obj_RegisterInListIfIdle();
   return;
 }
 
@@ -5877,9 +5901,9 @@ void Havok::RigidBodyGlue::vf1A(float *param_1,float param_2)
   }
   iVar1 = in_ECX[6];
   Struct_CopyWithZeroTail(auStack_28,local_38 + -2);
-  FUN_00ac27d0();
+  Obj_RegisterInListIfIdle();
   (**(code **)(*(int *)(iVar1 + 0xa0) + 0x40))(auStack_28);
-  FUN_00ac27d0();
+  Obj_RegisterInListIfIdle();
   return;
 }
 
@@ -5925,11 +5949,11 @@ void Havok::RigidBodyGlue::vf21(char param_1)
   
   if (*(short *)(*(int *)(in_ECX + 0x18) + 0x2a) != 1) {
     if (param_1 != '\0') {
-      FUN_00ab2c00(6,1,0);
+      Cmd_SendFlagsOrUpdateMotion(6,1,0);
       *(undefined1 *)(in_ECX + 0x20) = 1;
       return;
     }
-    FUN_00ab2c00(1,1,0);
+    Cmd_SendFlagsOrUpdateMotion(1,1,0);
   }
   *(undefined1 *)(in_ECX + 0x20) = 1;
   return;
@@ -5944,7 +5968,7 @@ void Havok::RigidBodyGlue::vf1F(void)
 {
   int in_ECX;
   
-  FUN_00ab2c00(7,1,0);
+  Cmd_SendFlagsOrUpdateMotion(7,1,0);
   *(undefined1 *)(in_ECX + 0x20) = 1;
   return;
 }
@@ -5980,11 +6004,12 @@ uint Havok::RigidBodyGlue::vf1E(void)
 
 
 
-// 006158b0  FUN_006158b0
+// 006158b0  Class_FreeMemberIfSet
 
-/* AI guess (low): Class_FreeMemberIfSet - Frees member via FUN_00466680 */
+/* AI guess (low): Class_FreeMemberIfSet - Frees member via FUN_00466680
+   AI name (med): Frees member via allocator helper if set */
 
-void FUN_006158b0(void)
+void Class_FreeMemberIfSet(void)
 
 {
   int *in_ECX;
@@ -6073,7 +6098,7 @@ void Havok::RigidBodyGlue::ctor_dtor(void)
                     /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX[0xb],DAT_011e86d8);
   }
-  FUN_006182c0();
+  Dtor_ReleaseOptionalField();
   return;
 }
 
@@ -6113,7 +6138,7 @@ void Havok::RigidBodyGlue::vf11(int param_1,float param_2)
   Struct_CopyWithZeroTail(local_20,&local_4c);
   Vec4_Copy(local_30,local_40);
   hk_00b5e910(local_20,local_30,1.0 / param_2,*(undefined4 *)(in_ECX + 0x18));
-  FUN_00ac27d0();
+  Obj_RegisterInListIfIdle();
   return;
 }
 
@@ -6141,7 +6166,8 @@ void Havok::RigidBodyGlue::vf12(int *param_1)
   float local_60;
   undefined1 local_50 [76];
   
-  FUN_00aa3940(*(undefined4 *)(*(int *)(*(int *)(DAT_012790c4 + 0x154) + 8) + 0x10),local_50);
+  Thunk_AnimSlerpTransformPose
+            (*(undefined4 *)(*(int *)(*(int *)(DAT_012790c4 + 0x154) + 8) + 0x10),local_50);
   hk_00609ef0(&local_80,local_50);
   fVar2 = 1.0 / SQRT(local_7c * local_7c + local_80 * local_80 + local_78 * local_78);
   local_80 = local_80 * fVar2;
@@ -6223,11 +6249,11 @@ void Havok::RigidBodyGlue::vf13(undefined4 param_1,int *param_2)
   Struct_CopyWithZeroTail(auStack_30,uVar2);
   uVar2 = (**(code **)(*param_2 + 0x10c))();
   Struct_CopyWithZeroTail(auStack_20,uVar2);
-  FUN_00ac27d0();
+  Obj_RegisterInListIfIdle();
   (**(code **)(*(int *)(iVar1 + 0xa0) + 0x3c))(auStack_30);
-  FUN_00ac27d0();
+  Obj_RegisterInListIfIdle();
   (**(code **)(*(int *)(iVar1 + 0xa0) + 0x40))(auStack_24);
-  FUN_00aa47b0(iVar1,1);
+  Sim_StepBodyGuarded(iVar1,1);
   if (*(char *)(in_ECX + 0x1e) != '\0') {
     PtrList_InsertIntoFreeSlot(DAT_01279f4c);
     *(undefined2 *)(iVar1 + 0x6a) = 0;
@@ -6257,11 +6283,11 @@ void Havok::RigidBodyGlue::vf15
     hk_00ab35c0(local_50);
     Struct_CopyWithZeroTail(local_70,param_2);
     Struct_CopyWithZeroTail(local_60,param_3);
-    FUN_00ac27d0();
+    Obj_RegisterInListIfIdle();
     (**(code **)(*(int *)(iVar1 + 0xa0) + 0x3c))(local_70);
-    FUN_00ac27d0();
+    Obj_RegisterInListIfIdle();
     (**(code **)(*(int *)(iVar1 + 0xa0) + 0x40))(auStack_64);
-    FUN_00ac27d0();
+    Obj_RegisterInListIfIdle();
   }
   return;
 }
@@ -6300,9 +6326,9 @@ void Havok::RigidBodyGlue::vf1B(undefined4 param_1)
     local_1c = fVar2 * local_1c;
     local_18 = local_18 * fVar2;
     local_14 = local_14 * fVar2;
-    FUN_00ac27d0();
+    Obj_RegisterInListIfIdle();
     (**(code **)(*(int *)(iVar1 + 0xa0) + 0x44))(&local_20);
-    FUN_00ac27d0();
+    Obj_RegisterInListIfIdle();
   }
   return;
 }
@@ -6343,9 +6369,9 @@ void Havok::RigidBodyGlue::vf1D(undefined4 param_1,undefined1 param_2)
     local_2c = fVar2 * local_2c;
     local_28 = local_28 * fVar2;
     local_24 = local_24 * fVar2;
-    FUN_00ac27d0();
+    Obj_RegisterInListIfIdle();
     (**(code **)(*(int *)(iVar1 + 0xa0) + 0x48))(&local_30,local_20);
-    FUN_00ac27d0();
+    Obj_RegisterInListIfIdle();
   }
   return;
 }
@@ -6384,9 +6410,9 @@ void Havok::RigidBodyGlue::vf1C(undefined4 param_1)
     local_1c = fVar2 * local_1c;
     local_18 = local_18 * fVar2;
     local_14 = local_14 * fVar2;
-    FUN_00ac27d0();
+    Obj_RegisterInListIfIdle();
     (**(code **)(*(int *)(iVar1 + 0xa0) + 0x4c))(&local_20);
-    FUN_00ac27d0();
+    Obj_RegisterInListIfIdle();
   }
   return;
 }
@@ -6542,10 +6568,10 @@ LAB_00616643:
 LAB_006166b7:
     *(float *)(local_a8 + 8 + *(int *)(in_ECX + 0x2c)) = fVar16;
     iVar5 = *(int *)(in_ECX + 0x2c);
-    puVar11 = (undefined4 *)FUN_0062e6d0(local_20,uVar15,local_8c);
+    puVar11 = (undefined4 *)Wrap_CallWithValue(local_20,uVar15,local_8c);
     *(undefined4 *)(iVar5 + local_a8 + 0xc) = *puVar11;
     iVar5 = *(int *)(in_ECX + 0x2c);
-    puVar11 = (undefined4 *)FUN_0062e6d0(local_28,local_a0,uVar4);
+    puVar11 = (undefined4 *)Wrap_CallWithValue(local_28,local_a0,uVar4);
     *(undefined4 *)(iVar5 + local_a8 + 0x10) = *puVar11;
     *(uint *)(local_a8 + 0x14 + *(int *)(in_ECX + 0x2c)) = uVar8 & 0x1f;
     *(bool *)(local_a8 + 0x30 + *(int *)(in_ECX + 0x2c)) = local_ae;
@@ -6601,10 +6627,10 @@ LAB_00616897:
   }
   *(float *)(local_a8 + 8 + *(int *)(in_ECX + 0x2c)) = fVar16;
   iVar5 = *(int *)(in_ECX + 0x2c);
-  puVar11 = (undefined4 *)FUN_0062e6d0(local_24,uVar15,local_8c);
+  puVar11 = (undefined4 *)Wrap_CallWithValue(local_24,uVar15,local_8c);
   *(undefined4 *)(iVar5 + local_a8 + 0xc) = *puVar11;
   iVar5 = *(int *)(in_ECX + 0x2c);
-  puVar11 = (undefined4 *)FUN_0062e6d0(local_1c,local_a0,uVar4);
+  puVar11 = (undefined4 *)Wrap_CallWithValue(local_1c,local_a0,uVar4);
   *(undefined4 *)(iVar5 + local_a8 + 0x10) = *puVar11;
   *(uint *)(local_a8 + 0x14 + *(int *)(in_ECX + 0x2c)) = uVar8 & 0x1f;
   *(bool *)(local_a8 + 0x30 + *(int *)(in_ECX + 0x2c)) = local_ae;
@@ -6829,7 +6855,7 @@ void Havok::hk_00616c70(int *param_1,int param_2)
     pppuVar2 = (undefined1 ***)&DAT_01277b08;
   }
   else {
-    piVar1 = (int *)FUN_0062dfb0(*(int *)(param_2 + 0x10));
+    piVar1 = (int *)Obj_GetValueAt08(*(int *)(param_2 + 0x10));
     ppuStack_160 = (undefined1 **)*piVar1;
     uStack_15c = piVar1[1];
     pppuVar2 = &ppuStack_160;
@@ -7046,7 +7072,7 @@ void Havok::RigidBodyGlue::vf00(byte param_1)
                     /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX[0xb],DAT_011e86d8);
   }
-  FUN_006182c0();
+  Dtor_ReleaseOptionalField();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
@@ -7066,7 +7092,7 @@ void Havok::RigidBodyGlue::vf01(int *param_1,uint *param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_01279f54);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_01279f54);
   hk_00618a00(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x20,1);
@@ -7388,11 +7414,12 @@ LAB_00617b13:
 
 
 
-// 00617b40  FUN_00617b40
+// 00617b40  Mem_FreeTaggedBlock
 
-/* AI guess (low): Mem_FreeTaggedBlock - Frees block with tag via TLS allocator, size from header */
+/* AI guess (low): Mem_FreeTaggedBlock - Frees block with tag via TLS allocator, size from header
+   AI name (med): Frees tagged block via TLS allocator, size from header */
 
-void FUN_00617b40(int param_1)
+void Mem_FreeTaggedBlock(int param_1)
 
 {
   TlsGetValue(DAT_0195b754);
@@ -7908,11 +7935,12 @@ void MeshShape::ctor_dtor(void)
 
 
 
-// 006182c0  FUN_006182c0
+// 006182c0  Dtor_ReleaseOptionalField
 
-/* AI guess (low): Dtor_ReleaseOptionalField - Releases optional field then calls base cleanup */
+/* AI guess (low): Dtor_ReleaseOptionalField - Releases optional field then calls base cleanup
+   AI name (med): Releases optional field then calls base cleanup */
 
-void FUN_006182c0(void)
+void Dtor_ReleaseOptionalField(void)
 
 {
   int in_ECX;
@@ -7976,11 +8004,12 @@ void RbTree_FindLeftmostB(int *param_1)
 
 
 
-// 00618400  FUN_00618400
+// 00618400  List_RelinkNodeBeforeSentinelB
 
-/* AI guess (low): List_RelinkNodeBeforeSentinelB - unlinks node and reinserts using ECX sentinel */
+/* AI guess (low): List_RelinkNodeBeforeSentinelB - unlinks node and reinserts using ECX sentinel
+   AI name (med): Unlinks node and reinserts before sentinel */
 
-void FUN_00618400(int *param_1)
+void List_RelinkNodeBeforeSentinelB(int *param_1)
 
 {
   int iVar1;
@@ -8221,11 +8250,12 @@ void List_MoveNode3(int param_1)
 
 
 
-// 00618820  FUN_00618820
+// 00618820  Wrap_TreeIterAdvanceAlt_00618820
 
-/* AI guess (low): Wrap_Unk_618530 - calls one unnamed function */
+/* AI guess (low): Wrap_Unk_618530 - calls one unnamed function
+   AI name (med): Calls one unnamed tree-iterator helper */
 
-void FUN_00618820(void)
+void Wrap_TreeIterAdvanceAlt_00618820(void)
 
 {
   Tree_IterAdvanceAlt();
@@ -8268,11 +8298,12 @@ undefined4 * Tree_LowerBoundKey(uint *param_1)
 
 
 
-// 006188a0  FUN_006188a0
+// 006188a0  Thunk_RbTree_IteratorStepNextB
 
-/* AI guess (low): Thunk_ForwardF - single tail call to FUN_006185d0 */
+/* AI guess (low): Thunk_ForwardF - single tail call to FUN_006185d0
+   AI name (high): Single tail call to 006185d0 */
 
-void FUN_006188a0(void)
+void Thunk_RbTree_IteratorStepNextB(void)
 
 {
   RbTree_IteratorStepNextB();
@@ -8351,8 +8382,8 @@ void Havok::hk_00618a00(int *param_1,undefined4 param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_01279fb4);
-  FUN_0046d8a0(param_1,uVar1,iVar2);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_01279fb4);
+  Stub_NoOp_46d8a0(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x1e,1);
   }
@@ -8368,7 +8399,7 @@ void Havok::hk_00618a50(int *param_1,int param_2)
 {
   int in_ECX;
   
-  FUN_0046df80(param_1,param_2);
+  Serialize_WriteSizeWord(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x1e,1);
   }
@@ -8401,11 +8432,12 @@ void Havok::hk_00618a80(undefined4 param_1,int param_2)
 
 
 
-// 00618ae0  FUN_00618ae0
+// 00618ae0  Obj_ClearSubHandleFlag
 
-/* AI guess (low): Obj_ClearSubHandleFlag - Releases sub-handle when flags set */
+/* AI guess (low): Obj_ClearSubHandleFlag - Releases sub-handle when flags set
+   AI name (med): Releases sub-handle when flags set */
 
-void FUN_00618ae0(void)
+void Obj_ClearSubHandleFlag(void)
 
 {
   undefined4 uVar1;
@@ -8423,11 +8455,12 @@ void FUN_00618ae0(void)
 
 
 
-// 00618b20  FUN_00618b20
+// 00618b20  Obj_ReleaseOptionalHandle
 
-/* AI guess (low): Obj_ReleaseOptionalHandle - if flag set, releases handle via FUN_00bbb720 */
+/* AI guess (low): Obj_ReleaseOptionalHandle - if flag set, releases handle via FUN_00bbb720
+   AI name (med): If flag set, releases handle via 00bbb720 */
 
-void FUN_00618b20(void)
+void Obj_ReleaseOptionalHandle(void)
 
 {
   undefined4 uVar1;
@@ -8483,11 +8516,12 @@ void Node_VisitRecursive(int param_1)
 
 
 
-// 00618c00  FUN_00618c00
+// 00618c00  Wrap_TreeIterAdvanceAlt_00618c00
 
-/* AI guess (low): Wrap_CallUnk618530 - forwards call to one helper */
+/* AI guess (low): Wrap_CallUnk618530 - forwards call to one helper
+   AI name (high): Forwards call to tree-iterator helper */
 
-void FUN_00618c00(void)
+void Wrap_TreeIterAdvanceAlt_00618c00(void)
 
 {
   Tree_IterAdvanceAlt();
@@ -8496,11 +8530,12 @@ void FUN_00618c00(void)
 
 
 
-// 00618c40  FUN_00618c40
+// 00618c40  Thunk_RbTree_IteratorStepNextB_00618c40
 
-/* AI guess (low): Thunk_006185d0 - Forwards call to FUN_006185d0 */
+/* AI guess (low): Thunk_006185d0 - Forwards call to FUN_006185d0
+   AI name (high): Forwards call to 006185d0 */
 
-void FUN_00618c40(void)
+void Thunk_RbTree_IteratorStepNextB_00618c40(void)
 
 {
   RbTree_IteratorStepNextB();
@@ -8528,11 +8563,12 @@ void List_ResetToSentinel(void)
 
 
 
-// 00618d80  FUN_00618d80
+// 00618d80  Wrap_TreeIterAdvanceAlt_00618d80
 
-/* AI guess (low): Wrap_TreeIterAdvance - forwards to 00618530 */
+/* AI guess (low): Wrap_TreeIterAdvance - forwards to 00618530
+   AI name (high): Forwards to tree-iterator helper 00618530 */
 
-void FUN_00618d80(void)
+void Wrap_TreeIterAdvanceAlt_00618d80(void)
 
 {
   Tree_IterAdvanceAlt();
@@ -8652,7 +8688,7 @@ void std::out_of_range::ctor_dtor(undefined4 param_1,int *param_2)
             if (*(char *)(piVar6[2] + 0x20) == '\x01') {
               *(undefined1 *)(*piVar6 + 0x20) = 1;
               *(undefined1 *)(piVar6 + 8) = 0;
-              FUN_00618400(piVar6);
+              List_RelinkNodeBeforeSentinelB(piVar6);
               piVar6 = (int *)piVar4[2];
             }
             *(char *)(piVar6 + 8) = (char)piVar4[8];
@@ -8666,7 +8702,7 @@ void std::out_of_range::ctor_dtor(undefined4 param_1,int *param_2)
           if ((char)piVar6[8] == '\0') {
             *(undefined1 *)(piVar6 + 8) = 1;
             *(undefined1 *)(piVar4 + 8) = 0;
-            FUN_00618400(piVar4);
+            List_RelinkNodeBeforeSentinelB(piVar4);
             piVar6 = (int *)*piVar4;
           }
           if (*(char *)((int)piVar6 + 0x21) == '\0') {
@@ -8680,7 +8716,7 @@ void std::out_of_range::ctor_dtor(undefined4 param_1,int *param_2)
               *(char *)(piVar6 + 8) = (char)piVar4[8];
               *(undefined1 *)(piVar4 + 8) = 1;
               *(undefined1 *)(*piVar6 + 0x20) = 1;
-              FUN_00618400(piVar4);
+              List_RelinkNodeBeforeSentinelB(piVar4);
               break;
             }
 LAB_00618fbe:
@@ -8758,12 +8794,12 @@ void std::bad_alloc::ctor_dtor
 
 
 
-// 00619280  FUN_00619280
+// 00619280  Tree_LockedFindIterator
 
 /* AI guess (low): Tree_LockedFindIterator_00619280 - locks critical section and finds tree iterator
-    */
+   AI name (med): Locks critical section and finds tree iterator */
 
-void FUN_00619280(int param_1,uint *param_2)
+void Tree_LockedFindIterator(int param_1,uint *param_2)
 
 {
   int iVar1;
@@ -8883,7 +8919,7 @@ void std::length_error::ctor_dtor
         }
         *(undefined1 *)(piVar7[1] + 0x20) = 1;
         *(undefined1 *)(*(int *)(piVar7[1] + 4) + 0x20) = 0;
-        FUN_00618400(*(undefined4 *)(piVar7[1] + 4));
+        List_RelinkNodeBeforeSentinelB(*(undefined4 *)(piVar7[1] + 4));
       }
     }
     else {
@@ -8896,7 +8932,7 @@ void std::length_error::ctor_dtor
       }
       else {
         if (piVar7 == (int *)*piVar2) {
-          FUN_00618400(piVar2);
+          List_RelinkNodeBeforeSentinelB(piVar2);
           piVar7 = piVar2;
         }
         *(undefined1 *)(piVar7[1] + 0x20) = 1;
@@ -8957,10 +8993,10 @@ void Ref_ReleaseWithCsAndDelete(undefined4 param_1)
   puStack_8 = &LAB_00e40a78;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  puVar2 = (undefined4 *)FUN_0062dfb0(param_1,DAT_01106d90 ^ (int)register0x00000010 - 0x28U);
+  puVar2 = (undefined4 *)Obj_GetValueAt08(param_1,DAT_01106d90 ^ (int)register0x00000010 - 0x28U);
   local_1c = *puVar2;
   local_18 = puVar2[1];
-  FUN_00619280(DAT_01279fb0,&local_1c);
+  Tree_LockedFindIterator(DAT_01279fb0,&local_1c);
   piVar1 = *(int **)(local_10 + 0x18);
   local_4 = 0;
   if (piVar1[3] == 1) {
@@ -9001,11 +9037,12 @@ void Ref_ReleaseWithCsAndDelete(undefined4 param_1)
 
 
 
-// 00619690  FUN_00619690
+// 00619690  Registry_LookupLocked
 
-/* AI guess (low): Registry_LookupLocked - Locked lookup, out_of_range on miss */
+/* AI guess (low): Registry_LookupLocked - Locked lookup, out_of_range on miss
+   AI name (med): Locked lookup, out_of_range on miss */
 
-void FUN_00619690(int param_1)
+void Registry_LookupLocked(int param_1)
 
 {
   int *piVar1;
@@ -9039,7 +9076,7 @@ void FUN_00619690(int param_1)
       piVar3 = (int *)piVar6[6];
       if (piVar3[3] < 2) {
         if ((piVar3[2] == 0) || (*(int *)(piVar3[2] + 0x34) == param_1)) {
-          FUN_0062dfb0(*piVar3,uVar5);
+          Obj_GetValueAt08(*piVar3,uVar5);
           Node_VisitRecursive(*piVar3);
           piVar6 = (int *)std::out_of_range::ctor_dtor(local_18,piVar6);
           puVar4 = (undefined4 *)*piVar3;
@@ -9390,11 +9427,12 @@ void Tree_InitSentinelCS(void)
 
 
 
-// 00619d70  FUN_00619d70
+// 00619d70  Map_LookupValueOffset18
 
-/* AI guess (low): Map_LookupValueOffset18 - Finds tree node by key pair, returns value offset */
+/* AI guess (low): Map_LookupValueOffset18 - Finds tree node by key pair, returns value offset
+   AI name (med): Finds tree node by key pair, returns value offset */
 
-int FUN_00619d70(uint *param_1)
+int Map_LookupValueOffset18(uint *param_1)
 
 {
   uint *puVar1;
@@ -9499,7 +9537,7 @@ void Obj_LockedStoreToSlot(undefined4 param_1,undefined4 *param_2)
   int in_ECX;
   
   EnterCriticalSection((LPCRITICAL_SECTION)(in_ECX + 0xc));
-  puVar1 = (undefined4 *)FUN_00619d70(param_1);
+  puVar1 = (undefined4 *)Map_LookupValueOffset18(param_1);
   *puVar1 = *param_2;
   LeaveCriticalSection((LPCRITICAL_SECTION)(in_ECX + 0xc));
   return;
@@ -9536,7 +9574,7 @@ void Connect::ParamErrorBase::ctor_dtor(undefined4 param_1,char param_2,char par
   local_10 = DAT_01106d90 ^ (uint)&local_6630;
   uVar3 = DAT_01106d90 ^ (int)register0x00000010 - 0x6640U;
   ExceptionList = &local_c;
-  FUN_00619280(DAT_01279fb0,param_1);
+  Tree_LockedFindIterator(DAT_01279fb0,param_1);
   iVar2 = local_6630;
   iVar6 = 0;
   local_4 = 0;
@@ -9556,7 +9594,7 @@ void Connect::ParamErrorBase::ctor_dtor(undefined4 param_1,char param_2,char par
       local_6630 = DAT_01279fb0;
       lpCriticalSection = (LPCRITICAL_SECTION)(DAT_01279fb0 + 0xc);
       EnterCriticalSection(lpCriticalSection);
-      puVar5 = (undefined4 *)FUN_00619d70(param_1);
+      puVar5 = (undefined4 *)Map_LookupValueOffset18(param_1);
       *puVar5 = piVar4;
       LeaveCriticalSection(lpCriticalSection);
       std::bad_alloc::ctor_dtor(*piVar4);
@@ -9578,7 +9616,7 @@ void Connect::ParamErrorBase::ctor_dtor(undefined4 param_1,char param_2,char par
   }
   else {
     puVar5 = *(undefined4 **)(local_662c + 0x18);
-    FUN_0062dfb0(*puVar5);
+    Obj_GetValueAt08(*puVar5);
     if (param_3 != '\0') {
       piVar4 = puVar5 + 3;
       *piVar4 = *piVar4 + 1;
@@ -9595,11 +9633,12 @@ void Connect::ParamErrorBase::ctor_dtor(undefined4 param_1,char param_2,char par
 // 0061a2f0  Tls_GetCurrentSlot
 // (thunk/external - skipped)
 
-// 0061a320  FUN_0061a320
+// 0061a320  Wrap_AllocZero80
 
-/* AI guess (low): Wrap_ForwardA4d860 - Single forwarding call to helper */
+/* AI guess (low): Wrap_ForwardA4d860 - Single forwarding call to helper
+   AI name (med): Single forwarding call to pool alloc-zero helper */
 
-void FUN_0061a320(void)
+void Wrap_AllocZero80(void)
 
 {
   Pool_AllocZero0x80();
@@ -9709,11 +9748,12 @@ void hkError::vf00(byte param_1)
 
 
 
-// 0061a4e0  FUN_0061a4e0
+// 0061a4e0  TlsBuffer_Free
 
-/* AI guess (low): TlsBuffer_Free - frees TLS-tagged buffer when allocated */
+/* AI guess (low): TlsBuffer_Free - frees TLS-tagged buffer when allocated
+   AI name (med): Frees TLS-tagged buffer when allocated */
 
-void FUN_0061a4e0(void)
+void TlsBuffer_Free(void)
 
 {
   int iVar1;
@@ -10053,7 +10093,7 @@ void Havok::CollidableModel::vf01(int *param_1,uint *param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_01279fb8);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_01279fb8);
   Adept::EntityModel::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     Vec_Resize8Byte(param_1,(int *)(in_ECX + 0x60));
@@ -10093,7 +10133,7 @@ void Havok::HKFootIKData::ctor_dtor(undefined4 param_1)
   undefined4 *in_ECX;
   float10 fVar1;
   
-  FUN_0049bb60(param_1);
+  Class_InitDefaults(param_1);
   in_ECX[0x21] = 0x3f400000;
   in_ECX[0x11] = 0x3e4ccccd;
   in_ECX[0x20] = 0x3f7d70a4;
@@ -10197,7 +10237,7 @@ void Havok::HKFootIKData::vf01(int *param_1,undefined4 param_2,int param_3)
   int iVar3;
   
   iVar3 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_01279fbc);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_01279fbc);
   Resource_LoadStreamPos(param_1,uVar1,iVar3);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x40,1);
@@ -10231,7 +10271,7 @@ void Havok::HKFootIKData::vf02(int *param_1,int param_2)
 {
   int in_ECX;
   
-  thunk_FUN_0046df80(param_1,param_2);
+  Serialize_WriteSizeWord(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x40,1);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x80,4);
@@ -10556,7 +10596,8 @@ void Quat_NormalizeHemisphere(float *param_1)
 
 // 0061c580  FUN_0061c580
 
-/* AI guess (low): Unk_RecurseChildren - Recursive node walker */
+/* AI guess (low): Unk_RecurseChildren - Recursive node walker
+   AI guess (low): Node_RecurseChildren - Recursive node walker, no callees named */
 
 void FUN_0061c580(undefined4 *param_1)
 
@@ -10722,11 +10763,12 @@ void hkStreamWriter::vf00(byte param_1)
 
 
 
-// 0061cc80  FUN_0061cc80
+// 0061cc80  Wrap_BufferReallocWithCopy
 
-/* AI guess (low): Wrap_Forward_a4dbe0 - Forwards to FUN_00a4dbe0 */
+/* AI guess (low): Wrap_Forward_a4dbe0 - Forwards to FUN_00a4dbe0
+   AI name (med): Forwards to buffer realloc-with-copy helper */
 
-void FUN_0061cc80(void)
+void Wrap_BufferReallocWithCopy(void)
 
 {
   int iVar1;
@@ -11212,11 +11254,12 @@ void Havok::hk_0061deb0(void)
 
 
 
-// 0061df40  FUN_0061df40
+// 0061df40  State_SetKeyedFlag
 
-/* AI guess (low): State_SetKeyedFlag - Computes packed key, sets state if changed */
+/* AI guess (low): State_SetKeyedFlag - Computes packed key, sets state if changed
+   AI name (med): Computes packed key, sets state if changed */
 
-void FUN_0061df40(int param_1,int param_2)
+void State_SetKeyedFlag(int param_1,int param_2)
 
 {
   int in_ECX;
@@ -11227,7 +11270,7 @@ void FUN_0061df40(int param_1,int param_2)
           *(uint *)(*(int *)(in_ECX + 0xfc) + param_2 * 4)) << 5 | *(uint *)(in_ECX + 0x110);
   if (((*(char *)(param_1 + 0xa8) == '\x06') || (*(short *)(param_1 + 0x2a) != 4)) ||
      (*(uint *)(param_1 + 0x2c) != uVar1)) {
-    FUN_00ab2c00(1,1,0);
+    Cmd_SendFlagsOrUpdateMotion(1,1,0);
     *(undefined2 *)(param_1 + 0x2a) = 4;
     *(uint *)(param_1 + 0x2c) = uVar1;
     if (*(int *)(param_1 + 8) != 0) {
@@ -11241,7 +11284,8 @@ void FUN_0061df40(int param_1,int param_2)
 
 // 0061e020  FUN_0061e020
 
-/* AI guess (low): Unk_Calls_ab2c00_0061e020 - Updates object from two helper calls */
+/* AI guess (low): Unk_Calls_ab2c00_0061e020 - Updates object from two helper calls
+   AI guess (low): Obj_UpdateFromPhysicsFilter - Updates object from two helper calls */
 
 void FUN_0061e020(int param_1)
 
@@ -11252,7 +11296,7 @@ void FUN_0061e020(int param_1)
   uVar1 = (uint)*(ushort *)(*(int *)(in_ECX + 0xd8) + 0x10) << 0x10 | *(uint *)(in_ECX + 0x10c);
   if (((*(char *)(param_1 + 0xa8) != '\x06') || (*(short *)(param_1 + 0x2a) != 2)) ||
      (*(uint *)(param_1 + 0x2c) != uVar1)) {
-    FUN_00ab2c00(6,1,0);
+    Cmd_SendFlagsOrUpdateMotion(6,1,0);
     *(undefined2 *)(param_1 + 0x2a) = 2;
     *(uint *)(param_1 + 0x2c) = uVar1;
     if (*(int *)(param_1 + 8) != 0) {
@@ -11279,7 +11323,8 @@ void Havok::hk_0061e080(float *param_1,int param_2)
   float local_18;
   float local_14;
   
-  FUN_00aa3940(*(undefined4 *)(*(int *)(*(int *)(DAT_012790c4 + 0x154) + 8) + 0x10),local_50);
+  Thunk_AnimSlerpTransformPose
+            (*(undefined4 *)(*(int *)(*(int *)(DAT_012790c4 + 0x154) + 8) + 0x10),local_50);
   fVar1 = *(float *)(in_ECX + 0x44);
   fVar2 = *(float *)(in_ECX + 0x48);
   fVar3 = *(float *)(in_ECX + 0x4c);
@@ -11736,7 +11781,8 @@ void Havok::hk_0061f1d0(float *param_1,float *param_2,float param_3,int param_4)
   float local_18;
   float local_14;
   
-  FUN_00aa3940(*(undefined4 *)(*(int *)(*(int *)(param_4 + 8) + 8) + 0x10),&local_50);
+  Thunk_AnimSlerpTransformPose
+            (*(undefined4 *)(*(int *)(*(int *)(param_4 + 8) + 8) + 0x10),&local_50);
   fVar6 = *(float *)(param_4 + 0x134);
   fVar1 = *(float *)(param_4 + 0x130);
   fVar2 = *(float *)(param_4 + 0x138);
@@ -11765,9 +11811,9 @@ void Havok::hk_0061f1d0(float *param_1,float *param_2,float param_3,int param_4)
   fStack_7c = ((param_1[1] + fVar1 + fVar1) - local_8c) * param_3;
   fStack_78 = ((param_1[2] + fVar2 + fVar2) - local_88) * param_3;
   fStack_74 = ((param_1[3] + fVar6 + fVar6) - local_84) * param_3;
-  FUN_00ac27d0();
+  Obj_RegisterInListIfIdle();
   (**(code **)(*(int *)(param_4 + 0xa0) + 0x3c))(&local_80);
-  FUN_00b3d6e0(auStack_54);
+  Thunk_MatToQuaternion_00b3d6e0(auStack_54);
   fVar6 = param_2[3];
   local_8c = (param_2[1] * fStack_64 - local_60 * *param_2) - fStack_5c * fVar6;
   local_94 = fStack_58 * *param_2 +
@@ -11802,7 +11848,7 @@ void Havok::hk_0061f1d0(float *param_1,float *param_2,float param_3,int param_4)
     local_a0 = 0.0;
     fStack_a4 = 0.0;
   }
-  FUN_00ac27d0();
+  Obj_RegisterInListIfIdle();
   (**(code **)(*(int *)(param_4 + 0xa0) + 0x40))(&fStack_a4);
   return;
 }
@@ -11854,9 +11900,9 @@ void Havok::hk_0061fa40(undefined4 param_1,float param_2)
         local_38 = fVar1 * local_38;
         local_34 = fVar1 * local_34;
       }
-      FUN_00ac27d0();
+      Obj_RegisterInListIfIdle();
       (**(code **)(*(int *)(iVar2 + 0xa0) + 0x3c))(&local_40);
-      FUN_00ac27d0();
+      Obj_RegisterInListIfIdle();
     }
     iVar3 = iVar3 + 1;
   } while (iVar3 < 4);
@@ -11894,9 +11940,9 @@ void Havok::hk_0061fc80(undefined4 param_1)
       local_2c = local_2c * fVar1;
       local_28 = fVar1 * local_28;
       local_24 = local_24 * fVar1;
-      FUN_00ac27d0();
+      Obj_RegisterInListIfIdle();
       (**(code **)(*(int *)(iVar2 + 0xa0) + 0x44))(&local_30);
-      FUN_00ac27d0();
+      Obj_RegisterInListIfIdle();
     }
     iVar3 = iVar3 + 1;
   } while (iVar3 < 4);
@@ -11941,9 +11987,9 @@ void Havok::hk_0061fd90(undefined4 param_1,undefined1 param_2,undefined4 param_3
     if (local_30[iVar3] != -1) {
       iVar2 = *(int *)(*(int *)(*(int *)(in_ECX + 0x1c) + 8) + local_30[iVar3] * 4);
       Struct_CopyWithZeroTail(local_20,&param_2);
-      FUN_00ac27d0();
+      Obj_RegisterInListIfIdle();
       (**(code **)(*(int *)(iVar2 + 0xa0) + 0x48))(&local_40,local_20);
-      FUN_00ac27d0();
+      Obj_RegisterInListIfIdle();
     }
     iVar3 = iVar3 + 1;
   } while (iVar3 < 4);
@@ -12086,11 +12132,12 @@ void TlsLog_WriteIfPositive(void)
 
 
 
-// 006205d0  FUN_006205d0
+// 006205d0  Class_TlsFreeBlock30
 
-/* AI guess (low): Class_TlsFreeBlock30 - TlsGetValue then frees block of 0x30 stride */
+/* AI guess (low): Class_TlsFreeBlock30 - TlsGetValue then frees block of 0x30 stride
+   AI name (med): TLS lookup then frees block of 0x30 stride */
 
-void FUN_006205d0(void)
+void Class_TlsFreeBlock30(void)
 
 {
   uint uVar1;
@@ -12218,8 +12265,8 @@ void Havok::RagDoll::vf01(int *param_1,uint *param_2,int param_3)
   uVar1 = DAT_01106d90 ^ (uint)(local_a8 + -0x10);
   ExceptionList = &local_c;
   iVar3 = param_3;
-  uVar2 = FUN_0048dec0(param_2,DAT_01279fc0);
-  FUN_0046d8a0(param_1,uVar2,iVar3);
+  uVar2 = Table_FindIndexBinary(param_2,DAT_01279fc0);
+  Stub_NoOp_46d8a0(param_1,uVar2,iVar3);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(local_a8,4,uVar1);
     hkBinaryPackfileReader::BinaryPackfileData::ctor_dtor();
@@ -12236,19 +12283,19 @@ void Havok::RagDoll::vf01(int *param_1,uint *param_2,int param_3)
     if (*(short *)(iVar3 + 4) != 0) {
       *(short *)(iVar3 + 6) = *(short *)(iVar3 + 6) + 1;
     }
-    uVar2 = FUN_00a4c2c0();
+    uVar2 = Accessor_ReadFirstDword();
     iVar3 = hkPackfileReader::vf04(uVar2);
     *(int *)(in_ECX + 0x14) = iVar3;
     if (iVar3 == 0) {
-      FUN_0048f100(param_3,L"No Havok Root Container in file");
+      Debug_SetByteFormatted(param_3,L"No Havok Root Container in file");
     }
     else {
       uVar4 = 0;
-      uVar2 = FUN_00a4c2c0(0);
+      uVar2 = Accessor_ReadFirstDword(0);
       iVar3 = FUN_00b499f0(uVar2,uVar4);
       *(int *)(in_ECX + 0x1c) = iVar3;
       if (iVar3 == 0) {
-        FUN_0048f100(param_3,L"No Ragdoll in havok file");
+        Debug_SetByteFormatted(param_3,L"No Ragdoll in havok file");
       }
       else {
         if (*(short *)(iVar3 + 4) != 0) {
@@ -13122,11 +13169,12 @@ LAB_0062177e:
 
 
 
-// 006217e0  FUN_006217e0
+// 006217e0  Class_RefreshChildrenState
 
-/* AI guess (low): Class_RefreshChildrenState - refreshes child lists and state flags */
+/* AI guess (low): Class_RefreshChildrenState - refreshes child lists and state flags
+   AI name (med): Refreshes child lists and state flags */
 
-void FUN_006217e0(int param_1)
+void Class_RefreshChildrenState(int param_1)
 
 {
   int iVar1;
@@ -13155,7 +13203,7 @@ void FUN_006217e0(int param_1)
       iVar2 = 0;
       if (0 < *(int *)(*(int *)(iVar1 + 0x20) + 0x10)) {
         do {
-          FUN_0061df40(*(undefined4 *)(*(int *)(iVar1 + 8) + iVar2 * 4),iVar2);
+          State_SetKeyedFlag(*(undefined4 *)(*(int *)(iVar1 + 8) + iVar2 * 4),iVar2);
           iVar1 = *(int *)(in_ECX + 0x1c);
           iVar2 = iVar2 + 1;
         } while (iVar2 < *(int *)(*(int *)(iVar1 + 0x20) + 0x10));
@@ -13270,18 +13318,19 @@ void Havok::hk_00621900(undefined4 param_1)
   local_14 = 0xffffffff;
   std::bad_alloc::ctor_dtor(*(undefined4 *)(in_ECX + 0x98));
   std::bad_alloc::ctor_dtor(*(undefined4 *)(in_ECX + 0x9c));
-  FUN_006217e0(param_1);
+  Class_RefreshChildrenState(param_1);
   ExceptionList = local_1c;
   return;
 }
 
 
 
-// 00621cd0  FUN_00621cd0
+// 00621cd0  Sim_ApplyStateTransition
 
-/* AI guess (low): Sim_ApplyStateTransition - Large state transition with resets and flags */
+/* AI guess (low): Sim_ApplyStateTransition - Large state transition with resets and flags
+   AI name (med): Large state transition with resets and flags */
 
-void FUN_00621cd0(int param_1,int param_2,char param_3)
+void Sim_ApplyStateTransition(int param_1,int param_2,char param_3)
 
 {
   int *piVar1;
@@ -13401,7 +13450,8 @@ LAB_00622117:
     local_7c = *(undefined4 *)(iVar5 + 0xe4);
     local_78 = *(undefined4 *)(iVar5 + 0xe8);
     local_74 = *(undefined4 *)(iVar5 + 0xec);
-    FUN_00aa3940(*(undefined4 *)(*(int *)(*(int *)(DAT_012790c4 + 0x154) + 8) + 0x10));
+    Thunk_AnimSlerpTransformPose
+              (*(undefined4 *)(*(int *)(*(int *)(DAT_012790c4 + 0x154) + 8) + 0x10));
     Vec3_Copy(&local_98);
     local_a4 = *(float *)(iVar3 + 0xe4);
     local_a0 = *(float *)(iVar3 + 0xe8);
@@ -13425,9 +13475,9 @@ LAB_00622117:
             local_c4[2] = 0;
             local_c4[3] = 0;
             local_c4[4] = 0;
-            FUN_00ac27d0();
+            Obj_RegisterInListIfIdle();
             (**(code **)(*(int *)(iVar3 + 0xa0) + 0x3c))();
-            FUN_00ac27d0();
+            Obj_RegisterInListIfIdle();
             (**(code **)(*(int *)(iVar3 + 0xa0) + 0x40))(local_c4);
           }
           iVar5 = iVar5 + 1;
@@ -13458,14 +13508,14 @@ LAB_00622117:
       goto LAB_00622117;
     }
     if (param_2 == 2) {
-      FUN_00b443e0();
+      Thunk_SnapshotState_00b443e0();
     }
   }
   local_14 = 0xffffffff;
   CriticalSection_ReleaseSignal();
 LAB_00622214:
   *(int *)(in_ECX + 0x118) = param_2;
-  FUN_006217e0();
+  Class_RefreshChildrenState();
   ExceptionList = local_1c;
   return;
 }
@@ -13685,7 +13735,7 @@ void Havok::hk_00622520(int param_1)
     }
   }
   *(undefined4 *)(in_ECX + 0x118) = 3;
-  FUN_006217e0(param_1);
+  Class_RefreshChildrenState(param_1);
   if (*(int *)(in_ECX + 0x1c) != 0) {
     FUN_00b433d0(*(undefined4 *)(param_1 + 0x154),1);
   }
@@ -13702,7 +13752,7 @@ void Havok::hk_00622520(int param_1)
   }
   Obj_RegisterChild(*(undefined4 *)(in_ECX + 0x90));
   Obj_RegisterChild(*(undefined4 *)(in_ECX + 0x94));
-  FUN_00621cd0(param_1,uVar1,0,1);
+  Sim_ApplyStateTransition(param_1,uVar1,0,1);
   return;
 }
 
@@ -13825,8 +13875,8 @@ void FUN_006226b0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
     Struct_CopyWithZeroTail(local_c0,param_2);
     Struct_CopyWithZeroTail(local_e0,param_3);
     Obj_CopyState12(iVar6 + 0x90);
-    FUN_004cebd0();
-    FUN_0060a9f0(&local_180,param_1);
+    Mat4_ComposeRotationStep();
+    Xform_InitFromSource(&local_180,param_1);
     iVar10 = *(int *)(*(int *)(in_ECX + 0x2c) + 0x10);
     piVar7 = TlsGetValue(DAT_0195b754);
     local_238 = piVar7[8];
@@ -13875,7 +13925,7 @@ void FUN_006226b0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
         local_100 = local_1fc * pfVar8[7] + local_208 * pfVar8[6] + local_1f0 * pfVar8[8];
         local_f4 = local_1fc * pfVar8[10] + local_208 * pfVar8[9] + local_1f0 * pfVar8[0xb] +
                    local_1e4;
-        FUN_0060a9f0(&local_150,&local_120);
+        Xform_InitFromSource(&local_150,&local_120);
         puVar12[-6] = local_150;
         puVar12[-5] = local_14c;
         puVar12[-4] = local_148;
@@ -13944,20 +13994,20 @@ void FUN_006226b0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
         local_1ac = local_1ac * local_1a4;
         local_1a8 = local_1a8 * local_1a4;
         local_1a4 = local_1a4 * fVar3;
-        FUN_00ab3590(&local_1c0,&local_1b0);
-        FUN_00ac27d0();
+        Thunk_VirtualCall34ThenDispatch(&local_1c0,&local_1b0);
+        Obj_RegisterInListIfIdle();
         (**(code **)(*(int *)(iVar10 + 0xa0) + 0x3c))(local_c0);
-        FUN_00ac27d0();
+        Obj_RegisterInListIfIdle();
         (**(code **)(*(int *)(iVar10 + 0xa0) + 0x40))(auStack_e4);
         local_240 = local_240 + 1;
         pfVar8 = pfVar8 + 0xc;
       } while (local_240 < iVar6);
     }
     uVar2 = *(undefined4 *)(*(int *)(*(int *)(DAT_012790c4 + 0x154) + 8) + 0x10);
-    FUN_00aa3940(uVar2,local_a0);
+    Thunk_AnimSlerpTransformPose(uVar2,local_a0);
     fStack_6c = fStack_6c - 0.2;
     FUN_00aaeae0(local_a0);
-    FUN_00aa3940(uVar2,auStack_60);
+    Thunk_AnimSlerpTransformPose(uVar2,auStack_60);
     fStack_2c = fStack_2c - 0.2;
     FUN_00aaeae0(auStack_60);
     local_14._0_1_ = 1;
@@ -13981,11 +14031,12 @@ void FUN_006226b0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00623570  FUN_00623570
+// 00623570  Scene_UpdateItemsClamp
 
-/* AI guess (low): Scene_UpdateItemsClamp - loops items, clamps values to zero through one */
+/* AI guess (low): Scene_UpdateItemsClamp - loops items, clamps values to zero through one
+   AI name (med): Loops items, clamps values to zero through one */
 
-void FUN_00623570(undefined4 param_1)
+void Scene_UpdateItemsClamp(undefined4 param_1)
 
 {
   int iVar1;
@@ -14014,7 +14065,7 @@ void FUN_00623570(undefined4 param_1)
       uVar3 = (uint)*(ushort *)(*(int *)(in_ECX + 0xd8) + 0x10) << 0x10 | *(uint *)(in_ECX + 0x110);
       if (((*(char *)(iVar1 + 0xa8) == '\x06') || (*(short *)(iVar1 + 0x2a) != 4)) ||
          (*(uint *)(iVar1 + 0x2c) != uVar3)) {
-        FUN_00ab2c00(1,1,0);
+        Cmd_SendFlagsOrUpdateMotion(1,1,0);
         *(undefined2 *)(iVar1 + 0x2a) = 4;
         *(uint *)(iVar1 + 0x2c) = uVar3;
         if (*(int *)(iVar1 + 8) != 0) {
@@ -14067,13 +14118,14 @@ void FUN_00623570(undefined4 param_1)
       uStack_18 = 0;
       local_44 = puStack_30;
       puStack_1c = puStack_30;
-      FUN_00ab2770(&local_44);
+      Thunk_InnerVtbl1CCall(&local_44);
       iVar1 = *(int *)(in_ECX + 0x1c);
       iVar2 = iVar2 + 1;
     } while (iVar2 < *(int *)(*(int *)(iVar1 + 0x20) + 0x10));
   }
-  FUN_00b640a0(*local_44,local_44[1],**(undefined4 **)(*(int *)(in_ECX + 0x1c) + 8),0x3fc00000);
-  FUN_00621cd0(param_1,1,0,1);
+  Sort_IndexArrayScratch
+            (*local_44,local_44[1],**(undefined4 **)(*(int *)(in_ECX + 0x1c) + 8),0x3fc00000);
+  Sim_ApplyStateTransition(param_1,1,0,1);
   return;
 }
 
@@ -14113,7 +14165,7 @@ void std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 param_2)
       uVar7 = (uint)*(ushort *)(*(int *)(in_ECX + 0xd8) + 0x10) << 0x10 | *(uint *)(in_ECX + 0x110);
       if (((*(char *)(iVar8 + 0xa8) == '\x06') || (*(short *)(iVar8 + 0x2a) != 4)) ||
          (*(uint *)(iVar8 + 0x2c) != uVar7)) {
-        FUN_00ab2c00(1,1,0);
+        Cmd_SendFlagsOrUpdateMotion(1,1,0);
         *(undefined2 *)(iVar8 + 0x2a) = 4;
         *(uint *)(iVar8 + 0x2c) = uVar7;
         if (*(int *)(iVar8 + 8) != 0) {
@@ -14127,7 +14179,7 @@ void std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 param_2)
   iVar8 = 0;
   if (0 < *(int *)(iVar6 + 0x18)) {
     do {
-      FUN_00abdb00(2);
+      Obj_SetFlagByteAndChild(2);
       iVar8 = iVar8 + 1;
     } while (iVar8 < *(int *)(iVar6 + 0x18));
   }
@@ -14240,7 +14292,7 @@ void std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 param_2)
   }
   uVar11 = 0;
   *(undefined4 *)(in_ECX + 0x28) = *(undefined4 *)(*(int *)(in_ECX + 0x1c) + 0x20);
-  uVar2 = FUN_00a4c2c0(0);
+  uVar2 = Accessor_ReadFirstDword(0);
   for (iVar6 = FUN_00b499f0(uVar2,uVar11); iVar6 != 0; iVar6 = FUN_00b499f0(uVar2,iVar6)) {
     if (*(int *)(iVar6 + 8) == *(int *)(in_ECX + 0x28)) {
       *(int *)(in_ECX + 0x20) = iVar6;
@@ -14249,13 +14301,13 @@ void std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 param_2)
     else {
       *(int *)(in_ECX + 0x24) = iVar6;
     }
-    uVar2 = FUN_00a4c2c0(iVar6);
+    uVar2 = Accessor_ReadFirstDword(iVar6);
   }
   if (*(int *)(in_ECX + 0x20) == 0) {
-    FUN_0048f100(param_2,L"No Skeleton mappers in file");
+    Debug_SetByteFormatted(param_2,L"No Skeleton mappers in file");
   }
   if (*(int *)(in_ECX + 0x24) == 0) {
-    FUN_0048f100(param_2,L"No Skeleton mappers in file");
+    Debug_SetByteFormatted(param_2,L"No Skeleton mappers in file");
   }
   piVar3 = (int *)Mem_AllocWithTlsHeap(0x2c,DAT_011e86d8);
   if (piVar3 == (int *)0x0) {
@@ -14422,19 +14474,20 @@ void std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 param_2)
   }
   uStack_4 = 0xffffffff;
   *(undefined4 *)(in_ECX + 0x30) = uVar2;
-  FUN_00621cd0(param_1,1,0,1);
+  Sim_ApplyStateTransition(param_1,1,0,1);
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 00623ed0  FUN_00623ed0
+// 00623ed0  Event_PushRecord
 
 /* WARNING: Removing unreachable block (ram,0x00623fc1) */
-/* AI guess (low): Event_PushRecord - builds nine-dword record, calls helper */
+/* AI guess (low): Event_PushRecord - builds nine-dword record, calls helper
+   AI name (med): Builds nine-dword record, calls helper */
 
-void FUN_00623ed0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Event_PushRecord(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -14632,8 +14685,8 @@ void hkClosestCdPointCollector::ctor_dtor(undefined4 param_1,float param_2)
     local_204 = *(int **)(in_ECX + 0x90);
     piVar7 = *(int **)(in_ECX + 0x94);
     uVar2 = *(undefined4 *)(*(int *)(*(int *)(DAT_012790c4 + 0x154) + 8) + 0x10);
-    FUN_00aa3940(uVar2,&local_1d0);
-    FUN_00aa3940(uVar2,&local_c0);
+    Thunk_AnimSlerpTransformPose(uVar2,&local_1d0);
+    Thunk_AnimSlerpTransformPose(uVar2,&local_c0);
     iVar10 = iVar9;
     local_20c = piVar7;
     if (local_8c < local_19c) {
@@ -14672,7 +14725,7 @@ void hkClosestCdPointCollector::ctor_dtor(undefined4 param_1,float param_2)
     local_1e8 = (float)local_198;
     local_1e4 = local_194;
     local_1ec = local_19c - 0.2;
-    FUN_00aaeb40(&local_1f0,0);
+    Obj_SetPoseAndInterpolate(&local_1f0,0);
     (**(code **)(*local_204 + 0x34))(&local_80);
     *(undefined1 *)(in_ECX + 0x60) = 1;
     if ((local_50 != 0) && ((0.6 < fStack_5c || (ABS(local_3c) <= 0.3)))) {
@@ -14683,7 +14736,7 @@ void hkClosestCdPointCollector::ctor_dtor(undefined4 param_1,float param_2)
       uStack_158 = uStack_88;
       uStack_154 = uStack_84;
       fStack_15c = local_8c - 0.2;
-      FUN_00aaeb40(&iStack_160,0);
+      Obj_SetPoseAndInterpolate(&iStack_160,0);
       (**(code **)(*local_20c + 0x34))(&local_110);
       if ((local_e0 != 0) && ((0.6 < fStack_ec || (ABS(local_2c) <= 0.3)))) {
         *(undefined1 *)(in_ECX + 0x60) = 0;
@@ -14719,7 +14772,7 @@ LAB_00624575:
     uStack_58 = 0;
     local_54 = 0.0;
     FUN_0061e1f0(&local_80,**(undefined4 **)(in_ECX + 0xdc));
-    FUN_0060a9f0(&local_c0,&local_80);
+    Xform_InitFromSource(&local_c0,&local_80);
     iVar9 = *(int *)(*(int *)(in_ECX + 0x2c) + 0x10);
     piVar7 = TlsGetValue(DAT_0195b754);
     local_208 = piVar7[8];
@@ -14979,18 +15032,18 @@ void Havok::hk_006253e0(int param_1,undefined8 param_2,float param_3)
     fVar5 = *(float *)(iVar2 + *(int *)(in_ECX + 0xb4) * 4);
     iVar2 = *(int *)(iVar2 + *(int *)(in_ECX + 0xa8) * 4);
     uVar1 = *(undefined4 *)(*(int *)(*(int *)(DAT_012790c4 + 0x154) + 8) + 0x10);
-    FUN_00aa3940(uVar1,local_50);
-    FUN_00aa3940(uVar1,local_90);
+    Thunk_AnimSlerpTransformPose(uVar1,local_50);
+    Thunk_AnimSlerpTransformPose(uVar1,local_90);
     local_1e0 = local_20;
     local_1dc = local_1c;
     local_1d8 = local_18;
     local_1d4 = local_14;
-    FUN_00b3d6e0();
+    Thunk_MatToQuaternion_00b3d6e0();
     local_1d0 = local_60;
     local_1cc = local_5c;
     local_1c8 = local_58;
     local_1c4 = local_54;
-    FUN_00b3d6e0();
+    Thunk_MatToQuaternion_00b3d6e0();
     local_17c = local_1ec - local_1f8;
     local_178 = local_1e8 - local_1f4;
     local_174 = local_1e4 - local_1f0;
@@ -15086,9 +15139,9 @@ void Havok::hk_006253e0(int param_1,undefined8 param_2,float param_3)
         local_200 = local_1f4;
       }
       Struct_CopyWithZeroTail(&local_1b0,&local_204);
-      FUN_00ac27d0();
+      Obj_RegisterInListIfIdle();
       (**(code **)(*(int *)(iVar2 + 0xa0) + 0x3c))();
-      FUN_00ac27d0();
+      Obj_RegisterInListIfIdle();
       (**(code **)(*(int *)((int)local_20c + 0xa0) + 0x3c))(&local_1b4);
       fVar5 = local_20c;
     }
@@ -15429,7 +15482,7 @@ void Havok::RagDoll::vf02(int *param_1,int param_2)
   local_1c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_122 + -0xe);
   ExceptionList = &local_1c;
-  FUN_0046df80(param_1,param_2);
+  Serialize_WriteSizeWord(param_1,param_2);
   iVar4 = 0;
   if (*(int *)(param_2 + 0xc) < 1) {
     local_114 = *(undefined4 *)(in_ECX + 0x118);
@@ -15461,7 +15514,7 @@ void Havok::RagDoll::vf02(int *param_1,int param_2)
       }
     }
     *(undefined4 *)(in_ECX + 0x118) = 3;
-    FUN_006217e0(local_118);
+    Class_RefreshChildrenState(local_118);
     hkBinaryPackfileWriter::ctor_dtor();
     local_14 = 2;
     hkBinaryPackfileWriter::vf03(*(undefined4 *)(in_ECX + 0x14),&DAT_019868dc,0);
@@ -15508,7 +15561,7 @@ void Havok::RagDoll::vf02(int *param_1,int param_2)
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0xc4,4);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 200,4);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0xcc,4);
-    FUN_00621cd0(DAT_012790c4,iVar5,0,1);
+    Sim_ApplyStateTransition(DAT_012790c4,iVar5,0,1);
     uStack_94._0_1_ = 5;
     if ((iVar4 == 0) && (puVar7 != (undefined4 *)0x0)) {
       uVar1 = puVar7[2];
@@ -15869,7 +15922,8 @@ void Havok::hk_00626b60(undefined4 param_1,int param_2,float param_3)
   }
   ExceptionList = &local_1c;
   if (*(char *)(in_ECX + 0x11c) != '\0') {
-    FUN_00621cd0(DAT_012790c4,*(undefined4 *)(in_ECX + 0x120),*(undefined1 *)(in_ECX + 0x124),0);
+    Sim_ApplyStateTransition
+              (DAT_012790c4,*(undefined4 *)(in_ECX + 0x120),*(undefined1 *)(in_ECX + 0x124),0);
     *(undefined1 *)(in_ECX + 0x11c) = 0;
   }
   iVar5 = *(int *)(in_ECX + 0x118);
@@ -15943,7 +15997,7 @@ void Havok::hk_00626b60(undefined4 param_1,int param_2,float param_3)
   local_1dc = (local_200 * fVar11 - fVar14 * local_cc) - fVar13 * local_c8;
   local_1d8 = (fVar11 * local_1f4 - fVar14 * local_1f0) - fVar13 * local_bc;
   local_1d4 = (fVar11 * local_1e8 - fVar14 * local_1e4) - fVar13 * local_1e0;
-  FUN_0060a9f0(&local_100,param_1);
+  Xform_InitFromSource(&local_100,param_1);
   iVar9 = *(int *)(*(int *)(in_ECX + 0x2c) + 0x10);
   piVar3 = TlsGetValue(DAT_0195b754);
   local_228 = (undefined4 *)piVar3[8];
@@ -15977,7 +16031,7 @@ void Havok::hk_00626b60(undefined4 param_1,int param_2,float param_3)
   local_198 = local_19c * local_1ac - local_1a0 * local_1a8;
   local_194 = local_1a4 * local_1a8 - local_1b0 * local_19c;
   local_190 = local_1b0 * local_1a0 - local_1a4 * local_1ac;
-  FUN_0060a9f0(&local_70,&local_1b0);
+  Xform_InitFromSource(&local_70,&local_1b0);
   *local_228 = local_70;
   local_228[1] = local_6c;
   local_228[2] = local_68;
@@ -15994,9 +16048,10 @@ void Havok::hk_00626b60(undefined4 param_1,int param_2,float param_3)
   if (1 < iVar9) {
     puVar10 = local_228 + 0x12;
     do {
-      FUN_0060a9f0(&local_a0,
-                   *(int *)(*(int *)(in_ECX + 0xdc) + local_244 * 4) * 0x30 +
-                   *(int *)(iVar5 + 0x260));
+      Xform_InitFromSource
+                (&local_a0,
+                 *(int *)(*(int *)(in_ECX + 0xdc) + local_244 * 4) * 0x30 + *(int *)(iVar5 + 0x260))
+      ;
       puVar10[-6] = local_a0;
       puVar10[-5] = local_9c;
       puVar10[-4] = local_98;
@@ -16320,7 +16375,7 @@ void Havok::CharacterPhantomGlue::vf16(undefined4 param_1)
 {
   undefined4 uVar1;
   
-  uVar1 = FUN_00b58ff0();
+  uVar1 = Get_PtrOffset10();
   Vec3_Copy(param_1,uVar1);
   return;
 }
@@ -16377,11 +16432,12 @@ void Havok::CharacterPhantomGlue::vf31(void)
 
 
 
-// 006283f0  FUN_006283f0
+// 006283f0  Obj_CallIfHandleSet
 
-/* AI guess (low): Obj_CallIfHandleSet - calls helper only when handle field nonzero */
+/* AI guess (low): Obj_CallIfHandleSet - calls helper only when handle field nonzero
+   AI name (med): Calls helper only when handle field nonzero */
 
-undefined1 FUN_006283f0(void)
+undefined1 Obj_CallIfHandleSet(void)
 
 {
   undefined1 uVar1;
@@ -16396,11 +16452,12 @@ undefined1 FUN_006283f0(void)
 
 
 
-// 00628410  FUN_00628410
+// 00628410  Class_HasPendingSet
 
-/* AI guess (low): Class_HasPendingSet - returns whether field at 0x8c is nonzero */
+/* AI guess (low): Class_HasPendingSet - returns whether field at 0x8c is nonzero
+   AI name (med): Returns whether field at 0x8c is nonzero */
 
-bool FUN_00628410(void)
+bool Class_HasPendingSet(void)
 
 {
   int in_ECX;
@@ -16610,7 +16667,7 @@ void Havok::CharacterPhantomGlue::vf0E(int param_1,undefined4 param_2)
      (*(char *)(in_ECX + 0x1f) != '\0')) {
     Phys_UpdatePhantomFilter((int)*(char *)(iVar1 + 0x20) + iVar1 + 0x10,1);
     if (*(int *)(in_ECX + 0x8c) != 0) {
-      FUN_006217e0(param_1);
+      Class_RefreshChildrenState(param_1);
     }
   }
   return;
@@ -16631,7 +16688,7 @@ void Havok::CharacterPhantomGlue::vf0F(int param_1,undefined4 param_2)
      (*(char *)(in_ECX + 0x1f) != '\0')) {
     Phys_UpdatePhantomFilter((int)*(char *)(iVar1 + 0x20) + iVar1 + 0x10,1);
     if (*(int *)(in_ECX + 0x8c) != 0) {
-      FUN_006217e0(param_1);
+      Class_RefreshChildrenState(param_1);
     }
   }
   return;
@@ -16652,7 +16709,7 @@ void Havok::CharacterPhantomGlue::vf10(int param_1,undefined4 param_2,undefined4
      (*(char *)(in_ECX + 0x1f) != '\0')) {
     Phys_UpdatePhantomFilter((int)*(char *)(iVar1 + 0x20) + iVar1 + 0x10,1);
     if (*(int *)(in_ECX + 0x8c) != 0) {
-      FUN_006217e0(param_1);
+      Class_RefreshChildrenState(param_1);
     }
   }
   return;
@@ -16726,7 +16783,7 @@ void Havok::CharacterPhantomGlue::vf2C(int *param_1,float *param_2)
     param_2[9] = *(float *)(iVar6 + 0xe4);
     param_2[10] = *(float *)(iVar6 + 0xe8);
     param_2[0xb] = *(float *)(iVar6 + 0xec);
-    uVar7 = FUN_00b58fb0();
+    uVar7 = Get_ComputedOffset30();
     Vec3_Copy(&local_3c,uVar7);
     param_2[9] = local_3c;
     param_2[10] = local_38;
@@ -16754,7 +16811,7 @@ void Havok::CharacterPhantomGlue::vf2C(int *param_1,float *param_2)
     Mat3x4_CopyFrom(iVar6 + 0xc0);
     Sync_ResetEventAndEnter();
     local_14 = 0;
-    uVar7 = FUN_00b58fb0();
+    uVar7 = Get_ComputedOffset30();
     hk_0061e080(local_30,uVar7);
     Vec3_Copy(&local_48,local_30);
     param_2[9] = local_48;
@@ -16888,7 +16945,7 @@ void Havok::CharacterPhantomGlue::vf18(undefined4 param_1)
   float local_14;
   
   Struct_CopyWithZeroTail(&local_20,param_1);
-  pfVar1 = (float *)FUN_00b58ff0();
+  pfVar1 = (float *)Get_PtrOffset10();
   local_30 = *pfVar1 * local_20;
   local_2c = local_1c * pfVar1[1];
   local_28 = local_18 * pfVar1[2];
@@ -16929,7 +16986,7 @@ void Havok::CharacterPhantomGlue::vf1B(undefined4 param_1,undefined4 param_2,flo
   local_2c = local_2c * 0.9;
   local_28 = local_28 * 0.9;
   local_24 = local_24 * 0.9;
-  pfVar3 = (float *)FUN_00b58ff0();
+  pfVar3 = (float *)Get_PtrOffset10();
   fVar1 = *(float *)(in_ECX + 0x88);
   local_20 = fVar1 * local_30 + *pfVar3;
   local_1c = local_2c * fVar1 + pfVar3[1];
@@ -16986,7 +17043,7 @@ void Havok::CharacterPhantomGlue::vf1D
   local_2c = local_2c * 0.9;
   local_28 = local_28 * 0.9;
   local_24 = local_24 * 0.9;
-  pfVar3 = (float *)FUN_00b58ff0();
+  pfVar3 = (float *)Get_PtrOffset10();
   fVar1 = *(float *)(in_ECX + 0x88);
   local_20 = fVar1 * local_30 + *pfVar3;
   local_1c = fVar1 * local_2c + pfVar3[1];
@@ -17116,11 +17173,12 @@ void Tls_FreeSized(int param_1)
 
 
 
-// 00629e10  FUN_00629e10
+// 00629e10  Tls_ForwardToHelper
 
-/* AI guess (low): Tls_ForwardToHelper - reads thread-local value, forwards to helper */
+/* AI guess (low): Tls_ForwardToHelper - reads thread-local value, forwards to helper
+   AI name (med): Reads thread-local value, forwards to helper */
 
-void FUN_00629e10(int param_1)
+void Tls_ForwardToHelper(int param_1)
 
 {
   TlsGetValue(DAT_0195b754);
@@ -17144,11 +17202,12 @@ void Buffer_FreeTlsSized(int param_1)
 
 
 
-// 00629eb0  FUN_00629eb0
+// 00629eb0  Tls_LogOrFree
 
-/* AI guess (low): Tls_LogOrFree - gets TLS value then calls helper with count */
+/* AI guess (low): Tls_LogOrFree - gets TLS value then calls helper with count
+   AI name (med): Gets TLS value then calls helper with count */
 
-void FUN_00629eb0(int param_1)
+void Tls_LogOrFree(int param_1)
 
 {
   TlsGetValue(DAT_0195b754);
@@ -17533,7 +17592,7 @@ LAB_0062aa12:
   local_ac = param_1[0x11] - param_1[0x1d];
   local_a8 = param_1[0x12] - param_1[0x1e];
   local_a4 = param_1[0x13] - param_1[0x1f];
-  FUN_00b3c140(&local_40,&local_b0);
+  Vec3_CopyFloats(&local_40,&local_b0);
   fVar7 = param_1[0x14] - local_b0;
   fVar1 = param_1[0x15] - local_ac;
   local_b4 = param_1[0x16] - local_a8;
@@ -18160,7 +18219,8 @@ void Havok::CharacterPhantomGlue::vf27
   piVar1 = (int *)*param_1;
   if (piVar1 != (int *)0x0) {
     if (((char)param_1[6] == '\x01') && ((int)(char)param_1[4] + (int)param_1 != 0)) {
-      FUN_00aa3940(*(undefined4 *)(*(int *)(*(int *)(DAT_012790c4 + 0x154) + 8) + 0x10),&local_50);
+      Thunk_AnimSlerpTransformPose
+                (*(undefined4 *)(*(int *)(*(int *)(DAT_012790c4 + 0x154) + 8) + 0x10),&local_50);
     }
     else {
       Mat4_Copy(param_1[2]);
@@ -18307,7 +18367,7 @@ void Havok::CharacterPhantomGlue::vf14(undefined4 param_1,undefined4 param_2)
   }
   SkeletonGlue::vf14(param_1,param_2);
   Pool_ReleaseNodeByKey(param_2);
-  FUN_00ac1810();
+  Refcount_IncrementIfFlagged();
   Class_RemoveListener(*(undefined4 *)(in_ECX + 0x18));
   Obj_DecrementRefAndRelease();
   if (*(int *)(in_ECX + 0x8c) != 0) {
@@ -18895,12 +18955,12 @@ void Havok::CharacterPhantomGlue::vf01(int *param_1,uint *param_2,int param_3)
   undefined1 uStack_20;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_01279fc4);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_01279fc4);
   SkeletonGlue::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     uVar1 = Physics_CreatePhantomShape(0,param_1,param_3);
     *(undefined4 *)(in_ECX + 0x18) = uVar1;
-    FUN_00ac1810();
+    Refcount_IncrementIfFlagged();
     uVar1 = hk_0062d0b0(*(undefined4 *)(in_ECX + 0x18),param_1,param_3,in_ECX + 0x84);
     *(undefined4 *)(in_ECX + 0x48) = uVar1;
     if (0x1fffff < (*param_2 & 0xfff00000)) {
@@ -19242,11 +19302,12 @@ void std::bad_alloc::ctor_dtor(int param_1)
 
 
 
-// 0062dfb0  FUN_0062dfb0
+// 0062dfb0  Obj_GetValueAt08
 
-/* AI guess (low): Obj_GetValueAt08 - Returns dword at offset 8 */
+/* AI guess (low): Obj_GetValueAt08 - Returns dword at offset 8
+   AI name (med): Returns dword at offset 8 */
 
-undefined4 FUN_0062dfb0(int param_1)
+undefined4 Obj_GetValueAt08(int param_1)
 
 {
   return *(undefined4 *)(param_1 + 8);
@@ -19367,11 +19428,12 @@ void Havok::hk_0062e150(int *param_1,int param_2)
 
 
 
-// 0062e1f0  FUN_0062e1f0
+// 0062e1f0  Node_VisitRecursive
 
-/* AI guess (low): Node_VisitRecursive - recursive traversal over child nodes by type code */
+/* AI guess (low): Node_VisitRecursive - recursive traversal over child nodes by type code
+   AI name (med): Recursive traversal over child nodes by type code */
 
-void FUN_0062e1f0(undefined4 param_1,int param_2,undefined4 param_3)
+void Node_VisitRecursive(undefined4 param_1,int param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -19387,7 +19449,7 @@ void FUN_0062e1f0(undefined4 param_1,int param_2,undefined4 param_3)
       if (0 < iVar1) {
         iVar1 = 0;
         do {
-          FUN_0062e1f0(param_1,*(undefined4 *)(*(int *)(param_2 + 0x18) + iVar1),param_3);
+          Node_VisitRecursive(param_1,*(undefined4 *)(*(int *)(param_2 + 0x18) + iVar1),param_3);
           iVar3 = iVar3 + 1;
           iVar1 = iVar1 + 0x10;
           iVar2 = (**(code **)(*(int *)(param_2 + 0x10) + 4))();
@@ -19441,7 +19503,7 @@ undefined4 * std::bad_alloc::ctor_dtor(int *param_1)
   if ((uint)param_1[5] < (uint)param_1[4]) {
     param_1[5] = param_1[4];
   }
-  uVar2 = FUN_00a4c2c0();
+  uVar2 = Accessor_ReadFirstDword();
   uVar2 = hkPackfileReader::vf04(uVar2);
   iVar3 = (**(code **)(iStack_8c + 0x24))();
   if (*(short *)(iVar3 + 4) != 0) {
@@ -19457,7 +19519,7 @@ undefined4 * std::bad_alloc::ctor_dtor(int *param_1)
   puVar4[1] = iVar3;
   puVar4[3] = 0;
   puVar4[2] = 0;
-  FUN_0062e1f0(param_1,uVar2,unaff_retaddr);
+  Node_VisitRecursive(param_1,uVar2,unaff_retaddr);
   local_c = (void *)0xffffffff;
   hkBaseObject::ctor_dtor();
   ExceptionList = pvStack_14;
@@ -19573,12 +19635,13 @@ undefined4 * TlsPool_AllocBlock(undefined4 *param_1,int *param_2,int param_3,int
 
 
 
-// 0062e6d0  FUN_0062e6d0
+// 0062e6d0  Wrap_CallWithValue
 
 /* AI guess (low): Wrap_CallWithValue_0062e6d0 - Stores argument in local, calls helper, returns
-   first arg */
+   first arg
+   AI name (med): Stores argument in local, calls helper, returns */
 
-undefined4 FUN_0062e6d0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+undefined4 Wrap_CallWithValue(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 local_8;

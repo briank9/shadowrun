@@ -1,0 +1,301 @@
+address	name	confidence	reason
+004993d0	Pair_InitDefault	low	Stores ctor result at +4, zero at +8
+004993f0	List_ClearAndFreeHead	med	Calls list clear helper then frees buffer at +4
+0049a220	Range_AcquireAll_0049a220	low	Loops range calling pool acquire, returns 0 or 1
+0049a580	Ring_CountAcquired	low	Loops ring entries counting successful acquires
+0049ac80	Tree_RotateLeft	med	Tree node pointer relinking with sentinel check
+0049b210	Thunk_TableRef_Release	med	Single tail call to TableRef_ReleaseEntry
+0049b410	Wrap_TreeIterAdvance_49b410	med	Single call wrapper to Tree_IteratorIncrement
+0049b540	Handle_AssignNodeRefChecked	low	Table check then Handle_AssignNodeRef on both paths
+0049b620	Wrap_TreeIterAdvance_49b620	med	Single call wrapper to Tree_IteratorIncrement
+0049b780	Wrap_TreeIterAdvance_49b780	low	Single call wrapper, purpose unclear
+0049b8d0	Wrap_TreeIterAdvance_49b8d0	low	Single call wrapper, purpose unclear
+0049b970	Node_Create3Fields	med	Allocates node and stores three fields
+0049bb60	Class_InitDefaults	med	Zeroes fields then sets two default globals
+0049bbb0	Class_ClearTwoArraysRelease	low	Two array clears then pool slot release
+0049ce70	Cache_FindOrCreatePush	med	Find-or-create cache entry, then push result
+0049d9c0	Tree_SkipToNextMarked	med	Walks links until flagged node found
+0049dc20	Wrap_TreeIterNext_49dc20	med	Single call wrapper to Tree_IterNext
+0049dcc0	Wrap_TreeIterNext_49dcc0	med	Single call wrapper to Tree_IterNext
+0049e7f0	Rng_FillVec3Random	med	Three random floats scaled by constant
+004a0bd0	Motion_UpdateTrackingVec	med	Float vector tracking with threshold and sign logic
+004a1220	Unk_GetField0x24	low	Returns field at offset 0x24
+004a1350	Wrap_VCall18_Arg4_004a1350	low	Virtual slot 0x18 call with constant 4
+004a2830	Wrap_VCall18_Arg4_004a2830	low	Virtual slot 0x18 call with constant 4
+004a2850	Wrap_VCall1C_Arg4_004a2850	low	Virtual slot 0x1c call with constant 4
+004a2870	Wrap_VCall18_Arg1_004a2870	low	Virtual slot 0x18 call with constant 1
+004a2890	Wrap_VCall1C_Arg1_004a2890	low	Virtual slot 0x1c call with constant 1
+004a28b0	Wrap_NodeList_Append	med	Single forwarding call to NodeList_Append
+004a2f90	Wrap_VCall1C_Arg1_004a2f90	low	Virtual slot 0x1c call with constant 1
+004a37d0	Wrap_VCall1C_Arg4_004a37d0	low	Virtual slot 0x1c call with constant 4
+004a37f0	Wrap_VCall18_Arg4_004a37f0	low	Virtual slot 0x18 call with constant 4
+004a3810	Wrap_VCall1C_Arg4_004a3810	low	Virtual slot 0x1c call with constant 4
+004a3830	Obj_SetField8C90	med	Stores two parameters into fields 0x8c and 0x90
+004a3850	Unk_IsField0x24Eq6	low	Returns whether field at 0x24 equals 6
+004a3860	Unk_GetByteA4	low	Returns byte at offset 0xa4
+004a3870	Unk_GetField0x38	low	Returns field at offset 0x38
+004a38c0	Wrap_VCall18_Arg4_004a38c0	low	Virtual slot 0x18 call with constant 4
+004a38e0	Wrap_VCall1C_Arg4_004a38e0	low	Virtual slot 0x1c call with constant 4
+004a3900	Obj_SetBoundsPair	low	Stores two fields at 0x3c and 0x40
+004a3a40	Unk_GetByte0x0D	low	Returns byte at offset 0x0D
+004a3aa0	Unk_GetByte0x0E	low	Returns byte at offset 0x0E
+004a3ee0	Stub_Empty_004a3ee0	med	Empty body, no calls
+004a4010	Obj_SetLinkedNode	med	Stores pointer at 0x40/0x90, derives 0x30 from node
+004a4050	Unk_SetField40And94	low	Stores same value at offsets 0x40 and 0x94
+004a4080	Obj_UpdateByMode	med	Vtable dispatch chosen by mode byte check
+004a4640	Unk_GetField0x44	low	Returns field at offset 0x44
+004a4780	Thunk_VCall18B_004a4780	low	Forwards two args to one helper
+004a47a0	Wrap_Forward_004a47a0	low	Forwards two parameters to FUN_004a38c0
+004a47c0	Wrap_Forward_004a47c0	low	Forwards two parameters to virtual-slot helper
+004a47e0	Wrap_WriteDword_004a47e0	med	Forwards two args to stream dword writer
+004a4800	Wrap_Forward_004a4800	low	Single forwarding call with two args
+004a4820	Wrap_Forward_004a4820	low	Forwards two args to helper
+004a4880	Wrap_Forward_004a4880	low	Thin wrapper forwarding two args
+004a48a0	Wrap_Forward_004a48a0	low	Forwards two args to one call
+004a6dd0	Ctor_ForwardReturnThis	low	Forwards param to helper, returns this pointer
+004a6df0	Wrap_FloatClampToRange	med	Converts double to float, calls clamp helper
+004a8790	Anim_CreateTransitionApply	med	Creates transition, applies dispatch, returns first result
+004a87c0	Anim_CreateTransitionApply_87c0	med	Same body as 004a8790
+004aa6b0	Proximity_PickBestEntry	med	Distance falloff over list, returns best value
+004ab420	Unk_SetField0x24	low	Stores parameter at offset 0x24
+004ab570	Unk_GetField0x18	low	Returns member at offset 0x18
+004ab5b0	Unk_GetField0x04	low	Returns field at offset 4
+004abaf0	Anim_SelectNearestKeyframe	med	Scans keyframe list for best time match
+004ac3d0	Ctor_ZeroPairReturnThis	med	Zeroes two fields, returns this
+004ac8f0	Anim_UpdateTimedState	med	State update with timer comparison
+004ac9b0	Anim_ComputeWrappedFraction	med	Wraps float fraction via virtual calls
+004af700	Wrap_VCall74_NullGuard	low	Null-checked vtable call at slot 0x74
+004af720	Obj_GetNestedField34	med	Returns nested field 0x34 or zero
+004af7d0	Obj_IsActiveOrReady	med	Checks member state and ancestor helper result
+004af800	Class_GetActiveField5C	med	Returns child field 0x34 or own 0x5C
+004af890	Obj_CheckVisibilityState	low	Virtual calls on child objects decide flag
+004b0610	Obj_GetActiveFlagByte	low	Checks state and returns flag byte
+004b1a80	Sched_EnqueueWithTlsSlot	med	TLS slot per thread, sets fields, schedules via vtable
+004b26d0	Class_GetFloatModulo	med	Float fmod of two fields when ordered
+004b4c80	Stub_Empty_004b4c80	med	Empty void body, no calls
+004b4cc0	Struct_Init7Fields	med	Stores parameters into struct fields
+004b5090	Queue_DrainItems	med	Pops ring entries in loop until empty
+004b5140	Range_AcquireAll_004b5140	low	Loops range calling pool acquire, returns 0 or 1
+004b51e0	Queue_ProcessPending	med	Loops pending queue, acquires entries until empty
+004b52b0	Queue_DrainRingBuffer	med	Loops ring buffer with helpers, then clears pointer field
+004b5380	Queue_DrainRingBuffer_004b5380	med	Ring drain variant, interlocked flag ends loop
+004b55d0	Bits_FindLowestSetAndSet	med	64-bit bit scan loop, sets found bit
+004b5cf0	Str_HashBounded512	med	Measures string up to 512 chars, hashes bytes
+004b5d10	Str_HashWideBounded512	med	Wide string up to 512 chars, hashes bytes
+004b6a20	Wrap_TreeIterNext_004b6a20	med	Single forwarding call to Tree_IterNext
+004b6af0	List_RelinkNodeBefore	med	Unlinks node and reinserts it before neighbor
+004b6b70	Wrap_RbTreeIterIncrement	med	Single forwarding call to RbTree_IterIncrement
+004b6d10	Obj_ReleaseRefAt0C	med	Decrements refcount at +0xC and frees at zero
+004b6e30	Wrap_TreeIterNext_004b6e30	med	Single forwarding call to Tree_IterNext
+004b7160	Map_LockedFindHandle	med	Locked map lookup, returns handle unless at end
+004b71d0	Init_AllocPtrSetNegOne	med	Allocates pointer, zeroes count, sets -1
+004b80d0	Obj_CopyRefsFromSources	med	Virtual getters then assigns two refcounted outputs
+004b8580	Stream_WriteOwnerPointer	med	Writes owner pointer through stream interface
+004b8740	Archive_WriteSizedBlock	med	Virtual writes with size from two offsets
+004b89f0	Unk_TableOffset2x	low	Computes table offset from entry times two
+004ba160	Tree_AccumulateWeights	med	Recursive weight accumulation over tree nodes
+004ba8b0	Queue_EnqueueType2	med	Allocates node, sets type 2, pops list head
+004bbad0	Archive_ReadVolumeHeader	med	Sequence of archive reads, computes spacing from count
+004bbde0	Unk_BuildStackTable	low	Large stack-table function, body truncated in view
+004bd440	List_BinarySearchByCallback	med	Binary search over list using callback predicate
+004bdb30	Pool_TransitionStateAndRemove	med	CAS loop on state byte, unlinks and frees node
+004bdc80	Pool_AcquireSlotLocked	med	Spin CAS slot acquire under critical section
+004bdd70	Queue_TryDequeueLocked	med	Locks, walks linked list, probes vtable calls
+004bf3c0	Dtor_ReleaseMemberAndRefs	med	Calls member vtable release then two table releases
+004bf9c0	Ctor_InitFieldsThenCall	med	Zeroes fields, sets defaults, calls Rig_FindAppropriate
+004bfa00	Init_ObjectDefaults	med	Zeroes fields, sets defaults, calls Rig_FindAppropriate
+004bfa50	Skin_BlendVertexTransforms	med	Blends per-vertex transforms between two objects, body cut
+004c0b20	Geom_BuildFromParams	low	Large float geometry routine, no clear strings
+004c1a00	Unk_FloatMath_004c1a00	low	Large float math body, cut off, purpose unclear
+004c3d80	Mesh_CopyVertexBlocks	med	Copies fixed-size vertex blocks between buffers
+004c5c20	Mesh_ProcessTriangleBatch	low	Large float and short geometry loop, truncated body
+004c7060	Wrap_CallWithMember28	med	Forwards to Mesh_ProcessTriangleBatch using member 0x28
+004c7090	Unk_ProcessSkinnedGeometry	low	Large float math, structural only
+004c95c0	Str_ConcatAlloc	med	Allocates buffer and concatenates two strings
+004cac00	Timer_AccumulateAndTrigger	med	Updates accumulator, calls reset past threshold 1.5
+004cadd0	Obj_GetFieldByIndexAC	low	Returns field 0xAC, 0xB0 or 0xB4 by index
+004cc060	Tree_MoveNodeToHead	med	Pointer relinking to reposition tree node
+004cc3a0	Tree_RotateRight	med	Pointer relinking for tree rotation
+004cc420	Wrap_TreeIterNext_004cc420	med	Single forwarding call to Tree_IterNext
+004cc4a0	Wrap_TreeIterDecrement_004cc4a0	med	Single call to Tree_IteratorDecrement_004cc220
+004cc5d0	Wrap_TreeIterNext_004cc5d0	med	Tiny wrapper around Tree_IterNext
+004cc630	Wrap_TreeIterDecrement_004cc630	med	Single call to Tree_IteratorDecrement_004cc220
+004ccbe0	Refs_ScanAndReleaseStale	med	Walks list, decrements counters, throws out_of_range
+004cd660	Connect_SetParamValue	med	Connect param lookup, stores encoded value
+004cd7e0	Connect_SetParamByIndex	med	Resolves param by index, then calls Connect_SetParamValue
+004cd880	Shutdown_ReleaseGlobals	med	Calls two subsystem release routines in sequence
+004cebd0	Mat4_ComposeRotationStep	med	Shuffles 4x4 float matrix with cross terms
+004ceed0	Dtor_FreeField8	med	Frees pointer at offset 8 if set
+004cf2f0	Class_OnEventIfUnhandled	med	Virtual check then conditional handler call
+004cfc60	Param_ReportIfMismatch	low	Table check then calls parameter error routine
+004cfcc0	Container_ShutdownIfMatch	low	Indexed table match then calls shutdown helper
+004d0eb0	WStr_ResizeAndAssign	med	Resizes wide buffer, calls shared fill helper
+004d12f0	Buf16_ResetResize	med	Resets buffer and resizes 16-byte elements
+004d34f0	Global_ReleaseObjectPtr	med	Releases global object via vtable, clears pointer
+004d3560	Sound_ArePairsExclusive	med	Checks audio state 7 and mutual flags of two objects
+004d37f0	Tree_SkipToFlagged_004d37f0	med	Walks links until sentinel flag byte is set
+004d3fa0	Wrap_FactoryCall0x38	med	Vtable slot 0x10 call with size 0x38
+004d4750	Global_GetStateNineFlag	med	Returns byte, checks global state value 9
+004d4900	Wrap_TreeIterIncrement_004d4900	med	Single forwarding call to Tree_IteratorIncrement
+004d49d0	Wrap_TreeIterIncrement_004d49d0	med	Single forwarding call to Tree_IteratorIncrement
+004d49f0	ListNode_Relink	med	Relinks node neighbours during removal
+004d4df0	Netlib_CreateUserIdentifier	med	Allocates user identifier object, sets fields
+004d4fd0	Wrap_TreeIterIncrement_004d4fd0	med	Single forwarding call to Tree_IteratorIncrement
+004d5010	Wrap_ListAdvance_004d5010	med	Single forwarding call to List_AdvanceIterator
+004d5020	Wrap_TreeIterIncrement_004d5020	med	Single forwarding call to tree helper
+004d5030	Wrap_TreeIterDecrement_004d5030	med	Single forwarding call to Tree_IteratorDecrement_004d3d90
+004d5280	Class_ConditionalAdd	med	Flag-checked insert into set via bit stream
+004d5770	Wrap_ListAdvance_004d5770	med	Thin wrapper forwarding to List_AdvanceIterator
+004d6780	Scene_UpdateDirtyEntries	med	Iterates list, flags entries and calls update helper
+004d82f0	Voice_TryPlayLine	med	Voice manager playback with timing check, body cut
+004d9590	Obj_ReleaseSubobject	med	Releases subobject at +0x2010 and unregisters callback
+004d9bd0	Ptr_FreeChecked	med	Frees stored pointer through checked release routine
+004da1a0	Unk_SetField0x1C	low	Stores argument at offset 0x1C
+004da5d0	Tree_UnlinkAndRelink_004da5d0	med	Rebalances tree node links with sentinel checks
+004da780	Tree_WalkLeftToSentinel	med	Walks left links until header sentinel
+004daac0	Tree_RelinkNode_004daac0	med	Relinks tree node with sentinel checks
+004db810	Copy_Vec4x8Range	med	Copies 32-byte entries between ranges
+004dbac0	Unk_AssignFromNode0x4	low	Null-or-assign from node pointer at +0x4
+004dbe80	Wrap_MemAllocWithTls	med	Calls allocator with global heap parameter
+004dc390	Tree_RelinkNode_004dc390	med	Red-black tree node relink, pointer rewiring
+004dc410	Wrap_RbTreeIterPrev_004dc410	med	Single forwarding call to RbTree_IterPrev_A
+004dc5e0	Wrap_TreeIterAdvance_004dc5e0	med	Single forwarding call to Tree_IterAdvance
+004dc5f0	Wrap_RbTreeIterIncrement_004dc5f0	med	Single call wrapper to RbTree_IncrementIterator
+004dc820	Wrap_RbTreeIterPrev_004dc820	med	Single call forward to RbTree_IterPrev_B
+004dc830	Wrap_TreeIterIncrement_004dc830	med	Single forwarding call to Tree_IterIncrement
+004dc840	Wrap_RbTreeIterNext_004dc840	med	Single forwarding call to RbTree_IterateNext
+004dc860	Wrap_TreeIterPrev_004dc860	med	Thin wrapper forwarding to Tree_IteratorPrev
+004dc930	Wrap_TreeIterDecrement_004dc930	med	Single forwarding call to Tree_IteratorDecrementB
+004dd4c0	Wrap_RbTreeIterPrev_004dd4c0	med	Single call wrapper to RbTree_IterPrev_A
+004dd620	Obj_ClearListAndFreeField4	med	Calls list clear helper then frees member at +4
+004dda20	Wrap_RbTreeIterPrev_004dda20	med	Single forwarding call to RbTree_IterPrev_B
+004dda30	Wrap_TreeIterIncrement_004dda30	med	Thin wrapper forwarding to Tree_IterIncrement
+004dda40	Wrap_RbTreeIterNext_004dda40	med	Thin wrapper around RbTree_IterateNext
+004dda50	Wrap_TreeIterPrev_004dda50	med	Forwards to Tree_IteratorPrev
+004ddf50	Wrap_ArrayCopyBackward	med	Forwards three args to array copy helper
+004ddfd0	Audio_UpdateSoundPositionQuery	med	Queries sub-object then forwards position to audio update
+004df1b0	Owner_QueryIdNotCurrent	med	Returns owner id when it differs from current
+004df360	Obj_DestroyAndFreeMember4	med	Calls list clear then frees member at +4
+004df3b0	Lock_EnterAndAddRef	med	EnterCriticalSection with interlocked increment
+004df570	Obj_SetWithReallocate	med	Assigns value, reallocating storage when it differs
+004dfc20	Wrap_CopyItems32	med	Thin wrapper forwarding to Copy_Items32Bytes
+004e05d0	Class_InitAllocField	med	Allocates object and stores pointer, sets self links
+004e1420	Map_InsertNode	med	Allocates tree node, links into container
+004e1800	Tree_EraseRange	med	Tree range erase with sentinel and subtree destroy
+004e18c0	Map_FindRange	med	Tree lookup returning iterator-like result
+004e20e0	Ctrl_UpdateTimedPose	low	Timed pose update, body cut at 80 lines
+004e2980	Wrap_VecResizeFill	med	Calls Vec_ResizeFill32 with four zero arguments
+004e35c0	Vec_CopyAndPlaySound	med	Copies int vector to stack then calls Sound_PlayByName
+004e4f60	Global_ReleaseObjectPtr_004e4f60	med	Releases global object via vtable, clears pointer
+004e6300	Ptr_FreeChecked_004e6300	med	Frees stored pointer through checked release routine
+004e6fa0	Lookup_FindMatchingHandle	med	Scans handle array matching global table entries
+004e7010	Table_FindLevelEntry	med	Scans table for entry matching numeric level range
+004e72a0	Count_SumTwoSources	med	Adds release counts from two sources conditionally
+004e8df0	Class_SetHandle	med	Stores one dword into object
+004e8e30	Type_CompareSpecialCodes	med	Compares type codes with special values 0xfc to 0xfe
+004e8e80	Value_EqualSentinel	med	Compares two values with 0xFC-0xFE sentinels
+004e9230	Obj_VirtualSerializeSelf	low	Virtual call with four-byte argument
+004e9420	Wrap_TreeIterNextCopy_004e9420	med	Thin wrapper forwarding to Tree_IterNext_Copy
+004e9430	Wrap_TreeIterIncrement_004e9430	med	Thin wrapper around flush helper, forwards to tree iterator
+004e9570	Wrap_TreeIterNextCopy_004e9570	med	Forwards call to Tree_IterNext_Copy
+004e9580	Wrap_TreeIterIncrement_004e9580	med	Forwards to inner tree iterator helper
+004e9bd0	Pair_ConstructFromLookup	med	Builds two-value pair via lookup helper
+004e9ec0	Lookup_IsKeyEmptySentinel	low	Looks up key from two bytes, checks sentinel 0xfe
+004e9f30	Table_CheckEntryFlag	med	Table lookup, returns whether flag equals one
+004e9f90	Cache_IsEntryTypeTwo	med	Lookup returning whether entry type equals 2
+004e9ff0	Handle_ResetSlot	med	Handle compare then calls reset helper
+004ea060	Table_CheckAndRelease	med	Table index compare then release helper call
+004ea0d0	Wrap_CacheIsEntryTypeTwo_004ea0d0	low	Calls entry-type-two helper on both branches of compare
+004ea1c0	Map_LookupTwoByteKeyWrap	low	Calls two-byte key lookup on both branches of compare
+004ea230	Table_LookupPairCode	med	Pair-key map lookup with fallback codes
+004ea4f0	Map_FindInsertPosition	med	Container bounds and key comparison with length error paths
+004ea9b0	Value_DecodeXorAndForward	med	XOR-decodes stored value, forwards to Connect_SetParamByIndex
+004ea9e0	Obj_ClearPoisonAAAA	med	Base cleanup call then writes 0xAAAAAAAA poison
+004eaa00	Obj_ClearPoisonAAAA_004eaa00	med	Base cleanup call then writes 0xAAAAAAAA poison
+004eaa20	Obj_VirtualSerializeSelf_004eaa20	low	Virtual call with four-byte argument, returns pointer
+004eabc0	Wrap_PoolReleaseNodes_004eabc0	med	Single forwarding call to Pool_ReleaseNodes
+004eabe0	Wrap_PoolReleaseNodes_004eabe0	med	Thin wrapper forwarding to Pool_ReleaseNodes
+004eb8c0	Wrap_ListClearAndFreeHead	med	Calls list clear helper then frees member at +4
+004ebc10	Vec_Resize12Bytes	med	Twelve-byte element vector growth, body cut
+004ec080	Obj_InitWithParam	med	Stores parameter, clears +4, calls cache reclaim
+004ec570	Cache_FindMatchingEntry	med	Iterates cache entries matching vtable check and key
+004eceb0	List_LinkNewNodeAtEnd	med	Links newly allocated node into list end
+004ed150	Obj_InitAllocIndexNeg1	med	Allocates, zeroes count, sets index to -1
+004ed1c0	Init_AllocIndexNeg1_004ed1c0	med	Allocates helper, zeroes +8, sets +0xC to -1
+004ed1e0	List_InsertAfter	med	Allocates node and links into list
+004ed840	Cache_UpdateLocked	med	Locked cache update with helper calls
+004ee5f0	List_ResetAndFreeHead	med	Resets list head, frees old head node if any
+004ee770	Node_SelfLinkAlloc	low	Allocates node and self-links its pointer fields
+004ee7c0	Node_Create3Fields_004ee7c0	med	Allocates node and stores three fields
+004ee810	Obj_InitFromFactory	med	Sets member from node factory, clears next field
+004ee9c0	Tree_InsertKey	med	Allocates tree node and links it
+004f0300	Table_FreeMatchingLocked	med	Locked table walk, frees entries matching this object
+004f14e0	Handle_GetValueIfMatch	med	Returns table value when handle index matches
+004f1850	Serialize_WriteHeaderPair	med	Helper call then writes two stream fields
+004f1940	Obj_SwapHandlers	med	Compares two handles, calls vtables when they differ
+004f2a70	Connect_ParamErrorInit	low	Builds Connect ParamError object, purpose unclear
+004f2d00	Registry_RemoveByKey	med	Walks list removing entries matching id
+004f2f60	Wrap_RegistryPrune	med	Thin wrapper forwarding to Registry_PruneInvalid
+004f30d0	List_InsertAfterNode	med	Allocates node and links it after current
+004f3120	Init_AllocPtrAndCounter	med	Allocates pointer, zeroes count, sets -1
+004f3350	Queue_FlushLocked	med	Takes critical section, loops queue entries, relinks nodes
+004f3550	Obj_ProcessIfNotFlagged	med	Conditional push when helper check fails
+004f3da0	Getter_GlobalValue_004f3da0	med	Returns global value DAT_012790c8
+004f4120	Tree_IterAdvance_004f4120	med	Advances tree iterator to next node
+004f4470	Tree_UnlinkNode_004f4470	med	Unlinks node and reinserts it, sentinel-style pointer relink
+004f44d0	Wrap_TreeIterAdvance_004f44d0	med	Single forwarding call to Tree_IterAdvance_004f4120
+004f44e0	Wrap_RBTreeIterIncrement_004f44e0	med	Forwards call to RBTree_IteratorIncrement
+004f4840	Wrap_TreeIterAdvance_004f4840	med	Single forwarding call to Tree_IterAdvance_004f4120
+004f4850	Wrap_RBTreeIterIncrement_004f4850	med	Single call wrapper to RBTree_IteratorIncrement
+004f5010	Init_AllocPtrZeroCount	med	Allocates pointer and zeroes count
+004f5030	Obj_DestroyAndFreeMember4B	med	Calls list clear helper then frees member at +4
+004f53a0	Map_FindInsertPos	med	Map lower-bound search with ordering check
+004f5570	Map_FindKey	med	Map find with range checks, returns iterator
+004f5940	Class_AddToCounter	med	Adds parameter to counter field
+004f69e0	Obj_InitWithAllocHandle	med	Allocates handle and zeroes count field
+004f6d50	List_InsertAfterHead	med	Allocates node and links after list head
+004f7a30	Obj_SerializeFlagsPair	low	Serializes flag blocks then conditional pair array write
+004f7a60	List_PopFirstValid	med	Scans list for entry passing flag table check
+004f7c90	Wrap_TablePruneInvalid	med	Thin wrapper around Table_PruneInvalidNodes
+004f7fb0	Obj_AllocEmpty	med	Allocates object with default fields
+004f95b0	Math_QuatRotateResidual	med	Quaternion rotation terms with sign flips
+004f9ae0	Tree_TraversePlaneSplit	med	Traverses tree testing plane distances and bounds
+004f9ff0	Geom_TraverseSweepHulls	med	Traverses hull array with float distance tests, truncated
+004fa4d0	Mesh_TraverseEdgeCandidates	med	Iterates mesh vertices and edge records, tracks best
+004fa960	Global_ConstructStaticA	med	Constructs static object in place
+004fb030	Math_VecTransform_A	low	Large float vector math, no named callees
+004fcc40	Ptr_FreeChecked_004fcc40	med	Frees stored pointer through checked release routine
+004fd420	Geom_AbsProjectionDistance	med	Sums absolute projections plus offset, plane distance
+004fdb80	Unk_RecurseFloatAdjust	low	Float adjustment with clamps, purpose unclear
+004ff460	Obj_InitFieldsAfterBase	med	Calls base init then zeros member fields
+005000b0	Copy_Record0x72	med	Copies 0x72-byte record field by field
+005003a0	Math_QuatToMatrix	med	Converts quaternion-like four floats to 3x3 rotation matrix
+005008d0	Geom_ClassifyOBBPlanes	low	Six projections against float input, builds side bitmask
+00500ff0	Frustum_ClassifyBoxPlanes	med	Six projections of box against planes, side bitmask
+005013a0	Dtor_SharedStrAssignTwo	med	Blank-string check then shared string assignments
+00501420	Vec_ReserveAndAssign	med	Resizes 0x40-byte element array, reallocates on growth
+00503130	Pool_ReserveAndFill	med	Reserves table space and fills index entries
+00504370	Struct48_Assign	med	Copies twelve dwords from parameter into this
+005049e0	Wrap_ForwardTwoArgs_005049e0	med	Single call forward to FUN_00aa3940
+00504a50	Wrap_SyncWaitCountZero	med	Forwards call to Sync_WaitCountZero
+00505a60	Obj_FreeTlsAllocation	med	Frees TLS-owned allocation when index valid
+00505ed0	Class_TlsFreeBlock	med	TlsGetValue then releases block of count times 16
+00505f20	Obj_FreeTlsBuffer	med	TLS lookup then frees buffer when index valid
+00506060	Wrap_MoveElems0x30Backward	med	Forwards to Mem_MoveElems0x30Backward with repeated arg
+00506160	Heap_FreeTlsBlock	med	Reads TLS slot, frees block when index valid
+00506320	Wrap_CopyRecords12Default	med	Forwards to Range_CopyRecords12 with duplicated argument
+00506520	Wrap_CopyRecords12_506520	med	Forwards three args to Range_CopyRecords12
+00506550	Wrap_CopyStructArray24	med	Forwards three args to Util_CopyStructArray24
+00506680	Buf_FreeAndReset	med	Frees pointer at +4 and zeroes three fields
+005071e0	Array12_AppendRecord	med	Appends 12-byte record or returns index when full
+00507380	Wrap_VecResizeStride0x30	med	Forwards six stack values to Vec_ResizeStride0x30
+00507480	Wrap_Vector12InsertAt	med	Forwards zero-initialized record to Vector12_InsertAt
+00508340	Unk_FloatSolveTransform	low	Large float transform solve, many locals
+00509db0	Global_ReleaseObjectPtr_00509db0	med	Releases global object via vtable, clears pointer
+00509f30	UI_ApplyLayoutParams	med	Helper calls with layout offsets and vtable calls
+00509fa0	Class_SetFromParam	med	Forwards to serialize helper then writes layout fields
+0050a670	Vec_ReadCountAndResize8	med	Reads count via vcall then resizes 8-byte vector
+0050e8e0	Stub_ReturnFalse	med	Returns constant zero byte, no calls
+0050e9b0	Sound_CheckedPairsExclusive	med	Null-checked call to Sound_ArePairsExclusive
+0050edd0	Obj_CopyInitFields	med	Copies two fields from source or defaults
+0050f4f0	Vec_GrowAndSetFirst	med	Grows buffer if needed, writes first element

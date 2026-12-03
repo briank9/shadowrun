@@ -36,7 +36,7 @@ void gaia::Action_Timer::ctor_dtor(undefined4 param_1)
   Action::ctor_dtor(param_1);
   local_4 = 0;
   *in_ECX = vftable;
-  FUN_00586510(uVar1);
+  Obj_InitFromString(uVar1);
   in_ECX[0x21] = 0;
   ExceptionList = local_c;
   return;
@@ -117,7 +117,7 @@ void gaia::Action_Timer::vf02(int *param_1,int param_2)
   
   Action::vf02(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
-    FUN_00585c50(param_1,in_ECX + 0x58);
+    Wrap_ArchiveWriteWString(param_1,in_ECX + 0x58);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x84,4);
   }
   return;
@@ -139,10 +139,10 @@ undefined4 gaia::Action_Timer::vf32(void)
     cVar1 = Str_IsBlankWide();
     if (cVar1 == '\0') {
       uVar2 = Handle_ResolveSelfPtr();
-      FUN_005879b0(uVar2);
+      Table_ResolveNodeByKey(uVar2);
       switch(*(undefined4 *)(in_ECX + 0x84)) {
       case 1:
-        FUN_005cd3b0();
+        Class_CopyStampIfDirty();
         *(undefined1 *)(in_ECX + 0x50) = 1;
         return 1;
       case 2:
@@ -154,9 +154,9 @@ undefined4 gaia::Action_Timer::vf32(void)
         *(undefined1 *)(in_ECX + 0x50) = 1;
         return 1;
       case 4:
-        FUN_005cd3b0();
+        Class_CopyStampIfDirty();
       case 0:
-        FUN_005cd380();
+        Obj_InitTimestamped();
       }
     }
     *(undefined1 *)(in_ECX + 0x50) = 1;
@@ -220,14 +220,14 @@ void gaia::Action_Timer::vf01(int *param_1,uint *param_2,int param_3)
   
   iVar1 = param_3;
   iVar3 = param_3;
-  uVar2 = FUN_0048dec0(param_2,DAT_01279d34);
+  uVar2 = Table_FindIndexBinary(param_2,DAT_01279d34);
   Action::vf01(param_1,uVar2,iVar3);
   if (*(int *)(iVar1 + 0xc) < 1) {
     if ((*param_2 & 0xfff00000) < 0x200000) {
       (**(code **)(*param_1 + 0x18))(&param_3,4);
     }
     else {
-      FUN_00586460(param_1,in_ECX + 0x58);
+      Stream_ReadWStringTemp(param_1,in_ECX + 0x58);
     }
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x84,4);
   }
@@ -246,11 +246,12 @@ void gaia::Condition::vf36(void)
 
 
 
-// 005ac150  FUN_005ac150
+// 005ac150  Global_ReleaseSingleton_D38
 
-/* AI guess (low): Singleton_ReleaseC - Deletes global object via vtable and clears pointer */
+/* AI guess (low): Singleton_ReleaseC - Deletes global object via vtable and clears pointer
+   AI name (med): Releases global object via vtable, clears pointer */
 
-void FUN_005ac150(void)
+void Global_ReleaseSingleton_D38(void)
 
 {
   if (DAT_01279d38 != (undefined4 *)0x0) {
@@ -443,7 +444,7 @@ void gaia::Condition_Exist::vf01(int *param_1,uint *param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_01279d38);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_01279d38);
   Condition::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     if (0x1fffff < (*param_2 & 0xfff00000)) {
@@ -580,11 +581,12 @@ undefined1 gaia::Condition_Exist::vf32(void)
 
 
 
-// 005ac700  FUN_005ac700
+// 005ac700  Global_ReleaseSingleton_D3C
 
-/* AI guess (low): Shutdown_ReleaseObj279D3C - releases global object via vtable */
+/* AI guess (low): Shutdown_ReleaseObj279D3C - releases global object via vtable
+   AI name (med): Releases global object via vtable, clears pointer */
 
-void FUN_005ac700(void)
+void Global_ReleaseSingleton_D3C(void)
 
 {
   if (DAT_01279d3c != (undefined4 *)0x0) {
@@ -616,7 +618,7 @@ void gaia::Condition_Threat::ctor_dtor(undefined4 param_1)
   Condition::ctor_dtor(param_1);
   local_4 = 0;
   *in_ECX = vftable;
-  FUN_00586510(uVar1);
+  Obj_InitFromString(uVar1);
   ExceptionList = local_c;
   return;
 }
@@ -701,11 +703,11 @@ void gaia::Condition_Threat::vf01(int *param_1,undefined4 param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_01279d3c);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_01279d3c);
   Condition::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x68,4);
-    FUN_00586460(param_1,in_ECX + 0x6c);
+    Stream_ReadWStringTemp(param_1,in_ECX + 0x6c);
   }
   return;
 }
@@ -722,7 +724,7 @@ void gaia::Condition_Threat::vf02(int *param_1,int param_2)
   Condition::vf02(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x68,4);
-    FUN_00585c50(param_1,in_ECX + 0x6c);
+    Wrap_ArchiveWriteWString(param_1,in_ECX + 0x6c);
   }
   return;
 }
@@ -811,7 +813,7 @@ undefined1 gaia::Condition_Threat::vf32(void)
   local_30 = 0;
   local_2c = 0xffffffff;
   local_c = CONCAT31(local_c._1_3_,1);
-  FUN_005b2810(local_28);
+  Obj_LookupEntryAndCall(local_28);
   uVar3 = Handle_ResolveSelfPtr();
   Obj_DispatchByTypeTag(local_38,uVar3);
   Cache_ReclaimStaleNodes();
@@ -888,9 +890,9 @@ void gaia::Condition_Counter::ctor_dtor(undefined4 param_1)
   Condition::ctor_dtor(param_1);
   local_4 = 0;
   *in_ECX = vftable;
-  FUN_00586510(uVar1);
+  Obj_InitFromString(uVar1);
   local_4 = CONCAT31(local_4._1_3_,1);
-  FUN_00586510();
+  Obj_InitFromString();
   in_ECX[0x1b] = 0;
   ExceptionList = local_c;
   return;
@@ -968,11 +970,12 @@ void gaia::Condition_Counter::vf00(byte param_1)
 
 
 
-// 005ace90  FUN_005ace90
+// 005ace90  Obj_EvaluateLookupState
 
-/* AI guess (low): Wrap_587ab0 - Forwards to FUN_00587ab0 */
+/* AI guess (low): Wrap_587ab0 - Forwards to FUN_00587ab0
+   AI name (med): Looks up state table entry and evaluates by state */
 
-void FUN_005ace90(void)
+void Obj_EvaluateLookupState(void)
 
 {
   int in_ECX;
@@ -991,7 +994,8 @@ void FUN_005ace90(void)
 
 // 005acef0  FUN_005acef0
 
-/* AI guess (low): Unk_ResolveHandleAndCall_005acef0 - looks up handle in table then generic call */
+/* AI guess (low): Unk_ResolveHandleAndCall_005acef0 - looks up handle in table then generic call
+   AI guess (low): Obj_EvaluateLookupState_Alt - Same body as Obj_EvaluateLookupState (duplicate) */
 
 void FUN_005acef0(void)
 
@@ -1024,7 +1028,7 @@ void Condition_EvaluateCompare(void)
   
   switch(*(undefined4 *)(in_ECX + 0x68)) {
   case 0:
-    fVar3 = (float10)FUN_005ace90();
+    fVar3 = (float10)Obj_EvaluateLookupState();
     fVar2 = (float10)FUN_005acef0();
     if ((float10)(double)fVar3 == fVar2) {
       *(undefined1 *)(in_ECX + 0x21) = 1;
@@ -1032,7 +1036,7 @@ void Condition_EvaluateCompare(void)
     }
     break;
   case 1:
-    fVar3 = (float10)FUN_005ace90();
+    fVar3 = (float10)Obj_EvaluateLookupState();
     fVar2 = (float10)FUN_005acef0();
     if (fVar2 < (float10)(double)fVar3) {
       *(undefined1 *)(in_ECX + 0x21) = 1;
@@ -1040,7 +1044,7 @@ void Condition_EvaluateCompare(void)
     }
     break;
   case 2:
-    fVar3 = (float10)FUN_005ace90();
+    fVar3 = (float10)Obj_EvaluateLookupState();
     fVar2 = (float10)FUN_005acef0();
     if (fVar2 <= (float10)(double)fVar3) {
       *(undefined1 *)(in_ECX + 0x21) = 1;
@@ -1048,7 +1052,7 @@ void Condition_EvaluateCompare(void)
     }
     break;
   case 3:
-    fVar3 = (float10)FUN_005ace90();
+    fVar3 = (float10)Obj_EvaluateLookupState();
     fVar2 = (float10)FUN_005acef0();
     if ((float10)(double)fVar3 < fVar2) {
       *(undefined1 *)(in_ECX + 0x21) = 1;
@@ -1056,7 +1060,7 @@ void Condition_EvaluateCompare(void)
     }
     break;
   case 4:
-    fVar3 = (float10)FUN_005ace90();
+    fVar3 = (float10)Obj_EvaluateLookupState();
     fVar2 = (float10)FUN_005acef0();
     if ((float10)(double)fVar3 <= fVar2) {
       *(undefined1 *)(in_ECX + 0x21) = 1;
@@ -1064,7 +1068,7 @@ void Condition_EvaluateCompare(void)
     }
     break;
   case 5:
-    fVar3 = (float10)FUN_005ace90();
+    fVar3 = (float10)Obj_EvaluateLookupState();
     fVar2 = (float10)FUN_005acef0();
     if ((float10)(double)fVar3 != fVar2) {
       *(undefined1 *)(in_ECX + 0x21) = 1;
@@ -1072,7 +1076,7 @@ void Condition_EvaluateCompare(void)
     }
     break;
   case 6:
-    fVar3 = (float10)FUN_005ace90();
+    fVar3 = (float10)Obj_EvaluateLookupState();
     fVar1 = (float)fVar3;
     if (fVar1 != *(float *)(in_ECX + 0x6c)) {
       *(float *)(in_ECX + 0x6c) = fVar1;
@@ -1160,12 +1164,12 @@ void gaia::Condition_Counter::vf01(int *param_1,undefined4 param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_01279d44);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_01279d44);
   Condition::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
-    FUN_00586460(param_1,in_ECX + 0x70);
+    Stream_ReadWStringTemp(param_1,in_ECX + 0x70);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x68,4);
-    FUN_00586460(param_1,in_ECX + 0x9c);
+    Stream_ReadWStringTemp(param_1,in_ECX + 0x9c);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x6c,4);
   }
   return;
@@ -1182,9 +1186,9 @@ void gaia::Condition_Counter::vf02(int *param_1,int param_2)
   
   Condition::vf02(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
-    FUN_00585c50(param_1,in_ECX + 0x70);
+    Wrap_ArchiveWriteWString(param_1,in_ECX + 0x70);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x68,4);
-    FUN_00585c50(param_1,in_ECX + 0x9c);
+    Wrap_ArchiveWriteWString(param_1,in_ECX + 0x9c);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x6c,4);
   }
   return;
@@ -1308,14 +1312,14 @@ void gaia::Condition_IsNear::vf01(int *param_1,undefined4 param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_01279d4c);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_01279d4c);
   Condition::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0xb8,4);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x68,1);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x69,1);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x6a,1);
-    FUN_00586460(param_1,in_ECX + 0x6c);
+    Stream_ReadWStringTemp(param_1,in_ECX + 0x6c);
   }
   return;
 }
@@ -1335,7 +1339,7 @@ void gaia::Condition_IsNear::vf02(int *param_1,int param_2)
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x68,1);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x69,1);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x6a,1);
-    FUN_00585c50(param_1,in_ECX + 0x6c);
+    Wrap_ArchiveWriteWString(param_1,in_ECX + 0x6c);
   }
   return;
 }
@@ -1385,11 +1389,12 @@ void Array_CopyTwelveByteItems(undefined8 *param_1,int param_2,undefined8 *param
 
 
 
-// 005ad940  FUN_005ad940
+// 005ad940  Vec_CopyReverse16
 
-/* AI guess (low): Vec_CopyEntryPair - Copies pair of values into output array */
+/* AI guess (low): Vec_CopyEntryPair - Copies pair of values into output array
+   AI name (med): Copies 16-byte entries backward into output array */
 
-void FUN_005ad940(int param_1,int param_2,undefined4 *param_3)
+void Vec_CopyReverse16(int param_1,int param_2,undefined4 *param_3)
 
 {
   for (; param_1 != param_2; param_2 = param_2 + -0x10) {
@@ -1450,7 +1455,7 @@ undefined1 Proximity_CheckPairsRadius(void)
               }
             }
             else {
-              FUN_005b6420((&DAT_011e8cf0)[((uint)pfVar4[3] & 0xffff) * 2]);
+              List_PushBackNode((&DAT_011e8cf0)[((uint)pfVar4[3] & 0xffff) * 2]);
               if ((*(char *)(in_ECX + 0x6a) != '\0') && (!bVar2)) {
                 local_21 = 1;
 LAB_005adbee:
@@ -1486,7 +1491,7 @@ undefined1 gaia::Condition_IsNear::vf32(void)
   dVar3 = (double)*(float *)(in_ECX + 0x50) + *(double *)(in_ECX + 0x60);
   if (*(double *)(DAT_0126deec + 0x30) <= dVar3 && dVar3 != *(double *)(DAT_0126deec + 0x30))
   goto LAB_005adc91;
-  FUN_005b4b50();
+  Thunk_List_UnlinkAll();
   cVar2 = Proximity_CheckPairsRadius();
   cVar1 = cVar2;
   if (*(char *)(in_ECX + 0x68) == '\0') {
@@ -1511,11 +1516,12 @@ LAB_005adc91:
 
 
 
-// 005add00  FUN_005add00
+// 005add00  Buf_FreeAndReset
 
-/* AI guess (low): Buf_FreeAndResetB - Frees pointer at +4 and zeroes fields */
+/* AI guess (low): Buf_FreeAndResetB - Frees pointer at +4 and zeroes fields
+   AI name (med): Frees buffer at +4 and zeroes fields */
 
-void FUN_005add00(void)
+void Buf_FreeAndReset(void)
 
 {
   int in_ECX;
@@ -1532,11 +1538,12 @@ void FUN_005add00(void)
 
 
 
-// 005add60  FUN_005add60
+// 005add60  Vec_CopyDwordQuads
 
-/* AI guess (low): Vec_CopyTriple - Copies three values to output */
+/* AI guess (low): Vec_CopyTriple - Copies three values to output
+   AI name (med): Copies four-dword entries to output range */
 
-void FUN_005add60(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
+void Vec_CopyDwordQuads(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
   for (; param_1 != param_2; param_1 = param_1 + 4) {
@@ -1574,7 +1581,9 @@ void Obj_ResetPtrAndCounts(void)
 
 // 005ade80  FUN_005ade80
 
-/* AI guess (low): Wrap_ForwardAd8e0 - Forwarding call with parameters to helper */
+/* AI guess (low): Wrap_ForwardAd8e0 - Forwarding call with parameters to helper
+   AI guess (low): Array_CopyAndReturnEnd16 - Copies range via helper, returns base plus index times
+   16 */
 
 int FUN_005ade80(int param_1,int param_2,undefined4 param_3)
 
@@ -1611,14 +1620,15 @@ void Array_FillRecords16(undefined4 *param_1,undefined4 *param_2,undefined4 *par
 
 
 
-// 005adf30  FUN_005adf30
+// 005adf30  Thunk_Vec_CopyReverse16
 
-/* AI guess (low): Wrap_Forward3ScalarArgs - forwards param three times to one helper */
+/* AI guess (low): Wrap_Forward3ScalarArgs - forwards param three times to one helper
+   AI name (med): Forwards args to Vec_CopyReverse16 */
 
-void FUN_005adf30(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Thunk_Vec_CopyReverse16(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
-  FUN_005ad940(param_1,param_2,param_3,param_3,param_3,0);
+  Vec_CopyReverse16(param_1,param_2,param_3,param_3,param_3,0);
   return;
 }
 
@@ -1644,7 +1654,7 @@ void gaia::Condition_IsNear::ctor_dtor(undefined4 param_1)
   Condition::ctor_dtor(param_1);
   local_4 = 0;
   *in_ECX = vftable;
-  FUN_00586510(uVar1);
+  Obj_InitFromString(uVar1);
   in_ECX[0x27] = 0;
   in_ECX[0x28] = 0;
   in_ECX[0x29] = 0;
@@ -1714,7 +1724,9 @@ void gaia::Condition_IsNear::ctor_dtor(void)
 
 // 005ae120  FUN_005ae120
 
-/* AI guess (low): Field_AssignUintRealloc - Conditional reassignment with helper, stores value */
+/* AI guess (low): Field_AssignUintRealloc - Conditional reassignment with helper, stores value
+   AI guess (low): Field_AssignUintWithRealloc - Conditional reassignment via helper, stores value
+    */
 
 void FUN_005ae120(uint *param_1,uint param_2,uint param_3)
 
@@ -1726,7 +1738,7 @@ void FUN_005ae120(uint *param_1,uint param_2,uint param_3)
   uVar1 = param_2;
   if (param_2 != param_3) {
     param_2 = param_2 & 0xffffff00;
-    uVar2 = FUN_005add60(param_3,*(undefined4 *)(in_ECX + 8),uVar1,param_1,param_1,param_2);
+    uVar2 = Vec_CopyDwordQuads(param_3,*(undefined4 *)(in_ECX + 8),uVar1,param_1,param_1,param_2);
     *(undefined4 *)(in_ECX + 8) = uVar2;
   }
   *param_1 = uVar1;
@@ -1735,11 +1747,12 @@ void FUN_005ae120(uint *param_1,uint param_2,uint param_3)
 
 
 
-// 005ae190  FUN_005ae190
+// 005ae190  Thunk_Vec16_CopyRange
 
-/* AI guess (low): Wrap_ForwardThreeArgs_005ad6f0 - Forwards three args to FUN_005ad6f0 */
+/* AI guess (low): Wrap_ForwardThreeArgs_005ad6f0 - Forwards three args to FUN_005ad6f0
+   AI name (med): Forwards three args to Vec16_CopyRange */
 
-void FUN_005ae190(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Thunk_Vec16_CopyRange(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   Vec16_CopyRange(param_1,param_2,param_3);
@@ -1931,7 +1944,7 @@ void Vec16_InsertRange(int param_1,uint param_2,undefined8 *param_3)
     }
     iVar2 = *(int *)(in_ECX + 8);
     if ((uint)(iVar2 - param_1 >> 4) < param_2) {
-      FUN_005ae190(param_1,iVar2,param_2 * 0x10 + param_1);
+      Thunk_Vec16_CopyRange(param_1,iVar2,param_2 * 0x10 + param_1);
       local_8 = 2;
       FUN_005ade80(*(int *)(in_ECX + 8),param_2 - (*(int *)(in_ECX + 8) - param_1 >> 4),&local_24);
       *(int *)(in_ECX + 8) = *(int *)(in_ECX + 8) + param_2 * 0x10;
@@ -1940,9 +1953,9 @@ void Vec16_InsertRange(int param_1,uint param_2,undefined8 *param_3)
       return;
     }
     iVar5 = iVar2 + param_2 * -0x10;
-    uVar3 = FUN_005ae190(iVar5,iVar2,iVar2);
+    uVar3 = Thunk_Vec16_CopyRange(iVar5,iVar2,iVar2);
     *(undefined4 *)(in_ECX + 8) = uVar3;
-    FUN_005adf30(param_1,iVar5,iVar2);
+    Thunk_Vec_CopyReverse16(param_1,iVar5,iVar2);
     Array_FillRecords16(param_1,param_2 * 0x10 + param_1,&local_24);
   }
   ExceptionList = local_10;
@@ -2065,11 +2078,12 @@ void Vec_PushBack16(undefined4 param_1)
 
 
 
-// 005ae770  FUN_005ae770
+// 005ae770  Scene_RebuildFromNodeList
 
-/* AI guess (low): Scene_RebuildFromNodeList - Rebuilds scene entries from node list transforms */
+/* AI guess (low): Scene_RebuildFromNodeList - Rebuilds scene entries from node list transforms
+   AI name (med): Rebuilds scene entries from node transforms, pushes into vector */
 
-void FUN_005ae770(int param_1)
+void Scene_RebuildFromNodeList(int param_1)
 
 {
   undefined4 uVar1;
@@ -2084,7 +2098,7 @@ void FUN_005ae770(int param_1)
   iVar2 = *(int *)(param_1 + 8);
   if (*(int *)(param_1 + 4) != iVar2) {
     local_20 = local_20 & 0xffffff00;
-    uVar1 = FUN_005add60(iVar2,iVar2,*(int *)(param_1 + 4),local_20,local_20,local_20);
+    uVar1 = Vec_CopyDwordQuads(iVar2,iVar2,*(int *)(param_1 + 4),local_20,local_20,local_20);
     *(undefined4 *)(param_1 + 8) = uVar1;
   }
   iVar2 = Pool_ReleaseInactiveNodes();
@@ -2127,7 +2141,7 @@ void Container_ResetAndNotify(uint param_1,int *param_2)
   piVar1 = (int *)(param_1 + 4);
   if (*piVar1 != iVar2) {
     param_1 = param_1 & 0xffffff00;
-    uVar4 = FUN_005add60(iVar2,iVar2,*piVar1,param_1,param_1,param_1);
+    uVar4 = Vec_CopyDwordQuads(iVar2,iVar2,*piVar1,param_1,param_1,param_1);
     *(undefined4 *)(uVar3 + 8) = uVar4;
   }
   Vec16_Reserve(1);
@@ -2170,9 +2184,9 @@ void gaia::Condition_IsNear::vf31(void)
   if ((&DAT_011e8cf4)[uVar3 * 2] != *(int *)(*(int *)(in_ECX + 0x54) + 0x70)) {
     uVar2 = 0;
   }
-  iVar1 = FUN_00587d40(uVar2);
+  iVar1 = Class_GetLazyHandle(uVar2);
   if (iVar1 == 1) {
-    uVar2 = FUN_00588470(uVar2);
+    uVar2 = State_GetOutputForMode(uVar2);
     Container_ResetAndNotify(in_ECX + 0xa8,uVar2);
   }
   else {
@@ -2182,7 +2196,7 @@ void gaia::Condition_IsNear::vf31(void)
     local_4 = 0;
     uVar2 = Handle_ResolveSelfPtr();
     Obj_DispatchByTypeTag(local_2c,uVar2);
-    FUN_005ae770(in_ECX + 0xa8,local_2c);
+    Scene_RebuildFromNodeList(in_ECX + 0xa8,local_2c);
     local_4 = 0xffffffff;
     Node_UnlinkAndDelete();
   }
@@ -2197,8 +2211,8 @@ void gaia::Condition_IsNear::vf31(void)
   local_14 = 0;
   local_10 = 0xffffffff;
   local_4 = 1;
-  FUN_005b2810(local_1c);
-  FUN_005ae770(in_ECX + 0x98,local_1c);
+  Obj_LookupEntryAndCall(local_1c);
+  Scene_RebuildFromNodeList(in_ECX + 0x98,local_1c);
   local_4 = 0xffffffff;
   Node_UnlinkAndDelete();
   ExceptionList = local_c;
@@ -2225,12 +2239,13 @@ void Global_ReleaseObject_005aea80(void)
 
 // 005aeaa0  FUN_005aeaa0
 
-/* AI guess (low): Wrap_ForwardNoArgs_005aeaa0 - forwards call to FUN_00586510 */
+/* AI guess (low): Wrap_ForwardNoArgs_005aeaa0 - forwards call to FUN_00586510
+   AI guess (low): Thunk_Unk_00586510 - Forwards call with no args to unnamed helper */
 
 void FUN_005aeaa0(void)
 
 {
-  FUN_00586510();
+  Obj_InitFromString();
   return;
 }
 
@@ -2368,7 +2383,7 @@ void gaia::Condition_OnScreen::vf01(int *param_1,undefined4 param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_01279d54);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_01279d54);
   Condition::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x6c,4);
@@ -2378,7 +2393,7 @@ void gaia::Condition_OnScreen::vf01(int *param_1,undefined4 param_2,int param_3)
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x7c,1);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x78,4);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x69,1);
-    FUN_005f5a00(param_1,in_ECX + 0x80);
+    Wrap_ReleasePairReturnFirst(param_1,in_ECX + 0x80);
   }
   return;
 }
@@ -2467,11 +2482,12 @@ void * w_memmove_s(void *param_1,int param_2,int param_3)
 
 
 
-// 005af4c0  FUN_005af4c0
+// 005af4c0  Obj_UpdateNearbyFlags
 
-/* AI guess (low): Obj_UpdateNearbyFlags - updates per-item flags by distance threshold */
+/* AI guess (low): Obj_UpdateNearbyFlags - updates per-item flags by distance threshold
+   AI name (med): Updates per-item flags by squared distance threshold */
 
-uint FUN_005af4c0(void)
+uint Obj_UpdateNearbyFlags(void)
 
 {
   double *pdVar1;
@@ -2580,7 +2596,7 @@ LAB_005afa1e:
                 if ((double)*(float *)(in_ECX + 0x78) <=
                     *(double *)(DAT_0126deec + 0x30) - *(double *)(*local_12c + 0x38)) {
                   uVar15 = Handle_ResolveSelfPtr();
-                  FUN_005b6420(uVar15);
+                  List_PushBackNode(uVar15);
                   local_13c = local_13c + 1;
                 }
                 goto LAB_005afa9a;
@@ -2633,11 +2649,12 @@ LAB_005afa9a:
 
 
 
-// 005afb10  FUN_005afb10
+// 005afb10  Buf_FreeAndResetC
 
-/* AI guess (low): Buf_FreeAndResetC - Frees pointer at +4 and zeroes fields */
+/* AI guess (low): Buf_FreeAndResetC - Frees pointer at +4 and zeroes fields
+   AI name (med): Frees pointer at +4 and zeroes fields */
 
-void FUN_005afb10(void)
+void Buf_FreeAndResetC(void)
 
 {
   int in_ECX;
@@ -2734,7 +2751,7 @@ void gaia::Condition_OnScreen::ctor_dtor(undefined4 param_1)
   Condition::ctor_dtor(param_1);
   local_4 = 0;
   *in_ECX = vftable;
-  FUN_00586510(uVar1);
+  Obj_InitFromString(uVar1);
   in_ECX[0x2f] = 0;
   in_ECX[0x30] = 0;
   in_ECX[0x31] = 0;
@@ -3190,11 +3207,12 @@ undefined4 * std::bad_alloc::ctor_dtor(undefined4 *param_1,undefined4 *param_2)
 
 
 
-// 005b06d0  FUN_005b06d0
+// 005b06d0  Class_RefreshEntryList
 
-/* AI guess (low): Class_RefreshEntryList - Refreshes flags and virtual calls over entry list */
+/* AI guess (low): Class_RefreshEntryList - Refreshes flags and virtual calls over entry list
+   AI name (med): Clears entry flags, refreshes entries via virtual calls */
 
-void FUN_005b06d0(void)
+void Class_RefreshEntryList(void)
 
 {
   int iVar1;
@@ -3226,11 +3244,12 @@ void FUN_005b06d0(void)
 
 
 
-// 005b0780  FUN_005b0780
+// 005b0780  Class_ClearItemFlags
 
-/* AI guess (low): Class_ClearItemFlags - clears per-item flag then virtual call */
+/* AI guess (low): Class_ClearItemFlags - clears per-item flag then virtual call
+   AI name (med): Clears per-item flags then calls virtual method */
 
-void FUN_005b0780(int *param_1)
+void Class_ClearItemFlags(int *param_1)
 
 {
   int iVar1;
@@ -3293,22 +3312,22 @@ void gaia::Condition_OnScreen::vf31(void)
   iVar2 = FUN_005b28d0();
   if (iVar2 == 1) {
     uVar3 = FUN_005b2870();
-    FUN_005b0780(uVar3);
+    Class_ClearItemFlags(uVar3);
   }
   else {
     local_5c = std::bad_alloc::ctor_dtor();
     local_58 = 0;
     local_54 = 0xffffffff;
     local_14 = 0;
-    FUN_005b2810(local_60);
-    FUN_005b06d0(local_60);
+    Obj_LookupEntryAndCall(local_60);
+    Class_RefreshEntryList(local_60);
     local_14 = 0xffffffff;
     Node_UnlinkAndDelete();
   }
   dVar5 = (double)*(float *)(in_ECX + 0x50) + *(double *)(in_ECX + 0x60);
   if (dVar5 < *(double *)(DAT_0126deec + 0x30) || dVar5 == *(double *)(DAT_0126deec + 0x30)) {
-    FUN_005b4b50();
-    uVar1 = FUN_005af4c0();
+    Thunk_List_UnlinkAll();
+    uVar1 = Obj_UpdateNearbyFlags();
     *(undefined1 *)(in_ECX + 0x21) = uVar1;
   }
   ExceptionList = local_1c;
@@ -3409,12 +3428,12 @@ void gaia::Condition_IsWithin::vf01(int *param_1,uint *param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_01279d5c);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_01279d5c);
   Condition::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x69,1);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x68,1);
-    FUN_00586460(param_1,in_ECX + 0x74);
+    Stream_ReadWStringTemp(param_1,in_ECX + 0x74);
     if (0x1fffff < (*param_2 & 0xfff00000)) {
       (**(code **)(*param_1 + 0x18))(in_ECX + 0x6a,1);
     }
@@ -3441,7 +3460,7 @@ void gaia::Condition_IsWithin::vf02(int *param_1,int param_2)
   if (*(int *)(param_2 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x69,1);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x68,1);
-    FUN_00585c50(param_1,in_ECX + 0x74);
+    Wrap_ArchiveWriteWString(param_1,in_ECX + 0x74);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x6a,1);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x6c,1);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x6d,1);
@@ -3576,7 +3595,9 @@ void Vector_ResetStorageB(void)
 
 // 005b1220  FUN_005b1220
 
-/* AI guess (low): Wrap_5b0f40 - Forwards to FUN_005b0f40 */
+/* AI guess (low): Wrap_5b0f40 - Forwards to FUN_005b0f40
+   AI guess (low): Array_CopyN12AndOffset16 - Copies range via helper, returns base plus index times
+   16 */
 
 int FUN_005b1220(int param_1,int param_2,undefined4 param_3)
 
@@ -3613,11 +3634,12 @@ void Array_FillVec4(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
 
 
 
-// 005b12d0  FUN_005b12d0
+// 005b12d0  Thunk_Array_CopyBackward16
 
-/* AI guess (low): Wrap_Call5B0FA0 - thin wrapper repeating param three times */
+/* AI guess (low): Wrap_Call5B0FA0 - thin wrapper repeating param three times
+   AI name (med): Forwards args to Array_CopyBackward16 */
 
-void FUN_005b12d0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Thunk_Array_CopyBackward16(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   Array_CopyBackward16(param_1,param_2,param_3,param_3,param_3,0);
@@ -3672,11 +3694,12 @@ void gaia::Condition_IsWithin::vf3A(void)
 
 
 
-// 005b1480  FUN_005b1480
+// 005b1480  Thunk_Vec_CopyRecords16
 
-/* AI guess (low): Thunk_Forward005B0D00 - Forwards three arguments to helper routine */
+/* AI guess (low): Thunk_Forward005B0D00 - Forwards three arguments to helper routine
+   AI name (med): Forwards three args to Vec_CopyRecords16 */
 
-void FUN_005b1480(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Thunk_Vec_CopyRecords16(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   Vec_CopyRecords16(param_1,param_2,param_3);
@@ -3868,7 +3891,7 @@ void Vec_InsertElementsAt(int param_1,uint param_2,undefined8 *param_3)
     }
     iVar2 = *(int *)(in_ECX + 8);
     if ((uint)(iVar2 - param_1 >> 4) < param_2) {
-      FUN_005b1480(param_1,iVar2,param_2 * 0x10 + param_1);
+      Thunk_Vec_CopyRecords16(param_1,iVar2,param_2 * 0x10 + param_1);
       local_8 = 2;
       FUN_005b1220(*(int *)(in_ECX + 8),param_2 - (*(int *)(in_ECX + 8) - param_1 >> 4),&local_24);
       *(int *)(in_ECX + 8) = *(int *)(in_ECX + 8) + param_2 * 0x10;
@@ -3877,9 +3900,9 @@ void Vec_InsertElementsAt(int param_1,uint param_2,undefined8 *param_3)
       return;
     }
     iVar5 = iVar2 + param_2 * -0x10;
-    uVar3 = FUN_005b1480(iVar5,iVar2,iVar2);
+    uVar3 = Thunk_Vec_CopyRecords16(iVar5,iVar2,iVar2);
     *(undefined4 *)(in_ECX + 8) = uVar3;
-    FUN_005b12d0(param_1,iVar5,iVar2);
+    Thunk_Array_CopyBackward16(param_1,iVar5,iVar2);
     Array_FillVec4(param_1,param_2 * 0x10 + param_1,&local_24);
   }
   ExceptionList = local_10;
@@ -3933,7 +3956,7 @@ void gaia::Condition_IsWithin::ctor_dtor(undefined4 param_1)
   Condition::ctor_dtor(param_1);
   local_4 = 0;
   *in_ECX = vftable;
-  FUN_00586510(uVar1);
+  Obj_InitFromString(uVar1);
   in_ECX[0x29] = 0;
   in_ECX[0x2a] = 0;
   in_ECX[0x2b] = 0;
@@ -3986,13 +4009,14 @@ void gaia::Condition_IsWithin::vf36(char param_1)
 
 
 
-// 005b1990  FUN_005b1990
+// 005b1990  Actor_UpdateAudioSlots
 
 /* WARNING: Removing unreachable block (ram,0x005b1b20) */
 /* WARNING: Removing unreachable block (ram,0x005b1b24) */
-/* AI guess (low): Actor_UpdateAudioSlots - Iterates list, toggles state via vfunc 0x120 */
+/* AI guess (low): Actor_UpdateAudioSlots - Iterates list, toggles state via vfunc 0x120
+   AI name (med): Iterates slots, toggles state via vfunc 0x120 */
 
-undefined4 FUN_005b1990(void)
+undefined4 Actor_UpdateAudioSlots(void)
 
 {
   int *piVar1;
@@ -4015,7 +4039,7 @@ undefined4 FUN_005b1990(void)
   if ((&DAT_011e8cf4)[uVar6 * 2] != *(int *)(*(int *)(in_ECX + 0x54) + 0x70)) {
     uVar5 = 0;
   }
-  FUN_00588470(uVar5);
+  State_GetOutputForMode(uVar5);
   iVar8 = *(int *)(in_ECX + 0xa4);
   *(undefined1 *)(in_ECX + 0x69) = 1;
   uVar7 = 0;
@@ -4024,14 +4048,14 @@ undefined4 FUN_005b1990(void)
       uVar6 = *(uint *)(iVar8 + 0xc) & 0xffff;
       piVar1 = (int *)(&DAT_011e8cf0)[uVar6 * 2];
       if (((&DAT_011e8cf4)[uVar6 * 2] == *(int *)(iVar8 + 0xc)) && (piVar1 != (int *)0x0)) {
-        cVar3 = FUN_0059fd60(iVar8,0);
+        cVar3 = Obj_TestRadiusSubobject84(iVar8,0);
         if ((*(char *)(in_ECX + 0x6d) != '\0') &&
            (((cVar3 != '\0' && (cVar4 = Tree_IsAncestorOf(DAT_01279f44), cVar4 != '\0')) &&
             (fVar9 = (float10)(**(code **)(*piVar1 + 0x120))(), (float10)3.0 < fVar9)))) {
           cVar3 = '\0';
         }
         if ((bool)cVar3 == (*(char *)(in_ECX + 0x6c) == '\0')) {
-          FUN_005b6420(piVar1);
+          List_PushBackNode(piVar1);
           if ((*(char *)(in_ECX + 0x69) != '\0') && (!bVar2)) {
             local_11 = 1;
             goto LAB_005b1af2;
@@ -4146,11 +4170,12 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 005b1d50  FUN_005b1d50
+// 005b1d50  Scene_UpdateEntityBounds
 
-/* AI guess (low): Scene_UpdateEntityBounds - updates per-entity bounds via virtual calls */
+/* AI guess (low): Scene_UpdateEntityBounds - updates per-entity bounds via virtual calls
+   AI name (med): Rebuilds per-entity bounds list via virtual calls */
 
-void FUN_005b1d50(void)
+void Scene_UpdateEntityBounds(void)
 
 {
   undefined4 uVar1;
@@ -4178,7 +4203,7 @@ void FUN_005b1d50(void)
   local_30 = 0;
   local_2c = 0xffffffff;
   local_c = 0;
-  FUN_005b2810(local_38);
+  Obj_LookupEntryAndCall(local_38);
   iVar2 = *(int *)(in_ECX + 0xa8);
   if (*(int *)(in_ECX + 0xa4) != iVar2) {
     local_44 = local_44 & 0xffffff00;
@@ -4210,12 +4235,13 @@ void FUN_005b1d50(void)
 
 
 
-// 005b1eb0  FUN_005b1eb0
+// 005b1eb0  Entities_UpdateAndDispatch
 
 /* AI guess (low): Entities_UpdateAndDispatch - Loops entities with vtable checks and dispatches
-   updates */
+   updates
+   AI name (med): Loops entities with vtable checks, dispatches updates */
 
-void FUN_005b1eb0(void)
+void Entities_UpdateAndDispatch(void)
 
 {
   char cVar1;
@@ -4329,13 +4355,13 @@ void gaia::Condition_IsWithin::vf33(void)
   case 4:
   case 0xf:
   case 0x12:
-    FUN_005b1eb0();
+    Entities_UpdateAndDispatch();
     break;
   default:
-    FUN_005b1d50();
+    Scene_UpdateEntityBounds();
   }
-  FUN_005b4b50();
-  cVar2 = FUN_005b1990();
+  Thunk_List_UnlinkAll();
+  cVar2 = Actor_UpdateAudioSlots();
   if (*(char *)(in_ECX + 0x68) == '\0') {
     if ((cVar2 == '\0') && (*(char *)(in_ECX + 0x6b) != '\0')) {
       *(int *)(in_ECX + 0x70) = *(int *)(in_ECX + 0x70) + 1;
@@ -4397,7 +4423,7 @@ void gaia::Action::ctor_dtor(undefined4 param_1)
   Adept::AICoreObject::ctor_dtor(param_1);
   local_4 = 0;
   *in_ECX = vftable;
-  FUN_00586510(uVar1);
+  Obj_InitFromString(uVar1);
   *(undefined1 *)(in_ECX + 0x14) = 0;
   *(undefined1 *)(in_ECX + 0x12) = 0;
   in_ECX[0x13] = 0;
@@ -4492,7 +4518,8 @@ void gaia::Action::vf00(byte param_1)
 
 // 005b2330  FUN_005b2330
 
-/* AI guess (low): Obj_DispatchStateCheck - Looks up object and dispatches on state code */
+/* AI guess (low): Obj_DispatchStateCheck - Looks up object and dispatches on state code
+   AI guess (low): Obj_DispatchStateCheck - Looks up object, dispatches on state code 0xc */
 
 void FUN_005b2330(undefined4 param_1)
 
@@ -4507,7 +4534,7 @@ void FUN_005b2330(undefined4 param_1)
   if ((&DAT_011e8cf4)[uVar3 * 2] != *(int *)(*(int *)(in_ECX + 0x54) + 0x70)) {
     uVar2 = 0;
   }
-  iVar1 = FUN_00587d40(uVar2);
+  iVar1 = Class_GetLazyHandle(uVar2);
   if (iVar1 == 0xc) {
     Class_DispatchStateObjects(param_1,*(undefined4 *)(in_ECX + 0x54));
     return;
@@ -4519,11 +4546,12 @@ void FUN_005b2330(undefined4 param_1)
 
 
 
-// 005b23d0  FUN_005b23d0
+// 005b23d0  Obj_DispatchByStateCode
 
-/* AI guess (low): Ctl_SelectFromTable_005b23d0 - table lookup, branches on result 0xc */
+/* AI guess (low): Ctl_SelectFromTable_005b23d0 - table lookup, branches on result 0xc
+   AI name (med): Table lookup, dispatches by state code 0xc */
 
-void FUN_005b23d0(undefined4 param_1)
+void Obj_DispatchByStateCode(undefined4 param_1)
 
 {
   int iVar1;
@@ -4536,7 +4564,7 @@ void FUN_005b23d0(undefined4 param_1)
   if ((&DAT_011e8cf4)[uVar3 * 2] != *(int *)(*(int *)(in_ECX + 0x54) + 0x70)) {
     uVar2 = 0;
   }
-  iVar1 = FUN_00587d40(uVar2);
+  iVar1 = Class_GetLazyHandle(uVar2);
   if (iVar1 == 0xc) {
     Obj_DispatchByTypeTag(param_1,*(undefined4 *)(in_ECX + 0x54));
     return;
@@ -4550,7 +4578,8 @@ void FUN_005b23d0(undefined4 param_1)
 
 // 005b2470  FUN_005b2470
 
-/* AI guess (low): Class_SetFromHandleLookup - handle lookup then forwards result to helper */
+/* AI guess (low): Class_SetFromHandleLookup - handle lookup then forwards result to helper
+   AI guess (low): Obj_CallStateByHandle - Handle lookup then forwards result to helper */
 
 void FUN_005b2470(void)
 
@@ -4560,21 +4589,21 @@ void FUN_005b2470(void)
   
   uVar1 = *(uint *)(*(int *)(in_ECX + 0x54) + 0x70) & 0xffff;
   if ((&DAT_011e8cf4)[uVar1 * 2] == *(int *)(*(int *)(in_ECX + 0x54) + 0x70)) {
-    FUN_00587d40((&DAT_011e8cf0)[uVar1 * 2]);
+    Class_GetLazyHandle((&DAT_011e8cf0)[uVar1 * 2]);
     return;
   }
-  FUN_00587d40(0);
+  Class_GetLazyHandle(0);
   return;
 }
 
 
 
-// 005b24d0  FUN_005b24d0
+// 005b24d0  Obj_CheckStateAndDispatch
 
 /* AI guess (low): Obj_CheckStateAndDispatch - handle state check then dispatch to one of two calls
-    */
+   AI name (med): Checks state code, dispatches to one of two calls */
 
-void FUN_005b24d0(void)
+void Obj_CheckStateAndDispatch(void)
 
 {
   int iVar1;
@@ -4587,13 +4616,13 @@ void FUN_005b24d0(void)
   if ((&DAT_011e8cf4)[uVar3 * 2] != *(int *)(*(int *)(in_ECX + 0x54) + 0x70)) {
     uVar2 = 0;
   }
-  iVar1 = FUN_00587d40(uVar2);
+  iVar1 = Class_GetLazyHandle(uVar2);
   if (iVar1 == 0xc) {
-    FUN_005b4b60();
+    Obj_GetFirstChild();
     return;
   }
   uVar2 = Handle_ResolveSelfPtr();
-  FUN_00588470(uVar2);
+  State_GetOutputForMode(uVar2);
   return;
 }
 
@@ -4648,10 +4677,10 @@ void gaia::Action::vf02(int *param_1,int param_2)
 {
   int in_ECX;
   
-  thunk_FUN_0046df80(param_1,param_2);
+  Serialize_WriteSizeWord(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x50,1);
-    FUN_00585c50(param_1,in_ECX + 0x1c);
+    Wrap_ArchiveWriteWString(param_1,in_ECX + 0x1c);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x48,1);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x50,1);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x4c,4);
@@ -4671,11 +4700,11 @@ void gaia::Action::vf01(int *param_1,undefined4 param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_01279d60);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_01279d60);
   Adept::AICoreObject::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x50,1);
-    FUN_00586460(param_1,in_ECX + 0x1c);
+    Stream_ReadWStringTemp(param_1,in_ECX + 0x1c);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x48,1);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x50,1);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x4c,4);
@@ -4717,7 +4746,8 @@ undefined1 gaia::Condition_OnScreen::vf32(void)
 
 // 005b27b0  FUN_005b27b0
 
-/* AI guess (low): Wrap_005881c0 - Forwards to FUN_005881c0 */
+/* AI guess (low): Wrap_005881c0 - Forwards to FUN_005881c0
+   AI guess (low): Obj_DispatchStateByHandle - Handle lookup then forwards to state dispatch */
 
 void FUN_005b27b0(undefined4 param_1)
 
@@ -4737,11 +4767,12 @@ void FUN_005b27b0(undefined4 param_1)
 
 
 
-// 005b2810  FUN_005b2810
+// 005b2810  Obj_LookupEntryAndCall
 
-/* AI guess (low): Obj_LookupEntryAndCall - Resolves table entry from object, forwards to helper */
+/* AI guess (low): Obj_LookupEntryAndCall - Resolves table entry from object, forwards to helper
+   AI name (med): Resolves table entry from object, forwards to helper */
 
-void FUN_005b2810(undefined4 param_1)
+void Obj_LookupEntryAndCall(undefined4 param_1)
 
 {
   undefined4 uVar1;
@@ -4761,7 +4792,8 @@ void FUN_005b2810(undefined4 param_1)
 
 // 005b2870  FUN_005b2870
 
-/* AI guess (low): Handle_ReleaseTagged - looks up tagged table entry, passes to helper */
+/* AI guess (low): Handle_ReleaseTagged - looks up tagged table entry, passes to helper
+   AI guess (low): Handle_ReleaseTagged - Looks up tagged table entry, passes to helper */
 
 void FUN_005b2870(void)
 
@@ -4771,10 +4803,10 @@ void FUN_005b2870(void)
   
   uVar1 = *(uint *)(*(int *)(in_ECX + 0x54) + 0x70) & 0xffff;
   if ((&DAT_011e8cf4)[uVar1 * 2] == *(int *)(*(int *)(in_ECX + 0x54) + 0x70)) {
-    FUN_00588470((&DAT_011e8cf0)[uVar1 * 2]);
+    State_GetOutputForMode((&DAT_011e8cf0)[uVar1 * 2]);
     return;
   }
-  FUN_00588470(0);
+  State_GetOutputForMode(0);
   return;
 }
 
@@ -4782,7 +4814,8 @@ void FUN_005b2870(void)
 
 // 005b28d0  FUN_005b28d0
 
-/* AI guess (low): Class_DispatchByHandle - handle lookup then call helper */
+/* AI guess (low): Class_DispatchByHandle - handle lookup then call helper
+   AI guess (low): Class_DispatchByHandle - Handle lookup then calls helper */
 
 void FUN_005b28d0(void)
 
@@ -4792,10 +4825,10 @@ void FUN_005b28d0(void)
   
   uVar1 = *(uint *)(*(int *)(in_ECX + 0x54) + 0x70) & 0xffff;
   if ((&DAT_011e8cf4)[uVar1 * 2] == *(int *)(*(int *)(in_ECX + 0x54) + 0x70)) {
-    FUN_00587d40((&DAT_011e8cf0)[uVar1 * 2]);
+    Class_GetLazyHandle((&DAT_011e8cf0)[uVar1 * 2]);
     return;
   }
-  FUN_00587d40(0);
+  Class_GetLazyHandle(0);
   return;
 }
 
@@ -4864,7 +4897,7 @@ void gaia::Condition::ctor_dtor(undefined4 param_1)
   *in_ECX = vftable;
   in_ECX[7] = 0;
   local_4 = 1;
-  FUN_00586510(uVar1);
+  Obj_InitFromString(uVar1);
   in_ECX[0x14] = 0;
   *(undefined1 *)((int)in_ECX + 0x21) = 0;
   *(undefined8 *)(in_ECX + 0x18) = 0;
@@ -4922,14 +4955,14 @@ void gaia::Condition::vf01(int *param_1,undefined4 param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_01279d64);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_01279d64);
   Adept::AICoreObject::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))((undefined1 *)(in_ECX + 0x21),1);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x50,4);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x60,8);
     (**(code **)(*param_1 + 0x18))((undefined1 *)(in_ECX + 0x20),1);
-    FUN_00586460(param_1,in_ECX + 0x24);
+    Stream_ReadWStringTemp(param_1,in_ECX + 0x24);
     if (*(char *)(DAT_0126de9c + 0x20) == '\0') {
       *(undefined1 *)(in_ECX + 0x21) = *(undefined1 *)(in_ECX + 0x20);
     }
@@ -4946,13 +4979,13 @@ void gaia::Condition::vf02(int *param_1,int param_2)
 {
   int in_ECX;
   
-  thunk_FUN_0046df80(param_1,param_2);
+  Serialize_WriteSizeWord(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x21,1);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x50,4);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x60,8);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x20,1);
-    FUN_00585c50(param_1,in_ECX + 0x24);
+    Wrap_ArchiveWriteWString(param_1,in_ECX + 0x24);
   }
   return;
 }
@@ -5124,7 +5157,7 @@ void gaia::CinemaTrigger::vf01(undefined4 param_1,undefined4 param_2,undefined4 
 {
   undefined4 uVar1;
   
-  uVar1 = FUN_0048dec0(param_2,DAT_01279d68);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_01279d68);
   Trigger::vf01(param_1,uVar1,param_3);
   return;
 }
@@ -5900,8 +5933,8 @@ LAB_005b434d:
     *(undefined1 *)((int)in_ECX + 0x6a) = 0;
   }
   if (*(char *)((int)in_ECX + 0x26) != '\0') {
-    FUN_005cd3b0();
-    FUN_005cd380();
+    Class_CopyStampIfDirty();
+    Obj_InitTimestamped();
     in_ECX[0x2e] = in_ECX[0x2b];
   }
   if (*(char *)((int)in_ECX + 0x25) != '\0') {
@@ -6054,11 +6087,12 @@ void Shutdown_ReleaseDat01279d70(void)
 
 
 
-// 005b4b50  FUN_005b4b50
+// 005b4b50  Thunk_List_UnlinkAll
 
-/* AI guess (low): Thunk_UnkFunc0046bd30 - tail thunk to another routine */
+/* AI guess (low): Thunk_UnkFunc0046bd30 - tail thunk to another routine
+   AI name (med): Forwards directly to List_UnlinkAll */
 
-void FUN_005b4b50(void)
+void Thunk_List_UnlinkAll(void)
 
 {
   List_UnlinkAll();
@@ -6067,11 +6101,12 @@ void FUN_005b4b50(void)
 
 
 
-// 005b4b60  FUN_005b4b60
+// 005b4b60  Obj_GetFirstChild
 
-/* AI guess (low): Obj_GetFirstChild - Returns first child when count nonzero */
+/* AI guess (low): Obj_GetFirstChild - Returns first child when count nonzero
+   AI name (med): Returns first child when count is nonzero */
 
-undefined4 FUN_005b4b60(void)
+undefined4 Obj_GetFirstChild(void)
 
 {
   int iVar1;
@@ -6716,7 +6751,7 @@ void gaia::Trigger::vf02(int *param_1,int param_2)
   iStack_38 = param_2;
   piStack_3c = param_1;
   uStack_40 = 0x5b59d8;
-  thunk_FUN_0046df80();
+  Serialize_WriteSizeWord();
   iVar7 = 0;
   if (*(int *)(param_2 + 0xc) < 1) {
     iStack_38 = in_ECX + 0x1c;
@@ -6919,7 +6954,7 @@ void gaia::TriggerList::vf02(int *param_1,int param_2)
   int iVar2;
   uint local_14 [4];
   
-  FUN_0046df80(param_1,param_2);
+  Serialize_WriteSizeWord(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
     local_14[0] = Pool_ReleaseInactiveNodes();
     local_14[0] = local_14[0] & 0xffff;
@@ -7174,11 +7209,12 @@ int Array_ElemAddr4(int param_1,int param_2,undefined4 param_3)
 
 
 
-// 005b6380  FUN_005b6380
+// 005b6380  Vector_InsertIterAt
 
-/* AI guess (low): Vector_InsertIterAt - computes index from pointer then inserts */
+/* AI guess (low): Vector_InsertIterAt - computes index from pointer then inserts
+   AI name (med): Computes index from pointer then inserts range */
 
-void FUN_005b6380(int *param_1,int param_2,undefined4 param_3)
+void Vector_InsertIterAt(int *param_1,int param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -7211,11 +7247,12 @@ void Wrap_005b5fd0(undefined4 param_1,undefined4 param_2)
 
 
 
-// 005b6420  FUN_005b6420
+// 005b6420  List_PushBackNode
 
-/* AI guess (low): List_PushBackNode - appends node to list with length check */
+/* AI guess (low): List_PushBackNode - appends node to list with length check
+   AI name (med): Appends node to list with length check */
 
-void FUN_005b6420(int param_1)
+void List_PushBackNode(int param_1)
 
 {
   int iVar1;
@@ -7276,11 +7313,12 @@ void List_CopyNodes(int param_1)
 
 
 
-// 005b6510  FUN_005b6510
+// 005b6510  Cache_CollectMatchingEntries
 
-/* AI guess (low): Vector_BuildFromRange - Builds vector with length checks, purpose unclear */
+/* AI guess (low): Vector_BuildFromRange - Builds vector with length checks, purpose unclear
+   AI name (med): Collects cache entries matching ancestor and table lookups */
 
-void FUN_005b6510(int param_1)
+void Cache_CollectMatchingEntries(int param_1)
 
 {
   char cVar1;
@@ -7396,7 +7434,7 @@ void gaia::TriggerList::vf01(int *param_1,undefined4 param_2,int param_3)
   uVar2 = DAT_01106d90 ^ (int)register0x00000010 - 0x6648U;
   ExceptionList = &local_c;
   local_662c = param_1;
-  FUN_0046d8a0(param_1,param_2,param_3);
+  Stub_NoOp_46d8a0(param_1,param_2,param_3);
   if (*(int *)(param_3 + 0xc) < 1) {
     local_6638 = 0;
     (**(code **)(*param_1 + 0x18))(&local_6638,2,uVar2);
@@ -7408,7 +7446,7 @@ void gaia::TriggerList::vf01(int *param_1,undefined4 param_2,int param_3)
         uStack_6620 = 0;
         uStack_4 = 0;
         iStack_661c = 0;
-        FUN_0048e5b0();
+        Class_ResetFlags();
         uStack_4 = 1;
         iVar3 = Serial_CreateObjectFromClass(param_1,&ppuStack_6628,4,DAT_01279d6c);
         if (0 < iStack_661c) {
@@ -7453,11 +7491,12 @@ void gaia::TriggerList::vf01(int *param_1,undefined4 param_2,int param_3)
 
 
 
-// 005b6890  FUN_005b6890
+// 005b6890  List_RebuildFromIterator
 
-/* AI guess (low): List_RebuildFromIterator - rebuilds list nodes from iterator, frees old node */
+/* AI guess (low): List_RebuildFromIterator - rebuilds list nodes from iterator, frees old node
+   AI name (med): Rebuilds list nodes from iterator, frees old node */
 
-void FUN_005b6890(int param_1)
+void List_RebuildFromIterator(int param_1)
 
 {
   int iVar1;
@@ -7494,11 +7533,12 @@ void FUN_005b6890(int param_1)
 
 
 
-// 005b69e0  FUN_005b69e0
+// 005b69e0  Thunk_RefArray_CopyAddRef
 
-/* AI guess (low): Wrap_Forward3 - forwards three args to FUN_005b5950 */
+/* AI guess (low): Wrap_Forward3 - forwards three args to FUN_005b5950
+   AI name (med): Forwards three args to RefArray_CopyAddRef */
 
-void FUN_005b69e0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Thunk_RefArray_CopyAddRef(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   RefArray_CopyAddRef(param_1,param_2,param_3);
@@ -7507,11 +7547,12 @@ void FUN_005b69e0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 005b6a10  FUN_005b6a10
+// 005b6a10  Obj_RebuildEntryList
 
-/* AI guess (low): Obj_RebuildEntryList - Rebuilds list entries after thunk, loops over range */
+/* AI guess (low): Obj_RebuildEntryList - Rebuilds list entries after thunk, loops over range
+   AI name (med): Unlinks list then rebuilds entries over range */
 
-void FUN_005b6a10(void)
+void Obj_RebuildEntryList(void)
 
 {
   char cVar1;
@@ -7531,7 +7572,7 @@ void FUN_005b6a10(void)
     do {
       cVar1 = Str_IsBlankWide();
       if (cVar1 == '\0') {
-        iVar2 = FUN_004b7160(iVar4,1);
+        iVar2 = Map_LockedFindHandle(iVar4,1);
         if (iVar2 == 0) {
           local_8 = 0;
         }
@@ -7561,7 +7602,7 @@ void gaia::CinemaTrigger::vf39(void)
   int in_ECX;
   undefined4 *puVar1;
   
-  FUN_005b6a10();
+  Obj_RebuildEntryList();
   puVar1 = *(undefined4 **)(in_ECX + 0x9c);
   if (puVar1 != *(undefined4 **)(in_ECX + 0xa0)) {
     do {
@@ -7589,7 +7630,7 @@ void gaia::Trigger::vf36(void)
   code *pcVar1;
   int *in_ECX;
   
-  FUN_005b6a10();
+  Obj_RebuildEntryList();
   pcVar1 = *(code **)(*in_ECX + 0xe0);
   *(undefined1 *)(in_ECX + 0x1a) = 0;
   (*pcVar1)((char)in_ECX[0xc]);
@@ -7883,7 +7924,7 @@ void Vector_InsertRangeCopy(int param_1,uint param_2,int *param_3)
     else {
       iVar1 = *(int *)(in_ECX + 8);
       if ((uint)(iVar1 - param_1 >> 2) < uVar6) {
-        FUN_005b69e0(param_1,iVar1,uVar6 * 4 + param_1);
+        Thunk_RefArray_CopyAddRef(param_1,iVar1,uVar6 * 4 + param_1);
         local_8 = CONCAT31(local_8._1_3_,3);
         Array_ElemAddr4(*(int *)(in_ECX + 8),param_2 - (*(int *)(in_ECX + 8) - param_1 >> 2),
                         &param_3);
@@ -7892,7 +7933,7 @@ void Vector_InsertRangeCopy(int param_1,uint param_2,int *param_3)
       }
       else {
         iVar2 = iVar1 + uVar6 * -4;
-        uVar3 = FUN_005b69e0(iVar2,iVar1,iVar1);
+        uVar3 = Thunk_RefArray_CopyAddRef(iVar2,iVar1,iVar1);
         *(undefined4 *)(in_ECX + 8) = uVar3;
         Wrap_Fill3WithScalar(param_1,iVar2,iVar1);
         RefStrArray_CopyRange(param_1,uVar6 * 4 + param_1,&param_3);
@@ -8152,12 +8193,12 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 005b76f0  FUN_005b76f0
+// 005b76f0  Vector_IndexToIterator
 
 /* AI guess (low): Vector_IndexToIterator_5b76f0 - Converts element pointer to index, then iterator
-    */
+   AI name (med): Converts element pointer to index, then inserts */
 
-void FUN_005b76f0(int *param_1,int param_2,undefined4 param_3)
+void Vector_IndexToIterator(int *param_1,int param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -8307,7 +8348,7 @@ void gaia::Trigger::vf01(int *param_1,int param_2,int param_3)
   piStack_30 = (int *)DAT_01279d6c;
   piStack_34 = (int *)param_2;
   iStack_38 = 0x5b7952;
-  piStack_30 = (int *)FUN_0048dec0();
+  piStack_30 = (int *)Table_FindIndexBinary();
   piStack_34 = param_1;
   iStack_38 = 0x5b795f;
   Adept::AICoreObject::vf01();
@@ -8696,7 +8737,7 @@ void gaia::State::vf01(int *param_1,uint *param_2,int param_3)
   
   iVar1 = param_3;
   iVar4 = param_3;
-  uVar3 = FUN_0048dec0(param_2,DAT_01279d74);
+  uVar3 = Table_FindIndexBinary(param_2,DAT_01279d74);
   Adept::AICoreObject::vf01(param_1,uVar3,iVar4);
   if (*(int *)(iVar1 + 0xc) < 1) {
     Stream_ReadWString(param_1,in_ECX + 0x1c);
@@ -8723,7 +8764,7 @@ void gaia::State::vf02(int *param_1,int param_2)
 {
   int in_ECX;
   
-  thunk_FUN_0046df80(param_1,param_2);
+  Serialize_WriteSizeWord(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
     Archive_WriteWString(param_1,in_ECX + 0x1c);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x30,4);
@@ -8815,7 +8856,7 @@ void Singleton_DestroyE(void)
 void gaia::MissCineCoreAI::vf4D(void)
 
 {
-  FUN_005cd380();
+  Obj_InitTimestamped();
   Platoon::vf4D();
   return;
 }
@@ -8838,11 +8879,12 @@ void gaia::MissCineCoreAI::vf31(void)
 
 
 
-// 005b8430  FUN_005b8430
+// 005b8430  List_FindNextMarked
 
-/* AI guess (low): List_FindNextMarked - walks list until node flag set */
+/* AI guess (low): List_FindNextMarked - walks list until node flag set
+   AI name (med): Walks list until node flag is set */
 
-void FUN_005b8430(int *param_1)
+void List_FindNextMarked(int *param_1)
 
 {
   char cVar1;
@@ -9016,7 +9058,7 @@ void gaia::MissCineCoreAI::vf5A(int param_1,undefined4 param_2)
 
 {
   if (param_1 == 0x16) {
-    FUN_005f5e40(param_2);
+    Obj_SetFirstDword(param_2);
   }
   return;
 }
@@ -9159,11 +9201,12 @@ void List_RelinkNode(int param_1)
 
 
 
-// 005b8980  FUN_005b8980
+// 005b8980  Thunk_Tree_IterIncrementB
 
-/* AI guess (low): Thunk_ForwardInner - Single forwarding call to FUN_005b8530 */
+/* AI guess (low): Thunk_ForwardInner - Single forwarding call to FUN_005b8530
+   AI name (med): Forwards directly to Tree_IterIncrementB */
 
-void FUN_005b8980(void)
+void Thunk_Tree_IterIncrementB(void)
 
 {
   Tree_IterIncrementB();
@@ -9304,11 +9347,12 @@ void Ref_ReleasePairB(void)
 
 
 
-// 005b8cf0  FUN_005b8cf0
+// 005b8cf0  Thunk_Tree_IteratorDecrement
 
-/* AI guess (low): Wrap_Unk_5b88d0 - calls one unnamed function */
+/* AI guess (low): Wrap_Unk_5b88d0 - calls one unnamed function
+   AI name (med): Forwards directly to Tree_IteratorDecrement */
 
-void FUN_005b8cf0(void)
+void Thunk_Tree_IteratorDecrement(void)
 
 {
   Tree_IteratorDecrement();
@@ -9445,11 +9489,12 @@ LAB_005b8f5b:
 
 
 
-// 005b8fe0  FUN_005b8fe0
+// 005b8fe0  Ctor_InitTripleHandle
 
-/* AI guess (low): Ctor_InitTripleHandle - zeroes three pointers, sets flags */
+/* AI guess (low): Ctor_InitTripleHandle - zeroes three pointers, sets flags
+   AI name (med): Zeroes three pointers, sets two flag bytes */
 
-void FUN_005b8fe0(void)
+void Ctor_InitTripleHandle(void)
 
 {
   undefined4 *puVar1;
@@ -9503,11 +9548,12 @@ void SharedPair_Init(undefined4 param_1,undefined4 param_2,undefined4 param_3,in
 
 
 
-// 005b90a0  FUN_005b90a0
+// 005b90a0  Obj_DestroyWithOptionalFree
 
-/* AI guess (low): Wrap_DestroyObject - calls cleanup then optional scalar delete */
+/* AI guess (low): Wrap_DestroyObject - calls cleanup then optional scalar delete
+   AI name (med): Releases pair, frees object when flag bit set */
 
-void FUN_005b90a0(byte param_1)
+void Obj_DestroyWithOptionalFree(byte param_1)
 
 {
   undefined4 in_ECX;
@@ -9522,11 +9568,12 @@ void FUN_005b90a0(byte param_1)
 
 
 
-// 005b90d0  FUN_005b90d0
+// 005b90d0  Thunk_Copy_DwordRange_B
 
-/* AI guess (low): Wrap_CallUnk5b8a90 - forwards three args to one helper */
+/* AI guess (low): Wrap_CallUnk5b8a90 - forwards three args to one helper
+   AI name (med): Forwards three args to Copy_DwordRange helper */
 
-void FUN_005b90d0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Thunk_Copy_DwordRange_B(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   Copy_DwordRange_005b8a90(param_1,param_2,param_3);
@@ -9680,7 +9727,7 @@ void Connect::ParamErrorBase::ctor_dtor(void)
         local_6630 = 0;
         local_c = 0;
         local_662c = 0;
-        FUN_0048e5b0();
+        Class_ResetFlags();
         local_c = 1;
         piVar2 = (int *)IO_ConstructStreamAndCall(piVar4,&local_6638,4,DAT_01279d70);
         if (0 < local_662c) {
@@ -9692,7 +9739,7 @@ void Connect::ParamErrorBase::ctor_dtor(void)
             return;
           }
         }
-        FUN_005b6890(local_6644 + 0xcc);
+        List_RebuildFromIterator(local_6644 + 0xcc);
         (**(code **)(*piVar2 + 0x1c))();
         iStack_6640 = local_6644 + 0xcc;
         uStack_663c = 0;
@@ -9726,11 +9773,12 @@ void Connect::ParamErrorBase::ctor_dtor(void)
 
 
 
-// 005b9570  FUN_005b9570
+// 005b9570  Thunk_Tree_IteratorDecrement_B
 
-/* AI guess (low): Wrap_Unk005b88d0 - single call wrapper */
+/* AI guess (low): Wrap_Unk005b88d0 - single call wrapper
+   AI name (med): Forwards directly to Tree_IteratorDecrement */
 
-void FUN_005b9570(void)
+void Thunk_Tree_IteratorDecrement_B(void)
 
 {
   Tree_IteratorDecrement();
@@ -9770,7 +9818,7 @@ void List_InitSentinel19(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_005b8fe0();
+  iVar1 = Ctor_InitTripleHandle();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x19) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -9782,12 +9830,14 @@ void List_InitSentinel19(void)
 
 
 
-// 005b95f0  FUN_005b95f0
+// 005b95f0  Factory_CreateWith4Args
 
-/* AI guess (low): Factory_CreateWith4Args - allocates and forwards five args */
+/* AI guess (low): Factory_CreateWith4Args - allocates and forwards five args
+   AI name (med): Allocates object and inits with five args */
 
-int FUN_005b95f0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                undefined4 param_5)
+int Factory_CreateWith4Args
+              (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+              undefined4 param_5)
 
 {
   int iVar1;
@@ -9917,11 +9967,12 @@ void gaia::MissCineCoreAI::vf02(int *param_1,int param_2)
 
 
 
-// 005b9890  FUN_005b9890
+// 005b9890  Pair_InitFromTreeFind
 
-/* AI guess (low): Pair_InitFromTreeFind - initializes pair from tree lookup result */
+/* AI guess (low): Pair_InitFromTreeFind - initializes pair from tree lookup result
+   AI name (med): Initializes pair from tree lookup result */
 
-int * FUN_005b9890(int *param_1,undefined4 param_2)
+int * Pair_InitFromTreeFind(int *param_1,undefined4 param_2)
 
 {
   int *piVar1;
@@ -9950,7 +10001,7 @@ void Tree_InitHeadNode_4(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_005b8fe0();
+  iVar1 = Ctor_InitTripleHandle();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x19) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -9995,8 +10046,9 @@ void std::length_error::ctor_dtor
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_34,(ThrowInfo *)&DAT_010509d0);
   }
-  piVar5 = (int *)FUN_005b95f0(*(undefined4 *)(in_ECX + 4),param_3,*(undefined4 *)(in_ECX + 4),
-                               param_4,0);
+  piVar5 = (int *)Factory_CreateWith4Args
+                            (*(undefined4 *)(in_ECX + 4),param_3,*(undefined4 *)(in_ECX + 4),param_4
+                             ,0);
   *(int *)(in_ECX + 8) = *(int *)(in_ECX + 8) + 1;
   if (param_3 == *(undefined4 **)(in_ECX + 4)) {
     (*(undefined4 **)(in_ECX + 4))[1] = piVar5;
@@ -10159,7 +10211,7 @@ void std::out_of_range::ctor_dtor(undefined4 param_1,int *param_2)
   puVar1 = *(undefined4 **)(in_ECX + 4);
   if ((int *)*puVar1 == param_2) {
     if (*(char *)((int)piVar7 + 0x19) == '\0') {
-      piVar3 = (int *)FUN_005b8430(piVar7);
+      piVar3 = (int *)List_FindNextMarked(piVar7);
     }
     else {
       piVar3 = piVar5;
@@ -10380,17 +10432,17 @@ void Vec4_InsertRange(int param_1,int param_2,int param_3)
     }
     iVar6 = *(int *)(in_ECX + 8);
     if ((uint)(iVar6 - param_1 >> 2) < uVar2) {
-      FUN_0058ee40(param_1,iVar6,uVar2 * 4 + param_1);
+      Thunk_Copy_NonNullDwords(param_1,iVar6,uVar2 * 4 + param_1);
       iVar6 = param_2 + (*(int *)(in_ECX + 8) - param_1 >> 2) * 4;
       local_8 = 2;
-      FUN_005b90d0(iVar6,param_3,*(int *)(in_ECX + 8));
+      Thunk_Copy_DwordRange_B(iVar6,param_3,*(int *)(in_ECX + 8));
       *(int *)(in_ECX + 8) = *(int *)(in_ECX + 8) + uVar2 * 4;
       CopyRange_DWords(param_2,iVar6,param_1);
       ExceptionList = local_10;
       return;
     }
     iVar5 = iVar6 + uVar2 * -4;
-    uVar3 = FUN_0058ee40(iVar5,iVar6,iVar6);
+    uVar3 = Thunk_Copy_NonNullDwords(iVar5,iVar6,iVar6);
     *(undefined4 *)(in_ECX + 8) = uVar3;
     Mem_CopyBackwardDwords_0058de80(param_1,iVar5,iVar6);
     CopyRange_DWords(param_2,param_3,param_1);
@@ -10481,7 +10533,7 @@ undefined4 gaia::MissCineCoreAI::vf58(undefined4 param_1,undefined4 *param_2)
     *param_2 = 0x15;
     return 0;
   }
-  uVar2 = FUN_005b9890(local_c,param_1);
+  uVar2 = Pair_InitFromTreeFind(local_c,param_1);
   ListIter_AssignFrom(uVar2);
   uVar2 = Encounter::vf58(param_1,param_2);
   return uVar2;
@@ -10583,11 +10635,12 @@ void List_ResetSentinelC(void)
 
 
 
-// 005ba400  FUN_005ba400
+// 005ba400  Tree_InsertNodeOrdered
 
-/* AI guess (low): Tree_InsertNodeOrdered - inserts tree node using comparison helpers */
+/* AI guess (low): Tree_InsertNodeOrdered - inserts tree node using comparison helpers
+   AI name (med): Inserts tree node using ordered comparison helpers */
 
-undefined4 * FUN_005ba400(undefined4 *param_1,int *param_2,undefined4 param_3)
+undefined4 * Tree_InsertNodeOrdered(undefined4 *param_1,int *param_2,undefined4 param_3)
 
 {
   int *piVar1;
@@ -10782,7 +10835,7 @@ LAB_005ba6cc:
     InterlockedIncrement((LONG *)(local_10 + -4));
   }
   local_4 = CONCAT31(local_4._1_3_,1);
-  piVar7 = (int *)FUN_005ba400(&param_1,iVar3,&local_18);
+  piVar7 = (int *)Tree_InsertNodeOrdered(&param_1,iVar3,&local_18);
   iVar3 = *piVar7;
   Ref_ReleasePairB();
   if ((local_1c != 0) && (LVar8 = InterlockedDecrement((LONG *)(local_1c + -4)), LVar8 == 0)) {
@@ -10847,7 +10900,7 @@ void gaia::MissCineCoreAI::vf01(int *param_1,undefined4 param_2,uint param_3)
   uStack_6664 = param_3;
   local_6634 = param_3;
   local_6640 = in_ECX;
-  uVar3 = FUN_0048dec0(param_2,DAT_01279d78);
+  uVar3 = Table_FindIndexBinary(param_2,DAT_01279d78);
   AI::vf01(param_1,uVar3);
   if (*(int *)(param_3 + 0xc) < 1) {
     uStack_6664 = 2;
@@ -10908,7 +10961,7 @@ void gaia::MissCineCoreAI::vf01(int *param_1,undefined4 param_2,uint param_3)
         uStack_6638 = 0;
         uStack_1c = 2;
         local_6634 = 0;
-        FUN_0048e5b0();
+        Class_ResetFlags();
         uStack_1c = 3;
         iVar9 = Serial_CreateObjectFromClass(param_1,&local_6640,4,DAT_01279cbc);
         if (0 < (int)local_6634) {
@@ -10934,7 +10987,7 @@ void gaia::MissCineCoreAI::vf01(int *param_1,undefined4 param_2,uint param_3)
         }
         else {
           puVar1 = in_ECX[0x69];
-          FUN_0058d4a0(puVar1,1,&uStack_6660,in_ECX + 0x67,uStack_664c,0);
+          Struct_CopyWithOffset(puVar1,1,&uStack_6660,in_ECX + 0x67,uStack_664c,0);
           in_ECX[0x69] = puVar1 + 4;
         }
         uStack_1c = 0xffffffff;
@@ -11013,7 +11066,7 @@ void Tree_InitSentinelNode(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_005b8fe0();
+  iVar1 = Ctor_InitTripleHandle();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x19) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -11035,7 +11088,7 @@ void Tree_InitHead(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_005b8fe0();
+  iVar1 = Ctor_InitTripleHandle();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x19) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -11097,7 +11150,7 @@ void gaia::MissCineCoreAI::ctor_dtor(undefined4 param_1)
   in_ECX[0x69] = 0;
   in_ECX[0x6a] = 0;
   local_4 = 3;
-  iVar2 = FUN_005b8fe0(uVar1);
+  iVar2 = Ctor_InitTripleHandle(uVar1);
   in_ECX[0x6c] = iVar2;
   *(undefined1 *)(iVar2 + 0x19) = 1;
   *(undefined4 *)(in_ECX[0x6c] + 4) = in_ECX[0x6c];
@@ -11225,11 +11278,12 @@ void Global_ReleaseSingleton_005bb1c0(void)
 // 005bb1e0  Node_UnlinkAndDelete
 // (thunk/external - skipped)
 
-// 005bb210  FUN_005bb210
+// 005bb210  Thunk_Pool_ReleaseNodes_B
 
-/* AI guess (low): Thunk_Unk_00480d20 - Single forwarding call to another function */
+/* AI guess (low): Thunk_Unk_00480d20 - Single forwarding call to another function
+   AI name (med): Forwards directly to Pool_ReleaseNodes */
 
-void FUN_005bb210(void)
+void Thunk_Pool_ReleaseNodes_B(void)
 
 {
   Pool_ReleaseNodes();
@@ -11247,7 +11301,7 @@ void Class_DeletingDtorD(byte param_1)
 {
   undefined4 in_ECX;
   
-  FUN_005d87a0();
+  Global_FreeBuffer();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
@@ -11444,7 +11498,8 @@ undefined4 gaia::WorldAI::vf58(undefined4 param_1,undefined4 *param_2)
 
 // 005bbad0  FUN_005bbad0
 
-/* AI guess (low): Unk_GuardedFlagCall - checks global flag, then calls FUN_004b7160 if clear */
+/* AI guess (low): Unk_GuardedFlagCall - checks global flag, then calls FUN_004b7160 if clear
+   AI guess (low): Guarded_Call_004b7160 - Checks blank-string guard, then calls unnamed helper */
 
 undefined4 FUN_005bbad0(undefined4 param_1)
 
@@ -11462,7 +11517,7 @@ undefined4 FUN_005bbad0(undefined4 param_1)
   local_4 = 0;
   cVar1 = Str_IsBlankWide(DAT_01106d90 ^ (uint)(auStack_e + -6));
   if (cVar1 == '\0') {
-    uVar2 = FUN_004b7160(param_1,1);
+    uVar2 = Map_LockedFindHandle(param_1,1);
     ExceptionList = local_c;
     return uVar2;
   }
@@ -11517,11 +11572,12 @@ void gaia::WorldAI::vf02(int *param_1,int param_2)
 
 
 
-// 005bbca0  FUN_005bbca0
+// 005bbca0  Container_ResetHead
 
-/* AI guess (low): Container_ResetHead - zeroes fields and calls init helper */
+/* AI guess (low): Container_ResetHead - zeroes fields and calls init helper
+   AI name (med): Stores head value, zeroes count, reclaims cache */
 
-void FUN_005bbca0(undefined4 param_1)
+void Container_ResetHead(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -11563,11 +11619,12 @@ void Vector_PopBack0x24(int *param_1,int param_2)
 
 
 
-// 005bbd50  FUN_005bbd50
+// 005bbd50  Array_CopyRangeStride36
 
-/* AI guess (low): Obj_CopyThreeFields - Copies three pointers with allocation */
+/* AI guess (low): Obj_CopyThreeFields - Copies three pointers with allocation
+   AI name (med): Copies 0x24-stride range with construct and destroy */
 
-void FUN_005bbd50(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
+void Array_CopyRangeStride36(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
   undefined4 *puVar1;
@@ -11658,7 +11715,7 @@ void Connect::ParamErrorBase::ctor_dtor(void)
       }
     }
     Queue_DrainAndRelease();
-    FUN_005b6890(in_ECX + 0x33);
+    List_RebuildFromIterator(in_ECX + 0x33);
     (**(code **)(*piVar3 + 0x1c))();
     uStack_664c = 0;
     piStack_6650 = in_ECX + 0x33;
@@ -11760,11 +11817,12 @@ undefined4 List_HasEntryNearby(int param_1)
 
 
 
-// 005bc1c0  FUN_005bc1c0
+// 005bc1c0  Iter_FindMatchingObjId
 
-/* AI guess (low): Iter_FindMatchingObjId - iterates objects comparing computed id */
+/* AI guess (low): Iter_FindMatchingObjId - iterates objects comparing computed id
+   AI name (med): Iterates cache entries comparing computed object id */
 
-undefined4 FUN_005bc1c0(int param_1)
+undefined4 Iter_FindMatchingObjId(int param_1)
 
 {
   int *piVar1;
@@ -11879,7 +11937,7 @@ void gaia::WorldAI::ctor_dtor(void)
   DAT_01279d80 = 0;
   iVar1 = in_ECX[0xf0];
   if (iVar1 != 0) {
-    FUN_005d87a0();
+    Global_FreeBuffer();
                     /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(iVar1,DAT_011e86d8);
   }
@@ -11999,7 +12057,7 @@ void gaia::WorldAI::vf1D(int param_1)
   sVar1 = *(short *)(param_1 + 0x10);
   if (iVar3 != *(int *)(in_ECX + 0x1ec)) {
     do {
-      FUN_004e8df0(0xff);
+      Class_SetHandle(0xff);
       std::bad_alloc::ctor_dtor(iVar3);
       local_4 = 0;
       if (local_14 == sVar1) {
@@ -12022,7 +12080,8 @@ void gaia::WorldAI::vf1D(int param_1)
 
 // 005bc7a0  FUN_005bc7a0
 
-/* AI guess (low): Class_InitAllocAndSentinel - allocates member, zeroes count, sets -1 sentinel */
+/* AI guess (low): Class_InitAllocAndSentinel - allocates member, zeroes count, sets -1 sentinel
+   AI guess (low): Class_InitAllocAndSentinel - Allocates member, zeroes count, sets -1 sentinel */
 
 void FUN_005bc7a0(void)
 
@@ -12258,7 +12317,8 @@ void gaia::WorldAI::vf1C(int param_1)
 
 // 005bcbb0  FUN_005bcbb0
 
-/* AI guess (low): Unk_AllocProbeAndGet - allocation probe then returns second helper result */
+/* AI guess (low): Unk_AllocProbeAndGet - allocation probe then returns second helper result
+   AI guess (low): Unk_AllocProbeAndGet - Allocation probe then returns second helper result */
 
 undefined4 FUN_005bcbb0(undefined4 param_1)
 
@@ -12355,7 +12415,7 @@ void gaia::WorldAI::vf01(int *param_1,undefined4 param_2,int param_3)
   ExceptionList = &local_c;
   iVar5 = param_3;
   local_662c = in_ECX;
-  uVar3 = FUN_0048dec0(param_2,DAT_01279d7c);
+  uVar3 = Table_FindIndexBinary(param_2,DAT_01279d7c);
   AI::vf01(param_1,uVar3,iVar5);
   if (*(int *)(param_3 + 0xc) < 1) {
     local_6630 = 0;
@@ -12368,7 +12428,7 @@ void gaia::WorldAI::vf01(int *param_1,undefined4 param_2,int param_3)
         uStack_6620 = 0;
         uStack_4 = 0;
         iStack_661c = 0;
-        FUN_0048e5b0();
+        Class_ResetFlags();
         uStack_4 = 1;
         piVar4 = (int *)Serial_CreateObjectFromClass(param_1,&ppuStack_6628,4,DAT_01279cbc);
         if (0 < iStack_661c) {
@@ -12507,11 +12567,12 @@ void gaia::WorldAI::vf31(void)
   if (*(char *)(in_ECX + 0xac) != '\0') {
     Sync_LockedCallUnderCS(uVar2);
     Connect::ParamErrorBase::ctor_dtor();
-    FUN_005cd380();
+    Obj_InitTimestamped();
   }
   if (*(char *)(in_ECX + 0x178) == '\0') {
     (**(code **)(*DAT_012790c4 + 0x15c))();
-    FUN_005bbd50(auStack_164,*(undefined4 *)(in_ECX + 0x1d0),*(undefined4 *)(in_ECX + 0x1d4));
+    Array_CopyRangeStride36
+              (auStack_164,*(undefined4 *)(in_ECX + 0x1d0),*(undefined4 *)(in_ECX + 0x1d4));
     iStack_1c4 = std::bad_alloc::ctor_dtor();
     uStack_1c0 = 0;
     uStack_1bc = 0xffffffff;
@@ -12582,9 +12643,9 @@ LAB_005bd6cf:
                     if ((*(char *)(iVar5 + 0xa8) == '\x06') ||
                        ((*(char *)(iVar4 + 0x20) != '\0' && (10 < *(int *)(DAT_01277b7c + 0x20)))))
                     {
-                      FUN_00504a50();
+                      Wrap_SyncWaitCountZero();
                       iStack_14._0_1_ = 1;
-                      FUN_005049e0(uStack_1a4,auStack_60);
+                      Wrap_ForwardTwoArgs_005049e0(uStack_1a4,auStack_60);
                       (**(code **)(**(int **)(iVar5 + 0x10) + 0x18))
                                 (auStack_60,0x3dcccccd,auStack_140);
                       iStack_14 = (uint)iStack_14._1_3_ << 8;
@@ -12927,7 +12988,7 @@ int gaia::MoverAI::vf94(void)
   iVar2 = (**(code **)(*in_ECX + 0x24c))(1);
   if (iVar2 != 0) {
     uVar3 = (**(code **)(*in_ECX + 0x154))();
-    cVar1 = FUN_004e9f30(uVar3);
+    cVar1 = Table_CheckEntryFlag(uVar3);
     if (cVar1 != '\0') {
       return iVar2;
     }
@@ -12950,7 +13011,7 @@ int gaia::MoverAI::vf96(void)
   iVar2 = (**(code **)(*in_ECX + 0x254))(1);
   if (iVar2 != 0) {
     uVar3 = (**(code **)(*in_ECX + 0x154))();
-    cVar1 = FUN_004e9f30(uVar3);
+    cVar1 = Table_CheckEntryFlag(uVar3);
     if (cVar1 != '\0') {
       return iVar2;
     }
@@ -12998,11 +13059,12 @@ void gaia::MoverAI::vf91(void)
 
 
 
-// 005bdcb0  FUN_005bdcb0
+// 005bdcb0  Thunk_Table_LookupLocked
 
-/* AI guess (low): Thunk_Unk_00585340 - Forwards to helper with zero second argument */
+/* AI guess (low): Thunk_Unk_00585340 - Forwards to helper with zero second argument
+   AI name (med): Forwards to Table_LookupLocked with zero flag */
 
-void FUN_005bdcb0(undefined4 param_1)
+void Thunk_Table_LookupLocked(undefined4 param_1)
 
 {
   Table_LookupLocked(param_1,0);
@@ -13030,7 +13092,7 @@ undefined4 GetField0x1D0(void)
 void gaia::MoverAI::vf26(int param_1)
 
 {
-  FUN_004e8df0(*(undefined4 *)(param_1 + 0x10));
+  Class_SetHandle(*(undefined4 *)(param_1 + 0x10));
   Obj_SetFlagFromValue(&param_1);
   return;
 }
@@ -13082,12 +13144,13 @@ int gaia::MoverAI::vf55(void)
 
 // 005bdd70  FUN_005bdd70
 
-/* AI guess (low): Wrap_CallCleanup - single call wrapper to cleanup helper */
+/* AI guess (low): Wrap_CallCleanup - single call wrapper to cleanup helper
+   AI guess (low): Thunk_Unk_005f4b40 - Single call wrapper to unnamed cleanup helper */
 
 void FUN_005bdd70(undefined4 param_1)
 
 {
-  FUN_005f4b40(param_1);
+  Obj_SetPendingValueFlag(param_1);
   return;
 }
 
@@ -13244,11 +13307,12 @@ void gaia::MoverAI::vf64(undefined4 param_1)
 
 
 
-// 005be0b0  FUN_005be0b0
+// 005be0b0  Thunk_Pool_ReleaseNodes_C
 
-/* AI guess (low): Thunk_Unk_00480d20B - Single forwarding call to another function */
+/* AI guess (low): Thunk_Unk_00480d20B - Single forwarding call to another function
+   AI name (med): Forwards directly to Pool_ReleaseNodes */
 
-void FUN_005be0b0(void)
+void Thunk_Pool_ReleaseNodes_C(void)
 
 {
   Pool_ReleaseNodes();
@@ -13357,11 +13421,12 @@ float10 Vec3_Distance(float *param_1,float *param_2)
 
 
 
-// 005be950  FUN_005be950
+// 005be950  Actor_GetStatePtr
 
-/* AI guess (low): Actor_GetStatePtr - Returns sub-object offset by state type */
+/* AI guess (low): Actor_GetStatePtr - Returns sub-object offset by state type
+   AI name (med): Returns sub-object offset chosen by state type */
 
-int FUN_005be950(int param_1)
+int Actor_GetStatePtr(int param_1)
 
 {
   int in_ECX;
@@ -13374,11 +13439,12 @@ int FUN_005be950(int param_1)
 
 
 
-// 005bea60  FUN_005bea60
+// 005bea60  Obj_FreeSingletonNoReturn
 
-/* AI guess (low): Obj_FreeSingletonNoReturn - Noreturn free of global object */
+/* AI guess (low): Obj_FreeSingletonNoReturn - Noreturn free of global object
+   AI name (med): Frees global singleton, does not return */
 
-void FUN_005bea60(void)
+void Obj_FreeSingletonNoReturn(void)
 
 {
                     /* WARNING: Subroutine does not return */
@@ -13396,7 +13462,7 @@ void Wrap_DestructAndFree(byte param_1)
 {
   undefined4 in_ECX;
   
-  FUN_005eff10();
+  Obj_CleanupSubobjects();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     Mem_FreeOrRelease(in_ECX,DAT_011e86d8);
@@ -13466,7 +13532,7 @@ void gaia::MoverAI::vf87(undefined4 param_1)
   
   cVar1 = Str_IsBlankWide();
   if (cVar1 == '\0') {
-    uVar2 = FUN_004b7160(param_1,1);
+    uVar2 = Map_LockedFindHandle(param_1,1);
     (**(code **)(*in_ECX + 0x220))(uVar2);
   }
   return;
@@ -13476,7 +13542,9 @@ void gaia::MoverAI::vf87(undefined4 param_1)
 
 // 005bebf0  FUN_005bebf0
 
-/* AI guess (low): Wrap_ForwardToIface0x24 - Virtual call then forwards six args to helper */
+/* AI guess (low): Wrap_ForwardToIface0x24 - Virtual call then forwards six args to helper
+   AI guess (low): Cmp_IfaceCompare_594730 - Virtual call then forwards six args to compare helper
+    */
 
 void FUN_005bebf0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
                  undefined4 param_5,undefined4 param_6)
@@ -13633,13 +13701,14 @@ void gaia::MoverAI::vf8E(undefined4 param_1,undefined4 param_2,undefined4 param_
 
 
 
-// 005beee0  FUN_005beee0
+// 005beee0  Pos_CompareWithTolerance
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* AI guess (low): Pos_CompareWithTolerance - Epsilon position compare, else computes offsets and
-   calls helper */
+   calls helper
+   AI name (med): Epsilon position compare, else computes offsets, queues message */
 
-undefined4 FUN_005beee0(float *param_1,float *param_2,char param_3,undefined1 *param_4)
+undefined4 Pos_CompareWithTolerance(float *param_1,float *param_2,char param_3,undefined1 *param_4)
 
 {
   float fVar1;
@@ -13911,7 +13980,7 @@ void Vec3_InitMaxBounds(void)
 {
   undefined4 *in_ECX;
   
-  FUN_004e8df0(0xff);
+  Class_SetHandle(0xff);
   if ((DAT_01279ce8 & 1) == 0) {
     DAT_01279ce8 = DAT_01279ce8 | 1;
     DAT_01279cdc = 0x7f7fffff;
@@ -13970,7 +14039,7 @@ void Bounds_InitToFloatMax(void)
 {
   undefined4 *in_ECX;
   
-  FUN_004e8df0(0xff);
+  Class_SetHandle(0xff);
   in_ECX[6] = 0;
   if ((DAT_01279ce8 & 1) == 0) {
     DAT_01279ce8 = DAT_01279ce8 | 1;
@@ -14264,12 +14333,12 @@ undefined4 gaia::MoverAI::vf7D(float *param_1,float param_2,char param_3)
 
 
 
-// 005c0020  FUN_005c0020
+// 005c0020  Unit_CheckDistanceThreshold
 
 /* AI guess (low): Unit_CheckDistanceThreshold - Compares squared distance to threshold and triggers
-    */
+   AI name (med): Compares squared distance to threshold, triggers event */
 
-undefined4 FUN_005c0020(void)
+undefined4 Unit_CheckDistanceThreshold(void)
 
 {
   int iVar1;
@@ -14293,11 +14362,12 @@ undefined4 FUN_005c0020(void)
 
 
 
-// 005c0073  FUN_005c0073
+// 005c0073  Range_CheckOutside
 
-/* AI guess (low): Range_CheckOutside - tests distance against threshold, raises event */
+/* AI guess (low): Range_CheckOutside - tests distance against threshold, raises event
+   AI name (med): Tests distance against threshold, raises event */
 
-undefined4 FUN_005c0073(void)
+undefined4 Range_CheckOutside(void)
 
 {
   int in_ECX;
@@ -14321,11 +14391,12 @@ undefined4 FUN_005c0073(void)
 
 
 
-// 005c0100  FUN_005c0100
+// 005c0100  IK_ComputeAngleWeight
 
-/* AI guess (low): IK_ComputeAngleWeight - angle thresholds produce blend weight float */
+/* AI guess (low): IK_ComputeAngleWeight - angle thresholds produce blend weight float
+   AI name (med): Angle thresholds produce blend weight float */
 
-float10 FUN_005c0100(undefined4 param_1)
+float10 IK_ComputeAngleWeight(undefined4 param_1)
 
 {
   int iVar1;
@@ -14436,7 +14507,7 @@ bool Entity_CountNearbyWithin(int param_1,float param_2,int param_3)
       iVar1 = *local_14;
       if (iVar1 != param_1) {
         uVar3 = (**(code **)(*in_ECX + 0x154))();
-        cVar2 = FUN_004e9f90(uVar3);
+        cVar2 = Cache_IsEntryTypeTwo(uVar3);
         if (((cVar2 != '\0') && (*(int *)(iVar1 + 0x46c) == 2)) &&
            (cVar2 = Getter_Flag0x442(), cVar2 != '\0')) {
           if (param_1 == 0) {
@@ -14500,7 +14571,7 @@ bool Obj_CountNearbyInRadius(int param_1,float param_2,int param_3)
       iVar8 = *local_4;
       if (iVar8 != param_1) {
         uVar5 = (**(code **)(*in_ECX + 0x154))();
-        cVar4 = FUN_004e9f30(uVar5);
+        cVar4 = Table_CheckEntryFlag(uVar5);
         if (((cVar4 != '\0') && (*(int *)(iVar8 + 0x46c) == 1)) &&
            (cVar4 = Getter_Flag0x442(), cVar4 != '\0')) {
           if (param_1 == 0) {
@@ -14597,11 +14668,12 @@ uint List_FindReadyItem(void)
 
 
 
-// 005c0830  FUN_005c0830
+// 005c0830  Search_FirstPriorityNode
 
-/* AI guess (low): Search_FirstPriorityNode - scans for element with priority of 3 or more */
+/* AI guess (low): Search_FirstPriorityNode - scans for element with priority of 3 or more
+   AI name (med): Scans for element with priority three or more */
 
-uint FUN_005c0830(void)
+uint Search_FirstPriorityNode(void)
 
 {
   int *piVar1;
@@ -14622,7 +14694,8 @@ uint FUN_005c0830(void)
 
 // 005c0860  FUN_005c0860
 
-/* AI guess (low): Obj_SetRefPtr0x284 - stores pointer from node field, or zero */
+/* AI guess (low): Obj_SetRefPtr0x284 - stores pointer from node field, or zero
+   AI guess (low): Obj_SetPtrField284 - Stores pointer from node field at +4, or zero */
 
 void FUN_005c0860(int param_1)
 
@@ -14639,16 +14712,17 @@ void FUN_005c0860(int param_1)
 
 
 
-// 005c0890  FUN_005c0890
+// 005c0890  Pool_ReleaseIfRegistered
 
-/* AI guess (low): Unk_CheckThenRelease - conditional helper call then release helper */
+/* AI guess (low): Unk_CheckThenRelease - conditional helper call then release helper
+   AI name (med): Checks registration helper, then releases pool node by key */
 
-void FUN_005c0890(undefined4 param_1)
+void Pool_ReleaseIfRegistered(undefined4 param_1)
 
 {
   char cVar1;
   
-  cVar1 = FUN_00480840(param_1);
+  cVar1 = Table_FindByHandle16(param_1);
   if (cVar1 != '\0') {
     Pool_ReleaseNodeByKey(param_1);
   }
@@ -14757,7 +14831,7 @@ int gaia::MoverAI::vf92(void)
     do {
       if (*(int *)(*piVar3 + 0x46c) != 0) {
         uVar2 = (**(code **)(*in_ECX + 0x154))();
-        cVar1 = FUN_004e9f90(uVar2);
+        cVar1 = Cache_IsEntryTypeTwo(uVar2);
         if (cVar1 != '\0') {
           return *piVar3;
         }
@@ -14976,7 +15050,7 @@ void gaia::MoverAI::vf24(int param_1)
   if (cVar1 != '\0') {
     if ((*(float *)(in_ECX + 0x1b8) < *(float *)(param_1 + 0x10)) &&
        (*(float *)(param_1 + 0x14) <= *(float *)(in_ECX + 0x1b8))) {
-      FUN_005f76e0(1,0);
+      Flags_OrWithState(1,0);
     }
   }
   return;
@@ -15013,7 +15087,7 @@ void gaia::MoverAI::vf25(int param_1)
       uVar4 = 100;
     }
     uVar2 = (**(code **)(*in_ECX + 0x154))();
-    cVar1 = FUN_004e9f30(uVar2);
+    cVar1 = Table_CheckEntryFlag(uVar2);
     if ((cVar1 != '\0') || (*(char *)(iVar3 + 0x28) != '\0')) {
       std::bad_alloc::ctor_dtor
                 (*(undefined4 *)(iVar3 + 0x10),iVar3 + 0x14,*(undefined4 *)(iVar3 + 0x20),uVar4,
@@ -15055,7 +15129,8 @@ void gaia::MoverAI::vf3F(undefined4 *param_1)
 
 // 005c11f0  FUN_005c11f0
 
-/* AI guess (low): Wrap_CtorCall_005c11f0 - calls ctor helper and returns first argument */
+/* AI guess (low): Wrap_CtorCall_005c11f0 - calls ctor helper and returns first argument
+   AI guess (low): Wrap_CtorCall_005c11f0 - Calls ctor helper then returns first argument */
 
 undefined4 FUN_005c11f0(undefined4 param_1,undefined4 *param_2,undefined4 param_3)
 
@@ -15066,11 +15141,12 @@ undefined4 FUN_005c11f0(undefined4 param_1,undefined4 *param_2,undefined4 param_
 
 
 
-// 005c12a0  FUN_005c12a0
+// 005c12a0  Obj_FreeAndResetPtrB
 
-/* AI guess (low): Obj_DeleteOnlyB - Conditional free via FUN_00466680 */
+/* AI guess (low): Obj_DeleteOnlyB - Conditional free via FUN_00466680
+   AI name (med): Frees buffer at +4 and zeroes three fields */
 
-void FUN_005c12a0(void)
+void Obj_FreeAndResetPtrB(void)
 
 {
   int in_ECX;
@@ -15371,7 +15447,7 @@ float gaia::MoverAI::vf89(float param_1)
      && (ABS(*(float *)(iVar1 + 0x68) - DAT_01279d98) <= _DAT_01279da8)) {
     return fVar3;
   }
-  fVar3 = (float)FUN_005f0500();
+  fVar3 = (float)Actor_GetStateFlag();
   if (SUB41(fVar3,0) == '\0') {
     return fVar3;
   }
@@ -15415,11 +15491,11 @@ float gaia::MoverAI::vf89(float param_1)
     fStack_7c = 0.0;
     fStack_78 = 1.0;
   }
-  fVar8 = (float10)FUN_005c0100(0);
+  fVar8 = (float10)IK_ComputeAngleWeight(0);
   fVar3 = (float)fVar8;
   if ((*(char *)(in_ECX[0x76] + 0x17c) == '\0') &&
-     (pbVar5 = (byte *)FUN_005f0700(auStack_84), (*pbVar5 & 1) != 0)) {
-    iVar6 = FUN_005be950(*(undefined4 *)(in_ECX[0x76] + 0x178));
+     (pbVar5 = (byte *)Slot_ReadSeqWithLock(auStack_84), (*pbVar5 & 1) != 0)) {
+    iVar6 = Actor_GetStatePtr(*(undefined4 *)(in_ECX[0x76] + 0x178));
     iVar1 = in_ECX[0x76];
     uVar4 = *(undefined4 *)(iVar1 + 0x178);
     uVar9 = 0;
@@ -15514,7 +15590,7 @@ void gaia::MoverAI::vf8A(float param_1,char param_2)
      (ABS(fStack_48 - DAT_01279d98) <= _DAT_01279da8)) {
     return;
   }
-  if ((((char)in_ECX[0x73] != '\0') && (cVar2 = FUN_005f0500(), cVar2 != '\0')) &&
+  if ((((char)in_ECX[0x73] != '\0') && (cVar2 = Actor_GetStateFlag(), cVar2 != '\0')) &&
      (*(int *)(in_ECX[0x74] + 0x48) != 0)) {
     Vec3_LookupDynamicPos(&fStack_74);
     uVar3 = Vec3_GetFloatMaxStatic();
@@ -15547,7 +15623,7 @@ void gaia::MoverAI::vf8A(float param_1,char param_2)
         fStack_78 = 1.0;
       }
       if (param_2 == '\0') {
-        fVar4 = (float10)FUN_005c0100(1);
+        fVar4 = (float10)IK_ComputeAngleWeight(1);
         fVar5 = (float)fVar4;
       }
       else {
@@ -15568,18 +15644,19 @@ void gaia::MoverAI::vf8A(float param_1,char param_2)
 
 
 
-// 005c2200  FUN_005c2200
+// 005c2200  Session_ProcessIfResult
 
-/* AI guess (low): Session_ProcessIfResult - Calls helper, triggers follow-up when nonzero */
+/* AI guess (low): Session_ProcessIfResult - Calls helper, triggers follow-up when nonzero
+   AI name (med): Calls registry lookup, triggers follow-up when nonzero */
 
-void FUN_005c2200(undefined4 param_1)
+void Session_ProcessIfResult(undefined4 param_1)
 
 {
   int iVar1;
   
   iVar1 = Registry_FindByTypeKey(param_1,0);
   if (iVar1 != 0) {
-    FUN_005d1740();
+    Body_UpdateStep();
   }
   return;
 }
@@ -15600,7 +15677,7 @@ undefined1 Class_AnyEntryMatches(undefined4 param_1)
   iVar2 = *(int *)(in_ECX + 0x22c);
   if (iVar2 != *(int *)(in_ECX + 0x230)) {
     do {
-      cVar1 = FUN_005cfc00(param_1);
+      cVar1 = Table_IsKeyMatch(param_1);
       if (cVar1 != '\0') {
         return 1;
       }
@@ -15610,7 +15687,7 @@ undefined1 Class_AnyEntryMatches(undefined4 param_1)
   iVar2 = *(int *)(in_ECX + 0x23c);
   if (iVar2 != *(int *)(in_ECX + 0x240)) {
     do {
-      cVar1 = FUN_005cfc00(param_1);
+      cVar1 = Table_IsKeyMatch(param_1);
       if (cVar1 != '\0') {
         return 1;
       }
@@ -15625,7 +15702,7 @@ undefined1 Class_AnyEntryMatches(undefined4 param_1)
 // 005c2290  FUN_005c2290
 
 /* AI guess (low): Unk_ValidateSlotMatch - Looks up table entry, compares field, calls virtual check
-    */
+   AI guess (low): Unk_ValidateSlotMatch - Table lookup, compares field, calls virtual check */
 
 int FUN_005c2290(undefined4 param_1)
 
@@ -15646,7 +15723,7 @@ int FUN_005c2290(undefined4 param_1)
       return 1;
     }
     uVar3 = (**(code **)(*in_ECX + 0x154))();
-    cVar1 = FUN_004e9f30(uVar3);
+    cVar1 = Table_CheckEntryFlag(uVar3);
     if (cVar1 != '\0') {
       return 1;
     }
@@ -15816,11 +15893,12 @@ joined_r0x005c26dc:
 
 
 
-// 005c27b0  FUN_005c27b0
+// 005c27b0  Thunk_Array_CopyDwords
 
-/* AI guess (low): Wrap_ForwardBf7e0 - Forwarding call with parameters to helper */
+/* AI guess (low): Wrap_ForwardBf7e0 - Forwarding call with parameters to helper
+   AI name (med): Forwards three args to Array_CopyDwords */
 
-void FUN_005c27b0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Thunk_Array_CopyDwords(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   Array_CopyDwords(param_1,param_2,param_3);
@@ -15949,11 +16027,12 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 005c2ab0  FUN_005c2ab0
+// 005c2ab0  Class_ProcessDispatch
 
-/* AI guess (low): Class_ProcessDispatch - Triple helper pattern then FUN_004e9f90 */
+/* AI guess (low): Class_ProcessDispatch - Triple helper pattern then FUN_004e9f90
+   AI name (med): Iterates cache, dispatches virtual call and helper per match */
 
-void FUN_005c2ab0(int param_1)
+void Class_ProcessDispatch(int param_1)
 
 {
   int *piVar1;
@@ -15973,7 +16052,7 @@ void FUN_005c2ab0(int param_1)
       if (((&DAT_011e8cf4)[uVar4 * 2] == *(int *)(iVar3 + 0x84)) && (piVar1 != (int *)0x0)) {
         uVar5 = (**(code **)(*in_ECX + 0x154))();
         (**(code **)(*piVar1 + 0x154))(uVar5);
-        cVar2 = FUN_004e9f90(uVar5);
+        cVar2 = Cache_IsEntryTypeTwo(uVar5);
         iVar3 = DAT_01279278;
         if ((cVar2 != '\0') && (piVar1 != in_ECX)) {
           *(undefined2 *)(DAT_01279278 + 0x10) = *(undefined2 *)(param_1 + 0x16c);
@@ -16198,7 +16277,7 @@ void Vec_InsertRangeDwords(int param_1,int param_2,int param_3)
       w_memmove_s(param_1,iVar6,uVar2 * 4 + param_1);
       iVar6 = param_2 + (*(int *)(in_ECX + 8) - param_1 >> 2) * 4;
       local_8 = 2;
-      FUN_005c27b0(iVar6,param_3,*(int *)(in_ECX + 8));
+      Thunk_Array_CopyDwords(iVar6,param_3,*(int *)(in_ECX + 8));
       *(int *)(in_ECX + 8) = *(int *)(in_ECX + 8) + uVar2 * 4;
       Dword_CopyRange(param_2,iVar6,param_1);
       ExceptionList = local_10;

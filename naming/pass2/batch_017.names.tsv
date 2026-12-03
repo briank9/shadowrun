@@ -1,0 +1,301 @@
+address	name	confidence	reason
+00a94d60	Unk_RemoveSlotFromCount	low	Copies last array slot, decrements count byte
+00a95c30	Phys_ComputeContactResponseA	med	Havok pair helpers, contact depth, transform output
+00a96050	Phys_ComputeContactResponseB	med	Same body as 00a95c30, duplicate contact response
+00a962e0	Havok_ComputeContactPairResult	med	Havok pair helper, depth test, normal and transform output
+00a96520	Class_GetVtablePtr	med	Returns address of class vftable
+00a96c10	Serialize_ReadGainParamPairs	med	Reads two value pairs, calls Serialize_GainParams
+00a973d0	Vec_AppendTwoShortsSeven	med	Calls Vec_AppendTwoShorts seven times
+00a97440	Anim_ReadKeyPairsAndAppend	med	Reads two key pairs, calls seven-append helper
+00a97b80	Callback_InvokeScopedLocked	med	Scoped TLS slot, one-time init, calls FUN_00b4da10
+00a98980	Buffer_CopyDwordsAtOffset	med	Grows buffer, memcpy of dword array at offset
+00a98a00	Buffer_CopyWordsAtOffset	med	Grows buffer, memcpy of 2-byte elements, returns aligned size
+00a999b0	Obj_GetOffsetPlusField	low	Returns helper offset plus ushort field
+00a9fba0	Havok_ImportKeyedEntries	med	Imports keyed 8-byte entries into array via TLS buffer
+00a9fce0	Iter_FindMatchingString	low	Loops string compare over iterator, stores bool result
+00aa0090	Havok_InitFromKeyedArray	med	Zeroes fields, HashSet_Insert per entry, RemoveHkMotionEntries
+00aa0ba0	Obj_ClearCountIfFlag	low	Reads flag via helper, zeroes count when set
+00aa1190	Havok_ReadInitialTransformAndLocks	high	Strings initialTransform and lockTranslation read
+00aa1870	ClassName_FindOrRegister	med	Looks up className string in array, registers entry
+00aa18f0	Iter_RegisterClassNames	med	Loops count, calls ClassName_FindOrRegister each
+00aa1a50	Anim_RemapNodeTypesRecursive	med	Recursive node walk remapping type codes 0x14 to 0x1D
+00aa1b60	Thunk_PoolAllocZero0x80	med	Forwards to Pool_AllocZero0x80
+00aa2870	Math_AbsArrayMedian	low	Abs values to temp array, body truncated
+00aa3940	Thunk_AnimSlerpTransformPose	high	Forwards to Anim_SlerpTransformPose
+00aa41e0	Bits_SetPackedSignFlags	med	Sign-adjusted values packed into two 14-bit fields
+00aa4330	Stream_WriteValueVtbl	low	Vtable-driven write sequence with conditional calls
+00aa44a0	Thunk_SimAdvanceTimeStep	med	Forwards to Sim_AdvanceTimeStep
+00aa44c0	Thunk_WorldSimulateTick	med	Forwards to World_SimulateTick
+00aa44d0	Thunk_SyncIncrementAndUnlock	med	Forwards to Sync_IncrementAndUnlock
+00aa44e0	Thunk_Unk_00ac7020	low	Forwards to unnamed helper, no arguments
+00aa4520	Stub_NoOp_00aa4520	med	Empty body, returns immediately
+00aa4650	Obj_ResetFieldAndFlush	med	Zeroes field at 0x7C, calls flush helper
+00aa4660	Thunk_ClassAppendTypedRecord	med	Forwards directly to Class_AppendTypedRecord
+00aa47b0	Sim_StepBodyGuarded	med	Re-entry guard, sim sub-step, island add, flush helpers
+00aa48d0	Sim_RunGuardedUpdate	med	Re-entry guard, temp serialize, update step, release
+00aa5370	Obj_PushChildrenSetFlag	med	Pushes child entries into vector, sets bool from count
+00aa5400	Anim_CollectNonType16Entries	med	Loops entries, pushes those whose type is not 0x16
+00aa54d0	Cleanup_PushChildRefs	med	Iterates two child arrays pushing refs via helper
+00aa5660	Obj_CallOrDeferByFlag	med	Calls virtual slot 8 when flag clear, else appends record
+00aa56b0	Thunk_InnerVtbl18Call	med	Calls virtual slot 0x18 on inner object
+00aa5730	Obj_ForwardChildPairsToInner	med	Loops two child arrays calling inner vtable slot 0x18
+00aa5860	Lock_ConditionalEnter	med	Enters critical section only when field 0xA4 is set
+00aa5880	Lock_ReleaseSlotCritSection	high	Resets two ids to -1, LeaveCriticalSection
+00aa6a30	Havok_CopyOrQueue32Bytes	med	Copies 0x20 bytes to TLS buffer or calls vtable path
+00aa71e0	Havok_AddEntitiesProfiled	high	Profiler label LtAddEntities, TLS buffers, adds entities
+00aa7b60	Physics_RegisterMotionEntry	med	Inserts entry into per-body lists, updates counts
+00aa7fc0	Phys_QueryWithTempArena	low	Allocates temp arrays from TLS arena, recursive query
+00aa9c30	Node_ProcessChildState	med	Updates state flags, calls child helpers, returns result
+00aa9e30	Obj_DispatchMessageB	med	Unregisters child, or queues message 0x0B when busy
+00aa9f00	Havok_ProcessCollisionBatch	low	Processes arrays of collision entries and children
+00aabfb0	Vec_PushBackDwordA	med	Push-back with grow-double, identical copy A
+00aac070	Vec_PushBackDwordB	med	Push-back with grow-double, identical copy B
+00aac1f0	Vec_PushBackDwordC	med	Push-back with grow-double, identical copy C
+00aac270	Vec_PushBackDwordD	med	Push-back with grow-double, identical copy D
+00aac2b0	Vec_PushBackDwordE	med	Push-back with grow-double, identical copy E
+00aac8a0	Heap_FreeTlsBlock32	med	Reads TLS slot, frees block sized by index shifted five
+00aae220	Arena_FreeIndexed16	med	TLS arena free, block size index shifted four
+00aae460	Array_AssignCopyTls	med	Resizes array via TLS allocator, copies values
+00aaeae0	Obj_ApplyHalfScaleTransform	low	Mat4 copy, transform helper with half-scale factor
+00aaeb40	Obj_SetPoseAndInterpolate	med	Stores four floats at 0xA0, runs interpolation helper
+00ab1440	Thunk_ReleaseChild	med	Forwards to child release routine FUN_00ad3210
+00ab1470	Thunk_ReleaseChildB	med	Same as 00ab1440, releases child at field 8
+00ab2770	Thunk_InnerVtbl1CCall	med	Calls virtual slot 0x1C on inner object
+00ab2c00	Cmd_SendFlagsOrUpdateMotion	med	Sends three flag bytes if target valid, else motion update
+00ab2da0	Obj_ForwardSubsystemRadius	med	Calls subsystem vtable slot 0x28, then Bounds_ComputeRadius
+00ab2eb0	Msg_SendRecord18OrFallback	med	Sends 0x18 record if target present, else virtual slot 0x3C
+00ab2f20	Msg_SendRecord19OrFallback	med	Sends 0x19 record if target present, else virtual slot 0x40
+00ab2f90	Msg_SendRecord1AOrFallback	med	Sends 0x1A record if target present, else virtual slot 0x44
+00ab3000	Msg_SendRecord1COrFallback	med	Sends 0x1C record if target present, else virtual slot 0x4C
+00ab3460	Sim_DispatchGuardedStep	med	Re-entry guard, vtable step, broadphase temps, release
+00ab3590	Thunk_VirtualCall34ThenDispatch	med	Virtual slot 0x34 call, then dispatch helper
+00ab3760	State_DispatchOnType	med	Switches on child type, calls virtual handlers by code
+00ab5df0	Heap_FreeTlsBlock64	med	Reads TLS slot, frees block sized by index shifted six
+00ab5e80	Heap_FreeTlsBlock64B	med	Identical copy of 00ab5df0 block free
+00ab5eb0	Buffer_SetCountReserve	med	Sets count field, reallocates buffer when capacity short
+00ab6200	Math_BuildOrthonormalBasis	med	Transforms axis vectors, builds orthonormal basis, zeroes matrix
+00ab6400	Math_BuildBasisFromVector	med	Stores vectors, builds orthonormal basis from input
+00ab6ac0	Math_BuildFrameMatrix	med	Builds rotation frame from vectors, refcount update
+00ab9ee0	Vec_AppendAccumulateLength	med	Appends 16-byte value, accumulates running sqrt sum
+00aba4d0	Math_BuildBasisTransformPoints	med	Builds basis from vector, transforms two points
+00aba9e0	Obj_SetFlagAndClearBuf	med	Sets flags at 0xA2 and 0xB6, clears four dwords
+00abbd90	Physics_ComputeJacobianRows3	med	Three unit-axis Jacobian calls, bumps counter by three
+00abbe40	Physics_ComputeJointAngleApprox	med	Two dot products fed to Math_Atan2Approx
+00abc030	Phys_AppendContactPoint	med	Appends contact entry with offsets to buffer
+00abc950	Physics_JacobianFromRecord	med	Copies eight dwords, Jacobian call, bumps counter
+00abc9f0	Physics_ComputeEffectiveMassPair	med	Transforms two points, effective mass called twice
+00abcb20	Physics_ComputeEffectiveMassSet3	med	Three effective-mass calls on transform fields, counter plus three
+00abcf70	Collision_BuildPairBounds	med	Builds bounds for index pair, bumps counter
+00abd0a0	Physics_CopyNodeAndDispatch	med	Copies 0x30-byte node, dispatch helper, bumps counter
+00abd150	Physics_JointAngleRowWrap	med	Joint angle via Atan2 helper, wraps by two pi
+00abd260	Physics_SolveJointRow	med	Joint row dot products, effective mass, row helpers
+00abd3a0	Phys_AppendConstraintRow	med	Appends constraint entry, vertex batch transform
+00abd590	Physics_UpdateAngleAndSolve	med	Updates joint angle, solves constraint, emits record 0x0E
+00abdb00	Obj_SetFlagByteAndChild	med	Sets flag byte, propagates to child object
+00abdbd0	Obj_UpdateSlotsFromParent	low	Loops two slots, updates from parent, calls helper
+00abdf70	Array_AssignCopyTlsB	med	Same as Array_AssignCopyTls, TLS resize and copy
+00ac0740	Heap_FreeTlsBlock32B	med	Frees TLS block sized by index shifted five
+00ac0770	Heap_FreeTlsBlock32C	med	Identical copy of Heap_FreeTlsBlock32B
+00ac15e0	Vec_PushBackDwordF	med	Push-back with grow-double, identical copy F
+00ac16e0	Array_FreeAndResetDwords	med	Frees TLS dword block, resets header fields
+00ac1810	Refcount_IncrementIfFlagged	med	Increments short counter when flag short is nonzero
+00ac23d0	Class_GetPhaseBits	med	Returns two bits from nested field, or zero
+00ac2400	Phys_ResetLimitsAndPropagate	med	Propagates flags to children, sets sentinel limits
+00ac27d0	Obj_RegisterInListIfIdle	med	Registers in list when not busy, updates flag bits
+00ac32f0	Vec_PushBackUshortIndex	med	Appends 16-bit index with capacity check
+00ac36e0	Pool_ReleaseSlotShortHeader	med	Frees TLS block when not flagged, resets header
+00ac3780	Pool_ReleaseSlotShortHeaderB	med	Identical copy of Pool_ReleaseSlotShortHeader
+00ac3820	Pool_ReleaseSlotShortHeader30	med	Same release, block size count times 0x30
+00ac38e0	Arena_FreeMaskedCountBlock	med	TLS arena free with masked count, resets fields
+00ac3d80	Array_CompactRemoveZeros	med	Compacts array by removing zero entries
+00ac3e30	Obj_ReleaseAllItems	med	Vtable release on each item, then compacts array
+00ac4190	Net_BuildAndSendTlsMessage	med	Builds two TLS buffers, sends via vtable slot 0x1C
+00ac4b00	Obj_NotifyChildrenNested8	med	Nested loops calling child vtable slot 8
+00ac4b70	Constraint_ComputeErrors	med	Quaternion to matrix, computes four error terms
+00ac6af0	Havok_CopyMotorState	med	Copies motor parameters from source object
+00ac7020	Obj_ZeroField0xFC	low	Zeroes single field at offset 0xFC
+00ac9240	Sim_RebuildActionList	med	Sorts action list, switch on action type, dispatches sim steps
+00acc130	Array_CompactRemoveZerosShort	med	Compacts ushort-count array by removing zero entries
+00acc1c0	Obj_ShutdownChildren	med	Calls child shutdown virtuals on arrays and slots
+00acc330	Obj_NotifyChildrenSlot4	med	Calls child vtable slot 4, then compacts array
+00acc550	List_NotifyAllChildren	med	Vtable slot 8 on each list child, then compacts
+00acc5f0	List_NotifyChildrenSecond	med	Vtable slot 8 on second child list, then compacts
+00acc730	List_NotifyReverseVtbl0C	med	Reverse loop calling vtable slot 0x0C, then compacts
+00acc780	List_NotifyReverseVtbl04	med	Reverse loop calling vtable slot 4, then compacts
+00acc7d0	List_NotifyReverseVtbl08	med	Reverse loop calling vtable slot 8, then compacts
+00acc870	Obj_NotifyChildrenWithArg	med	Zeroes field, calls child vtable slot 4 with argument
+00acc9b0	Scene_EndUpdateRef	med	Child vtable calls, compaction, counter decrement, teardown
+00acca80	Scene_EndUpdateRefB	med	Near-copy of Scene_EndUpdateRef with different child slot
+00accce0	Scene_NotifyChildren	med	Reverse loop calling vtable slot 8, then compacts
+00acceb0	Obj_RunScopedUpdate	med	Counter up, update helper, optional child pass, counter down
+00accf30	Phys_RemoveBroadPhaseEntryScoped	med	Flag update, broadphase entry removal, counter handling
+00acd1e0	Tree_DispatchMatchType7	med	Loops children, dispatches entries with type code seven
+00acd470	Collect_MatchingEntries	med	Collects entries matching object into output vector
+00acd5e0	Phys_CollectBroadPhaseRemovals	med	Removes broadphase entries from two lists into output
+00acd8f0	Havok_InsertBodyIntoSlotList	med	Inserts body into slot list, updates counters, settles check
+00acda00	Obj_RegisterIndexSlot	med	Assigns index slot and appends to array
+00acdef0	Obj_DetachAndRelease	med	Detaches child, releases it when flagged
+00ace0d0	Skin_BuildWeightTable	med	Histogram of bone weights in TLS scratch arrays
+00ace3d0	Graph_MergeNodeLists	med	Merges two node lists, moves entries, counts
+00ace730	Pool_SortAndReleaseEntries	med	Sorts entry list, releases entries with flags cleared
+00ace830	Physics_BuildContactsArena	med	Arena allocation, vtable transform, contact list call
+00aceab0	Collision_ProcessScratchPairs	med	TLS scratch buffer, transform, Collision_ProcessPairs call
+00acebf0	Collision_ProcessScratchTransform	med	TLS scratch allocation, transform, Collision_ProcessPairs call
+00acee30	Collision_ScratchVtbl10Call	med	TLS scratch allocation then vtable slot 0x10 call
+00acef20	Registry_CollectMatchingNodes	med	Collects matching nodes into list, marks flags
+00acf090	Phys_MergeNodesOrQueue	med	Merges node lists directly, or queues message 0x0C
+00acf0f0	Phys_NotifyContactListeners	med	Loops bodies, notifies contact listeners via pair calls
+00acf250	Phys_SortContactsByAxis	low	Pointer array sort via TLS scratch, body truncated
+00ad07d0	Lookup_ValueOrDefault200	med	Returns stored value if index matches, else 0x200
+00ad0b20	Stats_AccumulateBounds	med	Accumulates min, max and sum values into stats record
+00ad1030	Stub_NoOp_00ad1030	med	Empty body, returns immediately
+00ad15d0	Collide_CheckPairsAny	med	Loops pair checks, returns collision flag in output
+00ad1c00	Havok_PickBodyInRange	med	Chooses between two bodies by address range test
+00ad1cb0	Iter_SweepAddressRanges	med	Sweeps address ranges calling per-entry helper
+00ad1df0	Physics_CheckPairFilter	med	Pair filter on type 7 bodies, then dispatch helper
+00ad1e90	Physics_VirtualThenCheckPair	med	Virtual dispatch chain, then Physics_CheckPairFilter
+00ad3210	Obj_SetCallbackVtable	med	Stores parameter and callback vtable pointer
+00ad36b0	Script_ScanOpcodeFlags	med	Walks node chain accumulating opcode flags
+00ad42f0	Pool_InitHeaderAndFree	med	Initializes local struct, header init, frees TLS block
+00ad43a0	Skin_BuildBoneRecords	low	Builds bone records via TLS buffers, body truncated
+00ad4d00	Skin_InitBoneRecord	med	Zeroes 0x80-byte record, sets bone index stride, calls helper
+00ad5530	Bits_SetPacked16	med	Packs value into 16-bit bitfield with shifts
+00ad60d0	Anim_BlendPoseLarge	low	Large byte and float blend routine, body truncated
+00ad7790	Joints_UpdateTransformsByType	med	Switches on joint type, updates transform records
+00ad7d80	Collision_BlendBodyPose	low	Large float blend math, body truncated
+00ad8eb0	Joint_UpdateSampleIfMoved	med	Distance and threshold test, updates sample when moved
+00ad9270	Float_ClassifyHugeNaN	med	Per-component bits for huge and NaN values
+00ada5b0	Obj_ClearFlagsAndSortContacts	med	Clears flag bits, calls stub and contact sort helper
+00adad70	Anim_CopyEntriesToState	med	Copies entry fields into state records, per-type helper
+00adb280	Pool_BuildNodeTreeFromAllocs	med	Builds node tree from pooled allocations, body truncated
+00adb4e0	Havok_SolveBatchedRows	med	Batched solver step over row arrays
+00adce90	Anim_CopyStateSwitch	med	Copies 0x20-dword state, switches on state type
+00add140	Record_FillType4	med	Fills type-4 record fields from source state
+00add230	Obj_InitBodyState	med	Stores fields, copies 0x10 dwords, calls motor state copy
+00add300	Msg_SendTaggedRecord	med	Builds tagged record and sends when flag set
+00add340	Msg_ProcessSwitchState	med	Switch on message type, refcounts and replies
+00ade4b0	Constraint_ComputeJacobianTerms	med	Computes constraint Jacobian terms from body state, body truncated
+00adf020	Table_FindEntryByKeyXor	med	Searches table entries by xor-combined key, returns match
+00adf2f0	Render_BuildDrawListEntry	low	Fills draw entry from object and material pair, truncated
+00adfb90	Phys_RecordContactPair	med	Appends contact pair records to two arrays
+00adfda0	Trace_PushOpcode7	med	Appends opcode 7 entry and advances counters
+00adfe10	Buf_PushOpcode0x08Record	med	Appends opcode 8 with two 16-byte vectors
+00adff30	Buf_PushOpcode0x09Record	med	Appends opcode 9 with two 16-byte payloads
+00ae0050	Buf_PushOpcode0x0A	med	Pushes opcode 0x0A and sets flag
+00ae0090	Buf_PushOpcode0x0B	med	Pushes opcode 0x0B and sets flag
+00ae00d0	Buf_PushOpcode0x0C	med	Pushes opcode 0x0C with parameter, three counters
+00ae02f0	Phys_ComputeContactPair	med	Transforms two bodies, appends contact record, sets flags
+00ae0360	Buf_PushOpcode0x10Tagged	med	Pushes opcode 0x10 with tag byte and dword pair
+00ae0440	Buf_PushOpcode0x11Event	med	Pushes opcode 0x11 and event record, bumps counters
+00ae0510	Buf_PushOpcode0x12Cos	med	Pushes opcode 0x12, cosine-based float entry
+00ae0600	Buf_PushOpcode0x13SinCos	med	Pushes opcode 0x13 with two params and sin values
+00ae0730	Buf_PushOpcode0x0EWithFloat	med	Pushes opcode 0x0E with parameter and float record
+00ae0850	Buf_PushOpcode0x0FNode	med	Pushes opcode 0x0F with node pointer and float record
+00ae0970	Buf_PushOpcode0x14Tagged	med	Pushes opcode 0x14 with tagged vector payload
+00ae0be0	Buf_PushOpcode0x18Pair	med	Pushes opcode 0x18 and two entries into parallel arrays
+00ae0e50	Havok_ReserveNodeChain	med	Reserves nodes and links chain, frees old block
+00ae1060	Bounds_ComputeLocalExtents	low	Large float loop over local buffers, body truncated
+00ae23c0	Math_Mat4MultiplyPair	med	Multiplies two transform frames into local matrix
+00ae29b0	Get_Field0xE8	low	Returns dword at offset 0xE8
+00ae2e20	Xform_BuildFromAngles	med	Builds rotation from two angle params via quaternion
+00ae32b0	Thunk_CallWithOffset20	med	Forwards call with object offset 0x20 added
+00ae3350	Obj_SetFlagAndClearBufB	med	Sets flag at 0xF2, clears twelve dwords of buffer
+00ae35b0	Mat_ComposeFromBasis	med	Builds transform matrix from two direction vectors
+00ae4c70	Physics_NumericJacobianColumn	med	Finite-difference perturbation with normalization
+00ae5470	Phys_IterativeRootSearch	med	Iterative search with epsilon 0.001 and golden-section helper
+00ae56a0	Vec4_MidpointAndLength	med	Midpoint of two vectors plus length term
+00ae5d90	Havok_ReadVec4Mode	med	Reads vector or sphere result by mode switch
+00ae6150	Anim_SampleTransforms	med	Samples keyframes into transforms via TLS allocator
+00ae69f0	Points_CopyAndProcessTemp	med	Copies strided points to temp buffer, calls mode reader
+00ae6ab0	Phys_ConvertAndSubmit	med	Repacks float array to 16-byte stride, then submits
+00ae6be0	Math_ComputeEnvelopeStep	low	Float envelope math via helper transform, truncated
+00ae7bd0	Job_RunAndFreeTls	med	Runs job helpers then frees thread-local buffer
+00ae7cf0	Physics_QueryBoundsTrace	med	Bounds setup, TLS lookup, trace helper call
+00ae8590	Scratch_InitTlsBuffer	med	Initializes buffer from TLS scratch pool
+00ae8720	Query_ProcessBoolResult	med	Calls helper and returns its boolean result
+00ae8760	Thunk_HavokComputeGridBounds	med	Tail-forwards to Havok_ComputeGridBounds only
+00ae8790	Tls_CallSequenceFreeArray	med	Begin helper, forwards three args, then Tls_FreeArray
+00ae87d0	Havok_ProcessOpcodeStreamZero	med	Zeroed local state passed to Havok_ProcessOpcodeStream
+00ae8800	Thunk_ComputeBoundsIndices	med	Forwards five args to Class_ComputeBoundsIndices
+00ae8830	Thunk_ComputeCellRange	med	Forwards three args to Grid_ComputeCellRange
+00ae8890	Math_TransformVertexBatchA	low	Fixed-point 2^24 vertex batch transform, body truncated
+00ae8ce0	Math_TransformVertexBatchB	low	Near-copy of batch transform, fixed-point scale, truncated
+00ae9130	Physics_ProjectPointBounds	med	Projects point into bounds query, calls aecba0 solver
+00ae9230	Phys_SetupBoundsQuery	med	Bounds query with scaled extent, calls aedbb0 solver
+00ae9460	Obj_StoreValueAndProcess	med	Stores value, then Havok_ProcessOpcodeStream call
+00ae94a0	Geom_BoxDistanceMetric	med	Box distance metric using absolute component differences
+00ae9670	Geom_BoxDistanceMetric2	med	Second box distance metric, then MOPP command execution
+00ae9860	Vec4_DoubleDifference	med	Stores doubled component differences into object
+00ae9b10	Array_CopyTransposed4	med	Copies float blocks with stride shuffles into buffer
+00ae9ea0	Bvh_TestBoxAgainstPlanes	med	Tests box against plane set, returns overlap result
+00aea4c0	Obj_ProcessGeometry	low	Inlined geometry processing, body truncated
+00aeb6e0	Math_InlineTransformBlock	low	Inline math block with local arrays, body truncated
+00aecba0	Math_LargeSolver	low	Large float solver with local arrays, body truncated
+00aedbb0	Solver_RunSteps	low	Large inlined solver with local work arrays, body truncated
+00aeec00	Skel_PackTransformsFloat	low	Packs transform rows into float blocks with scale, truncated
+00aef040	Grid_BuildFromBoxes	low	Fills float grid table from boxes, body truncated
+00aef470	Physics_ProjectPointBoundsB	med	Projects point into bounds, calls aecba0 solver
+00aef560	Mat_SetFixedPointBounds	med	Sets fixed-point scale values, calls aedbb0 solver
+00aefae0	Obj_ProcessOpcodeBytes	med	Decodes opcode byte stream via switch, helper calls
+00af0700	Stream_DispatchEvent	med	Virtual callback dispatch with scratch buffer
+00af0870	Edge_ProcessSegments	low	Large routine, source e.cpp, body truncated
+00af1cd0	Obj_SetupFixedScaleQuery	med	Sets fields and reciprocal fixed-point scale factor
+00af2690	Anim_ComputeBoneMatrices	med	Multiplies bone matrices from palette data
+00af2980	Tri_TransformVerticesProfiled	high	Profiler label TtCapsTri3, transforms triangle vertices
+00af2e40	Havok_RegisterContactCallbacks	med	Fills callback table, calls Havok_RecordContactPair
+00af2f90	Accessor_GetOffset40	med	Returns parameter plus 0x40 offset
+00af33c0	Havok_RegisterBoxContactCallbacks	med	Fills box callback table, Havok_RecordContactPair call
+00af3500	Obj_ReplaceSlots	med	Releases slot refs, then assigns new values
+00af3680	Physics_BuildSweep	low	Large sweep math, body truncated
+00af42b0	Table_RemoveByShortKey	med	Scans entries for short key, removes match
+00af42f0	Slots_InsertFirstFree	med	Inserts value into first free slot
+00af4450	Physics_ComputeBoneTransform	med	Physics pair query, computes transform output
+00af4620	Physics_PredictGskContact	high	Profiler label TtPredGskf3, GSK contact prediction
+00af4bb0	Havok_RegisterSlotCallbacks	med	Fills callback table, Havok_RecordContactPair call
+00af4c50	Handle_InitAndAllocTls	med	Zeroes handle fields, allocates TLS slot
+00af4c80	Tt_SortList3Profiled	high	Profiler label TtList3, sorts via FUN_00af7e00
+00af4f30	Havok_RegisterListCallbacks	med	Builds callback table, registers with count 10
+00af4fd0	Handle_InitAndAllocTlsB	med	Identical copy of Handle_InitAndAllocTls
+00af5000	Collision_ProjectHullExtentsB	med	Projects hull extents along axis, updates min and max
+00af6960	Collide_TestSphereCapsule	med	Distance and normal test returning contact code
+00af6b00	Collision_SolveSweepPairs	low	Large float routine over pair arrays, truncated
+00af7d60	Pair_BuildFromSources	med	Builds object pair from two source entries
+00af7e00	Physics_ProcessTriangleSet	low	Large triangle-set routine with stack buffers, truncated
+00af9340	Mat4_BuildFromFrame	med	Builds 4x4 frame matrix from three vectors
+00af95f0	Geom_TriangleSideTest	med	Bit-coded side test on triangle, normal output
+00af9fa0	Geom_SegmentPairDistance	low	Float vector math on two segments, truncated
+00afaf50	Math_SweepSpheresTime	med	Sweep time between moving spheres, returns hit status
+00afb2e0	Collision_SolveSweepPairsB	low	Large float routine, parameter pairs, truncated
+00afc8a0	Bitmask_PackSlotFlags	med	Packs slot flags into bitmask, body truncated
+00afcb60	Encode_SignPairBytes	med	Builds two bytes from sign bits of two vectors
+00afdda0	Constraint_SolveVelocity	med	Solves impulse constraint on pair, velocity update
+00afe240	Contact_ProcessPairCheck	med	NaN-checked pair processing, calls constraint solver
+00afe730	Encode_SignMaskPair	med	Encodes sign bits of two vectors into byte codes
+00afe920	Math_EvalCurveLoop	low	Float curve evaluation loop, truncated
+00aff990	Havok_ProcessContactManifold	med	Processes contact points of manifold, body truncated
+00b01d70	Test_PointInBoundsFlag	med	Tests point inside bounds, stores result flag
+00b01e30	Bounds_CheckInside	med	Checks point lies within bounds, stores result
+00b026b0	Collide_TestHitSpheres	med	Sphere hit test against list, distance comparison
+00b02bd0	Clip_TraverseGridCells	med	Grid traversal with plane clipping tables
+00b03200	Collision_QueryCellTable	med	Walks cell table with transforms, tests bounds
+00b04a40	Constraint_UpdateLimits	med	Derives limit values and sign flags per axis
+00b04c30	Contact_ComputeSeparationFrame	med	Plane frame from normals with epsilon sign flips
+00b04e30	Plane_ComputeFromLocal	med	Builds plane from local frame with sign check
+00b04fb0	Render_TransformRecords	med	Transforms record list via matrix tables, bounds test
+00b05910	Geom_ClipPlanesToPoint	med	Sign tests on three planes against point
+00b05b00	Geom_RaySegmentTest	med	Ray-tetrahedron style test, no callees
+00b06180	Quat_CopyAndDotDelta	med	Copies four floats, returns dot of deltas
+00b064b0	Math_ComputeBlendByMode	med	Switch computing vector or quaternion blend by mode
+00b06c60	Geom_TriangleSweepTest	med	Triangle plane and slab intersection math
+00b07330	Geom_ClipSegmentWithPlanes	med	Tests segment against plane set, side classification
+00b079e0	Sort_NetworkUshort3	med	Sorts ushort triples via compare network
+00b07ad0	Copy_TransformParams	med	Copies transform, selects linear or angular mode
+00b07b90	Contact_FindClosestPoint	med	Finds nearest contact point by minimum distance
+00b07ea0	Physics_MeshPairCollide	low	Large mesh pair math, body truncated
+00b09360	Unk_LargeFloatBlock_00b09360	low	Large float routine with local array, body cut
+00b09ac0	Havok_ComputeCollisionPair	med	Computes collision pair result with local math
+00b0b220	Physics_ProjectPointAlongEdge	med	Projects point along edge with clamping
+00b0b5a0	Solver_StepStateMachine	low	Switch state machine with float ops, body cut
+00b0c430	Tri_ComputePlaneEquation	med	Triangle geometry and plane equation outputs
+00b0c840	Geom_ComputeTriangleFrame	low	Builds triangle edge vectors and frame, truncated
+00b0cca0	Collision_SolveTetraContact	low	Tetrahedron cross products and contact weights, truncated

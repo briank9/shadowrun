@@ -61,11 +61,12 @@ LAB_00660d38:
 
 
 
-// 00660d60  FUN_00660d60
+// 00660d60  Str_CompareBytes8
 
-/* AI guess (low): Str_CompareLengthPrefixed - Compares byte strings in 4-byte chunks then bytes */
+/* AI guess (low): Str_CompareLengthPrefixed - Compares byte strings in 4-byte chunks then bytes
+   AI name (med): compares byte strings in 4-byte chunks */
 
-bool FUN_00660d60(int param_1)
+bool Str_CompareBytes8(int param_1)
 
 {
   bool bVar1;
@@ -298,11 +299,12 @@ void Array_InitTwoSlots(void)
 
 
 
-// 006611c0  FUN_006611c0
+// 006611c0  Notify_ReleaseSlotsCode66
 
-/* AI guess (low): Notify_ReleaseSlotsCode66 - Notifies and clears each populated slot, code 0x66 */
+/* AI guess (low): Notify_ReleaseSlotsCode66 - Notifies and clears each populated slot, code 0x66
+   AI name (med): notifies and clears populated slots, code 0x66 */
 
-void FUN_006611c0(void)
+void Notify_ReleaseSlotsCode66(void)
 
 {
   int in_ECX;
@@ -357,7 +359,7 @@ void UserStorage_CloseFile(void)
   puStack_8 = &LAB_00e4520e;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_006611c0(DAT_01106d90 ^ (int)register0x00000010 - 0x14U);
+  Notify_ReleaseSlotsCode66(DAT_01106d90 ^ (int)register0x00000010 - 0x14U);
   puVar1 = DAT_0153e1f8;
   bVar2 = DAT_0153e1f8 == (undefined *)0x0;
   in_ECX[1] = 0;
@@ -404,7 +406,7 @@ void UserStorage_ReopenFile(void)
   puStack_8 = &LAB_00e4523e;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_006611c0(DAT_01106d90 ^ (int)register0x00000010 - 0x14U);
+  Notify_ReleaseSlotsCode66(DAT_01106d90 ^ (int)register0x00000010 - 0x14U);
   *(undefined1 *)(in_ECX + 1) = 0;
   Obj_ResetLargeBlock();
   Obj_ResetRecordBuffer();
@@ -528,15 +530,15 @@ void Serialize_WriteStateBlock(void)
   local_4 = 0;
   Netlib::Bitstream::vf03(0);
   local_4c = 0x2024;
-  FUN_0065d250(&local_4c);
-  FUN_0065d250(puVar1);
+  BitWriter_Flush32(&local_4c);
+  BitWriter_Flush32(puVar1);
   local_50 = 0;
   if (*puVar1 != 0) {
     piVar5 = (int *)(in_ECX + 0x24);
     do {
-      FUN_0062fbf0(piVar5 + -3);
-      thunk_FUN_0062ed00(piVar5 + 3);
-      FUN_0065d250(piVar5);
+      Wrap_CallD4C0(piVar5 + -3);
+      Wrap_CallWithConst3F_0062ed00(piVar5 + 3);
+      BitWriter_Flush32(piVar5);
       iVar4 = piVar5[1];
       in_ECX = local_48;
       for (iVar2 = *piVar5; local_48 = in_ECX, iVar2 != 0; iVar2 = iVar2 + -1) {
@@ -604,11 +606,12 @@ void MachineStorage_Close(void)
 
 
 
-// 00661820  FUN_00661820
+// 00661820  Netlib_PumpPendingQueue
 
-/* AI guess (low): Netlib_PumpPendingQueue - processes pending queue with timestamps */
+/* AI guess (low): Netlib_PumpPendingQueue - processes pending queue with timestamps
+   AI name (med): processes pending queue with timestamps */
 
-void FUN_00661820(void)
+void Netlib_PumpPendingQueue(void)
 
 {
   char cVar1;
@@ -643,7 +646,7 @@ void FUN_00661820(void)
                (*(uint *)(iVar5 + 0x18) < *(uint *)(iVar2 + 0x18))))))) {
             iVar2 = iVar5;
           }
-          cVar1 = FUN_00660d60(&local_10);
+          cVar1 = Str_CompareBytes8(&local_10);
           if (cVar1 != '\0') {
             *(int *)(in_ECX + 0x10) = iVar5;
             break;
@@ -701,11 +704,12 @@ LAB_00661974:
 
 
 
-// 006619e0  FUN_006619e0
+// 006619e0  Wrap_MachineStorageClose
 
-/* AI guess (low): Wrap_Forward_006619e0 - Single call forwarding to helper, no other work */
+/* AI guess (low): Wrap_Forward_006619e0 - Single call forwarding to helper, no other work
+   AI name (med): forwards to MachineStorage_Close */
 
-void FUN_006619e0(void)
+void Wrap_MachineStorageClose(void)
 
 {
   MachineStorage_Close();
@@ -714,14 +718,15 @@ void FUN_006619e0(void)
 
 
 
-// 00661a00  FUN_00661a00
+// 00661a00  Wrap_PumpPendingQueue
 
-/* AI guess (low): Wrap_Unk_661820 - calls one unnamed function */
+/* AI guess (low): Wrap_Unk_661820 - calls one unnamed function
+   AI name (med): forwards to Netlib_PumpPendingQueue */
 
-void FUN_00661a00(void)
+void Wrap_PumpPendingQueue(void)
 
 {
-  FUN_00661820();
+  Netlib_PumpPendingQueue();
   return;
 }
 
@@ -787,11 +792,12 @@ undefined4 Class_GetField4(void)
 
 
 
-// 00661b30  FUN_00661b30
+// 00661b30  Obj_GetOffsetPlus16000
 
-/* AI guess (low): Unk_Leaf_00661b30 - Small leaf, no callees or strings */
+/* AI guess (low): Unk_Leaf_00661b30 - Small leaf, no callees or strings
+   AI name (med): returns field plus 16000 */
 
-int FUN_00661b30(void)
+int Obj_GetOffsetPlus16000(void)
 
 {
   int in_ECX;
@@ -851,11 +857,12 @@ float10 Class_ComputeHitRatio(float param_1)
 
 
 
-// 00661bc0  FUN_00661bc0
+// 00661bc0  Stats_ComputeHitRatio
 
-/* AI guess (low): Stats_ComputeHitRatio - Ratio of counted flagged entries */
+/* AI guess (low): Stats_ComputeHitRatio - Ratio of counted flagged entries
+   AI name (med): ratio of counted flagged entries */
 
-float10 FUN_00661bc0(float param_1)
+float10 Stats_ComputeHitRatio(float param_1)
 
 {
   float fVar1;
@@ -957,7 +964,7 @@ void Netlib_BuildBitstreamMsg(int param_1)
           iVar5 = iVar3;
           do {
             BitStream_ReadBool(iVar5 + 0xc);
-            thunk_FUN_0062f0f0(iVar5);
+            Netlib_InitFieldWidth63(iVar5);
             Bitstream_ReadDword(iVar5 + 8);
             uVar7 = uVar7 + 1;
             iVar5 = iVar5 + 0x10;
@@ -975,7 +982,7 @@ void Netlib_BuildBitstreamMsg(int param_1)
       if (*(int *)(in_ECX + 0xc) != 0) {
         puVar8 = (uint *)(in_ECX + 0x18);
         do {
-          FUN_0066a3f0(auStack_28,0x15);
+          Time_FormatDateWrap(auStack_28,0x15);
           iVar3 = Singleton_GetLazy();
           uVar1 = *(undefined4 *)(iVar3 + 4);
           puVar6 = DAT_0153e234;
@@ -1021,18 +1028,20 @@ LAB_00661e73:
 
 
 
-// 00661ea0  FUN_00661ea0
+// 00661ea0  Stats_IsHitRatioBelow10
 
-/* AI guess (low): Check_WithinThreshold - Calls helper, compares result to 0.1 threshold */
+/* AI guess (low): Check_WithinThreshold - Calls helper, compares result to 0.1 threshold
+   AI name (med): compares hit ratio with 0.1 threshold */
 
-undefined4 FUN_00661ea0(void)
+undefined4 Stats_IsHitRatioBelow10(void)
 
 {
   int in_ECX;
   float10 extraout_ST0;
   
   if ((*(int *)(in_ECX + 0xc) != 0) &&
-     (FUN_00661bc0(*(int *)(in_ECX + 4) + 16000), extraout_ST0 <= (float10)0.10000000149011612)) {
+     (Stats_ComputeHitRatio(*(int *)(in_ECX + 4) + 16000),
+     extraout_ST0 <= (float10)0.10000000149011612)) {
     return 1;
   }
   return 0;
@@ -1040,11 +1049,12 @@ undefined4 FUN_00661ea0(void)
 
 
 
-// 00661ed0  FUN_00661ed0
+// 00661ed0  Stats_ComputeSlotThreshold
 
-/* AI guess (low): Unk_ComputeSlotThreshold - counts active slots, derives threshold value */
+/* AI guess (low): Unk_ComputeSlotThreshold - counts active slots, derives threshold value
+   AI name (med): counts active slots, derives threshold value */
 
-void FUN_00661ed0(void)
+void Stats_ComputeSlotThreshold(void)
 
 {
   int *piVar1;
@@ -1241,15 +1251,15 @@ void Netlib_SerializeRecordsToBitstream(void)
   local_4 = 0;
   Netlib::Bitstream::vf03(0);
   local_48[0] = 0x2020;
-  FUN_0065d250(local_48);
-  FUN_0065d250(puVar1);
+  BitWriter_Flush32(local_48);
+  BitWriter_Flush32(puVar1);
   iVar2 = in_ECX;
   if (*puVar1 != 0) {
     do {
       if (local_13 != '\0') break;
       Bitset_AppendBit(iVar2 + 0x1c);
-      thunk_FUN_0062ed00(iVar2 + 0x10);
-      FUN_0065d250(iVar2 + 0x18);
+      Wrap_CallWithConst3F_0062ed00(iVar2 + 0x10);
+      BitWriter_Flush32(iVar2 + 0x18);
       uVar3 = uVar3 + 1;
       iVar2 = iVar2 + 0x10;
     } while (uVar3 < *puVar1);
@@ -1265,11 +1275,12 @@ void Netlib_SerializeRecordsToBitstream(void)
 
 
 
-// 006622e0  FUN_006622e0
+// 006622e0  Netlib_InitBitstreamOnce
 
-/* AI guess (low): Once_InitGuarded - flag-guarded one-time init of global */
+/* AI guess (low): Once_InitGuarded - flag-guarded one-time init of global
+   AI name (med): flag-guarded one-time bitstream build */
 
-void FUN_006622e0(void)
+void Netlib_InitBitstreamOnce(void)
 
 {
   char *in_ECX;
@@ -1279,7 +1290,7 @@ void FUN_006622e0(void)
     if (*in_ECX == '\0') {
       Netlib_BuildBitstreamMsg(&DAT_010fc778);
       *in_ECX = '\x01';
-      FUN_00661ed0();
+      Stats_ComputeSlotThreshold();
       return;
     }
     Netlib_SerializeRecordsToBitstream(&DAT_010fc778);
@@ -1315,7 +1326,7 @@ void Bandwidth_AddOutboundReport(undefined4 *param_1)
   local_10 = DAT_01106d90 ^ (uint)local_28;
   uVar1 = DAT_01106d90 ^ (uint)(local_28 + -0x10);
   ExceptionList = &local_c;
-  FUN_0066a3f0(local_28,0x15);
+  Time_FormatDateWrap(local_28,0x15);
   if (199 < *(uint *)(in_ECX + 0xc)) {
     memmove((void *)(in_ECX + 0x10),(void *)(in_ECX + 0x20),0xc70);
     *(undefined4 *)(in_ECX + 0xc) = 199;
@@ -1354,7 +1365,7 @@ void Bandwidth_AddOutboundReport(undefined4 *param_1)
     Log_FormatMessage(puVar4,"%s: new outbound report: %s on %s at %dkbps",
                       *(undefined4 *)(iVar3 + 4),pcVar5,local_28,(uint)param_1[2] / 1000);
   }
-  FUN_00661ed0();
+  Stats_ComputeSlotThreshold();
   ExceptionList = local_c;
   __security_check_cookie(local_10 ^ (uint)local_28);
   return;
@@ -1737,8 +1748,8 @@ void Bitstream_WriteObject(void)
   local_4 = 0;
   Netlib::Bitstream::vf03(0);
   local_48[0] = 0x4040;
-  FUN_0065d250(local_48);
-  FUN_0065d250(puVar1);
+  BitWriter_Flush32(local_48);
+  BitWriter_Flush32(puVar1);
   uVar2 = 0;
   if (*puVar1 != 0) {
     do {
@@ -2145,7 +2156,8 @@ void Netlib::Packet::vf04(void)
 
 // 006632f0  FUN_006632f0
 
-/* AI guess (low): Getter_ReturnConst0x514 - Returns constant 0x514 */
+/* AI guess (low): Getter_ReturnConst0x514 - Returns constant 0x514
+   AI guess (low): Getter_Const0x514 - returns constant 0x514 */
 
 undefined4 FUN_006632f0(void)
 
@@ -2217,11 +2229,12 @@ void Stub_NoOp(void)
 
 
 
-// 00663360  FUN_00663360
+// 00663360  Obj_RunTransitionSequence
 
-/* AI guess (low): Obj_RunTransitionSequence - calls vtable hooks around helper steps */
+/* AI guess (low): Obj_RunTransitionSequence - calls vtable hooks around helper steps
+   AI name (med): vtable hooks around helper steps */
 
-void FUN_00663360(void)
+void Obj_RunTransitionSequence(void)
 
 {
   int iVar1;
@@ -2231,7 +2244,7 @@ void FUN_00663360(void)
   iVar1 = in_ECX[5];
   (**(code **)(*in_ECX + 0xc))(1);
   FUN_0065d230(in_ECX[0x15]);
-  FUN_0062ecf0(auStack_6 + -6);
+  Thunk_CallWithConst20_0062ecf0(auStack_6 + -6);
   FUN_0065d230(iVar1);
   (**(code **)(*in_ECX + 0x10))();
   return;
@@ -2445,11 +2458,12 @@ char * Net_GetWsaErrorString(void)
 
 
 
-// 00663850  FUN_00663850
+// 00663850  Obj_CopyRecordAndFields
 
-/* AI guess (low): Obj_CopyFromRecord - calls 00662f60 then copies three fields */
+/* AI guess (low): Obj_CopyFromRecord - calls 00662f60 then copies three fields
+   AI name (med): copies entry from record, then three fields */
 
-void FUN_00663850(int param_1)
+void Obj_CopyRecordAndFields(int param_1)
 
 {
   int in_ECX;
@@ -2484,7 +2498,7 @@ void Netlib::Packet::vf01(void)
     Buf_InitZero32(&DAT_01540218);
   }
   else {
-    FUN_0062ecf0(&DAT_01540218);
+    Thunk_CallWithConst20_0062ecf0(&DAT_01540218);
   }
   *(undefined4 *)(in_ECX + 0x50) = *(undefined4 *)(in_ECX + 0x14);
   if (*(int *)(in_ECX + 4) == 2) {
@@ -2492,7 +2506,7 @@ void Netlib::Packet::vf01(void)
     Bitstream::vf01();
     return;
   }
-  FUN_0062ecf0(in_ECX + 0x48);
+  Thunk_CallWithConst20_0062ecf0(in_ECX + 0x48);
   Bitstream::vf01();
   return;
 }
@@ -2518,14 +2532,14 @@ void Netlib::Packet::vf02(void)
     Buf_InitZero32(in_ECX + 0x38);
   }
   else {
-    FUN_0062ecf0(in_ECX + 0x38);
+    Thunk_CallWithConst20_0062ecf0(in_ECX + 0x38);
   }
   if (*(int *)(in_ECX + 4) == 2) {
     Buf_InitZero32(in_ECX + 0x48);
     Bitstream::vf02();
     return;
   }
-  FUN_0062ecf0(in_ECX + 0x48);
+  Thunk_CallWithConst20_0062ecf0(in_ECX + 0x48);
   Bitstream::vf02();
   return;
 }
@@ -2534,7 +2548,8 @@ void Netlib::Packet::vf02(void)
 
 // 00663970  FUN_00663970
 
-/* AI guess (low): Getter_ConstB4 - returns constant 0xb4 */
+/* AI guess (low): Getter_ConstB4 - returns constant 0xb4
+   AI guess (low): Getter_ConstB4 - returns constant 0xB4 */
 
 undefined4 FUN_00663970(void)
 
@@ -2765,11 +2780,12 @@ void Table_InitZeroed1024(void)
 
 
 
-// 00663cb0  FUN_00663cb0
+// 00663cb0  Obj_CopyNetFieldsFromArg
 
-/* AI guess (low): Obj_CopyNetFieldsFromArg - Calls helper, copies three fields from argument */
+/* AI guess (low): Obj_CopyNetFieldsFromArg - Calls helper, copies three fields from argument
+   AI name (med): copies entry, then three fields from argument */
 
-void FUN_00663cb0(int param_1)
+void Obj_CopyNetFieldsFromArg(int param_1)
 
 {
   int in_ECX;
@@ -2900,7 +2916,7 @@ undefined1 Net_EnqueuePacketForSend(undefined4 *param_1,char param_2)
     w_timeGetTime(&local_14,DAT_01106d90 ^ (int)register0x00000010 - 0x24U);
     param_1[0xe] = local_14;
     param_1[0xf] = local_10;
-    FUN_00663360();
+    Obj_RunTransitionSequence();
     Stats_AddInt64ToCounters(param_1[6] + 7 >> 3);
     param_1[0x10] = local_14;
     param_1[0x11] = local_10;
@@ -3956,7 +3972,7 @@ LAB_006656da:
             iVar3 = piVar9[5];
             (**(code **)(*piVar9 + 0xc))(1);
             FUN_0065d230(piVar9[0x15]);
-            FUN_0062ecf0(&iStack_84);
+            Thunk_CallWithConst20_0062ecf0(&iStack_84);
             FUN_0065d230(iVar3);
             (**(code **)(*piVar9 + 0x10))();
             iStack_78 = piVar9[2];
@@ -4846,11 +4862,12 @@ LAB_00666dba:
 
 
 
-// 00666fd0  FUN_00666fd0
+// 00666fd0  Obj_IsBusyFlags
 
-/* AI guess (low): Class_IsBusy - returns true if either flag byte set */
+/* AI guess (low): Class_IsBusy - returns true if either flag byte set
+   AI name (med): returns true if either flag byte set */
 
-undefined4 FUN_00666fd0(void)
+undefined4 Obj_IsBusyFlags(void)
 
 {
   int in_ECX;
@@ -4902,11 +4919,12 @@ LAB_006670c7:
 
 
 
-// 00667200  FUN_00667200
+// 00667200  Obj_SetPendingParam
 
-/* AI guess (low): Class_SetPendingParam - stores parameter and sets pending flag */
+/* AI guess (low): Class_SetPendingParam - stores parameter and sets pending flag
+   AI name (med): stores parameter and sets pending flag */
 
-void FUN_00667200(int param_1)
+void Obj_SetPendingParam(int param_1)
 
 {
   int *in_ECX;
@@ -4993,8 +5011,8 @@ void Netlib::PortAddress::ctor_dtor(void)
       do {
         piVar5 = local_78[0];
         if ((bVar1) ||
-           ((FUN_0066df20(uVar4), *piVar5 != 0 || (cVar3 = FUN_00666fd0(), cVar3 == '\0'))))
-        goto LAB_006674a0;
+           ((Net_UpdateTimedStep(uVar4), *piVar5 != 0 || (cVar3 = Obj_IsBusyFlags(), cVar3 == '\0'))
+           )) goto LAB_006674a0;
         iStack_60 = (**(code **)(*DAT_0153caa8 + 0xc))(0x180,5);
         uStack_4 = 0;
         if (iStack_60 == 0) {
@@ -5019,10 +5037,10 @@ void Netlib::PortAddress::ctor_dtor(void)
           (**(code **)(*piVar5 + 0xc))(0);
           local_78[0] = DAT_010f5600;
           if (piVar5[1] == 2) {
-            FUN_0062f7c0(local_78);
+            Init_ZeroFieldSetWidth8(local_78);
           }
           else {
-            FUN_0062f7b0(local_78);
+            Wrap_Dispatch_0065d700_8(local_78);
           }
           iStack_6c = in_ECX[1];
           Wrap_0065d700_Arg3(&iStack_6c);
@@ -5035,13 +5053,13 @@ void Netlib::PortAddress::ctor_dtor(void)
           iVar6 = Const_Return0x2C(1);
           iVar6 = iVar6 * 8;
           iVar7 = Class_GetAlignedBytes(iVar6);
-          FUN_0065dd90(piVar2 + 0xfe,iVar7 * 8,iVar6,uVar8);
+          Netlib_AccumulateDeltas(piVar2 + 0xfe,iVar7 * 8,iVar6,uVar8);
           iStack_18 = piVar2[-5];
           iStack_10 = piVar2[-6];
           iStack_14 = piVar2[-7];
           uStack_58 = 0;
           ppuStack_5c = vftable;
-          FUN_00663850(&ppuStack_5c);
+          Obj_CopyRecordAndFields(&ppuStack_5c);
           Net_EnqueuePacketForSend(piVar5,*(undefined1 *)((int)piVar2 + 0x9685));
           if (*(char *)((int)piVar2 + 0x9685) == '\0') break;
         }
@@ -5092,11 +5110,12 @@ int Pool_FindActiveSlot(undefined4 param_1)
 
 
 
-// 00667520  FUN_00667520
+// 00667520  Netlib_FindPeerByAddrTriplet
 
-/* AI guess (low): Netlib_FindMatchingPeerEntry - searches peer table comparing address fields */
+/* AI guess (low): Netlib_FindMatchingPeerEntry - searches peer table comparing address fields
+   AI name (med): searches peer table comparing address fields */
 
-void FUN_00667520(int param_1)
+void Netlib_FindPeerByAddrTriplet(int param_1)
 
 {
   int *piVar1;
@@ -5170,16 +5189,16 @@ void Netlib::TrunkPortAddress::ctor_dtor(int param_1)
   ExceptionList = &local_c;
   local_74 = (char *)0x80000000;
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_0062f7c0(&local_74);
+    Init_ZeroFieldSetWidth8(&local_74);
   }
   else {
-    FUN_0062f7b0(&local_74);
+    Wrap_Dispatch_0065d700_8(&local_74);
   }
   if (local_74 == DAT_010f5600) {
     local_6c = 4;
-    FUN_0062f7a0(&local_6c);
+    Wrap_BitStreamReadCode3(&local_6c);
     local_70 = 4;
-    FUN_0062f7a0(&local_70);
+    Wrap_BitStreamReadCode3(&local_70);
     if (3 < local_70) {
       puVar3 = DAT_01540590;
       if (DAT_01540590 == (undefined *)0x0) {
@@ -5209,9 +5228,9 @@ void Netlib::TrunkPortAddress::ctor_dtor(int param_1)
     local_18 = *(undefined4 *)(param_1 + 0xec);
     local_64[0] = '\0';
     local_68 = vftable;
-    iVar2 = FUN_00667520(&local_68);
+    iVar2 = Netlib_FindPeerByAddrTriplet(&local_68);
     if (iVar2 != 0) {
-      FUN_0066f4c0(param_1);
+      Net_ReadTimingStateMsg(param_1);
       goto LAB_006678c1;
     }
     puVar3 = DAT_015405a4;
@@ -5269,11 +5288,12 @@ LAB_006678c1:
 
 
 
-// 006678f0  FUN_006678f0
+// 006678f0  Getter_GlobalHandle
 
-/* AI guess (low): Getter_GlobalHandle - returns global handle value */
+/* AI guess (low): Getter_GlobalHandle - returns global handle value
+   AI name (med): returns global handle value */
 
-undefined4 FUN_006678f0(void)
+undefined4 Getter_GlobalHandle(void)
 
 {
   return DAT_015405a8;
@@ -5291,7 +5311,7 @@ void Netlib::Message::vf01(int param_1)
   
   local_4 = *(undefined4 *)(*(int *)(in_ECX + 4) + 4);
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_0062edd0(&local_4);
+    Class_ZeroAndInit8(&local_4);
     return;
   }
   Thunk_0065D700(&local_4);
@@ -5331,11 +5351,12 @@ void List_PushBackAlloc(void)
 
 
 
-// 00667af0  FUN_00667af0
+// 00667af0  List_FreeAllNodesCounted
 
-/* AI guess (low): Obj_InitTimerFields - Initializes timer fields */
+/* AI guess (low): Obj_InitTimerFields - Initializes timer fields
+   AI name (med): frees list nodes and decrements count */
 
-void FUN_00667af0(void)
+void List_FreeAllNodesCounted(void)
 
 {
   int iVar1;
@@ -5358,11 +5379,12 @@ void FUN_00667af0(void)
 
 
 
-// 00667b70  FUN_00667b70
+// 00667b70  Counter_NextIdByte
 
-/* AI guess (low): Counter_NextIdByte - Increments byte counter, stores previous as id */
+/* AI guess (low): Counter_NextIdByte - Increments byte counter, stores previous as id
+   AI name (med): increments byte counter, pushes previous id */
 
-void FUN_00667b70(int param_1)
+void Counter_NextIdByte(int param_1)
 
 {
   uint uVar1;
@@ -5425,7 +5447,7 @@ void Netlib::MessengerMessage::vf04(int param_1)
   piVar1 = (int *)(param_1 + 4);
   param_1 = *(undefined4 *)(*(int *)(in_ECX + 4) + 4);
   if (*piVar1 == 2) {
-    FUN_0062edd0(&param_1);
+    Class_ZeroAndInit8(&param_1);
     return;
   }
   Thunk_0065D700(&param_1);
@@ -5434,11 +5456,12 @@ void Netlib::MessengerMessage::vf04(int param_1)
 
 
 
-// 00667c60  FUN_00667c60
+// 00667c60  List_UnlinkAndFreeNode
 
-/* AI guess (low): Obj_ResetTimerFields - Resets timer fields */
+/* AI guess (low): Obj_ResetTimerFields - Resets timer fields
+   AI name (med): finds node, unlinks and frees it */
 
-void FUN_00667c60(int *param_1)
+void List_UnlinkAndFreeNode(int *param_1)
 
 {
   int iVar1;
@@ -5485,28 +5508,30 @@ void Init_GlobalListSingleton(void)
 
 
 
-// 00667ce0  FUN_00667ce0
+// 00667ce0  Init_ResetGlobalHandle
 
-/* AI guess (low): Init_ResetGlobalAndCall - Zeroes global then calls helper */
+/* AI guess (low): Init_ResetGlobalAndCall - Zeroes global then calls helper
+   AI name (med): zeroes global handle then frees list */
 
-void FUN_00667ce0(void)
+void Init_ResetGlobalHandle(void)
 
 {
   DAT_015405a8 = 0;
-  FUN_00667af0();
+  List_FreeAllNodesCounted();
   return;
 }
 
 
 
-// 00667d00  FUN_00667d00
+// 00667d00  List_RemoveAndSetSentinel
 
-/* AI guess (low): Obj_ResetToSentinel - Calls helper then sets sentinel value */
+/* AI guess (low): Obj_ResetToSentinel - Calls helper then sets sentinel value
+   AI name (med): removes node then sets sentinel value */
 
-void FUN_00667d00(int param_1)
+void List_RemoveAndSetSentinel(int param_1)
 
 {
-  FUN_00667c60(&param_1);
+  List_UnlinkAndFreeNode(&param_1);
   *(undefined4 *)(param_1 + 4) = 0x80000000;
   return;
 }
@@ -5766,11 +5791,12 @@ void Netlib::UserIdentifier::ctor_dtor(int param_1,undefined4 param_2,undefined4
 
 
 
-// 006681e0  FUN_006681e0
+// 006681e0  Netlib_UpdateSkillEntry
 
-/* AI guess (low): Netlib_UpdateSkillEntry - Reads moniker data and copies into record fields */
+/* AI guess (low): Netlib_UpdateSkillEntry - Reads moniker data and copies into record fields
+   AI name (high): reads "skill" string, copies record fields */
 
-void FUN_006681e0(void)
+void Netlib_UpdateSkillEntry(void)
 
 {
   char cVar1;
@@ -5884,7 +5910,7 @@ void FUN_006681e0(void)
     }
   }
   else {
-    cVar1 = FUN_00668f70(DAT_01106d90 ^ (uint)(local_dc + -0x14));
+    cVar1 = Check_NotSentinel3E5(DAT_01106d90 ^ (uint)(local_dc + -0x14));
     if (cVar1 == '\0') goto LAB_00668712;
     iVar2 = w_Ordinal_1083();
     if (iVar2 == -0x7fea6ffd) {
@@ -5963,7 +5989,7 @@ void FUN_006681e0(void)
       }
     }
   }
-  FUN_00668ee0();
+  Flag_ResetByte();
 LAB_00668712:
   ExceptionList = local_c;
   __security_check_cookie(local_10 ^ (uint)&local_e0);
@@ -5972,11 +5998,12 @@ LAB_00668712:
 
 
 
-// 00668740  FUN_00668740
+// 00668740  List_ResetIfFlagged
 
-/* AI guess (low): Obj_ResetFlagged - conditional cleanup then clears flag */
+/* AI guess (low): Obj_ResetFlagged - conditional cleanup then clears flag
+   AI name (med): cleanup on flag, frees entries, clears flag */
 
-void FUN_00668740(void)
+void List_ResetIfFlagged(void)
 
 {
   undefined1 *in_ECX;
@@ -6371,7 +6398,8 @@ void Network_StartQosListener(undefined8 *param_1)
 
 // 00668ec0  FUN_00668ec0
 
-/* AI guess (low): Unk_ClearFieldsC - Clears fields, no callees */
+/* AI guess (low): Unk_ClearFieldsC - Clears fields, no callees
+   AI guess (low): Obj_ClearDescriptorFields - clears fields, sets flag to one */
 
 void FUN_00668ec0(void)
 
@@ -6388,11 +6416,12 @@ void FUN_00668ec0(void)
 
 
 
-// 00668ee0  FUN_00668ee0
+// 00668ee0  Flag_ResetByte
 
-/* AI guess (low): Flag_ResetByte - Clears single byte flag at this */
+/* AI guess (low): Flag_ResetByte - Clears single byte flag at this
+   AI name (med): clears single byte flag */
 
-void FUN_00668ee0(void)
+void Flag_ResetByte(void)
 
 {
   undefined1 *in_ECX;
@@ -6465,11 +6494,12 @@ void w_Ordinal_5254(void)
 
 
 
-// 00668f70  FUN_00668f70
+// 00668f70  Check_NotSentinel3E5
 
-/* AI guess (low): Check_NotMagic3E5 - Returns flag when field differs from 0x3E5 */
+/* AI guess (low): Check_NotMagic3E5 - Returns flag when field differs from 0x3E5
+   AI name (med): returns flag when field differs from 0x3E5 */
 
-undefined4 FUN_00668f70(void)
+undefined4 Check_NotSentinel3E5(void)
 
 {
   int in_ECX;
@@ -6637,7 +6667,8 @@ void Obj_ReleaseMember38(void)
 
 // 006691c0  FUN_006691c0
 
-/* AI guess (low): Range_ShiftWindowByTwo - adjusts two window fields by two */
+/* AI guess (low): Range_ShiftWindowByTwo - adjusts two window fields by two
+   AI guess (low): Range_ShiftWindow - adjusts two window fields by two */
 
 void FUN_006691c0(int param_1)
 
@@ -6957,11 +6988,12 @@ void Net_HandleFragmentLost(int param_1,int param_2)
 
 
 
-// 006699a0  FUN_006699a0
+// 006699a0  Ring_FindFreeSlot
 
-/* AI guess (low): Ring_FindFreeSlot - scans ring buffer for free slot */
+/* AI guess (low): Ring_FindFreeSlot - scans ring buffer for free slot
+   AI name (med): scans ring buffer for free slot */
 
-void FUN_006699a0(void)
+void Ring_FindFreeSlot(void)
 
 {
   int iVar1;
@@ -7055,7 +7087,7 @@ void Net_CheckFragmentsInFlight(undefined4 param_1,undefined4 param_2,int param_
   }
   *(int *)(param_3 + 0x20) = *(int *)(param_3 + 0x20) + -2;
   *(int *)(param_3 + 0x18) = *(int *)(param_3 + 0x18) + 2;
-  FUN_00670740();
+  Net_ResetConnectionType();
   ExceptionList = local_c;
   return;
 }
@@ -7122,11 +7154,12 @@ int OutboundFragment_Alloc(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00669d40  FUN_00669d40
+// 00669d40  Obj_EnsureOutboundQueue2
 
-/* AI guess (low): Obj_EnsureInitialized - if field zero, runs init helper with code 2 */
+/* AI guess (low): Obj_EnsureInitialized - if field zero, runs init helper with code 2
+   AI name (med): calls Singleton_EnsureOutboundQueue with 2 */
 
-void FUN_00669d40(void)
+void Obj_EnsureOutboundQueue2(void)
 
 {
   int in_ECX;
@@ -7518,11 +7551,12 @@ void Stats_AddInt64ToCounters(uint param_1)
 
 
 
-// 0066a2a0  FUN_0066a2a0
+// 0066a2a0  Net_GetRollingRateScaled
 
-/* AI guess (low): Calc_GetScaledValue - Multiplies int field by float field after helper */
+/* AI guess (low): Calc_GetScaledValue - Multiplies int field by float field after helper
+   AI name (med): updates rolling rate, scales int by float */
 
-float10 FUN_0066a2a0(void)
+float10 Net_GetRollingRateScaled(void)
 
 {
   int in_ECX;
@@ -7548,10 +7582,10 @@ float10 Wrap_0066a0a0(void)
 
 
 
-// 0066a2e0  thunk_FUN_0062ed00
+// 0066a2e0  Wrap_CallWithConst3F_0062ed00
 // (thunk/external - skipped)
 
-// 0066a2f0  thunk_FUN_0062f0f0
+// 0066a2f0  Netlib_InitFieldWidth63
 // (thunk/external - skipped)
 
 // 0066a300  Time_FormatDateString
@@ -7590,11 +7624,12 @@ __time64_t * w__time64(__time64_t *param_1)
 
 
 
-// 0066a3f0  FUN_0066a3f0
+// 0066a3f0  Time_FormatDateWrap
 
-/* AI guess (low): Wrap_IndexedCallOffset - calls FUN_0066a300 with computed offset */
+/* AI guess (low): Wrap_IndexedCallOffset - calls FUN_0066a300 with computed offset
+   AI name (med): forwards indexed values to Time_FormatDateString */
 
-void FUN_0066a3f0(undefined4 param_1,undefined4 param_2)
+void Time_FormatDateWrap(undefined4 param_1,undefined4 param_2)
 
 {
   uint *in_ECX;
@@ -7655,9 +7690,9 @@ void Netlib::MessagePipe::ctor_dtor(void)
   ExceptionList = &local_c;
   *in_ECX = vftable;
   local_4 = 0;
-  FUN_00670d70(uVar1);
+  Wrap_PipeInboundStop2(uVar1);
   local_4 = 0xffffffff;
-  FUN_00669d40();
+  Obj_EnsureOutboundQueue2();
   ExceptionList = local_c;
   return;
 }
@@ -7680,11 +7715,12 @@ void Class_SetPendingValue(undefined4 param_1)
 
 
 
-// 0066a5d0  FUN_0066a5d0
+// 0066a5d0  Obj_ResetCounter8080
 
-/* AI guess (low): Obj_ResetCountAndFlag - zeroes counter and flag byte */
+/* AI guess (low): Obj_ResetCountAndFlag - zeroes counter and flag byte
+   AI name (med): zeroes counter and flag byte */
 
-void FUN_0066a5d0(void)
+void Obj_ResetCounter8080(void)
 
 {
   int in_ECX;
@@ -7696,11 +7732,12 @@ void FUN_0066a5d0(void)
 
 
 
-// 0066a5e0  FUN_0066a5e0
+// 0066a5e0  Buffer_InitAndClear16K
 
-/* AI guess (low): Unk_CallsPair_0066a5e0 - Calls two helpers, no strings */
+/* AI guess (low): Unk_CallsPair_0066a5e0 - Calls two helpers, no strings
+   AI name (med): initializes and clears 16K buffer */
 
-void FUN_0066a5e0(void)
+void Buffer_InitAndClear16K(void)
 
 {
   Buf_InitZeroed16K();
@@ -7710,11 +7747,12 @@ void FUN_0066a5e0(void)
 
 
 
-// 0066a600  FUN_0066a600
+// 0066a600  Obj_EnsureSubsystemsInit
 
-/* AI guess (low): Class_EnsureSubsystemsInit - inits two subsystems if flags zero */
+/* AI guess (low): Class_EnsureSubsystemsInit - inits two subsystems if flags zero
+   AI name (med): inits two subsystems if counters zero */
 
-void FUN_0066a600(void)
+void Obj_EnsureSubsystemsInit(void)
 
 {
   int in_ECX;
@@ -7730,11 +7768,12 @@ void FUN_0066a600(void)
 
 
 
-// 0066a630  FUN_0066a630
+// 0066a630  Net_AckFragmentsIfIdle
 
-/* AI guess (low): Gate_CallIfIdle - calls helper when counter field is zero */
+/* AI guess (low): Gate_CallIfIdle - calls helper when counter field is zero
+   AI name (med): acks fragments by key when counter zero */
 
-void FUN_0066a630(undefined4 param_1,undefined4 param_2)
+void Net_AckFragmentsIfIdle(undefined4 param_1,undefined4 param_2)
 
 {
   int in_ECX;
@@ -7747,11 +7786,12 @@ void FUN_0066a630(undefined4 param_1,undefined4 param_2)
 
 
 
-// 0066a650  FUN_0066a650
+// 0066a650  Net_HandleFragmentLostIfIdle
 
-/* AI guess (low): Obj_ConditionalForward - Forwards call when flag field is zero */
+/* AI guess (low): Obj_ConditionalForward - Forwards call when flag field is zero
+   AI name (med): handles lost fragment when counter zero */
 
-void FUN_0066a650(undefined4 param_1,undefined4 param_2)
+void Net_HandleFragmentLostIfIdle(undefined4 param_1,undefined4 param_2)
 
 {
   int in_ECX;
@@ -7771,17 +7811,18 @@ void FUN_0066a650(undefined4 param_1,undefined4 param_2)
 void Wrap_Unk_006699a0(void)
 
 {
-  FUN_006699a0();
+  Ring_FindFreeSlot();
   return;
 }
 
 
 
-// 0066a680  FUN_0066a680
+// 0066a680  Wrap_RangeShiftWindow
 
-/* AI guess (low): Wrap_CallNetUpdate - Thin wrapper calling network update helper */
+/* AI guess (low): Wrap_CallNetUpdate - Thin wrapper calling network update helper
+   AI name (med): forwards to Range_ShiftWindow */
 
-void FUN_0066a680(void)
+void Wrap_RangeShiftWindow(void)
 
 {
   FUN_006691c0();
@@ -7790,11 +7831,12 @@ void FUN_0066a680(void)
 
 
 
-// 0066a690  FUN_0066a690
+// 0066a690  Wrap_CheckFragmentsInFlight
 
-/* AI guess (low): Wrap_Forward3Args_0066a690 - forwards three args to FUN_006699e0 */
+/* AI guess (low): Wrap_Forward3Args_0066a690 - forwards three args to FUN_006699e0
+   AI name (med): forwards three args to fragment check */
 
-void FUN_0066a690(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Wrap_CheckFragmentsInFlight(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   Net_CheckFragmentsInFlight(param_1,param_2,param_3);
@@ -7919,11 +7961,12 @@ bool Netlib::VoiceDataPipe::vf02(void)
 
 
 
-// 0066a7e0  FUN_0066a7e0
+// 0066a7e0  Alloc_FreeBlock0x68
 
-/* AI guess (low): Alloc_FreeSized0x68 - Frees 0x68-byte block through allocator vtable */
+/* AI guess (low): Alloc_FreeSized0x68 - Frees 0x68-byte block through allocator vtable
+   AI name (med): frees 0x68-byte block via allocator vtable */
 
-void FUN_0066a7e0(undefined4 param_1)
+void Alloc_FreeBlock0x68(undefined4 param_1)
 
 {
   (**(code **)(*DAT_0153caa8 + 0x10))(param_1,0x68);
@@ -8197,7 +8240,7 @@ void Class_PumpQueueUntilIdle(undefined4 param_1,undefined4 param_2,undefined4 p
   int *piVar2;
   int in_ECX;
   
-  FUN_00671900(param_1,param_2,param_3);
+  Stream_DrainFragmentsLoop(param_1,param_2,param_3);
   iVar1 = *(int *)(*(int *)(in_ECX + 0x8078) + 0x174);
   while ((iVar1 == 0 && (piVar2 = (int *)Msg_TakeNextLogged(), piVar2 != (int *)0x0))) {
     (**(code **)(*piVar2 + 8))();
@@ -8220,11 +8263,12 @@ void Netlib::MessagePipe::vf00(void)
 
 
 
-// 0066ae70  FUN_0066ae70
+// 0066ae70  Obj_HasActiveSubobjFlag
 
-/* AI guess (low): Obj_HasActiveFlag174 - returns nonzero flag from sub-object at +0x174 */
+/* AI guess (low): Obj_HasActiveFlag174 - returns nonzero flag from sub-object at +0x174
+   AI name (med): nonzero flag from subobject at +0x174 */
 
-undefined4 FUN_0066ae70(void)
+undefined4 Obj_HasActiveSubobjFlag(void)
 
 {
   int in_ECX;
@@ -8413,24 +8457,25 @@ void Netlib::Conduit::ctor_dtor(void)
   local_4 = (uint)local_4._1_3_ << 8;
   Stub_NoOp4();
   local_4 = 0xffffffff;
-  FUN_0065eb00();
+  Notify_SendCode13IfSet();
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 0066b360  FUN_0066b360
+// 0066b360  Obj_NotifyIfEnabled
 
-/* AI guess (low): Obj_NotifyIfEnabled - calls handler when flag clear, forwards to two members */
+/* AI guess (low): Obj_NotifyIfEnabled - calls handler when flag clear, forwards to two members
+   AI name (med): calls handler when flag clear, forwards to members */
 
-void FUN_0066b360(undefined4 param_1)
+void Obj_NotifyIfEnabled(undefined4 param_1)
 
 {
   int in_ECX;
   
   if (*(char *)(in_ECX + 0x17c) == '\0') {
-    FUN_0066a680(param_1);
+    Wrap_RangeShiftWindow(param_1);
     if (*(int *)(in_ECX + 0x97f4) != 0) {
       (**(code **)(**(int **)(in_ECX + 0x97f4) + 4))(param_1);
     }
@@ -8585,11 +8630,12 @@ void Ring_PushRecord(uint *param_1,uint param_2)
 
 
 
-// 0066b930  FUN_0066b930
+// 0066b930  Ring_ClearCompletedBits
 
-/* AI guess (low): Queue_ClearCompletedBits - Loops clearing completion flags in bit ring */
+/* AI guess (low): Queue_ClearCompletedBits - Loops clearing completion flags in bit ring
+   AI name (med): clears completion flags in bit ring */
 
-void FUN_0066b930(void)
+void Ring_ClearCompletedBits(void)
 
 {
   uint *puVar1;
@@ -8641,7 +8687,7 @@ void Netlib::PortAddress::ctor_dtor(void)
   local_58 = 0;
   local_5c = vftable;
   Sprocket_DeregisterMachine(&local_5c);
-  FUN_0066a5d0(uVar1);
+  Obj_ResetCounter8080(uVar1);
   if ((int *)in_ECX[0x25fc] != (int *)0x0) {
     (**(code **)(*(int *)in_ECX[0x25fc] + 0x2c))();
     (**(code **)(*(int *)in_ECX[0x25fc] + 0x24))();
@@ -8836,11 +8882,12 @@ void Netlib::Conduit::vf00(void)
 
 
 
-// 0066bf70  FUN_0066bf70
+// 0066bf70  Init_BufferSizes
 
-/* AI guess (low): Init_BufferSizes - sets sizes from helper results, clears flag */
+/* AI guess (low): Init_BufferSizes - sets sizes from helper results, clears flag
+   AI name (med): sets buffer sizes from helper results */
 
-void FUN_0066bf70(void)
+void Init_BufferSizes(void)
 
 {
   int iVar1;
@@ -8859,11 +8906,12 @@ void FUN_0066bf70(void)
 
 
 
-// 0066bfc0  FUN_0066bfc0
+// 0066bfc0  Class_InitDefaultBounds
 
-/* AI guess (low): Class_InitDefaultsBounds - sets default float fields then unnamed init calls */
+/* AI guess (low): Class_InitDefaultsBounds - sets default float fields then unnamed init calls
+   AI name (med): sets default float fields, then init calls */
 
-void FUN_0066bfc0(undefined4 param_1,undefined1 param_2)
+void Class_InitDefaultBounds(undefined4 param_1,undefined1 param_2)
 
 {
   int in_ECX;
@@ -9111,11 +9159,12 @@ void Obj_InitMinMaxArrays(void)
 
 
 
-// 0066c430  FUN_0066c430
+// 0066c430  Ring_AdvanceClearSlots
 
-/* AI guess (low): Ring_AdvanceClearSlots - Advances counter, clears slots until index reached */
+/* AI guess (low): Ring_AdvanceClearSlots - Advances counter, clears slots until index reached
+   AI name (med): advances counter, clears slots to index */
 
-void FUN_0066c430(uint param_1)
+void Ring_AdvanceClearSlots(uint param_1)
 
 {
   uint *puVar1;
@@ -9132,7 +9181,7 @@ void FUN_0066c430(uint param_1)
     *(undefined4 *)(in_ECX + 0xc) = 0;
     uVar2 = *(uint *)(in_ECX + 8);
   }
-  FUN_0066b930();
+  Ring_ClearCompletedBits();
   return;
 }
 
@@ -9402,8 +9451,8 @@ void Net_OnPacketAcked(uint *param_1)
   Stats_AddInt64ToCounters(in_ECX[(*param_1 & 0x7f) * 2 + 0x2a8]);
   *(undefined1 *)((int)in_ECX + (*param_1 & 0x7f) + 0x61c) = 1;
   in_ECX[0x186] = in_ECX[0x186] + 1;
-  FUN_0066b930();
-  FUN_0066a630(*param_1,param_1[1]);
+  Ring_ClearCompletedBits();
+  Net_AckFragmentsIfIdle(*param_1,param_1[1]);
   if (in_ECX[0x25fd] != 0) {
     (**(code **)(*(int *)in_ECX[0x25fd] + 0x10))(*param_1,param_1[1]);
   }
@@ -9512,8 +9561,8 @@ void Conduit_HandlePacketLoss(int *param_1)
                         in_ECX + 1);
     }
   }
-  FUN_0066c430();
-  FUN_0066a650();
+  Ring_AdvanceClearSlots();
+  Net_HandleFragmentLostIfIdle();
   if ((int *)in_ECX[0x25fd] != (int *)0x0) {
     (**(code **)(*(int *)in_ECX[0x25fd] + 0x14))();
   }
@@ -9646,11 +9695,12 @@ LAB_0066d0ca:
 
 
 
-// 0066d110  FUN_0066d110
+// 0066d110  Buffer_SetRangeResize
 
-/* AI guess (low): Buffer_SetRangeResize - sets range, reallocates when needed */
+/* AI guess (low): Buffer_SetRangeResize - sets range, reallocates when needed
+   AI name (med): sets range, reallocates when needed */
 
-void FUN_0066d110(uint param_1,uint param_2,int param_3)
+void Buffer_SetRangeResize(uint param_1,uint param_2,int param_3)
 
 {
   uint uVar1;
@@ -9661,13 +9711,13 @@ void FUN_0066d110(uint param_1,uint param_2,int param_3)
   if (in_ECX[2] < uVar2) {
     uVar1 = *in_ECX;
     if (uVar2 <= uVar1) {
-      FUN_0066c430(uVar2 - 1,0);
+      Ring_AdvanceClearSlots(uVar2 - 1,0);
       *in_ECX = param_1;
       in_ECX[1] = param_2;
       return;
     }
     if (in_ECX[2] < uVar1) {
-      FUN_0066c430(uVar1 - 1,0);
+      Ring_AdvanceClearSlots(uVar1 - 1,0);
     }
     in_ECX[2] = uVar2;
     in_ECX[3] = 0;
@@ -9784,18 +9834,18 @@ void Netlib::PortAddress::ctor_dtor(int param_1)
     local_84[0] = (*piVar1 - in_ECX[0x184]) + 1;
     local_84[1] = 0;
     local_9c[0] = iVar3;
-    FUN_0065e020(*(undefined4 *)(param_1 + 0x50),local_9c,0x20);
-    FUN_0062eb50(local_84);
+    Bitstream_WriteBitsWithCtx(*(undefined4 *)(param_1 + 0x50),local_9c,0x20);
+    Wrap_WriteBitsA_0062eb50(local_84);
     local_9c[2] = in_ECX[0x3a8];
     local_90 = in_ECX[0x3a9];
     local_24[0] = 0;
     Ring_BuildOccupancyBits(local_24);
-    FUN_0062ecf0(local_9c + 2);
-    FUN_00671a00(local_24);
-    FUN_0062ecf0(in_ECX + 0x5d0);
-    FUN_0062ecf0(in_ECX + 0x5d2);
-    FUN_0066b360(param_1);
-    FUN_0066a690(iVar3,local_ac,param_1);
+    Thunk_CallWithConst20_0062ecf0(local_9c + 2);
+    Bitstream_WriteHeaderAndBits(local_24);
+    Thunk_CallWithConst20_0062ecf0(in_ECX + 0x5d0);
+    Thunk_CallWithConst20_0062ecf0(in_ECX + 0x5d2);
+    Obj_NotifyIfEnabled(param_1);
+    Wrap_CheckFragmentsInFlight(iVar3,local_ac,param_1);
     local_a0 = 0;
     if ((int *)in_ECX[0x25fc] != (int *)0x0) {
       (**(code **)(*(int *)in_ECX[0x25fc] + 0x10))(param_1);
@@ -9816,7 +9866,7 @@ void Netlib::PortAddress::ctor_dtor(int param_1)
     }
     if (in_ECX[0x25fc] != 0) {
       if (*(char *)(in_ECX + 0x147) != '\0') {
-        FUN_0065dfc0(*(int *)(param_1 + 0x14) - local_a0);
+        Buffer_SetPosition(*(int *)(param_1 + 0x14) - local_a0);
       }
       *(uint *)(param_1 + 0x14) = *(int *)(param_1 + 0x14) + 7U & 0xfffffff8;
       (**(code **)(*(int *)in_ECX[0x25fc] + 0x1c))(iVar3,local_ac,param_1);
@@ -9865,20 +9915,20 @@ void Netlib::PortAddress::ctor_dtor(int param_1)
     if (local_b5 == '\0') {
       Math_ShiftU64Pair(in_ECX + 0x6c);
     }
-    FUN_0065d250(in_ECX + 0x5e);
+    BitWriter_Flush32(in_ECX + 0x5e);
     if ((in_ECX[0x5d0] != 0) || (local_b6 = '\x01', in_ECX[0x5d1] != -0x80000000)) {
       local_b6 = '\0';
     }
     Bitset_AppendBit(&local_b6);
     if (local_b6 == '\0') {
-      FUN_0062ecf0(in_ECX + 0x5d0);
+      Thunk_CallWithConst20_0062ecf0(in_ECX + 0x5d0);
     }
     if ((in_ECX[0x5d2] != 0) || (local_b4 = '\x01', in_ECX[0x5d3] != -0x80000000)) {
       local_b4 = '\0';
     }
     Bitset_AppendBit(&local_b4);
     if (local_b4 == '\0') {
-      FUN_0062ecf0(in_ECX + 0x5d2);
+      Thunk_CallWithConst20_0062ecf0(in_ECX + 0x5d2);
     }
     local_b3 = in_ECX[0x5c] != 2;
     Bitset_AppendBit(&local_b3);
@@ -9887,7 +9937,7 @@ void Netlib::PortAddress::ctor_dtor(int param_1)
     local_28 = in_ECX[0x57];
     local_70 = 0;
     local_74 = vftable;
-    FUN_00663850(&local_74);
+    Obj_CopyRecordAndFields(&local_74);
     in_ECX[0x60] = uVar2;
     in_ECX[0x61] = local_a4;
     if ((in_ECX[0x62] == 0) && (in_ECX[99] == -0x80000000)) {
@@ -10150,7 +10200,7 @@ void Conduit_Start(void)
     }
     Log_FormatMessage(puVar2,"%s: started, count=%d",in_ECX + 1,in_ECX[0x5e]);
   }
-  FUN_0066a5e0();
+  Buffer_InitAndClear16K();
   ExceptionList = local_c;
   return;
 }
@@ -10234,7 +10284,7 @@ void Net_StopConduit(int param_1)
     }
     Log_FormatMessage(puVar4,"%s: stopped with reason %s",in_ECX + 1,puVar2);
   }
-  FUN_0066a600();
+  Obj_EnsureSubsystemsInit();
   ExceptionList = local_c;
   return;
 }
@@ -10273,12 +10323,13 @@ void Throttle_CheckInterval(void)
 
 
 
-// 0066df20  FUN_0066df20
+// 0066df20  Net_UpdateTimedStep
 
 /* WARNING: Removing unreachable block (ram,0x0066e954) */
-/* AI guess (low): Net_UpdateTimedStep - timing-driven update using Ordinal calls */
+/* AI guess (low): Net_UpdateTimedStep - timing-driven update using Ordinal calls
+   AI name (med): timing-driven update using Ordinal calls */
 
-void FUN_0066df20(void)
+void Net_UpdateTimedStep(void)
 
 {
   uint uVar1;
@@ -10538,7 +10589,7 @@ LAB_0066e45d:
       uStack_d8 = (double)(longlong)ROUND(fVar17);
       in_ECX[0xde] = (uint)uStack_d8;
       uStack_14c = (double)CONCAT44(0x66e4bc,(undefined4)uStack_14c);
-      fVar17 = (float10)FUN_0066a2a0();
+      fVar17 = (float10)Net_GetRollingRateScaled();
       in_ECX[0xdf] = (float)fVar17;
     }
     if (499 < (int)in_ECX[0x142]) {
@@ -11111,11 +11162,12 @@ LAB_0066f2f4:
 
 
 
-// 0066f4c0  FUN_0066f4c0
+// 0066f4c0  Net_ReadTimingStateMsg
 
-/* AI guess (low): Net_UpdateTimingState - timing and state update, large, truncated */
+/* AI guess (low): Net_UpdateTimingState - timing and state update, large, truncated
+   AI name (med): reads timing and state fields, large body truncated */
 
-void FUN_0066f4c0(int param_1)
+void Net_ReadTimingStateMsg(int param_1)
 
 {
   int iVar1;
@@ -11189,7 +11241,7 @@ void FUN_0066f4c0(int param_1)
   in_ECX[0x5d3] = *(undefined4 *)(param_1 + 0x44);
   if (local_a0 == '\0') {
     local_98 = 0x80000000;
-    FUN_0062ed90();
+    Ctor_SetNullType6();
     local_7c = 0;
     local_78 = 0x80000000;
     Buf_InitZero32();
@@ -11359,7 +11411,7 @@ void FUN_0066f4c0(int param_1)
                             "%s: adjusting inbound window to new leading edge #%d and window size %d"
                             ,uVar3);
         }
-        FUN_0066d110(uVar5,0);
+        Buffer_SetRangeResize(uVar5,0);
       }
       in_ECX[0x5ce] = local_7c - local_24;
       in_ECX[0x5cf] = 0;
@@ -11439,7 +11491,7 @@ void FUN_0066f4c0(int param_1)
         uStack_28 = *(undefined4 *)(param_1 + 0x4c);
         *(undefined1 *)((*(uint *)(param_1 + 0x48) & 0x7f) + 0x14 + (int)(in_ECX + 0x3a8)) = 1;
         in_ECX[0x3ac] = in_ECX[0x3ac] + 1;
-        FUN_0066b930();
+        Ring_ClearCompletedBits();
         Class_PumpQueueUntilIdle(*(undefined4 *)(param_1 + 0x48),*(undefined4 *)(param_1 + 0x4c));
         if ((int *)in_ECX[0x25fd] != (int *)0x0) {
           (**(code **)(*(int *)in_ECX[0x25fd] + 0xc))
@@ -11705,9 +11757,9 @@ void FUN_0066f4c0(int param_1)
       }
     }
     local_4 = (uint)local_4._1_3_ << 8;
-    FUN_0065eb00();
+    Notify_SendCode13IfSet();
     local_4 = 0xffffffff;
-    FUN_0065eb00();
+    Notify_SendCode13IfSet();
   }
   ExceptionList = local_c;
   __security_check_cookie(local_10 ^ (uint)auStack_a8);
@@ -11780,11 +11832,12 @@ void Field_InitValueSentinel(undefined4 param_1)
 
 
 
-// 00670740  FUN_00670740
+// 00670740  Net_ResetConnectionType
 
-/* AI guess (low): Net_ResetConnectionType - resets state via type-dependent helper */
+/* AI guess (low): Net_ResetConnectionType - resets state via type-dependent helper
+   AI name (med): resets state via type-dependent helper */
 
-void FUN_00670740(void)
+void Net_ResetConnectionType(void)
 
 {
   int *in_ECX;
@@ -11792,22 +11845,23 @@ void FUN_00670740(void)
   
   local_4 = 0;
   if (*(int *)(*in_ECX + 4) == 2) {
-    FUN_0062ed10(&local_4);
+    Obj_InitZeroAndCall(&local_4);
     *in_ECX = 0;
     return;
   }
-  FUN_0062eb10(&local_4);
+  Wrap_BitstreamWriteBits_0062eb10(&local_4);
   *in_ECX = 0;
   return;
 }
 
 
 
-// 00670780  FUN_00670780
+// 00670780  Net_ClassifySequenceDelta
 
-/* AI guess (low): Net_ClassifySequenceDelta - classifies sequence number delta into code */
+/* AI guess (low): Net_ClassifySequenceDelta - classifies sequence number delta into code
+   AI name (med): classifies sequence delta into code */
 
-int FUN_00670780(int *param_1)
+int Net_ClassifySequenceDelta(int *param_1)
 
 {
   int iVar1;
@@ -11878,25 +11932,25 @@ void Net_UpdateSeqWindow(uint *param_1)
     }
   }
   if (*(int *)(*in_ECX + 4) == 2) {
-    FUN_0062ed10(&local_1c);
+    Obj_InitZeroAndCall(&local_1c);
   }
   else {
-    FUN_0062eb10(&local_1c);
+    Wrap_BitstreamWriteBits_0062eb10(&local_1c);
   }
   if (local_1c == 1) {
     if (*(int *)(*in_ECX + 4) == 2) {
       Obj_ZeroInitCount12(&local_18);
     }
     else {
-      FUN_0062ebb0(&local_18);
+      Wrap_WriteBitsForward_0062ebb0(&local_18);
     }
   }
   else if (local_1c == 2) {
     if (*(int *)(*in_ECX + 4) == 2) {
-      FUN_0062ed50(&local_14);
+      Init_ZeroAndWrap(&local_14);
     }
     else {
-      FUN_0062eb30(&local_14);
+      Wrap_WriteBitsField_0062eb30(&local_14);
     }
     local_18 = (in_ECX[1] + 1U & 0xfff) + local_14 & 0xfff;
   }
@@ -11913,7 +11967,7 @@ void Net_UpdateSeqWindow(uint *param_1)
     uVar1 = 0x100;
   }
   else if (*(int *)(*in_ECX + 4) == 2) {
-    FUN_0062edd0(&local_10);
+    Class_ZeroAndInit8(&local_10);
     uVar1 = local_10 + 1;
   }
   else {
@@ -11978,20 +12032,21 @@ bool Buffer_HasRoomFor(int param_1)
   iVar1 = *in_ECX;
   if (*(int *)(iVar1 + 4) == 2) {
     param_1 = -0x80000000;
-    FUN_0062f110(&param_1);
+    Obj_InitAndSetup2(&param_1);
     return param_1 == 0;
   }
-  uVar2 = FUN_00670780(param_1);
+  uVar2 = Net_ClassifySequenceDelta(param_1);
   return (uint)(*(int *)(iVar1 + 0x18) - *(int *)(iVar1 + 0x14)) < uVar2;
 }
 
 
 
-// 00670af0  FUN_00670af0
+// 00670af0  Obj_GetSharedPtrRef
 
-/* AI guess (low): Unk_ReturnPointer_00670af0 - Returns pointer from field */
+/* AI guess (low): Unk_ReturnPointer_00670af0 - Returns pointer from field
+   AI name (med): returns pointer field, releases if flagged */
 
-undefined4 * FUN_00670af0(void)
+undefined4 * Obj_GetSharedPtrRef(void)
 
 {
   undefined4 *puVar1;
@@ -12108,11 +12163,12 @@ void PipeInbound_StopQueue(int param_1)
 
 
 
-// 00670d70  FUN_00670d70
+// 00670d70  Wrap_PipeInboundStop2
 
-/* AI guess (low): Wrap_Call_00670c30 - Thin wrapper around one helper */
+/* AI guess (low): Wrap_Call_00670c30 - Thin wrapper around one helper
+   AI name (med): stops inbound pipe queue with code 2 */
 
-void FUN_00670d70(void)
+void Wrap_PipeInboundStop2(void)
 
 {
   int in_ECX;
@@ -12234,7 +12290,7 @@ LAB_00670e9c:
   }
   local_48 = 0x80000000;
   Netlib::Bitstream::vf05();
-  FUN_0062f230(&local_48);
+  Obj_InitBitBuffer8(&local_48);
   if (cStack_13 != '\0') {
     puVar10 = DAT_017b7b10;
     if (DAT_017b7b10 == (undefined *)0x0) {
@@ -12264,7 +12320,7 @@ LAB_00670e9c:
     goto LAB_0067127a;
   }
   uVar12 = local_48;
-  FUN_006678f0(local_48);
+  Getter_GlobalHandle(local_48);
   piVar7 = (int *)List_FindByField4(uVar12);
   puVar10 = DAT_017b7b40;
   if (DAT_017b7b40 == (undefined *)0x0) {
@@ -12359,11 +12415,12 @@ LAB_0067127a:
 
 
 
-// 006712b0  FUN_006712b0
+// 006712b0  InboundFragment_PopFree
 
-/* AI guess (low): Queue_PopIndexFromPool - pops index from pool, marks flag byte (partial) */
+/* AI guess (low): Queue_PopIndexFromPool - pops index from pool, marks flag byte (partial)
+   AI name (high): pops free fragment, logs "Out of free InboundFragments" */
 
-int FUN_006712b0(void)
+int InboundFragment_PopFree(void)
 
 {
   int iVar1;
@@ -12580,7 +12637,7 @@ LAB_006715f5:
   }
   iVar6 = in_ECX[uVar1 + 3];
   if (iVar6 == 0) {
-    iVar6 = FUN_006712b0();
+    iVar6 = InboundFragment_PopFree();
     in_ECX[uVar1 + 3] = iVar6;
     if (iVar6 != 0) {
       Struct_CopyAssign36(param_1);
@@ -12639,7 +12696,7 @@ LAB_006715f5:
       w_LeaveCriticalSection();
     }
     if (*(int *)(puVar8 + 8) < *(int *)(*(int *)(puVar8 + 4) + 0x20c)) goto LAB_006718e3;
-    puVar7 = (undefined4 *)FUN_00670af0();
+    puVar7 = (undefined4 *)Obj_GetSharedPtrRef();
   }
   else {
     puVar8 = DAT_017b7b78;
@@ -12675,11 +12732,12 @@ LAB_006718e3:
 
 
 
-// 00671900  FUN_00671900
+// 00671900  Stream_DrainFragmentsLoop
 
-/* AI guess (low): Stream_DrainLoop - loops reading chunks until end */
+/* AI guess (low): Stream_DrainLoop - loops reading chunks until end
+   AI name (med): loops reading fragments until buffer full */
 
-void FUN_00671900(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Stream_DrainFragmentsLoop(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   char cVar1;
@@ -12704,7 +12762,7 @@ void FUN_00671900(undefined4 param_1,undefined4 param_2,undefined4 param_3)
     }
     cVar1 = Buffer_HasRoomFor(0);
   }
-  FUN_00670740();
+  Net_ResetConnectionType();
   __security_check_cookie(local_c ^ (uint)&local_44);
   return;
 }
@@ -12736,14 +12794,15 @@ uint Crc32_Update(int param_1,uint param_2,uint *param_3)
 
 
 
-// 00671a00  FUN_00671a00
+// 00671a00  Bitstream_WriteHeaderAndBits
 
-/* AI guess (low): Unk_CallsPair_00671a00 - Calls two helpers, no strings */
+/* AI guess (low): Unk_CallsPair_00671a00 - Calls two helpers, no strings
+   AI name (med): calls helper then writes bits */
 
-void FUN_00671a00(undefined4 *param_1)
+void Bitstream_WriteHeaderAndBits(undefined4 *param_1)
 
 {
-  FUN_0062eb60(param_1);
+  Wrap_WriteBitsCode7_0062eb60(param_1);
   BitStream_WriteBits(param_1 + 1,*param_1);
   return;
 }
@@ -12757,7 +12816,7 @@ void FUN_00671a00(undefined4 *param_1)
 void Obj_ReleaseMembers(undefined4 *param_1)
 
 {
-  FUN_0062edb0(param_1);
+  Init_ZeroAndTypeTag7(param_1);
   BitStream_ReadBits(param_1 + 1,*param_1);
   return;
 }
@@ -12860,12 +12919,13 @@ undefined8 w_QueryPerformanceCounter(void)
 
 
 
-// 00671bd0  FUN_00671bd0
+// 00671bd0  Math_ScaleInt64ToFloat
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-/* AI guess (low): Math_ScaleInt64ToFloat - converts int64 and scales by constant */
+/* AI guess (low): Math_ScaleInt64ToFloat - converts int64 and scales by constant
+   AI name (med): converts int64 and scales by constant */
 
-float10 FUN_00671bd0(longlong *param_1)
+float10 Math_ScaleInt64ToFloat(longlong *param_1)
 
 {
   undefined2 in_FPUControlWord;
@@ -13051,11 +13111,12 @@ float10 Timer_GetPerfCounterSeconds(void)
 
 
 
-// 00672050  FUN_00672050
+// 00672050  Global_SetHandleValue
 
-/* AI guess (low): Global_SetHandle - Stores parameter into global pointer */
+/* AI guess (low): Global_SetHandle - Stores parameter into global pointer
+   AI name (med): stores parameter into global handle */
 
-void FUN_00672050(undefined4 param_1)
+void Global_SetHandleValue(undefined4 param_1)
 
 {
   DAT_0193da80 = param_1;
@@ -13064,11 +13125,12 @@ void FUN_00672050(undefined4 param_1)
 
 
 
-// 00672060  FUN_00672060
+// 00672060  Global_ClearHandleValue
 
-/* AI guess (low): Reset_GlobalFlag_193da80 - Clears a single global flag to zero */
+/* AI guess (low): Reset_GlobalFlag_193da80 - Clears a single global flag to zero
+   AI name (med): clears global handle to zero */
 
-void FUN_00672060(void)
+void Global_ClearHandleValue(void)
 
 {
   DAT_0193da80 = 0;
@@ -13217,11 +13279,12 @@ void Window_SavePlacementToRegistry(HWND param_1,undefined4 param_2)
 
 
 
-// 00672410  FUN_00672410
+// 00672410  Vec20_GetCount
 
-/* AI guess (low): Vec_CountEntries0x14 - Element count from 0x14-byte entry array */
+/* AI guess (low): Vec_CountEntries0x14 - Element count from 0x14-byte entry array
+   AI name (med): element count from 0x14-byte entry array */
 
-int FUN_00672410(void)
+int Vec20_GetCount(void)
 
 {
   int in_ECX;
@@ -13278,11 +13341,12 @@ void Rec20_CopyBackward(int param_1,int param_2,undefined8 *param_3)
 
 
 
-// 00672780  FUN_00672780
+// 00672780  Cursor_ShowHideOrdered
 
-/* AI guess (low): Unk_OrderedPair_00672780 - Calls 00672210 twice in sign-dependent order */
+/* AI guess (low): Unk_OrderedPair_00672780 - Calls 00672210 twice in sign-dependent order
+   AI name (med): cursor visibility calls ordered by sign */
 
-void FUN_00672780(void)
+void Cursor_ShowHideOrdered(void)
 
 {
   if (DAT_0193da84 < 0) {
@@ -13553,11 +13617,12 @@ void User_GetNameOrUnavailable(int *param_1)
 
 
 
-// 00672de0  FUN_00672de0
+// 00672de0  Rec20_CopyBackwardWrap
 
-/* AI guess (low): Wrap_Forward725e0 - single forwarding call with three args */
+/* AI guess (low): Wrap_Forward725e0 - single forwarding call with three args
+   AI name (med): forwards three args to Rec20_CopyBackward */
 
-void FUN_00672de0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Rec20_CopyBackwardWrap(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   Rec20_CopyBackward(param_1,param_2,param_3,param_3,param_3,0);
@@ -13566,11 +13631,12 @@ void FUN_00672de0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00672e10  FUN_00672e10
+// 00672e10  Rec20_CopyArray
 
-/* AI guess (low): Copy_Records0x14 - Copies count records of 0x14 bytes */
+/* AI guess (low): Copy_Records0x14 - Copies count records of 0x14 bytes
+   AI name (med): copies records of 0x14 bytes */
 
-void FUN_00672e10(undefined8 *param_1,int param_2,undefined8 *param_3)
+void Rec20_CopyArray(undefined8 *param_1,int param_2,undefined8 *param_3)
 
 {
   if (param_2 != 0) {
@@ -13792,25 +13858,26 @@ void Init_CriticalSectionAndState(void)
 
 
 
-// 006733e0  FUN_006733e0
+// 006733e0  Vec20_CopyAndGetEnd
 
 /* AI guess (low): Vec_InitAndGetElement_006733e0 - calls helper then returns element at 0x14 stride
-    */
+   AI name (med): copies records then returns end pointer */
 
-int FUN_006733e0(int param_1,int param_2,undefined4 param_3)
+int Vec20_CopyAndGetEnd(int param_1,int param_2,undefined4 param_3)
 
 {
-  FUN_00672e10(param_1,param_2,param_3);
+  Rec20_CopyArray(param_1,param_2,param_3);
   return param_1 + param_2 * 0x14;
 }
 
 
 
-// 00673460  FUN_00673460
+// 00673460  Struct20_CopyRangeWrap
 
-/* AI guess (low): Wrap_ForwardTo00672960 - forwards three args to FUN_00672960 */
+/* AI guess (low): Wrap_ForwardTo00672960 - forwards three args to FUN_00672960
+   AI name (med): forwards three args to Struct20_CopyRange */
 
-void FUN_00673460(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Struct20_CopyRangeWrap(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   Struct20_CopyRange(param_1,param_2,param_3);
@@ -13894,13 +13961,13 @@ void Vec20_InsertRange(undefined8 *param_1,uint param_2,undefined8 *param_3)
         iVar3 = (*(int *)(in_ECX + 8) - iVar3) / 0x14;
       }
       if (uVar7 < iVar3 + param_2) {
-        iVar3 = FUN_00672410();
+        iVar3 = Vec20_GetCount();
         uVar7 = iVar3 + param_2;
       }
       iVar2 = std::bad_alloc::ctor_dtor(uVar7,0);
       local_8 = 0;
       uVar4 = Struct20_CopyRange(*(undefined4 *)(in_ECX + 4),param_1,iVar2);
-      uVar4 = FUN_006733e0(uVar4,param_2,&local_28);
+      uVar4 = Vec20_CopyAndGetEnd(uVar4,param_2,&local_28);
       Struct20_CopyRange(param_1,*(undefined4 *)(in_ECX + 8),uVar4);
       iVar3 = *(int *)(in_ECX + 4);
       if (iVar3 == 0) {
@@ -13921,10 +13988,10 @@ void Vec20_InsertRange(undefined8 *param_1,uint param_2,undefined8 *param_3)
     }
     iVar3 = *(int *)(in_ECX + 8);
     if ((uint)((iVar3 - (int)param_1) / 0x14) < param_2) {
-      FUN_00673460(param_1,iVar3,param_2 * 0x14 + (int)param_1);
+      Struct20_CopyRangeWrap(param_1,iVar3,param_2 * 0x14 + (int)param_1);
       local_8 = 2;
-      FUN_006733e0(*(int *)(in_ECX + 8),param_2 - (*(int *)(in_ECX + 8) - (int)param_1) / 0x14,
-                   &local_28);
+      Vec20_CopyAndGetEnd(*(int *)(in_ECX + 8),
+                          param_2 - (*(int *)(in_ECX + 8) - (int)param_1) / 0x14,&local_28);
       *(int *)(in_ECX + 8) = *(int *)(in_ECX + 8) + param_2 * 0x14;
       puVar6 = (undefined8 *)(*(int *)(in_ECX + 8) + param_2 * -0x14);
       if (param_1 != puVar6) {
@@ -13940,9 +14007,9 @@ void Vec20_InsertRange(undefined8 *param_1,uint param_2,undefined8 *param_3)
     }
     else {
       iVar2 = iVar3 + param_2 * -0x14;
-      uVar4 = FUN_00673460(iVar2,iVar3,iVar3);
+      uVar4 = Struct20_CopyRangeWrap(iVar2,iVar3,iVar3);
       *(undefined4 *)(in_ECX + 8) = uVar4;
-      FUN_00672de0(param_1,iVar2,iVar3);
+      Rec20_CopyBackwardWrap(param_1,iVar2,iVar3);
       puVar6 = (undefined8 *)(param_2 * 0x14 + (int)param_1);
       for (; param_1 != puVar6; param_1 = (undefined8 *)((int)param_1 + 0x14)) {
         *param_1 = local_28;
@@ -14008,11 +14075,12 @@ void Vec20_GetIterAtPos(int *param_1,int param_2,undefined4 param_3)
 
 
 
-// 00673800  FUN_00673800
+// 00673800  Vec20_PushOrReserve
 
-/* AI guess (low): Unk_CallsPair_00673800 - Calls two helpers, no strings */
+/* AI guess (low): Unk_CallsPair_00673800 - Calls two helpers, no strings
+   AI name (med): appends entry or reserves capacity */
 
-void FUN_00673800(undefined4 param_1)
+void Vec20_PushOrReserve(undefined4 param_1)
 
 {
   int iVar1;
@@ -14026,18 +14094,19 @@ void FUN_00673800(undefined4 param_1)
     return;
   }
   iVar1 = *(int *)(in_ECX + 8);
-  FUN_00672e10(iVar1,1,param_1);
+  Rec20_CopyArray(iVar1,1,param_1);
   *(int *)(in_ECX + 8) = iVar1 + 0x14;
   return;
 }
 
 
 
-// 00673890  FUN_00673890
+// 00673890  Vec20_PushPairCopy
 
-/* AI guess (low): Queue_PushPair - Copies 8-byte pair and forwards to helper */
+/* AI guess (low): Queue_PushPair - Copies 8-byte pair and forwards to helper
+   AI name (med): copies 8-byte pair and pushes entry */
 
-undefined4 FUN_00673890(undefined4 param_1,undefined4 param_2,undefined8 *param_3)
+undefined4 Vec20_PushPairCopy(undefined4 param_1,undefined4 param_2,undefined8 *param_3)
 
 {
   undefined8 local_14;
@@ -14047,7 +14116,7 @@ undefined4 FUN_00673890(undefined4 param_1,undefined4 param_2,undefined8 *param_
   local_14 = *param_3;
   local_c = param_3[1];
   local_4 = param_2;
-  FUN_00673800(&local_14);
+  Vec20_PushOrReserve(&local_14);
   return 1;
 }
 
@@ -14093,7 +14162,7 @@ void std::bad_alloc::ctor_dtor(HWND param_1,char param_2,char param_3,char param
     *(undefined4 *)(iVar3 + 8) = 0;
     *(undefined4 *)(iVar3 + 0xc) = 0;
     DAT_0193da88 = iVar3;
-    EnumDisplayMonitors((HDC)0x0,(LPCRECT)0x0,FUN_00673890,0);
+    EnumDisplayMonitors((HDC)0x0,(LPCRECT)0x0,Vec20_PushPairCopy,0);
   }
   GetClientRect(param_1,&local_48);
   GetWindowRect(param_1,&local_58);
@@ -14414,11 +14483,12 @@ void Class_FreeOwnedIfNonzero(void)
 
 
 
-// 00673fb0  FUN_00673fb0
+// 00673fb0  Wrap_ReleaseSharedIfSet
 
-/* AI guess (low): Wrap_Call_00673f40 - Thin wrapper around one helper */
+/* AI guess (low): Wrap_Call_00673f40 - Thin wrapper around one helper
+   AI name (med): releases shared struct if pointer set */
 
-void FUN_00673fb0(void)
+void Wrap_ReleaseSharedIfSet(void)
 
 {
   int *in_ECX;
@@ -14824,11 +14894,12 @@ LAB_0067452a:
 
 
 
-// 00674550  FUN_00674550
+// 00674550  Buf_EnsureCapacityOrFail
 
-/* AI guess (low): Obj_AllocOrFail - Allocates object, fails on bad alloc */
+/* AI guess (low): Obj_AllocOrFail - Allocates object, fails on bad alloc
+   AI name (med): allocates buffer, fails on bad alloc */
 
-void FUN_00674550(uint param_1)
+void Buf_EnsureCapacityOrFail(uint param_1)
 
 {
   int iVar1;
@@ -14869,7 +14940,7 @@ undefined4 * Registry_QueryValue(LPCSTR param_1)
     if (LVar1 == 0) {
       if (in_ECX[3] == 0) {
 LAB_00674842:
-        FUN_00674550(local_8);
+        Buf_EnsureCapacityOrFail(local_8);
         LVar1 = RegQueryValueExA((HKEY)*in_ECX,param_1,(LPDWORD)0x0,&local_4,(LPBYTE)in_ECX[3],
                                  &local_8);
         in_ECX[1] = LVar1;
@@ -14911,7 +14982,7 @@ DWORD Registry_QueryValueA(LPCSTR param_1,undefined4 *param_2)
     if (LVar1 == 0) {
       if (in_ECX[3] == 0) {
 LAB_00674902:
-        FUN_00674550(local_8);
+        Buf_EnsureCapacityOrFail(local_8);
         LVar1 = RegQueryValueExA((HKEY)*in_ECX,param_1,(LPDWORD)0x0,&local_4,(LPBYTE)in_ECX[3],
                                  &local_8);
         in_ECX[1] = LVar1;
@@ -14950,7 +15021,7 @@ int Init_OnceFirstRefEvent(undefined4 param_1,undefined4 param_2)
   if (bVar2) {
     Crypto_InitKeyContainer();
     Tls_InitGlobals();
-    FUN_0048a670();
+    Globals_ClearBlock0127();
     std::bad_alloc::ctor_dtor();
     std::bad_alloc::ctor_dtor(param_1,param_2);
     DAT_0126b684 = CreateEventA((LPSECURITY_ATTRIBUTES)0x0,0,1,(LPCSTR)0x0);
@@ -14975,7 +15046,7 @@ int Subsystems_ReleaseRefcounted(void)
     Global_ReleasePair_126deec();
     Shutdown_FreeGlobalCritSec();
     Stub_NoOp();
-    FUN_0048a6c0();
+    Global_ClearFlag14();
     Shutdown_TlsAndBuffer();
     Crypto_ReleaseKeyAndContext();
   }
@@ -15001,11 +15072,12 @@ void Global_ReleaseHandleD(void)
 
 
 
-// 00674a90  FUN_00674a90
+// 00674a90  Getter_Global0193da98
 
-/* AI guess (low): Get_Global0193da98 - returns global value DAT_0193da98 */
+/* AI guess (low): Get_Global0193da98 - returns global value DAT_0193da98
+   AI name (med): returns global value DAT_0193da98 */
 
-undefined4 FUN_00674a90(void)
+undefined4 Getter_Global0193da98(void)
 
 {
   return DAT_0193da98;
@@ -15289,11 +15361,12 @@ void PC::DInput::vf15(int param_1)
 
 
 
-// 00674e80  FUN_00674e80
+// 00674e80  Net_SetConnectionEnabled
 
-/* AI guess (low): Net_SetConnectionEnabled - Sets flag, configures network timeouts and sockets */
+/* AI guess (low): Net_SetConnectionEnabled - Sets flag, configures network timeouts and sockets
+   AI name (med): sets flag, configures network timeouts and sockets */
 
-void FUN_00674e80(char param_1)
+void Net_SetConnectionEnabled(char param_1)
 
 {
   uint *puVar1;
@@ -15591,12 +15664,13 @@ void PC::DXController::vf05(void)
 
 
 
-// 006752f0  FUN_006752f0
+// 006752f0  Map_MarkTileFlags
 
 /* WARNING: Removing unreachable block (ram,0x0067535a) */
-/* AI guess (low): Map_MarkTileFlags - sets bits in grid from table lookup */
+/* AI guess (low): Map_MarkTileFlags - sets bits in grid from table lookup
+   AI name (med): sets grid cells from table lookup */
 
-void FUN_006752f0(int param_1,int param_2)
+void Map_MarkTileFlags(int param_1,int param_2)
 
 {
   int iVar1;
@@ -15826,7 +15900,7 @@ void PC::DXController::vf02(void)
     iVar3 = 0;
     if (0 < *(int *)(in_ECX + 0x2c)) {
       do {
-        FUN_006752f0(*(int *)(in_ECX + 0x30) + iVar3 * 4,aiStack_fc[iVar3 + 2]);
+        Map_MarkTileFlags(*(int *)(in_ECX + 0x30) + iVar3 * 4,aiStack_fc[iVar3 + 2]);
         iVar3 = iVar3 + 1;
       } while (iVar3 < *(int *)(in_ECX + 0x2c));
     }
@@ -16721,7 +16795,7 @@ void std::bad_alloc::ctor_dtor(int param_1)
       (**(code **)*piVar6)(1);
       goto LAB_00676cb3;
     }
-    FUN_00674e80(uStack_2ac >> 8 & 0xffffff01);
+    Net_SetConnectionEnabled(uStack_2ac >> 8 & 0xffffff01);
     local_2c4 = (int *)0x10;
     uStack_2bc = 1;
     uStack_2b8 = 0xffff8000;
@@ -16931,7 +17005,7 @@ LAB_0067684d:
       piVar6[4] = uVar4;
     }
     (**(code **)(*piVar6 + 0x10))();
-    FUN_00bcde70();
+    Vec_PushPointerOrGrow();
   }
 LAB_00676cb3:
   ExceptionList = local_c;
@@ -17491,7 +17565,7 @@ void std::bad_alloc::ctor_dtor(void)
     if (cVar1 == '\0') {
       iVar7 = iVar7 + 1;
     }
-    FUN_00bcde70(piVar4);
+    Vec_PushPointerOrGrow(piVar4);
     iVar6 = iVar6 + 1;
   } while (iVar6 < 4);
   if (iVar7 != 4) {
@@ -17506,7 +17580,7 @@ LAB_006776ea:
     local_4 = 1;
     uVar5 = PC::KeyboardMouseInputController::ctor_dtor();
     local_4 = 0xffffffff;
-    FUN_00bcde70(uVar5);
+    Vec_PushPointerOrGrow(uVar5);
     ExceptionList = local_c;
     return;
   }
@@ -17751,7 +17825,7 @@ void std::bad_alloc::ctor_dtor
     local_4._0_1_ = 1;
     uVar2 = PC::NullController::ctor_dtor();
     local_4 = (uint)local_4._1_3_ << 8;
-    FUN_00bcde70(uVar2);
+    Vec_PushPointerOrGrow(uVar2);
     iVar3 = Mem_AllocWithTlsHeap(0x70,DAT_011e86d8);
     if (iVar3 == 0) {
       std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010fceec,1);
@@ -17762,7 +17836,7 @@ void std::bad_alloc::ctor_dtor
     local_4._0_1_ = 2;
     uVar2 = PC::NullController::ctor_dtor();
     local_4 = (uint)local_4._1_3_ << 8;
-    FUN_00bcde70(uVar2);
+    Vec_PushPointerOrGrow(uVar2);
     iVar3 = Mem_AllocWithTlsHeap(0x70,DAT_011e86d8);
     if (iVar3 == 0) {
       std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010fceec,1);
@@ -17773,7 +17847,7 @@ void std::bad_alloc::ctor_dtor
     local_4._0_1_ = 3;
     uVar2 = PC::NullController::ctor_dtor();
     local_4 = (uint)local_4._1_3_ << 8;
-    FUN_00bcde70(uVar2);
+    Vec_PushPointerOrGrow(uVar2);
     iVar3 = Mem_AllocWithTlsHeap(0x70,DAT_011e86d8);
     if (iVar3 == 0) {
       std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010fceec,1);
@@ -17784,7 +17858,7 @@ void std::bad_alloc::ctor_dtor
     local_4._0_1_ = 4;
     uVar2 = PC::NullController::ctor_dtor();
     local_4 = (uint)local_4._1_3_ << 8;
-    FUN_00bcde70(uVar2);
+    Vec_PushPointerOrGrow(uVar2);
     iVar3 = Mem_AllocWithTlsHeap(0x70,DAT_011e86d8);
     if (iVar3 == 0) {
       std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010fceec,1);
@@ -17795,7 +17869,7 @@ void std::bad_alloc::ctor_dtor
     local_4._0_1_ = 5;
     uVar2 = PC::NullController::ctor_dtor();
     local_4 = (uint)local_4._1_3_ << 8;
-    FUN_00bcde70(uVar2);
+    Vec_PushPointerOrGrow(uVar2);
   }
   GetClipCursor((LPRECT)(in_ECX + 0x20));
   *(undefined8 *)(in_ECX + 0x1c) = *(undefined8 *)(in_ECX + 0x20);
@@ -17880,7 +17954,7 @@ void Compat_LoadGraphicsSettings(void)
           if (-1 < iVar2) {
             DAT_0110127c = local_34;
           }
-          cVar1 = FUN_00576370();
+          cVar1 = Flag_CheckDeviceReady();
           if (cVar1 != '\0') {
             DAT_01101278 = 0;
           }
@@ -18222,13 +18296,15 @@ void Display_SetResolutionAndMode(int param_1,int param_2,char param_3)
 // 006787a0  DirectX::Rasterizer::vf0A
 // (thunk/external - skipped)
 
-// 006787b0  FUN_006787b0
+// 006787b0  Net_SendWithOptionalAdjust
 
 /* AI guess (low): Forward_SendWithAdjust - optional DAT_01279744 call, forwards to child vtable
-   0x70 */
+   0x70
+   AI name (med): optional DAT_01279744 call, forwards to vtable 0x70 */
 
-void FUN_006787b0(undefined4 param_1,undefined4 param_2,undefined4 param_3,int param_4,
-                 undefined4 param_5,undefined4 param_6)
+void Net_SendWithOptionalAdjust
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,int param_4,
+               undefined4 param_5,undefined4 param_6)
 
 {
   int iVar1;
@@ -18253,12 +18329,14 @@ void FUN_006787b0(undefined4 param_1,undefined4 param_2,undefined4 param_3,int p
 
 
 
-// 00678830  FUN_00678830
+// 00678830  Net_SendIfEnabled0x74
 
-/* AI guess (low): Net_SendMessageIfEnabled - sends via vtable when flag nonzero */
+/* AI guess (low): Net_SendMessageIfEnabled - sends via vtable when flag nonzero
+   AI name (med): sends via vtable 0x74 when flag nonzero */
 
-void FUN_00678830(undefined4 param_1,undefined4 param_2,undefined4 param_3,int param_4,
-                 undefined4 param_5,undefined4 param_6)
+void Net_SendIfEnabled0x74
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,int param_4,
+               undefined4 param_5,undefined4 param_6)
 
 {
   int iVar1;
@@ -18295,18 +18373,19 @@ Obj_InitBufferedU16(undefined4 param_1,undefined4 param_2,undefined4 param_3,und
   *(char *)(in_ECX + 0x74) = (char)param_3;
   uVar1 = std::bad_alloc::ctor_dtor(param_2,param_3);
   *(undefined4 *)(in_ECX + 0x70) = uVar1;
-  uVar1 = FUN_005389c0(in_ECX + 0x76,*(undefined2 *)(in_ECX + 0x78));
+  uVar1 = Dispatch_WithModeFlags(in_ECX + 0x76,*(undefined2 *)(in_ECX + 0x78));
   *param_4 = uVar1;
   return 0;
 }
 
 
 
-// 006788e0  FUN_006788e0
+// 006788e0  Obj_ComputeCountByMode
 
-/* AI guess (low): Unk_ComputeCountBySwitch - Switch maps mode to count, calls vtable */
+/* AI guess (low): Unk_ComputeCountBySwitch - Switch maps mode to count, calls vtable
+   AI name (med): switch maps mode to count, calls vtable */
 
-undefined4 FUN_006788e0(void)
+undefined4 Obj_ComputeCountByMode(void)
 
 {
   uint uVar1;
@@ -18363,11 +18442,12 @@ undefined4 PC::NullRasterizer::vf05(void)
 
 
 
-// 006789d0  FUN_006789d0
+// 006789d0  Wrap_VCall8c
 
-/* AI guess (low): Wrap_VcallAt8c - Calls vtable slot 0x8c with parameters */
+/* AI guess (low): Wrap_VcallAt8c - Calls vtable slot 0x8c with parameters
+   AI name (med): calls vtable slot 0x8C with parameters */
 
-void FUN_006789d0(undefined4 param_1,undefined4 param_2)
+void Wrap_VCall8c(undefined4 param_1,undefined4 param_2)
 
 {
   int in_ECX;
@@ -18378,11 +18458,12 @@ void FUN_006789d0(undefined4 param_1,undefined4 param_2)
 
 
 
-// 006789f0  FUN_006789f0
+// 006789f0  Obj_WaitBusyThenRelease
 
-/* AI guess (low): Unk_Leaf_006789f0 - Small leaf, no callees or strings */
+/* AI guess (low): Unk_Leaf_006789f0 - Small leaf, no callees or strings
+   AI name (med): Sleep loop while busy, then release */
 
-void FUN_006789f0(void)
+void Obj_WaitBusyThenRelease(void)
 
 {
   int iVar1;
@@ -18450,7 +18531,8 @@ void GPU_SetNvidiaSetting(void)
       pFVar4 = GetProcAddress(hModule,"NvCplGetDataInt");
       pFVar5 = GetProcAddress(hModule,"NvCplSetDataInt");
       if ((pFVar4 == (FARPROC)0x0) || (pFVar5 == (FARPROC)0x0)) {
-        iVar6 = FUN_004811e0(L"Unable to obtain pointer to NvCplGetDataInt()/NvCplSetDataInt().");
+        iVar6 = Stub_ReturnZero_004811e0
+                          (L"Unable to obtain pointer to NvCplGetDataInt()/NvCplSetDataInt().");
         if (iVar6 != 0) {
           pcVar1 = (code *)swi(3);
           (*pcVar1)();
@@ -18876,7 +18958,7 @@ int Timer_GetMilliseconds(void)
   undefined8 local_8;
   
   local_8 = w_QueryPerformanceCounter();
-  fVar1 = (float10)FUN_00671bd0(&local_8);
+  fVar1 = (float10)Math_ScaleInt64ToFloat(&local_8);
   local_8._0_4_ = (int)(longlong)ROUND(fVar1 * (float10)-1000.0);
   return DAT_0193da48 - (int)local_8;
 }
@@ -19063,8 +19145,8 @@ void ShadowrunLogger::ctor_dtor(void)
 void ShadowrunLogger::vf01(void)
 
 {
-  FUN_00473380();
-  FUN_0047f320();
+  Log_FlushIfActive();
+  Log_FlushIfEnabledE50();
   return;
 }
 
@@ -19169,11 +19251,12 @@ bool Wrap_0069d440(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00679b30  FUN_00679b30
+// 00679b30  Thunk_ObjIncrementCounter
 
-/* AI guess (low): Thunk_0069d3b0 - Forwards call to FUN_0069d3b0 */
+/* AI guess (low): Thunk_0069d3b0 - Forwards call to FUN_0069d3b0
+   AI name (med): single forward to counter increment */
 
-void FUN_00679b30(void)
+void Thunk_ObjIncrementCounter(void)
 
 {
   Obj_IncrementCounter();
@@ -19219,7 +19302,7 @@ void Net_StartSessionEnum(undefined4 param_1)
       (*(char *)(iVar1 + 0xb) != '\0')) && (*(int *)(iVar1 + 0x6c) <= piVar2[1])) {
     Log_PrintFormatted(piVar2,"starting session enumeration");
   }
-  FUN_0069d820(param_1);
+  Obj_SetStateFromPair(param_1);
   ExceptionList = local_c;
   return;
 }
@@ -19314,11 +19397,12 @@ void Network_StopSessionEnum(void)
 
 
 
-// 00679db0  FUN_00679db0
+// 00679db0  Class_HasEntriesBool
 
-/* AI guess (low): Query_BoolFrom69d250 - returns nonzero from helper as bool */
+/* AI guess (low): Query_BoolFrom69d250 - returns nonzero from helper as bool
+   AI name (med): returns nonzero from helper as bool */
 
-bool FUN_00679db0(void)
+bool Class_HasEntriesBool(void)
 
 {
   int iVar1;
@@ -19329,11 +19413,12 @@ bool FUN_00679db0(void)
 
 
 
-// 00679dd0  FUN_00679dd0
+// 00679dd0  Wrap_CSCallWithLock
 
-/* AI guess (low): Wrap_Forward0069d3c0 - Thin wrapper forwarding to 0069d3c0 */
+/* AI guess (low): Wrap_Forward0069d3c0 - Thin wrapper forwarding to 0069d3c0
+   AI name (med): forwards to CS_CallWithLock */
 
-void FUN_00679dd0(void)
+void Wrap_CSCallWithLock(void)
 
 {
   CS_CallWithLock();
@@ -19342,11 +19427,12 @@ void FUN_00679dd0(void)
 
 
 
-// 00679df0  FUN_00679df0
+// 00679df0  Obj_SetVec2ClearDirty
 
-/* AI guess (low): Obj_SetVec2AndClearDirty - Stores two dwords at +0x108, clears flag at +0x100 */
+/* AI guess (low): Obj_SetVec2AndClearDirty - Stores two dwords at +0x108, clears flag at +0x100
+   AI name (med): stores two dwords, clears dirty flag */
 
-void FUN_00679df0(undefined4 *param_1)
+void Obj_SetVec2ClearDirty(undefined4 *param_1)
 
 {
   int in_ECX;
@@ -19473,9 +19559,9 @@ undefined4 PCNetwork::PCNetworkManager::vf0A(void)
     Net_SetupTrunkPort();
     Network_CheckServiceInterval();
   }
-  FUN_0069d8e0();
-  FUN_0069d700();
-  FUN_004f3da0();
+  Stub_ReturnFalse();
+  CritList_PruneExpired();
+  Getter_GlobalValue_004f3da0();
   Timer_UpdateRates();
   return 1;
 }
@@ -19501,7 +19587,8 @@ void Thunk_0065D2F0(int param_1)
 
 // 0067a080  FUN_0067a080
 
-/* AI guess (low): Thunk_Unk_0065d3a0 - both branches tail-call thunk to FUN_0065d3a0 */
+/* AI guess (low): Thunk_Unk_0065d3a0 - both branches tail-call thunk to FUN_0065d3a0
+   AI guess (low): Thunk_ReadU64IfZero - both branches tail-call Bitstream_ReadU64 */
 
 void FUN_0067a080(int param_1)
 
@@ -19522,17 +19609,18 @@ void FUN_0067a080(int param_1)
 // 0067a0b0  Bitstream_ReadU64
 // (thunk/external - skipped)
 
-// 0067a1a0  FUN_0067a1a0
+// 0067a1a0  Thunk_ForwardFourFields
 
-/* AI guess (low): Thunk_ForwardFourFields - Four calls to FUN_0065d250 on consecutive fields */
+/* AI guess (low): Thunk_ForwardFourFields - Four calls to FUN_0065d250 on consecutive fields
+   AI name (med): four calls to helper on consecutive fields */
 
-void FUN_0067a1a0(int param_1)
+void Thunk_ForwardFourFields(int param_1)
 
 {
-  thunk_FUN_0065d250(param_1);
-  thunk_FUN_0065d250(param_1 + 4);
-  thunk_FUN_0065d250(param_1 + 8);
-  thunk_FUN_0065d250(param_1 + 0xc);
+  BitWriter_Flush32(param_1);
+  BitWriter_Flush32(param_1 + 4);
+  BitWriter_Flush32(param_1 + 8);
+  BitWriter_Flush32(param_1 + 0xc);
   return;
 }
 
@@ -19545,10 +19633,10 @@ void FUN_0067a1a0(int param_1)
 void Obj_DestroyFourMembers(int param_1)
 
 {
-  FUN_0065d930(param_1);
-  FUN_0065d930(param_1 + 4);
-  FUN_0065d930(param_1 + 8);
-  FUN_0065d930(param_1 + 0xc);
+  BitReader_Fetch32(param_1);
+  BitReader_Fetch32(param_1 + 4);
+  BitReader_Fetch32(param_1 + 8);
+  BitReader_Fetch32(param_1 + 0xc);
   return;
 }
 
@@ -19561,42 +19649,43 @@ void Obj_DestroyFourMembers(int param_1)
 void Obj_InitTwelveFields(int param_1)
 
 {
-  thunk_FUN_0065d250(param_1);
-  thunk_FUN_0065d250(param_1 + 4);
-  thunk_FUN_0065d250(param_1 + 8);
-  thunk_FUN_0065d250(param_1 + 0xc);
-  thunk_FUN_0065d250(param_1 + 0x10);
-  thunk_FUN_0065d250(param_1 + 0x14);
-  thunk_FUN_0065d250(param_1 + 0x18);
-  thunk_FUN_0065d250(param_1 + 0x1c);
-  thunk_FUN_0065d250(param_1 + 0x20);
-  thunk_FUN_0065d250(param_1 + 0x24);
-  thunk_FUN_0065d250(param_1 + 0x28);
-  thunk_FUN_0065d250(param_1 + 0x2c);
+  BitWriter_Flush32(param_1);
+  BitWriter_Flush32(param_1 + 4);
+  BitWriter_Flush32(param_1 + 8);
+  BitWriter_Flush32(param_1 + 0xc);
+  BitWriter_Flush32(param_1 + 0x10);
+  BitWriter_Flush32(param_1 + 0x14);
+  BitWriter_Flush32(param_1 + 0x18);
+  BitWriter_Flush32(param_1 + 0x1c);
+  BitWriter_Flush32(param_1 + 0x20);
+  BitWriter_Flush32(param_1 + 0x24);
+  BitWriter_Flush32(param_1 + 0x28);
+  BitWriter_Flush32(param_1 + 0x2c);
   return;
 }
 
 
 
-// 0067a2b0  FUN_0067a2b0
+// 0067a2b0  Bitstream_Read12Dwords
 
-/* AI guess (low): Class_ResetTwelveFloats - calls same helper for twelve consecutive offsets */
+/* AI guess (low): Class_ResetTwelveFloats - calls same helper for twelve consecutive offsets
+   AI name (med): calls dword helper for twelve offsets */
 
-void FUN_0067a2b0(int param_1)
+void Bitstream_Read12Dwords(int param_1)
 
 {
-  FUN_0065d930(param_1);
-  FUN_0065d930(param_1 + 4);
-  FUN_0065d930(param_1 + 8);
-  FUN_0065d930(param_1 + 0xc);
-  FUN_0065d930(param_1 + 0x10);
-  FUN_0065d930(param_1 + 0x14);
-  FUN_0065d930(param_1 + 0x18);
-  FUN_0065d930(param_1 + 0x1c);
-  FUN_0065d930(param_1 + 0x20);
-  FUN_0065d930(param_1 + 0x24);
-  FUN_0065d930(param_1 + 0x28);
-  FUN_0065d930(param_1 + 0x2c);
+  BitReader_Fetch32(param_1);
+  BitReader_Fetch32(param_1 + 4);
+  BitReader_Fetch32(param_1 + 8);
+  BitReader_Fetch32(param_1 + 0xc);
+  BitReader_Fetch32(param_1 + 0x10);
+  BitReader_Fetch32(param_1 + 0x14);
+  BitReader_Fetch32(param_1 + 0x18);
+  BitReader_Fetch32(param_1 + 0x1c);
+  BitReader_Fetch32(param_1 + 0x20);
+  BitReader_Fetch32(param_1 + 0x24);
+  BitReader_Fetch32(param_1 + 0x28);
+  BitReader_Fetch32(param_1 + 0x2c);
   return;
 }
 
@@ -19609,54 +19698,57 @@ void FUN_0067a2b0(int param_1)
 void Obj_DestroyThreeSubobjects(int param_1)
 
 {
-  thunk_FUN_0065d250(param_1);
-  thunk_FUN_0065d250(param_1 + 4);
-  thunk_FUN_0065d250(param_1 + 8);
+  BitWriter_Flush32(param_1);
+  BitWriter_Flush32(param_1 + 4);
+  BitWriter_Flush32(param_1 + 8);
   return;
 }
 
 
 
-// 0067a370  FUN_0067a370
+// 0067a370  Bitstream_ReadDword3
 
-/* AI guess (low): Obj_ResetThreeFields - Calls field reset helper on three consecutive dwords */
+/* AI guess (low): Obj_ResetThreeFields - Calls field reset helper on three consecutive dwords
+   AI name (med): calls dword helper for three offsets */
 
-void FUN_0067a370(int param_1)
+void Bitstream_ReadDword3(int param_1)
 
 {
-  FUN_0065d930(param_1);
-  FUN_0065d930(param_1 + 4);
-  FUN_0065d930(param_1 + 8);
+  BitReader_Fetch32(param_1);
+  BitReader_Fetch32(param_1 + 4);
+  BitReader_Fetch32(param_1 + 8);
   return;
 }
 
 
 
-// 0067a3a0  FUN_0067a3a0
+// 0067a3a0  Thunk_ForwardThreeFields
 
-/* AI guess (low): Fields3_ResetPerField - calls same helper on three consecutive fields */
+/* AI guess (low): Fields3_ResetPerField - calls same helper on three consecutive fields
+   AI name (med): calls same helper on three fields */
 
-void FUN_0067a3a0(int param_1)
+void Thunk_ForwardThreeFields(int param_1)
 
 {
-  thunk_FUN_0065d250(param_1);
-  thunk_FUN_0065d250(param_1 + 4);
-  thunk_FUN_0065d250(param_1 + 8);
+  BitWriter_Flush32(param_1);
+  BitWriter_Flush32(param_1 + 4);
+  BitWriter_Flush32(param_1 + 8);
   return;
 }
 
 
 
-// 0067a3d0  FUN_0067a3d0
+// 0067a3d0  Bitstream_ReadThreeDwords
 
-/* AI guess (low): Obj_ResetThreeSubfields - calls reset helper on three sub-fields */
+/* AI guess (low): Obj_ResetThreeSubfields - calls reset helper on three sub-fields
+   AI name (med): calls reset helper on three subfields */
 
-void FUN_0067a3d0(int param_1)
+void Bitstream_ReadThreeDwords(int param_1)
 
 {
-  FUN_0065d930(param_1);
-  FUN_0065d930(param_1 + 4);
-  FUN_0065d930(param_1 + 8);
+  BitReader_Fetch32(param_1);
+  BitReader_Fetch32(param_1 + 4);
+  BitReader_Fetch32(param_1 + 8);
   return;
 }
 
@@ -19772,24 +19864,12 @@ void Wrap_SendCommand39(undefined4 param_1)
 
 
 
-// 0067a790  FUN_0067a790
+// 0067a790  Wrap_VCall10_Code39
 
-/* AI guess (low): Wrap_VtableCallA - vtable call on global with code 0x39 */
+/* AI guess (low): Wrap_VtableCallA - vtable call on global with code 0x39
+   AI name (med): vtable call with code 0x39 */
 
-void FUN_0067a790(undefined4 param_1)
-
-{
-  (**(code **)(*DAT_0153caa8 + 0x10))(param_1,0x39);
-  return;
-}
-
-
-
-// 0067a830  FUN_0067a830
-
-/* AI guess (low): Wrap_VtableCallB - vtable call on global with code 0x39 */
-
-void FUN_0067a830(undefined4 param_1)
+void Wrap_VCall10_Code39(undefined4 param_1)
 
 {
   (**(code **)(*DAT_0153caa8 + 0x10))(param_1,0x39);
@@ -19798,11 +19878,26 @@ void FUN_0067a830(undefined4 param_1)
 
 
 
-// 0067a8b0  FUN_0067a8b0
+// 0067a830  Wrap_VCall10_Code39_2
 
-/* AI guess (low): Wrap_FreeWithCode39 - vtable slot 0x10 call with code 0x39 */
+/* AI guess (low): Wrap_VtableCallB - vtable call on global with code 0x39
+   AI name (med): vtable call with code 0x39 */
 
-void FUN_0067a8b0(undefined4 param_1)
+void Wrap_VCall10_Code39_2(undefined4 param_1)
+
+{
+  (**(code **)(*DAT_0153caa8 + 0x10))(param_1,0x39);
+  return;
+}
+
+
+
+// 0067a8b0  Wrap_FreeWithCode39
+
+/* AI guess (low): Wrap_FreeWithCode39 - vtable slot 0x10 call with code 0x39
+   AI name (med): vtable slot 0x10 call with code 0x39 */
+
+void Wrap_FreeWithCode39(undefined4 param_1)
 
 {
   (**(code **)(*DAT_0153caa8 + 0x10))(param_1,0x39);
@@ -19824,11 +19919,12 @@ void Mem_FreeTag39(undefined4 param_1)
 
 
 
-// 0067a970  FUN_0067a970
+// 0067a970  Obj_CallVtbl10Code17
 
-/* AI guess (low): Obj_CallVtbl10Tag17 - Calls vtable slot 0x10 with constant 0x17 */
+/* AI guess (low): Obj_CallVtbl10Tag17 - Calls vtable slot 0x10 with constant 0x17
+   AI name (med): vtable slot 0x10 call with constant 0x17 */
 
-void FUN_0067a970(undefined4 param_1)
+void Obj_CallVtbl10Code17(undefined4 param_1)
 
 {
   (**(code **)(*DAT_0153caa8 + 0x10))(param_1,0x17);
@@ -19837,11 +19933,12 @@ void FUN_0067a970(undefined4 param_1)
 
 
 
-// 0067a9c0  FUN_0067a9c0
+// 0067a9c0  Wrap_FreeTag17
 
-/* AI guess (low): Wrap_FreeWithTag17 - forwards to allocator release with tag 0x17 */
+/* AI guess (low): Wrap_FreeWithTag17 - forwards to allocator release with tag 0x17
+   AI name (med): allocator release with tag 0x17 */
 
-void FUN_0067a9c0(undefined4 param_1)
+void Wrap_FreeTag17(undefined4 param_1)
 
 {
   (**(code **)(*DAT_0153caa8 + 0x10))(param_1,0x17);
@@ -19890,11 +19987,12 @@ void Tree_FindMinNode(int *param_1)
 
 
 
-// 0067aba0  FUN_0067aba0
+// 0067aba0  List_SkipUnflagged
 
-/* AI guess (low): List_SkipUnflagged - Walks list until flag at 0x149 set */
+/* AI guess (low): List_SkipUnflagged - Walks list until flag at 0x149 set
+   AI name (med): walks list until flag at 0x149 set */
 
-void FUN_0067aba0(int param_1)
+void List_SkipUnflagged(int param_1)
 
 {
   char cVar1;
@@ -19931,11 +20029,12 @@ void List_FindNextFlaggedNodeC(int *param_1)
 
 
 
-// 0067ac20  FUN_0067ac20
+// 0067ac20  Tree_AdvanceToNonSentinel
 
-/* AI guess (low): Tree_AdvanceToNonSentinel - walks tree until sentinel flag found */
+/* AI guess (low): Tree_AdvanceToNonSentinel - walks tree until sentinel flag found
+   AI name (med): walks tree until sentinel flag found */
 
-void FUN_0067ac20(int param_1)
+void Tree_AdvanceToNonSentinel(int param_1)
 
 {
   int iVar1;
@@ -20094,11 +20193,12 @@ void Tree_IterNext(void)
 
 
 
-// 0067b020  FUN_0067b020
+// 0067b020  Loop_WriteEntriesByType
 
-/* AI guess (low): Loop_WriteEntriesByType - loops count times choosing write helper by type */
+/* AI guess (low): Loop_WriteEntriesByType - loops count times choosing write helper by type
+   AI name (med): loops count times, writer chosen by type */
 
-void FUN_0067b020(int param_1,int param_2)
+void Loop_WriteEntriesByType(int param_1,int param_2)
 
 {
   int in_ECX;
@@ -20245,14 +20345,14 @@ void PCNetwork::WrapperMessage::vf01(int param_1)
     Bitstream_ReadDword(piVar1);
   }
   else {
-    FUN_0065d250(piVar1);
+    BitWriter_Flush32(piVar1);
   }
   local_4 = *piVar1;
   if (*(int *)(iVar2 + 4) == 2) {
     Bitstream_ReadDword(&local_4);
   }
   else {
-    FUN_0065d250(&local_4);
+    BitWriter_Flush32(&local_4);
   }
   if (*piVar1 != 0) {
     if (*(int *)(iVar2 + 4) == 2) {
@@ -20261,7 +20361,7 @@ void PCNetwork::WrapperMessage::vf01(int param_1)
       uVar3 = std::bad_alloc::ctor_dtor(iVar2,&DAT_0193e158);
       *(undefined4 *)(in_ECX + 0xb0) = uVar3;
     }
-    FUN_0067b020(*(undefined4 *)(in_ECX + 0xb0),*piVar1);
+    Loop_WriteEntriesByType(*(undefined4 *)(in_ECX + 0xb0),*piVar1);
   }
   return;
 }
@@ -20281,20 +20381,21 @@ void PCNetwork::AdvertisedGameMessage::vf02(void)
 
 
 
-// 0067b470  FUN_0067b470
+// 0067b470  Obj_ReadAndShutdownSubsystems
 
-/* AI guess (low): Obj_ShutdownSubsystems - Calls several subsystem shutdown helpers */
+/* AI guess (low): Obj_ShutdownSubsystems - Calls several subsystem shutdown helpers
+   AI name (med): reads dword, calls several shutdown helpers */
 
-void FUN_0067b470(int param_1)
+void Obj_ReadAndShutdownSubsystems(int param_1)
 
 {
   int iVar1;
   int iVar2;
   
   Bitstream_ReadDword(param_1);
-  FUN_0063b170(param_1 + 4);
-  FUN_0063cf80(param_1 + 0xc0);
-  FUN_00639dd0(param_1 + 0x110);
+  Obj_ResetSubsystems(param_1 + 4);
+  Wrap_ReadU64IfZero(param_1 + 0xc0);
+  Obj_CleanupSubobjectsB(param_1 + 0x110);
   iVar2 = 0x20;
   iVar1 = param_1 + 0x170;
   do {
@@ -20309,7 +20410,7 @@ void FUN_0067b470(int param_1)
     BitReader_Read16(iVar1);
     iVar1 = iVar1 + 2;
   } while (iVar2 != 0);
-  FUN_0062fa30(param_1 + 0x1b8);
+  Init_TypeTag2(param_1 + 0x1b8);
   return;
 }
 
@@ -20325,10 +20426,10 @@ void Obj_ResetAllSubobjects(int param_1)
   int iVar1;
   int iVar2;
   
-  FUN_0065d250(param_1);
+  BitWriter_Flush32(param_1);
   Obj_ResetSubobjects(param_1 + 4);
-  FUN_0063cf60(param_1 + 0xc0);
-  FUN_00639da0(param_1 + 0x110);
+  Wrap_ShiftU64PairIf(param_1 + 0xc0);
+  Obj_ResetSubobjectsA(param_1 + 0x110);
   iVar2 = 0x20;
   iVar1 = param_1 + 0x170;
   do {
@@ -20343,7 +20444,7 @@ void Obj_ResetAllSubobjects(int param_1)
     BitStream_Write16Bits(iVar1);
     iVar1 = iVar1 + 2;
   } while (iVar2 != 0);
-  FUN_0062fa20(param_1 + 0x1b8);
+  Wrap_WriteBitsCode2_0062fa20(param_1 + 0x1b8);
   return;
 }
 
@@ -20366,7 +20467,7 @@ void ShadowrunLogger::vf00(undefined4 param_1,undefined4 param_2,int param_3)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   w_timeGetTime(local_14,DAT_01106d90 ^ (uint)(local_14 + -8));
-  FUN_00632630(local_14);
+  NetValue_GetPairOrDefault(local_14);
   if (DAT_01268e54 != 0) {
     String_AssignCStr(param_3);
     local_4 = 0;
@@ -20419,7 +20520,7 @@ void ShadowrunLogger::vf02(int param_1,int param_2,undefined4 param_3)
   iVar2 = param_2;
   local_4 = 0;
   if (param_2 == 4) {
-    FUN_004730c0(&param_1,param_3);
+    Obj_SetFlagPairNotify(&param_1,param_3);
   }
   else {
     Logger_InitFromFlags(&param_1,param_3,param_2,uVar4);
@@ -20501,11 +20602,12 @@ void Dtor_FreeSelf(void)
 
 
 
-// 0067b7f0  FUN_0067b7f0
+// 0067b7f0  SharedPtr_AssignStringAt300
 
-/* AI guess (low): Wrap_StrAssignAt300 - string assign helper at offset 300 */
+/* AI guess (low): Wrap_StrAssignAt300 - string assign helper at offset 300
+   AI name (med): assigns string into shared pointer at +300 */
 
-void FUN_0067b7f0(int param_1,undefined4 param_2)
+void SharedPtr_AssignStringAt300(int param_1,undefined4 param_2)
 
 {
   uint uVar1;
@@ -20525,7 +20627,7 @@ void FUN_0067b7f0(int param_1,undefined4 param_2)
   piVar3 = &local_10;
   param_1 = param_1 + 300;
   local_4 = 0;
-  FUN_004f3da0(param_1,piVar3,uVar1);
+  Getter_GlobalValue_004f3da0(param_1,piVar3,uVar1);
   SharedPtr_AssignField18(param_1,piVar3);
   if (local_10 != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_10 + -4));
@@ -20565,7 +20667,7 @@ void Netlib::TransactionClass<PCNetwork::PartyUserTransaction>::ctor_dtor(byte p
   undefined4 *in_ECX;
   
   *in_ECX = vftable;
-  FUN_00658e40(in_ECX);
+  Map_EraseAndResetSentinel(in_ECX);
   DAT_019419d8 = 0;
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();
@@ -20583,7 +20685,7 @@ void Netlib::TransactionClass<PCNetwork::PartyClientTransaction>::ctor_dtor(byte
   undefined4 *in_ECX;
   
   *in_ECX = vftable;
-  FUN_00658e40(in_ECX);
+  Map_EraseAndResetSentinel(in_ECX);
   DAT_01941998 = 0;
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();
@@ -20601,7 +20703,7 @@ void Netlib::TransactionClass<PCNetwork::PartyStateTransaction>::ctor_dtor(byte 
   undefined4 *in_ECX;
   
   *in_ECX = vftable;
-  FUN_00658e40(in_ECX);
+  Map_EraseAndResetSentinel(in_ECX);
   DAT_01941994 = 0;
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();
@@ -20619,7 +20721,7 @@ void Netlib::TransactionClass<PCNetwork::GameUserTransaction>::ctor_dtor(byte pa
   undefined4 *in_ECX;
   
   *in_ECX = vftable;
-  FUN_00658e40(in_ECX);
+  Map_EraseAndResetSentinel(in_ECX);
   DAT_019417c0 = 0;
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();
@@ -20637,7 +20739,7 @@ void Netlib::TransactionClass<PCNetwork::GameClientTransaction>::ctor_dtor(byte 
   undefined4 *in_ECX;
   
   *in_ECX = vftable;
-  FUN_00658e40(in_ECX);
+  Map_EraseAndResetSentinel(in_ECX);
   DAT_019418bc = 0;
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();
@@ -20655,7 +20757,7 @@ void Netlib::TransactionClass<PCNetwork::GameStateTransaction>::ctor_dtor(byte p
   undefined4 *in_ECX;
   
   *in_ECX = vftable;
-  FUN_00658e40(in_ECX);
+  Map_EraseAndResetSentinel(in_ECX);
   DAT_0194195c = 0;
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();

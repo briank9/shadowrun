@@ -1,0 +1,301 @@
+address	name	confidence	reason
+00b0d030	Table_FindAndMoveToFront	med	Searches entry table by key, moves match to front
+00b0d560	Geom_ClipSegmentAgainstPlane	med	Computes segment ratio and clipped point, returns status
+00b0d7c0	Collide_ProcessPrimitiveSwitch	low	Switch on primitive type, distance test, writes outputs
+00b0e9e0	Pack_CompactIndexTable	med	Compacts flagged index table into packed entries
+00b0eb20	Table_RemoveSwapLastAndCompact	med	Removes entry by moving last entry, then compacts
+00b0eb80	Script_ExecuteOpcodeSwitch	low	Dispatches byte opcodes through large switch
+00b10260	Dist_ComputeMinMaxSquared	med	Squared distances between points for min and max
+00b10f50	Stream_ParseCompressedRecord	med	Parses compressed record fields, returns status code
+00b113b0	Physics_ComputeBodyDeltas	low	Computes per-body delta vectors from scales
+00b114a0	Math_DotAndLengthPair	low	Two dot products with sqrt-scaled outputs
+00b115d0	Phys_ComputeEdgeSeparation	low	Float math on two transform sets, returns separation
+00b117e0	Geom_ComputeSignedVolume	low	Signed distance-like value from vector inputs
+00b11a30	Physics_BuildCollisionGroup	low	Collision group build via helper calls, no strings
+00b11cd0	Anim_ComputeLocalTransform	low	Transforms point through matrices and bone offsets
+00b12170	Phys_SolveIslandStep	low	Iterative solver step over contacts
+00b12630	Geom_ComputeTransformParams	low	Many float inputs, computes transform parameters
+00b13700	Math_LargeTransform	low	Large float transform with stack buffers
+00b159b0	Obj_VirtualReset	med	Resets fields, calls virtual slot 0x10
+00b15a80	Unk_CopyFloatsWithFlags	low	Float array copy controlled by byte flags
+00b16ee0	Phys_ProcessCollisionPair	low	Processes collision pair via helper calls
+00b175a0	Collision_DispatchByShapeType	med	Dispatches pair callback based on shape type
+00b17670	Event_DispatchByType	med	Dispatches to handler table by type code
+00b17860	Tls_GetAndRelease	med	TlsGetValue then helper release
+00b17dd0	Phys_DispatchContactPair	low	Dispatches pair by type code, body cut
+00b18320	Ctrl_RemoveEntryAndDispatch	low	Dispatches by type code, removes entry from table
+00b18550	Physics_DispatchConstraintType	low	Switch on constraint type and dispatch
+00b192b0	Thunk_FreeBlockChecked_00b192b0	low	Index-mismatch check then single call to FUN_00a4dc60
+00b1dd30	Thunk_FreeBlockChecked_00b1dd30	low	Index-mismatch check then single call to FUN_00a4dc60
+00b1dea0	Tls_GetSlotWrapper	med	TlsGetValue wrapper with slot helper
+00b1e1a0	Thunk_DispatchConstraintType	med	Forwards to FUN_00b18550
+00b1e260	Pool_ReleaseBlock64	med	Frees 0x40-unit block via TLS allocator
+00b1e660	Collision_CheckPairsScratch	med	Scratch-buffer pair check using TLS heap
+00b1e8e0	Phys_SampleCollidingBodies	low	Stack buffer and TLS allocator for body collision tests
+00b265f0	Broadphase_CollectBitPairs	low	Walks bitmask and appends matching pair records
+00b26730	Mask_UpdateEntryList	low	Walks bitmask entries updating index lists
+00b26970	Collect_BitmaskPairs	low	Collects matching pairs from four-bit masks
+00b26bb0	Broadphase_BuildCellMask	low	Builds cell bounds using per-thread scratch memory
+00b28a50	Buffer_FreeIfAllocated	med	Frees buffer when size flag is set
+00b29100	Edge_FindClosestPair	low	Scans pairs for closest points, NAN sentinels
+00b29550	Collide_AddPairRecursive	med	Adds pair to list, recurses, grows via copy
+00b29770	Physics_FindBestSupportPair	low	Searches best point pair, dot threshold 0.9
+00b2a050	Thunk_FreeBlockChecked_00b2a050	med	Forwards to FUN_00a4dc60 after index check
+00b2a100	Array32_FreeIfSet	med	Frees array if allocated
+00b2a2f0	Tls_ReleaseBlock32	med	TlsGetValue then frees 0x20-stride block
+00b2a4c0	Tls_ReallocArray32	med	TLS realloc helper sized by count shifted by five
+00b2a620	Topo_CompareEdgePairs	med	Compares short index pairs for edge equality
+00b2ab20	Thunk_B2a970_00b2ab20	med	Forwards to FUN_00b2a970
+00b2ae90	Geom_ClipPolygonPair	low	Polygon pair computation with helper calls, truncated
+00b2b6d0	Geom_HullExtremeWalk	low	Walks hull neighbours by dot product
+00b2b8c0	Collision_EdgeDistance	med	Normalized distance and edge test with sqrt
+00b2c3e0	Calc_ContactFrameBasis	med	Builds orthonormal contact basis with sqrt
+00b2c7a0	Physics_PairCandidates	low	Candidate pair list building, body truncated
+00b2ca40	Geom_BuildPlaneSetPairs	low	Plane pairs built with thread-local scratch storage
+00b2dd10	Math_SolveFactorSystem	low	Square root and loop-based linear solve
+00b2e2f0	Physics_ResolveContactPairs	low	Contact pair loop with epsilon checks
+00b2eb10	Geom_SampleCurveOrWeights	low	Samples curve data with weight computations
+00b2fd10	Unk_CopyArrayElements_00b2fd10	low	Copies array elements with helpers
+00b2fe00	Graph_AppendEdgeRecords	med	Maps entries via index table, appends records
+00b2fed0	Unk_TempBuildAndRelease_00b2fed0	low	Builds temporary state then frees TLS scratch
+00b30100	Unk_TlsWorkBuffer_00b30100	low	TlsGetValue with helpers, large body
+00b30560	Segments_ClipByHeight	med	Clips segment list by height threshold
+00b30700	Physics_ProcessPairContact	low	Pair processing with tolerance and contact helper
+00b30850	Graph_FloodMarkState	low	Flood traversal marking node states
+00b309d0	Graph_MarkVisitedEntries	low	Marks and walks entry graph, updates visit flags
+00b30d50	Entries_ScoreMatchingWeights	low	Loops entries scoring with helper weights
+00b30fc0	Serialize_ComplexBuffers	low	Large buffer serializer with many local arrays
+00b31bf0	Physics_SolveZeroRowSet	low	Collects zero rows, applies solver step
+00b32220	Filter_BuildCoefTable	low	Fills entry table from constant float coefficients
+00b32df0	Obj_ReleaseMemory	med	Releases memory via helper calls
+00b33150	Array_FreeStride0x20	med	Frees TLS-backed array of 0x20-byte entries
+00b33230	Arena_FreeBlock	med	TlsGetValue then releases block with size shift
+00b33310	Buf_FreeTlsBlock	med	Frees TLS-allocated block when valid
+00b335e0	Tls_ResetCache	med	TLS cache reset helper
+00b33e60	Math_ComputeSqrtRange	low	Computes sqrt over a range
+00b34720	Vm_RunOpcodeLoop	low	Interprets opcode bytes in dispatch loop
+00b35180	Unk_InitSceneQuery_00b35180	low	Initializes query object, calls helper, body cut
+00b35310	Class_RegisterChildEntry	med	Appends child id to list, updates state flags
+00b353f0	Stream_DecodeOpStream	low	Switch decoder over packed opcode stream
+00b36040	Init_ResetPhysicsState	med	Resets physics state fields to defaults
+00b360b0	Spatial_InitGridBounds	low	Initializes bounds and fixed-point scale tables
+00b378e0	BVH_TestNodeOverlap	med	Tests bounding node children, returns status codes
+00b37ab0	Xform_CopyCandidateSet	low	Copies four matrices, tests candidates over tries
+00b37d10	Geom_ComputeSignedDistance	low	Signed plane distance between vectors
+00b37e20	Geom_ProjectPointOnBounds	low	Projects point onto bounds using sqrt
+00b37f80	Quat_PickCloser	med	Chooses closer of two quaternions
+00b38340	Thunk_B376c0_00b38340	low	Calls helpers 00b37d10 and 00b376c0
+00b383a0	Ai_StateMachineStep	low	Switch-driven state machine step, purpose unclear
+00b38be0	Unk_ProcessAllStages_00b38be0	low	Calls many stage helpers
+00b38ed0	Anim_SetupTracks	med	Allocates track data, fills per-track fields
+00b393c0	Unk_CallGridInit_00b393c0	low	Long body, calls one helper
+00b39b50	Str_BuildMessage	med	Builds char string via helpers
+00b39c70	Class_CheckAllPairsMatch	low	Pairwise checks over array, returns boolean
+00b39d60	Geom_CompareVertexPairs	med	Compares vertex pairs against 0.001 threshold
+00b3a010	Mesh_BuildAndQueryPoints	low	Builds temporary point list, runs query helpers
+00b3a3f0	Node_TraverseResolveChildren	low	Recursive child traversal with state codes
+00b3a4c0	Ring_TakeFromBuffer	low	Moves entries from ring buffer to output
+00b3a550	Grid_InitCells	med	Initialises grid cell links and selects corner
+00b3a670	Mesh_WalkNeighborTriangles	low	Walks neighbor triangle chain with area test
+00b3a7e0	Capsule_ClosestPointPair	low	Finds closest segment pair
+00b3ab80	Calc_RangeCheckedCall	low	Sets min and max floats, calls helper on success
+00b3abf0	Mesh_BuildFromPolygon	low	Builds triangle normals and links from polygon
+00b3af80	Plane_SignedDistance	med	Dot product of offset with stored direction
+00b3b2e0	Math_SqrtB	low	Square root math, long body
+00b3b800	Mat_ComposeTransformBlock	low	Composes transform block from table entries
+00b3c140	Vec3_CopyFloats	med	Copies float vector values
+00b3c240	Math_ApplyQuatDelta	low	Applies quaternion-style delta to four floats
+00b3c430	Calc_DualQuatFromPose	low	Builds quaternion-like pose from matrix and vectors
+00b3c9e0	Mat3_FromVectorPair	med	Builds 3x3 matrix from two vectors
+00b3cd30	Bounds_ClassifyBox	low	Classifies box overlap with bit flags
+00b3cf00	Vec3_Transform	low	Float transform by int index
+00b3d020	Math_TransformVerticesByMatrix	low	Transforms four vec3 by matrix, stores offsets
+00b3d1a0	Thunk_Vec3Transform_00b3d1a0	med	Forwards to FUN_00b3cf00
+00b3d2b0	Matrix_CopyPairTransform	low	Forwards two transform helpers
+00b3d6e0	Thunk_MatToQuaternion_00b3d6e0	med	Forwards to Mat_ToQuaternion
+00b3d700	Thunk_MatToQuatNormalize_00b3d700	med	Mat_ToQuaternion then Quat_Normalize
+00b3e410	Copy_Vec4FromHelper	low	Calls helper then copies four dwords
+00b3e7f0	Obj_BuildTransformAndApply	low	Builds transform from object fields, calls apply
+00b3e920	Query_CopyResult	low	Copies query result into output
+00b3ebd0	Wrap_ComputeIntoLocal	low	Builds local buffer then calls helper
+00b3ec00	Thunk_InitAndApplyTransform	low	Init helper then apply helper
+00b3efd0	Math_BisectSolve11	low	Bisection search converging near value 11
+00b3f260	Unk_ReturnIndexLookup	low	Returns index for uint key
+00b3f740	Obj_SetTwoFields0x4c	med	Stores two values at offsets 0x4c and 0x5c
+00b40600	Math_QuatIntegrateNormalize	med	Quaternion integration with normalization
+00b40da0	Pose_UpdateFromParams	low	Updates pose fields from inputs
+00b41340	Obj_CopyPartialState	low	Copies eleven fields from source state
+00b41c70	Mat_TransformKeyBlock	low	Transforms 3x4 key block by matrix rows
+00b41d70	Mat_TransformVecArray	low	Transforms vector array by matrix
+00b41fa0	Thunk_MatTransformVecArray_00b41fa0	med	Forwards to FUN_00b41d70
+00b42020	Thunk_ProcessAndCopy_00b42020	low	Forwards to two helpers with buffer
+00b422c0	Math_InterpolateAndNormalize	med	Interpolates quaternion and applies offsets
+00b42640	Thunk_CallB3d450Then_00b42640	low	Calls 00b3d450 then a helper
+00b42880	Thunk_ResetThenFlush_00b42880	med	Calls two helpers with local buffer
+00b42930	Unk_ProcessLargeBlock_00b42930	low	Large block processing, no clear callees
+00b43230	Math_CopyMatrix3x4AndApply	low	Copies twelve floats into buffer then helper
+00b433d0	Module_InitAndSetup	low	Initializes module objects and sets state
+00b43460	Class_ProcessPending	low	Iterates pending entries then finishes call
+00b43750	Skeleton_ApplyNodeTransforms	low	Applies quaternion transforms to node list
+00b442e0	Obj_InitDefaultFloat	med	Stores float constant 0x3e2e147b and zeroes counter
+00b443e0	Thunk_SnapshotState_00b443e0	med	Single forwarding call to FUN_00b44c80
+00b445b0	Init_BoneTransform	low	Zeroes fields, base init call
+00b44840	Dtor_FreeIndexedBuffer64	med	Frees indexed buffer via helper when valid
+00b448b0	Obj_DispatchChildrenByType	low	Iterates children, dispatches by type ids 2 and 7
+00b44930	Phys_DispatchByType	low	Iterates children dispatching by shape type
+00b44c80	Copy_SnapshotStateToBuffer	low	Copies per-object state fields into buffer
+00b465e0	Obj_AssignGlobalDefault	low	Stores global default value into object
+00b465f0	Obj_StoreFirstDword	low	Copies first dword from argument into target
+00b467c0	Tree_ComputeMaxDepthByType	low	Recursive switch on node type returns max depth
+00b46890	Class_RecurseSubtreeSize	low	Recursive walk over class tree entries
+00b46ad0	Cache_CheckSizeAndGrow	low	Size compare, grow helper
+00b46bc0	Unk_CallWithTwoArgs_00b46bc0	low	Calls helper with two args
+00b486a0	Thunk_AllocZero0x80_00b486a0	med	Single tail call to Pool_AllocZero0x80
+00b486e0	Thunk_AllocZero0x80_00b486e0	med	Forwards to FUN_00a4d860 allocator
+00b49260	Obj_InitWithSentinel	low	Zeroes fields, sets sentinel values, calls helper
+00b499f0	Map_FindMatchingValueByKey	low	Searches list for key, compares entry values
+00b49a80	Map_FindFirstMatch	low	Finds matching list entry, returns value
+00b49e20	Graph_VisitRecursive	low	Recursively walks node graph setting visit flags
+00b4a5e0	Buffer_AllocFillBytes	med	Allocates buffer and fills with 0xff
+00b4b420	Thunk_CallBdb2f0_00b4b420	med	Single tail call to FUN_00bdb2f0
+00b4bcd0	Pool_ReleaseBlock34	med	Frees 0x34-unit block via TLS allocator
+00b4c1b0	Tls_CallHelperCached	low	TLS lookup and helper call
+00b4c860	Array_PushMappedValue	low	Maps value through lookup, appends to array
+00b4c8d0	Types_ResolveOrReport	med	Resolves type lookups, reports via error string
+00b4cd60	Graph_ProcessRecursive	low	Recursive object walk over children
+00b4cfb0	Thunk_AllocZero0x80_00b4cfb0	med	Forwards to FUN_00a4d860 allocator
+00b4cff0	Thunk_CallBdb2f0_00b4cff0	med	Forwards to FUN_00bdb2f0 with no arguments
+00b4d020	Thunk_AllocZero0x80_00b4d020	med	Forwards to FUN_00a4d860 allocator
+00b4d070	Thunk_AllocZero0x80_00b4d070	med	Forwards to FUN_00a4d860 allocator
+00b4d1e0	Class_DestroyMembers4	med	Calls destructor helper on members
+00b4d3a0	Serialize_CopyBufferAttr	low	Copies named buffer attribute when flag set
+00b4d5d0	Unk_ForEachEntryCopy_00b4d5d0	low	Loops entries calling helpers to copy values
+00b4d780	Serialize_TableOfInts	low	Serializes int array table through substream writer
+00b4da10	ClassRegistry_BuildTable	med	Builds class name registry table
+00b4e060	Thunk_CallBdb2f0_00b4e060	med	Forwards to FUN_00bdb2f0
+00b4e090	Thunk_CallBdb2f0_00b4e090	med	Forwards to FUN_00bdb2f0
+00b4e2c0	Map_BuildIndexList	med	Loops entries, looks up keys, appends indices
+00b4e380	Tls_GetOrCreateSlot	low	TlsGetValue with slot helpers
+00b4e480	Thunk_AllocZero0x80_00b4e480	med	Tail-calls FUN_00a4d860 only
+00b4ecc0	List_ForEachLockedCall	low	Walks list calling helper with lock held
+00b4ef60	Collision_PartitionPairsByBounds	low	Partitions element pairs into two lists
+00b4f480	Thunk_CallBdb2f0_00b4f480	med	Forwards to FUN_00bdb2f0
+00b4f740	Iter_AnyTrueWithStride	low	Loops with stride, returns true if any match
+00b4f7f0	Vec_InsertPairs	low	Inserts count pair entries at index
+00b4f850	Render_WalkCommandList	med	Walks command list switching on node type
+00b4faa0	Tree_RecursiveFindLeaf	low	Recursive traversal calling match callback
+00b4fff0	Thunk_CallBdb2f0_00b4fff0	med	Tail-calls FUN_00bdb2f0
+00b500c0	Thunk_HashInsertStringKey_00b500c0	med	Forwards pointer pair to hash insert helper
+00b500e0	Registry_LookupAndInvoke	low	Looks up registry entry and invokes its callback
+00b50ce0	Thunk_AllocZero0x80_00b50ce0	med	Single forwarding call to FUN_00a4d860
+00b51050	Obj_ResetRange	low	Calls two helpers then resets three fields
+00b51170	Query_ValueOrOne	low	Returns one if helper is zero, else helper result
+00b512a0	Stream_WriteEntry	low	Appends entry to array, writes via substream writer
+00b51300	Tls_GetOrDefault	low	TLS lookup with helper fallback
+00b514d0	Render_DispatchByType	med	Switch on type byte, source r.cpp
+00b517a0	Scene_WalkTypedNodes	low	Walks typed nodes via switch, body partial
+00b51c90	Track_DispatchByType	low	Dispatches list entries by record type 1-15
+00b52750	Class_DestroyMember3	med	Calls member destroy helper FUN_00a4dc60
+00b529d0	Array_ForEachCallCallback	med	Walks null-terminated pairs invoking callback
+00b53230	Thunk_CallVirtual50_00b53230	med	Calls helper, then vtable slot 0x50
+00b546c0	Collect_ChildValues	low	Gathers nonzero child values into vector
+00b55460	Vec_PushBackDwordC	med	Appends dword to vector, grows when full
+00b558a0	Obj_EnsureWorldInfo	low	Creates world info once, runs update helpers
+00b55a60	List_FindFirstMatching	low	Returns first list entry passing predicate
+00b57340	Thunk_ForwardToSubobject58_00b57340	med	Calls helper then forwards to vtable slot 0x58
+00b57d70	Set_AddUniqueAndCheck	med	Adds handle to set if absent, sets flag
+00b58790	Collision_MakeShapeFilter	low	Constructs shape collection filter, returns result
+00b58fb0	Get_ComputedOffset30	med	Returns pointer offset computed from nested field
+00b58fc0	Obj_CallWithSummedFields	low	Calls helper with sum of two float fields
+00b58ff0	Get_PtrOffset10	med	Returns object address plus 0x10
+00b59020	Get_Field30	med	Returns field at offset 0x30
+00b59380	Class_AddRayHit	low	Tests dot product, appends normalized hit vector
+00b59e80	Obj_NotifyChildrenReverse	med	Loops child array in reverse calling slot 4
+00b5dd70	Array64_FreeIfSet	med	Frees array if allocated
+00b5ddd0	Obj_FreeTlsBlock16	med	TLS lookup then frees 16-byte blocks
+00b5dfc0	Buf_AllocTls	low	Allocates TLS-backed buffer for vector
+00b5e2f0	Unk_DispatchFourHelpers_00b5e2f0	low	Calls four helpers, no strings
+00b5ec20	Unk_ClearFieldsH_00b5ec20	low	Field clearing, no callees
+00b5ed30	Geom_LeafDistanceCheck_00b5ed30	low	Leaf routine, no callees or strings
+00b5ef60	Scale_FieldAndNotify	med	Scales field by parameter then calls helper
+00b5ef80	Geom_BuildMatrix	low	Long geometry math, no callees
+00b5f350	Mat_CalcCubicCoefs	med	Cubic curve coefficients from control points
+00b5f630	Vec_ComputeScaled	low	Computes scaled float vector outputs
+00b5f930	Math_BuildQuatFromBasis	low	Builds quaternion from params via sqrt
+00b5ffd0	Geometry_ComputeClipVolume	low	Computes cube and volume terms, returns flag
+00b60140	Math_WeightedCentroidMatrix	low	Accumulates weighted centroid over element array
+00b60530	Geom_ComputeTriangleNormals	med	Computes triangle normals and bounds from vertices
+00b60960	Phys_ComputeSweepProfile	low	Sweep profile via transform and NaN checks
+00b60be0	Unk_SolveTableStep_00b60be0	low	Iterative solver step over local tables
+00b60e60	Sampling_BuildParamArray	low	Allocates parameter array for sampling
+00b60e79	Class_BuildVertexStrides	low	Copies strided vertex records into buffer
+00b61490	Math_ComputeCurveSpline	low	Large float curve computation with spline terms
+00b62210	Collide_SegmentWithRadius	med	Segment versus radius collision test with distances
+00b62bd0	Math_BuildOrientation	low	Vector math building orientation, partial body
+00b63050	Geom_BuildCapsuleOrPrism	med	Geometry build with early return on non-positive size
+00b63610	Phys_ComputeStateFrame	low	Large local-state computation, purpose unclear
+00b63d90	Calc_SubtreeBoundsRecursive	med	Recursive subtree bound computation over children
+00b640a0	Sort_IndexArrayScratch	med	Copies indices into scratch buffer and sorts
+00b641a0	Calc_ScaledTransformUpdate	low	Builds transform, scales by bound, updates
+00b64350	Anim_BlendStepUpdate	low	Resets blend state, applies step to pose
+00b64480	Struct_CopyFromSource	med	Copies 0x4c-byte struct from source
+00b647e0	Class_DestroyMember4	med	Calls member destroy helper FUN_00a4dc60
+00b658f0	Get_Value0xC	med	Returns field at offset 0xc
+00b66930	Physics_ApplyContactPair	low	Computes contact data for two bodies
+00b669d0	Physics_ComputeJointPair	low	Computes joint transforms for two bodies
+00b66eb0	Obj_ProcessFour	low	Processes four arguments via helper
+00b66f60	Unk_DispatchSix_00b66f60	low	Calls six helpers
+00b67162	Phys_BuildIndexedList	low	Builds indexed list from stacked input
+00b679e0	Obj_FreeTlsBlock16B	med	TLS lookup then frees 16-byte blocks
+00b68050	Thunk_SetByteAndNotify_00b68050	med	Calls helper with byte argument, then notifier
+00b6c4a0	Struct_CopyMatrixState	med	Copies 0x2e-dword state record
+00b6c970	Tls_ProcessSlots	low	TLS get and helper calls
+00b705c0	TLS_ReleaseBlock32B	med	TlsGetValue then frees 0x20-stride block
+00b70d50	Unk_TwoStepDispatch_00b70d50	low	Calls helper twice then final dispatch
+00b70da0	Wrap_BuildTwoPartRequest	low	Builds two parts with helpers, one finishing call
+00b70e00	Node_ForEachChildUpdate	med	Loops child list calling vtable slot 0x20
+00b70e70	Basis_BuildFromVector	med	Orthonormal basis from vector, blended 0.85/0.15
+00b71240	Axis_ProcessThreeSweeps	med	Loops three axes, calls sweep helper each
+00b71300	Thunk_ForwardTwo_00b71300	med	Calls two helpers forwarding arguments
+00b71340	Thunk_InitVariantValue_00b71340	low	Initializes helper then forwards variant value
+00b71380	Geom_ComputeBoxPlaneTest	low	Computes box corners and plane distances
+00b71920	Class_ForEachChildCall28	med	Iterates children calling slot 0x28 under lock
+00b71c60	Thunk_CallB71aa0_00b71c60	low	Single call wrapper with local buffer
+00b71e40	Thunk_CallB3ebd0AndB71ca0	med	Calls two helpers with forwarded args
+00b71f90	Thunk_FreeBlockChecked_00b71f90	med	Forwards to FUN_00a4dc60 after index check
+00b73d1c	Xui_SetTypedValueOrInvalid	med	Applies typed setting or returns invalid-argument code
+00b73d70	Class_ReleaseTwoMembers	med	Releases two member objects
+00b73d85	Slot_ReplaceWithRelease	low	Calls lookup, releases old value, stores new
+00b73dcf	Holder_ReleaseTwoFields	med	Releases two member fields via helper
+00b73dec	Obj_SetFieldWithReplace	low	Stores field and replaces slot when present
+00b73e1d	Obj_ValidateFlagTransition	low	Validates flag change then calls helper
+00b73e59	Class_ReleaseAndReset	med	Calls release helper then reset helper
+00b73e79	Stream_OpenOrCloseState	low	Opens or closes stream state via helpers
+00b73f41	Stub_ReturnZero	med	Returns 0 after type check on field
+00b73f82	Obj_DestructorReleaseChild	med	Resets vtable and releases child object
+00b73f9e	Unk_LeafLookup_00b73f9e	low	Leaf routine, no callees or strings
+00b74098	Unk_LookupIndexedEntry_00b74098	low	Looks up indexed entry via virtual call
+00b740df	Table_GetEntryWithStatus	low	Indexes table, returns status or helper result
+00b7440e	Obj_ReleaseMemberRefs	med	Calls release helper on eight member pointers
+00b74850	Setter_IndexValidated	med	Stores index at +4 when in range 0-5
+00b748bb	Field_SetIndex0To3	med	Stores index if in 0..3, else E_INVALIDARG
+00b74a8f	Alloc_ZeroTaggedStore	low	Allocates zeroed block with tag 0x12
+00b74ab1	Init_Alloc0x18	med	Allocates 0x18 bytes, zeroes pointer
+00b74ace	Alloc_ZeroedBlock0x19	med	Zeroed 0x19-unit block, clears output pointer
+00b74b75	Wrap_InitVec4NegOne	med	Init helper, memset, sets values and -1.0f
+00b74bc7	Ctor_InitBuffer2016	med	Allocates 0x7e0 buffer
+00b74c15	Obj_ResetDefaults	low	Zeroes fields, sets default flag and counts
+00b74c39	Unk_CleanupStatic_00b74c39	low	Calls two cleanup helpers
+00b74c98	Obj_ZeroInit	med	Zeroes buffer via helper
+00b74cf2	Obj_ReleaseAndFreeField1C	med	Frees field at 8, releases pointer at 0x1c
+00b74dd6	Create_BufferAllocate	med	Allocates 0x1000 bytes, returns HRESULT
+00b752df	Unk_LockedGet_00b752df	low	Locked read via helper
+00b75378	Unk_StringResize_00b75378	low	String resize helper
+00b753d1	Obj_ShutdownAndFree	med	Shuts down object, frees when flag set
+00b75450	Thunk_Forward427700_00b75450	med	Forwards to FUN_00427700
+00b755d5	Parse_ReadUintOrZero	low	Helper call, error returns zero
+00b75693	Unk_LookupAndCopy_00b75693	low	Lookup and copy with bounds checks
+00b75993	Thunk_Call751cb_00b75993	med	Thin wrapper around one helper
+00b75b31	Unk_LeafLookup_00b75b31	low	Small leaf, no callees or strings
+00b75ba6	Unk_GetCachedValue_00b75ba6	low	Returns cached value for id
+00b75c57	Unk_CallThreeHelpers_00b75c57	low	Calls three helpers, no strings

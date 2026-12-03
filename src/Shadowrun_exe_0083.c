@@ -233,7 +233,7 @@ void Unwind_00e6bc86(void)
 void Unwind_00e6bc91(void)
 
 {
-  FUN_0060e5b0();
+  Thunk_CriticalSection_ReleaseSignal();
   return;
 }
 
@@ -283,7 +283,7 @@ void Unwind_00e6bcd6(void)
 void Unwind_00e6bd00(void)
 
 {
-  FUN_0060e5b0();
+  Thunk_CriticalSection_ReleaseSignal();
   return;
 }
 
@@ -320,7 +320,7 @@ void Unwind_00e6bd13(void)
 void Unwind_00e6bd1e(void)
 
 {
-  FUN_0060e5b0();
+  Thunk_CriticalSection_ReleaseSignal();
   return;
 }
 
@@ -356,7 +356,7 @@ void Unwind_00e6bd88(void)
   int unaff_EBP;
   
   _eh_vector_destructor_iterator_
-            ((void *)(*(int *)(unaff_EBP + -0x10) + 0x2b0),0x20,0x20,FUN_00981c80);
+            ((void *)(*(int *)(unaff_EBP + -0x10) + 0x2b0),0x20,0x20,Obj_FreeTwoBuffers);
   return;
 }
 
@@ -1624,7 +1624,7 @@ void Unwind_00e6c6a0(void)
 void Unwind_00e6c6d0(void)
 
 {
-  FUN_00bc71a0();
+  Obj_FreeOwnedAndZero();
   return;
 }
 
@@ -1646,7 +1646,7 @@ void Unwind_00e6c6db(void)
 void Unwind_00e6c710(void)
 
 {
-  FUN_00bc71a0();
+  Obj_FreeOwnedAndZero();
   return;
 }
 
@@ -1929,7 +1929,7 @@ void Unwind_00e6ca50(void)
 void Unwind_00e6ca80(void)
 
 {
-  FUN_00bcfeb0();
+  Buf_FreeAndResetFields();
   return;
 }
 
@@ -2116,7 +2116,7 @@ void Unwind_00e6cbfe(void)
 void Unwind_00e6cc30(void)
 
 {
-  FUN_005d5250();
+  Thunk_Vec_DestroyElements();
   return;
 }
 
@@ -2198,7 +2198,7 @@ void Unwind_00e6cd00(void)
 void Unwind_00e6cd70(void)
 
 {
-  FUN_00898a40();
+  Obj_EraseTreeAndFree();
   return;
 }
 
@@ -2215,24 +2215,12 @@ void Unwind_00e6cd78(void)
 
 
 
-// 00e84030  FUN_00e84030
+// 00e84030  Wrap_EncodeDescriptor1002A
 
-/* AI guess (low): Wrap_InitDeviceMode1002 - forwards constant mode arguments */
+/* AI guess (low): Wrap_InitDeviceMode1002 - forwards constant mode arguments
+   AI name (med): Forwards constant arguments to Encode_DescriptorBits */
 
-void FUN_00e84030(void)
-
-{
-  Encode_DescriptorBits(0x1002,0,2,2,0,1,1,0,1);
-  return;
-}
-
-
-
-// 00e84060  FUN_00e84060
-
-/* AI guess (low): Init_CallFn0x1002 - single call to thunk with constant 0x1002 */
-
-void FUN_00e84060(void)
+void Wrap_EncodeDescriptor1002A(void)
 
 {
   Encode_DescriptorBits(0x1002,0,2,2,0,1,1,0,1);
@@ -2241,24 +2229,12 @@ void FUN_00e84060(void)
 
 
 
-// 00e84150  FUN_00e84150
+// 00e84060  Wrap_EncodeDescriptor1002B
 
-/* AI guess (low): Thunk_CallInitFlags - single thunk call with fixed flag arguments */
+/* AI guess (low): Init_CallFn0x1002 - single call to thunk with constant 0x1002
+   AI name (med): Forwards constant arguments to Encode_DescriptorBits */
 
-void FUN_00e84150(void)
-
-{
-  Encode_DescriptorBits(0x1002,0,2,2,0,1,1,0,1);
-  return;
-}
-
-
-
-// 00e84180  FUN_00e84180
-
-/* AI guess (low): Wrap_Init00401dd0 - Tiny wrapper calling unnamed init helper */
-
-void FUN_00e84180(void)
+void Wrap_EncodeDescriptor1002B(void)
 
 {
   Encode_DescriptorBits(0x1002,0,2,2,0,1,1,0,1);
@@ -2267,12 +2243,41 @@ void FUN_00e84180(void)
 
 
 
-// 00e85690  FUN_00e85690
+// 00e84150  Wrap_EncodeDescriptor1002C
+
+/* AI guess (low): Thunk_CallInitFlags - single thunk call with fixed flag arguments
+   AI name (med): Forwards constant arguments to Encode_DescriptorBits */
+
+void Wrap_EncodeDescriptor1002C(void)
+
+{
+  Encode_DescriptorBits(0x1002,0,2,2,0,1,1,0,1);
+  return;
+}
+
+
+
+// 00e84180  Wrap_EncodeDescriptor1002D
+
+/* AI guess (low): Wrap_Init00401dd0 - Tiny wrapper calling unnamed init helper
+   AI name (med): Forwards constant arguments to Encode_DescriptorBits */
+
+void Wrap_EncodeDescriptor1002D(void)
+
+{
+  Encode_DescriptorBits(0x1002,0,2,2,0,1,1,0,1);
+  return;
+}
+
+
+
+// 00e85690  Init_StoreFourHandlers01277bc0
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-/* AI guess (low): Init_RegisterFuncPtrs01277bc0 - Stores four function pointers into globals */
+/* AI guess (low): Init_RegisterFuncPtrs01277bc0 - Stores four function pointers into globals
+   AI name (med): Stores four function pointers into globals */
 
-void FUN_00e85690(void)
+void Init_StoreFourHandlers01277bc0(void)
 
 {
   _DAT_01277bc0 = 0x4ca2f0;
@@ -2351,12 +2356,13 @@ void Globals_InitDefaults(void)
 
 
 
-// 00e96d20  FUN_00e96d20
+// 00e96d20  Init_SetHandlerTable
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-/* AI guess (low): Init_SetHandlerTable - Stores four global function pointers and zeroes slots */
+/* AI guess (low): Init_SetHandlerTable - Stores four global function pointers and zeroes slots
+   AI name (med): Stores four global function pointers, zeroes slots */
 
-void FUN_00e96d20(void)
+void Init_SetHandlerTable(void)
 
 {
   _DAT_01942d60 = 0x7d0a20;
@@ -2372,12 +2378,13 @@ void FUN_00e96d20(void)
 
 
 
-// 00e96df0  FUN_00e96df0
+// 00e96df0  Init_SetStaticTablesA
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-/* AI guess (low): Globals_InitStaticTables - stores four static table pointers */
+/* AI guess (low): Globals_InitStaticTables - stores four static table pointers
+   AI name (med): Stores four static table pointers, zeroes slots */
 
-void FUN_00e96df0(void)
+void Init_SetStaticTablesA(void)
 
 {
   _DAT_01942da0 = 0x7875e0;
@@ -2393,12 +2400,13 @@ void FUN_00e96df0(void)
 
 
 
-// 00e96ec0  FUN_00e96ec0
+// 00e96ec0  Init_SetStaticTablesB
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-/* AI guess (low): Init_SetStaticTableDefaults - sets four static table pointers */
+/* AI guess (low): Init_SetStaticTableDefaults - sets four static table pointers
+   AI name (med): Sets four static table pointers, zeroes slots */
 
-void FUN_00e96ec0(void)
+void Init_SetStaticTablesB(void)
 
 {
   _DAT_01942de0 = 0x7cd1d0;
@@ -2414,13 +2422,14 @@ void FUN_00e96ec0(void)
 
 
 
-// 00e9b6a0  FUN_00e9b6a0
+// 00e9b6a0  Init_ConstructStaticVectorTable
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* AI guess (low): Init_StaticVectorTable - Initializes static vector table of 0x1ff entries, sets
-   exit hook */
+   exit hook
+   AI name (med): Constructs 0x1ff vector table, registers exit hook */
 
-void FUN_00e9b6a0(void)
+void Init_ConstructStaticVectorTable(void)
 
 {
   uint uVar1;
@@ -2992,8 +3001,8 @@ void hkPoweredChainData::ctor_dtor(void)
   
   local_4a = 1;
   local_50 = vftable;
-  FUN_00ad3210(local_3c);
-  FUN_00ad3210(&local_50);
+  Obj_SetCallbackVtable(local_3c);
+  Obj_SetCallbackVtable(&local_50);
   _DAT_01985f1c = "hkPoweredChainData";
   _DAT_01985f20 = ctor_dtor;
   _DAT_01985f24 = &LAB_00ab4d00;
@@ -3012,7 +3021,7 @@ void hkPointToPathConstraintData::ctor_dtor(void)
 {
   undefined4 local_ac;
   
-  FUN_00ad3210(local_ac);
+  Obj_SetCallbackVtable(local_ac);
   _DAT_01985f2c = "hkPointToPathConstraintData";
   _DAT_01985f30 = &LAB_00ab68c0;
   _DAT_01985f34 = &LAB_00ab6830;
@@ -3035,8 +3044,8 @@ void hkMalleableConstraintData::ctor_dtor(void)
   
   local_2a = 1;
   local_30 = vftable;
-  FUN_00ad3210(local_18);
-  FUN_00ad3210(&local_30);
+  Obj_SetCallbackVtable(local_18);
+  Obj_SetCallbackVtable(&local_30);
   _DAT_01985f3c = "hkMalleableConstraintData";
   _DAT_01985f40 = ctor_dtor;
   _DAT_01985f44 = &LAB_00ab8e40;
@@ -3059,9 +3068,9 @@ void hkGenericConstraintData::ctor_dtor(void)
   
   local_6a = 1;
   local_70 = vftable;
-  FUN_00ad3210(local_5c);
+  Obj_SetCallbackVtable(local_5c);
   Havok::hk_00ad3780(0);
-  FUN_00ad3210(&local_70);
+  Obj_SetCallbackVtable(&local_70);
   _DAT_01985f4c = "hkGenericConstraintData";
   _DAT_01985f50 = ctor_dtor;
   _DAT_01985f54 = &LAB_00abbd60;
@@ -3101,8 +3110,8 @@ void hkBreakableConstraintData::ctor_dtor(void)
   
   local_3a = 1;
   local_40 = vftable;
-  FUN_00ad3210(local_2c);
-  FUN_00ad3210(&local_40);
+  Obj_SetCallbackVtable(local_2c);
+  Obj_SetCallbackVtable(&local_40);
   _DAT_01985f6c = "hkBreakableConstraintData";
   _DAT_01985f70 = ctor_dtor;
   _DAT_01985f74 = &LAB_00abf260;
@@ -3125,8 +3134,8 @@ void hkBallSocketChainData::ctor_dtor(void)
   
   local_4a = 1;
   local_50 = vftable;
-  FUN_00ad3210(local_3c);
-  FUN_00ad3210(&local_50);
+  Obj_SetCallbackVtable(local_3c);
+  Obj_SetCallbackVtable(&local_50);
   _DAT_01985f7c = "hkBallSocketChainData";
   _DAT_01985f80 = ctor_dtor;
   _DAT_01985f84 = &LAB_00ac0110;

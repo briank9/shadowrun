@@ -1,0 +1,301 @@
+address	name	confidence	reason
+009b1520	Cleanup_ReleaseAudioPools	med	Releases pools and audio blocks, walks list at +0x100
+009b1d90	Dtor_ResetVtblAndCleanup	med	Resets vtables, calls three cleanup helpers
+009b23b0	Dtor_ReleaseChildArrayDelete	med	Releases child array, optional delete when flag bit set
+009b23e0	Net_ReadEntryArrayAndRegistry	med	Deserializes header, ids array, registry entries with validation
+009b2750	Registry_AddAndNotifyChildren	med	Registry add by id, then forwards to child list
+009b2800	Net_ReadCountedArray	med	Deserializes counted array, per-item virtual callback
+009b2990	Dtor_ReleaseBufferDeleteA	med	Releases buffer and base, optional delete by flag
+009b2ae0	Dtor_ResetVtblReleaseBufferA	med	Sets vtables, releases buffer and base, optional delete
+009b2b70	Factory_CreateAcObjectInsert	med	Allocates 0xAC object, initializes, inserts into hash bucket
+009b2be0	Dtor_ResetVtblReleaseBufferB	med	Same teardown as sibling destructor, sets vtables
+009b2ff0	Node_WalkParentsRecursive	med	Recursive walk up parent chain until flag stops it
+009b3040	Audio_CreateSoundInstance	med	Allocates event object and sound instance, processes it
+009b3110	Instance_IsGlobalSingleton	med	Compares this pointer with global singleton
+009b3120	Flags_GetMergedStateByte	med	Combines flag byte, float compare and sub-object byte
+009b3190	Event_PostCode66AndDispatch	med	Posts event 0x66, conditional re-post, then dispatches virtual
+009b3230	Event_PostCode67AndRamp	med	Posts event 0x67, conditional re-post, ramps float target
+009b3300	Event_PostCode68AndDispatch	med	Posts event 0x68, conditional re-post, dispatches helper
+009b3e40	Audio_SetNodeVolumeById	med	Finds node by id in list, adjusts volume helpers
+009b3ef0	List_FindNegativeVolumeOrPost	med	Finds first negative-volume entry, else posts message 2
+009b4520	Array_RemoveChildPair	med	Finds id pair, detaches child, calls virtual cleanup
+009b4570	Audio_SetNodeVolumeParamById	med	Finds node by id, sets volume param, posts update
+009b45c0	AkBus_UpdateVolumesAndChildren	med	Updates delay and weight volumes, notifies active children
+009b4740	Mgr_LoadByIdAndInit	med	Looks up by id, validates, inits, inserts into map
+009b4a00	Mgr_CreateAndInitById	med	Looks up by id, inserts into map, then initializes
+009b4c20	Children_ForEachVf30Active	med	Loops children calling virtual 0x30 when active
+009b4c70	Children_ForEachVf38Filtered	med	Loops children calling virtual 0x38 with filter flag
+009b4d60	Children_ForEachVf40Active	med	Loops children calling virtual 0x40 when active
+009b4d90	Children_ForEachVf44Active	med	Loops children calling virtual 0x44 when active
+009b4de0	Children_ForEachVf48Active	med	Loops children calling virtual 0x48 when active
+009b4e20	Children_ForEachVf4cActive	med	Loops children calling virtual 0x4C when active
+009b4e60	Children_ForEachVf50Active	med	Loops children calling virtual 0x50 when active
+009b4ea0	Children_ForEachVf70Active	med	Loops children calling virtual 0x70 when active
+009b5180	Table_SetOrPushFlagEntry	med	Finds key in table, sets flag byte or pushes new entry
+009b5330	Obj_InitStateDefaults	med	Inserts into hash bucket, sets default state fields
+009b5ad0	Dtor_ClearListAndFreeBuffer	med	Clears list, pools and global ref, frees owned buffer
+009b5b60	Audio_FindOrCreateNodeAndNotify	med	Finds or creates node by id, posts and sets volume
+009b5bf0	Callbacks_DispatchPendingByType	med	Walks pending callbacks under lock, dispatches by type
+009b5e60	State_ResetTwoAndDispatch	med	If state is 2, resets to 0 and dispatches callbacks
+009b5f40	Obj_InitVtblAndClearField	med	Runs global default init, sets vtable, clears field
+009b5f60	Dtor_SetVtblAndFreeIfFlag	med	Sets vtable, releases via helper, optional delete
+009b5fd0	Class_GetLinkedSourceRate	low	Returns float at +0x1C of linked object
+009b6200	Event_PostCode69AndSetRange	med	Posts event 0x69, conditional re-post, sets range value
+009b62c0	Event_PostCode64AndSetGain	med	Posts event 100 twice, sets gain from byte
+009b6330	Obj_ForwardToVtblA8And134	low	Calls two virtual methods with forwarded arguments
+009b6390	Obj_ReleaseOwnedBufferFreeOwned	med	Clears flag, calls virtual, frees owned buffer
+009b63f0	Cmd_SendCode20WithValue	med	If enabled, sets value and routes message 0x20
+009b6430	Cmd_SendCode0cByteField	med	If enabled, sets byte field and routes message 0x0C
+009b6480	Cmd_SendCode16FlagByte	med	If enabled, sets flag byte and routes message 0x16
+009b64d0	Cmd_SendCode0fByIndex	med	If enabled, dispatches by index and routes message 0x0F
+009b6520	Cmd_SendCode21Dispatch	med	If enabled, dispatches helper and routes message 0x21
+009b6560	Cmd_SendCode22Dispatch	med	If enabled, dispatches helper and routes message 0x22
+009b65a0	Cmd_SendCode0dField	med	If enabled, sets field under lock, routes 0x0D
+009b65e0	Cmd_SendCode0eSetField1c	med	If enabled, sets field 0x1C under lock, routes 0x0E
+009b6620	Cmd_SendCode23SetField20	med	If enabled, sets field 0x20 under lock, routes 0x23
+009b6660	Cmd_SendCode24SetDword	med	If enabled, sets dword field 0x24, routes 0x24
+009b66a0	Cmd_SendCode17Dispatch	med	If enabled, dispatches helper and routes message 0x17
+009b66e0	Cmd_SendCode0aSetField2c	med	If enabled, sets field 0x2C under lock, routes 0x0A
+009b6720	Cmd_SendCode0bSetField	med	If enabled, sets field under lock, routes 0x0B
+009b6760	Cmd_SendCode14SetField58	med	If enabled, sets field 0x58 under lock, routes 0x14
+009b67a0	Cmd_SendCode15SetField	med	If enabled, sets class field under lock, routes 0x15
+009b67e0	Cmd_SendCode25SetByte	med	If enabled, sets byte under lock, routes 0x25
+009b6830	Cmd_SendCode28FreeAndSetGlobal	med	Frees owned buffer, sets global field, routes message 0x28
+009b68f0	Cmd_SendCode27SetValue	med	If enabled, sets value under lock, routes 0x27
+009b6930	Obj_ResetThenInitBuffers	med	Virtual reset, then initializes buffers from table if present
+009b6b80	Node_GetRootIdAndValue	med	Walks parent chain to root, returns id and value fields
+009b6d70	Node_FindRecursiveWithFlags	med	Recursive parent-chain lookup honouring flag bits
+009b6de0	Node_FindContainingKeyUpwards	med	Walks parents, checks list membership for key
+009b6e30	Node_FindAncestorSlotWithField	med	Walks parents for node with nonzero field, returns slot
+009b7220	Obj_InitVtblZeroThreeFields	med	Runs base init, sets vtable, zeroes three fields
+009b7250	Dtor_DestroyMembersDelete	med	Destroys members, optional delete by flag bit
+009b73e0	Children_ForEachVf84Flagged	med	Calls virtual 0x84 on flagged entries and self
+009b74c0	Children_ForEachVf94NonZero	med	Calls virtual 0x94 on entries with nonzero float
+009b7540	Children_ForEachVf9cNonZero	med	Calls virtual 0x9C on entries with nonzero float
+009b7740	Obj_ReleaseThenSetFlag	med	Runs release helper, then sets flag bit 0 at +0x88
+009b7cc0	Ctor_InitObjectFieldsAndVtbl	med	Runs base ctor, sets vtable, zeroes object fields
+009b7d40	Node_VisitChainEnsureSubobject	med	Walks node chain, ensures subobject until flagged node
+009b7e20	Class_ProcessNodeChainAlloc	low	Walks node chain, allocates items; body truncated
+009b8160	Node_GetFlagByIdOrDefault	med	Finds id in list and returns flag byte, else default
+009b81e0	Vec_RemoveValueAndNotify	med	Removes dword value from vector, notifies virtual on success
+009b8590	Obj_UpdatePairOffsetA	med	Updates float pair on child, adjusts short delta via helper
+009b8650	Obj_UpdatePairOffsetB	med	Updates second float pair on child, adjusts short delta
+009b8720	Obj_SetPriorityWithDelta	med	Sets short field with delta helper, stores two ints on child
+009b92a0	Node_SetChannelsEnabled	med	Enables or disables child channel objects by flag
+009b9370	Mode_MapStateToValue	med	Maps mode code via helpers, returns success status
+009b9510	Obj_SetValueWithModeRamp	med	Sets value by mode 0/1/2 with optional ramp request
+009b9740	Obj_SetIntValueWithMode	med	Sets int value by mode 0/1/2 with clamp and ramp
+009b9930	State_ResolveAndSetCurrent	med	Looks up state by id, creates and sets current state
+009b9a40	State_ClearCurrentReleaseOld	med	Releases current state object, resets id to -1
+009b9a90	Dispatch_CheckFlagAndForwardVf70	med	Checks flag and current state, forwards through virtual 0x70
+009b9b40	Obj_SetFlag20AndNotify	med	Sets or clears flag bit 0x20, posts message, notifies virtuals
+009b9c70	Fx_ForwardBypassFromFlag	med	Forwards bypass call with flag bit 5 from +0x5C
+009b9c90	Obj_SetOwnerAndNotify	med	Swaps owner link in table, notifies virtuals
+009b9d00	Obj_ClearOwnerAndNotify	med	Removes owner key from table, clears it, notifies virtual
+009b9d90	Wrap_CallVf40	med	Forwards to virtual 0x40 only
+009b9da0	Obj_SetWordField58	med	Stores word argument into field at +0x58
+009b9db0	Flags_ToggleBit1	med	Flips bit 1 of flags byte at +0x5C
+009b9dd0	Flags_SetBit0	med	Sets or clears bit 0 of flags byte at +0x5C
+009ba2e0	Obj_EnsureLazyAllocExtra	med	Lazily allocates 0x24-byte helper object with vtable
+009ba620	Obj_SetFieldByIndex4	med	Stores value into one of four fields by index
+009ba690	Obj_GetFieldByIndex4	med	Returns one of four fields by index, else zero
+009ba770	Obj_SetFloatReturnChanged	med	Stores float at +8, returns change flags from compare
+009ba7c0	Obj_SetFloatAt10ReturnChanged	med	Stores float at +0x10, returns change flags from compare
+009bad10	Obj_ResetAndFreeBuffers	med	Frees buffers, clears lists, releases handles and sub-objects
+009baf10	Table_AddEntryWithNotify	med	Virtual pre-call, table find-or-append, virtual post-call
+009baf70	Obj_ApplyNewChildEntry	med	Validates id, adds table entry, sets id, notifies
+009bb000	Obj_BindEntryFromHashTable	med	Looks up hash entry, adds table entry, sets id
+009bb0e0	Array_RemoveEntryByValue	med	Finds value in array, releases child, erases it
+009bb340	Dtor_ResetBuffersAndFree	med	Runs buffer reset helper, optional delete by flag
+009bb380	Obj_SetField4c	med	Stores argument into field at +0x4C
+009bb410	Obj_SetField8cReturnOne	med	Stores argument into field at +0x8C, returns one
+009bb4a0	Obj_InitDefaultFieldsAndTable	med	Zeroes fields, copies nine default dwords, sets sentinels
+009bb600	List_FindKeyOrAllocNode	med	Searches list by key, allocates node when not found
+009bb640	List_AllocNodeForEach	med	Allocates node for each list entry
+009bb700	Dtor_DispatchListenersFreeBuffer	med	Dispatches listeners, frees owned buffer, resets vtable
+009bb760	Dtor_DispatchListenersDelete	med	Runs listener dispatch teardown, optional delete by flag
+009bb7e0	Pool_AllocPairTypeTwo	low	Forwards constant 2 to pool helper, returns one
+009bb840	Node_QueryFlagIfEnabled	med	If enabled field set, returns recursive flag lookup result
+009bb860	Wrap_CallNodeRootValue	med	Thin wrapper forwarding to root id/value lookup
+009bb9e0	State_SetThreeAndInit	med	Sets state field to 3, then runs init helper
+009bba00	State_ClearField0xa8	med	Clears state field at +0xA8, returns one
+009bba10	State_EnableAndInit	med	Sets state field to 1, then runs init helper
+009bba30	State_SetThreeAndInitB	med	Duplicate of sibling: sets state 3, runs init helper
+009bbb00	Stream_ReadNextSliceDescriptor	med	Reads next stream descriptor fields into output record
+009bbb80	Accessor_GetNestedField0c	low	Returns field at +0x0C of nested object
+009bbb90	Obj_QueryPropertyVf6c	med	Calls nested object virtual 0x6C, stores result
+009bbbb0	Wrap_CallInitReturnOne	med	Calls helper, returns one
+009bbbe0	Wrap_CallSetPair20	med	Forwards call to Obj_SetPair20 helper
+009bbc10	Getter_GetOrDefaultOne	med	Returns field from sub-object or default value one
+009bbc20	Snapshot_CopyAndCacheHandles	med	Copies twelve dwords, clears entries whose ids are flagged
+009bbc70	Audio_AttachPlayingEvent	med	Attaches playing event instance and sets slot references
+009bbe10	Audio_DispatchSlotCall	med	Picks matching slot by pointer, calls helper with params
+009bbe70	Audio_RemoveSlotEntryById	med	Matches slot id, removes matching entry from slot
+009bbf80	Audio_ForwardCallToSlotById	med	Matches slot id, forwards call to slot object
+009bbfd0	Obj_NotifyTargetIfSet	med	Notifies target virtual when target and key are set
+009bc180	Obj_UpdateRandomSumAndNotify	med	Locks, stores randomized sum, sets flag 4, notifies queue
+009bc350	Player_ResetVolumeAndStop	med	Locks, sets flag 2, resets volume sentinels, stops sub-players
+009bc850	Mix_ComputeVolumeDb	med	Multiplies color factors, writes two dB-style volume floats
+009bc920	Obj_ClearFlagAndNotify	med	Clears flag under lock, then notifies target virtual
+009bcca0	Playback_UpdateStateAndClamp	med	Locks, updates playback state, clamps values to plus or minus 100
+009bd0c0	Obj_DispatchMatchingEntries	med	Walks two entry lists, dispatches entries matching object id
+009bd4d0	Session_JoinOrAttachPlayer	med	Attaches player to session candidate, creates registry entry
+009bd6f0	Player_TryStartSequence	med	Locks, sets flag 1, starts voice or queues sequence
+009bd7f0	Player_StartVoiceSynchronized	med	Locks, increments counter, starts voice or runs virtual
+009bd8c0	Player_StopVoiceSynchronized	med	Decrements counter, stops voice or resets volume
+009bda70	Obj_UpdateStateAndCopy	med	Compacts list, runs virtual update, copies state fields
+009bdd90	Player_SetFlag8AndStart	med	Sets flag 8, starts sequence with mode 4
+009bde20	Obj_DestroyWithCritSection	med	Locked teardown: releases lists, children, events, refs
+009be130	Queue_ReinsertLocked	med	Under lock, reinserts or erases queued entry by flag
+009be270	Dtor_DestroyWithCritSectionDelete	med	Runs locked destroy helper, optional delete by flag
+009be2d0	Obj_ProcessPendingStates	med	Processes two pending state handles by helper result
+009be500	Ctor_CriticalSectionObjFromParams	med	Constructs critical-section object, copies params, sets vtables
+009be810	Voice_CreateInstanceLocked	med	Under lock, creates instance type 0x5011 with copied payload
+009bea50	Voice_CreateChildLocked	med	Under lock, creates child instance in mode 3 and links it
+009bec10	Sound_ResetAndReleaseLocked	med	Locks, resets state, releases resource, runs release helper
+009bec80	Voice_CreateAndStartFromHash	med	Sets vtables, locks, looks up hash, creates and starts instance
+009bf220	Dtor_VoiceCreateAndStartDelete	med	Runs voice create-and-start teardown, optional delete by flag
+009bf290	Sound_SetStateTwoAndValue	med	Stores value at +0x48 and sets state to 2
+009bf2b0	Timer_SetOffsetAndDerivedRate	med	Stores offset, updates counters, computes derived rate float
+009bf300	Flag_IsField4Zero	med	Returns true when field at +4 is zero
+009bf3a0	Obj_SetField64	med	Stores argument into field at +0x64
+009bf3b0	Obj_SetField68	med	Stores argument into field at +0x68
+009bf3c0	Obj_SetByteField21	med	Stores byte argument into field at +0x21
+009bf7b0	Stream_AdvanceCursorWrap	med	Cyclic cursor advance with flag-dependent wrap or random pick
+009bf830	Cursor_AdvanceEntryCopy	med	Advances index, copies 0x10-byte entry, derives timing values
+009bf940	Cursor_EvaluateAndSetTriple	med	Interpolates three values per item, sets config triples
+009bfa20	Obj_InitBaseVtblZero	med	Sets base vtable and zeroes base fields
+009bfbf0	Obj_ResetFieldsDefault	med	Resets several state fields to default values
+009c0060	Entries_ForEachVf40Active	med	Calls virtual 0x40 on active entries
+009c00c0	Entries_ForEachVf30Active	med	Calls virtual 0x30 with argument on active entries
+009c0100	Table_FindActiveEntry	med	Scans entry table for node with nonzero flag
+009c0220	Obj_SetBoundAndRefresh	med	Replaces bound value, releases old, refreshes entries
+009c02a0	Entries_ForEachVf34Evaluated	med	Evaluates curve, calls virtual 0x34 on active entries
+009c0660	Entries_NotifyType0Args	med	Builds three-argument record type 0, notifies entries
+009c06a0	Entries_NotifyType1Args	med	Builds three-argument record type 1, notifies entries
+009c06e0	Entries_NotifyType2Args	med	Builds three-argument record type 2, notifies entries
+009c0720	Entries_NotifyType3Args	med	Builds three-argument record type 3, notifies entries
+009c0830	Registry_RemoveByIdLocked	med	Enters critical section, removes registry id, leaves
+009c09d0	Param_ApplyCurveModeSwitch	med	Switch on mode, applies curve value via notify helpers
+009c0c20	Obj_TryAttachTargetEntry	med	Validates target object and attaches it on match
+009c0e10	Sound_ApplyRtpcByFlags	med	Applies RTPC values selected by flag mask via lookups
+009c0f60	Obj_SetActiveSlotsAndAttach	med	Clears old slots, sets active set, attaches entries
+009c0fd0	Entries_FindByIdAndAttach	med	Finds entry by id, attaches target when found
+009c1020	Entries_FindOrInsertAndAssign	med	Finds or inserts entry, attaches, assigns array, notifies
+009c10c0	Stream_ParseBlobRecord	med	Parses packed stream records into id, curve and array fields
+009c1470	Obj_InitWithVtableFields	med	Sets vtable and stores three init fields
+009c14e0	Curve_EvaluateClamped	med	Evaluates curve value with range clamping and NaN guard
+009c1590	Getter_FieldOrMinusOne	med	Returns field of pointed object, or -1 when null
+009c15a0	Getter_TotalDelayOrZero	med	Returns total audio delay if pointer set, else zero
+009c15c0	Getter_TotalWeightOrZero	med	Returns total node weight if pointer set, else zero
+009c15e0	Getter_IsInstanceIfSet	med	Returns instance-check result when handle set, else zero
+009c15f0	Ref_GetOrDefaultSentinel	med	Returns sentinel defaults when null, else calls virtual 0xF4
+009c1630	Getter_HasValidIndexIfSet	med	Returns valid-index check result if pointer set, else zero
+009c1650	Entries_DispatchWithParam	med	Iterates list entries dispatching with parameter when nonzero
+009c16d0	Global_DispatchMatchingId	med	Walks global list, dispatches entries matching the id
+009c1880	Ctor_SetVtblZeroThreeFields	med	Runs base constructor, sets vtable, zeroes three fields
+009c1ae0	Dtor_DestroyPackfileWriterDelete	med	Sets vtable, runs writer destroy helper, optional delete
+009c1b30	Stream_ReadHeaderAndDispatch	med	Reads three header dwords and a byte, dispatches virtuals
+009c1c00	Event_EmitRecordVf1c	med	Builds event record with random offset, posts to global listener
+009c1c70	Event_EmitRecordVf20	med	Builds event record with random offset, posts via virtual 0x20
+009c1cd0	Obj_ForwardToHandleVf1c	med	Resolves handle, builds record, calls virtual 0x1C
+009c1e50	Ctor_InitBaseWithFlags	med	Runs base init, sets vtable, sets flag bits
+009c1e90	Factory_CreateObj34	med	Allocates 0x34-byte object, sets vtable and flags, inserts
+009c1ef0	Audio_BuildAndPostEventParams	med	Builds parameter block and posts event, queues command 0x3EC
+009c24e0	Net_QueryAndRemoveMatching	med	Queries handle with code 3, removes matching 0x5011 entry
+009c2600	Factory_CreateObj2c	med	Allocates 0x2C-byte object, sets vtable, inserts into hash
+009c2750	Factory_CreateObj2cSentinel	med	Allocates 0x2C-byte object with sentinel id, inserts
+009c28b0	Factory_CreateObj28	med	Allocates 0x28-byte object, sets vtable, inserts into hash
+009c2b20	Factory_CreateObj30	med	Allocates 0x30-byte object, sets vtable, inserts into hash
+009c2cb0	Dtor_ResetVtblAndDelete	med	Resets vtable, runs writer destructor, optional delete
+009c2e30	Rand_CallVf9cWithJitter	med	Adds random jitter to value, calls virtual 0x9C
+009c2eb0	Rand_CallVfA0WithOffset	med	Adds random offset, calls virtual 0xA0
+009c2f80	Rand_CallVfA0WithOffsetB	med	Duplicate of sibling: random offset, calls virtual 0xA0
+009c30e0	Factory_CreateObj50Checked	med	Allocates 0x50-byte object, initializes, validates via helper
+009c3230	Obj_SetChildFlagVfCc	med	Looks up handle, sets child flag via virtual 0xCC
+009c3420	Rand_CallVf94WithJitter	med	Adds random jitter to value, calls virtual 0x94
+009c34a0	Rand_CallVf98WithOffset	med	Adds random offset, calls virtual 0x98
+009c3860	Rand_CallVf84WithJitter	med	Two random offsets, calls virtual 0x84 with five args
+009c3bf0	Factory_CreateObj50Init	med	Allocates 0x50-byte object, initializes, validates via helper
+009c3d80	Rand_CallVf8cWithJitter	med	Random jitter into value, sends virtual 0x8C with zero
+009c3e00	Rand_CallVf8cWithJitterB	med	Random jitter with parameter, calls virtual 0x8C
+009c3e80	Rand_CallVf90WithOffset	med	Adds random offset, calls virtual 0x90
+009c3f50	Rand_CallVf90WithOffsetB	med	Duplicate of sibling: random offset, calls virtual 0x90
+009c4160	Factory_CreateObj40	med	Allocates 0x40-byte object, initializes, validates via helper
+009c41f0	Rand_CallVfA4WithOffset	med	Adds random offset, calls virtual 0xA4 with zero
+009c4260	Rand_CallVfA4WithOffsetB	med	Random offset with parameter, calls virtual 0xA4
+009c42d0	Rand_CallVfA8WithOffset	med	Adds random offset, calls virtual 0xA8 with zero
+009c44b0	Rand_CallVfACWithOffset	med	Adds random offset, calls virtual 0xAC
+009c4570	Factory_CreateObj48	med	Allocates 0x48-byte object, sets vtable and flag, inserts
+009c4ac0	Ctor_InitVtblDefaultFieldsB	med	Runs base init, sets vtables, sets default field values
+009c4e70	Dtor_ResetVtblDestroyAkRes	med	Resets vtables, zeroes field, destroys Ak resources
+009c4e90	Dtor_ResetVtblDestroyAkResDelete	med	Resets vtables, destroys Ak resources, optional delete
+009c4ed0	Registry_BroadcastToSubscribers	med	Iterates subscribers, looks up handle, notifies each matching one
+009c4fd0	Bitmap_TestBit	med	Tests one bit in bitmap indexed by halfword argument
+009c5290	Obj_InitFromHalfwordId	med	Sets vtable and derived fields from halfword argument
+009c5810	Obj_InitVtblZeroThree	med	Sets vtable and zeroes three fields
+009c5e00	Packfile_ValidateHeader	med	Validates section type, sizes and table entries, returns error code
+009c5ec0	Ctor_InitVtblBaseZeroThree	med	Runs base init, zeroes three fields, sets vtables
+009c5f00	Dtor_ResetVtblReleaseBuffer	med	Sets vtables, releases buffer and base
+009c5f60	Dtor_SetVtblOnly	med	Sets vtable pointer only
+009c5f70	Cleanup_RemoveListAndPoolNodes	med	Removes list entries by id and pool nodes by value
+009c5f90	Cleanup_RemoveNodesThenDispatchMode	med	Removes list and pool entries, then dispatches on mode
+009c6070	Ctor_SetVtblAfterBase	med	Runs base helper, then sets writer vtable
+009c6140	Ctor_SetVtblsAndDefaults	med	Sets vtables, zeroes fields, stores flags and parameters
+009c64f0	Obj_ReleaseHandleAtOffset8	med	Releases handle at +8 via helper, clears it
+009c6520	Obj_InitWithHandle	med	Zeroes fields and stores handle parameter
+009c6610	Locked_SetField8	med	Stores value at +8 under critical section
+009c6720	Locked_SetByteFieldE	med	Stores byte at +0xE under critical section
+009c6750	Locked_SetHalfRadDeltaAt10	med	Under lock, stores half of converted delta at +0x10
+009c6790	Locked_SetHalfRadDeltaAt14	med	Under lock, stores half of converted delta at +0x14
+009c6890	Locked_SetField28	med	Stores value at +0x28 under critical section
+009c6980	Locked_SetModeResetDefaults	med	Under lock, on change to zero resets volume-related fields
+009c6a70	Audio_ForwardParamsToSound	med	Forwards stored fields to sound engine call
+009c6aa0	Arrays_BroadcastValueField	med	Stores value field into last entry of each array
+009c6ae0	Struct_CopyFromBlock30	med	Copies thirty dwords from source block, stores self pointer
+009c6f00	Hash_InsertAndZeroFields	med	Inserts into hash bucket, zeroes three fields
+009c6fc0	Ctor_DerivedDefaults	med	Runs base constructor, sets derived vtable and defaults
+009c7000	Dispatch_MessageTypeSwitch	med	Switch on message type, forwards to handle virtuals
+009c7ba0	Ctor_ZeroFieldsAndRecord	med	Sets vtable, zeroes fields, resets record helper
+009c7e90	Ctor_ZeroRecordVtbl	med	Sets vtable, zeroes two fields, resets record helper
+009c7eb0	Global_CallVf8	med	Calls virtual 0x8 on global object
+009c7f50	Wrap_ForwardIfGlobalSet	med	Forwards to helper when global flag is set
+009c7ff0	Getter_ActiveCueValue	med	Returns global field 0xB0 unless state is 2
+009c80c0	Global_QueryFlagsVf4	med	Queries global object via virtual 0x4
+009c8a40	Dtor_ResetVtblAndDeleteB	med	Resets vtable pointers, optional delete by flag
+009c8a70	Obj_InitDefaultsWithVtable	med	Sets vtables and zeroes state fields
+009c8ab0	Dtor_CleanupVtableAndDelete	med	Resets vtable chain, cleanup helper, optional delete
+009c8d70	Audio_GetOrCreateSingleton	med	Lazily creates shared timed object, replacing previous one
+009c8e40	Audio_CollectVoiceStates	med	Walks voice list, fills state records with volume and flags
+009c8fb0	Handles_ForEachMatchingNotify	med	Iterates registry entries matching id, notifies each
+009c9030	Handles_ForEachMatchingIdApply	med	Iterates handle lists, applies power helper on matching id
+009c9130	Handles_ForEachMatchingIdApplyB	med	Duplicate of sibling: applies helper on matching id
+009c91b0	Handles_ForEachMatchingIdNotify	med	Iterates handle lists, notifies entries matching id
+009c9230	Handles_NotifyMatchingOwner	med	Walks list, notifies entries whose owner matches
+009c92a0	Handles_ForEachCallRange	med	Calls helper for each pointer in range
+009c9400	Scene_FindOwnerOfTarget	med	Finds parent entry holding matching sub-object, returns status
+009c9480	Factory_CreateVoiceObj500	med	Allocates 500-byte voice object, starts or kills it, cleans up on fail
+009c98d0	Array_FlushPendingLists	med	Destroys all pending list nodes and resets list end
+009c9b60	Req_PostRecordCodeFromFlag	med	Builds request record, copies node, returns status code
+009c9bc0	Lookup_ProbeRecordCode2	med	Builds record with code 2, probes pool, returns status
+009c9c00	Req_PostRecordCode5	med	Builds request record with code 5, returns status
+009c9c50	Audio_PostRecordCode3	med	Builds request record with code 3, returns status
+009c9ca0	Audio_PostRecordCode4	med	Builds request record with code 4, returns status
+009c9df0	Pool_FreeEntriesStateTwo	med	Unlinks and frees list entries whose state is two
+009ca2c0	Registry_FindAndActivate	med	Finds registry entry by id, creates object, activates source
+009ca4a0	Media_LoadAndInit	med	Multi-step media load with status codes and cleanup
+009ca5f0	Obj_ResolveAndDispatchNode	med	Resolves node, moves it to active list, dispatches init
+009ca8c0	Scene_ProcessListAndDraw	low	Loops scene list with bounds and draw helpers; body truncated
+009cadf0	Net_DispatchResultCode	med	Switch on result code, dispatches virtual, decrements counter
+009caf50	Audio_UpdateAndFinish	med	Prunes expired entries, runs update virtuals, finishes pass
+009cb300	Vec12_ReserveNextSlot	med	Reserves vector slot of twelve bytes, returns its address
+009cb4f0	Table_InsertOrUpdatePair12	med	Updates existing key entry or allocates new pair entry
+009cb670	Table_LookupAndInsertStatus	med	Computes key, searches table, inserts pair, returns status
+009cb8c0	Table_InitMatrixSlots	med	Loops 0x78-byte slots, multiplies matrices, initializes each
+009cb9c0	Table_SetEntryPlanes	med	Stores six-float entry, orthonormalizes and derives plane values
+009cbc70	Xform_TransformPointByMatrix8	med	Transforms point relative to one of eight 3x4 matrices
+009cbe10	Wrap_ForwardLerpClamped	med	Forwards fields to clamped lerp helper
+009cbf50	Audio_ComputeNearestDistance	med	Searches nearest distance with sentinel constants and angle checks
+009cc770	Obj_ReleaseSlotHandles	med	Frees six slot handle groups and one owned object, resets counters
+009cc940	Obj_CombineSlotResults	med	Loops six slots combining helper results into one status
+009ccaf0	Obj_ProcessSequenceSlots	med	Processes slot sequence via helpers, or combines when not in state 3

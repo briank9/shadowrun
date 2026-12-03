@@ -2226,7 +2226,7 @@ void Unwind_00e2cf90(void)
 void Unwind_00e2cfc0(void)
 
 {
-  FUN_00489250();
+  RefTable_ReleaseThis();
   return;
 }
 
@@ -3046,7 +3046,7 @@ void Unwind_00e2d970(void)
 void Unwind_00e2d9a0(void)
 
 {
-  FUN_00489250();
+  RefTable_ReleaseThis();
   return;
 }
 
@@ -3879,7 +3879,7 @@ void Unwind_00e2e0f0(void)
 void Unwind_00e2e0f8(void)
 
 {
-  FUN_00489250();
+  RefTable_ReleaseThis();
   return;
 }
 
@@ -3890,7 +3890,7 @@ void Unwind_00e2e0f8(void)
 void Unwind_00e2e100(void)
 
 {
-  FUN_00489250();
+  RefTable_ReleaseThis();
   return;
 }
 
@@ -3912,7 +3912,7 @@ void Unwind_00e2e108(void)
 void Unwind_00e2e110(void)
 
 {
-  FUN_00489250();
+  RefTable_ReleaseThis();
   return;
 }
 
@@ -4121,7 +4121,7 @@ void Unwind_00e2e330(void)
 void Unwind_00e2e360(void)
 
 {
-  FUN_00476b50();
+  Obj_FreeBuffer0x08();
   return;
 }
 
@@ -5049,7 +5049,7 @@ void Unwind_00e2e90e(void)
 void Unwind_00e2e916(void)
 
 {
-  FUN_00489250();
+  RefTable_ReleaseThis();
   return;
 }
 
@@ -5060,7 +5060,7 @@ void Unwind_00e2e916(void)
 void Unwind_00e2e91e(void)
 
 {
-  FUN_00489250();
+  RefTable_ReleaseThis();
   return;
 }
 
@@ -5082,7 +5082,7 @@ void Unwind_00e2e950(void)
 void Unwind_00e2e958(void)
 
 {
-  FUN_00489250();
+  RefTable_ReleaseThis();
   return;
 }
 
@@ -5093,7 +5093,7 @@ void Unwind_00e2e958(void)
 void Unwind_00e2e960(void)
 
 {
-  FUN_00489250();
+  RefTable_ReleaseThis();
   return;
 }
 

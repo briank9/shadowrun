@@ -1218,12 +1218,12 @@ float10 hkStorageSampledHeightFieldShape::vf0A(int param_1,int param_2)
 
 
 
-// 00a57c90  FUN_00a57c90
+// 00a57c90  Heightfield_SampleGradient
 
 /* AI guess (low): Heightfield_SampleGradient - samples height grid and computes gradient per entry
-    */
+   AI name (med): samples height grid and computes gradient per entry */
 
-void FUN_00a57c90(int param_1,undefined4 *param_2,int param_3)
+void Heightfield_SampleGradient(int param_1,undefined4 *param_2,int param_3)
 
 {
   float fVar1;
@@ -1980,11 +1980,12 @@ void Vec_PushBackU16(undefined2 *param_1)
 
 
 
-// 00a590b0  FUN_00a590b0
+// 00a590b0  Buf_AppendByte
 
-/* AI guess (low): Wrap_00a4dc60E - Calls FUN_00a4dc60 only */
+/* AI guess (low): Wrap_00a4dc60E - Calls FUN_00a4dc60 only
+   AI name (med): appends byte to buffer, grows when full */
 
-void FUN_00a590b0(undefined1 *param_1)
+void Buf_AppendByte(undefined1 *param_1)
 
 {
   int *in_ECX;
@@ -1999,11 +2000,12 @@ void FUN_00a590b0(undefined1 *param_1)
 
 
 
-// 00a590f0  FUN_00a590f0
+// 00a590f0  Vec_PushBackDwordB
 
-/* AI guess (low): Vec_PushBackDwordB - appends dword to vector, grows when full */
+/* AI guess (low): Vec_PushBackDwordB - appends dword to vector, grows when full
+   AI name (med): appends dword to vector, grows when full */
 
-void FUN_00a590f0(undefined4 *param_1)
+void Vec_PushBackDwordB(undefined4 *param_1)
 
 {
   int *in_ECX;
@@ -3515,11 +3517,12 @@ void hkSimpleMeshShape::vf01(int *param_1)
 
 
 
-// 00a5b640  FUN_00a5b640
+// 00a5b640  Obj_FreeTlsBuffer16
 
-/* AI guess (low): Obj_FreeTlsBuffer16 - TLS lookup then frees buffer when index valid */
+/* AI guess (low): Obj_FreeTlsBuffer16 - TLS lookup then frees buffer when index valid
+   AI name (med): reads TLS buffer and frees block when index valid */
 
-void FUN_00a5b640(void)
+void Obj_FreeTlsBuffer16(void)
 
 {
   int iVar1;
@@ -3634,11 +3637,12 @@ void hkMoppModifier::vf00(byte param_1)
 
 
 
-// 00a5b860  FUN_00a5b860
+// 00a5b860  Table_MergeBitFlags
 
-/* AI guess (low): Table_MergeBitFlags - merges bit values from table entries into flags */
+/* AI guess (low): Table_MergeBitFlags - merges bit values from table entries into flags
+   AI name (med): merges bit values from table entries into flags */
 
-void FUN_00a5b860(int param_1)
+void Table_MergeBitFlags(int param_1)
 
 {
   uint *puVar1;
@@ -3812,11 +3816,12 @@ void hkMoppModifier::ctor_dtor(void)
 
 
 
-// 00a5bbd0  FUN_00a5bbd0
+// 00a5bbd0  Array_NextSlot
 
-/* AI guess (low): Array_NextSlot - returns next slot, grows when full */
+/* AI guess (low): Array_NextSlot - returns next slot, grows when full
+   AI name (med): returns next slot, grows when full */
 
-int FUN_00a5bbd0(void)
+int Array_NextSlot(void)
 
 {
   int iVar1;
@@ -4699,12 +4704,13 @@ void hkPackedConvexVerticesShape::vf01(int *param_1)
 
 
 
-// 00a5d940  FUN_00a5d940
+// 00a5d940  Mesh_ComputeBoundsAndCopyVerts
 
 /* AI guess (low): Math_CopyTransformedVerts - Transform and copy vertex data via TLS buffer;
-   truncated */
+   truncated
+   AI name (med): computes bounding box then copies transformed vertex data */
 
-void FUN_00a5d940(int param_1,int param_2,uint param_3)
+void Mesh_ComputeBoundsAndCopyVerts(int param_1,int param_2,uint param_3)
 
 {
   undefined4 *puVar1;
@@ -5887,11 +5893,12 @@ void hkMultiRayShape::vf06(float *param_1,undefined4 param_2,float *param_3)
 
 
 
-// 00a5fe80  FUN_00a5fe80
+// 00a5fe80  Arena_FreeIndexed
 
-/* AI guess (low): Arena_FreeIndexed - TLS arena free with index shifted by five */
+/* AI guess (low): Arena_FreeIndexed - TLS arena free with index shifted by five
+   AI name (med): TLS arena free with index shifted by five */
 
-void FUN_00a5fe80(void)
+void Arena_FreeIndexed(void)
 
 {
   int iVar1;
@@ -5946,11 +5953,12 @@ void hkBaseObject::ctor_dtor(void)
 
 
 
-// 00a5ff60  FUN_00a5ff60
+// 00a5ff60  Buffer_FreeTlsBlock
 
-/* AI guess (low): Buffer_FreeTlsBlock - Frees TLS-backed buffer when index valid */
+/* AI guess (low): Buffer_FreeTlsBlock - Frees TLS-backed buffer when index valid
+   AI name (med): frees TLS-backed buffer when index valid, duplicate variant */
 
-void FUN_00a5ff60(void)
+void Buffer_FreeTlsBlock(void)
 
 {
   int iVar1;
@@ -7507,7 +7515,9 @@ void MeshShape::vf06(undefined4 param_1,float param_2,float *param_3)
 
 // 00a622f0  FUN_00a622f0
 
-/* AI guess (low): Unk_ApplyFlagUpdate - Calls two helpers with flag */
+/* AI guess (low): Unk_ApplyFlagUpdate - Calls two helpers with flag
+   AI guess (low): Mesh_BuildNeighborIndexTable - computes index offsets, fills table via neighbor
+   helper */
 
 void FUN_00a622f0(undefined4 param_1,undefined1 param_2)
 
@@ -8311,11 +8321,12 @@ void Class_FreeTlsBuffer(void)
 
 
 
-// 00a633a0  FUN_00a633a0
+// 00a633a0  Pool_FreeIndexedBlock16
 
-/* AI guess (low): Dtor_FreeIndexedBuffer - frees indexed buffer via helper when index valid */
+/* AI guess (low): Dtor_FreeIndexedBuffer - frees indexed buffer via helper when index valid
+   AI name (med): frees indexed 16-byte block via TLS pool when index valid */
 
-void FUN_00a633a0(void)
+void Pool_FreeIndexedBlock16(void)
 
 {
   int iVar1;
@@ -8446,11 +8457,12 @@ void Bitset_ClearMutualFlags(uint param_1,uint param_2)
 
 
 
-// 00a635d0  FUN_00a635d0
+// 00a635d0  Havok_ConstructShapeFilter
 
-/* AI guess (low): Collision_ConstructFilter - constructs filter and returns local */
+/* AI guess (low): Collision_ConstructFilter - constructs filter and returns local
+   AI name (med): constructs collision shape filter, returns local */
 
-undefined4 FUN_00a635d0(void)
+undefined4 Havok_ConstructShapeFilter(void)
 
 {
   undefined4 local_110;
@@ -9415,11 +9427,12 @@ void Tls_GetFloatAndCompute(undefined4 *param_1,int param_2,float *param_3)
 
 
 
-// 00a64800  FUN_00a64800
+// 00a64800  Obj_InitFromParamBlock
 
-/* AI guess (low): Obj_InitFromParamBlock - Copies parameter block and bumps refcounts */
+/* AI guess (low): Obj_InitFromParamBlock - Copies parameter block and bumps refcounts
+   AI name (med): copies parameter block and bumps refcounts */
 
-void FUN_00a64800(undefined4 *param_1,int param_2,undefined4 *param_3)
+void Obj_InitFromParamBlock(undefined4 *param_1,int param_2,undefined4 *param_3)
 
 {
   short *psVar1;
@@ -9802,11 +9815,12 @@ void Buffer_FreeIfAllocated(void)
 
 
 
-// 00a65360  FUN_00a65360
+// 00a65360  Array_FreeStride0x70
 
-/* AI guess (low): Array_FreeStride0x70 - frees 0x70-stride array when allocated */
+/* AI guess (low): Array_FreeStride0x70 - frees 0x70-stride array when allocated
+   AI name (med): frees 0x70-stride array when allocated */
 
-void FUN_00a65360(void)
+void Array_FreeStride0x70(void)
 
 {
   uint uVar1;
@@ -9930,11 +9944,12 @@ void hkCylinderShape::vf01(int *param_1)
 
 
 
-// 00a65610  FUN_00a65610
+// 00a65610  Util_FindFirstRoundedStep
 
-/* AI guess (low): Util_FindFirstRoundedStep - steps from 0 by 0.01 until rounded value nonzero */
+/* AI guess (low): Util_FindFirstRoundedStep - steps from 0 by 0.01 until rounded value nonzero
+   AI name (med): steps from zero by 0.01 until rounded value nonzero */
 
-float10 FUN_00a65610(void)
+float10 Util_FindFirstRoundedStep(void)
 
 {
   float local_8;
@@ -10760,12 +10775,13 @@ void Vec3_ComputePerpendicular(float *param_1,undefined4 *param_2)
 
 
 
-// 00a67340  FUN_00a67340
+// 00a67340  Math_OctantToVec
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-/* AI guess (low): Math_PolarToVec - builds vector from angle values with sqrt */
+/* AI guess (low): Math_PolarToVec - builds vector from angle values with sqrt
+   AI name (med): builds vector from octant bits and angle values with sqrt */
 
-void FUN_00a67340(byte param_1,float *param_2)
+void Math_OctantToVec(byte param_1,float *param_2)
 
 {
   float fVar1;
@@ -15226,11 +15242,12 @@ void Sort_QuickPartition0x60(int param_1,int param_2,int param_3,undefined4 para
 
 
 
-// 00a6d830  FUN_00a6d830
+// 00a6d830  Havok_RegisterAllAgents
 
-/* AI guess (low): Init_RunAllSubsystemSetup - Calls long sequence of subsystem setup helpers */
+/* AI guess (low): Init_RunAllSubsystemSetup - Calls long sequence of subsystem setup helpers
+   AI name (med): calls long sequence of collision agent registration helpers */
 
-void FUN_00a6d830(uint param_1)
+void Havok_RegisterAllAgents(uint param_1)
 
 {
   uint extraout_ECX;
@@ -15241,8 +15258,8 @@ void FUN_00a6d830(uint param_1)
   Physics_RegisterFlipCollectors(param_1);
   Havok_InitFlipCollectors(param_1);
   Obj_SetFlag1ce2(uVar1 & 0xffffff00);
-  FUN_00a8db10(param_1);
-  FUN_00a8aac0(param_1);
+  Havok_RegisterFlipAgentsC(param_1);
+  Havok_RegisterFlipAgentsB(param_1);
   Collision_RegisterAgentCollectors(param_1);
   Havok_RegisterAgentCallbacks(param_1);
   Dispatch_RegisterDefaultCallbacks(param_1);
@@ -15251,26 +15268,26 @@ void FUN_00a6d830(uint param_1)
   Havok_RegisterSymmetricAgents(param_1);
   Obj_SetFlag1ce2(1);
   Havok_RegisterAgentFunctions(param_1);
-  FUN_00a88200(param_1);
-  FUN_00a878a0(param_1);
+  Collision_RegisterAgentTable(param_1);
+  Havok_RegisterFlipAgentsA(param_1);
   Havok_RegisterShapeAgents(param_1);
-  FUN_00a73450(param_1);
+  Havok_RegisterSymmetricFlipAgents(param_1);
   Havok_RegisterHeightFieldAgents(param_1);
-  FUN_00af4f30(param_1);
+  Havok_RegisterListCallbacks(param_1);
   Havok_RegisterCollisionCallbacks(param_1);
-  FUN_00af4bb0(param_1,1,1);
+  Havok_RegisterSlotCallbacks(param_1,1,1);
   Havok_RegisterDispatchTable(param_1);
-  FUN_00af33c0(param_1);
+  Havok_RegisterBoxContactCallbacks(param_1);
   Havok_RegisterCallbacks(param_1);
   Havok_RegisterCollectorCallbacks(param_1);
   Havok_RegisterAgentCollectors(param_1);
   Havok_RegisterCollisionAgents(param_1);
-  FUN_00af4bb0(param_1,5,3);
-  FUN_00af4bb0(param_1,3,5);
+  Havok_RegisterSlotCallbacks(param_1,5,3);
+  Havok_RegisterSlotCallbacks(param_1,3,5);
   Havok_RegisterAgentCollectors(param_1);
   Havok_RegisterCollisionCallbacks(param_1);
   Havok_RegisterAgentFlipCollectors(param_1);
-  FUN_00af2e40(param_1);
+  Havok_RegisterContactCallbacks(param_1);
   Havok_RegisterCollectorTable(param_1);
   Havok_RegisterSymmetricAgents(param_1);
   Havok_RegisterFlipAgents(param_1);
@@ -17135,12 +17152,13 @@ void _anon_26F867D7::RotateNormalHitCollector::vf00(int param_1,float *param_2)
 
 
 
-// 00a709c0  FUN_00a709c0
+// 00a709c0  Mesh_GatherNeighborTriangles
 
 /* AI guess (low): Mesh_GatherNeighborTriangles - gathers neighbor triangle vertices for three
-   indices */
+   indices
+   AI name (med): gathers neighbor triangle vertices for three indices */
 
-int FUN_00a709c0(int param_1,int param_2,int param_3,undefined4 *param_4)
+int Mesh_GatherNeighborTriangles(int param_1,int param_2,int param_3,undefined4 *param_4)
 
 {
   undefined4 *puVar1;
@@ -17334,12 +17352,12 @@ int Math_AngleToBucket32(undefined4 param_1)
 
 
 
-// 00a70e70  FUN_00a70e70
+// 00a70e70  Collide_UpdateFiveBitMask
 
 /* AI guess (low): Collide_UpdateFiveBitMask - Loops children, packs five-bit state into 16-bit mask
-    */
+   AI name (med): loops children, packs five-bit state into 16-bit mask */
 
-void FUN_00a70e70(int *param_1,int param_2,int param_3,int param_4,ushort *param_5)
+void Collide_UpdateFiveBitMask(int *param_1,int param_2,int param_3,int param_4,ushort *param_5)
 
 {
   undefined1 *puVar1;
@@ -17389,8 +17407,8 @@ void FUN_00a70e70(int *param_1,int param_2,int param_3,int param_4,ushort *param
       iVar5 = (**(code **)(*piVar4 + 0x14))(iVar5,auStack_218);
       puVar1 = local_420;
       if ((*(int *)(iVar5 + 0xc) == 5) &&
-         (iVar5 = FUN_00a709c0(uStack_4ac,iVar5 + 0x20,param_4,&local_488), puVar1 = local_420,
-         iVar5 == 4)) {
+         (iVar5 = Mesh_GatherNeighborTriangles(uStack_4ac,iVar5 + 0x20,param_4,&local_488),
+         puVar1 = local_420, iVar5 == 4)) {
         iVar5 = Math_AngleToBucket32(&local_488);
         bVar6 = (char)param_4 * '\x05';
         *param_5 = ~(ushort)(0x1f << (bVar6 & 0x1f)) & *param_5 | (ushort)(iVar5 << (bVar6 & 0x1f));
@@ -17410,7 +17428,8 @@ void FUN_00a70e70(int *param_1,int param_2,int param_3,int param_4,ushort *param
 // 00a71070  FUN_00a71070
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-/* AI guess (low): Ui_LookupCachedValue - Calls two virtuals, builds key, returns cached value */
+/* AI guess (low): Ui_LookupCachedValue - Calls two virtuals, builds key, returns cached value
+   AI guess (low): Collide_ComputeSixteenBitMask - segment test then three five-bit mask updates */
 
 uint FUN_00a71070(undefined4 param_1,int *param_2)
 
@@ -17434,7 +17453,7 @@ uint FUN_00a71070(undefined4 param_1,int *param_2)
   auStack_21c[0] = 0;
   iVar4 = 0;
   do {
-    FUN_00a70e70(param_2,iVar2,param_1,iVar4,auStack_21c);
+    Collide_UpdateFiveBitMask(param_2,iVar2,param_1,iVar4,auStack_21c);
     iVar4 = iVar4 + 1;
   } while (iVar4 < 3);
   return CONCAT22(extraout_var,(undefined2)auStack_21c[0]);
@@ -18753,7 +18772,7 @@ LAB_00a72f3b:
     }
     fStack_330 = (float)((uint)fStack_330 & 0xffffff00);
     if (1 < iStack_228) {
-      FUN_00a73aa0(uStack_22c,0,iStack_228 + -1,fStack_330);
+      Sort_QuickSortDwords(uStack_22c,0,iStack_228 + -1,fStack_330);
     }
     uVar10 = (**(code **)(*(int *)*param_2 + 0x10))();
     FUN_00af7e00(iStack_2e4 + 0x30,0,auStack_2dc,uVar10,uStack_22c,iStack_228,param_4);
@@ -18839,14 +18858,14 @@ void Collision_RegisterAgentCollectors(void)
   local_8 = hkSymmetricAgentFlipCastCollector::ctor_dtor;
   local_4 = 1;
   local_3 = 1;
-  FUN_00a90fe0(&local_14,0x13,1);
+  Physics_AddCollectorEntries(&local_14,0x13,1);
   local_14 = &LAB_00a722d0;
   local_10 = Havok::hk_00a8d770;
   local_c = Havok::hk_00a8d560;
   local_8 = Havok::hk_00a8d380;
   local_4 = 0;
   local_3 = 1;
-  FUN_00a90fe0(&local_14,1,0x13);
+  Physics_AddCollectorEntries(&local_14,1,0x13);
   return;
 }
 
@@ -18872,24 +18891,25 @@ void Havok_RegisterFlipAgents(void)
   local_8 = hkSymmetricAgentFlipCastCollector::ctor_dtor;
   local_4 = 1;
   local_3 = 1;
-  FUN_00a90fe0(&local_14,0x13,0x14);
+  Physics_AddCollectorEntries(&local_14,0x13,0x14);
   local_14 = &LAB_00a722d0;
   local_10 = Havok::hk_00a8d770;
   local_c = Havok::hk_00a8d560;
   local_8 = Havok::hk_00a8d380;
   local_4 = 0;
   local_3 = 1;
-  FUN_00a90fe0(&local_14,0x14,0x13);
+  Physics_AddCollectorEntries(&local_14,0x14,0x13);
   return;
 }
 
 
 
-// 00a73450  FUN_00a73450
+// 00a73450  Havok_RegisterSymmetricFlipAgents
 
-/* AI guess (low): Obj_ProcessAfter - Processes object after helper */
+/* AI guess (low): Obj_ProcessAfter - Processes object after helper
+   AI name (med): registers symmetric flip collectors for agent pairs */
 
-void FUN_00a73450(void)
+void Havok_RegisterSymmetricFlipAgents(void)
 
 {
   code *local_14;
@@ -18905,14 +18925,14 @@ void FUN_00a73450(void)
   local_8 = hkSymmetricAgentFlipCastCollector::ctor_dtor;
   local_4 = 1;
   local_3 = 1;
-  FUN_00a90fe0(&local_14,0x13,0x11);
+  Physics_AddCollectorEntries(&local_14,0x13,0x11);
   local_14 = hkSymmetricAgent<hkBvTreeStreamAgent>::ctor_dtor;
   local_10 = Havok::hk_00a8d770;
   local_c = Havok::hk_00a8d560;
   local_8 = Havok::hk_00a8d380;
   local_4 = 0;
   local_3 = 1;
-  FUN_00a90fe0(&local_14,0x11,0x13);
+  Physics_AddCollectorEntries(&local_14,0x11,0x13);
   return;
 }
 
@@ -19080,11 +19100,12 @@ void hkSymmetricAgentFlipCastCollector::ctor_dtor
 
 
 
-// 00a73aa0  FUN_00a73aa0
+// 00a73aa0  Sort_QuickSortDwords
 
-/* AI guess (low): Unk_NoCallStruct - Structural, no calls */
+/* AI guess (low): Unk_NoCallStruct - Structural, no calls
+   AI name (med): recursive quicksort partition over dword array */
 
-void FUN_00a73aa0(int param_1,int param_2,int param_3,undefined4 param_4)
+void Sort_QuickSortDwords(int param_1,int param_2,int param_3,undefined4 param_4)
 
 {
   uint uVar1;
@@ -19118,7 +19139,7 @@ void FUN_00a73aa0(int param_1,int param_2,int param_3,undefined4 param_4)
       iVar5 = iVar5 + 1;
     } while (iVar5 <= iVar4);
     if (param_2 < iVar4) {
-      FUN_00a73aa0(param_1,param_2,iVar4,param_4);
+      Sort_QuickSortDwords(param_1,param_2,iVar4,param_4);
     }
     if (param_3 <= iVar5) {
       return;
@@ -19215,13 +19236,15 @@ void hkSymmetricAgentFlipBodyCollector::vf00(byte param_1)
 
 
 
-// 00a73d70  FUN_00a73d70
+// 00a73d70  Collision_ProjectHull
 
-/* AI guess (low): Collision_ProjectHull - Projects hull extents along axis, updates min and max */
+/* AI guess (low): Collision_ProjectHull - Projects hull extents along axis, updates min and max
+   AI name (med): projects hull extents along axis, updates min and max */
 
 undefined4
-FUN_00a73d70(undefined4 *param_1,undefined4 *param_2,undefined4 param_3,float *param_4,int param_5,
-            float *param_6,undefined4 param_7)
+Collision_ProjectHull
+          (undefined4 *param_1,undefined4 *param_2,undefined4 param_3,float *param_4,int param_5,
+          float *param_6,undefined4 param_7)
 
 {
   float fVar1;
@@ -19630,11 +19653,12 @@ void Havok::hk_00a74ae0(float *param_1)
 
 
 
-// 00a74b50  FUN_00a74b50
+// 00a74b50  Table_SwapEntryFields
 
-/* AI guess (low): Table_SwapEntryFields - swaps byte and word fields between table entries */
+/* AI guess (low): Table_SwapEntryFields - swaps byte and word fields between table entries
+   AI name (med): swaps byte and word fields between table entries */
 
-void FUN_00a74b50(void)
+void Table_SwapEntryFields(void)
 
 {
   int iVar1;
@@ -20663,14 +20687,14 @@ void Havok_RegisterSymmetricAgents(void)
   local_8 = hkSymmetricAgentFlipCastCollector::ctor_dtor;
   local_4 = 1;
   local_3 = 1;
-  FUN_00a90fe0(&local_14,1,0x14);
+  Physics_AddCollectorEntries(&local_14,1,0x14);
   local_14 = &LAB_00a760d0;
   local_10 = Havok::hk_00a75de0;
   local_c = Havok::hk_00a75a10;
   local_8 = hkSimpleClosestContactCollector::ctor_dtor;
   local_4 = 0;
   local_3 = 1;
-  FUN_00a90fe0(&local_14,0x14,1);
+  Physics_AddCollectorEntries(&local_14,0x14,1);
   return;
 }
 

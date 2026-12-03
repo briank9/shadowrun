@@ -533,11 +533,12 @@ void Collision_ProcessPairs(int *param_1,int param_2,int *param_3)
 
 
 
-// 00bdbf20  FUN_00bdbf20
+// 00bdbf20  Obj_DispatchEntriesVirtual
 
-/* AI guess (low): Obj_DispatchEntriesVirtual - Loops entries calling virtual slot 0xc */
+/* AI guess (low): Obj_DispatchEntriesVirtual - Loops entries calling virtual slot 0xc
+   AI name (med): Loops entries calling virtual slot 0xc */
 
-void FUN_00bdbf20(int *param_1,int param_2)
+void Obj_DispatchEntriesVirtual(int *param_1,int param_2)
 
 {
   int in_ECX;
@@ -590,12 +591,12 @@ void hkNullBroadPhaseListener::ctor_dtor(void)
 
 
 
-// 00bdc000  FUN_00bdc000
+// 00bdc000  Sort_MergeRangeRecords
 
 /* AI guess (low): Sort_MergeRangeRecords - Scratch-buffer merge of 8-byte range records (truncated)
-    */
+   AI name (med): Scratch-buffer merge of 8-byte range records (truncated) */
 
-void FUN_00bdc000(int *param_1,int *param_2)
+void Sort_MergeRangeRecords(int *param_1,int *param_2)
 
 {
   undefined4 *puVar1;
@@ -724,7 +725,7 @@ void FUN_00bdc000(int *param_1,int *param_2)
       Buffer_ReallocWithCopy(piVar7,iVar8,8);
     }
     piVar7[1] = iVar10;
-    FUN_00a4da60();
+    Pool_FreeTlsBlockIfValid();
     piVar7 = TlsGetValue(DAT_0195b754);
     piVar7[8] = local_10;
     if (local_10 == piVar7[10]) {
@@ -993,11 +994,12 @@ void hkNullBroadPhaseListener::vf03(void)
 
 
 
-// 00bdcaa0  FUN_00bdcaa0
+// 00bdcaa0  Physics_ComputeEnergyTerm
 
-/* AI guess (low): Physics_ComputeEnergyTerm - computes weighted sum of masses */
+/* AI guess (low): Physics_ComputeEnergyTerm - computes weighted sum of masses
+   AI name (med): Weighted sum of masses and inertia terms */
 
-float10 FUN_00bdcaa0(int param_1,int param_2)
+float10 Physics_ComputeEnergyTerm(int param_1,int param_2)
 
 {
   int in_ECX;
@@ -1019,11 +1021,12 @@ float10 FUN_00bdcaa0(int param_1,int param_2)
 
 
 
-// 00bdcb90  FUN_00bdcb90
+// 00bdcb90  Math_QuadraticForm
 
-/* AI guess (low): Math_QuadraticForm - Weighted products of two state vectors, summed */
+/* AI guess (low): Math_QuadraticForm - Weighted products of two state vectors, summed
+   AI name (med): Weighted products of two state vectors, summed */
 
-float10 FUN_00bdcb90(int param_1,int param_2,float *param_3)
+float10 Math_QuadraticForm(int param_1,int param_2,float *param_3)
 
 {
   float fVar1;
@@ -1045,11 +1048,12 @@ float10 FUN_00bdcb90(int param_1,int param_2,float *param_3)
 
 
 
-// 00bdcd20  FUN_00bdcd20
+// 00bdcd20  Math_BilinearMatrixDot
 
-/* AI guess (low): Math_BilinearMatrixDot - accumulates products of two transform matrices */
+/* AI guess (low): Math_BilinearMatrixDot - accumulates products of two transform matrices
+   AI name (med): Accumulates products of two transform matrices */
 
-float10 FUN_00bdcd20(int param_1,int param_2,float *param_3)
+float10 Math_BilinearMatrixDot(int param_1,int param_2,float *param_3)
 
 {
   float fVar1;
@@ -1071,11 +1075,12 @@ float10 FUN_00bdcd20(int param_1,int param_2,float *param_3)
 
 
 
-// 00bdceb0  FUN_00bdceb0
+// 00bdceb0  Physics_ComputeDotTerm
 
-/* AI guess (low): Physics_ComputeDotTerm - computes weighted dot-product term */
+/* AI guess (low): Physics_ComputeDotTerm - computes weighted dot-product term
+   AI name (med): Computes weighted dot-product term */
 
-float10 FUN_00bdceb0(int param_1,float *param_2)
+float10 Physics_ComputeDotTerm(int param_1,float *param_2)
 
 {
   float fVar1;
@@ -1091,11 +1096,12 @@ float10 FUN_00bdceb0(int param_1,float *param_2)
 
 
 
-// 00bdd160  FUN_00bdd160
+// 00bdd160  Physics_SolveContactBlock
 
-/* AI guess (low): Physics_SolveContactBlock - large float block solving contact constraints */
+/* AI guess (low): Physics_SolveContactBlock - large float block solving contact constraints
+   AI name (med): Float block solving contact constraints (truncated) */
 
-void FUN_00bdd160(int param_1,float param_2,int param_3,int param_4)
+void Physics_SolveContactBlock(int param_1,float param_2,int param_3,int param_4)
 
 {
   float *pfVar1;
@@ -1821,11 +1827,12 @@ void Havok::hk_00bdda70(uint param_1,float param_2,float param_3,float param_4,u
 
 
 
-// 00bde420  FUN_00bde420
+// 00bde420  Phys_ComputeMassMatrixRow
 
-/* AI guess (low): Phys_ComputeMassMatrixRow - computes mass matrix row from inertia terms */
+/* AI guess (low): Phys_ComputeMassMatrixRow - computes mass matrix row from inertia terms
+   AI name (med): Computes mass matrix row from inertia terms */
 
-void FUN_00bde420(int param_1,float param_2,int *param_3,int param_4)
+void Phys_ComputeMassMatrixRow(int param_1,float param_2,int *param_3,int param_4)
 
 {
   int iVar1;
@@ -2303,11 +2310,12 @@ void Record_WriteTwoVec4AndAdvance(float *param_1,float *param_2,undefined4 *par
 
 
 
-// 00bdf4f0  FUN_00bdf4f0
+// 00bdf4f0  Stream_WriteRecordType16
 
-/* AI guess (low): Stream_EmitRecord16_00bdf4f0 - writes float record with type byte 0x16 */
+/* AI guess (low): Stream_EmitRecord16_00bdf4f0 - writes float record with type byte 0x16
+   AI name (med): Writes float record with type byte 0x16 */
 
-void FUN_00bdf4f0(float *param_1,float param_2,undefined4 *param_3)
+void Stream_WriteRecordType16(float *param_1,float param_2,undefined4 *param_3)
 
 {
   float *pfVar1;
@@ -2507,11 +2515,12 @@ void Vertex_TransformBatch(undefined4 *param_1,int param_2,undefined4 *param_3)
 
 
 
-// 00bdfa30  FUN_00bdfa30
+// 00bdfa30  Phys_BuildJointMatrices
 
-/* AI guess (low): Phys_BuildJointMatrices - Builds joint matrices and inverse terms from bodies */
+/* AI guess (low): Phys_BuildJointMatrices - Builds joint matrices and inverse terms from bodies
+   AI name (med): Builds joint matrices and inverse terms from bodies */
 
-void FUN_00bdfa30(float *param_1,int param_2,undefined4 *param_3)
+void Phys_BuildJointMatrices(float *param_1,int param_2,undefined4 *param_3)
 
 {
   float fVar1;
@@ -2686,12 +2695,13 @@ void Physics_ComputeConstraintJacobianC(float *param_1,int param_2,undefined4 *p
 
 
 
-// 00be0090  FUN_00be0090
+// 00be0090  Physics_ComputeEffectiveMass
 
 /* AI guess (low): Physics_ComputeEffectiveMass - Computes effective mass from two body inertia
-   terms */
+   terms
+   AI name (med): Effective mass from two body inertia terms */
 
-void FUN_00be0090(float param_1)
+void Physics_ComputeEffectiveMass(float param_1)
 
 {
   float fVar1;
@@ -2770,12 +2780,13 @@ void FUN_00be0090(float param_1)
 
 
 
-// 00be0360  FUN_00be0360
+// 00be0360  Constraint_ComputeEffectiveMass
 
 /* AI guess (low): Constraint_ComputeEffectiveMass - inverse mass terms from two bodies, writes
-   constraint */
+   constraint
+   AI name (med): Inverse mass terms from two bodies, writes constraint */
 
-void FUN_00be0360(float *param_1,int param_2,undefined4 *param_3,float param_4)
+void Constraint_ComputeEffectiveMass(float *param_1,int param_2,undefined4 *param_3,float param_4)
 
 {
   float fVar1;
@@ -2934,11 +2945,12 @@ void Havok::hk_00be0640(float *param_1,int param_2,float *param_3,float param_4)
 
 
 
-// 00be0920  FUN_00be0920
+// 00be0920  Constraint_ComputeJacobianData
 
-/* AI guess (low): Havok_ComputeConstraintData - computes constraint inertia and jacobian terms */
+/* AI guess (low): Havok_ComputeConstraintData - computes constraint inertia and jacobian terms
+   AI name (med): Computes constraint inertia and Jacobian terms */
 
-void FUN_00be0920(float *param_1,int param_2,undefined4 *param_3)
+void Constraint_ComputeJacobianData(float *param_1,int param_2,undefined4 *param_3)
 
 {
   float fVar1;
@@ -3026,7 +3038,8 @@ void FUN_00be0920(float *param_1,int param_2,undefined4 *param_3)
 
 // 00be0c60  FUN_00be0c60
 
-/* AI guess (low): Unk_MathTransform - Long matrix math, purpose unclear */
+/* AI guess (low): Unk_MathTransform - Long matrix math, purpose unclear
+   AI guess (low): Constraint_ComputeJacobianFrame - Long matrix math on two bodies (partial) */
 
 void FUN_00be0c60(float *param_1,int param_2,undefined4 *param_3)
 
@@ -3281,11 +3294,12 @@ int Havok::hk_00be1510(int param_1,int param_2)
 
 
 
-// 00be16f0  FUN_00be16f0
+// 00be16f0  Constraint_ComputeWeightedMassSum
 
-/* AI guess (low): Math_ScoreWeightedDot - Weighted dot product of two vectors */
+/* AI guess (low): Math_ScoreWeightedDot - Weighted dot product of two vectors
+   AI name (med): Weighted mass sum of two bodies */
 
-float10 FUN_00be16f0(int param_1,int param_2,float param_3)
+float10 Constraint_ComputeWeightedMassSum(int param_1,int param_2,float param_3)
 
 {
   int in_ECX;
@@ -3305,11 +3319,12 @@ float10 FUN_00be16f0(int param_1,int param_2,float param_3)
 
 
 
-// 00be1800  FUN_00be1800
+// 00be1800  Constraint_NormalizeAndCompute
 
-/* AI guess (low): Math_LengthAndSqrt - Length computed with sqrt helper */
+/* AI guess (low): Math_LengthAndSqrt - Length computed with sqrt helper
+   AI name (med): Normalizes separation vector, calls constraint builder */
 
-void FUN_00be1800(int param_1,undefined4 param_2,undefined4 param_3)
+void Constraint_NormalizeAndCompute(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   float fVar1;
@@ -3359,17 +3374,18 @@ void FUN_00be1800(int param_1,undefined4 param_2,undefined4 param_3)
     fStack_14 = DAT_0116420c;
     local_54 = 0.0;
   }
-  FUN_00be0360(&local_40,param_2,param_3,*(float *)(param_1 + 4) - local_54);
+  Constraint_ComputeEffectiveMass(&local_40,param_2,param_3,*(float *)(param_1 + 4) - local_54);
   return;
 }
 
 
 
-// 00be1970  FUN_00be1970
+// 00be1970  Constraint_ApplyBodyFrame
 
-/* AI guess (low): Physics_ApplyBodyTransform - Builds body transform and calls helper */
+/* AI guess (low): Physics_ApplyBodyTransform - Builds body transform and calls helper
+   AI name (med): Builds body transform, calls Jacobian helper */
 
-void FUN_00be1970(int param_1,undefined4 param_2,undefined4 param_3)
+void Constraint_ApplyBodyFrame(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int in_EAX;
@@ -3407,12 +3423,12 @@ void FUN_00be1970(int param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00be1a40  FUN_00be1a40
+// 00be1a40  Math_TransformFourVec3AddOffset
 
 /* AI guess (low): Math_TransformVerticesAddOffset - transforms four vec3 by matrix and adds offset
-    */
+   AI name (med): Transforms four vec3 by matrix, adds offset */
 
-void FUN_00be1a40(int param_1,int param_2)
+void Math_TransformFourVec3AddOffset(int param_1,int param_2)
 
 {
   float fVar1;
@@ -3679,12 +3695,13 @@ void Mat34_TransformPair(int param_1,int param_2)
 
 
 
-// 00be2050  FUN_00be2050
+// 00be2050  Constraint_ApplyBoneOffsetPair
 
 /* AI guess (low): Xform_ApplyBoneOffsetPair - Applies table-driven offsets to two vectors via
-   helper */
+   helper
+   AI name (med): Applies table-driven offsets via mass helper twice */
 
-void FUN_00be2050(undefined4 param_1,int param_2,undefined4 param_3)
+void Constraint_ApplyBoneOffsetPair(undefined4 param_1,int param_2,undefined4 param_3)
 
 {
   int in_EAX;
@@ -3737,11 +3754,12 @@ void FUN_00be2050(undefined4 param_1,int param_2,undefined4 param_3)
 
 
 
-// 00be2140  FUN_00be2140
+// 00be2140  Constraint_ForEachIndexedPair
 
-/* AI guess (low): Unk_ForEachIndexedPair - Loops byte-indexed table invoking helper per pair */
+/* AI guess (low): Unk_ForEachIndexedPair - Loops byte-indexed table invoking helper per pair
+   AI name (med): Loops byte-indexed table invoking mass helper per pair */
 
-void FUN_00be2140(undefined4 param_1,int param_2,int param_3,undefined4 param_4)
+void Constraint_ForEachIndexedPair(undefined4 param_1,int param_2,int param_3,undefined4 param_4)
 
 {
   int iVar1;
@@ -3788,11 +3806,12 @@ void FUN_00be2140(undefined4 param_1,int param_2,int param_3,undefined4 param_4)
 
 
 
-// 00be2200  FUN_00be2200
+// 00be2200  Tree_InsertLeafRecord
 
-/* AI guess (low): Tree_InsertLeafRecord - moves node entries and inserts record into leaf */
+/* AI guess (low): Tree_InsertLeafRecord - moves node entries and inserts record into leaf
+   AI name (med): Moves node entries, inserts record into leaf */
 
-void FUN_00be2200(int param_1,int *param_2)
+void Tree_InsertLeafRecord(int param_1,int *param_2)
 
 {
   ushort uVar1;
@@ -4031,11 +4050,12 @@ void Havok::hk_00be2600(float *param_1,float *param_2,int param_3,int param_4)
 
 
 
-// 00be2960  FUN_00be2960
+// 00be2960  Physics_BuildContactJacobian
 
-/* AI guess (low): Physics_BuildContactJacobian - Builds contact Jacobian rows for two bodies */
+/* AI guess (low): Physics_BuildContactJacobian - Builds contact Jacobian rows for two bodies
+   AI name (med): Builds contact Jacobian rows for two bodies */
 
-void FUN_00be2960(float *param_1,int param_2,undefined4 *param_3)
+void Physics_BuildContactJacobian(float *param_1,int param_2,undefined4 *param_3)
 
 {
   float fVar1;
@@ -4110,11 +4130,12 @@ void FUN_00be2960(float *param_1,int param_2,undefined4 *param_3)
 
 
 
-// 00be2be0  FUN_00be2be0
+// 00be2be0  Physics_ComputeInverseMass
 
-/* AI guess (low): Physics_ComputeInverseMass - Computes inverse effective mass for body pair */
+/* AI guess (low): Physics_ComputeInverseMass - Computes inverse effective mass for body pair
+   AI name (med): Inverse effective mass for body pair */
 
-void FUN_00be2be0(float *param_1)
+void Physics_ComputeInverseMass(float *param_1)
 
 {
   float fVar1;
@@ -4271,11 +4292,12 @@ void Cmd_EmitVertexRecord0E(float *param_1,int param_2,int param_3,undefined4 *p
 
 
 
-// 00be3070  FUN_00be3070
+// 00be3070  Constraint_ComputeFrames
 
-/* AI guess (low): Constraint_ComputeFrames - float frame math on two bodies, body cut */
+/* AI guess (low): Constraint_ComputeFrames - float frame math on two bodies, body cut
+   AI name (med): Frame math on two bodies (truncated) */
 
-void FUN_00be3070(int param_1,int param_2,int param_3,undefined4 *param_4)
+void Constraint_ComputeFrames(int param_1,int param_2,int param_3,undefined4 *param_4)
 
 {
   float *pfVar1;
@@ -4378,11 +4400,12 @@ void FUN_00be3070(int param_1,int param_2,int param_3,undefined4 *param_4)
 
 
 
-// 00be33f0  FUN_00be33f0
+// 00be33f0  Constraint_ComposeAndComputeJacobian
 
-/* AI guess (low): Xform_ComposeAndApply - Composes two transforms and applies via helper */
+/* AI guess (low): Xform_ComposeAndApply - Composes two transforms and applies via helper
+   AI name (med): Composes transforms, then computes Jacobian data */
 
-void FUN_00be33f0(int param_1,undefined4 param_2,undefined4 param_3)
+void Constraint_ComposeAndComputeJacobian(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int in_EAX;
@@ -4418,17 +4441,18 @@ void FUN_00be33f0(int param_1,undefined4 param_2,undefined4 param_3)
   local_24 = puVar1[3];
   local_20 = *(undefined4 *)(param_1 + 4);
   local_1c = *(undefined4 *)(param_1 + 8);
-  FUN_00be0920(&local_50,param_2,param_3);
+  Constraint_ComputeJacobianData(&local_50,param_2,param_3);
   return;
 }
 
 
 
-// 00be3480  FUN_00be3480
+// 00be3480  Constraint_CopyMatrixAndCompute
 
-/* AI guess (low): Obj_CopyMatrixState - copies matrix rows and calls transform helper */
+/* AI guess (low): Obj_CopyMatrixState - copies matrix rows and calls transform helper
+   AI name (med): Copies matrix rows, calls Jacobian frame helper */
 
-void FUN_00be3480(int param_1,undefined4 param_2,undefined4 param_3)
+void Constraint_CopyMatrixAndCompute(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 *in_EAX;
@@ -4468,11 +4492,12 @@ void FUN_00be3480(int param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00be3510  FUN_00be3510
+// 00be3510  Constraint_ComputeWrappedAngle
 
-/* AI guess (low): Math_ComputeAngleWrap - wraps angle into range via table */
+/* AI guess (low): Math_ComputeAngleWrap - wraps angle into range via table
+   AI name (med): Atan2 approximation angle wrapped into range */
 
-undefined4 FUN_00be3510(int param_1)
+undefined4 Constraint_ComputeWrappedAngle(int param_1)
 
 {
   float fVar1;
@@ -4538,11 +4563,12 @@ undefined4 FUN_00be3510(int param_1)
 
 
 
-// 00be3700  FUN_00be3700
+// 00be3700  Physics_BuildBodyInertia
 
-/* AI guess (low): Physics_BuildBodyInertia - builds body state from shape parameters */
+/* AI guess (low): Physics_BuildBodyInertia - builds body state from shape parameters
+   AI name (med): Builds body state from shape parameters */
 
-undefined4 FUN_00be3700(int param_1,int param_2,int param_3,int param_4)
+undefined4 Physics_BuildBodyInertia(int param_1,int param_2,int param_3,int param_4)
 
 {
   float *pfVar1;
@@ -4625,11 +4651,12 @@ undefined4 FUN_00be3700(int param_1,int param_2,int param_3,int param_4)
 
 
 
-// 00be3960  FUN_00be3960
+// 00be3960  Geom_BuildTangentFrame
 
-/* AI guess (low): Geom_BuildTangentFrame - Cross products and normalized basis from vertex pair */
+/* AI guess (low): Geom_BuildTangentFrame - Cross products and normalized basis from vertex pair
+   AI name (med): Cross products and normalized basis from vertex pair */
 
-undefined4 FUN_00be3960(int param_1,int param_2,int param_3)
+undefined4 Geom_BuildTangentFrame(int param_1,int param_2,int param_3)
 
 {
   float fVar1;
@@ -4683,11 +4710,12 @@ undefined4 FUN_00be3960(int param_1,int param_2,int param_3)
 
 
 
-// 00be3af0  FUN_00be3af0
+// 00be3af0  Stream_WriteRecordType3
 
-/* AI guess (low): Stream_WriteRecordTyped - writes three-byte record or calls helper */
+/* AI guess (low): Stream_WriteRecordTyped - writes three-byte record or calls helper
+   AI name (med): Writes three-byte record or transforms batch */
 
-void FUN_00be3af0(int param_1)
+void Stream_WriteRecordType3(int param_1)
 
 {
   float *pfVar1;
@@ -4717,11 +4745,12 @@ void FUN_00be3af0(int param_1)
 
 
 
-// 00be3b60  FUN_00be3b60
+// 00be3b60  Constraint_WriteAngleRow
 
-/* AI guess (low): Wrap_Forward_b3f3d0 - Forwards to FUN_00b3f3d0 */
+/* AI guess (low): Wrap_Forward_b3f3d0 - Forwards to FUN_00b3f3d0
+   AI name (med): Atan2 angle wrapped to pi range, writes type-3 record */
 
-void FUN_00be3b60(int param_1,int param_2,undefined4 *param_3)
+void Constraint_WriteAngleRow(int param_1,int param_2,undefined4 *param_3)
 
 {
   float fVar1;
@@ -4844,7 +4873,7 @@ void FUN_00be3b60(int param_1,int param_2,undefined4 *param_3)
     local_34 = (*(undefined4 **)(param_1 + 0x4c))[1];
     local_30 = *(float *)(unaff_EDI + 0xc) - *pfVar10;
     local_2c = *pfVar10 - local_2c;
-    FUN_00befd80(iVar4,&local_40,&local_28);
+    Constraint_ComputeLimitValue(iVar4,&local_40,&local_28);
     pfVar11 = (float *)*param_3;
     pfVar8[7] = *(float *)(param_1 + 8) * local_28;
     *pfVar11 = *pfVar11 + 1.1920929e-07;
@@ -4867,11 +4896,12 @@ void FUN_00be3b60(int param_1,int param_2,undefined4 *param_3)
 
 
 
-// 00be3ff0  FUN_00be3ff0
+// 00be3ff0  Constraint_BuildContactBatch
 
-/* AI guess (low): Constraint_BuildContactBatch - builds contact batch from typed records */
+/* AI guess (low): Constraint_BuildContactBatch - builds contact batch from typed records
+   AI name (med): Writes contact batch records from typed constraint data */
 
-void FUN_00be3ff0(int param_1,int param_2,undefined4 *param_3)
+void Constraint_BuildContactBatch(int param_1,int param_2,undefined4 *param_3)
 
 {
   float *pfVar1;
@@ -5090,7 +5120,7 @@ void FUN_00be3ff0(int param_1,int param_2,undefined4 *param_3)
       local_ec = *(undefined4 *)(*(int *)(param_1 + 0x4c) + 4 + local_11c);
       fStack_e8 = fVar3 - *(float *)(local_148 + iVar15);
       fStack_e4 = *(float *)(local_148 + iVar15) - (float)fVar18;
-      FUN_00befd80(iVar12,&fStack_f8,&fStack_b8);
+      Constraint_ComputeLimitValue(iVar12,&fStack_f8,&fStack_b8);
       pfVar2 = (float *)*param_3;
       pfVar1[7] = *(float *)(param_1 + 8) * fStack_b8;
       *pfVar2 = *pfVar2 + 1.1920929e-07;
@@ -5118,7 +5148,8 @@ void FUN_00be3ff0(int param_1,int param_2,undefined4 *param_3)
 
 // 00be47d0  FUN_00be47d0
 
-/* AI guess (low): Emitter_WriteRecordAndSubmit - writes record fields then submits */
+/* AI guess (low): Emitter_WriteRecordAndSubmit - writes record fields then submits
+   AI guess (low): Emitter_SubmitFloatRecord - Writes record fields then calls submit helper */
 
 void FUN_00be47d0(int param_1)
 
@@ -5152,7 +5183,7 @@ void FUN_00be47d0(int param_1)
     local_24 = puVar2[3];
     local_1c = *(undefined4 *)(unaff_ESI + 0x4c);
     local_20 = *(undefined4 *)(in_EDX + 4);
-    FUN_00bdfa30(&local_40);
+    Phys_BuildJointMatrices(&local_40);
     return;
   }
   pfVar1 = (float *)*unaff_EDI;
@@ -5165,12 +5196,13 @@ void FUN_00be47d0(int param_1)
 
 
 
-// 00be4870  FUN_00be4870
+// 00be4870  Constraint_ComputeContactFrame
 
 /* AI guess (low): Constraint_ComputeContactFrame - Computes contact basis and effective terms from
-   bodies */
+   bodies
+   AI name (med): Normalizes body offsets into contact basis vectors */
 
-void FUN_00be4870(int param_1,undefined4 *param_2)
+void Constraint_ComputeContactFrame(int param_1,undefined4 *param_2)
 
 {
   float fVar1;
@@ -5330,12 +5362,13 @@ void FUN_00be4870(int param_1,undefined4 *param_2)
 
 
 
-// 00be4f80  FUN_00be4f80
+// 00be4f80  Constraint_ComputeContactNormals
 
 /* AI guess (low): Constraint_ComputeContactNormals - normal and separation computation for body
-   pair */
+   pair
+   AI name (med): Normalizes body-pair offsets for normals and separation */
 
-void FUN_00be4f80(int param_1,int param_2,undefined4 *param_3)
+void Constraint_ComputeContactNormals(int param_1,int param_2,undefined4 *param_3)
 
 {
   float fVar1;
@@ -5497,11 +5530,12 @@ void FUN_00be4f80(int param_1,int param_2,undefined4 *param_3)
 
 
 
-// 00be5760  FUN_00be5760
+// 00be5760  Emitter_WriteFloatRecord
 
-/* AI guess (low): Log_WriteEntryRecord - Writes log record with id and float value */
+/* AI guess (low): Log_WriteEntryRecord - Writes log record with id and float value
+   AI name (med): Writes record header, float value and two shorts */
 
-void FUN_00be5760(float param_1,undefined1 param_2)
+void Emitter_WriteFloatRecord(float param_1,undefined1 param_2)
 
 {
   float *pfVar1;
@@ -5525,7 +5559,9 @@ void FUN_00be5760(float param_1,undefined1 param_2)
 
 // 00be57a0  FUN_00be57a0
 
-/* AI guess (low): Unk_VecMath - Long vector math, purpose unclear */
+/* AI guess (low): Unk_VecMath - Long vector math, purpose unclear
+   AI guess (low): Mesh_ExpandBoundsByScaledVerts - Min-updates bounds per vertex using scaled
+   offsets */
 
 void FUN_00be57a0(int param_1,int *param_2)
 
@@ -5629,11 +5665,12 @@ void FUN_00be57a0(int param_1,int *param_2)
 
 
 
-// 00be59d0  FUN_00be59d0
+// 00be59d0  Mesh_BuildVertexRecords
 
-/* AI guess (low): Mesh_BuildVertexRecords - builds vertex records from float attribute arrays */
+/* AI guess (low): Mesh_BuildVertexRecords - builds vertex records from float attribute arrays
+   AI name (med): Builds vertex records from float attribute arrays */
 
-void FUN_00be59d0(int *param_1)
+void Mesh_BuildVertexRecords(int *param_1)
 
 {
   short *psVar1;
@@ -5756,7 +5793,8 @@ void FUN_00be59d0(int *param_1)
 
 // 00be5c00  FUN_00be5c00
 
-/* AI guess (low): Unk_Calls_ad4a70 - Calls helpers, purpose unclear */
+/* AI guess (low): Unk_Calls_ad4a70 - Calls helpers, purpose unclear
+   AI guess (low): Constraint_BuildLinkRecord - Writes type-0x14 record, calls struct copy helper */
 
 void FUN_00be5c00(undefined4 *param_1,int *param_2)
 
@@ -5832,7 +5870,7 @@ void FUN_00be5c00(undefined4 *param_1,int *param_2)
   local_12c = -(local_10c - local_114 * local_fc);
   local_128 = -(local_108 - local_114 * local_f8);
   local_124 = -(local_104 - local_f4 * local_114);
-  FUN_00bdf4f0(&local_130,bVar6,param_2);
+  Stream_WriteRecordType16(&local_130,bVar6,param_2);
   local_114 = (float)((uint)local_114 & 0xffffff00);
   local_e0 = local_130 + local_e0;
   local_dc = local_dc + local_12c;
@@ -5843,7 +5881,7 @@ void FUN_00be5c00(undefined4 *param_1,int *param_2)
   local_12c = -local_12c;
   local_128 = -local_128;
   local_124 = -local_124;
-  FUN_00bdf4f0(&local_130,bVar6,param_2);
+  Stream_WriteRecordType16(&local_130,bVar6,param_2);
   return;
 }
 
@@ -5871,11 +5909,12 @@ void Havok::hk_00be5e70(int param_1,undefined4 *param_2,float param_3,undefined1
 
 
 
-// 00be5eb0  FUN_00be5eb0
+// 00be5eb0  Constraint_EmitEffectiveRow
 
-/* AI guess (low): Anim_EmitTrackRow - builds track row values and emits through helpers */
+/* AI guess (low): Anim_EmitTrackRow - builds track row values and emits through helpers
+   AI name (med): Computes effective mass, emits row via helpers */
 
-void FUN_00be5eb0(int param_1,int param_2,int param_3,undefined4 *param_4)
+void Constraint_EmitEffectiveRow(int param_1,int param_2,int param_3,undefined4 *param_4)
 
 {
   int iVar1;
@@ -5919,8 +5958,8 @@ void FUN_00be5eb0(int param_1,int param_2,int param_3,undefined4 *param_4)
     local_2c = *pfVar5 - (pfVar3[2] * (*(float *)(param_2 + 0x38) - *(float *)(param_3 + 0x38)) +
                          *pfVar3 * (*(float *)(param_2 + 0x30) - *(float *)(param_3 + 0x30)) +
                          pfVar3[1] * (*(float *)(param_2 + 0x34) - *(float *)(param_3 + 0x34)));
-    FUN_00befd80(iVar1,local_40,local_28);
-    FUN_00bf02c0(local_28,param_1,uVar2,param_4);
+    Constraint_ComputeLimitValue(iVar1,local_40,local_28);
+    Emitter_WriteType9Record(local_28,param_1,uVar2,param_4);
     if ((*(float *)(unaff_ESI + 8) != *pfVar5) || (*pcVar4 == '\0')) {
       *pfVar5 = *(float *)(unaff_ESI + 8);
       *pcVar4 = '\x01';
@@ -5934,7 +5973,8 @@ void FUN_00be5eb0(int param_1,int param_2,int param_3,undefined4 *param_4)
 
 // 00be6010  FUN_00be6010
 
-/* AI guess (low): Unk_Leaf_00be6010 - Large leaf, no callees or strings */
+/* AI guess (low): Unk_Leaf_00be6010 - Large leaf, no callees or strings
+   AI guess (low): Unk_Leaf_00be6010 - Large leaf, body truncated, no named callees */
 
 void FUN_00be6010(undefined2 *param_1,int param_2,float *param_3,int *param_4)
 
@@ -6472,7 +6512,7 @@ code_r0x00be63be:
     param_1 = param_1 + 0x38;
     break;
   case 5:
-    FUN_00be3070(local_8d0,local_7b0,local_760,param_4);
+    Constraint_ComputeFrames(local_8d0,local_7b0,local_760,param_4);
     param_1 = param_1 + 1;
     iVar23 = 0x18;
     goto LAB_00be640d;
@@ -6512,7 +6552,7 @@ code_r0x00be63be:
       local_848 = local_6b8;
       local_844 = local_6b4;
     }
-    FUN_00be0360(&local_870,local_8d0,param_4,*(float *)(param_1 + 2) - fVar6);
+    Constraint_ComputeEffectiveMass(&local_870,local_8d0,param_4,*(float *)(param_1 + 2) - fVar6);
     iVar23 = 8;
     param_1 = param_1 + 4;
     goto LAB_00be640d;
@@ -6550,7 +6590,7 @@ code_r0x00be63be:
     local_524 = local_760[uVar30 * 4 + 3];
     local_520 = *(float *)(param_1 + 2);
     local_51c = *(float *)(param_1 + 4);
-    FUN_00be0920(local_550,local_8d0,param_4);
+    Constraint_ComputeJacobianData(local_550,local_8d0,param_4);
     iVar23 = 8;
     goto LAB_00be6407;
   case 9:
@@ -6593,7 +6633,7 @@ code_r0x00be63be:
       local_858 = local_760[uVar30 * 4 + 2];
       local_854 = local_760[uVar30 * 4 + 3];
       local_850 = *(float *)(param_1 + 2);
-      FUN_00bdfa30(&local_870,local_8d0,param_4);
+      Phys_BuildJointMatrices(&local_870,local_8d0,param_4);
       iVar23 = 8;
       param_1 = param_1 + 4;
     }
@@ -6630,8 +6670,8 @@ code_r0x00be63be:
                   (local_760[uVar30 * 4 + 2] * (local_780[2] - local_730[2]) +
                   local_760[uVar30 * 4] * (local_780[0] - local_730[0]) +
                   local_760[uVar30 * 4 + 1] * (local_780[1] - local_730[1]));
-      FUN_00befd80(iVar23,&local_6d8,&local_870);
-      FUN_00bf02c0(&local_870,local_8d0,local_768._0_4_,param_4);
+      Constraint_ComputeLimitValue(iVar23,&local_6d8,&local_870);
+      Emitter_WriteType9Record(&local_870,local_8d0,local_768._0_4_,param_4);
       if ((*(float *)(param_1 + 4) != *pfVar22) || (*pcVar29 == '\0')) {
         *pfVar22 = *(float *)(param_1 + 4);
         *pcVar29 = '\x01';
@@ -7035,7 +7075,7 @@ LAB_00be7c69:
     local_6cc = local_884[1];
     local_6c8 = *(float *)(param_1 + 6) - *pfVar22;
     local_6c4 = *pfVar22 - local_6c4;
-    FUN_00befd80(iVar23,&local_6d8,&local_870);
+    Constraint_ComputeLimitValue(iVar23,&local_6d8,&local_870);
     pfVar25 = (float *)*param_4;
     pfVar26[7] = local_8d0[2] * local_870;
     *pfVar25 = *pfVar25 + 1.1920929e-07;
@@ -7227,7 +7267,7 @@ LAB_00be853b:
           local_6c8 = fVar6 - local_6c4;
           local_6c4 = local_6c4 - fStack_5f4;
           fStack_644 = fVar6;
-          FUN_00befd80(iVar12,&local_6d8,&local_870);
+          Constraint_ComputeLimitValue(iVar12,&local_6d8,&local_870);
           pfVar25 = (float *)*param_4;
           pfVar22[7] = local_8d0[2] * local_870;
           *pfVar25 = *pfVar25 + 1.1920929e-07;
@@ -7514,7 +7554,7 @@ LAB_00be73b3:
     }
     uVar9 = param_1[9];
     *param_4 = *param_4 + -0x10;
-    FUN_00be5760(0,0);
+    Emitter_WriteFloatRecord(0,0);
     local_7f0 = local_8a0[0xc];
     local_7ec = local_8a0[0xd];
     local_310 = local_7f0 * fVar6;
@@ -7613,7 +7653,7 @@ LAB_00be73b3:
     }
     iVar23 = *(int *)(param_1 + 10);
     *param_4 = *param_4 + -0x10;
-    FUN_00be5760((uint)*(ushort *)(iVar23 + 6) * 0x20 + 0x30 + iVar23,0x14);
+    Emitter_WriteFloatRecord((uint)*(ushort *)(iVar23 + 6) * 0x20 + 0x30 + iVar23,0x14);
     bVar32 = local_880 == 0;
     if (bVar32) {
       Copy_Struct128(local_89c);
@@ -7635,7 +7675,7 @@ LAB_00be73b3:
     local_82c = -(local_68c - fVar6 * local_60c);
     local_828 = -(local_688 - fVar6 * local_608);
     local_824 = -(local_684 - local_604 * fVar6);
-    FUN_00bdf4f0(&local_830,bVar32,param_4);
+    Stream_WriteRecordType16(&local_830,bVar32,param_4);
     local_5ec = local_5ec & 0xffffff00;
     local_540 = local_830 + local_540;
     local_53c = local_82c + local_53c;
@@ -7646,7 +7686,7 @@ LAB_00be73b3:
     local_82c = -local_82c;
     local_828 = -local_828;
     local_824 = -local_824;
-    FUN_00bdf4f0(&local_830,bVar32,param_4);
+    Stream_WriteRecordType16(&local_830,bVar32,param_4);
     param_1 = param_1 + 0x18;
     pfVar22 = local_898;
     pfVar25 = local_894;
@@ -7676,12 +7716,14 @@ switchD_00be63c0_caseD_0:
 
 
 
-// 00bea070  FUN_00bea070
+// 00bea070  Quat_ComputeTwistAngle
 
-/* AI guess (low): Quat_NormalizeAndBlend - quaternion normalize and blend setup */
+/* AI guess (low): Quat_NormalizeAndBlend - quaternion normalize and blend setup
+   AI name (med): Quaternion normalize and blend, Atan2 angle output */
 
-void FUN_00bea070(float *param_1,float *param_2,float *param_3,float *param_4,float *param_5,
-                 float *param_6,float *param_7)
+void Quat_ComputeTwistAngle
+               (float *param_1,float *param_2,float *param_3,float *param_4,float *param_5,
+               float *param_6,float *param_7)
 
 {
   float fVar1;
@@ -7742,7 +7784,9 @@ void FUN_00bea070(float *param_1,float *param_2,float *param_3,float *param_4,fl
 
 // 00bea300  FUN_00bea300
 
-/* AI guess (low): Obj_ProcessCompound - Processes compound structure */
+/* AI guess (low): Obj_ProcessCompound - Processes compound structure
+   AI guess (low): Body_BuildPairJacobianBlock - Packs body pair transform state into 16-float block
+    */
 
 void FUN_00bea300(int *param_1,int *param_2)
 
@@ -7839,11 +7883,12 @@ void FUN_00bea300(int *param_1,int *param_2)
 
 
 
-// 00bea710  FUN_00bea710
+// 00bea710  Physics_ComputeJointJacobian
 
-/* AI guess (low): Physics_ComputeJointJacobian - computes joint Jacobian rows from body state */
+/* AI guess (low): Physics_ComputeJointJacobian - computes joint Jacobian rows from body state
+   AI name (med): Builds joint Jacobian rows from body state */
 
-void FUN_00bea710(float *param_1,int param_2,undefined4 *param_3)
+void Physics_ComputeJointJacobian(float *param_1,int param_2,undefined4 *param_3)
 
 {
   float fVar1;
@@ -7932,11 +7977,12 @@ byte Bits_Get2BitField(char param_1)
 
 
 
-// 00beaa60  FUN_00beaa60
+// 00beaa60  Mass_DotWeightedSix
 
-/* AI guess (low): Mass_DotWeightedSix - six-term weighted dot of two body vectors */
+/* AI guess (low): Mass_DotWeightedSix - six-term weighted dot of two body vectors
+   AI name (med): Six-term inverse-mass weighted dot product */
 
-float10 FUN_00beaa60(int param_1,int param_2,float *param_3)
+float10 Mass_DotWeightedSix(int param_1,int param_2,float *param_3)
 
 {
   float *in_ECX;
@@ -7951,11 +7997,12 @@ float10 FUN_00beaa60(int param_1,int param_2,float *param_3)
 
 
 
-// 00beab30  FUN_00beab30
+// 00beab30  Vec6_WeightedDot
 
-/* AI guess (low): Vec6_WeightedDot - six-term weighted dot product of two sets */
+/* AI guess (low): Vec6_WeightedDot - six-term weighted dot product of two sets
+   AI name (med): Six-term weighted dot product of body vectors */
 
-float10 FUN_00beab30(int param_1,int param_2,float *param_3)
+float10 Vec6_WeightedDot(int param_1,int param_2,float *param_3)
 
 {
   float *in_ECX;
@@ -7986,12 +8033,14 @@ float10 Math_WeightedDot3(int param_1,float *param_2)
 
 
 
-// 00beb090  FUN_00beb090
+// 00beb090  Math_ComputeConstraintError
 
-/* AI guess (low): Math_ComputeConstraintError - computes constraint error term from body state */
+/* AI guess (low): Math_ComputeConstraintError - computes constraint error term from body state
+   AI name (med): Constraint error term from body state, scaled */
 
-float10 FUN_00beb090(float *param_1,int param_2,int param_3,int param_4,float param_5,float param_6,
-                    float param_7)
+float10 Math_ComputeConstraintError
+                  (float *param_1,int param_2,int param_3,int param_4,float param_5,float param_6,
+                  float param_7)
 
 {
   float fVar1;
@@ -8029,11 +8078,13 @@ float10 FUN_00beb090(float *param_1,int param_2,int param_3,int param_4,float pa
 
 
 
-// 00beb3d0  FUN_00beb3d0
+// 00beb3d0  Constraint_ComputeErrorTermB
 
-/* AI guess (low): Havok_ComputeConstraintError - computes constraint error from body terms */
+/* AI guess (low): Havok_ComputeConstraintError - computes constraint error from body terms
+   AI name (med): Constraint error variant with alternate term ordering */
 
-float10 FUN_00beb3d0(float *param_1,int param_2,int param_3,int param_4,float param_5,float param_6)
+float10 Constraint_ComputeErrorTermB
+                  (float *param_1,int param_2,int param_3,int param_4,float param_5,float param_6)
 
 {
   float fVar1;
@@ -8071,12 +8122,14 @@ float10 FUN_00beb3d0(float *param_1,int param_2,int param_3,int param_4,float pa
 
 
 
-// 00beb710  FUN_00beb710
+// 00beb710  Constraint_ComputeRelVelocity
 
-/* AI guess (low): Math_ComputeRelativeVelocity - Vector velocity computation with factors */
+/* AI guess (low): Math_ComputeRelativeVelocity - Vector velocity computation with factors
+   AI name (med): Relative velocity term from two bodies with factors */
 
-float10 FUN_00beb710(float *param_1,int param_2,int param_3,int param_4,float param_5,float param_6,
-                    float param_7)
+float10 Constraint_ComputeRelVelocity
+                  (float *param_1,int param_2,int param_3,int param_4,float param_5,float param_6,
+                  float param_7)
 
 {
   float fVar1;
@@ -8102,11 +8155,13 @@ float10 FUN_00beb710(float *param_1,int param_2,int param_3,int param_4,float pa
 
 
 
-// 00beb910  FUN_00beb910
+// 00beb910  Constraint_ComputeRelVelocityErr
 
-/* AI guess (low): Phys_ComputeRelativeError - dot-product error value from pair of bodies */
+/* AI guess (low): Phys_ComputeRelativeError - dot-product error value from pair of bodies
+   AI name (med): Relative velocity error against param_1[7] baseline */
 
-float10 FUN_00beb910(float *param_1,int param_2,int param_3,int param_4,float param_5,float param_6)
+float10 Constraint_ComputeRelVelocityErr
+                  (float *param_1,int param_2,int param_3,int param_4,float param_5,float param_6)
 
 {
   float fVar1;
@@ -8132,11 +8187,12 @@ float10 FUN_00beb910(float *param_1,int param_2,int param_3,int param_4,float pa
 
 
 
-// 00bebb10  FUN_00bebb10
+// 00bebb10  Mat_ResetByMaskFlags
 
-/* AI guess (low): Unk_ProcessBytes2 - Byte processing, no callees */
+/* AI guess (low): Unk_ProcessBytes2 - Byte processing, no callees
+   AI name (med): Zeros blocks per mask bits, sets identity diagonal */
 
-void FUN_00bebb10(byte *param_1,char param_2,int param_3,int param_4)
+void Mat_ResetByMaskFlags(byte *param_1,char param_2,int param_3,int param_4)
 
 {
   if (*param_1 != 0) {
@@ -8243,11 +8299,12 @@ void ResetFlagsAndFields(byte *param_1,int param_2)
 
 
 
-// 00bebcd0  FUN_00bebcd0
+// 00bebcd0  Pack_SelectTwoBitValue
 
-/* AI guess (low): Pack_CopyTwoBitSelect - selects one of two values by two-bit code */
+/* AI guess (low): Pack_CopyTwoBitSelect - selects one of two values by two-bit code
+   AI name (med): Selects one of two stored values by 2-bit code */
 
-void FUN_00bebcd0(int param_1,int param_2,int param_3,int param_4)
+void Pack_SelectTwoBitValue(int param_1,int param_2,int param_3,int param_4)
 
 {
   byte *pbVar1;
@@ -8266,7 +8323,9 @@ void FUN_00bebcd0(int param_1,int param_2,int param_3,int param_4)
 
 // 00bebd30  FUN_00bebd30
 
-/* AI guess (low): Class_BuildLargeParamBlock - large local frame, many stored parameters */
+/* AI guess (low): Class_BuildLargeParamBlock - large local frame, many stored parameters
+   AI guess (low): Class_BuildLargeParamBlock - Large local frame, many stored parameters, truncated
+    */
 
 void FUN_00bebd30(undefined4 param_1,int param_2,undefined4 param_3,undefined4 *param_4,int *param_5
                  )
@@ -8518,10 +8577,10 @@ void FUN_00bebd30(undefined4 param_1,int param_2,undefined4 param_3,undefined4 *
   local_19c = *(undefined4 *)(param_2 + 0x3b4);
   local_198 = *(undefined4 *)(param_2 + 0x3b8);
   local_194 = *(undefined4 *)(param_2 + 0x3bc);
-  FUN_00bebb10(param_3,param_1,&local_310,&local_250);
+  Mat_ResetByMaskFlags(param_3,param_1,&local_310,&local_250);
   ResetFlagsAndFields(param_3,param_4);
-  FUN_00c21700(param_2,param_4);
-  FUN_00c21be0(local_d0,param_2,*param_5);
+  Wrap_ClearFourSlots_b41340(param_2,param_4);
+  Mat_AccumulateBlockJacobian(local_d0,param_2,*param_5);
   *(undefined4 *)(param_2 + 0xc0) = local_310;
   pfVar1 = (float *)(param_2 + 0xc0);
   *(undefined4 *)(param_2 + 0xc4) = local_30c;
@@ -8651,7 +8710,7 @@ void FUN_00bebd30(undefined4 param_1,int param_2,undefined4 param_3,undefined4 *
   local_d8 = *(undefined4 *)(param_2 + 0x178);
   local_d4 = *(undefined4 *)(param_2 + 0x17c);
   AK::SoundEngine::CancelBankCallbackCookie_dup(pfVar1,&local_190);
-  FUN_00c21be0(param_2 + 0x180,pfVar1,&local_250);
+  Mat_AccumulateBlockJacobian(param_2 + 0x180,pfVar1,&local_250);
   *param_4 = *(undefined4 *)(param_2 + 0x300);
   param_4[1] = *(undefined4 *)(param_2 + 0x304);
   param_4[2] = *(undefined4 *)(param_2 + 0x308);
@@ -8707,11 +8766,12 @@ void FUN_00bebd30(undefined4 param_1,int param_2,undefined4 param_3,undefined4 *
 
 
 
-// 00bec940  FUN_00bec940
+// 00bec940  Solver_AccumulateRowTerms
 
-/* AI guess (low): Phys_AccumulateSolverRows - accumulates solver rows from body pair data */
+/* AI guess (low): Phys_AccumulateSolverRows - accumulates solver rows from body pair data
+   AI name (med): Accumulates solver row terms over body pairs */
 
-void FUN_00bec940(int *param_1,int param_2)
+void Solver_AccumulateRowTerms(int *param_1,int param_2)
 
 {
   int *piVar1;
@@ -8835,11 +8895,12 @@ void FUN_00bec940(int *param_1,int param_2)
 
 
 
-// 00bed170  FUN_00bed170
+// 00bed170  Constraint_ComputeEdgeRow
 
-/* AI guess (low): Mesh_ComputeEdgeTerm - Computes edge term from neighbour vertex data */
+/* AI guess (low): Mesh_ComputeEdgeTerm - Computes edge term from neighbour vertex data
+   AI name (med): Edge constraint term from neighbour vertex data */
 
-void FUN_00bed170(int param_1,int param_2,int *param_3,int param_4)
+void Constraint_ComputeEdgeRow(int param_1,int param_2,int *param_3,int param_4)
 
 {
   float fVar1;
@@ -8873,11 +8934,12 @@ void FUN_00bed170(int param_1,int param_2,int *param_3,int param_4)
 
 
 
-// 00bed3c0  FUN_00bed3c0
+// 00bed3c0  Skel_ComputeBoneDeltas
 
-/* AI guess (low): Skel_ComputeDeltas - Accumulates transform deltas per bone */
+/* AI guess (low): Skel_ComputeDeltas - Accumulates transform deltas per bone
+   AI name (med): Accumulates per-bone transform deltas via 4x4 multiply */
 
-void FUN_00bed3c0(int param_1,undefined4 *param_2)
+void Skel_ComputeBoneDeltas(int param_1,undefined4 *param_2)
 
 {
   int iVar1;
@@ -8930,11 +8992,12 @@ void FUN_00bed3c0(int param_1,undefined4 *param_2)
 
 
 
-// 00bed4d0  FUN_00bed4d0
+// 00bed4d0  Physics_FindMaxPenetration
 
-/* AI guess (low): Physics_FindMaxPenetration - scans for maximum penetration axis */
+/* AI guess (low): Physics_FindMaxPenetration - scans for maximum penetration axis
+   AI name (med): Scans bodies for max penetration axis, 1.05 margin */
 
-void FUN_00bed4d0(int param_1,int *param_2,int *param_3,float *param_4)
+void Physics_FindMaxPenetration(int param_1,int *param_2,int *param_3,float *param_4)
 
 {
   byte *pbVar1;
@@ -9038,7 +9101,7 @@ void FUN_00bed4d0(int param_1,int *param_2,int *param_3,float *param_4)
 // 00bed6f0  FUN_00bed6f0
 
 /* AI guess (low): Mesh_BuildTangentFrame - Builds tangent frame from triangle data; body truncated
-    */
+   AI guess (low): Mesh_BuildTangentFrame - Tangent frame from triangle data, body truncated */
 
 void FUN_00bed6f0(int *param_1,int *param_2,int *param_3)
 
@@ -9321,7 +9384,7 @@ void FUN_00bed6f0(int *param_1,int *param_2,int *param_3)
       local_18 = 0x3f800000;
     }
     else {
-      FUN_00c21700(&local_d0,iVar6 + 0x300);
+      Wrap_ClearFourSlots_b41340(&local_d0,iVar6 + 0x300);
     }
     Mat4x4_MultiplyPair(&local_220,&local_d0,&local_270);
     Mat4x4_MultiplyPair(&local_240,iVar6 + 0x600,&local_1e0);
@@ -9855,7 +9918,9 @@ void Havok::hk_00bee170(int param_1,float *param_2,int param_3,int param_4,int p
 
 // 00beee20  FUN_00beee20
 
-/* AI guess (low): Matrix_ExpandPowerOfTwo - builds matrix with power-of-two scaling, cut off */
+/* AI guess (low): Matrix_ExpandPowerOfTwo - builds matrix with power-of-two scaling, cut off
+   AI guess (low): Matrix_BuildPowerOfTwoCase - Power-of-two test then builds scaled matrix, cut off
+    */
 
 void FUN_00beee20(int param_1,int param_2,int param_3,int param_4)
 
@@ -10106,11 +10171,13 @@ void Havok::hk_00bef1c0(float *param_1,undefined4 param_2,int *param_3)
 
 
 
-// 00bef4e0  FUN_00bef4e0
+// 00bef4e0  Mat3_MultiplyBlockStore
 
-/* AI guess (low): Mat3_MultiplyBlockStore - multiplies 3x3 blocks into 4x4 storage */
+/* AI guess (low): Mat3_MultiplyBlockStore - multiplies 3x3 blocks into 4x4 storage
+   AI name (med): Multiplies 3x3 blocks into 4x4 storage */
 
-void FUN_00bef4e0(int param_1,int param_2,int param_3,int param_4,int param_5,int param_6)
+void Mat3_MultiplyBlockStore
+               (int param_1,int param_2,int param_3,int param_4,int param_5,int param_6)
 
 {
   float fVar1;
@@ -10171,7 +10238,9 @@ void FUN_00bef4e0(int param_1,int param_2,int param_3,int param_4,int param_5,in
 // 00bef750  FUN_00bef750
 
 /* AI guess (low): Math_AccumulateMatrixRows - Accumulates weighted matrix rows over bone set
-   (truncated) */
+   (truncated)
+   AI guess (low): Math_AccumulateMatrixRows - Accumulates weighted matrix rows over bones,
+   truncated */
 
 void FUN_00bef750(int param_1,float *param_2,int param_3,int param_4,int param_5,int param_6,
                  float *param_7)
@@ -10301,11 +10370,12 @@ void FUN_00bef750(int param_1,float *param_2,int param_3,int param_4,int param_5
 
 
 
-// 00befd80  FUN_00befd80
+// 00befd80  Constraint_ComputeLimitValue
 
-/* AI guess (low): Constraint_ComputeLimitValue - switch on constraint type, clamps limit value */
+/* AI guess (low): Constraint_ComputeLimitValue - switch on constraint type, clamps limit value
+   AI name (med): Switches on constraint type, clamps limit value */
 
-void FUN_00befd80(float param_1,float *param_2,float *param_3)
+void Constraint_ComputeLimitValue(float param_1,float *param_2,float *param_3)
 
 {
   float fVar1;
@@ -10490,11 +10560,12 @@ void Constraint_ComputeEffectiveMass
 
 
 
-// 00bf02c0  FUN_00bf02c0
+// 00bf02c0  Emitter_WriteType9Record
 
-/* AI guess (low): Stream_EmitRecord9_00bf02c0 - writes float record with type byte 9 */
+/* AI guess (low): Stream_EmitRecord9_00bf02c0 - writes float record with type byte 9
+   AI name (med): Stores scaled floats and writes type-9 record */
 
-void FUN_00bf02c0(float *param_1,int param_2,int param_3,undefined4 *param_4)
+void Emitter_WriteType9Record(float *param_1,int param_2,int param_3,undefined4 *param_4)
 
 {
   float fVar1;
@@ -10516,11 +10587,13 @@ void FUN_00bf02c0(float *param_1,int param_2,int param_3,undefined4 *param_4)
 
 
 
-// 00bf0370  FUN_00bf0370
+// 00bf0370  Solver_ComputeImpulseScalar
 
-/* AI guess (low): Solver_ComputeImpulseScalar - Computes scalar impulse from inverse mass terms */
+/* AI guess (low): Solver_ComputeImpulseScalar - Computes scalar impulse from inverse mass terms
+   AI name (med): Scalar impulse from inverse mass terms */
 
-float10 FUN_00bf0370(int param_1,int param_2,float *param_3,float param_4,float param_5)
+float10 Solver_ComputeImpulseScalar
+                  (int param_1,int param_2,float *param_3,float param_4,float param_5)
 
 {
   float fVar1;
@@ -10549,7 +10622,8 @@ float10 FUN_00bf0370(int param_1,int param_2,float *param_3,float param_4,float 
 
 // 00bf05c0  FUN_00bf05c0
 
-/* AI guess (low): Reset_Fields_bf05c0 - Zeroes three fields of object */
+/* AI guess (low): Reset_Fields_bf05c0 - Zeroes three fields of object
+   AI guess (low): Unk_ZeroFields0x0C0x140x1C - Zeroes three object fields, no callees */
 
 void FUN_00bf05c0(int param_1)
 
@@ -10565,7 +10639,8 @@ void FUN_00bf05c0(int param_1)
 // 00bf06c0  FUN_00bf06c0
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-/* AI guess (low): Anim_EvaluateBoneTracks - evaluates bone animation tracks, body cut */
+/* AI guess (low): Anim_EvaluateBoneTracks - evaluates bone animation tracks, body cut
+   AI guess (low): Anim_EvaluateBoneTracks - Evaluates bone tracks and emits record, body cut */
 
 void FUN_00bf06c0(int param_1,int param_2,char param_3,undefined4 *param_4)
 
@@ -11081,12 +11156,14 @@ LAB_00bf1236:
 
 
 
-// 00bf1ff0  FUN_00bf1ff0
+// 00bf1ff0  Quat_NormalizeBlendAngle
 
-/* AI guess (low): Quat_NormalizeAndCross - normalizes two vectors and computes cross product */
+/* AI guess (low): Quat_NormalizeAndCross - normalizes two vectors and computes cross product
+   AI name (med): Normalizes two quaternions, blends, computes Atan2 angle */
 
-void FUN_00bf1ff0(float *param_1,float *param_2,float *param_3,float *param_4,float *param_5,
-                 float *param_6)
+void Quat_NormalizeBlendAngle
+               (float *param_1,float *param_2,float *param_3,float *param_4,float *param_5,
+               float *param_6)
 
 {
   float fVar1;
@@ -11142,11 +11219,12 @@ void FUN_00bf1ff0(float *param_1,float *param_2,float *param_3,float *param_4,fl
 
 
 
-// 00bf2260  FUN_00bf2260
+// 00bf2260  Math_ComputeLinearError
 
-/* AI guess (low): Math_ComputeLinearError - computes linear dot-product error term */
+/* AI guess (low): Math_ComputeLinearError - computes linear dot-product error term
+   AI name (med): Linear dot-product error term from body pair */
 
-float10 FUN_00bf2260(float *param_1,int param_2,int param_3)
+float10 Math_ComputeLinearError(float *param_1,int param_2,int param_3)
 
 {
   return (float10)(param_1[3] -
@@ -11176,11 +11254,12 @@ float10 Physics_ComputeConstraintResidual(float *param_1,int param_2,int param_3
 
 
 
-// 00bf2400  FUN_00bf2400
+// 00bf2400  Math_ComputeWeightedErrorSum
 
-/* AI guess (low): Math_ComputePlaneDistanceSum - weighted sum of 14 products */
+/* AI guess (low): Math_ComputePlaneDistanceSum - weighted sum of 14 products
+   AI name (med): Weighted sum of fourteen body-pair products */
 
-float10 FUN_00bf2400(float *param_1,int param_2,int param_3)
+float10 Math_ComputeWeightedErrorSum(float *param_1,int param_2,int param_3)
 
 {
   return (float10)(param_1[3] -
@@ -11198,11 +11277,13 @@ float10 FUN_00bf2400(float *param_1,int param_2,int param_3)
 
 
 
-// 00bf2520  FUN_00bf2520
+// 00bf2520  Physics_ComputeProjectionPair
 
-/* AI guess (low): Physics_ComputeProjectionTerms - computes two projection terms from body data */
+/* AI guess (low): Physics_ComputeProjectionTerms - computes two projection terms from body data
+   AI name (med): Computes two projection terms from body pair */
 
-void FUN_00bf2520(float *param_1,int param_2,int param_3,undefined4 param_4,float *param_5)
+void Physics_ComputeProjectionPair
+               (float *param_1,int param_2,int param_3,undefined4 param_4,float *param_5)
 
 {
   *param_5 = param_1[3] -
@@ -11227,11 +11308,13 @@ void FUN_00bf2520(float *param_1,int param_2,int param_3,undefined4 param_4,floa
 
 
 
-// 00bf2700  FUN_00bf2700
+// 00bf2700  Physics_ComputeProjectionTriple
 
-/* AI guess (low): Unk_TransformFloats - Transforms floats via params */
+/* AI guess (low): Unk_TransformFloats - Transforms floats via params
+   AI name (med): Computes three projection terms from body pair */
 
-void FUN_00bf2700(float *param_1,int param_2,int param_3,undefined4 param_4,float *param_5)
+void Physics_ComputeProjectionTriple
+               (float *param_1,int param_2,int param_3,undefined4 param_4,float *param_5)
 
 {
   *param_5 = param_1[3] -
@@ -11377,11 +11460,12 @@ void Anim_AccumulateBoneWeight(float param_1,float *param_2,int param_3,int para
 
 
 
-// 00bf2c30  FUN_00bf2c30
+// 00bf2c30  Physics_ApplyImpulse
 
-/* AI guess (low): Physics_ApplyImpulse - accumulates impulse into two body velocity sets */
+/* AI guess (low): Physics_ApplyImpulse - accumulates impulse into two body velocity sets
+   AI name (med): Accumulates impulse into two body velocity sets */
 
-void FUN_00bf2c30(float param_1,float *param_2,int param_3,int param_4,float *param_5)
+void Physics_ApplyImpulse(float param_1,float *param_2,int param_3,int param_4,float *param_5)
 
 {
   float fVar1;
@@ -11530,11 +11614,13 @@ void Physics_IntegrateStep(float param_1,float *param_2,int param_3,int param_4,
 
 
 
-// 00bf2ff0  FUN_00bf2ff0
+// 00bf2ff0  Physics_ApplyImpulseRowPair
 
-/* AI guess (low): Unk_ComputeFloats - Computes floats with params */
+/* AI guess (low): Unk_ComputeFloats - Computes floats with params
+   AI name (med): Applies impulse rows to two bodies, truncated */
 
-void FUN_00bf2ff0(float param_1,float param_2,float *param_3,int param_4,int param_5,float *param_6)
+void Physics_ApplyImpulseRowPair
+               (float param_1,float param_2,float *param_3,int param_4,int param_5,float *param_6)
 
 {
   float fVar1;
@@ -11742,7 +11828,8 @@ void Phys_IntegrateStateStep(int param_1,char param_2)
 
 // 00bf35d0  FUN_00bf35d0
 
-/* AI guess (low): Physics_SolveChain - iterative solve across chain, body truncated */
+/* AI guess (low): Physics_SolveChain - iterative solve across chain, body truncated
+   AI guess (low): Solver_UpdateChainRows - Iterative chain solve over rows, body truncated */
 
 void FUN_00bf35d0(int param_1,undefined4 param_2,int param_3,int param_4,int param_5)
 
@@ -11875,11 +11962,12 @@ void FUN_00bf35d0(int param_1,undefined4 param_2,int param_3,int param_4,int par
 
 
 
-// 00bf3cb0  FUN_00bf3cb0
+// 00bf3cb0  Solver_ComputeRowJacobian
 
-/* AI guess (low): Solver_ComputeRowJacobian - solver row math over body pairs, jacobian terms */
+/* AI guess (low): Solver_ComputeRowJacobian - solver row math over body pairs, jacobian terms
+   AI name (med): Solver row Jacobian terms over body pairs */
 
-void FUN_00bf3cb0(int param_1,undefined4 param_2,int param_3,int param_4,int param_5)
+void Solver_ComputeRowJacobian(int param_1,undefined4 param_2,int param_3,int param_4,int param_5)
 
 {
   int iVar1;
@@ -12145,11 +12233,12 @@ void FUN_00bf3cb0(int param_1,undefined4 param_2,int param_3,int param_4,int par
 
 
 
-// 00bf5220  FUN_00bf5220
+// 00bf5220  Records_ClearByType
 
-/* AI guess (low): Records_ClearByType - loops 0x80-byte records clearing by type byte */
+/* AI guess (low): Records_ClearByType - loops 0x80-byte records clearing by type byte
+   AI name (med): Clears 0x80-byte records by type byte */
 
-undefined4 FUN_00bf5220(int param_1,char *param_2,char *param_3)
+undefined4 Records_ClearByType(int param_1,char *param_2,char *param_3)
 
 {
   char cVar1;
@@ -12267,11 +12356,14 @@ undefined4 FUN_00bf5220(int param_1,char *param_2,char *param_3)
 
 
 
-// 00bf5330  FUN_00bf5330
+// 00bf5330  Physics_ApplyCollisionBlend
 
-/* AI guess (low): Physics_ApplyCollisionBlend - accumulates collision contact results */
+/* AI guess (low): Physics_ApplyCollisionBlend - accumulates collision contact results
+   AI name (med): Accumulates collision contact results into body state */
 
-undefined4 FUN_00bf5330(float *param_1,int param_2,char *param_3,char *param_4,undefined1 *param_5)
+undefined4
+Physics_ApplyCollisionBlend
+          (float *param_1,int param_2,char *param_3,char *param_4,undefined1 *param_5)
 
 {
   float *pfVar1;
@@ -12596,7 +12688,8 @@ LAB_00bf5abf:
 
 // 00bf5d30  FUN_00bf5d30
 
-/* AI guess (low): Physics_StepSolverPass - large per-body solver pass with arrays */
+/* AI guess (low): Physics_StepSolverPass - large per-body solver pass with arrays
+   AI guess (low): Physics_StepSolverPass - Large per-body solver pass, body truncated */
 
 void FUN_00bf5d30(undefined4 param_1,int param_2,int param_3,int param_4,int param_5)
 
@@ -12671,7 +12764,7 @@ void FUN_00bf5d30(undefined4 param_1,int param_2,int param_3,int param_4,int par
       iVar27 = iVar27 + 0x40;
     } while (iVar28 < (int)local_1bc);
   }
-  FUN_00bec940(&local_1c0,local_194);
+  Solver_AccumulateRowTerms(&local_1c0,local_194);
   iVar28 = 0;
   if (0 < (int)local_1bc) {
     do {
@@ -12682,40 +12775,40 @@ void FUN_00bf5d30(undefined4 param_1,int param_2,int param_3,int param_4,int par
           *(undefined4 *)(local_194 + 0x10 + (iVar27 + iVar28 * 8) * 4) = 0;
         }
         else if (bVar23 != 0) {
-          FUN_00bebcd0(iVar28,iVar27,local_19c,local_194);
+          Pack_SelectTwoBitValue(iVar28,iVar27,local_19c,local_194);
         }
         iVar27 = iVar27 + 1;
       } while (iVar27 < 3);
       iVar28 = iVar28 + 1;
     } while (iVar28 < (int)local_1bc);
   }
-  FUN_00bed3c0(&local_1c0,local_198);
+  Skel_ComputeBoneDeltas(&local_1c0,local_198);
   local_1c4 = 0;
   local_1cc = (float *)0xffffffff;
   local_1c8 = (float *)0xffffffff;
   FUN_00bed6f0(&local_1c0,&local_1cc,&local_1c8,&local_1c4,local_19c);
   while (-1 < (int)local_1cc) {
     FUN_00beee20(local_1cc,local_1bc,local_19c,local_1a0);
-    FUN_00bed170(local_1cc,local_1c8,&local_1c0,local_194);
-    FUN_00bed3c0(&local_1c0,local_198);
+    Constraint_ComputeEdgeRow(local_1cc,local_1c8,&local_1c0,local_194);
+    Skel_ComputeBoneDeltas(&local_1c0,local_198);
     local_1c4 = 0;
     local_1cc = (float *)0xffffffff;
     local_1c8 = (float *)0xffffffff;
     FUN_00bed6f0(&local_1c0,&local_1cc,&local_1c8,&local_1c4,local_19c);
   }
-  FUN_00bed3c0(&local_1c0,local_198);
+  Skel_ComputeBoneDeltas(&local_1c0,local_198);
   local_1c4 = 0;
   local_1cc = (float *)0xffffffff;
   local_1c8 = (float *)0xffffffff;
-  FUN_00bed4d0(&local_1c0,&local_1cc,&local_1c8,&local_1c4,local_19c);
+  Physics_FindMaxPenetration(&local_1c0,&local_1cc,&local_1c8,&local_1c4,local_19c);
   while (-1 < (int)local_1cc) {
     FUN_00beee20(local_1cc,local_1bc,local_19c,local_1a0);
-    FUN_00bebcd0(local_1cc,local_1c8,local_19c,local_194);
-    FUN_00bed3c0(&local_1c0,local_198);
+    Pack_SelectTwoBitValue(local_1cc,local_1c8,local_19c,local_194);
+    Skel_ComputeBoneDeltas(&local_1c0,local_198);
     local_1c4 = 0;
     local_1cc = (float *)0xffffffff;
     local_1c8 = (float *)0xffffffff;
-    FUN_00bed4d0(&local_1c0,&local_1cc,&local_1c8,&local_1c4,local_19c);
+    Physics_FindMaxPenetration(&local_1c0,&local_1cc,&local_1c8,&local_1c4,local_19c);
   }
   local_1c4 = local_1bc - 1;
   if (-1 < local_1c4) {
@@ -13707,7 +13800,7 @@ LAB_00bf6c00:
       *(float *)(iVar20 + 0x24) = *(float *)(iVar20 + 0x24) + fStack_aec;
       *(float *)(iVar20 + 0x28) = *(float *)(iVar20 + 0x28) + fStack_ae8;
       *local_cc8 = fVar8 + *local_cc8;
-      iVar16 = FUN_00c0a880(param_2);
+      iVar16 = Table_LookupByteFlag(param_2);
       local_cc8 = local_cc8 + iVar16;
       pcVar15 = (char *)Copy_Byte(&uStack_cb5,local_ccc + 6);
       local_ccc = local_ccc + 0xc;
@@ -13811,7 +13904,7 @@ LAB_00bf6c00:
       *(float *)(iVar20 + 0x24) = *(float *)(iVar20 + 0x24) + fStack_aac;
       *(float *)(iVar20 + 0x28) = *(float *)(iVar20 + 0x28) + fStack_aa8;
       *local_cc8 = fVar8 + *local_cc8;
-      iVar16 = FUN_00c0a880(param_2);
+      iVar16 = Table_LookupByteFlag(param_2);
       local_cc8 = local_cc8 + iVar16;
       pcVar15 = (char *)Copy_Byte(&uStack_cb8,local_ccc + 10);
       local_ccc = local_ccc + 0x10;
@@ -13907,7 +14000,7 @@ LAB_00bf6c00:
         *(float *)(iVar20 + 0x28) = *(float *)(iVar20 + 0x28) + fStack_9e8;
         *local_cc8 = fVar2 + *local_cc8;
       }
-      iVar16 = FUN_00c0a880(param_2);
+      iVar16 = Table_LookupByteFlag(param_2);
       local_cc8 = local_cc8 + iVar16;
       pcVar15 = (char *)Copy_Byte(&uStack_cb6,local_ccc + 10);
       local_ccc = local_ccc + 0x10;
@@ -13971,7 +14064,7 @@ LAB_00bf6c00:
       *(float *)(iVar20 + 0x24) = fStack_a6c + *(float *)(iVar20 + 0x24);
       *(float *)(iVar20 + 0x28) = *(float *)(iVar20 + 0x28) + fStack_a68;
       *local_cc8 = (float)local_ccc + *local_cc8;
-      iVar16 = FUN_00c0a880(param_2);
+      iVar16 = Table_LookupByteFlag(param_2);
       local_cc8 = local_cc8 + iVar16;
       pcVar15 = (char *)Copy_Byte(&uStack_cb4,local_cc4 + 10);
       local_cc4 = local_cc4 + 0x10;
@@ -14090,7 +14183,7 @@ LAB_00bf6c00:
       *(float *)(iVar20 + 0x24) = *(float *)(iVar20 + 0x24) + fStack_9ac;
       *(float *)(iVar20 + 0x28) = *(float *)(iVar20 + 0x28) + fStack_9a8;
       *local_cc8 = (float)local_cc4 + *local_cc8;
-      iVar16 = FUN_00c0a880(param_2);
+      iVar16 = Table_LookupByteFlag(param_2);
       local_cc8 = local_cc8 + iVar16;
       pcVar15 = (char *)Copy_Byte(&uStack_cb2,local_cc0 + 7);
       local_cc0 = local_cc0 + 0x14;
@@ -14181,7 +14274,7 @@ LAB_00bf6c00:
       *(float *)(iVar20 + 0x24) = *(float *)(iVar20 + 0x24) + fStack_93c;
       *(float *)(iVar20 + 0x28) = *(float *)(iVar20 + 0x28) + fStack_938;
       *local_cc8 = fVar2 + *local_cc8;
-      iVar16 = FUN_00c0a880(param_2);
+      iVar16 = Table_LookupByteFlag(param_2);
       local_cc8 = local_cc8 + iVar16;
       pcVar15 = (char *)Copy_Byte(&uStack_cb7,local_ccc + 2);
       local_ccc = local_ccc + 8;
@@ -14267,7 +14360,7 @@ LAB_00bf6c00:
         *(float *)(iVar20 + 0x28) = *(float *)(iVar20 + 0x28) + fStack_808;
         *local_cc8 = fVar3 + *local_cc8;
       }
-      iVar16 = FUN_00c0a880(param_2);
+      iVar16 = Table_LookupByteFlag(param_2);
       local_cc8 = local_cc8 + iVar16;
       pcVar15 = (char *)Copy_Byte(&uStack_cb1,local_ccc + 6);
       local_ccc = local_ccc + 0xc;
@@ -14308,7 +14401,7 @@ LAB_00bf6c00:
       *(float *)(iVar20 + 0x24) = fStack_84c + *(float *)(iVar20 + 0x24);
       *(float *)(iVar20 + 0x28) = *(float *)(iVar20 + 0x28) + fStack_848;
       *local_cc8 = (float)local_ccc + *local_cc8;
-      iVar16 = FUN_00c0a880(param_2);
+      iVar16 = Table_LookupByteFlag(param_2);
       local_cc8 = local_cc8 + iVar16;
       pcVar15 = (char *)Copy_Byte(&uStack_cba,local_cc0 + 6);
       local_cc0 = local_cc0 + 0xc;
@@ -14387,7 +14480,7 @@ LAB_00bf6c00:
       *(float *)(iVar20 + 0x24) = *(float *)(iVar20 + 0x24) + fStack_7ac;
       *(float *)(iVar20 + 0x28) = fStack_7a8 + *(float *)(iVar20 + 0x28);
       *local_cc8 = (float)local_cc0 + *local_cc8;
-      iVar16 = FUN_00c0a880(param_2);
+      iVar16 = Table_LookupByteFlag(param_2);
       local_cc8 = local_cc8 + iVar16;
       pcVar15 = (char *)Copy_Byte(&uStack_cb9,local_cc4 + 7);
       local_cc4 = local_cc4 + 0x10;
@@ -15120,7 +15213,7 @@ joined_r0x00bf92e1:
     pfVar18 = (float *)((int)param_2 + (int)param_2[1]);
     goto LAB_00bf6c00;
   case 0x19:
-    FUN_00bf3cb0(param_1,&local_6a8,param_3,param_2,local_cc8);
+    Solver_ComputeRowJacobian(param_1,&local_6a8,param_3,param_2,local_cc8);
     local_cc8 = local_cc8 + (uint)*(ushort *)((int)param_2 + 2) * 3;
     pfVar17 = local_cc8;
     pfVar18 = (float *)((int)param_2 + (int)param_2[1]);
@@ -15139,7 +15232,8 @@ joined_r0x00bf92e1:
 
 // 00bfc200  FUN_00bfc200
 
-/* AI guess (low): Img_BlendPixelRows - Blends pixel rows with per-channel math, body cut */
+/* AI guess (low): Img_BlendPixelRows - Blends pixel rows with per-channel math, body cut
+   AI guess (low): Img_BlendPixelRows - Per-channel pixel row blend, body truncated */
 
 undefined4 FUN_00bfc200(float *param_1,float *param_2,char *param_3,float *param_4)
 
@@ -16075,7 +16169,7 @@ LAB_00bfc312:
       *(float *)(pcVar35 + 0x24) = fStack_b0c + *(float *)(pcVar35 + 0x24);
       *(float *)(pcVar35 + 0x28) = fStack_b08 + *(float *)(pcVar35 + 0x28);
       *local_d60 = fVar9 + *local_d60;
-      iVar18 = FUN_00c0a880(pfVar27);
+      iVar18 = Table_LookupByteFlag(pfVar27);
       local_d60 = local_d60 + iVar18;
       pcVar17 = (char *)Copy_Byte(&uStack_d4b,local_d64 + 6);
       local_d64 = local_d64 + 0xc;
@@ -16179,7 +16273,7 @@ LAB_00bfc312:
       *(float *)(pcVar35 + 0x24) = fStack_acc + *(float *)(pcVar35 + 0x24);
       *(float *)(pcVar35 + 0x28) = fStack_ac8 + *(float *)(pcVar35 + 0x28);
       *local_d60 = fVar9 + *local_d60;
-      iVar18 = FUN_00c0a880(pfVar27);
+      iVar18 = Table_LookupByteFlag(pfVar27);
       local_d60 = local_d60 + iVar18;
       pcVar17 = (char *)Copy_Byte(&uStack_d51,local_d64 + 10);
       local_d64 = local_d64 + 0x10;
@@ -16275,7 +16369,7 @@ LAB_00bfc312:
         *(float *)(pcVar35 + 0x28) = fStack_a08 + *(float *)(pcVar35 + 0x28);
         *local_d60 = fVar3 + *local_d60;
       }
-      iVar18 = FUN_00c0a880(pfVar27);
+      iVar18 = Table_LookupByteFlag(pfVar27);
       local_d60 = local_d60 + iVar18;
       pcVar17 = (char *)Copy_Byte(&uStack_d4f,local_d64 + 10);
       local_d64 = local_d64 + 0x10;
@@ -16339,7 +16433,7 @@ LAB_00bfc312:
       *(float *)(pcVar35 + 0x24) = fStack_a8c + *(float *)(pcVar35 + 0x24);
       *(float *)(pcVar35 + 0x28) = fStack_a88 + *(float *)(pcVar35 + 0x28);
       *local_d60 = (float)local_d64 + *local_d60;
-      iVar18 = FUN_00c0a880(pfVar27);
+      iVar18 = Table_LookupByteFlag(pfVar27);
       local_d60 = local_d60 + iVar18;
       pcVar17 = (char *)Copy_Byte(&uStack_d50,local_d5c + 10);
       local_d5c = local_d5c + 0x10;
@@ -16458,7 +16552,7 @@ LAB_00bfc312:
       *(float *)(pcVar35 + 0x24) = fStack_9cc + *(float *)(pcVar35 + 0x24);
       *(float *)(pcVar35 + 0x28) = fStack_9c8 + *(float *)(pcVar35 + 0x28);
       *local_d60 = (float)local_d5c + *local_d60;
-      iVar18 = FUN_00c0a880(pfVar27);
+      iVar18 = Table_LookupByteFlag(pfVar27);
       local_d60 = local_d60 + iVar18;
       pcVar17 = (char *)Copy_Byte(&uStack_d4d,local_d58 + 7);
       local_d58 = local_d58 + 0x14;
@@ -16555,7 +16649,7 @@ LAB_00bfc312:
       *(float *)(pcVar35 + 0x24) = fStack_7ac + *(float *)(pcVar35 + 0x24);
       *(float *)(pcVar35 + 0x28) = fStack_7a8 + *(float *)(pcVar35 + 0x28);
       *local_d60 = fVar3 + *local_d60;
-      iVar18 = FUN_00c0a880(pfVar27);
+      iVar18 = Table_LookupByteFlag(pfVar27);
       local_d60 = local_d60 + iVar18;
       pcVar17 = (char *)Copy_Byte(&uStack_d4a,local_d64 + 2);
       local_d64 = local_d64 + 8;
@@ -16641,7 +16735,7 @@ LAB_00bfc312:
         *(float *)(pcVar35 + 0x28) = fStack_768 + *(float *)(pcVar35 + 0x28);
         *local_d60 = fVar4 + *local_d60;
       }
-      iVar18 = FUN_00c0a880(pfVar27);
+      iVar18 = Table_LookupByteFlag(pfVar27);
       local_d60 = local_d60 + iVar18;
       pcVar17 = (char *)Copy_Byte(&uStack_d52,local_d64 + 6);
       local_d64 = local_d64 + 0xc;
@@ -16682,7 +16776,7 @@ LAB_00bfc312:
       *(float *)(pcVar35 + 0x24) = fStack_79c + *(float *)(pcVar35 + 0x24);
       *(float *)(pcVar35 + 0x28) = fStack_798 + *(float *)(pcVar35 + 0x28);
       *local_d60 = (float)local_d64 + *local_d60;
-      iVar18 = FUN_00c0a880(pfVar27);
+      iVar18 = Table_LookupByteFlag(pfVar27);
       local_d60 = local_d60 + iVar18;
       pcVar17 = (char *)Copy_Byte(&uStack_d4c,local_d58 + 6);
       local_d58 = local_d58 + 0xc;
@@ -16761,7 +16855,7 @@ LAB_00bfc312:
       *(float *)(pcVar35 + 0x24) = fStack_70c + *(float *)(pcVar35 + 0x24);
       *(float *)(pcVar35 + 0x28) = fStack_708 + *(float *)(pcVar35 + 0x28);
       *local_d60 = (float)local_d58 + *local_d60;
-      iVar18 = FUN_00c0a880(pfVar27);
+      iVar18 = Table_LookupByteFlag(pfVar27);
       local_d60 = local_d60 + iVar18;
       pcVar17 = (char *)Copy_Byte(&uStack_d4e,local_d5c + 7);
       local_d5c = local_d5c + 0x10;
@@ -17481,7 +17575,7 @@ joined_r0x00bfeb6e:
     local_d60 = local_d60 + *(ushort *)((int)pfVar27 + 2);
     goto LAB_00bfc312;
   case 0x19:
-    FUN_00bf3cb0(param_1,&local_c18,param_3,pfVar27,local_d60);
+    Solver_ComputeRowJacobian(param_1,&local_c18,param_3,pfVar27,local_d60);
     pfVar19 = local_d60 + (uint)*(ushort *)((int)pfVar27 + 2) * 3;
     pfVar26 = (float *)((int)pfVar27 + (int)pfVar27[1]);
     local_d60 = local_d60 + (uint)*(ushort *)((int)pfVar27 + 2) * 3;
@@ -17777,7 +17871,8 @@ LAB_00c01a38:
 
 // 00c02460  FUN_00c02460
 
-/* AI guess (low): Physics_BuildJacobian - builds large Jacobian row from body transforms */
+/* AI guess (low): Physics_BuildJacobian - builds large Jacobian row from body transforms
+   AI guess (low): Physics_BuildJacobianRow - Large Jacobian row from body transforms, truncated */
 
 undefined4
 FUN_00c02460(int param_1,int param_2,int param_3,float *param_4,int param_5,float *param_6)
@@ -18559,7 +18654,7 @@ LAB_00c024e0:
       *(float *)(iVar21 + 0x24) = *(float *)(iVar21 + 0x24) + fStack_aec;
       *(float *)(iVar21 + 0x28) = *(float *)(iVar21 + 0x28) + fStack_ae8;
       *local_ccc = fVar8 + *local_ccc;
-      iVar16 = FUN_00c0a880(param_4);
+      iVar16 = Table_LookupByteFlag(param_4);
       local_ccc = local_ccc + iVar16;
       pcVar15 = (char *)Copy_Byte(&uStack_cb7,local_cd0 + 6);
       local_cd0 = local_cd0 + 0xc;
@@ -18663,7 +18758,7 @@ LAB_00c024e0:
       *(float *)(iVar21 + 0x24) = *(float *)(iVar21 + 0x24) + fStack_aac;
       *(float *)(iVar21 + 0x28) = *(float *)(iVar21 + 0x28) + fStack_aa8;
       *local_ccc = fVar8 + *local_ccc;
-      iVar16 = FUN_00c0a880(param_4);
+      iVar16 = Table_LookupByteFlag(param_4);
       local_ccc = local_ccc + iVar16;
       pcVar15 = (char *)Copy_Byte(&uStack_cbc,local_cd0 + 10);
       local_cd0 = local_cd0 + 0x10;
@@ -18759,7 +18854,7 @@ LAB_00c024e0:
         *(float *)(iVar21 + 0x28) = *(float *)(iVar21 + 0x28) + fStack_9e8;
         *local_ccc = fVar2 + *local_ccc;
       }
-      iVar16 = FUN_00c0a880(param_4);
+      iVar16 = Table_LookupByteFlag(param_4);
       local_ccc = local_ccc + iVar16;
       pcVar15 = (char *)Copy_Byte(&uStack_cba,local_cd0 + 10);
       local_cd0 = local_cd0 + 0x10;
@@ -18823,7 +18918,7 @@ LAB_00c024e0:
       *(float *)(iVar21 + 0x24) = *(float *)(iVar21 + 0x24) + fStack_a6c;
       *(float *)(iVar21 + 0x28) = fStack_a68 + *(float *)(iVar21 + 0x28);
       *local_ccc = (float)local_cd0 + *local_ccc;
-      iVar16 = FUN_00c0a880(param_4);
+      iVar16 = Table_LookupByteFlag(param_4);
       local_ccc = local_ccc + iVar16;
       pcVar15 = (char *)Copy_Byte(&uStack_cbe,local_cc8 + 10);
       local_cc8 = local_cc8 + 0x10;
@@ -18942,7 +19037,7 @@ LAB_00c024e0:
       *(float *)(iVar21 + 0x24) = *(float *)(iVar21 + 0x24) + fStack_9ac;
       *(float *)(iVar21 + 0x28) = *(float *)(iVar21 + 0x28) + fStack_9a8;
       *local_ccc = (float)local_cc8 + *local_ccc;
-      iVar16 = FUN_00c0a880(param_4);
+      iVar16 = Table_LookupByteFlag(param_4);
       local_ccc = local_ccc + iVar16;
       pcVar15 = (char *)Copy_Byte(&uStack_cb6,local_cc4 + 7);
       local_cc4 = local_cc4 + 0x14;
@@ -19033,7 +19128,7 @@ LAB_00c024e0:
       *(float *)(iVar21 + 0x24) = *(float *)(iVar21 + 0x24) + fStack_93c;
       *(float *)(iVar21 + 0x28) = *(float *)(iVar21 + 0x28) + fStack_938;
       *local_ccc = fVar2 + *local_ccc;
-      iVar16 = FUN_00c0a880(param_4);
+      iVar16 = Table_LookupByteFlag(param_4);
       local_ccc = local_ccc + iVar16;
       pcVar15 = (char *)Copy_Byte(&uStack_cb9,local_cd0 + 2);
       local_cd0 = local_cd0 + 8;
@@ -19119,7 +19214,7 @@ LAB_00c024e0:
         *(float *)(iVar21 + 0x28) = fStack_808 + *(float *)(iVar21 + 0x28);
         *local_ccc = fVar3 + *local_ccc;
       }
-      iVar16 = FUN_00c0a880(param_4);
+      iVar16 = Table_LookupByteFlag(param_4);
       local_ccc = local_ccc + iVar16;
       pcVar15 = (char *)Copy_Byte(&uStack_cbd,local_cd0 + 6);
       local_cd0 = local_cd0 + 0xc;
@@ -19160,7 +19255,7 @@ LAB_00c024e0:
       *(float *)(iVar21 + 0x24) = *(float *)(iVar21 + 0x24) + fStack_84c;
       *(float *)(iVar21 + 0x28) = fStack_848 + *(float *)(iVar21 + 0x28);
       *local_ccc = (float)local_cd0 + *local_ccc;
-      iVar16 = FUN_00c0a880(param_4);
+      iVar16 = Table_LookupByteFlag(param_4);
       local_ccc = local_ccc + iVar16;
       pcVar15 = (char *)Copy_Byte(&uStack_cb8,local_cc4 + 6);
       local_cc4 = local_cc4 + 0xc;
@@ -19239,7 +19334,7 @@ LAB_00c024e0:
       *(float *)(iVar21 + 0x24) = fStack_7ac + *(float *)(iVar21 + 0x24);
       *(float *)(iVar21 + 0x28) = *(float *)(iVar21 + 0x28) + fStack_7a8;
       *local_ccc = (float)local_cc4 + *local_ccc;
-      iVar16 = FUN_00c0a880(param_4);
+      iVar16 = Table_LookupByteFlag(param_4);
       local_ccc = local_ccc + iVar16;
       pcVar15 = (char *)Copy_Byte(&uStack_cbb,local_cc8 + 7);
       local_cc8 = local_cc8 + 0x10;
@@ -19972,7 +20067,7 @@ joined_r0x00c04bc1:
     pfVar19 = (float *)((int)param_4 + (int)param_4[1]);
     goto LAB_00c024e0;
   case 0x19:
-    FUN_00bf3cb0(param_1,&local_6a8,param_5,param_4,local_ccc);
+    Solver_ComputeRowJacobian(param_1,&local_6a8,param_5,param_4,local_ccc);
     local_ccc = local_ccc + (uint)*(ushort *)((int)param_4 + 2) * 3;
     pfVar18 = local_ccc;
     pfVar19 = (float *)((int)param_4 + (int)param_4[1]);
@@ -19989,12 +20084,14 @@ joined_r0x00c04bc1:
 
 
 
-// 00c07aa0  FUN_00c07aa0
+// 00c07aa0  Constraint_ApplyContactImpulse
 
-/* AI guess (low): Unk_CallSelfNoop - Structural only, self-call */
+/* AI guess (low): Unk_CallSelfNoop - Structural only, self-call
+   AI name (med): Applies positive-side penetration impulse to body pair */
 
-void FUN_00c07aa0(undefined4 param_1,undefined4 param_2,float *param_3,int param_4,int param_5,
-                 float *param_6)
+void Constraint_ApplyContactImpulse
+               (undefined4 param_1,undefined4 param_2,float *param_3,int param_4,int param_5,
+               float *param_6)
 
 {
   float fVar1;
@@ -20096,12 +20193,14 @@ void FUN_00c07aa0(undefined4 param_1,undefined4 param_2,float *param_3,int param
 
 
 
-// 00c07e90  FUN_00c07e90
+// 00c07e90  Constraint_ApplyLimitImpulse
 
-/* AI guess (low): Obj_ProcessTransform - Processes transform values */
+/* AI guess (low): Obj_ProcessTransform - Processes transform values
+   AI name (med): Two-sided limit impulse applied to body pair */
 
-void FUN_00c07e90(int param_1,undefined4 param_2,float *param_3,int param_4,int param_5,
-                 float *param_6)
+void Constraint_ApplyLimitImpulse
+               (int param_1,undefined4 param_2,float *param_3,int param_4,int param_5,float *param_6
+               )
 
 {
   float fVar1;
@@ -20245,12 +20344,14 @@ void Constraint_ApplyImpulsePair
 
 
 
-// 00c084c0  FUN_00c084c0
+// 00c084c0  Physics_ApplyPairImpulse
 
-/* AI guess (low): Physics_ApplyPairImpulse - applies matrix-weighted impulse to two bodies */
+/* AI guess (low): Physics_ApplyPairImpulse - applies matrix-weighted impulse to two bodies
+   AI name (med): Matrix-weighted impulse applied to two bodies */
 
-void FUN_00c084c0(int param_1,undefined4 param_2,float *param_3,int param_4,int param_5,
-                 float *param_6)
+void Physics_ApplyPairImpulse
+               (int param_1,undefined4 param_2,float *param_3,int param_4,int param_5,float *param_6
+               )
 
 {
   float fVar1;
@@ -20448,11 +20549,13 @@ void Physics_ApplyContactImpulse
 
 
 
-// 00c08d30  FUN_00c08d30
+// 00c08d30  Physics_ApplyScalarImpulsePair
 
-/* AI guess (low): Physics_ApplyImpulsePair - Applies impulse to two bodies, updates velocities */
+/* AI guess (low): Physics_ApplyImpulsePair - Applies impulse to two bodies, updates velocities
+   AI name (med): Applies scalar impulse to two bodies, updates velocities */
 
-void FUN_00c08d30(undefined4 param_1,float *param_2,int param_3,int param_4,float *param_5)
+void Physics_ApplyScalarImpulsePair
+               (undefined4 param_1,float *param_2,int param_3,int param_4,float *param_5)
 
 {
   float fVar1;
@@ -20514,11 +20617,13 @@ void FUN_00c08d30(undefined4 param_1,float *param_2,int param_3,int param_4,floa
 
 
 
-// 00c08fa0  FUN_00c08fa0
+// 00c08fa0  Physics_ApplyClampedContactImpulse
 
-/* AI guess (low): Obj_ProcessNaNGuard - Processes values guarding NaN */
+/* AI guess (low): Obj_ProcessNaNGuard - Processes values guarding NaN
+   AI name (med): Contact impulse with NaN guard and clamp */
 
-void FUN_00c08fa0(undefined4 param_1,float *param_2,int param_3,int param_4,float *param_5)
+void Physics_ApplyClampedContactImpulse
+               (undefined4 param_1,float *param_2,int param_3,int param_4,float *param_5)
 
 {
   float fVar1;
@@ -20960,12 +21065,14 @@ void Contact_ResolvePenetration
 
 
 
-// 00c0a2e0  FUN_00c0a2e0
+// 00c0a2e0  Physics_ApplyClampedImpulsePair
 
-/* AI guess (low): Physics_ApplyImpulsePair - applies impulse to two bodies */
+/* AI guess (low): Physics_ApplyImpulsePair - applies impulse to two bodies
+   AI name (med): Clamps impulse magnitude then applies to pair */
 
-void FUN_00c0a2e0(undefined4 param_1,undefined4 param_2,float *param_3,int param_4,int param_5,
-                 float *param_6)
+void Physics_ApplyClampedImpulsePair
+               (undefined4 param_1,undefined4 param_2,float *param_3,int param_4,int param_5,
+               float *param_6)
 
 {
   float fVar1;
@@ -21034,12 +21141,14 @@ void FUN_00c0a2e0(undefined4 param_1,undefined4 param_2,float *param_3,int param
 
 
 
-// 00c0a580  FUN_00c0a580
+// 00c0a580  Physics_ApplyClampedImpulseScalar
 
-/* AI guess (low): Physics_ApplyImpulsePair2 - applies impulse to two bodies */
+/* AI guess (low): Physics_ApplyImpulsePair2 - applies impulse to two bodies
+   AI name (med): Clamped scalar impulse applied to two bodies */
 
-void FUN_00c0a580(undefined4 param_1,undefined4 param_2,float *param_3,int param_4,int param_5,
-                 float *param_6)
+void Physics_ApplyClampedImpulseScalar
+               (undefined4 param_1,undefined4 param_2,float *param_3,int param_4,int param_5,
+               float *param_6)
 
 {
   float fVar1;
@@ -21101,11 +21210,12 @@ void Copy_Byte(undefined1 *param_1,undefined1 *param_2)
 
 
 
-// 00c0a880  FUN_00c0a880
+// 00c0a880  Table_LookupByteFlag
 
-/* AI guess (low): Table_LookupCharFlag - byte-indexed lookup table read */
+/* AI guess (low): Table_LookupCharFlag - byte-indexed lookup table read
+   AI name (med): Returns table entry indexed by byte value */
 
-undefined1 FUN_00c0a880(char *param_1)
+undefined1 Table_LookupByteFlag(char *param_1)
 
 {
   return (&DAT_01166720)[*param_1];
@@ -21200,11 +21310,12 @@ void Mat3x4_Multiply(float *param_1,float *param_2)
 
 
 
-// 00c0aae0  FUN_00c0aae0
+// 00c0aae0  Math_ComputeAabbExtents
 
-/* AI guess (low): Math_ComputeAabbExtents - computes bounding extents with infinity checks */
+/* AI guess (low): Math_ComputeAabbExtents - computes bounding extents with infinity checks
+   AI name (med): Bounding extents with infinity and NaN checks */
 
-void FUN_00c0aae0(float *param_1,int param_2)
+void Math_ComputeAabbExtents(float *param_1,int param_2)
 
 {
   float *pfVar1;
@@ -21386,13 +21497,15 @@ void FUN_00c0aae0(float *param_1,int param_2)
 
 
 
-// 00c0af80  FUN_00c0af80
+// 00c0af80  Physics_IntegrateStateList
 
 /* AI guess (low): Physics_IntegrateStatesByType - Integrates body states by type flag, updates
-   positions and velocities */
+   positions and velocities
+   AI name (med): Integrates body state records by type flag */
 
-void FUN_00c0af80(float *param_1,float *param_2,char param_3,float *param_4,char *param_5,
-                 char *param_6)
+void Physics_IntegrateStateList
+               (float *param_1,float *param_2,char param_3,float *param_4,char *param_5,
+               char *param_6)
 
 {
   float *pfVar1;
@@ -21766,12 +21879,13 @@ void Math_TransformPoint(int param_1,int param_2,float *param_3,int param_4,int 
 
 
 
-// 00c0bd10  FUN_00c0bd10
+// 00c0bd10  Physics_SolveContactPair
 
 /* AI guess (low): Physics_SolveContactPair - computes contact impulse for body pair, partial body
-    */
+   AI name (med): Contact impulse for body pair with clamp, partial */
 
-void FUN_00c0bd10(int param_1,int param_2,float *param_3,int param_4,int param_5,float *param_6)
+void Physics_SolveContactPair
+               (int param_1,int param_2,float *param_3,int param_4,int param_5,float *param_6)
 
 {
   float fVar1;
@@ -21867,7 +21981,8 @@ void FUN_00c0bd10(int param_1,int param_2,float *param_3,int param_4,int param_5
 
 // 00c0c220  FUN_00c0c220
 
-/* AI guess (low): Anim_EvaluateChannelSet - large animation evaluation */
+/* AI guess (low): Anim_EvaluateChannelSet - large animation evaluation
+   AI guess (low): Anim_EvaluateChannelSet - Large animation evaluation, body truncated */
 
 undefined4 FUN_00c0c220(int param_1,int *param_2,float *param_3,int param_4,float *param_5)
 
@@ -22631,7 +22746,7 @@ LAB_00c0c260:
       *(float *)(iVar21 + 0x24) = *(float *)(iVar21 + 0x24) + fStack_adc;
       *(float *)(iVar21 + 0x28) = fStack_ad8 + *(float *)(iVar21 + 0x28);
       *local_cb8 = fVar1 + *local_cb8;
-      iVar16 = FUN_00c0a880(param_3);
+      iVar16 = Table_LookupByteFlag(param_3);
       local_cb8 = local_cb8 + iVar16;
       pcVar15 = (char *)Copy_Byte(&uStack_ca5,pfStack_cbc + 6);
       pfStack_cbc = pfStack_cbc + 0xc;
@@ -22735,7 +22850,7 @@ LAB_00c0c260:
       *(float *)(iVar21 + 0x24) = fStack_a9c + *(float *)(iVar21 + 0x24);
       *(float *)(iVar21 + 0x28) = *(float *)(iVar21 + 0x28) + fStack_a98;
       *local_cb8 = fVar1 + *local_cb8;
-      iVar16 = FUN_00c0a880(param_3);
+      iVar16 = Table_LookupByteFlag(param_3);
       local_cb8 = local_cb8 + iVar16;
       pcVar15 = (char *)Copy_Byte(&uStack_ca8,pfStack_cbc + 10);
       pfStack_cbc = pfStack_cbc + 0x10;
@@ -22831,7 +22946,7 @@ LAB_00c0c260:
         *(float *)(iVar21 + 0x28) = *(float *)(iVar21 + 0x28) + fStack_9d8;
         *local_cb8 = fVar5 + *local_cb8;
       }
-      iVar16 = FUN_00c0a880(param_3);
+      iVar16 = Table_LookupByteFlag(param_3);
       local_cb8 = local_cb8 + iVar16;
       pcVar15 = (char *)Copy_Byte(&uStack_ca6,pfStack_cbc + 10);
       pfStack_cbc = pfStack_cbc + 0x10;
@@ -22895,7 +23010,7 @@ LAB_00c0c260:
       *(float *)(iVar21 + 0x24) = *(float *)(iVar21 + 0x24) + fStack_a5c;
       *(float *)(iVar21 + 0x28) = *(float *)(iVar21 + 0x28) + fStack_a58;
       *local_cb8 = (float)pfStack_cbc + *local_cb8;
-      iVar16 = FUN_00c0a880(param_3);
+      iVar16 = Table_LookupByteFlag(param_3);
       local_cb8 = local_cb8 + iVar16;
       pcVar15 = (char *)Copy_Byte(&uStack_ca4,pfStack_cb4 + 10);
       pfStack_cb4 = pfStack_cb4 + 0x10;
@@ -23014,7 +23129,7 @@ LAB_00c0c260:
       *(float *)(iVar21 + 0x24) = *(float *)(iVar21 + 0x24) + fStack_99c;
       *(float *)(iVar21 + 0x28) = fStack_998 + *(float *)(iVar21 + 0x28);
       *local_cb8 = (float)pfStack_cb4 + *local_cb8;
-      iVar16 = FUN_00c0a880(param_3);
+      iVar16 = Table_LookupByteFlag(param_3);
       local_cb8 = local_cb8 + iVar16;
       pcVar15 = (char *)Copy_Byte(&uStack_ca2,pfStack_cb0 + 7);
       pfStack_cb0 = pfStack_cb0 + 0x14;
@@ -23105,7 +23220,7 @@ LAB_00c0c260:
       *(float *)(iVar21 + 0x24) = *(float *)(iVar21 + 0x24) + fStack_93c;
       *(float *)(iVar21 + 0x28) = fStack_938 + *(float *)(iVar21 + 0x28);
       *local_cb8 = fVar5 + *local_cb8;
-      iVar16 = FUN_00c0a880(param_3);
+      iVar16 = Table_LookupByteFlag(param_3);
       local_cb8 = local_cb8 + iVar16;
       pcVar15 = (char *)Copy_Byte(&uStack_ca7,pfStack_cbc + 2);
       pfStack_cbc = pfStack_cbc + 8;
@@ -23191,7 +23306,7 @@ LAB_00c0c260:
         *(float *)(iVar21 + 0x28) = *(float *)(iVar21 + 0x28) + fStack_808;
         *local_cb8 = fVar6 + *local_cb8;
       }
-      iVar16 = FUN_00c0a880(param_3);
+      iVar16 = Table_LookupByteFlag(param_3);
       local_cb8 = local_cb8 + iVar16;
       pcVar15 = (char *)Copy_Byte(&uStack_ca1,pfStack_cbc + 6);
       pfStack_cbc = pfStack_cbc + 0xc;
@@ -23232,7 +23347,7 @@ LAB_00c0c260:
       *(float *)(iVar21 + 0x24) = fStack_84c + *(float *)(iVar21 + 0x24);
       *(float *)(iVar21 + 0x28) = *(float *)(iVar21 + 0x28) + fStack_848;
       *local_cb8 = (float)pfStack_cbc + *local_cb8;
-      iVar16 = FUN_00c0a880(param_3);
+      iVar16 = Table_LookupByteFlag(param_3);
       local_cb8 = local_cb8 + iVar16;
       pcVar15 = (char *)Copy_Byte(&uStack_caa,pfStack_cb0 + 6);
       pfStack_cb0 = pfStack_cb0 + 0xc;
@@ -23311,7 +23426,7 @@ LAB_00c0c260:
       *(float *)(iVar21 + 0x24) = *(float *)(iVar21 + 0x24) + fStack_7ac;
       *(float *)(iVar21 + 0x28) = *(float *)(iVar21 + 0x28) + fStack_7a8;
       *local_cb8 = (float)pfStack_cb0 + *local_cb8;
-      iVar16 = FUN_00c0a880(param_3);
+      iVar16 = Table_LookupByteFlag(param_3);
       local_cb8 = local_cb8 + iVar16;
       pcVar15 = (char *)Copy_Byte(&uStack_ca9,pfStack_cb4 + 7);
       pfStack_cb4 = pfStack_cb4 + 0x10;
@@ -24006,7 +24121,7 @@ joined_r0x00c0e941:
     pfVar19 = (float *)((int)param_3 + (int)param_3[1]);
     goto LAB_00c0c260;
   case 0x19:
-    FUN_00bf3cb0(param_1,param_2,param_4,param_3,local_cb8);
+    Solver_ComputeRowJacobian(param_1,param_2,param_4,param_3,local_cb8);
     local_cb8 = local_cb8 + (uint)*(ushort *)((int)param_3 + 2) * 3;
     pfVar18 = local_cb8;
     pfVar19 = (float *)((int)param_3 + (int)param_3[1]);
@@ -24023,12 +24138,13 @@ joined_r0x00c0e941:
 
 
 
-// 00c17b40  FUN_00c17b40
+// 00c17b40  Constraint_ComputeErrorScaled
 
 /* AI guess (low): Constraint_ComputeError - Computes constraint error from positions and parameter
-    */
+   AI name (med): Constraint error from positions times scale */
 
-float10 FUN_00c17b40(int param_1,int param_2,float *param_3,float param_4,float param_5)
+float10 Constraint_ComputeErrorScaled
+                  (int param_1,int param_2,float *param_3,float param_4,float param_5)
 
 {
   return (float10)(param_3[3] * param_4 -
@@ -24078,11 +24194,13 @@ void Physics_ComputeConstraintRow
 
 
 
-// 00c17e70  FUN_00c17e70
+// 00c17e70  Constraint_ComputeSeparationTerm
 
-/* AI guess (low): Math_ComputeSeparationTerm - Vector separation term computation */
+/* AI guess (low): Math_ComputeSeparationTerm - Vector separation term computation
+   AI name (med): Separation term from two body positions */
 
-float10 FUN_00c17e70(int param_1,int param_2,float *param_3,float param_4,float param_5)
+float10 Constraint_ComputeSeparationTerm
+                  (int param_1,int param_2,float *param_3,float param_4,float param_5)
 
 {
   return (float10)(param_3[3] * param_4 -
@@ -24100,11 +24218,13 @@ float10 FUN_00c17e70(int param_1,int param_2,float *param_3,float param_4,float 
 
 
 
-// 00c17fa0  FUN_00c17fa0
+// 00c17fa0  Constraint_ComputeResidualTerm
 
-/* AI guess (low): Math_ConstraintResidual - linear combination of two bodies with scale factor */
+/* AI guess (low): Math_ConstraintResidual - linear combination of two bodies with scale factor
+   AI name (med): Linear residual combination of two bodies */
 
-float10 FUN_00c17fa0(int param_1,int param_2,float *param_3,float param_4,float param_5)
+float10 Constraint_ComputeResidualTerm
+                  (int param_1,int param_2,float *param_3,float param_4,float param_5)
 
 {
   return (float10)(param_3[7] * param_4 -
@@ -24118,7 +24238,8 @@ float10 FUN_00c17fa0(int param_1,int param_2,float *param_3,float param_4,float 
 
 // 00c18080  FUN_00c18080
 
-/* AI guess (low): Math_LargeMatrixKernel - large unrolled float kernel over matrix blocks */
+/* AI guess (low): Math_LargeMatrixKernel - large unrolled float kernel over matrix blocks
+   AI guess (low): Math_LargeMatrixKernel - Large unrolled matrix kernel, no strings */
 
 void FUN_00c18080(int param_1,float *param_2,float *param_3,int param_4)
 
@@ -25795,11 +25916,12 @@ void Mat4_Invert(float *param_1,float param_2,float *param_3)
 
 
 
-// 00c1ba80  FUN_00c1ba80
+// 00c1ba80  Math_TransformThreeVec3ByMatrix
 
-/* AI guess (low): Math_TransformVerticesByMatrixB - transforms three vec3 by matrix into output */
+/* AI guess (low): Math_TransformVerticesByMatrixB - transforms three vec3 by matrix into output
+   AI name (med): Transforms three vec3 by matrix into output */
 
-void FUN_00c1ba80(float *param_1,int param_2,int param_3)
+void Math_TransformThreeVec3ByMatrix(float *param_1,int param_2,int param_3)
 
 {
   float fVar1;
@@ -25850,7 +25972,8 @@ void FUN_00c1ba80(float *param_1,int param_2,int param_3)
 
 // 00c1bb70  FUN_00c1bb70
 
-/* AI guess (low): Unk_Leaf_00c1bb70 - Large leaf, no callees or strings */
+/* AI guess (low): Unk_Leaf_00c1bb70 - Large leaf, no callees or strings
+   AI guess (low): Physics_BuildJointFrame - Builds joint frame from two body vectors, large leaf */
 
 void FUN_00c1bb70(float *param_1,float *param_2,float *param_3,int param_4)
 
@@ -26069,12 +26192,13 @@ void FUN_00c1bb70(float *param_1,float *param_2,float *param_3,int param_4)
 
 
 
-// 00c1c2c0  FUN_00c1c2c0
+// 00c1c2c0  Physics_ApplyTransformAccumulate
 
 /* AI guess (low): Physics_ApplyTransformAccumulate - Applies transform to vectors and accumulates
-   results */
+   results
+   AI name (med): Applies body transform to vectors, accumulates results */
 
-void FUN_00c1c2c0(int param_1,float *param_2,float *param_3,float *param_4)
+void Physics_ApplyTransformAccumulate(int param_1,float *param_2,float *param_3,float *param_4)
 
 {
   float fVar1;
@@ -26144,11 +26268,12 @@ void FUN_00c1c2c0(int param_1,float *param_2,float *param_3,float *param_4)
 
 
 
-// 00c1c550  FUN_00c1c550
+// 00c1c550  Math_ComputeJacobianRow
 
-/* AI guess (low): Math_ComputeJacobianRow - computes six-element jacobian row from two bodies */
+/* AI guess (low): Math_ComputeJacobianRow - computes six-element jacobian row from two bodies
+   AI name (med): Six-element Jacobian row from two bodies */
 
-void FUN_00c1c550(float *param_1,float *param_2,float *param_3,float *param_4)
+void Math_ComputeJacobianRow(float *param_1,float *param_2,float *param_3,float *param_4)
 
 {
   float fVar1;
@@ -26243,7 +26368,7 @@ float10 Physics_ContactImpulseSolve(int param_1,int param_2,undefined4 param_3,u
   float local_1c;
   float local_18;
   
-  FUN_00c1c550(param_1,param_3,param_4,&local_40);
+  Math_ComputeJacobianRow(param_1,param_3,param_4,&local_40);
   if (*(float *)(param_2 + 0x18) < local_40) {
     local_40 = *(float *)(param_2 + 0x18);
     fVar1 = *(float *)(param_2 + 0x18);
@@ -26297,7 +26422,7 @@ float10 Physics_ContactImpulseSolve(int param_1,int param_2,undefined4 param_3,u
     fVar4 = (float10)_CIsqrt();
     local_30 = (float)fVar4 * *(float *)(param_1 + 0x11c) * *(float *)(param_2 + 0x20) + local_30;
   }
-  FUN_00c1c2c0(param_1,&local_30,param_3,param_4);
+  Physics_ApplyTransformAccumulate(param_1,&local_30,param_3,param_4);
   return (float10)local_30;
 }
 
@@ -26439,12 +26564,13 @@ LAB_00c1cd95:
 
 
 
-// 00c1ce10  FUN_00c1ce10
+// 00c1ce10  Math_ComputeRelativeDotSum
 
 /* AI guess (low): Math_ProjectRelativeDot - dot product of relative position and weights, returns
-   float */
+   float
+   AI name (med): Dot of relative position and weights, returns float */
 
-float10 FUN_00c1ce10(int param_1,int param_2,float *param_3)
+float10 Math_ComputeRelativeDotSum(int param_1,int param_2,float *param_3)
 
 {
   return (float10)(param_3[1] * (*(float *)(param_1 + 0x14) - *(float *)(param_2 + 0x14)) +
@@ -26608,11 +26734,12 @@ int Havok::hk_00c1cf20(undefined4 param_1,int param_2,int param_3,int param_4,fl
 
 
 
-// 00c1d630  FUN_00c1d630
+// 00c1d630  Sort_BodyPairsByDistance
 
-/* AI guess (low): Sort_TripleByDistance - Insertion-style sort of triples by squared distance */
+/* AI guess (low): Sort_TripleByDistance - Insertion-style sort of triples by squared distance
+   AI name (med): Insertion-style sort of triples by squared distance */
 
-void FUN_00c1d630(int param_1)
+void Sort_BodyPairsByDistance(int param_1)
 
 {
   int iVar1;
@@ -26690,11 +26817,12 @@ undefined1 * Plane_TestPointBehind(undefined1 *param_1)
 
 
 
-// 00c1d790  FUN_00c1d790
+// 00c1d790  Collide_TestSegmentSphere
 
-/* AI guess (low): Collide_TestSegmentSphere - segment against sphere test with normal math */
+/* AI guess (low): Collide_TestSegmentSphere - segment against sphere test with normal math
+   AI name (med): Segment against sphere test with normal math */
 
-void FUN_00c1d790(int param_1)
+void Collide_TestSegmentSphere(int param_1)
 
 {
   float fVar1;
@@ -26904,12 +27032,12 @@ void Physics_ComputeEdgeContact(int param_1,float *param_2,float *param_3,float 
    (((int)param_3 - *(int *)(*(int *)(param_1 + 0x38) + 0x48) >> 6) * 0x10 + 0xc +
    *(int *)(*(int *)(param_1 + 0x3c) + 0x24)) = 2;
   if ((int)param_3[0xc] < (int)param_2[0xc]) {
-    FUN_00c1d790(param_1);
-    FUN_00c1d790(param_1);
+    Collide_TestSegmentSphere(param_1);
+    Collide_TestSegmentSphere(param_1);
     return;
   }
-  FUN_00c1d790(param_1);
-  FUN_00c1d790(param_1);
+  Collide_TestSegmentSphere(param_1);
+  Collide_TestSegmentSphere(param_1);
   return;
 }
 
@@ -26959,7 +27087,7 @@ void Ray_IntersectTriangle(int param_1,float *param_2,int param_3,undefined4 par
     }
   }
   if (param_3 != 0) {
-    FUN_00c1d630(param_1);
+    Sort_BodyPairsByDistance(param_1);
     in_ECX = *(float **)(param_1 + 4);
     in_EAX = *(float **)(param_1 + 0x10);
     param_2 = *(float **)(param_1 + 0x1c);
@@ -26987,11 +27115,12 @@ void Ray_IntersectTriangle(int param_1,float *param_2,int param_3,undefined4 par
 
 
 
-// 00c1e5e0  FUN_00c1e5e0
+// 00c1e5e0  Collide_StepStateMachine
 
-/* AI guess (low): Class_StepStateMachine_c1 - switch state machine over state id 1 to 3 */
+/* AI guess (low): Class_StepStateMachine_c1 - switch state machine over state id 1 to 3
+   AI name (med): Switches collision state machine over state ids */
 
-void FUN_00c1e5e0(undefined4 *param_1)
+void Collide_StepStateMachine(undefined4 *param_1)
 
 {
   int *piVar1;
@@ -27016,10 +27145,10 @@ void FUN_00c1e5e0(undefined4 *param_1)
 LAB_00c1e5f0:
   switch(param_1[0xc]) {
   case 1:
-    FUN_00c1d790(param_1);
+    Collide_TestSegmentSphere(param_1);
     return;
   case 2:
-    FUN_00c1d790(param_1);
+    Collide_TestSegmentSphere(param_1);
     uVar2 = param_1[1];
     Plane_TestPointBehind(&local_4d);
     iVar5 = param_1[0xf];
@@ -27037,7 +27166,7 @@ LAB_00c1e5f0:
     Physics_ComputeEdgeContact(param_1,uVar2,param_1[4],param_1[0xe] + 0x10);
     return;
   case 3:
-    FUN_00c1d790(param_1);
+    Collide_TestSegmentSphere(param_1);
     puVar6 = param_1 + 1;
     Plane_TestPointBehind(&local_50);
     if ((local_50 == '\0') && (Plane_TestPointBehind(&local_4f), local_4f == '\0')) {
@@ -27082,7 +27211,7 @@ LAB_00c1e5f0:
   default:
     goto switchD_00c1e5ff_default;
   }
-  FUN_00c1d630(param_1);
+  Sort_BodyPairsByDistance(param_1);
   iVar5 = 0;
   do {
     Ray_IntersectTriangle(param_1,param_1[10],0,param_1[0xe] + 0x10,local_20);
@@ -27166,7 +27295,9 @@ switchD_00c1e5ff_default:
 // 00c1ea40  FUN_00c1ea40
 
 /* AI guess (low): Solver_ResolveConstraintRows - Iterates constraint rows with NaN and bounds
-   checks (truncated) */
+   checks (truncated)
+   AI guess (low): Solver_ResolveConstraintRows - Iterates constraint rows with NaN checks,
+   truncated */
 
 void FUN_00c1ea40(float *param_1,float *param_2)
 
@@ -27292,7 +27423,7 @@ void FUN_00c1ea40(float *param_1,float *param_2)
       local_50[iVar5 * 3 + 2] = iVar9;
       *(float *)(iVar9 + 8) = fVar1 + fVar1;
       local_50[iVar8] = local_7c;
-      FUN_00c1e5e0(local_50);
+      Collide_StepStateMachine(local_50);
     } while (0.0 <= local_78);
     return;
   }
@@ -27301,11 +27432,12 @@ void FUN_00c1ea40(float *param_1,float *param_2)
 
 
 
-// 00c1edb0  FUN_00c1edb0
+// 00c1edb0  Math_WeightedDot6
 
-/* AI guess (low): Math_WeightedDot6 - Weighted six-term dot product sum */
+/* AI guess (low): Math_WeightedDot6 - Weighted six-term dot product sum
+   AI name (med): Six-term weighted dot product of two vectors */
 
-float10 FUN_00c1edb0(int param_1,float *param_2)
+float10 Math_WeightedDot6(int param_1,float *param_2)
 
 {
   float fVar1;
@@ -27321,11 +27453,12 @@ float10 FUN_00c1edb0(int param_1,float *param_2)
 
 
 
-// 00c1ee80  FUN_00c1ee80
+// 00c1ee80  Math_WeightedDot12
 
-/* AI guess (low): Math_WeightedDot12 - Weighted twelve-term dot product sum */
+/* AI guess (low): Math_WeightedDot12 - Weighted twelve-term dot product sum
+   AI name (med): Twelve-term weighted dot product of two bodies */
 
-float10 FUN_00c1ee80(int param_1,int param_2,float *param_3,float *param_4)
+float10 Math_WeightedDot12(int param_1,int param_2,float *param_3,float *param_4)
 
 {
   float fVar1;
@@ -28216,22 +28349,23 @@ __time64_t w__time64(void)
 
 
 
-// 00c213c0  FUN_00c213c0
+// 00c213c0  Obj_NotifyIfFieldsSet
 
-/* AI guess (low): Class_NotifyIfSet - Calls notify helper when fields are nonzero */
+/* AI guess (low): Class_NotifyIfSet - Calls notify helper when fields are nonzero
+   AI name (med): Calls notify helper when fields are nonzero */
 
-void FUN_00c213c0(void)
+void Obj_NotifyIfFieldsSet(void)
 
 {
   int in_ECX;
   
   if (*(int *)(in_ECX + 0x18) != 0) {
-    FUN_00ac1810();
+    Refcount_IncrementIfFlagged();
   }
   if (*(int *)(in_ECX + 0x1c) == 0) {
     return;
   }
-  FUN_00ac1810();
+  Refcount_IncrementIfFlagged();
   return;
 }
 
@@ -28253,11 +28387,12 @@ void hkBinaryAction::vf05(void)
 
 
 
-// 00c21400  FUN_00c21400
+// 00c21400  Obj_ReplaceRef0x18
 
-/* AI guess (low): Obj_SetOwnedRef - Replaces owned reference and rebinds to parent */
+/* AI guess (low): Obj_SetOwnedRef - Replaces owned reference and rebinds to parent
+   AI name (med): Replaces owned reference at 0x18, rebinds to parent */
 
-void FUN_00c21400(undefined4 param_1)
+void Obj_ReplaceRef0x18(undefined4 param_1)
 
 {
   int in_ECX;
@@ -28270,7 +28405,7 @@ void FUN_00c21400(undefined4 param_1)
     *(undefined4 *)(in_ECX + 0x18) = 0;
   }
   *(undefined4 *)(in_ECX + 0x18) = param_1;
-  FUN_00ac1810();
+  Refcount_IncrementIfFlagged();
   if (*(int *)(in_ECX + 8) != 0) {
     Obj_RegisterChild(in_ECX,*(undefined4 *)(in_ECX + 0x18));
   }
@@ -28279,11 +28414,12 @@ void FUN_00c21400(undefined4 param_1)
 
 
 
-// 00c21450  FUN_00c21450
+// 00c21450  Obj_ReplaceRef0x1C
 
-/* AI guess (low): Obj_SetTargetAndRebind - swaps target pointer, rebinds via helpers */
+/* AI guess (low): Obj_SetTargetAndRebind - swaps target pointer, rebinds via helpers
+   AI name (med): Replaces owned reference at 0x1C, rebinds to parent */
 
-void FUN_00c21450(undefined4 param_1)
+void Obj_ReplaceRef0x1C(undefined4 param_1)
 
 {
   int in_ECX;
@@ -28296,7 +28432,7 @@ void FUN_00c21450(undefined4 param_1)
     *(undefined4 *)(in_ECX + 0x1c) = 0;
   }
   *(undefined4 *)(in_ECX + 0x1c) = param_1;
-  FUN_00ac1810();
+  Refcount_IncrementIfFlagged();
   if (*(int *)(in_ECX + 8) != 0) {
     Obj_RegisterChild(in_ECX,*(undefined4 *)(in_ECX + 0x1c));
   }
@@ -28326,10 +28462,10 @@ void hkBinaryAction::ctor_dtor(int param_1,int param_2,undefined4 param_3)
     }
   }
   else if (param_1 == 0) goto LAB_00c214ec;
-  FUN_00ac1810();
+  Refcount_IncrementIfFlagged();
 LAB_00c214ec:
   if (in_ECX[7] != 0) {
-    FUN_00ac1810();
+    Refcount_IncrementIfFlagged();
   }
   return;
 }
@@ -28396,11 +28532,12 @@ void hkUnaryAction::vf05(void)
 
 
 
-// 00c215c0  FUN_00c215c0
+// 00c215c0  Obj_ReplaceRef0x18Dup
 
-/* AI guess (low): Wrap_00aa7ea0 - Calls several helpers */
+/* AI guess (low): Wrap_00aa7ea0 - Calls several helpers
+   AI name (med): Identical to 00c21400, same 0x18 field */
 
-void FUN_00c215c0(undefined4 param_1)
+void Obj_ReplaceRef0x18Dup(undefined4 param_1)
 
 {
   int in_ECX;
@@ -28413,7 +28550,7 @@ void FUN_00c215c0(undefined4 param_1)
     *(undefined4 *)(in_ECX + 0x18) = 0;
   }
   *(undefined4 *)(in_ECX + 0x18) = param_1;
-  FUN_00ac1810();
+  Refcount_IncrementIfFlagged();
   if (*(int *)(in_ECX + 8) != 0) {
     Obj_RegisterChild(in_ECX,*(undefined4 *)(in_ECX + 0x18));
   }
@@ -28437,7 +28574,7 @@ void hkUnaryAction::ctor_dtor(int param_1,undefined4 param_2)
   *in_ECX = vftable;
   in_ECX[6] = param_1;
   if (param_1 != 0) {
-    FUN_00ac1810();
+    Refcount_IncrementIfFlagged();
   }
   return;
 }
@@ -28479,11 +28616,12 @@ void hkUnaryAction::vf03(int *param_1)
 
 
 
-// 00c21700  FUN_00c21700
+// 00c21700  Wrap_ClearFourSlots_b41340
 
-/* AI guess (low): Wrap_b41340 - Forwards to FUN_00b41340 */
+/* AI guess (low): Wrap_b41340 - Forwards to FUN_00b41340
+   AI name (med): Forwards four calls to FUN_00b41340 at offsets */
 
-void FUN_00c21700(undefined4 param_1,int param_2)
+void Wrap_ClearFourSlots_b41340(undefined4 param_1,int param_2)
 
 {
   FUN_00b41340(param_2);
@@ -28555,11 +28693,12 @@ void Matrix_SubtractBlock(float *param_1,float *param_2)
 
 
 
-// 00c21be0  FUN_00c21be0
+// 00c21be0  Mat_AccumulateBlockJacobian
 
-/* AI guess (low): Mat_AccumulateBlockJacobian - accumulates 3x3 block terms into six-float rows */
+/* AI guess (low): Mat_AccumulateBlockJacobian - accumulates 3x3 block terms into six-float rows
+   AI name (med): Accumulates 3x3 block terms into six-float rows */
 
-void FUN_00c21be0(int param_1,int param_2,int param_3)
+void Mat_AccumulateBlockJacobian(int param_1,int param_2,int param_3)
 
 {
   float *pfVar1;
@@ -28706,7 +28845,8 @@ void Mat4x4_MultiplyPair(float *param_1,float *param_2,float *param_3)
 
 // 00c21f20  FUN_00c21f20
 
-/* AI guess (low): Mat4x4_CopyAndCompute - copies 16 floats to locals then matrix math */
+/* AI guess (low): Mat4x4_CopyAndCompute - copies 16 floats to locals then matrix math
+   AI guess (low): Mat4x4_CopyAndCompute - Copies 16 floats to locals, then matrix math */
 
 void FUN_00c21f20(float *param_1)
 
@@ -28993,11 +29133,12 @@ void AK::SoundEngine::CancelBankCallbackCookie_dup(undefined4 param_1,undefined4
 
 
 
-// 00c22700  FUN_00c22700
+// 00c22700  Mat_AccumulateBlock2x2
 
-/* AI guess (low): Mat_AccumulateBlock2x2 - Accumulates 2x2 block of matrix entries */
+/* AI guess (low): Mat_AccumulateBlock2x2 - Accumulates 2x2 block of matrix entries
+   AI name (med): Same accumulation pattern as 00c21be0 */
 
-void FUN_00c22700(int param_1,int param_2)
+void Mat_AccumulateBlock2x2(int param_1,int param_2)
 
 {
   float *pfVar1;
@@ -29057,11 +29198,12 @@ void FUN_00c22700(int param_1,int param_2)
 
 
 
-// 00c22cbb  FUN_00c22cbb
+// 00c22cbb  Stub_Empty_00c22cbb
 
-/* AI guess (low): Stub_NoOp_00c22cbb - empty body */
+/* AI guess (low): Stub_NoOp_00c22cbb - empty body
+   AI name (high): Empty body, returns immediately */
 
-void FUN_00c22cbb(void)
+void Stub_Empty_00c22cbb(void)
 
 {
   return;
@@ -29188,7 +29330,7 @@ void Unwind_00e2a4f6(void)
 void Unwind_00e2a501(void)
 
 {
-  thunk_FUN_00403270();
+  Shutdown_ResetPendingAndClearGlobal();
   return;
 }
 
@@ -30258,7 +30400,7 @@ void Unwind_00e2aee8(void)
 void Unwind_00e2aef3(void)
 
 {
-  FUN_0041f190();
+  Obj_ClearListAndFreeField4();
   return;
 }
 
@@ -30269,7 +30411,7 @@ void Unwind_00e2aef3(void)
 void Unwind_00e2af01(void)
 
 {
-  FUN_0041f190();
+  Obj_ClearListAndFreeField4();
   return;
 }
 
@@ -30302,7 +30444,7 @@ void Unwind_00e2af38(void)
 void Unwind_00e2af43(void)
 
 {
-  FUN_0041f190();
+  Obj_ClearListAndFreeField4();
   return;
 }
 
@@ -30313,7 +30455,7 @@ void Unwind_00e2af43(void)
 void Unwind_00e2af51(void)
 
 {
-  FUN_0041f190();
+  Obj_ClearListAndFreeField4();
   return;
 }
 
@@ -30324,7 +30466,7 @@ void Unwind_00e2af51(void)
 void Unwind_00e2af5f(void)
 
 {
-  FUN_0041f190();
+  Obj_ClearListAndFreeField4();
   return;
 }
 
@@ -30357,7 +30499,7 @@ void Unwind_00e2afc0(void)
 void Unwind_00e2aff0(void)
 
 {
-  FUN_00422b10();
+  Dtor_EraseRangeAndFreeBuffer();
   return;
 }
 
@@ -30909,7 +31051,7 @@ void Unwind_00e2b5f0(void)
 {
   int unaff_EBP;
   
-  FUN_0040c000(*(undefined4 *)(unaff_EBP + 8));
+  Wrap_FreeOrReleaseNoReturn(*(undefined4 *)(unaff_EBP + 8));
   return;
 }
 
@@ -31008,7 +31150,7 @@ void Unwind_00e2b718(void)
 void Unwind_00e2b740(void)
 
 {
-  FUN_0042c4e0();
+  Global_SetFlag010ef760();
   return;
 }
 
@@ -31140,7 +31282,7 @@ void Unwind_00e2b890(void)
 void Unwind_00e2b8c0(void)
 
 {
-  FUN_00428cf0();
+  Thunk_VariantResetHandle();
   return;
 }
 
@@ -32058,7 +32200,7 @@ void Unwind_00e2c310(void)
 void Unwind_00e2c31b(void)
 
 {
-  FUN_00489250();
+  RefTable_ReleaseThis();
   return;
 }
 

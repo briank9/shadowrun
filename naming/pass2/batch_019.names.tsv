@@ -1,0 +1,301 @@
+address	name	confidence	reason
+00b75c8a	Wrap_CallB75c57WithZero	low	Forwards parameter with zero to FUN_00b75c57
+00b75c98	Get_Global019872a0	low	Returns global at DAT_019872a0
+00b75dca	Variant_DeserializeTyped	med	Switch on type code decodes typed buffer into variant
+00b75fc2	Get_Global019872a4	low	Returns global at DAT_019872a4
+00b764c3	Dtor_ScalarDeleteB73d70	med	Calls B73d70 then frees when delete flag set
+00b764de	Dtor_ScalarDeleteB73e59	med	Calls B73e59 then frees when delete flag set
+00b76548	Dtor_ReleaseMember4AndFree	med	Releases member at +4, frees self when flagged
+00b765d4	Dtor_NoOpAndMaybeFree	low	Calls no-op stub then frees when flagged
+00b765ef	Dtor_NoOpAndMaybeFreeB	low	Calls no-op stub then frees when flagged
+00b76620	Dtor_ScalarDeleteB74cf2	med	Calls B74cf2 then frees when delete flag set
+00b76665	Obj_ReleaseMember4AfterB8d1eb	low	Calls B8d1eb then releases member at +4
+00b76736	Lookup_ResolveAndStore	med	Resolves name, stores value on success
+00b7676b	Obj_AssignWStrIfInRange	med	Range helper check, then assigns wide string
+00b767a0	Prop_ForwardIfTag5	med	Handle lookup, forwards value when type tag is 5
+00b767d8	Prop_ForwardIfTag4	med	Handle lookup, forwards value when type tag is 4
+00b76814	Prop_ForwardIfTag3	med	Handle lookup, forwards value when type tag is 3
+00b7684c	Collection_SetItemChecked	med	Range-checks index, then calls Xui_SetPropertyByType
+00b768cb	Obj_SetEnabledFlagAndForward	med	Sets bit0 at +0xc and child flag at +0x84
+00b76aa1	Obj_SetFlagAndAssignName	med	Sets flag at +0x84, assigns wide string at +0x10
+00b76adb	Class_SetStateFromTypedVariant	med	Validates type 3, sets state field with special cases
+00b76bfc	Obj_ResetDefaults	med	Writes default values to many struct fields
+00b76d39	Prop_ForwardIfTag5B	med	Same tag-5 forward as sibling Prop_ForwardIfTag5
+00b76d71	Prop_ForwardIfTag4B	med	Tag-4 forward via handle lookup, same as siblings
+00b76dad	Prop_ForwardIfTag3B	med	Tag-3 forward via handle lookup, same as siblings
+00b76e47	Dtor_ResetArrayOrHandle	med	Resets handle or loops 20 times, frees when flagged
+00b76ecb	Query_ForwardIfTag3	med	Handle lookup, forwards value when type tag is 3
+00b76f12	Query_ForwardIfTag3B	med	Handle lookup, tag-3 forward, E_INVALIDARG on failure
+00b76fcb	Prop_SetStringFieldAt4Tag5	med	Validates tag 5, assigns string at +4, then notifies
+00b7700f	Prop_SetStringFieldAt8Tag5	med	Validates tag 5, assigns string at +8, then notifies
+00b77053	Prop_SetStringFieldAt0xCTag5	med	Validates tag 5, assigns string at +0xc, then notifies
+00b77097	Singleton_GetVariantInt100	med	Lazy static init, sets int variant to 100
+00b770ca	Prop_SetIntFieldAt8Tag2	med	Sets field at +8 from variant when tag is 2
+00b770fb	Prop_SetIntFieldAt0xCTag2	med	Sets field at +0xc from variant when tag is 2
+00b7712c	Prop_ClampAndFormatTag2	med	Tag-2 check, then Value_ClampAndFormat helper
+00b77192	Singleton_GetVariantInt1	med	Lazy static init, sets int variant to 1
+00b771f6	Prop_SetIntFieldAt0x14Tag2	med	Sets field at +0x14 from variant when tag is 2
+00b77227	Prop_SetSliderValueTag2	high	Tag-2 check, then Slider_SetValueClamped
+00b7728b	Prop_SetBoolFlag0x48	high	Sets bit0 at +0x48 from variant bool
+00b772c9	Prop_GetBoolFlag0x48	high	Reads bit0 at +0x48 into variant
+00b772f0	Ctor_InitFieldsAndDefaults	med	Zeroes many fields, calls Ctor_SetDefaultParams
+00b7741c	Prop_SetCursorTag3	med	Tag-3 check, then Obj_SetCursorAndClearEntry
+00b7744d	Prop_GetTag5Value	med	Tag-5 check, then reads value via B8cec2
+00b7747e	Prop_ReadWideStringTag5	med	Tag-5 check, then String_AssignWideCopy
+00b774af	Prop_ReadTag1Value	med	Tag-1 check, then reads value via B8ce7a
+00b774e0	Prop_SetTag1Value	med	Tag-1 check, then B9452C helper
+00b77511	Prop_SetFlag94Bit2Tag1	med	Tag-1 check, then Obj_SetFlag94Bit2
+00b775c9	Prop_SetValueAndFlagTag3	med	Tag-3 check, sets +8 value and flag at +0xc
+00b77602	Prop_ForwardAfterLookup	med	Handle lookup, then forwards to Class_SetFieldFromTypedVariant
+00b7775c	Wrap_CallB74c15	low	Calls FUN_00b74c15 only
+00b7776b	Prop_SetValueAndFlagTag3B	med	Tag-3 check, sets +8 value and flag at +0xc
+00b777a4	Prop_ForwardAfterLookupB	med	Handle lookup, then forwards to Class_SetFieldFromTypedVariant
+00b777c9	Obj_SetDirtyAndAssignName	med	Sets flag +0xc, calls B8d1eb, assigns name at +4
+00b777fe	Singleton_GetVariantTypeThree	med	Lazy static init, initializes type-three variant
+00b7782b	Singleton_GetVariantTypeThreeB	med	Lazy static init, initializes type-three variant
+00b77898	Prop_SetIntFieldRangeChecked	med	Tag-3 check, range-checks value, stores at +8
+00b77946	Prop_SetFieldAtOffsetTag3	med	Tag-3 check, stores value at param offset, sets flag
+00b779ca	Prop_SetFieldAt0x20Tag1	med	Tag-1 check, stores value at +0x20, sets flag
+00b77cd6	Dtor_ReleaseAndMaybeFree	med	Runs Obj_ReleaseAndClear3, frees when flagged
+00b77cf1	Handle_ResolveAndWrite	med	Resolves handle to entry, then Ole_WriteVariant
+00b77d8f	Pipeline_CallByNameCode	med	Validates args, resolves handle, calls vtable slot
+00b77dea	Singleton_GetVariantFive	med	Lazy static init, sets variant type to five
+00b77e62	Singleton_GetPairOne	med	Lazy static init, sets two fields to one
+00b783ba	Dtor_B74cf2AndFree	med	Calls B74cf2 then frees object when nonzero
+00b78437	Dtor_B73dcfAndMaybeFree	med	Calls B73dcf, frees when delete flag set
+00b7847c	Dtor_FreeMemberBufferAndMaybeFree	med	Frees member buffer, frees self when flagged
+00b78497	Dtor_ReleaseMemberAndMaybeFree	med	Calls B76665 release helper, frees when flagged
+00b784b2	Singleton_GetVariantSix	med	Lazy static init, sets variant type six
+00b784f1	Singleton_GetVariantSixB	med	Lazy static init, sets type six with 0x80000000
+00b785bf	Ctx_LoadSevenFields	med	Loads seven fields from singleton lookups
+00b78602	Obj_ResetFieldAndReload	med	Zeroes field at +0x20, then calls Ctx_LoadSevenFields
+00b78895	Collection_WriteItemChecked	med	Range-checks index, then Ole_WriteVariant
+00b788df	Singleton_GetVariantSixC	med	Lazy static init, sets type six with constant
+00b7894f	Class_InitVtableAndFields	med	Sets vtable, copies singleton field, zeroes members
+00b78a90	Singleton_GetVariantOne	med	Lazy static init, sets variant to one
+00b78cca	Singleton_GetColorDescriptor	med	Lazy static init, sets type six and color value
+00b78d09	Singleton_GetVariantFiveB	med	Lazy static init, sets variant type five
+00b78d45	Obj_ConstructWidgetDefaults	med	Sets vtables, zeroes fields, default one-valued scales
+00b78e26	Singleton_GetTableEntry	med	Lazy static init of table, returns entry pointer
+00b79422	Singleton_GetFloatMinusOne	med	Lazy static init, float value set to -1.0
+00b79457	Obj_ResetFieldsSetFlag8IfB80e1d	med	Zeroes fields, sets flag 8 when B80e1d returns nonzero
+00b79b38	Singleton_GetVariantTypeTwo	med	Lazy static init, initializes type-three variant with 2
+00b79b65	Singleton_GetFloatMinus12	med	Lazy static init, float constant -12.0
+00b79b9a	Dtor_ReleaseMembersTeardown	med	Destructs members at +0x10, +0x14, +0x18 with helpers
+00b79bc3	Singleton_GetVariantZero	med	Lazy static init, initializes type-three variant with 0
+00b79dd4	Singleton_GetVariantZeroB	med	Lazy static init, initializes type-three variant with 0
+00b7a659	Prop_ForwardIfTag5C	med	Handle lookup, forwards value when type tag is 5
+00b7acff	Class_LookupFieldIfNonNull	med	Null check, then forwards to Registry_LookupFieldLocked
+00b7ad10	Dtor_ReleaseArrayAndClear	med	Loops Obj_ReleaseAndClear3 over count, frees array
+00b7aeca	Tree_VisitAncestorsCallback	med	Walks parent chain invoking resource callbacks until done
+00b7afe6	HashTable_LookupStringKeyAndInsert	med	Looks up string key, inserts node when found
+00b7b295	Dtor_ReleaseMemberAndFree	med	Calls B76665 release helper, frees object, returns 0
+00b7b2cc	Layout_SetSizeScaled	med	Clamps sizes, scales by ratio, updates via callees
+00b7b4e9	Ctor_InitWidgetDefaults	med	Zeroes fields, calls B78d45 and B7894f initializers
+00b7b560	Xui_ShutdownSubsystems	med	Releases subsystems in fixed order
+00b7b58f	Prop_ReadStringTag4	med	Tag-4 check, fetches string value via helpers
+00b7b751	Prop_ReadStringOrFail	med	Reads string property via helpers, zero on failure
+00b7b7b4	Wrap_B74a8fAndInvoke	low	Calls B74a8f then invokes resource chain
+00b7b7da	Class_QueryValueById	med	Queries value by id via helper, returns output
+00b7b80b	Prop_WriteStringValue	med	Writes string value for property id via helpers
+00b7ba3b	Tree_WalkRecursiveRefcount	med	Walks child tree recursively with interlocked refcounts
+00b7bdd2	Tree_RefcountWalkByHandle	med	Resolves handle, walks tree with interlocked refcounts
+00b7c860	Dtor_B7b560AndMaybeFree	med	Runs Xui_ShutdownSubsystems, frees when flagged
+00b7c9db	Ui_ResolveOrCreateEntry	med	Resolves or creates UI entry, sets error codes
+00b7cd23	Wrap_ResolveOrCreateEntry	low	Forwards to Ui_ResolveOrCreateEntry with flag 1
+00b7cd35	Obj_OpenWithFlagsAndInit	med	Opens object with flags, initializes, cleans up on failure
+00b7cdf1	Wrap_OpenWithFlagsZero	low	Forwards to Obj_OpenWithFlagsAndInit with zero flags
+00b7ce90	Xui_DestroyInstance	med	Shuts down subsystems and frees instance
+00b7ceac	Dtor_ReleaseWrapperAndMaybeFree	med	Calls cleanup helper, frees wrapper when flagged
+00b7da84	Class_CleanupAndFreeIfSet	med	Runs cleanup helper, frees parameter when nonzero
+00b7de8a	Timeline_FindKeyAtTime	med	Finds first keyframe reaching time threshold (60 fps)
+00b7df70	Get_Field0x34	low	Returns field at offset 0x34
+00b7dfce	Obj_ReleaseEventAndClear	med	Frees event pointer if set, clears fields
+00b7e095	Init_SetTypeTag14	med	Clears fields, sets type tag 0x14, stores parameter
+00b7e0dd	Obj_ResetAndStoreParam	med	Base reset, memset, stores parameter into output
+00b7e55e	Dtor_DestroyChildAndMaybeFree	med	Destroys child via helper, loops 0x10 when flag 2
+00b7e5a6	Obj_ReleaseHandleAfterCall	med	Calls reset helper, then releases handle via lookup
+00b7e632	Array_StoreDwordAtIndex	med	Writes dword from pointer into array slot at index
+00b7e6c3	Anim_ClampTimeToKeyRange	med	Clamps float time against keyframe range at 60 fps
+00b7e991	Anim_SelectKeyframeByTime	med	Wraps time index and selects matching keyframe record
+00b7ebae	Anim_ForEachTrackSelectKey	med	Loops 0x44-byte track records calling keyframe selection
+00b7ecc0	Dtor_ResetArrayStride44	med	Resets record array in 0x44 strides, frees when flagged
+00b7ed08	Anim_UpdateTracksByTime	med	Advances keyframe time, updates each track at 60 fps
+00b7f0ab	Vec_PushLocked	med	Enters critical section, pushes element, leaves
+00b7f130	Xui_LockedInitAll	med	Critical section wrapper looping Anim_UpdateTracksByTime
+00b7f182	Obj_ResetItemsSetRange	med	Releases item array, sets range fields, recalculates max
+00b7f4bf	Table_CopyEntriesSnapshot	med	Under lock, copies wide-string entries into new array
+00b7f7d1	Xui_ReleaseAllAndCleanup	med	Under lock, frees entries, releases buffers and global
+00b7f8fd	Global_LockedQueryIfSet	med	Queries global object under lock when set
+00b7fb72	Alloc_TypedRecord5_Triple	med	Allocates type-5 record, stores three fields
+00b7fba2	Alloc_TypedRecord3_Pair	med	Allocates type-3 record, stores two fields
+00b7fbcb	Alloc_TypedRecord6_Zeroed	med	Allocates type-6 record and zeroes it
+00b7fc56	Alloc_TypedRecordD_Flag	med	Allocates 0xd-type record, stores value and flag
+00b7fc7f	Alloc_TypedRecordC_Flag	med	Allocates 0xc-type record, stores value and flag
+00b7fca8	Alloc_TypedRecordB_Zeroed	med	Allocates 0xb-type record and zeroes it
+00b7fcc6	Alloc_TypedRecord_IdSizeFlag	med	Allocates typed record, stores id, size and flag
+00b7fd09	Alloc_TypedRecord26_Fields	med	Allocates 0x26-type record, stores fields
+00b7fd3b	Alloc_TypedRecord28_Field	med	Allocates 0x28-type record, stores first field
+00b7fd9d	Alloc_TypedRecord13_Field	med	Allocates 0x13-type record, stores first field
+00b7fe27	Alloc_TypedRecord19_ZeroPtr	med	Allocates 0x19-type record and clears pointer
+00b7fe44	Alloc_TypedRecord22_ZeroField	med	Allocates 0x22-type record and clears field
+00b7fe61	Alloc_TypedRecord23_ZeroField	med	Allocates 0x23-type record and clears field
+00b7fe7e	Alloc_TypedRecord2B_Field	med	Allocates 0x2b-type record, stores parameter
+00b7fea0	Alloc_TypedRecord1A_Field	med	Allocates 0x1a-type record, stores parameter
+00b7fec2	Alloc_TypedRecord1B_Zeroed	med	Allocates 0x1b-type record and zeroes it
+00b7ff02	Alloc_TypedRecord7D2_Zeroed	med	Allocates 0x7d2-type record and zeroes it
+00b7ff23	Alloc_TypedRecord7D6_Zeroed	med	Allocates 0x7d6-type record and zeroes it
+00b7ff44	Alloc_TypedRecord800_Pair	med	Allocates 0x800-type record, stores two fields
+00b7ff70	Alloc_TypedRecord1D_Pair	med	Allocates 0x1d-type record, stores two fields
+00b8002f	Class_IsFlagVisible	med	Tests flag bits 2 and 3 to report visibility
+00b80073	Obj_InitVec4AndEditorFields	med	Calls Init_Vec4Defaults and Obj_ResetEditorFields
+00b800b3	Obj_InitVec4AndDefaults0xFF	med	Calls Init_Vec4Defaults and Obj_InitDefaults0xFF
+00b800f2	Thunk_ForwardAnimInitCurveKeys	low	Forwards five arguments to Anim_InitCurveKeys
+00b8016b	Lookup_DataByHandleOrZero	med	Looks up data by handle, returns zero on failure
+00b8019f	Xui_InvokeAfterTypedInit	low	Initializes typed record, looks up handle, invokes chain
+00b801ce	Xui_FormatStringProperty	low	Initializes record, looks up handle, invokes formatter
+00b801fd	Xui_QueryValueViaInvoke	med	Initializes record, invokes lookup chain, returns stored value
+00b8027c	Lookup_GetValueWithFetch	low	Allocates zeroed value, invokes chain, returns it
+00b802a1	Wrap_InitWithFlags1f	low	Allocates type 0x1f record, forwards to B7bdd2
+00b802ca	Lookup_GetValueByHandle	low	Initializes status record, resolves handle, returns value
+00b802ef	Wrap_InvokeWithStatus	low	Initializes status block, invokes handle chain
+00b80311	Lookup_ResolveHandleToValue	med	Two-step lookup, returns resolved value or zero
+00b80385	Wrap_LookupStringResult	low	Initializes record, invokes chain, returns result
+00b803aa	Obj_AllocZeroed0x1CAndInvoke	low	Allocates 0x1c zeroed object, invokes handle chain
+00b803d3	Xui_SerializeNodeTree	med	Recursively serializes node tree by type tag
+00b807de	Query_ElementValueByName	med	Looks up element by name, returns its value
+00b80808	Table_GetEntryOrDefault	med	Returns table slot by index, else default slot
+00b8099a	Get_Global019885c4	low	Returns global dword at DAT_019885c4
+00b809a0	Input_ReadSlotValue	med	Reads value from input slot for valid indices
+00b809bb	Wrap_RegisterSlotFF	low	Calls Xui_RegisterSlot with fixed 0xff
+00b80a16	Class_FindTypeIn4Slots	med	Searches four type slots for matching type
+00b80b61	Xui_RegisterOrInvalid	med	Runs registration, or returns invalid-state code
+00b80b87	Input_CheckAndCommitBinding	med	Lookup check, then commits binding
+00b80bab	Xui_ResetSceneState	med	Looks up XUI object, resets normal states
+00b80be9	Submit_ElementEvent	med	Looks up element, submits event state update
+00b80c30	Xui_GetIdFieldOrNegOne	med	Looks up object, returns id field or -1
+00b80ccd	Class_SetFieldViaLookup	med	Looks up entry, sets field at +0x18
+00b80d5a	Lookup_HasEntry	med	Lookup wrapper returning whether entry exists
+00b80da3	Obj_HasFlagBit0Lookup	med	Looks up entry, tests bit 0 of field
+00b80e1d	Global_GetCachedValue	low	Returns cached global at DAT_01988578
+00b80f6b	Obj_EnableRecursiveByLookup	med	Looks up entry, enables object recursively
+00b80f95	Query_IsFlagEcBit2Clear	med	Looks up entry, returns inverted bit 2 of 0xec
+00b80fbd	Xui_FindClassByNameWalk	med	Looks up class, walks child registry for match
+00b81017	Check_ValidateAndDispatch	med	Validates via helper, error code on missing entry
+00b8103f	Api_ResolveAndUnlink	med	Resolves handle, unlinks from list
+00b81065	Obj_QueryStringProperty	med	Looks up property object, returns its string id
+00b81191	Xui_LinkNodesIfValid	med	Looks up entry, links graph nodes
+00b811c1	Handle_LookupAndSetValue	med	Looks up handle, forwards value to setter
+00b811e9	Wrap_CopyFromMember16	low	Looks up entry, forwards to Struct_CopyFromMember16
+00b81211	Wrap_00b8938aForward	low	Looks up entry, forwards to FUN_00b8938a
+00b81239	Xui_SetPropertyChecked	med	Looks up entry, sets property via FUN_00b91e74
+00b81289	Obj_GetVec3Field0x38OrError	med	Looks up object, returns vec3 field at 0x38
+00b812b1	Xui_UpdateLayoutFlagsChecked	med	Validates lookup, then updates layout flags
+00b812d9	Xui_CopyRectAndSetFlagChecked	med	Looks up entry, copies rect and sets flag
+00b81355	Xui_ReadValueChecked	med	Looks up XUI entry, reads value, error when missing
+00b8137d	Xui_CopyVec3At54Checked	med	Looks up control, copies vec3 at offset 0x54
+00b813d2	Xui_FindNamedEntryChecked	med	Validates args, looks up entry, finds named entry
+00b81416	Obj_WalkUntilHandleMatch	med	Walks object list until handle matches target
+00b81514	Xui_SetField0xE8Checked	med	Looks up entry, sets field at 0xe8
+00b81574	Xui_SetNibbleAt8Checked	med	Looks up object, sets nibble flags at +8
+00b8159e	Lookup_GetFlagNibbleOut	med	Validates output pointer, reads flag nibble via lookup
+00b815d7	Xui_SetOwnedObject38Checked	med	Looks up entry, sets owned object at 0x38
+00b8163b	Xui_QueryStringPropertyChecked	med	Looks up object, queries string property
+00b81669	Xui_ReleaseTreeChecked	med	Looks up object, releases tree recursively
+00b81691	Xui_PropagateToChildrenChecked	med	Looks up entry, propagates call to children
+00b8173a	Xui_ApplyFlagsInit	med	Applies init by flag bits 1 and 4 with helpers
+00b81786	Xui_IsFlag2000Set	med	Returns whether flag 0x2000 is set in field 0xec
+00b81879	Tree_ApplyFlagAndInit	med	Applies flag recursively, zero-inits and stores record
+00b81a47	Xui_ForwardToBf02Checked	med	Looks up entry, forwards to FUN_00b8bf02
+00b81a6f	Obj_ReleaseLookupEntry	med	Looks up object, releases entry when found
+00b81a8c	Xui_SetValueByName	med	Finds element by name, sets value via B777c9
+00b81b05	Xui_GetProp80	med	Looks up element, reads property at 0x80
+00b81b38	Xui_FillStruct12Checked	med	Validates struct size 12, fills from lookup
+00b81bc1	Class_InitWithLookupPairChecked	med	Validates two pointers, looks up entry, calls helper
+00b81c03	Obj_SetValueOrError	med	Looks up object, clamps and formats value
+00b81ebc	Xui_DispatchNotifyValue	med	Looks up element, dispatches notify on found index
+00b81f05	Input_DispatchChecked	med	Lookup check, then dispatches with two arguments
+00b81f31	Wrap_CallB88fb5	low	Single call wrapper forwarding two arguments
+00b820ff	Table_FindWideKeyIndex	med	Searches wide-key table for match, returns index or -1
+00b821bc	Obj_InitAndQuery	med	Initializes outputs, queries helper with flags
+00b82294	Xui_SetStateAndValues	med	Sets state flags and value pairs, validates mode range
+00b82707	Ui_ForwardIfAttached	med	Forwards call to FUN_00b77cf1 when attached object exists
+00b828a2	Graph_FindPathRecursive	med	Recursive search over link list with visited flag
+00b82a39	Iter_FindMatchingEntry	med	Walks chain matching flags, returns matching handle
+00b82aea	Graph_ForEachMatch	med	Walks entries applying predicate and callback
+00b82c76	Dispatch_ByIndex4Way	med	Switch on index 0-3, forwards to matching helper
+00b82cd5	Handle_FindSlotForValue	med	Scans four slots for a matching handle value
+00b82d3a	Table_FindMatchingSlot	med	Probes slots for matching entry, returns entry or zero
+00b82d9e	Xui_ApplyFlagsToControl	med	Derives flags from control fields, applies helper calls
+00b82e9b	Xui_GetChildHandleChecked	med	Looks up child handle, validates type, stores result
+00b82f8b	Xui_SetRangeLoopChecked	med	Loops range setter over table, 0x80300026 on failure
+00b82fc7	Str_LookupUnicodeNameTable	med	Compares wide string against name table, dispatches handler
+00b83085	Graph_FindPathIfNonNull	low	Null check, then forwards to Graph_FindPathRecursive
+00b830aa	Wrap_NullGuardDispatch	low	Returns zero on null, else forwards to dispatcher
+00b830bf	Xui_InitAndQueryChecked	med	Lookup check, then Obj_InitAndQuery
+00b830e2	Lookup_GetSlotIndexOrFF	med	Finds slot for handle, returns index or 0xff
+00b83101	Xui_ApplyFlag4ChildrenLoop	med	Loops children with helper when flag 4 set
+00b83172	Singleton_GetFloatOne	med	Lazy static init, float value set to 1.0
+00b831e4	Singleton_GetVec3Ones	med	Lazy static init, vec3 set to (1,1,1)
+00b8326b	Singleton_GetVariantTypeThreeZero	med	Lazy static init, type-three variant with 0
+00b83298	Handle_LookupAndSetSize	med	Looks up handle, applies layout size via B7b2cc
+00b832cf	Handle_ForwardOpToB82294	med	Validates handle, forwards operation to state setter
+00b8335a	Thunk_PathJoinWideStrings	low	Forwards four arguments to Path_JoinWideStrings
+00b83376	Xui_InitAndQueryIfValid	med	Validates argument, looks up entry, runs Obj_InitAndQuery
+00b833aa	Xui_QueryAndBindValue	med	Queries, binds and validates XUI value, creates object
+00b8353d	Tree_RecurseAndRefreshByName	med	Looks up name, recurses tree and refreshes
+00b8376d	Obj_Copy3Dwords	med	Copies three dwords from argument into target
+00b837a1	Obj_SetFieldIfLoaded	med	Loads wide string, sets field at +0xc on success
+00b837e0	Obj_QueryAndReplaceOwnedPtr	med	Loads wide string, replaces owned pointer on success
+00b83802	Dtor_FreeOwnedAndMaybeFree	med	Frees owned object, frees self when flagged
+00b8381d	Xui_LoadByPathExtension	med	Appends XUS extension, loads object, returns result
+00b8386f	Serial_ReadArrayItems	med	Reads array items, calling vtable helper per element
+00b83ec3	Resource_LoadByName	med	Loads named resource, parses child entries
+00b84080	Wrap_LoadByNameZeroFlag	low	Forwards to Resource_LoadByName with zero flag
+00b8409a	Serial_ReadArrayItemsChecked	med	Looks up node child, then reads array items
+00b84306	Xui_CreateTransitionOpen	low	Looks up element, creates transition with flags 4 and 2
+00b84354	Xui_CreateTransitionRefresh	med	Looks up element, creates refresh transition
+00b8437b	Class_SetModeByIndex	med	Validates mode index below three, creates transition
+00b843b2	Xui_LookupAndRemoveWide	med	Finds wide-string index, removes entry from vector
+00b843d8	Xui_RemoveByLookupParallel	med	Finds entry index, removes from parallel vector
+00b8442b	Vec_SetEntryPairAt	med	Writes two parallel array entries at index
+00b84861	Tree_EnumerateChildrenDefault	low	Forwards to child enumeration with flag 0xff
+00b84943	Link_CreateBetweenObjects	med	Validates two objects, links them with child tree flags
+00b84c34	Wrap_CreateAndStoreHandle	low	Forwards five arguments to Xui_CreateAndStoreHandle
+00b84cee	Thunk_EntryLockedUpdate	low	Forwards to Entry_LockedUpdateChecked with zero flag
+00b84ea7	Wrap_ModuleInfoRegister	med	Copies string, registers module info, clears locals
+00b8518d	Tree_FindWideKeyEntry	med	Walks entries comparing wide keys, partial body
+00b8542c	Global_ClearFlag01988668	low	Clears global flag at DAT_01988668
+00b85585	Alloc_TypedRecord27_Field	med	Allocates 0x27-type record, stores parameter
+00b85663	Alloc_Stub3_Pair	low	Stub call, zeroed block, stores two values
+00b85746	Node_HasValue	med	Looks up node pointer, returns whether nonzero
+00b8575b	Xui_InitPairAndQueryValue	med	Initializes pair record, invokes lookup chain
+00b85795	Lookup_GetValueByHandleB	low	Zeroes block, resolves handle, returns value
+00b85844	Global_ClearIfEquals	med	Clears global when it equals parameter
+00b858d3	Map_SizeCodeToBits	med	Maps size code 1 to 8 bits and 2 to 16 bits
+00b858ef	Tree_WalkValidateChildren	med	Recursive child walk with validation helpers
+00b85aec	Wrap_CallAndNotifyCtl	low	Calls tree walk, notifies control on success
+00b85b0d	Get_Global01988684	low	Returns global dword at DAT_01988684
+00b85b7a	Node_FindAncestorValue	med	Walks parent chain until nonzero field found
+00b85ba6	Wrap_ReleaseGlobalRef	low	Releases global reference via B75ba6
+00b85c1a	Xui_ReplaceCachedString	med	Replaces cached string, notifies listener
+00b85c4f	Variant_ZeroTypeAndValue	med	Zeroes variant type and value fields
+00b85c5d	Variant_SetTypeTwoValue	med	Sets variant type 2 and stores value
+00b85c85	Variant_SetTypeFourValue	med	Sets variant type 4 and stores value
+00b85d00	Variant_SetTypeInt	med	Resets variant, sets type 2 and stores value
+00b85d1c	Variant_SetTypeThreeValue	med	Resets variant, sets type 3 and stores value
+00b85d54	Variant_SetTypeSixValue	med	Resets variant, sets type 6 and stores value
+00b85d70	Variant_SetTypeSixPacked	med	Resets variant, packs four bytes into type 6 value
+00b85da5	Variant_SetTypeStringCopy	med	Resets variant, copies wide string as type 5
+00b85e16	Variant_SetTypeVec3	med	Resets variant, stores type 7 with three floats
+00b85e96	Variant_SetTypeTenValue	med	Resets variant, stores type 10 with two fields
+00b8621a	Variant_SetTypeEightVec4	med	Sets variant type 8, copies vec4 value
+00b86233	Variant_InitTypeEightVec4	med	Resets variant, sets type 8, copies vec4 value
+00b8649c	Variant_CopyToByType	med	Copies variant value, switching on type code
+00b86608	Init_VtableCountersDefault	med	Sets vtable and default counter fields
+00b86635	Cache_LockedSweepIfEnabled	med	Under lock, sweeps cache when enabled flag set
+00b867fd	Name_ResolveToId	med	Resolves name via optional table, falls back to copy
+00b86849	Query_ReadAndRelease	med	Joins path parts, reads value via helper, frees
+00b868a4	Wrap_VCall20Checked	low	Null check, then vtable slot 0x20 call
+00b868c7	Wrap_VCall24	low	Vtable slot 0x24 call on object
+00b868df	Query_VtableGetOrForward	med	Vtable dispatch returns value or forwards query

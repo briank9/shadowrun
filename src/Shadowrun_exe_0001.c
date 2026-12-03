@@ -468,11 +468,12 @@ void List_WalkToSentinel_00411640(int *param_1)
 
 
 
-// 00411680  FUN_00411680
+// 00411680  List_RelinkNodeBeforeSentinel
 
-/* AI guess (low): List_RelinkNodeBeforeSentinel - unlinks node and reinserts using ECX sentinel */
+/* AI guess (low): List_RelinkNodeBeforeSentinel - unlinks node and reinserts using ECX sentinel
+   AI name (med): Unlinks node and reinserts it before list sentinel */
 
-void FUN_00411680(int *param_1)
+void List_RelinkNodeBeforeSentinel(int *param_1)
 
 {
   int iVar1;
@@ -1307,11 +1308,12 @@ void Obj_CopyStateFrom(int param_1)
 
 
 
-// 004126f0  FUN_004126f0
+// 004126f0  Init_SlotTableDefaults
 
-/* AI guess (low): Unk_InitSlotDefaults - Initializes fields and byte table; no clear purpose */
+/* AI guess (low): Unk_InitSlotDefaults - Initializes fields and byte table; no clear purpose
+   AI name (med): Sets slot defaults, byte table to 1, memsets 0x208 bytes */
 
-void FUN_004126f0(void)
+void Init_SlotTableDefaults(void)
 
 {
   undefined4 *puVar1;
@@ -1617,7 +1619,7 @@ undefined4 CMapList::vf01(int param_1)
   
   iVar1 = *(int *)(param_1 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = FUN_0042ffd0(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = Global_SetFromThis_011e316c(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7df) {
@@ -1625,13 +1627,13 @@ undefined4 CMapList::vf01(int param_1)
     return uVar3;
   }
   if ((iVar1 == 0x7dc) && (**(int **)(param_1 + 0x10) == 0)) {
-    uVar3 = FUN_00430090(*(int **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = Obj_InitDefaultFlag(*(int **)(param_1 + 0x10),param_1 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_1 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = FUN_00430860(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = Selector_FindAndActivate(piVar2[1],piVar2[3],param_1 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_1 + 0x10);
@@ -2705,7 +2707,8 @@ undefined4 Audio_RenderFrameCheck(void)
 
 // 00414420  FUN_00414420
 
-/* AI guess (low): Unk_UpdateStateRetryCounter - state flags and retry counters, no strings */
+/* AI guess (low): Unk_UpdateStateRetryCounter - state flags and retry counters, no strings
+   AI guess (low): State_UpdateRetryCounters - State flags and retry counters; no strings */
 
 void FUN_00414420(void)
 
@@ -2774,11 +2777,12 @@ void FUN_00414420(void)
 
 
 
-// 00414590  FUN_00414590
+// 00414590  Sound_ResetListenerState
 
-/* AI guess (low): Sound_ResetListenerState - audio render call then resets listener globals */
+/* AI guess (low): Sound_ResetListenerState - audio render call then resets listener globals
+   AI name (med): Calls RenderAudio, then resets listener globals from cache entry */
 
-void FUN_00414590(void)
+void Sound_ResetListenerState(void)
 
 {
   int iVar1;
@@ -2952,7 +2956,7 @@ undefined4 Netlib::UserIdentifier::ctor_dtor(int param_1)
     if ((*(int *)(DAT_01279fd8 + 0x24 + param_1 * 4) != 0) && (3 < *(uint *)(DAT_01279fd8 + 0x2d0)))
     {
       ctor_dtor(&param_1);
-      cVar1 = FUN_006303d0(&param_1);
+      cVar1 = Obj_IsStateTwoForIndex(&param_1);
       if (cVar1 == '\0') {
         std::bad_alloc::ctor_dtor(0,0x2d);
       }
@@ -3112,11 +3116,12 @@ void RingList_RelinkNode(int param_1)
 
 
 
-// 00415000  FUN_00415000
+// 00415000  Wrap_RbTreeIncrement_00415000
 
-/* AI guess (low): Wrap_Unk_411710 - calls one unnamed function */
+/* AI guess (low): Wrap_Unk_411710 - calls one unnamed function
+   AI name (med): Single call wrapper to RbTree_IncrementIter */
 
-void FUN_00415000(void)
+void Wrap_RbTreeIncrement_00415000(void)
 
 {
   RbTree_IncrementIter();
@@ -3125,11 +3130,12 @@ void FUN_00415000(void)
 
 
 
-// 00415010  FUN_00415010
+// 00415010  Wrap_TreeIterIncrement_00415010
 
-/* AI guess (low): Wrap_CallUnk00411760 - Single call wrapper, target unidentified */
+/* AI guess (low): Wrap_CallUnk00411760 - Single call wrapper, target unidentified
+   AI name (med): Single call wrapper to TreeIter_Increment */
 
-void FUN_00415010(void)
+void Wrap_TreeIterIncrement_00415010(void)
 
 {
   TreeIter_Increment();
@@ -3138,11 +3144,12 @@ void FUN_00415010(void)
 
 
 
-// 00415020  FUN_00415020
+// 00415020  Wrap_TreeIterNext_00415020
 
-/* AI guess (low): Wrap_ReleaseMembers - single call to FUN_004117c0 */
+/* AI guess (low): Wrap_ReleaseMembers - single call to FUN_004117c0
+   AI name (med): Single call wrapper to Tree_IterNext */
 
-void FUN_00415020(void)
+void Wrap_TreeIterNext_00415020(void)
 
 {
   Tree_IterNext();
@@ -3406,7 +3413,7 @@ undefined4 CSRListItem::vf01(int param_1)
     return uVar2;
   }
   if (iVar1 == 0x802) {
-    uVar2 = FUN_00428530();
+    uVar2 = Class_ResetState();
     return uVar2;
   }
   return 0;
@@ -6451,7 +6458,7 @@ void Class_ReloadShellSkin(void)
     Resource_UnloadByName(0);
     iVar1 = LoadXuiScenePath(L"srshell.xzp",L"_skin_shadowrun_shell.xur",&local_4);
     if (-1 < iVar1) {
-      FUN_00b8518d(local_4,0);
+      Tree_FindWideKeyEntry(local_4,0);
       Mem_FreeIfNonNull(&local_4);
     }
   }
@@ -6477,7 +6484,7 @@ void Class_LoadShadowrunSkin(void)
     Resource_UnloadByName(0);
     iVar1 = LoadXuiScenePath(L"srshell.xzp",L"_skin_shadowrun_game.xur",&local_4);
     if (-1 < iVar1) {
-      FUN_00b8518d(local_4,0);
+      Tree_FindWideKeyEntry(local_4,0);
       Mem_FreeIfNonNull(&local_4);
     }
   }
@@ -6589,10 +6596,10 @@ LAB_00418b5f:
       local_24 = Ui_UnregisterCallbackEntry(local_28);
     }
     else if (param_7 == 0) {
-      local_24 = FUN_004091d0(param_3,local_28,0,param_5,param_4);
+      local_24 = Registry_AddFivePacked(param_3,local_28,0,param_5,param_4);
     }
     else {
-      local_24 = FUN_00409170(param_3,local_28,0,param_5,param_4);
+      local_24 = Registry_AddFiveAndSetFlag(param_3,local_28,0,param_5,param_4);
     }
   }
   if (local_28 != 0) {
@@ -6670,26 +6677,26 @@ void UI_OnKeyMessage(int param_1,UINT param_2,ushort param_3,undefined4 param_4)
       if (local_10e != L'\x1b') {
         uVar8 = FUN_00b8099a();
         uVar8 = FUN_00b755d5(uVar8);
-        uVar9 = FUN_00b7acff(L"XuiButton");
+        uVar9 = Class_LookupFieldIfNonNull(L"XuiButton");
         iVar7 = Tree_HasAncestor(uVar8,uVar9);
         if (iVar7 == 0) {
-          uVar9 = FUN_00b7acff(L"XuiCheckbox");
+          uVar9 = Class_LookupFieldIfNonNull(L"XuiCheckbox");
           iVar7 = Tree_HasAncestor(uVar8,uVar9);
           if (iVar7 == 0) {
-            uVar9 = FUN_00b7acff(L"XuiList");
+            uVar9 = Class_LookupFieldIfNonNull(L"XuiList");
             iVar7 = Tree_HasAncestor(uVar8,uVar9);
             if (iVar7 == 0) {
-              uVar9 = FUN_00b7acff(L"XuiScrollEnd");
+              uVar9 = Class_LookupFieldIfNonNull(L"XuiScrollEnd");
               iVar7 = Tree_HasAncestor(uVar8,uVar9);
               if (iVar7 == 0) {
-                uVar9 = FUN_00b7acff(L"XuiSlider");
+                uVar9 = Class_LookupFieldIfNonNull(L"XuiSlider");
                 iVar7 = Tree_HasAncestor(uVar8,uVar9);
                 if (iVar7 == 0) {
-                  uVar9 = FUN_00b7acff(L"XuiEdit");
+                  uVar9 = Class_LookupFieldIfNonNull(L"XuiEdit");
                   iVar7 = Tree_HasAncestor(uVar8,uVar9);
                   if (iVar7 == 0) {
-                    FUN_00427ca0(0);
-                    FUN_00410320();
+                    Obj_SetFlagAndRefresh(0);
+                    Ctl_ActivateCurrentItem();
                     __security_check_cookie(local_4 ^ (uint)&local_110);
                     return;
                   }
@@ -6698,9 +6705,9 @@ void UI_OnKeyMessage(int param_1,UINT param_2,ushort param_3,undefined4 param_4)
             }
           }
         }
-        FUN_00410320();
+        Ctl_ActivateCurrentItem();
         DAT_011b6408 = 0;
-        FUN_00b82d9e(&local_110);
+        Xui_ApplyFlagsToControl(&local_110);
         __security_check_cookie(local_4 ^ (uint)&local_110);
         return;
       }
@@ -6906,26 +6913,26 @@ LAB_00419333:
   local_8[0] = (undefined2)param_1;
   uVar2 = FUN_00b8099a();
   uVar3 = FUN_00b755d5(uVar2);
-  uVar4 = FUN_00b7acff(L"XuiButton");
+  uVar4 = Class_LookupFieldIfNonNull(L"XuiButton");
   iVar5 = Tree_HasAncestor(uVar3,uVar4);
   if (iVar5 == 0) {
-    uVar4 = FUN_00b7acff(L"XuiCheckbox");
+    uVar4 = Class_LookupFieldIfNonNull(L"XuiCheckbox");
     iVar5 = Tree_HasAncestor(uVar3,uVar4);
     if (iVar5 == 0) {
-      uVar4 = FUN_00b7acff(L"XuiList");
+      uVar4 = Class_LookupFieldIfNonNull(L"XuiList");
       iVar5 = Tree_HasAncestor(uVar3,uVar4);
       if (iVar5 == 0) {
-        uVar4 = FUN_00b7acff(L"XuiScrollEnd");
+        uVar4 = Class_LookupFieldIfNonNull(L"XuiScrollEnd");
         iVar5 = Tree_HasAncestor(uVar3,uVar4);
         if (iVar5 == 0) {
-          uVar4 = FUN_00b7acff(L"XuiSlider");
+          uVar4 = Class_LookupFieldIfNonNull(L"XuiSlider");
           iVar5 = Tree_HasAncestor(uVar3,uVar4);
           if (iVar5 == 0) {
-            uVar4 = FUN_00b7acff(L"XuiEdit");
+            uVar4 = Class_LookupFieldIfNonNull(L"XuiEdit");
             iVar5 = Tree_HasAncestor(uVar3,uVar4);
             if (iVar5 == 0) {
-              FUN_00427ca0(0);
-              FUN_00410320();
+              Obj_SetFlagAndRefresh(0);
+              Ctl_ActivateCurrentItem();
               return false;
             }
           }
@@ -6933,15 +6940,15 @@ LAB_00419333:
       }
     }
   }
-  FUN_00410320();
+  Ctl_ActivateCurrentItem();
   if (((param_1 == 0x5800) && (DAT_011e37a0 != 0)) && (*(int *)(DAT_011b63d8 + 100) == DAT_011e37a0)
      ) {
-    FUN_00432620(0xff);
+    Node_ForwardFlagToVtable(0xff);
     return false;
   }
   DAT_011b6408 = 0;
   if ((param_1 == 0x5810) || (param_1 == 0x5811)) {
-    uVar4 = FUN_00b7acff(L"XuiEdit");
+    uVar4 = Class_LookupFieldIfNonNull(L"XuiEdit");
     iVar5 = Tree_HasAncestor(uVar3,uVar4);
     if (iVar5 != 0) {
       uVar2 = FUN_00b83085(uVar2,param_1 != 0x5810,0,1);
@@ -6949,7 +6956,7 @@ LAB_00419333:
       return false;
     }
   }
-  iVar5 = FUN_00b82d9e(local_8);
+  iVar5 = Xui_ApplyFlagsToControl(local_8);
   return iVar5 == 0;
 }
 
@@ -7289,11 +7296,12 @@ void Wrap_00411710(void)
 
 
 
-// 00419da0  FUN_00419da0
+// 00419da0  Wrap_TreeIterIncrement_00419da0
 
-/* AI guess (low): Wrap_Unk_00411760 - single call wrapper */
+/* AI guess (low): Wrap_Unk_00411760 - single call wrapper
+   AI name (med): Single call wrapper to TreeIter_Increment */
 
-void FUN_00419da0(void)
+void Wrap_TreeIterIncrement_00419da0(void)
 
 {
   TreeIter_Increment();
@@ -7302,11 +7310,12 @@ void FUN_00419da0(void)
 
 
 
-// 00419db0  FUN_00419db0
+// 00419db0  Wrap_TreeIterNext_00419db0
 
-/* AI guess (low): Wrap_ReleaseMembers2 - single call to FUN_004117c0 */
+/* AI guess (low): Wrap_ReleaseMembers2 - single call to FUN_004117c0
+   AI name (med): Single call wrapper to Tree_IterNext */
 
-void FUN_00419db0(void)
+void Wrap_TreeIterNext_00419db0(void)
 
 {
   Tree_IterNext();
@@ -8695,7 +8704,7 @@ void Scene_ClearTwoLinkLists(void)
   if (piVar3 != *(int **)(in_ECX + 0x8c)) {
     do {
       iVar1 = piVar3[2];
-      FUN_00b8173a(iVar1,0xffffffff);
+      Xui_ApplyFlagsInit(iVar1,0xffffffff);
       Handle_ValidateAndFinalize(iVar1);
       piVar2 = (int *)*piVar3;
       if (piVar3 != *(int **)(in_ECX + 0x8c)) {
@@ -8711,7 +8720,7 @@ void Scene_ClearTwoLinkLists(void)
   if (piVar3 != *(int **)(in_ECX + 0xa4)) {
     do {
       iVar1 = piVar3[2];
-      FUN_00b8173a(iVar1,0xffffffff);
+      Xui_ApplyFlagsInit(iVar1,0xffffffff);
       Handle_ValidateAndFinalize(iVar1);
       piVar2 = (int *)*piVar3;
       if (piVar3 != *(int **)(in_ECX + 0xa4)) {
@@ -8933,7 +8942,7 @@ undefined4 CXUISceneManager::vf0B(void)
   Xui_ReleaseElementRef(L"CSRNavButton");
   Xui_ReleaseElementRef(L"SRUnfocusedControl");
   Xui_ReleaseElementRef(L"SRRaceButton");
-  FUN_0045cbf0();
+  Map_RemoveEntryViaVtbl();
   (**(code **)(**(int **)(in_ECX + 0x60) + 4))(*(int **)(in_ECX + 0x60));
   *(undefined4 *)(in_ECX + 0x60) = 0;
   return 0;
@@ -8981,7 +8990,7 @@ undefined4 HandleWindowInputMessage(HWND param_1,uint param_2,undefined4 param_3
       if ((uVar1 & 0x40000000) != 0) {
         SetFocus(param_1);
       }
-      FUN_00410320();
+      Ctl_ActivateCurrentItem();
       break;
     case 0x202:
     case 0x205:
@@ -9032,7 +9041,7 @@ void ListRemoveMatchingNode(int param_1)
       piVar1 = piVar2;
     } while (piVar2 != *(int **)(in_ECX + 0x8c));
   }
-  FUN_00b8173a(param_1,0xffffffff);
+  Xui_ApplyFlagsInit(param_1,0xffffffff);
   Handle_ValidateAndFinalize(param_1);
   return;
 }
@@ -9064,7 +9073,7 @@ void Owner_PruneUnusedEntries(void)
         return;
       }
     }
-    FUN_00b8173a(iVar2,0xffffffff);
+    Xui_ApplyFlagsInit(iVar2,0xffffffff);
     Handle_ValidateAndFinalize(iVar2);
     if (piVar3 != *(int **)(in_ECX + 0x8c)) {
       *(int *)piVar3[1] = *piVar3;
@@ -9355,7 +9364,7 @@ void std::out_of_range::ctor_dtor(undefined4 param_1,int *param_2)
             if (*(char *)(piVar5[2] + 0x20) == '\x01') {
               *(undefined1 *)(*piVar5 + 0x20) = 1;
               *(undefined1 *)(piVar5 + 8) = 0;
-              FUN_00411680(piVar5);
+              List_RelinkNodeBeforeSentinel(piVar5);
               piVar5 = (int *)piVar3[2];
             }
             *(char *)(piVar5 + 8) = (char)piVar3[8];
@@ -9369,7 +9378,7 @@ void std::out_of_range::ctor_dtor(undefined4 param_1,int *param_2)
           if ((char)piVar5[8] == '\0') {
             *(undefined1 *)(piVar5 + 8) = 1;
             *(undefined1 *)(piVar3 + 8) = 0;
-            FUN_00411680(piVar3);
+            List_RelinkNodeBeforeSentinel(piVar3);
             piVar5 = (int *)*piVar3;
           }
           if (*(char *)((int)piVar5 + 0x21) == '\0') {
@@ -9383,7 +9392,7 @@ void std::out_of_range::ctor_dtor(undefined4 param_1,int *param_2)
               *(char *)(piVar5 + 8) = (char)piVar3[8];
               *(undefined1 *)(piVar3 + 8) = 1;
               *(undefined1 *)(*piVar5 + 0x20) = 1;
-              FUN_00411680(piVar3);
+              List_RelinkNodeBeforeSentinel(piVar3);
               break;
             }
 LAB_0041c72e:
@@ -11229,11 +11238,12 @@ uint Xui_HasListClass(void)
 
 
 
-// 0041efd0  FUN_0041efd0
+// 0041efd0  GameState_UpdatePerFrameFlags
 
-/* AI guess (low): GameState_UpdateFlags - Releases subobjects, updates global state flags */
+/* AI guess (low): GameState_UpdateFlags - Releases subobjects, updates global state flags
+   AI name (med): Releases subobjects, updates global state flags by mode */
 
-void FUN_0041efd0(void)
+void GameState_UpdatePerFrameFlags(void)
 
 {
   char cVar1;
@@ -11266,7 +11276,7 @@ void FUN_0041efd0(void)
   }
   cVar1 = Query_IsListEmpty();
   if (cVar1 == '\0') {
-    cVar1 = FUN_00682d10();
+    cVar1 = Obj_IsStateTwo();
     DAT_011b63ee = 1;
     if (cVar1 != '\0') goto LAB_0041f052;
   }
@@ -11304,11 +11314,12 @@ switchD_0041f063_default:
 
 
 
-// 0041f100  FUN_0041f100
+// 0041f100  Wrap_ClearCallbackQueue
 
-/* AI guess (low): Wrap_Unk_004197a0 - Forwards call to unnamed routine */
+/* AI guess (low): Wrap_Unk_004197a0 - Forwards call to unnamed routine
+   AI name (med): Forwards call to Class_ClearCallbackQueue */
 
-void FUN_0041f100(void)
+void Wrap_ClearCallbackQueue(void)
 
 {
   Class_ClearCallbackQueue();
@@ -11352,11 +11363,12 @@ void Ctor_ZeroTwoFields(void)
 
 
 
-// 0041f190  FUN_0041f190
+// 0041f190  Obj_ClearListAndFreeField4
 
-/* AI guess (low): Obj_ResetThenFreeField4 - Calls helper then frees member pointer */
+/* AI guess (low): Obj_ResetThenFreeField4 - Calls helper then frees member pointer
+   AI name (med): Calls List_ClearNodes then frees member pointer */
 
-void FUN_0041f190(void)
+void Obj_ClearListAndFreeField4(void)
 
 {
   int in_ECX;
@@ -11368,11 +11380,12 @@ void FUN_0041f190(void)
 
 
 
-// 0041f1b0  FUN_0041f1b0
+// 0041f1b0  List_InsertNodeAfterAlloc
 
-/* AI guess (low): Class_ListInsertNode - allocates node and relinks list pointers */
+/* AI guess (low): Class_ListInsertNode - allocates node and relinks list pointers
+   AI name (med): Allocates node, relinks list pointers */
 
-void FUN_0041f1b0(undefined4 param_1)
+void List_InsertNodeAfterAlloc(undefined4 param_1)
 
 {
   int iVar1;
@@ -12060,14 +12073,14 @@ void std::bad_alloc::ctor_dtor
   *(undefined4 *)(DAT_011b63d8 + 0xb0) = param_1;
   uStack_14 = 0;
   uStack_1c = 0xc;
-  iVar3 = Init_CreateAndRegisterModule(param_2,param_3,FUN_00ba72b0);
+  iVar3 = Init_CreateAndRegisterModule(param_2,param_3,Codec_LoadAndInitVersioned);
   if (-1 < iVar3) {
     iVar3 = Obj_OpenWithRollback(&uStack_1c);
     if (iVar3 < 0) {
       Shutdown_ReleaseDat01988b98();
       return;
     }
-    FUN_00ba4b06(0);
+    Proxy_CallVtableSlot30(0);
     if (*(int *)(&DAT_010f07a4 + (uint)DAT_01268cf8 * 0x14) != 9) {
       FUN_00b75c8a((&PTR_u_EN_US_010f07a0)[(uint)DAT_01268cf8 * 5]);
     }
@@ -12079,13 +12092,14 @@ void std::bad_alloc::ctor_dtor
 
 
 
-// 0041fea0  FUN_0041fea0
+// 0041fea0  Xui_LoadScenePathAndDispatch
 
 /* AI guess (low): Unk_GatedDispatch0x41fea0 - Structural only; gated call chain, no clear strings
-    */
+   AI name (med): LoadXuiScenePath, dispatch, insert, free temp path */
 
-int FUN_0041fea0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                undefined4 param_5,undefined4 param_6)
+int Xui_LoadScenePathAndDispatch
+              (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+              undefined4 param_5,undefined4 param_6)
 
 {
   int iVar1;
@@ -12100,11 +12114,11 @@ int FUN_0041fea0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefi
   if (-1 < iVar1) {
     local_8 = param_5;
     local_4 = param_6;
-    iVar2 = FUN_00b83ec3(param_1,param_2,&local_8,&param_5,2);
+    iVar2 = Resource_LoadByName(param_1,param_2,&local_8,&param_5,2);
     if (iVar2 < 0) {
       return iVar2;
     }
-    FUN_0041f1b0(&param_5);
+    List_InsertNodeAfterAlloc(&param_5);
     Mem_FreeIfNonNull(&param_1);
   }
   return iVar1;
@@ -12119,13 +12133,13 @@ int FUN_0041fea0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefi
 void Wrap_RegisterCallback0041f110(void)
 
 {
-  FUN_00672050(WndProc_CallDefaultProc);
+  Global_SetHandleValue(WndProc_CallDefaultProc);
   return;
 }
 
 
 
-// 0041ff40  thunk_FUN_00672060
+// 0041ff40  Global_ClearHandleValue
 // (thunk/external - skipped)
 
 // 0041ff60  Buffer_ResetAndFree
@@ -12472,7 +12486,7 @@ int Shell_LoadScreenWithTransition(undefined4 param_1,undefined4 param_2,char pa
   undefined1 local_14 [20];
   
   if (DAT_011e1acc == 0) {
-    iVar1 = FUN_0041fea0(L"srshell.xzp",&DAT_011e18c0,1,0,param_1,param_2);
+    iVar1 = Xui_LoadScenePathAndDispatch(L"srshell.xzp",&DAT_011e18c0,1,0,param_1,param_2);
     if ((iVar1 == 0) && (DAT_011e1acc != 0)) {
       *(undefined1 *)(DAT_011e1acc + 0x27) = 1;
       *(undefined1 *)(DAT_011e1acc + 0x28) = 0;
@@ -12494,7 +12508,8 @@ int Shell_LoadScreenWithTransition(undefined4 param_1,undefined4 param_2,char pa
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e1acc + 4),L"EndTransBackTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e1acc + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e1acc + 4),local_28,local_28,local_24,0,1);
       }
     }
   }
@@ -12503,7 +12518,8 @@ int Shell_LoadScreenWithTransition(undefined4 param_1,undefined4 param_2,char pa
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e1acc + 4),L"EndTransTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e1acc + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e1acc + 4),local_28,local_28,local_24,0,1);
         return iVar1;
       }
     }
@@ -12530,7 +12546,7 @@ int Shell_LoadSceneWithTransition(undefined4 param_1,undefined4 param_2,char par
   undefined1 local_14 [20];
   
   if (DAT_011e1cd8 == 0) {
-    iVar1 = FUN_0041fea0(L"srshell.xzp",&DAT_011e1ad0,1,0,param_1,param_2);
+    iVar1 = Xui_LoadScenePathAndDispatch(L"srshell.xzp",&DAT_011e1ad0,1,0,param_1,param_2);
     if ((iVar1 == 0) && (DAT_011e1cd8 != 0)) {
       *(undefined1 *)(DAT_011e1cd8 + 0x27) = 1;
       *(undefined1 *)(DAT_011e1cd8 + 0x28) = 0;
@@ -12552,7 +12568,8 @@ int Shell_LoadSceneWithTransition(undefined4 param_1,undefined4 param_2,char par
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e1cd8 + 4),L"EndTransBackTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e1cd8 + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e1cd8 + 4),local_28,local_28,local_24,0,1);
       }
     }
   }
@@ -12561,7 +12578,8 @@ int Shell_LoadSceneWithTransition(undefined4 param_1,undefined4 param_2,char par
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e1cd8 + 4),L"EndTransTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e1cd8 + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e1cd8 + 4),local_28,local_28,local_24,0,1);
         return iVar1;
       }
     }
@@ -12588,7 +12606,7 @@ int Scene_PlayTransition(undefined4 param_1,undefined4 param_2,char param_3)
   undefined1 local_14 [20];
   
   if (DAT_011e20f0 == 0) {
-    iVar1 = FUN_0041fea0(L"srshell.xzp",&DAT_011e1ee8,1,0,param_1,param_2);
+    iVar1 = Xui_LoadScenePathAndDispatch(L"srshell.xzp",&DAT_011e1ee8,1,0,param_1,param_2);
     if ((iVar1 == 0) && (DAT_011e20f0 != 0)) {
       *(undefined1 *)(DAT_011e20f0 + 0x27) = 1;
       *(undefined1 *)(DAT_011e20f0 + 0x28) = 0;
@@ -12610,7 +12628,8 @@ int Scene_PlayTransition(undefined4 param_1,undefined4 param_2,char param_3)
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e20f0 + 4),L"EndTransBackTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e20f0 + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e20f0 + 4),local_28,local_28,local_24,0,1);
       }
     }
   }
@@ -12619,7 +12638,8 @@ int Scene_PlayTransition(undefined4 param_1,undefined4 param_2,char param_3)
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e20f0 + 4),L"EndTransTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e20f0 + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e20f0 + 4),local_28,local_28,local_24,0,1);
         return iVar1;
       }
     }
@@ -12646,7 +12666,7 @@ int Scene_SwitchWithTransition(undefined4 param_1,undefined4 param_2,char param_
   undefined1 local_14 [20];
   
   if (DAT_011e2300 == 0) {
-    iVar1 = FUN_0041fea0(L"srshell.xzp",&DAT_011e20f8,0,0,param_1,param_2);
+    iVar1 = Xui_LoadScenePathAndDispatch(L"srshell.xzp",&DAT_011e20f8,0,0,param_1,param_2);
     if ((iVar1 == 0) && (DAT_011e2300 != 0)) {
       *(undefined1 *)(DAT_011e2300 + 0x27) = 0;
       *(undefined1 *)(DAT_011e2300 + 0x28) = 0;
@@ -12668,7 +12688,8 @@ int Scene_SwitchWithTransition(undefined4 param_1,undefined4 param_2,char param_
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e2300 + 4),L"EndTransBackTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e2300 + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e2300 + 4),local_28,local_28,local_24,0,1);
       }
     }
   }
@@ -12677,7 +12698,8 @@ int Scene_SwitchWithTransition(undefined4 param_1,undefined4 param_2,char param_
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e2300 + 4),L"EndTransTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e2300 + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e2300 + 4),local_28,local_28,local_24,0,1);
         return iVar1;
       }
     }
@@ -12704,7 +12726,7 @@ int UI_TransitionToScene(undefined4 param_1,undefined4 param_2,char param_3)
   undefined1 local_14 [20];
   
   if (DAT_011e2510 == 0) {
-    iVar1 = FUN_0041fea0(L"srshell.xzp",&DAT_011e2308,0,1,param_1,param_2);
+    iVar1 = Xui_LoadScenePathAndDispatch(L"srshell.xzp",&DAT_011e2308,0,1,param_1,param_2);
     if ((iVar1 == 0) && (DAT_011e2510 != 0)) {
       *(undefined1 *)(DAT_011e2510 + 0x27) = 0;
       *(undefined1 *)(DAT_011e2510 + 0x28) = 1;
@@ -12726,7 +12748,8 @@ int UI_TransitionToScene(undefined4 param_1,undefined4 param_2,char param_3)
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e2510 + 4),L"EndTransBackTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e2510 + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e2510 + 4),local_28,local_28,local_24,0,1);
       }
     }
   }
@@ -12735,7 +12758,8 @@ int UI_TransitionToScene(undefined4 param_1,undefined4 param_2,char param_3)
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e2510 + 4),L"EndTransTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e2510 + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e2510 + 4),local_28,local_28,local_24,0,1);
         return iVar1;
       }
     }
@@ -12762,7 +12786,7 @@ int Scene_PlayTransitionB(undefined4 param_1,undefined4 param_2,char param_3)
   undefined1 local_14 [20];
   
   if (DAT_011e7c20 == 0) {
-    iVar1 = FUN_0041fea0(L"srshell.xzp",&DAT_011e7a18,1,0,param_1,param_2);
+    iVar1 = Xui_LoadScenePathAndDispatch(L"srshell.xzp",&DAT_011e7a18,1,0,param_1,param_2);
     if ((iVar1 == 0) && (DAT_011e7c20 != 0)) {
       *(undefined1 *)(DAT_011e7c20 + 0x27) = 1;
       *(undefined1 *)(DAT_011e7c20 + 0x28) = 0;
@@ -12784,7 +12808,8 @@ int Scene_PlayTransitionB(undefined4 param_1,undefined4 param_2,char param_3)
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e7c20 + 4),L"EndTransBackTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e7c20 + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e7c20 + 4),local_28,local_28,local_24,0,1);
       }
     }
   }
@@ -12793,7 +12818,8 @@ int Scene_PlayTransitionB(undefined4 param_1,undefined4 param_2,char param_3)
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e7c20 + 4),L"EndTransTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e7c20 + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e7c20 + 4),local_28,local_28,local_24,0,1);
         return iVar1;
       }
     }
@@ -12820,7 +12846,7 @@ int Shell_LoadScreenTransition(undefined4 param_1,undefined4 param_2,char param_
   undefined1 local_14 [20];
   
   if (DAT_011e2d40 == 0) {
-    iVar1 = FUN_0041fea0(L"srshell.xzp",&DAT_011e2b38,1,0,param_1,param_2);
+    iVar1 = Xui_LoadScenePathAndDispatch(L"srshell.xzp",&DAT_011e2b38,1,0,param_1,param_2);
     if ((iVar1 == 0) && (DAT_011e2d40 != 0)) {
       *(undefined1 *)(DAT_011e2d40 + 0x27) = 1;
       *(undefined1 *)(DAT_011e2d40 + 0x28) = 0;
@@ -12842,7 +12868,8 @@ int Shell_LoadScreenTransition(undefined4 param_1,undefined4 param_2,char param_
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e2d40 + 4),L"EndTransBackTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e2d40 + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e2d40 + 4),local_28,local_28,local_24,0,1);
       }
     }
   }
@@ -12851,7 +12878,8 @@ int Shell_LoadScreenTransition(undefined4 param_1,undefined4 param_2,char param_
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e2d40 + 4),L"EndTransTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e2d40 + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e2d40 + 4),local_28,local_28,local_24,0,1);
         return iVar1;
       }
     }
@@ -12878,7 +12906,7 @@ int Scene_BeginTransition(undefined4 param_1,undefined4 param_2,char param_3)
   undefined1 local_14 [20];
   
   if (DAT_011e2d44 == 0) {
-    iVar1 = FUN_0041fea0(L"srshell.xzp",&DAT_011e2930,1,0,param_1,param_2);
+    iVar1 = Xui_LoadScenePathAndDispatch(L"srshell.xzp",&DAT_011e2930,1,0,param_1,param_2);
     if ((iVar1 == 0) && (DAT_011e2d44 != 0)) {
       *(undefined1 *)(DAT_011e2d44 + 0x27) = 1;
       *(undefined1 *)(DAT_011e2d44 + 0x28) = 0;
@@ -12900,7 +12928,8 @@ int Scene_BeginTransition(undefined4 param_1,undefined4 param_2,char param_3)
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e2d44 + 4),L"EndTransBackTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e2d44 + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e2d44 + 4),local_28,local_28,local_24,0,1);
       }
     }
   }
@@ -12909,7 +12938,8 @@ int Scene_BeginTransition(undefined4 param_1,undefined4 param_2,char param_3)
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e2d44 + 4),L"EndTransTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e2d44 + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e2d44 + 4),local_28,local_28,local_24,0,1);
         return iVar1;
       }
     }
@@ -12936,7 +12966,7 @@ int Shell_NavigateScreen(undefined4 param_1,undefined4 param_2,char param_3)
   undefined1 local_14 [20];
   
   if (DAT_011e2f58 == 0) {
-    iVar1 = FUN_0041fea0(L"srshell.xzp",&DAT_011e2d50,1,0,param_1,param_2);
+    iVar1 = Xui_LoadScenePathAndDispatch(L"srshell.xzp",&DAT_011e2d50,1,0,param_1,param_2);
     if ((iVar1 == 0) && (DAT_011e2f58 != 0)) {
       *(undefined1 *)(DAT_011e2f58 + 0x27) = 1;
       *(undefined1 *)(DAT_011e2f58 + 0x28) = 0;
@@ -12958,7 +12988,8 @@ int Shell_NavigateScreen(undefined4 param_1,undefined4 param_2,char param_3)
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e2f58 + 4),L"EndTransBackTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e2f58 + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e2f58 + 4),local_28,local_28,local_24,0,1);
       }
     }
   }
@@ -12967,7 +12998,8 @@ int Shell_NavigateScreen(undefined4 param_1,undefined4 param_2,char param_3)
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e2f58 + 4),L"EndTransTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e2f58 + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e2f58 + 4),local_28,local_28,local_24,0,1);
         return iVar1;
       }
     }
@@ -12994,7 +13026,7 @@ int Scene_SwitchWithTransition(undefined4 param_1,undefined4 param_2,char param_
   undefined1 local_14 [20];
   
   if (DAT_011e41e8 == 0) {
-    iVar1 = FUN_0041fea0(L"srshell.xzp",&DAT_011e3fe0,1,0,param_1,param_2);
+    iVar1 = Xui_LoadScenePathAndDispatch(L"srshell.xzp",&DAT_011e3fe0,1,0,param_1,param_2);
     if ((iVar1 == 0) && (DAT_011e41e8 != 0)) {
       *(undefined1 *)(DAT_011e41e8 + 0x27) = 1;
       *(undefined1 *)(DAT_011e41e8 + 0x28) = 0;
@@ -13016,7 +13048,8 @@ int Scene_SwitchWithTransition(undefined4 param_1,undefined4 param_2,char param_
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e41e8 + 4),L"EndTransBackTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e41e8 + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e41e8 + 4),local_28,local_28,local_24,0,1);
       }
     }
   }
@@ -13025,7 +13058,8 @@ int Scene_SwitchWithTransition(undefined4 param_1,undefined4 param_2,char param_
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e41e8 + 4),L"EndTransTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e41e8 + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e41e8 + 4),local_28,local_28,local_24,0,1);
         return iVar1;
       }
     }
@@ -13052,7 +13086,7 @@ int Shell_ShowScene(undefined4 param_1,undefined4 param_2,char param_3)
   undefined1 local_14 [20];
   
   if (DAT_011e4400 == 0) {
-    iVar1 = FUN_0041fea0(L"srshell.xzp",&DAT_011e41f8,1,0,param_1,param_2);
+    iVar1 = Xui_LoadScenePathAndDispatch(L"srshell.xzp",&DAT_011e41f8,1,0,param_1,param_2);
     if ((iVar1 == 0) && (DAT_011e4400 != 0)) {
       *(undefined1 *)(DAT_011e4400 + 0x27) = 1;
       *(undefined1 *)(DAT_011e4400 + 0x28) = 0;
@@ -13074,7 +13108,8 @@ int Shell_ShowScene(undefined4 param_1,undefined4 param_2,char param_3)
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e4400 + 4),L"EndTransBackTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e4400 + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e4400 + 4),local_28,local_28,local_24,0,1);
       }
     }
   }
@@ -13083,7 +13118,8 @@ int Shell_ShowScene(undefined4 param_1,undefined4 param_2,char param_3)
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e4400 + 4),L"EndTransTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e4400 + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e4400 + 4),local_28,local_28,local_24,0,1);
         return iVar1;
       }
     }
@@ -13110,7 +13146,7 @@ int UIShell_EnterScreen(undefined4 param_1,undefined4 param_2,char param_3)
   undefined1 local_14 [20];
   
   if (DAT_011e4614 == 0) {
-    iVar1 = FUN_0041fea0(L"srshell.xzp",&DAT_011e4408,1,0,param_1,param_2);
+    iVar1 = Xui_LoadScenePathAndDispatch(L"srshell.xzp",&DAT_011e4408,1,0,param_1,param_2);
     if ((iVar1 == 0) && (DAT_011e4614 != 0)) {
       *(undefined1 *)(DAT_011e4614 + 0x27) = 1;
       *(undefined1 *)(DAT_011e4614 + 0x28) = 0;
@@ -13132,7 +13168,8 @@ int UIShell_EnterScreen(undefined4 param_1,undefined4 param_2,char param_3)
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e4614 + 4),L"EndTransBackTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e4614 + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e4614 + 4),local_28,local_28,local_24,0,1);
       }
     }
   }
@@ -13141,7 +13178,8 @@ int UIShell_EnterScreen(undefined4 param_1,undefined4 param_2,char param_3)
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e4614 + 4),L"EndTransTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e4614 + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e4614 + 4),local_28,local_28,local_24,0,1);
         return iVar1;
       }
     }
@@ -13214,7 +13252,7 @@ int Shell_BeginScreenTransition(undefined4 param_1,undefined4 param_2,char param
   undefined1 local_14 [20];
   
   if (DAT_011e4a44 == 0) {
-    iVar1 = FUN_0041fea0(L"srshell.xzp",&DAT_011e4838,1,0,param_1,param_2);
+    iVar1 = Xui_LoadScenePathAndDispatch(L"srshell.xzp",&DAT_011e4838,1,0,param_1,param_2);
     if ((iVar1 == 0) && (DAT_011e4a44 != 0)) {
       *(undefined1 *)(DAT_011e4a44 + 0x27) = 1;
       *(undefined1 *)(DAT_011e4a44 + 0x28) = 0;
@@ -13236,7 +13274,8 @@ int Shell_BeginScreenTransition(undefined4 param_1,undefined4 param_2,char param
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e4a44 + 4),L"EndTransBackTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e4a44 + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e4a44 + 4),local_28,local_28,local_24,0,1);
       }
     }
   }
@@ -13245,7 +13284,8 @@ int Shell_BeginScreenTransition(undefined4 param_1,undefined4 param_2,char param
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e4a44 + 4),L"EndTransTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e4a44 + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e4a44 + 4),local_28,local_28,local_24,0,1);
         return iVar1;
       }
     }
@@ -13272,7 +13312,7 @@ int Shell_LoadScreenWithTransition(undefined4 param_1,undefined4 param_2,char pa
   undefined1 local_14 [20];
   
   if (DAT_011e54f8 == 0) {
-    iVar1 = FUN_0041fea0(L"srshell.xzp",&DAT_011e52f0,0,1,param_1,param_2);
+    iVar1 = Xui_LoadScenePathAndDispatch(L"srshell.xzp",&DAT_011e52f0,0,1,param_1,param_2);
     if ((iVar1 == 0) && (DAT_011e54f8 != 0)) {
       *(undefined1 *)(DAT_011e54f8 + 0x27) = 0;
       *(undefined1 *)(DAT_011e54f8 + 0x28) = 1;
@@ -13294,7 +13334,8 @@ int Shell_LoadScreenWithTransition(undefined4 param_1,undefined4 param_2,char pa
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e54f8 + 4),L"EndTransBackTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e54f8 + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e54f8 + 4),local_28,local_28,local_24,0,1);
       }
     }
   }
@@ -13303,7 +13344,8 @@ int Shell_LoadScreenWithTransition(undefined4 param_1,undefined4 param_2,char pa
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e54f8 + 4),L"EndTransTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e54f8 + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e54f8 + 4),local_28,local_28,local_24,0,1);
         return iVar1;
       }
     }
@@ -13330,7 +13372,7 @@ int Shell_SwitchScreenTransition(undefined4 param_1,undefined4 param_2,char para
   undefined1 local_14 [20];
   
   if (DAT_011e5918 == 0) {
-    iVar1 = FUN_0041fea0(L"srshell.xzp",&DAT_011e5710,1,0,param_1,param_2);
+    iVar1 = Xui_LoadScenePathAndDispatch(L"srshell.xzp",&DAT_011e5710,1,0,param_1,param_2);
     if ((iVar1 == 0) && (DAT_011e5918 != 0)) {
       *(undefined1 *)(DAT_011e5918 + 0x27) = 1;
       *(undefined1 *)(DAT_011e5918 + 0x28) = 0;
@@ -13352,7 +13394,8 @@ int Shell_SwitchScreenTransition(undefined4 param_1,undefined4 param_2,char para
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e5918 + 4),L"EndTransBackTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e5918 + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e5918 + 4),local_28,local_28,local_24,0,1);
       }
     }
   }
@@ -13361,7 +13404,8 @@ int Shell_SwitchScreenTransition(undefined4 param_1,undefined4 param_2,char para
     if (iVar2 == 0) {
       iVar2 = Xui_GetValueByName(*(undefined4 *)(DAT_011e5918 + 4),L"EndTransTo",&local_24);
       if (((iVar2 == 0) && (local_28 != -1)) && (local_24 != -1)) {
-        FUN_00b81691(*(undefined4 *)(DAT_011e5918 + 4),local_28,local_28,local_24,0,1);
+        Xui_PropagateToChildrenChecked
+                  (*(undefined4 *)(DAT_011e5918 + 4),local_28,local_28,local_24,0,1);
         return iVar1;
       }
     }
@@ -13399,7 +13443,7 @@ void Shell_ShutdownScreen(void)
   Scene_ClearTwoLinkLists();
   (**(code **)(*DAT_011b63d8 + 4))();
   Resource_UnloadByName(0);
-  FUN_00672060();
+  Global_ClearHandleValue();
   if (DAT_011b63d8 != (int *)0x0) {
     (**(code **)*DAT_011b63d8)(1);
   }
@@ -13427,12 +13471,13 @@ void GameState_Update(void)
         (**(code **)(*DAT_01277b7c + 0x90))();
         iVar1 = Table_GetValueById(&DAT_010eea08);
         if (*(char *)(iVar1 + 0x42) == '\0') {
-          puVar2 = (undefined4 *)FUN_007449e0(auStack_8,*(int *)(iVar1 + 0x48),1);
+          puVar2 = (undefined4 *)Wrap_SelectSubobjectAndCall(auStack_8,*(int *)(iVar1 + 0x48),1);
           DAT_010eea08 = *puVar2;
           _DAT_010eea0c = puVar2[1];
         }
         else {
-          puVar2 = (undefined4 *)FUN_007449e0(auStack_8,*(int *)(iVar1 + 0x48) + 1,0);
+          puVar2 = (undefined4 *)Wrap_SelectSubobjectAndCall(auStack_8,*(int *)(iVar1 + 0x48) + 1,0)
+          ;
           DAT_010eea08 = *puVar2;
           _DAT_010eea0c = puVar2[1];
           DAT_011b63eb = '\0';
@@ -13442,7 +13487,7 @@ void GameState_Update(void)
       return;
     }
     if (DAT_0109ac50 == 4) {
-      FUN_00712a60(0);
+      Wrap_ErrCode1(0);
     }
   }
   return;
@@ -13520,14 +13565,14 @@ void Frame_UpdateStateMachine(void)
       return;
     }
     Scene_PlayTransition(4,4,1);
-    FUN_0042c620();
+    Class_UpdateIfReady();
     if (DAT_011b63e9 == '\0') {
       DAT_0109ac4c = DAT_0109ac50;
       DAT_011b63ed = DAT_011b63ee;
       ExceptionList = local_c;
       return;
     }
-    FUN_00414590();
+    Sound_ResetListenerState();
     DAT_0109ac4c = DAT_0109ac50;
     DAT_011b63ed = DAT_011b63ee;
     ExceptionList = local_c;
@@ -13579,7 +13624,7 @@ void Frame_UpdateStateMachine(void)
   if (DAT_011b63e9 != '\0') {
     uVar4 = 0;
 LAB_004220b8:
-    FUN_00712a60(uVar4);
+    Wrap_ErrCode1(uVar4);
     DAT_011b63ed = DAT_011b63ee;
     DAT_0109ac4c = DAT_0109ac50;
     ExceptionList = local_c;
@@ -13620,7 +13665,7 @@ LAB_004220b8:
     }
     if (DAT_0109ac54 != 2) goto LAB_00422119;
   }
-  FUN_00712a60(2);
+  Wrap_ErrCode1(2);
 LAB_00422119:
   uStack_4 = 0xffffffff;
   Network_CheckLockHoldTime();
@@ -13705,11 +13750,12 @@ void Obj_ResetBuffer(void)
 
 
 
-// 004224a0  FUN_004224a0
+// 004224a0  Wrap_ReleaseRefArrayRange
 
-/* AI guess (low): Wrap_ForwardToLoad - forwards two args to FUN_0041f440 */
+/* AI guess (low): Wrap_ForwardToLoad - forwards two args to FUN_0041f440
+   AI name (med): Forwards two args to ReleaseRefArrayRange */
 
-void FUN_004224a0(undefined4 param_1,undefined4 param_2)
+void Wrap_ReleaseRefArrayRange(undefined4 param_1,undefined4 param_2)
 
 {
   ReleaseRefArrayRange(param_1,param_2);
@@ -13812,11 +13858,12 @@ void sr::XUICommand::ctor_dtor(int param_1)
 
 
 
-// 00422740  FUN_00422740
+// 00422740  Wrap_ReleaseSlotArrayRefs
 
-/* AI guess (low): Wrap_Unk420280 - Forwards two args to FUN_00420280 only */
+/* AI guess (low): Wrap_Unk420280 - Forwards two args to FUN_00420280 only
+   AI name (med): Forwards two args to ReleaseSlotArrayRefs */
 
-void FUN_00422740(undefined4 param_1,undefined4 param_2)
+void Wrap_ReleaseSlotArrayRefs(undefined4 param_1,undefined4 param_2)
 
 {
   ReleaseSlotArrayRefs(param_1,param_2);
@@ -13825,11 +13872,12 @@ void FUN_00422740(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00422760  FUN_00422760
+// 00422760  Wrap_RefPairArrayRelease
 
-/* AI guess (low): Wrap_XuiButtonInit - thin wrapper forwarding to FUN_004202d0 */
+/* AI guess (low): Wrap_XuiButtonInit - thin wrapper forwarding to FUN_004202d0
+   AI name (med): Forwards two args to RefPairArray_ReleaseRange */
 
-void FUN_00422760(undefined4 param_1,undefined4 param_2)
+void Wrap_RefPairArrayRelease(undefined4 param_1,undefined4 param_2)
 
 {
   RefPairArray_ReleaseRange(param_1,param_2);
@@ -13963,7 +14011,7 @@ void Scene_ReleaseLinkedNodes(void)
         XuiAlert_CreateAndRun(iVar2);
         *(undefined4 *)(in_ECX + 0x70) = 0;
       }
-      FUN_00b8173a(iVar1,0xffffffff);
+      Xui_ApplyFlagsInit(iVar1,0xffffffff);
       Handle_ValidateAndFinalize(iVar1);
       piVar3 = (int *)*piVar4;
       if (piVar4 != *(int **)(in_ECX + 0x8c)) {
@@ -14019,7 +14067,7 @@ void Scene_ClearEntryList(void)
         XuiAlert_CreateAndRun(iVar2);
         *(undefined4 *)(in_ECX + 0x70) = 0;
       }
-      FUN_00b8173a(iVar1,0xffffffff);
+      Xui_ApplyFlagsInit(iVar1,0xffffffff);
       Handle_ValidateAndFinalize(iVar1);
       piVar3 = (int *)*piVar4;
       if (piVar4 != *(int **)(in_ECX + 0x98)) {
@@ -14082,11 +14130,12 @@ void Handle_Reset(void)
 
 
 
-// 00422b10  FUN_00422b10
+// 00422b10  Dtor_EraseRangeAndFreeBuffer
 
-/* AI guess (low): Dtor_ReleaseBufferAt4 - Iterator helper then frees buffer at offset 4 */
+/* AI guess (low): Dtor_ReleaseBufferAt4 - Iterator helper then frees buffer at offset 4
+   AI name (med): Erases tree range, then frees buffer at field 4 */
 
-void FUN_00422b10(void)
+void Dtor_EraseRangeAndFreeBuffer(void)
 
 {
   int in_ECX;
@@ -14220,7 +14269,7 @@ undefined4 CXUIDedicatedServerList::vf01(int param_1)
   
   iVar1 = *(int *)(param_1 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = FUN_004563b0(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = Session_InitTimeouts(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7df) {
@@ -14243,7 +14292,7 @@ undefined4 CXUIDedicatedServerList::vf01(int param_1)
     }
     piVar2 = *(int **)(param_1 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = FUN_004567c0(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = Slot_RestoreStateFromRecord(piVar2[1],piVar2[3],param_1 + 8);
       return uVar3;
     }
   }
@@ -14497,7 +14546,7 @@ void GameFlow_UpdateState(void)
       Audio_PostEventIfValid();
     }
     Class_LoadShadowrunSkin();
-    FUN_007146b0(0);
+    Scene_ResetOnFlag(0);
     break;
   case 3:
     break;
@@ -14607,7 +14656,7 @@ void Render_UpdateViewTransform(void)
   else {
     local_a8 = 0.0;
   }
-  FUN_00b7f130(local_a8);
+  Xui_LockedInitAll(local_a8);
   Wrap_NullCheckCall65b2(*(undefined4 *)(in_ECX + 0xc),0xff000000);
   Obj_CopyBlock16Dwords_B(*(undefined4 *)(in_ECX + 0xc),local_40);
   local_a4[0xe] = 0.0;
@@ -14647,7 +14696,7 @@ LAB_00423576:
   local_a4[0xc] = (*(float *)(DAT_011b63d8 + 0x48) - (float)_DAT_0109ac60 * local_a4[0]) * 0.5;
   local_a4[0xd] = (*(float *)(DAT_011b63d8 + 0x4c) - (float)_DAT_0109ac64 * local_a4[5]) * 0.5;
 LAB_004235f1:
-  FUN_00ba5efb(*(undefined4 *)(in_ECX + 0xc),local_a4);
+  Wrap_NullCheckRenderSubmit(*(undefined4 *)(in_ECX + 0xc),local_a4);
   Obj_InitWithMemset(local_50,*(undefined4 *)(in_ECX + 0xc),0xffffffff,1);
   Resource_InvokeChainForHandle(*(undefined4 *)(*(int *)(in_ECX + 0x68) + 4),local_64);
   if (*(int *)(in_ECX + 100) != 0) {
@@ -14656,9 +14705,9 @@ LAB_004235f1:
   if (*(int *)(in_ECX + 0x6c) != 0) {
     Resource_InvokeChainForHandle(*(undefined4 *)(*(int *)(in_ECX + 0x6c) + 4),local_64);
   }
-  FUN_00ba5efb(*(undefined4 *)(in_ECX + 0xc),local_40);
+  Wrap_NullCheckRenderSubmit(*(undefined4 *)(in_ECX + 0xc),local_40);
   Wrap_NullCheckCall3977(*(undefined4 *)(in_ECX + 0xc));
-  FUN_00ba477a(*(undefined4 *)(in_ECX + 0xc),0,0,0);
+  Wrap_NullCheckDrawForward(*(undefined4 *)(in_ECX + 0xc),0,0,0);
   return;
 }
 
@@ -14686,7 +14735,7 @@ void SceneMgr_SetActiveView(int *param_1,char param_2,char param_3)
       }
       *(int **)(in_ECX + 0x68) = param_1;
       *(undefined4 *)(in_ECX + 100) = 0;
-      FUN_00408d20(param_1[1],in_ECX + 0x40,in_ECX + 0x44);
+      Query_GetPairFromHandle(param_1[1],in_ECX + 0x40,in_ECX + 0x44);
     }
   }
   else {
@@ -14752,7 +14801,7 @@ void Class_SetCurrentScreen(int *param_1)
         param_1[0xe] = (int)*(int **)(in_ECX + 0x68);
         *(int **)(in_ECX + 0x68) = param_1;
         *(undefined4 *)(in_ECX + 100) = 0;
-        FUN_00408d20(param_1[1],in_ECX + 0x40,in_ECX + 0x44);
+        Query_GetPairFromHandle(param_1[1],in_ECX + 0x40,in_ECX + 0x44);
         (**(code **)(*param_1 + 0x4c))();
         uVar2 = (undefined1)param_1[9];
         goto LAB_00423801;
@@ -14776,7 +14825,7 @@ void Class_SetCurrentScreen(int *param_1)
   else {
     if (*(char *)((int)param_1 + 0x25) == '\0') {
       if (*(int **)(in_ECX + 0x68) != param_1) {
-        FUN_00427780(0xff);
+        Class_ResetField38(0xff);
       }
       *(undefined4 *)(in_ECX + 100) = 0;
       *(undefined1 *)(in_ECX + 0xb4) = 0;
@@ -14792,7 +14841,7 @@ void Class_SetCurrentScreen(int *param_1)
         param_1[0xe] = (int)*(int **)(in_ECX + 0x68);
         *(int **)(in_ECX + 0x68) = param_1;
         *(undefined4 *)(in_ECX + 100) = 0;
-        FUN_00408d20(param_1[1],in_ECX + 0x40,in_ECX + 0x44);
+        Query_GetPairFromHandle(param_1[1],in_ECX + 0x40,in_ECX + 0x44);
       }
     }
     else {
@@ -14811,7 +14860,7 @@ void Class_SetCurrentScreen(int *param_1)
 LAB_00423801:
   Thunk_00712180(1,uVar2);
   if (*(char *)(in_ECX + 0xb4) == '\0') {
-    FUN_00427b70();
+    Unk_PlayRangeOrStop();
     *(undefined1 *)(in_ECX + 0xb4) = 0;
     return;
   }
@@ -14822,11 +14871,12 @@ LAB_00423801:
 
 
 
-// 004238c0  FUN_004238c0
+// 004238c0  Menu_SetCurrentItem
 
-/* AI guess (low): Menu_SetCurrentItem - swaps current item pointer and calls virtual 0x4c */
+/* AI guess (low): Menu_SetCurrentItem - swaps current item pointer and calls virtual 0x4c
+   AI name (med): Swaps current item, XuiAlert for previous, slot 0x4c */
 
-void FUN_004238c0(int *param_1)
+void Menu_SetCurrentItem(int *param_1)
 
 {
   int *piVar1;
@@ -14843,7 +14893,7 @@ void FUN_004238c0(int *param_1)
       if ((*(int **)(in_ECX + 0x68) != param_1) || (*(int *)(in_ECX + 100) != 0)) {
         *(int **)(in_ECX + 0x68) = param_1;
         *(undefined4 *)(in_ECX + 100) = 0;
-        FUN_00408d20(param_1[1],in_ECX + 0x40,in_ECX + 0x44);
+        Query_GetPairFromHandle(param_1[1],in_ECX + 0x40,in_ECX + 0x44);
       }
     }
     else if (*(int **)(in_ECX + 100) != param_1) {
@@ -14868,7 +14918,7 @@ void FUN_004238c0(int *param_1)
       if ((*(int **)(in_ECX + 0x68) != param_1) || (*(int *)(in_ECX + 100) != 0)) {
         *(int **)(in_ECX + 0x68) = param_1;
         *(undefined4 *)(in_ECX + 100) = 0;
-        FUN_00408d20(param_1[1],in_ECX + 0x40,in_ECX + 0x44);
+        Query_GetPairFromHandle(param_1[1],in_ECX + 0x40,in_ECX + 0x44);
         (**(code **)(*param_1 + 0x4c))();
         uVar2 = (undefined1)param_1[9];
         goto LAB_004239ab;
@@ -15196,11 +15246,11 @@ undefined4 CXUICreditsList::vf01(int param_1)
   
   iVar1 = *(int *)(param_1 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = FUN_0045d380(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = Global_StoreThisSetOutFlag(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7df) {
-    uVar3 = FUN_0045d6b0(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar3 = Vec_GetIndexedEntry(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
     return uVar3;
   }
   if ((iVar1 == 0x7dc) && (**(int **)(param_1 + 0x10) == 0)) {

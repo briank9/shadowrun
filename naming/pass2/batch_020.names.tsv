@@ -1,0 +1,301 @@
+address	name	confidence	reason
+00b8692b	Obj_ForwardVirt1cOrInvalidArg	med	null check returns E_INVALIDARG else virtual slot 0x1C call
+00b86c54	Class_ForwardIfValidOrInvalidArg	med	null check then forwards six args to helper
+00b86cdd	Vec_EnsureCapacity	med	grows buffer when count too small; E_OUTOFMEMORY on failure
+00b86dc9	Xui_FindValueByKey	med	looks up key index, returns stored value or zero
+00b86eff	Wrap_WStringAppendByte	med	forwards byte argument to WString_AppendFormat
+00b8732f	Asset_ResolveMemorySectionUrl	med	compares URL scheme to memory or section then loads object
+00b874c7	Resource_LoadFromUrl	med	resolves URL to object and loads it into output
+00b87547	Asset_ReadBlockFromUrl	med	resolves URL, reads sized block, releases object
+00b87584	Resource_ReadBlockViaLoad	med	loads resource via URL helper, reads sized block
+00b87a2c	Obj_ReleaseBuffersMaybeFree	med	clears buffers; frees owned object when flag bit set
+00b87c80	Wrap_VCall04_5Args	med	forwards five args to virtual slot 4
+00b87e56	Wrap_VCall20_6Args	med	forwards six args to virtual slot 0x20
+00b87e75	Wrap_VCall24_6Args	med	forwards six args to virtual slot 0x24
+00b8806b	List_ParseDashPairs	med	parses dash-separated ushort pairs into list nodes
+00b881be	Obj_ReplaceOwnedPtr	med	replaces owned pointer after helper succeeds
+00b88405	Range_GetSpan	med	returns difference of two stored floats
+00b8845d	Rec_InitWithTag	med	zeroes record fields and stores type tag
+00b88495	Xui_SetBusyAndRegisterSlot	med	sets busy bit, registers slot index, clears busy bit
+00b884c1	Rec_InitTag04StoreOne	low	record init tag 4 after memset, stores one value
+00b88534	Rec_InitTag03StorePair	low	record init tag 3, stores two values
+00b8855d	Rec_InitTag06Zeroed	low	record init tag 6 then memset only
+00b8857b	Err_InitCode10	med	error object initialised with code 0x10
+00b885d3	Rec_InitTag18Zeroed	low	record init tag 0x18 then memset, zero field
+00b885f0	Rec_InitTag22Zeroed	low	record init tag 0x22 then memset, zero field
+00b8860d	Rec_InitTag803StoreOne	low	record init tag 0x803, stores one value
+00b88632	Rec_InitTag804StoreFive	low	record init tag 0x804, stores five values
+00b88672	Rec_InitTag1BZeroed	low	record init tag 0x1B then memset only
+00b88690	Rec_InitTagSetPair	low	record init with tag argument, stores pair
+00b886cc	Rec_InitTag02StoreOne	low	record init tag 2, stores one value
+00b886f8	Rec_InitTag03StoreOne	low	record init tag 3, stores one value
+00b88724	Rec_InitTag04StoreTwo	low	record init tag 4, stores two values
+00b88782	Rec_InitTag07StoreByte	low	record init tag 7, stores value and byte flag
+00b887b5	Rec_InitTag06StoreTwo	low	record init tag 6, stores two values
+00b887e8	Rec_InitTag7D0Zeroed	low	record init tag 2000, memset only
+00b88809	Rec_InitTag7D1StoreOne	low	record init tag 0x7D1, stores one value
+00b8882e	Rec_InitTag7D2Zeroed	low	record init tag 0x7D2, memset only
+00b88874	Rec_InitTag7F7Zeroed	low	record init tag 0x7F7, memset only
+00b88895	Rec_InitTag7F8StoreOne	low	record init tag 0x7F8, stores one value
+00b888ba	Timer_ArmPendingTick	med	arms timer tick once if not already pending
+00b888f4	Registry_ClearPendingFlag	med	marks registry entry locked, clears pending flag bit
+00b8890f	Rec_InitTag7D6Zeroed	low	record init tag 0x7D6, memset only
+00b88930	Rec_InitTag7D6SetId	low	record init tag 0x7D6, stores id and value
+00b8895c	Rec_InitTag7D7Zeroed	low	record init tag 0x7D7, memset only
+00b8897d	Rec_InitTag7D8StoreOne	low	record init tag 0x7D8, stores one value
+00b889a2	Rec_InitTag7D9StoreOne	low	record init tag 0x7D9, stores one value
+00b889c7	Rec_InitTag7DcStoreOne	low	record init tag 0x7DC, stores one value
+00b889ec	Rec_InitTag7DaZeroed	low	record init tag 0x7DA, memset only
+00b88a0d	Rec_InitTag7DbStoreOne	low	record init tag 0x7DB, stores one value
+00b88a32	Rec_InitTag7DdStoreTwo	low	record init tag 0x7DD, stores two values
+00b88a5e	Rec_InitTag7DeStoreTwo	low	record init tag 0x7DE, stores two values
+00b88a8a	Rec_InitTag7DfStoreThree	low	record init tag 0x7DF, default -1.0 field
+00b88ac6	Rec_InitTag7E1StoreThree	low	record init tag 0x7E1, stores three values
+00b88af9	Rec_InitTag7E0StoreFour	low	record init tag 0x7E0, stores four values
+00b88b33	Err_InitTag7E2StoreSix	low	record init tag 0x7E2, stores six fields
+00b88bca	Rec_InitTag7E8StoreOne	low	record init tag 0x7E8, stores one value
+00b88bef	Rec_InitTag7E5SetByteFlag	low	record init tag 0x7E5, stores byte flag
+00b88c15	Rec_InitTag7E6StoreTwo	low	record init tag 0x7E6, stores two fields
+00b88c6d	Rec_InitTag7E7StoreOne	low	record init tag 0x7E7, stores one value
+00b88c92	Rec_InitTag7ECStoreOne	low	record init tag 0x7EC, stores one value
+00b88cea	Rec_InitTag0BStoreOne	low	record init tag 0xB, stores one value
+00b88d94	Class_GetItemByType	med	fetches 20-byte item by type id, zero on failure
+00b88dc8	Ui_QueryHandleValue	med	gets handle value via lookup helper
+00b88dfc	Class_GetPairOrFail	med	fetches pair via helper, error code if missing
+00b88e4b	Wrap_GetValueViaChain	low	calls resource chain helper, returns resulting value
+00b88e70	Ui_SetPropViaChain	low	initialises scratch then invokes resource chain
+00b88ea6	Ui_QueryPairOutPtr	med	queries helper, writes out pointer, returns value
+00b88ed4	Ui_SetValueViaChain	low	passes value to setup then invokes resource chain
+00b88efa	Ui_InitPairAndLookup	low	initialises pair then calls lookup helper
+00b88f28	Lookup_GetValueViaChain	low	initialises slot then resolves handle, returns value
+00b88f51	Obj_GetQueryValueClamped	med	queries helper, clamps negative result to zero
+00b88f83	Query_IntOrZeroB	med	queries XUI property, returns zero on failure
+00b88fb5	Obj_CopyAndReleaseChild	med	copies fields, releases child object
+00b8907b	Class_GetOrMinusOne	med	queries value, returns minus one on failure
+00b8914d	Ui_QueryAfterSetupE	low	initialises helper then queries XUI object
+00b89173	Ui_CallHelpersWithParams3	low	two helper calls on stack buffer, purpose unclear
+00b8919c	Copy_PairToBlockSetFlag	med	copies two dwords from object into block, sets flag
+00b891ba	Xui_BindChildByHandle	med	helper init, then binds child via handle lookup
+00b8932a	Xui_CopyStateBlock16	med	updates hierarchy then copies sixteen dwords from offset 0x60
+00b89365	Ui_QueryValueFromSlot	low	resolves value via helper and returns result
+00b8938a	Copy_Vec3FromField2c	med	copies three dwords from offset 0x2C out
+00b8939d	Ui_SetValueAndInvoke	low	helper call then resource chain invoke
+00b893c3	Ui_QueryValueFreshObj	low	builds fresh helper object, queries value
+00b893e8	Ui_ProcessWithScratchBuf	low	two helper calls sharing a local scratch buffer
+00b894d2	Ui_InvokeWithFreshObj	low	builds helper object, queries value, no return
+00b894f4	Ui_InitThenDispatch4	low	helper call then resource chain dispatch
+00b8951a	Ui_QueryValueZeroFill	low	forwards to value helper after zero fill
+00b8953f	Ui_CallWithFreshHelperB	low	helper call then resource chain invoke
+00b895c1	Class_SetVec3AndFlag	med	stores three values and sets flag bit 2
+00b89605	Xui_QueryAndRead	low	queries Xui helper then reads result structure
+00b8962e	Ui_ReadElementRecord	low	calls helper then reads record into output
+00b89657	Ui_GetValueAfterSetup	low	runs setup helper then returns out value
+00b89680	Ui_CallAdfAndQuery	low	calls helper then resource chain, returns value
+00b896a9	Ui_ReadTaggedValue	low	calls helper then reads tagged value
+00b896dc	Xui_CreateAndQuery	low	calls builder then queries value
+00b89712	Handle_ResolveOrZero	med	resolves handle, returns zero on failure
+00b8988e	Xui_CopyDwordField0xE0	med	copies dword at offset 0xE0 to output
+00b898dd	Api_TryStagesReturnFirst	low	tries two stages, returns first valid result
+00b8990f	Variant_ReadFourValues	med	fetches value via helper, copies four result dwords
+00b899d8	Xui_SetValueByHandle	low	forwards to setter then reads via handle
+00b89a10	Lookup_NameIndexStore	med	searches name table for wide string, stores index
+00b89af2	Obj_HasFlag0x10	med	returns flag bit 0x10 of subobject
+00b89b0a	Xui_ResetAndQuery	low	init helper then XUI query, purpose unclear
+00b89b2f	Obj_CacheRectAndDerive	med	stores pair and derived layout fields
+00b89ba1	Ui_ScratchCall	low	scratch helper then generic resource call
+00b8a206	Prop_GetValueOrLoad	med	returns cached value or loads through helper
+00b8a250	Obj_SetPairAndDirtyFlags	med	stores two values and sets dirty flags
+00b8a296	Class_DispatchByType2	med	dispatches to one of two helpers by type
+00b8a2de	Wrap_QueryAndForward	low	queries helper then forwards result
+00b8a327	Query_ReadValueAsStruct	med	helper reads struct value by handle
+00b8a378	Ui_LookupAndReadAttr	low	looks up attribute then reads value
+00b8a4f0	Ui_UpdateItemState	med	updates item state, handles flags and helper calls
+00b8a587	Handle_ReleaseAndClearFlag	med	releases held handle, clears flag bit two
+00b8a6e2	Wrap_ConditionalSetPos	med	conditional position set via two helpers
+00b8a76f	Set_Vec4ByHandle	med	stores four floats via handle lookup
+00b8a95f	Ui_AssignStringParam	med	assigns string param into object then builds it
+00b8aa67	Xui_ReleaseHandleAndNotify	med	releases handle then notifies
+00b8aaa2	Xui_ValidateAndLink	med	validates two handles and links them
+00b8aacd	Xui_UpdateScrollLayout	med	updates layout for object when valid
+00b8aaf6	Xui_RefreshBindingFlags	med	updates bound objects per flag bits
+00b8af53	Msg_HandleXuiCode	med	switches on XUI message codes, dispatches handlers
+00b8b1b6	Ui_SetFloatPairIfChanged	med	sets float pair when changed, updates children
+00b8b323	Xui_FindAncestorOfClass	med	walks parents to find class match
+00b8b365	Xui_HitTestEntry	med	computes hit test result from float geometry
+00b8bb11	Xui_HandleEvent	med	dispatches event via helpers, validates ranges
+00b8bc38	Ui_DispatchByMessageId	low	dispatches to several helpers by message id
+00b8bdd9	Obj_HandleTypedEvent	med	for type 0x10 event, looks up target and applies
+00b8be3d	Path_ResolveOrAssign	med	wcsstr search, resolves relative path or assigns
+00b8bef3	Setter_SetModeIfValid	med	stores mode value when below three
+00b8bf02	Obj_AssignWStrAt0x20	med	assigns wide string into offset 0x20
+00b8c178	Msg_DispatchXuiCodes	med	dispatches message codes 0x24, 0x7D1, 0x7D6, 0x7DF, 0x7E1
+00b8c4e6	Anim_ComputeFrameValue	med	frame position math with floor, writes three floats
+00b8c78f	Layout_ApplyFloatRange	med	float layout via helper calls, applies to range
+00b8c87a	Table_AllocEntry	med	allocates index entry via callee, stores handle
+00b8c95b	Class_UpdateModeFlags	med	switch on mode sets state flags
+00b8c991	Layout_ComputeVisibleIndex	low	computes visible index from helper and range values
+00b8ca4d	Obj_GetFieldByModeA	med	returns field 0x78, or 0x7C for modes 1,3,5
+00b8ca62	Obj_GetFieldByModeB	med	returns field 0x7C, or 0x78 for modes 1,3,5
+00b8ca77	Class_IsIndexInRange	med	range check on two index fields
+00b8ca9c	Query_IsReadyAndIdle	med	returns 1 when range ok and field zero
+00b8cab2	Check_CountMatchesAfterScan	med	range check then compares counter with limit
+00b8cb59	Obj_SetPairFields8C	med	stores two parameters into fields 8 and 12
+00b8cb7f	Anim_ApplyInterpolatedValue	med	interpolates value by ratio, applies to target
+00b8cc3c	Get_FieldOffset18	med	returns field at offset 0x18
+00b8cc40	Obj_GetPairOut	med	copies two dwords from offsets 0x10 and 0x14 out
+00b8cc63	Xui_UpdateChildrenScrollState	med	updates two child scroll states from comparisons
+00b8cc9a	Xui_GetRangeIndices	med	computes index range outputs, Normal/Focus names, default -1
+00b8ce7a	Obj_SetModeAndNotify	med	updates mode bits, notifies helper on change
+00b8cec2	Class_SetNameReload	med	releases member, reloads name string after lookup
+00b8cf0d	Xui_FillStringTemplate	med	fills string buffer from template with repeats
+00b8cf7e	Buffer_GetEndPointer	med	returns end pointer of buffer when allocated
+00b8cf90	Obj_TransitionState	med	state transition with flags and notify
+00b8cfe4	Class_CreatePlaybackInstance	med	releases member, creates locked playback instance
+00b8d1eb	Class_ResetHandleState	med	releases old handle by state, resets state fields
+00b8d242	Ctrl_BindTargetObject	med	stores target and calls binding helpers
+00b8d332	Layout_ComputeFitRect	med	fit modes compute rect from bounds and flags
+00b8d864	Wrap_UiCallWithBuffer	med	fills local 64-byte buffer then forwards to helper
+00b8d9dc	Xui_MapStateToOutput	med	maps state values 1 and 2 to codes, copies field
+00b8da11	Wrap_SetFlagOne	med	single forwarding call with flag value one
+00b8da1b	Input_UpdateStateFromSource	med	reads XUI state and updates cached values
+00b8dbb9	Wrap_SetFlagOneB	med	thin wrapper calling helper with flag one
+00b8dbc3	Class_StartPendingOp	med	runs pending operation and sets state two
+00b8de36	Query_GetTwoOutValues	med	helper query returns two out values, error on null
+00b8de71	Obj_FindAndForward	med	looks up object, forwards value to helper when found
+00b8de93	Query_FlagBitFromLookup	med	looks up entry and tests flag bit one
+00b8dec0	Xui_QueryField90	med	queries node, returns field at offset 0x90
+00b8e0b0	Wrap_MessageBoxForward	med	forwards five args to MessageBox_Show
+00b8e0d2	Xui_GetNamedIndex	med	looks up named transition index by name
+00b8e464	Label_FormatRangeOrDefault	med	formats range label via helper, zero when inactive
+00b8e4b1	Msg_HandleXuiEvent	med	handles XUI event codes 0xC, 0xF, 0x13, 0x1D, 0x24
+00b8e5f5	Layout_BuildUvMatrix	med	computes 0x24-float UV matrix from size ratios
+00b8ea8b	Matrix_BuildFromBounds	med	builds transform matrix from bounds and scale
+00b8ef49	Obj_UpdateNameRef	med	updates name reference from lookup helper
+00b8ef96	Obj_StateTransition	med	switch on state codes 0x10, 0x28, 0x29 with helpers
+00b8f0ab	Xui_HandleTypeEvent	med	type 0xB event sets handled flag, clears output
+00b8f26c	Struct_CopySevenDwords	med	copies seven dwords from source into target
+00b8f382	Geom_IsDistantFromSegment	med	normalizes 2D segment, tests projected point distances
+00b8f41f	Geom_SubdivideCurveHalves	med	de Casteljau midpoint subdivision of 2D curve
+00b8f55c	Geom_FlattenCurveRecursive	med	recursively flattens curve by flatness test, sums lengths
+00b8f693	Xform_ComputeCompound	low	large float transform math into output struct
+00b8fb21	Wrap_ComputeCompoundApply	med	computes compound transform then applies to target
+00b8fb48	List_ProcessDirtyNodes	med	walks node list calling notify on dirty nodes
+00b8fbee	Singleton_GetDefault30	med	lazily inits shared default object with value 30.0
+00b8fc23	Wrap_Forward00b89b2f	med	thin wrapper forwarding two fields to Obj_CacheRectAndDerive
+00b8fdad	Obj_FindContainingRectIndex	med	loops entries, returns index of rect containing input
+00b8fe09	Thunk_BuildTransformMatrix	med	tail call to Xui_BuildTransformMatrix
+00b9000d	Stream_ResolveBufferState	med	resolves buffer by mode, creates or loads object
+00b9011f	Obj_HandleMessageWithTls	med	message switch with TLS helper and list unlink
+00b907cf	Singleton_GetDataBlock	med	lazy singleton for 0x5840-byte data block
+00b90904	Chain_CallEachExceptLast	med	calls chain method for each entry, last one separately
+00b90987	XuiChain_ForEachCall	med	invokes vtable calls over chain, last entry separately
+00b90a0a	Obj_AllocParallelArrays	med	allocates parallel arrays from source entries
+00b90baa	Collection_ProcessEntries	med	loops 0x14-stride entries via callee, then finalizer
+00b90c07	Obj_ApplyAllEntries	med	applies each entry via layout helper until failure
+00b911f3	Anim_UpdateElementTiming	med	updates timing and state flags for element
+00b9189f	Xui_ProcessStateChange	med	dispatches state change with deferred flush and layout
+00b91928	Media_HandleStateMsg	med	message switch on codes with flag and helper calls
+00b91a89	Xui_HandleMessageCode	med	switches on message code and sets dirty flag
+00b91c24	Vec_SetElementIfValid	med	stores value at indexed slot when pointer valid
+00b91c5f	Obj_InitDefaultState	med	initialises many fields with default values and singletons
+00b91e74	Obj_SetPositionScaled	med	stores position, scales by ratios when flag set
+00b91ec1	Xui_AttachChildAndInvoke	med	links child into list, invokes chain, walks tree
+00b9212c	Xui_AppendWideString	med	measures wide string and appends it
+00b92210	Wrap_NotifyPair	med	stores pair and forwards to Obj_FindContainingRectIndex
+00b9222e	Track_ProcessKeyEntries	med	iterates 0x1C-stride key entries, calls Geom_FlattenCurveRecursive
+00b922ac	Xui_ComputeCachedBounds	med	computes cached bounds from key entries
+00b92308	Xui_GetCachedBounds	med	copies two cached bounds fields to output
+00b924b4	Wrap_PropApplyByType	med	forwards to Prop_ApplyByTypeCode
+00b924c5	Wrap_PropApplyByTypeB	med	forwards parameter to Prop_ApplyByTypeCode
+00b924d6	UI_HandleNodeEvent	med	handles XUI node event 0xF, updates control state
+00b925b9	Obj_UpdateSequence	med	updates sequence index via helpers, resets on zero
+00b93564	Msg_HandleRangeEvent	med	large message switch over range event codes, partial body
+00b9452c	Ctrl_SetFlagAndNotify	med	sets state flag bits, updates lookup value, calls helper
+00b9464f	Obj_AdvanceCursor	med	adjusts cursor counters and calls update helpers
+00b949c5	Obj_DecrementCursorState	med	checks state flags, steps cursor back, updates
+00b94bcc	Wrap_RemoveAndNotify	med	looks up item then clears entry on success
+00b94bee	Vec_AppendRecord	med	grows 0x1C-stride record list and appends record
+00b94c37	Table_AppendDword	med	grows dword table and appends value
+00b94de0	Obj_HandleStateMsg	med	state message switch for codes 0,3,6,10,0x11,0x12
+00b953cf	Obj_CommitStateOrRelease	med	commits pending state values or releases handles
+00b95504	Obj_DispatchMessageType	med	switch on message type with many helper calls
+00b95883	Obj_RebuildRecordsFromList	med	releases handle then appends N records to list
+00b958d8	Obj_DispatchMessageCodes	med	dispatches message codes 0x1E, 0x10, 4, 0xA, 0xC
+00b96062	Wrap_CallWithLocalPair	med	calls ModuleArray_InsertAt with zeroed local pair
+00b96112	Table_SyncThreeLists	med	syncs table from three text lists, adds or removes rows
+00b9629e	Msg_HandleListEvents	med	switch on message codes 0x7DC to 0x7DE for list entries
+00b96913	Obj_NotifyIfEnabled	med	checks enabled state, then appends buffer byte
+00b9693a	Msg_HandleTypedEvent	med	dispatches on message type codes 0x7D6 and below 0x26
+00b97088	Xui_CleanupNode	med	frees owned sub-objects and helper members
+00b97136	Obj_DecRefAndFree	med	decrements refcount at 0x28, frees object at zero
+00b9714b	Obj_DestroyWithOptionalFree	med	destroys object parts, optionally frees memory
+00b973f3	Holder_FreeIfOwned	med	frees held buffer when ownership flag clear
+00b975f4	Array_GetIndexed1Based	med	returns element at 1-based index, zero when out of range
+00b976b7	Obj_InitDefaultsQuad	med	zeroes fields and sets defaults 3, 4, 1
+00b976ec	Bits_TestFlagInVariant	med	reads typed value and tests requested bit
+00b97979	Obj_AllocZeroedRecords	med	allocates zeroed 0xC-byte records from pool
+00b97c32	Parse_CompressedStringTable	med	decodes length-prefixed string table entries
+00b982a0	Pool_AllocRecordArray	med	allocates array of 0x2C records and zero-inits
+00b98319	Bin_ParseNode	med	recursive binary node parser with tagged values
+00b98620	Tree_FreeNodesAndClear	med	frees recursive value tree and clears count
+00b98b77	Rec_InitTag14WithValue	low	zeroes record, sets tag 0x14 and stores value
+00b98ba5	Rec_InitTag7F6Zeroed	low	record init tag 0x7F6, memset only
+00b98bc6	Rec_InitTag7FaStoreOne	low	record init tag 0x7FA, stores one value
+00b98beb	Rec_InitTag7F9Zeroed	low	record init tag 0x7F9, memset only
+00b98c31	Rec_InitTag7FcZeroed	low	record init tag 0x7FC, memset only
+00b98c52	Wrap_CallOptionalHook	med	calls global hook pointer when it is set
+00b98c5e	Xui_QueryReturnLocal	low	builds helper, queries value, returns local
+00b98c8a	Class_InitOnceGuard	med	one-time timer init guarded by flag bit
+00b98cb5	Query_ElementStringValue	low	stores element string value via helper
+00b98cec	Resource_QueryIdByHandle	med	resolves handle and queries its id, zero on failure
+00b98d26	Getter_FloatFromHandle	med	helper gets float value by handle, zero on failure
+00b98d66	Wrap_ResolveAndDispatch	low	resolve helper then dispatch, error on null
+00b98da1	Obj_LookupAndRefresh	med	looks up object by name then calls refresh
+00b98de1	Query_ElementFlagSet	med	returns element flag bit one from lookup
+00b98eb2	Alloc_ResolveAndStore	low	allocates record tag 0x7F4 then calls resolver
+00b98eda	Wrap_ProcessScratchBufB	low	helper call with scratch record tag 0x7F5
+00b98f02	XuiQueryValue	med	queries value into result, zero on failure
+00b98f38	Obj_SetFieldChecked	med	type-checks parameter, updates field, notifies on change
+00b98f8e	Class_ClearFlag20	med	clears flag bit 0x20 after helper returns valid
+00b98ff6	Obj_InitFromSingletons	med	sets fields from two static singleton lookups
+00b991da	Obj_ReleaseArraysAndFree	med	releases array entries and owned buffers
+00b9939a	Xui_LookupIndexValue	med	looks up wide string index, returns removed value or zero
+00b99534	Xui_CleanupUnusedHandles	med	under lock, releases handles with no owner
+00b996a3	Pool_InitNodeChain	med	initialises free node chain for pool blocks
+00b99956	Obj_ZeroInitFour	med	zeroes four fields
+00b99b52	Xui_CompareStateArrays	med	compares arrays element-wise, copies wide strings
+00b99ba1	Rec_InitTag14WithValueB	low	zeroes record, sets tag 0x14 and stores value
+00b99be6	Rec_InitTag18ZeroedB	low	record init tag 0x18 then zero dword
+00b99cf1	Query_ResolveAndApply	med	resolves entry by string index then applies value
+00b99d8d	Table_InsertParsedEntry	med	grows entry table and parses wide value into it
+00b99efe	Obj_StoreValueThenCall	med	stores value then sets owned string
+00b99f16	Obj_StoreAndInit	med	stores first param then sets owned string
+00b9a07d	Obj_ParseAndPushString	med	parses wide string and pushes it into vector
+00b9a3b7	Xui_BuildVisualTreeTemp	med	builds visual tree with zeroed temp locals
+00b9a3ec	Wrap_ForEachWithCallback	med	calls visual tree builder with resolver callback
+00b9a425	Table_BuildFromNodes	med	builds entry table from node list
+00b9a5b0	Wrap_TraverseNodesWithCopy	med	copies wide string then traverses nodes
+00b9a61e	Buffer_FreeOwned	med	frees owned pointer
+00b9a6c7	Table_AllocGridRecords	med	allocates grid of records and initialises them
+00b9a72d	Rec_ZeroFiveFields	low	writes zero to five fields of record
+00b9a75f	Obj_ReadFlagValue	med	reads value based on flag bit eight
+00b9a788	Get_NodeValue	med	returns pointer value directly or indirect
+00b9ab04	Rec_InitTag14WithValueC	low	zeroes record, sets tag 0x14 and stores value
+00b9ab32	Rec_InitTag06ZeroedB	low	record init tag 6 then memset only
+00b9ab50	Rec_InitTag12StoreOne	low	record init tag 0x12, stores one value
+00b9ab72	Rec_InitTag0EStoreTwo	low	record init tag 0xE, stores two values
+00b9abbc	Rec_InitTag7D7ZeroedB	low	record init tag 0x7D7, memset only
+00b9ac02	Rec_InitTag7DaZeroedB	low	record init tag 0x7DA, memset only
+00b9ac23	Rec_InitTag7DbStoreOneB	low	record init tag 0x7DB, stores one value
+00b9ac84	Rec_InitTag7E0StoreFourB	low	record init tag 0x7E0, stores four values
+00b9acbe	Rec_InitTag7E7StoreOneB	low	record init tag 0x7E7, stores one value
+00b9ad48	Obj_ZeroInitRecord	med	zeroes record fields including trailing word
+00b9ae25	Com_GetPairValue	med	looks up two-value entry, returns HRESULT
+00b9ae97	Ui_SetValueViaChainB	low	stores tag 0x12 value then invokes resource chain
+00b9aefd	Ui_QueryWithOutPtr	low	helper call then writes out pointer value
+00b9af2b	UI_SetStringPropAlt	low	initialises large block then invokes resource chain
+00b9af5c	Obj_SetIndexedFieldFromVariant	med	sets indexed field from type-6 variant, releases old ref
+00b9afc4	XuiHandle_GetIntOrNeg	med	reads int via helper, returns minus one on failure
+00b9affe	Wrap_StoreStatusResult	low	stores helper status result into value
+00b9b03c	Wrap_LookupThenConvertB	low	init helper then lookup and conversion
+00b9b06d	Xui_CreateAndQueryB	low	builds helper object then queries value

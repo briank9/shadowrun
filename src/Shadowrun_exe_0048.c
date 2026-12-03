@@ -1,10 +1,11 @@
 // Ghidra decompile of Shadowrun.exe - chunk 48
 
-// 009b66e0  FUN_009b66e0
+// 009b66e0  Cmd_SendCode0aSetField2c
 
-/* AI guess (low): Wrap_Forward_9c68c0 - Forwards to FUN_009c68c0 then helper */
+/* AI guess (low): Wrap_Forward_9c68c0 - Forwards to FUN_009c68c0 then helper
+   AI name (med): If enabled, sets field 0x2C under lock, routes 0x0A */
 
-undefined4 FUN_009b66e0(undefined4 param_1)
+undefined4 Cmd_SendCode0aSetField2c(undefined4 param_1)
 
 {
   undefined4 uVar1;
@@ -20,11 +21,12 @@ undefined4 FUN_009b66e0(undefined4 param_1)
 
 
 
-// 009b6720  FUN_009b6720
+// 009b6720  Cmd_SendCode0bSetField
 
-/* AI guess (low): Wrap_Forward_9c68f0 - Forwards to FUN_009c68f0 then helper */
+/* AI guess (low): Wrap_Forward_9c68f0 - Forwards to FUN_009c68f0 then helper
+   AI name (med): If enabled, sets field under lock, routes 0x0B */
 
-undefined4 FUN_009b6720(int param_1)
+undefined4 Cmd_SendCode0bSetField(int param_1)
 
 {
   undefined4 uVar1;
@@ -40,11 +42,12 @@ undefined4 FUN_009b6720(int param_1)
 
 
 
-// 009b6760  FUN_009b6760
+// 009b6760  Cmd_SendCode14SetField58
 
-/* AI guess (low): Cmd_CheckAndDispatch - returns status when field empty, else dispatches */
+/* AI guess (low): Cmd_CheckAndDispatch - returns status when field empty, else dispatches
+   AI name (med): If enabled, sets field 0x58 under lock, routes 0x14 */
 
-undefined4 FUN_009b6760(undefined4 param_1)
+undefined4 Cmd_SendCode14SetField58(undefined4 param_1)
 
 {
   undefined4 uVar1;
@@ -60,11 +63,12 @@ undefined4 FUN_009b6760(undefined4 param_1)
 
 
 
-// 009b67a0  FUN_009b67a0
+// 009b67a0  Cmd_SendCode15SetField
 
-/* AI guess (low): Dispatch_ByIndexB - Dispatches by index via helpers */
+/* AI guess (low): Dispatch_ByIndexB - Dispatches by index via helpers
+   AI name (med): If enabled, sets class field under lock, routes 0x15 */
 
-undefined4 FUN_009b67a0(undefined4 param_1)
+undefined4 Cmd_SendCode15SetField(undefined4 param_1)
 
 {
   undefined4 uVar1;
@@ -80,11 +84,12 @@ undefined4 FUN_009b67a0(undefined4 param_1)
 
 
 
-// 009b67e0  FUN_009b67e0
+// 009b67e0  Cmd_SendCode25SetByte
 
-/* AI guess (low): Event_SendParam0x25 - sends event code 0x25 with value */
+/* AI guess (low): Event_SendParam0x25 - sends event code 0x25 with value
+   AI name (med): If enabled, sets byte under lock, routes 0x25 */
 
-undefined4 FUN_009b67e0(uint param_1)
+undefined4 Cmd_SendCode25SetByte(uint param_1)
 
 {
   undefined4 uVar1;
@@ -100,11 +105,12 @@ undefined4 FUN_009b67e0(uint param_1)
 
 
 
-// 009b6830  FUN_009b6830
+// 009b6830  Cmd_SendCode28FreeAndSetGlobal
 
-/* AI guess (low): Unk_Dispatch_009b6830 - MemoryMgr::Free plus two helpers */
+/* AI guess (low): Unk_Dispatch_009b6830 - MemoryMgr::Free plus two helpers
+   AI name (med): Frees owned buffer, sets global field, routes message 0x28 */
 
-undefined4 FUN_009b6830(int param_1)
+undefined4 Cmd_SendCode28FreeAndSetGlobal(int param_1)
 
 {
   undefined4 uVar1;
@@ -144,12 +150,12 @@ undefined4 Event_SendOpcode26(uint param_1)
 
 
 
-// 009b68f0  FUN_009b68f0
+// 009b68f0  Cmd_SendCode27SetValue
 
 /* AI guess (low): Audio_SendCommand27 - Forwards command 0x27 with float argument when member set
-    */
+   AI name (med): If enabled, sets value under lock, routes 0x27 */
 
-undefined4 FUN_009b68f0(int param_1)
+undefined4 Cmd_SendCode27SetValue(int param_1)
 
 {
   undefined4 uVar1;
@@ -165,11 +171,12 @@ undefined4 FUN_009b68f0(int param_1)
 
 
 
-// 009b6930  FUN_009b6930
+// 009b6930  Obj_ResetThenInitBuffers
 
-/* AI guess (low): Dispatch_IfHasBuffer - virtual call then buffer-dependent dispatch */
+/* AI guess (low): Dispatch_IfHasBuffer - virtual call then buffer-dependent dispatch
+   AI name (med): Virtual reset, then initializes buffers from table if present */
 
-undefined4 FUN_009b6930(void)
+undefined4 Obj_ResetThenInitBuffers(void)
 
 {
   undefined4 uVar1;
@@ -207,16 +214,16 @@ undefined4 Obj_ApplyAttributeFlags(undefined4 param_1)
   }
   if ((*(uint *)(in_ECX + 0x60) & 0x400) != 0) {
     iVar2 = *(int *)(in_ECX + 0x7c);
-    fVar4 = (float10)FUN_009a4840(in_ECX,10,param_1);
+    fVar4 = (float10)Lookup_GetFloatForPair(in_ECX,10,param_1);
     Setter_LockedSetField0x2c((float)(fVar4 + (float10)*(float *)(iVar2 + 0x2c)));
   }
   if ((*(uint *)(in_ECX + 0x60) & 0x800) != 0) {
-    FUN_009a4840(in_ECX,0xb,param_1);
+    Lookup_GetFloatForPair(in_ECX,0xb,param_1);
     uVar1 = Math_RoundToInt64();
     Obj_SetFieldLocked(uVar1);
   }
   if ((*(uint *)(in_ECX + 0x60) & 0x1000) != 0) {
-    fVar4 = (float10)FUN_009a4840(in_ECX,0xc,param_1);
+    fVar4 = (float10)Lookup_GetFloatForPair(in_ECX,0xc,param_1);
     fVar5 = (float10)0.0;
     uVar3 = (uint3)(CONCAT22(extraout_var,
                              (ushort)(fVar5 < fVar4) << 8 | (ushort)(NAN(fVar5) || NAN(fVar4)) << 10
@@ -230,16 +237,16 @@ undefined4 Obj_ApplyAttributeFlags(undefined4 param_1)
     Locked_SetByteField(iVar2);
   }
   if ((*(uint *)(in_ECX + 0x60) & 0x2000) != 0) {
-    fVar4 = (float10)FUN_009a4840(in_ECX,0xd,param_1);
+    fVar4 = (float10)Lookup_GetFloatForPair(in_ECX,0xd,param_1);
     Obj_SetFieldUnderLock((float)fVar4);
   }
   if ((*(uint *)(in_ECX + 0x60) & 0x4000) != 0) {
     iVar2 = *(int *)(in_ECX + 0x7c);
-    fVar4 = (float10)FUN_009a4840(in_ECX,0xe,param_1);
+    fVar4 = (float10)Lookup_GetFloatForPair(in_ECX,0xe,param_1);
     Setter_LockedSetField0x1c((float)(fVar4 + (float10)*(float *)(iVar2 + 0x1c)));
   }
   if ((char)((uint)*(undefined4 *)(in_ECX + 0x60) >> 8) < '\0') {
-    fVar4 = (float10)FUN_009a4840(in_ECX,0xf,param_1);
+    fVar4 = (float10)Lookup_GetFloatForPair(in_ECX,0xf,param_1);
     fVar5 = (float10)0.0;
     uVar3 = (uint3)(CONCAT22(extraout_var_00,
                              (ushort)(fVar5 < fVar4) << 8 | (ushort)(NAN(fVar5) || NAN(fVar4)) << 10
@@ -250,18 +257,18 @@ undefined4 Obj_ApplyAttributeFlags(undefined4 param_1)
     else {
       iVar2 = CONCAT31(uVar3,1);
     }
-    FUN_009c6720(iVar2);
+    Locked_SetByteFieldE(iVar2);
   }
   if ((*(uint *)(in_ECX + 0x60) & 0x100000) != 0) {
-    fVar4 = (float10)FUN_009a4840(in_ECX,0x14,param_1);
+    fVar4 = (float10)Lookup_GetFloatForPair(in_ECX,0x14,param_1);
     Setter_LockedField0x58((float)fVar4);
   }
   if ((*(uint *)(in_ECX + 0x60) & 0x200000) != 0) {
-    fVar4 = (float10)FUN_009a4840(in_ECX,0x15,param_1);
+    fVar4 = (float10)Lookup_GetFloatForPair(in_ECX,0x15,param_1);
     Class_SetFieldLocked((float)fVar4);
   }
   if ((*(uint *)(in_ECX + 0x60) & 0x400000) != 0) {
-    fVar4 = (float10)FUN_009a4840(in_ECX,0x16,param_1);
+    fVar4 = (float10)Lookup_GetFloatForPair(in_ECX,0x16,param_1);
     fVar5 = (float10)0.0;
     uVar3 = (uint3)(CONCAT22(extraout_var_01,
                              (ushort)(fVar5 < fVar4) << 8 | (ushort)(NAN(fVar5) || NAN(fVar4)) << 10
@@ -275,19 +282,20 @@ undefined4 Obj_ApplyAttributeFlags(undefined4 param_1)
     Set_FlagByteLocked(iVar2);
   }
   if ((*(uint *)(in_ECX + 0x60) & 0x800000) != 0) {
-    fVar4 = (float10)FUN_009a4840(in_ECX,0x17,param_1);
-    FUN_009c6890((float)fVar4);
+    fVar4 = (float10)Lookup_GetFloatForPair(in_ECX,0x17,param_1);
+    Locked_SetField28((float)fVar4);
   }
   return 1;
 }
 
 
 
-// 009b6b80  FUN_009b6b80
+// 009b6b80  Node_GetRootIdAndValue
 
-/* AI guess (low): Tree_FindRootValue - Walks parent links to root and returns fields */
+/* AI guess (low): Tree_FindRootValue - Walks parent links to root and returns fields
+   AI name (med): Walks parent chain to root, returns id and value fields */
 
-undefined2 FUN_009b6b80(uint *param_1)
+undefined2 Node_GetRootIdAndValue(uint *param_1)
 
 {
   byte bVar1;
@@ -317,11 +325,12 @@ void Stub_NoopE(void)
 
 
 
-// 009b6d70  FUN_009b6d70
+// 009b6d70  Node_FindRecursiveWithFlags
 
-/* AI guess (low): Node_FindRecursive - Recursive lookup through parent chain with flags */
+/* AI guess (low): Node_FindRecursive - Recursive lookup through parent chain with flags
+   AI name (med): Recursive parent-chain lookup honouring flag bits */
 
-char FUN_009b6d70(int param_1,char param_2,char param_3)
+char Node_FindRecursiveWithFlags(int param_1,char param_2,char param_3)
 
 {
   char cVar1;
@@ -331,7 +340,7 @@ char FUN_009b6d70(int param_1,char param_2,char param_3)
   cVar2 = false;
   if ((param_3 != '\0') || (cVar2 = param_1 == *(int *)(in_ECX + 0xc), !(bool)cVar2)) {
     if ((param_2 == '\0') && (*(int *)(in_ECX + 0x14) != 0)) {
-      cVar1 = FUN_009b2ff0(param_1);
+      cVar1 = Node_WalkParentsRecursive(param_1);
       param_2 = '\x01';
       cVar2 = false;
       if (cVar1 != '\0') {
@@ -342,7 +351,7 @@ char FUN_009b6d70(int param_1,char param_2,char param_3)
       if ((*(byte *)(in_ECX + 0x5c) & 2) != 0) {
         param_3 = '\x01';
       }
-      cVar2 = FUN_009b6d70(param_1,param_2,param_3);
+      cVar2 = Node_FindRecursiveWithFlags(param_1,param_2,param_3);
     }
   }
   return cVar2;
@@ -350,11 +359,12 @@ char FUN_009b6d70(int param_1,char param_2,char param_3)
 
 
 
-// 009b6de0  FUN_009b6de0
+// 009b6de0  Node_FindContainingKeyUpwards
 
-/* AI guess (low): Wrap_009b3020 - Calls FUN_009b3020 only */
+/* AI guess (low): Wrap_009b3020 - Calls FUN_009b3020 only
+   AI name (med): Walks parents, checks list membership for key */
 
-char FUN_009b6de0(int param_1)
+char Node_FindContainingKeyUpwards(int param_1)
 
 {
   bool bVar1;
@@ -378,11 +388,12 @@ char FUN_009b6de0(int param_1)
 
 
 
-// 009b6e30  FUN_009b6e30
+// 009b6e30  Node_FindAncestorSlotWithField
 
-/* AI guess (low): Node_FindAncestorWithFlag - Walks parents to find flagged node */
+/* AI guess (low): Node_FindAncestorWithFlag - Walks parents to find flagged node
+   AI name (med): Walks parents for node with nonzero field, returns slot */
 
-int FUN_009b6e30(void)
+int Node_FindAncestorSlotWithField(void)
 
 {
   int iVar1;
@@ -482,17 +493,18 @@ undefined4 Vector_ResizePairs8(int param_1)
 
 
 
-// 009b7220  FUN_009b7220
+// 009b7220  Obj_InitVtblZeroThreeFields
 
-/* AI guess (low): Obj_InitVtableZeroB - base init call, sets vtable, zeroes three fields */
+/* AI guess (low): Obj_InitVtableZeroB - base init call, sets vtable, zeroes three fields
+   AI name (med): Runs base init, sets vtable, zeroes three fields */
 
-void FUN_009b7220(void)
+void Obj_InitVtblZeroThreeFields(void)
 
 {
   undefined4 *in_ECX;
   
   Obj_InitFromGlobalDefaults();
-  *in_ECX = &PTR_FUN_00f642d0;
+  *in_ECX = &PTR_Dtor_DestroyMembersDelete_00f642d0;
   in_ECX[0x1f] = 0;
   in_ECX[0x20] = 0;
   in_ECX[0x21] = 0;
@@ -501,11 +513,12 @@ void FUN_009b7220(void)
 
 
 
-// 009b7250  FUN_009b7250
+// 009b7250  Dtor_DestroyMembersDelete
 
-/* AI guess (low): Class_DeletingDtorH - base cleanup helper then conditional free */
+/* AI guess (low): Class_DeletingDtorH - base cleanup helper then conditional free
+   AI name (med): Destroys members, optional delete by flag bit */
 
-void FUN_009b7250(byte param_1)
+void Dtor_DestroyMembersDelete(byte param_1)
 
 {
   Obj_DestroyMembers();
@@ -526,7 +539,7 @@ void Obj_DestroyMembers(void)
 {
   undefined4 *in_ECX;
   
-  *in_ECX = &PTR_FUN_00f642d0;
+  *in_ECX = &PTR_Dtor_DestroyMembersDelete_00f642d0;
   if ((void *)in_ECX[0x1f] != (void *)0x0) {
     AK::MemoryMgr::Free(DAT_01106dd8,(void *)in_ECX[0x1f]);
     in_ECX[0x1f] = 0;
@@ -563,12 +576,13 @@ void Class_BroadcastToEntries(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009b73e0  FUN_009b73e0
+// 009b73e0  Children_ForEachVf84Flagged
 
 /* AI guess (low): Dispatch_FlaggedEntries - Iterates entries, calls virtual slot 0x84 on flagged
-   ones */
+   ones
+   AI name (med): Calls virtual 0x84 on flagged entries and self */
 
-void FUN_009b73e0(undefined4 param_1,undefined4 param_2)
+void Children_ForEachVf84Flagged(undefined4 param_1,undefined4 param_2)
 
 {
   int *in_ECX;
@@ -619,11 +633,12 @@ void Obj_BroadcastSignal(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009b74c0  FUN_009b74c0
+// 009b74c0  Children_ForEachVf94NonZero
 
-/* AI guess (low): Class_NotifyLevelsCall94 - loops levels calling virtual slot 0x94 with args */
+/* AI guess (low): Class_NotifyLevelsCall94 - loops levels calling virtual slot 0x94 with args
+   AI name (med): Calls virtual 0x94 on entries with nonzero float */
 
-void FUN_009b74c0(undefined4 param_1,undefined4 param_2)
+void Children_ForEachVf94NonZero(undefined4 param_1,undefined4 param_2)
 
 {
   int *in_ECX;
@@ -647,11 +662,12 @@ void FUN_009b74c0(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009b7540  FUN_009b7540
+// 009b7540  Children_ForEachVf9cNonZero
 
-/* AI guess (low): Dispatch_ForEachChannel - invokes virtual on each active channel */
+/* AI guess (low): Dispatch_ForEachChannel - invokes virtual on each active channel
+   AI name (med): Calls virtual 0x9C on entries with nonzero float */
 
-void FUN_009b7540(undefined4 param_1,undefined4 param_2)
+void Children_ForEachVf9cNonZero(undefined4 param_1,undefined4 param_2)
 
 {
   int *in_ECX;
@@ -695,7 +711,7 @@ undefined4 Class_LazyCreateChild(void)
     return 0x34;
   }
   Obj_InitFromGlobalDefaults();
-  *puVar1 = &PTR_FUN_00f642d0;
+  *puVar1 = &PTR_Dtor_DestroyMembersDelete_00f642d0;
   puVar1[0x1f] = 0;
   puVar1[0x20] = 0;
   puVar1[0x21] = 0;
@@ -706,16 +722,17 @@ undefined4 Class_LazyCreateChild(void)
 
 
 
-// 009b7740  FUN_009b7740
+// 009b7740  Obj_ReleaseThenSetFlag
 
-/* AI guess (low): Obj_SetFlagAfterInit - calls init helper then sets flag bit 0 */
+/* AI guess (low): Obj_SetFlagAfterInit - calls init helper then sets flag bit 0
+   AI name (med): Runs release helper, then sets flag bit 0 at +0x88 */
 
-void FUN_009b7740(void)
+void Obj_ReleaseThenSetFlag(void)
 
 {
   int in_ECX;
   
-  FUN_009b6390();
+  Obj_ReleaseOwnedBufferFreeOwned();
   *(byte *)(in_ECX + 0x88) = *(byte *)(in_ECX + 0x88) | 1;
   return;
 }
@@ -740,7 +757,7 @@ void Obj_EnsureSubobject(undefined4 param_1,int *param_2,char param_3)
       }
       else {
         Obj_InitFromGlobalDefaults();
-        *puVar1 = &PTR_FUN_00f642cc;
+        *puVar1 = &PTR_Dtor_SetVtblAndFreeIfFlag_00f642cc;
         puVar1[0x1f] = 0;
       }
       *param_2 = (int)puVar1;
@@ -749,7 +766,7 @@ void Obj_EnsureSubobject(undefined4 param_1,int *param_2,char param_3)
       }
     }
     if (param_3 == '\0') {
-      FUN_009c6ae0(*(undefined4 *)(in_ECX + 0x7c));
+      Struct_CopyFromBlock30(*(undefined4 *)(in_ECX + 0x7c));
     }
     Obj_ApplyAttributeFlags(param_1,*param_2);
   }
@@ -789,11 +806,11 @@ undefined4 Stream_ReadPackedRecord(int *param_1,int *param_2)
   *param_1 = (int)((char *)*param_1 + 1);
   *param_2 = *param_2 + -1;
   *(short *)(in_ECX + 0x84) = (short)uVar4;
-  FUN_009b9da0(uVar3);
+  Obj_SetWordField58(uVar3);
   local_4 = (undefined2)uVar5;
   *(undefined2 *)(in_ECX + 0x86) = local_4;
-  FUN_009b9db0(cVar1 != '\0');
-  FUN_009b9dd0(cVar2 != '\0');
+  Flags_ToggleBit1(cVar1 != '\0');
+  Flags_SetBit0(cVar2 != '\0');
   return 1;
 }
 
@@ -872,11 +889,12 @@ uint Pool_AllocSlot8(void)
 
 
 
-// 009b7cc0  FUN_009b7cc0
+// 009b7cc0  Ctor_InitObjectFieldsAndVtbl
 
-/* AI guess (low): Wrap_009ba5a0 - Calls FUN_009ba5a0 only */
+/* AI guess (low): Wrap_009ba5a0 - Calls FUN_009ba5a0 only
+   AI name (med): Runs base ctor, sets vtable, zeroes object fields */
 
-void FUN_009b7cc0(undefined4 param_1)
+void Ctor_InitObjectFieldsAndVtbl(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -905,11 +923,12 @@ void FUN_009b7cc0(undefined4 param_1)
 
 
 
-// 009b7d40  FUN_009b7d40
+// 009b7d40  Node_VisitChainEnsureSubobject
 
-/* AI guess (low): Sound_ForEachVisitNode - Walks node chain visiting each entry */
+/* AI guess (low): Sound_ForEachVisitNode - Walks node chain visiting each entry
+   AI name (med): Walks node chain, ensures subobject until flagged node */
 
-void FUN_009b7d40(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Node_VisitChainEnsureSubobject(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -969,7 +988,7 @@ void Msg_SendToObject(int param_1,undefined4 param_2,undefined4 param_3)
     if (piVar3 + 1 == (int *)0x0) {
       return;
     }
-    FUN_009bb600(in_ECX);
+    List_FindKeyOrAllocNode(in_ECX);
     iVar4 = piVar3[1];
   }
   if (iVar4 != 0) {
@@ -984,7 +1003,9 @@ void Msg_SendToObject(int param_1,undefined4 param_2,undefined4 param_3)
 
 /* WARNING: Removing unreachable block (ram,0x009b8067) */
 /* AI guess (low): Class_ProcessNodeChain - iterates node chain calling virtuals and allocating
-   items */
+   items
+   AI guess (low): Class_ProcessNodeChainAlloc - Walks node chain, allocates items; body truncated
+    */
 
 int FUN_009b7e20(int param_1,undefined4 *param_2,undefined4 *param_3,undefined4 *param_4,
                 int *param_5,undefined4 param_6,undefined4 param_7)
@@ -1042,7 +1063,7 @@ int FUN_009b7e20(int param_1,undefined4 *param_2,undefined4 *param_3,undefined4 
             puStack_30 = (undefined4 *)0x5011;
             iStack_34 = 0x9b7f6d;
             piStack_28 = piVar7;
-            piVar6 = (int *)FUN_009a8d50();
+            piVar6 = (int *)Obj_CreateAndInitAux();
             if (piVar6 != (int *)0x0) {
               piVar6[0x2a] = param_3[5];
               piStack_28 = piVar8;
@@ -1181,11 +1202,12 @@ int FUN_009b7e20(int param_1,undefined4 *param_2,undefined4 *param_3,undefined4 
 
 
 
-// 009b8160  FUN_009b8160
+// 009b8160  Node_GetFlagByIdOrDefault
 
-/* AI guess (low): Class_GetRtpcFlagForId - Looks up id and returns flag from entry; structural */
+/* AI guess (low): Class_GetRtpcFlagForId - Looks up id and returns flag from entry; structural
+   AI name (med): Finds id in list and returns flag byte, else default */
 
-uint FUN_009b8160(int param_1)
+uint Node_GetFlagByIdOrDefault(int param_1)
 
 {
   int *piVar1;
@@ -1202,7 +1224,7 @@ uint FUN_009b8160(int param_1)
   
   uVar2 = CONCAT31((int3)((uint)in_EAX >> 8),*(byte *)(in_ECX + 0x5c) >> 5) & 0xffffff01;
   if ((*(int *)(in_ECX + 0x48) != -1) && ((*(uint *)(in_ECX + 0x60) & 0x100) != 0)) {
-    fVar7 = (float10)FUN_009a4840(in_ECX,8,param_1);
+    fVar7 = (float10)Lookup_GetFloatForPair(in_ECX,8,param_1);
     fVar8 = (float10)0.0;
     uVar3 = (uint3)(CONCAT22(extraout_var,
                              (ushort)(fVar8 < fVar7) << 8 | (ushort)(NAN(fVar8) || NAN(fVar7)) << 10
@@ -1234,11 +1256,12 @@ uint FUN_009b8160(int param_1)
 
 
 
-// 009b81e0  FUN_009b81e0
+// 009b81e0  Vec_RemoveValueAndNotify
 
-/* AI guess (low): Wrap_9b20e0 - Forwards to FUN_009b20e0 */
+/* AI guess (low): Wrap_9b20e0 - Forwards to FUN_009b20e0
+   AI name (med): Removes dword value from vector, notifies virtual on success */
 
-int FUN_009b81e0(undefined4 param_1)
+int Vec_RemoveValueAndNotify(undefined4 param_1)
 
 {
   int iVar1;
@@ -1510,24 +1533,25 @@ void Class_DestroyAkResources(void)
     in_ECX[0x27] = 0;
     in_ECX[0x25] = 0;
   }
-  FUN_009bad10();
+  Obj_ResetAndFreeBuffers();
   return;
 }
 
 
 
-// 009b8590  FUN_009b8590
+// 009b8590  Obj_UpdatePairOffsetA
 
-/* AI guess (low): Obj_ProcessPositionUpdate - Updates position through helpers */
+/* AI guess (low): Obj_ProcessPositionUpdate - Updates position through helpers
+   AI name (med): Updates float pair on child, adjusts short delta via helper */
 
-void FUN_009b8590(undefined4 param_1,float param_2,float param_3)
+void Obj_UpdatePairOffsetA(undefined4 param_1,float param_2,float param_3)
 
 {
   char cVar1;
   int in_ECX;
   
   Fixed_ConvertTenthsToShort(param_1);
-  cVar1 = FUN_009b9370(1);
+  cVar1 = Mode_MapStateToValue(1);
   if (cVar1 != '\0') {
     FUN_009aa660(0.0 - (float)(int)*(short *)(in_ECX + 0x50) * 0.1,0,0);
   }
@@ -1544,18 +1568,19 @@ void FUN_009b8590(undefined4 param_1,float param_2,float param_3)
 
 
 
-// 009b8650  FUN_009b8650
+// 009b8650  Obj_UpdatePairOffsetB
 
-/* AI guess (low): Obj_SetPairAndUpdate - Updates two float fields and a short, calls helpers */
+/* AI guess (low): Obj_SetPairAndUpdate - Updates two float fields and a short, calls helpers
+   AI name (med): Updates second float pair on child, adjusts short delta */
 
-void FUN_009b8650(undefined4 param_1,float param_2,float param_3)
+void Obj_UpdatePairOffsetB(undefined4 param_1,float param_2,float param_3)
 
 {
   char cVar1;
   int in_ECX;
   
   Fixed_ConvertTenthsToShort(param_1);
-  cVar1 = FUN_009b9370(0x4000);
+  cVar1 = Mode_MapStateToValue(0x4000);
   if (cVar1 != '\0') {
     FUN_009aa6e0(0.0 - (float)(int)*(short *)(in_ECX + 0x52) * 0.1,0,0);
   }
@@ -1572,17 +1597,18 @@ void FUN_009b8650(undefined4 param_1,float param_2,float param_3)
 
 
 
-// 009b8720  FUN_009b8720
+// 009b8720  Obj_SetPriorityWithDelta
 
-/* AI guess (low): Class_SetPriorityWithDelta - sets short field, delta update */
+/* AI guess (low): Class_SetPriorityWithDelta - sets short field, delta update
+   AI name (med): Sets short field with delta helper, stores two ints on child */
 
-void FUN_009b8720(int param_1,int param_2,int param_3)
+void Obj_SetPriorityWithDelta(int param_1,int param_2,int param_3)
 
 {
   char cVar1;
   int in_ECX;
   
-  cVar1 = FUN_009b9370(4);
+  cVar1 = Mode_MapStateToValue(4);
   if (cVar1 != '\0') {
     FUN_009aa620(param_1 - *(short *)(in_ECX + 0x54),0,0);
   }
@@ -1723,26 +1749,26 @@ LAB_009b8eee:
   if (((uVar5 & 1) != 0) &&
      (*param_1 = (float)(int)(short)in_ECX[0x14] * 0.1 + *param_1,
      (*(byte *)(in_ECX + 0x18) & 1) != 0)) {
-    fVar7 = (float10)FUN_009a4840(in_ECX,0,param_4);
+    fVar7 = (float10)Lookup_GetFloatForPair(in_ECX,0,param_4);
     *param_1 = (float)(fVar7 + (float10)*param_1);
   }
   if (((uVar5 & 4) != 0) &&
      (param_1[2] = (float)((int)param_1[2] + (int)(short)in_ECX[0x15]),
      (*(byte *)(in_ECX + 0x18) & 4) != 0)) {
-    FUN_009a4840(in_ECX,2,param_4);
+    Lookup_GetFloatForPair(in_ECX,2,param_4);
     iVar3 = Math_RoundToInt64();
     param_1[2] = (float)((int)param_1[2] + iVar3);
   }
   if (((uVar5 & 0x2000) != 0) &&
      (param_1[3] = (float)*(byte *)((int)in_ECX + 0x56) + param_1[3],
      (*(byte *)(in_ECX + 0x18) & 8) != 0)) {
-    fVar7 = (float10)FUN_009a4840(in_ECX,3,param_4);
+    fVar7 = (float10)Lookup_GetFloatForPair(in_ECX,3,param_4);
     param_1[3] = (float)(fVar7 + (float10)param_1[3]);
   }
   if (((uVar5 & 0x4000) != 0) &&
      (param_1[1] = (float)(int)*(short *)((int)in_ECX + 0x52) * 0.1 + param_1[1],
      (*(byte *)(in_ECX + 0x18) & 2) != 0)) {
-    fVar7 = (float10)FUN_009a4840(in_ECX,1,param_4);
+    fVar7 = (float10)Lookup_GetFloatForPair(in_ECX,1,param_4);
     param_1[1] = (float)(fVar7 + (float10)param_1[1]);
   }
   if (in_ECX[0x11] != 0) {
@@ -1751,7 +1777,8 @@ LAB_009b8eee:
     param_1[3] = *(float *)(in_ECX[0x11] + 0x2c) + param_1[3];
     param_1[2] = (float)((int)param_1[2] + *(int *)(in_ECX[0x11] + 0x30));
     if (*(char *)(in_ECX[0x11] + 0x34) != -1) {
-      FUN_009b5180(in_ECX,uStack_4 & 0xfffffffd | 1,*(undefined1 *)(in_ECX[0x11] + 0x34));
+      Table_SetOrPushFlagEntry
+                (in_ECX,uStack_4 & 0xfffffffd | 1,*(undefined1 *)(in_ECX[0x11] + 0x34));
     }
   }
   piVar4 = (int *)in_ECX[0x1d];
@@ -1768,7 +1795,7 @@ LAB_009b8eee:
       param_1[3] = *(float *)(iVar3 + 0x2c) + param_1[3];
       param_1[2] = (float)((int)param_1[2] + *(int *)(iVar3 + 0x30));
       if (*(char *)(iVar3 + 0x34) != -1) {
-        FUN_009b5180(in_ECX,uStack_4 & 0xfffffffc,*(char *)(iVar3 + 0x34));
+        Table_SetOrPushFlagEntry(in_ECX,uStack_4 & 0xfffffffc,*(char *)(iVar3 + 0x34));
       }
     }
   }
@@ -1797,7 +1824,7 @@ LAB_009b8eee:
 LAB_009b9141:
   iVar3 = in_ECX[0x27];
   for (iVar6 = in_ECX[0x26]; iVar6 != iVar3; iVar6 = iVar6 + 4) {
-    FUN_009c0e10(in_ECX,param_1,param_2,param_3,param_4);
+    Sound_ApplyRtpcByFlags(in_ECX,param_1,param_2,param_3,param_4);
   }
   return 1;
 }
@@ -1841,11 +1868,12 @@ void Struct_ReleaseFourHandles(void)
 
 
 
-// 009b92a0  FUN_009b92a0
+// 009b92a0  Node_SetChannelsEnabled
 
-/* AI guess (low): Node_ApplyChannelsEnable - enable/disable child channels */
+/* AI guess (low): Node_ApplyChannelsEnable - enable/disable child channels
+   AI name (med): Enables or disables child channel objects by flag */
 
-void FUN_009b92a0(char param_1)
+void Node_SetChannelsEnabled(char param_1)
 
 {
   int iVar1;
@@ -1893,11 +1921,12 @@ void FUN_009b92a0(char param_1)
 
 
 
-// 009b9370  FUN_009b9370
+// 009b9370  Mode_MapStateToValue
 
-/* AI guess (low): Mode_MapStateToValue - maps numeric mode code via helper calls */
+/* AI guess (low): Mode_MapStateToValue - maps numeric mode code via helper calls
+   AI name (med): Maps mode code via helpers, returns success status */
 
-undefined4 FUN_009b9370(int param_1)
+undefined4 Mode_MapStateToValue(int param_1)
 
 {
   char cVar1;
@@ -1954,7 +1983,7 @@ void Obj_RampFloatToTarget(int param_1,float param_2,int param_3,undefined4 para
   if (param_1 != 0) {
     if (*(int *)(param_1 + 0x10) != 0) {
       local_10 = param_2;
-      FUN_0099fa00(*(int *)(param_1 + 0x10),0x10000,param_2,param_5,param_3);
+      Param_SetValueTyped(*(int *)(param_1 + 0x10),0x10000,param_2,param_5,param_3);
     }
     if (*(int *)(param_1 + 0x10) == 0) {
       local_14 = *(float *)(param_1 + 0x24);
@@ -1973,7 +2002,7 @@ void Obj_RampFloatToTarget(int param_1,float param_2,int param_3,undefined4 para
         local_c = param_5;
         local_4 = 1;
         local_1c[0] = param_1;
-        uVar2 = FUN_009a01f0(local_1c,1,0);
+        uVar2 = Pool_AcquireEntry(local_1c,1,0);
         *(undefined4 *)(param_1 + 0x10) = uVar2;
         return;
       }
@@ -1987,11 +2016,12 @@ void Obj_RampFloatToTarget(int param_1,float param_2,int param_3,undefined4 para
 
 
 
-// 009b9510  FUN_009b9510
+// 009b9510  Obj_SetValueWithModeRamp
 
-/* AI guess (low): Obj_UpdateEmitter - Updates emitter parameters */
+/* AI guess (low): Obj_UpdateEmitter - Updates emitter parameters
+   AI name (med): Sets value by mode 0/1/2 with optional ramp request */
 
-void FUN_009b9510(int param_1,float param_2,int param_3,undefined4 param_4,int param_5)
+void Obj_SetValueWithModeRamp(int param_1,float param_2,int param_3,undefined4 param_4,int param_5)
 
 {
   float fVar1;
@@ -2007,7 +2037,7 @@ void FUN_009b9510(int param_1,float param_2,int param_3,undefined4 param_4,int p
   if (param_1 != 0) {
     if (*(int *)(param_1 + 0x14) != 0) {
       local_10 = param_2;
-      FUN_0099fa00(*(int *)(param_1 + 0x14),0x80000,param_2,param_5,param_3);
+      Param_SetValueTyped(*(int *)(param_1 + 0x14),0x80000,param_2,param_5,param_3);
     }
     if (*(int *)(param_1 + 0x14) == 0) {
       local_14 = *(float *)(param_1 + 0x28);
@@ -2026,7 +2056,7 @@ void FUN_009b9510(int param_1,float param_2,int param_3,undefined4 param_4,int p
         local_c = param_5;
         local_4 = 1;
         local_1c[0] = param_1;
-        uVar2 = FUN_009a01f0(local_1c,1,0);
+        uVar2 = Pool_AcquireEntry(local_1c,1,0);
         *(undefined4 *)(param_1 + 0x14) = uVar2;
         return;
       }
@@ -2060,7 +2090,7 @@ void Playback_SetRangeValue(int param_1,float param_2,int param_3,undefined4 par
   if (param_1 != 0) {
     if (*(int *)(param_1 + 0x18) != 0) {
       local_10 = param_2;
-      FUN_0099fa00(*(int *)(param_1 + 0x18),0x40000,param_2,param_5,param_3);
+      Param_SetValueTyped(*(int *)(param_1 + 0x18),0x40000,param_2,param_5,param_3);
     }
     if (*(int *)(param_1 + 0x18) == 0) {
       local_14 = *(float *)(param_1 + 0x2c);
@@ -2079,7 +2109,7 @@ void Playback_SetRangeValue(int param_1,float param_2,int param_3,undefined4 par
         local_c = param_5;
         local_4 = 0;
         local_1c[0] = param_1;
-        uVar2 = FUN_009a01f0(local_1c,1,0);
+        uVar2 = Pool_AcquireEntry(local_1c,1,0);
         *(undefined4 *)(param_1 + 0x18) = uVar2;
         return;
       }
@@ -2093,12 +2123,13 @@ void Playback_SetRangeValue(int param_1,float param_2,int param_3,undefined4 par
 
 
 
-// 009b9740  FUN_009b9740
+// 009b9740  Obj_SetIntValueWithMode
 
 /* AI guess (low): Audio_SetRtpcValue - sets parameter value with optional ramp, purpose partly
-   unclear */
+   unclear
+   AI name (med): Sets int value by mode 0/1/2 with clamp and ramp */
 
-void FUN_009b9740(int param_1,int param_2,int param_3,undefined4 param_4,int param_5)
+void Obj_SetIntValueWithMode(int param_1,int param_2,int param_3,undefined4 param_4,int param_5)
 
 {
   undefined4 uVar1;
@@ -2112,7 +2143,7 @@ void FUN_009b9740(int param_1,int param_2,int param_3,undefined4 param_4,int par
   if (param_1 != 0) {
     if (*(int *)(param_1 + 0x1c) != 0) {
       local_10 = param_2;
-      FUN_0099fa00(*(int *)(param_1 + 0x1c),0x20000,param_2,param_5,param_3);
+      Param_SetValueTyped(*(int *)(param_1 + 0x1c),0x20000,param_2,param_5,param_3);
     }
     if (*(int *)(param_1 + 0x1c) == 0) {
       local_1c[2] = *(int *)(param_1 + 0x30);
@@ -2139,7 +2170,7 @@ void FUN_009b9740(int param_1,int param_2,int param_3,undefined4 param_4,int par
         local_c = param_5;
         local_4 = 0;
         local_1c[0] = param_1;
-        uVar1 = FUN_009a01f0(local_1c,1,0);
+        uVar1 = Pool_AcquireEntry(local_1c,1,0);
         *(undefined4 *)(param_1 + 0x1c) = uVar1;
         return;
       }
@@ -2175,7 +2206,7 @@ void Audio_SetGainFromByte(undefined4 *param_1,char param_2,undefined4 param_3,i
       local_10 = 0;
     }
     if (param_1[8] != 0) {
-      FUN_0099fa00(param_1[8],0x800000,local_10,param_4,0);
+      Param_SetValueTyped(param_1[8],0x800000,local_10,param_4,0);
     }
     if (param_1[8] == 0) {
       local_18 = 0x800001;
@@ -2184,7 +2215,7 @@ void Audio_SetGainFromByte(undefined4 *param_1,char param_2,undefined4 param_3,i
         local_c = param_4;
         local_4 = 1;
         local_1c = param_1;
-        uVar1 = FUN_009a01f0(&local_1c,1,0);
+        uVar1 = Pool_AcquireEntry(&local_1c,1,0);
         param_1[8] = uVar1;
         return;
       }
@@ -2196,11 +2227,12 @@ void Audio_SetGainFromByte(undefined4 *param_1,char param_2,undefined4 param_3,i
 
 
 
-// 009b9930  FUN_009b9930
+// 009b9930  State_ResolveAndSetCurrent
 
-/* AI guess (low): Obj_ResolveFlag - Resolves flag via helper */
+/* AI guess (low): Obj_ResolveFlag - Resolves flag via helper
+   AI name (med): Looks up state by id, creates and sets current state */
 
-int FUN_009b9930(int param_1,char param_2,undefined4 param_3,undefined4 param_4)
+int State_ResolveAndSetCurrent(int param_1,char param_2,undefined4 param_3,undefined4 param_4)
 
 {
   int iVar1;
@@ -2246,11 +2278,12 @@ int FUN_009b9930(int param_1,char param_2,undefined4 param_3,undefined4 param_4)
 
 
 
-// 009b9a40  FUN_009b9a40
+// 009b9a40  State_ClearCurrentReleaseOld
 
-/* AI guess (low): Obj_ResetCurrentState - calls virtual slots and resets state fields */
+/* AI guess (low): Obj_ResetCurrentState - calls virtual slots and resets state fields
+   AI name (med): Releases current state object, resets id to -1 */
 
-undefined4 FUN_009b9a40(char param_1)
+undefined4 State_ClearCurrentReleaseOld(char param_1)
 
 {
   int *in_ECX;
@@ -2272,13 +2305,15 @@ undefined4 FUN_009b9a40(char param_1)
 
 
 
-// 009b9a90  FUN_009b9a90
+// 009b9a90  Dispatch_CheckFlagAndForwardVf70
 
-/* AI guess (low): Dispatch_CheckFlagAndForward - checks flag bit then forwards through vtable */
+/* AI guess (low): Dispatch_CheckFlagAndForward - checks flag bit then forwards through vtable
+   AI name (med): Checks flag and current state, forwards through virtual 0x70 */
 
 undefined4
-FUN_009b9a90(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-            undefined4 param_5)
+Dispatch_CheckFlagAndForwardVf70
+          (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+          undefined4 param_5)
 
 {
   int *in_ECX;
@@ -2312,18 +2347,19 @@ undefined4 Bank_SetEditable(undefined4 param_1,char param_2)
     Log_PostMonitorWideMsg
               (L"Warning: Bank contains rendered source effects which can\'t be edited in Wwise",
                &DAT_00f0d35c);
-    FUN_009b9a40(param_1);
+    State_ClearCurrentReleaseOld(param_1);
   }
   return 1;
 }
 
 
 
-// 009b9b40  FUN_009b9b40
+// 009b9b40  Obj_SetFlag20AndNotify
 
-/* AI guess (low): Class_SetFlag20AndNotify - sets flag bit 0x20 then vtable calls */
+/* AI guess (low): Class_SetFlag20AndNotify - sets flag bit 0x20 then vtable calls
+   AI name (med): Sets or clears flag bit 0x20, posts message, notifies virtuals */
 
-undefined4 FUN_009b9b40(undefined1 param_1,undefined4 param_2)
+undefined4 Obj_SetFlag20AndNotify(undefined1 param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -2386,11 +2422,12 @@ LAB_009b9c52:
 
 
 
-// 009b9c70  FUN_009b9c70
+// 009b9c70  Fx_ForwardBypassFromFlag
 
-/* AI guess (low): Call_WithFlagBit5C - Forwards call using flag bit from offset 0x5C */
+/* AI guess (low): Call_WithFlagBit5C - Forwards call using flag bit from offset 0x5C
+   AI name (med): Forwards bypass call with flag bit 5 from +0x5C */
 
-void FUN_009b9c70(undefined4 param_1)
+void Fx_ForwardBypassFromFlag(undefined4 param_1)
 
 {
   int in_ECX;
@@ -2401,11 +2438,12 @@ void FUN_009b9c70(undefined4 param_1)
 
 
 
-// 009b9c90  FUN_009b9c90
+// 009b9c90  Obj_SetOwnerAndNotify
 
-/* AI guess (low): Obj_SetOwnerAndNotify - Swaps owner link and calls notify virtuals */
+/* AI guess (low): Obj_SetOwnerAndNotify - Swaps owner link and calls notify virtuals
+   AI name (med): Swaps owner link in table, notifies virtuals */
 
-void FUN_009b9c90(int param_1)
+void Obj_SetOwnerAndNotify(int param_1)
 
 {
   int iVar1;
@@ -2420,7 +2458,7 @@ void FUN_009b9c90(int param_1)
     }
     if (param_1 != 0) {
       in_ECX[0xf] = param_1;
-      FUN_0099dd10(param_1,in_ECX);
+      PairList_FindAndDispatch(param_1,in_ECX);
       iVar1 = *in_ECX;
       uVar2 = Table_LookupWithDefault(param_1);
       (**(code **)(iVar1 + 200))(uVar2);
@@ -2432,11 +2470,12 @@ void FUN_009b9c90(int param_1)
 
 
 
-// 009b9d00  FUN_009b9d00
+// 009b9d00  Obj_ClearOwnerAndNotify
 
-/* AI guess (low): Obj_ResetAndVirtualRelease - releases item, clears field, vtable call */
+/* AI guess (low): Obj_ResetAndVirtualRelease - releases item, clears field, vtable call
+   AI name (med): Removes owner key from table, clears it, notifies virtual */
 
-void FUN_009b9d00(void)
+void Obj_ClearOwnerAndNotify(void)
 
 {
   int *in_ECX;
@@ -2454,11 +2493,12 @@ void FUN_009b9d00(void)
 
 
 
-// 009b9d90  FUN_009b9d90
+// 009b9d90  Wrap_CallVf40
 
-/* AI guess (low): Stub_Noop_009b9d90 - Empty body, no callees */
+/* AI guess (low): Stub_Noop_009b9d90 - Empty body, no callees
+   AI name (med): Forwards to virtual 0x40 only */
 
-void FUN_009b9d90(void)
+void Wrap_CallVf40(void)
 
 {
   int *in_ECX;
@@ -2471,11 +2511,12 @@ void FUN_009b9d90(void)
 
 
 
-// 009b9da0  FUN_009b9da0
+// 009b9da0  Obj_SetWordField58
 
-/* AI guess (low): Unk_SetWord - Stores word argument, no callees */
+/* AI guess (low): Unk_SetWord - Stores word argument, no callees
+   AI name (med): Stores word argument into field at +0x58 */
 
-void FUN_009b9da0(undefined2 param_1)
+void Obj_SetWordField58(undefined2 param_1)
 
 {
   int in_ECX;
@@ -2486,11 +2527,12 @@ void FUN_009b9da0(undefined2 param_1)
 
 
 
-// 009b9db0  FUN_009b9db0
+// 009b9db0  Flags_ToggleBit1
 
-/* AI guess (low): Class_ToggleFlagBit1 - flips bit 1 of flags byte at +0x5c */
+/* AI guess (low): Class_ToggleFlagBit1 - flips bit 1 of flags byte at +0x5c
+   AI name (med): Flips bit 1 of flags byte at +0x5C */
 
-void FUN_009b9db0(char param_1)
+void Flags_ToggleBit1(char param_1)
 
 {
   int in_ECX;
@@ -2502,11 +2544,12 @@ void FUN_009b9db0(char param_1)
 
 
 
-// 009b9dd0  FUN_009b9dd0
+// 009b9dd0  Flags_SetBit0
 
-/* AI guess (low): Flag_SetBit0 - Sets or clears bit 0 of flag byte */
+/* AI guess (low): Flag_SetBit0 - Sets or clears bit 0 of flag byte
+   AI name (med): Sets or clears bit 0 of flags byte at +0x5C */
 
-void FUN_009b9dd0(byte param_1)
+void Flags_SetBit0(byte param_1)
 
 {
   int in_ECX;
@@ -2563,21 +2606,21 @@ Param_ApplyTypedUpdate
   
   switch(param_2) {
   case 0:
-    fVar4 = (float10)FUN_009a4730(param_1,param_5,param_3);
+    fVar4 = (float10)Track_SumSegmentMetric(param_1,param_5,param_3);
     FUN_009aa660((float)((float10)param_4 - fVar4),param_5,param_6);
     return 1;
   case 1:
-    fVar4 = (float10)FUN_009a4730(param_1,param_5,param_3);
+    fVar4 = (float10)Track_SumSegmentMetric(param_1,param_5,param_3);
     FUN_009aa6e0((float)((float10)param_4 - fVar4),param_5,param_6);
     return 1;
   case 2:
-    FUN_009a4730(param_1,param_5,param_3);
+    Track_SumSegmentMetric(param_1,param_5,param_3);
     iVar1 = Math_RoundToInt64(param_5,param_6);
     iVar2 = Math_RoundToInt64();
     FUN_009aa620(iVar2 - iVar1,param_5,param_6);
     return 1;
   case 3:
-    fVar4 = (float10)FUN_009a4730(param_1,param_5,param_3);
+    fVar4 = (float10)Track_SumSegmentMetric(param_1,param_5,param_3);
     FUN_009aa6a0((float)((float10)param_4 - fVar4),param_5,param_6);
     return 1;
   default:
@@ -2686,7 +2729,7 @@ void Class_SetChannelFlag
   in_ECX[0x18] = in_ECX[0x18] | 1 << ((byte)param_3 & 0x1f);
   if (DAT_0195ae4c != 0) {
     uVar1 = (**(code **)(*in_ECX + 0x120))();
-    FUN_009a5a20(in_ECX,param_2,param_3,param_4,param_5,param_6,param_7,0,uVar1);
+    Audio_PlayEvent(in_ECX,param_2,param_3,param_4,param_5,param_6,param_7,0,uVar1);
   }
   (**(code **)(*in_ECX + 0x108))();
   return;
@@ -2725,11 +2768,12 @@ LAB_009ba294:
 
 
 
-// 009ba2e0  FUN_009ba2e0
+// 009ba2e0  Obj_EnsureLazyAllocExtra
 
-/* AI guess (low): Obj_EnsureLazyCreate_009ba2e0 - lazily creates 0x24-byte object with vtable */
+/* AI guess (low): Obj_EnsureLazyCreate_009ba2e0 - lazily creates 0x24-byte object with vtable
+   AI name (med): Lazily allocates 0x24-byte helper object with vtable */
 
-bool FUN_009ba2e0(void)
+bool Obj_EnsureLazyAllocExtra(void)
 
 {
   undefined4 *puVar1;
@@ -2822,7 +2866,7 @@ void Ctor_InitVtableAndFields(undefined4 param_1)
   Class_InitVtableAndFields(param_1);
   in_ECX[7] = &PTR_purecall_00f63090;
   in_ECX[8] = 0;
-  *in_ECX = &PTR_FUN_00f64528;
+  *in_ECX = &PTR_Dtor_ResetBuffersAndFree_00f64528;
   in_ECX[7] = &PTR_LAB_00f64524;
   in_ECX[9] = 0;
   in_ECX[10] = 0;
@@ -2849,17 +2893,18 @@ void Ctor_InitVtableAndFields(undefined4 param_1)
 
 
 
-// 009ba620  FUN_009ba620
+// 009ba620  Obj_SetFieldByIndex4
 
-/* AI guess (low): Setter_FieldByIndex4 - stores argument into one of four fields by index */
+/* AI guess (low): Setter_FieldByIndex4 - stores argument into one of four fields by index
+   AI name (med): Stores value into one of four fields by index */
 
-void FUN_009ba620(undefined4 param_1,undefined4 param_2)
+void Obj_SetFieldByIndex4(undefined4 param_1,undefined4 param_2)
 
 {
   char cVar1;
   int in_ECX;
   
-  cVar1 = FUN_009ba2e0();
+  cVar1 = Obj_EnsureLazyAllocExtra();
   if (cVar1 != '\0') {
     switch(param_2) {
     case 0:
@@ -2880,17 +2925,18 @@ void FUN_009ba620(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009ba690  FUN_009ba690
+// 009ba690  Obj_GetFieldByIndex4
 
-/* AI guess (low): Get_FieldByIndexSwitch - switch returns one of four fields by index */
+/* AI guess (low): Get_FieldByIndexSwitch - switch returns one of four fields by index
+   AI name (med): Returns one of four fields by index, else zero */
 
-undefined4 FUN_009ba690(undefined4 param_1)
+undefined4 Obj_GetFieldByIndex4(undefined4 param_1)
 
 {
   char cVar1;
   int in_ECX;
   
-  cVar1 = FUN_009ba2e0();
+  cVar1 = Obj_EnsureLazyAllocExtra();
   if (cVar1 != '\0') {
     switch(param_1) {
     case 0:
@@ -2921,7 +2967,7 @@ ushort Float_SetIfChanged(float param_1)
   byte bVar4;
   int in_ECX;
   
-  uVar3 = FUN_009ba2e0();
+  uVar3 = Obj_EnsureLazyAllocExtra();
   if ((char)uVar3 == '\0') {
     return uVar3 & 0xff00;
   }
@@ -2950,7 +2996,7 @@ uint Dword_SetIfChanged(int param_1)
   uint uVar2;
   int in_ECX;
   
-  uVar2 = FUN_009ba2e0();
+  uVar2 = Obj_EnsureLazyAllocExtra();
   if ((char)uVar2 == '\0') {
     return uVar2 & 0xffffff00;
   }
@@ -2961,11 +3007,12 @@ uint Dword_SetIfChanged(int param_1)
 
 
 
-// 009ba770  FUN_009ba770
+// 009ba770  Obj_SetFloatReturnChanged
 
-/* AI guess (low): Obj_SetFloatReturnChanged - stores float value and returns change flags */
+/* AI guess (low): Obj_SetFloatReturnChanged - stores float value and returns change flags
+   AI name (med): Stores float at +8, returns change flags from compare */
 
-ushort FUN_009ba770(float param_1)
+ushort Obj_SetFloatReturnChanged(float param_1)
 
 {
   float fVar1;
@@ -2974,7 +3021,7 @@ ushort FUN_009ba770(float param_1)
   byte bVar4;
   int in_ECX;
   
-  uVar3 = FUN_009ba2e0();
+  uVar3 = Obj_EnsureLazyAllocExtra();
   if ((char)uVar3 == '\0') {
     return uVar3 & 0xff00;
   }
@@ -2992,12 +3039,13 @@ ushort FUN_009ba770(float param_1)
 
 
 
-// 009ba7c0  FUN_009ba7c0
+// 009ba7c0  Obj_SetFloatAt10ReturnChanged
 
 /* AI guess (low): Value_CompareUpdateFloat - Compares stored float to argument, updates it, returns
-   flag */
+   flag
+   AI name (med): Stores float at +0x10, returns change flags from compare */
 
-ushort FUN_009ba7c0(float param_1)
+ushort Obj_SetFloatAt10ReturnChanged(float param_1)
 
 {
   float fVar1;
@@ -3006,7 +3054,7 @@ ushort FUN_009ba7c0(float param_1)
   byte bVar4;
   int in_ECX;
   
-  uVar3 = FUN_009ba2e0();
+  uVar3 = Obj_EnsureLazyAllocExtra();
   if ((char)uVar3 == '\0') {
     return uVar3 & 0xff00;
   }
@@ -3203,11 +3251,12 @@ int * Table_FindOrAppendEntry16(int param_1,int param_2,int param_3,int param_4)
 
 
 
-// 009bad10  FUN_009bad10
+// 009bad10  Obj_ResetAndFreeBuffers
 
-/* AI guess (low): Obj_InitVtableAndFields - sets vtables and initial counters */
+/* AI guess (low): Obj_InitVtableAndFields - sets vtables and initial counters
+   AI name (med): Frees buffers, clears lists, releases handles and sub-objects */
 
-void FUN_009bad10(void)
+void Obj_ResetAndFreeBuffers(void)
 
 {
   void *pvVar1;
@@ -3215,7 +3264,7 @@ void FUN_009bad10(void)
   int iVar2;
   
   iVar2 = in_ECX[10];
-  *in_ECX = (int)&PTR_FUN_00f64528;
+  *in_ECX = (int)&PTR_Dtor_ResetBuffersAndFree_00f64528;
   in_ECX[7] = (int)&PTR_LAB_00f64524;
   if (iVar2 != in_ECX[0xb]) {
     do {
@@ -3277,11 +3326,12 @@ void FUN_009bad10(void)
 
 
 
-// 009baf10  FUN_009baf10
+// 009baf10  Table_AddEntryWithNotify
 
-/* AI guess (low): Obj_BeginEndSequence - virtual begin, helper, virtual end */
+/* AI guess (low): Obj_BeginEndSequence - virtual begin, helper, virtual end
+   AI name (med): Virtual pre-call, table find-or-append, virtual post-call */
 
-undefined4 FUN_009baf10(undefined4 param_1)
+undefined4 Table_AddEntryWithNotify(undefined4 param_1)
 
 {
   int *in_ECX;
@@ -3298,11 +3348,12 @@ undefined4 FUN_009baf10(undefined4 param_1)
 
 
 
-// 009baf70  FUN_009baf70
+// 009baf70  Obj_ApplyNewChildEntry
 
-/* AI guess (low): Obj_ApplyNewChild - calls virtuals and attaches child object */
+/* AI guess (low): Obj_ApplyNewChild - calls virtuals and attaches child object
+   AI name (med): Validates id, adds table entry, sets id, notifies */
 
-undefined4 FUN_009baf70(undefined4 param_1,int param_2)
+undefined4 Obj_ApplyNewChildEntry(undefined4 param_1,int param_2)
 
 {
   int iVar1;
@@ -3327,12 +3378,13 @@ undefined4 FUN_009baf70(undefined4 param_1,int param_2)
 
 
 
-// 009bb000  FUN_009bb000
+// 009bb000  Obj_BindEntryFromHashTable
 
 /* AI guess (low): Obj_BindWithCallbacks - Looks up object, binds via callbacks, returns status
-   codes */
+   codes
+   AI name (med): Looks up hash entry, adds table entry, sets id */
 
-undefined4 FUN_009bb000(undefined4 param_1,int param_2)
+undefined4 Obj_BindEntryFromHashTable(undefined4 param_1,int param_2)
 
 {
   int *piVar1;
@@ -3361,11 +3413,12 @@ undefined4 FUN_009bb000(undefined4 param_1,int param_2)
 
 
 
-// 009bb0e0  FUN_009bb0e0
+// 009bb0e0  Array_RemoveEntryByValue
 
-/* AI guess (low): Unk_VcallPair_009bb0e0 - Vtable calls on two objects */
+/* AI guess (low): Unk_VcallPair_009bb0e0 - Vtable calls on two objects
+   AI name (med): Finds value in array, releases child, erases it */
 
-undefined4 FUN_009bb0e0(int param_1)
+undefined4 Array_RemoveEntryByValue(int param_1)
 
 {
   int *piVar1;
@@ -3488,14 +3541,15 @@ void Net_DeserializeMessageHeader(int *param_1,int *param_2,undefined4 param_3)
 
 
 
-// 009bb340  FUN_009bb340
+// 009bb340  Dtor_ResetBuffersAndFree
 
-/* AI guess (low): Class_ShutdownAndMaybeFree - Calls shutdown helper then optional free by flag */
+/* AI guess (low): Class_ShutdownAndMaybeFree - Calls shutdown helper then optional free by flag
+   AI name (med): Runs buffer reset helper, optional delete by flag */
 
-void FUN_009bb340(byte param_1)
+void Dtor_ResetBuffersAndFree(byte param_1)
 
 {
-  FUN_009bad10();
+  Obj_ResetAndFreeBuffers();
   if ((param_1 & 1) != 0) {
     Stub_NoOp();
   }
@@ -3527,11 +3581,12 @@ void SetNineDwordsAndField48(undefined4 *param_1,undefined4 param_2)
 
 
 
-// 009bb380  FUN_009bb380
+// 009bb380  Obj_SetField4c
 
-/* AI guess (low): Obj_SetField4c - stores parameter into field at 0x4c */
+/* AI guess (low): Obj_SetField4c - stores parameter into field at 0x4c
+   AI name (med): Stores argument into field at +0x4C */
 
-void FUN_009bb380(undefined4 param_1)
+void Obj_SetField4c(undefined4 param_1)
 
 {
   int in_ECX;
@@ -3586,11 +3641,12 @@ undefined4 Obj_CopyUpTo4Records(undefined4 *param_1,uint param_2)
 
 
 
-// 009bb410  FUN_009bb410
+// 009bb410  Obj_SetField8cReturnOne
 
-/* AI guess (low): Unk_SetField0x8C - stores argument at offset 0x8C, returns 1 */
+/* AI guess (low): Unk_SetField0x8C - stores argument at offset 0x8C, returns 1
+   AI name (med): Stores argument into field at +0x8C, returns one */
 
-undefined4 FUN_009bb410(undefined4 param_1)
+undefined4 Obj_SetField8cReturnOne(undefined4 param_1)
 
 {
   int in_ECX;
@@ -3620,11 +3676,12 @@ undefined4 Obj_SetSlotPair8(uint param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 009bb4a0  FUN_009bb4a0
+// 009bb4a0  Obj_InitDefaultFieldsAndTable
 
-/* AI guess (low): Class_InitDefaultsB - zeroes fields and copies nine default dwords */
+/* AI guess (low): Class_InitDefaultsB - zeroes fields and copies nine default dwords
+   AI name (med): Zeroes fields, copies nine default dwords, sets sentinels */
 
-undefined4 FUN_009bb4a0(void)
+undefined4 Obj_InitDefaultFieldsAndTable(void)
 
 {
   int in_ECX;
@@ -3692,7 +3749,7 @@ void Class_CtorWithId(undefined4 param_1)
 {
   undefined4 *in_ECX;
   
-  *in_ECX = &PTR_FUN_00f6464c;
+  *in_ECX = &PTR_Dtor_DispatchListenersDelete_00f6464c;
   in_ECX[4] = 0;
   in_ECX[5] = 0;
   in_ECX[6] = 0;
@@ -3730,11 +3787,12 @@ undefined4 Buffer_Reset(void)
 
 
 
-// 009bb600  FUN_009bb600
+// 009bb600  List_FindKeyOrAllocNode
 
-/* AI guess (low): List_FindKeyOrFallback - Searches list by key, else calls 009A1AB0 */
+/* AI guess (low): List_FindKeyOrFallback - Searches list by key, else calls 009A1AB0
+   AI name (med): Searches list by key, allocates node when not found */
 
-void FUN_009bb600(int param_1)
+void List_FindKeyOrAllocNode(int param_1)
 
 {
   int *piVar1;
@@ -3759,11 +3817,12 @@ void FUN_009bb600(int param_1)
 
 
 
-// 009bb640  FUN_009bb640
+// 009bb640  List_AllocNodeForEach
 
-/* AI guess (low): Wrap_Call_009a1ab0 - Thin wrapper around one helper */
+/* AI guess (low): Wrap_Call_009a1ab0 - Thin wrapper around one helper
+   AI name (med): Allocates node for each list entry */
 
-void FUN_009bb640(void)
+void List_AllocNodeForEach(void)
 
 {
   undefined4 *puVar1;
@@ -3825,19 +3884,20 @@ LAB_009bb6e0:
 
 
 
-// 009bb700  FUN_009bb700
+// 009bb700  Dtor_DispatchListenersFreeBuffer
 
-/* AI guess (low): Audio_DestroyBufferedObj - destructor frees buffer and resets vtable */
+/* AI guess (low): Audio_DestroyBufferedObj - destructor frees buffer and resets vtable
+   AI name (med): Dispatches listeners, frees owned buffer, resets vtable */
 
-void FUN_009bb700(void)
+void Dtor_DispatchListenersFreeBuffer(void)
 
 {
   void *pvVar1;
   undefined4 *in_ECX;
   
-  *in_ECX = &PTR_FUN_00f6464c;
+  *in_ECX = &PTR_Dtor_DispatchListenersDelete_00f6464c;
   Registry_DispatchToListeners();
-  FUN_009a1e80();
+  MemoryMgr_FreeThenDrainFree8();
   pvVar1 = (void *)in_ECX[0x21];
   if (pvVar1 != (void *)0x0) {
     in_ECX[0x22] = pvVar1;
@@ -3852,14 +3912,15 @@ void FUN_009bb700(void)
 
 
 
-// 009bb760  FUN_009bb760
+// 009bb760  Dtor_DispatchListenersDelete
 
-/* AI guess (low): Class_DeletingDtorI - base cleanup helper then conditional free */
+/* AI guess (low): Class_DeletingDtorI - base cleanup helper then conditional free
+   AI name (med): Runs listener dispatch teardown, optional delete by flag */
 
-void FUN_009bb760(byte param_1)
+void Dtor_DispatchListenersDelete(byte param_1)
 
 {
-  FUN_009bb700();
+  Dtor_DispatchListenersFreeBuffer();
   if ((param_1 & 1) != 0) {
     Stub_NoOp();
   }
@@ -3870,7 +3931,8 @@ void FUN_009bb760(byte param_1)
 
 // 009bb7e0  FUN_009bb7e0
 
-/* AI guess (low): Wrap_Unk_0099bd40 - Forwards constant 2 to helper, returns one */
+/* AI guess (low): Wrap_Unk_0099bd40 - Forwards constant 2 to helper, returns one
+   AI guess (low): Pool_AllocPairTypeTwo - Forwards constant 2 to pool helper, returns one */
 
 undefined4 FUN_009bb7e0(void)
 
@@ -3914,11 +3976,12 @@ void Obj_SetFlag10AndNotify(void)
 
 
 
-// 009bb840  FUN_009bb840
+// 009bb840  Node_QueryFlagIfEnabled
 
-/* AI guess (low): Obj_QueryConditional - Returns helper result when field nonzero */
+/* AI guess (low): Obj_QueryConditional - Returns helper result when field nonzero
+   AI name (med): If enabled field set, returns recursive flag lookup result */
 
-uint FUN_009bb840(undefined4 param_1)
+uint Node_QueryFlagIfEnabled(undefined4 param_1)
 
 {
   uint in_EAX;
@@ -3927,21 +3990,22 @@ uint FUN_009bb840(undefined4 param_1)
   
   uVar1 = in_EAX & 0xffffff00;
   if (*(int *)(in_ECX + 0x60) != 0) {
-    uVar1 = FUN_009b6d70(param_1,0,0);
+    uVar1 = Node_FindRecursiveWithFlags(param_1,0,0);
   }
   return uVar1;
 }
 
 
 
-// 009bb860  FUN_009bb860
+// 009bb860  Wrap_CallNodeRootValue
 
-/* AI guess (low): Wrap_Call6B80 - thin wrapper forwarding to FUN_009b6b80 */
+/* AI guess (low): Wrap_Call6B80 - thin wrapper forwarding to FUN_009b6b80
+   AI name (med): Thin wrapper forwarding to root id/value lookup */
 
-void FUN_009bb860(void)
+void Wrap_CallNodeRootValue(void)
 
 {
-  FUN_009b6b80();
+  Node_GetRootIdAndValue();
   return;
 }
 
@@ -4003,33 +4067,35 @@ void Sound_SendEventParams(int param_1)
 undefined4 Thunk_Forward0099bd70(void)
 
 {
-  FUN_0099bd70();
+  Pool_AllocRecord4Dwords();
   return 1;
 }
 
 
 
-// 009bb9e0  FUN_009bb9e0
+// 009bb9e0  State_SetThreeAndInit
 
-/* AI guess (low): SetStateThreeAndNotify - Sets state to three then invokes helper */
+/* AI guess (low): SetStateThreeAndNotify - Sets state to three then invokes helper
+   AI name (med): Sets state field to 3, then runs init helper */
 
-void FUN_009bb9e0(void)
+void State_SetThreeAndInit(void)
 
 {
   int in_ECX;
   
   *(undefined4 *)(in_ECX + 0xa8) = 3;
-  FUN_0099bd70();
+  Pool_AllocRecord4Dwords();
   return;
 }
 
 
 
-// 009bba00  FUN_009bba00
+// 009bba00  State_ClearField0xa8
 
-/* AI guess (low): Obj_ClearField0xA8 - Clears field at +0xA8 */
+/* AI guess (low): Obj_ClearField0xA8 - Clears field at +0xA8
+   AI name (med): Clears state field at +0xA8, returns one */
 
-undefined4 FUN_009bba00(void)
+undefined4 State_ClearField0xa8(void)
 
 {
   int in_ECX;
@@ -4040,33 +4106,35 @@ undefined4 FUN_009bba00(void)
 
 
 
-// 009bba10  FUN_009bba10
+// 009bba10  State_EnableAndInit
 
-/* AI guess (low): Obj_EnableAndInit - sets flag at +0xA8 and calls init helper */
+/* AI guess (low): Obj_EnableAndInit - sets flag at +0xA8 and calls init helper
+   AI name (med): Sets state field to 1, then runs init helper */
 
-void FUN_009bba10(void)
+void State_EnableAndInit(void)
 
 {
   int in_ECX;
   
   *(undefined4 *)(in_ECX + 0xa8) = 1;
-  FUN_0099bd70();
+  Pool_AllocRecord4Dwords();
   return;
 }
 
 
 
-// 009bba30  FUN_009bba30
+// 009bba30  State_SetThreeAndInitB
 
-/* AI guess (low): Class_SetState3 - Sets state field to 3 */
+/* AI guess (low): Class_SetState3 - Sets state field to 3
+   AI name (med): Duplicate of sibling: sets state 3, runs init helper */
 
-void FUN_009bba30(void)
+void State_SetThreeAndInitB(void)
 
 {
   int in_ECX;
   
   *(undefined4 *)(in_ECX + 0xa8) = 3;
-  FUN_0099bd70();
+  Pool_AllocRecord4Dwords();
   return;
 }
 
@@ -4123,11 +4191,12 @@ void State_HandleCommand(undefined4 param_1,int param_2,undefined4 param_3)
 
 
 
-// 009bbb00  FUN_009bbb00
+// 009bbb00  Stream_ReadNextSliceDescriptor
 
-/* AI guess (low): Stream_ReadNextSlice - reads next stream descriptor fields */
+/* AI guess (low): Stream_ReadNextSlice - reads next stream descriptor fields
+   AI name (med): Reads next stream descriptor fields into output record */
 
-undefined4 FUN_009bbb00(undefined4 *param_1)
+undefined4 Stream_ReadNextSliceDescriptor(undefined4 *param_1)
 
 {
   int iVar1;
@@ -4155,7 +4224,8 @@ undefined4 FUN_009bbb00(undefined4 *param_1)
 
 // 009bbb80  FUN_009bbb80
 
-/* AI guess (low): Accessor_GetNestedField_009bbb80 - returns field from nested object at 0x0C */
+/* AI guess (low): Accessor_GetNestedField_009bbb80 - returns field from nested object at 0x0C
+   AI guess (low): Accessor_GetNestedField0c - Returns field at +0x0C of nested object */
 
 undefined4 FUN_009bbb80(void)
 
@@ -4167,11 +4237,12 @@ undefined4 FUN_009bbb80(void)
 
 
 
-// 009bbb90  FUN_009bbb90
+// 009bbb90  Obj_QueryPropertyVf6c
 
-/* AI guess (low): Obj_QueryProperty - calls vfunc 0x6c, stores result */
+/* AI guess (low): Obj_QueryProperty - calls vfunc 0x6c, stores result
+   AI name (med): Calls nested object virtual 0x6C, stores result */
 
-undefined4 * FUN_009bbb90(undefined4 *param_1)
+undefined4 * Obj_QueryPropertyVf6c(undefined4 *param_1)
 
 {
   undefined4 uVar1;
@@ -4184,24 +4255,26 @@ undefined4 * FUN_009bbb90(undefined4 *param_1)
 
 
 
-// 009bbbb0  FUN_009bbbb0
+// 009bbbb0  Wrap_CallInitReturnOne
 
-/* AI guess (low): Wrap_Unk_0099bd70 - Forwards to helper, returns one */
+/* AI guess (low): Wrap_Unk_0099bd70 - Forwards to helper, returns one
+   AI name (med): Calls helper, returns one */
 
-undefined4 FUN_009bbbb0(void)
+undefined4 Wrap_CallInitReturnOne(void)
 
 {
-  FUN_0099bd70();
+  Pool_AllocRecord4Dwords();
   return 1;
 }
 
 
 
-// 009bbbe0  FUN_009bbbe0
+// 009bbbe0  Wrap_CallSetPair20
 
-/* AI guess (low): Wrap_CallUnk9a9cf0 - forwards call to one helper */
+/* AI guess (low): Wrap_CallUnk9a9cf0 - forwards call to one helper
+   AI name (med): Forwards call to Obj_SetPair20 helper */
 
-void FUN_009bbbe0(void)
+void Wrap_CallSetPair20(void)
 
 {
   Obj_SetPair20();
@@ -4210,11 +4283,12 @@ void FUN_009bbbe0(void)
 
 
 
-// 009bbc10  FUN_009bbc10
+// 009bbc10  Getter_GetOrDefaultOne
 
-/* AI guess (low): Getter_GetOrDefaultOne - Returns field or default value 1 */
+/* AI guess (low): Getter_GetOrDefaultOne - Returns field or default value 1
+   AI name (med): Returns field from sub-object or default value one */
 
-undefined4 FUN_009bbc10(void)
+undefined4 Getter_GetOrDefaultOne(void)
 
 {
   undefined4 uVar1;
@@ -4229,11 +4303,12 @@ undefined4 FUN_009bbc10(void)
 
 
 
-// 009bbc20  FUN_009bbc20
+// 009bbc20  Snapshot_CopyAndCacheHandles
 
-/* AI guess (low): Snapshot_CopyAndCacheHandles - copies 12 dwords, resolves four handles */
+/* AI guess (low): Snapshot_CopyAndCacheHandles - copies 12 dwords, resolves four handles
+   AI name (med): Copies twelve dwords, clears entries whose ids are flagged */
 
-void FUN_009bbc20(int *param_1)
+void Snapshot_CopyAndCacheHandles(int *param_1)
 
 {
   char cVar1;
@@ -4265,11 +4340,12 @@ void FUN_009bbc20(int *param_1)
 
 
 
-// 009bbc70  FUN_009bbc70
+// 009bbc70  Audio_AttachPlayingEvent
 
-/* AI guess (low): Audio_AttachPlayingEvent - Vtable calls to attach event instance */
+/* AI guess (low): Audio_AttachPlayingEvent - Vtable calls to attach event instance
+   AI name (med): Attaches playing event instance and sets slot references */
 
-undefined4 FUN_009bbc70(void)
+undefined4 Audio_AttachPlayingEvent(void)
 
 {
   int *piVar1;
@@ -4363,12 +4439,12 @@ void Dtor_ReleaseTwoRefs(void)
 
 
 
-// 009bbe10  FUN_009bbe10
+// 009bbe10  Audio_DispatchSlotCall
 
 /* AI guess (low): Audio_DispatchSlotCall_009bbe10 - selects slot by pointer match and calls helper
-    */
+   AI name (med): Picks matching slot by pointer, calls helper with params */
 
-undefined4 FUN_009bbe10(int *param_1)
+undefined4 Audio_DispatchSlotCall(int *param_1)
 
 {
   undefined4 uVar1;
@@ -4386,19 +4462,20 @@ undefined4 FUN_009bbe10(int *param_1)
     iVar2 = *(int *)(in_ECX + 200);
   }
   if (iVar2 != 0) {
-    uVar1 = FUN_009a5a20(iVar2,param_1[1],param_1[2],param_1[3],param_1[6],param_1[4],param_1[5],
-                         *(undefined4 *)(in_ECX + 0x80),0);
+    uVar1 = Audio_PlayEvent(iVar2,param_1[1],param_1[2],param_1[3],param_1[6],param_1[4],param_1[5],
+                            *(undefined4 *)(in_ECX + 0x80),0);
   }
   return uVar1;
 }
 
 
 
-// 009bbe70  FUN_009bbe70
+// 009bbe70  Audio_RemoveSlotEntryById
 
-/* AI guess (low): Dispatch_ForSlotId - Compares id with two slots, forwards to helper on match */
+/* AI guess (low): Dispatch_ForSlotId - Compares id with two slots, forwards to helper on match
+   AI name (med): Matches slot id, removes matching entry from slot */
 
-undefined4 FUN_009bbe70(int param_1,undefined4 param_2,undefined4 param_3)
+undefined4 Audio_RemoveSlotEntryById(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 uVar1;
@@ -4443,11 +4520,13 @@ undefined4 w_LeaveCriticalSection(void)
 
 
 
-// 009bbf80  FUN_009bbf80
+// 009bbf80  Audio_ForwardCallToSlotById
 
-/* AI guess (low): Obj_SetLimitValue - Sets limit field to 200 */
+/* AI guess (low): Obj_SetLimitValue - Sets limit field to 200
+   AI name (med): Matches slot id, forwards call to slot object */
 
-void FUN_009bbf80(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void Audio_ForwardCallToSlotById
+               (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   int in_ECX;
@@ -4464,11 +4543,12 @@ void FUN_009bbf80(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
 
 
 
-// 009bbfd0  FUN_009bbfd0
+// 009bbfd0  Obj_NotifyTargetIfSet
 
-/* AI guess (low): Obj_NotifyTargetIfSet - Calls virtual notify on target when target and key set */
+/* AI guess (low): Obj_NotifyTargetIfSet - Calls virtual notify on target when target and key set
+   AI name (med): Notifies target virtual when target and key are set */
 
-void FUN_009bbfd0(void)
+void Obj_NotifyTargetIfSet(void)
 
 {
   int in_ECX;
@@ -4512,11 +4592,12 @@ void Vec_RemoveRecordAt(undefined4 *param_1,undefined4 *param_2)
 
 
 
-// 009bc180  FUN_009bc180
+// 009bc180  Obj_UpdateRandomSumAndNotify
 
-/* AI guess (low): Obj_UpdateFlagsLocked - locks section, copies word, sets flag, notifies */
+/* AI guess (low): Obj_UpdateFlagsLocked - locks section, copies word, sets flag, notifies
+   AI name (med): Locks, stores randomized sum, sets flag 4, notifies queue */
 
-undefined4 FUN_009bc180(void)
+undefined4 Obj_UpdateRandomSumAndNotify(void)
 
 {
   undefined2 uVar1;
@@ -4528,8 +4609,8 @@ undefined4 FUN_009bc180(void)
   *(undefined2 *)(in_ECX + 0xcc) = uVar1;
   if (((*(byte *)(in_ECX + 0xad) & 4) == 0) &&
      (*(byte *)(in_ECX + 0xad) = *(byte *)(in_ECX + 0xad) | 4, *(int *)(in_ECX + 0x110) != 0)) {
-    uVar2 = FUN_009b6e30();
-    FUN_0099e9c0(*(undefined4 *)(in_ECX + 0x110),uVar2);
+    uVar2 = Node_FindAncestorSlotWithField();
+    Stream_ReadBlockHeader(*(undefined4 *)(in_ECX + 0x110),uVar2);
   }
   LeaveCriticalSection((LPCRITICAL_SECTION)(in_ECX + 0x118));
   return 1;
@@ -4579,7 +4660,7 @@ undefined4 Class_ReleaseResources(int param_1,char param_2)
       }
       if (*(int *)(in_ECX + 0x108) != 0) {
         if ((*(uint *)(*(int *)(in_ECX + 0x108) + 0x1c) >> 1 & 1) != 0) {
-          puVar2 = (undefined4 *)FUN_009b6e30();
+          puVar2 = (undefined4 *)Node_FindAncestorSlotWithField();
           puVar2[1] = 0;
           *puVar2 = 0;
         }
@@ -4607,12 +4688,13 @@ undefined4 Class_ReleaseResources(int param_1,char param_2)
 
 
 
-// 009bc350  FUN_009bc350
+// 009bc350  Player_ResetVolumeAndStop
 
 /* AI guess (low): Player_ResetVolumeAndStop - Locks, sets flag and volume sentinel, stops
-   sub-players */
+   sub-players
+   AI name (med): Locks, sets flag 2, resets volume sentinels, stops sub-players */
 
-undefined4 FUN_009bc350(char param_1)
+undefined4 Player_ResetVolumeAndStop(char param_1)
 
 {
   int in_ECX;
@@ -4682,7 +4764,7 @@ void Audio_SetParamById(float param_1,undefined4 param_2)
     switch(param_2) {
     case 10:
       Setter_LockedSetField0x2c(param_1);
-      FUN_009bbfd0();
+      Obj_NotifyTargetIfSet();
       LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_0195af58);
       return;
     case 0xb:
@@ -4707,18 +4789,18 @@ void Audio_SetParamById(float param_1,undefined4 param_2)
       return;
     case 0xe:
       Setter_LockedSetField0x1c(param_1);
-      FUN_009bbfd0();
+      Obj_NotifyTargetIfSet();
       LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_0195af58);
       return;
     case 0xf:
       uVar3 = (uint3)(byte)(param_1 < 0.0 | (byte)((ushort)((ushort)NAN(param_1) << 10) >> 8) |
                            (byte)((ushort)((ushort)(param_1 == 0.0) << 0xe) >> 8));
       if (param_1 == 0.0) {
-        FUN_009c6720((uint)uVar3 << 8);
+        Locked_SetByteFieldE((uint)uVar3 << 8);
         LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_0195af58);
         return;
       }
-      FUN_009c6720(CONCAT31(uVar3,1));
+      Locked_SetByteFieldE(CONCAT31(uVar3,1));
       LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_0195af58);
       return;
     case 0x14:
@@ -4741,20 +4823,20 @@ void Audio_SetParamById(float param_1,undefined4 param_2)
       LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_0195af58);
       return;
     case 0x17:
-      FUN_009c6890(param_1);
+      Locked_SetField28(param_1);
       LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_0195af58);
       return;
     case 0x20:
       uVar1 = Math_RoundToInt64();
-      FUN_009c6610(uVar1);
+      Locked_SetField8(uVar1);
       LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_0195af58);
       return;
     case 0x21:
-      FUN_009c6750(param_1);
+      Locked_SetHalfRadDeltaAt10(param_1);
       LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_0195af58);
       return;
     case 0x22:
-      FUN_009c6790(param_1);
+      Locked_SetHalfRadDeltaAt14(param_1);
       LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_0195af58);
       return;
     case 0x23:
@@ -4806,7 +4888,7 @@ void Audio_SetParamById(float param_1,undefined4 param_2)
       else {
         iVar2 = CONCAT31(uVar3,1);
       }
-      FUN_009c6980(iVar2);
+      Locked_SetModeResetDefaults(iVar2);
     default:
       LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_0195af58);
     }
@@ -4816,12 +4898,13 @@ void Audio_SetParamById(float param_1,undefined4 param_2)
 
 
 
-// 009bc850  FUN_009bc850
+// 009bc850  Mix_ComputeVolumeDb
 
 /* AI guess (low): Light_ComputeIntensity - multiplies color factors, adds offsets, writes two
-   floats */
+   floats
+   AI name (med): Multiplies color factors, writes two dB-style volume floats */
 
-void FUN_009bc850(void)
+void Mix_ComputeVolumeDb(void)
 
 {
   float fVar1;
@@ -4855,12 +4938,12 @@ void FUN_009bc850(void)
 
 
 
-// 009bc920  FUN_009bc920
+// 009bc920  Obj_ClearFlagAndNotify
 
 /* AI guess (low): Obj_ClearFlagAndNotify - Clears flag under critical section, then notifies target
-    */
+   AI name (med): Clears flag under lock, then notifies target virtual */
 
-void FUN_009bc920(void)
+void Obj_ClearFlagAndNotify(void)
 
 {
   int in_ECX;
@@ -4890,7 +4973,7 @@ void Obj_LockedResetCurrentEntry(undefined4 param_1)
   EnterCriticalSection((LPCRITICAL_SECTION)(in_ECX + 0x118));
   if (*(int *)(in_ECX + 0x110) != 0) {
     if ((*(uint *)(*(int *)(in_ECX + 0x110) + 0x1c) >> 1 & 1) != 0) {
-      puVar1 = (undefined4 *)FUN_009b6e30();
+      puVar1 = (undefined4 *)Node_FindAncestorSlotWithField();
       puVar1[1] = 0;
       *puVar1 = 0;
     }
@@ -4951,7 +5034,7 @@ void Audio_StartVoice(char param_1,uint param_2,undefined4 param_3,undefined4 pa
     local_c = param_3;
     local_4 = 1;
     local_1c = in_ECX + 1;
-    iVar2 = FUN_009a01f0(&local_1c,1,0);
+    iVar2 = Pool_AcquireEntry(&local_1c,1,0);
     if (param_1 == '\0') {
       in_ECX[0x15] = iVar2;
       *(byte *)(in_ECX + 0x16) =
@@ -4975,7 +5058,7 @@ void Audio_StartVoice(char param_1,uint param_2,undefined4 param_3,undefined4 pa
     if (param_5 == 0) {
       _param_1 = 0;
     }
-    FUN_0099fa00(iVar2,param_2,_param_1,param_3,0);
+    Param_SetValueTyped(iVar2,param_2,_param_1,param_3,0);
   }
   LeaveCriticalSection((LPCRITICAL_SECTION)(in_ECX + 0x46));
   return;
@@ -5003,11 +5086,12 @@ int Obj_GetSumUnderLock(void)
 
 
 
-// 009bcca0  FUN_009bcca0
+// 009bcca0  Playback_UpdateStateAndClamp
 
-/* AI guess (low): Game_UpdateBufferPlayback - locks, updates playback state and clamps values */
+/* AI guess (low): Game_UpdateBufferPlayback - locks, updates playback state and clamps values
+   AI name (med): Locks, updates playback state, clamps values to plus or minus 100 */
 
-undefined4 FUN_009bcca0(uint param_1)
+undefined4 Playback_UpdateStateAndClamp(uint param_1)
 
 {
   float *pfVar1;
@@ -5042,11 +5126,11 @@ undefined4 FUN_009bcca0(uint param_1)
     EnterCriticalSection((LPCRITICAL_SECTION)(in_ECX + 0x118));
     if (*(int *)(in_ECX + 0x110) != 0) {
       param_1 = CONCAT31(param_1._1_3_,*(undefined1 *)(iVar8 + 0x62));
-      FUN_009bf3c0(param_1);
+      Obj_SetByteField21(param_1);
       if ((((char)param_1 != '\0') && ((*(uint *)(*(int *)(in_ECX + 0x110) + 0x1c) >> 1 & 1) != 0))
-         && (cVar5 = FUN_009bf300(), cVar5 != '\0')) {
-        uVar7 = FUN_009b6e30();
-        FUN_0099e9c0(*(undefined4 *)(in_ECX + 0x110),uVar7);
+         && (cVar5 = Flag_IsField4Zero(), cVar5 != '\0')) {
+        uVar7 = Node_FindAncestorSlotWithField();
+        Stream_ReadBlockHeader(*(undefined4 *)(in_ECX + 0x110),uVar7);
       }
     }
     LeaveCriticalSection((LPCRITICAL_SECTION)(in_ECX + 0x118));
@@ -5213,11 +5297,12 @@ LAB_009bce62:
 
 
 
-// 009bd0c0  FUN_009bd0c0
+// 009bd0c0  Obj_DispatchMatchingEntries
 
-/* AI guess (low): Obj_DispatchMatchingEntries - walks two lists, dispatches matching entries */
+/* AI guess (low): Obj_DispatchMatchingEntries - walks two lists, dispatches matching entries
+   AI name (med): Walks two entry lists, dispatches entries matching object id */
 
-undefined4 FUN_009bd0c0(void)
+undefined4 Obj_DispatchMatchingEntries(void)
 
 {
   int iVar1;
@@ -5230,8 +5315,8 @@ undefined4 FUN_009bd0c0(void)
   if ((iVar1 != 0) && (piVar3 = *(int **)(iVar1 + 4), piVar3 != *(int **)(iVar1 + 8))) {
     do {
       if ((*piVar3 == *(int *)(in_ECX + 0xb4)) && (*(int *)(in_ECX + 0xb8) != 0)) {
-        uVar2 = FUN_009a5a20(*(int *)(in_ECX + 0xb8),piVar3[1],piVar3[2],piVar3[3],piVar3[6],
-                             piVar3[4],piVar3[5],*(undefined4 *)(in_ECX + 0x80),0);
+        uVar2 = Audio_PlayEvent(*(int *)(in_ECX + 0xb8),piVar3[1],piVar3[2],piVar3[3],piVar3[6],
+                                piVar3[4],piVar3[5],*(undefined4 *)(in_ECX + 0x80),0);
       }
       piVar3 = piVar3 + 7;
     } while (piVar3 != *(int **)(iVar1 + 8));
@@ -5240,8 +5325,8 @@ undefined4 FUN_009bd0c0(void)
   if ((iVar1 != 0) && (piVar3 = *(int **)(iVar1 + 4), piVar3 != *(int **)(iVar1 + 8))) {
     do {
       if ((*piVar3 == *(int *)(in_ECX + 0xc4)) && (*(int *)(in_ECX + 200) != 0)) {
-        uVar2 = FUN_009a5a20(*(int *)(in_ECX + 200),piVar3[1],piVar3[2],piVar3[3],piVar3[6],
-                             piVar3[4],piVar3[5],*(undefined4 *)(in_ECX + 0x80),0);
+        uVar2 = Audio_PlayEvent(*(int *)(in_ECX + 200),piVar3[1],piVar3[2],piVar3[3],piVar3[6],
+                                piVar3[4],piVar3[5],*(undefined4 *)(in_ECX + 0x80),0);
       }
       piVar3 = piVar3 + 7;
     } while (piVar3 != *(int **)(iVar1 + 8));
@@ -5325,7 +5410,7 @@ void Ctor_CriticalSectionObj_009bd310
   
   in_ECX[1] = &PTR_purecall_00f63090;
   in_ECX[2] = &PTR_purecall_00f64650;
-  *in_ECX = &PTR_FUN_00f6466c;
+  *in_ECX = &PTR_Dtor_DestroyWithCritSectionDelete_00f6466c;
   in_ECX[1] = &PTR_LAB_00f64668;
   in_ECX[2] = &PTR_Class_ReleaseResources_00f64660;
   in_ECX[6] = 0;
@@ -5413,11 +5498,12 @@ void Ctor_CriticalSectionObj_009bd310
 
 
 
-// 009bd4d0  FUN_009bd4d0
+// 009bd4d0  Session_JoinOrAttachPlayer
 
-/* AI guess (low): Session_JoinOrAttach - attaches player to session candidate */
+/* AI guess (low): Session_JoinOrAttach - attaches player to session candidate
+   AI name (med): Attaches player to session candidate, creates registry entry */
 
-int FUN_009bd4d0(int *param_1)
+int Session_JoinOrAttachPlayer(int *param_1)
 
 {
   int *piVar1;
@@ -5427,12 +5513,12 @@ int FUN_009bd4d0(int *param_1)
   int in_ECX;
   
   if ((*(int *)(in_ECX + 0x48) == 0) ||
-     (iVar2 = FUN_009953f0(*(int *)(in_ECX + 0x48),in_ECX + 8), iVar2 == 1)) {
-    iVar2 = FUN_009bbc70();
+     (iVar2 = Table_ProcessKeyedEntry(*(int *)(in_ECX + 0x48),in_ECX + 8), iVar2 == 1)) {
+    iVar2 = Audio_AttachPlayingEvent();
     if (iVar2 != 1) {
       return iVar2;
     }
-    iVar2 = FUN_009bd0c0();
+    iVar2 = Obj_DispatchMatchingEntries();
     if (iVar2 != 1) {
       return iVar2;
     }
@@ -5452,8 +5538,8 @@ int FUN_009bd4d0(int *param_1)
           iVar3 = Registry_AddObject(0);
           *(int *)(in_ECX + 0x110) = iVar3;
           if (iVar3 != 0) {
-            uVar4 = FUN_009b6e30();
-            FUN_009c6a70(*(undefined4 *)(in_ECX + 0x110),uVar4);
+            uVar4 = Node_FindAncestorSlotWithField();
+            Audio_ForwardParamsToSound(*(undefined4 *)(in_ECX + 0x110),uVar4);
             *(int *)(in_ECX + 0x114) = iVar2;
           }
         }
@@ -5462,12 +5548,12 @@ int FUN_009bd4d0(int *param_1)
     }
     iVar2 = 1;
     if (*(int *)(in_ECX + 0x110) != 0) {
-      FUN_009bf3a0(*(undefined4 *)(*(int *)(in_ECX + 0x60) + 0xc));
-      FUN_009bf3b0(*(undefined4 *)(in_ECX + 0x48));
+      Obj_SetField64(*(undefined4 *)(*(int *)(in_ECX + 0x60) + 0xc));
+      Obj_SetField68(*(undefined4 *)(in_ECX + 0x48));
       FUN_0099f280(*(undefined4 *)(in_ECX + 0x110),in_ECX);
     }
   }
-  uVar4 = FUN_009aa1e0(in_ECX + 0xdc,in_ECX + 0xe0);
+  uVar4 = Audio_TryEachHandler(in_ECX + 0xdc,in_ECX + 0xe0);
   *(undefined4 *)(in_ECX + 0xd8) = uVar4;
   return iVar2;
 }
@@ -5510,11 +5596,12 @@ undefined4 Class_ApplyStateTransition(int *param_1,char param_2)
 
 
 
-// 009bd6f0  FUN_009bd6f0
+// 009bd6f0  Player_TryStartSequence
 
-/* AI guess (low): Player_TryStartSequence - Locks, sets flag, starts or queues sequence */
+/* AI guess (low): Player_TryStartSequence - Locks, sets flag, starts or queues sequence
+   AI name (med): Locks, sets flag 1, starts voice or queues sequence */
 
-undefined4 FUN_009bd6f0(int *param_1)
+undefined4 Player_TryStartSequence(int *param_1)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -5540,7 +5627,7 @@ undefined4 FUN_009bd6f0(int *param_1)
         LeaveCriticalSection(lpCriticalSection);
         return 1;
       }
-      FUN_0099fa00(*(int *)(in_ECX + 0x50),0x2000000,0xc2c0999a,0,0);
+      Param_SetValueTyped(*(int *)(in_ECX + 0x50),0x2000000,0xc2c0999a,0,0);
       LeaveCriticalSection(lpCriticalSection);
       return 1;
     }
@@ -5552,11 +5639,12 @@ undefined4 FUN_009bd6f0(int *param_1)
 
 
 
-// 009bd7f0  FUN_009bd7f0
+// 009bd7f0  Player_StartVoiceSynchronized
 
-/* AI guess (low): Obj_ProcessSynchronized - Processes object under critical section */
+/* AI guess (low): Obj_ProcessSynchronized - Processes object under critical section
+   AI name (med): Locks, increments counter, starts voice or runs virtual */
 
-undefined4 FUN_009bd7f0(int *param_1)
+undefined4 Player_StartVoiceSynchronized(int *param_1)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -5581,18 +5669,19 @@ undefined4 FUN_009bd7f0(int *param_1)
     LeaveCriticalSection(lpCriticalSection);
     return uVar1;
   }
-  FUN_0099fa00(in_ECX[0x15],0x4000000,0xc2c0999a,0,0);
+  Param_SetValueTyped(in_ECX[0x15],0x4000000,0xc2c0999a,0,0);
   LeaveCriticalSection(lpCriticalSection);
   return 1;
 }
 
 
 
-// 009bd8c0  FUN_009bd8c0
+// 009bd8c0  Player_StopVoiceSynchronized
 
-/* AI guess (low): Obj_ProcessSynchronizedB - Processes object under critical section */
+/* AI guess (low): Obj_ProcessSynchronizedB - Processes object under critical section
+   AI name (med): Decrements counter, stops voice or resets volume */
 
-undefined4 FUN_009bd8c0(int *param_1,char param_2)
+undefined4 Player_StopVoiceSynchronized(int *param_1,char param_2)
 
 {
   int *in_ECX;
@@ -5609,10 +5698,10 @@ undefined4 FUN_009bd8c0(int *param_1,char param_2)
   }
   if (in_ECX[0x15] == 0) {
     *(undefined1 *)((int)in_ECX + 0xaf) = 0xff;
-    FUN_009bc850();
+    Mix_ComputeVolumeDb();
     return 1;
   }
-  FUN_0099fa00(in_ECX[0x15],0x8000000,0,0,0);
+  Param_SetValueTyped(in_ECX[0x15],0x8000000,0,0,0);
   return 1;
 }
 
@@ -5633,7 +5722,7 @@ void Audio_ApplyParamUpdate(undefined4 *param_1)
   switch(*param_1) {
   case 0:
     *(float *)(in_ECX + 0x68) = (float)param_1[4] + *(float *)(in_ECX + 0x68);
-    FUN_009bc850();
+    Mix_ComputeVolumeDb();
     LeaveCriticalSection(lpCriticalSection);
     return;
   case 1:
@@ -5645,7 +5734,7 @@ void Audio_ApplyParamUpdate(undefined4 *param_1)
     break;
   case 3:
     *(float *)(in_ECX + 0x70) = (float)param_1[4] + *(float *)(in_ECX + 0x70);
-    FUN_009bc850();
+    Mix_ComputeVolumeDb();
     LeaveCriticalSection(lpCriticalSection);
     return;
   }
@@ -5688,11 +5777,12 @@ void Vec_CompactFlaggedItems(void)
 
 
 
-// 009bda70  FUN_009bda70
+// 009bda70  Obj_UpdateStateAndCopy
 
-/* AI guess (low): Obj_UpdateStateAndCopy - runs compact, virtual update, copies state fields */
+/* AI guess (low): Obj_UpdateStateAndCopy - runs compact, virtual update, copies state fields
+   AI name (med): Compacts list, runs virtual update, copies state fields */
 
-undefined4 FUN_009bda70(undefined4 *param_1)
+undefined4 Obj_UpdateStateAndCopy(undefined4 *param_1)
 
 {
   undefined4 uVar1;
@@ -5707,7 +5797,7 @@ undefined4 FUN_009bda70(undefined4 *param_1)
   *(undefined4 *)(in_ECX + 0x7c) = param_1[3];
   *(undefined4 *)(in_ECX + 0x70) = param_1[1];
   *(undefined4 *)(in_ECX + 0x68) = *param_1;
-  FUN_009bc850();
+  Mix_ComputeVolumeDb();
   *(byte *)(in_ECX + 0xac) = *(byte *)(in_ECX + 0xac) | 1;
   return uVar1;
 }
@@ -5734,7 +5824,7 @@ undefined4 Obj_CopySnapshotLocked(undefined4 *param_1)
     param_1[2] = 0;
     param_1[3] = 0;
     param_1[0x1a] = 1;
-    uVar3 = FUN_009bda70(param_1);
+    uVar3 = Obj_UpdateStateAndCopy(param_1);
   }
   param_1[3] = *(float *)(in_ECX + 0x7c) + *(float *)(in_ECX + 0x30);
   param_1[2] = *(int *)(in_ECX + 0x78) + *(int *)(in_ECX + 0x2c);
@@ -5746,7 +5836,7 @@ undefined4 Obj_CopySnapshotLocked(undefined4 *param_1)
     return uVar3;
   }
   if ((*(byte *)(in_ECX + 0xac) & 2) == 0) {
-    FUN_009bcca0(param_1);
+    Playback_UpdateStateAndClamp(param_1);
   }
   EnterCriticalSection((LPCRITICAL_SECTION)&DAT_0195af58);
   iVar1 = *(int *)(in_ECX + 0x34);
@@ -5829,7 +5919,7 @@ float10 Timer_GetCachedValue(void)
     local_6c = 0;
     local_64 = 0;
     local_60 = 0;
-    FUN_009bda70(&local_6c);
+    Obj_UpdateStateAndCopy(&local_6c);
   }
   fVar1 = *(float *)(in_ECX + 0x6c);
   LeaveCriticalSection((LPCRITICAL_SECTION)(in_ECX + 0x130));
@@ -5861,7 +5951,7 @@ int Class_GetTotalLength(void)
     local_6c = 0;
     local_64 = 0;
     local_60 = 0;
-    FUN_009bda70(&local_6c);
+    Obj_UpdateStateAndCopy(&local_6c);
   }
   iVar1 = *(int *)(in_ECX + 0x78);
   iVar2 = *(int *)(in_ECX + 0x2c);
@@ -5871,11 +5961,12 @@ int Class_GetTotalLength(void)
 
 
 
-// 009bdd90  FUN_009bdd90
+// 009bdd90  Player_SetFlag8AndStart
 
-/* AI guess (low): Obj_SetFlagAndSubmit - Sets flag 8 and calls submit helper */
+/* AI guess (low): Obj_SetFlagAndSubmit - Sets flag 8 and calls submit helper
+   AI name (med): Sets flag 8, starts sequence with mode 4 */
 
-void FUN_009bdd90(void)
+void Player_SetFlag8AndStart(void)
 
 {
   int in_ECX;
@@ -5885,7 +5976,7 @@ void FUN_009bdd90(void)
   *(byte *)(in_ECX + 0xad) = *(byte *)(in_ECX + 0xad) | 8;
   local_8 = 0;
   local_4 = 4;
-  FUN_009bd6f0(&local_8);
+  Player_TryStartSequence(&local_8);
   return;
 }
 
@@ -5929,11 +6020,12 @@ undefined4 List_RemoveNode(int param_1)
 
 
 
-// 009bde20  FUN_009bde20
+// 009bde20  Obj_DestroyWithCritSection
 
-/* AI guess (low): Obj_DestroyWithCritSection - Critical section teardown of sub-objects */
+/* AI guess (low): Obj_DestroyWithCritSection - Critical section teardown of sub-objects
+   AI name (med): Locked teardown: releases lists, children, events, refs */
 
-void FUN_009bde20(void)
+void Obj_DestroyWithCritSection(void)
 
 {
   void *pvVar1;
@@ -5946,7 +6038,7 @@ void FUN_009bde20(void)
   undefined4 uStack_20;
   undefined4 uStack_1c;
   
-  *in_ECX = &PTR_FUN_00f6466c;
+  *in_ECX = &PTR_Dtor_DestroyWithCritSectionDelete_00f6466c;
   in_ECX[1] = &PTR_LAB_00f64668;
   in_ECX[2] = &PTR_Class_ReleaseResources_00f64660;
   EnterCriticalSection((LPCRITICAL_SECTION)(in_ECX + 0x46));
@@ -5965,7 +6057,7 @@ void FUN_009bde20(void)
   Class_ReleaseChildren();
   if (in_ECX[0x44] != 0) {
     if ((*(uint *)(in_ECX[0x44] + 0x1c) >> 1 & 1) != 0) {
-      puVar2 = (undefined4 *)FUN_009b6e30();
+      puVar2 = (undefined4 *)Node_FindAncestorSlotWithField();
       puVar2[1] = 0;
       *puVar2 = 0;
     }
@@ -6059,11 +6151,12 @@ void FUN_009bde20(void)
 
 
 
-// 009be130  FUN_009be130
+// 009be130  Queue_ReinsertLocked
 
-/* AI guess (low): Queue_ReinsertLocked - Under lock reinserts or removes entry by flag */
+/* AI guess (low): Queue_ReinsertLocked - Under lock reinserts or removes entry by flag
+   AI name (med): Under lock, reinserts or erases queued entry by flag */
 
-void FUN_009be130(undefined4 param_1,undefined4 *param_2,char param_3)
+void Queue_ReinsertLocked(undefined4 param_1,undefined4 *param_2,char param_3)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -6090,23 +6183,24 @@ void FUN_009be130(undefined4 param_1,undefined4 *param_2,char param_3)
     Vec_EraseAt0xc(*puVar1,puVar1[1]);
   }
   else {
-    FUN_009b5180(*puVar1,puVar1[1],param_1);
+    Table_SetOrPushFlagEntry(*puVar1,puVar1[1],param_1);
   }
-  FUN_009bc850();
+  Mix_ComputeVolumeDb();
   LeaveCriticalSection(lpCriticalSection);
   return;
 }
 
 
 
-// 009be270  FUN_009be270
+// 009be270  Dtor_DestroyWithCritSectionDelete
 
-/* AI guess (low): Class_DestroyAndFree - Calls destroy helper then FUN_009c7610 */
+/* AI guess (low): Class_DestroyAndFree - Calls destroy helper then FUN_009c7610
+   AI name (med): Runs locked destroy helper, optional delete by flag */
 
-void FUN_009be270(byte param_1)
+void Dtor_DestroyWithCritSectionDelete(byte param_1)
 
 {
-  FUN_009bde20();
+  Obj_DestroyWithCritSection();
   if ((param_1 & 1) != 0) {
     Stub_NoOp();
   }
@@ -6115,18 +6209,19 @@ void FUN_009be270(byte param_1)
 
 
 
-// 009be2d0  FUN_009be2d0
+// 009be2d0  Obj_ProcessPendingStates
 
-/* AI guess (low): Obj_ProcessPendingStates - updates two pending state handles by result */
+/* AI guess (low): Obj_ProcessPendingStates - updates two pending state handles by result
+   AI name (med): Processes two pending state handles by helper result */
 
-int FUN_009be2d0(undefined4 param_1)
+int Obj_ProcessPendingStates(undefined4 param_1)
 
 {
   char cVar1;
   int iVar2;
   int *in_ECX;
   
-  iVar2 = FUN_009bd4d0(param_1);
+  iVar2 = Session_JoinOrAttachPlayer(param_1);
   if (iVar2 != 1) {
     return iVar2;
   }
@@ -6276,22 +6371,24 @@ void CSGuard_SetStateLocked(int param_1)
 
 
 
-// 009be500  FUN_009be500
+// 009be500  Ctor_CriticalSectionObjFromParams
 
-/* AI guess (low): Unk_InterlockedCall_009be500 - Interlocked increment and helper calls */
+/* AI guess (low): Unk_InterlockedCall_009be500 - Interlocked increment and helper calls
+   AI name (med): Constructs critical-section object, copies params, sets vtables */
 
-void FUN_009be500(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 *param_4,
-                 undefined4 param_5,undefined4 param_6,byte param_7,undefined4 param_8,
-                 undefined4 param_9)
+void Ctor_CriticalSectionObjFromParams
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 *param_4,
+               undefined4 param_5,undefined4 param_6,byte param_7,undefined4 param_8,
+               undefined4 param_9)
 
 {
   int iVar1;
   undefined4 *in_ECX;
   
   Ctor_CriticalSectionObj_009bd310(param_1,param_2,param_3,param_5,param_6,param_8,param_9);
-  *in_ECX = &PTR_FUN_00f646a4;
+  *in_ECX = &PTR_Dtor_VoiceCreateAndStartDelete_00f646a4;
   in_ECX[1] = &PTR_LAB_00f646a0;
-  in_ECX[2] = &PTR_FUN_00f64698;
+  in_ECX[2] = &PTR_Sound_ResetAndReleaseLocked_00f64698;
   iVar1 = param_4[4];
   in_ECX[0x52] = iVar1;
   if (iVar1 != 0) {
@@ -6416,11 +6513,12 @@ LAB_009be775:
 
 
 
-// 009be810  FUN_009be810
+// 009be810  Voice_CreateInstanceLocked
 
-/* AI guess (low): Unk_Locked_009be810 - Many helpers under critical section */
+/* AI guess (low): Unk_Locked_009be810 - Many helpers under critical section
+   AI name (med): Under lock, creates instance type 0x5011 with copied payload */
 
-void FUN_009be810(int param_1)
+void Voice_CreateInstanceLocked(int param_1)
 
 {
   int *piVar1;
@@ -6443,7 +6541,7 @@ void FUN_009be810(int param_1)
   else if (iVar2 != 4) goto LAB_009be857;
   if (*(int *)(in_ECX + 0x194) != 0) {
     piVar1 = (int *)(in_ECX + 0x148);
-    piVar3 = (int *)FUN_009a8d50(0x5011,0,piVar1);
+    piVar3 = (int *)Obj_CreateAndInitAux(0x5011,0,piVar1);
     if (piVar3 == (int *)0x0) {
       if (*piVar1 != 0) {
         if (*piVar1 != 0) {
@@ -6510,11 +6608,12 @@ LAB_009be857:
 
 
 
-// 009bea50  FUN_009bea50
+// 009bea50  Voice_CreateChildLocked
 
-/* AI guess (low): Obj_CreateLockedChild - under lock, creates child object and links it */
+/* AI guess (low): Obj_CreateLockedChild - under lock, creates child object and links it
+   AI name (med): Under lock, creates child instance in mode 3 and links it */
 
-void FUN_009bea50(void)
+void Voice_CreateChildLocked(void)
 
 {
   int *piVar1;
@@ -6533,7 +6632,7 @@ void FUN_009bea50(void)
     return;
   }
   piVar1 = (int *)(in_ECX + 0x148);
-  piVar2 = (int *)FUN_009a8d50(0x5011,0,piVar1);
+  piVar2 = (int *)Obj_CreateAndInitAux(0x5011,0,piVar1);
   if (piVar2 == (int *)0x0) {
     if (*piVar1 != 0) {
       if (*piVar1 != 0) {
@@ -6579,11 +6678,12 @@ void FUN_009bea50(void)
 
 
 
-// 009bec10  FUN_009bec10
+// 009bec10  Sound_ResetAndReleaseLocked
 
-/* AI guess (low): Sound_ResetAndSetupLocked - Locks, resets state and runs setup routine */
+/* AI guess (low): Sound_ResetAndSetupLocked - Locks, resets state and runs setup routine
+   AI name (med): Locks, resets state, releases resource, runs release helper */
 
-undefined4 FUN_009bec10(undefined4 param_1,undefined4 param_2)
+undefined4 Sound_ResetAndReleaseLocked(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 uVar1;
@@ -6605,11 +6705,12 @@ undefined4 FUN_009bec10(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009bec80  FUN_009bec80
+// 009bec80  Voice_CreateAndStartFromHash
 
-/* AI guess (low): Voice_CreateAndStart - sets vtables, creates instance type 0x5011, starts it */
+/* AI guess (low): Voice_CreateAndStart - sets vtables, creates instance type 0x5011, starts it
+   AI name (med): Sets vtables, locks, looks up hash, creates and starts instance */
 
-void FUN_009bec80(void)
+void Voice_CreateAndStartFromHash(void)
 
 {
   int *piVar1;
@@ -6621,9 +6722,9 @@ void FUN_009bec80(void)
   undefined4 *in_ECX;
   int *unaff_EBX;
   
-  *in_ECX = &PTR_FUN_00f646a4;
+  *in_ECX = &PTR_Dtor_VoiceCreateAndStartDelete_00f646a4;
   in_ECX[1] = &PTR_LAB_00f646a0;
-  in_ECX[2] = &PTR_FUN_00f64698;
+  in_ECX[2] = &PTR_Sound_ResetAndReleaseLocked_00f64698;
   w_EnterCriticalSection();
   Obj_SetFlag10AndNotify();
   Queue_DrainPending(0);
@@ -6634,7 +6735,7 @@ void FUN_009bec80(void)
     piVar2 = (int *)HashTable_FindAndRef(in_ECX[0x65]);
     piVar1 = in_ECX + 0x52;
     if (piVar2 != (int *)0x0) {
-      piVar3 = (int *)FUN_009a8d50(0x5011,0,piVar1);
+      piVar3 = (int *)Obj_CreateAndInitAux(0x5011,0,piVar1);
       if (piVar3 == (int *)0x0) {
         if (*piVar1 != 0) {
           if (*piVar1 != 0) {
@@ -6713,7 +6814,7 @@ LAB_009beefb:
     RefObj_Release();
     in_ECX[0x52] = 0;
   }
-  FUN_009bde20();
+  Obj_DestroyWithCritSection();
   return;
 }
 
@@ -6743,7 +6844,7 @@ undefined4 Queue_PushStateEvent(undefined4 param_1,undefined1 param_2,undefined4
     }
     *(undefined4 *)(in_ECX + 0x140) = 0;
   }
-  iVar1 = FUN_009a99e0();
+  iVar1 = Factory_Create0x14();
   if (*(int *)(in_ECX + 0x140) != 0) {
     RefObj_Release();
   }
@@ -6772,14 +6873,15 @@ undefined4 Queue_PushStateEvent(undefined4 param_1,undefined1 param_2,undefined4
 
 
 
-// 009bf220  FUN_009bf220
+// 009bf220  Dtor_VoiceCreateAndStartDelete
 
-/* AI guess (low): Class_DestroyAndFreeB - Calls destroy helper then FUN_009c7610 */
+/* AI guess (low): Class_DestroyAndFreeB - Calls destroy helper then FUN_009c7610
+   AI name (med): Runs voice create-and-start teardown, optional delete by flag */
 
-void FUN_009bf220(byte param_1)
+void Dtor_VoiceCreateAndStartDelete(byte param_1)
 
 {
-  FUN_009bec80();
+  Voice_CreateAndStartFromHash();
   if ((param_1 & 1) != 0) {
     Stub_NoOp();
   }
@@ -6788,11 +6890,12 @@ void FUN_009bf220(byte param_1)
 
 
 
-// 009bf290  FUN_009bf290
+// 009bf290  Sound_SetStateTwoAndValue
 
-/* AI guess (low): Sound_SetStateAndValue - Stores value and sets state to two */
+/* AI guess (low): Sound_SetStateAndValue - Stores value and sets state to two
+   AI name (med): Stores value at +0x48 and sets state to 2 */
 
-void FUN_009bf290(undefined4 param_1)
+void Sound_SetStateTwoAndValue(undefined4 param_1)
 
 {
   int in_ECX;
@@ -6804,11 +6907,12 @@ void FUN_009bf290(undefined4 param_1)
 
 
 
-// 009bf2b0  FUN_009bf2b0
+// 009bf2b0  Timer_SetOffsetAndDerivedRate
 
-/* AI guess (low): Timer_SetOffsetAndFlag - Stores offset, computes derived float */
+/* AI guess (low): Timer_SetOffsetAndFlag - Stores offset, computes derived float
+   AI name (med): Stores offset, updates counters, computes derived rate float */
 
-void FUN_009bf2b0(int param_1)
+void Timer_SetOffsetAndDerivedRate(int param_1)
 
 {
   float fVar1;
@@ -6830,11 +6934,12 @@ void FUN_009bf2b0(int param_1)
 
 
 
-// 009bf300  FUN_009bf300
+// 009bf300  Flag_IsField4Zero
 
-/* AI guess (low): Unk_IsZeroField4 - true when field at offset 4 is zero */
+/* AI guess (low): Unk_IsZeroField4 - true when field at offset 4 is zero
+   AI name (med): Returns true when field at +4 is zero */
 
-bool FUN_009bf300(void)
+bool Flag_IsField4Zero(void)
 
 {
   int in_ECX;
@@ -6868,11 +6973,12 @@ void Buffer_ZeroFill(void)
 
 
 
-// 009bf3a0  FUN_009bf3a0
+// 009bf3a0  Obj_SetField64
 
-/* AI guess (low): Unk_SetField0x64 - stores argument at offset 0x64 */
+/* AI guess (low): Unk_SetField0x64 - stores argument at offset 0x64
+   AI name (med): Stores argument into field at +0x64 */
 
-void FUN_009bf3a0(undefined4 param_1)
+void Obj_SetField64(undefined4 param_1)
 
 {
   int in_ECX;
@@ -6883,11 +6989,12 @@ void FUN_009bf3a0(undefined4 param_1)
 
 
 
-// 009bf3b0  FUN_009bf3b0
+// 009bf3b0  Obj_SetField68
 
-/* AI guess (low): Unk_SetField0x68 - Stores parameter at +0x68 */
+/* AI guess (low): Unk_SetField0x68 - Stores parameter at +0x68
+   AI name (med): Stores argument into field at +0x68 */
 
-void FUN_009bf3b0(undefined4 param_1)
+void Obj_SetField68(undefined4 param_1)
 
 {
   int in_ECX;
@@ -6898,11 +7005,12 @@ void FUN_009bf3b0(undefined4 param_1)
 
 
 
-// 009bf3c0  FUN_009bf3c0
+// 009bf3c0  Obj_SetByteField21
 
-/* AI guess (low): Unk_SetByteField0x21 - Stores argument byte at offset 0x21 */
+/* AI guess (low): Unk_SetByteField0x21 - Stores argument byte at offset 0x21
+   AI name (med): Stores byte argument into field at +0x21 */
 
-void FUN_009bf3c0(undefined1 param_1)
+void Obj_SetByteField21(undefined1 param_1)
 
 {
   int in_ECX;
@@ -7192,11 +7300,12 @@ Buffer_InitFromPool(int param_1,ulong param_2,uint param_3,undefined1 param_4,un
 
 
 
-// 009bf7b0  FUN_009bf7b0
+// 009bf7b0  Stream_AdvanceCursorWrap
 
-/* AI guess (low): Stream_AdvanceCursor - cyclic cursor advance with flag-dependent wrap */
+/* AI guess (low): Stream_AdvanceCursor - cyclic cursor advance with flag-dependent wrap
+   AI name (med): Cyclic cursor advance with flag-dependent wrap or random pick */
 
-undefined4 FUN_009bf7b0(void)
+undefined4 Stream_AdvanceCursorWrap(void)
 
 {
   uint uVar1;
@@ -7235,11 +7344,12 @@ undefined4 FUN_009bf7b0(void)
 
 
 
-// 009bf830  FUN_009bf830
+// 009bf830  Cursor_AdvanceEntryCopy
 
-/* AI guess (low): Cursor_AdvanceEntry - Advances index and copies 0x10-byte entry */
+/* AI guess (low): Cursor_AdvanceEntry - Advances index and copies 0x10-byte entry
+   AI name (med): Advances index, copies 0x10-byte entry, derives timing values */
 
-void FUN_009bf830(void)
+void Cursor_AdvanceEntryCopy(void)
 
 {
   float fVar1;
@@ -7268,7 +7378,7 @@ void FUN_009bf830(void)
   }
   bVar5 = false;
   if (piVar3[1] <= (int)(uint)*(ushort *)(in_ECX + 0x18)) {
-    iVar7 = FUN_009bf7b0();
+    iVar7 = Stream_AdvanceCursorWrap();
     if (iVar7 != 1) {
       *(undefined4 *)(in_ECX + 4) = 0;
       return;
@@ -7302,11 +7412,12 @@ void FUN_009bf830(void)
 
 
 
-// 009bf940  FUN_009bf940
+// 009bf940  Cursor_EvaluateAndSetTriple
 
-/* AI guess (low): Unk_CallsPair_009bf940 - Calls two helpers, no strings */
+/* AI guess (low): Unk_CallsPair_009bf940 - Calls two helpers, no strings
+   AI name (med): Interpolates three values per item, sets config triples */
 
-void FUN_009bf940(uint param_1)
+void Cursor_EvaluateAndSetTriple(uint param_1)
 
 {
   float fVar1;
@@ -7346,18 +7457,19 @@ void FUN_009bf940(uint param_1)
     } while (iVar8 != *(int *)(in_ECX + 0x2c));
   }
   if (*(uint *)(in_ECX + 0x38) <= param_1) {
-    FUN_009bf830();
+    Cursor_AdvanceEntryCopy();
   }
   return;
 }
 
 
 
-// 009bfa20  FUN_009bfa20
+// 009bfa20  Obj_InitBaseVtblZero
 
-/* AI guess (low): Class_InitBase - sets vtable and zeroes base fields */
+/* AI guess (low): Class_InitBase - sets vtable and zeroes base fields
+   AI name (med): Sets base vtable and zeroes base fields */
 
-void FUN_009bfa20(void)
+void Obj_InitBaseVtblZero(void)
 
 {
   undefined4 *in_ECX;
@@ -7418,7 +7530,7 @@ undefined1 Anim_UpdateFraction(float param_1)
   uVar3 = 1;
   local_4 = 1;
   if ((*(byte *)(in_ECX + 0x38) & 1) != 0) {
-    fVar5 = (float10)FUN_009a6820(*(undefined4 *)(in_ECX + 0xc));
+    fVar5 = (float10)Math_ClampNaN(*(undefined4 *)(in_ECX + 0xc));
   }
 LAB_009bfb0a:
   *(float *)(in_ECX + 0x10) = (float)fVar5;
@@ -7453,11 +7565,12 @@ LAB_009bfb0a:
 
 
 
-// 009bfbf0  FUN_009bfbf0
+// 009bfbf0  Obj_ResetFieldsDefault
 
-/* AI guess (low): Obj_ResetFieldsDefault - resets several fields to default values */
+/* AI guess (low): Obj_ResetFieldsDefault - resets several fields to default values
+   AI name (med): Resets several state fields to default values */
 
-void FUN_009bfbf0(void)
+void Obj_ResetFieldsDefault(void)
 
 {
   int in_ECX;
@@ -7623,7 +7736,7 @@ undefined4 Obj_ReleaseAndReset(undefined4 param_1)
   
   uVar1 = 1;
   if (*(int *)(in_ECX + 4) != 0) {
-    uVar1 = FUN_009b81e0(param_1);
+    uVar1 = Vec_RemoveValueAndNotify(param_1);
     *(undefined4 *)(in_ECX + 4) = 0;
   }
   return uVar1;
@@ -7655,11 +7768,12 @@ undefined4 AkArray_AllocEntries0x18(int param_1)
 
 
 
-// 009c0060  FUN_009c0060
+// 009c0060  Entries_ForEachVf40Active
 
-/* AI guess (low): Vec_CallEntryUpdate - iterates entries calling vtable slot 0x40 */
+/* AI guess (low): Vec_CallEntryUpdate - iterates entries calling vtable slot 0x40
+   AI name (med): Calls virtual 0x40 on active entries */
 
-void FUN_009c0060(void)
+void Entries_ForEachVf40Active(void)
 
 {
   int *piVar1;
@@ -7681,11 +7795,12 @@ void FUN_009c0060(void)
 
 
 
-// 009c00c0  FUN_009c00c0
+// 009c00c0  Entries_ForEachVf30Active
 
-/* AI guess (low): Entries_NotifyAll - Iterates 0x18-byte entries calling virtual 0x30 */
+/* AI guess (low): Entries_NotifyAll - Iterates 0x18-byte entries calling virtual 0x30
+   AI name (med): Calls virtual 0x30 with argument on active entries */
 
-void FUN_009c00c0(undefined4 param_1)
+void Entries_ForEachVf30Active(undefined4 param_1)
 
 {
   int *piVar1;
@@ -7707,11 +7822,12 @@ void FUN_009c00c0(undefined4 param_1)
 
 
 
-// 009c0100  FUN_009c0100
+// 009c0100  Table_FindActiveEntry
 
-/* AI guess (low): Table_FindActiveNode - scans table for node with nonzero flag */
+/* AI guess (low): Table_FindActiveNode - scans table for node with nonzero flag
+   AI name (med): Scans entry table for node with nonzero flag */
 
-uint FUN_009c0100(void)
+uint Table_FindActiveEntry(void)
 
 {
   uint uVar1;
@@ -7772,7 +7888,7 @@ undefined4 Stream_ParseRecords(int *param_1,int *param_2)
       *param_2 = *param_2 + -4;
       iVar6 = *piVar7;
       *(uint *)(in_ECX + 0x1c) = *(uint *)(in_ECX + 0x1c) | 1 << ((byte)uVar3 & 0x1f);
-      FUN_009a5a20(in_ECX,uVar2,uVar3,uVar4,uVar5,iVar6,iVar1,0,3);
+      Audio_PlayEvent(in_ECX,uVar2,uVar3,uVar4,uVar5,iVar6,iVar1,0,3);
       *piVar7 = *piVar7 + iVar1 * 0xc;
       param_1 = (int *)((int)param_1 + -1);
       *param_2 = *param_2 + iVar1 * -0xc;
@@ -7783,11 +7899,12 @@ undefined4 Stream_ParseRecords(int *param_1,int *param_2)
 
 
 
-// 009c0220  FUN_009c0220
+// 009c0220  Obj_SetBoundAndRefresh
 
-/* AI guess (low): Obj_SetBoundAndRefresh - Replaces bound value and refreshes via helpers */
+/* AI guess (low): Obj_SetBoundAndRefresh - Replaces bound value and refreshes via helpers
+   AI name (med): Replaces bound value, releases old, refreshes entries */
 
-int FUN_009c0220(int param_1)
+int Obj_SetBoundAndRefresh(int param_1)
 
 {
   int iVar1;
@@ -7807,18 +7924,19 @@ int FUN_009c0220(int param_1)
         *(undefined4 *)(in_ECX + 0x24) = 0;
       }
     }
-    FUN_009c0060();
+    Entries_ForEachVf40Active();
   }
   return iVar2;
 }
 
 
 
-// 009c02a0  FUN_009c02a0
+// 009c02a0  Entries_ForEachVf34Evaluated
 
-/* AI guess (low): List_NotifyEntries - Iterates entries calling virtual slot 0x34 */
+/* AI guess (low): List_NotifyEntries - Iterates entries calling virtual slot 0x34
+   AI name (med): Evaluates curve, calls virtual 0x34 on active entries */
 
-void FUN_009c02a0(int param_1,undefined4 param_2)
+void Entries_ForEachVf34Evaluated(int param_1,undefined4 param_2)
 
 {
   int *piVar1;
@@ -7867,7 +7985,7 @@ undefined4 Buffer_ResetAndFree2(undefined4 param_1)
   
   uVar1 = 1;
   if (in_ECX[1] != 0) {
-    uVar1 = FUN_009b81e0(param_1);
+    uVar1 = Vec_RemoveValueAndNotify(param_1);
     in_ECX[1] = 0;
   }
   in_ECX[1] = 0;
@@ -7958,11 +8076,12 @@ undefined4 Vec_GrowElems24(int param_1)
 
 
 
-// 009c0660  FUN_009c0660
+// 009c0660  Entries_NotifyType0Args
 
-/* AI guess (low): Wrap_009c00c0 - builds local triple and forwards */
+/* AI guess (low): Wrap_009c00c0 - builds local triple and forwards
+   AI name (med): Builds three-argument record type 0, notifies entries */
 
-void FUN_009c0660(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Entries_NotifyType0Args(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 local_14;
@@ -7976,17 +8095,18 @@ void FUN_009c0660(undefined4 param_1,undefined4 param_2,undefined4 param_3)
   local_4 = param_1;
   local_10 = param_2;
   local_8 = param_3;
-  FUN_009c00c0(&local_14);
+  Entries_ForEachVf30Active(&local_14);
   return;
 }
 
 
 
-// 009c06a0  FUN_009c06a0
+// 009c06a0  Entries_NotifyType1Args
 
-/* AI guess (low): Obj_ForwardTriple - Forwards three-argument call */
+/* AI guess (low): Obj_ForwardTriple - Forwards three-argument call
+   AI name (med): Builds three-argument record type 1, notifies entries */
 
-void FUN_009c06a0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Entries_NotifyType1Args(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 local_14;
@@ -8000,17 +8120,18 @@ void FUN_009c06a0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
   local_14 = 1;
   local_c = 0;
   local_8 = param_3;
-  FUN_009c00c0(&local_14);
+  Entries_ForEachVf30Active(&local_14);
   return;
 }
 
 
 
-// 009c06e0  FUN_009c06e0
+// 009c06e0  Entries_NotifyType2Args
 
-/* AI guess (low): Wrap_Forward_9c00c0 - Forwards to FUN_009c00c0 */
+/* AI guess (low): Wrap_Forward_9c00c0 - Forwards to FUN_009c00c0
+   AI name (med): Builds three-argument record type 2, notifies entries */
 
-void FUN_009c06e0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Entries_NotifyType2Args(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 local_14;
@@ -8024,18 +8145,18 @@ void FUN_009c06e0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
   local_14 = 2;
   local_c = 0;
   local_8 = param_3;
-  FUN_009c00c0(&local_14);
+  Entries_ForEachVf30Active(&local_14);
   return;
 }
 
 
 
-// 009c0720  FUN_009c0720
+// 009c0720  Entries_NotifyType3Args
 
 /* AI guess (low): Audio_QueueCommandWithArgs - Builds three-argument command record and queues it
-    */
+   AI name (med): Builds three-argument record type 3, notifies entries */
 
-void FUN_009c0720(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Entries_NotifyType3Args(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 local_14;
@@ -8049,7 +8170,7 @@ void FUN_009c0720(undefined4 param_1,undefined4 param_2,undefined4 param_3)
   local_14 = 3;
   local_c = 0;
   local_8 = param_3;
-  FUN_009c00c0(&local_14);
+  Entries_ForEachVf30Active(&local_14);
   return;
 }
 
@@ -8108,11 +8229,12 @@ undefined4 Buffer_FreeAndClear_009c07f0(void)
 
 
 
-// 009c0830  FUN_009c0830
+// 009c0830  Registry_RemoveByIdLocked
 
-/* AI guess (low): Lock_CallLockedWithArgB - Enters critical section, calls helper, leaves */
+/* AI guess (low): Lock_CallLockedWithArgB - Enters critical section, calls helper, leaves
+   AI name (med): Enters critical section, removes registry id, leaves */
 
-void FUN_009c0830(undefined4 param_1)
+void Registry_RemoveByIdLocked(undefined4 param_1)
 
 {
   LPCRITICAL_SECTION in_ECX;
@@ -8183,7 +8305,7 @@ void Audio_DestroyEntryTable(void)
     piVar3 = (int *)(iVar2 + 8);
     do {
       if (*piVar3 != 0) {
-        FUN_009b81e0(in_ECX);
+        Vec_RemoveValueAndNotify(in_ECX);
         *piVar3 = 0;
       }
       *piVar3 = 0;
@@ -8212,13 +8334,15 @@ void Audio_DestroyEntryTable(void)
 
 
 
-// 009c09d0  FUN_009c09d0
+// 009c09d0  Param_ApplyCurveModeSwitch
 
-/* AI guess (low): Param_ApplyCurveSwitch - switch on mode, applies curve value through helpers */
+/* AI guess (low): Param_ApplyCurveSwitch - switch on mode, applies curve value through helpers
+   AI name (med): Switch on mode, applies curve value via notify helpers */
 
 undefined4
-FUN_009c09d0(undefined4 param_1,undefined4 param_2,undefined4 param_3,float param_4,
-            undefined4 param_5,undefined4 param_6)
+Param_ApplyCurveModeSwitch
+          (undefined4 param_1,undefined4 param_2,undefined4 param_3,float param_4,undefined4 param_5
+          ,undefined4 param_6)
 
 {
   int iVar1;
@@ -8227,22 +8351,22 @@ FUN_009c09d0(undefined4 param_1,undefined4 param_2,undefined4 param_3,float para
   
   switch(param_2) {
   case 0:
-    fVar3 = (float10)FUN_009a4730(param_1,param_5,param_3);
-    FUN_009c0660((float)((float10)param_4 - fVar3),param_5,param_6);
+    fVar3 = (float10)Track_SumSegmentMetric(param_1,param_5,param_3);
+    Entries_NotifyType0Args((float)((float10)param_4 - fVar3),param_5,param_6);
     return 1;
   case 1:
-    fVar3 = (float10)FUN_009a4730(param_1,param_5,param_3);
-    FUN_009c0720((float)((float10)param_4 - fVar3),param_5,param_6);
+    fVar3 = (float10)Track_SumSegmentMetric(param_1,param_5,param_3);
+    Entries_NotifyType3Args((float)((float10)param_4 - fVar3),param_5,param_6);
     return 1;
   case 2:
-    FUN_009a4730(param_1,param_5,param_3);
+    Track_SumSegmentMetric(param_1,param_5,param_3);
     iVar1 = Math_RoundToInt64(param_5,param_6);
     iVar2 = Math_RoundToInt64();
-    FUN_009c06a0(iVar2 - iVar1,param_5,param_6);
+    Entries_NotifyType1Args(iVar2 - iVar1,param_5,param_6);
     return 1;
   case 3:
-    fVar3 = (float10)FUN_009a4730(param_1,param_5,param_3);
-    FUN_009c06e0((float)((float10)param_4 - fVar3),param_5,param_6);
+    fVar3 = (float10)Track_SumSegmentMetric(param_1,param_5,param_3);
+    Entries_NotifyType2Args((float)((float10)param_4 - fVar3),param_5,param_6);
     return 1;
   default:
     return 2;
@@ -8287,11 +8411,12 @@ undefined4 Table_EraseRecord18(int param_1)
 
 
 
-// 009c0c20  FUN_009c0c20
+// 009c0c20  Obj_TryAttachTargetEntry
 
-/* AI guess (low): Obj_TryAttachTarget - validates target object and attaches on match */
+/* AI guess (low): Obj_TryAttachTarget - validates target object and attaches on match
+   AI name (med): Validates target object and attaches it on match */
 
-int FUN_009c0c20(int param_1)
+int Obj_TryAttachTargetEntry(int param_1)
 
 {
   int *piVar1;
@@ -8455,12 +8580,14 @@ undefined4 * Registry_CreateEntry(undefined4 param_1)
 
 
 
-// 009c0e10  FUN_009c0e10
+// 009c0e10  Sound_ApplyRtpcByFlags
 
-/* AI guess (low): Sound_ApplyRtpcFlags - Applies RTPC values by flag mask with AK lookups */
+/* AI guess (low): Sound_ApplyRtpcFlags - Applies RTPC values by flag mask with AK lookups
+   AI name (med): Applies RTPC values selected by flag mask via lookups */
 
 undefined4
-FUN_009c0e10(int param_1,float *param_2,uint param_3,undefined4 param_4,undefined4 param_5)
+Sound_ApplyRtpcByFlags
+          (int param_1,float *param_2,uint param_3,undefined4 param_4,undefined4 param_5)
 
 {
   float *pfVar1;
@@ -8479,20 +8606,20 @@ FUN_009c0e10(int param_1,float *param_2,uint param_3,undefined4 param_4,undefine
       piVar5 = piVar5 + 6) {
   }
   if (((param_3 & 1) != 0) && ((*(byte *)(in_ECX + 0x1c) & 1) != 0)) {
-    fVar6 = (float10)FUN_009a4840(in_ECX,0,param_5);
+    fVar6 = (float10)Lookup_GetFloatForPair(in_ECX,0,param_5);
     *pfVar1 = (float)(fVar6 + (float10)*pfVar1);
   }
   if (((param_3 & 4) != 0) && ((*(byte *)(in_ECX + 0x1c) & 4) != 0)) {
-    FUN_009a4840(in_ECX,2,uVar2);
+    Lookup_GetFloatForPair(in_ECX,2,uVar2);
     iVar4 = Math_RoundToInt64();
     pfVar1[2] = (float)((int)pfVar1[2] + iVar4);
   }
   if (((param_3 & 0x2000) != 0) && ((*(byte *)(in_ECX + 0x1c) & 8) != 0)) {
-    fVar6 = (float10)FUN_009a4840(in_ECX,3,uVar2);
+    fVar6 = (float10)Lookup_GetFloatForPair(in_ECX,3,uVar2);
     pfVar1[3] = (float)(fVar6 + (float10)pfVar1[3]);
   }
   if (((param_3 & 0x4000) != 0) && ((*(byte *)(in_ECX + 0x1c) & 2) != 0)) {
-    fVar6 = (float10)FUN_009a4840(in_ECX,1,uVar2);
+    fVar6 = (float10)Lookup_GetFloatForPair(in_ECX,1,uVar2);
     pfVar1[1] = (float)(fVar6 + (float10)pfVar1[1]);
   }
   if ((*(int *)(in_ECX + 0x24) != 0) && (piVar5[3] != 0)) {
@@ -8505,7 +8632,7 @@ FUN_009c0e10(int param_1,float *param_2,uint param_3,undefined4 param_4,undefine
     cVar3 = Curve_Evaluate(param_1);
     param_5 = CONCAT31(param_5._1_3_,cVar3);
     if ((cVar3 != -1) || ((char)param_3 != '\0')) {
-      FUN_009b5180(in_ECX,local_4 & 0xfffffffc | (uint)((char)param_3 == '\0'),param_5);
+      Table_SetOrPushFlagEntry(in_ECX,local_4 & 0xfffffffc | (uint)((char)param_3 == '\0'),param_5);
     }
   }
   return 1;
@@ -8513,11 +8640,12 @@ FUN_009c0e10(int param_1,float *param_2,uint param_3,undefined4 param_4,undefine
 
 
 
-// 009c0f60  FUN_009c0f60
+// 009c0f60  Obj_SetActiveSlotsAndAttach
 
-/* AI guess (low): Obj_SetActiveSlots - sets field and updates slots via helper calls */
+/* AI guess (low): Obj_SetActiveSlots - sets field and updates slots via helper calls
+   AI name (med): Clears old slots, sets active set, attaches entries */
 
-void FUN_009c0f60(int param_1)
+void Obj_SetActiveSlotsAndAttach(int param_1)
 
 {
   int in_ECX;
@@ -8529,7 +8657,7 @@ void FUN_009c0f60(int param_1)
     piVar2 = (int *)(iVar1 + 8);
     do {
       if (*piVar2 != 0) {
-        FUN_009b81e0(in_ECX);
+        Vec_RemoveValueAndNotify(in_ECX);
         *piVar2 = 0;
       }
       iVar1 = iVar1 + 0x18;
@@ -8539,7 +8667,7 @@ void FUN_009c0f60(int param_1)
   *(int *)(in_ECX + 0x20) = param_1;
   if ((param_1 != 0) && (iVar1 = *(int *)(in_ECX + 0x14), iVar1 != *(int *)(in_ECX + 0x18))) {
     do {
-      FUN_009c0c20(in_ECX);
+      Obj_TryAttachTargetEntry(in_ECX);
       iVar1 = iVar1 + 0x18;
     } while (iVar1 != *(int *)(in_ECX + 0x18));
   }
@@ -8548,11 +8676,12 @@ void FUN_009c0f60(int param_1)
 
 
 
-// 009c0fd0  FUN_009c0fd0
+// 009c0fd0  Entries_FindByIdAndAttach
 
-/* AI guess (low): Class_FindEntryAndRemove - finds entry by id, calls removal helper */
+/* AI guess (low): Class_FindEntryAndRemove - finds entry by id, calls removal helper
+   AI name (med): Finds entry by id, attaches target when found */
 
-void FUN_009c0fd0(int param_1)
+void Entries_FindByIdAndAttach(int param_1)
 
 {
   int *piVar1;
@@ -8568,17 +8697,18 @@ void FUN_009c0fd0(int param_1)
   if (piVar1 == *(int **)(in_ECX + 0x18)) {
     return;
   }
-  FUN_009c0c20();
+  Obj_TryAttachTargetEntry();
   return;
 }
 
 
 
-// 009c1020  FUN_009c1020
+// 009c1020  Entries_FindOrInsertAndAssign
 
-/* AI guess (low): Unk_ReturnCode0x34 - Returns constant 0x34 or helper result */
+/* AI guess (low): Unk_ReturnCode0x34 - Returns constant 0x34 or helper result
+   AI name (med): Finds or inserts entry, attaches, assigns array, notifies */
 
-int FUN_009c1020(int param_1,undefined4 param_2,undefined4 param_3)
+int Entries_FindOrInsertAndAssign(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -8594,7 +8724,7 @@ int FUN_009c1020(int param_1,undefined4 param_2,undefined4 param_3)
       return 0x34;
     }
     *piVar2 = param_1;
-    iVar1 = FUN_009c0c20(in_ECX);
+    iVar1 = Obj_TryAttachTargetEntry(in_ECX);
     if (iVar1 != 1) {
       Vec24_EraseByKey(param_1);
       return iVar1;
@@ -8612,11 +8742,12 @@ int FUN_009c1020(int param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 009c10c0  FUN_009c10c0
+// 009c10c0  Stream_ParseBlobRecord
 
-/* AI guess (low): Stream_ParseBlobRecord - parses packed stream records into struct fields */
+/* AI guess (low): Stream_ParseBlobRecord - parses packed stream records into struct fields
+   AI name (med): Parses packed stream records into id, curve and array fields */
 
-int FUN_009c10c0(int *param_1,int *param_2)
+int Stream_ParseBlobRecord(int *param_1,int *param_2)
 
 {
   float fVar1;
@@ -8635,14 +8766,14 @@ int FUN_009c10c0(int *param_1,int *param_2)
     uVar2 = *(undefined4 *)*param_1;
     *param_1 = (int)((undefined4 *)*param_1 + 1);
     *param_2 = *param_2 + -4;
-    iVar6 = FUN_009c0220(uVar2);
+    iVar6 = Obj_SetBoundAndRefresh(uVar2);
     if (iVar6 == 1) {
       fVar1 = *(float *)*param_1;
       *param_1 = (int)((float *)*param_1 + 1);
       *param_2 = *param_2 + -4;
       if (*(float *)(in_ECX + 0x28) != fVar1) {
         *(float *)(in_ECX + 0x28) = fVar1;
-        FUN_009c0060();
+        Entries_ForEachVf40Active();
       }
       uVar3 = *(uint *)*param_1;
       *param_1 = (int)((uint *)*param_1 + 1);
@@ -8656,7 +8787,7 @@ int FUN_009c10c0(int *param_1,int *param_2)
           iVar4 = *(int *)*piVar5;
           *piVar5 = (int)((int *)*piVar5 + 1);
           *param_2 = *param_2 + -4;
-          iVar6 = FUN_009c1020(uVar2,*piVar5,iVar4);
+          iVar6 = Entries_FindOrInsertAndAssign(uVar2,*piVar5,iVar4);
           if (iVar6 != 1) break;
           *piVar5 = *piVar5 + iVar4 * 0xc;
           *param_2 = *param_2 + iVar4 * -0xc;
@@ -8762,12 +8893,14 @@ float10 Curve_EvalInterp(float param_1)
 
 
 
-// 009c1470  FUN_009c1470
+// 009c1470  Obj_InitWithVtableFields
 
-/* AI guess (low): Obj_InitWithVtable - Sets vtable and stores three init fields */
+/* AI guess (low): Obj_InitWithVtable - Sets vtable and stores three init fields
+   AI name (med): Sets vtable and stores three init fields */
 
-void FUN_009c1470(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined1 param_5)
+void Obj_InitWithVtableFields
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined1 param_5)
 
 {
   undefined4 *in_ECX;
@@ -8784,11 +8917,12 @@ void FUN_009c1470(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 009c14e0  FUN_009c14e0
+// 009c14e0  Curve_EvaluateClamped
 
-/* AI guess (low): Math_NaNGuardedValue - Returns value guarded against NaN */
+/* AI guess (low): Math_NaNGuardedValue - Returns value guarded against NaN
+   AI name (med): Evaluates curve value with range clamping and NaN guard */
 
-float10 FUN_009c14e0(float param_1)
+float10 Curve_EvaluateClamped(float param_1)
 
 {
   float fVar1;
@@ -8808,11 +8942,12 @@ float10 FUN_009c14e0(float param_1)
 
 
 
-// 009c1590  FUN_009c1590
+// 009c1590  Getter_FieldOrMinusOne
 
-/* AI guess (low): Getter_FieldOrMinusOne - returns field or -1 when null */
+/* AI guess (low): Getter_FieldOrMinusOne - returns field or -1 when null
+   AI name (med): Returns field of pointed object, or -1 when null */
 
-undefined4 FUN_009c1590(void)
+undefined4 Getter_FieldOrMinusOne(void)
 
 {
   int *in_ECX;
@@ -8825,11 +8960,12 @@ undefined4 FUN_009c1590(void)
 
 
 
-// 009c15a0  FUN_009c15a0
+// 009c15a0  Getter_TotalDelayOrZero
 
-/* AI guess (low): Obj_GetOptionalFloat - returns float if pointer set else zero */
+/* AI guess (low): Obj_GetOptionalFloat - returns float if pointer set else zero
+   AI name (med): Returns total audio delay if pointer set, else zero */
 
-float10 FUN_009c15a0(void)
+float10 Getter_TotalDelayOrZero(void)
 
 {
   int *in_ECX;
@@ -8844,11 +8980,12 @@ float10 FUN_009c15a0(void)
 
 
 
-// 009c15c0  FUN_009c15c0
+// 009c15c0  Getter_TotalWeightOrZero
 
-/* AI guess (low): Obj_GetFloatOrZero - Returns float or zero if unset */
+/* AI guess (low): Obj_GetFloatOrZero - Returns float or zero if unset
+   AI name (med): Returns total node weight if pointer set, else zero */
 
-float10 FUN_009c15c0(void)
+float10 Getter_TotalWeightOrZero(void)
 
 {
   int *in_ECX;
@@ -8863,11 +9000,12 @@ float10 FUN_009c15c0(void)
 
 
 
-// 009c15e0  FUN_009c15e0
+// 009c15e0  Getter_IsInstanceIfSet
 
-/* AI guess (low): Wrap_QueryIfHandleValid - returns zero if handle null, else FUN_009b3110 */
+/* AI guess (low): Wrap_QueryIfHandleValid - returns zero if handle null, else FUN_009b3110
+   AI name (med): Returns instance-check result when handle set, else zero */
 
-undefined1 FUN_009c15e0(void)
+undefined1 Getter_IsInstanceIfSet(void)
 
 {
   undefined1 uVar1;
@@ -8876,17 +9014,18 @@ undefined1 FUN_009c15e0(void)
   if (*in_ECX == 0) {
     return 0;
   }
-  uVar1 = FUN_009b3110();
+  uVar1 = Instance_IsGlobalSingleton();
   return uVar1;
 }
 
 
 
-// 009c15f0  FUN_009c15f0
+// 009c15f0  Ref_GetOrDefaultSentinel
 
-/* AI guess (low): Ref_GetOrDefault - returns sentinel defaults or calls virtual slot 0xf4 */
+/* AI guess (low): Ref_GetOrDefault - returns sentinel defaults or calls virtual slot 0xf4
+   AI name (med): Returns sentinel defaults when null, else calls virtual 0xF4 */
 
-void FUN_009c15f0(undefined4 *param_1)
+void Ref_GetOrDefaultSentinel(undefined4 *param_1)
 
 {
   int *in_ECX;
@@ -8904,11 +9043,12 @@ void FUN_009c15f0(undefined4 *param_1)
 
 
 
-// 009c1630  FUN_009c1630
+// 009c1630  Getter_HasValidIndexIfSet
 
-/* AI guess (low): Obj_CheckHelperIfSet - returns helper result if pointer set */
+/* AI guess (low): Obj_CheckHelperIfSet - returns helper result if pointer set
+   AI name (med): Returns valid-index check result if pointer set, else zero */
 
-undefined1 FUN_009c1630(void)
+undefined1 Getter_HasValidIndexIfSet(void)
 
 {
   undefined1 uVar1;
@@ -8934,11 +9074,12 @@ void AK::SoundEngine::RenderAudio_dup(void)
 
 
 
-// 009c1650  FUN_009c1650
+// 009c1650  Entries_DispatchWithParam
 
-/* AI guess (low): Obj_ForEachEntry - iterates list entries calling helper */
+/* AI guess (low): Obj_ForEachEntry - iterates list entries calling helper
+   AI name (med): Iterates list entries dispatching with parameter when nonzero */
 
-undefined4 FUN_009c1650(int param_1)
+undefined4 Entries_DispatchWithParam(int param_1)
 
 {
   int iVar1;
@@ -8954,9 +9095,9 @@ undefined4 FUN_009c1650(int param_1)
   if ((iVar1 != 0) && (iVar3 = *(int *)(iVar1 + 4), iVar3 != *(int *)(iVar1 + 8))) {
     do {
       if (param_1 != 0) {
-        uVar2 = FUN_009a5a20(param_1,*(undefined4 *)(iVar3 + 4),*(undefined4 *)(iVar3 + 8),
-                             *(undefined4 *)(iVar3 + 0xc),*(undefined4 *)(iVar3 + 0x18),
-                             *(undefined4 *)(iVar3 + 0x10),*(undefined4 *)(iVar3 + 0x14),0,0);
+        uVar2 = Audio_PlayEvent(param_1,*(undefined4 *)(iVar3 + 4),*(undefined4 *)(iVar3 + 8),
+                                *(undefined4 *)(iVar3 + 0xc),*(undefined4 *)(iVar3 + 0x18),
+                                *(undefined4 *)(iVar3 + 0x10),*(undefined4 *)(iVar3 + 0x14),0,0);
       }
       iVar3 = iVar3 + 0x1c;
     } while (iVar3 != *(int *)(iVar1 + 8));
@@ -8966,11 +9107,12 @@ undefined4 FUN_009c1650(int param_1)
 
 
 
-// 009c16d0  FUN_009c16d0
+// 009c16d0  Global_DispatchMatchingId
 
-/* AI guess (low): Audio_DispatchToMatchingEntries - walks list calling match handler on param */
+/* AI guess (low): Audio_DispatchToMatchingEntries - walks list calling match handler on param
+   AI name (med): Walks global list, dispatches entries matching the id */
 
-undefined4 FUN_009c16d0(int param_1,int param_2)
+undefined4 Global_DispatchMatchingId(int param_1,int param_2)
 
 {
   int iVar1;
@@ -8987,8 +9129,8 @@ undefined4 FUN_009c16d0(int param_1,int param_2)
      (piVar3 = *(int **)(DAT_0195ae50 + 0x28), piVar3 != *(int **)(DAT_0195ae50 + 0x2c))) {
     do {
       if ((param_1 != 0) && (param_2 == *piVar3)) {
-        uVar2 = FUN_009a5a20(param_1,piVar3[1],piVar3[3],piVar3[2],piVar3[6],piVar3[4],piVar3[5],0,0
-                            );
+        uVar2 = Audio_PlayEvent(param_1,piVar3[1],piVar3[3],piVar3[2],piVar3[6],piVar3[4],piVar3[5],
+                                0,0);
       }
       piVar3 = piVar3 + 7;
     } while (piVar3 != *(int **)(iVar1 + 0x2c));
@@ -9034,11 +9176,12 @@ void Init_UniqueIdObject(uint param_1)
 
 
 
-// 009c1880  FUN_009c1880
+// 009c1880  Ctor_SetVtblZeroThreeFields
 
-/* AI guess (low): Ctor_SetVtableAndZero - Runs base constructor, sets vtable, zeroes fields */
+/* AI guess (low): Ctor_SetVtableAndZero - Runs base constructor, sets vtable, zeroes fields
+   AI name (med): Runs base constructor, sets vtable, zeroes three fields */
 
-void FUN_009c1880(undefined4 param_1,undefined4 param_2)
+void Ctor_SetVtblZeroThreeFields(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *in_ECX;
@@ -9113,24 +9256,24 @@ void hkBinaryPackfileWriter::ctor_dtor_dup(void)
 {
   undefined4 *in_ECX;
   
-  *in_ECX = &PTR_FUN_00f64784;
+  *in_ECX = &PTR_Dtor_DestroyPackfileWriterDelete_00f64784;
   Class_DestroyPackfileWriter();
   return;
 }
 
 
 
-// 009c1ae0  FUN_009c1ae0
+// 009c1ae0  Dtor_DestroyPackfileWriterDelete
 
 /* AI guess (low): Obj_VtableDeletingDestructor - Sets vtable, runs base cleanup, frees when flagged
-    */
+   AI name (med): Sets vtable, runs writer destroy helper, optional delete */
 
-void FUN_009c1ae0(byte param_1)
+void Dtor_DestroyPackfileWriterDelete(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = &PTR_FUN_00f64784;
+  *in_ECX = &PTR_Dtor_DestroyPackfileWriterDelete_00f64784;
   Class_DestroyPackfileWriter();
   if ((param_1 & 1) != 0) {
     Stub_NoOp();
@@ -9140,12 +9283,13 @@ void FUN_009c1ae0(byte param_1)
 
 
 
-// 009c1b30  FUN_009c1b30
+// 009c1b30  Stream_ReadHeaderAndDispatch
 
 /* AI guess (low): Stream_ReadHeaderAndDispatch_009c1b30 - reads header dwords and byte, then
-   dispatches virtual */
+   dispatches virtual
+   AI name (med): Reads three header dwords and a byte, dispatches virtuals */
 
-undefined4 FUN_009c1b30(int *param_1,int *param_2)
+undefined4 Stream_ReadHeaderAndDispatch(int *param_1,int *param_2)
 
 {
   byte bVar1;
@@ -9188,8 +9332,8 @@ void Obj_CtorDerived(undefined4 param_1,undefined4 param_2)
 {
   undefined4 *in_ECX;
   
-  FUN_009c1880(param_1,param_2);
-  *in_ECX = &PTR_FUN_00f64784;
+  Ctor_SetVtblZeroThreeFields(param_1,param_2);
+  *in_ECX = &PTR_Dtor_DestroyPackfileWriterDelete_00f64784;
   in_ECX[0xc] = 0;
   in_ECX[0xd] = 0;
   in_ECX[0xe] = 0;
@@ -9200,11 +9344,12 @@ void Obj_CtorDerived(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c1c00  FUN_009c1c00
+// 009c1c00  Event_EmitRecordVf1c
 
-/* AI guess (low): Event_EmitRecord - builds record, posts through vfunc */
+/* AI guess (low): Event_EmitRecord - builds record, posts through vfunc
+   AI name (med): Builds event record with random offset, posts to global listener */
 
-void FUN_009c1c00(undefined4 param_1,int param_2)
+void Event_EmitRecordVf1c(undefined4 param_1,int param_2)
 
 {
   int in_ECX;
@@ -9231,11 +9376,12 @@ void FUN_009c1c00(undefined4 param_1,int param_2)
 
 
 
-// 009c1c70  FUN_009c1c70
+// 009c1c70  Event_EmitRecordVf20
 
-/* AI guess (low): Obj_InitPair - Initializes two fields */
+/* AI guess (low): Obj_InitPair - Initializes two fields
+   AI name (med): Builds event record with random offset, posts via virtual 0x20 */
 
-void FUN_009c1c70(undefined4 param_1,undefined4 param_2)
+void Event_EmitRecordVf20(undefined4 param_1,undefined4 param_2)
 
 {
   int in_ECX;
@@ -9262,12 +9408,12 @@ void FUN_009c1c70(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c1cd0  FUN_009c1cd0
+// 009c1cd0  Obj_ForwardToHandleVf1c
 
 /* AI guess (low): Obj_ForwardToHandleVirtual - Resolves handle, calls virtual method with arguments
-    */
+   AI name (med): Resolves handle, builds record, calls virtual 0x1C */
 
-undefined4 FUN_009c1cd0(undefined4 param_1,undefined4 param_2)
+undefined4 Obj_ForwardToHandleVf1c(undefined4 param_1,undefined4 param_2)
 
 {
   int *piVar1;
@@ -9370,11 +9516,12 @@ void Archive_ReadHeaderAndDispatch(int *param_1,int *param_2)
 
 
 
-// 009c1e50  FUN_009c1e50
+// 009c1e50  Ctor_InitBaseWithFlags
 
-/* AI guess (low): Class_InitBaseWithFlags - base init then sets vtable and flag bits */
+/* AI guess (low): Class_InitBaseWithFlags - base init then sets vtable and flag bits
+   AI name (med): Runs base init, sets vtable, sets flag bits */
 
-void FUN_009c1e50(undefined4 param_1,undefined4 param_2)
+void Ctor_InitBaseWithFlags(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *in_ECX;
@@ -9390,12 +9537,13 @@ void FUN_009c1e50(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c1e90  FUN_009c1e90
+// 009c1e90  Factory_CreateObj34
 
 /* AI guess (low): Obj_CreateWithVtable_009c1e90 - allocates 0x34-byte object and sets vtable and
-   flags */
+   flags
+   AI name (med): Allocates 0x34-byte object, sets vtable and flags, inserts */
 
-undefined4 * FUN_009c1e90(undefined4 param_1,undefined4 param_2)
+undefined4 * Factory_CreateObj34(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -9416,11 +9564,12 @@ undefined4 * FUN_009c1e90(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c1ef0  FUN_009c1ef0
+// 009c1ef0  Audio_BuildAndPostEventParams
 
-/* AI guess (low): Audio_BuildAndPostEvent - builds parameter block and posts event */
+/* AI guess (low): Audio_BuildAndPostEvent - builds parameter block and posts event
+   AI name (med): Builds parameter block and posts event, queues command 0x3EC */
 
-undefined4 FUN_009c1ef0(int param_1)
+undefined4 Audio_BuildAndPostEventParams(int param_1)
 
 {
   int *piVar1;
@@ -9494,7 +9643,7 @@ undefined4 * Alloc_CreateObject0x34(undefined4 param_1,undefined4 param_2)
   if (puVar1 == (undefined4 *)0x0) {
     return (undefined4 *)0x0;
   }
-  FUN_009c1880(param_1,param_2);
+  Ctor_SetVtblZeroThreeFields(param_1,param_2);
   *puVar1 = &PTR_Class_DtorWithOptFree2_00f647f4;
   *(undefined1 *)(puVar1 + 0xc) = 0;
   Hash_InsertBucket();
@@ -9552,11 +9701,11 @@ undefined4 Audio_DispatchCommandId(int param_1)
       local_c = 0;
       local_4 = 0xffffffff;
       AK_AllocWithInit3(8,0xffffffff,DAT_01106dd4);
-      FUN_009bb640(local_20);
+      List_AllocNodeForEach(local_20);
       for (piVar2 = local_20[0]; piVar2 != (int *)0x0; piVar2 = (int *)*piVar2) {
         piVar4 = (int *)HashTable_FindAndRef(piVar2[1]);
         if (piVar4 != (int *)0x0) {
-          local_24 = FUN_009b9c70(uVar3);
+          local_24 = Fx_ForwardBypassFromFlag(uVar3);
           (**(code **)(*piVar4 + 8))();
         }
       }
@@ -9568,7 +9717,7 @@ undefined4 Audio_DispatchCommandId(int param_1)
           if (piVar2 == (int *)0x0) {
             return 2;
           }
-          uVar3 = FUN_009b9c70(uVar3);
+          uVar3 = Fx_ForwardBypassFromFlag(uVar3);
           (**(code **)(*piVar2 + 8))();
           return uVar3;
         }
@@ -9598,7 +9747,7 @@ undefined4 Audio_DispatchCommandId(int param_1)
       for (piVar2 = local_20[0]; piVar2 != (int *)0x0; piVar2 = (int *)*piVar2) {
         piVar4 = (int *)HashTable_FindAndRef(piVar2[1]);
         if (piVar4 != (int *)0x0) {
-          local_24 = FUN_009b9c70(0);
+          local_24 = Fx_ForwardBypassFromFlag(0);
           (**(code **)(*piVar4 + 8))();
         }
       }
@@ -9621,7 +9770,7 @@ undefined4 Audio_DispatchCommandId(int param_1)
             piVar5 = piVar5 + 1;
           } while (piVar5 != *(int **)(in_ECX + 0x2c));
         }
-        local_24 = FUN_009b9c70(0);
+        local_24 = Fx_ForwardBypassFromFlag(0);
 LAB_009c23fe:
         (**(code **)(*piVar4 + 8))();
       }
@@ -9636,7 +9785,7 @@ LAB_009c23fe:
     local_c = 0;
     local_4 = 0xffffffff;
     AK_AllocWithInit3(8,0xffffffff,DAT_01106dd4);
-    FUN_009bb640(local_20);
+    List_AllocNodeForEach(local_20);
     for (piVar2 = local_20[0]; piVar2 != (int *)0x0; piVar2 = (int *)*piVar2) {
       piVar4 = (int *)HashTable_FindAndRef(piVar2[1]);
       if (piVar4 != (int *)0x0) {
@@ -9647,13 +9796,13 @@ LAB_009c23fe:
             piVar5 = piVar5 + 1;
           } while (piVar5 != *(int **)(in_ECX + 0x2c));
         }
-        local_24 = FUN_009b9c70(uVar3);
+        local_24 = Fx_ForwardBypassFromFlag(uVar3);
 LAB_009c236c:
         (**(code **)(*piVar4 + 8))();
       }
     }
   }
-  FUN_009a1e80();
+  MemoryMgr_FreeThenDrainFree8();
   return local_24;
 }
 
@@ -9699,11 +9848,12 @@ void Obj_DeleteBase(byte param_1)
 
 
 
-// 009c24e0  FUN_009c24e0
+// 009c24e0  Net_QueryAndRemoveMatching
 
-/* AI guess (low): Net_QueryAndSendInfo - queries object, sends info, returns result code */
+/* AI guess (low): Net_QueryAndSendInfo - queries object, sends info, returns result code
+   AI name (med): Queries handle with code 3, removes matching 0x5011 entry */
 
-int FUN_009c24e0(int param_1)
+int Net_QueryAndRemoveMatching(int param_1)
 
 {
   int *piVar1;
@@ -9738,11 +9888,12 @@ int FUN_009c24e0(int param_1)
 
 
 
-// 009c2600  FUN_009c2600
+// 009c2600  Factory_CreateObj2c
 
-/* AI guess (low): Obj_CreateWithVtable2c - allocates 0x2c object, sets vtable, initializes */
+/* AI guess (low): Obj_CreateWithVtable2c - allocates 0x2c object, sets vtable, initializes
+   AI name (med): Allocates 0x2C-byte object, sets vtable, inserts into hash */
 
-undefined4 * FUN_009c2600(undefined4 param_1,undefined4 param_2)
+undefined4 * Factory_CreateObj2c(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -9780,11 +9931,12 @@ void Dtor_HkBinaryPackfileWriter(byte param_1)
 
 
 
-// 009c2750  FUN_009c2750
+// 009c2750  Factory_CreateObj2cSentinel
 
-/* AI guess (low): Obj_Create2C - Allocates 0x2c object, sets vtable and default ids */
+/* AI guess (low): Obj_Create2C - Allocates 0x2c object, sets vtable and default ids
+   AI name (med): Allocates 0x2C-byte object with sentinel id, inserts */
 
-undefined4 * FUN_009c2750(undefined4 param_1,undefined4 param_2)
+undefined4 * Factory_CreateObj2cSentinel(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -9822,11 +9974,12 @@ void Havok_PackfileWriterDtor(byte param_1)
 
 
 
-// 009c28b0  FUN_009c28b0
+// 009c28b0  Factory_CreateObj28
 
-/* AI guess (low): Obj_CreateWithInit - Allocates 0x28 object and initialises it */
+/* AI guess (low): Obj_CreateWithInit - Allocates 0x28 object and initialises it
+   AI name (med): Allocates 0x28-byte object, sets vtable, inserts into hash */
 
-undefined4 * FUN_009c28b0(undefined4 param_1,undefined4 param_2)
+undefined4 * Factory_CreateObj28(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -9929,11 +10082,12 @@ LAB_009c2a27:
 
 
 
-// 009c2b20  FUN_009c2b20
+// 009c2b20  Factory_CreateObj30
 
-/* AI guess (low): Obj_AllocOrCreate - Allocates or creates object via helpers */
+/* AI guess (low): Obj_AllocOrCreate - Allocates or creates object via helpers
+   AI name (med): Allocates 0x30-byte object, sets vtable, inserts into hash */
 
-undefined4 * FUN_009c2b20(undefined4 param_1,undefined4 param_2)
+undefined4 * Factory_CreateObj30(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -9996,16 +10150,17 @@ float10 Rand_FloatInRange(float *param_1)
 
 
 
-// 009c2cb0  FUN_009c2cb0
+// 009c2cb0  Dtor_ResetVtblAndDelete
 
-/* AI guess (low): Obj_DestroyWithVtableB - resets vtable, destructs base, optional free */
+/* AI guess (low): Obj_DestroyWithVtableB - resets vtable, destructs base, optional free
+   AI name (med): Resets vtable, runs writer destructor, optional delete */
 
-void FUN_009c2cb0(byte param_1)
+void Dtor_ResetVtblAndDelete(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = &PTR_FUN_00f64920;
+  *in_ECX = &PTR_Dtor_ResetVtblAndDelete_00f64920;
   hkBinaryPackfileWriter::ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     Stub_NoOp();
@@ -10041,11 +10196,12 @@ void Timer_ScheduleWithJitter(int *param_1)
 
 
 
-// 009c2e30  FUN_009c2e30
+// 009c2e30  Rand_CallVf9cWithJitter
 
-/* AI guess (low): Obj_RandomizedCallVirtual9c - adds random jitter then calls vtable slot 0x9c */
+/* AI guess (low): Obj_RandomizedCallVirtual9c - adds random jitter then calls vtable slot 0x9c
+   AI name (med): Adds random jitter to value, calls virtual 0x9C */
 
-void FUN_009c2e30(int *param_1,undefined4 param_2)
+void Rand_CallVf9cWithJitter(int *param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -10067,34 +10223,12 @@ void FUN_009c2e30(int *param_1,undefined4 param_2)
 
 
 
-// 009c2eb0  FUN_009c2eb0
+// 009c2eb0  Rand_CallVfA0WithOffset
 
-/* AI guess (low): Rng_SetRandomOffset - random offset then vtable 0xa0 call */
+/* AI guess (low): Rng_SetRandomOffset - random offset then vtable 0xa0 call
+   AI name (med): Adds random offset, calls virtual 0xA0 */
 
-void FUN_009c2eb0(int *param_1)
-
-{
-  int iVar1;
-  int in_ECX;
-  
-  iVar1 = 0;
-  if (*(int *)(in_ECX + 0x38) != *(int *)(in_ECX + 0x34)) {
-    rand();
-    iVar1 = Math_RoundToInt64();
-  }
-  (**(code **)(*param_1 + 0xa0))
-            (*(undefined4 *)(in_ECX + 0x3c),
-             *(int *)(in_ECX + 0x34) + *(int *)(in_ECX + 0x30) + iVar1);
-  return;
-}
-
-
-
-// 009c2f80  FUN_009c2f80
-
-/* AI guess (low): Obj_RandomizedCallVirtualA0 - adds random jitter then calls vtable slot 0xa0 */
-
-void FUN_009c2f80(int *param_1)
+void Rand_CallVfA0WithOffset(int *param_1)
 
 {
   int iVar1;
@@ -10113,12 +10247,37 @@ void FUN_009c2f80(int *param_1)
 
 
 
-// 009c30e0  FUN_009c30e0
+// 009c2f80  Rand_CallVfA0WithOffsetB
+
+/* AI guess (low): Obj_RandomizedCallVirtualA0 - adds random jitter then calls vtable slot 0xa0
+   AI name (med): Duplicate of sibling: random offset, calls virtual 0xA0 */
+
+void Rand_CallVfA0WithOffsetB(int *param_1)
+
+{
+  int iVar1;
+  int in_ECX;
+  
+  iVar1 = 0;
+  if (*(int *)(in_ECX + 0x38) != *(int *)(in_ECX + 0x34)) {
+    rand();
+    iVar1 = Math_RoundToInt64();
+  }
+  (**(code **)(*param_1 + 0xa0))
+            (*(undefined4 *)(in_ECX + 0x3c),
+             *(int *)(in_ECX + 0x34) + *(int *)(in_ECX + 0x30) + iVar1);
+  return;
+}
+
+
+
+// 009c30e0  Factory_CreateObj50Checked
 
 /* AI guess (low): Obj_CreateWithVtable0x50 - Allocates 0x50 object, initializes, validates via
-   callee */
+   callee
+   AI name (med): Allocates 0x50-byte object, initializes, validates via helper */
 
-int * FUN_009c30e0(undefined4 param_1,undefined4 param_2)
+int * Factory_CreateObj50Checked(undefined4 param_1,undefined4 param_2)
 
 {
   int *piVar1;
@@ -10126,13 +10285,13 @@ int * FUN_009c30e0(undefined4 param_1,undefined4 param_2)
   
   piVar1 = (int *)Wrap_AkMalloc_009c7590(0x50,DAT_01106dd8);
   if (piVar1 != (int *)0x0) {
-    FUN_009c6fc0(param_1,param_2);
-    *piVar1 = (int)&PTR_FUN_00f64920;
+    Ctor_DerivedDefaults(param_1,param_2);
+    *piVar1 = (int)&PTR_Dtor_ResetVtblAndDelete_00f64920;
     piVar1[0x10] = 0;
     piVar1[0x11] = 0;
     piVar1[0x12] = 0;
     piVar1[0x13] = 2;
-    iVar2 = FUN_009c6f00();
+    iVar2 = Hash_InsertAndZeroFields();
     if (iVar2 == 1) {
       return piVar1;
     }
@@ -10183,11 +10342,12 @@ void hkBinaryPackfileWriter_Dtor(byte param_1)
 
 
 
-// 009c3230  FUN_009c3230
+// 009c3230  Obj_SetChildFlagVfCc
 
-/* AI guess (low): Obj_SetFlagOnChild - sets child flag via vtable 0xcc */
+/* AI guess (low): Obj_SetFlagOnChild - sets child flag via vtable 0xcc
+   AI name (med): Looks up handle, sets child flag via virtual 0xCC */
 
-undefined4 FUN_009c3230(void)
+undefined4 Obj_SetChildFlagVfCc(void)
 
 {
   int *piVar1;
@@ -10250,11 +10410,12 @@ void Obj_SetRandomizedValue(int *param_1)
 
 
 
-// 009c3420  FUN_009c3420
+// 009c3420  Rand_CallVf94WithJitter
 
-/* AI guess (low): Timer_SetJitteredInterval - Adds rand jitter, calls virtual 0x94 */
+/* AI guess (low): Timer_SetJitteredInterval - Adds rand jitter, calls virtual 0x94
+   AI name (med): Adds random jitter to value, calls virtual 0x94 */
 
-void FUN_009c3420(int *param_1,undefined4 param_2)
+void Rand_CallVf94WithJitter(int *param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -10276,11 +10437,12 @@ void FUN_009c3420(int *param_1,undefined4 param_2)
 
 
 
-// 009c34a0  FUN_009c34a0
+// 009c34a0  Rand_CallVf98WithOffset
 
-/* AI guess (low): Class_RandomOffsetCall - rand offset then vtable 0x98 call */
+/* AI guess (low): Class_RandomOffsetCall - rand offset then vtable 0x98 call
+   AI name (med): Adds random offset, calls virtual 0x98 */
 
-void FUN_009c34a0(int *param_1)
+void Rand_CallVf98WithOffset(int *param_1)
 
 {
   int iVar1;
@@ -10334,13 +10496,13 @@ int * Class_CreateObject50(undefined4 param_1,undefined4 param_2)
   
   piVar1 = (int *)Wrap_AkMalloc_009c7590(0x50,DAT_01106dd8);
   if (piVar1 != (int *)0x0) {
-    FUN_009c6fc0(param_1,param_2);
+    Ctor_DerivedDefaults(param_1,param_2);
     *piVar1 = (int)&PTR_PackfileWriter_Destroy_00f649a8;
     piVar1[0x10] = 0;
     piVar1[0x11] = 0;
     piVar1[0x12] = 0;
     piVar1[0x13] = 2;
-    iVar2 = FUN_009c6f00();
+    iVar2 = Hash_InsertAndZeroFields();
     if (iVar2 == 1) {
       return piVar1;
     }
@@ -10370,11 +10532,12 @@ void HkPackfileWriter_Init(byte param_1)
 
 
 
-// 009c3860  FUN_009c3860
+// 009c3860  Rand_CallVf84WithJitter
 
-/* AI guess (low): Audio_SetRandomizedRange - Calls vtable with randomized offsets from rand */
+/* AI guess (low): Audio_SetRandomizedRange - Calls vtable with randomized offsets from rand
+   AI name (med): Two random offsets, calls virtual 0x84 with five args */
 
-void FUN_009c3860(int *param_1)
+void Rand_CallVf84WithJitter(int *param_1)
 
 {
   int iVar1;
@@ -10478,11 +10641,12 @@ void Obj_SetRandomizedValue2(int *param_1)
 
 
 
-// 009c3bf0  FUN_009c3bf0
+// 009c3bf0  Factory_CreateObj50Init
 
-/* AI guess (low): Sound_CreateCheckedSubobject - Creates 0x50-byte subobject and validates init */
+/* AI guess (low): Sound_CreateCheckedSubobject - Creates 0x50-byte subobject and validates init
+   AI name (med): Allocates 0x50-byte object, initializes, validates via helper */
 
-int * FUN_009c3bf0(undefined4 param_1,undefined4 param_2)
+int * Factory_CreateObj50Init(undefined4 param_1,undefined4 param_2)
 
 {
   int *piVar1;
@@ -10490,13 +10654,13 @@ int * FUN_009c3bf0(undefined4 param_1,undefined4 param_2)
   
   piVar1 = (int *)Wrap_AkMalloc_009c7590(0x50,DAT_01106dd8);
   if (piVar1 != (int *)0x0) {
-    FUN_009c6fc0(param_1,param_2);
+    Ctor_DerivedDefaults(param_1,param_2);
     *piVar1 = (int)&PTR_HkPackfileWriter_Init_00f64a00;
     piVar1[0x10] = 0;
     piVar1[0x11] = 0;
     piVar1[0x12] = 0;
     piVar1[0x13] = 2;
-    iVar2 = FUN_009c6f00();
+    iVar2 = Hash_InsertAndZeroFields();
     if (iVar2 == 1) {
       return piVar1;
     }
@@ -10526,11 +10690,12 @@ void Dtor_HkBinaryPackfileWriter(byte param_1)
 
 
 
-// 009c3d80  FUN_009c3d80
+// 009c3d80  Rand_CallVf8cWithJitter
 
-/* AI guess (low): Audio_PlayRandomVariant - picks random index, sends play event */
+/* AI guess (low): Audio_PlayRandomVariant - picks random index, sends play event
+   AI name (med): Random jitter into value, sends virtual 0x8C with zero */
 
-void FUN_009c3d80(int *param_1)
+void Rand_CallVf8cWithJitter(int *param_1)
 
 {
   int iVar1;
@@ -10552,11 +10717,12 @@ void FUN_009c3d80(int *param_1)
 
 
 
-// 009c3e00  FUN_009c3e00
+// 009c3e00  Rand_CallVf8cWithJitterB
 
-/* AI guess (low): Random_SetLevel - random offset, then set via vfunc 0x8c */
+/* AI guess (low): Random_SetLevel - random offset, then set via vfunc 0x8c
+   AI name (med): Random jitter with parameter, calls virtual 0x8C */
 
-void FUN_009c3e00(int *param_1,undefined4 param_2)
+void Rand_CallVf8cWithJitterB(int *param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -10578,11 +10744,12 @@ void FUN_009c3e00(int *param_1,undefined4 param_2)
 
 
 
-// 009c3e80  FUN_009c3e80
+// 009c3e80  Rand_CallVf90WithOffset
 
-/* AI guess (low): Rand_InvokeWithJitter - Adds random jitter to value, invokes virtual slot */
+/* AI guess (low): Rand_InvokeWithJitter - Adds random jitter to value, invokes virtual slot
+   AI name (med): Adds random offset, calls virtual 0x90 */
 
-void FUN_009c3e80(int *param_1)
+void Rand_CallVf90WithOffset(int *param_1)
 
 {
   int iVar1;
@@ -10601,11 +10768,12 @@ void FUN_009c3e80(int *param_1)
 
 
 
-// 009c3f50  FUN_009c3f50
+// 009c3f50  Rand_CallVf90WithOffsetB
 
-/* AI guess (low): Rand_SetSeedRange - Calls rand and helper to set integer */
+/* AI guess (low): Rand_SetSeedRange - Calls rand and helper to set integer
+   AI name (med): Duplicate of sibling: random offset, calls virtual 0x90 */
 
-void FUN_009c3f50(int *param_1)
+void Rand_CallVf90WithOffsetB(int *param_1)
 
 {
   int iVar1;
@@ -10636,13 +10804,13 @@ int * AK_CreateObject50(undefined4 param_1,undefined4 param_2)
   
   piVar1 = (int *)Wrap_AkMalloc_009c7590(0x50,DAT_01106dd8);
   if (piVar1 != (int *)0x0) {
-    FUN_009c6fc0(param_1,param_2);
+    Ctor_DerivedDefaults(param_1,param_2);
     *piVar1 = (int)&PTR_Dtor_HkBinaryPackfileWriter_00f64a58;
     piVar1[0x10] = 0;
     piVar1[0x11] = 0;
     piVar1[0x12] = 0;
     piVar1[0x13] = 2;
-    iVar2 = FUN_009c6f00();
+    iVar2 = Hash_InsertAndZeroFields();
     if (iVar2 == 1) {
       return piVar1;
     }
@@ -10653,11 +10821,12 @@ int * AK_CreateObject50(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c4160  FUN_009c4160
+// 009c4160  Factory_CreateObj40
 
-/* AI guess (low): Unk_Dispatch_009c4160 - Dispatches to several helpers, no strings */
+/* AI guess (low): Unk_Dispatch_009c4160 - Dispatches to several helpers, no strings
+   AI name (med): Allocates 0x40-byte object, initializes, validates via helper */
 
-int * FUN_009c4160(undefined4 param_1,undefined4 param_2)
+int * Factory_CreateObj40(undefined4 param_1,undefined4 param_2)
 
 {
   int *piVar1;
@@ -10665,9 +10834,9 @@ int * FUN_009c4160(undefined4 param_1,undefined4 param_2)
   
   piVar1 = (int *)Wrap_AkMalloc_009c7590(0x40,DAT_01106dd8);
   if (piVar1 != (int *)0x0) {
-    FUN_009c6fc0(param_1,param_2);
+    Ctor_DerivedDefaults(param_1,param_2);
     *piVar1 = (int)&PTR_Havok_PackfileWriterDtor_00f64ab0;
-    iVar2 = FUN_009c6f00();
+    iVar2 = Hash_InsertAndZeroFields();
     if (iVar2 == 1) {
       return piVar1;
     }
@@ -10697,11 +10866,12 @@ void Havok_PackfileWriterDtor(byte param_1)
 
 
 
-// 009c41f0  FUN_009c41f0
+// 009c41f0  Rand_CallVfA4WithOffset
 
-/* AI guess (low): Obj_SendRandomOffset - computes random offset, invokes virtual send */
+/* AI guess (low): Obj_SendRandomOffset - computes random offset, invokes virtual send
+   AI name (med): Adds random offset, calls virtual 0xA4 with zero */
 
-void FUN_009c41f0(int *param_1)
+void Rand_CallVfA4WithOffset(int *param_1)
 
 {
   int iVar1;
@@ -10720,11 +10890,12 @@ void FUN_009c41f0(int *param_1)
 
 
 
-// 009c4260  FUN_009c4260
+// 009c4260  Rand_CallVfA4WithOffsetB
 
-/* AI guess (low): Rand_DispatchValue - Random offset then virtual dispatch call */
+/* AI guess (low): Rand_DispatchValue - Random offset then virtual dispatch call
+   AI name (med): Random offset with parameter, calls virtual 0xA4 */
 
-void FUN_009c4260(int *param_1,undefined4 param_2)
+void Rand_CallVfA4WithOffsetB(int *param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -10743,11 +10914,12 @@ void FUN_009c4260(int *param_1,undefined4 param_2)
 
 
 
-// 009c42d0  FUN_009c42d0
+// 009c42d0  Rand_CallVfA8WithOffset
 
-/* AI guess (low): Rand_CallSlotWithOffset - random offset then vtable slot 0xa8 call */
+/* AI guess (low): Rand_CallSlotWithOffset - random offset then vtable slot 0xa8 call
+   AI name (med): Adds random offset, calls virtual 0xA8 with zero */
 
-void FUN_009c42d0(int *param_1)
+void Rand_CallVfA8WithOffset(int *param_1)
 
 {
   int iVar1;
@@ -10789,11 +10961,12 @@ void Timer_SendWithJitter(int *param_1,undefined4 param_2)
 
 
 
-// 009c44b0  FUN_009c44b0
+// 009c44b0  Rand_CallVfACWithOffset
 
-/* AI guess (low): Timer_CallJitteredVirtual - Adds rand jitter, calls virtual 0xAC */
+/* AI guess (low): Timer_CallJitteredVirtual - Adds rand jitter, calls virtual 0xAC
+   AI name (med): Adds random offset, calls virtual 0xAC */
 
-void FUN_009c44b0(int *param_1)
+void Rand_CallVfACWithOffset(int *param_1)
 
 {
   int iVar1;
@@ -10812,11 +10985,12 @@ void FUN_009c44b0(int *param_1)
 
 
 
-// 009c4570  FUN_009c4570
+// 009c4570  Factory_CreateObj48
 
-/* AI guess (low): Sound_CreateSubobject48 - Creates 0x48-byte subobject with vtable and flag */
+/* AI guess (low): Sound_CreateSubobject48 - Creates 0x48-byte subobject with vtable and flag
+   AI name (med): Allocates 0x48-byte object, sets vtable and flag, inserts */
 
-undefined4 * FUN_009c4570(undefined4 param_1,undefined4 param_2)
+undefined4 * Factory_CreateObj48(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -10907,17 +11081,18 @@ int Get_EmbeddedAt24(void)
 
 
 
-// 009c4ac0  FUN_009c4ac0
+// 009c4ac0  Ctor_InitVtblDefaultFieldsB
 
-/* AI guess (low): Obj_ConstructDefaults_009c4ac0 - Sets vtable pointers and default field values */
+/* AI guess (low): Obj_ConstructDefaults_009c4ac0 - Sets vtable pointers and default field values
+   AI name (med): Runs base init, sets vtables, sets default field values */
 
-void FUN_009c4ac0(undefined4 param_1)
+void Ctor_InitVtblDefaultFieldsB(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
   
-  FUN_009b7cc0(param_1);
-  *in_ECX = &PTR_FUN_00f64b88;
+  Ctor_InitObjectFieldsAndVtbl(param_1);
+  *in_ECX = &PTR_Dtor_ResetVtblDestroyAkResDelete_00f64b88;
   in_ECX[7] = &PTR_LAB_00f64b80;
   *(undefined2 *)(in_ECX + 0x29) = 0;
   *(undefined2 *)((int)in_ECX + 0xa6) = 0;
@@ -10940,7 +11115,7 @@ void Class_BroadcastToMatching(undefined4 param_1,int param_2,undefined4 param_3
   
   for (iVar1 = *(int *)(in_ECX + 0xa0); iVar1 != 0; iVar1 = *(int *)(iVar1 + 0x10)) {
     if ((param_2 == 0) || (*(int *)(iVar1 + 0x80) == param_2)) {
-      FUN_009be130(param_1,param_3,param_4);
+      Queue_ReinsertLocked(param_1,param_3,param_4);
     }
   }
   return;
@@ -10968,16 +11143,17 @@ int Getter_RandomizedSum(void)
 
 
 
-// 009c4e70  FUN_009c4e70
+// 009c4e70  Dtor_ResetVtblDestroyAkRes
 
-/* AI guess (low): Obj_InitBaseWithVtable - Sets vtables, zeroes field, calls base init */
+/* AI guess (low): Obj_InitBaseWithVtable - Sets vtables, zeroes field, calls base init
+   AI name (med): Resets vtables, zeroes field, destroys Ak resources */
 
-void FUN_009c4e70(void)
+void Dtor_ResetVtblDestroyAkRes(void)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = &PTR_FUN_00f64b88;
+  *in_ECX = &PTR_Dtor_ResetVtblDestroyAkResDelete_00f64b88;
   in_ECX[7] = &PTR_LAB_00f64b80;
   in_ECX[0x28] = 0;
   Class_DestroyAkResources();
@@ -10986,16 +11162,17 @@ void FUN_009c4e70(void)
 
 
 
-// 009c4e90  FUN_009c4e90
+// 009c4e90  Dtor_ResetVtblDestroyAkResDelete
 
-/* AI guess (low): Unk_ChainThree - Chains three helper calls */
+/* AI guess (low): Unk_ChainThree - Chains three helper calls
+   AI name (med): Resets vtables, destroys Ak resources, optional delete */
 
-void FUN_009c4e90(byte param_1)
+void Dtor_ResetVtblDestroyAkResDelete(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = &PTR_FUN_00f64b88;
+  *in_ECX = &PTR_Dtor_ResetVtblDestroyAkResDelete_00f64b88;
   in_ECX[7] = &PTR_LAB_00f64b80;
   in_ECX[0x28] = 0;
   Class_DestroyAkResources();
@@ -11007,11 +11184,12 @@ void FUN_009c4e90(byte param_1)
 
 
 
-// 009c4ed0  FUN_009c4ed0
+// 009c4ed0  Registry_BroadcastToSubscribers
 
-/* AI guess (low): Registry_BroadcastCreate - iterates subscribers, creates shared object */
+/* AI guess (low): Registry_BroadcastCreate - iterates subscribers, creates shared object
+   AI name (med): Iterates subscribers, looks up handle, notifies each matching one */
 
-undefined4 FUN_009c4ed0(int param_1,undefined4 param_2)
+undefined4 Registry_BroadcastToSubscribers(int param_1,undefined4 param_2)
 
 {
   int in_ECX;
@@ -11076,12 +11254,13 @@ void Bitset_SetBit(ushort param_1)
 
 
 
-// 009c4fd0  FUN_009c4fd0
+// 009c4fd0  Bitmap_TestBit
 
 /* WARNING: Removing unreachable block (ram,0x009c4feb) */
-/* AI guess (low): Unk_Leaf_009c4fd0 - Small leaf, no callees or strings */
+/* AI guess (low): Unk_Leaf_009c4fd0 - Small leaf, no callees or strings
+   AI name (med): Tests one bit in bitmap indexed by halfword argument */
 
-bool FUN_009c4fd0(ushort param_1)
+bool Bitmap_TestBit(ushort param_1)
 
 {
   int in_ECX;
@@ -11205,11 +11384,12 @@ void Obj_InitVtableFlagFfff(void)
 
 
 
-// 009c5290  FUN_009c5290
+// 009c5290  Obj_InitFromHalfwordId
 
-/* AI guess (low): Class_SetHalfwordPair - Stores 16-bit value into two fields */
+/* AI guess (low): Class_SetHalfwordPair - Stores 16-bit value into two fields
+   AI name (med): Sets vtable and derived fields from halfword argument */
 
-void FUN_009c5290(ushort param_1)
+void Obj_InitFromHalfwordId(ushort param_1)
 
 {
   undefined4 *in_ECX;
@@ -11375,11 +11555,12 @@ void Wwise_FreeAndNull(byte param_1)
 
 
 
-// 009c5810  FUN_009c5810
+// 009c5810  Obj_InitVtblZeroThree
 
-/* AI guess (low): Init_VtableObject_9c5810 - Sets vtable and zeroes three fields */
+/* AI guess (low): Init_VtableObject_9c5810 - Sets vtable and zeroes three fields
+   AI name (med): Sets vtable and zeroes three fields */
 
-void FUN_009c5810(void)
+void Obj_InitVtblZeroThree(void)
 
 {
   undefined4 *in_ECX;
@@ -11667,11 +11848,12 @@ undefined4 * Pool_AllocSlot(undefined4 param_1)
 
 
 
-// 009c5e00  FUN_009c5e00
+// 009c5e00  Packfile_ValidateHeader
 
-/* AI guess (low): Packfile_ValidateHeader - validates section type and returns error code */
+/* AI guess (low): Packfile_ValidateHeader - validates section type and returns error code
+   AI name (med): Validates section type, sizes and table entries, returns error code */
 
-undefined4 FUN_009c5e00(int *param_1)
+undefined4 Packfile_ValidateHeader(int *param_1)
 
 {
   int *piVar1;
@@ -11712,16 +11894,17 @@ undefined4 FUN_009c5e00(int *param_1)
 
 
 
-// 009c5ec0  FUN_009c5ec0
+// 009c5ec0  Ctor_InitVtblBaseZeroThree
 
-/* AI guess (low): Class_InitVtableBase - base init then sets two vtable pointers */
+/* AI guess (low): Class_InitVtableBase - base init then sets two vtable pointers
+   AI name (med): Runs base init, zeroes three fields, sets vtables */
 
-void FUN_009c5ec0(undefined4 param_1)
+void Ctor_InitVtblBaseZeroThree(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
   
-  FUN_009b7cc0(param_1);
+  Ctor_InitObjectFieldsAndVtbl(param_1);
   in_ECX[0x28] = 0;
   in_ECX[0x29] = 0;
   in_ECX[0x2a] = 0;
@@ -11732,16 +11915,17 @@ void FUN_009c5ec0(undefined4 param_1)
 
 
 
-// 009c5f00  FUN_009c5f00
+// 009c5f00  Dtor_ResetVtblReleaseBuffer
 
-/* AI guess (low): Obj_ResetVtableAndBase - sets vtables then calls base teardown */
+/* AI guess (low): Obj_ResetVtableAndBase - sets vtables then calls base teardown
+   AI name (med): Sets vtables, releases buffer and base */
 
-void FUN_009c5f00(void)
+void Dtor_ResetVtblReleaseBuffer(void)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = &PTR_FUN_00f63c90;
+  *in_ECX = &PTR_Dtor_ResetVtblReleaseBufferA_00f63c90;
   in_ECX[7] = &PTR_LAB_00f63c88;
   Class_ReleaseBufferAndBase();
   return;
@@ -11758,7 +11942,7 @@ void Obj_DestructorScalar_009c5f20(byte param_1)
 {
   undefined4 *in_ECX;
   
-  *in_ECX = &PTR_FUN_00f63c90;
+  *in_ECX = &PTR_Dtor_ResetVtblReleaseBufferA_00f63c90;
   in_ECX[7] = &PTR_LAB_00f63c88;
   Class_ReleaseBufferAndBase();
   if ((param_1 & 1) != 0) {
@@ -11784,11 +11968,12 @@ void Obj_SetVtableOnly(void)
 
 
 
-// 009c5f60  FUN_009c5f60
+// 009c5f60  Dtor_SetVtblOnly
 
-/* AI guess (low): Dtor_NoOpBase - sets vtable only */
+/* AI guess (low): Dtor_NoOpBase - sets vtable only
+   AI name (med): Sets vtable pointer only */
 
-void FUN_009c5f60(void)
+void Dtor_SetVtblOnly(void)
 
 {
   undefined4 *in_ECX;
@@ -11799,11 +11984,12 @@ void FUN_009c5f60(void)
 
 
 
-// 009c5f70  FUN_009c5f70
+// 009c5f70  Cleanup_RemoveListAndPoolNodes
 
-/* AI guess (low): Class_ResetTwoSubsystems - calls two subsystem reset helpers */
+/* AI guess (low): Class_ResetTwoSubsystems - calls two subsystem reset helpers
+   AI name (med): Removes list entries by id and pool nodes by value */
 
-void FUN_009c5f70(void)
+void Cleanup_RemoveListAndPoolNodes(void)
 
 {
   undefined4 in_ECX;
@@ -11815,11 +12001,12 @@ void FUN_009c5f70(void)
 
 
 
-// 009c5f90  FUN_009c5f90
+// 009c5f90  Cleanup_RemoveNodesThenDispatchMode
 
-/* AI guess (low): Sound_DispatchMode - dispatches on mode, calls FUN_009a51b0 or FUN_0099e470 */
+/* AI guess (low): Sound_DispatchMode - dispatches on mode, calls FUN_009a51b0 or FUN_0099e470
+   AI name (med): Removes list and pool entries, then dispatches on mode */
 
-undefined4 FUN_009c5f90(int param_1,int param_2)
+undefined4 Cleanup_RemoveNodesThenDispatchMode(int param_1,int param_2)
 
 {
   undefined4 uVar1;
@@ -11853,7 +12040,7 @@ undefined4 Dispatch_ByMode(undefined4 param_1,undefined4 param_2,int param_3)
   undefined4 uVar1;
   
   if (param_3 == 0) {
-    uVar1 = FUN_009a3a60(param_2,param_1);
+    uVar1 = Sound_FadeUpdate(param_2,param_1);
     return uVar1;
   }
   if (param_3 == 1) {
@@ -11865,11 +12052,12 @@ undefined4 Dispatch_ByMode(undefined4 param_1,undefined4 param_2,int param_3)
 
 
 
-// 009c6070  FUN_009c6070
+// 009c6070  Ctor_SetVtblAfterBase
 
-/* AI guess (low): Obj_SetVtableAfterBase - Calls base helper then sets vtable pointer */
+/* AI guess (low): Obj_SetVtableAfterBase - Calls base helper then sets vtable pointer
+   AI name (med): Runs base helper, then sets writer vtable */
 
-void FUN_009c6070(undefined4 param_1,undefined4 param_2)
+void Ctor_SetVtblAfterBase(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *in_ECX;
@@ -11900,11 +12088,12 @@ void Writer_DeletingDestructor(byte param_1)
 
 
 
-// 009c6140  FUN_009c6140
+// 009c6140  Ctor_SetVtblsAndDefaults
 
-/* AI guess (low): Ctor_SetVTablesAndDefaults - Sets vtables, zeroes fields, sets flags */
+/* AI guess (low): Ctor_SetVTablesAndDefaults - Sets vtables, zeroes fields, sets flags
+   AI name (med): Sets vtables, zeroes fields, stores flags and parameters */
 
-void FUN_009c6140(undefined4 param_1,undefined4 param_2,undefined1 param_3)
+void Ctor_SetVtblsAndDefaults(undefined4 param_1,undefined4 param_2,undefined1 param_3)
 
 {
   undefined4 *in_ECX;
@@ -12013,11 +12202,12 @@ void Obj_ScalarDeletingDtor(byte param_1)
 
 
 
-// 009c64f0  FUN_009c64f0
+// 009c64f0  Obj_ReleaseHandleAtOffset8
 
-/* AI guess (low): Wrap_0099f3e0 - Calls FUN_0099f3e0 only */
+/* AI guess (low): Wrap_0099f3e0 - Calls FUN_0099f3e0 only
+   AI name (med): Releases handle at +8 via helper, clears it */
 
-undefined4 FUN_009c64f0(void)
+undefined4 Obj_ReleaseHandleAtOffset8(void)
 
 {
   int in_ECX;
@@ -12031,11 +12221,12 @@ undefined4 FUN_009c64f0(void)
 
 
 
-// 009c6520  FUN_009c6520
+// 009c6520  Obj_InitWithHandle
 
-/* AI guess (low): Obj_InitWithHandle - zeroes fields and stores handle parameter */
+/* AI guess (low): Obj_InitWithHandle - zeroes fields and stores handle parameter
+   AI name (med): Zeroes fields and stores handle parameter */
 
-undefined4 FUN_009c6520(undefined4 param_1)
+undefined4 Obj_InitWithHandle(undefined4 param_1)
 
 {
   int in_ECX;
@@ -12089,11 +12280,12 @@ void Buffer_FreeTwoLocked(void)
 
 
 
-// 009c6610  FUN_009c6610
+// 009c6610  Locked_SetField8
 
-/* AI guess (low): Locked_Stub - Critical section wrapper, no work */
+/* AI guess (low): Locked_Stub - Critical section wrapper, no work
+   AI name (med): Stores value at +8 under critical section */
 
-undefined4 FUN_009c6610(undefined4 param_1)
+undefined4 Locked_SetField8(undefined4 param_1)
 
 {
   int in_ECX;
@@ -12159,11 +12351,12 @@ undefined4 Set_FlagByteLocked(undefined1 param_1)
 
 
 
-// 009c6720  FUN_009c6720
+// 009c6720  Locked_SetByteFieldE
 
-/* AI guess (low): CritSection_ReadFlag - Reads flag under critical section */
+/* AI guess (low): CritSection_ReadFlag - Reads flag under critical section
+   AI name (med): Stores byte at +0xE under critical section */
 
-undefined4 FUN_009c6720(undefined1 param_1)
+undefined4 Locked_SetByteFieldE(undefined1 param_1)
 
 {
   int in_ECX;
@@ -12176,11 +12369,12 @@ undefined4 FUN_009c6720(undefined1 param_1)
 
 
 
-// 009c6750  FUN_009c6750
+// 009c6750  Locked_SetHalfRadDeltaAt10
 
-/* AI guess (low): Param_SetHalfValue - under critical section stores half of computed value */
+/* AI guess (low): Param_SetHalfValue - under critical section stores half of computed value
+   AI name (med): Under lock, stores half of converted delta at +0x10 */
 
-undefined4 FUN_009c6750(undefined4 param_1)
+undefined4 Locked_SetHalfRadDeltaAt10(undefined4 param_1)
 
 {
   int in_ECX;
@@ -12195,11 +12389,12 @@ undefined4 FUN_009c6750(undefined4 param_1)
 
 
 
-// 009c6790  FUN_009c6790
+// 009c6790  Locked_SetHalfRadDeltaAt14
 
-/* AI guess (low): CritSection_HelperGuarded - Calls helper under critical section */
+/* AI guess (low): CritSection_HelperGuarded - Calls helper under critical section
+   AI name (med): Under lock, stores half of converted delta at +0x14 */
 
-undefined4 FUN_009c6790(undefined4 param_1)
+undefined4 Locked_SetHalfRadDeltaAt14(undefined4 param_1)
 
 {
   int in_ECX;
@@ -12282,11 +12477,12 @@ undefined4 Locked_SetDwordField24(undefined4 param_1)
 
 
 
-// 009c6890  FUN_009c6890
+// 009c6890  Locked_SetField28
 
-/* AI guess (low): Global_SetFieldLocked - locks critical section, stores field value */
+/* AI guess (low): Global_SetFieldLocked - locks critical section, stores field value
+   AI name (med): Stores value at +0x28 under critical section */
 
-undefined4 FUN_009c6890(undefined4 param_1)
+undefined4 Locked_SetField28(undefined4 param_1)
 
 {
   int in_ECX;
@@ -12367,11 +12563,12 @@ undefined4 Class_SetFieldLocked(undefined4 param_1)
 
 
 
-// 009c6980  FUN_009c6980
+// 009c6980  Locked_SetModeResetDefaults
 
-/* AI guess (low): CritSection_SetByteGuarded - Sets byte under critical section */
+/* AI guess (low): CritSection_SetByteGuarded - Sets byte under critical section
+   AI name (med): Under lock, on change to zero resets volume-related fields */
 
-undefined4 FUN_009c6980(char param_1)
+undefined4 Locked_SetModeResetDefaults(char param_1)
 
 {
   int in_ECX;
@@ -12446,11 +12643,12 @@ undefined4 CriticalLock_SetFlag(undefined1 param_1)
 
 
 
-// 009c6a70  FUN_009c6a70
+// 009c6a70  Audio_ForwardParamsToSound
 
-/* AI guess (low): Audio_ForwardParams - forwards fields to sound call */
+/* AI guess (low): Audio_ForwardParams - forwards fields to sound call
+   AI name (med): Forwards stored fields to sound engine call */
 
-void FUN_009c6a70(undefined4 param_1,undefined4 param_2)
+void Audio_ForwardParamsToSound(undefined4 param_1,undefined4 param_2)
 
 {
   int in_ECX;
@@ -12463,11 +12661,12 @@ void FUN_009c6a70(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c6aa0  FUN_009c6aa0
+// 009c6aa0  Arrays_BroadcastValueField
 
-/* AI guess (low): Arr_BroadcastValueField - Stores field value into entries of each array */
+/* AI guess (low): Arr_BroadcastValueField - Stores field value into entries of each array
+   AI name (med): Stores value field into last entry of each array */
 
-void FUN_009c6aa0(void)
+void Arrays_BroadcastValueField(void)
 
 {
   int iVar1;
@@ -12490,11 +12689,12 @@ void FUN_009c6aa0(void)
 
 
 
-// 009c6ae0  FUN_009c6ae0
+// 009c6ae0  Struct_CopyFromBlock30
 
-/* AI guess (low): Struct_CopyFromBlock30 - copies thirty dwords and stores self pointer */
+/* AI guess (low): Struct_CopyFromBlock30 - copies thirty dwords and stores self pointer
+   AI name (med): Copies thirty dwords from source block, stores self pointer */
 
-void FUN_009c6ae0(undefined4 *param_1)
+void Struct_CopyFromBlock30(undefined4 *param_1)
 
 {
   undefined4 *in_ECX;
@@ -12582,7 +12782,7 @@ undefined4 Audio_SetValueLocked(undefined4 param_1)
   
   EnterCriticalSection((LPCRITICAL_SECTION)&DAT_0195af58);
   *(undefined4 *)(in_ECX + 0x68) = param_1;
-  FUN_009c6aa0();
+  Arrays_BroadcastValueField();
   LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_0195af58);
   return 1;
 }
@@ -12638,7 +12838,7 @@ undefined4 Buffers_InitFromTable(int param_1,uint param_2,int param_3,uint param
     local_4 = 0x34;
   }
 LAB_009c6d38:
-  FUN_009c6aa0();
+  Arrays_BroadcastValueField();
   LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_0195af58);
   return local_4;
 }
@@ -12672,7 +12872,7 @@ Table_SetEntryLocked
   *puVar3 = param_3;
   puVar3[1] = param_4;
   puVar3[2] = param_5;
-  FUN_009c6aa0();
+  Arrays_BroadcastValueField();
   LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_0195af58);
   return 1;
 }
@@ -12765,11 +12965,12 @@ void Dtor_ReleaseBase(byte param_1)
 
 
 
-// 009c6f00  FUN_009c6f00
+// 009c6f00  Hash_InsertAndZeroFields
 
-/* AI guess (low): Wrap_Call_009a97c0 - Thin wrapper around one helper */
+/* AI guess (low): Wrap_Call_009a97c0 - Thin wrapper around one helper
+   AI name (med): Inserts into hash bucket, zeroes three fields */
 
-undefined4 FUN_009c6f00(void)
+undefined4 Hash_InsertAndZeroFields(void)
 
 {
   int in_ECX;
@@ -12821,16 +13022,17 @@ undefined4 Stream_ReadVoiceHeader(int *param_1,int *param_2)
 
 
 
-// 009c6fc0  FUN_009c6fc0
+// 009c6fc0  Ctor_DerivedDefaults
 
-/* AI guess (low): Ctor_DerivedDefaults - base init then sets default fields */
+/* AI guess (low): Ctor_DerivedDefaults - base init then sets default fields
+   AI name (med): Runs base constructor, sets derived vtable and defaults */
 
-void FUN_009c6fc0(undefined4 param_1,undefined4 param_2)
+void Ctor_DerivedDefaults(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *in_ECX;
   
-  FUN_009c1880(param_1,param_2);
+  Ctor_SetVtblZeroThreeFields(param_1,param_2);
   *in_ECX = &PTR_Dtor_ReleaseBase_00f64f08;
   in_ECX[0xc] = 0;
   in_ECX[0xd] = 0;
@@ -12841,11 +13043,12 @@ void FUN_009c6fc0(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c7000  FUN_009c7000
+// 009c7000  Dispatch_MessageTypeSwitch
 
-/* AI guess (low): Wrap_0098ca80 - Calls FUN_0098ca80 only */
+/* AI guess (low): Wrap_0098ca80 - Calls FUN_0098ca80 only
+   AI name (med): Switch on message type, forwards to handle virtuals */
 
-undefined4 FUN_009c7000(int param_1)
+undefined4 Dispatch_MessageTypeSwitch(int param_1)
 
 {
   int iVar1;
@@ -13032,7 +13235,7 @@ LAB_009c7466:
       local_c = 0;
       local_4 = 0xffffffff;
       AK_AllocWithInit3(8,0xffffffff,DAT_01106dd4);
-      FUN_009bb640(local_20);
+      List_AllocNodeForEach(local_20);
       for (piVar2 = local_20[0]; piVar2 != (int *)0x0; piVar2 = (int *)*piVar2) {
         piVar3 = (int *)HashTable_FindAndRef(piVar2[1]);
         if (piVar3 != (int *)0x0) {
@@ -13077,7 +13280,7 @@ LAB_009c7156:
     local_c = 0;
     local_4 = 0xffffffff;
     AK_AllocWithInit3(8,0xffffffff,DAT_01106dd4);
-    FUN_009bb640(local_20);
+    List_AllocNodeForEach(local_20);
     for (piVar2 = local_20[0]; piVar2 != (int *)0x0; piVar2 = (int *)*piVar2) {
       piVar3 = (int *)HashTable_FindAndRef(piVar2[1]);
       if (piVar3 != (int *)0x0) {
@@ -13086,7 +13289,7 @@ LAB_009c7156:
       }
     }
   }
-  FUN_009a1e80();
+  MemoryMgr_FreeThenDrainFree8();
 LAB_009c71dc:
   return 1;
 }
@@ -13317,11 +13520,12 @@ void Vec3_Normalize(float *param_1)
 
 
 
-// 009c7ba0  FUN_009c7ba0
+// 009c7ba0  Ctor_ZeroFieldsAndRecord
 
-/* AI guess (low): Obj_ConstructDefaults - Sets vtable and zeroes fields */
+/* AI guess (low): Obj_ConstructDefaults - Sets vtable and zeroes fields
+   AI name (med): Sets vtable, zeroes fields, resets record helper */
 
-void FUN_009c7ba0(void)
+void Ctor_ZeroFieldsAndRecord(void)
 
 {
   undefined4 *in_ECX;
@@ -13430,11 +13634,12 @@ undefined4 MemMgr_CreateEnginePools(void)
 
 
 
-// 009c7e90  FUN_009c7e90
+// 009c7e90  Ctor_ZeroRecordVtbl
 
-/* AI guess (low): Wrap_Forward_9cf4d0 - Forwards to FUN_009cf4d0 */
+/* AI guess (low): Wrap_Forward_9cf4d0 - Forwards to FUN_009cf4d0
+   AI name (med): Sets vtable, zeroes two fields, resets record helper */
 
-void FUN_009c7e90(void)
+void Ctor_ZeroRecordVtbl(void)
 
 {
   undefined4 *in_ECX;
@@ -13448,11 +13653,12 @@ void FUN_009c7e90(void)
 
 
 
-// 009c7eb0  FUN_009c7eb0
+// 009c7eb0  Global_CallVf8
 
-/* AI guess (low): Wrap_CallGlobalVtbl8 - calls virtual slot 8 on global object */
+/* AI guess (low): Wrap_CallGlobalVtbl8 - calls virtual slot 8 on global object
+   AI name (med): Calls virtual 0x8 on global object */
 
-void FUN_009c7eb0(void)
+void Global_CallVf8(void)
 
 {
                     /* WARNING: Could not recover jumptable at 0x009c7eb8. Too many branches */
@@ -13468,7 +13674,7 @@ void FUN_009c7eb0(void)
 void AK::SoundEngine::CancelBankCallbackCookie_dup(undefined4 param_1)
 
 {
-  FUN_009d0ac0(param_1);
+  Class_SetGainAt0xA0FromDb(param_1);
   return;
 }
 
@@ -13490,7 +13696,7 @@ void AK::SoundEngine::CancelBankCallbackCookie_dup(undefined4 param_1)
 void AK::SoundEngine::CancelBankCallbackCookie_dup(undefined4 param_1)
 
 {
-  FUN_009d0ae0(param_1);
+  Class_SetGainAt0xACFromDb(param_1);
   return;
 }
 
@@ -13507,15 +13713,16 @@ void AK::SoundEngine::CancelBankCallbackCookie_dup(undefined4 param_1)
 
 
 
-// 009c7f50  FUN_009c7f50
+// 009c7f50  Wrap_ForwardIfGlobalSet
 
-/* AI guess (low): Wrap_ConditionalForward_009c7f50 - forwards to FUN_009d0b00 when flag set */
+/* AI guess (low): Wrap_ConditionalForward_009c7f50 - forwards to FUN_009d0b00 when flag set
+   AI name (med): Forwards to helper when global flag is set */
 
-void FUN_009c7f50(undefined4 param_1)
+void Wrap_ForwardIfGlobalSet(undefined4 param_1)
 
 {
   if (DAT_0195afdc != 0) {
-    FUN_009d0b00(param_1);
+    Obj_SetFlagForwardedIfChild(param_1);
   }
   return;
 }
@@ -13581,11 +13788,12 @@ void w_LeaveCriticalSection(void)
 
 
 
-// 009c7ff0  FUN_009c7ff0
+// 009c7ff0  Getter_ActiveCueValue
 
-/* AI guess (low): Getter_ActiveCueValue - Returns value at 0xB0 of global object unless state 2 */
+/* AI guess (low): Getter_ActiveCueValue - Returns value at 0xB0 of global object unless state 2
+   AI name (med): Returns global field 0xB0 unless state is 2 */
 
-undefined4 FUN_009c7ff0(void)
+undefined4 Getter_ActiveCueValue(void)
 
 {
   if ((DAT_0195afdc == 0) || (*(int *)(DAT_0195afdc + 4) == 2)) {
@@ -13608,7 +13816,7 @@ undefined4 Audio_ReleaseHandle(undefined4 *param_1)
   if (param_1 == (undefined4 *)0x0) {
     return 0x1f;
   }
-  uVar1 = FUN_009cc770();
+  uVar1 = Obj_ReleaseSlotHandles();
   (**(code **)*param_1)(1);
   AK::MemoryMgr::Free(DAT_01106f94,param_1);
   return uVar1;
@@ -13616,11 +13824,12 @@ undefined4 Audio_ReleaseHandle(undefined4 *param_1)
 
 
 
-// 009c80c0  FUN_009c80c0
+// 009c80c0  Global_QueryFlagsVf4
 
-/* AI guess (low): Global_QueryFlagsVf4 - queries global via virtual slot four */
+/* AI guess (low): Global_QueryFlagsVf4 - queries global via virtual slot four
+   AI name (med): Queries global object via virtual 0x4 */
 
-void FUN_009c80c0(void)
+void Global_QueryFlagsVf4(void)
 
 {
   uint local_4;
@@ -13934,11 +14143,12 @@ void Obj_DtorOptionalFree(byte param_1)
 
 
 
-// 009c8a40  FUN_009c8a40
+// 009c8a40  Dtor_ResetVtblAndDeleteB
 
-/* AI guess (low): Obj_ResetVtableFree - resets vtable pointers, optional free */
+/* AI guess (low): Obj_ResetVtableFree - resets vtable pointers, optional free
+   AI name (med): Resets vtable pointers, optional delete by flag */
 
-void FUN_009c8a40(byte param_1)
+void Dtor_ResetVtblAndDeleteB(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -13953,16 +14163,17 @@ void FUN_009c8a40(byte param_1)
 
 
 
-// 009c8a70  FUN_009c8a70
+// 009c8a70  Obj_InitDefaultsWithVtable
 
-/* AI guess (low): Obj_InitDefaultsWithVtable - sets vtables and zeroes state fields */
+/* AI guess (low): Obj_InitDefaultsWithVtable - sets vtables and zeroes state fields
+   AI name (med): Sets vtables and zeroes state fields */
 
-void FUN_009c8a70(void)
+void Obj_InitDefaultsWithVtable(void)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = &PTR_FUN_00f65200;
+  *in_ECX = &PTR_Dtor_CleanupVtableAndDelete_00f65200;
   in_ECX[6] = 0;
   in_ECX[7] = 0;
   in_ECX[5] = &PTR_Obj_DtorOptionalFree_00f65138;
@@ -13977,16 +14188,17 @@ void FUN_009c8a70(void)
 
 
 
-// 009c8ab0  FUN_009c8ab0
+// 009c8ab0  Dtor_CleanupVtableAndDelete
 
-/* AI guess (low): Obj_DtorVtableChain - Resets vtable chain then frees base */
+/* AI guess (low): Obj_DtorVtableChain - Resets vtable chain then frees base
+   AI name (med): Resets vtable chain, cleanup helper, optional delete */
 
-void FUN_009c8ab0(byte param_1)
+void Dtor_CleanupVtableAndDelete(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = &PTR_FUN_00f65200;
+  *in_ECX = &PTR_Dtor_CleanupVtableAndDelete_00f65200;
   Obj_CleanupAndResetVtable();
   *in_ECX = &PTR_LAB_00f62e0c;
   if ((param_1 & 1) != 0) {
@@ -14050,7 +14262,7 @@ int Audio_InitSoundEngine(undefined4 *param_1)
      (DAT_0195afc0 = Class_CreateTimedObject(&DAT_0195afc4,0), DAT_0195afc0 == 0)) {
     return 2;
   }
-  iVar3 = FUN_009cb8c0(0x43ab8000);
+  iVar3 = Table_InitMatrixSlots(0x43ab8000);
   if (iVar3 != 1) {
     return iVar3;
   }
@@ -14079,7 +14291,7 @@ int Audio_InitSoundEngine(undefined4 *param_1)
     DAT_0195afdc = 0;
     return 2;
   }
-  DAT_0195afdc = FUN_009c7e90();
+  DAT_0195afdc = Ctor_ZeroRecordVtbl();
   if (DAT_0195afdc == 0) {
     return 2;
   }
@@ -14100,7 +14312,7 @@ int Audio_InitSoundEngine(undefined4 *param_1)
   }
   DAT_0195afe8 = 1;
 LAB_009c8d2c:
-  iVar3 = FUN_009c80c0();
+  iVar3 = Global_QueryFlagsVf4();
   if (iVar3 == 1) {
     iVar3 = 1;
   }
@@ -14128,11 +14340,12 @@ void Obj_ScalarDtorA(byte param_1)
 
 
 
-// 009c8d70  FUN_009c8d70
+// 009c8d70  Audio_GetOrCreateSingleton
 
-/* AI guess (low): Audio_GetOrCreateSingleton - Lazily creates shared object, replacing old */
+/* AI guess (low): Audio_GetOrCreateSingleton - Lazily creates shared object, replacing old
+   AI name (med): Lazily creates shared timed object, replacing previous one */
 
-undefined1 * FUN_009c8d70(void)
+undefined1 * Audio_GetOrCreateSingleton(void)
 
 {
   int iVar1;
@@ -14192,11 +14405,12 @@ short List_SumShortField0C(void)
 
 
 
-// 009c8e40  FUN_009c8e40
+// 009c8e40  Audio_CollectVoiceStates
 
-/* AI guess (low): Audio_CollectVoiceStates - walks voice list filling state records */
+/* AI guess (low): Audio_CollectVoiceStates - walks voice list filling state records
+   AI name (med): Walks voice list, fills state records with volume and flags */
 
-void FUN_009c8e40(undefined4 *param_1)
+void Audio_CollectVoiceStates(undefined4 *param_1)
 
 {
   int iVar1;
@@ -14218,17 +14432,17 @@ void FUN_009c8e40(undefined4 *param_1)
   local_3c = DAT_0195b004;
   if (DAT_0195b004 != DAT_0195b008) {
     do {
-      FUN_009c15f0(local_24);
-      fVar6 = (float10)FUN_009c15a0();
+      Ref_GetOrDefaultSentinel(local_24);
+      fVar6 = (float10)Getter_TotalDelayOrZero();
       local_40 = (float)fVar6;
-      cVar2 = FUN_009c1630();
+      cVar2 = Getter_HasValidIndexIfSet();
       if (cVar2 != '\0') {
-        fVar6 = (float10)FUN_009c15a0();
+        fVar6 = (float10)Getter_TotalDelayOrZero();
         local_40 = (float)(fVar6 + (float10)local_40);
       }
-      uVar3 = FUN_009c1590();
+      uVar3 = Getter_FieldOrMinusOne();
       for (iVar1 = *(int *)(*local_3c + 4); iVar1 != 0; iVar1 = *(int *)(iVar1 + 4)) {
-        iVar4 = FUN_009ccf70();
+        iVar4 = Obj_GetCurrentEntryField();
         if (iVar4 == 0) {
           param_1[1] = 0xffffffff;
         }
@@ -14238,7 +14452,7 @@ void FUN_009c8e40(undefined4 *param_1)
           param_1[2] = uVar5;
           param_1[3] = uVar3;
           *param_1 = *(undefined4 *)(iVar1 + 0xc);
-          FUN_009bbb00(local_14);
+          Stream_ReadNextSliceDescriptor(local_14);
           local_30 = *(undefined4 *)(iVar4 + 0xb8);
           local_2c = *(undefined4 *)(iVar4 + 0xbc);
           local_28 = *(undefined4 *)(iVar4 + 0xc0);
@@ -14250,7 +14464,7 @@ void FUN_009c8e40(undefined4 *param_1)
           *(undefined1 *)(param_1 + 9) = 0;
           param_1[8] = (float)(fVar6 + (float10)local_40);
           if (*(char *)(iVar1 + 0x5d) == '\0') {
-            iVar4 = FUN_009bb860(local_38);
+            iVar4 = Wrap_CallNodeRootValue(local_38);
             *(bool *)((int)param_1 + 0x25) = iVar4 == 2;
           }
           else {
@@ -14267,12 +14481,12 @@ void FUN_009c8e40(undefined4 *param_1)
 
 
 
-// 009c8fb0  FUN_009c8fb0
+// 009c8fb0  Handles_ForEachMatchingNotify
 
 /* AI guess (low): Handles_ForEachNotify - iterates registry entries matching id, calls FUN_009ce950
-    */
+   AI name (med): Iterates registry entries matching id, notifies each */
 
-void FUN_009c8fb0(int param_1,undefined4 param_2)
+void Handles_ForEachMatchingNotify(int param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -14284,16 +14498,16 @@ void FUN_009c8fb0(int param_1,undefined4 param_2)
   if (DAT_0195b004 != DAT_0195b008) {
     do {
       if (*(int *)(*piVar3 + 0x10) == param_1) {
-        FUN_009ce950(param_2);
+        Audio_SetLinearGainFromDb(param_2);
       }
       piVar3 = piVar3 + 1;
       puVar1 = DAT_01106fa0;
     } while (piVar3 != DAT_0195b008);
   }
   for (; puVar1 != (undefined4 *)0x0; puVar1 = (undefined4 *)*puVar1) {
-    iVar2 = FUN_009c1590();
+    iVar2 = Getter_FieldOrMinusOne();
     if (iVar2 == param_1) {
-      FUN_009ce950(param_2);
+      Audio_SetLinearGainFromDb(param_2);
     }
   }
   return;
@@ -14301,11 +14515,12 @@ void FUN_009c8fb0(int param_1,undefined4 param_2)
 
 
 
-// 009c9030  FUN_009c9030
+// 009c9030  Handles_ForEachMatchingIdApply
 
-/* AI guess (low): Audio_ForEachMatchingId - Iterates list applying callback on id match */
+/* AI guess (low): Audio_ForEachMatchingId - Iterates list applying callback on id match
+   AI name (med): Iterates handle lists, applies power helper on matching id */
 
-void FUN_009c9030(int param_1,undefined4 param_2)
+void Handles_ForEachMatchingIdApply(int param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -14324,7 +14539,7 @@ void FUN_009c9030(int param_1,undefined4 param_2)
     } while (piVar3 != DAT_0195b008);
   }
   for (; puVar1 != (undefined4 *)0x0; puVar1 = (undefined4 *)*puVar1) {
-    iVar2 = FUN_009c1590();
+    iVar2 = Getter_FieldOrMinusOne();
     if (iVar2 == param_1) {
       w__CIpow(param_2);
     }
@@ -14350,16 +14565,16 @@ void Audio_ForEachMatchingId(int param_1,undefined4 param_2)
   if (DAT_0195b004 != DAT_0195b008) {
     do {
       if (*(int *)(*piVar3 + 0x10) == param_1) {
-        FUN_009ce9a0(param_2);
+        Audio_SetAltLinearGainFromDb(param_2);
       }
       piVar3 = piVar3 + 1;
       puVar1 = DAT_01106fa0;
     } while (piVar3 != DAT_0195b008);
   }
   for (; puVar1 != (undefined4 *)0x0; puVar1 = (undefined4 *)*puVar1) {
-    iVar2 = FUN_009c1590();
+    iVar2 = Getter_FieldOrMinusOne();
     if (iVar2 == param_1) {
-      FUN_009ce9a0(param_2);
+      Audio_SetAltLinearGainFromDb(param_2);
     }
   }
   return;
@@ -14367,11 +14582,12 @@ void Audio_ForEachMatchingId(int param_1,undefined4 param_2)
 
 
 
-// 009c9130  FUN_009c9130
+// 009c9130  Handles_ForEachMatchingIdApplyB
 
-/* AI guess (low): Obj_ApplyPowForMatching - Iterates containers, applies power helper on matches */
+/* AI guess (low): Obj_ApplyPowForMatching - Iterates containers, applies power helper on matches
+   AI name (med): Duplicate of sibling: applies helper on matching id */
 
-void FUN_009c9130(int param_1,undefined4 param_2)
+void Handles_ForEachMatchingIdApplyB(int param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -14390,7 +14606,7 @@ void FUN_009c9130(int param_1,undefined4 param_2)
     } while (piVar3 != DAT_0195b008);
   }
   for (; puVar1 != (undefined4 *)0x0; puVar1 = (undefined4 *)*puVar1) {
-    iVar2 = FUN_009c1590();
+    iVar2 = Getter_FieldOrMinusOne();
     if (iVar2 == param_1) {
       w__CIpow(param_2);
     }
@@ -14400,11 +14616,12 @@ void FUN_009c9130(int param_1,undefined4 param_2)
 
 
 
-// 009c91b0  FUN_009c91b0
+// 009c91b0  Handles_ForEachMatchingIdNotify
 
-/* AI guess (low): Obj_ProcessIndexed - Processes indexed entry via helpers */
+/* AI guess (low): Obj_ProcessIndexed - Processes indexed entry via helpers
+   AI name (med): Iterates handle lists, notifies entries matching id */
 
-void FUN_009c91b0(int param_1,undefined4 param_2)
+void Handles_ForEachMatchingIdNotify(int param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -14416,16 +14633,16 @@ void FUN_009c91b0(int param_1,undefined4 param_2)
   if (DAT_0195b004 != DAT_0195b008) {
     do {
       if (*(int *)(*piVar3 + 0x10) == param_1) {
-        FUN_009ce920(param_2);
+        Obj_SetByteFieldIfEnabled(param_2);
       }
       piVar3 = piVar3 + 1;
       puVar1 = DAT_01106fa0;
     } while (piVar3 != DAT_0195b008);
   }
   for (; puVar1 != (undefined4 *)0x0; puVar1 = (undefined4 *)*puVar1) {
-    iVar2 = FUN_009c1590();
+    iVar2 = Getter_FieldOrMinusOne();
     if (iVar2 == param_1) {
-      FUN_009ce920(param_2);
+      Obj_SetByteFieldIfEnabled(param_2);
     }
   }
   return;
@@ -14433,19 +14650,20 @@ void FUN_009c91b0(int param_1,undefined4 param_2)
 
 
 
-// 009c9230  FUN_009c9230
+// 009c9230  Handles_NotifyMatchingOwner
 
 /* AI guess (low): Audio_NotifyMatchingOwner_009c9230 - walks list and notifies entries with
-   matching owner */
+   matching owner
+   AI name (med): Walks list, notifies entries whose owner matches */
 
-void FUN_009c9230(int param_1,undefined4 param_2)
+void Handles_NotifyMatchingOwner(int param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
   
   for (puVar1 = DAT_01106fa0; puVar1 != (undefined4 *)0x0; puVar1 = (undefined4 *)*puVar1) {
     if (*(int *)(puVar1[2] + 0x70) == param_1) {
-      FUN_009ce920(param_2);
+      Obj_SetByteFieldIfEnabled(param_2);
     }
   }
   return;
@@ -14466,7 +14684,7 @@ void Audio_StopMatchingId(int param_1)
   if (DAT_0195b004 != DAT_0195b008) {
     do {
       if (*(int *)(*piVar1 + 0x10) == param_1) {
-        FUN_009ce570();
+        Audio_SetStateStopped();
       }
       piVar1 = piVar1 + 1;
     } while (piVar1 != DAT_0195b008);
@@ -14476,11 +14694,12 @@ void Audio_StopMatchingId(int param_1)
 
 
 
-// 009c92a0  FUN_009c92a0
+// 009c92a0  Handles_ForEachCallRange
 
-/* AI guess (low): Range_ForEachCall - Calls helper for each pointer in range */
+/* AI guess (low): Range_ForEachCall - Calls helper for each pointer in range
+   AI name (med): Calls helper for each pointer in range */
 
-void FUN_009c92a0(void)
+void Handles_ForEachCallRange(void)
 
 {
   int iVar1;
@@ -14488,11 +14707,11 @@ void FUN_009c92a0(void)
   iVar1 = DAT_0195b004;
   if (DAT_0195b004 != DAT_0195b008) {
     do {
-      FUN_009ce570();
+      Audio_SetStateStopped();
       iVar1 = iVar1 + 4;
     } while (iVar1 != DAT_0195b008);
   }
-  FUN_009ce570();
+  Audio_SetStateStopped();
   return;
 }
 
@@ -14577,7 +14796,7 @@ undefined4 Lookup_FindMatchingNode(int *param_1)
     do {
       iVar4 = *piVar5;
       for (iVar3 = *(int *)(iVar4 + 4); iVar3 != 0; iVar3 = *(int *)(iVar3 + 4)) {
-        iVar2 = FUN_009ccf70();
+        iVar2 = Obj_GetCurrentEntryField();
         if (iVar2 == iVar1) {
           param_1[4] = iVar3;
           param_1[3] = iVar4;
@@ -14590,7 +14809,7 @@ undefined4 Lookup_FindMatchingNode(int *param_1)
   if (DAT_0195b00c != 0) {
     iVar4 = DAT_0195b00c;
     do {
-      iVar3 = FUN_009ccf70();
+      iVar3 = Obj_GetCurrentEntryField();
       if (iVar3 == iVar1) {
         return 1;
       }
@@ -14602,11 +14821,12 @@ undefined4 Lookup_FindMatchingNode(int *param_1)
 
 
 
-// 009c9400  FUN_009c9400
+// 009c9400  Scene_FindOwnerOfTarget
 
-/* AI guess (low): Scene_FindOwnerOfTarget - finds parent holding matching sub-object */
+/* AI guess (low): Scene_FindOwnerOfTarget - finds parent holding matching sub-object
+   AI name (med): Finds parent entry holding matching sub-object, returns status */
 
-undefined4 FUN_009c9400(int param_1,int *param_2,int *param_3)
+undefined4 Scene_FindOwnerOfTarget(int param_1,int *param_2,int *param_3)
 
 {
   int iVar1;
@@ -14626,7 +14846,7 @@ undefined4 FUN_009c9400(int param_1,int *param_2,int *param_3)
     do {
       iVar2 = *piVar5;
       for (iVar3 = *(int *)(iVar2 + 4); iVar3 != 0; iVar3 = *(int *)(iVar3 + 4)) {
-        iVar4 = FUN_009ccf70();
+        iVar4 = Obj_GetCurrentEntryField();
         if (*(int *)(iVar4 + 0x5c) == iVar1) {
           *param_2 = iVar2;
           *param_3 = iVar3;
@@ -14641,11 +14861,12 @@ undefined4 FUN_009c9400(int param_1,int *param_2,int *param_3)
 
 
 
-// 009c9480  FUN_009c9480
+// 009c9480  Factory_CreateVoiceObj500
 
-/* AI guess (low): Unk_FreeDispatch_009c9480 - Helper dispatch with AK free calls */
+/* AI guess (low): Unk_FreeDispatch_009c9480 - Helper dispatch with AK free calls
+   AI name (med): Allocates 500-byte voice object, starts or kills it, cleans up on fail */
 
-int FUN_009c9480(int param_1,undefined4 param_2,undefined4 *param_3)
+int Factory_CreateVoiceObj500(int param_1,undefined4 param_2,undefined4 *param_3)
 
 {
   undefined4 *puVar1;
@@ -14660,7 +14881,7 @@ int FUN_009c9480(int param_1,undefined4 param_2,undefined4 *param_3)
     iVar2 = 2;
   }
   else {
-    *puVar1 = &PTR_FUN_00f651fc;
+    *puVar1 = &PTR_Dtor_ResetVtblAndDeleteB_00f651fc;
     puVar1[6] = 0;
     puVar1[7] = 0;
     puVar1[5] = &PTR_LAB_00f65154;
@@ -14676,12 +14897,12 @@ int FUN_009c9480(int param_1,undefined4 param_2,undefined4 *param_3)
     if (iVar2 == 0x2e) {
       return 0x2e;
     }
-    FUN_009cc940();
-    FUN_009cc770();
+    Obj_CombineSlotResults();
+    Obj_ReleaseSlotHandles();
     (**(code **)*puVar1)(1);
     AK::MemoryMgr::Free(DAT_01106f94,puVar1);
   }
-  FUN_009bba00();
+  State_ClearField0xa8();
   Thunk_Forward0099bd70(1);
   *param_3 = 0;
   return iVar2;
@@ -14846,8 +15067,8 @@ void List_DestroyAllNodes(undefined4 *param_1)
       }
       param_1[3] = param_1[3] + -1;
     }
-    FUN_009cc940();
-    FUN_009cc770();
+    Obj_CombineSlotResults();
+    Obj_ReleaseSlotHandles();
     if (puVar2 != (undefined4 *)0x0) {
       (**(code **)*puVar2)(1);
     }
@@ -14866,11 +15087,12 @@ void List_DestroyAllNodes(undefined4 *param_1)
 
 
 
-// 009c98d0  FUN_009c98d0
+// 009c98d0  Array_FlushPendingLists
 
-/* AI guess (low): Array_FlushPending - flushes pending entries */
+/* AI guess (low): Array_FlushPending - flushes pending entries
+   AI name (med): Destroys all pending list nodes and resets list end */
 
-void FUN_009c98d0(void)
+void Array_FlushPendingLists(void)
 
 {
   undefined4 *puVar1;
@@ -15068,11 +15290,12 @@ void List_MoveAllToFreeList(void)
 
 
 
-// 009c9b60  FUN_009c9b60
+// 009c9b60  Req_PostRecordCodeFromFlag
 
-/* AI guess (low): Obj_DispatchResult - Dispatches and maps result to status */
+/* AI guess (low): Obj_DispatchResult - Dispatches and maps result to status
+   AI name (med): Builds request record, copies node, returns status code */
 
-undefined4 FUN_009c9b60(undefined4 param_1,char param_2)
+undefined4 Req_PostRecordCodeFromFlag(undefined4 param_1,char param_2)
 
 {
   int iVar1;
@@ -15098,11 +15321,12 @@ undefined4 FUN_009c9b60(undefined4 param_1,char param_2)
 
 
 
-// 009c9bc0  FUN_009c9bc0
+// 009c9bc0  Lookup_ProbeRecordCode2
 
-/* AI guess (low): Lookup_ProbeResult - probes lookup and returns status code */
+/* AI guess (low): Lookup_ProbeResult - probes lookup and returns status code
+   AI name (med): Builds record with code 2, probes pool, returns status */
 
-int FUN_009c9bc0(undefined4 param_1)
+int Lookup_ProbeRecordCode2(undefined4 param_1)
 
 {
   int iVar1;
@@ -15123,11 +15347,12 @@ int FUN_009c9bc0(undefined4 param_1)
 
 
 
-// 009c9c00  FUN_009c9c00
+// 009c9c00  Req_PostRecordCode5
 
-/* AI guess (low): Req_SubmitStructAndResult - fills struct, submits, maps result to 1/2 */
+/* AI guess (low): Req_SubmitStructAndResult - fills struct, submits, maps result to 1/2
+   AI name (med): Builds request record with code 5, returns status */
 
-undefined4 FUN_009c9c00(undefined4 param_1)
+undefined4 Req_PostRecordCode5(undefined4 param_1)
 
 {
   int iVar1;
@@ -15153,11 +15378,12 @@ undefined4 FUN_009c9c00(undefined4 param_1)
 
 
 
-// 009c9c50  FUN_009c9c50
+// 009c9c50  Audio_PostRecordCode3
 
-/* AI guess (low): Audio_CreateEventHandle - builds event arguments and calls helper */
+/* AI guess (low): Audio_CreateEventHandle - builds event arguments and calls helper
+   AI name (med): Builds request record with code 3, returns status */
 
-undefined4 FUN_009c9c50(undefined4 param_1)
+undefined4 Audio_PostRecordCode3(undefined4 param_1)
 
 {
   int iVar1;
@@ -15183,11 +15409,12 @@ undefined4 FUN_009c9c50(undefined4 param_1)
 
 
 
-// 009c9ca0  FUN_009c9ca0
+// 009c9ca0  Audio_PostRecordCode4
 
-/* AI guess (low): Wrap_Call_009c9a60 - Thin wrapper around one helper */
+/* AI guess (low): Wrap_Call_009c9a60 - Thin wrapper around one helper
+   AI name (med): Builds request record with code 4, returns status */
 
-undefined4 FUN_009c9ca0(undefined4 param_1)
+undefined4 Audio_PostRecordCode4(undefined4 param_1)
 
 {
   int iVar1;
@@ -15229,7 +15456,7 @@ undefined4 * AK_CreateObject8c(undefined4 param_1)
   if (puVar1 == (undefined4 *)0x0) {
     return (undefined4 *)0x0;
   }
-  *puVar1 = &PTR_FUN_00f65200;
+  *puVar1 = &PTR_Dtor_CleanupVtableAndDelete_00f65200;
   puVar1[6] = 0;
   puVar1[7] = 0;
   puVar1[5] = &PTR_Obj_DtorOptionalFree_00f65138;
@@ -15252,7 +15479,7 @@ undefined4 * AK_CreateObject8c(undefined4 param_1)
   }
   local_8 = 1;
 LAB_009c9d75:
-  uVar2 = FUN_009c1590();
+  uVar2 = Getter_FieldOrMinusOne();
   puVar1[4] = uVar2;
   puVar1[1] = 0;
   puVar1[2] = 0;
@@ -15276,11 +15503,12 @@ LAB_009c9d75:
 
 
 
-// 009c9df0  FUN_009c9df0
+// 009c9df0  Pool_FreeEntriesStateTwo
 
-/* AI guess (low): Unk_FreeChain - Calls several helpers and frees */
+/* AI guess (low): Unk_FreeChain - Calls several helpers and frees
+   AI name (med): Unlinks and frees list entries whose state is two */
 
-void FUN_009c9df0(int param_1)
+void Pool_FreeEntriesStateTwo(int param_1)
 
 {
   undefined4 *puVar1;
@@ -15294,11 +15522,11 @@ void FUN_009c9df0(int param_1)
   puVar1 = *(undefined4 **)(param_1 + 4);
   while (puVar2 = puVar1, puVar2 != (undefined4 *)0x0) {
     if (puVar2[6] == 2) {
-      FUN_009ce910(puVar2 + 5);
+      Stub_ReturnOne(puVar2 + 5);
       puVar3 = (undefined4 *)0x0;
       puVar1 = DAT_01106fc0;
       while (puVar4 = puVar1, puVar4 != (undefined4 *)0x0) {
-        iVar5 = FUN_009ccf70();
+        iVar5 = Obj_GetCurrentEntryField();
         if (puVar4[1] == iVar5) {
           puVar1 = (undefined4 *)*puVar4;
           if (puVar4 == DAT_01106fc0) {
@@ -15330,7 +15558,7 @@ void FUN_009c9df0(int param_1)
         *(undefined4 **)(param_1 + 8) = local_4;
       }
       *(int *)(param_1 + 0xc) = *(int *)(param_1 + 0xc) + -1;
-      FUN_009cc770();
+      Obj_ReleaseSlotHandles();
       (**(code **)*puVar2)(1);
       AK::MemoryMgr::Free(DAT_01106f94,puVar2);
     }
@@ -15509,7 +15737,7 @@ undefined4 Audio_ShutdownEngine_009ca110(void)
   bool bVar1;
   undefined4 *puVar2;
   
-  FUN_009c98d0();
+  Array_FlushPendingLists();
   List_FreeOwnedObjects();
   DAT_0195b00c = 0;
   _DAT_0195b010 = 0;
@@ -15579,11 +15807,12 @@ undefined4 Audio_ShutdownEngine_009ca110(void)
 
 
 
-// 009ca2c0  FUN_009ca2c0
+// 009ca2c0  Registry_FindAndActivate
 
-/* AI guess (low): Registry_FindAndActivate - searches registry by id, activates match */
+/* AI guess (low): Registry_FindAndActivate - searches registry by id, activates match
+   AI name (med): Finds registry entry by id, creates object, activates source */
 
-int FUN_009ca2c0(void)
+int Registry_FindAndActivate(void)
 
 {
   char cVar1;
@@ -15593,12 +15822,12 @@ int FUN_009ca2c0(void)
   undefined4 local_14;
   int local_10 [4];
   
-  FUN_009bbb90(&local_14);
-  iVar2 = FUN_009c1590();
+  Obj_QueryPropertyVf6c(&local_14);
+  iVar2 = Getter_FieldOrMinusOne();
   piVar4 = DAT_0195b004;
   while( true ) {
     if (piVar4 == DAT_0195b008) {
-      FUN_009c15f0(local_10);
+      Ref_GetOrDefaultSentinel(local_10);
       iVar2 = AK_CreateObject8c(local_14);
       if (iVar2 != 0) {
         iVar3 = (**(code **)(*DAT_0195afdc + 0x18))(iVar2 + 0x14);
@@ -15607,13 +15836,13 @@ int FUN_009ca2c0(void)
         }
         if (DAT_0195afdc[1] == 2) {
           if (DAT_01106f9c == '\0') {
-            FUN_009d0b30();
+            Obj_CallChildSlot4IfSet();
           }
           else {
-            FUN_009d0f30();
+            Audio_ReloadSource();
           }
         }
-        if ((local_10[0] != -2) && (cVar1 = FUN_009c15e0(), cVar1 == '\0')) {
+        if ((local_10[0] != -2) && (cVar1 = Getter_IsInstanceIfSet(), cVar1 == '\0')) {
           AudioStream_SwitchSource(0xffffffff);
         }
       }
@@ -15642,7 +15871,7 @@ void Pool_RemoveFinished(void)
   if (DAT_0195b004 != DAT_0195b008) {
     do {
       iVar1 = *piVar2;
-      FUN_009c9df0(iVar1);
+      Pool_FreeEntriesStateTwo(iVar1);
       if ((*(int *)(iVar1 + 0x18) == 1) || (*(int *)(iVar1 + 0xc) != 0)) {
         piVar2 = piVar2 + 1;
       }
@@ -15677,7 +15906,7 @@ int * Registry_FindOrCreate(int param_1)
   do {
     if (puVar1 == (undefined4 *)0x0) {
 LAB_009ca442:
-      FUN_009bbb90(&local_4);
+      Obj_QueryPropertyVf6c(&local_4);
       piVar2 = (int *)Audio_CreateChannelObject(param_1,local_4);
       if ((piVar2 != (int *)0x0) && (iVar3 = AudioStream_SwitchSource(param_1), iVar3 != 1)) {
         (**(code **)(*piVar2 + 8))(0);

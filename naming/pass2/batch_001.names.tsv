@@ -1,0 +1,301 @@
+address	name	confidence	reason
+00402e00	Stub_NoOp_00402e00	med	Empty void body, returns immediately
+00403270	Shutdown_ResetPendingAndClearGlobal	med	Calls Class_ResetPendingState then nulls DAT_01279fd8
+00404ec0	Sync_CriticalSectionSpinLoop	med	Enter/leave critical section around dummy counter loop
+00405aa0	Unk_LargeStackParser	low	Body truncated; only large stack frame visible
+00407a20	Stub_NoOp_00407a20	med	Empty void body
+00407a50	Stub_ReturnConst_00407a50	med	Returns fixed constant 0x8876086c only
+00407a60	Stub_ReturnConst_00407a60	med	Returns fixed constant 0x8876086c only
+00407a70	Stub_ReturnConst_00407a70	med	Returns fixed constant 0x8876086c only
+00407a80	Stub_ReturnConst_00407a80	med	Returns fixed constant 0x8876086c only
+00407a90	Stub_ReturnConst_00407a90	med	Returns fixed constant 0x8876086c only
+00407aa0	Stub_ReturnConst_00407aa0	med	Returns fixed constant 0x8876086c only
+00407ad0	Unk_GetField0x20	low	Returns dword at this+0x20, no other evidence
+00407c10	Stub_NoOp_00407c10	med	Empty void body
+00407c50	Stub_ReturnTrue_00407c50	med	Returns constant 1, no side effects
+00407c70	Stub_ReturnTrue_00407c70	med	Returns constant 1, no side effects
+00407c90	Stub_ReturnTrue_00407c90	med	Returns constant 1, no side effects
+00407cc0	Stub_ReturnFalse_00407cc0	med	Returns constant 0 byte
+00407ce0	Stub_ReturnTrue_00407ce0	med	Returns constant 1, no side effects
+00407d10	Stub_NoOp_00407d10	med	Empty void body
+00407d30	Stub_NoOp_00407d30	med	Empty void body
+00407d50	Stub_NoOp_00407d50	med	Empty void body
+00407db0	Stub_ReturnTrue_00407db0	med	Returns constant 1, no side effects
+00407dc0	Stub_ReturnTrue_00407dc0	med	Returns constant 1, no side effects
+00407dd0	Stub_ReturnTrue_00407dd0	med	Returns constant 1, no side effects
+00407de0	Stub_ReturnTrue_00407de0	med	Returns constant 1, no side effects
+00407e90	Stub_ReturnTrue_00407e90	med	Returns constant 1, no side effects
+00407ee0	Stub_ReturnTrue_00407ee0	med	Returns constant 1, no side effects
+00407ef0	Stub_ReturnTrue_00407ef0	med	Returns constant 1, no side effects
+00407fd0	Stub_ReturnTrue_00407fd0	med	Returns constant 1, no side effects
+00407ff0	Stub_ReturnTrue_00407ff0	med	Returns constant 1, no side effects
+00408010	Stub_ReturnTrue_00408010	med	Returns constant 1, no side effects
+00408020	Stub_ReturnTrue_00408020	med	Returns constant 1, no side effects
+00408050	Stub_ReturnTrue_00408050	med	Returns constant 1, no side effects
+00408080	Stub_ReturnTrue_00408080	med	Returns constant 1, no side effects
+00408110	Stub_NoOp_00408110	med	Empty void body
+00408150	Stub_NoOp_00408150	med	Empty void body
+00408160	Stub_NoOp_00408160	med	Empty void body
+00408190	Stub_NoOp_00408190	med	Empty void body
+004081a0	Stub_NoOp_004081a0	med	Empty void body
+004081f0	Stub_NoOp_004081f0	med	Empty void body
+00408210	Stub_NoOp_00408210	med	Empty void body
+00408230	Stub_NoOp_00408230	med	Empty void body
+00408270	Wrap_TwoStepCleanup	med	Calls two unnamed cleanup routines in sequence
+00408350	Scene_ApplyModeFlags	med	Stores flags, virtual call slot 0x28, sets globals
+004089b0	Unk_IsFlag0x44Or0x4e	low	Returns 1 if either byte flag 0x44 or 0x4e set
+00408bf0	Ctor_SetTypeTag14_00408bf0	med	Zeroes object, writes type tag 0x14 and one value
+00408d20	Query_GetPairFromHandle	med	Helper call; copies two out values on success
+00408d80	Xui_CallWithScratch_00408d80	low	Two calls on local temporaries, purpose unclear
+00409170	Registry_AddFiveAndSetFlag	med	Packs five params, Registry_AddEntryChecked, sets this+0x34
+004091d0	Registry_AddFivePacked	med	Packs five args, Registry_AddEntryChecked with flag 0
+00409340	Assign_FromOptionalField4	med	Copies field+4 to output, or zeroes it when param null
+00409420	Unk_IsDefaultSentinelState	low	Compares fields +0x48 and +0x4c to default sentinels
+0040c000	Wrap_FreeOrReleaseNoReturn	med	Forwards to noreturn Mem_FreeOrRelease with descriptor
+0040f8e0	Unk_BothFlags0x6ccAnd0x6d6Clear	low	Returns 1 if byte flags at 0x6cc and 0x6d6 clear
+00410180	View_SetGlobalRectAndFlag	med	Writes four floats and a flag into global object
+004101e0	Class_NotifyIfActiveTarget	med	Compares global to this+0x68, then calls 00408d80
+00410210	Class_UpdateSubobjAndTime	med	Calls subobject slot 0x44, Audio_ResumeAll, stores perf time
+00410280	Unk_SetField0x6C	low	Stores parameter at this+0x6C
+00410290	Unk_SetField0x70	low	Stores parameter at this+0x70
+004102a0	State_CanHandleCode0x37	med	Checks state at +0x70 against code 0x37
+00410320	Ctl_ActivateCurrentItem	med	Activates child item via handle lookups and FUN_00b84861
+00410370	Obj_UpdateChildStateAndSync	med	Nested owner checks; state sync helpers; restores field 0x38
+00411680	List_RelinkNodeBeforeSentinel	med	Unlinks node and reinserts it before list sentinel
+004126f0	Init_SlotTableDefaults	med	Sets slot defaults, byte table to 1, memsets 0x208 bytes
+00414420	State_UpdateRetryCounters	low	State flags and retry counters; no strings
+00414590	Sound_ResetListenerState	med	Calls RenderAudio, then resets listener globals from cache entry
+00415000	Wrap_RbTreeIncrement_00415000	med	Single call wrapper to RbTree_IncrementIter
+00415010	Wrap_TreeIterIncrement_00415010	med	Single call wrapper to TreeIter_Increment
+00415020	Wrap_TreeIterNext_00415020	med	Single call wrapper to Tree_IterNext
+00419da0	Wrap_TreeIterIncrement_00419da0	med	Single call wrapper to TreeIter_Increment
+00419db0	Wrap_TreeIterNext_00419db0	med	Single call wrapper to Tree_IterNext
+0041efd0	GameState_UpdatePerFrameFlags	med	Releases subobjects, updates global state flags by mode
+0041f100	Wrap_ClearCallbackQueue	med	Forwards call to Class_ClearCallbackQueue
+0041f190	Obj_ClearListAndFreeField4	med	Calls List_ClearNodes then frees member pointer
+0041f1b0	List_InsertNodeAfterAlloc	med	Allocates node, relinks list pointers
+0041fea0	Xui_LoadScenePathAndDispatch	med	LoadXuiScenePath, dispatch, insert, free temp path
+004224a0	Wrap_ReleaseRefArrayRange	med	Forwards two args to ReleaseRefArrayRange
+00422740	Wrap_ReleaseSlotArrayRefs	med	Forwards two args to ReleaseSlotArrayRefs
+00422760	Wrap_RefPairArrayRelease	med	Forwards two args to RefPairArray_ReleaseRange
+00422b10	Dtor_EraseRangeAndFreeBuffer	med	Erases tree range, then frees buffer at field 4
+004238c0	Menu_SetCurrentItem	med	Swaps current item, XuiAlert for previous, slot 0x4c
+00426430	Wrap_ClearRange18	med	Forwards two args to Array_ClearRange18
+00427340	Init_ZeroFillStore_00427340	low	Header init, memset, stores two dword fields
+004273a0	Handle_QueryValue_004273a0	low	Calls two helpers, returns out value
+004273d0	Xui_CallWithScratch_004273d0	low	Temp object then forwards parameter to handle call
+00427400	Handle_QueryPairOut_00427400	low	Helper call; writes second result to out pointer
+00427470	Unk_XuiQueryMasked	low	Queries helper value, masks by status result
+004274b0	Xui_CallWithScratch_004274b0	low	Scratch object then generic handle helper call
+00427560	Wrap_ForwardFiveToMember	med	Thiscall forwarder of five args to FUN_00b81691
+00427700	Mem_AllocWithFloatConst	med	Forwards param with fixed float constant to Mem_AllocWithTlsHeap
+00427780	Class_ResetField38	med	Frees handle at field 0x38 via FUN_004238c0, zeroes it
+00427ab0	Iter_WalkChildrenRecursive	med	Recursive child walk; returns 0x80300017 when empty
+00427b20	Mgr_TryResolveAndLoad	low	Guarded check, then two helper calls
+00427b70	Unk_PlayRangeOrStop	med	Plays range via FUN_00b81691 or stops via FUN_00b84354
+00427bd0	Ctrl_UpdateSelectionState	low	Flag and handle state machine; no strings
+00427ca0	Obj_SetFlagAndRefresh	med	Stores field, sets flag byte, calls Ctrl_UpdateSelectionState
+00427e70	Unk_QueryFlagToOutput	low	Queries control int; sets output flag if zero
+00428040	Class_ForwardRecordToItem	med	Handle lookup, then forwards 20-byte record to call
+004280a0	Unk_QueryFlagPair	low	Query helper, then writes two result flags
+00428100	Unk_ForwardRecordToHandle	low	Handle query, then forwards copied struct to call
+00428530	Class_ResetState	med	Base init, memset, FUN_00b7aeca call
+00428770	Ctor_SetTypeTag14_00428770	med	Zeroes fields, writes type tag 0x14
+004287e0	Xui_CallWithScratch_004287e0	low	Helper with scratch rect, then Xui call
+00428890	Startup_AdvanceFlagStage	med	Two-stage startup flags; plays logo and opening movie
+00428ca0	Ctor_SetTypeTag14_00428ca0	med	Zeroes fields, writes type tag 0x14
+00428cf0	Thunk_VariantResetHandle	med	Thin thunk to Variant_ResetHandle
+00428d70	Xui_CallWithScratch_00428d70	low	Class_ResetAndSetFirst then B7ADF4 helper call
+004298f0	Init_ZeroFillStore_004298f0	low	Reset helper, memset, stores one field
+00429920	Init_ZeroFillStore_00429920	low	Reset helper, memset, stores one field
+004299b0	Init_ZeroFillStore_004299b0	low	Reset helper, memset, stores one field
+004299e0	Init_ZeroFillOnly_004299e0	low	Reset helper then memset; no store
+00429a60	Init_ZeroFillStore_00429a60	low	Reset helper, memset, stores one dword
+00429b50	Query_IsValueSetMasked	low	Helper reads value, returns status-masked flag
+00429b90	Class_SetValueById	low	Builds value and calls helper by id
+00429bd0	Xui_QueryPairValues	med	Calls helper then copies two out values
+00429c30	Get_ResolvedResult	low	Two helpers, returns out value
+00429c60	Xui_ReleaseWithScratch	low	Scratch helper then handle release call
+00429c90	Wrap_ForwardResultToB7bdd2	med	Forwards helper result to FUN_00b7bdd2
+00429cb0	Lookup_GetValueByKey	low	Lookup helper, returns output value
+00429cf0	Wrap_InitThenB7adf4	low	Init helper, then shared B7adf4 routine
+00429d20	Class_GetValueById	low	Queries value by id and returns it
+00429d50	Query_GetIntOrZero	med	Helper call; returns int, clamped to zero
+00429d90	Unk_HandleTempBufCall_A	low	Two helpers on local buffers; no strings
+00429dd0	Xui_CallWithScratch_00429dd0	low	Two helper calls with local temp buffers
+00429e00	Xui_CallWithScratch_00429e00	low	Same pattern as neighbours, other init helper
+0042a540	Query_BoolFromSubobjectA	med	Calls helper on field 4, stores bool result
+0042a570	Stub_ReturnZero_0042a570	med	Returns constant zero
+0042b570	State_TryAdvanceToLoading	med	Checks state 7 and flags, moves to load path
+0042b6d0	GetActiveSlotFlag0x106	med	Reads byte 0x106 from active slot cache entry
+0042bbd0	Unk_BuildSlotTableFromGlobals	low	Fills struct from global tables; large branchy body
+0042bf60	Menu_RefreshTransitionState	med	Anim calls on element handles; refreshes transition state
+0042c240	Ctor_SetTypeTag14_0042c240	med	Zeroes fields, writes type tag 0x14 and owner
+0042c2b0	Init_ZeroFillStore_0042c2b0	low	Init helper, memset, stores value
+0042c370	Xui_CallWithScratch_0042c370	low	Init helper then generic handle call
+0042c3a0	Unk_CallAndReturnFirst	low	Calls helpers, returns first out value
+0042c3e0	Xui_ResolveAndQueryObject	med	Resolves id via FUN_00b75ba6, then queries value
+0042c420	Xui_CallWithScratch_0042c420	low	Two calls with stack scratch; purpose unclear
+0042c4e0	Global_SetFlag010ef760	med	Sets global DAT_010ef760 to 1
+0042c620	Class_UpdateIfReady	med	Calls predicate 0042b6d0, then State_TryAdvanceToLoading
+0042d800	Xui_CallWithScratch_0042d800	low	Helper with local buffer, then handle call
+0042d830	Xui_RefreshHandleRect	low	Builds rect, calls handle-based Xui function
+0042def0	Obj_ResetAndClearFlag	med	Random_GenerateNonZeroToken, then clears byte at +4
+0042e100	Init_ZeroFillStore_0042e100	low	Init helper, memset, stores value
+0042e190	Obj_ResetBufferA	low	Init helper then memset; no store
+0042e260	Query_GetPairFromLookup	med	Lookup pair helper; copies two outputs or error code
+0042e2c0	Xui_CallWithScratch_0042e2c0	low	Same structure as 0042c420; purpose unclear
+0042e2f0	Handle_ReadSettingPair	low	Calls helper, writes second out value via ESI
+0042e330	Xui_InitHelperPairA	low	Two init helpers, no result
+0042e360	Xui_GetHelperValueA	low	Helpers called; returns stored local value
+0042e410	Query_GetIntOrNeg1	med	Helper call; returns value or -1 on failure
+0042e450	Xui_InitThenDispatch	low	Helper call then dispatch; purpose unclear
+0042e480	Msg_ForwardToB7adf4	low	Two helpers with scratch buffers
+0042e4b0	Xui_GetPropertyWrapper	low	Two XUI helper calls; result unused
+0042e560	Unk_ProbeThenFallback	low	Two-step query with fallback call
+0042e9e0	Global_ClearFlag011dcdcc	med	Sets global DAT_011dcdcc to zero
+0042ea70	Unk_InitFloatAndFlag	low	Stores global at +4, sets flag, returns 0
+0042ea90	Table_LoadEntryAndSetFlag	med	Indexed table load into field, sets output flag
+0042eac0	Query_BoolFromSubobjectB	med	Helper value on field 4, stores bool result
+0042fb40	Ctor_SetTypeTag14_0042fb40	med	Zeroes fields, writes type tag 0x14
+0042fba0	Init_ZeroFillStore_0042fba0	low	Init helper, memset, stores parameter value
+0042fbd0	Init_ZeroFillStore_0042fbd0	low	Init helper, memset, stores value
+0042fc00	Init_ZeroFillStore_0042fc00	low	Reset helper, memsets, stores param
+0042fcb0	Init_ZeroFillStore_0042fcb0	low	Memset-style init, then stores one field
+0042fd70	Xui_QueryWithScratch	low	Helper then status query; no result
+0042fde0	Xui_ResetAndQueryC	low	Init helper then XUI query; purpose unclear
+0042fe10	Unk_GetHandleValue	low	Fetches value through FUN_00b7adf4 helper
+0042fe40	Unk_GetClampedValue_0042fe40	med	Queries helper, clamps result to nonnegative
+0042fe80	Wrap_ProcessWithScratchBuf	low	Two helper calls sharing a local scratch buffer
+0042feb0	Xui_InvokeWithScratch	low	Two helper calls with local scratch buffers
+0042fee0	Wrap_ConvertValueTemp	low	Two helpers with temp buffer
+0042ffd0	Global_SetFromThis_011e316c	med	Stores ECX into global DAT_011e316c, returns 0
+0042ffe0	Menu_RebuildPanels	med	Calls three panel refresh routines, then notifies
+00430090	Obj_InitDefaultFlag	med	Stores global default into field, sets out flag
+004301d0	Global_SetFromThis_011e3170	med	Stores ECX into global DAT_011e3170, returns 0
+004301e0	Menu_ApplyIndexedEntry	med	Table lookup, sets flag, calls FUN_00427780
+00430230	Menu_FindAndSelectEntry	med	Searches list for id, selects entry, sets flag
+004302e0	Class_RefreshLobbyPanels	med	Calls panel reset routines, then notifies
+00430370	Init_SetDefaultAndFlag	med	Stores global DAT_010c76b0 default, sets out flag
+00430860	Selector_FindAndActivate	med	Searches list for value, activates entry, notifies
+00430bd0	Init_ZeroFillStore_00430bd0	low	Base reset then memset; no store
+00430c70	Init_ZeroFillStore_00430c70	low	Base reset, memset, stores param
+00430cf0	Init_ZeroFillStore_00430cf0	low	Reset helper, memset, stores param
+00430d60	Wrap_GetHandleValue	med	Helper returns value via local buffer
+00430d90	Unk_InitAndApplyStruct	low	Init helper, then forwards struct to handle call
+00430dc0	Unk_ReadPairReturnFirst	low	Two helper reads; returns first value
+00430e00	Xui_CallWithScratch_00430e00	low	Two helper calls on stack buffers
+00430e30	Class_GetClampedIndex	med	Queries value, clamps negatives to zero
+00430e70	Lookup_GetValueOrNeg1	med	Lookup helper; returns value or -1 on failure
+00430eb0	Unk_CleanupAdf1	low	Calls two helpers with local buffers
+00430ee0	Unk_ConvertAndCall_00430ee0	low	Scratch init, then convert and generic call
+00430f20	Wrap_FormatFromHandle	low	Thin wrapper: lookup handle, then format
+00431000	Handle_CloseAndZero	med	Calls Handle_ValidateAndFinalize, zeroes handle
+004311e0	Unk_SetIndexedValue	med	Index lookup, sets value via FUN_00b77cf1
+00431240	Unk_ApplyValueToObject	med	Query, then applies value and writes object
+00431750	Unk_SetVariantProp	med	Variant setter via unnamed calls, writes object
+00432100	Ctor_SetTypeTag14_00432100	med	Zeroes fields, writes type tag 0x14
+00432190	Init_ZeroFillStore_00432190	low	Init helpers, then stores parameter
+004321c0	Init_ZeroFillOnly_004321c0	low	Init helper then memset; no store
+004321e0	Init_ZeroFillStore_004321e0	low	Reset helper, memset, stores value
+00432210	Unk_GetOutValueViaAdapter	low	Helper calls, writes out-pointer, returns local
+00432250	Wrap_FormatParam	low	Thin wrapper: init helper, then format
+00432280	Unk_ClampedResult	low	Helper result clamped to zero if negative
+004322c0	Lookup_GetValueOrNeg1B	low	Lookup helper; returns value or -1 on failure
+00432300	Unk_WrapB7adf4Call	low	Two helper calls with local buffers
+00432370	Unk_TrySequence	low	Three-step fallback sequence; purpose unclear
+00432620	Node_ForwardFlagToVtable	med	Invokes vtable slot 0xC with a byte flag
+00432650	Class_SetPendingState	med	Flag branch, deferred call, alloc error path
+00432dc0	Ctor_SetTypeTag14_00432dc0	med	Zeroes fields, writes type tag 0x14
+00432e60	Class_ResetAndQuery	low	Base reset, then FUN_00b7adf4 query
+00433c90	Ctor_SetTypeTag14_00433c90	med	Zeroes fields, stores size 0x14 and owner
+00433d00	Init_ZeroFillStore_00433d00	low	Calls 00433c90, memset, stores one value
+00433db0	Init_ZeroFillStore_00433db0	low	Zero-fills buffer, stores parameter in first field
+00433de0	Init_ZeroFillOnly_00433de0	low	Reset helper then memset; no store
+00433ed0	Xui_CallWithScratch_00433ed0	low	Temp helper call, then query; no clear use
+00433f00	Unk_GetFieldViaHelper	low	Helper result, plus conditional pointer store
+00433f40	Class_ResetAndForwardPacket	low	Reset helper, then forward call
+00433fb0	Unk_GetClampedIndex	low	Calls helper, clamps result to nonnegative
+00434030	Xui_GetInitState	low	Helper call pair with XUI property query
+00434060	Class_ResetAndQueryB	low	Base reset, then FUN_00b7adf4 query
+00434090	Wrap_XuiResetRelease	low	Reset helper, then handle release call
+004340c0	Xui_ResetAndQueryD	low	Init helper, then XUI query; purpose unclear
+004340f0	Unk_QueryXuiByParam	low	Calls helper, then XUI query with param
+00434170	Probe_ResultOrFallback	low	Tries three helper probes, returns first result
+00434520	Obj_CleanupByModeSwitch	med	Switch on mode field, then repeated cleanup probes
+004350f0	Ctor_SetTypeTag14_004350f0	med	Zeroes fields, writes 0x14 header tag
+00435130	Init_ZeroFromHelperA	low	Calls helper, then memset
+00435180	Init_ZeroFillOnly_00435180	low	Base reset, then memset; no store
+00435280	Init_ZeroFillStore_00435280	low	Base init, memset, stores two values
+004352e0	Lookup_ResultFromB7adf4	low	Calls helper, optional out-store, returns value
+00435320	Xui_ApplyFrom004351a0	low	Helper call, then Xui call with scratch buffer
+00435350	Query_ReadIntoResult	low	Two helper calls, returns out-value
+00435380	Query_GetIntOrZeroB	med	Helper call; returns int clamped to zero
+004353c0	Xui_QueryIntOrZero	med	Queries XUI property; returns zero on failure
+00435400	GetValueOrMinusOne	low	Queries value, returns -1 on failure
+00435440	Xui_ApplyFrom00435250	low	Helper call, then Xui call with scratch buffer
+00435470	Wrap_XuiCall_00435280	low	Calls helper pair with local scratch buffers
+004355b0	Global_StoreFromEcx_011e41ec	med	Stores ECX into global DAT_011e41ec, returns 0
+004355c0	List_FindIndexAndSelect	med	Searches list for value, sets output flag
+004356a0	Table_AdvanceSlot	med	Advances table slot index, marks completion
+004356e0	Obj_InitHandleResult	med	Stores global into param, sets flag to 1
+00435700	Singleton_RegisterSelf	med	Stores this into global, sets field to -1
+00435790	Unk_SetFieldReturnOk	med	Stores global constant into field, sets flag to 1
+00436970	Panel_SelectSlotByIndex	med	Searches slot table, updates Xui text, frees temp string
+00436ac0	Ctor_SetTypeTag14_00436ac0	med	Zeroes fields, writes type tag 0x14 and owner
+00436e70	Ctor_SetTypeTag14_00436e70	med	Zeroes fields, writes type tag 0x14 and field
+00436ed0	Init_ZeroFillStore_00436ed0	low	Init helper, memset, stores param
+00436f30	Xui_CallHelperPair	low	Two helper calls, no return value
+00437df0	Ctor_SetTypeTag14_00437df0	med	Zeroes members, stores type tag 0x14
+00437ed0	Init_ZeroFillStore_00437ed0	low	Reset helper, memset, stores value
+00437f00	Init_ZeroFillStore_00437f00	low	Reset helper, memset, stores first dword
+00437f60	Init_ZeroFillStore_00437f60	low	Reset helper, memset, stores one dword
+00438020	Xui_InitThenDispatch2	low	Helper call then dispatch; same as siblings
+00438050	Wrap_GetResultWithOutParam	low	Two helpers, writes out pointer, returns value
+00438090	Xui_CallWithScratch_00438090	low	Two helpers with local buffers
+004380c0	Xui_QueryValueReturn	low	Query helper, then returns stored value
+004380f0	Unk_GetClampedValue_004380F0	med	Same pattern as 0042FE40 with other getter
+00438130	Xui_CallWithScratch_00438130	low	Scratch object, then generic helper call
+00438160	Wrap_GetViaTempCtx	low	Helper into temp, then XUI call, returns local
+00438190	Xui_CallWithScratch_00438190	low	Two helper calls on stack buffers; purpose unclear
+004381f0	Xui_CallWithScratch_004381f0	low	Helper call pair, no return value
+00438220	Xui_QueryAfterSetup	low	Initializes helper, then queries XUI object
+004382c0	Flags_OrShiftedMask	med	ORs shifted 64-bit mask into member bitfield
+00438380	Global_SetFromThis_011e482c	med	Stores this into global DAT_011e482c, returns 0
+00438390	Global_SetFromThis_011e4830	med	Stores ECX into global DAT_011e4830, returns 0
+00438ec0	Unk_TestShiftedBitFlag	med	Shift helper, then tests bit against member field
+00438fb0	Menu_RefreshAndNotify	med	Calls three helpers, then notify call
+004392d0	Wrap_TreeIteratorIncrement_004392d0	med	Single call wrapper to Tree_IteratorIncrement
+00439af0	Thunk_TreeIteratorIncrement	med	Single call wrapper to Tree_IteratorIncrement
+00439c60	Wrap_InitRange3	med	Forwards to Refcounted_CopyBackward with repeated arg
+0043a050	Obj_CopyPairWithCall	med	Copies two dwords from this, calls BitCursor_Advance
+0043a3b0	Pair_CopyFromMember	med	Copies member value, zeroes second field
+0043a800	Vec_AssignFromRange	med	Vector range reassign with temporary buffer handling
+0043b2b0	Wrap_Forward3Args	med	Forwards three args to CopyRefcountedRange_0043a310
+0043b2e0	Wrap_CopyRangeAddRef	med	Forwards three args to Ptr_CopyRangeAddRef
+0043bbc0	Vec_InsertFillAt	med	Reserves, then inserts value at position
+0043bf50	Tree_FindOrInsertPos	med	Tree lookup and insert position logic; symbols unreliable
+0043c1c0	Class_RebuildEntryList	med	Rebuilds entry lists from table; body truncated
+0043c680	Bitset_TestFlagAt	med	Reads flag array via helper, tests one bit
+0043c7c0	Scene_GetChildField1C	med	Indexed chain lookup, returns field 0x1c
+0043c940	Populate_CountedEntries	med	Loops count from table, calls per-entry helper
+0043c9c0	Wrap_SetEnabledFlagBit	med	Forwards fields to Item_SetEnabledFlagBit_0043c700
+0043c9f0	Unk_CheckFieldMatchSetFlag	med	Compares helper result, stores as flag
+0043ca30	Class_CommitAndSetFlag	med	Calls member helper, sets out flag to 1
+0043d1a0	Init_ZeroFillStore_0043d1a0	low	Reset helper, memset, stores parameter value
+0043d250	Init_ZeroFillStore_0043d250	low	Reset helper, memset, stores parameter value
+0043d2a0	Init_ZeroFillStore_0043d2a0	low	Memset then stores one dword
+0043d380	Unk_GetMaskedValue_0043D380	low	Reads helper value, masks by status result
+0043d400	Query_ReadPairOut	med	Calls FUN_00b7adf4, copies two out values
+0043d460	Xui_CallWithScratch_0043d460	low	Two helper calls with local temp buffers
+0043d490	Wrap_ForwardResultToB7bdd2_B	med	Passes helper result to FUN_00b7bdd2
+0043d4b0	Unk_GetWithScratch	low	Scratch helper with optional out pointer
+0043d4f0	Wrap_InitHelperPairB	low	Calls two init helpers, no result
+0043d520	Unk_GetFieldViaHelper_B	low	Calls two helpers, returns one field
+0043d5d0	GetValueOrNeg1	low	Returns local value or -1 on failure
+0043d610	Xui_ReadValueDiscard	low	Reads Xui value into temp; result unused
+0043d640	Com_ReadWrappedValue	low	Wrapper read via FUN_00b7adf4 result
+0043d680	Xui_QueryResultValue	low	Helper call pair returns out value
+0043d6b0	Util_InitAndQuery	low	Two helper calls; no clear purpose
+0043d6e0	Unk_QueryWithScratch	low	Scratch helper; returns value if nonnegative
+0043d720	Xui_QueryAfterSetupB	low	Initializes helper, then queries XUI object

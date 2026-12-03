@@ -1,0 +1,301 @@
+address	name	confidence	reason
+00b9b0c1	Query_GetResultValue	med	Zeroes output block, invokes resource chain, returns result
+00b9b0f0	Ctor_InitDefaults_00b9b0f0	med	Sets vtable and zeroes fields 1-9
+00b9b124	Dtor_FreeOwnedPtr	med	Resets vtable, frees owned pointer at field 9
+00b9b1d8	Ctor_SetVtableZeroFields	med	Sets vtable and zeroes fields 1-8
+00b9b2df	Dtor_ConditionalFree	med	Runs cleanup helper, frees object when flag bit set
+00b9b398	Resource_InvokeAfterHelper	med	Calls helper then resource invoke chain
+00b9b3be	Record_InitFromParent	med	Resolves handle, initializes record from parent fields
+00b9b57e	Obj_ClampSelectionIndex	med	Clamps index field against range and count fields
+00b9b5f3	Obj_QueryHandleAndNotify	low	Derives handle from object, calls two helpers
+00b9b623	Obj_SetFieldNotify	med	Stores field and notifies owner when value changes
+00b9b645	Table_GetEntryByIndex	med	Returns entry by index from one of two tables
+00b9b697	Out_CopyField98	med	Sets flag and copies field 0x98 to output
+00b9b6b2	Calc_SizeByMode	med	Computes size from mode value and limits
+00b9b709	Out_WriteField84	med	Stores field 0x84 to output pointer
+00b9b724	Out_StoreClampedIndex	med	Clamps array index and stores it to output
+00b9b92e	Str_RebuildWideCopy	med	Reallocates wide buffer, copies with fill value, terminates
+00b9b9b6	Str_GetValueOrRebuild	med	Copies simple value or rebuilds wide string buffer
+00b9bb08	List_PushFrontIfOk	med	Calls virtual slot 4, links node into list on success
+00b9bbbe	Queue_DrainPendingTasks	med	Pops queued tasks invoking each until error
+00b9bc27	Queue_DrainAndCount	med	Walks node list via vtable, moves nodes, counts
+00b9bc85	Text_AppendLineIndex	med	Scans wide text for newline, appends line index
+00b9bd96	Obj_ApplyDescriptorOrFail	med	Applies descriptor string with error checks and cleanup
+00b9bdf1	Flags_SetBit0FromParam	high	Sets or clears bit zero of flags at 0x28
+00b9be07	Xui_UpdateFlagsFromMode	med	Derives flags from mode bit, applies to child
+00b9be48	Notify_IfMatchingHandle	med	On type 1 compares handle and notifies
+00b9be86	Wrap_MarkEntryLocked	high	Calls Registry_MarkEntryLocked with 1, returns zero
+00b9be94	Adjust_OffsetPairByRound	med	Subtracts rounded helper offset from two outputs
+00b9c10f	Anim_ComputeTimeValue	med	Computes time value from record fields and parameter
+00b9c180	Anim_ComputeAltTimeValue	med	Alternate-mode time value from record fields
+00b9c1f1	Obj_RegisterHandleNotify	med	Looks up handle, notifies via function pointers
+00b9c26c	Obj_GetOrCreateSlot	med	Returns cached slot object, creates it if null
+00b9c4d6	Resource_CheckTag1AndSetBit	med	Validates type tag 1 then calls bit-0 setter
+00b9c507	Singleton_GetStaticObjectInitC	med	Lazily initializes static object, returns pointer
+00b9c53d	Resource_CheckTag5AndCall	med	Validates type tag 5 then calls free helper
+00b9c56e	Class_HasInitializedBlock	low	Checks flag then helper result
+00b9c64e	Query_MinMaxInRange	med	Range query with sentinel bounds and rounding helpers
+00b9c758	Range_ClampAndFindIndex	med	Clamps range values, finds text index at X
+00b9c7ee	Obj_UpdateChildrenByFlags	med	Updates child objects depending on flag bits
+00b9c978	Array_EnsureIndexGrow	med	Grows array up to requested index via clamp helper
+00b9c9d4	Playback_UpdatePosition	med	Clamps position, updates playback state, notifies helper
+00b9ca9f	Xui_GetSizeByKind	med	Returns size value by kind code 1, 3 or 5
+00b9cadf	Stream_SetPosClamped	med	Stores position clamped to valid range, refreshes state
+00b9cbc9	Obj_ProcessPendingEntry	low	Body truncated; walks entries and dispatches
+00b9cdaa	Obj_SetActiveAndNotify	med	Sets active flag, calls position setter with field
+00b9cdc4	Obj_RefreshCachedValue	med	Refreshes cached value from helper, updates children
+00b9ce0c	Obj_CreateRecordAndLink	med	Allocates 0x28 record, copies wide range, links node
+00b9ce97	Obj_CreateRecordFromRange	med	Allocates 0x28 record from range, links into list
+00b9cf0b	Obj_InsertNodeChecked	med	Allocates 0x24 node, inserts with capacity checks
+00b9d03d	Flags_SetBit1AndRefresh	high	Sets or clears bit 1 of flags, refreshes state
+00b9d058	Stream_AdvancePosition	high	Advances stored position by delta via clamp setter
+00b9d06b	Selector_StepIndex	med	Steps selection index among four neighbor slots
+00b9d0da	Clip_CopyRangeIfNonEmpty	med	Copies CRLF text when range nonempty, creates record
+00b9d194	Obj_InitOnce	med	One-time init: creates children, clones buffer, sets flags
+00b9d26a	Obj_ReleaseCachedChild	med	Releases cached child object, resets fields, refreshes
+00b9d44b	Table_InitStaticEntries6	med	Initializes six 0x14-stride static table entries
+00b9d4f6	Table_StoreEntry16	med	Copies 16-byte entry into table at index
+00b9d5d1	Resource_CheckTag1AndSetBit1	med	Validates type tag 1 then calls bit-1 setter
+00b9d602	Resource_CheckTag5AndCopyWord	med	Validates type tag 5 then copies word value
+00b9da3a	Class_LoadValueAndFlag	med	Loads value via helper chain, sets flag, returns zero
+00b9dbf9	Input_InsertCharKeepCache	med	Inserts filtered char, clears and rebuilds cache around it
+00b9dc39	Range_SetClampedPosition	med	Clamps position to range, updates playback offset
+00b9dc85	Range_SelectPrevIndex	med	Finds previous range index, selects it with flag
+00b9dcdb	Range_SelectNextIndex	med	Finds next range index after current, selects it
+00b9dd38	Caret_MoveForwardByFlags	med	Moves forward one, or to word boundary if flag 4
+00b9dd6b	Caret_MoveBackByFlags	med	Moves back one, or to word start if flag 4
+00b9dd9e	Caret_SetIndexFromPosition	med	Computes clamped index from position and updates
+00b9de07	Caret_SetIndexOffsetBack	low	Computes index minus offset, clamps and updates
+00b9de5f	Range_SetIndexFromFlags	med	Chooses index from flag bits, sets clamped position
+00b9de99	Range_SelectNeighborIndex	med	Derives index from neighbor entry, sets clamped position
+00b9deec	Obj_DispatchFlagAction	med	Dispatches by flag bits to one of three actions
+00b9df2c	Ring_TryAdvance	med	Advances ring index when buffer not full
+00b9df66	Str_ApplyNormalizedName	med	Measures string, normalizes newlines, copies into field
+00b9e021	Obj_SetTextAndInsertNode	med	Sets wide text state, computes length, inserts node
+00b9e068	Obj_InitTwoRanges	med	Calls range setter twice, then node helper
+00b9e09e	Wrap_SetPosZeroAndFlag	med	Sets flag and calls position setter with zero
+00b9e14e	Range_ResetFull	med	Resets clamped interval to full range, refreshes
+00b9e169	Obj_SetFieldAndRefresh	med	Stores field, validates, updates range fields
+00b9e1e6	Timeline_OnEventRange	med	Time query and range check on event type 1
+00b9e28b	Obj_MatchIdAndSetRange	med	Compares id with helper, sets two fields
+00b9e2ff	Ref_ComputeOffsetStep	low	Computes offset step from table entry, sets result
+00b9e344	Range_ApplyTypeOneUpdate	med	Type-one path computes two values, applies range update
+00b9e39c	Wrap_ConditionalInit	med	Calls init helper when check helper returns nonzero
+00b9e658	Ime_ClearHandleAndUpdate	med	Clears stored handle, calls candidate list update
+00b9e687	Ime_SetCandidateHandle	med	Resolves candidate handle, copies and binds values
+00b9e849	Resource_CheckTag3AndCall	med	Validates type tag 3 then calls position helper
+00b9e87a	Str_RemoveTailAndRefresh	med	Shifts tail left, refreshes text and range
+00b9e8a7	Xui_CommitLayoutChanges	med	Inserts text, refreshes range after helper success
+00b9e8ed	Str_InsertRangeAndRefresh	med	Inserts wide range, refreshes text and position
+00b9e925	Str_FlushTailRange	med	Shifts tail of range, refreshes text state
+00b9e956	Obj_ResolveAndBindSubcontrols	med	Resolves table entry, invokes chain, binds subcontrols
+00b9eb22	Str_ParseWideTokens	med	Parses wide string into token runs by character type
+00b9ed97	Obj_DispatchOpByCode	med	Routes op codes 3, 4, 5, 8 to handlers
+00b9f072	Xui_DispatchTypeHandler	med	Dispatches by node type code to handler
+00b9f3b1	Reg_ReadStringValues	med	Reads string values through callback, parses tokens
+00b9fa8b	Accessor_GetField4	low	Returns field at offset 4
+00b9fb3d	Buffer_AppendBool	med	Converts parameter to bool, appends one byte
+00b9fbc3	Buffer_AppendRangeBytes	med	Appends byte range from pair argument to buffer
+00b9fd85	Wrap_WStrAssignSubobj	low	Forwards wide string assign to subobject offset
+00b9fdc2	Obj_ReleaseFieldReturnIt	med	Calls vtable release on field, returns it
+00b9ffd9	Stream_GetOffsetFromTable	med	Queries table vtable slot, adds base offset to output
+00ba00d1	Accessor_GetNestedValue	med	Returns nested value field or zero
+00ba02d3	StrTable_GetValueByKey	med	Looks up index by key, returns array element or zero
+00ba033d	Struct_CopyTriple	med	Copies three dwords into member
+00ba04e9	Array_SetVertexAndNormal	med	Writes vertex and normal entries at index
+00ba05cb	Obj_ReleaseWithOptionalFree	med	Releases buffers, frees owned object when flag bit set
+00ba0a83	Dtor_ReleaseChainedOptFree	med	Releases chained object, frees owner when flag bit set
+00ba0b2f	Table_GetChildAndRelease	med	Finds keyed child, calls its vtable release, returns it
+00ba0cde	Table_GetChildLocked	med	Under critical section, forwards to child lookup
+00ba0d5c	Table_ClearFieldLocked	med	Under lock, clears field of looked-up entry
+00ba0d8b	StrMap_EraseLockedIfEnabled	med	Under lock, erases key when map enabled
+00ba0ddb	Map_AddNodeToBucket	med	Allocates node, appends to hash bucket chain
+00ba0e7f	Map_AddNodeLocked	med	Enters critical section, adds node, leaves
+00ba0fb2	Obj_ReleaseField1cAndGet	med	Calls vtable release on field 0x1C, returns it
+00ba1673	Obj_CreateRegisterAndRelease	med	Creates 8-byte object, registers by name, releases
+00ba17c3	Obj_ReleaseChildRef	med	Releases child reference via vtable if present
+00ba1a3e	Obj_CreateProbeAndRelease	med	Creates temp object, registers, releases it
+00ba1ad2	Msg_ZeroInitType7D2	med	Init message header type 0x7D2 then zero-fills
+00ba1af3	Msg_ZeroInitType7D6	med	Init message header type 0x7D6 then zero-fills
+00ba1b14	Msg_ZeroInitType7D7	med	Init message header type 0x7D7 then zero-fills
+00ba1b35	Msg_ZeroInitStore7D8	med	Init message type 0x7D8, zero-fills, stores value
+00ba1b5a	Msg_ZeroInitStore7DC	med	Init message type 0x7DC, zero-fills, stores value
+00ba1b7f	Msg_ZeroInitType7DA	med	Init message header type 0x7DA then zero-fills
+00ba1ba0	Msg_ZeroInitStore7DB	med	Init message type 0x7DB, zero-fills, stores value
+00ba1bc5	Msg_ZeroInitByte7E5	med	Init message type 0x7E5, zero-fills, stores byte
+00ba1beb	Obj_CheckAndLoadValue	low	Calls lookup helpers, loads value when check fails
+00ba1c20	Obj_EnsureLoadedAndSet	med	Sets flag, loads value via helper when not cached
+00ba1c86	Thunk_EnsureLoadedAndSet	high	Forwards to Obj_EnsureLoadedAndSet with stored pointer
+00ba1c94	Wrap_EnsureLoadedAndSet	high	Single forwarding call to Obj_EnsureLoadedAndSet
+00ba1ca4	Xui_ConsumeOneShotAction	med	Checks state, clears flag, runs one-shot release action
+00ba1cd3	Obj_ClearFieldAndMark	med	Clears field, marks registry entry locked, returns zero
+00ba1ce5	Query_SetValueFromHandle	med	Queries value by handle, stores result
+00ba1d2a	Obj_ReleaseBindingIfSet	med	Releases binding if set, sets result flag
+00ba1d4d	Obj_ClearField4C	high	Clears field at offset 0x4C, returns zero
+00ba1d56	Obj_SetFlagOne_1d56	med	Sets result field to one, returns zero
+00ba1d76	Class_SetFlagOne_1d76	med	Sets result field to one, returns zero
+00ba1d86	Query_GetPairOrError	med	Reads two values, returns error when empty
+00ba1dcb	Xui_QueryWithOutParam	med	Queries XUI object, writes optional out value
+00ba1df9	Msg_StoreParamAndInvoke	med	Init message with param, invokes chain, sends result
+00ba1e1f	Get_ClampedNonNegative	med	Returns queried value clamped to zero minimum
+00ba1e51	Lookup_ResolveOrInvalid	med	Resolves handle, returns -1 on error
+00ba1e7f	Wrap_InitStoreAndInvoke	med	Forwards init store to helper, invokes chain
+00ba1ea5	Xui_QueryStoredValue	med	Init message helper, invokes chain, returns value
+00ba1eca	Xui_ReadValueOrZero2	med	Reads XUI value into result, zero on failure
+00ba1f37	Sequence_TryThenFallback	med	Two-step call with fallback helper on failure
+00ba1f69	Ctl_UpdateNodeState	med	Updates node state, branches on global flag
+00ba1feb	Xui_StepValueByMultiplier	med	Adjusts value by step scaled by parameter
+00ba204f	Obj_StepValueFromRecord	low	Divides record field, applies step helper
+00ba2091	Obj_CheckThenQueryProp	med	Checks cached lookup, queries property string
+00ba00de	Str_CopyNameWithHashSuffix	med	Copies name into buffer with optional hash suffix, size-checked
+00ba20e6	Obj_TryCommitChecked	med	Commits object state after validation helpers succeed
+00ba2151	Timer_StartTimedFade	med	Sets flag, starts tick timer and fade helper when eligible
+00ba2204	Slider_SetValueFromRecord	med	Sets clamped slider value from record field and step
+00ba230d	Obj_InvertViewIfMode	low	Checks lookup, sets mode flag, inverts view matrix
+00ba2369	Obj_MarkDirtyIfSet	med	Sets dirty flag and calls helper when field is set
+00ba23a7	Wrap_AssignWStrField4	high	Assigns wide string to field at offset 4
+00ba2407	Obj_ReleaseItemsAndFree	med	Releases item array, optional loop, frees owner by flag
+00ba244f	Obj_ResetAndReleaseBuffers	med	Frees owned buffers and zeroes all fields
+00ba26c2	Struct_ZeroFourDwords	high	Zeroes four dwords at pointer
+00ba272d	Array_CreateWithInit	med	Allocates count-by-size array, runs init callback per element
+00ba27b3	Class_InitDefaultsByte50	med	Zeroes fields and sets default byte value 0x32
+00ba2a2e	Obj_SetIndexIfChanged	low	Calls vtable slot 0x20 when index value changes
+00ba2b06	Color_SetArgbIfChanged	med	Stores ARGB value, applies to target when count positive
+00ba2b29	Shader_SetParamBlock	med	Copies 16 params, sets four via virtual calls
+00ba2d9a	Geom_OrientPositiveSwap	med	Orientation test with swapped args, returns positive result
+00ba2ddb	Geom_OrientNonNegative	med	Orientation test with selected args, returns non-negative
+00ba2e33	Geom_IsCollinear	med	Wrapper: orientation test returns true when zero
+00ba2ef7	Geom_SegmentsIntersect	med	Combines four overlap tests into intersection result
+00ba3010	Geom_AnyPairIntersects	med	Tests four pair combinations, returns any hit
+00ba30ac	Geom_CompareSegmentOrder	med	Two orientation tests on segments for ordering
+00ba3163	List_FindAdjacentPairMatch	med	Walks list comparing neighbor pairs via intersection test
+00ba31c1	Geom_IsMutualSegmentMatch	med	True when two-way segment order tests both succeed
+00ba3204	List_RefreshMutualFlags	med	Iterates list refreshing mutual-match byte per node
+00ba326f	Struct_ResetFields	med	Zeroes ten fields of object
+00ba3329	Class_DeletingDtorPool	med	Resets vtable, frees pool slot or owned buffer
+00ba33da	Path_AppendPointTrack	med	Appends 2D point, updates bounds, tracks direction change
+00ba35dc	Curve_SampleCubicBezierBounds	med	Samples 14 cubic Bezier points, updates bounds
+00ba3821	Xui_ApplyModeProperties	med	Switch on mode sets three property ids via vcall
+00ba38bf	Obj_SetModeState	med	Sets mode state via vtable calls, validates results
+00ba3977	Stream_FinishIfReady	med	Checks state, clears flag, calls vtable release
+00ba39ab	Gfx_ForwardWithDeviceRetry	med	Forwards call via vtable, retries on device-lost code
+00ba3a25	Xui_ForwardCallCheckHr	med	Forwards to vtable slot 0x48, maps success to zero
+00ba3a6d	Config_BuildAndApply	med	Builds configuration struct, applies via vtable slot 0x50
+00ba3d66	Obj_SetHandlerAndInit	med	Stores handler pointer, calls vtable slot four
+00ba3d8d	Obj_StoreObjectAndInit	med	Stores object pointer, calls init vtable slot
+00ba3db8	Obj_SubmitVertexBlock	med	Packs twelve values, submits via vtable
+00ba3e2b	Obj_SetFieldsNotify	med	Sets two fields, notifies via vtable on change
+00ba3f44	Dx_ApplyVertexParamsAndBind	med	Sets device parameters from vertex data, binds
+00ba4037	Stream_InitFromSource	med	Initializes from source stream, reads info
+00ba40b7	Render_SetupBufferParams	med	Configures buffer params, submits shader constants
+00ba42d8	Global_GetDwordValue_42d8	low	Returns global dword at 0x01988BA4
+00ba42de	Global_GetFlagBit0	high	Returns bit 0 of global flag byte
+00ba4568	Xui_DrawScaledItem	med	Sets scale, calls vtable draw method
+00ba4712	Global_SetDwordValue	med	Stores parameter in global, returns zero
+00ba4737	Obj_QueryPairFromVtable	med	Queries vtable for pair of values, null-checked
+00ba477a	Wrap_NullCheckDrawForward	med	Null check on first argument, then forwards draw call
+00ba479d	Wrap_ReleaseOptionalFree	med	Releases member pointers, frees object when flag set
+00ba47d5	Obj_ReleaseMembersAndFree	med	Releases member pointers, frees object
+00ba4875	Wrap_NullCheckSetHandler	med	Null check, then stores handler pointer
+00ba4894	Wrap_NullCheckSetSource	med	Null check, then forwards source HRESULT
+00ba48e7	Call_SetParamIfPresent	med	Calls vtable slot 0x14 when object present
+00ba4a3d	Proxy_ForwardDrawCall	med	Resolves proxy object, forwards draw args via vtable
+00ba4a61	Proxy_ForwardCallA	med	Resolves proxy object, forwards call via vtable
+00ba4a80	Proxy_ForwardCallB	med	Resolves proxy object, forwards call via vtable
+00ba4aa0	Factory_ConnectPair	med	Creates two objects via factory vtable, links them
+00ba4ad6	Global_ConditionalUpdate	med	Calls global vtable update when flag condition met
+00ba4b06	Proxy_CallVtableSlot30	med	Calls vtable slot 0x30 on helper object
+00ba4b1e	Info_CopyTripleAndCount	med	Copies three fields and count from info struct
+00ba4bd1	Color_PackRgbFromStream	med	Reads three bytes and packs them into a uint
+00ba4ced	Xui_ForwardToVirtual58	med	Sets state, forwards call to vtable slot 0x58
+00ba4d16	Accessor_GetField8OrZero	high	Returns dword at offset 8, or zero if null
+00ba4d24	Wrap_ForwardIfNonZero	med	Calls helper only when first argument nonzero
+00ba4d43	Global_GetFlagBit9	high	Returns bit 0 of global shifted to bit 9
+00ba4d51	Global_GetNotFlagBit0	high	Returns inverted low bit of global byte
+00ba4d5f	Wrap_ForwardShaderParams	med	Null check, then forwards to shader param setter
+00ba4d7a	Wrap_NullCheckCopyBlock16	med	Null check, then copies 16-dword block
+00ba4f86	Obj_SetField0xD0Refresh	med	Sets field at 0xD0, refreshes when count positive
+00ba502b	Mesh_AppendTriangleRange	med	Appends triangle records to list, returns result codes
+00ba5276	Render_CopyParamsAndSubmit	med	Copies 16 params, builds and submits matrix
+00ba529d	Stream_SetStateAndSubmit	med	Enables state, then submits counters
+00ba51ad	Init_ConfigureLayer	med	Sets layer state, issues vtable configuration calls
+00ba52c7	Xui_SetDefaultsAndDraw	med	Sets four default floats via vcall, then draws scaled item
+00ba5344	Obj_ResetResourcesA	med	Releases members, resets counters and links
+00ba5375	Init_CreateViaFactory	med	Creates object through factory callback, stores result
+00ba5441	Holder_ReleaseTwoMembers	med	Releases two member objects, clears fields
+00ba546a	Curve_SampleKeyframes	med	Samples keyframe curve values at interval positions
+00ba5778	Image_ComputeRegionMean	low	Float math over array region; partially shown
+00ba5b1a	Factory_CreateAndInit	med	Creates object via factory vtable, then initializes it
+00ba5b9d	Wrap_NullCheckSetDefaultsDraw	med	Null check, then calls Xui_SetDefaultsAndDraw
+00ba5ee0	Wrap_NullCheckCopyDirty	med	Null check, then copies matrix and marks dirty
+00ba5efb	Wrap_NullCheckRenderSubmit	med	Null check, then calls Render_CopyParamsAndSubmit
+00ba5f28	Wrap_NullCheckStreamSubmit	med	Null check, then calls Stream_SetStateAndSubmit
+00ba5f91	Obj_CreateFactoryPair	med	Allocates 0x5C object, creates via factory helper
+00ba6060	Obj_ReleaseMembersFreeChecked	med	Releases members, frees object, null-checked
+00ba6083	Obj_CreateCurveSampleOut	med	Creates object, samples curve keyframes into output
+00ba6105	Wrap_NullCheckSetField0xD0	med	Null check, then sets field at 0xD0
+00ba6157	Class_DestroyBaseA	med	Resets vtable, runs base cleanup, sets base vtable
+00ba616d	Class_DtorBaseAOptFree	med	Runs base A cleanup, frees object when flag set
+00ba6188	Class_DestroyBaseB	med	Resets vtable, releases members, sets base vtable
+00ba61b9	Class_DestroyBaseC	med	Resets vtable, runs base C cleanup, sets base vtable
+00ba61cf	Wrap_DestroyBaseCOptFree	med	Runs base C cleanup, frees object when flag set
+00ba61ea	Geom_BuildPolylineSet	med	Validates point array, builds polyline buffers and bounds
+00ba63b3	Geom_BuildSampleArrays	med	Builds sample arrays from point pairs; truncated
+00ba65b2	Stream_InitAndStartPlayback	med	Initializes stream state, starts playback helpers
+00ba664e	Com_InitStreamAndCreate	med	Creates stream object via vtable calls, links it
+00ba66cf	Com_CreateStreamNoLink	med	Creates stream object via vtable, no link step
+00ba673b	Obj_CreateAndSetFlag	med	Sets flag, creates helper object via factory
+00ba67be	Factory_CreateInitStream	med	Allocates 0x54 object, initializes, creates stream
+00ba6b7f	Image_Downsample2x2Avg	med	Averages 2x2 grid samples into packed output pixels per row
+00ba72a7	Wrap_CodecInitVersioned	high	Forwards to Codec_InitVersioned
+00ba72b0	Codec_LoadAndInitVersioned	med	Loads encoded block, allocates buffer, initializes codec
+00ba7467	Obj_SetDefaultField58	med	Sets field 0x58 from global lookup or default
+00ba747d	Gate_CanAdvance	med	Checks flags and index bounds before advancing
+00ba7650	Obj_InitDefaultState	med	Zeroes object fields, stores optional owner reference
+00ba76eb	Obj_SetFieldFromGlobal10	med	Stores global lookup result into field 0x10
+00ba76f8	Obj_IsValidForUse	med	Checks state fields to decide usability
+00ba7738	Obj_FloorFieldAndRound	med	Floors float field, rounds to integer
+00ba7756	Class_MatchesIdAndPriority	med	Compares ids and priority field, returns match
+00ba7795	Obj_CallVtbl1cWithFlags	med	Computes flags, forwards call via vtable slot 0x1C
+00ba7c18	Obj_ComputeScrollOffset	med	Computes scroll offset from floored field and helper
+00ba7c60	Hash_FindChainNode	med	Walks hash chain for matching key short
+00ba7c7e	Grid_ClearAndFillCells	med	Clears grid rows, fills cells with rounded values
+00ba7f58	Registry_IncrementAndWalk	med	Increments counter, walks list under critical section
+00ba7f82	Callbacks_Rebind	med	Re-registers callback entries with new handles
+00ba826e	Obj_QueryLockedValues	med	Locks section, stores two queried values
+00ba84fb	Filter_SetCurrentDevice	med	Sets global filter object under critical section
+00ba85ac	Thunk_ResetLayoutFields	high	Forwards to Obj_ResetLayoutFields
+00ba85b8	Wrap_ResetFields	high	Forwards to Obj_ResetFields
+00ba88d1	List_ClearFlaggedEntries	med	Walks list, moves flagged entries, clears flags
+00ba8920	Xui_RemoveNodeIfFlagged	med	Unlinks and releases node when flag is set
+00ba8d95	Table_BuildChunkedEntries	med	Allocates chunk table and entries, cleans up on failure
+00ba8ee1	Obj_AllocSlotAndLink	med	Finds or splits node slot, links and configures it
+00ba92f6	Table_GetOrCreateEntry	med	Returns cached entry by id, creates it if missing
+00ba95ed	Rect_FloorBoundsAndFetch	med	Fetches region bounds under lock, floors all values
+00ba9af6	Table_GetWordByKey	med	Looks up entry, returns its word field
+00ba9b7b	Subsystem_TryInitOnce	med	Checks globals, resets subsystem, runs one-time init
+00ba9ba3	Audio_CreateVoice	med	Allocates 0xF8 voice object, sets up voice
+00ba9c1f	Audio_AcquireVoiceSlot	med	Finds or creates voice slot under critical section
+00baa19b	Text_LayoutRunsLoop	med	Loops over text runs with line and count limits
+00baab0f	Text_LayoutDrawLocked	med	Checks flags, locks, calls text layout draw helper
+00baabd1	Text_ReadBlockAtOffset	med	Reads text block via tokenizer, updates offsets
+00baac56	Text_SplitRangeChunks	med	Chunked text range split with allocation
+00baadb9	Text_QueryRectLocked	med	Locks, queries layout with four values, stores rect
+00baae8f	Wrap_TextLayoutDefault	high	Tiny wrapper calling text layout with default flags
+00bab048	Class_DtorReleaseRefsCS	med	Resets vtable, releases refs, deletes critical section
+00bab0a4	Proxy_ForwardVirtual5c	med	Forwards nine arguments to vtable slot 0x5C
+00bab128	Proxy_ForwardVtblAc	med	Forwards seven arguments to vtable slot 0xAC
+00bab1d3	Proxy_ForwardVtbl44	med	Forwards four arguments to vtable slot 0x44
+00bab25a	Proxy_ForwardVtbl14c	med	Forwards four arguments to vtable slot 0x14C
+00bab2aa	Obj_ForwardVtbl4c	med	Forwards four arguments to vtable slot 0x4C
+00bab2f2	Flag_ExchangeSetOne_1f8	med	Returns previous value at 0x1F8 and sets it to one
+00bab3ac	Proxy_ForwardVtbl48	med	Forwards four arguments to vtable slot 0x48
+00bab3f0	Obj_InitWithCriticalSection	med	Sets vtable, zeroes regions, initializes critical section
+00bab44b	Obj_SetChildAndCopyState	med	Swaps child object, copies state, calls vtable 0x1C
+00bab540	Obj_InitFromStreamRef	med	Stores stream handle, copies seven dwords of state
+00bab604	Obj_SetField60	high	Stores parameter at offset 0x60
+00bab665	Stream_ComputeTotalSize	med	Loops entries summing sizes into output total
+00bab855	Math_SumRoundedPairs	low	Sums rounded values with stored terms over count
+00babbca	Stats_CollectBucketTotals	med	Sums counts over 17 buckets under critical section
+00babdef	Pool_SweepRemovableItems	med	Locked sweep removing items that match conditions
+00bac176	Obj_SetRangeFields40	high	Stores three fields at offsets 0x40 to 0x48

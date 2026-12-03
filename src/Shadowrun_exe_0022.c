@@ -14,14 +14,15 @@ void Netlib::MessengerMessageClass<Netlib::DyconetJoinRequestMessage>::vf00(byte
 
 
 
-// 00643a00  FUN_00643a00
+// 00643a00  Wrap_ShutdownIfFlagged
 
-/* AI guess (low): Wrap_ShutdownFlagged - calls helper, then optional vtable call on flag bit */
+/* AI guess (low): Wrap_ShutdownFlagged - calls helper, then optional vtable call on flag bit
+   AI name (med): helper call, then vtable call if bit 0 set */
 
-void FUN_00643a00(byte param_1)
+void Wrap_ShutdownIfFlagged(byte param_1)
 
 {
-  FUN_0065eb00();
+  Notify_SendCode13IfSet();
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();
   }
@@ -51,8 +52,8 @@ void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
   *in_ECX = MessengerMessageClass<Netlib::DyconetLeaveRequestMessage>::vftable;
   local_4 = 0;
   DAT_0153cec0 = in_ECX;
-  FUN_006678f0();
-  FUN_00667b70(in_ECX);
+  Getter_GlobalHandle();
+  Counter_NextIdByte(in_ECX);
   ExceptionList = local_c;
   return;
 }
@@ -79,12 +80,12 @@ void Netlib::AbstractMessageClass::ctor_dtor(void)
   *in_ECX = MessengerMessageClass<Netlib::DyconetLeaveRequestMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
-  FUN_006678f0();
-  FUN_00667d00(puVar2);
+  Getter_GlobalHandle();
+  List_RemoveAndSetSentinel(puVar2);
   DAT_0153cec0 = 0;
   local_4 = 0xffffffff;
   *in_ECX = vftable;
-  FUN_0065eb00(uVar1);
+  Notify_SendCode13IfSet(uVar1);
   ExceptionList = local_c;
   return;
 }
@@ -188,8 +189,8 @@ void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
   *in_ECX = MessengerMessageClass<Netlib::DyconetBootMessage>::vftable;
   local_4 = 0;
   DAT_0153cec8 = in_ECX;
-  FUN_006678f0();
-  FUN_00667b70(in_ECX);
+  Getter_GlobalHandle();
+  Counter_NextIdByte(in_ECX);
   ExceptionList = local_c;
   return;
 }
@@ -216,12 +217,12 @@ void Netlib::AbstractMessageClass::ctor_dtor(void)
   *in_ECX = MessengerMessageClass<Netlib::DyconetBootMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
-  FUN_006678f0();
-  FUN_00667d00(puVar2);
+  Getter_GlobalHandle();
+  List_RemoveAndSetSentinel(puVar2);
   DAT_0153cec8 = 0;
   local_4 = 0xffffffff;
   *in_ECX = vftable;
-  FUN_0065eb00(uVar1);
+  Notify_SendCode13IfSet(uVar1);
   ExceptionList = local_c;
   return;
 }
@@ -326,8 +327,8 @@ void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
   *in_ECX = MessengerMessageClass<Netlib::DyconetRequestBootMessage>::vftable;
   local_4 = 0;
   DAT_0153ced8 = in_ECX;
-  FUN_006678f0();
-  FUN_00667b70(in_ECX);
+  Getter_GlobalHandle();
+  Counter_NextIdByte(in_ECX);
   ExceptionList = local_c;
   return;
 }
@@ -354,12 +355,12 @@ void Netlib::AbstractMessageClass::ctor_dtor(void)
   *in_ECX = MessengerMessageClass<Netlib::DyconetRequestBootMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
-  FUN_006678f0();
-  FUN_00667d00(puVar2);
+  Getter_GlobalHandle();
+  List_RemoveAndSetSentinel(puVar2);
   DAT_0153ced8 = 0;
   local_4 = 0xffffffff;
   *in_ECX = vftable;
-  FUN_0065eb00(uVar1);
+  Notify_SendCode13IfSet(uVar1);
   ExceptionList = local_c;
   return;
 }
@@ -457,8 +458,8 @@ void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
   *in_ECX = MessengerMessageClass<Netlib::DyconetTimeSyncRequestMessage>::vftable;
   local_4 = 0;
   DAT_0153cecc = in_ECX;
-  FUN_006678f0();
-  FUN_00667b70(in_ECX);
+  Getter_GlobalHandle();
+  Counter_NextIdByte(in_ECX);
   ExceptionList = local_c;
   return;
 }
@@ -485,12 +486,12 @@ void Netlib::AbstractMessageClass::ctor_dtor(void)
   *in_ECX = MessengerMessageClass<Netlib::DyconetTimeSyncRequestMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
-  FUN_006678f0();
-  FUN_00667d00(puVar2);
+  Getter_GlobalHandle();
+  List_RemoveAndSetSentinel(puVar2);
   DAT_0153cecc = 0;
   local_4 = 0xffffffff;
   *in_ECX = vftable;
-  FUN_0065eb00(uVar1);
+  Notify_SendCode13IfSet(uVar1);
   ExceptionList = local_c;
   return;
 }
@@ -569,8 +570,8 @@ void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
   *in_ECX = MessengerMessageClass<Netlib::DyconetJoinResponseMessage>::vftable;
   local_4 = 0;
   DAT_0153cebc = in_ECX;
-  FUN_006678f0();
-  FUN_00667b70(in_ECX);
+  Getter_GlobalHandle();
+  Counter_NextIdByte(in_ECX);
   ExceptionList = local_c;
   return;
 }
@@ -597,12 +598,12 @@ void Netlib::AbstractMessageClass::ctor_dtor(void)
   *in_ECX = MessengerMessageClass<Netlib::DyconetJoinResponseMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
-  FUN_006678f0();
-  FUN_00667d00(puVar2);
+  Getter_GlobalHandle();
+  List_RemoveAndSetSentinel(puVar2);
   DAT_0153cebc = 0;
   local_4 = 0xffffffff;
   *in_ECX = vftable;
-  FUN_0065eb00(uVar1);
+  Notify_SendCode13IfSet(uVar1);
   ExceptionList = local_c;
   return;
 }
@@ -698,7 +699,7 @@ int * Netlib::MessengerMessageClass<Netlib::DyconetJoinResponseMessage>::vf02(vo
   if (*(char *)(unaff_ESI + 0x31) == '\0') {
     return piVar2;
   }
-  FUN_0065eb00();
+  Notify_SendCode13IfSet();
   (**(code **)(*DAT_0153caa8 + 0x10))(piVar2,0x29);
   return (int *)0x0;
 }
@@ -726,8 +727,8 @@ void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
   *in_ECX = MessengerMessageClass<Netlib::DyconetLeaveResponseMessage>::vftable;
   local_4 = 0;
   DAT_0153cec4 = in_ECX;
-  FUN_006678f0();
-  FUN_00667b70(in_ECX);
+  Getter_GlobalHandle();
+  Counter_NextIdByte(in_ECX);
   ExceptionList = local_c;
   return;
 }
@@ -754,12 +755,12 @@ void Netlib::AbstractMessageClass::ctor_dtor(void)
   *in_ECX = MessengerMessageClass<Netlib::DyconetLeaveResponseMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
-  FUN_006678f0();
-  FUN_00667d00(puVar2);
+  Getter_GlobalHandle();
+  List_RemoveAndSetSentinel(puVar2);
   DAT_0153cec4 = 0;
   local_4 = 0xffffffff;
   *in_ECX = vftable;
-  FUN_0065eb00(uVar1);
+  Notify_SendCode13IfSet(uVar1);
   ExceptionList = local_c;
   return;
 }
@@ -857,8 +858,8 @@ void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
   *in_ECX = MessengerMessageClass<Netlib::DyconetTimeSyncResponseMessage>::vftable;
   local_4 = 0;
   DAT_0153ced0 = in_ECX;
-  FUN_006678f0();
-  FUN_00667b70(in_ECX);
+  Getter_GlobalHandle();
+  Counter_NextIdByte(in_ECX);
   ExceptionList = local_c;
   return;
 }
@@ -885,12 +886,12 @@ void Netlib::AbstractMessageClass::ctor_dtor(void)
   *in_ECX = MessengerMessageClass<Netlib::DyconetTimeSyncResponseMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
-  FUN_006678f0();
-  FUN_00667d00(puVar2);
+  Getter_GlobalHandle();
+  List_RemoveAndSetSentinel(puVar2);
   DAT_0153ced0 = 0;
   local_4 = 0xffffffff;
   *in_ECX = vftable;
-  FUN_0065eb00(uVar1);
+  Notify_SendCode13IfSet(uVar1);
   ExceptionList = local_c;
   return;
 }
@@ -973,8 +974,8 @@ void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
   *in_ECX = MessengerMessageClass<Netlib::DyconetKeepAliveMessage>::vftable;
   local_4 = 0;
   DAT_0153ced4 = in_ECX;
-  FUN_006678f0();
-  FUN_00667b70(in_ECX);
+  Getter_GlobalHandle();
+  Counter_NextIdByte(in_ECX);
   ExceptionList = local_c;
   return;
 }
@@ -1001,12 +1002,12 @@ void Netlib::AbstractMessageClass::ctor_dtor(void)
   *in_ECX = MessengerMessageClass<Netlib::DyconetKeepAliveMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
-  FUN_006678f0();
-  FUN_00667d00(puVar2);
+  Getter_GlobalHandle();
+  List_RemoveAndSetSentinel(puVar2);
   DAT_0153ced4 = 0;
   local_4 = 0xffffffff;
   *in_ECX = vftable;
-  FUN_0065eb00(uVar1);
+  Notify_SendCode13IfSet(uVar1);
   ExceptionList = local_c;
   return;
 }
@@ -1103,8 +1104,8 @@ void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
   *in_ECX = PipeMessageClass<Netlib::DyconetHiveTransactionRequestMessage>::vftable;
   local_4 = 0;
   DAT_0153cedc = in_ECX;
-  FUN_006678f0();
-  FUN_00667b70(in_ECX);
+  Getter_GlobalHandle();
+  Counter_NextIdByte(in_ECX);
   ExceptionList = local_c;
   return;
 }
@@ -1131,12 +1132,12 @@ void Netlib::AbstractMessageClass::ctor_dtor(void)
   *in_ECX = PipeMessageClass<Netlib::DyconetHiveTransactionRequestMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
-  FUN_006678f0();
-  FUN_00667d00(puVar2);
+  Getter_GlobalHandle();
+  List_RemoveAndSetSentinel(puVar2);
   DAT_0153cedc = 0;
   local_4 = 0xffffffff;
   *in_ECX = vftable;
-  FUN_0065eb00(uVar1);
+  Notify_SendCode13IfSet(uVar1);
   ExceptionList = local_c;
   return;
 }
@@ -1205,8 +1206,8 @@ void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
   *in_ECX = PipeMessageClass<Netlib::TransferAuthorityRequestMessage>::vftable;
   local_4 = 0;
   DAT_0153cee0 = in_ECX;
-  FUN_006678f0();
-  FUN_00667b70(in_ECX);
+  Getter_GlobalHandle();
+  Counter_NextIdByte(in_ECX);
   ExceptionList = local_c;
   return;
 }
@@ -1233,12 +1234,12 @@ void Netlib::AbstractMessageClass::ctor_dtor(void)
   *in_ECX = PipeMessageClass<Netlib::TransferAuthorityRequestMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
-  FUN_006678f0();
-  FUN_00667d00(puVar2);
+  Getter_GlobalHandle();
+  List_RemoveAndSetSentinel(puVar2);
   DAT_0153cee0 = 0;
   local_4 = 0xffffffff;
   *in_ECX = vftable;
-  FUN_0065eb00(uVar1);
+  Notify_SendCode13IfSet(uVar1);
   ExceptionList = local_c;
   return;
 }
@@ -1305,8 +1306,8 @@ void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
   *in_ECX = PipeMessageClass<Netlib::TransferAuthorityResponseMessage>::vftable;
   local_4 = 0;
   DAT_0153cee4 = in_ECX;
-  FUN_006678f0();
-  FUN_00667b70(in_ECX);
+  Getter_GlobalHandle();
+  Counter_NextIdByte(in_ECX);
   ExceptionList = local_c;
   return;
 }
@@ -1333,12 +1334,12 @@ void Netlib::AbstractMessageClass::ctor_dtor(void)
   *in_ECX = PipeMessageClass<Netlib::TransferAuthorityResponseMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
-  FUN_006678f0();
-  FUN_00667d00(puVar2);
+  Getter_GlobalHandle();
+  List_RemoveAndSetSentinel(puVar2);
   DAT_0153cee4 = 0;
   local_4 = 0xffffffff;
   *in_ECX = vftable;
-  FUN_0065eb00(uVar1);
+  Notify_SendCode13IfSet(uVar1);
   ExceptionList = local_c;
   return;
 }
@@ -1406,8 +1407,8 @@ void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
   *in_ECX = PipeMessageClass<Netlib::ChangeAuthorityMessage>::vftable;
   local_4 = 0;
   DAT_0153cee8 = in_ECX;
-  FUN_006678f0();
-  FUN_00667b70(in_ECX);
+  Getter_GlobalHandle();
+  Counter_NextIdByte(in_ECX);
   ExceptionList = local_c;
   return;
 }
@@ -1434,12 +1435,12 @@ void Netlib::AbstractMessageClass::ctor_dtor(void)
   *in_ECX = PipeMessageClass<Netlib::ChangeAuthorityMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
-  FUN_006678f0();
-  FUN_00667d00(puVar2);
+  Getter_GlobalHandle();
+  List_RemoveAndSetSentinel(puVar2);
   DAT_0153cee8 = 0;
   local_4 = 0xffffffff;
   *in_ECX = vftable;
-  FUN_0065eb00(uVar1);
+  Notify_SendCode13IfSet(uVar1);
   ExceptionList = local_c;
   return;
 }
@@ -1510,8 +1511,8 @@ void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
   *in_ECX = PipeMessageClass<Netlib::RequestLeaveMessage>::vftable;
   local_4 = 0;
   DAT_0153ceec = in_ECX;
-  FUN_006678f0();
-  FUN_00667b70(in_ECX);
+  Getter_GlobalHandle();
+  Counter_NextIdByte(in_ECX);
   ExceptionList = local_c;
   return;
 }
@@ -1538,12 +1539,12 @@ void Netlib::AbstractMessageClass::ctor_dtor(void)
   *in_ECX = PipeMessageClass<Netlib::RequestLeaveMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
-  FUN_006678f0();
-  FUN_00667d00(puVar2);
+  Getter_GlobalHandle();
+  List_RemoveAndSetSentinel(puVar2);
   DAT_0153ceec = 0;
   local_4 = 0xffffffff;
   *in_ECX = vftable;
-  FUN_0065eb00(uVar1);
+  Notify_SendCode13IfSet(uVar1);
   ExceptionList = local_c;
   return;
 }
@@ -1610,8 +1611,8 @@ void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
   *in_ECX = PipeMessageClass<Netlib::SetVoiceDestinationsMessage>::vftable;
   local_4 = 0;
   DAT_0153cef0 = in_ECX;
-  FUN_006678f0();
-  FUN_00667b70(in_ECX);
+  Getter_GlobalHandle();
+  Counter_NextIdByte(in_ECX);
   ExceptionList = local_c;
   return;
 }
@@ -1638,12 +1639,12 @@ void Netlib::AbstractMessageClass::ctor_dtor(void)
   *in_ECX = PipeMessageClass<Netlib::SetVoiceDestinationsMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
-  FUN_006678f0();
-  FUN_00667d00(puVar2);
+  Getter_GlobalHandle();
+  List_RemoveAndSetSentinel(puVar2);
   DAT_0153cef0 = 0;
   local_4 = 0xffffffff;
   *in_ECX = vftable;
-  FUN_0065eb00(uVar1);
+  Notify_SendCode13IfSet(uVar1);
   ExceptionList = local_c;
   return;
 }
@@ -1735,8 +1736,8 @@ void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
   *in_ECX = PipeMessageClass<Netlib::ClientMigrationResponse>::vftable;
   local_4 = 0;
   DAT_0153cef4 = in_ECX;
-  FUN_006678f0();
-  FUN_00667b70(in_ECX);
+  Getter_GlobalHandle();
+  Counter_NextIdByte(in_ECX);
   ExceptionList = local_c;
   return;
 }
@@ -1763,12 +1764,12 @@ void Netlib::AbstractMessageClass::ctor_dtor(void)
   *in_ECX = PipeMessageClass<Netlib::ClientMigrationResponse>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
-  FUN_006678f0();
-  FUN_00667d00(puVar2);
+  Getter_GlobalHandle();
+  List_RemoveAndSetSentinel(puVar2);
   DAT_0153cef4 = 0;
   local_4 = 0xffffffff;
   *in_ECX = vftable;
-  FUN_0065eb00(uVar1);
+  Notify_SendCode13IfSet(uVar1);
   ExceptionList = local_c;
   return;
 }
@@ -1898,11 +1899,12 @@ int * Netlib::TransactionClass<Netlib::UserTransaction>::vf00(void)
 
 
 
-// 00645d70  FUN_00645d70
+// 00645d70  List_AppendNodeAlloc18
 
-/* AI guess (low): Obj_ConfigureDefaults - Initializes object fields with defaults */
+/* AI guess (low): Obj_ConfigureDefaults - Initializes object fields with defaults
+   AI name (med): allocates 0x18 node, links at list tail */
 
-void FUN_00645d70(void)
+void List_AppendNodeAlloc18(void)
 
 {
   int iVar1;
@@ -1956,11 +1958,12 @@ void List_FreeAllNodes(void)
 
 
 
-// 00645e20  FUN_00645e20
+// 00645e20  Msg_ReadFlagOrResetBuf
 
-/* AI guess (low): Unk_CallsPair_00645e20 - Calls two helpers, no strings */
+/* AI guess (low): Unk_CallsPair_00645e20 - Calls two helpers, no strings
+   AI name (med): reads bool, resets buffer or appends bit */
 
-void FUN_00645e20(int *param_1)
+void Msg_ReadFlagOrResetBuf(int *param_1)
 
 {
   int *piVar1;
@@ -1987,7 +1990,7 @@ void FUN_00645e20(int *param_1)
 LAB_00645e69:
   Bitset_AppendBit(&param_1);
   if ((char)param_1 == '\0') {
-    FUN_0062ecf0(piVar2);
+    Thunk_CallWithConst20_0062ecf0(piVar2);
   }
   return;
 }
@@ -2025,11 +2028,12 @@ void List_PushNodeBack(void)
 
 
 
-// 00645ef0  FUN_00645ef0
+// 00645ef0  List_DrainAndFreeNodes
 
-/* AI guess (low): Unk_ResetGlobal_0153caa8 - Writes global DAT_0153caa8 */
+/* AI guess (low): Unk_ResetGlobal_0153caa8 - Writes global DAT_0153caa8
+   AI name (med): unlinks and frees each list node via vtable */
 
-void FUN_00645ef0(void)
+void List_DrainAndFreeNodes(void)
 
 {
   int iVar1;
@@ -2163,7 +2167,7 @@ void Netlib_HandleMessageForward(undefined4 param_1)
   int in_ECX;
   
   Netlib::Message::vf01(param_1);
-  FUN_00645e20(in_ECX + 0x10);
+  Msg_ReadFlagOrResetBuf(in_ECX + 0x10);
   return;
 }
 
@@ -2277,11 +2281,12 @@ void Netlib::UserIdentifier::ctor_dtor(undefined4 param_1)
 
 
 
-// 00646480  FUN_00646480
+// 00646480  Msg_WriteFlagIfUnset
 
-/* AI guess (low): Obj_ProcessIfEnabled - conditional dispatch on state field, helper calls */
+/* AI guess (low): Obj_ProcessIfEnabled - conditional dispatch on state field, helper calls
+   AI name (med): writes flag bit, forwards when state clear */
 
-void FUN_00646480(uint param_1)
+void Msg_WriteFlagIfUnset(uint param_1)
 
 {
   int *piVar1;
@@ -2294,7 +2299,7 @@ void FUN_00646480(uint param_1)
     uStack_4 = in_ECX;
     BitStream_ReadBool((int)&uStack_4 + 3);
     if (uStack_4._3_1_ == '\0') {
-      FUN_0062f9a0(param_1);
+      Thunk_BitstreamReadU64(param_1);
       return;
     }
     return;
@@ -2308,18 +2313,19 @@ void FUN_00646480(uint param_1)
 LAB_006464ca:
   Bitset_AppendBit(&param_1);
   if ((char)param_1 == '\0') {
-    FUN_0062f990(uVar2);
+    Wrap_ShiftU64Pair(uVar2);
   }
   return;
 }
 
 
 
-// 006464f0  FUN_006464f0
+// 006464f0  Msg_WriteFlagAndQueue
 
-/* AI guess (low): Net_SetAndQueueFlag - sets flag and calls helper by state */
+/* AI guess (low): Net_SetAndQueueFlag - sets flag and calls helper by state
+   AI name (med): sets flag and calls helper by state */
 
-void FUN_006464f0(uint param_1)
+void Msg_WriteFlagAndQueue(uint param_1)
 
 {
   int *piVar1;
@@ -2458,12 +2464,12 @@ void Netlib::DyconetJoinRequestMessage::vf04(int param_1)
   
   MessengerMessage::vf04(param_1);
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_00639c80(in_ECX + 0x68);
+    Msg_ReadFlagThen8Bits(in_ECX + 0x68);
   }
   else {
-    FUN_00639c40(in_ECX + 0x68);
+    Bitstream_WriteHeader9(in_ECX + 0x68);
   }
-  FUN_00646480(in_ECX + 0x78);
+  Msg_WriteFlagIfUnset(in_ECX + 0x78);
   if (*(int *)(param_1 + 4) == 2) {
     if (in_ECX == -200) {
       Bitstream_ReadU64(0);
@@ -2482,30 +2488,30 @@ void Netlib::DyconetJoinRequestMessage::vf04(int param_1)
     Math_ShiftU64Pair(iVar1);
   }
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_0062fa50(in_ECX + 0x118);
+    Wrap_BitStreamReadCode_0062fa50(in_ECX + 0x118);
   }
   else {
-    FUN_0062fa40(in_ECX + 0x118);
+    Wrap_WriteBitsCode3_0062fa40(in_ECX + 0x118);
   }
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_0065ecf0(in_ECX + 0x11c);
+    String_FormatIntoBuffer(in_ECX + 0x11c);
   }
   else {
-    FUN_0065ecb0(in_ECX + 0x11c);
+    Buf_WriteByteRun(in_ECX + 0x11c);
   }
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_0063b170(in_ECX + 0x124);
+    Obj_ResetSubsystems(in_ECX + 0x124);
   }
   else {
     Obj_ResetSubobjects(in_ECX + 0x124);
   }
   if (*(int *)(param_1 + 4) == 2) {
     BitStream_ReadBitsChecked(in_ECX + 0x1dc,4);
-    FUN_006464f0(in_ECX + 0x1e0);
+    Msg_WriteFlagAndQueue(in_ECX + 0x1e0);
     return;
   }
   Bitstream_WriteBits(in_ECX + 0x1dc,4);
-  FUN_006464f0(in_ECX + 0x1e0);
+  Msg_WriteFlagAndQueue(in_ECX + 0x1e0);
   return;
 }
 
@@ -2519,7 +2525,7 @@ void Netlib::DyconetJoinRequestMessage::vf03(void)
   int in_ECX;
   
   if (in_ECX != 0) {
-    FUN_0065eb00();
+    Notify_SendCode13IfSet();
     (**(code **)(*DAT_0153caa8 + 0x10))();
   }
   return;
@@ -2595,7 +2601,7 @@ void Netlib::DyconetJoinResponseMessage::vf03(void)
   int in_ECX;
   
   if (in_ECX != 0) {
-    FUN_0065eb00();
+    Notify_SendCode13IfSet();
     (**(code **)(*DAT_0153caa8 + 0x10))();
   }
   return;
@@ -2645,17 +2651,17 @@ void Netlib::DyconetClientTransaction::vf01(int param_1)
   Transaction::vf01(param_1);
   piVar1 = (int *)(in_ECX + 0xd0);
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_00659320(piVar1);
+    Wrap_ReadBits3_2(piVar1);
   }
   else {
-    FUN_00659310(piVar1);
+    Wrap_WriteBits3_2(piVar1);
   }
   if (*(int *)(param_1 + 4) == 2) {
     if (in_ECX == -0xd4) {
-      FUN_0062ed70(0);
+      Netlib_InitFieldWidth5(0);
     }
     else {
-      FUN_0062ed70(in_ECX + 0x118);
+      Netlib_InitFieldWidth5(in_ECX + 0x118);
     }
   }
   else {
@@ -2665,7 +2671,7 @@ void Netlib::DyconetClientTransaction::vf01(int param_1)
     else {
       iVar2 = in_ECX + 0x118;
     }
-    FUN_0062eb40(iVar2);
+    Wrap_WriteBitsCode5_0062eb40(iVar2);
   }
   iVar2 = *piVar1;
   if (iVar2 == 0) {
@@ -2674,20 +2680,20 @@ void Netlib::DyconetClientTransaction::vf01(int param_1)
       Bitstream_ReadDword(piVar1);
     }
     else {
-      FUN_0065d250(piVar1);
+      BitWriter_Flush32(piVar1);
     }
     if (*(int *)(param_1 + 4) == 2) {
       Bitstream_ReadDword(in_ECX + 300);
     }
     else {
-      FUN_0065d250(in_ECX + 300);
+      BitWriter_Flush32(in_ECX + 300);
     }
     if (*piVar1 != 0) {
       if (*(int *)(param_1 + 4) == 2) {
-        thunk_FUN_0062f0f0(in_ECX + 0x120);
+        Netlib_InitFieldWidth63(in_ECX + 0x120);
         return;
       }
-      thunk_FUN_0062ed00(in_ECX + 0x120);
+      Wrap_CallWithConst3F_0062ed00(in_ECX + 0x120);
       return;
     }
     if (*(int *)(param_1 + 4) == 2) {
@@ -2702,31 +2708,31 @@ void Netlib::DyconetClientTransaction::vf01(int param_1)
         Bitstream_ReadDword(in_ECX + 0x144);
       }
       else {
-        FUN_0065d250(in_ECX + 0x144);
+        BitWriter_Flush32(in_ECX + 0x144);
       }
       if (*(int *)(param_1 + 4) == 2) {
         Buf_InitZero32(in_ECX + 0x138);
       }
       else {
-        FUN_0062ecf0(in_ECX + 0x138);
+        Thunk_CallWithConst20_0062ecf0(in_ECX + 0x138);
       }
       if (*(int *)(param_1 + 4) == 2) {
-        FUN_0062fa70(in_ECX + 0x140);
+        Wrap_InitWithSlotTwo(in_ECX + 0x140);
         return;
       }
-      FUN_0062fa60(in_ECX + 0x140);
+      Wrap_WriteBitsCode2_0062fa60(in_ECX + 0x140);
       return;
     }
     if (iVar2 == 2) {
-      FUN_00645e20(in_ECX + 0x130);
+      Msg_ReadFlagOrResetBuf(in_ECX + 0x130);
       return;
     }
     if (iVar2 == 3) {
       if (*(int *)(param_1 + 4) == 2) {
-        FUN_0065d930(in_ECX + 0x148);
+        BitReader_Fetch32(in_ECX + 0x148);
         return;
       }
-      thunk_FUN_0065d250(in_ECX + 0x148);
+      BitWriter_Flush32(in_ECX + 0x148);
     }
   }
   return;
@@ -2872,10 +2878,10 @@ void Netlib::DyconetConnectionTransaction::vf01(int param_1)
   Transaction::vf01(param_1);
   puVar1 = (undefined4 *)(in_ECX + 0xd0);
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_00659300(puVar1);
+    Wrap_ReadBits3(puVar1);
   }
   else {
-    FUN_006592f0(puVar1);
+    Wrap_WriteBits3(puVar1);
   }
   switch(*puVar1) {
   case 0:
@@ -2883,7 +2889,7 @@ void Netlib::DyconetConnectionTransaction::vf01(int param_1)
   case 1:
     func_0x0063f050(in_ECX + 0xe0);
     if (*(int *)(param_1 + 4) == 2) {
-      FUN_0063b170(in_ECX + 0x178);
+      Obj_ResetSubsystems(in_ECX + 0x178);
       return;
     }
     Obj_ResetSubobjects(in_ECX + 0x178);
@@ -2902,19 +2908,19 @@ void Netlib::DyconetConnectionTransaction::vf01(int param_1)
   }
   func_0x0063f050(in_ECX + 0xe0);
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_0062fa50(in_ECX + 0xd4);
+    Wrap_BitStreamReadCode_0062fa50(in_ECX + 0xd4);
   }
   else {
-    FUN_0062fa40(in_ECX + 0xd4);
+    Wrap_WriteBitsCode3_0062fa40(in_ECX + 0xd4);
   }
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_0065ecf0(in_ECX + 0xd8);
+    String_FormatIntoBuffer(in_ECX + 0xd8);
   }
   else {
-    FUN_0065ecb0(in_ECX + 0xd8);
+    Buf_WriteByteRun(in_ECX + 0xd8);
   }
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_0063b170(in_ECX + 0x178);
+    Obj_ResetSubsystems(in_ECX + 0x178);
     func_0x004d4cd0(in_ECX + 0x130);
     return;
   }
@@ -3052,7 +3058,7 @@ void Netlib::TransactionClass<Netlib::InitializeDyconetHiveTransaction>::ctor_dt
     puVar2[2] = "InitializeDyconetHiveTransaction";
     *puVar2 = vftable;
     DAT_0153dca0 = puVar2;
-    FUN_00658e60(puVar2);
+    List_InsertUniqueIndexed(puVar2);
   }
   puVar2 = (undefined4 *)(**(code **)(*DAT_0153caa8 + 0xc))(0x10,0x39);
   if (puVar2 != (undefined4 *)0x0) {
@@ -3060,7 +3066,7 @@ void Netlib::TransactionClass<Netlib::InitializeDyconetHiveTransaction>::ctor_dt
     puVar2[2] = "DyconetConnectionTransaction";
     *puVar2 = TransactionClass<Netlib::DyconetConnectionTransaction>::vftable;
     DAT_0153dca4 = puVar2;
-    FUN_00658e60(puVar2);
+    List_InsertUniqueIndexed(puVar2);
   }
   puVar2 = (undefined4 *)(**(code **)(*DAT_0153caa8 + 0xc))(0x10,0x39);
   if (puVar2 != (undefined4 *)0x0) {
@@ -3068,7 +3074,7 @@ void Netlib::TransactionClass<Netlib::InitializeDyconetHiveTransaction>::ctor_dt
     puVar2[2] = "DyconetClientTransaction";
     *puVar2 = TransactionClass<Netlib::DyconetClientTransaction>::vftable;
     DAT_0153dca8 = puVar2;
-    FUN_00658e60(puVar2);
+    List_InsertUniqueIndexed(puVar2);
   }
   puVar2 = (undefined4 *)(**(code **)(*DAT_0153caa8 + 0xc))(0x10,0x39);
   if (puVar2 != (undefined4 *)0x0) {
@@ -3076,7 +3082,7 @@ void Netlib::TransactionClass<Netlib::InitializeDyconetHiveTransaction>::ctor_dt
     puVar2[2] = "UserTransaction";
     *puVar2 = TransactionClass<Netlib::UserTransaction>::vftable;
     DAT_0153dcac = puVar2;
-    FUN_00658e60(puVar2);
+    List_InsertUniqueIndexed(puVar2);
   }
   iVar1 = (**(code **)(*DAT_0153caa8 + 0xc))(0x10,0x17);
   if (iVar1 != 0) {
@@ -3170,28 +3176,28 @@ void Netlib::TransactionClass<Netlib::InitializeDyconetHiveTransaction>::ctor_dt
   puVar1 = DAT_0153dca0;
   if (DAT_0153dca0 != (undefined4 *)0x0) {
     *DAT_0153dca0 = vftable;
-    FUN_00658e40(puVar1);
+    Map_EraseAndResetSentinel(puVar1);
     DAT_0153dca0 = (undefined4 *)0x0;
     (**(code **)(*DAT_0153caa8 + 0x10))(puVar1,0x39);
   }
   puVar1 = DAT_0153dca4;
   if (DAT_0153dca4 != (undefined4 *)0x0) {
     *DAT_0153dca4 = TransactionClass<Netlib::DyconetConnectionTransaction>::vftable;
-    FUN_00658e40(puVar1);
+    Map_EraseAndResetSentinel(puVar1);
     DAT_0153dca4 = (undefined4 *)0x0;
     (**(code **)(*DAT_0153caa8 + 0x10))(puVar1,0x39);
   }
   puVar1 = DAT_0153dca8;
   if (DAT_0153dca8 != (undefined4 *)0x0) {
     *DAT_0153dca8 = TransactionClass<Netlib::DyconetClientTransaction>::vftable;
-    FUN_00658e40(puVar1);
+    Map_EraseAndResetSentinel(puVar1);
     DAT_0153dca8 = (undefined4 *)0x0;
     (**(code **)(*DAT_0153caa8 + 0x10))(puVar1,0x39);
   }
   puVar1 = DAT_0153dcac;
   if (DAT_0153dcac != (undefined4 *)0x0) {
     *DAT_0153dcac = TransactionClass<Netlib::UserTransaction>::vftable;
-    FUN_00658e40(puVar1);
+    Map_EraseAndResetSentinel(puVar1);
     DAT_0153dcac = (undefined4 *)0x0;
     (**(code **)(*DAT_0153caa8 + 0x10))(puVar1,0x39);
   }
@@ -3430,7 +3436,7 @@ void Netlib::DyconetConnection::vf0B
   *(undefined4 *)(in_ECX + 0x10) = *param_3;
   *(undefined4 *)(in_ECX + 0x718) = param_4;
   *(undefined **)(in_ECX + 0x6fc) = &DAT_0128f1d8 + param_5 * 0xab020;
-  FUN_00667200(in_ECX);
+  Obj_SetPendingParam(in_ECX);
   *(undefined1 **)(in_ECX + 0xa94) = &DAT_0153b788 + iVar2 * 0x4c8;
   List_PushNodeBack(&param_1);
   iStack_4 = (**(code **)(*DAT_0153caa8 + 0xc))(0x38,0x43,uVar1);
@@ -3842,7 +3848,7 @@ void Netlib::DyconetConnectionIndex::ctor_dtor(void)
             puVar9 = (uint *)((int)puVar9 + 1);
           } while (puVar9 < local_16a0);
         }
-        FUN_00659c90(local_1220);
+        Table_Init8Links(local_1220);
         local_16b0 = (uint *)0x0;
         if (puVar7 != (uint *)0x0) {
           local_16b4 = local_14e8 + 1;
@@ -3949,7 +3955,7 @@ void Netlib::DyconetConnectionIndex::ctor_dtor(void)
                 local_16ac = (uint *)((int)local_16ac + 1);
               } while (local_16ac < local_16a0);
               uVar2 = *(undefined4 *)(*local_16b4 + 0xb08);
-              cVar3 = FUN_0066ae70();
+              cVar3 = Obj_HasActiveSubobjFlag();
               if (cVar3 == '\0') {
                 ctor_dtor(uVar2,local_1220);
                 Net_SerializeAndSendBitstream(local_920);
@@ -4206,7 +4212,7 @@ undefined4 * Authority_PickBestServer(undefined4 param_1,char param_2)
   uStack_1c = 0;
   if (param_2 == '\0') {
     puStack_20 = (undefined4 *)in_ECX[0x380];
-    uStack_1c = FUN_00659a90();
+    uStack_1c = Net_ComputeSendRateBudget();
     puVar9 = DAT_0153d31c;
     if (DAT_0153d31c == (undefined *)0x0) {
       FUN_00633280();
@@ -4344,7 +4350,7 @@ undefined4 * Authority_PickBestServer(undefined4 param_1,char param_2)
           }
         }
         else if (puStack_20 == (undefined4 *)0x0) {
-          uStack_1c = FUN_00659a90();
+          uStack_1c = Net_ComputeSendRateBudget();
           puVar9 = DAT_0153d2dc;
           if (DAT_0153d2dc == (undefined *)0x0) {
             FUN_00633280();
@@ -4419,7 +4425,7 @@ undefined4 * Authority_PickBestServer(undefined4 param_1,char param_2)
                 (**(code **)*puVar1)();
               }
               uVar10 = CONCAT44(uVar8,uVar2);
-              uVar7 = FUN_00659a90();
+              uVar7 = Net_ComputeSendRateBudget();
               Log_FormatMessage(puVar9,"now picking %s [score %u], more connectivity (%u > %u)",
                                 puVar1 + 1,uVar7,uVar10);
             }
@@ -4445,14 +4451,14 @@ undefined4 * Authority_PickBestServer(undefined4 param_1,char param_2)
                 (**(code **)*puVar1)();
               }
               uVar10 = CONCAT44(uVar8,uVar2);
-              uVar7 = FUN_00659a90();
+              uVar7 = Net_ComputeSendRateBudget();
               Log_FormatMessage(puVar9,"more %s,%u,%u,%u)",puVar1 + 1,uVar7,uVar10);
             }
-            uStack_1c = FUN_00659a90();
+            uStack_1c = Net_ComputeSendRateBudget();
             puStack_20 = puVar1;
           }
           else if (uVar2 == uVar8) {
-            uVar8 = FUN_00659a90();
+            uVar8 = Net_ComputeSendRateBudget();
             if (uStack_1c < uVar8) {
               puVar9 = DAT_0153d29c;
               if (DAT_0153d29c == (undefined *)0x0) {
@@ -4551,7 +4557,7 @@ undefined4 * Authority_PickBestServer(undefined4 param_1,char param_2)
               if (*(char *)(puVar1 + 1) == '\0') {
                 (**(code **)*puVar1)();
               }
-              uVar7 = FUN_00659a90();
+              uVar7 = Net_ComputeSendRateBudget();
               Log_FormatMessage(puVar9,"not using %s [score %u], less connectivity (%u < %u)",
                                 puVar1 + 1,uVar7);
             }
@@ -5214,21 +5220,22 @@ void Cmd_ForwardWhenState7(int param_1)
 
 
 
-// 0064a990  FUN_0064a990
+// 0064a990  Obj_UpdateChildIfStateSeven
 
-/* AI guess (low): Obj_UpdateOnStateSeven - Conditionally updates child when state equals seven */
+/* AI guess (low): Obj_UpdateOnStateSeven - Conditionally updates child when state equals seven
+   AI name (med): updates child when state equals seven */
 
-void FUN_0064a990(int param_1)
+void Obj_UpdateChildIfStateSeven(int param_1)
 
 {
   char cVar1;
   int in_ECX;
   
   if (*(int *)(in_ECX + 0x68) == 7) {
-    cVar1 = FUN_0065a640(param_1 + 0x78);
+    cVar1 = List_HasEntryByKey48(param_1 + 0x78);
     if (cVar1 != '\0') {
-      FUN_0065a6a0(param_1 + 0x78);
-      FUN_00659510(*(undefined4 *)(param_1 + 200),*(undefined4 *)(param_1 + 0xcc));
+      List_FindEntryByKey48Ptr(param_1 + 0x78);
+      Conn_KeepAliveIfFlagged(*(undefined4 *)(param_1 + 200),*(undefined4 *)(param_1 + 0xcc));
     }
   }
   return;
@@ -5284,14 +5291,14 @@ void Netlib::DyconetConnectionIndex::ctor_dtor(int param_1)
   }
   else if ((in_ECX[0x3d8] == 0) || (in_ECX[0x3d8] == 1)) {
     local_330 = *(undefined4 *)(in_ECX[0x38a] + 8);
-    cVar1 = FUN_0065a7c0(iVar5);
+    cVar1 = Peer_FindMatchingIdsAddr(iVar5);
     if (cVar1 != '\0') {
       iVar3 = Wrap_00636b90(iVar5);
       local_32c = iVar3;
       cVar1 = Pos_EqualsAt48(param_1 + 200);
       if (cVar1 != '\0') {
         iVar3 = 0;
-        FUN_0048fb60(local_32c + 0x98);
+        Setter_CopyField44(local_32c + 0x98);
         goto LAB_0064abce;
       }
       Net_RemoveClientAndNotify(iVar3);
@@ -5299,7 +5306,7 @@ void Netlib::DyconetConnectionIndex::ctor_dtor(int param_1)
     piVar4 = (int *)(**(code **)(*in_ECX + 0x54))(&local_32c,param_1);
     iVar3 = *piVar4;
     if (iVar3 == 0) {
-      cVar1 = FUN_0065a7c0(iVar5);
+      cVar1 = Peer_FindMatchingIdsAddr(iVar5);
       if (cVar1 == '\0') {
         if (*(uint *)(*(int *)(in_ECX[0x38a] + 8) + 600) < 0x20) {
           piVar4 = in_ECX + 0x38d;
@@ -5312,7 +5319,7 @@ void Netlib::DyconetConnectionIndex::ctor_dtor(int param_1)
             }
             cVar1 = List_ScanForKey(piVar4);
           }
-          FUN_0048fb60(piVar4);
+          Setter_CopyField44(piVar4);
           uVar6 = CreateNetworkAddress
                             (param_1 + 200,param_1 + 0x118,param_1 + 0x11c,iVar5,&local_2e0);
           Replication_AddTransactionLogged(uVar6);
@@ -5327,7 +5334,7 @@ void Netlib::DyconetConnectionIndex::ctor_dtor(int param_1)
         }
         else {
           iVar3 = 0;
-          FUN_0048fb60(iVar5 + 0x98);
+          Setter_CopyField44(iVar5 + 0x98);
         }
       }
     }
@@ -5339,7 +5346,7 @@ LAB_0064abce:
   NetworkAddress::ctor_dtor(uVar2);
   local_4 = 0;
   if (iVar3 == 0) {
-    uVar6 = FUN_00631000();
+    uVar6 = Singleton_GetAddr0127a0e8();
     uVar7 = Singleton_GetLazy();
     NetPlayer_InitFields
               (in_ECX + 0x2b7,param_1 + 200,&local_2e0,uVar6,uVar7,in_ECX + 0x2bf,in_ECX + 0x316,
@@ -5403,7 +5410,7 @@ LAB_0064abce:
   }
   Messenger_SendAndLog(local_298,param_1 + 0x18);
   local_4 = 0xffffffff;
-  FUN_0065eb00();
+  Notify_SendCode13IfSet();
   ExceptionList = local_c;
   __security_check_cookie(local_10 ^ (uint)&local_330);
   return;
@@ -5484,7 +5491,7 @@ void Netlib::DyconetConnectionIdentifier::ctor_dtor(int param_1)
       local_e8 = 1;
     }
     else {
-      cVar1 = FUN_0065a7c0(puVar5);
+      cVar1 = Peer_FindMatchingIdsAddr(puVar5);
       if (cVar1 == '\0') {
         local_e8 = 0;
         puVar6 = DAT_0153d430;
@@ -5775,11 +5782,12 @@ int Count_ActiveSessionEntries(void)
 
 
 
-// 0064b600  FUN_0064b600
+// 0064b600  Session_UpdateRecoveryState
 
-/* AI guess (low): Class_UpdateStateMachine - state switch on member fields, small transitions */
+/* AI guess (low): Class_UpdateStateMachine - state switch on member fields, small transitions
+   AI name (med): state switch on member fields, calls recovery setter */
 
-void FUN_0064b600(void)
+void Session_UpdateRecoveryState(void)
 
 {
   ulonglong uVar1;
@@ -5865,7 +5873,7 @@ LAB_0064b6b8:
          (iVar15 = *(int *)(*(int *)(*(int *)(iVar11 + 0xb8) + 0xb08) + 0x8078),
          *(int *)(iVar15 + 0x1dc) = in_ECX[0x3a1], *(int *)(iVar15 + 0x1e0) != 0)) {
         local_10c._4_4_ = (char *)0x64b725;
-        FUN_0066bf70();
+        Init_BufferSizes();
       }
     }
   }
@@ -5891,7 +5899,7 @@ LAB_0064b6b8:
         *(int *)(iVar15 + 0x1dc) = in_ECX[0x3a1];
         if ((*(int *)(iVar15 + 0x1e0) != 4) || (*(char **)(iVar15 + 0x518) != (char *)local_10c)) {
           local_10c._4_4_ = (char *)0x1;
-          FUN_0066bfc0();
+          Class_InitDefaultBounds();
           pcVar21 = (char *)local_10c;
         }
       }
@@ -5933,13 +5941,13 @@ LAB_0064b6b8:
         if (*(char *)(iVar15 + 0x1b1) == '\0') {
           if (*(int *)(iVar2 + 0x1e0) != 0) {
             local_10c._4_4_ = (char *)0x64b911;
-            FUN_0066bf70();
+            Init_BufferSizes();
           }
         }
         else if ((*(int *)(iVar2 + 0x1e0) != 4) || (*(char **)(iVar2 + 0x518) != pcStack_d8)) {
           local_10c._4_4_ = (char *)0x0;
           local_10c._0_4_ = pcStack_d8;
-          FUN_0066bfc0();
+          Class_InitDefaultBounds();
         }
       }
     }
@@ -6643,7 +6651,7 @@ LAB_0064b6b8:
           else if ((*(int *)(iVar15 + 0x1e0) != 4) || (*(char **)(iVar15 + 0x538) != pcVar16)) {
             local_10c._4_4_ = (char *)0x1;
             local_10c._0_4_ = (char *)uStack_e8;
-            FUN_0066bfc0();
+            Class_InitDefaultBounds();
           }
         }
         pcStack_d4 = *(char **)(pcVar21 + 0xbc);
@@ -6956,7 +6964,7 @@ void Netlib::DyconetConnection::vf16(void)
     DyconetConnectionIdentifier::ctor_dtor();
   }
   iVar1 = iStack_4;
-  FUN_00645d70(auStack_4e + -10);
+  List_AppendNodeAlloc18(auStack_4e + -10);
   iVar2 = *(int *)(*(int *)(in_ECX + 0xe28) + 8);
   iVar5 = *(int *)(iVar2 + 0x18c);
   while (iVar5 != iVar2 + 0x194) {
@@ -6999,7 +7007,7 @@ void Netlib::DyconetConnection::vf16(void)
   }
   *(undefined4 *)(aiStack_c[0] + 0xd0) = 2;
   *(undefined4 *)(aiStack_c[0] + 0x230) = uVar3;
-  FUN_00645d70(aiStack_c);
+  List_AppendNodeAlloc18(aiStack_c);
   puVar4 = (undefined4 *)(iVar2 + 0x268);
   puVar6 = (undefined4 *)(auStack_4e + -6);
   for (iVar5 = 0x10; iVar5 != 0; iVar5 = iVar5 + -1) {
@@ -7008,7 +7016,7 @@ void Netlib::DyconetConnection::vf16(void)
     puVar6 = puVar6 + 1;
   }
   aiStack_c[0] = NetAddr_Create(auStack_4e + -10);
-  FUN_00645d70(aiStack_c);
+  List_AppendNodeAlloc18(aiStack_c);
   return;
 }
 
@@ -7173,7 +7181,7 @@ void Net_UpdateMigrationState(void)
   uVar2 = DAT_01106d90 ^ (int)register0x00000010 - 0x2cU;
   ExceptionList = &local_c;
   puVar3 = (undefined4 *)(in_ECX + 0xf10);
-  cVar1 = FUN_0065a640(puVar3);
+  cVar1 = List_HasEntryByKey48(puVar3);
   if (cVar1 == '\0') {
     puVar4 = DAT_0153d5a0;
     if (DAT_0153d5a0 == (undefined *)0x0) {
@@ -7205,7 +7213,7 @@ void Net_UpdateMigrationState(void)
     *(undefined4 *)(in_ECX + 0xf6c) = uStack_10;
   }
   else {
-    puVar3 = (undefined4 *)FUN_0065a6a0(puVar3);
+    puVar3 = (undefined4 *)List_FindEntryByKey48Ptr(puVar3);
     *(undefined4 *)(in_ECX + 0xf60) = 2;
     w_timeGetTime(&local_1c);
     puVar4 = DAT_0153d5b4;
@@ -7662,7 +7670,7 @@ int * Netlib::MessengerMessageClass<Netlib::DyconetJoinRequestMessage>::vf02(voi
   if (*(char *)(unaff_ESI + 0x31) == '\0') {
     return piVar2;
   }
-  FUN_0065eb00();
+  Notify_SendCode13IfSet();
   (**(code **)(*DAT_0153caa8 + 0x10))(piVar2,0x28);
   return (int *)0x0;
 }
@@ -7822,7 +7830,7 @@ void Netlib::DyconetKeepAliveMessage::vf02(void)
   
   iVar1 = List_FindMatchingEntry(in_ECX + 0x68);
   if (iVar1 != 0) {
-    FUN_0064a990(in_ECX);
+    Obj_UpdateChildIfStateSeven(in_ECX);
   }
   return;
 }
@@ -7855,7 +7863,7 @@ void PCNetwork::PartyConnection::vf0C_dup(void)
 
 {
   DAT_0153ceb4 = 0;
-  FUN_00645ef0();
+  List_DrainAndFreeNodes();
   return;
 }
 
@@ -7976,11 +7984,12 @@ void Netlib::PortAddress::ctor_dtor(undefined4 *param_1,int *param_2)
 
 
 
-// 0064e270  FUN_0064e270
+// 0064e270  Session_ConfigureNetState
 
-/* AI guess (low): Session_ConfigureNetState - net session setup with moniker and state copy */
+/* AI guess (low): Session_ConfigureNetState - net session setup with moniker and state copy
+   AI name (med): net session setup with moniker and address creation */
 
-void FUN_0064e270(int param_1)
+void Session_ConfigureNetState(int param_1)
 
 {
   int iVar1;
@@ -8018,7 +8027,7 @@ void FUN_0064e270(int param_1)
       local_e4 = (undefined1 **)(param_1 + 0x11c);
       Netlib::Moniker::ctor_dtor();
       local_e4 = (undefined1 **)(param_1 + 0x1d8);
-      FUN_0050edd0();
+      Obj_CopyInitFields();
       if (param_1 == -0x228) {
         piVar2 = (int *)0x0;
       }
@@ -8046,7 +8055,7 @@ void FUN_0064e270(int param_1)
       (**(code **)(*piVar2 + 0xc))(unaff_EBX);
       (**(code **)*piVar2)(1);
       uVar3 = Singleton_GetLazy();
-      uVar4 = FUN_00631000();
+      uVar4 = Singleton_GetAddr0127a0e8();
       piVar2 = (int *)CreateNetworkAddress(in_ECX + 0x35a,uVar4,uVar3,in_ECX + 0x32b,in_ECX + 0x36e)
       ;
       iVar1 = in_ECX[0x38a];
@@ -8262,7 +8271,7 @@ void Netlib::RequestLeaveMessage::ctor_dtor(undefined4 param_1)
   if (cVar2 != '\0') {
     puVar4 = (undefined4 *)List_FindItemByKey(uVar1);
     uVar1 = puVar4[0x2c2];
-    cVar2 = FUN_0066ae70(uVar3);
+    cVar2 = Obj_HasActiveSubobjFlag(uVar3);
     if (cVar2 == '\0') {
       local_18 = DAT_0153ceec;
       local_10 = 0;
@@ -8382,7 +8391,7 @@ void Session_HandleBootRequest(int param_1)
       }
     }
     else {
-      iVar4 = FUN_0065a6a0(param_1 + 0x78);
+      iVar4 = List_FindEntryByKey48Ptr(param_1 + 0x78);
       if (iVar4 == 0) {
         puVar6 = DAT_0153d704;
         if (DAT_0153d704 == (undefined *)0x0) {
@@ -8528,7 +8537,7 @@ void Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor(undefined4 *param_1
     return;
   }
   uVar6 = *(undefined4 *)(*(int *)(in_ECX + 0xca8) + 0xb08);
-  cVar2 = FUN_0066ae70(DAT_01106d90 ^ (int)register0x00000010 - 0x28U);
+  cVar2 = Obj_HasActiveSubobjFlag(DAT_01106d90 ^ (int)register0x00000010 - 0x28U);
   if (cVar2 == '\0') {
     fVar4 = (float10)RingBuf_GetFillFraction();
     if ((float10)0.5 <= fVar4) {
@@ -8923,9 +8932,9 @@ LAB_0064f64b:
           }
           iVar3 = Class_GetField4();
           in_ECX[0x3b7] = iVar3;
-          cVar1 = FUN_00661ea0();
+          cVar1 = Stats_IsHitRatioBelow10();
           if (cVar1 != '\0') {
-            iVar3 = FUN_00661b30();
+            iVar3 = Obj_GetOffsetPlus16000();
             in_ECX[0x3b7] = iVar3;
           }
           puVar4 = DAT_0153d814;
@@ -9307,7 +9316,7 @@ void Net_UpdateBandwidthEstimate(void)
   }
   if (*(int *)(in_ECX + 0x68) == 7) {
     iVar2 = *(int *)(in_ECX + 0xe00);
-    FUN_0065f090(&iStack_14);
+    Arr_GetBestEntryOrDefault(&iStack_14);
     iVar4 = DAT_0153df28;
     iVar7 = Obj_GetDefaultOrNodeValue();
     if ((((*(int *)(iVar2 + 0x1e8) != iStack_14) || (*(int *)(iVar2 + 0x1ec) != iStack_10)) ||
@@ -9369,7 +9378,7 @@ void Dyconet_CancelBandwidthTest(void)
   }
   if (*(int *)(unaff_ESI + 0x68) == 7) {
     iVar1 = *(int *)(unaff_ESI + 0xe00);
-    FUN_0065f090(&uStack00000020);
+    Arr_GetBestEntryOrDefault(&uStack00000020);
     iVar2 = DAT_0153df28;
     iVar4 = Obj_GetDefaultOrNodeValue();
     if ((((*(int *)(iVar1 + 0x1e8) != uStack00000020) ||
@@ -9422,7 +9431,7 @@ void Dyconet_SendHiveRequestIfChanged(void)
   }
   if (*(int *)(unaff_ESI + 0x68) == 7) {
     iVar1 = *(int *)(unaff_ESI + 0xe00);
-    FUN_0065f090();
+    Arr_GetBestEntryOrDefault();
     iVar2 = DAT_0153df28;
     iVar3 = Obj_GetDefaultOrNodeValue();
     if ((((*(int *)(iVar1 + 0x1e8) != uStack00000024) ||
@@ -9529,10 +9538,10 @@ void Netlib::TransferAuthorityResponseMessage::ctor_dtor(void)
   local_f0 = ppuVar9;
   if (in_ECX[0x3d8] == 2) {
     pppuStack_120 = (undefined ***)(in_ECX + 0x3c4);
-    cVar7 = FUN_0065a640();
+    cVar7 = List_HasEntryByKey48();
     if (cVar7 != '\0') {
       pppuStack_120 = (undefined ***)(in_ECX + 0x3c4);
-      local_100 = (undefined4 *)FUN_0065a6a0();
+      local_100 = (undefined4 *)List_FindEntryByKey48Ptr();
       fVar6 = (float)(int)ppuVar9;
       if ((int)ppuVar9 < 0) {
         fVar6 = fVar6 + 4.2949673e+09;
@@ -9627,7 +9636,7 @@ LAB_006503f1:
           local_fc = puVar12;
           if (*(char *)(puVar3 + 0x6c) == '\0') {
             pppuStack_120 = (undefined ***)0x650454;
-            cVar7 = FUN_00659540();
+            cVar7 = Obj_GetFlagB16();
             if (cVar7 == '\0') {
               puVar13 = DAT_0153d918;
               if (DAT_0153d918 == (undefined *)0x0) {
@@ -9811,7 +9820,7 @@ LAB_00650749:
     *(undefined2 *)((int)in_ECX + 0xaf6) = *(undefined2 *)(iVar8 + 0x2da);
     uVar4 = *(undefined4 *)(in_ECX[0x32a] + 0xb08);
     pppuStack_120 = (undefined ***)0x650872;
-    cVar7 = FUN_0066ae70();
+    cVar7 = Obj_HasActiveSubobjFlag();
     if (cVar7 == '\0') {
       bVar14 = *(char *)(in_ECX[0x2a5] + 0x20b) == '\0';
       pppuStack_120 = &ppuStack_cc;
@@ -9898,7 +9907,7 @@ LAB_00650749:
     ppuStack_b8 = vftable;
     pppuStack_120 = (undefined ***)0x650a78;
     iStack_a8 = iVar11;
-    cVar7 = FUN_0066ae70();
+    cVar7 = Obj_HasActiveSubobjFlag();
     if (cVar7 == '\0') {
       pppuStack_120 = &ppuStack_b8;
       Net_SerializeAndSendBitstream();
@@ -9916,7 +9925,7 @@ LAB_00650749:
             puVar12 = *(undefined1 **)(puVar12 + 0xbc);
             if (*(char *)(iVar8 + 0x1b0) == '\0') {
               pppuStack_120 = (undefined ***)0x650b06;
-              cVar7 = FUN_0066ae70();
+              cVar7 = Obj_HasActiveSubobjFlag();
               if (cVar7 == '\0') {
                 pppuStack_120 = appuStack_80;
                 uStack_9c = 0;
@@ -10064,7 +10073,7 @@ LAB_00650749:
           iVar11 = *(int *)(iVar11 + 0xbc);
           if (*(char *)(*piVar2 + 0x1b0) == '\0') {
             pppuStack_120 = (undefined ***)0x650e40;
-            cVar7 = FUN_00659540();
+            cVar7 = Obj_GetFlagB16();
             if ((cVar7 == '\0') && (*(int *)(iVar5 + 0x174) == 0)) {
               cStack_105 = '\0';
             }
@@ -10125,7 +10134,7 @@ LAB_00650f1c:
         iVar11 = *(int *)(iVar11 + 0xbc);
         if (*(char *)(*piVar2 + 0x1b0) == '\0') {
           pppuStack_120 = (undefined ***)0x650f90;
-          cVar7 = FUN_00659540();
+          cVar7 = Obj_GetFlagB16();
           if ((cVar7 != '\0') && (*(int *)(iVar5 + 0x174) == 0)) {
             cStack_105 = '\0';
           }
@@ -10134,13 +10143,13 @@ LAB_00650f1c:
       if (cStack_105 == '\0') goto LAB_0065116d;
     }
     pppuStack_120 = (undefined ***)(in_ECX + 0x3c4);
-    cVar7 = FUN_0065a640();
+    cVar7 = List_HasEntryByKey48();
     if (cVar7 != '\0') {
       pppuStack_120 = (undefined ***)(in_ECX + 0x3c4);
-      iVar8 = FUN_0065a6a0();
+      iVar8 = List_FindEntryByKey48Ptr();
       uVar4 = *(undefined4 *)(iVar8 + 0xb08);
       pppuStack_120 = (undefined ***)0x650fea;
-      cVar7 = FUN_0066ae70();
+      cVar7 = Obj_HasActiveSubobjFlag();
       if (cVar7 == '\0') {
         pppuStack_120 = *(undefined ****)(in_ECX[0x2a5] + 0x464);
         TransferAuthorityRequestMessage::ctor_dtor(uVar4,(char)in_ECX[0x381]);
@@ -10254,11 +10263,12 @@ int * Netlib::PipeMessageClass<Netlib::ReplicationMessage>::vf01(void)
 
 
 
-// 00651250  FUN_00651250
+// 00651250  List_FreeAllAndMaybeRelease
 
-/* AI guess (low): Obj_DtorMaybeRelease - calls helper, then vtable release if flagged */
+/* AI guess (low): Obj_DtorMaybeRelease - calls helper, then vtable release if flagged
+   AI name (med): frees list nodes, vtable release if flagged */
 
-void FUN_00651250(byte param_1)
+void List_FreeAllAndMaybeRelease(byte param_1)
 
 {
   List_FreeAllNodes();
@@ -10297,7 +10307,7 @@ void Netlib::DyconetJoinResponseMessage::vf02(void)
   
   iVar1 = List_FindMatchingEntry(in_ECX + 0x68);
   if (iVar1 != 0) {
-    FUN_0064e270(in_ECX);
+    Session_ConfigureNetState(in_ECX);
   }
   return;
 }
@@ -10395,7 +10405,7 @@ void Netlib::DyconetConnection::vf06(void)
   pppuVar1 = (undefined ***)(in_ECX + 3);
   in_ECX[0x1c5] = iVar3;
   local_6d8 = pppuVar1;
-  cVar8 = FUN_00632520();
+  cVar8 = Gate_CheckPlayerState();
   if (cVar8 == '\0') {
     puVar14 = DAT_0153da90;
     if (DAT_0153da90 == (undefined *)0x0) {
@@ -10463,10 +10473,10 @@ void Netlib::DyconetConnection::vf06(void)
     (**(code **)(*in_ECX + 4))();
   }
   local_6d8 = (undefined ***)0x6514ca;
-  FUN_006681e0();
+  Netlib_UpdateSkillEntry();
   if (in_ECX[0x1a] == 5) {
     local_6d8 = (undefined ***)0x6514e2;
-    local_6d8 = (undefined ***)FUN_00631010();
+    local_6d8 = (undefined ***)Entry_SetIfDiffer();
     Moniker::ctor_dtor();
     if (cStack_4b0 == '\0') {
       local_6d8 = (undefined ***)(in_ECX + 0x1a2);
@@ -10548,12 +10558,13 @@ void Netlib::DyconetConnection::vf06(void)
   }
   if (in_ECX[0x1a] == 1) {
     local_6d8 = (undefined ***)0x6516ec;
-    local_6d8 = (undefined ***)FUN_00631010();
+    local_6d8 = (undefined ***)Entry_SetIfDiffer();
     Moniker::ctor_dtor();
     if ((cStack_51c == '\0') && (*(uint *)(DAT_01279fd8 + 0x2d0) < 4)) {
       local_6d8 = (undefined ***)(in_ECX + 0x1a2);
-      FUN_00636880(pppuVar1,in_ECX + 4,*(undefined4 *)(DAT_01279fd8 + 0x2d0),in_ECX + 0x2d0,
-                   in_ECX + 0x2a6,(char)in_ECX[0x2a4],*(undefined1 *)((int)in_ECX + 0xa91));
+      Session_CopyConfigFields
+                (pppuVar1,in_ECX + 4,*(undefined4 *)(DAT_01279fd8 + 0x2d0),in_ECX + 0x2d0,
+                 in_ECX + 0x2a6,(char)in_ECX[0x2a4],*(undefined1 *)((int)in_ECX + 0xa91));
       local_6d8 = (undefined ***)(in_ECX[0x1bf] + 8);
       PlayerState_CopyFrom(auStack_560,in_ECX[0x1bf] + 4);
       puVar14 = DAT_0153da4c;
@@ -10652,7 +10663,7 @@ void Netlib::DyconetConnection::vf06(void)
   if (in_ECX[0x1a] == 6) {
     if (*(char *)(in_ECX[0x2a5] + 0x209) != '\0') {
       local_6d8 = (undefined ***)0x651996;
-      uVar10 = FUN_00631000();
+      uVar10 = Singleton_GetAddr0127a0e8();
       local_6d8 = (undefined ***)0x65199d;
       uVar11 = Singleton_GetLazy();
       iVar12 = in_ECX[0x2a5];
@@ -10749,7 +10760,7 @@ void Netlib::DyconetConnection::vf06(void)
       ppuStack_658 = TrunkPortAddress::vftable;
       iStack_614 = 4;
       iStack_610 = 0;
-      cVar8 = FUN_0063a100(in_ECX + 0x2bf,in_ECX[0x2a5] + 0x2c0);
+      cVar8 = Obj_CopyLookupFields(in_ECX + 0x2bf,in_ECX[0x2a5] + 0x2c0);
       if (cVar8 != '\0') {
         in_ECX[0x2ff] = iStack_614;
         *(undefined1 *)(in_ECX + 0x2ef) = 0;
@@ -10861,9 +10872,9 @@ void Netlib::DyconetConnection::vf06(void)
     if (((in_ECX[0x388] == 0) && (in_ECX[0x389] == -0x80000000)) ||
        (uStack_6bc = 0, 100 < (uint)(in_ECX[0x1c4] - in_ECX[0x388]))) {
       local_6d8 = (undefined ***)(in_ECX + 0x2ee);
-      FUN_0063a100(in_ECX + 0x2bf,in_ECX[0x2a5] + 0x2c0);
+      Obj_CopyLookupFields(in_ECX + 0x2bf,in_ECX[0x2a5] + 0x2c0);
       local_6d8 = (undefined ***)0x651eea;
-      uVar10 = FUN_00631000();
+      uVar10 = Singleton_GetAddr0127a0e8();
       local_6d8 = (undefined ***)0x651ef1;
       uVar11 = Singleton_GetLazy();
       local_6d8 = (undefined ***)(in_ECX + 6);
@@ -10909,7 +10920,7 @@ void Netlib::DyconetConnection::vf06(void)
       }
       local_4 = 0xffffffff;
       local_6d8 = (undefined ***)0x65203d;
-      FUN_0065eb00();
+      Notify_SendCode13IfSet();
     }
     local_6d8 = appuStack_670;
     piVar9 = (int *)w_timeGetTime();
@@ -11271,7 +11282,7 @@ void Netlib::DyconetConnection::vf06(void)
         in_ECX[0x3b4] = in_ECX[0x1c4];
         in_ECX[0x3b5] = in_ECX[0x1c5];
         local_6d8 = (undefined ***)0x652987;
-        FUN_0064b600();
+        Session_UpdateRecoveryState();
         local_6d8 = (undefined ***)0x65298e;
         Net_UpdateBandwidthEstimate();
         local_6d8 = (undefined ***)0x652995;
@@ -11308,7 +11319,7 @@ void Netlib::DyconetConnection::vf06(void)
         puVar14 = ppuVar13[0x2e];
         ppuVar13 = (undefined **)ppuVar13[0x2f];
         local_6d8 = (undefined ***)0x652a73;
-        cVar8 = FUN_00659540();
+        cVar8 = Obj_GetFlagB16();
         if (cVar8 != '\0') {
           ppuVar6 = *(undefined ***)(puVar14 + 0xb18);
           uVar7 = *(uint *)(puVar14 + 0xb1c);
@@ -11356,7 +11367,7 @@ void Obj_ReleaseIfNonNull(void)
 void Obj_ResetThreeSubobjects(int param_1)
 
 {
-  FUN_0062f740(param_1 + 0x48);
+  Wrap_CallWithConst20(param_1 + 0x48);
   Wrap_0065d700(param_1 + 0x50);
   Wrap_0065d700_Arg3(param_1 + 0x44);
   return;
@@ -11372,8 +11383,8 @@ void Reset_ThreeSubobjects(int param_1)
 
 {
   Init_ZeroAndReserve32(param_1 + 0x48);
-  FUN_0062f720(param_1 + 0x50);
-  FUN_0062f7a0(param_1 + 0x44);
+  Init_ZeroAndAllocate16(param_1 + 0x50);
+  Wrap_BitStreamReadCode3(param_1 + 0x44);
   *(undefined1 *)(param_1 + 4) = 0;
   return;
 }
@@ -12224,11 +12235,12 @@ void Netlib::KeyPair::ctor_dtor(undefined4 *param_1)
 
 
 
-// 00654050  FUN_00654050
+// 00654050  Audio_CreateStreamBuffer
 
-/* AI guess (low): Audio_CreateStreamBuffer - Ordinal 70 call with 64000 byte buffer size */
+/* AI guess (low): Audio_CreateStreamBuffer - Ordinal 70 call with 64000 byte buffer size
+   AI name (med): ordinal 70 call with 64000 byte buffer */
 
-uint FUN_00654050(void)
+uint Audio_CreateStreamBuffer(void)
 
 {
   uint uVar1;
@@ -12674,7 +12686,7 @@ undefined4 Netlib::GameSearch::vf05(void)
                        *(undefined2 *)((int)in_ECX + 0xda),piVar4,in_ECX + 0x37,piVar6,in_ECX[0x33],
                        uVar3);
   if (iVar2 == 0) {
-    FUN_00668ee0();
+    Flag_ResetByte();
   }
   else if (iVar2 != 0x3e5) {
     (**(code **)(*in_ECX + 0x10))();
@@ -12769,12 +12781,14 @@ undefined4 Netlib::GameSearch::vf05(void)
 
 
 
-// 00654a70  FUN_00654a70
+// 00654a70  Packet_CopyFieldsFromSource
 
-/* AI guess (low): Unk_PacketInit_00654a70 - Copies packet fields from source struct */
+/* AI guess (low): Unk_PacketInit_00654a70 - Copies packet fields from source struct
+   AI name (med): copies packet fields from source struct */
 
-void FUN_00654a70(int param_1,undefined4 param_2,short param_3,int param_4,undefined2 param_5,
-                 int param_6)
+void Packet_CopyFieldsFromSource
+               (int param_1,undefined4 param_2,short param_3,int param_4,undefined2 param_5,
+               int param_6)
 
 {
   int iVar1;
@@ -13208,11 +13222,12 @@ void List_ClearFreeNodesTag18(void)
 
 
 
-// 006552c0  FUN_006552c0
+// 006552c0  Conn_StepStateMachine
 
-/* AI guess (low): Fsm_StepState - Steps connection state machine by state value */
+/* AI guess (low): Fsm_StepState - Steps connection state machine by state value
+   AI name (med): steps connection state machine by state value */
 
-void FUN_006552c0(void)
+void Conn_StepStateMachine(void)
 
 {
   char cVar1;
@@ -13220,7 +13235,7 @@ void FUN_006552c0(void)
   int in_ECX;
   
   if (*(int *)(in_ECX + 0x54) == 1) {
-    if ((*(char *)(in_ECX + 0x58) != '\0') && (cVar1 = FUN_00654050(), cVar1 == '\0')) {
+    if ((*(char *)(in_ECX + 0x58) != '\0') && (cVar1 = Audio_CreateStreamBuffer(), cVar1 == '\0')) {
 LAB_00655308:
       w_Ordinal_72();
       return;
@@ -13487,7 +13502,7 @@ void Netlib::CQosManager::vf06(void)
       iVar2 = *piVar1;
       piVar1 = (int *)piVar1[1];
       if (((iVar2 != 0) && (iVar2 = *(int *)(iVar2 + 0x54), iVar2 != 4)) && (iVar2 != 5)) {
-        FUN_006552c0();
+        Conn_StepStateMachine();
       }
     }
   }
@@ -13593,7 +13608,7 @@ void Netlib::CMessageBasedQosProber::vf06(void)
     if (((*(char *)(iVar4 + 0x17c) == '\0') && (*(uint *)(iVar4 + 0x1a4) < 4)) &&
        (*(int *)(iVar4 + 0x1a8) != -0x80000000)) {
       iVar3 = KeyPair::ctor_dtor(&local_64);
-      cVar1 = FUN_0063a100(iVar4 + 0xf4,iVar3 + 0x44,&local_bc);
+      cVar1 = Obj_CopyLookupFields(iVar4 + 0xf4,iVar3 + 0x44,&local_bc);
       if (cVar1 != '\0') {
         local_18 = local_70;
         local_1c = local_74;
@@ -14093,11 +14108,12 @@ LAB_0065611b:
 
 
 
-// 00656190  FUN_00656190
+// 00656190  Peer_FindMatchingEntry
 
-/* AI guess (low): Unk_CallsHelper_656190 - Calls FUN_00636b90, purpose unclear */
+/* AI guess (low): Unk_CallsHelper_656190 - Calls FUN_00636b90, purpose unclear
+   AI name (med): searches peer list comparing 8-byte key */
 
-int FUN_00656190(char *param_1)
+int Peer_FindMatchingEntry(char *param_1)
 
 {
   int iVar1;
@@ -14130,11 +14146,12 @@ int FUN_00656190(char *param_1)
 
 
 
-// 006561f0  FUN_006561f0
+// 006561f0  Net_TryFinishState
 
-/* AI guess (low): Net_TryFinishState - checks state field and calls completion helper */
+/* AI guess (low): Net_TryFinishState - checks state field and calls completion helper
+   AI name (med): checks state field, calls completion helper */
 
-uint FUN_006561f0(void)
+uint Net_TryFinishState(void)
 
 {
   uint uVar1;
@@ -14725,7 +14742,7 @@ uint Net_AllocRecvBuffer(void)
       uVar2 = Ordinal_5256(*(undefined4 *)(in_ECX + 0xb0),*(undefined4 *)(in_ECX + 0xb4),*puVar1,
                            (undefined4 *)(in_ECX + 0xc4),0);
       if (uVar2 == 0) {
-        uVar2 = FUN_006561f0();
+        uVar2 = Net_TryFinishState();
         return uVar2;
       }
     }
@@ -14786,7 +14803,7 @@ void Netlib::KeyPair::ctor_dtor(void)
       auStack_6c[0] = 1;
       uStack_62 = 1;
       pppiStack_d4 = (int ***)(piVar4[1] + 0x2c);
-      FUN_00453150();
+      Obj_CopyRectAndFlags();
       pppiStack_d4 = (int ***)(in_ECX[0x32] * 0xc4 + 8 + in_ECX[0x2d]);
       uStack_e0 = 0x656b14;
       wsprintfW((LPWSTR)appiStack_50,L"%S");
@@ -14794,7 +14811,7 @@ void Netlib::KeyPair::ctor_dtor(void)
       cVar2 = Ring_FindMatch8();
       if (cVar2 == '\0') {
         pppiStack_d4 = (int ***)auStack_6c;
-        pppiVar3 = (int ***)FUN_00656190();
+        pppiVar3 = (int ***)Peer_FindMatchingEntry();
         if (pppiVar3 == (int ***)0x0) {
           pppiStack_d4 = appiStack_50;
           uStack_e0 = 0x656bb1;
@@ -14889,11 +14906,12 @@ char Netlib::FriendGameSearch::vf05(void)
 
 
 
-// 00656d30  FUN_00656d30
+// 00656d30  List_DrainAndMaybeFree
 
-/* AI guess (low): Obj_ReleaseAndDeleteFlag - Calls cleanup helper, deletes object when bit 0 set */
+/* AI guess (low): Obj_ReleaseAndDeleteFlag - Calls cleanup helper, deletes object when bit 0 set
+   AI name (med): drains list, frees object when bit 0 set */
 
-void FUN_00656d30(byte param_1)
+void List_DrainAndMaybeFree(byte param_1)
 
 {
   List_DrainNodes();
@@ -15000,7 +15018,7 @@ void NetSearch_HandleSessionResult(undefined8 *param_1)
   }
   piVar2 = *(int **)(in_ECX + 0x90);
   if (piVar2 != (int *)0x0) {
-    iVar4 = FUN_00656190(param_1);
+    iVar4 = Peer_FindMatchingEntry(param_1);
     if (iVar4 != 0) {
       (**(code **)(*piVar2 + 0xc))(iVar4);
       *(int *)(in_ECX + 0xa0) = *(int *)(in_ECX + 0xa0) + 1;
@@ -15150,7 +15168,7 @@ void Netlib::GameSearch::vf03(void)
     }
     if ((char)in_ECX[0x2b] != '\0') {
       pppiStack_130 = (int ***)0x65717c;
-      cVar2 = FUN_00668f70();
+      cVar2 = Check_NotSentinel3E5();
       if (cVar2 != '\0') {
         pppiStack_130 = (int ***)0x65718b;
         pppiVar3 = (int ***)w_Ordinal_1082();
@@ -15158,7 +15176,7 @@ void Netlib::GameSearch::vf03(void)
         AK::SoundEngine::RenderAudio_dup();
         uStack_c = 2;
         pppiStack_130 = (int ***)0x6571a4;
-        FUN_00668ee0();
+        Flag_ResetByte();
         *(undefined1 *)((int)in_ECX + 0xa9) = 1;
         uStack_c = 0xffffffff;
         pppiStack_130 = (int ***)0x6571bb;
@@ -15191,7 +15209,7 @@ void Netlib::GameSearch::vf03(void)
         }
         if (pppiVar3 == (int ***)0x0) {
           pppiStack_130 = (int ***)0x657255;
-          pppiStack_fc = (int ***)FUN_00631010();
+          pppiStack_fc = (int ***)Entry_SetIfDiffer();
           puVar6 = (uint *)in_ECX[0x33];
           puVar5 = DAT_0153dc14;
           puStack_108 = puVar6;
@@ -15239,7 +15257,7 @@ void Netlib::GameSearch::vf03(void)
               cVar2 = Ring_FindMatch8();
               if (cVar2 == '\0') {
                 pppiStack_130 = (int ***)&uStack_ac;
-                pppiStack_110 = (int ***)FUN_00656190();
+                pppiStack_110 = (int ***)Peer_FindMatchingEntry();
                 if (pppiStack_110 == (int ***)0x0) {
                   pppiStack_130 = pppiVar3 + 2;
                   ppuStack_90 = NetworkAddress::vftable;
@@ -15649,11 +15667,12 @@ void GameSearch_ClearResults(void)
 
 
 
-// 00657ba0  FUN_00657ba0
+// 00657ba0  Netlib_ProcessPendingSlots
 
-/* AI guess (low): Netlib_ProcessPendingSlots - iterates queued entries with network calls */
+/* AI guess (low): Netlib_ProcessPendingSlots - iterates queued entries with network calls
+   AI name (med): iterates queued entries with network calls */
 
-undefined4 FUN_00657ba0(void)
+undefined4 Netlib_ProcessPendingSlots(void)
 
 {
   uint uVar1;
@@ -15703,14 +15722,14 @@ LAB_00657d56:
                                *(undefined4 *)(in_ECX + 0xa8),&iStack_4,
                                *(undefined4 *)(in_ECX + 0xbc),uVar3);
           if (iVar5 == 0) {
-            FUN_00668ee0();
+            Flag_ResetByte();
             Netlib::KeyPair::ctor_dtor();
             return 1;
           }
           if (iVar5 == 0x3e5) {
             return 1;
           }
-          FUN_00668ee0();
+          Flag_ResetByte();
         }
       }
       goto LAB_00657d56;
@@ -15718,9 +15737,9 @@ LAB_00657d56:
     *(uint *)(in_ECX + 200) = uVar1 + 1;
   }
   else {
-    cVar2 = FUN_00668f70();
+    cVar2 = Check_NotSentinel3E5();
     if (cVar2 != '\0') {
-      FUN_00668ee0();
+      Flag_ResetByte();
       uVar3 = Netlib::KeyPair::ctor_dtor();
       return uVar3;
     }
@@ -15806,7 +15825,7 @@ void Netlib::FriendGameSearch::vf03(void)
     cVar2 = (**(code **)(*in_ECX + 4))();
     if (cVar2 != '\0') {
       if (in_ECX[0x30] == 2) {
-        FUN_00657ba0();
+        Netlib_ProcessPendingSlots();
       }
       else if (in_ECX[0x30] == 3) {
         if ((((int *)in_ECX[0x24] == (int *)0x0) ||
@@ -15830,11 +15849,12 @@ void Netlib::FriendGameSearch::vf03(void)
 
 
 
-// 00657f80  FUN_00657f80
+// 00657f80  List_DestroyAndClear
 
-/* AI guess (low): Obj_CleanupAndRelease - cleanup helpers, releases state */
+/* AI guess (low): Obj_CleanupAndRelease - cleanup helpers, releases state
+   AI name (med): destroys entries and clears node list */
 
-void FUN_00657f80(void)
+void List_DestroyAndClear(void)
 
 {
   undefined1 auStack_e [2];
@@ -15925,7 +15945,7 @@ void Netlib::CGameSearchBase::ctor_dtor(void)
   local_4 = 0;
   (**(code **)(*DAT_0153caa8 + 0x10))(in_ECX[0xd],0x35,uVar1);
   local_c = (void *)0xffffffff;
-  FUN_00657f80();
+  List_DestroyAndClear();
   ExceptionList = unaff_ESI;
   return;
 }
@@ -16352,16 +16372,17 @@ int Timer_GetElapsedMs(void)
 
 
 
-// 006587a0  FUN_006587a0
+// 006587a0  Wrap_ReleaseUserBuf
 
-/* AI guess (low): Wrap_ReleaseUserBuf - single call to FUN_0065c4d0 */
+/* AI guess (low): Wrap_ReleaseUserBuf - single call to FUN_0065c4d0
+   AI name (med): single call to FUN_0065c4d0 */
 
-void FUN_006587a0(void)
+void Wrap_ReleaseUserBuf(void)
 
 {
   undefined4 in_ECX;
   
-  FUN_0065c4d0(in_ECX);
+  Net_FlushPendingOnClose(in_ECX);
   return;
 }
 
@@ -16412,11 +16433,12 @@ void Msg_StopReplicationResponseDtor(void)
 
 
 
-// 006587e0  FUN_006587e0
+// 006587e0  Wrap_LogStopReplicationAck
 
-/* AI guess (low): Wrap_CallWithThisField - Calls FUN_00659560 with this-object argument */
+/* AI guess (low): Wrap_CallWithThisField - Calls FUN_00659560 with this-object argument
+   AI name (med): forwards this-field to Network_LogStopReplicationAck */
 
-void FUN_006587e0(void)
+void Wrap_LogStopReplicationAck(void)
 
 {
   undefined4 in_ECX;
@@ -16427,11 +16449,12 @@ void FUN_006587e0(void)
 
 
 
-// 00658880  FUN_00658880
+// 00658880  Wrap_VCall10_Code35
 
-/* AI guess (low): Wrap_LogOrNotify35 - virtual call with fixed code 0x35 */
+/* AI guess (low): Wrap_LogOrNotify35 - virtual call with fixed code 0x35
+   AI name (med): vtable call with code 0x35 */
 
-void FUN_00658880(void)
+void Wrap_VCall10_Code35(void)
 
 {
   int in_ECX;
@@ -16442,11 +16465,12 @@ void FUN_00658880(void)
 
 
 
-// 00658a10  FUN_00658a10
+// 00658a10  Net_ExpireQueuedWithSentinel
 
-/* AI guess (low): Init_SetNoneMarkerAndCall - Builds sentinel pair and calls 0063EBF0 */
+/* AI guess (low): Init_SetNoneMarkerAndCall - Builds sentinel pair and calls 0063EBF0
+   AI name (med): builds sentinel pair, calls Net_ExpireQueuedItems */
 
-void FUN_00658a10(void)
+void Net_ExpireQueuedWithSentinel(void)
 
 {
   undefined4 local_8;
@@ -16561,12 +16585,12 @@ void Netlib::Transaction::vf01(int param_1)
   
   local_4 = *(undefined4 *)(*(int *)(in_ECX + 8) + 4);
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_0062edd0(&local_4);
-    FUN_00645e20(in_ECX + 0x10);
+    Class_ZeroAndInit8(&local_4);
+    Msg_ReadFlagOrResetBuf(in_ECX + 0x10);
     return;
   }
   Thunk_0065D700(&local_4);
-  FUN_00645e20(in_ECX + 0x10);
+  Msg_ReadFlagOrResetBuf(in_ECX + 0x10);
   return;
 }
 
@@ -16613,11 +16637,12 @@ void List_ClearAndFreeNodes_00658cb0(void)
 
 
 
-// 00658d70  FUN_00658d70
+// 00658d70  Map_FindOrInsertKey
 
-/* AI guess (low): Iter_NextFromFind - Advances iterator returned by helper */
+/* AI guess (low): Iter_NextFromFind - Advances iterator returned by helper
+   AI name (med): finds key in list or allocates node */
 
-int * FUN_00658d70(int *param_1)
+int * Map_FindOrInsertKey(int *param_1)
 
 {
   int *piVar1;
@@ -16673,11 +16698,12 @@ void Map_EraseByKey(int *param_1)
 
 
 
-// 00658e40  FUN_00658e40
+// 00658e40  Map_EraseAndResetSentinel
 
-/* AI guess (low): Lock_ResetFieldToSentinel - Calls helper then sets field to 0x80000000 */
+/* AI guess (low): Lock_ResetFieldToSentinel - Calls helper then sets field to 0x80000000
+   AI name (med): erases map key then resets field to sentinel */
 
-void FUN_00658e40(int param_1)
+void Map_EraseAndResetSentinel(int param_1)
 
 {
   Map_EraseByKey((undefined4 *)(param_1 + 4));
@@ -16687,11 +16713,12 @@ void FUN_00658e40(int param_1)
 
 
 
-// 00658e60  FUN_00658e60
+// 00658e60  List_InsertUniqueIndexed
 
-/* AI guess (low): Obj_ApplyCommandIndex - Calls helper with index */
+/* AI guess (low): Obj_ApplyCommandIndex - Calls helper with index
+   AI name (med): inserts index into list if absent, bumps counter */
 
-void FUN_00658e60(uint param_1)
+void List_InsertUniqueIndexed(uint param_1)
 
 {
   uint *puVar1;
@@ -16744,7 +16771,7 @@ undefined4 List_FindAndGetValue(int *param_1)
       piVar4 = (int *)piVar4[2];
     } while (piVar4 != piVar1);
     if (piVar4 != piVar1) {
-      puVar3 = (undefined4 *)FUN_00658d70(param_1);
+      puVar3 = (undefined4 *)Map_FindOrInsertKey(param_1);
       uVar2 = *puVar3;
     }
   }
@@ -16753,11 +16780,12 @@ undefined4 List_FindAndGetValue(int *param_1)
 
 
 
-// 00658f00  FUN_00658f00
+// 00658f00  Net_DispatchMessageHandlers
 
-/* AI guess (low): Net_DispatchMessage - dispatches message to handler list, body partial */
+/* AI guess (low): Net_DispatchMessage - dispatches message to handler list, body partial
+   AI name (med): dispatches message to handler list */
 
-void FUN_00658f00(int param_1)
+void Net_DispatchMessageHandlers(int param_1)
 
 {
   int *piVar1;
@@ -16783,7 +16811,7 @@ void FUN_00658f00(int param_1)
     Buf_InitZero32(in_ECX + 0x18);
   }
   else {
-    FUN_0062ecf0(in_ECX + 0x18);
+    Thunk_CallWithConst20_0062ecf0(in_ECX + 0x18);
   }
   param_1._0_1_ = '\x01';
   if (*(int *)(iVar3 + 4) != 2) {
@@ -16798,7 +16826,7 @@ void FUN_00658f00(int param_1)
   }
 LAB_00658f54:
   local_c = -0x80000000;
-  FUN_0062f230(&local_c);
+  Obj_InitBitBuffer8(&local_c);
   puVar6 = (undefined4 *)0x0;
   piVar4 = (int *)PTR_DAT_010f9074;
   if ((undefined4 *)PTR_DAT_010f9074 != &DAT_010f907c) {
@@ -16905,11 +16933,12 @@ void Netlib::HiveState::vf02(byte param_1)
 
 
 
-// 006592f0  FUN_006592f0
+// 006592f0  Wrap_WriteBits3
 
-/* AI guess (low): Wrap_SetPriority3 - forwards to FUN_0065d700 with 3 */
+/* AI guess (low): Wrap_SetPriority3 - forwards to FUN_0065d700 with 3
+   AI name (med): forwards to Bitstream_WriteBits with 3 */
 
-void FUN_006592f0(undefined4 param_1)
+void Wrap_WriteBits3(undefined4 param_1)
 
 {
   Bitstream_WriteBits(param_1,3);
@@ -16918,11 +16947,12 @@ void FUN_006592f0(undefined4 param_1)
 
 
 
-// 00659300  FUN_00659300
+// 00659300  Wrap_ReadBits3
 
-/* AI guess (low): Init_FieldBitWidth3 - calls bit setup with width 3 */
+/* AI guess (low): Init_FieldBitWidth3 - calls bit setup with width 3
+   AI name (med): forwards to bit reader with width 3 */
 
-void FUN_00659300(undefined4 param_1)
+void Wrap_ReadBits3(undefined4 param_1)
 
 {
   BitStream_ReadBitsChecked(param_1,3);
@@ -16931,11 +16961,12 @@ void FUN_00659300(undefined4 param_1)
 
 
 
-// 00659310  FUN_00659310
+// 00659310  Wrap_WriteBits3_2
 
-/* AI guess (low): Wrap_Dispatch0065d700_3 - forwards to FUN_0065d700 with argument 3 */
+/* AI guess (low): Wrap_Dispatch0065d700_3 - forwards to FUN_0065d700 with argument 3
+   AI name (med): forwards to Bitstream_WriteBits with 3 */
 
-void FUN_00659310(undefined4 param_1)
+void Wrap_WriteBits3_2(undefined4 param_1)
 
 {
   Bitstream_WriteBits(param_1,3);
@@ -16944,11 +16975,12 @@ void FUN_00659310(undefined4 param_1)
 
 
 
-// 00659320  FUN_00659320
+// 00659320  Wrap_ReadBits3_2
 
-/* AI guess (low): Init_TypeTag3 - init helper called with tag 3 */
+/* AI guess (low): Init_TypeTag3 - init helper called with tag 3
+   AI name (med): forwards to bit reader with width 3 */
 
-void FUN_00659320(undefined4 param_1)
+void Wrap_ReadBits3_2(undefined4 param_1)
 
 {
   BitStream_ReadBitsChecked(param_1,3);
@@ -17101,7 +17133,7 @@ void Netlib::DyconetConnectionTransaction::vf04(void)
 {
   undefined4 in_ECX;
   
-  FUN_00641a90(in_ECX);
+  Party_ValidateSlotMatch(in_ECX);
   return;
 }
 
@@ -17114,7 +17146,7 @@ void Netlib::DyconetClientTransaction::vf04(void)
 {
   undefined4 in_ECX;
   
-  FUN_00641b30(in_ECX);
+  State_MatchesSnapshot(in_ECX);
   return;
 }
 
@@ -17127,17 +17159,18 @@ void Netlib::UserTransaction::vf04(void)
 {
   undefined4 in_ECX;
   
-  FUN_00641d70(in_ECX);
+  Cond_CompareAttrState(in_ECX);
   return;
 }
 
 
 
-// 00659510  FUN_00659510
+// 00659510  Conn_KeepAliveIfFlagged
 
-/* AI guess (low): Obj_FlushIfFlagged - Calls flush routine when sub-object flag is set */
+/* AI guess (low): Obj_FlushIfFlagged - Calls flush routine when sub-object flag is set
+   AI name (med): calls keepalive when sub-object flag set */
 
-void FUN_00659510(void)
+void Conn_KeepAliveIfFlagged(void)
 
 {
   int in_ECX;
@@ -17166,11 +17199,12 @@ void Obj_SetFlag1B1(undefined1 param_1)
 
 
 
-// 00659540  FUN_00659540
+// 00659540  Obj_GetFlagB16
 
-/* AI guess (low): Get_Flag0xB16_00659540 - returns byte flag at offset 0xB16 */
+/* AI guess (low): Get_Flag0xB16_00659540 - returns byte flag at offset 0xB16
+   AI name (med): returns byte at offset 0xB16 */
 
-undefined1 FUN_00659540(void)
+undefined1 Obj_GetFlagB16(void)
 
 {
   int in_ECX;
@@ -17294,11 +17328,12 @@ undefined4 Record_IsChanged(int param_1)
 
 
 
-// 00659a20  FUN_00659a20
+// 00659a20  Obj_SetMaskAndPopCount
 
-/* AI guess (low): Setter_StoreAndCompute1C0 - Stores value then computes derived field */
+/* AI guess (low): Setter_StoreAndCompute1C0 - Stores value then computes derived field
+   AI name (med): stores value, computes popcount into next field */
 
-void FUN_00659a20(undefined4 param_1)
+void Obj_SetMaskAndPopCount(undefined4 param_1)
 
 {
   undefined4 uVar1;
@@ -17312,11 +17347,12 @@ void FUN_00659a20(undefined4 param_1)
 
 
 
-// 00659a90  FUN_00659a90
+// 00659a90  Net_ComputeSendRateBudget
 
-/* AI guess (low): Net_ComputeSendRateBudget - Derives 50-400 range value from rate ratio */
+/* AI guess (low): Net_ComputeSendRateBudget - Derives 50-400 range value from rate ratio
+   AI name (med): derives send budget from rate ratio */
 
-int FUN_00659a90(uint param_1)
+int Net_ComputeSendRateBudget(uint param_1)
 
 {
   float fVar1;
@@ -17409,11 +17445,12 @@ int FUN_00659a90(uint param_1)
 
 
 
-// 00659c90  FUN_00659c90
+// 00659c90  Table_Init8Links
 
-/* AI guess (low): Table_Init8Links - initializes eight 0x120-stride entries with links */
+/* AI guess (low): Table_Init8Links - initializes eight 0x120-stride entries with links
+   AI name (med): initializes eight 0x120-stride entries with links */
 
-void FUN_00659c90(int param_1)
+void Table_Init8Links(int param_1)
 
 {
   undefined1 *puVar1;
@@ -17686,11 +17723,12 @@ void Netlib::StopReplicationResponseMessage::ctor_dtor(int param_1)
 
 
 
-// 0065a260  FUN_0065a260
+// 0065a260  List_FindNodeByKey48
 
-/* AI guess (low): Obj_CopyFieldsFromSource - Copies fields from source object */
+/* AI guess (low): Obj_CopyFieldsFromSource - Copies fields from source object
+   AI name (med): walks list matching key pair at +0x48 */
 
-void FUN_0065a260(int *param_1,int param_2)
+void List_FindNodeByKey48(int *param_1,int param_2)
 
 {
   int iVar1;
@@ -17895,11 +17933,12 @@ void NetworkAddress_Create(void)
 
 
 
-// 0065a640  FUN_0065a640
+// 0065a640  List_HasEntryByKey48
 
-/* AI guess (low): Timers_ProcessListEntries - Walks list, calls helper on each entry */
+/* AI guess (low): Timers_ProcessListEntries - Walks list, calls helper on each entry
+   AI name (med): walks list checking key pair match */
 
-void FUN_0065a640(int param_1)
+void List_HasEntryByKey48(int param_1)
 
 {
   int *piVar1;
@@ -17929,11 +17968,12 @@ void FUN_0065a640(int param_1)
 
 
 
-// 0065a6a0  FUN_0065a6a0
+// 0065a6a0  List_FindEntryByKey48Ptr
 
-/* AI guess (low): List_FindEntryByKey48 - Scans linked list for entry matching key pair */
+/* AI guess (low): List_FindEntryByKey48 - Scans linked list for entry matching key pair
+   AI name (med): scans list for entry matching key pair */
 
-void FUN_0065a6a0(int param_1)
+void List_FindEntryByKey48Ptr(int param_1)
 
 {
   int iVar1;
@@ -18028,11 +18068,12 @@ void List_FindItemByKey(int param_1)
 
 
 
-// 0065a7c0  FUN_0065a7c0
+// 0065a7c0  Peer_FindMatchingIdsAddr
 
-/* AI guess (low): Net_FindMatchingPeer - Searches peer list matching ids and address fields */
+/* AI guess (low): Net_FindMatchingPeer - Searches peer list matching ids and address fields
+   AI name (med): searches peer list matching ids and address */
 
-char FUN_0065a7c0(int param_1)
+char Peer_FindMatchingIdsAddr(int param_1)
 
 {
   int iVar1;
@@ -18100,11 +18141,12 @@ int Wrap_00636b90(int param_1)
 
 
 
-// 0065a900  FUN_0065a900
+// 0065a900  List_HasOwnerId50
 
-/* AI guess (low): List_FindMatchingOwner - walks list comparing owner id */
+/* AI guess (low): List_FindMatchingOwner - walks list comparing owner id
+   AI name (med): walks list comparing owner id */
 
-void FUN_0065a900(int param_1)
+void List_HasOwnerId50(int param_1)
 
 {
   int *piVar1;
@@ -18140,7 +18182,7 @@ undefined4 Tree_FindValueOrZero(int param_1)
 {
   int in_ECX;
   
-  FUN_0065a260(&param_1,param_1);
+  List_FindNodeByKey48(&param_1,param_1);
   if (param_1 == in_ECX + 0x68) {
     return 0;
   }
@@ -18183,7 +18225,7 @@ void Net_HandleClientStateChange(int param_1)
   switch(*(undefined4 *)(param_1 + 0xd0)) {
   case 0:
     iVar4 = param_1 + 0xe0;
-    cVar2 = FUN_0065a640(iVar4);
+    cVar2 = List_HasEntryByKey48(iVar4);
     if (cVar2 == '\0') {
       cVar2 = Obj_CompareSessionRecords(*(int *)(in_ECX + 0x25c) + 0xcac);
       if ((cVar2 == '\0') ||
@@ -18219,7 +18261,7 @@ void Net_HandleClientStateChange(int param_1)
       }
     }
     else {
-      iVar4 = FUN_0065a6a0(iVar4);
+      iVar4 = List_FindEntryByKey48Ptr(iVar4);
       if (*(char *)(iVar4 + 0x1b1) != '\0') {
         iVar8 = iRam0153dddc;
         if (iRam0153dddc == 0) {
@@ -18271,7 +18313,7 @@ void Net_HandleClientStateChange(int param_1)
     }
     break;
   case 1:
-    cVar2 = FUN_0065a640(param_1 + 0xe0);
+    cVar2 = List_HasEntryByKey48(param_1 + 0xe0);
     if (cVar2 == '\0') {
       cVar2 = Obj_CompareSessionRecords(*(int *)(in_ECX + 0x25c) + 0xcac);
       if (cVar2 == '\0') {
@@ -18322,7 +18364,7 @@ void Net_HandleClientStateChange(int param_1)
       }
     }
     else {
-      piVar6 = (int *)FUN_0065a6a0(param_1 + 0xe0);
+      piVar6 = (int *)List_FindEntryByKey48Ptr(param_1 + 0xe0);
       if ((char)piVar6[0x6c] == '\0') {
         if (*(char *)((int)piVar6 + 0x1b1) == '\0') {
           iVar4 = *(int *)(in_ECX + 0x5c);
@@ -18331,7 +18373,7 @@ void Net_HandleClientStateChange(int param_1)
             do {
               puVar1 = *(undefined4 **)(iVar4 + 0x50);
               iVar4 = *(int *)(iVar4 + 0x54);
-              cVar2 = FUN_0063ea40(piVar6 + 0x26);
+              cVar2 = Obj_CompareField44(piVar6 + 0x26);
               if (cVar2 != '\0') {
                 iVar8 = iRam0153dd88;
                 if (iRam0153dd88 == 0) {
@@ -18664,7 +18706,7 @@ void Netlib::Moniker::ctor_dtor(undefined4 *param_1)
   }
   do {
     if (*(int *)(in_ECX + 0x2f0) != -0x80000000) {
-      cVar1 = FUN_0065a900(in_ECX + 0x2ac);
+      cVar1 = List_HasOwnerId50(in_ECX + 0x2ac);
       if (cVar1 == '\0') {
         if (in_ECX + 0x2ac == 0) {
           puVar2 = (undefined4 *)0x0;
@@ -18691,11 +18733,12 @@ void Netlib::Moniker::ctor_dtor(undefined4 *param_1)
 
 
 
-// 0065b6a0  FUN_0065b6a0
+// 0065b6a0  Dispatch_ApplyStateKind
 
-/* AI guess (low): Dispatch_ApplyStateKind - switch on state kind, forwards values */
+/* AI guess (low): Dispatch_ApplyStateKind - switch on state kind, forwards values
+   AI name (med): switch on state kind, forwards values */
 
-void FUN_0065b6a0(int param_1)
+void Dispatch_ApplyStateKind(int param_1)
 
 {
   int iVar1;
@@ -18714,7 +18757,7 @@ void FUN_0065b6a0(int param_1)
   local_c = ExceptionList;
   uVar4 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  FUN_0065a260(&param_1,param_1 + 0xd8);
+  List_FindNodeByKey48(&param_1,param_1 + 0xd8);
   iVar1 = *(int *)(iVar3 + 0xd0);
   if (iVar1 == 0) {
     pcVar2 = (code *)swi(3);
@@ -18777,7 +18820,7 @@ void Netlib::UserTransaction::vf02(void)
 {
   undefined4 in_ECX;
   
-  FUN_0065b6a0(in_ECX);
+  Dispatch_ApplyStateKind(in_ECX);
   return;
 }
 
@@ -18839,7 +18882,7 @@ void Netlib::DyconetClient::ctor_dtor(void)
     Log_FormatMessage(puVar4,"dyconet client removed %s");
   }
   local_28 = (char *)0x65b880;
-  iVar3 = FUN_0063d480();
+  iVar3 = Obj_GetNestedDword8();
   local_28 = (char *)(in_ECX + 0x39);
   List_FindMatchingPeer(&local_14);
   if (local_14 != (undefined1 *)(iVar3 + 0x194)) {
@@ -18859,7 +18902,7 @@ void Netlib::DyconetClient::ctor_dtor(void)
   (**(code **)(*(int *)in_ECX[0x11] + 0x3c))();
   PortAddress::ctor_dtor();
   puStack_8 = (undefined1 *)0xffffffff;
-  FUN_0065eb00();
+  Notify_SendCode13IfSet();
   ExceptionList = local_10;
   return;
 }
@@ -18887,20 +18930,20 @@ void Netlib::DyconetClient::vf03(undefined4 param_1)
   
   iVar1 = in_ECX + 0x98;
   local_4 = CreateNetworkAddress(in_ECX + 0x48,in_ECX + 0xe0,in_ECX + 0x19c,in_ECX + 0xe4,iVar1);
-  FUN_00645d70(&local_4);
+  List_AppendNodeAlloc18(&local_4);
   param_1 = Net_CreateNetworkAddress_00646a00
                       (iVar1,*(undefined4 *)(in_ECX + 0x1f0),in_ECX + 0x1e8,
                        *(undefined4 *)(in_ECX + 500));
-  FUN_00645d70(&param_1);
+  List_AppendNodeAlloc18(&param_1);
   param_1 = Netlib_CreateNetworkAddress
                       (iVar1,*(undefined4 *)(in_ECX + 0x1c0),*(undefined4 *)(in_ECX + 0x1d0),
                        in_ECX + 0x1c8);
-  FUN_00645d70(&param_1);
+  List_AppendNodeAlloc18(&param_1);
   param_1 = NetAddr_CtorDtor(iVar1,*(undefined4 *)(in_ECX + 0x1e0),*(undefined4 *)(in_ECX + 0x1e4));
-  FUN_00645d70(&param_1);
+  List_AppendNodeAlloc18(&param_1);
   param_1 = *(undefined4 *)(in_ECX + 0x200);
   param_1 = NetworkAddress_Create(iVar1,param_1);
-  FUN_00645d70(&param_1);
+  List_AppendNodeAlloc18(&param_1);
   return;
 }
 
@@ -18964,11 +19007,12 @@ void List_DrainAndFree(void)
 
 
 
-// 0065bb70  FUN_0065bb70
+// 0065bb70  List_AppendNewNodeC4
 
-/* AI guess (low): List_AppendNewNode - allocates node and links it at tail */
+/* AI guess (low): List_AppendNewNode - allocates node and links it at tail
+   AI name (med): allocates 0xC4 node and links at tail */
 
-void FUN_0065bb70(undefined4 *param_1)
+void List_AppendNewNodeC4(undefined4 *param_1)
 
 {
   int iVar1;
@@ -18997,17 +19041,18 @@ void FUN_0065bb70(undefined4 *param_1)
 
 
 
-// 0065bc70  FUN_0065bc70
+// 0065bc70  List_ContainsByFind
 
-/* AI guess (low): Map_HasKey - Lookup returns whether key is present */
+/* AI guess (low): Map_HasKey - Lookup returns whether key is present
+   AI name (med): list lookup returns whether key present */
 
-bool FUN_0065bc70(undefined4 param_1)
+bool List_ContainsByFind(undefined4 param_1)
 
 {
   int *piVar1;
   int in_ECX;
   
-  piVar1 = (int *)FUN_0065a260(&param_1,param_1);
+  piVar1 = (int *)List_FindNodeByKey48(&param_1,param_1);
   return *piVar1 != in_ECX + 0x68;
 }
 
@@ -19132,9 +19177,9 @@ void Netlib::Moniker::ctor_dtor
   local_68 = TrunkPortAddress::vftable;
   local_24 = 4;
   local_20 = 0;
-  FUN_0063a100(local_74,local_78 + 0x2b7,&local_68);
-  uVar4 = FUN_0063d050(uVar3);
-  uVar5 = FUN_0063d030(uVar4);
+  Obj_CopyLookupFields(local_74,local_78 + 0x2b7,&local_68);
+  uVar4 = Obj_CallSubobjectVirtual4(uVar3);
+  uVar5 = Obj_CallSubobjectVirtual0(uVar4);
   uVar4 = Net_FindFreePortSlot(in_ECX,puVar1,local_74,&local_68,uVar5,uVar4);
   in_ECX[0x2c1] = uVar4;
   Conduit_Start();
@@ -19148,9 +19193,9 @@ void Netlib::Moniker::ctor_dtor
   if (*(char *)(in_ECX + 0x6c) != '\0') {
     *(undefined4 **)(in_ECX[0x11] + 0xe00) = in_ECX;
   }
-  FUN_0063d480();
+  Obj_GetNestedDword8();
   local_78 = in_ECX;
-  FUN_0065bb70(local_70,in_ECX + 0x39,&local_78);
+  List_AppendNewNodeC4(local_70,in_ECX + 0x39,&local_78);
   puVar8 = DAT_0153de48;
   if (DAT_0153de48 == (undefined *)0x0) {
     FUN_00633280();
@@ -19261,7 +19306,7 @@ void Netlib::ReplicationMessage::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   iVar9 = FUN_0063d490(DAT_01106d90 ^ (uint)(auStack_5e + -0x12));
-  cVar8 = FUN_0066ae70();
+  cVar8 = Obj_HasActiveSubobjFlag();
   if (cVar8 == '\0') {
     uVar1 = in_ECX[0x2c6];
     uVar2 = *(uint *)(iVar9 + 0x20);
@@ -19373,7 +19418,7 @@ void Netlib::StopReplicationRequestMessage::ctor_dtor(char param_1)
   puStack_8 = &LAB_00e44d5e;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  cVar1 = FUN_0066ae70(DAT_01106d90 ^ (int)register0x00000010 - 0x2cU);
+  cVar1 = Obj_HasActiveSubobjFlag(DAT_01106d90 ^ (int)register0x00000010 - 0x2cU);
   if (cVar1 != '\0') {
     *(undefined1 *)(in_ECX + 0xb15) = 0;
     *(undefined1 *)(in_ECX + 0xb16) = 0;
@@ -19417,11 +19462,12 @@ void Netlib::StopReplicationRequestMessage::ctor_dtor(char param_1)
 
 
 
-// 0065c4d0  FUN_0065c4d0
+// 0065c4d0  Net_FlushPendingOnClose
 
-/* AI guess (low): Unk_ListFlush_0065c4d0 - Iterates list calling flush helpers */
+/* AI guess (low): Unk_ListFlush_0065c4d0 - Iterates list calling flush helpers
+   AI name (med): flushes list callbacks, expires queued items */
 
-void FUN_0065c4d0(int param_1)
+void Net_FlushPendingOnClose(int param_1)
 
 {
   undefined4 *puVar1;
@@ -19645,7 +19691,7 @@ void Netlib::DyconetClient::vf04(int *param_1)
     *(int *)(in_ECX + 0x1bc) = param_1[1];
     local_1c = 0.0;
     uVar8 = 0;
-    iVar3 = FUN_0063d480();
+    iVar3 = Obj_GetNestedDword8();
     iVar4 = *(int *)(iVar3 + 0x18c);
     while (iVar4 != iVar3 + 0x194) {
       piVar1 = (int *)(iVar4 + 0xb8);
@@ -19924,7 +19970,8 @@ void Netlib::Bitstream::vf03(char param_1)
 
 // 0065ce30  FUN_0065ce30
 
-/* AI guess (low): Unk_SetField0x14 - stores one dword at offset 0x14 */
+/* AI guess (low): Unk_SetField0x14 - stores one dword at offset 0x14
+   AI guess (low): Field_Set14_A - stores one dword at offset 0x14 */
 
 void FUN_0065ce30(undefined4 param_1)
 
@@ -20176,7 +20223,8 @@ void BitReader_SetPosition(uint param_1)
 
 // 0065d230  FUN_0065d230
 
-/* AI guess (low): Field_Set14 - stores value at offset 0x14 */
+/* AI guess (low): Field_Set14 - stores value at offset 0x14
+   AI guess (low): Field_Set14_B - stores value at offset 0x14 */
 
 void FUN_0065d230(undefined4 param_1)
 
@@ -20191,7 +20239,8 @@ void FUN_0065d230(undefined4 param_1)
 
 // 0065d240  FUN_0065d240
 
-/* AI guess (low): Unk_StoreWordViaPtr - stores word through indirect pointer */
+/* AI guess (low): Unk_StoreWordViaPtr - stores word through indirect pointer
+   AI guess (low): Field_StoreWordViaPtr - stores word through indirect pointer */
 
 void FUN_0065d240(undefined2 param_1)
 
@@ -20204,11 +20253,12 @@ void FUN_0065d240(undefined2 param_1)
 
 
 
-// 0065d250  FUN_0065d250
+// 0065d250  BitWriter_Flush32
 
-/* AI guess (low): Unk_Leaf_0065d250 - Small leaf, no callees or strings */
+/* AI guess (low): Unk_Leaf_0065d250 - Small leaf, no callees or strings
+   AI name (med): writes 32-bit chunk when enough bits remain */
 
-void FUN_0065d250(void)
+void BitWriter_Flush32(void)
 
 {
   byte *pbVar1;
@@ -20607,11 +20657,12 @@ void BitReader_ReadBits64(uint *param_1,uint param_2)
 
 
 
-// 0065d800  FUN_0065d800
+// 0065d800  Bitstream_WriteBits64
 
-/* AI guess (low): Vec_ShiftAndCopy - Shifts values through helper */
+/* AI guess (low): Vec_ShiftAndCopy - Shifts values through helper
+   AI name (med): writes 64-bit value via two 32-bit writes */
 
-void FUN_0065d800(undefined4 *param_1,uint param_2)
+void Bitstream_WriteBits64(undefined4 *param_1,uint param_2)
 
 {
   uint uVar1;
@@ -20624,14 +20675,14 @@ void FUN_0065d800(undefined4 *param_1,uint param_2)
   }
   param_1 = (undefined4 *)*param_1;
   param_2 = __aullshr();
-  FUN_0065d250(&param_1);
+  BitWriter_Flush32(&param_1);
   Bitstream_WriteBits(&param_2,uVar1 - 0x20);
   return;
 }
 
 
 
-// 0065d870  thunk_FUN_0065d250
+// 0065d870  BitWriter_Flush32
 // (thunk/external - skipped)
 
 // 0065d880  BitWriter_Write32
@@ -20683,14 +20734,15 @@ void BitReader_Read32(undefined4 *param_1)
 
 
 
-// 0065d920  thunk_FUN_0065d250
+// 0065d920  BitWriter_Flush32
 // (thunk/external - skipped)
 
-// 0065d930  FUN_0065d930
+// 0065d930  BitReader_Fetch32
 
-/* AI guess (low): Stream_ReadNextDword - shifts accumulator buffer, emits dword when full */
+/* AI guess (low): Stream_ReadNextDword - shifts accumulator buffer, emits dword when full
+   AI name (med): shifts accumulator, emits dword when full */
 
-void FUN_0065d930(undefined4 *param_1)
+void BitReader_Fetch32(undefined4 *param_1)
 
 {
   byte *pbVar1;
@@ -20901,11 +20953,12 @@ void Profile_LogBitUsage(void)
 
 
 
-// 0065dd90  FUN_0065dd90
+// 0065dd90  Netlib_AccumulateDeltas
 
-/* AI guess (low): Netlib_AccumulateDeltaIfActive - adds deltas into counters when flags set */
+/* AI guess (low): Netlib_AccumulateDeltaIfActive - adds deltas into counters when flags set
+   AI name (med): adds deltas into counters when flags set */
 
-void FUN_0065dd90(int *param_1,int param_2,int param_3,int param_4)
+void Netlib_AccumulateDeltas(int *param_1,int param_2,int param_3,int param_4)
 
 {
   uint uVar1;
@@ -21005,11 +21058,12 @@ void Net_ReleaseBuffers(void)
 
 
 
-// 0065df00  FUN_0065df00
+// 0065df00  Buffer_ResetAndInit
 
-/* AI guess (low): Obj_ResetAndForward - resets helper if flagged, forwards arguments */
+/* AI guess (low): Obj_ResetAndForward - resets helper if flagged, forwards arguments
+   AI name (med): resets helper if flagged, initializes buffer */
 
-void FUN_0065df00(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Buffer_ResetAndInit(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -21040,11 +21094,12 @@ void Netlib::Bitstream::ctor_dtor(void)
 
 
 
-// 0065dfc0  FUN_0065dfc0
+// 0065dfc0  Buffer_SetPosition
 
-/* AI guess (low): Buffer_SetPosition - sets position, fills gap, updates index */
+/* AI guess (low): Buffer_SetPosition - sets position, fills gap, updates index
+   AI name (med): sets position, clears bit range, updates index */
 
-void FUN_0065dfc0(uint param_1)
+void Buffer_SetPosition(uint param_1)
 
 {
   int iVar1;
@@ -21074,11 +21129,12 @@ void FUN_0065dfc0(uint param_1)
 
 
 
-// 0065e020  FUN_0065e020
+// 0065e020  Bitstream_WriteBitsWithCtx
 
-/* AI guess (low): Obj_CallWithTempContext - Swaps context pointer around nested call */
+/* AI guess (low): Obj_CallWithTempContext - Swaps context pointer around nested call
+   AI name (med): swaps context pointer around bit write */
 
-void FUN_0065e020(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Bitstream_WriteBitsWithCtx(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 uVar1;
@@ -21107,7 +21163,7 @@ void BitStream_ReadBits(int param_1,uint param_2)
   
   uVar3 = param_2 >> 3;
   if (uVar3 != 0) {
-    FUN_0062faf0(param_1,uVar3);
+    Array_CallEachElement(param_1,uVar3);
   }
   param_2 = param_2 & 7;
   if (param_2 != 0) {
@@ -21141,7 +21197,7 @@ void BitStream_WriteBits(int param_1,uint param_2)
   
   uVar4 = param_2 >> 3;
   if (uVar4 != 0) {
-    FUN_0062fac0(param_1,uVar4);
+    Buffer_InvokeNTimes(param_1,uVar4);
   }
   param_2 = param_2 & 7;
   if (param_2 != 0) {
@@ -21207,11 +21263,12 @@ void Netlib::Bitstream::vf00(byte param_1)
 
 
 
-// 0065e210  FUN_0065e210
+// 0065e210  Wrap_WriteBits3_3
 
-/* AI guess (low): Wrap_Forward0065d700 - Thin wrapper forwarding with constant 3 */
+/* AI guess (low): Wrap_Forward0065d700 - Thin wrapper forwarding with constant 3
+   AI name (med): forwards to Bitstream_WriteBits with 3 */
 
-void FUN_0065e210(undefined4 param_1)
+void Wrap_WriteBits3_3(undefined4 param_1)
 
 {
   Bitstream_WriteBits(param_1,3);
@@ -21220,11 +21277,12 @@ void FUN_0065e210(undefined4 param_1)
 
 
 
-// 0065e220  FUN_0065e220
+// 0065e220  Wrap_ReadBits3_3
 
-/* AI guess (low): Wrap_Write3Bits - Tiny wrapper calling bit writer with width 3 */
+/* AI guess (low): Wrap_Write3Bits - Tiny wrapper calling bit writer with width 3
+   AI name (med): forwards to bit reader with width 3 */
 
-void FUN_0065e220(undefined4 param_1)
+void Wrap_ReadBits3_3(undefined4 param_1)
 
 {
   BitStream_ReadBitsChecked(param_1,3);
@@ -21233,11 +21291,12 @@ void FUN_0065e220(undefined4 param_1)
 
 
 
-// 0065e240  FUN_0065e240
+// 0065e240  Bitstream_Write16Loop
 
-/* AI guess (low): Loop_CallStride2 - calls helper count times, advancing by 2 ints */
+/* AI guess (low): Loop_CallStride2 - calls helper count times, advancing by 2 ints
+   AI name (med): calls 16-bit writer count times, stride 2 */
 
-void FUN_0065e240(int param_1,int param_2)
+void Bitstream_Write16Loop(int param_1,int param_2)
 
 {
   if (param_2 != 0) {
@@ -21308,11 +21367,12 @@ void Netlib::Moniker::ctor_dtor
 
 
 
-// 0065e320  FUN_0065e320
+// 0065e320  Bitstream_Write16x32
 
-/* AI guess (low): Array_ClearPairs32 - Clears thirty-two entries with stride two */
+/* AI guess (low): Array_ClearPairs32 - Clears thirty-two entries with stride two
+   AI name (med): writes thirty-two 16-bit values */
 
-void FUN_0065e320(int param_1)
+void Bitstream_Write16x32(int param_1)
 
 {
   int iVar1;
@@ -21328,11 +21388,12 @@ void FUN_0065e320(int param_1)
 
 
 
-// 0065e350  FUN_0065e350
+// 0065e350  Bitstream_Read16x32
 
-/* AI guess (low): Wrap_CallLoop32 - calls helper thirty-two times with stride two */
+/* AI guess (low): Wrap_CallLoop32 - calls helper thirty-two times with stride two
+   AI name (med): reads thirty-two 16-bit values */
 
-void FUN_0065e350(int param_1)
+void Bitstream_Read16x32(int param_1)
 
 {
   int iVar1;
@@ -21518,7 +21579,7 @@ void Netlib::UserIdentifier::ctor_dtor
   in_ECX[0x4e] = param_8;
   *(undefined8 *)(in_ECX + 0x50) = 0xbff0000000000000;
   param_1 = in_ECX;
-  FUN_0063d480(uVar2);
+  Obj_GetNestedDword8(uVar2);
   Netlib_CreateMoniker(&param_2,puVar1,&param_1);
   puVar5 = DAT_0153def0;
   if (DAT_0153def0 == (undefined *)0x0) {
@@ -21600,8 +21661,8 @@ void Netlib::User::ctor_dtor(void)
   ExceptionList = &local_c;
   *in_ECX = vftable;
   (**(code **)(*(int *)in_ECX[2] + 0x4c))();
-  iVar4 = FUN_0063d480();
-  piVar5 = (int *)FUN_0065a260(auStack_e + -6,in_ECX + 0x16);
+  iVar4 = Obj_GetNestedDword8();
+  piVar5 = (int *)List_FindNodeByKey48(auStack_e + -6,in_ECX + 0x16);
   iVar1 = *piVar5;
   iVar2 = *(int *)(iVar1 + 0x58);
   iVar3 = *(int *)(iVar1 + 0x54);
@@ -21688,11 +21749,12 @@ void w_CryptGenRandom(DWORD param_1,BYTE *param_2)
 
 
 
-// 0065eb00  FUN_0065eb00
+// 0065eb00  Notify_SendCode13IfSet
 
-/* AI guess (low): Notify_Code13IfSet - Sends notify code 0x13 when short flag is set */
+/* AI guess (low): Notify_Code13IfSet - Sends notify code 0x13 when short flag is set
+   AI name (med): sends notify code 0x13 when short flag set */
 
-void FUN_0065eb00(void)
+void Notify_SendCode13IfSet(void)
 
 {
   int in_ECX;
@@ -21783,11 +21845,12 @@ void Netlib_CopyStringField(undefined2 *param_1)
 
 
 
-// 0065ecb0  FUN_0065ecb0
+// 0065ecb0  Buf_WriteByteRun
 
-/* AI guess (low): Buf_WriteRepeatedChars - calls helper repeatedly for count of items */
+/* AI guess (low): Buf_WriteRepeatedChars - calls helper repeatedly for count of items
+   AI name (med): writes byte run of count from first word */
 
-void FUN_0065ecb0(ushort *param_1)
+void Buf_WriteByteRun(ushort *param_1)
 
 {
   ushort *puVar1;
@@ -21796,7 +21859,7 @@ void FUN_0065ecb0(ushort *param_1)
   
   puVar1 = param_1;
   param_1 = (ushort *)(uint)*param_1;
-  FUN_0062ebf0(&param_1);
+  Wrap_WriteBitsB_0062ebf0(&param_1);
   iVar3 = *(int *)(puVar1 + 2);
   for (uVar2 = (uint)param_1; uVar2 != 0; uVar2 = uVar2 - 1) {
     BitWriter_WriteByte(iVar3);
@@ -21807,11 +21870,12 @@ void FUN_0065ecb0(ushort *param_1)
 
 
 
-// 0065ecf0  FUN_0065ecf0
+// 0065ecf0  String_FormatIntoBuffer
 
-/* AI guess (low): Buf_FormatIntoTerminated - fills buffer with helper output, NUL terminates */
+/* AI guess (low): Buf_FormatIntoTerminated - fills buffer with helper output, NUL terminates
+   AI name (med): formats into buffer, reads and NUL terminates */
 
-void FUN_0065ecf0(int param_1)
+void String_FormatIntoBuffer(int param_1)
 
 {
   int iVar1;
@@ -21916,11 +21980,12 @@ undefined4 Obj_GetDefaultOrNodeValue(void)
 
 
 
-// 0065ef10  FUN_0065ef10
+// 0065ef10  Array_FindMaxRecordIdx
 
-/* AI guess (low): Array_FindMaxRecordIndex - Scans 16-byte records returning index of maximum */
+/* AI guess (low): Array_FindMaxRecordIndex - Scans 16-byte records returning index of maximum
+   AI name (med): scans 16-byte records returning index of maximum */
 
-uint FUN_0065ef10(void)
+uint Array_FindMaxRecordIdx(void)
 
 {
   uint uVar1;
@@ -21951,11 +22016,12 @@ uint FUN_0065ef10(void)
 
 
 
-// 0065ef50  FUN_0065ef50
+// 0065ef50  Array_FindBestRecordIdx
 
-/* AI guess (low): Array_FindMaxEntry - scans 16-byte entries for matching index */
+/* AI guess (low): Array_FindMaxEntry - scans 16-byte entries for matching index
+   AI name (med): scans 16-byte entries comparing values for best index */
 
-uint FUN_0065ef50(void)
+uint Array_FindBestRecordIdx(void)
 
 {
   uint uVar1;
@@ -22031,7 +22097,7 @@ void SortedArr_InsertKeyed(uint *param_1,uint param_2,uint param_3)
   int iVar5;
   
   if (*in_ECX == 0x14) {
-    uVar2 = FUN_0065ef50();
+    uVar2 = Array_FindBestRecordIdx();
     Array_EraseAt16(uVar2);
     in_ECX = extraout_ECX;
   }
@@ -22067,11 +22133,12 @@ void SortedArr_InsertKeyed(uint *param_1,uint param_2,uint param_3)
 
 
 
-// 0065f090  FUN_0065f090
+// 0065f090  Arr_GetBestEntryOrDefault
 
-/* AI guess (low): Arr_GetFrontOrDefault - Returns first entry or default pair */
+/* AI guess (low): Arr_GetFrontOrDefault - Returns first entry or default pair
+   AI name (med): returns best entry or default pair */
 
-undefined4 * FUN_0065f090(undefined4 *param_1)
+undefined4 * Arr_GetBestEntryOrDefault(undefined4 *param_1)
 
 {
   undefined4 uVar1;
@@ -22083,7 +22150,7 @@ undefined4 * FUN_0065f090(undefined4 *param_1)
   *param_1 = 0;
   param_1[1] = 0x80000000;
   if (iVar2 != 0) {
-    iVar2 = FUN_0065ef10();
+    iVar2 = Array_FindMaxRecordIdx();
     uVar1 = *(undefined4 *)(iVar2 * 0x10 + 0xc + extraout_ECX);
     *param_1 = *(undefined4 *)(iVar2 * 0x10 + 8 + extraout_ECX);
     param_1[1] = uVar1;
@@ -22163,7 +22230,7 @@ void Net_ProcessSessionState(void)
       }
       else if ((uVar1 < 3) && (uVar1 != 0)) {
         if (uVar1 != 1) goto LAB_0065f303;
-        iVar6 = FUN_0063d480();
+        iVar6 = Obj_GetNestedDword8();
         local_50 = *(uint *)(iVar6 + 600);
         if (local_50 < 2) goto LAB_0065f303;
         iVar3 = *(int *)(iVar6 + 0x18c);
@@ -22328,11 +22395,12 @@ void Netlib::PortAddress::ctor_dtor(undefined1 param_1)
 
 
 
-// 0065f600  FUN_0065f600
+// 0065f600  Wrap_VCall10_Code5
 
-/* AI guess (low): Wrap_NotifyCode5 - vtable 0x10 call with code 5 */
+/* AI guess (low): Wrap_NotifyCode5 - vtable 0x10 call with code 5
+   AI name (med): vtable 0x10 call with code 5 */
 
-void FUN_0065f600(undefined4 param_1)
+void Wrap_VCall10_Code5(undefined4 param_1)
 
 {
   (**(code **)(*DAT_0153caa8 + 0x10))(param_1,5);
@@ -22360,7 +22428,8 @@ void Netlib::Packet::vf00(byte param_1)
 
 // 0065f670  FUN_0065f670
 
-/* AI guess (low): Obj_InitPairAndFlag - Stores two params, global value and refcount-like flag */
+/* AI guess (low): Obj_InitPairAndFlag - Stores two params, global value and refcount-like flag
+   AI guess (low): Obj_InitRefPair - stores two params, global value, refcount flag */
 
 void FUN_0065f670(undefined4 param_1,undefined4 param_2)
 
@@ -22402,7 +22471,7 @@ void Messenger_ProcessPacket(int param_1)
   uVar2 = DAT_01106d90 ^ (int)register0x00000010 - 0x20U;
   ExceptionList = &local_c;
   local_10 = -0x80000000;
-  FUN_0062f7c0(&local_10);
+  Init_ZeroFieldSetWidth8(&local_10);
   if (*(char *)(iVar1 + 0x31) == '\0') {
     if (local_10 != DAT_010f5604) {
       puVar5 = DAT_0153e08c;
@@ -22439,10 +22508,10 @@ void Messenger_ProcessPacket(int param_1)
       return;
     }
     param_1 = -0x80000000;
-    FUN_0062f230(&param_1);
+    Obj_InitBitBuffer8(&param_1);
     if (*(char *)(iVar1 + 0x31) == '\0') {
       iVar7 = param_1;
-      FUN_006678f0(param_1);
+      Getter_GlobalHandle(param_1);
       piVar3 = (int *)List_FindByField4(iVar7);
       if (piVar3 != (int *)0x0) {
         piVar3 = (int *)(**(code **)(*piVar3 + 8))(iVar1);
@@ -22609,10 +22678,10 @@ char Messenger_BroadcastMessage(void)
     (**(code **)(*piVar4 + 0xc))(0);
     puStack_8 = DAT_010f5604;
     if (piVar4[1] == 2) {
-      FUN_0062f7c0(&puStack_8);
+      Init_ZeroFieldSetWidth8(&puStack_8);
     }
     else {
-      FUN_0062f7b0(&puStack_8);
+      Wrap_Dispatch_0065d700_8(&puStack_8);
     }
     (**(code **)(*piVar1 + 0x10))(piVar4);
     (**(code **)(*piVar4 + 0x10))();
@@ -22697,14 +22766,14 @@ char Messenger_SendAndLog(void)
     (**(code **)(*piVar4 + 0xc))(0);
     puStack_8 = DAT_010f5604;
     if (piVar4[1] == 2) {
-      FUN_0062f7c0(&puStack_8);
+      Init_ZeroFieldSetWidth8(&puStack_8);
     }
     else {
-      FUN_0062f7b0(&puStack_8);
+      Wrap_Dispatch_0065d700_8(&puStack_8);
     }
     (**(code **)(*piVar1 + 0x10))(piVar4);
     (**(code **)(*piVar4 + 0x10))();
-    FUN_00663850(unaff_retaddr);
+    Obj_CopyRecordAndFields(unaff_retaddr);
     cVar2 = Net_EnqueuePacketForSend(piVar4,0);
     if (cVar2 != '\0') {
       cVar7 = '\x01';
@@ -22741,11 +22810,12 @@ char Messenger_SendAndLog(void)
 
 
 
-// 0065fdf0  FUN_0065fdf0
+// 0065fdf0  Wrap_NoOpEmpty
 
-/* AI guess (low): Wrap_ForwardNoArgs - tail-calls one helper, no arguments */
+/* AI guess (low): Wrap_ForwardNoArgs - tail-calls one helper, no arguments
+   AI name (med): tail-calls empty function */
 
-void FUN_0065fdf0(void)
+void Wrap_NoOpEmpty(void)
 
 {
   NoOp_EmptyFunction();
@@ -22763,17 +22833,18 @@ void Array_DestroyElements0x458(void)
 {
   int in_ECX;
   
-  _eh_vector_destructor_iterator_((void *)(in_ECX + 0x58),0x458,3,FUN_0065fdf0);
+  _eh_vector_destructor_iterator_((void *)(in_ECX + 0x58),0x458,3,Wrap_NoOpEmpty);
   return;
 }
 
 
 
-// 0065fe70  FUN_0065fe70
+// 0065fe70  Obj_ResetRangeFields
 
-/* AI guess (low): Obj_ResetRangeFields - Resets object state fields */
+/* AI guess (low): Obj_ResetRangeFields - Resets object state fields
+   AI name (med): clears flag, resets range fields */
 
-void FUN_0065fe70(void)
+void Obj_ResetRangeFields(void)
 
 {
   int in_ECX;
@@ -22818,7 +22889,7 @@ void Netlib::UserIdentifier::ctor_dtor(void)
   *(undefined1 *)(in_ECX + 1) = 0;
   *in_ECX = vftable;
   in_ECX[0x14] = 4;
-  _eh_vector_constructor_iterator_(in_ECX + 0x16,0x458,3,FUN_0065fe70,FUN_0065fdf0);
+  _eh_vector_constructor_iterator_(in_ECX + 0x16,0x458,3,Obj_ResetRangeFields,Wrap_NoOpEmpty);
   *(undefined1 *)(in_ECX + 0x358) = 0;
   return;
 }
@@ -22827,7 +22898,8 @@ void Netlib::UserIdentifier::ctor_dtor(void)
 
 // 0065ff60  FUN_0065ff60
 
-/* AI guess (low): Stub_EmptyLoop_0065ff60 - Loop with no body, no side effects */
+/* AI guess (low): Stub_EmptyLoop_0065ff60 - Loop with no body, no side effects
+   AI guess (low): Stub_EmptyLoop_0065ff60 - loop with empty body */
 
 void FUN_0065ff60(void)
 
@@ -23161,11 +23233,11 @@ void Net_UpdatePeriodicSends_00660410(void)
     }
   }
   if ((char)in_ECX[0x104] != '\0') {
-    cVar3 = FUN_00668f70();
+    cVar3 = Check_NotSentinel3E5();
     if (cVar3 != '\0') {
       iVar7 = w_Ordinal_1083();
       uVar8 = w_Ordinal_1082();
-      FUN_00668ee0();
+      Flag_ResetByte();
       puVar9 = DAT_0153e1bc;
       if ((char)in_ECX[0x114] == '\0') {
         *(undefined1 *)((int)in_ECX + 0x451) = 0;
@@ -23399,11 +23471,12 @@ void Net_UpdatePeriodicSends_00660410(void)
 
 
 
-// 00660bd0  FUN_00660bd0
+// 00660bd0  UserStorage_CloseSlots
 
-/* AI guess (low): Obj_UpdateFourSlots - loops 4 slots calling FUN_00660330 */
+/* AI guess (low): Obj_UpdateFourSlots - loops 4 slots calling FUN_00660330
+   AI name (med): closes user storage in four slots */
 
-void FUN_00660bd0(void)
+void UserStorage_CloseSlots(void)
 
 {
   int in_ECX;

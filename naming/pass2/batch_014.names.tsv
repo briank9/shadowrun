@@ -1,0 +1,301 @@
+address	name	confidence	reason
+009749c0	Heap_SiftDownPtrsWithCmp	med	Heap sift-down over pointer array with comparator callback
+00974bf0	Heap_BuildPtrsRange	med	Heapify loop calling sift-down over pointer range
+00975370	Heap_SortPtrsByComparator	med	Heapsort loop over pointer array with comparator
+009761c0	Vec80_CollectSortDestroy	med	Collects 0x80 blocks, introsorts, copies fields, frees
+00976320	Entities_RebuildActiveList	med	Rebuilds active list with growth; frees old buffer
+00976670	Buf_CopyTailDwords32	low	Copies 0x1f dwords plus word from offset 0x7e
+00976690	Buf_ShiftWordsBack	low	Shifts word entries back by 0x7e offset
+00976af0	Ordinal_DispatchFlaggedSelection	med	Ordinal 5021 calls over flagged items; transaction request
+00976d30	Ordinal_InitResourceLinks	med	Ordinal 5020/5021 init calls; net event registration
+00977580	Stat_IncCappedByIndex	med	Switch increments capped 16-bit counters by index
+00977fb0	Unk_UpdateThresholdCounters	low	Threshold check, counter updates, pool release calls
+00978310	Renderer_CopySlotState	med	Copies 0x2c words; parses profile, serializes state
+00978420	Audio_RenderAndUpdateOnCondition	med	Renders audio, updates state on condition, lock hold check
+00978690	Init_ResetBoundsAndFlag	low	Resets bounds, zeroes two fields, sets flag
+00978720	Getter_StringAt0xC	low	Returns pointer to field at offset 0xC after optional lerp
+00978820	Getter_FloatAt2D0	low	Returns float at 0x2d0 after optional lerp
+00978850	Getter_InlineStringAt0xC	low	Returns inline string at +0xC after optional call
+00978960	Ctrl_InitOnceState	med	One-time init: table record fields, sets state flag
+00978aa0	Obj_SetDetachedRef	low	Sets flag and stores pointer field from argument
+00978ad0	Camera_SetModeFromType	med	Maps camera type to mode id, applies settings
+00978f70	Obj_InitWithBounds	low	Copies position and bounds vectors, calls FUN_004b4cc0
+00979000	Unk_ResetBlockDefaults	low	Resets block fields, default bounds and flags
+00979770	Obj_InitFromRefAndFlags	low	Sets defaults from reference, stores flag bytes
+009797b0	Map_ModeToCodeAndCall	med	Switch maps modes 1-4 to codes, then calls helper
+00979ac0	Wrap_CopyBoundsAndInit	low	Copies 12 dwords, stores bounds, calls init helper
+00979b30	Camera_SetEulerAndMode	med	Converts to Euler angles, maps type to mode, applies
+0097aee0	Anim_UpdateStateTimer	low	Timer state check transitions to idle state
+0097b4c0	Event_ForwardByType	med	Dispatches event by type field to object or slot
+0097b520	Anim_AdvanceFadeProgress	low	Advances float progress by state value, clamps at 1
+0097c5c0	Obj_InitWithPairRefsKind1	low	Zeroes fields, stores two refs, calls transform init
+0097c760	Obj_InitWithPairRefsKind2	low	Zeroes fields, stores refs with kind 2, transform init
+0097c830	Obj_InitWithPairRefsKind3	low	Zeroes fields, stores refs with kind 2, transform init
+0097cb00	Struct_CopyByteFields	low	Copies struct fields including single byte fields
+0097dd10	Handle_ResolveObject2	med	Table lookup by handle, returns object pointer
+0097ddd0	Zero_TwoQwords	high	Zeroes two 64-bit values
+0097de10	Math_RoundPairToInt	low	Rounds float pairs to integers with half offset
+0097dfa0	Quant_PackNormalizedShorts	med	Clamps floats to [-1,1], packs as shorts times 32767
+00980be0	Obj_FlushStateDefaults	low	Zeroes state, copies defaults, calls copy helper
+00981c80	Obj_FreeTwoBuffers	med	Frees two owned buffers with fatal checks
+00982500	Wrap_SetBitForObject	low	Forwards to flag-set helper with fixed args
+00982540	Obj_InitAndSetupSlots	low	Calls setup, then sets dirty flags for slots
+00982c30	Obj_ComputeRange	low	Computes range from field values
+009837b0	Class_BuildDebugInfoRows	med	Builds debug rows from float conversions, bucket lookup
+009851d0	Ai_CacheLookupOrError	med	Cache lookup via vtable; records param error on failure
+009856d0	Obj_WaitOrdinalSetFlag	med	Sets flag, loops ordinal 73 until nonzero
+009857b0	Unk_CheckOrdinalStatus	med	Checks status from ordinal calls 12 and 27
+00985830	Ordinal_CallExports9_24_111	med	Calls Ordinal exports 9, 24 and 111
+009858c0	Net_SendOrdinalPacket	med	Builds packet via ordinal calls, checks result
+00986000	Wrap_ReleaseBySize	low	Forwards to release helper conditionally by size
+00987800	Class_AcquireWithTimeout	med	Critical section timed wait loop; log path lookup
+00987d80	Process_FindByNameSignature	med	Scans process snapshot, memcmp name signature
+00988450	Getter_FlagByte7D	low	Returns byte flag at offset 0x7D
+00988460	Getter_FlagByte7E	low	Returns byte flag at offset 0x7E
+00988748	Thunk_DelayLoadHelper	high	Delay-load helper thunk, indirect call
+00989771	Unwind_ArrayCleanup	high	Exception-path array unwind helper (__ArrayUnwind)
+0098b4b0	Msg_BuildTagAndSend	low	Builds three-value message, sends via helper
+0098b5d0	Msg_SendTaggedValue	low	Builds tagged 0x10 record and sends it
+0098b9a0	Wrap_QueueRemoveById	med	Forwards to 00997b90; queue removal by id
+0098be50	Audio_EnsureInitState	med	Checks state, allocates pools, starts thread
+0098c110	Wait_PollUntilNonZero	med	Sleep(0) polling loop until lookup returns nonzero
+0098c740	Obj_InitDefaults0x4C	low	Sets vtable, zeroes fields
+0098cba0	Hash_LookupLockedRef	med	Locked hash bucket lookup, increments count
+0098cef0	Init_CreateSubsystemChain	med	Initializes subsystems in sequence, stores handles
+0098df90	Thunk_CopyStringToPacket	med	Forwards to string-to-packet copy helper
+0098e630	Pool_FlushEntriesWithCallbacks	med	Locks two sections, copies entries, invokes callbacks
+0098eb80	Msg_PostEventSeven	med	Allocates seven-arg message, queues, signals event
+0098faf0	Lock_WriteWordAndCall	med	Locks, calls helper, appends chunk, unlocks
+0098fb60	Locked_UpdateBridge	med	Locked update calling registry unregister
+0098fcc0	Query_GetSubobjectIdOrNeg1	low	Returns id from subobject or -1
+0098ffe0	Obj_ResetCountersAndRetry	low	Zeroes counters, calls helper, retries once
+009900c0	Audio_PostEventWithParams	med	Builds nine-dword parameter block, posts event
+00990310	Obj_InitWithRefParam	low	Sets vtables, stores parameter, bumps refcount
+00990340	Wrap_ReleaseVtableAndFree	low	Forwards to 0098fc70 release
+009908a0	Thread_SubmitRequest	med	Builds nine-dword request, inserts to free list
+00990940	Audio_UpdateAndPostEvent	med	Adds timer delta, posts event via AK helpers
+00990d00	Queue_RemoveMatchingNodes	low	Walks list removing nodes matching owner
+00991060	Set_ContainsAndNotify	med	Searches nested sets by value, notifies on hit
+00991130	Set_ContainsEntry	med	Checks whether entry belongs to other container
+00991420	Wrap_ShutdownSevenSubsystems	med	Calls seven subsystem shutdown routines in sequence
+00991970	Lists_FilterMoveNodes	low	Walks two lists, flags or moves filtered nodes
+00991db0	Obj_FilterAndMoveListEntries	low	Walks two lists, filters and moves entries
+00991ed0	Audio_SetupObjectAndRemove	med	Sets up object via event dispatch and unregister
+00992080	Audio_ForEachMatching5011	low	Iterates entries matching params, calls helper
+00992180	ObjList_ForEachMatchingType	med	Loops list, calls helper for type 0x5011
+009921e0	Audio_FindMatchingEntries	low	Iterates entries, checks match with predicate
+00992720	Class_AddToField10	low	Adds parameter to field at offset 0x10
+009928b0	Unk_ReturnIntLeaf_009928B0	low	Returns int, no callees
+009929c0	Deque_PushFront	med	Grows and shifts 8-byte ring entries
+00992c90	Obj_ResetCursorFields	low	Resets cursor fields
+00992df0	Class_SetTwoFields18	low	Stores two params, returns one
+00992f10	Class_ResetHandleField	med	Releases handle via vtable, zeroes fields
+00993730	Wrap_StrHashLookup	med	Forwards to 009934f0; string hash lookup
+00994010	Wrap_Call_009C9230	low	Thin wrapper around one helper
+00994080	Class_GetFlagGatedValue	med	Returns curve value only when flag byte set
+00994360	Wrap_ForwardFiveArgsReorder	low	Forwards five args reordered to helper
+009945a0	Class_RegisterResourceEntry	med	Creates entry, registers via table helpers
+00994780	Factory_RegisterAndInit	med	Creates, registers, initializes object via pool
+00994d30	Obj_ClearFlagByKey	med	Locked lookup by key, clears flag
+00994de0	Events_DispatchToListenerList	med	Walks listeners, invokes callback, sends event
+00994f70	Obj_SetPointerReplace	low	Sets pointer, releasing previous if set
+00995280	Unk_GetCombinedState	low	Combines two helper results
+009953f0	Table_ProcessKeyedEntry	med	Locked keyed entry lookup then helper call
+00995670	Wrap_AllocCapacity64	med	Forwards allocation of size 0x40
+00995690	Session_UpdateMemberStatus	med	Updates session member under critical section
+00995910	Pool_FindOrAllocateNode	med	Finds node by key or allocates from free list
+00995b30	Events_DispatchToListenerEntry	med	Looks up listener entry, invokes callback, sends
+00995e90	Table_LookupEntryWithIndex	low	Indexed table lookup with -1 sentinel
+00996240	Stream_ReadNestedRecords	med	Reads record groups from stream via helpers
+00996400	Audio_ReadPackedStreamData	med	Reads stream blocks with memory manager allocs
+00997040	Table_LockedScanStrHash	low	Locked list scan with string hash helper
+009973f0	Wrap_Vec_GrowQword	low	Forwards to qword vector grow helper
+009977c0	Wrap_IntArrayGrow	low	Forwards to int array grow helper
+009979d0	Wrap_Call_00996D10	low	Thin wrapper; calls 8-byte vector grow
+00998210	Resource_LoadByIdCheck	med	Looks up resource by id, loads or queues it
+00998350	Locked_CallsCritSec	low	Critical section wraps several helpers
+00998510	Resolve_ObjectById	med	Looks up id in tables under lock, returns status
+009988c0	Network_HandleMessageType4	med	Resolves object, calls handler for message type 4
+00998ba0	Unk_Leaf_00998ba0	low	Small leaf, no callees or strings
+00999680	Audio_SubmitEventWithDedupe	med	Looks up event id, dispatches or posts it
+00999a30	CriticalSection_CallWrapped	low	Locks, sets wide string, unlocks
+00999b30	Pool_DestroyAndFree	med	Frees pool memory via AK memory manager
+00999bb0	Audio_ProcessQueueEntry	med	Critical-section queue processing, pool release, bank unload
+00999e10	Obj_InitAllocatorPool	low	Initializes pool fields via allocator calls
+0099a2f0	Sound_FreeBufferAndReset	low	Frees owned buffer and resets pointers
+0099a5c0	Wrap_LockedCall_0099A2A0	low	Locks, calls helper, returns one
+0099a660	Score_ComputeWithCandidates	med	Computes bounded score from candidate list, vec3 distance
+0099a820	Audio_LockedRemoveMatching	med	Locked sound entry value lookup and removal
+0099a890	Audio_PlayEventLocked	med	Guarded call with event value lookup
+0099a8e0	Wrap_ForwardLocked_0099A8E0	low	Locks, forwards parameters, unlocks
+0099a9a0	Class_LockedForward	med	Locks, field lookup for id, removes matching entry
+0099a9e0	Net_UpdateEntry	med	Locks, forwards entry fields to helper
+0099b270	Audio_DispatchByTypeId	med	Iterates entries, dispatching by op codes 3, 4, 5
+0099b580	AK_TryGrowPool	med	Allocates pool chunk when under limit
+0099b620	AK_MemoryAllocate	high	Allocates via AK memory manager
+0099b920	Wrap_CallWithTypeThree	low	Calls helper with constant type 3
+0099b940	Registry_ForEachMatchingDispatch	med	Locks registry, dispatches to matching entries
+0099bd70	Pool_AllocRecord4Dwords	med	Allocates record, stores four dwords
+0099bf60	Query_CheckContainsKey	low	Returns one or two from lookup result
+0099cf20	Wrap_AudioReset	low	Forwards to 0099c6a0 reset
+0099d6c0	Map_FindNestedValue	low	Two-level map lookup returns value
+0099d720	Table_RemoveNestedEntry	med	Finds nested entry by two keys, releases it
+0099d820	Wrap_NestedRemove	low	Forwards to nested entry remove
+0099dd10	PairList_FindAndDispatch	med	Searches pair list, dispatches on match
+0099ddb0	Table_CheckPairRelation	low	Finds table pair, checks two helper results
+0099dea0	Obj_BuildAndDispatchRecord	med	Builds record with float constants, dispatches listeners
+0099e470	Result_MapCodeFromCall	low	Null check, helper call, maps to result codes
+0099e630	MemoryMgr_FreeAndCall	med	MemoryMgr Free then one helper
+0099e980	Wrap_IfBothNonZeroCall	low	Calls helper if both params nonzero
+0099e9c0	Stream_ReadBlockHeader	med	Copies block header fields, runs flag helpers
+0099ea70	Audio_StopOnPredicate	low	Returns code 0x26 or 1
+0099eaa0	Sound_HandleTypeTwoCommand	low	Forwards type-2 command to subsystem
+0099ed70	Obj_InitVtableZero	low	Sets vtable, zeroes four fields
+0099ee30	ObjList_ForEachTypeOne	med	Loops list, calls helper for type one
+0099ef60	Pool_TakeNextSlot	med	Returns next slot from array, grows when empty
+0099f0e0	Obj_DecRefAndFinish	low	Decrements byte counter at 0x30, finishes at zero
+0099f140	Wrap_Call_0099EC30	low	Thin wrapper around one helper
+0099f280	Wrap_99F140	low	Forwards to 0099f140
+0099f3b0	Obj_IncrementByte3A	low	Increments byte counter at offset 0x3A
+0099f3c0	Obj_IsStateType5	low	Returns true when state field equals 5
+0099f3e0	Obj_SetStateCode6	low	Stores state value 6
+0099f410	Class_PromoteStateThreeToFour	low	Changes state value 3 to 4
+0099f9d0	Timer_DecrementAndExpire	low	Decrements counter, sets state 6 at zero
+0099fa00	Param_SetValueTyped	med	Sets field by size code, type switch on flags
+0099feb0	Pool_AllocIndex	med	Pops index from pool or grows
+009a01f0	Pool_AcquireEntry	med	Acquires entry, evicting highest-weight item
+009a0340	Counter_FindAndIncrement	low	Finds value in array, adjusts byte counters
+009a03b0	Class_ApplyToTwoSlots	low	Calls two helpers with offsets 8 and 0x14
+009a0990	Mem_AkMallocFreeCombo	med	AK Malloc and Free combined helper
+009a0ad0	Obj_InitWithOptionalSetup	low	Sets fields, calls setup when flag nonzero
+009a0b40	Unk_ConditionalDestroy_009A0B40	low	Checks helper result, then destroy helper
+009a0cc0	Event_BuildRecord	low	Counts entries, builds event payload
+009a1160	Unk_AudioBuild_009A1160	low	Builds audio structure with flags
+009a18e0	Audio_CheckAndApply	low	Checks lookup result, calls apply helper
+009a1cb0	Audio_CheckWithStruct	low	Validates handle, compares struct fields
+009a1e10	Map_FindKeyOrDefault	low	Searches list by key, falls back to helper
+009a1e80	MemoryMgr_FreeThenDrainFree8	med	MemoryMgr Free then drains 8-byte free list
+009a1ef0	Audio_ResetVoiceSlot	med	Cleanup helpers then resets slot to -1
+009a24f0	Pool_FindNextNonEmpty	low	Scans bucket array for first nonempty entry
+009a3270	Handle_ResetIfValid	med	Releases valid handle, sets -1
+009a3290	Unk_GetElement	low	Returns pointer into table by index
+009a33d0	Obj_ResetIndexIfSet	low	Cleanup helper then sets index to -1
+009a3890	Wrap_IntArrayGrow_9A3070	low	Forwards to 009a3070 grow helper
+009a39c0	Unk_LockedRegister	med	Locked call to command queue and pair hash
+009a3a60	Sound_FadeUpdate	med	Updates fade under critical section with curve eval
+009a3b70	Table_GetValueWithFlag	low	Looks up value with fallback, sets flag output
+009a4610	Wrap_CallWithByte	low	Forwards byte argument to 009a4170
+009a4630	Sound_CallPlayer	low	Calls sound player helper
+009a4730	Track_SumSegmentMetric	med	Sums segment metric over matching entries
+009a4840	Lookup_GetFloatForPair	med	Locked pair lookup, returns float value
+009a4a10	Audio_ProcessAndFree	med	Critical section, bucket free, bitmap scan, free
+009a4e00	Unk_ClearFieldsF	low	Field clearing, no callees
+009a4e30	Unk_LockedCompute	med	Locked compute with curve eval and param update
+009a5a20	Audio_PlayEvent	med	Critical section, listener apply, pair lookup, many helpers
+009a5bb0	Audio_LockedQuery	med	Critical section around query and init helpers, pool destroy
+009a63d0	Unk_FloatHelper_009A63D0	low	Float helper call wrapper
+009a6810	Thunk_Forward_009C14E0	low	Single tail call to 009c14e0
+009a6820	Math_ClampNaN	med	NaN check then helper call
+009a68f0	Wrap_CallCleanup_009A68F0	low	Forwards to cleanup helper
+009a6900	Wrap_Unk_009C14E0	low	Single call wrapper
+009a6f10	Wrap_CtorZeroAudioObject	low	Forwards to 009a6aa0 constructor helper
+009a7230	Stub_NoOp_009A7230	high	Empty body, returns
+009a7320	Event_SetAndRecord	med	Sets event, records value, signals
+009a74f0	Sound_ProcessStreamBlocks	med	Stream block read and decode loop
+009a78e0	Class_EmitStatSample	med	Builds sample, signals event; sqrt and abs
+009a7e30	Obj_CreateWithVtable	med	Allocates 0x1c object, sets vtable, init unique id
+009a8110	Sync_CallLocked	med	Locked registry removal by id
+009a82d0	Id_ResolveStatusCode	low	Maps id to status code via two helpers
+009a84b0	Sound_ShutdownDispatch	low	Calls shutdown, optional cleanup by flag
+009a8770	Wrap_CallRemoveValue	low	Thin wrapper around list remove helper
+009a87f0	Pair_AssignFromPtr	low	Assigns two fields from pointer
+009a8830	Get_FlagAndValue	low	Returns field, writes low bit flag out
+009a8850	Getter_GetFlagAndValue	low	Writes flag bit, returns dword at 0x38
+009a88e0	Obj_SetField0x98	low	Stores parameter at offset 0x98
+009a8900	Obj_SetFlagA1	low	Stores byte flag at 0xA1
+009a8920	Obj_SetRangeAndClearFlag	low	Stores two fields, clears flag byte
+009a8940	Obj_SetField9C	low	Stores value at offset 0x9c
+009a8970	Obj_SetFlag0x98	low	Sets dword at 0x98 to one
+009a8980	Handle_ReleaseIfFlagged	low	Releases handle when flag bit set
+009a8a40	Unk_DispatchFour_009A8A40	low	Dispatches to four helpers
+009a8b60	Stream_RewindCursor	low	Steps cursor back by 0x14
+009a8c20	Class_CtorWithRefcount	med	Base ctor, sets vtable, increments refcount
+009a8d50	Obj_CreateAndInitAux	med	Allocates 0xac object, initializes, post-init helper
+009a8db0	Obj_ReleaseOptionalSub	low	Calls release when subobject present, then clears
+009a8dd0	Ctx_ProcessPendingCallbacks	med	Iterates pending entries, dispatches callbacks
+009a9500	Obj_DestructorDelete	med	Sets vtable, base teardown, optional delete
+009a9790	Obj_CtorBaseWithFields	low	Sets vtable, zeroes fields
+009a9800	Counter_GetTotalWithRandom	med	Sums counters plus random offset
+009a99e0	Factory_Create0x14	med	Allocates 0x14 object, sets vtable and fields
+009a9a40	Pool_FreeWrapper	med	Frees via helper and memory manager
+009a9b50	Unk_SetFieldsB	low	Stores arguments, no callees
+009a9e70	Unk_Empty_009A9E70	low	Small body, no callees
+009aa080	Obj_ResetAndFreeBuffer	med	Frees owned buffer by flag, resets vtable
+009aa1e0	Audio_TryEachHandler	med	Iterates handlers until one returns nonzero
+009aa2a0	Wrap_GrowPairsAlloc	low	Forwards to 009a9de0
+009aa560	Obj_CallVtbl1cWithRecord	low	Builds record, calls vtable slot 0x1C
+009aa5a0	Obj_SendInitMessage	low	Builds message, calls vtable slot 0x1c
+009aa5e0	Msg_SendHeaderRecord	low	Builds header, sends via vtable
+009aa620	Class_SendEventRecord	low	Builds event record, vtable slot 0x30
+009aa660	Obj_InvokeVirtual30	low	Argument block, virtual call slot 0x30
+009aa6a0	Msg_SendTwoArgs	low	Builds two-arg message, virtual dispatch
+009aa6e0	Msg_PostTypedRecord	low	Builds record, calls vfunc 0x30
+009aa860	Lock_CallLockedWithArg	med	Locked registry removal by id with arg
+009aa900	Audio_ReleaseAndFree	med	Locked registry removal then AK free
+009aaa30	Obj_ClearSubsystemHandle	med	Releases subsystem handle if set, zeroes it
+009aab70	Obj_ClearCounterAndFlag	low	Zeroes counter and flag byte
+009aabf0	Getter_FloatField10	low	Returns float at offset 0x10
+009aac50	Accessor_GetSignedNibble	low	Returns sign-extended low 4 bits of field
+009aadb0	Obj_GetFieldBits0x20	low	Extracts bit field from offset 0x20
+009aae60	Obj_GetFieldNibble20	low	Returns signed 4-bit field from +0x20
+009aaeb0	Class_DeletingDtorG	med	Resets vtable, base cleanup, conditional free
+009aaee0	Unk_CopyBytesStruct	low	Copies struct fields
+009ab210	Wrap_ForwardToQueue	low	Forwards four args to queue helper
+009ab240	Wrap_ForwardFiveArgs	low	Forwards five args to audio source reset
+009ab300	Unk_Calls_9C7590	low	Calls several helpers, purpose unclear
+009ab370	Obj_SendNineDwordParams	med	Copies nine dwords, calls event send helper
+009ab6a0	Msg_ParseCommand	med	Decodes packet fields, dispatches by type
+009ab930	Getter_GetLow4Bits0xE4	low	Returns sign-extended low nibble at 0xE4
+009abeb0	Counter_TickAndCheck	low	Updates timer counters, returns state value
+009abfa0	Obj_UpdatePlayState	low	Updates play state and index by lookup
+009ac040	Class_ComputeStepIndex	med	Computes short index from state and list count
+009ac2a0	Class_InitStateVtable	med	Creates helper object by state, calls virtual 4
+009ac350	Stat_ComputeWithRand	low	Adds offsets plus random jitter, clamps negative
+009ac720	Obj_ConstructBaseB	low	Sets vtables, default field values
+009ac7d0	Unk_Leaf_009AC7D0	low	Small leaf, no callees or strings
+009ac8f0	Unk_ForwardReturn	low	Forwards call result
+009ac940	Notify_DispatchToSubscribers	med	Calls subscriber callbacks when filter matches
+009aca40	ForEach_CallChildren	med	Loops children calling vslot 0x3c when enabled
+009acaa0	Class_NotifyActiveItems	med	Iterates items calling vtable 0x40 when active
+009acb30	Array8_BroadcastCallback	med	Invokes virtual callback on active entries
+009acc80	Queue_DrainVirtual	med	Loops queue calling vslot 0x5c
+009accc0	Unk_DispatchFour_009ACCC0	low	Calls four helpers in sequence
+009acd10	Pool_PickRandomActiveEntry	med	Random active entry pick via rand and bitmask
+009ad090	Stream_ReadTypedObject	med	Virtual reads and object type dispatch
+009ad490	AkSound_GetOrCreatePlayer	med	Looks up or creates player object for sound
+009ad9f0	Unk_Dispatch_009AD9F0	low	Dispatches to several helpers
+009ada70	Audio_UpdateVoiceEntry	med	Voice and event state update, body cut
+009add60	Wrap_Dispatch_009AD9F0	low	Forwards to 009ad9f0
+009adee0	Stream_SetModeAndCreate	med	Switches mode flags, creates matching backend object
+009adfd0	Stream_ParseHeaderChunk	med	Parses chunk fields from bit stream
+009ae420	Sound_ResetVtablesAndCleanup	low	Resets vtables then cleanup chain
+009ae440	Obj_DestructWithBase	med	Sets vtables, base cleanup, optional free
+009ae560	Class_CopyParamsAndDispatch	low	Copies nine dwords, calls dispatcher
+009ae6a0	RefCount_Inc_Wrap	high	Forwards to interlocked increment
+009af050	AkEvent_DispatchCopy	med	Copies nine dwords, dispatches event
+009af380	Wrap_9AF380_ReleaseFwd	low	Forwards to 009a9b10 release
+009af3a0	Pool_PopFreeSlot	low	Returns next slot from free storage
+009af580	Obj_InitDefaultsCtor	low	Sets vtable pointers and default fields
+009afb50	Wrap_CallVf148	low	Forwards arguments to virtual 0x148
+009afd40	Dispatch_VirtualByType	med	Virtual slots on looked-up object by type
+009afea0	Unk_LookupFlagBits	low	Returns 0x1F or helper result
+009affd0	Audio_FindOrAddTriple	med	Map find or insert with five values
+009b0110	RefCount_IncThenCall	med	Interlocked increment, calls helpers
+009b01f0	Wrap_Call_009AFA70	low	Thin wrapper around one helper
+009b0310	Init_ChainSubsystemsAudio	med	Calls chained audio subsystem init steps in order
+009b0390	Obj_CreateAndInit140	med	Allocates 0x140 object, initializes, cleans on failure
+009b0510	Scene_ApplyStateChange	med	Applies state change across linked entries
+009b0a70	Refs_AcquireById	med	Finds entry by id, increments refcount
+009b0b00	Pool_FindOrAllocByKey	med	Finds entry by key or allocates from free list
+009b0cf0	Obj_SetTargetOrFreeList	med	Sets target or releases list entries
+009b1200	Class_DeserializeState	med	Reads packed fields, calls vtable 0x58, truncated

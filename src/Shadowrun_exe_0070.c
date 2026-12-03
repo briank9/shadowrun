@@ -755,7 +755,7 @@ void Unwind_00e42020(void)
 void Unwind_00e4202e(void)
 
 {
-  FUN_006390b0();
+  Obj_ResetFieldsC();
   return;
 }
 
@@ -777,7 +777,7 @@ void Unwind_00e42060(void)
 void Unwind_00e4206e(void)
 
 {
-  FUN_006390b0();
+  Obj_ResetFieldsC();
   return;
 }
 
@@ -1145,7 +1145,7 @@ void Unwind_00e423c4(void)
 void Unwind_00e423f0(void)
 
 {
-  FUN_0065eb00();
+  Notify_SendCode13IfSet();
   return;
 }
 
@@ -1422,7 +1422,7 @@ void Unwind_00e42710(void)
 {
   int unaff_EBP;
   
-  FUN_00640470(*(undefined4 *)(unaff_EBP + -0x10));
+  Wrap_VCall10_Code20(*(undefined4 *)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2060,7 +2060,7 @@ void Unwind_00e43120(void)
 void Unwind_00e43150(void)
 
 {
-  FUN_0065eb00();
+  Notify_SendCode13IfSet();
   return;
 }
 
@@ -2099,7 +2099,7 @@ void Unwind_00e43196(void)
 {
   int unaff_EBP;
   
-  FUN_0063dff0(*(undefined4 *)(unaff_EBP + -0x10));
+  Wrap_VCall10_Code17_5(*(undefined4 *)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2125,7 +2125,7 @@ void Unwind_00e431ac(void)
 {
   int unaff_EBP;
   
-  FUN_0063e040(*(undefined4 *)(unaff_EBP + -0x10));
+  Netlib_SendOpcode17(*(undefined4 *)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2138,7 +2138,7 @@ void Unwind_00e431b7(void)
 {
   int unaff_EBP;
   
-  FUN_0063e0e0(*(undefined4 *)(unaff_EBP + -0x10));
+  Mem_FreeTag17_B(*(undefined4 *)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2151,7 +2151,7 @@ void Unwind_00e431c2(void)
 {
   int unaff_EBP;
   
-  FUN_0063e270(*(undefined4 *)(unaff_EBP + -0x10));
+  Wrap_VCall10_Code17_7(*(undefined4 *)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2164,7 +2164,7 @@ void Unwind_00e431cd(void)
 {
   int unaff_EBP;
   
-  FUN_0063e2c0(*(undefined4 *)(unaff_EBP + -0x10));
+  Wrap_NotifyEvent17(*(undefined4 *)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2190,7 +2190,7 @@ void Unwind_00e431e3(void)
 {
   int unaff_EBP;
   
-  FUN_0063e660(*(undefined4 *)(unaff_EBP + -0x10));
+  Mem_ReleaseTag39(*(undefined4 *)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2203,7 +2203,7 @@ void Unwind_00e431ee(void)
 {
   int unaff_EBP;
   
-  FUN_0063e7a0(*(undefined4 *)(unaff_EBP + -0x10));
+  Class_FreeBlock39(*(undefined4 *)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2216,7 +2216,7 @@ void Unwind_00e431f9(void)
 {
   int unaff_EBP;
   
-  FUN_0063e710(*(undefined4 *)(unaff_EBP + -0x10));
+  Wrap_Dispatch0x39(*(undefined4 *)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2229,7 +2229,7 @@ void Unwind_00e43204(void)
 {
   int unaff_EBP;
   
-  FUN_0063e800(*(undefined4 *)(unaff_EBP + -0x10));
+  Net_SendMsgType0x39(*(undefined4 *)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2255,7 +2255,7 @@ void Unwind_00e4321a(void)
 {
   int unaff_EBP;
   
-  FUN_0063dcd0(*(undefined4 *)(unaff_EBP + -0x10));
+  Wrap_VCall10_Code17(*(undefined4 *)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2268,7 +2268,7 @@ void Unwind_00e43225(void)
 {
   int unaff_EBP;
   
-  FUN_0063dd20(*(undefined4 *)(unaff_EBP + -0x10));
+  Wrap_VCall10_Code17_2(*(undefined4 *)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2281,7 +2281,7 @@ void Unwind_00e43230(void)
 {
   int unaff_EBP;
   
-  FUN_0063dd70(*(undefined4 *)(unaff_EBP + -0x10));
+  Wrap_VCall10_Code17_3(*(undefined4 *)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2294,7 +2294,7 @@ void Unwind_00e4323b(void)
 {
   int unaff_EBP;
   
-  FUN_0063ddc0(*(undefined4 *)(unaff_EBP + -0x10));
+  Wrap_VCall10_Code17_4(*(undefined4 *)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2307,7 +2307,7 @@ void Unwind_00e43246(void)
 {
   int unaff_EBP;
   
-  FUN_0063e310(*(undefined4 *)(unaff_EBP + -0x10));
+  Messenger_SendType0x17(*(undefined4 *)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2320,7 +2320,7 @@ void Unwind_00e43251(void)
 {
   int unaff_EBP;
   
-  FUN_0063e360(*(undefined4 *)(unaff_EBP + -0x10));
+  Wrap_NotifyType17_B(*(undefined4 *)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2333,7 +2333,7 @@ void Unwind_00e4325c(void)
 {
   int unaff_EBP;
   
-  FUN_0063e3f0(*(undefined4 *)(unaff_EBP + -0x10));
+  Wrap_SendTypedMessage(*(undefined4 *)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2359,7 +2359,7 @@ void Unwind_00e43272(void)
 {
   int unaff_EBP;
   
-  FUN_0063e490(*(undefined4 *)(unaff_EBP + -0x10));
+  Wrap_FreeWithCode17(*(undefined4 *)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2372,7 +2372,7 @@ void Unwind_00e4327d(void)
 {
   int unaff_EBP;
   
-  FUN_0063e4e0(*(undefined4 *)(unaff_EBP + -0x10));
+  Wrap_NotifyType17_C(*(undefined4 *)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2385,7 +2385,7 @@ void Unwind_00e43288(void)
 {
   int unaff_EBP;
   
-  FUN_0063e530(*(undefined4 *)(unaff_EBP + -0x10));
+  Wrap_NotifyCode17(*(undefined4 *)(unaff_EBP + -0x10));
   return;
 }
 
@@ -2396,7 +2396,7 @@ void Unwind_00e43288(void)
 void Unwind_00e432b0(void)
 
 {
-  FUN_0065eb00();
+  Notify_SendCode13IfSet();
   return;
 }
 
@@ -2827,7 +2827,7 @@ void Unwind_00e4365e(void)
 void Unwind_00e43690(void)
 
 {
-  FUN_0063cab0();
+  Thunk_Call0065eb00();
   return;
 }
 
@@ -3850,7 +3850,7 @@ void Unwind_00e43f92(void)
 void Unwind_00e43fa2(void)
 
 {
-  FUN_0063c990();
+  Wrap_Call0065eb00();
   return;
 }
 
@@ -4543,7 +4543,7 @@ void Unwind_00e447e0(void)
 void Unwind_00e44810(void)
 
 {
-  FUN_00657f80();
+  List_DestroyAndClear();
   return;
 }
 
@@ -4554,7 +4554,7 @@ void Unwind_00e44810(void)
 void Unwind_00e44840(void)
 
 {
-  FUN_00657f80();
+  List_DestroyAndClear();
   return;
 }
 
@@ -4686,7 +4686,7 @@ void Unwind_00e449b0(void)
 void Unwind_00e449e0(void)
 
 {
-  FUN_00658880();
+  Wrap_VCall10_Code35();
   return;
 }
 
@@ -4930,7 +4930,7 @@ void Unwind_00e44c50(void)
 void Unwind_00e44c80(void)
 
 {
-  FUN_0065eb00();
+  Notify_SendCode13IfSet();
   return;
 }
 
@@ -4952,7 +4952,7 @@ void Unwind_00e44c8e(void)
 void Unwind_00e44cc0(void)
 
 {
-  FUN_0065eb00();
+  Notify_SendCode13IfSet();
   return;
 }
 
@@ -5218,7 +5218,7 @@ void Unwind_00e44fc0(void)
 {
   int unaff_EBP;
   
-  FUN_0065f600(*(undefined4 *)(unaff_EBP + -0x10));
+  Wrap_VCall10_Code5(*(undefined4 *)(unaff_EBP + -0x10));
   return;
 }
 
@@ -5242,7 +5242,7 @@ void Unwind_00e45000(void)
 {
   int unaff_EBP;
   
-  FUN_0065f600(*(undefined4 *)(unaff_EBP + -0x10));
+  Wrap_VCall10_Code5(*(undefined4 *)(unaff_EBP + -0x10));
   return;
 }
 

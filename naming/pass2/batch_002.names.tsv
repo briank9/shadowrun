@@ -1,0 +1,301 @@
+address	name	confidence	reason
+0043d750	Resource_ReadOutValueByHandle	low	Temp object init, handle invoke, returns out value
+0043d7d0	Slots_GetFirstOrFallback	low	Tries first helper, falls back to second on failure
+0043d870	Table_ReadSlotAtIndex	med	Indexed table read at stride 0x418, sets flag
+0043dd10	Obj_StoreParamInitHelpers	low	Stores field, mask 0xff, calls three helpers
+0043e1d0	Net_HandlePendingState	med	Netlib user state switch under exception guard
+0043e6a0	Obj_ResetThenInvokeHandle	low	Scratch reset helper then handle invoke
+0043e6d0	Query_ReadMaskedUintByHandle	low	Handle query, returns masked uint result
+0043ee70	Struct_ZeroAfterTagInit	low	Calls tag-14 init helper then memset
+0043ef50	Query_GetPairOrError	med	Fills two out values, error 0x7fcfffef when empty
+0043efb0	Query_SetHandleAndInvoke	low	Helper init then handle invoke, no result
+0043efe0	Query_ReadMaskedByCompare	low	Compare helper selects masked value
+0043f170	Owner_FlushPendingNotify	med	Notifies child at offset 0x58 when set
+00440500	Obj_ResetAndStoreParam	low	Reset helper, memset, stores parameter
+00440530	Obj_InitFourDwords	med	Stores four dword parameters after reset helper
+00440570	Obj_ResetThenInvokeHandleB	low	Scratch init then handle invoke, purpose unclear
+004405a0	Resource_ResolveAndInvoke	low	Resolve helper then dispatch on handle
+00440f90	Struct_ZeroAfterBaseInitD	low	Base reset then memset
+004410e0	Struct_ZeroInitSetFirst	med	Zero-fills struct then stores one value
+00441140	Struct_ZeroAfterBaseInitE	low	Base reset then memset
+00441190	Vec3_InitDefaultsNegOne	med	Zero-fills, stores three values and -1.0f
+00441220	Query_GetMaskedBoolByHandle	low	Handle query, returns masked boolean result
+00441260	Resource_SetValueAndInvoke	low	Stores param in temp then handle invoke
+004412a0	Query_GetPairOrErrorB	med	Fills two outputs, error code on failure
+00441300	Query_GetValueByHandle	low	Helper calls then returns local value
+00441330	Query_InitAndInvokeHandle	low	Query helper then release helper on handle
+00441360	Xui_ForwardValueToSetter	low	Gets helper value then forwards to setter
+00441380	Query_GetValueWithOutParam	med	Out-param helper call, optional out store, returns value
+004413c0	Resource_InvokeWithScratch	low	Scratch object then generic helper call
+004413f0	Lookup_GetValueByHandle	low	Lookup helper then returns resolved value
+00441420	Query_GetClampedIntZero	med	Helper result clamped to zero when negative
+00441460	Query_ReadClampedIntOne	med	Reads value and clamps negatives to zero
+004414a0	Query_GetValueOrMinusOne	med	Query helper returns -1 on failure
+004414e0	Struct_InitAndInvokeHandle	low	Initializes helper then invokes handle
+00441510	Resource_ConvertLookupResult	low	Init helper, lookup, then conversion call
+00441550	Query_ReadFloatByHandle	low	Queries handle, returns value from local
+004415d0	Probe_TryPrimaryThenSecondary	low	Tries primary init, falls back to second init
+00444630	Class_SortTwoRecordRanges	med	Two ranges sorted with 0x150-byte record size
+00444930	Obj_InitTag14StoreOwner	low	Zeroes fields, sets tag 0x14, stores owner
+004449d0	Class_ResetAndInvokeHandle	low	Reset helper then sibling handle call
+00444b20	Class_SetTwoLabelStrings	med	Two member helper calls with constant strings
+00445540	Obj_InitTag14StoreOwnerB	low	Zeroes fields and stores constant 0x14
+00445640	Vec3_GetFieldByHandle	low	Helpers fetch Vec3 value by handle
+00445680	Query_InvokeWithZeroedStruct	low	Zeroed four-field struct then handle invoke
+004456c0	Resource_InvokeAfterZeroSet	low	Helper call then conversion, sibling wrapper
+00447bb0	Obj_AllocInitFourFields	med	Allocates if null, sets four fields, pool acquire
+004489f0	Wrap_CopyRecord18Backward	low	Forwards to backward record copy helper
+00449a10	Wrap_CopyRecords6	low	Forwards three arguments to one helper
+00449fa0	Class_ReallocRefStorage	med	Allocates new storage, releases old, stores value
+0044e540	Obj_InitTag14StoreOwnerC	low	Same layout init as neighbour, owner pointer
+0044e5e0	Obj_InitAndInvokeHandle	low	Init helper then forwards param to handle call
+0044eb40	Obj_InitAndInvokeHandleB	low	Temp helper call then query, no clear use
+0044eb70	Query_ResetAndReadResult	low	Reads helper result via scratch helper call
+0044f520	Slots_UpdateChangedValues	med	Loops three slots, releases refs on value change
+0044f700	Header_InitSized0x14	med	Zeroes struct and writes header size 0x14
+0044f770	Obj_SetValueAndInvoke	low	Reset helper, then handle invoke
+0044fbc0	Obj_InitKindHeader14	med	Zero-inits object, sets kind 0x14 and param
+0044fc20	Obj_ZeroAndStoreValue	low	Zero-fills via memset then stores value
+0044fc70	Obj_ZeroAndStoreValueB	low	Reset helper, memset, stores parameter
+0044fca0	Query_GetFieldViaHandle	low	Helper call returns one field
+0044fcd0	Obj_ZeroAndInvokeHandle	low	Reads into temp then invokes handle, result unused
+0044fd00	Query_ReadValueCached	low	Helper fills local, then value read by id
+0044fd30	Obj_ZeroAndInvokeHandleB	low	Reads via scratch helper, no return
+004502f0	Obj_InitRecord20StoreValue	med	Init helper, zeroes memory, stores value
+00450320	Obj_InitRecord20Zeroed	med	Init helper then memset, no value stored
+00450370	Obj_InitRecord20StoreValueB	med	Base reset then memset and store param
+004503f0	Resource_InvokeWithScratchB	low	Two helper calls sharing a scratch buffer
+00450460	Resource_InvokeWithLocalBufC	low	Two helper calls on local buffer
+00450510	Struct_ClearInvokeDword	low	Scratch helper then forwards to handle call
+00450580	Probe_TryStagedInit	low	Tries three helpers in sequence
+00450d30	Class_InitTaggedRecordSetFirst	low	Memset-style init then stores one field
+00450d60	Class_InitTaggedRecordZeroed	low	Calls init helper then memset
+00450de0	Class_InitTaggedRecordZeroedB	low	Calls helper then memset
+00450e80	Class_InitVec4Zeroed	med	Zero-fills then stores four values
+00450ec0	Query_ReadPairWithOptionalOut	low	Same shape as Wrap_ReadSettingPair
+00450f00	Obj_ZeroAndInvokeHandleC	low	Init helper then store and handle invoke
+00450f30	Query_ReadIntClampedOne	med	Reads int via helper, clamps negatives to zero
+00450f70	Query_GetValueOrMinusOneB	med	Calls helper, returns value or -1 on failure
+00450fb0	Resource_InvokeAfterResetB	low	Helper call then handle wrapper, no return
+00450fe0	Resource_InvokeVec4Temp	low	Temp object init, value lookup, then call
+00451020	Query_ReadVec3ResultByHandle	low	Vec3 init then handle helper chain
+004510a0	Probe_TryPrimaryThenFallbackB	low	Chooses between two helper results
+004518c0	Obj_InitTag14StoreOwnerD	low	Same body as neighbouring tag-14 init
+00451900	Struct_ZeroAfterTag14Init	low	Calls init helper then memset
+00451980	Struct_ZeroAfterTag14InitB	low	Base reset then memset
+004519d0	Query_GetValueWithOptOutB	low	Calls helper, optional out store, returns field
+00451a10	Struct_InitDwordAndInvoke	low	Init helper then format call on handle
+00451a40	Query_ReadClampedIntOneB	med	Queries value, clamps negatives to zero
+00451a80	Query_ReadValueOrMinusOneC	med	Returns -1 when value read fails
+00451ac0	Reset_InitAndInvokeHandle	low	Temp object init then call on param value
+00451b30	Probe_TryStagedInitB	low	Chain of three helpers with early exits
+00451d70	Msg_InitHeaderZeroed	low	Header init helper then memset only
+00451d90	Msg_InitHeaderSetFirst	low	Header init, memset, stores one field
+00451dc0	Msg_InitHeaderSetFirstB	low	Same shape as sibling header init function
+00451e40	Query_ReadPairOutParam	med	Reads two values, writes one through pointer
+00451e80	Resource_InvokeAfterSetFirst	low	Scratch-buffer call pattern, purpose unclear
+00451f30	Obj_InitValueAndInvoke	low	Memset init then handle invoke, same as 004449d0
+00451fa0	Probe_TryFirstValidResult	low	Chains three calls, returns first valid result
+00452530	Obj_ResetAndInvokeHandleC	low	Init helper then XUI query, purpose unclear
+00453150	Obj_CopyRectAndFlags	med	Copies two rect-like payloads into object fields
+004531a0	Obj_CompareKeyFieldsDiffer	med	Compares 8-byte and 16-byte fields, returns mismatch
+00453360	Obj_InitTaggedHeader14	low	Initializes header with type tag 0x14
+004534b0	Obj_InitTaggedHeader14StoreValue	low	Tagged init, memset, stores one value
+00453600	Resource_SendValueByHandle	low	Builds value and forwards through message helpers
+00453640	Wrap_ResetAndInvokeHandle	low	Temp init helper then forwards parameter to call
+00453670	Wrap_ForwardHelperResult	low	Forwards helper result to another helper
+00453690	Query_ReadPairIntoOutPtr	low	Queries pair, writes second value to pointer
+004536d0	Obj_ResetStoreInvokeHandle	low	Calls helper pair with local scratch buffers
+00453700	Query_ReturnFieldAfterScratch	low	Scratch helper then returns converted field
+00453730	Query_GetClampedIntZeroB	med	Helper query, clamps result to zero minimum
+00453770	Query_ReadVec3ByHandleB	low	Temp object init, returns out-value
+004537b0	Resource_InvokeQuad5Temp	low	Formats value via helper then handle call
+004537f0	Resource_InvokeWithPtrFieldC	low	Unnamed helper calls with local context
+00453820	Query_InitPairAndInvoke	low	Initializes helper then queries control, discards result
+00453850	Query_ZeroPairAndInvoke	low	Calls helper then handle wrapper, discards result
+00453960	Pending_SetParamAndFlag	med	Stores parameter at +0x30 of global object, sets flag
+00454070	Obj_ReleaseSlotsByMode	med	Releases slots chosen by mode field
+00455100	Class_CopyStateFrom	med	Copies fields from source struct, sets flag
+004554a0	Obj_LoadCacheEntryForIndex	med	Stores cache lookup result when index below four
+004554e0	Obj_CopyFieldAndSucceed	low	Copies this-object field to output, returns success
+00455500	Str_ConstructFromTwoParams	low	Constructs std object from two params, returns first
+00456270	Class_ResetSlotsSentinel	med	Sets fields, frees slot array, resets sentinel 9999
+004563b0	Session_InitTimeouts	med	Sets state flags then two 1000/30000 timeouts
+004567c0	Slot_RestoreStateFromRecord	med	Copies slot state into global record, body cut
+00456d60	Thunk_TreeIteratorDecrement	high	Single forwarding call to tree iterator decrement
+00457330	Lookup_WStrOrDefault	med	Wide-key lookup with fallback to stored value
+00458fd0	Wrap_MergeWithPredicateFree	med	Merge helper call, fatal free path when flag set
+00459500	Table_RebuildSortedIndex	med	Rebuilds ordered index from ushort weights
+0045a050	Wrap_SortIntrosortRange	med	Calls introsort range helper, frees when flag set
+0045a140	Sort_InsertionByBlocks32	med	Loops 32-bit blocks through insertion sort helpers
+0045ab90	Netlib_RemapEntryIndices	med	Matches key pairs to build entry index remap table
+0045ae00	Layout_SetupItemPointers	med	Stride-0x148 item pointers; switch picks callback table
+0045afc0	Window_ProcessPendingUpdate	med	Flag-driven update under critical section, label refresh
+0045b510	Obj_InitHeaderSize14	low	Zeroes fields, stores size 0x14
+0045b5b0	Struct_ZeroAndSetFirstB	low	Reset, memset, then stores one value
+0045b670	Obj_ResetAndInvokeHandleD	low	Local buffer helper then handle invoke
+0045b6a0	Query_GetVec3NegOneByHandle	low	Helper calls with -1 init, returns out dword
+0045b6e0	Resource_ResetVec4AndInvoke	low	Vec4 reset helper then handle invoke
+0045b720	Struct_ZeroAndInvokeHandle	low	Two helper calls with local temp buffers
+0045b750	Obj_InitZeroedAndInvoke	low	Init helper then XUI query, purpose unclear
+0045c1c0	Entry_InitTag14	low	Zeroes fields and sets tag 0x14
+0045c350	Ui_RefreshBoundLabel	med	If handle set, updates text via XUI helper
+0045c670	Ctrl_InitWithFlags	med	Sets control flags then base init and attaches
+0045cbe0	Xui_RegisterObjectZeroName	med	Wrapper calls object registration with zero argument
+0045cbf0	Map_RemoveEntryViaVtbl	med	Virtual slot 8 result forwarded to map removal
+0045d0c0	Node_InitTag14	med	Initializes node fields and tag value 0x14
+0045d180	Node_InitTag14StorePair	low	Node init, memset, stores two values
+0045d230	Query_ReadPairFirstValue	low	Queries pair via helper, returns first value
+0045d270	Resource_ResetAndInvokeHandle	low	Reset helper then handle helper call
+0045d2e0	Query_Vec4NegOneThenInvoke	low	Scratch helper, convert, generic call, returns field
+0045d320	Node_InitTagAndInvokeHandle	low	Helper call then dispatch on handle
+0045d350	Query_InitPairZeroedAndInvoke	low	Helper with local buffer then handle call
+0045d380	Global_StoreThisSetOutFlag	med	Stores this-pointer in global, sets output flag
+0045d6b0	Vec_GetIndexedEntry	med	Bounds-checked indexed read from container
+0045da70	Pair_AssignRefcountedRange	med	Loops 8-byte elements calling assign helper
+0045dde0	Thunk_PairCopyRangeRefcounted	high	Forwards three arguments to range copy helper
+0045e3d0	Vec_GetIteratorIndexAndInsert	med	Computes index from vector base, inserts pair
+0045e880	Ctx_FlushEntry	low	Calls three helpers on stored context
+0045ecb0	Wrap_Array24CopyRangeConstruct	med	Wrapper forwarding to range construct with zero flags
+0045eeb0	Wrap_CopyConstructRange6	med	Forwards three args to range construct helper
+0045f660	Obj_InitHeaderTypedB	low	Writes header type 0x14 and one field
+0045f6d0	Obj_ResetAndStoreTyped	low	Reset helper, memset, stores parameter
+0045f7f0	Ui_SetValueByHandle	med	Builds value and sets it on resolved handle
+0045f830	Wrap_ForwardHeaderResult	low	Passes unnamed call result to another function
+0045f850	Query_InitFromDwordAndInvoke	low	Initializes helper then queries XUI object
+0045f900	Obj_ResetAndInvokeHandleE	low	Reset helper then handle release call
+0045f930	Resource_Init4FieldsAndInvoke	low	Four-field init helper then handle call
+0045f970	Obj_ResetAndInvokeHandleF	low	Helper pair reading into local buffers
+0045f9e0	Probe_TryThreeStepSequence	low	Three-step fallback sequence, purpose unclear
+0045fb70	Slots_ReleaseByIndex	med	Switch on index calls release helper on slot fields
+0046189e	Table_FindEntryIndex	med	Scans 0x28-stride table for matching value
+00462070	Thunk_RbTreeStepPrev	high	Single forwarding call to tree iterator step-prev
+00462160	Thunk_CopyBackwardStride40	high	Forwards to six-arg copy helper, repeats one arg
+004622d0	Err_DispatchCodeToMessage	med	Switch over error codes 0x1a-0x27 with allocator calls
+00463220	Tree_FindOwnerByValue	med	Tree walk searching array entries for parameter value
+00463840	Thunk_ArrayCopyRange	high	Forwards three arguments to array range copy
+00463870	Thunk_CopyArray40ByteElements	high	Forwards three arguments to 40-byte element copy
+00463c30	Class_AssignPtrCopyFrom	low	Copies pointer from parameter then calls setter helper
+004649b0	Vec_GetSlotIndexForPointer28	med	Computes element index from pointer, stride 0x28
+00464a20	Vec_IterToIndex4	med	Computes element index from iterator, stride 4
+00465650	Registry_RemoveMarkedEntries	med	Walks list marking and erasing matching entries
+00465c20	Text_ParseMarkupTokens	med	Builds token list from character codes and state
+004665b0	Wrap_HeapGetBlockSize	med	Forwards to heap block size query
+00469bd0	Str_FindNullTokenIndex	med	Loops refcounted strings until null entry found
+00469e40	Wrap_FindStringEntry	low	Forwards to string-entry lookup helper
+0046a2d0	Obj_CtorDtorReturnFirst	low	Calls ctor_dtor helper on params, returns first arg
+0046a300	Obj_CtorDtorReturnFirstB	low	Forwards to ctor_dtor helper, returns first arg
+0046bae0	Pool_SetBitmapFreeList	med	Critical section, bitmap-driven free list update
+0046d8a0	Stub_NoOp_46d8a0	high	Empty body, returns immediately
+0046d9d0	Key_GetUpper12Bits	high	Returns top 12 bits of stored value
+0046df80	Serialize_WriteSizeWord	med	Writes size word through stream vtable
+0046e710	List_SkipToFlaggedNode	med	Walks linked list to node with flag set
+0046ee30	Tree_RemoveNode	med	Relinks tree node sentinel pointers during removal
+0046eeb0	Thunk_TreeIncrementIterator	high	Single tail call to tree increment iterator
+0046ef50	Thunk_RbTreeIncrementIterator	high	Calls tree increment iterator only
+0046f0d0	Thunk_TreeIncrementIteratorB	high	Single call forward to increment helper
+0046f170	Thunk_RbTreeIncrementIteratorB	high	Tail-calls tree increment iterator, no other logic
+0046f3b0	Thunk_TreeIncrementIteratorC	high	Forwards to tree increment iterator
+0046f400	Map_FindKeyIndex	med	Index lookup with fallback to current index
+00470640	Tree_FindInsertPos	med	Search and insert position with length_error paths
+004708e0	Map_LookupAndCopyKey	med	Tree lookup then copies key from helper
+00471190	Util_RoundUpPacked5	med	Packs five values with bit rounding masks
+00471360	Obj_CallVirt1CArg4	med	Virtual slot 0x1c call with constant 4
+00471380	Obj_CallVirt1CArg4B	med	Virtual slot 0x1c call with constant 4
+00471520	Obj_CallVirt1CArg4C	med	Virtual slot 0x1c call with constant 4
+00471580	Obj_CallVirt1CArg4D	med	Virtual slot 0x1c call with fixed argument
+00471c30	Class_ResetStatusM14	med	Virtual call then sets status to -0x14
+00472e20	Str_FormatVarArgsFromRes	med	Assigns C string then formats with var args
+004730c0	Obj_SetFlagPairNotify	med	Sets two flag bits then calls notify helper
+00473380	Log_FlushIfActive	med	Calls flush when global flag nonzero
+004733b0	Global_CallVirt44	med	Calls vtable slot 0x44 of global object
+004736b0	Str_BuildFromWideKey	med	Builds string from wide resource lookup
+00474e00	Stub_NoOp_474e00	high	Empty void body
+004767a0	Thunk_RbTreeIncrementIter	high	Forwards call to one tree increment helper
+00476840	Thunk_TreeIterIncrement	high	Tiny wrapper around iterator increment
+00476b50	Obj_FreeBuffer0x08	high	Frees buffer at offset 8 when set
+00476e00	Stream_CheckBomMarker	high	Reads 2-byte marker, compares against 0xFEFF
+00476e50	Dump_WriteEntriesLoop	med	Loops count times calling entry write helper
+00477160	Obj_CtorDtorReturnFirstC	low	Calls constructor helper, returns first param
+004771c0	Thunk_RbTreeIncrementIterB	high	Forwards call to tree increment helper
+00477290	Thunk_TreeIterIncrementB	high	Single forwarding call to iterator increment
+00479ed0	Str_ComposeTagged	med	Builds composite string via concatenation helpers
+0047a370	Container_DestroyRefFields	med	Resets four container fields, destroys refs
+0047a980	Obj_InitStateAndStart	med	Zeroes state fields then starts operation
+0047ae80	Timer_GetTimestampIfFlagged	med	Checks flag bytes, serializes timestamp, wide length
+0047b390	Obj_CallVirt18Flag1	med	Vtable slot 0x18 call with constant 1
+0047b680	Task_RunWithTlsCounter	med	Job runner with TLS lookup and counters
+0047bce0	ResourceCache_GetOrLoad	med	Lock, refcount and TLS, then loads resource
+0047f130	Init_OnceWithStrings	med	Builds two refcounted strings and calls helpers
+0047f2f0	Global_ReleaseE50Object	high	Releases global object via vtable slot 0
+0047f320	Log_FlushIfEnabledE50	med	Calls flush routine when global flag set
+00480720	Global_ClearFlag5c	high	Zeroes one global flag
+00480840	Table_FindByHandle16	med	Walks list matching 16-bit handle index
+004811e0	Stub_ReturnZero_004811e0	high	Returns constant 0, no callees
+004827d0	Vec_CopyAssignIfFlag	med	Conditional copy-assign call on flag
+00482b30	Array16_InitRangeWrap	med	Single call forward to range init helper
+00482e90	Grid_ComputeCellIndex16	med	Calls helper then returns y*16 plus x
+00482fc0	Wrap_CopyRecords16	high	Forwards three arguments to record copy helper
+00483390	Vec_InitReserve16	med	Zeroes three fields, reserves capacity 0x19
+00484660	Buffer_AppendAligned16	med	Adjusts size by 16-byte aligned lengths
+004846b0	Node_SetFlagCopyParent	med	Sets flag 0x10000, copies parent field into node
+00484760	Msg_GetStringIfEnabled	med	Fetches string 0x69 when flags set, then calls helper
+00484810	Msg_CopyStringIfFlagged	med	Optional string copy based on flags
+00484ec0	Queue_AppendBytesAtOffset	med	Copies bytes into ring buffer at computed offset
+00484f50	Entries_DeriveKeysBudgeted	med	Loops 0x28 entries, budgeted derive sub-call
+00485210	Thunk_TreeIteratorNextB	high	Forwards to tree iterator next
+00485450	Str_LoadResource6bCached	med	Loads string resource 0x6b into cache
+00485610	Thunk_TreeIteratorIncrement	high	Thin wrapper around iterator increment
+00485620	Thunk_TreeIteratorNextC	high	Single forwarding call to iterator next
+00485720	Thunk_TreeIteratorIncrementB	high	Single call forward to iterator increment
+00485c30	Cache_ShutdownEntries	med	Iterates tree entries under critical section
+00486ee0	Obj_ReleaseInnerPtr	med	Releases nested pointer when outer pointer set
+00486f10	Obj_EraseRangeAndFree	med	Map erase helper then noreturn free of member
+004883d0	Rand_PickInRangeMask	med	Bit-mask range helper with random pick
+00488c10	Config_ProbeStringFlags	med	Checks three string lookups, sets output flag
+00489150	Obj_CallVirt0C	high	Virtual call at slot +0xc
+00489230	RefTable_ExchangeCas	med	Calls release helper then InterlockedCompareExchange
+00489250	RefTable_ReleaseThis	med	Releases first dword via table helper
+004894c0	Stub_NoOp_4894c0	high	Empty body, returns void
+00489610	Msg_WriteBytesIfEnabled	med	Conditional 0x68 allocation with byte stream writes
+00489b50	Queue_FlushPendingMessages	med	Loops entries, sends localized strings when flagged
+0048a670	Globals_ClearBlock0127	high	Zeroes nine globals in one block
+0048a6c0	Global_ClearFlag14	high	Zeroes one global flag
+0048a8f0	Block_DecodeSizeClass	med	Decodes block size from header bits
+0048bb00	Str_FileExistsIgnoreSuffix	med	Assigns string, checks file exists ignoring suffix
+0048d3b0	Slots_UpdateFourChannels	med	Four-slot delta update via resize and truncate helpers
+0048dec0	Table_FindIndexBinary	med	Searches table for index by key bits
+0048e500	Table_GetEntryValue	med	Looks up entry value in table
+0048e5b0	Class_ResetFlags	med	Zeroes three fields in object
+0048f100	Debug_SetByteFormatted	med	Forwards to format-and-break helper with byte
+0048f1b0	Class_RepeatSetByteCount	med	Loops helper call for count field times
+0048f530	Init_StaticRefCount	med	Static ref counter init, calls five helpers
+0048f800	Obj_ResetCachedHandle	med	Vtable release call then clears fields
+0048f830	Class_SetStateMinus14	med	Sets state to -0x14, calls virtual on first set
+0048fa40	Obj_CallVirt1CArg8	med	Virtual slot 0x1c call with constant 8
+0048fb60	Setter_CopyField44	med	Copies field at offset 0x44 from other object
+0048ff10	BitStream_ReadRangeValue	med	Reads bits then maps into range via helper
+0048ff60	BitWriter_ScaleAndPut	med	Scales value to range then writes bits
+0048fff0	BitWriter_NormalizeAndPut	med	Normalizes value to bits then writes four bits
+00490350	Obj_ReleaseVirtualPtr	med	Virtual call then frees pointer when nonzero
+00490fa0	Obj_StoreResultZeroNext	low	Stores helper result, zeroes next field
+00491c40	Obj_IncrementCounter2c	high	Increments counter at offset 0x2c
+00492cb0	Wrap_SegmentCopyRange	med	Forwards seven args to segmented buffer copy
+00492e50	Queue_ContainsEntry	med	Iterates ring-buffer entries, returns found flag
+00492fd0	RingQueue_DrainEntries	med	Drains queue entries under SEH frame
+00493380	Deque_DrainAndCount	med	Loops deque, counts processed entries
+00493550	Obj_ReleaseStringsMaybeFree	med	Base cleanup then frees if flag bit set
+00493b40	Obj_DestroyStringArray	med	Destroys element array then frees pointer
+00493bc0	StrTable_NextMatchingEntry	med	Advances sorted index with predicate fallback
+004957b0	Obj_SetIntAsWideString	med	Converts int to wide string, sets state flag byte
+00495880	Str_ProbeFlagsRefCopy	low	Copies refcounted pointer around flag probe helper
+00495a90	Vec3_AssignFormattedStr	med	Formats value to string, assigns refcounted result
+00495f10	Str_ParseDegreesToRadRef	med	Ref-counts string, parses degrees to radians
+00496080	Str_ParseFloatsDegreesRef	med	Ref-counted parse of floats in degrees to radians
+00496400	Obj_AssignVec4String	med	Formats Vec4 to string, assigns refcounted field
+00496570	Obj_AssignMatrix12String	med	Formats 12-float matrix to string, sets flag
+00496640	Matrix4x4_ParseStringRef	med	Calls matrix parse while holding refcounted pointer
+004966e0	Obj_AssignMatrix4String	med	Formats 4x4 matrix to string, sets flag byte
+00497000	Stub_InitThenReturnTrue	med	Two bad_alloc ctor calls then returns 1
+00497a30	File_OpenReadOnlyThenInit	med	Opens file with read-only prompt, then stream init
+004984e0	Bucket_RemoveItem	med	Locates bucket entry and unlinks item

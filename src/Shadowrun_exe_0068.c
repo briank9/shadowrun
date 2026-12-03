@@ -49,7 +49,7 @@ void Unwind_00e3a5c0(void)
 void Unwind_00e3a5c8(void)
 
 {
-  FUN_005822a0();
+  Dtor_FreeSubBuffer();
   return;
 }
 
@@ -71,7 +71,7 @@ void Unwind_00e3a5f0(void)
 void Unwind_00e3a5f8(void)
 
 {
-  FUN_005822a0();
+  Dtor_FreeSubBuffer();
   return;
 }
 
@@ -830,7 +830,7 @@ void Unwind_00e3ae2b(void)
 void Unwind_00e3ae60(void)
 
 {
-  FUN_0058c4e0();
+  Obj_FreeMemberIfSet();
   return;
 }
 
@@ -1573,7 +1573,7 @@ void Unwind_00e3b5e0(void)
 {
   int unaff_EBP;
   
-  FUN_00595050(*(undefined4 *)(unaff_EBP + -0x90));
+  Tls_FreeLogEntry(*(undefined4 *)(unaff_EBP + -0x90));
   return;
 }
 
@@ -2494,7 +2494,7 @@ void Unwind_00e3bec9(void)
 void Unwind_00e3bed4(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -2615,7 +2615,7 @@ void Unwind_00e3bf69(void)
 void Unwind_00e3bf74(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -3030,7 +3030,7 @@ void Unwind_00e3c3b4(void)
 void Unwind_00e3c3c2(void)
 
 {
-  FUN_0051baa0();
+  Obj_FreeField0();
   return;
 }
 
@@ -3283,7 +3283,7 @@ void Unwind_00e3c514(void)
 void Unwind_00e3c522(void)
 
 {
-  FUN_0051baa0();
+  Obj_FreeField0();
   return;
 }
 

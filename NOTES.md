@@ -110,3 +110,12 @@ Recommended: separate STANDARD Windows account `decomp` for agents + SSH (contai
   Needed: VS2005 cl.exe/link.exe (user's own legit copy), flags found by trial. Approach: reccmp-style project (annotations
   `// FUNCTION: SHADOWRUN 0x...`, recompile + compare per function, as LEGO Island decomp does) driven by agents.
 - 2026-12-03: HAIKU NAMING PASS 1: 58 batches x 300 (naming/, INSTRUCTIONS.md), 17,339 functions: high 1,589 / med 9,054 / low 6,696. ~3 min per batch per agent, ~230K Haiku tokens per batch, ran 8-20 agents in parallel. tools/ApplyNames.java applied high+med as names (10,643), low as comments. Unnamed FUN_ now 6,696. NEXT: pass 2 on the low ones with neighbours named, then quality spot-check.
+- 2026-12-03: HAIKU NAMING PASS 2 (naming/pass2/, 23 batches): re-ran the 6,696 pass-1 lows with neighbours named -> high 170 / med 5,137 / low 1,389.
+  Applied with `NAMING_DIR=naming/pass2 tools/run_applynames.sh` (5,307 renamed). UNNAMED FUN_ NOW 1,389 (of 17,339 after free passes).
+  Spot-check of 12 random pass-1 high/med names: all reasonable (some generic, none wrong).
+  NEW FINDING: Wwise audio engine is built in ("Bank contains rendered source effects ... Wwise", 32 string hits) = second middleware
+  library like Havok (maybe the VS2003 objects) -> mark as library (Wwise:: namespace) so agents skip it.
+  Note: names are DESCRIPTIVE (agent-made), not the original source names; fine for decomp, matching only needs code to match.
+  RESUME (user: pass 3 another day): pass 3 = the 1,389 lows (5 batches, same flow: build batches from src/ FUN_ list,
+  naming/pass3/, NAMING_DIR=naming/pass3). Then: mark Wwise, struct/class recovery, source-file split; matching blocked on
+  user's VS2005 cl.exe + PC setup.

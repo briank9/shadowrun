@@ -1,0 +1,301 @@
+address	name	confidence	reason
+00bac1fd	Log_FormatEscapedNameCallback	med	Calls Log_FormatEscapedName then Obj_InvokeCallback44 with local buffer
+00bac524	Image_EnsureBuffersAndStride	med	Conditional Image_ComputeBufferSizes then Image_ComputeRowStride
+00bac556	Stream_ProcessChunkState	med	Switch on chunk state; Bits_CopyPlaneMasked; longjmp on error
+00bac941	Obj_ApplyValueList	med	Loops value array calling state helper per entry
+00bacbaa	Obj_ReleaseThreeHandles	high	Mem_FreeIfNonNull on three handles after reset
+00bacc27	Mask_AndFieldIfValid	med	Returns parameter ANDed with flags field when pointers valid
+00bacdf0	Obj_GetPointerFieldsIfFlag	med	Writes field pointers and sizes when flag 0x10 set
+00baceae	Obj_CheckEnabledSetFlag	med	Returns status; sets flag 0x2 when disabled
+00baceca	Node_SetFlagStateAndMode	med	Sets flag 0x8000 and mode fields from arguments
+00bad09d	Obj_SetFlag0x400	low	Sets bit 0x400 in flags field only
+00bad0ab	Compress_BuildMatchTable	med	Allocates tables; byte-difference scoring loops (truncated)
+00bad73f	Obj_SetFlag0x1000	low	Sets bit 0x1000 in flags field only
+00bad96d	Image_UnfilterRowBits	med	Bit-depth row filter over scanline data, predictor math
+00badb2d	Image_ExpandRowFill	med	Fills expanded row buffer with stride and fill byte
+00bae7ba	Image_LookupRgb555Pixels	med	Packs 5-5-5 channels through table lookup over pixel rows
+00baeef7	Obj_ResetCallbackPair	med	Stores two fields, invokes callback twice, clears counter
+00baef69	Cmp_StaticKeyPrefix	med	Compares up to eight bytes against static key table
+00baf028	Obj_InitCrc32Field	high	Calls Crc32_Update(0,0,0) and stores result in field
+00baf03f	Obj_UpdateCrc32IfEnabled	med	Flag-gated Crc32_Update over stored checksum field
+00baf13d	Font_LookupCacheIntoSlot	med	Font_CacheLookupOrCreate result stored into member
+00baf161	Query_ReadValueIsNonZero	med	Reads helper value and returns whether nonzero
+00baf1af	Font_CreatePointsFromParent	med	Font_CreatePoints using parent channel and output pointer
+00baf1f8	Obj_LoadHandleFromField	med	Clears output, loads handle via FUN_00bb2f97
+00baf21f	Obj_CreateAndStore	med	Creates object via FUN_00bb3089 and stores result
+00baf247	Obj_LookupAndStoreResult	med	Calls lookup helper, stores result pointers on success
+00baf27d	Obj_QueryAndStoreOutParams	med	Calls query helper, copies results to output pointers
+00baf2e9	Obj_CreateViaFactory	med	Calls factory helper and stores created object
+00baf311	Wrap_StoreResultFromHelper	med	Forwards size argument to helper, stores result
+00baf355	Wrap_QueryFloatA	low	Calls query helper, returns result as float
+00baf374	Wrap_GetFloatResultA	low	Calls helper, returns float result
+00baf393	Query_ReadFloatB	low	Calls helper, returns float result
+00baf3b2	Image_GetScaleRatioFloat	med	Image_GetScaleRatio result returned as float
+00baf3d1	Query_GetFloatLookupA	low	Lookup helper result returned as float
+00baf3f0	Query_GetFloatLookupB	low	Lookup helper result returned as float
+00baf474	Obj_DestroyChildAndFree	med	Destroys child via helper, frees object when flag set
+00baf492	Obj_ReleaseBufferAndFree	med	Releases buffer reference, frees object when flag set
+00baf4c2	Image_BuildAlphaFromBlockSums	med	Row block sums build ARGB alpha values (truncated)
+00baf5f3	Obj_ReleaseMemberAndFree	med	Releases refcounted member, frees object when flag set
+00baf694	Calc_SevenMinusRoundedMax	med	Rounds larger of two fields, returns seven minus it
+00baf6c9	Calc_SevenMinusRounded	low	Returns seven minus helper rounding result
+00baf74b	Layout_GetExtentsInEighths	med	Extents from layout entries scaled by 0.125
+00baf822	Render_DrawRectIntoSlot	med	Builds rectangle, calls draw virtuals on target
+00baf99f	Obj_AllocAndInitHandle	med	Allocates eight bytes then calls handle init helper
+00baf9b6	Class_InitBaseDefaults	med	Sets vtable and zeroes base fields
+00bafa24	Layout_GetBoundsChecked	med	Validates arguments, calls layout extents and duration helper
+00bafbdb	Buffer_AllocMaxPairFromList	med	Scans list for max values, allocates aligned pair
+00bafc34	Obj_LoadTimedSlots	low	Allocates and loads timed slot entries via helpers (truncated)
+00bb0028	Obj_ResetCleanupState	med	Calls two cleanup helpers, clears flag byte
+00bb003b	Obj_AllocScaledNode	med	Allocates 0x34 node, scales, links into object list
+00bb014b	Render_ScheduleSlotDraw	med	Validates args, allocates pair, calls Render_DrawRectIntoSlot
+00bb01be	Obj_ResetStreamState	med	Clears state fields, calls stream init helper
+00bb01fd	Obj_ReleaseDescriptorCallback	med	Releases descriptor via callback, clears pointer
+00bb0239	Obj_InitTableFromSpec	med	Validates spec string, allocates table set via helper
+00bb0698	Stream_CheckAdler32AndCopy	med	Verifies Adler32 checksum, then copies block
+00bb087c	Buf_FreeIfBothSet	med	Frees second pointer when both parameters nonzero
+00bb0900	Wrap_InvokeHandlerAndFlush	med	Invokes handler then calls flush helper
+00bb0917	Obj_NeedsRefreshCheck	med	Flag-gated value compare against stored field
+00bb0975	Check_FourCharTagOrLongjmp	med	Validates four characters in allowed ranges, longjmp on fail
+00bb11e0	Stream_ReadSize31Checked	med	Reads big-endian size, longjmp when above 0x7fffffff
+00bb1473	Stream_WriteBytesTriples	med	Writes three-byte groups with allocation and stream writes
+00bb15e1	Obj_ApplyTimeoutScaled	med	Timeout value scaled by 1e-5, stored as float
+00bb17d1	Stream_WriteControlPacket	med	Validates connection state, writes control packet fields
+00bb196f	Stream_ValidateAndWrite	low	Validates characters then conditionally writes bytes
+00bb2119	Font_LoadFtxtOrGlyfTable	med	Checks ftxt tag, loads header blob or glyf table
+00bb219f	List_ResetGlobalSentinels	med	Re-initializes two global circular list sentinels
+00bb223e	Obj_CopyHeaderBlock64	med	Copies 64 dwords of header into caller buffer
+00bb239e	Layout_ComputeScreenRect	med	Scales rect values by ratio, stores four results
+00bb2518	Table_ReadCachedEntry	med	Reads cached code-range table entry into object cache
+00bb2792	Table_LoadAndApplyEntry	med	Looks up table entry, loads and applies record
+00bb27f3	Metric_ComputeScaledFloatA	med	Scales font metric 0x29c by ratio into float
+00bb2867	Metric_ComputeScaledFloatB	med	Scales font metric 0x29e by ratio into float
+00bb28d1	Metric_ComputeScaledFloatC	med	Scales font metric 0x298 by ratio into float
+00bb2978	Layout_ComputeNormalizedFloat	med	Difference of two font metrics scaled into float
+00bb2a40	Calc_ScaledLengthFromFont	med	Metric difference 0x2a8 minus 0x2a6 scaled to float
+00bb2ab4	Metric_GetScaledCodeWidth	med	Code-range table lookup scaled into 16-bit width
+00bb2b05	Layout_ComputeGridBounds	med	Floor and ceil of scaled grid bounds, stores four values
+00bb2d43	Table_LookupBoolResult	med	Writes boolean of code-range lookup to output
+00bb2f27	Alloc_CreateBitArrayState	med	Allocates 0x14 state and initializes bit array
+00bb2f67	Copy_ReverseQuad	med	Copies four dwords in reversed order
+00bb2f92	Stub_ReturnZero_BB2F92	med	Returns zero, no side effects
+00bb2f97	Obj_QueryValueChecked	med	Null-checks handle, clears output, queries value
+00bb2fe7	Obj_InitWithIdentityMatrix	med	Stores reference and sets identity matrix in member
+00bb3020	Obj_AllocWithIdentityMatrix	med	Allocates 0x20 object, adds ref, sets identity
+00bb3068	Obj_ReleaseChildAndFreeNode	med	Releases child buffer reference then frees node
+00bb3089	Obj_EnsureLayoutAndApply	med	Runs layout init if needed, then applies table load
+00bb30b9	Obj_QueryAlignedBlockCount	med	Computes 16-byte aligned block count from size
+00bb3182	Wrap_LookupBoolChecked	med	Null-checks arguments then calls bool lookup
+00bb31b6	Thunk_GlobalResetOnce	high	Tail-calls Global_ResetOnce only
+00bb32d5	Obj_ResetStateAndCallbacks	med	Resets state fields, invokes release and init callbacks
+00bb3ae3	Obj_ResetAndReleaseThreeRefs	med	Calls reset, then releases three refs via callback
+00bb3d8a	Obj_SetFlag8AndPayload	low	Sets bit 0x8 and stores payload fields
+00bb3db0	Obj_SetFlag0x800AndByte	low	Sets bit 0x800 and stores one byte field
+00bb3dd0	Obj_ApplyDefaultsIfValid	med	Calls flag-byte setter and sets constant value
+00bb3e07	Obj_SetKeyFieldsAndFlag	med	Stores key fields and sets flag bit 0x10
+00bb3e87	List_InsertNodeBefore	med	Links node before list entry, doubly linked
+00bb3ed4	Obj_InitPairFields	low	Stores six fields from two parameters
+00bb3f0d	Buf_GrowAndCopy	med	Grows buffer via allocation helper and copies contents
+00bb3f9b	Buf_AdvanceOffsets	med	Adjusts buffer offsets after consuming bytes
+00bb3fb5	Math_ConvertFloatBitsToFixed	med	Converts IEEE float bit patterns to fixed-point values
+00bb417a	Buf_FreeOrRelease	med	Frees direct buffer or calls release helper
+00bb4289	Mask_BlendQuad	med	Bitwise blend of four dwords with masks
+00bb42de	Vec4_CompareEqMask	med	Per-component float equality producing all-ones masks
+00bb44a0	Vec4_MulAddComponents	med	Multiplies and adds four float components
+00bb4873	Vec4_BroadcastDot	med	Scalar dot product broadcast to four floats
+00bb4915	Stream_InitBufferState	med	Zeroes 0x1a0 state, allocates 0x1000 buffer
+00bb4ab2	Table_GetPackedEntry	med	Code-range table lookup returns packed 16-bit pair
+00bb4cb1	Records_SubtractRounded	med	Subtracts rounded helper value from record fields
+00bb4cf2	Stream_AllocChunkRing	med	Allocates chunk buffers with size caps and free list
+00bb4ef2	Stream_ReadRangeIntoBuffer	med	Reads byte range via memcpy or buffer read helper
+00bb5018	Font_ParseTableRecords	med	Parses table directory tags: name, glyf, head
+00bb563e	Geom_LineIntersectParam	med	Line intersection parameter with inverse terms
+00bb58a8	Table_LookupEntryAndApply	med	Finds table entry then applies it with argument
+00bb58e0	Geom_ComputeFloatBlock	low	Long float math block, no named callees (truncated)
+00bb61c0	Table_ParsePackedRecords	med	Decodes packed record stream with flag bits
+00bb65a4	Obj_InitHeaderZeroTail	low	Sets first dword, zeroes remaining header fields
+00bb663e	Obj_ClearByte0x14	low	Clears one flag byte, returns zero
+00bb664b	Bitstream_SetLastByteFlag	med	Sets high bit on last byte when flag set
+00bb66b8	Bitstream_AppendBuffer	med	Appends buffer into bitstream with optional bit shift
+00bb6977	Bezier_FlattenToLines	med	Recursive Bezier subdivision into flat segments
+00bb6abf	Buf_AppendRunLengthOne	med	Forwards to run-length append with fixed flags
+00bb6ad9	Buf_AppendRunLengthThree	med	Forwards to run-length append with type three
+00bb6af3	Span_ProcessRunsCallback	med	Iterates row runs calling callback per span (truncated)
+00bb6c85	Mat_CopyFromRecordFixed	med	Converts six floats to fixed point and copies field
+00bb6ca5	Geom_TransformPoints	med	Applies 2x2 fixed-point transform to point pairs
+00bb6dbe	Rect_FromTileRange	med	Scales tile range to rect, orders min and max
+00bb6ed4	Buf_ReserveRingSlot	med	Allocates ring buffer slots with doubling growth
+00bb6f4c	Obj_InitIndexedRecord	med	Initializes indexed record with table and sentinel
+00bb70b5	Obj_ReleaseListsAndFree	med	Frees four lists and two owned buffers, then self
+00bb718d	Table_InsertSortedRecordList	med	Reverses array if needed, inserts sorted record
+00bb73f7	Raster_EmitSpanPoints	med	Steps edges with clamps and emits span points
+00bb7593	Wrap_InsertSortedRecord	med	Single forwarding call to sorted record insert
+00bb75a1	Raster_FlushSpanCoverage	low	Calls vtable, advances events, emits coverage spans
+00bb775a	Raster_RenderSpanRect	med	Builds span rect, copies buffers, calls span helpers
+00bb7bdc	Resource_FreeByTypeCode	med	Frees children by type code 0x2a, 0x71, 0x29a
+00bb7e25	Obj_ResetPresetTable	med	Resets state fields from preset lookup table
+00bb7e9d	Compress_FindLongestMatch	med	Hash-chain search for longest match in window
+00bb8b89	Inflate_RunStateMachine	med	Inflate state machine with Huffman table decode
+00bb90cd	Wrap_InvokeCallback24	med	Calls vtable slot 0x24 on context object
+00bb90de	Huffman_BuildTable	med	Counts code lengths and builds Huffman table
+00bb980c	Compress_InitEmitter	med	Stores emitter function table into struct
+00bb994c	Compress_UpdateHistogram	med	Updates histogram bins and accumulators (truncated)
+00bb9bc7	Huffman_EmitCodes	med	Writes variable-length codes into bit buffer (partial)
+00bba6e5	Compress_SetBlockTypeFlag	low	Sums ushort tables and sets block-type flag byte
+00bba899	Compress_InitState	med	Sets vtables and subobject pointers, clears tables
+00bbac4c	Huffman_WriteBlockTrailer	low	Bit-packs codewords into 16-bit output words
+00bbb930	Cmp_TuplesWithinTolerance	med	Compares six tuples within tolerance
+00bbbf60	Physics_BuildContactBounds	med	Contact bounds from plane intersections (partial)
+00bbee60	Vec8_MinComponent	med	Minimum of eight transformed float components
+00bc0aa0	Tree_FindLowerBoundPair	med	Lower-bound tree lookup comparing key pair
+00bc0b00	Map_FindLowerBoundNode	med	Lower-bound map lookup returning node or sentinel
+00bc14d0	Vec_InsertDwordReturnIter	med	Inserts element and returns iterator position
+00bc1ac0	Tree_ClearToSentinel	med	Destroys tree recursively and resets sentinel
+00bc1d20	Tree_InitDefaultSentinel	med	Creates default sentinel node and resets links
+00bc21c0	Math_AnglesWithinTolerance	med	Wraps two angles to [-pi,pi] and compares tolerance
+00bc24f0	Rand_CheckCachedThreshold	med	Cached threshold test against random word
+00bc2f10	Radix_UpdateHistogramTable	med	Updates radix histogram tables and transforms
+00bc3110	Radix_SortIndicesByBytes	med	Radix sort of indices by byte histograms
+00bc3870	Sample_RandomSortedFloats	med	Random floats in range, radix-sorted by index
+00bc3be0	Sample_RandomIntsRoundedSorted	med	Random rounded ints in range, sorted by index
+00bc3f40	Sample_RandomSortedInts	med	Random ints in range, sorted by index
+00bc4a10	Copy_SixDwords	low	Copies six dwords between structs
+00bc4cc0	Integrator_ExpBlend	med	Exponential blend integration over two vectors
+00bc5900	Physics_IntegrateFrameState	med	Integrates state then builds orthonormal frame basis
+00bc6f20	Obj_ClearListAndFree	med	Clears list then frees owned pointer
+00bc7150	Obj_InitListHeadZero	med	Initializes self-linked node, zeroes second field
+00bc71a0	Obj_FreeOwnedAndZero	med	Frees owned pointer and zeroes three fields
+00bc7500	List_InsertTripleRecord	med	Allocates triple record and links it into list
+00bc79d0	Vec_InsertDwordsRangeIter	med	Inserts dwords and returns iterator position
+00bc7a20	Vec_PushDwordOrGrow	med	Appends dword or grows storage via helper
+00bc83b0	Anim_SetInterpolatedPose	med	Copies end pose or slerps by time ratio
+00bc8e20	Phys_CheckMotionThreshold	med	Threshold test on position and time delta
+00bc9160	Anim_RecordTransformHistory	med	Records transform sample and timing into history slot
+00bc94a0	Track_UpdateAngleRateLimited	med	Rate-limits tracked angle value over time
+00bc9840	Anim_ShouldUpdateByTime	med	Time threshold check on stored animation state
+00bc9930	Anim_RecordPoseSample	med	Stores pose samples and timing into sample buffer
+00bc9db0	Anim_UpdateInterpolation	med	Time-based interpolation with stored keyframes
+00bca6b0	Wrap_RecordTransformHist	med	Forwards two fields to transform history record
+00bca6d0	Anim_AdvanceAngleTrack	med	Advances angle track, computes rate, clamps values
+00bca9b0	Wrap_StartAnimSegment	med	Forwards fields to Anim_StartSegment
+00bca9d0	Anim_AdvanceKeyframes	med	Advances keyframe history and interpolates values
+00bcad20	Anim_InitPoseState	med	Initializes pose state from two vectors and scalars
+00bcb1e0	Wrap_WriteBits4	med	Writes four bits via bitstream helper
+00bcb1f0	Wrap_ReadBits4	med	Reads four bits with checked helper
+00bcb210	Wrap_ReadBits3	med	Reads three bits with checked helper
+00bcb760	Child_InvokeVirtual44	med	Forwards two params to child vtable slot 0x44
+00bcb7a0	Obj_QueryVirtual34OrNeg1	med	Returns child vtable slot 0x34 result or -1
+00bcbb60	Mesh_RecursiveSubdivide	med	Recursively halves size and subdivides when large
+00bcbd00	Obj_ReleaseGlobalHandle	med	Vtable cleanup then releases global handle
+00bcbea0	Image_ReloadPackedRgba	low	Releases handle, calls vtable, packs float RGBA
+00bcbee0	Color_ConvertRowsToHsv	med	Converts RGB to HSV per pixel with rounding
+00bcc1d0	Image_CopyChannelRows	med	Copies channel bytes into pixel rows (truncated)
+00bcc450	Wrap_InvokeVirtual44	med	Virtual call slot 0x44 on child object
+00bcc490	Obj_GetChildValueOrNeg1	med	Child vtable slot 0x34 or -1 when absent
+00bcc4f0	Data_WriteSixSlotRecords	med	Loops indices writing six slot records via vtables
+00bcc5b0	Obj_ReleaseDeviceHandle	med	Releases device handle via vtable, clears field
+00bcc640	Render_ProcessCubeFaces	med	Loops six faces with per-face vtable calls
+00bcc980	Obj_QueryVirtual0cOrNeg1	med	Calls vtable slot 0xc when present, returns result
+00bcc9b0	Obj_QueryVirtual0cValueOrNeg1	low	Returns vtable slot 0xc value or -1
+00bcca10	Obj_InvokeVirtual0cIfEnabled	low	Invokes vtable slot 0xc when enabled
+00bccba0	Stream_WriteBlockAdvance	med	Advances offset and writes block through vtable
+00bccbe0	Stream_ReadBlockAdvance	med	Reads block through vtable and adjusts offset
+00bccc20	Stream_WriteChunkHeader	med	Writes 0x1c-byte header and size values
+00bccc70	Stream_WriteRecordHeader	med	Adjusts counter then writes record header
+00bccd10	Node_AttachAndNotify	med	Sets fields, notifies via vtable, updates counters
+00bccd60	Node_DetachAndUpdateCounters	med	Vtable release and decrements counters
+00bcd120	Wrap_InvokeVirtual44Out	med	Vtable 0x44 call copying two output fields
+00bcd1c0	Stub_ReturnZero_BCD1C0	med	Returns zero, no side effects
+00bcd1d0	Wrap_QueryVirtual34OrNeg1	med	Virtual slot 0x34 result or -1 if null
+00bcd220	Stream_WriteIndexedRecords	med	Loops items calling virtual slots and header writer
+00bcd2b0	Node_ReleaseAttached	med	Releases attached object and clears field
+00bcd300	Obj_SubmitGlobalAndFlush	med	Forwards seven args to global vtable, then flushes
+00bcd350	Stream_WriteChildRecords	med	Iterates children and writes record headers
+00bcde70	Vec_PushPointerOrGrow	med	Grows pointer array and appends element
+00bce1e0	ForEach_NotifyMatching	med	Walks list, notifies entries matching key
+00bce250	List_RemoveByKeyAndFree	med	Finds matching list node, unlinks and frees it
+00bce3d0	Obj_ClearListHeadAndFree	med	Clears list head B then frees owned pointer
+00bce470	Wrap_ListRemoveByKey	med	Forwards byte key to list remove helper
+00bce4f0	Obj_InitAllocNode	med	Allocates node and zeroes size fields
+00bce510	Obj_ClearListHeadAndFreeB	low	Clears list head and frees owned pointer
+00bceb50	List_AppendNodeAtEnd	med	Allocates node and appends at list end
+00bcf750	Image_ApplyWeightedKernel	med	Weighted kernel accumulation over rows with clamp
+00bcfeb0	Buf_FreeAndResetFields	med	Frees pointer and zeroes three fields
+00bd3180	Obj_ReleaseOptionalSubsystem	med	Tears down optional subsystem when field set
+00bd3190	Thunk_ForwardInner	med	Single forwarding call to FUN_005d4120
+00bd3630	Obj_BuildBoundsAndUpdate	low	Builds bounds objects via many helper calls
+00bd3980	Params_InitDefaults	med	Zeroes object and sets default float values
+00bd3ad0	Params_SetDefaultFloats	med	Sets default float values 0.2 and 1.0
+00bd3b10	Physics_SweepHitTest	med	Transforms body frames, tests contact along sweep
+00bd4340	Light_ComputeCoefficients	med	Lighting coefficients from inverse frame quaternion
+00bd4f80	Fx_UpdateFadeState	med	Fades intensity and builds effect parameters (truncated)
+00bd6050	Wrap_ListPopFront	med	Single forwarding call to list pop-front
+00bd6060	Wrap_TreeIterNextA	low	Forwards to tree iterator next
+00bd63a0	Wrap_TreeIterNextB	low	Forwards to tree iterator next
+00bd6820	Vec8_AppendRangeReturnEnd	med	Copies dword pairs, returns end pointer
+00bd6f70	Array_CopyDwordsReturnEnd	med	Copies dwords, returns end pointer
+00bd71c0	Map_InsertRangeLimited	med	Tree insert or find with range length checks
+00bd7710	Wrap_CopyDwordRange	med	Forwards three args to dword range copy
+00bd7b20	Vec8_PushPairOrGrow	med	Appends dword pair or grows storage
+00bd7c50	Render_CollectDrawItems	med	Builds lists and draw items with allocation paths
+00bd9060	Record_SetOffsetFromHeader	med	Stores pointer and offset from record header ushort
+00bd9080	Xml_FindChildNode	med	Looks up named child node, stores offsets
+00bd90f0	Ptr_WriteNonNullFlag	med	Writes bool true when pointer nonzero
+00bd9100	Obj_GetFirstDwordA	low	Returns first dword of object
+00bd9110	Obj_GetFirstDwordB	low	Returns first dword of object
+00bd9140	Obj_ReturnFieldPlusArg	low	Returns stored field plus argument
+00bd9150	Array_ElementAddr4	med	Returns base plus index times four
+00bd9160	Getter_ElementAddr4B	low	Returns base plus index times four
+00bd9170	Getter_OffsetPointer2	low	Returns base plus index times two
+00bd9180	Getter_ElementAddr2	low	Returns base plus index times two
+00bd9190	Getter_OffsetAddA	low	Returns base plus argument offset
+00bd91a0	Getter_OffsetAddB	low	Returns base plus argument offset
+00bd91b0	Array_ElementAddr16	med	Returns base plus index times 16
+00bd91c0	Array_ElementAddr48	med	Returns base plus index times 48
+00bd91f0	Array_ElementAddr8	med	Returns base plus index times eight
+00bd9210	Obj_GetField0x04	low	Returns dword at offset 4
+00bd9220	Xml_FindChildOffsetPair	med	Finds child node and stores offset pair
+00bd92a0	Obj_CopyPairFromCall	low	Copies field and call result into output pair
+00bd9740	CritSec_ResetStateAndLeave	med	Switches lock state, locks, leaves critical section
+00bd98b0	CritSec_ReleaseWithCounter	med	Decrements counters and leaves critical section
+00bd9a80	CritSec_LockAndGetField40	med	Locks critical section and returns field at 0x40
+00bda520	Wrap_JobGetNextFromQueue	med	Forwards to job queue next helper
+00bdaa90	UnionFind_Merge	med	Merges two union-find sets by element sizes
+00bdab80	UnionFind_CompactRoots	med	Compresses sets and renumbers roots into list
+00bdacf0	Vec_ScatterPermuteSum	med	Permutes array via index map with TLS temp buffer
+00bdaec0	Vec_GetDwordAtOffset	low	Returns dword at computed index offset
+00bdaed0	Vec_GetDwordAtOffsetB	low	Reads dword from array using stored stride
+00bdaf40	Obj_StoreLessEqualLimit	med	Stores comparison of parameter against limit
+00bdb0f0	Hash_LookupStringKeyOrDefault	med	Finds string key index, returns value or default
+00bdb2f0	Table_AllocFilledBuffer	med	Allocates 0xC0 buffer, fills with 0xFF
+00bdb400	Hash_RebuildTableFromOld	med	Reallocates hash table and reinserts entries
+00bdbf20	Obj_DispatchEntriesVirtual	med	Loops entries calling virtual slot 0xc
+00bdc000	Sort_MergeRangeRecords	med	Scratch-buffer merge of 8-byte range records (truncated)
+00bdcaa0	Physics_ComputeEnergyTerm	med	Weighted sum of masses and inertia terms
+00bdcb90	Math_QuadraticForm	med	Weighted products of two state vectors, summed
+00bdcd20	Math_BilinearMatrixDot	med	Accumulates products of two transform matrices
+00bdceb0	Physics_ComputeDotTerm	med	Computes weighted dot-product term
+00bdd160	Physics_SolveContactBlock	med	Float block solving contact constraints (truncated)
+00bde420	Phys_ComputeMassMatrixRow	med	Computes mass matrix row from inertia terms
+00bdf4f0	Stream_WriteRecordType16	med	Writes float record with type byte 0x16
+00bdfa30	Phys_BuildJointMatrices	med	Builds joint matrices and inverse terms from bodies
+00be0090	Physics_ComputeEffectiveMass	med	Effective mass from two body inertia terms
+00be0360	Constraint_ComputeEffectiveMass	med	Inverse mass terms from two bodies, writes constraint
+00be0920	Constraint_ComputeJacobianData	med	Computes constraint inertia and Jacobian terms
+00be0c60	Constraint_ComputeJacobianFrame	low	Long matrix math on two bodies (partial)
+00be16f0	Constraint_ComputeWeightedMassSum	med	Weighted mass sum of two bodies
+00be1800	Constraint_NormalizeAndCompute	med	Normalizes separation vector, calls constraint builder
+00be1970	Constraint_ApplyBodyFrame	med	Builds body transform, calls Jacobian helper
+00be1a40	Math_TransformFourVec3AddOffset	med	Transforms four vec3 by matrix, adds offset
+00be2050	Constraint_ApplyBoneOffsetPair	med	Applies table-driven offsets via mass helper twice
+00be2140	Constraint_ForEachIndexedPair	med	Loops byte-indexed table invoking mass helper per pair
+00be2200	Tree_InsertLeafRecord	med	Moves node entries, inserts record into leaf
+00be2960	Physics_BuildContactJacobian	med	Builds contact Jacobian rows for two bodies
+00be2be0	Physics_ComputeInverseMass	med	Inverse effective mass for body pair
+00be3070	Constraint_ComputeFrames	med	Frame math on two bodies (truncated)
+00be33f0	Constraint_ComposeAndComputeJacobian	med	Composes transforms, then computes Jacobian data
+00be3480	Constraint_CopyMatrixAndCompute	med	Copies matrix rows, calls Jacobian frame helper
+00be3510	Constraint_ComputeWrappedAngle	med	Atan2 approximation angle wrapped into range
+00be3700	Physics_BuildBodyInertia	med	Builds body state from shape parameters
+00be3960	Geom_BuildTangentFrame	med	Cross products and normalized basis from vertex pair
+00be3af0	Stream_WriteRecordType3	med	Writes three-byte record or transforms batch

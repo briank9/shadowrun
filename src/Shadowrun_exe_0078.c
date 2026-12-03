@@ -16,7 +16,7 @@ void Unwind_00e5a9b9(void)
 void Unwind_00e5a9c4(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -27,7 +27,7 @@ void Unwind_00e5a9c4(void)
 void Unwind_00e5a9cf(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -38,7 +38,7 @@ void Unwind_00e5a9cf(void)
 void Unwind_00e5a9da(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -49,7 +49,7 @@ void Unwind_00e5a9da(void)
 void Unwind_00e5a9e5(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -60,7 +60,7 @@ void Unwind_00e5a9e5(void)
 void Unwind_00e5a9f0(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -71,7 +71,7 @@ void Unwind_00e5a9f0(void)
 void Unwind_00e5a9fb(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -82,7 +82,7 @@ void Unwind_00e5a9fb(void)
 void Unwind_00e5aa06(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -93,7 +93,7 @@ void Unwind_00e5aa06(void)
 void Unwind_00e5aa11(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -104,7 +104,7 @@ void Unwind_00e5aa11(void)
 void Unwind_00e5aa1f(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -115,7 +115,7 @@ void Unwind_00e5aa1f(void)
 void Unwind_00e5aa2d(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -126,7 +126,7 @@ void Unwind_00e5aa2d(void)
 void Unwind_00e5aa3b(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -137,7 +137,7 @@ void Unwind_00e5aa3b(void)
 void Unwind_00e5aa49(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -148,7 +148,7 @@ void Unwind_00e5aa49(void)
 void Unwind_00e5aa57(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -159,7 +159,7 @@ void Unwind_00e5aa57(void)
 void Unwind_00e5aa65(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -170,7 +170,7 @@ void Unwind_00e5aa65(void)
 void Unwind_00e5aa73(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -181,7 +181,7 @@ void Unwind_00e5aa73(void)
 void Unwind_00e5aa81(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -192,7 +192,7 @@ void Unwind_00e5aa81(void)
 void Unwind_00e5aa8f(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -203,7 +203,7 @@ void Unwind_00e5aa8f(void)
 void Unwind_00e5aa9d(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -214,7 +214,7 @@ void Unwind_00e5aa9d(void)
 void Unwind_00e5aaab(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -225,7 +225,7 @@ void Unwind_00e5aaab(void)
 void Unwind_00e5aab9(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -236,7 +236,7 @@ void Unwind_00e5aab9(void)
 void Unwind_00e5aac7(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -247,7 +247,7 @@ void Unwind_00e5aac7(void)
 void Unwind_00e5aad5(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -258,7 +258,7 @@ void Unwind_00e5aad5(void)
 void Unwind_00e5aae3(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -269,7 +269,7 @@ void Unwind_00e5aae3(void)
 void Unwind_00e5aaf1(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -335,7 +335,7 @@ void Unwind_00e5ab49(void)
 void Unwind_00e5ab54(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -346,7 +346,7 @@ void Unwind_00e5ab54(void)
 void Unwind_00e5ab5f(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -357,7 +357,7 @@ void Unwind_00e5ab5f(void)
 void Unwind_00e5ab6a(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -368,7 +368,7 @@ void Unwind_00e5ab6a(void)
 void Unwind_00e5ab75(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -379,7 +379,7 @@ void Unwind_00e5ab75(void)
 void Unwind_00e5ab80(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -390,7 +390,7 @@ void Unwind_00e5ab80(void)
 void Unwind_00e5ab8b(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -401,7 +401,7 @@ void Unwind_00e5ab8b(void)
 void Unwind_00e5ab96(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -412,7 +412,7 @@ void Unwind_00e5ab96(void)
 void Unwind_00e5aba1(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -423,7 +423,7 @@ void Unwind_00e5aba1(void)
 void Unwind_00e5abaf(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -434,7 +434,7 @@ void Unwind_00e5abaf(void)
 void Unwind_00e5abbd(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -445,7 +445,7 @@ void Unwind_00e5abbd(void)
 void Unwind_00e5abcb(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -456,7 +456,7 @@ void Unwind_00e5abcb(void)
 void Unwind_00e5abd9(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -467,7 +467,7 @@ void Unwind_00e5abd9(void)
 void Unwind_00e5abe7(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -478,7 +478,7 @@ void Unwind_00e5abe7(void)
 void Unwind_00e5abf5(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -489,7 +489,7 @@ void Unwind_00e5abf5(void)
 void Unwind_00e5ac03(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -500,7 +500,7 @@ void Unwind_00e5ac03(void)
 void Unwind_00e5ac11(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -511,7 +511,7 @@ void Unwind_00e5ac11(void)
 void Unwind_00e5ac1f(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -522,7 +522,7 @@ void Unwind_00e5ac1f(void)
 void Unwind_00e5ac2d(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -533,7 +533,7 @@ void Unwind_00e5ac2d(void)
 void Unwind_00e5ac3b(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -544,7 +544,7 @@ void Unwind_00e5ac3b(void)
 void Unwind_00e5ac49(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -555,7 +555,7 @@ void Unwind_00e5ac49(void)
 void Unwind_00e5ac57(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -566,7 +566,7 @@ void Unwind_00e5ac57(void)
 void Unwind_00e5ac65(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -577,7 +577,7 @@ void Unwind_00e5ac65(void)
 void Unwind_00e5ac73(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -588,7 +588,7 @@ void Unwind_00e5ac73(void)
 void Unwind_00e5ac81(void)
 
 {
-  FUN_004eaa00();
+  Obj_ClearPoisonAAAA_004eaa00();
   return;
 }
 
@@ -763,7 +763,7 @@ void Unwind_00e5ae10(void)
 void Unwind_00e5ae18(void)
 
 {
-  FUN_00bd3180();
+  Obj_ReleaseOptionalSubsystem();
   return;
 }
 
@@ -785,7 +785,7 @@ void Unwind_00e5ae50(void)
 void Unwind_00e5ae58(void)
 
 {
-  FUN_00bd3180();
+  Obj_ReleaseOptionalSubsystem();
   return;
 }
 
@@ -1776,7 +1776,7 @@ void Unwind_00e5b840(void)
 void Unwind_00e5b848(void)
 
 {
-  FUN_00bd3180();
+  Obj_ReleaseOptionalSubsystem();
   return;
 }
 
@@ -1798,7 +1798,7 @@ void Unwind_00e5b870(void)
 void Unwind_00e5b878(void)
 
 {
-  FUN_00bd3180();
+  Obj_ReleaseOptionalSubsystem();
   return;
 }
 
@@ -3182,7 +3182,7 @@ void Unwind_00e5c620(void)
 void Unwind_00e5c650(void)
 
 {
-  FUN_00489250();
+  RefTable_ReleaseThis();
   return;
 }
 
@@ -5648,7 +5648,7 @@ void Unwind_00e5de40(void)
 void Unwind_00e5de48(void)
 
 {
-  FUN_00bd3180();
+  Obj_ReleaseOptionalSubsystem();
   return;
 }
 
@@ -5670,7 +5670,7 @@ void Unwind_00e5de70(void)
 void Unwind_00e5de78(void)
 
 {
-  FUN_00bd3180();
+  Obj_ReleaseOptionalSubsystem();
   return;
 }
 
@@ -6366,7 +6366,7 @@ void Unwind_00e5e556(void)
 void Unwind_00e5e564(void)
 
 {
-  FUN_008460f0();
+  Class_FreeMemberAndZero2();
   return;
 }
 

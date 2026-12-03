@@ -27,7 +27,7 @@ AKRESULT __cdecl AK::SoundEngine::SetListenerPosition(AkListenerPosition *param_
     param_1 = param_1 + 4;
     puVar3 = puVar3 + 1;
   }
-  AVar1 = FUN_0098faf0(local_3c,0x38);
+  AVar1 = Lock_WriteWordAndCall(local_3c,0x38);
   return AVar1;
 }
 
@@ -70,7 +70,7 @@ AK::SoundEngine::SetListenerSpatialization(ulong param_1,bool param_2,AkSpeakerV
     local_20 = *(undefined4 *)(param_3 + 0x10);
     local_1c = *(undefined4 *)(param_3 + 0x14);
   }
-  AVar1 = FUN_0098faf0(local_3c,0x24);
+  AVar1 = Lock_WriteWordAndCall(local_3c,0x24);
   return AVar1;
 }
 
@@ -95,7 +95,7 @@ AKRESULT __cdecl AK::SoundEngine::SetRTPCValue(ulong param_1,float param_2,ulong
   local_34 = param_2;
   local_3a = 2;
   local_30 = param_3;
-  AVar1 = FUN_0098faf0(local_3c,0x10);
+  AVar1 = Lock_WriteWordAndCall(local_3c,0x10);
   return AVar1;
 }
 
@@ -120,7 +120,7 @@ AKRESULT __cdecl AK::SoundEngine::SetSwitch(ulong param_1,ulong param_2,ulong pa
   local_34 = param_1;
   local_3a = 4;
   local_30 = param_2;
-  AVar1 = FUN_0098faf0(local_3c,0x10);
+  AVar1 = Lock_WriteWordAndCall(local_3c,0x10);
   return AVar1;
 }
 
@@ -143,7 +143,7 @@ void FUN_0098b4b0(undefined4 param_1,undefined4 param_2,undefined1 param_3)
   local_34 = param_2;
   local_3a = 3;
   local_30 = param_3;
-  FUN_0098faf0(local_3c,0x10);
+  Lock_WriteWordAndCall(local_3c,0x10);
   return;
 }
 
@@ -160,7 +160,7 @@ ulong __cdecl AK::SoundEngine::RTPCNameToID(wchar_t *param_1)
   
                     /* 0x58b4f0  34  ?RTPCNameToID@SoundEngine@AK@@YAKPB_W@Z */
   if (((DAT_0195ae2c == 0) || (*(int *)(DAT_0195ae2c + 0x2fc) == 0)) ||
-     (uVar1 = FUN_00993730(param_1), uVar1 == 0xffffffff)) {
+     (uVar1 = Wrap_StrHashLookup(param_1), uVar1 == 0xffffffff)) {
     Cmd_QueueAndSignal(0x44c);
     Log_PostMonitorWideMsg(L"Unknown RTPC name : ",param_1);
     return 0xffffffff;
@@ -181,7 +181,7 @@ ulong __cdecl AK::SoundEngine::SwitchGroupNameToID(wchar_t *param_1)
   
                     /* 0x58b530  60  ?SwitchGroupNameToID@SoundEngine@AK@@YAKPB_W@Z */
   if (((DAT_0195ae2c == 0) || (*(int *)(DAT_0195ae2c + 0x308) == 0)) ||
-     (uVar1 = FUN_00993730(param_1), uVar1 == 0xffffffff)) {
+     (uVar1 = Wrap_StrHashLookup(param_1), uVar1 == 0xffffffff)) {
     Cmd_QueueAndSignal(0x44c);
     Log_PostMonitorWideMsg(L"Unknown switch group name : ",param_1);
     return 0xffffffff;
@@ -202,7 +202,7 @@ ulong __cdecl AK::SoundEngine::StateGroupNameToID(wchar_t *param_1)
   
                     /* 0x58b570  57  ?StateGroupNameToID@SoundEngine@AK@@YAKPB_W@Z */
   if (((DAT_0195ae2c == 0) || (*(int *)(DAT_0195ae2c + 0x304) == 0)) ||
-     (uVar1 = FUN_00993730(param_1), uVar1 == 0xffffffff)) {
+     (uVar1 = Wrap_StrHashLookup(param_1), uVar1 == 0xffffffff)) {
     Cmd_QueueAndSignal(0x44c);
     Log_PostMonitorWideMsg(L"Unknown state group name : ",param_1);
     return 0xffffffff;
@@ -233,7 +233,8 @@ ulong __cdecl AK::SoundEngine::EnvNameToID(wchar_t *param_1)
 
 // 0098b5d0  FUN_0098b5d0
 
-/* AI guess (low): Msg_SendTaggedValue - builds tagged 0x10 record and sends it */
+/* AI guess (low): Msg_SendTaggedValue - builds tagged 0x10 record and sends it
+   AI guess (low): Msg_SendTaggedValue - Builds tagged 0x10 record and sends it */
 
 void FUN_0098b5d0(undefined4 param_1)
 
@@ -244,7 +245,7 @@ void FUN_0098b5d0(undefined4 param_1)
   
   local_3a = 0x10;
   local_38 = param_1;
-  FUN_0098faf0(local_3c,8);
+  Lock_WriteWordAndCall(local_3c,8);
   return;
 }
 
@@ -263,7 +264,7 @@ void Msg_SendCode0x11(undefined4 param_1)
   
   local_3a = 0x11;
   local_38 = param_1;
-  FUN_0098faf0(local_3c,8);
+  Lock_WriteWordAndCall(local_3c,8);
   return;
 }
 
@@ -306,7 +307,7 @@ AK::SoundEngine::SetGameObjectEnvironmentsValues
     param_2 = param_2 + 1;
     pAVar4 = pAVar4 + 1;
   }
-  AVar1 = FUN_0098faf0(local_3c,0x3c);
+  AVar1 = Lock_WriteWordAndCall(local_3c,0x3c);
   return AVar1;
 }
 
@@ -330,7 +331,7 @@ AKRESULT __cdecl AK::SoundEngine::SetGameObjectDryLevelValue(ulong param_1,float
   local_34 = param_2;
   local_3a = 0xc;
   local_38 = param_1;
-  AVar1 = FUN_0098faf0(local_3c,0xc);
+  AVar1 = Lock_WriteWordAndCall(local_3c,0xc);
   return AVar1;
 }
 
@@ -353,7 +354,7 @@ AKRESULT __cdecl AK::SoundEngine::SetEnvironmentVolume(ulong param_1,float param
   local_34 = param_2;
   local_3a = 0xd;
   local_38 = param_1;
-  AVar1 = FUN_0098faf0(local_3c,0xc);
+  AVar1 = Lock_WriteWordAndCall(local_3c,0xc);
   return AVar1;
 }
 
@@ -376,7 +377,7 @@ AKRESULT __cdecl AK::SoundEngine::BypassEnvironment(ulong param_1,bool param_2)
   local_34 = param_2;
   local_3a = 0xe;
   local_38 = param_1;
-  AVar1 = FUN_0098faf0(local_3c,0xc);
+  AVar1 = Lock_WriteWordAndCall(local_3c,0xc);
   return AVar1;
 }
 
@@ -407,7 +408,7 @@ AK::SoundEngine::SetObjectObstructionAndOcclusion
   local_3a = 0xf;
   local_30 = param_3;
   local_2c = param_4;
-  AVar1 = FUN_0098faf0(local_3c,0x14);
+  AVar1 = Lock_WriteWordAndCall(local_3c,0x14);
   return AVar1;
 }
 
@@ -438,7 +439,7 @@ void __cdecl AK::SoundEngine::CancelEventCallback(ulong param_1)
 {
                     /* 0x58b780  3  ?CancelEventCallback@SoundEngine@AK@@YAXK@Z */
   if (DAT_0195ae54 != 0) {
-    FUN_00994d30(param_1);
+    Obj_ClearFlagByKey(param_1);
   }
   return;
 }
@@ -504,7 +505,7 @@ AKRESULT __cdecl AK::SoundEngine::RegisterGameObj(ulong param_1)
   local_38 = param_1;
   local_3a = 5;
   local_34 = 0;
-  AVar1 = FUN_0098faf0(local_3c,0xc);
+  AVar1 = Lock_WriteWordAndCall(local_3c,0xc);
   return AVar1;
 }
 
@@ -533,9 +534,9 @@ AKRESULT __cdecl AK::SoundEngine::RegisterGameObj(ulong param_1,char *param_2)
     local_34 = 0;
   }
   else {
-    local_34 = FUN_0098df90(param_1,param_2);
+    local_34 = Thunk_CopyStringToPacket(param_1,param_2);
   }
-  AVar1 = FUN_0098faf0(local_3c,0xc);
+  AVar1 = Lock_WriteWordAndCall(local_3c,0xc);
   return AVar1;
 }
 
@@ -559,7 +560,7 @@ AKRESULT __cdecl AK::SoundEngine::UnregisterGameObj(ulong param_1)
   }
   local_38 = param_1;
   local_3a = 6;
-  AVar1 = FUN_0098faf0(local_3c,8);
+  AVar1 = Lock_WriteWordAndCall(local_3c,8);
   return AVar1;
 }
 
@@ -580,7 +581,7 @@ AKRESULT __cdecl AK::SoundEngine::UnregisterAllGameObj(void)
                     /* 0x58b8d0  68  ?UnregisterAllGameObj@SoundEngine@AK@@YA?AW4AKRESULT@@XZ */
   local_3a = 6;
   local_38 = 0xffffffff;
-  AVar1 = FUN_0098faf0(local_3c,8);
+  AVar1 = Lock_WriteWordAndCall(local_3c,8);
   return AVar1;
 }
 
@@ -625,12 +626,14 @@ AKRESULT __cdecl AK::SoundEngine::SetBankLoadIOSettings(float param_1,char param
 
 
 
-// 0098b9a0  FUN_0098b9a0
+// 0098b9a0  Wrap_QueueRemoveById
 
-/* AI guess (low): Wrap_00997b90 - Calls FUN_00997b90 only */
+/* AI guess (low): Wrap_00997b90 - Calls FUN_00997b90 only
+   AI name (med): Forwards to 00997b90; queue removal by id */
 
-void FUN_0098b9a0(undefined4 param_1,char param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8)
+void Wrap_QueueRemoveById
+               (undefined4 param_1,char param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8)
 
 {
   int iVar1;
@@ -1020,11 +1023,12 @@ void AudioPools_Destroy(void)
 
 
 
-// 0098be50  FUN_0098be50
+// 0098be50  Audio_EnsureInitState
 
-/* AI guess (low): Audio_EnsureInitState - checks state, allocates pool, returns status code */
+/* AI guess (low): Audio_EnsureInitState - checks state, allocates pool, returns status code
+   AI name (med): Checks state, allocates pools, starts thread */
 
-char FUN_0098be50(undefined4 param_1)
+char Audio_EnsureInitState(undefined4 param_1)
 
 {
   int iVar1;
@@ -1076,11 +1080,12 @@ void Obj_ZeroFields0x08(void)
 
 
 
-// 0098c110  FUN_0098c110
+// 0098c110  Wait_PollUntilNonZero
 
-/* AI guess (low): Wait_PollUntilNonZero - Sleep(0) loop until lookup returns nonzero */
+/* AI guess (low): Wait_PollUntilNonZero - Sleep(0) loop until lookup returns nonzero
+   AI name (med): Sleep(0) polling loop until lookup returns nonzero */
 
-void FUN_0098c110(int param_1)
+void Wait_PollUntilNonZero(int param_1)
 
 {
   int iVar1;
@@ -1122,12 +1127,12 @@ AKRESULT __cdecl AK::SoundEngine::SetRTPCValue(wchar_t *param_1,float param_2,ul
   
                     /* 0x58c170  52  ?SetRTPCValue@SoundEngine@AK@@YA?AW4AKRESULT@@PB_WMK@Z */
   if ((DAT_0195ae2c != 0) && (*(int *)(DAT_0195ae2c + 0x2fc) != 0)) {
-    local_38 = FUN_00993730(param_1);
+    local_38 = Wrap_StrHashLookup(param_1);
     if (local_38 != -1) {
       local_30 = param_3;
       local_3a = 2;
       local_34 = param_2;
-      AVar1 = FUN_0098faf0(local_3c,0x10);
+      AVar1 = Lock_WriteWordAndCall(local_3c,0x10);
       return AVar1;
     }
   }
@@ -1157,7 +1162,7 @@ AKRESULT __cdecl AK::SoundEngine::SetState(ulong param_1,ulong param_2)
   local_3a = 3;
   local_38 = param_1;
   local_30 = 0;
-  AVar1 = FUN_0098faf0(local_3c,0x10);
+  AVar1 = Lock_WriteWordAndCall(local_3c,0x10);
   return AVar1;
 }
 
@@ -1493,7 +1498,7 @@ AKRESULT __cdecl AK::SoundEngine::PostMsgMonitor(wchar_t *param_1)
   }
   sVar2 = wcslen(param_1);
   uVar4 = sVar2 + 1 & 0xffff;
-  FUN_0098c110(uVar4 * 2 + 10);
+  Wait_PollUntilNonZero(uVar4 * 2 + 10);
   if (local_8 != (undefined4 *)0x0) {
     *local_8 = 0x10000;
     local_8[1] = DAT_0195aeec;
@@ -1519,7 +1524,8 @@ AKRESULT __cdecl AK::SoundEngine::PostMsgMonitor(wchar_t *param_1)
 
 // 0098c740  FUN_0098c740
 
-/* AI guess (low): Obj_InitDefaults0x4C - Sets vtable and zeroes fields */
+/* AI guess (low): Obj_InitDefaults0x4C - Sets vtable and zeroes fields
+   AI guess (low): Obj_InitDefaults0x4C - Sets vtable, zeroes fields */
 
 void FUN_0098c740(void)
 
@@ -1740,11 +1746,12 @@ LAB_0098cb6e:
 
 
 
-// 0098cba0  FUN_0098cba0
+// 0098cba0  Hash_LookupLockedRef
 
-/* AI guess (low): Hash_LookupLockedRef - locked hash bucket lookup, increments count */
+/* AI guess (low): Hash_LookupLockedRef - locked hash bucket lookup, increments count
+   AI name (med): Locked hash bucket lookup, increments count */
 
-PRTL_CRITICAL_SECTION_DEBUG FUN_0098cba0(_LIST_ENTRY *param_1)
+PRTL_CRITICAL_SECTION_DEBUG Hash_LookupLockedRef(_LIST_ENTRY *param_1)
 
 {
   PRTL_CRITICAL_SECTION_DEBUG p_Var1;
@@ -1858,7 +1865,7 @@ ulong __cdecl AK::SoundEngine::SwitchNameToID(ulong param_1,wchar_t *param_2)
         puVar2 = puVar2 + 2;
       } while (puVar2 != puVar1);
       if (((puVar2 != puVar1) && (puVar2 != (ulong *)0xfffffffc)) &&
-         (uVar3 = FUN_00993730(param_2), uVar3 != 0xffffffff)) {
+         (uVar3 = Wrap_StrHashLookup(param_2), uVar3 != 0xffffffff)) {
         return uVar3;
       }
     }
@@ -1891,7 +1898,7 @@ ulong __cdecl AK::SoundEngine::StateNameToID(ulong param_1,wchar_t *param_2)
         puVar2 = puVar2 + 2;
       } while (puVar2 != puVar1);
       if (((puVar2 != puVar1) && (puVar2 != (ulong *)0xfffffffc)) &&
-         (uVar3 = FUN_00993730(param_2), uVar3 != 0xffffffff)) {
+         (uVar3 = Wrap_StrHashLookup(param_2), uVar3 != 0xffffffff)) {
         return uVar3;
       }
     }
@@ -1949,7 +1956,7 @@ AK::SoundEngine::PostEvent
     DAT_0195aeb8 = DAT_0195aeb8 + 1;
     local_34 = param_2;
     local_20 = DAT_0195aeb8;
-    iVar1 = FUN_0098faf0(local_3c,0x24);
+    iVar1 = Lock_WriteWordAndCall(local_3c,0x24);
     if (iVar1 == 1) {
       if ((DAT_0195ae54 == 0) ||
          (iVar1 = Sound_QueueEvent(&local_38,param_4,param_5,param_3), iVar1 == 1)) {
@@ -1994,11 +2001,12 @@ LAB_0098cedb:
 
 
 
-// 0098cef0  FUN_0098cef0
+// 0098cef0  Init_CreateSubsystemChain
 
-/* AI guess (low): Init_CreateSubsystemChain - initializes subsystems in sequence, stores handles */
+/* AI guess (low): Init_CreateSubsystemChain - initializes subsystems in sequence, stores handles
+   AI name (med): Initializes subsystems in sequence, stores handles */
 
-char FUN_0098cef0(undefined4 *param_1)
+char Init_CreateSubsystemChain(undefined4 *param_1)
 
 {
   char cVar1;
@@ -2029,7 +2037,7 @@ LAB_0098cf3d:
         else {
           DAT_0195ae4c = Class_InitWithCriticalSection();
           if (DAT_0195ae4c != 0) {
-            iVar2 = FUN_009a5bb0();
+            iVar2 = Audio_LockedQuery();
             if (iVar2 == 1) goto LAB_0098cfa8;
           }
         }
@@ -2074,7 +2082,7 @@ LAB_0098d035:
               else {
                 DAT_0195ae54 = w_InitializeCriticalSection();
                 if (DAT_0195ae54 != 0) {
-                  iVar2 = FUN_00995670();
+                  iVar2 = Wrap_AllocCapacity64();
                   if (iVar2 == 1) goto LAB_0098d079;
                 }
               }
@@ -2223,7 +2231,7 @@ void __cdecl AK::SoundEngine::Term(void)
   }
   Class_ResetLockedState();
   if (DAT_0195ae30 != (undefined4 *)0x0) {
-    FUN_00991420();
+    Wrap_ShutdownSevenSubsystems();
     if (DAT_0195ae30 != (undefined4 *)0x0) {
       (**(code **)*DAT_0195ae30)(1);
     }
@@ -2231,7 +2239,7 @@ void __cdecl AK::SoundEngine::Term(void)
     DAT_0195ae30 = (undefined4 *)0x0;
   }
   if (DAT_0195ae3c != (undefined4 *)0x0) {
-    FUN_00999b30();
+    Pool_DestroyAndFree();
     if (DAT_0195ae3c != (undefined4 *)0x0) {
       (**(code **)*DAT_0195ae3c)(1);
     }
@@ -2263,7 +2271,7 @@ void __cdecl AK::SoundEngine::Term(void)
     DAT_0195ae40 = (undefined4 *)0x0;
   }
   if (DAT_0195ae38 != (undefined4 *)0x0) {
-    FUN_009a1ef0();
+    Audio_ResetVoiceSlot();
     if (DAT_0195ae38 != (undefined4 *)0x0) {
       (**(code **)*DAT_0195ae38)(1);
     }
@@ -2313,7 +2321,7 @@ void __cdecl AK::SoundEngine::Term(void)
   }
   Global_FreeAudioBuffer();
   DAT_0195ae48 = 0;
-  FUN_009a7230();
+  Stub_NoOp_009A7230();
   Pool_FreeAll();
   AudioPools_Destroy();
   DAT_0195ae7c = 0;
@@ -2340,7 +2348,7 @@ AKRESULT __cdecl AK::SoundEngine::SetSwitch(wchar_t *param_1,wchar_t *param_2,ul
   
                     /* 0x58d620  56  ?SetSwitch@SoundEngine@AK@@YA?AW4AKRESULT@@PB_W0K@Z */
   if (((DAT_0195ae2c == 0) || (*(int *)(DAT_0195ae2c + 0x308) == 0)) ||
-     (uVar1 = FUN_00993730(param_1), uVar1 == 0xffffffff)) {
+     (uVar1 = Wrap_StrHashLookup(param_1), uVar1 == 0xffffffff)) {
     Cmd_QueueAndSignal(0x44c);
     Log_PostMonitorWideMsg(L"Unknown switch group name : ",param_1);
     uVar1 = 0xffffffff;
@@ -2352,7 +2360,7 @@ AKRESULT __cdecl AK::SoundEngine::SetSwitch(wchar_t *param_1,wchar_t *param_2,ul
   local_38 = param_3;
   local_3a = 4;
   local_34 = uVar1;
-  AVar2 = FUN_0098faf0(local_3c,0x10);
+  AVar2 = Lock_WriteWordAndCall(local_3c,0x10);
   return AVar2;
 }
 
@@ -2375,7 +2383,7 @@ AKRESULT __cdecl AK::SoundEngine::SetState(wchar_t *param_1,wchar_t *param_2)
   
                     /* 0x58d6c0  54  ?SetState@SoundEngine@AK@@YA?AW4AKRESULT@@PB_W0@Z */
   if (((DAT_0195ae2c == 0) || (*(int *)(DAT_0195ae2c + 0x304) == 0)) ||
-     (uVar1 = FUN_00993730(param_1), uVar1 == 0xffffffff)) {
+     (uVar1 = Wrap_StrHashLookup(param_1), uVar1 == 0xffffffff)) {
     Cmd_QueueAndSignal(0x44c);
     Log_PostMonitorWideMsg(L"Unknown state group name : ",param_1);
     uVar1 = 0xffffffff;
@@ -2387,7 +2395,7 @@ AKRESULT __cdecl AK::SoundEngine::SetState(wchar_t *param_1,wchar_t *param_2)
   local_3a = 3;
   local_30 = 0;
   local_38 = uVar1;
-  AVar2 = FUN_0098faf0(local_3c,0x10);
+  AVar2 = Lock_WriteWordAndCall(local_3c,0x10);
   return AVar2;
 }
 
@@ -2500,8 +2508,8 @@ AKRESULT __cdecl AK::SoundEngine::Init(AkInitSettings *param_1,AkPlatformInitSet
     if (DAT_0195ae7c == '\0') {
       iVar3 = Audio_CreateMemoryPools();
       if (iVar3 == 1) {
-        AVar5 = FUN_0098cef0(param_1);
-        if ((AVar5 == 1) && (AVar5 = FUN_0098be50(param_2), AVar5 == 1)) {
+        AVar5 = Init_CreateSubsystemChain(param_1);
+        if ((AVar5 == 1) && (AVar5 = Audio_EnsureInitState(param_2), AVar5 == 1)) {
           DAT_0195ae7c = 1;
           return 1;
         }
@@ -2824,11 +2832,12 @@ void Log_PostMonitorWideMsg(wchar_t *param_1,wchar_t *param_2)
 
 
 
-// 0098df90  FUN_0098df90
+// 0098df90  Thunk_CopyStringToPacket
 
-/* AI guess (low): Thunk_Unk_00993770 - Single forwarding call to another function */
+/* AI guess (low): Thunk_Unk_00993770 - Single forwarding call to another function
+   AI name (med): Forwards to string-to-packet copy helper */
 
-void FUN_0098df90(undefined4 param_1,undefined4 param_2)
+void Thunk_CopyStringToPacket(undefined4 param_1,undefined4 param_2)
 
 {
   AK_CopyStringToPacket(param_1,param_2);
@@ -3021,14 +3030,15 @@ void Scene_ForEachQueuedCall(undefined4 *param_1)
 
 
 
-// 0098e630  FUN_0098e630
+// 0098e630  Pool_FlushEntriesWithCallbacks
 
 /* WARNING: Function: __alloca_probe replaced with injection: alloca_probe */
 /* WARNING: Unable to track spacebase fully for stack */
 /* AI guess (low): Pool_FlushEntriesWithCallbacks - Locks two sections, copies entries, invokes
-   callbacks */
+   callbacks
+   AI name (med): Locks two sections, copies entries, invokes callbacks */
 
-undefined1 FUN_0098e630(void)
+undefined1 Pool_FlushEntriesWithCallbacks(void)
 
 {
   int iVar1;
@@ -3127,7 +3137,7 @@ void Thread_MonitorLoop(int param_1)
     while (DVar2 = WaitForMultipleObjects(2,&local_8,0,0xffffffff), DVar2 == 1) {
       if (*(int *)(param_1 + 100) != *(int *)(param_1 + 0x68)) {
         do {
-          cVar1 = FUN_0098e630();
+          cVar1 = Pool_FlushEntriesWithCallbacks();
         } while (cVar1 != '\0');
       }
     }
@@ -3148,7 +3158,7 @@ void Cmd_QueueAndSignal(undefined4 param_1)
   undefined4 *local_8;
   undefined4 local_4;
   
-  FUN_0098c110(0xf8);
+  Wait_PollUntilNonZero(0xf8);
   if (local_8 != (undefined4 *)0x0) {
     *local_8 = 0x80000000;
     local_8[1] = DAT_0195aeec;
@@ -3173,7 +3183,7 @@ void Ipc_PostIntMessage(undefined4 param_1,undefined4 param_2)
   undefined4 *local_8;
   undefined4 local_4;
   
-  FUN_0098c110(0xf8);
+  Wait_PollUntilNonZero(0xf8);
   if (local_8 != (undefined4 *)0x0) {
     *local_8 = 0x40000000;
     local_8[1] = DAT_0195aeec;
@@ -3205,7 +3215,7 @@ void Event_AllocQueueAndSignal
   undefined4 *local_8;
   undefined4 local_4;
   
-  FUN_0098c110(0x50);
+  Wait_PollUntilNonZero(0x50);
   if (local_8 != (undefined4 *)0x0) {
     *local_8 = 1;
     local_8[1] = DAT_0195aeec;
@@ -3254,7 +3264,7 @@ void Event_PostWideString(undefined4 param_1,undefined4 param_2,undefined4 param
     uVar4 = sVar2 + 1;
   }
   uVar3 = uVar4 & 0xffff;
-  FUN_0098c110(uVar3 + 0x16);
+  Wait_PollUntilNonZero(uVar3 + 0x16);
   if (local_8 != (undefined4 *)0x0) {
     *local_8 = 8;
     local_8[1] = DAT_0195aeec;
@@ -3286,7 +3296,7 @@ void Msg_QueueAndSignal(undefined4 param_1,undefined4 param_2,undefined4 param_3
   undefined4 *local_8;
   undefined4 local_4;
   
-  FUN_0098c110(0xf8);
+  Wait_PollUntilNonZero(0xf8);
   if (local_8 != (undefined4 *)0x0) {
     *local_8 = 2;
     local_8[1] = DAT_0195aeec;
@@ -3313,7 +3323,7 @@ void Cmd_QueueAndSignal2(undefined4 param_1,undefined4 param_2,undefined4 param_
   undefined4 *local_8;
   undefined4 local_4;
   
-  FUN_0098c110(0xf8);
+  Wait_PollUntilNonZero(0xf8);
   if (local_8 != (undefined4 *)0x0) {
     *local_8 = 0x2000;
     local_8[1] = DAT_0195aeec;
@@ -3354,7 +3364,7 @@ void Event_PostMessageWithPayload(char param_1,undefined4 param_2,int param_3)
     } while (cVar1 != '\0');
     pcVar4 = pcVar4 + (1 - (param_3 + 9));
   }
-  FUN_0098c110(((uint)pcVar4 & 0xffff) + 0x12);
+  Wait_PollUntilNonZero(((uint)pcVar4 & 0xffff) + 0x12);
   if (local_8 != (undefined4 *)0x0) {
     *local_8 = 0x800;
     local_8[1] = DAT_0195aeec;
@@ -3402,7 +3412,7 @@ void Msg_PostEvent4(undefined4 param_1,undefined4 param_2,undefined4 param_3)
   undefined4 *local_8;
   undefined4 local_4;
   
-  FUN_0098c110(0xf8);
+  Wait_PollUntilNonZero(0xf8);
   if (local_8 != (undefined4 *)0x0) {
     *local_8 = 4;
     local_8[1] = DAT_0195aeec;
@@ -3418,13 +3428,13 @@ void Msg_PostEvent4(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 0098eb80  FUN_0098eb80
+// 0098eb80  Msg_PostEventSeven
 
 /* AI guess (low): Msg_PostEventSeven - Allocates message with seven args, queues, signals; body cut
-    */
+   AI name (med): Allocates seven-arg message, queues, signals event */
 
-void FUN_0098eb80(undefined4 param_1,uint param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5,undefined4 param_6,undefined4 param_7)
+void Msg_PostEventSeven(undefined4 param_1,uint param_2,undefined4 param_3,undefined4 param_4,
+                       undefined4 param_5,undefined4 param_6,undefined4 param_7)
 
 {
   int iVar1;
@@ -3432,7 +3442,7 @@ void FUN_0098eb80(undefined4 param_1,uint param_2,undefined4 param_3,undefined4 
   undefined4 local_4;
   
   if ((param_2 & 0x40000000) == 0) {
-    FUN_0098c110(0xf8);
+    Wait_PollUntilNonZero(0xf8);
     if (local_8 != (undefined4 *)0x0) {
       *local_8 = 0x10;
       local_8[1] = DAT_0195aeec;
@@ -3466,7 +3476,7 @@ void Msg_PostWithEvent(undefined4 param_1,uint param_2,undefined4 param_3,undefi
   undefined4 local_4;
   
   if ((param_2 & 0x40000000) == 0) {
-    FUN_0098c110(0xf8);
+    Wait_PollUntilNonZero(0xf8);
     if (local_8 != (undefined4 *)0x0) {
       *local_8 = 0x20;
       local_8[1] = DAT_0195aeec;
@@ -3502,7 +3512,7 @@ void Queue_PostEventMessage
   undefined4 local_4;
   
   if ((param_2 & 0x40000000) == 0) {
-    FUN_0098c110(0xf8);
+    Wait_PollUntilNonZero(0xf8);
     if (local_8 != (undefined4 *)0x0) {
       *local_8 = 0x40;
       local_8[1] = DAT_0195aeec;
@@ -3534,7 +3544,7 @@ void Thread_PostMessage(undefined4 param_1,undefined4 param_2,undefined4 param_3
   undefined4 *local_8;
   undefined4 local_4;
   
-  FUN_0098c110(0xf8);
+  Wait_PollUntilNonZero(0xf8);
   if (local_8 != (undefined4 *)0x0) {
     *local_8 = 0x80;
     local_8[1] = DAT_0195aeec;
@@ -3562,7 +3572,7 @@ void Cmd_QueueAndSignal3(undefined4 param_1,undefined4 param_2,undefined4 param_
   undefined4 *local_8;
   undefined4 local_4;
   
-  FUN_0098c110(0xf8);
+  Wait_PollUntilNonZero(0xf8);
   if (local_8 != (undefined4 *)0x0) {
     *local_8 = 0x1000;
     local_8[2] = param_1;
@@ -3591,7 +3601,7 @@ void Event_QueueAndSignal
   undefined4 *local_8;
   undefined4 local_4;
   
-  FUN_0098c110(0xf8);
+  Wait_PollUntilNonZero(0xf8);
   if (local_8 != (undefined4 *)0x0) {
     *local_8 = 0x100;
     local_8[1] = DAT_0195aeec;
@@ -3623,7 +3633,7 @@ void Msg_PostEventToQueue
   undefined4 *local_8;
   undefined4 local_4;
   
-  FUN_0098c110(0xf8);
+  Wait_PollUntilNonZero(0xf8);
   if (local_8 != (undefined4 *)0x0) {
     *local_8 = 0x100;
     local_8[1] = DAT_0195aeec;
@@ -3660,7 +3670,7 @@ void Ipc_PostStringMessage(undefined4 param_1,wchar_t *param_2)
   if ((DAT_0195aee0 != 0) && (param_2 != (wchar_t *)0x0)) {
     sVar2 = wcslen(param_2);
     uVar4 = sVar2 + 1 & 0xffff;
-    FUN_0098c110(uVar4 * 2 + 0xe);
+    Wait_PollUntilNonZero(uVar4 * 2 + 0xe);
     if (local_8 != (undefined4 *)0x0) {
       *local_8 = 0x20000;
       local_8[1] = DAT_0195aeec;
@@ -3715,7 +3725,7 @@ void Audio_QueueEventMessage
     } while (cVar1 != '\0');
     pcVar4 = pcVar4 + (1 - (int)(in_stack_00000044 + 1));
   }
-  FUN_0098c110(((uint)pcVar4 & 0xffff) + 0x4e);
+  Wait_PollUntilNonZero(((uint)pcVar4 & 0xffff) + 0x4e);
   if (local_8 != (undefined4 *)0x0) {
     *local_8 = 0x2000000;
     local_8[1] = DAT_0195aeec;
@@ -4262,11 +4272,12 @@ undefined4 Queue_TryPostSignal(void)
 
 
 
-// 0098faf0  FUN_0098faf0
+// 0098faf0  Lock_WriteWordAndCall
 
-/* AI guess (low): Lock_WriteWordAndCall - locks, calls FUN_00992b20, unlocks */
+/* AI guess (low): Lock_WriteWordAndCall - locks, calls FUN_00992b20, unlocks
+   AI name (med): Locks, calls helper, appends chunk, unlocks */
 
-undefined4 FUN_0098faf0(undefined2 *param_1,undefined4 param_2)
+undefined4 Lock_WriteWordAndCall(undefined2 *param_1,undefined4 param_2)
 
 {
   undefined4 uVar1;
@@ -4281,11 +4292,12 @@ undefined4 FUN_0098faf0(undefined2 *param_1,undefined4 param_2)
 
 
 
-// 0098fb60  FUN_0098fb60
+// 0098fb60  Locked_UpdateBridge
 
-/* AI guess (low): Locked_UpdateBridge - Locked update calling three helpers */
+/* AI guess (low): Locked_UpdateBridge - Locked update calling three helpers
+   AI name (med): Locked update calling registry unregister */
 
-void FUN_0098fb60(void)
+void Locked_UpdateBridge(void)
 
 {
   ushort uVar1;
@@ -4376,7 +4388,8 @@ void Obj_ReleaseVtableAndFree(void)
 
 // 0098fcc0  FUN_0098fcc0
 
-/* AI guess (low): Query_GetSubobjectId - returns id from subobject or -1 */
+/* AI guess (low): Query_GetSubobjectId - returns id from subobject or -1
+   AI guess (low): Query_GetSubobjectIdOrNeg1 - Returns id from subobject or -1 */
 
 undefined4 FUN_0098fcc0(void)
 
@@ -4497,11 +4510,12 @@ void AudioEvent_Destroy(void *param_1)
 
 
 
-// 009900c0  FUN_009900c0
+// 009900c0  Audio_PostEventWithParams
 
-/* AI guess (low): Audio_PostEventWithParams - Builds nine-dword parameter block, posts event */
+/* AI guess (low): Audio_PostEventWithParams - Builds nine-dword parameter block, posts event
+   AI name (med): Builds nine-dword parameter block, posts event */
 
-void FUN_009900c0(int param_1)
+void Audio_PostEventWithParams(int param_1)
 
 {
   undefined4 uVar1;
@@ -4682,7 +4696,8 @@ void List_ProcessByClass0x5011(undefined4 param_1)
 
 // 00990310  FUN_00990310
 
-/* AI guess (low): Obj_InitWithRefParam - Sets vtables, stores parameter and bumps refcount */
+/* AI guess (low): Obj_InitWithRefParam - Sets vtables, stores parameter and bumps refcount
+   AI guess (low): Obj_InitWithRefParam - Sets vtables, stores parameter, bumps refcount */
 
 void FUN_00990310(int param_1)
 
@@ -4703,7 +4718,8 @@ void FUN_00990310(int param_1)
 
 // 00990340  FUN_00990340
 
-/* AI guess (low): Wrap_98fc70 - Forwards to FUN_0098fc70 */
+/* AI guess (low): Wrap_98fc70 - Forwards to FUN_0098fc70
+   AI guess (low): Wrap_ReleaseVtableAndFree - Forwards to 0098fc70 release */
 
 void FUN_00990340(byte param_1)
 
@@ -4984,7 +5000,7 @@ void Audio_ProcessSoundInstance(void *param_1)
   pvVar2 = param_1;
   Registry_IncrementRefById(*(undefined4 *)((int)param_1 + 0x28));
   (**(code **)(**(int **)((int)pvVar2 + 8) + 4))();
-  uVar3 = FUN_009a9800();
+  uVar3 = Counter_GetTotalWithRandom();
   uVar5 = uVar3 >> 10;
   *(uint *)((int)pvVar2 + 0xc) = *(int *)(in_ECX + 0x78) + uVar5;
   *(uint *)((int)pvVar2 + 0x10) = uVar3 + uVar5 * -0x400;
@@ -5006,8 +5022,9 @@ void Audio_ProcessSoundInstance(void *param_1)
     param_1 = *(void **)(*(int *)((int)pvVar2 + 0x34) + 0xd0);
   }
   uVar1 = *(undefined4 *)(*(int *)((int)pvVar2 + 8) + 0xc);
-  iVar4 = FUN_009a9800(*(undefined4 *)((int)pvVar2 + 0x18),*(undefined4 *)((int)pvVar2 + 0x1c),
-                       *(undefined4 *)((int)pvVar2 + 0x20),*(undefined4 *)((int)pvVar2 + 0x24));
+  iVar4 = Counter_GetTotalWithRandom
+                    (*(undefined4 *)((int)pvVar2 + 0x18),*(undefined4 *)((int)pvVar2 + 0x1c),
+                     *(undefined4 *)((int)pvVar2 + 0x20),*(undefined4 *)((int)pvVar2 + 0x24));
   Msg_PostWithEvent(*(undefined4 *)((int)pvVar2 + 0x28),uVar1,param_1,(iVar4 * 1000) / 48000);
   Event_DispatchWithArgs(pvVar2,0xb,0);
   return;
@@ -5015,11 +5032,12 @@ void Audio_ProcessSoundInstance(void *param_1)
 
 
 
-// 009908a0  FUN_009908a0
+// 009908a0  Thread_SubmitRequest
 
-/* AI guess (low): Thread_SubmitRequest - helper calls, 9-dword request */
+/* AI guess (low): Thread_SubmitRequest - helper calls, 9-dword request
+   AI name (med): Builds nine-dword request, inserts to free list */
 
-undefined4 FUN_009908a0(undefined4 param_1,int param_2,undefined4 param_3)
+undefined4 Thread_SubmitRequest(undefined4 param_1,int param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -5067,11 +5085,12 @@ undefined4 FUN_009908a0(undefined4 param_1,int param_2,undefined4 param_3)
 
 
 
-// 00990940  FUN_00990940
+// 00990940  Audio_UpdateAndPostEvent
 
-/* AI guess (low): Audio_UpdateAndPostEvent - adds timer delta, posts event via AK helpers */
+/* AI guess (low): Audio_UpdateAndPostEvent - adds timer delta, posts event via AK helpers
+   AI name (med): Adds timer delta, posts event via AK helpers */
 
-undefined4 FUN_00990940(int param_1)
+undefined4 Audio_UpdateAndPostEvent(int param_1)
 
 {
   int iVar1;
@@ -5304,7 +5323,7 @@ undefined4 List_RemoveByOwnerId(int param_1)
   while (puVar4 = puVar2, puVar4 != (undefined4 *)0x0) {
     iVar3 = *(int *)(puVar4[2] + 8);
     if (param_1 == *(int *)(iVar3 + 0xc)) {
-      FUN_009908a0(*(undefined4 *)(iVar3 + 0x10),puVar4[2],0);
+      Thread_SubmitRequest(*(undefined4 *)(iVar3 + 0x10),puVar4[2],0);
       puVar2 = (undefined4 *)*puVar4;
       if (puVar4 == *(undefined4 **)(in_ECX + 0x38)) {
         *(undefined4 **)(in_ECX + 0x38) = puVar2;
@@ -5354,7 +5373,7 @@ joined_r0x00990d0c:
     iVar1 = puVar3[2];
     if (*(int *)(*(int *)(iVar1 + 8) + 0xc) == param_1) {
       if (*(int *)(iVar1 + 0x30) == 0) {
-        FUN_00990940(iVar1);
+        Audio_UpdateAndPostEvent(iVar1);
         puVar2 = (undefined4 *)*puVar3;
         if (puVar3 == *(undefined4 **)(in_ECX + 0x58)) {
           *(undefined4 **)(in_ECX + 0x58) = puVar2;
@@ -5547,11 +5566,12 @@ void Audio_RemoveEntriesForId(int param_1)
 
 
 
-// 00991060  FUN_00991060
+// 00991060  Set_ContainsAndNotify
 
-/* AI guess (low): Set_ContainsAndNotify - searches nested sets by value, notifies on hit */
+/* AI guess (low): Set_ContainsAndNotify - searches nested sets by value, notifies on hit
+   AI name (med): Searches nested sets by value, notifies on hit */
 
-undefined4 FUN_00991060(int param_1,int param_2)
+undefined4 Set_ContainsAndNotify(int param_1,int param_2)
 
 {
   int *piVar1;
@@ -5609,11 +5629,12 @@ undefined4 FUN_00991060(int param_1,int param_2)
 
 
 
-// 00991130  FUN_00991130
+// 00991130  Set_ContainsEntry
 
-/* AI guess (low): Set_ContainsEntry - checks whether one entry belongs to other container */
+/* AI guess (low): Set_ContainsEntry - checks whether one entry belongs to other container
+   AI name (med): Checks whether entry belongs to other container */
 
-undefined1 FUN_00991130(int param_1,int param_2)
+undefined1 Set_ContainsEntry(int param_1,int param_2)
 
 {
   int iVar1;
@@ -5683,7 +5704,7 @@ undefined4 ObjList_RemoveAndRecycle(int param_1)
           iVar7 = *(int *)(iVar2 + 0xa8) + -1;
           *(undefined4 *)(iVar2 + 0xa8) = 0;
         }
-        FUN_009908a0(*(undefined4 *)(iVar2 + 0x10),iVar1,iVar7);
+        Thread_SubmitRequest(*(undefined4 *)(iVar2 + 0x10),iVar1,iVar7);
         if (puVar3 == *(undefined4 **)(in_ECX + 0x38)) {
           *(undefined4 *)(in_ECX + 0x38) = *puVar3;
         }
@@ -5818,15 +5839,16 @@ undefined4 MemPool_DestroyB(void)
 
 
 
-// 00991420  FUN_00991420
+// 00991420  Wrap_ShutdownSevenSubsystems
 
-/* AI guess (low): Wrap_ShutdownSevenSubsystems - calls seven subsystem routines in sequence */
+/* AI guess (low): Wrap_ShutdownSevenSubsystems - calls seven subsystem routines in sequence
+   AI name (med): Calls seven subsystem shutdown routines in sequence */
 
-void FUN_00991420(void)
+void Wrap_ShutdownSevenSubsystems(void)
 
 {
   Ipc_ShutdownChannel();
-  FUN_0098fb60();
+  Locked_UpdateBridge();
   Audio_ReleaseNode();
   Class_FreeAllNodesToPool();
   AK_FreeBlockList();
@@ -5873,10 +5895,10 @@ undefined4 Audio_ProcessCommandQueue(void)
           *(int *)(in_ECX + 0x80) = iVar5;
           break;
         case 1:
-          FUN_0098eb80(*(undefined4 *)(puVar1 + 0xe),*(undefined4 *)(*(int *)(puVar1 + 2) + 0xc),
-                       *(undefined4 *)(puVar1 + 4),*(undefined4 *)(puVar1 + 6),
-                       *(undefined4 *)(puVar1 + 8),*(undefined4 *)(puVar1 + 10),
-                       *(undefined4 *)(puVar1 + 0xc));
+          Msg_PostEventSeven(*(undefined4 *)(puVar1 + 0xe),
+                             *(undefined4 *)(*(int *)(puVar1 + 2) + 0xc),*(undefined4 *)(puVar1 + 4)
+                             ,*(undefined4 *)(puVar1 + 6),*(undefined4 *)(puVar1 + 8),
+                             *(undefined4 *)(puVar1 + 10),*(undefined4 *)(puVar1 + 0xc));
           puVar4 = (undefined4 *)HashTable_FindAndAddRef(*(undefined4 *)(puVar1 + 4));
           piVar6 = *(int **)(*(int *)(puVar1 + 2) + 0x14);
           if (piVar6 != *(int **)(*(int *)(puVar1 + 2) + 0x18)) {
@@ -5929,23 +5951,24 @@ LAB_009915c8:
           break;
         case 2:
           if (*(int *)(puVar1 + 6) == -1) {
-            FUN_009a4e30(*(undefined4 *)(puVar1 + 2),*(undefined4 *)(puVar1 + 4),0);
+            Unk_LockedCompute(*(undefined4 *)(puVar1 + 2),*(undefined4 *)(puVar1 + 4),0);
           }
           else {
             puVar4 = (undefined4 *)HashTable_FindAndAddRef(*(int *)(puVar1 + 6));
             if (puVar4 != (undefined4 *)0x0) {
-              FUN_009a4e30(*(undefined4 *)(puVar1 + 2),*(undefined4 *)(puVar1 + 4),puVar4);
+              Unk_LockedCompute(*(undefined4 *)(puVar1 + 2),*(undefined4 *)(puVar1 + 4),puVar4);
               goto LAB_00991898;
             }
           }
           break;
         case 3:
-          FUN_0099dea0(*(undefined4 *)(puVar1 + 2),*(undefined4 *)(puVar1 + 4),(char)puVar1[6]);
+          Obj_BuildAndDispatchRecord
+                    (*(undefined4 *)(puVar1 + 2),*(undefined4 *)(puVar1 + 4),(char)puVar1[6]);
           break;
         case 4:
           puVar4 = (undefined4 *)HashTable_FindAndAddRef(*(undefined4 *)(puVar1 + 2));
           if (puVar4 != (undefined4 *)0x0) {
-            FUN_009a39c0(*(undefined4 *)(puVar1 + 4),*(undefined4 *)(puVar1 + 6),puVar4);
+            Unk_LockedRegister(*(undefined4 *)(puVar1 + 4),*(undefined4 *)(puVar1 + 6),puVar4);
 LAB_00991898:
             iVar5 = puVar4[0x35];
             puVar4[0x35] = iVar5 + -1;
@@ -5974,7 +5997,7 @@ LAB_00991898:
           FUN_009a18e0(*(undefined4 *)(puVar1 + 2),*(undefined4 *)(puVar1 + 4));
           break;
         case 9:
-          FUN_009cb9c0(*(undefined4 *)(puVar1 + 2),puVar1 + 4);
+          Table_SetEntryPlanes(*(undefined4 *)(puVar1 + 2),puVar1 + 4);
           break;
         case 10:
           if (*(char *)((int)puVar1 + 9) == '\0') {
@@ -6016,12 +6039,12 @@ LAB_00991898:
           break;
         case 0x11:
           if (*(int *)(puVar1 + 2) == -1) {
-            FUN_009a4a10(0);
+            Audio_ProcessAndFree(0);
           }
           else {
             puVar4 = (undefined4 *)HashTable_FindAndAddRef(*(int *)(puVar1 + 2));
             if (puVar4 != (undefined4 *)0x0) {
-              FUN_009a4a10(puVar4);
+              Audio_ProcessAndFree(puVar4);
               goto LAB_00991898;
             }
           }
@@ -6041,7 +6064,8 @@ LAB_00991898:
 
 // 00991970  FUN_00991970
 
-/* AI guess (low): Lists_FilterMoveNodes - Walks two lists, flags or moves nodes matching filter */
+/* AI guess (low): Lists_FilterMoveNodes - Walks two lists, flags or moves nodes matching filter
+   AI guess (low): Lists_FilterMoveNodes - Walks two lists, flags or moves filtered nodes */
 
 undefined4 FUN_00991970(int param_1,int param_2,char param_3)
 
@@ -6060,7 +6084,7 @@ undefined4 FUN_00991970(int param_1,int param_2,char param_3)
     iVar2 = puVar1[2];
     iVar3 = *(int *)(iVar2 + 8);
     if ((((param_1 == 0) ||
-         (cVar6 = FUN_00991130(param_1,*(undefined4 *)(iVar3 + 0x10)), cVar6 != '\0')) &&
+         (cVar6 = Set_ContainsEntry(param_1,*(undefined4 *)(iVar3 + 0x10)), cVar6 != '\0')) &&
         ((uVar4 = *(uint *)(iVar3 + 0x14), (uVar4 & 0xff000) != 0x3000 || (param_3 != '\0')))) &&
        (((param_2 == 0 || (param_2 == *(int *)(iVar2 + 0x34))) && (uVar4 != 0x50100)))) {
       *(int *)(iVar2 + 0x30) = *(int *)(iVar2 + 0x30) + 1;
@@ -6072,11 +6096,11 @@ undefined4 FUN_00991970(int param_1,int param_2,char param_3)
     iVar2 = puVar5[2];
     iVar3 = *(int *)(iVar2 + 8);
     if ((((param_1 == 0) ||
-         (cVar6 = FUN_00991130(param_1,*(undefined4 *)(iVar3 + 0x10)), cVar6 != '\0')) &&
+         (cVar6 = Set_ContainsEntry(param_1,*(undefined4 *)(iVar3 + 0x10)), cVar6 != '\0')) &&
         (((*(uint *)(iVar3 + 0x14) & 0xff000) != 0x3000 || (param_3 != '\0')))) &&
        (((param_2 == 0 || (param_2 == *(int *)(iVar2 + 0x34))) &&
         (*(uint *)(iVar3 + 0x14) != 0x50100)))) {
-      FUN_009908a0(*(undefined4 *)(iVar3 + 0x10),iVar2,0);
+      Thread_SubmitRequest(*(undefined4 *)(iVar3 + 0x10),iVar2,0);
       puVar1 = (undefined4 *)*puVar5;
       if (puVar5 == *(undefined4 **)(in_ECX + 0x38)) {
         *(undefined4 **)(in_ECX + 0x38) = puVar1;
@@ -6123,10 +6147,11 @@ undefined4 List_RemoveMatching0x5011(int param_1,int param_2)
     iVar1 = puVar3[2];
     iVar2 = *(int *)(iVar1 + 8);
     if ((((param_1 == 0) ||
-         (cVar5 = FUN_00991130(param_1,*(undefined4 *)(iVar2 + 0x10)), cVar5 != '\0')) &&
+         (cVar5 = Set_ContainsEntry(param_1,*(undefined4 *)(iVar2 + 0x10)), cVar5 != '\0')) &&
         ((param_2 == 0 || (*(int *)(iVar1 + 0x34) == param_2)))) &&
        ((*(int *)(iVar2 + 0x14) == 0x5011 &&
-        (cVar5 = FUN_009a8dd0(param_1,*(undefined4 *)(iVar1 + 0x34),iVar1), cVar5 != '\0')))) {
+        (cVar5 = Ctx_ProcessPendingCallbacks(param_1,*(undefined4 *)(iVar1 + 0x34),iVar1),
+        cVar5 != '\0')))) {
       Event_DispatchWithArgs(iVar1,0xd,0);
       Registry_UnregisterEntry(*(undefined4 *)(iVar1 + 0x28));
       puVar6 = (undefined4 *)Sound_RemoveAndFreeNode(local_8,iVar1,in_ECX + 0x38,puVar3,puVar6);
@@ -6144,10 +6169,11 @@ undefined4 List_RemoveMatching0x5011(int param_1,int param_2)
     iVar1 = puVar3[2];
     iVar2 = *(int *)(iVar1 + 8);
     if ((((param_1 == 0) ||
-         (cVar5 = FUN_00991130(param_1,*(undefined4 *)(iVar2 + 0x10)), cVar5 != '\0')) &&
+         (cVar5 = Set_ContainsEntry(param_1,*(undefined4 *)(iVar2 + 0x10)), cVar5 != '\0')) &&
         ((param_2 == 0 || (*(int *)(iVar1 + 0x34) == param_2)))) &&
        ((*(int *)(iVar2 + 0x14) == 0x5011 &&
-        (cVar5 = FUN_009a8dd0(param_1,*(undefined4 *)(iVar1 + 0x34),iVar1), cVar5 != '\0')))) {
+        (cVar5 = Ctx_ProcessPendingCallbacks(param_1,*(undefined4 *)(iVar1 + 0x34),iVar1),
+        cVar5 != '\0')))) {
       Event_DispatchWithArgs(iVar1,0xd,1);
       Registry_UnregisterEntry(*(undefined4 *)(iVar1 + 0x28));
       puVar6 = (undefined4 *)Sound_RemoveAndFreeNode(local_8,iVar1,in_ECX + 0x58,puVar3,puVar6);
@@ -6185,7 +6211,7 @@ undefined4 Audio_RemoveMatchingEvents(int param_1,int param_2)
     pvVar1 = (void *)puVar5[2];
     iVar2 = *(int *)((int)pvVar1 + 8);
     if (((param_1 == 0) ||
-        (cVar3 = FUN_00991130(param_1,*(undefined4 *)(iVar2 + 0x10)), cVar3 != '\0')) &&
+        (cVar3 = Set_ContainsEntry(param_1,*(undefined4 *)(iVar2 + 0x10)), cVar3 != '\0')) &&
        (((param_2 == 0 || (*(int *)((int)pvVar1 + 0x34) == param_2)) &&
         (*(int *)(iVar2 + 0x14) != 0x50100)))) {
       Event_DispatchWithArgs(pvVar1,0xd,0);
@@ -6219,7 +6245,7 @@ undefined4 Audio_RemoveMatchingEvents(int param_1,int param_2)
       pvVar1 = (void *)puVar4[2];
       iVar2 = *(int *)((int)pvVar1 + 8);
       if ((((param_1 == 0) ||
-           (cVar3 = FUN_00991130(param_1,*(undefined4 *)(iVar2 + 0x10)), cVar3 != '\0')) &&
+           (cVar3 = Set_ContainsEntry(param_1,*(undefined4 *)(iVar2 + 0x10)), cVar3 != '\0')) &&
           ((param_2 == 0 || (*(int *)((int)pvVar1 + 0x34) == param_2)))) &&
          (*(int *)(iVar2 + 0x14) != 0x50100)) {
         Event_DispatchWithArgs(pvVar1,0xd,1);
@@ -6256,7 +6282,8 @@ undefined4 Audio_RemoveMatchingEvents(int param_1,int param_2)
 // 00991db0  FUN_00991db0
 
 /* AI guess (low): Obj_FilterAndMoveListEntries - walks two lists, filters and moves matching
-   entries */
+   entries
+   AI guess (low): Obj_FilterAndMoveListEntries - Walks two lists, filters and moves entries */
 
 undefined4 FUN_00991db0(int param_1,undefined4 param_2,char param_3)
 
@@ -6275,8 +6302,8 @@ undefined4 FUN_00991db0(int param_1,undefined4 param_2,char param_3)
     iVar3 = *(int *)(iVar2 + 8);
     if (((((*(uint *)(iVar3 + 0x14) & 0xff000) != 0x3000) || (param_3 != '\0')) &&
         ((param_1 == 0 || (param_1 == *(int *)(iVar2 + 0x34))))) &&
-       ((cVar5 = FUN_00991060(iVar3,param_2), cVar5 == '\0' && (*(int *)(iVar3 + 0x14) != 0x50100)))
-       ) {
+       ((cVar5 = Set_ContainsAndNotify(iVar3,param_2), cVar5 == '\0' &&
+        (*(int *)(iVar3 + 0x14) != 0x50100)))) {
       *(int *)(iVar2 + 0x30) = *(int *)(iVar2 + 0x30) + 1;
     }
   }
@@ -6287,13 +6314,13 @@ undefined4 FUN_00991db0(int param_1,undefined4 param_2,char param_3)
     iVar3 = *(int *)(iVar2 + 8);
     if (((((*(uint *)(iVar3 + 0x14) & 0xff000) == 0x3000) && (param_3 == '\0')) ||
         ((param_1 != 0 && (param_1 != *(int *)(iVar2 + 0x34))))) ||
-       ((cVar5 = FUN_00991060(iVar3,param_2), cVar5 != '\0' || (*(int *)(iVar3 + 0x14) == 0x50100)))
-       ) {
+       ((cVar5 = Set_ContainsAndNotify(iVar3,param_2), cVar5 != '\0' ||
+        (*(int *)(iVar3 + 0x14) == 0x50100)))) {
       puVar1 = (undefined4 *)*puVar4;
       local_4 = puVar4;
     }
     else {
-      FUN_009908a0(*(undefined4 *)(iVar3 + 0x10),iVar2,0);
+      Thread_SubmitRequest(*(undefined4 *)(iVar3 + 0x10),iVar2,0);
       puVar1 = (undefined4 *)*puVar4;
       if (puVar4 == *(undefined4 **)(in_ECX + 0x38)) {
         *(undefined4 **)(in_ECX + 0x38) = puVar1;
@@ -6314,11 +6341,12 @@ undefined4 FUN_00991db0(int param_1,undefined4 param_2,char param_3)
 
 
 
-// 00991ed0  FUN_00991ed0
+// 00991ed0  Audio_SetupObjectAndRemove
 
-/* AI guess (low): Unk_SetupAkObject - Sets up object via helpers */
+/* AI guess (low): Unk_SetupAkObject - Sets up object via helpers
+   AI name (med): Sets up object via event dispatch and unregister */
 
-undefined4 FUN_00991ed0(int param_1,undefined4 param_2)
+undefined4 Audio_SetupObjectAndRemove(int param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -6334,7 +6362,7 @@ undefined4 FUN_00991ed0(int param_1,undefined4 param_2)
   while (puVar2 = puVar3, puVar2 != (undefined4 *)0x0) {
     iVar1 = puVar2[2];
     if ((((param_1 == 0) || (*(int *)(iVar1 + 0x34) == param_1)) &&
-        (cVar4 = FUN_00991060(*(undefined4 *)(iVar1 + 8),param_2), cVar4 == '\0')) &&
+        (cVar4 = Set_ContainsAndNotify(*(undefined4 *)(iVar1 + 8),param_2), cVar4 == '\0')) &&
        (*(int *)(*(int *)(iVar1 + 8) + 0x14) != 0x50100)) {
       Event_DispatchWithArgs(iVar1,0xd,0);
       Registry_UnregisterEntry(*(undefined4 *)(iVar1 + 0x28));
@@ -6352,7 +6380,7 @@ undefined4 FUN_00991ed0(int param_1,undefined4 param_2)
   while (puVar2 = puVar3, puVar2 != (undefined4 *)0x0) {
     iVar1 = puVar2[2];
     if (((param_1 == 0) || (*(int *)(iVar1 + 0x34) == param_1)) &&
-       ((cVar4 = FUN_00991060(*(undefined4 *)(iVar1 + 8),param_2), cVar4 == '\0' &&
+       ((cVar4 = Set_ContainsAndNotify(*(undefined4 *)(iVar1 + 8),param_2), cVar4 == '\0' &&
         (*(int *)(*(int *)(iVar1 + 8) + 0x14) != 0x50100)))) {
       Event_DispatchWithArgs(iVar1,0xd,1);
       Registry_UnregisterEntry(*(undefined4 *)(iVar1 + 0x28));
@@ -6388,7 +6416,7 @@ undefined4 Voice_RemoveMatchingEntries(int param_1,int param_2,char param_3)
   puVar4 = (undefined4 *)0x0;
   while (puVar3 = puVar2, puVar3 != (undefined4 *)0x0) {
     iVar1 = puVar3[2];
-    if (((param_1 == 0) || (cVar5 = FUN_00991130(param_1,puVar3[1]), cVar5 != '\0')) &&
+    if (((param_1 == 0) || (cVar5 = Set_ContainsEntry(param_1,puVar3[1]), cVar5 != '\0')) &&
        ((param_2 == 0 || (*(int *)(iVar1 + 0x34) == param_2)))) {
       if ((param_3 == '\0') && (*(int *)(iVar1 + 0x30) != 0)) {
         *(int *)(iVar1 + 0x30) = *(int *)(iVar1 + 0x30) + -1;
@@ -6396,7 +6424,7 @@ undefined4 Voice_RemoveMatchingEntries(int param_1,int param_2,char param_3)
         puVar4 = puVar3;
       }
       else {
-        FUN_00990940(iVar1);
+        Audio_UpdateAndPostEvent(iVar1);
         puVar2 = (undefined4 *)*puVar3;
         if (puVar3 == *(undefined4 **)(in_ECX + 0x58)) {
           *(undefined4 **)(in_ECX + 0x58) = puVar2;
@@ -6425,7 +6453,8 @@ undefined4 Voice_RemoveMatchingEntries(int param_1,int param_2,char param_3)
 // 00992080  FUN_00992080
 
 /* AI guess (low): Audio_ForEachMatching5011 - iterates entries matching params, calls helper on
-   0x5011 */
+   0x5011
+   AI guess (low): Audio_ForEachMatching5011 - Iterates entries matching params, calls helper */
 
 undefined4 FUN_00992080(int param_1,int param_2)
 
@@ -6441,7 +6470,7 @@ undefined4 FUN_00992080(int param_1,int param_2)
     iVar2 = puVar1[2];
     iVar3 = *(int *)(iVar2 + 8);
     if ((((param_1 == 0) ||
-         (cVar4 = FUN_00991130(param_1,*(undefined4 *)(iVar3 + 0x10)), cVar4 != '\0')) &&
+         (cVar4 = Set_ContainsEntry(param_1,*(undefined4 *)(iVar3 + 0x10)), cVar4 != '\0')) &&
         ((param_2 == 0 || (*(int *)(iVar2 + 0x34) == param_2)))) &&
        (*(int *)(iVar3 + 0x14) == 0x5011)) {
       FUN_009a8980();
@@ -6476,9 +6505,9 @@ joined_r0x009920fc:
     }
     iVar1 = puVar3[2];
     if (((param_1 == 0) || (*(int *)(iVar1 + 0x34) == param_1)) &&
-       (cVar5 = FUN_00991060(*(undefined4 *)(iVar1 + 8),param_2), cVar5 == '\0')) {
+       (cVar5 = Set_ContainsAndNotify(*(undefined4 *)(iVar1 + 8),param_2), cVar5 == '\0')) {
       if ((param_3 != '\0') || (*(int *)(iVar1 + 0x30) == 0)) {
-        FUN_00990940(iVar1);
+        Audio_UpdateAndPostEvent(iVar1);
         puVar2 = (undefined4 *)*puVar3;
         if (puVar3 == *(undefined4 **)(in_ECX + 0x58)) {
           *(undefined4 **)(in_ECX + 0x58) = puVar2;
@@ -6503,11 +6532,12 @@ joined_r0x009920fc:
 
 
 
-// 00992180  FUN_00992180
+// 00992180  ObjList_ForEachMatchingType
 
-/* AI guess (low): ObjList_ForEachMatchingType - loops list, calls FUN_009a8980 for type 0x5011 */
+/* AI guess (low): ObjList_ForEachMatchingType - loops list, calls FUN_009a8980 for type 0x5011
+   AI name (med): Loops list, calls helper for type 0x5011 */
 
-undefined4 FUN_00992180(int param_1,undefined4 param_2)
+undefined4 ObjList_ForEachMatchingType(int param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -6519,8 +6549,8 @@ undefined4 FUN_00992180(int param_1,undefined4 param_2)
       puVar1 = (undefined4 *)*puVar1) {
     iVar2 = *(int *)(puVar1[2] + 8);
     if ((((param_1 == 0) || (*(int *)(puVar1[2] + 0x34) == param_1)) &&
-        (cVar3 = FUN_00991060(iVar2,param_2), cVar3 == '\0')) && (*(int *)(iVar2 + 0x14) == 0x5011))
-    {
+        (cVar3 = Set_ContainsAndNotify(iVar2,param_2), cVar3 == '\0')) &&
+       (*(int *)(iVar2 + 0x14) == 0x5011)) {
       FUN_009a8980();
     }
   }
@@ -6532,7 +6562,7 @@ undefined4 FUN_00992180(int param_1,undefined4 param_2)
 // 009921e0  FUN_009921e0
 
 /* AI guess (low): Audio_FindMatchingEntries - iterates entries checking match with helper predicate
-    */
+   AI guess (low): Audio_FindMatchingEntries - Iterates entries, checks match with predicate */
 
 undefined4 FUN_009921e0(undefined4 param_1)
 
@@ -6548,7 +6578,7 @@ undefined4 FUN_009921e0(undefined4 param_1)
   puVar4 = (undefined4 *)0x0;
   while (puVar3 = puVar2, puVar3 != (undefined4 *)0x0) {
     pvVar1 = (void *)puVar3[2];
-    cVar5 = FUN_00991130(param_1,*(undefined4 *)(*(int *)((int)pvVar1 + 8) + 0x10));
+    cVar5 = Set_ContainsEntry(param_1,*(undefined4 *)(*(int *)((int)pvVar1 + 8) + 0x10));
     if (cVar5 == '\0') {
       puVar2 = (undefined4 *)*puVar3;
       puVar4 = puVar3;
@@ -6596,7 +6626,7 @@ undefined4 MemoryMgr_FreeBlockAndUnlink(undefined4 param_1)
   puVar2 = *(undefined4 **)(in_ECX + 0x58);
   puVar4 = (undefined4 *)0x0;
   while (puVar3 = puVar2, puVar3 != (undefined4 *)0x0) {
-    cVar5 = FUN_00991130(param_1,puVar3[1]);
+    cVar5 = Set_ContainsEntry(param_1,puVar3[1]);
     if (cVar5 == '\0') {
       puVar2 = (undefined4 *)*puVar3;
       puVar4 = puVar3;
@@ -6643,7 +6673,7 @@ void Sched_RunTimedLoop(void)
   EnterCriticalSection((LPCRITICAL_SECTION)&DAT_0195ae80);
   QueryPerformanceCounter((LARGE_INTEGER *)&DAT_0195aed8);
   Audio_ProcessCommandQueue();
-  iVar1 = FUN_009c8d70();
+  iVar1 = Audio_GetOrCreateSingleton();
   while (iVar1 != 0) {
     Timer_ExpireListNodes();
     if (DAT_0195ae78 != (code *)0x0) {
@@ -6651,12 +6681,12 @@ void Sched_RunTimedLoop(void)
     }
     iVar2 = *(int *)(DAT_0195ae30 + 0x78) + 1;
     FUN_009a03b0(iVar2);
-    FUN_0099ee30(iVar2);
+    ObjList_ForEachTypeOne(iVar2);
     LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_0195ae80);
     w_EnterCriticalSection();
     Sound_ProcessCommandQueue();
     w_LeaveCriticalSection();
-    iVar1 = FUN_009caf50(iVar1);
+    iVar1 = Audio_UpdateAndFinish(iVar1);
     EnterCriticalSection((LPCRITICAL_SECTION)&DAT_0195ae80);
     w_EnterCriticalSection();
     Audio_FlushPendingPool();
@@ -6694,7 +6724,7 @@ undefined4 Thread_MessageLoopWait(int param_1)
   srand(_Seed);
   local_8 = *(HANDLE *)(param_1 + 0x88);
   local_4 = *(undefined4 *)(param_1 + 0x84);
-  FUN_009c7eb0();
+  Global_CallVf8();
   DVar2 = 0;
   bVar1 = false;
   do {
@@ -6816,7 +6846,8 @@ LAB_0099270a:
 
 // 00992720  FUN_00992720
 
-/* AI guess (low): Class_AddToField10 - adds parameter to field at offset 0x10 */
+/* AI guess (low): Class_AddToField10 - adds parameter to field at offset 0x10
+   AI guess (low): Class_AddToField10 - Adds parameter to field at offset 0x10 */
 
 void FUN_00992720(int param_1)
 
@@ -6899,7 +6930,8 @@ void Buffer_AdvanceAllocPointer(int param_1,int param_2)
 
 // 009928b0  FUN_009928b0
 
-/* AI guess (low): Unk_ReturnInt_009928b0 - Returns int, no callees */
+/* AI guess (low): Unk_ReturnInt_009928b0 - Returns int, no callees
+   AI guess (low): Unk_ReturnIntLeaf_009928B0 - Returns int, no callees */
 
 int FUN_009928b0(void)
 
@@ -7006,11 +7038,12 @@ uint Pool_Take8Byte(void)
 
 
 
-// 009929c0  FUN_009929c0
+// 009929c0  Deque_PushFront
 
-/* AI guess (low): Deque_PushFront - grows and shifts 8-byte ring entries */
+/* AI guess (low): Deque_PushFront - grows and shifts 8-byte ring entries
+   AI name (med): Grows and shifts 8-byte ring entries */
 
-int FUN_009929c0(int param_1)
+int Deque_PushFront(int param_1)
 
 {
   char cVar1;
@@ -7129,7 +7162,7 @@ undefined4 Chunks_Append(undefined4 *param_1,uint param_2)
       if (puVar1 == (undefined4 *)0x0) {
         return 0x34;
       }
-      puVar2 = (undefined4 *)FUN_009929c0(uVar3);
+      puVar2 = (undefined4 *)Deque_PushFront(uVar3);
       if (puVar2 == (undefined4 *)0x0) {
         AK::MemoryMgr::Free(DAT_01106dd8,puVar1);
         return 0x34;
@@ -7354,7 +7387,8 @@ int Stream_LoadWithBuffer(undefined4 param_1)
 
 // 00992df0  FUN_00992df0
 
-/* AI guess (low): Class_SetTwoFields18 - stores two parameters, returns one */
+/* AI guess (low): Class_SetTwoFields18 - stores two parameters, returns one
+   AI guess (low): Class_SetTwoFields18 - Stores two params, returns one */
 
 undefined4 FUN_00992df0(undefined4 param_1,undefined4 param_2)
 
@@ -7429,11 +7463,12 @@ int Stream_OpenFileIdBuffer(undefined4 param_1)
 
 
 
-// 00992f10  FUN_00992f10
+// 00992f10  Class_ResetHandleField
 
-/* AI guess (low): Class_ResetHandleField - releases handle via vtable and zeroes fields */
+/* AI guess (low): Class_ResetHandleField - releases handle via vtable and zeroes fields
+   AI name (med): Releases handle via vtable, zeroes fields */
 
-undefined4 FUN_00992f10(void)
+undefined4 Class_ResetHandleField(void)
 
 {
   int in_ECX;
@@ -7865,11 +7900,12 @@ void AK_FreeHashBuckets(void)
 
 
 
-// 00993730  FUN_00993730
+// 00993730  Wrap_StrHashLookup
 
-/* AI guess (low): Wrap_009934f0 - Forwards to FUN_009934f0 */
+/* AI guess (low): Wrap_009934f0 - Forwards to FUN_009934f0
+   AI name (med): Forwards to 009934f0; string hash lookup */
 
-void FUN_00993730(ushort *param_1)
+void Wrap_StrHashLookup(ushort *param_1)
 
 {
   ushort uVar1;
@@ -8029,7 +8065,7 @@ int Env_FindByNameOrError(undefined4 param_1)
   int iVar1;
   
   if (((DAT_0195ae2c == 0) || (*(int *)(DAT_0195ae2c + 0x300) == 0)) ||
-     (iVar1 = FUN_00993730(param_1), iVar1 == -1)) {
+     (iVar1 = Wrap_StrHashLookup(param_1), iVar1 == -1)) {
     Cmd_QueueAndSignal(0x44c);
     Log_PostMonitorWideMsg(L"Unknown Environment name : ",param_1);
     return -1;
@@ -8261,7 +8297,7 @@ undefined4 Table_RemoveEntryFree(int param_1,int param_2,int param_3)
   }
   *(int *)(in_ECX + 0x2c) = *(int *)(in_ECX + 0x2c) + -0x1c;
 LAB_00993f74:
-  FUN_0099a9a0(param_1,param_2,param_3);
+  Class_LockedForward(param_1,param_2,param_3);
   return 1;
 }
 
@@ -8316,7 +8352,8 @@ float10 Class_FindValueById(int param_1)
 
 // 00994010  FUN_00994010
 
-/* AI guess (low): Wrap_Call_009c9230 - Thin wrapper around one helper */
+/* AI guess (low): Wrap_Call_009c9230 - Thin wrapper around one helper
+   AI guess (low): Wrap_Call_009C9230 - Thin wrapper around one helper */
 
 undefined4 FUN_00994010(int param_1,undefined4 param_2)
 
@@ -8333,7 +8370,7 @@ undefined4 FUN_00994010(int param_1,undefined4 param_2)
     puVar1 = (undefined4 *)*puVar1;
   }
   *(char *)(puVar1 + 4) = (char)param_2;
-  FUN_009c9230(param_1,param_2);
+  Handles_NotifyMatchingOwner(param_1,param_2);
   return 1;
 }
 
@@ -8365,11 +8402,12 @@ undefined4 Map_GetFlagForId(int param_1)
 
 
 
-// 00994080  FUN_00994080
+// 00994080  Class_GetFlagGatedValue
 
-/* AI guess (low): Class_GetFlagGatedValue - returns helper value only when flag byte set */
+/* AI guess (low): Class_GetFlagGatedValue - returns helper value only when flag byte set
+   AI name (med): Returns curve value only when flag byte set */
 
-float10 FUN_00994080(int param_1,int param_2,undefined4 param_3)
+float10 Class_GetFlagGatedValue(int param_1,int param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -8533,7 +8571,8 @@ undefined4 Pool_GrowRecordArray(int param_1)
 
 // 00994360  FUN_00994360
 
-/* AI guess (low): Wrap_Forward_00994360 - forwards five args to helper with reordered parameters */
+/* AI guess (low): Wrap_Forward_00994360 - forwards five args to helper with reordered parameters
+   AI guess (low): Wrap_ForwardFiveArgsReorder - Forwards five args reordered to helper */
 
 void FUN_00994360(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
                  undefined4 param_5)
@@ -8694,13 +8733,15 @@ undefined4 Pool_RemoveById(int param_1)
 
 
 
-// 009945a0  FUN_009945a0
+// 009945a0  Class_RegisterResourceEntry
 
-/* AI guess (low): Class_RegisterResourceEntry - creates entry and registers it with helpers */
+/* AI guess (low): Class_RegisterResourceEntry - creates entry and registers it with helpers
+   AI name (med): Creates entry, registers via table helpers */
 
 undefined4
-FUN_009945a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-            undefined4 param_5,int param_6,int param_7)
+Class_RegisterResourceEntry
+          (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+          undefined4 param_5,int param_6,int param_7)
 
 {
   undefined4 *puVar1;
@@ -8716,11 +8757,11 @@ FUN_009945a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4
   puVar1[3] = param_3;
   puVar1[2] = param_4;
   if ((param_6 == 0) || (param_7 == 0)) {
-    FUN_0099a9e0(param_1,puVar1);
+    Net_UpdateEntry(param_1,puVar1);
     return 1;
   }
   uVar2 = AkArray_AssignCopy(param_6,param_7,param_5);
-  FUN_0099a9e0(param_1,puVar1);
+  Net_UpdateEntry(param_1,puVar1);
   return uVar2;
 }
 
@@ -8819,11 +8860,13 @@ undefined4 Audio_ResetPool(void)
 
 
 
-// 00994780  FUN_00994780
+// 00994780  Factory_RegisterAndInit
 
-/* AI guess (low): Factory_RegisterAndInit - creates object, registers and initializes it */
+/* AI guess (low): Factory_RegisterAndInit - creates object, registers and initializes it
+   AI name (med): Creates, registers, initializes object via pool */
 
-int FUN_00994780(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+int Factory_RegisterAndInit
+              (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   int *piVar1;
@@ -8995,11 +9038,12 @@ void Table_ClearEntriesById(int param_1)
 
 
 
-// 00994d30  FUN_00994d30
+// 00994d30  Obj_ClearFlagByKey
 
-/* AI guess (low): Obj_ClearFlagByKey - Finds entry by key under lock, clears flag */
+/* AI guess (low): Obj_ClearFlagByKey - Finds entry by key under lock, clears flag
+   AI name (med): Locked lookup by key, clears flag */
 
-void FUN_00994d30(int param_1)
+void Obj_ClearFlagByKey(int param_1)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -9062,12 +9106,13 @@ LAB_00994d9d:
 
 
 
-// 00994de0  FUN_00994de0
+// 00994de0  Events_DispatchToListenerList
 
 /* AI guess (low): Events_DispatchToListeners - walks listener list, invokes callback and sends
-   event */
+   event
+   AI name (med): Walks listeners, invokes callback, sends event */
 
-void FUN_00994de0(int param_1,int param_2)
+void Events_DispatchToListenerList(int param_1,int param_2)
 
 {
   int iVar1;
@@ -9209,7 +9254,8 @@ void Obj_ReleaseOwnedPtr(void)
 
 // 00994f70  FUN_00994f70
 
-/* AI guess (low): Obj_SetPointerReplace - Sets pointer, calling helper first if already set */
+/* AI guess (low): Obj_SetPointerReplace - Sets pointer, calling helper first if already set
+   AI guess (low): Obj_SetPointerReplace - Sets pointer, releasing previous if set */
 
 void FUN_00994f70(int param_1)
 
@@ -9464,11 +9510,12 @@ undefined4 Wwise_Alloc(void)
 
 
 
-// 009953f0  FUN_009953f0
+// 009953f0  Table_ProcessKeyedEntry
 
-/* AI guess (low): Table_ProcessKeyedEntry - under lock, finds keyed entry and calls helper */
+/* AI guess (low): Table_ProcessKeyedEntry - under lock, finds keyed entry and calls helper
+   AI name (med): Locked keyed entry lookup then helper call */
 
-undefined4 FUN_009953f0(int param_1,undefined4 param_2)
+undefined4 Table_ProcessKeyedEntry(int param_1,undefined4 param_2)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -9642,11 +9689,12 @@ int List_PopFreeNode(void)
 
 
 
-// 00995670  FUN_00995670
+// 00995670  Wrap_AllocCapacity64
 
-/* AI guess (low): Wrap_AllocCapacity64 - forwards allocation of size 0x40 */
+/* AI guess (low): Wrap_AllocCapacity64 - forwards allocation of size 0x40
+   AI name (med): Forwards allocation of size 0x40 */
 
-void FUN_00995670(void)
+void Wrap_AllocCapacity64(void)
 
 {
   Pool_InitFreeList(0x40,0xffffffff,DAT_01106dd4);
@@ -9655,11 +9703,13 @@ void FUN_00995670(void)
 
 
 
-// 00995690  FUN_00995690
+// 00995690  Session_UpdateMemberStatus
 
-/* AI guess (low): Session_UpdateMemberStatus - Updates session member under critical section */
+/* AI guess (low): Session_UpdateMemberStatus - Updates session member under critical section
+   AI name (med): Updates session member under critical section */
 
-void FUN_00995690(int param_1,undefined4 param_2,int param_3,undefined4 param_4,undefined4 param_5)
+void Session_UpdateMemberStatus
+               (int param_1,undefined4 param_2,int param_3,undefined4 param_4,undefined4 param_5)
 
 {
   short sVar1;
@@ -9715,7 +9765,7 @@ void FUN_00995690(int param_1,undefined4 param_2,int param_3,undefined4 param_4,
       if (piVar5[7] == 0) {
         if (iVar3 != 0) {
           local_50 = 0;
-          iVar4 = FUN_009a99e0();
+          iVar4 = Factory_Create0x14();
           if (local_50 != 0) {
             RefObj_Release();
           }
@@ -9723,7 +9773,7 @@ void FUN_00995690(int param_1,undefined4 param_2,int param_3,undefined4 param_4,
           if (iVar4 != 0) {
             iVar4 = Pool_AllocAndCopy5Dwords(param_3);
             if (iVar4 != 0) {
-              piVar5 = (int *)FUN_009a8d50(0x5011,0,&local_50);
+              piVar5 = (int *)Obj_CreateAndInitAux(0x5011,0,&local_50);
               if (piVar5 != (int *)0x0) {
                 local_20 = 1;
                 local_40 = (undefined1)param_5;
@@ -9783,11 +9833,12 @@ void FUN_00995690(int param_1,undefined4 param_2,int param_3,undefined4 param_4,
 
 
 
-// 00995910  FUN_00995910
+// 00995910  Pool_FindOrAllocateNode
 
-/* AI guess (low): Pool_FindOrAllocateNode - finds node by key or allocates from free list */
+/* AI guess (low): Pool_FindOrAllocateNode - finds node by key or allocates from free list
+   AI name (med): Finds node by key or allocates from free list */
 
-undefined4 * FUN_00995910(int param_1)
+undefined4 * Pool_FindOrAllocateNode(int param_1)
 
 {
   undefined4 *puVar1;
@@ -9926,7 +9977,7 @@ undefined4 Sound_QueueEvent(int *param_1,undefined4 param_2,undefined4 param_3,u
   
   lpCriticalSection = (LPCRITICAL_SECTION)(in_ECX + 0x24);
   EnterCriticalSection(lpCriticalSection);
-  iVar1 = FUN_00995910(param_1[6]);
+  iVar1 = Pool_FindOrAllocateNode(param_1[6]);
   if (iVar1 != 0) {
     iVar2 = Pool_InitFreeList(8,0xffffffff,DAT_01106dd4);
     if (iVar2 == 1) {
@@ -9951,12 +10002,13 @@ undefined4 Sound_QueueEvent(int *param_1,undefined4 param_2,undefined4 param_3,u
 
 
 
-// 00995b30  FUN_00995b30
+// 00995b30  Events_DispatchToListenerEntry
 
 /* AI guess (low): Event_DispatchToListeners - Looks up listener entry, invokes callback and sends
-   message */
+   message
+   AI name (med): Looks up listener entry, invokes callback, sends */
 
-void FUN_00995b30(int param_1,int param_2)
+void Events_DispatchToListenerEntry(int param_1,int param_2)
 
 {
   int in_ECX;
@@ -10047,7 +10099,7 @@ void Registry_RemoveLocked(int param_1,undefined4 param_2)
     }
     if (piVar1 + 4 != (int *)0x0) {
       List_EraseById(param_2);
-      FUN_00995b30(param_1,piVar1 + 4);
+      Events_DispatchToListenerEntry(param_1,piVar1 + 4);
     }
   }
   LeaveCriticalSection(lpCriticalSection);
@@ -10080,7 +10132,7 @@ void Registry_UnregisterEntry(int param_1)
     }
     if (piVar1 + 4 != (int *)0x0) {
       piVar1[0xc] = piVar1[0xc] + -1;
-      FUN_00995b30(param_1,piVar1 + 4);
+      Events_DispatchToListenerEntry(param_1,piVar1 + 4);
     }
   }
   LeaveCriticalSection(lpCriticalSection);
@@ -10147,7 +10199,8 @@ void List_ReleaseAllThenFlush(void)
 // 00995e90  FUN_00995e90
 
 /* AI guess (low): Table_LookupEntryWithIndex_00995e90 - indexed table lookup with sentinel -1
-   handling */
+   handling
+   AI guess (low): Table_LookupEntryWithIndex - Indexed table lookup with -1 sentinel */
 
 int FUN_00995e90(int param_1,undefined4 *param_2,undefined1 *param_3)
 
@@ -10373,11 +10426,12 @@ LAB_009961d8:
 
 
 
-// 00996240  FUN_00996240
+// 00996240  Stream_ReadNestedRecords
 
-/* AI guess (low): Stream_ReadNestedRecords - Reads record groups from stream with helpers */
+/* AI guess (low): Stream_ReadNestedRecords - Reads record groups from stream with helpers
+   AI name (med): Reads record groups from stream via helpers */
 
-int FUN_00996240(int param_1)
+int Stream_ReadNestedRecords(int param_1)
 
 {
   int iVar1;
@@ -10403,7 +10457,7 @@ int FUN_00996240(int param_1)
            (iVar4 = Stream_ReadChecked(&param_1,4), iVar4 == 1))) {
       iVar4 = 1;
       if ((param_1 != 0) && (iVar1 = Stream_GetBufferPointer(param_1), iVar1 != 0)) {
-        iVar4 = FUN_00994780(local_24,local_18,iVar1,param_1);
+        iVar4 = Factory_RegisterAndInit(local_24,local_18,iVar1,param_1);
         MemMgr_FreeBuffer();
       }
       if (iVar4 != 1) {
@@ -10425,7 +10479,8 @@ int FUN_00996240(int param_1)
           Stream_ReadChecked(&local_28,4);
           iVar1 = Stream_GetBufferPointer(local_28 * 0xc);
           if (iVar1 != 0) {
-            iVar4 = FUN_009945a0(local_24,local_8,local_c,local_10,local_14,iVar1,local_28);
+            iVar4 = Class_RegisterResourceEntry
+                              (local_24,local_8,local_c,local_10,local_14,iVar1,local_28);
             MemMgr_FreeBuffer();
           }
           uVar2 = uVar2 + 1;
@@ -10445,11 +10500,12 @@ int FUN_00996240(int param_1)
 
 
 
-// 00996400  FUN_00996400
+// 00996400  Audio_ReadPackedStreamData
 
-/* AI guess (low): Audio_ReadPackedStreamData - reads stream blocks with memory manager allocs */
+/* AI guess (low): Audio_ReadPackedStreamData - reads stream blocks with memory manager allocs
+   AI name (med): Reads stream blocks with memory manager allocs */
 
-int FUN_00996400(int param_1)
+int Audio_ReadPackedStreamData(int param_1)
 
 {
   int iVar1;
@@ -10852,7 +10908,8 @@ AKRESULT Sound_UnloadAllBanks(void)
 
 // 00997040  FUN_00997040
 
-/* AI guess (low): Unk_LockedScan_00997040 - Locked list scan with helper */
+/* AI guess (low): Unk_LockedScan_00997040 - Locked list scan with helper
+   AI guess (low): Table_LockedScanStrHash - Locked list scan with string hash helper */
 
 int FUN_00997040(ushort *param_1)
 
@@ -11106,7 +11163,8 @@ uint Pool8_Allocate(void)
 
 // 009973f0  FUN_009973f0
 
-/* AI guess (low): Wrap_Forward_996db0 - Forwards to FUN_00996db0 */
+/* AI guess (low): Wrap_Forward_996db0 - Forwards to FUN_00996db0
+   AI guess (low): Wrap_Vec_GrowQword - Forwards to qword vector grow helper */
 
 uint FUN_009973f0(void)
 
@@ -11356,7 +11414,8 @@ void Class_DestroyLocks(byte param_1)
 
 // 009977c0  FUN_009977c0
 
-/* AI guess (low): Wrap_Forward_997160 - Forwards to FUN_00997160 */
+/* AI guess (low): Wrap_Forward_997160 - Forwards to FUN_00997160
+   AI guess (low): Wrap_IntArrayGrow - Forwards to int array grow helper */
 
 undefined4 * FUN_009977c0(undefined4 param_1)
 
@@ -11503,7 +11562,8 @@ LAB_0099792c:
 
 // 009979d0  FUN_009979d0
 
-/* AI guess (low): Wrap_Call_00996d10 - Thin wrapper around one helper */
+/* AI guess (low): Wrap_Call_00996d10 - Thin wrapper around one helper
+   AI guess (low): Wrap_Call_00996D10 - Thin wrapper; calls 8-byte vector grow */
 
 int * FUN_009979d0(int param_1,int param_2)
 
@@ -11956,12 +12016,13 @@ LAB_009981ec:
 
 
 
-// 00998210  FUN_00998210
+// 00998210  Resource_LoadByIdCheck
 
 /* AI guess (low): Resource_LoadByIdCheck - Looks up resource by id, loads or queues it, returns
-   status */
+   status
+   AI name (med): Looks up resource by id, loads or queues it */
 
-int FUN_00998210(int param_1,undefined4 param_2,undefined4 param_3)
+int Resource_LoadByIdCheck(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 uVar1;
@@ -12039,7 +12100,7 @@ int FUN_00998350(int param_1,undefined4 param_2)
       return 2;
     }
     EnterCriticalSection((LPCRITICAL_SECTION)&DAT_0195ae80);
-    iVar4 = FUN_009adfd0(puVar2,*(undefined4 *)(param_1 + 4));
+    iVar4 = Stream_ParseHeaderChunk(puVar2,*(undefined4 *)(param_1 + 4));
     if (iVar4 != 1) {
       (**(code **)(*piVar3 + 8))();
     }
@@ -12074,13 +12135,13 @@ int Sound_LookupOrCreate(int param_1,undefined4 param_2)
   uVar1 = *puVar2;
   piVar3 = (int *)HashTable_FindAndRef(uVar1);
   if (piVar3 == (int *)0x0) {
-    piVar3 = (int *)FUN_009b0390(uVar1);
+    piVar3 = (int *)Obj_CreateAndInit140(uVar1);
     if (piVar3 == (int *)0x0) {
       MemMgr_FreeBuffer();
       return 2;
     }
     EnterCriticalSection((LPCRITICAL_SECTION)&DAT_0195ae80);
-    iVar4 = FUN_009b1200(puVar2,*(undefined4 *)(param_1 + 4));
+    iVar4 = Class_DeserializeState(puVar2,*(undefined4 *)(param_1 + 4));
     if (iVar4 != 1) {
       (**(code **)(*piVar3 + 8))();
     }
@@ -12095,11 +12156,12 @@ LAB_009984ef:
 
 
 
-// 00998510  FUN_00998510
+// 00998510  Resolve_ObjectById
 
-/* AI guess (low): Resolve_ObjectById - looks up id in tables, locks, returns status */
+/* AI guess (low): Resolve_ObjectById - looks up id in tables, locks, returns status
+   AI name (med): Looks up id in tables under lock, returns status */
 
-int FUN_00998510(int param_1,undefined4 param_2)
+int Resolve_ObjectById(int param_1,undefined4 param_2)
 
 {
   undefined4 uVar1;
@@ -12121,7 +12183,7 @@ int FUN_00998510(int param_1,undefined4 param_2)
       return 2;
     }
     EnterCriticalSection((LPCRITICAL_SECTION)&DAT_0195ae80);
-    iVar4 = FUN_009b23e0(puVar2,*(undefined4 *)(param_1 + 4));
+    iVar4 = Net_ReadEntryArrayAndRegistry(puVar2,*(undefined4 *)(param_1 + 4));
     if (iVar4 != 1) {
       (**(code **)(*piVar3 + 8))();
     }
@@ -12156,13 +12218,13 @@ int Bank_LoadById(int param_1,undefined4 param_2)
   uVar1 = *puVar2;
   piVar3 = (int *)HashTable_FindAndRef(uVar1);
   if (piVar3 == (int *)0x0) {
-    piVar3 = (int *)FUN_009b2b70(uVar1);
+    piVar3 = (int *)Factory_CreateAcObjectInsert(uVar1);
     if (piVar3 == (int *)0x0) {
       MemMgr_FreeBuffer();
       return 2;
     }
     EnterCriticalSection((LPCRITICAL_SECTION)&DAT_0195ae80);
-    iVar4 = FUN_009b2800(puVar2,*(undefined4 *)(param_1 + 4));
+    iVar4 = Net_ReadCountedArray(puVar2,*(undefined4 *)(param_1 + 4));
     if (iVar4 != 1) {
       (**(code **)(*piVar3 + 8))();
     }
@@ -12245,7 +12307,7 @@ int Resource_LookupOrCreate(int param_1,undefined4 param_2)
   }
   uVar1 = puVar3[1];
   uVar2 = *puVar3;
-  piVar4 = (int *)FUN_0098cba0(uVar2);
+  piVar4 = (int *)Hash_LookupLockedRef(uVar2);
   if (piVar4 == (int *)0x0) {
     piVar4 = (int *)Dispatch_ByCategoryCode(uVar1,uVar2);
     if (piVar4 == (int *)0x0) {
@@ -12268,11 +12330,12 @@ LAB_0099889e:
 
 
 
-// 009988c0  FUN_009988c0
+// 009988c0  Network_HandleMessageType4
 
-/* AI guess (low): Network_HandleMessageType4 - resolves object and calls handler */
+/* AI guess (low): Network_HandleMessageType4 - resolves object and calls handler
+   AI name (med): Resolves object, calls handler for message type 4 */
 
-int FUN_009988c0(int param_1,undefined4 param_2)
+int Network_HandleMessageType4(int param_1,undefined4 param_2)
 
 {
   undefined4 uVar1;
@@ -12288,7 +12351,7 @@ int FUN_009988c0(int param_1,undefined4 param_2)
   uVar1 = *puVar2;
   piVar3 = (int *)HashTable_FindAndRef(uVar1);
   if (piVar3 == (int *)0x0) {
-    piVar3 = (int *)FUN_009a7e30(uVar1);
+    piVar3 = (int *)Obj_CreateWithVtable(uVar1);
     if (piVar3 == (int *)0x0) {
       MemMgr_FreeBuffer();
       return 2;
@@ -12615,13 +12678,13 @@ int Network_ProcessMessageList(undefined4 param_1,undefined4 param_2)
           iVar2 = Sound_GetOrCreateObject(&local_10,param_1,&local_18);
           break;
         case 2:
-          iVar2 = FUN_00998210(&local_10,param_1,param_2);
+          iVar2 = Resource_LoadByIdCheck(&local_10,param_1,param_2);
           break;
         case 3:
           iVar2 = Resource_LookupOrCreate(&local_10,param_1);
           break;
         case 4:
-          iVar2 = FUN_009988c0(&local_10,param_1);
+          iVar2 = Network_HandleMessageType4(&local_10,param_1);
           break;
         case 5:
           iVar2 = FUN_00998350(&local_10,param_1,param_2);
@@ -12636,7 +12699,7 @@ int Network_ProcessMessageList(undefined4 param_1,undefined4 param_2)
           iVar2 = Resource_LoadOrCreate(&local_10,param_1);
           break;
         case 9:
-          iVar2 = FUN_00998510(&local_10,param_1,param_2);
+          iVar2 = Resolve_ObjectById(&local_10,param_1,param_2);
           break;
         default:
           local_18 = 0;
@@ -13016,13 +13079,15 @@ void List_FreeAllNodes(int *param_1)
 
 
 
-// 00999680  FUN_00999680
+// 00999680  Audio_SubmitEventWithDedupe
 
-/* AI guess (low): Audio_SubmitEventWithDedupe - looks up event id, dispatches or posts it */
+/* AI guess (low): Audio_SubmitEventWithDedupe - looks up event id, dispatches or posts it
+   AI name (med): Looks up event id, dispatches or posts it */
 
-int FUN_00999680(uint param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8,
-                int *param_9)
+int Audio_SubmitEventWithDedupe
+              (uint param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+              undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8,
+              int *param_9)
 
 {
   uint *puVar1;
@@ -13119,11 +13184,11 @@ LAB_009997d7:
       }
       else {
         if (local_20 == 0x52505846) {
-          iVar3 = FUN_00996240(local_1c);
+          iVar3 = Stream_ReadNestedRecords(local_1c);
           goto LAB_009997d7;
         }
         if (local_20 == 0x53564e45) {
-          iVar3 = FUN_00996400(local_1c);
+          iVar3 = Audio_ReadPackedStreamData(local_1c);
           goto LAB_009997d7;
         }
       }
@@ -13132,7 +13197,7 @@ LAB_009997d7:
     iVar3 = 7;
   }
 LAB_0099990c:
-  FUN_00992f10();
+  Class_ResetHandleField();
   iVar5 = 0xffffffff;
   if (iVar3 == 1) {
     uVar2 = 0x1f7;
@@ -13200,7 +13265,8 @@ undefined4 Pool_DestroyRefItems(void)
 
 // 00999a30  FUN_00999a30
 
-/* AI guess (low): CriticalSection_CallWrapped - locks and forwards call */
+/* AI guess (low): CriticalSection_CallWrapped - locks and forwards call
+   AI guess (low): CriticalSection_CallWrapped - Locks, sets wide string, unlocks */
 
 undefined4 FUN_00999a30(undefined4 param_1,undefined4 param_2)
 
@@ -13257,11 +13323,12 @@ int Map_GetOrCreateWideId(wchar_t *param_1,int *param_2)
 
 
 
-// 00999b30  FUN_00999b30
+// 00999b30  Pool_DestroyAndFree
 
-/* AI guess (low): Pool_DestroyAndFree - Frees pool memory via AK memory manager */
+/* AI guess (low): Pool_DestroyAndFree - Frees pool memory via AK memory manager
+   AI name (med): Frees pool memory via AK memory manager */
 
-undefined4 FUN_00999b30(void)
+undefined4 Pool_DestroyAndFree(void)
 
 {
   void *pvVar1;
@@ -13286,13 +13353,14 @@ undefined4 FUN_00999b30(void)
 
 
 
-// 00999bb0  FUN_00999bb0
+// 00999bb0  Audio_ProcessQueueEntry
 
 /* WARNING: Removing unreachable block (ram,0x00999ce7) */
 /* AI guess (low): Audio_ProcessQueueEntry - Critical-section queue processing with dispatch;
-   truncated */
+   truncated
+   AI name (med): Critical-section queue processing, pool release, bank unload */
 
-int FUN_00999bb0(void)
+int Audio_ProcessQueueEntry(void)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -13356,7 +13424,7 @@ int FUN_00999bb0(void)
     puVar3 = puVar3 + 1;
     puVar4 = puVar4 + 1;
   }
-  iVar2 = FUN_00999680();
+  iVar2 = Audio_SubmitEventWithDedupe();
   if (iVar2 == 0x45) {
     iVar2 = 1;
   }
@@ -13398,7 +13466,7 @@ undefined4 Thread_WaitTwoHandles(int param_1)
   DVar1 = WaitForMultipleObjects(2,&local_8,0,0xffffffff);
   while (DVar1 != 0) {
     if (DVar1 == 1) {
-      FUN_00999bb0();
+      Audio_ProcessQueueEntry();
     }
     DVar1 = WaitForMultipleObjects(2,&local_8,0,0xffffffff);
   }
@@ -13433,7 +13501,8 @@ char Worker_StartThread(void)
 
 // 00999e10  FUN_00999e10
 
-/* AI guess (low): Obj_InitAllocatorPool - initializes pool fields via allocator calls */
+/* AI guess (low): Obj_InitAllocatorPool - initializes pool fields via allocator calls
+   AI guess (low): Obj_InitAllocatorPool - Initializes pool fields via allocator calls */
 
 void FUN_00999e10(void)
 
@@ -13905,7 +13974,8 @@ undefined4 Net_QueryLatencyEstimate(int param_1,uint *param_2)
 
 // 0099a5c0  FUN_0099a5c0
 
-/* AI guess (low): Wrap_LockedCall_0099a2a0 - locks critical section, calls helper, returns one */
+/* AI guess (low): Wrap_LockedCall_0099a2a0 - locks critical section, calls helper, returns one
+   AI guess (low): Wrap_LockedCall_0099A2A0 - Locks, calls helper, returns one */
 
 undefined4 FUN_0099a5c0(undefined4 param_1)
 
@@ -13920,11 +13990,12 @@ undefined4 FUN_0099a5c0(undefined4 param_1)
 
 
 
-// 0099a660  FUN_0099a660
+// 0099a660  Score_ComputeWithCandidates
 
-/* AI guess (low): Score_ComputeWithCandidates - computes bounded score from candidate list */
+/* AI guess (low): Score_ComputeWithCandidates - computes bounded score from candidate list
+   AI name (med): Computes bounded score from candidate list, vec3 distance */
 
-uint FUN_0099a660(int param_1)
+uint Score_ComputeWithCandidates(int param_1)
 
 {
   undefined1 uVar1;
@@ -13993,13 +14064,13 @@ LAB_0099a768:
 
 
 
-// 0099a780  thunk_FUN_009c8fb0
+// 0099a780  Handles_ForEachMatchingNotify
 // (thunk/external - skipped)
 
 // 0099a790  AK::SoundEngine::CancelBankCallbackCookie_dup
 // (thunk/external - skipped)
 
-// 0099a7a0  thunk_FUN_009c9030
+// 0099a7a0  Handles_ForEachMatchingIdApply
 // (thunk/external - skipped)
 
 // 0099a7b0  AK::SoundEngine::CancelBankCallbackCookie_dup
@@ -14011,23 +14082,24 @@ LAB_0099a768:
 // 0099a7d0  AK::SoundEngine::CancelBankCallbackCookie_dup
 // (thunk/external - skipped)
 
-// 0099a7e0  thunk_FUN_009c9130
+// 0099a7e0  Handles_ForEachMatchingIdApplyB
 // (thunk/external - skipped)
 
 // 0099a7f0  AK::SoundEngine::CancelBankCallbackCookie_dup
 // (thunk/external - skipped)
 
-// 0099a800  thunk_FUN_009c91b0
+// 0099a800  Handles_ForEachMatchingIdNotify
 // (thunk/external - skipped)
 
-// 0099a810  thunk_FUN_009c7f50
+// 0099a810  Wrap_ForwardIfGlobalSet
 // (thunk/external - skipped)
 
-// 0099a820  FUN_0099a820
+// 0099a820  Audio_LockedRemoveMatching
 
-/* AI guess (low): Unk_LockedUpdate - Locked call sequence with helpers */
+/* AI guess (low): Unk_LockedUpdate - Locked call sequence with helpers
+   AI name (med): Locked sound entry value lookup and removal */
 
-void FUN_0099a820(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Audio_LockedRemoveMatching(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -14053,7 +14125,7 @@ void Lock_CallUnderCriticalSection(undefined4 param_1,undefined4 param_2)
   int iVar1;
   
   w_EnterCriticalSection();
-  iVar1 = FUN_009c7ff0();
+  iVar1 = Getter_ActiveCueValue();
   if (iVar1 != 0) {
     Audio_RemoveMatchingEntry(iVar1,param_1,param_2,0);
   }
@@ -14063,11 +14135,12 @@ void Lock_CallUnderCriticalSection(undefined4 param_1,undefined4 param_2)
 
 
 
-// 0099a890  FUN_0099a890
+// 0099a890  Audio_PlayEventLocked
 
-/* AI guess (low): Audio_PlayEventLocked - critical section guarded call with event parameters */
+/* AI guess (low): Audio_PlayEventLocked - critical section guarded call with event parameters
+   AI name (med): Guarded call with event value lookup */
 
-void FUN_0099a890(undefined4 param_1,int param_2)
+void Audio_PlayEventLocked(undefined4 param_1,int param_2)
 
 {
   int iVar1;
@@ -14075,9 +14148,9 @@ void FUN_0099a890(undefined4 param_1,int param_2)
   w_EnterCriticalSection();
   iVar1 = Sound_GetEntryValueById(param_1);
   if (iVar1 != 0) {
-    FUN_009a5a20(iVar1,*(undefined4 *)(param_2 + 4),*(undefined4 *)(param_2 + 8),
-                 *(undefined4 *)(param_2 + 0xc),*(undefined4 *)(param_2 + 0x18),
-                 *(undefined4 *)(param_2 + 0x10),*(undefined4 *)(param_2 + 0x14),0,0);
+    Audio_PlayEvent(iVar1,*(undefined4 *)(param_2 + 4),*(undefined4 *)(param_2 + 8),
+                    *(undefined4 *)(param_2 + 0xc),*(undefined4 *)(param_2 + 0x18),
+                    *(undefined4 *)(param_2 + 0x10),*(undefined4 *)(param_2 + 0x14),0,0);
   }
   w_LeaveCriticalSection();
   return;
@@ -14088,7 +14161,8 @@ void FUN_0099a890(undefined4 param_1,int param_2)
 // 0099a8e0  FUN_0099a8e0
 
 /* AI guess (low): Wrap_ForwardLocked_0099a8e0 - Enters critical section, forwards parameters,
-   leaves */
+   leaves
+   AI guess (low): Wrap_ForwardLocked_0099A8E0 - Locks, forwards parameters, unlocks */
 
 void FUN_0099a8e0(int param_1)
 
@@ -14096,11 +14170,11 @@ void FUN_0099a8e0(int param_1)
   int iVar1;
   
   w_EnterCriticalSection();
-  iVar1 = FUN_009c7ff0();
+  iVar1 = Getter_ActiveCueValue();
   if (iVar1 != 0) {
-    FUN_009a5a20(iVar1,*(undefined4 *)(param_1 + 4),*(undefined4 *)(param_1 + 8),
-                 *(undefined4 *)(param_1 + 0xc),*(undefined4 *)(param_1 + 0x18),
-                 *(undefined4 *)(param_1 + 0x10),*(undefined4 *)(param_1 + 0x14),0,0);
+    Audio_PlayEvent(iVar1,*(undefined4 *)(param_1 + 4),*(undefined4 *)(param_1 + 8),
+                    *(undefined4 *)(param_1 + 0xc),*(undefined4 *)(param_1 + 0x18),
+                    *(undefined4 *)(param_1 + 0x10),*(undefined4 *)(param_1 + 0x14),0,0);
   }
   w_LeaveCriticalSection();
   return;
@@ -14139,7 +14213,7 @@ void Global_CallLockedHandler(undefined4 param_1,undefined4 param_2,undefined4 p
   undefined4 *puVar1;
   
   w_EnterCriticalSection();
-  puVar1 = (undefined4 *)FUN_009c7ff0();
+  puVar1 = (undefined4 *)Getter_ActiveCueValue();
   if (puVar1 != (undefined4 *)0x0) {
     (**(code **)*puVar1)(param_1,param_2,param_3);
   }
@@ -14152,11 +14226,12 @@ void Global_CallLockedHandler(undefined4 param_1,undefined4 param_2,undefined4 p
 // 0099a980  Audio_StopMatchingId
 // (thunk/external - skipped)
 
-// 0099a9a0  FUN_0099a9a0
+// 0099a9a0  Class_LockedForward
 
-/* AI guess (low): Class_LockedForward - enters critical section, forwards to helper */
+/* AI guess (low): Class_LockedForward - enters critical section, forwards to helper
+   AI name (med): Locks, field lookup for id, removes matching entry */
 
-void FUN_0099a9a0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Class_LockedForward(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -14172,11 +14247,12 @@ void FUN_0099a9a0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 0099a9e0  FUN_0099a9e0
+// 0099a9e0  Net_UpdateEntry
 
-/* AI guess (low): Net_UpdateEntry - Locks and forwards entry fields to helper */
+/* AI guess (low): Net_UpdateEntry - Locks and forwards entry fields to helper
+   AI name (med): Locks, forwards entry fields to helper */
 
-void FUN_0099a9e0(undefined4 param_1,int param_2)
+void Net_UpdateEntry(undefined4 param_1,int param_2)
 
 {
   int iVar1;
@@ -14184,9 +14260,9 @@ void FUN_0099a9e0(undefined4 param_1,int param_2)
   w_EnterCriticalSection();
   iVar1 = List_GetFieldForId(param_1);
   if (iVar1 != 0) {
-    FUN_009a5a20(iVar1,*(undefined4 *)(param_2 + 4),*(undefined4 *)(param_2 + 0xc),
-                 *(undefined4 *)(param_2 + 8),*(undefined4 *)(param_2 + 0x18),
-                 *(undefined4 *)(param_2 + 0x10),*(undefined4 *)(param_2 + 0x14),0,0);
+    Audio_PlayEvent(iVar1,*(undefined4 *)(param_2 + 4),*(undefined4 *)(param_2 + 0xc),
+                    *(undefined4 *)(param_2 + 8),*(undefined4 *)(param_2 + 0x18),
+                    *(undefined4 *)(param_2 + 0x10),*(undefined4 *)(param_2 + 0x14),0,0);
   }
   w_LeaveCriticalSection();
   return;
@@ -14437,18 +14513,20 @@ undefined4 Queue_PushLockedTail(int param_1,undefined4 param_2,int param_3)
   DAT_0195af00 = DAT_0195af00 + 1;
   DAT_0195aefc = param_1;
   LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_0195af04);
-  FUN_009bc180();
+  Obj_UpdateRandomSumAndNotify();
   uVar1 = Class_ApplyStateTransition(param_2,param_3 == 1);
   return uVar1;
 }
 
 
 
-// 0099b270  FUN_0099b270
+// 0099b270  Audio_DispatchByTypeId
 
-/* AI guess (low): Audio_DispatchByTypeId - iterates entries dispatching by op code 3 4 5 */
+/* AI guess (low): Audio_DispatchByTypeId - iterates entries dispatching by op code 3 4 5
+   AI name (med): Iterates entries, dispatching by op codes 3, 4, 5 */
 
-undefined4 FUN_0099b270(int param_1,int param_2,int param_3,undefined4 param_4,undefined4 param_5)
+undefined4
+Audio_DispatchByTypeId(int param_1,int param_2,int param_3,undefined4 param_4,undefined4 param_5)
 
 {
   int iVar1;
@@ -14458,13 +14536,13 @@ undefined4 FUN_0099b270(int param_1,int param_2,int param_3,undefined4 param_4,u
     if ((*(int *)(iVar1 + 0x60) == param_2) &&
        ((param_3 == 0 || (*(int *)(iVar1 + 0x80) == param_3)))) {
       if (param_1 == 3) {
-        FUN_009bd6f0(param_4);
+        Player_TryStartSequence(param_4);
       }
       else if (param_1 == 4) {
-        FUN_009bd7f0(param_4);
+        Player_StartVoiceSynchronized(param_4);
       }
       else if (param_1 == 5) {
-        FUN_009bd8c0(param_4,param_5);
+        Player_StopVoiceSynchronized(param_4,param_5);
       }
     }
   }
@@ -14495,7 +14573,8 @@ bool Voice_StealLowestPriority(char param_1,int param_2,undefined4 param_3)
     do {
       if ((((param_2 == 0) || (*(int *)(iVar4 + 0x80) == param_2)) &&
           (cVar2 = *(char *)(iVar4 + 0xb0), cVar2 < param_1)) &&
-         ((cVar3 = FUN_009bb840(param_3), cVar3 != '\0' && ((*(byte *)(iVar4 + 0xad) & 8) == 0)))) {
+         ((cVar3 = Node_QueryFlagIfEnabled(param_3), cVar3 != '\0' &&
+          ((*(byte *)(iVar4 + 0xad) & 8) == 0)))) {
         iVar5 = iVar4;
         param_1 = cVar2;
       }
@@ -14503,7 +14582,7 @@ bool Voice_StealLowestPriority(char param_1,int param_2,undefined4 param_3)
       iVar4 = *piVar1;
     } while (*piVar1 != 0);
     if (iVar5 != 0) {
-      FUN_009bdd90();
+      Player_SetFlag8AndStart();
     }
   }
   LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_0195af04);
@@ -14536,11 +14615,12 @@ undefined4 Pool_AllocNode(void)
 
 
 
-// 0099b580  FUN_0099b580
+// 0099b580  AK_TryGrowPool
 
-/* AI guess (low): AK_TryGrowPool - allocates a pool chunk when under limit */
+/* AI guess (low): AK_TryGrowPool - allocates a pool chunk when under limit
+   AI name (med): Allocates pool chunk when under limit */
 
-undefined4 FUN_0099b580(void)
+undefined4 AK_TryGrowPool(void)
 
 {
   undefined4 *puVar1;
@@ -14560,11 +14640,12 @@ undefined4 FUN_0099b580(void)
 
 
 
-// 0099b620  FUN_0099b620
+// 0099b620  AK_MemoryAllocate
 
-/* AI guess (low): AK_MemoryAllocate - Allocates via AK memory manager */
+/* AI guess (low): AK_MemoryAllocate - Allocates via AK memory manager
+   AI name (high): Allocates via AK memory manager */
 
-undefined4 FUN_0099b620(void)
+undefined4 AK_MemoryAllocate(void)
 
 {
   undefined4 *puVar1;
@@ -14603,7 +14684,7 @@ undefined4 Sound_StartPlayback(int *param_1,undefined4 param_2,undefined4 param_
   
   uStack_1c = param_3;
   uVar5 = 2;
-  uVar1 = FUN_0099a660();
+  uVar1 = Score_ComputeWithCandidates();
   uStack_1c = 0;
   cVar2 = (**(code **)(*param_1 + 100))(uVar1,param_3,1,0);
   if (cVar2 == '\0') {
@@ -14618,7 +14699,7 @@ undefined4 Sound_StartPlayback(int *param_1,undefined4 param_2,undefined4 param_
                  Ctor_CriticalSectionObj_009bd310
                            (param_1,unaff_EBX,param_3,unaff_retaddr,uVar1,0,uVar1),
        puVar4 != (undefined4 *)0x0)) {
-      iVar3 = FUN_009bd4d0(&uStack_1c);
+      iVar3 = Session_JoinOrAttachPlayer(&uStack_1c);
       if (iVar3 == 1) {
         puVar4[0x35] = param_3;
         uVar5 = Queue_PushLockedTail(puVar4,uStack_4,param_2);
@@ -14651,7 +14732,7 @@ Sound_StartPlayback(int *param_1,undefined4 param_2,undefined4 param_3,undefined
   undefined4 unaff_EBP;
   int unaff_retaddr;
   
-  uVar1 = FUN_0099a660(param_3);
+  uVar1 = Score_ComputeWithCandidates(param_3);
   uVar5 = param_3;
   cVar2 = (**(code **)(*param_1 + 100))(uVar1,param_3,1,0,0);
   if (cVar2 == '\0') {
@@ -14661,9 +14742,10 @@ Sound_StartPlayback(int *param_1,undefined4 param_2,undefined4 param_3,undefined
     iVar3 = Wrap_AkMalloc_009c7590(0x1a0,DAT_01106dd8);
     if ((iVar3 != 0) &&
        (puVar4 = (undefined4 *)
-                 FUN_009be500(param_1,unaff_EBP,param_3,unaff_retaddr,uVar1,param_2,param_5,param_6,
-                              uVar1), puVar4 != (undefined4 *)0x0)) {
-      iVar3 = FUN_009be2d0(*(undefined4 *)(unaff_retaddr + 8));
+                 Ctor_CriticalSectionObjFromParams
+                           (param_1,unaff_EBP,param_3,unaff_retaddr,uVar1,param_2,param_5,param_6,
+                            uVar1), puVar4 != (undefined4 *)0x0)) {
+      iVar3 = Obj_ProcessPendingStates(*(undefined4 *)(unaff_retaddr + 8));
       if (iVar3 == 1) {
         puVar4[0x35] = param_4;
         uVar5 = Queue_PushLockedTail(puVar4,2,param_3);
@@ -14681,23 +14763,24 @@ Sound_StartPlayback(int *param_1,undefined4 param_2,undefined4 param_3,undefined
 
 // 0099b920  FUN_0099b920
 
-/* AI guess (low): Wrap_CallWithTypeThree - Thin wrapper calling helper with constant type 3 */
+/* AI guess (low): Wrap_CallWithTypeThree - Thin wrapper calling helper with constant type 3
+   AI guess (low): Wrap_CallWithTypeThree - Calls helper with constant type 3 */
 
 void FUN_0099b920(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
-  FUN_0099b270(3,param_1,param_2,param_3,0);
+  Audio_DispatchByTypeId(3,param_1,param_2,param_3,0);
   return;
 }
 
 
 
-// 0099b940  FUN_0099b940
+// 0099b940  Registry_ForEachMatchingDispatch
 
 /* AI guess (low): Registry_ForEachMatchingDispatch - locks registry, dispatches to matching entries
-    */
+   AI name (med): Locks registry, dispatches to matching entries */
 
-undefined4 FUN_0099b940(int param_1,int param_2,undefined4 param_3)
+undefined4 Registry_ForEachMatchingDispatch(int param_1,int param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -14706,7 +14789,7 @@ undefined4 FUN_0099b940(int param_1,int param_2,undefined4 param_3)
   for (iVar1 = DAT_0195aef8; iVar1 != 0; iVar1 = *(int *)(iVar1 + 0xc)) {
     if ((*(int *)(iVar1 + 0x60) == param_1) &&
        ((param_2 == 0 || (*(int *)(iVar1 + 0x80) == param_2)))) {
-      FUN_009bd7f0(param_3);
+      Player_StartVoiceSynchronized(param_3);
     }
   }
   LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_0195af04);
@@ -14729,7 +14812,7 @@ Lookup_NotifyMatchingEntries(int param_1,int param_2,undefined4 param_3,undefine
   for (iVar1 = DAT_0195aef8; iVar1 != 0; iVar1 = *(int *)(iVar1 + 0xc)) {
     if ((*(int *)(iVar1 + 0x60) == param_1) &&
        ((param_2 == 0 || (*(int *)(iVar1 + 0x80) == param_2)))) {
-      FUN_009bd8c0(param_3,param_4);
+      Player_StopVoiceSynchronized(param_3,param_4);
     }
   }
   LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_0195af04);
@@ -14961,11 +15044,13 @@ undefined4 Pool_AllocAndStorePair(undefined4 param_1,undefined4 param_2)
 
 
 
-// 0099bd70  FUN_0099bd70
+// 0099bd70  Pool_AllocRecord4Dwords
 
-/* AI guess (low): Pool_AllocRecord4Dwords - Allocates record and stores four dword values */
+/* AI guess (low): Pool_AllocRecord4Dwords - Allocates record and stores four dword values
+   AI name (med): Allocates record, stores four dwords */
 
-undefined4 FUN_0099bd70(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+undefined4
+Pool_AllocRecord4Dwords(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined4 *puVar1;
@@ -15000,22 +15085,22 @@ void Sound_ProcessCommandQueue(void)
   do {
     switch(piVar2[1]) {
     case 0:
-      FUN_009c9b60(piVar2[2],0);
+      Req_PostRecordCodeFromFlag(piVar2[2],0);
       break;
     case 1:
-      FUN_009c9b60(piVar2[2],1);
+      Req_PostRecordCodeFromFlag(piVar2[2],1);
       break;
     case 2:
-      FUN_009c9c00(piVar2[2]);
+      Req_PostRecordCode5(piVar2[2]);
       break;
     case 3:
-      FUN_009c9bc0(piVar2[2]);
+      Lookup_ProbeRecordCode2(piVar2[2]);
       break;
     case 4:
-      FUN_009c9c50(piVar2[2]);
+      Audio_PostRecordCode3(piVar2[2]);
       break;
     case 5:
-      FUN_009c9ca0(piVar2[2]);
+      Audio_PostRecordCode4(piVar2[2]);
     }
     piVar1 = (int *)*piVar2;
     if (piVar2 == DAT_01106e90) {
@@ -15090,7 +15175,8 @@ void MemoryMgr_FreeWrapper(int param_1)
 
 // 0099bf60  FUN_0099bf60
 
-/* AI guess (low): Query_CheckContainsKey - wrapper returning one or two from lookup result */
+/* AI guess (low): Query_CheckContainsKey - wrapper returning one or two from lookup result
+   AI guess (low): Query_CheckContainsKey - Returns one or two from lookup result */
 
 int FUN_0099bf60(undefined4 param_1,undefined4 param_2)
 
@@ -15711,7 +15797,8 @@ undefined4 Array8_Grow(int param_1)
 
 // 0099cf20  FUN_0099cf20
 
-/* AI guess (low): Wrap_AudioReset - forwards to FUN_0099c6a0 */
+/* AI guess (low): Wrap_AudioReset - forwards to FUN_0099c6a0
+   AI guess (low): Wrap_AudioReset - Forwards to 0099c6a0 reset */
 
 void FUN_0099cf20(void)
 
@@ -16101,7 +16188,8 @@ undefined4 Map_GetOrDefault(int param_1)
 
 // 0099d6c0  FUN_0099d6c0
 
-/* AI guess (low): Map_FindNestedValue - Two-level map lookup returning value */
+/* AI guess (low): Map_FindNestedValue - Two-level map lookup returning value
+   AI guess (low): Map_FindNestedValue - Two-level map lookup returns value */
 
 int FUN_0099d6c0(int param_1,int param_2)
 
@@ -16136,11 +16224,12 @@ LAB_0099d6e6:
 
 
 
-// 0099d720  FUN_0099d720
+// 0099d720  Table_RemoveNestedEntry
 
-/* AI guess (low): Table_RemoveNestedEntry - finds nested entry by two keys, releases it */
+/* AI guess (low): Table_RemoveNestedEntry - finds nested entry by two keys, releases it
+   AI name (med): Finds nested entry by two keys, releases it */
 
-undefined4 FUN_0099d720(int param_1,int param_2)
+undefined4 Table_RemoveNestedEntry(int param_1,int param_2)
 
 {
   int *piVar1;
@@ -16188,7 +16277,8 @@ LAB_0099d747:
 
 // 0099d820  FUN_0099d820
 
-/* AI guess (low): Wrap_99d720 - Forwards to FUN_0099d720 */
+/* AI guess (low): Wrap_99d720 - Forwards to FUN_0099d720
+   AI guess (low): Wrap_NestedRemove - Forwards to nested entry remove */
 
 undefined4 FUN_0099d820(void)
 
@@ -16207,7 +16297,7 @@ undefined4 FUN_0099d820(void)
       if (-1 < local_4 + -1) {
         iVar2 = (local_4 + -1) * 0x10;
         do {
-          FUN_0099d720(*puVar3,*(undefined4 *)(*(int *)(iVar1 + 0x14) + iVar2));
+          Table_RemoveNestedEntry(*puVar3,*(undefined4 *)(*(int *)(iVar1 + 0x14) + iVar2));
           iVar2 = iVar2 + -0x10;
           local_4 = local_4 + -1;
         } while (local_4 != 0);
@@ -16595,11 +16685,12 @@ void Pool_FlushFreeList(void)
 
 
 
-// 0099dd10  FUN_0099dd10
+// 0099dd10  PairList_FindAndDispatch
 
-/* AI guess (low): PairList_FindAndDispatch - searches pair list, dispatches on match */
+/* AI guess (low): PairList_FindAndDispatch - searches pair list, dispatches on match
+   AI name (med): Searches pair list, dispatches on match */
 
-undefined4 FUN_0099dd10(int param_1,undefined4 param_2)
+undefined4 PairList_FindAndDispatch(int param_1,undefined4 param_2)
 
 {
   int *piVar1;
@@ -16653,7 +16744,8 @@ undefined4 Table_RemoveKeyIfFound(int param_1,undefined4 param_2)
 
 // 0099ddb0  FUN_0099ddb0
 
-/* AI guess (low): Table_CheckPairRelation - Finds table pair and checks two helper results */
+/* AI guess (low): Table_CheckPairRelation - Finds table pair and checks two helper results
+   AI guess (low): Table_CheckPairRelation - Finds table pair, checks two helper results */
 
 undefined4
 FUN_0099ddb0(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,char param_5)
@@ -16686,11 +16778,12 @@ FUN_0099ddb0(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_
 
 
 
-// 0099dea0  FUN_0099dea0
+// 0099dea0  Obj_BuildAndDispatchRecord
 
-/* AI guess (low): Obj_BuildAndDispatchRecord - builds record with float constants and dispatches */
+/* AI guess (low): Obj_BuildAndDispatchRecord - builds record with float constants and dispatches
+   AI name (med): Builds record with float constants, dispatches listeners */
 
-void FUN_0099dea0(int param_1,int param_2,char param_3)
+void Obj_BuildAndDispatchRecord(int param_1,int param_2,char param_3)
 
 {
   int *piVar1;
@@ -16818,78 +16911,78 @@ void FUN_0099dea0(int param_1,int param_2,char param_3)
           fVar9 = (float10)Obj_GetFloat14();
           local_48 = (float)fVar9;
         }
-        if ((local_68 == local_64) && (iVar7 = FUN_009ba690(0), iVar7 == 0)) {
+        if ((local_68 == local_64) && (iVar7 = Obj_GetFieldByIndex4(0), iVar7 == 0)) {
           Float_SetIfChanged(local_64);
           bVar4 = true;
         }
         else {
           piStack_70 = piVar5 + 7;
-          iVar7 = FUN_009ba690(0);
+          iVar7 = Obj_GetFieldByIndex4(0);
           if (iVar7 == 0) {
             Float_SetIfChanged(local_68);
             uVar10 = 0;
             bVar4 = true;
-            uVar8 = FUN_009a01f0(&piStack_70,1,1);
-            FUN_009ba620(uVar8,uVar10);
+            uVar8 = Pool_AcquireEntry(&piStack_70,1,1);
+            Obj_SetFieldByIndex4(uVar8,uVar10);
           }
           else {
-            FUN_0099fa00(iVar7,0x10000,local_64,local_60,0);
+            Param_SetValueTyped(iVar7,0x10000,local_64,local_60,0);
           }
         }
-        if ((local_4c == local_48) && (iVar7 = FUN_009ba690(1), iVar7 == 0)) {
-          FUN_009ba770(local_48);
+        if ((local_4c == local_48) && (iVar7 = Obj_GetFieldByIndex4(1), iVar7 == 0)) {
+          Obj_SetFloatReturnChanged(local_48);
           bVar4 = true;
         }
         else {
           piStack_54 = piVar5 + 7;
-          iVar7 = FUN_009ba690(1);
+          iVar7 = Obj_GetFieldByIndex4(1);
           if (iVar7 == 0) {
-            FUN_009ba770(local_4c);
+            Obj_SetFloatReturnChanged(local_4c);
             uVar10 = 1;
             bVar4 = true;
-            uVar8 = FUN_009a01f0(&piStack_54,1,1);
-            FUN_009ba620(uVar8,uVar10);
+            uVar8 = Pool_AcquireEntry(&piStack_54,1,1);
+            Obj_SetFieldByIndex4(uVar8,uVar10);
           }
           else {
-            FUN_0099fa00(iVar7,0x80000,local_48,local_44,0);
+            Param_SetValueTyped(iVar7,0x80000,local_48,local_44,0);
           }
         }
-        if ((local_30 == local_2c) && (iVar7 = FUN_009ba690(2), iVar7 == 0)) {
+        if ((local_30 == local_2c) && (iVar7 = Obj_GetFieldByIndex4(2), iVar7 == 0)) {
           Dword_SetIfChanged(local_2c);
           bVar4 = true;
         }
         else {
           piStack_38 = piVar5 + 7;
-          iVar7 = FUN_009ba690(2);
+          iVar7 = Obj_GetFieldByIndex4(2);
           if (iVar7 == 0) {
             Dword_SetIfChanged(local_30);
             uVar10 = 2;
             bVar4 = true;
-            uVar8 = FUN_009a01f0(&piStack_38,1,1);
-            FUN_009ba620(uVar8,uVar10);
+            uVar8 = Pool_AcquireEntry(&piStack_38,1,1);
+            Obj_SetFieldByIndex4(uVar8,uVar10);
           }
           else {
-            FUN_0099fa00(iVar7,0x20000,local_2c,local_28,0);
+            Param_SetValueTyped(iVar7,0x20000,local_2c,local_28,0);
           }
         }
-        if ((local_14 == local_10) && (iVar7 = FUN_009ba690(3), iVar7 == 0)) {
-          FUN_009ba7c0(local_10);
+        if ((local_14 == local_10) && (iVar7 = Obj_GetFieldByIndex4(3), iVar7 == 0)) {
+          Obj_SetFloatAt10ReturnChanged(local_10);
           bVar4 = true;
 LAB_0099e2b8:
-          FUN_009b9d90();
+          Wrap_CallVf40();
         }
         else {
           piStack_1c = piVar5 + 7;
-          iVar7 = FUN_009ba690(3);
+          iVar7 = Obj_GetFieldByIndex4(3);
           if (iVar7 == 0) {
-            FUN_009ba7c0(local_14);
+            Obj_SetFloatAt10ReturnChanged(local_14);
             uVar10 = 3;
             bVar4 = true;
-            uVar8 = FUN_009a01f0(&piStack_1c,1,1);
-            FUN_009ba620(uVar8,uVar10);
+            uVar8 = Pool_AcquireEntry(&piStack_1c,1,1);
+            Obj_SetFieldByIndex4(uVar8,uVar10);
             goto LAB_0099e2b8;
           }
-          FUN_0099fa00(iVar7,0x40000,local_10,local_c,0);
+          Param_SetValueTyped(iVar7,0x40000,local_10,local_c,0);
           if (bVar4) goto LAB_0099e2b8;
         }
         puVar6 = (undefined4 *)*puVar6;
@@ -16945,7 +17038,7 @@ LAB_0099e39a:
       puVar2 = puVar2 + 4;
     } while (puVar2 != puVar5);
     if ((puVar2 != puVar5) && (puVar2 != (ulong *)0xfffffffc)) {
-      FUN_0099d720(param_1,param_2);
+      Table_RemoveNestedEntry(param_1,param_2);
     }
   }
   puVar3 = (undefined4 *)Pool_FindOrAllocSlot(param_2);
@@ -17102,11 +17195,12 @@ undefined4 Pool_FreeAllNodes(void)
 
 
 
-// 0099e630  FUN_0099e630
+// 0099e630  MemoryMgr_FreeAndCall
 
-/* AI guess (low): MemoryMgr_FreeAndCall - MemoryMgr::Free then one helper */
+/* AI guess (low): MemoryMgr_FreeAndCall - MemoryMgr::Free then one helper
+   AI name (med): MemoryMgr Free then one helper */
 
-void FUN_0099e630(void)
+void MemoryMgr_FreeAndCall(void)
 
 {
   void *pvVar1;
@@ -17178,7 +17272,7 @@ int Map_FindOrCreateEntry(int param_1)
     }
     iVar3 = 2;
   }
-  FUN_0099e630();
+  MemoryMgr_FreeAndCall();
   (**(code **)*puVar2)(1);
   AK::MemoryMgr::Free(DAT_01106dd8,puVar2);
   return iVar3;
@@ -17283,7 +17377,8 @@ void Counter_IncrementByte0x30(int param_1)
 
 // 0099e980  FUN_0099e980
 
-/* AI guess (low): Wrap_IfNonZeroCall - calls helper if both params nonzero */
+/* AI guess (low): Wrap_IfNonZeroCall - calls helper if both params nonzero
+   AI guess (low): Wrap_IfBothNonZeroCall - Calls helper if both params nonzero */
 
 undefined4
 FUN_0099e980(undefined4 param_1,int param_2,int param_3,undefined4 param_4,undefined4 param_5,
@@ -17301,11 +17396,12 @@ FUN_0099e980(undefined4 param_1,int param_2,int param_3,undefined4 param_4,undef
 
 
 
-// 0099e9c0  FUN_0099e9c0
+// 0099e9c0  Stream_ReadBlockHeader
 
-/* AI guess (low): Stream_ReadBlockHeader - copies block header fields and runs flag helpers */
+/* AI guess (low): Stream_ReadBlockHeader - copies block header fields and runs flag helpers
+   AI name (med): Copies block header fields, runs flag helpers */
 
-undefined4 FUN_0099e9c0(int param_1,uint *param_2)
+undefined4 Stream_ReadBlockHeader(int param_1,uint *param_2)
 
 {
   uint uVar1;
@@ -17321,7 +17417,7 @@ undefined4 FUN_0099e9c0(int param_1,uint *param_2)
       }
       uVar2 = Stream_InitCurveSegment(*(undefined4 *)(DAT_0195ae30 + 0x78));
       if ((*(byte *)(param_1 + 0x1c) & 2) == 0) {
-        FUN_009bf7b0();
+        Stream_AdvanceCursorWrap();
         *param_2 = (uint)*(ushort *)(param_1 + 0x14);
         param_2[1] = *(uint *)(param_1 + 0xc);
       }
@@ -17336,7 +17432,8 @@ undefined4 FUN_0099e9c0(int param_1,uint *param_2)
 
 // 0099ea70  FUN_0099ea70
 
-/* AI guess (low): Audio_StopOnPredicate - returns code 0x26 or 1 */
+/* AI guess (low): Audio_StopOnPredicate - returns code 0x26 or 1
+   AI guess (low): Audio_StopOnPredicate - Returns code 0x26 or 1 */
 
 undefined4 FUN_0099ea70(int param_1)
 
@@ -17345,7 +17442,7 @@ undefined4 FUN_0099ea70(int param_1)
   
   uVar1 = 0x26;
   if (*(int *)(param_1 + 4) == 1) {
-    FUN_009bf290(*(undefined4 *)(DAT_0195ae30 + 0x78));
+    Sound_SetStateTwoAndValue(*(undefined4 *)(DAT_0195ae30 + 0x78));
     uVar1 = 1;
   }
   return uVar1;
@@ -17364,7 +17461,7 @@ undefined4 FUN_0099eaa0(int param_1)
   
   uVar1 = 0x27;
   if (*(int *)(param_1 + 4) == 2) {
-    FUN_009bf2b0(*(undefined4 *)(DAT_0195ae30 + 0x78));
+    Timer_SetOffsetAndDerivedRate(*(undefined4 *)(DAT_0195ae30 + 0x78));
     uVar1 = 1;
   }
   return uVar1;
@@ -17411,7 +17508,8 @@ undefined4 AkArray_Grow(int param_1)
 
 // 0099ed70  FUN_0099ed70
 
-/* AI guess (low): Obj_InitVtableZero - sets vtable and zeroes four fields */
+/* AI guess (low): Obj_InitVtableZero - sets vtable and zeroes four fields
+   AI guess (low): Obj_InitVtableZero - Sets vtable, zeroes four fields */
 
 void FUN_0099ed70(void)
 
@@ -17465,11 +17563,12 @@ undefined4 Audio_InitPathPool(int param_1)
 
 
 
-// 0099ee30  FUN_0099ee30
+// 0099ee30  ObjList_ForEachTypeOne
 
-/* AI guess (low): ObjList_ForEachTypeOne - loops list, calls FUN_009bf940 for type one */
+/* AI guess (low): ObjList_ForEachTypeOne - loops list, calls FUN_009bf940 for type one
+   AI name (med): Loops list, calls helper for type one */
 
-void FUN_0099ee30(undefined4 param_1)
+void ObjList_ForEachTypeOne(undefined4 param_1)
 
 {
   int in_ECX;
@@ -17479,7 +17578,7 @@ void FUN_0099ee30(undefined4 param_1)
   if (piVar1 != *(int **)(in_ECX + 0xc)) {
     do {
       if (*(int *)(*piVar1 + 4) == 1) {
-        FUN_009bf940(param_1);
+        Cursor_EvaluateAndSetTriple(param_1);
       }
       piVar1 = piVar1 + 1;
     } while (piVar1 != *(int **)(in_ECX + 0xc));
@@ -17512,11 +17611,12 @@ undefined4 AK_FreeWrapper(void)
 
 
 
-// 0099ef60  FUN_0099ef60
+// 0099ef60  Pool_TakeNextSlot
 
-/* AI guess (low): Pool_TakeNextSlot - returns next slot from array, grows when empty */
+/* AI guess (low): Pool_TakeNextSlot - returns next slot from array, grows when empty
+   AI name (med): Returns next slot from array, grows when empty */
 
-uint FUN_0099ef60(void)
+uint Pool_TakeNextSlot(void)
 
 {
   char cVar1;
@@ -17615,7 +17715,8 @@ undefined4 Array_RemoveValueAndFree(int param_1)
 
 // 0099f0e0  FUN_0099f0e0
 
-/* AI guess (low): Obj_DecRefAndFinish - Decrements byte counter at +0x30, finishes when zero */
+/* AI guess (low): Obj_DecRefAndFinish - Decrements byte counter at +0x30, finishes when zero
+   AI guess (low): Obj_DecRefAndFinish - Decrements byte counter at 0x30, finishes at zero */
 
 undefined4 FUN_0099f0e0(int param_1)
 
@@ -17636,7 +17737,8 @@ undefined4 FUN_0099f0e0(int param_1)
 
 // 0099f140  FUN_0099f140
 
-/* AI guess (low): Wrap_Call_0099ec30 - Thin wrapper around one helper */
+/* AI guess (low): Wrap_Call_0099ec30 - Thin wrapper around one helper
+   AI guess (low): Wrap_Call_0099EC30 - Thin wrapper around one helper */
 
 undefined4 * FUN_0099f140(undefined4 param_1)
 
@@ -17729,7 +17831,8 @@ int Registry_AddObject(undefined4 param_1)
 
 // 0099f280  FUN_0099f280
 
-/* AI guess (low): Wrap_99f140 - Forwards to FUN_0099f140 */
+/* AI guess (low): Wrap_99f140 - Forwards to FUN_0099f140
+   AI guess (low): Wrap_99F140 - Forwards to 0099f140 */
 
 undefined4 FUN_0099f280(int param_1,int param_2)
 
@@ -17783,7 +17886,8 @@ undefined4 Obj_DecrementRefOrError(int param_1,undefined4 param_2)
 
 // 0099f3b0  FUN_0099f3b0
 
-/* AI guess (low): Obj_IncrementByte3A_0099f3b0 - increments byte counter at offset 0x3A */
+/* AI guess (low): Obj_IncrementByte3A_0099f3b0 - increments byte counter at offset 0x3A
+   AI guess (low): Obj_IncrementByte3A - Increments byte counter at offset 0x3A */
 
 void FUN_0099f3b0(int param_1)
 
@@ -17796,7 +17900,8 @@ void FUN_0099f3b0(int param_1)
 
 // 0099f3c0  FUN_0099f3c0
 
-/* AI guess (low): Obj_IsStateType5 - returns true when state field equals 5 */
+/* AI guess (low): Obj_IsStateType5 - returns true when state field equals 5
+   AI guess (low): Obj_IsStateType5 - Returns true when state field equals 5 */
 
 bool FUN_0099f3c0(int param_1)
 
@@ -17808,7 +17913,8 @@ bool FUN_0099f3c0(int param_1)
 
 // 0099f3e0  FUN_0099f3e0
 
-/* AI guess (low): Obj_SetStateCode6 - stores state value 6 */
+/* AI guess (low): Obj_SetStateCode6 - stores state value 6
+   AI guess (low): Obj_SetStateCode6 - Stores state value 6 */
 
 void FUN_0099f3e0(int param_1)
 
@@ -17836,7 +17942,8 @@ void Obj_TransitionState1To2(int param_1)
 
 // 0099f410  FUN_0099f410
 
-/* AI guess (low): Class_PromoteStateThreeToFour - changes state value 3 to 4 */
+/* AI guess (low): Class_PromoteStateThreeToFour - changes state value 3 to 4
+   AI guess (low): Class_PromoteStateThreeToFour - Changes state value 3 to 4 */
 
 void FUN_0099f410(int param_1)
 
@@ -18036,7 +18143,8 @@ undefined4 AK_PoolCreateNamed(int param_1)
 
 // 0099f9d0  FUN_0099f9d0
 
-/* AI guess (low): Timer_DecrementAndExpire - decrements counter, sets state 6 at zero */
+/* AI guess (low): Timer_DecrementAndExpire - decrements counter, sets state 6 at zero
+   AI guess (low): Timer_DecrementAndExpire - Decrements counter, sets state 6 at zero */
 
 void FUN_0099f9d0(int param_1)
 

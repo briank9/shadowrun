@@ -1,0 +1,301 @@
+address	name	confidence	reason
+00639c80	Msg_ReadFlagThen8Bits	med	reads bool flag then eight bits via bit reader
+00639cc0	BitWriter_WriteBytes16	med	loops sixteen times calling byte writer
+00639cf0	BitStream_ReadBits16	med	loops sixteen times calling bit reader
+00639d20	Msg_WriteFlagAndBytes16	med	appends bit then writes sixteen bytes
+00639d60	Msg_ReadFlagAnd16Bits	med	reads bool then sixteen bits
+00639da0	Obj_ResetSubobjectsA	med	calls reset helpers on two subobjects
+00639dd0	Obj_CleanupSubobjectsB	med	cleanup helpers on two subobjects at fixed offsets
+00639e00	Session_QueryEndpointInfo	med	critical section, ordinal 57 and 39 lookups
+0063a0a0	Obj_LookupAndStoreResult	med	lookup helper, copies result and flags into object
+0063a100	Obj_CopyLookupFields	med	lookup helper, copies fields on success
+0063a2d0	List_ContainsNameLocked	med	locked list search by name, then leave
+0063a310	List_ContainsKeyLocked	med	locked list search for key membership
+0063acb0	Wrap_KeyPairs_Register0	med	forwards to KeyPairs_Register with zero
+0063acd0	Session_FetchAndRegisterLocked	med	locked ordinal 54 fetch, then KeyPairs_Register
+0063ae30	Obj_IsActiveState	med	returns idle state from flags and counters
+0063b170	Obj_ResetSubsystems	med	clears flags and resets subobjects
+0063b270	Wrap_FlagClearByte_A	med	forwards to Flag_ClearByte
+0063b290	Wrap_FlagClearByte_B	med	duplicate forward to Flag_ClearByte
+0063b2d0	Table_SetEntryDirty	med	stores value in 0x34-stride table, sets dirty flag
+0063c990	Wrap_Call0065eb00	med	forwards to FUN_0065eb00 helper
+0063cab0	Thunk_Call0065eb00	med	single tail forward to FUN_0065eb00
+0063cf60	Wrap_ShiftU64PairIf	med	both branches call Math_ShiftU64Pair
+0063cf80	Wrap_ReadU64IfZero	med	both branches call Bitstream_ReadU64
+0063cfa0	Wrap_CallNoArgBranch	low	both branches call one helper, no args
+0063d020	Obj_ReleaseVtableIfSet	med	vtable release when pointer non-null
+0063d030	Obj_CallSubobjectVirtual0	med	virtual slot 0 of subobject if present
+0063d050	Obj_CallSubobjectVirtual4	med	virtual slot call on subobject if present
+0063d190	Obj_GetFlagAF8	low	returns byte field at 0xAF8
+0063d1a0	Obj_GetValueOrAverage	med	field 0x8F8 or stats average by queue state
+0063d1d0	Obj_GetAltValueOrAverage	med	field 0x71C or stats average by queue state
+0063d200	Obj_SetSubobjectFlag59	med	sets byte at +0x59 of subobject
+0063d230	Stub_Empty_0063d230	low	empty body
+0063d400	Stub_Empty_0063d400	low	empty body
+0063d480	Obj_GetNestedDword8	med	dword from nested object plus 8
+0063d490	Obj_GetDwordAt0xE28	low	returns dword at offset 0xE28
+0063d940	Wrap_Tree_FindValueOrZero	med	forwards to Tree_FindValueOrZero
+0063d950	Obj_GetNestedPtrPlus8	med	nested pointer field plus 8
+0063dcd0	Wrap_VCall10_Code17	med	vtable slot 0x10 call with code 0x17
+0063dd20	Wrap_VCall10_Code17_2	med	vtable slot 0x10 call with code 0x17
+0063dd70	Wrap_VCall10_Code17_3	med	vtable slot 0x10 call with code 0x17
+0063ddc0	Wrap_VCall10_Code17_4	med	vtable slot 0x10 call with code 0x17
+0063dff0	Wrap_VCall10_Code17_5	med	vtable slot 0x10 call with code 0x17
+0063e040	Netlib_SendOpcode17	med	vtable slot 0x10 call with opcode 0x17
+0063e090	Wrap_VCall10_Code17_6	low	vtable slot 0x10 call with code 0x17
+0063e0e0	Mem_FreeTag17_B	med	heap vtable call with tag 0x17
+0063e270	Wrap_VCall10_Code17_7	med	vtable slot 0x10 call with constant 0x17
+0063e2c0	Wrap_NotifyEvent17	med	notify vtable slot with constant 0x17
+0063e310	Messenger_SendType0x17	med	virtual call with message type 0x17
+0063e360	Wrap_NotifyType17_B	med	forwards type 0x17 notification via vtable
+0063e3f0	Wrap_SendTypedMessage	med	vtable call with constant 0x17
+0063e490	Wrap_FreeWithCode17	med	vtable slot 0x10 call with code 0x17
+0063e4e0	Wrap_NotifyType17_C	med	forwards type 0x17 notification via vtable
+0063e530	Wrap_NotifyCode17	med	vtable 0x10 call with code 0x17
+0063e660	Mem_ReleaseTag39	med	allocator release with tag 0x39
+0063e710	Wrap_Dispatch0x39	med	single virtual call with id 0x39
+0063e7a0	Class_FreeBlock39	med	allocator free call with size 0x39
+0063e800	Net_SendMsgType0x39	med	sends message type 0x39 via vtable
+0063ea40	Obj_CompareField44	med	compares field at 0x44 with other object
+0063fed0	Wrap_VCall10_Global	med	vtable slot 0x10 call, no arguments
+0063ffa0	Wrap_VCall10_Device	med	virtual call, no arguments
+00640040	Message_ForwardVf01_Route	med	forwards to message vf01, then routes by type
+00640090	Wrap_VCall10_Global_2	med	vtable slot 0x10 call, no arguments
+00640100	Wrap_HeapVCall10	med	heap vtable call, no arguments
+00640420	Global_ShutdownVCall10	med	vtable call on global object at shutdown
+00640470	Wrap_VCall10_Code20	med	vtable 0x10 call with code 0x20
+006414d0	Entity_GetFlagAndCopyPose	med	reads flag and copies pose from current entity
+00641520	Obj_GetNestedDword200	med	field at +200 of nested pointer
+00641a40	Thunk_Call0065a640	med	single forward to FUN_0065a640
+00641a60	Wrap_ListScanForKey	med	forwards to List_ScanForKey
+00641a80	Obj_GetNestedPtrPlusD0	med	nested pointer plus 0xD0
+00641a90	Party_ValidateSlotMatch	med	compares session fields, validates party slot
+00641b30	State_MatchesSnapshot	med	compares object fields against stored snapshot
+00641d70	Cond_CompareAttrState	med	compares attribute values from two tables
+00642e80	Wrap_VCall10_3	low	vtable slot 0x10 call, no arguments
+006430c0	Wrap_VCall10_4	low	vtable slot 0x10 call on global object
+00643310	Wrap_VCall10_5	low	vtable slot 0x10 call on global object
+00643550	Wrap_VCall10_6	low	virtual call on global object
+00643a00	Wrap_ShutdownIfFlagged	med	helper call, then vtable call if bit 0 set
+00645d70	List_AppendNodeAlloc18	med	allocates 0x18 node, links at list tail
+00645e20	Msg_ReadFlagOrResetBuf	med	reads bool, resets buffer or appends bit
+00645ef0	List_DrainAndFreeNodes	med	unlinks and frees each list node via vtable
+00646480	Msg_WriteFlagIfUnset	med	writes flag bit, forwards when state clear
+006464f0	Msg_WriteFlagAndQueue	med	sets flag and calls helper by state
+0064a990	Obj_UpdateChildIfStateSeven	med	updates child when state equals seven
+0064b600	Session_UpdateRecoveryState	med	state switch on member fields, calls recovery setter
+0064e270	Session_ConfigureNetState	med	net session setup with moniker and address creation
+00651250	List_FreeAllAndMaybeRelease	med	frees list nodes, vtable release if flagged
+00654050	Audio_CreateStreamBuffer	med	ordinal 70 call with 64000 byte buffer
+00654a70	Packet_CopyFieldsFromSource	med	copies packet fields from source struct
+006552c0	Conn_StepStateMachine	med	steps connection state machine by state value
+00656190	Peer_FindMatchingEntry	med	searches peer list comparing 8-byte key
+006561f0	Net_TryFinishState	med	checks state field, calls completion helper
+00656d30	List_DrainAndMaybeFree	med	drains list, frees object when bit 0 set
+00657ba0	Netlib_ProcessPendingSlots	med	iterates queued entries with network calls
+00657f80	List_DestroyAndClear	med	destroys entries and clears node list
+006587a0	Wrap_ReleaseUserBuf	med	single call to FUN_0065c4d0
+006587e0	Wrap_LogStopReplicationAck	med	forwards this-field to Network_LogStopReplicationAck
+00658880	Wrap_VCall10_Code35	med	vtable call with code 0x35
+00658a10	Net_ExpireQueuedWithSentinel	med	builds sentinel pair, calls Net_ExpireQueuedItems
+00658d70	Map_FindOrInsertKey	med	finds key in list or allocates node
+00658e40	Map_EraseAndResetSentinel	med	erases map key then resets field to sentinel
+00658e60	List_InsertUniqueIndexed	med	inserts index into list if absent, bumps counter
+00658f00	Net_DispatchMessageHandlers	med	dispatches message to handler list
+006592f0	Wrap_WriteBits3	med	forwards to Bitstream_WriteBits with 3
+00659300	Wrap_ReadBits3	med	forwards to bit reader with width 3
+00659310	Wrap_WriteBits3_2	med	forwards to Bitstream_WriteBits with 3
+00659320	Wrap_ReadBits3_2	med	forwards to bit reader with width 3
+00659510	Conn_KeepAliveIfFlagged	med	calls keepalive when sub-object flag set
+00659540	Obj_GetFlagB16	med	returns byte at offset 0xB16
+00659a20	Obj_SetMaskAndPopCount	med	stores value, computes popcount into next field
+00659a90	Net_ComputeSendRateBudget	med	derives send budget from rate ratio
+00659c90	Table_Init8Links	med	initializes eight 0x120-stride entries with links
+0065a260	List_FindNodeByKey48	med	walks list matching key pair at +0x48
+0065a640	List_HasEntryByKey48	med	walks list checking key pair match
+0065a6a0	List_FindEntryByKey48Ptr	med	scans list for entry matching key pair
+0065a7c0	Peer_FindMatchingIdsAddr	med	searches peer list matching ids and address
+0065a900	List_HasOwnerId50	med	walks list comparing owner id
+0065b6a0	Dispatch_ApplyStateKind	med	switch on state kind, forwards values
+0065bb70	List_AppendNewNodeC4	med	allocates 0xC4 node and links at tail
+0065bc70	List_ContainsByFind	med	list lookup returns whether key present
+0065c4d0	Net_FlushPendingOnClose	med	flushes list callbacks, expires queued items
+0065ce30	Field_Set14_A	low	stores one dword at offset 0x14
+0065d230	Field_Set14_B	low	stores value at offset 0x14
+0065d240	Field_StoreWordViaPtr	low	stores word through indirect pointer
+0065d250	BitWriter_Flush32	med	writes 32-bit chunk when enough bits remain
+0065d800	Bitstream_WriteBits64	med	writes 64-bit value via two 32-bit writes
+0065d930	BitReader_Fetch32	med	shifts accumulator, emits dword when full
+0065dd90	Netlib_AccumulateDeltas	med	adds deltas into counters when flags set
+0065df00	Buffer_ResetAndInit	med	resets helper if flagged, initializes buffer
+0065dfc0	Buffer_SetPosition	med	sets position, clears bit range, updates index
+0065e020	Bitstream_WriteBitsWithCtx	med	swaps context pointer around bit write
+0065e210	Wrap_WriteBits3_3	med	forwards to Bitstream_WriteBits with 3
+0065e220	Wrap_ReadBits3_3	med	forwards to bit reader with width 3
+0065e240	Bitstream_Write16Loop	med	calls 16-bit writer count times, stride 2
+0065e320	Bitstream_Write16x32	med	writes thirty-two 16-bit values
+0065e350	Bitstream_Read16x32	med	reads thirty-two 16-bit values
+0065eb00	Notify_SendCode13IfSet	med	sends notify code 0x13 when short flag set
+0065ecb0	Buf_WriteByteRun	med	writes byte run of count from first word
+0065ecf0	String_FormatIntoBuffer	med	formats into buffer, reads and NUL terminates
+0065ef10	Array_FindMaxRecordIdx	med	scans 16-byte records returning index of maximum
+0065ef50	Array_FindBestRecordIdx	med	scans 16-byte entries comparing values for best index
+0065f090	Arr_GetBestEntryOrDefault	med	returns best entry or default pair
+0065f600	Wrap_VCall10_Code5	med	vtable 0x10 call with code 5
+0065f670	Obj_InitRefPair	low	stores two params, global value, refcount flag
+0065fdf0	Wrap_NoOpEmpty	med	tail-calls empty function
+0065fe70	Obj_ResetRangeFields	med	clears flag, resets range fields
+0065ff60	Stub_EmptyLoop_0065ff60	low	loop with empty body
+00660bd0	UserStorage_CloseSlots	med	closes user storage in four slots
+00660d60	Str_CompareBytes8	med	compares byte strings in 4-byte chunks
+006611c0	Notify_ReleaseSlotsCode66	med	notifies and clears populated slots, code 0x66
+00661820	Netlib_PumpPendingQueue	med	processes pending queue with timestamps
+006619e0	Wrap_MachineStorageClose	med	forwards to MachineStorage_Close
+00661a00	Wrap_PumpPendingQueue	med	forwards to Netlib_PumpPendingQueue
+00661b30	Obj_GetOffsetPlus16000	med	returns field plus 16000
+00661bc0	Stats_ComputeHitRatio	med	ratio of counted flagged entries
+00661ea0	Stats_IsHitRatioBelow10	med	compares hit ratio with 0.1 threshold
+00661ed0	Stats_ComputeSlotThreshold	med	counts active slots, derives threshold value
+006622e0	Netlib_InitBitstreamOnce	med	flag-guarded one-time bitstream build
+006632f0	Getter_Const0x514	low	returns constant 0x514
+00663360	Obj_RunTransitionSequence	med	vtable hooks around helper steps
+00663850	Obj_CopyRecordAndFields	med	copies entry from record, then three fields
+00663970	Getter_ConstB4	low	returns constant 0xB4
+00663cb0	Obj_CopyNetFieldsFromArg	med	copies entry, then three fields from argument
+00666fd0	Obj_IsBusyFlags	med	returns true if either flag byte set
+00667200	Obj_SetPendingParam	med	stores parameter and sets pending flag
+00667520	Netlib_FindPeerByAddrTriplet	med	searches peer table comparing address fields
+006678f0	Getter_GlobalHandle	med	returns global handle value
+00667af0	List_FreeAllNodesCounted	med	frees list nodes and decrements count
+00667b70	Counter_NextIdByte	med	increments byte counter, pushes previous id
+00667c60	List_UnlinkAndFreeNode	med	finds node, unlinks and frees it
+00667ce0	Init_ResetGlobalHandle	med	zeroes global handle then frees list
+00667d00	List_RemoveAndSetSentinel	med	removes node then sets sentinel value
+006681e0	Netlib_UpdateSkillEntry	high	reads "skill" string, copies record fields
+00668740	List_ResetIfFlagged	med	cleanup on flag, frees entries, clears flag
+00668ec0	Obj_ClearDescriptorFields	low	clears fields, sets flag to one
+00668ee0	Flag_ResetByte	med	clears single byte flag
+00668f70	Check_NotSentinel3E5	med	returns flag when field differs from 0x3E5
+006691c0	Range_ShiftWindow	low	adjusts two window fields by two
+006699a0	Ring_FindFreeSlot	med	scans ring buffer for free slot
+00669d40	Obj_EnsureOutboundQueue2	med	calls Singleton_EnsureOutboundQueue with 2
+0066a2a0	Net_GetRollingRateScaled	med	updates rolling rate, scales int by float
+0066a3f0	Time_FormatDateWrap	med	forwards indexed values to Time_FormatDateString
+0066a5d0	Obj_ResetCounter8080	med	zeroes counter and flag byte
+0066a5e0	Buffer_InitAndClear16K	med	initializes and clears 16K buffer
+0066a600	Obj_EnsureSubsystemsInit	med	inits two subsystems if counters zero
+0066a630	Net_AckFragmentsIfIdle	med	acks fragments by key when counter zero
+0066a650	Net_HandleFragmentLostIfIdle	med	handles lost fragment when counter zero
+0066a680	Wrap_RangeShiftWindow	med	forwards to Range_ShiftWindow
+0066a690	Wrap_CheckFragmentsInFlight	med	forwards three args to fragment check
+0066a6b0	Stub_NoOp_0066a6b0	low	empty void body
+0066a7e0	Alloc_FreeBlock0x68	med	frees 0x68-byte block via allocator vtable
+0066ae70	Obj_HasActiveSubobjFlag	med	nonzero flag from subobject at +0x174
+0066b360	Obj_NotifyIfEnabled	med	calls handler when flag clear, forwards to members
+0066b930	Ring_ClearCompletedBits	med	clears completion flags in bit ring
+0066bf70	Init_BufferSizes	med	sets buffer sizes from helper results
+0066bfc0	Class_InitDefaultBounds	med	sets default float fields, then init calls
+0066c430	Ring_AdvanceClearSlots	med	advances counter, clears slots to index
+0066d110	Buffer_SetRangeResize	med	sets range, reallocates when needed
+0066df20	Net_UpdateTimedStep	med	timing-driven update using Ordinal calls
+0066f4c0	Net_ReadTimingStateMsg	med	reads timing and state fields, large body truncated
+00670740	Net_ResetConnectionType	med	resets state via type-dependent helper
+00670780	Net_ClassifySequenceDelta	med	classifies sequence delta into code
+00670af0	Obj_GetSharedPtrRef	med	returns pointer field, releases if flagged
+00670d70	Wrap_PipeInboundStop2	med	stops inbound pipe queue with code 2
+006712b0	InboundFragment_PopFree	high	pops free fragment, logs "Out of free InboundFragments"
+00671900	Stream_DrainFragmentsLoop	med	loops reading fragments until buffer full
+00671a00	Bitstream_WriteHeaderAndBits	med	calls helper then writes bits
+00671bd0	Math_ScaleInt64ToFloat	med	converts int64 and scales by constant
+00672050	Global_SetHandleValue	med	stores parameter into global handle
+00672060	Global_ClearHandleValue	med	clears global handle to zero
+00672410	Vec20_GetCount	med	element count from 0x14-byte entry array
+00672780	Cursor_ShowHideOrdered	med	cursor visibility calls ordered by sign
+00672de0	Rec20_CopyBackwardWrap	med	forwards three args to Rec20_CopyBackward
+00672e10	Rec20_CopyArray	med	copies records of 0x14 bytes
+006733e0	Vec20_CopyAndGetEnd	med	copies records then returns end pointer
+00673460	Struct20_CopyRangeWrap	med	forwards three args to Struct20_CopyRange
+00673800	Vec20_PushOrReserve	med	appends entry or reserves capacity
+00673890	Vec20_PushPairCopy	med	copies 8-byte pair and pushes entry
+00673fb0	Wrap_ReleaseSharedIfSet	med	releases shared struct if pointer set
+00674550	Buf_EnsureCapacityOrFail	med	allocates buffer, fails on bad alloc
+00674a90	Getter_Global0193da98	med	returns global value DAT_0193da98
+00674e80	Net_SetConnectionEnabled	med	sets flag, configures network timeouts and sockets
+006752f0	Map_MarkTileFlags	med	sets grid cells from table lookup
+006787b0	Net_SendWithOptionalAdjust	med	optional DAT_01279744 call, forwards to vtable 0x70
+00678830	Net_SendIfEnabled0x74	med	sends via vtable 0x74 when flag nonzero
+006788e0	Obj_ComputeCountByMode	med	switch maps mode to count, calls vtable
+006789d0	Wrap_VCall8c	med	calls vtable slot 0x8C with parameters
+006789f0	Obj_WaitBusyThenRelease	med	Sleep loop while busy, then release
+00679b30	Thunk_ObjIncrementCounter	med	single forward to counter increment
+00679db0	Class_HasEntriesBool	med	returns nonzero from helper as bool
+00679dd0	Wrap_CSCallWithLock	med	forwards to CS_CallWithLock
+00679df0	Obj_SetVec2ClearDirty	med	stores two dwords, clears dirty flag
+0067a080	Thunk_ReadU64IfZero	low	both branches tail-call Bitstream_ReadU64
+0067a1a0	Thunk_ForwardFourFields	med	four calls to helper on consecutive fields
+0067a2b0	Bitstream_Read12Dwords	med	calls dword helper for twelve offsets
+0067a370	Bitstream_ReadDword3	med	calls dword helper for three offsets
+0067a3a0	Thunk_ForwardThreeFields	med	calls same helper on three fields
+0067a3d0	Bitstream_ReadThreeDwords	med	calls reset helper on three subfields
+0067a790	Wrap_VCall10_Code39	med	vtable call with code 0x39
+0067a830	Wrap_VCall10_Code39_2	med	vtable call with code 0x39
+0067a8b0	Wrap_FreeWithCode39	med	vtable slot 0x10 call with code 0x39
+0067a970	Obj_CallVtbl10Code17	med	vtable slot 0x10 call with constant 0x17
+0067a9c0	Wrap_FreeTag17	med	allocator release with tag 0x17
+0067aba0	List_SkipUnflagged	med	walks list until flag at 0x149 set
+0067ac20	Tree_AdvanceToNonSentinel	med	walks tree until sentinel flag found
+0067b020	Loop_WriteEntriesByType	med	loops count times, writer chosen by type
+0067b470	Obj_ReadAndShutdownSubsystems	med	reads dword, calls several shutdown helpers
+0067b7f0	SharedPtr_AssignStringAt300	med	assigns string into shared pointer at +300
+0067bcd0	Wrap_Call0069d240	med	single call wrapper to FUN_0069d240
+0067beb0	Bitstream_Read16x4	med	reads four 16-bit values
+0067bee0	Bitstream_Write16x4	med	writes four 16-bit values
+0067bf10	Net_ReleaseSlotIfAllocated	med	releases slot when local value nonzero
+0067bf50	Str_AppendWideLength	med	computes wide string length, appends it
+0067bfb0	Bitstream_ReadBit16	med	sixteen bit-reader calls on consecutive items
+0067bfe0	BitWriter_WriteByte16	med	sixteen byte-writer calls on successive elements
+0067c070	Class_QueryAndApplyFirst	med	queries value, applies to first field
+0067c110	Audio_SetModeValue	med	sets mode and default value, renders volume
+0067c160	Audio_SetField138AndRender	med	stores field at 0x138 then renders volume
+0067c180	Audio_CallVirt30AndRender	med	vtable slot 0x30 on global, then render
+0067c1a0	Audio_CallVirt2cAndRender	med	vtable slot 0x2C, then render volume
+0067c830	Tree_RelinkNodeRight	med	relinks tree node, sentinel flag checks
+0067c890	Tree_RotateNode	med	relinks tree nodes with sentinel flag checks
+0067cac0	Wrap_Tree_IterNextB	med	single call wrapper to tree iterator
+0067cad0	Wrap_Tree_IterDecrement	med	single call wrapper to tree iterator decrement
+0067d400	Obj_ResetAndSetSnapshot	med	resets fields, copies snapshot, stores param
+0067e300	Thunk_Tree_IterNextB	med	forwards to tree iterator next-B
+0067e310	Thunk_Tree_IterDecrement	med	forwards to tree iterator decrement
+0067e320	Wrap_Tree_IterNext	med	single call to tree iterator next
+0067e330	Netlib_InitSlotFromBuf	med	copies buffer fields, stamps counter id
+0067e6c0	Buf_ResetAndCopyAppend	med	clears fields, frees buffer, copy-appends
+0067ed20	Net_BuildSignedReport	med	formats signed report with keypair and tick count
+0067f2b0	Tree_InitSentinelAlloc	med	allocates sentinel node and links it
+0067fe80	List_EraseAndFreeHead	med	erases head node then frees member
+0067ff50	Tree_InitThreeSentinels	med	allocates three sentinel nodes, clears list
+00680310	Net_RefInitMessageTypes	med	increments refcount, registers message types once
+006807c0	Balance_ScoreTeamMasks	med	bitmask and float score over slot array
+00680bd0	Search_RecursiveMaxDepth	med	recursive enumeration tracking maximum depth
+00680cd0	Obj_GetSubobjectAt0xFB8	med	returns pointer at fixed offset 0xFB8
+00681200	Obj_IsValidStateFlags	med	returns 0 or 1 from field checks
+00681230	Wrap_Skill_ReportPlayerScore	med	forwards to Skill_ReportPlayerScore
+00681550	Wrap_VCall10_Code17_B	low	vtable slot 0x10 call with code 0x17
+006815d0	Wrap_VCall10_Code17_C	med	forwards type 0x17 notification via vtable
+00681670	Wrap_VCall10_Code17_D	med	factory virtual call with tag 0x17
+006816f0	Mem_FreeTag17	med	heap vtable call with fixed tag 0x17
+00681740	Wrap_Factory_Code17	med	vtable slot 0x10 call with 0x17
+00682310	Wrap_VCall10_7	low	vtable slot 0x10 call, no arguments
+00682430	Wrap_VCall10_8	low	vtable call on global object
+00682560	Wrap_VCall10_9	low	virtual call slot 0x10 on global object
+00682580	NetMsg_HandleByType	med	dispatches netlib message by type value
+00682790	Callbacks_NotifyAllOne	med	calls six callback slots with argument 1
+00682d10	Obj_IsStateTwo	med	returns whether state field equals 2
+00682d90	Net_NotifyMonikerSlot	med	compares slot keys, notifies Netlib moniker
+00684040	Net_TryDispatchByState	med	dispatches conditionally based on state
+00684db0	Users_GetMaxSeqNumber	med	scans user list for maximum field value
+00686550	Entries_CopyRangeBackward	med	copies 0xA0-byte entries backward
+00686d70	Group_ShuffleMembers	med	loops list with rand on matching ids
+00688a60	Team_GetIdentifierIfAvailable	high	checks availability, builds PCNetwork team identifier
+00689100	Entries_CopyRangeA0	med	copies 0xA0-byte entries between ranges
+00689430	Tree_CopyNodesRecursive	med	recursively copies tree nodes via helper
+006894f0	Tree_CopyNodesRecursive2	med	recursively copies tree nodes with allocation

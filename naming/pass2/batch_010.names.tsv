@@ -1,0 +1,301 @@
+address	name	confidence	reason
+007904b0	Map_FindIterPair	med	Tree_FindByIntKey lookup fills node and end pair
+007904f0	Map_LowerBoundPair	med	Tree_LowerBoundSearch lookup fills node and end pair
+00790a40	Map_GetValueOrZero	med	Finds entry via helper; returns value at +0x10 or zero
+00790a80	Map_GetValueOrZeroB	med	Same body as Map_GetValueOrZero via same helper
+00790b40	Map_GetValueOrZeroC	med	Same body as Map_GetValueOrZero via same helper
+00790ca0	Wrap_AddRefReturnPtr	med	Calls Obj_AddRef then returns offset pointer
+00790ed0	Map_FindInsertPos	med	Ordered tree insert-position search with error results
+00791870	Vec_ReleaseBuffer4	med	Vector_CheckedAt then frees buffer at offset 4
+00791c70	Array_ForEachCopyStride16	med	Loops count with stride 0x10, copies via Vec_CopyAssign8
+00791e60	Array_SwapRangeStride16	med	Swaps 0x10-byte records between two ranges
+00791ff0	Wrap_SwapRangeBackward16	med	Forwards to Array_SwapRangeBackward16 with zero args
+00792080	Text_ExpandTimeTokensWide	med	Builds wide strings, expands time tokens, releases buffers
+00792280	Text_ExpandDecodedField	med	Decodes field, expands time tokens, releases buffer
+007923f0	Wrap_ResetRecords16	med	Forwards two args to Array_ResetRecords16
+00792460	Array_ForEachReturnEnd16	med	Calls FUN_00791c70 then returns end-pointer offset
+007924d0	Wrap_SwapRangeStride16	med	Forwards to FUN_00791e60 unchanged
+007950b0	Vector_InsertAtIterator16	med	Computes iterator index then inserts copies into vector
+00797670	Unk_SetFlag0x1A8	low	Stores 1 at offset 0x1A8, no other evidence
+007976c0	Unk_SetByte0x91	low	Stores byte parameter at offset 0x91
+007976d0	Unk_SetDword0x17C	low	Stores dword parameter at offset 0x17C
+007976e0	Unk_SetDword0x180	low	Stores dword parameter at offset 0x180
+007976f0	Unk_SetDword0x184	low	Stores dword parameter at offset 0x184
+00797940	Array_ReadPairAt	med	Reads two dwords from array at index
+00797ca0	Unk_SetSignFloat0x70	low	Stores plus or minus one float by flag
+00797cd0	Unk_SetSignFloat0x6C	low	Stores plus or minus one float by flag
+00797d00	Unk_SetSignFloat0x7C	low	Stores plus or minus one float by flag
+00797d30	Unk_SetSignFloat0x78	low	Stores plus or minus one float by flag
+00797d60	Unk_SetSignFloat0x88	low	Stores plus or minus one float by flag
+00797d90	Unk_SetSignFloat0x84	low	Stores plus or minus one float by flag
+00798120	Camera_UpdateModeFromCf2	med	Calls Camera_ApplyModeState with inverted flag at 0xCF2
+007982c0	Handle_CallVirtual50	med	Resolves handle table entry, calls vtable slot 0x50
+00798b60	Wrap_InitIfLive	med	Checks handle liveness then calls Init_FromCallbacks
+00798bb0	Obj_ResetWithFlag6	med	Optional flag-6 set, calls FUN_007c4db0, reinitializes
+00798c30	Obj_SetFlag6AndReset	med	Flag-6 set, calls FUN_007c4db0, reinitializes with notify
+0079a000	Obj_ClearFlag1ACAndReset	med	Clears flag at 0x1AC, resets several subsystems
+0079a080	Wrap_CallVirtual38	med	Handle liveness check then Handle_CallVirtual38
+0079a160	Obj_InvokeVirtual1cPairs	med	Calls vtable slot 0x1C over four pointer pairs
+0079c2c0	Obj_ResetAndRebuild	med	Calls two rebuild helpers, zeroes field 0x10
+0079ce80	Obj_ReleaseGlobalInstance	med	Releases global DAT_01957930 and clears pointer
+0079ceb0	Obj_GetCombinedFlagBool	med	Returns bool combining two flag fields
+0079cef0	Vec_CountEntries0x14	med	Element count from 0x14-byte entry array
+0079d120	HUD_ComputeLayoutX	med	Calls HUD_LayoutX_Calc with object offsets
+0079df20	Struct_CopyRange20	med	Copies 0x14-byte structs from source to destination
+0079df70	Struct_AssignRange20	med	Assigns 0x14-byte structs in range from source
+0079e0e0	Wrap_CopyBackwardStride20	med	Forwards to Copy_BackwardStride20 with repeated arg
+0079e260	Wrap_CopyRecords0x14	med	Forwards to Array_CopyRecords0x14
+0079f830	Obj_TryApplyAndNotify	med	Virtual lookup, callee check, then notify calls
+0079f990	Wrap_ReleaseNodes	med	Thin wrapper calling Pool_ReleaseNodes
+0079fa80	Vec2_InitFromGlobals	med	Zeroes fields, sets values from global constants
+0079ffe0	Obj_ReleaseMembers	med	Releases refcounted members and frees owned block
+007a06a0	Geo_RecurseNearestUpdate	med	Recursive nearest-point search updating float state
+007a0950	Interact_TryApplyByFlags	med	Flag-selected path with callbacks and validation
+007a0ad0	Mask_OrNearbyEntries	med	ORs bitmasks of entries within distance threshold
+007a1380	ParamErr_InitAndCheck	med	Sets flag and runs three parameter error checks
+007a13c0	Actor_CreateRigidBodies	med	Sets flag and creates three rigid bodies
+007a16c0	Cache_NotifyMatchingEntries	med	Iterates cache entries, notifies matching references
+007a1ec0	Vec_InitAllocSentinel	med	Allocates storage, zeroes count, sets index -1
+007a1f30	Vec_InitEmptyCapMinusOne	med	Allocates storage, zeroes count, sets sentinel
+007a1f50	Unk_InitAllocSentinel	low	Same alloc-and-sentinel init, no other evidence
+007a3f60	Scene_CopyFlaggedNodeValue	med	Copies value when two flag bits are set
+007a40b0	Matrix_FillVirtual3x9	med	Calls vtable slot 0x18 over 3x9 block
+007a44e0	Vec_ReadStreamRecords0x20	low	Reads stream values into resized 0x20-byte record array
+007a4780	Matrix_FillVirtual4x27	med	Calls vtable slot 0x1C over four 3x9 blocks
+007a5b00	Grid_SetCellEntry	med	Grows cell entry storage, fills with -1 sentinel values
+007a5f50	Obj_GetRangeOffsetForIndex	med	Returns offset sum when index matches range bounds
+007a5fa0	Flags_TopTwoBitsClear	med	Returns true when top two bits are clear
+007a5fc0	Flags_IsBit30Set	med	Tests bit 0x40000000 on non-negative value
+007a62d0	Obj_ResetDefaultState	med	Leaf routine resetting many fields and default globals
+007a6440	Obj_BuildStateFlags	med	Builds flag bits from object state and position
+007a6640	Obj_InitTrackingState	med	Zeroes fields and sets sentinel values to -1
+007a6980	Collide_CheckPairFlags	med	Compares two entry flag fields for conflict
+007a6a20	Obj_ScanChildrenMarked	med	Scans child list for flagged entries, sets notify bit
+007a7e00	Wrap_IteratorDecrement	med	Thin wrapper calling Tree_IteratorDecrement
+007a8260	Pairs_PushPackedValue	med	Pushes packed pair value into growing array
+007a8360	Pairs_RemoveConflicting	med	Walks pair links, removes conflicts, counts matches
+007a84c0	Thunk_TreeIterDecrement	med	Single forwarding call to Tree_IteratorDecrement
+007a8510	Tree_FindLowerBoundNode	med	Tree search by uint key returning node pointer
+007a8910	Map_InitPairFromLookup	med	Initialises pair object from lookup result
+007a8a10	Map_FindAndCopyEntry	med	Map find returning copied entry with range checks
+007a8c50	Path_UpdateOpenNodeCost	med	Looks up path node, updates cost, may queue message
+007a8f90	Class_ComputeVisibilityFactor	med	Flag tests on two 0xf0 records, returns visibility factor
+007a94f0	Obj_HasPendingState	med	Returns true when flag set or timer is positive
+007a9510	Init_ControllerDefaults	med	Sets default tuning value 0.3 and flags
+007a9550	Timer_IsRunning	med	Returns whether timer field is positive
+007a96b0	Wrap_SendBitstreamMessage	med	Forwards call to Net_SendBitstreamMessage
+007a96f0	State_IsBusyOrPending	med	Returns true when state field is 2 or 3
+007a9710	Obj_GetSubobject0x9A8	med	Returns address of subobject at offset 0x9A8
+007a9970	Obj_FlushAndGetFloat0xC	med	Optional flush, then returns float at offset 0xC
+007aa220	Tree_SkipToNextNode	med	Advances node links until sentinel flag is set
+007aa740	Struct_CopyRange8	med	Copies 8-byte records from source to destination
+007aae00	Anim_IsDoneWithinThreshold	med	Computes ratio of two floats, tests near zero
+007ab4a0	Handle_CallVtable58Then60	med	Handle lookup, then vtable slots 0x58 and 0x60
+007ab6b0	Class_SetBitAndValue	med	Sets bitmask bit and stores 8-byte value
+007ab860	Obj_FreeOwnedPtr	med	Frees owned pointer if nonzero
+007ab950	Obj_FreeFirstFieldB	med	Frees owned pointer in first field when non-null
+007aba10	Handle_ReturnValueIfLive	med	Returns handle value when table entry is live
+007ac620	Struct_CopyPair8Count	med	Copies count of 8-byte pairs from source
+007aca10	Record_CopyWithFlags	med	Copies six dwords and merges flag bits
+007aced0	Archive_ReportWStringAndRelease	med	Writes wide string to archive, releases temporary string
+007acfe0	Wrap_CreateOrderFormIfSet	med	Calls Event_CreateOrderForm when flag argument nonzero
+007ad000	Ai_SetupWorldStateCalls	low	Large setup with many helper calls, purpose unclear
+007ad290	Ai_BeginAction	med	Sets cooldown fields and triggers action
+007ad6c0	Math_ComputeAngleFromVector	med	Computes angle from vector helper result
+007ada00	Class_ComputeBlendFactor	med	Computes clamped ratio and drives blend via vtable
+007adb30	Obj_CheckHandleCode33	med	Checks handle validity then compares code 0x33
+007ade90	Table_IsEntryInactive	med	Returns negation of table entry active check
+007adea0	Handle_ResolveAndQuery0x54	med	Resolves handle, then virtual call slot 0x54
+007adf00	Obj_SetOwnerRef	med	Stores owner pointer from parameter field
+007adf40	Obj_ClearOwnerRef	med	Clears dword field at offset 0xF90
+007adf50	Net_ProcessIncomingMsg	med	Processes incoming network message state and handles
+007ae460	Obj_IsTypeEligible	med	Checks type mask 0x18, returns table byte otherwise
+007aec50	Transform_ComputeWorldPoints	med	Computes two world transform points via handle lookups
+007af190	Transform_CopyWorldPosition	med	Copies world position from transform via handle lookups
+007af330	Obj_RotateVectorByEuler	med	Sets Euler matrix then rotates basis vector into output
+007af4c0	Obj_CopyPositionAndUpdateRot	med	Copies entity position and refreshes Euler matrix
+007af7c0	Handle_CheckStateThenCallVirtual50	med	Resolves handle, checks state flag, calls Handle_CallVirtual50
+007afa30	Obj_IsActiveOrGlobalFlag	med	Vtable active checks on entity, else global flag test
+007afac0	Obj_UpdateIfAvailable	med	Virtual availability check, then calls update vtable slot
+007b0350	Chain_GetSlotField0x438	med	Nested handle checks, returns slot field 0x438
+007b0380	Chain_CheckReadyThenQuery	med	Chained readiness checks, then query helper result
+007b03e0	Session_GetFlag0x438IfReady	med	Two helper checks, then returns slot field 0x438
+007b0410	Session_ChainedReadyQuery	med	Chained readiness checks, final query helper result
+007b0570	Handle_GetField0x82C	med	Resolves handle, returns field at offset 0x82C
+007b05d0	Handle_NotifyIfNonzero	med	Resolves handle, notifies when field 0x82C is set
+007b1120	Wrap_TreeIterPrevNode	med	Forwards to Tree_IterPrevNode
+007b1670	Obj_ResetOrReleaseHandle	med	Releases handle via vtable or zeroes state fields
+007b16c0	Wrap_Vec3InitDefaultMax	med	Forwards to Vec3_InitDefaultMax
+007b16d0	Cache_SetPairReleaseOld	med	Updates pair key, releases old reference
+007b1770	Class_ResetAndDetach	med	Same body as Obj_ResetOrReleaseHandle, release virtuals
+007b17c0	Obj_FreeTwoOwnedPtrs	med	Frees two owned pointers when nonzero
+007b17f0	Actor_UpdateSmoothedOffset	med	Damped position offset with power scaling, stores result
+007b1a30	Ctrl_ComputeAimParams	med	Computes five aim outputs from state and timers, partial
+007b3200	Camera_UpdateTimedState	med	Camera mode state machine with timer accumulation
+007b3380	Camera_ApplyOffsetFromAnchor	med	Adjusts camera offset from anchor when flag bit set
+007b3c20	Holder_DestroyAndFree	med	Clears list head via helper, then frees member
+007b3d60	Array_CopyReturnEnd16	med	Copies 16-byte records, returns end offset
+007b3da0	Vec_AssignCount12	med	Clears 12-byte vector and resizes to count
+007b3ec0	Thunk_TreeIterPrevNode	med	Single forwarding call to Tree_IterPrevNode
+007b3f00	Wrap_TreeIterIncrement	med	Thin wrapper calling TreeIter_Increment_2
+007b4910	Anim_UpdateWithPow	med	Updates animation blend values using pow and curve
+007b50d0	Net_StoreStateRecord	med	Allocates 500-entry record ring, stores state value
+007b51f0	Vec_AllocZeroCount	med	Allocates buffer and zeroes count field
+007b5210	List_ClearAndFreeOwner	med	Clears list head via helper, then frees owned block
+007b5230	Class_CopyIterators	med	Copies two iterator fields from list head
+007b5270	List_InitHeadAndCount	med	Allocates head node and zeroes count
+007b5290	List_ClearAndFreeHeadMember	med	Clears list via helper, then frees member block
+007b5330	Vec_ResetTwiceAndClear	med	Calls Vec_AssignCount twice, clears field 0x10
+007b53a0	Class_InitAllocZero	low	Allocation constructor, no other evidence
+007b5420	Wrap_TreeIterPrevNodeC	med	Single forwarding call to Tree_IterPrevNode
+007b5430	Thunk_TreeIterIncrement	med	Tail-calls TreeIter_Increment_2 only
+007b5630	Tree_InitSentinelHead	med	Allocates sentinel head node and zeroes count
+007b5660	Wrap_CopyRange8	med	Forwards three args to Struct_CopyRange8
+007bbf50	Wrap_PushPlayerState	med	Wraps state value and pushes into vector
+007bc000	Tree_InitSentinelAndZero	med	Allocates sentinel head, zeroes count and fields
+007be800	Shutdown_ReleaseGlobalObj	med	Releases global DAT_01957A18 via vtable
+007beea0	Table_GetCachedValueByKey	med	Table lookup with cache checks and helper calls
+007befd0	Net_SendPlayerInfoPacket	med	Builds bitstream and sends per-player record
+007bfce0	State_GetKind	med	Returns kind 1 to 5 by float range checks
+007c0410	Obj_ReleaseRefArrayAndFree	med	Releases ref array range, frees block, zeroes fields
+007c04d0	Obj_ResetAndReinit	med	Zeroes field, clears global, calls Obj_ReleaseRefArrayAndFree
+007c1330	Obj_ResetPoseAndEuler	med	Resets pose defaults, converts to Euler angles
+007c27e0	Obj_SetOwnerFromHandleAndReset	med	Handle lookup stores value, then calls Obj_ResetPoseAndEuler
+007c2e70	Table_GetFloatByIndex	med	Indexed float lookup with stride 0x50
+007c2ee0	Obj_InitFieldsIfPredicate	med	Vtable predicate, then allocates and initializes sub-object
+007c3110	Obj_GetStateOrDefaultTwo	med	Returns state from subobject or default value two
+007c3200	Slot_IsActiveType1	med	Looks up slot below four, checks type equals one
+007c3f10	Obj_SetPoseFromQuaternion	med	Sets pose matrix, converts to quaternion, calls vtable 0xA4
+007c40a0	Audio_IsTransitionReady	med	Checks audio state flags for transition readiness
+007c41a0	Team_CheckStateFlagsCombined	med	Scans state list, combines flags into boolean result
+007c4640	Handle_GetEntityFlagD1	med	Handle lookup returning flag byte at offset 0xD1
+007c4cf0	Obj_QueryFlagAndOutput	low	Returns flag and fills output bytes, purpose unclear
+007c4db0	Obj_UpdateAllowFlag	med	Clears allow flag when mode or player checks fail
+007c4e70	Scene_SetupAndForward	med	Sets up scene target objects, forwards to helper
+007c4fb0	Input_RouteSlotCommand	med	Routes slot command based on resolved target state
+007c5260	Handle_ForwardToEntity	med	Resolves handle and forwards call to entity helper
+007c52e0	Obj_CanProceedOrBroadcast	med	Checks global flags, else broadcasts via helper
+007c5390	Gate_CheckAndForwardQuery	med	Flag and table checks, then forwards list query
+007c5440	Obj_ResetAndNotifyState	med	Clears state flags and calls vtable notify
+007c5550	Handle_LookupWithCheck	med	Table lookup then secondary helper validation
+007c55b0	Obj_HasCapabilityCode11	med	Table lookup then Find_ObjectByKey check for key 0x11
+007c5740	Ui_NotifyRecipientIfReady	med	Notifies recipient object when flag clear and ready
+007c5780	Handle_NotifyComponent0x12	med	If handle valid, notifies component key 0x12
+007c5910	Wrap_PoolReleaseNodeByKey	med	Thin wrapper calling Pool_ReleaseNodeByKey
+007c5cc0	Render_SetupCameraMatrices	med	Builds camera and projection matrix state from table lookups
+007c7630	Class_InsertAtIndex	med	Inserts value into 20-entry slot list at index
+007c9540	Vec_ReserveWithLengthCheck	med	Reserve path with length_error check on list node
+007ca830	Handles_ApplyScaledValue	med	Iterates handle list, applies scaled value via Anim_BlendPoseFrames
+007cafa0	Render_ProcessLayer	med	Runs graphics layer passes via vtable calls
+007cb0a0	Dispatch_ProcessIndexedList	med	Lazy-fills id array, processes indexed entries
+007cb160	Geo_FillBoxCorners	med	Fills 32 floats with box corner coordinates
+007cbb70	Action_ActivateIfEnabled	med	Activates action when enabled flag set, then dispatches
+007cbbc0	Render_SetRangeUniforms	med	Sets range and scale parameters for draw call
+007cc240	Render_DispatchBlendedUpdate	low	Dispatches to many helpers, purpose unclear
+007cc6a0	Lookup_RefreshCachedEntry	med	Refreshes cached entry handle, then dispatches update
+007cc730	Obj_ArmListNode	med	Fetches list node, sets callback with timeout 0x3C
+007cc7c0	Actor_RefreshConnectionSlot	med	Refreshes connection slot, then dispatches update
+007cc800	Obj_RefreshTableEntry	med	Checks table entry, refreshes via helper
+007cc880	Class_UpdateFromSource	med	Copies source field after checks, then dispatches update
+007cd980	Obj_UpdateCachedPosition	med	Reads cached pair, calls virtual update slot 0x68
+007cdbf0	Frame_DispatchHandlesAndSignal	low	Frame timing, handle loop with virtual calls, body cut
+007ce070	Net_HandleConnectionEvent	med	Connection identifier plus helper calls; source e.cpp
+007cfb10	Connect_ReleaseParamError	med	Destroys param error object, releases audio, frees block
+007d0400	Frame_UpdateTimingAndDispatch	low	Timing, allocation, several helper dispatches, partly unclear
+007d0d30	Unk_SetField0x984	low	Stores dword parameter at offset 0x984
+007d1300	Opcode_IsStandardType	med	Classifies opcode ranges, returns type flag
+007d13a0	Obj_CallPairInit	med	Builds vec4 pair and calls init helpers
+007d1660	Render_UpdateBucketsIfChanged	med	Recomputes distance buckets when value changes
+007d1b10	Wrap_TreeIterPrev	med	Tail-calls Tree_IterPrev with no arguments
+007d1b20	Wrap_TreeIteratorNext	med	Forwards to Tree_IteratorNext
+007d22a0	Obj_CopyStateSnapshotPair	med	Copies two dwords from source and clears flag
+007d2500	Physics_ApplyRandomizedImpact	med	Impact vectors with random jitter and scale factor
+007d2750	Physics_UpdateBodyPose	low	Large float math on body transform state, purpose unclear
+007d3160	Actor_TickTimersAndStats	med	Updates timers and stat values per frame
+007d3390	Hud_RefreshOverlayState	med	Updates overlay object when tracked values change
+007d3980	Player_IsActiveFlag	med	Returns true when field 0x6A8 is positive
+007d4050	Camera_UpdateScaledDistance	med	Computes scale from float field and forwards
+007d4920	Handle_ResolveStateOrDefault3	med	Resolves handle at 0xF90, returns state or default three
+007d4980	Handle_GetRoleOrDefault3	med	Resolves handle, maps index to role, else default three
+007d4a60	Bits_SetMaskedValue	med	Stores value with XOR mask bit merge
+007d4ad0	Bits_SetWithMaskUpdate	med	Updates bitfield with masked merge, same shape as Bits_SetMaskedValue
+007d4d50	Wrap_TreeIterPrevB	med	Thin wrapper calling Tree_IterPrev
+007d4d60	Wrap_TreeIteratorNextB	med	Single forwarding call to Tree_IteratorNext
+007d4df0	Ctrl_ResetDefaults	med	Resets many control fields to default values
+007d5270	Map_FindNodeByIntKey	med	Tree find by int key returning node pointer
+007d52e0	Map_FindNodeByIntKeyB	med	Same body as Map_FindNodeByIntKey
+007d54a0	Obj_CopyFieldFromRef	med	Copies field from referenced object via out-of-range lookup
+007d54c0	Map_InitPairLowerBound	med	Initialises pair from lower-bound int key lookup
+007d5520	Tree_InitPairLowerBound	med	Initialises pair from lower-bound int key lookup, tree variant
+007d5c10	Connect_ValidateParamAndRespond	med	Validates connect parameter, loads resource, sends response
+007d5dd0	Map_CheckKeyPresent	med	Returns 0 when key present, else error result
+007d5e30	Map_CheckRangeNonEmpty	med	Returns error when two range ends are equal
+007d5e70	Obj_SetupFromHelpers	low	Sets up object from helper results, body cut
+007d5ec0	Net_SendIfStateChanged	med	Compares state, constructs and sends message when changed
+007d5f50	Net_SendWithoutDefault	med	Constructs message when state differs from default
+007d5fb0	Map_CompareRangeThenCall	med	Compares range ends, calls helper on mismatch
+007d5ff0	Obj_TryCallIfAvailable	med	Looks up entry, calls helper when available
+007d6610	Check_EntryReadyForState	med	Looks up list entry, checks mode values via callees
+007d69d0	Dispatch_TryStateHandlers	med	Tries state handlers by type via virtual calls
+007d6b90	Map_MakeRangeFromIter	med	Builds pair of iterator values from find result
+007d6bd0	Wrap_MapFindNodeByIntKeyB	med	Thin wrapper around Map_FindNodeByIntKeyB
+007d6c50	Map_InitLowerBoundWithCheck	med	Lower-bound search with length check, sets flag
+007d6dd0	Surface_ComputeNormalOrDown	low	Computes surface normal, defaults to down vector, truncated
+007d75c0	Trace_SweepAgainstWorld	med	Collision sweep with static init, world query
+007d8130	Obj_IsRoleFourActive	med	Calls check helper, else role-four check returns helper result
+007d8150	Dispatch_VtblSlot74IfChanged	med	Calls vtable slot 0x74 when looked-up value changed
+007d83e0	Map_IsRangeNonEmptyB	med	Iterator range helper, returns true when ends differ
+007d8410	Ai_TryActionWithFallback	med	Attempts action with vtable fallback and timestamp updates
+007d8500	Class_SetEnabledVcall	med	Vtable call with enable parameters on lookup hit
+007d8550	Event_NotifyIfChanged	med	Lookup then vtable notify call with zero args
+007d85a0	Actor_CheckStateSlotChanged	med	Compares state slot helper result, returns lookup on change
+007d8610	Lookup_ResultOrDefault5	med	Lookup returning interaction state or default five
+007d8660	Query_GetValueIfPresent	med	Finds entry, returns float value if present
+007d86b0	Class_NotifyIfActive	med	Calls notify helper when iterator not at end
+007d8700	Ai_TryStartEntity	med	Checks state then starts entity via vtable calls
+007d8810	Class_DispatchIfFound	med	Lookup then vtable call with parameter, partly visible
+007d88a0	Flags_GetFlagByte2C	med	Returns flag byte at offset 0x2C of looked-up record
+007d8920	Obj_NotifyVirtualA8	med	Calls three helpers, vtable slot 0xA8 with zero argument
+007d8a20	Class_SetFieldAndInit	med	Sets field 0xF0, then constructs subobject from handle
+007d8ca0	Obj_IsStateNotThree	med	Lookup then state helper, returns true when not three
+007d8d20	Class_GetFlag2C	med	Lookup returns flag byte at offset 0x2C
+007d90e0	Ai_UpdateAlertState	med	Conditional alert-state updates against thresholds
+007d91f0	Obj_GetStateByte0x2C	med	Helper lookups, returns flag byte at offset 0x2C
+007d9270	Toggle_StateWithCallbacks	med	Toggles state flag, invokes sound and UI callbacks
+007d93c0	Handler_DispatchById	med	Dispatches command by id, updates state and table
+007d9e80	Param_UpdateByKey	med	Validates parameter key, serializes record, updates value
+007d9fd0	Class_ReadBufferedRecord	med	Reads record via stream helper into stack buffer
+007da4f0	Mem_FillRangeFromValue	med	Fills pointer range with one value from source
+007da9b0	Mem_FillCopyN	med	Copies repeated value N times into destination
+007daba0	Vec_PushIndexRefC	med	Computes element index, inserts range, stores pointer
+007dac40	Vec_ReallocateMembers	med	Reallocates member arrays, copies ref-counted range
+007db910	Wrap_ResetAndAlloc	med	Calls Vec_ReallocateMembers then allocation helper
+007db930	Global_ReleaseObj957C58	med	Releases global DAT_01957C58 via vtable and clears pointer
+007dd650	Obj_GetFloatFromArray	med	Returns float from one of two arrays by flag
+007e0250	Singleton_ReleaseG	med	Deletes global DAT_01957C88 via vtable and clears pointer
+007e1040	Dispatch_ByIndexSelect	med	Switches on index 0 to 2, forwards fields to loader
+007e1260	Global_ReleaseObj957C94	med	Releases global DAT_01957C94 via vtable, clears pointer
+007e2d60	Serialize_WriteRecords0xC	med	Writes count then 0xC-byte records via vtable
+007e3030	Ref_GetOrRefresh	med	Returns lookup result, refreshes when empty
+007e30a0	Ref_GetOrRefreshB	med	Same shape as Ref_GetOrRefresh, second field pair
+007e6c90	Global_ReleaseObj957CD0	med	Releases global DAT_01957CD0 via vtable and clears pointer
+007ea480	Global_ReleaseObj957CDC	med	Releases global DAT_01957CDC via vtable and clears pointer
+007ea8d0	Tree_RelinkNode	med	Relinks tree node with sentinel flag at offset 0x21
+007ea9c0	Tree_SkipUnmarked	med	Walks links until node with marker flag set
+007ea9f0	List_RelinkNodeB	med	Relinks list node into neighbor position
+007eaad0	Tree_SkipForward	med	Advances pointer past flag 0x21 nodes
+007eaaf0	Tree_SkipToNonSentinel	med	Walks tree left until non-sentinel node
+007eab50	Tree_SkipForwardB	med	Advances pointer past flag 0x15 nodes
+007eab70	Tree_SkipToNonSentinelB	med	Walks tree left until non-sentinel, flag 0x15
+007eae10	Obj_GetFloatFromTable0x864	med	Returns float from table at offset 0x864
+007eaed0	Handle_ReturnValueIfLiveB	med	Returns handle value when table entry is live
+007eafc0	Obj_FreeOwnedPtrIfSet	med	Calls no-return free helper when pointer nonzero
+007eb450	List_MoveNodeToHead	med	Relinks list node to front of ring list
+007eb4a0	Wrap_TreeIteratorDecrement	med	Single forwarding call to Tree_IteratorDecrement
+007eb500	Thunk_TreeDecrementIterB	med	Single forwarding call to Tree_DecrementIteratorB
+007eb510	Wrap_TreeIteratorDecrementC	med	Single call wrapper to Tree_IteratorDecrementC
+007eb520	Tree_AdvancePrevNonSentinel	med	Multi-branch tree walk, no external callees
+007ebae0	Thunk_TreeDecrementIterC	med	Thin wrapper forwarding to Tree_DecrementIteratorB
+007ebb10	Tree_ResetHeadAndDestroy	med	Destroys subtree, resets head sentinel links
+007ec110	Wrap_TreeIterDecrement	med	Thin wrapper forwarding to TreeIter_Decrement
+007ec120	Wrap_TreeAdvancePrevNonSentinel	med	Forwards directly to Tree_AdvancePrevNonSentinel

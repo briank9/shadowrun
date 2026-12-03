@@ -139,7 +139,7 @@ void sr::Action_Sound::vf33(void)
   }
   switch(*(undefined4 *)(in_ECX + 0x58)) {
   case 1:
-    iVar3 = FUN_005ce3d0();
+    iVar3 = Query_TryFirstEntry();
     if ((iVar3 == 0) || (DAT_01279030 == 0)) goto LAB_0082c1a5;
     if (*(char *)(iVar2 + 0x58) == '\0') {
 code_r0x0082c055:
@@ -162,7 +162,7 @@ code_r0x0082c055:
     }
     goto LAB_0082c1a5;
   case 2:
-    iVar3 = FUN_005ce3d0();
+    iVar3 = Query_TryFirstEntry();
     if ((iVar3 == 0) || (DAT_01279030 == 0)) goto LAB_0082c1a5;
     if (*(char *)(iVar2 + 0x58) == '\0') {
 code_r0x0082c0d3:
@@ -389,7 +389,7 @@ void sr::Action_Multiplayer::vf01(int *param_1,undefined4 param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_01959650);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_01959650);
   gaia::Action::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x58,4);
@@ -470,7 +470,7 @@ void sr::Action_Multiplayer::vf33(void)
   if (*(char *)(in_ECX + 0x50) == '\0') {
     iVar1 = *(int *)(in_ECX + 0x58);
     if (iVar1 == 1) {
-      uVar2 = FUN_005b24d0();
+      uVar2 = Obj_CheckStateAndDispatch();
       (**(code **)(*DAT_0127905c + 0x268))(uVar2);
     }
     else {
@@ -480,7 +480,7 @@ void sr::Action_Multiplayer::vf33(void)
         return;
       }
       if (iVar1 == 3) {
-        FUN_007146b0(1);
+        Scene_ResetOnFlag(1);
         *(undefined1 *)(in_ECX + 0x50) = 1;
         return;
       }
@@ -557,7 +557,7 @@ void sr::Action_Device::vf33(void)
   
   Adept::AIInterface::vf33();
   if (*(char *)(in_ECX + 0x50) == '\0') {
-    piVar1 = (int *)FUN_005b24d0();
+    piVar1 = (int *)Obj_CheckStateAndDispatch();
     if (*(char *)(in_ECX + 0x58) != '\0') {
       iVar2 = (**(code **)(*piVar1 + 0xdc))(5);
       *(bool *)(in_ECX + 0x50) = iVar2 == 5;
@@ -623,7 +623,7 @@ void sr::Action_Device::vf01(int *param_1,undefined4 param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_01959658);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_01959658);
   gaia::Action::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x58,1);
@@ -759,7 +759,7 @@ void sr::Action_Control::vf01(int *param_1,uint *param_2,int param_3)
   
   iVar1 = param_3;
   iVar3 = param_3;
-  uVar2 = FUN_0048dec0(param_2,DAT_01959660);
+  uVar2 = Table_FindIndexBinary(param_2,DAT_01959660);
   gaia::Action::vf01(param_1,uVar2,iVar3);
   if (*(int *)(iVar1 + 0xc) < 1) {
     if (0x2fffff < (*param_2 & 0xfff00000)) {
@@ -822,7 +822,7 @@ void sr::Action_Control::vf33(void)
     local_20 = 0;
     local_1c = 0xffffffff;
     local_c = 0;
-    FUN_005b23d0(local_28);
+    Obj_DispatchByStateCode(local_28);
     Cache_ReclaimStaleNodes();
     iVar3 = Cache_FindNextEntry();
     if (iVar3 != 0) {
@@ -919,7 +919,8 @@ void sr::Action_Animation::vf3B(void)
 
 // 0082d190  FUN_0082d190
 
-/* AI guess (low): Obj_SetFieldsFromArgs - Sets object fields from arguments */
+/* AI guess (low): Obj_SetFieldsFromArgs - Sets object fields from arguments
+   AI guess (low): Obj_SetFieldsFromArgs - sets fields from args via vtable calls */
 
 void FUN_0082d190(int *param_1,undefined1 param_2,undefined4 param_3,undefined4 param_4)
 
@@ -965,7 +966,7 @@ void sr::Action_Animation::ctor_dtor(undefined4 param_1)
   local_4 = 0;
   in_ECX[0x18] = 0;
   in_ECX[0x19] = 0;
-  FUN_00586510(uVar1);
+  Obj_InitFromString(uVar1);
   *(undefined1 *)((int)in_ECX + 0x9d) = 1;
   *(undefined1 *)((int)in_ECX + 0x9e) = 1;
   *(undefined1 *)((int)in_ECX + 0x9f) = 1;
@@ -1052,7 +1053,7 @@ void sr::Action_Animation::vf01(int *param_1,uint *param_2,int param_3)
   uVar4 = DAT_01106d90 ^ (int)register0x00000010 - 0x1cU;
   ExceptionList = &local_c;
   iVar7 = param_3;
-  uVar5 = FUN_0048dec0(param_2,DAT_01959664);
+  uVar5 = Table_FindIndexBinary(param_2,DAT_01959664);
   piVar1 = param_1;
   gaia::Action::vf01(param_1,uVar5,iVar7);
   if (*(int *)(iVar3 + 0xc) < 1) {
@@ -1071,7 +1072,7 @@ void sr::Action_Animation::vf01(int *param_1,uint *param_2,int param_3)
       }
     }
     (**(code **)(*piVar1 + 0x18))((undefined4 *)(in_ECX + 0x60),8);
-    FUN_005f5a00(piVar1,in_ECX + 0x68);
+    Wrap_ReleasePairReturnFirst(piVar1,in_ECX + 0x68);
     (**(code **)(*piVar1 + 0x18))(in_ECX + 0x94,4);
     (**(code **)(*piVar1 + 0x18))(in_ECX + 0x98,4);
     if (0x3fffff < (*puVar2 & 0xfff00000)) {
@@ -1250,7 +1251,7 @@ void sr::Action_Animation::vf33(void)
   if (cVar1 == '\0') {
     iVar6 = FUN_005b2470();
     if (iVar6 == 1) {
-      iVar6 = FUN_005b24d0();
+      iVar6 = Obj_CheckStateAndDispatch();
 LAB_0082df9a:
       if (iVar6 != 0) {
         local_6738 = auStack_6752 + -0xe;
@@ -1260,7 +1261,7 @@ LAB_0082df9a:
     else {
       iVar6 = FUN_005b2470();
       if (iVar6 == 2) {
-        piVar2 = (int *)FUN_005b24d0();
+        piVar2 = (int *)Obj_CheckStateAndDispatch();
         cVar1 = (**(code **)(*piVar2 + 0x18c))();
         if (cVar1 == '\0') {
           iVar6 = Handle_ResolveSelfC();
@@ -1287,12 +1288,12 @@ LAB_0082df9a:
         WString_ToLower();
         Str_TokenizeNthWide();
         local_14._0_1_ = 2;
-        FUN_005864f0();
+        Init_ZeroFieldsAndAssign();
         uVar5 = *(uint *)(*(int *)(in_ECX + 0x54) + 0x70) & 0xffff;
         local_66f8 = (&DAT_011e8cf0)[uVar5 * 2];
         local_66f4 = (&DAT_011e8cf4)[uVar5 * 2];
         local_14._0_1_ = 3;
-        piVar2 = (int *)FUN_00588470();
+        piVar2 = (int *)State_GetOutputForMode();
         if ((piVar2 == (int *)0x0) || (cVar1 = Tree_IsAncestorOf(), cVar1 != '\0')) {
 LAB_0082de85:
           pcVar7 = InterlockedDecrement_exref;
@@ -1415,7 +1416,7 @@ void sr::Action_Camera::ctor_dtor(undefined4 param_1)
   *in_ECX = vftable;
   in_ECX[0x17] = 0;
   local_4 = 1;
-  FUN_00586510(uVar1);
+  Obj_InitFromString(uVar1);
   in_ECX[0x24] = 0;
   in_ECX[0x25] = 0;
   local_4 = CONCAT31(local_4._1_3_,2);
@@ -1505,12 +1506,12 @@ void sr::Action_Camera::vf01(int *param_1,uint *param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_01959668);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_01959668);
   gaia::Action::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x58,4);
     Stream_ReadWString(param_1,in_ECX + 0x5c);
-    FUN_005f5a00(param_1,in_ECX + 0x60);
+    Wrap_ReleasePairReturnFirst(param_1,in_ECX + 0x60);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x8c,4);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x90,8);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x9c,1);
@@ -1658,7 +1659,7 @@ void sr::Action_Camera::vf33(void)
     Connect::ParamErrorBase::ctor_dtor();
   }
   local_6724 = Registry_GetValueByKeyA();
-  uVar1 = FUN_008b1fb0(in_ECX + 0x5c);
+  uVar1 = Cache_GetOrCreateLargeObject(in_ECX + 0x5c);
   switch(*(undefined4 *)(in_ECX + 0x58)) {
   case 0:
     *(undefined1 *)(in_ECX + 0x50) = 1;
@@ -1677,7 +1678,7 @@ void sr::Action_Camera::vf33(void)
   case 3:
     uVar4 = 1;
     uVar1 = Handle_ResolveSelfPtr(1);
-    piVar2 = (int *)FUN_005887e0(uVar1,uVar4);
+    piVar2 = (int *)Lookup_ResolveWithFilter(uVar1,uVar4);
     iVar3 = (**(code **)(*piVar2 + 0x124))(0);
     goto LAB_0082e715;
   case 4:
@@ -1694,7 +1695,7 @@ LAB_0082e715:
   case 5:
     uVar4 = 1;
     uVar1 = Handle_ResolveSelfPtr(1);
-    uVar1 = FUN_005887e0(uVar1,uVar4);
+    uVar1 = Lookup_ResolveWithFilter(uVar1,uVar4);
     FUN_00978aa0(uVar1);
     *(undefined1 *)(in_ECX + 0x50) = 1;
     break;
@@ -1709,14 +1710,14 @@ LAB_0082e715:
     *(undefined1 *)(in_ECX + 0x50) = 1;
     break;
   case 7:
-    FUN_008b0d90(uVar1);
+    Set_EntityGroupState(uVar1);
     *(undefined1 *)(in_ECX + 0x50) = 1;
     break;
   case 8:
-    FUN_008b0fd0();
+    Obj_ResetFlagsForList();
     break;
   case 9:
-    FUN_00978ad0(*(undefined4 *)(in_ECX + 0xa0),0,2);
+    Camera_SetModeFromType(*(undefined4 *)(in_ECX + 0xa0),0,2);
   }
 LAB_0082e846:
   ExceptionList = local_1c;
@@ -1762,7 +1763,7 @@ void sr::Action_Cinema::ctor_dtor(undefined4 param_1)
   gaia::Action::ctor_dtor(param_1);
   local_4 = 0;
   *in_ECX = vftable;
-  FUN_00586510(uVar1);
+  Obj_InitFromString(uVar1);
   in_ECX[0x21] = 0;
   in_ECX[0x22] = 0;
   *(undefined1 *)(in_ECX + 0x23) = 0;
@@ -1836,11 +1837,12 @@ void sr::Action_Cinema::vf00(byte param_1)
 
 
 
-// 0082eaf0  FUN_0082eaf0
+// 0082eaf0  State_TryReleaseFlag
 
-/* AI guess (low): State_TryReleaseFlag - Toggles state flag, checks count before clearing */
+/* AI guess (low): State_TryReleaseFlag - Toggles state flag, checks count before clearing
+   AI name (med): toggles flag, clears when count drained */
 
-void FUN_0082eaf0(void)
+void State_TryReleaseFlag(void)
 
 {
   int iVar1;
@@ -1913,11 +1915,11 @@ void sr::Action_Cinema::vf01(int *param_1,uint *param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_0195966c);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_0195966c);
   gaia::Action::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x84,4);
-    FUN_00586460(param_1,in_ECX + 0x58);
+    Stream_ReadWStringTemp(param_1,in_ECX + 0x58);
     if (0x1fffff < (*param_2 & 0xfff00000)) {
       (**(code **)(*param_1 + 0x18))(in_ECX + 0x88,4);
     }
@@ -1937,7 +1939,7 @@ void sr::Action_Cinema::vf02(int *param_1,int param_2)
   gaia::Action::vf02(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x84,4);
-    FUN_00585c50(param_1,in_ECX + 0x58);
+    Wrap_ArchiveWriteWString(param_1,in_ECX + 0x58);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x88,4);
   }
   return;
@@ -1945,11 +1947,12 @@ void sr::Action_Cinema::vf02(int *param_1,int param_2)
 
 
 
-// 0082ed10  FUN_0082ed10
+// 0082ed10  Notify_ForwardIfEnabled
 
-/* AI guess (low): Notify_ForwardIfEnabled - forwards value to handler when conditions hold */
+/* AI guess (low): Notify_ForwardIfEnabled - forwards value to handler when conditions hold
+   AI name (med): forwards value to handler when conditions hold */
 
-void FUN_0082ed10(int param_1)
+void Notify_ForwardIfEnabled(int param_1)
 
 {
   int iVar1;
@@ -1973,18 +1976,19 @@ void FUN_0082ed10(int param_1)
 
 
 
-// 0082ed90  FUN_0082ed90
+// 0082ed90  Handle_NotifyByValidity
 
-/* AI guess (low): Wrap_HandleValidThenCall - picks one of two calls based on handle validity */
+/* AI guess (low): Wrap_HandleValidThenCall - picks one of two calls based on handle validity
+   AI name (med): picks notify path by handle validity */
 
-void FUN_0082ed90(int param_1)
+void Handle_NotifyByValidity(int param_1)
 
 {
   if ((&DAT_011e8cf4)[(*(uint *)(param_1 + 8) & 0xffff) * 2] == *(int *)(param_1 + 8)) {
-    FUN_0082ed10();
+    Notify_ForwardIfEnabled();
     return;
   }
-  FUN_0082ed10();
+  Notify_ForwardIfEnabled();
   return;
 }
 
@@ -2013,21 +2017,21 @@ void sr::Action_Cinema::vf33(void)
     case 3:
       Registry_GetValueByKeyA();
       uVar2 = HandleTable_ResolveB();
-      FUN_0082ed10(uVar2);
+      Notify_ForwardIfEnabled(uVar2);
       break;
     case 4:
       iVar1 = Registry_GetValueByKeyA();
-      FUN_0082ed90(iVar1 + 0x88);
+      Handle_NotifyByValidity(iVar1 + 0x88);
       *(undefined1 *)(in_ECX + 0x50) = 1;
       return;
     case 5:
       Registry_GetValueByKeyA();
       uVar2 = HandleTable_ResolveB();
-      FUN_0082ed10(uVar2);
+      Notify_ForwardIfEnabled(uVar2);
       *(undefined1 *)(in_ECX + 0x50) = 1;
       return;
     case 6:
-      FUN_0082eaf0();
+      State_TryReleaseFlag();
       return;
     }
     *(undefined1 *)(in_ECX + 0x50) = 1;
@@ -2171,7 +2175,7 @@ void sr::Action_Light::vf01(int *param_1,undefined4 param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_01959670);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_01959670);
   gaia::Action::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x70,4);
@@ -2341,7 +2345,7 @@ void sr::Action_Obey::vf01(int *param_1,uint *param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_01959678);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_01959678);
   gaia::Action::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x60,1);
@@ -2407,7 +2411,7 @@ int Handle_ResolveOrCreate(void)
       ExceptionList = local_c;
       return 0;
     }
-    iVar3 = FUN_004b7160((undefined4 *)(in_ECX + 0x5c),0);
+    iVar3 = Map_LockedFindHandle((undefined4 *)(in_ECX + 0x5c),0);
     if ((iVar3 == 0) || (cVar1 = Tree_IsAncestorOf(DAT_019596bc), cVar1 == '\0')) {
       local_18 = 0;
       local_4 = 0;
@@ -2416,7 +2420,7 @@ int Handle_ResolveOrCreate(void)
       SmartPtr_AssignRefcounted(uVar5);
       SharedStr_Assign(&DAT_00f29dd8);
       SharedStr_Assign(*(undefined4 *)(in_ECX + 0x5c));
-      iVar3 = FUN_004b7160(&local_18,1);
+      iVar3 = Map_LockedFindHandle(&local_18,1);
       if ((local_18 != 0) && (LVar6 = InterlockedDecrement((LONG *)(local_18 + -4)), LVar6 == 0)) {
                     /* WARNING: Subroutine does not return */
         Mem_FreeOrRelease(local_18 + -4,DAT_011e86d8);
@@ -2535,7 +2539,7 @@ undefined4 sr::Action_Obey::vf32(void)
     local_20 = 0;
     local_1c = 0xffffffff;
     local_c = 0;
-    FUN_005b23d0(local_28);
+    Obj_DispatchByStateCode(local_28);
     Cache_ReclaimStaleNodes();
     iVar3 = Cache_FindNextEntry();
     while (iVar3 != 0) {
@@ -2587,12 +2591,13 @@ void Singleton_ReleaseDestroyG(void)
 
 
 
-// 0082fa80  FUN_0082fa80
+// 0082fa80  Init_ResetFieldsFromGlobals
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-/* AI guess (low): Init_ResetFieldsFromGlobals - resets fields from global init blocks */
+/* AI guess (low): Init_ResetFieldsFromGlobals - resets fields from global init blocks
+   AI name (med): resets fields from global init blocks */
 
-void FUN_0082fa80(void)
+void Init_ResetFieldsFromGlobals(void)
 
 {
   int in_ECX;
@@ -2640,11 +2645,12 @@ void FUN_0082fa80(void)
 
 
 
-// 0082fc50  FUN_0082fc50
+// 0082fc50  Obj_ResetRenderState
 
-/* AI guess (low): Obj_ResetRenderState - Calls two reset helpers on sub-object at +0xC0 */
+/* AI guess (low): Obj_ResetRenderState - Calls two reset helpers on sub-object at +0xC0
+   AI name (med): two reset helpers on sub-object */
 
-void FUN_0082fc50(void)
+void Obj_ResetRenderState(void)
 
 {
   int in_ECX;
@@ -2693,15 +2699,15 @@ void sr::Action_Model::ctor_dtor(undefined4 param_1)
   gaia::Action::ctor_dtor(param_1);
   local_4 = 0;
   *in_ECX = vftable;
-  FUN_00586510(uVar1);
+  Obj_InitFromString(uVar1);
   in_ECX[0x22] = 0;
   in_ECX[0x23] = 0;
   local_4 = CONCAT31(local_4._1_3_,3);
-  FUN_00586510();
+  Obj_InitFromString();
   in_ECX[0x30] = 0;
   in_ECX[0x31] = 0;
   in_ECX[0x32] = 0;
-  FUN_0082fa80();
+  Init_ResetFieldsFromGlobals();
   ExceptionList = local_c;
   return;
 }
@@ -2792,8 +2798,8 @@ void sr::Action_Model::vf02(int *param_1,int param_2)
     Wrap_Call_00585c50(param_1,in_ECX + 0x5c);
     Stream_WriteString(param_1,in_ECX + 0x88);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x90,1);
-    FUN_00585c50(param_1,in_ECX + 0x94);
-    FUN_0048fa40(param_1,in_ECX + 0xc4);
+    Wrap_ArchiveWriteWString(param_1,in_ECX + 0x94);
+    Obj_CallVirt1CArg8(param_1,in_ECX + 0xc4);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0xcc,0xc);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0xd8,0xc);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0xe4,0xc);
@@ -2831,12 +2837,12 @@ void sr::Action_Model::vf01(int *param_1,uint *param_2,int param_3)
   uVar3 = DAT_01106d90 ^ (uint)(auStack_e + -0x12);
   ExceptionList = &local_c;
   iVar6 = param_3;
-  uVar4 = FUN_0048dec0(param_2,DAT_0195967c);
+  uVar4 = Table_FindIndexBinary(param_2,DAT_0195967c);
   gaia::Action::vf01(param_1,uVar4,iVar6);
   if (*(int *)(iVar2 + 0xc) < 1) {
-    FUN_0082fa80(uVar3);
+    Init_ResetFieldsFromGlobals(uVar3);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x58,4);
-    FUN_005f5a00(param_1,in_ECX + 0x5c);
+    Wrap_ReleasePairReturnFirst(param_1,in_ECX + 0x5c);
     if (2 < *puVar1 >> 0x14) {
       if (*puVar1 >> 0x14 < 7) {
         param_3 = 0;
@@ -2861,14 +2867,14 @@ void sr::Action_Model::vf01(int *param_1,uint *param_2,int param_3)
         }
       }
       else {
-        FUN_00490350(param_1,in_ECX + 0x88);
+        Obj_ReleaseVirtualPtr(param_1,in_ECX + 0x88);
       }
     }
     if (0x4fffff < (*puVar1 & 0xfff00000)) {
       (**(code **)(*param_1 + 0x18))(in_ECX + 0x90,1);
     }
     if (0x1fffff < (*puVar1 & 0xfff00000)) {
-      FUN_00586460(param_1,in_ECX + 0x94);
+      Stream_ReadWStringTemp(param_1,in_ECX + 0x94);
     }
     if (0x3fffff < (*puVar1 & 0xfff00000)) {
       (**(code **)(*param_1 + 0x18))(in_ECX + 0xc4,8);
@@ -2901,7 +2907,7 @@ void sr::Action_Model::vf01(int *param_1,uint *param_2,int param_3)
         }
       }
       else {
-        FUN_00490350(param_1,in_ECX + 0x8c);
+        Obj_ReleaseVirtualPtr(param_1,in_ECX + 0x8c);
       }
     }
     if (0x6fffff < (*puVar1 & 0xfff00000)) {
@@ -2914,15 +2920,16 @@ void sr::Action_Model::vf01(int *param_1,uint *param_2,int param_3)
 
 
 
-// 00830280  FUN_00830280
+// 00830280  Path_BuildResourcePath
 
 /* WARNING: Removing unreachable block (ram,0x008303b3) */
 /* WARNING: Removing unreachable block (ram,0x008303c1) */
 /* WARNING: Removing unreachable block (ram,0x00830582) */
 /* WARNING: Removing unreachable block (ram,0x00830590) */
-/* AI guess (low): Path_BuildResourcePath - joins path parts with backslash, partial body */
+/* AI guess (low): Path_BuildResourcePath - joins path parts with backslash, partial body
+   AI name (med): joins path parts with backslash, partial body */
 
-void FUN_00830280(int *param_1)
+void Path_BuildResourcePath(int *param_1)
 
 {
   int iVar1;
@@ -3028,11 +3035,12 @@ void FUN_00830280(int *param_1)
 
 
 
-// 008305f0  FUN_008305f0
+// 008305f0  Notify_SendTimedEvent
 
-/* AI guess (low): Notify_SendTimedEvent - Computes time value and sends event via vtable */
+/* AI guess (low): Notify_SendTimedEvent - Computes time value and sends event via vtable
+   AI name (med): computes time value, sends event via vtable */
 
-void FUN_008305f0(int *param_1)
+void Notify_SendTimedEvent(int *param_1)
 
 {
   char cVar1;
@@ -3051,8 +3059,8 @@ void FUN_008305f0(int *param_1)
   undefined4 local_1c;
   
   cVar1 = Tree_IsAncestorOf(DAT_01959ea8);
-  if ((cVar1 == '\0') || (cVar1 = FUN_008d0e10(), cVar1 == '\0')) {
-    FUN_008eb190();
+  if ((cVar1 == '\0') || (cVar1 = Table_EntryIsValid(), cVar1 == '\0')) {
+    Obj_ResetDefaults();
     fVar3 = (float10)FUN_008dc580();
     local_28 = (float)fVar3;
     if ((DAT_012779b4 & 1) == 0) {
@@ -3081,11 +3089,12 @@ void FUN_008305f0(int *param_1)
 
 
 
-// 00830730  FUN_00830730
+// 00830730  Target_ResolveHandleFields
 
-/* AI guess (low): Target_ResolveHandleFields - resolves two handles into output target fields */
+/* AI guess (low): Target_ResolveHandleFields - resolves two handles into output target fields
+   AI name (med): resolves two handles into target fields */
 
-void FUN_00830730(int param_1)
+void Target_ResolveHandleFields(int param_1)
 
 {
   int *piVar1;
@@ -3115,7 +3124,7 @@ void FUN_00830730(int param_1)
   }
   puStack_24 = (uint *)0x1;
   local_2c = 0x83078c;
-  piVar3 = (int *)FUN_005887e0();
+  piVar3 = (int *)Lookup_ResolveWithFilter();
   puStack_24 = (uint *)0x83079b;
   cVar2 = String_IsBlankWs();
   if (cVar2 == '\0') {
@@ -3159,11 +3168,12 @@ void FUN_00830730(int param_1)
 
 
 
-// 008308c0  FUN_008308c0
+// 008308c0  Obj_ResolveHandlePairAndCall
 
-/* AI guess (low): Obj_ResolveHandlePairAndCall - resolves handle pair and calls virtual slot */
+/* AI guess (low): Obj_ResolveHandlePairAndCall - resolves handle pair and calls virtual slot
+   AI name (med): resolves handle pair then calls vtable slot */
 
-void FUN_008308c0(int *param_1)
+void Obj_ResolveHandlePairAndCall(int *param_1)
 
 {
   char cVar1;
@@ -3204,7 +3214,7 @@ void FUN_008308c0(int *param_1)
   }
   puStack_44 = (uint *)0x1;
   local_4c = 0x83095e;
-  piVar2 = (int *)FUN_005887e0();
+  piVar2 = (int *)Lookup_ResolveWithFilter();
   local_28 = (uint *)0x0;
   local_24 = 0;
   local_20 = 0;
@@ -3413,11 +3423,12 @@ void sr::Action_Model::vf00(byte param_1)
 
 
 
-// 00830e30  FUN_00830e30
+// 00830e30  Obj_DispatchUpdate
 
-/* AI guess (low): Obj_DispatchUpdate - branches on state, calls helpers and vfuncs */
+/* AI guess (low): Obj_DispatchUpdate - branches on state, calls helpers and vfuncs
+   AI name (med): branches on state, calls helpers and vfuncs */
 
-void FUN_00830e30(int *param_1)
+void Obj_DispatchUpdate(int *param_1)
 
 {
   char cVar1;
@@ -3480,22 +3491,22 @@ void State_DispatchModeHandler(int *param_1)
   
   switch(*(undefined4 *)(in_ECX + 0x58)) {
   case 1:
-    FUN_00830e30();
+    Obj_DispatchUpdate();
     return;
   case 2:
-    FUN_004f1940();
+    Obj_SwapHandlers();
     return;
   case 3:
-    FUN_008305f0();
+    Notify_SendTimedEvent();
     return;
   case 4:
     (**(code **)(*param_1 + 0x54))();
     return;
   case 5:
-    FUN_00830280();
+    Path_BuildResourcePath();
     return;
   case 6:
-    FUN_00830730();
+    Target_ResolveHandleFields();
     return;
   case 7:
     param_1[0x40] = 0;
@@ -3503,13 +3514,13 @@ void State_DispatchModeHandler(int *param_1)
     *(undefined1 *)((int)param_1 + 0x332) = 0;
     return;
   case 8:
-    FUN_008308c0();
+    Obj_ResolveHandlePairAndCall();
     return;
   case 9:
-    FUN_0082fc50();
+    Obj_ResetRenderState();
     return;
   case 10:
-    FUN_007a96b0(0x3f800000);
+    Wrap_SendBitstreamMessage(0x3f800000);
   }
   return;
 }
@@ -3547,7 +3558,7 @@ void sr::Action_Model::vf33(void)
   if (*(char *)(in_ECX + 0x50) == '\0') {
     iVar2 = FUN_005b2470();
     if (iVar2 == 1) {
-      uVar3 = FUN_005b24d0();
+      uVar3 = Obj_CheckStateAndDispatch();
       State_DispatchModeHandler(uVar3);
     }
     else {
@@ -3571,7 +3582,7 @@ void sr::Action_Model::vf33(void)
         local_20 = 0;
         local_1c = 0xffffffff;
         local_c = 1;
-        FUN_005b23d0(local_28);
+        Obj_DispatchByStateCode(local_28);
         Cache_ReclaimStaleNodes();
         iVar2 = Cache_FindNextEntry();
         while (iVar2 != 0) {
@@ -3581,15 +3592,15 @@ void sr::Action_Model::vf33(void)
             switch(*(undefined4 *)(in_ECX + 0x58)) {
             case 1:
               uVar3 = Handle_ResolveSelfC();
-              FUN_00830e30(uVar3);
+              Obj_DispatchUpdate(uVar3);
               break;
             case 2:
               uVar3 = Handle_ResolveSelfC();
-              FUN_004f1940(uVar3);
+              Obj_SwapHandlers(uVar3);
               break;
             case 3:
               uVar3 = Handle_ResolveSelfC();
-              FUN_008305f0(uVar3);
+              Notify_SendTimedEvent(uVar3);
               break;
             case 4:
               piVar4 = (int *)Handle_ResolveSelfC();
@@ -3597,11 +3608,11 @@ void sr::Action_Model::vf33(void)
               break;
             case 5:
               uVar3 = Handle_ResolveSelfC();
-              FUN_00830280(uVar3);
+              Path_BuildResourcePath(uVar3);
               break;
             case 6:
               uVar3 = Handle_ResolveSelfC();
-              FUN_00830730(uVar3);
+              Target_ResolveHandleFields(uVar3);
               break;
             case 7:
               iVar2 = Handle_ResolveSelfC();
@@ -3611,15 +3622,15 @@ void sr::Action_Model::vf33(void)
               break;
             case 8:
               uVar3 = Handle_ResolveSelfC();
-              FUN_008308c0(uVar3);
+              Obj_ResolveHandlePairAndCall(uVar3);
               break;
             case 9:
               uVar3 = Handle_ResolveSelfC();
-              FUN_0082fc50(uVar3);
+              Obj_ResetRenderState(uVar3);
               break;
             case 10:
               Handle_ResolveSelfC();
-              FUN_007a96b0(0x3f800000);
+              Wrap_SendBitstreamMessage(0x3f800000);
             }
           }
           iVar2 = Cache_FindNextEntry();
@@ -3672,11 +3683,12 @@ void sr::Action_Weapon::vf3B(void)
 
 
 
-// 008313b0  FUN_008313b0
+// 008313b0  Obj_CallVtbl270
 
-/* AI guess (low): Wrap_VcallAt270 - Vtable slot 0x270 call */
+/* AI guess (low): Wrap_VcallAt270 - Vtable slot 0x270 call
+   AI name (high): single vtable 0x270 call */
 
-void FUN_008313b0(int *param_1)
+void Obj_CallVtbl270(int *param_1)
 
 {
                     /* WARNING: Could not recover jumptable at 0x008313c4. Too many branches */
@@ -3687,11 +3699,12 @@ void FUN_008313b0(int *param_1)
 
 
 
-// 008313d0  FUN_008313d0
+// 008313d0  Obj_CallVtbl26c
 
-/* AI guess (low): Obj_CallVtbl26cUpdate - Calls vtable slot 0x26C on argument */
+/* AI guess (low): Obj_CallVtbl26cUpdate - Calls vtable slot 0x26C on argument
+   AI name (high): single vtable 0x26c call */
 
-void FUN_008313d0(int *param_1)
+void Obj_CallVtbl26c(int *param_1)
 
 {
                     /* WARNING: Could not recover jumptable at 0x008313e4. Too many branches */
@@ -3747,7 +3760,7 @@ void sr::Action_Weapon::vf01(int *param_1,undefined4 param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_01959680);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_01959680);
   gaia::Action::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     *(undefined4 *)(in_ECX + 0x58) = 0;
@@ -3804,12 +3817,13 @@ void Obj_ApplyPendingState(int *param_1)
 
 
 
-// 008316e0  FUN_008316e0
+// 008316e0  Obj_FindMatchingSlotAndSet
 
 /* AI guess (low): Obj_FindMatchingSlotAndSet - Searches four slots for matching ids, calls vtable
-   0x274 */
+   0x274
+   AI name (med): searches four slots for matching ids */
 
-void FUN_008316e0(int *param_1)
+void Obj_FindMatchingSlotAndSet(int *param_1)
 
 {
   int iVar1;
@@ -3840,11 +3854,12 @@ void FUN_008316e0(int *param_1)
 
 
 
-// 008317a0  FUN_008317a0
+// 008317a0  Obj_CallVtbl25c
 
-/* AI guess (low): Wrap_CallVirtual25c - calls vtable slot 0x25c */
+/* AI guess (low): Wrap_CallVirtual25c - calls vtable slot 0x25c
+   AI name (high): single vtable 0x25c call */
 
-void FUN_008317a0(int *param_1)
+void Obj_CallVtbl25c(int *param_1)
 
 {
                     /* WARNING: Could not recover jumptable at 0x008317f5. Too many branches */
@@ -3942,7 +3957,7 @@ void sr::Action_Weapon::vf33(void)
   Adept::AIInterface::vf33();
   if (*(char *)(in_ECX + 0x50) == '\0') {
     iVar2 = FUN_005b2470();
-    if ((iVar2 == 1) && (iVar2 = FUN_005b24d0(), iVar2 != 0)) {
+    if ((iVar2 == 1) && (iVar2 = Obj_CheckStateAndDispatch(), iVar2 != 0)) {
       cVar1 = Tree_IsAncestorOf(DAT_01279d84);
       if (cVar1 != '\0') {
         iVar2 = Handle_ResolveSelfC();
@@ -3958,19 +3973,19 @@ void sr::Action_Weapon::vf33(void)
           *(undefined1 *)(in_ECX + 0x50) = 1;
           return;
         case 3:
-          FUN_008316e0(iVar2);
+          Obj_FindMatchingSlotAndSet(iVar2);
           *(undefined1 *)(in_ECX + 0x50) = 1;
           return;
         case 4:
-          FUN_008313b0(iVar2);
+          Obj_CallVtbl270(iVar2);
           *(undefined1 *)(in_ECX + 0x50) = 1;
           return;
         case 5:
-          FUN_008313d0(iVar2);
+          Obj_CallVtbl26c(iVar2);
           *(undefined1 *)(in_ECX + 0x50) = 1;
           return;
         case 6:
-          FUN_008317a0(iVar2);
+          Obj_CallVtbl25c(iVar2);
         }
       }
     }
@@ -4025,7 +4040,7 @@ void sr::Action_Recording::vf01(int *param_1,undefined4 param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_01959684);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_01959684);
   gaia::Action::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x58,8);
@@ -4152,12 +4167,12 @@ void sr::Action_Recording::vf33(void)
   }
   iVar2 = FUN_005b2470();
   if (iVar2 == 1) {
-    iVar2 = FUN_005b24d0();
+    iVar2 = Obj_CheckStateAndDispatch();
   }
   else {
     iVar2 = FUN_005b2470();
     if (iVar2 != 2) goto LAB_00831e7f;
-    FUN_005b24d0();
+    Obj_CheckStateAndDispatch();
     iVar2 = Handle_ResolveSelfC();
   }
   if ((iVar2 != 0) && (cVar1 = Tree_IsAncestorOf(DAT_019579e8), cVar1 != '\0')) {
@@ -4238,11 +4253,12 @@ undefined4 sr::MoveToObeyCommand::vf10(undefined4 param_1,int param_2)
 
 
 
-// 00832000  FUN_00832000
+// 00832000  Global_ReleaseObj1959698
 
-/* AI guess (low): Unk_Leaf_00832000 - Small leaf, no callees or strings */
+/* AI guess (low): Unk_Leaf_00832000 - Small leaf, no callees or strings
+   AI name (med): releases global via vtable slot 0, nulls */
 
-void FUN_00832000(void)
+void Global_ReleaseObj1959698(void)
 
 {
   if (DAT_01959698 != (undefined4 *)0x0) {
@@ -4457,11 +4473,12 @@ void sr::TechObeyCommand::vf0E(void)
 
 
 
-// 00832190  FUN_00832190
+// 00832190  Global_ReleaseObj19596b4
 
-/* AI guess (low): Shutdown_ReleaseObj19596B4 - releases global object via vtable */
+/* AI guess (low): Shutdown_ReleaseObj19596B4 - releases global object via vtable
+   AI name (med): releases global via vtable slot 0, nulls */
 
-void FUN_00832190(void)
+void Global_ReleaseObj19596b4(void)
 
 {
   if (DAT_019596b4 != (undefined4 *)0x0) {
@@ -4480,7 +4497,7 @@ void sr::ActivityObeyCommand::vf0E(void)
 {
   int in_ECX;
   
-  FUN_00952c10(0xffffffff,*(undefined4 *)(in_ECX + 0x10),0,0x3f800000,0x3f800000);
+  Obj_SetParamsAndEnable(0xffffffff,*(undefined4 *)(in_ECX + 0x10),0,0x3f800000,0x3f800000);
   return;
 }
 
@@ -4524,11 +4541,12 @@ undefined1 sr::DieObeyCommand::vf10(void)
 
 
 
-// 00832220  FUN_00832220
+// 00832220  Global_ReleaseObj19596bc
 
-/* AI guess (low): Unk_ReleaseGlobal019596bc - Releases global object DAT_019596BC */
+/* AI guess (low): Unk_ReleaseGlobal019596bc - Releases global object DAT_019596BC
+   AI name (med): releases global via vtable slot 0, nulls */
 
-void FUN_00832220(void)
+void Global_ReleaseObj19596bc(void)
 
 {
   if (DAT_019596bc != (undefined4 *)0x0) {
@@ -4573,14 +4591,14 @@ void sr::ObeyCommand::vf01(undefined4 param_1,undefined4 param_2,undefined4 para
 {
   undefined4 uVar1;
   
-  uVar1 = FUN_0048dec0(param_2,DAT_0195968c);
-  FUN_0046d8a0(param_1,uVar1,param_3);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_0195968c);
+  Stub_NoOp_46d8a0(param_1,uVar1,param_3);
   return;
 }
 
 
 
-// 00832610  thunk_FUN_0046df80
+// 00832610  Serialize_WriteSizeWord
 // (thunk/external - skipped)
 
 // 00832630  sr::PauseObeyCommand::vf10
@@ -4646,9 +4664,9 @@ void sr::ThreatObeyCommand::vf02(int *param_1,int param_2)
 {
   int in_ECX;
   
-  FUN_0046df80(param_1,param_2);
+  Serialize_WriteSizeWord(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
-    FUN_00585c50(param_1,in_ECX + 0x10);
+    Wrap_ArchiveWriteWString(param_1,in_ECX + 0x10);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x3c,4);
   }
   return;
@@ -4680,7 +4698,7 @@ void sr::FireObeyCommand::vf0E(int param_1,int param_2)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_005c7b50(DAT_019595ec);
+  iVar1 = Lookup_FirstMatchingEntry(DAT_019595ec);
   *(undefined4 *)(iVar1 + 0xa4) = *(undefined4 *)(in_ECX + 0x14);
   *(float *)(param_2 + 0x48) = (float)*(double *)(param_1 + 0x30);
   Obj_SwapAttachedChildren();
@@ -4703,7 +4721,7 @@ undefined4 sr::GuardObeyCommand::vf10(int param_1,int param_2)
   }
   cVar1 = Tree_IsAncestorOf(DAT_019596c0);
   if (cVar1 == '\0') {
-    iVar2 = FUN_005c7b50(DAT_019596c0);
+    iVar2 = Lookup_FirstMatchingEntry(DAT_019596c0);
     if (iVar2 != 0) {
       Obj_SwapAttachedChildren(iVar2,0);
     }
@@ -4724,7 +4742,7 @@ void sr::GuardObeyCommand::vf0E(int param_1,int param_2)
 {
   int iVar1;
   
-  iVar1 = FUN_005c7b50(DAT_019596c0);
+  iVar1 = Lookup_FirstMatchingEntry(DAT_019596c0);
   if (iVar1 == 0) {
     return;
   }
@@ -4778,15 +4796,15 @@ void sr::MagicObeyCommand::vf01(undefined4 param_1,undefined4 param_2,undefined4
 {
   undefined4 uVar1;
   
-  uVar1 = FUN_0048dec0(param_2,DAT_019596ac);
-  uVar1 = FUN_0048dec0(uVar1,DAT_0195968c);
-  FUN_0046d8a0(param_1,uVar1,param_3);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_019596ac);
+  uVar1 = Table_FindIndexBinary(uVar1,DAT_0195968c);
+  Stub_NoOp_46d8a0(param_1,uVar1,param_3);
   return;
 }
 
 
 
-// 00832a60  thunk_FUN_0046df80
+// 00832a60  Serialize_WriteSizeWord
 // (thunk/external - skipped)
 
 // 00832a80  sr::TechObeyCommand::vf01
@@ -4796,15 +4814,15 @@ void sr::TechObeyCommand::vf01(undefined4 param_1,undefined4 param_2,undefined4 
 {
   undefined4 uVar1;
   
-  uVar1 = FUN_0048dec0(param_2,DAT_019596b0);
-  uVar1 = FUN_0048dec0(uVar1,DAT_0195968c);
-  FUN_0046d8a0(param_1,uVar1,param_3);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_019596b0);
+  uVar1 = Table_FindIndexBinary(uVar1,DAT_0195968c);
+  Stub_NoOp_46d8a0(param_1,uVar1,param_3);
   return;
 }
 
 
 
-// 00832ac0  thunk_FUN_0046df80
+// 00832ac0  Serialize_WriteSizeWord
 // (thunk/external - skipped)
 
 // 00832ae0  sr::ActivityObeyCommand::vf01
@@ -4816,10 +4834,10 @@ void sr::ActivityObeyCommand::vf01(int *param_1,undefined4 param_2,int param_3)
   int in_ECX;
   int iVar2;
   
-  uVar1 = FUN_0048dec0(param_2,DAT_019596b4);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_019596b4);
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(uVar1,DAT_0195968c);
-  FUN_0046d8a0(param_1,uVar1,iVar2);
+  uVar1 = Table_FindIndexBinary(uVar1,DAT_0195968c);
+  Stub_NoOp_46d8a0(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x10,4);
   }
@@ -4835,7 +4853,7 @@ void sr::ActivityObeyCommand::vf02(int *param_1,int param_2)
 {
   int in_ECX;
   
-  FUN_0046df80(param_1,param_2);
+  Serialize_WriteSizeWord(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x10,4);
   }
@@ -4851,15 +4869,15 @@ void sr::DieObeyCommand::vf01(undefined4 param_1,undefined4 param_2,undefined4 p
 {
   undefined4 uVar1;
   
-  uVar1 = FUN_0048dec0(param_2,DAT_019596b8);
-  uVar1 = FUN_0048dec0(uVar1,DAT_0195968c);
-  FUN_0046d8a0(param_1,uVar1,param_3);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_019596b8);
+  uVar1 = Table_FindIndexBinary(uVar1,DAT_0195968c);
+  Stub_NoOp_46d8a0(param_1,uVar1,param_3);
   return;
 }
 
 
 
-// 00832bc0  thunk_FUN_0046df80
+// 00832bc0  Serialize_WriteSizeWord
 // (thunk/external - skipped)
 
 // 00832be0  Vec_GetAtIndexOrNull
@@ -5035,10 +5053,10 @@ void sr::PauseObeyCommand::vf01(int *param_1,undefined4 param_2,int param_3)
   int in_ECX;
   int iVar2;
   
-  uVar1 = FUN_0048dec0(param_2,DAT_01959690);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_01959690);
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(uVar1,DAT_0195968c);
-  FUN_0046d8a0(param_1,uVar1,iVar2);
+  uVar1 = Table_FindIndexBinary(uVar1,DAT_0195968c);
+  Stub_NoOp_46d8a0(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x10,4);
   }
@@ -5054,7 +5072,7 @@ void sr::PauseObeyCommand::vf02(int *param_1,int param_2)
 {
   int in_ECX;
   
-  FUN_0046df80(param_1,param_2);
+  Serialize_WriteSizeWord(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x10,4);
   }
@@ -5084,7 +5102,7 @@ void sr::MoveToObeyCommand::ctor_dtor(undefined4 param_1)
   in_ECX[3] = 0;
   local_4 = 0;
   *in_ECX = vftable;
-  FUN_00586510(uVar1);
+  Obj_InitFromString(uVar1);
   *(undefined1 *)(in_ECX + 0xf) = 1;
   ExceptionList = local_c;
   return;
@@ -5138,16 +5156,16 @@ void sr::MoveToObeyCommand::vf01(int *param_1,uint *param_2,int param_3)
   int iVar2;
   undefined1 local_c [12];
   
-  uVar1 = FUN_0048dec0(param_2,DAT_01959694);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_01959694);
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(uVar1,DAT_0195968c);
-  FUN_0046d8a0(param_1,uVar1,iVar2);
+  uVar1 = Table_FindIndexBinary(uVar1,DAT_0195968c);
+  Stub_NoOp_46d8a0(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     if ((*param_2 & 0xfff00000) < 0x100000) {
       (**(code **)(*param_1 + 0x18))(local_c,0xc);
     }
     else {
-      FUN_005f5a00(param_1,in_ECX + 0x10);
+      Wrap_ReleasePairReturnFirst(param_1,in_ECX + 0x10);
     }
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x3c,1);
   }
@@ -5163,7 +5181,7 @@ void sr::MoveToObeyCommand::vf02(int *param_1,int param_2)
 {
   int in_ECX;
   
-  FUN_0046df80(param_1,param_2);
+  Serialize_WriteSizeWord(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
     Wrap_Call_00585c50(param_1,in_ECX + 0x10);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x3c,1);
@@ -5187,7 +5205,7 @@ void sr::MoveToObeyCommand::vf0E(int *param_1)
   
   cVar1 = Str_IsBlankWide();
   if (cVar1 == '\0') {
-    iVar2 = FUN_005c7b50(DAT_01959574);
+    iVar2 = Lookup_FirstMatchingEntry(DAT_01959574);
     if (iVar2 != 0) {
       *(undefined4 *)(in_ECX + 0x20) = 0;
       (**(code **)(*param_1 + 0x19c))();
@@ -5225,7 +5243,7 @@ void sr::ThreatObeyCommand::ctor_dtor(undefined4 param_1)
   in_ECX[3] = 0;
   local_4 = 0;
   *in_ECX = vftable;
-  FUN_00586510(uVar1);
+  Obj_InitFromString(uVar1);
   in_ECX[0xf] = 0;
   ExceptionList = local_c;
   return;
@@ -5292,11 +5310,11 @@ void sr::ThreatObeyCommand::vf01(int *param_1,uint *param_2,int param_3)
   local_c = ExceptionList;
   uVar3 = DAT_01106d90 ^ (uint)(auStack_e + -0x12);
   ExceptionList = &local_c;
-  uVar4 = FUN_0048dec0(param_2,DAT_01959698);
+  uVar4 = Table_FindIndexBinary(param_2,DAT_01959698);
   iVar2 = param_3;
   iVar6 = param_3;
-  uVar4 = FUN_0048dec0(uVar4,DAT_0195968c);
-  FUN_0046d8a0(param_1,uVar4,iVar6);
+  uVar4 = Table_FindIndexBinary(uVar4,DAT_0195968c);
+  Stub_NoOp_46d8a0(param_1,uVar4,iVar6);
   if (*(int *)(iVar2 + 0xc) < 1) {
     if ((*puVar1 & 0xfff00000) < 0x100000) {
       param_2 = (uint *)0x0;
@@ -5312,7 +5330,7 @@ void sr::ThreatObeyCommand::vf01(int *param_1,uint *param_2,int param_3)
       }
     }
     else {
-      FUN_00586460(param_1,in_ECX + 0x10,uVar3);
+      Stream_ReadWStringTemp(param_1,in_ECX + 0x10,uVar3);
     }
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x3c,4);
   }
@@ -5339,20 +5357,20 @@ void sr::ThreatObeyCommand::vf0E(int *param_1,int param_2)
     (**(code **)(*param_1 + 0x19c))();
     uVar3 = 2;
     uVar2 = Table_LookupByLow16KeyC(2);
-    uVar2 = FUN_005887e0(uVar2,uVar3);
+    uVar2 = Lookup_ResolveWithFilter(uVar2,uVar3);
   }
   else {
     uVar2 = 0;
   }
   switch(*(undefined4 *)(in_ECX + 0x3c)) {
   case 1:
-    FUN_005c3dc0(uVar2);
+    Obj_EnsureRegistered(uVar2);
     return;
   case 2:
     FUN_005c0860(uVar2);
     return;
   case 3:
-    FUN_005c0890(uVar2);
+    Pool_ReleaseIfRegistered(uVar2);
     return;
   case 4:
     FUN_005c0860(0);
@@ -5362,7 +5380,7 @@ void sr::ThreatObeyCommand::vf0E(int *param_1,int param_2)
     List_UnlinkAll();
     break;
   case 6:
-    FUN_005c2200(uVar2);
+    Session_ProcessIfResult(uVar2);
     return;
   }
   return;
@@ -5401,10 +5419,10 @@ void sr::FireObeyCommand::vf01(int *param_1,uint *param_2,int param_3)
   int in_ECX;
   int iVar2;
   
-  uVar1 = FUN_0048dec0(param_2,DAT_0195969c);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_0195969c);
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(uVar1,DAT_0195968c);
-  FUN_0046d8a0(param_1,uVar1,iVar2);
+  uVar1 = Table_FindIndexBinary(uVar1,DAT_0195968c);
+  Stub_NoOp_46d8a0(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x10,4);
     if (0xfffff < (*param_2 & 0xfff00000)) {
@@ -5423,7 +5441,7 @@ void sr::FireObeyCommand::vf02(int *param_1,int param_2)
 {
   int in_ECX;
   
-  FUN_0046df80(param_1,param_2);
+  Serialize_WriteSizeWord(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x10,4);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x14,4);
@@ -5464,10 +5482,10 @@ void sr::GuardObeyCommand::vf01(int *param_1,undefined4 param_2,int param_3)
   int in_ECX;
   int iVar2;
   
-  uVar1 = FUN_0048dec0(param_2,DAT_019596a0);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_019596a0);
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(uVar1,DAT_0195968c);
-  FUN_0046d8a0(param_1,uVar1,iVar2);
+  uVar1 = Table_FindIndexBinary(uVar1,DAT_0195968c);
+  Stub_NoOp_46d8a0(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x10,4);
   }
@@ -5483,7 +5501,7 @@ void sr::GuardObeyCommand::vf02(int *param_1,int param_2)
 {
   int in_ECX;
   
-  FUN_0046df80(param_1,param_2);
+  Serialize_WriteSizeWord(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x10,4);
   }
@@ -5523,10 +5541,10 @@ void sr::AnimObeyCommand::vf01(int *param_1,uint *param_2,int param_3)
   int in_ECX;
   int iVar2;
   
-  uVar1 = FUN_0048dec0(param_2,DAT_019596a4);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_019596a4);
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(uVar1,DAT_0195968c);
-  FUN_0046d8a0(param_1,uVar1,iVar2);
+  uVar1 = Table_FindIndexBinary(uVar1,DAT_0195968c);
+  Stub_NoOp_46d8a0(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     if (0xfffff < (*param_2 & 0xfff00000)) {
       (**(code **)(*param_1 + 0x18))(in_ECX + 0x10,8);
@@ -5557,7 +5575,7 @@ void sr::AnimObeyCommand::vf02(int *param_1,int param_2)
 {
   int in_ECX;
   
-  FUN_0046df80(param_1,param_2);
+  Serialize_WriteSizeWord(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x10,8);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x18,1);
@@ -5608,13 +5626,13 @@ void sr::EffectObeyCommand::vf01(int *param_1,uint *param_2,int param_3)
   int in_ECX;
   int iVar2;
   
-  uVar1 = FUN_0048dec0(param_2,DAT_019596a8);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_019596a8);
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(uVar1,DAT_0195968c);
-  FUN_0046d8a0(param_1,uVar1,iVar2);
+  uVar1 = Table_FindIndexBinary(uVar1,DAT_0195968c);
+  Stub_NoOp_46d8a0(param_1,uVar1,iVar2);
   if ((*(int *)(param_3 + 0xc) < 1) && (0xfffff < (*param_2 & 0xfff00000))) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x10,8);
-    FUN_00490350(param_1,in_ECX + 0x18);
+    Obj_ReleaseVirtualPtr(param_1,in_ECX + 0x18);
   }
   return;
 }
@@ -5628,7 +5646,7 @@ void sr::EffectObeyCommand::vf02(int *param_1,int param_2)
 {
   int in_ECX;
   
-  FUN_0046df80(param_1,param_2);
+  Serialize_WriteSizeWord(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x10,8);
     Stream_WriteString(param_1,in_ECX + 0x18);
@@ -5689,7 +5707,8 @@ void sr::EffectObeyCommand::vf0E(int param_1)
   }
   local_4 = 0;
   param_1 = iVar5;
-  piVar6 = (int *)OrderFormsrEvent::ctor_dtor(in_ECX + 0x10,&local_24,3,0,0,0,0,FUN_007fc340);
+  piVar6 = (int *)OrderFormsrEvent::ctor_dtor
+                            (in_ECX + 0x10,&local_24,3,0,0,0,0,Entity_CloneFromTemplate);
   local_4 = 0xffffffff;
   (**(code **)(*piVar6 + 0x20))(piVar8,piVar8,1,0,uVar3);
   piVar6[0x21] = piVar8[0x20];
@@ -5824,7 +5843,7 @@ void sr::DieObeyCommand::vf11(int param_1)
   if ((&DAT_011e8cf4)[uVar2 * 2] != *(int *)(*(int *)(param_1 + 0x1d8) + 0x10)) {
     piVar3 = (int *)0x0;
   }
-  FUN_008eb190();
+  Obj_ResetDefaults();
   fVar4 = (float10)FUN_008dc580();
   local_28 = (float)fVar4;
   if ((DAT_01277a04 & 1) == 0) {
@@ -6204,7 +6223,7 @@ void sr::ObeyCommandList::vf02(int *param_1,int param_2)
   int iVar2;
   undefined1 uStack00000000;
   
-  FUN_0046df80(param_1,param_2);
+  Serialize_WriteSizeWord(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
     Archive_WriteWString(param_1,in_ECX + 0xc);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x14,1);
@@ -7163,11 +7182,12 @@ void Catch_All_00835bba(void)
 
 
 
-// 00835be0  FUN_00835be0
+// 00835be0  Vec4_PtrToIndexReserve
 
-/* AI guess (low): Vec4_PtrToIndexReserve - converts pointer to index, reserves element */
+/* AI guess (low): Vec4_PtrToIndexReserve - converts pointer to index, reserves element
+   AI name (med): pointer to index, then reserve element */
 
-void FUN_00835be0(int *param_1,int param_2,undefined4 param_3)
+void Vec4_PtrToIndexReserve(int *param_1,int param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -7267,7 +7287,7 @@ void sr::ObeyCommandList::vf01(int *param_1,undefined4 param_2,int param_3)
   local_10 = DAT_01106d90 ^ (uint)&uStack_6634;
   uVar3 = DAT_01106d90 ^ (uint)(auStack_6632 + -0x12);
   ExceptionList = &local_c;
-  FUN_0046d8a0(param_1,param_2,param_3);
+  Stub_NoOp_46d8a0(param_1,param_2,param_3);
   if (*(int *)(param_3 + 0xc) < 1) {
     Stream_ReadWString(param_1,in_ECX + 0xc,uVar3);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x14,1);
@@ -7281,7 +7301,7 @@ void sr::ObeyCommandList::vf01(int *param_1,undefined4 param_2,int param_3)
         uStack_6620 = 0;
         uStack_4 = 0;
         iStack_661c = 0;
-        FUN_0048e5b0();
+        Class_ResetFlags();
         uStack_4 = 1;
         uVar4 = Serial_CreateObjectFromClass(param_1,&ppuStack_6628,4,DAT_0195968c);
         uStack_662c = uVar4;
@@ -7458,7 +7478,7 @@ void sr::State_Guard::vf01(int *param_1,uint *param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_019596c0);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_019596c0);
   gaia::State::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x40,4);
@@ -7488,7 +7508,7 @@ void sr::State_Guard::vf02(int *param_1,int param_2)
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x40,4);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x5c,4);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 100,4);
-    FUN_0048fa40(param_1,in_ECX + 0x68);
+    Obj_CallVirt1CArg8(param_1,in_ECX + 0x68);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x60,4);
   }
   return;
@@ -7641,12 +7661,12 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 00836630  FUN_00836630
+// 00836630  Bounds_UpdateFromObject
 
 /* AI guess (low): Bounds_UpdateFromObject - folds object extents into min/max bounds, partial body
-    */
+   AI name (med): folds object extents into bounds, partial */
 
-void FUN_00836630(void)
+void Bounds_UpdateFromObject(void)
 
 {
   uint3 uVar1;
@@ -7721,7 +7741,7 @@ void FUN_00836630(void)
     uVar7 = 6;
     iVar3 = iVar3 + 0x24;
     GetField0x1D0(iVar3,puVar6,6,uVar4);
-    FUN_005f0140(iVar3,puVar6,uVar7,uVar4,puVar8,piVar10,uVar11,uVar12,uVar13);
+    Action_TryExecute(iVar3,puVar6,uVar7,uVar4,puVar8,piVar10,uVar11,uVar12,uVar13);
   }
   else {
     iVar3 = (**(code **)(*piVar5 + 0x1cc))();
@@ -7734,7 +7754,7 @@ void FUN_00836630(void)
     uVar11 = 7;
     iVar3 = iVar3 + 0x24;
     GetField0x1D0(iVar3,puVar6,7,uVar7);
-    FUN_005f0140(iVar3,puVar6,uVar11,uVar7,puVar9,piVar10,uVar4,uVar12,uVar13);
+    Action_TryExecute(iVar3,puVar6,uVar11,uVar7,puVar9,piVar10,uVar4,uVar12,uVar13);
     uStack_34 = *(float *)(in_ECX + 0x68);
     fStack_30 = *(float *)(in_ECX + 0x6c);
     uVar1 = Rand_NextWord();
@@ -7806,7 +7826,7 @@ void sr::State_Guard::vf36(void)
         iVar10 = iVar10 + 1;
       } while (iVar10 < iVar7);
     }
-    FUN_00836630();
+    Bounds_UpdateFromObject();
     (**(code **)(*(int *)piVar11[0x22] + 0x20))(0);
   }
   *(double *)(in_ECX + 0x70) = *(double *)(piVar11 + 0xc) + 1.0;
@@ -7842,7 +7862,7 @@ undefined4 sr::State_Guard::vf32(void)
       *(double *)(in_ECX + 0x70) = dVar1 + 1.0;
     }
     GetField0x1D0();
-    cVar2 = FUN_005f0500();
+    cVar2 = Actor_GetStateFlag();
     if ((cVar2 != '\0') && (*(int *)(piVar6[0x61] + 8) == 1)) {
       iVar4 = GetField0x1D0();
       (**(code **)(*piVar6 + 0x1e8))(iVar4 + 0x60);
@@ -7862,7 +7882,7 @@ undefined4 sr::State_Guard::vf32(void)
     if (((0.0 < *(float *)(in_ECX + 100)) &&
         ((double)*(float *)(in_ECX + 0x84) < *(double *)(piVar6 + 0xc))) &&
        (piVar6 = (int *)GetField0x1D0(), *piVar6 == 0)) {
-      FUN_00836630();
+      Bounds_UpdateFromObject();
     }
   }
   return 1;
@@ -7959,7 +7979,7 @@ void sr::State_Calm::vf01(int *param_1,undefined4 param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_019596c4);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_019596c4);
   gaia::State::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x40,4);
@@ -8031,11 +8051,12 @@ float10 sr::State_Calm::vf3B(void)
 
 
 
-// 00836f90  FUN_00836f90
+// 00836f90  Global_ReleaseObj19596c8
 
-/* AI guess (low): Unk_Leaf_00836f90 - Small leaf, no callees or strings */
+/* AI guess (low): Unk_Leaf_00836f90 - Small leaf, no callees or strings
+   AI name (med): releases global via vtable slot 0, nulls */
 
-void FUN_00836f90(void)
+void Global_ReleaseObj19596c8(void)
 
 {
   if (DAT_019596c8 != (undefined4 *)0x0) {
@@ -8128,7 +8149,7 @@ void sr::State_Combat::vf01(int *param_1,uint *param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_019596c8);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_019596c8);
   gaia::State::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     if (0xfffff < (*param_2 & 0xfff00000)) {
@@ -8185,7 +8206,7 @@ void sr::State_Combat::vf36(void)
   if ((iVar4 == 0) || (cVar2 = Getter_Flag0x442(), cVar2 == '\0')) {
     if (iVar1 == 4) {
       if (*(char *)(in_ECX + 0x49) != '\0') {
-        FUN_00952c10(0x2d,2,1,0x3f800000,0x3f800000);
+        Obj_SetParamsAndEnable(0x2d,2,1,0x3f800000,0x3f800000);
         *(undefined1 *)(in_ECX + 0x48) = 0;
         return;
       }
@@ -8249,7 +8270,7 @@ float10 sr::State_Combat::vf3B(void)
   if (*(int *)(piVar7[0x61] + 8) == 4) {
     if (iVar5 != 0) {
       uVar6 = (**(code **)(*piVar7 + 0x154))();
-      cVar3 = FUN_004e9f30(uVar6);
+      cVar3 = Table_CheckEntryFlag(uVar6);
       if (cVar3 != '\0') {
         *(undefined1 *)(in_ECX + 0x48) = 0;
         return (float10)0;
@@ -8271,11 +8292,12 @@ LAB_00837502:
 
 
 
-// 00837510  FUN_00837510
+// 00837510  Global_ReleaseObj19596cc
 
-/* AI guess (low): Unk_Leaf_00837510 - Small leaf, no callees or strings */
+/* AI guess (low): Unk_Leaf_00837510 - Small leaf, no callees or strings
+   AI name (med): releases global via vtable slot 0, nulls */
 
-void FUN_00837510(void)
+void Global_ReleaseObj19596cc(void)
 
 {
   if (DAT_019596cc != (undefined4 *)0x0) {
@@ -8306,7 +8328,7 @@ void sr::State_MoveToUncover::ctor_dtor(void)
   *in_ECX = vftable;
   local_4 = 0;
   if (in_ECX[0x16] != 0) {
-    FUN_005d2890(uVar1);
+    Obj_DestroyConditional(uVar1);
   }
   local_4 = 0xffffffff;
   gaia::State::ctor_dtor();
@@ -8422,7 +8444,7 @@ void sr::State_MoveToUncover::vf01(int *param_1,uint *param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_019596cc);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_019596cc);
   gaia::State::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x44,4);
@@ -8492,10 +8514,10 @@ undefined4 sr::State_MoveToUncover::vf32(void)
     iVar9 = (**(code **)(*piVar8 + 0x250))();
     if (iVar9 != 0) {
       GetField0x1D0();
-      cVar7 = FUN_005f0500();
+      cVar7 = Actor_GetStateFlag();
       if (cVar7 != '\0') {
         fStack_30 = (float)*(double *)(piVar8 + 0xc);
-        cVar7 = FUN_00bc24f0(&fStack_30,0x3f800000);
+        cVar7 = Rand_CheckCachedThreshold(&fStack_30,0x3f800000);
         if ((cVar7 == '\0') || (*(char *)(in_ECX + 0x5c) != '\0')) {
           pfVar1 = (float *)(in_ECX + 0x60);
           uVar13 = Vec3_GetFloatMaxStatic();
@@ -8543,7 +8565,7 @@ undefined4 sr::State_MoveToUncover::vf32(void)
         }
       }
       if ((*(char *)(iVar9 + 0x490) != '\0') && (*(float *)(iVar9 + 0x460) < 0.4)) {
-        FUN_005cfae0(0x3ecccccd);
+        Obj_SetTimeOffsetFromRatio(0x3ecccccd);
       }
       uVar13 = (**(code **)(*piVar8 + 0x154))();
       fVar14 = (float10)(**(code **)(*DAT_01277b7c + 0x8c))(3,uVar13);
@@ -8898,11 +8920,12 @@ void Util_CopyRecord12Range(undefined8 *param_1,undefined8 *param_2,undefined8 *
 
 
 
-// 00838820  FUN_00838820
+// 00838820  Struct_CopyTriple8B
 
-/* AI guess (low): Struct_CopyTriple8B - Copies three 8-byte values */
+/* AI guess (low): Struct_CopyTriple8B - Copies three 8-byte values
+   AI name (med): copies 0xc-byte records with null check */
 
-void FUN_00838820(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3)
+void Struct_CopyTriple8B(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3)
 
 {
   for (; param_1 != param_2; param_1 = (undefined8 *)((int)param_1 + 0xc)) {
@@ -8927,7 +8950,7 @@ void sr::State_MoveToFire::vf01(int *param_1,undefined4 param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_019596d0);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_019596d0);
   gaia::State::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x70,4);
@@ -8988,7 +9011,8 @@ float10 sr::State_MoveToFire::vf3B(void)
       (((cVar1 = Getter_HasEntriesFlag(), cVar1 != '\0' || (*(char *)(in_ECX + 0x9d) != '\0')) &&
        (iVar3 != 0)))) &&
      ((0 < *(int *)(piVar5[0x61] + 0xc) &&
-      (((*(int *)(piVar5[0x61] + 8) != 4 || (iVar4 = FUN_005c7b50(DAT_019596e4), iVar4 == 0)) &&
+      (((*(int *)(piVar5[0x61] + 8) != 4 ||
+        (iVar4 = Lookup_FirstMatchingEntry(DAT_019596e4), iVar4 == 0)) &&
        ((*(int *)(iVar3 + 0x468) < 2 && (0.5 < *(float *)(iVar3 + 0x460))))))))) {
     return (float10)*(float *)(in_ECX + 0x2c);
   }
@@ -9127,11 +9151,12 @@ void Heap_SiftDownPair(int param_1,int param_2,int param_3,undefined4 param_4,fl
 
 
 
-// 00838e50  FUN_00838e50
+// 00838e50  Ai_FindTargetInList
 
-/* AI guess (low): Ai_FindTargetInList - iterates target list with state checks */
+/* AI guess (low): Ai_FindTargetInList - iterates target list with state checks
+   AI name (med): iterates target list with state checks */
 
-int FUN_00838e50(void)
+int Ai_FindTargetInList(void)
 
 {
   undefined4 uVar1;
@@ -9423,11 +9448,12 @@ LAB_008393b8:
 
 
 
-// 00839500  FUN_00839500
+// 00839500  Array_SortByFloatKey
 
-/* AI guess (low): Array_SortByFloatKey - insertion-style sort on float key */
+/* AI guess (low): Array_SortByFloatKey - insertion-style sort on float key
+   AI name (med): insertion-style sort on float key */
 
-void FUN_00839500(undefined8 *param_1,undefined8 *param_2)
+void Array_SortByFloatKey(undefined8 *param_1,undefined8 *param_2)
 
 {
   float fVar1;
@@ -9554,11 +9580,12 @@ int Vec12_AppendRangeWrapper(int param_1,int param_2,undefined4 param_3)
 
 
 
-// 00839820  FUN_00839820
+// 00839820  Heap_BuildFloatKeys
 
-/* AI guess (low): Wrap_Forward_8395f0 - Forwards to FUN_008395f0 */
+/* AI guess (low): Wrap_Forward_8395f0 - Forwards to FUN_008395f0
+   AI name (med): heapify loop calling sift-down helper */
 
-void FUN_00839820(int param_1,int param_2)
+void Heap_BuildFloatKeys(int param_1,int param_2)
 
 {
   undefined8 *puVar1;
@@ -9605,14 +9632,15 @@ void Obj_FreeMemberAndReset(void)
 
 
 
-// 00839980  FUN_00839980
+// 00839980  Wrap_CopyTriple8B
 
-/* AI guess (low): Wrap_Unk00838820 - single forwarding call */
+/* AI guess (low): Wrap_Unk00838820 - single forwarding call
+   AI name (high): single forwarding call to triple copy */
 
-void FUN_00839980(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Wrap_CopyTriple8B(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
-  FUN_00838820(param_1,param_2,param_3);
+  Struct_CopyTriple8B(param_1,param_2,param_3);
   return;
 }
 
@@ -9820,9 +9848,9 @@ void Vec_InsertN12(int param_1,uint param_2,undefined8 *param_3)
       }
       iVar2 = std::bad_alloc::ctor_dtor(uVar6,0);
       local_8 = 0;
-      uVar4 = FUN_00838820(*(undefined4 *)(in_ECX + 4),param_1,iVar2);
+      uVar4 = Struct_CopyTriple8B(*(undefined4 *)(in_ECX + 4),param_1,iVar2);
       uVar4 = Vec12_AppendRangeWrapper(uVar4,param_2,&local_20);
-      FUN_00838820(param_1,*(undefined4 *)(in_ECX + 8),uVar4);
+      Struct_CopyTriple8B(param_1,*(undefined4 *)(in_ECX + 8),uVar4);
       iVar3 = *(int *)(in_ECX + 4);
       if (iVar3 == 0) {
         iVar5 = 0;
@@ -9842,7 +9870,7 @@ void Vec_InsertN12(int param_1,uint param_2,undefined8 *param_3)
     }
     iVar3 = *(int *)(in_ECX + 8);
     if ((uint)((iVar3 - param_1) / 0xc) < param_2) {
-      FUN_00839980(param_1,iVar3,param_2 * 0xc + param_1);
+      Wrap_CopyTriple8B(param_1,iVar3,param_2 * 0xc + param_1);
       local_8 = 2;
       Vec12_AppendRangeWrapper
                 (*(int *)(in_ECX + 8),param_2 - (*(int *)(in_ECX + 8) - param_1) / 0xc,&local_20);
@@ -9852,7 +9880,7 @@ void Vec_InsertN12(int param_1,uint param_2,undefined8 *param_3)
       return;
     }
     iVar2 = iVar3 + param_2 * -0xc;
-    uVar4 = FUN_00839980(iVar2,iVar3,iVar3);
+    uVar4 = Wrap_CopyTriple8B(iVar2,iVar3,iVar3);
     *(undefined4 *)(in_ECX + 8) = uVar4;
     Array_CopyBackward0xc(param_1,iVar2,iVar3);
     Array_FillRange12(param_1,param_2 * 0xc + param_1,&local_20);
@@ -9887,11 +9915,12 @@ void Catch_All_00839e8a(void)
 
 
 
-// 00839f80  FUN_00839f80
+// 00839f80  Sort_HeapAdjust12
 
-/* AI guess (low): Sort_HeapAdjust12 - heap-style adjustment over 0xc-byte records */
+/* AI guess (low): Sort_HeapAdjust12 - heap-style adjustment over 0xc-byte records
+   AI name (med): heap-style adjust over 12-byte records */
 
-void FUN_00839f80(undefined8 *param_1,int param_2)
+void Sort_HeapAdjust12(undefined8 *param_1,int param_2)
 
 {
   undefined8 uVar1;
@@ -9977,11 +10006,12 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 0083a2b0  FUN_0083a2b0
+// 0083a2b0  Sort_IntrosortFloat12
 
-/* AI guess (low): Unk_DispatchFive - Five helper calls, no clear purpose */
+/* AI guess (low): Unk_DispatchFive - Five helper calls, no clear purpose
+   AI name (med): quicksort with heap fallback, float key */
 
-void FUN_0083a2b0(int param_1,int param_2,int param_3)
+void Sort_IntrosortFloat12(int param_1,int param_2,int param_3)
 
 {
   int iVar1;
@@ -9994,9 +10024,9 @@ void FUN_0083a2b0(int param_1,int param_2,int param_3)
       if (param_3 < 1) {
         if (0x20 < iVar1) {
           if (1 < (param_2 - param_1) / 0xc) {
-            FUN_00839820(param_1,param_2,0,0);
+            Heap_BuildFloatKeys(param_1,param_2,0,0);
           }
-          FUN_00839f80(param_1,param_2);
+          Sort_HeapAdjust12(param_1,param_2);
           return;
         }
         break;
@@ -10005,18 +10035,18 @@ void FUN_0083a2b0(int param_1,int param_2,int param_3)
       iVar1 = local_4;
       param_3 = param_3 / 2 + (param_3 / 2) / 2;
       if ((local_8 - param_1) / 0xc < (param_2 - local_4) / 0xc) {
-        FUN_0083a2b0(param_1,local_8,param_3);
+        Sort_IntrosortFloat12(param_1,local_8,param_3);
         param_1 = iVar1;
       }
       else {
-        FUN_0083a2b0(local_4,param_2,param_3);
+        Sort_IntrosortFloat12(local_4,param_2,param_3);
         param_2 = local_8;
       }
       iVar1 = (param_2 - param_1) / 0xc;
     } while (0x20 < iVar1);
   }
   if (1 < iVar1) {
-    FUN_00839500(param_1,param_2,0);
+    Array_SortByFloatKey(param_1,param_2,0);
   }
   return;
 }
@@ -10103,7 +10133,7 @@ void gaia::AIMap_PositionInfo::ctor_dtor(char param_1)
   uStack_e4 = 0;
   puStack_8 = (undefined1 *)0x0;
   (**(code **)(*piVar9 + 0x26c))(auStack_f8);
-  FUN_004e8df0(0xfe);
+  Class_SetHandle(0xfe);
   cVar1 = Getter_Flag0x442();
   if ((cVar1 != '\0') || (iVar6 = iVar4 + 0x110, *(char *)(iVar4 + 0x444) != '\0')) {
     iVar6 = iVar4 + 0xe0;
@@ -10111,7 +10141,7 @@ void gaia::AIMap_PositionInfo::ctor_dtor(char param_1)
   puVar5 = (undefined4 *)(**(code **)(*piVar9 + 0x208))();
   uVar8 = *puVar5;
   ppuStack_cc = vftable;
-  FUN_004e8df0(0xff);
+  Class_SetHandle(0xff);
   uStack_c4 = *(undefined4 *)(iVar6 + 0x24);
   uStack_c0 = *(undefined4 *)(iVar6 + 0x28);
   uStack_bc = *(undefined4 *)(iVar6 + 0x2c);
@@ -10154,7 +10184,7 @@ LAB_0083a782:
     cVar1 = Actor_ValidateMoveTarget(*(undefined1 *)(unaff_EBX + 0x9c),&DAT_01279cdc);
     if ((cVar1 == '\0') || (unaff_retaddr == '\0')) goto LAB_0083a782;
     if ((*(char *)(unaff_EBX + 0x80) != '\0') || (param_1 != '\0')) {
-      FUN_004e8df0(0xfe);
+      Class_SetHandle(0xfe);
       iVar6 = piVar9[0xe4];
       iVar7 = (**(code **)(*piVar9 + 0x1cc))();
       uVar8 = ctor_dtor(iVar7 + 0x24,iVar6,100,&ppuStack_cc);
@@ -10172,7 +10202,7 @@ LAB_0083a782:
        (cVar1 = (**(code **)(*piVar9 + 0x274))(), cVar1 == '\0')) {
       cVar1 = Getter_Flag0x442();
       *(uint *)(unaff_EBX + 0x7c) = (cVar1 != '\0') + 2;
-      FUN_004e8df0(0xfe);
+      Class_SetHandle(0xfe);
       iVar4 = (**(code **)(*piVar9 + 0x1cc))();
       uVar8 = ctor_dtor(iVar4 + 0x24,0x40400000,6,auStack_d0);
       puStack_8._0_1_ = 4;
@@ -10191,7 +10221,7 @@ LAB_0083a782:
         fVar10 = (float10)Vec_GetCachedLength();
         if ((float10)dStack_e0 <= fVar10) goto LAB_0083aa27;
       }
-      FUN_004e8df0(0xfe);
+      Class_SetHandle(0xfe);
       iVar6 = (**(code **)(*piVar9 + 0x1cc))();
       uVar8 = ctor_dtor(iVar6 + 0x24,0x40400000,6,auStack_d8);
       puStack_8._0_1_ = 5;
@@ -10210,11 +10240,11 @@ LAB_0083a782:
       iVar6 = iVar6 + 0x24;
       iVar4 = iVar4 + 0x74;
       GetField0x1D0(iVar4,iVar6,1,uVar8);
-      FUN_005f0140(iVar4,iVar6,uVar12,uVar8,puVar13,fVar14,uVar15,uVar16,uVar17);
+      Action_TryExecute(iVar4,iVar6,uVar12,uVar8,puVar13,fVar14,uVar15,uVar16,uVar17);
     }
   }
   else {
-    FUN_004e8df0(0xfe);
+    Class_SetHandle(0xfe);
     iVar6 = (**(code **)(*piVar9 + 0x1cc))();
     uVar8 = ctor_dtor(iVar6 + 0x24,0x40400000,6,auStack_d4);
     puStack_8._0_1_ = 3;
@@ -10238,7 +10268,7 @@ LAB_0083a782:
     iVar6 = iVar6 + 0x24;
     iVar4 = iVar4 + 0x74;
     GetField0x1D0(iVar4,iVar6,1,uVar8);
-    FUN_005f0140(iVar4,iVar6,uVar12,uVar8,puVar13,fVar14,uVar15,uVar16,uVar17);
+    Action_TryExecute(iVar4,iVar6,uVar12,uVar8,puVar13,fVar14,uVar15,uVar16,uVar17);
     *(undefined1 *)(unaff_EBX + 0x80) = 0;
   }
 LAB_0083aa27:
@@ -10334,7 +10364,7 @@ undefined4 gaia::AIMap_PositionInfo::ctor_dtor(void)
     puVar17 = auStack_70;
     puStack_8 = (undefined1 *)0x0;
     (**(code **)(*piVar10 + 0x26c))(puVar17);
-    FUN_004e8df0(0xfe);
+    Class_SetHandle(0xfe);
     cVar2 = Getter_Flag0x442();
     if ((cVar2 == '\0') && (*(char *)(unaff_EBP + 0x444) == '\0')) {
       iVar9 = unaff_EBP + 0x110;
@@ -10345,7 +10375,7 @@ undefined4 gaia::AIMap_PositionInfo::ctor_dtor(void)
     puVar5 = (undefined4 *)(**(code **)(*piVar10 + 0x208))();
     uVar7 = *puVar5;
     ppuStack_5c = vftable;
-    FUN_004e8df0(0xff);
+    Class_SetHandle(0xff);
     uStack_54 = *(undefined4 *)(iVar9 + 0x24);
     uStack_50 = *(undefined4 *)(iVar9 + 0x28);
     uStack_4c = *(undefined4 *)(iVar9 + 0x2c);
@@ -10374,10 +10404,10 @@ undefined4 gaia::AIMap_PositionInfo::ctor_dtor(void)
       fVar11 = fVar12;
     }
     fVar11 = fVar11 * 0.9;
-    FUN_004e8df0(0xfe);
+    Class_SetHandle(0xfe);
     iVar9 = (**(code **)(*piVar10 + 0x1cc))();
     ppuStack_38 = vftable;
-    FUN_004e8df0(0xff);
+    Class_SetHandle(0xff);
     uStack_30 = *(undefined4 *)(iVar9 + 0x24);
     uStack_2c = *(undefined4 *)(iVar9 + 0x28);
     uStack_28 = *(undefined4 *)(iVar9 + 0x2c);
@@ -10398,7 +10428,7 @@ undefined4 gaia::AIMap_PositionInfo::ctor_dtor(void)
     iVar8 = iVar8 + 0xc;
     iVar9 = iVar9 + 0x24;
     GetField0x1D0(iVar9,iVar8,10,uVar7);
-    FUN_005f0140(iVar9,iVar8,uVar13,uVar7,fVar11,uVar14,uVar15,uVar16,puVar17);
+    Action_TryExecute(iVar9,iVar8,uVar13,uVar7,fVar11,uVar14,uVar15,uVar16,puVar17);
     *(int *)(in_ECX + 0x60) = unaff_retaddr;
     *(undefined1 *)(in_ECX + 0x80) = 0;
     *(undefined4 *)(in_ECX + 100) = 0xffffffff;
@@ -10477,7 +10507,7 @@ undefined4 sr::State_MoveToFire::vf32(void)
   piVar6 = (int *)Table_LookupByLow16B();
   (**(code **)(*piVar6 + 0x19c))();
   fStack_80 = (float)Table_LookupByLow16KeyC();
-  uVar7 = FUN_005c5730();
+  uVar7 = Ai_GetActiveTarget();
   dStack_74 = (double)CONCAT44(dStack_74._4_4_,uVar7);
   iVar8 = (**(code **)(*piVar6 + 0x24c))(1);
   if (iVar8 == 0) {
@@ -10509,7 +10539,8 @@ undefined4 sr::State_MoveToFire::vf32(void)
   if (fStack_80 == fVar11) {
 LAB_0083afbf:
     if ((((fStack_80 == 0.0) || (cVar4 != '\0')) || (iVar10 = Array_FindIndex(piVar6), iVar10 == 0))
-       || (((dStack_74._0_4_ == 0 || (cVar5 = FUN_0059fd60(&fStack_64,0), cVar5 != '\0')) ||
+       || (((dStack_74._0_4_ == 0 ||
+            (cVar5 = Obj_TestRadiusSubobject84(&fStack_64,0), cVar5 != '\0')) ||
            (*(int *)(in_ECX + 0x40) == 4)))) goto LAB_0083b048;
     fStack_7c = fStack_7c * fStack_7c;
     fStack_78 = fStack_78 * fStack_78;
@@ -10520,7 +10551,7 @@ code_r0x0083b318:
       piStack_14 = (int *)0x0;
       uStack_10 = 0;
       uStack_4 = 0;
-      FUN_005a7e00(piVar6,auStack_1c);
+      Table_CollectUnusedIndices(piVar6,auStack_1c);
       func_0x00839ca0();
       if (piStack_18 == (int *)0x0) {
         iVar8 = 0;
@@ -10569,7 +10600,7 @@ code_r0x0083b318:
       break;
     case 1:
 code_r0x0083b4dc:
-      iVar8 = FUN_00838e50();
+      iVar8 = Ai_FindTargetInList();
       if (iVar8 < 0) {
         if (iVar8 == -1) {
           iVar8 = *(int *)(in_ECX + 0x48);
@@ -10598,7 +10629,7 @@ code_r0x0083b4dc:
       }
       break;
     case 2:
-      iVar8 = FUN_00838e50();
+      iVar8 = Ai_FindTargetInList();
       if (iVar8 < 0) {
         if (iVar8 == -1) {
           iVar8 = *(int *)(in_ECX + 0x48);
@@ -10627,7 +10658,7 @@ code_r0x0083b4dc:
       }
       break;
     case 3:
-      iVar8 = FUN_00838e50();
+      iVar8 = Ai_FindTargetInList();
       if (iVar8 < 0) {
         if (iVar8 == -1) {
           *(undefined4 *)(in_ECX + 0x40) = 4;
@@ -10699,14 +10730,16 @@ LAB_0083b675:
       dStack_74 = (double)((ulonglong)dStack_74 & 0xffffffff00000000);
       fVar13 = (float10)Obj_GetCachedAngleAtan2();
       fStack_80 = (float)fVar13;
-      cVar5 = FUN_00bc21c0(&fStack_80,&dStack_74,
-                           (*(float *)(in_ECX + 0x88) * *(float *)(in_ECX + 0x8c)) / fStack_20);
+      cVar5 = Math_AnglesWithinTolerance
+                        (&fStack_80,&dStack_74,
+                         (*(float *)(in_ECX + 0x88) * *(float *)(in_ECX + 0x8c)) / fStack_20);
       if (cVar5 != '\0') {
         uStack_6c = 0;
         fVar13 = (float10)Angle_ComputeCachedAtan2();
         fStack_68 = (float)fVar13;
-        cVar5 = FUN_00bc21c0(&fStack_68,&uStack_6c,
-                             (*(float *)(in_ECX + 0x84) * *(float *)(in_ECX + 0x8c)) / fStack_20);
+        cVar5 = Math_AnglesWithinTolerance
+                          (&fStack_68,&uStack_6c,
+                           (*(float *)(in_ECX + 0x84) * *(float *)(in_ECX + 0x8c)) / fStack_20);
         if (cVar5 != '\0') {
           fVar13 = (float10)Timer_GetElapsed();
           fVar11 = (float)(fVar13 + (float10)*(float *)(in_ECX + 0x94));
@@ -10729,7 +10762,7 @@ LAB_0083b67c:
     }
     else if (*(char *)(in_ECX + 0x80) == '\0') {
       GetField0x1D0();
-      cVar5 = FUN_005f0500();
+      cVar5 = Actor_GetStateFlag();
       if ((((cVar5 != '\0') && (cVar5 = Getter_Flag0x442(), cVar5 != '\0')) &&
           (cVar5 = (**(code **)(*piVar6 + 0x274))(), cVar5 != '\0')) &&
          (cVar5 = (**(code **)(*(int *)piVar6[0x60] + 0xc))(0x40000000), cVar5 == '\0')) {
@@ -10816,11 +10849,12 @@ void sr::State_MoveToFire::vf36(void)
 
 
 
-// 0083b8c0  FUN_0083b8c0
+// 0083b8c0  Global_ReleaseObj19596d4
 
-/* AI guess (low): Unk_ClearGlobal_019596d4 - Writes global DAT_019596d4 */
+/* AI guess (low): Unk_ClearGlobal_019596d4 - Writes global DAT_019596d4
+   AI name (med): releases global via vtable slot 0, nulls */
 
-void FUN_0083b8c0(void)
+void Global_ReleaseObj19596d4(void)
 
 {
   if (DAT_019596d4 != (undefined4 *)0x0) {
@@ -10851,10 +10885,10 @@ void sr::State_Investigate::ctor_dtor(void)
   *in_ECX = vftable;
   local_4 = 1;
   if (in_ECX[0x2e] != 0) {
-    FUN_005d2890(uVar1);
+    Obj_DestroyConditional(uVar1);
   }
   local_4 = local_4 & 0xffffff00;
-  FUN_00bd3180();
+  Obj_ReleaseOptionalSubsystem();
   local_4 = 0xffffffff;
   gaia::State::ctor_dtor();
   ExceptionList = local_c;
@@ -10865,7 +10899,8 @@ void sr::State_Investigate::ctor_dtor(void)
 
 // 0083b9d0  FUN_0083b9d0
 
-/* AI guess (low): Unk_ComputeFloatResult - returns float from component values (partial) */
+/* AI guess (low): Unk_ComputeFloatResult - returns float from component values (partial)
+   AI guess (low): Obj_SelectFloatByFlags - returns float chosen by flag bytes */
 
 float10 FUN_0083b9d0(void)
 
@@ -11052,7 +11087,7 @@ void sr::State_Investigate::vf01(int *param_1,uint *param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_019596d4);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_019596d4);
   gaia::State::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 200,4);
@@ -11145,7 +11180,7 @@ void sr::State_Investigate::vf36(void)
   if (cVar1 == '\0') {
     (**(code **)(*(int *)piVar3[0x61] + 0xc))(1);
   }
-  FUN_005f4c90();
+  Obj_UpdateTimeoutFlag();
   return;
 }
 
@@ -11171,7 +11206,7 @@ void sr::State_Investigate::vf37(void)
   *(undefined2 *)(in_ECX + 0x44) = 0;
   *(undefined2 *)(in_ECX + 0x46) = 0;
   if (*(int *)(in_ECX + 0x54) != -1) {
-    FUN_005bdcb0(*(int *)(in_ECX + 0x54));
+    Thunk_Table_LookupLocked(*(int *)(in_ECX + 0x54));
     *(undefined4 *)(in_ECX + 0x54) = 0xffffffff;
   }
   gaia::State_nullLower::vf37();
@@ -11180,11 +11215,12 @@ void sr::State_Investigate::vf37(void)
 
 
 
-// 0083c300  FUN_0083c300
+// 0083c300  Ai_ScoreCandidateTargets
 
-/* AI guess (low): AI_ScoreCandidates - loops candidate entities computing utility scores */
+/* AI guess (low): AI_ScoreCandidates - loops candidate entities computing utility scores
+   AI name (med): loops candidates computing utility scores */
 
-int FUN_0083c300(void)
+int Ai_ScoreCandidateTargets(void)
 
 {
   float fVar1;
@@ -11258,7 +11294,7 @@ int FUN_0083c300(void)
           if (*(char *)(iVar2 + 0x148) == '\0') {
             if (cVar6 == '\0') {
               uVar13 = (**(code **)(*piVar11 + 0x154))();
-              cVar5 = FUN_004e9f90(uVar13);
+              cVar5 = Cache_IsEntryTypeTwo(uVar13);
               if (cVar5 != '\0') {
                 if (*(char *)(iVar2 + 0x446) != '\0') {
                   if (fVar1 < unaff_EBP) {
@@ -11461,12 +11497,12 @@ void gaia::AIMap_PositionInfo::ctor_dtor(void)
       iVar3 = in_ECX + 0x48;
       puVar10 = &uStack_90;
       GetField0x1D0(puVar10,iVar3,3,uVar9);
-      FUN_005f0140(puVar10,iVar3,uVar13,uVar9,uVar4,uVar14,uVar15,uVar16,puVar8);
+      Action_TryExecute(puVar10,iVar3,uVar13,uVar9,uVar4,uVar14,uVar15,uVar16,puVar8);
     }
     else if ((*(char *)(in_ECX + 0x42) == '\0') || (*(char *)(in_ECX + 0x43) != '\0')) {
-      FUN_004e8df0(0xfe);
+      Class_SetHandle(0xfe);
       local_68 = vftable;
-      FUN_004e8df0(0xff);
+      Class_SetHandle(0xff);
       uStack_60 = uStack_94;
       uStack_5c = uStack_90;
       uStack_58 = uStack_8c;
@@ -11498,7 +11534,7 @@ void gaia::AIMap_PositionInfo::ctor_dtor(void)
       iVar3 = in_ECX + 0x48;
       puVar8 = local_7c + -0x1c;
       GetField0x1D0(puVar8,iVar3,3,uVar9);
-      FUN_005f0140(puVar8,iVar3,uVar13,uVar9,puVar7,piVar11,uVar4,uVar14,uVar15);
+      Action_TryExecute(puVar8,iVar3,uVar13,uVar9,puVar7,piVar11,uVar4,uVar14,uVar15);
       *(undefined1 *)(in_ECX + 0x42) = 1;
       *(undefined1 *)(in_ECX + 0x43) = 0;
       if ((DAT_01279ce8 & 1) == 0) {
@@ -11515,7 +11551,7 @@ void gaia::AIMap_PositionInfo::ctor_dtor(void)
     }
     else {
       *(undefined1 *)(in_ECX + 0x43) = 1;
-      FUN_004e8df0(0xfe);
+      Class_SetHandle(0xfe);
       uVar4 = ctor_dtor(&uStack_94,0x3f19999a,6,local_7c + -0x1c);
       puStack_8._0_1_ = 1;
       Vec_PushBack0x24(uVar4);
@@ -11532,7 +11568,7 @@ void gaia::AIMap_PositionInfo::ctor_dtor(void)
       iVar3 = in_ECX + 0x48;
       puVar7 = local_7c + -0x1c;
       GetField0x1D0(puVar7,iVar3,3,uVar4);
-      FUN_005f0140(puVar7,iVar3,uVar9,uVar4,puVar8,piVar11,fVar12,uVar13,uVar14);
+      Action_TryExecute(puVar7,iVar3,uVar9,uVar4,puVar8,piVar11,fVar12,uVar13,uVar14);
       (**(code **)(*(int *)piVar5[0x61] + 0xc))(3);
     }
     local_4 = 0xffffffff;
@@ -11602,7 +11638,7 @@ void sr::State_Strangle::vf01(int *param_1,undefined4 param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_019596d8);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_019596d8);
   gaia::State::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x61,1);
@@ -11636,11 +11672,12 @@ void sr::State_Strangle::vf02(int *param_1,int param_2)
 
 
 
-// 0083cce0  FUN_0083cce0
+// 0083cce0  Camera_UpdateFollowPosition
 
-/* AI guess (low): Camera_UpdateFollowPosition - normalized vector math on camera offset */
+/* AI guess (low): Camera_UpdateFollowPosition - normalized vector math on camera offset
+   AI name (med): normalized camera offset math, bounds check */
 
-undefined4 FUN_0083cce0(void)
+undefined4 Camera_UpdateFollowPosition(void)
 
 {
   float fVar1;
@@ -11753,7 +11790,7 @@ undefined1 sr::State_Strangle::vf32(void)
   
   gaia::State_nullLower::vf32();
   if (*(char *)(in_ECX + 0x28) != '\0') {
-    cVar3 = FUN_0083cce0();
+    cVar3 = Camera_UpdateFollowPosition();
     if (cVar3 == '\0') {
       return 0;
     }
@@ -11811,7 +11848,7 @@ LAB_0083d1e0:
     }
     if (((((double)*(float *)(in_ECX + 0x40) <= dVar6) &&
          (*(int *)(in_ECX + 0x58) < *(int *)(in_ECX + 0x5c))) &&
-        (cVar1 = FUN_00770e20(3), cVar1 != '\0')) &&
+        (cVar1 = Check_CanUseActionSlot(3), cVar1 != '\0')) &&
        ((iVar3 = (**(code **)(*piVar4 + 0x254))(1), iVar3 != 0 && (*(int *)(iVar3 + 0x468) < 9)))) {
       Getter_SelectActiveBuffer();
       fVar5 = (float10)Vec_GetCachedLength();
@@ -11950,7 +11987,7 @@ void sr::State_Tree::vf01(undefined4 param_1,undefined4 param_2,undefined4 param
 {
   undefined4 uVar1;
   
-  uVar1 = FUN_0048dec0(param_2,DAT_019596dc);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_019596dc);
   gaia::State::vf01(param_1,uVar1,param_3);
   return;
 }
@@ -12022,7 +12059,7 @@ undefined4 sr::State_Tree::vf32(void)
   piVar4 = (int *)GetField0x1D0();
   if (*piVar4 != 0) {
     GetField0x1D0();
-    cVar2 = FUN_005f0500();
+    cVar2 = Actor_GetStateFlag();
     if (cVar2 != '\0') {
       iVar5 = GetField0x1D0();
       (**(code **)(*piVar3 + 0x1e8))(iVar5 + 0x60);
@@ -12069,7 +12106,7 @@ LAB_0083d7b7:
     }
     if ((double)*(float *)(in_ECX + 0x5c) + 1.0 < *(double *)(piVar3 + 0xc)) goto LAB_0083d7b7;
   }
-  iVar5 = FUN_005c7b50(DAT_01959594);
+  iVar5 = Lookup_FirstMatchingEntry(DAT_01959594);
   if (iVar5 != 0) {
     *(undefined4 *)(iVar5 + 0x44) = 0;
     *(undefined8 *)(iVar5 + 0x50) = 0;
@@ -12101,7 +12138,7 @@ float10 sr::State_Tree::vf3B(void)
   if ((&DAT_011e8cf4)[uVar3 * 2] != *(int *)(in_ECX + 0x20)) {
     piVar6 = (int *)0x0;
   }
-  cVar2 = FUN_00770e20(2);
+  cVar2 = Check_CanUseActionSlot(2);
   if ((cVar2 == '\0') || (1 < *(int *)(piVar6[0x76] + 0x200))) {
     return (float10)0;
   }
@@ -12126,7 +12163,7 @@ float10 sr::State_Tree::vf3B(void)
         if (cVar2 == '\0') goto LAB_0083d950;
       }
     }
-    iVar4 = FUN_005c7b50(DAT_01959594);
+    iVar4 = Lookup_FirstMatchingEntry(DAT_01959594);
     if ((iVar4 == 0) || (*(char *)(iVar4 + 0x40) == '\0')) {
       return (float10)0;
     }
@@ -12182,7 +12219,8 @@ void std::bad_alloc::ctor_dtor(void)
 
 // 0083dac0  FUN_0083dac0
 
-/* AI guess (low): Unk_Leaf_0083dac0 - Large leaf, no callees or strings */
+/* AI guess (low): Unk_Leaf_0083dac0 - Large leaf, no callees or strings
+   AI guess (low): Actor_UpdateSnapshotVectors - large leaf, vector snapshot updates */
 
 void FUN_0083dac0(void)
 
@@ -12349,7 +12387,7 @@ LAB_0083de00:
     pfVar12 = &fStack_50;
   }
   GetField0x1D0(pfVar12,puVar15,uVar16,uVar9);
-  FUN_005f0140(pfVar12,puVar15,uVar16,uVar9,puVar17,uVar8,uVar18,iVar21,uVar19);
+  Action_TryExecute(pfVar12,puVar15,uVar16,uVar9,puVar17,uVar8,uVar18,iVar21,uVar19);
 LAB_0083deb7:
   local_c = (void *)0xffffffff;
   Vec_DestroyElements();
@@ -12417,7 +12455,7 @@ void sr::State_Search::ctor_dtor(void)
   *in_ECX = vftable;
   local_4 = 0;
   if (in_ECX[0x12] != 0) {
-    FUN_005d2890(uVar1);
+    Obj_DestroyConditional(uVar1);
   }
   local_4 = 0xffffffff;
   gaia::State::ctor_dtor();
@@ -12518,7 +12556,7 @@ void sr::State_Search::vf01(int *param_1,uint *param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_019596e0);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_019596e0);
   gaia::State::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     if (0xfffff < (*param_2 & 0xfff00000)) {
@@ -12603,17 +12641,18 @@ void sr::State_Search::vf37(void)
 void sr::State_Search::vf17(void)
 
 {
-  FUN_00952c10(0xd,0,1,0x3f800000,0x3f800000);
+  Obj_SetParamsAndEnable(0xd,0,1,0x3f800000,0x3f800000);
   return;
 }
 
 
 
-// 0083e3d0  FUN_0083e3d0
+// 0083e3d0  Actor_BuildSnapshotBuffer
 
-/* AI guess (low): Actor_BuildSnapshotBuffer - Builds snapshot buffer via vtable queries */
+/* AI guess (low): Actor_BuildSnapshotBuffer - Builds snapshot buffer via vtable queries
+   AI name (med): builds snapshot buffer via vtable queries */
 
-void FUN_0083e3d0(void)
+void Actor_BuildSnapshotBuffer(void)
 
 {
   int iVar1;
@@ -12733,7 +12772,7 @@ void sr::State_Search::vf36(void)
   if ((iVar1 == 1) || (iVar1 == 5)) {
     (**(code **)(**(int **)(iVar3 + 0x184) + 0x18))(6,0,0);
   }
-  FUN_0083e3d0();
+  Actor_BuildSnapshotBuffer();
   return;
 }
 
@@ -12808,12 +12847,12 @@ undefined4 sr::State_Search::vf32(void)
           iVar9 = (iVar5 % iVar4) * 0x20 + iVar9 + 0x14;
           iVar6 = iVar6 + 0x24;
           GetField0x1D0(iVar6,iVar9,6,uVar7);
-          FUN_005f0140(iVar6,iVar9,uVar11,uVar7,uVar8,uVar12,uVar13,uVar14,puVar15);
+          Action_TryExecute(iVar6,iVar9,uVar11,uVar7,uVar8,uVar12,uVar13,uVar14,puVar15);
           local_4 = 0xffffffff;
           Vec_DestroyElements();
         }
         else if (*(int *)(*(int *)(in_ECX + 0x48) + 0x1a0) == 2) {
-          FUN_0083e3d0();
+          Actor_BuildSnapshotBuffer();
         }
         ::w_LeaveCriticalSection();
       }
@@ -12925,7 +12964,7 @@ void sr::State_Close::vf01(int *param_1,uint *param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_019596e4);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_019596e4);
   gaia::State::vf01(param_1,uVar1,iVar2);
   if ((*(int *)(param_3 + 0xc) < 1) && (0x1fffff < (*param_2 & 0xfff00000))) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x40,4);
@@ -12980,16 +13019,16 @@ float10 sr::State_Close::vf3B(void)
          (((*(float *)(in_ECX + 0x50) + 3.0 <= (float)*(double *)(piVar5 + 0xc) ||
            (*(short *)(iVar3 + 0x16c) != *(short *)(in_ECX + 0x4e))) &&
           (*(int *)(iVar3 + 0x468) < 9)))) &&
-        ((*(char *)(iVar3 + 0x446) == '\0' || (iVar4 = FUN_00775100(), iVar4 != 0)))) &&
+        ((*(char *)(iVar3 + 0x446) == '\0' || (iVar4 = Obj_EnsureRegistered(), iVar4 != 0)))) &&
        ((*(char *)(piVar5[0x76] + 0x16b) == '\0' || (*(char *)(iVar3 + 0x148) != '\0')))) {
       Getter_SelectActiveBuffer();
       fVar6 = (float10)Vec_GetCachedLength();
       if (((float)fVar6 <= *(float *)(piVar5[0x76] + 0x290)) || (*(float *)(iVar3 + 0x460) <= 0.5))
       {
-        FUN_005cefd0(1);
+        Flag_SetWithSnapshot(1);
       }
       else if (((*(char *)(in_ECX + 0x28) != '\0') || ((float)fVar6 < (float)piVar5[0x7b])) ||
-              (iVar3 = FUN_00775100(), iVar3 != 0)) {
+              (iVar3 = Obj_EnsureRegistered(), iVar3 != 0)) {
         return (float10)*(float *)(in_ECX + 0x2c);
       }
     }
@@ -13038,7 +13077,7 @@ void sr::State_Close::vf17(void)
   if (iVar2 == 0) {
     return;
   }
-  FUN_005cefd0();
+  Flag_SetWithSnapshot();
   return;
 }
 
@@ -13066,7 +13105,7 @@ void sr::State_Close::vf18(void)
   iVar5 = (**(code **)(*piVar7 + 0x24c))(1);
   if ((iVar5 != 0) && (cVar2 = Getter_Flag0x442(), cVar2 != '\0')) {
     *(undefined2 *)(in_ECX + 0x4e) = *(undefined2 *)(iVar5 + 0x16c);
-    FUN_00952c10(8,3,1,0x3f800000,0x3f800000);
+    Obj_SetParamsAndEnable(8,3,1,0x3f800000,0x3f800000);
     cVar2 = Getter_Flag0x442();
     if ((cVar2 != '\0') || (iVar6 = iVar5 + 0x110, *(char *)(iVar5 + 0x444) != '\0')) {
       iVar6 = iVar5 + 0xe0;
@@ -13086,7 +13125,8 @@ void sr::State_Close::vf18(void)
 
 // 0083ef60  FUN_0083ef60
 
-/* AI guess (low): Unk_SetupRenderJob - builds job parameters and calls render helpers, body cut */
+/* AI guess (low): Unk_SetupRenderJob - builds job parameters and calls render helpers, body cut
+   AI guess (low): Render_SetupJobParams - builds job params, calls render helpers */
 
 void FUN_0083ef60(void)
 
@@ -13149,7 +13189,7 @@ void FUN_0083ef60(void)
   iVar5 = iVar5 + 0x24;
   iVar3 = iVar3 + 0x74;
   GetField0x1D0(iVar3,iVar5,6,uVar4);
-  FUN_005f0140(iVar3,iVar5,uVar7,uVar4,puVar8,ppiVar9,uVar10,uVar11,uVar12);
+  Action_TryExecute(iVar3,iVar5,uVar7,uVar4,puVar8,ppiVar9,uVar10,uVar11,uVar12);
   uStack_10 = 0xffffffff;
   Vec_DestroyElements();
   ExceptionList = pvStack_18;
@@ -13207,7 +13247,7 @@ undefined4 sr::State_Close::vf32(void)
     return 1;
   }
   if ((*(int *)(iVar9 + 0x1d8) < 3) && (*(int *)(piVar6[0x61] + 8) == 1)) {
-    FUN_00952c10(8,3,1,0x3f800000,0x3f800000);
+    Obj_SetParamsAndEnable(8,3,1,0x3f800000,0x3f800000);
     return 1;
   }
   cVar5 = Getter_Flag0x442();
@@ -13266,7 +13306,7 @@ undefined4 sr::State_Close::vf32(void)
         if (fStack_38 < *(float *)(in_ECX + 0x44)) {
           *(undefined4 *)(in_ECX + 0x48) = *(undefined4 *)(in_ECX + 0x40);
           GetField0x1D0();
-          cVar5 = FUN_005f0500();
+          cVar5 = Actor_GetStateFlag();
           if (cVar5 == '\0') {
             uVar8 = (**(code **)(*piVar6 + 0x154))();
             fVar11 = (float10)FUN_00598540(uVar8);
@@ -13274,7 +13314,7 @@ undefined4 sr::State_Close::vf32(void)
           }
         }
       }
-      cVar5 = FUN_00771390(*(int *)(iVar9 + 0x1dc) == 4);
+      cVar5 = Target_InRangeCheck(*(int *)(iVar9 + 0x1dc) == 4);
       if (cVar5 == '\0') {
         if (*(int *)(iVar9 + 0x1dc) == 3) goto LAB_0083f540;
         uVar8 = *(undefined4 *)(iVar9 + 0x1d8);
@@ -13287,7 +13327,7 @@ undefined4 sr::State_Close::vf32(void)
         uVar13 = 4;
         uVar12 = 2;
       }
-      FUN_00952c10(uVar12,uVar13,uVar8,0x3f800000,0x3f800000);
+      Obj_SetParamsAndEnable(uVar12,uVar13,uVar8,0x3f800000,0x3f800000);
     }
     else {
       FUN_0083ef60();
@@ -13325,7 +13365,7 @@ LAB_0083f540:
     }
     if (((*(int *)(iVar7 + 0xa5c) == 3) && (*(char *)(iVar9 + 0x4cf) == '\0')) &&
        (*(int *)(piVar6[0x76] + 0x1d8) < 3)) {
-      FUN_00952c10(0x2e,3,1,0x3f800000,0x3f800000);
+      Obj_SetParamsAndEnable(0x2e,3,1,0x3f800000,0x3f800000);
       *(undefined1 *)(in_ECX + 0x4c) = 1;
     }
   }
@@ -13468,7 +13508,7 @@ void sr::State_Charge::vf01(int *param_1,uint *param_2,int param_3)
   iStack_20 = DAT_019596e8;
   puStack_24 = param_2;
   iStack_28 = 0x83f8a2;
-  iStack_20 = FUN_0048dec0();
+  iStack_20 = Table_FindIndexBinary();
   puStack_24 = (uint *)param_1;
   iStack_28 = 0x83f8af;
   gaia::State::vf01();
@@ -13540,8 +13580,8 @@ void sr::State_Charge::vf02(int *param_1,int param_2)
   
   gaia::State::vf02(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
-    FUN_0048fa40(param_1,in_ECX + 0x40);
-    FUN_0048fa40(param_1,in_ECX + 0x48);
+    Obj_CallVirt1CArg8(param_1,in_ECX + 0x40);
+    Obj_CallVirt1CArg8(param_1,in_ECX + 0x48);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x50,0x10);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x70,4);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x50,0x10);
@@ -13570,7 +13610,7 @@ void sr::State_Charge::vf37(void)
     iVar2 = 0;
   }
   if (*(int *)(*(int *)(iVar2 + 0x1d8) + 0x1dc) == 5) {
-    FUN_00952c10(5,3,2,0x3f800000,0x3f800000);
+    Obj_SetParamsAndEnable(5,3,2,0x3f800000,0x3f800000);
   }
   *(undefined1 *)(in_ECX + 0x98) = 0;
   gaia::State_nullLower::vf37();
@@ -13678,7 +13718,7 @@ LAB_0084017a:
       return (float10)*(float *)(in_ECX + 0x2c);
     }
     if ((((iVar7 != 0) && (*(int *)(iVar7 + 0x468) < 3)) &&
-        ((*(char *)(iVar7 + 0x446) == '\0' || (iVar8 = FUN_00775100(), iVar8 != 0)))) &&
+        ((*(char *)(iVar7 + 0x446) == '\0' || (iVar8 = Obj_EnsureRegistered(), iVar8 != 0)))) &&
        (*(char *)(iVar7 + 0x148) != '\0')) {
       Getter_SelectActiveBuffer();
       fVar11 = (float10)Vec_GetCachedLength();
@@ -13699,9 +13739,10 @@ LAB_0084017a:
         cVar5 = AIMap_PositionInfo_Init(&uStack_1c,&fStack_28,*(undefined4 *)(iVar8 + 0x178),0);
         if ((cVar5 != '\0') ||
            (((0.0 < *(float *)(in_ECX + 0x4c) &&
-             (cVar5 = FUN_00bc24f0(auStack_32 + -6,0x3f800000), cVar5 != '\0')) &&
-            (cVar5 = FUN_00595bd0(iVar7 + 0x74,auStack_10,*(undefined4 *)(piVar10[0x76] + 0x178),
-                                  in_ECX + 0x48,in_ECX + 0x70), cVar5 != '\0')))) {
+             (cVar5 = Rand_CheckCachedThreshold(auStack_32 + -6,0x3f800000), cVar5 != '\0')) &&
+            (cVar5 = Cmp_ResolvePair_AICanReach
+                               (iVar7 + 0x74,auStack_10,*(undefined4 *)(piVar10[0x76] + 0x178),
+                                in_ECX + 0x48,in_ECX + 0x70), cVar5 != '\0')))) {
           *(undefined1 *)(piVar10 + 0x56) = 1;
           goto LAB_0084017a;
         }
@@ -13822,7 +13863,7 @@ void gaia::AIMap_PositionInfo::ctor_dtor(void)
       iVar5 = iVar3 + 0xe0;
     }
     ppuStack_38 = vftable;
-    FUN_004e8df0(0xff);
+    Class_SetHandle(0xff);
     uStack_30 = *(undefined4 *)(iVar5 + 0x24);
     uStack_2c = *(undefined4 *)(iVar5 + 0x28);
     uStack_28 = *(undefined4 *)(iVar5 + 0x2c);
@@ -13846,7 +13887,7 @@ void gaia::AIMap_PositionInfo::ctor_dtor(void)
     iVar5 = iVar5 + 0x24;
     iVar3 = iVar3 + 0x74;
     GetField0x1D0(iVar3,iVar5,unaff_EBX,uVar4);
-    FUN_005f0140(iVar3,iVar5,unaff_EBX,uVar4,uVar7,uVar8,uVar9,uVar10,puVar11);
+    Action_TryExecute(iVar3,iVar5,unaff_EBX,uVar4,uVar7,uVar8,uVar9,uVar10,puVar11);
     puStack_8 = (undefined1 *)0xffffffff;
     Vec_DestroyElements();
   }
@@ -13909,13 +13950,13 @@ undefined4 sr::State_Charge::vf32(void)
       if ((((cVar6 != '\0') && (*(char *)(in_ECX + 0x98) == '\0')) && ((float)piVar8[0xcb] < 256.0))
          && (36.0 < (float)piVar8[0xcb])) {
         if (*(float *)(in_ECX + 0x88) <= 0.0) {
-          FUN_00952c10(0xb,3,1,0x3f800000,0x3f800000);
+          Obj_SetParamsAndEnable(0xb,3,1,0x3f800000,0x3f800000);
           *(undefined1 *)(in_ECX + 0x98) = 1;
           iVar9 = Lookup_GetHandleValue();
           if (iVar9 == 0) {
             return 1;
           }
-          FUN_005c2200(piVar7);
+          Session_ProcessIfResult(piVar7);
           return 1;
         }
         dStack_50 = (double)*(float *)(in_ECX + 0x88);
@@ -13943,7 +13984,7 @@ undefined4 sr::State_Charge::vf32(void)
       }
       fVar15 = 0.0;
       GetField0x1D0();
-      cVar6 = FUN_005f0500();
+      cVar6 = Actor_GetStateFlag();
       if ((cVar6 != '\0') && (iVar10 = GetField0x1D0(), *(int *)(iVar10 + 0x2c) != -1)) {
         iVar10 = GetField0x1D0();
         fStack_34 = (float)piVar11[9] - *(float *)(iVar10 + 0x3c);
@@ -13959,15 +14000,15 @@ undefined4 sr::State_Charge::vf32(void)
             pfVar1 = (float *)(in_ECX + 0x8c);
             Ai_StepTowardTarget(piVar7,piVar8,pfVar1);
             fStack_58 = (float)*(double *)(piVar7 + 0xc);
-            cVar6 = FUN_00bc24f0(&fStack_58,0x3f800000);
+            cVar6 = Rand_CheckCachedThreshold(&fStack_58,0x3f800000);
             if (cVar6 != '\0') {
               uStack_54 = uStack_3c;
               dStack_50 = (double)CONCAT44(dStack_50._4_4_,*(undefined4 *)(piVar7[0x76] + 0x154));
-              cVar6 = FUN_00bc21c0(&dStack_50,&uStack_54,0x3dcccccd);
+              cVar6 = Math_AnglesWithinTolerance(&dStack_50,&uStack_54,0x3dcccccd);
               if ((cVar6 != '\0') &&
                  (cVar6 = FUN_005bebf0(pfVar1,in_ECX + 0x48,in_ECX + 0x70,in_ECX + 0x74,
                                        in_ECX + 0x78,0), cVar6 != '\0')) {
-                FUN_00952c10(0x28,0,2,0x3f800000,0x3f800000);
+                Obj_SetParamsAndEnable(0x28,0,2,0x3f800000,0x3f800000);
                 *(float *)(in_ECX + 0x58) = (float)*(double *)(piVar7 + 0xc);
                 *(undefined1 *)(in_ECX + 0x5c) = 0;
                 fVar15 = *pfVar1 - *(float *)(iVar9 + 0x94);
@@ -13992,8 +14033,8 @@ undefined4 sr::State_Charge::vf32(void)
               uVar14 = 0;
               uVar13 = 2;
               Getter_SelectActiveBuffer(2,0);
-              cVar6 = FUN_005f8eb0(uVar13,uVar14);
-              if ((cVar6 != '\0') && (cVar6 = FUN_00774bb0(), cVar6 != '\0')) {
+              cVar6 = Physics_CheckSlopeLimit(uVar13,uVar14);
+              if ((cVar6 != '\0') && (cVar6 = Ai_TrySpawnProbe(), cVar6 != '\0')) {
                 dVar2 = *(double *)(piVar7 + 0xc);
                 *(undefined1 *)(in_ECX + 0x6c) = 0;
                 *(float *)(in_ECX + 0x68) = (float)dVar2;
@@ -14020,14 +14061,14 @@ undefined4 sr::State_Charge::vf32(void)
       if (*(char *)(iVar9 + 0x17c) == '\0') {
         (**(code **)(*piVar7 + 0x1e8))(&uStack_10);
       }
-      cVar6 = FUN_00771390(*(int *)(iVar9 + 0x1dc) == 5);
+      cVar6 = Target_InRangeCheck(*(int *)(iVar9 + 0x1dc) == 5);
       if (cVar6 == '\0') {
         if (*(int *)(iVar9 + 0x1dc) != 3) {
-          FUN_00952c10(5,3,*(undefined4 *)(iVar9 + 0x1d8),0x3f800000,0x3f800000);
+          Obj_SetParamsAndEnable(5,3,*(undefined4 *)(iVar9 + 0x1d8),0x3f800000,0x3f800000);
         }
       }
       else if (*(int *)(iVar9 + 0x1dc) != 5) {
-        FUN_00952c10(7,5,*(undefined4 *)(iVar9 + 0x1d8),0x3f800000,0x3f800000);
+        Obj_SetParamsAndEnable(7,5,*(undefined4 *)(iVar9 + 0x1d8),0x3f800000,0x3f800000);
         return 1;
       }
     }
@@ -14055,7 +14096,7 @@ void sr::State_Charge::vf36(void)
     piVar4 = (int *)0x0;
   }
   uVar3 = (**(code **)(*piVar4 + 0x24c))(1);
-  FUN_005c2ab0(uVar3);
+  Class_ProcessDispatch(uVar3);
   uVar1 = Rand_NextWord();
   *(float *)(in_ECX + 0x88) = (float)uVar1 * DAT_0126e4b8 * 0.5;
   gaia::AIMap_PositionInfo::ctor_dtor();
@@ -14170,7 +14211,7 @@ void sr::State_TakeCover::vf01(int *param_1,uint *param_2,int param_3)
   undefined4 uStack_14;
   
   uStack_14 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_019596ec);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_019596ec);
   gaia::State::vf01(param_1,uVar1);
   if (*(int *)(param_3 + 0xc) < 1) {
     uStack_14 = 4;
@@ -14226,7 +14267,7 @@ void sr::State_TakeCover::vf02(int *param_1,int param_2)
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x78,4);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x50,4);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x58,0x10);
-    FUN_0048fa40(param_1,in_ECX + 0x68);
+    Obj_CallVirt1CArg8(param_1,in_ECX + 0x68);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x56,1);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x70,4);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x74,4);
@@ -14286,7 +14327,7 @@ float10 sr::State_TakeCover::vf3B(void)
 LAB_00841168:
       if (iVar7 != 0) {
         uVar8 = (**(code **)(*piVar9 + 0x154))();
-        cVar5 = FUN_004e9f30(uVar8);
+        cVar5 = Table_CheckEntryFlag(uVar8);
         if ((cVar5 != '\0') &&
            (cVar5 = (**(code **)(*(int *)piVar9[0x60] + 0xc))(*(undefined4 *)(in_ECX + 0x78)),
            cVar5 != '\0')) {
@@ -14298,7 +14339,7 @@ LAB_00841156:
     }
     else if (iVar7 != 0) {
       uVar8 = (**(code **)(*piVar9 + 0x154))();
-      cVar5 = FUN_004e9f30(uVar8);
+      cVar5 = Table_CheckEntryFlag(uVar8);
       if (((cVar5 != '\0') && (cVar5 = FUN_00770150(), cVar5 != '\0')) &&
          (cVar5 = Getter_HasEntriesFlag(), cVar5 == '\0')) goto LAB_00841156;
       goto LAB_00841168;
@@ -14482,16 +14523,16 @@ void gaia::AIMap_PositionInfo::ctor_dtor(void)
     uVar14 = 0x3f000000;
     cVar1 = (**(code **)(*(int *)piVar7[0x60] + 0xc))(0x3f000000);
     if (cVar1 == '\0') {
-      cVar1 = FUN_00bc24f0(auStack_72 + -6,0x3f800000);
+      cVar1 = Rand_CheckCachedThreshold(auStack_72 + -6,0x3f800000);
       if (cVar1 != '\0') {
         unaff_ESI = *(undefined4 *)(in_ECX + 0x74);
       }
     }
     else {
-      FUN_004e8df0(0xfe);
+      Class_SetHandle(0xfe);
       iVar4 = (**(code **)(*piVar7 + 0x1cc))();
       ppuStack_3c = vftable;
-      FUN_004e8df0(0xff);
+      Class_SetHandle(0xff);
       uStack_34 = *(undefined4 *)(iVar4 + 0x24);
       uStack_30 = *(undefined4 *)(iVar4 + 0x28);
       uStack_2c = *(undefined4 *)(iVar4 + 0x2c);
@@ -14512,7 +14553,7 @@ void gaia::AIMap_PositionInfo::ctor_dtor(void)
     puVar9 = &uStack_64;
     puVar8 = &uStack_58;
     GetField0x1D0(puVar8,puVar9,4,uVar6);
-    FUN_005f0140(puVar8,puVar9,uVar10,uVar6,uVar11,uVar12,uVar13,uVar14,puVar15);
+    Action_TryExecute(puVar8,puVar9,uVar10,uVar6,uVar11,uVar12,uVar13,uVar14,puVar15);
     puStack_8 = (undefined1 *)0xffffffff;
     Vec_DestroyElements();
   }
@@ -14557,12 +14598,12 @@ undefined4 sr::State_TakeCover::vf32(void)
   }
   piVar4 = (int *)Table_LookupByLow16B();
   GetField0x1D0();
-  cVar2 = FUN_005f0500();
+  cVar2 = Actor_GetStateFlag();
   if (cVar2 != '\0') {
     iVar5 = (**(code **)(*piVar4 + 0x250))();
     iVar7 = piVar4[0x76];
     GetField0x1D0();
-    cVar2 = FUN_005f0500();
+    cVar2 = Actor_GetStateFlag();
     if ((cVar2 == '\0') && (piVar6 = (int *)GetField0x1D0(), *piVar6 == 0)) {
       if (iVar5 == 0) goto LAB_00841ac4;
       if (*(char *)(iVar5 + 0x440) != '\0') {
@@ -14572,7 +14613,7 @@ undefined4 sr::State_TakeCover::vf32(void)
     if ((((iVar5 == 0) || (*(char *)(iVar5 + 0x4d6) != '\0')) || (*(char *)(in_ECX + 0x98) != '\0'))
        || (*(char *)(iVar5 + 0x440) == '\0')) goto LAB_00841ac4;
     GetField0x1D0();
-    cVar2 = FUN_005f0500();
+    cVar2 = Actor_GetStateFlag();
     if (((cVar2 == '\0') || (*(char *)(piVar4[0x76] + 0x173) != '\0')) ||
        (2 < *(int *)(iVar7 + 0x1d8))) goto LAB_00841ac4;
     GetField0x1D0();
@@ -14615,7 +14656,7 @@ LAB_0084195a:
       }
       else {
         uVar9 = (**(code **)(*piVar4 + 0x24c))(1);
-        FUN_007759d0(&fStack_24,uVar9,uVar8);
+        Cleanup_CallsAndFree(&fStack_24,uVar9,uVar8);
         *(undefined1 *)(in_ECX + 0x98) = 1;
       }
     }
@@ -14628,9 +14669,9 @@ LAB_0084195a:
         uVar9 = 0;
         uVar8 = 2;
         Getter_SelectActiveBuffer(2,0);
-        cVar2 = FUN_005f8eb0(uVar8,uVar9);
+        cVar2 = Physics_CheckSlopeLimit(uVar8,uVar9);
         if (cVar2 != '\0') {
-          uVar3 = FUN_00774bb0();
+          uVar3 = Ai_TrySpawnProbe();
           *(undefined1 *)(in_ECX + 0x98) = uVar3;
         }
       }
@@ -14643,7 +14684,8 @@ LAB_0084195a:
   if (iVar7 == 0) {
 LAB_00841a47:
     cVar2 = (**(code **)(*(int *)piVar4[0x60] + 0xc))(0x3fc00000);
-    if ((cVar2 == '\0') && (cVar2 = FUN_00bc24f0(auStack_2a + -6,0x3f800000), cVar2 != '\0')) {
+    if ((cVar2 == '\0') &&
+       (cVar2 = Rand_CheckCachedThreshold(auStack_2a + -6,0x3f800000), cVar2 != '\0')) {
       if (*(int *)(piVar4[0x61] + 0xc) != 2) {
         *(undefined8 *)(in_ECX + 0x88) = *(undefined8 *)(piVar4 + 0xc);
       }
@@ -14769,7 +14811,7 @@ void sr::State_Pursuit::vf01(undefined4 param_1,undefined4 param_2,undefined4 pa
 {
   undefined4 uVar1;
   
-  uVar1 = FUN_0048dec0(param_2,DAT_019596f0);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_019596f0);
   gaia::State::vf01(param_1,uVar1,param_3);
   return;
 }
@@ -14865,11 +14907,12 @@ float10 sr::State_Pursuit::vf3B(void)
 
 
 
-// 00841f60  FUN_00841f60
+// 00841f60  Bot_UpdateAimAndQueue
 
-/* AI guess (low): Bot_UpdateAimAndQueue - queries bot state via vtable and queues update */
+/* AI guess (low): Bot_UpdateAimAndQueue - queries bot state via vtable and queues update
+   AI name (med): queries bot state via vtable, queues update */
 
-void FUN_00841f60(void)
+void Bot_UpdateAimAndQueue(void)
 
 {
   char cVar1;
@@ -14930,7 +14973,7 @@ void FUN_00841f60(void)
   iVar5 = iVar5 + 0x24;
   iVar3 = iVar3 + 0x74;
   GetField0x1D0(iVar3,iVar5,6,uVar4);
-  FUN_005f0140(iVar3,iVar5,uVar7,uVar4,puVar8,ppiVar9,uVar10,uVar11,uVar12);
+  Action_TryExecute(iVar3,iVar5,uVar7,uVar4,puVar8,ppiVar9,uVar10,uVar11,uVar12);
   uStack_10 = 0xffffffff;
   Vec_DestroyElements();
   ExceptionList = pvStack_18;
@@ -14981,7 +15024,7 @@ undefined4 sr::State_Pursuit::vf32(void)
       fVar2 = *(float *)(iVar7 + 0x28) - *(float *)(iVar8 + 0x40);
       fVar3 = *(float *)(iVar7 + 0x2c) - *(float *)(iVar8 + 0x44);
       if (fStack_4 < SQRT(fVar1 * fVar1 + fVar2 * fVar2 + fVar3 * fVar3)) {
-        FUN_00841f60();
+        Bot_UpdateAimAndQueue();
       }
     }
     uVar9 = (**(code **)(*piVar5 + 0x154))();
@@ -14999,7 +15042,7 @@ void sr::State_Pursuit::vf36(void)
 
 {
   gaia::State_nullLower::vf36();
-  FUN_00841f60();
+  Bot_UpdateAimAndQueue();
   return;
 }
 
@@ -15110,7 +15153,7 @@ void sr::State_Wander::ctor_dtor(undefined4 param_1)
   local_4 = 0;
   in_ECX[0x11] = 0;
   in_ECX[0x12] = 0;
-  FUN_00586510(uVar1);
+  Obj_InitFromString(uVar1);
   in_ECX[0x1e] = 0;
   in_ECX[0x10] = 0x41f00000;
   in_ECX[0x11] = 0;
@@ -15147,12 +15190,12 @@ void sr::State_Wander::vf01(int *param_1,uint *param_2,int param_3)
   int iVar2;
   
   iVar2 = param_3;
-  uVar1 = FUN_0048dec0(param_2,DAT_019596f4);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_019596f4);
   gaia::State::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x40,4);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x44,8);
-    FUN_00586460(param_1,in_ECX + 0x4c);
+    Stream_ReadWStringTemp(param_1,in_ECX + 0x4c);
     if (0xfffff < (*param_2 & 0xfff00000)) {
       (**(code **)(*param_1 + 0x18))(in_ECX + 0x90,4);
       (**(code **)(*param_1 + 0x18))(in_ECX + 0x94,4);
@@ -15177,8 +15220,8 @@ void sr::State_Wander::vf02(int *param_1,int param_2)
   gaia::State::vf02(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x40,4);
-    FUN_0048fa40(param_1,in_ECX + 0x44);
-    FUN_00585c50(param_1,in_ECX + 0x4c);
+    Obj_CallVirt1CArg8(param_1,in_ECX + 0x44);
+    Wrap_ArchiveWriteWString(param_1,in_ECX + 0x4c);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x90,4);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x94,4);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x98,1);
@@ -15236,7 +15279,7 @@ undefined4 * sr::State_Wander::vf3E(void)
   if (iVar4 == 0) {
     iVar4 = DAT_01279d80;
   }
-  iVar4 = FUN_00588470(iVar4);
+  iVar4 = State_GetOutputForMode(iVar4);
   puVar1 = (undefined4 *)(in_ECX + 0x78);
   if (iVar4 == 0) {
     *puVar1 = 0;
@@ -15367,10 +15410,10 @@ void gaia::AIMap_PositionInfo::ctor_dtor(void)
   local_34 = (undefined **)0x0;
   local_4 = 0;
   (**(code **)(*piVar7 + 0x26c))(local_48,uVar2);
-  FUN_004e8df0(0xfe);
+  Class_SetHandle(0xfe);
   iVar4 = (**(code **)(*piVar7 + 0x1cc))();
   local_34 = vftable;
-  FUN_004e8df0(0xff);
+  Class_SetHandle(0xff);
   uStack_2c = *(undefined4 *)(iVar4 + 0x24);
   uStack_28 = *(undefined4 *)(iVar4 + 0x28);
   uStack_24 = *(undefined4 *)(iVar4 + 0x2c);
@@ -15393,7 +15436,7 @@ void gaia::AIMap_PositionInfo::ctor_dtor(void)
   iVar4 = in_ECX + 0x7c;
   iVar5 = iVar5 + 0x24;
   GetField0x1D0(iVar5,iVar4,7,uVar6);
-  FUN_005f0140(iVar5,iVar4,uVar8,uVar6,puVar9,piVar10,uVar11,uVar12,uVar13);
+  Action_TryExecute(iVar5,iVar4,uVar8,uVar6,puVar9,piVar10,uVar11,uVar12,uVar13);
   uStack_58 = *(float *)(in_ECX + 0x44);
   fStack_54 = *(float *)(in_ECX + 0x48);
   uVar1 = Rand_NextWord();
@@ -15454,7 +15497,7 @@ undefined4 sr::State_Wander::vf32(void)
   *(float *)(in_ECX + 0x8c) = fVar1;
   if ((fVar1 <= *(float *)(in_ECX + 0x88)) || (piVar8 = (int *)GetField0x1D0(), *piVar8 != 0)) {
     GetField0x1D0();
-    cVar5 = FUN_005f0500();
+    cVar5 = Actor_GetStateFlag();
     if ((cVar5 != '\0') && (*(char *)(piVar6[0x76] + 0x16b) != '\0')) {
       GetField0x1D0();
       fVar10 = (float10)Obj_GetLockedFloat0xA64();
@@ -15472,7 +15515,7 @@ undefined4 sr::State_Wander::vf32(void)
             goto LAB_00842d90;
           }
         }
-        cVar5 = FUN_00771390(*(int *)(iVar2 + 0x1dc) == 4);
+        cVar5 = Target_InRangeCheck(*(int *)(iVar2 + 0x1dc) == 4);
         if (cVar5 == '\0') {
           if (*(int *)(iVar2 + 0x1dc) == 1) goto LAB_00842d90;
           uVar7 = *(undefined4 *)(iVar2 + 0x1d8);
@@ -15485,7 +15528,7 @@ undefined4 sr::State_Wander::vf32(void)
           uVar12 = 4;
           uVar11 = 2;
         }
-        FUN_00952c10(uVar11,uVar12,uVar7,0x3f800000,0x3f800000);
+        Obj_SetParamsAndEnable(uVar11,uVar12,uVar7,0x3f800000,0x3f800000);
       }
       else {
         gaia::AIMap_PositionInfo::ctor_dtor();
@@ -15531,11 +15574,12 @@ void sr::State_Wander::vf36(void)
 
 
 
-// 00842e50  FUN_00842e50
+// 00842e50  Global_ReleaseObj19596f8
 
-/* AI guess (low): Unk_ClearGlobal_019596f8 - Writes global DAT_019596f8 */
+/* AI guess (low): Unk_ClearGlobal_019596f8 - Writes global DAT_019596f8
+   AI name (med): releases global via vtable slot 0, nulls */
 
-void FUN_00842e50(void)
+void Global_ReleaseObj19596f8(void)
 
 {
   if (DAT_019596f8 != (undefined4 *)0x0) {
@@ -15584,7 +15628,7 @@ void sr::BipedRecord::vf02(int *param_1,int param_2)
   piVar1 = param_1;
   piStack_14 = param_1;
   puStack_18 = (undefined4 *)0x842ef4;
-  FUN_0046df80();
+  Serialize_WriteSizeWord();
   if (*(int *)(iVar2 + 0xc) < 1) {
     param_1 = *(int **)(in_ECX + 0x10);
     piStack_14 = (int *)0x4;
@@ -15718,8 +15762,8 @@ void sr::BipedRecord::vf01(int *param_1,undefined4 param_2,int param_3)
   
   piVar2 = param_1;
   uStack_14 = DAT_019596f8;
-  uStack_14 = FUN_0048dec0();
-  FUN_0046d8a0();
+  uStack_14 = Table_FindIndexBinary();
+  Stub_NoOp_46d8a0();
   if (*(int *)(param_3 + 0xc) < 1) {
     uStack_14 = 4;
     (**(code **)(*param_1 + 0x18))();
@@ -15733,14 +15777,14 @@ void sr::BipedRecord::vf01(int *param_1,undefined4 param_2,int param_3)
         param_1 = (int *)0x0;
       }
       else {
-        _vector_constructor_iterator_(param_1,0x1c,unaff_retaddr,FUN_007b16c0);
+        _vector_constructor_iterator_(param_1,0x1c,unaff_retaddr,Wrap_Vec3InitDefaultMax);
       }
       if (*(int *)(in_ECX + 0xc) != 0) {
         if (*(int *)(in_ECX + 0x10) <= unaff_retaddr) {
           unaff_retaddr = *(int *)(in_ECX + 0x10);
         }
         for (; unaff_retaddr != 0; unaff_retaddr = unaff_retaddr + -1) {
-          FUN_007aca10();
+          Record_CopyWithFlags();
         }
                     /* WARNING: Subroutine does not return */
         Mem_FreeOrRelease();
@@ -15924,7 +15968,7 @@ void sr::srEncounter::vf01(undefined4 param_1,undefined4 param_2,undefined4 para
 {
   undefined4 uVar1;
   
-  uVar1 = FUN_0048dec0(param_2,DAT_019596fc);
+  uVar1 = Table_FindIndexBinary(param_2,DAT_019596fc);
   gaia::Encounter::vf01(param_1,uVar1,param_3);
   return;
 }
@@ -15954,12 +15998,14 @@ void sr::srEncounter::vf4F(undefined4 param_1)
 
 
 
-// 00843840  FUN_00843840
+// 00843840  Event_QueueDeferredParams
 
 /* AI guess (low): Event_QueueDeferredParams - Stores deferred event parameters when flag check
-   passes */
+   passes
+   AI name (med): stores deferred event params when flag set */
 
-void FUN_00843840(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined1 param_4)
+void Event_QueueDeferredParams
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined1 param_4)
 
 {
   int iVar1;
@@ -16081,11 +16127,12 @@ void std::bad_alloc::ctor_dtor(char *param_1)
 
 
 
-// 00843b90  FUN_00843b90
+// 00843b90  Handle_GetIndexValue
 
-/* AI guess (low): Handle_GetIndexValue - Handle table lookup returns field */
+/* AI guess (low): Handle_GetIndexValue - Handle table lookup returns field
+   AI name (med): handle table lookup returns field */
 
-undefined4 FUN_00843b90(void)
+undefined4 Handle_GetIndexValue(void)
 
 {
   uint uVar1;
@@ -16155,11 +16202,12 @@ void * w_memmove_s(void *param_1,int param_2,int param_3)
 
 
 
-// 00843d60  FUN_00843d60
+// 00843d60  Cache_SetHandleAndReset
 
-/* AI guess (low): Obj_SetHandleReset - Stores handle, clears second field, calls helper */
+/* AI guess (low): Obj_SetHandleReset - Stores handle, clears second field, calls helper
+   AI name (med): stores handle, clears second field, reclaims */
 
-void FUN_00843d60(undefined4 param_1)
+void Cache_SetHandleAndReset(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -16172,11 +16220,12 @@ void FUN_00843d60(undefined4 param_1)
 
 
 
-// 00843de0  FUN_00843de0
+// 00843de0  Count_EntriesByFlags
 
-/* AI guess (low): Unk_ComputeKeyPair - Two char args, helper calls */
+/* AI guess (low): Unk_ComputeKeyPair - Two char args, helper calls
+   AI name (med): counts cache entries matching two flags */
 
-int FUN_00843de0(char param_1,char param_2)
+int Count_EntriesByFlags(char param_1,char param_2)
 
 {
   char cVar1;
@@ -16264,11 +16313,12 @@ undefined4 sr::srEncounter::vf80(void)
 
 
 
-// 00844010  FUN_00844010
+// 00844010  List_FindFirstEligibleEntry
 
-/* AI guess (low): List_FindFirstMatch - scans object list for first matching entry */
+/* AI guess (low): List_FindFirstMatch - scans object list for first matching entry
+   AI name (med): scans cache for first eligible entry */
 
-undefined4 FUN_00844010(void)
+undefined4 List_FindFirstEligibleEntry(void)
 
 {
   char cVar1;
@@ -16286,7 +16336,7 @@ undefined4 FUN_00844010(void)
     if ((cVar1 == '\0') && ((char)piVar2[0x123] != '\0')) break;
     piVar2 = (int *)Cache_FindNextEntry();
   }
-  uVar3 = FUN_00843b90();
+  uVar3 = Handle_GetIndexValue();
   return uVar3;
 }
 
