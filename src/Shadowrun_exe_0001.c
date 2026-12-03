@@ -2611,7 +2611,7 @@ undefined4 FUN_00414350(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   if (((DAT_0109ac44 == 6) || (DAT_0109ac44 == 7)) && (DAT_01101628 == '\0')) {
-    FUN_00631550(DAT_01106d90 ^ (uint)auStack_10);
+    AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)auStack_10);
     if ((DAT_0193e588 == 0) && (DAT_0193e598 < 0x16)) {
       switch(DAT_0193e598) {
       case 0:
@@ -2723,7 +2723,7 @@ void FUN_00414590(void)
   puStack_8 = &LAB_00e2a9f8;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_12 + -6));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_12 + -6));
   uStack_10 = *(undefined4 *)(DAT_01279fd8 + 0x2d0);
   uStack_4 = 0;
   iVar1 = FUN_00737990(&uStack_10);
@@ -2761,7 +2761,7 @@ void FUN_00414640(void)
   puStack_8 = &LAB_00e2aa28;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_12 + -6));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_12 + -6));
   uStack_10 = *(undefined4 *)(DAT_01279fd8 + 0x2d0);
   uStack_4 = 0;
   iVar2 = FUN_00737990(&uStack_10);
@@ -2874,7 +2874,7 @@ undefined4 Netlib::UserIdentifier::ctor_dtor(int param_1)
       (DAT_011b63dc != '\0')) &&
      ((*(int *)(DAT_011b63d8 + 0x70) == 0 ||
       (*(int *)(*(int *)(DAT_011b63d8 + 0x70) + 0x54) != 0x37)))) {
-    FUN_00631550(DAT_01106d90 ^ (uint)(auStack_5e + -6));
+    AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_5e + -6));
     uStack_4 = 0;
     if ((*(int *)(DAT_01279fd8 + 0x24 + param_1 * 4) != 0) && (3 < *(uint *)(DAT_01279fd8 + 0x2d0)))
     {
@@ -3297,11 +3297,11 @@ undefined4 CSRListItem::vf01(int param_1)
     return uVar2;
   }
   if (iVar1 == 0x22) {
-    uVar2 = FUN_00428510(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar2 = CSRBaseButton::vf02_dup(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
     return uVar2;
   }
   if (iVar1 == 0x23) {
-    uVar2 = FUN_00427df0(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
+    uVar2 = CSRBaseButton::vf03_dup(*(undefined4 *)(param_1 + 0x10),param_1 + 8);
     return uVar2;
   }
   if (iVar1 == 0x802) {
@@ -12952,7 +12952,7 @@ void FUN_00421f30(void)
   }
   bVar3 = DAT_01101628 != '\0';
   if (DAT_0109ac50 == 2) {
-    FUN_00631550();
+    AK::SoundEngine::RenderAudio_dup();
     cVar2 = FUN_0040f8e0();
     FUN_00631560();
     FUN_00414640();
@@ -13048,7 +13048,7 @@ LAB_004220b8:
     }
     goto LAB_004220b8;
   }
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   uStack_4 = 0;
   if (((DAT_0193e588 != 0) && (DAT_0193f324 == '\0')) ||
      ((*(int *)(in_ECX + 0x68) != 0 && (*(int *)(in_ECX + 0x68) == DAT_011e2f58)))) {
@@ -13652,7 +13652,7 @@ undefined4 CXUIDedicatedServerList::vf01(int param_1)
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_1 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = FUN_00454180(piVar2[1],piVar2[3],param_1 + 8);
+      uVar3 = CPrivateMatchBase::vf0A_dup(piVar2[1],piVar2[3],param_1 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_1 + 0x10);
@@ -14596,7 +14596,7 @@ undefined4 CXUICreditsList::vf01(int param_1)
     return uVar3;
   }
   if ((iVar1 == 0xe) && (piVar2 = *(int **)(param_1 + 0x10), *piVar2 == 4)) {
-    uVar3 = FUN_0045d3a0(piVar2[1],piVar2[3],param_1 + 8);
+    uVar3 = CPrivateMatchBase::vf0A_dup(piVar2[1],piVar2[3],param_1 + 8);
     return uVar3;
   }
   return 0;

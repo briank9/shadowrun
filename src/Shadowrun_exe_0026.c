@@ -673,7 +673,7 @@ void PixelStorm::Layer::vf01(undefined4 param_1,undefined4 param_2,int param_3)
   
   iVar2 = param_3;
   uVar1 = FUN_0048dec0(param_2,DAT_01941a80);
-  FUN_006eb650(param_1,uVar1,iVar2);
+  sr::botPlayer::vf01_dup(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     FUN_00490460(param_1,in_ECX + 0x40);
   }
@@ -15314,7 +15314,7 @@ void PixelStorm::Renderer::vf01(int *param_1,undefined4 param_2,int param_3)
   uint *puVar6;
   
   iVar2 = param_3;
-  FUN_006eb650(param_1,param_2,param_3);
+  sr::botPlayer::vf01_dup(param_1,param_2,param_3);
   if (*(int *)(iVar2 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(&param_3,4);
     for (piVar5 = param_1; piVar5 != (int *)0x0; piVar5 = (int *)((int)piVar5 + -1)) {
@@ -18023,7 +18023,7 @@ void FUN_006dff00(undefined4 param_1,undefined4 param_2,int param_3)
   
   iVar2 = param_3;
   uVar1 = FUN_0048dec0(param_2,DAT_019421ac);
-  FUN_006eb650(param_1,uVar1,iVar2);
+  sr::botPlayer::vf01_dup(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     *(undefined1 *)(in_ECX + 0x40) = 4;
   }
@@ -18556,7 +18556,7 @@ void PixelStorm::HighCapacityEmitterRibbonBone::vf01(int *param_1,undefined4 par
   piVar8 = param_1;
   iVar7 = param_3;
   uVar3 = FUN_0048dec0(param_2,DAT_019421b0);
-  FUN_006e5f50(param_1,uVar3,iVar7);
+  sr::botPlayer::vf01_dup(param_1,uVar3,iVar7);
   if (0 < *(int *)(param_3 + 0xc)) {
     return;
   }
@@ -19232,7 +19232,7 @@ void PixelStorm::HighCapacityEmitterRibbon::vf01(int *param_1,undefined4 param_2
   
   iVar2 = param_3;
   uVar1 = FUN_0048dec0(param_2,DAT_019421b4);
-  FUN_006e5f50(param_1,uVar1,iVar2);
+  sr::botPlayer::vf01_dup(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x40,0x18);
   }
@@ -19500,7 +19500,7 @@ void PixelStorm::HighCapacityEmitterPointList::vf01(int *param_1,undefined4 para
   uStack_20 = FUN_0048dec0();
   piStack_24 = param_1;
   uStack_28 = 0x6e231e;
-  FUN_006e5f50();
+  sr::botPlayer::vf01_dup();
   if (*(int *)(param_3 + 0xc) < 1) {
     uStack_20 = 4;
     piStack_24 = (int *)(in_ECX + 0x58);
@@ -20011,7 +20011,7 @@ void PixelStorm::HighCapacityEmitterBone::vf01(int *param_1,undefined4 param_2,i
   uStack_18 = FUN_0048dec0();
   piStack_1c = param_1;
   uStack_20 = 0x6e317c;
-  FUN_006e5f50();
+  sr::botPlayer::vf01_dup();
   if (*(int *)(param_3 + 0xc) < 1) {
     uStack_18 = 4;
     piStack_1c = (int *)(in_ECX + 0x5c);

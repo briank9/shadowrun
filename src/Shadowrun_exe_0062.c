@@ -5753,9 +5753,9 @@ void FUN_00bc9160(double param_1,double param_2,undefined4 *param_3)
 
 
 
-// 00bc9290  FUN_00bc9290
+// 00bc9290  Havok::hk_00bc9290
 
-void FUN_00bc9290(float *param_1,double param_2)
+void Havok::hk_00bc9290(float *param_1,double param_2)
 
 {
   float fVar1;
@@ -5885,9 +5885,9 @@ void FUN_00bc96b0(double param_1,double param_2,undefined4 *param_3)
 
 
 
-// 00bc9770  FUN_00bc9770
+// 00bc9770  Havok::hk_00bc9770
 
-void FUN_00bc9770(float *param_1,float param_2,undefined4 param_3)
+void Havok::hk_00bc9770(float *param_1,float param_2,undefined4 param_3)
 
 {
   double dVar1;
@@ -6024,9 +6024,9 @@ void FUN_00bc9930(double param_1,double param_2,undefined4 *param_3)
 
 
 
-// 00bc9ab0  FUN_00bc9ab0
+// 00bc9ab0  Havok::hk_00bc9ab0
 
-void FUN_00bc9ab0(undefined4 *param_1,double param_2)
+void Havok::hk_00bc9ab0(undefined4 *param_1,double param_2)
 
 {
   int in_ECX;
@@ -12263,9 +12263,9 @@ void FUN_00bd3630(int *param_1,undefined4 *param_2,undefined4 *param_3,undefined
 
 
 
-// 00bd38c0  FUN_00bd38c0
+// 00bd38c0  Havok::hk_00bd38c0
 
-void FUN_00bd38c0(undefined4 *param_1)
+void Havok::hk_00bd38c0(undefined4 *param_1)
 
 {
   undefined4 *in_ECX;
@@ -12510,7 +12510,7 @@ void Havok::hkFootPlacementIkSolver::ctor_dtor(int param_1)
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
   *in_ECX = vftable;
-  FUN_00bd38c0(param_1);
+  hk_00bd38c0(param_1);
   in_ECX[0x24] = 0;
   in_ECX[0x25] = 0;
   in_ECX[0x28] = *(undefined4 *)(param_1 + 0x30);
@@ -13346,9 +13346,9 @@ void FUN_00bd6720(undefined4 *param_1,int param_2,undefined4 *param_3)
 
 
 
-// 00bd67a0  FUN_00bd67a0
+// 00bd67a0  Havok::hk_00884090_dup
 
-void FUN_00bd67a0(int param_1,undefined4 param_2)
+void Havok::hk_00884090_dup(int param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -13367,9 +13367,9 @@ void FUN_00bd67a0(int param_1,undefined4 param_2)
 
 
 
-// 00bd67e0  FUN_00bd67e0
+// 00bd67e0  Havok::hk_00884090_dup
 
-void FUN_00bd67e0(int param_1,undefined4 param_2)
+void Havok::hk_00884090_dup(int param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -15759,9 +15759,9 @@ void FUN_00bd95e0(undefined4 *param_1,int param_2)
 
 
 
-// 00bd96b0  FUN_00bd96b0
+// 00bd96b0  Havok::hk_00bd96b0
 
-void FUN_00bd96b0(void)
+void Havok::hk_00bd96b0(void)
 
 {
   undefined4 *in_ECX;
@@ -15772,9 +15772,9 @@ void FUN_00bd96b0(void)
 
 
 
-// 00bd96c0  FUN_00bd96c0
+// 00bd96c0  Havok::hk_00bd96c0
 
-void FUN_00bd96c0(void)
+void Havok::hk_00bd96c0(void)
 
 {
   int *in_ECX;
@@ -15971,9 +15971,9 @@ void FUN_00bd9ac0(undefined4 param_1)
 
 
 
-// 00bd9b10  FUN_00bd9b10
+// 00bd9b10  Havok::hk_00bd9b10
 
-void FUN_00bd9b10(void)
+void Havok::hk_00bd9b10(void)
 
 {
   LPVOID pvVar1;
@@ -16510,9 +16510,9 @@ code_r0x00bda224:
 
 
 
-// 00bda470  FUN_00bda470
+// 00bda470  Havok::hk_00bda470
 
-void FUN_00bda470(void)
+void Havok::hk_00bda470(void)
 
 {
   undefined4 *puVar1;
@@ -16521,7 +16521,7 @@ void FUN_00bda470(void)
   
   puVar1 = *(undefined4 **)(in_ECX + 0x40);
   if (puVar1 != (undefined4 *)0x0) {
-    FUN_00bda860();
+    hk_00bda860();
     pvVar2 = TlsGetValue(DAT_0195b754);
     if (*(int *)((int)pvVar2 + 0x34) <= *(int *)((int)pvVar2 + 0x6c)) {
       FUN_00a49bd0(6,0);
@@ -16561,9 +16561,9 @@ void FUN_00bda520(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00bda860  FUN_00bda860
+// 00bda860  Havok::hk_00bda860
 
-void FUN_00bda860(void)
+void Havok::hk_00bda860(void)
 
 {
   int iVar1;
@@ -17221,9 +17221,9 @@ undefined4 FUN_00bdb0f0(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00bdb290  FUN_00bdb290
+// 00bdb290  Havok::hk_00bdb290
 
-void FUN_00bdb290(void)
+void Havok::hk_00bdb290(void)
 
 {
   int iVar1;

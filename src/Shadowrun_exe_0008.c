@@ -7836,9 +7836,9 @@ void FUN_004b9450(void)
 
 
 
-// 004b9550  FUN_004b9550
+// 004b9550  AK::SoundEngine::CancelBankCallbackCookie_dup
 
-void FUN_004b9550(undefined4 param_1)
+void AK::SoundEngine::CancelBankCallbackCookie_dup(undefined4 param_1)
 
 {
   FUN_004c9de0(param_1);

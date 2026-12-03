@@ -2522,9 +2522,9 @@ undefined4 FUN_00427de0(void)
 
 
 
-// 00427df0  FUN_00427df0
+// 00427df0  CSRBaseButton::vf03_dup
 
-undefined4 FUN_00427df0(undefined4 *param_1,undefined4 *param_2)
+undefined4 CSRBaseButton::vf03_dup(undefined4 *param_1,undefined4 *param_2)
 
 {
   std::bad_alloc::ctor_dtor(*param_1);
@@ -2935,9 +2935,9 @@ undefined4 CSRMainMenu::vf07(void)
 
 
 
-// 00428510  FUN_00428510
+// 00428510  CSRBaseButton::vf02_dup
 
-undefined4 FUN_00428510(undefined4 *param_1,undefined4 *param_2)
+undefined4 CSRBaseButton::vf02_dup(undefined4 *param_1,undefined4 *param_2)
 
 {
   int in_ECX;
@@ -3030,7 +3030,7 @@ undefined4 CSRLogo::vf03(int param_1,undefined4 *param_2,undefined4 *param_3)
     std::bad_alloc::ctor_dtor(0,0x3b);
   }
   else if (*(uint *)(DAT_01279fd8 + 0x1c) < 4) {
-    FUN_00631550();
+    AK::SoundEngine::RenderAudio_dup();
     uStack_4 = 0;
     if ((*(uint *)(DAT_0153cb1c + 0xc) < 3) && (*(int *)(DAT_0153cb1c + 0xc) == 2)) {
       std::bad_alloc::ctor_dtor(0,0xe);
@@ -3200,7 +3200,7 @@ void CSRLogo::vf02(undefined4 param_1,undefined4 param_2)
     FUN_004287e0(*(undefined4 *)(in_ECX + 0x60));
     FUN_004287e0(*(undefined4 *)(in_ECX + 100));
   }
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   uStack_4 = 0;
   if ((3 < *(uint *)(DAT_01279fd8 + 0x2d0)) && (DAT_01279030 != 0)) {
     FUN_004da1e0(0x41000000);
@@ -3217,7 +3217,7 @@ void CSRLogo::vf02(undefined4 param_1,undefined4 param_2)
   if (*(char *)(DAT_01277b7c + 0x1d8) == '\0') {
     FUN_00428890();
   }
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   uStack_4 = 1;
   if (DAT_0127a044 == 2) {
     uVar1 = 0x2c;
@@ -3293,7 +3293,7 @@ void CSRLogo::vf07(undefined4 param_1,undefined4 param_2)
   undefined4 uVar1;
   
   FUN_00428bd0();
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   if ((*(uint *)(DAT_01279fd8 + 0x20) < 4) || (0 < *(int *)(DAT_01279fd8 + 0xc))) {
     FUN_004287e0(*(undefined4 *)(in_ECX + 0x58));
     uVar1 = *(undefined4 *)(in_ECX + 0x5c);
@@ -3345,9 +3345,9 @@ void w_memset(void)
 
 
 
-// 00428ce0  FUN_00428ce0
+// 00428ce0  w_InitializeCriticalSection_dup
 
-void FUN_00428ce0(void)
+void w_InitializeCriticalSection_dup(void)
 
 {
   undefined4 in_ECX;
@@ -4589,7 +4589,7 @@ void CPublicLobby::vf13(void)
   *(undefined1 *)(in_ECX + 0x50) = 1;
   FUN_00427ca0(*(undefined4 *)(in_ECX + 0x48));
   cVar1 = '\0';
-  FUN_00631550(uVar2);
+  AK::SoundEngine::RenderAudio_dup(uVar2);
   uStack_4 = 0;
   if (DAT_0193e588 == 7) {
     cVar1 = FUN_00682d10();
@@ -5079,7 +5079,7 @@ undefined4 CSRBaseLobby::vf03(int param_1,undefined4 param_2,int *param_3)
           return 0;
         }
         if (DAT_011b63dd != '\0') {
-          FUN_00631550();
+          AK::SoundEngine::RenderAudio_dup();
           uStack_4 = 0;
           iVar3 = *(int *)(DAT_01279fd8 + 0x20) * 0x50 + 0x38 + DAT_01279fd8;
           if (((DAT_0193e588 == 7) && (cVar2 = FUN_0063d930(iVar3), cVar2 != '\0')) &&
@@ -5308,7 +5308,7 @@ undefined4 FUN_0042b570(void)
   puStack_8 = &LAB_00e2b6e8;
   apvStack_1c[4] = ExceptionList;
   ExceptionList = apvStack_1c + 4;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_2e + -10));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_2e + -10));
   uStack_4 = 0;
   iVar2 = FUN_00680cd0();
   if (iVar2 != 0) {
@@ -6398,7 +6398,7 @@ undefined4 CPrivateLobby::vf03(int param_1,undefined4 param_2,int *param_3)
     }
     goto LAB_0042ce3e;
   }
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   uStack_4 = 0;
   if (DAT_0193e588 == 7) {
     uVar1 = FUN_00641520();
@@ -6458,7 +6458,7 @@ undefined4 CPublicLobby::vf02(undefined4 param_1,undefined4 param_2)
   *(undefined4 *)(in_ECX + 0x35198) = 0xffffffff;
   FUN_0042c420(*(undefined4 *)(in_ECX + 0x35118));
   FUN_0042c370(*(undefined4 *)(in_ECX + 0x35118));
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   if ((DAT_0193ebec == '\0') && (DAT_0193ebf6 == '\0')) {
     FUN_0042c420(*(undefined4 *)(in_ECX + 0x35118));
     FUN_0042c370(*(undefined4 *)(in_ECX + 0x35118));
@@ -6540,7 +6540,7 @@ LAB_0042d12e:
       *(undefined4 *)(in_ECX + 0x48) = *(undefined4 *)(in_ECX + 0x35168);
     }
   }
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   uStack_4 = 0;
   if (DAT_0193e588 == 7) {
     if ((DAT_0193f480 == 0) || (DAT_0193f480 == 1)) {
@@ -6626,7 +6626,7 @@ void CPublicLobby::vf12(void)
   ExceptionList = &local_c;
   CSRBaseLobby::vf12(DAT_01106d90 ^ (uint)(auStack_6c + -0x10));
   if (*(char *)(in_ECX + 0x35191) == '\0') {
-    FUN_00631550();
+    AK::SoundEngine::RenderAudio_dup();
     uStack_4 = 0;
     if (((DAT_019401c8 == 7) && (DAT_0193e588 == 7)) && (uVar4 = FUN_00641520(), 1 < uVar4)) {
       iVar5 = FUN_0063d950();
@@ -8133,12 +8133,12 @@ void CPrivateMatchBase::vf03(int param_1,undefined4 param_2,int *param_3)
             iVar2 = FUN_00656190();
             if (iVar2 != 0) {
               Netlib::TrunkPortAddress::ctor_dtor();
-              cVar1 = FUN_0063aca0();
+              cVar1 = sr::TreeOfLife::vf34_dup();
               if (cVar1 != '\0') {
                 cVar1 = FUN_0063a100();
                 thunk_FUN_0063a8c0();
                 if (cVar1 != '\0') {
-                  FUN_00631550();
+                  AK::SoundEngine::RenderAudio_dup();
                   uStack_4 = 0;
                   Netlib::PortAddress::ctor_dtor();
                   Netlib::NetworkAddress::ctor_dtor();
@@ -9892,9 +9892,9 @@ void FUN_004312b0(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
 
 
 
-// 00431310  FUN_00431310
+// 00431310  w_InitializeCriticalSection_dup
 
-void FUN_00431310(void)
+void w_InitializeCriticalSection_dup(void)
 
 {
   undefined4 in_ECX;
@@ -10891,7 +10891,7 @@ void CRace::vf12(void)
   if (*(char *)(in_ECX + 0x88) != '\0') {
     fVar4 = (float10)FUN_00671f90(uVar2);
     if ((float10)0.5 < fVar4 - (float10)*(double *)(in_ECX + 0x90)) {
-      FUN_00631550();
+      AK::SoundEngine::RenderAudio_dup();
       uStack_4 = 0;
       Netlib::Moniker::ctor_dtor((&DAT_0153cdc0)[*(int *)(in_ECX + 0x2c)] + 8);
       if (DAT_0193e588 == 7) {

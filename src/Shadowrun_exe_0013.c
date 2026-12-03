@@ -103,9 +103,9 @@ void FUN_00536620(void)
 
 
 
-// 00536640  FUN_00536640
+// 00536640  DirectX::StaticVB::vf01_dup
 
-void FUN_00536640(void)
+void DirectX::StaticVB::vf01_dup(void)
 
 {
   int in_ECX;
@@ -19041,9 +19041,9 @@ void FUN_0055cc50(void)
 
 
 
-// 0055cc90  FUN_0055cc90
+// 0055cc90  Havok::hk_00884090_dup
 
-void FUN_0055cc90(int param_1,undefined4 param_2)
+void Havok::hk_00884090_dup(int param_1,undefined4 param_2)
 
 {
   int iVar1;

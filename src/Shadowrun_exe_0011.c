@@ -8605,7 +8605,7 @@ void Adept::JointElement::vf01(int *param_1,undefined4 param_2,int param_3)
   uStack_24 = (int *)FUN_0048dec0();
   piStack_28 = param_1;
   uStack_2c = 0x51853e;
-  FUN_0051afd0();
+  sr::botPlayer::vf01_dup();
   if (*(int *)(param_3 + 0xc) < 1) {
     uStack_24 = in_ECX + 0x60;
     piStack_28 = param_1;
@@ -9384,7 +9384,7 @@ void Adept::ChoppedElement::vf01(int *param_1,undefined4 param_2,int param_3)
   iVar3 = param_3;
   iVar5 = param_3;
   uVar2 = FUN_0048dec0(param_2,DAT_01279338);
-  FUN_0051afd0(param_1,uVar2,iVar5);
+  sr::botPlayer::vf01_dup(param_1,uVar2,iVar5);
   if (*(int *)(iVar3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(&param_2,4);
     if (unaff_retaddr != *(uint *)(in_ECX + 0x154)) {
@@ -9978,7 +9978,7 @@ void Adept::Shape::vf01(int *param_1,undefined4 param_2,int param_3)
   iVar7 = param_3;
   uVar3 = FUN_0048dec0(param_2,DAT_0127933c);
   piVar10 = param_1;
-  FUN_0051afd0(param_1,uVar3,iVar7);
+  sr::botPlayer::vf01_dup(param_1,uVar3,iVar7);
   if (*(int *)(iVar1 + 0xc) < 1) {
     (**(code **)(*piVar10 + 0x18))(&param_3,2);
     uVar8 = (uint)param_1 & 0xffff;
@@ -10459,9 +10459,9 @@ void FUN_0051afa0(undefined4 param_1)
 // 0051afc0  thunk_FUN_00565ae0
 // (thunk/external - skipped)
 
-// 0051afd0  FUN_0051afd0
+// 0051afd0  sr::botPlayer::vf01_dup
 
-void FUN_0051afd0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void sr::botPlayer::vf01_dup(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 uVar1;

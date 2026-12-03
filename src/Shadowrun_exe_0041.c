@@ -975,7 +975,7 @@ void sr::srGameTypeSP::vf13(void)
   puStack_10 = &LAB_00e64298;
   local_14 = ExceptionList;
   ExceptionList = &local_14;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStackY_c8 + 0x88));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStackY_c8 + 0x88));
   uStack_c = 0;
   srGameType::vf13();
   FUN_00480c70();
@@ -6900,9 +6900,9 @@ void FUN_008c12c0(void)
 
 
 
-// 008c12f0  FUN_008c12f0
+// 008c12f0  sr::srBipedAnimStateEngine::vf25_dup
 
-undefined4 FUN_008c12f0(void)
+undefined4 sr::srBipedAnimStateEngine::vf25_dup(void)
 
 {
   float fVar1;
@@ -12871,9 +12871,9 @@ void FUN_008c9480(float *param_1,float *param_2)
 
 
 
-// 008c95e0  FUN_008c95e0
+// 008c95e0  Havok::hk_008c95e0
 
-void FUN_008c95e0(float *param_1,float *param_2)
+void Havok::hk_008c95e0(float *param_1,float *param_2)
 
 {
   float fVar1;

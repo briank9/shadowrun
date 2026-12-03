@@ -6698,7 +6698,7 @@ void FUN_009a8680(byte param_1)
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_FUN_00f63484;
-  FUN_009c1ad0();
+  hkBinaryPackfileWriter::ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     FUN_009c7610();
   }
@@ -7100,7 +7100,7 @@ void FUN_009a8cb0(void)
     FUN_009a9b10();
     in_ECX[0x12] = 0;
   }
-  FUN_009c1d60();
+  hkBinaryPackfileWriter::ctor_dtor_dup();
   return;
 }
 
@@ -7410,9 +7410,9 @@ void FUN_009a9210(int param_1)
 
 
 
-// 009a9250  FUN_009a9250
+// 009a9250  hkBinaryPackfileWriter::ctor_dtor_dup
 
-void FUN_009a9250(void)
+void hkBinaryPackfileWriter::ctor_dtor_dup(void)
 
 {
   undefined4 *in_ECX;
@@ -8411,9 +8411,9 @@ void FUN_009aa480(undefined4 param_1)
 
 
 
-// 009aa4c0  FUN_009aa4c0
+// 009aa4c0  hkBinaryPackfileWriter::ctor_dtor_dup
 
-void FUN_009aa4c0(void)
+void hkBinaryPackfileWriter::ctor_dtor_dup(void)
 
 {
   undefined4 *in_ECX;
@@ -8769,7 +8769,7 @@ void FUN_009aaab0(byte param_1)
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_FUN_00f635b4;
-  FUN_009a9250();
+  hkBinaryPackfileWriter::ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     FUN_009c7610();
   }
@@ -14293,7 +14293,7 @@ void FUN_009b3c90(int *param_1)
   *(undefined1 *)(param_1 + 2) = 1;
   if ((*param_1 == 0) && (*(int *)(in_ECX + 0x48) != -1)) {
     if (in_ECX == DAT_0195af50) {
-      thunk_FUN_009c7ef0(param_1[4]);
+      AK::SoundEngine::CancelBankCallbackCookie_dup(param_1[4]);
       return;
     }
     thunk_FUN_009c9030(*(undefined4 *)(in_ECX + 0xc),param_1[4]);
@@ -14301,7 +14301,7 @@ void FUN_009b3c90(int *param_1)
   }
   if ((*param_1 == 3) && (*(int *)(in_ECX + 0x48) != -1)) {
     if (in_ECX == DAT_0195af50) {
-      thunk_FUN_009c7f30(param_1[4]);
+      AK::SoundEngine::CancelBankCallbackCookie_dup(param_1[4]);
       return;
     }
     thunk_FUN_009c9130(*(undefined4 *)(in_ECX + 0xc),param_1[4]);
@@ -14668,9 +14668,9 @@ void FUN_009b45c0(void)
   if (*(int *)(in_ECX + 0x48) != -1) {
     if (in_ECX == DAT_0195af50) {
       fVar3 = (float10)FUN_009b4340();
-      thunk_FUN_009c7ed0((float)fVar3);
+      AK::SoundEngine::CancelBankCallbackCookie_dup((float)fVar3);
       fVar3 = (float10)FUN_009b4400();
-      thunk_FUN_009c7f10((float)fVar3);
+      AK::SoundEngine::CancelBankCallbackCookie_dup((float)fVar3);
     }
     else {
       uVar1 = *(undefined4 *)(in_ECX + 0xc);

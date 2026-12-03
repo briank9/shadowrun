@@ -18366,7 +18366,7 @@ undefined4 sr::Bot_TakeCover::vf32(void)
         uStack_18 = 0;
         uStack_14 = 0x3f800000;
         uStack_10 = 0;
-        FUN_00770030(&uStack_18);
+        gaia::MoverAI::vf7A_dup(&uStack_18);
       }
     }
     if (*(char *)(piVar3[0x76] + 0x1e7) == '\0') {

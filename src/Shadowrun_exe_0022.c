@@ -3498,7 +3498,7 @@ void Netlib::DyconetConnection::vf00
     *(undefined1 *)((int)in_ECX + 0x6d6) = 1;
   }
   else {
-    FUN_0063aca0();
+    sr::TreeOfLife::vf34_dup();
     *(undefined1 *)(in_ECX + 0x1a3) = 0;
     *(undefined8 *)(in_ECX + 0x1b3) = *(undefined8 *)(param_7 + 0x44);
     *(undefined2 *)(in_ECX + 0x1b5) = *(undefined2 *)(param_7 + 0x4c);
@@ -6939,9 +6939,9 @@ void Netlib::DyconetConnection::vf16(void)
 
 
 
-// 0064d0a0  FUN_0064d0a0
+// 0064d0a0  Netlib::SetVoiceDestinationsMessage::vf02_dup
 
-void FUN_0064d0a0(void)
+void Netlib::SetVoiceDestinationsMessage::vf02_dup(void)
 
 {
   undefined4 in_ECX;
@@ -6952,22 +6952,22 @@ void FUN_0064d0a0(void)
 
 
 
-// 0064d0c0  FUN_0064d0c0
+// 0064d0c0  Netlib::SetVoiceDestinationsMessage::vf02_dup
 
-void FUN_0064d0c0(void)
+void Netlib::SetVoiceDestinationsMessage::vf02_dup(void)
 
 {
   undefined4 in_ECX;
   
-  Netlib::TransferAuthorityResponseMessage::ctor_dtor(in_ECX);
+  TransferAuthorityResponseMessage::ctor_dtor(in_ECX);
   return;
 }
 
 
 
-// 0064d0e0  FUN_0064d0e0
+// 0064d0e0  Netlib::SetVoiceDestinationsMessage::vf02_dup
 
-void FUN_0064d0e0(void)
+void Netlib::SetVoiceDestinationsMessage::vf02_dup(void)
 
 {
   undefined4 in_ECX;
@@ -6978,9 +6978,9 @@ void FUN_0064d0e0(void)
 
 
 
-// 0064d100  FUN_0064d100
+// 0064d100  Netlib::SetVoiceDestinationsMessage::vf02_dup
 
-void FUN_0064d100(void)
+void Netlib::SetVoiceDestinationsMessage::vf02_dup(void)
 
 {
   undefined4 in_ECX;
@@ -6991,9 +6991,9 @@ void FUN_0064d100(void)
 
 
 
-// 0064d120  FUN_0064d120
+// 0064d120  Netlib::SetVoiceDestinationsMessage::vf02_dup
 
-void FUN_0064d120(void)
+void Netlib::SetVoiceDestinationsMessage::vf02_dup(void)
 
 {
   undefined4 in_ECX;
@@ -7610,9 +7610,9 @@ void FUN_0064dd20(int *param_1)
 
 
 
-// 0064dea0  FUN_0064dea0
+// 0064dea0  hkSimpleConstraintContactMgr::vf0B_dup
 
-void FUN_0064dea0(void)
+void hkSimpleConstraintContactMgr::vf0B_dup(void)
 
 {
   FUN_00645dd0();
@@ -7758,9 +7758,9 @@ void FUN_0064df90(void)
 
 
 
-// 0064dfb0  FUN_0064dfb0
+// 0064dfb0  PCNetwork::PartyConnection::vf0C_dup
 
-void FUN_0064dfb0(void)
+void PCNetwork::PartyConnection::vf0C_dup(void)
 
 {
   DAT_0153ceb4 = 0;
@@ -9327,9 +9327,9 @@ void FUN_00650075(void)
 
 
 
-// 00650190  FUN_00650190
+// 00650190  Netlib::SetVoiceDestinationsMessage::vf02_dup
 
-void FUN_00650190(void)
+void Netlib::SetVoiceDestinationsMessage::vf02_dup(void)
 
 {
   undefined4 in_ECX;
@@ -11569,7 +11569,7 @@ undefined1 Netlib::CMessageBasedQosProber::vf04(void)
   puStack_8 = &LAB_00e440a8;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStackY_104 + 0x88));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStackY_104 + 0x88));
   uVar1 = *(undefined8 *)(in_ECX + 0x50);
   uVar2 = *(undefined2 *)(in_ECX + 0x58);
   puVar5 = (undefined4 *)(in_ECX + 0x10);
@@ -11586,7 +11586,7 @@ undefined1 Netlib::CMessageBasedQosProber::vf04(void)
   ppuStack_6c = KeyPair::vftable;
   uStack_28 = uVar1;
   uStack_20 = uVar2;
-  uVar3 = FUN_0063aca0(&ppuStack_6c);
+  uVar3 = sr::TreeOfLife::vf34_dup(&ppuStack_6c);
   uStack_4 = 0xffffffff;
   FUN_00631560();
   ExceptionList = local_c;
@@ -11622,7 +11622,7 @@ void Netlib::CMessageBasedQosProber::vf05(void)
   puStack_8 = &LAB_00e440d8;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStackY_104 + 0x88));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStackY_104 + 0x88));
   uVar1 = *(undefined8 *)(in_ECX + 0x50);
   uVar2 = *(undefined2 *)(in_ECX + 0x58);
   puVar4 = (undefined4 *)(in_ECX + 0x10);
@@ -11669,7 +11669,7 @@ void Netlib::CMessageBasedQosProber::vf08(char param_1,undefined4 param_2)
   puStack_8 = &LAB_00e44108;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_e + -6));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_e + -6));
   uStack_4 = 0;
   if ((param_1 == '\0') || (in_ECX[0x1e] == 0)) {
     uVar1 = 0;
@@ -11890,7 +11890,7 @@ undefined1 Netlib::GameSearch::vf01(void)
   puStack_8 = &LAB_00e44168;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStackY_9c + 0x84));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStackY_9c + 0x84));
   uVar2 = 0;
   uStack_4 = 0;
   if ((char)in_ECX[0x25] != '\0') {
@@ -11942,7 +11942,7 @@ undefined1 Netlib::FriendGameSearch::vf01(void)
   puStack_8 = &LAB_00e44198;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStackY_9c + 0x84));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStackY_9c + 0x84));
   uVar2 = 0;
   uStack_4 = 0;
   if (((char)in_ECX[0x25] != '\0') && (*(char *)((int)in_ECX + 0x95) == '\0')) {
@@ -12231,7 +12231,7 @@ bool Netlib::CMessageBasedQosProber::vf00(int param_1)
   int iVar1;
   int in_ECX;
   
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   *(int *)(in_ECX + 0x78) = param_1;
   *(undefined1 *)(in_ECX + 0x81) = 0;
   *(undefined1 *)(in_ECX + 0x80) = 0;
@@ -12260,7 +12260,7 @@ void Netlib::CMessageBasedQosProber::vf03(void)
 {
   int in_ECX;
   
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   *(undefined1 *)(in_ECX + 0x81) = 0;
   *(undefined1 *)(in_ECX + 0x80) = 0;
   *(undefined4 *)(in_ECX + 0x70) = 0;
@@ -12290,7 +12290,7 @@ void Netlib::KeyPair::ctor_dtor(void)
   *(undefined1 *)((int)in_ECX + 0x5a) = 1;
   in_ECX[0x1c] = 0;
   in_ECX[0x1d] = 0x80000000;
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   *(undefined1 *)((int)in_ECX + 0x81) = 0;
   *(undefined1 *)(in_ECX + 0x20) = 0;
   in_ECX[0x1c] = 0;
@@ -12424,7 +12424,7 @@ void Netlib::GameSearch::vf02(void)
   puStack_8 = &LAB_00e44226;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_e + -10));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_e + -10));
   *(undefined4 *)(in_ECX + 0x38) = 0;
   *(undefined4 *)(in_ECX + 0x3c) = 0x80000000;
   *(undefined1 *)(in_ECX + 0x94) = 1;
@@ -12715,7 +12715,7 @@ void Netlib::FriendGameSearch::vf02(void)
   puStack_8 = &LAB_00e442c6;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_e + -10));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_e + -10));
   *(undefined4 *)(in_ECX + 0x38) = 0;
   *(undefined4 *)(in_ECX + 0x3c) = 0x80000000;
   *(undefined1 *)(in_ECX + 0x94) = 1;
@@ -12772,7 +12772,7 @@ undefined4 * Netlib::KeyPair::ctor_dtor(void)
     *(undefined1 *)((int)puVar1 + 10) = 1;
     puVar1[8] = 0;
     puVar1[9] = 0x80000000;
-    FUN_00631550();
+    AK::SoundEngine::RenderAudio_dup();
     *(undefined1 *)((int)puVar1 + 0x31) = 0;
     *(undefined1 *)(puVar1 + 0xc) = 0;
     puVar1[8] = 0;
@@ -13103,7 +13103,7 @@ void Netlib::CQosManager::vf01(int param_1)
   local_c = ExceptionList;
   local_10 = DAT_01106d90 ^ (uint)auStack_24;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_24 + -0x10));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_24 + -0x10));
   iStack_4 = 0;
   uStack_21 = 0;
   if (param_1 != 0) {
@@ -13220,7 +13220,7 @@ void FUN_00655550(int param_1)
   local_c = ExceptionList;
   local_10 = DAT_01106d90 ^ (uint)auStack_84;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_84 + -0x10));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_84 + -0x10));
   uStack_4 = 0;
   iStack_80 = 0;
   if ((param_1 != 0) && (*(int *)(in_ECX + 0x2730) != 0)) {
@@ -13304,7 +13304,7 @@ void Netlib::CQosManager::vf06(void)
   puStack_8 = &LAB_00e44388;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStackY_9c + 0x84));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStackY_9c + 0x84));
   uStack_4 = 0;
   if ((*(char *)(in_ECX + 0x2738) != '\0') && (*(int *)(in_ECX + 0x2730) != 0)) {
     piVar1 = *(int **)(in_ECX + 0x271c);
@@ -13341,7 +13341,7 @@ void Netlib::CQosManager::vf09(void)
   puStack_8 = &LAB_00e443b8;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStackY_a8 + 0x88));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStackY_a8 + 0x88));
   uStack_4 = 0;
   if ((*(int *)(in_ECX + 0x2730) != 0) &&
      (puVar2 = *(undefined4 **)(in_ECX + 0x271c), puVar2 != (undefined4 *)(in_ECX + 0x2724))) {
@@ -13489,7 +13489,7 @@ char Netlib::CMessageBasedQosManager::vf05(void)
   puStack_8 = &LAB_00e443e8;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStackY_9c + 0x84));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStackY_9c + 0x84));
   uStack_4 = 0;
   cVar2 = (**(code **)(*in_ECX + 0x34))();
   cVar2 = cVar2 == '\0';
@@ -13532,7 +13532,7 @@ undefined1 Netlib::CMessageBasedQosManager::vf01(undefined4 param_1)
   puStack_8 = &LAB_00e44418;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStackY_ac + 0x8c));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStackY_ac + 0x8c));
   uVar4 = 0;
   uStack_4 = 0;
   iVar3 = (**(code **)(*in_ECX + 0x30))(param_1);
@@ -13607,7 +13607,7 @@ void Netlib::CMessageBasedQosManager::vf0C(int param_1)
   local_1c = DAT_01106d90 ^ (uint)auStack_9c;
   ExceptionList = &local_14;
   local_90 = param_1;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_9c + -0xc));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_9c + -0xc));
   uStack_c = 0;
   piStack_94 = (int *)0x0;
   if ((param_1 != 0) && (*(int *)(in_ECX + 0x36d8) != 0)) {
@@ -13692,7 +13692,7 @@ void Netlib::CMessageBasedQosManager::vf06(void)
   local_c = ExceptionList;
   local_10 = DAT_01106d90 ^ (uint)auStack_e0;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_e0 + -0x10));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_e0 + -0x10));
   iStack_4 = 0;
   if ((char)in_ECX[0xdb8] != '\0') {
     cVar3 = (**(code **)(*in_ECX + 0x34))();
@@ -13808,7 +13808,7 @@ void Netlib::CMessageBasedQosManager::vf09(void)
   puStack_8 = &LAB_00e444e8;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStackY_a4 + 0x84));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStackY_a4 + 0x84));
   piVar2 = *(int **)(in_ECX + 0x36dc);
   uStack_4 = 0;
   if (((piVar2 != (int *)0x0) && (piVar2[0x1e] != 0)) && (*(char *)((int)piVar2 + 0x81) == '\0')) {
@@ -14220,7 +14220,7 @@ undefined1 Netlib::CQosManager::vf03(undefined1 *param_1)
   puStack_8 = &LAB_00e44518;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStackY_a4 + 0x88));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStackY_a4 + 0x88));
   uStack_4 = 0;
   uStack_d = 0;
   puVar1 = (undefined1 *)FUN_00655550(param_1);
@@ -14341,7 +14341,7 @@ uint Netlib::CMessageBasedQosManager::vf03(undefined4 param_1)
   puStack_8 = &LAB_00e44588;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_e + -10));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_e + -10));
   uStack_4 = 0;
   piVar1 = (int *)(**(code **)(*in_ECX + 0x30))(param_1);
   if (piVar1 != (int *)0x0) {
@@ -14572,7 +14572,7 @@ void Netlib::KeyPair::ctor_dtor(void)
   uStack_d0 = DAT_01106d90 ^ (uint)(auStack_bc + -0x10);
   ExceptionList = &local_c;
   pppiStack_d4 = (int ***)0x656a72;
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   piVar4 = (int *)in_ECX[0x2f];
   uStack_4 = 0;
   if ((piVar4 == (int *)0x0) || (piVar1 = (int *)in_ECX[0x24], piVar1 == (int *)0x0)) {
@@ -14772,7 +14772,7 @@ void FUN_00656e30(undefined8 *param_1)
   puStack_8 = &LAB_00e44646;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_e + -0xe));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_e + -0xe));
   iStack_4 = 0;
   puVar6 = DAT_0153dbb4;
   if (DAT_0153dbb4 == (undefined *)0x0) {
@@ -14929,7 +14929,7 @@ void Netlib::GameSearch::vf03(void)
     cVar2 = (**(code **)(*in_ECX + 0x18))();
     if (cVar2 != '\0') {
       pppiStack_130 = (int ***)0x657115;
-      FUN_00631550();
+      AK::SoundEngine::RenderAudio_dup();
       uStack_c = 1;
       cVar2 = '\x01';
       if ((int *)in_ECX[0x24] != (int *)0x0) {
@@ -14952,7 +14952,7 @@ void Netlib::GameSearch::vf03(void)
         pppiStack_130 = (int ***)0x65718b;
         pppiVar3 = (int ***)w_Ordinal_1082();
         pppiStack_130 = (int ***)0x657192;
-        FUN_00631550();
+        AK::SoundEngine::RenderAudio_dup();
         uStack_c = 2;
         pppiStack_130 = (int ***)0x6571a4;
         FUN_00668ee0();
@@ -15405,7 +15405,7 @@ void FUN_00657ac0(void)
   puStack_8 = &LAB_00e44786;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_e + -0xe));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_e + -0xe));
   iStack_4 = 0;
   puVar1 = DAT_0153dc60;
   if (DAT_0153dc60 == (undefined *)0x0) {
@@ -15836,7 +15836,7 @@ void Netlib::GameSearch::vf04(void)
   puStack_8 = &LAB_00e44906;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   iStack_4 = 0;
   *(undefined1 *)(in_ECX + 0xa9) = 0;
   if (*(char *)(in_ECX + 0xac) != '\0') {

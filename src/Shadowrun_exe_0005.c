@@ -5287,9 +5287,9 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 0046f6f0  FUN_0046f6f0
+// 0046f6f0  Havok::hk_00884090_dup
 
-void FUN_0046f6f0(int param_1,undefined4 param_2)
+void Havok::hk_00884090_dup(int param_1,undefined4 param_2)
 
 {
   int iVar1;

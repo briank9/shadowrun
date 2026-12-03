@@ -80,7 +80,7 @@ void hkSymmetricAgentLinearCast<hkMultiRayConvexAgent>::vf02
   local_4 = param_4;
   local_8 = 0;
   local_c = hkSymmetricAgentFlipBodyCollector::vftable;
-  FUN_00a75de0(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a75de0(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -305,9 +305,9 @@ void hkSymmetricAgent<hkMultiRayConvexAgent>::vf00(byte param_1)
 
 
 
-// 00a76eb0  FUN_00a76eb0
+// 00a76eb0  Havok::hk_00a76eb0
 
-void FUN_00a76eb0(undefined4 *param_1,undefined4 param_2)
+void Havok::hk_00a76eb0(undefined4 *param_1,undefined4 param_2)
 
 {
   int in_ECX;
@@ -474,9 +474,9 @@ void hkMultiSphereTriangleAgent::vf02(int *param_1,int *param_2,undefined4 param
 
 
 
-// 00a77390  FUN_00a77390
+// 00a77390  Havok::hk_00a77390
 
-void FUN_00a77390(int *param_1,int *param_2,undefined4 param_3,int *param_4)
+void Havok::hk_00a77390(int *param_1,int *param_2,undefined4 param_3,int *param_4)
 
 {
   float fVar1;
@@ -595,7 +595,7 @@ void FUN_00a77390(int *param_1,int *param_2,undefined4 param_3,int *param_4)
     pfVar23 = pfVar18;
     pfVar19 = pfVar19 + -4;
   }
-  FUN_00af9020(iVar22,&local_120);
+  hk_00af9020(iVar22,&local_120);
   iVar22 = 0;
   if (0 < iVar17) {
     local_130 = local_a0;
@@ -782,9 +782,9 @@ void hkMultiSphereTriangleAgent::vf03(int *param_1,int *param_2,int param_3,int 
 
 
 
-// 00a77af0  FUN_00a77af0
+// 00a77af0  Havok::hk_00a77af0
 
-void FUN_00a77af0(int *param_1,int *param_2,int param_3,int *param_4)
+void Havok::hk_00a77af0(int *param_1,int *param_2,int param_3,int *param_4)
 
 {
   float fVar1;
@@ -909,7 +909,7 @@ void FUN_00a77af0(int *param_1,int *param_2,int param_3,int *param_4)
   }
   local_d0 = param_1;
   local_cc = param_2;
-  FUN_00af9020(iVar5 + 0x20,local_100);
+  hk_00af9020(iVar5 + 0x20,local_100);
   if (0 < local_164) {
     pfVar23 = local_a0 + 6;
     pfVar22 = (float *)(iVar18 + 0x2c);
@@ -966,8 +966,8 @@ void FUN_00a77f20(void)
   local_3 = 0;
   FUN_00a90fe0(&local_14,5,0x10);
   local_14 = &LAB_00a76f60;
-  local_10 = FUN_00a77390;
-  local_c = FUN_00a77af0;
+  local_10 = Havok::hk_00a77390;
+  local_c = Havok::hk_00a77af0;
   local_8 = hkSimpleClosestContactCollector::ctor_dtor;
   local_4 = 0;
   local_3 = 0;
@@ -1103,7 +1103,7 @@ void hkSymmetricAgentFlipBodyCollector::ctor_dtor
   local_4 = param_4;
   local_8 = 0;
   local_c = vftable;
-  FUN_00a77390(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a77390(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -1330,7 +1330,7 @@ void hkSymmetricAgentFlipCollector::ctor_dtor
   local_8 = 0x7f7fffee;
   local_4 = param_4;
   local_c = vftable;
-  FUN_00a77af0(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a77af0(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -1821,9 +1821,9 @@ LAB_00a793d6:
 
 
 
-// 00a79410  FUN_00a79410
+// 00a79410  Havok::hk_00a79410
 
-void FUN_00a79410(int *param_1,int *param_2,int param_3,int *param_4)
+void Havok::hk_00a79410(int *param_1,int *param_2,int param_3,int *param_4)
 
 {
   float fVar1;
@@ -1885,7 +1885,7 @@ void FUN_00a79410(int *param_1,int *param_2,int param_3,int *param_4)
     puVar4[1] = (int)uVar19;
     *(undefined4 **)((int)pvVar20 + 4) = puVar4 + 3;
   }
-  FUN_00af9190(*param_2 + 0x20,local_d4);
+  hk_00af9190(*param_2 + 0x20,local_d4);
   iVar5 = *param_1;
   local_f0 = param_1;
   pfVar21 = (float *)param_1[2];
@@ -2106,9 +2106,9 @@ void hkCapsuleTriangleAgent::vf02(int *param_1,int *param_2,int param_3,int *par
 
 
 
-// 00a79b40  FUN_00a79b40
+// 00a79b40  Havok::hk_00a79b40
 
-void FUN_00a79b40(int *param_1,int *param_2,int param_3,int *param_4)
+void Havok::hk_00a79b40(int *param_1,int *param_2,int param_3,int *param_4)
 
 {
   float fVar1;
@@ -2151,7 +2151,7 @@ void FUN_00a79b40(int *param_1,int *param_2,int param_3,int *param_4)
     puVar4[1] = (int)uVar19;
     *(undefined4 **)((int)pvVar20 + 4) = puVar4 + 3;
   }
-  FUN_00af9190(*param_2 + 0x20,local_d4);
+  hk_00af9190(*param_2 + 0x20,local_d4);
   iVar5 = *param_1;
   pfVar21 = (float *)param_1[2];
   fVar6 = *pfVar21;
@@ -2250,8 +2250,8 @@ void FUN_00a79e80(void)
   local_3 = 0;
   FUN_00a90fe0(&local_14,5,7);
   local_14 = &LAB_00a788f0;
-  local_10 = FUN_00a79b40;
-  local_c = FUN_00a79410;
+  local_10 = Havok::hk_00a79b40;
+  local_c = Havok::hk_00a79410;
   local_8 = hkSimpleClosestContactCollector::ctor_dtor;
   local_4 = 0;
   local_3 = 0;
@@ -2795,7 +2795,7 @@ void hkSymmetricAgentFlipBodyCollector::ctor_dtor
   local_4 = param_4;
   local_8 = 0;
   local_c = vftable;
-  FUN_00a79b40(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a79b40(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -2833,7 +2833,7 @@ void hkSymmetricAgentFlipCollector::ctor_dtor
   local_8 = 0x7f7fffee;
   local_4 = param_4;
   local_c = vftable;
-  FUN_00a79410(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a79410(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -2928,9 +2928,9 @@ void hkCapsuleCapsuleAgent::vf06(undefined4 param_1)
 
 
 
-// 00a7ae00  FUN_00a7ae00
+// 00a7ae00  Havok::hk_00a7ae00
 
-void FUN_00a7ae00(int *param_1,int *param_2,undefined4 param_3,int *param_4)
+void Havok::hk_00a7ae00(int *param_1,int *param_2,undefined4 param_3,int *param_4)
 
 {
   float fVar1;
@@ -3074,7 +3074,7 @@ void hkCapsuleCapsuleAgent::vf02
                (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  FUN_00a7ae00(param_1,param_2,param_3,param_4);
+  Havok::hk_00a7ae00(param_1,param_2,param_3,param_4);
   return;
 }
 
@@ -3544,7 +3544,7 @@ void FUN_00a7bd40(void)
   local_4 = 0;
   local_3 = 0;
   local_14 = &LAB_00a7ad60;
-  local_10 = FUN_00a7ae00;
+  local_10 = Havok::hk_00a7ae00;
   local_c = FUN_00a7ba20;
   local_8 = hkSimpleClosestContactCollector::ctor_dtor;
   FUN_00a90fe0(&local_14,7,7);
@@ -3749,9 +3749,9 @@ void hkSphereBoxAgent::vf06(undefined4 param_1)
 
 
 
-// 00a7c300  FUN_00a7c300
+// 00a7c300  Havok::hk_00a7c300
 
-void FUN_00a7c300(int *param_1,int *param_2,undefined4 param_3,int *param_4)
+void Havok::hk_00a7c300(int *param_1,int *param_2,undefined4 param_3,int *param_4)
 
 {
   undefined4 *puVar1;
@@ -3829,7 +3829,7 @@ void hkSphereBoxAgent::vf02
                (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  FUN_00a7c300(param_1,param_2,param_3,param_4);
+  Havok::hk_00a7c300(param_1,param_2,param_3,param_4);
   return;
 }
 
@@ -4116,9 +4116,9 @@ LAB_00a7ce17:
 
 
 
-// 00a7ce50  FUN_00a7ce50
+// 00a7ce50  Havok::hk_00a7ce50
 
-void FUN_00a7ce50(int *param_1,int *param_2,int param_3,int *param_4)
+void Havok::hk_00a7ce50(int *param_1,int *param_2,int param_3,int *param_4)
 
 {
   undefined4 *puVar1;
@@ -4276,8 +4276,8 @@ void FUN_00a7d2c0(void)
   local_3 = 0;
   FUN_00a90fe0(&local_14,6,3);
   local_14 = &LAB_00a7c2c0;
-  local_10 = FUN_00a7c300;
-  local_c = FUN_00a7ce50;
+  local_10 = Havok::hk_00a7c300;
+  local_c = Havok::hk_00a7ce50;
   local_8 = hkSimpleClosestContactCollector::ctor_dtor;
   local_4 = 0;
   local_3 = 0;
@@ -4411,7 +4411,7 @@ void hkSymmetricAgentLinearCast<hkSphereBoxAgent>::vf02
   local_4 = param_4;
   local_8 = 0;
   local_c = hkSymmetricAgentFlipBodyCollector::vftable;
-  FUN_00a7c300(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a7c300(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -4430,7 +4430,7 @@ void hkSymmetricAgentFlipBodyCollector::ctor_dtor
   local_4 = param_4;
   local_8 = 0;
   local_c = vftable;
-  FUN_00a7c300(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a7c300(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -4580,7 +4580,7 @@ void hkSymmetricAgentFlipCollector::ctor_dtor
   local_8 = 0x7f7fffee;
   local_4 = param_4;
   local_c = vftable;
-  FUN_00a7ce50(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a7ce50(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -4724,9 +4724,9 @@ void hkSphereTriangleAgent::vf02(int *param_1,int *param_2,undefined4 param_3,in
 
 
 
-// 00a7de30  FUN_00a7de30
+// 00a7de30  Havok::hk_00a7de30
 
-void FUN_00a7de30(int *param_1,int *param_2,undefined4 param_3,int *param_4)
+void Havok::hk_00a7de30(int *param_1,int *param_2,undefined4 param_3,int *param_4)
 
 {
   int iVar1;
@@ -4759,7 +4759,7 @@ void FUN_00a7de30(int *param_1,int *param_2,undefined4 param_3,int *param_4)
   iVar3 = *param_2;
   iVar4 = *param_1;
   iVar1 = iVar3 + 0x20;
-  FUN_00af9020(iVar1,local_40);
+  hk_00af9020(iVar1,local_40);
   iVar5 = param_1[2];
   pfVar6 = (float *)param_2[2];
   fVar8 = *(float *)(iVar5 + 0x30) - pfVar6[0xc];
@@ -4984,9 +4984,9 @@ void hkSphereTriangleAgent::vf03(int *param_1,int *param_2,int param_3,int *para
 
 
 
-// 00a7e430  FUN_00a7e430
+// 00a7e430  Havok::hk_00a7e430
 
-void FUN_00a7e430(int *param_1,int *param_2,int param_3,int *param_4)
+void Havok::hk_00a7e430(int *param_1,int *param_2,int param_3,int *param_4)
 
 {
   float fVar1;
@@ -5037,7 +5037,7 @@ void FUN_00a7e430(int *param_1,int *param_2,int param_3,int *param_4)
     puVar4[1] = (int)uVar17;
     *(undefined4 **)((int)pvVar18 + 4) = puVar4 + 3;
   }
-  FUN_00af9020(*param_2 + 0x20,local_80);
+  hk_00af9020(*param_2 + 0x20,local_80);
   iVar5 = *param_1;
   iVar6 = param_1[2];
   local_50 = param_1;
@@ -5120,8 +5120,8 @@ void FUN_00a7e6e0(void)
   local_3 = 0;
   FUN_00a90fe0(&local_14,5,3);
   local_14 = &LAB_00a7dbe0;
-  local_10 = FUN_00a7de30;
-  local_c = FUN_00a7e430;
+  local_10 = Havok::hk_00a7de30;
+  local_c = Havok::hk_00a7e430;
   local_8 = hkSimpleClosestContactCollector::ctor_dtor;
   local_4 = 0;
   local_3 = 0;
@@ -5257,7 +5257,7 @@ void hkSymmetricAgentFlipBodyCollector::ctor_dtor
   local_4 = param_4;
   local_8 = 0;
   local_c = vftable;
-  FUN_00a7de30(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a7de30(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -5515,7 +5515,7 @@ void hkSymmetricAgentFlipCollector::ctor_dtor
   local_8 = 0x7f7fffee;
   local_4 = param_4;
   local_c = vftable;
-  FUN_00a7e430(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a7e430(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -5600,9 +5600,9 @@ void hkSphereCapsuleAgent::vf06(undefined4 param_1)
 
 
 
-// 00a7f180  FUN_00a7f180
+// 00a7f180  Havok::hk_00a7f180
 
-void FUN_00a7f180(int *param_1,int *param_2,undefined4 param_3,int *param_4)
+void Havok::hk_00a7f180(int *param_1,int *param_2,undefined4 param_3,int *param_4)
 
 {
   float fVar1;
@@ -5710,7 +5710,7 @@ void hkSphereCapsuleAgent::vf02
                (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  FUN_00a7f180(param_1,param_2,param_3,param_4);
+  Havok::hk_00a7f180(param_1,param_2,param_3,param_4);
   return;
 }
 
@@ -6028,9 +6028,9 @@ void hkSphereCapsuleAgent::vf03(int *param_1,int *param_2,int param_3,int *param
 
 
 
-// 00a7fc40  FUN_00a7fc40
+// 00a7fc40  Havok::hk_00a7fc40
 
-void FUN_00a7fc40(int *param_1,int *param_2,int param_3,int *param_4)
+void Havok::hk_00a7fc40(int *param_1,int *param_2,int param_3,int *param_4)
 
 {
   float fVar1;
@@ -6219,8 +6219,8 @@ void FUN_00a800d0(void)
   local_3 = 0;
   FUN_00a90fe0(&local_14,7,3);
   local_14 = &LAB_00a7f0d0;
-  local_10 = FUN_00a7f180;
-  local_c = FUN_00a7fc40;
+  local_10 = Havok::hk_00a7f180;
+  local_c = Havok::hk_00a7fc40;
   local_8 = hkSimpleClosestContactCollector::ctor_dtor;
   local_4 = 0;
   local_3 = 0;
@@ -6337,7 +6337,7 @@ void hkSymmetricAgentLinearCast<hkSphereCapsuleAgent>::vf02
   local_4 = param_4;
   local_8 = 0;
   local_c = hkSymmetricAgentFlipBodyCollector::vftable;
-  FUN_00a7f180(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a7f180(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -6356,7 +6356,7 @@ void hkSymmetricAgentFlipBodyCollector::ctor_dtor
   local_4 = param_4;
   local_8 = 0;
   local_c = vftable;
-  FUN_00a7f180(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a7f180(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -6728,7 +6728,7 @@ void hkSymmetricAgentFlipCollector::ctor_dtor
   local_8 = 0x7f7fffee;
   local_4 = param_4;
   local_c = vftable;
-  FUN_00a7fc40(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a7fc40(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -6814,9 +6814,9 @@ void hkSphereSphereAgent::vf06(undefined4 param_1)
 
 
 
-// 00a80ec0  FUN_00a80ec0
+// 00a80ec0  Havok::hk_00a80ec0
 
-void FUN_00a80ec0(int *param_1,int *param_2,undefined4 param_3,int *param_4)
+void Havok::hk_00a80ec0(int *param_1,int *param_2,undefined4 param_3,int *param_4)
 
 {
   undefined4 *puVar1;
@@ -7140,7 +7140,7 @@ void hkSphereSphereAgent::vf02
                (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  FUN_00a80ec0(param_1,param_2,param_3,param_4);
+  Havok::hk_00a80ec0(param_1,param_2,param_3,param_4);
   return;
 }
 
@@ -7161,7 +7161,7 @@ void FUN_00a81620(void)
   local_4 = 0;
   local_3 = 0;
   local_14 = &LAB_00a80e80;
-  local_10 = FUN_00a80ec0;
+  local_10 = Havok::hk_00a80ec0;
   local_c = FUN_00a81400;
   local_8 = hkSimpleClosestContactCollector::ctor_dtor;
   FUN_00a90fe0(&local_14,3,3);
@@ -7397,9 +7397,9 @@ void hkBoxBoxAgent::vf05(int param_1,int param_2)
 
 
 
-// 00a81e80  FUN_00a81e80
+// 00a81e80  Havok::hk_00a81e80
 
-void FUN_00a81e80(int *param_1,int *param_2,int param_3,int *param_4)
+void Havok::hk_00a81e80(int *param_1,int *param_2,int param_3,int *param_4)
 
 {
   undefined4 *puVar1;
@@ -7551,7 +7551,7 @@ void FUN_00a81e80(int *param_1,int *param_2,int param_3,int *param_4)
   local_b8 = local_1d4;
   local_b4 = local_1d4;
   local_90 = local_1d4;
-  FUN_00aff680(&local_1d5,local_170);
+  hk_00aff680(&local_1d5,local_170);
   if (local_1d5 != '\0') {
     (**(code **)(*param_4 + 4))(local_170);
   }
@@ -7574,15 +7574,15 @@ void hkBoxBoxAgent::vf03(undefined4 param_1,undefined4 param_2,undefined4 param_
                         )
 
 {
-  FUN_00a81e80(param_1,param_2,param_3,param_4);
+  Havok::hk_00a81e80(param_1,param_2,param_3,param_4);
   return;
 }
 
 
 
-// 00a821c0  FUN_00a821c0
+// 00a821c0  Havok::hk_00a821c0
 
-void FUN_00a821c0(int *param_1,int *param_2,int param_3,int *param_4)
+void Havok::hk_00a821c0(int *param_1,int *param_2,int param_3,int *param_4)
 
 {
   float fVar1;
@@ -7674,7 +7674,7 @@ void hkBoxBoxAgent::vf02(undefined4 param_1,undefined4 param_2,undefined4 param_
                         )
 
 {
-  FUN_00a821c0(param_1,param_2,param_3,param_4);
+  Havok::hk_00a821c0(param_1,param_2,param_3,param_4);
   return;
 }
 
@@ -7695,8 +7695,8 @@ void FUN_00a824d0(void)
   local_4 = 0;
   local_3 = 0;
   local_14 = &LAB_00a81af0;
-  local_10 = FUN_00a821c0;
-  local_c = FUN_00a81e80;
+  local_10 = Havok::hk_00a821c0;
+  local_c = Havok::hk_00a81e80;
   local_8 = hkSimpleClosestContactCollector::ctor_dtor;
   FUN_00a90fe0(&local_14,6,6);
   return;
@@ -7900,8 +7900,8 @@ void FUN_00a82b80(void)
   undefined1 local_3;
   
   local_14 = &LAB_00a82b00;
-  local_10 = FUN_00a956c0;
-  local_c = FUN_00a95860;
+  local_10 = Havok::hk_00a956c0;
+  local_c = Havok::hk_00a95860;
   local_8 = hkSimpleClosestContactCollector::ctor_dtor;
   local_4 = 0;
   local_3 = 1;
@@ -8152,8 +8152,8 @@ LAB_00a82d89:
       (**(code **)(*(int *)*param_1 + 0x30))(in_ECX + 0xc,local_2d0,local_2b0);
       (**(code **)(*piStack_3a4 + 0x30))
                 (in_ECX + 0xc + (int)afStack_2dc[0] * 2,afStack_2dc[1],auStack_1fc);
-      FUN_00a953e0(&local_380,&local_370,**(undefined4 **)(param_3 + 0x30),&local_2d0,in_ECX + 0x20)
-      ;
+      Havok::hk_00a953e0(&local_380,&local_370,**(undefined4 **)(param_3 + 0x30),&local_2d0,
+                         in_ECX + 0x20);
       if (local_2bc != 0) {
         FUN_00b079e0(in_ECX + 0xc);
       }
@@ -8162,7 +8162,7 @@ LAB_00a82d89:
     *(undefined4 *)(in_ECX + 0x18) = *(undefined4 *)(param_3 + 0x24);
   }
 LAB_00a83353:
-  FUN_00a94f80(param_1,param_2,param_3,param_4);
+  Havok::hk_00a94f80(param_1,param_2,param_3,param_4);
 LAB_00a83364:
   pvVar11 = TlsGetValue(DAT_0195b8f8);
   puVar1 = *(undefined4 **)((int)pvVar11 + 4);
@@ -8242,9 +8242,9 @@ void hkHeightFieldAgent::ctor_dtor
 
 
 
-// 00a83540  FUN_00a83540
+// 00a83540  Havok::hk_00a83540
 
-void FUN_00a83540(undefined4 *param_1,undefined4 *param_2,int param_3,int *param_4)
+void Havok::hk_00a83540(undefined4 *param_1,undefined4 *param_2,int param_3,int *param_4)
 
 {
   undefined4 *puVar1;
@@ -8413,9 +8413,9 @@ void FUN_00a83540(undefined4 *param_1,undefined4 *param_2,int param_3,int *param
 
 
 
-// 00a838b0  FUN_00a838b0
+// 00a838b0  Havok::hk_00a838b0
 
-void FUN_00a838b0(undefined4 *param_1,undefined4 *param_2,int param_3,int *param_4)
+void Havok::hk_00a838b0(undefined4 *param_1,undefined4 *param_2,int param_3,int *param_4)
 
 {
   float fVar1;
@@ -8705,7 +8705,7 @@ void hkHeightFieldRayForwardingCollector::ctor_dtor
     *(undefined4 **)((int)pvVar16 + 4) = puVar12 + 4;
   }
   if (param_5 != 0) {
-    FUN_00a838b0(param_1,param_2,param_3,param_5);
+    Havok::hk_00a838b0(param_1,param_2,param_3,param_5);
   }
   pvVar16 = TlsGetValue(DAT_0195b8f8);
   puVar12 = *(undefined4 **)((int)pvVar16 + 4);
@@ -8824,7 +8824,7 @@ void hkHeightFieldAgent::vf02
                (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  FUN_00a83540(param_1,param_2,param_3,param_4);
+  Havok::hk_00a83540(param_1,param_2,param_3,param_4);
   return;
 }
 
@@ -8836,7 +8836,7 @@ void hkHeightFieldAgent::vf03
                (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  FUN_00a838b0(param_1,param_2,param_3,param_4);
+  Havok::hk_00a838b0(param_1,param_2,param_3,param_4);
   return;
 }
 
@@ -8862,8 +8862,8 @@ void FUN_00a842e0(void)
   local_3 = 1;
   FUN_00a90fe0(&local_14,0x15,0x18);
   local_14 = &LAB_00a83500;
-  local_10 = FUN_00a83540;
-  local_c = FUN_00a838b0;
+  local_10 = Havok::hk_00a83540;
+  local_c = Havok::hk_00a838b0;
   local_8 = hkHeightFieldRayForwardingCollector::ctor_dtor;
   local_4 = 0;
   local_3 = 1;
@@ -9196,7 +9196,7 @@ void hkSymmetricAgentFlipBodyCollector::ctor_dtor
   local_4 = param_4;
   local_8 = 0;
   local_c = vftable;
-  FUN_00a83540(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a83540(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -9215,7 +9215,7 @@ void hkSymmetricAgentFlipCollector::ctor_dtor
   local_8 = 0x7f7fffee;
   local_4 = param_4;
   local_c = vftable;
-  FUN_00a838b0(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a838b0(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -9505,7 +9505,7 @@ void hkSymmetricAgentLinearCast<hkHeightFieldAgent>::vf02
   local_4 = param_4;
   local_8 = 0;
   local_c = hkSymmetricAgentFlipBodyCollector::vftable;
-  FUN_00a83540(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a83540(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -9524,7 +9524,7 @@ void hkSymmetricAgentLinearCast<hkHeightFieldAgent>::vf03
   local_8 = 0x7f7fffee;
   local_4 = param_4;
   local_c = hkSymmetricAgentFlipCollector::vftable;
-  FUN_00a838b0(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a838b0(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -9562,7 +9562,7 @@ void hkConvexListAgent::vf08(undefined4 param_1)
   int in_ECX;
   
   if (*(char *)(in_ECX + 0x84) == '\0') {
-    FUN_00af6640(in_ECX + 0x30,param_1);
+    Havok::hk_00af6640(in_ECX + 0x30,param_1);
     return;
   }
   hkPredGskfAgent::vf08();
@@ -9579,7 +9579,7 @@ void hkConvexListAgent::vf09(undefined4 param_1,undefined4 param_2,undefined4 pa
   int in_ECX;
   
   if (*(char *)(in_ECX + 0x84) == '\0') {
-    FUN_00af6700(in_ECX + 0x30,param_1,param_2,param_3);
+    Havok::hk_00af6700(in_ECX + 0x30,param_1,param_2,param_3);
     return;
   }
   hkPredGskfAgent::vf09(param_1,param_2,param_3);
@@ -9644,7 +9644,7 @@ void hkConvexListAgent::vf06(undefined4 param_1)
   undefined4 *in_ECX;
   
   if (*(char *)(in_ECX + 0x21) == '\0') {
-    FUN_00af7690(in_ECX + 0xc,in_ECX[0x20],in_ECX[2],param_1);
+    Havok::hk_00af7690(in_ECX + 0xc,in_ECX[0x20],in_ECX[2],param_1);
     (**(code **)*in_ECX)(1);
     return;
   }
@@ -9674,7 +9674,7 @@ void hkConvexListAgent::ctor_dtor
   uVar1 = *param_1;
   uVar2 = *param_2;
   FUN_00b3d020(param_1[2],param_2[2]);
-  FUN_00b15450(uVar1,uVar2,local_50);
+  Havok::hk_00b15450(uVar1,uVar2,local_50);
   in_ECX[0xb] = 0xbf800000;
   in_ECX[6] = 0xbf800000;
   return;
@@ -9716,13 +9716,13 @@ void hkClosestCdPointCollector::ctor_dtor
   }
   local_94 = hkFlagCdBodyPairCollector::vftable;
   local_90 = '\0';
-  FUN_00a956c0(param_1,param_2,param_3,&local_94);
+  Havok::hk_00a956c0(param_1,param_2,param_3,&local_94);
   if (local_90 == '\0') {
     local_54 = 3.40282e+38;
     local_7c = 0x7f7fffee;
     local_80 = vftable;
     local_50 = 0;
-    FUN_00a95860(param_1,param_2,param_3,&local_80);
+    Havok::hk_00a95860(param_1,param_2,param_3,&local_80);
     if (local_50 != 0) {
       if (*(float *)(*param_2 + 0x18) < local_54) {
         local_20 = param_1;
@@ -9755,7 +9755,7 @@ void hkClosestCdPointCollector::ctor_dtor
     local_88 = 0x7f7fffee;
     local_8c = hkSymmetricAgentFlipCollector::vftable;
     local_84 = param_4;
-    FUN_00a89910(param_2,param_1,param_3,&local_8c);
+    Havok::hk_00a89910(param_2,param_1,param_3,&local_8c);
   }
   pvVar3 = TlsGetValue(DAT_0195b8f8);
   puVar1 = *(undefined4 **)((int)pvVar3 + 4);
@@ -9808,7 +9808,7 @@ void hkSymmetricAgentFlipBodyCollector::ctor_dtor
   }
   local_14 = hkFlagCdBodyPairCollector::vftable;
   local_10 = '\0';
-  FUN_00a956c0(param_1,param_2,param_3,&local_14);
+  Havok::hk_00a956c0(param_1,param_2,param_3,&local_14);
   if (local_10 != '\0') {
     pvVar3 = TlsGetValue(DAT_0195b8f8);
     puVar1 = *(undefined4 **)((int)pvVar3 + 4);
@@ -9821,7 +9821,7 @@ void hkSymmetricAgentFlipBodyCollector::ctor_dtor
     local_8 = 0;
     local_c = vftable;
     local_4 = param_4;
-    FUN_00a89d60(param_2,param_1,param_3,&local_c);
+    Havok::hk_00a89d60(param_2,param_1,param_3,&local_c);
   }
   pvVar3 = TlsGetValue(DAT_0195b8f8);
   puVar1 = *(undefined4 **)((int)pvVar3 + 4);
@@ -9995,7 +9995,7 @@ void hkConvexListAgent::vf05(float *param_1,int *param_2,int param_3,undefined4 
   fVar5 = fVar8 * *(float *)(iVar18 + 0x9c) * *(float *)(iVar18 + 0xa0) +
           *(float *)((int)fVar5 + 0xa0) * *(float *)((int)fVar5 + 0x9c) * fVar2;
   local_40 = 0x7f7fffee;
-  FUN_00a86380(param_4 + 0xc04);
+  Havok::hk_00a86380(param_4 + 0xc04);
   if ((void *)param_4[0xc18] != (void *)0x0) {
     memcpy(local_106c,(void *)param_4[0xc18],0x1008);
   }
@@ -10075,11 +10075,11 @@ LAB_00a85e55:
       *(float *)(in_ECX + 0x3c) = -*(float *)(in_ECX + 0x2c);
       goto LAB_00a85d21;
     }
-    FUN_00af7690(in_ECX + 0x30,*(undefined4 *)(in_ECX + 0x80),*(undefined4 *)(in_ECX + 8),param_4[1]
-                );
+    Havok::hk_00af7690(in_ECX + 0x30,*(undefined4 *)(in_ECX + 0x80),*(undefined4 *)(in_ECX + 8),
+                       param_4[1]);
     *(undefined4 *)(in_ECX + 0x30) = 0;
     *(undefined1 *)(in_ECX + 0x84) = 1;
-    FUN_00a869f0(param_1,param_2,param_4,*(undefined4 *)(in_ECX + 8));
+    Havok::hk_00a869f0(param_1,param_2,param_4,*(undefined4 *)(in_ECX + 8));
 LAB_00a85b2b:
     if ((*(float *)(param_3 + 4) < *(float *)(in_ECX + 0x2c)) &&
        (*(float *)(in_ECX + 0x2c) =
@@ -10129,7 +10129,7 @@ LAB_00a85b2b:
       }
       if (-(fVar2 + fVar2) <= *(float *)(in_ECX + 0x2c)) goto LAB_00a85e55;
     }
-    FUN_00a869f0(param_1,param_2,param_4,local_1144);
+    Havok::hk_00a869f0(param_1,param_2,param_4,local_1144);
     FUN_00b0d1b0(in_ECX + 0x30,*(undefined4 *)(in_ECX + 8),param_4[1]);
     puVar4 = (undefined4 *)(in_ECX + 0x30);
     *(undefined1 *)(in_ECX + 0x84) = 0;
@@ -10342,9 +10342,9 @@ void FUN_00a862c0(void)
 
 
 
-// 00a86380  FUN_00a86380
+// 00a86380  Havok::hk_00a86380
 
-void FUN_00a86380(undefined4 *param_1)
+void Havok::hk_00a86380(undefined4 *param_1)
 
 {
   undefined4 *in_ECX;
@@ -10470,7 +10470,7 @@ void hkSymmetricAgentFlipBodyCollector::ctor_dtor
   local_4 = param_4;
   local_8 = 0;
   local_c = vftable;
-  FUN_00a89d60(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a89d60(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -10489,7 +10489,7 @@ void hkSymmetricAgentFlipCollector::ctor_dtor
   local_8 = 0x7f7fffee;
   local_4 = param_4;
   local_c = vftable;
-  FUN_00a89910(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a89910(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -10546,7 +10546,7 @@ void hkSymmetricAgentFlipCastCollector::ctor_dtor
   local_b0 = vftable;
   local_30 = -fVar1;
   if (param_5 == 0) {
-    FUN_00a89b30(param_2,param_1,local_50,&local_b0,0);
+    Havok::hk_00a89b30(param_2,param_1,local_50,&local_b0,0);
     return;
   }
   local_80 = vftable;
@@ -10556,7 +10556,7 @@ void hkSymmetricAgentFlipCastCollector::ctor_dtor
   local_68 = param_3[10];
   local_64 = param_3[0xb];
   local_60 = param_5;
-  FUN_00a89b30(param_2,param_1,local_50,&local_b0,&local_80);
+  Havok::hk_00a89b30(param_2,param_1,local_50,&local_b0,&local_80);
   return;
 }
 
@@ -10619,9 +10619,9 @@ void hkConvexListAgent::vf00(byte param_1)
 
 
 
-// 00a869f0  FUN_00a869f0
+// 00a869f0  Havok::hk_00a869f0
 
-void FUN_00a869f0(int param_1,int param_2,undefined4 *param_3,int *param_4)
+void Havok::hk_00a869f0(int param_1,int param_2,undefined4 *param_3,int *param_4)
 
 {
   int iVar1;
@@ -10640,7 +10640,7 @@ void FUN_00a869f0(int param_1,int param_2,undefined4 *param_3,int *param_4)
       iVar2 = *(int *)(iVar1 + 0xc);
     }
     (**(code **)(*param_4 + 0x1c))(param_1,param_2,param_3[1],param_3 + 0xc14);
-    FUN_00a86380(in_ECX + 0x404);
+    hk_00a86380(in_ECX + 0x404);
   }
   *param_3 = *in_ECX;
   if ((void *)param_3[0xc18] != (void *)0x0) {
@@ -11128,7 +11128,7 @@ void hkListAgent::vf06(undefined4 param_1)
 {
   undefined4 *in_ECX;
   
-  FUN_00af7690(in_ECX + 4,in_ECX[3],in_ECX[2],param_1);
+  Havok::hk_00af7690(in_ECX + 4,in_ECX[3],in_ECX[2],param_1);
   (**(code **)*in_ECX)(1);
   return;
 }
@@ -11142,7 +11142,7 @@ void hkListAgent::vf08(undefined4 param_1)
 {
   int in_ECX;
   
-  FUN_00af6640(in_ECX + 0x10,param_1);
+  Havok::hk_00af6640(in_ECX + 0x10,param_1);
   return;
 }
 
@@ -11155,7 +11155,7 @@ void hkListAgent::vf09(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 {
   int in_ECX;
   
-  FUN_00af6700(in_ECX + 0x10,param_1,param_2,param_3);
+  Havok::hk_00af6700(in_ECX + 0x10,param_1,param_2,param_3);
   return;
 }
 
@@ -11180,7 +11180,7 @@ void hkListAgent::vf07(undefined4 param_1,undefined4 *param_2,undefined4 param_3
   local_8 = param_4;
   local_18 = param_2;
   uStack_14 = (**(code **)(*(int *)*param_2 + 0x10))();
-  FUN_00af7670(in_ECX + 0x10,&local_1c);
+  Havok::hk_00af7670(in_ECX + 0x10,&local_1c);
   return;
 }
 
@@ -11199,7 +11199,7 @@ void hkSymmetricAgentFlipCollector::ctor_dtor
   local_8 = 0x7f7fffee;
   local_4 = param_4;
   local_c = vftable;
-  FUN_00a89910(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a89910(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -11218,7 +11218,7 @@ void hkSymmetricAgentFlipBodyCollector::ctor_dtor
   local_4 = param_4;
   local_8 = 0;
   local_c = vftable;
-  FUN_00a89d60(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a89d60(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -11236,7 +11236,7 @@ void hkListAgent::vf03(undefined4 param_1,undefined4 param_2,undefined4 param_3,
   local_8 = 0x7f7fffee;
   local_4 = param_4;
   local_c = hkSymmetricAgentFlipCollector::vftable;
-  FUN_00a89910(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a89910(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -11266,7 +11266,7 @@ void hkListAgent::vf02(undefined4 param_1,undefined4 param_2,undefined4 param_3,
   local_4 = param_4;
   local_8 = 0;
   local_c = hkSymmetricAgentFlipBodyCollector::vftable;
-  FUN_00a89d60(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a89d60(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -11357,9 +11357,9 @@ void FUN_00a878a0(void)
   undefined1 local_3;
   
   local_14 = &LAB_00a87830;
-  local_10 = FUN_00a89d60;
-  local_c = FUN_00a89910;
-  local_8 = FUN_00a89b30;
+  local_10 = Havok::hk_00a89d60;
+  local_c = Havok::hk_00a89910;
+  local_8 = Havok::hk_00a89b30;
   local_4 = 1;
   local_3 = 1;
   FUN_00a90fe0(&local_14,10,0xffffffff);
@@ -11456,7 +11456,7 @@ void hkSymmetricAgentLinearCast<hkListAgent>::vf07
   local_8 = param_4;
   local_18 = param_1;
   uStack_14 = (**(code **)(*(int *)*param_1 + 0x10))();
-  FUN_00af7670(in_ECX + 0x10,&local_1c);
+  Havok::hk_00af7670(in_ECX + 0x10,&local_1c);
   return;
 }
 
@@ -11481,7 +11481,7 @@ void hkSymmetricAgentLinearCast<hkListAgent>::vf02
   local_18 = hkSymmetricAgentFlipBodyCollector::vftable;
   local_c = hkSymmetricAgentFlipBodyCollector::vftable;
   local_10 = param_4;
-  FUN_00a89d60(param_1,param_2,param_3,&local_c);
+  Havok::hk_00a89d60(param_1,param_2,param_3,&local_c);
   return;
 }
 
@@ -11506,7 +11506,7 @@ void hkSymmetricAgentLinearCast<hkListAgent>::vf03
   local_8 = 0x7f7fffee;
   local_c = hkSymmetricAgentFlipCollector::vftable;
   local_10 = param_4;
-  FUN_00a89910(param_1,param_2,param_3,&local_c);
+  Havok::hk_00a89910(param_1,param_2,param_3,&local_c);
   return;
 }
 
@@ -11954,7 +11954,7 @@ undefined4 * hkTransformAgent::ctor_dtor(int *param_1,int *param_2,int *param_3,
   *puVar3 = vftable;
   iVar5 = *param_1;
   iVar1 = *(int *)(iVar5 + 0x14);
-  FUN_00a88c20(param_1[2]);
+  Havok::hk_00a88c20(param_1[2]);
   FUN_00b3cf00(param_1[2],iVar5 + 0x30);
   local_d4 = param_1;
   local_d8 = local_d0;
@@ -12093,9 +12093,10 @@ void hkTransformAgent::vf04
 
 
 
-// 00a886e0  FUN_00a886e0
+// 00a886e0  Havok::hk_00a886e0
 
-void FUN_00a886e0(int *param_1,int *param_2,int *param_3,undefined4 param_4,undefined4 param_5)
+void Havok::hk_00a886e0(int *param_1,int *param_2,int *param_3,undefined4 param_4,undefined4 param_5
+                       )
 
 {
   int iVar1;
@@ -12144,9 +12145,9 @@ void hkTransformAgent::vf03(int *param_1,undefined4 param_2,undefined4 param_3,u
 
 
 
-// 00a887d0  FUN_00a887d0
+// 00a887d0  Havok::hk_00a887d0
 
-void FUN_00a887d0(int *param_1,int *param_2,int *param_3,undefined4 param_4)
+void Havok::hk_00a887d0(int *param_1,int *param_2,int *param_3,undefined4 param_4)
 
 {
   int iVar1;
@@ -12195,9 +12196,9 @@ void hkTransformAgent::vf02(int *param_1,undefined4 param_2,undefined4 param_3,u
 
 
 
-// 00a888c0  FUN_00a888c0
+// 00a888c0  Havok::hk_00a888c0
 
-void FUN_00a888c0(int *param_1,int *param_2,int *param_3,undefined4 param_4)
+void Havok::hk_00a888c0(int *param_1,int *param_2,int *param_3,undefined4 param_4)
 
 {
   int iVar1;
@@ -12270,7 +12271,7 @@ undefined4 * hkTransformAgent::ctor_dtor(int *param_1,int *param_2,int *param_3,
   *puVar3 = vftable;
   iVar5 = *param_2;
   iVar1 = *(int *)(iVar5 + 0x14);
-  FUN_00a88c20(param_2[2]);
+  Havok::hk_00a88c20(param_2[2]);
   FUN_00b3cf00(param_2[2],iVar5 + 0x30);
   local_d4 = param_2;
   local_d8 = local_d0;
@@ -12312,9 +12313,9 @@ void FUN_00a88aa0(void)
   local_3 = 1;
   FUN_00a90fe0(&local_14,0xffffffff,0x1c);
   local_14 = hkTransformAgent::ctor_dtor;
-  local_10 = FUN_00a888c0;
-  local_c = FUN_00a887d0;
-  local_8 = FUN_00a886e0;
+  local_10 = Havok::hk_00a888c0;
+  local_c = Havok::hk_00a887d0;
+  local_8 = Havok::hk_00a886e0;
   local_4 = 0;
   local_3 = 1;
   FUN_00a90fe0(&local_14,0x1c,0xffffffff);
@@ -12323,9 +12324,9 @@ void FUN_00a88aa0(void)
 
 
 
-// 00a88c20  FUN_00a88c20
+// 00a88c20  Havok::hk_00a88c20
 
-void FUN_00a88c20(undefined4 *param_1)
+void Havok::hk_00a88c20(undefined4 *param_1)
 
 {
   undefined4 uVar1;
@@ -12425,7 +12426,7 @@ void hkTransformAgent::ctor_dtor(int *param_1,int *param_2,int *param_3,undefine
   *in_ECX = vftable;
   iVar4 = *param_1;
   iVar1 = *(int *)(iVar4 + 0x14);
-  FUN_00a88c20(param_1[2]);
+  Havok::hk_00a88c20(param_1[2]);
   FUN_00b3cf00(param_1[2],iVar4 + 0x30);
   local_d4 = param_1;
   local_d8 = local_d0;
@@ -12476,7 +12477,7 @@ void hkSymmetricAgentFlipBodyCollector::ctor_dtor
   local_4 = param_4;
   local_8 = 0;
   local_c = vftable;
-  FUN_00a888c0(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a888c0(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -12495,7 +12496,7 @@ void hkSymmetricAgentFlipCollector::ctor_dtor
   local_8 = 0x7f7fffee;
   local_4 = param_4;
   local_c = vftable;
-  FUN_00a887d0(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a887d0(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -12552,7 +12553,7 @@ void hkSymmetricAgentFlipCastCollector::ctor_dtor
   local_b0 = vftable;
   local_30 = -fVar1;
   if (param_5 == 0) {
-    FUN_00a886e0(param_2,param_1,local_50,&local_b0,0);
+    Havok::hk_00a886e0(param_2,param_1,local_50,&local_b0,0);
     return;
   }
   local_80 = vftable;
@@ -12562,7 +12563,7 @@ void hkSymmetricAgentFlipCastCollector::ctor_dtor
   local_68 = param_3[10];
   local_64 = param_3[0xb];
   local_60 = param_5;
-  FUN_00a886e0(param_2,param_1,local_50,&local_b0,&local_80);
+  Havok::hk_00a886e0(param_2,param_1,local_50,&local_b0,&local_80);
   return;
 }
 
@@ -12589,7 +12590,7 @@ void hkTransformAgent::ctor_dtor(int *param_1,int *param_2,int *param_3,undefine
   *in_ECX = vftable;
   iVar4 = *param_2;
   iVar1 = *(int *)(iVar4 + 0x14);
-  FUN_00a88c20(param_2[2]);
+  Havok::hk_00a88c20(param_2[2]);
   FUN_00b3cf00(param_2[2],iVar4 + 0x30);
   local_d4 = param_2;
   local_d8 = local_d0;
@@ -12762,7 +12763,7 @@ void hkTransformAgent::ctor_dtor(int *param_1,int *param_2,int *param_3,undefine
   *in_ECX = vftable;
   iVar4 = *param_2;
   iVar1 = *(int *)(iVar4 + 0x14);
-  FUN_00a88c20(param_2[2]);
+  Havok::hk_00a88c20(param_2[2]);
   FUN_00b3cf00(param_2[2],iVar4 + 0x30);
   local_d4 = param_2;
   local_d8 = local_d0;
@@ -13024,9 +13025,9 @@ void hkShapeCollectionAgent::vf03
 
 
 
-// 00a89910  FUN_00a89910
+// 00a89910  Havok::hk_00a89910
 
-void FUN_00a89910(undefined4 *param_1,int *param_2,int *param_3,undefined4 param_4)
+void Havok::hk_00a89910(undefined4 *param_1,int *param_2,int *param_3,undefined4 param_4)
 
 {
   undefined4 *puVar1;
@@ -13128,10 +13129,10 @@ void hkSymmetricAgentLinearCast<hkShapeCollectionAgent>::vf04
 
 
 
-// 00a89b30  FUN_00a89b30
+// 00a89b30  Havok::hk_00a89b30
 
-void FUN_00a89b30(undefined4 *param_1,int *param_2,int *param_3,undefined4 param_4,
-                 undefined4 param_5)
+void Havok::hk_00a89b30(undefined4 *param_1,int *param_2,int *param_3,undefined4 param_4,
+                       undefined4 param_5)
 
 {
   undefined4 *puVar1;
@@ -13233,9 +13234,9 @@ void hkShapeCollectionAgent::vf02
 
 
 
-// 00a89d60  FUN_00a89d60
+// 00a89d60  Havok::hk_00a89d60
 
-void FUN_00a89d60(undefined4 *param_1,int *param_2,int *param_3,int param_4)
+void Havok::hk_00a89d60(undefined4 *param_1,int *param_2,int *param_3,int param_4)
 
 {
   undefined4 *puVar1;
@@ -13484,9 +13485,9 @@ void FUN_00a8a290(void)
   local_3 = 1;
   FUN_00a90fe0(&local_14,0xffffffff,2);
   local_14 = &LAB_00a8a200;
-  local_10 = FUN_00a89d60;
-  local_c = FUN_00a89910;
-  local_8 = FUN_00a89b30;
+  local_10 = Havok::hk_00a89d60;
+  local_c = Havok::hk_00a89910;
+  local_8 = Havok::hk_00a89b30;
   local_4 = 0;
   local_3 = 1;
   FUN_00a90fe0(&local_14,2,0xffffffff);
@@ -13549,7 +13550,7 @@ void hkSymmetricAgentFlipBodyCollector::ctor_dtor
   local_4 = param_4;
   local_8 = 0;
   local_c = vftable;
-  FUN_00a8d770(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a8d770(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -13568,7 +13569,7 @@ void hkSymmetricAgentFlipCollector::ctor_dtor
   local_8 = 0x7f7fffee;
   local_4 = param_4;
   local_c = vftable;
-  FUN_00a8d560(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a8d560(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -13625,7 +13626,7 @@ void hkSymmetricAgentFlipCastCollector::ctor_dtor
   local_b0 = vftable;
   local_30 = -fVar1;
   if (param_5 == 0) {
-    FUN_00a8a840(param_2,param_1,local_50,&local_b0,0);
+    Havok::hk_00a8a840(param_2,param_1,local_50,&local_b0,0);
     return;
   }
   local_80 = vftable;
@@ -13635,7 +13636,7 @@ void hkSymmetricAgentFlipCastCollector::ctor_dtor
   local_68 = param_3[10];
   local_64 = param_3[0xb];
   local_60 = param_5;
-  FUN_00a8a840(param_2,param_1,local_50,&local_b0,&local_80);
+  Havok::hk_00a8a840(param_2,param_1,local_50,&local_b0,&local_80);
   return;
 }
 
@@ -13661,16 +13662,16 @@ void FUN_00a8a5e0(void)
   local_3 = 1;
   FUN_00a90fe0(&local_14,0x1b,1);
   local_14 = &LAB_00a722d0;
-  local_10 = FUN_00a8d770;
-  local_c = FUN_00a8d560;
-  local_8 = FUN_00a8a840;
+  local_10 = Havok::hk_00a8d770;
+  local_c = Havok::hk_00a8d560;
+  local_8 = Havok::hk_00a8a840;
   local_4 = 0;
   local_3 = 1;
   FUN_00a90fe0(&local_14,1,0x1b);
   local_14 = &LAB_00a8aa30;
-  local_10 = FUN_00a8d770;
-  local_c = FUN_00a8d560;
-  local_8 = FUN_00a8a840;
+  local_10 = Havok::hk_00a8d770;
+  local_c = Havok::hk_00a8d560;
+  local_8 = Havok::hk_00a8a840;
   local_4 = 0;
   local_3 = 1;
   FUN_00a90fe0(&local_14,0x1b,0x1b);
@@ -13723,9 +13724,10 @@ void hkBvTreeAgent::vf00(byte param_1)
 
 
 
-// 00a8a840  FUN_00a8a840
+// 00a8a840  Havok::hk_00a8a840
 
-void FUN_00a8a840(undefined4 *param_1,int param_2,int param_3,undefined4 param_4,undefined4 param_5)
+void Havok::hk_00a8a840(undefined4 *param_1,int param_2,int param_3,undefined4 param_4,
+                       undefined4 param_5)
 
 {
   undefined4 *puVar1;
@@ -13746,7 +13748,7 @@ void FUN_00a8a840(undefined4 *param_1,int param_2,int param_3,undefined4 param_4
   FUN_00b3d020(*(undefined4 *)(param_2 + 8),param_1[2]);
   (**(code **)(*(int *)*param_1 + 0x18))(local_50,*(undefined4 *)(param_3 + 4),local_a0);
   FUN_00b3c140(*(undefined4 *)(param_2 + 8),param_3 + 0x20);
-  FUN_00b16d30(auStack_f2 + -10,param_4,param_5);
+  hk_00b16d30(auStack_f2 + -10,param_4,param_5);
   pvVar3 = TlsGetValue(DAT_0195b8f8);
   puVar1 = *(undefined4 **)((int)pvVar3 + 4);
   if (puVar1 < *(undefined4 **)((int)pvVar3 + 0xc)) {
@@ -13780,16 +13782,16 @@ void FUN_00a8aac0(void)
   local_3 = 0;
   FUN_00a90fe0(&local_14,0x1b,0xffffffff);
   local_14 = &LAB_00a8b4e0;
-  local_10 = FUN_00a8d770;
-  local_c = FUN_00a8d560;
-  local_8 = FUN_00a8a840;
+  local_10 = Havok::hk_00a8d770;
+  local_c = Havok::hk_00a8d560;
+  local_8 = Havok::hk_00a8a840;
   local_4 = 0;
   local_3 = 0;
   FUN_00a90fe0(&local_14,0xffffffff,0x1b);
   local_14 = &LAB_00a8aa30;
-  local_10 = FUN_00a8d770;
-  local_c = FUN_00a8d560;
-  local_8 = FUN_00a8a840;
+  local_10 = Havok::hk_00a8d770;
+  local_c = Havok::hk_00a8d560;
+  local_8 = Havok::hk_00a8a840;
   local_4 = 0;
   local_3 = 1;
   FUN_00a90fe0(&local_14,0x1b,0x1b);
@@ -15433,10 +15435,10 @@ joined_r0x00a8d058:
 
 
 
-// 00a8d380  FUN_00a8d380
+// 00a8d380  Havok::hk_00a8d380
 
-void FUN_00a8d380(int *param_1,undefined4 *param_2,int *param_3,undefined4 param_4,
-                 undefined4 param_5)
+void Havok::hk_00a8d380(int *param_1,undefined4 *param_2,int *param_3,undefined4 param_4,
+                       undefined4 param_5)
 
 {
   undefined4 *puVar1;
@@ -15469,7 +15471,7 @@ void FUN_00a8d380(int *param_1,undefined4 *param_2,int *param_3,undefined4 param
     puVar1[1] = local_45c;
     *(undefined4 **)((int)pvVar4 + 4) = puVar1 + 4;
   }
-  FUN_00a8df20(param_1,param_2,param_3,local_440);
+  hk_00a8df20(param_1,param_2,param_3,local_440);
   piVar5 = (int *)*param_2;
   local_420 = local_414;
   local_41c = 0;
@@ -15518,9 +15520,9 @@ void FUN_00a8d380(int *param_1,undefined4 *param_2,int *param_3,undefined4 param
 
 
 
-// 00a8d560  FUN_00a8d560
+// 00a8d560  Havok::hk_00a8d560
 
-void FUN_00a8d560(undefined4 *param_1,undefined4 *param_2,int *param_3,undefined4 param_4)
+void Havok::hk_00a8d560(undefined4 *param_1,undefined4 *param_2,int *param_3,undefined4 param_4)
 
 {
   undefined4 *puVar1;
@@ -15598,9 +15600,9 @@ void FUN_00a8d560(undefined4 *param_1,undefined4 *param_2,int *param_3,undefined
 
 
 
-// 00a8d770  FUN_00a8d770
+// 00a8d770  Havok::hk_00a8d770
 
-void FUN_00a8d770(undefined4 *param_1,undefined4 *param_2,int *param_3,int param_4)
+void Havok::hk_00a8d770(undefined4 *param_1,undefined4 *param_2,int *param_3,int param_4)
 
 {
   undefined4 *puVar1;
@@ -15685,7 +15687,7 @@ void hkBvTreeAgent::vf04(undefined4 param_1,undefined4 param_2,undefined4 param_
                         ,undefined4 param_5)
 
 {
-  FUN_00a8d380(param_1,param_2,param_3,param_4,param_5);
+  Havok::hk_00a8d380(param_1,param_2,param_3,param_4,param_5);
   return;
 }
 
@@ -15697,7 +15699,7 @@ void hkBvTreeAgent::vf03(undefined4 param_1,undefined4 param_2,undefined4 param_
                         )
 
 {
-  FUN_00a8d560(param_1,param_2,param_3,param_4);
+  Havok::hk_00a8d560(param_1,param_2,param_3,param_4);
   return;
 }
 
@@ -15709,7 +15711,7 @@ void hkBvTreeAgent::vf02(undefined4 param_1,undefined4 param_2,undefined4 param_
                         )
 
 {
-  FUN_00a8d770(param_1,param_2,param_3,param_4);
+  Havok::hk_00a8d770(param_1,param_2,param_3,param_4);
   return;
 }
 
@@ -15735,16 +15737,16 @@ void FUN_00a8db10(void)
   local_3 = 1;
   FUN_00a90fe0(&local_14,0x13,0xffffffff);
   local_14 = &LAB_00a8b4e0;
-  local_10 = FUN_00a8d770;
-  local_c = FUN_00a8d560;
-  local_8 = FUN_00a8d380;
+  local_10 = Havok::hk_00a8d770;
+  local_c = Havok::hk_00a8d560;
+  local_8 = Havok::hk_00a8d380;
   local_4 = 0;
   local_3 = 1;
   FUN_00a90fe0(&local_14,0xffffffff,0x13);
   local_14 = &LAB_00a8d9f0;
-  local_10 = FUN_00a8d770;
-  local_c = FUN_00a8d560;
-  local_8 = FUN_00a8d380;
+  local_10 = Havok::hk_00a8d770;
+  local_c = Havok::hk_00a8d560;
+  local_8 = Havok::hk_00a8d380;
   local_4 = 0;
   local_3 = 1;
   FUN_00a90fe0(&local_14,0x13,0x13);
@@ -15753,9 +15755,9 @@ void FUN_00a8db10(void)
 
 
 
-// 00a8df20  FUN_00a8df20
+// 00a8df20  Havok::hk_00a8df20
 
-void FUN_00a8df20(undefined4 *param_1,int param_2,int param_3,float *param_4)
+void Havok::hk_00a8df20(undefined4 *param_1,int param_2,int param_3,float *param_4)
 
 {
   float fVar1;
@@ -17120,7 +17122,7 @@ void hkSymmetricAgent<hkBvTreeAgent>::vf04
   local_b0 = hkSymmetricAgentFlipCastCollector::vftable;
   local_30 = -fVar1;
   if (param_5 == 0) {
-    FUN_00a8d380(param_2,param_1,local_50,&local_b0,0);
+    Havok::hk_00a8d380(param_2,param_1,local_50,&local_b0,0);
     return;
   }
   local_80 = hkSymmetricAgentFlipCastCollector::vftable;
@@ -17130,7 +17132,7 @@ void hkSymmetricAgent<hkBvTreeAgent>::vf04
   local_68 = param_3[10];
   local_64 = param_3[0xb];
   local_60 = param_5;
-  FUN_00a8d380(param_2,param_1,local_50,&local_b0,&local_80);
+  Havok::hk_00a8d380(param_2,param_1,local_50,&local_b0,&local_80);
   return;
 }
 
@@ -17149,7 +17151,7 @@ void hkSymmetricAgentLinearCast<hkBvTreeAgent>::vf02
   local_4 = param_4;
   local_8 = 0;
   local_c = hkSymmetricAgentFlipBodyCollector::vftable;
-  FUN_00a8d770(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a8d770(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -17168,15 +17170,15 @@ void hkSymmetricAgentLinearCast<hkBvTreeAgent>::vf03
   local_8 = 0x7f7fffee;
   local_4 = param_4;
   local_c = hkSymmetricAgentFlipCollector::vftable;
-  FUN_00a8d560(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a8d560(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a90180  FUN_00a90180
+// 00a90180  Havok::hk_00a90180
 
-void FUN_00a90180(void)
+void Havok::hk_00a90180(void)
 
 {
   int iVar1;
@@ -17224,7 +17226,7 @@ void FUN_00a90180(void)
   *(undefined4 *)(in_ECX + 0x16c0) = 0;
   *(undefined1 **)(in_ECX + 0x16c8) = &LAB_00a90170;
   *(undefined4 *)(in_ECX + 0x16d0) = 0;
-  FUN_00a96790();
+  hk_00a96790();
   *(undefined1 *)(in_ECX + 0x1ce0) = 0;
   if (*(int *)(in_ECX + 0x1cf8) != 0) {
     iVar3 = 0;
@@ -17292,9 +17294,9 @@ void FUN_00a902f0(int param_1,int param_2,int param_3)
 
 
 
-// 00a90380  FUN_00a90380
+// 00a90380  Havok::hk_00a90380
 
-void FUN_00a90380(int param_1,int param_2)
+void Havok::hk_00a90380(int param_1,int param_2)
 
 {
   undefined4 *puVar1;
@@ -17473,9 +17475,9 @@ void FUN_00a90720(int param_1,int param_2,int param_3)
 
 
 
-// 00a90b40  FUN_00a90b40
+// 00a90b40  Havok::hk_00a90b40
 
-void FUN_00a90b40(float *param_1)
+void Havok::hk_00a90b40(float *param_1)
 
 {
   float fVar1;
@@ -17641,9 +17643,9 @@ void FUN_00a90b40(float *param_1)
 
 
 
-// 00a90f50  FUN_00a90f50
+// 00a90f50  Havok::hk_00a90f50
 
-void FUN_00a90f50(void)
+void Havok::hk_00a90f50(void)
 
 {
   int iVar1;
@@ -17873,7 +17875,7 @@ void hkCollisionDispatcher::ctor_dtor(undefined4 param_1,int param_2)
     *piVar2 = 1 << (bVar3 & 0x1f);
     piVar2 = piVar2 + 1;
   } while (iVar4 < 0x20);
-  FUN_00a90180();
+  Havok::hk_00a90180();
   *(undefined1 *)((int)in_ECX + 0x1ce1) = 0;
   return;
 }
@@ -17892,7 +17894,7 @@ void hkBaseObject::ctor_dtor(void)
   int local_4;
   
   *in_ECX = hkCollisionDispatcher::vftable;
-  FUN_00a90f50();
+  Havok::hk_00a90f50();
   piVar2 = in_ECX + 3;
   local_4 = 8;
   do {
@@ -18019,7 +18021,7 @@ void hkMultiSphereAgent::vf05(int *param_1,undefined4 param_2,undefined4 param_3
   float local_74;
   
   iVar4 = *param_1;
-  FUN_00a88c20(param_1[2]);
+  Havok::hk_00a88c20(param_1[2]);
   hkSphereShape::ctor_dtor(0);
   piVar8 = *(int **)(in_ECX + 0xc);
   iVar5 = *(int *)(in_ECX + 0x10);
@@ -18092,7 +18094,7 @@ void hkMultiSphereAgent::vf03(int *param_1,undefined4 param_2,undefined4 param_3
   float local_94;
   
   iVar4 = *param_1;
-  FUN_00a88c20(param_1[2]);
+  Havok::hk_00a88c20(param_1[2]);
   hkSphereShape::ctor_dtor(0);
   piVar8 = *(int **)(in_ECX + 0xc);
   iVar5 = *(int *)(in_ECX + 0x10);
@@ -18119,9 +18121,9 @@ void hkMultiSphereAgent::vf03(int *param_1,undefined4 param_2,undefined4 param_3
 
 
 
-// 00a91a60  FUN_00a91a60
+// 00a91a60  Havok::hk_00a91a60
 
-void FUN_00a91a60(int *param_1,int *param_2,int *param_3,undefined4 param_4)
+void Havok::hk_00a91a60(int *param_1,int *param_2,int *param_3,undefined4 param_4)
 
 {
   float fVar1;
@@ -18154,7 +18156,7 @@ void FUN_00a91a60(int *param_1,int *param_2,int *param_3,undefined4 param_4)
   float local_94;
   
   iVar4 = *param_1;
-  FUN_00a88c20(param_1[2]);
+  hk_00a88c20(param_1[2]);
   hkSphereShape::ctor_dtor(0);
   local_e8 = param_1;
   local_ec = &local_d0;
@@ -18221,7 +18223,7 @@ void hkMultiSphereAgent::vf04
   float local_94;
   
   iVar4 = *param_1;
-  FUN_00a88c20(param_1[2]);
+  Havok::hk_00a88c20(param_1[2]);
   hkSphereShape::ctor_dtor(0);
   iVar5 = *(int *)(in_ECX + 0xc);
   iVar7 = *(int *)(in_ECX + 0x10) + -1;
@@ -18251,9 +18253,10 @@ void hkMultiSphereAgent::vf04
 
 
 
-// 00a91d50  FUN_00a91d50
+// 00a91d50  Havok::hk_00a91d50
 
-void FUN_00a91d50(int *param_1,int *param_2,int *param_3,undefined4 param_4,undefined4 param_5)
+void Havok::hk_00a91d50(int *param_1,int *param_2,int *param_3,undefined4 param_4,undefined4 param_5
+                       )
 
 {
   float fVar1;
@@ -18286,7 +18289,7 @@ void FUN_00a91d50(int *param_1,int *param_2,int *param_3,undefined4 param_4,unde
   float local_94;
   
   iVar4 = *param_1;
-  FUN_00a88c20(param_1[2]);
+  hk_00a88c20(param_1[2]);
   hkSphereShape::ctor_dtor(0);
   local_e8 = param_1;
   local_ec = &local_d0;
@@ -18353,7 +18356,7 @@ void hkMultiSphereAgent::vf02(int *param_1,undefined4 param_2,undefined4 param_3
   float local_94;
   
   iVar4 = *param_1;
-  FUN_00a88c20(param_1[2]);
+  Havok::hk_00a88c20(param_1[2]);
   hkSphereShape::ctor_dtor(0);
   piVar8 = *(int **)(in_ECX + 0xc);
   iVar5 = *(int *)(in_ECX + 0x10);
@@ -18385,9 +18388,9 @@ void hkMultiSphereAgent::vf02(int *param_1,undefined4 param_2,undefined4 param_3
 
 
 
-// 00a92050  FUN_00a92050
+// 00a92050  Havok::hk_00a92050
 
-void FUN_00a92050(int *param_1,int *param_2,int *param_3,int param_4)
+void Havok::hk_00a92050(int *param_1,int *param_2,int *param_3,int param_4)
 
 {
   float fVar1;
@@ -18420,7 +18423,7 @@ void FUN_00a92050(int *param_1,int *param_2,int *param_3,int param_4)
   float local_94;
   
   iVar4 = *param_1;
-  FUN_00a88c20(param_1[2]);
+  hk_00a88c20(param_1[2]);
   hkSphereShape::ctor_dtor(0);
   local_e8 = param_1;
   local_ec = &local_d0;
@@ -18518,7 +18521,7 @@ hkMultiSphereAgent::ctor_dtor(int *param_1,int *param_2,int *param_3,undefined4 
     FUN_00a4dbe0(piVar1,iVar8,8);
   }
   hkSphereShape::ctor_dtor(0);
-  FUN_00a88c20(param_1[2]);
+  Havok::hk_00a88c20(param_1[2]);
   local_e8 = param_1;
   local_ec = &local_d0;
   pfVar9 = (float *)(iVar10 + 0x20);
@@ -18588,9 +18591,9 @@ void FUN_00a924e0(void)
   local_3 = 1;
   FUN_00a90fe0(&local_14,0xffffffff,0x10);
   local_14 = &LAB_00a92450;
-  local_10 = FUN_00a92050;
-  local_c = FUN_00a91a60;
-  local_8 = FUN_00a91d50;
+  local_10 = Havok::hk_00a92050;
+  local_c = Havok::hk_00a91a60;
+  local_8 = Havok::hk_00a91d50;
   local_4 = 0;
   local_3 = 1;
   FUN_00a90fe0(&local_14,0x10,0xffffffff);
@@ -18612,7 +18615,7 @@ void hkSymmetricAgentFlipBodyCollector::ctor_dtor
   local_4 = param_4;
   local_8 = 0;
   local_c = vftable;
-  FUN_00a92050(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a92050(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -18631,7 +18634,7 @@ void hkSymmetricAgentFlipCollector::ctor_dtor
   local_8 = 0x7f7fffee;
   local_4 = param_4;
   local_c = vftable;
-  FUN_00a91a60(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a91a60(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -18688,7 +18691,7 @@ void hkSymmetricAgentFlipCastCollector::ctor_dtor
   local_b0 = vftable;
   local_30 = -fVar1;
   if (param_5 == 0) {
-    FUN_00a91d50(param_2,param_1,local_50,&local_b0,0);
+    Havok::hk_00a91d50(param_2,param_1,local_50,&local_b0,0);
     return;
   }
   local_80 = vftable;
@@ -18698,7 +18701,7 @@ void hkSymmetricAgentFlipCastCollector::ctor_dtor
   local_68 = param_3[10];
   local_64 = param_3[0xb];
   local_60 = param_5;
-  FUN_00a91d50(param_2,param_1,local_50,&local_b0,&local_80);
+  Havok::hk_00a91d50(param_2,param_1,local_50,&local_b0,&local_80);
   return;
 }
 
@@ -19600,9 +19603,9 @@ void hkBvAgent::vf02(int *param_1,undefined4 param_2,undefined4 param_3,undefine
 
 
 
-// 00a93850  FUN_00a93850
+// 00a93850  Havok::hk_00a93850
 
-void FUN_00a93850(int *param_1,int *param_2,int *param_3,undefined4 param_4)
+void Havok::hk_00a93850(int *param_1,int *param_2,int *param_3,undefined4 param_4)
 
 {
   undefined4 *puVar1;
@@ -19661,7 +19664,7 @@ void FUN_00a93970(void)
   local_3 = 1;
   FUN_00a90fe0(&local_14,0xffffffff,0x19);
   local_14 = &LAB_00a92fc0;
-  local_10 = FUN_00a93850;
+  local_10 = Havok::hk_00a93850;
   local_c = hkFlagCdBodyPairCollector::ctor_dtor;
   local_8 = hkSimpleClosestContactCollector::ctor_dtor;
   local_4 = 0;
@@ -19702,7 +19705,7 @@ void hkSymmetricAgentFlipBodyCollector::ctor_dtor
   local_4 = param_4;
   local_8 = 0;
   local_c = vftable;
-  FUN_00a93850(param_2,param_1,param_3,&local_c);
+  Havok::hk_00a93850(param_2,param_1,param_3,&local_c);
   return;
 }
 
@@ -20175,7 +20178,7 @@ void hkSymmetricAgentFlipCollector::vf01(int param_1)
   
   local_1c = *(undefined4 *)(param_1 + 0x20);
   local_20 = *(undefined4 *)(param_1 + 0x24);
-  FUN_00a74ae0(param_1);
+  Havok::hk_00a74ae0(param_1);
   (**(code **)(**(int **)(in_ECX + 8) + 4))(local_40);
   *(undefined4 *)(in_ECX + 4) = *(undefined4 *)(*(int *)(in_ECX + 8) + 4);
   return;
@@ -20328,7 +20331,7 @@ void hkIterativeLinearCastAgent::vf04
         uStack_118 = 0;
         fStack_f4 = 3.40282e+38;
         uStack_11c = 0x7f7fffee;
-        FUN_00a88c20(param_1[2]);
+        Havok::hk_00a88c20(param_1[2]);
         uStack_f0 = *param_1;
         puStack_e8 = auStack_e0;
         puStack_e4 = param_1;
@@ -20363,7 +20366,7 @@ void hkIterativeLinearCastAgent::vf04
             uStack_19c = uStack_10c;
             uStack_198 = uStack_108;
             uStack_194 = uStack_104;
-            FUN_00a76eb0(&fStack_100,fVar2);
+            Havok::hk_00a76eb0(&fStack_100,fVar2);
           } while ((*(float *)param_3[0xe] < fVar3) && (iVar4 = iVar4 + -1, -1 < iVar4));
         }
         (**(code **)(*param_4 + 4))(&ppuStack_1a0);
@@ -20484,7 +20487,7 @@ void hkSimpleClosestContactCollector::ctor_dtor
         cStack_138 = '\0';
         fStack_114 = 3.40282e+38;
         uStack_13c = 0x7f7fffee;
-        FUN_00a88c20(param_1[2]);
+        Havok::hk_00a88c20(param_1[2]);
         iStack_e0 = *param_1;
         puStack_d8 = auStack_d0;
         iStack_dc = param_1[1];
@@ -20523,7 +20526,7 @@ void hkSimpleClosestContactCollector::ctor_dtor
           uStack_18c = uStack_12c;
           uStack_188 = uStack_128;
           uStack_184 = uStack_124;
-          FUN_00a76eb0(&fStack_120,fVar5);
+          Havok::hk_00a76eb0(&fStack_120,fVar5);
         } while (*(float *)param_3[0xe] < fVar4);
         (**(code **)(*param_4 + 4))(&uStack_190);
         return;
@@ -20786,8 +20789,8 @@ void FUN_00a94f30(void)
   local_4 = 0;
   local_3 = 0;
   local_14 = hkGskfAgent::ctor_dtor;
-  local_10 = FUN_00a956c0;
-  local_c = FUN_00a95860;
+  local_10 = Havok::hk_00a956c0;
+  local_c = Havok::hk_00a95860;
   local_8 = hkSimpleClosestContactCollector::ctor_dtor;
   FUN_00a90fe0(&local_14,1,1);
   return;
@@ -20795,9 +20798,9 @@ void FUN_00a94f30(void)
 
 
 
-// 00a94f80  FUN_00a94f80
+// 00a94f80  Havok::hk_00a94f80
 
-void FUN_00a94f80(int param_1,int param_2,undefined4 param_3,undefined4 param_4)
+void Havok::hk_00a94f80(int param_1,int param_2,undefined4 param_3,undefined4 param_4)
 
 {
   int in_ECX;
@@ -20874,7 +20877,7 @@ void hkGskfAgent::vf05(int param_1,int param_2,int param_3,undefined4 param_4)
     *(undefined4 **)((int)pvVar6 + 4) = puVar1 + 3;
   }
   *(undefined4 *)(in_ECX + 0x18) = *(undefined4 *)(param_3 + 0x24);
-  FUN_00a94f80(param_1,param_2,param_3,param_4);
+  Havok::hk_00a94f80(param_1,param_2,param_3,param_4);
   pcVar8 = TlsGetValue_exref;
 LAB_00a951c4:
   iVar7 = (*pcVar8)(DAT_0195b8f8);
@@ -20996,10 +20999,10 @@ void hkGskBaseAgent::ctor_dtor(undefined4 *param_1,int *param_2,undefined4 param
   iVar2 = *param_2;
   FUN_00b3d020(param_1[2],param_2[2]);
   if (*(int *)(iVar2 + 0xc) == 5) {
-    FUN_00b15670(uVar1,iVar2,local_50);
+    Havok::hk_00b15670(uVar1,iVar2,local_50);
   }
   else {
-    FUN_00b15450(uVar1,iVar2,local_50);
+    Havok::hk_00b15450(uVar1,iVar2,local_50);
   }
   in_ECX[0xb] = 0;
   in_ECX[10] = 0;
@@ -21027,9 +21030,10 @@ void hkGskBaseAgent::ctor_dtor(undefined4 *param_1,int *param_2,undefined4 param
 
 
 
-// 00a953e0  FUN_00a953e0
+// 00a953e0  Havok::hk_00a953e0
 
-void FUN_00a953e0(int *param_1,int *param_2,undefined4 param_3,undefined4 param_4,float *param_5)
+void Havok::hk_00a953e0(int *param_1,int *param_2,undefined4 param_3,undefined4 param_4,
+                       float *param_5)
 
 {
   int iVar1;
@@ -21146,9 +21150,9 @@ void hkPredGskfAgent::vf02(int *param_1,int param_2,undefined4 param_3,int *para
 
 
 
-// 00a956c0  FUN_00a956c0
+// 00a956c0  Havok::hk_00a956c0
 
-void FUN_00a956c0(int *param_1,int *param_2,undefined4 param_3,int *param_4)
+void Havok::hk_00a956c0(int *param_1,int *param_2,undefined4 param_3,int *param_4)
 
 {
   undefined4 *puVar1;
@@ -21187,10 +21191,10 @@ void FUN_00a956c0(int *param_1,int *param_2,undefined4 param_3,int *param_4)
   piVar3 = (int *)*param_1;
   FUN_00b3d020(param_1[2],param_2[2]);
   if (piVar2[3] == 5) {
-    FUN_00b15670(piVar3,piVar2,local_1d0);
+    hk_00b15670(piVar3,piVar2,local_1d0);
   }
   else {
-    FUN_00b15450(piVar3,piVar2,local_1d0);
+    hk_00b15450(piVar3,piVar2,local_1d0);
   }
   local_18c = (uint)local_1e7;
   local_188 = (uint)local_1e6;
@@ -21223,9 +21227,9 @@ void FUN_00a956c0(int *param_1,int *param_2,undefined4 param_3,int *param_4)
 
 
 
-// 00a95860  FUN_00a95860
+// 00a95860  Havok::hk_00a95860
 
-void FUN_00a95860(int *param_1,int *param_2,int param_3,int *param_4)
+void Havok::hk_00a95860(int *param_1,int *param_2,int param_3,int *param_4)
 
 {
   undefined4 *puVar1;
@@ -21306,10 +21310,10 @@ void FUN_00a95860(int *param_1,int *param_2,int param_3,int *param_4)
   iVar2 = *param_2;
   FUN_00b3d020(param_1[2],param_2[2]);
   if (*(int *)(iVar2 + 0xc) == 5) {
-    FUN_00b15670(iVar9,iVar2,local_200);
+    hk_00b15670(iVar9,iVar2,local_200);
   }
   else {
-    FUN_00b15450(iVar9,iVar2,local_200);
+    hk_00b15450(iVar9,iVar2,local_200);
   }
   local_18c = (uint)local_273;
   local_190 = (uint)local_274;
@@ -21324,7 +21328,7 @@ void FUN_00a95860(int *param_1,int *param_2,int param_3,int *param_4)
   iVar9 = FUN_00b09ac0(piVar3,piVar4,&fStack_218,auStack_282 + -6);
   if (iVar9 == 0) {
     FUN_00b07ad0(auStack_282 + -6,&fStack_268);
-    FUN_00b3c0c0(param_1[2],&fStack_268);
+    hk_00b3c1c0_dup(param_1[2],&fStack_268);
     fStack_248 = (fStack_248 - (float)piVar3[4]) - (float)piVar4[4];
     if (fStack_248 < *(float *)(param_3 + 4)) {
       fVar7 = -(float)piVar3[4];
@@ -21668,7 +21672,7 @@ void FUN_00a962e0(undefined1 *param_1,int *param_2,undefined4 *param_3,float *pa
   iVar9 = FUN_00b09ac0(piVar4,unaff_EDI,param_4,auStack_1c2 + -6);
   if (iVar9 == 0) {
     FUN_00b07ad0(auStack_1c2 + -6,param_7);
-    FUN_00b3c0c0(param_2[2],param_7);
+    Havok::hk_00b3c1c0_dup(param_2[2],param_7);
     fVar1 = (param_7[8] - (float)piVar4[4]) - *(float *)(unaff_EDI + 0x10);
     param_7[8] = fVar1;
     if (fVar1 < *(float *)(param_5 + 4)) {
@@ -21788,9 +21792,9 @@ void hkNullAgent::vf00(byte param_1)
 
 
 
-// 00a96790  FUN_00a96790
+// 00a96790  Havok::hk_00a96790
 
-void FUN_00a96790(void)
+void Havok::hk_00a96790(void)
 
 {
   undefined1 *local_40;

@@ -615,9 +615,9 @@ void FUN_004838b0(int param_1)
 
 
 
-// 00483970  FUN_00483970
+// 00483970  Havok::hk_00483970
 
-undefined4 FUN_00483970(undefined4 *param_1)
+undefined4 Havok::hk_00483970(undefined4 *param_1)
 
 {
   byte bVar1;

@@ -1341,7 +1341,7 @@ void std::bad_alloc::ctor_dtor
   _DAT_0193de80 = param_6;
   _DAT_0193de7c = param_7;
   _DAT_0193de78 = param_8;
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   uStack_4 = 0;
   iVar2 = (**(code **)(*DAT_0153caa8 + 0xc))(0x10,0x17);
   local_c._0_1_ = 1;
@@ -1433,7 +1433,7 @@ void Netlib::TransactionClass<PCNetwork::GameUserTransaction>::ctor_dtor(void)
   puStack_8 = &LAB_00e46f78;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_e + -10));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_e + -10));
   puVar2 = DAT_019419d8;
   uStack_4 = 0;
   if (DAT_019419d8 != (undefined4 *)0x0) {
@@ -4077,7 +4077,7 @@ void PCNetwork::GameConnection::vf10(void)
   if (cVar1 != '\0') {
     FUN_00633ff0(*(undefined1 *)(in_ECX + 0x1140));
   }
-  FUN_0072c960();
+  AK::SoundEngine::CancelBankCallbackCookie_dup();
   return;
 }
 
@@ -8283,16 +8283,16 @@ void PCNetwork::GameJoinReserveMessage::vf02(void)
 
 
 
-// 006868f0  FUN_006868f0
+// 006868f0  PCNetwork::PartyDestinationRequestMessage::vf02_dup
 
-void FUN_006868f0(void)
+void PCNetwork::PartyDestinationRequestMessage::vf02_dup(void)
 
 {
   int in_ECX;
   
   __RTDynamicCast(*(undefined4 *)(*(int *)(*(int *)(in_ECX + 8) + 0x8080) + 0x44),0,
                   &Netlib::DyconetConnection::RTTI_Type_Descriptor,
-                  &PCNetwork::GameConnection::RTTI_Type_Descriptor,0);
+                  &GameConnection::RTTI_Type_Descriptor,0);
   FUN_00685d80(in_ECX);
   return;
 }
@@ -12571,16 +12571,16 @@ void Catch_All_0068b8e2(void)
 
 
 
-// 0068b9c0  FUN_0068b9c0
+// 0068b9c0  PCNetwork::PartyDestinationRequestMessage::vf02_dup
 
-void FUN_0068b9c0(void)
+void PCNetwork::PartyDestinationRequestMessage::vf02_dup(void)
 
 {
   int in_ECX;
   
   __RTDynamicCast(*(undefined4 *)(*(int *)(*(int *)(in_ECX + 8) + 0x8080) + 0x44),0,
                   &Netlib::DyconetConnection::RTTI_Type_Descriptor,
-                  &PCNetwork::GameConnection::RTTI_Type_Descriptor,0);
+                  &GameConnection::RTTI_Type_Descriptor,0);
   FUN_0068b280(in_ECX);
   return;
 }
@@ -13295,16 +13295,16 @@ void Netlib::UserIdentifier::ctor_dtor(int param_1)
 
 
 
-// 0068c830  FUN_0068c830
+// 0068c830  PCNetwork::PartyDestinationRequestMessage::vf02_dup
 
-void FUN_0068c830(void)
+void PCNetwork::PartyDestinationRequestMessage::vf02_dup(void)
 
 {
   int in_ECX;
   
   __RTDynamicCast(*(undefined4 *)(*(int *)(*(int *)(in_ECX + 8) + 0x8080) + 0x44),0,
                   &Netlib::DyconetConnection::RTTI_Type_Descriptor,
-                  &PCNetwork::GameConnection::RTTI_Type_Descriptor,0);
+                  &GameConnection::RTTI_Type_Descriptor,0);
   Netlib::UserIdentifier::ctor_dtor(in_ECX);
   return;
 }
@@ -13506,7 +13506,7 @@ undefined4 FUN_0068cee0(undefined4 param_1)
   puStack_8 = &LAB_00e48348;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_e + -6));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_e + -6));
   uStack_4 = 0;
   uVar1 = FUN_0063d940(param_1);
   uVar1 = __RTDynamicCast(uVar1,0,&Netlib::User::RTTI_Type_Descriptor,
@@ -13548,7 +13548,7 @@ undefined4 PCNetwork::PartyConnection::vf07(void)
   puStack_8 = &LAB_00e48378;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_e + -6));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_e + -6));
   uStack_4 = 0;
   if (DAT_0193e588 == 7) {
     pcVar2 = *(code **)(DAT_0193e520 + 0x1c);
@@ -13580,7 +13580,7 @@ undefined4 FUN_0068cff0(void)
   puStack_8 = &LAB_00e483a8;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_e + -6));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_e + -6));
   if ((*(int *)(in_ECX + 0x68) == 7) &&
      (((*(int *)(in_ECX + 0x10e8) != 0 || (*(int *)(in_ECX + 0x10ec) != -0x80000000)) &&
       (*(int *)(DAT_0153cb1c + 0x14) == 9)))) {
@@ -13926,9 +13926,9 @@ void FUN_0068d9a0(int param_1)
 
 
 
-// 0068da10  FUN_0068da10
+// 0068da10  PCNetwork::PartyMemberJoinAcknowledgeMessage::vf03_dup
 
-void FUN_0068da10(void)
+void PCNetwork::PartyMemberJoinAcknowledgeMessage::vf03_dup(void)
 
 {
   (**(code **)(*DAT_0153caa8 + 0x10))();
@@ -15634,9 +15634,9 @@ void FUN_0068fb20(undefined4 param_1,wchar_t *param_2)
 
 
 
-// 0068fba0  FUN_0068fba0
+// 0068fba0  PCNetwork::AdvertisedGameMessage::vf04_dup
 
-void FUN_0068fba0(int param_1)
+void PCNetwork::AdvertisedGameMessage::vf04_dup(int param_1)
 
 {
   int in_ECX;
@@ -16578,7 +16578,7 @@ undefined4 FUN_00690bd0(ushort *param_1)
   puStack_8 = &LAB_00e48a68;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_12 + -0x12));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_12 + -0x12));
   uStack_4 = 0;
   iVar3 = FUN_0063d950();
   iVar2 = *(int *)(iVar3 + 0x54);

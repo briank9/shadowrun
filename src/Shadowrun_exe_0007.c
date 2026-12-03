@@ -3816,9 +3816,9 @@ void Connect::NodeLiteClassData::ctor_dtor
 
 
 
-// 004a1210  FUN_004a1210
+// 004a1210  sr::ObjectApplyCallback::vf00_dup
 
-void FUN_004a1210(void)
+void sr::ObjectApplyCallback::vf00_dup(void)
 
 {
   FUN_00488ca0();
@@ -6998,7 +6998,8 @@ undefined4 Anim::AnimTransition::vf15(void)
   piVar1 = *(int **)(in_ECX + 0x40);
   piVar2 = *(int **)(in_ECX + 0x44);
   piVar3 = *(int **)(in_ECX + 0x38);
-  if ((piVar3 != (int *)0x0) && (cVar4 = FUN_004a1210(DAT_012779cc), cVar4 != '\0')) {
+  if ((piVar3 != (int *)0x0) &&
+     (cVar4 = sr::ObjectApplyCallback::vf00_dup(DAT_012779cc), cVar4 != '\0')) {
     uVar5 = (**(code **)(*piVar3 + 0x88))();
     return uVar5;
   }
@@ -7039,7 +7040,8 @@ undefined4 Anim::AnimTransition::vf16(void)
   piVar1 = *(int **)(in_ECX + 0x40);
   piVar2 = *(int **)(in_ECX + 0x44);
   piVar3 = *(int **)(in_ECX + 0x38);
-  if ((piVar3 != (int *)0x0) && (cVar4 = FUN_004a1210(DAT_012779cc), cVar4 != '\0')) {
+  if ((piVar3 != (int *)0x0) &&
+     (cVar4 = sr::ObjectApplyCallback::vf00_dup(DAT_012779cc), cVar4 != '\0')) {
     uVar5 = (**(code **)(*piVar3 + 0x8c))();
     return uVar5;
   }
@@ -7080,7 +7082,8 @@ undefined4 Anim::AnimTransition::vf17(void)
   piVar1 = *(int **)(in_ECX + 0x40);
   piVar2 = *(int **)(in_ECX + 0x44);
   piVar3 = *(int **)(in_ECX + 0x38);
-  if ((piVar3 != (int *)0x0) && (cVar4 = FUN_004a1210(DAT_012779cc), cVar4 != '\0')) {
+  if ((piVar3 != (int *)0x0) &&
+     (cVar4 = sr::ObjectApplyCallback::vf00_dup(DAT_012779cc), cVar4 != '\0')) {
     uVar5 = (**(code **)(*piVar3 + 0x90))();
     return uVar5;
   }
@@ -7121,7 +7124,8 @@ undefined4 Anim::AnimTransition::vf18(void)
   piVar1 = *(int **)(in_ECX + 0x40);
   piVar2 = *(int **)(in_ECX + 0x44);
   piVar3 = *(int **)(in_ECX + 0x38);
-  if ((piVar3 != (int *)0x0) && (cVar4 = FUN_004a1210(DAT_012779cc), cVar4 != '\0')) {
+  if ((piVar3 != (int *)0x0) &&
+     (cVar4 = sr::ObjectApplyCallback::vf00_dup(DAT_012779cc), cVar4 != '\0')) {
     uVar5 = (**(code **)(*piVar3 + 0x94))();
     return uVar5;
   }
@@ -7659,7 +7663,7 @@ void Anim::AnimTransHolderState::vf1B
   if (*(int **)(in_ECX + 0x24) != (int *)0x0) {
     (**(code **)(**(int **)(in_ECX + 0x24) + 0x74))(param_1,param_2,param_3,param_4,param_5,param_6)
     ;
-    cVar1 = FUN_004a1210(DAT_012779cc);
+    cVar1 = sr::ObjectApplyCallback::vf00_dup(DAT_012779cc);
     if (cVar1 != '\0') {
       return;
     }
@@ -7685,7 +7689,7 @@ void Anim::AnimAimPoseHolderState::vf13(void)
   piVar3 = (int *)FUN_004a1220();
   if (piVar3 != (int *)0x0) {
     (**(code **)(*piVar3 + 0x50))();
-    cVar2 = FUN_004a1210(DAT_012779cc);
+    cVar2 = sr::ObjectApplyCallback::vf00_dup(DAT_012779cc);
     if (cVar2 != '\0') {
       iVar4 = FUN_004a1430();
       if (iVar4 != 0) {
@@ -7852,13 +7856,13 @@ void Anim::AnimTransition::vf0F(void)
       }
       fVar2 = (float10)(**(code **)(*local_28 + 0x48))();
       local_60 = (float)fVar2;
-      cVar1 = FUN_004a1210(DAT_01277a28);
+      cVar1 = sr::ObjectApplyCallback::vf00_dup(DAT_01277a28);
       if (((cVar1 != '\0') && (local_64 = local_28, local_24 != 0)) &&
          (cVar1 = FUN_00488590(local_60,0x38d1b717), cVar1 != '\0')) {
         FUN_004ae120(&local_68,&local_6c);
-        cVar1 = FUN_004a1210(DAT_01277a28);
+        cVar1 = sr::ObjectApplyCallback::vf00_dup(DAT_01277a28);
         if (cVar1 == '\0') {
-          cVar1 = FUN_004a1210(DAT_01277a58);
+          cVar1 = sr::ObjectApplyCallback::vf00_dup(DAT_01277a58);
           if (cVar1 != '\0') {
             FUN_004a3830(local_68,local_6c);
           }
@@ -8261,7 +8265,7 @@ void Anim::AnimTransition::vf20(float param_1)
         if (fVar6 < (float10)0) {
           fVar6 = (float10)(**(code **)(*piVar2 + 0x2c))();
           in_ECX[0x26] = (int)(float)(fVar6 + (float10)fStack_24);
-          cVar5 = FUN_004a1210(DAT_012779d4);
+          cVar5 = sr::ObjectApplyCallback::vf00_dup(DAT_012779d4);
           if ((cVar5 != '\0') && (*(char *)((int)piVar2 + 0x2d) != '\0')) {
             fVar6 = (float10)FUN_004a4910(in_ECX[0x26]);
             in_ECX[0x26] = (int)(float)fVar6;
@@ -8440,7 +8444,7 @@ undefined4 Anim::AnimTransition::vf1C(undefined4 param_1)
   int in_ECX;
   
   if ((((*(char *)(in_ECX + 0x19) == '\0') && (*(int *)(in_ECX + 0x34) == 0)) &&
-      (cVar1 = FUN_004a1210(DAT_012779d8), cVar1 != '\0')) &&
+      (cVar1 = sr::ObjectApplyCallback::vf00_dup(DAT_012779d8), cVar1 != '\0')) &&
      (cVar1 = FUN_004a46c0(), cVar1 == '\0')) {
     return 0;
   }
@@ -8463,7 +8467,7 @@ void FUN_004a6d00(int param_1,undefined4 param_2)
     *(undefined1 *)(in_ECX + 0xa5) = 1;
   }
   else {
-    cVar1 = FUN_004a1210(DAT_012779d4);
+    cVar1 = sr::ObjectApplyCallback::vf00_dup(DAT_012779d4);
     if (cVar1 == '\0') {
       FUN_004a4050(param_1);
     }

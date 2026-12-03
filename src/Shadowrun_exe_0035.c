@@ -5692,14 +5692,14 @@ undefined4 sr::Bot_SmartLink::vf32(void)
     if (*(char *)(iVar5 + 0x44a) == '\0') {
       return 1;
     }
-    FUN_007700a0(0x10);
+    gaia::MoverAI::vf7A_dup(0x10);
     return 1;
   }
   iVar4 = (**(code **)(*piVar6 + 0x254))(1);
   if ((iVar4 == 0) || (*(int *)(piVar6[0x61] + 0xc) < 2)) {
 LAB_00819acd:
     if (*(char *)(iVar5 + 0x44a) != '\0') {
-      FUN_007700a0(0x10);
+      gaia::MoverAI::vf7A_dup(0x10);
     }
   }
   else {
@@ -7881,7 +7881,7 @@ void sr::State_Fire::vf37(void)
     }
     *(undefined2 *)(in_ECX + 0x40) = 0;
     if (*(char *)(*(int *)(iVar1 + 0x1d8) + 0x44a) != '\0') {
-      FUN_007700a0();
+      gaia::MoverAI::vf7A_dup();
     }
   }
   return;
@@ -15674,9 +15674,9 @@ void std::bad_alloc::ctor_dtor(void)
 
 
 
-// 00829840  FUN_00829840
+// 00829840  Havok::hk_00884090_dup
 
-void FUN_00829840(int param_1,undefined4 param_2)
+void Havok::hk_00884090_dup(int param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -16890,9 +16890,9 @@ LAB_0082b03b:
 
 
 
-// 0082b070  FUN_0082b070
+// 0082b070  Havok::hk_00884090_dup
 
-void FUN_0082b070(int param_1,undefined4 param_2)
+void Havok::hk_00884090_dup(int param_1,undefined4 param_2)
 
 {
   int iVar1;

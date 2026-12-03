@@ -567,9 +567,9 @@ void FUN_00b88cea(undefined4 *param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00b88d5c  FUN_00b88d5c
+// 00b88d5c  w_InitializeCriticalSection_dup
 
-void FUN_00b88d5c(void)
+void w_InitializeCriticalSection_dup(void)
 
 {
   undefined4 in_ECX;

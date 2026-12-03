@@ -14324,9 +14324,9 @@ void FUN_008b1360(void)
 
 
 
-// 008b1370  FUN_008b1370
+// 008b1370  Havok::hk_00884090_dup
 
-void FUN_008b1370(int param_1,undefined4 param_2)
+void Havok::hk_00884090_dup(int param_1,undefined4 param_2)
 
 {
   int iVar1;

@@ -3002,7 +3002,7 @@ undefined1 FUN_004d3560(int param_1,int param_2)
   puStack_8 = &LAB_00e330a8;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_e + -0xe));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_e + -0xe));
   uVar4 = 0;
   uStack_4 = 0;
   if (DAT_0193e588 == 7) {
@@ -6494,7 +6494,7 @@ void Netlib::UserIdentifier::ctor_dtor(void)
     goto LAB_004d82c6;
   }
   local_118 = in_ECX;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_11c + -0x10));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_11c + -0x10));
   uStack_110 = 0xf;
   local_4 = 1;
   uVar3 = (**(code **)(**(int **)(in_ECX + 0x2010) + 0x30))
@@ -6647,7 +6647,7 @@ LAB_004d7efe:
       ppuStack_60 = vftable;
       uStack_14 = uStack_fc;
       uStack_18 = uVar3;
-      thunk_FUN_00402f00();
+      DyconetIdentifier::vf00_dup();
       if ((DAT_019401c8 == 7) && (cVar2 = FUN_0063d930(&ppuStack_60), cVar2 != '\0')) {
         uVar6 = FUN_0063d940(&ppuStack_60);
         uVar13 = uStack_114;
@@ -7220,14 +7220,14 @@ void FUN_004d8d80(void)
     return;
   }
   ExceptionList = &local_c;
-  FUN_00631550(uVar2);
+  AK::SoundEngine::RenderAudio_dup(uVar2);
   uStack_4 = 0;
   if (DAT_0193e588 == 7) {
     FUN_004d6780(&DAT_0193e520);
   }
   uStack_4 = 0xffffffff;
   FUN_00631560();
-  FUN_00631550(uVar2);
+  AK::SoundEngine::RenderAudio_dup(uVar2);
   uStack_4 = 1;
   if (DAT_019401c8 == 7) {
     FUN_004d6780(&DAT_01940160);
@@ -7348,7 +7348,7 @@ LAB_004d9061:
       return;
     }
   }
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   uStack_4 = 5;
   if (DAT_0193e588 == 7) {
     if (((char)in_ECX[3] == '\0') || (DAT_019401c8 != 7)) {
@@ -12403,9 +12403,9 @@ LAB_004dffe4:
 
 
 
-// 004e00a0  FUN_004e00a0
+// 004e00a0  Havok::hk_008f4910_dup
 
-void FUN_004e00a0(undefined4 param_1)
+void Havok::hk_008f4910_dup(undefined4 param_1)
 
 {
   int iVar1;
@@ -13481,7 +13481,7 @@ undefined4 Adept::WSoundIO::vf01(int param_1,int param_2,undefined4 param_3,int 
       iVar6 = FUN_004dcd90(uVar5);
     }
     param_1 = iVar6;
-    FUN_004e00a0(&param_1);
+    Havok::hk_008f4910_dup(&param_1);
     param_4[6] = *(int *)(in_ECX + 4);
     param_4[5] = iVar6;
     *param_4 = param_2;
@@ -15470,7 +15470,8 @@ void FUN_004e3940(void)
     local_11c = 0xffffffff;
     local_128 = 1;
     local_124 = 0;
-    uVar1 = FUN_009d9fb0(&local_130,DAT_01106d90 ^ (uint)(local_140 + -0x10));
+    uVar1 = AK::SoundEngine::CancelBankCallbackCookie_dup
+                      (&local_130,DAT_01106d90 ^ (uint)(local_140 + -0x10));
     *(undefined4 *)(in_ECX + 4) = uVar1;
   }
   w__vsnprintf_s(local_118,0x104,"base.pws");

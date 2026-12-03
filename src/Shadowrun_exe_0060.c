@@ -8240,9 +8240,9 @@ void FUN_00ba23a7(int param_1,undefined4 param_2)
 
 
 
-// 00ba23d9  FUN_00ba23d9
+// 00ba23d9  w_InitializeCriticalSection_dup
 
-void FUN_00ba23d9(void)
+void w_InitializeCriticalSection_dup(void)
 
 {
   undefined4 in_ECX;

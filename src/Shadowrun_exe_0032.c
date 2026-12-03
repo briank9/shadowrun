@@ -404,9 +404,9 @@ void std::bad_alloc::ctor_dtor
 
 
 
-// 007a8630  FUN_007a8630
+// 007a8630  Havok::hk_00884090_dup
 
-void FUN_007a8630(int param_1,undefined4 param_2)
+void Havok::hk_00884090_dup(int param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -2103,7 +2103,7 @@ void sr::Biped::vf70(int param_1,int param_2)
     if (0.0 <= fVar1) {
       if (0.0 < fVar1) {
         fVar4 = *(float *)(param_1 + 0x670);
-        cVar3 = FUN_007d3950(param_1);
+        cVar3 = vf7B_dup(param_1);
         if ((cVar3 != '\0') &&
            (cVar3 = (**(code **)(*in_ECX + 0x2c0))(ABS(fVar1) * fVar4,1,1), cVar3 != '\0')) {
           fVar1 = (float)in_ECX[0x228];
@@ -2292,9 +2292,9 @@ uint FUN_007ab5c0(byte param_1)
 
 
 
-// 007ab650  FUN_007ab650
+// 007ab650  Havok::hk_007ab650
 
-void FUN_007ab650(int param_1)
+void Havok::hk_007ab650(int param_1)
 
 {
   int in_ECX;
@@ -2760,9 +2760,9 @@ void FUN_007ac170(int param_1)
 
 
 
-// 007ac360  FUN_007ac360
+// 007ac360  Havok::hk_007ac360
 
-void FUN_007ac360(float *param_1,float param_2,float param_3,float param_4)
+void Havok::hk_007ac360(float *param_1,float param_2,float param_3,float param_4)
 
 {
   float *pfVar1;
@@ -3482,7 +3482,7 @@ hkSimpleClosestContactCollector::ctor_dtor
     puStack_114 = puStack_e8;
     ppuStack_110 = (undefined1 **)local_e4;
     puStack_10c = (undefined4 *)local_e0;
-    cVar1 = FUN_007da630();
+    cVar1 = Havok::hk_007da630();
     if (cVar1 == '\0') {
       cStack_e9 = '\x01';
     }
@@ -3507,7 +3507,7 @@ hkSimpleClosestContactCollector::ctor_dtor
       (**(code **)((int)local_dc + 0x13c))(auStack_64);
       puStack_10c = &local_c4;
       ppuStack_110 = (undefined1 **)0x7ad630;
-      FUN_00b59000();
+      Havok::hk_00b59000();
     }
   }
   *param_3 = *param_3 + 1;
@@ -6683,9 +6683,9 @@ void FUN_007b2e40(float param_1)
 
 
 
-// 007b2e90  FUN_007b2e90
+// 007b2e90  Havok::hk_007b2e90
 
-void FUN_007b2e90(float *param_1,float *param_2)
+void Havok::hk_007b2e90(float *param_1,float *param_2)
 
 {
   float fVar1;
@@ -6782,9 +6782,9 @@ void FUN_007b2e90(float *param_1,float *param_2)
 
 
 
-// 007b31b0  FUN_007b31b0
+// 007b31b0  Havok::hk_007b31b0
 
-void FUN_007b31b0(void)
+void Havok::hk_007b31b0(void)
 
 {
   int iVar1;
@@ -8651,7 +8651,7 @@ void Havok::CharacterPhantomCollector::ctor_dtor(float param_1,float *param_2)
   if (cVar3 != '\0') {
     FUN_00bbb660();
     local_14 = 0;
-    FUN_006253e0(in_ECX[0x23],dVar2,param_1);
+    hk_006253e0(in_ECX[0x23],dVar2,param_1);
     local_14 = 0xffffffff;
     FUN_00bbb6a0();
     iVar4 = FUN_004ce200();
@@ -8680,16 +8680,16 @@ void Havok::CharacterPhantomCollector::ctor_dtor(float param_1,float *param_2)
     FUN_00bbb660();
     local_14 = 1;
     FUN_00b58fc0(local_400);
-    FUN_00b59000(local_3f0);
+    hk_00b59000(local_3f0);
     local_14 = 0xffffffff;
     FUN_00bbb6a0();
     (**(code **)(*in_ECX + 0x90))(&local_440);
     goto LAB_007b67b3;
   }
   (**(code **)(*piVar7 + 0xd4))();
-  FUN_00bc9290(&fStack_504,dVar2);
-  FUN_00bc9770(afStack_4f4,dVar2);
-  FUN_00bc9770(&uStack_4f8,dVar2);
+  hk_00bc9290(&fStack_504,dVar2);
+  hk_00bc9770(afStack_4f4,dVar2);
+  hk_00bc9770(&uStack_4f8,dVar2);
   uVar5 = FUN_006fd750();
   uStack_4c8 = uStack_4f8;
   fStack_4c4 = afStack_4f4[0];
@@ -8820,7 +8820,7 @@ void Havok::CharacterPhantomCollector::ctor_dtor(float param_1,float *param_2)
   uStack_51c = puVar6[2];
   uStack_518 = puVar6[3];
   FUN_00b58fc0(auStack_3d4);
-  FUN_00b59000(auStack_3e4);
+  hk_00b59000(auStack_3e4);
   puStack_18 = (undefined1 *)0xffffffff;
   FUN_00bbb6a0();
   if ((_DAT_01942f90 & 1) == 0) {
@@ -8838,7 +8838,7 @@ void Havok::CharacterPhantomCollector::ctor_dtor(float param_1,float *param_2)
   puStack_18 = (undefined1 *)0x3;
   FUN_00bbb5b0();
   puStack_18._0_1_ = 4;
-  FUN_00b5ba00(local_414,aiStack_394,&ppuStack_364);
+  hk_00b5ba00(local_414,aiStack_394,&ppuStack_364);
   puStack_18._0_1_ = 3;
   w_InterlockedExchangeAdd();
   FUN_00609fb0(piVar7 + 0x40,auStack_384);
@@ -9281,11 +9281,11 @@ void Havok::CharacterPhantomCollector::ctor_dtor(float param_1)
       pppuStack_42c = (undefined ***)&local_400;
       local_3e8 = local_3e8 * local_3c8;
       pppuStack_430 = (undefined ***)0x7b6ebc;
-      FUN_007b2e90();
+      hk_007b2e90();
     }
     else if ((char)in_ECX[0x33c] != '\0') {
       ppuStack_428 = (undefined **)0x7b6ece;
-      FUN_007b31b0();
+      hk_007b31b0();
     }
   }
   else {
@@ -9403,12 +9403,12 @@ void Havok::CharacterPhantomCollector::ctor_dtor(float param_1)
   pppuStack_42c = (undefined ***)local_3c4;
   pppuStack_430 = (undefined ***)uStack_358;
   pfStack_434 = pfStack_3d8;
-  FUN_00629350(uStack_378);
+  hk_00629350(uStack_378);
   pppuStack_42c = (undefined ***)0x7b7294;
   cVar7 = FUN_007ade20();
   pppuStack_42c = (undefined ***)(uint)(cVar7 != '\0');
   pppuStack_430 = (undefined ***)0x7b72a5;
-  FUN_00628360();
+  hk_00628360();
   uStack_304 = (undefined1)in_ECX[0x33c];
   if (((char)in_ECX[0x33f] != '\0') || ((char)in_ECX[0x23a] != '\0')) {
     in_ECX[0x337] = 0;
@@ -9570,7 +9570,7 @@ LAB_007b73f4:
     pppuStack_430 = (undefined ***)&local_3b4;
     pfStack_434 = afStack_1d4;
     puStack_18._0_1_ = 4;
-    FUN_00b5ba00();
+    hk_00b5ba00();
     puStack_18 = (undefined1 *)CONCAT31(puStack_18._1_3_,3);
     pppuStack_42c = (undefined ***)0x7b7f8d;
     w_InterlockedExchangeAdd();
@@ -9650,7 +9650,7 @@ LAB_007b73f4:
     pfStack_434 = DAT_012779f8;
     pppuStack_430 = (undefined ***)DAT_012779fc;
     pppuStack_42c = (undefined ***)DAT_01277a00;
-    FUN_007ac360(&local_404);
+    hk_007ac360(&local_404);
     fVar18 = 1.0 / SQRT((float)local_404 * (float)local_404 + local_400 * local_400 +
                         local_3fc * local_3fc);
     in_ECX[0x37f] = (int)((float)local_404 * fVar18);
@@ -9680,7 +9680,7 @@ LAB_007b73f4:
     pppuStack_430 = (undefined ***)&local_3b4;
     pfStack_434 = afStack_1d4;
     puStack_18._0_1_ = 2;
-    FUN_00b5ba00();
+    hk_00b5ba00();
     puStack_18 = (undefined1 *)CONCAT31(puStack_18._1_3_,1);
     pppuStack_42c = (undefined ***)0x7b7a50;
     w_InterlockedExchangeAdd();
@@ -9780,7 +9780,7 @@ LAB_007b73f4:
   pppuStack_430 = (undefined ***)(afStack_344 + 4);
   *(undefined1 *)((int)in_ECX + 0xcff) = 0;
   pfStack_434 = (float *)0x7b8314;
-  FUN_00b65950();
+  hk_00b65950();
   if ((char)in_ECX[0x33f] == '\0') {
     if (*(char *)(uStack_40c + 0xad) == '\0') {
       in_ECX[0x34c] = (int)((float)in_ECX[0x34c] + param_1);
@@ -10004,9 +10004,9 @@ LAB_007b86ce:
 
 
 
-// 007b8b40  FUN_007b8b40
+// 007b8b40  Havok::hk_008f4910_dup
 
-void FUN_007b8b40(undefined4 param_1)
+void Havok::hk_008f4910_dup(undefined4 param_1)
 
 {
   int iVar1;
@@ -11469,7 +11469,7 @@ void sr::Biped::vfBF(float param_1,int param_2,int param_3,int param_4)
       Netlib::Moniker::ctor_dtor(&ppuStack_54);
       Netlib::Moniker::ctor_dtor(param_2);
       uVar7 = Adept::PlayerIdentifier::ctor_dtor();
-      FUN_007b8b40(uVar7);
+      Havok::hk_008f4910_dup(uVar7);
     }
     else {
       iVar6 = *(int *)(*(int *)(in_ECX + 0xe80) + 4);
@@ -11491,7 +11491,7 @@ void sr::Biped::vfBF(float param_1,int param_2,int param_3,int param_4)
       Netlib::Moniker::ctor_dtor(&ppuStack_54);
       Netlib::Moniker::ctor_dtor(param_2);
       uVar7 = Adept::PlayerIdentifier::ctor_dtor();
-      FUN_007b8b40(uVar7);
+      Havok::hk_008f4910_dup(uVar7);
       piVar9 = local_1cc;
     }
 LAB_007bb536:
@@ -15481,9 +15481,9 @@ void sr::humanPlayer::vf26(float param_1,float param_2,float param_3,float param
 
 
 
-// 007c2d00  FUN_007c2d00
+// 007c2d00  AK::SoundEngine::RenderAudio_dup
 
-void FUN_007c2d00(void)
+void AK::SoundEngine::RenderAudio_dup(void)
 
 {
   FUN_00734be0();
@@ -15740,7 +15740,7 @@ undefined4 FUN_007c3110(void)
   puStack_8 = &LAB_00e57fc8;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_e + -6));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_e + -6));
   uStack_4 = 0;
   if (DAT_0193e588 == 7) {
     iVar2 = FUN_00641a50(in_ECX + 0xb0);
@@ -16324,7 +16324,7 @@ undefined1 FUN_007c40a0(void)
   iVar7 = FUN_007c3110();
   bVar4 = false;
   bVar3 = false;
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   uStack_4 = 0;
   if ((DAT_0193e588 == 7) &&
      ((cVar5 = FUN_00682cf0(), cVar5 != '\0' || (cVar5 = FUN_00682d10(), cVar5 != '\0')))) {
@@ -16382,7 +16382,7 @@ undefined1 FUN_007c41a0(void)
   iVar6 = FUN_007c3110();
   bVar4 = false;
   bVar3 = false;
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   uStack_4 = 0;
   if (DAT_019401c8 == 7) {
     iVar7 = FUN_00641a80();
@@ -17041,7 +17041,7 @@ void sr::humanPlayer::vf41(void)
      (cVar2 = (**(code **)(*piVar1 + 0x9c))(), cVar2 == '\0')) {
     return;
   }
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   if (((DAT_0193e588 == 7) && ((*(uint *)(DAT_0193f658 + 0xb28) >> 3 & 1) != 0)) &&
      (iVar4 = FUN_0074c0d0(), iVar4 != 0)) {
     FUN_007978a0(piVar1 + 0xee);
@@ -17722,7 +17722,7 @@ void FUN_007c6060(void)
   ExceptionList = &local_c;
   cVar1 = (**(code **)(*in_ECX + 0x4c))(DAT_01106d90 ^ (uint)(auStack_e + -6));
   if (cVar1 != '\0') {
-    FUN_00631550();
+    AK::SoundEngine::RenderAudio_dup();
     uStack_4 = 0;
     iVar2 = FUN_00680ca0(in_ECX + 0x18);
     uVar3 = FUN_007c5c00(iVar2 + 0x58,1);
@@ -17788,11 +17788,11 @@ void sr::humanPlayer::vf0F(int *param_1)
 
 
 
-// 007c6250  FUN_007c6250
+// 007c6250  Havok::hk_007c6250
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_007c6250(void)
+void Havok::hk_007c6250(void)
 
 {
   float fVar1;
@@ -19496,7 +19496,7 @@ void std::bad_alloc::ctor_dtor(int param_1)
     goto LAB_007c9969;
   }
   uStack_6644 = CONCAT31(uStack_6644._1_3_,1);
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   local_10 = 0;
   if ((*(int *)(in_stack_00000068 + 0x48) != DAT_010f67a0) ||
      (*(int *)(in_stack_00000068 + 0x4c) != DAT_010f67a4)) {
@@ -21199,7 +21199,7 @@ void FUN_007cd1d0(undefined *param_1)
       (*(char *)(iVar1 + 0xb) != '\0')) && (*(int *)(iVar1 + 0x6c) <= piVar2[1])) {
     FUN_00472900(piVar2,"loading shell state");
   }
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   piVar2 = DAT_01278c34;
   local_4 = 1;
   FUN_0067c160(180000);
@@ -21349,7 +21349,7 @@ void Netlib::Moniker::ctor_dtor(void)
   TlsGetValue(DAT_01268dec);
   FUN_00487da0();
   FUN_00487da0();
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   piVar8 = DAT_01268d44;
   uStack_4 = 0;
   if (DAT_01268d44 != (int *)0x0) {
@@ -21415,7 +21415,7 @@ void Netlib::Moniker::ctor_dtor(void)
     in_ECX[0x75] = (int)((float)in_ECX[0x75] - fStack_94);
   }
   uStack_70 = uVar4;
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   puStack_8 = (undefined1 *)0x2;
   if ((DAT_0153cb1c != 0) && (*(int *)(DAT_0153cb1c + 0x14) == 9)) {
     uStack_9c = 0;
@@ -21548,7 +21548,7 @@ undefined4 FUN_007cd9f0(undefined *param_1)
       (*(char *)(iVar1 + 0xb) != '\0')) && (*(int *)(iVar1 + 0x6c) <= piVar3[1])) {
     FUN_00472900(piVar3,"unloading loading state");
   }
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   local_4 = 1;
   DAT_010fcebc = 1;
   FUN_006326c0(30000);
@@ -21842,7 +21842,7 @@ void FUN_007ce070(void)
   local_f0 = 0;
   local_c4 = 0;
   local_c8 = 0;
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   uStack_14 = 0;
   if (((DAT_0193e588 == 7) && (cVar6 = FUN_0063d190(), cVar6 != '\0')) &&
      ((char)in_ECX[0x7a] != '\0')) {
@@ -21906,7 +21906,7 @@ void FUN_007ce070(void)
   FUN_00487da0();
   FUN_00487da0();
   piVar8 = DAT_01279074;
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   uStack_14 = 1;
   FUN_00632670();
   bVar14 = DAT_0193e588 == 7;
@@ -21969,7 +21969,7 @@ void FUN_007ce070(void)
       FUN_0072dfe0();
     }
   }
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   piVar12 = DAT_0127905c;
   uStack_14 = 3;
   if (DAT_0193e588 == 7) {
@@ -22027,7 +22027,7 @@ LAB_007ce5bf:
     *(double *)(in_ECX + 0x92) = dVar1;
     *(undefined1 *)(in_ECX + 0x91) = 1;
   }
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   iVar11 = DAT_0193f658;
   uStack_14 = 5;
   if (DAT_0193e588 != 7) goto LAB_007ceb7d;
@@ -22657,7 +22657,7 @@ void Connect::ParamErrorBase::ctor_dtor(int *param_1,int *param_2)
       if (iVar8 != 0) {
         InterlockedIncrement((LONG *)(iVar8 + -4));
       }
-      FUN_00631550();
+      AK::SoundEngine::RenderAudio_dup();
       bVar13 = DAT_0193e588 == 7;
       FUN_00631560();
       if (bVar13) {
@@ -22743,7 +22743,7 @@ void FUN_007cfb10(int param_1)
   uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
   Connect::ParamErrorBase::ctor_dtor(param_1 + 8,param_1 + 0xc);
-  FUN_00631550(uVar2);
+  AK::SoundEngine::RenderAudio_dup(uVar2);
   iVar1 = *(int *)(param_1 + 4);
   uStack_4 = 0;
   if (((iVar1 != 0) && (*(int *)(iVar1 + 0x68) == 7)) && (*(int *)(iVar1 + 0x1138) != 0)) {
@@ -22824,7 +22824,7 @@ void std::bad_alloc::ctor_dtor(void)
       (*(char *)(iVar5 + 0xb) != '\0')) && (*(int *)(iVar5 + 0x6c) <= piVar8[1])) {
     FUN_00472900(piVar8,"loading loading state");
   }
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   local_4 = 1;
   DAT_010fcebc = 0;
   FUN_006326c0(30000);
@@ -23003,7 +23003,7 @@ LAB_007d0135:
       }
       *(undefined4 *)(local_90 + 0x238) = 1;
       FUN_004802d0(FUN_007cfb10,piVar8);
-      FUN_00631550();
+      AK::SoundEngine::RenderAudio_dup();
       local_4._0_1_ = 4;
       if ((DAT_0193e588 == 7) && (cVar3 = FUN_0063d190(), cVar3 != '\0')) {
         uStack_80 = 2;
@@ -23031,7 +23031,7 @@ LAB_007d0135:
         uVar4 = FUN_0073ff70(uStack_88);
         puStack_8c = (uint *)CONCAT31(puStack_8c._1_3_,uVar4);
       }
-      FUN_00631550();
+      AK::SoundEngine::RenderAudio_dup();
       iVar13 = iVar13 + 8;
       local_4 = CONCAT31(local_4._1_3_,3);
       cVar3 = thunk_FUN_0063d930(iVar13);
@@ -23099,7 +23099,7 @@ void FUN_007d02e0(void)
   if (DAT_0127905c != (int *)0x0) {
     (**(code **)(*DAT_0127905c + 0x118))();
   }
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   local_4 = 1;
   FUN_0067c1a0();
   FUN_0067c160(0x1f400);
@@ -23159,7 +23159,7 @@ void FUN_007d0400(void)
   FUN_00787840();
   Netlib::DyconetConnectionIdentifier::ctor_dtor();
   FUN_0074fc00();
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   uStack_4 = 0;
   if (DAT_0193e588 == 7) {
     if ((DAT_0193f658 != 0) && ((*(uint *)(DAT_0193f658 + 0xb28) >> 3 & 1) != 0)) {
@@ -23195,7 +23195,7 @@ void FUN_007d0400(void)
   (**(code **)(*piVar6 + 0x5c))(0xffffffff);
   puStack_8 = (undefined1 *)0xffffffff;
   LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_01277ba4);
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   puStack_8 = (undefined1 *)0x2;
   if (DAT_0193e588 != 0) {
     cVar4 = FUN_0063d190();
@@ -23289,7 +23289,7 @@ undefined4 FUN_007d0780(void)
       (*(char *)(iVar3 + 0xb) != '\0')) && (*(int *)(iVar3 + 0x6c) <= piVar5[1])) {
     FUN_00472900(piVar5,"unloading post game state");
   }
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   local_c = 1;
   if (DAT_0193e588 == 7) {
     FUN_00862770();
@@ -23466,7 +23466,7 @@ void FUN_007d0bc0(void)
   ExceptionList = &local_c;
   FUN_00487da0(DAT_01106d90 ^ (uint)(auStack_1a + -10));
   FUN_00487da0();
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   uStack_4 = 0;
   FUN_00632670();
   uStack_4 = 0xffffffff;

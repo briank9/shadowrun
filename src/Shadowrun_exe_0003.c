@@ -1163,7 +1163,7 @@ void CPublicMatch_Connecting::vf12(void)
   iVar3 = iVar3 + iVar4;
   local_10 = iVar3;
   (**(code **)(*DAT_01277b7c + 0x90))();
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   bVar10 = DAT_0193e588 == 7;
   uStack_4 = 0;
   uVar5 = (**(code **)(DAT_0193e520 + 0x1c))();
@@ -5671,9 +5671,9 @@ undefined4 FUN_0043d820(int *param_1,undefined4 *param_2)
 
 
 
-// 0043d850  FUN_0043d850
+// 0043d850  CXUIMultiColDisplayList::vf06_dup
 
-undefined4 FUN_0043d850(int param_1,undefined4 *param_2)
+undefined4 CXUIMultiColDisplayList::vf06_dup(int param_1,undefined4 *param_2)
 
 {
   int in_ECX;
@@ -5768,7 +5768,7 @@ undefined4 CSRPartyScreen::vf0A(int param_1,undefined4 param_2,int *param_3)
   ExceptionList = &local_c;
   if ((param_1 == *(int *)(in_ECX + 100)) && (*(char *)(in_ECX + 0x7d) == '\0')) {
     FUN_00427cc0(param_1);
-    FUN_00631550(uVar2);
+    AK::SoundEngine::RenderAudio_dup(uVar2);
     uStack_4 = 0;
     cVar1 = FUN_00693710();
     if (cVar1 != '\0') {
@@ -5904,7 +5904,7 @@ void CSRPartyScreen::vf12(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   FUN_0074b160(&DAT_011dcfe8,DAT_01106d90 ^ (uint)(auStack_e + -10));
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   uStack_4 = 0;
   iVar2 = FUN_0043d680(*(undefined4 *)(in_ECX + 100));
   cVar1 = FUN_00693710();
@@ -11287,7 +11287,7 @@ undefined4 CPreLobby::vf02(undefined4 param_1,undefined4 param_2)
       *(undefined4 *)(in_ECX + 0x2c) = 4;
     }
   }
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   uStack_4 = 0;
   cVar5 = FUN_00687180(1);
   if (cVar5 == '\0') {
@@ -11850,7 +11850,7 @@ LAB_00445c02:
       if (param_1 == *(int *)(in_ECX + 0x6c)) {
         if (((DAT_0109ac44 == 2) && (*(int *)(DAT_0127905c + 0xa8) != 7)) &&
            (*(int *)(DAT_0127905c + 0xa8) != 9)) {
-          FUN_00631550();
+          AK::SoundEngine::RenderAudio_dup();
           uStack_4 = 0;
           if ((DAT_0193e588 == 7) && (iVar1 = FUN_00680cd0(), *(char *)(iVar1 + 0xc9) != '\0')) {
             std::bad_alloc::ctor_dtor(*(undefined4 *)(in_ECX + 4),0x34);
@@ -11895,7 +11895,7 @@ LAB_00445df6:
           if (param_1 != *(int *)(in_ECX + 0x84)) {
             if (param_1 == *(int *)(in_ECX + 0x88)) {
               *(undefined1 *)(in_ECX + 0x164) = 1;
-              FUN_00631550();
+              AK::SoundEngine::RenderAudio_dup();
               uStack_4 = 1;
               if ((DAT_0193e588 == 7) && (iVar1 = FUN_00680cd0(), *(char *)(iVar1 + 0xc9) != '\0'))
               {
@@ -11957,7 +11957,7 @@ undefined4 FUN_00445ee0(void)
   puStack_8 = &LAB_00e2c07b;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_100 + -0x10));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_100 + -0x10));
   iVar6 = 0;
   uStack_4 = 0;
   if ((DAT_0193e588 != 7) || ((&DAT_0153cdc0)[*(int *)(in_ECX + 0x2c)] == 0)) {
@@ -12169,7 +12169,7 @@ void VoteKickScene::vf12(void)
   uVar2 = DAT_01106d90 ^ (uint)(auStack_1e + -10);
   ExceptionList = &local_c;
   if (*(int *)(in_ECX + 0x158) - 3U < 2) {
-    FUN_00631550(uVar2);
+    AK::SoundEngine::RenderAudio_dup(uVar2);
     uStack_4 = 0;
     if ((DAT_0193e588 == 7) && (iVar3 = FUN_00680cd0(), *(char *)(iVar3 + 0xc9) == '\0')) {
       FUN_00427780(0xff);
@@ -12210,7 +12210,7 @@ void VoteKickScene::vf12(void)
   }
 LAB_00446479:
   if (*(int *)(in_ECX + 0x158) - 3U < 2) {
-    FUN_00631550(uVar2);
+    AK::SoundEngine::RenderAudio_dup(uVar2);
     uStack_4 = 1;
     if (DAT_0193e588 == 7) {
       iVar3 = FUN_00680cd0();
@@ -12844,7 +12844,7 @@ void VoteKickScene::vf02(void)
       Netlib::Moniker::ctor_dtor();
       cVar5 = func_0x00445500();
       if (cVar5 == '\0') {
-        FUN_00631550();
+        AK::SoundEngine::RenderAudio_dup();
         cVar5 = func_0x0042c8a0();
         if (cVar5 == '\0') {
           FUN_004456c0();
@@ -12865,7 +12865,7 @@ void VoteKickScene::vf02(void)
         FUN_004456c0();
       }
     }
-    FUN_00631550();
+    AK::SoundEngine::RenderAudio_dup();
     uStack_4 = 0;
     bVar1 = true;
     if ((((DAT_0127905c != 0) && (*(char *)(DAT_0127905c + 0x58) != '\0')) &&
@@ -12890,7 +12890,7 @@ void VoteKickScene::vf02(void)
   }
   uStack_150 = uVar4;
   FUN_00445770();
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   iVar11 = 0;
   uStack_4 = 1;
   uStack_154 = 0;

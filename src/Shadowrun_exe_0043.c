@@ -13577,9 +13577,9 @@ void FUN_009188a0(void)
 
 
 
-// 009188b0  FUN_009188b0
+// 009188b0  Havok::hk_00884090_dup
 
-void FUN_009188b0(int param_1,undefined4 param_2)
+void Havok::hk_00884090_dup(int param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -13598,9 +13598,9 @@ void FUN_009188b0(int param_1,undefined4 param_2)
 
 
 
-// 009188f0  FUN_009188f0
+// 009188f0  Havok::hk_00884090_dup
 
-void FUN_009188f0(int param_1,undefined4 param_2)
+void Havok::hk_00884090_dup(int param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -13619,9 +13619,9 @@ void FUN_009188f0(int param_1,undefined4 param_2)
 
 
 
-// 00918930  FUN_00918930
+// 00918930  Havok::hk_00884090_dup
 
-void FUN_00918930(int param_1,undefined4 param_2)
+void Havok::hk_00884090_dup(int param_1,undefined4 param_2)
 
 {
   int iVar1;

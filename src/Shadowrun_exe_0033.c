@@ -761,9 +761,9 @@ undefined4 FUN_007d3530(undefined4 param_1,undefined4 param_2,undefined4 param_3
 
 
 
-// 007d35f0  FUN_007d35f0
+// 007d35f0  Havok::hk_007d35f0
 
-undefined1 FUN_007d35f0(void)
+undefined1 Havok::hk_007d35f0(void)
 
 {
   int iVar1;
@@ -884,9 +884,9 @@ void sr::Biped::vfBA(uint param_1)
 
 
 
-// 007d3950  FUN_007d3950
+// 007d3950  sr::Biped::vf7B_dup
 
-undefined4 FUN_007d3950(int param_1)
+undefined4 sr::Biped::vf7B_dup(int param_1)
 
 {
   if (param_1 == 0) {
@@ -1865,9 +1865,9 @@ void FUN_007d5140(undefined4 *param_1,int *param_2)
 
 
 
-// 007d51b0  FUN_007d51b0
+// 007d51b0  Havok::hk_00884090_dup
 
-void FUN_007d51b0(int param_1,undefined4 param_2)
+void Havok::hk_00884090_dup(int param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -1886,9 +1886,9 @@ void FUN_007d51b0(int param_1,undefined4 param_2)
 
 
 
-// 007d51f0  FUN_007d51f0
+// 007d51f0  Havok::hk_00884090_dup
 
-void FUN_007d51f0(int param_1,undefined4 param_2)
+void Havok::hk_00884090_dup(int param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -2118,9 +2118,9 @@ int * FUN_007d5520(int *param_1,undefined4 param_2)
 
 
 
-// 007d5600  FUN_007d5600
+// 007d5600  Havok::hk_00884090_dup
 
-void FUN_007d5600(int param_1,undefined4 param_2)
+void Havok::hk_00884090_dup(int param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -2139,9 +2139,9 @@ void FUN_007d5600(int param_1,undefined4 param_2)
 
 
 
-// 007d5640  FUN_007d5640
+// 007d5640  Havok::hk_00884090_dup
 
-void FUN_007d5640(int param_1,undefined4 param_2)
+void Havok::hk_00884090_dup(int param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -3861,9 +3861,9 @@ void FUN_007d8150(void)
 
 
 
-// 007d81a0  FUN_007d81a0
+// 007d81a0  Havok::hk_007d81a0
 
-float10 FUN_007d81a0(void)
+float10 Havok::hk_007d81a0(void)
 
 {
   char cVar1;
@@ -3889,9 +3889,9 @@ LAB_007d81f2:
 
 
 
-// 007d8200  FUN_007d8200
+// 007d8200  Havok::hk_007d8200
 
-float10 FUN_007d8200(void)
+float10 Havok::hk_007d8200(void)
 
 {
   int iVar1;
@@ -3914,9 +3914,9 @@ float10 FUN_007d8200(void)
 
 
 
-// 007d8260  FUN_007d8260
+// 007d8260  Havok::hk_007d8260
 
-float10 FUN_007d8260(void)
+float10 Havok::hk_007d8260(void)
 
 {
   int iVar1;
@@ -3939,9 +3939,9 @@ float10 FUN_007d8260(void)
 
 
 
-// 007d82c0  FUN_007d82c0
+// 007d82c0  Havok::hk_007d82c0
 
-float10 FUN_007d82c0(void)
+float10 Havok::hk_007d82c0(void)
 
 {
   char cVar1;
@@ -3967,9 +3967,9 @@ LAB_007d8312:
 
 
 
-// 007d8320  FUN_007d8320
+// 007d8320  Havok::hk_007d8320
 
-float10 FUN_007d8320(void)
+float10 Havok::hk_007d8320(void)
 
 {
   int iVar1;
@@ -3992,9 +3992,9 @@ float10 FUN_007d8320(void)
 
 
 
-// 007d8380  FUN_007d8380
+// 007d8380  Havok::hk_007d8380
 
-float10 FUN_007d8380(void)
+float10 Havok::hk_007d8380(void)
 
 {
   int iVar1;
@@ -5511,9 +5511,9 @@ void std::bad_alloc::ctor_dtor(char *param_1)
 
 
 
-// 007da630  FUN_007da630
+// 007da630  Havok::hk_007da630
 
-undefined4 FUN_007da630(undefined1 param_1)
+undefined4 Havok::hk_007da630(undefined1 param_1)
 
 {
   int iVar1;
@@ -5532,7 +5532,7 @@ undefined4 FUN_007da630(undefined1 param_1)
       LeaveCriticalSection((LPCRITICAL_SECTION)(DAT_0126de9c + 4));
       return 1;
     }
-    iVar3 = FUN_00483970(iVar5);
+    iVar3 = hk_00483970(iVar5);
     if ((iVar3 != 0) && (cVar2 = FUN_004fd7a0(&param_1), cVar2 != '\0')) break;
     iVar4 = iVar4 + 4;
     iVar5 = iVar5 + 4;

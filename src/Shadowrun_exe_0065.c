@@ -5093,7 +5093,7 @@ void Unwind_00e32788(void)
 {
   int unaff_EBP;
   
-  FUN_004b9550(*(undefined4 *)(unaff_EBP + -0x14));
+  AK::SoundEngine::CancelBankCallbackCookie_dup(*(undefined4 *)(unaff_EBP + -0x14));
   return;
 }
 
@@ -5106,7 +5106,7 @@ void Unwind_00e32793(void)
 {
   int unaff_EBP;
   
-  FUN_004b9550(*(undefined4 *)(unaff_EBP + -0x14));
+  AK::SoundEngine::CancelBankCallbackCookie_dup(*(undefined4 *)(unaff_EBP + -0x14));
   return;
 }
 
@@ -5207,7 +5207,7 @@ void Unwind_00e32836(void)
 {
   int unaff_EBP;
   
-  FUN_004b9550(*(undefined4 *)(unaff_EBP + -0x20));
+  AK::SoundEngine::CancelBankCallbackCookie_dup(*(undefined4 *)(unaff_EBP + -0x20));
   return;
 }
 

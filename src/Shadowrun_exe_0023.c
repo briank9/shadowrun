@@ -19094,7 +19094,7 @@ void FUN_0067a440(void)
   puStack_8 = &LAB_00e46cd8;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStackY_a4 + 0x88));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStackY_a4 + 0x88));
   piVar2 = DAT_01268d44;
   uVar5 = 0;
   uStack_4 = 0;

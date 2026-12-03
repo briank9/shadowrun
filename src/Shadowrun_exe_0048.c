@@ -3078,7 +3078,7 @@ void FUN_009bad10(void)
     }
     AK::MemoryMgr::Free(DAT_01106dd8,(void *)in_ECX[8]);
   }
-  FUN_009aa4c0();
+  hkBinaryPackfileWriter::ctor_dtor_dup();
   return;
 }
 
@@ -8405,9 +8405,9 @@ undefined1 FUN_009c1630(void)
 
 
 
-// 009c1640  FUN_009c1640
+// 009c1640  AK::SoundEngine::RenderAudio_dup
 
-void FUN_009c1640(void)
+void AK::SoundEngine::RenderAudio_dup(void)
 
 {
   FUN_009a53e0();
@@ -8542,7 +8542,7 @@ void FUN_009c18c0(void)
     in_ECX[0xb] = 0;
     in_ECX[9] = 0;
   }
-  FUN_009a9250();
+  hkBinaryPackfileWriter::ctor_dtor_dup();
   return;
 }
 
@@ -8565,7 +8565,7 @@ void FUN_009c1910(byte param_1)
     in_ECX[0xb] = 0;
     in_ECX[9] = 0;
   }
-  FUN_009a9250();
+  hkBinaryPackfileWriter::ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     FUN_009c7610();
   }
@@ -8574,9 +8574,9 @@ void FUN_009c1910(byte param_1)
 
 
 
-// 009c1ad0  FUN_009c1ad0
+// 009c1ad0  hkBinaryPackfileWriter::ctor_dtor_dup
 
-void FUN_009c1ad0(void)
+void hkBinaryPackfileWriter::ctor_dtor_dup(void)
 
 {
   undefined4 *in_ECX;
@@ -8752,15 +8752,15 @@ undefined4 FUN_009c1cd0(undefined4 param_1,undefined4 param_2)
 
 
 
-// 009c1d60  FUN_009c1d60
+// 009c1d60  hkBinaryPackfileWriter::ctor_dtor_dup
 
-void FUN_009c1d60(void)
+void hkBinaryPackfileWriter::ctor_dtor_dup(void)
 
 {
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_FUN_00f647c0;
-  FUN_009a9250();
+  ctor_dtor_dup();
   return;
 }
 
@@ -8774,7 +8774,7 @@ void FUN_009c1d80(byte param_1)
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_FUN_00f647c0;
-  FUN_009a9250();
+  hkBinaryPackfileWriter::ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     FUN_009c7610();
   }
@@ -9122,7 +9122,7 @@ void FUN_009c24b0(byte param_1)
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_FUN_00f64830;
-  FUN_009a9250();
+  hkBinaryPackfileWriter::ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     FUN_009c7610();
   }
@@ -9196,7 +9196,7 @@ void FUN_009c2670(byte param_1)
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_FUN_00f64860;
-  FUN_009a9250();
+  hkBinaryPackfileWriter::ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     FUN_009c7610();
   }
@@ -9234,7 +9234,7 @@ void FUN_009c27c0(byte param_1)
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_FUN_00f64890;
-  FUN_009a9250();
+  hkBinaryPackfileWriter::ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     FUN_009c7610();
   }
@@ -9271,7 +9271,7 @@ void FUN_009c2900(byte param_1)
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_FUN_00f648c0;
-  FUN_009a9250();
+  hkBinaryPackfileWriter::ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     FUN_009c7610();
   }
@@ -9374,7 +9374,7 @@ void FUN_009c2ba0(byte param_1)
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_FUN_00f648f0;
-  FUN_009a9250();
+  hkBinaryPackfileWriter::ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     FUN_009c7610();
   }
@@ -9413,7 +9413,7 @@ void FUN_009c2cb0(byte param_1)
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_FUN_00f64920;
-  FUN_009c6ec0();
+  hkBinaryPackfileWriter::ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     FUN_009c7610();
   }
@@ -9566,7 +9566,7 @@ void FUN_009c3200(byte param_1)
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_FUN_00f64978;
-  FUN_009a9250();
+  hkBinaryPackfileWriter::ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     FUN_009c7610();
   }
@@ -9603,7 +9603,7 @@ void FUN_009c32b0(byte param_1)
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_FUN_00f649a8;
-  FUN_009c6ec0();
+  hkBinaryPackfileWriter::ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     FUN_009c7610();
   }
@@ -9737,7 +9737,7 @@ void FUN_009c3770(byte param_1)
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_FUN_00f64a00;
-  FUN_009c6ec0();
+  hkBinaryPackfileWriter::ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     FUN_009c7610();
   }
@@ -9881,7 +9881,7 @@ void FUN_009c3c90(byte param_1)
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_FUN_00f64a58;
-  FUN_009c6ec0();
+  hkBinaryPackfileWriter::ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     FUN_009c7610();
   }
@@ -10038,7 +10038,7 @@ void FUN_009c41c0(byte param_1)
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_FUN_00f64ab0;
-  FUN_009c6ec0();
+  hkBinaryPackfileWriter::ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     FUN_009c7610();
   }
@@ -10180,7 +10180,7 @@ void FUN_009c46c0(byte param_1)
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_FUN_00f64b08;
-  FUN_009c1ad0();
+  hkBinaryPackfileWriter::ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     FUN_009c7610();
   }
@@ -10216,7 +10216,7 @@ void FUN_009c4900(byte param_1)
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_FUN_00f64b44;
-  FUN_009c1ad0();
+  hkBinaryPackfileWriter::ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     FUN_009c7610();
   }
@@ -11140,7 +11140,7 @@ void FUN_009c60e0(byte param_1)
   undefined4 *in_ECX;
   
   *in_ECX = &PTR_FUN_00f64ec8;
-  FUN_009a9250();
+  hkBinaryPackfileWriter::ctor_dtor_dup();
   if ((param_1 & 1) != 0) {
     FUN_009c7610();
   }
@@ -11908,9 +11908,9 @@ int FUN_009c6e40(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 009c6ec0  FUN_009c6ec0
+// 009c6ec0  hkBinaryPackfileWriter::ctor_dtor_dup
 
-void FUN_009c6ec0(void)
+void hkBinaryPackfileWriter::ctor_dtor_dup(void)
 
 {
   undefined4 *in_ECX;
@@ -12595,9 +12595,9 @@ void FUN_009c7eb0(void)
 
 
 
-// 009c7ed0  FUN_009c7ed0
+// 009c7ed0  AK::SoundEngine::CancelBankCallbackCookie_dup
 
-void FUN_009c7ed0(undefined4 param_1)
+void AK::SoundEngine::CancelBankCallbackCookie_dup(undefined4 param_1)
 
 {
   FUN_009d0ac0(param_1);
@@ -12606,9 +12606,9 @@ void FUN_009c7ed0(undefined4 param_1)
 
 
 
-// 009c7ef0  FUN_009c7ef0
+// 009c7ef0  AK::SoundEngine::CancelBankCallbackCookie_dup
 
-void FUN_009c7ef0(undefined4 param_1)
+void AK::SoundEngine::CancelBankCallbackCookie_dup(undefined4 param_1)
 
 {
   w__CIpow(param_1);
@@ -12617,9 +12617,9 @@ void FUN_009c7ef0(undefined4 param_1)
 
 
 
-// 009c7f10  FUN_009c7f10
+// 009c7f10  AK::SoundEngine::CancelBankCallbackCookie_dup
 
-void FUN_009c7f10(undefined4 param_1)
+void AK::SoundEngine::CancelBankCallbackCookie_dup(undefined4 param_1)
 
 {
   FUN_009d0ae0(param_1);
@@ -12628,9 +12628,9 @@ void FUN_009c7f10(undefined4 param_1)
 
 
 
-// 009c7f30  FUN_009c7f30
+// 009c7f30  AK::SoundEngine::CancelBankCallbackCookie_dup
 
-void FUN_009c7f30(undefined4 param_1)
+void AK::SoundEngine::CancelBankCallbackCookie_dup(undefined4 param_1)
 
 {
   w__CIpow(param_1);

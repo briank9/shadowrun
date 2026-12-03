@@ -6565,9 +6565,9 @@ void FUN_00586e20(void)
 
 
 
-// 00586e30  FUN_00586e30
+// 00586e30  Havok::hk_00884090_dup
 
-void FUN_00586e30(int param_1,undefined4 param_2)
+void Havok::hk_00884090_dup(int param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -13682,7 +13682,7 @@ undefined4 FUN_00591880(wchar_t *param_1)
   puStack_8 = &LAB_00e3b2b8;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStackY_ac + 0x8c));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStackY_ac + 0x8c));
   uStack_4 = 0;
   iVar3 = FUN_0063d950();
   iVar2 = *(int *)(iVar3 + 0x54);

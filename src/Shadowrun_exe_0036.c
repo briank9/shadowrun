@@ -8610,9 +8610,9 @@ void sr::State_MoveToFire::vf18(void)
 
 
 
-// 008380b0  FUN_008380b0
+// 008380b0  Havok::hk_005057f0_dup
 
-int FUN_008380b0(void)
+int Havok::hk_005057f0_dup(void)
 
 {
   int in_ECX;
@@ -9647,7 +9647,7 @@ void FUN_00839cc0(int param_1,uint param_2,undefined8 *param_3)
         iVar3 = (*(int *)(in_ECX + 8) - iVar3) / 0xc;
       }
       if (uVar6 < iVar3 + param_2) {
-        iVar3 = FUN_008380b0();
+        iVar3 = Havok::hk_005057f0_dup();
         uVar6 = iVar3 + param_2;
       }
       iVar2 = std::bad_alloc::ctor_dtor(uVar6,0);
@@ -10383,7 +10383,7 @@ code_r0x0083b318:
         } while (iVar8 != *(int *)(in_ECX + 0x4c));
       }
       func_0x0083a3e0(*(undefined4 *)(in_ECX + 0x48),*(undefined4 *)(in_ECX + 0x4c));
-      iVar8 = FUN_008380b0();
+      iVar8 = Havok::hk_005057f0_dup();
       uStack_4 = 0xffffffff;
       if (iVar8 != 0) {
         *(undefined4 *)(in_ECX + 0x40) = 1;

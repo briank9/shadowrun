@@ -69,7 +69,7 @@
 // 0040110e  thunk_FUN_00404ac0
 // (thunk/external - skipped)
 
-// 00401113  thunk_FUN_00407ac0
+// 00401113  DirectX::Rasterizer::vf2A_dup
 // (thunk/external - skipped)
 
 // 00401118  thunk_FUN_00407a30
@@ -87,7 +87,7 @@
 // 0040114f  thunk_FUN_004020f0
 // (thunk/external - skipped)
 
-// 00401154  thunk_FUN_00407d00
+// 00401154  hkSocket::vf08_dup
 // (thunk/external - skipped)
 
 // 00401181  thunk_FUN_00407e70
@@ -114,7 +114,7 @@
 // 004011c7  thunk_FUN_00408140
 // (thunk/external - skipped)
 
-// 004011cc  thunk_FUN_00407f40
+// 004011cc  CSRResourceManager::vf02_dup
 // (thunk/external - skipped)
 
 // 004011d6  thunk_FUN_00408050
@@ -171,7 +171,7 @@
 // 0040127b  thunk_FUN_00407f60
 // (thunk/external - skipped)
 
-// 00401285  thunk_FUN_00407fa0
+// 00401285  hkSocket::vf08_dup
 // (thunk/external - skipped)
 
 // 0040128a  thunk_FUN_00402e00
@@ -204,7 +204,7 @@
 // 004012cb  thunk_FUN_00407c20
 // (thunk/external - skipped)
 
-// 004012d5  thunk_FUN_00402f00
+// 004012d5  Netlib::DyconetIdentifier::vf00_dup
 // (thunk/external - skipped)
 
 // 004012da  thunk_FUN_00408020
@@ -222,7 +222,7 @@
 // 00401311  thunk_FUN_00407a20
 // (thunk/external - skipped)
 
-// 00401316  thunk_FUN_00407e10
+// 00401316  hkSocket::vf08_dup
 // (thunk/external - skipped)
 
 // 00401320  thunk_FUN_00407fb0
@@ -297,7 +297,7 @@
 // 00401401  std::bad_alloc::ctor_dtor
 // (thunk/external - skipped)
 
-// 00401406  thunk_FUN_00407d20
+// 00401406  hkSocket::vf08_dup
 // (thunk/external - skipped)
 
 // 00401415  thunk_FUN_00408030
@@ -306,7 +306,7 @@
 // 00401424  thunk_FUN_004080a0
 // (thunk/external - skipped)
 
-// 00401451  thunk_FUN_00407e60
+// 00401451  hkSocket::vf08_dup
 // (thunk/external - skipped)
 
 // 00401456  thunk_FUN_00407e90
@@ -384,7 +384,7 @@
 // 00401541  thunk_FUN_00408040
 // (thunk/external - skipped)
 
-// 00401546  thunk_FUN_00407fe0
+// 00401546  hkSocket::vf08_dup
 // (thunk/external - skipped)
 
 // 0040154b  thunk_FUN_00408200
@@ -417,7 +417,7 @@
 // 00401591  std::bad_alloc::ctor_dtor
 // (thunk/external - skipped)
 
-// 00401596  thunk_FUN_00407a40
+// 00401596  DirectX::Rasterizer::vf05_dup
 // (thunk/external - skipped)
 
 // 004015a0  thunk_FUN_00407ec0
@@ -432,13 +432,13 @@
 // 004015af  thunk_FUN_004081c0
 // (thunk/external - skipped)
 
-// 004015be  thunk_FUN_00407e20
+// 004015be  hkSocket::vf08_dup
 // (thunk/external - skipped)
 
 // 004015c3  thunk_FUN_004079f0
 // (thunk/external - skipped)
 
-// 004015cd  thunk_FUN_004080e0
+// 004015cd  hkSocket::vf08_dup
 // (thunk/external - skipped)
 
 // 004015dc  thunk_FUN_00407d50
@@ -477,7 +477,7 @@
 // 00401645  thunk_FUN_00408150
 // (thunk/external - skipped)
 
-// 0040164a  thunk_FUN_00407f50
+// 0040164a  CSRResourceManager::vf02_dup
 // (thunk/external - skipped)
 
 // 0040164f  thunk_FUN_00408160
@@ -1066,9 +1066,9 @@ void FUN_00402e00(void)
 
 
 
-// 00402f00  FUN_00402f00
+// 00402f00  Netlib::DyconetIdentifier::vf00_dup
 
-void FUN_00402f00(void)
+void Netlib::DyconetIdentifier::vf00_dup(void)
 
 {
   int in_ECX;
@@ -1152,7 +1152,7 @@ void FUN_00403270(void)
 void FUN_00403300(void)
 
 {
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   return;
 }
 
@@ -2464,7 +2464,7 @@ LAB_00405b1c:
   local_14 = CONCAT31(local_14._1_3_,2);
   FUN_00731360();
   FUN_00680310(1,1,&local_bbc0,0xffffffff,1,0xffffffff,0xffffffff,0xffffffff,DAT_01942c0c);
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   switch(DAT_0127a044) {
   case 1:
     goto switchD_00405cf6_caseD_1;
@@ -2814,7 +2814,7 @@ LAB_00405f33:
       thunk_FUN_00404a10(&uStack_bad0);
       std::bad_alloc::ctor_dtor();
       *puStack_bba8 = DAT_0126de9c;
-      FUN_00631550();
+      AK::SoundEngine::RenderAudio_dup();
       local_14._0_1_ = 0xf;
       FUN_00632270();
       local_14 = CONCAT31(local_14._1_3_,0xd);
@@ -3195,9 +3195,9 @@ undefined4 FUN_00407a30(void)
 
 
 
-// 00407a40  FUN_00407a40
+// 00407a40  DirectX::Rasterizer::vf05_dup
 
-undefined4 FUN_00407a40(void)
+undefined4 DirectX::Rasterizer::vf05_dup(void)
 
 {
   return 0x8876086c;
@@ -3275,9 +3275,9 @@ undefined4 FUN_00407ab0(void)
 
 
 
-// 00407ac0  FUN_00407ac0
+// 00407ac0  DirectX::Rasterizer::vf2A_dup
 
-undefined4 FUN_00407ac0(void)
+undefined4 DirectX::Rasterizer::vf2A_dup(void)
 
 {
   return 0x80004005;
@@ -3494,9 +3494,9 @@ undefined4 FUN_00407cf0(void)
 
 
 
-// 00407d00  FUN_00407d00
+// 00407d00  hkSocket::vf08_dup
 
-undefined4 FUN_00407d00(void)
+undefined4 hkSocket::vf08_dup(void)
 
 {
   return 1;
@@ -3514,9 +3514,9 @@ void FUN_00407d10(void)
 
 
 
-// 00407d20  FUN_00407d20
+// 00407d20  hkSocket::vf08_dup
 
-undefined4 FUN_00407d20(void)
+undefined4 hkSocket::vf08_dup(void)
 
 {
   return 1;
@@ -3648,9 +3648,9 @@ undefined4 FUN_00407e00(void)
 
 
 
-// 00407e10  FUN_00407e10
+// 00407e10  hkSocket::vf08_dup
 
-undefined4 FUN_00407e10(void)
+undefined4 hkSocket::vf08_dup(void)
 
 {
   return 1;
@@ -3658,9 +3658,9 @@ undefined4 FUN_00407e10(void)
 
 
 
-// 00407e20  FUN_00407e20
+// 00407e20  hkSocket::vf08_dup
 
-undefined4 FUN_00407e20(void)
+undefined4 hkSocket::vf08_dup(void)
 
 {
   return 1;
@@ -3698,9 +3698,9 @@ undefined4 FUN_00407e50(void)
 
 
 
-// 00407e60  FUN_00407e60
+// 00407e60  hkSocket::vf08_dup
 
-undefined4 FUN_00407e60(void)
+undefined4 hkSocket::vf08_dup(void)
 
 {
   return 1;
@@ -3838,9 +3838,9 @@ void FUN_00407f30(void)
 
 
 
-// 00407f40  FUN_00407f40
+// 00407f40  CSRResourceManager::vf02_dup
 
-undefined * FUN_00407f40(void)
+undefined * CSRResourceManager::vf02_dup(void)
 
 {
   return &DAT_00f0b108;
@@ -3848,9 +3848,9 @@ undefined * FUN_00407f40(void)
 
 
 
-// 00407f50  FUN_00407f50
+// 00407f50  CSRResourceManager::vf02_dup
 
-undefined * FUN_00407f50(void)
+undefined * CSRResourceManager::vf02_dup(void)
 
 {
   return &DAT_00f0b108;
@@ -3898,9 +3898,9 @@ undefined4 FUN_00407f90(void)
 
 
 
-// 00407fa0  FUN_00407fa0
+// 00407fa0  hkSocket::vf08_dup
 
-undefined4 FUN_00407fa0(void)
+undefined4 hkSocket::vf08_dup(void)
 
 {
   return 1;
@@ -3938,9 +3938,9 @@ undefined4 FUN_00407fd0(void)
 
 
 
-// 00407fe0  FUN_00407fe0
+// 00407fe0  hkSocket::vf08_dup
 
-undefined4 FUN_00407fe0(void)
+undefined4 hkSocket::vf08_dup(void)
 
 {
   return 1;
@@ -4098,9 +4098,9 @@ undefined4 FUN_004080d0(void)
 
 
 
-// 004080e0  FUN_004080e0
+// 004080e0  hkSocket::vf08_dup
 
-undefined4 FUN_004080e0(void)
+undefined4 hkSocket::vf08_dup(void)
 
 {
   return 1;
@@ -7555,7 +7555,7 @@ undefined4 CXUIPartyList::vf01(int param_1)
     return uVar3;
   }
   if ((iVar1 == 0x7dc) && (**(int **)(param_1 + 0x10) == 0)) {
-    uVar3 = FUN_0043d850(*(int **)(param_1 + 0x10),param_1 + 8);
+    uVar3 = CXUIMultiColDisplayList::vf06_dup(*(int **)(param_1 + 0x10),param_1 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e8) {

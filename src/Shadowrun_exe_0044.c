@@ -1560,7 +1560,7 @@ void FUN_0093c0b0(void)
   puStack_8 = &LAB_00e69968;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_e + -0xe));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_e + -0xe));
   *(undefined4 *)(in_ECX + 0x290) = 0;
   uStack_4 = 0;
   if (DAT_0193e588 != 0) {
@@ -2665,7 +2665,7 @@ void sr::WeaponUpdate::vf03(void)
   puStack_10 = &LAB_00e69abb;
   local_14 = ExceptionList;
   ExceptionList = &local_14;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_2e + -10));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_2e + -10));
   if (DAT_0193f65c == -0x48) {
     puVar3 = (undefined4 *)0x0;
   }
@@ -7534,7 +7534,8 @@ void FUN_00944970(int param_1)
     iVar4 = FUN_004af700();
     iVar5 = FUN_004af810();
     if (((iVar4 == 0xe) || (iVar4 == 0x40)) &&
-       ((iVar5 != 0xe && ((iVar5 != 0x40 && (cVar2 = FUN_008c12f0(), cVar2 != '\0')))))) {
+       ((iVar5 != 0xe &&
+        ((iVar5 != 0x40 && (cVar2 = sr::srBipedAnimStateEngine::vf25_dup(), cVar2 != '\0')))))) {
       Connect::ParamErrorBase::ctor_dtor();
     }
   }

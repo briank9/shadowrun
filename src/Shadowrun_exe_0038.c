@@ -86,7 +86,7 @@ void FUN_0085d760(void)
   int in_ECX;
   
   if ((*(char *)(in_ECX + 9) != '\0') || (*(char *)(in_ECX + 10) != '\0')) {
-    FUN_00631550();
+    AK::SoundEngine::RenderAudio_dup();
     if (DAT_0193f65c == -0x48) {
       puVar2 = (undefined4 *)0x0;
     }
@@ -2057,7 +2057,7 @@ void FUN_0085fde0(char param_1)
     *(undefined4 *)(in_ECX + 0xf4) = 1;
   }
   else {
-    FUN_00631550(uVar2);
+    AK::SoundEngine::RenderAudio_dup(uVar2);
     uStack_4 = 0;
     if (DAT_0193e588 != 0) {
       iVar3 = FUN_00641a80();

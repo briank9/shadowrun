@@ -3035,7 +3035,7 @@ void hkGenericConstraintData::ctor_dtor(void)
   local_6a = 1;
   local_70 = vftable;
   FUN_00ad3210(local_5c);
-  FUN_00ad3780(0);
+  Havok::hk_00ad3780(0);
   FUN_00ad3210(&local_70);
   _DAT_01985f4c = "hkGenericConstraintData";
   _DAT_01985f50 = ctor_dtor;

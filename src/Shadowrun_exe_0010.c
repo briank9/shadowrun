@@ -1421,9 +1421,9 @@ void FUN_004e9680(undefined4 *param_1,int *param_2)
 
 
 
-// 004e96f0  FUN_004e96f0
+// 004e96f0  Havok::hk_00884090_dup
 
-void FUN_004e96f0(int param_1,undefined4 param_2)
+void Havok::hk_00884090_dup(int param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -4917,7 +4917,7 @@ uint Adept::RoutePacketsTask::vf01(void)
   puStack_8 = &LAB_00e34568;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)auStack_10);
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)auStack_10);
   uStack_4 = 0;
   FUN_006318a0();
   (**(code **)(*DAT_01278c80 + 4))();
@@ -6806,9 +6806,9 @@ void FUN_004f1690(void)
 
 
 
-// 004f16b0  FUN_004f16b0
+// 004f16b0  Havok::hk_004f16b0
 
-void FUN_004f16b0(int *param_1,undefined4 param_2,int param_3)
+void Havok::hk_004f16b0(int *param_1,undefined4 param_2,int param_3)
 
 {
   uint uVar1;
@@ -8437,9 +8437,9 @@ void FUN_004f3be0(void)
 
 
 
-// 004f3c10  FUN_004f3c10
+// 004f3c10  Havok::hk_004f3c10
 
-void FUN_004f3c10(undefined4 param_1)
+void Havok::hk_004f3c10(undefined4 param_1)
 
 {
   uint uVar1;
@@ -16216,9 +16216,9 @@ void FUN_00504be0(void)
 
 
 
-// 00504c30  FUN_00504c30
+// 00504c30  Havok::hk_005057f0_dup
 
-int FUN_00504c30(void)
+int Havok::hk_005057f0_dup(void)
 
 {
   int in_ECX;
@@ -16486,9 +16486,9 @@ void Adept::DecalManager::vf1D(undefined4 param_1,undefined4 param_2)
 
 
 
-// 005057f0  FUN_005057f0
+// 005057f0  Havok::hk_005057f0
 
-int FUN_005057f0(void)
+int Havok::hk_005057f0(void)
 
 {
   int in_ECX;
@@ -17172,7 +17172,7 @@ void FUN_005066b0(int param_1,uint param_2,undefined8 *param_3)
         iVar3 = (*(int *)(in_ECX + 8) - iVar3) / 0xc;
       }
       if (uVar6 < iVar3 + param_2) {
-        iVar3 = FUN_00504c30();
+        iVar3 = Havok::hk_005057f0_dup();
         uVar6 = iVar3 + param_2;
       }
       iVar2 = std::bad_alloc::ctor_dtor(uVar6);
@@ -17830,9 +17830,9 @@ void Adept::DecalManager::ctor_dtor(undefined4 param_1)
 
 
 
-// 00507630  FUN_00507630
+// 00507630  Havok::hk_00507630
 
-void FUN_00507630(int *param_1,int *param_2,undefined4 param_3,float *param_4,uint param_5)
+void Havok::hk_00507630(int *param_1,int *param_2,undefined4 param_3,float *param_4,uint param_5)
 
 {
   int iVar1;
@@ -17914,7 +17914,7 @@ void FUN_00507630(int *param_1,int *param_2,undefined4 param_3,float *param_4,ui
                               (*(undefined4 *)(local_2dc + iVar5 * 4),auStack_230),
            *(int *)(iVar4 + 0xc) == 5)) {
           iVar4 = iVar4 + 0x20;
-          uVar3 = FUN_005057f0();
+          uVar3 = hk_005057f0();
           iVar5 = local_2d4;
           if (param_5 <= uVar3) {
             local_14 = 0xffffffff;
@@ -18086,7 +18086,7 @@ bool hkAllCdBodyPairCollector::ctor_dtor(int param_1,float param_2,undefined4 pa
         }
         iVar2 = *piVar1;
         if (iVar2 != iVar7) {
-          cVar4 = FUN_00507630(in_ECX,iVar2,auStack_180,&local_270,local_2c8);
+          cVar4 = Havok::hk_00507630(in_ECX,iVar2,auStack_180,&local_270,local_2c8);
           iVar7 = iVar2;
           if (cVar4 == '\0') {
             FUN_00506df0(0,local_2c0,uStack_2b8);

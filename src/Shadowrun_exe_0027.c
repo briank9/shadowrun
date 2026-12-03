@@ -12,7 +12,7 @@ void PixelStorm::HighCapacityEmitterSphere::vf01(int *param_1,uint *param_2,int 
   
   iVar3 = param_3;
   uVar1 = FUN_0048dec0(param_2,DAT_019421c0);
-  FUN_006e5f50(param_1,uVar1,iVar3);
+  sr::botPlayer::vf01_dup(param_1,uVar1,iVar3);
   if (*(int *)(param_3 + 0xc) < 1) {
     piVar2 = (int *)(**(code **)(*param_1 + 0x18))(in_ECX + 0x50,4);
     piVar2 = (int *)(**(code **)(*piVar2 + 0x18))(in_ECX + 0x54,4);
@@ -344,7 +344,7 @@ void PixelStorm::HighCapacityEmitterCube::vf01(int *param_1,undefined4 param_2,i
   
   iVar3 = param_3;
   uVar1 = FUN_0048dec0(param_2,DAT_019421c4);
-  FUN_006e5f50(param_1,uVar1,iVar3);
+  sr::botPlayer::vf01_dup(param_1,uVar1,iVar3);
   if (*(int *)(param_3 + 0xc) < 1) {
     piVar2 = (int *)(**(code **)(*param_1 + 0x18))(in_ECX + 0x4c,4);
     piVar2 = (int *)(**(code **)(*piVar2 + 0x18))(in_ECX + 0x50,4);
@@ -574,15 +574,15 @@ void FUN_006e5f20(undefined4 param_1)
 // 006e5f40  thunk_FUN_006eb640
 // (thunk/external - skipped)
 
-// 006e5f50  FUN_006e5f50
+// 006e5f50  sr::botPlayer::vf01_dup
 
-void FUN_006e5f50(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void sr::botPlayer::vf01_dup(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 uVar1;
   
   uVar1 = FUN_0048dec0(param_2,DAT_019421c8);
-  FUN_006eb650(param_1,uVar1,param_3);
+  vf01_dup(param_1,uVar1,param_3);
   return;
 }
 
@@ -3374,7 +3374,7 @@ void FUN_006eb340(int *param_1,undefined4 param_2,int param_3)
   
   iVar3 = param_3;
   uVar1 = FUN_0048dec0(param_2,DAT_01942bc8);
-  FUN_006eb650(param_1,uVar1,iVar3);
+  sr::botPlayer::vf01_dup(param_1,uVar1,iVar3);
   if (*(int *)(param_3 + 0xc) < 1) {
     *(undefined1 *)(in_ECX + 0x59) = 0x14;
     piVar2 = (int *)(**(code **)(*param_1 + 0x18))(in_ECX + 0x4c,4);
@@ -3518,9 +3518,9 @@ void FUN_006eb640(void)
 
 
 
-// 006eb650  FUN_006eb650
+// 006eb650  sr::botPlayer::vf01_dup
 
-void FUN_006eb650(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void sr::botPlayer::vf01_dup(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 uVar1;
@@ -3980,7 +3980,7 @@ void PixelStorm::RandomCurve::vf01(undefined4 param_1,undefined4 param_2,undefin
   undefined4 uVar1;
   
   uVar1 = FUN_0048dec0(param_2,DAT_01942bf4);
-  FUN_006ac0c0(param_1,uVar1,param_3);
+  sr::botPlayer::vf01_dup(param_1,uVar1,param_3);
   return;
 }
 
@@ -4146,7 +4146,7 @@ void PixelStorm::BinaryCurve::vf01(int *param_1,undefined4 param_2,int param_3)
   
   iVar3 = param_3;
   uVar1 = FUN_0048dec0(param_2,DAT_01942bf8);
-  FUN_006ac0c0(param_1,uVar1,iVar3);
+  sr::botPlayer::vf01_dup(param_1,uVar1,iVar3);
   if (*(int *)(param_3 + 0xc) < 1) {
     piVar2 = (int *)(**(code **)(*param_1 + 0x18))(in_ECX + 8,4);
     (**(code **)(*piVar2 + 0x18))(in_ECX + 0xc,4);
@@ -4468,7 +4468,7 @@ void PixelStorm::KeyedCurve::vf01(undefined4 param_1,undefined4 param_2,int para
   
   iVar2 = param_3;
   uVar1 = FUN_0048dec0(param_2,DAT_01942bfc);
-  FUN_006ac0c0(param_1,uVar1,iVar2);
+  sr::botPlayer::vf01_dup(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     FUN_006ec8f0(param_1,in_ECX + 8);
   }
@@ -4905,7 +4905,7 @@ void PixelStorm::ConstantCurve::vf01(int *param_1,undefined4 param_2,int param_3
   
   iVar2 = param_3;
   uVar1 = FUN_0048dec0(param_2,DAT_01942c04);
-  FUN_006ac0c0(param_1,uVar1,iVar2);
+  sr::botPlayer::vf01_dup(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 8,4);
   }
@@ -9103,7 +9103,7 @@ void sr::DSManager::vf01(void)
     if (*(double *)(in_ECX + 0x340) == 0.0) {
       *(double *)(in_ECX + 0x340) = local_68;
     }
-    FUN_00631550();
+    AK::SoundEngine::RenderAudio_dup();
     uStack_4 = 0;
     switch(*(undefined4 *)(in_ECX + 800)) {
     case 0:
@@ -11540,7 +11540,7 @@ void FUN_006f8b80(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   if ((DAT_01942c0c == '\0') && (*(undefined **)(DAT_01277b7c + 0xd4) == &DAT_01942ce0)) {
-    FUN_00631550(DAT_01106d90 ^ (uint)(auStackY_9c + 0x84));
+    AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStackY_9c + 0x84));
     if ((DAT_0193e588 != 0) && (DAT_0193f324 == '\0')) {
       uStack_4 = 0xffffffff;
       FUN_00631560();
@@ -17169,7 +17169,7 @@ LAB_007049d8:
         uVar6 = uVar6 - 1;
       } while (uVar6 != 0);
     }
-    FUN_00536640();
+    DirectX::StaticVB::vf01_dup();
     *(ushort *)(iVar8 + 0xe4) = *(ushort *)(iVar8 + 0xe8) / 3;
     if ((_DAT_01279b30 & 1) == 0) {
       _DAT_01279b30 = _DAT_01279b30 | 1;
@@ -21680,7 +21680,7 @@ void sr::srApplication::vf19(void)
   puStack_8 = &LAB_00e4db38;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   uStack_4 = 0;
   if (DAT_0193e588 != 0) {
     (**(code **)(DAT_0193e520 + 4))();

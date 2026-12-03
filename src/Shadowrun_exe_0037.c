@@ -9720,7 +9720,7 @@ void sr::teame_ctfAttack::vf38(void)
     }
   }
   piVar9 = DAT_0127905c;
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   uStack_14 = 0;
   if (DAT_0193e588 == 7) {
     uVar1 = FUN_00682cf0();
@@ -13418,9 +13418,9 @@ void FUN_00859230(void)
 
 
 
-// 00859250  FUN_00859250
+// 00859250  Havok::hk_005057f0_dup
 
-int FUN_00859250(void)
+int Havok::hk_005057f0_dup(void)
 
 {
   int in_ECX;
@@ -13433,9 +13433,9 @@ int FUN_00859250(void)
 
 
 
-// 00859280  FUN_00859280
+// 00859280  Havok::hk_005057f0_dup
 
-int FUN_00859280(void)
+int Havok::hk_005057f0_dup(void)
 
 {
   int in_ECX;
@@ -14129,7 +14129,7 @@ void FUN_0085a3e0(int param_1,uint param_2,undefined8 *param_3)
         iVar3 = (*(int *)(in_ECX + 8) - iVar3) / 0xc;
       }
       if (uVar6 < iVar3 + param_2) {
-        iVar3 = FUN_00859250();
+        iVar3 = Havok::hk_005057f0_dup();
         uVar6 = iVar3 + param_2;
       }
       iVar2 = std::bad_alloc::ctor_dtor(uVar6,0);
@@ -14270,7 +14270,7 @@ void FUN_0085a6a0(int param_1,uint param_2,undefined8 *param_3)
         iVar3 = (*(int *)(in_ECX + 8) - iVar3) / 0xc;
       }
       if (uVar6 < iVar3 + param_2) {
-        iVar3 = FUN_00859280();
+        iVar3 = Havok::hk_005057f0_dup();
         uVar6 = iVar3 + param_2;
       }
       iVar2 = std::bad_alloc::ctor_dtor(uVar6,0);

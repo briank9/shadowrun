@@ -1610,7 +1610,7 @@ joined_r0x00b7cc8f:
     FUN_00b84ef3(0,0);
     FUN_00b84488();
     FUN_00b85434();
-    FUN_00b7e153();
+    AK::SoundEngine::RenderAudio_dup();
     FUN_00b87a47();
     FUN_00b80696();
     FUN_00b77a10();
@@ -2746,9 +2746,9 @@ void FUN_00b7e0dd(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00b7e153  FUN_00b7e153
+// 00b7e153  AK::SoundEngine::RenderAudio_dup
 
-void FUN_00b7e153(void)
+void AK::SoundEngine::RenderAudio_dup(void)
 
 {
   FUN_00b7dfce();
@@ -4873,9 +4873,9 @@ undefined4 FUN_00b8002f(void)
 
 
 
-// 00b80045  FUN_00b80045
+// 00b80045  w_InitializeCriticalSection_dup
 
-void FUN_00b80045(void)
+void w_InitializeCriticalSection_dup(void)
 
 {
   undefined4 in_ECX;
@@ -4886,9 +4886,9 @@ void FUN_00b80045(void)
 
 
 
-// 00b80052  FUN_00b80052
+// 00b80052  w_InitializeCriticalSection_dup
 
-void FUN_00b80052(void)
+void w_InitializeCriticalSection_dup(void)
 
 {
   undefined4 in_ECX;

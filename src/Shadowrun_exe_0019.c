@@ -20985,9 +20985,9 @@ void FUN_00609500(void)
 
 
 
-// 006095e0  FUN_006095e0
+// 006095e0  Havok::hk_006095e0
 
-undefined4 FUN_006095e0(undefined4 param_1)
+undefined4 Havok::hk_006095e0(undefined4 param_1)
 
 {
   switch(param_1) {
@@ -21010,9 +21010,9 @@ undefined4 FUN_006095e0(undefined4 param_1)
 
 
 
-// 00609640  FUN_00609640
+// 00609640  Havok::hk_00609640
 
-undefined4 FUN_00609640(undefined4 param_1)
+undefined4 Havok::hk_00609640(undefined4 param_1)
 
 {
   switch(param_1) {
@@ -21035,9 +21035,9 @@ undefined4 FUN_00609640(undefined4 param_1)
 
 
 
-// 006096a0  FUN_006096a0
+// 006096a0  Havok::hk_006096a0
 
-undefined4 FUN_006096a0(undefined4 param_1)
+undefined4 Havok::hk_006096a0(undefined4 param_1)
 
 {
   switch(param_1) {
@@ -21063,9 +21063,9 @@ undefined4 FUN_006096a0(undefined4 param_1)
 
 
 
-// 00609700  FUN_00609700
+// 00609700  Havok::hk_00609700
 
-undefined4 FUN_00609700(undefined4 param_1)
+undefined4 Havok::hk_00609700(undefined4 param_1)
 
 {
   switch(param_1) {
@@ -21413,9 +21413,9 @@ void CustomMemory::vf04(int param_1)
 
 
 
-// 00609ef0  FUN_00609ef0
+// 00609ef0  Havok::hk_00609ef0
 
-void FUN_00609ef0(undefined4 *param_1,undefined4 *param_2)
+void Havok::hk_00609ef0(undefined4 *param_1,undefined4 *param_2)
 
 {
   *param_1 = *param_2;

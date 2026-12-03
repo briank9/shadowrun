@@ -257,7 +257,7 @@ undefined4 CSRPauseMenu::vf03(int param_1,undefined4 param_2,undefined4 *param_3
   FUN_0044fcd0(*(undefined4 *)(in_ECX + 0x74));
   FUN_0044fcd0(*(undefined4 *)(in_ECX + 0x7c));
   FUN_0044fcd0(*(undefined4 *)(in_ECX + 0x78));
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   uStack_4 = 0;
   cVar1 = FUN_00682cf0();
   if (cVar1 == '\0') {
@@ -2326,7 +2326,7 @@ void FUN_00452670(void)
     ExceptionList = local_c;
     return;
   }
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_e + -6));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_e + -6));
   uStack_4 = 0;
   if (DAT_0193e588 == 0) {
     (**(code **)(DAT_0193e520 + 8))();
@@ -2607,7 +2607,7 @@ void Netlib::UserIdentifier::ctor_dtor(void)
   local_c = ExceptionList;
   local_10 = DAT_01106d90 ^ (uint)auStack_b8;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_b8 + -0x10));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_b8 + -0x10));
   uStack_4 = 0;
   cStack_b5 = '\0';
   if (DAT_0193e588 == 7) {
@@ -3430,9 +3430,9 @@ void FUN_00454100(void)
 
 
 
-// 00454180  FUN_00454180
+// 00454180  CPrivateMatchBase::vf0A_dup
 
-undefined4 FUN_00454180(void)
+undefined4 CPrivateMatchBase::vf0A_dup(void)
 
 {
   FUN_004277b0();
@@ -10167,9 +10167,9 @@ undefined4 FUN_0045d380(undefined4 param_1,undefined4 *param_2)
 
 
 
-// 0045d3a0  FUN_0045d3a0
+// 0045d3a0  CPrivateMatchBase::vf0A_dup
 
-undefined4 FUN_0045d3a0(void)
+undefined4 CPrivateMatchBase::vf0A_dup(void)
 
 {
   FUN_004277b0();
@@ -16038,9 +16038,9 @@ float10 FUN_004662a0(void)
 
 
 
-// 004662d0  FUN_004662d0
+// 004662d0  TnT::CExecuteScriptRequest::vf00_dup
 
-void FUN_004662d0(byte param_1)
+void TnT::CExecuteScriptRequest::vf00_dup(byte param_1)
 
 {
   void *in_ECX;

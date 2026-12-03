@@ -444,7 +444,7 @@ void FUN_00737ab0(void)
   puStack_8 = &LAB_00e4fff8;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_12 + -10));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_12 + -10));
   uStack_4 = 0;
   if (*(uint *)(DAT_01279fd8 + 0x2d0) < 4) {
     uStack_10 = *(undefined4 *)(DAT_01279fd8 + 0x2d0);
@@ -4180,7 +4180,7 @@ void sr::XUISingleIntCommand::vf00(void)
     break;
   case 0xe:
     pppuStack_200 = (undefined ***)0x73cdd7;
-    FUN_00631550();
+    AK::SoundEngine::RenderAudio_dup();
     uStack_4 = 2;
     if ((DAT_0193e588 == 0) || (DAT_0193f324 != '\0')) {
       pcStack_204 = (undefined1 *)0x1;
@@ -4203,7 +4203,7 @@ LAB_0073cdf8:
   case 0x17:
     if ((&DAT_0153cdc0)[*(int *)(in_ECX + 8)] != 0) {
       pppuStack_200 = (undefined ***)0x73cd38;
-      FUN_00631550();
+      AK::SoundEngine::RenderAudio_dup();
       pppuStack_200 = (undefined ***)((&DAT_0153cdc0)[*(int *)(in_ECX + 8)] + 8);
       uStack_4 = 1;
       pcStack_204 = (undefined1 *)0x73cd5d;
@@ -4270,7 +4270,7 @@ LAB_0073cdf8:
     break;
   case 0x1d:
     pppuStack_200 = (undefined ***)0x73ce47;
-    FUN_00631550();
+    AK::SoundEngine::RenderAudio_dup();
     uStack_4 = 3;
     if ((DAT_0193e588 == 0) || (DAT_0193f324 != '\0')) {
       pcStack_204 = (undefined1 *)0x0;
@@ -4411,7 +4411,7 @@ void sr::XUIDoubleIntCommand::vf00(void)
   switch(*(undefined4 *)(in_ECX + 4)) {
   case 2:
     ppuStack_168 = (undefined1 **)0x73d338;
-    FUN_00631550();
+    AK::SoundEngine::RenderAudio_dup();
     piVar5 = DAT_01277b7c;
     uStack_4 = 0;
     if (DAT_0193e588 == 7) {
@@ -4455,7 +4455,7 @@ LAB_0073d3a7:
     case 1:
       if (DAT_010c76b0 < 1) break;
       ppuStack_168 = (undefined1 **)0x73d669;
-      FUN_00631550();
+      AK::SoundEngine::RenderAudio_dup();
       uStack_4 = 4;
       if (DAT_0193e588 == 0) {
         ppuStack_168 = (undefined1 **)0x73d68c;
@@ -4590,7 +4590,7 @@ LAB_0073d5cb:
       break;
     case 0xc:
       ppuStack_168 = (undefined1 **)0x73d7ed;
-      FUN_00631550();
+      AK::SoundEngine::RenderAudio_dup();
       uStack_4 = 5;
       if ((*(uint *)(DAT_01279fd8 + 0x2d0) < 4) &&
          (puStack_148 = *(undefined1 **)(DAT_01279fd8 + 0x2d0),
@@ -4609,7 +4609,7 @@ LAB_0073d5cb:
     goto switchD_0073d532_default;
   case 9:
     ppuStack_168 = (undefined1 **)0x73d3c7;
-    FUN_00631550();
+    AK::SoundEngine::RenderAudio_dup();
     piVar5 = DAT_01277b7c;
     uStack_4 = 1;
     if (DAT_0193e588 == 7) {
@@ -4625,7 +4625,7 @@ LAB_0073d5cb:
           ppuStack_168 = ppuVar6;
           FUN_0068b1e0();
           ppuStack_168 = (undefined1 **)0x73d430;
-          FUN_00631550();
+          AK::SoundEngine::RenderAudio_dup();
           puStack_140 = *(undefined1 **)(DAT_01279fd8 + 0x2d0);
           ppuStack_168 = &puStack_140;
           uStack_4._0_1_ = 2;
@@ -4643,7 +4643,7 @@ LAB_0073d5cb:
     break;
   case 10:
     ppuStack_168 = (undefined1 **)0x73d479;
-    FUN_00631550();
+    AK::SoundEngine::RenderAudio_dup();
     piVar5 = DAT_01277b7c;
     uStack_4 = 3;
     if (DAT_0193e588 == 7) {
@@ -4772,7 +4772,7 @@ void sr::XUISingleVoidPointerCommand::vf00(void)
     ExceptionList = local_c;
     return;
   case 0x20:
-    FUN_00631550();
+    AK::SoundEngine::RenderAudio_dup();
     uStack_4 = 0;
     if (*(uint *)((int)in_ECX + 8) < 4) {
       Netlib::UserIdentifier::ctor_dtor((int)in_ECX + 8);
@@ -5057,7 +5057,7 @@ void sr::XUISetPlayerExcludedMapsCommand::vf00(void)
     iVar4 = FUN_00737990(piVar1);
     *(undefined4 *)(iVar4 + 0x10) = *(undefined4 *)(in_ECX + 0x10);
     *(undefined1 *)(iVar4 + 0xa1) = 1;
-    FUN_00631550(uVar3);
+    AK::SoundEngine::RenderAudio_dup(uVar3);
     uStack_4 = 0;
     Netlib::Moniker::ctor_dtor((&DAT_0153cdc0)[*piVar1] + 8);
     if (DAT_0193e588 == 7) {
@@ -5107,7 +5107,7 @@ void sr::XUISetPlayerMatchSizeCommand::vf00(void)
   if ((*(uint *)(in_ECX + 0xc) < 4) && ((&DAT_0153cdc0)[*piVar1] != 0)) {
     iVar4 = FUN_00737990(piVar1);
     *(undefined4 *)(iVar4 + 0xc4) = *(undefined4 *)(in_ECX + 0x10);
-    FUN_00631550(uVar3);
+    AK::SoundEngine::RenderAudio_dup(uVar3);
     uStack_4 = 0;
     Netlib::Moniker::ctor_dtor((&DAT_0153cdc0)[*piVar1] + 8);
     if (DAT_0193e588 == 7) {
@@ -5425,9 +5425,9 @@ void FUN_0073e930(byte param_1)
 
 
 
-// 0073e960  FUN_0073e960
+// 0073e960  AK::SoundEngine::RenderAudio_dup
 
-void FUN_0073e960(void)
+void AK::SoundEngine::RenderAudio_dup(void)
 
 {
   FUN_0073e730();
@@ -5436,9 +5436,9 @@ void FUN_0073e960(void)
 
 
 
-// 0073e970  FUN_0073e970
+// 0073e970  AK::SoundEngine::RenderAudio_dup
 
-void FUN_0073e970(void)
+void AK::SoundEngine::RenderAudio_dup(void)
 
 {
   FUN_0073e730();
@@ -14227,7 +14227,7 @@ void FUN_0074c620(void)
       (*(char *)(iVar3 + 0xb) != '\0')) && (*(int *)(iVar3 + 0x6c) <= piVar5[1])) {
     FUN_00472900(piVar5,"loading game state");
   }
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   local_4._0_1_ = 1;
   local_4._1_3_ = 0;
   std::bad_alloc::ctor_dtor();
@@ -14364,7 +14364,7 @@ void FUN_0074c950(char param_1,char param_2)
   FUN_00487da0();
   FUN_00487da0();
   iVar7 = DAT_01279074;
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   iStack_4 = 0;
   FUN_00632670();
   bVar8 = DAT_0193e588 != 7;
@@ -14490,7 +14490,7 @@ void FUN_0074c950(char param_1,char param_2)
     }
     FUN_0072dfe0();
   }
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   iVar7 = DAT_0127905c;
   iStack_4 = 2;
   if (DAT_0193e588 == 7) {
@@ -14896,7 +14896,7 @@ void Netlib::DyconetConnectionIdentifier::ctor_dtor(void)
   local_c = ExceptionList;
   local_10 = DAT_01106d90 ^ (uint)auStack_260;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_260 + -0x10));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_260 + -0x10));
   uStack_4 = 0;
   if ((DAT_0193e588 == 7) && (DAT_0193f658 != 0)) {
     w_timeGetTime(&iStack_25c);
@@ -15320,7 +15320,7 @@ void FUN_0074e2c0(void)
   local_10 = DAT_01106d90 ^ (uint)auStack_1e4;
   ExceptionList = &local_c;
   local_1d8 = in_ECX;
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   iVar6 = DAT_01279fd8;
   uStack_4 = 0;
   iStack_1d4 = DAT_01279fd8;
@@ -15534,7 +15534,7 @@ undefined4 FUN_0074e7e0(undefined *param_1)
     puVar6 = puVar6 + 1;
     iVar4 = iVar4 + -1;
   } while (iVar4 != 0);
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   local_4 = 1;
   FUN_006326c0(30000);
   *(undefined1 *)(*(int *)(DAT_01279050 + 0x34) + 0x28) = 1;
@@ -16395,7 +16395,7 @@ void FUN_0074fc00(void)
   puStack_8 = &LAB_00e52488;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   iStack_4 = 0;
   if ((DAT_0193e588 == 7) && ((DAT_0193f480 == 0 || (DAT_0193f480 == 1)))) {
     iVar4 = FUN_00680cd0();
@@ -16583,7 +16583,7 @@ void Netlib::Moniker::ctor_dtor(void)
   else if (*(int *)(in_ECX + 0x20) == 100) {
     *(undefined1 *)(in_ECX + 0x1d1) = 1;
   }
-  FUN_00631550(uVar3);
+  AK::SoundEngine::RenderAudio_dup(uVar3);
   iVar5 = DAT_01277b7c;
   uStack_4 = 0;
   if (DAT_0193e588 == 7) {
@@ -16616,7 +16616,7 @@ void Netlib::Moniker::ctor_dtor(void)
 LAB_0075028c:
   uStack_4 = 0xffffffff;
   FUN_00631560();
-  FUN_00631550(uVar3);
+  AK::SoundEngine::RenderAudio_dup(uVar3);
   iVar5 = DAT_0153cb1c;
   uStack_4 = 1;
   iStack_64 = DAT_0153cb1c;
@@ -16835,7 +16835,7 @@ void sr::srGameType::vf55(void)
   if (cVar1 == '\0') {
     *(undefined1 *)((int)in_ECX + 0x38d) = 0;
     (**(code **)(*in_ECX + 0x28c))(1);
-    FUN_00711c40(*(undefined1 *)((int)in_ECX + 0xe1));
+    AK::SoundEngine::CancelBankCallbackCookie_dup(*(undefined1 *)((int)in_ECX + 0xe1));
   }
   return;
 }
@@ -16880,7 +16880,7 @@ void sr::srGameType::vfA3(char param_1)
       iVar1 = iVar1 + 1;
     } while (iVar1 < 4);
     FUN_00711c00(1);
-    FUN_00711c40(0);
+    AK::SoundEngine::CancelBankCallbackCookie_dup(0);
     return;
   }
   return;
@@ -16912,7 +16912,7 @@ void sr::srGameType::vf2C(char param_1)
       iVar1 = iVar1 + 1;
     } while (iVar1 < 4);
     FUN_00711c00(1);
-    FUN_00711c40(0);
+    AK::SoundEngine::CancelBankCallbackCookie_dup(0);
     return;
   }
   return;
@@ -16937,7 +16937,7 @@ void sr::srGameType::vf72(undefined4 param_1,undefined4 param_2)
   puStack_8 = &LAB_00e52508;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_e + -6));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_e + -6));
   uStack_4 = 0;
   if (DAT_0193e588 == 7) {
     iVar2 = in_ECX[0x32];
@@ -17381,7 +17381,7 @@ void sr::srGameType::vf46(void)
   puStack_8 = &LAB_00e525d6;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_1e + -10));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_1e + -10));
   iStack_4 = 0;
   if ((DAT_0193e588 == 7) && (DAT_0193f672 != '\0')) {
     (**(code **)(*in_ECX + 100))(&uStack_1c);
@@ -17495,7 +17495,7 @@ undefined1 FUN_00751eb0(void)
           if (cVar2 != '\0') {
             local_11 = 1;
           }
-          cVar2 = FUN_007c2d00();
+          cVar2 = AK::SoundEngine::RenderAudio_dup();
           if (cVar2 != '\0') {
             local_11 = 1;
           }
@@ -18162,7 +18162,7 @@ void sr::srGameType::vf5E(void)
   *(undefined1 *)((int)in_ECX + 0x241) = 0;
   *(undefined1 *)(in_ECX + 0x94) = 0;
   (*pcVar1)();
-  FUN_00711c40(*(undefined1 *)((int)in_ECX + 0xe1));
+  AK::SoundEngine::CancelBankCallbackCookie_dup(*(undefined1 *)((int)in_ECX + 0xe1));
   FUN_0067c1a0();
   FUN_0067c160(180000);
   FUN_0070e4e0();
@@ -18234,7 +18234,7 @@ bool FUN_00752a80(int param_1,int *param_2)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   iVar2 = *param_2;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStackY_9c + 0x84));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStackY_9c + 0x84));
   uStack_4 = 0;
   if (DAT_0193e588 == 7) {
     iVar4 = FUN_00680cd0();
@@ -18318,7 +18318,7 @@ void sr::srGameType::vf69(void)
   puStack_8 = &LAB_00e52698;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_1a + -6));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_1a + -6));
   uStack_4 = 0;
   if (DAT_0193e588 == 7) {
     FUN_00681370();
@@ -18785,7 +18785,7 @@ float10 sr::srGameType::vf4C(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   if (*(int *)(in_ECX + 0xa8) == 7) {
-    FUN_00631550(DAT_01106d90 ^ (uint)(auStack_16 + -6));
+    AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_16 + -6));
     uStack_4 = 0;
     if (DAT_0193e588 == 7) {
       iVar1 = FUN_00680cd0();
@@ -19464,7 +19464,7 @@ int FUN_00754c70(uint param_1,int *param_2)
   local_c = ExceptionList;
   uVar3 = DAT_01106d90 ^ (uint)(auStack_2a + -0x12);
   ExceptionList = &local_c;
-  FUN_00631550(uVar3);
+  AK::SoundEngine::RenderAudio_dup(uVar3);
   iVar8 = 0;
   uStack_4 = 0;
   iVar4 = FUN_00680cd0();
@@ -19478,7 +19478,7 @@ int FUN_00754c70(uint param_1,int *param_2)
     uVar5 = (**(code **)(*in_ECX + 0xd0))();
     auStack_1c[0] = 0;
     auStack_1c[1] = 0;
-    FUN_00631550(uVar3);
+    AK::SoundEngine::RenderAudio_dup(uVar3);
     uStack_4 = 1;
     if ((DAT_0193ebec == '\0') && (DAT_0193ebf6 == '\0')) {
       uStack_4 = 0xffffffff;
@@ -19732,7 +19732,7 @@ void sr::srGameType::vf66(void)
   uVar2 = DAT_01106d90 ^ (uint)(auStack_1c + -0x10);
   ExceptionList = &local_c;
   if (*(char *)(in_ECX + 0x5b) != '\0') {
-    FUN_00631550(uVar2);
+    AK::SoundEngine::RenderAudio_dup(uVar2);
     uStack_4 = 0;
     if (DAT_0193e588 == 7) {
       iVar3 = FUN_0063d950();
@@ -19766,7 +19766,7 @@ void sr::srGameType::vf66(void)
     uStack_4 = 0xffffffff;
     FUN_00631560();
   }
-  FUN_00631550(uVar2);
+  AK::SoundEngine::RenderAudio_dup(uVar2);
   uStack_4 = 1;
   if ((DAT_019401c8 == 7) && (DAT_0193e588 == 7)) {
     uVar2 = FUN_00641520();
@@ -19839,7 +19839,7 @@ void FUN_00755460(uint *param_1)
   puStack_8 = &LAB_00e52880;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_16 + -0x12));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_16 + -0x12));
   uStack_4 = 0;
   if (DAT_0193e588 == 7) {
     iVar2 = FUN_00680cd0();
@@ -19915,7 +19915,7 @@ undefined4 * sr::srGameType::vf19(undefined4 *param_1)
   puStack_8 = &LAB_00e528a8;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_e + -6));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_e + -6));
   uStack_4 = 0;
   if (DAT_0193e588 == 7) {
     FUN_00680cd0();
@@ -20860,7 +20860,7 @@ void sr::srGameType::vf79(void)
   pppuStack_d0 = (undefined4 ***)(DAT_01106d90 ^ (uint)(apppwStack_b0 + -7));
   ExceptionList = &local_c;
   ppppuStack_d4 = (undefined4 ****)0x756c62;
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   uStack_4 = 0;
   if (DAT_0193e588 == 7) {
     ppppuStack_d4 = (undefined4 ****)0x756c80;
@@ -21952,7 +21952,7 @@ void sr::srGameType::vfA0
     }
   }
   Netlib::Bitstream::vf04();
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   local_4._0_1_ = 1;
   FUN_0067e980(local_404c);
   FUN_0067ea10(local_404c);
@@ -25107,7 +25107,7 @@ void sr::srGameType::vf77(void)
     ExceptionList = local_c;
     return;
   }
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   iVar5 = 0;
   uStack_4 = 0;
   if (DAT_0193f324 != '\0') goto LAB_0075c82e;

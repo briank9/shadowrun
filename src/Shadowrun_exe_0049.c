@@ -3658,7 +3658,7 @@ undefined4 FUN_009ceb60(void)
     *(undefined4 *)(in_ECX + 0x24) = 0;
   }
   if (*(int *)(in_ECX + 0x74) != 0) {
-    FUN_009c1640(*(int *)(in_ECX + 0x74));
+    AK::SoundEngine::RenderAudio_dup(*(int *)(in_ECX + 0x74));
     w_EnterCriticalSection();
     (**(code **)(**(int **)(in_ECX + 0x74) + 0xc))(&PTR_PTR_0110c810);
     *(undefined4 *)(in_ECX + 0x74) = 0;
@@ -3826,7 +3826,7 @@ int FUN_009cedd0(undefined4 param_1)
   }
   *(undefined4 *)(in_ECX + 0x60) = 0xffffffff;
   if (*(int *)(in_ECX + 0x74) != 0) {
-    FUN_009c1640(*(int *)(in_ECX + 0x74));
+    AK::SoundEngine::RenderAudio_dup(*(int *)(in_ECX + 0x74));
     w_EnterCriticalSection();
     (**(code **)(**(int **)(in_ECX + 0x74) + 0xc))(&PTR_PTR_0110c810);
     *(undefined4 *)(in_ECX + 0x74) = 0;
@@ -3891,7 +3891,7 @@ int FUN_009cedd0(undefined4 param_1)
   if (*(int *)(in_ECX + 0x74) == 0) {
     return iVar4;
   }
-  FUN_009c1640(*(int *)(in_ECX + 0x74));
+  AK::SoundEngine::RenderAudio_dup(*(int *)(in_ECX + 0x74));
   w_EnterCriticalSection();
   (**(code **)(**(int **)(in_ECX + 0x74) + 0xc))(&PTR_PTR_0110c810);
   *(undefined4 *)(in_ECX + 0x74) = 0;
@@ -5561,7 +5561,7 @@ undefined4 FUN_009d0b50(void)
     *(undefined4 *)(in_ECX + 0x98) = 0;
   }
   if (*(int *)(in_ECX + 0xb0) != 0) {
-    FUN_009c1640(*(int *)(in_ECX + 0xb0));
+    AK::SoundEngine::RenderAudio_dup(*(int *)(in_ECX + 0xb0));
     w_EnterCriticalSection();
     (**(code **)(**(int **)(in_ECX + 0xb0) + 0xc))(&PTR_PTR_0110c810);
     *(undefined4 *)(in_ECX + 0xb0) = 0;
@@ -5756,7 +5756,7 @@ int FUN_009d0f30(void)
   }
   *(undefined4 *)(in_ECX + 0x9c) = 0xffffffff;
   if (*(int *)(in_ECX + 0xb0) != 0) {
-    FUN_009c1640(*(int *)(in_ECX + 0xb0));
+    AK::SoundEngine::RenderAudio_dup(*(int *)(in_ECX + 0xb0));
     w_EnterCriticalSection();
     (**(code **)(**(int **)(in_ECX + 0xb0) + 0xc))(&PTR_PTR_0110c810);
     *(undefined4 *)(in_ECX + 0xb0) = 0;
@@ -5812,7 +5812,7 @@ int FUN_009d0f30(void)
   if (*(int *)(in_ECX + 0xb0) == 0) {
     return iVar4;
   }
-  FUN_009c1640(*(int *)(in_ECX + 0xb0));
+  AK::SoundEngine::RenderAudio_dup(*(int *)(in_ECX + 0xb0));
   w_EnterCriticalSection();
   (**(code **)(**(int **)(in_ECX + 0xb0) + 0xc))(&PTR_PTR_0110c810);
   *(undefined4 *)(in_ECX + 0xb0) = 0;
@@ -12312,9 +12312,9 @@ int FUN_009d9f00(int param_1)
 
 
 
-// 009d9fb0  FUN_009d9fb0
+// 009d9fb0  AK::SoundEngine::CancelBankCallbackCookie_dup
 
-void FUN_009d9fb0(undefined4 param_1)
+void AK::SoundEngine::CancelBankCallbackCookie_dup(undefined4 param_1)
 
 {
   FUN_009d9f00(param_1);

@@ -4974,7 +4974,7 @@ void Unwind_00e44cce(void)
 void Unwind_00e44d10(void)
 
 {
-  FUN_0064dea0();
+  hkSimpleConstraintContactMgr::vf0B_dup();
   return;
 }
 

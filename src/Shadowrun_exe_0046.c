@@ -8573,9 +8573,9 @@ void FUN_00994c00(int *param_1,int *param_2)
 
 
 
-// 00994cc0  FUN_00994cc0
+// 00994cc0  TnT::CExecuteScriptRequest::vf00_dup
 
-void FUN_00994cc0(byte param_1)
+void TnT::CExecuteScriptRequest::vf00_dup(byte param_1)
 
 {
   FUN_009a9970();
@@ -13357,25 +13357,25 @@ LAB_0099a768:
 // 0099a780  thunk_FUN_009c8fb0
 // (thunk/external - skipped)
 
-// 0099a790  thunk_FUN_009c7ed0
+// 0099a790  AK::SoundEngine::CancelBankCallbackCookie_dup
 // (thunk/external - skipped)
 
 // 0099a7a0  thunk_FUN_009c9030
 // (thunk/external - skipped)
 
-// 0099a7b0  thunk_FUN_009c7ef0
+// 0099a7b0  AK::SoundEngine::CancelBankCallbackCookie_dup
 // (thunk/external - skipped)
 
 // 0099a7c0  thunk_FUN_009c90b0
 // (thunk/external - skipped)
 
-// 0099a7d0  thunk_FUN_009c7f10
+// 0099a7d0  AK::SoundEngine::CancelBankCallbackCookie_dup
 // (thunk/external - skipped)
 
 // 0099a7e0  thunk_FUN_009c9130
 // (thunk/external - skipped)
 
-// 0099a7f0  thunk_FUN_009c7f30
+// 0099a7f0  AK::SoundEngine::CancelBankCallbackCookie_dup
 // (thunk/external - skipped)
 
 // 0099a800  thunk_FUN_009c91b0

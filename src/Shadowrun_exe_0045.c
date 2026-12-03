@@ -8484,7 +8484,7 @@ void FUN_00978420(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   if (DAT_01959e8c != 0) {
-    FUN_00631550(DAT_01106d90 ^ (uint)(auStack_16 + -10));
+    AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_16 + -10));
     uStack_4 = 0;
     if (((DAT_01106ab8 != 0) && (DAT_0193e588 == 7)) && (*(int *)(DAT_0193efb4 + 0x340) != 1)) {
       FUN_00978310();

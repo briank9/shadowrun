@@ -454,7 +454,7 @@ void sr::srGameType::vf01(int *param_1,undefined4 param_2,int param_3)
     if (0x20fffff < (*puVar6 & 0xfff00000)) {
       (**(code **)(*param_1 + 0x18))(in_ECX + 0x1c4,4);
     }
-    FUN_00631550();
+    AK::SoundEngine::RenderAudio_dup();
     uStack_4 = 1;
     if (DAT_0193e588 == 7) {
       iStack_38 = 0x75ea65;
@@ -1203,7 +1203,7 @@ void sr::srGameType::vfA4(int *param_1)
       local_180 = (float)fVar13;
     }
     else if (iVar5 == 1) {
-      FUN_00631550();
+      AK::SoundEngine::RenderAudio_dup();
       uStack_4 = 0;
       if (DAT_0193e588 == 7) {
         dVar1 = *(double *)(DAT_0193f658 + 3000);
@@ -4038,7 +4038,7 @@ void sr::srGameTypeDeathMatch::vf13(void)
   puStack_8 = &LAB_00e534d2;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_aa + -0x12));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_aa + -0x12));
   uStack_4 = 0;
   srGameType::vf13();
   piVar13 = in_ECX + 0x11e;
@@ -5431,7 +5431,7 @@ void sr::srGameTypeExtraction::vf13(void)
   puStack_8 = &LAB_00e53658;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_fe + -0x12));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_fe + -0x12));
   uStack_4 = 0;
   srGameType::vf13();
   puVar1 = (uint *)(in_ECX + 0x104);
@@ -8015,7 +8015,7 @@ void sr::srGameTypeCTF::vf13(void)
   puStack_8 = &LAB_00e538c7;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00631550(DAT_01106d90 ^ (uint)(auStack_142 + -0x12));
+  AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_142 + -0x12));
   uStack_4 = 0;
   srGameType::vf13();
   piVar8 = in_ECX + 0x102;
@@ -11779,9 +11779,9 @@ undefined4 sr::srAI::vf83(void)
 
 
 
-// 00770030  FUN_00770030
+// 00770030  gaia::MoverAI::vf7A_dup
 
-void FUN_00770030(void)
+void gaia::MoverAI::vf7A_dup(void)
 
 {
   FUN_005f4d70();
@@ -11829,9 +11829,9 @@ void FUN_00770080(undefined4 param_1)
 
 
 
-// 007700a0  FUN_007700a0
+// 007700a0  gaia::MoverAI::vf7A_dup
 
-void FUN_007700a0(void)
+void gaia::MoverAI::vf7A_dup(void)
 
 {
   FUN_00952bf0();
@@ -20349,7 +20349,7 @@ void sr::srPlayer::vf41(void)
   if (((((&DAT_011e8cf4)[uVar3 * 2] == *(int *)(in_ECX + 0x11c)) && (piVar1 != (int *)0x0)) &&
       (cVar2 = FUN_007afa30(DAT_01106d90 ^ (uint)(auStack_16 + -6)), cVar2 != '\0')) &&
      (cVar2 = (**(code **)(*piVar1 + 0x9c))(), cVar2 != '\0')) {
-    FUN_00631550();
+    AK::SoundEngine::RenderAudio_dup();
     uStack_4 = 0;
     if ((DAT_0193e588 == 7) && ((*(uint *)(DAT_0193f658 + 0xb28) >> 3 & 1) != 0)) {
       FUN_004f1a50(piVar1);
@@ -23733,7 +23733,7 @@ void FUN_00783a50(int param_1)
   puStack_a4 = (undefined1 *)0x783a9f;
   FUN_004e8df0();
   ppuStack_a0 = (undefined1 **)0x783aa4;
-  FUN_00631550();
+  AK::SoundEngine::RenderAudio_dup();
   uStack_c = 0;
   ppuStack_a0 = (undefined1 **)0x783ab9;
   cVar3 = FUN_0063d190();

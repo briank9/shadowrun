@@ -1275,9 +1275,9 @@ undefined4 FUN_0055fa20(undefined4 param_1)
 
 
 
-// 0055fa50  FUN_0055fa50
+// 0055fa50  Havok::hk_00884090_dup
 
-void FUN_0055fa50(int param_1,undefined4 param_2)
+void Havok::hk_00884090_dup(int param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -15640,7 +15640,7 @@ void std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 param_2,ushort *par
   local_10 = (void *)0x0;
   ctor_dtor(&local_10,param_2,*param_3,0,2);
   memcpy_s(local_10,(uint)*param_3 * 2,_Src,(uint)*param_3 * 2);
-  FUN_00536640();
+  DirectX::StaticVB::vf01_dup();
                     /* WARNING: Subroutine does not return */
   FUN_00466680(_Src,DAT_011e86d8);
 }
@@ -18653,9 +18653,9 @@ void FUN_0057c070(byte param_1)
 
 
 
-// 0057c0c0  FUN_0057c0c0
+// 0057c0c0  Havok::hk_00884090_dup
 
-void FUN_0057c0c0(int param_1,undefined4 param_2)
+void Havok::hk_00884090_dup(int param_1,undefined4 param_2)
 
 {
   int iVar1;
