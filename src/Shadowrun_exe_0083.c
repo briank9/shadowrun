@@ -5,7 +5,7 @@
 void Unwind_00e6ba20(void)
 
 {
-  FUN_0077c6f0();
+  Generic::Obfuscated::ctor_dtor();
   return;
 }
 
@@ -16,7 +16,7 @@ void Unwind_00e6ba20(void)
 void Unwind_00e6ba50(void)
 
 {
-  FUN_0077c8e0();
+  Generic::Obfuscated::ctor_dtor();
   return;
 }
 
@@ -30,7 +30,7 @@ void Unwind_00e6ba5e(void)
   int unaff_EBP;
   
   _eh_vector_destructor_iterator_
-            ((void *)(*(int *)(unaff_EBP + -0x10) + 0x134),0xc,0x32,FUN_00976710);
+            ((void *)(*(int *)(unaff_EBP + -0x10) + 0x134),0xc,0x32,Generic::Obfuscated::ctor_dtor);
   return;
 }
 
@@ -44,7 +44,7 @@ void Unwind_00e6ba76(void)
   int unaff_EBP;
   
   _eh_vector_destructor_iterator_
-            ((void *)(*(int *)(unaff_EBP + -0x10) + 0x398),0xc,0x32,FUN_00976710);
+            ((void *)(*(int *)(unaff_EBP + -0x10) + 0x398),0xc,0x32,Generic::Obfuscated::ctor_dtor);
   return;
 }
 
@@ -58,7 +58,7 @@ void Unwind_00e6ba8e(void)
   int unaff_EBP;
   
   _eh_vector_destructor_iterator_
-            ((void *)(*(int *)(unaff_EBP + -0x10) + 0x5f0),0xc,0x32,FUN_00976710);
+            ((void *)(*(int *)(unaff_EBP + -0x10) + 0x5f0),0xc,0x32,Generic::Obfuscated::ctor_dtor);
   return;
 }
 
@@ -102,7 +102,7 @@ void Unwind_00e6bae0(void)
 void Unwind_00e6bb10(void)
 
 {
-  FUN_0065df80();
+  Netlib::Bitstream::ctor_dtor();
   return;
 }
 
@@ -331,7 +331,7 @@ void Unwind_00e6bd1e(void)
 void Unwind_00e6bd50(void)
 
 {
-  FUN_0085ead0();
+  sr::NetUpdate::ctor_dtor();
   return;
 }
 
@@ -342,7 +342,7 @@ void Unwind_00e6bd50(void)
 void Unwind_00e6bd80(void)
 
 {
-  FUN_0085ead0();
+  sr::NetUpdate::ctor_dtor();
   return;
 }
 
@@ -367,7 +367,7 @@ void Unwind_00e6bd88(void)
 void Unwind_00e6bdc0(void)
 
 {
-  FUN_0085ead0();
+  sr::NetUpdate::ctor_dtor();
   return;
 }
 
@@ -378,7 +378,7 @@ void Unwind_00e6bdc0(void)
 void Unwind_00e6bdf0(void)
 
 {
-  FUN_0085ead0();
+  sr::NetUpdate::ctor_dtor();
   return;
 }
 
@@ -389,7 +389,7 @@ void Unwind_00e6bdf0(void)
 void Unwind_00e6be20(void)
 
 {
-  FUN_0085ead0();
+  sr::NetUpdate::ctor_dtor();
   return;
 }
 
@@ -400,7 +400,7 @@ void Unwind_00e6be20(void)
 void Unwind_00e6be50(void)
 
 {
-  FUN_00490210();
+  IO::DynamicStream::ctor_dtor();
   return;
 }
 
@@ -411,7 +411,7 @@ void Unwind_00e6be50(void)
 void Unwind_00e6be5b(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -422,7 +422,7 @@ void Unwind_00e6be5b(void)
 void Unwind_00e6bea0(void)
 
 {
-  FUN_00987650();
+  TnT::IUploadManager::ctor_dtor();
   return;
 }
 
@@ -433,7 +433,7 @@ void Unwind_00e6bea0(void)
 void Unwind_00e6bed0(void)
 
 {
-  FUN_00987650();
+  TnT::IUploadManager::ctor_dtor();
   return;
 }
 
@@ -800,7 +800,7 @@ void Unwind_00e6c120(void)
 void Unwind_00e6c150(void)
 
 {
-  FUN_00985680();
+  TnT::IUploadManager::ctor_dtor();
   return;
 }
 
@@ -858,7 +858,7 @@ void Unwind_00e6c16f(void)
 void Unwind_00e6c1a0(void)
 
 {
-  FUN_00985680();
+  TnT::IUploadManager::ctor_dtor();
   return;
 }
 
@@ -1011,7 +1011,7 @@ void Unwind_00e6c230(void)
 void Unwind_00e6c260(void)
 
 {
-  FUN_00988200();
+  TnT::IUploadRequest::ctor_dtor();
   return;
 }
 
@@ -1094,7 +1094,7 @@ void Unwind_00e6c28c(void)
 void Unwind_00e6c2c0(void)
 
 {
-  FUN_00988200();
+  TnT::IUploadRequest::ctor_dtor();
   return;
 }
 
@@ -1159,7 +1159,7 @@ void Unwind_00e6c2e0(void)
 void Unwind_00e6c310(void)
 
 {
-  FUN_00988200();
+  TnT::IUploadRequest::ctor_dtor();
   return;
 }
 
@@ -1224,7 +1224,7 @@ void Unwind_00e6c330(void)
 void Unwind_00e6c360(void)
 
 {
-  FUN_00988200();
+  TnT::IUploadRequest::ctor_dtor();
   return;
 }
 
@@ -1271,7 +1271,7 @@ void Unwind_00e6c374(void)
 void Unwind_00e6c3a0(void)
 
 {
-  FUN_00988200();
+  TnT::IUploadRequest::ctor_dtor();
   return;
 }
 
@@ -1707,7 +1707,7 @@ void Unwind_00e6c75b(void)
 void Unwind_00e6c790(void)
 
 {
-  FUN_0065df80();
+  Netlib::Bitstream::ctor_dtor();
   return;
 }
 
@@ -1718,7 +1718,7 @@ void Unwind_00e6c790(void)
 void Unwind_00e6c7c0(void)
 
 {
-  FUN_0055ab00();
+  Elemental::Snapshot::ctor_dtor();
   return;
 }
 
@@ -1729,7 +1729,7 @@ void Unwind_00e6c7c0(void)
 void Unwind_00e6c7f0(void)
 
 {
-  FUN_00bccad0();
+  DirectX::DeferredDeleteable::ctor_dtor();
   return;
 }
 
@@ -1740,7 +1740,7 @@ void Unwind_00e6c7f0(void)
 void Unwind_00e6c820(void)
 
 {
-  FUN_00bccad0();
+  DirectX::DeferredDeleteable::ctor_dtor();
   return;
 }
 
@@ -1790,7 +1790,7 @@ void Unwind_00e6c8b0(void)
 void Unwind_00e6c8e0(void)
 
 {
-  FUN_00bccad0();
+  DirectX::DeferredDeleteable::ctor_dtor();
   return;
 }
 
@@ -1896,7 +1896,7 @@ void Unwind_00e6c9c0(void)
 void Unwind_00e6c9f0(void)
 
 {
-  FUN_0076d370();
+  DirectX::DeviceBinding::ctor_dtor();
   return;
 }
 
@@ -1907,7 +1907,7 @@ void Unwind_00e6c9f0(void)
 void Unwind_00e6ca20(void)
 
 {
-  FUN_0076d370();
+  DirectX::DeviceBinding::ctor_dtor();
   return;
 }
 
@@ -1918,7 +1918,7 @@ void Unwind_00e6ca20(void)
 void Unwind_00e6ca50(void)
 
 {
-  FUN_00bcf100();
+  DirectX::DeviceBinding::ctor_dtor();
   return;
 }
 
@@ -1984,7 +1984,7 @@ void Unwind_00e6cb10(void)
 void Unwind_00e6cb40(void)
 
 {
-  FUN_0048b7d0();
+  IO::Stream::ctor_dtor();
   return;
 }
 
@@ -2017,7 +2017,7 @@ void Unwind_00e6cb53(void)
 void Unwind_00e6cb5e(void)
 
 {
-  FUN_00484c20();
+  IO::Stream::ctor_dtor();
   return;
 }
 
@@ -2028,7 +2028,7 @@ void Unwind_00e6cb5e(void)
 void Unwind_00e6cb90(void)
 
 {
-  FUN_0048b7d0();
+  IO::Stream::ctor_dtor();
   return;
 }
 
@@ -2061,7 +2061,7 @@ void Unwind_00e6cba3(void)
 void Unwind_00e6cbae(void)
 
 {
-  FUN_00484c20();
+  IO::Stream::ctor_dtor();
   return;
 }
 
@@ -2072,7 +2072,7 @@ void Unwind_00e6cbae(void)
 void Unwind_00e6cbe0(void)
 
 {
-  FUN_0048b7d0();
+  IO::Stream::ctor_dtor();
   return;
 }
 
@@ -2105,7 +2105,7 @@ void Unwind_00e6cbf3(void)
 void Unwind_00e6cbfe(void)
 
 {
-  FUN_00484c20();
+  IO::Stream::ctor_dtor();
   return;
 }
 
@@ -2163,7 +2163,7 @@ void Unwind_00e6cc90(void)
 void Unwind_00e6ccc0(void)
 
 {
-  FUN_00506440();
+  hkCdBodyPairCollector::ctor_dtor();
   return;
 }
 
@@ -2187,7 +2187,7 @@ void Unwind_00e6cccb(void)
 void Unwind_00e6cd00(void)
 
 {
-  FUN_00506440();
+  hkCdBodyPairCollector::ctor_dtor();
   return;
 }
 
@@ -2817,7 +2817,7 @@ void FUN_00eaa0a0(void)
 {
   undefined4 local_80;
   
-  FUN_00a58b60(0);
+  hkStorageMeshShape::ctor_dtor(0);
   _DAT_0195c2b4 = "hkStorageMeshShape";
   _DAT_0195c2b8 = &LAB_00a58cf0;
   _DAT_0195c2bc = &LAB_00a584b0;
@@ -2836,7 +2836,7 @@ void FUN_00eaa0e0(void)
 {
   undefined4 local_90;
   
-  FUN_00a59830(0);
+  hkStorageExtendedMeshShape::ctor_dtor(0);
   _DAT_0195c2c4 = "hkStorageExtendedMeshShape";
   _DAT_0195c2c8 = &LAB_00a5a390;
   _DAT_0195c2cc = &LAB_00a597a0;
@@ -2855,7 +2855,7 @@ void FUN_00eaa130(void)
 {
   undefined4 local_90;
   
-  FUN_00a60cc0(0);
+  hkShapeContainer::ctor_dtor(0);
   _DAT_0195c2d4 = "hkMoppEmbeddedShape";
   _DAT_0195c2d8 = &LAB_00a60f90;
   _DAT_0195c2dc = &LAB_00a600a0;
@@ -2874,7 +2874,7 @@ void FUN_00eaa180(void)
 {
   undefined4 local_70;
   
-  FUN_00a626a0(0);
+  hkShapeContainer::ctor_dtor(0);
   _DAT_0195c2e4 = "hkMeshShape";
   _DAT_0195c2e8 = &LAB_00a62710;
   _DAT_0195c2ec = &LAB_00a61e60;
@@ -2884,18 +2884,18 @@ void FUN_00eaa180(void)
 
 
 
-// 00eaa1c0  FUN_00eaa1c0
+// 00eaa1c0  hkFastMeshShape::ctor_dtor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00eaa1c0(void)
+void hkFastMeshShape::ctor_dtor(void)
 
 {
-  FUN_00a626a0(0);
+  hkShapeContainer::ctor_dtor(0);
   _DAT_0195c2f4 = "hkFastMeshShape";
-  _DAT_0195c2f8 = FUN_00a63990;
+  _DAT_0195c2f8 = ctor_dtor;
   _DAT_0195c2fc = &LAB_00a63870;
-  _DAT_0195c300 = hkFastMeshShape::vftable;
+  _DAT_0195c300 = vftable;
   return;
 }
 
@@ -2910,7 +2910,7 @@ void FUN_00eaa210(void)
 {
   undefined4 local_70;
   
-  FUN_00a64e80(0);
+  hkShapeContainer::ctor_dtor(0);
   _DAT_0195c304 = "hkExtendedMeshShape";
   _DAT_0195c308 = &LAB_00a64fe0;
   _DAT_0195c30c = &LAB_00a63af0;
@@ -2920,45 +2920,45 @@ void FUN_00eaa210(void)
 
 
 
-// 00ee1670  FUN_00ee1670
+// 00ee1670  hkSimpleShapePhantom::ctor_dtor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00ee1670(void)
+void hkSimpleShapePhantom::ctor_dtor(void)
 
 {
-  FUN_00ac1b60(0);
+  hkWorldObject::ctor_dtor(0);
   _DAT_01985028 = "hkSimpleShapePhantom";
-  _DAT_0198502c = FUN_00aadc50;
+  _DAT_0198502c = ctor_dtor;
   _DAT_01985030 = &LAB_00aad6e0;
-  _DAT_01985034 = hkSimpleShapePhantom::vftable;
+  _DAT_01985034 = vftable;
   return;
 }
 
 
 
-// 00ee2b80  FUN_00ee2b80
+// 00ee2b80  hkRigidBody::ctor_dtor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00ee2b80(void)
+void hkRigidBody::ctor_dtor(void)
 
 {
-  FUN_00ac2970(0);
+  hkThinBoxMotion::ctor_dtor(0);
   _DAT_01985f0c = "hkRigidBody";
-  _DAT_01985f10 = FUN_00ab2790;
+  _DAT_01985f10 = ctor_dtor;
   _DAT_01985f14 = &LAB_00ab26e0;
-  _DAT_01985f18 = hkRigidBody::vftable;
+  _DAT_01985f18 = vftable;
   return;
 }
 
 
 
-// 00ee2bd0  FUN_00ee2bd0
+// 00ee2bd0  hkPoweredChainData::ctor_dtor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00ee2bd0(void)
+void hkPoweredChainData::ctor_dtor(void)
 
 {
   undefined **local_50;
@@ -2966,11 +2966,11 @@ void FUN_00ee2bd0(void)
   undefined4 local_3c;
   
   local_4a = 1;
-  local_50 = hkPoweredChainData::vftable;
+  local_50 = vftable;
   FUN_00ad3210(local_3c);
   FUN_00ad3210(&local_50);
   _DAT_01985f1c = "hkPoweredChainData";
-  _DAT_01985f20 = FUN_00ab51e0;
+  _DAT_01985f20 = ctor_dtor;
   _DAT_01985f24 = &LAB_00ab4d00;
   _DAT_01985f28 = local_50;
   return;
@@ -2978,11 +2978,11 @@ void FUN_00ee2bd0(void)
 
 
 
-// 00ee2c30  FUN_00ee2c30
+// 00ee2c30  hkPointToPathConstraintData::ctor_dtor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00ee2c30(void)
+void hkPointToPathConstraintData::ctor_dtor(void)
 
 {
   undefined4 local_ac;
@@ -2991,17 +2991,17 @@ void FUN_00ee2c30(void)
   _DAT_01985f2c = "hkPointToPathConstraintData";
   _DAT_01985f30 = &LAB_00ab68c0;
   _DAT_01985f34 = &LAB_00ab6830;
-  _DAT_01985f38 = hkPointToPathConstraintData::vftable;
+  _DAT_01985f38 = vftable;
   return;
 }
 
 
 
-// 00ee2c90  FUN_00ee2c90
+// 00ee2c90  hkMalleableConstraintData::ctor_dtor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00ee2c90(void)
+void hkMalleableConstraintData::ctor_dtor(void)
 
 {
   undefined **local_30;
@@ -3009,11 +3009,11 @@ void FUN_00ee2c90(void)
   undefined4 local_18;
   
   local_2a = 1;
-  local_30 = hkMalleableConstraintData::vftable;
+  local_30 = vftable;
   FUN_00ad3210(local_18);
   FUN_00ad3210(&local_30);
   _DAT_01985f3c = "hkMalleableConstraintData";
-  _DAT_01985f40 = FUN_00ab8fc0;
+  _DAT_01985f40 = ctor_dtor;
   _DAT_01985f44 = &LAB_00ab8e40;
   _DAT_01985f48 = local_30;
   return;
@@ -3021,11 +3021,11 @@ void FUN_00ee2c90(void)
 
 
 
-// 00ee2cf0  FUN_00ee2cf0
+// 00ee2cf0  hkGenericConstraintData::ctor_dtor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00ee2cf0(void)
+void hkGenericConstraintData::ctor_dtor(void)
 
 {
   undefined **local_70;
@@ -3033,12 +3033,12 @@ void FUN_00ee2cf0(void)
   undefined4 local_5c;
   
   local_6a = 1;
-  local_70 = hkGenericConstraintData::vftable;
+  local_70 = vftable;
   FUN_00ad3210(local_5c);
   FUN_00ad3780(0);
   FUN_00ad3210(&local_70);
   _DAT_01985f4c = "hkGenericConstraintData";
-  _DAT_01985f50 = FUN_00abc830;
+  _DAT_01985f50 = ctor_dtor;
   _DAT_01985f54 = &LAB_00abbd60;
   _DAT_01985f58 = local_70;
   return;
@@ -3046,28 +3046,28 @@ void FUN_00ee2cf0(void)
 
 
 
-// 00ee2d70  FUN_00ee2d70
+// 00ee2d70  hkCachingShapePhantom::ctor_dtor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00ee2d70(void)
+void hkCachingShapePhantom::ctor_dtor(void)
 
 {
-  FUN_00ac1b60(0);
+  hkWorldObject::ctor_dtor(0);
   _DAT_01985f5c = "hkCachingShapePhantom";
-  _DAT_01985f60 = FUN_00abec00;
+  _DAT_01985f60 = ctor_dtor;
   _DAT_01985f64 = &LAB_00abe510;
-  _DAT_01985f68 = hkCachingShapePhantom::vftable;
+  _DAT_01985f68 = vftable;
   return;
 }
 
 
 
-// 00ee2dc0  FUN_00ee2dc0
+// 00ee2dc0  hkBreakableConstraintData::ctor_dtor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00ee2dc0(void)
+void hkBreakableConstraintData::ctor_dtor(void)
 
 {
   undefined **local_40;
@@ -3075,11 +3075,11 @@ void FUN_00ee2dc0(void)
   undefined4 local_2c;
   
   local_3a = 1;
-  local_40 = hkBreakableConstraintData::vftable;
+  local_40 = vftable;
   FUN_00ad3210(local_2c);
   FUN_00ad3210(&local_40);
   _DAT_01985f6c = "hkBreakableConstraintData";
-  _DAT_01985f70 = FUN_00abf810;
+  _DAT_01985f70 = ctor_dtor;
   _DAT_01985f74 = &LAB_00abf260;
   _DAT_01985f78 = local_40;
   return;
@@ -3087,11 +3087,11 @@ void FUN_00ee2dc0(void)
 
 
 
-// 00ee2e20  FUN_00ee2e20
+// 00ee2e20  hkBallSocketChainData::ctor_dtor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00ee2e20(void)
+void hkBallSocketChainData::ctor_dtor(void)
 
 {
   undefined **local_50;
@@ -3099,11 +3099,11 @@ void FUN_00ee2e20(void)
   undefined4 local_3c;
   
   local_4a = 1;
-  local_50 = hkBallSocketChainData::vftable;
+  local_50 = vftable;
   FUN_00ad3210(local_3c);
   FUN_00ad3210(&local_50);
   _DAT_01985f7c = "hkBallSocketChainData";
-  _DAT_01985f80 = FUN_00ac0300;
+  _DAT_01985f80 = ctor_dtor;
   _DAT_01985f84 = &LAB_00ac0110;
   _DAT_01985f88 = local_50;
   return;
@@ -3111,18 +3111,18 @@ void FUN_00ee2e20(void)
 
 
 
-// 00ee2e80  FUN_00ee2e80
+// 00ee2e80  hkAabbPhantom::ctor_dtor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00ee2e80(void)
+void hkAabbPhantom::ctor_dtor(void)
 
 {
-  FUN_00ac1b60(0);
+  hkWorldObject::ctor_dtor(0);
   _DAT_01985f8c = "hkAabbPhantom";
-  _DAT_01985f90 = FUN_00ac1250;
+  _DAT_01985f90 = ctor_dtor;
   _DAT_01985f94 = &LAB_00ac0a60;
-  _DAT_01985f98 = hkAabbPhantom::vftable;
+  _DAT_01985f98 = vftable;
   return;
 }
 
@@ -3137,7 +3137,7 @@ void FUN_00ee2ed0(void)
 {
   undefined4 local_210;
   
-  FUN_00ac2970(0);
+  hkThinBoxMotion::ctor_dtor(0);
   _DAT_01985f9c = "hkEntity";
   _DAT_01985fa0 = &LAB_00ac2fd0;
   _DAT_01985fa4 = &LAB_00ac21c0;
@@ -3156,7 +3156,7 @@ void FUN_00ee4080(void)
 {
   undefined4 local_50;
   
-  FUN_00b56a60(0);
+  hkShapeCollectionFilter::ctor_dtor(0);
   _DAT_01986c8c = "hkPairwiseCollisionFilter";
   _DAT_01986c90 = &LAB_00b56720;
   _DAT_01986c94 = &LAB_00b563c0;
@@ -3166,18 +3166,18 @@ void FUN_00ee4080(void)
 
 
 
-// 00ee40c0  FUN_00ee40c0
+// 00ee40c0  hkMouseSpringAction::ctor_dtor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00ee40c0(void)
+void hkMouseSpringAction::ctor_dtor(void)
 
 {
-  FUN_00c21610(0,0);
+  hkUnaryAction::ctor_dtor(0,0);
   _DAT_01986c9c = "hkMouseSpringAction";
-  _DAT_01986ca0 = FUN_00b56bb0;
+  _DAT_01986ca0 = ctor_dtor;
   _DAT_01986ca4 = &LAB_00b56bd0;
-  _DAT_01986ca8 = hkMouseSpringAction::vftable;
+  _DAT_01986ca8 = vftable;
   return;
 }
 
@@ -3192,7 +3192,7 @@ void FUN_00ee4110(void)
 {
   undefined4 local_50;
   
-  FUN_00b57fb0(0);
+  hkShapeCollectionFilter::ctor_dtor(0);
   _DAT_01986cac = "hkDisableEntityCollisionFilter";
   _DAT_01986cb0 = &LAB_00b57e20;
   _DAT_01986cb4 = &LAB_00b57c40;
@@ -3211,7 +3211,7 @@ void FUN_00ee4150(void)
 {
   undefined4 local_50;
   
-  FUN_00b58880(0);
+  hkShapeCollectionFilter::ctor_dtor(0);
   _DAT_01986cbc = "hkConstrainedSystemFilter";
   _DAT_01986cc0 = &LAB_00b58770;
   _DAT_01986cc4 = &LAB_00b584e0;

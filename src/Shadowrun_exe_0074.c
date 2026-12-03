@@ -62,7 +62,7 @@ void Unwind_00e502e0(void)
 void Unwind_00e502ee(void)
 
 {
-  FUN_0065df80();
+  Netlib::Bitstream::ctor_dtor();
   return;
 }
 
@@ -277,7 +277,7 @@ void Unwind_00e50540(void)
 void Unwind_00e50570(void)
 
 {
-  FUN_0073b620();
+  sr::XUICommand::ctor_dtor();
   return;
 }
 
@@ -453,7 +453,7 @@ void Unwind_00e506a0(void)
 void Unwind_00e506d0(void)
 
 {
-  FUN_0073b620();
+  sr::XUICommand::ctor_dtor();
   return;
 }
 
@@ -475,7 +475,7 @@ void Unwind_00e506d8(void)
 void Unwind_00e50700(void)
 
 {
-  FUN_0073b620();
+  sr::XUICommand::ctor_dtor();
   return;
 }
 
@@ -497,7 +497,7 @@ void Unwind_00e50708(void)
 void Unwind_00e50730(void)
 
 {
-  FUN_0073b620();
+  sr::XUICommand::ctor_dtor();
   return;
 }
 
@@ -519,7 +519,7 @@ void Unwind_00e50738(void)
 void Unwind_00e50760(void)
 
 {
-  FUN_0073b620();
+  sr::XUICommand::ctor_dtor();
   return;
 }
 
@@ -1091,7 +1091,7 @@ void Unwind_00e50c61(void)
 void Unwind_00e50c90(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -1102,7 +1102,7 @@ void Unwind_00e50c90(void)
 void Unwind_00e50cd0(void)
 
 {
-  FUN_0052e920();
+  Adept::AdeptShellData::ctor_dtor();
   return;
 }
 
@@ -3073,7 +3073,7 @@ void Unwind_00e51678(void)
 void Unwind_00e516b0(void)
 
 {
-  FUN_0052e920();
+  Adept::AdeptShellData::ctor_dtor();
   return;
 }
 
@@ -5246,7 +5246,7 @@ void Unwind_00e52284(void)
 void Unwind_00e5228c(void)
 
 {
-  thunk_FUN_004025b0();
+  w_LeaveCriticalSection();
   return;
 }
 
@@ -5257,7 +5257,7 @@ void Unwind_00e5228c(void)
 void Unwind_00e52294(void)
 
 {
-  thunk_FUN_004025b0();
+  w_LeaveCriticalSection();
   return;
 }
 
@@ -5323,7 +5323,7 @@ void Unwind_00e52310(void)
 void Unwind_00e52350(void)
 
 {
-  thunk_FUN_004025b0();
+  w_LeaveCriticalSection();
   return;
 }
 
@@ -5334,7 +5334,7 @@ void Unwind_00e52350(void)
 void Unwind_00e52358(void)
 
 {
-  thunk_FUN_004025b0();
+  w_LeaveCriticalSection();
   return;
 }
 
@@ -5345,7 +5345,7 @@ void Unwind_00e52358(void)
 void Unwind_00e52360(void)
 
 {
-  thunk_FUN_004025b0();
+  w_LeaveCriticalSection();
   return;
 }
 
@@ -5356,7 +5356,7 @@ void Unwind_00e52360(void)
 void Unwind_00e52368(void)
 
 {
-  thunk_FUN_004025b0();
+  w_LeaveCriticalSection();
   return;
 }
 
@@ -5367,7 +5367,7 @@ void Unwind_00e52368(void)
 void Unwind_00e52370(void)
 
 {
-  thunk_FUN_004025b0();
+  w_LeaveCriticalSection();
   return;
 }
 

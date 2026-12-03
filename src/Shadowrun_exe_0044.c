@@ -1,21 +1,21 @@
 // Ghidra decompile of Shadowrun.exe - chunk 44
 
-// 00938e20  FUN_00938e20
+// 00938e20  sr::StateOfTheWorldChange::ctor_dtor
 
-void FUN_00938e20(void)
+void sr::StateOfTheWorldChange::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::StateOfTheWorldChange::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00938e30  FUN_00938e30
+// 00938e30  sr::StateOfTheWorldChange::vf02
 
-void FUN_00938e30(void)
+void sr::StateOfTheWorldChange::vf02(void)
 
 {
   return;
@@ -23,9 +23,9 @@ void FUN_00938e30(void)
 
 
 
-// 00938e40  FUN_00938e40
+// 00938e40  sr::StateOfTheWorldChange::vf03
 
-void FUN_00938e40(void)
+void sr::StateOfTheWorldChange::vf03(void)
 
 {
   int in_ECX;
@@ -36,9 +36,9 @@ void FUN_00938e40(void)
 
 
 
-// 00938e50  FUN_00938e50
+// 00938e50  sr::StateOfTheWorldChange::vf04
 
-void FUN_00938e50(void)
+void sr::StateOfTheWorldChange::vf04(void)
 
 {
   return;
@@ -46,9 +46,9 @@ void FUN_00938e50(void)
 
 
 
-// 00938e70  FUN_00938e70
+// 00938e70  w_LeaveCriticalSection
 
-void FUN_00938e70(void)
+void w_LeaveCriticalSection(void)
 
 {
   int *in_ECX;
@@ -59,9 +59,9 @@ void FUN_00938e70(void)
 
 
 
-// 009390d0  FUN_009390d0
+// 009390d0  sr::PlayerAddedChange::vf01
 
-undefined4 FUN_009390d0(void)
+undefined4 sr::PlayerAddedChange::vf01(void)
 
 {
   return 0;
@@ -69,14 +69,14 @@ undefined4 FUN_009390d0(void)
 
 
 
-// 00939140  FUN_00939140
+// 00939140  sr::PlayerAddedChange::vf00
 
-void FUN_00939140(byte param_1)
+void sr::PlayerAddedChange::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::StateOfTheWorldChange::vftable;
+  *in_ECX = StateOfTheWorldChange::vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -86,9 +86,9 @@ void FUN_00939140(byte param_1)
 
 
 
-// 009391b0  FUN_009391b0
+// 009391b0  sr::PlayerAbandonedChange::vf01
 
-undefined4 FUN_009391b0(void)
+undefined4 sr::PlayerAbandonedChange::vf01(void)
 
 {
   return 2;
@@ -96,14 +96,14 @@ undefined4 FUN_009391b0(void)
 
 
 
-// 00939250  FUN_00939250
+// 00939250  sr::PlayerAbandonedChange::vf00
 
-void FUN_00939250(byte param_1)
+void sr::PlayerAbandonedChange::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::StateOfTheWorldChange::vftable;
+  *in_ECX = StateOfTheWorldChange::vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -113,9 +113,9 @@ void FUN_00939250(byte param_1)
 
 
 
-// 009392c0  FUN_009392c0
+// 009392c0  sr::PlayerAlignmentChange::vf01
 
-undefined4 FUN_009392c0(void)
+undefined4 sr::PlayerAlignmentChange::vf01(void)
 
 {
   return 1;
@@ -123,14 +123,14 @@ undefined4 FUN_009392c0(void)
 
 
 
-// 00939360  FUN_00939360
+// 00939360  sr::PlayerAlignmentChange::vf00
 
-void FUN_00939360(byte param_1)
+void sr::PlayerAlignmentChange::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::StateOfTheWorldChange::vftable;
+  *in_ECX = StateOfTheWorldChange::vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -140,9 +140,9 @@ void FUN_00939360(byte param_1)
 
 
 
-// 009393d0  FUN_009393d0
+// 009393d0  sr::PlayerRemovedChange::vf01
 
-undefined4 FUN_009393d0(void)
+undefined4 sr::PlayerRemovedChange::vf01(void)
 
 {
   return 3;
@@ -150,14 +150,14 @@ undefined4 FUN_009393d0(void)
 
 
 
-// 00939470  FUN_00939470
+// 00939470  sr::PlayerRemovedChange::vf00
 
-void FUN_00939470(byte param_1)
+void sr::PlayerRemovedChange::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::StateOfTheWorldChange::vftable;
+  *in_ECX = StateOfTheWorldChange::vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -167,9 +167,9 @@ void FUN_00939470(byte param_1)
 
 
 
-// 009394e0  FUN_009394e0
+// 009394e0  sr::PlayerBindBipedChange::vf01
 
-undefined4 FUN_009394e0(void)
+undefined4 sr::PlayerBindBipedChange::vf01(void)
 
 {
   return 8;
@@ -177,14 +177,14 @@ undefined4 FUN_009394e0(void)
 
 
 
-// 00939580  FUN_00939580
+// 00939580  sr::PlayerBindBipedChange::vf00
 
-void FUN_00939580(byte param_1)
+void sr::PlayerBindBipedChange::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::StateOfTheWorldChange::vftable;
+  *in_ECX = StateOfTheWorldChange::vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -194,9 +194,9 @@ void FUN_00939580(byte param_1)
 
 
 
-// 009395f0  FUN_009395f0
+// 009395f0  sr::PlayerConnectToWorldChange::vf01
 
-undefined4 FUN_009395f0(void)
+undefined4 sr::PlayerConnectToWorldChange::vf01(void)
 
 {
   return 0x16;
@@ -204,14 +204,14 @@ undefined4 FUN_009395f0(void)
 
 
 
-// 00939690  FUN_00939690
+// 00939690  sr::PlayerConnectToWorldChange::vf00
 
-void FUN_00939690(byte param_1)
+void sr::PlayerConnectToWorldChange::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::StateOfTheWorldChange::vftable;
+  *in_ECX = StateOfTheWorldChange::vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -221,9 +221,9 @@ void FUN_00939690(byte param_1)
 
 
 
-// 009396f0  FUN_009396f0
+// 009396f0  sr::EntityAddedChange::vf01
 
-undefined4 FUN_009396f0(void)
+undefined4 sr::EntityAddedChange::vf01(void)
 
 {
   return 4;
@@ -231,14 +231,14 @@ undefined4 FUN_009396f0(void)
 
 
 
-// 00939780  FUN_00939780
+// 00939780  sr::EntityAddedChange::vf00
 
-void FUN_00939780(byte param_1)
+void sr::EntityAddedChange::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::StateOfTheWorldChange::vftable;
+  *in_ECX = StateOfTheWorldChange::vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -248,9 +248,9 @@ void FUN_00939780(byte param_1)
 
 
 
-// 009397d0  FUN_009397d0
+// 009397d0  sr::EntityRemovedChange::vf01
 
-undefined4 FUN_009397d0(void)
+undefined4 sr::EntityRemovedChange::vf01(void)
 
 {
   return 5;
@@ -258,14 +258,14 @@ undefined4 FUN_009397d0(void)
 
 
 
-// 00939850  FUN_00939850
+// 00939850  sr::EntityRemovedChange::vf00
 
-void FUN_00939850(byte param_1)
+void sr::EntityRemovedChange::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::StateOfTheWorldChange::vftable;
+  *in_ECX = StateOfTheWorldChange::vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -275,9 +275,9 @@ void FUN_00939850(byte param_1)
 
 
 
-// 009398a0  FUN_009398a0
+// 009398a0  sr::EntityAlignmentChange::vf01
 
-undefined4 FUN_009398a0(void)
+undefined4 sr::EntityAlignmentChange::vf01(void)
 
 {
   return 6;
@@ -285,14 +285,14 @@ undefined4 FUN_009398a0(void)
 
 
 
-// 00939920  FUN_00939920
+// 00939920  sr::EntityAlignmentChange::vf00
 
-void FUN_00939920(byte param_1)
+void sr::EntityAlignmentChange::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::StateOfTheWorldChange::vftable;
+  *in_ECX = StateOfTheWorldChange::vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -302,9 +302,9 @@ void FUN_00939920(byte param_1)
 
 
 
-// 00939970  FUN_00939970
+// 00939970  sr::ObjectGroupIDChange::vf01
 
-undefined4 FUN_00939970(void)
+undefined4 sr::ObjectGroupIDChange::vf01(void)
 
 {
   return 7;
@@ -312,14 +312,14 @@ undefined4 FUN_00939970(void)
 
 
 
-// 009399f0  FUN_009399f0
+// 009399f0  sr::ObjectGroupIDChange::vf00
 
-void FUN_009399f0(byte param_1)
+void sr::ObjectGroupIDChange::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::StateOfTheWorldChange::vftable;
+  *in_ECX = StateOfTheWorldChange::vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -329,9 +329,9 @@ void FUN_009399f0(byte param_1)
 
 
 
-// 00939a60  FUN_00939a60
+// 00939a60  sr::PlayerSpectatorChange::vf01
 
-undefined4 FUN_00939a60(void)
+undefined4 sr::PlayerSpectatorChange::vf01(void)
 
 {
   return 0x15;
@@ -339,14 +339,14 @@ undefined4 FUN_00939a60(void)
 
 
 
-// 00939b00  FUN_00939b00
+// 00939b00  sr::PlayerSpectatorChange::vf00
 
-void FUN_00939b00(byte param_1)
+void sr::PlayerSpectatorChange::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::StateOfTheWorldChange::vftable;
+  *in_ECX = StateOfTheWorldChange::vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -356,9 +356,9 @@ void FUN_00939b00(byte param_1)
 
 
 
-// 00939b70  FUN_00939b70
+// 00939b70  sr::PlayerInventoryChange::vf01
 
-undefined4 FUN_00939b70(void)
+undefined4 sr::PlayerInventoryChange::vf01(void)
 
 {
   return 9;
@@ -366,14 +366,14 @@ undefined4 FUN_00939b70(void)
 
 
 
-// 00939c10  FUN_00939c10
+// 00939c10  sr::PlayerInventoryChange::vf00
 
-void FUN_00939c10(byte param_1)
+void sr::PlayerInventoryChange::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::StateOfTheWorldChange::vftable;
+  *in_ECX = StateOfTheWorldChange::vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -383,9 +383,9 @@ void FUN_00939c10(byte param_1)
 
 
 
-// 00939c60  FUN_00939c60
+// 00939c60  sr::BipedWeaponChange::vf01
 
-undefined4 FUN_00939c60(void)
+undefined4 sr::BipedWeaponChange::vf01(void)
 
 {
   return 0xb;
@@ -393,14 +393,14 @@ undefined4 FUN_00939c60(void)
 
 
 
-// 00939ce0  FUN_00939ce0
+// 00939ce0  sr::BipedWeaponChange::vf00
 
-void FUN_00939ce0(byte param_1)
+void sr::BipedWeaponChange::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::StateOfTheWorldChange::vftable;
+  *in_ECX = StateOfTheWorldChange::vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -410,9 +410,9 @@ void FUN_00939ce0(byte param_1)
 
 
 
-// 00939d30  FUN_00939d30
+// 00939d30  sr::BipedProjectileChange::vf01
 
-undefined4 FUN_00939d30(void)
+undefined4 sr::BipedProjectileChange::vf01(void)
 
 {
   return 0xe;
@@ -420,14 +420,14 @@ undefined4 FUN_00939d30(void)
 
 
 
-// 00939db0  FUN_00939db0
+// 00939db0  sr::BipedProjectileChange::vf00
 
-void FUN_00939db0(byte param_1)
+void sr::BipedProjectileChange::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::StateOfTheWorldChange::vftable;
+  *in_ECX = StateOfTheWorldChange::vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -437,9 +437,9 @@ void FUN_00939db0(byte param_1)
 
 
 
-// 00939e00  FUN_00939e00
+// 00939e00  sr::BipedInventoryChange::vf01
 
-undefined4 FUN_00939e00(void)
+undefined4 sr::BipedInventoryChange::vf01(void)
 
 {
   return 10;
@@ -447,14 +447,14 @@ undefined4 FUN_00939e00(void)
 
 
 
-// 00939e80  FUN_00939e80
+// 00939e80  sr::BipedInventoryChange::vf00
 
-void FUN_00939e80(byte param_1)
+void sr::BipedInventoryChange::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::StateOfTheWorldChange::vftable;
+  *in_ECX = StateOfTheWorldChange::vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -464,9 +464,9 @@ void FUN_00939e80(byte param_1)
 
 
 
-// 00939ed0  FUN_00939ed0
+// 00939ed0  sr::BipedSlaveChange::vf01
 
-undefined4 FUN_00939ed0(void)
+undefined4 sr::BipedSlaveChange::vf01(void)
 
 {
   return 0xc;
@@ -474,14 +474,14 @@ undefined4 FUN_00939ed0(void)
 
 
 
-// 00939f50  FUN_00939f50
+// 00939f50  sr::BipedSlaveChange::vf00
 
-void FUN_00939f50(byte param_1)
+void sr::BipedSlaveChange::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::StateOfTheWorldChange::vftable;
+  *in_ECX = StateOfTheWorldChange::vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -491,9 +491,9 @@ void FUN_00939f50(byte param_1)
 
 
 
-// 00939fa0  FUN_00939fa0
+// 00939fa0  sr::WorldResetChange::vf01
 
-undefined4 FUN_00939fa0(void)
+undefined4 sr::WorldResetChange::vf01(void)
 
 {
   return 0xd;
@@ -501,14 +501,14 @@ undefined4 FUN_00939fa0(void)
 
 
 
-// 0093a020  FUN_0093a020
+// 0093a020  sr::WorldResetChange::vf00
 
-void FUN_0093a020(byte param_1)
+void sr::WorldResetChange::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::StateOfTheWorldChange::vftable;
+  *in_ECX = StateOfTheWorldChange::vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -518,9 +518,9 @@ void FUN_0093a020(byte param_1)
 
 
 
-// 0093a080  FUN_0093a080
+// 0093a080  sr::BipedBleedOutChange::vf01
 
-undefined4 FUN_0093a080(void)
+undefined4 sr::BipedBleedOutChange::vf01(void)
 
 {
   return 0x10;
@@ -528,14 +528,14 @@ undefined4 FUN_0093a080(void)
 
 
 
-// 0093a110  FUN_0093a110
+// 0093a110  sr::BipedBleedOutChange::vf00
 
-void FUN_0093a110(byte param_1)
+void sr::BipedBleedOutChange::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::StateOfTheWorldChange::vftable;
+  *in_ECX = StateOfTheWorldChange::vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -545,9 +545,9 @@ void FUN_0093a110(byte param_1)
 
 
 
-// 0093a180  FUN_0093a180
+// 0093a180  sr::PlayerRespawnSync::vf01
 
-undefined4 FUN_0093a180(void)
+undefined4 sr::PlayerRespawnSync::vf01(void)
 
 {
   return 0x11;
@@ -555,14 +555,14 @@ undefined4 FUN_0093a180(void)
 
 
 
-// 0093a220  FUN_0093a220
+// 0093a220  sr::PlayerRespawnSync::vf00
 
-void FUN_0093a220(byte param_1)
+void sr::PlayerRespawnSync::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::StateOfTheWorldChange::vftable;
+  *in_ECX = StateOfTheWorldChange::vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -572,9 +572,9 @@ void FUN_0093a220(byte param_1)
 
 
 
-// 0093a270  FUN_0093a270
+// 0093a270  sr::WeaponAmmoChange::vf01
 
-undefined4 FUN_0093a270(void)
+undefined4 sr::WeaponAmmoChange::vf01(void)
 
 {
   return 0x12;
@@ -582,14 +582,14 @@ undefined4 FUN_0093a270(void)
 
 
 
-// 0093a2f0  FUN_0093a2f0
+// 0093a2f0  sr::WeaponAmmoChange::vf00
 
-void FUN_0093a2f0(byte param_1)
+void sr::WeaponAmmoChange::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::StateOfTheWorldChange::vftable;
+  *in_ECX = StateOfTheWorldChange::vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -599,9 +599,9 @@ void FUN_0093a2f0(byte param_1)
 
 
 
-// 0093a360  FUN_0093a360
+// 0093a360  sr::PlayerObserveBipedChange::vf01
 
-undefined4 FUN_0093a360(void)
+undefined4 sr::PlayerObserveBipedChange::vf01(void)
 
 {
   return 0x13;
@@ -609,14 +609,14 @@ undefined4 FUN_0093a360(void)
 
 
 
-// 0093a400  FUN_0093a400
+// 0093a400  sr::PlayerObserveBipedChange::vf00
 
-void FUN_0093a400(byte param_1)
+void sr::PlayerObserveBipedChange::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::StateOfTheWorldChange::vftable;
+  *in_ECX = StateOfTheWorldChange::vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -626,9 +626,9 @@ void FUN_0093a400(byte param_1)
 
 
 
-// 0093a450  FUN_0093a450
+// 0093a450  sr::MinionSealChange::vf01
 
-undefined4 FUN_0093a450(void)
+undefined4 sr::MinionSealChange::vf01(void)
 
 {
   return 0x14;
@@ -636,14 +636,14 @@ undefined4 FUN_0093a450(void)
 
 
 
-// 0093a4d0  FUN_0093a4d0
+// 0093a4d0  sr::MinionSealChange::vf00
 
-void FUN_0093a4d0(byte param_1)
+void sr::MinionSealChange::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::StateOfTheWorldChange::vftable;
+  *in_ECX = StateOfTheWorldChange::vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -653,14 +653,14 @@ void FUN_0093a4d0(byte param_1)
 
 
 
-// 0093a500  FUN_0093a500
+// 0093a500  sr::StateOfTheWorldChange::vf00
 
-void FUN_0093a500(byte param_1)
+void sr::StateOfTheWorldChange::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::StateOfTheWorldChange::vftable;
+  *in_ECX = vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -773,9 +773,9 @@ void FUN_0093a780(void)
 
 
 
-// 0093a870  FUN_0093a870
+// 0093a870  sr::BipedResurrectionChange::vf01
 
-undefined4 FUN_0093a870(void)
+undefined4 sr::BipedResurrectionChange::vf01(void)
 
 {
   return 0xf;
@@ -783,37 +783,37 @@ undefined4 FUN_0093a870(void)
 
 
 
-// 0093a880  FUN_0093a880
+// 0093a880  sr::StateOfTheWorldChange::ctor_dtor
 
-void FUN_0093a880(void)
+void sr::StateOfTheWorldChange::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::BipedResurrectionChange::vftable;
+  *in_ECX = BipedResurrectionChange::vftable;
   if (in_ECX[3] != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX[3],DAT_011e86d8);
   }
-  *in_ECX = sr::StateOfTheWorldChange::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 0093a920  FUN_0093a920
+// 0093a920  sr::BipedResurrectionChange::vf00
 
-void FUN_0093a920(byte param_1)
+void sr::BipedResurrectionChange::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::BipedResurrectionChange::vftable;
+  *in_ECX = vftable;
   if (in_ECX[3] != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX[3],DAT_011e86d8);
   }
-  *in_ECX = sr::StateOfTheWorldChange::vftable;
+  *in_ECX = StateOfTheWorldChange::vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -837,9 +837,9 @@ void FUN_0093aa10(void)
 
 
 
-// 0093aa40  FUN_0093aa40
+// 0093aa40  std::length_error::ctor_dtor
 
-void FUN_0093aa40(uint param_1)
+void std::length_error::ctor_dtor(uint param_1)
 
 {
   int in_ECX;
@@ -857,8 +857,8 @@ void FUN_0093aa40(uint param_1)
     std::basic_string<char,std::char_traits<char>,std::allocator<char>_>::
     basic_string<char,std::char_traits<char>,std::allocator<char>_>(local_50,"list<T> too long");
     local_4 = 0;
-    FUN_00408aa0(local_50);
-    local_34[0] = std::length_error::vftable;
+    logic_error::ctor_dtor(local_50);
+    local_34[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_34,(ThrowInfo *)&DAT_010509d0);
   }
@@ -904,9 +904,9 @@ void FUN_0093ab80(void)
 
 
 
-// 0093ac30  FUN_0093ac30
+// 0093ac30  std::bad_alloc::ctor_dtor
 
-void FUN_0093ac30(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   int iVar1;
@@ -915,7 +915,7 @@ void FUN_0093ac30(void)
   iVar1 = FUN_004665d0(0xc,DAT_01942e4c);
   if (iVar1 == 0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_01106450,1);
-    local_c[0] = std::bad_alloc::vftable;
+    local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
   }
@@ -928,9 +928,9 @@ void FUN_0093ac30(void)
 
 
 
-// 0093ac90  FUN_0093ac90
+// 0093ac90  std::bad_alloc::ctor_dtor
 
-void FUN_0093ac90(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
+void std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
 
 {
   undefined4 *puVar1;
@@ -939,7 +939,7 @@ void FUN_0093ac90(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
   puVar1 = (undefined4 *)FUN_004665d0(0xc,DAT_01942e4c);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_01106450,1);
-    local_c[0] = std::bad_alloc::vftable;
+    local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
   }
@@ -1005,7 +1005,7 @@ void FUN_0093ad90(void)
   undefined4 uVar1;
   int in_ECX;
   
-  uVar1 = FUN_0093ac30();
+  uVar1 = std::bad_alloc::ctor_dtor();
   *(undefined4 *)(in_ECX + 4) = uVar1;
   *(undefined4 *)(in_ECX + 8) = 0;
   return;
@@ -1078,7 +1078,7 @@ uint FUN_0093ae50(int *param_1,undefined4 param_2,undefined4 param_3,undefined1 
   FUN_0065d700(&local_30,0x20);
   local_38 = (int *)0x0;
   local_28 = iVar1;
-  piVar3 = (int *)FUN_0093ac30();
+  piVar3 = (int *)std::bad_alloc::ctor_dtor();
   local_10 = 0;
   local_4 = 0;
   local_14 = piVar3;
@@ -1090,8 +1090,8 @@ uint FUN_0093ae50(int *param_1,undefined4 param_2,undefined4 param_3,undefined1 
       piVar5 = local_24;
       if (9 < (int)local_38) break;
       local_34 = (int *)local_24[2];
-      iVar4 = FUN_0093ac90(piVar3,piVar3[1],&local_34);
-      FUN_0093aa40(1);
+      iVar4 = std::bad_alloc::ctor_dtor(piVar3,piVar3[1],&local_34);
+      std::length_error::ctor_dtor(1);
       piVar3[1] = iVar4;
       **(int **)(iVar4 + 4) = iVar4;
       piVar6 = (int *)*piVar5;
@@ -1198,28 +1198,28 @@ void FUN_0093b1a0(undefined4 param_1)
   local_c = ExceptionList;
   local_10 = DAT_01106d90 ^ (uint)auStack_4078;
   ExceptionList = &local_c;
-  local_4070 = (int *)FUN_007230d0(DAT_01106d90 ^ (uint)(auStack_4078 + -0xc));
+  local_4070 = (int *)std::bad_alloc::ctor_dtor(DAT_01106d90 ^ (uint)(auStack_4078 + -0xc));
   local_406c = 0;
   InitializeCriticalSection(&local_4068);
   local_4 = 0;
-  ppuVar3 = &PTR_FUN_01106464;
+  ppuVar3 = &PTR_ctor_dtor_01106464;
   do {
     (*(code *)*ppuVar3)(local_4074);
     ppuVar3 = ppuVar3 + 3;
   } while ((int)ppuVar3 < 0x1106578);
   cStack_4075 = '\0';
   do {
-    FUN_00bcb110(0x35);
+    Adept::NetMessage::ctor_dtor(0x35);
     local_4 = CONCAT31(local_4._1_3_,1);
-    FUN_0065cd70(0);
+    Netlib::Bitstream::vf03(0);
     cVar2 = FUN_0093ae50(local_4074,auStack_404c,0,&cStack_4075);
-    FUN_0065d140();
+    Netlib::Bitstream::vf04();
     uStack_4017 = 1;
     if (cVar2 != '\0') {
-      FUN_0067db50(param_1,auStack_404c,1,0,0,0);
+      PCNetwork::WrapperMessage::ctor_dtor(param_1,auStack_404c,1,0,0,0);
     }
     local_4 = local_4 & 0xffffff00;
-    FUN_0065df80();
+    Netlib::Bitstream::ctor_dtor();
   } while (cStack_4075 == '\0');
   DeleteCriticalSection(&local_4068);
   piVar1 = (int *)*local_4070;
@@ -1252,16 +1252,16 @@ void FUN_0093b390(void)
   local_4 = 0;
   FUN_0065d1c0(DAT_01106d90 ^ (uint)(auStack_e + -6));
   local_4 = 0xffffffff;
-  FUN_0065df80();
+  Netlib::Bitstream::ctor_dtor();
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 0093b3f0  FUN_0093b3f0
+// 0093b3f0  sr::WeaponUpdate::vf0A
 
-void FUN_0093b3f0(void)
+void sr::WeaponUpdate::vf0A(void)
 
 {
   return;
@@ -1269,9 +1269,9 @@ void FUN_0093b3f0(void)
 
 
 
-// 0093b410  FUN_0093b410
+// 0093b410  sr::ProjectileArmedUpdate::vf10
 
-char * FUN_0093b410(void)
+char * sr::ProjectileArmedUpdate::vf10(void)
 
 {
   return "ProjectileArmedUpdate";
@@ -1279,9 +1279,9 @@ char * FUN_0093b410(void)
 
 
 
-// 0093b420  FUN_0093b420
+// 0093b420  sr::ProjectileArmedUpdate::vf11
 
-undefined4 FUN_0093b420(void)
+undefined4 sr::ProjectileArmedUpdate::vf11(void)
 
 {
   return 8;
@@ -1289,9 +1289,9 @@ undefined4 FUN_0093b420(void)
 
 
 
-// 0093b430  FUN_0093b430
+// 0093b430  sr::ProjectileArmedUpdate::vf13
 
-undefined4 FUN_0093b430(void)
+undefined4 sr::ProjectileArmedUpdate::vf13(void)
 
 {
   return 0x15;
@@ -1299,9 +1299,9 @@ undefined4 FUN_0093b430(void)
 
 
 
-// 0093b440  FUN_0093b440
+// 0093b440  sr::ProjectileArmedUpdate::vf14
 
-undefined4 FUN_0093b440(void)
+undefined4 sr::ProjectileArmedUpdate::vf14(void)
 
 {
   return 0x14;
@@ -1309,16 +1309,16 @@ undefined4 FUN_0093b440(void)
 
 
 
-// 0093b450  FUN_0093b450
+// 0093b450  sr::ProjectileArmedUpdate::vf16
 
-void FUN_0093b450(void)
+void sr::ProjectileArmedUpdate::vf16(void)
 
 {
   int in_ECX;
   
   if (*(int *)(in_ECX + 0x60) != 0) {
     if (*(char *)(in_ECX + 0x278) == '\0') {
-      FUN_0085cc80();
+      NetUpdate::vf16();
       return;
     }
     *(undefined4 *)(in_ECX + 0x60) = DAT_0110447c;
@@ -1328,9 +1328,9 @@ void FUN_0093b450(void)
 
 
 
-// 0093b500  FUN_0093b500
+// 0093b500  std::length_error::ctor_dtor
 
-void FUN_0093b500(void)
+void std::length_error::ctor_dtor(void)
 
 {
   basic_string<char,std::char_traits<char>,std::allocator<char>_> local_50 [28];
@@ -1346,23 +1346,23 @@ void FUN_0093b500(void)
   std::basic_string<char,std::char_traits<char>,std::allocator<char>_>::
   basic_string<char,std::char_traits<char>,std::allocator<char>_>(local_50,"vector<T> too long");
   local_4 = 0;
-  FUN_00408aa0(local_50);
-  local_34[0] = std::length_error::vftable;
+  logic_error::ctor_dtor(local_50);
+  local_34[0] = vftable;
                     /* WARNING: Subroutine does not return */
   _CxxThrowException(local_34,(ThrowInfo *)&DAT_010509d0);
 }
 
 
 
-// 0093bad0  FUN_0093bad0
+// 0093bad0  sr::ProjectileArmedUpdate::ctor_dtor
 
-void FUN_0093bad0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void sr::ProjectileArmedUpdate::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 *in_ECX;
   
-  FUN_008623e0(8,param_1,param_2,param_3,0);
-  *in_ECX = sr::ProjectileArmedUpdate::vftable;
+  Netlib::DyconetConnectionIdentifier::ctor_dtor(8,param_1,param_2,param_3,0);
+  *in_ECX = vftable;
   *(undefined1 *)(in_ECX + 0x9e) = 0;
   *(undefined1 *)((int)in_ECX + 0x279) = 0;
   *(undefined1 *)((int)in_ECX + 0x27a) = 0;
@@ -1372,15 +1372,15 @@ void FUN_0093bad0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 0093bb20  FUN_0093bb20
+// 0093bb20  sr::ProjectileArmedUpdate::vf00
 
-void FUN_0093bb20(byte param_1)
+void sr::ProjectileArmedUpdate::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::ProjectileArmedUpdate::vftable;
-  FUN_0085ead0();
+  *in_ECX = vftable;
+  NetUpdate::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -1407,9 +1407,9 @@ undefined4 FUN_0093bb50(void)
 
 
 
-// 0093bba0  FUN_0093bba0
+// 0093bba0  sr::ProjectileArmedUpdate::vf09
 
-void FUN_0093bba0(void)
+void sr::ProjectileArmedUpdate::vf09(void)
 
 {
   int iVar1;
@@ -1469,9 +1469,9 @@ void FUN_0093bf40(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
 
 
 
-// 0093bf70  FUN_0093bf70
+// 0093bf70  Netlib::DyconetConnectionIdentifier::ctor_dtor
 
-void FUN_0093bf70(void)
+void Netlib::DyconetConnectionIdentifier::ctor_dtor(void)
 
 {
   code *pcVar1;
@@ -1487,14 +1487,14 @@ void FUN_0093bf70(void)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -0xe);
   ExceptionList = &local_c;
-  FUN_0065e170(300,0x13c,0);
+  Bitstream::ctor_dtor(300,0x13c,0);
   local_4 = 0;
   FUN_00889770(uVar2);
   in_ECX[0x1e] = 0;
   in_ECX[0x36] = 0;
   in_ECX[0x37] = 0x80000000;
   *(undefined1 *)(in_ECX + 0x25) = 0;
-  in_ECX[0x24] = Netlib::DyconetConnectionIdentifier::vftable;
+  in_ECX[0x24] = vftable;
   *(undefined1 *)((int)in_ECX + 0xe1) = 0;
   *(undefined1 *)(in_ECX + 0x38) = 0;
   *in_ECX = 0;
@@ -1606,9 +1606,9 @@ void FUN_0093c0b0(void)
 
 
 
-// 0093c200  FUN_0093c200
+// 0093c200  sr::ProjectileArmedUpdate::vf03
 
-void FUN_0093c200(void)
+void sr::ProjectileArmedUpdate::vf03(void)
 
 {
   char *pcVar1;
@@ -1686,9 +1686,9 @@ void FUN_0093c200(void)
 
 
 
-// 0093c370  FUN_0093c370
+// 0093c370  sr::ProjectileArmedUpdate::vf08
 
-void FUN_0093c370(int param_1)
+void sr::ProjectileArmedUpdate::vf08(int param_1)
 
 {
   char *pcVar1;
@@ -1740,9 +1740,9 @@ void FUN_0093c4a0(void)
 
 
 
-// 0093c4d0  FUN_0093c4d0
+// 0093c4d0  std::bad_alloc::ctor_dtor
 
-void FUN_0093c4d0(int param_1)
+void std::bad_alloc::ctor_dtor(int param_1)
 
 {
   int iVar1;
@@ -1751,7 +1751,7 @@ void FUN_0093c4d0(int param_1)
   iVar1 = FUN_004665d0(param_1 * 4,DAT_011e86e4);
   if (iVar1 == 0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_01106920,1);
-    local_c[0] = std::bad_alloc::vftable;
+    local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
   }
@@ -1760,9 +1760,9 @@ void FUN_0093c4d0(int param_1)
 
 
 
-// 0093c520  FUN_0093c520
+// 0093c520  std::length_error::ctor_dtor
 
-void FUN_0093c520(uint param_1)
+void std::length_error::ctor_dtor(uint param_1)
 
 {
   int in_ECX;
@@ -1780,8 +1780,8 @@ void FUN_0093c520(uint param_1)
     std::basic_string<char,std::char_traits<char>,std::allocator<char>_>::
     basic_string<char,std::char_traits<char>,std::allocator<char>_>(local_50,"list<T> too long");
     local_4 = 0;
-    FUN_00408aa0(local_50);
-    local_34[0] = std::length_error::vftable;
+    logic_error::ctor_dtor(local_50);
+    local_34[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_34,(ThrowInfo *)&DAT_010509d0);
   }
@@ -1791,27 +1791,9 @@ void FUN_0093c520(uint param_1)
 
 
 
-// 0093c5f0  FUN_0093c5f0
+// 0093c5f0  w_memmove_s
 
-void * FUN_0093c5f0(void *param_1,int param_2,int param_3)
-
-{
-  int iVar1;
-  void *_Dst;
-  
-  iVar1 = param_2 - (int)param_1 >> 2;
-  _Dst = (void *)(param_3 + iVar1 * -4);
-  if (0 < iVar1) {
-    memmove_s(_Dst,iVar1 * 4,param_1,iVar1 * 4);
-  }
-  return _Dst;
-}
-
-
-
-// 0093c620  FUN_0093c620
-
-void * FUN_0093c620(void *param_1,int param_2,int param_3)
+void * w_memmove_s(void *param_1,int param_2,int param_3)
 
 {
   int iVar1;
@@ -1827,9 +1809,27 @@ void * FUN_0093c620(void *param_1,int param_2,int param_3)
 
 
 
-// 0093c740  FUN_0093c740
+// 0093c620  w_memmove_s
 
-void FUN_0093c740(int param_1)
+void * w_memmove_s(void *param_1,int param_2,int param_3)
+
+{
+  int iVar1;
+  void *_Dst;
+  
+  iVar1 = param_2 - (int)param_1 >> 2;
+  _Dst = (void *)(param_3 + iVar1 * -4);
+  if (0 < iVar1) {
+    memmove_s(_Dst,iVar1 * 4,param_1,iVar1 * 4);
+  }
+  return _Dst;
+}
+
+
+
+// 0093c740  Netlib::DyconetConnectionIdentifier::ctor_dtor
+
+void Netlib::DyconetConnectionIdentifier::ctor_dtor(int param_1)
 
 {
   int *piVar1;
@@ -1850,14 +1850,14 @@ void FUN_0093c740(int param_1)
   uVar4 = DAT_01106d90 ^ (uint)(auStack_e + -0x12);
   ExceptionList = &local_c;
   piVar1 = (int *)((int)in_ECX + 8);
-  FUN_0065e170(300,0x13c,0);
+  Bitstream::ctor_dtor(300,0x13c,0);
   local_4 = 0;
   FUN_00889770(uVar4);
   *(undefined4 *)((int)in_ECX + 0x78) = 0;
   *(undefined4 *)((int)in_ECX + 0xd8) = 0;
   *(undefined4 *)((int)in_ECX + 0xdc) = 0x80000000;
   *(undefined1 *)((int)in_ECX + 0x94) = 0;
-  *(undefined ***)((int)in_ECX + 0x90) = Netlib::DyconetConnectionIdentifier::vftable;
+  *(undefined ***)((int)in_ECX + 0x90) = vftable;
   *(undefined1 *)((int)in_ECX + 0xe1) = *(undefined1 *)(param_1 + 0xe1);
   if (*(char *)(param_1 + 0xe0) == '\0') {
     pcVar3 = *(code **)(*piVar1 + 0x14);
@@ -2241,9 +2241,9 @@ void FUN_0093cd60(int param_1,uint param_2)
 
 
 
-// 0093d100  FUN_0093d100
+// 0093d100  sr::WeaponUpdate::vf0D
 
-void FUN_0093d100(int param_1,undefined4 param_2)
+void sr::WeaponUpdate::vf0D(int param_1,undefined4 param_2)
 
 {
   uint uVar1;
@@ -2271,13 +2271,13 @@ void FUN_0093d100(int param_1,undefined4 param_2)
       FUN_0065cc60(&local_f9);
     }
     if (local_f9 == '\0') break;
-    FUN_0093bf70(uVar1);
+    Netlib::DyconetConnectionIdentifier::ctor_dtor(uVar1);
     local_4 = 0;
     FUN_0093cd60(param_1,local_f8,param_2);
     local_4 = 1;
     FUN_0065d1c0();
     local_4 = 0xffffffff;
-    FUN_0065df80();
+    Netlib::Bitstream::ctor_dtor();
   }
   ExceptionList = local_c;
   __security_check_cookie(local_10 ^ (uint)auStack_fc);
@@ -2322,9 +2322,9 @@ void FUN_0093d270(void)
 
 
 
-// 0093d3c0  FUN_0093d3c0
+// 0093d3c0  std::bad_alloc::ctor_dtor
 
-void FUN_0093d3c0(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
+void std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
 
 {
   undefined4 *puVar1;
@@ -2333,7 +2333,7 @@ void FUN_0093d3c0(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
   puVar1 = (undefined4 *)FUN_004665d0(0xc,DAT_01942e4c);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_01106920,1);
-    local_c[0] = std::bad_alloc::vftable;
+    local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
   }
@@ -2349,9 +2349,9 @@ void FUN_0093d3c0(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
 
 
 
-// 0093d510  FUN_0093d510
+// 0093d510  sr::WeaponUpdate::vf0F
 
-uint FUN_0093d510(double *param_1,int param_2)
+uint sr::WeaponUpdate::vf0F(double *param_1,int param_2)
 
 {
   uint *puVar1;
@@ -2381,9 +2381,9 @@ uint FUN_0093d510(double *param_1,int param_2)
 
 
 
-// 0093d5a0  FUN_0093d5a0
+// 0093d5a0  sr::WeaponUpdate::vf04
 
-void FUN_0093d5a0(int param_1,int param_2)
+void sr::WeaponUpdate::vf04(int param_1,int param_2)
 
 {
   uint *puVar1;
@@ -2461,9 +2461,9 @@ void FUN_0093d5a0(int param_1,int param_2)
 
 
 
-// 0093d720  FUN_0093d720
+// 0093d720  sr::WeaponUpdate::vf16
 
-void FUN_0093d720(int param_1)
+void sr::WeaponUpdate::vf16(int param_1)
 
 {
   uint uVar1;
@@ -2540,9 +2540,9 @@ LAB_0093d7d5:
 
 
 
-// 0093d840  FUN_0093d840
+// 0093d840  sr::WeaponUpdate::vf0E
 
-int FUN_0093d840(int param_1)
+int sr::WeaponUpdate::vf0E(int param_1)
 
 {
   uint *puVar1;
@@ -2591,11 +2591,11 @@ void FUN_0093d8b0(void)
 
 
 
-// 0093d930  FUN_0093d930
+// 0093d930  w_memmove_s
 
 /* WARNING: Removing unreachable block (ram,0x0093d954) */
 
-void FUN_0093d930(void)
+void w_memmove_s(void)
 
 {
   int in_ECX;
@@ -2608,27 +2608,9 @@ void FUN_0093d930(void)
 
 
 
-// 0093da50  FUN_0093da50
+// 0093da50  w_memmove_s
 
-void * FUN_0093da50(void *param_1,int param_2,void *param_3)
-
-{
-  rsize_t _DstSize;
-  int iVar1;
-  
-  iVar1 = param_2 - (int)param_1 >> 2;
-  _DstSize = iVar1 * 4;
-  if (iVar1 != 0) {
-    memmove_s(param_3,_DstSize,param_1,_DstSize);
-  }
-  return (void *)(_DstSize + (int)param_3);
-}
-
-
-
-// 0093da90  FUN_0093da90
-
-void * FUN_0093da90(void *param_1,int param_2,void *param_3)
+void * w_memmove_s(void *param_1,int param_2,void *param_3)
 
 {
   rsize_t _DstSize;
@@ -2644,9 +2626,27 @@ void * FUN_0093da90(void *param_1,int param_2,void *param_3)
 
 
 
-// 0093db00  FUN_0093db00
+// 0093da90  w_memmove_s
 
-void FUN_0093db00(void)
+void * w_memmove_s(void *param_1,int param_2,void *param_3)
+
+{
+  rsize_t _DstSize;
+  int iVar1;
+  
+  iVar1 = param_2 - (int)param_1 >> 2;
+  _DstSize = iVar1 * 4;
+  if (iVar1 != 0) {
+    memmove_s(param_3,_DstSize,param_1,_DstSize);
+  }
+  return (void *)(_DstSize + (int)param_3);
+}
+
+
+
+// 0093db00  sr::WeaponUpdate::vf03
+
+void sr::WeaponUpdate::vf03(void)
 
 {
   double dVar1;
@@ -2704,7 +2704,7 @@ void FUN_0093db00(void)
         uStack_c = 0;
         FUN_0065d1c0();
         uStack_c = 0xffffffff;
-        FUN_0065df80();
+        Netlib::Bitstream::ctor_dtor();
                     /* WARNING: Subroutine does not return */
         FUN_00466680(piVar2,DAT_011e86d8);
       }
@@ -2720,9 +2720,9 @@ void FUN_0093db00(void)
 
 
 
-// 0093dcf0  FUN_0093dcf0
+// 0093dcf0  sr::WeaponUpdate::vf05
 
-void FUN_0093dcf0(undefined4 param_1,undefined4 param_2,int param_3)
+void sr::WeaponUpdate::vf05(undefined4 param_1,undefined4 param_2,int param_3)
 
 {
   uint *puVar1;
@@ -2732,7 +2732,7 @@ void FUN_0093dcf0(undefined4 param_1,undefined4 param_2,int param_3)
   undefined4 *puVar4;
   
   iVar2 = param_3;
-  FUN_0085cd80(param_1,param_2,param_3);
+  NetUpdate::vf05(param_1,param_2,param_3);
   puVar4 = *(undefined4 **)(in_ECX + 0x27c);
   param_3 = 0;
   if (puVar4 != *(undefined4 **)(in_ECX + 0x280)) {
@@ -2760,9 +2760,9 @@ void FUN_0093dcf0(undefined4 param_1,undefined4 param_2,int param_3)
 
 
 
-// 0093dda0  FUN_0093dda0
+// 0093dda0  sr::WeaponUpdate::vf0B
 
-void FUN_0093dda0(int param_1)
+void sr::WeaponUpdate::vf0B(int param_1)
 
 {
   uint *puVar1;
@@ -2779,7 +2779,7 @@ void FUN_0093dda0(int param_1)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStackY_ac + 0x8c);
   ExceptionList = &local_c;
-  FUN_0085cdb0(param_1);
+  NetUpdate::vf0B(param_1);
   puVar3 = *(undefined4 **)(in_ECX + 0x27c);
   if (puVar3 != *(undefined4 **)(in_ECX + 0x280)) {
     do {
@@ -2789,7 +2789,7 @@ void FUN_0093dda0(int param_1)
         local_4 = 0;
         FUN_0065d1c0(uVar2);
         local_4 = 0xffffffff;
-        FUN_0065df80();
+        Netlib::Bitstream::ctor_dtor();
                     /* WARNING: Subroutine does not return */
         FUN_00466680(puVar1,DAT_011e86d8);
       }
@@ -2802,9 +2802,9 @@ void FUN_0093dda0(int param_1)
 
 
 
-// 0093de80  FUN_0093de80
+// 0093de80  w_memmove_s
 
-void FUN_0093de80(int *param_1)
+void w_memmove_s(int *param_1)
 
 {
   int *piVar1;
@@ -2828,11 +2828,11 @@ void FUN_0093de80(int *param_1)
 
 
 
-// 0093dee0  FUN_0093dee0
+// 0093dee0  w_memmove_s
 
 /* WARNING: Removing unreachable block (ram,0x0093df04) */
 
-void FUN_0093dee0(void)
+void w_memmove_s(void)
 
 {
   int in_ECX;
@@ -2910,7 +2910,7 @@ void FUN_0093dfc0(int param_1,uint param_2,undefined4 *param_3)
       iVar1 = *(int *)(in_ECX + 8) - iVar2 >> 2;
     }
     if (0x3fffffffU - iVar1 < param_2) {
-      FUN_00887d10();
+      std::length_error::ctor_dtor();
       iVar2 = extraout_ECX;
     }
     if (iVar2 == 0) {
@@ -2941,10 +2941,10 @@ void FUN_0093dfc0(int param_1,uint param_2,undefined4 *param_3)
         }
         uVar5 = iVar2 + param_2;
       }
-      iVar1 = FUN_0088f260(uVar5);
-      uVar3 = FUN_0093da50(*(undefined4 *)(in_ECX + 4),param_1,iVar1);
+      iVar1 = std::bad_alloc::ctor_dtor(uVar5);
+      uVar3 = w_memmove_s(*(undefined4 *)(in_ECX + 4),param_1,iVar1);
       uVar3 = FUN_0093df60(uVar3,param_2,&param_3);
-      FUN_0093da50(param_1,*(undefined4 *)(in_ECX + 8),uVar3);
+      w_memmove_s(param_1,*(undefined4 *)(in_ECX + 8),uVar3);
       iVar2 = *(int *)(in_ECX + 4);
       if (iVar2 == 0) {
         iVar4 = 0;
@@ -2964,16 +2964,16 @@ void FUN_0093dfc0(int param_1,uint param_2,undefined4 *param_3)
     iVar1 = *(int *)(in_ECX + 8);
     iVar2 = param_2 * 4;
     if ((uint)(iVar1 - param_1 >> 2) < param_2) {
-      FUN_0093da50(param_1,iVar1,iVar2 + param_1);
+      w_memmove_s(param_1,iVar1,iVar2 + param_1);
       FUN_0093df60(*(int *)(in_ECX + 8),param_2 - (*(int *)(in_ECX + 8) - param_1 >> 2),&param_3);
       *(int *)(in_ECX + 8) = *(int *)(in_ECX + 8) + iVar2;
       FUN_0093bde0(param_1,*(int *)(in_ECX + 8) + param_2 * -4,&param_3);
       return;
     }
     iVar4 = iVar1 + param_2 * -4;
-    uVar3 = FUN_0093da50(iVar4,iVar1,iVar1);
+    uVar3 = w_memmove_s(iVar4,iVar1,iVar1);
     *(undefined4 *)(in_ECX + 8) = uVar3;
-    FUN_0093c5f0(param_1,iVar4,iVar1);
+    w_memmove_s(param_1,iVar4,iVar1);
     FUN_0093bde0(param_1,iVar2 + param_1,&param_3);
   }
   return;
@@ -3010,7 +3010,7 @@ void FUN_0093e180(int param_1,uint param_2,undefined4 *param_3)
       iVar1 = *(int *)(in_ECX + 8) - iVar2 >> 2;
     }
     if (0x3fffffffU - iVar1 < param_2) {
-      FUN_0093b500();
+      std::length_error::ctor_dtor();
       iVar2 = extraout_ECX;
     }
     if (iVar2 == 0) {
@@ -3041,10 +3041,10 @@ void FUN_0093e180(int param_1,uint param_2,undefined4 *param_3)
         }
         uVar5 = iVar2 + param_2;
       }
-      iVar1 = FUN_0093c4d0(uVar5);
-      uVar3 = FUN_0093da90(*(undefined4 *)(in_ECX + 4),param_1,iVar1);
+      iVar1 = std::bad_alloc::ctor_dtor(uVar5);
+      uVar3 = w_memmove_s(*(undefined4 *)(in_ECX + 4),param_1,iVar1);
       uVar3 = FUN_0093df90(uVar3,param_2,&param_3);
-      FUN_0093da90(param_1,*(undefined4 *)(in_ECX + 8),uVar3);
+      w_memmove_s(param_1,*(undefined4 *)(in_ECX + 8),uVar3);
       iVar2 = *(int *)(in_ECX + 4);
       if (iVar2 == 0) {
         iVar4 = 0;
@@ -3064,16 +3064,16 @@ void FUN_0093e180(int param_1,uint param_2,undefined4 *param_3)
     iVar1 = *(int *)(in_ECX + 8);
     iVar2 = param_2 * 4;
     if ((uint)(iVar1 - param_1 >> 2) < param_2) {
-      FUN_0093da90(param_1,iVar1,iVar2 + param_1);
+      w_memmove_s(param_1,iVar1,iVar2 + param_1);
       FUN_0093df90(*(int *)(in_ECX + 8),param_2 - (*(int *)(in_ECX + 8) - param_1 >> 2),&param_3);
       *(int *)(in_ECX + 8) = *(int *)(in_ECX + 8) + iVar2;
       FUN_0093be00(param_1,*(int *)(in_ECX + 8) + param_2 * -4,&param_3);
       return;
     }
     iVar4 = iVar1 + param_2 * -4;
-    uVar3 = FUN_0093da90(iVar4,iVar1,iVar1);
+    uVar3 = w_memmove_s(iVar4,iVar1,iVar1);
     *(undefined4 *)(in_ECX + 8) = uVar3;
-    FUN_0093c620(param_1,iVar4,iVar1);
+    w_memmove_s(param_1,iVar4,iVar1);
     FUN_0093be00(param_1,iVar2 + param_1,&param_3);
   }
   return;
@@ -3081,9 +3081,9 @@ void FUN_0093e180(int param_1,uint param_2,undefined4 *param_3)
 
 
 
-// 0093e370  FUN_0093e370
+// 0093e370  sr::WeaponUpdate::vf01
 
-void FUN_0093e370(void)
+void sr::WeaponUpdate::vf01(void)
 
 {
   int iVar1;
@@ -3104,7 +3104,7 @@ void FUN_0093e370(void)
             return;
           }
         }
-        FUN_0093de80(&local_8);
+        ::w_memmove_s(&local_8);
       }
     }
   }
@@ -3139,7 +3139,7 @@ void FUN_0093e3e0(void)
         ExceptionList = &local_c;
         FUN_0065d1c0(DAT_01106d90 ^ (uint)(auStackY_ac + 0x8c));
         local_4 = 0xffffffff;
-        FUN_0065df80();
+        Netlib::Bitstream::ctor_dtor();
                     /* WARNING: Subroutine does not return */
         FUN_00466680(iVar1,DAT_011e86d8);
       }
@@ -3154,9 +3154,9 @@ void FUN_0093e3e0(void)
 
 
 
-// 0093e4b0  FUN_0093e4b0
+// 0093e4b0  sr::WeaponUpdate::vf06
 
-void FUN_0093e4b0(int param_1,undefined4 param_2)
+void sr::WeaponUpdate::vf06(int param_1,undefined4 param_2)
 
 {
   undefined *puVar1;
@@ -3217,7 +3217,7 @@ void FUN_0093e4b0(int param_1,undefined4 param_2)
     }
     local_4 = 0;
     local_20 = iVar4;
-    iVar5 = FUN_0093bf70(uVar2);
+    iVar5 = Netlib::DyconetConnectionIdentifier::ctor_dtor(uVar2);
     iVar4 = *(int *)(param_1 + 0x14);
     local_4 = 0xffffffff;
     local_2c = iVar5;
@@ -3232,8 +3232,8 @@ void FUN_0093e4b0(int param_1,undefined4 param_2)
     }
     if (*(char *)(iVar5 + 0xe1) != '\0') break;
     iVar4 = *(int *)(local_30 + 0x184);
-    iVar6 = FUN_0093d3c0(iVar4,*(undefined4 *)(iVar4 + 4),&local_2c);
-    FUN_0093c520(1);
+    iVar6 = std::bad_alloc::ctor_dtor(iVar4,*(undefined4 *)(iVar4 + 4),&local_2c);
+    std::length_error::ctor_dtor(1);
     *(int *)(iVar4 + 4) = iVar6;
     **(int **)(iVar6 + 4) = iVar6;
     if (local_28[0x10d] != '\0') {
@@ -3274,7 +3274,7 @@ void FUN_0093e4b0(int param_1,undefined4 param_2)
   local_20 = iVar5;
   FUN_0065d1c0();
   local_4 = 0xffffffff;
-  FUN_0065df80();
+  Netlib::Bitstream::ctor_dtor();
                     /* WARNING: Subroutine does not return */
   FUN_00466680(iVar5,DAT_011e86d8);
 }
@@ -3301,7 +3301,7 @@ void FUN_0093e780(uint param_1)
   ExceptionList = &local_10;
   uVar3 = param_1;
   if (0x3fffffff < param_1) {
-    FUN_0093b500();
+    std::length_error::ctor_dtor();
     uVar3 = extraout_EDX;
   }
   if (*(int *)(in_ECX + 4) == 0) {
@@ -3311,7 +3311,7 @@ void FUN_0093e780(uint param_1)
     uVar1 = *(int *)(in_ECX + 0xc) - *(int *)(in_ECX + 4) >> 2;
   }
   if (uVar1 < uVar3) {
-    iVar2 = FUN_0093c4d0(uVar3);
+    iVar2 = std::bad_alloc::ctor_dtor(uVar3);
     local_8 = 0;
     FUN_0093bf40(*(undefined4 *)(in_ECX + 4),*(undefined4 *)(in_ECX + 8),iVar2);
     if (*(int *)(in_ECX + 4) != 0) {
@@ -3385,9 +3385,9 @@ void FUN_0093e8c0(int *param_1,int param_2,undefined4 param_3)
 
 
 
-// 0093e910  FUN_0093e910
+// 0093e910  sr::WeaponUpdate::ctor_dtor
 
-void FUN_0093e910(void)
+void sr::WeaponUpdate::ctor_dtor(void)
 
 {
   int iVar1;
@@ -3403,7 +3403,7 @@ void FUN_0093e910(void)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStackY_b0 + 0x8c);
   ExceptionList = &local_c;
-  *in_ECX = sr::WeaponUpdate::vftable;
+  *in_ECX = vftable;
   local_4 = 0;
   piVar3 = (int *)in_ECX[0x9f];
   if (piVar3 != (int *)in_ECX[0xa0]) {
@@ -3414,13 +3414,13 @@ void FUN_0093e910(void)
         local_4 = 2;
         FUN_0065d1c0();
         local_4 = CONCAT31(local_4._1_3_,1);
-        FUN_0065df80();
+        Netlib::Bitstream::ctor_dtor();
                     /* WARNING: Subroutine does not return */
         FUN_00466680(iVar1,DAT_011e86d8);
       }
     } while (piVar3 != (int *)in_ECX[0xa0]);
   }
-  FUN_0093e370(uVar2);
+  vf01(uVar2);
   if (in_ECX[0x9f] != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX[0x9f],DAT_011e86d8);
@@ -3429,16 +3429,16 @@ void FUN_0093e910(void)
   in_ECX[0xa0] = 0;
   in_ECX[0xa1] = 0;
   local_4 = 0xffffffff;
-  FUN_0085ead0();
+  NetUpdate::ctor_dtor();
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 0093e9f0  FUN_0093e9f0
+// 0093e9f0  sr::WeaponUpdate::vf10
 
-char * FUN_0093e9f0(void)
+char * sr::WeaponUpdate::vf10(void)
 
 {
   return "WeaponUpdate";
@@ -3446,9 +3446,9 @@ char * FUN_0093e9f0(void)
 
 
 
-// 0093ea00  FUN_0093ea00
+// 0093ea00  sr::WeaponUpdate::vf11
 
-undefined4 FUN_0093ea00(void)
+undefined4 sr::WeaponUpdate::vf11(void)
 
 {
   return 3;
@@ -3456,9 +3456,9 @@ undefined4 FUN_0093ea00(void)
 
 
 
-// 0093ea10  FUN_0093ea10
+// 0093ea10  sr::WeaponUpdate::vf13
 
-undefined4 FUN_0093ea10(void)
+undefined4 sr::WeaponUpdate::vf13(void)
 
 {
   return 0x10;
@@ -3466,9 +3466,9 @@ undefined4 FUN_0093ea10(void)
 
 
 
-// 0093ea20  FUN_0093ea20
+// 0093ea20  sr::WeaponUpdate::vf14
 
-undefined4 FUN_0093ea20(void)
+undefined4 sr::WeaponUpdate::vf14(void)
 
 {
   return 0;
@@ -3476,14 +3476,14 @@ undefined4 FUN_0093ea20(void)
 
 
 
-// 0093eae0  FUN_0093eae0
+// 0093eae0  sr::WeaponUpdate::vf00
 
-void FUN_0093eae0(byte param_1)
+void sr::WeaponUpdate::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_0093e910();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -3516,9 +3516,9 @@ void FUN_0093eb60(undefined4 *param_1)
 
 
 
-// 0093ebb0  FUN_0093ebb0
+// 0093ebb0  sr::WeaponUpdate::ctor_dtor
 
-void FUN_0093ebb0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void sr::WeaponUpdate::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 *puVar1;
@@ -3536,8 +3536,8 @@ void FUN_0093ebb0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
   puStack_8 = &LAB_00e69bf6;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_008623e0(3,param_1,param_2,param_3,0);
-  *in_ECX = sr::WeaponUpdate::vftable;
+  Netlib::DyconetConnectionIdentifier::ctor_dtor(3,param_1,param_2,param_3,0);
+  *in_ECX = vftable;
   in_ECX[0x9f] = 0;
   in_ECX[0xa0] = 0;
   in_ECX[0xa1] = 0;
@@ -3591,9 +3591,9 @@ LAB_0093ed14:
 
 
 
-// 0093ed80  FUN_0093ed80
+// 0093ed80  std::bad_alloc::ctor_dtor
 
-void FUN_0093ed80(undefined4 *param_1)
+void std::bad_alloc::ctor_dtor(undefined4 *param_1)
 
 {
   int iVar1;
@@ -3611,12 +3611,12 @@ void FUN_0093ed80(undefined4 *param_1)
     iVar1 = FUN_004665d0(0xe8,DAT_0195a284);
     if (iVar1 == 0) {
       std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01106920,1);
-      local_18[0] = std::bad_alloc::vftable;
+      local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
       _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
     }
     local_4 = 0;
-    param_1 = (undefined4 *)FUN_0093c740(param_1);
+    param_1 = (undefined4 *)Netlib::DyconetConnectionIdentifier::ctor_dtor(param_1);
     *param_1 = *(undefined4 *)(in_ECX + 0x290);
     *(undefined8 *)(param_1 + 0x20) = *(undefined8 *)(DAT_0126deec + 0x30);
     local_4 = 0xffffffff;
@@ -3715,9 +3715,9 @@ bool FUN_0093efc0(void)
 
 
 
-// 0093efe0  FUN_0093efe0
+// 0093efe0  sr::Biped::vf96
 
-void FUN_0093efe0(undefined4 param_1,undefined4 param_2,char param_3,undefined4 param_4)
+void sr::Biped::vf96(undefined4 param_1,undefined4 param_2,char param_3,undefined4 param_4)
 
 {
   int *in_ECX;
@@ -3744,9 +3744,9 @@ bool FUN_0093f020(void)
 
 
 
-// 0093f030  FUN_0093f030
+// 0093f030  sr::Biped::vf9A
 
-char FUN_0093f030(void)
+char sr::Biped::vf9A(void)
 
 {
   char cVar1;
@@ -3830,9 +3830,9 @@ undefined1 FUN_0093f0c0(void)
 
 
 
-// 0093f0d0  FUN_0093f0d0
+// 0093f0d0  sr::Biped::vf9E
 
-void FUN_0093f0d0(undefined4 param_1,undefined4 param_2)
+void sr::Biped::vf9E(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 in_ECX;
@@ -3844,9 +3844,9 @@ void FUN_0093f0d0(undefined4 param_1,undefined4 param_2)
 
 
 
-// 0093f110  FUN_0093f110
+// 0093f110  sr::Biped::vf9F
 
-void FUN_0093f110(int *param_1)
+void sr::Biped::vf9F(int *param_1)
 
 {
   int iVar1;
@@ -3872,9 +3872,9 @@ void FUN_0093f110(int *param_1)
 
 
 
-// 0093f180  FUN_0093f180
+// 0093f180  sr::Biped::vfA1
 
-void FUN_0093f180(void)
+void sr::Biped::vfA1(void)
 
 {
   FUN_00892090();
@@ -4024,7 +4024,7 @@ void FUN_0093f4d0(undefined4 param_1)
     cVar1 = FUN_007d83e0(0x12);
     if (cVar1 != '\0') {
       FUN_007d5e30(0x12);
-      FUN_008647d0(*(undefined4 *)(in_ECX + 0x890),param_1);
+      std::bad_alloc::ctor_dtor(*(undefined4 *)(in_ECX + 0x890),param_1);
     }
   }
   return;
@@ -4070,13 +4070,13 @@ void FUN_0093f6b0(void)
   if (*(char *)(DAT_01279074 + 0x10d) != '\0') {
     iVar1 = FUN_006fd750(DAT_01106d90 ^ (uint)(auStack_e + -10));
     if ((*(int *)(iVar1 + 0x628) != DAT_01277b08) || (*(int *)(iVar1 + 0x62c) != DAT_01277b0c)) {
-      iVar2 = thunk_FUN_00401ec0(0x70);
+      iVar2 = std::bad_alloc::ctor_dtor(0x70);
       local_4 = 0;
       if (iVar2 == 0) {
         piVar3 = (int *)0x0;
       }
       else {
-        piVar3 = (int *)FUN_00888c50(iVar1 + 0x628,1,0,0,0,in_ECX,FUN_00891e00);
+        piVar3 = (int *)sr::OrderFormWeapon::ctor_dtor(iVar1 + 0x628,1,0,0,0,in_ECX,FUN_00891e00);
       }
       local_4 = 0xffffffff;
       FUN_00888c90(in_ECX,7);
@@ -4112,9 +4112,9 @@ void FUN_0093f770(void)
 
 
 
-// 0093f810  FUN_0093f810
+// 0093f810  sr::Biped::vf98
 
-void FUN_0093f810(undefined4 param_1)
+void sr::Biped::vf98(undefined4 param_1)
 
 {
   char cVar1;
@@ -4364,9 +4364,9 @@ void FUN_0093fb00(void)
 
 
 
-// 0093fca0  FUN_0093fca0
+// 0093fca0  sr::Biped::vf95
 
-void FUN_0093fca0(undefined4 param_1,undefined4 param_2)
+void sr::Biped::vf95(undefined4 param_1,undefined4 param_2)
 
 {
   char cVar1;
@@ -4409,9 +4409,9 @@ undefined4 FUN_0093fcf0(void)
 
 
 
-// 0093fd90  FUN_0093fd90
+// 0093fd90  sr::Biped::vf94
 
-void FUN_0093fd90(undefined4 param_1)
+void sr::Biped::vf94(undefined4 param_1)
 
 {
   char cVar1;
@@ -4472,9 +4472,9 @@ void FUN_0093fd90(undefined4 param_1)
 
 
 
-// 0093ff00  FUN_0093ff00
+// 0093ff00  sr::Biped::vf91
 
-void FUN_0093ff00(void)
+void sr::Biped::vf91(void)
 
 {
   int iVar1;
@@ -4494,9 +4494,9 @@ void FUN_0093ff00(void)
 
 
 
-// 0093ff40  FUN_0093ff40
+// 0093ff40  sr::Biped::vf92
 
-void FUN_0093ff40(void)
+void sr::Biped::vf92(void)
 
 {
   int iVar1;
@@ -4536,9 +4536,9 @@ undefined4 FUN_0093ffc0(void)
 
 
 
-// 0093fff0  FUN_0093fff0
+// 0093fff0  sr::Biped::vf97
 
-void FUN_0093fff0(void)
+void sr::Biped::vf97(void)
 
 {
   char cVar1;
@@ -4796,11 +4796,11 @@ undefined4 FUN_009403f0(byte param_1)
 
 
 
-// 00940420  FUN_00940420
+// 00940420  sr::Biped::vfA8
 
 /* WARNING: Removing unreachable block (ram,0x0094043d) */
 
-byte FUN_00940420(int *param_1)
+byte sr::Biped::vfA8(int *param_1)
 
 {
   uint *puVar1;
@@ -4823,11 +4823,11 @@ byte FUN_00940420(int *param_1)
 
 
 
-// 009404a0  FUN_009404a0
+// 009404a0  sr::Biped::vfA7
 
 /* WARNING: Removing unreachable block (ram,0x009404be) */
 
-uint FUN_009404a0(int *param_1)
+uint sr::Biped::vfA7(int *param_1)
 
 {
   uint *puVar1;
@@ -4858,9 +4858,9 @@ uint FUN_009404a0(int *param_1)
 
 
 
-// 00940530  FUN_00940530
+// 00940530  sr::Biped::vf9C
 
-void FUN_00940530(undefined4 param_1)
+void sr::Biped::vf9C(undefined4 param_1)
 
 {
   byte bVar1;
@@ -5011,9 +5011,9 @@ undefined4 FUN_00940730(char param_1)
 
 
 
-// 00940840  FUN_00940840
+// 00940840  sr::Biped::vfA0
 
-void FUN_00940840(byte param_1)
+void sr::Biped::vfA0(byte param_1)
 
 {
   int *in_ECX;
@@ -5030,9 +5030,9 @@ void FUN_00940840(byte param_1)
 
 
 
-// 009408b0  FUN_009408b0
+// 009408b0  sr::Biped::vfA2
 
-void FUN_009408b0(byte param_1)
+void sr::Biped::vfA2(byte param_1)
 
 {
   int *in_ECX;
@@ -5049,9 +5049,9 @@ void FUN_009408b0(byte param_1)
 
 
 
-// 00940920  FUN_00940920
+// 00940920  sr::Biped::vfA3
 
-void FUN_00940920(void)
+void sr::Biped::vfA3(void)
 
 {
   int *piVar1;
@@ -5082,13 +5082,13 @@ void FUN_00940920(void)
         cVar2 = FUN_007ab1a0(uVar4);
         if ((cVar2 == '\0') && (cVar2 = FUN_007ab1b0(uVar4), cVar2 == '\0')) {
           FUN_0088e430("Biped::DropAllWeapons; drop weapon");
-          iVar5 = FUN_0071e4a0(0x1c);
+          iVar5 = std::bad_alloc::ctor_dtor(0x1c);
           local_4 = 0;
           if (iVar5 == 0) {
             uVar6 = 0;
           }
           else {
-            uVar6 = FUN_009476a0(piVar1);
+            uVar6 = BipedWeaponChange::ctor_dtor(piVar1);
           }
           local_4 = 0xffffffff;
           FUN_007249d0(uVar6);
@@ -5108,9 +5108,9 @@ void FUN_00940920(void)
 
 
 
-// 00940a80  FUN_00940a80
+// 00940a80  sr::Biped::vfA5
 
-void FUN_00940a80(undefined4 param_1,int param_2)
+void sr::Biped::vfA5(undefined4 param_1,int param_2)
 
 {
   int iVar1;
@@ -5462,12 +5462,12 @@ void FUN_00941020(undefined4 param_1,char param_2)
                   (local_34 < local_30)))) {
                 if (((uint)piVar5[10] >> 3 & 1) == 0) {
                   local_34 = local_34 + 1;
-                  iVar7 = FUN_0071e4a0();
+                  iVar7 = std::bad_alloc::ctor_dtor();
                   local_4 = 0;
                   if (iVar7 != 0) {
                     FUN_004a0620();
                     FUN_0049f800();
-                    FUN_009476d0(piVar5,0);
+                    sr::BipedProjectileChange::ctor_dtor(piVar5,0);
                   }
                   local_4 = 0xffffffff;
                   FUN_007249d0();
@@ -5641,7 +5641,7 @@ void FUN_00941320(int param_1,int param_2,uint param_3,int param_4,int param_5)
           FUN_0078e900(uVar6,puVar7,uVar12,uVar14);
           cVar3 = FUN_004afad0();
           if (cVar3 != '\0') {
-            param_5 = FUN_0071e280();
+            param_5 = std::bad_alloc::ctor_dtor();
             local_4._0_1_ = 3;
             if (param_5 == 0) {
               piVar5 = (int *)0x0;
@@ -5653,8 +5653,8 @@ void FUN_00941320(int param_1,int param_2,uint param_3,int param_4,int param_5)
               uVar10 = 0;
               uVar12 = 3;
               uVar6 = FUN_00611c90(auStack_10);
-              piVar5 = (int *)FUN_007f9f50(param_1 + 0x818,uVar6,uVar12,uVar10,uVar11,uVar13,uVar14)
-              ;
+              piVar5 = (int *)sr::OrderFormsrEvent::ctor_dtor
+                                        (param_1 + 0x818,uVar6,uVar12,uVar10,uVar11,uVar13,uVar14);
             }
             local_4._0_1_ = 1;
             (**(code **)(*piVar5 + 0x18))(0);
@@ -5715,7 +5715,7 @@ void FUN_00941610(int param_1)
       dVar6 = dVar6 / 1000.0;
       FUN_00466f70();
       if (*(int *)(param_1 + 0x8c) == 0) {
-        iVar8 = thunk_FUN_00401ec0();
+        iVar8 = std::bad_alloc::ctor_dtor();
         uVar9 = 0;
         uStack_14 = 0;
         if (iVar8 != 0) {
@@ -5724,7 +5724,7 @@ void FUN_00941610(int param_1)
         }
         uStack_14 = 0xffffffff;
         *(undefined4 *)(param_1 + 0x8c) = uVar9;
-        iVar8 = thunk_FUN_00401ec0();
+        iVar8 = std::bad_alloc::ctor_dtor();
         uStack_14 = 1;
         if (iVar8 == 0) {
           uStack_14 = 0xffffffff;
@@ -5801,10 +5801,10 @@ undefined4 FUN_00941a60(int param_1,byte param_2)
 
 
 
-// 00941ac0  FUN_00941ac0
+// 00941ac0  sr::Biped::vfA9
 
-float * FUN_00941ac0(float *param_1,int *param_2,float param_3,undefined4 param_4,undefined4 param_5
-                    ,undefined4 param_6,undefined4 param_7,undefined4 param_8)
+float * sr::Biped::vfA9(float *param_1,int *param_2,float param_3,undefined4 param_4,
+                       undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8)
 
 {
   float fVar1;
@@ -6097,9 +6097,9 @@ switchD_00941fa2_default:
 
 
 
-// 00942600  FUN_00942600
+// 00942600  std::length_error::ctor_dtor
 
-void FUN_00942600(uint param_1)
+void std::length_error::ctor_dtor(uint param_1)
 
 {
   int in_ECX;
@@ -6117,8 +6117,8 @@ void FUN_00942600(uint param_1)
     std::basic_string<char,std::char_traits<char>,std::allocator<char>_>::
     basic_string<char,std::char_traits<char>,std::allocator<char>_>(local_50,"list<T> too long");
     local_4 = 0;
-    FUN_00408aa0(local_50);
-    local_34[0] = std::length_error::vftable;
+    logic_error::ctor_dtor(local_50);
+    local_34[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_34,(ThrowInfo *)&DAT_010509d0);
   }
@@ -6316,9 +6316,9 @@ void FUN_009429c0(void)
 
 
 
-// 00942a70  FUN_00942a70
+// 00942a70  sr::Biped::vf9B
 
-void FUN_00942a70(undefined4 param_1)
+void sr::Biped::vf9B(undefined4 param_1)
 
 {
   code *pcVar1;
@@ -6521,7 +6521,7 @@ void FUN_00942d00(int *param_1)
       uStack_74 = uStack_28;
       uStack_70 = uStack_24;
       if (param_1[0x23] == 0) {
-        iVar8 = thunk_FUN_00401ec0(0x100);
+        iVar8 = std::bad_alloc::ctor_dtor(0x100);
         iVar9 = 0;
         uStack_14 = 0;
         if (iVar8 != 0) {
@@ -6535,7 +6535,7 @@ void FUN_00942d00(int *param_1)
         }
         uStack_14 = 0xffffffff;
         param_1[0x23] = iVar9;
-        iVar8 = thunk_FUN_00401ec0(0x100);
+        iVar8 = std::bad_alloc::ctor_dtor(0x100);
         uStack_14 = 1;
         if (iVar8 == 0) {
           uStack_14 = 0xffffffff;
@@ -6658,7 +6658,8 @@ undefined4 FUN_00943210(undefined4 param_1,undefined4 param_2,undefined4 param_3
       FUN_007af4c0(&local_210);
     }
     FUN_00609f40(local_1b0,&local_210);
-    FUN_00bd6cc0(0x17,*(undefined2 *)(iVar1 + 0x10),local_1b0,*(undefined4 *)(iVar1 + 0xe4));
+    hkAllCdBodyPairCollector::ctor_dtor
+              (0x17,*(undefined2 *)(iVar1 + 0x10),local_1b0,*(undefined4 *)(iVar1 + 0xe4));
     local_14 = 0;
     FUN_00bbb660();
     local_14._0_1_ = 1;
@@ -6670,14 +6671,14 @@ undefined4 FUN_00943210(undefined4 param_1,undefined4 param_2,undefined4 param_3
       local_14 = CONCAT31(local_14._1_3_,2);
       FUN_00bd7c50(param_1,param_2,param_3,param_4);
       uStack_24 = uStack_24 & 0xffffff00;
-      FUN_00bbb600();
+      w_InterlockedExchangeAdd();
       uStack_24 = 0xffffffff;
-      FUN_00bd6ed0();
+      Havok::ShapeCaster::ctor_dtor();
       ExceptionList = pvStack_2c;
       return 1;
     }
     local_14 = 0xffffffff;
-    FUN_00bd6ed0();
+    Havok::ShapeCaster::ctor_dtor();
   }
   ExceptionList = local_1c;
   return 0;
@@ -6714,9 +6715,9 @@ void FUN_00943640(int *param_1)
 
 
 
-// 00943690  FUN_00943690
+// 00943690  std::bad_alloc::ctor_dtor
 
-void FUN_00943690(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
+void std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
 
 {
   undefined4 *puVar1;
@@ -6725,7 +6726,7 @@ void FUN_00943690(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
   puVar1 = (undefined4 *)FUN_004665d0(0xc,DAT_01942e4c);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_01106978,1);
-    local_c[0] = std::bad_alloc::vftable;
+    local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
   }
@@ -6741,11 +6742,11 @@ void FUN_00943690(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
 
 
 
-// 00943700  FUN_00943700
+// 00943700  Connect::ParamErrorBase::ctor_dtor
 
 /* WARNING: Function: __alloca_probe replaced with injection: alloca_probe */
 
-void FUN_00943700(void)
+void Connect::ParamErrorBase::ctor_dtor(void)
 
 {
   byte bVar1;
@@ -6795,7 +6796,7 @@ void FUN_00943700(void)
   if (iVar3 != 0) {
     iVar5 = FUN_0071eb40();
   }
-  FUN_00485b10();
+  ctor_dtor();
   local_4 = 0;
   FUN_00970dd0(&local_6628,iVar4,iVar5);
   if (iVar5 != 0) {
@@ -6803,7 +6804,7 @@ void FUN_00943700(void)
     *(undefined1 *)(in_ECX + 0x848) = 0;
   }
   local_4 = 0xffffffff;
-  local_6628 = Connect::ParamErrorBase::vftable;
+  local_6628 = vftable;
   if (local_6624 != (void *)0x0) {
     _eh_vector_destructor_iterator_(local_6624,4,*(int *)((int)local_6624 + -4),thunk_FUN_004020f0);
                     /* WARNING: Subroutine does not return */
@@ -6833,9 +6834,9 @@ void FUN_00943850(undefined4 param_1,int param_2)
 
 
 
-// 009438d0  FUN_009438d0
+// 009438d0  hkAllCdPointCollector::ctor_dtor
 
-void FUN_009438d0(undefined4 *param_1)
+void hkAllCdPointCollector::ctor_dtor(undefined4 *param_1)
 
 {
   char cVar1;
@@ -6896,7 +6897,7 @@ void FUN_009438d0(undefined4 *param_1)
     local_268 = local_278;
     local_264 = local_274;
     local_210 = local_200;
-    local_220 = hkAllCdPointCollector::vftable;
+    local_220 = vftable;
     local_208 = 0x80000008;
     local_20c = 0;
     local_21c = 0x7f7fffee;
@@ -6925,9 +6926,9 @@ void FUN_009438d0(undefined4 *param_1)
 
 
 
-// 00943b90  FUN_00943b90
+// 00943b90  sr::Biped::vf9D
 
-void FUN_00943b90(byte param_1,char param_2)
+void sr::Biped::vf9D(byte param_1,char param_2)
 
 {
   char cVar1;
@@ -6975,7 +6976,7 @@ void FUN_00943b90(byte param_1,char param_2)
       }
     }
     else if (*(char *)((int)in_ECX + 0x849) == '\0') {
-      FUN_00943700();
+      Connect::ParamErrorBase::ctor_dtor();
     }
   }
   return;
@@ -6983,9 +6984,9 @@ void FUN_00943b90(byte param_1,char param_2)
 
 
 
-// 00943d50  FUN_00943d50
+// 00943d50  sr::Biped::vfA4
 
-void FUN_00943d50(int *param_1,byte param_2)
+void sr::Biped::vfA4(int *param_1,byte param_2)
 
 {
   int *piVar1;
@@ -7325,8 +7326,8 @@ void FUN_009445d0(undefined4 param_1)
   int in_ECX;
   
   iVar1 = **(int **)(in_ECX + 4);
-  iVar2 = FUN_00943690(iVar1,*(undefined4 *)(iVar1 + 4),param_1);
-  FUN_00942600(1);
+  iVar2 = std::bad_alloc::ctor_dtor(iVar1,*(undefined4 *)(iVar1 + 4),param_1);
+  std::length_error::ctor_dtor(1);
   *(int *)(iVar1 + 4) = iVar2;
   **(int **)(iVar2 + 4) = iVar2;
   return;
@@ -7534,7 +7535,7 @@ void FUN_00944970(int param_1)
     iVar5 = FUN_004af810();
     if (((iVar4 == 0xe) || (iVar4 == 0x40)) &&
        ((iVar5 != 0xe && ((iVar5 != 0x40 && (cVar2 = FUN_008c12f0(), cVar2 != '\0')))))) {
-      FUN_00943700();
+      Connect::ParamErrorBase::ctor_dtor();
     }
   }
   if (*(byte *)((int)in_ECX + 0x833) < 4) {
@@ -7684,7 +7685,7 @@ LAB_00944bbd:
           if ((float)in_ECX[0x21d] <= 0.0) {
             in_ECX[0x21d] = -0x40800000;
             in_ECX[0x21e] = 0;
-            FUN_009438d0(&uStack_18);
+            hkAllCdPointCollector::ctor_dtor(&uStack_18);
             FUN_007207e0(in_ECX,piVar9,in_ECX + 0xee,uStack_18,uStack_14,uStack_10);
             __security_check_cookie(local_4 ^ (uint)&local_44);
             return;
@@ -7768,13 +7769,14 @@ undefined4 FUN_00944f80(int param_1,int param_2)
         ExceptionList = local_c;
         return 0;
       }
-      param_2 = FUN_0071e4a0(0x34);
+      param_2 = std::bad_alloc::ctor_dtor(0x34);
       uStack_4 = 0;
       if (param_2 == 0) {
         uVar5 = 0;
       }
       else {
-        uVar5 = FUN_0094e0e0(in_ECX,iVar1,*(undefined4 *)(iVar3 + 0x36c),param_1,0);
+        uVar5 = sr::BipedProjectileChange::ctor_dtor
+                          (in_ECX,iVar1,*(undefined4 *)(iVar3 + 0x36c),param_1,0);
       }
       uStack_4 = 0xffffffff;
       FUN_007249d0(uVar5);
@@ -7848,9 +7850,9 @@ undefined4 FUN_00944f80(int param_1,int param_2)
 
 
 
-// 00945240  FUN_00945240
+// 00945240  sr::Biped::vfA6
 
-void FUN_00945240(int param_1,byte param_2)
+void sr::Biped::vfA6(int param_1,byte param_2)
 
 {
   uint *puVar1;
@@ -8009,7 +8011,7 @@ void FUN_00945240(int param_1,byte param_2)
         uStack_2e0 = uStack_228;
         uStack_2dc = uStack_224;
         if (piVar10[0x23] == 0) {
-          iVar7 = thunk_FUN_00401ec0(0x100);
+          iVar7 = std::bad_alloc::ctor_dtor(0x100);
           uStack_14._0_1_ = 2;
           if (iVar7 == 0) {
             iVar7 = 0;
@@ -8025,7 +8027,7 @@ void FUN_00945240(int param_1,byte param_2)
           }
           uStack_14 = (uint)uStack_14._1_3_ << 8;
           piVar10[0x23] = iVar7;
-          iVar7 = thunk_FUN_00401ec0(0x100);
+          iVar7 = std::bad_alloc::ctor_dtor(0x100);
           uStack_14._0_1_ = 3;
           if (iVar7 == 0) {
             uStack_14 = (uint)uStack_14._1_3_ << 8;
@@ -8058,7 +8060,7 @@ void FUN_00945240(int param_1,byte param_2)
       FUN_00944f80(param_1,piVar10);
     }
     if ((*(char *)(in_ECX + 0x833) == '\a') && (*(char *)(in_ECX + 0x834) == '\a')) {
-      FUN_00943700();
+      Connect::ParamErrorBase::ctor_dtor();
     }
     iVar7 = FUN_0071eac0();
     if (iVar7 != 0) {
@@ -8118,8 +8120,9 @@ void FUN_00945c90(int param_1)
                     /* WARNING: Subroutine does not return */
     FUN_00466680(*in_ECX,DAT_011e86d8);
   }
-  iVar3 = thunk_FUN_00402a00(-(uint)((int)((ulonglong)uVar1 * 4 >> 0x20) != 0) |
-                             (uint)((ulonglong)uVar1 * 4),&DAT_011e86e0);
+  iVar3 = std::bad_alloc::ctor_dtor
+                    (-(uint)((int)((ulonglong)uVar1 * 4 >> 0x20) != 0) |
+                     (uint)((ulonglong)uVar1 * 4),&DAT_011e86e0);
   if (*in_ECX == 0) {
     *in_ECX = iVar3;
     in_ECX[1] = uVar1;
@@ -8176,7 +8179,7 @@ void FUN_00945f20(undefined1 param_1,undefined1 param_2,undefined4 param_3)
   *(undefined4 *)(in_ECX + 8) = 0;
   *(undefined4 *)(in_ECX + 0xc) = 0;
   local_4 = 0;
-  iVar3 = thunk_FUN_00402a00(0x4b0,&DAT_011e86e0,uVar2);
+  iVar3 = std::bad_alloc::ctor_dtor(0x4b0,&DAT_011e86e0,uVar2);
   if (*(int *)(in_ECX + 8) == 0) {
     *(int *)(in_ECX + 8) = iVar3;
     *(undefined4 *)(in_ECX + 0xc) = 300;
@@ -8227,11 +8230,12 @@ void FUN_00946000(void)
 
 
 
-// 00946050  FUN_00946050
+// 00946050  std::bad_alloc::ctor_dtor
 
 undefined4
-FUN_00946050(int param_1,uint param_2,undefined4 param_3,uint param_4,undefined4 param_5,
-            undefined4 param_6,undefined4 param_7)
+std::bad_alloc::ctor_dtor
+          (int param_1,uint param_2,undefined4 param_3,uint param_4,undefined4 param_5,
+          undefined4 param_6,undefined4 param_7)
 
 {
   uint uVar1;
@@ -8266,8 +8270,8 @@ FUN_00946050(int param_1,uint param_2,undefined4 param_3,uint param_4,undefined4
                     /* WARNING: Subroutine does not return */
       FUN_00466680(*(undefined4 *)(in_ECX + 8),DAT_011e86d8);
     }
-    iVar5 = thunk_FUN_00402a00(-(uint)((int)((ulonglong)uVar1 * 4 >> 0x20) != 0) |
-                               (uint)((ulonglong)uVar1 * 4),&DAT_011e86e0);
+    iVar5 = ctor_dtor(-(uint)((int)((ulonglong)uVar1 * 4 >> 0x20) != 0) |
+                      (uint)((ulonglong)uVar1 * 4),&DAT_011e86e0);
     if (*(int *)(in_ECX + 8) != 0) {
       uVar2 = *(uint *)(in_ECX + 0xc);
       if ((int)uVar1 < (int)*(uint *)(in_ECX + 0xc)) {
@@ -8291,9 +8295,9 @@ FUN_00946050(int param_1,uint param_2,undefined4 param_3,uint param_4,undefined4
 
 
 
-// 009461b0  FUN_009461b0
+// 009461b0  w_memmove_s
 
-void * FUN_009461b0(void *param_1,int param_2,int param_3)
+void * w_memmove_s(void *param_1,int param_2,int param_3)
 
 {
   int iVar1;
@@ -8325,9 +8329,9 @@ void FUN_00946240(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
 
 
 
-// 00946330  FUN_00946330
+// 00946330  w_memmove_s
 
-void * FUN_00946330(void *param_1,int param_2,void *param_3)
+void * w_memmove_s(void *param_1,int param_2,void *param_3)
 
 {
   rsize_t _DstSize;
@@ -8390,7 +8394,7 @@ void FUN_009463c0(int param_1,uint param_2,undefined4 *param_3)
       iVar1 = *(int *)(in_ECX + 8) - iVar2 >> 2;
     }
     if (0x3fffffffU - iVar1 < param_2) {
-      FUN_0085ba00();
+      std::length_error::ctor_dtor();
       iVar2 = extraout_ECX;
     }
     if (iVar2 == 0) {
@@ -8421,10 +8425,10 @@ void FUN_009463c0(int param_1,uint param_2,undefined4 *param_3)
         }
         uVar5 = iVar2 + param_2;
       }
-      iVar1 = FUN_0085e270(uVar5);
-      uVar3 = FUN_00946330(*(undefined4 *)(in_ECX + 4),param_1,iVar1);
+      iVar1 = std::bad_alloc::ctor_dtor(uVar5);
+      uVar3 = w_memmove_s(*(undefined4 *)(in_ECX + 4),param_1,iVar1);
       uVar3 = FUN_00946390(uVar3,param_2,&param_3);
-      FUN_00946330(param_1,*(undefined4 *)(in_ECX + 8),uVar3);
+      w_memmove_s(param_1,*(undefined4 *)(in_ECX + 8),uVar3);
       iVar2 = *(int *)(in_ECX + 4);
       if (iVar2 == 0) {
         iVar4 = 0;
@@ -8444,16 +8448,16 @@ void FUN_009463c0(int param_1,uint param_2,undefined4 *param_3)
     iVar1 = *(int *)(in_ECX + 8);
     iVar2 = param_2 * 4;
     if ((uint)(iVar1 - param_1 >> 2) < param_2) {
-      FUN_00946330(param_1,iVar1,iVar2 + param_1);
+      w_memmove_s(param_1,iVar1,iVar2 + param_1);
       FUN_00946390(*(int *)(in_ECX + 8),param_2 - (*(int *)(in_ECX + 8) - param_1 >> 2),&param_3);
       *(int *)(in_ECX + 8) = *(int *)(in_ECX + 8) + iVar2;
       FUN_00945e50(param_1,*(int *)(in_ECX + 8) + param_2 * -4,&param_3);
       return;
     }
     iVar4 = iVar1 + param_2 * -4;
-    uVar3 = FUN_00946330(iVar4,iVar1,iVar1);
+    uVar3 = w_memmove_s(iVar4,iVar1,iVar1);
     *(undefined4 *)(in_ECX + 8) = uVar3;
-    FUN_009461b0(param_1,iVar4,iVar1);
+    w_memmove_s(param_1,iVar4,iVar1);
     FUN_00945e50(param_1,iVar2 + param_1,&param_3);
   }
   return;
@@ -8503,7 +8507,7 @@ void FUN_00946630(uint param_1)
   ExceptionList = &local_10;
   uVar3 = param_1;
   if (0x3fffffff < param_1) {
-    FUN_0085ba00();
+    std::length_error::ctor_dtor();
     uVar3 = extraout_EDX;
   }
   if (*(int *)(in_ECX + 4) == 0) {
@@ -8513,7 +8517,7 @@ void FUN_00946630(uint param_1)
     uVar1 = *(int *)(in_ECX + 0xc) - *(int *)(in_ECX + 4) >> 2;
   }
   if (uVar1 < uVar3) {
-    iVar2 = FUN_0085e270(uVar3);
+    iVar2 = std::bad_alloc::ctor_dtor(uVar3);
     local_8 = 0;
     FUN_00946240(*(undefined4 *)(in_ECX + 4),*(undefined4 *)(in_ECX + 8),iVar2);
     if (*(int *)(in_ECX + 4) != 0) {
@@ -8543,9 +8547,9 @@ void Catch_All_009466fa(void)
 
 
 
-// 009467d0  FUN_009467d0
+// 009467d0  std::bad_alloc::ctor_dtor
 
-int * FUN_009467d0(void)
+int * std::bad_alloc::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -8565,7 +8569,7 @@ int * FUN_009467d0(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (int)register0x00000010 - 0x28U;
   ExceptionList = &local_c;
-  piVar2 = (int *)FUN_00862250(*in_ECX,in_ECX[1]);
+  piVar2 = (int *)ctor_dtor(*in_ECX,in_ECX[1]);
   piVar2[4] = *(int *)(in_ECX + 0x10);
   uVar5 = *(uint *)(in_ECX + 0x14);
   if (uVar5 != piVar2[1]) {
@@ -8573,8 +8577,8 @@ int * FUN_009467d0(void)
                     /* WARNING: Subroutine does not return */
       FUN_00466680(*piVar2,DAT_011e86d8);
     }
-    iVar3 = thunk_FUN_00402a00(-(uint)((int)((ulonglong)uVar5 * 4 >> 0x20) != 0) |
-                               (uint)((ulonglong)uVar5 * 4),&DAT_011e86e0,uVar1);
+    iVar3 = ctor_dtor(-(uint)((int)((ulonglong)uVar5 * 4 >> 0x20) != 0) |
+                      (uint)((ulonglong)uVar5 * 4),&DAT_011e86e0,uVar1);
     if (*piVar2 != 0) {
       uVar1 = piVar2[1];
       if ((int)uVar5 < piVar2[1]) {
@@ -8596,8 +8600,8 @@ int * FUN_009467d0(void)
                     /* WARNING: Subroutine does not return */
       FUN_00466680(piVar2[2],DAT_011e86d8);
     }
-    iVar3 = thunk_FUN_00402a00(-(uint)((int)((ulonglong)uVar5 * 4 >> 0x20) != 0) |
-                               (uint)((ulonglong)uVar5 * 4),&DAT_011e86e0,uVar1);
+    iVar3 = ctor_dtor(-(uint)((int)((ulonglong)uVar5 * 4 >> 0x20) != 0) |
+                      (uint)((ulonglong)uVar5 * 4),&DAT_011e86e0,uVar1);
     if (piVar2[2] != 0) {
       uVar1 = piVar2[3];
       if ((int)uVar5 < piVar2[3]) {
@@ -8623,7 +8627,7 @@ int * FUN_009467d0(void)
       iVar3 = FUN_004665d0(0x1c,DAT_011e86d8);
       if (iVar3 == 0) {
         std::exception::exception((exception *)&local_18,&PTR_s_bad_allocation_0110697c,1);
-        local_18 = std::bad_alloc::vftable;
+        local_18 = vftable;
                     /* WARNING: Subroutine does not return */
         _CxxThrowException(&local_18,(ThrowInfo *)&DAT_01050758);
       }
@@ -8639,7 +8643,7 @@ int * FUN_009467d0(void)
                               DAT_011e86d8);
   if (_Dst == (void *)0x0) {
     std::exception::exception((exception *)&local_18,&PTR_s_bad_allocation_0110697c,1);
-    local_18 = std::bad_alloc::vftable;
+    local_18 = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(&local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -8665,43 +8669,24 @@ int * FUN_009467d0(void)
 
 
 
-// 00946b10  FUN_00946b10
+// 00946b10  sr::WorldResetChange::ctor_dtor
 
-void FUN_00946b10(void)
+void sr::WorldResetChange::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
-  FUN_00938e00();
-  *in_ECX = sr::WorldResetChange::vftable;
+  StateOfTheWorldChange::ctor_dtor();
+  *in_ECX = vftable;
   *(undefined1 *)(in_ECX + 1) = 1;
   return;
 }
 
 
 
-// 00946b50  FUN_00946b50
+// 00946b50  sr::PlayerObserveBipedChange::vf02
 
-void FUN_00946b50(void)
-
-{
-  code *pcVar1;
-  int iVar2;
-  
-  iVar2 = FUN_004811c0(L"ClientObserveChangeMessageHandler - Depricated");
-  if (iVar2 == 0) {
-    return;
-  }
-  pcVar1 = (code *)swi(3);
-  (*pcVar1)();
-  return;
-}
-
-
-
-// 00946b70  FUN_00946b70
-
-void FUN_00946b70(void)
+void sr::PlayerObserveBipedChange::vf02(void)
 
 {
   code *pcVar1;
@@ -8718,9 +8703,9 @@ void FUN_00946b70(void)
 
 
 
-// 00946b90  FUN_00946b90
+// 00946b70  sr::PlayerObserveBipedChange::vf03
 
-void FUN_00946b90(void)
+void sr::PlayerObserveBipedChange::vf03(void)
 
 {
   code *pcVar1;
@@ -8737,14 +8722,33 @@ void FUN_00946b90(void)
 
 
 
-// 00946c30  FUN_00946c30
+// 00946b90  sr::PlayerObserveBipedChange::vf04
 
-void FUN_00946c30(int param_1)
+void sr::PlayerObserveBipedChange::vf04(void)
+
+{
+  code *pcVar1;
+  int iVar2;
+  
+  iVar2 = FUN_004811c0(L"ClientObserveChangeMessageHandler - Depricated");
+  if (iVar2 == 0) {
+    return;
+  }
+  pcVar1 = (code *)swi(3);
+  (*pcVar1)();
+  return;
+}
+
+
+
+// 00946c30  sr::MinionDamageAppliedCallback::ctor_dtor
+
+void sr::MinionDamageAppliedCallback::ctor_dtor(int param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::MinionDamageAppliedCallback::vftable;
+  *in_ECX = vftable;
   in_ECX[1] = 0;
   if (param_1 == 0) {
     in_ECX[1] = 0;
@@ -8782,9 +8786,9 @@ void FUN_00946e60(undefined4 param_1,undefined4 *param_2)
 
 
 
-// 00946e90  FUN_00946e90
+// 00946e90  sr::PlayerAlignmentChange::vf04
 
-void FUN_00946e90(void)
+void sr::PlayerAlignmentChange::vf04(void)
 
 {
   int iVar1;
@@ -8834,9 +8838,9 @@ void FUN_00946e90(void)
 
 
 
-// 00946f90  FUN_00946f90
+// 00946f90  sr::PlayerConnectToWorldChange::vf04
 
-void FUN_00946f90(void)
+void sr::PlayerConnectToWorldChange::vf04(void)
 
 {
   int iVar1;
@@ -8908,15 +8912,15 @@ void FUN_00946f90(void)
 
 
 
-// 00947130  FUN_00947130
+// 00947130  sr::EntityRemovedChange::ctor_dtor
 
-void FUN_00947130(int param_1)
+void sr::EntityRemovedChange::ctor_dtor(int param_1)
 
 {
   undefined4 *in_ECX;
   
-  FUN_00938e00();
-  *in_ECX = sr::EntityRemovedChange::vftable;
+  StateOfTheWorldChange::ctor_dtor();
+  *in_ECX = vftable;
   *(undefined2 *)(in_ECX + 3) = *(undefined2 *)(param_1 + 4);
   *(undefined1 *)(in_ECX + 1) = 1;
   return;
@@ -8924,15 +8928,15 @@ void FUN_00947130(int param_1)
 
 
 
-// 00947160  FUN_00947160
+// 00947160  sr::EntityAlignmentChange::ctor_dtor
 
-void FUN_00947160(int param_1,undefined4 param_2)
+void sr::EntityAlignmentChange::ctor_dtor(int param_1,undefined4 param_2)
 
 {
   undefined4 *in_ECX;
   
-  FUN_00938e00();
-  *in_ECX = sr::EntityAlignmentChange::vftable;
+  StateOfTheWorldChange::ctor_dtor();
+  *in_ECX = vftable;
   *(undefined2 *)(in_ECX + 3) = *(undefined2 *)(param_1 + 4);
   in_ECX[4] = param_2;
   *(undefined1 *)(in_ECX + 1) = 1;
@@ -8941,9 +8945,9 @@ void FUN_00947160(int param_1,undefined4 param_2)
 
 
 
-// 00947190  FUN_00947190
+// 00947190  sr::EntityAlignmentChange::vf04
 
-void FUN_00947190(void)
+void sr::EntityAlignmentChange::vf04(void)
 
 {
   int iVar1;
@@ -8991,15 +8995,15 @@ void FUN_00947190(void)
 
 
 
-// 00947290  FUN_00947290
+// 00947290  sr::ObjectGroupIDChange::ctor_dtor
 
-void FUN_00947290(int param_1,undefined4 param_2)
+void sr::ObjectGroupIDChange::ctor_dtor(int param_1,undefined4 param_2)
 
 {
   undefined4 *in_ECX;
   
-  FUN_00938e00();
-  *in_ECX = sr::ObjectGroupIDChange::vftable;
+  StateOfTheWorldChange::ctor_dtor();
+  *in_ECX = vftable;
   *(undefined2 *)(in_ECX + 3) = *(undefined2 *)(param_1 + 4);
   in_ECX[4] = param_2;
   *(undefined1 *)(in_ECX + 1) = 1;
@@ -9008,9 +9012,9 @@ void FUN_00947290(int param_1,undefined4 param_2)
 
 
 
-// 009472c0  FUN_009472c0
+// 009472c0  sr::PlayerSpectatorChange::vf04
 
-void FUN_009472c0(void)
+void sr::PlayerSpectatorChange::vf04(void)
 
 {
   int iVar1;
@@ -9081,9 +9085,9 @@ void FUN_009472c0(void)
 
 
 
-// 00947450  FUN_00947450
+// 00947450  sr::PlayerInventoryChange::vf04
 
-void FUN_00947450(void)
+void sr::PlayerInventoryChange::vf04(void)
 
 {
   int iVar1;
@@ -9167,9 +9171,9 @@ void FUN_00947450(void)
 
 
 
-// 00947610  FUN_00947610
+// 00947610  sr::BipedWeaponChange::ctor_dtor
 
-void FUN_00947610(int param_1,int param_2,undefined1 param_3)
+void sr::BipedWeaponChange::ctor_dtor(int param_1,int param_2,undefined1 param_3)
 
 {
   undefined4 uVar1;
@@ -9183,8 +9187,8 @@ void FUN_00947610(int param_1,int param_2,undefined1 param_3)
   puStack_8 = &LAB_00e6a188;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00938e00(DAT_01106d90 ^ (uint)(auStackY_9c + 0x84));
-  *in_ECX = sr::BipedWeaponChange::vftable;
+  StateOfTheWorldChange::ctor_dtor(DAT_01106d90 ^ (uint)(auStackY_9c + 0x84));
+  *in_ECX = vftable;
   *(undefined1 *)(in_ECX + 1) = 1;
   *(undefined2 *)(in_ECX + 3) = *(undefined2 *)(param_2 + 4);
   *(undefined2 *)((int)in_ECX + 0xe) = *(undefined2 *)(param_1 + 4);
@@ -9201,15 +9205,15 @@ void FUN_00947610(int param_1,int param_2,undefined1 param_3)
 
 
 
-// 009476a0  FUN_009476a0
+// 009476a0  sr::BipedWeaponChange::ctor_dtor
 
-void FUN_009476a0(int param_1)
+void sr::BipedWeaponChange::ctor_dtor(int param_1)
 
 {
   undefined4 *in_ECX;
   
-  FUN_00938e00();
-  *in_ECX = sr::BipedWeaponChange::vftable;
+  StateOfTheWorldChange::ctor_dtor();
+  *in_ECX = vftable;
   *(undefined1 *)(in_ECX + 1) = 1;
   *(undefined2 *)(in_ECX + 3) = *(undefined2 *)(param_1 + 4);
   *(undefined1 *)((int)in_ECX + 0x11) = 0;
@@ -9218,16 +9222,17 @@ void FUN_009476a0(int param_1)
 
 
 
-// 009476d0  FUN_009476d0
+// 009476d0  sr::BipedProjectileChange::ctor_dtor
 
-void FUN_009476d0(int param_1,undefined1 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8)
+void sr::BipedProjectileChange::ctor_dtor
+               (int param_1,undefined1 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8)
 
 {
   undefined4 *in_ECX;
   
-  FUN_00938e00();
-  *in_ECX = sr::BipedProjectileChange::vftable;
+  StateOfTheWorldChange::ctor_dtor();
+  *in_ECX = vftable;
   *(undefined1 *)(in_ECX + 1) = 1;
   *(undefined2 *)(in_ECX + 3) = *(undefined2 *)(param_1 + 4);
   *(undefined1 *)((int)in_ECX + 0x32) = 0;
@@ -9243,15 +9248,15 @@ void FUN_009476d0(int param_1,undefined1 param_2,undefined4 param_3,undefined4 p
 
 
 
-// 00947750  FUN_00947750
+// 00947750  sr::BipedInventoryChange::ctor_dtor
 
-void FUN_00947750(int param_1,uint param_2,char param_3,undefined4 param_4)
+void sr::BipedInventoryChange::ctor_dtor(int param_1,uint param_2,char param_3,undefined4 param_4)
 
 {
   undefined4 *in_ECX;
   
-  FUN_00938e00();
-  *in_ECX = sr::BipedInventoryChange::vftable;
+  StateOfTheWorldChange::ctor_dtor();
+  *in_ECX = vftable;
   *(undefined1 *)(in_ECX + 1) = 1;
   *(undefined2 *)(in_ECX + 3) = *(undefined2 *)(param_1 + 4);
   in_ECX[5] = (uint)(param_3 == '\0');
@@ -9269,9 +9274,9 @@ void FUN_00947750(int param_1,uint param_2,char param_3,undefined4 param_4)
 
 
 
-// 009477c0  FUN_009477c0
+// 009477c0  sr::BipedInventoryChange::vf02
 
-void FUN_009477c0(uint param_1)
+void sr::BipedInventoryChange::vf02(uint param_1)
 
 {
   int iVar1;
@@ -9293,7 +9298,7 @@ void FUN_009477c0(uint param_1)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (int)register0x00000010 - 0x28U;
   ExceptionList = &local_c;
-  FUN_00938e30(param_1);
+  StateOfTheWorldChange::vf02(param_1);
   piVar6 = DAT_0195a360;
   if (DAT_0195a360 == (int *)0x0) {
     FUN_00471d60(uVar2);
@@ -9353,9 +9358,9 @@ void FUN_009477c0(uint param_1)
 
 
 
-// 00947940  FUN_00947940
+// 00947940  sr::BipedInventoryChange::vf03
 
-void FUN_00947940(undefined4 param_1)
+void sr::BipedInventoryChange::vf03(undefined4 param_1)
 
 {
   wchar_t *pwVar1;
@@ -9375,7 +9380,7 @@ void FUN_00947940(undefined4 param_1)
   puStack_8 = &LAB_00e6a1ee;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00938e40(param_1);
+  StateOfTheWorldChange::vf03(param_1);
   FUN_0065d610((undefined2 *)(in_ECX + 0xc),0x10);
   param_1 = 0;
   FUN_0065d6a0(&param_1,0x20);
@@ -9438,15 +9443,15 @@ void FUN_00947940(undefined4 param_1)
 
 
 
-// 00947ac0  FUN_00947ac0
+// 00947ac0  sr::BipedSlaveChange::ctor_dtor
 
-void FUN_00947ac0(int param_1,uint param_2,int param_3,char param_4)
+void sr::BipedSlaveChange::ctor_dtor(int param_1,uint param_2,int param_3,char param_4)
 
 {
   undefined4 *in_ECX;
   
-  FUN_00938e00();
-  *in_ECX = sr::BipedSlaveChange::vftable;
+  StateOfTheWorldChange::ctor_dtor();
+  *in_ECX = vftable;
   *(undefined1 *)(in_ECX + 1) = 1;
   *(undefined2 *)(in_ECX + 3) = *(undefined2 *)(param_1 + 4);
   in_ECX[5] = (uint)(param_4 == '\0');
@@ -9463,9 +9468,9 @@ void FUN_00947ac0(int param_1,uint param_2,int param_3,char param_4)
 
 
 
-// 00947b20  FUN_00947b20
+// 00947b20  sr::BipedSlaveChange::vf02
 
-void FUN_00947b20(uint param_1)
+void sr::BipedSlaveChange::vf02(uint param_1)
 
 {
   int iVar1;
@@ -9487,7 +9492,7 @@ void FUN_00947b20(uint param_1)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (int)register0x00000010 - 0x24U;
   ExceptionList = &local_c;
-  FUN_00938e30(param_1);
+  StateOfTheWorldChange::vf02(param_1);
   piVar6 = DAT_0195a388;
   if (DAT_0195a388 == (int *)0x0) {
     FUN_00471d60(uVar2);
@@ -9547,9 +9552,9 @@ void FUN_00947b20(uint param_1)
 
 
 
-// 00947ca0  FUN_00947ca0
+// 00947ca0  sr::BipedSlaveChange::vf03
 
-void FUN_00947ca0(undefined4 param_1)
+void sr::BipedSlaveChange::vf03(undefined4 param_1)
 
 {
   wchar_t *pwVar1;
@@ -9567,7 +9572,7 @@ void FUN_00947ca0(undefined4 param_1)
   puStack_8 = &LAB_00e6a24e;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00938e40(param_1);
+  StateOfTheWorldChange::vf03(param_1);
   FUN_0065d610((undefined2 *)(in_ECX + 0xc),0x10);
   FUN_0065d610((undefined2 *)(in_ECX + 0xe),0x10);
   param_1 = 0;
@@ -9627,9 +9632,9 @@ void FUN_00947ca0(undefined4 param_1)
 
 
 
-// 00947e20  FUN_00947e20
+// 00947e20  sr::BipedSlaveChange::vf04
 
-void FUN_00947e20(void)
+void sr::BipedSlaveChange::vf04(void)
 
 {
   uint uVar1;
@@ -9779,9 +9784,9 @@ void FUN_00947e20(void)
 
 
 
-// 00948110  FUN_00948110
+// 00948110  sr::WorldResetChange::vf02
 
-void FUN_00948110(undefined4 param_1)
+void sr::WorldResetChange::vf02(undefined4 param_1)
 
 {
   int iVar1;
@@ -9796,7 +9801,7 @@ void FUN_00948110(undefined4 param_1)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (int)register0x00000010 - 0x10U;
   ExceptionList = &local_c;
-  FUN_00938e30(param_1);
+  StateOfTheWorldChange::vf02(param_1);
   piVar3 = DAT_0195a3e4;
   if (DAT_0195a3e4 == (int *)0x0) {
     FUN_00471d60(uVar2);
@@ -9823,9 +9828,9 @@ void FUN_00948110(undefined4 param_1)
 
 
 
-// 009481e0  FUN_009481e0
+// 009481e0  sr::WorldResetChange::vf03
 
-void FUN_009481e0(undefined4 param_1)
+void sr::WorldResetChange::vf03(undefined4 param_1)
 
 {
   int iVar1;
@@ -9840,7 +9845,7 @@ void FUN_009481e0(undefined4 param_1)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (int)register0x00000010 - 0x10U;
   ExceptionList = &local_c;
-  FUN_00938e40(param_1);
+  StateOfTheWorldChange::vf03(param_1);
   piVar3 = DAT_0195a3f8;
   if (DAT_0195a3f8 == (int *)0x0) {
     FUN_00471d60(uVar2);
@@ -9867,9 +9872,9 @@ void FUN_009481e0(undefined4 param_1)
 
 
 
-// 009482b0  FUN_009482b0
+// 009482b0  sr::BipedResurrectionChange::vf02
 
-void FUN_009482b0(undefined4 param_1)
+void sr::BipedResurrectionChange::vf02(undefined4 param_1)
 
 {
   int iVar1;
@@ -9892,7 +9897,7 @@ void FUN_009482b0(undefined4 param_1)
   local_c = ExceptionList;
   uVar3 = DAT_01106d90 ^ (int)register0x00000010 - 0x30U;
   ExceptionList = &local_c;
-  FUN_00938e30(param_1);
+  StateOfTheWorldChange::vf02(param_1);
   iVar1 = *(int *)(in_ECX + 0x10);
   piVar5 = DAT_0195a41c;
   if (DAT_0195a41c == (int *)0x0) {
@@ -9958,9 +9963,9 @@ void FUN_009482b0(undefined4 param_1)
 
 
 
-// 009484a0  FUN_009484a0
+// 009484a0  sr::BipedResurrectionChange::vf04
 
-void FUN_009484a0(void)
+void sr::BipedResurrectionChange::vf04(void)
 
 {
   int iVar1;
@@ -10043,16 +10048,17 @@ void FUN_009484a0(void)
 
 
 
-// 00948650  FUN_00948650
+// 00948650  sr::BipedBleedOutChange::ctor_dtor
 
-void FUN_00948650(int param_1,undefined1 param_2,undefined1 param_3,undefined4 param_4,
-                 undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8)
+void sr::BipedBleedOutChange::ctor_dtor
+               (int param_1,undefined1 param_2,undefined1 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8)
 
 {
   undefined4 *in_ECX;
   
-  FUN_00938e00();
-  *in_ECX = sr::BipedBleedOutChange::vftable;
+  StateOfTheWorldChange::ctor_dtor();
+  *in_ECX = vftable;
   in_ECX[4] = 0;
   in_ECX[5] = 0;
   in_ECX[6] = 0;
@@ -10071,9 +10077,9 @@ void FUN_00948650(int param_1,undefined1 param_2,undefined1 param_3,undefined4 p
 
 
 
-// 009486c0  FUN_009486c0
+// 009486c0  sr::BipedBleedOutChange::vf04
 
-void FUN_009486c0(void)
+void sr::BipedBleedOutChange::vf04(void)
 
 {
   int iVar1;
@@ -10126,9 +10132,9 @@ void FUN_009486c0(void)
 
 
 
-// 00948820  FUN_00948820
+// 00948820  sr::PlayerRespawnSync::vf04
 
-void FUN_00948820(void)
+void sr::PlayerRespawnSync::vf04(void)
 
 {
   int iVar1;
@@ -10173,16 +10179,16 @@ void FUN_00948820(void)
 
 
 
-// 00948910  FUN_00948910
+// 00948910  sr::WeaponAmmoChange::ctor_dtor
 
-void FUN_00948910(int param_1,int param_2,undefined4 param_3)
+void sr::WeaponAmmoChange::ctor_dtor(int param_1,int param_2,undefined4 param_3)
 
 {
   undefined2 uVar1;
   undefined4 *in_ECX;
   
-  FUN_00938e00();
-  *in_ECX = sr::WeaponAmmoChange::vftable;
+  StateOfTheWorldChange::ctor_dtor();
+  *in_ECX = vftable;
   *(undefined1 *)(in_ECX + 1) = 1;
   *(undefined1 *)((int)in_ECX + 0x12) = 1;
   if (param_1 == 0) {
@@ -10200,16 +10206,16 @@ void FUN_00948910(int param_1,int param_2,undefined4 param_3)
 
 
 
-// 00948960  FUN_00948960
+// 00948960  sr::WeaponAmmoChange::ctor_dtor
 
-void FUN_00948960(int param_1,undefined4 param_2,undefined4 param_3)
+void sr::WeaponAmmoChange::ctor_dtor(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined2 uVar1;
   undefined4 *in_ECX;
   
-  FUN_00938e00();
-  *in_ECX = sr::WeaponAmmoChange::vftable;
+  StateOfTheWorldChange::ctor_dtor();
+  *in_ECX = vftable;
   *(undefined1 *)(in_ECX + 1) = 1;
   *(undefined1 *)((int)in_ECX + 0x12) = 0;
   uVar1 = *(undefined2 *)(param_1 + 4);
@@ -10221,9 +10227,9 @@ void FUN_00948960(int param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 009489a0  FUN_009489a0
+// 009489a0  Adept::PlayerIdentifier::ctor_dtor
 
-void FUN_009489a0(void)
+void Adept::PlayerIdentifier::ctor_dtor(void)
 
 {
   code *pcVar1;
@@ -10238,13 +10244,13 @@ void FUN_009489a0(void)
   puStack_8 = &LAB_00e6a408;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00938e00(DAT_01106d90 ^ (uint)(auStack_e + -6));
+  sr::StateOfTheWorldChange::ctor_dtor(DAT_01106d90 ^ (uint)(auStack_e + -6));
   *in_ECX = sr::PlayerObserveBipedChange::vftable;
   in_ECX[0x16] = 0;
   in_ECX[0x17] = 0x80000000;
   local_4 = 0;
   *(undefined1 *)(in_ECX + 5) = 0;
-  in_ECX[4] = Adept::PlayerIdentifier::vftable;
+  in_ECX[4] = vftable;
   iVar2 = FUN_004811c0(L"ClientObserveChangeMessageHandler - Depricated");
   if (iVar2 == 0) {
     ExceptionList = local_c;
@@ -10257,15 +10263,15 @@ void FUN_009489a0(void)
 
 
 
-// 00948a20  FUN_00948a20
+// 00948a20  sr::MinionSealChange::ctor_dtor
 
-void FUN_00948a20(int param_1,int param_2,int param_3,undefined4 *param_4)
+void sr::MinionSealChange::ctor_dtor(int param_1,int param_2,int param_3,undefined4 *param_4)
 
 {
   undefined4 *in_ECX;
   
-  FUN_00938e00();
-  *in_ECX = sr::MinionSealChange::vftable;
+  StateOfTheWorldChange::ctor_dtor();
+  *in_ECX = vftable;
   *(undefined2 *)(in_ECX + 3) = *(undefined2 *)(param_1 + 4);
   *(undefined2 *)(in_ECX + 4) = *(undefined2 *)(param_2 + 4);
   if (param_3 == 0) {
@@ -10303,9 +10309,9 @@ void FUN_00948a80(undefined4 *param_1)
 
 
 
-// 00948b90  FUN_00948b90
+// 00948b90  Netlib::UserIdentifier::ctor_dtor
 
-void FUN_00948b90(int *param_1)
+void Netlib::UserIdentifier::ctor_dtor(int *param_1)
 
 {
   int *piVar1;
@@ -10329,7 +10335,7 @@ void FUN_00948b90(int *param_1)
   puStack_8 = &LAB_00e6a438;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00938e00(DAT_01106d90 ^ (uint)(auStack_4e + -0x12));
+  sr::StateOfTheWorldChange::ctor_dtor(DAT_01106d90 ^ (uint)(auStack_4e + -0x12));
   *in_ECX = sr::PlayerAddedChange::vftable;
   in_ECX[0x16] = 0;
   in_ECX[0x17] = 0x80000000;
@@ -10338,11 +10344,11 @@ void FUN_00948b90(int *param_1)
   in_ECX[0x2a] = 0;
   in_ECX[0x2b] = 0x80000000;
   *(undefined1 *)(in_ECX + 0x19) = 0;
-  in_ECX[0x18] = Netlib::UserIdentifier::vftable;
+  in_ECX[0x18] = vftable;
   in_ECX[0x3e] = 0;
   in_ECX[0x3f] = 0x80000000;
   *(undefined1 *)(in_ECX + 0x2d) = 0;
-  in_ECX[0x2c] = Netlib::DyconetConnectionIdentifier::vftable;
+  in_ECX[0x2c] = DyconetConnectionIdentifier::vftable;
   local_4 = 0;
   in_ECX[0x40] = 4;
   memset((undefined4 *)((int)in_ECX + 0x11e),0,0x40);
@@ -10418,20 +10424,20 @@ void FUN_00948b90(int *param_1)
 
 
 
-// 00948dd0  FUN_00948dd0
+// 00948dd0  Adept::PlayerIdentifier::ctor_dtor
 
-void FUN_00948dd0(int param_1)
+void Adept::PlayerIdentifier::ctor_dtor(int param_1)
 
 {
   undefined4 *puVar1;
   undefined4 *in_ECX;
   
-  FUN_00938e00();
+  sr::StateOfTheWorldChange::ctor_dtor();
   *in_ECX = sr::PlayerAbandonedChange::vftable;
   in_ECX[0x16] = 0;
   in_ECX[0x17] = 0x80000000;
   *(undefined1 *)(in_ECX + 5) = 0;
-  in_ECX[4] = Adept::PlayerIdentifier::vftable;
+  in_ECX[4] = vftable;
   if (param_1 == -0x10) {
     puVar1 = (undefined4 *)0x0;
   }
@@ -10447,21 +10453,21 @@ void FUN_00948dd0(int param_1)
 
 
 
-// 00948e20  FUN_00948e20
+// 00948e20  Adept::PlayerIdentifier::ctor_dtor
 
-void FUN_00948e20(int param_1,undefined4 param_2)
+void Adept::PlayerIdentifier::ctor_dtor(int param_1,undefined4 param_2)
 
 {
   undefined4 uVar1;
   undefined4 *puVar2;
   undefined4 *in_ECX;
   
-  FUN_00938e00();
+  sr::StateOfTheWorldChange::ctor_dtor();
   *in_ECX = sr::PlayerAlignmentChange::vftable;
   in_ECX[0x16] = 0;
   in_ECX[0x17] = 0x80000000;
   *(undefined1 *)(in_ECX + 5) = 0;
-  in_ECX[4] = Adept::PlayerIdentifier::vftable;
+  in_ECX[4] = vftable;
   if (param_1 == -0x10) {
     puVar2 = (undefined4 *)0x0;
   }
@@ -10479,19 +10485,19 @@ void FUN_00948e20(int param_1,undefined4 param_2)
 
 
 
-// 00948e80  FUN_00948e80
+// 00948e80  Adept::PlayerIdentifier::ctor_dtor
 
-void FUN_00948e80(int param_1)
+void Adept::PlayerIdentifier::ctor_dtor(int param_1)
 
 {
   undefined4 *in_ECX;
   
-  FUN_00938e00();
+  sr::StateOfTheWorldChange::ctor_dtor();
   *in_ECX = sr::PlayerRemovedChange::vftable;
   in_ECX[0x16] = 0;
   in_ECX[0x17] = 0x80000000;
   *(undefined1 *)(in_ECX + 5) = 0;
-  in_ECX[4] = Adept::PlayerIdentifier::vftable;
+  in_ECX[4] = vftable;
   if (param_1 == -0x10) {
     in_ECX[0x16] = uRam00000000;
     in_ECX[0x17] = uRam00000004;
@@ -10506,9 +10512,9 @@ void FUN_00948e80(int param_1)
 
 
 
-// 00948ee0  FUN_00948ee0
+// 00948ee0  sr::PlayerRemovedChange::vf04
 
-void FUN_00948ee0(void)
+void sr::PlayerRemovedChange::vf04(void)
 
 {
   int iVar1;
@@ -10585,9 +10591,9 @@ void FUN_00948ee0(void)
 
 
 
-// 00949090  FUN_00949090
+// 00949090  Adept::PlayerIdentifier::ctor_dtor
 
-undefined4 * FUN_00949090(int param_1,undefined1 param_2)
+undefined4 * Adept::PlayerIdentifier::ctor_dtor(int param_1,undefined1 param_2)
 
 {
   int iVar1;
@@ -10604,13 +10610,13 @@ undefined4 * FUN_00949090(int param_1,undefined1 param_2)
   puStack_8 = &LAB_00e6a4c4;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00938e00(DAT_01106d90 ^ (uint)(auStack_e + -0x12));
+  sr::StateOfTheWorldChange::ctor_dtor(DAT_01106d90 ^ (uint)(auStack_e + -0x12));
   *in_ECX = sr::PlayerConnectToWorldChange::vftable;
   in_ECX[0x16] = 0;
   in_ECX[0x17] = 0x80000000;
   local_4 = 0;
   *(undefined1 *)(in_ECX + 5) = 0;
-  in_ECX[4] = Adept::PlayerIdentifier::vftable;
+  in_ECX[4] = vftable;
   piVar3 = DAT_0195a4b0;
   if (param_1 == -0x10) {
     puVar2 = (undefined4 *)0x0;
@@ -10672,9 +10678,9 @@ undefined4 * FUN_00949090(int param_1,undefined1 param_2)
 
 
 
-// 00949240  FUN_00949240
+// 00949240  sr::PlayerBindBipedChange::vf04
 
-void FUN_00949240(void)
+void sr::PlayerBindBipedChange::vf04(void)
 
 {
   float fVar1;
@@ -10906,9 +10912,9 @@ void FUN_00949240(void)
 
 
 
-// 00949900  FUN_00949900
+// 00949900  sr::EntityRemovedChange::vf04
 
-void FUN_00949900(void)
+void sr::EntityRemovedChange::vf04(void)
 
 {
   ushort uVar1;
@@ -10965,9 +10971,9 @@ void FUN_00949900(void)
 
 
 
-// 00949a40  FUN_00949a40
+// 00949a40  sr::ObjectGroupIDChange::vf04
 
-void FUN_00949a40(void)
+void sr::ObjectGroupIDChange::vf04(void)
 
 {
   int iVar1;
@@ -11011,9 +11017,9 @@ void FUN_00949a40(void)
 
 
 
-// 00949b30  FUN_00949b30
+// 00949b30  Adept::PlayerIdentifier::ctor_dtor
 
-void FUN_00949b30(int param_1,undefined1 param_2)
+void Adept::PlayerIdentifier::ctor_dtor(int param_1,undefined1 param_2)
 
 {
   int iVar1;
@@ -11030,12 +11036,12 @@ void FUN_00949b30(int param_1,undefined1 param_2)
   puStack_8 = &LAB_00e6a5c6;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00938e00(DAT_01106d90 ^ (uint)(auStack_e + -0x12));
+  sr::StateOfTheWorldChange::ctor_dtor(DAT_01106d90 ^ (uint)(auStack_e + -0x12));
   *in_ECX = sr::PlayerSpectatorChange::vftable;
   in_ECX[0x16] = 0;
   in_ECX[0x17] = 0x80000000;
   *(undefined1 *)(in_ECX + 5) = 0;
-  in_ECX[4] = Adept::PlayerIdentifier::vftable;
+  in_ECX[4] = vftable;
   local_4 = 0;
   *(undefined1 *)(in_ECX + 1) = 1;
   piVar3 = DAT_0195a550;
@@ -11076,20 +11082,20 @@ void FUN_00949b30(int param_1,undefined1 param_2)
 
 
 
-// 00949c50  FUN_00949c50
+// 00949c50  Adept::PlayerIdentifier::ctor_dtor
 
-void FUN_00949c50(int param_1,int param_2,char param_3,undefined4 param_4)
+void Adept::PlayerIdentifier::ctor_dtor(int param_1,int param_2,char param_3,undefined4 param_4)
 
 {
   undefined4 *puVar1;
   undefined4 *in_ECX;
   
-  FUN_00938e00();
+  sr::StateOfTheWorldChange::ctor_dtor();
   *in_ECX = sr::PlayerInventoryChange::vftable;
   in_ECX[0x16] = 0;
   in_ECX[0x17] = 0x80000000;
   *(undefined1 *)(in_ECX + 5) = 0;
-  in_ECX[4] = Adept::PlayerIdentifier::vftable;
+  in_ECX[4] = vftable;
   *(undefined1 *)(in_ECX + 1) = 1;
   if (param_1 == -0x10) {
     puVar1 = (undefined4 *)0x0;
@@ -11115,9 +11121,9 @@ void FUN_00949c50(int param_1,int param_2,char param_3,undefined4 param_4)
 
 
 
-// 00949ce0  FUN_00949ce0
+// 00949ce0  sr::BipedWeaponChange::vf02
 
-void FUN_00949ce0(int param_1)
+void sr::BipedWeaponChange::vf02(int param_1)
 
 {
   char *pcVar1;
@@ -11140,7 +11146,7 @@ void FUN_00949ce0(int param_1)
   local_c = ExceptionList;
   uVar4 = DAT_01106d90 ^ (int)register0x00000010 - 0x2cU;
   ExceptionList = &local_c;
-  FUN_00938e30(param_1);
+  StateOfTheWorldChange::vf02(param_1);
   pcVar1 = (char *)(in_ECX + 0x11);
   if (*(char *)(in_ECX + 0x11) == '\0') {
     piVar5 = DAT_0195a560;
@@ -11213,9 +11219,9 @@ void FUN_00949ce0(int param_1)
 
 
 
-// 00949ef0  FUN_00949ef0
+// 00949ef0  sr::BipedWeaponChange::vf03
 
-void FUN_00949ef0(int param_1)
+void sr::BipedWeaponChange::vf03(int param_1)
 
 {
   char *pcVar1;
@@ -11231,7 +11237,7 @@ void FUN_00949ef0(int param_1)
   puStack_8 = &LAB_00e6a64c;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00938e40(param_1);
+  StateOfTheWorldChange::vf03(param_1);
   pcVar1 = (char *)(in_ECX + 0x11);
   if (*(int *)(param_1 + 4) == 2) {
     FUN_0065cca0(pcVar1);
@@ -11304,9 +11310,9 @@ void FUN_00949ef0(int param_1)
 
 
 
-// 0094a0d0  FUN_0094a0d0
+// 0094a0d0  sr::BipedProjectileChange::vf02
 
-void FUN_0094a0d0(int param_1)
+void sr::BipedProjectileChange::vf02(int param_1)
 
 {
   int iVar1;
@@ -11328,7 +11334,7 @@ void FUN_0094a0d0(int param_1)
   local_4c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_b2 + -0xe);
   ExceptionList = &local_4c;
-  FUN_00938e30();
+  StateOfTheWorldChange::vf02();
   local_8c = (float *)(in_ECX + 0x18);
   local_90 = (float *)(in_ECX + 0x24);
   if (*(char *)(in_ECX + 0x32) == '\0') {
@@ -11444,9 +11450,9 @@ void FUN_0094a0d0(int param_1)
 
 
 
-// 0094a430  FUN_0094a430
+// 0094a430  sr::BipedProjectileChange::vf03
 
-void FUN_0094a430(int param_1)
+void sr::BipedProjectileChange::vf03(int param_1)
 
 {
   int iVar1;
@@ -11460,7 +11466,7 @@ void FUN_0094a430(int param_1)
   puStack_48 = &LAB_00e6a6cc;
   local_4c = ExceptionList;
   ExceptionList = &local_4c;
-  FUN_00938e40();
+  StateOfTheWorldChange::vf03();
   if (*(int *)(param_1 + 4) == 2) {
     FUN_0065cca0();
   }
@@ -11576,9 +11582,9 @@ void FUN_0094a430(int param_1)
 
 
 
-// 0094a750  FUN_0094a750
+// 0094a750  sr::BipedProjectileChange::vf04
 
-void FUN_0094a750(void)
+void sr::BipedProjectileChange::vf04(void)
 
 {
   char cVar1;
@@ -11752,9 +11758,9 @@ void FUN_0094a750(void)
 
 
 
-// 0094ac40  FUN_0094ac40
+// 0094ac40  sr::BipedInventoryChange::vf04
 
-void FUN_0094ac40(void)
+void sr::BipedInventoryChange::vf04(void)
 
 {
   wchar_t *pwVar1;
@@ -11855,9 +11861,10 @@ void FUN_0094ac40(void)
 
 
 
-// 0094aea0  FUN_0094aea0
+// 0094aea0  sr::BipedResurrectionChange::ctor_dtor
 
-void FUN_0094aea0(int param_1,undefined4 *param_2,undefined4 param_3,undefined4 param_4)
+void sr::BipedResurrectionChange::ctor_dtor
+               (int param_1,undefined4 *param_2,undefined4 param_3,undefined4 param_4)
 
 {
   uint uVar1;
@@ -11873,8 +11880,8 @@ void FUN_0094aea0(int param_1,undefined4 *param_2,undefined4 param_3,undefined4 
   puStack_8 = &LAB_00e6a7a3;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00938e00(DAT_01106d90 ^ (uint)(auStackY_ac + 0x8c));
-  *in_ECX = sr::BipedResurrectionChange::vftable;
+  StateOfTheWorldChange::ctor_dtor(DAT_01106d90 ^ (uint)(auStackY_ac + 0x8c));
+  *in_ECX = vftable;
   in_ECX[3] = 0;
   in_ECX[4] = 0;
   *(undefined1 *)(in_ECX + 1) = 1;
@@ -11886,8 +11893,9 @@ void FUN_0094aea0(int param_1,undefined4 *param_2,undefined4 param_3,undefined4 
                     /* WARNING: Subroutine does not return */
       FUN_00466680(in_ECX[3],DAT_011e86d8);
     }
-    iVar3 = thunk_FUN_00402a00(-(uint)((int)((ulonglong)uVar1 * 2 >> 0x20) != 0) |
-                               (uint)((ulonglong)uVar1 * 2),&DAT_011e86e0);
+    iVar3 = std::bad_alloc::ctor_dtor
+                      (-(uint)((int)((ulonglong)uVar1 * 2 >> 0x20) != 0) |
+                       (uint)((ulonglong)uVar1 * 2),&DAT_011e86e0);
     if (in_ECX[3] != 0) {
       uVar2 = in_ECX[4];
       if ((int)uVar1 < (int)in_ECX[4]) {
@@ -11919,9 +11927,9 @@ void FUN_0094aea0(int param_1,undefined4 *param_2,undefined4 param_3,undefined4 
 
 
 
-// 0094afd0  FUN_0094afd0
+// 0094afd0  sr::BipedResurrectionChange::vf03
 
-void FUN_0094afd0(uint param_1)
+void sr::BipedResurrectionChange::vf03(uint param_1)
 
 {
   int iVar1;
@@ -11942,7 +11950,7 @@ void FUN_0094afd0(uint param_1)
   puStack_8 = &LAB_00e6a7dc;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00938e40(param_1);
+  StateOfTheWorldChange::vf03(param_1);
   local_10 = (undefined2 *)(in_ECX + 0x14);
   FUN_0065d610(local_10,0x10);
   local_14 = (undefined4 *)(in_ECX + 0x18);
@@ -11955,8 +11963,9 @@ void FUN_0094afd0(uint param_1)
                     /* WARNING: Subroutine does not return */
       FUN_00466680(*(undefined4 *)(in_ECX + 0xc),DAT_011e86d8);
     }
-    iVar4 = thunk_FUN_00402a00(-(uint)((int)((ulonglong)param_1 * 2 >> 0x20) != 0) |
-                               (uint)((ulonglong)param_1 * 2),&DAT_011e86e0);
+    iVar4 = std::bad_alloc::ctor_dtor
+                      (-(uint)((int)((ulonglong)param_1 * 2 >> 0x20) != 0) |
+                       (uint)((ulonglong)param_1 * 2),&DAT_011e86e0);
     if (*(int *)(in_ECX + 0xc) != 0) {
       uVar2 = *(uint *)(in_ECX + 0x10);
       if ((int)uVar3 < (int)*(uint *)(in_ECX + 0x10)) {
@@ -12031,20 +12040,20 @@ void FUN_0094afd0(uint param_1)
 
 
 
-// 0094b240  FUN_0094b240
+// 0094b240  Adept::PlayerIdentifier::ctor_dtor
 
-void FUN_0094b240(int param_1)
+void Adept::PlayerIdentifier::ctor_dtor(int param_1)
 
 {
   undefined4 *puVar1;
   undefined4 *in_ECX;
   
-  FUN_00938e00();
+  sr::StateOfTheWorldChange::ctor_dtor();
   *in_ECX = sr::PlayerRespawnSync::vftable;
   in_ECX[0x16] = 0;
   in_ECX[0x17] = 0x80000000;
   *(undefined1 *)(in_ECX + 5) = 0;
-  in_ECX[4] = Adept::PlayerIdentifier::vftable;
+  in_ECX[4] = vftable;
   *(undefined1 *)(param_1 + 0x24c) = 1;
   if (param_1 == -0x10) {
     puVar1 = (undefined4 *)0x0;
@@ -12061,9 +12070,9 @@ void FUN_0094b240(int param_1)
 
 
 
-// 0094b2a0  FUN_0094b2a0
+// 0094b2a0  sr::WeaponAmmoChange::vf02
 
-void FUN_0094b2a0(uint param_1)
+void sr::WeaponAmmoChange::vf02(uint param_1)
 
 {
   char *pcVar1;
@@ -12090,7 +12099,7 @@ void FUN_0094b2a0(uint param_1)
   local_c = ExceptionList;
   uVar4 = DAT_01106d90 ^ (int)register0x00000010 - 0x2cU;
   ExceptionList = &local_c;
-  FUN_00938e30(param_1);
+  StateOfTheWorldChange::vf02(param_1);
   pcVar1 = (char *)(in_ECX + 0x12);
   if (*(char *)(in_ECX + 0x12) == '\0') {
     piVar6 = DAT_0195a68c;
@@ -12188,9 +12197,9 @@ LAB_0094b421:
 
 
 
-// 0094b4e0  FUN_0094b4e0
+// 0094b4e0  sr::WeaponAmmoChange::vf03
 
-void FUN_0094b4e0(int param_1)
+void sr::WeaponAmmoChange::vf03(int param_1)
 
 {
   ushort *puVar1;
@@ -12210,7 +12219,7 @@ void FUN_0094b4e0(int param_1)
   puStack_8 = &LAB_00e6a85c;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00938e40(param_1);
+  StateOfTheWorldChange::vf03(param_1);
   pcVar7 = (char *)(in_ECX + 0x12);
   if (*(int *)(param_1 + 4) == 2) {
     FUN_0065cca0(pcVar7);
@@ -12314,9 +12323,9 @@ void FUN_0094b4e0(int param_1)
 
 
 
-// 0094b700  FUN_0094b700
+// 0094b700  sr::MinionSealChange::vf04
 
-void FUN_0094b700(void)
+void sr::MinionSealChange::vf04(void)
 
 {
   char cVar1;
@@ -12381,7 +12390,7 @@ void FUN_0094b700(void)
         uVar2 = FUN_0049f800(0,2);
         iVar4 = in_ECX + 0x14;
         iVar5 = FUN_008799e0(iVar4,uVar2);
-        piVar3 = (int *)FUN_004f1db0(iVar5 + 0x128,iVar4,uVar2,uVar7,uVar8);
+        piVar3 = (int *)Connect::ParamErrorBase::ctor_dtor(iVar5 + 0x128,iVar4,uVar2,uVar7,uVar8);
       }
       else {
         local_1c = FUN_0048e550(*(short *)(in_ECX + 0xe));
@@ -12390,7 +12399,7 @@ void FUN_0094b700(void)
         uVar2 = FUN_0049f800(0,2);
         iVar4 = in_ECX + 0x14;
         iVar5 = FUN_008799e0(iVar4,uVar2);
-        piVar3 = (int *)FUN_004f1db0(iVar5 + 0x120,iVar4,uVar2,uVar7,uVar8);
+        piVar3 = (int *)Connect::ParamErrorBase::ctor_dtor(iVar5 + 0x120,iVar4,uVar2,uVar7,uVar8);
         FUN_006a5b70(local_1c);
         piVar3[10] = piVar3[10] | 0x100;
       }
@@ -12400,16 +12409,16 @@ void FUN_0094b700(void)
           (**(code **)(*piVar3 + 0xf0))(iVar6 + 0x80);
           FUN_006a5410(iVar6);
           FUN_006a5440(iVar6);
-          iVar5 = thunk_FUN_00401ec0(8);
+          iVar5 = std::bad_alloc::ctor_dtor(8);
           if (iVar5 == 0) {
             iVar5 = 0;
           }
           else {
-            iVar5 = FUN_00946c30(iVar6);
+            iVar5 = MinionDamageAppliedCallback::ctor_dtor(iVar6);
           }
           piVar3[0xa4] = iVar5;
           piVar3[0x5d] = 0x13;
-          FUN_0087c160(piVar3,iVar6,local_1c);
+          std::bad_alloc::ctor_dtor(piVar3,iVar6,local_1c);
         }
       }
     }
@@ -12420,9 +12429,9 @@ void FUN_0094b700(void)
 
 
 
-// 0094b9c0  FUN_0094b9c0
+// 0094b9c0  sr::PlayerAddedChange::vf02
 
-void FUN_0094b9c0(int param_1)
+void sr::PlayerAddedChange::vf02(int param_1)
 
 {
   char *pcVar1;
@@ -12514,9 +12523,9 @@ void FUN_0094b9c0(int param_1)
 
 
 
-// 0094bb20  FUN_0094bb20
+// 0094bb20  sr::PlayerAddedChange::vf03
 
-void FUN_0094bb20(int param_1)
+void sr::PlayerAddedChange::vf03(int param_1)
 
 {
   char *pcVar1;
@@ -12607,9 +12616,9 @@ void FUN_0094bb20(int param_1)
 
 
 
-// 0094bc80  FUN_0094bc80
+// 0094bc80  sr::PlayerAbandonedChange::vf02
 
-void FUN_0094bc80(int param_1)
+void sr::PlayerAbandonedChange::vf02(int param_1)
 
 {
   int iVar1;
@@ -12625,7 +12634,7 @@ void FUN_0094bc80(int param_1)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (int)register0x00000010 - 0x1cU;
   ExceptionList = &local_c;
-  FUN_00938e30(param_1);
+  StateOfTheWorldChange::vf02(param_1);
   piVar3 = DAT_0195a6ec;
   if (DAT_0195a6ec == (int *)0x0) {
     FUN_00471d60(uVar2);
@@ -12661,9 +12670,9 @@ void FUN_0094bc80(int param_1)
 
 
 
-// 0094bd80  FUN_0094bd80
+// 0094bd80  sr::PlayerAbandonedChange::vf03
 
-void FUN_0094bd80(int param_1)
+void sr::PlayerAbandonedChange::vf03(int param_1)
 
 {
   undefined4 *puVar1;
@@ -12680,7 +12689,7 @@ void FUN_0094bd80(int param_1)
   local_c = ExceptionList;
   uVar3 = DAT_01106d90 ^ (int)register0x00000010 - 0x18U;
   ExceptionList = &local_c;
-  FUN_00938e40(param_1);
+  StateOfTheWorldChange::vf03(param_1);
   puVar1 = (undefined4 *)(in_ECX + 0x10);
   if (*(int *)(param_1 + 4) == 2) {
     FUN_0067a080(puVar1);
@@ -12717,9 +12726,9 @@ void FUN_0094bd80(int param_1)
 
 
 
-// 0094be80  FUN_0094be80
+// 0094be80  sr::PlayerAlignmentChange::vf02
 
-void FUN_0094be80(int param_1)
+void sr::PlayerAlignmentChange::vf02(int param_1)
 
 {
   int iVar1;
@@ -12737,7 +12746,7 @@ void FUN_0094be80(int param_1)
   local_c = ExceptionList;
   uVar3 = DAT_01106d90 ^ (int)register0x00000010 - 0x1cU;
   ExceptionList = &local_c;
-  FUN_00938e30(param_1);
+  StateOfTheWorldChange::vf02(param_1);
   piVar4 = DAT_0195a714;
   if (DAT_0195a714 == (int *)0x0) {
     FUN_00471d60(uVar3);
@@ -12776,9 +12785,9 @@ void FUN_0094be80(int param_1)
 
 
 
-// 0094bf90  FUN_0094bf90
+// 0094bf90  sr::PlayerAlignmentChange::vf03
 
-void FUN_0094bf90(int param_1)
+void sr::PlayerAlignmentChange::vf03(int param_1)
 
 {
   undefined4 *puVar1;
@@ -12795,7 +12804,7 @@ void FUN_0094bf90(int param_1)
   local_c = ExceptionList;
   uVar3 = DAT_01106d90 ^ (int)register0x00000010 - 0x1cU;
   ExceptionList = &local_c;
-  FUN_00938e40(param_1);
+  StateOfTheWorldChange::vf03(param_1);
   puVar1 = (undefined4 *)(in_ECX + 0x10);
   if (*(int *)(param_1 + 4) == 2) {
     FUN_0067a080(puVar1);
@@ -12834,9 +12843,9 @@ void FUN_0094bf90(int param_1)
 
 
 
-// 0094c0a0  FUN_0094c0a0
+// 0094c0a0  sr::PlayerRemovedChange::vf02
 
-void FUN_0094c0a0(int param_1)
+void sr::PlayerRemovedChange::vf02(int param_1)
 
 {
   int iVar1;
@@ -12885,9 +12894,9 @@ void FUN_0094c0a0(int param_1)
 
 
 
-// 0094c1a0  FUN_0094c1a0
+// 0094c1a0  sr::PlayerRemovedChange::vf03
 
-void FUN_0094c1a0(int param_1)
+void sr::PlayerRemovedChange::vf03(int param_1)
 
 {
   undefined4 *puVar1;
@@ -12940,9 +12949,9 @@ void FUN_0094c1a0(int param_1)
 
 
 
-// 0094c290  FUN_0094c290
+// 0094c290  sr::PlayerConnectToWorldChange::vf02
 
-void FUN_0094c290(int param_1)
+void sr::PlayerConnectToWorldChange::vf02(int param_1)
 
 {
   int iVar1;
@@ -13023,9 +13032,9 @@ void FUN_0094c290(int param_1)
 
 
 
-// 0094c430  FUN_0094c430
+// 0094c430  sr::PlayerConnectToWorldChange::vf03
 
-void FUN_0094c430(int param_1)
+void sr::PlayerConnectToWorldChange::vf03(int param_1)
 
 {
   undefined4 *puVar1;
@@ -13109,9 +13118,10 @@ void FUN_0094c430(int param_1)
 
 
 
-// 0094c5e0  FUN_0094c5e0
+// 0094c5e0  Adept::PlayerIdentifier::ctor_dtor
 
-void FUN_0094c5e0(int param_1,int param_2,undefined1 param_3,undefined1 param_4)
+void Adept::PlayerIdentifier::ctor_dtor
+               (int param_1,int param_2,undefined1 param_3,undefined1 param_4)
 
 {
   undefined4 *puVar1;
@@ -13133,13 +13143,13 @@ void FUN_0094c5e0(int param_1,int param_2,undefined1 param_3,undefined1 param_4)
   puStack_18 = &LAB_00e6aa66;
   local_1c = ExceptionList;
   ExceptionList = &local_1c;
-  FUN_00938e00(DAT_01106d90 ^ (uint)(auStack_42 + -0xe));
+  sr::StateOfTheWorldChange::ctor_dtor(DAT_01106d90 ^ (uint)(auStack_42 + -0xe));
   *in_ECX = sr::PlayerBindBipedChange::vftable;
   in_ECX[0x16] = 0;
   in_ECX[0x17] = 0x80000000;
   local_14 = 0;
   *(undefined1 *)(in_ECX + 5) = 0;
-  in_ECX[4] = Adept::PlayerIdentifier::vftable;
+  in_ECX[4] = vftable;
   if (param_1 == -0x10) {
     puVar1 = (undefined4 *)0x0;
   }
@@ -13196,9 +13206,9 @@ void FUN_0094c5e0(int param_1,int param_2,undefined1 param_3,undefined1 param_4)
 
 
 
-// 0094c7c0  FUN_0094c7c0
+// 0094c7c0  sr::PlayerBindBipedChange::vf02
 
-void FUN_0094c7c0(int param_1)
+void sr::PlayerBindBipedChange::vf02(int param_1)
 
 {
   char *pcVar1;
@@ -13282,9 +13292,9 @@ void FUN_0094c7c0(int param_1)
 
 
 
-// 0094c940  FUN_0094c940
+// 0094c940  sr::PlayerBindBipedChange::vf03
 
-void FUN_0094c940(int param_1)
+void sr::PlayerBindBipedChange::vf03(int param_1)
 
 {
   undefined4 *puVar1;
@@ -13372,9 +13382,9 @@ void FUN_0094c940(int param_1)
 
 
 
-// 0094cad0  FUN_0094cad0
+// 0094cad0  sr::EntityAddedChange::ctor_dtor
 
-void FUN_0094cad0(int param_1)
+void sr::EntityAddedChange::ctor_dtor(int param_1)
 
 {
   uint uVar1;
@@ -13385,8 +13395,8 @@ void FUN_0094cad0(int param_1)
   undefined4 local_18;
   undefined4 local_14;
   
-  FUN_00938e00();
-  *in_ECX = sr::EntityAddedChange::vftable;
+  StateOfTheWorldChange::ctor_dtor();
+  *in_ECX = vftable;
   in_ECX[0xc] = 0;
   in_ECX[0xd] = 0;
   uVar1 = *(uint *)(param_1 + 0x60) & 0xffff;
@@ -13411,9 +13421,9 @@ void FUN_0094cad0(int param_1)
 
 
 
-// 0094cbb0  FUN_0094cbb0
+// 0094cbb0  sr::EntityAddedChange::vf02
 
-void FUN_0094cbb0(int param_1)
+void sr::EntityAddedChange::vf02(int param_1)
 
 {
   uint uVar1;
@@ -13434,7 +13444,7 @@ void FUN_0094cbb0(int param_1)
   local_1c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_32 + -0xe);
   ExceptionList = &local_1c;
-  FUN_00938e30(param_1);
+  StateOfTheWorldChange::vf02(param_1);
   piVar3 = DAT_0195a7e8;
   if (DAT_0195a7e8 == (int *)0x0) {
     FUN_00471d60(uVar1);
@@ -13497,9 +13507,9 @@ void FUN_0094cbb0(int param_1)
 
 
 
-// 0094cd70  FUN_0094cd70
+// 0094cd70  sr::EntityAddedChange::vf03
 
-void FUN_0094cd70(int param_1)
+void sr::EntityAddedChange::vf03(int param_1)
 
 {
   undefined2 *puVar1;
@@ -13514,7 +13524,7 @@ void FUN_0094cd70(int param_1)
   puStack_8 = &LAB_00e6ab2e;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00938e40(param_1);
+  StateOfTheWorldChange::vf03(param_1);
   if (*(int *)(param_1 + 4) == 2) {
     FUN_0067a370(in_ECX + 0xc);
   }
@@ -13566,9 +13576,9 @@ void FUN_0094cd70(int param_1)
 
 
 
-// 0094cea0  FUN_0094cea0
+// 0094cea0  sr::EntityRemovedChange::vf02
 
-void FUN_0094cea0(int param_1)
+void sr::EntityRemovedChange::vf02(int param_1)
 
 {
   int iVar1;
@@ -13584,7 +13594,7 @@ void FUN_0094cea0(int param_1)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (int)register0x00000010 - 0x18U;
   ExceptionList = &local_c;
-  FUN_00938e30(param_1);
+  StateOfTheWorldChange::vf02(param_1);
   piVar3 = DAT_0195a810;
   if (DAT_0195a810 == (int *)0x0) {
     FUN_00471d60(uVar2);
@@ -13617,9 +13627,9 @@ void FUN_0094cea0(int param_1)
 
 
 
-// 0094cfa0  FUN_0094cfa0
+// 0094cfa0  sr::EntityRemovedChange::vf03
 
-void FUN_0094cfa0(int param_1)
+void sr::EntityRemovedChange::vf03(int param_1)
 
 {
   int iVar1;
@@ -13636,7 +13646,7 @@ void FUN_0094cfa0(int param_1)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (int)register0x00000010 - 0x14U;
   ExceptionList = &local_c;
-  FUN_00938e40(param_1);
+  StateOfTheWorldChange::vf03(param_1);
   puVar4 = (undefined2 *)(in_ECX + 0xc);
   if (*(int *)(param_1 + 4) == 2) {
     FUN_0065d480(puVar4);
@@ -13670,9 +13680,9 @@ void FUN_0094cfa0(int param_1)
 
 
 
-// 0094d090  FUN_0094d090
+// 0094d090  sr::EntityAlignmentChange::vf02
 
-void FUN_0094d090(int param_1)
+void sr::EntityAlignmentChange::vf02(int param_1)
 
 {
   int iVar1;
@@ -13690,7 +13700,7 @@ void FUN_0094d090(int param_1)
   local_c = ExceptionList;
   uVar3 = DAT_01106d90 ^ (int)register0x00000010 - 0x18U;
   ExceptionList = &local_c;
-  FUN_00938e30(param_1);
+  StateOfTheWorldChange::vf02(param_1);
   piVar4 = DAT_0195a838;
   if (DAT_0195a838 == (int *)0x0) {
     FUN_00471d60(uVar3);
@@ -13726,9 +13736,9 @@ void FUN_0094d090(int param_1)
 
 
 
-// 0094d190  FUN_0094d190
+// 0094d190  sr::EntityAlignmentChange::vf03
 
-void FUN_0094d190(int param_1)
+void sr::EntityAlignmentChange::vf03(int param_1)
 
 {
   undefined2 *puVar1;
@@ -13745,7 +13755,7 @@ void FUN_0094d190(int param_1)
   local_c = ExceptionList;
   uVar3 = DAT_01106d90 ^ (int)register0x00000010 - 0x18U;
   ExceptionList = &local_c;
-  FUN_00938e40(param_1);
+  StateOfTheWorldChange::vf03(param_1);
   puVar1 = (undefined2 *)(in_ECX + 0xc);
   if (*(int *)(param_1 + 4) == 2) {
     FUN_0065d480(puVar1);
@@ -13781,9 +13791,9 @@ void FUN_0094d190(int param_1)
 
 
 
-// 0094d290  FUN_0094d290
+// 0094d290  sr::ObjectGroupIDChange::vf02
 
-void FUN_0094d290(int param_1)
+void sr::ObjectGroupIDChange::vf02(int param_1)
 
 {
   int iVar1;
@@ -13801,7 +13811,7 @@ void FUN_0094d290(int param_1)
   local_c = ExceptionList;
   uVar3 = DAT_01106d90 ^ (int)register0x00000010 - 0x18U;
   ExceptionList = &local_c;
-  FUN_00938e30(param_1);
+  StateOfTheWorldChange::vf02(param_1);
   piVar4 = DAT_0195a860;
   if (DAT_0195a860 == (int *)0x0) {
     FUN_00471d60(uVar3);
@@ -13837,9 +13847,9 @@ void FUN_0094d290(int param_1)
 
 
 
-// 0094d390  FUN_0094d390
+// 0094d390  sr::ObjectGroupIDChange::vf03
 
-void FUN_0094d390(int param_1)
+void sr::ObjectGroupIDChange::vf03(int param_1)
 
 {
   undefined2 *puVar1;
@@ -13856,7 +13866,7 @@ void FUN_0094d390(int param_1)
   local_c = ExceptionList;
   uVar3 = DAT_01106d90 ^ (int)register0x00000010 - 0x18U;
   ExceptionList = &local_c;
-  FUN_00938e40(param_1);
+  StateOfTheWorldChange::vf03(param_1);
   puVar1 = (undefined2 *)(in_ECX + 0xc);
   if (*(int *)(param_1 + 4) == 2) {
     FUN_0065d480(puVar1);
@@ -13891,9 +13901,9 @@ void FUN_0094d390(int param_1)
 
 
 
-// 0094d490  FUN_0094d490
+// 0094d490  sr::PlayerSpectatorChange::vf02
 
-void FUN_0094d490(int param_1)
+void sr::PlayerSpectatorChange::vf02(int param_1)
 
 {
   int iVar1;
@@ -13911,7 +13921,7 @@ void FUN_0094d490(int param_1)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (int)register0x00000010 - 0x1cU;
   ExceptionList = &local_c;
-  FUN_00938e30(param_1);
+  StateOfTheWorldChange::vf02(param_1);
   piVar4 = DAT_0195a898;
   if (DAT_0195a898 == (int *)0x0) {
     FUN_00471d60(uVar2);
@@ -13978,9 +13988,9 @@ void FUN_0094d490(int param_1)
 
 
 
-// 0094d640  FUN_0094d640
+// 0094d640  sr::PlayerSpectatorChange::vf03
 
-void FUN_0094d640(int param_1)
+void sr::PlayerSpectatorChange::vf03(int param_1)
 
 {
   undefined4 *puVar1;
@@ -13997,7 +14007,7 @@ void FUN_0094d640(int param_1)
   puStack_8 = &LAB_00e6accc;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00938e40(param_1);
+  StateOfTheWorldChange::vf03(param_1);
   puVar1 = (undefined4 *)(in_ECX + 0x10);
   if (*(int *)(param_1 + 4) == 2) {
     FUN_0067a080(puVar1);
@@ -14063,9 +14073,9 @@ void FUN_0094d640(int param_1)
 
 
 
-// 0094d800  FUN_0094d800
+// 0094d800  sr::PlayerInventoryChange::vf02
 
-void FUN_0094d800(int param_1)
+void sr::PlayerInventoryChange::vf02(int param_1)
 
 {
   int iVar1;
@@ -14086,7 +14096,7 @@ void FUN_0094d800(int param_1)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (int)register0x00000010 - 0x28U;
   ExceptionList = &local_c;
-  FUN_00938e30(param_1);
+  StateOfTheWorldChange::vf02(param_1);
   piVar4 = DAT_0195a8d0;
   if (DAT_0195a8d0 == (int *)0x0) {
     FUN_00471d60(uVar2);
@@ -14153,9 +14163,9 @@ void FUN_0094d800(int param_1)
 
 
 
-// 0094d9b0  FUN_0094d9b0
+// 0094d9b0  sr::PlayerInventoryChange::vf03
 
-void FUN_0094d9b0(int param_1)
+void sr::PlayerInventoryChange::vf03(int param_1)
 
 {
   int in_ECX;
@@ -14174,7 +14184,7 @@ void FUN_0094d9b0(int param_1)
   puStack_8 = &LAB_00e6ad2e;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00938e40(param_1);
+  StateOfTheWorldChange::vf03(param_1);
   if (*(int *)(iVar4 + 4) == 2) {
     FUN_0067a080(in_ECX + 0x10);
   }
@@ -14245,9 +14255,9 @@ void FUN_0094d9b0(int param_1)
 
 
 
-// 0094db60  FUN_0094db60
+// 0094db60  sr::BipedWeaponChange::vf04
 
-void FUN_0094db60(void)
+void sr::BipedWeaponChange::vf04(void)
 
 {
   int iVar1;
@@ -14461,17 +14471,18 @@ void FUN_0094db60(void)
 
 
 
-// 0094e0e0  FUN_0094e0e0
+// 0094e0e0  sr::BipedProjectileChange::ctor_dtor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_0094e0e0(int param_1,int param_2,undefined4 param_3,undefined1 param_4,undefined1 param_5)
+void sr::BipedProjectileChange::ctor_dtor
+               (int param_1,int param_2,undefined4 param_3,undefined1 param_4,undefined1 param_5)
 
 {
   undefined4 *in_ECX;
   
-  FUN_00938e00();
-  *in_ECX = sr::BipedProjectileChange::vftable;
+  StateOfTheWorldChange::ctor_dtor();
+  *in_ECX = vftable;
   *(undefined1 *)(in_ECX + 1) = 1;
   *(undefined2 *)(in_ECX + 3) = *(undefined2 *)(param_2 + 4);
   *(undefined2 *)((int)in_ECX + 0xe) = *(undefined2 *)(param_1 + 4);
@@ -14502,9 +14513,9 @@ void FUN_0094e0e0(int param_1,int param_2,undefined4 param_3,undefined1 param_4,
 
 
 
-// 0094e1d0  FUN_0094e1d0
+// 0094e1d0  sr::BipedBleedOutChange::vf02
 
-void FUN_0094e1d0(int param_1)
+void sr::BipedBleedOutChange::vf02(int param_1)
 
 {
   char *pcVar1;
@@ -14523,7 +14534,7 @@ void FUN_0094e1d0(int param_1)
   local_c = ExceptionList;
   uVar4 = DAT_01106d90 ^ (int)register0x00000010 - 0x1cU;
   ExceptionList = &local_c;
-  FUN_00938e30(param_1);
+  StateOfTheWorldChange::vf02(param_1);
   piVar5 = DAT_0195a96c;
   if (DAT_0195a96c == (int *)0x0) {
     FUN_00471d60(uVar4);
@@ -14590,9 +14601,9 @@ void FUN_0094e1d0(int param_1)
 
 
 
-// 0094e350  FUN_0094e350
+// 0094e350  sr::BipedBleedOutChange::vf03
 
-void FUN_0094e350(int param_1)
+void sr::BipedBleedOutChange::vf03(int param_1)
 
 {
   undefined2 *puVar1;
@@ -14609,7 +14620,7 @@ void FUN_0094e350(int param_1)
   puStack_8 = &LAB_00e6ae0e;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00938e40(param_1);
+  StateOfTheWorldChange::vf03(param_1);
   puVar1 = (undefined2 *)(in_ECX + 0x20);
   if (*(int *)(param_1 + 4) == 2) {
     FUN_0065d480(puVar1);
@@ -14676,9 +14687,9 @@ void FUN_0094e350(int param_1)
 
 
 
-// 0094e4e0  FUN_0094e4e0
+// 0094e4e0  sr::PlayerRespawnSync::vf02
 
-void FUN_0094e4e0(int param_1)
+void sr::PlayerRespawnSync::vf02(int param_1)
 
 {
   int iVar1;
@@ -14694,7 +14705,7 @@ void FUN_0094e4e0(int param_1)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (int)register0x00000010 - 0x1cU;
   ExceptionList = &local_c;
-  FUN_00938e30(param_1);
+  StateOfTheWorldChange::vf02(param_1);
   piVar3 = DAT_0195a994;
   if (DAT_0195a994 == (int *)0x0) {
     FUN_00471d60(uVar2);
@@ -14730,9 +14741,9 @@ void FUN_0094e4e0(int param_1)
 
 
 
-// 0094e5e0  FUN_0094e5e0
+// 0094e5e0  sr::PlayerRespawnSync::vf03
 
-void FUN_0094e5e0(int param_1)
+void sr::PlayerRespawnSync::vf03(int param_1)
 
 {
   undefined4 *puVar1;
@@ -14749,7 +14760,7 @@ void FUN_0094e5e0(int param_1)
   local_c = ExceptionList;
   uVar3 = DAT_01106d90 ^ (int)register0x00000010 - 0x18U;
   ExceptionList = &local_c;
-  FUN_00938e40(param_1);
+  StateOfTheWorldChange::vf03(param_1);
   puVar1 = (undefined4 *)(in_ECX + 0x10);
   if (*(int *)(param_1 + 4) == 2) {
     FUN_0067a080(puVar1);
@@ -14786,9 +14797,9 @@ void FUN_0094e5e0(int param_1)
 
 
 
-// 0094e6e0  FUN_0094e6e0
+// 0094e6e0  sr::WeaponAmmoChange::vf04
 
-void FUN_0094e6e0(void)
+void sr::WeaponAmmoChange::vf04(void)
 
 {
   char cVar1;
@@ -14899,9 +14910,9 @@ LAB_0094e857:
 
 
 
-// 0094e960  FUN_0094e960
+// 0094e960  sr::MinionSealChange::vf02
 
-void FUN_0094e960(int param_1)
+void sr::MinionSealChange::vf02(int param_1)
 
 {
   int iVar1;
@@ -14917,7 +14928,7 @@ void FUN_0094e960(int param_1)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (int)register0x00000010 - 0x18U;
   ExceptionList = &local_c;
-  FUN_00938e30(param_1);
+  StateOfTheWorldChange::vf02(param_1);
   piVar3 = DAT_0195a9e0;
   if (DAT_0195a9e0 == (int *)0x0) {
     FUN_00471d60(uVar2);
@@ -14969,9 +14980,9 @@ void FUN_0094e960(int param_1)
 
 
 
-// 0094eab0  FUN_0094eab0
+// 0094eab0  sr::MinionSealChange::vf03
 
-void FUN_0094eab0(int param_1)
+void sr::MinionSealChange::vf03(int param_1)
 
 {
   undefined2 *puVar1;
@@ -14992,7 +15003,7 @@ void FUN_0094eab0(int param_1)
   puStack_8 = &LAB_00e6af0e;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_00938e40(param_1);
+  StateOfTheWorldChange::vf03(param_1);
   puVar1 = (undefined2 *)(in_ECX + 0xc);
   if (*(int *)(param_1 + 4) == 2) {
     FUN_0065d480(puVar1);
@@ -15053,9 +15064,9 @@ void FUN_0094eab0(int param_1)
 
 
 
-// 0094ec40  FUN_0094ec40
+// 0094ec40  sr::WorldResetChange::vf04
 
-void FUN_0094ec40(void)
+void sr::WorldResetChange::vf04(void)
 
 {
   int *piVar1;
@@ -15121,7 +15132,7 @@ void FUN_0094ec40(void)
       (*(char *)(iVar4 + 0xb) != '\0')) && (*(int *)(iVar4 + 0x6c) <= piVar5[1])) {
     FUN_00472900(piVar5,"WorldResetChange Apply:");
   }
-  FUN_0071e7a0(3);
+  ::ObjectManager::ClearEntityTable(3);
   if (*(char *)((int)piVar1 + 0x10d) != '\0') {
     FUN_007234d0();
     FUN_00480c70();
@@ -15148,9 +15159,9 @@ void FUN_0094ec40(void)
 
 
 
-// 0094ee70  FUN_0094ee70
+// 0094ee70  sr::EntityAddedChange::vf04
 
-void FUN_0094ee70(void)
+void sr::EntityAddedChange::vf04(void)
 
 {
   int iVar1;
@@ -15179,8 +15190,9 @@ void FUN_0094ee70(void)
   ExceptionList = &local_14;
   local_20 = DAT_01279074;
   if (*(char *)(DAT_01279074 + 0x10d) == '\0') {
-    piVar4 = (int *)FUN_004f2630(in_ECX + 0x30,in_ECX + 0xc,in_ECX + 0x20,
-                                 *(undefined2 *)(in_ECX + 0x38));
+    piVar4 = (int *)Connect::ParamErrorBase::ctor_dtor
+                              (in_ECX + 0x30,in_ECX + 0xc,in_ECX + 0x20,
+                               *(undefined2 *)(in_ECX + 0x38));
     local_28 = 0;
     local_c = 0;
     FUN_00488bb0(&local_28,(short)piVar4[1]);
@@ -15231,8 +15243,8 @@ void FUN_0094ee70(void)
     local_28 = *(int *)(iVar5 + 4);
   }
   iVar1 = *(int *)(local_20 + 400);
-  iVar7 = FUN_0046c7b0(iVar1,*(undefined4 *)(iVar1 + 4),&local_28);
-  FUN_0046c390(1);
+  iVar7 = std::bad_alloc::ctor_dtor(iVar1,*(undefined4 *)(iVar1 + 4),&local_28);
+  std::length_error::ctor_dtor(1);
   *(int *)(iVar1 + 4) = iVar7;
   **(int **)(iVar7 + 4) = iVar7;
   *(undefined1 *)(iVar5 + 0x58) = 1;
@@ -15251,9 +15263,9 @@ void FUN_0094ee70(void)
 
 
 
-// 0094f0f0  FUN_0094f0f0
+// 0094f0f0  sr::PlayerAddedChange::vf04
 
-void FUN_0094f0f0(void)
+void sr::PlayerAddedChange::vf04(void)
 
 {
   int *piVar1;
@@ -15279,7 +15291,7 @@ void FUN_0094f0f0(void)
               FUN_00480b20();
               iVar3 = *piVar1;
               FUN_004e8df0();
-              FUN_00441650();
+              Netlib::Moniker::ctor_dtor();
               (**(code **)(iVar3 + 0xc4))();
             }
             goto LAB_0094f2d4;
@@ -15288,12 +15300,12 @@ void FUN_0094f0f0(void)
         } while (piVar1 != (int *)0x0);
       }
       FUN_004e8df0();
-      FUN_00429fd0(in_ECX + 0x60);
-      piVar1 = (int *)FUN_007c95c0(in_ECX + 0x10);
+      Netlib::Moniker::ctor_dtor(in_ECX + 0x60);
+      piVar1 = (int *)std::bad_alloc::ctor_dtor(in_ECX + 0x10);
     }
     else {
       FUN_004e8df0();
-      piVar1 = (int *)FUN_008fbd40();
+      piVar1 = (int *)Connect::ParamErrorBase::ctor_dtor();
     }
   }
   else {
@@ -15325,9 +15337,9 @@ LAB_0094f2d4:
 
 
 
-// 0094f370  FUN_0094f370
+// 0094f370  std::bad_alloc::ctor_dtor
 
-void FUN_0094f370(int param_1)
+void std::bad_alloc::ctor_dtor(int param_1)
 
 {
   uint uVar1;
@@ -15363,18 +15375,18 @@ void FUN_0094f370(int param_1)
       iVar3 = FUN_004665d0(0x168,DAT_01942e4c);
       if (iVar3 == 0) {
         std::exception::exception((exception *)local_30,&PTR_s_bad_allocation_01106980,1);
-        local_30[0] = std::bad_alloc::vftable;
+        local_30[0] = vftable;
                     /* WARNING: Subroutine does not return */
         _CxxThrowException(local_30,(ThrowInfo *)&DAT_01050758);
       }
       local_c = 0;
       local_48 = iVar3;
-      local_48 = FUN_00948b90(iVar2);
+      local_48 = Netlib::UserIdentifier::ctor_dtor(iVar2);
       local_c = 0xffffffff;
       EnterCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
       iVar3 = *(int *)(param_1 + 4);
-      iVar2 = FUN_00723150(iVar3,*(undefined4 *)(iVar3 + 4),&local_48);
-      FUN_00720f90(1);
+      iVar2 = ctor_dtor(iVar3,*(undefined4 *)(iVar3 + 4),&local_48);
+      length_error::ctor_dtor(1);
       *(int *)(iVar3 + 4) = iVar2;
       **(int **)(iVar2 + 4) = iVar2;
       LeaveCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
@@ -15396,28 +15408,28 @@ void FUN_0094f370(int param_1)
     if (iVar2 == 0) break;
     local_c = 1;
     local_44 = iVar2;
-    local_44 = FUN_00948b90(iVar3);
+    local_44 = Netlib::UserIdentifier::ctor_dtor(iVar3);
     local_c = 0xffffffff;
     EnterCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
     iVar3 = *(int *)(param_1 + 4);
-    iVar2 = FUN_00723150(iVar3,*(undefined4 *)(iVar3 + 4),&local_44);
-    FUN_00720f90(1);
+    iVar2 = ctor_dtor(iVar3,*(undefined4 *)(iVar3 + 4),&local_44);
+    length_error::ctor_dtor(1);
     *(int *)(iVar3 + 4) = iVar2;
     **(int **)(iVar2 + 4) = iVar2;
     LeaveCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
     iVar3 = FUN_00480de0();
   }
   std::exception::exception((exception *)local_24,&PTR_s_bad_allocation_01106980,1);
-  local_24[0] = std::bad_alloc::vftable;
+  local_24[0] = vftable;
                     /* WARNING: Subroutine does not return */
   _CxxThrowException(local_24,(ThrowInfo *)&DAT_01050758);
 }
 
 
 
-// 0094f590  FUN_0094f590
+// 0094f590  sr::PlayerAbandonedChange::vf04
 
-void FUN_0094f590(void)
+void sr::PlayerAbandonedChange::vf04(void)
 
 {
   int iVar1;
@@ -15463,8 +15475,8 @@ void FUN_0094f590(void)
   FUN_004ec600();
   uStack_10 = piVar2[1];
   iVar1 = *(int *)(iVar1 + 0xc0);
-  iVar3 = FUN_0046c7b0(iVar1,*(undefined4 *)(iVar1 + 4),&uStack_10);
-  FUN_0046c390(1);
+  iVar3 = std::bad_alloc::ctor_dtor(iVar1,*(undefined4 *)(iVar1 + 4),&uStack_10);
+  std::length_error::ctor_dtor(1);
   *(int *)(iVar1 + 4) = iVar3;
   **(int **)(iVar3 + 4) = iVar3;
   ExceptionList = local_c;
@@ -15473,9 +15485,9 @@ void FUN_0094f590(void)
 
 
 
-// 0094f6d0  FUN_0094f6d0
+// 0094f6d0  std::bad_alloc::ctor_dtor
 
-void FUN_0094f6d0(int param_1)
+void std::bad_alloc::ctor_dtor(int param_1)
 
 {
   undefined4 uVar1;
@@ -15510,7 +15522,7 @@ void FUN_0094f6d0(int param_1)
     uVar1 = *(undefined4 *)(iVar2 + 0x128);
     local_4 = 0;
     local_24 = puVar3;
-    FUN_00938e00();
+    sr::StateOfTheWorldChange::ctor_dtor();
     *puVar3 = sr::PlayerAlignmentChange::vftable;
     puVar4 = (undefined4 *)0x0;
     puVar3[0x16] = 0;
@@ -15529,24 +15541,24 @@ void FUN_0094f6d0(int param_1)
     local_24 = puVar3;
     EnterCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
     iVar2 = *(int *)(param_1 + 4);
-    iVar5 = FUN_00723150(iVar2,*(undefined4 *)(iVar2 + 4),&local_24);
-    FUN_00720f90(1);
+    iVar5 = ctor_dtor(iVar2,*(undefined4 *)(iVar2 + 4),&local_24);
+    length_error::ctor_dtor(1);
     *(int *)(iVar2 + 4) = iVar5;
     **(int **)(iVar5 + 4) = iVar5;
     LeaveCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
     iVar2 = FUN_00480de0();
   }
   std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01106980,1);
-  local_18[0] = std::bad_alloc::vftable;
+  local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
   _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
 }
 
 
 
-// 0094f840  FUN_0094f840
+// 0094f840  std::bad_alloc::ctor_dtor
 
-void FUN_0094f840(int param_1)
+void std::bad_alloc::ctor_dtor(int param_1)
 
 {
   char cVar1;
@@ -15580,18 +15592,18 @@ void FUN_0094f840(int param_1)
       iVar3 = FUN_004665d0(0x68,DAT_01942e4c);
       if (iVar3 == 0) {
         std::exception::exception((exception *)appuStack_24,&PTR_s_bad_allocation_01106980,1);
-        appuStack_24[0] = std::bad_alloc::vftable;
+        appuStack_24[0] = vftable;
                     /* WARNING: Subroutine does not return */
         _CxxThrowException(appuStack_24,(ThrowInfo *)&DAT_01050758);
       }
       uStack_c = 0;
       iStack_30 = iVar3;
-      iStack_30 = FUN_00949090(piVar2,1);
+      iStack_30 = Adept::PlayerIdentifier::ctor_dtor(piVar2,1);
       uStack_c = 0xffffffff;
       EnterCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
       iVar3 = *(int *)(param_1 + 4);
-      iVar4 = FUN_00723150(iVar3,*(undefined4 *)(iVar3 + 4),&iStack_30);
-      FUN_00720f90(1);
+      iVar4 = ctor_dtor(iVar3,*(undefined4 *)(iVar3 + 4),&iStack_30);
+      length_error::ctor_dtor(1);
       *(int *)(iVar3 + 4) = iVar4;
       **(int **)(iVar4 + 4) = iVar4;
       LeaveCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
@@ -15602,9 +15614,9 @@ void FUN_0094f840(int param_1)
 
 
 
-// 0094f990  FUN_0094f990
+// 0094f990  std::bad_alloc::ctor_dtor
 
-void FUN_0094f990(int param_1)
+void std::bad_alloc::ctor_dtor(int param_1)
 
 {
   int iVar1;
@@ -15643,18 +15655,18 @@ void FUN_0094f990(int param_1)
       iVar3 = FUN_004665d0(0x80,DAT_01942e4c);
       if (iVar3 == 0) {
         std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01106980,1);
-        local_18[0] = std::bad_alloc::vftable;
+        local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
         _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
       }
       local_4 = 0;
       local_2c = iVar3;
-      local_2c = FUN_0094c5e0(iVar1,iVar4,1,0);
+      local_2c = Adept::PlayerIdentifier::ctor_dtor(iVar1,iVar4,1,0);
       local_4 = 0xffffffff;
       EnterCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
       iVar1 = *(int *)(param_1 + 4);
-      iVar4 = FUN_00723150(iVar1,*(undefined4 *)(iVar1 + 4),&local_2c);
-      FUN_00720f90(1);
+      iVar4 = ctor_dtor(iVar1,*(undefined4 *)(iVar1 + 4),&local_2c);
+      length_error::ctor_dtor(1);
       *(int *)(iVar1 + 4) = iVar4;
       **(int **)(iVar4 + 4) = iVar4;
       LeaveCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
@@ -15665,9 +15677,9 @@ void FUN_0094f990(int param_1)
 
 
 
-// 0094fb10  FUN_0094fb10
+// 0094fb10  std::bad_alloc::ctor_dtor
 
-void FUN_0094fb10(int param_1)
+void std::bad_alloc::ctor_dtor(int param_1)
 
 {
   int iVar1;
@@ -15699,28 +15711,28 @@ void FUN_0094fb10(int param_1)
     if (iVar2 == 0) break;
     local_c = 0;
     local_30 = iVar2;
-    local_30 = FUN_0094cad0(iVar1);
+    local_30 = sr::EntityAddedChange::ctor_dtor(iVar1);
     local_c = 0xffffffff;
     EnterCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
     iVar1 = *(int *)(param_1 + 4);
-    iVar2 = FUN_00723150(iVar1,*(undefined4 *)(iVar1 + 4),&local_30);
-    FUN_00720f90(1);
+    iVar2 = ctor_dtor(iVar1,*(undefined4 *)(iVar1 + 4),&local_30);
+    length_error::ctor_dtor(1);
     *(int *)(iVar1 + 4) = iVar2;
     **(int **)(iVar2 + 4) = iVar2;
     LeaveCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
     iVar1 = FUN_00480de0();
   }
   std::exception::exception((exception *)local_24,&PTR_s_bad_allocation_01106980,1);
-  local_24[0] = std::bad_alloc::vftable;
+  local_24[0] = vftable;
                     /* WARNING: Subroutine does not return */
   _CxxThrowException(local_24,(ThrowInfo *)&DAT_01050758);
 }
 
 
 
-// 0094fc40  FUN_0094fc40
+// 0094fc40  std::bad_alloc::ctor_dtor
 
-void FUN_0094fc40(int param_1)
+void std::bad_alloc::ctor_dtor(int param_1)
 
 {
   int iVar1;
@@ -15754,7 +15766,7 @@ void FUN_0094fc40(int param_1)
     local_34 = *(undefined4 **)(iVar1 + 0x80);
     local_c = 0;
     local_30 = (undefined **)puVar2;
-    FUN_00938e00();
+    sr::StateOfTheWorldChange::ctor_dtor();
     *puVar2 = sr::EntityAlignmentChange::vftable;
     *(undefined2 *)(puVar2 + 3) = *(undefined2 *)(iVar1 + 4);
     puVar2[4] = local_34;
@@ -15763,24 +15775,24 @@ void FUN_0094fc40(int param_1)
     local_34 = puVar2;
     EnterCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
     iVar1 = *(int *)(param_1 + 4);
-    iVar3 = FUN_00723150(iVar1,*(undefined4 *)(iVar1 + 4),&local_34);
-    FUN_00720f90(1);
+    iVar3 = ctor_dtor(iVar1,*(undefined4 *)(iVar1 + 4),&local_34);
+    length_error::ctor_dtor(1);
     *(int *)(iVar1 + 4) = iVar3;
     **(int **)(iVar3 + 4) = iVar3;
     LeaveCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
     iVar1 = FUN_00480de0();
   }
   std::exception::exception((exception *)local_24,&PTR_s_bad_allocation_01106980,1);
-  local_24[0] = std::bad_alloc::vftable;
+  local_24[0] = vftable;
                     /* WARNING: Subroutine does not return */
   _CxxThrowException(local_24,(ThrowInfo *)&DAT_01050758);
 }
 
 
 
-// 0094fd90  FUN_0094fd90
+// 0094fd90  std::bad_alloc::ctor_dtor
 
-void FUN_0094fd90(int param_1)
+void std::bad_alloc::ctor_dtor(int param_1)
 
 {
   char cVar1;
@@ -15815,14 +15827,14 @@ void FUN_0094fd90(int param_1)
       puVar3 = (undefined4 *)FUN_004665d0(0x14,DAT_01942e4c);
       if (puVar3 == (undefined4 *)0x0) {
         std::exception::exception((exception *)local_24,&PTR_s_bad_allocation_01106980,1);
-        local_24[0] = std::bad_alloc::vftable;
+        local_24[0] = vftable;
                     /* WARNING: Subroutine does not return */
         _CxxThrowException(local_24,(ThrowInfo *)&DAT_01050758);
       }
       local_34 = *(undefined4 **)(iVar2 + 0x324);
       local_c = 0;
       local_30 = (undefined **)puVar3;
-      FUN_00938e00();
+      sr::StateOfTheWorldChange::ctor_dtor();
       *puVar3 = sr::ObjectGroupIDChange::vftable;
       *(undefined2 *)(puVar3 + 3) = *(undefined2 *)(iVar2 + 4);
       puVar3[4] = local_34;
@@ -15831,8 +15843,8 @@ void FUN_0094fd90(int param_1)
       local_34 = puVar3;
       EnterCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
       iVar2 = *(int *)(param_1 + 4);
-      iVar4 = FUN_00723150(iVar2,*(undefined4 *)(iVar2 + 4),&local_34);
-      FUN_00720f90(1);
+      iVar4 = ctor_dtor(iVar2,*(undefined4 *)(iVar2 + 4),&local_34);
+      length_error::ctor_dtor(1);
       *(int *)(iVar2 + 4) = iVar4;
       **(int **)(iVar4 + 4) = iVar4;
       LeaveCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
@@ -15843,9 +15855,9 @@ void FUN_0094fd90(int param_1)
 
 
 
-// 0094ff00  FUN_0094ff00
+// 0094ff00  std::bad_alloc::ctor_dtor
 
-void FUN_0094ff00(int param_1)
+void std::bad_alloc::ctor_dtor(int param_1)
 
 {
   int *piVar1;
@@ -15880,28 +15892,28 @@ void FUN_0094ff00(int param_1)
     local_c = 0;
     local_30 = iVar2;
     uVar3 = (**(code **)(*piVar1 + 0xf8))();
-    local_30 = FUN_00949b30(piVar1,uVar3);
+    local_30 = Adept::PlayerIdentifier::ctor_dtor(piVar1,uVar3);
     local_c = 0xffffffff;
     EnterCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
     iVar2 = *(int *)(param_1 + 4);
-    iVar4 = FUN_00723150(iVar2,*(undefined4 *)(iVar2 + 4),&local_30);
-    FUN_00720f90(1);
+    iVar4 = ctor_dtor(iVar2,*(undefined4 *)(iVar2 + 4),&local_30);
+    length_error::ctor_dtor(1);
     *(int *)(iVar2 + 4) = iVar4;
     **(int **)(iVar4 + 4) = iVar4;
     LeaveCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
     piVar1 = (int *)FUN_00480de0();
   }
   std::exception::exception((exception *)local_24,&PTR_s_bad_allocation_01106980,1);
-  local_24[0] = std::bad_alloc::vftable;
+  local_24[0] = vftable;
                     /* WARNING: Subroutine does not return */
   _CxxThrowException(local_24,(ThrowInfo *)&DAT_01050758);
 }
 
 
 
-// 00950040  FUN_00950040
+// 00950040  std::bad_alloc::ctor_dtor
 
-void FUN_00950040(int param_1)
+void std::bad_alloc::ctor_dtor(int param_1)
 
 {
   int iVar1;
@@ -15943,13 +15955,13 @@ void FUN_00950040(int param_1)
         puVar4 = (undefined4 *)FUN_004665d0(0x78,DAT_01942e4c);
         if (puVar4 == (undefined4 *)0x0) {
           std::exception::exception((exception *)local_24,&PTR_s_bad_allocation_01106980,1);
-          local_24[0] = std::bad_alloc::vftable;
+          local_24[0] = vftable;
                     /* WARNING: Subroutine does not return */
           _CxxThrowException(local_24,(ThrowInfo *)&DAT_01050758);
         }
         local_4 = 0;
         local_30 = puVar4;
-        FUN_00938e00();
+        sr::StateOfTheWorldChange::ctor_dtor();
         *puVar4 = sr::PlayerInventoryChange::vftable;
         puVar4[0x16] = 0;
         puVar4[0x17] = 0x80000000;
@@ -15979,8 +15991,8 @@ void FUN_00950040(int param_1)
         local_34 = puVar4;
         EnterCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
         iVar1 = *(int *)(param_1 + 4);
-        iVar6 = FUN_00723150(iVar1,*(undefined4 *)(iVar1 + 4),&local_34);
-        FUN_00720f90(1);
+        iVar6 = ctor_dtor(iVar1,*(undefined4 *)(iVar1 + 4),&local_34);
+        length_error::ctor_dtor(1);
         *(int *)(iVar1 + 4) = iVar6;
         **(int **)(iVar6 + 4) = iVar6;
         LeaveCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
@@ -15996,13 +16008,13 @@ void FUN_00950040(int param_1)
         puVar4 = (undefined4 *)FUN_004665d0(0x78,DAT_01942e4c);
         if (puVar4 == (undefined4 *)0x0) {
           std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01106980,1);
-          local_18[0] = std::bad_alloc::vftable;
+          local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
           _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
         }
         local_4 = 1;
         local_30 = puVar4;
-        FUN_00938e00();
+        sr::StateOfTheWorldChange::ctor_dtor();
         *puVar4 = sr::PlayerInventoryChange::vftable;
         puVar4[0x16] = 0;
         puVar4[0x17] = 0x80000000;
@@ -16032,8 +16044,8 @@ void FUN_00950040(int param_1)
         local_34 = puVar4;
         EnterCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
         iVar1 = *(int *)(param_1 + 4);
-        iVar6 = FUN_00723150(iVar1,*(undefined4 *)(iVar1 + 4),&local_34);
-        FUN_00720f90(1);
+        iVar6 = ctor_dtor(iVar1,*(undefined4 *)(iVar1 + 4),&local_34);
+        length_error::ctor_dtor(1);
         *(int *)(iVar1 + 4) = iVar6;
         **(int **)(iVar6 + 4) = iVar6;
         LeaveCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
@@ -16046,9 +16058,9 @@ void FUN_00950040(int param_1)
 
 
 
-// 00950350  FUN_00950350
+// 00950350  std::bad_alloc::ctor_dtor
 
-void FUN_00950350(int param_1)
+void std::bad_alloc::ctor_dtor(int param_1)
 
 {
   int iVar1;
@@ -16095,18 +16107,18 @@ void FUN_00950350(int param_1)
           iVar6 = FUN_004665d0(0x1c,DAT_01942e4c);
           if (iVar6 == 0) {
             std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01106980,1);
-            local_18[0] = std::bad_alloc::vftable;
+            local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
             _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
           }
           local_4 = 0;
           local_2c = iVar6;
-          local_2c = FUN_00947610(iVar4,iVar1,local_34);
+          local_2c = sr::BipedWeaponChange::ctor_dtor(iVar4,iVar1,local_34);
           local_4 = 0xffffffff;
           EnterCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
           iVar1 = *(int *)(param_1 + 4);
-          iVar6 = FUN_00723150(iVar1,*(undefined4 *)(iVar1 + 4),&local_2c);
-          FUN_00720f90(1);
+          iVar6 = ctor_dtor(iVar1,*(undefined4 *)(iVar1 + 4),&local_2c);
+          length_error::ctor_dtor(1);
           *(int *)(iVar1 + 4) = iVar6;
           **(int **)(iVar6 + 4) = iVar6;
           LeaveCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
@@ -16121,9 +16133,9 @@ void FUN_00950350(int param_1)
 
 
 
-// 00950500  FUN_00950500
+// 00950500  std::bad_alloc::ctor_dtor
 
-void FUN_00950500(int param_1)
+void std::bad_alloc::ctor_dtor(int param_1)
 
 {
   char cVar1;
@@ -16174,18 +16186,18 @@ void FUN_00950500(int param_1)
                 iVar6 = FUN_004665d0(0x34,DAT_01942e4c);
                 if (iVar6 == 0) {
                   std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01106980,1);
-                  local_18[0] = std::bad_alloc::vftable;
+                  local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
                   _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
                 }
                 local_4 = 0;
                 local_28 = iVar6;
-                local_28 = FUN_0094e0e0(iVar4,iVar5,local_2c,local_34,0);
+                local_28 = sr::BipedProjectileChange::ctor_dtor(iVar4,iVar5,local_2c,local_34,0);
                 local_4 = 0xffffffff;
                 EnterCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
                 iVar5 = *(int *)(param_1 + 4);
-                iVar6 = FUN_00723150(iVar5,*(undefined4 *)(iVar5 + 4),&local_28);
-                FUN_00720f90(1);
+                iVar6 = ctor_dtor(iVar5,*(undefined4 *)(iVar5 + 4),&local_28);
+                length_error::ctor_dtor(1);
                 *(int *)(iVar5 + 4) = iVar6;
                 **(int **)(iVar6 + 4) = iVar6;
                 LeaveCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
@@ -16205,9 +16217,9 @@ void FUN_00950500(int param_1)
 
 
 
-// 009506d0  FUN_009506d0
+// 009506d0  std::bad_alloc::ctor_dtor
 
-void FUN_009506d0(int param_1)
+void std::bad_alloc::ctor_dtor(int param_1)
 
 {
   int iVar1;
@@ -16250,13 +16262,13 @@ void FUN_009506d0(int param_1)
           puVar4 = (undefined4 *)FUN_004665d0(0x24,DAT_01942e4c);
           if (puVar4 == (undefined4 *)0x0) {
             std::exception::exception((exception *)local_24,&PTR_s_bad_allocation_01106980,1);
-            local_24[0] = std::bad_alloc::vftable;
+            local_24[0] = vftable;
                     /* WARNING: Subroutine does not return */
             _CxxThrowException(local_24,(ThrowInfo *)&DAT_01050758);
           }
           local_4 = 0;
           local_30 = puVar4;
-          FUN_00938e00();
+          sr::StateOfTheWorldChange::ctor_dtor();
           *puVar4 = sr::BipedInventoryChange::vftable;
           *(undefined1 *)(puVar4 + 1) = 1;
           *(undefined2 *)(puVar4 + 3) = *(undefined2 *)(iVar3 + 4);
@@ -16274,8 +16286,8 @@ void FUN_009506d0(int param_1)
           local_34 = puVar4;
           EnterCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
           iVar1 = *(int *)(param_1 + 4);
-          iVar5 = FUN_00723150(iVar1,*(undefined4 *)(iVar1 + 4),&local_34);
-          FUN_00720f90(1);
+          iVar5 = ctor_dtor(iVar1,*(undefined4 *)(iVar1 + 4),&local_34);
+          length_error::ctor_dtor(1);
           *(int *)(iVar1 + 4) = iVar5;
           **(int **)(iVar5 + 4) = iVar5;
           LeaveCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
@@ -16291,13 +16303,13 @@ void FUN_009506d0(int param_1)
           puVar4 = (undefined4 *)FUN_004665d0(0x24,DAT_01942e4c);
           if (puVar4 == (undefined4 *)0x0) {
             std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01106980,1);
-            local_18[0] = std::bad_alloc::vftable;
+            local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
             _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
           }
           local_4 = 1;
           local_30 = puVar4;
-          FUN_00938e00();
+          sr::StateOfTheWorldChange::ctor_dtor();
           *puVar4 = sr::BipedInventoryChange::vftable;
           *(undefined1 *)(puVar4 + 1) = 1;
           *(undefined2 *)(puVar4 + 3) = *(undefined2 *)(iVar3 + 4);
@@ -16315,8 +16327,8 @@ void FUN_009506d0(int param_1)
           local_34 = puVar4;
           EnterCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
           iVar1 = *(int *)(param_1 + 4);
-          iVar5 = FUN_00723150(iVar1,*(undefined4 *)(iVar1 + 4),&local_34);
-          FUN_00720f90(1);
+          iVar5 = ctor_dtor(iVar1,*(undefined4 *)(iVar1 + 4),&local_34);
+          length_error::ctor_dtor(1);
           *(int *)(iVar1 + 4) = iVar5;
           **(int **)(iVar5 + 4) = iVar5;
           LeaveCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
@@ -16330,9 +16342,9 @@ void FUN_009506d0(int param_1)
 
 
 
-// 009509a0  FUN_009509a0
+// 009509a0  std::bad_alloc::ctor_dtor
 
-void FUN_009509a0(int param_1)
+void std::bad_alloc::ctor_dtor(int param_1)
 
 {
   char cVar1;
@@ -16384,7 +16396,7 @@ void FUN_009509a0(int param_1)
         cVar1 = FUN_007d83e0(local_68);
         if (cVar1 != '\0') {
           piVar3 = (int *)FUN_007d5e30(ppuVar5);
-          local_34 = FUN_0046c750();
+          local_34 = ctor_dtor();
           local_30 = 0;
           local_2c = (undefined *)0xffffffff;
           local_c = 0;
@@ -16398,13 +16410,13 @@ void FUN_009509a0(int param_1)
             ppuVar5 = (undefined **)FUN_004665d0(0x20,DAT_01942e4c);
             if (ppuVar5 == (undefined **)0x0) {
               std::exception::exception((exception *)&ppuStack_5c,&PTR_s_bad_allocation_01106980,1);
-              ppuStack_5c = std::bad_alloc::vftable;
+              ppuStack_5c = vftable;
                     /* WARNING: Subroutine does not return */
               _CxxThrowException(&ppuStack_5c,(ThrowInfo *)&DAT_01050758);
             }
             puStack_10._0_1_ = 1;
             local_68 = ppuVar5;
-            FUN_00938e00();
+            sr::StateOfTheWorldChange::ctor_dtor();
             *ppuVar5 = (undefined *)sr::BipedSlaveChange::vftable;
             *(undefined1 *)(ppuVar5 + 1) = 1;
             *(undefined2 *)(ppuVar5 + 3) = *(undefined2 *)(unaff_EBX + 4);
@@ -16422,8 +16434,8 @@ void FUN_009509a0(int param_1)
             local_68 = ppuVar5;
             EnterCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
             iVar4 = *(int *)(param_1 + 4);
-            iVar6 = FUN_00723150(iVar4,*(undefined4 *)(iVar4 + 4),&local_68);
-            FUN_00720f90(1);
+            iVar6 = ctor_dtor(iVar4,*(undefined4 *)(iVar4 + 4),&local_68);
+            length_error::ctor_dtor(1);
             *(int *)(iVar4 + 4) = iVar6;
             **(int **)(iVar6 + 4) = iVar6;
             LeaveCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
@@ -16441,7 +16453,7 @@ void FUN_009509a0(int param_1)
         cVar1 = FUN_007d85e0(local_68);
         if (cVar1 != '\0') {
           piVar3 = (int *)FUN_007d5fb0(ppuVar5);
-          uStack_24 = FUN_0046c750();
+          uStack_24 = ctor_dtor();
           uStack_20 = 0;
           uStack_1c = 0xffffffff;
           local_c = 2;
@@ -16455,13 +16467,13 @@ void FUN_009509a0(int param_1)
             ppuVar5 = (undefined **)FUN_004665d0(0x20,DAT_01942e4c);
             if (ppuVar5 == (undefined **)0x0) {
               std::exception::exception((exception *)local_48,&PTR_s_bad_allocation_01106980,1);
-              local_48[0] = std::bad_alloc::vftable;
+              local_48[0] = vftable;
                     /* WARNING: Subroutine does not return */
               _CxxThrowException(local_48,(ThrowInfo *)&DAT_01050758);
             }
             puStack_10._0_1_ = 3;
             local_68 = ppuVar5;
-            FUN_00938e00();
+            sr::StateOfTheWorldChange::ctor_dtor();
             *ppuVar5 = (undefined *)sr::BipedSlaveChange::vftable;
             *(undefined1 *)(ppuVar5 + 1) = 1;
             *(undefined2 *)(ppuVar5 + 3) = *(undefined2 *)(unaff_EBX + 4);
@@ -16479,8 +16491,8 @@ void FUN_009509a0(int param_1)
             local_68 = ppuVar5;
             EnterCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
             iVar4 = *(int *)(param_1 + 4);
-            iVar6 = FUN_00723150(iVar4,*(undefined4 *)(iVar4 + 4),&local_68);
-            FUN_00720f90(1);
+            iVar6 = ctor_dtor(iVar4,*(undefined4 *)(iVar4 + 4),&local_68);
+            length_error::ctor_dtor(1);
             *(int *)(iVar4 + 4) = iVar6;
             **(int **)(iVar6 + 4) = iVar6;
             LeaveCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
@@ -16499,9 +16511,9 @@ void FUN_009509a0(int param_1)
 
 
 
-// 00950d90  FUN_00950d90
+// 00950d90  std::bad_alloc::ctor_dtor
 
-void FUN_00950d90(int param_1)
+void std::bad_alloc::ctor_dtor(int param_1)
 
 {
   undefined2 *puVar1;
@@ -16554,7 +16566,7 @@ void FUN_00950d90(int param_1)
        (iVar6 = FUN_007d5fb0(6), iVar6 != 0)) break;
     iVar5 = FUN_00480de0();
   }
-  local_2c = (int *)FUN_00866bd0();
+  local_2c = (int *)ctor_dtor();
   local_28 = 0;
   local_4 = 0;
   FUN_00867510(local_30);
@@ -16571,18 +16583,18 @@ void FUN_00950d90(int param_1)
         uVar7 = FUN_004665d0(0x20,DAT_01942e4c);
         if (uVar7 == 0) {
           std::exception::exception((exception *)local_24,&PTR_s_bad_allocation_01106980,1);
-          local_24[0] = std::bad_alloc::vftable;
+          local_24[0] = vftable;
                     /* WARNING: Subroutine does not return */
           _CxxThrowException(local_24,(ThrowInfo *)&DAT_01050758);
         }
         local_4._0_1_ = 2;
         local_4c = uVar7;
-        local_58 = FUN_0094aea0(iVar5,&local_48,uVar11,uVar10);
+        local_58 = sr::BipedResurrectionChange::ctor_dtor(iVar5,&local_48,uVar11,uVar10);
         local_4._0_1_ = 1;
         EnterCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
         iVar6 = *(int *)(param_1 + 4);
-        iVar8 = FUN_00723150(iVar6,*(undefined4 *)(iVar6 + 4),&local_58);
-        FUN_00720f90(1);
+        iVar8 = ctor_dtor(iVar6,*(undefined4 *)(iVar6 + 4),&local_58);
+        length_error::ctor_dtor(1);
         *(int *)(iVar6 + 4) = iVar8;
         **(int **)(iVar8 + 4) = iVar8;
         LeaveCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
@@ -16608,7 +16620,7 @@ void FUN_00950d90(int param_1)
                                -(uint)((int)((ulonglong)uVar10 * 2 >> 0x20) != 0),DAT_011e86e0);
           if (iVar6 == 0) {
             std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01106980,1);
-            local_18[0] = std::bad_alloc::vftable;
+            local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
             _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
           }
@@ -16657,9 +16669,9 @@ void FUN_00950d90(int param_1)
 
 
 
-// 00951140  FUN_00951140
+// 00951140  std::bad_alloc::ctor_dtor
 
-void FUN_00951140(int param_1)
+void std::bad_alloc::ctor_dtor(int param_1)
 
 {
   char cVar1;
@@ -16689,17 +16701,17 @@ void FUN_00951140(int param_1)
       iVar3 = FUN_004665d0();
       if (iVar3 == 0) {
         std::exception::exception((exception *)&local_28,&PTR_s_bad_allocation_01106980,1);
-        local_28 = std::bad_alloc::vftable;
+        local_28 = vftable;
                     /* WARNING: Subroutine does not return */
         _CxxThrowException(&local_28,(ThrowInfo *)&DAT_01050758);
       }
       local_c = 0;
-      FUN_00948650(iVar2,1,*(undefined1 *)(iVar2 + 0x924));
+      sr::BipedBleedOutChange::ctor_dtor(iVar2,1,*(undefined1 *)(iVar2 + 0x924));
       local_c = 0xffffffff;
       EnterCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
       iVar2 = *(int *)(param_1 + 4);
-      iVar3 = FUN_00723150();
-      FUN_00720f90();
+      iVar3 = ctor_dtor();
+      length_error::ctor_dtor();
       *(int *)(iVar2 + 4) = iVar3;
       **(int **)(iVar3 + 4) = iVar3;
       LeaveCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
@@ -16710,9 +16722,9 @@ void FUN_00951140(int param_1)
 
 
 
-// 009512f0  FUN_009512f0
+// 009512f0  std::bad_alloc::ctor_dtor
 
-void FUN_009512f0(int param_1)
+void std::bad_alloc::ctor_dtor(int param_1)
 
 {
   undefined2 uVar1;
@@ -16749,7 +16761,7 @@ void FUN_009512f0(int param_1)
       puVar4 = (undefined4 *)FUN_004665d0(0x20,DAT_01942e4c);
       if (puVar4 == (undefined4 *)0x0) {
         std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01106980,1);
-        local_18[0] = std::bad_alloc::vftable;
+        local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
         _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
       }
@@ -16757,7 +16769,7 @@ void FUN_009512f0(int param_1)
       local_24 = (undefined **)puVar4;
       uVar5 = FUN_00890cb0();
       local_28 = (undefined4 *)FUN_00890d70();
-      FUN_00938e00();
+      sr::StateOfTheWorldChange::ctor_dtor();
       *puVar4 = sr::WeaponAmmoChange::vftable;
       *(undefined1 *)(puVar4 + 1) = 1;
       *(undefined1 *)((int)puVar4 + 0x12) = 0;
@@ -16769,8 +16781,8 @@ void FUN_009512f0(int param_1)
       local_28 = puVar4;
       EnterCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
       iVar3 = *(int *)(param_1 + 4);
-      iVar6 = FUN_00723150(iVar3,*(undefined4 *)(iVar3 + 4),&local_28);
-      FUN_00720f90(1);
+      iVar6 = ctor_dtor(iVar3,*(undefined4 *)(iVar3 + 4),&local_28);
+      length_error::ctor_dtor(1);
       *(int *)(iVar3 + 4) = iVar6;
       **(int **)(iVar6 + 4) = iVar6;
       LeaveCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
@@ -16781,9 +16793,9 @@ void FUN_009512f0(int param_1)
 
 
 
-// 00951470  FUN_00951470
+// 00951470  std::bad_alloc::ctor_dtor
 
-void FUN_00951470(int param_1)
+void std::bad_alloc::ctor_dtor(int param_1)
 
 {
   char cVar1;
@@ -16840,7 +16852,7 @@ void FUN_00951470(int param_1)
       return;
     }
   }
-  local_20 = (int *)FUN_0087a990();
+  local_20 = (int *)ctor_dtor();
   local_1c = 0;
   local_4 = 0;
   FUN_0087c430(local_24);
@@ -16883,7 +16895,7 @@ void FUN_00951470(int param_1)
       puVar3 = (undefined4 *)FUN_004665d0(0x20,DAT_01942e4c);
       if (puVar3 == (undefined4 *)0x0) {
         std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_01106980,1);
-        local_18[0] = std::bad_alloc::vftable;
+        local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
         _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
       }
@@ -16898,7 +16910,7 @@ void FUN_00951470(int param_1)
       }
       local_58 = puVar3;
       iVar5 = (**(code **)(*piVar8 + 0x124))(uVar4);
-      FUN_00938e00();
+      sr::StateOfTheWorldChange::ctor_dtor();
       *puVar3 = sr::MinionSealChange::vftable;
       *(undefined2 *)(puVar3 + 3) = *(undefined2 *)(local_64 + 4);
       *(undefined2 *)(puVar3 + 4) = *(undefined2 *)(local_60 + 4);
@@ -16916,8 +16928,8 @@ void FUN_00951470(int param_1)
       puStack_5c = puVar3;
       EnterCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
       iVar2 = *(int *)(param_1 + 4);
-      iVar5 = FUN_00723150(iVar2,*(undefined4 *)(iVar2 + 4),&puStack_5c);
-      FUN_00720f90(1);
+      iVar5 = ctor_dtor(iVar2,*(undefined4 *)(iVar2 + 4),&puStack_5c);
+      length_error::ctor_dtor(1);
       *(int *)(iVar2 + 4) = iVar5;
       **(int **)(iVar5 + 4) = iVar5;
       LeaveCriticalSection((LPCRITICAL_SECTION)(param_1 + 0xc));
@@ -16938,9 +16950,9 @@ void FUN_00951470(int param_1)
 
 
 
-// 00951800  FUN_00951800
+// 00951800  sr::ShadowSnapshot::vf04
 
-void FUN_00951800(void)
+void sr::ShadowSnapshot::vf04(void)
 
 {
   return;
@@ -16948,15 +16960,15 @@ void FUN_00951800(void)
 
 
 
-// 00951820  FUN_00951820
+// 00951820  sr::ShadowSnapshot::vf00
 
-void FUN_00951820(byte param_1)
+void sr::ShadowSnapshot::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::ShadowSnapshot::vftable;
-  FUN_0055ab00();
+  *in_ECX = vftable;
+  Elemental::Snapshot::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -16966,17 +16978,18 @@ void FUN_00951820(byte param_1)
 
 
 
-// 00951880  FUN_00951880
+// 00951880  sr::ShadowSnapshot::ctor_dtor
 
-void FUN_00951880(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5)
+void sr::ShadowSnapshot::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5)
 
 {
   int iVar1;
   undefined4 *in_ECX;
   
-  FUN_00559e10(param_1,param_2,param_3,param_4,param_5,0);
-  *in_ECX = sr::ShadowSnapshot::vftable;
+  std::bad_alloc::ctor_dtor(param_1,param_2,param_3,param_4,param_5,0);
+  *in_ECX = vftable;
   iVar1 = 0;
   do {
     *(undefined1 **)(iVar1 + in_ECX[0xba]) = &LAB_00554e30;
@@ -17941,7 +17954,7 @@ void FUN_00952c10(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00952c80  thunk_FUN_005f4b80
+// 00952c80  gaia::AIEntity::vf07
 // (thunk/external - skipped)
 
 // 00952c90  FUN_00952c90
@@ -17985,9 +17998,9 @@ void FUN_00952cd0(void)
 
 
 
-// 00952d60  FUN_00952d60
+// 00952d60  std::length_error::ctor_dtor
 
-void FUN_00952d60(void)
+void std::length_error::ctor_dtor(void)
 
 {
   basic_string<char,std::char_traits<char>,std::allocator<char>_> local_50 [28];
@@ -18003,8 +18016,8 @@ void FUN_00952d60(void)
   std::basic_string<char,std::char_traits<char>,std::allocator<char>_>::
   basic_string<char,std::char_traits<char>,std::allocator<char>_>(local_50,"vector<T> too long");
   local_4 = 0;
-  FUN_00408aa0(local_50);
-  local_34[0] = std::length_error::vftable;
+  logic_error::ctor_dtor(local_50);
+  local_34[0] = vftable;
                     /* WARNING: Subroutine does not return */
   _CxxThrowException(local_34,(ThrowInfo *)&DAT_010509d0);
 }
@@ -18027,14 +18040,14 @@ undefined4 FUN_00952ef0(int param_1,int param_2)
 
 
 
-// 00952f30  FUN_00952f30
+// 00952f30  sr::srAIEntity::vf05
 
-void FUN_00952f30(void)
+void sr::srAIEntity::vf05(void)
 
 {
   int in_ECX;
   
-  FUN_005f5450();
+  gaia::AIEntity::vf05();
   *(undefined4 *)(in_ECX + 0x1d0) = 0;
   return;
 }
@@ -18058,9 +18071,9 @@ void FUN_00952f50(undefined4 *param_1)
 
 
 
-// 00953080  FUN_00953080
+// 00953080  std::bad_alloc::ctor_dtor
 
-void FUN_00953080(char *param_1)
+void std::bad_alloc::ctor_dtor(char *param_1)
 
 {
   int iVar1;
@@ -18075,7 +18088,7 @@ void FUN_00953080(char *param_1)
     if ((uint)(0xffffffff / ZEXT48(param_1)) < 0x14) {
       param_1 = (char *)0x0;
       std::exception::exception((exception *)local_c,&param_1);
-      local_c[0] = std::bad_alloc::vftable;
+      local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
       _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
     }
@@ -18083,7 +18096,7 @@ void FUN_00953080(char *param_1)
   iVar1 = FUN_004665d0((int)pcVar2 * 0x14,DAT_011e86d8);
   if (iVar1 == 0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_011069e8,1);
-    local_c[0] = std::bad_alloc::vftable;
+    local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
   }
@@ -18107,9 +18120,9 @@ void FUN_00953130(undefined4 *param_1)
 
 
 
-// 00953200  FUN_00953200
+// 00953200  sr::srAIEntity::vf03
 
-void FUN_00953200(void)
+void sr::srAIEntity::vf03(void)
 
 {
   int *piVar1;
@@ -18118,7 +18131,7 @@ void FUN_00953200(void)
   undefined4 uVar4;
   int in_ECX;
   
-  FUN_005f4ac0();
+  gaia::AIEntity::vf03();
   uVar3 = *(uint *)(in_ECX + 0x1d0) & 0xffff;
   piVar1 = (int *)(&DAT_011e8cf0)[uVar3 * 2];
   if ((((&DAT_011e8cf4)[uVar3 * 2] == *(int *)(in_ECX + 0x1d0)) && (piVar1 != (int *)0x0)) &&
@@ -18133,9 +18146,9 @@ void FUN_00953200(void)
 
 
 
-// 00953280  FUN_00953280
+// 00953280  sr::srAIEntity::vf06
 
-void FUN_00953280(int param_1)
+void sr::srAIEntity::vf06(int param_1)
 
 {
   undefined4 uVar1;
@@ -18146,7 +18159,7 @@ void FUN_00953280(int param_1)
   int in_ECX;
   int iVar6;
   
-  FUN_005f54b0(param_1);
+  gaia::AIEntity::vf06(param_1);
   cVar3 = FUN_00488ca0(DAT_019579e8);
   if (cVar3 != '\0') {
     *(undefined4 *)(in_ECX + 0x1d0) = *(undefined4 *)(param_1 + 4);
@@ -18271,9 +18284,9 @@ void FUN_009538c0(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
 
 
 
-// 00953900  FUN_00953900
+// 00953900  sr::srAIEntity::vf02
 
-void FUN_00953900(void)
+void sr::srAIEntity::vf02(void)
 
 {
   int *piVar1;
@@ -18328,7 +18341,7 @@ void FUN_00953900(void)
   ExceptionList = &local_c;
   cVar3 = (**(code **)(**(int **)(in_ECX + 0x1d4) + 0xdc))();
   if (cVar3 == '\0') {
-    FUN_005f55a0();
+    gaia::AIEntity::vf02();
   }
   uVar5 = *(uint *)(in_ECX + 0x1d0) & 0xffff;
   piVar1 = (int *)(&DAT_011e8cf0)[uVar5 * 2];
@@ -18612,7 +18625,7 @@ LAB_00953e66:
                     /* WARNING: Subroutine does not return */
         FUN_00466680();
       }
-      pvStack_c8 = (void *)thunk_FUN_00402a00();
+      pvStack_c8 = (void *)std::bad_alloc::ctor_dtor();
       if (pvStack_c8 == (void *)0x0) {
         pvStack_c8 = (void *)0x0;
       }
@@ -18798,8 +18811,9 @@ void FUN_00954790(int *param_1,undefined4 *param_2)
           FUN_00466680(*piVar1,DAT_011e86d8);
         }
         *(uint *)(in_ECX + 0x238) = uVar2;
-        iVar4 = thunk_FUN_00402a00(-(uint)((int)((ulonglong)uVar2 * 0xc >> 0x20) != 0) |
-                                   (uint)((ulonglong)uVar2 * 0xc),&DAT_011e86e0);
+        iVar4 = std::bad_alloc::ctor_dtor
+                          (-(uint)((int)((ulonglong)uVar2 * 0xc >> 0x20) != 0) |
+                           (uint)((ulonglong)uVar2 * 0xc),&DAT_011e86e0);
         *piVar1 = iVar4;
       }
       iVar4 = 0;
@@ -18841,9 +18855,9 @@ void FUN_009548a0(void)
 
 
 
-// 009549a0  FUN_009549a0
+// 009549a0  sr::srAIEntity::ctor_dtor
 
-void FUN_009549a0(void)
+void sr::srAIEntity::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -18857,7 +18871,7 @@ void FUN_009549a0(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -10);
   ExceptionList = &local_c;
-  *in_ECX = sr::srAIEntity::vftable;
+  *in_ECX = vftable;
   local_4 = 5;
   FUN_00480fc0(uVar1);
   local_4._0_1_ = 4;
@@ -18883,7 +18897,7 @@ void FUN_009549a0(void)
     FUN_00466680(in_ECX[0x8d],DAT_011e86d8);
   }
   local_4 = 0xffffffff;
-  FUN_005f4ab0();
+  gaia::AIEntity::ctor_dtor();
   ExceptionList = local_c;
   return;
 }
@@ -18901,11 +18915,11 @@ int FUN_00954ae0(int param_1,int param_2,undefined4 param_3)
 
 
 
-// 00954b50  FUN_00954b50
+// 00954b50  sr::srAIEntity::ctor_dtor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00954b50(undefined4 param_1)
+void sr::srAIEntity::ctor_dtor(undefined4 param_1)
 
 {
   uint uVar1;
@@ -18922,8 +18936,8 @@ void FUN_00954b50(undefined4 param_1)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -0x12);
   ExceptionList = &local_c;
-  FUN_005f4df0(param_1);
-  *in_ECX = sr::srAIEntity::vftable;
+  gaia::AIEntity::ctor_dtor(param_1);
+  *in_ECX = vftable;
   in_ECX[0x74] = 0;
   in_ECX[0x86] = in_ECX[0x86] & 0xfffffff0;
   in_ECX[0x8d] = 0;
@@ -18950,12 +18964,12 @@ void FUN_00954b50(undefined4 param_1)
   in_ECX[0xbc] = 0;
   in_ECX[0xbd] = 0;
   local_4._0_1_ = 4;
-  uVar2 = FUN_0046c750(uVar1);
+  uVar2 = std::bad_alloc::ctor_dtor(uVar1);
   in_ECX[0xbf] = uVar2;
   in_ECX[0xc0] = 0;
   in_ECX[0xc1] = 0xffffffff;
   local_4._0_1_ = 5;
-  uVar2 = FUN_0046c750();
+  uVar2 = std::bad_alloc::ctor_dtor();
   in_ECX[0xc3] = uVar2;
   in_ECX[0xc4] = 0;
   in_ECX[0xc5] = 0xffffffff;
@@ -19059,14 +19073,14 @@ void FUN_00954b50(undefined4 param_1)
 
 
 
-// 00954fb0  FUN_00954fb0
+// 00954fb0  sr::srAIEntity::vf00
 
-void FUN_00954fb0(byte param_1)
+void sr::srAIEntity::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_009549a0();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -19138,7 +19152,7 @@ void FUN_00955010(int param_1,uint param_2,undefined4 *param_3)
     }
     puVar1 = &uStack_38;
     if (0xcccccccU - iVar2 < param_2) {
-      FUN_00952d60();
+      std::length_error::ctor_dtor();
       iVar3 = extraout_ECX;
       puVar1 = (uint *)local_14;
     }
@@ -19166,7 +19180,7 @@ void FUN_00955010(int param_1,uint param_2,undefined4 *param_3)
         iVar3 = FUN_008143b0();
         uVar6 = iVar3 + param_2;
       }
-      iVar2 = FUN_00953080(uVar6,0);
+      iVar2 = std::bad_alloc::ctor_dtor(uVar6,0);
       local_8 = 0;
       uVar4 = FUN_009538c0(*(undefined4 *)(in_ECX + 4),param_1,iVar2);
       uVar4 = FUN_00954ae0(uVar4,param_2,&local_28);
@@ -19283,7 +19297,7 @@ void FUN_00955350(undefined4 param_1)
 
 
 
-// 009553e0  FUN_009553e0
+// 009553e0  sr::srAIEntity::vf01
 
 /* WARNING: Removing unreachable block (ram,0x00956489) */
 /* WARNING: Removing unreachable block (ram,0x00956490) */
@@ -19294,7 +19308,7 @@ void FUN_00955350(undefined4 param_1)
 /* WARNING: Removing unreachable block (ram,0x00956529) */
 /* WARNING: Removing unreachable block (ram,0x00956530) */
 
-void FUN_009553e0(void)
+void sr::srAIEntity::vf01(void)
 
 {
   uint *puVar1;
@@ -19403,7 +19417,7 @@ void FUN_009553e0(void)
   puStack_18 = &LAB_00e6b57b;
   local_1c = ExceptionList;
   ExceptionList = &local_1c;
-  FUN_005f5790(DAT_01106d90 ^ (uint)(auStack_1f2 + -0xe));
+  gaia::AIEntity::vf01(DAT_01106d90 ^ (uint)(auStack_1f2 + -0xe));
   uVar8 = *(uint *)(in_ECX + 0x1d0) & 0xffff;
   piVar13 = (int *)(&DAT_011e8cf0)[uVar8 * 2];
   if ((&DAT_011e8cf4)[uVar8 * 2] != *(int *)(in_ECX + 0x1d0)) {
@@ -19591,7 +19605,7 @@ LAB_009557aa:
       }
       iVar17 = (**(code **)(*piVar20 + 0x50))();
       if (iVar17 == 0) {
-        uStack_14c = FUN_0046c750();
+        uStack_14c = std::bad_alloc::ctor_dtor();
         uStack_148 = 0;
         uStack_144 = 0xffffffff;
         uStack_14 = 0;
@@ -20307,9 +20321,9 @@ LAB_00957315:
 
 
 
-// 00957390  FUN_00957390
+// 00957390  sr::srThreat::vf02
 
-wchar_t * FUN_00957390(int param_1)
+wchar_t * sr::srThreat::vf02(int param_1)
 
 {
   wchar_t *pwVar1;
@@ -20323,21 +20337,22 @@ wchar_t * FUN_00957390(int param_1)
   if (param_1 == 9) {
     return L"zombie";
   }
-  pwVar1 = (wchar_t *)FUN_005ce7b0();
+  pwVar1 = (wchar_t *)gaia::Threat::vf02();
   return pwVar1;
 }
 
 
 
-// 00957420  FUN_00957420
+// 00957420  sr::srThreat::ctor_dtor
 
-void FUN_00957420(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5)
+void sr::srThreat::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5)
 
 {
   undefined4 *in_ECX;
   
-  FUN_005d0460(param_1,param_2,param_3,param_4,param_5);
+  gaia::Threat::ctor_dtor(param_1,param_2,param_3,param_4,param_5);
   *(undefined1 *)((int)in_ECX + 0x4d3) = 0;
   *(undefined1 *)(in_ECX + 0x135) = 0;
   *(undefined1 *)((int)in_ECX + 0x4d5) = 0;
@@ -20351,7 +20366,7 @@ void FUN_00957420(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   *(undefined1 *)((int)in_ECX + 0x4da) = 0;
   *(undefined1 *)(in_ECX + 0x136) = 0;
   *(undefined1 *)((int)in_ECX + 0x4d9) = 0;
-  *in_ECX = sr::srThreat::vftable;
+  *in_ECX = vftable;
   in_ECX[0x13a] = 0;
   in_ECX[0x138] = 0;
   in_ECX[0x139] = 0;
@@ -20360,9 +20375,9 @@ void FUN_00957420(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 009574c0  FUN_009574c0
+// 009574c0  sr::srThreat::vf04
 
-undefined1 FUN_009574c0(void)
+undefined1 sr::srThreat::vf04(void)
 
 {
   int in_ECX;
@@ -20372,9 +20387,9 @@ undefined1 FUN_009574c0(void)
 
 
 
-// 009574d0  FUN_009574d0
+// 009574d0  sr::srThreat::vf0A
 
-undefined1 FUN_009574d0(void)
+undefined1 sr::srThreat::vf0A(void)
 
 {
   int in_ECX;
@@ -20384,9 +20399,9 @@ undefined1 FUN_009574d0(void)
 
 
 
-// 009574e0  FUN_009574e0
+// 009574e0  sr::srThreat::vf09
 
-undefined1 FUN_009574e0(void)
+undefined1 sr::srThreat::vf09(void)
 
 {
   int in_ECX;
@@ -20396,14 +20411,15 @@ undefined1 FUN_009574e0(void)
 
 
 
-// 009574f0  FUN_009574f0
+// 009574f0  sr::srThreat::ctor_dtor
 
-void FUN_009574f0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void sr::srThreat::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined4 *in_ECX;
   
-  FUN_005d0720(param_1,param_2,param_3,param_4);
+  gaia::Threat::ctor_dtor(param_1,param_2,param_3,param_4);
   in_ECX[0x13a] = param_3;
   *(undefined1 *)((int)in_ECX + 0x4d3) = 0;
   *(undefined1 *)(in_ECX + 0x135) = 0;
@@ -20418,7 +20434,7 @@ void FUN_009574f0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   *(undefined1 *)((int)in_ECX + 0x4da) = 0;
   *(undefined1 *)(in_ECX + 0x136) = 0;
   *(undefined1 *)((int)in_ECX + 0x4d9) = 0;
-  *in_ECX = sr::srThreat::vftable;
+  *in_ECX = vftable;
   in_ECX[0x138] = 0;
   in_ECX[0x139] = 0;
   return;
@@ -20426,9 +20442,9 @@ void FUN_009574f0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 009575a0  FUN_009575a0
+// 009575a0  sr::srThreat::vf0D
 
-void FUN_009575a0(undefined4 param_1)
+void sr::srThreat::vf0D(undefined4 param_1)
 
 {
   (**(code **)(*DAT_01277b7c + 0x8c))(6,param_1);
@@ -20466,9 +20482,9 @@ void FUN_009575c0(float param_1,float param_2)
 
 
 
-// 00957660  FUN_00957660
+// 00957660  sr::srThreat::vf00
 
-void FUN_00957660(void)
+void sr::srThreat::vf00(void)
 
 {
   float fVar1;
@@ -20527,7 +20543,7 @@ LAB_00957791:
       *(undefined4 *)(in_ECX + 0x4ec) = *(undefined4 *)(iVar5 + 0x24);
       *(undefined4 *)(in_ECX + 0x4f0) = *(undefined4 *)(iVar5 + 0x28);
       *(undefined4 *)(in_ECX + 0x4f4) = *(undefined4 *)(iVar5 + 0x2c);
-      FUN_005d0b00();
+      gaia::Threat::vf00();
       return;
     }
     iVar5 = (**(code **)(*piVar7 + 0x124))(0);
@@ -20536,16 +20552,16 @@ LAB_00957791:
     *(undefined4 *)(in_ECX + 0x4ec) = *(undefined4 *)(iVar5 + 0x24);
     *(undefined4 *)(in_ECX + 0x4f0) = uVar2;
     *(undefined4 *)(in_ECX + 0x4f4) = uVar3;
-    FUN_005d0b00();
+    gaia::Threat::vf00();
   }
   return;
 }
 
 
 
-// 00957840  FUN_00957840
+// 00957840  sr::srThreat::vf03
 
-float10 FUN_00957840(void)
+float10 sr::srThreat::vf03(void)
 
 {
   char cVar1;
@@ -20574,7 +20590,7 @@ float10 FUN_00957840(void)
     cVar1 = FUN_007556d0(uVar3);
     if (cVar1 != '\0') goto LAB_00957918;
   }
-  fVar8 = (float10)FUN_005ce6e0();
+  fVar8 = (float10)gaia::Threat::vf03();
   local_18 = (float)fVar8;
   if ((char)in_ECX[0x134] == '\0') {
     if (in_ECX[0x11b] == 6) {
@@ -20773,15 +20789,15 @@ int FUN_00957da0(int *param_1,undefined4 param_2)
 
 
 
-// 00957fb0  FUN_00957fb0
+// 00957fb0  sr::srThreat::vf0C
 
-undefined4 FUN_00957fb0(void)
+undefined4 sr::srThreat::vf0C(void)
 
 {
   char cVar1;
   int iVar2;
   
-  cVar1 = FUN_005cffb0();
+  cVar1 = gaia::Threat::vf0C();
   if (cVar1 == '\0') {
     return 0;
   }
@@ -20795,16 +20811,16 @@ undefined4 FUN_00957fb0(void)
 
 
 
-// 00958000  FUN_00958000
+// 00958000  sr::srThreat::vf0B
 
-void FUN_00958000(void)
+void sr::srThreat::vf0B(void)
 
 {
   char cVar1;
   uint uVar2;
   int in_ECX;
   
-  FUN_005d0150();
+  gaia::Threat::vf0B();
   uVar2 = *(uint *)(in_ECX + 0x18) & 0xffff;
   if ((((&DAT_011e8cf4)[uVar2 * 2] == *(int *)(in_ECX + 0x18)) && ((&DAT_011e8cf0)[uVar2 * 2] != 0))
      && (cVar1 = FUN_00488ca0(DAT_019579e8), cVar1 != '\0')) {
@@ -20817,9 +20833,9 @@ void FUN_00958000(void)
 
 
 
-// 00958080  FUN_00958080
+// 00958080  sr::srThreat::vf07
 
-void FUN_00958080(void)
+void sr::srThreat::vf07(void)
 
 {
   char cVar1;
@@ -20828,7 +20844,7 @@ void FUN_00958080(void)
   int *in_ECX;
   float10 fVar4;
   
-  FUN_005d0b80();
+  gaia::Threat::vf07();
   iVar2 = (&DAT_011e8cf0)[(in_ECX[6] & 0xffffU) * 2];
   if ((&DAT_011e8cf4)[(in_ECX[6] & 0xffffU) * 2] != in_ECX[6]) {
     iVar2 = 0;
@@ -20893,9 +20909,9 @@ void FUN_00958080(void)
 
 
 
-// 00958240  FUN_00958240
+// 00958240  sr::srThreat::vf06
 
-undefined4 FUN_00958240(undefined4 param_1)
+undefined4 sr::srThreat::vf06(undefined4 param_1)
 
 {
   char cVar1;
@@ -20906,7 +20922,7 @@ undefined4 FUN_00958240(undefined4 param_1)
   int iVar6;
   int *in_ECX;
   
-  param_1 = FUN_005d0da0(param_1);
+  param_1 = gaia::Threat::vf06(param_1);
   iVar2 = FUN_00775100();
   if (iVar2 != 0) {
     iVar3 = FUN_005ceaa0();
@@ -20972,9 +20988,9 @@ undefined4 FUN_00958240(undefined4 param_1)
 
 
 
-// 00958470  FUN_00958470
+// 00958470  sr::srThreat::vf05
 
-undefined4 FUN_00958470(void)
+undefined4 sr::srThreat::vf05(void)
 
 {
   float fVar1;
@@ -21109,9 +21125,9 @@ undefined4 FUN_00958470(void)
 
 
 
-// 009589c0  FUN_009589c0
+// 009589c0  sr::srThreat::vf01
 
-int FUN_009589c0(undefined4 param_1)
+int sr::srThreat::vf01(undefined4 param_1)
 
 {
   int iVar1;
@@ -21130,7 +21146,7 @@ int FUN_009589c0(undefined4 param_1)
       return 2;
     }
   }
-  iVar4 = FUN_005d0ec0(param_1);
+  iVar4 = gaia::Threat::vf01(param_1);
   if (iVar4 == 0) {
     piVar5 = (int *)FUN_005bf2d0();
     piVar6 = (int *)FUN_005bf2d0();
@@ -21200,9 +21216,9 @@ int FUN_009589c0(undefined4 param_1)
 
 
 
-// 00958c70  FUN_00958c70
+// 00958c70  sr::srThreat::ctor_dtor
 
-void FUN_00958c70(undefined4 param_1,undefined4 param_2)
+void sr::srThreat::ctor_dtor(undefined4 param_1,undefined4 param_2)
 
 {
   char cVar1;
@@ -21219,8 +21235,8 @@ void FUN_00958c70(undefined4 param_1,undefined4 param_2)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -10);
   ExceptionList = &local_c;
-  FUN_005d0380(param_1,param_2);
-  *in_ECX = sr::srThreat::vftable;
+  gaia::Threat::ctor_dtor(param_1,param_2);
+  *in_ECX = vftable;
   *(undefined1 *)((int)in_ECX + 0x4d3) = 0;
   *(undefined1 *)(in_ECX + 0x135) = 0;
   *(undefined1 *)((int)in_ECX + 0x4d5) = 0;
@@ -21249,9 +21265,9 @@ void FUN_00958c70(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00958d70  FUN_00958d70
+// 00958d70  sr::srAIStimulus::vf09
 
-undefined4 FUN_00958d70(void)
+undefined4 sr::srAIStimulus::vf09(void)
 
 {
   int in_ECX;
@@ -21261,12 +21277,12 @@ undefined4 FUN_00958d70(void)
 
 
 
-// 00958d80  thunk_FUN_005f5f60
+// 00958d80  gaia::AIStimulus::vf0B
 // (thunk/external - skipped)
 
-// 00958d90  FUN_00958d90
+// 00958d90  sr::srAIStimulus::vf1D
 
-void FUN_00958d90(void)
+void sr::srAIStimulus::vf1D(void)
 
 {
   return;
@@ -21274,24 +21290,24 @@ void FUN_00958d90(void)
 
 
 
-// 00958da0  FUN_00958da0
+// 00958da0  sr::srAIStimulus::vf01
 
-void FUN_00958da0(void)
+void sr::srAIStimulus::vf01(void)
 
 {
   int in_ECX;
   
   *(undefined1 *)(in_ECX + 0x68) = 0;
   *(undefined4 *)(in_ECX + 0x6c) = 0xc1200000;
-  FUN_005f6e60();
+  gaia::AIStimulus::vf01();
   return;
 }
 
 
 
-// 00958dd0  FUN_00958dd0
+// 00958dd0  sr::srAIStimulus::ctor_dtor
 
-void FUN_00958dd0(undefined4 param_1)
+void sr::srAIStimulus::ctor_dtor(undefined4 param_1)
 
 {
   uint uVar1;
@@ -21306,27 +21322,27 @@ void FUN_00958dd0(undefined4 param_1)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  FUN_005f70c0(param_1);
+  gaia::AIStimulus::ctor_dtor(param_1);
   local_4 = 0;
-  *in_ECX = sr::srAIStimulus::vftable;
+  *in_ECX = vftable;
   *(undefined1 *)(in_ECX + 0x1a) = 0;
   in_ECX[0x1b] = 0xc1200000;
-  FUN_005f6e60(uVar1);
+  gaia::AIStimulus::vf01(uVar1);
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 00958e40  FUN_00958e40
+// 00958e40  sr::srAIStimulus::vf00
 
-void FUN_00958e40(byte param_1)
+void sr::srAIStimulus::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::srAIStimulus::vftable;
-  FUN_005f6dc0();
+  *in_ECX = vftable;
+  gaia::AIStimulus::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -21336,9 +21352,9 @@ void FUN_00958e40(byte param_1)
 
 
 
-// 00958e70  FUN_00958e70
+// 00958e70  sr::srAIStimulus::vf02
 
-void FUN_00958e70(undefined4 param_1,int param_2,int param_3)
+void sr::srAIStimulus::vf02(undefined4 param_1,int param_2,int param_3)
 
 {
   undefined4 uVar1;
@@ -21346,7 +21362,7 @@ void FUN_00958e70(undefined4 param_1,int param_2,int param_3)
   int in_ECX;
   undefined4 uVar3;
   
-  FUN_005f63d0(param_1,param_2,param_3);
+  gaia::AIStimulus::vf02(param_1,param_2,param_3);
   if (param_3 == 2) {
     *(float *)(in_ECX + 0x6c) = (float)*(double *)(*(int *)(in_ECX + 8) + 0x30);
   }
@@ -21368,16 +21384,16 @@ void FUN_00958e70(undefined4 param_1,int param_2,int param_3)
       uVar3 = 3;
       uVar1 = 0x41200000;
     }
-    FUN_005f73c0(uVar1,iVar2 + 0x24,0x40c00000,uVar3,0);
+    std::bad_alloc::ctor_dtor(uVar1,iVar2 + 0x24,0x40c00000,uVar3,0);
   }
   return;
 }
 
 
 
-// 00958f20  FUN_00958f20
+// 00958f20  sr::srAIStimulus::vf1C
 
-void FUN_00958f20(int param_1,int param_2)
+void sr::srAIStimulus::vf1C(int param_1,int param_2)
 
 {
   int iVar1;
@@ -21417,9 +21433,9 @@ int FUN_00958f70(void)
 
 
 
-// 00958f90  FUN_00958f90
+// 00958f90  sr::srAIStimulus::vf0A
 
-void FUN_00958f90(int param_1)
+void sr::srAIStimulus::vf0A(int param_1)
 
 {
   uint uVar1;
@@ -21429,29 +21445,29 @@ void FUN_00958f90(int param_1)
      ) {
     FUN_00488ca0(DAT_01279d84);
   }
-  FUN_005f5f50(param_1);
+  gaia::AIStimulus::vf0A(param_1);
   return;
 }
 
 
 
-// 00959010  FUN_00959010
+// 00959010  sr::srAIEmotion::ctor_dtor
 
-void FUN_00959010(undefined4 param_1)
+void sr::srAIEmotion::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
   
-  FUN_005f7820(param_1);
-  *in_ECX = sr::srAIEmotion::vftable;
+  gaia::AIEmotion::ctor_dtor(param_1);
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00959040  FUN_00959040
+// 00959040  sr::srAIEmotion::vf03
 
-void FUN_00959040(undefined4 param_1)
+void sr::srAIEmotion::vf03(undefined4 param_1)
 
 {
   int iVar1;
@@ -21462,21 +21478,21 @@ void FUN_00959040(undefined4 param_1)
   case 0:
     if (*(char *)(iVar1 + 0x16e) == '\0') {
       FUN_00952c10(3,1,1,0x3f800000,0x3f800000);
-      FUN_005f7800(param_1);
+      gaia::AIEmotion::vf03(param_1);
       return;
     }
     break;
   case 1:
     if (*(char *)(iVar1 + 0x16f) == '\0') {
       FUN_00952c10(4,2,1,0x3f800000,0x3f800000);
-      FUN_005f7800(param_1);
+      gaia::AIEmotion::vf03(param_1);
       return;
     }
     break;
   case 2:
     if (*(char *)(iVar1 + 0x173) == '\0') {
       FUN_00952c10(0,6,1,0x3f800000,0x3f800000);
-      FUN_005f7800(param_1);
+      gaia::AIEmotion::vf03(param_1);
       return;
     }
     break;
@@ -21485,15 +21501,15 @@ void FUN_00959040(undefined4 param_1)
       FUN_00952c10(5,3,1,0x3f800000,0x3f800000);
     }
   }
-  FUN_005f7800(param_1);
+  gaia::AIEmotion::vf03(param_1);
   return;
 }
 
 
 
-// 00959130  FUN_00959130
+// 00959130  sr::srAIEmotion::vf05
 
-void FUN_00959130(int param_1,undefined4 param_2)
+void sr::srAIEmotion::vf05(int param_1,undefined4 param_2)
 
 {
   int in_ECX;
@@ -21501,36 +21517,36 @@ void FUN_00959130(int param_1,undefined4 param_2)
   if ((*(int *)(in_ECX + 0x24) != param_1) && (param_1 == 2)) {
     FUN_00952c10(0xb,3,1,0x3f800000,0x3f800000);
   }
-  FUN_005f7810(param_1,param_2);
+  gaia::AIEmotion::vf05(param_1,param_2);
   return;
 }
 
 
 
-// 00959180  FUN_00959180
+// 00959180  sr::srAIEmotion::vf04
 
-void FUN_00959180(int param_1)
+void sr::srAIEmotion::vf04(int param_1)
 
 {
   if (param_1 == 0xf) {
     FUN_005f76e0();
     return;
   }
-  FUN_005f7890();
+  gaia::AIEmotion::vf04();
   return;
 }
 
 
 
-// 009591d0  FUN_009591d0
+// 009591d0  sr::srAIEmotion::vf00
 
-void FUN_009591d0(byte param_1)
+void sr::srAIEmotion::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::srAIEmotion::vftable;
-  FUN_005f7620();
+  *in_ECX = vftable;
+  gaia::AIEmotion::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -21540,9 +21556,9 @@ void FUN_009591d0(byte param_1)
 
 
 
-// 00959200  FUN_00959200
+// 00959200  sr::srAIEmotion::vf06
 
-void FUN_00959200(undefined4 param_1,undefined4 param_2,int param_3)
+void sr::srAIEmotion::vf06(undefined4 param_1,undefined4 param_2,int param_3)
 
 {
   int *piVar1;
@@ -21643,29 +21659,29 @@ void FUN_00959200(undefined4 param_1,undefined4 param_2,int param_3)
 
 
 
-// 00959500  FUN_00959500
+// 00959500  sr::srAIBlackboard::ctor_dtor
 
-void FUN_00959500(undefined4 param_1)
+void sr::srAIBlackboard::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
   
-  FUN_005f8740(param_1);
-  *in_ECX = sr::srAIBlackboard::vftable;
+  gaia::AIBlackboard::ctor_dtor(param_1);
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00959530  FUN_00959530
+// 00959530  sr::srAIBlackboard::vf03
 
-void FUN_00959530(byte param_1)
+void sr::srAIBlackboard::vf03(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = sr::srAIBlackboard::vftable;
-  FUN_005f8760();
+  *in_ECX = vftable;
+  gaia::AIBlackboard::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -21746,7 +21762,7 @@ void FUN_00959590(float param_1)
 
 
 
-// 00959720  thunk_FUN_008e1ac0
+// 00959720  sr::VTV::vf60
 // (thunk/external - skipped)
 
 // 00959730  FUN_00959730
@@ -21763,23 +21779,23 @@ void FUN_00959730(char param_1)
 
 
 
-// 00959750  FUN_00959750
+// 00959750  sr::Biped::vf62
 
-void FUN_00959750(void)
+void sr::Biped::vf62(void)
 
 {
   int *in_ECX;
   
   (**(code **)(*in_ECX + 0x134))(1);
-  FUN_008da490();
+  VTV::vf62();
   return;
 }
 
 
 
-// 00959770  FUN_00959770
+// 00959770  sr::Biped::vf63
 
-void FUN_00959770(undefined4 param_1)
+void sr::Biped::vf63(undefined4 param_1)
 
 {
   char cVar1;
@@ -21788,16 +21804,16 @@ void FUN_00959770(undefined4 param_1)
   cVar1 = FUN_008dc7e0(param_1);
   if (cVar1 == '\0') {
     (**(code **)(*in_ECX + 0x134))(0);
-    FUN_008e37e0(param_1);
+    VTV::vf63(param_1);
   }
   return;
 }
 
 
 
-// 00959980  FUN_00959980
+// 00959980  sr::Biped::vf5F
 
-void FUN_00959980(undefined4 param_1)
+void sr::Biped::vf5F(undefined4 param_1)
 
 {
   char cVar1;
@@ -21812,9 +21828,9 @@ void FUN_00959980(undefined4 param_1)
   }
   cVar1 = FUN_00488ca0(DAT_01279334);
   if ((cVar1 != '\0') && (*(int *)(iVar3 + 0x23c) != 0)) {
-    FUN_00518bb0(1);
+    std::bad_alloc::ctor_dtor(1);
   }
-  FUN_008e4880(param_1);
+  VTV::vf5F(param_1);
   return;
 }
 
@@ -22358,11 +22374,12 @@ void FUN_0095b0e0(int param_1,undefined4 *param_2)
 
 
 
-// 0095b840  FUN_0095b840
+// 0095b840  sr::Biped::FootIkRaycastInterface::vf01
 
 undefined1 *
-FUN_0095b840(undefined1 *param_1,undefined4 param_2,undefined4 param_3,float *param_4,
-            undefined4 param_5)
+sr::Biped::FootIkRaycastInterface::vf01
+          (undefined1 *param_1,undefined4 param_2,undefined4 param_3,float *param_4,
+          undefined4 param_5)
 
 {
   float fVar1;
@@ -22408,18 +22425,18 @@ FUN_0095b840(undefined1 *param_1,undefined4 param_2,undefined4 param_3,float *pa
   }
   fVar1 = *(float *)(iVar4 + 0x84);
   iVar5 = FUN_007b0500(DAT_01106d90 ^ (uint)(auStack_112 + -0xe));
-  FUN_0060ba20(5,*(undefined2 *)(iVar7 + 4),param_2,param_3);
+  Havok::ClosestHitCollector::ctor_dtor(5,*(undefined2 *)(iVar7 + 4),param_2,param_3);
   local_14 = 0;
   uVar8 = 0x3b;
   FUN_00bbb5b0();
   local_14 = CONCAT31(local_14._1_3_,1);
-  cVar2 = FUN_0060e760(local_f0,*(undefined4 *)(iVar5 + 0xb0));
+  cVar2 = Havok::AdeptWorldRayCaster::ctor_dtor(local_f0,*(undefined4 *)(iVar5 + 0xb0));
   if (cVar2 != '\0') {
     puVar6 = (undefined4 *)FUN_0060d130(local_f4);
     uVar8 = *puVar6;
   }
   local_14 = local_14 & 0xffffff00;
-  FUN_00bbb600();
+  w_InterlockedExchangeAdd();
   if (cVar2 != '\0') {
     FUN_0060bca0(&local_104);
     if (0.5 <= ABS(local_100)) {
@@ -22439,7 +22456,7 @@ FUN_0095b840(undefined1 *param_1,undefined4 param_2,undefined4 param_3,float *pa
   *param_1 = 0;
 LAB_0095ba0d:
   local_14 = 0xffffffff;
-  FUN_0060bae0();
+  Havok::BaseRayCaster::ctor_dtor();
   ExceptionList = local_1c;
   return param_1;
 }
@@ -23529,9 +23546,9 @@ void FUN_00960680(void)
 
 
 
-// 009606e0  FUN_009606e0
+// 009606e0  sr::Biped::vf69
 
-undefined4 FUN_009606e0(void)
+undefined4 sr::Biped::vf69(void)
 
 {
   uint *puVar1;
@@ -24097,18 +24114,18 @@ void FUN_009615a0(void)
     return;
   }
   if (*(char *)(in_ECX + 0xcf0) == '\0') {
-    iVar3 = FUN_0071e280(0x100);
+    iVar3 = std::bad_alloc::ctor_dtor(0x100);
     uStack_4 = 1;
     if (iVar3 != 0) {
-      piVar4 = (int *)FUN_007f9f50(piVar4,in_ECX + 0xd50,3,0,0,0,0,FUN_007fc340);
+      piVar4 = (int *)sr::OrderFormsrEvent::ctor_dtor(piVar4,in_ECX + 0xd50,3,0,0,0,0,FUN_007fc340);
       goto LAB_009616cf;
     }
   }
   else {
-    iVar3 = FUN_0071e280(0x100);
+    iVar3 = std::bad_alloc::ctor_dtor(0x100);
     uStack_4 = 0;
     if (iVar3 != 0) {
-      piVar4 = (int *)FUN_007f9f50(piVar4,in_ECX + 0xd54,3,0,0,0,0,FUN_007fc340);
+      piVar4 = (int *)sr::OrderFormsrEvent::ctor_dtor(piVar4,in_ECX + 0xd54,3,0,0,0,0,FUN_007fc340);
       goto LAB_009616cf;
     }
   }
@@ -24124,9 +24141,9 @@ LAB_009616cf:
 
 
 
-// 00961720  FUN_00961720
+// 00961720  sr::Biped::vf6D
 
-void FUN_00961720(int param_1)
+void sr::Biped::vf6D(int param_1)
 
 {
   uint uVar1;
@@ -24141,7 +24158,7 @@ void FUN_00961720(int param_1)
   if (((*(int *)(param_1 + 0x20) != 1) && (*(int *)(param_1 + 0x20) != 2)) ||
      ((*(int *)(param_1 + 0x2c) != *(int *)(iVar2 + 0x8d0) &&
       (*(int *)(param_1 + 0x2c) != *(int *)(iVar2 + 0x8d4))))) {
-    FUN_008ddc30(param_1);
+    VTV::vf6D(param_1);
   }
   return;
 }
@@ -24250,7 +24267,7 @@ void FUN_009617a0(float *param_1)
     local_48 = (local_6c - local_68) * 2.0;
     local_2c = param_1[4];
     ExceptionList = &local_1c;
-    local_5c = (float)FUN_0071e280(0x100,uVar6);
+    local_5c = (float)std::bad_alloc::ctor_dtor(0x100,uVar6);
     local_14 = 0;
     if (local_5c == 0.0) {
       piVar10 = (int *)0x0;
@@ -24263,7 +24280,8 @@ void FUN_009617a0(float *param_1)
       uVar13 = 0;
       uVar12 = 3;
       uVar9 = FUN_00611c90(&local_60);
-      piVar10 = (int *)FUN_007f9f50(&local_58,uVar9,uVar12,uVar13,pfVar15,uVar14,uVar16,pcVar20);
+      piVar10 = (int *)sr::OrderFormsrEvent::ctor_dtor
+                                 (&local_58,uVar9,uVar12,uVar13,pfVar15,uVar14,uVar16,pcVar20);
     }
   }
   else {
@@ -24340,7 +24358,7 @@ void FUN_009617a0(float *param_1)
       ExceptionList = local_1c;
       return;
     }
-    local_5c = (float)FUN_0071e280(0x100,uVar6);
+    local_5c = (float)std::bad_alloc::ctor_dtor(0x100,uVar6);
     local_14 = 1;
     if (local_5c == 0.0) {
       piVar10 = (int *)0x0;
@@ -24353,7 +24371,8 @@ void FUN_009617a0(float *param_1)
       uVar13 = 0;
       uVar12 = 3;
       uVar9 = FUN_00611c90(&local_60);
-      piVar10 = (int *)FUN_007f9f50(iVar7 + 0x50,uVar9,uVar12,uVar13,uVar14,uVar16,uVar18,pcVar20);
+      piVar10 = (int *)sr::OrderFormsrEvent::ctor_dtor
+                                 (iVar7 + 0x50,uVar9,uVar12,uVar13,uVar14,uVar16,uVar18,pcVar20);
     }
   }
   local_14 = 0xffffffff;
@@ -24366,9 +24385,9 @@ void FUN_009617a0(float *param_1)
 
 
 
-// 00961cc0  FUN_00961cc0
+// 00961cc0  std::bad_alloc::ctor_dtor
 
-void FUN_00961cc0(int param_1)
+void std::bad_alloc::ctor_dtor(int param_1)
 
 {
   float fVar1;
@@ -24528,7 +24547,7 @@ void FUN_00961cc0(int param_1)
                             -(uint)((int)((ulonglong)uVar8 * 4 >> 0x20) != 0),DAT_011e86e0);
       if (iVar18 == 0) {
         std::exception::exception((exception *)local_3c,&PTR_s_bad_allocation_01106a9c,1);
-        local_3c[0] = std::bad_alloc::vftable;
+        local_3c[0] = vftable;
                     /* WARNING: Subroutine does not return */
         _CxxThrowException(local_3c,(ThrowInfo *)&DAT_01050758);
       }
@@ -24605,12 +24624,13 @@ void FUN_00961cc0(int param_1)
           iVar14 = FUN_004665d0(0x30,DAT_011e86d8);
           if (iVar14 == 0) {
             std::exception::exception((exception *)local_48,&PTR_s_bad_allocation_01106a9c,1);
-            local_48[0] = std::bad_alloc::vftable;
+            local_48[0] = vftable;
                     /* WARNING: Subroutine does not return */
             _CxxThrowException(local_48,(ThrowInfo *)&DAT_01050758);
           }
           local_14 = 0;
-          piVar15 = (int *)FUN_007b0b40(iVar18,iVar17,1,*(undefined4 *)(in_ECX + 0x618),in_ECX);
+          piVar15 = (int *)sr::OrderFormMeleeDamage::ctor_dtor
+                                     (iVar18,iVar17,1,*(undefined4 *)(in_ECX + 0x618),in_ECX);
           local_14 = 0xffffffff;
           (**(code **)(*piVar15 + 8))();
         }
@@ -24625,11 +24645,11 @@ void FUN_00961cc0(int param_1)
 
 
 
-// 00962950  FUN_00962950
+// 00962950  std::bad_alloc::ctor_dtor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00962950(int param_1)
+void std::bad_alloc::ctor_dtor(int param_1)
 
 {
   float fVar1;
@@ -24868,12 +24888,13 @@ void FUN_00962950(int param_1)
           iVar10 = FUN_004665d0(0x30,DAT_011e86d8);
           if (iVar10 == 0) {
             std::exception::exception((exception *)&local_f0,&PTR_s_bad_allocation_01106a9c,1);
-            local_f0 = std::bad_alloc::vftable;
+            local_f0 = vftable;
                     /* WARNING: Subroutine does not return */
             _CxxThrowException(&local_f0,(ThrowInfo *)&DAT_01050758);
           }
           local_14 = 0;
-          piVar11 = (int *)FUN_007b0b40(piVar4,iVar14,0,*(undefined4 *)(local_c8 + 0x61c),local_c8);
+          piVar11 = (int *)sr::OrderFormMeleeDamage::ctor_dtor
+                                     (piVar4,iVar14,0,*(undefined4 *)(local_c8 + 0x61c),local_c8);
           local_14 = 0xffffffff;
           (**(code **)(*piVar11 + 8))();
         }
@@ -24897,11 +24918,11 @@ void FUN_00962950(int param_1)
 
 
 
-// 009634c0  FUN_009634c0
+// 009634c0  std::bad_alloc::ctor_dtor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_009634c0(int param_1)
+void std::bad_alloc::ctor_dtor(int param_1)
 
 {
   float fVar1;
@@ -25140,12 +25161,13 @@ void FUN_009634c0(int param_1)
           iVar10 = FUN_004665d0(0x30,DAT_011e86d8);
           if (iVar10 == 0) {
             std::exception::exception((exception *)&local_f0,&PTR_s_bad_allocation_01106a9c,1);
-            local_f0 = std::bad_alloc::vftable;
+            local_f0 = vftable;
                     /* WARNING: Subroutine does not return */
             _CxxThrowException(&local_f0,(ThrowInfo *)&DAT_01050758);
           }
           local_14 = 0;
-          piVar11 = (int *)FUN_007b0b40(iVar3,iVar13,1,*(undefined4 *)(local_c8 + 0x618),local_c8);
+          piVar11 = (int *)sr::OrderFormMeleeDamage::ctor_dtor
+                                     (iVar3,iVar13,1,*(undefined4 *)(local_c8 + 0x618),local_c8);
           local_14 = 0xffffffff;
           (**(code **)(*piVar11 + 8))();
         }
@@ -25169,11 +25191,11 @@ void FUN_009634c0(int param_1)
 
 
 
-// 00964030  FUN_00964030
+// 00964030  std::bad_alloc::ctor_dtor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00964030(int param_1)
+void std::bad_alloc::ctor_dtor(int param_1)
 
 {
   float fVar1;
@@ -25412,12 +25434,13 @@ void FUN_00964030(int param_1)
           iVar10 = FUN_004665d0(0x30,DAT_011e86d8);
           if (iVar10 == 0) {
             std::exception::exception((exception *)&local_f0,&PTR_s_bad_allocation_01106a9c,1);
-            local_f0 = std::bad_alloc::vftable;
+            local_f0 = vftable;
                     /* WARNING: Subroutine does not return */
             _CxxThrowException(&local_f0,(ThrowInfo *)&DAT_01050758);
           }
           local_14 = 0;
-          piVar11 = (int *)FUN_007b0b40(iVar3,iVar13,0,*(undefined4 *)(local_c8 + 0x61c),local_c8);
+          piVar11 = (int *)sr::OrderFormMeleeDamage::ctor_dtor
+                                     (iVar3,iVar13,0,*(undefined4 *)(local_c8 + 0x61c),local_c8);
           local_14 = 0xffffffff;
           (**(code **)(*piVar11 + 8))();
         }
@@ -25458,9 +25481,9 @@ int FUN_00964ba0(void)
 
 
 
-// 00964bd0  FUN_00964bd0
+// 00964bd0  sr::Biped::vf8E
 
-void FUN_00964bd0(undefined4 param_1,char param_2)
+void sr::Biped::vf8E(undefined4 param_1,char param_2)
 
 {
   uint *puVar1;
@@ -25489,13 +25512,13 @@ void FUN_00964bd0(undefined4 param_1,char param_2)
 
 
 
-// 00964cb0  FUN_00964cb0
+// 00964cb0  sr::Biped::vf8F
 
 /* WARNING: Removing unreachable block (ram,0x00964f22) */
 /* WARNING: Removing unreachable block (ram,0x00964f34) */
 /* WARNING: Removing unreachable block (ram,0x00964f28) */
 
-void FUN_00964cb0(undefined4 param_1)
+void sr::Biped::vf8F(undefined4 param_1)
 
 {
   uint *puVar1;
@@ -25578,11 +25601,11 @@ void FUN_00964cb0(undefined4 param_1)
 
 
 
-// 00964f70  FUN_00964f70
+// 00964f70  sr::Biped::vf8D
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00964f70(void)
+void sr::Biped::vf8D(void)
 
 {
   uint *puVar1;
@@ -25733,9 +25756,9 @@ void FUN_00964f70(void)
 
 
 
-// 00965450  FUN_00965450
+// 00965450  sr::Biped::vf8C
 
-void FUN_00965450(void)
+void sr::Biped::vf8C(void)
 
 {
   int *piVar1;
@@ -25747,10 +25770,10 @@ void FUN_00965450(void)
   undefined4 uVar6;
   
   if (in_ECX[0x8f] != 0) {
-    FUN_004bb530();
+    std::bad_alloc::ctor_dtor();
   }
   if (in_ECX[0x1fe] != 0) {
-    FUN_004bb530();
+    std::bad_alloc::ctor_dtor();
   }
   piVar1 = (int *)(&DAT_011e8cf0)[(in_ECX[0x3e4] & 0xffffU) * 2];
   fVar5 = (float)*(double *)(DAT_0126deec + 0x40);
@@ -26624,7 +26647,7 @@ void FUN_00967180(int param_1,float param_2)
     }
     iVar6 = *(int *)(*(int *)(iVar6 + 0x238) + *(int *)(in_ECX + 0x3a8) * 4);
     if (*(int *)(iVar6 + 0x204) < 8) {
-      iVar8 = thunk_FUN_00402a00(0x20,&DAT_011e86e0);
+      iVar8 = std::bad_alloc::ctor_dtor(0x20,&DAT_011e86e0);
       if (*(int *)(iVar6 + 0x200) != 0) {
         iVar7 = *(int *)(iVar6 + 0x204);
         if (iVar7 < 9) {
@@ -26660,9 +26683,9 @@ LAB_009673e2:
 
 
 
-// 00967490  FUN_00967490
+// 00967490  sr::Biped::vf4D
 
-void FUN_00967490(char param_1)
+void sr::Biped::vf4D(char param_1)
 
 {
   int iVar1;
@@ -26696,9 +26719,9 @@ void FUN_00967490(char param_1)
 
 
 
-// 00967530  FUN_00967530
+// 00967530  sr::Biped::vf64
 
-void FUN_00967530(void)
+void sr::Biped::vf64(void)
 
 {
   uint *puVar1;

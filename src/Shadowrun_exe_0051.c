@@ -1,8 +1,8 @@
 // Ghidra decompile of Shadowrun.exe - chunk 51
 
-// 00a55a90  FUN_00a55a90
+// 00a55a90  hkTriSampledHeightFieldCollection::vf02
 
-undefined4 FUN_00a55a90(void)
+undefined4 hkTriSampledHeightFieldCollection::vf02(void)
 
 {
   return 0;
@@ -10,9 +10,9 @@ undefined4 FUN_00a55a90(void)
 
 
 
-// 00a55aa0  FUN_00a55aa0
+// 00a55aa0  hkTriSampledHeightFieldCollection::vf03
 
-uint FUN_00a55aa0(uint param_1)
+uint hkTriSampledHeightFieldCollection::vf03(uint param_1)
 
 {
   int iVar1;
@@ -35,9 +35,9 @@ uint FUN_00a55aa0(uint param_1)
 
 
 
-// 00a55b30  FUN_00a55b30
+// 00a55b30  hkBaseObject::ctor_dtor
 
-void FUN_00a55b30(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -52,15 +52,15 @@ void FUN_00a55b30(void)
     (**(code **)*puVar1)(1);
   }
   in_ECX[4] = hkShapeContainer::vftable;
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a55b70  FUN_00a55b70
+// 00a55b70  hkTriSampledHeightFieldCollection::vf06
 
-void FUN_00a55b70(undefined4 param_1,float param_2,undefined4 param_3)
+void hkTriSampledHeightFieldCollection::vf06(undefined4 param_1,float param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -72,9 +72,9 @@ void FUN_00a55b70(undefined4 param_1,float param_2,undefined4 param_3)
 
 
 
-// 00a55be0  FUN_00a55be0
+// 00a55be0  hkTriSampledHeightFieldCollection::vf05
 
-void FUN_00a55be0(uint param_1,undefined4 *param_2)
+void hkTriSampledHeightFieldCollection::vf05(uint param_1,undefined4 *param_2)
 
 {
   undefined4 uVar1;
@@ -204,31 +204,31 @@ void FUN_00a55be0(uint param_1,undefined4 *param_2)
 
 
 
-// 00a55ff0  FUN_00a55ff0
+// 00a55ff0  hkTriSampledHeightFieldCollection::vf00
 
-void FUN_00a55ff0(void)
+void hkTriSampledHeightFieldCollection::vf00(void)
 
 {
-  FUN_00a560c0();
+  vf00();
   return;
 }
 
 
 
-// 00a56030  FUN_00a56030
+// 00a56030  hkShapeCollection::vf00
 
-void FUN_00a56030(void)
+void hkShapeCollection::vf00(void)
 
 {
-  FUN_00a56040();
+  vf00();
   return;
 }
 
 
 
-// 00a56040  FUN_00a56040
+// 00a56040  hkShapeCollection::vf00
 
-void FUN_00a56040(byte param_1)
+void hkShapeCollection::vf00(byte param_1)
 
 {
   undefined4 *puVar1;
@@ -251,17 +251,17 @@ void FUN_00a56040(byte param_1)
 
 
 
-// 00a560c0  FUN_00a560c0
+// 00a560c0  hkTriSampledHeightFieldCollection::vf00
 
-void FUN_00a560c0(byte param_1)
+void hkTriSampledHeightFieldCollection::vf00(byte param_1)
 
 {
   undefined4 *puVar1;
   undefined4 *in_ECX;
   
   puVar1 = (undefined4 *)in_ECX[6];
-  *in_ECX = hkTriSampledHeightFieldCollection::vftable;
-  in_ECX[4] = hkTriSampledHeightFieldCollection::vftable;
+  *in_ECX = vftable;
+  in_ECX[4] = vftable;
   if ((*(short *)(puVar1 + 1) != 0) &&
      (*(short *)((int)puVar1 + 6) = *(short *)((int)puVar1 + 6) + -1,
      *(short *)((int)puVar1 + 6) == 0)) {
@@ -278,9 +278,9 @@ void FUN_00a560c0(byte param_1)
 
 
 
-// 00a561b0  FUN_00a561b0
+// 00a561b0  hkTriSampledHeightFieldBvTreeShape::vf03
 
-void FUN_00a561b0(void)
+void hkTriSampledHeightFieldBvTreeShape::vf03(void)
 
 {
   int in_ECX;
@@ -293,9 +293,10 @@ void FUN_00a561b0(void)
 
 
 
-// 00a561c0  FUN_00a561c0
+// 00a561c0  hkTriSampledHeightFieldBvTreeShape::vf06
 
-void FUN_00a561c0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void hkTriSampledHeightFieldBvTreeShape::vf06
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -306,9 +307,10 @@ void FUN_00a561c0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00a561e0  FUN_00a561e0
+// 00a561e0  hkTriSampledHeightFieldBvTreeShape::vf07
 
-undefined4 FUN_00a561e0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+undefined4
+hkTriSampledHeightFieldBvTreeShape::vf07(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -319,9 +321,9 @@ undefined4 FUN_00a561e0(undefined4 param_1,undefined4 param_2,undefined4 param_3
 
 
 
-// 00a56210  FUN_00a56210
+// 00a56210  hkTriSampledHeightFieldBvTreeShape::vf08
 
-void FUN_00a56210(float *param_1,undefined4 param_2)
+void hkTriSampledHeightFieldBvTreeShape::vf08(float *param_1,undefined4 param_2)
 
 {
   int *in_ECX;
@@ -350,9 +352,10 @@ void FUN_00a56210(float *param_1,undefined4 param_2)
 
 
 
-// 00a562a0  FUN_00a562a0
+// 00a562a0  hkTriSampledHeightFieldBvTreeShape::vf09
 
-void FUN_00a562a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkTriSampledHeightFieldBvTreeShape::vf09
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   int *in_ECX;
@@ -365,9 +368,9 @@ void FUN_00a562a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00a56380  FUN_00a56380
+// 00a56380  hkTriSampledHeightFieldBvTreeShape::vf0A
 
-void FUN_00a56380(float *param_1,int *param_2)
+void hkTriSampledHeightFieldBvTreeShape::vf0A(float *param_1,int *param_2)
 
 {
   float fVar1;
@@ -519,9 +522,9 @@ void FUN_00a56380(float *param_1,int *param_2)
 
 
 
-// 00a568e0  FUN_00a568e0
+// 00a568e0  hkSingleShapeContainer::vf01
 
-undefined4 FUN_00a568e0(void)
+undefined4 hkSingleShapeContainer::vf01(void)
 
 {
   return 1;
@@ -529,9 +532,9 @@ undefined4 FUN_00a568e0(void)
 
 
 
-// 00a568f0  FUN_00a568f0
+// 00a568f0  hkSingleShapeContainer::vf02
 
-undefined4 FUN_00a568f0(void)
+undefined4 hkSingleShapeContainer::vf02(void)
 
 {
   return 0;
@@ -539,9 +542,9 @@ undefined4 FUN_00a568f0(void)
 
 
 
-// 00a56900  FUN_00a56900
+// 00a56900  hkSingleShapeContainer::vf03
 
-undefined4 FUN_00a56900(void)
+undefined4 hkSingleShapeContainer::vf03(void)
 
 {
   return 0xffffffff;
@@ -549,9 +552,9 @@ undefined4 FUN_00a56900(void)
 
 
 
-// 00a56910  FUN_00a56910
+// 00a56910  hkSingleShapeContainer::vf05
 
-undefined4 FUN_00a56910(void)
+undefined4 hkSingleShapeContainer::vf05(void)
 
 {
   int in_ECX;
@@ -561,9 +564,9 @@ undefined4 FUN_00a56910(void)
 
 
 
-// 00a56920  FUN_00a56920
+// 00a56920  hkShapeContainer::ctor_dtor
 
-void FUN_00a56920(void)
+void hkShapeContainer::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -576,22 +579,22 @@ void FUN_00a56920(void)
      *(short *)((int)puVar1 + 6) == 0)) {
     (**(code **)*puVar1)(1);
   }
-  *in_ECX = hkShapeContainer::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a56970  FUN_00a56970
+// 00a56970  hkSingleShapeContainer::vf00
 
-void FUN_00a56970(void)
+void hkSingleShapeContainer::vf00(void)
 
 {
   undefined4 *puVar1;
   undefined4 *in_ECX;
   
   puVar1 = (undefined4 *)in_ECX[1];
-  *in_ECX = hkSingleShapeContainer::vftable;
+  *in_ECX = vftable;
   if ((*(short *)(puVar1 + 1) != 0) &&
      (*(short *)((int)puVar1 + 6) = *(short *)((int)puVar1 + 6) + -1,
      *(short *)((int)puVar1 + 6) == 0)) {
@@ -697,9 +700,9 @@ void FUN_00a56d80(undefined4 *param_1)
 
 
 
-// 00a56e10  FUN_00a56e10
+// 00a56e10  hkBvTreeShape::vf00
 
-void FUN_00a56e10(byte param_1)
+void hkBvTreeShape::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -714,9 +717,9 @@ void FUN_00a56e10(byte param_1)
 
 
 
-// 00a56ea0  FUN_00a56ea0
+// 00a56ea0  hkTriSampledHeightFieldBvTreeShape::vf04
 
-void FUN_00a56ea0(void)
+void hkTriSampledHeightFieldBvTreeShape::vf04(void)
 
 {
   int in_ECX;
@@ -729,9 +732,9 @@ void FUN_00a56ea0(void)
 
 
 
-// 00a56eb0  FUN_00a56eb0
+// 00a56eb0  hkBaseObject::ctor_dtor
 
-void FUN_00a56eb0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -745,15 +748,15 @@ void FUN_00a56eb0(void)
     (**(code **)*puVar1)(1);
   }
   in_ECX[4] = hkShapeContainer::vftable;
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a56ef0  FUN_00a56ef0
+// 00a56ef0  hkTriSampledHeightFieldBvTreeShape::vf00
 
-void FUN_00a56ef0(byte param_1)
+void hkTriSampledHeightFieldBvTreeShape::vf00(byte param_1)
 
 {
   undefined4 *puVar1;
@@ -777,9 +780,9 @@ void FUN_00a56ef0(byte param_1)
 
 
 
-// 00a56f80  FUN_00a56f80
+// 00a56f80  hkTransformShape::vf01
 
-void FUN_00a56f80(int *param_1)
+void hkTransformShape::vf01(int *param_1)
 
 {
   int in_ECX;
@@ -792,9 +795,9 @@ void FUN_00a56f80(int *param_1)
 
 
 
-// 00a56fc0  FUN_00a56fc0
+// 00a56fc0  hkTransformShape::vf04
 
-int FUN_00a56fc0(void)
+int hkTransformShape::vf04(void)
 
 {
   int in_ECX;
@@ -804,9 +807,9 @@ int FUN_00a56fc0(void)
 
 
 
-// 00a570a0  FUN_00a570a0
+// 00a570a0  hkTransformShape::vf06
 
-void FUN_00a570a0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void hkTransformShape::vf06(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -819,9 +822,9 @@ void FUN_00a570a0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00a570e0  FUN_00a570e0
+// 00a570e0  hkTransformShape::vf02
 
-float10 FUN_00a570e0(float *param_1)
+float10 hkTransformShape::vf02(float *param_1)
 
 {
   float fVar1;
@@ -863,9 +866,9 @@ float10 FUN_00a570e0(float *param_1)
 
 
 
-// 00a57230  FUN_00a57230
+// 00a57230  hkTransformShape::vf07
 
-char * FUN_00a57230(char *param_1,float *param_2,float *param_3)
+char * hkTransformShape::vf07(char *param_1,float *param_2,float *param_3)
 
 {
   float fVar1;
@@ -949,9 +952,9 @@ char * FUN_00a57230(char *param_1,float *param_2,float *param_3)
 
 
 
-// 00a57410  FUN_00a57410
+// 00a57410  hkTransformShape::vf03
 
-void FUN_00a57410(float *param_1,int param_2,undefined4 param_3)
+void hkTransformShape::vf03(float *param_1,int param_2,undefined4 param_3)
 
 {
   float *pfVar1;
@@ -1030,9 +1033,9 @@ void FUN_00a57410(float *param_1,int param_2,undefined4 param_3)
 
 
 
-// 00a57640  FUN_00a57640
+// 00a57640  hkBaseObject::ctor_dtor
 
-void FUN_00a57640(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -1046,15 +1049,15 @@ void FUN_00a57640(void)
     (**(code **)*puVar1)(1);
   }
   in_ECX[4] = hkShapeContainer::vftable;
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a576a0  FUN_00a576a0
+// 00a576a0  hkTransformShape::vf00
 
-void FUN_00a576a0(byte param_1)
+void hkTransformShape::vf00(byte param_1)
 
 {
   undefined4 *puVar1;
@@ -1078,9 +1081,9 @@ void FUN_00a576a0(byte param_1)
 
 
 
-// 00a57870  FUN_00a57870
+// 00a57870  hkStorageSampledHeightFieldShape::ctor_dtor
 
-void FUN_00a57870(int *param_1)
+void hkStorageSampledHeightFieldShape::ctor_dtor(int *param_1)
 
 {
   int iVar1;
@@ -1096,7 +1099,7 @@ void FUN_00a57870(int *param_1)
   in_ECX[2] = 0;
   *(undefined2 *)((int)in_ECX + 6) = 1;
   in_ECX[3] = 0x16;
-  *in_ECX = hkStorageSampledHeightFieldShape::vftable;
+  *in_ECX = vftable;
   in_ECX[0x18] = 0;
   in_ECX[0x19] = 0;
   in_ECX[0x1a] = 0x80000000;
@@ -1151,26 +1154,9 @@ void FUN_00a57870(int *param_1)
 
 
 
-// 00a57a90  FUN_00a57a90
+// 00a57a90  hkHeightFieldShape::vf00
 
-void FUN_00a57a90(byte param_1)
-
-{
-  undefined4 *in_ECX;
-  
-  *in_ECX = hkBaseObject::vftable;
-  if ((param_1 & 1) != 0) {
-    TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x25);
-  }
-  return;
-}
-
-
-
-// 00a57b10  FUN_00a57b10
-
-void FUN_00a57b10(byte param_1)
+void hkHeightFieldShape::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -1185,9 +1171,26 @@ void FUN_00a57b10(byte param_1)
 
 
 
-// 00a57c60  FUN_00a57c60
+// 00a57b10  hkSampledHeightFieldShape::vf00
 
-void FUN_00a57c60(undefined1 *param_1)
+void hkSampledHeightFieldShape::vf00(byte param_1)
+
+{
+  undefined4 *in_ECX;
+  
+  *in_ECX = hkBaseObject::vftable;
+  if ((param_1 & 1) != 0) {
+    TlsGetValue(DAT_0195b754);
+    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x25);
+  }
+  return;
+}
+
+
+
+// 00a57c60  hkStorageSampledHeightFieldShape::vf0B
+
+void hkStorageSampledHeightFieldShape::vf0B(undefined1 *param_1)
 
 {
   int in_ECX;
@@ -1198,9 +1201,9 @@ void FUN_00a57c60(undefined1 *param_1)
 
 
 
-// 00a57c70  FUN_00a57c70
+// 00a57c70  hkStorageSampledHeightFieldShape::vf0A
 
-float10 FUN_00a57c70(int param_1,int param_2)
+float10 hkStorageSampledHeightFieldShape::vf0A(int param_1,int param_2)
 
 {
   int in_ECX;
@@ -1317,9 +1320,9 @@ void FUN_00a57c90(int param_1,undefined4 *param_2,int param_3)
 
 
 
-// 00a58030  FUN_00a58030
+// 00a58030  hkStorageSampledHeightFieldShape::vf08
 
-void FUN_00a58030(undefined4 *param_1,int param_2)
+void hkStorageSampledHeightFieldShape::vf08(undefined4 *param_1,int param_2)
 
 {
   float fVar1;
@@ -1424,9 +1427,9 @@ void FUN_00a58030(undefined4 *param_1,int param_2)
 
 
 
-// 00a583d0  FUN_00a583d0
+// 00a583d0  hkBaseObject::ctor_dtor
 
-void FUN_00a583d0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   int iVar1;
@@ -1437,15 +1440,15 @@ void FUN_00a583d0(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[0x18],iVar1 * 4,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a58410  FUN_00a58410
+// 00a58410  hkStorageSampledHeightFieldShape::vf00
 
-void FUN_00a58410(byte param_1)
+void hkStorageSampledHeightFieldShape::vf00(byte param_1)
 
 {
   int iVar1;
@@ -1466,9 +1469,9 @@ void FUN_00a58410(byte param_1)
 
 
 
-// 00a58550  FUN_00a58550
+// 00a58550  hkStorageMeshShape::ctor_dtor
 
-void FUN_00a58550(void)
+void hkStorageMeshShape::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -1476,8 +1479,8 @@ void FUN_00a58550(void)
   int iVar2;
   
   iVar2 = 0;
-  *in_ECX = hkStorageMeshShape::vftable;
-  in_ECX[4] = hkStorageMeshShape::vftable;
+  *in_ECX = vftable;
+  in_ECX[4] = vftable;
   if (0 < (int)in_ECX[0x19]) {
     do {
       puVar1 = *(undefined4 **)(in_ECX[0x18] + iVar2 * 4);
@@ -1494,15 +1497,15 @@ void FUN_00a58550(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[0x18],iVar2 * 4,0x15);
   }
-  FUN_00a59690();
+  hkBaseObject::ctor_dtor();
   return;
 }
 
 
 
-// 00a585e0  FUN_00a585e0
+// 00a585e0  MeshShape::vf08
 
-void FUN_00a585e0(undefined4 *param_1)
+void MeshShape::vf08(undefined4 *param_1)
 
 {
   undefined4 *puVar1;
@@ -1810,9 +1813,9 @@ void FUN_00a585e0(undefined4 *param_1)
 
 
 
-// 00a58b60  FUN_00a58b60
+// 00a58b60  hkStorageMeshShape::ctor_dtor
 
-void FUN_00a58b60(int param_1)
+void hkStorageMeshShape::ctor_dtor(int param_1)
 
 {
   int iVar1;
@@ -1822,9 +1825,9 @@ void FUN_00a58b60(int param_1)
   undefined4 uVar4;
   int iVar5;
   
-  FUN_00a626a0(param_1);
-  *in_ECX = hkStorageMeshShape::vftable;
-  in_ECX[4] = hkStorageMeshShape::vftable;
+  hkShapeContainer::ctor_dtor(param_1);
+  *in_ECX = vftable;
+  in_ECX[4] = vftable;
   if ((param_1 != 0) && (iVar3 = 0, 0 < (int)in_ECX[0xe])) {
     iVar5 = 0;
     do {
@@ -1855,9 +1858,9 @@ void FUN_00a58b60(int param_1)
 
 
 
-// 00a58be0  FUN_00a58be0
+// 00a58be0  hkStorageMeshShape::ctor_dtor
 
-void FUN_00a58be0(int param_1)
+void hkStorageMeshShape::ctor_dtor(int param_1)
 
 {
   undefined4 uVar1;
@@ -1867,9 +1870,9 @@ void FUN_00a58be0(int param_1)
   uint uVar4;
   int iVar5;
   
-  FUN_00a62640(*(undefined4 *)(param_1 + 0x50),*(undefined4 *)(param_1 + 0x30));
-  *in_ECX = hkStorageMeshShape::vftable;
-  in_ECX[4] = hkStorageMeshShape::vftable;
+  hkMeshShape::ctor_dtor(*(undefined4 *)(param_1 + 0x50),*(undefined4 *)(param_1 + 0x30));
+  *in_ECX = vftable;
+  in_ECX[4] = vftable;
   in_ECX[0x1a] = 0x80000000;
   iVar3 = 0;
   in_ECX[0x18] = 0;
@@ -1883,7 +1886,7 @@ void FUN_00a58be0(int param_1)
   if (0 < *(int *)(param_1 + 0x38)) {
     iVar5 = 0;
     do {
-      FUN_00a585e0(*(int *)(param_1 + 0x34) + iVar5);
+      MeshShape::vf08(*(int *)(param_1 + 0x34) + iVar5);
       iVar3 = iVar3 + 1;
       iVar5 = iVar5 + 0x34;
     } while (iVar3 < *(int *)(param_1 + 0x38));
@@ -1923,7 +1926,7 @@ undefined4 FUN_00a58d10(void)
 {
   undefined4 local_80;
   
-  FUN_00a58b60(0);
+  hkStorageMeshShape::ctor_dtor(0);
   return local_80;
 }
 
@@ -2089,9 +2092,9 @@ void FUN_00a592a0(int *param_1)
 
 
 
-// 00a59550  FUN_00a59550
+// 00a59550  hkBaseObject::ctor_dtor
 
-void FUN_00a59550(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -2129,20 +2132,20 @@ void FUN_00a59550(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[2],iVar2 * 4,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a59660  FUN_00a59660
+// 00a59660  hkStorageMeshShape::SubpartStorage::vf00
 
-void FUN_00a59660(byte param_1)
+void hkStorageMeshShape::SubpartStorage::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00a59550();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x23);
@@ -2152,9 +2155,9 @@ void FUN_00a59660(byte param_1)
 
 
 
-// 00a59690  FUN_00a59690
+// 00a59690  hkBaseObject::ctor_dtor
 
-void FUN_00a59690(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -2171,35 +2174,35 @@ void FUN_00a59690(void)
     FUN_00a49ce0(in_ECX[0xd],(uVar1 & 0x3fffffff) * 0x34,0x15);
   }
   if (in_ECX == (undefined4 *)0x0) {
-    ppuRam00000000 = hkBaseObject::vftable;
+    ppuRam00000000 = vftable;
     return;
   }
   in_ECX[4] = hkShapeContainer::vftable;
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a59710  FUN_00a59710
+// 00a59710  hkStorageMeshShape::vf00
 
-void FUN_00a59710(void)
+void hkStorageMeshShape::vf00(void)
 
 {
-  FUN_00a59720();
+  vf00();
   return;
 }
 
 
 
-// 00a59720  FUN_00a59720
+// 00a59720  hkStorageMeshShape::vf00
 
-void FUN_00a59720(byte param_1)
+void hkStorageMeshShape::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00a58550();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
@@ -2209,9 +2212,9 @@ void FUN_00a59720(byte param_1)
 
 
 
-// 00a59830  FUN_00a59830
+// 00a59830  hkStorageExtendedMeshShape::ctor_dtor
 
-void FUN_00a59830(int param_1)
+void hkStorageExtendedMeshShape::ctor_dtor(int param_1)
 
 {
   int iVar1;
@@ -2221,9 +2224,9 @@ void FUN_00a59830(int param_1)
   undefined4 uVar4;
   int iVar5;
   
-  FUN_00a64e80(param_1);
-  *in_ECX = hkStorageExtendedMeshShape::vftable;
-  in_ECX[4] = hkStorageExtendedMeshShape::vftable;
+  hkShapeContainer::ctor_dtor(param_1);
+  *in_ECX = vftable;
+  in_ECX[4] = vftable;
   if (param_1 == 0) {
     return;
   }
@@ -2276,9 +2279,9 @@ void FUN_00a59830(int param_1)
 
 
 
-// 00a59940  FUN_00a59940
+// 00a59940  hkStorageExtendedMeshShape::ctor_dtor
 
-void FUN_00a59940(void)
+void hkStorageExtendedMeshShape::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -2289,8 +2292,8 @@ void FUN_00a59940(void)
   int local_4;
   
   iVar3 = 0;
-  *in_ECX = hkStorageExtendedMeshShape::vftable;
-  in_ECX[4] = hkStorageExtendedMeshShape::vftable;
+  *in_ECX = vftable;
+  in_ECX[4] = vftable;
   if (0 < (int)in_ECX[0x19]) {
     do {
       puVar1 = *(undefined4 **)(in_ECX[0x18] + iVar3 * 4);
@@ -2346,15 +2349,15 @@ void FUN_00a59940(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[0x18],iVar3 * 4,0x15);
   }
-  FUN_00a64d50();
+  hkBaseObject::ctor_dtor();
   return;
 }
 
 
 
-// 00a59a90  FUN_00a59a90
+// 00a59a90  hkStorageExtendedMeshShape::vf08
 
-void FUN_00a59a90(int param_1)
+void hkStorageExtendedMeshShape::vf08(int param_1)
 
 {
   undefined4 *puVar1;
@@ -2401,7 +2404,7 @@ void FUN_00a59a90(int param_1)
   puVar2 = (undefined4 *)FUN_00a49c70(0x50,0x23);
   *(undefined2 *)(puVar2 + 1) = 0x50;
   *(undefined2 *)((int)puVar2 + 6) = 1;
-  *puVar2 = hkStorageExtendedMeshShape::MeshSubpartStorage::vftable;
+  *puVar2 = MeshSubpartStorage::vftable;
   puVar2[2] = 0;
   puVar2[3] = 0;
   puVar2[4] = 0x80000000;
@@ -2679,9 +2682,9 @@ void FUN_00a59a90(int param_1)
 
 
 
-// 00a59ff0  FUN_00a59ff0
+// 00a59ff0  hkStorageExtendedMeshShape::vf09
 
-void FUN_00a59ff0(int param_1)
+void hkStorageExtendedMeshShape::vf09(int param_1)
 
 {
   int iVar1;
@@ -2707,7 +2710,7 @@ void FUN_00a59ff0(int param_1)
   puVar2 = (undefined4 *)FUN_00a49c70(0x38,0x23);
   *(undefined2 *)(puVar2 + 1) = 0x38;
   *(undefined2 *)((int)puVar2 + 6) = 1;
-  *puVar2 = hkStorageExtendedMeshShape::ShapeSubpartStorage::vftable;
+  *puVar2 = ShapeSubpartStorage::vftable;
   puVar2[2] = 0;
   puVar2[3] = 0;
   puVar2[4] = 0x80000000;
@@ -2887,15 +2890,15 @@ undefined4 FUN_00a5a3b0(void)
 {
   undefined4 local_90;
   
-  FUN_00a59830(0);
+  hkStorageExtendedMeshShape::ctor_dtor(0);
   return local_90;
 }
 
 
 
-// 00a5a430  FUN_00a5a430
+// 00a5a430  hkStorageExtendedMeshShape::ctor_dtor
 
-void FUN_00a5a430(int param_1)
+void hkStorageExtendedMeshShape::ctor_dtor(int param_1)
 
 {
   undefined4 uVar1;
@@ -2905,9 +2908,9 @@ void FUN_00a5a430(int param_1)
   uint uVar4;
   int iVar5;
   
-  FUN_00a64a20(*(undefined4 *)(param_1 + 0x5c),*(undefined4 *)(param_1 + 0x30));
-  *in_ECX = hkStorageExtendedMeshShape::vftable;
-  in_ECX[4] = hkStorageExtendedMeshShape::vftable;
+  hkExtendedMeshShape::ctor_dtor(*(undefined4 *)(param_1 + 0x5c),*(undefined4 *)(param_1 + 0x30));
+  *in_ECX = vftable;
+  in_ECX[4] = vftable;
   iVar3 = 0;
   in_ECX[0x18] = 0;
   in_ECX[0x19] = 0;
@@ -2924,7 +2927,7 @@ void FUN_00a5a430(int param_1)
   if (0 < *(int *)(param_1 + 0x38)) {
     iVar5 = 0;
     do {
-      FUN_00a59a90(*(int *)(param_1 + 0x34) + iVar5);
+      vf08(*(int *)(param_1 + 0x34) + iVar5);
       iVar3 = iVar3 + 1;
       iVar5 = iVar5 + 0x38;
     } while (iVar3 < *(int *)(param_1 + 0x38));
@@ -2933,7 +2936,7 @@ void FUN_00a5a430(int param_1)
   if (0 < *(int *)(param_1 + 0x44)) {
     iVar5 = 0;
     do {
-      FUN_00a59ff0(*(int *)(param_1 + 0x40) + iVar5);
+      vf09(*(int *)(param_1 + 0x40) + iVar5);
       iVar3 = iVar3 + 1;
       iVar5 = iVar5 + 0x70;
     } while (iVar3 < *(int *)(param_1 + 0x44));
@@ -3076,9 +3079,9 @@ void FUN_00a5aae0(undefined4 *param_1)
 
 
 
-// 00a5ac70  FUN_00a5ac70
+// 00a5ac70  hkBaseObject::ctor_dtor
 
-void FUN_00a5ac70(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -3116,15 +3119,15 @@ void FUN_00a5ac70(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[2],iVar2 * 4,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a5ade0  FUN_00a5ade0
+// 00a5ade0  hkBaseObject::ctor_dtor
 
-void FUN_00a5ade0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -3152,20 +3155,20 @@ void FUN_00a5ade0(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[2],iVar2 * 4,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a5aea0  FUN_00a5aea0
+// 00a5aea0  hkStorageExtendedMeshShape::MeshSubpartStorage::vf00
 
-void FUN_00a5aea0(byte param_1)
+void hkStorageExtendedMeshShape::MeshSubpartStorage::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00a5ac70();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x23);
@@ -3175,14 +3178,14 @@ void FUN_00a5aea0(byte param_1)
 
 
 
-// 00a5aed0  FUN_00a5aed0
+// 00a5aed0  hkStorageExtendedMeshShape::ShapeSubpartStorage::vf00
 
-void FUN_00a5aed0(byte param_1)
+void hkStorageExtendedMeshShape::ShapeSubpartStorage::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00a5ade0();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x23);
@@ -3192,25 +3195,25 @@ void FUN_00a5aed0(byte param_1)
 
 
 
-// 00a5af00  FUN_00a5af00
+// 00a5af00  hkStorageExtendedMeshShape::vf00
 
-void FUN_00a5af00(void)
+void hkStorageExtendedMeshShape::vf00(void)
 
 {
-  FUN_00a5af30();
+  vf00();
   return;
 }
 
 
 
-// 00a5af30  FUN_00a5af30
+// 00a5af30  hkStorageExtendedMeshShape::vf00
 
-void FUN_00a5af30(byte param_1)
+void hkStorageExtendedMeshShape::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00a59940();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
@@ -3220,9 +3223,9 @@ void FUN_00a5af30(byte param_1)
 
 
 
-// 00a5af80  FUN_00a5af80
+// 00a5af80  hkShapeContainer::vf04
 
-undefined4 FUN_00a5af80(void)
+undefined4 hkShapeContainer::vf04(void)
 
 {
   return 0;
@@ -3230,9 +3233,9 @@ undefined4 FUN_00a5af80(void)
 
 
 
-// 00a5af90  FUN_00a5af90
+// 00a5af90  MeshShape::vf01
 
-int FUN_00a5af90(void)
+int MeshShape::vf01(void)
 
 {
   int iVar1;
@@ -3249,9 +3252,9 @@ int FUN_00a5af90(void)
 
 
 
-// 00a5aff0  FUN_00a5aff0
+// 00a5aff0  hkSimpleMeshShape::vf02
 
-undefined4 FUN_00a5aff0(void)
+undefined4 hkSimpleMeshShape::vf02(void)
 
 {
   return 0;
@@ -3259,9 +3262,9 @@ undefined4 FUN_00a5aff0(void)
 
 
 
-// 00a5b050  FUN_00a5b050
+// 00a5b050  hkSimpleMeshShape::vf06
 
-void FUN_00a5b050(undefined4 param_1,float param_2,float *param_3)
+void hkSimpleMeshShape::vf06(undefined4 param_1,float param_2,float *param_3)
 
 {
   float fVar1;
@@ -3357,11 +3360,11 @@ void FUN_00a5b050(undefined4 param_1,float param_2,float *param_3)
 
 
 
-// 00a5b220  FUN_00a5b220
+// 00a5b220  hkSimpleMeshShape::vf03
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int FUN_00a5b220(int param_1)
+int hkSimpleMeshShape::vf03(int param_1)
 
 {
   int *piVar1;
@@ -3392,9 +3395,9 @@ int FUN_00a5b220(int param_1)
 
 
 
-// 00a5b2a0  FUN_00a5b2a0
+// 00a5b2a0  hkSimpleMeshShape::vf05
 
-void FUN_00a5b2a0(int param_1,undefined4 *param_2)
+void hkSimpleMeshShape::vf05(int param_1,undefined4 *param_2)
 
 {
   undefined1 uVar1;
@@ -3445,9 +3448,9 @@ void FUN_00a5b2a0(int param_1,undefined4 *param_2)
 
 
 
-// 00a5b380  FUN_00a5b380
+// 00a5b380  hkSimpleMeshShape::vf01
 
-void FUN_00a5b380(int *param_1)
+void hkSimpleMeshShape::vf01(int *param_1)
 
 {
   int in_ECX;
@@ -3510,20 +3513,20 @@ void FUN_00a5b670(void)
 
 
 
-// 00a5b6d0  FUN_00a5b6d0
+// 00a5b6d0  hkSimpleMeshShape::vf00
 
-void FUN_00a5b6d0(void)
+void hkSimpleMeshShape::vf00(void)
 
 {
-  FUN_00a5b790();
+  vf00();
   return;
 }
 
 
 
-// 00a5b6e0  FUN_00a5b6e0
+// 00a5b6e0  hkBaseObject::ctor_dtor
 
-void FUN_00a5b6e0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -3546,24 +3549,24 @@ void FUN_00a5b6e0(void)
     FUN_00a49ce0(in_ECX[6],iVar2 << 4,0x15);
   }
   if (in_ECX == (undefined4 *)0x0) {
-    ppuRam00000000 = hkBaseObject::vftable;
+    ppuRam00000000 = vftable;
     return;
   }
   in_ECX[4] = hkShapeContainer::vftable;
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a5b790  FUN_00a5b790
+// 00a5b790  hkSimpleMeshShape::vf00
 
-void FUN_00a5b790(byte param_1)
+void hkSimpleMeshShape::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00a5b6e0();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
@@ -3573,14 +3576,14 @@ void FUN_00a5b790(byte param_1)
 
 
 
-// 00a5b7d0  FUN_00a5b7d0
+// 00a5b7d0  hkMoppModifier::vf00
 
-void FUN_00a5b7d0(byte param_1)
+void hkMoppModifier::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = hkMoppModifier::vftable;
+  *in_ECX = vftable;
   if ((param_1 & 1) != 0) {
     thunk_FUN_00401f40();
   }
@@ -3617,9 +3620,9 @@ void FUN_00a5b860(int param_1)
 
 
 
-// 00a5b8e0  FUN_00a5b8e0
+// 00a5b8e0  hkRemoveTerminalsMoppModifier::vf01
 
-void FUN_00a5b8e0(undefined4 param_1,int param_2)
+void hkRemoveTerminalsMoppModifier::vf01(undefined4 param_1,int param_2)
 
 {
   int iVar1;
@@ -3645,9 +3648,9 @@ LAB_00a5b904:
 
 
 
-// 00a5b920  FUN_00a5b920
+// 00a5b920  hkRemoveTerminalsMoppModifier::vf02
 
-void FUN_00a5b920(int param_1)
+void hkRemoveTerminalsMoppModifier::vf02(int param_1)
 
 {
   uint *puVar1;
@@ -3665,9 +3668,9 @@ void FUN_00a5b920(int param_1)
 
 
 
-// 00a5b980  FUN_00a5b980
+// 00a5b980  hkRemoveTerminalsMoppModifier::ctor_dtor
 
-void FUN_00a5b980(undefined4 param_1,int *param_2,int *param_3)
+void hkRemoveTerminalsMoppModifier::ctor_dtor(undefined4 param_1,int *param_2,int *param_3)
 
 {
   int *piVar1;
@@ -3694,7 +3697,7 @@ void FUN_00a5b980(undefined4 param_1,int *param_2,int *param_3)
   undefined1 auStack_224 [20];
   undefined1 local_210 [524];
   
-  *in_ECX = hkRemoveTerminalsMoppModifier::vftable;
+  *in_ECX = vftable;
   in_ECX[1] = 0;
   in_ECX[2] = 0;
   in_ECX[3] = 0x80000000;
@@ -3745,9 +3748,9 @@ void FUN_00a5b980(undefined4 param_1,int *param_2,int *param_3)
 
 
 
-// 00a5bb30  FUN_00a5bb30
+// 00a5bb30  hkMoppModifier::ctor_dtor
 
-void FUN_00a5bb30(void)
+void hkMoppModifier::ctor_dtor(void)
 
 {
   int iVar1;
@@ -3759,7 +3762,7 @@ void FUN_00a5bb30(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[1],iVar1 * 4,0x15);
   }
-  *in_ECX = hkMoppModifier::vftable;
+  *in_ECX = vftable;
   return;
 }
 
@@ -3783,16 +3786,16 @@ int FUN_00a5bbd0(void)
 
 
 
-// 00a5bc50  FUN_00a5bc50
+// 00a5bc50  hkRemoveTerminalsMoppModifier::vf00
 
-void FUN_00a5bc50(byte param_1)
+void hkRemoveTerminalsMoppModifier::vf00(byte param_1)
 
 {
   int iVar1;
   LPVOID pvVar2;
   undefined4 *in_ECX;
   
-  *in_ECX = hkRemoveTerminalsMoppModifier::vftable;
+  *in_ECX = vftable;
   iVar1 = in_ECX[3];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
@@ -3813,9 +3816,9 @@ void FUN_00a5bc50(byte param_1)
 
 
 
-// 00a5bce0  FUN_00a5bce0
+// 00a5bce0  hkPlaneShape::vf01
 
-void FUN_00a5bce0(int *param_1)
+void hkPlaneShape::vf01(int *param_1)
 
 {
   (**(code **)(*param_1 + 4))("PlaneShape",1);
@@ -3825,9 +3828,9 @@ void FUN_00a5bce0(int *param_1)
 
 
 
-// 00a5bd10  FUN_00a5bd10
+// 00a5bd10  hkPlaneShape::vf03
 
-void FUN_00a5bd10(undefined4 param_1,int param_2,undefined4 *param_3)
+void hkPlaneShape::vf03(undefined4 param_1,int param_2,undefined4 *param_3)
 
 {
   int *in_ECX;
@@ -3854,9 +3857,9 @@ void FUN_00a5bd10(undefined4 param_1,int param_2,undefined4 *param_3)
 
 
 
-// 00a5bd80  FUN_00a5bd80
+// 00a5bd80  hkPlaneShape::vf09
 
-void FUN_00a5bd80(float *param_1,undefined4 param_2,undefined4 *param_3)
+void hkPlaneShape::vf09(float *param_1,undefined4 param_2,undefined4 *param_3)
 
 {
   float fVar1;
@@ -3925,9 +3928,9 @@ void FUN_00a5bd80(float *param_1,undefined4 param_2,undefined4 *param_3)
 
 
 
-// 00a5bfc0  FUN_00a5bfc0
+// 00a5bfc0  hkPlaneShape::vf08
 
-void FUN_00a5bfc0(undefined4 *param_1,undefined4 *param_2)
+void hkPlaneShape::vf08(undefined4 *param_1,undefined4 *param_2)
 
 {
   float *pfVar1;
@@ -4002,9 +4005,9 @@ void FUN_00a5bfc0(undefined4 *param_1,undefined4 *param_2)
 
 
 
-// 00a5c2f0  FUN_00a5c2f0
+// 00a5c2f0  hkPlaneShape::vf06
 
-void FUN_00a5c2f0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void hkPlaneShape::vf06(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -4015,9 +4018,9 @@ void FUN_00a5c2f0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00a5c320  FUN_00a5c320
+// 00a5c320  hkPlaneShape::vf07
 
-undefined8 FUN_00a5c320(undefined1 *param_1,float *param_2,undefined4 *param_3)
+undefined8 hkPlaneShape::vf07(undefined1 *param_1,float *param_2,undefined4 *param_3)
 
 {
   undefined4 *puVar1;
@@ -4113,9 +4116,9 @@ LAB_00a5c59e:
 
 
 
-// 00a5c610  FUN_00a5c610
+// 00a5c610  hkPlaneShape::vf00
 
-void FUN_00a5c610(byte param_1)
+void hkPlaneShape::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -4171,9 +4174,9 @@ void FUN_00a5c650(float *param_1,float *param_2,float *param_3,float param_4,flo
 
 
 
-// 00a5c9c0  FUN_00a5c9c0
+// 00a5c9c0  hkPackedConvexVerticesShape::vf0A
 
-void FUN_00a5c9c0(void)
+void hkPackedConvexVerticesShape::vf0A(void)
 
 {
   return;
@@ -4181,9 +4184,9 @@ void FUN_00a5c9c0(void)
 
 
 
-// 00a5c9d0  FUN_00a5c9d0
+// 00a5c9d0  hkPackedConvexVerticesShape::vf08
 
-uint FUN_00a5c9d0(void)
+uint hkPackedConvexVerticesShape::vf08(void)
 
 {
   int in_ECX;
@@ -4193,9 +4196,9 @@ uint FUN_00a5c9d0(void)
 
 
 
-// 00a5c9e0  FUN_00a5c9e0
+// 00a5c9e0  hkPackedConvexVerticesShape::vf09
 
-void FUN_00a5c9e0(int param_1)
+void hkPackedConvexVerticesShape::vf09(int param_1)
 
 {
   byte *pbVar1;
@@ -4273,9 +4276,9 @@ void FUN_00a5c9e0(int param_1)
 
 
 
-// 00a5cc70  FUN_00a5cc70
+// 00a5cc70  hkPackedConvexVerticesShape::vf0C
 
-void FUN_00a5cc70(int param_1,int param_2,int param_3)
+void hkPackedConvexVerticesShape::vf0C(int param_1,int param_2,int param_3)
 
 {
   int iVar1;
@@ -4377,9 +4380,9 @@ void FUN_00a5cc70(int param_1,int param_2,int param_3)
 
 
 
-// 00a5d030  FUN_00a5d030
+// 00a5d030  hkPackedConvexVerticesShape::vf0E
 
-void FUN_00a5d030(float *param_1)
+void hkPackedConvexVerticesShape::vf0E(float *param_1)
 
 {
   float fVar1;
@@ -4399,9 +4402,9 @@ void FUN_00a5d030(float *param_1)
 
 
 
-// 00a5d0a0  FUN_00a5d0a0
+// 00a5d0a0  hkPackedConvexVerticesShape::vf06
 
-void FUN_00a5d0a0(undefined4 param_1,float param_2,undefined4 param_3)
+void hkPackedConvexVerticesShape::vf06(undefined4 param_1,float param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -4428,9 +4431,9 @@ void FUN_00a5d0a0(undefined4 param_1,float param_2,undefined4 param_3)
 
 
 
-// 00a5d140  FUN_00a5d140
+// 00a5d140  hkPackedConvexVerticesShape::vf0B
 
-void FUN_00a5d140(float *param_1,float *param_2)
+void hkPackedConvexVerticesShape::vf0B(float *param_1,float *param_2)
 
 {
   float fVar1;
@@ -4500,9 +4503,9 @@ void FUN_00a5d140(float *param_1,float *param_2)
 
 
 
-// 00a5d630  FUN_00a5d630
+// 00a5d630  hkPackedConvexVerticesShape::vf07
 
-undefined1 * FUN_00a5d630(undefined1 *param_1,float *param_2,float *param_3)
+undefined1 * hkPackedConvexVerticesShape::vf07(undefined1 *param_1,float *param_2,float *param_3)
 
 {
   float fVar1;
@@ -4631,9 +4634,9 @@ LAB_00a5d887:
 
 
 
-// 00a5d8a0  FUN_00a5d8a0
+// 00a5d8a0  hkPackedConvexVerticesShape::vf01
 
-void FUN_00a5d8a0(int *param_1)
+void hkPackedConvexVerticesShape::vf01(int *param_1)
 
 {
   int in_ECX;
@@ -4959,9 +4962,9 @@ int * FUN_00a5e5e0(int *param_1)
 
 
 
-// 00a5e880  FUN_00a5e880
+// 00a5e880  hkPackedConvexVerticesShape::vf05
 
-undefined4 FUN_00a5e880(void)
+undefined4 hkPackedConvexVerticesShape::vf05(void)
 
 {
   return 0x100;
@@ -4969,9 +4972,9 @@ undefined4 FUN_00a5e880(void)
 
 
 
-// 00a5e890  FUN_00a5e890
+// 00a5e890  hkBaseObject::ctor_dtor
 
-void FUN_00a5e890(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   int iVar1;
@@ -4982,15 +4985,15 @@ void FUN_00a5e890(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[5],iVar1 << 4,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a5e8d0  FUN_00a5e8d0
+// 00a5e8d0  hkPackedConvexVerticesShape::vf00
 
-void FUN_00a5e8d0(byte param_1)
+void hkPackedConvexVerticesShape::vf00(byte param_1)
 
 {
   int iVar1;
@@ -5011,20 +5014,9 @@ void FUN_00a5e8d0(byte param_1)
 
 
 
-// 00a5ea30  FUN_00a5ea30
+// 00a5ea30  hkNullCollisionFilter::vf01
 
-void FUN_00a5ea30(undefined1 *param_1)
-
-{
-  *param_1 = 1;
-  return;
-}
-
-
-
-// 00a5ea40  FUN_00a5ea40
-
-void FUN_00a5ea40(undefined1 *param_1)
+void hkNullCollisionFilter::vf01(undefined1 *param_1)
 
 {
   *param_1 = 1;
@@ -5033,20 +5025,9 @@ void FUN_00a5ea40(undefined1 *param_1)
 
 
 
-// 00a5ea50  FUN_00a5ea50
+// 00a5ea40  hkNullCollisionFilter::vf00
 
-void FUN_00a5ea50(undefined1 *param_1)
-
-{
-  *param_1 = 1;
-  return;
-}
-
-
-
-// 00a5ea60  FUN_00a5ea60
-
-void FUN_00a5ea60(undefined1 *param_1)
+void hkNullCollisionFilter::vf00(undefined1 *param_1)
 
 {
   *param_1 = 1;
@@ -5055,63 +5036,85 @@ void FUN_00a5ea60(undefined1 *param_1)
 
 
 
-// 00a5ea70  FUN_00a5ea70
+// 00a5ea50  hkNullCollisionFilter::vf00
 
-void FUN_00a5ea70(void)
+void hkNullCollisionFilter::vf00(undefined1 *param_1)
 
 {
-  FUN_00a5eab0();
+  *param_1 = 1;
   return;
 }
 
 
 
-// 00a5ea80  FUN_00a5ea80
+// 00a5ea60  hkNullCollisionFilter::vf01
 
-void FUN_00a5ea80(void)
+void hkNullCollisionFilter::vf01(undefined1 *param_1)
 
 {
-  FUN_00a5eab0();
+  *param_1 = 1;
   return;
 }
 
 
 
-// 00a5ea90  FUN_00a5ea90
+// 00a5ea70  hkNullCollisionFilter::vf00
 
-void FUN_00a5ea90(void)
+void hkNullCollisionFilter::vf00(void)
 
 {
-  FUN_00a5eab0();
+  vf00();
   return;
 }
 
 
 
-// 00a5eaa0  FUN_00a5eaa0
+// 00a5ea80  hkNullCollisionFilter::vf01
 
-void FUN_00a5eaa0(void)
+void hkNullCollisionFilter::vf01(void)
 
 {
-  FUN_00a5eab0();
+  vf00();
   return;
 }
 
 
 
-// 00a5eab0  FUN_00a5eab0
+// 00a5ea90  hkNullCollisionFilter::vf01
 
-void FUN_00a5eab0(byte param_1)
+void hkNullCollisionFilter::vf01(void)
+
+{
+  vf00();
+  return;
+}
+
+
+
+// 00a5eaa0  hkNullCollisionFilter::vf00
+
+void hkNullCollisionFilter::vf00(void)
+
+{
+  vf00();
+  return;
+}
+
+
+
+// 00a5eab0  hkNullCollisionFilter::vf00
+
+void hkNullCollisionFilter::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = hkNullCollisionFilter::vftable;
-  in_ECX[2] = hkNullCollisionFilter::vftable;
-  in_ECX[3] = hkNullCollisionFilter::vftable;
-  in_ECX[4] = hkNullCollisionFilter::vftable;
-  in_ECX[5] = hkNullCollisionFilter::vftable;
-  FUN_00617910();
+  *in_ECX = vftable;
+  in_ECX[2] = vftable;
+  in_ECX[3] = vftable;
+  in_ECX[4] = vftable;
+  in_ECX[5] = vftable;
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x25);
@@ -5121,9 +5124,9 @@ void FUN_00a5eab0(byte param_1)
 
 
 
-// 00a5eb30  FUN_00a5eb30
+// 00a5eb30  hkMultiSphereShape::vf08
 
-undefined4 FUN_00a5eb30(void)
+undefined4 hkMultiSphereShape::vf08(void)
 
 {
   int in_ECX;
@@ -5133,9 +5136,9 @@ undefined4 FUN_00a5eb30(void)
 
 
 
-// 00a5eb40  FUN_00a5eb40
+// 00a5eb40  hkMultiSphereShape::vf01
 
-void FUN_00a5eb40(int *param_1)
+void hkMultiSphereShape::vf01(int *param_1)
 
 {
   (**(code **)(*param_1 + 4))("MultiSphere",1);
@@ -5240,9 +5243,9 @@ int FUN_00a5eb70(int param_1,int param_2,int param_3,int param_4,float *param_5)
 
 
 
-// 00a5ee60  FUN_00a5ee60
+// 00a5ee60  hkMultiSphereShape::vf06
 
-void FUN_00a5ee60(float *param_1,float param_2,float *param_3)
+void hkMultiSphereShape::vf06(float *param_1,float param_2,float *param_3)
 
 {
   float fVar1;
@@ -5358,9 +5361,9 @@ void FUN_00a5ee60(float *param_1,float param_2,float *param_3)
 
 
 
-// 00a5f160  FUN_00a5f160
+// 00a5f160  hkMultiSphereShape::vf09
 
-void FUN_00a5f160(int param_1)
+void hkMultiSphereShape::vf09(int param_1)
 
 {
   int in_ECX;
@@ -5463,9 +5466,9 @@ int FUN_00a5f1a0(float *param_1,int param_2,int param_3,int param_4)
 
 
 
-// 00a5f430  FUN_00a5f430
+// 00a5f430  hkMultiSphereShape::vf07
 
-void FUN_00a5f430(undefined4 param_1,undefined4 param_2)
+void hkMultiSphereShape::vf07(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 uVar1;
@@ -5482,9 +5485,9 @@ void FUN_00a5f430(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00a5f480  FUN_00a5f480
+// 00a5f480  hkMultiSphereShape::vf03
 
-void FUN_00a5f480(undefined4 param_1,int param_2,undefined4 *param_3)
+void hkMultiSphereShape::vf03(undefined4 param_1,int param_2,undefined4 *param_3)
 
 {
   float *pfVar1;
@@ -5531,9 +5534,9 @@ void FUN_00a5f480(undefined4 param_1,int param_2,undefined4 *param_3)
 
 
 
-// 00a5f620  FUN_00a5f620
+// 00a5f620  hkMultiSphereShape::vf00
 
-void FUN_00a5f620(byte param_1)
+void hkMultiSphereShape::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -5548,9 +5551,9 @@ void FUN_00a5f620(byte param_1)
 
 
 
-// 00a5f670  FUN_00a5f670
+// 00a5f670  hkMultiRayShape::vf03
 
-void FUN_00a5f670(void)
+void hkMultiRayShape::vf03(void)
 
 {
   return;
@@ -5558,9 +5561,9 @@ void FUN_00a5f670(void)
 
 
 
-// 00a5f680  FUN_00a5f680
+// 00a5f680  hkMultiRayShape::vf07
 
-void FUN_00a5f680(undefined1 *param_1)
+void hkMultiRayShape::vf07(undefined1 *param_1)
 
 {
   *param_1 = 0;
@@ -5569,9 +5572,9 @@ void FUN_00a5f680(undefined1 *param_1)
 
 
 
-// 00a5f690  FUN_00a5f690
+// 00a5f690  hkMultiRayShape::vf01
 
-void FUN_00a5f690(int *param_1)
+void hkMultiRayShape::vf01(int *param_1)
 
 {
   int in_ECX;
@@ -5588,9 +5591,9 @@ void FUN_00a5f690(int *param_1)
 
 
 
-// 00a5f720  FUN_00a5f720
+// 00a5f720  hkMultiRayShape::ctor_dtor
 
-void FUN_00a5f720(float *param_1,int param_2,undefined4 param_3)
+void hkMultiRayShape::ctor_dtor(float *param_1,int param_2,undefined4 param_3)
 
 {
   int *piVar1;
@@ -5614,7 +5617,7 @@ void FUN_00a5f720(float *param_1,int param_2,undefined4 param_3)
   in_ECX[2] = 0;
   *(undefined2 *)((int)in_ECX + 6) = 1;
   in_ECX[3] = 0x14;
-  *in_ECX = hkMultiRayShape::vftable;
+  *in_ECX = vftable;
   piVar1 = in_ECX + 4;
   *piVar1 = 0;
   in_ECX[5] = 0;
@@ -5673,9 +5676,9 @@ void FUN_00a5f720(float *param_1,int param_2,undefined4 param_3)
 
 
 
-// 00a5f920  FUN_00a5f920
+// 00a5f920  hkMultiRayShape::vf06
 
-void FUN_00a5f920(float *param_1,undefined4 param_2,float *param_3)
+void hkMultiRayShape::vf06(float *param_1,undefined4 param_2,float *param_3)
 
 {
   float fVar1;
@@ -5869,9 +5872,9 @@ void FUN_00a5feb0(void)
 
 
 
-// 00a5ff20  FUN_00a5ff20
+// 00a5ff20  hkBaseObject::ctor_dtor
 
-void FUN_00a5ff20(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   int iVar1;
@@ -5882,7 +5885,7 @@ void FUN_00a5ff20(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[4],iVar1 << 5,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
@@ -5906,9 +5909,9 @@ void FUN_00a5ff60(void)
 
 
 
-// 00a5ff90  FUN_00a5ff90
+// 00a5ff90  hkMultiRayShape::vf00
 
-void FUN_00a5ff90(byte param_1)
+void hkMultiRayShape::vf00(byte param_1)
 
 {
   int iVar1;
@@ -5929,9 +5932,9 @@ void FUN_00a5ff90(byte param_1)
 
 
 
-// 00a600b0  FUN_00a600b0
+// 00a600b0  hkMoppEmbeddedShape::vf01
 
-void FUN_00a600b0(int *param_1)
+void hkMoppEmbeddedShape::vf01(int *param_1)
 
 {
   int in_ECX;
@@ -5945,19 +5948,9 @@ void FUN_00a600b0(int *param_1)
 
 
 
-// 00a60100  FUN_00a60100
+// 00a60100  hkMoppEmbeddedShape::vf08
 
-void FUN_00a60100(void)
-
-{
-  return;
-}
-
-
-
-// 00a60110  FUN_00a60110
-
-void FUN_00a60110(void)
+void hkMoppEmbeddedShape::vf08(void)
 
 {
   return;
@@ -5965,9 +5958,19 @@ void FUN_00a60110(void)
 
 
 
-// 00a60120  FUN_00a60120
+// 00a60110  hkMoppEmbeddedShape::vf09
 
-int FUN_00a60120(void)
+void hkMoppEmbeddedShape::vf09(void)
+
+{
+  return;
+}
+
+
+
+// 00a60120  hkMoppEmbeddedShape::vf01
+
+int hkMoppEmbeddedShape::vf01(void)
 
 {
   int iVar1;
@@ -5990,9 +5993,9 @@ int FUN_00a60120(void)
 
 
 
-// 00a60150  FUN_00a60150
+// 00a60150  hkMoppEmbeddedShape::vf02
 
-int FUN_00a60150(void)
+int hkMoppEmbeddedShape::vf02(void)
 
 {
   undefined1 *puVar1;
@@ -6024,9 +6027,9 @@ int FUN_00a60150(void)
 
 
 
-// 00a601a0  FUN_00a601a0
+// 00a601a0  hkMoppEmbeddedShape::vf03
 
-uint FUN_00a601a0(uint param_1)
+uint hkMoppEmbeddedShape::vf03(uint param_1)
 
 {
   undefined1 *puVar1;
@@ -6143,9 +6146,9 @@ void FUN_00a60290(void)
 
 
 
-// 00a604d0  FUN_00a604d0
+// 00a604d0  hkMoppEmbeddedShape::vf04
 
-undefined4 FUN_00a604d0(uint param_1)
+undefined4 hkMoppEmbeddedShape::vf04(uint param_1)
 
 {
   int iVar1;
@@ -6165,9 +6168,9 @@ undefined4 FUN_00a604d0(uint param_1)
 
 
 
-// 00a605e0  FUN_00a605e0
+// 00a605e0  hkMoppEmbeddedShape::vf0A
 
-void FUN_00a605e0(float *param_1,undefined4 param_2)
+void hkMoppEmbeddedShape::vf0A(float *param_1,undefined4 param_2)
 
 {
   float fVar1;
@@ -6253,9 +6256,9 @@ void FUN_00a605e0(float *param_1,undefined4 param_2)
 
 
 
-// 00a60780  FUN_00a60780
+// 00a60780  hkMoppEmbeddedShape::vf06
 
-void FUN_00a60780(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void hkMoppEmbeddedShape::vf06(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -6266,9 +6269,9 @@ void FUN_00a60780(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00a607b0  FUN_00a607b0
+// 00a607b0  hkMoppEmbeddedShape::vf07
 
-char * FUN_00a607b0(char *param_1,undefined4 param_2,int param_3)
+char * hkMoppEmbeddedShape::vf07(char *param_1,undefined4 param_2,int param_3)
 
 {
   undefined4 *puVar1;
@@ -6322,9 +6325,9 @@ char * FUN_00a607b0(char *param_1,undefined4 param_2,int param_3)
 
 
 
-// 00a608a0  FUN_00a608a0
+// 00a608a0  hkMoppEmbeddedShape::vf03
 
-void FUN_00a608a0(undefined4 param_1,int param_2,undefined4 param_3)
+void hkMoppEmbeddedShape::vf03(undefined4 param_1,int param_2,undefined4 param_3)
 
 {
   undefined4 *puVar1;
@@ -6380,11 +6383,11 @@ void FUN_00a608a0(undefined4 param_1,int param_2,undefined4 param_3)
 
 
 
-// 00a60990  FUN_00a60990
+// 00a60990  hkMoppEmbeddedShape::vf05
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined4 * FUN_00a60990(uint param_1,undefined4 *param_2)
+undefined4 * hkMoppEmbeddedShape::vf05(uint param_1,undefined4 *param_2)
 
 {
   undefined2 *puVar1;
@@ -6536,16 +6539,16 @@ undefined4 * FUN_00a60990(uint param_1,undefined4 *param_2)
 
 
 
-// 00a60cc0  FUN_00a60cc0
+// 00a60cc0  hkShapeContainer::ctor_dtor
 
-void FUN_00a60cc0(int param_1)
+void hkShapeContainer::ctor_dtor(int param_1)
 
 {
   int iVar1;
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  in_ECX[4] = hkShapeContainer::vftable;
+  in_ECX[4] = vftable;
   *in_ECX = hkMoppEmbeddedShape::vftable;
   in_ECX[4] = hkMoppEmbeddedShape::vftable;
   in_ECX[0x1d] = 0;
@@ -6566,9 +6569,9 @@ void FUN_00a60cc0(int param_1)
 
 
 
-// 00a60d30  FUN_00a60d30
+// 00a60d30  hkBaseObject::ctor_dtor
 
-void FUN_00a60d30(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -6589,7 +6592,7 @@ void FUN_00a60d30(void)
     FUN_00a49ce0(in_ECX[0x1d],iVar2 * 8,0x15);
   }
   in_ECX[4] = hkShapeContainer::vftable;
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
@@ -6702,7 +6705,7 @@ undefined4 FUN_00a60fb0(void)
 {
   undefined4 local_90;
   
-  FUN_00a60cc0(0);
+  hkShapeContainer::ctor_dtor(0);
   return local_90;
 }
 
@@ -6881,9 +6884,9 @@ void FUN_00a615b0(int param_1,int param_2,undefined4 *param_3)
 
 
 
-// 00a61870  FUN_00a61870
+// 00a61870  hkMoppEmbeddedShape::vf05
 
-undefined4 FUN_00a61870(void)
+undefined4 hkMoppEmbeddedShape::vf05(void)
 
 {
   return 0x80;
@@ -6891,9 +6894,9 @@ undefined4 FUN_00a61870(void)
 
 
 
-// 00a61880  FUN_00a61880
+// 00a61880  hkMoppEmbeddedShape::vf04
 
-int FUN_00a61880(void)
+int hkMoppEmbeddedShape::vf04(void)
 
 {
   int in_ECX;
@@ -6906,25 +6909,25 @@ int FUN_00a61880(void)
 
 
 
-// 00a61890  FUN_00a61890
+// 00a61890  hkMoppEmbeddedShape::vf00
 
-void FUN_00a61890(void)
+void hkMoppEmbeddedShape::vf00(void)
 
 {
-  FUN_00a618d0();
+  vf00();
   return;
 }
 
 
 
-// 00a618d0  FUN_00a618d0
+// 00a618d0  hkMoppEmbeddedShape::vf00
 
-void FUN_00a618d0(byte param_1)
+void hkMoppEmbeddedShape::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00a60d30();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
@@ -6934,9 +6937,9 @@ void FUN_00a618d0(byte param_1)
 
 
 
-// 00a61930  FUN_00a61930
+// 00a61930  hkMoppBvTreeShape::vf08
 
-void FUN_00a61930(undefined4 param_1,undefined4 param_2)
+void hkMoppBvTreeShape::vf08(undefined4 param_1,undefined4 param_2)
 
 {
   int in_ECX;
@@ -6947,9 +6950,9 @@ void FUN_00a61930(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00a61960  FUN_00a61960
+// 00a61960  hkBaseObject::ctor_dtor
 
-void FUN_00a61960(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -6970,15 +6973,15 @@ void FUN_00a61960(void)
     (**(code **)*puVar1)(1);
   }
   in_ECX[4] = hkShapeContainer::vftable;
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a619c0  FUN_00a619c0
+// 00a619c0  hkMoppBvTreeShape::vf06
 
-void FUN_00a619c0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void hkMoppBvTreeShape::vf06(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -6989,9 +6992,10 @@ void FUN_00a619c0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00a619e0  FUN_00a619e0
+// 00a619e0  hkMoppBvTreeShape::vf09
 
-void FUN_00a619e0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkMoppBvTreeShape::vf09
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   int in_ECX;
@@ -7002,9 +7006,9 @@ void FUN_00a619e0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00a61a10  FUN_00a61a10
+// 00a61a10  hkMoppBvTreeShape::vf0A
 
-void FUN_00a61a10(float *param_1,undefined4 param_2)
+void hkMoppBvTreeShape::vf0A(float *param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -7077,9 +7081,9 @@ void FUN_00a61a10(float *param_1,undefined4 param_2)
 
 
 
-// 00a61b80  FUN_00a61b80
+// 00a61b80  hkMoppBvTreeShape::vf01
 
-void FUN_00a61b80(int *param_1)
+void hkMoppBvTreeShape::vf01(int *param_1)
 
 {
   int in_ECX;
@@ -7095,9 +7099,9 @@ void FUN_00a61b80(int *param_1)
 
 
 
-// 00a61c70  FUN_00a61c70
+// 00a61c70  hkMoppBvTreeShape::vf07
 
-char * FUN_00a61c70(char *param_1,undefined4 param_2,int param_3)
+char * hkMoppBvTreeShape::vf07(char *param_1,undefined4 param_2,int param_3)
 
 {
   undefined4 *puVar1;
@@ -7139,9 +7143,9 @@ char * FUN_00a61c70(char *param_1,undefined4 param_2,int param_3)
 
 
 
-// 00a61d40  FUN_00a61d40
+// 00a61d40  hkMoppBvTreeShape::vf03
 
-void FUN_00a61d40(undefined4 param_1,int param_2,undefined4 param_3)
+void hkMoppBvTreeShape::vf03(undefined4 param_1,int param_2,undefined4 param_3)
 
 {
   undefined4 *puVar1;
@@ -7188,9 +7192,9 @@ void FUN_00a61d40(undefined4 param_1,int param_2,undefined4 param_3)
 
 
 
-// 00a61e00  FUN_00a61e00
+// 00a61e00  hkMoppBvTreeShape::vf04
 
-void FUN_00a61e00(void)
+void hkMoppBvTreeShape::vf04(void)
 
 {
   int in_ECX;
@@ -7203,14 +7207,14 @@ void FUN_00a61e00(void)
 
 
 
-// 00a61e30  FUN_00a61e30
+// 00a61e30  hkMoppBvTreeShape::vf00
 
-void FUN_00a61e30(byte param_1)
+void hkMoppBvTreeShape::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00a61960();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
@@ -7220,11 +7224,11 @@ void FUN_00a61e30(byte param_1)
 
 
 
-// 00a61e80  FUN_00a61e80
+// 00a61e80  MeshShape::vf02
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined4 FUN_00a61e80(void)
+undefined4 MeshShape::vf02(void)
 
 {
   int iVar1;
@@ -7248,11 +7252,11 @@ undefined4 FUN_00a61e80(void)
 
 
 
-// 00a61ef0  FUN_00a61ef0
+// 00a61ef0  MeshShape::vf03
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint FUN_00a61ef0(uint param_1)
+uint MeshShape::vf03(uint param_1)
 
 {
   int iVar1;
@@ -7286,9 +7290,9 @@ uint FUN_00a61ef0(uint param_1)
 
 
 
-// 00a61fc0  FUN_00a61fc0
+// 00a61fc0  MeshShape::vf04
 
-undefined4 FUN_00a61fc0(uint param_1)
+undefined4 MeshShape::vf04(uint param_1)
 
 {
   int iVar1;
@@ -7381,9 +7385,9 @@ void FUN_00a62000(undefined4 param_1)
 
 
 
-// 00a62150  FUN_00a62150
+// 00a62150  MeshShape::vf06
 
-void FUN_00a62150(undefined4 param_1,float param_2,float *param_3)
+void MeshShape::vf06(undefined4 param_1,float param_2,float *param_3)
 
 {
   int iVar1;
@@ -7502,9 +7506,9 @@ void FUN_00a622f0(undefined4 param_1,undefined1 param_2)
 
 
 
-// 00a62400  FUN_00a62400
+// 00a62400  MeshShape::vf05
 
-void FUN_00a62400(uint param_1,undefined4 *param_2)
+void MeshShape::vf05(uint param_1,undefined4 *param_2)
 
 {
   float fVar1;
@@ -7618,9 +7622,9 @@ void FUN_00a62400(uint param_1,undefined4 *param_2)
 
 
 
-// 00a62580  FUN_00a62580
+// 00a62580  hkMeshShape::vf08
 
-void FUN_00a62580(undefined4 *param_1)
+void hkMeshShape::vf08(undefined4 *param_1)
 
 {
   undefined4 *puVar1;
@@ -7649,9 +7653,9 @@ void FUN_00a62580(undefined4 *param_1)
 
 
 
-// 00a625e0  FUN_00a625e0
+// 00a625e0  MeshShape::vf01
 
-void FUN_00a625e0(int *param_1)
+void MeshShape::vf01(int *param_1)
 
 {
   int in_ECX;
@@ -7668,16 +7672,16 @@ void FUN_00a625e0(int *param_1)
 
 
 
-// 00a62640  FUN_00a62640
+// 00a62640  hkMeshShape::ctor_dtor
 
-void FUN_00a62640(undefined4 param_1,undefined4 param_2)
+void hkMeshShape::ctor_dtor(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *in_ECX;
   
-  FUN_00a6dd70(0x12);
-  *in_ECX = hkMeshShape::vftable;
-  in_ECX[4] = hkMeshShape::vftable;
+  hkShapeContainer::ctor_dtor(0x12);
+  *in_ECX = vftable;
+  in_ECX[4] = vftable;
   in_ECX[0xd] = 0;
   in_ECX[0xe] = 0;
   in_ECX[0xf] = 0x80000000;
@@ -7696,9 +7700,9 @@ void FUN_00a62640(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00a626a0  FUN_00a626a0
+// 00a626a0  hkShapeContainer::ctor_dtor
 
-void FUN_00a626a0(int param_1)
+void hkShapeContainer::ctor_dtor(int param_1)
 
 {
   undefined4 *in_ECX;
@@ -7706,7 +7710,7 @@ void FUN_00a626a0(int param_1)
   int iVar2;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  in_ECX[4] = hkShapeContainer::vftable;
+  in_ECX[4] = vftable;
   in_ECX[3] = 2;
   *in_ECX = hkMeshShape::vftable;
   in_ECX[4] = hkMeshShape::vftable;
@@ -7738,7 +7742,7 @@ undefined4 FUN_00a62730(void)
 {
   undefined4 local_70;
   
-  FUN_00a626a0(0);
+  hkShapeContainer::ctor_dtor(0);
   return local_70;
 }
 
@@ -7770,25 +7774,25 @@ uint FUN_00a627e0(uint param_1)
 
 
 
-// 00a628e0  FUN_00a628e0
+// 00a628e0  hkMeshShape::vf00
 
-void FUN_00a628e0(void)
+void hkMeshShape::vf00(void)
 
 {
-  FUN_00a628f0();
+  vf00();
   return;
 }
 
 
 
-// 00a628f0  FUN_00a628f0
+// 00a628f0  hkMeshShape::vf00
 
-void FUN_00a628f0(byte param_1)
+void hkMeshShape::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00a59690();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
@@ -7798,9 +7802,9 @@ void FUN_00a628f0(byte param_1)
 
 
 
-// 00a62930  FUN_00a62930
+// 00a62930  hkListShape::vf02
 
-undefined4 FUN_00a62930(void)
+undefined4 hkListShape::vf02(void)
 
 {
   return 0;
@@ -7888,9 +7892,9 @@ void FUN_00a62940(void)
 
 
 
-// 00a62b40  FUN_00a62b40
+// 00a62b40  hkListShape::vf01
 
-undefined4 FUN_00a62b40(void)
+undefined4 hkListShape::vf01(void)
 
 {
   int in_ECX;
@@ -7900,9 +7904,9 @@ undefined4 FUN_00a62b40(void)
 
 
 
-// 00a62b50  FUN_00a62b50
+// 00a62b50  hkListShape::vf03
 
-int FUN_00a62b50(int param_1)
+int hkListShape::vf03(int param_1)
 
 {
   int in_ECX;
@@ -7916,9 +7920,9 @@ int FUN_00a62b50(int param_1)
 
 
 
-// 00a62b70  FUN_00a62b70
+// 00a62b70  hkListShape::vf05
 
-undefined4 FUN_00a62b70(int param_1)
+undefined4 hkListShape::vf05(int param_1)
 
 {
   int in_ECX;
@@ -7928,9 +7932,9 @@ undefined4 FUN_00a62b70(int param_1)
 
 
 
-// 00a62b80  FUN_00a62b80
+// 00a62b80  hkListShape::vf04
 
-undefined4 FUN_00a62b80(int param_1)
+undefined4 hkListShape::vf04(int param_1)
 
 {
   int in_ECX;
@@ -7940,9 +7944,9 @@ undefined4 FUN_00a62b80(int param_1)
 
 
 
-// 00a62bc0  FUN_00a62bc0
+// 00a62bc0  hkListShape::vf05
 
-undefined4 FUN_00a62bc0(void)
+undefined4 hkListShape::vf05(void)
 
 {
   int iVar1;
@@ -7974,9 +7978,9 @@ undefined4 FUN_00a62bc0(void)
 
 
 
-// 00a62ce0  FUN_00a62ce0
+// 00a62ce0  hkListShape::vf07
 
-void FUN_00a62ce0(undefined4 param_1,int param_2,int param_3)
+void hkListShape::vf07(undefined4 param_1,int param_2,int param_3)
 
 {
   undefined4 *puVar1;
@@ -8048,9 +8052,9 @@ void FUN_00a62ce0(undefined4 param_1,int param_2,int param_3)
 
 
 
-// 00a62e30  FUN_00a62e30
+// 00a62e30  hkListShape::vf06
 
-void FUN_00a62e30(undefined4 param_1,undefined4 param_2,float *param_3)
+void hkListShape::vf06(undefined4 param_1,undefined4 param_2,float *param_3)
 
 {
   float fVar1;
@@ -8146,9 +8150,9 @@ void FUN_00a62e30(undefined4 param_1,undefined4 param_2,float *param_3)
 
 
 
-// 00a63040  FUN_00a63040
+// 00a63040  hkListShape::vf01
 
-void FUN_00a63040(int *param_1)
+void hkListShape::vf01(int *param_1)
 
 {
   int in_ECX;
@@ -8176,9 +8180,9 @@ void FUN_00a63040(int *param_1)
 
 
 
-// 00a63180  FUN_00a63180
+// 00a63180  hkBaseObject::ctor_dtor
 
-void FUN_00a63180(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -8208,7 +8212,7 @@ void FUN_00a63180(void)
     FUN_00a49ce0(in_ECX[6],iVar2 << 4,0x15);
   }
   in_ECX[4] = hkShapeContainer::vftable;
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
@@ -8250,25 +8254,25 @@ void FUN_00a633a0(void)
 
 
 
-// 00a633d0  FUN_00a633d0
+// 00a633d0  hkListShape::vf00
 
-void FUN_00a633d0(void)
+void hkListShape::vf00(void)
 
 {
-  FUN_00a633e0();
+  vf00();
   return;
 }
 
 
 
-// 00a633e0  FUN_00a633e0
+// 00a633e0  hkListShape::vf00
 
-void FUN_00a633e0(byte param_1)
+void hkListShape::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00a63180();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
@@ -8299,10 +8303,11 @@ void FUN_00a63420(undefined1 *param_1,uint param_2,uint param_3)
 
 
 
-// 00a63490  FUN_00a63490
+// 00a63490  hkGroupFilter::vf00
 
 undefined4
-FUN_00a63490(int param_1,undefined4 param_2,undefined4 param_3,int *param_4,undefined4 param_5)
+hkGroupFilter::vf00(int param_1,undefined4 param_2,undefined4 param_3,int *param_4,
+                   undefined4 param_5)
 
 {
   undefined4 uVar1;
@@ -8367,22 +8372,22 @@ undefined4 FUN_00a635d0(void)
 {
   undefined4 local_110;
   
-  FUN_00617c80(0);
+  hkShapeCollectionFilter::ctor_dtor(0);
   return local_110;
 }
 
 
 
-// 00a635f0  FUN_00a635f0
+// 00a635f0  hkShapeCollectionFilter::ctor_dtor
 
-void FUN_00a635f0(void)
+void hkShapeCollectionFilter::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
   in_ECX[2] = hkCollidableCollidableFilter::vftable;
-  in_ECX[3] = hkShapeCollectionFilter::vftable;
+  in_ECX[3] = vftable;
   in_ECX[4] = hkRayShapeCollectionFilter::vftable;
   in_ECX[5] = hkRayCollidableFilter::vftable;
   *in_ECX = hkGroupFilter::vftable;
@@ -8429,27 +8434,27 @@ void FUN_00a635f0(void)
 
 
 
-// 00a636d0  FUN_00a636d0
+// 00a636d0  hkGroupFilter::ctor_dtor
 
-void FUN_00a636d0(void)
+void hkGroupFilter::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = hkGroupFilter::vftable;
-  in_ECX[2] = hkGroupFilter::vftable;
-  in_ECX[3] = hkGroupFilter::vftable;
-  in_ECX[4] = hkGroupFilter::vftable;
-  in_ECX[5] = hkGroupFilter::vftable;
-  FUN_00617910();
+  *in_ECX = vftable;
+  in_ECX[2] = vftable;
+  in_ECX[3] = vftable;
+  in_ECX[4] = vftable;
+  in_ECX[5] = vftable;
+  hkBaseObject::ctor_dtor();
   return;
 }
 
 
 
-// 00a63700  FUN_00a63700
+// 00a63700  hkGroupFilter::vf01
 
-undefined4 FUN_00a63700(undefined4 param_1,int param_2,int param_3)
+undefined4 hkGroupFilter::vf01(undefined4 param_1,int param_2,int param_3)
 
 {
   FUN_00a63420(param_1,*(undefined4 *)(param_2 + 0x1c),*(undefined4 *)(param_3 + 0x1c));
@@ -8458,9 +8463,9 @@ undefined4 FUN_00a63700(undefined4 param_1,int param_2,int param_3)
 
 
 
-// 00a63730  FUN_00a63730
+// 00a63730  hkGroupFilter::vf01
 
-undefined4 FUN_00a63730(undefined4 param_1,int param_2,int param_3)
+undefined4 hkGroupFilter::vf01(undefined4 param_1,int param_2,int param_3)
 
 {
   FUN_00a63420(param_1,*(undefined4 *)(param_2 + 0x24),*(undefined4 *)(param_3 + 0x1c));
@@ -8469,11 +8474,11 @@ undefined4 FUN_00a63730(undefined4 param_1,int param_2,int param_3)
 
 
 
-// 00a63760  FUN_00a63760
+// 00a63760  hkGroupFilter::vf00
 
 undefined1 *
-FUN_00a63760(int *param_1,int *param_2,undefined4 param_3,undefined4 param_4,int *param_5,
-            undefined4 param_6)
+hkGroupFilter::vf00(int *param_1,int *param_2,undefined4 param_3,undefined4 param_4,int *param_5,
+                   undefined4 param_6)
 
 {
   uint uVar1;
@@ -8531,9 +8536,9 @@ LAB_00a637ea:
 
 
 
-// 00a63880  FUN_00a63880
+// 00a63880  hkFastMeshShape::vf05
 
-void FUN_00a63880(int param_1,undefined4 *param_2)
+void hkFastMeshShape::vf05(int param_1,undefined4 *param_2)
 
 {
   undefined4 uVar1;
@@ -8595,15 +8600,15 @@ void FUN_00a63880(int param_1,undefined4 *param_2)
 
 
 
-// 00a63990  FUN_00a63990
+// 00a63990  hkFastMeshShape::ctor_dtor
 
-void FUN_00a63990(undefined4 *param_1)
+void hkFastMeshShape::ctor_dtor(undefined4 *param_1)
 
 {
   if (param_1 != (undefined4 *)0x0) {
-    FUN_00a626a0(1);
-    *param_1 = hkFastMeshShape::vftable;
-    param_1[4] = hkFastMeshShape::vftable;
+    hkShapeContainer::ctor_dtor(1);
+    *param_1 = vftable;
+    param_1[4] = vftable;
     param_1[3] = 0x12;
   }
   return;
@@ -8611,36 +8616,36 @@ void FUN_00a63990(undefined4 *param_1)
 
 
 
-// 00a639c0  FUN_00a639c0
+// 00a639c0  hkFastMeshShape::ctor_dtor
 
-undefined ** FUN_00a639c0(void)
+undefined ** hkFastMeshShape::ctor_dtor(void)
 
 {
-  FUN_00a626a0(0);
-  return hkFastMeshShape::vftable;
+  hkShapeContainer::ctor_dtor(0);
+  return vftable;
 }
 
 
 
-// 00a63a10  FUN_00a63a10
+// 00a63a10  hkFastMeshShape::vf00
 
-void FUN_00a63a10(void)
+void hkFastMeshShape::vf00(void)
 
 {
-  FUN_00a63a30();
+  vf00();
   return;
 }
 
 
 
-// 00a63a30  FUN_00a63a30
+// 00a63a30  hkFastMeshShape::vf00
 
-void FUN_00a63a30(byte param_1)
+void hkFastMeshShape::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00a59690();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
@@ -8650,9 +8655,9 @@ void FUN_00a63a30(byte param_1)
 
 
 
-// 00a63b20  FUN_00a63b20
+// 00a63b20  hkStorageExtendedMeshShape::vf04
 
-undefined4 FUN_00a63b20(undefined4 param_1)
+undefined4 hkStorageExtendedMeshShape::vf04(undefined4 param_1)
 
 {
   undefined4 *puVar1;
@@ -8738,9 +8743,9 @@ void FUN_00a63b40(undefined4 param_1)
 
 
 
-// 00a63c90  FUN_00a63c90
+// 00a63c90  hkStorageExtendedMeshShape::vf06
 
-void FUN_00a63c90(undefined4 param_1,float param_2,float *param_3)
+void hkStorageExtendedMeshShape::vf06(undefined4 param_1,float param_2,float *param_3)
 
 {
   float fVar1;
@@ -8976,11 +8981,11 @@ void FUN_00a64120(undefined4 param_1,undefined1 param_2)
 
 
 
-// 00a64230  FUN_00a64230
+// 00a64230  hkStorageExtendedMeshShape::vf02
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int FUN_00a64230(void)
+int hkStorageExtendedMeshShape::vf02(void)
 
 {
   int iVar1;
@@ -9008,11 +9013,11 @@ int FUN_00a64230(void)
 
 
 
-// 00a642c0  FUN_00a642c0
+// 00a642c0  hkStorageExtendedMeshShape::vf03
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint FUN_00a642c0(uint param_1)
+uint hkStorageExtendedMeshShape::vf03(uint param_1)
 
 {
   int iVar1;
@@ -9066,9 +9071,9 @@ LAB_00a64351:
 
 
 
-// 00a643c0  FUN_00a643c0
+// 00a643c0  hkStorageExtendedMeshShape::vf05
 
-undefined4 * FUN_00a643c0(uint param_1,undefined4 *param_2)
+undefined4 * hkStorageExtendedMeshShape::vf05(uint param_1,undefined4 *param_2)
 
 {
   float fVar1;
@@ -9187,12 +9192,12 @@ undefined4 * FUN_00a643c0(uint param_1,undefined4 *param_2)
   if (*(char *)(iVar31 + 0x20) != '\0') {
     if (*(char *)(iVar31 + 0x21) == '\0') {
       if (param_2 != (undefined4 *)0x0) {
-        puVar25 = (undefined4 *)FUN_00a68ee0(puVar25,iVar31 + 0x60);
+        puVar25 = (undefined4 *)hkSingleShapeContainer::ctor_dtor(puVar25,iVar31 + 0x60);
         return puVar25;
       }
     }
     else if (param_2 != (undefined4 *)0x0) {
-      puVar25 = (undefined4 *)FUN_00a69340(puVar25,iVar31 + 0x30);
+      puVar25 = (undefined4 *)hkSingleShapeContainer::ctor_dtor(puVar25,iVar31 + 0x30);
       return puVar25;
     }
     puVar25 = (undefined4 *)0x0;
@@ -9202,9 +9207,9 @@ undefined4 * FUN_00a643c0(uint param_1,undefined4 *param_2)
 
 
 
-// 00a645c0  FUN_00a645c0
+// 00a645c0  hkExtendedMeshShape::vf08
 
-void FUN_00a645c0(undefined4 *param_1)
+void hkExtendedMeshShape::vf08(undefined4 *param_1)
 
 {
   undefined4 *puVar1;
@@ -9417,9 +9422,9 @@ void FUN_00a64900(void)
 
 
 
-// 00a64970  FUN_00a64970
+// 00a64970  hkStorageExtendedMeshShape::vf01
 
-void FUN_00a64970(int *param_1)
+void hkStorageExtendedMeshShape::vf01(int *param_1)
 
 {
   uint uVar1;
@@ -9444,16 +9449,16 @@ void FUN_00a64970(int *param_1)
 
 
 
-// 00a64a20  FUN_00a64a20
+// 00a64a20  hkExtendedMeshShape::ctor_dtor
 
-void FUN_00a64a20(undefined4 param_1,undefined4 param_2)
+void hkExtendedMeshShape::ctor_dtor(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *in_ECX;
   
-  FUN_00a6dd70(2);
-  *in_ECX = hkExtendedMeshShape::vftable;
-  in_ECX[4] = hkExtendedMeshShape::vftable;
+  hkShapeContainer::ctor_dtor(2);
+  *in_ECX = vftable;
+  in_ECX[4] = vftable;
   in_ECX[0xd] = 0;
   in_ECX[0xe] = 0;
   in_ECX[0xf] = 0x80000000;
@@ -9475,9 +9480,9 @@ void FUN_00a64a20(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00a64d50  FUN_00a64d50
+// 00a64d50  hkBaseObject::ctor_dtor
 
-void FUN_00a64d50(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -9532,15 +9537,15 @@ void FUN_00a64d50(void)
     FUN_00a49ce0(in_ECX[0xd],(uVar3 * 8 - (uVar3 & 0x3fffffff)) * 8,0x15);
   }
   in_ECX[4] = hkShapeContainer::vftable;
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a64e80  FUN_00a64e80
+// 00a64e80  hkShapeContainer::ctor_dtor
 
-void FUN_00a64e80(int param_1)
+void hkShapeContainer::ctor_dtor(int param_1)
 
 {
   undefined4 *in_ECX;
@@ -9548,7 +9553,7 @@ void FUN_00a64e80(int param_1)
   int iVar2;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  in_ECX[4] = hkShapeContainer::vftable;
+  in_ECX[4] = vftable;
   in_ECX[3] = 2;
   *in_ECX = hkExtendedMeshShape::vftable;
   in_ECX[4] = hkExtendedMeshShape::vftable;
@@ -9584,9 +9589,9 @@ void FUN_00a64e80(int param_1)
 
 
 
-// 00a64f20  FUN_00a64f20
+// 00a64f20  hkExtendedMeshShape::vf09
 
-void FUN_00a64f20(int param_1)
+void hkExtendedMeshShape::vf09(int param_1)
 
 {
   short *psVar1;
@@ -9645,7 +9650,7 @@ undefined4 FUN_00a65000(void)
 {
   undefined4 local_70;
   
-  FUN_00a64e80(0);
+  hkShapeContainer::ctor_dtor(0);
   return local_70;
 }
 
@@ -9720,25 +9725,25 @@ void FUN_00a65360(void)
 
 
 
-// 00a65390  FUN_00a65390
+// 00a65390  hkExtendedMeshShape::vf00
 
-void FUN_00a65390(void)
+void hkExtendedMeshShape::vf00(void)
 
 {
-  FUN_00a653a0();
+  vf00();
   return;
 }
 
 
 
-// 00a653a0  FUN_00a653a0
+// 00a653a0  hkExtendedMeshShape::vf00
 
-void FUN_00a653a0(byte param_1)
+void hkExtendedMeshShape::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00a64d50();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
@@ -9748,9 +9753,9 @@ void FUN_00a653a0(byte param_1)
 
 
 
-// 00a65420  FUN_00a65420
+// 00a65420  hkDefaultConvexListFilter::vf02
 
-byte FUN_00a65420(undefined4 param_1,int *param_2,int *param_3)
+byte hkDefaultConvexListFilter::vf02(undefined4 param_1,int *param_2,int *param_3)
 
 {
   return (byte)(*(uint *)(*param_3 + 0x110 + *(int *)(*param_2 + 0xc) * 4) >> 0x13) & 1;
@@ -9758,9 +9763,9 @@ byte FUN_00a65420(undefined4 param_1,int *param_2,int *param_3)
 
 
 
-// 00a654c0  FUN_00a654c0
+// 00a654c0  hkDefaultConvexListFilter::vf00
 
-void FUN_00a654c0(byte param_1)
+void hkDefaultConvexListFilter::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -9775,9 +9780,9 @@ void FUN_00a654c0(byte param_1)
 
 
 
-// 00a65500  FUN_00a65500
+// 00a65500  hkConvexListFilter::vf00
 
-void FUN_00a65500(byte param_1)
+void hkConvexListFilter::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -9804,9 +9809,9 @@ float10 FUN_00a655c0(void)
 
 
 
-// 00a655d0  FUN_00a655d0
+// 00a655d0  hkCylinderShape::vf08
 
-undefined4 FUN_00a655d0(void)
+undefined4 hkCylinderShape::vf08(void)
 
 {
   return 0x12;
@@ -9814,9 +9819,9 @@ undefined4 FUN_00a655d0(void)
 
 
 
-// 00a655e0  FUN_00a655e0
+// 00a655e0  hkCylinderShape::vf01
 
-void FUN_00a655e0(int *param_1)
+void hkCylinderShape::vf01(int *param_1)
 
 {
   (**(code **)(*param_1 + 4))("Cylinder",1);
@@ -9918,11 +9923,11 @@ void FUN_00a65660(void)
 
 
 
-// 00a658b0  FUN_00a658b0
+// 00a658b0  hkCylinderShape::vf0B
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00a658b0(float *param_1,float *param_2)
+void hkCylinderShape::vf0B(float *param_1,float *param_2)
 
 {
   float fVar1;
@@ -10015,11 +10020,11 @@ void FUN_00a658b0(float *param_1,float *param_2)
 
 
 
-// 00a65c10  FUN_00a65c10
+// 00a65c10  hkCylinderShape::vf0C
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00a65c10(ushort *param_1,int param_2,float *param_3)
+void hkCylinderShape::vf0C(ushort *param_1,int param_2,float *param_3)
 
 {
   float fVar1;
@@ -10082,9 +10087,9 @@ void FUN_00a65c10(ushort *param_1,int param_2,float *param_3)
 
 
 
-// 00a65e20  FUN_00a65e20
+// 00a65e20  hkCylinderShape::vf0E
 
-void FUN_00a65e20(float *param_1)
+void hkCylinderShape::vf0E(float *param_1)
 
 {
   int in_ECX;
@@ -10102,9 +10107,9 @@ void FUN_00a65e20(float *param_1)
 
 
 
-// 00a65e70  FUN_00a65e70
+// 00a65e70  hkCylinderShape::vf0A
 
-void FUN_00a65e70(undefined4 *param_1)
+void hkCylinderShape::vf0A(undefined4 *param_1)
 
 {
   int in_ECX;
@@ -10118,9 +10123,9 @@ void FUN_00a65e70(undefined4 *param_1)
 
 
 
-// 00a65e90  FUN_00a65e90
+// 00a65e90  hkCylinderShape::vf09
 
-void FUN_00a65e90(int param_1)
+void hkCylinderShape::vf09(int param_1)
 
 {
   float fVar1;
@@ -10239,9 +10244,9 @@ void FUN_00a65e90(int param_1)
 
 
 
-// 00a66330  FUN_00a66330
+// 00a66330  hkCylinderShape::vf06
 
-void FUN_00a66330(float *param_1,float param_2,float *param_3)
+void hkCylinderShape::vf06(float *param_1,float param_2,float *param_3)
 
 {
   float fVar1;
@@ -10372,9 +10377,9 @@ void FUN_00a66330(float *param_1,float param_2,float *param_3)
 
 
 
-// 00a66730  FUN_00a66730
+// 00a66730  hkCylinderShape::vf07
 
-void FUN_00a66730(undefined1 *param_1,float *param_2,float *param_3)
+void hkCylinderShape::vf07(undefined1 *param_1,float *param_2,float *param_3)
 
 {
   float fVar1;
@@ -10705,9 +10710,9 @@ void FUN_00a67340(byte param_1,float *param_2)
 
 
 
-// 00a67520  FUN_00a67520
+// 00a67520  hkCylinderShape::vf00
 
-void FUN_00a67520(byte param_1)
+void hkCylinderShape::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -10722,9 +10727,9 @@ void FUN_00a67520(byte param_1)
 
 
 
-// 00a67570  FUN_00a67570
+// 00a67570  hkConvexVerticesShape::vf08
 
-undefined4 FUN_00a67570(void)
+undefined4 hkConvexVerticesShape::vf08(void)
 
 {
   int in_ECX;
@@ -10734,9 +10739,9 @@ undefined4 FUN_00a67570(void)
 
 
 
-// 00a675a0  FUN_00a675a0
+// 00a675a0  hkConvexVerticesShape::vf0A
 
-void FUN_00a675a0(undefined4 *param_1)
+void hkConvexVerticesShape::vf0A(undefined4 *param_1)
 
 {
   undefined4 *puVar1;
@@ -10752,9 +10757,9 @@ void FUN_00a675a0(undefined4 *param_1)
 
 
 
-// 00a675c0  FUN_00a675c0
+// 00a675c0  hkConvexVerticesShape::vf09
 
-undefined4 * FUN_00a675c0(undefined4 *param_1)
+undefined4 * hkConvexVerticesShape::vf09(undefined4 *param_1)
 
 {
   undefined4 uVar1;
@@ -10848,9 +10853,9 @@ undefined4 * FUN_00a675c0(undefined4 *param_1)
 
 
 
-// 00a677c0  FUN_00a677c0
+// 00a677c0  hkConvexVerticesShape::vf0B
 
-void FUN_00a677c0(float *param_1,undefined4 *param_2)
+void hkConvexVerticesShape::vf0B(float *param_1,undefined4 *param_2)
 
 {
   float fVar1;
@@ -10984,9 +10989,9 @@ LAB_00a67a5d:
 
 
 
-// 00a67af0  FUN_00a67af0
+// 00a67af0  hkConvexVerticesShape::vf0C
 
-void FUN_00a67af0(ushort *param_1,uint param_2,undefined4 *param_3)
+void hkConvexVerticesShape::vf0C(ushort *param_1,uint param_2,undefined4 *param_3)
 
 {
   undefined4 uVar1;
@@ -11062,9 +11067,9 @@ void FUN_00a67af0(ushort *param_1,uint param_2,undefined4 *param_3)
 
 
 
-// 00a67c60  FUN_00a67c60
+// 00a67c60  hkConvexVerticesShape::vf0E
 
-void FUN_00a67c60(undefined4 *param_1)
+void hkConvexVerticesShape::vf0E(undefined4 *param_1)
 
 {
   int in_ECX;
@@ -11209,9 +11214,9 @@ void FUN_00a67d20(undefined4 *param_1,int param_2,int param_3)
 
 
 
-// 00a68080  FUN_00a68080
+// 00a68080  hkConvexVerticesShape::vf06
 
-void FUN_00a68080(undefined4 param_1,float param_2,undefined4 param_3)
+void hkConvexVerticesShape::vf06(undefined4 param_1,float param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -11222,9 +11227,9 @@ void FUN_00a68080(undefined4 param_1,float param_2,undefined4 param_3)
 
 
 
-// 00a680b0  FUN_00a680b0
+// 00a680b0  hkConvexVerticesShape::vf07
 
-void FUN_00a680b0(undefined1 *param_1,float *param_2,float *param_3)
+void hkConvexVerticesShape::vf07(undefined1 *param_1,float *param_2,float *param_3)
 
 {
   float fVar1;
@@ -11344,9 +11349,9 @@ LAB_00a682a4:
 
 
 
-// 00a68320  FUN_00a68320
+// 00a68320  hkConvexVerticesShape::vf01
 
-void FUN_00a68320(int *param_1)
+void hkConvexVerticesShape::vf01(int *param_1)
 
 {
   int in_ECX;
@@ -11368,12 +11373,13 @@ void FUN_00a68320(int *param_1)
 
 
 
-// 00a683e0  FUN_00a683e0
+// 00a683e0  hkConvexVerticesShape::ctor_dtor
 
 /* WARNING: Removing unreachable block (ram,0x00a68434) */
 
-void FUN_00a683e0(undefined4 param_1,undefined4 param_2,undefined4 param_3,int *param_4,
-                 undefined4 param_5)
+void hkConvexVerticesShape::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,int *param_4,
+               undefined4 param_5)
 
 {
   int iVar1;
@@ -11391,7 +11397,7 @@ void FUN_00a683e0(undefined4 param_1,undefined4 param_2,undefined4 param_3,int *
   *(undefined2 *)((int)in_ECX + 6) = 1;
   in_ECX[2] = 0;
   in_ECX[3] = 8;
-  *in_ECX = hkConvexVerticesShape::vftable;
+  *in_ECX = vftable;
   in_ECX[0x10] = 0;
   in_ECX[0x11] = 0;
   in_ECX[0x12] = 0x80000000;
@@ -11455,9 +11461,9 @@ void FUN_00a683e0(undefined4 param_1,undefined4 param_2,undefined4 param_3,int *
 
 
 
-// 00a68910  FUN_00a68910
+// 00a68910  hkConvexVerticesShape::vf05
 
-undefined4 FUN_00a68910(void)
+undefined4 hkConvexVerticesShape::vf05(void)
 
 {
   return 0x60;
@@ -11465,9 +11471,9 @@ undefined4 FUN_00a68910(void)
 
 
 
-// 00a68920  FUN_00a68920
+// 00a68920  hkBaseObject::ctor_dtor
 
-void FUN_00a68920(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   int iVar1;
@@ -11484,20 +11490,20 @@ void FUN_00a68920(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[0x10],(uVar2 & 0x3fffffff) * 0x30,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a68990  FUN_00a68990
+// 00a68990  hkConvexVerticesShape::vf00
 
-void FUN_00a68990(byte param_1)
+void hkConvexVerticesShape::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00a68920();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
@@ -11507,9 +11513,9 @@ void FUN_00a68990(byte param_1)
 
 
 
-// 00a68a20  FUN_00a68a20
+// 00a68a20  hkConvexTranslateShape::vf05
 
-int FUN_00a68a20(int param_1)
+int hkConvexTranslateShape::vf05(int param_1)
 
 {
   int iVar1;
@@ -11529,9 +11535,9 @@ int FUN_00a68a20(int param_1)
 
 
 
-// 00a68a70  FUN_00a68a70
+// 00a68a70  hkConvexTranslateShape::vf08
 
-void FUN_00a68a70(void)
+void hkConvexTranslateShape::vf08(void)
 
 {
   int in_ECX;
@@ -11544,9 +11550,9 @@ void FUN_00a68a70(void)
 
 
 
-// 00a68a80  FUN_00a68a80
+// 00a68a80  hkConvexTranslateShape::vf01
 
-void FUN_00a68a80(int *param_1)
+void hkConvexTranslateShape::vf01(int *param_1)
 
 {
   int in_ECX;
@@ -11559,9 +11565,9 @@ void FUN_00a68a80(int *param_1)
 
 
 
-// 00a68ac0  FUN_00a68ac0
+// 00a68ac0  hkConvexTranslateShape::vf04
 
-int FUN_00a68ac0(void)
+int hkConvexTranslateShape::vf04(void)
 
 {
   int in_ECX;
@@ -11571,9 +11577,9 @@ int FUN_00a68ac0(void)
 
 
 
-// 00a68ad0  FUN_00a68ad0
+// 00a68ad0  hkConvexTranslateShape::vf02
 
-float10 FUN_00a68ad0(float *param_1)
+float10 hkConvexTranslateShape::vf02(float *param_1)
 
 {
   int in_ECX;
@@ -11587,9 +11593,9 @@ float10 FUN_00a68ad0(float *param_1)
 
 
 
-// 00a68b20  FUN_00a68b20
+// 00a68b20  hkConvexTranslateShape::vf03
 
-void FUN_00a68b20(float *param_1,int param_2,undefined4 param_3)
+void hkConvexTranslateShape::vf03(float *param_1,int param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -11631,9 +11637,9 @@ void FUN_00a68b20(float *param_1,int param_2,undefined4 param_3)
 
 
 
-// 00a68bd0  FUN_00a68bd0
+// 00a68bd0  hkConvexTranslateShape::vf0B
 
-void FUN_00a68bd0(undefined4 param_1,float *param_2)
+void hkConvexTranslateShape::vf0B(undefined4 param_1,float *param_2)
 
 {
   int in_ECX;
@@ -11647,9 +11653,9 @@ void FUN_00a68bd0(undefined4 param_1,float *param_2)
 
 
 
-// 00a68c10  FUN_00a68c10
+// 00a68c10  hkConvexTranslateShape::vf0C
 
-void FUN_00a68c10(undefined4 param_1,int param_2,int param_3)
+void hkConvexTranslateShape::vf0C(undefined4 param_1,int param_2,int param_3)
 
 {
   float *pfVar1;
@@ -11696,9 +11702,9 @@ void FUN_00a68c10(undefined4 param_1,int param_2,int param_3)
 
 
 
-// 00a68d00  FUN_00a68d00
+// 00a68d00  hkConvexTranslateShape::vf0E
 
-void FUN_00a68d00(float *param_1)
+void hkConvexTranslateShape::vf0E(float *param_1)
 
 {
   int in_ECX;
@@ -11713,9 +11719,9 @@ void FUN_00a68d00(float *param_1)
 
 
 
-// 00a68d40  FUN_00a68d40
+// 00a68d40  hkConvexTranslateShape::vf0A
 
-void FUN_00a68d40(float *param_1)
+void hkConvexTranslateShape::vf0A(float *param_1)
 
 {
   int in_ECX;
@@ -11730,9 +11736,9 @@ void FUN_00a68d40(float *param_1)
 
 
 
-// 00a68d80  FUN_00a68d80
+// 00a68d80  hkConvexTranslateShape::vf09
 
-float * FUN_00a68d80(float *param_1)
+float * hkConvexTranslateShape::vf09(float *param_1)
 
 {
   float *pfVar1;
@@ -11794,9 +11800,9 @@ float * FUN_00a68d80(float *param_1)
 
 
 
-// 00a68ee0  FUN_00a68ee0
+// 00a68ee0  hkSingleShapeContainer::ctor_dtor
 
-void FUN_00a68ee0(int param_1,undefined4 *param_2)
+void hkSingleShapeContainer::ctor_dtor(int param_1,undefined4 *param_2)
 
 {
   undefined4 uVar1;
@@ -11808,7 +11814,7 @@ void FUN_00a68ee0(int param_1,undefined4 *param_2)
   in_ECX[4] = uVar1;
   in_ECX[3] = 0xc;
   *in_ECX = hkConvexTranslateShape::vftable;
-  in_ECX[5] = hkSingleShapeContainer::vftable;
+  in_ECX[5] = vftable;
   in_ECX[6] = param_1;
   if (*(short *)(param_1 + 4) != 0) {
     *(short *)(param_1 + 6) = *(short *)(param_1 + 6) + 1;
@@ -11824,9 +11830,9 @@ void FUN_00a68ee0(int param_1,undefined4 *param_2)
 
 
 
-// 00a68f50  FUN_00a68f50
+// 00a68f50  hkConvexTranslateShape::vf06
 
-void FUN_00a68f50(float *param_1,undefined4 param_2,float *param_3)
+void hkConvexTranslateShape::vf06(float *param_1,undefined4 param_2,float *param_3)
 
 {
   float fVar1;
@@ -11856,9 +11862,9 @@ void FUN_00a68f50(float *param_1,undefined4 param_2,float *param_3)
 
 
 
-// 00a69050  FUN_00a69050
+// 00a69050  hkConvexTranslateShape::vf07
 
-char * FUN_00a69050(char *param_1,float *param_2,int param_3)
+char * hkConvexTranslateShape::vf07(char *param_1,float *param_2,int param_3)
 
 {
   float fVar1;
@@ -11920,9 +11926,9 @@ char * FUN_00a69050(char *param_1,float *param_2,int param_3)
 
 
 
-// 00a691b0  FUN_00a691b0
+// 00a691b0  hkBaseObject::ctor_dtor
 
-void FUN_00a691b0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -11936,15 +11942,15 @@ void FUN_00a691b0(void)
     (**(code **)*puVar1)(1);
   }
   in_ECX[5] = hkShapeContainer::vftable;
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a69210  FUN_00a69210
+// 00a69210  hkConvexTranslateShape::vf00
 
-void FUN_00a69210(byte param_1)
+void hkConvexTranslateShape::vf00(byte param_1)
 
 {
   undefined4 *puVar1;
@@ -11968,9 +11974,9 @@ void FUN_00a69210(byte param_1)
 
 
 
-// 00a69290  FUN_00a69290
+// 00a69290  hkConvexTransformShape::vf08
 
-void FUN_00a69290(void)
+void hkConvexTransformShape::vf08(void)
 
 {
   int in_ECX;
@@ -11983,9 +11989,9 @@ void FUN_00a69290(void)
 
 
 
-// 00a692a0  FUN_00a692a0
+// 00a692a0  hkConvexTransformShape::vf01
 
-void FUN_00a692a0(int *param_1)
+void hkConvexTransformShape::vf01(int *param_1)
 
 {
   int in_ECX;
@@ -11998,9 +12004,9 @@ void FUN_00a692a0(int *param_1)
 
 
 
-// 00a692e0  FUN_00a692e0
+// 00a692e0  hkConvexTransformShape::vf04
 
-int FUN_00a692e0(void)
+int hkConvexTransformShape::vf04(void)
 
 {
   int in_ECX;
@@ -12010,9 +12016,9 @@ int FUN_00a692e0(void)
 
 
 
-// 00a69340  FUN_00a69340
+// 00a69340  hkSingleShapeContainer::ctor_dtor
 
-void FUN_00a69340(int param_1,undefined4 param_2)
+void hkSingleShapeContainer::ctor_dtor(int param_1,undefined4 param_2)
 
 {
   undefined4 *in_ECX;
@@ -12022,7 +12028,7 @@ void FUN_00a69340(int param_1,undefined4 param_2)
   in_ECX[2] = 0;
   in_ECX[3] = 0xd;
   *in_ECX = hkConvexTransformShape::vftable;
-  in_ECX[5] = hkSingleShapeContainer::vftable;
+  in_ECX[5] = vftable;
   in_ECX[6] = param_1;
   if (*(short *)(param_1 + 4) != 0) {
     *(short *)(param_1 + 6) = *(short *)(param_1 + 6) + 1;
@@ -12033,9 +12039,9 @@ void FUN_00a69340(int param_1,undefined4 param_2)
 
 
 
-// 00a693a0  FUN_00a693a0
+// 00a693a0  hkConvexTransformShape::vf06
 
-void FUN_00a693a0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void hkConvexTransformShape::vf06(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -12048,9 +12054,9 @@ void FUN_00a693a0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00a693e0  FUN_00a693e0
+// 00a693e0  hkConvexTransformShape::vf02
 
-float10 FUN_00a693e0(float *param_1)
+float10 hkConvexTransformShape::vf02(float *param_1)
 
 {
   float fVar1;
@@ -12092,9 +12098,9 @@ float10 FUN_00a693e0(float *param_1)
 
 
 
-// 00a69530  FUN_00a69530
+// 00a69530  hkConvexTransformShape::vf07
 
-char * FUN_00a69530(char *param_1,float *param_2,float *param_3)
+char * hkConvexTransformShape::vf07(char *param_1,float *param_2,float *param_3)
 
 {
   float fVar1;
@@ -12178,9 +12184,9 @@ char * FUN_00a69530(char *param_1,float *param_2,float *param_3)
 
 
 
-// 00a69710  FUN_00a69710
+// 00a69710  hkConvexTransformShape::vf03
 
-void FUN_00a69710(float *param_1,int param_2,undefined4 param_3)
+void hkConvexTransformShape::vf03(float *param_1,int param_2,undefined4 param_3)
 
 {
   float *pfVar1;
@@ -12259,9 +12265,9 @@ void FUN_00a69710(float *param_1,int param_2,undefined4 param_3)
 
 
 
-// 00a698e0  FUN_00a698e0
+// 00a698e0  hkConvexTransformShape::vf0B
 
-void FUN_00a698e0(float *param_1,float *param_2)
+void hkConvexTransformShape::vf0B(float *param_1,float *param_2)
 
 {
   float fVar1;
@@ -12300,9 +12306,9 @@ void FUN_00a698e0(float *param_1,float *param_2)
 
 
 
-// 00a699f0  FUN_00a699f0
+// 00a699f0  hkConvexTransformShape::vf0C
 
-void FUN_00a699f0(undefined4 param_1,int param_2,int param_3)
+void hkConvexTransformShape::vf0C(undefined4 param_1,int param_2,int param_3)
 
 {
   float fVar1;
@@ -12354,9 +12360,9 @@ void FUN_00a699f0(undefined4 param_1,int param_2,int param_3)
 
 
 
-// 00a69b50  FUN_00a69b50
+// 00a69b50  hkConvexTransformShape::vf0E
 
-void FUN_00a69b50(float *param_1)
+void hkConvexTransformShape::vf0E(float *param_1)
 
 {
   float fVar1;
@@ -12382,9 +12388,9 @@ void FUN_00a69b50(float *param_1)
 
 
 
-// 00a69bf0  FUN_00a69bf0
+// 00a69bf0  hkConvexTransformShape::vf0A
 
-void FUN_00a69bf0(float *param_1)
+void hkConvexTransformShape::vf0A(float *param_1)
 
 {
   int in_ECX;
@@ -12407,9 +12413,9 @@ void FUN_00a69bf0(float *param_1)
 
 
 
-// 00a69c80  FUN_00a69c80
+// 00a69c80  hkConvexTransformShape::vf09
 
-int FUN_00a69c80(int param_1)
+int hkConvexTransformShape::vf09(int param_1)
 
 {
   float fVar1;
@@ -12470,9 +12476,9 @@ int FUN_00a69c80(int param_1)
 
 
 
-// 00a69e20  FUN_00a69e20
+// 00a69e20  hkConvexTransformShape::vf05
 
-int FUN_00a69e20(int param_1)
+int hkConvexTransformShape::vf05(int param_1)
 
 {
   int iVar1;
@@ -12492,9 +12498,9 @@ int FUN_00a69e20(int param_1)
 
 
 
-// 00a69e70  FUN_00a69e70
+// 00a69e70  hkBaseObject::ctor_dtor
 
-void FUN_00a69e70(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -12508,15 +12514,15 @@ void FUN_00a69e70(void)
     (**(code **)*puVar1)(1);
   }
   in_ECX[5] = hkShapeContainer::vftable;
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a69ed0  FUN_00a69ed0
+// 00a69ed0  hkConvexTransformShape::vf00
 
-void FUN_00a69ed0(byte param_1)
+void hkConvexTransformShape::vf00(byte param_1)
 
 {
   undefined4 *puVar1;
@@ -12598,9 +12604,9 @@ void FUN_00a69f30(float *param_1,int param_2,int param_3,int param_4)
 
 
 
-// 00a6a0b0  FUN_00a6a0b0
+// 00a6a0b0  hkConvexPieceMeshShape::vf02
 
-undefined4 FUN_00a6a0b0(void)
+undefined4 hkConvexPieceMeshShape::vf02(void)
 
 {
   return 0;
@@ -12608,9 +12614,9 @@ undefined4 FUN_00a6a0b0(void)
 
 
 
-// 00a6a150  FUN_00a6a150
+// 00a6a150  hkBaseObject::ctor_dtor
 
-void FUN_00a6a150(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -12631,15 +12637,15 @@ void FUN_00a6a150(void)
     (**(code **)*puVar1)(1);
   }
   in_ECX[4] = hkShapeContainer::vftable;
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a6a1b0  FUN_00a6a1b0
+// 00a6a1b0  hkConvexPieceMeshShape::vf03
 
-int FUN_00a6a1b0(int param_1)
+int hkConvexPieceMeshShape::vf03(int param_1)
 
 {
   int in_ECX;
@@ -12653,9 +12659,9 @@ int FUN_00a6a1b0(int param_1)
 
 
 
-// 00a6a1d0  FUN_00a6a1d0
+// 00a6a1d0  hkConvexPieceMeshShape::vf05
 
-int FUN_00a6a1d0(uint param_1,int param_2)
+int hkConvexPieceMeshShape::vf05(uint param_1,int param_2)
 
 {
   int *piVar1;
@@ -12677,7 +12683,7 @@ int FUN_00a6a1d0(uint param_1,int param_2)
     iVar5 = 0;
   }
   else {
-    iVar5 = FUN_00a71990(*(undefined4 *)(in_ECX + 0x10));
+    iVar5 = hkShapeContainer::ctor_dtor(*(undefined4 *)(in_ECX + 0x10));
   }
   *(undefined4 *)(iVar5 + 0x20) = *(undefined4 *)(in_ECX + 0xc);
   iVar6 = *(int *)(in_ECX + 8);
@@ -12760,9 +12766,9 @@ int FUN_00a6a1d0(uint param_1,int param_2)
 
 
 
-// 00a6a440  FUN_00a6a440
+// 00a6a440  hkConvexPieceMeshShape::vf04
 
-void FUN_00a6a440(void)
+void hkConvexPieceMeshShape::vf04(void)
 
 {
   int in_ECX;
@@ -12775,9 +12781,9 @@ void FUN_00a6a440(void)
 
 
 
-// 00a6a480  FUN_00a6a480
+// 00a6a480  hkConvexPieceMeshShape::vf06
 
-void FUN_00a6a480(undefined4 param_1,undefined4 param_2,float *param_3)
+void hkConvexPieceMeshShape::vf06(undefined4 param_1,undefined4 param_2,float *param_3)
 
 {
   undefined1 *puVar1;
@@ -12854,9 +12860,9 @@ void FUN_00a6a480(undefined4 param_1,undefined4 param_2,float *param_3)
 
 
 
-// 00a6a6e0  FUN_00a6a6e0
+// 00a6a6e0  hkConvexPieceMeshShape::vf01
 
-void FUN_00a6a6e0(int *param_1)
+void hkConvexPieceMeshShape::vf01(int *param_1)
 
 {
   int iVar1;
@@ -12888,25 +12894,25 @@ void FUN_00a6a6e0(int *param_1)
 
 
 
-// 00a6a7e0  FUN_00a6a7e0
+// 00a6a7e0  hkConvexPieceMeshShape::vf00
 
-void FUN_00a6a7e0(void)
+void hkConvexPieceMeshShape::vf00(void)
 
 {
-  FUN_00a6a880();
+  vf00();
   return;
 }
 
 
 
-// 00a6a880  FUN_00a6a880
+// 00a6a880  hkConvexPieceMeshShape::vf00
 
-void FUN_00a6a880(byte param_1)
+void hkConvexPieceMeshShape::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00a6a150();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
@@ -12916,19 +12922,9 @@ void FUN_00a6a880(byte param_1)
 
 
 
-// 00a6a8d0  FUN_00a6a8d0
+// 00a6a8d0  hkConvexListShape::vf02
 
-undefined4 FUN_00a6a8d0(void)
-
-{
-  return 0;
-}
-
-
-
-// 00a6a8e0  FUN_00a6a8e0
-
-undefined4 FUN_00a6a8e0(void)
+undefined4 hkConvexListShape::vf02(void)
 
 {
   return 0;
@@ -12936,9 +12932,19 @@ undefined4 FUN_00a6a8e0(void)
 
 
 
-// 00a6a8f0  FUN_00a6a8f0
+// 00a6a8e0  hkConvexListShape::vf04
 
-int FUN_00a6a8f0(void)
+undefined4 hkConvexListShape::vf04(void)
+
+{
+  return 0;
+}
+
+
+
+// 00a6a8f0  hkConvexListShape::vf04
+
+int hkConvexListShape::vf04(void)
 
 {
   int in_ECX;
@@ -12951,9 +12957,9 @@ int FUN_00a6a8f0(void)
 
 
 
-// 00a6a900  FUN_00a6a900
+// 00a6a900  hkConvexListShape::vf0C
 
-void FUN_00a6a900(ushort *param_1,uint param_2,int param_3)
+void hkConvexListShape::vf0C(ushort *param_1,uint param_2,int param_3)
 
 {
   int in_ECX;
@@ -12979,9 +12985,9 @@ void FUN_00a6a900(ushort *param_1,uint param_2,int param_3)
 
 
 
-// 00a6a980  FUN_00a6a980
+// 00a6a980  hkConvexListShape::vf0A
 
-void FUN_00a6a980(void)
+void hkConvexListShape::vf0A(void)
 
 {
   int in_ECX;
@@ -12994,9 +13000,9 @@ void FUN_00a6a980(void)
 
 
 
-// 00a6a990  FUN_00a6a990
+// 00a6a990  hkConvexListShape::vf08
 
-int FUN_00a6a990(void)
+int hkConvexListShape::vf08(void)
 
 {
   int iVar1;
@@ -13018,9 +13024,9 @@ int FUN_00a6a990(void)
 
 
 
-// 00a6a9c0  FUN_00a6a9c0
+// 00a6a9c0  hkConvexListShape::vf09
 
-int FUN_00a6a9c0(int param_1)
+int hkConvexListShape::vf09(int param_1)
 
 {
   int *piVar1;
@@ -13133,9 +13139,9 @@ void FUN_00a6aa10(char param_1)
 
 
 
-// 00a6ac20  FUN_00a6ac20
+// 00a6ac20  hkConvexListShape::vf01
 
-undefined4 FUN_00a6ac20(void)
+undefined4 hkConvexListShape::vf01(void)
 
 {
   int in_ECX;
@@ -13145,9 +13151,9 @@ undefined4 FUN_00a6ac20(void)
 
 
 
-// 00a6ac30  FUN_00a6ac30
+// 00a6ac30  hkConvexListShape::vf03
 
-int FUN_00a6ac30(int param_1)
+int hkConvexListShape::vf03(int param_1)
 
 {
   int in_ECX;
@@ -13161,9 +13167,9 @@ int FUN_00a6ac30(int param_1)
 
 
 
-// 00a6ac50  FUN_00a6ac50
+// 00a6ac50  hkConvexListShape::vf05
 
-undefined4 FUN_00a6ac50(int param_1)
+undefined4 hkConvexListShape::vf05(int param_1)
 
 {
   int in_ECX;
@@ -13173,9 +13179,9 @@ undefined4 FUN_00a6ac50(int param_1)
 
 
 
-// 00a6ac60  FUN_00a6ac60
+// 00a6ac60  hkConvexListShape::vf0B
 
-void FUN_00a6ac60(float *param_1,float *param_2)
+void hkConvexListShape::vf0B(float *param_1,float *param_2)
 
 {
   float fVar1;
@@ -13215,9 +13221,9 @@ void FUN_00a6ac60(float *param_1,float *param_2)
 
 
 
-// 00a6adb0  FUN_00a6adb0
+// 00a6adb0  hkConvexListShape::vf06
 
-void FUN_00a6adb0(undefined4 param_1,float param_2,float *param_3)
+void hkConvexListShape::vf06(undefined4 param_1,float param_2,float *param_3)
 
 {
   float fVar1;
@@ -13290,9 +13296,9 @@ void FUN_00a6adb0(undefined4 param_1,float param_2,float *param_3)
 
 
 
-// 00a6af60  FUN_00a6af60
+// 00a6af60  hkConvexListShape::vf01
 
-void FUN_00a6af60(int *param_1)
+void hkConvexListShape::vf01(int *param_1)
 
 {
   int in_ECX;
@@ -13317,9 +13323,9 @@ void FUN_00a6af60(int *param_1)
 
 
 
-// 00a6afe0  FUN_00a6afe0
+// 00a6afe0  hkConvexListShape::vf07
 
-undefined4 FUN_00a6afe0(undefined4 param_1,undefined4 param_2,int param_3)
+undefined4 hkConvexListShape::vf07(undefined4 param_1,undefined4 param_2,int param_3)
 
 {
   undefined4 *puVar1;
@@ -13367,9 +13373,9 @@ undefined4 FUN_00a6afe0(undefined4 param_1,undefined4 param_2,int param_3)
 
 
 
-// 00a6b0e0  FUN_00a6b0e0
+// 00a6b0e0  hkConvexListShape::vf03
 
-void FUN_00a6b0e0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void hkConvexListShape::vf03(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 *puVar1;
@@ -13407,9 +13413,9 @@ void FUN_00a6b0e0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00a6b260  FUN_00a6b260
+// 00a6b260  hkBaseObject::ctor_dtor
 
-void FUN_00a6b260(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -13436,31 +13442,31 @@ void FUN_00a6b260(void)
     FUN_00a49ce0(in_ECX[0x11],iVar2 * 4,0x15);
   }
   in_ECX[5] = hkShapeContainer::vftable;
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a6b410  FUN_00a6b410
+// 00a6b410  hkConvexListShape::vf00
 
-void FUN_00a6b410(void)
+void hkConvexListShape::vf00(void)
 
 {
-  FUN_00a6b420();
+  vf00();
   return;
 }
 
 
 
-// 00a6b420  FUN_00a6b420
+// 00a6b420  hkConvexListShape::vf00
 
-void FUN_00a6b420(byte param_1)
+void hkConvexListShape::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00a6b260();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
@@ -13470,9 +13476,9 @@ void FUN_00a6b420(byte param_1)
 
 
 
-// 00a6b470  FUN_00a6b470
+// 00a6b470  hkCollisionFilterList::vf01
 
-void FUN_00a6b470(undefined1 *param_1,undefined4 param_2,undefined4 param_3)
+void hkCollisionFilterList::vf01(undefined1 *param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -13497,10 +13503,11 @@ void FUN_00a6b470(undefined1 *param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00a6b4d0  FUN_00a6b4d0
+// 00a6b4d0  hkCollisionFilterList::vf00
 
-void FUN_00a6b4d0(undefined1 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5,undefined4 param_6)
+void hkCollisionFilterList::vf00
+               (undefined1 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6)
 
 {
   int iVar1;
@@ -13526,10 +13533,11 @@ void FUN_00a6b4d0(undefined1 *param_1,undefined4 param_2,undefined4 param_3,unde
 
 
 
-// 00a6b540  FUN_00a6b540
+// 00a6b540  hkCollisionFilterList::vf00
 
-void FUN_00a6b540(undefined1 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5)
+void hkCollisionFilterList::vf00
+               (undefined1 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5)
 
 {
   int iVar1;
@@ -13555,9 +13563,9 @@ void FUN_00a6b540(undefined1 *param_1,undefined4 param_2,undefined4 param_3,unde
 
 
 
-// 00a6b5a0  FUN_00a6b5a0
+// 00a6b5a0  hkCollisionFilterList::vf01
 
-void FUN_00a6b5a0(undefined1 *param_1,undefined4 param_2,undefined4 param_3)
+void hkCollisionFilterList::vf01(undefined1 *param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -13589,15 +13597,15 @@ undefined4 FUN_00a6b6c0(void)
 {
   undefined4 local_50;
   
-  FUN_00a6bb60(0);
+  hkShapeCollectionFilter::ctor_dtor(0);
   return local_50;
 }
 
 
 
-// 00a6b6e0  FUN_00a6b6e0
+// 00a6b6e0  hkShapeCollectionFilter::ctor_dtor
 
-void FUN_00a6b6e0(int *param_1)
+void hkShapeCollectionFilter::ctor_dtor(int *param_1)
 
 {
   short *psVar1;
@@ -13610,7 +13618,7 @@ void FUN_00a6b6e0(int *param_1)
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
   in_ECX[2] = hkCollidableCollidableFilter::vftable;
-  in_ECX[3] = hkShapeCollectionFilter::vftable;
+  in_ECX[3] = vftable;
   in_ECX[4] = hkRayShapeCollectionFilter::vftable;
   in_ECX[5] = hkRayCollidableFilter::vftable;
   *in_ECX = hkCollisionFilterList::vftable;
@@ -13660,9 +13668,9 @@ void FUN_00a6b6e0(int *param_1)
 
 
 
-// 00a6b800  FUN_00a6b800
+// 00a6b800  hkBaseObject::ctor_dtor
 
-void FUN_00a6b800(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -13695,7 +13703,7 @@ void FUN_00a6b800(void)
   in_ECX[4] = hkRayShapeCollectionFilter::vftable;
   in_ECX[3] = hkShapeCollectionFilter::vftable;
   in_ECX[2] = hkCollidableCollidableFilter::vftable;
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
@@ -13756,16 +13764,16 @@ void FUN_00a6ba80(int *param_1)
 
 
 
-// 00a6bb60  FUN_00a6bb60
+// 00a6bb60  hkShapeCollectionFilter::ctor_dtor
 
-void FUN_00a6bb60(void)
+void hkShapeCollectionFilter::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
   in_ECX[2] = hkCollidableCollidableFilter::vftable;
-  in_ECX[3] = hkShapeCollectionFilter::vftable;
+  in_ECX[3] = vftable;
   in_ECX[4] = hkRayShapeCollectionFilter::vftable;
   in_ECX[5] = hkRayCollidableFilter::vftable;
   *in_ECX = hkCollisionFilterList::vftable;
@@ -13779,58 +13787,58 @@ void FUN_00a6bb60(void)
 
 
 
-// 00a6bbb0  FUN_00a6bbb0
+// 00a6bbb0  hkCollisionFilterList::vf01
 
-void FUN_00a6bbb0(void)
+void hkCollisionFilterList::vf01(void)
 
 {
-  FUN_00a6bbf0();
+  vf00();
   return;
 }
 
 
 
-// 00a6bbc0  FUN_00a6bbc0
+// 00a6bbc0  hkCollisionFilterList::vf01
 
-void FUN_00a6bbc0(void)
+void hkCollisionFilterList::vf01(void)
 
 {
-  FUN_00a6bbf0();
+  vf00();
   return;
 }
 
 
 
-// 00a6bbd0  FUN_00a6bbd0
+// 00a6bbd0  hkCollisionFilterList::vf00
 
-void FUN_00a6bbd0(void)
+void hkCollisionFilterList::vf00(void)
 
 {
-  FUN_00a6bbf0();
+  vf00();
   return;
 }
 
 
 
-// 00a6bbe0  FUN_00a6bbe0
+// 00a6bbe0  hkCollisionFilterList::vf00
 
-void FUN_00a6bbe0(void)
+void hkCollisionFilterList::vf00(void)
 
 {
-  FUN_00a6bbf0();
+  vf00();
   return;
 }
 
 
 
-// 00a6bbf0  FUN_00a6bbf0
+// 00a6bbf0  hkCollisionFilterList::vf00
 
-void FUN_00a6bbf0(byte param_1)
+void hkCollisionFilterList::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00a6b800();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
@@ -13840,9 +13848,9 @@ void FUN_00a6bbf0(byte param_1)
 
 
 
-// 00a6bc50  FUN_00a6bc50
+// 00a6bc50  hkBvShape::vf01
 
-void FUN_00a6bc50(int *param_1)
+void hkBvShape::vf01(int *param_1)
 
 {
   int in_ECX;
@@ -13855,9 +13863,9 @@ void FUN_00a6bc50(int *param_1)
 
 
 
-// 00a6bc90  FUN_00a6bc90
+// 00a6bc90  hkBvShape::vf04
 
-int FUN_00a6bc90(void)
+int hkBvShape::vf04(void)
 
 {
   int in_ECX;
@@ -13867,9 +13875,9 @@ int FUN_00a6bc90(void)
 
 
 
-// 00a6bca0  FUN_00a6bca0
+// 00a6bca0  hkBaseObject::ctor_dtor
 
-void FUN_00a6bca0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -13890,15 +13898,15 @@ void FUN_00a6bca0(void)
     (**(code **)*puVar1)(1);
   }
   in_ECX[5] = hkShapeContainer::vftable;
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a6bd00  FUN_00a6bd00
+// 00a6bd00  hkBvShape::vf06
 
-void FUN_00a6bd00(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void hkBvShape::vf06(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -13909,9 +13917,9 @@ void FUN_00a6bd00(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00a6bdb0  FUN_00a6bdb0
+// 00a6bdb0  hkBvShape::vf07
 
-char * FUN_00a6bdb0(char *param_1,undefined4 param_2,int param_3)
+char * hkBvShape::vf07(char *param_1,undefined4 param_2,int param_3)
 
 {
   undefined4 *puVar1;
@@ -13946,9 +13954,9 @@ char * FUN_00a6bdb0(char *param_1,undefined4 param_2,int param_3)
 
 
 
-// 00a6be50  FUN_00a6be50
+// 00a6be50  hkBvShape::vf03
 
-void FUN_00a6be50(undefined4 param_1,int param_2,undefined4 param_3)
+void hkBvShape::vf03(undefined4 param_1,int param_2,undefined4 param_3)
 
 {
   undefined4 *puVar1;
@@ -13986,14 +13994,14 @@ void FUN_00a6be50(undefined4 param_1,int param_2,undefined4 param_3)
 
 
 
-// 00a6bf20  FUN_00a6bf20
+// 00a6bf20  hkBvShape::vf00
 
-void FUN_00a6bf20(byte param_1)
+void hkBvShape::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00a6bca0();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
@@ -14003,9 +14011,9 @@ void FUN_00a6bf20(byte param_1)
 
 
 
-// 00a6bfa0  FUN_00a6bfa0
+// 00a6bfa0  hkBoxShape::vf01
 
-void FUN_00a6bfa0(int *param_1)
+void hkBoxShape::vf01(int *param_1)
 
 {
   (**(code **)(*param_1 + 4))("BoxShape",1);
@@ -14015,9 +14023,9 @@ void FUN_00a6bfa0(int *param_1)
 
 
 
-// 00a6bfd0  FUN_00a6bfd0
+// 00a6bfd0  hkBoxShape::vf08
 
-undefined4 FUN_00a6bfd0(void)
+undefined4 hkBoxShape::vf08(void)
 
 {
   return 8;
@@ -14025,9 +14033,9 @@ undefined4 FUN_00a6bfd0(void)
 
 
 
-// 00a6c050  FUN_00a6c050
+// 00a6c050  hkBoxShape::vf0A
 
-void FUN_00a6c050(undefined4 *param_1)
+void hkBoxShape::vf0A(undefined4 *param_1)
 
 {
   int in_ECX;
@@ -14041,9 +14049,9 @@ void FUN_00a6c050(undefined4 *param_1)
 
 
 
-// 00a6c070  FUN_00a6c070
+// 00a6c070  hkBoxShape::vf06
 
-void FUN_00a6c070(undefined4 param_1,float param_2,undefined4 param_3)
+void hkBoxShape::vf06(undefined4 param_1,float param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -14054,9 +14062,9 @@ void FUN_00a6c070(undefined4 param_1,float param_2,undefined4 param_3)
 
 
 
-// 00a6c0a0  FUN_00a6c0a0
+// 00a6c0a0  hkBoxShape::vf0B
 
-void FUN_00a6c0a0(uint *param_1,float *param_2)
+void hkBoxShape::vf0B(uint *param_1,float *param_2)
 
 {
   int in_ECX;
@@ -14097,9 +14105,9 @@ void FUN_00a6c0a0(uint *param_1,float *param_2)
 
 
 
-// 00a6c180  FUN_00a6c180
+// 00a6c180  hkBoxShape::vf0E
 
-void FUN_00a6c180(undefined4 *param_1)
+void hkBoxShape::vf0E(undefined4 *param_1)
 
 {
   param_1[3] = 0;
@@ -14111,9 +14119,9 @@ void FUN_00a6c180(undefined4 *param_1)
 
 
 
-// 00a6c1a0  FUN_00a6c1a0
+// 00a6c1a0  hkBoxShape::vf0C
 
-void FUN_00a6c1a0(ushort *param_1,uint param_2,float *param_3)
+void hkBoxShape::vf0C(ushort *param_1,uint param_2,float *param_3)
 
 {
   int iVar1;
@@ -14175,9 +14183,9 @@ void FUN_00a6c1a0(ushort *param_1,uint param_2,float *param_3)
 
 
 
-// 00a6c340  FUN_00a6c340
+// 00a6c340  hkBoxShape::vf09
 
-void FUN_00a6c340(float *param_1)
+void hkBoxShape::vf09(float *param_1)
 
 {
   float fVar1;
@@ -14232,9 +14240,9 @@ void FUN_00a6c340(float *param_1)
 
 
 
-// 00a6c610  FUN_00a6c610
+// 00a6c610  hkBoxShape::vf07
 
-void FUN_00a6c610(undefined1 *param_1,float *param_2,float *param_3)
+void hkBoxShape::vf07(undefined1 *param_1,float *param_2,float *param_3)
 
 {
   float fVar1;
@@ -14435,9 +14443,9 @@ LAB_00a6ca72:
 
 
 
-// 00a6cb20  FUN_00a6cb20
+// 00a6cb20  hkBoxShape::vf05
 
-undefined4 FUN_00a6cb20(void)
+undefined4 hkBoxShape::vf05(void)
 
 {
   return 0x30;
@@ -14445,9 +14453,9 @@ undefined4 FUN_00a6cb20(void)
 
 
 
-// 00a6cb30  FUN_00a6cb30
+// 00a6cb30  hkBoxShape::vf00
 
-void FUN_00a6cb30(byte param_1)
+void hkBoxShape::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -14462,9 +14470,9 @@ void FUN_00a6cb30(byte param_1)
 
 
 
-// 00a6cb70  FUN_00a6cb70
+// 00a6cb70  hkClosestRayHitCollector::vf00
 
-void FUN_00a6cb70(int param_1,undefined4 *param_2)
+void hkClosestRayHitCollector::vf00(int param_1,undefined4 *param_2)
 
 {
   int iVar1;
@@ -14492,9 +14500,9 @@ void FUN_00a6cb70(int param_1,undefined4 *param_2)
 
 
 
-// 00a6cbe0  FUN_00a6cbe0
+// 00a6cbe0  hkWorldRayCaster::vf01
 
-float10 FUN_00a6cbe0(int param_1,int param_2)
+float10 hkWorldRayCaster::vf01(int param_1,int param_2)
 
 {
   float *pfVar1;
@@ -14940,9 +14948,9 @@ int FUN_00a6d450(void)
 
 
 
-// 00a6d4b0  FUN_00a6d4b0
+// 00a6d4b0  hkAllRayHitCollector::vf00
 
-void FUN_00a6d4b0(int param_1,undefined4 *param_2)
+void hkAllRayHitCollector::vf00(int param_1,undefined4 *param_2)
 
 {
   int iVar1;
@@ -15156,9 +15164,9 @@ int FUN_00a6d990(void)
 
 
 
-// 00a6da40  FUN_00a6da40
+// 00a6da40  hkAllCdPointCollector::vf01
 
-void FUN_00a6da40(undefined4 *param_1)
+void hkAllCdPointCollector::vf01(undefined4 *param_1)
 
 {
   int iVar1;
@@ -15307,9 +15315,9 @@ void FUN_00a6db20(int param_1,int param_2,int param_3,undefined4 param_4)
 
 
 
-// 00a6dd30  FUN_00a6dd30
+// 00a6dd30  MeshShape::vf04
 
-int FUN_00a6dd30(void)
+int MeshShape::vf04(void)
 
 {
   int in_ECX;
@@ -15322,9 +15330,9 @@ int FUN_00a6dd30(void)
 
 
 
-// 00a6dd40  FUN_00a6dd40
+// 00a6dd40  hkTriSampledHeightFieldCollection::vf01
 
-void FUN_00a6dd40(int *param_1)
+void hkTriSampledHeightFieldCollection::vf01(int *param_1)
 
 {
   (**(code **)(*param_1 + 4))("Collection",1);
@@ -15334,9 +15342,9 @@ void FUN_00a6dd40(int *param_1)
 
 
 
-// 00a6dd70  FUN_00a6dd70
+// 00a6dd70  hkShapeContainer::ctor_dtor
 
-void FUN_00a6dd70(undefined4 param_1)
+void hkShapeContainer::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -15344,7 +15352,7 @@ void FUN_00a6dd70(undefined4 param_1)
   *(undefined2 *)((int)in_ECX + 6) = 1;
   in_ECX[2] = 0;
   in_ECX[3] = param_1;
-  in_ECX[4] = hkShapeContainer::vftable;
+  in_ECX[4] = vftable;
   *in_ECX = hkShapeCollection::vftable;
   in_ECX[4] = hkShapeCollection::vftable;
   *(undefined1 *)(in_ECX + 5) = 0;
@@ -15353,9 +15361,9 @@ void FUN_00a6dd70(undefined4 param_1)
 
 
 
-// 00a6dda0  FUN_00a6dda0
+// 00a6dda0  MeshShape::vf07
 
-void FUN_00a6dda0(undefined4 param_1,int param_2,int param_3)
+void MeshShape::vf07(undefined4 param_1,int param_2,int param_3)
 
 {
   undefined4 *puVar1;
@@ -15422,9 +15430,9 @@ void FUN_00a6dda0(undefined4 param_1,int param_2,int param_3)
 
 
 
-// 00a6df20  FUN_00a6df20
+// 00a6df20  hkShapeCollection::vf06
 
-void FUN_00a6df20(undefined4 param_1,undefined4 param_2,float *param_3)
+void hkShapeCollection::vf06(undefined4 param_1,undefined4 param_2,float *param_3)
 
 {
   float fVar1;
@@ -15530,9 +15538,9 @@ void FUN_00a6df20(undefined4 param_1,undefined4 param_2,float *param_3)
 
 
 
-// 00a6e150  FUN_00a6e150
+// 00a6e150  MeshShape::vf02
 
-float10 FUN_00a6e150(undefined4 param_1)
+float10 MeshShape::vf02(undefined4 param_1)
 
 {
   undefined4 *puVar1;
@@ -15574,9 +15582,9 @@ float10 FUN_00a6e150(undefined4 param_1)
 
 
 
-// 00a6e240  FUN_00a6e240
+// 00a6e240  MeshShape::vf03
 
-void FUN_00a6e240(int param_1,int param_2,undefined4 param_3)
+void MeshShape::vf03(int param_1,int param_2,undefined4 param_3)
 
 {
   undefined4 *puVar1;
@@ -15657,9 +15665,9 @@ float10 FUN_00a6e3a0(float param_1,float param_2)
 
 
 
-// 00a6e3d0  FUN_00a6e3d0
+// 00a6e3d0  hkClosestCdPointCollector::vf01
 
-void FUN_00a6e3d0(undefined4 *param_1)
+void hkClosestCdPointCollector::vf01(undefined4 *param_1)
 
 {
   int iVar1;
@@ -15694,9 +15702,9 @@ void FUN_00a6e3d0(undefined4 *param_1)
 
 
 
-// 00a6e480  FUN_00a6e480
+// 00a6e480  hkShape::vf02
 
-float10 FUN_00a6e480(float *param_1)
+float10 hkShape::vf02(float *param_1)
 
 {
   int *in_ECX;
@@ -15754,9 +15762,9 @@ float10 FUN_00a6e480(float *param_1)
 
 
 
-// 00a6e600  FUN_00a6e600
+// 00a6e600  hkConvexShape::vf0D
 
-undefined4 FUN_00a6e600(void)
+undefined4 hkConvexShape::vf0D(void)
 
 {
   return 2;
@@ -15764,9 +15772,9 @@ undefined4 FUN_00a6e600(void)
 
 
 
-// 00a6e610  FUN_00a6e610
+// 00a6e610  hkConvexShape::vf02
 
-float10 FUN_00a6e610(float *param_1)
+float10 hkConvexShape::vf02(float *param_1)
 
 {
   int *in_ECX;
@@ -15781,9 +15789,9 @@ float10 FUN_00a6e610(float *param_1)
 
 
 
-// 00a6e670  FUN_00a6e670
+// 00a6e670  hkConvexShape::vf0E
 
-void FUN_00a6e670(float *param_1)
+void hkConvexShape::vf0E(float *param_1)
 
 {
   int *in_ECX;
@@ -15806,9 +15814,9 @@ void FUN_00a6e670(float *param_1)
 
 
 
-// 00a6e700  FUN_00a6e700
+// 00a6e700  hkConvexShape::vf03
 
-void FUN_00a6e700(undefined4 param_1,int param_2,undefined4 *param_3)
+void hkConvexShape::vf03(undefined4 param_1,int param_2,undefined4 *param_3)
 
 {
   float *pfVar1;
@@ -15846,9 +15854,9 @@ void FUN_00a6e700(undefined4 param_1,int param_2,undefined4 *param_3)
 
 
 
-// 00a6e9f0  FUN_00a6e9f0
+// 00a6e9f0  hkSampledHeightFieldShape::ctor_dtor
 
-void FUN_00a6e9f0(float *param_1)
+void hkSampledHeightFieldShape::ctor_dtor(float *param_1)
 
 {
   float fVar1;
@@ -15860,7 +15868,7 @@ void FUN_00a6e9f0(float *param_1)
   *(undefined2 *)((int)in_ECX + 6) = 1;
   in_ECX[2] = 0;
   in_ECX[3] = 0x16;
-  *in_ECX = hkSampledHeightFieldShape::vftable;
+  *in_ECX = vftable;
   in_ECX[4] = param_1[4];
   in_ECX[5] = param_1[5];
   fVar2 = param_1[7];
@@ -15902,9 +15910,9 @@ void FUN_00a6e9f0(float *param_1)
 
 
 
-// 00a6eb40  FUN_00a6eb40
+// 00a6eb40  hkSampledHeightFieldShape::vf06
 
-void FUN_00a6eb40(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void hkSampledHeightFieldShape::vf06(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   float fVar1;
@@ -16823,9 +16831,9 @@ LAB_00a70481:
 
 
 
-// 00a704a0  FUN_00a704a0
+// 00a704a0  hkSampledHeightFieldShape::vf07
 
-void FUN_00a704a0(undefined1 *param_1,undefined4 param_2,int param_3)
+void hkSampledHeightFieldShape::vf07(undefined1 *param_1,undefined4 param_2,int param_3)
 
 {
   undefined **local_10;
@@ -16844,9 +16852,9 @@ void FUN_00a704a0(undefined1 *param_1,undefined4 param_2,int param_3)
 
 
 
-// 00a704f0  FUN_00a704f0
+// 00a704f0  hkSampledHeightFieldShape::vf03
 
-void FUN_00a704f0(undefined4 param_1,undefined4 param_2,int param_3)
+void hkSampledHeightFieldShape::vf03(undefined4 param_1,undefined4 param_2,int param_3)
 
 {
   undefined **local_c;
@@ -16862,9 +16870,9 @@ void FUN_00a704f0(undefined4 param_1,undefined4 param_2,int param_3)
 
 
 
-// 00a70540  FUN_00a70540
+// 00a70540  hkSampledHeightFieldShape::vf09
 
-void FUN_00a70540(float *param_1,undefined4 param_2,undefined4 param_3)
+void hkSampledHeightFieldShape::vf09(float *param_1,undefined4 param_2,undefined4 param_3)
 
 {
   float fVar1;
@@ -16896,9 +16904,9 @@ void FUN_00a70540(float *param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00a70850  FUN_00a70850
+// 00a70850  _anon_26F867D7::NearestHitCollector::vf00
 
-void FUN_00a70850(undefined4 param_1,undefined4 *param_2)
+void _anon_26F867D7::NearestHitCollector::vf00(undefined4 param_1,undefined4 *param_2)
 
 {
   undefined4 *puVar1;
@@ -16922,25 +16930,9 @@ void FUN_00a70850(undefined4 param_1,undefined4 *param_2)
 
 
 
-// 00a708b0  FUN_00a708b0
+// 00a708b0  _anon_26F867D7::NearestHitCollector::vf01
 
-void FUN_00a708b0(byte param_1)
-
-{
-  undefined4 *in_ECX;
-  
-  *in_ECX = hkRayHitCollector::vftable;
-  if ((param_1 & 1) != 0) {
-    thunk_FUN_00401f40();
-  }
-  return;
-}
-
-
-
-// 00a708d0  FUN_00a708d0
-
-void FUN_00a708d0(byte param_1)
+void _anon_26F867D7::NearestHitCollector::vf01(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -16954,9 +16946,25 @@ void FUN_00a708d0(byte param_1)
 
 
 
-// 00a708f0  FUN_00a708f0
+// 00a708d0  _anon_26F867D7::RotateNormalHitCollector::vf01
 
-void FUN_00a708f0(int param_1,float *param_2)
+void _anon_26F867D7::RotateNormalHitCollector::vf01(byte param_1)
+
+{
+  undefined4 *in_ECX;
+  
+  *in_ECX = hkRayHitCollector::vftable;
+  if ((param_1 & 1) != 0) {
+    thunk_FUN_00401f40();
+  }
+  return;
+}
+
+
+
+// 00a708f0  _anon_26F867D7::RotateNormalHitCollector::vf00
+
+void _anon_26F867D7::RotateNormalHitCollector::vf00(int param_1,float *param_2)
 
 {
   float fVar1;
@@ -17464,9 +17472,9 @@ void FUN_00a71690(float *param_1,int param_2,int param_3,float *param_4)
 
 
 
-// 00a71800  FUN_00a71800
+// 00a71800  hkConvexPieceShape::vf08
 
-undefined4 FUN_00a71800(void)
+undefined4 hkConvexPieceShape::vf08(void)
 
 {
   int in_ECX;
@@ -17476,9 +17484,9 @@ undefined4 FUN_00a71800(void)
 
 
 
-// 00a71810  FUN_00a71810
+// 00a71810  hkConvexPieceShape::vf04
 
-int FUN_00a71810(void)
+int hkConvexPieceShape::vf04(void)
 
 {
   int in_ECX;
@@ -17491,9 +17499,9 @@ int FUN_00a71810(void)
 
 
 
-// 00a71820  FUN_00a71820
+// 00a71820  hkConvexPieceShape::vf02
 
-undefined4 FUN_00a71820(void)
+undefined4 hkConvexPieceShape::vf02(void)
 
 {
   return 0;
@@ -17501,9 +17509,9 @@ undefined4 FUN_00a71820(void)
 
 
 
-// 00a71830  FUN_00a71830
+// 00a71830  hkConvexPieceShape::vf03
 
-int FUN_00a71830(int param_1)
+int hkConvexPieceShape::vf03(int param_1)
 
 {
   int in_ECX;
@@ -17517,9 +17525,9 @@ int FUN_00a71830(int param_1)
 
 
 
-// 00a71850  FUN_00a71850
+// 00a71850  hkConvexPieceShape::vf05
 
-void FUN_00a71850(int param_1,undefined4 param_2)
+void hkConvexPieceShape::vf05(int param_1,undefined4 param_2)
 
 {
   int in_ECX;
@@ -17531,9 +17539,9 @@ void FUN_00a71850(int param_1,undefined4 param_2)
 
 
 
-// 00a71880  FUN_00a71880
+// 00a71880  hkConvexPieceShape::vf0A
 
-void FUN_00a71880(undefined4 *param_1)
+void hkConvexPieceShape::vf0A(undefined4 *param_1)
 
 {
   undefined4 *puVar1;
@@ -17549,9 +17557,9 @@ void FUN_00a71880(undefined4 *param_1)
 
 
 
-// 00a718a0  FUN_00a718a0
+// 00a718a0  hkConvexPieceShape::vf09
 
-void FUN_00a718a0(int param_1)
+void hkConvexPieceShape::vf09(int param_1)
 
 {
   int in_ECX;
@@ -17581,9 +17589,9 @@ void FUN_00a718a0(int param_1)
 
 
 
-// 00a718f0  FUN_00a718f0
+// 00a718f0  hkConvexPieceShape::vf0C
 
-void FUN_00a718f0(ushort *param_1,int param_2,undefined4 *param_3)
+void hkConvexPieceShape::vf0C(ushort *param_1,int param_2,undefined4 *param_3)
 
 {
   int iVar1;
@@ -17615,9 +17623,9 @@ void FUN_00a718f0(ushort *param_1,int param_2,undefined4 *param_3)
 
 
 
-// 00a71990  FUN_00a71990
+// 00a71990  hkShapeContainer::ctor_dtor
 
-void FUN_00a71990(undefined4 param_1)
+void hkShapeContainer::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -17626,7 +17634,7 @@ void FUN_00a71990(undefined4 param_1)
   *(undefined2 *)((int)in_ECX + 6) = 1;
   in_ECX[2] = 0;
   in_ECX[3] = 0xf;
-  in_ECX[5] = hkShapeContainer::vftable;
+  in_ECX[5] = vftable;
   *in_ECX = hkConvexPieceShape::vftable;
   in_ECX[5] = hkConvexPieceShape::vftable;
   return;
@@ -17634,9 +17642,9 @@ void FUN_00a71990(undefined4 param_1)
 
 
 
-// 00a719d0  FUN_00a719d0
+// 00a719d0  hkConvexPieceShape::vf06
 
-void FUN_00a719d0(float *param_1,float param_2,float *param_3)
+void hkConvexPieceShape::vf06(float *param_1,float param_2,float *param_3)
 
 {
   float fVar1;
@@ -17734,9 +17742,9 @@ void FUN_00a719d0(float *param_1,float param_2,float *param_3)
 
 
 
-// 00a71c00  FUN_00a71c00
+// 00a71c00  hkConvexPieceShape::vf0B
 
-void FUN_00a71c00(float *param_1,float *param_2)
+void hkConvexPieceShape::vf0B(float *param_1,float *param_2)
 
 {
   float fVar1;
@@ -17784,9 +17792,9 @@ void FUN_00a71c00(float *param_1,float *param_2)
 
 
 
-// 00a71d20  FUN_00a71d20
+// 00a71d20  hkConvexPieceShape::vf07
 
-void FUN_00a71d20(undefined4 param_1,int param_2,int param_3)
+void hkConvexPieceShape::vf07(undefined4 param_1,int param_2,int param_3)
 
 {
   undefined4 *puVar1;
@@ -17859,9 +17867,9 @@ LAB_00a71dbe:
 
 
 
-// 00a71e60  FUN_00a71e60
+// 00a71e60  hkConvexPieceShape::vf03
 
-void FUN_00a71e60(int param_1,int param_2,undefined4 param_3)
+void hkConvexPieceShape::vf03(int param_1,int param_2,undefined4 param_3)
 
 {
   undefined4 *puVar1;
@@ -17926,20 +17934,20 @@ LAB_00a71ef0:
 
 
 
-// 00a71f80  FUN_00a71f80
+// 00a71f80  hkConvexPieceShape::vf00
 
-void FUN_00a71f80(void)
+void hkConvexPieceShape::vf00(void)
 
 {
-  FUN_00a71fc0();
+  vf00();
   return;
 }
 
 
 
-// 00a71fc0  FUN_00a71fc0
+// 00a71fc0  hkConvexPieceShape::vf00
 
-void FUN_00a71fc0(byte param_1)
+void hkConvexPieceShape::vf00(byte param_1)
 
 {
   undefined4 *puVar1;
@@ -17996,9 +18004,10 @@ int FUN_00a72010(int param_1,int param_2,int param_3)
 
 
 
-// 00a720b0  FUN_00a720b0
+// 00a720b0  hkBvTreeStreamAgent::vf02
 
-void FUN_00a720b0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkBvTreeStreamAgent::vf02
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   FUN_00a8d770(param_1,param_2,param_3,param_4);
@@ -18007,9 +18016,10 @@ void FUN_00a720b0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00a720d0  FUN_00a720d0
+// 00a720d0  hkBvTreeStreamAgent::vf03
 
-void FUN_00a720d0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkBvTreeStreamAgent::vf03
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   FUN_00a8d560(param_1,param_2,param_3,param_4);
@@ -18018,10 +18028,11 @@ void FUN_00a720d0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00a720f0  FUN_00a720f0
+// 00a720f0  hkBvTreeStreamAgent::vf04
 
-void FUN_00a720f0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5)
+void hkBvTreeStreamAgent::vf04
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5)
 
 {
   FUN_00a8d380(param_1,param_2,param_3,param_4,param_5);
@@ -18030,9 +18041,9 @@ void FUN_00a720f0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00a72120  FUN_00a72120
+// 00a72120  hkBvTreeStreamAgent::vf06
 
-void FUN_00a72120(undefined4 param_1)
+void hkBvTreeStreamAgent::vf06(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -18044,9 +18055,9 @@ void FUN_00a72120(undefined4 param_1)
 
 
 
-// 00a72150  FUN_00a72150
+// 00a72150  hkBvTreeStreamAgent::vf08
 
-void FUN_00a72150(undefined4 param_1)
+void hkBvTreeStreamAgent::vf08(undefined4 param_1)
 
 {
   int in_ECX;
@@ -18057,9 +18068,9 @@ void FUN_00a72150(undefined4 param_1)
 
 
 
-// 00a72170  FUN_00a72170
+// 00a72170  hkBvTreeStreamAgent::vf09
 
-void FUN_00a72170(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void hkBvTreeStreamAgent::vf09(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -18070,9 +18081,10 @@ void FUN_00a72170(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00a721a0  FUN_00a721a0
+// 00a721a0  hkBvTreeStreamAgent::vf07
 
-void FUN_00a721a0(undefined4 param_1,undefined4 *param_2,undefined4 param_3,undefined4 param_4)
+void hkBvTreeStreamAgent::vf07
+               (undefined4 param_1,undefined4 *param_2,undefined4 param_3,undefined4 param_4)
 
 {
   int *piVar1;
@@ -18109,9 +18121,9 @@ void FUN_00a721a0(undefined4 param_1,undefined4 *param_2,undefined4 param_3,unde
 
 
 
-// 00a72210  FUN_00a72210
+// 00a72210  hkBvTreeStreamAgent::vf01
 
-void FUN_00a72210(int *param_1)
+void hkBvTreeStreamAgent::vf01(int *param_1)
 
 {
   int in_ECX;
@@ -18128,16 +18140,17 @@ void FUN_00a72210(int *param_1)
 
 
 
-// 00a72270  FUN_00a72270
+// 00a72270  hkBvTreeStreamAgent::ctor_dtor
 
-void FUN_00a72270(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4)
+void hkBvTreeStreamAgent::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4)
 
 {
   undefined4 *in_ECX;
   
   in_ECX[2] = param_4;
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkBvTreeStreamAgent::vftable;
+  *in_ECX = vftable;
   in_ECX[0xc] = 0;
   in_ECX[0xd] = 0;
   in_ECX[0xe] = 0x80000000;
@@ -18156,9 +18169,10 @@ void FUN_00a72270(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
 
 
 
-// 00a72310  FUN_00a72310
+// 00a72310  hkBvTreeStreamAgent::vf05
 
-void FUN_00a72310(undefined4 *param_1,undefined4 *param_2,int param_3,undefined4 param_4)
+void hkBvTreeStreamAgent::vf05
+               (undefined4 *param_1,undefined4 *param_2,int param_3,undefined4 param_4)
 
 {
   undefined4 *puVar1;
@@ -18603,9 +18617,11 @@ LAB_00a730d5:
 
 
 
-// 00a73100  FUN_00a73100
+// 00a73100  hkSymmetricAgent<hkBvTreeStreamAgent>::ctor_dtor
 
-undefined4 * FUN_00a73100(undefined4 param_1,undefined4 param_2,int param_3,int param_4)
+undefined4 *
+hkSymmetricAgent<hkBvTreeStreamAgent>::ctor_dtor
+          (undefined4 param_1,undefined4 param_2,int param_3,int param_4)
 
 {
   int iVar1;
@@ -18615,8 +18631,8 @@ undefined4 * FUN_00a73100(undefined4 param_1,undefined4 param_2,int param_3,int 
     TlsGetValue(DAT_0195b754);
     puVar2 = (undefined4 *)FUN_00a49c70(0x40,0x1d);
     *(undefined2 *)(puVar2 + 1) = 0x40;
-    FUN_00a72270(param_2,param_1,param_3,0);
-    *puVar2 = hkSymmetricAgent<hkBvTreeStreamAgent>::vftable;
+    hkBvTreeStreamAgent::ctor_dtor(param_2,param_1,param_3,0);
+    *puVar2 = vftable;
     return puVar2;
   }
   iVar1 = (**(code **)(**(int **)(param_3 + 0xc) + 8))(param_1,param_2,param_3);
@@ -18625,7 +18641,7 @@ undefined4 * FUN_00a73100(undefined4 param_1,undefined4 param_2,int param_3,int 
       TlsGetValue(DAT_0195b754);
       iVar1 = FUN_00a49c70(0x38,0x1d);
       *(undefined2 *)(iVar1 + 4) = 0x38;
-      puVar2 = (undefined4 *)FUN_00a8a070(param_1,param_2,param_3,param_4);
+      puVar2 = (undefined4 *)hkShapeCollectionAgent::ctor_dtor(param_1,param_2,param_3,param_4);
       return puVar2;
     }
     if (iVar1 != 2) {
@@ -18635,7 +18651,7 @@ undefined4 * FUN_00a73100(undefined4 param_1,undefined4 param_2,int param_3,int 
   TlsGetValue(DAT_0195b754);
   iVar1 = FUN_00a49c70(0x40,0x1d);
   *(undefined2 *)(iVar1 + 4) = 0x40;
-  puVar2 = (undefined4 *)FUN_00a72270(param_1,param_2,param_3,param_4);
+  puVar2 = (undefined4 *)hkBvTreeStreamAgent::ctor_dtor(param_1,param_2,param_3,param_4);
   return puVar2;
 }
 
@@ -18654,9 +18670,9 @@ void FUN_00a73230(void)
   undefined1 local_3;
   
   local_14 = &LAB_00a731e0;
-  local_10 = FUN_00a73860;
-  local_c = FUN_00a738a0;
-  local_8 = FUN_00a738e0;
+  local_10 = hkSymmetricAgentFlipBodyCollector::ctor_dtor;
+  local_c = hkSymmetricAgentFlipCollector::ctor_dtor;
+  local_8 = hkSymmetricAgentFlipCastCollector::ctor_dtor;
   local_4 = 1;
   local_3 = 1;
   FUN_00a90fe0(&local_14,0x13,1);
@@ -18685,9 +18701,9 @@ void FUN_00a732c0(void)
   undefined1 local_3;
   
   local_14 = &LAB_00a731e0;
-  local_10 = FUN_00a73860;
-  local_c = FUN_00a738a0;
-  local_8 = FUN_00a738e0;
+  local_10 = hkSymmetricAgentFlipBodyCollector::ctor_dtor;
+  local_c = hkSymmetricAgentFlipCollector::ctor_dtor;
+  local_8 = hkSymmetricAgentFlipCastCollector::ctor_dtor;
   local_4 = 1;
   local_3 = 1;
   FUN_00a90fe0(&local_14,0x13,0x14);
@@ -18716,13 +18732,13 @@ void FUN_00a73450(void)
   undefined1 local_3;
   
   local_14 = (code *)&LAB_00a73350;
-  local_10 = FUN_00a73860;
-  local_c = FUN_00a738a0;
-  local_8 = FUN_00a738e0;
+  local_10 = hkSymmetricAgentFlipBodyCollector::ctor_dtor;
+  local_c = hkSymmetricAgentFlipCollector::ctor_dtor;
+  local_8 = hkSymmetricAgentFlipCastCollector::ctor_dtor;
   local_4 = 1;
   local_3 = 1;
   FUN_00a90fe0(&local_14,0x13,0x11);
-  local_14 = FUN_00a73100;
+  local_14 = hkSymmetricAgent<hkBvTreeStreamAgent>::ctor_dtor;
   local_10 = FUN_00a8d770;
   local_c = FUN_00a8d560;
   local_8 = FUN_00a8d380;
@@ -18734,9 +18750,9 @@ void FUN_00a73450(void)
 
 
 
-// 00a73680  FUN_00a73680
+// 00a73680  hkCollisionAgent::vf07
 
-void FUN_00a73680(void)
+void hkCollisionAgent::vf07(void)
 
 {
   return;
@@ -18789,9 +18805,10 @@ void FUN_00a73740(int param_1,int param_2,float param_3,float *param_4)
 
 
 
-// 00a73860  FUN_00a73860
+// 00a73860  hkSymmetricAgentFlipBodyCollector::ctor_dtor
 
-void FUN_00a73860(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentFlipBodyCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -18800,16 +18817,17 @@ void FUN_00a73860(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   
   local_4 = param_4;
   local_8 = 0;
-  local_c = hkSymmetricAgentFlipBodyCollector::vftable;
+  local_c = vftable;
   FUN_00a8d770(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a738a0  FUN_00a738a0
+// 00a738a0  hkSymmetricAgentFlipCollector::ctor_dtor
 
-void FUN_00a738a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentFlipCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -18818,17 +18836,18 @@ void FUN_00a738a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   
   local_8 = 0x7f7fffee;
   local_4 = param_4;
-  local_c = hkSymmetricAgentFlipCollector::vftable;
+  local_c = vftable;
   FUN_00a8d560(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a738e0  FUN_00a738e0
+// 00a738e0  hkSymmetricAgentFlipCastCollector::ctor_dtor
 
-void FUN_00a738e0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-                 int param_5)
+void hkSymmetricAgentFlipCastCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               int param_5)
 
 {
   float fVar1;
@@ -18872,13 +18891,13 @@ void FUN_00a738e0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
   local_98 = param_3[10];
   local_94 = param_3[0xb];
   local_90 = param_4;
-  local_b0 = hkSymmetricAgentFlipCastCollector::vftable;
+  local_b0 = vftable;
   local_30 = -fVar1;
   if (param_5 == 0) {
     FUN_00a8d380(param_2,param_1,local_50,&local_b0,0);
     return;
   }
-  local_80 = hkSymmetricAgentFlipCastCollector::vftable;
+  local_80 = vftable;
   local_7c = 0x7f7fffee;
   local_70 = param_3[8];
   local_6c = param_3[9];
@@ -18938,9 +18957,9 @@ void FUN_00a73aa0(int param_1,int param_2,int param_3,undefined4 param_4)
 
 
 
-// 00a73b80  FUN_00a73b80
+// 00a73b80  hkCollisionAgent::vf00
 
-void FUN_00a73b80(byte param_1)
+void hkCollisionAgent::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -18955,9 +18974,9 @@ void FUN_00a73b80(byte param_1)
 
 
 
-// 00a73c00  FUN_00a73c00
+// 00a73c00  hkSymmetricAgentFlipCollector::vf00
 
-void FUN_00a73c00(byte param_1)
+void hkSymmetricAgentFlipCollector::vf00(byte param_1)
 
 {
   LPVOID pvVar1;
@@ -18978,9 +18997,9 @@ void FUN_00a73c00(byte param_1)
 
 
 
-// 00a73c90  FUN_00a73c90
+// 00a73c90  hkSymmetricAgentFlipCastCollector::vf00
 
-void FUN_00a73c90(byte param_1)
+void hkSymmetricAgentFlipCastCollector::vf00(byte param_1)
 
 {
   LPVOID pvVar1;
@@ -19001,9 +19020,9 @@ void FUN_00a73c90(byte param_1)
 
 
 
-// 00a73d20  FUN_00a73d20
+// 00a73d20  hkSymmetricAgentFlipBodyCollector::vf00
 
-void FUN_00a73d20(byte param_1)
+void hkSymmetricAgentFlipBodyCollector::vf00(byte param_1)
 
 {
   LPVOID pvVar1;
@@ -19332,9 +19351,9 @@ FUN_00a73d70(undefined4 *param_1,undefined4 *param_2,undefined4 param_3,float *p
 
 
 
-// 00a74950  FUN_00a74950
+// 00a74950  hkBaseObject::ctor_dtor
 
-void FUN_00a74950(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   int iVar1;
@@ -19346,21 +19365,21 @@ void FUN_00a74950(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[0xc],iVar1 * 4,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a749a0  FUN_00a749a0
+// 00a749a0  hkBvTreeStreamAgent::vf00
 
-void FUN_00a749a0(byte param_1)
+void hkBvTreeStreamAgent::vf00(byte param_1)
 
 {
   int iVar1;
   undefined4 *in_ECX;
   
-  *in_ECX = hkBvTreeStreamAgent::vftable;
+  *in_ECX = vftable;
   iVar1 = in_ECX[0xe];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
@@ -19376,9 +19395,9 @@ void FUN_00a749a0(byte param_1)
 
 
 
-// 00a74a10  FUN_00a74a10
+// 00a74a10  hkBaseObject::ctor_dtor
 
-void FUN_00a74a10(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   int iVar1;
@@ -19390,15 +19409,15 @@ void FUN_00a74a10(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[0xc],iVar1 * 4,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a74a60  FUN_00a74a60
+// 00a74a60  hkBaseObject::ctor_dtor
 
-void FUN_00a74a60(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   int iVar1;
@@ -19409,7 +19428,7 @@ void FUN_00a74a60(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[3],iVar1 * 8,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
@@ -19470,9 +19489,10 @@ void FUN_00a74b50(void)
 
 
 
-// 00a74bd0  FUN_00a74bd0
+// 00a74bd0  hkSymmetricAgentLinearCast<hkBvTreeStreamAgent>::vf02
 
-void FUN_00a74bd0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkBvTreeStreamAgent>::vf02
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -19488,9 +19508,10 @@ void FUN_00a74bd0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00a74c10  FUN_00a74c10
+// 00a74c10  hkSymmetricAgentLinearCast<hkBvTreeStreamAgent>::vf03
 
-void FUN_00a74c10(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkBvTreeStreamAgent>::vf03
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -19506,20 +19527,22 @@ void FUN_00a74c10(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00a74c50  FUN_00a74c50
+// 00a74c50  hkSymmetricAgentLinearCast<hkBvTreeStreamAgent>::vf07
 
-void FUN_00a74c50(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkBvTreeStreamAgent>::vf07
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  FUN_00a721a0(param_2,param_1,param_3,param_4);
+  hkBvTreeStreamAgent::vf07(param_2,param_1,param_3,param_4);
   return;
 }
 
 
 
-// 00a74c70  FUN_00a74c70
+// 00a74c70  hkSymmetricAgentLinearCast<hkBvTreeStreamAgent>::vf05
 
-void FUN_00a74c70(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
+void hkSymmetricAgentLinearCast<hkBvTreeStreamAgent>::vf05
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
 
 {
   int iVar1;
@@ -19535,7 +19558,7 @@ void FUN_00a74c70(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
   
   fVar2 = (float)param_4[0xc0c];
   pfVar9 = (float *)*param_4;
-  FUN_00a72310(param_2,param_1,param_3,param_4);
+  hkBvTreeStreamAgent::vf05(param_2,param_1,param_3,param_4);
   if (pfVar9 < (float *)*param_4) {
     pfVar8 = pfVar9 + 6;
     do {
@@ -19579,20 +19602,22 @@ void FUN_00a74c70(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
 
 
 
-// 00a74e10  FUN_00a74e10
+// 00a74e10  hkSymmetricAgentLinearCast<hkShapeCollectionAgent>::vf07
 
-void FUN_00a74e10(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkShapeCollectionAgent>::vf07
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  FUN_00a89ea0(param_2,param_1,param_3,param_4);
+  hkShapeCollectionAgent::vf07(param_2,param_1,param_3,param_4);
   return;
 }
 
 
 
-// 00a74e30  FUN_00a74e30
+// 00a74e30  hkSymmetricAgentLinearCast<hkShapeCollectionAgent>::vf02
 
-void FUN_00a74e30(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkShapeCollectionAgent>::vf02
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -19602,15 +19627,16 @@ void FUN_00a74e30(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   local_4 = param_4;
   local_8 = 0;
   local_c = hkSymmetricAgentFlipBodyCollector::vftable;
-  FUN_00a89c70(param_2,param_1,param_3,&local_c);
+  hkShapeCollectionAgent::vf02(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a74e70  FUN_00a74e70
+// 00a74e70  hkSymmetricAgentLinearCast<hkShapeCollectionAgent>::vf03
 
-void FUN_00a74e70(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkShapeCollectionAgent>::vf03
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -19620,15 +19646,16 @@ void FUN_00a74e70(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   local_4 = param_4;
   local_8 = 0x7f7fffee;
   local_c = hkSymmetricAgentFlipCollector::vftable;
-  FUN_00a89830(param_2,param_1,param_3,&local_c);
+  hkShapeCollectionAgent::vf03(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a74eb0  FUN_00a74eb0
+// 00a74eb0  hkSymmetricAgentLinearCast<hkShapeCollectionAgent>::vf05
 
-void FUN_00a74eb0(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
+void hkSymmetricAgentLinearCast<hkShapeCollectionAgent>::vf05
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
 
 {
   int iVar1;
@@ -19644,7 +19671,7 @@ void FUN_00a74eb0(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
   
   fVar2 = (float)param_4[0xc0c];
   pfVar9 = (float *)*param_4;
-  FUN_00a89750(param_2,param_1,param_3,param_4);
+  hkShapeCollectionAgent::vf05(param_2,param_1,param_3,param_4);
   if (pfVar9 < (float *)*param_4) {
     pfVar8 = pfVar9 + 6;
     do {
@@ -19688,9 +19715,9 @@ void FUN_00a74eb0(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
 
 
 
-// 00a75020  FUN_00a75020
+// 00a75020  hkSymmetricAgentLinearCast<hkBvTreeStreamAgent>::vf00
 
-void FUN_00a75020(byte param_1)
+void hkSymmetricAgentLinearCast<hkBvTreeStreamAgent>::vf00(byte param_1)
 
 {
   int iVar1;
@@ -19712,10 +19739,11 @@ void FUN_00a75020(byte param_1)
 
 
 
-// 00a750c0  FUN_00a750c0
+// 00a750c0  hkSymmetricAgent<hkBvTreeStreamAgent>::vf04
 
-void FUN_00a750c0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-                 int param_5)
+void hkSymmetricAgent<hkBvTreeStreamAgent>::vf04
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               int param_5)
 
 {
   float fVar1;
@@ -19778,9 +19806,9 @@ void FUN_00a750c0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
 
 
 
-// 00a751c0  FUN_00a751c0
+// 00a751c0  hkBaseObject::ctor_dtor
 
-void FUN_00a751c0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   int iVar1;
@@ -19792,15 +19820,15 @@ void FUN_00a751c0(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[0xc],iVar1 * 4,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a75210  FUN_00a75210
+// 00a75210  hkSymmetricAgent<hkBvTreeStreamAgent>::vf00
 
-void FUN_00a75210(byte param_1)
+void hkSymmetricAgent<hkBvTreeStreamAgent>::vf00(byte param_1)
 
 {
   int iVar1;
@@ -19822,9 +19850,9 @@ void FUN_00a75210(byte param_1)
 
 
 
-// 00a75280  FUN_00a75280
+// 00a75280  hkBaseObject::ctor_dtor
 
-void FUN_00a75280(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   int iVar1;
@@ -19835,15 +19863,15 @@ void FUN_00a75280(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[3],iVar1 * 8,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a752c0  FUN_00a752c0
+// 00a752c0  hkSymmetricAgentLinearCast<hkShapeCollectionAgent>::vf00
 
-void FUN_00a752c0(byte param_1)
+void hkSymmetricAgentLinearCast<hkShapeCollectionAgent>::vf00(byte param_1)
 
 {
   int iVar1;
@@ -19864,10 +19892,11 @@ void FUN_00a752c0(byte param_1)
 
 
 
-// 00a75360  FUN_00a75360
+// 00a75360  hkSymmetricAgent<hkShapeCollectionAgent>::vf04
 
-void FUN_00a75360(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-                 int param_5)
+void hkSymmetricAgent<hkShapeCollectionAgent>::vf04
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               int param_5)
 
 {
   int iVar1;
@@ -19925,15 +19954,16 @@ void FUN_00a75360(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
     local_60 = param_5;
     pppuVar4 = &local_80;
   }
-  FUN_00a89a40(param_2,param_1,local_50,&local_b0,pppuVar4);
+  hkSymmetricAgentLinearCast<hkShapeCollectionAgent>::vf04
+            (param_2,param_1,local_50,&local_b0,pppuVar4);
   return;
 }
 
 
 
-// 00a75450  FUN_00a75450
+// 00a75450  hkBaseObject::ctor_dtor
 
-void FUN_00a75450(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   int iVar1;
@@ -19944,15 +19974,15 @@ void FUN_00a75450(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[3],iVar1 * 8,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a75490  FUN_00a75490
+// 00a75490  hkSymmetricAgent<hkShapeCollectionAgent>::vf00
 
-void FUN_00a75490(byte param_1)
+void hkSymmetricAgent<hkShapeCollectionAgent>::vf00(byte param_1)
 
 {
   int iVar1;
@@ -19973,9 +20003,9 @@ void FUN_00a75490(byte param_1)
 
 
 
-// 00a755f0  FUN_00a755f0
+// 00a755f0  hkMultiRayConvexAgent::vf06
 
-void FUN_00a755f0(undefined4 param_1)
+void hkMultiRayConvexAgent::vf06(undefined4 param_1)
 
 {
   short sVar1;
@@ -20000,9 +20030,9 @@ void FUN_00a755f0(undefined4 param_1)
 
 
 
-// 00a75640  FUN_00a75640
+// 00a75640  hkMultiRayConvexAgent::vf03
 
-void FUN_00a75640(int *param_1,undefined4 *param_2,undefined4 param_3,int *param_4)
+void hkMultiRayConvexAgent::vf03(int *param_1,undefined4 *param_2,undefined4 param_3,int *param_4)
 
 {
   float fVar1;
@@ -20386,9 +20416,10 @@ void FUN_00a75de0(int *param_1,undefined4 *param_2,undefined4 param_3,int *param
 
 
 
-// 00a76030  FUN_00a76030
+// 00a76030  hkMultiRayConvexAgent::vf02
 
-void FUN_00a76030(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkMultiRayConvexAgent::vf02
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   FUN_00a75de0(param_1,param_2,param_3,param_4);
@@ -20397,9 +20428,10 @@ void FUN_00a76030(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00a76050  FUN_00a76050
+// 00a76050  hkMultiRayConvexAgent::ctor_dtor
 
-void FUN_00a76050(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkMultiRayConvexAgent::ctor_dtor
+               (int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   int *piVar1;
@@ -20410,7 +20442,7 @@ void FUN_00a76050(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 
   in_ECX[2] = param_4;
   piVar1 = in_ECX + 3;
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkMultiRayConvexAgent::vftable;
+  *in_ECX = vftable;
   *piVar1 = (int)(in_ECX + 6);
   in_ECX[4] = 0;
   in_ECX[5] = 0x80000004;
@@ -20448,16 +20480,16 @@ void FUN_00a76160(void)
   undefined1 local_3;
   
   local_14 = &LAB_00a76110;
-  local_10 = FUN_00a76460;
-  local_c = FUN_00a764a0;
-  local_8 = FUN_00a761f0;
+  local_10 = hkSymmetricAgentFlipBodyCollector::ctor_dtor;
+  local_c = hkSymmetricAgentFlipCollector::ctor_dtor;
+  local_8 = hkSymmetricAgentFlipCastCollector::ctor_dtor;
   local_4 = 1;
   local_3 = 1;
   FUN_00a90fe0(&local_14,1,0x14);
   local_14 = &LAB_00a760d0;
   local_10 = FUN_00a75de0;
   local_c = FUN_00a75a10;
-  local_8 = FUN_00a94830;
+  local_8 = hkSimpleClosestContactCollector::ctor_dtor;
   local_4 = 0;
   local_3 = 1;
   FUN_00a90fe0(&local_14,0x14,1);
@@ -20466,10 +20498,11 @@ void FUN_00a76160(void)
 
 
 
-// 00a761f0  FUN_00a761f0
+// 00a761f0  hkSymmetricAgentFlipCastCollector::ctor_dtor
 
-void FUN_00a761f0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-                 int param_5)
+void hkSymmetricAgentFlipCastCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               int param_5)
 
 {
   float fVar1;
@@ -20513,28 +20546,28 @@ void FUN_00a761f0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
   local_98 = param_3[10];
   local_94 = param_3[0xb];
   local_90 = param_4;
-  local_b0 = hkSymmetricAgentFlipCastCollector::vftable;
+  local_b0 = vftable;
   local_30 = -fVar1;
   if (param_5 == 0) {
-    FUN_00a94830(param_2,param_1,local_50,&local_b0,0);
+    hkSimpleClosestContactCollector::ctor_dtor(param_2,param_1,local_50,&local_b0,0);
     return;
   }
-  local_80 = hkSymmetricAgentFlipCastCollector::vftable;
+  local_80 = vftable;
   local_7c = 0x7f7fffee;
   local_70 = param_3[8];
   local_6c = param_3[9];
   local_68 = param_3[10];
   local_64 = param_3[0xb];
   local_60 = param_5;
-  FUN_00a94830(param_2,param_1,local_50,&local_b0,&local_80);
+  hkSimpleClosestContactCollector::ctor_dtor(param_2,param_1,local_50,&local_b0,&local_80);
   return;
 }
 
 
 
-// 00a763b0  FUN_00a763b0
+// 00a763b0  hkIterativeLinearCastAgent::vf00
 
-void FUN_00a763b0(byte param_1)
+void hkIterativeLinearCastAgent::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -20549,9 +20582,10 @@ void FUN_00a763b0(byte param_1)
 
 
 
-// 00a76460  FUN_00a76460
+// 00a76460  hkSymmetricAgentFlipBodyCollector::ctor_dtor
 
-void FUN_00a76460(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentFlipBodyCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -20560,16 +20594,17 @@ void FUN_00a76460(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   
   local_4 = param_4;
   local_8 = 0;
-  local_c = hkSymmetricAgentFlipBodyCollector::vftable;
+  local_c = vftable;
   FUN_00a75de0(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a764a0  FUN_00a764a0
+// 00a764a0  hkSymmetricAgentFlipCollector::ctor_dtor
 
-void FUN_00a764a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentFlipCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -20578,16 +20613,16 @@ void FUN_00a764a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   
   local_8 = 0x7f7fffee;
   local_4 = param_4;
-  local_c = hkSymmetricAgentFlipCollector::vftable;
+  local_c = vftable;
   FUN_00a75a10(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a765b0  FUN_00a765b0
+// 00a765b0  hkMultiRayConvexAgent::vf05
 
-void FUN_00a765b0(int *param_1,undefined4 *param_2,undefined4 param_3,int *param_4)
+void hkMultiRayConvexAgent::vf05(int *param_1,undefined4 *param_2,undefined4 param_3,int *param_4)
 
 {
   float fVar1;

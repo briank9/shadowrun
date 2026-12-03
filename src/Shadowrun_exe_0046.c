@@ -1,6 +1,6 @@
 // Ghidra decompile of Shadowrun.exe - chunk 46
 
-// 0098b380  SetListenerPosition
+// 0098b380  AK::SoundEngine::SetListenerPosition
 
 /* enum AKRESULT __cdecl AK::SoundEngine::SetListenerPosition(struct AkListenerPosition const
    &,unsigned long) */
@@ -33,7 +33,7 @@ AKRESULT __cdecl AK::SoundEngine::SetListenerPosition(AkListenerPosition *param_
 
 
 
-// 0098b3c0  SetListenerSpatialization
+// 0098b3c0  AK::SoundEngine::SetListenerSpatialization
 
 /* enum AKRESULT __cdecl AK::SoundEngine::SetListenerSpatialization(unsigned long,bool,struct
    AkSpeakerVolumes *) */
@@ -76,7 +76,7 @@ AK::SoundEngine::SetListenerSpatialization(ulong param_1,bool param_2,AkSpeakerV
 
 
 
-// 0098b430  SetRTPCValue
+// 0098b430  AK::SoundEngine::SetRTPCValue
 
 /* enum AKRESULT __cdecl AK::SoundEngine::SetRTPCValue(unsigned long,float,unsigned long) */
 
@@ -101,7 +101,7 @@ AKRESULT __cdecl AK::SoundEngine::SetRTPCValue(ulong param_1,float param_2,ulong
 
 
 
-// 0098b470  SetSwitch
+// 0098b470  AK::SoundEngine::SetSwitch
 
 /* enum AKRESULT __cdecl AK::SoundEngine::SetSwitch(unsigned long,unsigned long,unsigned long) */
 
@@ -147,7 +147,7 @@ void FUN_0098b4b0(undefined4 param_1,undefined4 param_2,undefined1 param_3)
 
 
 
-// 0098b4f0  RTPCNameToID
+// 0098b4f0  AK::SoundEngine::RTPCNameToID
 
 /* unsigned long __cdecl AK::SoundEngine::RTPCNameToID(wchar_t const *) */
 
@@ -168,7 +168,7 @@ ulong __cdecl AK::SoundEngine::RTPCNameToID(wchar_t *param_1)
 
 
 
-// 0098b530  SwitchGroupNameToID
+// 0098b530  AK::SoundEngine::SwitchGroupNameToID
 
 /* unsigned long __cdecl AK::SoundEngine::SwitchGroupNameToID(wchar_t const *) */
 
@@ -189,7 +189,7 @@ ulong __cdecl AK::SoundEngine::SwitchGroupNameToID(wchar_t *param_1)
 
 
 
-// 0098b570  StateGroupNameToID
+// 0098b570  AK::SoundEngine::StateGroupNameToID
 
 /* unsigned long __cdecl AK::SoundEngine::StateGroupNameToID(wchar_t const *) */
 
@@ -210,7 +210,7 @@ ulong __cdecl AK::SoundEngine::StateGroupNameToID(wchar_t *param_1)
 
 
 
-// 0098b5b0  EnvNameToID
+// 0098b5b0  AK::SoundEngine::EnvNameToID
 
 /* unsigned long __cdecl AK::SoundEngine::EnvNameToID(wchar_t const *) */
 
@@ -263,7 +263,7 @@ void FUN_0098b600(undefined4 param_1)
 
 
 
-// 0098b630  SetGameObjectEnvironmentsValues
+// 0098b630  AK::SoundEngine::SetGameObjectEnvironmentsValues
 
 /* enum AKRESULT __cdecl AK::SoundEngine::SetGameObjectEnvironmentsValues(unsigned long,struct
    AkEnvironmentValue *,unsigned long) */
@@ -306,7 +306,7 @@ AK::SoundEngine::SetGameObjectEnvironmentsValues
 
 
 
-// 0098b680  SetGameObjectDryLevelValue
+// 0098b680  AK::SoundEngine::SetGameObjectDryLevelValue
 
 /* enum AKRESULT __cdecl AK::SoundEngine::SetGameObjectDryLevelValue(unsigned long,float) */
 
@@ -330,7 +330,7 @@ AKRESULT __cdecl AK::SoundEngine::SetGameObjectDryLevelValue(ulong param_1,float
 
 
 
-// 0098b6b0  SetEnvironmentVolume
+// 0098b6b0  AK::SoundEngine::SetEnvironmentVolume
 
 /* enum AKRESULT __cdecl AK::SoundEngine::SetEnvironmentVolume(unsigned long,float) */
 
@@ -353,7 +353,7 @@ AKRESULT __cdecl AK::SoundEngine::SetEnvironmentVolume(ulong param_1,float param
 
 
 
-// 0098b6e0  BypassEnvironment
+// 0098b6e0  AK::SoundEngine::BypassEnvironment
 
 /* enum AKRESULT __cdecl AK::SoundEngine::BypassEnvironment(unsigned long,bool) */
 
@@ -376,7 +376,7 @@ AKRESULT __cdecl AK::SoundEngine::BypassEnvironment(ulong param_1,bool param_2)
 
 
 
-// 0098b710  SetObjectObstructionAndOcclusion
+// 0098b710  AK::SoundEngine::SetObjectObstructionAndOcclusion
 
 /* enum AKRESULT __cdecl AK::SoundEngine::SetObjectObstructionAndOcclusion(unsigned long,unsigned
    long,float,float) */
@@ -407,7 +407,7 @@ AK::SoundEngine::SetObjectObstructionAndOcclusion
 
 
 
-// 0098b760  CancelEventCallbackCookie
+// 0098b760  AK::SoundEngine::CancelEventCallbackCookie
 
 /* void __cdecl AK::SoundEngine::CancelEventCallbackCookie(void *) */
 
@@ -423,7 +423,7 @@ void __cdecl AK::SoundEngine::CancelEventCallbackCookie(void *param_1)
 
 
 
-// 0098b780  CancelEventCallback
+// 0098b780  AK::SoundEngine::CancelEventCallback
 
 /* void __cdecl AK::SoundEngine::CancelEventCallback(unsigned long) */
 
@@ -439,7 +439,7 @@ void __cdecl AK::SoundEngine::CancelEventCallback(ulong param_1)
 
 
 
-// 0098b7a0  EventNameToID
+// 0098b7a0  AK::SoundEngine::EventNameToID
 
 /* unsigned long __cdecl AK::SoundEngine::EventNameToID(wchar_t const *) */
 
@@ -458,7 +458,7 @@ ulong __cdecl AK::SoundEngine::EventNameToID(wchar_t *param_1)
 
 
 
-// 0098b7d0  GetSourcePlayPosition
+// 0098b7d0  AK::SoundEngine::GetSourcePlayPosition
 
 /* enum AKRESULT __cdecl AK::SoundEngine::GetSourcePlayPosition(unsigned long,long *) */
 
@@ -478,7 +478,7 @@ AKRESULT __cdecl AK::SoundEngine::GetSourcePlayPosition(ulong param_1,long *para
 
 
 
-// 0098b7f0  RegisterGameObj
+// 0098b7f0  AK::SoundEngine::RegisterGameObj
 
 /* enum AKRESULT __cdecl AK::SoundEngine::RegisterGameObj(unsigned long) */
 
@@ -504,7 +504,7 @@ AKRESULT __cdecl AK::SoundEngine::RegisterGameObj(ulong param_1)
 
 
 
-// 0098b830  RegisterGameObj
+// 0098b830  AK::SoundEngine::RegisterGameObj
 
 /* enum AKRESULT __cdecl AK::SoundEngine::RegisterGameObj(unsigned long,char const *) */
 
@@ -535,7 +535,7 @@ AKRESULT __cdecl AK::SoundEngine::RegisterGameObj(ulong param_1,char *param_2)
 
 
 
-// 0098b890  UnregisterGameObj
+// 0098b890  AK::SoundEngine::UnregisterGameObj
 
 /* enum AKRESULT __cdecl AK::SoundEngine::UnregisterGameObj(unsigned long) */
 
@@ -559,7 +559,7 @@ AKRESULT __cdecl AK::SoundEngine::UnregisterGameObj(ulong param_1)
 
 
 
-// 0098b8d0  UnregisterAllGameObj
+// 0098b8d0  AK::SoundEngine::UnregisterAllGameObj
 
 /* enum AKRESULT __cdecl AK::SoundEngine::UnregisterAllGameObj(void) */
 
@@ -580,7 +580,7 @@ AKRESULT __cdecl AK::SoundEngine::UnregisterAllGameObj(void)
 
 
 
-// 0098b920  ClearBanks
+// 0098b920  AK::SoundEngine::ClearBanks
 
 /* enum AKRESULT __cdecl AK::SoundEngine::ClearBanks(void) */
 
@@ -599,7 +599,7 @@ AKRESULT __cdecl AK::SoundEngine::ClearBanks(void)
 
 
 
-// 0098b940  SetBankLoadIOSettings
+// 0098b940  AK::SoundEngine::SetBankLoadIOSettings
 
 /* enum AKRESULT __cdecl AK::SoundEngine::SetBankLoadIOSettings(float,signed char) */
 
@@ -656,7 +656,7 @@ void FUN_0098b9a0(undefined4 param_1,char param_2,undefined4 param_3,undefined4 
 
 
 
-// 0098ba10  LoadBank
+// 0098ba10  AK::SoundEngine::LoadBank
 
 /* enum AKRESULT __cdecl AK::SoundEngine::LoadBank(wchar_t const *,void (__cdecl*)(unsigned
    long,enum AkBankStatus,long,void *),void *,long,unsigned long &) */
@@ -717,7 +717,7 @@ AK::SoundEngine::LoadBank
 
 
 
-// 0098ba90  LoadBank
+// 0098ba90  AK::SoundEngine::LoadBank
 
 /* enum AKRESULT __cdecl AK::SoundEngine::LoadBank(unsigned long,void (__cdecl*)(unsigned long,enum
    AkBankStatus,long,void *),void *,long,unsigned long &) */
@@ -769,7 +769,7 @@ AK::SoundEngine::LoadBank
 
 
 
-// 0098bb00  LoadBank
+// 0098bb00  AK::SoundEngine::LoadBank
 
 /* enum AKRESULT __cdecl AK::SoundEngine::LoadBank(void *,unsigned long,void (__cdecl*)(unsigned
    long,enum AkBankStatus,long,void *),void *,long,unsigned long &) */
@@ -821,7 +821,7 @@ AK::SoundEngine::LoadBank
 
 
 
-// 0098bb70  UnloadBank
+// 0098bb70  AK::SoundEngine::UnloadBank
 
 /* enum AKRESULT __cdecl AK::SoundEngine::UnloadBank(wchar_t const *,void (__cdecl*)(unsigned
    long,enum AkBankStatus,long,void *),void *) */
@@ -880,7 +880,7 @@ AK::SoundEngine::UnloadBank
 
 
 
-// 0098bc00  UnloadBank
+// 0098bc00  AK::SoundEngine::UnloadBank
 
 /* enum AKRESULT __cdecl AK::SoundEngine::UnloadBank(unsigned long,void (__cdecl*)(unsigned
    long,enum AkBankStatus,long,void *),void *) */
@@ -928,7 +928,7 @@ AK::SoundEngine::UnloadBank
 
 
 
-// 0098bc60  CancelBankCallbackCookie
+// 0098bc60  AK::SoundEngine::CancelBankCallbackCookie
 
 /* void __cdecl AK::SoundEngine::CancelBankCallbackCookie(void *) */
 
@@ -1089,7 +1089,7 @@ void FUN_0098c110(int param_1)
 
 
 
-// 0098c170  SetRTPCValue
+// 0098c170  AK::SoundEngine::SetRTPCValue
 
 /* enum AKRESULT __cdecl AK::SoundEngine::SetRTPCValue(wchar_t const *,float,unsigned long) */
 
@@ -1121,7 +1121,7 @@ AKRESULT __cdecl AK::SoundEngine::SetRTPCValue(wchar_t *param_1,float param_2,ul
 
 
 
-// 0098c1f0  SetState
+// 0098c1f0  AK::SoundEngine::SetState
 
 /* enum AKRESULT __cdecl AK::SoundEngine::SetState(unsigned long,unsigned long) */
 
@@ -1146,7 +1146,7 @@ AKRESULT __cdecl AK::SoundEngine::SetState(ulong param_1,ulong param_2)
 
 
 
-// 0098c230  LoadBank
+// 0098c230  AK::SoundEngine::LoadBank
 
 /* enum AKRESULT __cdecl AK::SoundEngine::LoadBank(wchar_t const *,long,enum AkBankStatus &,unsigned
    long &) */
@@ -1225,7 +1225,7 @@ AK::SoundEngine::LoadBank(wchar_t *param_1,long param_2,AkBankStatus *param_3,ul
 
 
 
-// 0098c350  LoadBank
+// 0098c350  AK::SoundEngine::LoadBank
 
 /* enum AKRESULT __cdecl AK::SoundEngine::LoadBank(unsigned long,long,enum AkBankStatus &,unsigned
    long &) */
@@ -1302,7 +1302,7 @@ AK::SoundEngine::LoadBank(ulong param_1,long param_2,AkBankStatus *param_3,ulong
 
 
 
-// 0098c470  LoadBank
+// 0098c470  AK::SoundEngine::LoadBank
 
 /* enum AKRESULT __cdecl AK::SoundEngine::LoadBank(void *,unsigned long,long,enum AkBankStatus
    &,unsigned long &) */
@@ -1380,7 +1380,7 @@ AK::SoundEngine::LoadBank
 
 
 
-// 0098c590  UnloadBank
+// 0098c590  AK::SoundEngine::UnloadBank
 
 /* enum AKRESULT __cdecl AK::SoundEngine::UnloadBank(unsigned long,enum AkBankStatus &,long *) */
 
@@ -1455,7 +1455,7 @@ AKRESULT __cdecl AK::SoundEngine::UnloadBank(ulong param_1,AkBankStatus *param_2
 
 
 
-// 0098c6a0  PostMsgMonitor
+// 0098c6a0  AK::SoundEngine::PostMsgMonitor
 
 /* enum AKRESULT __cdecl AK::SoundEngine::PostMsgMonitor(wchar_t const *) */
 
@@ -1558,7 +1558,7 @@ void FUN_0098c920(void)
 
 
 
-// 0098c9a0  UnloadBank
+// 0098c9a0  AK::SoundEngine::UnloadBank
 
 /* enum AKRESULT __cdecl AK::SoundEngine::UnloadBank(wchar_t const *,enum AkBankStatus &,long *) */
 
@@ -1584,9 +1584,9 @@ AKRESULT __cdecl AK::SoundEngine::UnloadBank(wchar_t *param_1,AkBankStatus *para
 
 
 
-// 0098c9f0  FUN_0098c9f0
+// 0098c9f0  w_InitializeCriticalSection
 
-void FUN_0098c9f0(void)
+void w_InitializeCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -1803,7 +1803,7 @@ void FUN_0098cc90(void)
 
 
 
-// 0098ccf0  SwitchNameToID
+// 0098ccf0  AK::SoundEngine::SwitchNameToID
 
 /* unsigned long __cdecl AK::SoundEngine::SwitchNameToID(unsigned long,wchar_t const *) */
 
@@ -1836,7 +1836,7 @@ ulong __cdecl AK::SoundEngine::SwitchNameToID(ulong param_1,wchar_t *param_2)
 
 
 
-// 0098cd60  StateNameToID
+// 0098cd60  AK::SoundEngine::StateNameToID
 
 /* unsigned long __cdecl AK::SoundEngine::StateNameToID(unsigned long,wchar_t const *) */
 
@@ -1869,7 +1869,7 @@ ulong __cdecl AK::SoundEngine::StateNameToID(ulong param_1,wchar_t *param_2)
 
 
 
-// 0098cdd0  PostEvent
+// 0098cdd0  AK::SoundEngine::PostEvent
 
 /* unsigned long __cdecl AK::SoundEngine::PostEvent(unsigned long,unsigned long,unsigned long,void
    (__cdecl*)(unsigned long,unsigned long,unsigned long,unsigned long,void *,void *,unsigned
@@ -1929,7 +1929,7 @@ AK::SoundEngine::PostEvent
 
 
 
-// 0098ceb0  PostEvent
+// 0098ceb0  AK::SoundEngine::PostEvent
 
 /* unsigned long __cdecl AK::SoundEngine::PostEvent(wchar_t const *,unsigned long,unsigned long,void
    (__cdecl*)(unsigned long,unsigned long,unsigned long,unsigned long,void *,void *,unsigned
@@ -2036,7 +2036,7 @@ LAB_0098d035:
                 DAT_0195ae54 = 0;
               }
               else {
-                DAT_0195ae54 = FUN_0098c9f0();
+                DAT_0195ae54 = w_InitializeCriticalSection();
                 if (DAT_0195ae54 != 0) {
                   iVar2 = FUN_00995670();
                   if (iVar2 == 1) goto LAB_0098d079;
@@ -2051,7 +2051,7 @@ LAB_0098d079:
                   DAT_0195ae58 = 0;
                 }
                 else {
-                  DAT_0195ae58 = FUN_0099a1c0();
+                  DAT_0195ae58 = w_InitializeCriticalSection();
                   if (DAT_0195ae58 != 0) {
                     iVar2 = FUN_0099a0e0();
                     if (iVar2 == 1) goto LAB_0098d0be;
@@ -2172,7 +2172,7 @@ undefined4 FUN_0098d2e0(void)
 
 
 
-// 0098d360  Term
+// 0098d360  AK::SoundEngine::Term
 
 /* void __cdecl AK::SoundEngine::Term(void) */
 
@@ -2284,7 +2284,7 @@ void __cdecl AK::SoundEngine::Term(void)
 
 
 
-// 0098d620  SetSwitch
+// 0098d620  AK::SoundEngine::SetSwitch
 
 /* enum AKRESULT __cdecl AK::SoundEngine::SetSwitch(wchar_t const *,wchar_t const *,unsigned long)
     */
@@ -2320,7 +2320,7 @@ AKRESULT __cdecl AK::SoundEngine::SetSwitch(wchar_t *param_1,wchar_t *param_2,ul
 
 
 
-// 0098d6c0  SetState
+// 0098d6c0  AK::SoundEngine::SetState
 
 /* enum AKRESULT __cdecl AK::SoundEngine::SetState(wchar_t const *,wchar_t const *) */
 
@@ -2355,7 +2355,7 @@ AKRESULT __cdecl AK::SoundEngine::SetState(wchar_t *param_1,wchar_t *param_2)
 
 
 
-// 0098d760  PostEvent
+// 0098d760  AK::SoundEngine::PostEvent
 
 /* unsigned long __cdecl AK::SoundEngine::PostEvent(unsigned long,unsigned long,struct
    AkCustomParamType *) */
@@ -2374,7 +2374,7 @@ ulong __cdecl AK::SoundEngine::PostEvent(ulong param_1,ulong param_2,AkCustomPar
 
 
 
-// 0098d780  PostEvent
+// 0098d780  AK::SoundEngine::PostEvent
 
 /* unsigned long __cdecl AK::SoundEngine::PostEvent(wchar_t const *,unsigned long,struct
    AkCustomParamType *) */
@@ -2400,7 +2400,7 @@ LAB_0098d7ab:
 
 
 
-// 0098d7d0  StopAll
+// 0098d7d0  AK::SoundEngine::StopAll
 
 /* void __cdecl AK::SoundEngine::StopAll(void) */
 
@@ -2425,7 +2425,7 @@ void __cdecl AK::SoundEngine::StopAll(void)
 
 
 
-// 0098d840  Init
+// 0098d840  AK::SoundEngine::Init
 
 /* enum AKRESULT __cdecl AK::SoundEngine::Init(struct AkInitSettings *,struct AkPlatformInitSettings
    *) */
@@ -2580,9 +2580,9 @@ int FUN_0098da80(int *param_1)
 
 
 
-// 0098dbc0  FUN_0098dbc0
+// 0098dbc0  w_InitializeCriticalSection
 
-void FUN_0098dbc0(void)
+void w_InitializeCriticalSection(void)
 
 {
   int in_ECX;
@@ -2595,9 +2595,9 @@ void FUN_0098dbc0(void)
 
 
 
-// 0098dbf0  FUN_0098dbf0
+// 0098dbf0  w_DeleteCriticalSection
 
-void FUN_0098dbf0(void)
+void w_DeleteCriticalSection(void)
 
 {
   int in_ECX;
@@ -4070,9 +4070,9 @@ void FUN_0098fa00(void)
 
 
 
-// 0098fa40  FUN_0098fa40
+// 0098fa40  w_QueryPerformanceCounter
 
-void FUN_0098fa40(void)
+void w_QueryPerformanceCounter(void)
 
 {
   uint *puVar1;
@@ -4573,9 +4573,9 @@ undefined4 FUN_00990360(void)
 
 
 
-// 00990430  FUN_00990430
+// 00990430  w_DeleteCriticalSection
 
-void FUN_00990430(void)
+void w_DeleteCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -6406,14 +6406,14 @@ void FUN_009923f0(void)
     FUN_009a03b0(iVar2);
     FUN_0099ee30(iVar2);
     LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_0195ae80);
-    FUN_0099aa60();
+    w_EnterCriticalSection();
     FUN_0099bdb0();
-    FUN_0099aa80();
+    w_LeaveCriticalSection();
     iVar1 = FUN_009caf50(iVar1);
     EnterCriticalSection((LPCRITICAL_SECTION)&DAT_0195ae80);
-    FUN_0099aa60();
+    w_EnterCriticalSection();
     FUN_0099c340();
-    FUN_0099aa80();
+    w_LeaveCriticalSection();
     *(int *)(DAT_0195ae30 + 0x78) = *(int *)(DAT_0195ae30 + 0x78) + 1;
     DAT_0195aeec = FUN_009899f6();
   }
@@ -12987,9 +12987,9 @@ uint FUN_0099a170(void)
 
 
 
-// 0099a1c0  FUN_0099a1c0
+// 0099a1c0  w_InitializeCriticalSection
 
-void FUN_0099a1c0(void)
+void w_InitializeCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -13004,9 +13004,9 @@ void FUN_0099a1c0(void)
 
 
 
-// 0099a1f0  FUN_0099a1f0
+// 0099a1f0  w_DeleteCriticalSection
 
-void FUN_0099a1f0(void)
+void w_DeleteCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -13391,12 +13391,12 @@ void FUN_0099a820(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 {
   int iVar1;
   
-  FUN_009c7fd0();
+  w_EnterCriticalSection();
   iVar1 = FUN_009c92e0(param_1);
   if (iVar1 != 0) {
     FUN_009a5260(iVar1,param_2,param_3,0);
   }
-  FUN_009c7fe0();
+  w_LeaveCriticalSection();
   return;
 }
 
@@ -13409,12 +13409,12 @@ void FUN_0099a860(undefined4 param_1,undefined4 param_2)
 {
   int iVar1;
   
-  FUN_009c7fd0();
+  w_EnterCriticalSection();
   iVar1 = FUN_009c7ff0();
   if (iVar1 != 0) {
     FUN_009a5260(iVar1,param_1,param_2,0);
   }
-  FUN_009c7fe0();
+  w_LeaveCriticalSection();
   return;
 }
 
@@ -13427,14 +13427,14 @@ void FUN_0099a890(undefined4 param_1,int param_2)
 {
   int iVar1;
   
-  FUN_009c7fd0();
+  w_EnterCriticalSection();
   iVar1 = FUN_009c92e0(param_1);
   if (iVar1 != 0) {
     FUN_009a5a20(iVar1,*(undefined4 *)(param_2 + 4),*(undefined4 *)(param_2 + 8),
                  *(undefined4 *)(param_2 + 0xc),*(undefined4 *)(param_2 + 0x18),
                  *(undefined4 *)(param_2 + 0x10),*(undefined4 *)(param_2 + 0x14),0,0);
   }
-  FUN_009c7fe0();
+  w_LeaveCriticalSection();
   return;
 }
 
@@ -13447,14 +13447,14 @@ void FUN_0099a8e0(int param_1)
 {
   int iVar1;
   
-  FUN_009c7fd0();
+  w_EnterCriticalSection();
   iVar1 = FUN_009c7ff0();
   if (iVar1 != 0) {
     FUN_009a5a20(iVar1,*(undefined4 *)(param_1 + 4),*(undefined4 *)(param_1 + 8),
                  *(undefined4 *)(param_1 + 0xc),*(undefined4 *)(param_1 + 0x18),
                  *(undefined4 *)(param_1 + 0x10),*(undefined4 *)(param_1 + 0x14),0,0);
   }
-  FUN_009c7fe0();
+  w_LeaveCriticalSection();
   return;
 }
 
@@ -13467,12 +13467,12 @@ void FUN_0099a920(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 {
   undefined4 *puVar1;
   
-  FUN_009c7fd0();
+  w_EnterCriticalSection();
   puVar1 = (undefined4 *)FUN_009c92e0(param_1);
   if (puVar1 != (undefined4 *)0x0) {
     (**(code **)*puVar1)(param_2,param_3,param_4);
   }
-  FUN_009c7fe0();
+  w_LeaveCriticalSection();
   return;
 }
 
@@ -13485,12 +13485,12 @@ void FUN_0099a950(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 {
   undefined4 *puVar1;
   
-  FUN_009c7fd0();
+  w_EnterCriticalSection();
   puVar1 = (undefined4 *)FUN_009c7ff0();
   if (puVar1 != (undefined4 *)0x0) {
     (**(code **)*puVar1)(param_1,param_2,param_3);
   }
-  FUN_009c7fe0();
+  w_LeaveCriticalSection();
   return;
 }
 
@@ -13506,12 +13506,12 @@ void FUN_0099a9a0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 {
   int iVar1;
   
-  FUN_009c7fd0();
+  w_EnterCriticalSection();
   iVar1 = FUN_009c9320(param_1);
   if (iVar1 != 0) {
     FUN_009a5260(iVar1,param_2,param_3,0);
   }
-  FUN_009c7fe0();
+  w_LeaveCriticalSection();
   return;
 }
 
@@ -13524,22 +13524,22 @@ void FUN_0099a9e0(undefined4 param_1,int param_2)
 {
   int iVar1;
   
-  FUN_009c7fd0();
+  w_EnterCriticalSection();
   iVar1 = FUN_009c9320(param_1);
   if (iVar1 != 0) {
     FUN_009a5a20(iVar1,*(undefined4 *)(param_2 + 4),*(undefined4 *)(param_2 + 0xc),
                  *(undefined4 *)(param_2 + 8),*(undefined4 *)(param_2 + 0x18),
                  *(undefined4 *)(param_2 + 0x10),*(undefined4 *)(param_2 + 0x14),0,0);
   }
-  FUN_009c7fe0();
+  w_LeaveCriticalSection();
   return;
 }
 
 
 
-// 0099aa60  FUN_0099aa60
+// 0099aa60  w_EnterCriticalSection
 
-undefined4 FUN_0099aa60(void)
+undefined4 w_EnterCriticalSection(void)
 
 {
   EnterCriticalSection((LPCRITICAL_SECTION)&DAT_0195af04);
@@ -13548,9 +13548,9 @@ undefined4 FUN_0099aa60(void)
 
 
 
-// 0099aa80  FUN_0099aa80
+// 0099aa80  w_LeaveCriticalSection
 
-undefined4 FUN_0099aa80(void)
+undefined4 w_LeaveCriticalSection(void)
 
 {
   LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_0195af04);

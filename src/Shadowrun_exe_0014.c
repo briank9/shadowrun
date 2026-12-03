@@ -8,7 +8,7 @@ void FUN_0055da40(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_00559ce0();
+  iVar1 = std::bad_alloc::ctor_dtor();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x21) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -77,11 +77,11 @@ undefined4 * FUN_0055dab0(int *param_1)
 
 
 
-// 0055db90  FUN_0055db90
+// 0055db90  std::bad_alloc::ctor_dtor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_0055db90(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   int iVar1;
@@ -99,11 +99,11 @@ LAB_0055dc30:
     iVar1 = FUN_004665d0(0x14,DAT_01279910);
     if (iVar1 == 0) {
       std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010f2e48,1);
-      local_c[0] = std::bad_alloc::vftable;
+      local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
       _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
     }
-    iVar3 = FUN_00559ce0();
+    iVar3 = ctor_dtor();
     *(int *)(iVar1 + 4) = iVar3;
     *(undefined1 *)(iVar3 + 0x21) = 1;
     *(int *)(*(int *)(iVar1 + 4) + 4) = *(int *)(iVar1 + 4);
@@ -115,7 +115,7 @@ LAB_0055dc30:
     DAT_01279ad0 = iVar1;
     return;
   }
-  iVar1 = thunk_FUN_00402a00(0x168,&DAT_01279918);
+  iVar1 = ctor_dtor(0x168,&DAT_01279918);
   if (DAT_01279ae0 == 0) {
     DAT_01279ae4 = 0x5a;
     DAT_01279ae0 = iVar1;
@@ -229,7 +229,7 @@ LAB_0055dee6:
                     /* WARNING: Subroutine does not return */
         FUN_00466680(uVar7,DAT_011e86d8);
       }
-      iVar4 = thunk_FUN_00402a00(iVar1,&DAT_011e86e0,uVar2);
+      iVar4 = std::bad_alloc::ctor_dtor(iVar1,&DAT_011e86e0,uVar2);
       if (*(int *)(iVar6 + 0x18) != 0) {
         iVar5 = *(int *)(iVar6 + 0x1c);
         if (iVar1 < *(int *)(iVar6 + 0x1c)) {
@@ -259,7 +259,7 @@ LAB_0055dee6:
                     /* WARNING: Subroutine does not return */
         FUN_00466680(*(undefined4 *)(iVar6 + 0x18),DAT_011e86d8);
       }
-      iVar4 = thunk_FUN_00402a00(param_3,&DAT_011e86e0,uVar2);
+      iVar4 = std::bad_alloc::ctor_dtor(param_3,&DAT_011e86e0,uVar2);
       if (*(int *)(iVar6 + 0x18) != 0) {
         iVar5 = *(int *)(iVar6 + 0x1c);
         if (iVar1 < *(int *)(iVar6 + 0x1c)) {
@@ -333,8 +333,9 @@ int * FUN_0055e470(int *param_1)
                     /* WARNING: Subroutine does not return */
       FUN_00466680(*unaff_retaddr,DAT_011e86d8);
     }
-    iVar3 = thunk_FUN_00402a00(-(uint)((int)((ulonglong)unaff_EBX * 4 >> 0x20) != 0) |
-                               (uint)((ulonglong)unaff_EBX * 4),&DAT_011e86e0);
+    iVar3 = std::bad_alloc::ctor_dtor
+                      (-(uint)((int)((ulonglong)unaff_EBX * 4 >> 0x20) != 0) |
+                       (uint)((ulonglong)unaff_EBX * 4),&DAT_011e86e0);
     if (*unaff_retaddr != 0) {
       uVar1 = unaff_retaddr[1];
       if ((int)unaff_EBX < unaff_retaddr[1]) {
@@ -461,9 +462,9 @@ void FUN_0055e760(undefined4 param_1)
 
 
 
-// 0055e7c0  FUN_0055e7c0
+// 0055e7c0  Elemental::ShaderBall::vf0E
 
-undefined4 FUN_0055e7c0(undefined4 param_1,int param_2)
+undefined4 Elemental::ShaderBall::vf0E(undefined4 param_1,int param_2)
 
 {
   int iVar1;
@@ -563,9 +564,9 @@ void FUN_0055e9f0(void)
 
 
 
-// 0055ebe0  FUN_0055ebe0
+// 0055ebe0  Elemental::ShaderBall::vf02
 
-void FUN_0055ebe0(int *param_1,int param_2)
+void Elemental::ShaderBall::vf02(int *param_1,int param_2)
 
 {
   int iVar1;
@@ -601,9 +602,9 @@ void FUN_0055ebe0(int *param_1,int param_2)
 
 
 
-// 0055ecc0  FUN_0055ecc0
+// 0055ecc0  Elemental::ShaderBall::vf0F
 
-undefined4 FUN_0055ecc0(int *param_1)
+undefined4 Elemental::ShaderBall::vf0F(int *param_1)
 
 {
   int iVar1;
@@ -633,7 +634,8 @@ undefined4 FUN_0055ecc0(int *param_1)
     }
     else {
       uVar6 = -(uint)((int)((ulonglong)uVar9 * 4 >> 0x20) != 0) | (uint)((ulonglong)uVar9 * 4);
-      puVar4 = (uint *)thunk_FUN_00402a00(-(uint)(0xfffffffb < uVar6) | uVar6 + 4,&DAT_011e86e0);
+      puVar4 = (uint *)std::bad_alloc::ctor_dtor
+                                 (-(uint)(0xfffffffb < uVar6) | uVar6 + 4,&DAT_011e86e0);
       if (puVar4 == (uint *)0x0) {
         puVar8 = (uint *)0x0;
       }
@@ -733,11 +735,11 @@ undefined4 FUN_0055ecc0(int *param_1)
 
 
 
-// 0055eff0  FUN_0055eff0
+// 0055eff0  Connect::ParamErrorBase::ctor_dtor
 
 /* WARNING: Function: __alloca_probe replaced with injection: alloca_probe */
 
-void FUN_0055eff0(void)
+void Connect::ParamErrorBase::ctor_dtor(void)
 
 {
   uint *puVar1;
@@ -787,7 +789,7 @@ LAB_0055f164:
         }
       }
       else if (*(int *)(iVar3 + 8) != 0 || *(int *)(iVar3 + 0xc) != 0) {
-        local_6628 = Connect::ParamErrorBase::vftable;
+        local_6628 = vftable;
         local_6624 = (void *)0x0;
         local_6620 = 0;
         local_4 = 0;
@@ -805,7 +807,7 @@ LAB_0055f164:
           piVar6 = (int *)0x0;
         }
         local_4 = 0xffffffff;
-        local_6628 = Connect::ParamErrorBase::vftable;
+        local_6628 = vftable;
         if (local_6624 != (void *)0x0) {
           iVar3 = (int)local_6624 + -4;
           _eh_vector_destructor_iterator_
@@ -863,7 +865,8 @@ void FUN_0055f1f0(uint param_1)
     if (0 < (int)param_1) {
       uVar3 = -(uint)((int)((ulonglong)param_1 * 0x18 >> 0x20) != 0) |
               (uint)((ulonglong)param_1 * 0x18);
-      puVar2 = (uint *)thunk_FUN_00402a00(-(uint)(0xfffffffb < uVar3) | uVar3 + 4,&DAT_011e86e0);
+      puVar2 = (uint *)std::bad_alloc::ctor_dtor
+                                 (-(uint)(0xfffffffb < uVar3) | uVar3 + 4,&DAT_011e86e0);
       if (puVar2 == (uint *)0x0) {
         local_8 = (uint *)0x0;
       }
@@ -954,9 +957,9 @@ void FUN_0055f350(undefined4 *param_1,int *param_2)
 
 
 
-// 0055f3c0  FUN_0055f3c0
+// 0055f3c0  Elemental::ShaderBall::vf01
 
-void FUN_0055f3c0(int *param_1,undefined4 param_2,int param_3)
+void Elemental::ShaderBall::vf01(int *param_1,undefined4 param_2,int param_3)
 
 {
   void *pvVar1;
@@ -1003,7 +1006,8 @@ void FUN_0055f3c0(int *param_1,undefined4 param_2,int param_3)
       else {
         uVar7 = -(uint)((int)((ulonglong)uStack_8 * 0x18 >> 0x20) != 0) |
                 (uint)((ulonglong)uStack_8 * 0x18);
-        puVar3 = (uint *)thunk_FUN_00402a00(-(uint)(0xfffffffb < uVar7) | uVar7 + 4,&DAT_011e86e0);
+        puVar3 = (uint *)std::bad_alloc::ctor_dtor
+                                   (-(uint)(0xfffffffb < uVar7) | uVar7 + 4,&DAT_011e86e0);
         if (puVar3 == (uint *)0x0) {
           puStack_c = (uint *)0x0;
         }
@@ -1060,7 +1064,7 @@ void FUN_0055f3c0(int *param_1,undefined4 param_2,int param_3)
             ((&DAT_011e8cf0)[(*puVar3 & 0xffff) * 2] != 0)) &&
            (LVar5 = InterlockedDecrement((LONG *)((&DAT_011e8cf0)[(*puVar3 & 0xffff) * 2] + 0xc)),
            LVar5 == 0)) {
-          FUN_0046d8c0();
+          TestNode::vf07();
         }
         *puVar3 = 0;
         iVar8 = *(int *)(in_ECX + 0x40) + iVar14;
@@ -1183,15 +1187,15 @@ void FUN_0055f3c0(int *param_1,undefined4 param_2,int param_3)
 
 
 
-// 0055f910  FUN_0055f910
+// 0055f910  Elemental::ShaderBall::ctor_dtor
 
-void FUN_0055f910(undefined4 param_1)
+void Elemental::ShaderBall::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
   
   FUN_0049bb60(param_1);
-  *in_ECX = Elemental::ShaderBall::vftable;
+  *in_ECX = vftable;
   in_ECX[0x10] = 0;
   in_ECX[0x11] = 0;
   in_ECX[0x12] = 0;
@@ -1209,9 +1213,9 @@ void FUN_0055f910(undefined4 param_1)
 
 
 
-// 0055f960  FUN_0055f960
+// 0055f960  Elemental::ShaderBall::ctor_dtor
 
-void FUN_0055f960(void)
+void Elemental::ShaderBall::ctor_dtor(void)
 
 {
   void *pvVar1;
@@ -1226,7 +1230,7 @@ void FUN_0055f960(void)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -10);
   ExceptionList = &local_c;
-  *in_ECX = Elemental::ShaderBall::vftable;
+  *in_ECX = vftable;
   local_4 = 3;
   thunk_FUN_00402cf0(uVar2);
   if (in_ECX[0x14] != 0) {
@@ -1261,11 +1265,11 @@ undefined4 FUN_0055fa20(undefined4 param_1)
   int iVar1;
   undefined4 uVar2;
   
-  iVar1 = FUN_0046dc70(0x88,param_1);
+  iVar1 = std::bad_alloc::ctor_dtor(0x88,param_1);
   if (iVar1 == 0) {
     return 0;
   }
-  uVar2 = FUN_0055f910(DAT_01279b04);
+  uVar2 = Elemental::ShaderBall::ctor_dtor(DAT_01279b04);
   return uVar2;
 }
 
@@ -1292,9 +1296,9 @@ void FUN_0055fa50(int param_1,undefined4 param_2)
 
 
 
-// 0055fa90  FUN_0055fa90
+// 0055fa90  std::bad_alloc::ctor_dtor
 
-void FUN_0055fa90(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -1314,7 +1318,7 @@ void FUN_0055fa90(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f2ec4,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -1323,7 +1327,7 @@ void FUN_0055fa90(void)
   FUN_00467320(L"Elemental::ShaderBall");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01277960,7,0x4c,3,&DAT_00f28648);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01277960,7,0x4c,3,&DAT_00f28648);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = FUN_0055fa20;
   DAT_01279b04 = puVar1;
@@ -1340,14 +1344,14 @@ void FUN_0055fa90(void)
 
 
 
-// 0055fb90  FUN_0055fb90
+// 0055fb90  Elemental::ShaderBall::vf00
 
-void FUN_0055fb90(byte param_1)
+void Elemental::ShaderBall::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_0055f960();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -1404,11 +1408,11 @@ void FUN_0055fc70(int param_1,int param_2)
 
 
 
-// 0055fca0  FUN_0055fca0
+// 0055fca0  Connect::ParamErrorBase::ctor_dtor
 
 /* WARNING: Function: __alloca_probe replaced with injection: alloca_probe */
 
-void FUN_0055fca0(int *param_1)
+void Connect::ParamErrorBase::ctor_dtor(int *param_1)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -1441,7 +1445,7 @@ void FUN_0055fca0(int *param_1)
   FUN_0049bc20(DAT_0127795c,uVar3);
   iStack_4 = 0;
   if (iStack_662c == *(int *)(iStack_6630 + 4)) {
-    FUN_00485b10();
+    ctor_dtor();
     iStack_4 = CONCAT31(iStack_4._1_3_,1);
     iVar4 = FUN_0046dfc0(piVar1,&ppuStack_6628,4,DAT_01279b04);
     iStack_6638 = iVar4;
@@ -1474,7 +1478,7 @@ void FUN_0055fca0(int *param_1)
     iStack_4._0_1_ = 1;
     thunk_FUN_00402cf0();
     iStack_4 = (uint)iStack_4._1_3_ << 8;
-    ppuStack_6628 = Connect::ParamErrorBase::vftable;
+    ppuStack_6628 = vftable;
     if (pvStack_6624 != (void *)0x0) {
       _eh_vector_destructor_iterator_
                 (pvStack_6624,4,*(int *)((int)pvStack_6624 + -4),thunk_FUN_004020f0);
@@ -1784,9 +1788,9 @@ void FUN_00560440(int param_1)
 
 
 
-// 00560540  FUN_00560540
+// 00560540  Elemental::Mode::ctor_dtor
 
-void FUN_00560540(undefined4 param_1)
+void Elemental::Mode::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -1800,7 +1804,7 @@ void FUN_00560540(undefined4 param_1)
   ExceptionList = &local_c;
   FUN_0046e410(param_1);
   local_4 = 0;
-  *in_ECX = Elemental::Mode::vftable;
+  *in_ECX = vftable;
   _eh_vector_constructor_iterator_
             (in_ECX + 3,8,3,(_func_void_void_ptr *)&LAB_005602d0,
              (_func_void_void_ptr *)&LAB_005602e0);
@@ -1813,9 +1817,9 @@ void FUN_00560540(undefined4 param_1)
 
 
 
-// 005605c0  FUN_005605c0
+// 005605c0  Elemental::Mode::vf02
 
-void FUN_005605c0(int *param_1,int param_2)
+void Elemental::Mode::vf02(int *param_1,int param_2)
 
 {
   int *piVar1;
@@ -2012,7 +2016,7 @@ void FUN_00560bc0(void)
 
 
 
-// 00560be0  FUN_00560be0
+// 00560be0  std::out_of_range::ctor_dtor
 
 /* WARNING: Removing unreachable block (ram,0x00560cee) */
 /* WARNING: Removing unreachable block (ram,0x00560cfe) */
@@ -2026,7 +2030,7 @@ void FUN_00560bc0(void)
 /* WARNING: Removing unreachable block (ram,0x00560d20) */
 /* WARNING: Removing unreachable block (ram,0x00560d33) */
 
-void FUN_00560be0(undefined4 param_1,int *param_2)
+void std::out_of_range::ctor_dtor(undefined4 param_1,int *param_2)
 
 {
   undefined4 *puVar1;
@@ -2052,8 +2056,8 @@ void FUN_00560be0(undefined4 param_1,int *param_2)
     basic_string<char,std::char_traits<char>,std::allocator<char>_>
               (local_50,"invalid map/set<T> iterator");
     local_4 = 0;
-    FUN_00408aa0(local_50);
-    local_34[0] = std::out_of_range::vftable;
+    logic_error::ctor_dtor(local_50);
+    local_34[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_34,(ThrowInfo *)&DAT_010510f0);
   }
@@ -2216,7 +2220,7 @@ void FUN_00560f00(undefined4 *param_1,int *param_2,int *param_3)
         }
       }
     }
-    FUN_00560be0(&param_2,piVar3);
+    std::out_of_range::ctor_dtor(&param_2,piVar3);
     piVar3 = piVar6;
   }
   *param_1 = piVar3;
@@ -2225,9 +2229,9 @@ void FUN_00560f00(undefined4 *param_1,int *param_2,int *param_3)
 
 
 
-// 00560fd0  FUN_00560fd0
+// 00560fd0  std::bad_alloc::ctor_dtor
 
-void FUN_00560fd0(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -2236,7 +2240,7 @@ void FUN_00560fd0(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x28,DAT_011e86e4);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010f2eec,1);
-    local_c[0] = std::bad_alloc::vftable;
+    local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
   }
@@ -2254,10 +2258,11 @@ void FUN_00560fd0(void)
 
 
 
-// 00561040  FUN_00561040
+// 00561040  std::bad_alloc::ctor_dtor
 
-void FUN_00561040(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 *param_4,
-                 undefined1 param_5)
+void std::bad_alloc::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 *param_4,
+               undefined1 param_5)
 
 {
   undefined4 *puVar1;
@@ -2266,7 +2271,7 @@ void FUN_00561040(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   puVar1 = (undefined4 *)FUN_004665d0(0x28,DAT_011e86e4);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010f2eec,1);
-    local_c[0] = std::bad_alloc::vftable;
+    local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
   }
@@ -2409,7 +2414,7 @@ void FUN_005614e0(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_00560fd0();
+  iVar1 = std::bad_alloc::ctor_dtor();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x21) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -2421,9 +2426,10 @@ void FUN_005614e0(void)
 
 
 
-// 00561510  FUN_00561510
+// 00561510  std::length_error::ctor_dtor
 
-void FUN_00561510(undefined4 *param_1,char param_2,undefined4 *param_3,undefined4 param_4)
+void std::length_error::ctor_dtor
+               (undefined4 *param_1,char param_2,undefined4 *param_3,undefined4 param_4)
 
 {
   char cVar1;
@@ -2448,13 +2454,14 @@ void FUN_00561510(undefined4 *param_1,char param_2,undefined4 *param_3,undefined
     std::basic_string<char,std::char_traits<char>,std::allocator<char>_>::
     basic_string<char,std::char_traits<char>,std::allocator<char>_>(local_50,"map/set<T> too long");
     local_4 = 0;
-    FUN_00408aa0(local_50);
-    local_34[0] = std::length_error::vftable;
+    logic_error::ctor_dtor(local_50);
+    local_34[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_34,(ThrowInfo *)&DAT_010509d0);
   }
-  piVar5 = (int *)FUN_00561040(*(undefined4 *)(in_ECX + 4),param_3,*(undefined4 *)(in_ECX + 4),
-                               param_4,0);
+  piVar5 = (int *)bad_alloc::ctor_dtor
+                            (*(undefined4 *)(in_ECX + 4),param_3,*(undefined4 *)(in_ECX + 4),param_4
+                             ,0);
   *(int *)(in_ECX + 8) = *(int *)(in_ECX + 8) + 1;
   if (param_3 == *(undefined4 **)(in_ECX + 4)) {
     (*(undefined4 **)(in_ECX + 4))[1] = piVar5;
@@ -2545,9 +2552,9 @@ void FUN_00561510(undefined4 *param_1,char param_2,undefined4 *param_3,undefined
 
 
 
-// 005617c0  FUN_005617c0
+// 005617c0  Elemental::Mode::ctor_dtor
 
-void FUN_005617c0(void)
+void Elemental::Mode::ctor_dtor(void)
 
 {
   int iVar1;
@@ -2576,7 +2583,7 @@ void FUN_005617c0(void)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (int)register0x00000010 - 0x44U;
   ExceptionList = &local_c;
-  *in_ECX = Elemental::Mode::vftable;
+  *in_ECX = vftable;
   local_30 = in_ECX + 4;
   local_4 = 1;
   local_2c = 3;
@@ -2689,7 +2696,7 @@ void FUN_00561990(int param_1)
         if (piVar3 != (int *)0x0) {
           (**(code **)(*piVar3 + 0x1c))();
         }
-        piVar3 = (int *)FUN_00560be0(local_18,iVar1);
+        piVar3 = (int *)std::out_of_range::ctor_dtor(local_18,iVar1);
         local_10 = *piVar3;
       }
       else {
@@ -2714,7 +2721,7 @@ void FUN_00561b70(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_00560fd0();
+  iVar1 = std::bad_alloc::ctor_dtor();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x21) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -2763,7 +2770,7 @@ void FUN_00561ba0(undefined4 *param_1,uint *param_2)
   param_2 = puVar5;
   if (bVar2) {
     if (puVar5 == (undefined4 *)**(int **)(in_ECX + 4)) {
-      puVar5 = (undefined4 *)FUN_00561510(&param_2,1,puVar5,puVar3);
+      puVar5 = (undefined4 *)std::length_error::ctor_dtor(&param_2,1,puVar5,puVar3);
       uVar1 = *puVar5;
       *(undefined1 *)(param_1 + 1) = 1;
       *param_1 = uVar1;
@@ -2776,7 +2783,7 @@ void FUN_00561ba0(undefined4 *param_1,uint *param_2)
     *param_1 = param_2;
     return;
   }
-  puVar5 = (undefined4 *)FUN_00561510(&param_2,local_4,puVar5,puVar3);
+  puVar5 = (undefined4 *)std::length_error::ctor_dtor(&param_2,local_4,puVar5,puVar3);
   *param_1 = *puVar5;
   *(undefined1 *)(param_1 + 1) = 1;
   return;
@@ -2784,14 +2791,14 @@ void FUN_00561ba0(undefined4 *param_1,uint *param_2)
 
 
 
-// 00561c80  FUN_00561c80
+// 00561c80  Elemental::Mode::vf00
 
-void FUN_00561c80(byte param_1)
+void Elemental::Mode::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_005617c0();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -2824,7 +2831,7 @@ void FUN_00561cf0(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_00560fd0();
+  iVar1 = std::bad_alloc::ctor_dtor();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x21) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -2849,14 +2856,14 @@ undefined4 * FUN_00561d20(undefined4 *param_1,int *param_2,uint *param_3)
   undefined1 local_8 [8];
   
   if (*(int *)(in_ECX + 8) == 0) {
-    FUN_00561510(param_1,1,*(undefined4 *)(in_ECX + 4),param_3);
+    std::length_error::ctor_dtor(param_1,1,*(undefined4 *)(in_ECX + 4),param_3);
     return param_1;
   }
   piVar1 = *(int **)(in_ECX + 4);
   if (param_2 == (int *)*piVar1) {
     if ((param_3[1] <= (uint)param_2[5]) &&
        ((param_3[1] < (uint)param_2[5] || (*param_3 < (uint)param_2[4])))) {
-      FUN_00561510(param_1,1,param_2,param_3);
+      std::length_error::ctor_dtor(param_1,1,param_2,param_3);
       return param_1;
     }
   }
@@ -2864,7 +2871,7 @@ undefined4 * FUN_00561d20(undefined4 *param_1,int *param_2,uint *param_3)
     iVar2 = piVar1[2];
     cVar3 = FUN_0049b290(iVar2 + 0x10,param_3);
     if (cVar3 != '\0') {
-      FUN_00561510(param_1,0,iVar2,param_3);
+      std::length_error::ctor_dtor(param_1,0,iVar2,param_3);
       return param_1;
     }
   }
@@ -2875,10 +2882,10 @@ undefined4 * FUN_00561d20(undefined4 *param_1,int *param_2,uint *param_3)
       cVar3 = FUN_0049b290(param_2 + 4,param_3);
       if (cVar3 != '\0') {
         if (*(char *)(param_2[2] + 0x21) == '\0') {
-          FUN_00561510(param_1,1,param_2,param_3);
+          std::length_error::ctor_dtor(param_1,1,param_2,param_3);
           return param_1;
         }
-        FUN_00561510(param_1,0,param_2,param_3);
+        std::length_error::ctor_dtor(param_1,0,param_2,param_3);
         return param_1;
       }
     }
@@ -2890,10 +2897,10 @@ undefined4 * FUN_00561d20(undefined4 *param_1,int *param_2,uint *param_3)
         if (cVar3 == '\0') goto LAB_00561ea2;
       }
       if (*(char *)(param_2[2] + 0x21) == '\0') {
-        FUN_00561510(param_1,1,param_2,param_3);
+        std::length_error::ctor_dtor(param_1,1,param_2,param_3);
         return param_1;
       }
-      FUN_00561510(param_1,0,param_2,param_3);
+      std::length_error::ctor_dtor(param_1,0,param_2,param_3);
       return param_1;
     }
   }
@@ -2921,7 +2928,7 @@ void FUN_00561ed0(void)
   puStack_8 = &LAB_00e38f38;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  iVar1 = FUN_00560fd0(DAT_01106d90 ^ (uint)(auStack_e + -6));
+  iVar1 = std::bad_alloc::ctor_dtor(DAT_01106d90 ^ (uint)(auStack_e + -6));
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x21) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -2990,9 +2997,9 @@ int FUN_00561fd0(uint *param_1)
 
 
 
-// 00562030  FUN_00562030
+// 00562030  std::bad_alloc::ctor_dtor
 
-void FUN_00562030(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -3014,7 +3021,7 @@ void FUN_00562030(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_24,&PTR_s_bad_allocation_010f2eec,1);
-    local_24[0] = std::bad_alloc::vftable;
+    local_24[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_24,(ThrowInfo *)&DAT_01050758);
   }
@@ -3023,7 +3030,7 @@ void FUN_00562030(void)
   FUN_00467320(L"Elemental::Mode");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_30[1] = 1;
-  FUN_00488db0(local_30,DAT_01268cf0,7,0xf,3,&DAT_00f286c0);
+  Connect::ClassData::ctor_dtor(local_30,DAT_01268cf0,7,0xf,3,&DAT_00f286c0);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = &LAB_005606d0;
   local_4 = 0xffffffff;
@@ -3038,7 +3045,7 @@ void FUN_00562030(void)
   iVar3 = FUN_004665d0(0x30,DAT_01268cf4);
   if (iVar3 == 0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f2eec,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -3105,9 +3112,9 @@ void FUN_005621e0(void)
 
 
 
-// 00562230  FUN_00562230
+// 00562230  Elemental::Mode::vf01
 
-void FUN_00562230(int *param_1,uint *param_2,uint param_3)
+void Elemental::Mode::vf01(int *param_1,uint *param_2,uint param_3)
 
 {
   int iVar1;
@@ -3214,7 +3221,7 @@ void FUN_00562230(int *param_1,uint *param_2,uint param_3)
             ppuStack_6c = (undefined **)0x0;
             if (ppuStack_4c == (undefined **)0x0 && puStack_48 == (undefined *)0x0) {
 LAB_005624ae:
-              FUN_00490070(0x100);
+              std::bad_alloc::ctor_dtor(0x100);
               uStack_4 = 0;
               ppuStack_6c = (undefined **)0x0;
               piVar9 = (int *)(**(code **)(iStack_30 + 0x1c))(DAT_01279bdc + 8,4);
@@ -3227,7 +3234,7 @@ LAB_005624ae:
               iVar16 = DAT_01279b0c;
               if (0 < *(int *)(iVar15 + 0xc)) {
                 uStack_20 = 0xffffffff;
-                FUN_00490210();
+                IO::DynamicStream::ctor_dtor();
                 ExceptionList = local_c;
                 return;
               }
@@ -3268,7 +3275,7 @@ LAB_005625cf:
               puVar13[6] = ppuVar10;
               FUN_00bbb6a0();
               uStack_20 = 0xffffffff;
-              FUN_00490210();
+              IO::DynamicStream::ctor_dtor();
             }
             else {
               FUN_00bbb660();
@@ -3397,9 +3404,9 @@ void FUN_00562810(void)
 
 
 
-// 00562840  FUN_00562840
+// 00562840  Elemental::Style::vf0E
 
-void FUN_00562840(void)
+void Elemental::Style::vf0E(void)
 
 {
   return;
@@ -3616,7 +3623,7 @@ void FUN_00562f10(undefined4 param_1,char param_2,int param_3,undefined4 param_4
   FUN_00553f30(param_1,0x31);
   FUN_0057f6c0(param_1,&local_4);
   if ((*local_4 != DAT_010f2abc) && (DAT_010f2abc != -1)) {
-    FUN_00537270(param_5);
+    FPStateSaver::ctor_dtor(param_5);
     param_2 = '\x01';
   }
   uVar1 = *(undefined4 *)(*(int *)(param_3 + 0x40) + 0x18);
@@ -3635,11 +3642,11 @@ void FUN_00562f10(undefined4 param_1,char param_2,int param_3,undefined4 param_4
     } while (iVar6 < *piVar5);
   }
   if (param_2 == '\0') {
-    FUN_00537130(param_5);
+    FPStateSaver::ctor_dtor(param_5);
     DAT_010f2abc = *local_4;
     return;
   }
-  FUN_00537200(param_5,*local_4);
+  FPStateSaver::ctor_dtor(param_5,*local_4);
   DAT_010f2abc = *local_4;
   return;
 }
@@ -3659,19 +3666,19 @@ void FUN_00563000(undefined4 param_1,int param_2,char param_3,undefined4 param_4
   
   piVar1 = DAT_01279898;
   if (((char)param_4 != '\0') && ((0 < param_2 || (param_3 == '\0')))) {
-    FUN_00537270(param_5);
+    FPStateSaver::ctor_dtor(param_5);
   }
   (**(code **)(*piVar1 + 0x10))
             (param_1,*(undefined4 *)(param_2 * 0x10 + *(int *)(param_6 + 0x18)),2);
   cVar2 = FUN_00562de0(param_1,param_9,param_6,param_4,param_5,param_6,param_7,param_8,param_10);
   if ((unaff_retaddr == '\0') && ((char)param_1 == '\0')) {
     if (cVar2 != '\0') {
-      FUN_00537130(param_2);
+      FPStateSaver::ctor_dtor(param_2);
       return;
     }
   }
   else {
-    FUN_00537200(param_2,param_2);
+    FPStateSaver::ctor_dtor(param_2,param_2);
   }
   return;
 }
@@ -3838,10 +3845,10 @@ void FUN_00563510(undefined4 param_1,undefined4 param_2,int param_3,int param_4,
   }
   local_4 = (char)piVar4;
   if (local_4 == '\0') {
-    FUN_00537130(unaff_retaddr);
+    FPStateSaver::ctor_dtor(unaff_retaddr);
   }
   else {
-    FUN_00537200(unaff_retaddr,0);
+    FPStateSaver::ctor_dtor(unaff_retaddr,0);
   }
   (**(code **)(*piVar7 + 0xa8))(uVar1,param_4,param_6,param_5);
   return;
@@ -4010,9 +4017,9 @@ void FUN_00563940(void)
 
 
 
-// 00563950  FUN_00563950
+// 00563950  std::bad_alloc::ctor_dtor
 
-void FUN_00563950(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -4021,7 +4028,7 @@ void FUN_00563950(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x18,DAT_011e86e4);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010f2f10,1);
-    local_c[0] = std::bad_alloc::vftable;
+    local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
   }
@@ -4039,10 +4046,11 @@ void FUN_00563950(void)
 
 
 
-// 005639c0  FUN_005639c0
+// 005639c0  std::bad_alloc::ctor_dtor
 
-void FUN_005639c0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 *param_4,
-                 undefined1 param_5)
+void std::bad_alloc::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 *param_4,
+               undefined1 param_5)
 
 {
   undefined4 *puVar1;
@@ -4051,7 +4059,7 @@ void FUN_005639c0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   puVar1 = (undefined4 *)FUN_004665d0(0x18,DAT_011e86e4);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010f2f10,1);
-    local_c[0] = std::bad_alloc::vftable;
+    local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
   }
@@ -4086,7 +4094,7 @@ void FUN_00563a40(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_00563950();
+  iVar1 = std::bad_alloc::ctor_dtor();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x15) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -4098,9 +4106,10 @@ void FUN_00563a40(void)
 
 
 
-// 00563a70  FUN_00563a70
+// 00563a70  std::length_error::ctor_dtor
 
-void FUN_00563a70(undefined4 *param_1,char param_2,undefined4 *param_3,undefined4 param_4)
+void std::length_error::ctor_dtor
+               (undefined4 *param_1,char param_2,undefined4 *param_3,undefined4 param_4)
 
 {
   char cVar1;
@@ -4125,13 +4134,14 @@ void FUN_00563a70(undefined4 *param_1,char param_2,undefined4 *param_3,undefined
     std::basic_string<char,std::char_traits<char>,std::allocator<char>_>::
     basic_string<char,std::char_traits<char>,std::allocator<char>_>(local_50,"map/set<T> too long");
     local_4 = 0;
-    FUN_00408aa0(local_50);
-    local_34[0] = std::length_error::vftable;
+    logic_error::ctor_dtor(local_50);
+    local_34[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_34,(ThrowInfo *)&DAT_010509d0);
   }
-  piVar5 = (int *)FUN_005639c0(*(undefined4 *)(in_ECX + 4),param_3,*(undefined4 *)(in_ECX + 4),
-                               param_4,0);
+  piVar5 = (int *)bad_alloc::ctor_dtor
+                            (*(undefined4 *)(in_ECX + 4),param_3,*(undefined4 *)(in_ECX + 4),param_4
+                             ,0);
   *(int *)(in_ECX + 8) = *(int *)(in_ECX + 8) + 1;
   if (param_3 == *(undefined4 **)(in_ECX + 4)) {
     (*(undefined4 **)(in_ECX + 4))[1] = piVar5;
@@ -4222,7 +4232,7 @@ void FUN_00563a70(undefined4 *param_1,char param_2,undefined4 *param_3,undefined
 
 
 
-// 00563c60  FUN_00563c60
+// 00563c60  std::out_of_range::ctor_dtor
 
 /* WARNING: Removing unreachable block (ram,0x00563d6e) */
 /* WARNING: Removing unreachable block (ram,0x00563d7e) */
@@ -4236,7 +4246,7 @@ void FUN_00563a70(undefined4 *param_1,char param_2,undefined4 *param_3,undefined
 /* WARNING: Removing unreachable block (ram,0x00563da0) */
 /* WARNING: Removing unreachable block (ram,0x00563db3) */
 
-void FUN_00563c60(undefined4 param_1,int *param_2)
+void std::out_of_range::ctor_dtor(undefined4 param_1,int *param_2)
 
 {
   undefined4 *puVar1;
@@ -4262,8 +4272,8 @@ void FUN_00563c60(undefined4 param_1,int *param_2)
     basic_string<char,std::char_traits<char>,std::allocator<char>_>
               (local_50,"invalid map/set<T> iterator");
     local_4 = 0;
-    FUN_00408aa0(local_50);
-    local_34[0] = std::out_of_range::vftable;
+    logic_error::ctor_dtor(local_50);
+    local_34[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_34,(ThrowInfo *)&DAT_010510f0);
   }
@@ -4396,7 +4406,7 @@ void FUN_00563f40(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_00563950();
+  iVar1 = std::bad_alloc::ctor_dtor();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x15) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -4439,7 +4449,7 @@ void FUN_00563f70(undefined4 *param_1,int *param_2)
   param_2 = puVar5;
   if (bVar2) {
     if (puVar5 == (undefined4 *)**(int **)(in_ECX + 4)) {
-      puVar5 = (undefined4 *)FUN_00563a70(&param_2,1,puVar5,piVar3);
+      puVar5 = (undefined4 *)std::length_error::ctor_dtor(&param_2,1,puVar5,piVar3);
       uVar1 = *puVar5;
       *(undefined1 *)(param_1 + 1) = 1;
       *param_1 = uVar1;
@@ -4448,7 +4458,7 @@ void FUN_00563f70(undefined4 *param_1,int *param_2)
     FUN_00562c30();
   }
   if (param_2[3] < *piVar3) {
-    puVar5 = (undefined4 *)FUN_00563a70(&param_2,bVar2,puVar5,piVar3);
+    puVar5 = (undefined4 *)std::length_error::ctor_dtor(&param_2,bVar2,puVar5,piVar3);
     *param_1 = *puVar5;
     *(undefined1 *)(param_1 + 1) = 1;
     return;
@@ -4509,7 +4519,7 @@ void FUN_00564030(undefined4 *param_1,int *param_2,int *param_3)
         }
       }
     }
-    FUN_00563c60(&param_2,piVar3);
+    std::out_of_range::ctor_dtor(&param_2,piVar3);
     piVar3 = piVar6;
   }
   *param_1 = piVar3;
@@ -4518,9 +4528,9 @@ void FUN_00564030(undefined4 *param_1,int *param_2,int *param_3)
 
 
 
-// 005640f0  FUN_005640f0
+// 005640f0  Elemental::Style::vf02
 
-void FUN_005640f0(int *param_1,int param_2)
+void Elemental::Style::vf02(int *param_1,int param_2)
 
 {
   char cVar1;
@@ -4590,19 +4600,19 @@ undefined4 * FUN_00564220(undefined4 *param_1,int *param_2,int *param_3)
   undefined1 local_8 [8];
   
   if (*(int *)(in_ECX + 8) == 0) {
-    FUN_00563a70(param_1,1,*(undefined4 *)(in_ECX + 4),param_3);
+    std::length_error::ctor_dtor(param_1,1,*(undefined4 *)(in_ECX + 4),param_3);
     return param_1;
   }
   piVar1 = *(int **)(in_ECX + 4);
   if (param_2 == (int *)*piVar1) {
     if (*param_3 < param_2[3]) {
-      FUN_00563a70(param_1,1,param_2,param_3);
+      std::length_error::ctor_dtor(param_1,1,param_2,param_3);
       return param_1;
     }
   }
   else if (param_2 == piVar1) {
     if (*(int *)(piVar1[2] + 0xc) < *param_3) {
-      FUN_00563a70(param_1,0,piVar1[2],param_3);
+      std::length_error::ctor_dtor(param_1,0,piVar1[2],param_3);
       return param_1;
     }
   }
@@ -4614,10 +4624,10 @@ undefined4 * FUN_00564220(undefined4 *param_1,int *param_2,int *param_3)
       FUN_00562c30();
       if (param_2[3] < iVar2) {
         if (*(char *)(param_2[2] + 0x15) == '\0') {
-          FUN_00563a70(param_1,1,param_2,param_3);
+          std::length_error::ctor_dtor(param_1,1,param_2,param_3);
           return param_1;
         }
-        FUN_00563a70(param_1,0,param_2,param_3);
+        std::length_error::ctor_dtor(param_1,0,param_2,param_3);
         return param_1;
       }
       iVar3 = param_2[3];
@@ -4627,10 +4637,10 @@ undefined4 * FUN_00564220(undefined4 *param_1,int *param_2,int *param_3)
       FUN_005636c0();
       if ((param_2 == *(int **)(in_ECX + 4)) || (iVar2 < param_2[3])) {
         if (*(char *)(param_2[2] + 0x15) == '\0') {
-          FUN_00563a70(param_1,1,param_2,param_3);
+          std::length_error::ctor_dtor(param_1,1,param_2,param_3);
           return param_1;
         }
-        FUN_00563a70(param_1,0,param_2,param_3);
+        std::length_error::ctor_dtor(param_1,0,param_2,param_3);
         return param_1;
       }
     }
@@ -4687,7 +4697,7 @@ void FUN_005644e0(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_00563950();
+  iVar1 = std::bad_alloc::ctor_dtor();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x15) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -4699,9 +4709,9 @@ void FUN_005644e0(void)
 
 
 
-// 00564510  FUN_00564510
+// 00564510  Elemental::Style::vf01
 
-void FUN_00564510(int *param_1,undefined4 param_2,int param_3)
+void Elemental::Style::vf01(int *param_1,undefined4 param_2,int param_3)
 
 {
   int *piVar1;
@@ -4747,11 +4757,11 @@ void FUN_00564510(int *param_1,undefined4 param_2,int param_3)
 
 
 
-// 00564600  FUN_00564600
+// 00564600  Connect::ParamErrorBase::ctor_dtor
 
 /* WARNING: Function: __alloca_probe replaced with injection: alloca_probe */
 
-void FUN_00564600(int *param_1)
+void Connect::ParamErrorBase::ctor_dtor(int *param_1)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -4784,7 +4794,7 @@ void FUN_00564600(int *param_1)
   FUN_0049bc20(DAT_0127795c,uVar3);
   iStack_4 = 0;
   if (iStack_662c == *(int *)(iStack_6630 + 4)) {
-    FUN_00485b10();
+    ctor_dtor();
     iStack_4 = CONCAT31(iStack_4._1_3_,1);
     iVar4 = FUN_0046dfc0(piVar1,&ppuStack_6628,4,DAT_01279b10);
     iStack_6638 = iVar4;
@@ -4817,7 +4827,7 @@ void FUN_00564600(int *param_1)
     iStack_4._0_1_ = 1;
     thunk_FUN_00402cf0();
     iStack_4 = (uint)iStack_4._1_3_ << 8;
-    ppuStack_6628 = Connect::ParamErrorBase::vftable;
+    ppuStack_6628 = vftable;
     if (pvStack_6624 != (void *)0x0) {
       _eh_vector_destructor_iterator_
                 (pvStack_6624,4,*(int *)((int)pvStack_6624 + -4),thunk_FUN_004020f0);
@@ -4850,7 +4860,7 @@ void FUN_00564810(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_00563950();
+  iVar1 = std::bad_alloc::ctor_dtor();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x15) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -4879,9 +4889,9 @@ void FUN_00564840(void)
 
 
 
-// 00564880  FUN_00564880
+// 00564880  Elemental::Style::ctor_dtor
 
-void FUN_00564880(undefined4 param_1)
+void Elemental::Style::ctor_dtor(undefined4 param_1)
 
 {
   uint uVar1;
@@ -4898,12 +4908,12 @@ void FUN_00564880(undefined4 param_1)
   uVar1 = DAT_01106d90 ^ (uint)(auStackY_a4 + 0x88);
   ExceptionList = &local_c;
   FUN_0049bb60(param_1);
-  *in_ECX = Elemental::Style::vftable;
+  *in_ECX = vftable;
   in_ECX[0x10] = 0;
   local_4 = 1;
   in_ECX[0x12] = 0;
   in_ECX[0x13] = 0;
-  iVar2 = FUN_00563950(uVar1);
+  iVar2 = std::bad_alloc::ctor_dtor(uVar1);
   in_ECX[0x15] = iVar2;
   *(undefined1 *)(iVar2 + 0x15) = 1;
   *(undefined4 *)(in_ECX[0x15] + 4) = in_ECX[0x15];
@@ -4918,9 +4928,9 @@ void FUN_00564880(undefined4 param_1)
 
 
 
-// 00564910  FUN_00564910
+// 00564910  Elemental::Style::ctor_dtor
 
-void FUN_00564910(void)
+void Elemental::Style::ctor_dtor(void)
 
 {
   char cVar1;
@@ -4945,7 +4955,7 @@ void FUN_00564910(void)
   puStack_8 = &LAB_00e390fe;
   uVar5 = DAT_01106d90 ^ (uint)(auStack_2a + -0xe);
   ExceptionList = &local_c;
-  *in_ECX = Elemental::Style::vftable;
+  *in_ECX = vftable;
   puVar2 = (undefined4 *)in_ECX[0x15];
   local_14 = (undefined4 *)*puVar2;
   local_18 = in_ECX + 0x14;
@@ -4994,9 +5004,9 @@ void FUN_00564910(void)
 
 
 
-// 00564aa0  FUN_00564aa0
+// 00564aa0  std::bad_alloc::ctor_dtor
 
-void FUN_00564aa0(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -5016,7 +5026,7 @@ void FUN_00564aa0(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f2f10,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -5025,7 +5035,7 @@ void FUN_00564aa0(void)
   FUN_00467320(L"Elemental::Style");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01277960,7,0x1a,2,&DAT_00f28724);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01277960,7,0x1a,2,&DAT_00f28724);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = &LAB_00564a70;
   DAT_01279b10 = puVar1;
@@ -5042,14 +5052,14 @@ void FUN_00564aa0(void)
 
 
 
-// 00564ba0  FUN_00564ba0
+// 00564ba0  Elemental::Style::vf00
 
-void FUN_00564ba0(byte param_1)
+void Elemental::Style::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_00564910();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -5073,9 +5083,9 @@ void FUN_00564bd0(void)
 
 
 
-// 00564d00  FUN_00564d00
+// 00564d00  Adept::DecalSet::vf15
 
-void FUN_00564d00(undefined4 param_1,undefined4 param_2,undefined4 param_3,int param_4)
+void Adept::DecalSet::vf15(undefined4 param_1,undefined4 param_2,undefined4 param_3,int param_4)
 
 {
   int iVar1;
@@ -5099,9 +5109,9 @@ void FUN_00564d00(undefined4 param_1,undefined4 param_2,undefined4 param_3,int p
 
 
 
-// 00564d70  FUN_00564d70
+// 00564d70  Adept::DecalSet::vf17
 
-undefined4 FUN_00564d70(undefined4 param_1,int param_2)
+undefined4 Adept::DecalSet::vf17(undefined4 param_1,int param_2)
 
 {
   int in_ECX;
@@ -5125,9 +5135,9 @@ undefined4 FUN_00564d70(undefined4 param_1,int param_2)
 
 
 
-// 00564f60  FUN_00564f60
+// 00564f60  std::bad_alloc::ctor_dtor
 
-void FUN_00564f60(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -5147,7 +5157,7 @@ void FUN_00564f60(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f2f34,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -5156,7 +5166,7 @@ void FUN_00564f60(void)
   FUN_00467320(L"Elemental::Primitive");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01279bd4,7,9,0xb,&DAT_00f28794);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01279bd4,7,9,0xb,&DAT_00f28794);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = 0;
   DAT_01279b18 = puVar1;
@@ -5254,9 +5264,9 @@ void FUN_00565250(void)
 
 
 
-// 005652b0  FUN_005652b0
+// 005652b0  Adept::DecalSet::vf11
 
-void FUN_005652b0(int param_1)
+void Adept::DecalSet::vf11(int param_1)
 
 {
   uint uVar1;
@@ -5274,8 +5284,9 @@ void FUN_005652b0(int param_1)
                     /* WARNING: Subroutine does not return */
       FUN_00466680(*(undefined4 *)(param_1 + 0x1c),DAT_011e86d8);
     }
-    pvVar2 = (void *)thunk_FUN_00402a00(-(uint)((int)((ulonglong)uVar1 * 0x10 >> 0x20) != 0) |
-                                        (uint)((ulonglong)uVar1 * 0x10),&DAT_011e86e0);
+    pvVar2 = (void *)std::bad_alloc::ctor_dtor
+                               (-(uint)((int)((ulonglong)uVar1 * 0x10 >> 0x20) != 0) |
+                                (uint)((ulonglong)uVar1 * 0x10),&DAT_011e86e0);
     if (pvVar2 == (void *)0x0) {
       pvVar2 = (void *)0x0;
     }
@@ -5318,9 +5329,9 @@ void FUN_005652b0(int param_1)
 
 
 
-// 005653c0  FUN_005653c0
+// 005653c0  Adept::DecalSet::vf10
 
-undefined4 FUN_005653c0(void)
+undefined4 Adept::DecalSet::vf10(void)
 
 {
   uint uVar1;
@@ -5340,9 +5351,9 @@ undefined4 FUN_005653c0(void)
 
 
 
-// 00565420  FUN_00565420
+// 00565420  Adept::DecalSet::vf14
 
-void FUN_00565420(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Adept::DecalSet::vf14(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   char cVar1;
@@ -5388,7 +5399,7 @@ void FUN_00565470(undefined4 param_1)
   local_14 = 1;
   if ((((&DAT_011e8cf4)[uVar2 * 2] == *(int *)(in_ECX + 0xd4)) && ((&DAT_011e8cf0)[uVar2 * 2] != 0))
      && (LVar3 = InterlockedDecrement((LONG *)((&DAT_011e8cf0)[uVar2 * 2] + 0xc)), LVar3 == 0)) {
-    FUN_0046d8c0(uVar1);
+    TestNode::vf07(uVar1);
   }
   *(undefined4 *)(in_ECX + 0xd4) = 0;
   *(undefined4 *)(in_ECX + 0xd8) = DAT_01277b08;
@@ -5467,9 +5478,9 @@ void FUN_00565720(void)
 
 
 
-// 00565750  FUN_00565750
+// 00565750  std::bad_alloc::ctor_dtor
 
-void FUN_00565750(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -5489,7 +5500,7 @@ void FUN_00565750(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f2f38,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -5498,7 +5509,7 @@ void FUN_00565750(void)
   FUN_00467320(L"Elemental::Child");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_012799bc,7,2,0,&DAT_00f287d8);
+  Connect::ClassData::ctor_dtor(local_24,DAT_012799bc,7,2,0,&DAT_00f287d8);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = 0;
   DAT_01279b34 = puVar1;
@@ -5652,9 +5663,9 @@ void FUN_00565b80(int *param_1,int param_2)
 
 
 
-// 00565be0  FUN_00565be0
+// 00565be0  Adept::WeaponElement::vf16
 
-void FUN_00565be0(undefined4 *param_1)
+void Adept::WeaponElement::vf16(undefined4 *param_1)
 
 {
   int in_ECX;
@@ -5677,9 +5688,9 @@ void FUN_00565be0(undefined4 *param_1)
 
 
 
-// 00565c60  FUN_00565c60
+// 00565c60  Adept::ChoppedElement::vf17
 
-void FUN_00565c60(void)
+void Adept::ChoppedElement::vf17(void)
 
 {
   float *pfVar1;
@@ -5781,9 +5792,9 @@ void FUN_00565c60(void)
 
 
 
-// 00566270  FUN_00566270
+// 00566270  Adept::JointElement::vf18
 
-void FUN_00566270(void)
+void Adept::JointElement::vf18(void)
 
 {
   float *pfVar1;
@@ -5876,9 +5887,9 @@ float10 FUN_00566490(int param_1)
 
 
 
-// 005664b0  FUN_005664b0
+// 005664b0  Elemental::TextPrimitive::vf18
 
-void FUN_005664b0(void)
+void Elemental::TextPrimitive::vf18(void)
 
 {
   return;
@@ -6217,17 +6228,17 @@ int FUN_00566d40(wchar_t *param_1)
 
 
 
-// 00566ef0  FUN_00566ef0
+// 00566ef0  Elemental::TextPrimitive::ctor_dtor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00566ef0(undefined4 param_1)
+void Elemental::TextPrimitive::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
   
   FUN_00565470(param_1);
-  *in_ECX = Elemental::TextPrimitive::vftable;
+  *in_ECX = vftable;
   in_ECX[0x40] = 0;
   in_ECX[0x4c] = 0;
   in_ECX[0x4d] = 0;
@@ -6258,9 +6269,9 @@ void FUN_00566ef0(undefined4 param_1)
 
 
 
-// 00567020  FUN_00567020
+// 00567020  Elemental::TextPrimitive::vf0E
 
-float10 FUN_00567020(void)
+float10 Elemental::TextPrimitive::vf0E(void)
 
 {
   int in_ECX;
@@ -6270,9 +6281,9 @@ float10 FUN_00567020(void)
 
 
 
-// 00567030  FUN_00567030
+// 00567030  Elemental::TextPrimitive::vf0F
 
-undefined4 FUN_00567030(void)
+undefined4 Elemental::TextPrimitive::vf0F(void)
 
 {
   return 0;
@@ -6280,11 +6291,11 @@ undefined4 FUN_00567030(void)
 
 
 
-// 00567040  FUN_00567040
+// 00567040  Elemental::TextPrimitive::vf01
 
 /* WARNING: Removing unreachable block (ram,0x005671f0) */
 
-void FUN_00567040(int *param_1,uint *param_2,int param_3)
+void Elemental::TextPrimitive::vf01(int *param_1,uint *param_2,int param_3)
 
 {
   float fVar1;
@@ -6324,7 +6335,7 @@ void FUN_00567040(int *param_1,uint *param_2,int param_3)
     }
     if (*(int *)(in_ECX + 0x134) != 1) {
       ppuStack_5c = (undefined **)0x56716a;
-      iVar2 = thunk_FUN_00402a00();
+      iVar2 = std::bad_alloc::ctor_dtor();
       if (*(int *)(in_ECX + 0x130) != 0) {
         iVar6 = *(int *)(in_ECX + 0x134);
         if (1 < *(int *)(in_ECX + 0x134)) {
@@ -6447,7 +6458,7 @@ void FUN_00567040(int *param_1,uint *param_2,int param_3)
     *(undefined4 *)(in_ECX + 0xf4) = 0;
     *(undefined4 *)(in_ECX + 0xf8) = 0;
     *(undefined4 *)(in_ECX + 0xfc) = 0;
-    FUN_00467860();
+    std::bad_alloc::ctor_dtor();
     ppuStack_5c = (undefined **)(in_ECX + 0xd4);
     *(undefined1 *)(in_ECX + 0x140) = 0x18;
     *(undefined4 *)(in_ECX + 0xd0) = 4;
@@ -6460,9 +6471,9 @@ void FUN_00567040(int *param_1,uint *param_2,int param_3)
 
 
 
-// 005675f0  FUN_005675f0
+// 005675f0  Elemental::TextPrimitive::vf02
 
-void FUN_005675f0(int *param_1,int param_2)
+void Elemental::TextPrimitive::vf02(int *param_1,int param_2)
 
 {
   int in_ECX;
@@ -6568,9 +6579,9 @@ void FUN_005675f0(int *param_1,int param_2)
 
 
 
-// 005678b0  FUN_005678b0
+// 005678b0  std::bad_alloc::ctor_dtor
 
-void FUN_005678b0(int *param_1,int param_2)
+void std::bad_alloc::ctor_dtor(int *param_1,int param_2)
 
 {
   float *pfVar1;
@@ -6630,7 +6641,7 @@ void FUN_005678b0(int *param_1,int param_2)
       }
       *pfVar1 = *pfVar1 * fVar2;
       (**(code **)(*param_1 + 0x20))();
-      fVar2 = (float)FUN_00440f00();
+      fVar2 = (float)ctor_dtor();
       iVar3 = 0;
       pfVar4[5] = fVar2;
       do {
@@ -6643,7 +6654,7 @@ void FUN_005678b0(int *param_1,int param_2)
       if (fVar2 == 0.0) {
         ppuStack_a0 = (undefined1 **)0x567a34;
         std::exception::exception((exception *)&ppuStack_5c,&PTR_s_bad_allocation_010f2f3c,1);
-        ppuStack_5c = std::bad_alloc::vftable;
+        ppuStack_5c = vftable;
                     /* WARNING: Subroutine does not return */
         ppuStack_a0 = (undefined1 **)0x567a4b;
         _CxxThrowException(&ppuStack_5c,(ThrowInfo *)&DAT_01050758);
@@ -6696,9 +6707,9 @@ void FUN_005678b0(int *param_1,int param_2)
 
 
 
-// 00567bd0  FUN_00567bd0
+// 00567bd0  Elemental::TextPrimitive::ctor_dtor
 
-void FUN_00567bd0(void)
+void Elemental::TextPrimitive::ctor_dtor(void)
 
 {
   int iVar1;
@@ -6708,7 +6719,7 @@ void FUN_00567bd0(void)
   int iVar4;
   
   iVar3 = 0;
-  *in_ECX = Elemental::TextPrimitive::vftable;
+  *in_ECX = vftable;
   if (0 < (int)in_ECX[0x4d]) {
     iVar4 = 0;
     do {
@@ -6741,9 +6752,9 @@ void FUN_00567bd0(void)
 
 
 
-// 00567cc0  FUN_00567cc0
+// 00567cc0  Elemental::TextPrimitive::vf14
 
-void FUN_00567cc0(int param_1,undefined4 param_2,undefined4 param_3)
+void Elemental::TextPrimitive::vf14(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   char cVar1;
@@ -6761,9 +6772,9 @@ void FUN_00567cc0(int param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00567d20  FUN_00567d20
+// 00567d20  Elemental::TextPrimitive::vf12
 
-void FUN_00567d20(int param_1,undefined4 param_2)
+void Elemental::TextPrimitive::vf12(int param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -6785,9 +6796,9 @@ void FUN_00567d20(int param_1,undefined4 param_2)
 
 
 
-// 00567dc0  FUN_00567dc0
+// 00567dc0  std::bad_alloc::ctor_dtor
 
-void FUN_00567dc0(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -6807,7 +6818,7 @@ void FUN_00567dc0(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f2f3c,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -6816,7 +6827,7 @@ void FUN_00567dc0(void)
   FUN_00467320(L"Elemental::TextPrimitive");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01279b18,7,0x15,0xe,&DAT_00f28800);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01279b18,7,0x15,0xe,&DAT_00f28800);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = &LAB_00567c90;
   DAT_01279b38 = puVar1;
@@ -6833,14 +6844,14 @@ void FUN_00567dc0(void)
 
 
 
-// 00567ec0  FUN_00567ec0
+// 00567ec0  Elemental::TextPrimitive::vf00
 
-void FUN_00567ec0(byte param_1)
+void Elemental::TextPrimitive::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_00567bd0();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -7128,9 +7139,9 @@ LAB_0056827b:
 
 
 
-// 00568730  FUN_00568730
+// 00568730  Elemental::TextPrimitive::vf13
 
-void FUN_00568730(int param_1,int param_2,undefined4 param_3)
+void Elemental::TextPrimitive::vf13(int param_1,int param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -7192,9 +7203,9 @@ void FUN_00568730(int param_1,int param_2,undefined4 param_3)
 
 
 
-// 005688b0  FUN_005688b0
+// 005688b0  Elemental::TextPrimitive::vf17
 
-bool FUN_005688b0(undefined4 param_1)
+bool Elemental::TextPrimitive::vf17(undefined4 param_1)
 
 {
   int *piVar1;
@@ -7271,9 +7282,9 @@ bool FUN_005688b0(undefined4 param_1)
 
 
 
-// 00568af0  FUN_00568af0
+// 00568af0  Elemental::TextPrimitive::vf19
 
-void FUN_00568af0(void)
+void Elemental::TextPrimitive::vf19(void)
 
 {
   int iVar1;
@@ -7349,10 +7360,10 @@ void FUN_00568af0(void)
             iVar6 = FUN_005103e0();
             (**(code **)(*DAT_0127967c + 300))(*(undefined4 *)(iVar6 + 0x44));
             if (cVar3 == '\0') {
-              FUN_00537130(*(undefined4 *)(iVar5 + 0x18));
+              FPStateSaver::ctor_dtor(*(undefined4 *)(iVar5 + 0x18));
             }
             else {
-              FUN_00537200(*(undefined4 *)(iVar5 + 0x18),0);
+              FPStateSaver::ctor_dtor(*(undefined4 *)(iVar5 + 0x18),0);
             }
             (**(code **)(*DAT_0127967c + 0xa8))
                       (*(undefined4 *)(in_ECX + 0xd0),uVar4 & 0xffff,*(undefined1 *)(in_ECX + 0x140)
@@ -7391,9 +7402,9 @@ void FUN_00568d30(void)
 // 00568d60  thunk_FUN_00545e00
 // (thunk/external - skipped)
 
-// 00568e50  FUN_00568e50
+// 00568e50  Elemental::Texture::vf14
 
-void FUN_00568e50(void)
+void Elemental::Texture::vf14(void)
 
 {
   return;
@@ -7401,27 +7412,27 @@ void FUN_00568e50(void)
 
 
 
-// 00568e60  FUN_00568e60
+// 00568e60  Elemental::Texture::ctor_dtor
 
-undefined4 * FUN_00568e60(undefined4 param_1)
+undefined4 * Elemental::Texture::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *puVar1;
   
-  puVar1 = (undefined4 *)FUN_0046dc70(0x70,param_1);
+  puVar1 = (undefined4 *)std::bad_alloc::ctor_dtor(0x70,param_1);
   if (puVar1 == (undefined4 *)0x0) {
     return (undefined4 *)0x0;
   }
   FUN_00545910(DAT_01279b48);
-  *puVar1 = Elemental::Texture::vftable;
+  *puVar1 = vftable;
   return puVar1;
 }
 
 
 
-// 00568ea0  FUN_00568ea0
+// 00568ea0  Elemental::Texture::vf12
 
-void FUN_00568ea0(void)
+void Elemental::Texture::vf12(void)
 
 {
   uint uVar1;
@@ -7444,16 +7455,16 @@ void FUN_00568ea0(void)
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
   local_4 = 0;
-  FUN_00bcb780(uVar1);
+  DirectX::DXTexture::ctor_dtor(uVar1);
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 00568f20  FUN_00568f20
+// 00568f20  Elemental::Texture::vf13
 
-int FUN_00568f20(void)
+int Elemental::Texture::vf13(void)
 
 {
   int iVar1;
@@ -7470,15 +7481,15 @@ int FUN_00568f20(void)
 
 
 
-// 00568f70  FUN_00568f70
+// 00568f70  Elemental::Texture::vf00
 
-void FUN_00568f70(byte param_1)
+void Elemental::Texture::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = Elemental::Texture::vftable;
-  FUN_00545950();
+  *in_ECX = vftable;
+  std::bad_alloc::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -7488,9 +7499,9 @@ void FUN_00568f70(byte param_1)
 
 
 
-// 00568fa0  FUN_00568fa0
+// 00568fa0  std::bad_alloc::ctor_dtor
 
-void FUN_00568fa0(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -7510,7 +7521,7 @@ void FUN_00568fa0(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f2f68,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -7519,9 +7530,9 @@ void FUN_00568fa0(void)
   FUN_00467320(L"Elemental::Texture");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01279a70,7,0,0,&DAT_00f28a60);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01279a70,7,0,0,&DAT_00f28a60);
   *puVar1 = Connect::NodeClassData::vftable;
-  puVar1[8] = FUN_00568e60;
+  puVar1[8] = Elemental::Texture::ctor_dtor;
   DAT_01279b48 = puVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -7536,9 +7547,9 @@ void FUN_00568fa0(void)
 
 
 
-// 005690a0  FUN_005690a0
+// 005690a0  Elemental::Texture::vf01
 
-void FUN_005690a0(int *param_1,undefined4 param_2,int param_3)
+void Elemental::Texture::vf01(int *param_1,undefined4 param_2,int param_3)
 
 {
   int iVar1;
@@ -7586,9 +7597,9 @@ void FUN_00569140(void)
 // 00569170  thunk_FUN_00545e00
 // (thunk/external - skipped)
 
-// 005691a0  FUN_005691a0
+// 005691a0  Elemental::CubeTexture::vf13
 
-int FUN_005691a0(void)
+int Elemental::CubeTexture::vf13(void)
 
 {
   int iVar1;
@@ -7605,9 +7616,9 @@ int FUN_005691a0(void)
 
 
 
-// 00569200  FUN_00569200
+// 00569200  Elemental::CubeTexture::vf14
 
-void FUN_00569200(void)
+void Elemental::CubeTexture::vf14(void)
 
 {
   return;
@@ -7615,27 +7626,27 @@ void FUN_00569200(void)
 
 
 
-// 00569210  FUN_00569210
+// 00569210  Elemental::CubeTexture::ctor_dtor
 
-undefined4 * FUN_00569210(undefined4 param_1)
+undefined4 * Elemental::CubeTexture::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *puVar1;
   
-  puVar1 = (undefined4 *)FUN_0046dc70(0x70,param_1);
+  puVar1 = (undefined4 *)std::bad_alloc::ctor_dtor(0x70,param_1);
   if (puVar1 == (undefined4 *)0x0) {
     return (undefined4 *)0x0;
   }
   FUN_00545910(DAT_01279b4c);
-  *puVar1 = Elemental::CubeTexture::vftable;
+  *puVar1 = vftable;
   return puVar1;
 }
 
 
 
-// 00569250  FUN_00569250
+// 00569250  Elemental::CubeTexture::vf12
 
-void FUN_00569250(void)
+void Elemental::CubeTexture::vf12(void)
 
 {
   uint uVar1;
@@ -7658,22 +7669,22 @@ void FUN_00569250(void)
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
   local_4 = 0;
-  FUN_00bcc470(uVar1);
+  DirectX::DXCubeTexture::ctor_dtor(uVar1);
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 005692d0  FUN_005692d0
+// 005692d0  Elemental::CubeTexture::vf00
 
-void FUN_005692d0(byte param_1)
+void Elemental::CubeTexture::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = Elemental::CubeTexture::vftable;
-  FUN_00545950();
+  *in_ECX = vftable;
+  std::bad_alloc::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -7683,9 +7694,9 @@ void FUN_005692d0(byte param_1)
 
 
 
-// 00569300  FUN_00569300
+// 00569300  std::bad_alloc::ctor_dtor
 
-void FUN_00569300(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -7705,7 +7716,7 @@ void FUN_00569300(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f2fb0,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -7714,9 +7725,9 @@ void FUN_00569300(void)
   FUN_00467320(L"Elemental::CubeTexture");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01279a70,7,0x12,0,&DAT_00f28af0);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01279a70,7,0x12,0,&DAT_00f28af0);
   *puVar1 = Connect::NodeClassData::vftable;
-  puVar1[8] = FUN_00569210;
+  puVar1[8] = Elemental::CubeTexture::ctor_dtor;
   DAT_01279b4c = puVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -7731,9 +7742,9 @@ void FUN_00569300(void)
 
 
 
-// 00569400  FUN_00569400
+// 00569400  Elemental::CubeTexture::vf01
 
-void FUN_00569400(int *param_1,undefined4 param_2,int param_3)
+void Elemental::CubeTexture::vf01(int *param_1,undefined4 param_2,int param_3)
 
 {
   int iVar1;
@@ -7778,9 +7789,9 @@ void FUN_005694a0(void)
 
 
 
-// 005694d0  FUN_005694d0
+// 005694d0  Elemental::TonemapEvent::ctor_dtor
 
-void FUN_005694d0(void)
+void Elemental::TonemapEvent::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -7794,7 +7805,7 @@ void FUN_005694d0(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = Elemental::TonemapEvent::vftable;
+  *in_ECX = vftable;
   local_4 = 0;
   if ((int *)in_ECX[0x10] != (int *)0x0) {
     (**(code **)(*(int *)in_ECX[0x10] + 0x10))(uVar1);
@@ -7832,14 +7843,14 @@ float10 FUN_00569560(float param_1)
 
 
 
-// 00569700  FUN_00569700
+// 00569700  Elemental::TonemapEvent::vf00
 
-void FUN_00569700(byte param_1)
+void Elemental::TonemapEvent::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_005694d0();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -7959,17 +7970,17 @@ void FUN_00569740(undefined4 *param_1,undefined4 param_2)
 
 
 
-// 0056a110  FUN_0056a110
+// 0056a110  Elemental::TonemapEvent::ctor_dtor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_0056a110(undefined4 param_1)
+void Elemental::TonemapEvent::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
   
   FUN_0049bb60(param_1);
-  *in_ECX = Elemental::TonemapEvent::vftable;
+  *in_ECX = vftable;
   in_ECX[0x12] = 0x3f800000;
   if ((DAT_01277a04 & 1) == 0) {
     DAT_01277a04 = DAT_01277a04 | 1;
@@ -8026,9 +8037,9 @@ void FUN_0056a110(undefined4 param_1)
 
 
 
-// 0056a320  FUN_0056a320
+// 0056a320  Elemental::TonemapEvent::vf01
 
-void FUN_0056a320(int *param_1,uint *param_2,int param_3)
+void Elemental::TonemapEvent::vf01(int *param_1,uint *param_2,int param_3)
 
 {
   undefined4 uVar1;
@@ -8077,9 +8088,9 @@ void FUN_0056a320(int *param_1,uint *param_2,int param_3)
 
 
 
-// 0056a530  FUN_0056a530
+// 0056a530  Elemental::TonemapEvent::vf02
 
-void FUN_0056a530(int *param_1,int param_2)
+void Elemental::TonemapEvent::vf02(int *param_1,int param_2)
 
 {
   int in_ECX;
@@ -8116,9 +8127,9 @@ void FUN_0056a530(int *param_1,int param_2)
 
 
 
-// 0056a710  FUN_0056a710
+// 0056a710  std::bad_alloc::ctor_dtor
 
-void FUN_0056a710(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -8138,7 +8149,7 @@ void FUN_0056a710(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f2fd8,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -8147,7 +8158,7 @@ void FUN_0056a710(void)
   FUN_00467320(L"Elemental::TonemapEvent");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01277960,7,0x54,3,&DAT_00f28b80);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01277960,7,0x54,3,&DAT_00f28b80);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = &LAB_0056a6e0;
   DAT_01279b50 = puVar1;
@@ -8178,9 +8189,9 @@ void FUN_0056a810(void)
 
 
 
-// 0056aa10  FUN_0056aa10
+// 0056aa10  Elemental::TonemapControl::vf01
 
-void FUN_0056aa10(int *param_1,uint *param_2,int param_3)
+void Elemental::TonemapControl::vf01(int *param_1,uint *param_2,int param_3)
 
 {
   int *piVar1;
@@ -8377,9 +8388,9 @@ void FUN_0056aa10(int *param_1,uint *param_2,int param_3)
 
 
 
-// 0056ae40  FUN_0056ae40
+// 0056ae40  Elemental::TonemapControl::vf02
 
-void FUN_0056ae40(int *param_1,int param_2)
+void Elemental::TonemapControl::vf02(int *param_1,int param_2)
 
 {
   int in_ECX;
@@ -8668,15 +8679,15 @@ void FUN_0056b880(void)
 
 
 
-// 0056b930  FUN_0056b930
+// 0056b930  Elemental::TonemapControl::ctor_dtor
 
-void FUN_0056b930(undefined4 param_1)
+void Elemental::TonemapControl::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
   
   FUN_0049bb60(param_1);
-  *in_ECX = Elemental::TonemapControl::vftable;
+  *in_ECX = vftable;
   FUN_0056b0e0();
   in_ECX[0x6c] = 0;
   in_ECX[0x6d] = 0;
@@ -8687,19 +8698,9 @@ void FUN_0056b930(undefined4 param_1)
 
 
 
-// 0056b980  FUN_0056b980
+// 0056b980  Elemental::TonemapControl::vf0E
 
-void FUN_0056b980(void)
-
-{
-  return;
-}
-
-
-
-// 0056b990  FUN_0056b990
-
-void FUN_0056b990(void)
+void Elemental::TonemapControl::vf0E(void)
 
 {
   return;
@@ -8707,9 +8708,19 @@ void FUN_0056b990(void)
 
 
 
-// 0056b9a0  FUN_0056b9a0
+// 0056b990  Elemental::TonemapControl::vf0F
 
-void FUN_0056b9a0(void)
+void Elemental::TonemapControl::vf0F(void)
+
+{
+  return;
+}
+
+
+
+// 0056b9a0  Elemental::TonemapControl::ctor_dtor
+
+void Elemental::TonemapControl::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -8723,7 +8734,7 @@ void FUN_0056b9a0(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = Elemental::TonemapControl::vftable;
+  *in_ECX = vftable;
   local_4 = 0;
   FUN_0056b810(uVar1);
   local_4 = 0xffffffff;
@@ -9063,21 +9074,21 @@ void FUN_0056cd70(void)
   in_ECX[2] = 0;
   in_ECX[3] = 0;
   local_4 = 1;
-  iVar2 = FUN_0046dc70(0x1c0,4,uVar1);
+  iVar2 = std::bad_alloc::ctor_dtor(0x1c0,4,uVar1);
   if (iVar2 == 0) {
     uVar3 = 0;
   }
   else {
-    uVar3 = FUN_0056b930(DAT_01279b64);
+    uVar3 = Elemental::TonemapControl::ctor_dtor(DAT_01279b64);
   }
   *in_ECX = uVar3;
-  iVar2 = FUN_0046dc70(0x1c0,4,uVar1);
+  iVar2 = std::bad_alloc::ctor_dtor(0x1c0,4,uVar1);
   if (iVar2 == 0) {
     in_ECX[1] = 0;
     ExceptionList = local_c;
     return;
   }
-  uVar3 = FUN_0056b930(DAT_01279b64);
+  uVar3 = Elemental::TonemapControl::ctor_dtor(DAT_01279b64);
   in_ECX[1] = uVar3;
   ExceptionList = local_c;
   return;
@@ -9097,13 +9108,13 @@ void FUN_0056ce20(void)
   uVar1 = *(uint *)(in_ECX + 8) & 0xffff;
   if ((((&DAT_011e8cf4)[uVar1 * 2] == *(int *)(in_ECX + 8)) && ((&DAT_011e8cf0)[uVar1 * 2] != 0)) &&
      (LVar2 = InterlockedDecrement((LONG *)((&DAT_011e8cf0)[uVar1 * 2] + 0xc)), LVar2 == 0)) {
-    FUN_0046d8c0();
+    TestNode::vf07();
   }
   *(undefined4 *)(in_ECX + 8) = 0;
   uVar1 = *(uint *)(in_ECX + 0xc) & 0xffff;
   if ((((&DAT_011e8cf4)[uVar1 * 2] == *(int *)(in_ECX + 0xc)) && ((&DAT_011e8cf0)[uVar1 * 2] != 0))
      && (LVar2 = InterlockedDecrement((LONG *)((&DAT_011e8cf0)[uVar1 * 2] + 0xc)), LVar2 == 0)) {
-    FUN_0046d8c0();
+    TestNode::vf07();
   }
   *(undefined4 *)(in_ECX + 0xc) = 0;
   *(undefined4 *)(in_ECX + 0x10) = 0;
@@ -9143,7 +9154,7 @@ void FUN_0056cef0(float param_1)
       if ((((&DAT_011e8cf4)[uVar2 * 2] == *(int *)(in_ECX + 0xc)) &&
           ((&DAT_011e8cf0)[uVar2 * 2] != 0)) &&
          (LVar3 = InterlockedDecrement((LONG *)((&DAT_011e8cf0)[uVar2 * 2] + 0xc)), LVar3 == 0)) {
-        FUN_0046d8c0();
+        TestNode::vf07();
       }
       *(undefined4 *)(in_ECX + 0xc) = 0;
     }
@@ -9250,7 +9261,7 @@ void FUN_0056d210(float param_1)
   uVar1 = *(uint *)(in_ECX + 0xc) & 0xffff;
   if ((((&DAT_011e8cf4)[uVar1 * 2] == *(int *)(in_ECX + 0xc)) && ((&DAT_011e8cf0)[uVar1 * 2] != 0))
      && (LVar2 = InterlockedDecrement((LONG *)((&DAT_011e8cf0)[uVar1 * 2] + 0xc)), LVar2 == 0)) {
-    FUN_0046d8c0();
+    TestNode::vf07();
   }
   *(undefined4 *)(in_ECX + 0xc) = 0;
   return;
@@ -9277,9 +9288,9 @@ void FUN_0056d2c0(int *param_1)
 
 
 
-// 0056d310  FUN_0056d310
+// 0056d310  std::bad_alloc::ctor_dtor
 
-void FUN_0056d310(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -9299,7 +9310,7 @@ void FUN_0056d310(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f3004,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -9308,7 +9319,7 @@ void FUN_0056d310(void)
   FUN_00467320(L"Elemental::TonemapControl");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01277960,7,0x1d,0xf,&DAT_00f28c00);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01277960,7,0x1d,0xf,&DAT_00f28c00);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = &LAB_0056ba00;
   DAT_01279b64 = puVar1;
@@ -9325,14 +9336,14 @@ void FUN_0056d310(void)
 
 
 
-// 0056d410  FUN_0056d410
+// 0056d410  Elemental::TonemapControl::vf00
 
-void FUN_0056d410(byte param_1)
+void Elemental::TonemapControl::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_0056b9a0();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -9342,11 +9353,11 @@ void FUN_0056d410(byte param_1)
 
 
 
-// 0056d440  FUN_0056d440
+// 0056d440  Connect::ParamErrorBase::ctor_dtor
 
 /* WARNING: Function: __alloca_probe replaced with injection: alloca_probe */
 
-void FUN_0056d440(undefined4 param_1,undefined4 *param_2)
+void Connect::ParamErrorBase::ctor_dtor(undefined4 param_1,undefined4 *param_2)
 
 {
   uint uVar1;
@@ -9369,15 +9380,15 @@ void FUN_0056d440(undefined4 param_1,undefined4 *param_2)
   local_10 = DAT_01106d90 ^ (uint)local_6660;
   uVar1 = DAT_01106d90 ^ (uint)(local_6660 + -4);
   ExceptionList = &local_c;
-  FUN_00489e20(param_1,0,1);
+  IO::Resource::ctor_dtor(param_1,0,1);
   local_4 = 0;
   if ((local_6634 != 0) && (local_6648 != 0)) {
-    FUN_00485b10(uVar1);
+    ctor_dtor(uVar1);
     local_4._0_1_ = 1;
     uVar2 = FUN_0049d0f0(local_6640,&local_6628);
     *param_2 = uVar2;
     local_4 = (uint)local_4._1_3_ << 8;
-    local_6628 = Connect::ParamErrorBase::vftable;
+    local_6628 = vftable;
     if (local_6624 != (void *)0x0) {
       _eh_vector_destructor_iterator_
                 (local_6624,4,*(int *)((int)local_6624 + -4),thunk_FUN_004020f0);
@@ -9386,7 +9397,7 @@ void FUN_0056d440(undefined4 param_1,undefined4 *param_2)
     }
   }
   local_4 = 0xffffffff;
-  FUN_00489820();
+  IO::Stream::ctor_dtor();
   ExceptionList = local_c;
   __security_check_cookie(local_10 ^ (uint)local_6660);
   return;
@@ -9453,11 +9464,11 @@ void FUN_0056d5c0(void)
 
 
 
-// 0056d6b0  FUN_0056d6b0
+// 0056d6b0  Connect::ParamErrorBase::ctor_dtor
 
 /* WARNING: Function: __alloca_probe replaced with injection: alloca_probe */
 
-void FUN_0056d6b0(int *param_1)
+void Connect::ParamErrorBase::ctor_dtor(int *param_1)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -9490,7 +9501,7 @@ void FUN_0056d6b0(int *param_1)
   FUN_0049bc20(DAT_0127795c,uVar3);
   iStack_4 = 0;
   if (iStack_662c == *(int *)(iStack_6630 + 4)) {
-    FUN_00485b10();
+    ctor_dtor();
     iStack_4 = CONCAT31(iStack_4._1_3_,1);
     iVar4 = FUN_0046dfc0(piVar1,&ppuStack_6628,4,DAT_01279b64);
     iStack_6638 = iVar4;
@@ -9523,7 +9534,7 @@ void FUN_0056d6b0(int *param_1)
     iStack_4._0_1_ = 1;
     thunk_FUN_00402cf0();
     iStack_4 = (uint)iStack_4._1_3_ << 8;
-    ppuStack_6628 = Connect::ParamErrorBase::vftable;
+    ppuStack_6628 = vftable;
     if (pvStack_6624 != (void *)0x0) {
       _eh_vector_destructor_iterator_
                 (pvStack_6624,4,*(int *)((int)pvStack_6624 + -4),thunk_FUN_004020f0);
@@ -9562,9 +9573,9 @@ void FUN_0056d8c0(void)
 
 
 
-// 0056d900  FUN_0056d900
+// 0056d900  Elemental::SectorMarkerLight::vf02
 
-void FUN_0056d900(int *param_1,int param_2)
+void Elemental::SectorMarkerLight::vf02(int *param_1,int param_2)
 
 {
   int in_ECX;
@@ -9572,7 +9583,7 @@ void FUN_0056d900(int *param_1,int param_2)
   int unaff_retaddr;
   
   iVar1 = param_2;
-  FUN_00550880(param_1,param_2);
+  Light::vf02(param_1,param_2);
   if (*(int *)(iVar1 + 0xc) < 1) {
     param_2 = *(undefined4 *)(in_ECX + 0x574);
     (**(code **)(*param_1 + 0x1c))(&param_2,4);
@@ -9589,9 +9600,9 @@ void FUN_0056d900(int *param_1,int param_2)
 
 
 
-// 0056d9a0  FUN_0056d9a0
+// 0056d9a0  Elemental::SectorMarkerLight::ctor_dtor
 
-void FUN_0056d9a0(void)
+void Elemental::SectorMarkerLight::ctor_dtor(void)
 
 {
   void *pvVar1;
@@ -9606,7 +9617,7 @@ void FUN_0056d9a0(void)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -10);
   ExceptionList = &local_c;
-  *in_ECX = Elemental::SectorMarkerLight::vftable;
+  *in_ECX = vftable;
   pvVar1 = (void *)in_ECX[0x15c];
   local_4 = 0;
   if (pvVar1 != (void *)0x0) {
@@ -9615,16 +9626,16 @@ void FUN_0056d9a0(void)
     FUN_00466680((int)pvVar1 + -4,DAT_011e86d8);
   }
   local_4 = 0xffffffff;
-  FUN_0054e8a0(uVar2);
+  Light::ctor_dtor(uVar2);
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 0056da30  FUN_0056da30
+// 0056da30  Elemental::SectorMarkerLight::vf01
 
-void FUN_0056da30(int *param_1,undefined4 param_2,int param_3)
+void Elemental::SectorMarkerLight::vf01(int *param_1,undefined4 param_2,int param_3)
 
 {
   void *pvVar1;
@@ -9643,7 +9654,7 @@ void FUN_0056da30(int *param_1,undefined4 param_2,int param_3)
   iVar8 = param_3;
   iVar10 = param_3;
   uVar2 = FUN_0048dec0(param_2,DAT_01279b68);
-  FUN_0054ff30(param_1,uVar2,iVar10);
+  Light::vf01(param_1,uVar2,iVar10);
   if (*(int *)(iVar8 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(&param_3,4);
     piVar6 = param_1;
@@ -9660,7 +9671,7 @@ void FUN_0056da30(int *param_1,undefined4 param_2,int param_3)
       else {
         uVar5 = -(uint)((int)(ZEXT48(param_1) * 4 >> 0x20) != 0) | (uint)(ZEXT48(param_1) * 4);
         puVar3 = (undefined4 *)
-                 thunk_FUN_00402a00(-(uint)(0xfffffffb < uVar5) | uVar5 + 4,&DAT_011e86e0);
+                 std::bad_alloc::ctor_dtor(-(uint)(0xfffffffb < uVar5) | uVar5 + 4,&DAT_011e86e0);
         if (puVar3 == (undefined4 *)0x0) {
           puVar7 = (undefined4 *)0x0;
         }
@@ -9716,19 +9727,19 @@ void FUN_0056da30(int *param_1,undefined4 param_2,int param_3)
 
 
 
-// 0056dc20  FUN_0056dc20
+// 0056dc20  Elemental::SectorMarkerLight::ctor_dtor
 
-undefined4 * FUN_0056dc20(undefined4 param_1)
+undefined4 * Elemental::SectorMarkerLight::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *puVar1;
   
-  puVar1 = (undefined4 *)FUN_0046dc70(0x580,param_1);
+  puVar1 = (undefined4 *)std::bad_alloc::ctor_dtor(0x580,param_1);
   if (puVar1 == (undefined4 *)0x0) {
     return (undefined4 *)0x0;
   }
-  FUN_0054e350(DAT_01279b68);
-  *puVar1 = Elemental::SectorMarkerLight::vftable;
+  Light::ctor_dtor(DAT_01279b68);
+  *puVar1 = vftable;
   puVar1[0x15c] = 0;
   puVar1[0x15d] = 0;
   return puVar1;
@@ -9736,14 +9747,14 @@ undefined4 * FUN_0056dc20(undefined4 param_1)
 
 
 
-// 0056dc70  FUN_0056dc70
+// 0056dc70  Elemental::SectorMarkerLight::vf00
 
-void FUN_0056dc70(byte param_1)
+void Elemental::SectorMarkerLight::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_0056d9a0();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -9753,9 +9764,9 @@ void FUN_0056dc70(byte param_1)
 
 
 
-// 0056dca0  FUN_0056dca0
+// 0056dca0  Elemental::SectorMarkerLight::vf23
 
-int FUN_0056dca0(int param_1)
+int Elemental::SectorMarkerLight::vf23(int param_1)
 
 {
   uint uVar1;
@@ -9771,9 +9782,9 @@ int FUN_0056dca0(int param_1)
   int *piVar10;
   
   if (param_1 == 0) {
-    param_1 = FUN_0056dc20(4);
+    param_1 = ctor_dtor(4);
   }
-  FUN_0054f0c0(param_1);
+  sr::srLight::vf23(param_1);
   uVar1 = *(uint *)(in_ECX + 0x574);
   if (uVar1 != *(uint *)(param_1 + 0x574)) {
     if ((int)uVar1 < 1) {
@@ -9787,7 +9798,8 @@ int FUN_0056dca0(int param_1)
     }
     else {
       uVar7 = -(uint)((int)((ulonglong)uVar1 * 4 >> 0x20) != 0) | (uint)((ulonglong)uVar1 * 4);
-      puVar5 = (uint *)thunk_FUN_00402a00(-(uint)(0xfffffffb < uVar7) | uVar7 + 4,&DAT_011e86e0);
+      puVar5 = (uint *)std::bad_alloc::ctor_dtor
+                                 (-(uint)(0xfffffffb < uVar7) | uVar7 + 4,&DAT_011e86e0);
       if (puVar5 == (uint *)0x0) {
         puVar8 = (uint *)0x0;
       }
@@ -9849,9 +9861,9 @@ int FUN_0056dca0(int param_1)
 
 
 
-// 0056deb0  FUN_0056deb0
+// 0056deb0  std::bad_alloc::ctor_dtor
 
-void FUN_0056deb0(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -9871,7 +9883,7 @@ void FUN_0056deb0(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f3030,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -9880,9 +9892,9 @@ void FUN_0056deb0(void)
   FUN_00467320(L"Elemental::SectorMarkerLight");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01279a78,7,0x6e,0x11,&DAT_00f28cb8);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01279a78,7,0x6e,0x11,&DAT_00f28cb8);
   *puVar1 = Connect::NodeClassData::vftable;
-  puVar1[8] = FUN_0056dc20;
+  puVar1[8] = Elemental::SectorMarkerLight::ctor_dtor;
   DAT_01279b68 = puVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -9911,19 +9923,9 @@ void FUN_0056dfb0(void)
 
 
 
-// 0056dfe0  FUN_0056dfe0
+// 0056dfe0  Elemental::LightShaftElement::vf0E
 
-void FUN_0056dfe0(void)
-
-{
-  return;
-}
-
-
-
-// 0056dff0  FUN_0056dff0
-
-void FUN_0056dff0(void)
+void Elemental::LightShaftElement::vf0E(void)
 
 {
   return;
@@ -9931,9 +9933,19 @@ void FUN_0056dff0(void)
 
 
 
-// 0056e000  FUN_0056e000
+// 0056dff0  Elemental::LightShaftElement::vf0F
 
-void FUN_0056e000(void)
+void Elemental::LightShaftElement::vf0F(void)
+
+{
+  return;
+}
+
+
+
+// 0056e000  Elemental::LightShaftElement::vf23
+
+void Elemental::LightShaftElement::vf23(void)
 
 {
   return;
@@ -9955,19 +9967,9 @@ void FUN_0056e010(void)
 
 
 
-// 0056e060  FUN_0056e060
+// 0056e060  Elemental::LightShaftPrimitive::vf01
 
-void FUN_0056e060(void)
-
-{
-  return;
-}
-
-
-
-// 0056e070  FUN_0056e070
-
-void FUN_0056e070(void)
+void Elemental::LightShaftPrimitive::vf01(void)
 
 {
   return;
@@ -9975,27 +9977,37 @@ void FUN_0056e070(void)
 
 
 
-// 0056e090  FUN_0056e090
+// 0056e070  Elemental::LightShaftPrimitive::vf02
 
-undefined4 * FUN_0056e090(undefined4 param_1)
+void Elemental::LightShaftPrimitive::vf02(void)
+
+{
+  return;
+}
+
+
+
+// 0056e090  Elemental::LightShaftPrimitive::ctor_dtor
+
+undefined4 * Elemental::LightShaftPrimitive::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *puVar1;
   
-  puVar1 = (undefined4 *)FUN_0046dc70(0xe0,param_1);
+  puVar1 = (undefined4 *)std::bad_alloc::ctor_dtor(0xe0,param_1);
   if (puVar1 == (undefined4 *)0x0) {
     return (undefined4 *)0x0;
   }
   FUN_00565470(DAT_01279b70);
-  *puVar1 = Elemental::LightShaftPrimitive::vftable;
+  *puVar1 = vftable;
   return puVar1;
 }
 
 
 
-// 0056e0d0  FUN_0056e0d0
+// 0056e0d0  Elemental::LightShaftPrimitive::vf0F
 
-undefined4 FUN_0056e0d0(void)
+undefined4 Elemental::LightShaftPrimitive::vf0F(void)
 
 {
   return 0;
@@ -10003,9 +10015,9 @@ undefined4 FUN_0056e0d0(void)
 
 
 
-// 0056e0e0  FUN_0056e0e0
+// 0056e0e0  Elemental::LightShaftPrimitive::vf18
 
-void FUN_0056e0e0(void)
+void Elemental::LightShaftPrimitive::vf18(void)
 
 {
   return;
@@ -10013,9 +10025,9 @@ void FUN_0056e0e0(void)
 
 
 
-// 0056e1c0  FUN_0056e1c0
+// 0056e1c0  Elemental::LightShaftPrimitive::vf0E
 
-float10 FUN_0056e1c0(void)
+float10 Elemental::LightShaftPrimitive::vf0E(void)
 
 {
   int in_ECX;
@@ -10025,9 +10037,9 @@ float10 FUN_0056e1c0(void)
 
 
 
-// 0056e1d0  FUN_0056e1d0
+// 0056e1d0  Elemental::LightShaftElement::vf01
 
-void FUN_0056e1d0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Elemental::LightShaftElement::vf01(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 uVar1;
@@ -10042,14 +10054,14 @@ void FUN_0056e1d0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 // 0056e200  thunk_FUN_00544c20
 // (thunk/external - skipped)
 
-// 0056e210  FUN_0056e210
+// 0056e210  Elemental::LightShaftPrimitive::vf00
 
-void FUN_0056e210(byte param_1)
+void Elemental::LightShaftPrimitive::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = Elemental::LightShaftPrimitive::vftable;
+  *in_ECX = vftable;
   FUN_00565250();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
@@ -10060,9 +10072,9 @@ void FUN_0056e210(byte param_1)
 
 
 
-// 0056e240  FUN_0056e240
+// 0056e240  Elemental::LightShaftPrimitive::vf13
 
-void FUN_0056e240(undefined4 param_1,int param_2,undefined4 param_3)
+void Elemental::LightShaftPrimitive::vf13(undefined4 param_1,int param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -10139,19 +10151,19 @@ undefined4 FUN_0056e3e0(void)
 
 
 
-// 0056e470  FUN_0056e470
+// 0056e470  Elemental::LightShaftElement::ctor_dtor
 
-undefined4 * FUN_0056e470(undefined4 param_1)
+undefined4 * Elemental::LightShaftElement::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *puVar1;
   
-  puVar1 = (undefined4 *)FUN_0046dc70(0xd0,param_1);
+  puVar1 = (undefined4 *)std::bad_alloc::ctor_dtor(0xd0,param_1);
   if (puVar1 == (undefined4 *)0x0) {
     return (undefined4 *)0x0;
   }
   FUN_005453a0(DAT_01279b6c);
-  *puVar1 = Elemental::LightShaftElement::vftable;
+  *puVar1 = vftable;
   puVar1[0x30] = 0;
   puVar1[0x31] = 0;
   return puVar1;
@@ -10159,9 +10171,9 @@ undefined4 * FUN_0056e470(undefined4 param_1)
 
 
 
-// 0056e4c0  FUN_0056e4c0
+// 0056e4c0  Elemental::LightShaftElement::vf1D
 
-void FUN_0056e4c0(int param_1,undefined4 param_2)
+void Elemental::LightShaftElement::vf1D(int param_1,undefined4 param_2)
 
 {
   float fVar1;
@@ -10433,7 +10445,7 @@ void FUN_0056e4c0(int param_1,undefined4 param_2)
   pfStack_204 = (float *)0x0;
   iStack_200 = 0;
   uStack_14 = 0;
-  pfVar12 = (float *)thunk_FUN_00402a00(0x20,&DAT_011e86e0);
+  pfVar12 = (float *)std::bad_alloc::ctor_dtor(0x20,&DAT_011e86e0);
   if (pfStack_204 == (float *)0x0) {
     iStack_200 = 2;
     pfVar12[1] = local_170 * fStack_1f8 * fStack_1c4;
@@ -10525,9 +10537,9 @@ LAB_0056f568:
 
 
 
-// 0056f850  FUN_0056f850
+// 0056f850  std::bad_alloc::ctor_dtor
 
-void FUN_0056f850(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -10547,7 +10559,7 @@ void FUN_0056f850(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f3060,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -10556,9 +10568,9 @@ void FUN_0056f850(void)
   FUN_00467320(L"Elemental::LightShaftPrimitive");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01279b18,7,0x62,0xb,&DAT_00f28d94);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01279b18,7,0x62,0xb,&DAT_00f28d94);
   *puVar1 = Connect::NodeClassData::vftable;
-  puVar1[8] = FUN_0056e090;
+  puVar1[8] = Elemental::LightShaftPrimitive::ctor_dtor;
   DAT_01279b70 = puVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -10573,9 +10585,9 @@ void FUN_0056f850(void)
 
 
 
-// 0056f950  FUN_0056f950
+// 0056f950  Elemental::LightShaftPrimitive::vf12
 
-void FUN_0056f950(undefined4 param_1,undefined4 param_2)
+void Elemental::LightShaftPrimitive::vf12(undefined4 param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -10596,9 +10608,9 @@ void FUN_0056f950(undefined4 param_1,undefined4 param_2)
 
 
 
-// 0056fa10  FUN_0056fa10
+// 0056fa10  std::bad_alloc::ctor_dtor
 
-void FUN_0056fa10(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -10618,7 +10630,7 @@ void FUN_0056fa10(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f3060,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -10627,9 +10639,9 @@ void FUN_0056fa10(void)
   FUN_00467320(L"Elemental::LightShaftElement");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_012799bc,7,0x61,0,&DAT_00f28d90);
+  Connect::ClassData::ctor_dtor(local_24,DAT_012799bc,7,0x61,0,&DAT_00f28d90);
   *puVar1 = Connect::NodeClassData::vftable;
-  puVar1[8] = FUN_0056e470;
+  puVar1[8] = Elemental::LightShaftElement::ctor_dtor;
   DAT_01279b6c = puVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -10644,9 +10656,9 @@ void FUN_0056fa10(void)
 
 
 
-// 0056fb10  FUN_0056fb10
+// 0056fb10  Elemental::LightShaftElement::ctor_dtor
 
-void FUN_0056fb10(void)
+void Elemental::LightShaftElement::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -10661,13 +10673,13 @@ void FUN_0056fb10(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStackY_ac + 0x88);
   ExceptionList = &local_c;
-  *in_ECX = Elemental::LightShaftElement::vftable;
+  *in_ECX = vftable;
   local_4 = 1;
   if ((((&DAT_011e8cf4)[(in_ECX[0x30] & 0xffff) * 2] == in_ECX[0x30]) &&
       ((&DAT_011e8cf0)[(in_ECX[0x30] & 0xffff) * 2] != 0)) &&
      (LVar2 = InterlockedDecrement((LONG *)((&DAT_011e8cf0)[(in_ECX[0x30] & 0xffff) * 2] + 0xc)),
      LVar2 == 0)) {
-    FUN_0046d8c0();
+    TestNode::vf07();
   }
   in_ECX[0x30] = 0;
   local_4 = local_4 & 0xffffff00;
@@ -10708,14 +10720,14 @@ void FUN_0056fbe0(int param_1)
 
 
 
-// 0056fc70  FUN_0056fc70
+// 0056fc70  Elemental::LightShaftElement::vf00
 
-void FUN_0056fc70(byte param_1)
+void Elemental::LightShaftElement::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_0056fb10();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -10739,9 +10751,9 @@ void FUN_0056fca0(void)
 
 
 
-// 0056fd00  FUN_0056fd00
+// 0056fd00  Elemental::LightShaft::vf01
 
-void FUN_0056fd00(int *param_1,undefined4 param_2,int param_3)
+void Elemental::LightShaft::vf01(int *param_1,undefined4 param_2,int param_3)
 
 {
   undefined4 uVar1;
@@ -10760,9 +10772,9 @@ void FUN_0056fd00(int *param_1,undefined4 param_2,int param_3)
 
 
 
-// 0056fd60  FUN_0056fd60
+// 0056fd60  Elemental::LightShaft::vf02
 
-void FUN_0056fd60(int *param_1,int param_2)
+void Elemental::LightShaft::vf02(int *param_1,int param_2)
 
 {
   int in_ECX;
@@ -10776,9 +10788,9 @@ void FUN_0056fd60(int *param_1,int param_2)
 
 
 
-// 0056fdc0  FUN_0056fdc0
+// 0056fdc0  Elemental::LightShaft::ctor_dtor
 
-void FUN_0056fdc0(void)
+void Elemental::LightShaft::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -10792,7 +10804,7 @@ void FUN_0056fdc0(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = Elemental::LightShaft::vftable;
+  *in_ECX = vftable;
   local_4 = 0;
   thunk_FUN_00402cf0(uVar1);
   local_4 = 0xffffffff;
@@ -10803,9 +10815,9 @@ void FUN_0056fdc0(void)
 
 
 
-// 0056fec0  FUN_0056fec0
+// 0056fec0  std::bad_alloc::ctor_dtor
 
-void FUN_0056fec0(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -10825,7 +10837,7 @@ void FUN_0056fec0(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f30bc,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -10834,7 +10846,7 @@ void FUN_0056fec0(void)
   FUN_00467320(L"Elemental::LightShaft");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01277960,7,0x46,1,&DAT_00f28f1c);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01277960,7,0x46,1,&DAT_00f28f1c);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = &LAB_0056fe20;
   DAT_01279b74 = puVar1;
@@ -10851,14 +10863,14 @@ void FUN_0056fec0(void)
 
 
 
-// 0056ffc0  FUN_0056ffc0
+// 0056ffc0  Elemental::LightShaft::vf00
 
-void FUN_0056ffc0(byte param_1)
+void Elemental::LightShaft::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_0056fdc0();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -10882,19 +10894,9 @@ void FUN_0056fff0(void)
 
 
 
-// 00570020  FUN_00570020
+// 00570020  Elemental::Instance::vf0E
 
-void FUN_00570020(void)
-
-{
-  return;
-}
-
-
-
-// 00570030  FUN_00570030
-
-void FUN_00570030(void)
+void Elemental::Instance::vf0E(void)
 
 {
   return;
@@ -10902,9 +10904,19 @@ void FUN_00570030(void)
 
 
 
-// 00570050  FUN_00570050
+// 00570030  Elemental::Instance::vf0F
 
-void FUN_00570050(void)
+void Elemental::Instance::vf0F(void)
+
+{
+  return;
+}
+
+
+
+// 00570050  Elemental::Instance::ctor_dtor
+
+void Elemental::Instance::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -10918,7 +10930,7 @@ void FUN_00570050(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = Elemental::Instance::vftable;
+  *in_ECX = vftable;
   local_4 = 0;
   thunk_FUN_00402cf0(uVar1);
   local_4 = 0xffffffff;
@@ -10929,9 +10941,9 @@ void FUN_00570050(void)
 
 
 
-// 005700c0  FUN_005700c0
+// 005700c0  Elemental::Instance::vf02
 
-void FUN_005700c0(int *param_1,int param_2)
+void Elemental::Instance::vf02(int *param_1,int param_2)
 
 {
   int iVar1;
@@ -10955,9 +10967,9 @@ void FUN_005700c0(int *param_1,int param_2)
 
 
 
-// 00570120  FUN_00570120
+// 00570120  Elemental::Instance::vf1D
 
-void FUN_00570120(undefined4 param_1,undefined4 param_2)
+void Elemental::Instance::vf1D(undefined4 param_1,undefined4 param_2)
 
 {
   int *piVar1;
@@ -10979,9 +10991,9 @@ void FUN_00570120(undefined4 param_1,undefined4 param_2)
 
 
 
-// 005701c0  FUN_005701c0
+// 005701c0  Elemental::Instance::ctor_dtor
 
-void FUN_005701c0(undefined4 param_1)
+void Elemental::Instance::ctor_dtor(undefined4 param_1)
 
 {
   uint uVar1;
@@ -10998,12 +11010,12 @@ void FUN_005701c0(undefined4 param_1)
   uVar1 = DAT_01106d90 ^ (uint)(auStackY_ac + 0x88);
   ExceptionList = &local_c;
   FUN_00565850(param_1);
-  *in_ECX = Elemental::Instance::vftable;
+  *in_ECX = vftable;
   in_ECX[0x54] = 0;
   local_4 = 1;
   if (((DAT_011e8cf4 == in_ECX[0x54]) && (DAT_011e8cf0 != 0)) &&
      (LVar2 = InterlockedDecrement((LONG *)(DAT_011e8cf0 + 0xc)), LVar2 == 0)) {
-    FUN_0046d8c0(uVar1);
+    TestNode::vf07(uVar1);
   }
   in_ECX[0x54] = 0;
   ExceptionList = local_c;
@@ -11012,14 +11024,14 @@ void FUN_005701c0(undefined4 param_1)
 
 
 
-// 00570280  FUN_00570280
+// 00570280  Elemental::Instance::vf00
 
-void FUN_00570280(byte param_1)
+void Elemental::Instance::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_00570050();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -11029,9 +11041,9 @@ void FUN_00570280(byte param_1)
 
 
 
-// 005702b0  FUN_005702b0
+// 005702b0  Elemental::Instance::vf01
 
-void FUN_005702b0(int *param_1,undefined4 param_2,int param_3)
+void Elemental::Instance::vf01(int *param_1,undefined4 param_2,int param_3)
 
 {
   int iVar1;
@@ -11050,7 +11062,7 @@ void FUN_005702b0(int *param_1,undefined4 param_2,int param_3)
     if ((((&DAT_011e8cf4)[uVar3 * 2] == *(int *)(in_ECX + 0x150)) &&
         ((&DAT_011e8cf0)[uVar3 * 2] != 0)) &&
        (LVar4 = InterlockedDecrement((LONG *)((&DAT_011e8cf0)[uVar3 * 2] + 0xc)), LVar4 == 0)) {
-      FUN_0046d8c0();
+      TestNode::vf07();
     }
     *(int *)(in_ECX + 0x150) = 0;
     (**(code **)(*param_1 + 0x18))(&param_3,1);
@@ -11064,11 +11076,11 @@ void FUN_005702b0(int *param_1,undefined4 param_2,int param_3)
 
 
 
-// 005703c0  FUN_005703c0
+// 005703c0  std::bad_alloc::ctor_dtor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_005703c0(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -11088,7 +11100,7 @@ void FUN_005703c0(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f30e8,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -11097,7 +11109,7 @@ void FUN_005703c0(void)
   FUN_00467320(L"Elemental::Instance");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01279b34,7,5,2,&DAT_00f28f88);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01279b34,7,5,2,&DAT_00f28f88);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = &LAB_00570390;
   DAT_01279b7c = puVar1;
@@ -11135,9 +11147,9 @@ void FUN_005704e0(void)
 // 00570560  thunk_FUN_00480fc0
 // (thunk/external - skipped)
 
-// 00570570  FUN_00570570
+// 00570570  Elemental::Group::ctor_dtor
 
-void FUN_00570570(void)
+void Elemental::Group::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -11151,7 +11163,7 @@ void FUN_00570570(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStackY_9c + 0x84);
   ExceptionList = &local_c;
-  *in_ECX = Elemental::Group::vftable;
+  *in_ECX = vftable;
   local_4 = 1;
   FUN_00481030(uVar1);
   local_4 = local_4 & 0xffffff00;
@@ -11164,9 +11176,9 @@ void FUN_00570570(void)
 
 
 
-// 00570620  FUN_00570620
+// 00570620  Elemental::Group::vf01
 
-void FUN_00570620(int *param_1,undefined4 param_2,int param_3)
+void Elemental::Group::vf01(int *param_1,undefined4 param_2,int param_3)
 
 {
   int *piVar1;
@@ -11196,14 +11208,14 @@ void FUN_00570620(int *param_1,undefined4 param_2,int param_3)
 
 
 
-// 005706b0  FUN_005706b0
+// 005706b0  Elemental::Group::vf00
 
-void FUN_005706b0(byte param_1)
+void Elemental::Group::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_00570570();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -11213,9 +11225,9 @@ void FUN_005706b0(byte param_1)
 
 
 
-// 005706e0  FUN_005706e0
+// 005706e0  Elemental::Camera::vf0F
 
-void FUN_005706e0(int param_1)
+void Elemental::Camera::vf0F(int param_1)
 
 {
   FUN_00bbb720(param_1);
@@ -11225,9 +11237,9 @@ void FUN_005706e0(int param_1)
 
 
 
-// 00570700  FUN_00570700
+// 00570700  Elemental::Group::vf02
 
-void FUN_00570700(int *param_1,int param_2)
+void Elemental::Group::vf02(int *param_1,int param_2)
 
 {
   int iVar1;
@@ -11258,9 +11270,9 @@ void FUN_00570700(int *param_1,int param_2)
 
 
 
-// 005707a0  FUN_005707a0
+// 005707a0  Elemental::Group::vf17
 
-void FUN_005707a0(uint param_1)
+void Elemental::Group::vf17(uint param_1)
 
 {
   int *piVar1;
@@ -11270,7 +11282,7 @@ void FUN_005707a0(uint param_1)
     *(uint *)(in_ECX + 0x84) = *(uint *)(in_ECX + 0x84) & 0xfffffffd;
     return;
   }
-  FUN_00565c60(param_1);
+  Adept::ChoppedElement::vf17(param_1);
   if ((param_1 & 4) != 0) {
     FUN_00480c70();
     piVar1 = (int *)FUN_00480de0();
@@ -11285,9 +11297,9 @@ void FUN_005707a0(uint param_1)
 
 
 
-// 00570830  FUN_00570830
+// 00570830  Elemental::Group::vf1D
 
-void FUN_00570830(undefined4 param_1,undefined4 param_2)
+void Elemental::Group::vf1D(undefined4 param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -11385,7 +11397,7 @@ void FUN_005709f0(void)
   undefined4 uVar1;
   int in_ECX;
   
-  uVar1 = FUN_0046c750();
+  uVar1 = std::bad_alloc::ctor_dtor();
   *(undefined4 *)(in_ECX + 4) = uVar1;
   *(undefined4 *)(in_ECX + 8) = 0;
   *(undefined4 *)(in_ECX + 0xc) = 0xffffffff;
@@ -11394,9 +11406,9 @@ void FUN_005709f0(void)
 
 
 
-// 00570a60  FUN_00570a60
+// 00570a60  Elemental::Group::ctor_dtor
 
-void FUN_00570a60(undefined4 param_1)
+void Elemental::Group::ctor_dtor(undefined4 param_1)
 
 {
   uint uVar1;
@@ -11414,8 +11426,8 @@ void FUN_00570a60(undefined4 param_1)
   ExceptionList = &local_c;
   FUN_00565850(param_1);
   local_4 = 0;
-  *in_ECX = Elemental::Group::vftable;
-  uVar2 = FUN_0046c750(uVar1);
+  *in_ECX = vftable;
+  uVar2 = std::bad_alloc::ctor_dtor(uVar1);
   in_ECX[0x55] = uVar2;
   in_ECX[0x56] = 0;
   in_ECX[0x57] = 0xffffffff;
@@ -11425,9 +11437,9 @@ void FUN_00570a60(undefined4 param_1)
 
 
 
-// 00570b10  FUN_00570b10
+// 00570b10  Elemental::Camera::vf0E
 
-void FUN_00570b10(int param_1)
+void Elemental::Camera::vf0E(int param_1)
 
 {
   int iVar1;
@@ -11442,8 +11454,8 @@ void FUN_00570b10(int param_1)
     local_4 = *(undefined4 *)(param_1 + 4);
   }
   iVar1 = *(int *)(in_ECX + 0x154);
-  iVar2 = FUN_0046c7b0(iVar1,*(undefined4 *)(iVar1 + 4),&local_4);
-  FUN_0046c390(1);
+  iVar2 = std::bad_alloc::ctor_dtor(iVar1,*(undefined4 *)(iVar1 + 4),&local_4);
+  std::length_error::ctor_dtor(1);
   *(int *)(iVar1 + 4) = iVar2;
   **(int **)(iVar2 + 4) = iVar2;
   if (in_ECX == 0) {
@@ -11456,11 +11468,11 @@ void FUN_00570b10(int param_1)
 
 
 
-// 00570b90  FUN_00570b90
+// 00570b90  std::bad_alloc::ctor_dtor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00570b90(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -11480,7 +11492,7 @@ void FUN_00570b90(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f3110,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -11489,7 +11501,7 @@ void FUN_00570b90(void)
   FUN_00467320(L"Elemental::Group");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01279b34,7,3,0,&DAT_00f29048);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01279b34,7,3,0,&DAT_00f29048);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = &LAB_00570ae0;
   DAT_01279b84 = puVar1;
@@ -11521,9 +11533,9 @@ void FUN_00570ca0(void)
 
 
 
-// 00570cf0  FUN_00570cf0
+// 00570cf0  Elemental::List::vf02
 
-void FUN_00570cf0(int *param_1,uint param_2)
+void Elemental::List::vf02(int *param_1,uint param_2)
 
 {
   int iVar1;
@@ -11553,9 +11565,9 @@ void FUN_00570cf0(int *param_1,uint param_2)
 
 
 
-// 00570de0  FUN_00570de0
+// 00570de0  Elemental::List::vf24
 
-undefined4 FUN_00570de0(void)
+undefined4 Elemental::List::vf24(void)
 
 {
   int in_ECX;
@@ -11565,9 +11577,9 @@ undefined4 FUN_00570de0(void)
 
 
 
-// 00570df0  FUN_00570df0
+// 00570df0  Elemental::List::ctor_dtor
 
-void FUN_00570df0(void)
+void Elemental::List::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -11584,7 +11596,7 @@ void FUN_00570df0(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStackY_b4 + 0x8c);
   ExceptionList = &local_c;
-  *in_ECX = Elemental::List::vftable;
+  *in_ECX = vftable;
   local_4 = 1;
   if ((short)in_ECX[0x31] != 0) {
     iVar4 = 0;
@@ -11611,9 +11623,9 @@ void FUN_00570df0(void)
 
 
 
-// 00570f20  FUN_00570f20
+// 00570f20  Elemental::List::vf0E
 
-void FUN_00570f20(int param_1)
+void Elemental::List::vf0E(int param_1)
 
 {
   undefined4 *puVar1;
@@ -11643,9 +11655,9 @@ void FUN_00570f20(int param_1)
 
 
 
-// 00570fc0  FUN_00570fc0
+// 00570fc0  Elemental::List::vf0F
 
-void FUN_00570fc0(int param_1)
+void Elemental::List::vf0F(int param_1)
 
 {
   uint *puVar1;
@@ -11680,9 +11692,9 @@ void FUN_00570fc0(int param_1)
 
 
 
-// 00571070  FUN_00571070
+// 00571070  Elemental::List::vf17
 
-void FUN_00571070(uint param_1)
+void Elemental::List::vf17(uint param_1)
 
 {
   uint *puVar1;
@@ -11710,9 +11722,9 @@ void FUN_00571070(uint param_1)
 
 
 
-// 00571110  FUN_00571110
+// 00571110  Elemental::List::vf1D
 
-void FUN_00571110(undefined4 param_1,undefined4 param_2)
+void Elemental::List::vf1D(undefined4 param_1,undefined4 param_2)
 
 {
   uint *puVar1;
@@ -11738,9 +11750,9 @@ void FUN_00571110(undefined4 param_1,undefined4 param_2)
 
 
 
-// 005711a0  FUN_005711a0
+// 005711a0  std::bad_alloc::ctor_dtor
 
-void FUN_005711a0(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -11760,7 +11772,7 @@ void FUN_005711a0(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f3114,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -11769,7 +11781,7 @@ void FUN_005711a0(void)
   FUN_00467320(L"Elemental::List");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_012799bc,7,7,0,&DAT_00f29104);
+  Connect::ClassData::ctor_dtor(local_24,DAT_012799bc,7,7,0,&DAT_00f29104);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = &LAB_00570ed0;
   DAT_01279b88 = puVar1;
@@ -11786,9 +11798,9 @@ void FUN_005711a0(void)
 
 
 
-// 005712a0  FUN_005712a0
+// 005712a0  Elemental::List::vf01
 
-void FUN_005712a0(int *param_1,undefined4 param_2,int *param_3)
+void Elemental::List::vf01(int *param_1,undefined4 param_2,int *param_3)
 
 {
   undefined4 *puVar1;
@@ -11815,7 +11827,7 @@ void FUN_005712a0(int *param_1,undefined4 param_2,int *param_3)
                     /* WARNING: Subroutine does not return */
         FUN_00466680(*(undefined4 *)(in_ECX + 0xc0),DAT_011e86d8);
       }
-      pvVar4 = (void *)thunk_FUN_00402a00(uVar8 * 4,&DAT_011e86e0);
+      pvVar4 = (void *)std::bad_alloc::ctor_dtor(uVar8 * 4,&DAT_011e86e0);
       if (pvVar4 == (void *)0x0) {
         pvVar4 = (void *)0x0;
       }
@@ -11863,14 +11875,14 @@ void FUN_005712a0(int *param_1,undefined4 param_2,int *param_3)
 
 
 
-// 00571400  FUN_00571400
+// 00571400  Elemental::List::vf00
 
-void FUN_00571400(byte param_1)
+void Elemental::List::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_00570df0();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -11880,9 +11892,9 @@ void FUN_00571400(byte param_1)
 
 
 
-// 00571430  FUN_00571430
+// 00571430  Elemental::List::vf23
 
-void FUN_00571430(ushort param_1)
+void Elemental::List::vf23(ushort param_1)
 
 {
   uint uVar1;
@@ -11956,9 +11968,9 @@ void FUN_005715b0(void)
 
 
 
-// 005715e0  FUN_005715e0
+// 005715e0  Elemental::LOD::vf13
 
-void FUN_005715e0(void)
+void Elemental::LOD::vf13(void)
 
 {
   return;
@@ -11966,9 +11978,9 @@ void FUN_005715e0(void)
 
 
 
-// 00571630  FUN_00571630
+// 00571630  Elemental::LOD::vf02
 
-void FUN_00571630(int *param_1,int param_2)
+void Elemental::LOD::vf02(int *param_1,int param_2)
 
 {
   int in_ECX;
@@ -12000,9 +12012,9 @@ void FUN_00571630(int *param_1,int param_2)
 
 
 
-// 00571730  FUN_00571730
+// 00571730  Elemental::LOD::vf0F
 
-int FUN_00571730(undefined4 param_1,undefined4 param_2)
+int Elemental::LOD::vf0F(undefined4 param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -12036,9 +12048,9 @@ int FUN_00571730(undefined4 param_1,undefined4 param_2)
 
 
 
-// 005717c0  FUN_005717c0
+// 005717c0  Elemental::LOD::vf10
 
-int FUN_005717c0(undefined4 param_1)
+int Elemental::LOD::vf10(undefined4 param_1)
 
 {
   int iVar1;
@@ -12072,9 +12084,9 @@ int FUN_005717c0(undefined4 param_1)
 
 
 
-// 00571850  FUN_00571850
+// 00571850  Elemental::LOD::vf11
 
-void FUN_00571850(void)
+void Elemental::LOD::vf11(void)
 
 {
   int in_ECX;
@@ -12094,9 +12106,9 @@ void FUN_00571850(void)
 
 
 
-// 005718a0  FUN_005718a0
+// 005718a0  Elemental::LOD::vf12
 
-void FUN_005718a0(int param_1,undefined4 param_2)
+void Elemental::LOD::vf12(int param_1,undefined4 param_2)
 
 {
   float fVar1;
@@ -12155,7 +12167,8 @@ void FUN_00571ab0(uint param_1)
     if (0 < (int)param_1) {
       uVar3 = -(uint)((int)((ulonglong)param_1 * 0xc >> 0x20) != 0) |
               (uint)((ulonglong)param_1 * 0xc);
-      puVar2 = (uint *)thunk_FUN_00402a00(-(uint)(0xfffffffb < uVar3) | uVar3 + 4,&DAT_011e86e0);
+      puVar2 = (uint *)std::bad_alloc::ctor_dtor
+                                 (-(uint)(0xfffffffb < uVar3) | uVar3 + 4,&DAT_011e86e0);
       if (puVar2 == (uint *)0x0) {
         local_8 = (uint *)0x0;
       }
@@ -12210,9 +12223,9 @@ void FUN_00571ab0(uint param_1)
 
 
 
-// 00571c00  FUN_00571c00
+// 00571c00  Elemental::LOD::vf01
 
-void FUN_00571c00(int *param_1,undefined4 param_2,int param_3)
+void Elemental::LOD::vf01(int *param_1,undefined4 param_2,int param_3)
 
 {
   void *pvVar1;
@@ -12249,7 +12262,8 @@ void FUN_00571c00(int *param_1,undefined4 param_2,int param_3)
       else {
         uVar4 = -(uint)((int)((ulonglong)unaff_EDI * 0xc >> 0x20) != 0) |
                 (uint)((ulonglong)unaff_EDI * 0xc);
-        puVar3 = (uint *)thunk_FUN_00402a00(-(uint)(0xfffffffb < uVar4) | uVar4 + 4,&DAT_011e86e0);
+        puVar3 = (uint *)std::bad_alloc::ctor_dtor
+                                   (-(uint)(0xfffffffb < uVar4) | uVar4 + 4,&DAT_011e86e0);
         if (puVar3 == (uint *)0x0) {
           uStack_c = (uint *)0x0;
         }
@@ -12311,9 +12325,9 @@ void FUN_00571c00(int *param_1,undefined4 param_2,int param_3)
 
 
 
-// 00571e50  FUN_00571e50
+// 00571e50  Elemental::LOD::vf0E
 
-float10 FUN_00571e50(void)
+float10 Elemental::LOD::vf0E(void)
 
 {
   return (float10)0;
@@ -12321,9 +12335,9 @@ float10 FUN_00571e50(void)
 
 
 
-// 00571e60  FUN_00571e60
+// 00571e60  Elemental::LOD::ctor_dtor
 
-void FUN_00571e60(void)
+void Elemental::LOD::ctor_dtor(void)
 
 {
   void *pvVar1;
@@ -12338,7 +12352,7 @@ void FUN_00571e60(void)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -10);
   ExceptionList = &local_c;
-  *in_ECX = Elemental::LOD::vftable;
+  *in_ECX = vftable;
   pvVar1 = (void *)in_ECX[0x1c];
   local_4 = 0;
   if (pvVar1 != (void *)0x0) {
@@ -12355,9 +12369,9 @@ void FUN_00571e60(void)
 
 
 
-// 00571f30  FUN_00571f30
+// 00571f30  std::bad_alloc::ctor_dtor
 
-void FUN_00571f30(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -12377,7 +12391,7 @@ void FUN_00571f30(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f3138,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -12386,7 +12400,7 @@ void FUN_00571f30(void)
   FUN_00467320(L"Elemental::LOD");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01279bd4,7,0xd,1,&DAT_00f291c0);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01279bd4,7,0xd,1,&DAT_00f291c0);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = &LAB_00571ee0;
   DAT_01279b8c = puVar1;
@@ -12403,14 +12417,14 @@ void FUN_00571f30(void)
 
 
 
-// 00572030  FUN_00572030
+// 00572030  Elemental::LOD::vf00
 
-void FUN_00572030(byte param_1)
+void Elemental::LOD::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_00571e60();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -12434,9 +12448,9 @@ void FUN_00572060(void)
 
 
 
-// 00572090  FUN_00572090
+// 00572090  Elemental::AtomList::vf13
 
-void FUN_00572090(void)
+void Elemental::AtomList::vf13(void)
 
 {
   return;
@@ -12444,9 +12458,9 @@ void FUN_00572090(void)
 
 
 
-// 005720a0  FUN_005720a0
+// 005720a0  Elemental::AtomList::vf02
 
-void FUN_005720a0(int *param_1,int param_2)
+void Elemental::AtomList::vf02(int *param_1,int param_2)
 
 {
   int iVar1;
@@ -12475,9 +12489,9 @@ void FUN_005720a0(int *param_1,int param_2)
 
 
 
-// 00572150  FUN_00572150
+// 00572150  Elemental::AtomList::vf0E
 
-float10 FUN_00572150(void)
+float10 Elemental::AtomList::vf0E(void)
 
 {
   int in_ECX;
@@ -12506,9 +12520,9 @@ float10 FUN_00572150(void)
 
 
 
-// 005721e0  FUN_005721e0
+// 005721e0  Elemental::AtomList::vf0F
 
-int FUN_005721e0(undefined4 param_1,undefined4 param_2)
+int Elemental::AtomList::vf0F(undefined4 param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -12537,9 +12551,9 @@ int FUN_005721e0(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00572260  FUN_00572260
+// 00572260  Elemental::AtomList::vf10
 
-int FUN_00572260(undefined4 param_1)
+int Elemental::AtomList::vf10(undefined4 param_1)
 
 {
   int iVar1;
@@ -12568,9 +12582,9 @@ int FUN_00572260(undefined4 param_1)
 
 
 
-// 005722e0  FUN_005722e0
+// 005722e0  Elemental::AtomList::vf11
 
-void FUN_005722e0(undefined4 param_1)
+void Elemental::AtomList::vf11(undefined4 param_1)
 
 {
   int in_ECX;
@@ -12595,9 +12609,9 @@ void FUN_005722e0(undefined4 param_1)
 
 
 
-// 00572350  FUN_00572350
+// 00572350  Elemental::AtomList::vf12
 
-void FUN_00572350(undefined4 param_1,undefined4 param_2)
+void Elemental::AtomList::vf12(undefined4 param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -12624,9 +12638,9 @@ void FUN_00572350(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00572400  FUN_00572400
+// 00572400  Elemental::AtomList::ctor_dtor
 
-void FUN_00572400(void)
+void Elemental::AtomList::ctor_dtor(void)
 
 {
   void *pvVar1;
@@ -12641,7 +12655,7 @@ void FUN_00572400(void)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -10);
   ExceptionList = &local_c;
-  *in_ECX = Elemental::AtomList::vftable;
+  *in_ECX = vftable;
   pvVar1 = (void *)in_ECX[0x1c];
   local_4 = 0;
   if (pvVar1 != (void *)0x0) {
@@ -12657,9 +12671,9 @@ void FUN_00572400(void)
 
 
 
-// 00572480  FUN_00572480
+// 00572480  Elemental::AtomList::vf01
 
-void FUN_00572480(int *param_1,undefined4 param_2,int *param_3)
+void Elemental::AtomList::vf01(int *param_1,undefined4 param_2,int *param_3)
 
 {
   void *pvVar1;
@@ -12692,7 +12706,8 @@ void FUN_00572480(int *param_1,undefined4 param_2,int *param_3)
       else {
         uVar4 = -(uint)((int)((ulonglong)unaff_retaddr * 4 >> 0x20) != 0) |
                 (uint)((ulonglong)unaff_retaddr * 4);
-        puVar3 = (uint *)thunk_FUN_00402a00(-(uint)(0xfffffffb < uVar4) | uVar4 + 4,&DAT_011e86e0);
+        puVar3 = (uint *)std::bad_alloc::ctor_dtor
+                                   (-(uint)(0xfffffffb < uVar4) | uVar4 + 4,&DAT_011e86e0);
         if (puVar3 == (uint *)0x0) {
           puVar5 = (uint *)0x0;
         }
@@ -12741,19 +12756,19 @@ void FUN_00572480(int *param_1,undefined4 param_2,int *param_3)
 
 
 
-// 00572620  FUN_00572620
+// 00572620  Elemental::AtomList::ctor_dtor
 
-undefined4 * FUN_00572620(undefined4 param_1)
+undefined4 * Elemental::AtomList::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *puVar1;
   
-  puVar1 = (undefined4 *)FUN_0046dc70(0x80,param_1);
+  puVar1 = (undefined4 *)std::bad_alloc::ctor_dtor(0x80,param_1);
   if (puVar1 == (undefined4 *)0x0) {
     return (undefined4 *)0x0;
   }
   FUN_00577950(DAT_01279b90);
-  *puVar1 = Elemental::AtomList::vftable;
+  *puVar1 = vftable;
   puVar1[0x1c] = 0;
   puVar1[0x1d] = 0;
   return puVar1;
@@ -12761,14 +12776,14 @@ undefined4 * FUN_00572620(undefined4 param_1)
 
 
 
-// 00572670  FUN_00572670
+// 00572670  Elemental::AtomList::vf00
 
-void FUN_00572670(byte param_1)
+void Elemental::AtomList::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_00572400();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -12778,9 +12793,9 @@ void FUN_00572670(byte param_1)
 
 
 
-// 005726a0  FUN_005726a0
+// 005726a0  std::bad_alloc::ctor_dtor
 
-void FUN_005726a0(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -12800,7 +12815,7 @@ void FUN_005726a0(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f3158,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -12809,9 +12824,9 @@ void FUN_005726a0(void)
   FUN_00467320(L"Elemental::AtomList");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01279bd4,7,0xc,1,&DAT_00f2923c);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01279bd4,7,0xc,1,&DAT_00f2923c);
   *puVar1 = Connect::NodeClassData::vftable;
-  puVar1[8] = FUN_00572620;
+  puVar1[8] = Elemental::AtomList::ctor_dtor;
   DAT_01279b90 = puVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -12840,9 +12855,9 @@ void FUN_00572810(void)
 
 
 
-// 00572870  FUN_00572870
+// 00572870  Elemental::PatchPrimitive::vf13
 
-void FUN_00572870(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Elemental::PatchPrimitive::vf13(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 uVar1;
@@ -12860,9 +12875,9 @@ void FUN_00572870(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 005728e0  FUN_005728e0
+// 005728e0  Elemental::PatchPrimitive::vf0E
 
-float10 FUN_005728e0(void)
+float10 Elemental::PatchPrimitive::vf0E(void)
 
 {
   int in_ECX;
@@ -12872,14 +12887,14 @@ float10 FUN_005728e0(void)
 
 
 
-// 005728f0  FUN_005728f0
+// 005728f0  Elemental::PatchPrimitive::ctor_dtor
 
-void FUN_005728f0(undefined4 param_1)
+void Elemental::PatchPrimitive::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
   
-  FUN_00576710(param_1);
+  IndexedPrimitive::ctor_dtor(param_1);
   in_ECX[0x4c] = 0x3f800000;
   in_ECX[0x4d] = 0x41700000;
   in_ECX[0x4e] = 0x3f800000;
@@ -12893,7 +12908,7 @@ void FUN_005728f0(undefined4 param_1)
   in_ECX[0x55] = 0;
   in_ECX[0x56] = 0;
   *(undefined1 *)(in_ECX + 0x57) = 0;
-  *in_ECX = Elemental::PatchPrimitive::vftable;
+  *in_ECX = vftable;
   *(undefined1 *)(in_ECX + 0x51) = 1;
   in_ECX[0x50] = 0xffffffff;
   in_ECX[0x49] = 0x3d924925;
@@ -12903,15 +12918,15 @@ void FUN_005728f0(undefined4 param_1)
 
 
 
-// 005729b0  FUN_005729b0
+// 005729b0  Elemental::PatchPrimitive::vf00
 
-void FUN_005729b0(byte param_1)
+void Elemental::PatchPrimitive::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = Elemental::PatchPrimitive::vftable;
-  FUN_00576980();
+  *in_ECX = vftable;
+  std::bad_alloc::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -12956,9 +12971,9 @@ float10 FUN_00572a10(int param_1)
 
 
 
-// 00572bc0  FUN_00572bc0
+// 00572bc0  Elemental::PatchPrimitive::vf12
 
-void FUN_00572bc0(void)
+void Elemental::PatchPrimitive::vf12(void)
 
 {
   int in_ECX;
@@ -12966,15 +12981,15 @@ void FUN_00572bc0(void)
   if (*(char *)(in_ECX + 0x145) == '\0') {
     *(undefined1 *)(in_ECX + 0x145) = 1;
   }
-  FUN_00576b20();
+  ChunkyPrimitive::vf12();
   return;
 }
 
 
 
-// 00572be0  FUN_00572be0
+// 00572be0  std::bad_alloc::ctor_dtor
 
-void FUN_00572be0(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -12994,7 +13009,7 @@ void FUN_00572be0(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f3180,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -13003,7 +13018,7 @@ void FUN_00572be0(void)
   FUN_00467320(L"Elemental::PatchPrimitive");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01279bac,7,0x1c,0x10,&DAT_00f292bc);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01279bac,7,0x1c,0x10,&DAT_00f292bc);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = &LAB_005729e0;
   DAT_01279b94 = puVar1;
@@ -13020,9 +13035,9 @@ void FUN_00572be0(void)
 
 
 
-// 00572ce0  FUN_00572ce0
+// 00572ce0  Elemental::PatchPrimitive::vf01
 
-void FUN_00572ce0(int *param_1,undefined4 param_2,int param_3)
+void Elemental::PatchPrimitive::vf01(int *param_1,undefined4 param_2,int param_3)
 
 {
   uint *puVar1;
@@ -13033,7 +13048,7 @@ void FUN_00572ce0(int *param_1,undefined4 param_2,int param_3)
   
   iVar4 = param_3;
   uVar3 = FUN_0048dec0(param_2,DAT_01279b94);
-  FUN_00577350(param_1,uVar3,iVar4);
+  IndexedPrimitive::vf01(param_1,uVar3,iVar4);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))((float *)(in_ECX + 0x130),4);
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x134,4);
@@ -13056,14 +13071,14 @@ void FUN_00572ce0(int *param_1,undefined4 param_2,int param_3)
 
 
 
-// 00572e00  FUN_00572e00
+// 00572e00  Elemental::PatchPrimitive::vf02
 
-void FUN_00572e00(int *param_1,int param_2)
+void Elemental::PatchPrimitive::vf02(int *param_1,int param_2)
 
 {
   int in_ECX;
   
-  FUN_00576790(param_1,param_2);
+  IndexedPrimitive::vf02(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x130,4);
     (**(code **)(*param_1 + 0x1c))(in_ECX + 0x134,4);
@@ -13091,9 +13106,9 @@ void FUN_00572e90(void)
 
 
 
-// 00572ec0  FUN_00572ec0
+// 00572ec0  Elemental::SortedPrimitive::vf14
 
-void FUN_00572ec0(void)
+void Elemental::SortedPrimitive::vf14(void)
 
 {
   return;
@@ -13101,9 +13116,9 @@ void FUN_00572ec0(void)
 
 
 
-// 00572ef0  FUN_00572ef0
+// 00572ef0  Elemental::SortedPrimitive::vf13
 
-void FUN_00572ef0(undefined4 param_1,int param_2,undefined4 param_3)
+void Elemental::SortedPrimitive::vf13(undefined4 param_1,int param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -13172,15 +13187,15 @@ int * FUN_00573050(int *param_1,int *param_2)
 
 
 
-// 00573130  FUN_00573130
+// 00573130  Elemental::SortedPrimitive::ctor_dtor
 
-void FUN_00573130(undefined4 param_1)
+void Elemental::SortedPrimitive::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
   
   FUN_00565470(param_1);
-  *in_ECX = Elemental::SortedPrimitive::vftable;
+  *in_ECX = vftable;
   in_ECX[0x38] = 0;
   in_ECX[0x39] = 0;
   return;
@@ -13188,9 +13203,9 @@ void FUN_00573130(undefined4 param_1)
 
 
 
-// 00573160  FUN_00573160
+// 00573160  Elemental::SortedPrimitive::vf0E
 
-float10 FUN_00573160(void)
+float10 Elemental::SortedPrimitive::vf0E(void)
 
 {
   int in_ECX;
@@ -13200,9 +13215,9 @@ float10 FUN_00573160(void)
 
 
 
-// 00573170  FUN_00573170
+// 00573170  Elemental::SortedPrimitive::vf0F
 
-int FUN_00573170(int *param_1)
+int Elemental::SortedPrimitive::vf0F(int *param_1)
 
 {
   int in_ECX;
@@ -13215,14 +13230,14 @@ int FUN_00573170(int *param_1)
 
 
 
-// 005731a0  FUN_005731a0
+// 005731a0  Elemental::SortedPrimitive::ctor_dtor
 
-void FUN_005731a0(void)
+void Elemental::SortedPrimitive::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = Elemental::SortedPrimitive::vftable;
+  *in_ECX = vftable;
   if (in_ECX[0x38] != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX[0x38],DAT_011e86d8);
@@ -13233,9 +13248,9 @@ void FUN_005731a0(void)
 
 
 
-// 00573220  FUN_00573220
+// 00573220  Elemental::SortedPrimitive::vf12
 
-void FUN_00573220(undefined4 param_1,undefined4 param_2)
+void Elemental::SortedPrimitive::vf12(undefined4 param_1,undefined4 param_2)
 
 {
   char cVar1;
@@ -13258,9 +13273,9 @@ void FUN_00573220(undefined4 param_1,undefined4 param_2)
 
 
 
-// 005732c0  FUN_005732c0
+// 005732c0  Elemental::SortedPrimitive::vf18
 
-void FUN_005732c0(int *param_1)
+void Elemental::SortedPrimitive::vf18(int *param_1)
 
 {
   uint uVar1;
@@ -13297,7 +13312,7 @@ int * FUN_00573350(int *param_1)
                     /* WARNING: Subroutine does not return */
       FUN_00466680(*unaff_retaddr,DAT_011e86d8);
     }
-    iVar3 = thunk_FUN_00402a00(unaff_EBX,&DAT_0127991c);
+    iVar3 = std::bad_alloc::ctor_dtor(unaff_EBX,&DAT_0127991c);
     if (*unaff_retaddr != 0) {
       iVar1 = unaff_retaddr[1];
       if (unaff_EBX < unaff_retaddr[1]) {
@@ -13321,9 +13336,9 @@ int * FUN_00573350(int *param_1)
 
 
 
-// 00573400  FUN_00573400
+// 00573400  std::bad_alloc::ctor_dtor
 
-void FUN_00573400(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -13343,7 +13358,7 @@ void FUN_00573400(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f31d8,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -13352,7 +13367,7 @@ void FUN_00573400(void)
   FUN_00467320(L"Elemental::SortedPrimitive");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01279b18,7,0xb,0xb,&DAT_00f29368);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01279b18,7,0xb,0xb,&DAT_00f29368);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = &LAB_005731d0;
   DAT_01279b98 = puVar1;
@@ -13369,9 +13384,9 @@ void FUN_00573400(void)
 
 
 
-// 00573500  FUN_00573500
+// 00573500  Elemental::SortedPrimitive::vf02
 
-void FUN_00573500(int *param_1,int param_2)
+void Elemental::SortedPrimitive::vf02(int *param_1,int param_2)
 
 {
   int *piVar1;
@@ -13390,14 +13405,14 @@ void FUN_00573500(int *param_1,int param_2)
 
 
 
-// 00573580  FUN_00573580
+// 00573580  Elemental::SortedPrimitive::vf00
 
-void FUN_00573580(byte param_1)
+void Elemental::SortedPrimitive::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = Elemental::SortedPrimitive::vftable;
+  *in_ECX = vftable;
   if (in_ECX[0x38] != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX[0x38],DAT_011e86d8);
@@ -13412,9 +13427,9 @@ void FUN_00573580(byte param_1)
 
 
 
-// 005735e0  FUN_005735e0
+// 005735e0  Elemental::SortedPrimitive::vf01
 
-void FUN_005735e0(int *param_1,undefined4 param_2,int param_3)
+void Elemental::SortedPrimitive::vf01(int *param_1,undefined4 param_2,int param_3)
 
 {
   undefined4 uVar1;
@@ -13451,9 +13466,9 @@ void FUN_00573670(void)
 
 
 
-// 005736a0  FUN_005736a0
+// 005736a0  Elemental::ChunkyPrimitive::vf13
 
-void FUN_005736a0(void)
+void Elemental::ChunkyPrimitive::vf13(void)
 
 {
   return;
@@ -13478,9 +13493,9 @@ void FUN_005736f0(byte param_1)
 
 
 
-// 00573720  FUN_00573720
+// 00573720  std::bad_alloc::ctor_dtor
 
-undefined4 FUN_00573720(int *param_1)
+undefined4 std::bad_alloc::ctor_dtor(int *param_1)
 
 {
   int iVar1;
@@ -13506,7 +13521,7 @@ undefined4 FUN_00573720(int *param_1)
   iVar5 = FUN_004665d0(0xc,DAT_011e86d8);
   if (iVar5 == 0) {
     std::exception::exception((exception *)&local_18,&PTR_s_bad_allocation_010f3204,1);
-    local_18 = std::bad_alloc::vftable;
+    local_18 = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(&local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -13541,9 +13556,9 @@ undefined4 FUN_005737f0(void)
 
 
 
-// 00573820  FUN_00573820
+// 00573820  Elemental::ChunkyPrimitive::vf02
 
-void FUN_00573820(int *param_1,int param_2)
+void Elemental::ChunkyPrimitive::vf02(int *param_1,int param_2)
 
 {
   int *piVar1;
@@ -13562,7 +13577,7 @@ void FUN_00573820(int *param_1,int param_2)
   
   iVar9 = param_2;
   piVar1 = param_1;
-  FUN_00576790(param_1,param_2);
+  IndexedPrimitive::vf02(param_1,param_2);
   if (*(int *)(iVar9 + 0xc) < 1) {
     param_1 = *(int **)(in_ECX + 0x124);
     iVar9 = 4;
@@ -13604,9 +13619,9 @@ void FUN_00573820(int *param_1,int param_2)
 
 
 
-// 00573970  FUN_00573970
+// 00573970  Elemental::ChunkyPrimitive::vf18
 
-void FUN_00573970(int *param_1)
+void Elemental::ChunkyPrimitive::vf18(int *param_1)
 
 {
   uint uVar1;
@@ -13625,9 +13640,9 @@ void FUN_00573970(int *param_1)
 
 
 
-// 00573ad0  FUN_00573ad0
+// 00573ad0  Elemental::ChunkyPrimitive::vf10
 
-uint FUN_00573ad0(int *param_1)
+uint Elemental::ChunkyPrimitive::vf10(int *param_1)
 
 {
   uint uVar1;
@@ -13646,7 +13661,7 @@ uint FUN_00573ad0(int *param_1)
   int local_20;
   undefined **local_c [3];
   
-  FUN_005653c0(param_1);
+  Adept::DecalSet::vf10(param_1);
   iVar9 = *(int *)(in_ECX + 0x124);
   iVar6 = 0;
   if (0 < iVar9) {
@@ -13794,7 +13809,8 @@ void FUN_005742b0(int *param_1)
         in_ECX[1] = uVar1;
         uVar6 = -(uint)((int)((ulonglong)uVar1 * 0x18 >> 0x20) != 0) |
                 (uint)((ulonglong)uVar1 * 0x18);
-        puVar4 = (uint *)thunk_FUN_00402a00(-(uint)(0xfffffffb < uVar6) | uVar6 + 4,&DAT_011e86e0);
+        puVar4 = (uint *)std::bad_alloc::ctor_dtor
+                                   (-(uint)(0xfffffffb < uVar6) | uVar6 + 4,&DAT_011e86e0);
         if (puVar4 == (uint *)0x0) {
           puVar7 = (uint *)0x0;
         }
@@ -13837,9 +13853,9 @@ void FUN_005742b0(int *param_1)
 
 
 
-// 00574490  FUN_00574490
+// 00574490  Elemental::ChunkyPrimitive::ctor_dtor
 
-void FUN_00574490(void)
+void Elemental::ChunkyPrimitive::ctor_dtor(void)
 
 {
   int *piVar1;
@@ -13858,7 +13874,7 @@ void FUN_00574490(void)
   local_c = ExceptionList;
   uVar4 = DAT_01106d90 ^ (uint)(auStack_e + -0x12);
   ExceptionList = &local_c;
-  *in_ECX = Elemental::ChunkyPrimitive::vftable;
+  *in_ECX = vftable;
   iVar5 = 0;
   local_4 = 1;
   if (0 < (int)in_ECX[0x49]) {
@@ -13887,16 +13903,16 @@ void FUN_00574490(void)
     FUN_00466680((int)pvVar3 + -4,DAT_011e86d8);
   }
   local_4 = 0xffffffff;
-  FUN_00576980(uVar4);
+  std::bad_alloc::ctor_dtor(uVar4);
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 005746d0  FUN_005746d0
+// 005746d0  std::bad_alloc::ctor_dtor
 
-void FUN_005746d0(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -13916,7 +13932,7 @@ void FUN_005746d0(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f3204,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -13925,7 +13941,7 @@ void FUN_005746d0(void)
   FUN_00467320(L"Elemental::ChunkyPrimitive");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01279bac,7,0x17,0x10,&DAT_00f29410);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01279bac,7,0x17,0x10,&DAT_00f29410);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = &LAB_00574570;
   DAT_01279b9c = puVar1;
@@ -13942,14 +13958,14 @@ void FUN_005746d0(void)
 
 
 
-// 005747d0  FUN_005747d0
+// 005747d0  Elemental::ChunkyPrimitive::vf00
 
-void FUN_005747d0(byte param_1)
+void Elemental::ChunkyPrimitive::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_00574490();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -13959,9 +13975,9 @@ void FUN_005747d0(byte param_1)
 
 
 
-// 00574800  FUN_00574800
+// 00574800  Elemental::ChunkyPrimitive::vf01
 
-void FUN_00574800(int *param_1,undefined4 param_2,int param_3)
+void Elemental::ChunkyPrimitive::vf01(int *param_1,undefined4 param_2,int param_3)
 
 {
   void *pvVar1;
@@ -13996,7 +14012,7 @@ void FUN_00574800(int *param_1,undefined4 param_2,int param_3)
   iVar15 = param_3;
   iVar19 = param_3;
   uVar2 = FUN_0048dec0(param_2,DAT_01279b9c);
-  FUN_00577350(param_1,uVar2,iVar19);
+  IndexedPrimitive::vf01(param_1,uVar2,iVar19);
   puVar9 = (undefined4 *)0x0;
   if (*(int *)(iVar15 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(&param_3,4);
@@ -14015,7 +14031,7 @@ void FUN_00574800(int *param_1,undefined4 param_2,int param_3)
         uVar7 = -(uint)((int)(ZEXT48(param_1) * 0x20 >> 0x20) != 0) | (uint)(ZEXT48(param_1) * 0x20)
         ;
         puVar3 = (undefined4 *)
-                 thunk_FUN_00402a00(-(uint)(0xfffffffb < uVar7) | uVar7 + 4,&DAT_011e86e0);
+                 std::bad_alloc::ctor_dtor(-(uint)(0xfffffffb < uVar7) | uVar7 + 4,&DAT_011e86e0);
         if (puVar3 != (undefined4 *)0x0) {
           puVar9 = puVar3 + 1;
           *puVar3 = param_1;
@@ -14143,7 +14159,7 @@ void FUN_00574800(int *param_1,undefined4 param_2,int param_3)
             iVar15 = (&DAT_011e8cf0)[uVar7 * 2];
             if ((((&DAT_011e8cf4)[uVar7 * 2] == *piVar4) && (iVar15 != 0)) &&
                (LVar6 = InterlockedDecrement((LONG *)(iVar15 + 0xc)), LVar6 == 0)) {
-              FUN_0046d8c0();
+              TestNode::vf07();
             }
             iVar19 = iVar19 + 1;
             *piVar4 = 0;
@@ -14178,9 +14194,9 @@ void FUN_00574c60(void)
 
 
 
-// 00574d50  FUN_00574d50
+// 00574d50  Elemental::ProgressiveIndexedPrimitive::vf0F
 
-int FUN_00574d50(undefined4 param_1,int *param_2)
+int Elemental::ProgressiveIndexedPrimitive::vf0F(undefined4 param_1,int *param_2)
 
 {
   int iVar1;
@@ -14189,7 +14205,7 @@ int FUN_00574d50(undefined4 param_1,int *param_2)
   int iVar3;
   int iVar4;
   
-  iVar1 = FUN_00576510(param_1,param_2);
+  iVar1 = PatchPrimitive::vf0F(param_1,param_2);
   iVar4 = *(int *)(in_ECX + 300);
   iVar3 = 0;
   if (0 < iVar4) {
@@ -14224,9 +14240,9 @@ void FUN_00574db0(void)
 
 
 
-// 00574e60  FUN_00574e60
+// 00574e60  Elemental::ProgressiveIndexedPrimitive::vf02
 
-void FUN_00574e60(int *param_1,int param_2)
+void Elemental::ProgressiveIndexedPrimitive::vf02(int *param_1,int param_2)
 
 {
   int in_ECX;
@@ -14235,7 +14251,7 @@ void FUN_00574e60(int *param_1,int param_2)
   int unaff_retaddr;
   
   iVar1 = param_2;
-  FUN_00576790(param_1,param_2);
+  IndexedPrimitive::vf02(param_1,param_2);
   if (*(int *)(iVar1 + 0xc) < 1) {
     FUN_0048fa40(param_1,in_ECX + 0x120);
     param_2 = *(undefined4 *)(in_ECX + 300);
@@ -14262,9 +14278,9 @@ void FUN_00574e60(int *param_1,int param_2)
 
 
 
-// 00574f80  FUN_00574f80
+// 00574f80  std::bad_alloc::ctor_dtor
 
-void FUN_00574f80(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   _SINGLE_LIST_ENTRY *p_Var1;
@@ -14298,7 +14314,7 @@ void FUN_00574f80(void)
           ListEntry = (PSINGLE_LIST_ENTRY)FUN_004665d0(8,DAT_011e86d8);
           if (ListEntry == (PSINGLE_LIST_ENTRY)0x0) {
             std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f3230,1);
-            local_18[0] = std::bad_alloc::vftable;
+            local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
             _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
           }
@@ -14315,18 +14331,18 @@ void FUN_00574f80(void)
     FUN_00466680(in_ECX[0x4a],DAT_011e86d8);
   }
   local_4 = 0xffffffff;
-  FUN_00576980(uVar3);
+  ctor_dtor(uVar3);
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 005750d0  FUN_005750d0
+// 005750d0  Elemental::ProgressiveIndexedPrimitive::vf13
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_005750d0(int param_1,undefined4 param_2,int param_3)
+void Elemental::ProgressiveIndexedPrimitive::vf13(int param_1,undefined4 param_2,int param_3)
 
 {
   float fVar1;
@@ -14407,9 +14423,9 @@ LAB_00575383:
 
 
 
-// 00575550  FUN_00575550
+// 00575550  std::bad_alloc::ctor_dtor
 
-void FUN_00575550(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -14429,7 +14445,7 @@ void FUN_00575550(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f3230,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -14438,7 +14454,7 @@ void FUN_00575550(void)
   FUN_00467320(L"Elemental::ProgressiveIndexedPrimitive");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01279bac,7,0x56,0x10,&DAT_00f294c0);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01279bac,7,0x56,0x10,&DAT_00f294c0);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = &LAB_00575070;
   DAT_01279ba0 = puVar1;
@@ -14455,14 +14471,14 @@ void FUN_00575550(void)
 
 
 
-// 00575650  FUN_00575650
+// 00575650  Elemental::ProgressiveIndexedPrimitive::vf00
 
-void FUN_00575650(byte param_1)
+void Elemental::ProgressiveIndexedPrimitive::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_00574f80();
+  std::bad_alloc::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -14472,9 +14488,9 @@ void FUN_00575650(byte param_1)
 
 
 
-// 00575680  FUN_00575680
+// 00575680  Elemental::ProgressiveIndexedPrimitive::vf01
 
-void FUN_00575680(int *param_1,undefined4 param_2,int param_3)
+void Elemental::ProgressiveIndexedPrimitive::vf01(int *param_1,undefined4 param_2,int param_3)
 
 {
   int iVar1;
@@ -14493,7 +14509,7 @@ void FUN_00575680(int *param_1,undefined4 param_2,int param_3)
   iVar8 = param_3;
   uVar3 = FUN_0048dec0(param_2,DAT_01279ba0);
   piVar2 = param_1;
-  FUN_00577350(param_1,uVar3,iVar8);
+  IndexedPrimitive::vf01(param_1,uVar3,iVar8);
   if (*(int *)(iVar9 + 0xc) < 1) {
     (**(code **)(*piVar2 + 0x18))(in_ECX + 0x120,8);
     (**(code **)(*piVar2 + 0x18))(&param_1,4);
@@ -14502,8 +14518,9 @@ void FUN_00575680(int *param_1,undefined4 param_2,int param_3)
                     /* WARNING: Subroutine does not return */
         FUN_00466680(*(undefined4 *)(in_ECX + 0x128),DAT_011e86d8);
       }
-      pvVar4 = (void *)thunk_FUN_00402a00(-(uint)((int)((ulonglong)unaff_EBX * 0x1c >> 0x20) != 0) |
-                                          (uint)((ulonglong)unaff_EBX * 0x1c),&DAT_011e86e0);
+      pvVar4 = (void *)std::bad_alloc::ctor_dtor
+                                 (-(uint)((int)((ulonglong)unaff_EBX * 0x1c >> 0x20) != 0) |
+                                  (uint)((ulonglong)unaff_EBX * 0x1c),&DAT_011e86e0);
       if (pvVar4 == (void *)0x0) {
         pvVar4 = (void *)0x0;
       }
@@ -14550,7 +14567,7 @@ void FUN_00575680(int *param_1,undefined4 param_2,int param_3)
         (**(code **)(*piVar2 + 0x18))(iVar8 + 0x14 + *(int *)(in_ECX + 0x128),2);
         (**(code **)(*piVar2 + 0x18))(iVar8 + 0x16 + *(int *)(in_ECX + 0x128),2);
         iVar1 = iVar8 + *(int *)(in_ECX + 0x128);
-        uVar3 = FUN_005369d0(piVar2,iVar1 + 0x10,iVar1 + 0x12,8,1);
+        uVar3 = std::bad_alloc::ctor_dtor(piVar2,iVar1 + 0x10,iVar1 + 0x12,8,1);
         *(undefined4 *)(iVar1 + 0xc) = uVar3;
         iVar9 = iVar9 + 1;
         iVar8 = iVar8 + 0x1c;
@@ -14576,15 +14593,15 @@ void FUN_005758e0(void)
 
 
 
-// 00575920  FUN_00575920
+// 00575920  Elemental::ScrollFramePrimitive::vf00
 
-void FUN_00575920(byte param_1)
+void Elemental::ScrollFramePrimitive::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = Elemental::ScrollFramePrimitive::vftable;
-  FUN_00575db0();
+  *in_ECX = vftable;
+  FramePrimitive::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -14594,9 +14611,9 @@ void FUN_00575920(byte param_1)
 
 
 
-// 00575970  FUN_00575970
+// 00575970  Elemental::ScrollFramePrimitive::vf01
 
-void FUN_00575970(int *param_1,undefined4 param_2,int param_3)
+void Elemental::ScrollFramePrimitive::vf01(int *param_1,undefined4 param_2,int param_3)
 
 {
   int *piVar1;
@@ -14610,7 +14627,7 @@ void FUN_00575970(int *param_1,undefined4 param_2,int param_3)
   iVar4 = param_3;
   uVar3 = FUN_0048dec0(param_2,DAT_01279ba4);
   piVar1 = param_1;
-  FUN_00575e00(param_1,uVar3,iVar4);
+  FramePrimitive::vf01(param_1,uVar3,iVar4);
   if (*(int *)(iVar2 + 0xc) < 1) {
     (**(code **)(*piVar1 + 0x18))(&param_3,4);
     *(int **)(in_ECX + 0x150) = param_1;
@@ -14626,9 +14643,9 @@ void FUN_00575970(int *param_1,undefined4 param_2,int param_3)
 
 
 
-// 00575a20  FUN_00575a20
+// 00575a20  Elemental::ScrollFramePrimitive::vf02
 
-void FUN_00575a20(int *param_1,int param_2)
+void Elemental::ScrollFramePrimitive::vf02(int *param_1,int param_2)
 
 {
   int iVar1;
@@ -14636,7 +14653,7 @@ void FUN_00575a20(int *param_1,int param_2)
   undefined1 uStack00000000;
   
   iVar1 = param_2;
-  thunk_FUN_00576790(param_1,param_2);
+  IndexedPrimitive::vf02(param_1,param_2);
   if (*(int *)(iVar1 + 0xc) < 1) {
     param_2 = *(undefined4 *)(in_ECX + 0x150);
     (**(code **)(*param_1 + 0x1c))(&param_2,4);
@@ -14650,9 +14667,9 @@ void FUN_00575a20(int *param_1,int param_2)
 
 
 
-// 00575af0  FUN_00575af0
+// 00575af0  Elemental::ScrollFramePrimitive::vf1D
 
-void FUN_00575af0(float *param_1)
+void Elemental::ScrollFramePrimitive::vf1D(float *param_1)
 
 {
   int iVar1;
@@ -14715,9 +14732,9 @@ LAB_00575bfe:
 
 
 
-// 00575c80  FUN_00575c80
+// 00575c80  std::bad_alloc::ctor_dtor
 
-void FUN_00575c80(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -14737,7 +14754,7 @@ void FUN_00575c80(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f3268,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -14746,7 +14763,7 @@ void FUN_00575c80(void)
   FUN_00467320(L"Elemental::ScrollFramePrimitive");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01279ba8,7,0x14,0x10,&DAT_00f29588);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01279ba8,7,0x14,0x10,&DAT_00f29588);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = &LAB_00575ab0;
   DAT_01279ba4 = puVar1;
@@ -14777,32 +14794,32 @@ void FUN_00575d80(void)
 
 
 
-// 00575db0  FUN_00575db0
+// 00575db0  Elemental::FramePrimitive::ctor_dtor
 
-void FUN_00575db0(void)
+void Elemental::FramePrimitive::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = Elemental::FramePrimitive::vftable;
-  FUN_00576980();
+  *in_ECX = vftable;
+  std::bad_alloc::ctor_dtor();
   return;
 }
 
 
 
-// 00575dc0  thunk_FUN_00576790
+// 00575dc0  Elemental::IndexedPrimitive::vf02
 // (thunk/external - skipped)
 
-// 00575dd0  FUN_00575dd0
+// 00575dd0  Elemental::FramePrimitive::vf00
 
-void FUN_00575dd0(byte param_1)
+void Elemental::FramePrimitive::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = Elemental::FramePrimitive::vftable;
-  FUN_00576980();
+  *in_ECX = vftable;
+  std::bad_alloc::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -14812,25 +14829,25 @@ void FUN_00575dd0(byte param_1)
 
 
 
-// 00575e00  FUN_00575e00
+// 00575e00  Elemental::FramePrimitive::vf01
 
-void FUN_00575e00(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Elemental::FramePrimitive::vf01(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 uVar1;
   int in_ECX;
   
   uVar1 = FUN_0048dec0(param_2,DAT_01279ba8);
-  FUN_00577350(param_1,uVar1,param_3);
+  IndexedPrimitive::vf01(param_1,uVar1,param_3);
   FUN_0049ce70(in_ECX + 0xd8,0);
   return;
 }
 
 
 
-// 00575e50  FUN_00575e50
+// 00575e50  Elemental::ScrollFramePrimitive::vf1B
 
-void FUN_00575e50(undefined4 *param_1)
+void Elemental::ScrollFramePrimitive::vf1B(undefined4 *param_1)
 
 {
   int in_ECX;
@@ -14852,9 +14869,9 @@ void FUN_00575e50(undefined4 *param_1)
 
 
 
-// 00575ed0  FUN_00575ed0
+// 00575ed0  Elemental::ScrollFramePrimitive::vf1C
 
-int FUN_00575ed0(void)
+int Elemental::ScrollFramePrimitive::vf1C(void)
 
 {
   int in_ECX;
@@ -14864,9 +14881,9 @@ int FUN_00575ed0(void)
 
 
 
-// 00575ee0  FUN_00575ee0
+// 00575ee0  Elemental::ScrollFramePrimitive::vf13
 
-void FUN_00575ee0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Elemental::ScrollFramePrimitive::vf13(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -14893,15 +14910,15 @@ void FUN_00575ee0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00575fb0  FUN_00575fb0
+// 00575fb0  Elemental::FramePrimitive::ctor_dtor
 
-void FUN_00575fb0(undefined4 param_1)
+void Elemental::FramePrimitive::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
   
-  FUN_00576710(param_1);
-  *in_ECX = Elemental::FramePrimitive::vftable;
+  IndexedPrimitive::ctor_dtor(param_1);
+  *in_ECX = vftable;
   in_ECX[0x48] = 0x3f800000;
   in_ECX[0x49] = 0;
   in_ECX[0x4a] = 0;
@@ -14919,9 +14936,9 @@ void FUN_00575fb0(undefined4 param_1)
 
 
 
-// 00576050  FUN_00576050
+// 00576050  Elemental::ScrollFramePrimitive::vf12
 
-void FUN_00576050(undefined4 param_1,undefined4 param_2)
+void Elemental::ScrollFramePrimitive::vf12(undefined4 param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -14942,9 +14959,9 @@ void FUN_00576050(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00576120  FUN_00576120
+// 00576120  std::bad_alloc::ctor_dtor
 
-void FUN_00576120(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -14964,7 +14981,7 @@ void FUN_00576120(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f32c4,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -14973,7 +14990,7 @@ void FUN_00576120(void)
   FUN_00467320(L"Elemental::FramePrimitive");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01279bac,7,0x13,0x10,&DAT_00f29650);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01279bac,7,0x13,0x10,&DAT_00f29650);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = &LAB_005760f0;
   DAT_01279ba8 = puVar1;
@@ -15004,15 +15021,15 @@ void FUN_00576220(void)
 
 
 
-// 00576250  FUN_00576250
+// 00576250  Elemental::PatchPrimitive::vf17
 
-undefined4 FUN_00576250(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+undefined4 Elemental::PatchPrimitive::vf17(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   char cVar1;
   int *in_ECX;
   
-  cVar1 = FUN_00564d70(param_1,param_2,param_3);
+  cVar1 = Adept::DecalSet::vf17(param_1,param_2,param_3);
   if (cVar1 == '\0') {
     return 0;
   }
@@ -15076,7 +15093,8 @@ undefined4 FUN_005763d0(int *param_1)
     do {
       iVar4 = *(int *)(iVar3 + 0xf8);
       iVar1 = iVar6 * 8;
-      uVar5 = FUN_00538cd0(*(undefined2 *)(iVar3 + 0xec),*(undefined1 *)(iVar4 + 6 + iVar6 * 8));
+      uVar5 = std::bad_alloc::ctor_dtor
+                        (*(undefined2 *)(iVar3 + 0xec),*(undefined1 *)(iVar4 + 6 + iVar6 * 8));
       FUN_00538a50(uVar2,8,1);
       iVar6 = iVar6 + 1;
       *(undefined4 *)(iVar4 + iVar1) = uVar5;
@@ -15139,9 +15157,9 @@ undefined1 FUN_00576480(int param_1)
 
 
 
-// 00576510  FUN_00576510
+// 00576510  Elemental::PatchPrimitive::vf0F
 
-int FUN_00576510(int *param_1,int *param_2)
+int Elemental::PatchPrimitive::vf0F(int *param_1,int *param_2)
 
 {
   ushort uVar1;
@@ -15209,15 +15227,15 @@ void FUN_005765d0(void)
 
 
 
-// 00576710  FUN_00576710
+// 00576710  Elemental::IndexedPrimitive::ctor_dtor
 
-void FUN_00576710(undefined4 param_1)
+void Elemental::IndexedPrimitive::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
   
   FUN_00565470(param_1);
-  *in_ECX = Elemental::IndexedPrimitive::vftable;
+  *in_ECX = vftable;
   in_ECX[0x3c] = 0;
   in_ECX[0x3d] = 0;
   in_ECX[0x3e] = 0;
@@ -15236,9 +15254,9 @@ void FUN_00576710(undefined4 param_1)
 
 
 
-// 00576790  FUN_00576790
+// 00576790  Elemental::IndexedPrimitive::vf02
 
-void FUN_00576790(int *param_1,int param_2)
+void Elemental::IndexedPrimitive::vf02(int *param_1,int param_2)
 
 {
   int in_ECX;
@@ -15324,9 +15342,9 @@ void FUN_00576790(int *param_1,int param_2)
 
 
 
-// 00576980  FUN_00576980
+// 00576980  std::bad_alloc::ctor_dtor
 
-void FUN_00576980(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   _SINGLE_LIST_ENTRY *p_Var1;
@@ -15358,7 +15376,7 @@ void FUN_00576980(void)
           p_Var4 = (PSINGLE_LIST_ENTRY)FUN_004665d0(8,DAT_011e86d8);
           if (p_Var4 == (PSINGLE_LIST_ENTRY)0x0) {
             std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f32c8,1);
-            local_18[0] = std::bad_alloc::vftable;
+            local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
             _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
           }
@@ -15377,7 +15395,7 @@ void FUN_00576980(void)
       p_Var4 = (PSINGLE_LIST_ENTRY)FUN_004665d0(8,DAT_011e86d8);
       if (p_Var4 == (PSINGLE_LIST_ENTRY)0x0) {
         std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f32c8,1);
-        local_18[0] = std::bad_alloc::vftable;
+        local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
         _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
       }
@@ -15413,19 +15431,19 @@ undefined4 FUN_00576af0(undefined4 param_1)
   int iVar1;
   undefined4 uVar2;
   
-  iVar1 = FUN_0046dc70(0x120,param_1);
+  iVar1 = std::bad_alloc::ctor_dtor(0x120,param_1);
   if (iVar1 == 0) {
     return 0;
   }
-  uVar2 = FUN_00576710(DAT_01279bac);
+  uVar2 = Elemental::IndexedPrimitive::ctor_dtor(DAT_01279bac);
   return uVar2;
 }
 
 
 
-// 00576b20  FUN_00576b20
+// 00576b20  Elemental::ChunkyPrimitive::vf12
 
-void FUN_00576b20(undefined4 param_1,int param_2)
+void Elemental::ChunkyPrimitive::vf12(undefined4 param_1,int param_2)
 
 {
   int iVar1;
@@ -15510,9 +15528,9 @@ void FUN_00576c90(undefined4 param_1,int param_2,int param_3,undefined2 param_4,
 
 
 
-// 00576db0  FUN_00576db0
+// 00576db0  Elemental::IndexedPrimitive::vf13
 
-void FUN_00576db0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Elemental::IndexedPrimitive::vf13(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -15525,9 +15543,9 @@ void FUN_00576db0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00576e00  FUN_00576e00
+// 00576e00  Elemental::PatchPrimitive::vf18
 
-void FUN_00576e00(int *param_1)
+void Elemental::PatchPrimitive::vf18(int *param_1)
 
 {
   uint uVar1;
@@ -15546,9 +15564,9 @@ void FUN_00576e00(int *param_1)
 
 
 
-// 00576e80  FUN_00576e80
+// 00576e80  Elemental::PatchPrimitive::vf19
 
-undefined4 FUN_00576e80(int param_1,undefined4 param_2,undefined1 param_3)
+undefined4 Elemental::PatchPrimitive::vf19(int param_1,undefined4 param_2,undefined1 param_3)
 
 {
   int iVar1;
@@ -15576,9 +15594,9 @@ undefined4 FUN_00576e80(int param_1,undefined4 param_2,undefined1 param_3)
 
 
 
-// 00576f10  FUN_00576f10
+// 00576f10  std::bad_alloc::ctor_dtor
 
-void FUN_00576f10(undefined4 param_1,undefined4 param_2,ushort *param_3,int *param_4)
+void std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 param_2,ushort *param_3,int *param_4)
 
 {
   void *_Src;
@@ -15595,7 +15613,7 @@ void FUN_00576f10(undefined4 param_1,undefined4 param_2,ushort *param_3,int *par
   iVar5 = 0;
   if (_Src == (void *)0x0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010f32c8,1);
-    local_c[0] = std::bad_alloc::vftable;
+    local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
   }
@@ -15620,7 +15638,7 @@ void FUN_00576f10(undefined4 param_1,undefined4 param_2,ushort *param_3,int *par
     } while (local_14 < *param_4);
   }
   local_10 = (void *)0x0;
-  FUN_005368e0(&local_10,param_2,*param_3,0,2);
+  ctor_dtor(&local_10,param_2,*param_3,0,2);
   memcpy_s(local_10,(uint)*param_3 * 2,_Src,(uint)*param_3 * 2);
   FUN_00536640();
                     /* WARNING: Subroutine does not return */
@@ -15629,9 +15647,9 @@ void FUN_00576f10(undefined4 param_1,undefined4 param_2,ushort *param_3,int *par
 
 
 
-// 00577080  FUN_00577080
+// 00577080  std::bad_alloc::ctor_dtor
 
-void FUN_00577080(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -15651,7 +15669,7 @@ void FUN_00577080(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f32c8,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -15660,7 +15678,7 @@ void FUN_00577080(void)
   FUN_00467320(L"Elemental::IndexedPrimitive");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01279b18,7,10,0x10,&DAT_00f29704);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01279b18,7,10,0x10,&DAT_00f29704);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = FUN_00576af0;
   DAT_01279bac = puVar1;
@@ -15677,14 +15695,14 @@ void FUN_00577080(void)
 
 
 
-// 00577180  FUN_00577180
+// 00577180  Elemental::IndexedPrimitive::vf00
 
-void FUN_00577180(byte param_1)
+void Elemental::IndexedPrimitive::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_00576980();
+  std::bad_alloc::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -15694,9 +15712,9 @@ void FUN_00577180(byte param_1)
 
 
 
-// 005771b0  FUN_005771b0
+// 005771b0  Elemental::PatchPrimitive::vf1A
 
-undefined4 FUN_005771b0(int param_1)
+undefined4 Elemental::PatchPrimitive::vf1A(int param_1)
 
 {
   int iVar1;
@@ -15715,7 +15733,8 @@ undefined4 FUN_005771b0(int param_1)
   local_10 = 2;
   local_14 = (undefined4 *)0x0;
   local_14 = (undefined4 *)
-             thunk_FUN_00402a00(0x20,&DAT_011e86e0,DAT_01106d90 ^ (int)register0x00000010 - 0x1cU);
+             std::bad_alloc::ctor_dtor
+                       (0x20,&DAT_011e86e0,DAT_01106d90 ^ (int)register0x00000010 - 0x1cU);
   iVar2 = param_1;
   local_4 = 0;
   if ((DAT_01279bd0 & 1) == 0) {
@@ -15765,9 +15784,9 @@ undefined4 FUN_005771b0(int param_1)
 
 
 
-// 00577350  FUN_00577350
+// 00577350  Elemental::IndexedPrimitive::vf01
 
-void FUN_00577350(int *param_1,undefined4 param_2,int param_3)
+void Elemental::IndexedPrimitive::vf01(int *param_1,undefined4 param_2,int param_3)
 
 {
   int iVar1;
@@ -15811,8 +15830,9 @@ void FUN_00577350(int *param_1,undefined4 param_2,int param_3)
                     /* WARNING: Subroutine does not return */
         FUN_00466680(*(undefined4 *)(in_ECX + 0xf8),DAT_011e86d8);
       }
-      iVar5 = thunk_FUN_00402a00(-(uint)((int)((ulonglong)unaff_EDI * 8 >> 0x20) != 0) |
-                                 (uint)((ulonglong)unaff_EDI * 8),&DAT_011e86e0);
+      iVar5 = std::bad_alloc::ctor_dtor
+                        (-(uint)((int)((ulonglong)unaff_EDI * 8 >> 0x20) != 0) |
+                         (uint)((ulonglong)unaff_EDI * 8),&DAT_011e86e0);
       if (*(int *)(in_ECX + 0xf8) != 0) {
         uVar2 = *(uint *)(in_ECX + 0xfc);
         if ((int)unaff_EDI < (int)*(uint *)(in_ECX + 0xfc)) {
@@ -15848,7 +15868,7 @@ void FUN_00577350(int *param_1,undefined4 param_2,int param_3)
     }
     (**(code **)(*param_1 + 0x18))(in_ECX + 0xf0,8);
     FUN_00447bb0(&iStack_14,0xffffffb0,FUN_005763d0);
-    FUN_0048a0c0(in_ECX + 0xf0,&iStack_14);
+    std::bad_alloc::ctor_dtor(in_ECX + 0xf0,&iStack_14);
     if (iStack_14 != 0) {
       FUN_00476050(auStack_2e + -0xe);
     }
@@ -15856,7 +15876,7 @@ void FUN_00577350(int *param_1,undefined4 param_2,int param_3)
     FUN_0049ce70(in_ECX + 0xd8,0);
     (**(code **)(*param_1 + 0x18))(auStack_2e + -10,4);
     if (unaff_EDI != 0) {
-      uVar7 = FUN_005369d0(param_1,in_ECX + 0xe6,in_ECX + 0xe8,8,1);
+      uVar7 = std::bad_alloc::ctor_dtor(param_1,in_ECX + 0xe6,in_ECX + 0xe8,8,1);
       *(undefined4 *)(in_ECX + 0xe0) = uVar7;
     }
     (**(code **)(*param_1 + 0x18))((int *)(in_ECX + 0x100),4);
@@ -15868,8 +15888,9 @@ void FUN_00577350(int *param_1,undefined4 param_2,int param_3)
                     /* WARNING: Subroutine does not return */
           FUN_00466680(*(undefined4 *)(in_ECX + 0x104),DAT_011e86d8);
         }
-        iVar5 = thunk_FUN_00402a00(-(uint)((int)(ZEXT48(puStack_54) * 4 >> 0x20) != 0) |
-                                   (uint)(ZEXT48(puStack_54) * 4),&DAT_011e86e0);
+        iVar5 = std::bad_alloc::ctor_dtor
+                          (-(uint)((int)(ZEXT48(puStack_54) * 4 >> 0x20) != 0) |
+                           (uint)(ZEXT48(puStack_54) * 4),&DAT_011e86e0);
         if (*(int *)(in_ECX + 0x104) != 0) {
           puVar3 = *(undefined1 **)(in_ECX + 0x108);
           if ((int)puVar4 < (int)*(undefined1 **)(in_ECX + 0x108)) {
@@ -15986,9 +16007,9 @@ void FUN_00577830(void)
 
 
 
-// 00577850  FUN_00577850
+// 00577850  std::bad_alloc::ctor_dtor
 
-void FUN_00577850(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -16008,7 +16029,7 @@ void FUN_00577850(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f32cc,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -16017,7 +16038,7 @@ void FUN_00577850(void)
   FUN_00467320(L"Elemental::Atom");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01277960,7,8,1,&DAT_00f297b8);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01277960,7,8,1,&DAT_00f297b8);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = 0;
   DAT_01279bd4 = puVar1;
@@ -16077,11 +16098,11 @@ void FUN_005779d0(int *param_1,undefined4 param_2)
 
 
 
-// 00577a00  FUN_00577a00
+// 00577a00  Connect::ParamErrorBase::ctor_dtor
 
 /* WARNING: Function: __alloca_probe replaced with injection: alloca_probe */
 
-void FUN_00577a00(int *param_1)
+void Connect::ParamErrorBase::ctor_dtor(int *param_1)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -16114,7 +16135,7 @@ void FUN_00577a00(int *param_1)
   FUN_0049bc20(DAT_0127795c,uVar3);
   iStack_4 = 0;
   if (iStack_662c == *(int *)(iStack_6630 + 4)) {
-    FUN_00485b10();
+    ctor_dtor();
     iStack_4 = CONCAT31(iStack_4._1_3_,1);
     iVar4 = FUN_0046dfc0(piVar1,&ppuStack_6628,4,DAT_01279bd4);
     iStack_6638 = iVar4;
@@ -16147,7 +16168,7 @@ void FUN_00577a00(int *param_1)
     iStack_4._0_1_ = 1;
     thunk_FUN_00402cf0();
     iStack_4 = (uint)iStack_4._1_3_ << 8;
-    ppuStack_6628 = Connect::ParamErrorBase::vftable;
+    ppuStack_6628 = vftable;
     if (pvStack_6624 != (void *)0x0) {
       _eh_vector_destructor_iterator_
                 (pvStack_6624,4,*(int *)((int)pvStack_6624 + -4),thunk_FUN_004020f0);
@@ -16186,9 +16207,9 @@ void FUN_00577c10(void)
 
 
 
-// 00577ce0  FUN_00577ce0
+// 00577ce0  std::bad_alloc::ctor_dtor
 
-void FUN_00577ce0(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -16210,7 +16231,7 @@ void FUN_00577ce0(void)
     ListEntry = (PSINGLE_LIST_ENTRY)FUN_004665d0(8,DAT_01279910);
     if (ListEntry == (PSINGLE_LIST_ENTRY)0x0) {
       std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f32d0,1);
-      local_18[0] = std::bad_alloc::vftable;
+      local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
       _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
     }
@@ -16246,8 +16267,9 @@ int * FUN_00577dc0(int *param_1)
                     /* WARNING: Subroutine does not return */
       FUN_00466680(*unaff_retaddr,DAT_011e86d8);
     }
-    iVar4 = thunk_FUN_00402a00(-(uint)((int)((ulonglong)unaff_EBX * 8 >> 0x20) != 0) |
-                               (uint)((ulonglong)unaff_EBX * 8),&DAT_011e86e0);
+    iVar4 = std::bad_alloc::ctor_dtor
+                      (-(uint)((int)((ulonglong)unaff_EBX * 8 >> 0x20) != 0) |
+                       (uint)((ulonglong)unaff_EBX * 8),&DAT_011e86e0);
     if (*unaff_retaddr != 0) {
       uVar2 = unaff_retaddr[1];
       if ((int)unaff_EBX < unaff_retaddr[1]) {
@@ -16299,9 +16321,9 @@ int * FUN_00577e90(int *param_1,int *param_2)
 
 
 
-// 00577ef0  FUN_00577ef0
+// 00577ef0  std::bad_alloc::ctor_dtor
 
-void FUN_00577ef0(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -16321,7 +16343,7 @@ void FUN_00577ef0(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f32d0,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -16330,7 +16352,7 @@ void FUN_00577ef0(void)
   FUN_00467320(L"Elemental::VertexDeclaration");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01277960,7,0x5e,0,&DAT_00f297dc);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01277960,7,0x5e,0,&DAT_00f297dc);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = &LAB_00577c60;
   DAT_01279bd8 = puVar1;
@@ -16347,14 +16369,14 @@ void FUN_00577ef0(void)
 
 
 
-// 00577ff0  FUN_00577ff0
+// 00577ff0  Elemental::VertexDeclaration::vf00
 
-void FUN_00577ff0(byte param_1)
+void Elemental::VertexDeclaration::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_00577ce0();
+  std::bad_alloc::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -16364,9 +16386,9 @@ void FUN_00577ff0(byte param_1)
 
 
 
-// 00578090  FUN_00578090
+// 00578090  Elemental::VertexDeclaration::vf01
 
-void FUN_00578090(int *param_1,undefined4 param_2,int param_3)
+void Elemental::VertexDeclaration::vf01(int *param_1,undefined4 param_2,int param_3)
 
 {
   uint uVar1;
@@ -16408,9 +16430,9 @@ void FUN_00578090(int *param_1,undefined4 param_2,int param_3)
 
 
 
-// 00578170  FUN_00578170
+// 00578170  Elemental::VertexDeclaration::vf02
 
-void FUN_00578170(int *param_1,int param_2)
+void Elemental::VertexDeclaration::vf02(int *param_1,int param_2)
 
 {
   uint uVar1;
@@ -16447,11 +16469,11 @@ void FUN_00578170(int *param_1,int param_2)
 
 
 
-// 00578270  FUN_00578270
+// 00578270  Connect::ParamErrorBase::ctor_dtor
 
 /* WARNING: Function: __alloca_probe replaced with injection: alloca_probe */
 
-void FUN_00578270(int *param_1)
+void Connect::ParamErrorBase::ctor_dtor(int *param_1)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -16484,7 +16506,7 @@ void FUN_00578270(int *param_1)
   FUN_0049bc20(DAT_0127795c,uVar3);
   iStack_4 = 0;
   if (iStack_662c == *(int *)(iStack_6630 + 4)) {
-    FUN_00485b10();
+    ctor_dtor();
     iStack_4 = CONCAT31(iStack_4._1_3_,1);
     iVar4 = FUN_0046dfc0(piVar1,&ppuStack_6628,4,DAT_01279bd8);
     iStack_6638 = iVar4;
@@ -16517,7 +16539,7 @@ void FUN_00578270(int *param_1)
     iStack_4._0_1_ = 1;
     thunk_FUN_00402cf0();
     iStack_4 = (uint)iStack_4._1_3_ << 8;
-    ppuStack_6628 = Connect::ParamErrorBase::vftable;
+    ppuStack_6628 = vftable;
     if (pvStack_6624 != (void *)0x0) {
       _eh_vector_destructor_iterator_
                 (pvStack_6624,4,*(int *)((int)pvStack_6624 + -4),thunk_FUN_004020f0);
@@ -16566,9 +16588,9 @@ bool FUN_005784b0(int param_1)
 
 
 
-// 005784c0  FUN_005784c0
+// 005784c0  Elemental::Shader::vf0E
 
-void FUN_005784c0(void)
+void Elemental::Shader::vf0E(void)
 
 {
   return;
@@ -16583,7 +16605,7 @@ void FUN_005786c0(byte param_1)
 {
   undefined4 in_ECX;
   
-  FUN_00581490();
+  std::bad_alloc::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -16768,9 +16790,9 @@ void FUN_00578e90(void)
 
 
 
-// 00578eb0  FUN_00578eb0
+// 00578eb0  Elemental::Shader::vf02
 
-void FUN_00578eb0(int *param_1,int param_2)
+void Elemental::Shader::vf02(int *param_1,int param_2)
 
 {
   int in_ECX;
@@ -17103,8 +17125,9 @@ int FUN_005799a0(undefined8 *param_1)
                     /* WARNING: Subroutine does not return */
       FUN_00466680(in_ECX[2],DAT_011e86d8);
     }
-    pvVar3 = (void *)thunk_FUN_00402a00(-(uint)((int)((ulonglong)uVar1 * 0x10 >> 0x20) != 0) |
-                                        (uint)((ulonglong)uVar1 * 0x10),&DAT_011e86e0);
+    pvVar3 = (void *)std::bad_alloc::ctor_dtor
+                               (-(uint)((int)((ulonglong)uVar1 * 0x10 >> 0x20) != 0) |
+                                (uint)((ulonglong)uVar1 * 0x10),&DAT_011e86e0);
     if (pvVar3 == (void *)0x0) {
       pvVar3 = (void *)0x0;
     }
@@ -17142,9 +17165,9 @@ int FUN_005799a0(undefined8 *param_1)
 
 
 
-// 00579c20  FUN_00579c20
+// 00579c20  std::bad_alloc::ctor_dtor
 
-undefined4 * FUN_00579c20(undefined4 param_1)
+undefined4 * std::bad_alloc::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *puVar1;
@@ -17154,7 +17177,7 @@ undefined4 * FUN_00579c20(undefined4 param_1)
   puVar1 = (undefined4 *)FUN_004665d0(0x30,DAT_01279910);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010f3300,1);
-    local_c[0] = std::bad_alloc::vftable;
+    local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
   }
@@ -17237,8 +17260,9 @@ void FUN_00579cb0(int *param_1)
                     /* WARNING: Subroutine does not return */
                   FUN_00466680(piVar8[2],DAT_011e86d8);
                 }
-                iVar4 = thunk_FUN_00402a00(-(uint)((int)((ulonglong)uStack_10 * 0xc >> 0x20) != 0) |
-                                           (uint)((ulonglong)uStack_10 * 0xc),&DAT_011e86e0);
+                iVar4 = std::bad_alloc::ctor_dtor
+                                  (-(uint)((int)((ulonglong)uStack_10 * 0xc >> 0x20) != 0) |
+                                   (uint)((ulonglong)uStack_10 * 0xc),&DAT_011e86e0);
                 if (piVar8[2] != 0) {
                   iVar7 = piVar8[3];
                   if (iVar6 < piVar8[3]) {
@@ -17276,8 +17300,9 @@ void FUN_00579cb0(int *param_1)
                     /* WARNING: Subroutine does not return */
                   FUN_00466680(*(undefined4 *)(in_ECX + 0x3c),DAT_011e86d8);
                 }
-                iVar7 = thunk_FUN_00402a00(-(uint)((int)((ulonglong)uStack_10 * 0xc >> 0x20) != 0) |
-                                           (uint)((ulonglong)uStack_10 * 0xc),&DAT_011e86e0);
+                iVar7 = std::bad_alloc::ctor_dtor
+                                  (-(uint)((int)((ulonglong)uStack_10 * 0xc >> 0x20) != 0) |
+                                   (uint)((ulonglong)uStack_10 * 0xc),&DAT_011e86e0);
                 if (*(int *)(in_ECX + 0x3c) != 0) {
                   iVar4 = *(int *)(in_ECX + 0x40);
                   if (iVar6 < *(int *)(in_ECX + 0x40)) {
@@ -17370,8 +17395,9 @@ void FUN_00579fa0(int param_1)
                     /* WARNING: Subroutine does not return */
             FUN_00466680(*(undefined4 *)(in_ECX + 0x54),DAT_011e86d8);
           }
-          iVar4 = thunk_FUN_00402a00(-(uint)((int)((ulonglong)uVar1 * 0x10 >> 0x20) != 0) |
-                                     (uint)((ulonglong)uVar1 * 0x10),&DAT_011e86e0);
+          iVar4 = std::bad_alloc::ctor_dtor
+                            (-(uint)((int)((ulonglong)uVar1 * 0x10 >> 0x20) != 0) |
+                             (uint)((ulonglong)uVar1 * 0x10),&DAT_011e86e0);
           if (*(int *)(in_ECX + 0x54) != 0) {
             iVar7 = *(int *)(in_ECX + 0x58);
             if (iVar5 < *(int *)(in_ECX + 0x58)) {
@@ -17427,9 +17453,9 @@ void FUN_0057a100(void)
 
 
 
-// 0057a2c0  FUN_0057a2c0
+// 0057a2c0  std::bad_alloc::ctor_dtor
 
-void FUN_0057a2c0(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   void *pvVar1;
@@ -17452,7 +17478,7 @@ void FUN_0057a2c0(void)
     ListEntry = (PSINGLE_LIST_ENTRY)FUN_004665d0(8,DAT_01279910);
     if (ListEntry == (PSINGLE_LIST_ENTRY)0x0) {
       std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f3300,1);
-      local_18[0] = std::bad_alloc::vftable;
+      local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
       _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
     }
@@ -17526,8 +17552,9 @@ void FUN_0057a410(undefined4 *param_1)
           FUN_00466680(*piVar1,DAT_011e86d8);
         }
         in_ECX[3] = uVar2;
-        iVar5 = thunk_FUN_00402a00(-(uint)((int)((ulonglong)uVar2 * 0xc >> 0x20) != 0) |
-                                   (uint)((ulonglong)uVar2 * 0xc),&DAT_011e86e0);
+        iVar5 = std::bad_alloc::ctor_dtor
+                          (-(uint)((int)((ulonglong)uVar2 * 0xc >> 0x20) != 0) |
+                           (uint)((ulonglong)uVar2 * 0xc),&DAT_011e86e0);
         *piVar1 = iVar5;
       }
       iVar5 = 0;
@@ -17581,8 +17608,9 @@ undefined4 * FUN_0057a4d0(undefined4 *param_1)
           FUN_00466680(*piVar1,DAT_011e86d8);
         }
         in_ECX[3] = uVar2;
-        pvVar5 = (void *)thunk_FUN_00402a00(-(uint)((int)((ulonglong)uVar2 * 0x10 >> 0x20) != 0) |
-                                            (uint)((ulonglong)uVar2 * 0x10),&DAT_011e86e0);
+        pvVar5 = (void *)std::bad_alloc::ctor_dtor
+                                   (-(uint)((int)((ulonglong)uVar2 * 0x10 >> 0x20) != 0) |
+                                    (uint)((ulonglong)uVar2 * 0x10),&DAT_011e86e0);
         if (pvVar5 == (void *)0x0) {
           pvVar5 = (void *)0x0;
         }
@@ -17609,14 +17637,14 @@ undefined4 * FUN_0057a4d0(undefined4 *param_1)
 
 
 
-// 0057a5c0  FUN_0057a5c0
+// 0057a5c0  Elemental::Shader::vf00
 
-void FUN_0057a5c0(byte param_1)
+void Elemental::Shader::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_0057a2c0();
+  std::bad_alloc::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -17626,9 +17654,9 @@ void FUN_0057a5c0(byte param_1)
 
 
 
-// 0057a880  FUN_0057a880
+// 0057a880  std::bad_alloc::ctor_dtor
 
-void FUN_0057a880(undefined4 param_1)
+void std::bad_alloc::ctor_dtor(undefined4 param_1)
 
 {
   void *pvVar1;
@@ -17677,8 +17705,8 @@ void FUN_0057a880(undefined4 param_1)
                     /* WARNING: Subroutine does not return */
       FUN_00466680(in_ECX[9],DAT_011e86d8);
     }
-    iVar4 = thunk_FUN_00402a00(-(uint)((int)((ulonglong)DAT_0110125c * 4 >> 0x20) != 0) |
-                               (uint)((ulonglong)DAT_0110125c * 4),&DAT_011e86e0,uVar3);
+    iVar4 = ctor_dtor(-(uint)((int)((ulonglong)DAT_0110125c * 4 >> 0x20) != 0) |
+                      (uint)((ulonglong)DAT_0110125c * 4),&DAT_011e86e0,uVar3);
     if (in_ECX[9] != 0) {
       uVar3 = in_ECX[10];
       if ((int)uVar2 < (int)in_ECX[10]) {
@@ -17718,7 +17746,7 @@ void FUN_0057a880(undefined4 param_1)
       puVar5 = (uint *)FUN_004665d0(-(uint)(0xfffffffb < uVar3) | uVar3 + 4,DAT_011e86e0);
       if (puVar5 == (uint *)0x0) {
         std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f3300,1);
-        local_18[0] = std::bad_alloc::vftable;
+        local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
         _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
       }
@@ -17758,9 +17786,9 @@ void FUN_0057a880(undefined4 param_1)
 
 
 
-// 0057ac90  FUN_0057ac90
+// 0057ac90  std::bad_alloc::ctor_dtor
 
-void FUN_0057ac90(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -17780,7 +17808,7 @@ void FUN_0057ac90(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f3300,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -17789,7 +17817,7 @@ void FUN_0057ac90(void)
   FUN_00467320(L"Elemental::Shader");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01268cf0,7,0x60,0,&DAT_00f29858);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01268cf0,7,0x60,0,&DAT_00f29858);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = &LAB_0057ab00;
   DAT_01279bdc = puVar1;
@@ -17837,7 +17865,8 @@ void FUN_0057ad90(undefined4 *param_1)
     else {
       uVar6 = -(uint)((int)((ulonglong)uVar1 * 0x20 >> 0x20) != 0) | (uint)((ulonglong)uVar1 * 0x20)
       ;
-      puVar4 = (uint *)thunk_FUN_00402a00(-(uint)(0xfffffffb < uVar6) | uVar6 + 4,&DAT_011e86e0);
+      puVar4 = (uint *)std::bad_alloc::ctor_dtor
+                                 (-(uint)(0xfffffffb < uVar6) | uVar6 + 4,&DAT_011e86e0);
       if (puVar4 == (uint *)0x0) {
         local_8 = (uint *)0x0;
       }
@@ -17888,9 +17917,9 @@ void FUN_0057ad90(undefined4 *param_1)
 
 
 
-// 0057af10  FUN_0057af10
+// 0057af10  std::bad_alloc::ctor_dtor
 
-void FUN_0057af10(int param_1)
+void std::bad_alloc::ctor_dtor(int param_1)
 
 {
   uint uVar1;
@@ -17982,7 +18011,7 @@ void FUN_0057af10(int param_1)
                                             DAT_011e86e0);
               if (pvVar8 == (void *)0x0) {
                 std::exception::exception((exception *)&local_3c,&PTR_s_bad_allocation_010f3300,1);
-                local_3c = std::bad_alloc::vftable;
+                local_3c = vftable;
                     /* WARNING: Subroutine does not return */
                 _CxxThrowException(&local_3c,(ThrowInfo *)&DAT_01050758);
               }
@@ -18038,7 +18067,7 @@ void FUN_0057af10(int param_1)
             puVar6 = (uint *)FUN_004665d0(-(uint)(0xfffffffb < uVar9) | uVar9 + 4,DAT_011e86e0);
             if (puVar6 == (uint *)0x0) {
               std::exception::exception((exception *)&local_3c,&PTR_s_bad_allocation_010f3300,1);
-              local_3c = std::bad_alloc::vftable;
+              local_3c = vftable;
                     /* WARNING: Subroutine does not return */
               _CxxThrowException(&local_3c,(ThrowInfo *)&DAT_01050758);
             }
@@ -18112,9 +18141,9 @@ void FUN_0057af10(int param_1)
 
 
 
-// 0057b370  FUN_0057b370
+// 0057b370  Elemental::Shader::vf01
 
-void FUN_0057b370(int *param_1,undefined4 param_2,int param_3)
+void Elemental::Shader::vf01(int *param_1,undefined4 param_2,int param_3)
 
 {
   uint uVar1;
@@ -18140,23 +18169,23 @@ void FUN_0057b370(int *param_1,undefined4 param_2,int param_3)
   FUN_0046d8a0(param_1,uVar2,iVar3);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x10,8,uVar1);
-    FUN_00489c90(in_ECX + 0x10,1,1);
+    IO::Resource::ctor_dtor(in_ECX + 0x10,1,1);
     local_c = (void *)0x0;
     iVar3 = (**(code **)(*DAT_0127967c + 0x138))
                       (iStack_3c + 4,(iStack_40 - (iStack_3c + 4)) + iStack_34,2,in_ECX + 0x18);
     if (iVar3 < 0) {
       FUN_0048f100(param_3,L"Failed to create effect %S",uStack_1c);
     }
-    else if ((iVar3 == 0) && (iVar3 = FUN_00579c20(param_3), iVar3 != 0)) {
-      FUN_0057af10(iVar3,param_3);
+    else if ((iVar3 == 0) && (iVar3 = std::bad_alloc::ctor_dtor(param_3), iVar3 != 0)) {
+      std::bad_alloc::ctor_dtor(iVar3,param_3);
       FUN_00579fa0(iVar3,param_3);
       FUN_00579cb0(iVar3,param_3);
-      FUN_00581490();
+      std::bad_alloc::ctor_dtor();
                     /* WARNING: Subroutine does not return */
       FUN_00466680(iVar3,DAT_011e86d8);
     }
     uStack_4 = 0xffffffff;
-    FUN_00489820();
+    IO::Stream::ctor_dtor();
   }
   ExceptionList = local_c;
   return;
@@ -18571,9 +18600,9 @@ void FUN_0057bf60(void)
 
 
 
-// 0057bf90  FUN_0057bf90
+// 0057bf90  std::bad_alloc::ctor_dtor
 
-void FUN_0057bf90(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -18582,7 +18611,7 @@ void FUN_0057bf90(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x18,DAT_011e86e4);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010f3324,1);
-    local_c[0] = std::bad_alloc::vftable;
+    local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
   }
@@ -18664,7 +18693,7 @@ void FUN_0057c110(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_0057bf90();
+  iVar1 = std::bad_alloc::ctor_dtor();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x15) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -18676,11 +18705,11 @@ void FUN_0057c110(void)
 
 
 
-// 0057c140  FUN_0057c140
+// 0057c140  std::bad_alloc::ctor_dtor
 
 undefined4 *
-FUN_0057c140(undefined4 param_1,undefined4 param_2,undefined4 param_3,int *param_4,
-            undefined1 param_5)
+std::bad_alloc::ctor_dtor
+          (undefined4 param_1,undefined4 param_2,undefined4 param_3,int *param_4,undefined1 param_5)
 
 {
   int iVar1;
@@ -18690,7 +18719,7 @@ FUN_0057c140(undefined4 param_1,undefined4 param_2,undefined4 param_3,int *param
   puVar2 = (undefined4 *)FUN_004665d0(0x18,DAT_011e86e4);
   if (puVar2 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010f3324,1);
-    local_c[0] = std::bad_alloc::vftable;
+    local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
   }
@@ -18710,9 +18739,9 @@ FUN_0057c140(undefined4 param_1,undefined4 param_2,undefined4 param_3,int *param
 
 
 
-// 0057c200  FUN_0057c200
+// 0057c200  Elemental::ConstantTable::vf02
 
-void FUN_0057c200(int *param_1,int param_2)
+void Elemental::ConstantTable::vf02(int *param_1,int param_2)
 
 {
   char cVar1;
@@ -18918,7 +18947,7 @@ void FUN_0057c540(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_0057bf90();
+  iVar1 = std::bad_alloc::ctor_dtor();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x15) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -18930,9 +18959,10 @@ void FUN_0057c540(void)
 
 
 
-// 0057c570  FUN_0057c570
+// 0057c570  std::length_error::ctor_dtor
 
-void FUN_0057c570(undefined4 *param_1,char param_2,undefined4 *param_3,undefined4 param_4)
+void std::length_error::ctor_dtor
+               (undefined4 *param_1,char param_2,undefined4 *param_3,undefined4 param_4)
 
 {
   char cVar1;
@@ -18957,13 +18987,14 @@ void FUN_0057c570(undefined4 *param_1,char param_2,undefined4 *param_3,undefined
     std::basic_string<char,std::char_traits<char>,std::allocator<char>_>::
     basic_string<char,std::char_traits<char>,std::allocator<char>_>(local_50,"map/set<T> too long");
     local_4 = 0;
-    FUN_00408aa0(local_50);
-    local_34[0] = std::length_error::vftable;
+    logic_error::ctor_dtor(local_50);
+    local_34[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_34,(ThrowInfo *)&DAT_010509d0);
   }
-  piVar5 = (int *)FUN_0057c140(*(undefined4 *)(in_ECX + 4),param_3,*(undefined4 *)(in_ECX + 4),
-                               param_4,0);
+  piVar5 = (int *)bad_alloc::ctor_dtor
+                            (*(undefined4 *)(in_ECX + 4),param_3,*(undefined4 *)(in_ECX + 4),param_4
+                             ,0);
   *(int *)(in_ECX + 8) = *(int *)(in_ECX + 8) + 1;
   if (param_3 == *(undefined4 **)(in_ECX + 4)) {
     (*(undefined4 **)(in_ECX + 4))[1] = piVar5;
@@ -19054,7 +19085,7 @@ void FUN_0057c570(undefined4 *param_1,char param_2,undefined4 *param_3,undefined
 
 
 
-// 0057c760  FUN_0057c760
+// 0057c760  std::out_of_range::ctor_dtor
 
 /* WARNING: Removing unreachable block (ram,0x0057c86b) */
 /* WARNING: Removing unreachable block (ram,0x0057c87c) */
@@ -19068,7 +19099,7 @@ void FUN_0057c570(undefined4 *param_1,char param_2,undefined4 *param_3,undefined
 /* WARNING: Removing unreachable block (ram,0x0057c89e) */
 /* WARNING: Removing unreachable block (ram,0x0057c8b1) */
 
-void FUN_0057c760(undefined4 param_1,int *param_2)
+void std::out_of_range::ctor_dtor(undefined4 param_1,int *param_2)
 
 {
   undefined4 *puVar1;
@@ -19095,8 +19126,8 @@ void FUN_0057c760(undefined4 param_1,int *param_2)
     basic_string<char,std::char_traits<char>,std::allocator<char>_>
               (local_50,"invalid map/set<T> iterator");
     local_4 = 0;
-    FUN_00408aa0(local_50);
-    local_34[0] = std::out_of_range::vftable;
+    logic_error::ctor_dtor(local_50);
+    local_34[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_34,(ThrowInfo *)&DAT_010510f0);
   }
@@ -19289,7 +19320,7 @@ LAB_0057cb0b:
   }
   if (bVar8) {
     if (puVar5 == (undefined4 *)**(int **)(in_ECX + 4)) {
-      puVar5 = (undefined4 *)FUN_0057c570(&param_2,1,puVar5,param_2);
+      puVar5 = (undefined4 *)std::length_error::ctor_dtor(&param_2,1,puVar5,param_2);
       *param_1 = *puVar5;
       *(undefined1 *)(param_1 + 1) = 1;
       return;
@@ -19303,7 +19334,7 @@ LAB_0057cb0b:
     *(undefined1 *)(param_1 + 1) = 0;
     return;
   }
-  puVar5 = (undefined4 *)FUN_0057c570(&param_2,bVar8,puVar5,puVar7);
+  puVar5 = (undefined4 *)std::length_error::ctor_dtor(&param_2,bVar8,puVar5,puVar7);
   *param_1 = *puVar5;
   *(undefined1 *)(param_1 + 1) = 1;
   return;
@@ -19341,14 +19372,14 @@ undefined4 * FUN_0057cbf0(undefined4 *param_1,int *param_2,undefined4 param_3)
   undefined1 local_8 [8];
   
   if (*(int *)(in_ECX + 8) == 0) {
-    FUN_0057c570(param_1,1,*(undefined4 *)(in_ECX + 4),param_3);
+    std::length_error::ctor_dtor(param_1,1,*(undefined4 *)(in_ECX + 4),param_3);
     return param_1;
   }
   piVar1 = *(int **)(in_ECX + 4);
   if (param_2 == (int *)*piVar1) {
     cVar3 = FUN_00438410(param_3,param_2 + 3);
     if (cVar3 != '\0') {
-      FUN_0057c570(param_1,1,param_2,param_3);
+      std::length_error::ctor_dtor(param_1,1,param_2,param_3);
       return param_1;
     }
   }
@@ -19356,7 +19387,7 @@ undefined4 * FUN_0057cbf0(undefined4 *param_1,int *param_2,undefined4 param_3)
     iVar2 = piVar1[2];
     cVar3 = FUN_00438410(iVar2 + 0xc,param_3);
     if (cVar3 != '\0') {
-      FUN_0057c570(param_1,0,iVar2,param_3);
+      std::length_error::ctor_dtor(param_1,0,iVar2,param_3);
       return param_1;
     }
   }
@@ -19367,10 +19398,10 @@ undefined4 * FUN_0057cbf0(undefined4 *param_1,int *param_2,undefined4 param_3)
       cVar3 = FUN_00438410(param_2 + 3,param_3);
       if (cVar3 != '\0') {
         if (*(char *)(param_2[2] + 0x15) == '\0') {
-          FUN_0057c570(param_1,1,param_2,param_3);
+          std::length_error::ctor_dtor(param_1,1,param_2,param_3);
           return param_1;
         }
-        FUN_0057c570(param_1,0,param_2,param_3);
+        std::length_error::ctor_dtor(param_1,0,param_2,param_3);
         return param_1;
       }
     }
@@ -19382,10 +19413,10 @@ undefined4 * FUN_0057cbf0(undefined4 *param_1,int *param_2,undefined4 param_3)
         if (cVar3 == '\0') goto LAB_0057cd6b;
       }
       if (*(char *)(param_2[2] + 0x15) == '\0') {
-        FUN_0057c570(param_1,1,param_2,param_3);
+        std::length_error::ctor_dtor(param_1,1,param_2,param_3);
         return param_1;
       }
-      FUN_0057c570(param_1,0,param_2,param_3);
+      std::length_error::ctor_dtor(param_1,0,param_2,param_3);
       return param_1;
     }
   }
@@ -19446,7 +19477,7 @@ void FUN_0057cd90(undefined4 *param_1,int *param_2,int *param_3)
         }
       }
     }
-    FUN_0057c760(&param_2,piVar3);
+    std::out_of_range::ctor_dtor(&param_2,piVar3);
     piVar3 = piVar6;
   }
   *param_1 = piVar3;
@@ -19525,11 +19556,11 @@ LAB_0057cf16:
 
 
 
-// 0057cf70  FUN_0057cf70
+// 0057cf70  Connect::ParamErrorBase::ctor_dtor
 
 /* WARNING: Function: __alloca_probe replaced with injection: alloca_probe */
 
-void FUN_0057cf70(int *param_1)
+void Connect::ParamErrorBase::ctor_dtor(int *param_1)
 
 {
   LPCRITICAL_SECTION lpCriticalSection;
@@ -19562,7 +19593,7 @@ void FUN_0057cf70(int *param_1)
   FUN_0049bc20(DAT_0127795c,uVar3);
   iStack_4 = 0;
   if (iStack_662c == *(int *)(iStack_6630 + 4)) {
-    FUN_00485b10();
+    ctor_dtor();
     iStack_4 = CONCAT31(iStack_4._1_3_,1);
     iVar4 = FUN_0046dfc0(piVar1,&ppuStack_6628,4,DAT_01279be0);
     iStack_6638 = iVar4;
@@ -19595,7 +19626,7 @@ void FUN_0057cf70(int *param_1)
     iStack_4._0_1_ = 1;
     thunk_FUN_00402cf0();
     iStack_4 = (uint)iStack_4._1_3_ << 8;
-    ppuStack_6628 = Connect::ParamErrorBase::vftable;
+    ppuStack_6628 = vftable;
     if (pvStack_6624 != (void *)0x0) {
       _eh_vector_destructor_iterator_
                 (pvStack_6624,4,*(int *)((int)pvStack_6624 + -4),thunk_FUN_004020f0);
@@ -19620,9 +19651,9 @@ void FUN_0057cf70(int *param_1)
 
 
 
-// 0057d1e0  FUN_0057d1e0
+// 0057d1e0  Elemental::ConstantTable::vf01
 
-void FUN_0057d1e0(int *param_1,uint *param_2,int param_3)
+void Elemental::ConstantTable::vf01(int *param_1,uint *param_2,int param_3)
 
 {
   void *pvVar1;
@@ -19701,8 +19732,8 @@ void FUN_0057d1e0(int *param_1,uint *param_2,int param_3)
           else {
             uVar9 = -(uint)((int)((ulonglong)uVar3 * 4 >> 0x20) != 0) | (uint)((ulonglong)uVar3 * 4)
             ;
-            puVar7 = (uint *)thunk_FUN_00402a00(-(uint)(0xfffffffb < uVar9) | uVar9 + 4,
-                                                &DAT_011e86e0);
+            puVar7 = (uint *)std::bad_alloc::ctor_dtor
+                                       (-(uint)(0xfffffffb < uVar9) | uVar9 + 4,&DAT_011e86e0);
             if (puVar7 == (uint *)0x0) {
               _uStack00000000 = (uint *)0x0;
             }
@@ -19803,7 +19834,7 @@ void FUN_0057d600(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_0057bf90();
+  iVar1 = std::bad_alloc::ctor_dtor();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x15) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -19823,7 +19854,7 @@ void FUN_0057d630(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_0057bf90();
+  iVar1 = std::bad_alloc::ctor_dtor();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x15) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -19837,9 +19868,9 @@ void FUN_0057d630(void)
 
 
 
-// 0057d6a0  FUN_0057d6a0
+// 0057d6a0  std::bad_alloc::ctor_dtor
 
-void FUN_0057d6a0(undefined4 param_1)
+void std::bad_alloc::ctor_dtor(undefined4 param_1)
 
 {
   uint uVar1;
@@ -19868,11 +19899,11 @@ void FUN_0057d6a0(undefined4 param_1)
   iVar2 = FUN_004665d0(0x14,DAT_01279910);
   if (iVar2 == 0) {
     std::exception::exception((exception *)local_24,&PTR_s_bad_allocation_010f3324,1);
-    local_24[0] = std::bad_alloc::vftable;
+    local_24[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_24,(ThrowInfo *)&DAT_01050758);
   }
-  iVar3 = FUN_0057bf90(uVar1);
+  iVar3 = ctor_dtor(uVar1);
   *(int *)(iVar2 + 4) = iVar3;
   *(undefined1 *)(iVar3 + 0x15) = 1;
   *(int *)(*(int *)(iVar2 + 4) + 4) = *(int *)(iVar2 + 4);
@@ -19885,11 +19916,11 @@ void FUN_0057d6a0(undefined4 param_1)
   iVar2 = FUN_004665d0(0x14,DAT_01279910);
   if (iVar2 == 0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f3324,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
-  iVar3 = FUN_0057bf90(uVar1);
+  iVar3 = ctor_dtor(uVar1);
   *(int *)(iVar2 + 4) = iVar3;
   *(undefined1 *)(iVar3 + 0x15) = 1;
   *(int *)(*(int *)(iVar2 + 4) + 4) = *(int *)(iVar2 + 4);

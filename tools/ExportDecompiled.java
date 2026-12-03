@@ -46,11 +46,11 @@ public class ExportDecompiled extends GhidraScript {
                     out.println("// Ghidra decompile of " + currentProgram.getName() + " - chunk " + fileIdx);
                 }
                 String fileName = String.format("%s_%04d.c", base, fileIdx);
-                index.printf("%s\t%s\t%d\t%s%n", f.getEntryPoint(), f.getName(),
+                index.printf("%s\t%s\t%d\t%s%n", f.getEntryPoint(), f.getName(true),
                         f.getBody().getNumAddresses(), fileName);
 
                 out.println();
-                out.println("// " + f.getEntryPoint() + "  " + f.getName());
+                out.println("// " + f.getEntryPoint() + "  " + f.getName(true));
                 if (f.isThunk() || f.isExternal()) {
                     out.println("// (thunk/external - skipped)");
                 } else {

@@ -8,6 +8,24 @@ GFWL (Games for Windows Live) is dead, so the 2007 PC game can't be played.
 2. Later: Linux port, Vulkan renderer, new (original) maps.
 3. Get local AI agents on the PC + other people (who own the game) helping.
 
+## PRIORITY (user, 2026-12-03)
+**Main focus = finishing the decompile.** Don't spend energy on making it playable yet
+(GFWL fix / Steam / Wine are PARKED until the decompile is done).
+Decomp order:
+1. Free naming pass (tools/NameFree.java: RTTI virtuals, ctor/dtor, Class::Method strings, source-file comments, import wrappers).
+2. Mark Havok 4.5.0 (`hk*` classes: 295 RTTI, 513 strings) as library -> skipped by agents. Leave Havok alone (no SDK; free Intel SDK was 5.5+/6.x and mirrors are unauthorised).
+3. Group identical functions, name once.
+4. Local agents on PC (24 GB VRAM) bulk-name the remaining FUN_ functions; Claude reviews.
+5. Claude rebuilds structs / C++ classes (the slowest step).
+6. Finish line: functional (compiles + runs) and/or byte-for-byte matching (needs VS2005 cl.exe) - user to decide.
+
+Parked ideas (for later, when playing it matters):
+- Replace GFWL with Steam inside our own xlive.dll: sign-in -> Steam user, sessions -> ISteamMatchmaking lobbies,
+  traffic -> Steam networking relays (no own server/port forwarding), invites -> overlay. App ID 480 (Spacewar) for personal testing;
+  real App ID impossible (Microsoft's game). Reuse BO1 Steamworks headers ~/bo1z-ios/src/steam. SDK never in public repos.
+- Mac port: reuse BO1 layers (D3D9-on-Metal, Win32, AppKit, CoreAudio, Ptr32 arena for 32-bit pointers incl. Havok .hkx data, SIMD->NEON).
+- Wine/CrossOver/Proton + DXVK quick route.
+
 ## Layout
 | Path | What | In git? |
 |---|---|---|
@@ -81,3 +99,8 @@ Recommended: separate STANDARD Windows account `decomp` for agents + SSH (contai
 - 2026-12-03: Ghidra run done (no limits, 12 GB heap, VM off) -> src/ pushed (91439db).
   Looked at Function_2_C_Decompiler; plan for PC agents + helpers; user has 24 GB VRAM; recommended separate `decomp` account.
   RESUME: waiting for user to do PC setup steps 1-4 and send IP + answers to open questions.
+- 2026-12-03: FREE NAMING PASS (tools/NameFree.java, tools/run_namefree.sh): 3,038 vftables -> 8,293 virtuals (Class::vfNN),
+  3,786 ctor/dtor, 9 Class::Method strings, 490 import wrappers (w_<import>), 33 source-file comments = 12,578 renamed, 0 tokens.
+  Unnamed FUN_ now 17,928 (was 30,506). 9,958 more are compiler exception handlers (Catch@/Unwind@, not real work).
+  1,925 named functions are Havok (hk* classes) -> to be marked library/skip. Export index now uses Class::name.
+  NEXT free steps: mark Havok, group identical functions; then PC agents. Waiting on user: finish line (functional vs matching), PC setup.

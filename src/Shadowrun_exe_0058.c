@@ -2714,9 +2714,9 @@ void FUN_00b7e095(undefined4 param_1)
 
 
 
-// 00b7e0b0  FUN_00b7e0b0
+// 00b7e0b0  w_memset
 
-void FUN_00b7e0b0(void)
+void w_memset(void)
 
 {
   void *in_EAX;
@@ -2739,7 +2739,7 @@ void FUN_00b7e0dd(undefined4 param_1,undefined4 param_2)
   undefined4 *unaff_EBX;
   
   FUN_00b7e095(param_1);
-  FUN_00b7e0b0();
+  w_memset();
   *unaff_EBX = param_2;
   return;
 }
@@ -2798,7 +2798,7 @@ void FUN_00b7e197(int param_1,int param_2,int param_3,int param_4,int param_5)
   if (param_4 != 0) {
     *(int *)(param_1 + 0x40) = param_5;
     if (param_5 != 0) {
-      FUN_00b970ef(param_5);
+      w_InterlockedIncrement(param_5);
     }
   }
   *(undefined4 *)(param_1 + 0x24) = 0;
@@ -4377,10 +4377,10 @@ int FUN_00b7f9b0(undefined4 *param_1,int param_2)
       (pwVar4 = wcschr((wchar_t *)puVar3[4],L';'), pwVar4 != (wchar_t *)0x0)))) {
     return -0x7ff8ffa9;
   }
-  iVar5 = FUN_00b869f0(puVar3[1]);
+  iVar5 = w_wcsstr(puVar3[1]);
   if ((iVar5 == 0) ||
      (((psVar1 = (short *)puVar3[2], psVar1 != (short *)0x0 && (*psVar1 != 0)) &&
-      (iVar5 = FUN_00b869f0(psVar1), iVar5 == 0)))) {
+      (iVar5 = w_wcsstr(psVar1), iVar5 == 0)))) {
     return -0x7fcfffe1;
   }
   EnterCriticalSection((LPCRITICAL_SECTION)&DAT_01988504);
@@ -4453,9 +4453,9 @@ void FUN_00b7fb11(undefined4 param_1)
 
 
 
-// 00b7fb2c  FUN_00b7fb2c
+// 00b7fb2c  w_memset
 
-void FUN_00b7fb2c(void)
+void w_memset(void)
 
 {
   void *in_EAX;
@@ -4478,7 +4478,7 @@ void FUN_00b7fb72(undefined4 param_1,undefined4 param_2,undefined4 param_3)
   undefined4 *unaff_EBX;
   
   FUN_00b7fb11(5);
-  FUN_00b7fb2c();
+  w_memset();
   *unaff_EBX = param_1;
   unaff_EBX[1] = param_2;
   unaff_EBX[2] = param_3;
@@ -4495,7 +4495,7 @@ void FUN_00b7fba2(undefined4 param_1,undefined4 param_2)
   undefined4 *unaff_EBX;
   
   FUN_00b7fb11(3);
-  FUN_00b7fb2c();
+  w_memset();
   *unaff_EBX = param_1;
   unaff_EBX[1] = param_2;
   return;
@@ -4509,7 +4509,7 @@ void FUN_00b7fbcb(void)
 
 {
   FUN_00b7fb11(6);
-  FUN_00b7fb2c();
+  w_memset();
   return;
 }
 
@@ -4523,7 +4523,7 @@ void FUN_00b7fc56(undefined4 param_1,undefined1 param_2)
   undefined4 *unaff_EBX;
   
   FUN_00b7fb11(0xd);
-  FUN_00b7fb2c();
+  w_memset();
   *unaff_EBX = param_1;
   *(undefined1 *)(unaff_EBX + 1) = param_2;
   return;
@@ -4539,7 +4539,7 @@ void FUN_00b7fc7f(undefined4 param_1,undefined1 param_2)
   undefined4 *unaff_EBX;
   
   FUN_00b7fb11(0xc);
-  FUN_00b7fb2c();
+  w_memset();
   *unaff_EBX = param_1;
   *(undefined1 *)(unaff_EBX + 1) = param_2;
   return;
@@ -4553,7 +4553,7 @@ void FUN_00b7fca8(void)
 
 {
   FUN_00b7fb11(0xb);
-  FUN_00b7fb2c();
+  w_memset();
   return;
 }
 
@@ -4568,7 +4568,7 @@ void FUN_00b7fcc6(int param_1,undefined4 param_2,undefined2 param_3,undefined4 p
   undefined4 *unaff_EBX;
   
   FUN_00b7fb11((param_1 != 0) + '$');
-  FUN_00b7fb2c();
+  w_memset();
   *unaff_EBX = param_2;
   *(undefined2 *)(unaff_EBX + 1) = param_3;
   unaff_EBX[2] = param_4;
@@ -4586,7 +4586,7 @@ void FUN_00b7fd09(undefined2 param_1,undefined4 param_2,undefined1 param_3)
   undefined2 *unaff_EBX;
   
   FUN_00b7fb11(0x26);
-  FUN_00b7fb2c();
+  w_memset();
   *unaff_EBX = param_1;
   *(undefined4 *)(unaff_EBX + 2) = param_2;
   *(undefined1 *)(unaff_EBX + 4) = param_3;
@@ -4603,7 +4603,7 @@ void FUN_00b7fd3b(undefined4 param_1)
   undefined4 *unaff_EBX;
   
   FUN_00b7fb11(0x28);
-  FUN_00b7fb2c();
+  w_memset();
   *unaff_EBX = param_1;
   return;
 }
@@ -4618,7 +4618,7 @@ void FUN_00b7fd5d(undefined4 param_1)
   undefined4 *unaff_EBX;
   
   FUN_00b7fb11(0x2f);
-  FUN_00b7fb2c();
+  w_memset();
   *unaff_EBX = param_1;
   return;
 }
@@ -4631,7 +4631,7 @@ void FUN_00b7fd7f(void)
 
 {
   FUN_00b7fb11(0x11);
-  FUN_00b7fb2c();
+  w_memset();
   return;
 }
 
@@ -4645,7 +4645,7 @@ void FUN_00b7fd9d(undefined4 param_1)
   undefined4 *unaff_EBX;
   
   FUN_00b7fb11(0x13);
-  FUN_00b7fb2c();
+  w_memset();
   *unaff_EBX = param_1;
   return;
 }
@@ -4660,7 +4660,7 @@ void FUN_00b7fdd0(undefined4 param_1)
   undefined4 *unaff_EBX;
   
   FUN_00b7fb11(0x805);
-  FUN_00b7fb2c();
+  w_memset();
   *unaff_EBX = param_1;
   return;
 }
@@ -4675,7 +4675,7 @@ void FUN_00b7fe0a(void)
   undefined4 *unaff_EBX;
   
   FUN_00b7fb11(0x18);
-  FUN_00b7fb2c();
+  w_memset();
   *unaff_EBX = 0;
   return;
 }
@@ -4690,7 +4690,7 @@ void FUN_00b7fe27(void)
   undefined4 *unaff_EBX;
   
   FUN_00b7fb11(0x19);
-  FUN_00b7fb2c();
+  w_memset();
   *unaff_EBX = 0;
   return;
 }
@@ -4705,7 +4705,7 @@ void FUN_00b7fe44(void)
   undefined4 *unaff_EBX;
   
   FUN_00b7fb11(0x22);
-  FUN_00b7fb2c();
+  w_memset();
   *unaff_EBX = 0;
   return;
 }
@@ -4720,7 +4720,7 @@ void FUN_00b7fe61(void)
   undefined4 *unaff_EBX;
   
   FUN_00b7fb11(0x23);
-  FUN_00b7fb2c();
+  w_memset();
   *unaff_EBX = 0;
   return;
 }
@@ -4735,7 +4735,7 @@ void FUN_00b7fe7e(undefined4 param_1)
   undefined4 *unaff_EBX;
   
   FUN_00b7fb11(0x2b);
-  FUN_00b7fb2c();
+  w_memset();
   *unaff_EBX = param_1;
   return;
 }
@@ -4750,7 +4750,7 @@ void FUN_00b7fea0(undefined4 param_1)
   undefined4 *unaff_EBX;
   
   FUN_00b7fb11(0x1a);
-  FUN_00b7fb2c();
+  w_memset();
   *unaff_EBX = param_1;
   return;
 }
@@ -4763,7 +4763,7 @@ void FUN_00b7fec2(void)
 
 {
   FUN_00b7fb11(0x1b);
-  FUN_00b7fb2c();
+  w_memset();
   return;
 }
 
@@ -4777,7 +4777,7 @@ void FUN_00b7fee0(undefined4 param_1)
   undefined4 *unaff_EBX;
   
   FUN_00b7fb11(0x1c);
-  FUN_00b7fb2c();
+  w_memset();
   *unaff_EBX = param_1;
   return;
 }
@@ -4790,7 +4790,7 @@ void FUN_00b7ff02(void)
 
 {
   FUN_00b7fb11(0x7d2);
-  FUN_00b7fb2c();
+  w_memset();
   return;
 }
 
@@ -4802,7 +4802,7 @@ void FUN_00b7ff23(void)
 
 {
   FUN_00b7fb11(0x7d6);
-  FUN_00b7fb2c();
+  w_memset();
   return;
 }
 
@@ -4816,7 +4816,7 @@ void FUN_00b7ff44(undefined4 param_1,undefined4 param_2)
   undefined4 *unaff_EBX;
   
   FUN_00b7fb11(0x800);
-  FUN_00b7fb2c();
+  w_memset();
   *unaff_EBX = param_1;
   unaff_EBX[1] = param_2;
   return;
@@ -4832,7 +4832,7 @@ void FUN_00b7ff70(undefined4 param_1,undefined4 param_2)
   undefined4 *unaff_EBX;
   
   FUN_00b7fb11(0x1d);
-  FUN_00b7fb2c();
+  w_memset();
   *unaff_EBX = param_1;
   unaff_EBX[2] = param_2;
   return;
@@ -4848,7 +4848,7 @@ void FUN_00b7ff99(undefined4 param_1,undefined4 param_2)
   undefined4 *unaff_EBX;
   
   FUN_00b7fb11(0x1e);
-  FUN_00b7fb2c();
+  w_memset();
   *unaff_EBX = param_1;
   unaff_EBX[2] = param_2;
   return;
@@ -6226,9 +6226,9 @@ void FUN_00b80f2f(int param_1)
 
 
 
-// 00b80f56  FUN_00b80f56
+// 00b80f56  w_TlsGetValue
 
-bool FUN_00b80f56(void)
+bool w_TlsGetValue(void)
 
 {
   LPVOID pvVar1;
@@ -9655,7 +9655,7 @@ int FUN_00b83afe(int param_1,short *param_2,undefined4 *param_3,float param_4)
 
 
 
-// 00b83e04  InternalSetAtIndex
+// 00b83e04  ATL::CSimpleArray<CTraceSnapshot::CModuleInfo,ATL::CSimpleArrayEqualHelper<CTraceSnapshot::CModuleInfo>_>::InternalSetAtIndex
 
 /* Library Function - Single Match
     public: void __thiscall ATL::CSimpleArray<struct CTraceSnapshot::CModuleInfo,class
@@ -9750,7 +9750,7 @@ int FUN_00b83ec3(int param_1,int param_2,undefined4 param_3,int *param_4,uint pa
     return -0x7ff8ffa9;
   }
   *param_4 = 0;
-  iVar1 = FUN_00b869f0(param_2);
+  iVar1 = w_wcsstr(param_2);
   if (iVar1 == 0) {
     if (param_1 == 0) {
       iVar2 = -0x7fcfffee;
@@ -9947,7 +9947,7 @@ int FUN_00b840d9(undefined4 param_1,uint *param_2,uint *param_3,int param_4,unde
         *(undefined4 *)(iVar9 + 0x14) = *(undefined4 *)((int)param_3 + 0x24);
         *(undefined4 *)((int)param_3 + 0x2c) = 1;
         *(undefined4 *)((int)param_3 + 0x30) = param_5;
-        FUN_00b970ef(param_5);
+        w_InterlockedIncrement(param_5);
       }
       goto LAB_00b84237;
     }
@@ -9959,7 +9959,7 @@ LAB_00b8416b:
     *(undefined4 *)((int)param_3 + 0x28) = *(undefined4 *)((int)param_2 + 0x10);
     *(undefined4 *)((int)param_3 + 0x2c) = 1;
     *(undefined4 *)((int)param_3 + 0x30) = param_5;
-    FUN_00b970ef(param_5);
+    w_InterlockedIncrement(param_5);
 LAB_00b84237:
     uVar12 = *(uint *)(iVar9 + 0x1c);
     if (0 < (int)uVar12) {
@@ -10944,10 +10944,10 @@ undefined4 FUN_00b8500f(undefined4 param_1,undefined4 param_2,int param_3)
   iVar1 = FUN_00b820ff(param_1);
   if (iVar1 < 0) {
     local_c = param_2;
-    FUN_00b970ef(param_2);
+    w_InterlockedIncrement(param_2);
     local_8 = param_3;
     if (param_3 != 0) {
-      FUN_00b970ef(param_3);
+      w_InterlockedIncrement(param_3);
     }
     iVar1 = FUN_00b84e07(param_1,&local_c);
     if (iVar1 == 0) {
@@ -11056,7 +11056,7 @@ int FUN_00b8518d(int param_1,short *param_2)
   if (iVar4 < 0) {
     return iVar4;
   }
-  FUN_00b970ef(local_8);
+  w_InterlockedIncrement(local_8);
   iVar4 = FUN_00b84ef3(param_1,param_2);
   if (iVar4 < 0) {
 LAB_00b851c1:
@@ -11072,7 +11072,7 @@ LAB_00b851c1:
       iVar8 = **(int **)(local_8 + 8);
     }
     if (iVar8 <= iVar4) break;
-    FUN_00b970ef(*(int *)(*(int *)(local_8 + 8) + 4) * iVar4 + 8 + *(int *)(local_8 + 8));
+    w_InterlockedIncrement(*(int *)(*(int *)(local_8 + 8) + 4) * iVar4 + 8 + *(int *)(local_8 + 8));
     iVar4 = iVar4 + 1;
   }
   *(uint *)(local_8 + 0x24) = *(uint *)(local_8 + 0x24) | 8;
@@ -11373,9 +11373,9 @@ void FUN_00b85557(undefined4 param_1)
 
 
 
-// 00b85572  FUN_00b85572
+// 00b85572  w_memset
 
-void FUN_00b85572(void)
+void w_memset(void)
 
 {
   void *in_EAX;
@@ -11398,7 +11398,7 @@ void FUN_00b85585(undefined4 param_1)
   undefined4 *unaff_EBX;
   
   FUN_00b85557(0x27);
-  FUN_00b85572();
+  w_memset();
   *unaff_EBX = param_1;
   return;
 }
@@ -11469,9 +11469,9 @@ void FUN_00b85635(undefined4 param_1)
 
 
 
-// 00b85650  FUN_00b85650
+// 00b85650  w_memset
 
-void FUN_00b85650(void)
+void w_memset(void)
 
 {
   void *in_EAX;
@@ -11494,7 +11494,7 @@ void FUN_00b85663(undefined4 param_1,undefined4 param_2)
   undefined4 *unaff_EBX;
   
   FUN_00b85635(3);
-  FUN_00b85650();
+  w_memset();
   *unaff_EBX = param_1;
   unaff_EBX[1] = param_2;
   return;
@@ -11511,7 +11511,7 @@ void FUN_00b8568c(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   undefined4 *unaff_EBX;
   
   FUN_00b85635(param_1);
-  FUN_00b85650();
+  w_memset();
   unaff_EBX[2] = 0;
   *unaff_EBX = param_2;
   unaff_EBX[1] = param_3;
@@ -11530,7 +11530,7 @@ void FUN_00b856c8(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   undefined4 *unaff_EBX;
   
   FUN_00b85635(0x34);
-  FUN_00b85650();
+  w_memset();
   *unaff_EBX = 0;
   unaff_EBX[1] = param_2;
   unaff_EBX[2] = param_1;
@@ -11547,7 +11547,7 @@ void FUN_00b85703(void)
 
 {
   FUN_00b85635(0x11);
-  FUN_00b85650();
+  w_memset();
   return;
 }
 
@@ -11561,7 +11561,7 @@ void FUN_00b85721(undefined4 param_1)
   undefined4 *unaff_EBX;
   
   FUN_00b85635(0x802);
-  FUN_00b85650();
+  w_memset();
   *unaff_EBX = param_1;
   return;
 }
@@ -12975,9 +12975,9 @@ int FUN_00b86973(undefined4 param_1,int *param_2,undefined4 *param_3)
 
 
 
-// 00b869f0  FUN_00b869f0
+// 00b869f0  w_wcsstr
 
-bool FUN_00b869f0(wchar_t *param_1)
+bool w_wcsstr(wchar_t *param_1)
 
 {
   wchar_t *pwVar1;
@@ -13046,7 +13046,7 @@ int FUN_00b86a58(undefined4 *param_1,int param_2,short *param_3)
     return -0x7ff8ffa9;
   }
   *param_1 = 0;
-  iVar3 = FUN_00b869f0(param_3);
+  iVar3 = w_wcsstr(param_3);
   if ((iVar3 != 0) || (iVar3 = FUN_00b86a14(psVar4), iVar3 == 0)) {
     return -0x7fcfffee;
   }
@@ -14543,9 +14543,9 @@ float10 floorf(float param_1)
 
 
 
-// 00b88173  FUN_00b88173
+// 00b88173  w_modf
 
-float10 FUN_00b88173(float param_1,float *param_2)
+float10 w_modf(float param_1,float *param_2)
 
 {
   double dVar1;
@@ -14631,9 +14631,9 @@ float10 FUN_00b88318(float *param_1,float *param_2)
 
 
 
-// 00b883cf  FUN_00b883cf
+// 00b883cf  w__vswprintf
 
-void FUN_00b883cf(wchar_t *param_1,size_t param_2,wchar_t param_3)
+void w__vswprintf(wchar_t *param_1,size_t param_2,wchar_t param_3)
 
 {
   va_list unaff_retaddr;
@@ -14700,9 +14700,9 @@ void FUN_00b8845d(undefined4 param_1)
 
 
 
-// 00b88478  FUN_00b88478
+// 00b88478  w_memset
 
-void FUN_00b88478(void)
+void w_memset(void)
 
 {
   void *in_EAX;
@@ -14746,7 +14746,7 @@ void FUN_00b884c1(undefined4 param_1)
   undefined4 *unaff_EBX;
   
   FUN_00b8845d(4);
-  FUN_00b88478();
+  w_memset();
   *unaff_EBX = param_1;
   return;
 }
@@ -14761,7 +14761,7 @@ void FUN_00b884e2(undefined4 param_1)
   undefined4 *unaff_EBX;
   
   FUN_00b8845d(0x20);
-  FUN_00b88478();
+  w_memset();
   *unaff_EBX = param_1;
   return;
 }
@@ -14776,7 +14776,7 @@ void FUN_00b88504(undefined4 param_1,undefined4 param_2,undefined4 param_3)
   undefined4 *unaff_EBX;
   
   FUN_00b8845d(5);
-  FUN_00b88478();
+  w_memset();
   *unaff_EBX = param_1;
   unaff_EBX[1] = param_2;
   unaff_EBX[2] = param_3;
@@ -14793,7 +14793,7 @@ void FUN_00b88534(undefined4 param_1,undefined4 param_2)
   undefined4 *unaff_EBX;
   
   FUN_00b8845d(3);
-  FUN_00b88478();
+  w_memset();
   *unaff_EBX = param_1;
   unaff_EBX[1] = param_2;
   return;
@@ -14807,7 +14807,7 @@ void FUN_00b8855d(void)
 
 {
   FUN_00b8845d(6);
-  FUN_00b88478();
+  w_memset();
   return;
 }
 
@@ -14834,7 +14834,7 @@ void FUN_00b88593(void)
 
 {
   FUN_00b8845d(0x11);
-  FUN_00b88478();
+  w_memset();
   return;
 }
 
@@ -14848,7 +14848,7 @@ void FUN_00b885b1(undefined4 param_1)
   undefined4 *unaff_EBX;
   
   FUN_00b8845d(0x12);
-  FUN_00b88478();
+  w_memset();
   *unaff_EBX = param_1;
   return;
 }
@@ -14863,7 +14863,7 @@ void FUN_00b885d3(void)
   undefined4 *unaff_EBX;
   
   FUN_00b8845d(0x18);
-  FUN_00b88478();
+  w_memset();
   *unaff_EBX = 0;
   return;
 }
@@ -14878,7 +14878,7 @@ void FUN_00b885f0(void)
   undefined4 *unaff_EBX;
   
   FUN_00b8845d(0x22);
-  FUN_00b88478();
+  w_memset();
   *unaff_EBX = 0;
   return;
 }
@@ -14893,7 +14893,7 @@ void FUN_00b8860d(undefined4 param_1)
   undefined4 *unaff_EBX;
   
   FUN_00b8845d(0x803);
-  FUN_00b88478();
+  w_memset();
   *unaff_EBX = param_1;
   return;
 }
@@ -14909,7 +14909,7 @@ void FUN_00b88632(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   undefined4 *unaff_EBX;
   
   FUN_00b8845d(0x804);
-  FUN_00b88478();
+  w_memset();
   *unaff_EBX = param_1;
   unaff_EBX[1] = param_2;
   unaff_EBX[2] = param_3;
@@ -14926,7 +14926,7 @@ void FUN_00b88672(void)
 
 {
   FUN_00b8845d(0x1b);
-  FUN_00b88478();
+  w_memset();
   return;
 }
 
@@ -14940,7 +14940,7 @@ void FUN_00b88690(undefined4 param_1,undefined4 param_2)
   undefined4 *unaff_EBX;
   
   FUN_00b8845d(0xe);
-  FUN_00b88478();
+  w_memset();
   *unaff_EBX = param_1;
   unaff_EBX[1] = param_2;
   return;
@@ -14948,9 +14948,9 @@ void FUN_00b88690(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00b886b9  FUN_00b886b9
+// 00b886b9  w_memset
 
-void FUN_00b886b9(void)
+void w_memset(void)
 
 {
   void *in_EAX;

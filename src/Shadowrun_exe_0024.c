@@ -1,6 +1,6 @@
 // Ghidra decompile of Shadowrun.exe - chunk 24
 
-// 0067bb30  FUN_0067bb30
+// 0067bb30  Netlib::Moniker::ctor_dtor
 // DECOMPILE FAILED: Low-level Error: Cannot properly adjust input varnodes
 
 // 0067bcd0  FUN_0067bcd0
@@ -14,9 +14,9 @@ void FUN_0067bcd0(void)
 
 
 
-// 0067bcf0  FUN_0067bcf0
+// 0067bcf0  PCNetwork::PCNetworkManager::vf05
 
-void FUN_0067bcf0(undefined4 param_1)
+void PCNetwork::PCNetworkManager::vf05(undefined4 param_1)
 
 {
   int iVar1;
@@ -36,7 +36,7 @@ void FUN_0067bcf0(undefined4 param_1)
     local_10 = 0xf;
     (**(code **)(DAT_0193e520 + 0x14))(&local_10,DAT_01106d90 ^ (int)register0x00000010 - 0x18U);
   }
-  FUN_004cdba0(param_1);
+  Adept::Network::vf05(param_1);
   piVar2 = DAT_0193e138;
   if (DAT_0193e138 == (int *)0x0) {
     FUN_00471d60();
@@ -148,7 +148,7 @@ void FUN_0067bf10(undefined4 *param_1)
   
   local_4 = -0x80000000;
   FUN_0062eed0(&local_4);
-  FUN_00411810(local_4);
+  std::bad_alloc::ctor_dtor(local_4);
   if (local_4 != 0) {
     FUN_0065e270(*param_1,local_4);
   }
@@ -246,7 +246,7 @@ void FUN_0067c070(undefined4 *param_1)
   
   local_4 = -0x80000000;
   FUN_0062eed0(&local_4);
-  FUN_004118c0(local_4);
+  std::bad_alloc::ctor_dtor(local_4);
   if (local_4 != 0) {
     FUN_0062faf0(*param_1,local_4);
   }
@@ -320,9 +320,9 @@ void FUN_0067c1a0(void)
 
 
 
-// 0067c2e0  FUN_0067c2e0
+// 0067c2e0  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_0067c2e0(undefined4 param_1)
+void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -334,11 +334,11 @@ void FUN_0067c2e0(undefined4 param_1)
   puStack_8 = &LAB_00e46e08;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   in_ECX[1] = 0x80000000;
   *(undefined2 *)((int)in_ECX + 10) = 0;
   FUN_0065ec20(param_1,0x578);
-  *in_ECX = Netlib::PipeMessageClass<PCNetwork::WrapperMessage>::vftable;
+  *in_ECX = PipeMessageClass<PCNetwork::WrapperMessage>::vftable;
   local_4 = 0;
   DAT_0193e098 = in_ECX;
   FUN_006678f0();
@@ -349,9 +349,9 @@ void FUN_0067c2e0(undefined4 param_1)
 
 
 
-// 0067c380  FUN_0067c380
+// 0067c380  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_0067c380(void)
+void Netlib::AbstractMessageClass::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -366,14 +366,14 @@ void FUN_0067c380(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = Netlib::PipeMessageClass<PCNetwork::WrapperMessage>::vftable;
+  *in_ECX = PipeMessageClass<PCNetwork::WrapperMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
   FUN_006678f0();
   FUN_00667d00(puVar2);
   DAT_0193e098 = 0;
   local_4 = 0xffffffff;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   FUN_0065eb00(uVar1);
   ExceptionList = local_c;
   return;
@@ -381,12 +381,12 @@ void FUN_0067c380(void)
 
 
 
-// 0067c400  FUN_0067c400
+// 0067c400  Netlib::PipeMessageClass<PCNetwork::WrapperMessage>::vf00
 
-void FUN_0067c400(byte param_1)
+void Netlib::PipeMessageClass<PCNetwork::WrapperMessage>::vf00(byte param_1)
 
 {
-  FUN_0067c380();
+  AbstractMessageClass::ctor_dtor();
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();
   }
@@ -395,9 +395,10 @@ void FUN_0067c400(byte param_1)
 
 
 
-// 0067c430  FUN_0067c430
+// 0067c430  Netlib::PipeMessageClass<PCNetwork::WrapperMessage>::vf01
 
-int * FUN_0067c430(undefined4 param_1,undefined4 param_2)
+int * Netlib::PipeMessageClass<PCNetwork::WrapperMessage>::vf01
+                (undefined4 param_1,undefined4 param_2)
 
 {
   void *pvVar1;
@@ -409,16 +410,16 @@ int * FUN_0067c430(undefined4 param_1,undefined4 param_2)
     (**(code **)(iRam00000000 + 4))(param_1);
     return (int *)0x0;
   }
-  piVar2 = (int *)FUN_0067b2c0(in_ECX,param_2);
+  piVar2 = (int *)TrunkPortAddress::ctor_dtor(in_ECX,param_2);
   (**(code **)(*piVar2 + 4))(param_1);
   return piVar2;
 }
 
 
 
-// 0067c480  FUN_0067c480
+// 0067c480  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_0067c480(undefined4 param_1)
+void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -430,11 +431,11 @@ void FUN_0067c480(undefined4 param_1)
   puStack_8 = &LAB_00e46e68;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   in_ECX[1] = 0x80000000;
   *(undefined2 *)((int)in_ECX + 10) = 0;
   FUN_0065ec20(param_1,0x578);
-  *in_ECX = Netlib::MessengerMessageClass<PCNetwork::AdvertisedGameMessage>::vftable;
+  *in_ECX = MessengerMessageClass<PCNetwork::AdvertisedGameMessage>::vftable;
   local_4 = 0;
   DAT_0193e09c = in_ECX;
   FUN_006678f0();
@@ -445,9 +446,9 @@ void FUN_0067c480(undefined4 param_1)
 
 
 
-// 0067c530  FUN_0067c530
+// 0067c530  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_0067c530(void)
+void Netlib::AbstractMessageClass::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -462,14 +463,14 @@ void FUN_0067c530(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = Netlib::MessengerMessageClass<PCNetwork::AdvertisedGameMessage>::vftable;
+  *in_ECX = MessengerMessageClass<PCNetwork::AdvertisedGameMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
   FUN_006678f0();
   FUN_00667d00(puVar2);
   DAT_0193e09c = 0;
   local_4 = 0xffffffff;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   FUN_0065eb00(uVar1);
   ExceptionList = local_c;
   return;
@@ -477,12 +478,12 @@ void FUN_0067c530(void)
 
 
 
-// 0067c5b0  FUN_0067c5b0
+// 0067c5b0  Netlib::MessengerMessageClass<PCNetwork::AdvertisedGameMessage>::vf00
 
-void FUN_0067c5b0(byte param_1)
+void Netlib::MessengerMessageClass<PCNetwork::AdvertisedGameMessage>::vf00(byte param_1)
 
 {
-  FUN_0067c530();
+  AbstractMessageClass::ctor_dtor();
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();
   }
@@ -785,15 +786,15 @@ void FUN_0067cae0(void)
 
 
 
-// 0067cb20  FUN_0067cb20
+// 0067cb20  PCNetwork::WrapperMessage::vf03
 
-void FUN_0067cb20(void)
+void PCNetwork::WrapperMessage::vf03(void)
 
 {
   undefined4 *in_ECX;
   
   if (in_ECX != (undefined4 *)0x0) {
-    *in_ECX = PCNetwork::WrapperMessage::vftable;
+    *in_ECX = vftable;
     if (in_ECX[0x2c] != 0) {
                     /* WARNING: Subroutine does not return */
       FUN_00466680(in_ECX[0x2c],DAT_011e86d8);
@@ -805,9 +806,9 @@ void FUN_0067cb20(void)
 
 
 
-// 0067cb80  FUN_0067cb80
+// 0067cb80  Netlib::UserIdentifier::ctor_dtor
 
-void FUN_0067cb80(void)
+void Netlib::UserIdentifier::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
@@ -816,8 +817,8 @@ void FUN_0067cb80(void)
   in_ECX[4] = 0;
   in_ECX[5] = 0x80000000;
   *(undefined1 *)(in_ECX + 7) = 0;
-  in_ECX[6] = Netlib::NetworkTrunkPortAddress::vftable;
-  in_ECX[0x17] = Netlib::NetworkAddress::vftable;
+  in_ECX[6] = NetworkTrunkPortAddress::vftable;
+  in_ECX[0x17] = NetworkAddress::vftable;
   *(undefined1 *)(in_ECX + 0x28) = 1;
   *(undefined1 *)(in_ECX + 0x18) = 0;
   in_ECX[0x32] = 4;
@@ -827,13 +828,13 @@ void FUN_0067cb80(void)
   in_ECX[0x48] = 0;
   in_ECX[0x49] = 0x80000000;
   *(undefined1 *)(in_ECX + 0x37) = 0;
-  in_ECX[0x36] = Netlib::UserIdentifier::vftable;
+  in_ECX[0x36] = vftable;
   in_ECX[0x5b] = 0x80000000;
   *(undefined1 *)(in_ECX + 0x4b) = 0;
-  in_ECX[0x4a] = Netlib::UserIndex::vftable;
+  in_ECX[0x4a] = UserIndex::vftable;
   in_ECX[0x6d] = 0x80000000;
   *(undefined1 *)(in_ECX + 0x5d) = 0;
-  in_ECX[0x5c] = Netlib::DyconetConnectionIndex::vftable;
+  in_ECX[0x5c] = DyconetConnectionIndex::vftable;
   in_ECX[0x6e] = 4;
   memset(in_ECX + 0x6f,0,0x40);
   in_ECX[0x7f] = 0x80000000;
@@ -848,15 +849,15 @@ void FUN_0067cb80(void)
   in_ECX[0xbb] = 0x80000000;
   in_ECX[0xba] = 0;
   *(undefined1 *)(in_ECX + 0xa9) = 0;
-  in_ECX[0xa8] = Netlib::DyconetConnectionIdentifier::vftable;
+  in_ECX[0xa8] = DyconetConnectionIdentifier::vftable;
   return;
 }
 
 
 
-// 0067ccb0  FUN_0067ccb0
+// 0067ccb0  PCNetwork::GameUserTransaction::vf00
 
-void FUN_0067ccb0(byte param_1)
+void PCNetwork::GameUserTransaction::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -870,9 +871,9 @@ void FUN_0067ccb0(byte param_1)
 
 
 
-// 0067cce0  FUN_0067cce0
+// 0067cce0  Netlib::NetworkAddress::ctor_dtor
 
-void FUN_0067cce0(void)
+void Netlib::NetworkAddress::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
@@ -881,8 +882,8 @@ void FUN_0067cce0(void)
   in_ECX[4] = 0;
   in_ECX[5] = 0x80000000;
   *(undefined1 *)(in_ECX + 7) = 0;
-  in_ECX[6] = Netlib::NetworkTrunkPortAddress::vftable;
-  in_ECX[0x17] = Netlib::NetworkAddress::vftable;
+  in_ECX[6] = NetworkTrunkPortAddress::vftable;
+  in_ECX[0x17] = vftable;
   *(undefined1 *)(in_ECX + 0x28) = 1;
   *(undefined1 *)(in_ECX + 0x18) = 0;
   in_ECX[0x32] = 4;
@@ -891,7 +892,7 @@ void FUN_0067cce0(void)
   in_ECX[0x34] = 3;
   in_ECX[0x46] = 0x80000000;
   *(undefined1 *)(in_ECX + 0x36) = 0;
-  in_ECX[0x35] = Netlib::DyconetConnectionIndex::vftable;
+  in_ECX[0x35] = DyconetConnectionIndex::vftable;
   in_ECX[0x49] = 7;
   in_ECX[0x4a] = 10;
   return;
@@ -899,9 +900,9 @@ void FUN_0067cce0(void)
 
 
 
-// 0067cd70  FUN_0067cd70
+// 0067cd70  PCNetwork::GameClientTransaction::vf00
 
-void FUN_0067cd70(byte param_1)
+void PCNetwork::GameClientTransaction::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -915,26 +916,26 @@ void FUN_0067cd70(byte param_1)
 
 
 
-// 0067cda0  FUN_0067cda0
+// 0067cda0  Netlib::UserIdentifier::ctor_dtor
 
-void FUN_0067cda0(void)
+void Netlib::UserIdentifier::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = Netlib::KeyPair::vftable;
+  *in_ECX = KeyPair::vftable;
   *(undefined1 *)(in_ECX + 1) = 0;
   *(undefined1 *)(in_ECX + 0x11) = 1;
   *(undefined1 *)((int)in_ECX + 0x4e) = 1;
   *(undefined1 *)(in_ECX + 0x19) = 0;
-  in_ECX[0x18] = Netlib::NetworkTrunkPortAddress::vftable;
+  in_ECX[0x18] = NetworkTrunkPortAddress::vftable;
   *(undefined1 *)(in_ECX + 0x3a) = 1;
-  in_ECX[0x29] = Netlib::NetworkAddress::vftable;
+  in_ECX[0x29] = NetworkAddress::vftable;
   *(undefined1 *)(in_ECX + 0x2a) = 0;
   in_ECX[0x44] = 4;
   in_ECX[0x45] = 0x80000000;
   *(undefined1 *)(in_ECX + 0x47) = 0;
-  in_ECX[0x46] = Netlib::UserIdentifier::vftable;
+  in_ECX[0x46] = vftable;
   in_ECX[0x5b] = 3;
   *(undefined1 *)(in_ECX + 0x5a) = 0;
   in_ECX[0x58] = 0;
@@ -944,9 +945,9 @@ void FUN_0067cda0(void)
 
 
 
-// 0067ce20  FUN_0067ce20
+// 0067ce20  Netlib::KeyPair::ctor_dtor
 
-void FUN_0067ce20(void)
+void Netlib::KeyPair::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
@@ -955,24 +956,24 @@ void FUN_0067ce20(void)
   in_ECX[4] = 0;
   in_ECX[5] = 0x80000000;
   *(undefined1 *)(in_ECX + 7) = 0;
-  in_ECX[6] = Netlib::NetworkTrunkPortAddress::vftable;
-  in_ECX[0x17] = Netlib::NetworkAddress::vftable;
+  in_ECX[6] = NetworkTrunkPortAddress::vftable;
+  in_ECX[0x17] = NetworkAddress::vftable;
   *(undefined1 *)(in_ECX + 0x28) = 1;
   *(undefined1 *)(in_ECX + 0x18) = 0;
   in_ECX[0x32] = 4;
   in_ECX[0x33] = 0x80000000;
   *in_ECX = PCNetwork::PartyStateTransaction::vftable;
   in_ECX[0x34] = 0x80000000;
-  FUN_0067cda0();
+  UserIdentifier::ctor_dtor();
   in_ECX[0x94] = 5;
   *(undefined1 *)(in_ECX + 0x96) = 0;
-  in_ECX[0x95] = Netlib::KeyPair::vftable;
+  in_ECX[0x95] = vftable;
   *(undefined1 *)(in_ECX + 0xa6) = 1;
   *(undefined1 *)((int)in_ECX + 0x2a2) = 1;
   *(undefined1 *)(in_ECX + 0xae) = 0;
-  in_ECX[0xad] = Netlib::NetworkTrunkPortAddress::vftable;
+  in_ECX[0xad] = NetworkTrunkPortAddress::vftable;
   *(undefined1 *)(in_ECX + 0xbf) = 0;
-  in_ECX[0xbe] = Netlib::NetworkAddress::vftable;
+  in_ECX[0xbe] = NetworkAddress::vftable;
   *(undefined1 *)(in_ECX + 0xcf) = 1;
   in_ECX[0xd9] = 4;
   in_ECX[0xda] = 0x80000000;
@@ -982,9 +983,9 @@ void FUN_0067ce20(void)
 
 
 
-// 0067cef0  FUN_0067cef0
+// 0067cef0  Netlib::Transaction::ctor_dtor
 
-void FUN_0067cef0(void)
+void Netlib::Transaction::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -1001,19 +1002,19 @@ void FUN_0067cef0(void)
   *in_ECX = PCNetwork::PartyStateTransaction::vftable;
   local_4 = 0;
   FUN_006a18e0(uVar1);
-  *in_ECX = Netlib::Transaction::vftable;
+  *in_ECX = vftable;
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 0067cf50  FUN_0067cf50
+// 0067cf50  PCNetwork::PartyStateTransaction::vf00
 
-void FUN_0067cf50(byte param_1)
+void PCNetwork::PartyStateTransaction::vf00(byte param_1)
 
 {
-  FUN_0067cef0();
+  Netlib::Transaction::ctor_dtor();
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();
   }
@@ -1022,9 +1023,9 @@ void FUN_0067cf50(byte param_1)
 
 
 
-// 0067cf80  FUN_0067cf80
+// 0067cf80  Netlib::NetworkAddress::ctor_dtor
 
-void FUN_0067cf80(void)
+void Netlib::NetworkAddress::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
@@ -1033,8 +1034,8 @@ void FUN_0067cf80(void)
   in_ECX[4] = 0;
   in_ECX[5] = 0x80000000;
   *(undefined1 *)(in_ECX + 7) = 0;
-  in_ECX[6] = Netlib::NetworkTrunkPortAddress::vftable;
-  in_ECX[0x17] = Netlib::NetworkAddress::vftable;
+  in_ECX[6] = NetworkTrunkPortAddress::vftable;
+  in_ECX[0x17] = vftable;
   *(undefined1 *)(in_ECX + 0x28) = 1;
   *(undefined1 *)(in_ECX + 0x18) = 0;
   in_ECX[0x32] = 4;
@@ -1043,15 +1044,15 @@ void FUN_0067cf80(void)
   in_ECX[0x34] = 1;
   in_ECX[0x46] = 0x80000000;
   *(undefined1 *)(in_ECX + 0x36) = 0;
-  in_ECX[0x35] = Netlib::DyconetConnectionIndex::vftable;
+  in_ECX[0x35] = DyconetConnectionIndex::vftable;
   return;
 }
 
 
 
-// 0067d000  FUN_0067d000
+// 0067d000  PCNetwork::PartyClientTransaction::vf00
 
-void FUN_0067d000(byte param_1)
+void PCNetwork::PartyClientTransaction::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -1065,9 +1066,9 @@ void FUN_0067d000(byte param_1)
 
 
 
-// 0067d030  FUN_0067d030
+// 0067d030  Netlib::UserIdentifier::ctor_dtor
 
-void FUN_0067d030(void)
+void Netlib::UserIdentifier::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
@@ -1076,8 +1077,8 @@ void FUN_0067d030(void)
   in_ECX[4] = 0;
   in_ECX[5] = 0x80000000;
   *(undefined1 *)(in_ECX + 7) = 0;
-  in_ECX[6] = Netlib::NetworkTrunkPortAddress::vftable;
-  in_ECX[0x17] = Netlib::NetworkAddress::vftable;
+  in_ECX[6] = NetworkTrunkPortAddress::vftable;
+  in_ECX[0x17] = NetworkAddress::vftable;
   *(undefined1 *)(in_ECX + 0x28) = 1;
   *(undefined1 *)(in_ECX + 0x18) = 0;
   in_ECX[0x32] = 4;
@@ -1087,13 +1088,13 @@ void FUN_0067d030(void)
   in_ECX[0x48] = 0;
   in_ECX[0x49] = 0x80000000;
   *(undefined1 *)(in_ECX + 0x37) = 0;
-  in_ECX[0x36] = Netlib::UserIdentifier::vftable;
+  in_ECX[0x36] = vftable;
   in_ECX[0x5b] = 0x80000000;
   *(undefined1 *)(in_ECX + 0x4b) = 0;
-  in_ECX[0x4a] = Netlib::UserIndex::vftable;
+  in_ECX[0x4a] = UserIndex::vftable;
   in_ECX[0x6d] = 0x80000000;
   *(undefined1 *)(in_ECX + 0x5d) = 0;
-  in_ECX[0x5c] = Netlib::DyconetConnectionIndex::vftable;
+  in_ECX[0x5c] = DyconetConnectionIndex::vftable;
   in_ECX[0x6e] = 4;
   memset(in_ECX + 0x6f,0,0x40);
   in_ECX[0x7f] = 0x80000000;
@@ -1102,9 +1103,9 @@ void FUN_0067d030(void)
 
 
 
-// 0067d100  FUN_0067d100
+// 0067d100  PCNetwork::PartyUserTransaction::vf00
 
-void FUN_0067d100(byte param_1)
+void PCNetwork::PartyUserTransaction::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -1118,9 +1119,9 @@ void FUN_0067d100(byte param_1)
 
 
 
-// 0067d130  FUN_0067d130
+// 0067d130  std::bad_alloc::ctor_dtor
 
-void FUN_0067d130(undefined1 param_1,int param_2,void *param_3,int param_4)
+void std::bad_alloc::ctor_dtor(undefined1 param_1,int param_2,void *param_3,int param_4)
 
 {
   void *_Dst;
@@ -1151,7 +1152,7 @@ void FUN_0067d130(undefined1 param_1,int param_2,void *param_3,int param_4)
     _Dst = (void *)FUN_004665d0(param_4 + 0x10,DAT_0193e158);
     if (_Dst == (void *)0x0) {
       std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010ff030,1);
-      local_c[0] = std::bad_alloc::vftable;
+      local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
       _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
     }
@@ -1215,14 +1216,14 @@ void FUN_0067d230(undefined4 *param_1)
 
 
 
-// 0067d310  FUN_0067d310
+// 0067d310  PCNetwork::AdvertisedGameMessage::vf04
 
-void FUN_0067d310(int param_1)
+void PCNetwork::AdvertisedGameMessage::vf04(int param_1)
 
 {
   int in_ECX;
   
-  FUN_00667a10(param_1);
+  Netlib::Message::vf01(param_1);
   if (*(int *)(param_1 + 4) == 2) {
     FUN_0067b470(in_ECX + 0x68);
     return;
@@ -1251,7 +1252,7 @@ void FUN_0067d340(int param_1)
     *(undefined4 *)(in_ECX + 0x1e0) = 0;
     return;
   }
-  _Dst = (void *)thunk_FUN_00402a00(*(int *)(param_1 + 0x1e0),&DAT_0193e158);
+  _Dst = (void *)std::bad_alloc::ctor_dtor(*(int *)(param_1 + 0x1e0),&DAT_0193e158);
   *(void **)(in_ECX + 0x1dc) = _Dst;
   _Size = *(size_t *)(param_1 + 0x1e0);
   *(size_t *)(in_ECX + 0x1e0) = _Size;
@@ -1284,13 +1285,14 @@ void FUN_0067d400(undefined4 param_1,undefined4 param_2)
 
 
 
-// 0067d460  FUN_0067d460
+// 0067d460  std::bad_alloc::ctor_dtor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_0067d460(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined1 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8,
-                 undefined4 param_9)
+void std::bad_alloc::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined1 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8,
+               undefined4 param_9)
 
 {
   undefined4 *puVar1;
@@ -1319,20 +1321,20 @@ void FUN_0067d460(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   puVar1 = (undefined4 *)FUN_004665d0(4,DAT_0193e158);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_24,&PTR_s_bad_allocation_010ff030,1);
-    local_24[0] = std::bad_alloc::vftable;
+    local_24[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_24,(ThrowInfo *)&DAT_01050758);
   }
-  FUN_00bd7ee0();
+  Netlib::Console::ctor_dtor();
   *puVar1 = ShadowrunConsole::vftable;
   puVar1 = (undefined4 *)FUN_004665d0(8,DAT_0193e158);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)&local_18,&PTR_s_bad_allocation_010ff030,1);
-    local_18 = std::bad_alloc::vftable;
+    local_18 = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(&local_18,(ThrowInfo *)&DAT_01050758);
   }
-  FUN_00633250();
+  Netlib::Logger::ctor_dtor();
   *puVar1 = ShadowrunLogger::vftable;
   FUN_006328a0(param_1,param_4,param_9);
   DAT_0193de84 = param_5;
@@ -1344,13 +1346,13 @@ void FUN_0067d460(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   iVar2 = (**(code **)(*DAT_0153caa8 + 0xc))(0x10,0x17);
   local_c._0_1_ = 1;
   if (iVar2 != 0) {
-    FUN_0067c2e0("Wrapper");
+    Netlib::AbstractMessageClass::ctor_dtor("Wrapper");
   }
   local_c = (void *)((uint)local_c._1_3_ << 8);
   iVar2 = (**(code **)(*DAT_0153caa8 + 0xc))(0x10,0x17);
   uStack_14 = 2;
   if (iVar2 != 0) {
-    FUN_0067c480("AdvertisedGame");
+    Netlib::AbstractMessageClass::ctor_dtor("AdvertisedGame");
   }
   uVar4 = (undefined1)iVar2;
   pvVar3 = (void *)0x39;
@@ -1415,9 +1417,9 @@ void FUN_0067d460(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 0067d800  FUN_0067d800
+// 0067d800  Netlib::TransactionClass<PCNetwork::GameUserTransaction>::ctor_dtor
 
-void FUN_0067d800(void)
+void Netlib::TransactionClass<PCNetwork::GameUserTransaction>::ctor_dtor(void)
 
 {
   int iVar1;
@@ -1435,42 +1437,42 @@ void FUN_0067d800(void)
   puVar2 = DAT_019419d8;
   uStack_4 = 0;
   if (DAT_019419d8 != (undefined4 *)0x0) {
-    *DAT_019419d8 = Netlib::TransactionClass<PCNetwork::PartyUserTransaction>::vftable;
+    *DAT_019419d8 = TransactionClass<PCNetwork::PartyUserTransaction>::vftable;
     FUN_00658e40(puVar2);
     DAT_019419d8 = (undefined4 *)0x0;
     (**(code **)(*DAT_0153caa8 + 0x10))(puVar2,0x39);
   }
   puVar2 = DAT_01941998;
   if (DAT_01941998 != (undefined4 *)0x0) {
-    *DAT_01941998 = Netlib::TransactionClass<PCNetwork::PartyClientTransaction>::vftable;
+    *DAT_01941998 = TransactionClass<PCNetwork::PartyClientTransaction>::vftable;
     FUN_00658e40(puVar2);
     DAT_01941998 = (undefined4 *)0x0;
     (**(code **)(*DAT_0153caa8 + 0x10))(puVar2,0x39);
   }
   puVar2 = DAT_01941994;
   if (DAT_01941994 != (undefined4 *)0x0) {
-    *DAT_01941994 = Netlib::TransactionClass<PCNetwork::PartyStateTransaction>::vftable;
+    *DAT_01941994 = TransactionClass<PCNetwork::PartyStateTransaction>::vftable;
     FUN_00658e40(puVar2);
     DAT_01941994 = (undefined4 *)0x0;
     (**(code **)(*DAT_0153caa8 + 0x10))(puVar2,0x39);
   }
   puVar2 = DAT_019417c0;
   if (DAT_019417c0 != (undefined4 *)0x0) {
-    *DAT_019417c0 = Netlib::TransactionClass<PCNetwork::GameUserTransaction>::vftable;
+    *DAT_019417c0 = vftable;
     FUN_00658e40(puVar2);
     DAT_019417c0 = (undefined4 *)0x0;
     (**(code **)(*DAT_0153caa8 + 0x10))(puVar2,0x39);
   }
   puVar2 = DAT_019418bc;
   if (DAT_019418bc != (undefined4 *)0x0) {
-    *DAT_019418bc = Netlib::TransactionClass<PCNetwork::GameClientTransaction>::vftable;
+    *DAT_019418bc = TransactionClass<PCNetwork::GameClientTransaction>::vftable;
     FUN_00658e40(puVar2);
     DAT_019418bc = (undefined4 *)0x0;
     (**(code **)(*DAT_0153caa8 + 0x10))(puVar2,0x39);
   }
   puVar2 = DAT_0194195c;
   if (DAT_0194195c != (undefined4 *)0x0) {
-    *DAT_0194195c = Netlib::TransactionClass<PCNetwork::GameStateTransaction>::vftable;
+    *DAT_0194195c = TransactionClass<PCNetwork::GameStateTransaction>::vftable;
     FUN_00658e40(puVar2);
     DAT_0194195c = (undefined4 *)0x0;
     (**(code **)(*DAT_0153caa8 + 0x10))(puVar2,0x39);
@@ -1490,7 +1492,7 @@ void FUN_0067d800(void)
   FUN_00632e20();
   iVar1 = FUN_00633280();
   if (iVar1 != 0) {
-    FUN_00633260();
+    Logger::ctor_dtor();
                     /* WARNING: Subroutine does not return */
     FUN_00466680(iVar1,DAT_011e86d8);
   }
@@ -1532,9 +1534,9 @@ void FUN_0067da40(void)
 
 
 
-// 0067daa0  FUN_0067daa0
+// 0067daa0  PCNetwork::PCNetworkManager::ctor_dtor
 
-void FUN_0067daa0(void)
+void PCNetwork::PCNetworkManager::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -1549,7 +1551,7 @@ void FUN_0067daa0(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = PCNetwork::PCNetworkManager::vftable;
+  *in_ECX = vftable;
   local_4 = 0;
   if (in_ECX[0x39] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(in_ECX[0x39] + -4));
@@ -1561,16 +1563,16 @@ void FUN_0067daa0(void)
   FUN_0067da40(uVar1);
   FUN_0069d7b0();
   local_4 = 0xffffffff;
-  FUN_004cd8b0();
+  Adept::Network::ctor_dtor();
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 0067db40  FUN_0067db40
+// 0067db40  PCNetwork::PCNetworkManager::vf01
 
-undefined1 FUN_0067db40(void)
+undefined1 PCNetwork::PCNetworkManager::vf01(void)
 
 {
   return 1;
@@ -1578,10 +1580,11 @@ undefined1 FUN_0067db40(void)
 
 
 
-// 0067db50  FUN_0067db50
+// 0067db50  PCNetwork::WrapperMessage::ctor_dtor
 
-void FUN_0067db50(int param_1,int param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5,
-                 undefined4 param_6)
+void PCNetwork::WrapperMessage::ctor_dtor
+               (int param_1,int param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5,
+               undefined4 param_6)
 
 {
   byte *pbVar1;
@@ -1625,11 +1628,11 @@ void FUN_0067db50(int param_1,int param_2,undefined4 param_3,undefined4 param_4,
     }
     pbVar1 = local_d8;
     local_d8 = (byte *)CONCAT31(local_d8._1_3_,*local_d8);
-    FUN_0067d130(local_d8,local_d4 + 0x98,pbVar1,uVar2);
+    std::bad_alloc::ctor_dtor(local_d8,local_d4 + 0x98,pbVar1,uVar2);
     local_c4 = param_6;
     local_4 = 0;
     FUN_0066a800(local_d0);
-    local_d0[0] = PCNetwork::WrapperMessage::vftable;
+    local_d0[0] = vftable;
     if (local_20 != 0) {
                     /* WARNING: Subroutine does not return */
       FUN_00466680(local_20,DAT_011e86d8);
@@ -1643,9 +1646,9 @@ LAB_0067dce3:
 
 
 
-// 0067dd10  FUN_0067dd10
+// 0067dd10  PCNetwork::WrapperMessage::ctor_dtor
 
-void FUN_0067dd10(int param_1,int param_2,char param_3)
+void PCNetwork::WrapperMessage::ctor_dtor(int param_1,int param_2,char param_3)
 
 {
   char cVar1;
@@ -1679,10 +1682,10 @@ void FUN_0067dd10(int param_1,int param_2,char param_3)
       if (fVar3 <= (float10)0.5) goto LAB_0067de43;
     }
     local_d8 = CONCAT31(local_d8._1_3_,*(undefined1 *)(param_2 + 0x38));
-    FUN_0067d130(local_d8,(int)local_d4 + 0x98,(undefined1 *)(param_2 + 0x38),uVar2);
+    std::bad_alloc::ctor_dtor(local_d8,(int)local_d4 + 0x98,(undefined1 *)(param_2 + 0x38),uVar2);
     local_4 = 0;
     FUN_0066a800(local_d0);
-    local_d0[0] = PCNetwork::WrapperMessage::vftable;
+    local_d0[0] = vftable;
     if (local_20 != 0) {
                     /* WARNING: Subroutine does not return */
       FUN_00466680(local_20,DAT_011e86d8);
@@ -1696,9 +1699,9 @@ LAB_0067de43:
 
 
 
-// 0067de70  FUN_0067de70
+// 0067de70  Netlib::TransactionClass<PCNetwork::GameUserTransaction>::vf00
 
-int * FUN_0067de70(void)
+int * Netlib::TransactionClass<PCNetwork::GameUserTransaction>::vf00(void)
 
 {
   int iVar1;
@@ -1710,7 +1713,7 @@ int * FUN_0067de70(void)
     (**(code **)(iRam00000000 + 4))(unaff_ESI);
     return (int *)0x0;
   }
-  piVar2 = (int *)FUN_0067cb80();
+  piVar2 = (int *)UserIdentifier::ctor_dtor();
   (**(code **)(*piVar2 + 4))(unaff_ESI);
   return piVar2;
 }
@@ -1768,9 +1771,9 @@ void FUN_0067df30(void)
 
 
 
-// 0067df60  FUN_0067df60
+// 0067df60  Netlib::TransactionClass<PCNetwork::GameClientTransaction>::vf00
 
-int * FUN_0067df60(void)
+int * Netlib::TransactionClass<PCNetwork::GameClientTransaction>::vf00(void)
 
 {
   int iVar1;
@@ -1782,16 +1785,16 @@ int * FUN_0067df60(void)
     (**(code **)(iRam00000000 + 4))(unaff_ESI);
     return (int *)0x0;
   }
-  piVar2 = (int *)FUN_0067cce0();
+  piVar2 = (int *)NetworkAddress::ctor_dtor();
   (**(code **)(*piVar2 + 4))(unaff_ESI);
   return piVar2;
 }
 
 
 
-// 0067dfc0  FUN_0067dfc0
+// 0067dfc0  Netlib::TransactionClass<PCNetwork::PartyStateTransaction>::vf00
 
-int * FUN_0067dfc0(void)
+int * Netlib::TransactionClass<PCNetwork::PartyStateTransaction>::vf00(void)
 
 {
   int iVar1;
@@ -1803,16 +1806,16 @@ int * FUN_0067dfc0(void)
     (**(code **)(iRam00000000 + 4))(unaff_ESI);
     return (int *)0x0;
   }
-  piVar2 = (int *)FUN_0067ce20();
+  piVar2 = (int *)KeyPair::ctor_dtor();
   (**(code **)(*piVar2 + 4))(unaff_ESI);
   return piVar2;
 }
 
 
 
-// 0067e020  FUN_0067e020
+// 0067e020  Netlib::TransactionClass<PCNetwork::PartyClientTransaction>::vf00
 
-int * FUN_0067e020(void)
+int * Netlib::TransactionClass<PCNetwork::PartyClientTransaction>::vf00(void)
 
 {
   int iVar1;
@@ -1824,16 +1827,16 @@ int * FUN_0067e020(void)
     (**(code **)(iRam00000000 + 4))(unaff_ESI);
     return (int *)0x0;
   }
-  piVar2 = (int *)FUN_0067cf80();
+  piVar2 = (int *)NetworkAddress::ctor_dtor();
   (**(code **)(*piVar2 + 4))(unaff_ESI);
   return piVar2;
 }
 
 
 
-// 0067e080  FUN_0067e080
+// 0067e080  Netlib::TransactionClass<PCNetwork::PartyUserTransaction>::vf00
 
-int * FUN_0067e080(void)
+int * Netlib::TransactionClass<PCNetwork::PartyUserTransaction>::vf00(void)
 
 {
   int iVar1;
@@ -1845,16 +1848,16 @@ int * FUN_0067e080(void)
     (**(code **)(iRam00000000 + 4))(unaff_ESI);
     return (int *)0x0;
   }
-  piVar2 = (int *)FUN_0067d030();
+  piVar2 = (int *)UserIdentifier::ctor_dtor();
   (**(code **)(*piVar2 + 4))(unaff_ESI);
   return piVar2;
 }
 
 
 
-// 0067e170  FUN_0067e170
+// 0067e170  std::bad_alloc::ctor_dtor
 
-void FUN_0067e170(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -1863,7 +1866,7 @@ void FUN_0067e170(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x80,DAT_0193e158);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010ff030,1);
-    local_c[0] = std::bad_alloc::vftable;
+    local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
   }
@@ -1881,9 +1884,9 @@ void FUN_0067e170(void)
 
 
 
-// 0067e1f0  FUN_0067e1f0
+// 0067e1f0  std::bad_alloc::ctor_dtor
 
-void FUN_0067e1f0(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -1892,7 +1895,7 @@ void FUN_0067e1f0(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x150,DAT_0193e158);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010ff030,1);
-    local_c[0] = std::bad_alloc::vftable;
+    local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
   }
@@ -1910,9 +1913,9 @@ void FUN_0067e1f0(void)
 
 
 
-// 0067e280  FUN_0067e280
+// 0067e280  std::bad_alloc::ctor_dtor
 
-void FUN_0067e280(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -1921,7 +1924,7 @@ void FUN_0067e280(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x18,DAT_0193e158);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010ff030,1);
-    local_c[0] = std::bad_alloc::vftable;
+    local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
   }
@@ -2010,16 +2013,16 @@ void FUN_0067e330(int param_1)
 
 
 
-// 0067e3b0  FUN_0067e3b0
+// 0067e3b0  Netlib::KeyPair::ctor_dtor
 
-void FUN_0067e3b0(void)
+void Netlib::KeyPair::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
-  in_ECX[1] = Netlib::NetworkTrunkPortAddress::vftable;
+  in_ECX[1] = NetworkTrunkPortAddress::vftable;
   *(undefined1 *)(in_ECX + 2) = 0;
-  in_ECX[0x12] = Netlib::NetworkAddress::vftable;
+  in_ECX[0x12] = NetworkAddress::vftable;
   *(undefined1 *)(in_ECX + 0x13) = 0;
   *(undefined1 *)(in_ECX + 0x23) = 1;
   in_ECX[0x2d] = 4;
@@ -2027,9 +2030,9 @@ void FUN_0067e3b0(void)
   in_ECX[0x42] = 0;
   in_ECX[0x43] = 0x80000000;
   *(undefined1 *)(in_ECX + 0x31) = 0;
-  in_ECX[0x30] = Netlib::DyconetConnectionIdentifier::vftable;
+  in_ECX[0x30] = DyconetConnectionIdentifier::vftable;
   *(undefined1 *)(in_ECX + 0x45) = 0;
-  in_ECX[0x44] = Netlib::KeyPair::vftable;
+  in_ECX[0x44] = vftable;
   *(undefined1 *)(in_ECX + 0x55) = 1;
   *(undefined1 *)((int)in_ECX + 0x15e) = 1;
   in_ECX[0x6e] = 3;
@@ -2068,9 +2071,9 @@ void FUN_0067e440(void)
 
 
 
-// 0067e4d0  FUN_0067e4d0
+// 0067e4d0  Netlib::PortAddress::ctor_dtor
 
-void FUN_0067e4d0(undefined4 param_1)
+void Netlib::PortAddress::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -2081,21 +2084,21 @@ void FUN_0067e4d0(undefined4 param_1)
   in_ECX[4] = 0;
   in_ECX[5] = 0x80000000;
   *(undefined1 *)(in_ECX + 7) = 0;
-  in_ECX[6] = Netlib::PortAddress::vftable;
+  in_ECX[6] = vftable;
   in_ECX[0x17] = 0x80000000;
   in_ECX[0x18] = 0;
   in_ECX[0x19] = 0x80000000;
   *in_ECX = PCNetwork::AdvertisedGameMessage::vftable;
-  FUN_0067e3b0();
+  KeyPair::ctor_dtor();
   FUN_0067d230(param_1);
   return;
 }
 
 
 
-// 0067e530  FUN_0067e530
+// 0067e530  PCNetwork::AdvertisedGameMessage::vf03
 
-void FUN_0067e530(void)
+void PCNetwork::AdvertisedGameMessage::vf03(void)
 
 {
   void *in_ECX;
@@ -2106,9 +2109,9 @@ void FUN_0067e530(void)
 
 
 
-// 0067e5a0  FUN_0067e5a0
+// 0067e5a0  Netlib::PortAddress::ctor_dtor
 
-void FUN_0067e5a0(undefined4 param_1)
+void Netlib::PortAddress::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -2119,12 +2122,12 @@ void FUN_0067e5a0(undefined4 param_1)
   in_ECX[4] = 0;
   in_ECX[5] = 0x80000000;
   *(undefined1 *)(in_ECX + 7) = 0;
-  in_ECX[6] = Netlib::PortAddress::vftable;
+  in_ECX[6] = vftable;
   in_ECX[0x17] = 0x80000000;
   in_ECX[0x18] = 0;
   in_ECX[0x19] = 0x80000000;
   *in_ECX = PCNetwork::AdvertisedGameMessage::vftable;
-  FUN_0067e3b0();
+  KeyPair::ctor_dtor();
   memset(in_ECX + 0x1a,0,0x1c0);
   return;
 }
@@ -2140,7 +2143,7 @@ void FUN_0067e600(void)
   
   *in_ECX = 0;
   in_ECX[1] = 0;
-  FUN_0067e3b0();
+  Netlib::KeyPair::ctor_dtor();
   in_ECX[0x77] = 0;
   in_ECX[0x78] = 0;
   in_ECX[0x76] = 0;
@@ -2158,7 +2161,7 @@ void FUN_0067e630(undefined4 param_1,undefined4 param_2,undefined4 param_3)
   
   *in_ECX = 0;
   in_ECX[1] = 0;
-  FUN_0067e3b0();
+  Netlib::KeyPair::ctor_dtor();
   in_ECX[2] = param_3;
   in_ECX[0x76] = 0;
   in_ECX[0x78] = 0;
@@ -2181,7 +2184,7 @@ void FUN_0067e690(undefined4 param_1)
   
   *in_ECX = 0;
   in_ECX[1] = 0;
-  FUN_0067e3b0();
+  Netlib::KeyPair::ctor_dtor();
   FUN_0067d340(param_1);
   return;
 }
@@ -2208,9 +2211,9 @@ void FUN_0067e6c0(undefined4 param_1)
 
 
 
-// 0067e710  FUN_0067e710
+// 0067e710  Netlib::UserIdentifier::ctor_dtor
 
-void FUN_0067e710(void)
+void Netlib::UserIdentifier::ctor_dtor(void)
 
 {
   DWORD DVar1;
@@ -2224,10 +2227,10 @@ void FUN_0067e710(void)
   puStack_8 = &LAB_00e4707c;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_004cd890(DAT_01106d90 ^ (uint)(auStackY_9c + 0x84));
+  Adept::Network::ctor_dtor(DAT_01106d90 ^ (uint)(auStackY_9c + 0x84));
   local_4 = 0;
   *in_ECX = PCNetwork::PCNetworkManager::vftable;
-  FUN_0069d380();
+  ::w_InitializeCriticalSection();
   in_ECX[0x14] = 0;
   in_ECX[0x1b] = 0;
   in_ECX[0x1c] = 0;
@@ -2235,7 +2238,7 @@ void FUN_0067e710(void)
   in_ECX[0x36] = 0;
   in_ECX[0x37] = 0x80000000;
   *(undefined1 *)(in_ECX + 0x25) = 0;
-  in_ECX[0x24] = Netlib::UserIdentifier::vftable;
+  in_ECX[0x24] = vftable;
   in_ECX[0x39] = 0;
   in_ECX[0x47] = in_ECX[0x47] & 0xffff7000 | 0x7000;
   *(undefined1 *)((int)in_ECX + 0x11e) = 0;
@@ -2251,7 +2254,7 @@ void FUN_0067e710(void)
   in_ECX[0x49] = in_ECX[0x49] & 0xffffff | 0x20000000;
   local_4 = CONCAT31(local_4._1_3_,3);
   *(undefined8 *)(in_ECX + 0x42) = 0;
-  FUN_006a1bb0();
+  PCNetworkManager::PCNetworkManager();
   in_ECX[0x44] = 0;
   in_ECX[0x45] = 0;
   *(undefined8 *)(in_ECX + 0x3c) = 0;
@@ -2284,14 +2287,14 @@ void FUN_0067e710(void)
 
 
 
-// 0067e950  FUN_0067e950
+// 0067e950  PCNetwork::PCNetworkManager::vf00
 
-void FUN_0067e950(byte param_1)
+void PCNetwork::PCNetworkManager::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_0067daa0();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -2319,7 +2322,7 @@ void FUN_0067e980(undefined4 param_1)
                               &PCNetwork::GameClient::RTTI_Type_Descriptor,0);
       iVar1 = *(int *)(iVar1 + 0xbc);
       if (((*(uint *)(iVar3 + 0xb28) >> 4 & 1) != 0) && (*(char *)(iVar3 + 0x1b0) == '\0')) {
-        FUN_0067db50(iVar3,param_1,1,0,0,0);
+        PCNetwork::WrapperMessage::ctor_dtor(iVar3,param_1,1,0,0,0);
       }
     }
   }
@@ -2344,7 +2347,7 @@ void FUN_0067ea10(undefined4 param_1)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   if (DAT_0193e588 == 7) {
-    FUN_0067db50(DAT_0193f65c,param_1,1,0,0,0);
+    PCNetwork::WrapperMessage::ctor_dtor(DAT_0193f65c,param_1,1,0,0,0);
     ExceptionList = local_c;
     return;
   }
@@ -2388,7 +2391,7 @@ void FUN_0067eb10(int param_1)
     if (cVar1 != '\0') {
       iVar2 = FUN_00680ca0(param_1 + 0x60);
       uVar3 = FUN_00680d90(iVar2 + 0xa8);
-      FUN_0067db50(uVar3,param_1,1,0,0,0);
+      PCNetwork::WrapperMessage::ctor_dtor(uVar3,param_1,1,0,0,0);
     }
   }
   return;
@@ -2396,9 +2399,9 @@ void FUN_0067eb10(int param_1)
 
 
 
-// 0067eb70  FUN_0067eb70
+// 0067eb70  std::bad_alloc::ctor_dtor
 
-void FUN_0067eb70(undefined4 param_1)
+void std::bad_alloc::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *puVar1;
@@ -2425,7 +2428,7 @@ void FUN_0067eb70(undefined4 param_1)
                                (DAT_01278c34 + 0x11c + *(int *)(DAT_01278c34 + 0x118) * 4));
   if (puVar4 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_50,&PTR_s_bad_allocation_010ff030,1);
-    local_50[0] = std::bad_alloc::vftable;
+    local_50[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_50,(ThrowInfo *)&DAT_01050758);
   }
@@ -2440,7 +2443,7 @@ void FUN_0067eb70(undefined4 param_1)
   puVar4[0x16] = 0;
   puVar4[0x18] = 0;
   FUN_0067e330(param_1);
-  FUN_0065e170(puVar4[0x15],puVar4[0x16],puVar4[0x17]);
+  Netlib::Bitstream::ctor_dtor(puVar4[0x15],puVar4[0x16],puVar4[0x17]);
   local_44[0] = Memory::Bitstream::vftable;
   uVar6 = 0;
   local_4 = 0;
@@ -2451,7 +2454,7 @@ void FUN_0067eb70(undefined4 param_1)
     FUN_004cdc70(local_44,uVar6,*(undefined1 *)(puVar4 + 0x14));
   }
   uVar5 = (**(code **)(*DAT_01277b7c + 0xd0))();
-  FUN_0065d160();
+  Netlib::Bitstream::vf05();
   (**(code **)(*in_ECX + 0x34))(uVar5,*(undefined1 *)(puVar4 + 0x14),uVar6,local_44,0);
   FUN_0065d1c0();
   if (puVar4[0x18] == 0) {
@@ -2496,7 +2499,7 @@ void FUN_0067ed20(void)
   if ((((DAT_0193e588 == 7) &&
        (cVar2 = FUN_0063d190(DAT_01106d90 ^ (uint)(local_3fc + -5)), cVar2 != '\0')) &&
       (DAT_0193e588 != 0)) && (DAT_0193e52c == 0)) {
-    FUN_0067e3b0();
+    Netlib::KeyPair::ctor_dtor();
     local_3fc[1] = 0x41444731;
     FUN_00454d40(DAT_0193f65c + 0xe4);
     FUN_0050edd0(&DAT_0193f288);
@@ -2515,7 +2518,7 @@ void FUN_0067ed20(void)
     if (*(uint *)(DAT_01279fd8 + 0x2d0) < 4) {
       uVar1 = *(uint *)(DAT_01279fd8 + 0x2d0);
 LAB_0067ee93:
-      FUN_00467860(uVar1 * 0x40 + 0x178 + iVar3);
+      std::bad_alloc::ctor_dtor(uVar1 * 0x40 + 0x178 + iVar3);
     }
     else {
       local_400 = 0;
@@ -2528,13 +2531,13 @@ LAB_0067ee93:
         local_400 = local_400 + 1;
       } while ((int)local_400 < 4);
     }
-    FUN_00679580(local_288,&DAT_00f10e58,local_404);
+    w__vswprintf_c_l(local_288,&DAT_00f10e58,local_404);
     local_248 = *(undefined4 *)(in_ECX + 0x108);
     local_244 = *(undefined4 *)(in_ECX + 0x10c);
     local_240 = DAT_0193e530;
     if ((DAT_0193e150 == 0) || (DVar5 = GetTickCount(), DAT_0193e150 + 1000 < DVar5)) {
       DAT_0193e150 = GetTickCount();
-      FUN_0067e4d0(local_3fc + 1);
+      Netlib::PortAddress::ctor_dtor(local_3fc + 1);
       FUN_0065fa90(local_238);
     }
     if ((local_404 != 0) && (LVar4 = InterlockedDecrement((LONG *)(local_404 + -4)), LVar4 == 0)) {
@@ -2549,9 +2552,9 @@ LAB_0067ee93:
 
 
 
-// 0067ef80  FUN_0067ef80
+// 0067ef80  Netlib::MessengerMessageClass<PCNetwork::AdvertisedGameMessage>::vf02
 
-int * FUN_0067ef80(int param_1)
+int * Netlib::MessengerMessageClass<PCNetwork::AdvertisedGameMessage>::vf02(int param_1)
 
 {
   void *pvVar1;
@@ -2563,7 +2566,7 @@ int * FUN_0067ef80(int param_1)
     _Memory = (int *)0x0;
   }
   else {
-    _Memory = (int *)FUN_0067e5a0(in_ECX);
+    _Memory = (int *)PortAddress::ctor_dtor(in_ECX);
   }
   (**(code **)(*_Memory + 0x10))(param_1);
   if (*(char *)(param_1 + 0x31) == '\0') {
@@ -2575,7 +2578,7 @@ int * FUN_0067ef80(int param_1)
 
 
 
-// 0067f000  FUN_0067f000
+// 0067f000  std::out_of_range::ctor_dtor
 
 /* WARNING: Removing unreachable block (ram,0x0067f10e) */
 /* WARNING: Removing unreachable block (ram,0x0067f11e) */
@@ -2589,7 +2592,7 @@ int * FUN_0067ef80(int param_1)
 /* WARNING: Removing unreachable block (ram,0x0067f140) */
 /* WARNING: Removing unreachable block (ram,0x0067f153) */
 
-void FUN_0067f000(undefined4 param_1,int *param_2)
+void std::out_of_range::ctor_dtor(undefined4 param_1,int *param_2)
 
 {
   undefined4 *puVar1;
@@ -2615,8 +2618,8 @@ void FUN_0067f000(undefined4 param_1,int *param_2)
     basic_string<char,std::char_traits<char>,std::allocator<char>_>
               (local_50,"invalid map/set<T> iterator");
     local_4 = 0;
-    FUN_00408aa0(local_50);
-    local_34[0] = std::out_of_range::vftable;
+    logic_error::ctor_dtor(local_50);
+    local_34[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_34,(ThrowInfo *)&DAT_010510f0);
   }
@@ -2738,7 +2741,7 @@ void FUN_0067f2b0(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_0067e170();
+  iVar1 = std::bad_alloc::ctor_dtor();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x79) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -2750,7 +2753,7 @@ void FUN_0067f2b0(void)
 
 
 
-// 0067f2f0  FUN_0067f2f0
+// 0067f2f0  std::out_of_range::ctor_dtor
 
 /* WARNING: Removing unreachable block (ram,0x0067f414) */
 /* WARNING: Removing unreachable block (ram,0x0067f424) */
@@ -2764,7 +2767,7 @@ void FUN_0067f2b0(void)
 /* WARNING: Removing unreachable block (ram,0x0067f449) */
 /* WARNING: Removing unreachable block (ram,0x0067f45c) */
 
-void FUN_0067f2f0(undefined4 param_1,int *param_2)
+void std::out_of_range::ctor_dtor(undefined4 param_1,int *param_2)
 
 {
   undefined4 *puVar1;
@@ -2790,8 +2793,8 @@ void FUN_0067f2f0(undefined4 param_1,int *param_2)
     basic_string<char,std::char_traits<char>,std::allocator<char>_>
               (local_50,"invalid map/set<T> iterator");
     local_4 = 0;
-    FUN_00408aa0(local_50);
-    local_34[0] = std::out_of_range::vftable;
+    logic_error::ctor_dtor(local_50);
+    local_34[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_34,(ThrowInfo *)&DAT_010510f0);
   }
@@ -2914,7 +2917,7 @@ void FUN_0067f630(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_0067e1f0();
+  iVar1 = std::bad_alloc::ctor_dtor();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x149) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -2926,7 +2929,7 @@ void FUN_0067f630(void)
 
 
 
-// 0067f670  FUN_0067f670
+// 0067f670  std::out_of_range::ctor_dtor
 
 /* WARNING: Removing unreachable block (ram,0x0067f77e) */
 /* WARNING: Removing unreachable block (ram,0x0067f78e) */
@@ -2940,7 +2943,7 @@ void FUN_0067f630(void)
 /* WARNING: Removing unreachable block (ram,0x0067f7b0) */
 /* WARNING: Removing unreachable block (ram,0x0067f7c3) */
 
-void FUN_0067f670(undefined4 param_1,int *param_2)
+void std::out_of_range::ctor_dtor(undefined4 param_1,int *param_2)
 
 {
   undefined4 *puVar1;
@@ -2966,8 +2969,8 @@ void FUN_0067f670(undefined4 param_1,int *param_2)
     basic_string<char,std::char_traits<char>,std::allocator<char>_>
               (local_50,"invalid map/set<T> iterator");
     local_4 = 0;
-    FUN_00408aa0(local_50);
-    local_34[0] = std::out_of_range::vftable;
+    logic_error::ctor_dtor(local_50);
+    local_34[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_34,(ThrowInfo *)&DAT_010510f0);
   }
@@ -3089,7 +3092,7 @@ void FUN_0067f920(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_0067e280();
+  iVar1 = std::bad_alloc::ctor_dtor();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x15) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -3101,20 +3104,20 @@ void FUN_0067f920(void)
 
 
 
-// 0067f9c0  FUN_0067f9c0
+// 0067f9c0  PCNetwork::WrapperMessage::vf02
 
-void FUN_0067f9c0(void)
+void PCNetwork::WrapperMessage::vf02(void)
 
 {
-  FUN_0067eb70();
+  std::bad_alloc::ctor_dtor();
   return;
 }
 
 
 
-// 0067f9d0  FUN_0067f9d0
+// 0067f9d0  PCNetwork::PCNetworkManager::vf09
 
-undefined1 FUN_0067f9d0(void)
+undefined1 PCNetwork::PCNetworkManager::vf09(void)
 
 {
   if (DAT_0127a049 != '\0') {
@@ -3134,7 +3137,7 @@ void FUN_0067f9f0(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_0067e170();
+  iVar1 = std::bad_alloc::ctor_dtor();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x79) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -3195,7 +3198,7 @@ void FUN_0067fa20(undefined4 *param_1,int *param_2,int *param_3)
         }
       }
     }
-    FUN_0067f000(&param_2,piVar3);
+    std::out_of_range::ctor_dtor(&param_2,piVar3);
     piVar3 = piVar6;
   }
   *param_1 = piVar3;
@@ -3212,7 +3215,7 @@ void FUN_0067fb20(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_0067e1f0();
+  iVar1 = std::bad_alloc::ctor_dtor();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x149) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -3246,7 +3249,7 @@ void FUN_0067fb50(undefined4 *param_1,int *param_2,int *param_3)
   }
   while (param_2 != piVar2) {
     FUN_0067af60();
-    FUN_0067f2f0(&param_3,param_2);
+    std::out_of_range::ctor_dtor(&param_3,param_2);
   }
   *param_1 = param_2;
   return;
@@ -3262,7 +3265,7 @@ void FUN_0067fc10(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_0067e280();
+  iVar1 = std::bad_alloc::ctor_dtor();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x15) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -3323,7 +3326,7 @@ void FUN_0067fc40(undefined4 *param_1,int *param_2,int *param_3)
         }
       }
     }
-    FUN_0067f670(&param_2,piVar3);
+    std::out_of_range::ctor_dtor(&param_2,piVar3);
     piVar3 = piVar6;
   }
   *param_1 = piVar3;
@@ -3385,7 +3388,7 @@ void FUN_0067fec0(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_0067e170();
+  iVar1 = std::bad_alloc::ctor_dtor();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x79) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -3405,7 +3408,7 @@ void FUN_0067fef0(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_0067e1f0();
+  iVar1 = std::bad_alloc::ctor_dtor();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x149) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -3425,7 +3428,7 @@ void FUN_0067ff20(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_0067e280();
+  iVar1 = std::bad_alloc::ctor_dtor();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x15) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -3453,7 +3456,7 @@ void FUN_0067ff50(void)
   puStack_8 = &LAB_00e47201;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  iVar1 = FUN_0067e170(DAT_01106d90 ^ (uint)(auStackY_a4 + 0x84));
+  iVar1 = std::bad_alloc::ctor_dtor(DAT_01106d90 ^ (uint)(auStackY_a4 + 0x84));
   *(int *)(in_ECX + 0xc) = iVar1;
   *(undefined1 *)(iVar1 + 0x79) = 1;
   *(int *)(*(int *)(in_ECX + 0xc) + 4) = *(int *)(in_ECX + 0xc);
@@ -3461,7 +3464,7 @@ void FUN_0067ff50(void)
   *(int *)(*(int *)(in_ECX + 0xc) + 8) = *(int *)(in_ECX + 0xc);
   *(undefined4 *)(in_ECX + 0x10) = 0;
   local_4 = 0;
-  iVar1 = FUN_0067e1f0();
+  iVar1 = std::bad_alloc::ctor_dtor();
   *(int *)(in_ECX + 0x18) = iVar1;
   *(undefined1 *)(iVar1 + 0x149) = 1;
   *(int *)(*(int *)(in_ECX + 0x18) + 4) = *(int *)(in_ECX + 0x18);
@@ -3469,7 +3472,7 @@ void FUN_0067ff50(void)
   *(int *)(*(int *)(in_ECX + 0x18) + 8) = *(int *)(in_ECX + 0x18);
   *(undefined4 *)(in_ECX + 0x1c) = 0;
   local_4._0_1_ = 1;
-  iVar1 = FUN_0067e280();
+  iVar1 = std::bad_alloc::ctor_dtor();
   *(int *)(in_ECX + 0x24) = iVar1;
   *(undefined1 *)(iVar1 + 0x15) = 1;
   *(int *)(*(int *)(in_ECX + 0x24) + 4) = *(int *)(in_ECX + 0x24);
@@ -3551,9 +3554,9 @@ void FUN_00680020(void)
 
 
 
-// 00680054  FUN_00680054
+// 00680054  Adept::ComponentClassData::vf02
 
-void FUN_00680054(void)
+void Adept::ComponentClassData::vf02(void)
 
 {
   undefined1 uVar1;
@@ -3610,9 +3613,9 @@ void FUN_00680054(void)
 
 
 
-// 006801a0  FUN_006801a0
+// 006801a0  Netlib::Transaction::ctor_dtor
 
-void FUN_006801a0(void)
+void Netlib::Transaction::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -3644,19 +3647,19 @@ void FUN_006801a0(void)
       FUN_00466680(in_ECX[0x3a] + -4,DAT_011e86d8);
     }
   }
-  *in_ECX = Netlib::Transaction::vftable;
+  *in_ECX = vftable;
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 00680260  FUN_00680260
+// 00680260  PCNetwork::GameStateTransaction::vf00
 
-void FUN_00680260(byte param_1)
+void PCNetwork::GameStateTransaction::vf00(byte param_1)
 
 {
-  FUN_006801a0();
+  Netlib::Transaction::ctor_dtor();
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();
   }
@@ -3665,9 +3668,9 @@ void FUN_00680260(byte param_1)
 
 
 
-// 00680290  FUN_00680290
+// 00680290  Netlib::TransactionClass<PCNetwork::GameStateTransaction>::vf00
 
-int * FUN_00680290(void)
+int * Netlib::TransactionClass<PCNetwork::GameStateTransaction>::vf00(void)
 
 {
   void *pvVar1;
@@ -3710,7 +3713,8 @@ int FUN_00680310(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefi
   bVar2 = DAT_0193e154 == 0;
   DAT_0193e154 = iVar1;
   if (bVar2) {
-    FUN_0067d460(param_1,param_2,param_3,param_4,param_5,param_6,param_7,param_8,param_9);
+    std::bad_alloc::ctor_dtor
+              (param_1,param_2,param_3,param_4,param_5,param_6,param_7,param_8,param_9);
     FUN_00684b30();
     FUN_00690930();
   }
@@ -3728,7 +3732,7 @@ int FUN_00680370(void)
   if (DAT_0193e154 == 0) {
     FUN_0068dbc0();
     FUN_00682790();
-    FUN_0067d800();
+    Netlib::TransactionClass<PCNetwork::GameUserTransaction>::ctor_dtor();
   }
   return DAT_0193e154;
 }
@@ -3751,9 +3755,9 @@ uint FUN_00680440(int param_1)
 
 
 
-// 00680780  FUN_00680780
+// 00680780  Netlib::Moniker::ctor_dtor
 
-void FUN_00680780(undefined4 *param_1)
+void Netlib::Moniker::ctor_dtor(undefined4 *param_1)
 
 {
   undefined4 *in_ECX;
@@ -3767,7 +3771,7 @@ void FUN_00680780(undefined4 *param_1)
     puVar1 = param_1 + 0x11;
   }
   in_ECX[0x11] = *puVar1;
-  *in_ECX = Netlib::Moniker::vftable;
+  *in_ECX = vftable;
   iVar2 = 0x10;
   puVar1 = in_ECX;
   while( true ) {
@@ -4060,15 +4064,15 @@ undefined1 FUN_00680cf0(void)
 
 
 
-// 00680d00  FUN_00680d00
+// 00680d00  PCNetwork::GameConnection::vf10
 
-void FUN_00680d00(void)
+void PCNetwork::GameConnection::vf10(void)
 
 {
   char cVar1;
   int in_ECX;
   
-  FUN_0063d460();
+  Netlib::DyconetConnection::vf10();
   cVar1 = FUN_0063d190();
   if (cVar1 != '\0') {
     FUN_00633ff0(*(undefined1 *)(in_ECX + 0x1140));
@@ -4115,9 +4119,9 @@ void FUN_00680d90(undefined4 param_1)
 
 
 
-// 00680e00  FUN_00680e00
+// 00680e00  PCNetwork::GameConnection::vf0E
 
-void FUN_00680e00(int param_1)
+void PCNetwork::GameConnection::vf0E(int param_1)
 
 {
   int iVar1;
@@ -4134,7 +4138,7 @@ void FUN_00680e00(int param_1)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -0x12);
   ExceptionList = &local_c;
-  FUN_0063d240(param_1);
+  Netlib::DyconetConnection::vf0E(param_1);
   piVar3 = DAT_0193e184;
   if (DAT_0193e184 == (int *)0x0) {
     FUN_00471d60(uVar2);
@@ -4177,9 +4181,9 @@ void FUN_00680e00(int param_1)
 
 
 
-// 00680f50  FUN_00680f50
+// 00680f50  PCNetwork::GameConnection::vf0F
 
-void FUN_00680f50(int param_1)
+void PCNetwork::GameConnection::vf0F(int param_1)
 
 {
   int iVar1;
@@ -4195,7 +4199,7 @@ void FUN_00680f50(int param_1)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   FUN_0072c980(param_1,DAT_01106d90 ^ (int)register0x00000010 - 0x1cU);
-  FUN_0063d320(param_1);
+  Netlib::DyconetConnection::vf0F(param_1);
   piVar3 = DAT_0193e198;
   if (DAT_0193e198 == (int *)0x0) {
     FUN_00471d60();
@@ -4230,33 +4234,33 @@ void FUN_00680f50(int param_1)
 
 
 
-// 00681060  FUN_00681060
+// 00681060  PCNetwork::GameConnection::vf17
 
-void FUN_00681060(void)
+void PCNetwork::GameConnection::vf17(void)
 
 {
-  FUN_0064cdc0();
+  Netlib::DyconetConnection::vf17();
   FUN_0069faa0();
   return;
 }
 
 
 
-// 00681080  FUN_00681080
+// 00681080  PCNetwork::GameConnection::vf16
 
-void FUN_00681080(undefined4 param_1)
+void PCNetwork::GameConnection::vf16(undefined4 param_1)
 
 {
-  FUN_0064cf00(param_1);
+  Netlib::DyconetConnection::vf16(param_1);
   FUN_006a0200(param_1);
   return;
 }
 
 
 
-// 006810a0  FUN_006810a0
+// 006810a0  PCNetwork::GameConnection::vf04
 
-void FUN_006810a0(void)
+void PCNetwork::GameConnection::vf04(void)
 
 {
   int in_ECX;
@@ -4267,12 +4271,12 @@ void FUN_006810a0(void)
 
 
 
-// 006810c0  thunk_FUN_0064f0b0
+// 006810c0  Netlib::DyconetConnection::vf18
 // (thunk/external - skipped)
 
-// 006810d0  FUN_006810d0
+// 006810d0  PCNetwork::GameConnection::vf1A
 
-void FUN_006810d0(void)
+void PCNetwork::GameConnection::vf1A(void)
 
 {
   undefined4 *puVar1;
@@ -4487,9 +4491,9 @@ void FUN_00681370(void)
 
 
 
-// 00681490  FUN_00681490
+// 00681490  PCNetwork::GameConnection::vf09
 
-int FUN_00681490(void)
+int PCNetwork::GameConnection::vf09(void)
 
 {
   int iVar1;
@@ -4597,9 +4601,9 @@ int FUN_006818c0(void)
 
 
 
-// 00681a90  FUN_00681a90
+// 00681a90  std::length_error::ctor_dtor
 
-void FUN_00681a90(void)
+void std::length_error::ctor_dtor(void)
 
 {
   basic_string<char,std::char_traits<char>,std::allocator<char>_> local_50 [28];
@@ -4615,17 +4619,17 @@ void FUN_00681a90(void)
   std::basic_string<char,std::char_traits<char>,std::allocator<char>_>::
   basic_string<char,std::char_traits<char>,std::allocator<char>_>(local_50,"vector<T> too long");
   local_4 = 0;
-  FUN_00408aa0(local_50);
-  local_34[0] = std::length_error::vftable;
+  logic_error::ctor_dtor(local_50);
+  local_34[0] = vftable;
                     /* WARNING: Subroutine does not return */
   _CxxThrowException(local_34,(ThrowInfo *)&DAT_010509d0);
 }
 
 
 
-// 00681b10  FUN_00681b10
+// 00681b10  std::length_error::ctor_dtor
 
-void FUN_00681b10(void)
+void std::length_error::ctor_dtor(void)
 
 {
   basic_string<char,std::char_traits<char>,std::allocator<char>_> local_50 [28];
@@ -4641,17 +4645,17 @@ void FUN_00681b10(void)
   std::basic_string<char,std::char_traits<char>,std::allocator<char>_>::
   basic_string<char,std::char_traits<char>,std::allocator<char>_>(local_50,"vector<T> too long");
   local_4 = 0;
-  FUN_00408aa0(local_50);
-  local_34[0] = std::length_error::vftable;
+  logic_error::ctor_dtor(local_50);
+  local_34[0] = vftable;
                     /* WARNING: Subroutine does not return */
   _CxxThrowException(local_34,(ThrowInfo *)&DAT_010509d0);
 }
 
 
 
-// 00681b90  FUN_00681b90
+// 00681b90  std::length_error::ctor_dtor
 
-void FUN_00681b90(void)
+void std::length_error::ctor_dtor(void)
 
 {
   basic_string<char,std::char_traits<char>,std::allocator<char>_> local_50 [28];
@@ -4667,17 +4671,17 @@ void FUN_00681b90(void)
   std::basic_string<char,std::char_traits<char>,std::allocator<char>_>::
   basic_string<char,std::char_traits<char>,std::allocator<char>_>(local_50,"vector<T> too long");
   local_4 = 0;
-  FUN_00408aa0(local_50);
-  local_34[0] = std::length_error::vftable;
+  logic_error::ctor_dtor(local_50);
+  local_34[0] = vftable;
                     /* WARNING: Subroutine does not return */
   _CxxThrowException(local_34,(ThrowInfo *)&DAT_010509d0);
 }
 
 
 
-// 00681dc0  FUN_00681dc0
+// 00681dc0  std::bad_alloc::ctor_dtor
 
-void FUN_00681dc0(char *param_1)
+void std::bad_alloc::ctor_dtor(char *param_1)
 
 {
   int iVar1;
@@ -4692,7 +4696,7 @@ void FUN_00681dc0(char *param_1)
     if ((uint)(0xffffffff / ZEXT48(param_1)) < 0xa0) {
       param_1 = (char *)0x0;
       std::exception::exception((exception *)local_c,&param_1);
-      local_c[0] = std::bad_alloc::vftable;
+      local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
       _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
     }
@@ -4700,7 +4704,7 @@ void FUN_00681dc0(char *param_1)
   iVar1 = FUN_004665d0((int)pcVar2 * 0xa0,DAT_011e86d8);
   if (iVar1 == 0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010ff5f8,1);
-    local_c[0] = std::bad_alloc::vftable;
+    local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
   }
@@ -4709,9 +4713,9 @@ void FUN_00681dc0(char *param_1)
 
 
 
-// 00681e50  FUN_00681e50
+// 00681e50  std::bad_alloc::ctor_dtor
 
-void FUN_00681e50(char *param_1)
+void std::bad_alloc::ctor_dtor(char *param_1)
 
 {
   int iVar1;
@@ -4726,7 +4730,7 @@ void FUN_00681e50(char *param_1)
     if ((uint)(0xffffffff / ZEXT48(param_1)) < 0x58) {
       param_1 = (char *)0x0;
       std::exception::exception((exception *)local_c,&param_1);
-      local_c[0] = std::bad_alloc::vftable;
+      local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
       _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
     }
@@ -4734,7 +4738,7 @@ void FUN_00681e50(char *param_1)
   iVar1 = FUN_004665d0((int)pcVar2 * 0x58,DAT_011e86d8);
   if (iVar1 == 0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010ff5f8,1);
-    local_c[0] = std::bad_alloc::vftable;
+    local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
   }
@@ -4743,9 +4747,9 @@ void FUN_00681e50(char *param_1)
 
 
 
-// 00681ee0  FUN_00681ee0
+// 00681ee0  std::bad_alloc::ctor_dtor
 
-void FUN_00681ee0(char *param_1)
+void std::bad_alloc::ctor_dtor(char *param_1)
 
 {
   int iVar1;
@@ -4760,7 +4764,7 @@ void FUN_00681ee0(char *param_1)
     if ((uint)(0xffffffff / ZEXT48(param_1)) < 8) {
       param_1 = (char *)0x0;
       std::exception::exception((exception *)local_c,&param_1);
-      local_c[0] = std::bad_alloc::vftable;
+      local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
       _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
     }
@@ -4768,7 +4772,7 @@ void FUN_00681ee0(char *param_1)
   iVar1 = FUN_004665d0((int)pcVar2 * 8,DAT_011e86d8);
   if (iVar1 == 0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010ff5f8,1);
-    local_c[0] = std::bad_alloc::vftable;
+    local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
   }
@@ -4833,7 +4837,7 @@ void FUN_00682330(int param_1)
 {
   int in_ECX;
   
-  FUN_00667a10(param_1);
+  Netlib::Message::vf01(param_1);
   if (*(int *)(param_1 + 4) == 2) {
     FUN_0062f9a0();
   }
@@ -4856,9 +4860,9 @@ void FUN_00682330(int param_1)
 
 
 
-// 006823a0  FUN_006823a0
+// 006823a0  Netlib::Moniker::ctor_dtor
 
-void FUN_006823a0(undefined4 param_1,undefined4 *param_2,undefined4 param_3)
+void Netlib::Moniker::ctor_dtor(undefined4 param_1,undefined4 *param_2,undefined4 param_3)
 
 {
   undefined4 *in_ECX;
@@ -4876,13 +4880,13 @@ void FUN_006823a0(undefined4 param_1,undefined4 *param_2,undefined4 param_3)
   }
   in_ECX[0x18] = *puVar1;
   in_ECX[0x19] = puVar1[1];
-  in_ECX[6] = Netlib::Moniker::vftable;
+  in_ECX[6] = vftable;
   puVar1 = in_ECX + 7;
   for (iVar2 = 0x10; param_2 = param_2 + 1, iVar2 != 0; iVar2 = iVar2 + -1) {
     *puVar1 = *param_2;
     puVar1 = puVar1 + 1;
   }
-  in_ECX[6] = Netlib::UserIdentifier::vftable;
+  in_ECX[6] = UserIdentifier::vftable;
   in_ECX[4] = param_3;
   return;
 }
@@ -4907,7 +4911,7 @@ void FUN_00682480(int param_1)
 {
   int in_ECX;
   
-  FUN_00667a10(param_1);
+  Netlib::Message::vf01(param_1);
   if (*(int *)(param_1 + 4) == 2) {
     FUN_0062f9a0();
   }
@@ -4924,9 +4928,9 @@ void FUN_00682480(int param_1)
 
 
 
-// 006824e0  FUN_006824e0
+// 006824e0  Netlib::Moniker::ctor_dtor
 
-void FUN_006824e0(undefined4 param_1,undefined4 *param_2)
+void Netlib::Moniker::ctor_dtor(undefined4 param_1,undefined4 *param_2)
 
 {
   undefined4 *in_ECX;
@@ -4943,13 +4947,13 @@ void FUN_006824e0(undefined4 param_1,undefined4 *param_2)
   }
   in_ECX[0x16] = *puVar1;
   in_ECX[0x17] = puVar1[1];
-  in_ECX[4] = Netlib::Moniker::vftable;
+  in_ECX[4] = vftable;
   puVar1 = in_ECX + 5;
   for (iVar2 = 0x10; param_2 = param_2 + 1, iVar2 != 0; iVar2 = iVar2 + -1) {
     *puVar1 = *param_2;
     puVar1 = puVar1 + 1;
   }
-  in_ECX[4] = Netlib::UserIdentifier::vftable;
+  in_ECX[4] = UserIdentifier::vftable;
   return;
 }
 
@@ -4973,7 +4977,7 @@ void FUN_00682580(int param_1)
 {
   int in_ECX;
   
-  FUN_00667a10(param_1);
+  Netlib::Message::vf01(param_1);
   if (*(int *)(param_1 + 4) == 2) {
     FUN_0062f9a0();
     return;
@@ -5006,7 +5010,7 @@ uint FUN_006825d0(undefined4 *param_1)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   uVar4 = *param_1;
-  uVar2 = FUN_00668ef0(in_ECX + 0x30,DAT_01106d90 ^ (int)register0x00000010 - 0x1cU);
+  uVar2 = w_ResetEvent(in_ECX + 0x30,DAT_01106d90 ^ (int)register0x00000010 - 0x1cU);
   puVar7 = in_ECX + 0x40;
   iVar3 = Ordinal_5300(5,uVar4,0x10,0,in_ECX + 0x38,puVar7,uVar2);
   if (iVar3 == 0x3e5) {
@@ -5032,7 +5036,7 @@ uint FUN_006825d0(undefined4 *param_1)
     iVar1 = *piVar6;
     if ((((*(char *)(iVar1 + 9) != '\0') || (*(char *)(iVar1 + 10) != '\0')) ||
         (*(char *)(iVar1 + 0xb) != '\0')) && (*(int *)(iVar1 + 0x6c) <= piVar6[1])) {
-      uVar4 = FUN_00668f90();
+      uVar4 = w_Ordinal_1082();
       FUN_00472900(piVar6,"XSessionCreate failed with error = %08x, extended error = %08x",iVar3,
                    uVar4);
     }
@@ -5346,15 +5350,15 @@ undefined1 FUN_00682830(int param_1)
 
 
 
-// 00682c20  FUN_00682c20
+// 00682c20  PCNetwork::GameConnection::vf11
 
-void FUN_00682c20(void)
+void PCNetwork::GameConnection::vf11(void)
 
 {
   int *piVar1;
   
   piVar1 = DAT_01278c34;
-  FUN_0063d470();
+  Netlib::DyconetConnection::vf11();
   if ((char)piVar1[1] == '\0') {
     return;
   }
@@ -5366,11 +5370,12 @@ void FUN_00682c20(void)
 
 
 
-// 00682c40  FUN_00682c40
+// 00682c40  PCNetwork::GameConnection::vf0D
 
 undefined4
-FUN_00682c40(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-            undefined4 param_5)
+PCNetwork::GameConnection::vf0D
+          (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+          undefined4 param_5)
 
 {
   int iVar1;
@@ -5393,7 +5398,8 @@ FUN_00682c40(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4
     ExceptionList = unaff_ESI;
     return 0;
   }
-  uVar2 = FUN_0069e2a0(in_ECX,uStack_4,unaff_retaddr,param_3,param_1,param_2,param_4,param_5);
+  uVar2 = GameClient::ctor_dtor
+                    (in_ECX,uStack_4,unaff_retaddr,param_3,param_1,param_2,param_4,param_5);
   ExceptionList = unaff_ESI;
   return uVar2;
 }
@@ -5436,9 +5442,9 @@ bool FUN_00682d10(void)
 
 
 
-// 00682d20  FUN_00682d20
+// 00682d20  PCNetwork::GameConnection::vf19
 
-void FUN_00682d20(void)
+void PCNetwork::GameConnection::vf19(void)
 
 {
   undefined4 uVar1;
@@ -5446,7 +5452,7 @@ void FUN_00682d20(void)
   
   uVar1 = __RTDynamicCast(*(undefined4 *)(in_ECX + 0xca8),0,
                           &Netlib::DyconetClient::RTTI_Type_Descriptor,
-                          &PCNetwork::GameClient::RTTI_Type_Descriptor,0);
+                          &GameClient::RTTI_Type_Descriptor,0);
   *(undefined4 *)(in_ECX + 0x113c) = uVar1;
   FUN_00690da0();
   FUN_0071e590();
@@ -5455,9 +5461,9 @@ void FUN_00682d20(void)
 
 
 
-// 00682d60  FUN_00682d60
+// 00682d60  PCNetwork::GameConnection::vf05
 
-void FUN_00682d60(undefined4 param_1)
+void PCNetwork::GameConnection::vf05(undefined4 param_1)
 
 {
   int in_ECX;
@@ -5465,7 +5471,7 @@ void FUN_00682d60(undefined4 param_1)
   if (*(char *)(in_ECX + 0x1152) != '\0') {
     FUN_00681370();
   }
-  FUN_00642070(param_1);
+  Netlib::DyconetConnection::vf05(param_1);
   return;
 }
 
@@ -5507,7 +5513,7 @@ void FUN_00682d90(undefined4 param_1,int param_2)
         uVar2 = 2;
       }
     }
-    FUN_006823a0(*(undefined4 *)(*(int *)(in_ECX + 0xca8) + 0xb08),param_1,uVar2);
+    Netlib::Moniker::ctor_dtor(*(undefined4 *)(*(int *)(in_ECX + 0xca8) + 0xb08),param_1,uVar2);
     FUN_0066a800(local_6c);
   }
   __security_check_cookie(local_4 ^ (uint)local_6c);
@@ -5516,9 +5522,9 @@ void FUN_00682d90(undefined4 param_1,int param_2)
 
 
 
-// 00682e40  FUN_00682e40
+// 00682e40  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_00682e40(undefined4 param_1)
+void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -5530,11 +5536,11 @@ void FUN_00682e40(undefined4 param_1)
   puStack_8 = &LAB_00e47578;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   in_ECX[1] = 0x80000000;
   *(undefined2 *)((int)in_ECX + 10) = 0;
   FUN_0065ec20(param_1,0x578);
-  *in_ECX = Netlib::MessengerMessageClass<PCNetwork::GameJoinReserveMessage>::vftable;
+  *in_ECX = MessengerMessageClass<PCNetwork::GameJoinReserveMessage>::vftable;
   local_4 = 0;
   DAT_0193e15c = in_ECX;
   FUN_006678f0();
@@ -5545,9 +5551,9 @@ void FUN_00682e40(undefined4 param_1)
 
 
 
-// 00682f10  FUN_00682f10
+// 00682f10  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_00682f10(void)
+void Netlib::AbstractMessageClass::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -5562,14 +5568,14 @@ void FUN_00682f10(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = Netlib::MessengerMessageClass<PCNetwork::GameJoinReserveMessage>::vftable;
+  *in_ECX = MessengerMessageClass<PCNetwork::GameJoinReserveMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
   FUN_006678f0();
   FUN_00667d00(puVar2);
   DAT_0193e15c = 0;
   local_4 = 0xffffffff;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   FUN_0065eb00(uVar1);
   ExceptionList = local_c;
   return;
@@ -5577,12 +5583,12 @@ void FUN_00682f10(void)
 
 
 
-// 00682f90  FUN_00682f90
+// 00682f90  Netlib::MessengerMessageClass<PCNetwork::GameJoinReserveMessage>::vf00
 
-void FUN_00682f90(byte param_1)
+void Netlib::MessengerMessageClass<PCNetwork::GameJoinReserveMessage>::vf00(byte param_1)
 
 {
-  FUN_00682f10();
+  AbstractMessageClass::ctor_dtor();
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();
   }
@@ -5591,9 +5597,9 @@ void FUN_00682f90(byte param_1)
 
 
 
-// 00682fc0  FUN_00682fc0
+// 00682fc0  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_00682fc0(undefined4 param_1)
+void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -5605,11 +5611,11 @@ void FUN_00682fc0(undefined4 param_1)
   puStack_8 = &LAB_00e475d8;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   in_ECX[1] = 0x80000000;
   *(undefined2 *)((int)in_ECX + 10) = 0;
   FUN_0065ec20(param_1,0x578);
-  *in_ECX = Netlib::MessengerMessageClass<PCNetwork::GameJoinResponseMessage>::vftable;
+  *in_ECX = MessengerMessageClass<PCNetwork::GameJoinResponseMessage>::vftable;
   local_4 = 0;
   DAT_0193e160 = in_ECX;
   FUN_006678f0();
@@ -5620,9 +5626,9 @@ void FUN_00682fc0(undefined4 param_1)
 
 
 
-// 00683090  FUN_00683090
+// 00683090  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_00683090(void)
+void Netlib::AbstractMessageClass::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -5637,14 +5643,14 @@ void FUN_00683090(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = Netlib::MessengerMessageClass<PCNetwork::GameJoinResponseMessage>::vftable;
+  *in_ECX = MessengerMessageClass<PCNetwork::GameJoinResponseMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
   FUN_006678f0();
   FUN_00667d00(puVar2);
   DAT_0193e160 = 0;
   local_4 = 0xffffffff;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   FUN_0065eb00(uVar1);
   ExceptionList = local_c;
   return;
@@ -5652,12 +5658,12 @@ void FUN_00683090(void)
 
 
 
-// 00683110  FUN_00683110
+// 00683110  Netlib::MessengerMessageClass<PCNetwork::GameJoinResponseMessage>::vf00
 
-void FUN_00683110(byte param_1)
+void Netlib::MessengerMessageClass<PCNetwork::GameJoinResponseMessage>::vf00(byte param_1)
 
 {
-  FUN_00683090();
+  AbstractMessageClass::ctor_dtor();
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();
   }
@@ -5666,9 +5672,9 @@ void FUN_00683110(byte param_1)
 
 
 
-// 00683140  FUN_00683140
+// 00683140  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_00683140(undefined4 param_1)
+void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -5680,11 +5686,11 @@ void FUN_00683140(undefined4 param_1)
   puStack_8 = &LAB_00e47638;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   in_ECX[1] = 0x80000000;
   *(undefined2 *)((int)in_ECX + 10) = 0;
   FUN_0065ec20(param_1,0x578);
-  *in_ECX = Netlib::PipeMessageClass<PCNetwork::GameUserCreateRequestMessage>::vftable;
+  *in_ECX = PipeMessageClass<PCNetwork::GameUserCreateRequestMessage>::vftable;
   local_4 = 0;
   DAT_0193e164 = in_ECX;
   FUN_006678f0();
@@ -5695,9 +5701,9 @@ void FUN_00683140(undefined4 param_1)
 
 
 
-// 00683210  FUN_00683210
+// 00683210  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_00683210(void)
+void Netlib::AbstractMessageClass::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -5712,14 +5718,14 @@ void FUN_00683210(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = Netlib::PipeMessageClass<PCNetwork::GameUserCreateRequestMessage>::vftable;
+  *in_ECX = PipeMessageClass<PCNetwork::GameUserCreateRequestMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
   FUN_006678f0();
   FUN_00667d00(puVar2);
   DAT_0193e164 = 0;
   local_4 = 0xffffffff;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   FUN_0065eb00(uVar1);
   ExceptionList = local_c;
   return;
@@ -5727,12 +5733,12 @@ void FUN_00683210(void)
 
 
 
-// 00683290  FUN_00683290
+// 00683290  Netlib::PipeMessageClass<PCNetwork::GameUserCreateRequestMessage>::vf00
 
-void FUN_00683290(byte param_1)
+void Netlib::PipeMessageClass<PCNetwork::GameUserCreateRequestMessage>::vf00(byte param_1)
 
 {
-  FUN_00683210();
+  AbstractMessageClass::ctor_dtor();
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();
   }
@@ -5741,9 +5747,9 @@ void FUN_00683290(byte param_1)
 
 
 
-// 006832c0  FUN_006832c0
+// 006832c0  Netlib::UserIdentifier::ctor_dtor
 
-void FUN_006832c0(undefined4 param_1,undefined4 param_2)
+void Netlib::UserIdentifier::ctor_dtor(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *in_ECX;
@@ -5755,10 +5761,10 @@ void FUN_006832c0(undefined4 param_1,undefined4 param_2)
   in_ECX[0x16] = 0;
   in_ECX[0x17] = 0x80000000;
   *(undefined1 *)(in_ECX + 5) = 0;
-  in_ECX[4] = Netlib::UserIdentifier::vftable;
+  in_ECX[4] = vftable;
   in_ECX[0x29] = 0x80000000;
   *(undefined1 *)(in_ECX + 0x19) = 0;
-  in_ECX[0x18] = Netlib::DyconetConnectionIndex::vftable;
+  in_ECX[0x18] = DyconetConnectionIndex::vftable;
   in_ECX[0x2a] = 4;
   memset(in_ECX + 0x2b,0,0x40);
   in_ECX[0x3b] = 0x80000000;
@@ -5770,15 +5776,15 @@ void FUN_006832c0(undefined4 param_1,undefined4 param_2)
   in_ECX[99] = 0x80000000;
   in_ECX[0x62] = 0;
   *(undefined1 *)(in_ECX + 0x51) = 0;
-  in_ECX[0x50] = Netlib::DyconetConnectionIdentifier::vftable;
+  in_ECX[0x50] = DyconetConnectionIdentifier::vftable;
   return;
 }
 
 
 
-// 00683370  FUN_00683370
+// 00683370  PCNetwork::GameUserCreateRequestMessage::vf03
 
-void FUN_00683370(void)
+void PCNetwork::GameUserCreateRequestMessage::vf03(void)
 
 {
   (**(code **)(*DAT_0153caa8 + 0x10))();
@@ -5787,9 +5793,9 @@ void FUN_00683370(void)
 
 
 
-// 00683420  FUN_00683420
+// 00683420  Netlib::PipeMessageClass<PCNetwork::GameUserCreateRequestMessage>::vf01
 
-int * FUN_00683420(void)
+int * Netlib::PipeMessageClass<PCNetwork::GameUserCreateRequestMessage>::vf01(void)
 
 {
   int iVar1;
@@ -5803,16 +5809,16 @@ int * FUN_00683420(void)
     (**(code **)(iRam00000000 + 4))(unaff_ESI);
     return (int *)0x0;
   }
-  piVar2 = (int *)FUN_006832c0(in_ECX,unaff_retaddr);
+  piVar2 = (int *)UserIdentifier::ctor_dtor(in_ECX,unaff_retaddr);
   (**(code **)(*piVar2 + 4))(unaff_ESI);
   return piVar2;
 }
 
 
 
-// 00683480  FUN_00683480
+// 00683480  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_00683480(undefined4 param_1)
+void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -5824,11 +5830,11 @@ void FUN_00683480(undefined4 param_1)
   puStack_8 = &LAB_00e47698;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   in_ECX[1] = 0x80000000;
   *(undefined2 *)((int)in_ECX + 10) = 0;
   FUN_0065ec20(param_1,0x578);
-  *in_ECX = Netlib::PipeMessageClass<PCNetwork::RequestVoteMessage>::vftable;
+  *in_ECX = PipeMessageClass<PCNetwork::RequestVoteMessage>::vftable;
   local_4 = 0;
   DAT_0193e168 = in_ECX;
   FUN_006678f0();
@@ -5839,9 +5845,9 @@ void FUN_00683480(undefined4 param_1)
 
 
 
-// 00683580  FUN_00683580
+// 00683580  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_00683580(void)
+void Netlib::AbstractMessageClass::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -5856,14 +5862,14 @@ void FUN_00683580(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = Netlib::PipeMessageClass<PCNetwork::RequestVoteMessage>::vftable;
+  *in_ECX = PipeMessageClass<PCNetwork::RequestVoteMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
   FUN_006678f0();
   FUN_00667d00(puVar2);
   DAT_0193e168 = 0;
   local_4 = 0xffffffff;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   FUN_0065eb00(uVar1);
   ExceptionList = local_c;
   return;
@@ -5871,9 +5877,9 @@ void FUN_00683580(void)
 
 
 
-// 00683600  FUN_00683600
+// 00683600  Netlib::PipeMessageClass<PCNetwork::RequestVoteMessage>::vf01
 
-int * FUN_00683600(void)
+int * Netlib::PipeMessageClass<PCNetwork::RequestVoteMessage>::vf01(void)
 
 {
   int *piVar1;
@@ -5893,23 +5899,23 @@ int * FUN_00683600(void)
   piVar1[0x16] = 0;
   piVar1[0x17] = -0x80000000;
   *(undefined1 *)(piVar1 + 5) = 0;
-  piVar1[4] = (int)Netlib::UserIdentifier::vftable;
+  piVar1[4] = (int)UserIdentifier::vftable;
   piVar1[0x2a] = 0;
   piVar1[0x2b] = -0x80000000;
   *(undefined1 *)(piVar1 + 0x19) = 0;
-  piVar1[0x18] = (int)Netlib::UserIdentifier::vftable;
+  piVar1[0x18] = (int)UserIdentifier::vftable;
   (**(code **)(*piVar1 + 4))(unaff_ESI);
   return piVar1;
 }
 
 
 
-// 00683690  FUN_00683690
+// 00683690  Netlib::PipeMessageClass<PCNetwork::RequestVoteMessage>::vf00
 
-void FUN_00683690(byte param_1)
+void Netlib::PipeMessageClass<PCNetwork::RequestVoteMessage>::vf00(byte param_1)
 
 {
-  FUN_00683580();
+  AbstractMessageClass::ctor_dtor();
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();
   }
@@ -5918,9 +5924,9 @@ void FUN_00683690(byte param_1)
 
 
 
-// 006836c0  FUN_006836c0
+// 006836c0  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_006836c0(undefined4 param_1)
+void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -5932,11 +5938,11 @@ void FUN_006836c0(undefined4 param_1)
   puStack_8 = &LAB_00e476f8;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   in_ECX[1] = 0x80000000;
   *(undefined2 *)((int)in_ECX + 10) = 0;
   FUN_0065ec20(param_1,0x578);
-  *in_ECX = Netlib::PipeMessageClass<PCNetwork::VoteCastMessage>::vftable;
+  *in_ECX = PipeMessageClass<PCNetwork::VoteCastMessage>::vftable;
   local_4 = 0;
   DAT_0193e16c = in_ECX;
   FUN_006678f0();
@@ -5947,9 +5953,9 @@ void FUN_006836c0(undefined4 param_1)
 
 
 
-// 00683770  FUN_00683770
+// 00683770  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_00683770(void)
+void Netlib::AbstractMessageClass::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -5964,14 +5970,14 @@ void FUN_00683770(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = Netlib::PipeMessageClass<PCNetwork::VoteCastMessage>::vftable;
+  *in_ECX = PipeMessageClass<PCNetwork::VoteCastMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
   FUN_006678f0();
   FUN_00667d00(puVar2);
   DAT_0193e16c = 0;
   local_4 = 0xffffffff;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   FUN_0065eb00(uVar1);
   ExceptionList = local_c;
   return;
@@ -5979,12 +5985,12 @@ void FUN_00683770(void)
 
 
 
-// 006837f0  FUN_006837f0
+// 006837f0  Netlib::PipeMessageClass<PCNetwork::VoteCastMessage>::vf00
 
-void FUN_006837f0(byte param_1)
+void Netlib::PipeMessageClass<PCNetwork::VoteCastMessage>::vf00(byte param_1)
 
 {
-  FUN_00683770();
+  AbstractMessageClass::ctor_dtor();
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();
   }
@@ -5993,9 +5999,9 @@ void FUN_006837f0(byte param_1)
 
 
 
-// 00683860  FUN_00683860
+// 00683860  Netlib::PipeMessageClass<PCNetwork::VoteCastMessage>::vf01
 
-int * FUN_00683860(void)
+int * Netlib::PipeMessageClass<PCNetwork::VoteCastMessage>::vf01(void)
 
 {
   int *piVar1;
@@ -6016,16 +6022,16 @@ int * FUN_00683860(void)
   piVar1[0x18] = 0;
   piVar1[0x19] = -0x80000000;
   *(undefined1 *)(piVar1 + 7) = 0;
-  piVar1[6] = (int)Netlib::UserIdentifier::vftable;
+  piVar1[6] = (int)UserIdentifier::vftable;
   (**(code **)(*piVar1 + 4))(unaff_ESI);
   return piVar1;
 }
 
 
 
-// 006838e0  FUN_006838e0
+// 006838e0  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_006838e0(undefined4 param_1)
+void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -6037,11 +6043,11 @@ void FUN_006838e0(undefined4 param_1)
   puStack_8 = &LAB_00e47758;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   in_ECX[1] = 0x80000000;
   *(undefined2 *)((int)in_ECX + 10) = 0;
   FUN_0065ec20(param_1,0x578);
-  *in_ECX = Netlib::PipeMessageClass<PCNetwork::VoteResultMessage>::vftable;
+  *in_ECX = PipeMessageClass<PCNetwork::VoteResultMessage>::vftable;
   local_4 = 0;
   DAT_0193e170 = in_ECX;
   FUN_006678f0();
@@ -6052,9 +6058,9 @@ void FUN_006838e0(undefined4 param_1)
 
 
 
-// 006839d0  FUN_006839d0
+// 006839d0  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_006839d0(void)
+void Netlib::AbstractMessageClass::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -6069,14 +6075,14 @@ void FUN_006839d0(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = Netlib::PipeMessageClass<PCNetwork::VoteResultMessage>::vftable;
+  *in_ECX = PipeMessageClass<PCNetwork::VoteResultMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
   FUN_006678f0();
   FUN_00667d00(puVar2);
   DAT_0193e170 = 0;
   local_4 = 0xffffffff;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   FUN_0065eb00(uVar1);
   ExceptionList = local_c;
   return;
@@ -6084,9 +6090,9 @@ void FUN_006839d0(void)
 
 
 
-// 00683a50  FUN_00683a50
+// 00683a50  Netlib::PipeMessageClass<PCNetwork::VoteResultMessage>::vf01
 
-int * FUN_00683a50(void)
+int * Netlib::PipeMessageClass<PCNetwork::VoteResultMessage>::vf01(void)
 
 {
   int *piVar1;
@@ -6106,19 +6112,19 @@ int * FUN_00683a50(void)
   piVar1[0x16] = 0;
   piVar1[0x17] = -0x80000000;
   *(undefined1 *)(piVar1 + 5) = 0;
-  piVar1[4] = (int)Netlib::UserIdentifier::vftable;
+  piVar1[4] = (int)UserIdentifier::vftable;
   (**(code **)(*piVar1 + 4))(unaff_ESI);
   return piVar1;
 }
 
 
 
-// 00683ad0  FUN_00683ad0
+// 00683ad0  Netlib::PipeMessageClass<PCNetwork::VoteResultMessage>::vf00
 
-void FUN_00683ad0(byte param_1)
+void Netlib::PipeMessageClass<PCNetwork::VoteResultMessage>::vf00(byte param_1)
 
 {
-  FUN_006839d0();
+  AbstractMessageClass::ctor_dtor();
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();
   }
@@ -6127,9 +6133,9 @@ void FUN_00683ad0(byte param_1)
 
 
 
-// 00683c50  FUN_00683c50
+// 00683c50  Netlib::Moniker::ctor_dtor
 
-void FUN_00683c50(undefined4 *param_1,undefined4 *param_2)
+void Netlib::Moniker::ctor_dtor(undefined4 *param_1,undefined4 *param_2)
 
 {
   undefined4 *in_ECX;
@@ -6144,7 +6150,7 @@ void FUN_00683c50(undefined4 *param_1,undefined4 *param_2)
   }
   in_ECX[0x12] = *puVar2;
   in_ECX[0x13] = puVar2[1];
-  *in_ECX = Netlib::Moniker::vftable;
+  *in_ECX = vftable;
   iVar1 = 0x10;
   puVar2 = in_ECX;
   while( true ) {
@@ -6154,7 +6160,7 @@ void FUN_00683c50(undefined4 *param_1,undefined4 *param_2)
     iVar1 = iVar1 + -1;
     *puVar2 = *param_1;
   }
-  *in_ECX = Netlib::UserIdentifier::vftable;
+  *in_ECX = UserIdentifier::vftable;
   if (param_2 == (undefined4 *)0x0) {
     puVar2 = (undefined4 *)0x0;
   }
@@ -6163,21 +6169,21 @@ void FUN_00683c50(undefined4 *param_1,undefined4 *param_2)
   }
   in_ECX[0x26] = *puVar2;
   in_ECX[0x27] = puVar2[1];
-  in_ECX[0x14] = Netlib::Moniker::vftable;
+  in_ECX[0x14] = vftable;
   puVar2 = in_ECX + 0x15;
   for (iVar1 = 0x10; param_2 = param_2 + 1, iVar1 != 0; iVar1 = iVar1 + -1) {
     *puVar2 = *param_2;
     puVar2 = puVar2 + 1;
   }
-  in_ECX[0x14] = Netlib::UserIdentifier::vftable;
+  in_ECX[0x14] = UserIdentifier::vftable;
   return;
 }
 
 
 
-// 00683e70  FUN_00683e70
+// 00683e70  Netlib::Moniker::ctor_dtor
 
-void FUN_00683e70(undefined4 *param_1)
+void Netlib::Moniker::ctor_dtor(undefined4 *param_1)
 
 {
   undefined4 uVar1;
@@ -6194,7 +6200,7 @@ void FUN_00683e70(undefined4 *param_1)
   }
   in_ECX[0x12] = *puVar3;
   in_ECX[0x13] = puVar3[1];
-  *in_ECX = Netlib::Moniker::vftable;
+  *in_ECX = vftable;
   iVar2 = 0x10;
   puVar3 = param_1;
   puVar4 = in_ECX;
@@ -6205,7 +6211,7 @@ void FUN_00683e70(undefined4 *param_1)
     iVar2 = iVar2 + -1;
     *puVar4 = *puVar3;
   }
-  *in_ECX = Netlib::UserIdentifier::vftable;
+  *in_ECX = UserIdentifier::vftable;
   if (param_1 == (undefined4 *)0xffffffb0) {
     puVar3 = (undefined4 *)0x0;
   }
@@ -6214,7 +6220,7 @@ void FUN_00683e70(undefined4 *param_1)
   }
   in_ECX[0x26] = *puVar3;
   uVar1 = puVar3[1];
-  in_ECX[0x14] = Netlib::Moniker::vftable;
+  in_ECX[0x14] = vftable;
   in_ECX[0x27] = uVar1;
   puVar3 = param_1 + 0x15;
   puVar4 = in_ECX + 0x15;
@@ -6223,15 +6229,15 @@ void FUN_00683e70(undefined4 *param_1)
     puVar3 = puVar3 + 1;
     puVar4 = puVar4 + 1;
   }
-  in_ECX[0x14] = Netlib::UserIdentifier::vftable;
+  in_ECX[0x14] = UserIdentifier::vftable;
   return;
 }
 
 
 
-// 00683f90  FUN_00683f90
+// 00683f90  Netlib::Moniker::ctor_dtor
 
-void FUN_00683f90(undefined4 *param_1)
+void Netlib::Moniker::ctor_dtor(undefined4 *param_1)
 
 {
   undefined4 *in_ECX;
@@ -6247,7 +6253,7 @@ void FUN_00683f90(undefined4 *param_1)
   }
   in_ECX[0x12] = *puVar1;
   in_ECX[0x13] = puVar1[1];
-  *in_ECX = Netlib::Moniker::vftable;
+  *in_ECX = vftable;
   iVar2 = 0x10;
   puVar1 = param_1;
   puVar3 = in_ECX;
@@ -6339,9 +6345,9 @@ void FUN_00684100(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
 
 
 
-// 00684130  FUN_00684130
+// 00684130  Netlib::Moniker::ctor_dtor
 
-void FUN_00684130(undefined4 *param_1,undefined4 param_2,undefined4 param_3)
+void Netlib::Moniker::ctor_dtor(undefined4 *param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 *in_ECX;
@@ -6356,7 +6362,7 @@ void FUN_00684130(undefined4 *param_1,undefined4 param_2,undefined4 param_3)
   }
   in_ECX[0x12] = *puVar1;
   in_ECX[0x13] = puVar1[1];
-  *in_ECX = Netlib::Moniker::vftable;
+  *in_ECX = vftable;
   iVar2 = 0x10;
   puVar1 = in_ECX;
   while( true ) {
@@ -6366,7 +6372,7 @@ void FUN_00684130(undefined4 *param_1,undefined4 param_2,undefined4 param_3)
     iVar2 = iVar2 + -1;
     *puVar1 = *param_1;
   }
-  *in_ECX = Netlib::UserIdentifier::vftable;
+  *in_ECX = UserIdentifier::vftable;
   in_ECX[0x14] = param_3;
   in_ECX[0x15] = param_2;
   return;
@@ -6374,9 +6380,9 @@ void FUN_00684130(undefined4 *param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 006842f0  FUN_006842f0
+// 006842f0  PCNetwork::GameJoinReserveMessage::vf03
 
-void FUN_006842f0(void)
+void PCNetwork::GameJoinReserveMessage::vf03(void)
 
 {
   (**(code **)(*DAT_0153caa8 + 0x10))();
@@ -6392,7 +6398,7 @@ void FUN_00684310(int param_1)
 {
   int in_ECX;
   
-  FUN_00667bd0(param_1);
+  Netlib::MessengerMessage::vf04(param_1);
   if (*(int *)(param_1 + 4) == 2) {
     FUN_0063cf80();
   }
@@ -6427,9 +6433,9 @@ void FUN_00684310(int param_1)
 
 
 
-// 006843f0  FUN_006843f0
+// 006843f0  PCNetwork::GameJoinResponseMessage::vf03
 
-void FUN_006843f0(void)
+void PCNetwork::GameJoinResponseMessage::vf03(void)
 
 {
   (**(code **)(*DAT_0153caa8 + 0x10))();
@@ -6438,9 +6444,9 @@ void FUN_006843f0(void)
 
 
 
-// 00684440  FUN_00684440
+// 00684440  PCNetwork::GameJoinResponseMessage::vf02
 
-void FUN_00684440(void)
+void PCNetwork::GameJoinResponseMessage::vf02(void)
 
 {
   undefined4 in_ECX;
@@ -6458,7 +6464,7 @@ void FUN_00684450(int param_1)
 {
   int in_ECX;
   
-  FUN_00667bd0(param_1);
+  Netlib::MessengerMessage::vf04(param_1);
   if (*(int *)(param_1 + 4) == 2) {
     FUN_0065d6a0(in_ECX + 0x68,3);
   }
@@ -6481,14 +6487,14 @@ void FUN_00684450(int param_1)
 
 
 
-// 00684510  FUN_00684510
+// 00684510  PCNetwork::GameUserCreateRequestMessage::vf01
 
-void FUN_00684510(int param_1)
+void PCNetwork::GameUserCreateRequestMessage::vf01(int param_1)
 
 {
   int in_ECX;
   
-  FUN_00667a10(param_1);
+  Netlib::Message::vf01(param_1);
   if (*(int *)(param_1 + 4) == 2) {
     FUN_0062f9a0();
   }
@@ -6558,7 +6564,7 @@ void FUN_00684600(undefined4 param_1)
     }
     cVar2 = FUN_00668f70();
     if (cVar2 != '\0') {
-      iVar3 = FUN_00668f80();
+      iVar3 = w_Ordinal_1083();
       if (iVar3 == 0) {
         FUN_00634c90(*(undefined4 *)(in_ECX + 0x30),in_ECX + 0x7c,0);
         iVar3 = (**(code **)(*DAT_0153caa8 + 0xc))(0x58,0x67);
@@ -6566,7 +6572,7 @@ void FUN_00684600(undefined4 param_1)
           param_1 = 0;
         }
         else {
-          param_1 = FUN_00634e00(in_ECX + 4,0);
+          param_1 = Netlib::UserIdentifier::ctor_dtor(in_ECX + 4,0);
         }
         FUN_00635a30(&param_1);
         *(undefined4 *)(in_ECX + 8) = 2;
@@ -6590,7 +6596,7 @@ void FUN_00684600(undefined4 param_1)
         iVar1 = *piVar5;
         if ((((*(char *)(iVar1 + 9) != '\0') || (*(char *)(iVar1 + 10) != '\0')) ||
             (*(char *)(iVar1 + 0xb) != '\0')) && (*(int *)(iVar1 + 0x6c) <= piVar5[1])) {
-          uVar4 = FUN_00668f90();
+          uVar4 = w_Ordinal_1082();
           FUN_00472900(piVar5,"XSessionCreate failed with error = %08x, extended error = %08x",iVar3
                        ,uVar4);
         }
@@ -6747,9 +6753,9 @@ void FUN_00684770(int *param_1,int *param_2,float *param_3,float *param_4)
 
 
 
-// 00684a30  FUN_00684a30
+// 00684a30  PCNetwork::TeamIdentifier::ctor_dtor
 
-void FUN_00684a30(int param_1,undefined4 param_2)
+void PCNetwork::TeamIdentifier::ctor_dtor(int param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -6771,7 +6777,7 @@ void FUN_00684a30(int param_1,undefined4 param_2)
     iVar1 = *(int *)(iVar3 + 0x54);
     while (iVar1 != iVar3 + 0x60) {
       iVar4 = __RTDynamicCast(*(undefined4 *)(iVar1 + 0x50),0,&Netlib::User::RTTI_Type_Descriptor,
-                              &PCNetwork::GameUser::RTTI_Type_Descriptor,0);
+                              &GameUser::RTTI_Type_Descriptor,0);
       iVar1 = *(int *)(iVar1 + 0x54);
       if (iVar4 != param_1) {
         if (iVar4 == -0x1f8) {
@@ -6781,7 +6787,7 @@ void FUN_00684a30(int param_1,undefined4 param_2)
           piVar5 = (int *)(iVar4 + 0x240);
         }
         if ((*(int *)(param_1 + 0x240) == *piVar5) && (*(int *)(param_1 + 0x244) == piVar5[1])) {
-          ppuStack_4c = PCNetwork::TeamIdentifier::vftable;
+          ppuStack_4c = vftable;
           if (iVar4 == -0x148) {
             piVar5 = (int *)0x0;
           }
@@ -6832,37 +6838,37 @@ void FUN_00684b30(void)
   iVar1 = (**(code **)(*DAT_0153caa8 + 0xc))(0x10,0x17,DAT_01106d90 ^ (uint)(auStack_e + -6));
   local_c = (void *)0x0;
   if (iVar1 != 0) {
-    FUN_00682e40("GameJoinReserveMessage");
+    Netlib::AbstractMessageClass::ctor_dtor("GameJoinReserveMessage");
   }
   uVar6 = 0x17;
   uVar5 = 0x10;
   local_c = (void *)0xffffffff;
   iVar1 = (**(code **)(*DAT_0153caa8 + 0xc))(0x10,0x17,uVar7,uVar8,iVar1);
   if (iVar1 != 0) {
-    FUN_00682fc0("GameJoinResponseMessage");
+    Netlib::AbstractMessageClass::ctor_dtor("GameJoinResponseMessage");
   }
   uVar8 = 0x17;
   uVar7 = 0x10;
   iVar2 = (**(code **)(*DAT_0153caa8 + 0xc))(0x10,0x17,uVar5,uVar6,iVar1);
   if (iVar2 != 0) {
-    FUN_00683140("GameUserCreateRequestMessage");
+    Netlib::AbstractMessageClass::ctor_dtor("GameUserCreateRequestMessage");
   }
   uVar5 = 0x17;
   iVar1 = (**(code **)(*DAT_0153caa8 + 0xc))(0x10,0x17,uVar7,uVar8,iVar2,uVar6,iVar1,0xffffffff);
   if (iVar1 != 0) {
-    FUN_00683480("RequestVoteMessage");
+    Netlib::AbstractMessageClass::ctor_dtor("RequestVoteMessage");
   }
   pvVar4 = (void *)0x17;
   uVar7 = 0x10;
   uVar8 = 0xffffffff;
   iVar3 = (**(code **)(*DAT_0153caa8 + 0xc))(0x10);
   if (iVar3 != 0) {
-    FUN_006836c0("VoteCastMessage");
+    Netlib::AbstractMessageClass::ctor_dtor("VoteCastMessage");
   }
   iVar1 = (**(code **)(*DAT_0153caa8 + 0xc))
                     (0x10,0x17,uVar7,pvVar4,iVar3,uVar5,iVar1,0xffffffff,iVar2,uVar8);
   if (iVar1 != 0) {
-    FUN_006838e0("VoteResultMessage");
+    Netlib::AbstractMessageClass::ctor_dtor("VoteResultMessage");
   }
   ExceptionList = pvVar4;
   return;
@@ -6989,9 +6995,9 @@ uint * FUN_00684e20(uint *param_1)
 
 
 
-// 00684e90  FUN_00684e90
+// 00684e90  Netlib::UserIdentifier::ctor_dtor
 
-void FUN_00684e90(int param_1)
+void Netlib::UserIdentifier::ctor_dtor(int param_1)
 
 {
   short sVar1;
@@ -7076,7 +7082,7 @@ void FUN_00684e90(int param_1)
     uStack_18 = *(undefined4 *)(param_1 + 200);
     iVar2 = *(int *)(param_1 + 0xb8);
     uStack_5c = 0;
-    ppuStack_60 = Netlib::UserIdentifier::vftable;
+    ppuStack_60 = vftable;
     cVar4 = (**(code **)(*in_ECX + 0x50))(&ppuStack_60);
     if (cVar4 == '\0') {
       sVar1 = *(short *)(param_1 + 0xc0);
@@ -7135,7 +7141,7 @@ void FUN_00684e90(int param_1)
   uStack_c8 = 0;
   uStack_c4 = 0x80000000;
   uStack_bc = 0;
-  ppuStack_c0 = Netlib::PortAddress::vftable;
+  ppuStack_c0 = PortAddress::vftable;
   uStack_7c = 0x80000000;
   uStack_78 = 0;
   uStack_74 = 0x80000000;
@@ -7557,9 +7563,9 @@ bool FUN_006851c0(int param_1)
 
 
 
-// 00685a70  FUN_00685a70
+// 00685a70  PCNetwork::GameConnection::vf0A
 
-char FUN_00685a70(int *param_1,char param_2)
+char PCNetwork::GameConnection::vf0A(int *param_1,char param_2)
 
 {
   int iVar1;
@@ -7582,7 +7588,7 @@ char FUN_00685a70(int *param_1,char param_2)
   ExceptionList = &local_c;
   iVar1 = *(int *)(in_ECX + 0x113c);
   iVar4 = __RTDynamicCast(param_1,0,&Netlib::DyconetClient::RTTI_Type_Descriptor,
-                          &PCNetwork::GameClient::RTTI_Type_Descriptor,0,
+                          &GameClient::RTTI_Type_Descriptor,0,
                           DAT_01106d90 ^ (int)register0x00000010 - 0x1cU);
   if (*(int *)(iVar1 + 0xb2c) == *(int *)(iVar4 + 0xb2c)) {
     if ((param_2 == '\0') && (cVar3 = (**(code **)(*param_1 + 8))(), cVar3 == '\0')) {
@@ -7786,9 +7792,9 @@ undefined1 FUN_00685eb0(void)
 
 
 
-// 00685f80  FUN_00685f80
+// 00685f80  Netlib::MessengerMessageClass<PCNetwork::GameJoinReserveMessage>::vf02
 
-int * FUN_00685f80(void)
+int * Netlib::MessengerMessageClass<PCNetwork::GameJoinReserveMessage>::vf02(void)
 
 {
   int *piVar1;
@@ -7806,7 +7812,7 @@ int * FUN_00685f80(void)
     piVar1[4] = 0;
     piVar1[5] = -0x80000000;
     *(undefined1 *)(piVar1 + 7) = 0;
-    piVar1[6] = (int)Netlib::PortAddress::vftable;
+    piVar1[6] = (int)PortAddress::vftable;
     piVar1[0x17] = -0x80000000;
     piVar1[0x18] = 0;
     piVar1[0x19] = -0x80000000;
@@ -7814,7 +7820,7 @@ int * FUN_00685f80(void)
     piVar1[0x2c] = 0;
     piVar1[0x2d] = -0x80000000;
     *(undefined1 *)(piVar1 + 0x1b) = 0;
-    piVar1[0x1a] = (int)Netlib::DyconetConnectionIdentifier::vftable;
+    piVar1[0x1a] = (int)DyconetConnectionIdentifier::vftable;
   }
   (**(code **)(*piVar1 + 0x10))(unaff_EBX);
   if (*(char *)(unaff_EBX + 0x31) == '\0') {
@@ -7826,9 +7832,9 @@ int * FUN_00685f80(void)
 
 
 
-// 00686030  FUN_00686030
+// 00686030  Netlib::MessengerMessageClass<PCNetwork::GameJoinResponseMessage>::vf02
 
-int * FUN_00686030(void)
+int * Netlib::MessengerMessageClass<PCNetwork::GameJoinResponseMessage>::vf02(void)
 
 {
   int *piVar1;
@@ -7846,7 +7852,7 @@ int * FUN_00686030(void)
     piVar1[4] = 0;
     piVar1[5] = -0x80000000;
     *(undefined1 *)(piVar1 + 7) = 0;
-    piVar1[6] = (int)Netlib::PortAddress::vftable;
+    piVar1[6] = (int)PortAddress::vftable;
     piVar1[0x17] = -0x80000000;
     piVar1[0x18] = 0;
     piVar1[0x19] = -0x80000000;
@@ -7888,10 +7894,11 @@ void FUN_006860d0(void)
 
 
 
-// 00686260  FUN_00686260
+// 00686260  std::bad_alloc::ctor_dtor
 
-void FUN_00686260(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 *param_4,
-                 undefined1 param_5)
+void std::bad_alloc::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 *param_4,
+               undefined1 param_5)
 
 {
   undefined4 *puVar1;
@@ -7900,7 +7907,7 @@ void FUN_00686260(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   puVar1 = (undefined4 *)FUN_004665d0(0x18,DAT_0193e158);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010ff5f8,1);
-    local_c[0] = std::bad_alloc::vftable;
+    local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
   }
@@ -7916,10 +7923,11 @@ void FUN_00686260(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00686310  FUN_00686310
+// 00686310  Netlib::Moniker::ctor_dtor
 
-void FUN_00686310(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 *param_4,
-                 undefined1 param_5)
+void Netlib::Moniker::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 *param_4,
+               undefined1 param_5)
 
 {
   undefined4 *in_ECX;
@@ -7938,7 +7946,7 @@ void FUN_00686310(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   }
   in_ECX[0x16] = *puVar1;
   in_ECX[0x17] = puVar1[1];
-  in_ECX[4] = Netlib::Moniker::vftable;
+  in_ECX[4] = vftable;
   puVar3 = in_ECX + 5;
   puVar1 = param_4;
   for (iVar2 = 0x10; puVar1 = puVar1 + 1, iVar2 != 0; iVar2 = iVar2 + -1) {
@@ -7979,7 +7987,7 @@ void FUN_00686380(void)
     *(int *)(in_ECX + 0xb0) = *(int *)(in_ECX + 0xb0) + 1;
     return;
   }
-  uVar3 = FUN_00684130(unaff_EBX,iVar1,in_ECX + 0x58);
+  uVar3 = Netlib::Moniker::ctor_dtor(unaff_EBX,iVar1,in_ECX + 0x58);
   *(undefined4 *)(iVar1 + 0x50) = uVar3;
   *(undefined4 *)(in_ECX + 0xac) = uVar3;
   *(int *)(in_ECX + 0xb0) = *(int *)(in_ECX + 0xb0) + 1;
@@ -7988,9 +7996,9 @@ void FUN_00686380(void)
 
 
 
-// 006863e0  FUN_006863e0
+// 006863e0  w_memmove_s
 
-void * FUN_006863e0(void *param_1,int param_2,int param_3)
+void * w_memmove_s(void *param_1,int param_2,int param_3)
 
 {
   int iVar1;
@@ -8083,7 +8091,7 @@ int FUN_00686630(int param_1,int param_2,int param_3)
   }
   do {
     if (param_3 != 0) {
-      FUN_00683e70(param_1);
+      Netlib::Moniker::ctor_dtor(param_1);
     }
     param_1 = param_1 + 0xa0;
     param_3 = param_3 + 0xa0;
@@ -8093,9 +8101,9 @@ int FUN_00686630(int param_1,int param_2,int param_3)
 
 
 
-// 00686670  FUN_00686670
+// 00686670  Netlib::Moniker::ctor_dtor
 
-void FUN_00686670(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
+void Netlib::Moniker::ctor_dtor(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
   undefined4 *puVar1;
@@ -8115,14 +8123,14 @@ void FUN_00686670(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
         }
         puVar3[0x11] = *puVar1;
         puVar3[0x12] = puVar1[1];
-        *param_3 = Netlib::Moniker::vftable;
+        *param_3 = vftable;
         puVar4 = puVar3;
         puVar1 = param_1;
         for (iVar2 = 0x10; puVar1 = puVar1 + 1, iVar2 != 0; iVar2 = iVar2 + -1) {
           *puVar4 = *puVar1;
           puVar4 = puVar4 + 1;
         }
-        *param_3 = Netlib::UserIdentifier::vftable;
+        *param_3 = UserIdentifier::vftable;
         puVar3[0x13] = param_1[0x14];
       }
       param_1 = param_1 + 0x16;
@@ -8155,7 +8163,7 @@ void FUN_006866e0(int param_1,undefined4 *param_2,undefined4 *param_3,undefined4
     iVar2 = 0;
   }
   else {
-    iVar2 = FUN_0067cb80();
+    iVar2 = Netlib::UserIdentifier::ctor_dtor();
   }
   *(undefined4 *)(iVar2 + 0xd0) = 0;
   if (unaff_EBX == 0) {
@@ -8244,7 +8252,7 @@ void FUN_00686850(void)
     iVar1 = 0;
   }
   else {
-    iVar1 = FUN_0067cb80();
+    iVar1 = Netlib::UserIdentifier::ctor_dtor();
   }
   *(undefined4 *)(iVar1 + 0xd0) = 10;
   *(undefined4 *)(iVar1 + 0x120) = uRam00000080;
@@ -8262,14 +8270,14 @@ void FUN_00686850(void)
 
 
 
-// 006868e0  FUN_006868e0
+// 006868e0  PCNetwork::GameJoinReserveMessage::vf02
 
-void FUN_006868e0(void)
+void PCNetwork::GameJoinReserveMessage::vf02(void)
 
 {
   undefined4 in_ECX;
   
-  FUN_00684e90(in_ECX);
+  Netlib::UserIdentifier::ctor_dtor(in_ECX);
   return;
 }
 
@@ -8375,7 +8383,7 @@ void FUN_00686a40(undefined4 *param_1)
       ExceptionList = unaff_ESI;
       return;
     }
-    FUN_00635af0(local_4,0);
+    Netlib::UserIdentifier::ctor_dtor(local_4,0);
     FUN_00635a30(auStack_e + -10);
     ExceptionList = unaff_ESI;
     return;
@@ -8434,7 +8442,7 @@ void FUN_00686ba0(undefined4 *param_1)
       ExceptionList = unaff_ESI;
       return;
     }
-    FUN_00635af0(local_4,1);
+    Netlib::UserIdentifier::ctor_dtor(local_4,1);
     FUN_00635a30(auStack_e + -10);
     ExceptionList = unaff_ESI;
     return;
@@ -8488,9 +8496,9 @@ void FUN_00686d70(int param_1,int param_2,int param_3)
 
 
 
-// 00686de0  FUN_00686de0
+// 00686de0  Netlib::UserIdentifier::ctor_dtor
 
-void FUN_00686de0(void)
+void Netlib::UserIdentifier::ctor_dtor(void)
 
 {
   int iVar1;
@@ -8554,12 +8562,12 @@ void FUN_00686de0(void)
   local_80 = 0;
   local_7c = 0x80000000;
   local_c4 = 0;
-  local_c8 = Netlib::UserIdentifier::vftable;
+  local_c8 = vftable;
   local_74 = 0;
   local_28 = 0;
   local_24 = 0x80000000;
   local_6c = 0;
-  local_70 = Netlib::UserIdentifier::vftable;
+  local_70 = vftable;
   local_20 = 0;
   local_18 = 0;
   local_130 = &local_128;
@@ -8567,16 +8575,16 @@ void FUN_00686de0(void)
   local_138 = 0;
   local_134 = 0x80000000;
   local_17c = 0;
-  local_180 = Netlib::UserIdentifier::vftable;
+  local_180 = vftable;
   local_12c = 0;
   local_e0 = 0;
   local_dc = 0x80000000;
   local_124 = 0;
-  local_128 = Netlib::UserIdentifier::vftable;
+  local_128 = vftable;
   local_d8 = 0;
   local_d0 = 0;
-  local_238 = Netlib::UserIdentifier::vftable;
-  local_1e0 = Netlib::UserIdentifier::vftable;
+  local_238 = vftable;
+  local_1e0 = vftable;
   local_1e8 = &local_1e0;
   local_18c = &local_238;
   local_1f0 = 0;
@@ -8602,7 +8610,7 @@ void FUN_00686de0(void)
         local_27c = 0;
         local_280 = PCNetwork::TeamIdentifier::vftable;
         uVar3 = FUN_00686850(pppuVar4,&local_280);
-        FUN_0064edf0(uVar3);
+        DyconetHiveTransactionRequestMessage::ctor_dtor(uVar3);
         pppuVar4 = (undefined ***)pppuVar4[0x14];
       } while (pppuVar4 != &local_128);
     }
@@ -8613,7 +8621,7 @@ void FUN_00686de0(void)
         local_27c = 0;
         local_280 = PCNetwork::TeamIdentifier::vftable;
         uVar3 = FUN_00686850(pppuVar4,&local_280);
-        FUN_0064edf0(uVar3);
+        DyconetHiveTransactionRequestMessage::ctor_dtor(uVar3);
         pppuVar4 = (undefined ***)pppuVar4[0x14];
       } while (pppuVar4 != &local_1e0);
     }
@@ -8631,9 +8639,9 @@ void FUN_00686de0(void)
 
 
 
-// 006870c0  FUN_006870c0
+// 006870c0  PCNetwork::TeamIdentifier::ctor_dtor
 
-void FUN_006870c0(void)
+void PCNetwork::TeamIdentifier::ctor_dtor(void)
 
 {
   int iVar1;
@@ -8650,13 +8658,13 @@ void FUN_006870c0(void)
      (iVar3 = FUN_0063d950(), iVar3 != 0)) {
     for (iVar1 = *(int *)(iVar3 + 0x54); iVar1 != iVar3 + 0x60; iVar1 = *(int *)(iVar1 + 0x54)) {
       iVar4 = __RTDynamicCast(*(undefined4 *)(iVar1 + 0x50),0,&Netlib::User::RTTI_Type_Descriptor,
-                              &PCNetwork::GameUser::RTTI_Type_Descriptor,0);
+                              &GameUser::RTTI_Type_Descriptor,0);
       if (*(int *)(iVar4 + 0x18c) != -0x80000000) {
         uStack_44 = 0;
-        ppuStack_48 = PCNetwork::TeamIdentifier::vftable;
+        ppuStack_48 = vftable;
         uStack_4 = (uint)(*(int *)(iVar4 + 0x18c) != 1);
         uVar5 = FUN_00686850(iVar4 + 0x58,&ppuStack_48);
-        FUN_0064edf0(uVar5);
+        Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor(uVar5);
       }
     }
   }
@@ -8807,8 +8815,8 @@ void FUN_00687180(char param_1)
                                   &Netlib::User::RTTI_Type_Descriptor,
                                   &PCNetwork::GameUser::RTTI_Type_Descriptor,0);
           iVar4 = *(int *)(iVar4 + 0x54);
-          FUN_00680780();
-          cVar2 = FUN_00684a30(iVar6,auStack_58);
+          Netlib::Moniker::ctor_dtor();
+          cVar2 = PCNetwork::TeamIdentifier::ctor_dtor(iVar6,auStack_58);
           puVar7 = DAT_0193e400;
         } while ((cVar2 == '\0') || (iStack_14 == *(int *)(iVar6 + 0x18c)));
         puVar7 = DAT_0193e3f0;
@@ -8862,11 +8870,11 @@ LAB_006874de:
 
 
 
-// 00687630  FUN_00687630
+// 00687630  PCNetwork::TeamIdentifier::ctor_dtor
 
 /* WARNING: Removing unreachable block (ram,0x0068788a) */
 
-void FUN_00687630(void)
+void PCNetwork::TeamIdentifier::ctor_dtor(void)
 
 {
   float fVar1;
@@ -8967,9 +8975,9 @@ void FUN_00687630(void)
           do {
             iVar4 = __RTDynamicCast(*(undefined4 *)(iVar3 + 0x50),0,
                                     &Netlib::User::RTTI_Type_Descriptor,
-                                    &PCNetwork::GameUser::RTTI_Type_Descriptor,0);
+                                    &GameUser::RTTI_Type_Descriptor,0);
             iVar3 = *(int *)(iVar3 + 0x54);
-            ppuStack_d0 = PCNetwork::TeamIdentifier::vftable;
+            ppuStack_d0 = vftable;
             if (iVar4 == -0x148) {
               piVar5 = (int *)0x0;
             }
@@ -8991,11 +8999,11 @@ LAB_00687861:
               if (iVar7 * 2 < 0) {
                 fVar1 = fVar1 + 4.2949673e+09;
               }
-              ppuStack_118 = PCNetwork::TeamIdentifier::vftable;
+              ppuStack_118 = vftable;
               fStack_194 = ABS(local_174 / (float)(local_188 >> 1) - fVar1);
               iStack_d4 = -0x80000000;
               uStack_114 = 0;
-              cVar2 = FUN_00684a30(iVar4,&ppuStack_118);
+              cVar2 = ctor_dtor(iVar4,&ppuStack_118);
               if ((cVar2 == '\0') || (iStack_d4 != *(int *)(iVar4 + 0x18c))) {
                 cVar2 = '\0';
               }
@@ -9020,9 +9028,9 @@ LAB_00687938:
         iVar3 = local_178;
         uStack_11c = local_164;
         uStack_15c = 0;
-        ppuStack_160 = PCNetwork::TeamIdentifier::vftable;
+        ppuStack_160 = vftable;
         FUN_00686850(local_184 + 0x58);
-        FUN_0064edf0();
+        Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor();
         if (local_196 == false) {
           fStack_194 = (float)iVar3;
           if (iVar3 < 0) {
@@ -9075,9 +9083,9 @@ LAB_00687938:
 
 
 
-// 00687b00  FUN_00687b00
+// 00687b00  PCNetwork::TeamIdentifier::ctor_dtor
 
-void FUN_00687b00(void)
+void PCNetwork::TeamIdentifier::ctor_dtor(void)
 
 {
   bool bVar1;
@@ -9132,7 +9140,7 @@ void FUN_00687b00(void)
       do {
         puVar10 = local_b90;
         iVar3 = __RTDynamicCast(*(undefined4 *)(iVar11 + 0x50),0,&Netlib::User::RTTI_Type_Descriptor
-                                ,&PCNetwork::GameUser::RTTI_Type_Descriptor,0);
+                                ,&GameUser::RTTI_Type_Descriptor,0);
         iVar11 = *(int *)(iVar11 + 0x54);
         if (iVar3 == -0x58) {
           puVar5 = (undefined4 *)0x0;
@@ -9221,7 +9229,7 @@ void FUN_00687b00(void)
         }
         uStack_b34 = puVar5[1];
         uStack_b74 = 0;
-        ppuStack_b78 = PCNetwork::TeamIdentifier::vftable;
+        ppuStack_b78 = vftable;
         uVar4 = FUN_00686850(puVar5 + -0x14,&ppuStack_b78);
         FUN_0064b460(uVar4);
         puVar5 = puVar5 + 0x18;
@@ -9236,9 +9244,9 @@ void FUN_00687b00(void)
 
 
 
-// 00687e20  FUN_00687e20
+// 00687e20  PCNetwork::TeamIdentifier::ctor_dtor
 
-void FUN_00687e20(char param_1)
+void PCNetwork::TeamIdentifier::ctor_dtor(char param_1)
 
 {
   int iVar1;
@@ -9332,9 +9340,9 @@ void FUN_00687e20(char param_1)
           fVar3 = local_2f0;
           iVar5 = __RTDynamicCast(*(undefined4 *)((int)fVar9 + 0x50),0,
                                   &Netlib::User::RTTI_Type_Descriptor,
-                                  &PCNetwork::GameUser::RTTI_Type_Descriptor,0);
+                                  &GameUser::RTTI_Type_Descriptor,0);
           local_2e8 = *(float *)((int)fVar9 + 0x54);
-          ppuStack_58 = PCNetwork::TeamIdentifier::vftable;
+          ppuStack_58 = vftable;
           if (iVar5 == -0x148) {
             piVar6 = (int *)0x0;
           }
@@ -9372,9 +9380,9 @@ void FUN_00687e20(char param_1)
               }
               uStack_20c = 1;
               uStack_24c = 0;
-              ppuStack_250 = PCNetwork::TeamIdentifier::vftable;
+              ppuStack_250 = vftable;
               uVar7 = FUN_00686850(iVar5 + 0x58,&ppuStack_250);
-              FUN_0064edf0(uVar7);
+              Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor(uVar7);
               fVar9 = (float)(int)local_2f4;
               if ((int)local_2f4 < 0) {
                 fVar9 = fVar9 + 4.2949673e+09;
@@ -9418,9 +9426,9 @@ LAB_006887d3:
                 }
                 uStack_ec = 0;
                 uStack_12c = 0;
-                ppuStack_130 = PCNetwork::TeamIdentifier::vftable;
+                ppuStack_130 = vftable;
                 uVar7 = FUN_00686850(iVar5 + 0x58,&ppuStack_130);
-                FUN_0064edf0(uVar7);
+                Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor(uVar7);
                 fVar9 = (float)(int)local_2f0;
                 uStack_300 = (float)((int)local_2f0 + 1);
                 if ((int)local_2f0 < 0) {
@@ -9438,8 +9446,8 @@ LAB_006887d3:
                 iVar2 = *(int *)(local_2ec + 0x1054);
                 iStack_5c = -0x80000000;
                 uStack_9c = 0;
-                ppuStack_a0 = PCNetwork::TeamIdentifier::vftable;
-                cVar4 = FUN_00684a30(iVar5,&ppuStack_a0);
+                ppuStack_a0 = vftable;
+                cVar4 = ctor_dtor(iVar5,&ppuStack_a0);
                 if (cVar4 == '\0') {
                   if (param_1 != '\0') {
                     if ((uint)(iVar1 - iVar2) < 3) {
@@ -9467,9 +9475,9 @@ LAB_006887d3:
                         }
                         uStack_134 = 0;
                         uStack_174 = 0;
-                        ppuStack_178 = PCNetwork::TeamIdentifier::vftable;
+                        ppuStack_178 = vftable;
                         uVar7 = FUN_00686850(iVar5 + 0x58,&ppuStack_178);
-                        FUN_0064edf0(uVar7);
+                        Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor(uVar7);
                         fVar9 = (float)(int)local_2f0;
                         uStack_300 = (float)((int)local_2f0 + 1);
                         if ((int)local_2f0 < 0) {
@@ -9508,9 +9516,9 @@ LAB_006887d3:
                     }
                     uStack_1c4 = 1;
                     uStack_204 = 0;
-                    ppuStack_208 = PCNetwork::TeamIdentifier::vftable;
+                    ppuStack_208 = vftable;
                     uVar7 = FUN_00686850(iVar5 + 0x58,&ppuStack_208);
-                    FUN_0064edf0(uVar7);
+                    Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor(uVar7);
                     fVar9 = (float)(int)local_2f4;
                     uStack_300 = (float)((int)local_2f4 + 1);
                     if ((int)local_2f4 < 0) {
@@ -9560,9 +9568,9 @@ LAB_006886da:
                     }
                     uStack_a4 = 1;
                     uStack_e4 = 0;
-                    ppuStack_e8 = PCNetwork::TeamIdentifier::vftable;
+                    ppuStack_e8 = vftable;
                     uVar7 = FUN_00686850(iVar5 + 0x58,&ppuStack_e8);
-                    FUN_0064edf0(uVar7);
+                    Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor(uVar7);
                     fVar9 = (float)(int)local_2f4;
                     if ((int)local_2f4 < 0) {
                       fVar9 = fVar9 + 4.2949673e+09;
@@ -9603,9 +9611,9 @@ LAB_006886a0:
                   }
                   uStack_17c = 0;
                   uStack_1bc = 0;
-                  ppuStack_1c0 = PCNetwork::TeamIdentifier::vftable;
+                  ppuStack_1c0 = vftable;
                   uVar7 = FUN_00686850(iVar5 + 0x58,&ppuStack_1c0);
-                  FUN_0064edf0(uVar7);
+                  Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor(uVar7);
                   fVar9 = (float)(int)local_2f0;
                   uStack_300 = (float)((int)local_2f0 + 1);
                   if ((int)local_2f0 < 0) {
@@ -9643,9 +9651,9 @@ LAB_006886a0:
                     }
                     uStack_254 = 1;
                     uStack_294 = 0;
-                    ppuStack_298 = PCNetwork::TeamIdentifier::vftable;
+                    ppuStack_298 = vftable;
                     uVar7 = FUN_00686850(iVar5 + 0x58,&ppuStack_298);
-                    FUN_0064edf0(uVar7);
+                    Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor(uVar7);
                     fVar9 = (float)(int)local_2f4;
                     if ((int)local_2f4 < 0) {
                       fVar9 = fVar9 + 4.2949673e+09;
@@ -9682,9 +9690,9 @@ LAB_006886a0:
                   }
                   uStack_29c = 0;
                   uStack_2dc = 0;
-                  ppuStack_2e0 = PCNetwork::TeamIdentifier::vftable;
+                  ppuStack_2e0 = vftable;
                   uVar7 = FUN_00686850(iVar5 + 0x58,&ppuStack_2e0);
-                  FUN_0064edf0(uVar7);
+                  Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor(uVar7);
                   fVar9 = (float)(int)local_2f0;
                   uStack_300 = (float)((int)local_2f0 + 1);
                   if ((int)local_2f0 < 0) {
@@ -9720,9 +9728,9 @@ LAB_006888f8:
 
 
 
-// 00688930  FUN_00688930
+// 00688930  PCNetwork::GameConnection::vf0C
 
-void FUN_00688930(void)
+void PCNetwork::GameConnection::vf0C(void)
 
 {
   int in_ECX;
@@ -9733,21 +9741,21 @@ void FUN_00688930(void)
   if (*(char *)(in_ECX + 0x1158) != '\0') {
     FUN_00686920();
   }
-  FUN_0064dfc0();
+  Netlib::DyconetConnection::vf0C();
   return;
 }
 
 
 
-// 00688960  FUN_00688960
+// 00688960  PCNetwork::GameConnection::vf12
 
-void FUN_00688960(int param_1)
+void PCNetwork::GameConnection::vf12(int param_1)
 
 {
   int *piVar1;
   int in_ECX;
   
-  FUN_00641980(param_1);
+  Netlib::DyconetConnection::vf12(param_1);
   if (in_ECX == -0xdb8) {
     piVar1 = (int *)0x0;
   }
@@ -9762,15 +9770,15 @@ void FUN_00688960(int param_1)
 
 
 
-// 006889b0  FUN_006889b0
+// 006889b0  PCNetwork::GameConnection::vf13
 
-void FUN_006889b0(int param_1)
+void PCNetwork::GameConnection::vf13(int param_1)
 
 {
   int *piVar1;
   int in_ECX;
   
-  FUN_006419d0(param_1);
+  Netlib::DyconetConnection::vf13(param_1);
   if (in_ECX == -0xdb8) {
     piVar1 = (int *)0x0;
   }
@@ -9785,9 +9793,9 @@ void FUN_006889b0(int param_1)
 
 
 
-// 00688a00  FUN_00688a00
+// 00688a00  PCNetwork::GameConnection::vf14
 
-undefined4 FUN_00688a00(int param_1)
+undefined4 PCNetwork::GameConnection::vf14(int param_1)
 
 {
   char cVar1;
@@ -9823,15 +9831,15 @@ undefined1 FUN_00688a60(void)
   if (cVar1 == '\0') {
     return 0;
   }
-  FUN_00687630();
+  PCNetwork::TeamIdentifier::ctor_dtor();
   return 1;
 }
 
 
 
-// 00688a80  FUN_00688a80
+// 00688a80  PCNetwork::TeamIdentifier::ctor_dtor
 
-void FUN_00688a80(int param_1)
+void PCNetwork::TeamIdentifier::ctor_dtor(int param_1)
 
 {
   int iVar1;
@@ -9876,12 +9884,12 @@ void FUN_00688a80(int param_1)
   }
   puVar4 = local_58;
   FUN_0063d480(puVar4);
-  FUN_0065b610(puVar4);
+  Netlib::Moniker::ctor_dtor(puVar4);
   if (((*(int *)(in_ECX + 0xf60) == 0) || (*(int *)(in_ECX + 0xf60) == 1)) &&
      (local_14 != -0x80000000)) {
     local_5c = 0x80000000;
     local_9c = 0;
-    local_a0 = PCNetwork::TeamIdentifier::vftable;
+    local_a0 = vftable;
     uVar2 = FUN_006866e0(param_1 + 0x10,local_58,param_1 + 0x60,param_1 + 0xa8,param_1 + 0xac,
                          param_1 + 0xec,0,&local_a0,param_1 + 0xf0,param_1 + 0x138,param_1 + 0x13c,0
                          ,0,0,param_1 + 0x140,0);
@@ -9988,7 +9996,8 @@ undefined4 * FUN_00688db0(undefined4 *param_1,undefined4 param_2)
   local_18 = *(undefined4 **)(in_ECX + 4);
   if (*(char *)((int)param_1 + 0x15) == '\0') {
     puVar1 = (undefined4 *)
-             FUN_00686260(local_18,param_2,local_18,param_1 + 3,*(undefined1 *)(param_1 + 5));
+             std::bad_alloc::ctor_dtor
+                       (local_18,param_2,local_18,param_1 + 3,*(undefined1 *)(param_1 + 5));
     if (*(char *)((int)local_18 + 0x15) != '\0') {
       local_18 = puVar1;
     }
@@ -10018,11 +10027,12 @@ void Catch_All_00688e4d(void)
 
 
 
-// 00688e70  FUN_00688e70
+// 00688e70  std::bad_alloc::ctor_dtor
 
 undefined4 *
-FUN_00688e70(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-            undefined1 param_5)
+std::bad_alloc::ctor_dtor
+          (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+          undefined1 param_5)
 
 {
   undefined4 *puVar1;
@@ -10031,14 +10041,14 @@ FUN_00688e70(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4
   puVar1 = (undefined4 *)FUN_004665d0(0x80,DAT_0193e158);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010ff5f8,1);
-    local_c[0] = std::bad_alloc::vftable;
+    local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
   }
   *puVar1 = param_1;
   puVar1[2] = param_3;
   puVar1[1] = param_2;
-  FUN_00683f90(param_4);
+  Netlib::Moniker::ctor_dtor(param_4);
   *(undefined1 *)(puVar1 + 0x1e) = param_5;
   *(undefined1 *)((int)puVar1 + 0x79) = 0;
   return puVar1;
@@ -10046,10 +10056,11 @@ FUN_00688e70(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4
 
 
 
-// 00688ef0  FUN_00688ef0
+// 00688ef0  std::bad_alloc::ctor_dtor
 
-int FUN_00688ef0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                undefined4 param_5)
+int std::bad_alloc::ctor_dtor
+              (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+              undefined4 param_5)
 
 {
   int iVar1;
@@ -10058,11 +10069,11 @@ int FUN_00688ef0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefi
   iVar1 = FUN_004665d0(0x150,DAT_0193e158);
   if (iVar1 == 0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010ff5f8,1);
-    local_c[0] = std::bad_alloc::vftable;
+    local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
   }
-  FUN_00686310(param_1,param_2,param_3,param_4,param_5);
+  Netlib::Moniker::ctor_dtor(param_1,param_2,param_3,param_4,param_5);
   return iVar1;
 }
 
@@ -10115,7 +10126,7 @@ void FUN_00688ff0(int param_1,int param_2,undefined4 param_3)
   if (param_2 != 0) {
     do {
       if (param_1 != 0) {
-        FUN_00683e70(param_3);
+        Netlib::Moniker::ctor_dtor(param_3);
       }
       param_2 = param_2 + -1;
       param_1 = param_1 + 0xa0;
@@ -10151,9 +10162,9 @@ void FUN_00689020(int param_1,int param_2,int param_3)
 
 
 
-// 00689060  FUN_00689060
+// 00689060  Netlib::Moniker::ctor_dtor
 
-void FUN_00689060(undefined4 *param_1,int param_2,undefined4 *param_3)
+void Netlib::Moniker::ctor_dtor(undefined4 *param_1,int param_2,undefined4 *param_3)
 
 {
   undefined4 *puVar1;
@@ -10173,14 +10184,14 @@ void FUN_00689060(undefined4 *param_1,int param_2,undefined4 *param_3)
         }
         puVar1[0x11] = *puVar2;
         puVar1[0x12] = puVar2[1];
-        *param_1 = Netlib::Moniker::vftable;
+        *param_1 = vftable;
         puVar4 = puVar1;
         puVar2 = param_3;
         for (iVar3 = 0x10; puVar2 = puVar2 + 1, iVar3 != 0; iVar3 = iVar3 + -1) {
           *puVar4 = *puVar2;
           puVar4 = puVar4 + 1;
         }
-        *param_1 = Netlib::UserIdentifier::vftable;
+        *param_1 = UserIdentifier::vftable;
         puVar1[0x13] = param_3[0x14];
       }
       param_2 = param_2 + -1;
@@ -10271,7 +10282,7 @@ void FUN_00689280(void)
   local_4 = 0;
   FUN_00635f20(DAT_01106d90 ^ (uint)(auStack_e + -6));
   local_4 = 0xffffffff;
-  FUN_00668fc0();
+  w_CloseHandle();
   ExceptionList = local_c;
   return;
 }
@@ -10296,7 +10307,7 @@ void FUN_006892e0(void)
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
   *(undefined4 *)(in_ECX + 4) = 4;
-  FUN_00668fa0(uVar1);
+  w_CreateEventA(uVar1);
   local_4 = 0;
   FUN_00635eb0();
   *in_ECX = 0;
@@ -10307,17 +10318,17 @@ void FUN_006892e0(void)
 
 
 
-// 00689350  FUN_00689350
+// 00689350  PCNetwork::GameUserCreateRequestMessage::vf02
 
-void FUN_00689350(void)
+void PCNetwork::GameUserCreateRequestMessage::vf02(void)
 
 {
   int in_ECX;
   
   __RTDynamicCast(*(undefined4 *)(*(int *)(*(int *)(in_ECX + 8) + 0x8080) + 0x44),0,
                   &Netlib::DyconetConnection::RTTI_Type_Descriptor,
-                  &PCNetwork::GameConnection::RTTI_Type_Descriptor,0);
-  FUN_00688a80(in_ECX);
+                  &GameConnection::RTTI_Type_Descriptor,0);
+  TeamIdentifier::ctor_dtor(in_ECX);
   return;
 }
 
@@ -10409,7 +10420,8 @@ undefined4 * FUN_00689430(undefined4 *param_1,undefined4 param_2)
   local_18 = *(undefined4 **)(in_ECX + 4);
   if (*(char *)((int)param_1 + 0x79) == '\0') {
     puVar1 = (undefined4 *)
-             FUN_00688e70(local_18,param_2,local_18,param_1 + 4,*(undefined1 *)(param_1 + 0x1e));
+             std::bad_alloc::ctor_dtor
+                       (local_18,param_2,local_18,param_1 + 4,*(undefined1 *)(param_1 + 0x1e));
     if (*(char *)((int)local_18 + 0x79) != '\0') {
       local_18 = puVar1;
     }
@@ -10459,7 +10471,8 @@ undefined4 * FUN_006894f0(undefined4 *param_1,undefined4 param_2)
   local_18 = *(undefined4 **)(in_ECX + 4);
   if (*(char *)((int)param_1 + 0x149) == '\0') {
     puVar1 = (undefined4 *)
-             FUN_00688ef0(local_18,param_2,local_18,param_1 + 4,*(undefined1 *)(param_1 + 0x52));
+             std::bad_alloc::ctor_dtor
+                       (local_18,param_2,local_18,param_1 + 4,*(undefined1 *)(param_1 + 0x52));
     if (*(char *)((int)local_18 + 0x149) != '\0') {
       local_18 = puVar1;
     }
@@ -10511,9 +10524,9 @@ void FUN_00689710(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00689740  FUN_00689740
+// 00689740  w_memmove_s
 
-void * FUN_00689740(void *param_1,int param_2,void *param_3)
+void * w_memmove_s(void *param_1,int param_2,void *param_3)
 
 {
   rsize_t _DstSize;
@@ -10677,7 +10690,7 @@ void FUN_006899f0(void)
 int FUN_00689a20(int param_1,int param_2,undefined4 param_3)
 
 {
-  FUN_00689060(param_1,param_2,param_3);
+  Netlib::Moniker::ctor_dtor(param_1,param_2,param_3);
   return param_2 * 0x58 + param_1;
 }
 
@@ -10733,7 +10746,7 @@ void FUN_00689aa0(int param_1,uint param_2,undefined4 *param_3)
       iVar3 = *(int *)(in_ECX + 8) - iVar1 >> 3;
     }
     if (0x1fffffffU - iVar3 < param_2) {
-      iVar1 = FUN_00681b90();
+      iVar1 = std::length_error::ctor_dtor();
     }
     if (iVar1 == 0) {
       iVar3 = 0;
@@ -10763,10 +10776,10 @@ void FUN_00689aa0(int param_1,uint param_2,undefined4 *param_3)
         }
         uVar5 = iVar1 + param_2;
       }
-      iVar3 = FUN_00681ee0(uVar5,0);
-      uVar2 = FUN_00689740(*(undefined4 *)(in_ECX + 4),param_1,iVar3);
+      iVar3 = std::bad_alloc::ctor_dtor(uVar5,0);
+      uVar2 = w_memmove_s(*(undefined4 *)(in_ECX + 4),param_1,iVar3);
       uVar2 = FUN_00689a60(uVar2,param_2,&local_8);
-      FUN_00689740(param_1,*(undefined4 *)(in_ECX + 8),uVar2);
+      w_memmove_s(param_1,*(undefined4 *)(in_ECX + 8),uVar2);
       iVar1 = *(int *)(in_ECX + 4);
       if (iVar1 == 0) {
         iVar4 = 0;
@@ -10786,16 +10799,16 @@ void FUN_00689aa0(int param_1,uint param_2,undefined4 *param_3)
     iVar3 = *(int *)(in_ECX + 8);
     iVar1 = param_2 * 8;
     if ((uint)(iVar3 - param_1 >> 3) < param_2) {
-      FUN_00689740(param_1,iVar3,iVar1 + param_1);
+      w_memmove_s(param_1,iVar3,iVar1 + param_1);
       FUN_00689a60(*(int *)(in_ECX + 8),param_2 - (*(int *)(in_ECX + 8) - param_1 >> 3),&local_8);
       *(int *)(in_ECX + 8) = *(int *)(in_ECX + 8) + iVar1;
       FUN_00684100(param_1,*(int *)(in_ECX + 8) + param_2 * -8,&local_8);
       return;
     }
     iVar4 = iVar3 + param_2 * -8;
-    uVar2 = FUN_00689740(iVar4,iVar3,iVar3);
+    uVar2 = w_memmove_s(iVar4,iVar3,iVar3);
     *(undefined4 *)(in_ECX + 8) = uVar2;
-    FUN_006863e0(param_1,iVar4,iVar3);
+    w_memmove_s(param_1,iVar4,iVar3);
     FUN_00684100(param_1,iVar1 + param_1,&local_8);
   }
   return;
@@ -10900,15 +10913,15 @@ void FUN_00689e90(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 void FUN_00689ec0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
-  FUN_00686670(param_1,param_2,param_3);
+  Netlib::Moniker::ctor_dtor(param_1,param_2,param_3);
   return;
 }
 
 
 
-// 00689ef0  FUN_00689ef0
+// 00689ef0  Netlib::UserIdentifier::ctor_dtor
 
-void FUN_00689ef0(void)
+void Netlib::UserIdentifier::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -10954,11 +10967,11 @@ void FUN_00689ef0(void)
   in_ECX[0x46] = 0;
   in_ECX[0x47] = 0x80000000;
   *(undefined1 *)(in_ECX + 0x35) = 0;
-  in_ECX[0x34] = Netlib::UserIdentifier::vftable;
+  in_ECX[0x34] = vftable;
   in_ECX[0x5a] = 0;
   in_ECX[0x5b] = 0x80000000;
   *(undefined1 *)(in_ECX + 0x49) = 0;
-  in_ECX[0x48] = Netlib::UserIdentifier::vftable;
+  in_ECX[0x48] = vftable;
   FUN_0069faa0();
   ExceptionList = local_c;
   return;
@@ -11706,9 +11719,9 @@ void FUN_0068ab20(void)
 
 
 
-// 0068ac00  FUN_0068ac00
+// 0068ac00  PCNetwork::GameConnection::ctor_dtor
 
-void FUN_0068ac00(undefined4 param_1)
+void PCNetwork::GameConnection::ctor_dtor(undefined4 param_1)
 
 {
   uint uVar1;
@@ -11723,8 +11736,8 @@ void FUN_0068ac00(undefined4 param_1)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -10);
   ExceptionList = &local_c;
-  FUN_00647900(param_1,1);
-  *in_ECX = PCNetwork::GameConnection::vftable;
+  Netlib::KeyPair::ctor_dtor(param_1,1);
+  *in_ECX = vftable;
   in_ECX[0x3e3] = 0;
   in_ECX[0x3e4] = 0;
   in_ECX[0x3e5] = 0;
@@ -11735,7 +11748,7 @@ void FUN_0068ac00(undefined4 param_1)
   in_ECX[0x3ec] = 0;
   in_ECX[0x3ed] = 0;
   local_4 = 3;
-  FUN_00689ef0(uVar1);
+  Netlib::UserIdentifier::ctor_dtor(uVar1);
   local_4 = CONCAT31(local_4._1_3_,4);
   FUN_006892e0();
   in_ECX[0x44e] = 0;
@@ -11746,9 +11759,9 @@ void FUN_0068ac00(undefined4 param_1)
 
 
 
-// 0068acc0  FUN_0068acc0
+// 0068acc0  PCNetwork::GameConnection::vf07
 
-undefined1 FUN_0068acc0(void)
+undefined1 PCNetwork::GameConnection::vf07(void)
 
 {
   int in_ECX;
@@ -11758,9 +11771,9 @@ undefined1 FUN_0068acc0(void)
 
 
 
-// 0068acd0  FUN_0068acd0
+// 0068acd0  PCNetwork::GameConnection::vf08
 
-undefined1 FUN_0068acd0(void)
+undefined1 PCNetwork::GameConnection::vf08(void)
 
 {
   int in_ECX;
@@ -11770,9 +11783,9 @@ undefined1 FUN_0068acd0(void)
 
 
 
-// 0068ace0  FUN_0068ace0
+// 0068ace0  PCNetwork::GameConnection::ctor_dtor
 
-void FUN_0068ace0(void)
+void PCNetwork::GameConnection::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -11786,7 +11799,7 @@ void FUN_0068ace0(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -10);
   ExceptionList = &local_c;
-  *in_ECX = PCNetwork::GameConnection::vftable;
+  *in_ECX = vftable;
   local_4 = 4;
   FUN_00689280(uVar1);
   local_4 = CONCAT31(local_4._1_3_,3);
@@ -11813,7 +11826,7 @@ void FUN_0068ace0(void)
   in_ECX[0x3e4] = 0;
   in_ECX[0x3e5] = 0;
   local_4 = 0xffffffff;
-  FUN_0063d080();
+  Netlib::DyconetConnection::ctor_dtor();
   ExceptionList = local_c;
   return;
 }
@@ -11835,7 +11848,7 @@ void FUN_0068add0(undefined4 param_1)
     if (cVar1 != '\0') {
       FUN_00633ff0(*(undefined1 *)(in_ECX + 0x1140));
       uVar2 = FUN_0068a130(param_1);
-      FUN_0064edf0(uVar2);
+      Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor(uVar2);
     }
   }
   return;
@@ -11851,7 +11864,7 @@ void FUN_0068ae20(undefined4 param_1,undefined4 param_2)
   undefined4 uVar1;
   
   uVar1 = FUN_0068a020(param_1,param_2);
-  FUN_0064edf0(uVar1);
+  Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor(uVar1);
   return;
 }
 
@@ -11865,7 +11878,7 @@ void FUN_0068ae50(undefined4 param_1)
   undefined4 uVar1;
   
   uVar1 = FUN_0068ab20(param_1);
-  FUN_0064edf0(uVar1);
+  Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor(uVar1);
   return;
 }
 
@@ -11879,7 +11892,7 @@ void FUN_0068aea0(void)
   undefined4 uVar1;
   
   uVar1 = FUN_0068aaa0();
-  FUN_0064edf0(uVar1);
+  Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor(uVar1);
   return;
 }
 
@@ -12004,7 +12017,7 @@ void FUN_0068aff0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   undefined4 uVar1;
   
   uVar1 = FUN_0068a1b0(param_1,param_2,param_3,param_4,param_5,param_6);
-  FUN_0064edf0(uVar1);
+  Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor(uVar1);
   return;
 }
 
@@ -12144,7 +12157,7 @@ void FUN_0068b1b0(undefined4 param_1,undefined4 param_2)
   undefined4 uVar1;
   
   uVar1 = FUN_0068a810(param_1,param_2);
-  FUN_0064edf0(uVar1);
+  Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor(uVar1);
   return;
 }
 
@@ -12158,7 +12171,7 @@ void FUN_0068b1e0(undefined4 param_1,undefined4 param_2)
   undefined4 uVar1;
   
   uVar1 = FUN_0068a8a0(param_1,param_2);
-  FUN_0064edf0(uVar1);
+  Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor(uVar1);
   return;
 }
 
@@ -12172,7 +12185,7 @@ void FUN_0068b210(undefined4 param_1,undefined4 param_2)
   undefined4 uVar1;
   
   uVar1 = FUN_0068a930(param_1,param_2);
-  FUN_0064edf0(uVar1);
+  Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor(uVar1);
   return;
 }
 
@@ -12231,7 +12244,7 @@ void FUN_0068b280(int param_1)
         fVar3 = fVar3 + 4.2949673e+09;
       }
       uVar6 = FUN_0068a9c0(fVar3 / 1000.0,param_1 + 0x10,param_1 + 0x60,uVar1);
-      FUN_0064edf0(uVar6);
+      Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor(uVar6);
     }
   }
   ExceptionList = local_c;
@@ -12287,7 +12300,7 @@ void FUN_0068b430(int param_1,uint param_2,undefined4 param_3)
   local_b4 = ExceptionList;
   local_8 = DAT_01106d90 ^ (uint)local_a8;
   ExceptionList = &local_b4;
-  FUN_00683e70(param_3);
+  Netlib::Moniker::ctor_dtor(param_3);
   iVar2 = *(int *)(in_ECX + 4);
   if (iVar2 == 0) {
     uVar5 = 0;
@@ -12303,7 +12316,7 @@ void FUN_0068b430(int param_1,uint param_2,undefined4 param_3)
       iVar1 = (*(int *)(in_ECX + 8) - iVar2) / 0xa0;
     }
     if (0x1999999U - iVar1 < param_2) {
-      FUN_00681a90();
+      std::length_error::ctor_dtor();
       iVar2 = extraout_ECX;
     }
     if (iVar2 == 0) {
@@ -12329,7 +12342,7 @@ void FUN_0068b430(int param_1,uint param_2,undefined4 param_3)
         iVar2 = FUN_00681870();
         uVar5 = iVar2 + param_2;
       }
-      iVar1 = FUN_00681dc0(uVar5,0);
+      iVar1 = std::bad_alloc::ctor_dtor(uVar5,0);
       local_ac = 0;
       uVar3 = FUN_00686630(*(undefined4 *)(in_ECX + 4),param_1,iVar1);
       uVar3 = FUN_00689970(uVar3,param_2,local_a8);
@@ -12399,9 +12412,9 @@ void Catch_All_0068b60b(void)
 
 
 
-// 0068b700  FUN_0068b700
+// 0068b700  Netlib::UserIdentifier::ctor_dtor
 
-void FUN_0068b700(int param_1,uint param_2,undefined4 *param_3)
+void Netlib::UserIdentifier::ctor_dtor(int param_1,uint param_2,undefined4 *param_3)
 
 {
   int iVar1;
@@ -12446,7 +12459,7 @@ void FUN_0068b700(int param_1,uint param_2,undefined4 *param_3)
     puVar4 = puVar4 + 1;
   }
   iVar5 = *(int *)(in_ECX + 4);
-  local_70 = Netlib::UserIdentifier::vftable;
+  local_70 = vftable;
   if (iVar5 == 0) {
     uVar6 = 0;
   }
@@ -12462,7 +12475,7 @@ void FUN_0068b700(int param_1,uint param_2,undefined4 *param_3)
       iVar1 = (*(int *)(in_ECX + 8) - iVar5) / 0x58;
     }
     if (0x2e8ba2eU - iVar1 < param_2) {
-      FUN_00681b10();
+      std::length_error::ctor_dtor();
       iVar5 = extraout_ECX;
     }
     if (iVar5 == 0) {
@@ -12488,11 +12501,11 @@ void FUN_0068b700(int param_1,uint param_2,undefined4 *param_3)
         iVar5 = FUN_006818c0();
         uVar6 = iVar5 + param_2;
       }
-      iVar1 = FUN_00681e50(uVar6,0);
+      iVar1 = std::bad_alloc::ctor_dtor(uVar6,0);
       local_8 = 0;
-      uVar2 = FUN_00686670(*(undefined4 *)(in_ECX + 4),param_1,iVar1);
+      uVar2 = Moniker::ctor_dtor(*(undefined4 *)(in_ECX + 4),param_1,iVar1);
       uVar2 = FUN_00689a20(uVar2,param_2,&local_70);
-      FUN_00686670(param_1,*(undefined4 *)(in_ECX + 8),uVar2);
+      Moniker::ctor_dtor(param_1,*(undefined4 *)(in_ECX + 8),uVar2);
       iVar5 = *(int *)(in_ECX + 4);
       if (iVar5 == 0) {
         iVar3 = 0;
@@ -12607,12 +12620,12 @@ void FUN_0068b9f0(undefined4 *param_1)
 
 
 
-// 0068ba90  FUN_0068ba90
+// 0068ba90  PCNetwork::GameConnection::vf03
 
-void FUN_0068ba90(byte param_1)
+void PCNetwork::GameConnection::vf03(byte param_1)
 
 {
-  FUN_0068ace0();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();
   }
@@ -12621,17 +12634,18 @@ void FUN_0068ba90(byte param_1)
 
 
 
-// 0068bac0  FUN_0068bac0
+// 0068bac0  PCNetwork::GameConnection::vf0B
 
-void FUN_0068bac0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5)
+void PCNetwork::GameConnection::vf0B
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5)
 
 {
   char cVar1;
   undefined4 uVar2;
   int in_ECX;
   
-  FUN_00647cb0(param_1,param_2,param_3,param_4,param_5);
+  Netlib::DyconetConnection::vf0B(param_1,param_2,param_3,param_4,param_5);
   if (((*(char *)(in_ECX + 0x6cc) == '\0') && (*(char *)(in_ECX + 0x6d6) == '\0')) &&
      (*(char *)(in_ECX + 0xaf8) == '\0')) {
     FUN_006825d0(param_1);
@@ -12644,7 +12658,7 @@ void FUN_0068bac0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
     if (cVar1 != '\0') {
       FUN_00633ff0(*(undefined1 *)(in_ECX + 0x1140));
       uVar2 = FUN_0068a130(0x10);
-      FUN_0064edf0(uVar2);
+      Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor(uVar2);
     }
   }
   *(undefined4 *)(in_ECX + 0x1148) = 0;
@@ -12659,12 +12673,12 @@ void FUN_0068bac0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 0068bba0  FUN_0068bba0
+// 0068bba0  Netlib::Moniker::ctor_dtor
 // DECOMPILE FAILED: Low-level Error: Cannot properly adjust input varnodes
 
-// 0068bc90  FUN_0068bc90
+// 0068bc90  Netlib::UserIdentifier::ctor_dtor
 
-void FUN_0068bc90(void)
+void Netlib::UserIdentifier::ctor_dtor(void)
 
 {
   char cVar1;
@@ -12744,7 +12758,7 @@ LAB_0068bcfc:
     pfVar10 = pfVar10 + 1;
     pfVar11 = pfVar11 + 1;
   }
-  local_154 = Netlib::UserIdentifier::vftable;
+  local_154 = vftable;
   cVar1 = FUN_0063d930(&local_154);
   if (cVar1 != '\0') {
     if (in_ECX == -0x1088) {
@@ -12762,10 +12776,10 @@ LAB_0068bcfc:
       puVar4 = puVar4 + 1;
       pppuVar12 = pppuVar12 + 1;
     }
-    ppuStack_158 = Netlib::UserIdentifier::vftable;
+    ppuStack_158 = vftable;
     uVar3 = FUN_0063d940(&ppuStack_158);
-    __RTDynamicCast(uVar3,0,&Netlib::User::RTTI_Type_Descriptor,
-                    &PCNetwork::GameUser::RTTI_Type_Descriptor,0);
+    __RTDynamicCast(uVar3,0,&User::RTTI_Type_Descriptor,&PCNetwork::GameUser::RTTI_Type_Descriptor,0
+                   );
   }
   if (in_ECX == -0x10d8) {
     puVar4 = (undefined4 *)0x0;
@@ -12782,7 +12796,7 @@ LAB_0068bcfc:
     puVar4 = puVar4 + 1;
     pppuVar12 = pppuVar12 + 1;
   }
-  local_108 = Netlib::UserIdentifier::vftable;
+  local_108 = vftable;
   cVar1 = FUN_0063d930(&local_108);
   if (cVar1 == '\0') {
     iVar8 = local_164;
@@ -12802,25 +12816,25 @@ LAB_0068bcfc:
       *pppuVar12 = (undefined **)*puVar4;
       puVar4 = puVar4 + 1;
     }
-    appuStack_104[0] = Netlib::UserIdentifier::vftable;
+    appuStack_104[0] = vftable;
     uVar3 = FUN_0063d940(appuStack_104);
-    iVar8 = __RTDynamicCast(uVar3,0,&Netlib::User::RTTI_Type_Descriptor,
+    iVar8 = __RTDynamicCast(uVar3,0,&User::RTTI_Type_Descriptor,
                             &PCNetwork::GameUser::RTTI_Type_Descriptor,0);
   }
   iVar6 = local_168;
   if (local_168 == 0) {
-    iVar5 = FUN_0042a070(&ppuStack_b4);
+    iVar5 = ctor_dtor(&ppuStack_b4);
     local_164 = *(int *)(iVar5 + 0x48);
     uStack_160 = *(undefined4 *)(iVar5 + 0x4c);
     FUN_0068b3d0(&local_164);
     if (iVar8 == 0) goto LAB_0068bed2;
 LAB_0068bf03:
     uVar3 = FUN_0068aaa0();
-    FUN_0064edf0(uVar3);
+    DyconetHiveTransactionRequestMessage::ctor_dtor(uVar3);
   }
   else if (iVar8 == 0) {
 LAB_0068bed2:
-    iVar5 = FUN_0042a0b0(&ppuStack_b4);
+    iVar5 = ctor_dtor(&ppuStack_b4);
     local_164 = *(int *)(iVar5 + 0x48);
     uStack_160 = *(undefined4 *)(iVar5 + 0x4c);
     FUN_0068b3d0(&local_164);
@@ -12828,7 +12842,7 @@ LAB_0068bed2:
   }
   if (((local_15c <= 10.0) || (iVar6 == 0)) || (iVar8 == 0)) goto LAB_0068c1e2;
   uVar3 = FUN_0068aaa0();
-  FUN_0064edf0(uVar3);
+  DyconetHiveTransactionRequestMessage::ctor_dtor(uVar3);
   FUN_00684cc0(&local_15c,2);
   iVar6 = *(int *)(in_ECX + 0xf9c);
   iVar5 = 0;
@@ -12905,46 +12919,44 @@ LAB_0068c055:
   local_15c = (float)(iVar8 + 0x60);
   if (fVar7 != local_15c) {
     do {
-      iVar8 = __RTDynamicCast(*(undefined4 *)((int)fVar7 + 0x50),0,
-                              &Netlib::User::RTTI_Type_Descriptor,
+      iVar8 = __RTDynamicCast(*(undefined4 *)((int)fVar7 + 0x50),0,&User::RTTI_Type_Descriptor,
                               &PCNetwork::GameUser::RTTI_Type_Descriptor,0);
       fVar7 = *(float *)((int)fVar7 + 0x54);
       cVar1 = FUN_00641a60(iVar8 + 0xa8);
       if (cVar1 != '\0') {
-        uVar3 = FUN_00641a70(iVar8 + 0xa8,0,&Netlib::DyconetClient::RTTI_Type_Descriptor,
+        uVar3 = FUN_00641a70(iVar8 + 0xa8,0,&DyconetClient::RTTI_Type_Descriptor,
                              &PCNetwork::GameClient::RTTI_Type_Descriptor,0);
         iVar8 = __RTDynamicCast(uVar3);
         if (iVar9 == 0) {
           iStack_68 = -0x80000000;
           uStack_b0 = 0;
-          ppuStack_b4 = Netlib::UserIdentifier::vftable;
+          ppuStack_b4 = vftable;
           iStack_6c = iVar9;
-          FUN_006824e0(*(undefined4 *)(iVar8 + 0xb08),&ppuStack_b4);
+          Moniker::ctor_dtor(*(undefined4 *)(iVar8 + 0xb08),&ppuStack_b4);
         }
         else {
-          FUN_006824e0(*(undefined4 *)(iVar8 + 0xb08),iVar9 + 0x58);
+          Moniker::ctor_dtor(*(undefined4 *)(iVar8 + 0xb08),iVar9 + 0x58);
         }
         FUN_0066a800(auStack_64);
       }
     } while (fVar7 != local_15c);
   }
   if (iVar9 != 0) {
-    FUN_0063c950(iVar9 + 0x1f8);
+    Moniker::ctor_dtor(iVar9 + 0x1f8);
     iVar6 = FUN_0063d950();
     iVar8 = iStack_6c;
     fVar7 = *(float *)(iVar6 + 0x54);
     local_15c = (float)(iVar6 + 0x60);
     if (fVar7 != local_15c) {
       do {
-        iVar6 = __RTDynamicCast(*(undefined4 *)((int)fVar7 + 0x50),0,
-                                &Netlib::User::RTTI_Type_Descriptor,
+        iVar6 = __RTDynamicCast(*(undefined4 *)((int)fVar7 + 0x50),0,&User::RTTI_Type_Descriptor,
                                 &PCNetwork::GameUser::RTTI_Type_Descriptor,0);
         fVar7 = *(float *)((int)fVar7 + 0x54);
         if ((*(int *)(iVar6 + 0x240) == iVar8) && (*(int *)(iVar6 + 0x244) == iStack_68)) {
           local_164 = *(int *)(iVar6 + 0xa0);
           uStack_160 = *(undefined4 *)(iVar6 + 0xa4);
           FUN_0068b3d0(&local_164);
-          FUN_0064e850(iVar6 + 0xa8);
+          RequestLeaveMessage::ctor_dtor(iVar6 + 0xa8);
         }
       } while (fVar7 != local_15c);
     }
@@ -12999,7 +13011,7 @@ void FUN_0068c270(int *param_1,int param_2,undefined4 param_3)
   else {
     iVar3 = (param_2 - iVar3) / 0x58;
   }
-  FUN_0068b700(param_2,1,param_3);
+  Netlib::UserIdentifier::ctor_dtor(param_2,1,param_3);
   *param_1 = iVar3 * 0x58 + *(int *)(in_ECX + 4);
   return;
 }
@@ -13042,14 +13054,14 @@ int FUN_0068c2e0(void)
 
 
 
-// 0068c370  FUN_0068c370
+// 0068c370  PCNetwork::GameConnection::vf06
 
-void FUN_0068c370(void)
+void PCNetwork::GameConnection::vf06(void)
 
 {
   int in_ECX;
   
-  FUN_006512c0();
+  Netlib::DyconetConnection::vf06();
   if (*(char *)(in_ECX + 0x1158) != '\0') {
     FUN_00684600(0);
     if ((*(int *)(in_ECX + 0x11f4) != 0) || (*(int *)(in_ECX + 0x122c) == 1)) {
@@ -13057,7 +13069,7 @@ void FUN_0068c370(void)
     }
   }
   if ((*(int *)(in_ECX + 0x68) == 7) && (*(char *)(in_ECX + 0x1081) != '\0')) {
-    FUN_0068bc90();
+    Netlib::UserIdentifier::ctor_dtor();
   }
   if ((((DAT_01279fd8 == 0) || (3 < *(uint *)(DAT_01279fd8 + 0x1c))) ||
       (*(char *)(DAT_01279fd8 + 0x2e0) != '\0')) || (*(int *)(in_ECX + 0x68) != 7)) {
@@ -13122,16 +13134,16 @@ void FUN_0068c4b0(undefined4 param_1)
     return;
   }
   iVar1 = *(int *)(in_ECX + 8);
-  FUN_00689060(iVar1,1,param_1);
+  Netlib::Moniker::ctor_dtor(iVar1,1,param_1);
   *(int *)(in_ECX + 8) = iVar1 + 0x58;
   return;
 }
 
 
 
-// 0068c540  FUN_0068c540
+// 0068c540  Netlib::UserIdentifier::ctor_dtor
 
-void FUN_0068c540(undefined4 param_1,undefined4 param_2)
+void Netlib::UserIdentifier::ctor_dtor(undefined4 param_1,undefined4 param_2)
 
 {
   char cVar1;
@@ -13154,7 +13166,7 @@ void FUN_0068c540(undefined4 param_1,undefined4 param_2)
   cVar1 = FUN_0063d930(param_1);
   if (cVar1 != '\0') {
     uVar2 = FUN_0063d940(param_1);
-    iVar6 = __RTDynamicCast(uVar2,0,&Netlib::User::RTTI_Type_Descriptor,
+    iVar6 = __RTDynamicCast(uVar2,0,&User::RTTI_Type_Descriptor,
                             &PCNetwork::GameUser::RTTI_Type_Descriptor,0);
   }
   if (iVar6 == -0x1f8) {
@@ -13170,7 +13182,7 @@ void FUN_0068c540(undefined4 param_1,undefined4 param_2)
   local_14c = local_14c + 0x60;
   if (iVar5 != local_14c) {
     do {
-      iVar4 = __RTDynamicCast(*(undefined4 *)(iVar5 + 0x50),0,&Netlib::User::RTTI_Type_Descriptor,
+      iVar4 = __RTDynamicCast(*(undefined4 *)(iVar5 + 0x50),0,&User::RTTI_Type_Descriptor,
                               &PCNetwork::GameUser::RTTI_Type_Descriptor,0);
       iVar5 = *(int *)(iVar5 + 0x54);
       if ((*(int *)(iVar4 + 0x240) == iVar6) && (*(int *)(iVar4 + 0x244) == iStack_c)) {
@@ -13178,15 +13190,15 @@ void FUN_0068c540(undefined4 param_1,undefined4 param_2)
           FUN_0062f9b0();
         }
         uStack_144 = 0;
-        ppuStack_148 = Netlib::UserIdentifier::vftable;
+        ppuStack_148 = vftable;
         cVar1 = FUN_00688c20(&ppuStack_148,unaff_EBX);
         if (cVar1 == '\0') {
           if (*(int *)(iVar4 + 0xa0) != 0 || *(int *)(iVar4 + 0xa4) != 0) {
             FUN_0062f9b0();
           }
           uStack_144 = 0;
-          ppuStack_148 = Netlib::UserIdentifier::vftable;
-          uVar2 = FUN_00683c50(&ppuStack_148,unaff_EBX);
+          ppuStack_148 = vftable;
+          uVar2 = Moniker::ctor_dtor(&ppuStack_148,unaff_EBX);
           FUN_0068c410(uVar2);
         }
       }
@@ -13198,9 +13210,9 @@ void FUN_0068c540(undefined4 param_1,undefined4 param_2)
 
 
 
-// 0068c6c0  FUN_0068c6c0
+// 0068c6c0  Netlib::UserIdentifier::ctor_dtor
 
-void FUN_0068c6c0(int param_1)
+void Netlib::UserIdentifier::ctor_dtor(int param_1)
 
 {
   undefined4 uVar1;
@@ -13273,7 +13285,7 @@ void FUN_0068c6c0(int param_1)
       puVar4 = puVar4 + 1;
       puVar6 = puVar6 + 1;
     }
-    local_64 = Netlib::UserIdentifier::vftable;
+    local_64 = vftable;
     local_14 = uVar1;
     FUN_0068c4b0(&local_64);
   }
@@ -13293,7 +13305,7 @@ void FUN_0068c830(void)
   __RTDynamicCast(*(undefined4 *)(*(int *)(*(int *)(in_ECX + 8) + 0x8080) + 0x44),0,
                   &Netlib::DyconetConnection::RTTI_Type_Descriptor,
                   &PCNetwork::GameConnection::RTTI_Type_Descriptor,0);
-  FUN_0068c6c0(in_ECX);
+  Netlib::UserIdentifier::ctor_dtor(in_ECX);
   return;
 }
 
@@ -13335,15 +13347,16 @@ undefined4 FUN_0068c880(int param_1)
 // 0068cd50  thunk_FUN_006a18e0
 // (thunk/external - skipped)
 
-// 0068cd60  FUN_0068cd60
+// 0068cd60  PCNetwork::PartyConnection::vf0B
 
-void FUN_0068cd60(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5)
+void PCNetwork::PartyConnection::vf0B
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5)
 
 {
   undefined4 in_ECX;
   
-  FUN_00647cb0(param_1,param_2,param_3,param_4,param_5);
+  Netlib::DyconetConnection::vf0B(param_1,param_2,param_3,param_4,param_5);
   FUN_006a07c0();
   DAT_0153b25c = in_ECX;
   return;
@@ -13351,13 +13364,13 @@ void FUN_0068cd60(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 0068cda0  FUN_0068cda0
+// 0068cda0  PCNetwork::PartyConnection::vf0C
 
-void FUN_0068cda0(void)
+void PCNetwork::PartyConnection::vf0C(void)
 
 {
   DAT_0153b25c = 0;
-  FUN_0064dfc0();
+  Netlib::DyconetConnection::vf0C();
   return;
 }
 
@@ -13450,24 +13463,24 @@ bool FUN_0068ce60(int *param_1)
 
 
 
-// 0068ce90  FUN_0068ce90
+// 0068ce90  PCNetwork::PartyConnection::vf17
 
-void FUN_0068ce90(void)
+void PCNetwork::PartyConnection::vf17(void)
 
 {
-  FUN_0064cdc0();
+  Netlib::DyconetConnection::vf17();
   FUN_006a07c0();
   return;
 }
 
 
 
-// 0068ceb0  FUN_0068ceb0
+// 0068ceb0  PCNetwork::PartyConnection::vf16
 
-void FUN_0068ceb0(undefined4 param_1)
+void PCNetwork::PartyConnection::vf16(undefined4 param_1)
 
 {
-  FUN_0064cf00(param_1);
+  Netlib::DyconetConnection::vf16(param_1);
   FUN_006a0be0(param_1);
   return;
 }
@@ -13506,9 +13519,9 @@ undefined4 FUN_0068cee0(undefined4 param_1)
 
 
 
-// 0068cf60  FUN_0068cf60
+// 0068cf60  PCNetwork::PartyConnection::vf19
 
-void FUN_0068cf60(void)
+void PCNetwork::PartyConnection::vf19(void)
 
 {
   int in_ECX;
@@ -13519,9 +13532,9 @@ void FUN_0068cf60(void)
 
 
 
-// 0068cf70  FUN_0068cf70
+// 0068cf70  PCNetwork::PartyConnection::vf07
 
-undefined4 FUN_0068cf70(void)
+undefined4 PCNetwork::PartyConnection::vf07(void)
 
 {
   undefined4 uVar1;
@@ -13835,7 +13848,7 @@ void FUN_0068d8a0(int param_1)
 {
   int in_ECX;
   
-  FUN_00667a10(param_1);
+  Netlib::Message::vf01(param_1);
   if (*(int *)(param_1 + 4) == 2) {
     FUN_0065d6a0(in_ECX + 0x10,3);
     return;
@@ -13857,9 +13870,9 @@ void FUN_0068d8f0(void)
 
 
 
-// 0068d910  FUN_0068d910
+// 0068d910  Netlib::Moniker::ctor_dtor
 
-void FUN_0068d910(undefined4 param_1,undefined4 *param_2,undefined4 *param_3)
+void Netlib::Moniker::ctor_dtor(undefined4 param_1,undefined4 *param_2,undefined4 *param_3)
 
 {
   undefined4 *in_ECX;
@@ -13876,13 +13889,13 @@ void FUN_0068d910(undefined4 param_1,undefined4 *param_2,undefined4 *param_3)
   }
   in_ECX[0x16] = *puVar1;
   in_ECX[0x17] = puVar1[1];
-  in_ECX[4] = Netlib::Moniker::vftable;
+  in_ECX[4] = vftable;
   puVar1 = in_ECX + 5;
   for (iVar2 = 0x10; param_2 = param_2 + 1, iVar2 != 0; iVar2 = iVar2 + -1) {
     *puVar1 = *param_2;
     puVar1 = puVar1 + 1;
   }
-  in_ECX[4] = Netlib::UserIdentifier::vftable;
+  in_ECX[4] = UserIdentifier::vftable;
   in_ECX[0x18] = *param_3;
   return;
 }
@@ -13896,7 +13909,7 @@ void FUN_0068d9a0(int param_1)
 {
   int in_ECX;
   
-  FUN_00667a10(param_1);
+  Netlib::Message::vf01(param_1);
   if (*(int *)(param_1 + 4) == 2) {
     FUN_0062f9a0();
   }
@@ -13931,7 +13944,7 @@ void FUN_0068da70(int param_1)
 {
   int in_ECX;
   
-  FUN_00667a10(param_1);
+  Netlib::Message::vf01(param_1);
   if (*(int *)(param_1 + 4) == 2) {
     FUN_0065e350(in_ECX + 0x10);
     return;
@@ -14034,9 +14047,10 @@ void FUN_0068dbc0(void)
 
 
 
-// 0068dc90  FUN_0068dc90
+// 0068dc90  Netlib::Moniker::ctor_dtor
 
-void FUN_0068dc90(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void Netlib::Moniker::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   int in_ECX;
@@ -14081,7 +14095,7 @@ void FUN_0068dc90(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   local_86 = (undefined6)local_e;
   uStack_80 = (undefined2)((ulonglong)local_e >> 0x30);
   local_7e = local_6;
-  FUN_00647e70(param_1,param_2,&local_6c,local_68,param_4,Netlib::KeyPair::vftable);
+  DyconetConnectionIndex::ctor_dtor(param_1,param_2,&local_6c,local_68,param_4,KeyPair::vftable);
   uStack_80 = 0xdd59;
   local_7e = 0x68;
   FUN_0068db00();
@@ -14095,11 +14109,12 @@ void FUN_0068dc90(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 0068dd80  FUN_0068dd80
+// 0068dd80  PCNetwork::PartyConnection::vf0D
 
 undefined4
-FUN_0068dd80(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-            undefined4 param_5)
+PCNetwork::PartyConnection::vf0D
+          (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+          undefined4 param_5)
 
 {
   int iVar1;
@@ -14122,7 +14137,8 @@ FUN_0068dd80(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4
     ExceptionList = unaff_ESI;
     return 0;
   }
-  uVar2 = FUN_006a0d80(in_ECX,uStack_4,unaff_retaddr,param_3,param_1,param_2,param_4,param_5);
+  uVar2 = PartyClient::ctor_dtor
+                    (in_ECX,uStack_4,unaff_retaddr,param_3,param_1,param_2,param_4,param_5);
   ExceptionList = unaff_ESI;
   return uVar2;
 }
@@ -14345,9 +14361,9 @@ void FUN_0068dea0(void)
 
 
 
-// 0068e2d0  FUN_0068e2d0
+// 0068e2d0  PCNetwork::PartyConnection::vf01
 
-void FUN_0068e2d0(undefined4 param_1)
+void PCNetwork::PartyConnection::vf01(undefined4 param_1)
 
 {
   char cVar1;
@@ -14387,7 +14403,7 @@ void FUN_0068e2d0(undefined4 param_1)
     local_10 = 0x13;
     (**(code **)(DAT_0193e520 + 0x14))(&local_10);
   }
-  FUN_00641e50(param_1);
+  Netlib::DyconetConnection::vf01(param_1);
   ExceptionList = local_c;
   return;
 }
@@ -14519,9 +14535,9 @@ void FUN_0068e600(int param_1)
 
 
 
-// 0068e640  FUN_0068e640
+// 0068e640  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_0068e640(undefined4 param_1)
+void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -14533,11 +14549,11 @@ void FUN_0068e640(undefined4 param_1)
   puStack_8 = &LAB_00e48518;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   in_ECX[1] = 0x80000000;
   *(undefined2 *)((int)in_ECX + 10) = 0;
   FUN_0065ec20(param_1,0x578);
-  *in_ECX = Netlib::MessengerMessageClass<PCNetwork::PartyStatusRequestMessage>::vftable;
+  *in_ECX = MessengerMessageClass<PCNetwork::PartyStatusRequestMessage>::vftable;
   local_4 = 0;
   DAT_0193f75c = in_ECX;
   FUN_006678f0();
@@ -14548,9 +14564,9 @@ void FUN_0068e640(undefined4 param_1)
 
 
 
-// 0068e6d0  FUN_0068e6d0
+// 0068e6d0  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_0068e6d0(void)
+void Netlib::AbstractMessageClass::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -14565,14 +14581,14 @@ void FUN_0068e6d0(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = Netlib::MessengerMessageClass<PCNetwork::PartyStatusRequestMessage>::vftable;
+  *in_ECX = MessengerMessageClass<PCNetwork::PartyStatusRequestMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
   FUN_006678f0();
   FUN_00667d00(puVar2);
   DAT_0193f75c = 0;
   local_4 = 0xffffffff;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   FUN_0065eb00(uVar1);
   ExceptionList = local_c;
   return;
@@ -14580,12 +14596,12 @@ void FUN_0068e6d0(void)
 
 
 
-// 0068e750  FUN_0068e750
+// 0068e750  Netlib::MessengerMessageClass<PCNetwork::PartyStatusRequestMessage>::vf00
 
-void FUN_0068e750(byte param_1)
+void Netlib::MessengerMessageClass<PCNetwork::PartyStatusRequestMessage>::vf00(byte param_1)
 
 {
-  FUN_0068e6d0();
+  AbstractMessageClass::ctor_dtor();
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();
   }
@@ -14605,9 +14621,9 @@ void FUN_0068e7a0(undefined4 param_1)
 
 
 
-// 0068e7c0  FUN_0068e7c0
+// 0068e7c0  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_0068e7c0(undefined4 param_1)
+void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -14619,11 +14635,11 @@ void FUN_0068e7c0(undefined4 param_1)
   puStack_8 = &LAB_00e48578;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   in_ECX[1] = 0x80000000;
   *(undefined2 *)((int)in_ECX + 10) = 0;
   FUN_0065ec20(param_1,0x578);
-  *in_ECX = Netlib::MessengerMessageClass<PCNetwork::PartyStatusResponseMessage>::vftable;
+  *in_ECX = MessengerMessageClass<PCNetwork::PartyStatusResponseMessage>::vftable;
   local_4 = 0;
   DAT_0193f760 = in_ECX;
   FUN_006678f0();
@@ -14634,9 +14650,9 @@ void FUN_0068e7c0(undefined4 param_1)
 
 
 
-// 0068e850  FUN_0068e850
+// 0068e850  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_0068e850(void)
+void Netlib::AbstractMessageClass::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -14651,14 +14667,14 @@ void FUN_0068e850(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = Netlib::MessengerMessageClass<PCNetwork::PartyStatusResponseMessage>::vftable;
+  *in_ECX = MessengerMessageClass<PCNetwork::PartyStatusResponseMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
   FUN_006678f0();
   FUN_00667d00(puVar2);
   DAT_0193f760 = 0;
   local_4 = 0xffffffff;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   FUN_0065eb00(uVar1);
   ExceptionList = local_c;
   return;
@@ -14666,12 +14682,12 @@ void FUN_0068e850(void)
 
 
 
-// 0068e8d0  FUN_0068e8d0
+// 0068e8d0  Netlib::MessengerMessageClass<PCNetwork::PartyStatusResponseMessage>::vf00
 
-void FUN_0068e8d0(byte param_1)
+void Netlib::MessengerMessageClass<PCNetwork::PartyStatusResponseMessage>::vf00(byte param_1)
 
 {
-  FUN_0068e850();
+  AbstractMessageClass::ctor_dtor();
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();
   }
@@ -14691,9 +14707,9 @@ void FUN_0068e920(undefined4 param_1)
 
 
 
-// 0068e940  FUN_0068e940
+// 0068e940  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_0068e940(undefined4 param_1)
+void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -14705,11 +14721,11 @@ void FUN_0068e940(undefined4 param_1)
   puStack_8 = &LAB_00e485d8;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   in_ECX[1] = 0x80000000;
   *(undefined2 *)((int)in_ECX + 10) = 0;
   FUN_0065ec20(param_1,0x578);
-  *in_ECX = Netlib::MessengerMessageClass<PCNetwork::PartyJoinReserveMessage>::vftable;
+  *in_ECX = MessengerMessageClass<PCNetwork::PartyJoinReserveMessage>::vftable;
   local_4 = 0;
   DAT_0193f750 = in_ECX;
   FUN_006678f0();
@@ -14720,9 +14736,9 @@ void FUN_0068e940(undefined4 param_1)
 
 
 
-// 0068e9d0  FUN_0068e9d0
+// 0068e9d0  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_0068e9d0(void)
+void Netlib::AbstractMessageClass::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -14737,14 +14753,14 @@ void FUN_0068e9d0(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = Netlib::MessengerMessageClass<PCNetwork::PartyJoinReserveMessage>::vftable;
+  *in_ECX = MessengerMessageClass<PCNetwork::PartyJoinReserveMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
   FUN_006678f0();
   FUN_00667d00(puVar2);
   DAT_0193f750 = 0;
   local_4 = 0xffffffff;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   FUN_0065eb00(uVar1);
   ExceptionList = local_c;
   return;
@@ -14752,12 +14768,12 @@ void FUN_0068e9d0(void)
 
 
 
-// 0068ea50  FUN_0068ea50
+// 0068ea50  Netlib::MessengerMessageClass<PCNetwork::PartyJoinReserveMessage>::vf00
 
-void FUN_0068ea50(byte param_1)
+void Netlib::MessengerMessageClass<PCNetwork::PartyJoinReserveMessage>::vf00(byte param_1)
 
 {
-  FUN_0068e9d0();
+  AbstractMessageClass::ctor_dtor();
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();
   }
@@ -14766,9 +14782,9 @@ void FUN_0068ea50(byte param_1)
 
 
 
-// 0068eac0  FUN_0068eac0
+// 0068eac0  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_0068eac0(undefined4 param_1)
+void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -14780,11 +14796,11 @@ void FUN_0068eac0(undefined4 param_1)
   puStack_8 = &LAB_00e48638;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   in_ECX[1] = 0x80000000;
   *(undefined2 *)((int)in_ECX + 10) = 0;
   FUN_0065ec20(param_1,0x578);
-  *in_ECX = Netlib::MessengerMessageClass<PCNetwork::PartyJoinResponseMessage>::vftable;
+  *in_ECX = MessengerMessageClass<PCNetwork::PartyJoinResponseMessage>::vftable;
   local_4 = 0;
   DAT_0193f754 = in_ECX;
   FUN_006678f0();
@@ -14795,9 +14811,9 @@ void FUN_0068eac0(undefined4 param_1)
 
 
 
-// 0068eb50  FUN_0068eb50
+// 0068eb50  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_0068eb50(void)
+void Netlib::AbstractMessageClass::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -14812,14 +14828,14 @@ void FUN_0068eb50(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = Netlib::MessengerMessageClass<PCNetwork::PartyJoinResponseMessage>::vftable;
+  *in_ECX = MessengerMessageClass<PCNetwork::PartyJoinResponseMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
   FUN_006678f0();
   FUN_00667d00(puVar2);
   DAT_0193f754 = 0;
   local_4 = 0xffffffff;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   FUN_0065eb00(uVar1);
   ExceptionList = local_c;
   return;
@@ -14827,12 +14843,12 @@ void FUN_0068eb50(void)
 
 
 
-// 0068ebd0  FUN_0068ebd0
+// 0068ebd0  Netlib::MessengerMessageClass<PCNetwork::PartyJoinResponseMessage>::vf00
 
-void FUN_0068ebd0(byte param_1)
+void Netlib::MessengerMessageClass<PCNetwork::PartyJoinResponseMessage>::vf00(byte param_1)
 
 {
-  FUN_0068eb50();
+  AbstractMessageClass::ctor_dtor();
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();
   }
@@ -14841,9 +14857,9 @@ void FUN_0068ebd0(byte param_1)
 
 
 
-// 0068ec40  FUN_0068ec40
+// 0068ec40  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_0068ec40(undefined4 param_1)
+void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -14855,11 +14871,11 @@ void FUN_0068ec40(undefined4 param_1)
   puStack_8 = &LAB_00e48698;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   in_ECX[1] = 0x80000000;
   *(undefined2 *)((int)in_ECX + 10) = 0;
   FUN_0065ec20(param_1,0x578);
-  *in_ECX = Netlib::MessengerMessageClass<PCNetwork::PartyMemberJoinAcknowledgeMessage>::vftable;
+  *in_ECX = MessengerMessageClass<PCNetwork::PartyMemberJoinAcknowledgeMessage>::vftable;
   local_4 = 0;
   DAT_0193f758 = in_ECX;
   FUN_006678f0();
@@ -14870,9 +14886,9 @@ void FUN_0068ec40(undefined4 param_1)
 
 
 
-// 0068ecd0  FUN_0068ecd0
+// 0068ecd0  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_0068ecd0(void)
+void Netlib::AbstractMessageClass::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -14887,14 +14903,14 @@ void FUN_0068ecd0(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = Netlib::MessengerMessageClass<PCNetwork::PartyMemberJoinAcknowledgeMessage>::vftable;
+  *in_ECX = MessengerMessageClass<PCNetwork::PartyMemberJoinAcknowledgeMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
   FUN_006678f0();
   FUN_00667d00(puVar2);
   DAT_0193f758 = 0;
   local_4 = 0xffffffff;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   FUN_0065eb00(uVar1);
   ExceptionList = local_c;
   return;
@@ -14902,12 +14918,12 @@ void FUN_0068ecd0(void)
 
 
 
-// 0068ed50  FUN_0068ed50
+// 0068ed50  Netlib::MessengerMessageClass<PCNetwork::PartyMemberJoinAcknowledgeMessage>::vf00
 
-void FUN_0068ed50(byte param_1)
+void Netlib::MessengerMessageClass<PCNetwork::PartyMemberJoinAcknowledgeMessage>::vf00(byte param_1)
 
 {
-  FUN_0068ecd0();
+  AbstractMessageClass::ctor_dtor();
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();
   }
@@ -14916,9 +14932,9 @@ void FUN_0068ed50(byte param_1)
 
 
 
-// 0068edc0  FUN_0068edc0
+// 0068edc0  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_0068edc0(undefined4 param_1)
+void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -14930,11 +14946,11 @@ void FUN_0068edc0(undefined4 param_1)
   puStack_8 = &LAB_00e486f8;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   in_ECX[1] = 0x80000000;
   *(undefined2 *)((int)in_ECX + 10) = 0;
   FUN_0065ec20(param_1,0x578);
-  *in_ECX = Netlib::PipeMessageClass<PCNetwork::PartyRequestKickMessage>::vftable;
+  *in_ECX = PipeMessageClass<PCNetwork::PartyRequestKickMessage>::vftable;
   local_4 = 0;
   DAT_0193f764 = in_ECX;
   FUN_006678f0();
@@ -14945,9 +14961,9 @@ void FUN_0068edc0(undefined4 param_1)
 
 
 
-// 0068ee50  FUN_0068ee50
+// 0068ee50  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_0068ee50(void)
+void Netlib::AbstractMessageClass::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -14962,14 +14978,14 @@ void FUN_0068ee50(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = Netlib::PipeMessageClass<PCNetwork::PartyRequestKickMessage>::vftable;
+  *in_ECX = PipeMessageClass<PCNetwork::PartyRequestKickMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
   FUN_006678f0();
   FUN_00667d00(puVar2);
   DAT_0193f764 = 0;
   local_4 = 0xffffffff;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   FUN_0065eb00(uVar1);
   ExceptionList = local_c;
   return;
@@ -14977,12 +14993,12 @@ void FUN_0068ee50(void)
 
 
 
-// 0068eed0  FUN_0068eed0
+// 0068eed0  Netlib::PipeMessageClass<PCNetwork::PartyRequestKickMessage>::vf00
 
-void FUN_0068eed0(byte param_1)
+void Netlib::PipeMessageClass<PCNetwork::PartyRequestKickMessage>::vf00(byte param_1)
 
 {
-  FUN_0068ee50();
+  AbstractMessageClass::ctor_dtor();
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();
   }
@@ -14991,9 +15007,9 @@ void FUN_0068eed0(byte param_1)
 
 
 
-// 0068ef40  FUN_0068ef40
+// 0068ef40  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_0068ef40(undefined4 param_1)
+void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -15005,11 +15021,11 @@ void FUN_0068ef40(undefined4 param_1)
   puStack_8 = &LAB_00e48758;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   in_ECX[1] = 0x80000000;
   *(undefined2 *)((int)in_ECX + 10) = 0;
   FUN_0065ec20(param_1,0x578);
-  *in_ECX = Netlib::PipeMessageClass<PCNetwork::PartyDestinationRequestMessage>::vftable;
+  *in_ECX = PipeMessageClass<PCNetwork::PartyDestinationRequestMessage>::vftable;
   local_4 = 0;
   DAT_0193f768 = in_ECX;
   FUN_006678f0();
@@ -15020,9 +15036,9 @@ void FUN_0068ef40(undefined4 param_1)
 
 
 
-// 0068efd0  FUN_0068efd0
+// 0068efd0  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_0068efd0(void)
+void Netlib::AbstractMessageClass::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -15037,14 +15053,14 @@ void FUN_0068efd0(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = Netlib::PipeMessageClass<PCNetwork::PartyDestinationRequestMessage>::vftable;
+  *in_ECX = PipeMessageClass<PCNetwork::PartyDestinationRequestMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
   FUN_006678f0();
   FUN_00667d00(puVar2);
   DAT_0193f768 = 0;
   local_4 = 0xffffffff;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   FUN_0065eb00(uVar1);
   ExceptionList = local_c;
   return;
@@ -15052,12 +15068,12 @@ void FUN_0068efd0(void)
 
 
 
-// 0068f050  FUN_0068f050
+// 0068f050  Netlib::PipeMessageClass<PCNetwork::PartyDestinationRequestMessage>::vf00
 
-void FUN_0068f050(byte param_1)
+void Netlib::PipeMessageClass<PCNetwork::PartyDestinationRequestMessage>::vf00(byte param_1)
 
 {
-  FUN_0068efd0();
+  AbstractMessageClass::ctor_dtor();
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();
   }
@@ -15066,9 +15082,9 @@ void FUN_0068f050(byte param_1)
 
 
 
-// 0068f0c0  FUN_0068f0c0
+// 0068f0c0  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_0068f0c0(undefined4 param_1)
+void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -15080,11 +15096,11 @@ void FUN_0068f0c0(undefined4 param_1)
   puStack_8 = &LAB_00e487b8;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   in_ECX[1] = 0x80000000;
   *(undefined2 *)((int)in_ECX + 10) = 0;
   FUN_0065ec20(param_1,0x578);
-  *in_ECX = Netlib::PipeMessageClass<PCNetwork::PartyDestinationResponseMessage>::vftable;
+  *in_ECX = PipeMessageClass<PCNetwork::PartyDestinationResponseMessage>::vftable;
   local_4 = 0;
   DAT_0193f76c = in_ECX;
   FUN_006678f0();
@@ -15095,9 +15111,9 @@ void FUN_0068f0c0(undefined4 param_1)
 
 
 
-// 0068f160  FUN_0068f160
+// 0068f160  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_0068f160(void)
+void Netlib::AbstractMessageClass::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -15112,14 +15128,14 @@ void FUN_0068f160(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = Netlib::PipeMessageClass<PCNetwork::PartyDestinationResponseMessage>::vftable;
+  *in_ECX = PipeMessageClass<PCNetwork::PartyDestinationResponseMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
   FUN_006678f0();
   FUN_00667d00(puVar2);
   DAT_0193f76c = 0;
   local_4 = 0xffffffff;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   FUN_0065eb00(uVar1);
   ExceptionList = local_c;
   return;
@@ -15127,12 +15143,12 @@ void FUN_0068f160(void)
 
 
 
-// 0068f1e0  FUN_0068f1e0
+// 0068f1e0  Netlib::PipeMessageClass<PCNetwork::PartyDestinationResponseMessage>::vf00
 
-void FUN_0068f1e0(byte param_1)
+void Netlib::PipeMessageClass<PCNetwork::PartyDestinationResponseMessage>::vf00(byte param_1)
 
 {
-  FUN_0068f160();
+  AbstractMessageClass::ctor_dtor();
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();
   }
@@ -15141,9 +15157,9 @@ void FUN_0068f1e0(byte param_1)
 
 
 
-// 0068f260  FUN_0068f260
+// 0068f260  Netlib::PipeMessageClass<PCNetwork::PartyDestinationResponseMessage>::vf01
 
-int * FUN_0068f260(void)
+int * Netlib::PipeMessageClass<PCNetwork::PartyDestinationResponseMessage>::vf01(void)
 
 {
   int *piVar1;
@@ -15167,9 +15183,9 @@ int * FUN_0068f260(void)
 
 
 
-// 0068f2d0  FUN_0068f2d0
+// 0068f2d0  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_0068f2d0(undefined4 param_1)
+void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -15181,11 +15197,11 @@ void FUN_0068f2d0(undefined4 param_1)
   puStack_8 = &LAB_00e48818;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   in_ECX[1] = 0x80000000;
   *(undefined2 *)((int)in_ECX + 10) = 0;
   FUN_0065ec20(param_1,0x578);
-  *in_ECX = Netlib::PipeMessageClass<PCNetwork::PartyMemberResponseMessage>::vftable;
+  *in_ECX = PipeMessageClass<PCNetwork::PartyMemberResponseMessage>::vftable;
   local_4 = 0;
   DAT_0193f770 = in_ECX;
   FUN_006678f0();
@@ -15196,9 +15212,9 @@ void FUN_0068f2d0(undefined4 param_1)
 
 
 
-// 0068f370  FUN_0068f370
+// 0068f370  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_0068f370(void)
+void Netlib::AbstractMessageClass::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -15213,14 +15229,14 @@ void FUN_0068f370(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = Netlib::PipeMessageClass<PCNetwork::PartyMemberResponseMessage>::vftable;
+  *in_ECX = PipeMessageClass<PCNetwork::PartyMemberResponseMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
   FUN_006678f0();
   FUN_00667d00(puVar2);
   DAT_0193f770 = 0;
   local_4 = 0xffffffff;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   FUN_0065eb00(uVar1);
   ExceptionList = local_c;
   return;
@@ -15228,12 +15244,12 @@ void FUN_0068f370(void)
 
 
 
-// 0068f3f0  FUN_0068f3f0
+// 0068f3f0  Netlib::PipeMessageClass<PCNetwork::PartyMemberResponseMessage>::vf00
 
-void FUN_0068f3f0(byte param_1)
+void Netlib::PipeMessageClass<PCNetwork::PartyMemberResponseMessage>::vf00(byte param_1)
 
 {
-  FUN_0068f370();
+  AbstractMessageClass::ctor_dtor();
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();
   }
@@ -15242,9 +15258,9 @@ void FUN_0068f3f0(byte param_1)
 
 
 
-// 0068f480  FUN_0068f480
+// 0068f480  Netlib::PipeMessageClass<PCNetwork::PartyMemberResponseMessage>::vf01
 
-int * FUN_0068f480(void)
+int * Netlib::PipeMessageClass<PCNetwork::PartyMemberResponseMessage>::vf01(void)
 
 {
   int *piVar1;
@@ -15264,7 +15280,7 @@ int * FUN_0068f480(void)
   piVar1[0x16] = 0;
   piVar1[0x17] = -0x80000000;
   *(undefined1 *)(piVar1 + 5) = 0;
-  piVar1[4] = (int)Netlib::UserIdentifier::vftable;
+  piVar1[4] = (int)UserIdentifier::vftable;
   piVar1[0x18] = 6;
   (**(code **)(*piVar1 + 4))(unaff_ESI);
   return piVar1;
@@ -15272,9 +15288,9 @@ int * FUN_0068f480(void)
 
 
 
-// 0068f500  FUN_0068f500
+// 0068f500  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_0068f500(undefined4 param_1)
+void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -15286,11 +15302,11 @@ void FUN_0068f500(undefined4 param_1)
   puStack_8 = &LAB_00e48878;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   in_ECX[1] = 0x80000000;
   *(undefined2 *)((int)in_ECX + 10) = 0;
   FUN_0065ec20(param_1,0x578);
-  *in_ECX = Netlib::PipeMessageClass<PCNetwork::PartyUserCreateRequestMessage>::vftable;
+  *in_ECX = PipeMessageClass<PCNetwork::PartyUserCreateRequestMessage>::vftable;
   local_4 = 0;
   DAT_0193f774 = in_ECX;
   FUN_006678f0();
@@ -15301,9 +15317,9 @@ void FUN_0068f500(undefined4 param_1)
 
 
 
-// 0068f590  FUN_0068f590
+// 0068f590  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_0068f590(void)
+void Netlib::AbstractMessageClass::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -15318,14 +15334,14 @@ void FUN_0068f590(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = Netlib::PipeMessageClass<PCNetwork::PartyUserCreateRequestMessage>::vftable;
+  *in_ECX = PipeMessageClass<PCNetwork::PartyUserCreateRequestMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
   FUN_006678f0();
   FUN_00667d00(puVar2);
   DAT_0193f774 = 0;
   local_4 = 0xffffffff;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   FUN_0065eb00(uVar1);
   ExceptionList = local_c;
   return;
@@ -15333,12 +15349,12 @@ void FUN_0068f590(void)
 
 
 
-// 0068f610  FUN_0068f610
+// 0068f610  Netlib::PipeMessageClass<PCNetwork::PartyUserCreateRequestMessage>::vf00
 
-void FUN_0068f610(byte param_1)
+void Netlib::PipeMessageClass<PCNetwork::PartyUserCreateRequestMessage>::vf00(byte param_1)
 
 {
-  FUN_0068f590();
+  AbstractMessageClass::ctor_dtor();
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();
   }
@@ -15347,9 +15363,9 @@ void FUN_0068f610(byte param_1)
 
 
 
-// 0068f680  FUN_0068f680
+// 0068f680  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_0068f680(undefined4 param_1)
+void Netlib::AbstractMessageClass::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -15361,11 +15377,11 @@ void FUN_0068f680(undefined4 param_1)
   puStack_8 = &LAB_00e488d8;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   in_ECX[1] = 0x80000000;
   *(undefined2 *)((int)in_ECX + 10) = 0;
   FUN_0065ec20(param_1,0x578);
-  *in_ECX = Netlib::PipeMessageClass<PCNetwork::PartyInformKickMessage>::vftable;
+  *in_ECX = PipeMessageClass<PCNetwork::PartyInformKickMessage>::vftable;
   local_4 = 0;
   DAT_0193f778 = in_ECX;
   FUN_006678f0();
@@ -15376,9 +15392,9 @@ void FUN_0068f680(undefined4 param_1)
 
 
 
-// 0068f710  FUN_0068f710
+// 0068f710  Netlib::AbstractMessageClass::ctor_dtor
 
-void FUN_0068f710(void)
+void Netlib::AbstractMessageClass::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -15393,14 +15409,14 @@ void FUN_0068f710(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = Netlib::PipeMessageClass<PCNetwork::PartyInformKickMessage>::vftable;
+  *in_ECX = PipeMessageClass<PCNetwork::PartyInformKickMessage>::vftable;
   local_4 = 0;
   puVar2 = in_ECX;
   FUN_006678f0();
   FUN_00667d00(puVar2);
   DAT_0193f778 = 0;
   local_4 = 0xffffffff;
-  *in_ECX = Netlib::AbstractMessageClass::vftable;
+  *in_ECX = vftable;
   FUN_0065eb00(uVar1);
   ExceptionList = local_c;
   return;
@@ -15408,12 +15424,12 @@ void FUN_0068f710(void)
 
 
 
-// 0068f790  FUN_0068f790
+// 0068f790  Netlib::PipeMessageClass<PCNetwork::PartyInformKickMessage>::vf00
 
-void FUN_0068f790(byte param_1)
+void Netlib::PipeMessageClass<PCNetwork::PartyInformKickMessage>::vf00(byte param_1)
 
 {
-  FUN_0068f710();
+  AbstractMessageClass::ctor_dtor();
   if ((param_1 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))();
   }
@@ -15422,9 +15438,9 @@ void FUN_0068f790(byte param_1)
 
 
 
-// 0068f820  FUN_0068f820
+// 0068f820  Netlib::PipeMessageClass<PCNetwork::PartyInformKickMessage>::vf01
 
-int * FUN_0068f820(void)
+int * Netlib::PipeMessageClass<PCNetwork::PartyInformKickMessage>::vf01(void)
 
 {
   int *piVar1;
@@ -15492,9 +15508,9 @@ void FUN_0068f910(int param_1)
 
 
 
-// 0068f940  FUN_0068f940
+// 0068f940  Netlib::KeyPair::ctor_dtor
 
-void FUN_0068f940(void)
+void Netlib::KeyPair::ctor_dtor(void)
 
 {
   int in_ECX;
@@ -15507,19 +15523,19 @@ void FUN_0068f940(void)
   puStack_8 = &LAB_00e48938;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  FUN_0067cda0(DAT_01106d90 ^ (uint)(auStack_e + -6));
+  UserIdentifier::ctor_dtor(DAT_01106d90 ^ (uint)(auStack_e + -6));
   *(undefined4 *)(in_ECX + 0x1bc) = 0x80000000;
   *(undefined1 *)(in_ECX + 0x17c) = 0;
-  *(undefined ***)(in_ECX + 0x178) = Netlib::DyconetConnectionIndex::vftable;
+  *(undefined ***)(in_ECX + 0x178) = DyconetConnectionIndex::vftable;
   *(undefined4 *)(in_ECX + 0x1c0) = 5;
   *(undefined1 *)(in_ECX + 0x1c8) = 0;
-  *(undefined ***)(in_ECX + 0x1c4) = Netlib::KeyPair::vftable;
+  *(undefined ***)(in_ECX + 0x1c4) = vftable;
   *(undefined1 *)(in_ECX + 0x208) = 1;
   *(undefined1 *)(in_ECX + 0x212) = 1;
   *(undefined1 *)(in_ECX + 0x228) = 0;
-  *(undefined ***)(in_ECX + 0x224) = Netlib::NetworkTrunkPortAddress::vftable;
+  *(undefined ***)(in_ECX + 0x224) = NetworkTrunkPortAddress::vftable;
   *(undefined1 *)(in_ECX + 0x2ac) = 1;
-  *(undefined ***)(in_ECX + 0x268) = Netlib::NetworkAddress::vftable;
+  *(undefined ***)(in_ECX + 0x268) = NetworkAddress::vftable;
   *(undefined1 *)(in_ECX + 0x26c) = 0;
   *(undefined4 *)(in_ECX + 0x2d4) = 4;
   *(undefined4 *)(in_ECX + 0x2d8) = 0x80000000;
@@ -15625,7 +15641,7 @@ void FUN_0068fba0(int param_1)
 {
   int in_ECX;
   
-  FUN_00667bd0(param_1);
+  Netlib::MessengerMessage::vf04(param_1);
   if (*(int *)(param_1 + 4) == 2) {
     FUN_0065d480(in_ECX + 0x68);
     return;
@@ -15636,9 +15652,9 @@ void FUN_0068fba0(int param_1)
 
 
 
-// 0068fbd0  FUN_0068fbd0
+// 0068fbd0  PCNetwork::PartyStatusRequestMessage::vf03
 
-void FUN_0068fbd0(void)
+void PCNetwork::PartyStatusRequestMessage::vf03(void)
 
 {
   (**(code **)(*DAT_0153caa8 + 0x10))();
@@ -15647,9 +15663,9 @@ void FUN_0068fbd0(void)
 
 
 
-// 0068fbf0  FUN_0068fbf0
+// 0068fbf0  Netlib::PortAddress::ctor_dtor
 
-void FUN_0068fbf0(void)
+void Netlib::PortAddress::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
@@ -15666,7 +15682,7 @@ void FUN_0068fbf0(void)
   in_ECX[5] = 0x80000000;
   in_ECX[4] = 0;
   *(undefined1 *)(in_ECX + 7) = 0;
-  in_ECX[6] = Netlib::PortAddress::vftable;
+  in_ECX[6] = vftable;
   in_ECX[0x17] = 0x80000000;
   in_ECX[0x19] = 0x80000000;
   in_ECX[0x18] = 0;
@@ -15676,16 +15692,16 @@ void FUN_0068fbf0(void)
   local_4 = 0;
   *(undefined1 *)((int)in_ECX + 0x85) = 0;
   *(undefined1 *)((int)in_ECX + 0x86) = 0;
-  FUN_00467860(&DAT_00f0d35c);
+  std::bad_alloc::ctor_dtor(&DAT_00f0d35c);
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 0068fca0  FUN_0068fca0
+// 0068fca0  PCNetwork::PartyStatusResponseMessage::vf02
 
-void FUN_0068fca0(void)
+void PCNetwork::PartyStatusResponseMessage::vf02(void)
 
 {
   int in_ECX;
@@ -15699,15 +15715,15 @@ void FUN_0068fca0(void)
 
 
 
-// 0068fcd0  FUN_0068fcd0
+// 0068fcd0  PCNetwork::PartyStatusResponseMessage::vf04
 
-void FUN_0068fcd0(int param_1)
+void PCNetwork::PartyStatusResponseMessage::vf04(int param_1)
 
 {
   char *pcVar1;
   int in_ECX;
   
-  FUN_00667bd0(param_1);
+  Netlib::MessengerMessage::vf04(param_1);
   if (*(int *)(param_1 + 4) == 2) {
     FUN_0065cca0(in_ECX + 0x86);
   }
@@ -15781,9 +15797,9 @@ void FUN_0068fcd0(int param_1)
 
 
 
-// 0068fe10  FUN_0068fe10
+// 0068fe10  Netlib::PortAddress::ctor_dtor
 
-void FUN_0068fe10(undefined4 param_1)
+void Netlib::PortAddress::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -15800,7 +15816,7 @@ void FUN_0068fe10(undefined4 param_1)
   in_ECX[5] = 0x80000000;
   in_ECX[4] = 0;
   *(undefined1 *)(in_ECX + 7) = 0;
-  in_ECX[6] = Netlib::PortAddress::vftable;
+  in_ECX[6] = vftable;
   in_ECX[0x17] = 0x80000000;
   in_ECX[0x19] = 0x80000000;
   in_ECX[0x18] = 0;
@@ -15810,7 +15826,7 @@ void FUN_0068fe10(undefined4 param_1)
   local_4 = 0;
   *(undefined1 *)((int)in_ECX + 0x85) = 0;
   *(undefined1 *)((int)in_ECX + 0x86) = 0;
-  FUN_00467860(&DAT_00f0d35c);
+  std::bad_alloc::ctor_dtor(&DAT_00f0d35c);
   ExceptionList = local_c;
   return;
 }
@@ -15844,7 +15860,7 @@ void FUN_0068ff30(int param_1)
 {
   int in_ECX;
   
-  FUN_00667bd0(param_1);
+  Netlib::MessengerMessage::vf04(param_1);
   if (*(int *)(param_1 + 4) == 2) {
     FUN_0063cf80();
   }
@@ -15879,9 +15895,9 @@ void FUN_0068ff30(int param_1)
 
 
 
-// 0068ffd0  FUN_0068ffd0
+// 0068ffd0  PCNetwork::PartyJoinReserveMessage::vf03
 
-void FUN_0068ffd0(void)
+void PCNetwork::PartyJoinReserveMessage::vf03(void)
 
 {
   (**(code **)(*DAT_0153caa8 + 0x10))();
@@ -15890,10 +15906,11 @@ void FUN_0068ffd0(void)
 
 
 
-// 0068fff0  FUN_0068fff0
+// 0068fff0  Netlib::Moniker::ctor_dtor
 
-void FUN_0068fff0(undefined4 *param_1,undefined4 param_2,undefined1 param_3,undefined4 param_4,
-                 undefined2 param_5)
+void Netlib::Moniker::ctor_dtor
+               (undefined4 *param_1,undefined4 param_2,undefined1 param_3,undefined4 param_4,
+               undefined2 param_5)
 
 {
   undefined4 *in_ECX;
@@ -15907,7 +15924,7 @@ void FUN_0068fff0(undefined4 *param_1,undefined4 param_2,undefined1 param_3,unde
   in_ECX[5] = 0x80000000;
   in_ECX[4] = 0;
   *(undefined1 *)(in_ECX + 7) = 0;
-  in_ECX[6] = Netlib::PortAddress::vftable;
+  in_ECX[6] = PortAddress::vftable;
   in_ECX[0x17] = 0x80000000;
   in_ECX[0x19] = 0x80000000;
   in_ECX[0x18] = 0;
@@ -15917,13 +15934,13 @@ void FUN_0068fff0(undefined4 *param_1,undefined4 param_2,undefined1 param_3,unde
   }
   in_ECX[0x2c] = *puVar1;
   in_ECX[0x2d] = puVar1[1];
-  in_ECX[0x1a] = Netlib::Moniker::vftable;
+  in_ECX[0x1a] = vftable;
   puVar1 = in_ECX + 0x1b;
   for (iVar2 = 0x10; param_1 = param_1 + 1, iVar2 != 0; iVar2 = iVar2 + -1) {
     *puVar1 = *param_1;
     puVar1 = puVar1 + 1;
   }
-  in_ECX[0x1a] = Netlib::DyconetConnectionIdentifier::vftable;
+  in_ECX[0x1a] = DyconetConnectionIdentifier::vftable;
   in_ECX[0x2e] = param_2;
   *(undefined1 *)(in_ECX + 0x2f) = param_3;
   in_ECX[0x30] = param_4;
@@ -15933,9 +15950,9 @@ void FUN_0068fff0(undefined4 *param_1,undefined4 param_2,undefined1 param_3,unde
 
 
 
-// 00690068  FUN_00690068
+// 00690068  sr::MultipassSnapshot::vf08
 
-void FUN_00690068(void)
+void sr::MultipassSnapshot::vf08(void)
 
 {
   int in_EAX;
@@ -15953,9 +15970,9 @@ void FUN_00690068(void)
 
 
 
-// 00690090  FUN_00690090
+// 00690090  Netlib::KeyPair::ctor_dtor
 
-void FUN_00690090(undefined4 param_1)
+void Netlib::KeyPair::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -15966,19 +15983,19 @@ void FUN_00690090(undefined4 param_1)
   in_ECX[4] = 0;
   in_ECX[5] = 0x80000000;
   *(undefined1 *)(in_ECX + 7) = 0;
-  in_ECX[6] = Netlib::PortAddress::vftable;
+  in_ECX[6] = PortAddress::vftable;
   in_ECX[0x17] = 0x80000000;
   in_ECX[0x18] = 0;
   in_ECX[0x19] = 0x80000000;
   *in_ECX = PCNetwork::PartyJoinResponseMessage::vftable;
   in_ECX[0x1a] = 5;
   *(undefined1 *)(in_ECX + 0x1c) = 0;
-  in_ECX[0x1b] = Netlib::KeyPair::vftable;
+  in_ECX[0x1b] = vftable;
   *(undefined1 *)(in_ECX + 0x2c) = 1;
   *(undefined1 *)((int)in_ECX + 0xba) = 1;
   *(undefined1 *)(in_ECX + 0x34) = 0;
-  in_ECX[0x33] = Netlib::NetworkTrunkPortAddress::vftable;
-  in_ECX[0x44] = Netlib::NetworkAddress::vftable;
+  in_ECX[0x33] = NetworkTrunkPortAddress::vftable;
+  in_ECX[0x44] = NetworkAddress::vftable;
   *(undefined1 *)(in_ECX + 0x55) = 1;
   *(undefined1 *)(in_ECX + 0x45) = 0;
   in_ECX[0x5f] = 4;
@@ -15988,9 +16005,9 @@ void FUN_00690090(undefined4 param_1)
 
 
 
-// 006901f0  FUN_006901f0
+// 006901f0  PCNetwork::PartyJoinResponseMessage::vf03
 
-void FUN_006901f0(void)
+void PCNetwork::PartyJoinResponseMessage::vf03(void)
 
 {
   (**(code **)(*DAT_0153caa8 + 0x10))();
@@ -16055,10 +16072,11 @@ void FUN_00690280(uint param_1)
 
 
 
-// 006902d0  FUN_006902d0
+// 006902d0  Netlib::Moniker::ctor_dtor
 
-void FUN_006902d0(undefined4 *param_1,undefined4 *param_2,undefined4 param_3,undefined1 param_4,
-                 undefined1 param_5,undefined1 param_6,undefined4 param_7)
+void Netlib::Moniker::ctor_dtor
+               (undefined4 *param_1,undefined4 *param_2,undefined4 param_3,undefined1 param_4,
+               undefined1 param_5,undefined1 param_6,undefined4 param_7)
 
 {
   undefined4 *in_ECX;
@@ -16072,26 +16090,26 @@ void FUN_006902d0(undefined4 *param_1,undefined4 *param_2,undefined4 param_3,und
   in_ECX[4] = 0;
   in_ECX[5] = 0x80000000;
   *(undefined1 *)(in_ECX + 7) = 0;
-  in_ECX[6] = Netlib::PortAddress::vftable;
+  in_ECX[6] = PortAddress::vftable;
   in_ECX[0x17] = 0x80000000;
   in_ECX[0x18] = 0;
   in_ECX[0x19] = 0x80000000;
   *in_ECX = PCNetwork::PartyJoinResponseMessage::vftable;
   in_ECX[0x1a] = *param_1;
-  in_ECX[0x1b] = Netlib::Moniker::vftable;
+  in_ECX[0x1b] = vftable;
   puVar3 = in_ECX + 0x1c;
   puVar2 = param_2;
   for (iVar1 = 0x10; puVar2 = puVar2 + 1, iVar1 != 0; iVar1 = iVar1 + -1) {
     *puVar3 = *puVar2;
     puVar3 = puVar3 + 1;
   }
-  in_ECX[0x1b] = Netlib::KeyPair::vftable;
+  in_ECX[0x1b] = KeyPair::vftable;
   *(undefined8 *)(in_ECX + 0x2c) = *(undefined8 *)(param_2 + 0x11);
   *(undefined2 *)(in_ECX + 0x2e) = *(undefined2 *)(param_2 + 0x13);
   *(undefined8 *)((int)in_ECX + 0xba) = *(undefined8 *)((int)param_2 + 0x4e);
   *(undefined8 *)((int)in_ECX + 0xc2) = *(undefined8 *)((int)param_2 + 0x56);
   *(undefined2 *)((int)in_ECX + 0xca) = *(undefined2 *)((int)param_2 + 0x5e);
-  FUN_0063ef50(param_3);
+  ctor_dtor(param_3);
   *(undefined1 *)(in_ECX + 0x61) = param_4;
   *(undefined1 *)((int)in_ECX + 0x186) = param_6;
   *(undefined1 *)((int)in_ECX + 0x185) = param_5;
@@ -16101,9 +16119,9 @@ void FUN_006902d0(undefined4 *param_1,undefined4 *param_2,undefined4 param_3,und
 
 
 
-// 006903f0  FUN_006903f0
+// 006903f0  PCNetwork::PartyMemberJoinAcknowledgeMessage::vf02
 
-void FUN_006903f0(void)
+void PCNetwork::PartyMemberJoinAcknowledgeMessage::vf02(void)
 
 {
   undefined4 in_ECX;
@@ -16114,9 +16132,9 @@ void FUN_006903f0(void)
 
 
 
-// 00690400  FUN_00690400
+// 00690400  PCNetwork::PartyMemberJoinAcknowledgeMessage::vf03
 
-void FUN_00690400(void)
+void PCNetwork::PartyMemberJoinAcknowledgeMessage::vf03(void)
 
 {
   (**(code **)(*DAT_0153caa8 + 0x10))();
@@ -16125,9 +16143,9 @@ void FUN_00690400(void)
 
 
 
-// 00690420  FUN_00690420
+// 00690420  Netlib::PortAddress::ctor_dtor
 
-void FUN_00690420(void)
+void Netlib::PortAddress::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
@@ -16138,7 +16156,7 @@ void FUN_00690420(void)
   in_ECX[4] = 0;
   in_ECX[5] = 0x80000000;
   *(undefined1 *)(in_ECX + 7) = 0;
-  in_ECX[6] = Netlib::PortAddress::vftable;
+  in_ECX[6] = vftable;
   in_ECX[0x17] = 0x80000000;
   in_ECX[0x18] = 0;
   in_ECX[0x19] = 0x80000000;
@@ -16155,7 +16173,7 @@ void FUN_00690490(int param_1)
 {
   int in_ECX;
   
-  FUN_00667a10(param_1);
+  Netlib::Message::vf01(param_1);
   if (*(int *)(param_1 + 4) == 2) {
     FUN_0063cfc0(in_ECX + 0x10);
     return;
@@ -16177,9 +16195,9 @@ void FUN_006904c0(void)
 
 
 
-// 006904e0  FUN_006904e0
+// 006904e0  Netlib::Moniker::ctor_dtor
 
-void FUN_006904e0(undefined4 param_1,undefined4 *param_2)
+void Netlib::Moniker::ctor_dtor(undefined4 param_1,undefined4 *param_2)
 
 {
   undefined4 *in_ECX;
@@ -16195,21 +16213,21 @@ void FUN_006904e0(undefined4 param_1,undefined4 *param_2)
     puVar1 = param_2 + 0x11;
   }
   in_ECX[0x15] = *puVar1;
-  in_ECX[4] = Netlib::Moniker::vftable;
+  in_ECX[4] = vftable;
   puVar1 = in_ECX + 5;
   for (iVar2 = 0x10; param_2 = param_2 + 1, iVar2 != 0; iVar2 = iVar2 + -1) {
     *puVar1 = *param_2;
     puVar1 = puVar1 + 1;
   }
-  in_ECX[4] = Netlib::DyconetConnectionIndex::vftable;
+  in_ECX[4] = DyconetConnectionIndex::vftable;
   return;
 }
 
 
 
-// 00690530  FUN_00690530
+// 00690530  Netlib::UserIdentifier::ctor_dtor
 
-void FUN_00690530(undefined4 param_1,undefined4 param_2)
+void Netlib::UserIdentifier::ctor_dtor(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *in_ECX;
@@ -16221,16 +16239,16 @@ void FUN_00690530(undefined4 param_1,undefined4 param_2)
   in_ECX[0x16] = 0;
   in_ECX[0x17] = 0x80000000;
   *(undefined1 *)(in_ECX + 5) = 0;
-  in_ECX[4] = Netlib::UserIdentifier::vftable;
+  in_ECX[4] = vftable;
   in_ECX[0x18] = 2;
   in_ECX[0x19] = 3;
   *(undefined1 *)(in_ECX + 0x1b) = 0;
-  in_ECX[0x1a] = Netlib::KeyPair::vftable;
+  in_ECX[0x1a] = KeyPair::vftable;
   *(undefined1 *)(in_ECX + 0x2b) = 1;
   *(undefined1 *)((int)in_ECX + 0xb6) = 1;
   *(undefined1 *)(in_ECX + 0x33) = 0;
-  in_ECX[0x32] = Netlib::NetworkTrunkPortAddress::vftable;
-  in_ECX[0x43] = Netlib::NetworkAddress::vftable;
+  in_ECX[0x32] = NetworkTrunkPortAddress::vftable;
+  in_ECX[0x43] = NetworkAddress::vftable;
   *(undefined1 *)(in_ECX + 0x54) = 1;
   *(undefined1 *)(in_ECX + 0x44) = 0;
   in_ECX[0x5e] = 4;
@@ -16240,14 +16258,14 @@ void FUN_00690530(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00690610  FUN_00690610
+// 00690610  PCNetwork::PartyDestinationRequestMessage::vf01
 
-void FUN_00690610(int param_1)
+void PCNetwork::PartyDestinationRequestMessage::vf01(int param_1)
 
 {
   int in_ECX;
   
-  FUN_00667a10(param_1);
+  Netlib::Message::vf01(param_1);
   if (*(int *)(param_1 + 4) == 2) {
     FUN_0062f9a0();
   }
@@ -16294,9 +16312,9 @@ void FUN_00690610(int param_1)
 
 
 
-// 006906e0  FUN_006906e0
+// 006906e0  PCNetwork::PartyDestinationRequestMessage::vf03
 
-void FUN_006906e0(void)
+void PCNetwork::PartyDestinationRequestMessage::vf03(void)
 
 {
   (**(code **)(*DAT_0153caa8 + 0x10))();
@@ -16305,10 +16323,11 @@ void FUN_006906e0(void)
 
 
 
-// 00690700  FUN_00690700
+// 00690700  Netlib::Moniker::ctor_dtor
 
-void FUN_00690700(undefined4 param_1,undefined4 *param_2,undefined4 *param_3,undefined4 *param_4,
-                 undefined4 *param_5,undefined4 param_6,undefined1 param_7,undefined1 param_8)
+void Netlib::Moniker::ctor_dtor
+               (undefined4 param_1,undefined4 *param_2,undefined4 *param_3,undefined4 *param_4,
+               undefined4 *param_5,undefined4 param_6,undefined1 param_7,undefined1 param_8)
 
 {
   undefined4 *puVar1;
@@ -16326,29 +16345,29 @@ void FUN_00690700(undefined4 param_1,undefined4 *param_2,undefined4 *param_3,und
   }
   in_ECX[0x16] = *puVar1;
   in_ECX[0x17] = puVar1[1];
-  in_ECX[4] = Netlib::Moniker::vftable;
+  in_ECX[4] = vftable;
   puVar1 = in_ECX + 5;
   for (iVar2 = 0x10; param_2 = param_2 + 1, iVar2 != 0; iVar2 = iVar2 + -1) {
     *puVar1 = *param_2;
     puVar1 = puVar1 + 1;
   }
-  in_ECX[4] = Netlib::UserIdentifier::vftable;
+  in_ECX[4] = UserIdentifier::vftable;
   in_ECX[0x18] = *param_3;
   in_ECX[0x19] = *param_4;
-  in_ECX[0x1a] = Netlib::Moniker::vftable;
+  in_ECX[0x1a] = vftable;
   puVar3 = in_ECX + 0x1b;
   puVar1 = param_5;
   for (iVar2 = 0x10; puVar1 = puVar1 + 1, iVar2 != 0; iVar2 = iVar2 + -1) {
     *puVar3 = *puVar1;
     puVar3 = puVar3 + 1;
   }
-  in_ECX[0x1a] = Netlib::KeyPair::vftable;
+  in_ECX[0x1a] = KeyPair::vftable;
   *(undefined8 *)(in_ECX + 0x2b) = *(undefined8 *)(param_5 + 0x11);
   *(undefined2 *)(in_ECX + 0x2d) = *(undefined2 *)(param_5 + 0x13);
   *(undefined8 *)((int)in_ECX + 0xb6) = *(undefined8 *)((int)param_5 + 0x4e);
   *(undefined8 *)((int)in_ECX + 0xbe) = *(undefined8 *)((int)param_5 + 0x56);
   *(undefined2 *)((int)in_ECX + 0xc6) = *(undefined2 *)((int)param_5 + 0x5e);
-  FUN_0063ef50(param_6);
+  ctor_dtor(param_6);
   *(undefined1 *)(in_ECX + 0x60) = param_7;
   *(undefined1 *)((int)in_ECX + 0x181) = param_8;
   return;
@@ -16356,9 +16375,9 @@ void FUN_00690700(undefined4 param_1,undefined4 *param_2,undefined4 *param_3,und
 
 
 
-// 006907f0  FUN_006907f0
+// 006907f0  Netlib::UserIdentifier::ctor_dtor
 
-void FUN_006907f0(undefined4 param_1,undefined4 param_2)
+void Netlib::UserIdentifier::ctor_dtor(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *in_ECX;
@@ -16370,10 +16389,10 @@ void FUN_006907f0(undefined4 param_1,undefined4 param_2)
   in_ECX[0x16] = 0;
   in_ECX[0x17] = 0x80000000;
   *(undefined1 *)(in_ECX + 5) = 0;
-  in_ECX[4] = Netlib::UserIdentifier::vftable;
+  in_ECX[4] = vftable;
   in_ECX[0x29] = 0x80000000;
   *(undefined1 *)(in_ECX + 0x19) = 0;
-  in_ECX[0x18] = Netlib::DyconetConnectionIndex::vftable;
+  in_ECX[0x18] = DyconetConnectionIndex::vftable;
   in_ECX[0x2a] = 4;
   memset(in_ECX + 0x2b,0,0x40);
   in_ECX[0x3b] = 0x80000000;
@@ -16382,9 +16401,9 @@ void FUN_006907f0(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00690860  FUN_00690860
+// 00690860  PCNetwork::PartyUserCreateRequestMessage::vf03
 
-void FUN_00690860(void)
+void PCNetwork::PartyUserCreateRequestMessage::vf03(void)
 
 {
   (**(code **)(*DAT_0153caa8 + 0x10))();
@@ -16393,10 +16412,11 @@ void FUN_00690860(void)
 
 
 
-// 00690880  FUN_00690880
+// 00690880  Netlib::Moniker::ctor_dtor
 
-void FUN_00690880(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined2 param_4,
-                 undefined4 param_5,undefined4 param_6)
+void Netlib::Moniker::ctor_dtor
+               (undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined2 param_4,
+               undefined4 param_5,undefined4 param_6)
 
 {
   undefined4 *in_ECX;
@@ -16410,7 +16430,7 @@ void FUN_00690880(undefined4 *param_1,undefined4 param_2,undefined4 param_3,unde
   in_ECX[5] = 0x80000000;
   in_ECX[4] = 0;
   *(undefined1 *)(in_ECX + 7) = 0;
-  in_ECX[6] = Netlib::PortAddress::vftable;
+  in_ECX[6] = PortAddress::vftable;
   in_ECX[0x17] = 0x80000000;
   in_ECX[0x19] = 0x80000000;
   in_ECX[0x18] = 0;
@@ -16420,13 +16440,13 @@ void FUN_00690880(undefined4 *param_1,undefined4 param_2,undefined4 param_3,unde
   }
   in_ECX[0x2c] = *puVar1;
   in_ECX[0x2d] = puVar1[1];
-  in_ECX[0x1a] = Netlib::Moniker::vftable;
+  in_ECX[0x1a] = vftable;
   puVar1 = in_ECX + 0x1b;
   for (iVar2 = 0x10; param_1 = param_1 + 1, iVar2 != 0; iVar2 = iVar2 + -1) {
     *puVar1 = *param_1;
     puVar1 = puVar1 + 1;
   }
-  in_ECX[0x1a] = Netlib::DyconetConnectionIdentifier::vftable;
+  in_ECX[0x1a] = DyconetConnectionIdentifier::vftable;
   in_ECX[0x2e] = param_2;
   in_ECX[0x2f] = param_3;
   *(undefined2 *)(in_ECX + 0x30) = param_4;
@@ -16465,67 +16485,67 @@ void FUN_00690930(void)
   iVar1 = (**(code **)(*DAT_0153caa8 + 0xc))(0x10,0x17,DAT_01106d90 ^ (uint)(auStack_e + -6));
   local_c = (void *)0x0;
   if (iVar1 != 0) {
-    FUN_0068e940("PartyJoinReserveMessage");
+    Netlib::AbstractMessageClass::ctor_dtor("PartyJoinReserveMessage");
   }
   uVar7 = 0x17;
   uVar6 = 0x10;
   local_c = (void *)0xffffffff;
   iVar1 = (**(code **)(*DAT_0153caa8 + 0xc))(0x10,0x17,uVar8,uVar9,iVar1);
   if (iVar1 != 0) {
-    FUN_0068eac0("PartyJoinResponseMessage");
+    Netlib::AbstractMessageClass::ctor_dtor("PartyJoinResponseMessage");
   }
   uVar9 = 0x17;
   uVar8 = 0x10;
   iVar2 = (**(code **)(*DAT_0153caa8 + 0xc))(0x10,0x17,uVar6,uVar7,iVar1);
   if (iVar2 != 0) {
-    FUN_0068ec40("PartyMemberJoinAcknowledgeMessage");
+    Netlib::AbstractMessageClass::ctor_dtor("PartyMemberJoinAcknowledgeMessage");
   }
   uVar5 = 0x17;
   uVar6 = 0x10;
   iVar1 = (**(code **)(*DAT_0153caa8 + 0xc))(0x10,0x17,uVar8,uVar9,iVar2,uVar7,iVar1,0xffffffff);
   if (iVar1 != 0) {
-    FUN_0068e640("PartyStatusRequestMessage");
+    Netlib::AbstractMessageClass::ctor_dtor("PartyStatusRequestMessage");
   }
   uVar7 = 0x17;
   uVar8 = 0x10;
   iVar2 = (**(code **)(*DAT_0153caa8 + 0xc))(0x10,0x17,uVar6,uVar5,iVar1,uVar9,iVar2,0xffffffff);
   if (iVar2 != 0) {
-    FUN_0068e7c0("PartyStatusResponseMessage");
+    Netlib::AbstractMessageClass::ctor_dtor("PartyStatusResponseMessage");
   }
   uVar6 = 0x17;
   uVar9 = 0x10;
   iVar1 = (**(code **)(*DAT_0153caa8 + 0xc))(0x10,0x17,uVar8,uVar7,iVar2,uVar5,iVar1,0xffffffff);
   if (iVar1 != 0) {
-    FUN_0068edc0("PartyRequestKickMessage");
+    Netlib::AbstractMessageClass::ctor_dtor("PartyRequestKickMessage");
   }
   uVar5 = 0x17;
   uVar8 = 0x10;
   iVar2 = (**(code **)(*DAT_0153caa8 + 0xc))(0x10,0x17,uVar9,uVar6,iVar1,uVar7,iVar2,0xffffffff);
   if (iVar2 != 0) {
-    FUN_0068ef40("PartyDestinationRequestMessage");
+    Netlib::AbstractMessageClass::ctor_dtor("PartyDestinationRequestMessage");
   }
   uVar7 = 0x17;
   uVar9 = 0x10;
   iVar1 = (**(code **)(*DAT_0153caa8 + 0xc))(0x10,0x17,uVar8,uVar5,iVar2,uVar6,iVar1,0xffffffff);
   if (iVar1 != 0) {
-    FUN_0068f0c0("PartyDestinationResponseMessage");
+    Netlib::AbstractMessageClass::ctor_dtor("PartyDestinationResponseMessage");
   }
   uVar8 = 0x17;
   iVar2 = (**(code **)(*DAT_0153caa8 + 0xc))(0x10,0x17,uVar9,uVar7,iVar1,uVar5,iVar2,0xffffffff);
   if (iVar2 != 0) {
-    FUN_0068f2d0("PartyMemeberResponseMessage");
+    Netlib::AbstractMessageClass::ctor_dtor("PartyMemeberResponseMessage");
   }
   pvVar4 = (void *)0x17;
   uVar9 = 0x10;
   uVar6 = 0xffffffff;
   iVar3 = (**(code **)(*DAT_0153caa8 + 0xc))(0x10);
   if (iVar3 != 0) {
-    FUN_0068f500("PartyUserCreateRequestMessage");
+    Netlib::AbstractMessageClass::ctor_dtor("PartyUserCreateRequestMessage");
   }
   iVar1 = (**(code **)(*DAT_0153caa8 + 0xc))
                     (0x10,0x17,uVar9,pvVar4,iVar3,uVar8,iVar2,0xffffffff,iVar1,uVar6);
   if (iVar1 != 0) {
-    FUN_0068f680("PartyInformKickMessage");
+    Netlib::AbstractMessageClass::ctor_dtor("PartyInformKickMessage");
   }
   ExceptionList = pvVar4;
   return;

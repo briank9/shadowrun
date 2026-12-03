@@ -1,8 +1,8 @@
 // Ghidra decompile of Shadowrun.exe - chunk 20
 
-// 0060b8c0  FUN_0060b8c0
+// 0060b8c0  Havok::ClosestHitCollector::vf01
 
-void FUN_0060b8c0(byte param_1)
+void Havok::ClosestHitCollector::vf01(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -34,14 +34,15 @@ void FUN_0060b930(void)
 
 
 
-// 0060b960  FUN_0060b960
+// 0060b960  Havok::BaseRayCaster::ctor_dtor
 
-void FUN_0060b960(undefined2 param_1,undefined2 param_2,undefined4 *param_3,undefined4 *param_4)
+void Havok::BaseRayCaster::ctor_dtor
+               (undefined2 param_1,undefined2 param_2,undefined4 *param_3,undefined4 *param_4)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = Havok::BaseRayCaster::vftable;
+  *in_ECX = vftable;
   *(undefined1 *)(in_ECX + 0xc) = 0;
   in_ECX[0xd] = 0;
   in_ECX[0x10] = DAT_01277b08;
@@ -62,14 +63,14 @@ void FUN_0060b960(undefined2 param_1,undefined2 param_2,undefined4 *param_3,unde
 
 
 
-// 0060b9f0  FUN_0060b9f0
+// 0060b9f0  Havok::BaseRayCaster::vf00
 
-void FUN_0060b9f0(byte param_1)
+void Havok::BaseRayCaster::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = Havok::BaseRayCaster::vftable;
+  *in_ECX = vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -79,31 +80,32 @@ void FUN_0060b9f0(byte param_1)
 
 
 
-// 0060ba20  FUN_0060ba20
+// 0060ba20  Havok::ClosestHitCollector::ctor_dtor
 
-void FUN_0060ba20(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void Havok::ClosestHitCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined4 *in_ECX;
   
-  FUN_0060b960(param_1,param_2,param_3,param_4);
-  *in_ECX = Havok::RayCaster::vftable;
+  BaseRayCaster::ctor_dtor(param_1,param_2,param_3,param_4);
+  *in_ECX = RayCaster::vftable;
   in_ECX[0x2c] = 0;
   in_ECX[0x28] = 0;
   in_ECX[0x1c] = 0x3f800000;
   in_ECX[0x1d] = 0xffffffff;
   in_ECX[0x20] = 0xffffffff;
   in_ECX[0x15] = 0x3f800000;
-  in_ECX[0x14] = Havok::ClosestHitCollector::vftable;
+  in_ECX[0x14] = vftable;
   in_ECX[0x30] = in_ECX;
   return;
 }
 
 
 
-// 0060ba90  FUN_0060ba90
+// 0060ba90  Havok::RayCaster::vf04
 
-int FUN_0060ba90(void)
+int Havok::RayCaster::vf04(void)
 
 {
   int in_ECX;
@@ -113,9 +115,9 @@ int FUN_0060ba90(void)
 
 
 
-// 0060baa0  FUN_0060baa0
+// 0060baa0  Havok::RayCaster::vf01
 
-void FUN_0060baa0(void)
+void Havok::RayCaster::vf01(void)
 
 {
   int in_ECX;
@@ -131,9 +133,9 @@ void FUN_0060baa0(void)
 
 
 
-// 0060bad0  FUN_0060bad0
+// 0060bad0  Havok::RayCaster::vf02
 
-bool FUN_0060bad0(void)
+bool Havok::RayCaster::vf02(void)
 
 {
   int in_ECX;
@@ -143,15 +145,15 @@ bool FUN_0060bad0(void)
 
 
 
-// 0060bae0  FUN_0060bae0
+// 0060bae0  Havok::BaseRayCaster::ctor_dtor
 
-void FUN_0060bae0(void)
+void Havok::BaseRayCaster::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
   in_ECX[0x14] = hkRayHitCollector::vftable;
-  *in_ECX = Havok::BaseRayCaster::vftable;
+  *in_ECX = vftable;
   return;
 }
 
@@ -183,9 +185,9 @@ float10 FUN_0060bba0(void)
 
 
 
-// 0060bbb0  FUN_0060bbb0
+// 0060bbb0  Havok::RayCaster::vf03
 
-void FUN_0060bbb0(undefined4 param_1)
+void Havok::RayCaster::vf03(undefined4 param_1)
 
 {
   float fVar1;
@@ -402,9 +404,9 @@ void FUN_0060c490(int param_1)
 
 
 
-// 0060c4d0  FUN_0060c4d0
+// 0060c4d0  Havok::ClosestHitGroupCollector::vf01
 
-undefined4 * FUN_0060c4d0(byte param_1)
+undefined4 * Havok::ClosestHitGroupCollector::vf01(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -427,9 +429,9 @@ undefined4 * FUN_0060c4d0(byte param_1)
 
 
 
-// 0060c6f0  FUN_0060c6f0
+// 0060c6f0  hkClosestRayHitCollector::vf01
 
-void FUN_0060c6f0(byte param_1)
+void hkClosestRayHitCollector::vf01(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -504,9 +506,9 @@ void FUN_0060c780(undefined1 *param_1,int param_2)
 
 
 
-// 0060c850  FUN_0060c850
+// 0060c850  Havok::AdeptWorldRayCaster::vf01
 
-float10 FUN_0060c850(int param_1,int param_2)
+float10 Havok::AdeptWorldRayCaster::vf01(int param_1,int param_2)
 
 {
   float fVar1;
@@ -848,15 +850,15 @@ void FUN_0060cd10(int *param_1,float *param_2,int param_3,undefined4 param_4,int
 
 
 
-// 0060d100  FUN_0060d100
+// 0060d100  Havok::RayCaster::vf00
 
-void FUN_0060d100(byte param_1)
+void Havok::RayCaster::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
   in_ECX[0x14] = hkRayHitCollector::vftable;
-  *in_ECX = Havok::BaseRayCaster::vftable;
+  *in_ECX = BaseRayCaster::vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -914,9 +916,9 @@ void FUN_0060d2e0(undefined4 *param_1)
 
 
 
-// 0060d640  FUN_0060d640
+// 0060d640  Havok::BaseGroupRayCaster::ctor_dtor
 
-void FUN_0060d640(uint param_1)
+void Havok::BaseGroupRayCaster::ctor_dtor(uint param_1)
 
 {
   uint uVar1;
@@ -934,7 +936,7 @@ void FUN_0060d640(uint param_1)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -0x12);
   ExceptionList = &local_c;
-  *in_ECX = Havok::BaseGroupRayCaster::vftable;
+  *in_ECX = vftable;
   in_ECX[2] = 0;
   in_ECX[3] = 0;
   in_ECX[1] = param_1;
@@ -944,8 +946,9 @@ void FUN_0060d640(uint param_1)
                     /* WARNING: Subroutine does not return */
       FUN_00466680(in_ECX[2],DAT_011e86d8);
     }
-    pvVar2 = (void *)thunk_FUN_00402a00(-(uint)((int)((ulonglong)param_1 * 0x40 >> 0x20) != 0) |
-                                        (uint)((ulonglong)param_1 * 0x40),&DAT_011e86e0,uVar1);
+    pvVar2 = (void *)std::bad_alloc::ctor_dtor
+                               (-(uint)((int)((ulonglong)param_1 * 0x40 >> 0x20) != 0) |
+                                (uint)((ulonglong)param_1 * 0x40),&DAT_011e86e0,uVar1);
     if (pvVar2 == (void *)0x0) {
       pvVar2 = (void *)0x0;
     }
@@ -991,14 +994,14 @@ void FUN_0060d640(uint param_1)
 
 
 
-// 0060d7e0  FUN_0060d7e0
+// 0060d7e0  hkAllRayHitCollector::ctor_dtor
 
-void FUN_0060d7e0(void)
+void hkAllRayHitCollector::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = hkAllRayHitCollector::vftable;
+  *in_ECX = vftable;
   in_ECX[4] = in_ECX + 8;
   in_ECX[6] = 0x80000008;
   in_ECX[0xd] = 0xffffffff;
@@ -1048,9 +1051,9 @@ void FUN_0060d7e0(void)
 
 
 
-// 0060d900  FUN_0060d900
+// 0060d900  hkRayHitCollector::ctor_dtor
 
-void FUN_0060d900(void)
+void hkRayHitCollector::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -1069,37 +1072,37 @@ void FUN_0060d900(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[4],(uVar1 & 0x3fffffff) * 0x60,0x15);
   }
-  *in_ECX = hkRayHitCollector::vftable;
+  *in_ECX = vftable;
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 0060d980  FUN_0060d980
+// 0060d980  Havok::AllHitCollector::ctor_dtor
 
-void FUN_0060d980(undefined4 param_1)
+void Havok::AllHitCollector::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
   
-  FUN_0060d7e0();
+  hkAllRayHitCollector::ctor_dtor();
   in_ECX[200] = param_1;
-  *in_ECX = Havok::AllHitCollector::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 0060d9b0  FUN_0060d9b0
+// 0060d9b0  Havok::AllHitCollector::vf01
 
-void FUN_0060d9b0(byte param_1)
+void Havok::AllHitCollector::vf01(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = Havok::AllHitCollector::vftable;
-  FUN_0060d900();
+  *in_ECX = vftable;
+  hkRayHitCollector::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -1109,9 +1112,9 @@ void FUN_0060d9b0(byte param_1)
 
 
 
-// 0060da30  FUN_0060da30
+// 0060da30  Havok::RayCasterAllHits::vf04
 
-int FUN_0060da30(void)
+int Havok::RayCasterAllHits::vf04(void)
 
 {
   int in_ECX;
@@ -1121,9 +1124,9 @@ int FUN_0060da30(void)
 
 
 
-// 0060da50  FUN_0060da50
+// 0060da50  Havok::RayCasterAllHits::vf02
 
-bool FUN_0060da50(void)
+bool Havok::RayCasterAllHits::vf02(void)
 
 {
   int in_ECX;
@@ -1133,9 +1136,9 @@ bool FUN_0060da50(void)
 
 
 
-// 0060da60  FUN_0060da60
+// 0060da60  Havok::RayCasterAllHits::vf01
 
-void FUN_0060da60(void)
+void Havok::RayCasterAllHits::vf01(void)
 
 {
   int in_ECX;
@@ -1147,9 +1150,9 @@ void FUN_0060da60(void)
 
 
 
-// 0060da80  FUN_0060da80
+// 0060da80  Havok::RayCasterAllHits::vf03
 
-void FUN_0060da80(undefined4 param_1)
+void Havok::RayCasterAllHits::vf03(undefined4 param_1)
 
 {
   float fVar1;
@@ -1172,9 +1175,9 @@ void FUN_0060da80(undefined4 param_1)
 
 
 
-// 0060db70  FUN_0060db70
+// 0060db70  Havok::BaseRayCaster::ctor_dtor
 
-void FUN_0060db70(void)
+void Havok::BaseRayCaster::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -1188,11 +1191,11 @@ void FUN_0060db70(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = Havok::RayCasterAllHits::vftable;
+  *in_ECX = RayCasterAllHits::vftable;
   local_4 = 0;
-  in_ECX[0x14] = Havok::AllHitCollector::vftable;
-  FUN_0060d900(uVar1);
-  *in_ECX = Havok::BaseRayCaster::vftable;
+  in_ECX[0x14] = AllHitCollector::vftable;
+  hkRayHitCollector::ctor_dtor(uVar1);
+  *in_ECX = vftable;
   ExceptionList = local_c;
   return;
 }
@@ -1215,14 +1218,14 @@ void FUN_0060dbd0(int param_1)
 
 
 
-// 0060dc10  FUN_0060dc10
+// 0060dc10  hkAllRayHitCollector::vf01
 
-void FUN_0060dc10(byte param_1)
+void hkAllRayHitCollector::vf01(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_0060d900();
+  hkRayHitCollector::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -1232,14 +1235,14 @@ void FUN_0060dc10(byte param_1)
 
 
 
-// 0060dc40  FUN_0060dc40
+// 0060dc40  Havok::RayCasterAllHits::vf00
 
-void FUN_0060dc40(byte param_1)
+void Havok::RayCasterAllHits::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_0060db70();
+  BaseRayCaster::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -1267,7 +1270,8 @@ void FUN_0060dc70(uint param_1)
     if (0 < (int)param_1) {
       uVar4 = -(uint)((int)((ulonglong)param_1 * 0x80 >> 0x20) != 0) |
               (uint)((ulonglong)param_1 * 0x80);
-      puVar3 = (uint *)thunk_FUN_00402a00(-(uint)(0xffffffef < uVar4) | uVar4 + 0x10,&DAT_011e86e0);
+      puVar3 = (uint *)std::bad_alloc::ctor_dtor
+                                 (-(uint)(0xffffffef < uVar4) | uVar4 + 0x10,&DAT_011e86e0);
       if (puVar3 == (uint *)0x0) {
         local_c = (uint *)0x0;
       }
@@ -1331,13 +1335,13 @@ void FUN_0060dc70(uint param_1)
 
 
 
-// 0060ddf0  FUN_0060ddf0
+// 0060ddf0  Havok::GroupRayCaster::ctor_dtor
 
 /* WARNING: Removing unreachable block (ram,0x0060df56) */
 /* WARNING: Removing unreachable block (ram,0x0060df69) */
 /* WARNING: Removing unreachable block (ram,0x0060df5e) */
 
-void FUN_0060ddf0(uint param_1)
+void Havok::GroupRayCaster::ctor_dtor(uint param_1)
 
 {
   uint uVar1;
@@ -1359,8 +1363,8 @@ void FUN_0060ddf0(uint param_1)
   local_c = ExceptionList;
   uVar3 = DAT_01106d90 ^ (int)register0x00000010 - 0x2cU;
   ExceptionList = &local_c;
-  FUN_0060d640(param_1);
-  *in_ECX = Havok::GroupRayCaster::vftable;
+  BaseGroupRayCaster::ctor_dtor(param_1);
+  *in_ECX = vftable;
   in_ECX[4] = 0;
   in_ECX[5] = 0;
   uVar1 = in_ECX[1];
@@ -1371,8 +1375,8 @@ void FUN_0060ddf0(uint param_1)
   }
   else {
     uVar5 = -(uint)((int)((ulonglong)uVar1 * 0x80 >> 0x20) != 0) | (uint)((ulonglong)uVar1 * 0x80);
-    puVar4 = (uint *)thunk_FUN_00402a00(-(uint)(0xffffffef < uVar5) | uVar5 + 0x10,&DAT_011e86e0,
-                                        uVar3);
+    puVar4 = (uint *)std::bad_alloc::ctor_dtor
+                               (-(uint)(0xffffffef < uVar5) | uVar5 + 0x10,&DAT_011e86e0,uVar3);
     if (puVar4 == (uint *)0x0) {
       local_1c = (uint *)0x0;
     }
@@ -1432,9 +1436,9 @@ LAB_0060df7c:
 
 
 
-// 0060dfc0  FUN_0060dfc0
+// 0060dfc0  Havok::GroupRayCaster::vf03
 
-undefined4 FUN_0060dfc0(void)
+undefined4 Havok::GroupRayCaster::vf03(void)
 
 {
   return 0x80;
@@ -1442,9 +1446,9 @@ undefined4 FUN_0060dfc0(void)
 
 
 
-// 0060dfd0  FUN_0060dfd0
+// 0060dfd0  Havok::GroupRayCaster::vf02
 
-undefined4 FUN_0060dfd0(void)
+undefined4 Havok::GroupRayCaster::vf02(void)
 
 {
   int in_ECX;
@@ -1454,14 +1458,14 @@ undefined4 FUN_0060dfd0(void)
 
 
 
-// 0060dfe0  FUN_0060dfe0
+// 0060dfe0  Havok::GroupRayCaster::vf00
 
-void FUN_0060dfe0(byte param_1)
+void Havok::GroupRayCaster::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_00585280();
+  BaseGroupRayCaster::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -1482,9 +1486,26 @@ void FUN_0060e0d0(void)
 
 
 
-// 0060e410  FUN_0060e410
+// 0060e410  hkBroadPhaseCastCollector::vf00
 
-void FUN_0060e410(byte param_1)
+void hkBroadPhaseCastCollector::vf00(byte param_1)
+
+{
+  undefined4 *in_ECX;
+  
+  *in_ECX = vftable;
+  if ((param_1 & 1) != 0) {
+                    /* WARNING: Subroutine does not return */
+    FUN_00466680(in_ECX,DAT_011e86d8);
+  }
+  return;
+}
+
+
+
+// 0060e490  hkWorldRayCaster::vf00
+
+void hkWorldRayCaster::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -1499,31 +1520,14 @@ void FUN_0060e410(byte param_1)
 
 
 
-// 0060e490  FUN_0060e490
+// 0060e4e0  hkBaseObject::ctor_dtor
 
-void FUN_0060e490(byte param_1)
-
-{
-  undefined4 *in_ECX;
-  
-  *in_ECX = hkBroadPhaseCastCollector::vftable;
-  if ((param_1 & 1) != 0) {
-                    /* WARNING: Subroutine does not return */
-    FUN_00466680(in_ECX,DAT_011e86d8);
-  }
-  return;
-}
-
-
-
-// 0060e4e0  FUN_0060e4e0
-
-void FUN_0060e4e0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
@@ -1551,22 +1555,22 @@ void FUN_0060e5b0(void)
 
 
 
-// 0060e640  FUN_0060e640
+// 0060e640  hkBroadPhaseCastCollector::ctor_dtor
 
-void FUN_0060e640(void)
+void hkBroadPhaseCastCollector::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = hkBroadPhaseCastCollector::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 0060e650  FUN_0060e650
+// 0060e650  Havok::AdeptWorldRayCaster::vf00
 
-void FUN_0060e650(byte param_1)
+void Havok::AdeptWorldRayCaster::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -1587,9 +1591,9 @@ void FUN_0060e650(byte param_1)
 // 0060e6b0  thunk_FUN_004f1b50
 // (thunk/external - skipped)
 
-// 0060e6d0  FUN_0060e6d0
+// 0060e6d0  Havok::AdeptWorldRayCaster::ctor_dtor
 
-void FUN_0060e6d0(int *param_1)
+void Havok::AdeptWorldRayCaster::ctor_dtor(int *param_1)
 
 {
   undefined4 uVar1;
@@ -1616,9 +1620,9 @@ void FUN_0060e6d0(int *param_1)
 
 
 
-// 0060e760  FUN_0060e760
+// 0060e760  Havok::AdeptWorldRayCaster::ctor_dtor
 
-undefined4 FUN_0060e760(int *param_1,int param_2)
+undefined4 Havok::AdeptWorldRayCaster::ctor_dtor(int *param_1,int param_2)
 
 {
   undefined4 uVar1;
@@ -1721,9 +1725,9 @@ undefined4 FUN_0060e760(int *param_1,int param_2)
 
 
 
-// 0060ea00  FUN_0060ea00
+// 0060ea00  Havok::AdeptWorldRayCaster::ctor_dtor
 
-void FUN_0060ea00(int *param_1)
+void Havok::AdeptWorldRayCaster::ctor_dtor(int *param_1)
 
 {
   undefined4 uVar1;
@@ -1780,9 +1784,9 @@ void FUN_0060ebf0(int param_1)
 
 
 
-// 0060ec10  FUN_0060ec10
+// 0060ec10  Havok::World::ctor_dtor
 
-void FUN_0060ec10(void)
+void Havok::World::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -1797,7 +1801,7 @@ void FUN_0060ec10(void)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStackY_ac + 0x88);
   ExceptionList = &local_c;
-  *in_ECX = Havok::World::vftable;
+  *in_ECX = vftable;
   local_4 = 5;
   FUN_00481030(uVar2);
   if (((&DAT_011e8cf4)[(in_ECX[0x27] & 0xffff) * 2] == in_ECX[0x27]) &&
@@ -1835,7 +1839,7 @@ void FUN_0060ec10(void)
   local_4._0_1_ = 2;
   FUN_00480fc0();
   local_4._0_1_ = 1;
-  FUN_00a4a260();
+  w_CloseHandle();
   local_4 = (uint)local_4._1_3_ << 8;
   FUN_00bbb640();
   local_4 = 0xffffffff;
@@ -1846,19 +1850,9 @@ void FUN_0060ec10(void)
 
 
 
-// 0060ede0  FUN_0060ede0
+// 0060ede0  Havok::World::vf50
 
-void FUN_0060ede0(void)
-
-{
-  return;
-}
-
-
-
-// 0060edf0  FUN_0060edf0
-
-void FUN_0060edf0(void)
+void Havok::World::vf50(void)
 
 {
   return;
@@ -1866,9 +1860,19 @@ void FUN_0060edf0(void)
 
 
 
-// 0060ee00  FUN_0060ee00
+// 0060edf0  Havok::World::vf56
 
-void FUN_0060ee00(undefined4 param_1,undefined4 param_2,int param_3)
+void Havok::World::vf56(void)
+
+{
+  return;
+}
+
+
+
+// 0060ee00  Havok::World::vf01
+
+void Havok::World::vf01(undefined4 param_1,undefined4 param_2,int param_3)
 
 {
   uint uVar1;
@@ -1898,7 +1902,7 @@ void FUN_0060ee00(undefined4 param_1,undefined4 param_2,int param_3)
   uVar2 = FUN_0048dec0(param_2,DAT_01279f3c);
   FUN_004f16b0(param_1,uVar2,iVar3);
   if (*(int *)(param_3 + 0xc) < 1) {
-    FUN_00aaede0(uVar1);
+    hkWorldCinfo::ctor_dtor(uVar1);
     local_dc = -0.0 - DAT_010f41b0;
     local_14 = 0;
     local_e0 = 0;
@@ -1914,7 +1918,7 @@ void FUN_0060ee00(undefined4 param_1,undefined4 param_2,int param_3)
     iVar3 = FUN_00a49c70(800,0x2d);
     *(undefined2 *)(iVar3 + 4) = 800;
     local_14._0_1_ = 1;
-    uVar2 = FUN_00aa85d0(local_f0,0x9e34);
+    uVar2 = hkShapeCollectionFilter::ctor_dtor(local_f0,0x9e34);
     local_14 = (uint)local_14._1_3_ << 8;
     *(undefined4 *)(in_ECX + 0x154) = uVar2;
     FUN_00bbb660();
@@ -1927,9 +1931,9 @@ void FUN_0060ee00(undefined4 param_1,undefined4 param_2,int param_3)
 
 
 
-// 0060ef70  FUN_0060ef70
+// 0060ef70  gaia::gaiaWorld::vf51
 
-void FUN_0060ef70(int *param_1)
+void gaia::gaiaWorld::vf51(int *param_1)
 
 {
   int *piVar1;
@@ -1950,9 +1954,9 @@ void FUN_0060ef70(int *param_1)
 
 
 
-// 0060f000  FUN_0060f000
+// 0060f000  Havok::AdeptWorldRayCaster::ctor_dtor
 
-void FUN_0060f000(int *param_1)
+void Havok::AdeptWorldRayCaster::ctor_dtor(int *param_1)
 
 {
   uint uVar1;
@@ -2126,7 +2130,7 @@ void FUN_0060f000(int *param_1)
   (**(code **)(*piVar11 + 0x4c))(&fStack_90,iVar12);
   uStack_38 = 0;
   uStack_34 = 0;
-  ppuStack_78 = Havok::AdeptWorldRayCaster::vftable;
+  ppuStack_78 = vftable;
   local_1c = (void *)0x0;
   uVar4 = *(undefined4 *)(*(int *)(unaff_EBX + 0x154) + 0x6c);
   uVar9 = (**(code **)(*param_1 + 0xc))();
@@ -2172,9 +2176,9 @@ FUN_0060f420(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4
   ExceptionList = &local_1c;
   FUN_00609fd0(local_100,param_3,DAT_01106d90 ^ (uint)(auStack_122 + -0xe));
   FUN_00609fd0(local_110,param_4);
-  FUN_0060ba20(param_1,param_2,local_100,local_110);
+  Havok::ClosestHitCollector::ctor_dtor(param_1,param_2,local_100,local_110);
   local_14 = 0;
-  cVar1 = FUN_0060e6d0(local_f0);
+  cVar1 = Havok::AdeptWorldRayCaster::ctor_dtor(local_f0);
   if (cVar1 == '\0') {
     uVar5 = 0;
     if (param_6 != (undefined4 *)0x0) {
@@ -2192,7 +2196,7 @@ FUN_0060f420(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4
   else {
     uVar5 = 1;
     if (param_5 != (undefined4 *)0x0) {
-      FUN_0060bbb0(param_5);
+      Havok::RayCaster::vf03(param_5);
     }
     if (param_7 != 0) {
       FUN_0060bca0(param_7);
@@ -2218,7 +2222,7 @@ FUN_0060f420(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4
     }
   }
   local_14 = 0xffffffff;
-  FUN_0060bae0();
+  Havok::BaseRayCaster::ctor_dtor();
   ExceptionList = local_1c;
   return uVar5;
 }
@@ -2290,7 +2294,7 @@ void FUN_0060f610(ushort param_1,int *param_2)
   (**(code **)(*param_2 + 0x18))(&local_70,8);
   uVar3 = 0;
   if ((uStack_78 != DAT_01277b08) || (iStack_74 != DAT_01277b0c)) {
-    uVar3 = FUN_0061a110(&uStack_78,1,0);
+    uVar3 = Connect::ParamErrorBase::ctor_dtor(&uStack_78,1,0);
   }
   uStack_6c = 0;
   uStack_68 = 0;
@@ -2312,7 +2316,7 @@ void FUN_0060f610(ushort param_1,int *param_2)
   iVar1 = FUN_00a49c70(0x140,0x2f);
   *(undefined2 *)(iVar1 + 4) = 0x140;
   uStack_24 = 0;
-  FUN_00aadcd0(uVar3,&local_70,uVar2);
+  hkSimpleShapePhantom::ctor_dtor(uVar3,&local_70,uVar2);
   ExceptionList = pvStack_2c;
   return;
 }
@@ -2365,21 +2369,21 @@ void FUN_0060f7b0(ushort param_1,int *param_2)
   iVar1 = FUN_00a49c70(0xa0,0x2f);
   *(undefined2 *)(iVar1 + 4) = 0xa0;
   uStack_24 = 0;
-  FUN_00ac12d0(auStack_50,(uint)param_1 << 0x10 | unaff_ESI);
+  hkAabbPhantom::ctor_dtor(auStack_50,(uint)param_1 << 0x10 | unaff_ESI);
   ExceptionList = pvStack_2c;
   return;
 }
 
 
 
-// 0060f910  FUN_0060f910
+// 0060f910  Havok::World::vf00
 
-void FUN_0060f910(byte param_1)
+void Havok::World::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_0060ec10();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -2389,9 +2393,9 @@ void FUN_0060f910(byte param_1)
 
 
 
-// 0060f9a0  FUN_0060f9a0
+// 0060f9a0  gaia::gaiaWorld::vf55
 
-void FUN_0060f9a0(float param_1)
+void gaia::gaiaWorld::vf55(float param_1)
 
 {
   char cVar1;
@@ -2581,9 +2585,9 @@ void FUN_00610040(void)
 
 
 
-// 00610042  FUN_00610042
+// 00610042  PixelStorm::ColorFunction::vf0B
 
-void FUN_00610042(void)
+void PixelStorm::ColorFunction::vf0B(void)
 
 {
   uint uVar1;
@@ -2607,9 +2611,9 @@ void FUN_00610042(void)
 
 
 
-// 00610072  FUN_00610072
+// 00610072  hkCdPointCollector::ctor_dtor
 
-void FUN_00610072(void)
+void hkCdPointCollector::ctor_dtor(void)
 
 {
   uint in_EAX;
@@ -2622,7 +2626,7 @@ void FUN_00610072(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(unaff_ESI[4],(in_EAX & 0x3fffffff) * 0x30,0x15);
   }
-  *unaff_ESI = hkCdPointCollector::vftable;
+  *unaff_ESI = vftable;
   ExceptionList = in_stack_00000010;
   return;
 }
@@ -2657,9 +2661,9 @@ void FUN_006100f0(void)
 
 
 
-// 00610100  FUN_00610100
+// 00610100  Havok::CharacterPhantomCollector::ctor_dtor
 
-void FUN_00610100(int param_1)
+void Havok::CharacterPhantomCollector::ctor_dtor(int param_1)
 
 {
   int *piVar1;
@@ -2715,12 +2719,12 @@ void FUN_00610100(int param_1)
         local_348 = 0x80000008;
         local_34c = 0;
         local_35c = 0x7f7fffee;
-        local_360 = Havok::CharacterPhantomCollector::vftable;
+        local_360 = vftable;
         local_4f0 = local_4e0;
         local_4e8 = 0x80000008;
         local_4ec = 0;
         local_4fc = 0x7f7fffee;
-        local_500 = Havok::CharacterPhantomCollector::vftable;
+        local_500 = vftable;
         local_14 = 1;
         FUN_00bbb660();
         local_14._0_1_ = 2;
@@ -2739,9 +2743,9 @@ void FUN_00610100(int param_1)
         local_1a8 = 0x80000008;
         local_1ac = 0;
         local_1bc = 0x7f7fffee;
-        local_1c0 = Havok::CharacterPhantomCollector::vftable;
+        local_1c0 = vftable;
         local_14 = 4;
-        FUN_00b5b930(&local_1c0);
+        hkAllCdPointCollector::ctor_dtor(&local_1c0);
         local_14 = CONCAT31(local_14._1_3_,3);
         FUN_00610040();
         local_14 = 0xffffffff;
@@ -2762,9 +2766,9 @@ void FUN_00610100(int param_1)
 
 
 
-// 00610450  FUN_00610450
+// 00610450  hkAllCdPointCollector::vf00
 
-void FUN_00610450(byte param_1)
+void hkAllCdPointCollector::vf00(byte param_1)
 
 {
   LPVOID pvVar1;
@@ -2785,9 +2789,9 @@ void FUN_00610450(byte param_1)
 
 
 
-// 006104a0  FUN_006104a0
+// 006104a0  Havok::CharacterPhantomCollector::vf00
 
-void FUN_006104a0(byte param_1)
+void Havok::CharacterPhantomCollector::vf00(byte param_1)
 
 {
   LPVOID pvVar1;
@@ -2816,7 +2820,7 @@ void FUN_006104f0(void)
   undefined4 uVar1;
   int in_ECX;
   
-  uVar1 = FUN_0046c750();
+  uVar1 = std::bad_alloc::ctor_dtor();
   *(undefined4 *)(in_ECX + 4) = uVar1;
   *(undefined4 *)(in_ECX + 8) = 0;
   *(undefined4 *)(in_ECX + 0xc) = 0xffffffff;
@@ -2841,8 +2845,8 @@ void FUN_00610510(int param_1)
     param_1 = *(undefined4 *)(param_1 + 4);
   }
   iVar1 = *(int *)(in_ECX + 4);
-  iVar2 = FUN_0046c7b0(iVar1,*(undefined4 *)(iVar1 + 4),&param_1);
-  FUN_0046c390(1);
+  iVar2 = std::bad_alloc::ctor_dtor(iVar1,*(undefined4 *)(iVar1 + 4),&param_1);
+  std::length_error::ctor_dtor(1);
   *(int *)(iVar1 + 4) = iVar2;
   **(int **)(iVar2 + 4) = iVar2;
   return;
@@ -2850,9 +2854,9 @@ void FUN_00610510(int param_1)
 
 
 
-// 00610560  FUN_00610560
+// 00610560  Havok::World::ctor_dtor
 
-void FUN_00610560(undefined4 param_1)
+void Havok::World::ctor_dtor(undefined4 param_1)
 
 {
   uint uVar1;
@@ -2870,22 +2874,22 @@ void FUN_00610560(undefined4 param_1)
   ExceptionList = &local_c;
   FUN_004f3c10(param_1);
   local_4 = 0;
-  *in_ECX = Havok::World::vftable;
+  *in_ECX = vftable;
   FUN_00bbb610(uVar1);
   local_4._0_1_ = 1;
-  FUN_00a4a240(0,0x14);
+  w_CreateSemaphoreA(0,0x14);
   local_4._0_1_ = 2;
-  uVar2 = FUN_0046c750();
+  uVar2 = std::bad_alloc::ctor_dtor();
   in_ECX[0x5a] = uVar2;
   in_ECX[0x5b] = 0;
   in_ECX[0x5c] = 0xffffffff;
   local_4._0_1_ = 3;
-  uVar2 = FUN_0046c750();
+  uVar2 = std::bad_alloc::ctor_dtor();
   in_ECX[0x5e] = uVar2;
   in_ECX[0x5f] = 0;
   in_ECX[0x60] = 0xffffffff;
   local_4 = CONCAT31(local_4._1_3_,4);
-  uVar2 = FUN_0046c750();
+  uVar2 = std::bad_alloc::ctor_dtor();
   in_ECX[0x62] = uVar2;
   in_ECX[99] = 0;
   in_ECX[100] = 0xffffffff;
@@ -2898,9 +2902,9 @@ void FUN_00610560(undefined4 param_1)
 
 
 
-// 00610770  FUN_00610770
+// 00610770  std::bad_alloc::ctor_dtor
 
-void FUN_00610770(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   LONG LVar1;
@@ -2918,7 +2922,7 @@ void FUN_00610770(void)
   local_24[2] = FUN_004665d0(0x50,DAT_012768f0);
   if (local_24[2] == 0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f4dc8,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -2926,8 +2930,9 @@ void FUN_00610770(void)
   FUN_00467320(L"Havok::World");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  DAT_01279f3c = FUN_0052f170(local_24,DAT_012790c0,9,0,6,&DAT_00f304bc,0,0,&LAB_00610710,
-                              &LAB_00610740);
+  DAT_01279f3c = Adept::EntityClassData::ctor_dtor
+                           (local_24,DAT_012790c0,9,0,6,&DAT_00f304bc,0,0,&LAB_00610710,
+                            &LAB_00610740);
   if (local_24[0] != 0) {
     LVar1 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar1 == 0) {
@@ -2941,60 +2946,60 @@ void FUN_00610770(void)
 
 
 
-// 006108a0  FUN_006108a0
+// 006108a0  Havok::WorldModel::ctor_dtor
 
-void FUN_006108a0(void)
+void Havok::WorldModel::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = Havok::WorldModel::vftable;
-  FUN_0050bfa0();
+  *in_ECX = vftable;
+  Adept::WorldModel::ctor_dtor();
   return;
 }
 
 
 
-// 006108b0  FUN_006108b0
+// 006108b0  Havok::WorldModel::ctor_dtor
 
-void FUN_006108b0(undefined4 param_1)
+void Havok::WorldModel::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
   
-  FUN_0050c020(param_1);
-  *in_ECX = Havok::WorldModel::vftable;
+  Adept::WorldModel::ctor_dtor(param_1);
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00610910  FUN_00610910
+// 00610910  Havok::WorldModel::vf01
 
-void FUN_00610910(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Havok::WorldModel::vf01(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 uVar1;
   
   uVar1 = FUN_0048dec0(param_2,DAT_01279f40);
-  FUN_0050bdd0(param_1,uVar1,param_3);
+  Adept::WorldModel::vf01(param_1,uVar1,param_3);
   return;
 }
 
 
 
-// 00610940  thunk_FUN_0050bf20
+// 00610940  Adept::WorldModel::vf02
 // (thunk/external - skipped)
 
-// 00610950  FUN_00610950
+// 00610950  Havok::WorldModel::vf00
 
-void FUN_00610950(byte param_1)
+void Havok::WorldModel::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = Havok::WorldModel::vftable;
-  FUN_0050bfa0();
+  *in_ECX = vftable;
+  Adept::WorldModel::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -3004,9 +3009,9 @@ void FUN_00610950(byte param_1)
 
 
 
-// 00610980  FUN_00610980
+// 00610980  std::bad_alloc::ctor_dtor
 
-void FUN_00610980(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   LONG LVar1;
@@ -3024,7 +3029,7 @@ void FUN_00610980(void)
   local_24[2] = FUN_004665d0(0x28,DAT_012768f0);
   if (local_24[2] == 0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f4e94,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -3032,7 +3037,8 @@ void FUN_00610980(void)
   FUN_00467320(L"Havok::World::Model");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  DAT_01279f40 = FUN_0052f2a0(local_24,DAT_01279290,9,1,9,&DAT_00f30684,&LAB_006108d0,DAT_01279f3c);
+  DAT_01279f40 = Adept::EntityModelClassData::ctor_dtor
+                           (local_24,DAT_01279290,9,1,9,&DAT_00f30684,&LAB_006108d0,DAT_01279f3c);
   if (local_24[0] != 0) {
     LVar1 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar1 == 0) {
@@ -3049,21 +3055,21 @@ void FUN_00610980(void)
 // 00610ab0  thunk_FUN_0052af70
 // (thunk/external - skipped)
 
-// 00610ac0  thunk_FUN_0052c090
+// 00610ac0  Adept::Entity::vf14
 // (thunk/external - skipped)
 
-// 00610ad0  thunk_FUN_0052c130
+// 00610ad0  Adept::Entity::vf15
 // (thunk/external - skipped)
 
-// 00610ae0  thunk_FUN_00529fa0
+// 00610ae0  Adept::Entity::vf2C
 // (thunk/external - skipped)
 
-// 00610bb0  thunk_FUN_0052a8b0
+// 00610bb0  Adept::Entity::vf02
 // (thunk/external - skipped)
 
-// 00610bc0  FUN_00610bc0
+// 00610bc0  Havok::Collidable::vf16
 
-void FUN_00610bc0(void)
+void Havok::Collidable::vf16(void)
 
 {
   int in_ECX;
@@ -3076,9 +3082,9 @@ void FUN_00610bc0(void)
 
 
 
-// 00610be0  FUN_00610be0
+// 00610be0  Havok::Collidable::vf2D
 
-void FUN_00610be0(undefined4 param_1,undefined4 param_2,uint param_3)
+void Havok::Collidable::vf2D(undefined4 param_1,undefined4 param_2,uint param_3)
 
 {
   float fVar1;
@@ -3137,21 +3143,21 @@ void FUN_00610be0(undefined4 param_1,undefined4 param_2,uint param_3)
     fStack_20 = (fVar7 - fVar6) + fStack_20;
     (**(code **)(*in_ECX + 0x94))(&fStack_40,0);
   }
-  FUN_00529fb0(param_1,param_2,param_3);
+  Adept::Entity::vf2D(param_1,param_2,param_3);
   return;
 }
 
 
 
-// 00610ee0  FUN_00610ee0
+// 00610ee0  Havok::Collidable::ctor_dtor
 
-void FUN_00610ee0(undefined4 param_1)
+void Havok::Collidable::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
   
-  FUN_0052bfd0(param_1);
-  *in_ECX = Havok::Collidable::vftable;
+  Adept::Entity::ctor_dtor(param_1);
+  *in_ECX = vftable;
   in_ECX[0x28] = 0;
   in_ECX[0x23] = 0;
   in_ECX[0x24] = 0;
@@ -3162,9 +3168,9 @@ void FUN_00610ee0(undefined4 param_1)
 
 
 
-// 00610f20  FUN_00610f20
+// 00610f20  Havok::Collidable::vf4E
 
-undefined1 FUN_00610f20(void)
+undefined1 Havok::Collidable::vf4E(void)
 
 {
   int in_ECX;
@@ -3174,11 +3180,11 @@ undefined1 FUN_00610f20(void)
 
 
 
-// 00610f30  FUN_00610f30
+// 00610f30  Havok::Collidable::vf25
 
 /* WARNING: Removing unreachable block (ram,0x00610f65) */
 
-void FUN_00610f30(undefined4 param_1,undefined4 param_2)
+void Havok::Collidable::vf25(undefined4 param_1,undefined4 param_2)
 
 {
   int *in_ECX;
@@ -3195,9 +3201,9 @@ void FUN_00610f30(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00610fb0  FUN_00610fb0
+// 00610fb0  Havok::Collidable::vf50
 
-undefined1 FUN_00610fb0(void)
+undefined1 Havok::Collidable::vf50(void)
 
 {
   return 0;
@@ -3205,9 +3211,9 @@ undefined1 FUN_00610fb0(void)
 
 
 
-// 00610fc0  FUN_00610fc0
+// 00610fc0  Havok::Collidable::vf01
 
-void FUN_00610fc0(undefined4 param_1,undefined4 param_2,int param_3)
+void Havok::Collidable::vf01(undefined4 param_1,undefined4 param_2,int param_3)
 
 {
   uint uVar1;
@@ -3228,7 +3234,7 @@ void FUN_00610fc0(undefined4 param_1,undefined4 param_2,int param_3)
   ExceptionList = &local_c;
   iVar3 = param_3;
   uVar2 = FUN_0048dec0(param_2,DAT_01279f44);
-  FUN_0052a710(param_1,uVar2,iVar3);
+  Adept::Entity::vf01(param_1,uVar2,iVar3);
   if (*(int *)(param_3 + 0xc) < 1) {
     iVar3 = FUN_005bb690(uVar1);
     if ((((uint)in_ECX[10] >> 0x13 & 1) == 0) && (*(char *)(iVar3 + 0x80) != '\0')) {
@@ -3238,12 +3244,12 @@ void FUN_00610fc0(undefined4 param_1,undefined4 param_2,int param_3)
       }
     }
     if ((*(int *)(iVar3 + 0x68) != DAT_01277b08) || (*(int *)(iVar3 + 0x6c) != DAT_01277b0c)) {
-      FUN_00489c90(iVar3 + 0x68,1,1);
+      IO::Resource::ctor_dtor(iVar3 + 0x68,1,1);
       uStack_4 = 0;
       uVar2 = FUN_0046dfc0(local_44,param_3,4,DAT_01279fb4);
       (**(code **)(*in_ECX + 0x15c))(uVar2);
       uStack_4 = 0xffffffff;
-      FUN_00489820();
+      IO::Stream::ctor_dtor();
     }
   }
   ExceptionList = local_c;
@@ -3298,9 +3304,9 @@ void FUN_006110d0(char param_1)
 
 
 
-// 006111d0  FUN_006111d0
+// 006111d0  Havok::Collidable::vf07
 
-void FUN_006111d0(void)
+void Havok::Collidable::vf07(void)
 
 {
   int *piVar1;
@@ -3327,16 +3333,16 @@ void FUN_006111d0(void)
     local_4 = 0xffffffff;
     FUN_00bbb6a0();
   }
-  FUN_00529d80();
+  Adept::Entity::vf07();
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 006112a0  FUN_006112a0
+// 006112a0  Havok::Collidable::vf57
 
-void FUN_006112a0(int *param_1)
+void Havok::Collidable::vf57(int *param_1)
 
 {
   uint uVar1;
@@ -3367,9 +3373,10 @@ void FUN_006112a0(int *param_1)
 
 
 
-// 00611340  FUN_00611340
+// 00611340  Havok::Collidable::vf4F
 
-void FUN_00611340(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void Havok::Collidable::vf4F
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   int *piVar1;
@@ -3386,7 +3393,7 @@ void FUN_00611340(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_16 + -0xe);
   ExceptionList = &local_c;
-  FUN_0052b290(param_1,param_4);
+  Adept::Entity::vf25(param_1,param_4);
   uVar3 = *(uint *)(in_ECX + 0xa0) & 0xffff;
   piVar1 = (int *)(&DAT_011e8cf0)[uVar3 * 2];
   if (((&DAT_011e8cf4)[uVar3 * 2] == *(int *)(in_ECX + 0xa0)) && (piVar1 != (int *)0x0)) {
@@ -3402,9 +3409,9 @@ void FUN_00611340(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00611420  FUN_00611420
+// 00611420  Havok::Collidable::vf51
 
-void FUN_00611420(void)
+void Havok::Collidable::vf51(void)
 
 {
   uint uVar1;
@@ -3423,9 +3430,9 @@ void FUN_00611420(void)
 
 
 
-// 00611480  FUN_00611480
+// 00611480  Havok::Collidable::vf52
 
-void FUN_00611480(undefined4 param_1,undefined4 param_2)
+void Havok::Collidable::vf52(undefined4 param_1,undefined4 param_2)
 
 {
   uint uVar1;
@@ -3441,9 +3448,9 @@ void FUN_00611480(undefined4 param_1,undefined4 param_2)
 
 
 
-// 006114e0  FUN_006114e0
+// 006114e0  Havok::Collidable::vf53
 
-void FUN_006114e0(undefined4 param_1,undefined4 param_2)
+void Havok::Collidable::vf53(undefined4 param_1,undefined4 param_2)
 
 {
   uint uVar1;
@@ -3459,9 +3466,9 @@ void FUN_006114e0(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00611540  FUN_00611540
+// 00611540  Havok::Collidable::vf54
 
-void FUN_00611540(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Havok::Collidable::vf54(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   uint uVar1;
@@ -3477,10 +3484,11 @@ void FUN_00611540(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 006115b0  FUN_006115b0
+// 006115b0  Havok::Collidable::vf56
 
-void FUN_006115b0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5,undefined4 param_6)
+void Havok::Collidable::vf56
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6)
 
 {
   uint uVar1;
@@ -3497,9 +3505,9 @@ void FUN_006115b0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00611640  FUN_00611640
+// 00611640  Havok::Collidable::vf55
 
-void FUN_00611640(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Havok::Collidable::vf55(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   uint uVar1;
@@ -3553,9 +3561,9 @@ void FUN_006116b0(undefined4 *param_1,undefined4 *param_2)
 
 
 
-// 006117c0  FUN_006117c0
+// 006117c0  Havok::Collidable::vf4D
 
-void FUN_006117c0(undefined4 param_1)
+void Havok::Collidable::vf4D(undefined4 param_1)
 
 {
   int *piVar1;
@@ -3574,9 +3582,9 @@ void FUN_006117c0(undefined4 param_1)
 
 
 
-// 00611830  FUN_00611830
+// 00611830  Havok::Collidable::vf18
 
-undefined1 FUN_00611830(void)
+undefined1 Havok::Collidable::vf18(void)
 
 {
   char cVar1;
@@ -3593,9 +3601,9 @@ undefined1 FUN_00611830(void)
 
 
 
-// 00611860  FUN_00611860
+// 00611860  Havok::Collidable::vf4C
 
-void FUN_00611860(uint param_1,int *param_2)
+void Havok::Collidable::vf4C(uint param_1,int *param_2)
 
 {
   float fVar1;
@@ -3665,14 +3673,15 @@ void FUN_00611860(uint param_1,int *param_2)
         FUN_005294e0(iVar7 + 0x18,1,0,2);
         (**(code **)(*in_ECX + 0x8c))(local_50,uVar2);
         iVar7 = *param_2;
-        puVar3 = (uint *)thunk_FUN_00401ec0(0xe0);
+        puVar3 = (uint *)std::bad_alloc::ctor_dtor(0xe0);
         puStack_18 = (undefined1 *)0x0;
         if (puVar3 == (uint *)0x0) {
           piVar4 = (int *)0x0;
         }
         else {
-          piVar4 = (int *)FUN_006a91a0(local_94,iVar7 + 0x10 + local_94,3,0,local_84,0,0,
-                                       FUN_006aad60);
+          piVar4 = (int *)PixelStorm::OrderFormEffect::ctor_dtor
+                                    (local_94,iVar7 + 0x10 + local_94,3,0,local_84,0,0,FUN_006aad60)
+          ;
         }
         iVar7 = *piVar4;
         iVar6 = 0;
@@ -3694,9 +3703,9 @@ void FUN_00611860(uint param_1,int *param_2)
 
 
 
-// 00611b00  FUN_00611b00
+// 00611b00  std::bad_alloc::ctor_dtor
 
-void FUN_00611b00(undefined4 param_1,undefined4 param_2)
+void std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -3725,12 +3734,13 @@ void FUN_00611b00(undefined4 param_1,undefined4 param_2)
   iVar1 = FUN_004665d0();
   if (iVar1 == 0) {
     std::exception::exception((exception *)appuStack_60,&PTR_s_bad_allocation_010f4e98,1);
-    appuStack_60[0] = std::bad_alloc::vftable;
+    appuStack_60[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(appuStack_60,(ThrowInfo *)&DAT_01050758);
   }
   puStack_18 = (undefined1 *)0x0;
-  piVar2 = (int *)FUN_006a91a0(iVar4 + 0x70,auStack_72 + -6,3,0,auStack_54,0);
+  piVar2 = (int *)PixelStorm::OrderFormEffect::ctor_dtor
+                            (iVar4 + 0x70,auStack_72 + -6,3,0,auStack_54,0);
   iVar4 = *piVar2;
   puStack_18 = (undefined1 *)0xffffffff;
   uVar3 = (**(code **)(*in_ECX + 0x98))(0,0,0,0,0,0);
@@ -3872,26 +3882,26 @@ void FUN_00611ef0(void)
 
 
 
-// 00611f30  FUN_00611f30
+// 00611f30  Havok::Collidable::vf1C
 
-void FUN_00611f30(void)
+void Havok::Collidable::vf1C(void)
 
 {
-  FUN_0052c2a0();
+  Adept::Entity::vf1C();
   FUN_006110d0(1);
   return;
 }
 
 
 
-// 00611f50  FUN_00611f50
+// 00611f50  Havok::Collidable::vf1B
 
-void FUN_00611f50(void)
+void Havok::Collidable::vf1B(void)
 
 {
   int *piVar1;
   
-  FUN_00529e90();
+  Adept::Entity::vf1B();
   piVar1 = (int *)FUN_005bb620();
   if ((piVar1 != (int *)0x0) && (*(char *)((int)piVar1 + 0x1f) != '\0')) {
     (**(code **)(*piVar1 + 0x50))(DAT_012790c4);
@@ -3902,9 +3912,9 @@ void FUN_00611f50(void)
 
 
 
-// 00611f90  FUN_00611f90
+// 00611f90  std::bad_alloc::ctor_dtor
 
-void FUN_00611f90(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   LONG LVar1;
@@ -3922,7 +3932,7 @@ void FUN_00611f90(void)
   local_24[2] = FUN_004665d0(0x50,DAT_012768f0);
   if (local_24[2] == 0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f4e98,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -3930,8 +3940,9 @@ void FUN_00611f90(void)
   FUN_00467320(L"Havok::Collidable");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  DAT_01279f44 = FUN_0052f170(local_24,DAT_01279618,9,3,5,&DAT_00f306f8,0,0,&LAB_00611df0,
-                              &LAB_00611e50);
+  DAT_01279f44 = Adept::EntityClassData::ctor_dtor
+                           (local_24,DAT_01279618,9,3,5,&DAT_00f306f8,0,0,&LAB_00611df0,
+                            &LAB_00611e50);
   if (local_24[0] != 0) {
     LVar1 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar1 == 0) {
@@ -3993,11 +4004,11 @@ void FUN_006120e0(byte param_1)
 
 
 
-// 00612130  FUN_00612130
+// 00612130  Connect::ParamErrorBase::ctor_dtor
 
 /* WARNING: Function: __alloca_probe replaced with injection: alloca_probe */
 
-void FUN_00612130(int *param_1)
+void Connect::ParamErrorBase::ctor_dtor(int *param_1)
 
 {
   int *piVar1;
@@ -4019,7 +4030,7 @@ void FUN_00612130(int *param_1)
   ExceptionList = &local_c;
   piVar1 = *(int **)(*param_1 + 0x10);
   uVar3 = *(undefined4 *)(*param_1 + 8);
-  FUN_00485b10(DAT_01106d90 ^ (int)register0x00000010 - 0x6634U);
+  ctor_dtor(DAT_01106d90 ^ (int)register0x00000010 - 0x6634U);
   local_4 = 0;
   uVar3 = FUN_0046dfc0(uVar3,&local_6628,4,DAT_01279fb4);
   if (0 < local_661c) {
@@ -4046,9 +4057,9 @@ void FUN_00612130(int *param_1)
 
 
 
-// 00612250  FUN_00612250
+// 00612250  Havok::Collidable::ctor_dtor
 
-void FUN_00612250(void)
+void Havok::Collidable::ctor_dtor(void)
 
 {
   int *piVar1;
@@ -4064,7 +4075,7 @@ void FUN_00612250(void)
   local_c = ExceptionList;
   uVar3 = DAT_01106d90 ^ (uint)(auStack_1a + -10);
   ExceptionList = &local_c;
-  *in_ECX = Havok::Collidable::vftable;
+  *in_ECX = vftable;
   piVar1 = (int *)(&DAT_011e8cf0)[(in_ECX[0x28] & 0xffff) * 2];
   local_4 = 0;
   if (((&DAT_011e8cf4)[(in_ECX[0x28] & 0xffff) * 2] == in_ECX[0x28]) && (piVar1 != (int *)0x0)) {
@@ -4080,7 +4091,7 @@ void FUN_00612250(void)
     iVar2 = in_ECX[0x24];
     if (iVar2 == 0) {
       local_4 = 0xffffffff;
-      FUN_0052bc10();
+      Adept::Entity::ctor_dtor();
       ExceptionList = local_c;
       return;
     }
@@ -4109,14 +4120,14 @@ void FUN_00612250(void)
 
 
 
-// 006123c0  FUN_006123c0
+// 006123c0  Havok::Collidable::vf00
 
-void FUN_006123c0(byte param_1)
+void Havok::Collidable::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_00612250();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -4126,9 +4137,9 @@ void FUN_006123c0(byte param_1)
 
 
 
-// 00612670  FUN_00612670
+// 00612670  Havok::SkeletonGlue::vf28
 
-int FUN_00612670(int param_1)
+int Havok::SkeletonGlue::vf28(int param_1)
 
 {
   int iVar1;
@@ -4163,9 +4174,9 @@ void FUN_00612860(int param_1)
 
 
 
-// 006128a0  FUN_006128a0
+// 006128a0  Havok::SkeletonGlue::vf02
 
-void FUN_006128a0(int *param_1,int param_2)
+void Havok::SkeletonGlue::vf02(int *param_1,int param_2)
 
 {
   undefined4 *puVar1;
@@ -4213,9 +4224,9 @@ void FUN_006128a0(int *param_1,int param_2)
 
 
 
-// 00612970  FUN_00612970
+// 00612970  Havok::SkeletonGlue::vf0E
 
-void FUN_00612970(undefined4 param_1,int param_2)
+void Havok::SkeletonGlue::vf0E(undefined4 param_1,int param_2)
 
 {
   int iVar1;
@@ -4247,9 +4258,9 @@ void FUN_00612970(undefined4 param_1,int param_2)
 
 
 
-// 00612a30  FUN_00612a30
+// 00612a30  Havok::SkeletonGlue::vf0F
 
-void FUN_00612a30(undefined4 param_1,uint param_2)
+void Havok::SkeletonGlue::vf0F(undefined4 param_1,uint param_2)
 
 {
   ushort uVar1;
@@ -4277,9 +4288,9 @@ void FUN_00612a30(undefined4 param_1,uint param_2)
 
 
 
-// 00612af0  FUN_00612af0
+// 00612af0  Havok::SkeletonGlue::vf10
 
-void FUN_00612af0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Havok::SkeletonGlue::vf10(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   ushort uVar1;
@@ -4313,9 +4324,9 @@ void FUN_00612af0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00612bb0  FUN_00612bb0
+// 00612bb0  Havok::SkeletonGlue::vf12
 
-void FUN_00612bb0(void)
+void Havok::SkeletonGlue::vf12(void)
 
 {
   int *piVar1;
@@ -4356,9 +4367,9 @@ void FUN_00612bb0(void)
 
 
 
-// 00612c70  FUN_00612c70
+// 00612c70  Havok::SkeletonGlue::vf26
 
-void FUN_00612c70(float *param_1,int param_2,int *param_3)
+void Havok::SkeletonGlue::vf26(float *param_1,int param_2,int *param_3)
 
 {
   float fVar1;
@@ -4537,9 +4548,9 @@ LAB_00612cb8:
 
 
 
-// 00613580  FUN_00613580
+// 00613580  Havok::SkeletonGlue::vf27
 
-void FUN_00613580(undefined4 param_1,float *param_2,float *param_3,undefined4 param_4)
+void Havok::SkeletonGlue::vf27(undefined4 param_1,float *param_2,float *param_3,undefined4 param_4)
 
 {
   int *piVar1;
@@ -4609,9 +4620,9 @@ void FUN_00613580(undefined4 param_1,float *param_2,float *param_3,undefined4 pa
 
 
 
-// 006138a0  FUN_006138a0
+// 006138a0  Havok::SkeletonGlue::vf13
 
-void FUN_006138a0(undefined4 param_1,int param_2)
+void Havok::SkeletonGlue::vf13(undefined4 param_1,int param_2)
 
 {
   ushort uVar1;
@@ -4660,9 +4671,9 @@ void FUN_006138a0(undefined4 param_1,int param_2)
 
 
 
-// 006139e0  FUN_006139e0
+// 006139e0  Havok::SkeletonGlue::vf14
 
-void FUN_006139e0(undefined4 param_1,undefined4 param_2)
+void Havok::SkeletonGlue::vf14(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 uVar1;
@@ -4687,9 +4698,9 @@ void FUN_006139e0(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00613a40  FUN_00613a40
+// 00613a40  Havok::SkeletonGlue::vf16
 
-void FUN_00613a40(undefined4 param_1,undefined4 param_2)
+void Havok::SkeletonGlue::vf16(undefined4 param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -4719,9 +4730,9 @@ void FUN_00613a40(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00613af0  FUN_00613af0
+// 00613af0  Havok::SkeletonGlue::vf29
 
-undefined4 FUN_00613af0(int param_1)
+undefined4 Havok::SkeletonGlue::vf29(int param_1)
 
 {
   int in_ECX;
@@ -4910,8 +4921,9 @@ void FUN_006143b0(int param_1)
                     /* WARNING: Subroutine does not return */
       FUN_00466680(in_ECX[4],DAT_011e86d8);
     }
-    iVar4 = thunk_FUN_00402a00(-(uint)((int)((ulonglong)uVar2 * 4 >> 0x20) != 0) |
-                               (uint)((ulonglong)uVar2 * 4),&DAT_011e86e0);
+    iVar4 = std::bad_alloc::ctor_dtor
+                      (-(uint)((int)((ulonglong)uVar2 * 4 >> 0x20) != 0) |
+                       (uint)((ulonglong)uVar2 * 4),&DAT_011e86e0);
     if (in_ECX[4] != 0) {
       iVar3 = in_ECX[5];
       if (iVar1 < in_ECX[5]) {
@@ -4937,8 +4949,9 @@ void FUN_006143b0(int param_1)
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX[2],DAT_011e86d8);
   }
-  iVar4 = thunk_FUN_00402a00(-(uint)((int)((ulonglong)uVar2 * 4 >> 0x20) != 0) |
-                             (uint)((ulonglong)uVar2 * 4),&DAT_011e86e0);
+  iVar4 = std::bad_alloc::ctor_dtor
+                    (-(uint)((int)((ulonglong)uVar2 * 4 >> 0x20) != 0) |
+                     (uint)((ulonglong)uVar2 * 4),&DAT_011e86e0);
   if (in_ECX[2] == 0) {
     in_ECX[2] = iVar4;
     in_ECX[3] = uVar2;
@@ -4979,9 +4992,9 @@ void FUN_00614510(void)
 
 
 
-// 00614540  FUN_00614540
+// 00614540  Havok::SkeletonGlue::ctor_dtor
 
-void FUN_00614540(void)
+void Havok::SkeletonGlue::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -4996,7 +5009,7 @@ void FUN_00614540(void)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -10);
   ExceptionList = &local_c;
-  *in_ECX = Havok::SkeletonGlue::vftable;
+  *in_ECX = vftable;
   local_4 = 1;
   if (0 < (int)in_ECX[9]) {
     iVar2 = 0;
@@ -5021,19 +5034,9 @@ void FUN_00614540(void)
 
 
 
-// 006145e0  FUN_006145e0
+// 006145e0  Havok::SkeletonGlue::vf17
 
-void FUN_006145e0(void)
-
-{
-  return;
-}
-
-
-
-// 006145f0  FUN_006145f0
-
-void FUN_006145f0(void)
+void Havok::SkeletonGlue::vf17(void)
 
 {
   return;
@@ -5041,19 +5044,9 @@ void FUN_006145f0(void)
 
 
 
-// 00614600  FUN_00614600
+// 006145f0  Havok::SkeletonGlue::vf18
 
-void FUN_00614600(void)
-
-{
-  return;
-}
-
-
-
-// 00614610  FUN_00614610
-
-void FUN_00614610(void)
+void Havok::SkeletonGlue::vf18(void)
 
 {
   return;
@@ -5061,19 +5054,9 @@ void FUN_00614610(void)
 
 
 
-// 00614620  FUN_00614620
+// 00614600  Havok::SkeletonGlue::vf19
 
-void FUN_00614620(void)
-
-{
-  return;
-}
-
-
-
-// 00614630  FUN_00614630
-
-void FUN_00614630(void)
+void Havok::SkeletonGlue::vf19(void)
 
 {
   return;
@@ -5081,9 +5064,9 @@ void FUN_00614630(void)
 
 
 
-// 00614640  FUN_00614640
+// 00614610  Havok::SkeletonGlue::vf1A
 
-void FUN_00614640(void)
+void Havok::SkeletonGlue::vf1A(void)
 
 {
   return;
@@ -5091,9 +5074,39 @@ void FUN_00614640(void)
 
 
 
-// 00614650  FUN_00614650
+// 00614620  Havok::SkeletonGlue::vf1B
 
-undefined1 FUN_00614650(void)
+void Havok::SkeletonGlue::vf1B(void)
+
+{
+  return;
+}
+
+
+
+// 00614630  Havok::SkeletonGlue::vf1C
+
+void Havok::SkeletonGlue::vf1C(void)
+
+{
+  return;
+}
+
+
+
+// 00614640  Havok::SkeletonGlue::vf1D
+
+void Havok::SkeletonGlue::vf1D(void)
+
+{
+  return;
+}
+
+
+
+// 00614650  Havok::SkeletonGlue::vf1E
+
+undefined1 Havok::SkeletonGlue::vf1E(void)
 
 {
   return 0;
@@ -5101,19 +5114,9 @@ undefined1 FUN_00614650(void)
 
 
 
-// 00614660  FUN_00614660
+// 00614660  Havok::SkeletonGlue::vf1F
 
-void FUN_00614660(void)
-
-{
-  return;
-}
-
-
-
-// 00614670  FUN_00614670
-
-void FUN_00614670(void)
+void Havok::SkeletonGlue::vf1F(void)
 
 {
   return;
@@ -5121,19 +5124,9 @@ void FUN_00614670(void)
 
 
 
-// 00614680  FUN_00614680
+// 00614670  Havok::SkeletonGlue::vf21
 
-void FUN_00614680(void)
-
-{
-  return;
-}
-
-
-
-// 00614690  FUN_00614690
-
-void FUN_00614690(void)
+void Havok::SkeletonGlue::vf21(void)
 
 {
   return;
@@ -5141,19 +5134,9 @@ void FUN_00614690(void)
 
 
 
-// 006146a0  FUN_006146a0
+// 00614680  Havok::SkeletonGlue::vf22
 
-void FUN_006146a0(void)
-
-{
-  return;
-}
-
-
-
-// 006146b0  FUN_006146b0
-
-void FUN_006146b0(void)
+void Havok::SkeletonGlue::vf22(void)
 
 {
   return;
@@ -5161,9 +5144,39 @@ void FUN_006146b0(void)
 
 
 
-// 006146c0  FUN_006146c0
+// 00614690  Havok::SkeletonGlue::vf23
 
-void FUN_006146c0(int param_1)
+void Havok::SkeletonGlue::vf23(void)
+
+{
+  return;
+}
+
+
+
+// 006146a0  Havok::SkeletonGlue::vf24
+
+void Havok::SkeletonGlue::vf24(void)
+
+{
+  return;
+}
+
+
+
+// 006146b0  Havok::SkeletonGlue::vf25
+
+void Havok::SkeletonGlue::vf25(void)
+
+{
+  return;
+}
+
+
+
+// 006146c0  Havok::SkeletonGlue::vf20
+
+void Havok::SkeletonGlue::vf20(int param_1)
 
 {
   int in_ECX;
@@ -5178,9 +5191,9 @@ void FUN_006146c0(int param_1)
 
 
 
-// 006146e0  FUN_006146e0
+// 006146e0  Havok::SkeletonGlue::vf01
 
-void FUN_006146e0(int *param_1,undefined4 param_2,int param_3)
+void Havok::SkeletonGlue::vf01(int *param_1,undefined4 param_2,int param_3)
 
 {
   int iVar1;
@@ -5225,7 +5238,7 @@ void FUN_006146e0(int *param_1,undefined4 param_2,int param_3)
           iStack_ec = 0;
           (**(code **)(*param_1 + 0x18))(&iStack_f0,8);
           piStack_11c = (int *)0x1;
-          local_f4 = (undefined1 *)FUN_0061a110(auStack_e8);
+          local_f4 = (undefined1 *)Connect::ParamErrorBase::ctor_dtor(auStack_e8);
           FUN_00ac2090();
           uStack_50 = 0x3f800000;
           uStack_30 = 6;
@@ -5238,7 +5251,7 @@ void FUN_006146e0(int *param_1,undefined4 param_2,int param_3)
           *(undefined2 *)((int)local_f4 + 4) = 0x200;
           uStack_14 = 0;
           piStack_11c = (int *)0x614841;
-          uVar2 = FUN_00ab3070();
+          uVar2 = hkRigidBody::ctor_dtor();
           *(undefined4 *)(iVar1 + *(int *)(in_ECX + 0x2c)) = uVar2;
           piStack_11c = *(int **)(iVar1 + *(int *)(in_ECX + 0x34));
           local_f4 = (undefined1 *)&piStack_11c;
@@ -5255,9 +5268,9 @@ void FUN_006146e0(int *param_1,undefined4 param_2,int param_3)
 
 
 
-// 006148b0  FUN_006148b0
+// 006148b0  Havok::SkeletonGlue::vf11
 
-void FUN_006148b0(int param_1,undefined4 param_2)
+void Havok::SkeletonGlue::vf11(int param_1,undefined4 param_2)
 
 {
   uint uVar1;
@@ -5274,9 +5287,9 @@ void FUN_006148b0(int param_1,undefined4 param_2)
 
 
 
-// 00614910  FUN_00614910
+// 00614910  Havok::SkeletonGlue::vf15
 
-void FUN_00614910(undefined4 param_1)
+void Havok::SkeletonGlue::vf15(undefined4 param_1)
 
 {
   FUN_00613b00(param_1,0,0);
@@ -5285,15 +5298,15 @@ void FUN_00614910(undefined4 param_1)
 
 
 
-// 00614950  FUN_00614950
+// 00614950  Havok::SkeletonGlue::ctor_dtor
 
-void FUN_00614950(undefined4 param_1)
+void Havok::SkeletonGlue::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
   
   FUN_006189d0(param_1);
-  *in_ECX = Havok::SkeletonGlue::vftable;
+  *in_ECX = vftable;
   in_ECX[9] = 0;
   in_ECX[10] = 0;
   in_ECX[0xb] = 0;
@@ -5307,14 +5320,14 @@ void FUN_00614950(undefined4 param_1)
 
 
 
-// 00614990  FUN_00614990
+// 00614990  Havok::SkeletonGlue::vf00
 
-void FUN_00614990(byte param_1)
+void Havok::SkeletonGlue::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_00614540();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -5324,9 +5337,9 @@ void FUN_00614990(byte param_1)
 
 
 
-// 00614a10  FUN_00614a10
+// 00614a10  std::bad_alloc::ctor_dtor
 
-void FUN_00614a10(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -5346,7 +5359,7 @@ void FUN_00614a10(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f4ebc,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -5355,7 +5368,7 @@ void FUN_00614a10(void)
   FUN_00467320(L"Havok::SkeletonGlue");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01279fb4,9,0x20,1,&DAT_00f30890);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01279fb4,9,0x20,1,&DAT_00f30890);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = &LAB_006149c0;
   DAT_01279f48 = puVar1;
@@ -5372,19 +5385,9 @@ void FUN_00614a10(void)
 
 
 
-// 00614b90  FUN_00614b90
+// 00614b90  Havok::RigidBodyGlue::vf23
 
-void FUN_00614b90(void)
-
-{
-  return;
-}
-
-
-
-// 00614ba0  FUN_00614ba0
-
-void FUN_00614ba0(void)
+void Havok::RigidBodyGlue::vf23(void)
 
 {
   return;
@@ -5392,9 +5395,9 @@ void FUN_00614ba0(void)
 
 
 
-// 00614bb0  FUN_00614bb0
+// 00614ba0  Havok::RigidBodyGlue::vf25
 
-void FUN_00614bb0(void)
+void Havok::RigidBodyGlue::vf25(void)
 
 {
   return;
@@ -5402,9 +5405,19 @@ void FUN_00614bb0(void)
 
 
 
-// 00614bc0  FUN_00614bc0
+// 00614bb0  Havok::RigidBodyGlue::vf27
 
-void FUN_00614bc0(void)
+void Havok::RigidBodyGlue::vf27(void)
+
+{
+  return;
+}
+
+
+
+// 00614bc0  Havok::RigidBodyGlue::vf28
+
+void Havok::RigidBodyGlue::vf28(void)
 
 {
   int in_ECX;
@@ -5415,9 +5428,9 @@ void FUN_00614bc0(void)
 
 
 
-// 00614ed0  FUN_00614ed0
+// 00614ed0  hkCollisionListener::vf03
 
-void FUN_00614ed0(void)
+void hkCollisionListener::vf03(void)
 
 {
   return;
@@ -5425,14 +5438,14 @@ void FUN_00614ed0(void)
 
 
 
-// 00614ef0  FUN_00614ef0
+// 00614ef0  hkCollisionListener::vf04
 
-void FUN_00614ef0(byte param_1)
+void hkCollisionListener::vf04(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = hkCollisionListener::vftable;
+  *in_ECX = vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -5442,14 +5455,14 @@ void FUN_00614ef0(byte param_1)
 
 
 
-// 00614f50  FUN_00614f50
+// 00614f50  hkEntityActivationListener::vf00
 
-void FUN_00614f50(byte param_1)
+void hkEntityActivationListener::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = hkEntityActivationListener::vftable;
+  *in_ECX = vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -5539,9 +5552,9 @@ void FUN_00615000(void)
 
 
 
-// 00615100  FUN_00615100
+// 00615100  Havok::RigidBodyGlue::vf0E
 
-void FUN_00615100(int param_1,undefined4 param_2)
+void Havok::RigidBodyGlue::vf0E(int param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -5557,9 +5570,9 @@ void FUN_00615100(int param_1,undefined4 param_2)
 
 
 
-// 00615150  FUN_00615150
+// 00615150  Havok::RigidBodyGlue::vf0F
 
-void FUN_00615150(int param_1,undefined4 param_2)
+void Havok::RigidBodyGlue::vf0F(int param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -5575,9 +5588,9 @@ void FUN_00615150(int param_1,undefined4 param_2)
 
 
 
-// 006151a0  FUN_006151a0
+// 006151a0  Havok::RigidBodyGlue::vf10
 
-void FUN_006151a0(int param_1,undefined4 param_2,undefined4 param_3)
+void Havok::RigidBodyGlue::vf10(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -5593,9 +5606,9 @@ void FUN_006151a0(int param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 006151f0  FUN_006151f0
+// 006151f0  Havok::RigidBodyGlue::vf14
 
-void FUN_006151f0(undefined4 param_1,undefined4 param_2)
+void Havok::RigidBodyGlue::vf14(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 uVar1;
@@ -5614,9 +5627,9 @@ void FUN_006151f0(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00615250  FUN_00615250
+// 00615250  Havok::RigidBodyGlue::vf16
 
-void FUN_00615250(undefined4 param_1,undefined4 param_2)
+void Havok::RigidBodyGlue::vf16(undefined4 param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -5646,9 +5659,9 @@ void FUN_00615250(undefined4 param_1,undefined4 param_2)
 
 
 
-// 006152f0  FUN_006152f0
+// 006152f0  Havok::RigidBodyGlue::vf17
 
-void FUN_006152f0(undefined4 param_1,undefined4 param_2)
+void Havok::RigidBodyGlue::vf17(undefined4 param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -5670,9 +5683,9 @@ void FUN_006152f0(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00615360  FUN_00615360
+// 00615360  Havok::RigidBodyGlue::vf18
 
-void FUN_00615360(undefined4 param_1)
+void Havok::RigidBodyGlue::vf18(undefined4 param_1)
 
 {
   int iVar1;
@@ -5700,9 +5713,9 @@ void FUN_00615360(undefined4 param_1)
 
 
 
-// 00615450  FUN_00615450
+// 00615450  Havok::RigidBodyGlue::vf19
 
-void FUN_00615450(float *param_1,float param_2)
+void Havok::RigidBodyGlue::vf19(float *param_1,float param_2)
 
 {
   int iVar1;
@@ -5735,9 +5748,9 @@ void FUN_00615450(float *param_1,float param_2)
 
 
 
-// 006155f0  FUN_006155f0
+// 006155f0  Havok::RigidBodyGlue::vf1A
 
-void FUN_006155f0(float *param_1,float param_2)
+void Havok::RigidBodyGlue::vf1A(float *param_1,float param_2)
 
 {
   int iVar1;
@@ -5770,9 +5783,9 @@ void FUN_006155f0(float *param_1,float param_2)
 
 
 
-// 00615790  FUN_00615790
+// 00615790  Havok::RigidBodyGlue::vf24
 
-void FUN_00615790(short *param_1)
+void Havok::RigidBodyGlue::vf24(short *param_1)
 
 {
   uint uVar1;
@@ -5801,9 +5814,9 @@ void FUN_00615790(short *param_1)
 
 
 
-// 006157e0  FUN_006157e0
+// 006157e0  Havok::RigidBodyGlue::vf21
 
-void FUN_006157e0(char param_1)
+void Havok::RigidBodyGlue::vf21(char param_1)
 
 {
   int in_ECX;
@@ -5822,9 +5835,9 @@ void FUN_006157e0(char param_1)
 
 
 
-// 00615820  FUN_00615820
+// 00615820  Havok::RigidBodyGlue::vf1F
 
-void FUN_00615820(void)
+void Havok::RigidBodyGlue::vf1F(void)
 
 {
   int in_ECX;
@@ -5836,9 +5849,9 @@ void FUN_00615820(void)
 
 
 
-// 00615840  FUN_00615840
+// 00615840  Havok::RigidBodyGlue::vf1E
 
-uint FUN_00615840(void)
+uint Havok::RigidBodyGlue::vf1E(void)
 
 {
   uint in_EAX;
@@ -5908,9 +5921,9 @@ void FUN_00615950(undefined2 *param_1)
 
 
 
-// 00615aa0  FUN_00615aa0
+// 00615aa0  Havok::CollisionListener::vf04
 
-void FUN_00615aa0(byte param_1)
+void Havok::CollisionListener::vf04(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -5925,9 +5938,9 @@ void FUN_00615aa0(byte param_1)
 
 
 
-// 00615ad0  FUN_00615ad0
+// 00615ad0  Havok::ActivationListener::vf00
 
-void FUN_00615ad0(byte param_1)
+void Havok::ActivationListener::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -5942,14 +5955,14 @@ void FUN_00615ad0(byte param_1)
 
 
 
-// 00615b00  FUN_00615b00
+// 00615b00  Havok::RigidBodyGlue::ctor_dtor
 
-void FUN_00615b00(void)
+void Havok::RigidBodyGlue::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = Havok::RigidBodyGlue::vftable;
+  *in_ECX = vftable;
   if (in_ECX[0xb] != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX[0xb],DAT_011e86d8);
@@ -5960,9 +5973,9 @@ void FUN_00615b00(void)
 
 
 
-// 00615b30  FUN_00615b30
+// 00615b30  Havok::RigidBodyGlue::vf11
 
-void FUN_00615b30(int param_1,float param_2)
+void Havok::RigidBodyGlue::vf11(int param_1,float param_2)
 
 {
   uint uVar1;
@@ -6000,9 +6013,9 @@ void FUN_00615b30(int param_1,float param_2)
 
 
 
-// 00615c40  FUN_00615c40
+// 00615c40  Havok::RigidBodyGlue::vf12
 
-void FUN_00615c40(int *param_1)
+void Havok::RigidBodyGlue::vf12(int *param_1)
 
 {
   byte bVar1;
@@ -6065,9 +6078,9 @@ void FUN_00615c40(int *param_1)
 
 
 
-// 00615ee0  FUN_00615ee0
+// 00615ee0  Havok::RigidBodyGlue::vf13
 
-void FUN_00615ee0(undefined4 param_1,int *param_2)
+void Havok::RigidBodyGlue::vf13(undefined4 param_1,int *param_2)
 
 {
   int iVar1;
@@ -6119,9 +6132,10 @@ void FUN_00615ee0(undefined4 param_1,int *param_2)
 
 
 
-// 00616060  FUN_00616060
+// 00616060  Havok::RigidBodyGlue::vf15
 
-void FUN_00616060(undefined4 param_1,undefined4 param_2,undefined4 param_3,char param_4)
+void Havok::RigidBodyGlue::vf15
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,char param_4)
 
 {
   int iVar1;
@@ -6148,9 +6162,9 @@ void FUN_00616060(undefined4 param_1,undefined4 param_2,undefined4 param_3,char 
 
 
 
-// 00616100  FUN_00616100
+// 00616100  Havok::RigidBodyGlue::vf1B
 
-void FUN_00616100(undefined4 param_1)
+void Havok::RigidBodyGlue::vf1B(undefined4 param_1)
 
 {
   int iVar1;
@@ -6189,9 +6203,9 @@ void FUN_00616100(undefined4 param_1)
 
 
 
-// 00616200  FUN_00616200
+// 00616200  Havok::RigidBodyGlue::vf1D
 
-void FUN_00616200(undefined4 param_1,undefined1 param_2)
+void Havok::RigidBodyGlue::vf1D(undefined4 param_1,undefined1 param_2)
 
 {
   int iVar1;
@@ -6232,9 +6246,9 @@ void FUN_00616200(undefined4 param_1,undefined1 param_2)
 
 
 
-// 00616310  FUN_00616310
+// 00616310  Havok::RigidBodyGlue::vf1C
 
-void FUN_00616310(undefined4 param_1)
+void Havok::RigidBodyGlue::vf1C(undefined4 param_1)
 
 {
   int iVar1;
@@ -6273,9 +6287,9 @@ void FUN_00616310(undefined4 param_1)
 
 
 
-// 00616410  FUN_00616410
+// 00616410  Havok::RigidBodyGlue::vf22
 
-void FUN_00616410(int *param_1)
+void Havok::RigidBodyGlue::vf22(int *param_1)
 
 {
   double dVar1;
@@ -6527,9 +6541,9 @@ LAB_006169fd:
 
 
 
-// 00616a10  FUN_00616a10
+// 00616a10  Havok::RigidBodyGlue::vf26
 
-void FUN_00616a10(int param_1)
+void Havok::RigidBodyGlue::vf26(int param_1)
 
 {
   float fVar1;
@@ -6590,9 +6604,9 @@ void FUN_00616a10(int param_1)
 
 
 
-// 00616c50  FUN_00616c50
+// 00616c50  Havok::RigidBodyGlue::vf29
 
-bool FUN_00616c50(void)
+bool Havok::RigidBodyGlue::vf29(void)
 
 {
   char cVar1;
@@ -6829,22 +6843,22 @@ void FUN_00616ea0(undefined4 param_1,int *param_2)
   puStack_18c = (undefined1 *)0x0;
   (**(code **)(*param_2 + 0x18))(&uStack_190,8);
   if ((puStack_198 != DAT_01277b08) || (ppuStack_194 != DAT_01277b0c)) {
-    FUN_0061a110(&puStack_198,1,0);
+    Connect::ParamErrorBase::ctor_dtor(&puStack_198,1,0);
   }
   (**(code **)(*param_2 + 0x18))(&uStack_180,0x30);
   TlsGetValue(DAT_0195b754);
   puStack_14c = (undefined1 *)FUN_00a49c70(0x200,0x2b);
   *(undefined2 *)((int)puStack_14c + 4) = 0x200;
-  FUN_00ab3070(&uStack_148);
+  hkRigidBody::ctor_dtor(&uStack_148);
   ExceptionList = pvStack_84;
   return;
 }
 
 
 
-// 00617240  FUN_00617240
+// 00617240  Havok::RigidBodyGlue::ctor_dtor
 
-void FUN_00617240(undefined4 param_1)
+void Havok::RigidBodyGlue::ctor_dtor(undefined4 param_1)
 
 {
   uint uVar1;
@@ -6863,7 +6877,7 @@ void FUN_00617240(undefined4 param_1)
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -0x12);
   ExceptionList = &local_c;
   FUN_006189d0(param_1);
-  *in_ECX = Havok::RigidBodyGlue::vftable;
+  *in_ECX = vftable;
   in_ECX[0xb] = 0;
   in_ECX[0xc] = 0;
   in_ECX[0xd] = 0x40400000;
@@ -6882,7 +6896,7 @@ LAB_0061735a:
     ExceptionList = local_c;
     return;
   }
-  pvVar2 = (void *)thunk_FUN_00402a00(0x1a0,&DAT_011e86e0,uVar1);
+  pvVar2 = (void *)std::bad_alloc::ctor_dtor(0x1a0,&DAT_011e86e0,uVar1);
   if (pvVar2 == (void *)0x0) {
     pvVar2 = (void *)0x0;
   }
@@ -6914,14 +6928,14 @@ LAB_0061733d:
 
 
 
-// 00617390  FUN_00617390
+// 00617390  Havok::RigidBodyGlue::vf00
 
-void FUN_00617390(byte param_1)
+void Havok::RigidBodyGlue::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = Havok::RigidBodyGlue::vftable;
+  *in_ECX = vftable;
   if (in_ECX[0xb] != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX[0xb],DAT_011e86d8);
@@ -6936,9 +6950,9 @@ void FUN_00617390(byte param_1)
 
 
 
-// 006173d0  FUN_006173d0
+// 006173d0  Havok::RigidBodyGlue::vf01
 
-void FUN_006173d0(int *param_1,uint *param_2,int param_3)
+void Havok::RigidBodyGlue::vf01(int *param_1,uint *param_2,int param_3)
 
 {
   undefined4 uVar1;
@@ -6970,9 +6984,9 @@ void FUN_006173d0(int *param_1,uint *param_2,int param_3)
 
 
 
-// 006174c0  FUN_006174c0
+// 006174c0  Havok::RigidBodyGlue::vf02
 
-void FUN_006174c0(int *param_1,int param_2)
+void Havok::RigidBodyGlue::vf02(int *param_1,int param_2)
 
 {
   int in_ECX;
@@ -6992,9 +7006,9 @@ void FUN_006174c0(int *param_1,int param_2)
 
 
 
-// 00617580  FUN_00617580
+// 00617580  std::bad_alloc::ctor_dtor
 
-void FUN_00617580(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -7015,7 +7029,7 @@ void FUN_00617580(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_24,&PTR_s_bad_allocation_010f4f00,1);
-    local_24[0] = std::bad_alloc::vftable;
+    local_24[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_24,(ThrowInfo *)&DAT_01050758);
   }
@@ -7024,7 +7038,7 @@ void FUN_00617580(void)
   FUN_00467320(L"Havok::RigidBodyGlue");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_30[1] = 1;
-  FUN_00488db0(local_30,DAT_01279fb4,9,0x19,4,&DAT_00f3096c);
+  Connect::ClassData::ctor_dtor(local_30,DAT_01279fb4,9,0x19,4,&DAT_00f3096c);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = &LAB_00617550;
   local_4 = 0xffffffff;
@@ -7039,7 +7053,7 @@ void FUN_00617580(void)
   puVar1 = (undefined4 *)FUN_004665d0(4,DAT_01279f28);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_24,&PTR_s_bad_allocation_010f4f00,1);
-    local_24[0] = std::bad_alloc::vftable;
+    local_24[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_24,(ThrowInfo *)&DAT_01050758);
   }
@@ -7048,7 +7062,7 @@ void FUN_00617580(void)
   puVar1 = (undefined4 *)FUN_004665d0(4,DAT_01279f28);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f4f00,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -7060,9 +7074,9 @@ void FUN_00617580(void)
 
 
 
-// 00617760  FUN_00617760
+// 00617760  hkReferencedObject::vf01
 
-void FUN_00617760(void)
+void hkReferencedObject::vf01(void)
 
 {
   return;
@@ -7070,14 +7084,14 @@ void FUN_00617760(void)
 
 
 
-// 006177c0  FUN_006177c0
+// 006177c0  hkShapeCollectionFilter::vf01
 
-void FUN_006177c0(byte param_1)
+void hkShapeCollectionFilter::vf01(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = hkShapeCollectionFilter::vftable;
+  *in_ECX = vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -7087,14 +7101,14 @@ void FUN_006177c0(byte param_1)
 
 
 
-// 00617800  FUN_00617800
+// 00617800  hkCollidableCollidableFilter::vf00
 
-void FUN_00617800(byte param_1)
+void hkCollidableCollidableFilter::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = hkCollidableCollidableFilter::vftable;
+  *in_ECX = vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -7104,14 +7118,14 @@ void FUN_00617800(byte param_1)
 
 
 
-// 00617840  FUN_00617840
+// 00617840  hkRayCollidableFilter::vf00
 
-void FUN_00617840(byte param_1)
+void hkRayCollidableFilter::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = hkRayCollidableFilter::vftable;
+  *in_ECX = vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -7121,14 +7135,14 @@ void FUN_00617840(byte param_1)
 
 
 
-// 00617880  FUN_00617880
+// 00617880  hkRayShapeCollectionFilter::vf01
 
-void FUN_00617880(byte param_1)
+void hkRayShapeCollectionFilter::vf01(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = hkRayShapeCollectionFilter::vftable;
+  *in_ECX = vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -7138,9 +7152,9 @@ void FUN_00617880(byte param_1)
 
 
 
-// 00617910  FUN_00617910
+// 00617910  hkBaseObject::ctor_dtor
 
-void FUN_00617910(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -7168,19 +7182,19 @@ void FUN_00617910(void)
   }
   *puVar1 = hkShapeCollectionFilter::vftable;
   if (in_ECX == (undefined4 *)0x0) {
-    ppuRam00000000 = hkBaseObject::vftable;
+    ppuRam00000000 = vftable;
     return;
   }
   in_ECX[2] = hkCollidableCollidableFilter::vftable;
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00617990  FUN_00617990
+// 00617990  CollisionFilter::vf01
 
-void FUN_00617990(undefined1 *param_1,int param_2,int param_3)
+void CollisionFilter::vf01(undefined1 *param_1,int param_2,int param_3)
 
 {
   uint uVar1;
@@ -7207,9 +7221,10 @@ LAB_006179f3:
 
 
 
-// 00617a20  FUN_00617a20
+// 00617a20  CollisionFilter::vf00
 
-void FUN_00617a20(int param_1,undefined4 param_2,undefined4 param_3,int *param_4,undefined4 param_5)
+void CollisionFilter::vf00
+               (int param_1,undefined4 param_2,undefined4 param_3,int *param_4,undefined4 param_5)
 
 {
   uint uVar1;
@@ -7238,9 +7253,9 @@ LAB_00617a8d:
 
 
 
-// 00617ab0  FUN_00617ab0
+// 00617ab0  CollisionFilter::vf01
 
-void FUN_00617ab0(undefined1 *param_1,int param_2,int param_3)
+void CollisionFilter::vf01(undefined1 *param_1,int param_2,int param_3)
 
 {
   uint uVar1;
@@ -7279,9 +7294,9 @@ void FUN_00617b40(int param_1)
 
 
 
-// 00617b60  FUN_00617b60
+// 00617b60  hkReferencedObject::vf00
 
-void FUN_00617b60(byte param_1)
+void hkReferencedObject::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -7296,45 +7311,45 @@ void FUN_00617b60(byte param_1)
 
 
 
-// 00617bf0  FUN_00617bf0
+// 00617bf0  hkCollisionFilter::vf00
 
-void FUN_00617bf0(void)
+void hkCollisionFilter::vf00(void)
 
 {
-  FUN_00617c50();
+  vf00();
   return;
 }
 
 
 
-// 00617c00  FUN_00617c00
+// 00617c00  hkCollisionFilter::vf01
 
-void FUN_00617c00(void)
+void hkCollisionFilter::vf01(void)
 
 {
-  FUN_00617c50();
+  vf00();
   return;
 }
 
 
 
-// 00617c10  FUN_00617c10
+// 00617c10  hkCollisionFilter::vf01
 
-void FUN_00617c10(void)
+void hkCollisionFilter::vf01(void)
 
 {
-  FUN_00617c50();
+  vf00();
   return;
 }
 
 
 
-// 00617c20  FUN_00617c20
+// 00617c20  hkCollisionFilter::vf00
 
-void FUN_00617c20(void)
+void hkCollisionFilter::vf00(void)
 
 {
-  FUN_00617c50();
+  vf00();
   return;
 }
 
@@ -7352,14 +7367,14 @@ void FUN_00617c30(int param_1)
 
 
 
-// 00617c50  FUN_00617c50
+// 00617c50  hkCollisionFilter::vf00
 
-void FUN_00617c50(byte param_1)
+void hkCollisionFilter::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00617910();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
@@ -7369,16 +7384,16 @@ void FUN_00617c50(byte param_1)
 
 
 
-// 00617c80  FUN_00617c80
+// 00617c80  hkShapeCollectionFilter::ctor_dtor
 
-void FUN_00617c80(void)
+void hkShapeCollectionFilter::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
   in_ECX[2] = hkCollidableCollidableFilter::vftable;
-  in_ECX[3] = hkShapeCollectionFilter::vftable;
+  in_ECX[3] = vftable;
   in_ECX[4] = hkRayShapeCollectionFilter::vftable;
   in_ECX[5] = hkRayCollidableFilter::vftable;
   *in_ECX = hkGroupFilter::vftable;
@@ -7392,9 +7407,9 @@ void FUN_00617c80(void)
 
 
 
-// 00617cd0  FUN_00617cd0
+// 00617cd0  hkGroupFilter::vf02
 
-undefined4 FUN_00617cd0(void)
+undefined4 hkGroupFilter::vf02(void)
 
 {
   return 0;
@@ -7402,58 +7417,58 @@ undefined4 FUN_00617cd0(void)
 
 
 
-// 00617ce0  FUN_00617ce0
+// 00617ce0  hkGroupFilter::vf00
 
-void FUN_00617ce0(void)
+void hkGroupFilter::vf00(void)
 
 {
-  FUN_00617d20();
+  vf00();
   return;
 }
 
 
 
-// 00617cf0  FUN_00617cf0
+// 00617cf0  hkGroupFilter::vf01
 
-void FUN_00617cf0(void)
+void hkGroupFilter::vf01(void)
 
 {
-  FUN_00617d20();
+  vf00();
   return;
 }
 
 
 
-// 00617d00  FUN_00617d00
+// 00617d00  hkGroupFilter::vf01
 
-void FUN_00617d00(void)
+void hkGroupFilter::vf01(void)
 
 {
-  FUN_00617d20();
+  vf00();
   return;
 }
 
 
 
-// 00617d10  FUN_00617d10
+// 00617d10  hkGroupFilter::vf00
 
-void FUN_00617d10(void)
+void hkGroupFilter::vf00(void)
 
 {
-  FUN_00617d20();
+  vf00();
   return;
 }
 
 
 
-// 00617d20  FUN_00617d20
+// 00617d20  hkGroupFilter::vf00
 
-void FUN_00617d20(byte param_1)
+void hkGroupFilter::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00a636d0();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
@@ -7463,16 +7478,16 @@ void FUN_00617d20(byte param_1)
 
 
 
-// 00617d50  FUN_00617d50
+// 00617d50  hkShapeCollectionFilter::ctor_dtor
 
-void FUN_00617d50(void)
+void hkShapeCollectionFilter::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
   in_ECX[2] = hkCollidableCollidableFilter::vftable;
-  in_ECX[3] = hkShapeCollectionFilter::vftable;
+  in_ECX[3] = vftable;
   in_ECX[4] = hkRayShapeCollectionFilter::vftable;
   in_ECX[5] = hkRayCollidableFilter::vftable;
   in_ECX[8] = 2;
@@ -7486,58 +7501,58 @@ void FUN_00617d50(void)
 
 
 
-// 00617db0  FUN_00617db0
+// 00617db0  CollisionFilter::vf01
 
-void FUN_00617db0(void)
+void CollisionFilter::vf01(void)
 
 {
-  FUN_00617df0();
+  vf00();
   return;
 }
 
 
 
-// 00617dc0  FUN_00617dc0
+// 00617dc0  CollisionFilter::vf01
 
-void FUN_00617dc0(void)
+void CollisionFilter::vf01(void)
 
 {
-  FUN_00617df0();
+  vf00();
   return;
 }
 
 
 
-// 00617dd0  FUN_00617dd0
+// 00617dd0  CollisionFilter::vf00
 
-void FUN_00617dd0(void)
+void CollisionFilter::vf00(void)
 
 {
-  FUN_00617df0();
+  vf00();
   return;
 }
 
 
 
-// 00617de0  FUN_00617de0
+// 00617de0  CollisionFilter::vf00
 
-void FUN_00617de0(void)
+void CollisionFilter::vf00(void)
 
 {
-  FUN_00617df0();
+  vf00();
   return;
 }
 
 
 
-// 00617df0  FUN_00617df0
+// 00617df0  CollisionFilter::vf00
 
-void FUN_00617df0(byte param_1)
+void CollisionFilter::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00a636d0();
+  hkGroupFilter::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
@@ -7547,10 +7562,11 @@ void FUN_00617df0(byte param_1)
 
 
 
-// 00617e20  FUN_00617e20
+// 00617e20  CollisionFilter::vf00
 
-void FUN_00617e20(int *param_1,int *param_2,undefined4 param_3,undefined4 param_4,int *param_5,
-                 undefined4 param_6)
+void CollisionFilter::vf00
+               (int *param_1,int *param_2,undefined4 param_3,undefined4 param_4,int *param_5,
+               undefined4 param_6)
 
 {
   uint uVar1;
@@ -7627,7 +7643,7 @@ void FUN_00617fb0(void)
   uint local_14;
   
   local_14 = DAT_01106d90 ^ (uint)local_120;
-  FUN_00617d50(0);
+  hkShapeCollectionFilter::ctor_dtor(0);
   __security_check_cookie(local_14 ^ (uint)local_120);
   return;
 }
@@ -7644,20 +7660,20 @@ void FUN_00618010(void)
 
 
 
-// 00618050  FUN_00618050
+// 00618050  MeshShape::vf00
 
-void FUN_00618050(void)
+void MeshShape::vf00(void)
 
 {
-  FUN_00618130();
+  vf00();
   return;
 }
 
 
 
-// 00618060  FUN_00618060
+// 00618060  MeshShape::vf05
 
-undefined4 FUN_00618060(void)
+undefined4 MeshShape::vf05(void)
 
 {
   return 0xffffffff;
@@ -7665,9 +7681,9 @@ undefined4 FUN_00618060(void)
 
 
 
-// 00618070  FUN_00618070
+// 00618070  MeshShape::vf06
 
-bool FUN_00618070(void)
+bool MeshShape::vf06(void)
 
 {
   int in_ECX;
@@ -7677,9 +7693,9 @@ bool FUN_00618070(void)
 
 
 
-// 006180a0  FUN_006180a0
+// 006180a0  MeshShape::ctor_dtor
 
-void FUN_006180a0(void)
+void MeshShape::ctor_dtor(void)
 
 {
   int iVar1;
@@ -7694,8 +7710,8 @@ void FUN_006180a0(void)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -10);
   ExceptionList = &local_c;
-  *in_ECX = MeshShape::vftable;
-  in_ECX[4] = MeshShape::vftable;
+  *in_ECX = vftable;
+  in_ECX[4] = vftable;
   iVar1 = in_ECX[0x1e];
   local_4 = 0;
   if (-1 < iVar1) {
@@ -7703,21 +7719,21 @@ void FUN_006180a0(void)
     FUN_00a49ce0(in_ECX[0x1c],iVar1 * 4,0x15);
   }
   local_4 = 0xffffffff;
-  FUN_00a58550(uVar2);
+  hkStorageMeshShape::ctor_dtor(uVar2);
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 00618130  FUN_00618130
+// 00618130  MeshShape::vf00
 
-void FUN_00618130(byte param_1)
+void MeshShape::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_006180a0();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
@@ -7727,9 +7743,9 @@ void FUN_00618130(byte param_1)
 
 
 
-// 00618160  FUN_00618160
+// 00618160  MeshShape::ctor_dtor
 
-void FUN_00618160(undefined4 *param_1)
+void MeshShape::ctor_dtor(undefined4 *param_1)
 
 {
   void *local_c;
@@ -7741,9 +7757,9 @@ void FUN_00618160(undefined4 *param_1)
   ExceptionList = &local_c;
   local_4 = 0;
   if (param_1 != (undefined4 *)0x0) {
-    FUN_00a58b60(1);
-    *param_1 = MeshShape::vftable;
-    param_1[4] = MeshShape::vftable;
+    hkStorageMeshShape::ctor_dtor(1);
+    *param_1 = vftable;
+    param_1[4] = vftable;
   }
   ExceptionList = local_c;
   return;
@@ -7751,9 +7767,9 @@ void FUN_00618160(undefined4 *param_1)
 
 
 
-// 006181d0  FUN_006181d0
+// 006181d0  MeshShape::ctor_dtor
 
-void FUN_006181d0(void)
+void MeshShape::ctor_dtor(void)
 
 {
   undefined1 auStack_c0 [12];
@@ -7770,7 +7786,7 @@ void FUN_006181d0(void)
   ExceptionList = &local_1c;
   local_b4 = local_b0;
   local_14 = 0;
-  FUN_00a58b60(0);
+  hkStorageMeshShape::ctor_dtor(0);
   ExceptionList = local_1c;
   __security_check_cookie(local_24 ^ (uint)auStack_c0);
   return;
@@ -8026,9 +8042,9 @@ void FUN_00618730(undefined4 param_1,uint param_2,ushort param_3)
 
 
 
-// 00618760  FUN_00618760
+// 00618760  w_LeaveCriticalSection
 
-void FUN_00618760(void)
+void w_LeaveCriticalSection(void)
 
 {
   int *in_ECX;
@@ -8371,7 +8387,7 @@ void FUN_00618d80(void)
 
 
 
-// 00618da0  FUN_00618da0
+// 00618da0  std::out_of_range::ctor_dtor
 
 /* WARNING: Removing unreachable block (ram,0x00618eae) */
 /* WARNING: Removing unreachable block (ram,0x00618ebe) */
@@ -8385,7 +8401,7 @@ void FUN_00618d80(void)
 /* WARNING: Removing unreachable block (ram,0x00618ee0) */
 /* WARNING: Removing unreachable block (ram,0x00618ef3) */
 
-void FUN_00618da0(undefined4 param_1,int *param_2)
+void std::out_of_range::ctor_dtor(undefined4 param_1,int *param_2)
 
 {
   undefined4 *puVar1;
@@ -8414,8 +8430,8 @@ void FUN_00618da0(undefined4 param_1,int *param_2)
     basic_string<char,std::char_traits<char>,std::allocator<char>_>
               (local_50,"invalid map/set<T> iterator");
     local_4 = 0;
-    FUN_00408aa0(local_50);
-    local_34[0] = std::out_of_range::vftable;
+    logic_error::ctor_dtor(local_50);
+    local_34[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_34,(ThrowInfo *)&DAT_010510f0);
   }
@@ -8529,9 +8545,9 @@ LAB_00618fbe:
 
 
 
-// 00619190  FUN_00619190
+// 00619190  std::bad_alloc::ctor_dtor
 
-void FUN_00619190(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -8540,7 +8556,7 @@ void FUN_00619190(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x28,DAT_011e86e4);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010f51bc,1);
-    local_c[0] = std::bad_alloc::vftable;
+    local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
   }
@@ -8558,10 +8574,11 @@ void FUN_00619190(void)
 
 
 
-// 00619200  FUN_00619200
+// 00619200  std::bad_alloc::ctor_dtor
 
-void FUN_00619200(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 *param_4,
-                 undefined1 param_5)
+void std::bad_alloc::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 *param_4,
+               undefined1 param_5)
 
 {
   undefined4 *puVar1;
@@ -8570,7 +8587,7 @@ void FUN_00619200(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   puVar1 = (undefined4 *)FUN_004665d0(0x28,DAT_011e86e4);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010f51bc,1);
-    local_c[0] = std::bad_alloc::vftable;
+    local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
   }
@@ -8620,7 +8637,7 @@ void FUN_00619350(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_00619190();
+  iVar1 = std::bad_alloc::ctor_dtor();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x21) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -8632,9 +8649,10 @@ void FUN_00619350(void)
 
 
 
-// 00619380  FUN_00619380
+// 00619380  std::length_error::ctor_dtor
 
-void FUN_00619380(undefined4 *param_1,char param_2,undefined4 *param_3,undefined4 param_4)
+void std::length_error::ctor_dtor
+               (undefined4 *param_1,char param_2,undefined4 *param_3,undefined4 param_4)
 
 {
   char cVar1;
@@ -8659,13 +8677,14 @@ void FUN_00619380(undefined4 *param_1,char param_2,undefined4 *param_3,undefined
     std::basic_string<char,std::char_traits<char>,std::allocator<char>_>::
     basic_string<char,std::char_traits<char>,std::allocator<char>_>(local_50,"map/set<T> too long");
     local_4 = 0;
-    FUN_00408aa0(local_50);
-    local_34[0] = std::length_error::vftable;
+    logic_error::ctor_dtor(local_50);
+    local_34[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_34,(ThrowInfo *)&DAT_010509d0);
   }
-  piVar5 = (int *)FUN_00619200(*(undefined4 *)(in_ECX + 4),param_3,*(undefined4 *)(in_ECX + 4),
-                               param_4,0);
+  piVar5 = (int *)bad_alloc::ctor_dtor
+                            (*(undefined4 *)(in_ECX + 4),param_3,*(undefined4 *)(in_ECX + 4),param_4
+                             ,0);
   *(int *)(in_ECX + 8) = *(int *)(in_ECX + 8) + 1;
   if (param_3 == *(undefined4 **)(in_ECX + 4)) {
     (*(undefined4 **)(in_ECX + 4))[1] = piVar5;
@@ -8785,7 +8804,7 @@ void FUN_00619570(undefined4 param_1)
   local_4 = 0;
   if (piVar1[3] == 1) {
     FUN_00618b60(*piVar1);
-    piVar3 = (int *)FUN_00618da0(&local_1c,local_10);
+    piVar3 = (int *)std::out_of_range::ctor_dtor(&local_1c,local_10);
     local_10 = *piVar3;
     puVar2 = (undefined4 *)*piVar1;
     if ((*(short *)(puVar2 + 1) != 0) &&
@@ -8859,7 +8878,7 @@ void FUN_00619690(int param_1)
         if ((piVar3[2] == 0) || (*(int *)(piVar3[2] + 0x34) == param_1)) {
           FUN_0062dfb0(*piVar3,uVar5);
           FUN_00618b60(*piVar3);
-          piVar6 = (int *)FUN_00618da0(local_18,piVar6);
+          piVar6 = (int *)std::out_of_range::ctor_dtor(local_18,piVar6);
           puVar4 = (undefined4 *)*piVar3;
           piVar6 = (int *)*piVar6;
           local_10 = piVar6;
@@ -8930,7 +8949,7 @@ void FUN_00619860(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_00619190();
+  iVar1 = std::bad_alloc::ctor_dtor();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x21) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -8979,7 +8998,7 @@ void FUN_00619890(undefined4 *param_1,uint *param_2)
   param_2 = puVar5;
   if (bVar2) {
     if (puVar5 == (undefined4 *)**(int **)(in_ECX + 4)) {
-      puVar5 = (undefined4 *)FUN_00619380(&param_2,1,puVar5,puVar3);
+      puVar5 = (undefined4 *)std::length_error::ctor_dtor(&param_2,1,puVar5,puVar3);
       uVar1 = *puVar5;
       *(undefined1 *)(param_1 + 1) = 1;
       *param_1 = uVar1;
@@ -8992,7 +9011,7 @@ void FUN_00619890(undefined4 *param_1,uint *param_2)
     *param_1 = param_2;
     return;
   }
-  puVar5 = (undefined4 *)FUN_00619380(&param_2,local_4,puVar5,puVar3);
+  puVar5 = (undefined4 *)std::length_error::ctor_dtor(&param_2,local_4,puVar5,puVar3);
   *param_1 = *puVar5;
   *(undefined1 *)(param_1 + 1) = 1;
   return;
@@ -9008,7 +9027,7 @@ void FUN_006199b0(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_00619190();
+  iVar1 = std::bad_alloc::ctor_dtor();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x21) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -9033,14 +9052,14 @@ undefined4 * FUN_006199e0(undefined4 *param_1,int *param_2,uint *param_3)
   undefined1 local_8 [8];
   
   if (*(int *)(in_ECX + 8) == 0) {
-    FUN_00619380(param_1,1,*(undefined4 *)(in_ECX + 4),param_3);
+    std::length_error::ctor_dtor(param_1,1,*(undefined4 *)(in_ECX + 4),param_3);
     return param_1;
   }
   piVar1 = *(int **)(in_ECX + 4);
   if (param_2 == (int *)*piVar1) {
     if ((param_3[1] <= (uint)param_2[5]) &&
        ((param_3[1] < (uint)param_2[5] || (*param_3 < (uint)param_2[4])))) {
-      FUN_00619380(param_1,1,param_2,param_3);
+      std::length_error::ctor_dtor(param_1,1,param_2,param_3);
       return param_1;
     }
   }
@@ -9048,7 +9067,7 @@ undefined4 * FUN_006199e0(undefined4 *param_1,int *param_2,uint *param_3)
     iVar2 = piVar1[2];
     cVar3 = FUN_0049b290(iVar2 + 0x10,param_3);
     if (cVar3 != '\0') {
-      FUN_00619380(param_1,0,iVar2,param_3);
+      std::length_error::ctor_dtor(param_1,0,iVar2,param_3);
       return param_1;
     }
   }
@@ -9059,10 +9078,10 @@ undefined4 * FUN_006199e0(undefined4 *param_1,int *param_2,uint *param_3)
       cVar3 = FUN_0049b290(param_2 + 4,param_3);
       if (cVar3 != '\0') {
         if (*(char *)(param_2[2] + 0x21) == '\0') {
-          FUN_00619380(param_1,1,param_2,param_3);
+          std::length_error::ctor_dtor(param_1,1,param_2,param_3);
           return param_1;
         }
-        FUN_00619380(param_1,0,param_2,param_3);
+        std::length_error::ctor_dtor(param_1,0,param_2,param_3);
         return param_1;
       }
     }
@@ -9074,10 +9093,10 @@ undefined4 * FUN_006199e0(undefined4 *param_1,int *param_2,uint *param_3)
         if (cVar3 == '\0') goto LAB_00619b62;
       }
       if (*(char *)(param_2[2] + 0x21) == '\0') {
-        FUN_00619380(param_1,1,param_2,param_3);
+        std::length_error::ctor_dtor(param_1,1,param_2,param_3);
         return param_1;
       }
-      FUN_00619380(param_1,0,param_2,param_3);
+      std::length_error::ctor_dtor(param_1,0,param_2,param_3);
       return param_1;
     }
   }
@@ -9181,7 +9200,7 @@ void FUN_00619cf0(void)
   int iVar1;
   int in_ECX;
   
-  iVar1 = FUN_00619190();
+  iVar1 = std::bad_alloc::ctor_dtor();
   *(int *)(in_ECX + 4) = iVar1;
   *(undefined1 *)(iVar1 + 0x21) = 1;
   *(int *)(*(int *)(in_ECX + 4) + 4) = *(int *)(in_ECX + 4);
@@ -9223,9 +9242,9 @@ int FUN_00619d70(uint *param_1)
 
 
 
-// 00619dd0  FUN_00619dd0
+// 00619dd0  std::bad_alloc::ctor_dtor
 
-void FUN_00619dd0(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -9247,7 +9266,7 @@ void FUN_00619dd0(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f51bc,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -9256,7 +9275,7 @@ void FUN_00619dd0(void)
   FUN_00467320(L"Havok::Glue");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01268cf0,9,0x17,1,&DAT_00f30c20);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01268cf0,9,0x17,1,&DAT_00f30c20);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = 0;
   local_4 = 0xffffffff;
@@ -9271,11 +9290,11 @@ void FUN_00619dd0(void)
   iVar3 = FUN_004665d0(0x28,DAT_01279f28);
   if (iVar3 == 0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f51bc,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
-  iVar4 = FUN_00619190();
+  iVar4 = ctor_dtor();
   *(int *)(iVar3 + 4) = iVar4;
   *(undefined1 *)(iVar4 + 0x21) = 1;
   *(int *)(*(int *)(iVar3 + 4) + 4) = *(int *)(iVar3 + 4);
@@ -9307,11 +9326,11 @@ void FUN_00619fa0(undefined4 param_1,undefined4 *param_2)
 
 
 
-// 0061a110  FUN_0061a110
+// 0061a110  Connect::ParamErrorBase::ctor_dtor
 
 /* WARNING: Function: __alloca_probe replaced with injection: alloca_probe */
 
-void FUN_0061a110(undefined4 param_1,char param_2,char param_3)
+void Connect::ParamErrorBase::ctor_dtor(undefined4 param_1,char param_2,char param_3)
 
 {
   short *psVar1;
@@ -9344,22 +9363,22 @@ void FUN_0061a110(undefined4 param_1,char param_2,char param_3)
     local_4 = 0xffffffff;
     LeaveCriticalSection((LPCRITICAL_SECTION)(local_6630 + 0xc));
     if (param_2 != '\0') {
-      local_6630 = FUN_00447b60(0x38,uVar3);
+      local_6630 = std::bad_alloc::ctor_dtor(0x38,uVar3);
       local_4 = 1;
       if (local_6630 != 0) {
-        iVar6 = FUN_00489c90(param_1,1,1);
+        iVar6 = IO::Resource::ctor_dtor(param_1,1,1);
       }
       local_4 = 0xffffffff;
-      FUN_00485b10();
+      ctor_dtor();
       local_4 = 2;
-      piVar4 = (int *)FUN_0062e360(iVar6,&local_6628);
+      piVar4 = (int *)std::bad_alloc::ctor_dtor(iVar6,&local_6628);
       local_6630 = DAT_01279fb0;
       lpCriticalSection = (LPCRITICAL_SECTION)(DAT_01279fb0 + 0xc);
       EnterCriticalSection(lpCriticalSection);
       puVar5 = (undefined4 *)FUN_00619d70(param_1);
       *puVar5 = piVar4;
       LeaveCriticalSection(lpCriticalSection);
-      FUN_0062df30(*piVar4);
+      std::bad_alloc::ctor_dtor(*piVar4);
       FUN_0062df10(param_1);
       piVar4[2] = iVar6;
       if (*(short *)(*piVar4 + 4) != 0) {
@@ -9368,7 +9387,7 @@ void FUN_0061a110(undefined4 param_1,char param_2,char param_3)
       }
       piVar4[3] = piVar4[3] + 1;
       local_4 = 0xffffffff;
-      local_6628 = Connect::ParamErrorBase::vftable;
+      local_6628 = vftable;
       if (local_6624 != (void *)0x0) {
         _eh_vector_destructor_iterator_
                   (local_6624,4,*(int *)((int)local_6624 + -4),thunk_FUN_004020f0);
@@ -9407,9 +9426,9 @@ void FUN_0061a320(void)
 
 
 
-// 0061a370  FUN_0061a370
+// 0061a370  HavokError::vf03
 
-void FUN_0061a370(undefined4 param_1,char param_2)
+void HavokError::vf03(undefined4 param_1,char param_2)
 
 {
   if (param_2 == '\0') {
@@ -9422,9 +9441,9 @@ void FUN_0061a370(undefined4 param_1,char param_2)
 
 
 
-// 0061a3a0  FUN_0061a3a0
+// 0061a3a0  HavokError::vf02
 
-undefined4 FUN_0061a3a0(undefined4 param_1,int param_2)
+undefined4 HavokError::vf02(undefined4 param_1,int param_2)
 
 {
   int iVar1;
@@ -9441,19 +9460,9 @@ undefined4 FUN_0061a3a0(undefined4 param_1,int param_2)
 
 
 
-// 0061a3f0  FUN_0061a3f0
+// 0061a3f0  hkError::vf06
 
-void FUN_0061a3f0(void)
-
-{
-  return;
-}
-
-
-
-// 0061a400  FUN_0061a400
-
-void FUN_0061a400(void)
+void hkError::vf06(void)
 
 {
   return;
@@ -9461,22 +9470,32 @@ void FUN_0061a400(void)
 
 
 
-// 0061a410  FUN_0061a410
+// 0061a400  hkError::vf07
 
-void FUN_0061a410(void)
+void hkError::vf07(void)
+
+{
+  return;
+}
+
+
+
+// 0061a410  hkBaseObject::ctor_dtor
+
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 0061a420  FUN_0061a420
+// 0061a420  hkSingleton<hkError>::vf00
 
-void FUN_0061a420(byte param_1)
+void hkSingleton<hkError>::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -9491,9 +9510,9 @@ void FUN_0061a420(byte param_1)
 
 
 
-// 0061a4a0  FUN_0061a4a0
+// 0061a4a0  hkError::vf00
 
-void FUN_0061a4a0(byte param_1)
+void hkError::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -9526,9 +9545,9 @@ void FUN_0061a4e0(void)
 
 
 
-// 0061a520  FUN_0061a520
+// 0061a520  HavokError::ctor_dtor
 
-void FUN_0061a520(void)
+void HavokError::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -9544,7 +9563,7 @@ void FUN_0061a520(void)
   ExceptionList = &local_c;
   *(undefined2 *)((int)in_ECX + 6) = 1;
   local_4 = 0;
-  *in_ECX = HavokError::vftable;
+  *in_ECX = vftable;
   FUN_00a4d860(uVar1);
   in_ECX[5] = 0;
   in_ECX[6] = 0;
@@ -9593,9 +9612,9 @@ void FUN_0061a6e0(undefined4 *param_1)
 
 
 
-// 0061a720  FUN_0061a720
+// 0061a720  HavokError::vf04
 
-void FUN_0061a720(undefined4 param_1,undefined4 param_2)
+void HavokError::vf04(undefined4 param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -9607,20 +9626,20 @@ void FUN_0061a720(undefined4 param_1,undefined4 param_2)
 
 
 
-// 0061a740  FUN_0061a740
+// 0061a740  HavokError::vf05
 
-void FUN_0061a740(void)
+void HavokError::vf05(void)
 
 {
-  FUN_00a4ca00();
+  ::w_memset();
   return;
 }
 
 
 
-// 0061a750  FUN_0061a750
+// 0061a750  HavokError::vf06
 
-void FUN_0061a750(undefined4 param_1)
+void HavokError::vf06(undefined4 param_1)
 
 {
   int in_ECX;
@@ -9635,9 +9654,9 @@ void FUN_0061a750(undefined4 param_1)
 
 
 
-// 0061a780  FUN_0061a780
+// 0061a780  HavokError::vf07
 
-void FUN_0061a780(void)
+void HavokError::vf07(void)
 
 {
   int in_ECX;
@@ -9648,9 +9667,9 @@ void FUN_0061a780(void)
 
 
 
-// 0061a790  FUN_0061a790
+// 0061a790  hkBaseObject::ctor_dtor
 
-void FUN_0061a790(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   int iVar1;
@@ -9674,21 +9693,21 @@ void FUN_0061a790(void)
   }
   local_4 = local_4 & 0xffffff00;
   FUN_00a4d8b0(uVar2);
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 0061a820  FUN_0061a820
+// 0061a820  HavokError::vf00
 
-void FUN_0061a820(byte param_1)
+void HavokError::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_0061a790();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x16);
@@ -9698,9 +9717,9 @@ void FUN_0061a820(byte param_1)
 
 
 
-// 0061a880  FUN_0061a880
+// 0061a880  Havok::CollidableModel::vf10
 
-void FUN_0061a880(undefined4 param_1)
+void Havok::CollidableModel::vf10(undefined4 param_1)
 
 {
   thunk_FUN_0052af70(param_1);
@@ -9709,15 +9728,15 @@ void FUN_0061a880(undefined4 param_1)
 
 
 
-// 0061a920  FUN_0061a920
+// 0061a920  Havok::CollidableModel::ctor_dtor
 
-void FUN_0061a920(undefined4 param_1)
+void Havok::CollidableModel::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
   
-  FUN_0050c3f0(param_1);
-  *in_ECX = Havok::CollidableModel::vftable;
+  Adept::EntityModel::ctor_dtor(param_1);
+  *in_ECX = vftable;
   in_ECX[0x18] = 0;
   in_ECX[0x19] = 0;
   in_ECX[0x1a] = 0;
@@ -9732,37 +9751,37 @@ void FUN_0061a920(undefined4 param_1)
 
 
 
-// 0061a970  FUN_0061a970
+// 0061a970  Havok::CollidableModel::ctor_dtor
 
-void FUN_0061a970(void)
+void Havok::CollidableModel::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = Havok::CollidableModel::vftable;
+  *in_ECX = vftable;
   if (in_ECX[0x18] != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX[0x18],DAT_011e86d8);
   }
-  FUN_0050c450();
+  Adept::EntityModel::ctor_dtor();
   return;
 }
 
 
 
-// 0061aa10  FUN_0061aa10
+// 0061aa10  Havok::CollidableModel::vf00
 
-void FUN_0061aa10(byte param_1)
+void Havok::CollidableModel::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = Havok::CollidableModel::vftable;
+  *in_ECX = vftable;
   if (in_ECX[0x18] != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX[0x18],DAT_011e86d8);
   }
-  FUN_0050c450();
+  Adept::EntityModel::ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -9772,15 +9791,15 @@ void FUN_0061aa10(byte param_1)
 
 
 
-// 0061aa50  FUN_0061aa50
+// 0061aa50  Havok::CollidableModel::vf02
 
-void FUN_0061aa50(int *param_1,int param_2)
+void Havok::CollidableModel::vf02(int *param_1,int param_2)
 
 {
   int *piVar1;
   int in_ECX;
   
-  FUN_0050c670(param_1,param_2);
+  Adept::EntityModel::vf02(param_1,param_2);
   if (*(int *)(param_2 + 0xc) < 1) {
     piVar1 = (int *)FUN_004e7530(param_1,in_ECX + 0x60);
     piVar1 = (int *)(**(code **)(*piVar1 + 0x1c))(in_ECX + 0x68,8);
@@ -9795,9 +9814,9 @@ void FUN_0061aa50(int *param_1,int param_2)
 
 
 
-// 0061aae0  FUN_0061aae0
+// 0061aae0  std::bad_alloc::ctor_dtor
 
-void FUN_0061aae0(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   LONG LVar1;
@@ -9815,7 +9834,7 @@ void FUN_0061aae0(void)
   local_24[2] = FUN_004665d0(0x28,DAT_012768f0);
   if (local_24[2] == 0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f5220,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -9823,8 +9842,8 @@ void FUN_0061aae0(void)
   FUN_00467320(L"Havok::Collidable::Model");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  DAT_01279fb8 = FUN_0052f2a0(local_24,DAT_01279294,9,4,0xc,&DAT_00f30c90,&LAB_0061a9a0,DAT_01279f44
-                             );
+  DAT_01279fb8 = Adept::EntityModelClassData::ctor_dtor
+                           (local_24,DAT_01279294,9,4,0xc,&DAT_00f30c90,&LAB_0061a9a0,DAT_01279f44);
   if (local_24[0] != 0) {
     LVar1 = InterlockedDecrement((LONG *)(local_24[0] + -4));
     if (LVar1 == 0) {
@@ -9838,9 +9857,9 @@ void FUN_0061aae0(void)
 
 
 
-// 0061abe0  FUN_0061abe0
+// 0061abe0  Havok::CollidableModel::vf01
 
-void FUN_0061abe0(int *param_1,uint *param_2,int param_3)
+void Havok::CollidableModel::vf01(int *param_1,uint *param_2,int param_3)
 
 {
   undefined4 uVar1;
@@ -9849,7 +9868,7 @@ void FUN_0061abe0(int *param_1,uint *param_2,int param_3)
   
   iVar2 = param_3;
   uVar1 = FUN_0048dec0(param_2,DAT_01279fb8);
-  FUN_0050c4f0(param_1,uVar1,iVar2);
+  Adept::EntityModel::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     FUN_004e6750(param_1,(int *)(in_ECX + 0x60));
     (**(code **)(*param_1 + 0x18))(in_ECX + 0x68,8);
@@ -9870,7 +9889,7 @@ void FUN_0061abe0(int *param_1,uint *param_2,int param_3)
     iVar2 = 0;
     if (0 < *(int *)(in_ECX + 100)) {
       do {
-        FUN_0061a110(*(int *)(in_ECX + 0x60) + iVar2 * 8,1,0);
+        Connect::ParamErrorBase::ctor_dtor(*(int *)(in_ECX + 0x60) + iVar2 * 8,1,0);
         iVar2 = iVar2 + 1;
       } while (iVar2 < *(int *)(in_ECX + 100));
     }
@@ -9880,9 +9899,9 @@ void FUN_0061abe0(int *param_1,uint *param_2,int param_3)
 
 
 
-// 0061ad40  FUN_0061ad40
+// 0061ad40  Havok::HKFootIKData::ctor_dtor
 
-void FUN_0061ad40(undefined4 param_1)
+void Havok::HKFootIKData::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -9892,7 +9911,7 @@ void FUN_0061ad40(undefined4 param_1)
   in_ECX[0x21] = 0x3f400000;
   in_ECX[0x11] = 0x3e4ccccd;
   in_ECX[0x20] = 0x3f7d70a4;
-  *in_ECX = Havok::HKFootIKData::vftable;
+  *in_ECX = vftable;
   *(undefined1 *)(in_ECX + 0x10) = 0;
   in_ECX[0x12] = 0;
   in_ECX[0x13] = 0;
@@ -9915,14 +9934,14 @@ void FUN_0061ad40(undefined4 param_1)
 
 
 
-// 0061ae20  FUN_0061ae20
+// 0061ae20  Havok::HKFootIKData::vf00
 
-void FUN_0061ae20(byte param_1)
+void Havok::HKFootIKData::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = Havok::HKFootIKData::vftable;
+  *in_ECX = vftable;
   FUN_0049bbb0();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
@@ -9933,9 +9952,9 @@ void FUN_0061ae20(byte param_1)
 
 
 
-// 0061ae90  FUN_0061ae90
+// 0061ae90  std::bad_alloc::ctor_dtor
 
-void FUN_0061ae90(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -9955,7 +9974,7 @@ void FUN_0061ae90(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f5248,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -9964,7 +9983,7 @@ void FUN_0061ae90(void)
   FUN_00467320(L"Havok::HKFootIKData");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01277960,9,0x25,0,&DAT_00f30d1c);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01277960,9,0x25,0,&DAT_00f30d1c);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = &LAB_0061ae50;
   DAT_01279fbc = puVar1;
@@ -9981,9 +10000,9 @@ void FUN_0061ae90(void)
 
 
 
-// 0061af90  FUN_0061af90
+// 0061af90  Havok::HKFootIKData::vf01
 
-void FUN_0061af90(int *param_1,undefined4 param_2,int param_3)
+void Havok::HKFootIKData::vf01(int *param_1,undefined4 param_2,int param_3)
 
 {
   undefined4 uVar1;
@@ -10019,9 +10038,9 @@ void FUN_0061af90(int *param_1,undefined4 param_2,int param_3)
 
 
 
-// 0061b0e0  FUN_0061b0e0
+// 0061b0e0  Havok::HKFootIKData::vf02
 
-void FUN_0061b0e0(int *param_1,int param_2)
+void Havok::HKFootIKData::vf02(int *param_1,int param_2)
 
 {
   int in_ECX;
@@ -10082,9 +10101,9 @@ uint FUN_0061b230(void)
 
 
 
-// 0061b5a0  FUN_0061b5a0
+// 0061b5a0  hkStreamWriter::vf04
 
-void FUN_0061b5a0(void)
+void hkStreamWriter::vf04(void)
 
 {
   return;
@@ -10092,14 +10111,14 @@ void FUN_0061b5a0(void)
 
 
 
-// 0061b5b0  FUN_0061b5b0
+// 0061b5b0  hkBaseObject::ctor_dtor
 
-void FUN_0061b5b0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
@@ -10407,14 +10426,14 @@ void FUN_0061c740(void)
 
 
 
-// 0061c7b0  FUN_0061c7b0
+// 0061c7b0  hkCdPointCollector::ctor_dtor
 
-void FUN_0061c7b0(void)
+void hkCdPointCollector::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = hkCdPointCollector::vftable;
+  *in_ECX = vftable;
   return;
 }
 
@@ -10474,9 +10493,9 @@ void FUN_0061cbe0(undefined4 *param_1)
 
 
 
-// 0061cc40  FUN_0061cc40
+// 0061cc40  hkStreamWriter::vf00
 
-void FUN_0061cc40(byte param_1)
+void hkStreamWriter::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -10518,9 +10537,9 @@ void FUN_0061cc80(void)
 
 
 
-// 0061cce0  FUN_0061cce0
+// 0061cce0  hkArrayStreamWriter::ctor_dtor
 
-void FUN_0061cce0(int param_1,undefined4 param_2)
+void hkArrayStreamWriter::ctor_dtor(int param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -10538,7 +10557,7 @@ void FUN_0061cce0(int param_1,undefined4 param_2)
   uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkArrayStreamWriter::vftable;
+  *in_ECX = vftable;
   in_ECX[2] = param_1;
   in_ECX[3] = *(undefined4 *)(param_1 + 4);
   in_ECX[4] = param_2;
@@ -10559,20 +10578,9 @@ void FUN_0061cce0(int param_1,undefined4 param_2)
 
 
 
-// 0061cd80  FUN_0061cd80
+// 0061cd80  hkArrayStreamWriter::vf02
 
-void FUN_0061cd80(undefined1 *param_1)
-
-{
-  *param_1 = 1;
-  return;
-}
-
-
-
-// 0061cd90  FUN_0061cd90
-
-void FUN_0061cd90(undefined1 *param_1)
+void hkArrayStreamWriter::vf02(undefined1 *param_1)
 
 {
   *param_1 = 1;
@@ -10581,9 +10589,20 @@ void FUN_0061cd90(undefined1 *param_1)
 
 
 
-// 0061cda0  FUN_0061cda0
+// 0061cd90  hkArrayStreamWriter::vf05
 
-undefined4 FUN_0061cda0(void)
+void hkArrayStreamWriter::vf05(undefined1 *param_1)
+
+{
+  *param_1 = 1;
+  return;
+}
+
+
+
+// 0061cda0  hkArrayStreamWriter::vf07
+
+undefined4 hkArrayStreamWriter::vf07(void)
 
 {
   int in_ECX;
@@ -10593,9 +10612,9 @@ undefined4 FUN_0061cda0(void)
 
 
 
-// 0061ce30  FUN_0061ce30
+// 0061ce30  hkArrayStreamWriter::vf08
 
-void FUN_0061ce30(void)
+void hkArrayStreamWriter::vf08(void)
 
 {
   int iVar1;
@@ -10622,9 +10641,9 @@ void FUN_0061ce30(void)
 
 
 
-// 0061ce80  FUN_0061ce80
+// 0061ce80  hkArrayStreamWriter::vf03
 
-size_t FUN_0061ce80(void *param_1,size_t param_2)
+size_t hkArrayStreamWriter::vf03(void *param_1,size_t param_2)
 
 {
   int *piVar1;
@@ -10659,9 +10678,9 @@ size_t FUN_0061ce80(void *param_1,size_t param_2)
 
 
 
-// 0061cf10  FUN_0061cf10
+// 0061cf10  hkArrayStreamWriter::vf06
 
-undefined4 FUN_0061cf10(int param_1,int param_2)
+undefined4 hkArrayStreamWriter::vf06(int param_1,int param_2)
 
 {
   int iVar1;
@@ -10810,9 +10829,9 @@ void FUN_0061d440(float *param_1,float *param_2)
 
 
 
-// 0061da10  FUN_0061da10
+// 0061da10  hkClosestCdPointCollector::vf00
 
-void FUN_0061da10(byte param_1)
+void hkClosestCdPointCollector::vf00(byte param_1)
 
 {
   LPVOID pvVar1;
@@ -10852,9 +10871,9 @@ void FUN_0061db90(undefined4 *param_1)
 
 
 
-// 0061dc50  FUN_0061dc50
+// 0061dc50  Havok::RagDoll::ctor_dtor
 
-void FUN_0061dc50(undefined4 param_1)
+void Havok::RagDoll::ctor_dtor(undefined4 param_1)
 
 {
   uint uVar1;
@@ -10871,7 +10890,7 @@ void FUN_0061dc50(undefined4 param_1)
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -10);
   ExceptionList = &local_c;
   FUN_0046e410(param_1);
-  *in_ECX = Havok::RagDoll::vftable;
+  *in_ECX = vftable;
   in_ECX[0x37] = 0;
   in_ECX[0x38] = 0;
   in_ECX[0x39] = 0;
@@ -11855,9 +11874,9 @@ void FUN_006205d0(void)
 
 
 
-// 00620610  FUN_00620610
+// 00620610  std::bad_alloc::ctor_dtor
 
-void FUN_00620610(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -11877,7 +11896,7 @@ void FUN_00620610(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f5270,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -11886,7 +11905,7 @@ void FUN_00620610(void)
   FUN_00467320(L"Havok::RagDoll");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01268cf0,9,0x22,6,&DAT_00f30d8c);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01268cf0,9,0x22,6,&DAT_00f30d8c);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = &LAB_0061de30;
   DAT_01279fc0 = puVar1;
@@ -11941,9 +11960,9 @@ void FUN_00620710(void)
 
 
 
-// 006207f0  FUN_006207f0
+// 006207f0  Havok::RagDoll::vf01
 
-void FUN_006207f0(int *param_1,uint *param_2,int param_3)
+void Havok::RagDoll::vf01(int *param_1,uint *param_2,int param_3)
 
 {
   uint uVar1;
@@ -11969,22 +11988,22 @@ void FUN_006207f0(int *param_1,uint *param_2,int param_3)
   FUN_0046d8a0(param_1,uVar2,iVar3);
   if (*(int *)(param_3 + 0xc) < 1) {
     (**(code **)(*param_1 + 0x18))(local_a8,4,uVar1);
-    FUN_00b48180();
+    hkBinaryPackfileReader::BinaryPackfileData::ctor_dtor();
     local_c = (void *)0x0;
-    FUN_00a4efa0(param_1[4],unaff_EBP,2);
+    hkMemoryStreamReader::ctor_dtor(param_1[4],unaff_EBP,2);
     param_1[4] = param_1[4] + unaff_EBP;
     local_c = (void *)CONCAT31(local_c._1_3_,1);
     if ((uint)param_1[5] < (uint)param_1[4]) {
       param_1[5] = param_1[4];
     }
-    FUN_00b48290(local_a8);
+    hkBinaryPackfileReader::vf02(local_a8);
     iVar3 = (**(code **)(iStack_8c + 0x24))();
     *(int *)(in_ECX + 0x18) = iVar3;
     if (*(short *)(iVar3 + 4) != 0) {
       *(short *)(iVar3 + 6) = *(short *)(iVar3 + 6) + 1;
     }
     uVar2 = FUN_00a4c2c0();
-    iVar3 = FUN_00b49c80(uVar2);
+    iVar3 = hkPackfileReader::vf04(uVar2);
     *(int *)(in_ECX + 0x14) = iVar3;
     if (iVar3 == 0) {
       FUN_0048f100(param_3,L"No Havok Root Container in file");
@@ -12010,9 +12029,10 @@ void FUN_006207f0(int *param_1,uint *param_2,int param_3)
         iVar3 = 0;
         if (0 < *(int *)(*(int *)(*(int *)(in_ECX + 0x1c) + 0x20) + 0x10)) {
           do {
-            FUN_0062e030(param_1,*(undefined4 *)
-                                  (*(int *)(*(int *)(*(int *)(in_ECX + 0x1c) + 8) + iVar3 * 4) +
-                                  0x10),param_3);
+            std::bad_alloc::ctor_dtor
+                      (param_1,*(undefined4 *)
+                                (*(int *)(*(int *)(*(int *)(in_ECX + 0x1c) + 8) + iVar3 * 4) + 0x10)
+                       ,param_3);
             iVar3 = iVar3 + 1;
           } while (iVar3 < *(int *)(*(int *)(*(int *)(in_ECX + 0x1c) + 0x20) + 0x10));
         }
@@ -12043,9 +12063,9 @@ void FUN_006207f0(int *param_1,uint *param_2,int param_3)
       }
     }
     uStack_4 = uStack_4 & 0xffffff00;
-    FUN_00a4f010();
+    hkBaseObject::ctor_dtor();
     uStack_4 = 0xffffffff;
-    FUN_00b48200();
+    hkBaseObject::ctor_dtor();
   }
   ExceptionList = local_c;
   return;
@@ -12053,9 +12073,9 @@ void FUN_006207f0(int *param_1,uint *param_2,int param_3)
 
 
 
-// 00620b50  FUN_00620b50
+// 00620b50  std::bad_alloc::ctor_dtor
 
-void FUN_00620b50(char *param_1,int *param_2)
+void std::bad_alloc::ctor_dtor(char *param_1,int *param_2)
 
 {
   byte bVar1;
@@ -12097,9 +12117,9 @@ void FUN_00620b50(char *param_1,int *param_2)
                     /* WARNING: Subroutine does not return */
       FUN_00466680(*(undefined4 *)(in_ECX + 0xdc),DAT_011e86d8);
     }
-    iVar5 = thunk_FUN_00402a00(-(uint)((int)((ulonglong)uVar2 * 4 >> 0x20) != 0) |
-                               (uint)((ulonglong)uVar2 * 4),&DAT_011e86e0,
-                               DAT_01106d90 ^ (uint)(local_18 + -9));
+    iVar5 = ctor_dtor(-(uint)((int)((ulonglong)uVar2 * 4 >> 0x20) != 0) |
+                      (uint)((ulonglong)uVar2 * 4),&DAT_011e86e0,
+                      DAT_01106d90 ^ (uint)(local_18 + -9));
     if (*(int *)(in_ECX + 0xdc) != 0) {
       uVar3 = *(uint *)(in_ECX + 0xe0);
       if ((int)uVar2 < (int)*(uint *)(in_ECX + 0xe0)) {
@@ -12388,7 +12408,7 @@ LAB_00620e81:
                          -(uint)((int)((ulonglong)uVar2 * 4 >> 0x20) != 0),DAT_011e86e0);
     if (iVar5 == 0) {
       std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f5270,1);
-      local_18[0] = std::bad_alloc::vftable;
+      local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
       _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
     }
@@ -12721,7 +12741,7 @@ LAB_006212de:
                          -(uint)((int)((ulonglong)uVar2 * 4 >> 0x20) != 0),DAT_011e86e0);
     if (iVar5 == 0) {
       std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f5270,1);
-      local_18[0] = std::bad_alloc::vftable;
+      local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
       _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
     }
@@ -12750,7 +12770,7 @@ LAB_006212de:
                          -(uint)((int)((ulonglong)uVar2 * 4 >> 0x20) != 0),DAT_011e86e0);
     if (iVar5 == 0) {
       std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f5270,1);
-      local_18[0] = std::bad_alloc::vftable;
+      local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
       _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
     }
@@ -12969,7 +12989,7 @@ void FUN_00621900(undefined4 param_1)
   iVar3 = FUN_00a49c70(0x40,0x25);
   *(undefined2 *)(iVar3 + 4) = 0x40;
   local_14 = 0;
-  uVar4 = FUN_00a52b50(&local_c0,&local_d0,fVar1 * 8.0);
+  uVar4 = hkCapsuleShape::ctor_dtor(&local_c0,&local_d0,fVar1 * 8.0);
   *(undefined4 *)(in_ECX + 0x98) = uVar4;
   local_14 = 0xffffffff;
   local_c0 = *(float *)(iVar2 + 0x20) * 1.8;
@@ -12985,7 +13005,7 @@ void FUN_00621900(undefined4 param_1)
   iVar3 = FUN_00a49c70(0x40,0x25);
   *(undefined2 *)(iVar3 + 4) = 0x40;
   local_14 = 1;
-  uVar4 = FUN_00a52b50(&local_c0,&local_d0,fVar1 * 8.0);
+  uVar4 = hkCapsuleShape::ctor_dtor(&local_c0,&local_d0,fVar1 * 8.0);
   *(undefined4 *)(in_ECX + 0x9c) = uVar4;
   uVar5 = (uint)*(ushort *)(*(int *)(in_ECX + 0xd8) + 0x10) << 0x10 | *(uint *)(in_ECX + 0x110);
   local_14 = 0xffffffff;
@@ -12995,18 +13015,18 @@ void FUN_00621900(undefined4 param_1)
   iVar3 = FUN_00a49c70(0x140,0x2f);
   *(undefined2 *)(iVar3 + 4) = 0x140;
   local_14 = 2;
-  uVar4 = FUN_00abec80(*(undefined4 *)(in_ECX + 0x98),local_a0,uVar5);
+  uVar4 = hkCachingShapePhantom::ctor_dtor(*(undefined4 *)(in_ECX + 0x98),local_a0,uVar5);
   *(undefined4 *)(in_ECX + 0x90) = uVar4;
   local_14 = 0xffffffff;
   TlsGetValue(DAT_0195b754);
   iVar3 = FUN_00a49c70(0x140,0x2f);
   *(undefined2 *)(iVar3 + 4) = 0x140;
   local_14 = 3;
-  uVar4 = FUN_00abec80(*(undefined4 *)(in_ECX + 0x9c),local_60,uVar5);
+  uVar4 = hkCachingShapePhantom::ctor_dtor(*(undefined4 *)(in_ECX + 0x9c),local_60,uVar5);
   *(undefined4 *)(in_ECX + 0x94) = uVar4;
   local_14 = 0xffffffff;
-  FUN_0062df30(*(undefined4 *)(in_ECX + 0x98));
-  FUN_0062df30(*(undefined4 *)(in_ECX + 0x9c));
+  std::bad_alloc::ctor_dtor(*(undefined4 *)(in_ECX + 0x98));
+  std::bad_alloc::ctor_dtor(*(undefined4 *)(in_ECX + 0x9c));
   FUN_006217e0(param_1);
   ExceptionList = local_1c;
   return;
@@ -13207,9 +13227,9 @@ LAB_00622214:
 
 
 
-// 00622290  FUN_00622290
+// 00622290  w_TlsGetValue
 
-void FUN_00622290(void)
+void w_TlsGetValue(void)
 
 {
   int iVar1;
@@ -13227,9 +13247,9 @@ void FUN_00622290(void)
 
 
 
-// 00622310  FUN_00622310
+// 00622310  w_TlsGetValue
 
-void FUN_00622310(void)
+void w_TlsGetValue(void)
 
 {
   int iVar1;
@@ -13804,9 +13824,9 @@ void FUN_00623570(undefined4 param_1)
 
 
 
-// 00623760  FUN_00623760
+// 00623760  std::bad_alloc::ctor_dtor
 
-void FUN_00623760(undefined4 param_1,undefined4 param_2)
+void std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 param_2)
 
 {
   uint uVar1;
@@ -13866,7 +13886,7 @@ void FUN_00623760(undefined4 param_1,undefined4 param_2)
                          -(uint)((int)((ulonglong)uVar7 * 4 >> 0x20) != 0),DAT_011e86e0);
     if (iVar6 == 0) {
       std::exception::exception((exception *)local_24,&PTR_s_bad_allocation_010f5270,1);
-      local_24[0] = std::bad_alloc::vftable;
+      local_24[0] = vftable;
                     /* WARNING: Subroutine does not return */
       _CxxThrowException(local_24,(ThrowInfo *)&DAT_01050758);
     }
@@ -13896,7 +13916,7 @@ void FUN_00623760(undefined4 param_1,undefined4 param_2)
                          -(uint)((int)((ulonglong)uVar7 * 4 >> 0x20) != 0),DAT_011e86e0);
     if (iVar6 == 0) {
       std::exception::exception((exception *)local_24,&PTR_s_bad_allocation_010f5270,1);
-      local_24[0] = std::bad_alloc::vftable;
+      local_24[0] = vftable;
                     /* WARNING: Subroutine does not return */
       _CxxThrowException(local_24,(ThrowInfo *)&DAT_01050758);
     }
@@ -13983,7 +14003,7 @@ void FUN_00623760(undefined4 param_1,undefined4 param_2)
   piVar3 = (int *)FUN_004665d0(0x2c,DAT_011e86d8);
   if (piVar3 == (int *)0x0) {
     std::exception::exception((exception *)local_24,&PTR_s_bad_allocation_010f5270,1);
-    local_24[0] = std::bad_alloc::vftable;
+    local_24[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_24,(ThrowInfo *)&DAT_01050758);
   }
@@ -14030,7 +14050,7 @@ void FUN_00623760(undefined4 param_1,undefined4 param_2)
   piVar3 = (int *)FUN_004665d0(0x2c,DAT_011e86d8);
   if (piVar3 == (int *)0x0) {
     std::exception::exception((exception *)local_24,&PTR_s_bad_allocation_010f5270,1);
-    local_24[0] = std::bad_alloc::vftable;
+    local_24[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_24,(ThrowInfo *)&DAT_01050758);
   }
@@ -14077,7 +14097,7 @@ void FUN_00623760(undefined4 param_1,undefined4 param_2)
   piVar3 = (int *)FUN_004665d0(0x2c,DAT_011e86d8);
   if (piVar3 == (int *)0x0) {
     std::exception::exception((exception *)appuStack_18,&PTR_s_bad_allocation_010f5270,1);
-    appuStack_18[0] = std::bad_alloc::vftable;
+    appuStack_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(appuStack_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -14203,9 +14223,9 @@ void FUN_00623ed0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00624010  FUN_00624010
+// 00624010  hkClosestCdPointCollector::ctor_dtor
 
-void FUN_00624010(undefined4 param_1,float param_2)
+void hkClosestCdPointCollector::ctor_dtor(undefined4 param_1,float param_2)
 
 {
   float fVar1;
@@ -14339,9 +14359,9 @@ void FUN_00624010(undefined4 param_1,float param_2)
   ExceptionList = &local_1c;
   if (((iVar9 != 3) && (iVar9 != 4)) && (iVar9 != 2)) goto LAB_00624575;
   local_10c = 3.40282e+38;
-  local_80 = hkClosestCdPointCollector::vftable;
+  local_80 = vftable;
   local_50 = 0;
-  local_110 = hkClosestCdPointCollector::vftable;
+  local_110 = vftable;
   local_e0 = 0;
   local_14 = 1;
   local_e4 = local_10c;
@@ -14949,9 +14969,9 @@ void FUN_00625f30(void)
 
 
 
-// 00625fd0  FUN_00625fd0
+// 00625fd0  hkBaseObject::ctor_dtor
 
-void FUN_00625fd0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
@@ -14967,21 +14987,21 @@ void FUN_00625fd0(void)
   if ((in_ECX[4] == 0) && (in_ECX[2] != 0)) {
     FUN_00622380(1);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 00626040  FUN_00626040
+// 00626040  hkArrayStreamWriter::vf00
 
-void FUN_00626040(byte param_1)
+void hkArrayStreamWriter::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00625fd0();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x18);
@@ -14991,9 +15011,9 @@ void FUN_00626040(byte param_1)
 
 
 
-// 00626070  FUN_00626070
+// 00626070  Havok::RagDoll::ctor_dtor
 
-void FUN_00626070(void)
+void Havok::RagDoll::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -15010,7 +15030,7 @@ void FUN_00626070(void)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStackY_ac + 0x8c);
   ExceptionList = &local_c;
-  *in_ECX = Havok::RagDoll::vftable;
+  *in_ECX = vftable;
   puVar1 = (undefined4 *)in_ECX[0xc];
   local_4 = 6;
   if (puVar1 != (undefined4 *)0x0) {
@@ -15112,9 +15132,9 @@ void FUN_00626070(void)
 
 
 
-// 006262e0  FUN_006262e0
+// 006262e0  Havok::RagDoll::vf02
 
-void FUN_006262e0(int *param_1,int param_2)
+void Havok::RagDoll::vf02(int *param_1,int param_2)
 
 {
   uint uVar1;
@@ -15180,9 +15200,9 @@ void FUN_006262e0(int *param_1,int param_2)
     }
     *(undefined4 *)(in_ECX + 0x118) = 3;
     FUN_006217e0(local_118);
-    FUN_00b49f70();
+    hkBinaryPackfileWriter::ctor_dtor();
     local_14 = 2;
-    FUN_00b4c670(*(undefined4 *)(in_ECX + 0x14),&DAT_019868dc,0);
+    hkBinaryPackfileWriter::vf03(*(undefined4 *)(in_ECX + 0x14),&DAT_019868dc,0);
     local_f0[0] = 0;
     FUN_00b465e0();
     local_e8 = 1;
@@ -15191,9 +15211,9 @@ void FUN_006262e0(int *param_1,int param_2)
     local_10c = 0;
     local_108 = 0x80000000;
     local_14._0_1_ = 3;
-    FUN_0061cce0(&local_110,1);
+    hkArrayStreamWriter::ctor_dtor(&local_110,1);
     local_14 = CONCAT31(local_14._1_3_,4);
-    FUN_00b4b2e0(local_104,local_f0);
+    hkBinaryPackfileWriter::vf06(local_104,local_f0);
     local_118 = *(undefined4 *)(local_fc + 4);
     (**(code **)(*param_1 + 0x1c))(&local_118,4);
     (**(code **)(*param_1 + 0x1c))(*local_104[0],local_104[0][1]);
@@ -15246,7 +15266,7 @@ void FUN_006262e0(int *param_1,int param_2)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(uVar6,4,0x15);
     uStack_94 = 0xffffffff;
-    FUN_00b49f90();
+    hkBinaryPackfileWriter::ctor_dtor();
   }
   ExceptionList = local_1c;
   return;
@@ -15435,14 +15455,14 @@ LAB_0062697f:
 
 
 
-// 00626b30  FUN_00626b30
+// 00626b30  Havok::RagDoll::vf00
 
-void FUN_00626b30(byte param_1)
+void Havok::RagDoll::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_00626070();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -15957,9 +15977,9 @@ LAB_006281a0:
 
 
 
-// 006282b0  FUN_006282b0
+// 006282b0  Havok::BadgerCharacterStateGrapplePulling::vf02
 
-undefined4 FUN_006282b0(void)
+undefined4 Havok::BadgerCharacterStateGrapplePulling::vf02(void)
 
 {
   return 5;
@@ -15967,9 +15987,9 @@ undefined4 FUN_006282b0(void)
 
 
 
-// 006282c0  FUN_006282c0
+// 006282c0  Havok::BadgerCharacterStateGrappleAttached::vf02
 
-undefined4 FUN_006282c0(void)
+undefined4 Havok::BadgerCharacterStateGrappleAttached::vf02(void)
 
 {
   return 6;
@@ -15977,9 +15997,9 @@ undefined4 FUN_006282c0(void)
 
 
 
-// 00628300  FUN_00628300
+// 00628300  Havok::CharacterPhantomGlue::vf11
 
-void FUN_00628300(void)
+void Havok::CharacterPhantomGlue::vf11(void)
 
 {
   return;
@@ -15987,9 +16007,9 @@ void FUN_00628300(void)
 
 
 
-// 00628310  FUN_00628310
+// 00628310  Havok::CharacterPhantomGlue::vf2A
 
-void FUN_00628310(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void Havok::CharacterPhantomGlue::vf2A(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -16002,15 +16022,15 @@ void FUN_00628310(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00628340  FUN_00628340
+// 00628340  Havok::CharacterPhantomGlue::vf2B
 
-void FUN_00628340(undefined4 param_1,undefined4 param_2)
+void Havok::CharacterPhantomGlue::vf2B(undefined4 param_1,undefined4 param_2)
 
 {
   int in_ECX;
   
   if (*(int *)(in_ECX + 0x8c) != 0) {
-    FUN_00624010(param_1,param_2);
+    hkClosestCdPointCollector::ctor_dtor(param_1,param_2);
   }
   return;
 }
@@ -16031,9 +16051,9 @@ void FUN_00628360(undefined1 param_1)
 
 
 
-// 00628380  FUN_00628380
+// 00628380  Havok::CharacterPhantomGlue::vf16
 
-void FUN_00628380(undefined4 param_1)
+void Havok::CharacterPhantomGlue::vf16(undefined4 param_1)
 
 {
   undefined4 uVar1;
@@ -16045,19 +16065,9 @@ void FUN_00628380(undefined4 param_1)
 
 
 
-// 006283a0  FUN_006283a0
+// 006283a0  Havok::CharacterPhantomGlue::vf2D
 
-void FUN_006283a0(void)
-
-{
-  return;
-}
-
-
-
-// 006283b0  FUN_006283b0
-
-void FUN_006283b0(void)
+void Havok::CharacterPhantomGlue::vf2D(void)
 
 {
   return;
@@ -16065,19 +16075,9 @@ void FUN_006283b0(void)
 
 
 
-// 006283c0  FUN_006283c0
+// 006283b0  Havok::CharacterPhantomGlue::vf2E
 
-void FUN_006283c0(void)
-
-{
-  return;
-}
-
-
-
-// 006283d0  FUN_006283d0
-
-void FUN_006283d0(void)
+void Havok::CharacterPhantomGlue::vf2E(void)
 
 {
   return;
@@ -16085,9 +16085,29 @@ void FUN_006283d0(void)
 
 
 
-// 006283e0  FUN_006283e0
+// 006283c0  Havok::CharacterPhantomGlue::vf2F
 
-void FUN_006283e0(void)
+void Havok::CharacterPhantomGlue::vf2F(void)
+
+{
+  return;
+}
+
+
+
+// 006283d0  Havok::CharacterPhantomGlue::vf30
+
+void Havok::CharacterPhantomGlue::vf30(void)
+
+{
+  return;
+}
+
+
+
+// 006283e0  Havok::CharacterPhantomGlue::vf31
+
+void Havok::CharacterPhantomGlue::vf31(void)
 
 {
   return;
@@ -16124,19 +16144,9 @@ bool FUN_00628410(void)
 
 
 
-// 00628420  FUN_00628420
+// 00628420  Havok::CharacterPhantomGlue::vf23
 
-void FUN_00628420(void)
-
-{
-  return;
-}
-
-
-
-// 00628680  FUN_00628680
-
-void FUN_00628680(void)
+void Havok::CharacterPhantomGlue::vf23(void)
 
 {
   return;
@@ -16144,19 +16154,9 @@ void FUN_00628680(void)
 
 
 
-// 00628690  FUN_00628690
+// 00628680  hkCharacterProxyListener::vf01
 
-void FUN_00628690(void)
-
-{
-  return;
-}
-
-
-
-// 006286a0  FUN_006286a0
-
-void FUN_006286a0(void)
+void hkCharacterProxyListener::vf01(void)
 
 {
   return;
@@ -16164,19 +16164,9 @@ void FUN_006286a0(void)
 
 
 
-// 006286b0  FUN_006286b0
+// 00628690  hkCharacterProxyListener::vf02
 
-void FUN_006286b0(void)
-
-{
-  return;
-}
-
-
-
-// 006286c0  FUN_006286c0
-
-void FUN_006286c0(void)
+void hkCharacterProxyListener::vf02(void)
 
 {
   return;
@@ -16184,14 +16174,44 @@ void FUN_006286c0(void)
 
 
 
-// 006286d0  FUN_006286d0
+// 006286a0  hkCharacterProxyListener::vf03
 
-void FUN_006286d0(byte param_1)
+void hkCharacterProxyListener::vf03(void)
+
+{
+  return;
+}
+
+
+
+// 006286b0  hkCharacterProxyListener::vf04
+
+void hkCharacterProxyListener::vf04(void)
+
+{
+  return;
+}
+
+
+
+// 006286c0  hkCharacterProxyListener::vf05
+
+void hkCharacterProxyListener::vf05(void)
+
+{
+  return;
+}
+
+
+
+// 006286d0  hkCharacterProxyListener::vf00
+
+void hkCharacterProxyListener::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = hkCharacterProxyListener::vftable;
+  *in_ECX = vftable;
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -16201,9 +16221,10 @@ void FUN_006286d0(byte param_1)
 
 
 
-// 00628790  FUN_00628790
+// 00628790  Havok::BadgerCharacterStateGrapplePulling::vf05
 
-void FUN_00628790(undefined4 param_1,int param_2,undefined4 *param_3)
+void Havok::BadgerCharacterStateGrapplePulling::vf05
+               (undefined4 param_1,int param_2,undefined4 *param_3)
 
 {
   int iVar1;
@@ -16242,9 +16263,10 @@ void FUN_00628790(undefined4 param_1,int param_2,undefined4 *param_3)
 
 
 
-// 00628880  FUN_00628880
+// 00628880  Havok::BadgerCharacterStateGrappleAttached::vf05
 
-void FUN_00628880(undefined4 param_1,int param_2,undefined4 *param_3)
+void Havok::BadgerCharacterStateGrappleAttached::vf05
+               (undefined4 param_1,int param_2,undefined4 *param_3)
 
 {
   if (*(char *)(*(int *)(param_2 + 0xa0) + 100) != '\0') {
@@ -16280,9 +16302,9 @@ void FUN_00628880(undefined4 param_1,int param_2,undefined4 *param_3)
 
 
 
-// 00628960  FUN_00628960
+// 00628960  Havok::BadgerCharacterStateJumping::vf05
 
-void FUN_00628960(undefined4 param_1,int param_2,float *param_3)
+void Havok::BadgerCharacterStateJumping::vf05(undefined4 param_1,int param_2,float *param_3)
 
 {
   float fVar1;
@@ -16309,15 +16331,15 @@ void FUN_00628960(undefined4 param_1,int param_2,float *param_3)
 
 
 
-// 00628b60  FUN_00628b60
+// 00628b60  Havok::CharacterPhantomGlue::vf0E
 
-void FUN_00628b60(int param_1,undefined4 param_2)
+void Havok::CharacterPhantomGlue::vf0E(int param_1,undefined4 param_2)
 
 {
   int iVar1;
   int in_ECX;
   
-  FUN_00612970(param_1,param_2);
+  SkeletonGlue::vf0E(param_1,param_2);
   if (((param_1 != 0) && (iVar1 = *(int *)(in_ECX + 0x18), iVar1 != 0)) &&
      (*(char *)(in_ECX + 0x1f) != '\0')) {
     FUN_00aa6b30((int)*(char *)(iVar1 + 0x20) + iVar1 + 0x10,1);
@@ -16330,15 +16352,15 @@ void FUN_00628b60(int param_1,undefined4 param_2)
 
 
 
-// 00628bb0  FUN_00628bb0
+// 00628bb0  Havok::CharacterPhantomGlue::vf0F
 
-void FUN_00628bb0(int param_1,undefined4 param_2)
+void Havok::CharacterPhantomGlue::vf0F(int param_1,undefined4 param_2)
 
 {
   int iVar1;
   int in_ECX;
   
-  FUN_00612a30(param_1,param_2);
+  SkeletonGlue::vf0F(param_1,param_2);
   if (((param_1 != 0) && (iVar1 = *(int *)(in_ECX + 0x18), iVar1 != 0)) &&
      (*(char *)(in_ECX + 0x1f) != '\0')) {
     FUN_00aa6b30((int)*(char *)(iVar1 + 0x20) + iVar1 + 0x10,1);
@@ -16351,15 +16373,15 @@ void FUN_00628bb0(int param_1,undefined4 param_2)
 
 
 
-// 00628c00  FUN_00628c00
+// 00628c00  Havok::CharacterPhantomGlue::vf10
 
-void FUN_00628c00(int param_1,undefined4 param_2,undefined4 param_3)
+void Havok::CharacterPhantomGlue::vf10(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int iVar1;
   int in_ECX;
   
-  FUN_00612af0(param_1,param_2,param_3);
+  SkeletonGlue::vf10(param_1,param_2,param_3);
   if (((param_1 != 0) && (iVar1 = *(int *)(in_ECX + 0x18), iVar1 != 0)) &&
      (*(char *)(in_ECX + 0x1f) != '\0')) {
     FUN_00aa6b30((int)*(char *)(iVar1 + 0x20) + iVar1 + 0x10,1);
@@ -16372,9 +16394,9 @@ void FUN_00628c00(int param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00628c60  FUN_00628c60
+// 00628c60  Havok::CharacterPhantomGlue::vf12
 
-void FUN_00628c60(int *param_1)
+void Havok::CharacterPhantomGlue::vf12(int *param_1)
 
 {
   int *in_ECX;
@@ -16388,9 +16410,9 @@ void FUN_00628c60(int *param_1)
 
 
 
-// 00628ca0  FUN_00628ca0
+// 00628ca0  Havok::CharacterPhantomGlue::vf2C
 
-void FUN_00628ca0(int *param_1,float *param_2)
+void Havok::CharacterPhantomGlue::vf2C(int *param_1,float *param_2)
 
 {
   float fVar1;
@@ -16584,9 +16606,9 @@ void FUN_00629350(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 006293f0  FUN_006293f0
+// 006293f0  Havok::CharacterPhantomGlue::vf18
 
-void FUN_006293f0(undefined4 param_1)
+void Havok::CharacterPhantomGlue::vf18(undefined4 param_1)
 
 {
   float *pfVar1;
@@ -16611,9 +16633,9 @@ void FUN_006293f0(undefined4 param_1)
 
 
 
-// 006294c0  FUN_006294c0
+// 006294c0  Havok::CharacterPhantomGlue::vf1B
 
-void FUN_006294c0(undefined4 param_1,undefined4 param_2,float param_3)
+void Havok::CharacterPhantomGlue::vf1B(undefined4 param_1,undefined4 param_2,float param_3)
 
 {
   float fVar1;
@@ -16666,10 +16688,11 @@ void FUN_006294c0(undefined4 param_1,undefined4 param_2,float param_3)
 
 
 
-// 00629750  FUN_00629750
+// 00629750  Havok::CharacterPhantomGlue::vf1D
 
-void FUN_00629750(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5,float param_6)
+void Havok::CharacterPhantomGlue::vf1D
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,float param_6)
 
 {
   float fVar1;
@@ -16722,11 +16745,11 @@ void FUN_00629750(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00629a00  FUN_00629a00
+// 00629a00  Havok::CharacterPhantomGlue::vf19
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00629a00(float *param_1,float param_2)
+void Havok::CharacterPhantomGlue::vf19(float *param_1,float param_2)
 
 {
   float fVar1;
@@ -16780,9 +16803,9 @@ LAB_00629c58:
 
 
 
-// 00629cb0  FUN_00629cb0
+// 00629cb0  Havok::CharacterPhantomGlue::vf24
 
-void FUN_00629cb0(short *param_1)
+void Havok::CharacterPhantomGlue::vf24(short *param_1)
 
 {
   uint uVar1;
@@ -16861,26 +16884,9 @@ void FUN_00629eb0(int param_1)
 
 
 
-// 00629ee0  FUN_00629ee0
+// 00629ee0  hkCharacterStateClimbing::vf00
 
-void FUN_00629ee0(byte param_1)
-
-{
-  undefined4 *in_ECX;
-  
-  *in_ECX = hkBaseObject::vftable;
-  if ((param_1 & 1) != 0) {
-    TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x32);
-  }
-  return;
-}
-
-
-
-// 00629f20  FUN_00629f20
-
-void FUN_00629f20(byte param_1)
+void hkCharacterStateClimbing::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -16895,24 +16901,41 @@ void FUN_00629f20(byte param_1)
 
 
 
-// 00629f70  FUN_00629f70
+// 00629f20  hkCharacterState::vf00
 
-void FUN_00629f70(void)
+void hkCharacterState::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  FUN_00b65a50();
-  *in_ECX = Havok::BadgerCharacterStateInAir::vftable;
+  *in_ECX = hkBaseObject::vftable;
+  if ((param_1 & 1) != 0) {
+    TlsGetValue(DAT_0195b754);
+    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x32);
+  }
+  return;
+}
+
+
+
+// 00629f70  Havok::BadgerCharacterStateInAir::ctor_dtor
+
+void Havok::BadgerCharacterStateInAir::ctor_dtor(void)
+
+{
+  undefined4 *in_ECX;
+  
+  hkCharacterStateInAir::ctor_dtor();
+  *in_ECX = vftable;
   in_ECX[4] = 0x41000000;
   return;
 }
 
 
 
-// 00629fa0  FUN_00629fa0
+// 00629fa0  Havok::BadgerCharacterStateInAir::vf00
 
-void FUN_00629fa0(byte param_1)
+void Havok::BadgerCharacterStateInAir::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -16927,57 +16950,26 @@ void FUN_00629fa0(byte param_1)
 
 
 
-// 00629fe0  FUN_00629fe0
+// 00629fe0  Havok::BadgerCharacterStateOnGround::ctor_dtor
 
-void FUN_00629fe0(void)
+void Havok::BadgerCharacterStateOnGround::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
-  FUN_00b65d70();
+  hkCharacterStateOnGround::ctor_dtor();
   *(undefined1 *)(in_ECX + 6) = 0;
   *(undefined1 *)((int)in_ECX + 0x19) = 0;
-  *in_ECX = Havok::BadgerCharacterStateOnGround::vftable;
+  *in_ECX = vftable;
   in_ECX[5] = 0x41000000;
   return;
 }
 
 
 
-// 0062a020  FUN_0062a020
+// 0062a020  Havok::BadgerCharacterStateOnGround::vf00
 
-void FUN_0062a020(byte param_1)
-
-{
-  undefined4 *in_ECX;
-  
-  *in_ECX = hkBaseObject::vftable;
-  if ((param_1 & 1) != 0) {
-    TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x32);
-  }
-  return;
-}
-
-
-
-// 0062a060  FUN_0062a060
-
-void FUN_0062a060(void)
-
-{
-  undefined4 *in_ECX;
-  
-  FUN_00b665b0();
-  *in_ECX = Havok::BadgerCharacterStateJumping::vftable;
-  return;
-}
-
-
-
-// 0062a090  FUN_0062a090
-
-void FUN_0062a090(byte param_1)
+void Havok::BadgerCharacterStateOnGround::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -16992,9 +16984,23 @@ void FUN_0062a090(byte param_1)
 
 
 
-// 0062a0f0  FUN_0062a0f0
+// 0062a060  Havok::BadgerCharacterStateJumping::ctor_dtor
 
-void FUN_0062a0f0(byte param_1)
+void Havok::BadgerCharacterStateJumping::ctor_dtor(void)
+
+{
+  undefined4 *in_ECX;
+  
+  hkCharacterStateJumping::ctor_dtor();
+  *in_ECX = vftable;
+  return;
+}
+
+
+
+// 0062a090  Havok::BadgerCharacterStateJumping::vf00
+
+void Havok::BadgerCharacterStateJumping::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -17009,9 +17015,26 @@ void FUN_0062a0f0(byte param_1)
 
 
 
-// 0062a170  FUN_0062a170
+// 0062a0f0  Havok::BadgerCharacterStateClimbing::vf00
 
-void FUN_0062a170(byte param_1)
+void Havok::BadgerCharacterStateClimbing::vf00(byte param_1)
+
+{
+  undefined4 *in_ECX;
+  
+  *in_ECX = hkBaseObject::vftable;
+  if ((param_1 & 1) != 0) {
+    TlsGetValue(DAT_0195b754);
+    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x32);
+  }
+  return;
+}
+
+
+
+// 0062a170  Havok::CharacterListener::vf00
+
+void Havok::CharacterListener::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -17289,26 +17312,9 @@ LAB_0062aa12:
 
 
 
-// 0062aec0  FUN_0062aec0
+// 0062aec0  Havok::BadgerCharacterStateGrapplePulling::vf00
 
-void FUN_0062aec0(byte param_1)
-
-{
-  undefined4 *in_ECX;
-  
-  *in_ECX = hkBaseObject::vftable;
-  if ((param_1 & 1) != 0) {
-    TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x32);
-  }
-  return;
-}
-
-
-
-// 0062af00  FUN_0062af00
-
-void FUN_0062af00(byte param_1)
+void Havok::BadgerCharacterStateGrapplePulling::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -17323,9 +17329,26 @@ void FUN_0062af00(byte param_1)
 
 
 
-// 0062af40  FUN_0062af40
+// 0062af00  Havok::BadgerCharacterStateGrappleAttached::vf00
 
-void FUN_0062af40(undefined4 param_1,float *param_2,float *param_3)
+void Havok::BadgerCharacterStateGrappleAttached::vf00(byte param_1)
+
+{
+  undefined4 *in_ECX;
+  
+  *in_ECX = hkBaseObject::vftable;
+  if ((param_1 & 1) != 0) {
+    TlsGetValue(DAT_0195b754);
+    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x32);
+  }
+  return;
+}
+
+
+
+// 0062af40  Havok::BadgerCharacterStateInAir::vf05
+
+void Havok::BadgerCharacterStateInAir::vf05(undefined4 param_1,float *param_2,float *param_3)
 
 {
   int in_ECX;
@@ -17424,9 +17447,9 @@ void FUN_0062af40(undefined4 param_1,float *param_2,float *param_3)
 
 
 
-// 0062b3e0  FUN_0062b3e0
+// 0062b3e0  Havok::BadgerCharacterStateOnGround::vf05
 
-void FUN_0062b3e0(undefined4 param_1,float *param_2,float *param_3)
+void Havok::BadgerCharacterStateOnGround::vf05(undefined4 param_1,float *param_2,float *param_3)
 
 {
   float fVar1;
@@ -17561,9 +17584,9 @@ void FUN_0062b3e0(undefined4 param_1,float *param_2,float *param_3)
 
 
 
-// 0062baa0  FUN_0062baa0
+// 0062baa0  Havok::BadgerCharacterStateClimbing::vf05
 
-void FUN_0062baa0(undefined4 param_1,float *param_2,float *param_3)
+void Havok::BadgerCharacterStateClimbing::vf05(undefined4 param_1,float *param_2,float *param_3)
 
 {
   float fVar1;
@@ -17746,9 +17769,9 @@ void FUN_0062baa0(undefined4 param_1,float *param_2,float *param_3)
 
 
 
-// 0062c3c0  FUN_0062c3c0
+// 0062c3c0  Havok::CharacterPhantomCollector::vf01
 
-void FUN_0062c3c0(int param_1)
+void Havok::CharacterPhantomCollector::vf01(int param_1)
 
 {
   int iVar1;
@@ -17773,15 +17796,15 @@ void FUN_0062c3c0(int param_1)
       piVar4 = piVar4 + 4;
     } while (iVar3 < iVar1);
   }
-  FUN_00a6da40(param_1);
+  hkAllCdPointCollector::vf01(param_1);
   return;
 }
 
 
 
-// 0062c410  FUN_0062c410
+// 0062c410  Havok::CharacterPhantomGlue::ctor_dtor
 
-void FUN_0062c410(void)
+void Havok::CharacterPhantomGlue::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -17796,7 +17819,7 @@ void FUN_0062c410(void)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *in_ECX = Havok::CharacterPhantomGlue::vftable;
+  *in_ECX = vftable;
   local_4 = 1;
   if (in_ECX[0x12] != 0) {
     FUN_00b59e30(in_ECX[0x1a]);
@@ -17819,16 +17842,16 @@ void FUN_0062c410(void)
     FUN_00466680(in_ECX[0x25],DAT_011e86d8);
   }
   local_4 = 0xffffffff;
-  FUN_00614540();
+  SkeletonGlue::ctor_dtor();
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 0062c4e0  FUN_0062c4e0
+// 0062c4e0  Havok::CharacterPhantomGlue::vf32
 
-undefined1 FUN_0062c4e0(void)
+undefined1 Havok::CharacterPhantomGlue::vf32(void)
 
 {
   return 0;
@@ -17836,9 +17859,10 @@ undefined1 FUN_0062c4e0(void)
 
 
 
-// 0062c4f0  FUN_0062c4f0
+// 0062c4f0  Havok::CharacterPhantomGlue::vf27
 
-void FUN_0062c4f0(int *param_1,float *param_2,float *param_3,undefined4 param_4)
+void Havok::CharacterPhantomGlue::vf27
+               (int *param_1,float *param_2,float *param_3,undefined4 param_4)
 
 {
   int *piVar1;
@@ -17890,9 +17914,9 @@ void FUN_0062c4f0(int *param_1,float *param_2,float *param_3,undefined4 param_4)
 
 
 
-// 0062c770  FUN_0062c770
+// 0062c770  Havok::BadgerCharacterStateGrapplePulling::ctor_dtor
 
-void FUN_0062c770(void)
+void Havok::BadgerCharacterStateGrapplePulling::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -17915,14 +17939,14 @@ void FUN_0062c770(void)
   iVar2 = FUN_00a49c70(0x34,0x32);
   *(undefined2 *)(iVar2 + 4) = 0x34;
   local_4 = 0;
-  puVar3 = (undefined4 *)FUN_00b66610(uVar1);
+  puVar3 = (undefined4 *)hkCharacterStateManager::ctor_dtor(uVar1);
   local_4 = 0xffffffff;
   TlsGetValue(DAT_0195b754);
   puVar4 = (undefined4 *)FUN_00a49c70(0x1c,0x32);
   *(undefined2 *)(puVar4 + 1) = 0x1c;
   local_4 = 1;
-  FUN_00b65d70();
-  *puVar4 = Havok::BadgerCharacterStateOnGround::vftable;
+  hkCharacterStateOnGround::ctor_dtor();
+  *puVar4 = BadgerCharacterStateOnGround::vftable;
   puVar4[5] = 0x41000000;
   *(undefined1 *)(puVar4 + 6) = 0;
   *(undefined1 *)((int)puVar4 + 0x19) = 0;
@@ -17933,8 +17957,8 @@ void FUN_0062c770(void)
   puVar4 = (undefined4 *)FUN_00a49c70(0x14,0x32);
   *(undefined2 *)(puVar4 + 1) = 0x14;
   local_4 = 2;
-  FUN_00b65a50();
-  *puVar4 = Havok::BadgerCharacterStateInAir::vftable;
+  hkCharacterStateInAir::ctor_dtor();
+  *puVar4 = BadgerCharacterStateInAir::vftable;
   puVar4[4] = 0x41000000;
   local_4 = 0xffffffff;
   *(undefined4 **)(in_ECX + 0x54) = puVar4;
@@ -17943,8 +17967,8 @@ void FUN_0062c770(void)
   puVar4 = (undefined4 *)FUN_00a49c70(0x10,0x32);
   *(undefined2 *)(puVar4 + 1) = 0x10;
   local_4 = 3;
-  FUN_00b665b0();
-  *puVar4 = Havok::BadgerCharacterStateJumping::vftable;
+  hkCharacterStateJumping::ctor_dtor();
+  *puVar4 = BadgerCharacterStateJumping::vftable;
   local_4 = 0xffffffff;
   *(undefined4 **)(in_ECX + 0x58) = puVar4;
   FUN_00b666a0(puVar4,1);
@@ -17952,28 +17976,28 @@ void FUN_0062c770(void)
   puVar4 = (undefined4 *)FUN_00a49c70(0x14,0x32);
   *(undefined2 *)(puVar4 + 1) = 0x14;
   *(undefined2 *)((int)puVar4 + 6) = 1;
-  *puVar4 = Havok::BadgerCharacterStateClimbing::vftable;
+  *puVar4 = BadgerCharacterStateClimbing::vftable;
   *(undefined4 **)(in_ECX + 0x5c) = puVar4;
   FUN_00b666a0(puVar4,3);
   TlsGetValue(DAT_0195b754);
   puVar4 = (undefined4 *)FUN_00a49c70(8,0x32);
   *(undefined2 *)(puVar4 + 1) = 8;
   *(undefined2 *)((int)puVar4 + 6) = 1;
-  *puVar4 = Havok::BadgerCharacterStateGrapplePulling::vftable;
+  *puVar4 = vftable;
   *(undefined4 **)(in_ECX + 0x60) = puVar4;
   FUN_00b666a0(puVar4,5);
   TlsGetValue(DAT_0195b754);
   puVar4 = (undefined4 *)FUN_00a49c70(8,0x32);
   *(undefined2 *)(puVar4 + 1) = 8;
   *(undefined2 *)((int)puVar4 + 6) = 1;
-  *puVar4 = Havok::BadgerCharacterStateGrappleAttached::vftable;
+  *puVar4 = BadgerCharacterStateGrappleAttached::vftable;
   *(undefined4 **)(in_ECX + 100) = puVar4;
   FUN_00b666a0(puVar4,6);
   TlsGetValue(DAT_0195b754);
   iVar2 = FUN_00a49c70(0x10,0x32);
   *(undefined2 *)(iVar2 + 4) = 0x10;
   local_4 = 4;
-  uVar5 = FUN_00b65880(puVar3,0);
+  uVar5 = hkCharacterContext::ctor_dtor(puVar3,0);
   *(undefined4 *)(in_ECX + 0x4c) = uVar5;
   local_4 = 0xffffffff;
   if ((*(short *)(puVar3 + 1) != 0) &&
@@ -17987,9 +18011,9 @@ void FUN_0062c770(void)
 
 
 
-// 0062c9e0  FUN_0062c9e0
+// 0062c9e0  Havok::CharacterPhantomGlue::vf14
 
-void FUN_0062c9e0(undefined4 param_1,undefined4 param_2)
+void Havok::CharacterPhantomGlue::vf14(undefined4 param_1,undefined4 param_2)
 
 {
   code *pcVar1;
@@ -18006,7 +18030,7 @@ void FUN_0062c9e0(undefined4 param_1,undefined4 param_2)
       return;
     }
   }
-  FUN_006139e0(param_1,param_2);
+  SkeletonGlue::vf14(param_1,param_2);
   FUN_00480b20(param_2);
   FUN_00ac1810();
   FUN_00aa4990(*(undefined4 *)(in_ECX + 0x18));
@@ -18019,9 +18043,10 @@ void FUN_0062c9e0(undefined4 param_1,undefined4 param_2)
 
 
 
-// 0062ca50  FUN_0062ca50
+// 0062ca50  Havok::CharacterPhantomGlue::vf15
 
-void FUN_0062ca50(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void Havok::CharacterPhantomGlue::vf15
+               (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   char cVar1;
@@ -18032,7 +18057,7 @@ void FUN_0062ca50(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
   undefined1 local_30 [16];
   undefined1 local_20 [28];
   
-  FUN_00614910(param_1,param_2,param_3,param_4);
+  SkeletonGlue::vf15(param_1,param_2,param_3,param_4);
   local_3c = *(undefined4 *)(param_1 + 0x24);
   local_38 = *(undefined4 *)(param_1 + 0x28);
   local_34 = *(undefined4 *)(param_1 + 0x2c);
@@ -18060,9 +18085,9 @@ void FUN_0062ca50(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
 
 
 
-// 0062cb60  FUN_0062cb60
+// 0062cb60  Havok::CharacterPhantomGlue::vf22
 
-void FUN_0062cb60(int *param_1)
+void Havok::CharacterPhantomGlue::vf22(int *param_1)
 
 {
   float fVar1;
@@ -18409,7 +18434,7 @@ undefined4 FUN_0062d0b0(undefined4 param_1,int *param_2,undefined4 param_3,undef
   iStack_78 = FUN_00a49c70(0xc0,0x32);
   *(undefined2 *)(iStack_78 + 4) = 0xc0;
   uStack_64 = 0;
-  uVar1 = FUN_00b5a700(&uStack_100);
+  uVar1 = hkEntityListener::ctor_dtor(&uStack_100);
   uStack_64 = 0xffffffff;
   FUN_00ac1820();
   ExceptionList = pvStack_6c;
@@ -18418,11 +18443,11 @@ undefined4 FUN_0062d0b0(undefined4 param_1,int *param_2,undefined4 param_3,undef
 
 
 
-// 0062d320  FUN_0062d320
+// 0062d320  std::bad_alloc::ctor_dtor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_0062d320(void *param_1)
+void std::bad_alloc::ctor_dtor(void *param_1)
 
 {
   uint uVar1;
@@ -18441,7 +18466,7 @@ void FUN_0062d320(void *param_1)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_1a + -0x12);
   ExceptionList = &local_c;
-  FUN_00614950(param_1);
+  Havok::SkeletonGlue::ctor_dtor(param_1);
   *in_ECX = Havok::CharacterPhantomGlue::vftable;
   in_ECX[0x25] = 0;
   in_ECX[0x26] = 0;
@@ -18484,7 +18509,7 @@ void FUN_0062d320(void *param_1)
   puVar2 = (undefined4 *)FUN_004665d0(8,DAT_011e86d8);
   if (puVar2 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f52fc,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -18492,7 +18517,7 @@ void FUN_0062d320(void *param_1)
   puVar2[1] = 0;
   puVar2[1] = in_ECX[1];
   in_ECX[0x1a] = puVar2;
-  FUN_0062c770(uVar1);
+  Havok::BadgerCharacterStateGrapplePulling::ctor_dtor(uVar1);
   in_ECX[0x27] = 0x40400000;
   in_ECX[0x28] = 0x42200000;
   in_ECX[0x29] = 0x3dcccccd;
@@ -18503,7 +18528,7 @@ void FUN_0062d320(void *param_1)
     ExceptionList = local_c;
     return;
   }
-  param_1 = (void *)thunk_FUN_00402a00(0xd0,&DAT_011e86e0);
+  param_1 = (void *)ctor_dtor(0xd0,&DAT_011e86e0);
   if (param_1 == (void *)0x0) {
     param_1 = (void *)0x0;
   }
@@ -18536,14 +18561,14 @@ LAB_0062d5a1:
 
 
 
-// 0062d5e0  FUN_0062d5e0
+// 0062d5e0  Havok::CharacterPhantomGlue::vf00
 
-void FUN_0062d5e0(byte param_1)
+void Havok::CharacterPhantomGlue::vf00(byte param_1)
 
 {
   undefined4 in_ECX;
   
-  FUN_0062c410();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
                     /* WARNING: Subroutine does not return */
     FUN_00466680(in_ECX,DAT_011e86d8);
@@ -18553,9 +18578,9 @@ void FUN_0062d5e0(byte param_1)
 
 
 
-// 0062d610  FUN_0062d610
+// 0062d610  Havok::CharacterPhantomGlue::vf01
 
-void FUN_0062d610(int *param_1,uint *param_2,int param_3)
+void Havok::CharacterPhantomGlue::vf01(int *param_1,uint *param_2,int param_3)
 
 {
   undefined4 uVar1;
@@ -18594,7 +18619,7 @@ void FUN_0062d610(int *param_1,uint *param_2,int param_3)
   
   iVar2 = param_3;
   uVar1 = FUN_0048dec0(param_2,DAT_01279fc4);
-  FUN_006146e0(param_1,uVar1,iVar2);
+  SkeletonGlue::vf01(param_1,uVar1,iVar2);
   if (*(int *)(param_3 + 0xc) < 1) {
     uVar1 = FUN_0060f610(0,param_1,param_3);
     *(undefined4 *)(in_ECX + 0x18) = uVar1;
@@ -18608,7 +18633,7 @@ void FUN_0062d610(int *param_1,uint *param_2,int param_3)
         *(undefined4 *)(in_ECX + 0x8c) = uVar1;
         FUN_0061b220(in_ECX);
         local_94 = DAT_012790c4;
-        FUN_00623760(DAT_012790c4,param_3);
+        std::bad_alloc::ctor_dtor(DAT_012790c4,param_3);
         FUN_00621900(local_94,param_3);
       }
     }
@@ -18658,9 +18683,9 @@ void FUN_0062d610(int *param_1,uint *param_2,int param_3)
 
 
 
-// 0062d8b0  FUN_0062d8b0
+// 0062d8b0  Havok::CharacterPhantomGlue::vf02
 
-void FUN_0062d8b0(int *param_1,int param_2)
+void Havok::CharacterPhantomGlue::vf02(int *param_1,int param_2)
 
 {
   int iVar1;
@@ -18669,7 +18694,7 @@ void FUN_0062d8b0(int *param_1,int param_2)
   
   iVar1 = param_2;
   *(undefined1 *)(in_ECX + 0x1e) = 1;
-  FUN_006128a0(param_1,param_2);
+  SkeletonGlue::vf02(param_1,param_2);
   if (*(int *)(iVar1 + 0xc) < 1) {
     FUN_0060f5a0(param_1,*(undefined4 *)(in_ECX + 0x18));
     FUN_0062cf00(param_1,*(undefined4 *)(in_ECX + 0x48));
@@ -18687,9 +18712,9 @@ void FUN_0062d8b0(int *param_1,int param_2)
 
 
 
-// 0062d960  FUN_0062d960
+// 0062d960  Havok::CharacterPhantomGlue::vf25
 
-void FUN_0062d960(int param_1)
+void Havok::CharacterPhantomGlue::vf25(int param_1)
 
 {
   ushort *puVar1;
@@ -18779,9 +18804,9 @@ void FUN_0062d960(int param_1)
 
 
 
-// 0062dbf0  FUN_0062dbf0
+// 0062dbf0  std::bad_alloc::ctor_dtor
 
-void FUN_0062dbf0(void)
+void std::bad_alloc::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -18801,7 +18826,7 @@ void FUN_0062dbf0(void)
   puVar1 = (undefined4 *)FUN_004665d0(0x24,DAT_012768f0);
   if (puVar1 == (undefined4 *)0x0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f52fc,1);
-    local_18[0] = std::bad_alloc::vftable;
+    local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
@@ -18810,7 +18835,7 @@ void FUN_0062dbf0(void)
   FUN_00467320(L"Havok::CharacterPhantomGlue");
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
-  FUN_00488db0(local_24,DAT_01279f48,9,0x1b,3,&DAT_00f31210);
+  Connect::ClassData::ctor_dtor(local_24,DAT_01279f48,9,0x1b,3,&DAT_00f31210);
   *puVar1 = Connect::NodeClassData::vftable;
   puVar1[8] = &LAB_0062dbc0;
   DAT_01279fc4 = puVar1;
@@ -18827,9 +18852,9 @@ void FUN_0062dbf0(void)
 
 
 
-// 0062dcf0  FUN_0062dcf0
+// 0062dcf0  Havok::CharacterPhantomGlue::vf13
 
-void FUN_0062dcf0(int param_1,int param_2)
+void Havok::CharacterPhantomGlue::vf13(int param_1,int param_2)
 
 {
   code *pcVar1;
@@ -18855,7 +18880,7 @@ void FUN_0062dcf0(int param_1,int param_2)
     (*pcVar1)();
     return;
   }
-  FUN_006138a0(param_1,param_2);
+  SkeletonGlue::vf13(param_1,param_2);
   FUN_00aa5950(*(undefined4 *)(in_ECX + 0x18));
   if (param_2 == 0) {
     local_40 = 0;
@@ -18864,8 +18889,8 @@ void FUN_0062dcf0(int param_1,int param_2)
     local_40 = *(undefined4 *)(param_2 + 4);
   }
   iVar2 = *(int *)(param_1 + 0x188);
-  iVar3 = FUN_0046c7b0(iVar2,*(undefined4 *)(iVar2 + 4),&local_40);
-  FUN_0046c390(1);
+  iVar3 = std::bad_alloc::ctor_dtor(iVar2,*(undefined4 *)(iVar2 + 4),&local_40);
+  std::length_error::ctor_dtor(1);
   *(int *)(iVar2 + 4) = iVar3;
   **(int **)(iVar3 + 4) = iVar3;
   uVar4 = *(uint *)(param_2 + 0x60) & 0xffff;
@@ -18905,9 +18930,9 @@ void FUN_0062df10(undefined4 *param_1)
 
 
 
-// 0062df30  FUN_0062df30
+// 0062df30  std::bad_alloc::ctor_dtor
 
-void FUN_0062df30(int param_1)
+void std::bad_alloc::ctor_dtor(int param_1)
 
 {
   undefined4 *puVar1;
@@ -18917,7 +18942,7 @@ void FUN_0062df30(int param_1)
     puVar1 = (undefined4 *)FUN_004665d0(0x18,DAT_01279f28);
     if (puVar1 == (undefined4 *)0x0) {
       std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_010f5570,1);
-      local_c[0] = std::bad_alloc::vftable;
+      local_c[0] = vftable;
                     /* WARNING: Subroutine does not return */
       _CxxThrowException(local_c,(ThrowInfo *)&DAT_01050758);
     }
@@ -18983,9 +19008,9 @@ void FUN_0062e010(int param_1)
 
 
 
-// 0062e030  FUN_0062e030
+// 0062e030  std::bad_alloc::ctor_dtor
 
-void FUN_0062e030(int *param_1)
+void std::bad_alloc::ctor_dtor(int *param_1)
 
 {
   int *piVar1;
@@ -19005,7 +19030,7 @@ void FUN_0062e030(int *param_1)
   puVar2 = (undefined4 *)FUN_004665d0(0x18,DAT_011e86d8);
   if (puVar2 == (undefined4 *)0x0) {
     std::exception::exception((exception *)appuStack_14,&PTR_s_bad_allocation_010f5570,1);
-    appuStack_14[0] = std::bad_alloc::vftable;
+    appuStack_14[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(appuStack_14,(ThrowInfo *)&DAT_01050758);
   }
@@ -19067,7 +19092,7 @@ void FUN_0062e1f0(undefined4 param_1,int param_2,undefined4 param_3)
   int iVar2;
   int iVar3;
   
-  FUN_0062e030(param_1,param_2,param_3);
+  std::bad_alloc::ctor_dtor(param_1,param_2,param_3);
   iVar1 = *(int *)(param_2 + 0xc);
   while( true ) {
     if (iVar1 == 10) {
@@ -19086,7 +19111,7 @@ void FUN_0062e1f0(undefined4 param_1,int param_2,undefined4 param_3)
     }
     if (iVar1 != 0x1c) break;
     param_2 = *(int *)(param_2 + 0x14);
-    FUN_0062e030(param_1,param_2,param_3);
+    std::bad_alloc::ctor_dtor(param_1,param_2,param_3);
     iVar1 = *(int *)(param_2 + 0xc);
   }
   return;
@@ -19094,9 +19119,9 @@ void FUN_0062e1f0(undefined4 param_1,int param_2,undefined4 param_3)
 
 
 
-// 0062e360  FUN_0062e360
+// 0062e360  std::bad_alloc::ctor_dtor
 
-undefined4 * FUN_0062e360(int *param_1)
+undefined4 * std::bad_alloc::ctor_dtor(int *param_1)
 
 {
   uint uVar1;
@@ -19118,20 +19143,20 @@ undefined4 * FUN_0062e360(int *param_1)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   (**(code **)(*param_1 + 0x18))(local_94,4,DAT_01106d90 ^ (uint)(local_94 + -0x10));
-  FUN_00b48180();
+  hkBinaryPackfileReader::BinaryPackfileData::ctor_dtor();
   param_1[4] = param_1[4] + 0xc;
   uVar1 = param_1[4];
   local_c = (void *)0x0;
   if ((uint)param_1[5] < uVar1) {
     param_1[5] = uVar1;
   }
-  FUN_00b47520(uVar1,unaff_EBP);
+  hkBinaryPackfileReader::vf0A(uVar1,unaff_EBP);
   param_1[4] = param_1[4] + unaff_EBP;
   if ((uint)param_1[5] < (uint)param_1[4]) {
     param_1[5] = param_1[4];
   }
   uVar2 = FUN_00a4c2c0();
-  uVar2 = FUN_00b49c80(uVar2);
+  uVar2 = hkPackfileReader::vf04(uVar2);
   iVar3 = (**(code **)(iStack_8c + 0x24))();
   if (*(short *)(iVar3 + 4) != 0) {
     *(short *)(iVar3 + 6) = *(short *)(iVar3 + 6) + 1;
@@ -19148,16 +19173,16 @@ undefined4 * FUN_0062e360(int *param_1)
   puVar4[2] = 0;
   FUN_0062e1f0(param_1,uVar2,unaff_retaddr);
   local_c = (void *)0xffffffff;
-  FUN_00b48200();
+  hkBaseObject::ctor_dtor();
   ExceptionList = pvStack_14;
   return puVar4;
 }
 
 
 
-// 0062e500  FUN_0062e500
+// 0062e500  w_TlsGetValue
 
-void FUN_0062e500(void)
+void w_TlsGetValue(void)
 
 {
   int iVar1;
@@ -19276,9 +19301,9 @@ undefined4 FUN_0062e6d0(undefined4 param_1,undefined4 param_2,undefined4 param_3
 
 
 
-// 0062e710  FUN_0062e710
+// 0062e710  Havok::CollisionListener::vf00
 
-void FUN_0062e710(int param_1)
+void Havok::CollisionListener::vf00(int param_1)
 
 {
   int iVar1;

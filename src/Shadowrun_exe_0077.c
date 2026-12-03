@@ -5,7 +5,7 @@
 void Unwind_00e57888(void)
 
 {
-  FUN_0077c6f0();
+  Generic::Obfuscated::ctor_dtor();
   return;
 }
 
@@ -16,7 +16,7 @@ void Unwind_00e57888(void)
 void Unwind_00e57890(void)
 
 {
-  FUN_0077c6f0();
+  Generic::Obfuscated::ctor_dtor();
   return;
 }
 
@@ -27,7 +27,7 @@ void Unwind_00e57890(void)
 void Unwind_00e578c0(void)
 
 {
-  FUN_008e4320();
+  sr::Object::ctor_dtor();
   return;
 }
 
@@ -466,7 +466,7 @@ void Unwind_00e57b30(void)
 void Unwind_00e57b60(void)
 
 {
-  FUN_004d0750();
+  Adept::SectorMap::ctor_dtor();
   return;
 }
 
@@ -521,7 +521,7 @@ void Unwind_00e57b92(void)
 void Unwind_00e57bc0(void)
 
 {
-  thunk_FUN_004025b0();
+  w_LeaveCriticalSection();
   return;
 }
 
@@ -532,7 +532,7 @@ void Unwind_00e57bc0(void)
 void Unwind_00e57bf0(void)
 
 {
-  FUN_004d0750();
+  Adept::SectorMap::ctor_dtor();
   return;
 }
 
@@ -628,7 +628,7 @@ void Unwind_00e57c8b(void)
 void Unwind_00e57cc0(void)
 
 {
-  FUN_00484c20();
+  IO::Stream::ctor_dtor();
   return;
 }
 
@@ -771,7 +771,7 @@ void Unwind_00e57db0(void)
 void Unwind_00e57de0(void)
 
 {
-  FUN_0076d440();
+  DirectX::DeviceBinding::ctor_dtor();
   return;
 }
 
@@ -782,7 +782,7 @@ void Unwind_00e57de0(void)
 void Unwind_00e57dee(void)
 
 {
-  FUN_0076d440();
+  DirectX::DeviceBinding::ctor_dtor();
   return;
 }
 
@@ -793,7 +793,7 @@ void Unwind_00e57dee(void)
 void Unwind_00e57dfc(void)
 
 {
-  FUN_0076d440();
+  DirectX::DeviceBinding::ctor_dtor();
   return;
 }
 
@@ -804,7 +804,7 @@ void Unwind_00e57dfc(void)
 void Unwind_00e57e0a(void)
 
 {
-  FUN_0076d440();
+  DirectX::DeviceBinding::ctor_dtor();
   return;
 }
 
@@ -815,7 +815,7 @@ void Unwind_00e57e0a(void)
 void Unwind_00e57e18(void)
 
 {
-  FUN_0076d440();
+  DirectX::DeviceBinding::ctor_dtor();
   return;
 }
 
@@ -826,7 +826,7 @@ void Unwind_00e57e18(void)
 void Unwind_00e57e26(void)
 
 {
-  FUN_0076d440();
+  DirectX::DeviceBinding::ctor_dtor();
   return;
 }
 
@@ -837,7 +837,7 @@ void Unwind_00e57e26(void)
 void Unwind_00e57e34(void)
 
 {
-  FUN_0076aca0();
+  DirectX::JoystickSwitchBinding::ctor_dtor();
   return;
 }
 
@@ -848,7 +848,7 @@ void Unwind_00e57e34(void)
 void Unwind_00e57e42(void)
 
 {
-  FUN_0076aca0();
+  DirectX::JoystickSwitchBinding::ctor_dtor();
   return;
 }
 
@@ -859,7 +859,7 @@ void Unwind_00e57e42(void)
 void Unwind_00e57e50(void)
 
 {
-  FUN_0076aca0();
+  DirectX::JoystickSwitchBinding::ctor_dtor();
   return;
 }
 
@@ -870,7 +870,7 @@ void Unwind_00e57e50(void)
 void Unwind_00e57e5e(void)
 
 {
-  FUN_0076aca0();
+  DirectX::JoystickSwitchBinding::ctor_dtor();
   return;
 }
 
@@ -881,7 +881,7 @@ void Unwind_00e57e5e(void)
 void Unwind_00e57e6c(void)
 
 {
-  FUN_0076aca0();
+  DirectX::JoystickSwitchBinding::ctor_dtor();
   return;
 }
 
@@ -892,7 +892,7 @@ void Unwind_00e57e6c(void)
 void Unwind_00e57e7a(void)
 
 {
-  FUN_0076aca0();
+  DirectX::JoystickSwitchBinding::ctor_dtor();
   return;
 }
 
@@ -903,7 +903,7 @@ void Unwind_00e57e7a(void)
 void Unwind_00e57e88(void)
 
 {
-  FUN_0076aca0();
+  DirectX::JoystickSwitchBinding::ctor_dtor();
   return;
 }
 
@@ -914,7 +914,7 @@ void Unwind_00e57e88(void)
 void Unwind_00e57e96(void)
 
 {
-  FUN_0076aca0();
+  DirectX::JoystickSwitchBinding::ctor_dtor();
   return;
 }
 
@@ -925,7 +925,7 @@ void Unwind_00e57e96(void)
 void Unwind_00e57ea4(void)
 
 {
-  FUN_0076aca0();
+  DirectX::JoystickSwitchBinding::ctor_dtor();
   return;
 }
 
@@ -936,7 +936,7 @@ void Unwind_00e57ea4(void)
 void Unwind_00e57ed0(void)
 
 {
-  FUN_0076d440();
+  DirectX::DeviceBinding::ctor_dtor();
   return;
 }
 
@@ -947,7 +947,7 @@ void Unwind_00e57ed0(void)
 void Unwind_00e57ede(void)
 
 {
-  FUN_0076d440();
+  DirectX::DeviceBinding::ctor_dtor();
   return;
 }
 
@@ -958,7 +958,7 @@ void Unwind_00e57ede(void)
 void Unwind_00e57eec(void)
 
 {
-  FUN_0076d440();
+  DirectX::DeviceBinding::ctor_dtor();
   return;
 }
 
@@ -969,7 +969,7 @@ void Unwind_00e57eec(void)
 void Unwind_00e57efa(void)
 
 {
-  FUN_0076d440();
+  DirectX::DeviceBinding::ctor_dtor();
   return;
 }
 
@@ -980,7 +980,7 @@ void Unwind_00e57efa(void)
 void Unwind_00e57f08(void)
 
 {
-  FUN_0076d440();
+  DirectX::DeviceBinding::ctor_dtor();
   return;
 }
 
@@ -991,7 +991,7 @@ void Unwind_00e57f08(void)
 void Unwind_00e57f16(void)
 
 {
-  FUN_0076d440();
+  DirectX::DeviceBinding::ctor_dtor();
   return;
 }
 
@@ -1002,7 +1002,7 @@ void Unwind_00e57f16(void)
 void Unwind_00e57f24(void)
 
 {
-  FUN_0076aca0();
+  DirectX::JoystickSwitchBinding::ctor_dtor();
   return;
 }
 
@@ -1013,7 +1013,7 @@ void Unwind_00e57f24(void)
 void Unwind_00e57f32(void)
 
 {
-  FUN_0076aca0();
+  DirectX::JoystickSwitchBinding::ctor_dtor();
   return;
 }
 
@@ -1024,7 +1024,7 @@ void Unwind_00e57f32(void)
 void Unwind_00e57f40(void)
 
 {
-  FUN_0076aca0();
+  DirectX::JoystickSwitchBinding::ctor_dtor();
   return;
 }
 
@@ -1035,7 +1035,7 @@ void Unwind_00e57f40(void)
 void Unwind_00e57f4e(void)
 
 {
-  FUN_0076aca0();
+  DirectX::JoystickSwitchBinding::ctor_dtor();
   return;
 }
 
@@ -1046,7 +1046,7 @@ void Unwind_00e57f4e(void)
 void Unwind_00e57f5c(void)
 
 {
-  FUN_0076aca0();
+  DirectX::JoystickSwitchBinding::ctor_dtor();
   return;
 }
 
@@ -1057,7 +1057,7 @@ void Unwind_00e57f5c(void)
 void Unwind_00e57f6a(void)
 
 {
-  FUN_0076aca0();
+  DirectX::JoystickSwitchBinding::ctor_dtor();
   return;
 }
 
@@ -1068,7 +1068,7 @@ void Unwind_00e57f6a(void)
 void Unwind_00e57f78(void)
 
 {
-  FUN_0076aca0();
+  DirectX::JoystickSwitchBinding::ctor_dtor();
   return;
 }
 
@@ -1079,7 +1079,7 @@ void Unwind_00e57f78(void)
 void Unwind_00e57f86(void)
 
 {
-  FUN_0076aca0();
+  DirectX::JoystickSwitchBinding::ctor_dtor();
   return;
 }
 
@@ -1090,7 +1090,7 @@ void Unwind_00e57f86(void)
 void Unwind_00e57f94(void)
 
 {
-  FUN_0076aca0();
+  DirectX::JoystickSwitchBinding::ctor_dtor();
   return;
 }
 
@@ -1142,7 +1142,7 @@ void Unwind_00e57ffb(void)
 void Unwind_00e58030(void)
 
 {
-  FUN_00783ff0();
+  Generic::Obfuscated::ctor_dtor();
   return;
 }
 
@@ -1252,7 +1252,7 @@ void Unwind_00e58150(void)
 void Unwind_00e58180(void)
 
 {
-  thunk_FUN_004025b0();
+  w_LeaveCriticalSection();
   return;
 }
 
@@ -1274,7 +1274,7 @@ void Unwind_00e581b0(void)
 void Unwind_00e581e0(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -1285,7 +1285,7 @@ void Unwind_00e581e0(void)
 void Unwind_00e58220(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -1296,7 +1296,7 @@ void Unwind_00e58220(void)
 void Unwind_00e58260(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -1307,7 +1307,7 @@ void Unwind_00e58260(void)
 void Unwind_00e582a0(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -1377,7 +1377,7 @@ void Unwind_00e58337(void)
 void Unwind_00e58345(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -1388,7 +1388,7 @@ void Unwind_00e58345(void)
 void Unwind_00e58380(void)
 
 {
-  FUN_00783ff0();
+  Generic::Obfuscated::ctor_dtor();
   return;
 }
 
@@ -1443,7 +1443,7 @@ void Unwind_00e583d7(void)
 void Unwind_00e583e2(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -1454,7 +1454,7 @@ void Unwind_00e583e2(void)
 void Unwind_00e58420(void)
 
 {
-  FUN_006ee520();
+  PixelStorm::PixelStormSnapshot::ctor_dtor();
   return;
 }
 
@@ -1575,7 +1575,7 @@ void Unwind_00e584d0(void)
 void Unwind_00e58500(void)
 
 {
-  FUN_006ee520();
+  PixelStorm::PixelStormSnapshot::ctor_dtor();
   return;
 }
 
@@ -1762,7 +1762,7 @@ void Unwind_00e58660(void)
 void Unwind_00e5866b(void)
 
 {
-  thunk_FUN_004025b0();
+  w_LeaveCriticalSection();
   return;
 }
 
@@ -1894,7 +1894,7 @@ void Unwind_00e58770(void)
 void Unwind_00e5877b(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -2059,7 +2059,7 @@ void Unwind_00e58844(void)
 void Unwind_00e5884f(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -2191,7 +2191,7 @@ void Unwind_00e58970(void)
 void Unwind_00e58978(void)
 
 {
-  thunk_FUN_004025b0();
+  w_LeaveCriticalSection();
   return;
 }
 
@@ -2279,7 +2279,7 @@ void Unwind_00e58a60(void)
 void Unwind_00e58a68(void)
 
 {
-  thunk_FUN_004025b0();
+  w_LeaveCriticalSection();
   return;
 }
 
@@ -2370,7 +2370,7 @@ void Unwind_00e58b30(void)
 void Unwind_00e58b60(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -2403,7 +2403,7 @@ void Unwind_00e58bb0(void)
 void Unwind_00e58be0(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -2414,7 +2414,7 @@ void Unwind_00e58be0(void)
 void Unwind_00e58c20(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -2652,7 +2652,7 @@ void Unwind_00e58d68(void)
 void Unwind_00e58d90(void)
 
 {
-  FUN_006b9f90();
+  PixelStorm::Layer::ctor_dtor();
   return;
 }
 
@@ -2813,7 +2813,7 @@ void Unwind_00e58ecb(void)
 void Unwind_00e58f00(void)
 
 {
-  FUN_007e44c0();
+  sr::TechModel::ctor_dtor();
   return;
 }
 
@@ -2936,7 +2936,7 @@ void Unwind_00e58fcb(void)
 void Unwind_00e59000(void)
 
 {
-  FUN_007e3c00();
+  sr::MagicModel::ctor_dtor();
   return;
 }
 
@@ -3029,7 +3029,7 @@ void Unwind_00e5908b(void)
 void Unwind_00e590c0(void)
 
 {
-  FUN_007e3c00();
+  sr::MagicModel::ctor_dtor();
   return;
 }
 
@@ -3182,7 +3182,7 @@ void Unwind_00e591cb(void)
 void Unwind_00e59200(void)
 
 {
-  FUN_007e44c0();
+  sr::TechModel::ctor_dtor();
   return;
 }
 
@@ -3352,7 +3352,7 @@ void Unwind_00e592fb(void)
 void Unwind_00e59330(void)
 
 {
-  FUN_007e44c0();
+  sr::TechModel::ctor_dtor();
   return;
 }
 
@@ -3494,7 +3494,7 @@ void Unwind_00e5943b(void)
 void Unwind_00e59470(void)
 
 {
-  FUN_007e3c00();
+  sr::MagicModel::ctor_dtor();
   return;
 }
 
@@ -3636,7 +3636,7 @@ void Unwind_00e5957b(void)
 void Unwind_00e595b0(void)
 
 {
-  FUN_007e65a0();
+  sr::ComponentModel::ctor_dtor();
   return;
 }
 
@@ -3658,7 +3658,7 @@ void Unwind_00e595b8(void)
 void Unwind_00e595e0(void)
 
 {
-  FUN_007e65a0();
+  sr::ComponentModel::ctor_dtor();
   return;
 }
 
@@ -3710,7 +3710,7 @@ void Unwind_00e5961b(void)
 void Unwind_00e59650(void)
 
 {
-  FUN_007e6100();
+  sr::PhenomenaModel::ctor_dtor();
   return;
 }
 
@@ -3781,7 +3781,7 @@ void Unwind_00e596cb(void)
 void Unwind_00e59700(void)
 
 {
-  FUN_007e65a0();
+  sr::ComponentModel::ctor_dtor();
   return;
 }
 
@@ -3866,7 +3866,7 @@ void Unwind_00e5976b(void)
 void Unwind_00e597a0(void)
 
 {
-  FUN_0050c930();
+  Adept::ComponentModel::ctor_dtor();
   return;
 }
 
@@ -3888,7 +3888,7 @@ void Unwind_00e597a8(void)
 void Unwind_00e597d0(void)
 
 {
-  FUN_0050c930();
+  Adept::ComponentModel::ctor_dtor();
   return;
 }
 
@@ -3970,7 +3970,7 @@ void Unwind_00e5984b(void)
 void Unwind_00e59880(void)
 
 {
-  FUN_007f45c0();
+  sr::ObjectModel::ctor_dtor();
   return;
 }
 
@@ -4014,7 +4014,7 @@ void Unwind_00e598a4(void)
 void Unwind_00e598d0(void)
 
 {
-  FUN_007f45c0();
+  sr::ObjectModel::ctor_dtor();
   return;
 }
 
@@ -4088,7 +4088,7 @@ void Unwind_00e5992b(void)
 void Unwind_00e59960(void)
 
 {
-  FUN_007f45c0();
+  sr::ObjectModel::ctor_dtor();
   return;
 }
 
@@ -4220,7 +4220,7 @@ void Unwind_00e599f4(void)
 void Unwind_00e59a20(void)
 
 {
-  FUN_007f45c0();
+  sr::ObjectModel::ctor_dtor();
   return;
 }
 
@@ -4465,7 +4465,7 @@ void Unwind_00e59c9b(void)
 void Unwind_00e59cd0(void)
 
 {
-  FUN_007f45c0();
+  sr::ObjectModel::ctor_dtor();
   return;
 }
 
@@ -4754,7 +4754,7 @@ void Unwind_00e59e28(void)
 void Unwind_00e59e60(void)
 
 {
-  FUN_007f45c0();
+  sr::ObjectModel::ctor_dtor();
   return;
 }
 
@@ -5174,7 +5174,7 @@ void Unwind_00e5a0eb(void)
 void Unwind_00e5a120(void)
 
 {
-  FUN_0050c930();
+  Adept::ComponentModel::ctor_dtor();
   return;
 }
 
@@ -5288,7 +5288,7 @@ void Unwind_00e5a20b(void)
 void Unwind_00e5a240(void)
 
 {
-  FUN_006b8dd0();
+  PixelStorm::LayerInstance::ctor_dtor();
   return;
 }
 
@@ -5310,7 +5310,7 @@ void Unwind_00e5a248(void)
 void Unwind_00e5a280(void)
 
 {
-  FUN_006b8dd0();
+  PixelStorm::LayerInstance::ctor_dtor();
   return;
 }
 
@@ -5609,7 +5609,7 @@ void Unwind_00e5a51b(void)
 void Unwind_00e5a550(void)
 
 {
-  FUN_0076df50();
+  sr::ControllerProfile::ctor_dtor();
   return;
 }
 
@@ -5831,7 +5831,7 @@ void Unwind_00e5a760(void)
 void Unwind_00e5a790(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -5855,7 +5855,7 @@ void Unwind_00e5a7d0(void)
 void Unwind_00e5a800(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -5866,7 +5866,7 @@ void Unwind_00e5a800(void)
 void Unwind_00e5a80b(void)
 
 {
-  FUN_00489820();
+  IO::Stream::ctor_dtor();
   return;
 }
 
@@ -5877,7 +5877,7 @@ void Unwind_00e5a80b(void)
 void Unwind_00e5a850(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -5888,7 +5888,7 @@ void Unwind_00e5a850(void)
 void Unwind_00e5a890(void)
 
 {
-  FUN_00489820();
+  IO::Stream::ctor_dtor();
   return;
 }
 
@@ -5899,7 +5899,7 @@ void Unwind_00e5a890(void)
 void Unwind_00e5a8c0(void)
 
 {
-  FUN_006a9d20();
+  PixelStorm::Event::ctor_dtor();
   return;
 }
 

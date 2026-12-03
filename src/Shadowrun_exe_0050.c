@@ -624,9 +624,9 @@ void FUN_00a102a0(float *param_1,int param_2)
 
 
 
-// 00a10c80  FUN_00a10c80
+// 00a10c80  w_DeleteCriticalSection
 
-void FUN_00a10c80(void)
+void w_DeleteCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -719,9 +719,9 @@ undefined4 FUN_00a10de0(undefined4 *param_1)
 
 
 
-// 00a10f50  FUN_00a10f50
+// 00a10f50  w_InitializeCriticalSection
 
-void FUN_00a10f50(int param_1)
+void w_InitializeCriticalSection(int param_1)
 
 {
   undefined4 *in_ECX;
@@ -760,9 +760,9 @@ undefined4 * FUN_00a10f90(undefined4 *param_1)
 
 
 
-// 00a10fe0  FUN_00a10fe0
+// 00a10fe0  w_DeleteCriticalSection
 
-undefined4 FUN_00a10fe0(int *param_1)
+undefined4 w_DeleteCriticalSection(int *param_1)
 
 {
   undefined4 *in_ECX;
@@ -777,9 +777,9 @@ undefined4 FUN_00a10fe0(int *param_1)
 
 
 
-// 00a110f0  FUN_00a110f0
+// 00a110f0  w_InitializeCriticalSection
 
-void FUN_00a110f0(void)
+void w_InitializeCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -1369,9 +1369,9 @@ undefined4 FUN_00a123b0(undefined4 param_1,undefined4 param_2,undefined4 param_3
 
 
 
-// 00a125d0  FUN_00a125d0
+// 00a125d0  w_DeleteCriticalSection
 
-void FUN_00a125d0(void)
+void w_DeleteCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -1444,9 +1444,9 @@ undefined4 FUN_00a127a0(undefined4 *param_1)
 
 
 
-// 00a127d0  FUN_00a127d0
+// 00a127d0  w_DeleteCriticalSection
 
-undefined4 FUN_00a127d0(int *param_1)
+undefined4 w_DeleteCriticalSection(int *param_1)
 
 {
   undefined4 *in_ECX;
@@ -1461,9 +1461,9 @@ undefined4 FUN_00a127d0(int *param_1)
 
 
 
-// 00a12800  FUN_00a12800
+// 00a12800  w_InitializeCriticalSection
 
-void FUN_00a12800(void)
+void w_InitializeCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -1912,78 +1912,78 @@ void FUN_00a3be0b(int param_1,undefined4 param_2,undefined4 param_3,LPCSTR param
 
 
 
-// 00a3bfe8  Direct3DCreate9
+// 00a3bfe8  D3D9.DLL::Direct3DCreate9
 // (thunk/external - skipped)
 
-// 00a3bfee  D3DXCreateTextureFromFileExA
+// 00a3bfee  D3DX9_31.DLL::D3DXCreateTextureFromFileExA
 // (thunk/external - skipped)
 
-// 00a3bff4  D3DXCreateTextureFromFileInMemoryEx
+// 00a3bff4  D3DX9_31.DLL::D3DXCreateTextureFromFileInMemoryEx
 // (thunk/external - skipped)
 
-// 00a3bffa  D3DXSaveTextureToFileInMemory
+// 00a3bffa  D3DX9_31.DLL::D3DXSaveTextureToFileInMemory
 // (thunk/external - skipped)
 
-// 00a3c000  D3DXGetVertexShaderProfile
+// 00a3c000  D3DX9_31.DLL::D3DXGetVertexShaderProfile
 // (thunk/external - skipped)
 
-// 00a3c006  D3DXGetPixelShaderProfile
+// 00a3c006  D3DX9_31.DLL::D3DXGetPixelShaderProfile
 // (thunk/external - skipped)
 
-// 00a3c00c  D3DXCreateEffect
+// 00a3c00c  D3DX9_31.DLL::D3DXCreateEffect
 // (thunk/external - skipped)
 
-// 00a3c012  D3DXCreateEffectCompilerFromFileA
+// 00a3c012  D3DX9_31.DLL::D3DXCreateEffectCompilerFromFileA
 // (thunk/external - skipped)
 
-// 00a3c018  D3DXMatrixPerspectiveLH
+// 00a3c018  D3DX9_31.DLL::D3DXMatrixPerspectiveLH
 // (thunk/external - skipped)
 
-// 00a3c024  D3DXMatrixOrthoLH
+// 00a3c024  D3DX9_31.DLL::D3DXMatrixOrthoLH
 // (thunk/external - skipped)
 
-// 00a3c02a  D3DXMatrixTranslation
+// 00a3c02a  D3DX9_31.DLL::D3DXMatrixTranslation
 // (thunk/external - skipped)
 
-// 00a3c030  D3DXMatrixScaling
+// 00a3c030  D3DX9_31.DLL::D3DXMatrixScaling
 // (thunk/external - skipped)
 
-// 00a3c036  D3DXMatrixTransformation2D
+// 00a3c036  D3DX9_31.DLL::D3DXMatrixTransformation2D
 // (thunk/external - skipped)
 
-// 00a3c03c  D3DXSHAdd
+// 00a3c03c  D3DX9_31.DLL::D3DXSHAdd
 // (thunk/external - skipped)
 
-// 00a3c042  D3DXSHEvalDirectionalLight
+// 00a3c042  D3DX9_31.DLL::D3DXSHEvalDirectionalLight
 // (thunk/external - skipped)
 
-// 00a3c048  D3DXMatrixTranspose
+// 00a3c048  D3DX9_31.DLL::D3DXMatrixTranspose
 // (thunk/external - skipped)
 
-// 00a3c04e  D3DXMatrixMultiply
+// 00a3c04e  D3DX9_31.DLL::D3DXMatrixMultiply
 // (thunk/external - skipped)
 
-// 00a3c054  D3DXPlaneTransform
+// 00a3c054  D3DX9_31.DLL::D3DXPlaneTransform
 // (thunk/external - skipped)
 
-// 00a3c05a  D3DXMatrixInverse
+// 00a3c05a  D3DX9_31.DLL::D3DXMatrixInverse
 // (thunk/external - skipped)
 
-// 00a3c060  D3DXGetShaderVersion
+// 00a3c060  D3DX9_31.DLL::D3DXGetShaderVersion
 // (thunk/external - skipped)
 
-// 00a3c066  D3DXSaveSurfaceToFileA
+// 00a3c066  D3DX9_31.DLL::D3DXSaveSurfaceToFileA
 // (thunk/external - skipped)
 
-// 00a3c06c  D3DXFloat32To16Array
+// 00a3c06c  D3DX9_31.DLL::D3DXFloat32To16Array
 // (thunk/external - skipped)
 
-// 00a3c072  D3DXPlaneIntersectLine
+// 00a3c072  D3DX9_31.DLL::D3DXPlaneIntersectLine
 // (thunk/external - skipped)
 
-// 00a3c110  FUN_00a3c110
+// 00a3c110  hkWaveletSkeletalAnimation::vf04
 
-undefined4 FUN_00a3c110(void)
+undefined4 hkWaveletSkeletalAnimation::vf04(void)
 
 {
   int in_ECX;
@@ -1993,9 +1993,9 @@ undefined4 FUN_00a3c110(void)
 
 
 
-// 00a3c1c0  FUN_00a3c1c0
+// 00a3c1c0  hkWaveletSkeletalAnimation::vf05
 
-int FUN_00a3c1c0(void)
+int hkWaveletSkeletalAnimation::vf05(void)
 
 {
   int iVar1;
@@ -2040,9 +2040,9 @@ void FUN_00a3c220(int param_1,uint *param_2)
 
 
 
-// 00a3c280  FUN_00a3c280
+// 00a3c280  hkWaveletSkeletalAnimation::vf06
 
-void FUN_00a3c280(undefined4 param_1,int *param_2,int param_3)
+void hkWaveletSkeletalAnimation::vf06(undefined4 param_1,int *param_2,int param_3)
 
 {
   int iVar1;
@@ -2069,9 +2069,9 @@ void FUN_00a3c280(undefined4 param_1,int *param_2,int param_3)
 
 
 
-// 00a3c310  FUN_00a3c310
+// 00a3c310  hkWaveletSkeletalAnimation::vf02
 
-void FUN_00a3c310(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void hkWaveletSkeletalAnimation::vf02(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int *in_ECX;
@@ -2082,9 +2082,9 @@ void FUN_00a3c310(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00a3c370  FUN_00a3c370
+// 00a3c370  hkBaseObject::ctor_dtor
 
-void FUN_00a3c370(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 uVar1;
@@ -2098,7 +2098,7 @@ void FUN_00a3c370(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(uVar1,uVar2,0x36);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
@@ -2185,9 +2185,10 @@ void FUN_00a3c3b0(uint param_1,int param_2,uint param_3,int param_4,float *param
 
 
 
-// 00a3c550  FUN_00a3c550
+// 00a3c550  hkWaveletSkeletalAnimation::ctor_dtor
 
-void FUN_00a3c550(undefined4 param_1,undefined4 param_2,undefined4 param_3,int *param_4,int param_5)
+void hkWaveletSkeletalAnimation::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,int *param_4,int param_5)
 
 {
   float *pfVar1;
@@ -2236,7 +2237,7 @@ void FUN_00a3c550(undefined4 param_1,undefined4 param_2,undefined4 param_3,int *
   }
   else {
     *(undefined2 *)((int)local_5c + 6) = 1;
-    *local_5c = hkWaveletSkeletalAnimation::vftable;
+    *local_5c = vftable;
   }
   iStackY_74 = 0xa3c58e;
   pvVar10 = TlsGetValue(DAT_0195b8f8);
@@ -2579,9 +2580,9 @@ int FUN_00a3cb10(int param_1,undefined4 *param_2,int param_3,undefined4 *param_4
 
 
 
-// 00a3cc20  FUN_00a3cc20
+// 00a3cc20  hkWaveletSkeletalAnimation::vf03
 
-void FUN_00a3cc20(undefined4 param_1,int param_2,undefined4 param_3,int param_4)
+void hkWaveletSkeletalAnimation::vf03(undefined4 param_1,int param_2,undefined4 param_3,int param_4)
 
 {
   undefined4 *puVar1;
@@ -2825,9 +2826,9 @@ LAB_00a3ced3:
 
 
 
-// 00a3d1c0  FUN_00a3d1c0
+// 00a3d1c0  hkSkeletalAnimation::vf05
 
-undefined4 FUN_00a3d1c0(void)
+undefined4 hkSkeletalAnimation::vf05(void)
 
 {
   return 0;
@@ -2835,43 +2836,47 @@ undefined4 FUN_00a3d1c0(void)
 
 
 
-// 00a3d1e0  FUN_00a3d1e0
+// 00a3d1e0  hkSkeletalAnimation::vf03
 
-void FUN_00a3d1e0(void)
+/* Source: n.inl */
+
+void hkSkeletalAnimation::vf03(void)
 
 {
   undefined1 local_200 [512];
   
-  FUN_00a4aa60(local_200,0x200);
+  hkErrStream::ctor_dtor(local_200,0x200);
   FUN_00a4a3f0("samplePartialPose not implemented for this type of animation");
   (**(code **)(*DAT_0195b8f4 + 8))
             (3,0x54e32123,local_200,"..\\hkanimation/animation/hkSkeletalAnimation.inl",0x1a);
-  FUN_00a4a860();
+  hkBaseObject::ctor_dtor();
   return;
 }
 
 
 
-// 00a3d240  FUN_00a3d240
+// 00a3d240  hkSkeletalAnimation::vf06
 
-void FUN_00a3d240(void)
+/* Source: n.inl */
+
+void hkSkeletalAnimation::vf06(void)
 
 {
   undefined1 local_200 [512];
   
-  FUN_00a4aa60(local_200,0x200);
+  hkErrStream::ctor_dtor(local_200,0x200);
   FUN_00a4a3f0("getDataChunks not implemented for this type of animation");
   (**(code **)(*DAT_0195b8f4 + 8))
             (3,0x54e32124,local_200,"..\\hkanimation/animation/hkSkeletalAnimation.inl",0x26);
-  FUN_00a4a860();
+  hkBaseObject::ctor_dtor();
   return;
 }
 
 
 
-// 00a3d4b0  FUN_00a3d4b0
+// 00a3d4b0  hkSkeletalAnimation::vf00
 
-void FUN_00a3d4b0(byte param_1)
+void hkSkeletalAnimation::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -2886,16 +2891,16 @@ void FUN_00a3d4b0(byte param_1)
 
 
 
-// 00a3d510  FUN_00a3d510
+// 00a3d510  hkWaveletSkeletalAnimation::vf00
 
-void FUN_00a3d510(byte param_1)
+void hkWaveletSkeletalAnimation::vf00(byte param_1)
 
 {
   undefined4 uVar1;
   undefined4 uVar2;
   undefined4 *in_ECX;
   
-  *in_ECX = hkWaveletSkeletalAnimation::vftable;
+  *in_ECX = vftable;
   if (*(short *)(in_ECX + 1) != 0) {
     uVar1 = in_ECX[0x15];
     uVar2 = in_ECX[0x16];
@@ -2912,16 +2917,16 @@ void FUN_00a3d510(byte param_1)
 
 
 
-// 00a3d750  FUN_00a3d750
+// 00a3d750  hkBaseObject::ctor_dtor
 
-void FUN_00a3d750(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
   *in_ECX = hkSkeletonMapper::vftable;
   FUN_00a3f2d0();
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
@@ -3865,14 +3870,14 @@ void FUN_00a3f740(int *param_1)
 
 
 
-// 00a3f800  FUN_00a3f800
+// 00a3f800  hkSkeletonMapper::vf00
 
-void FUN_00a3f800(byte param_1)
+void hkSkeletonMapper::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = hkSkeletonMapper::vftable;
+  *in_ECX = vftable;
   FUN_00a3f2d0();
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
@@ -3884,9 +3889,9 @@ void FUN_00a3f800(byte param_1)
 
 
 
-// 00a3fc90  FUN_00a3fc90
+// 00a3fc90  hkInterleavedSkeletalAnimation::vf04
 
-int FUN_00a3fc90(void)
+int hkInterleavedSkeletalAnimation::vf04(void)
 
 {
   int in_ECX;
@@ -3896,9 +3901,9 @@ int FUN_00a3fc90(void)
 
 
 
-// 00a3fca0  FUN_00a3fca0
+// 00a3fca0  hkInterleavedSkeletalAnimation::vf02
 
-void FUN_00a3fca0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void hkInterleavedSkeletalAnimation::vf02(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int *in_ECX;
@@ -3909,9 +3914,9 @@ void FUN_00a3fca0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00a3fcc0  FUN_00a3fcc0
+// 00a3fcc0  hkInterleavedSkeletalAnimation::vf05
 
-undefined4 FUN_00a3fcc0(void)
+undefined4 hkInterleavedSkeletalAnimation::vf05(void)
 
 {
   return 2;
@@ -3919,9 +3924,9 @@ undefined4 FUN_00a3fcc0(void)
 
 
 
-// 00a3fcd0  FUN_00a3fcd0
+// 00a3fcd0  hkInterleavedSkeletalAnimation::vf06
 
-void FUN_00a3fcd0(undefined4 param_1,int *param_2)
+void hkInterleavedSkeletalAnimation::vf06(undefined4 param_1,int *param_2)
 
 {
   int iVar1;
@@ -3941,9 +3946,10 @@ void FUN_00a3fcd0(undefined4 param_1,int *param_2)
 
 
 
-// 00a3fd70  FUN_00a3fd70
+// 00a3fd70  hkInterleavedSkeletalAnimation::ctor_dtor
 
-void FUN_00a3fd70(undefined4 param_1,int param_2,int param_3,int *param_4)
+void hkInterleavedSkeletalAnimation::ctor_dtor
+               (undefined4 param_1,int param_2,int param_3,int *param_4)
 
 {
   float *pfVar1;
@@ -3971,7 +3977,7 @@ void FUN_00a3fd70(undefined4 param_1,int param_2,int param_3,int *param_4)
   }
   else {
     *(undefined2 *)((int)puVar6 + 6) = 1;
-    *puVar6 = hkInterleavedSkeletalAnimation::vftable;
+    *puVar6 = vftable;
   }
   iVar3 = puVar6[4];
   FUN_00a40570(param_1,puVar6[3],(int)puVar6[9] / iVar3,&local_24,&local_2c);
@@ -4022,9 +4028,9 @@ void FUN_00a3fd70(undefined4 param_1,int param_2,int param_3,int *param_4)
 
 
 
-// 00a3ff90  FUN_00a3ff90
+// 00a3ff90  hkInterleavedSkeletalAnimation::vf03
 
-void FUN_00a3ff90(float param_1,uint param_2,int param_3)
+void hkInterleavedSkeletalAnimation::vf03(float param_1,uint param_2,int param_3)
 
 {
   float fVar1;
@@ -4057,7 +4063,7 @@ void FUN_00a3ff90(float param_1,uint param_2,int param_3)
     local_10 = 0;
     local_4 = local_4 & 0xffffff00;
     (**(code **)(*in_ECX + 0x18))(param_1,local_18,2);
-    FUN_00a3fd70(uStack_8,local_4,unaff_retaddr,local_1c + -8,2);
+    ctor_dtor(uStack_8,local_4,unaff_retaddr,local_1c + -8,2);
     pvVar3 = TlsGetValue(DAT_0195b8f8);
     puVar4 = *(undefined4 **)((int)pvVar3 + 4);
     if (puVar4 < *(undefined4 **)((int)pvVar3 + 0xc)) {
@@ -4297,9 +4303,9 @@ void FUN_00a405e0(float *param_1,float *param_2,float param_3)
 
 
 
-// 00a407c0  FUN_00a407c0
+// 00a407c0  hkInterleavedSkeletalAnimation::vf00
 
-void FUN_00a407c0(byte param_1)
+void hkInterleavedSkeletalAnimation::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -4314,9 +4320,9 @@ void FUN_00a407c0(byte param_1)
 
 
 
-// 00a408e0  FUN_00a408e0
+// 00a408e0  hkDeltaCompressedSkeletalAnimation::vf04
 
-undefined4 FUN_00a408e0(void)
+undefined4 hkDeltaCompressedSkeletalAnimation::vf04(void)
 
 {
   int in_ECX;
@@ -4326,9 +4332,9 @@ undefined4 FUN_00a408e0(void)
 
 
 
-// 00a40910  FUN_00a40910
+// 00a40910  hkDeltaCompressedSkeletalAnimation::vf05
 
-int FUN_00a40910(void)
+int hkDeltaCompressedSkeletalAnimation::vf05(void)
 
 {
   int iVar1;
@@ -4369,9 +4375,9 @@ void FUN_00a40970(int param_1,int param_2,uint *param_3)
 
 
 
-// 00a409d0  FUN_00a409d0
+// 00a409d0  hkDeltaCompressedSkeletalAnimation::vf06
 
-void FUN_00a409d0(undefined4 param_1,int *param_2,int param_3)
+void hkDeltaCompressedSkeletalAnimation::vf06(undefined4 param_1,int *param_2,int param_3)
 
 {
   int iVar1;
@@ -4443,9 +4449,10 @@ void FUN_00a40a80(uint param_1,int param_2,undefined4 param_3,undefined4 param_4
 
 
 
-// 00a40b40  FUN_00a40b40
+// 00a40b40  hkDeltaCompressedSkeletalAnimation::vf02
 
-void FUN_00a40b40(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void hkDeltaCompressedSkeletalAnimation::vf02
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int *in_ECX;
@@ -4583,9 +4590,9 @@ int FUN_00a40ca0(int param_1,undefined4 *param_2,int param_3,undefined4 *param_4
 
 
 
-// 00a40db0  FUN_00a40db0
+// 00a40db0  hkBaseObject::ctor_dtor
 
-void FUN_00a40db0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 uVar1;
@@ -4599,15 +4606,16 @@ void FUN_00a40db0(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(uVar1,uVar2,0x36);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a40df0  FUN_00a40df0
+// 00a40df0  hkDeltaCompressedSkeletalAnimation::ctor_dtor
 
-void FUN_00a40df0(undefined4 param_1,undefined4 param_2,undefined4 param_3,int *param_4,int param_5)
+void hkDeltaCompressedSkeletalAnimation::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,int *param_4,int param_5)
 
 {
   float *pfVar1;
@@ -4657,7 +4665,7 @@ void FUN_00a40df0(undefined4 param_1,undefined4 param_2,undefined4 param_3,int *
   }
   else {
     *(undefined2 *)((int)local_60 + 6) = 1;
-    *local_60 = hkDeltaCompressedSkeletalAnimation::vftable;
+    *local_60 = vftable;
   }
   iStackY_78 = 0xa40e2e;
   pvVar10 = TlsGetValue(DAT_0195b8f8);
@@ -4905,9 +4913,10 @@ void FUN_00a40df0(undefined4 param_1,undefined4 param_2,undefined4 param_3,int *
 
 
 
-// 00a41340  FUN_00a41340
+// 00a41340  hkDeltaCompressedSkeletalAnimation::vf03
 
-void FUN_00a41340(undefined4 param_1,int param_2,undefined4 param_3,int param_4)
+void hkDeltaCompressedSkeletalAnimation::vf03
+               (undefined4 param_1,int param_2,undefined4 param_3,int param_4)
 
 {
   undefined4 *puVar1;
@@ -5154,16 +5163,16 @@ LAB_00a4162c:
 
 
 
-// 00a41a20  FUN_00a41a20
+// 00a41a20  hkDeltaCompressedSkeletalAnimation::vf00
 
-void FUN_00a41a20(byte param_1)
+void hkDeltaCompressedSkeletalAnimation::vf00(byte param_1)
 
 {
   undefined4 uVar1;
   undefined4 uVar2;
   undefined4 *in_ECX;
   
-  *in_ECX = hkDeltaCompressedSkeletalAnimation::vftable;
+  *in_ECX = vftable;
   if (*(short *)(in_ECX + 1) != 0) {
     uVar1 = in_ECX[0x17];
     uVar2 = in_ECX[0x18];
@@ -5212,9 +5221,9 @@ void FUN_00a41a80(uint param_1)
 
 
 
-// 00a41b70  FUN_00a41b70
+// 00a41b70  hkDefaultAnimatedReferenceFrame::vf04
 
-float10 FUN_00a41b70(void)
+float10 hkDefaultAnimatedReferenceFrame::vf04(void)
 
 {
   int in_ECX;
@@ -5224,9 +5233,9 @@ float10 FUN_00a41b70(void)
 
 
 
-// 00a41c00  FUN_00a41c00
+// 00a41c00  hkDefaultAnimatedReferenceFrame::vf02
 
-void FUN_00a41c00(float param_1,float *param_2)
+void hkDefaultAnimatedReferenceFrame::vf02(float param_1,float *param_2)
 
 {
   float fVar1;
@@ -5369,9 +5378,11 @@ void FUN_00a41d60(int param_1,float *param_2,int param_3,float *param_4)
 
 
 
-// 00a41fe0  FUN_00a41fe0
+// 00a41fe0  hkDefaultAnimatedReferenceFrame::ctor_dtor
 
-void FUN_00a41fe0(undefined4 *param_1)
+/* Source: e.cpp */
+
+void hkDefaultAnimatedReferenceFrame::ctor_dtor(undefined4 *param_1)
 
 {
   float *pfVar1;
@@ -5429,7 +5440,7 @@ void FUN_00a41fe0(undefined4 *param_1)
   undefined1 local_210 [524];
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkDefaultAnimatedReferenceFrame::vftable;
+  *in_ECX = vftable;
   local_2c4 = param_1[3];
   if (local_2c4 == -1) {
     local_2c4 = param_1[1];
@@ -5485,15 +5496,15 @@ void FUN_00a41fe0(undefined4 *param_1)
     local_2e0 = fVar5;
     local_2dc = fVar6;
     local_2d8 = fVar7;
-    FUN_00a4aa60(local_210,0x200);
+    hkErrStream::ctor_dtor(local_210,0x200);
     FUN_00a4a3f0(
                 "Extracting turning motion on an animation works best when the start frame is vertically aligned with the origin."
                 );
     (**(code **)(*DAT_0195b8f4 + 8))
               (1,0xabba9245,local_210,".\\motion\\default\\hkDefaultAnimatedReferenceFrame.cpp",0x5b
               );
-    FUN_00a4a860();
-    FUN_00a4aa60(auStack_224,0x200);
+    hkBaseObject::ctor_dtor();
+    hkErrStream::ctor_dtor(auStack_224,0x200);
     pcVar11 = ") found.";
     puVar10 = &DAT_00fc99b0;
     FUN_00a4a3f0("Some misalignment (");
@@ -5504,15 +5515,15 @@ void FUN_00a41fe0(undefined4 *param_1)
     (**(code **)(*DAT_0195b8f4 + 8))
               (1,0xabba9245,auStack_224,".\\motion\\default\\hkDefaultAnimatedReferenceFrame.cpp",
                0x5c);
-    FUN_00a4a860();
-    FUN_00a4aa60(&fStack_238,0x200);
+    hkBaseObject::ctor_dtor();
+    hkErrStream::ctor_dtor(&fStack_238,0x200);
     FUN_00a4a3f0(
                 "For best results, try moving the animation to the origin in the Create Animations filter."
                 );
     (**(code **)(*DAT_0195b8f4 + 8))
               (1,0xabba9245,&fStack_238,".\\motion\\default\\hkDefaultAnimatedReferenceFrame.cpp",
                0x5d);
-    FUN_00a4a860();
+    hkBaseObject::ctor_dtor();
   }
 LAB_00a42302:
   in_ECX[0xe] = iVar9;
@@ -5553,9 +5564,10 @@ LAB_00a42302:
 
 
 
-// 00a424a0  FUN_00a424a0
+// 00a424a0  hkDefaultAnimatedReferenceFrame::vf03
 
-void FUN_00a424a0(undefined4 param_1,undefined4 param_2,int param_3,float *param_4)
+void hkDefaultAnimatedReferenceFrame::vf03
+               (undefined4 param_1,undefined4 param_2,int param_3,float *param_4)
 
 {
   float fVar1;
@@ -5851,9 +5863,9 @@ void FUN_00a42e70(float *param_1,float param_2,int param_3,int param_4,float par
 
 
 
-// 00a43160  FUN_00a43160
+// 00a43160  hkAnimatedReferenceFrame::vf00
 
-void FUN_00a43160(byte param_1)
+void hkAnimatedReferenceFrame::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -5868,16 +5880,16 @@ void FUN_00a43160(byte param_1)
 
 
 
-// 00a431a0  FUN_00a431a0
+// 00a431a0  hkDefaultAnimatedReferenceFrame::vf00
 
-void FUN_00a431a0(byte param_1)
+void hkDefaultAnimatedReferenceFrame::vf00(byte param_1)
 
 {
   undefined4 uVar1;
   int iVar2;
   undefined4 *in_ECX;
   
-  *in_ECX = hkDefaultAnimatedReferenceFrame::vftable;
+  *in_ECX = vftable;
   if (*(short *)(in_ECX + 1) != 0) {
     uVar1 = in_ECX[0xd];
     iVar2 = in_ECX[0xe];
@@ -6946,6 +6958,8 @@ void FUN_00a45810(uint *param_1,undefined4 *param_2,int param_3)
 
 // 00a459e0  FUN_00a459e0
 
+/* Source: s.cpp */
+
 void FUN_00a459e0(int *param_1,int param_2,undefined4 *param_3)
 
 {
@@ -7606,85 +7620,85 @@ LAB_00a4674e:
   }
   FUN_00a44ef0(param_2,param_1[1],local_244);
   (**(code **)(*DAT_0195b8f4 + 0x18))(0x432434a4,"Track Analysis");
-  FUN_00a4aa60(auStack_218,0x200);
+  hkErrStream::ctor_dtor(auStack_218,0x200);
   iVar18 = param_1[1] * 10;
   FUN_00a4a3f0("Total DOFs ");
   FUN_00a4a560(iVar18);
   (**(code **)(*DAT_0195b8f4 + 8))
             (0,0xffffffff,auStack_218,".\\animation\\util\\hkTrackAnalysis.cpp",0x15c);
-  FUN_00a4a860();
-  FUN_00a4aa60(auStack_22c,0x200);
+  hkBaseObject::ctor_dtor();
+  hkErrStream::ctor_dtor(auStack_22c,0x200);
   fVar24 = local_260;
   FUN_00a4a3f0("Static position DOFs ");
   FUN_00a4a560(fVar24);
   (**(code **)(*DAT_0195b8f4 + 8))
             (0,0xffffffff,auStack_22c,".\\animation\\util\\hkTrackAnalysis.cpp",0x15d);
-  FUN_00a4a860();
-  FUN_00a4aa60(auStack_240,0x200);
+  hkBaseObject::ctor_dtor();
+  hkErrStream::ctor_dtor(auStack_240,0x200);
   fVar24 = local_270;
   FUN_00a4a3f0("Static rotation DOFs ");
   FUN_00a4a560(fVar24);
   (**(code **)(*DAT_0195b8f4 + 8))
             (0,0xffffffff,auStack_240,".\\animation\\util\\hkTrackAnalysis.cpp",0x15e);
-  FUN_00a4a860();
-  FUN_00a4aa60(auStack_254,0x200);
+  hkBaseObject::ctor_dtor();
+  hkErrStream::ctor_dtor(auStack_254,0x200);
   uVar26 = local_280;
   FUN_00a4a3f0("Static scale DOFs ");
   FUN_00a4a560(uVar26);
   (**(code **)(*DAT_0195b8f4 + 8))
             (0,0xffffffff,auStack_254,".\\animation\\util\\hkTrackAnalysis.cpp",0x15f);
-  FUN_00a4a860();
-  FUN_00a4aa60(&local_268,0x200);
+  hkBaseObject::ctor_dtor();
+  hkErrStream::ctor_dtor(&local_268,0x200);
   FUN_00a4a3f0("Clear position DOFs ");
   FUN_00a4a560(auStack_290[0]);
   iVar18 = -1;
   uVar22 = 0;
   (**(code **)(*DAT_0195b8f4 + 8))
             (0,0xffffffff,&local_268,".\\animation\\util\\hkTrackAnalysis.cpp",0x160);
-  FUN_00a4a860();
-  FUN_00a4aa60(&local_27c,0x200);
+  hkBaseObject::ctor_dtor();
+  hkErrStream::ctor_dtor(&local_27c,0x200);
   fVar24 = local_2a0;
   FUN_00a4a3f0("Clear rotation DOFs ");
   FUN_00a4a560(fVar24);
   pcVar25 = ".\\animation\\util\\hkTrackAnalysis.cpp";
   (**(code **)(*DAT_0195b8f4 + 8))
             (0,0xffffffff,&local_27c,".\\animation\\util\\hkTrackAnalysis.cpp",0x161);
-  FUN_00a4a860();
-  FUN_00a4aa60(auStack_290,0x200);
+  hkBaseObject::ctor_dtor();
+  hkErrStream::ctor_dtor(auStack_290,0x200);
   fVar24 = local_2b0;
   FUN_00a4a3f0("Clear scale DOFs ");
   FUN_00a4a560(fVar24);
   (**(code **)(*DAT_0195b8f4 + 8))
             (0,0xffffffff,auStack_290,".\\animation\\util\\hkTrackAnalysis.cpp",0x162);
-  FUN_00a4a860();
-  FUN_00a4aa60(&local_2a4,0x200);
+  hkBaseObject::ctor_dtor();
+  hkErrStream::ctor_dtor(&local_2a4,0x200);
   fVar24 = local_2c0;
   FUN_00a4a3f0("Dynamic position DOFs ");
   FUN_00a4a560(fVar24);
   (**(code **)(*DAT_0195b8f4 + 8))
             (0,0xffffffff,&local_2a4,".\\animation\\util\\hkTrackAnalysis.cpp",0x163);
-  FUN_00a4a860();
-  FUN_00a4aa60(&local_2b8,0x200);
+  hkBaseObject::ctor_dtor();
+  hkErrStream::ctor_dtor(&local_2b8,0x200);
   fVar24 = local_2d0;
   FUN_00a4a3f0("Dynamic rotation DOFs ");
   FUN_00a4a560(fVar24);
   (**(code **)(*DAT_0195b8f4 + 8))
             (0,0xffffffff,&local_2b8,".\\animation\\util\\hkTrackAnalysis.cpp",0x164);
-  FUN_00a4a860();
-  FUN_00a4aa60(&local_2cc,0x200);
+  hkBaseObject::ctor_dtor();
+  hkErrStream::ctor_dtor(&local_2cc,0x200);
   fVar24 = local_2e0;
   FUN_00a4a3f0("Dynamic scale DOFs ");
   FUN_00a4a560(fVar24);
   (**(code **)(*DAT_0195b8f4 + 8))
             (0,0xffffffff,&local_2cc,".\\animation\\util\\hkTrackAnalysis.cpp",0x165);
-  FUN_00a4a860();
-  FUN_00a4aa60(&local_2e0,0x200);
+  hkBaseObject::ctor_dtor();
+  hkErrStream::ctor_dtor(&local_2e0,0x200);
   fVar24 = local_2e4;
   FUN_00a4a3f0("Redundancy ");
   FUN_00a4a5c0(fVar24);
   (**(code **)(*DAT_0195b8f4 + 8))
             (0,0xffffffff,&local_2e0,".\\animation\\util\\hkTrackAnalysis.cpp",0x166);
-  FUN_00a4a860();
+  hkBaseObject::ctor_dtor();
   (**(code **)(*DAT_0195b8f4 + 0x1c))();
   piVar6 = TlsGetValue(DAT_0195b754);
   piVar6[8] = iVar18;
@@ -8708,9 +8722,9 @@ void FUN_00a49850(void)
 
 
 
-// 00a49870  FUN_00a49870
+// 00a49870  hkThreadMemory::vf02
 
-void FUN_00a49870(uint param_1,int param_2)
+void hkThreadMemory::vf02(uint param_1,int param_2)
 
 {
   int iVar1;
@@ -8733,9 +8747,9 @@ void FUN_00a49870(uint param_1,int param_2)
 
 
 
-// 00a498b0  FUN_00a498b0
+// 00a498b0  hkThreadMemory::ctor_dtor
 
-void FUN_00a498b0(int *param_1,int param_2)
+void hkThreadMemory::ctor_dtor(int *param_1,int param_2)
 
 {
   code *pcVar1;
@@ -8746,7 +8760,7 @@ void FUN_00a498b0(int *param_1,int param_2)
   int iVar5;
   int *piVar6;
   
-  *in_ECX = hkThreadMemory::vftable;
+  *in_ECX = vftable;
   in_ECX[5] = 1;
   in_ECX[8] = 0;
   in_ECX[9] = 0;
@@ -9042,9 +9056,9 @@ void FUN_00a49ce0(undefined4 *param_1,int param_2,undefined4 param_3)
 
 
 
-// 00a49d60  FUN_00a49d60
+// 00a49d60  hkThreadMemory::vf05
 
-undefined4 * FUN_00a49d60(int param_1)
+undefined4 * hkThreadMemory::vf05(int param_1)
 
 {
   undefined4 *puVar1;
@@ -9072,9 +9086,9 @@ undefined4 * FUN_00a49d60(int param_1)
 
 
 
-// 00a49dd0  FUN_00a49dd0
+// 00a49dd0  hkThreadMemory::vf06
 
-void FUN_00a49dd0(void)
+void hkThreadMemory::vf06(void)
 
 {
   int iVar1;
@@ -9118,9 +9132,9 @@ void FUN_00a49e10(LPVOID param_1)
 
 
 
-// 00a49e50  FUN_00a49e50
+// 00a49e50  w_TlsSetValue
 
-void FUN_00a49e50(void)
+void w_TlsSetValue(void)
 
 {
   TlsSetValue(DAT_0195b754,(LPVOID)0x0);
@@ -9146,9 +9160,9 @@ void FUN_00a49e60(void)
 
 
 
-// 00a49e90  FUN_00a49e90
+// 00a49e90  hkThreadMemory::vf03
 
-void FUN_00a49e90(void)
+void hkThreadMemory::vf03(void)
 
 {
   int in_ECX;
@@ -9200,9 +9214,9 @@ void FUN_00a49f00(int param_1)
 
 
 
-// 00a49f30  FUN_00a49f30
+// 00a49f30  hkThreadMemory::vf00
 
-void FUN_00a49f30(int param_1,int param_2,undefined4 param_3)
+void hkThreadMemory::vf00(int param_1,int param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -9219,9 +9233,9 @@ void FUN_00a49f30(int param_1,int param_2,undefined4 param_3)
 
 
 
-// 00a49f80  FUN_00a49f80
+// 00a49f80  hkThreadMemory::vf01
 
-void FUN_00a49f80(int param_1)
+void hkThreadMemory::vf01(int param_1)
 
 {
   if (param_1 != 0) {
@@ -9234,9 +9248,9 @@ void FUN_00a49f80(int param_1)
 
 
 
-// 00a49fe0  FUN_00a49fe0
+// 00a49fe0  w_TlsAlloc
 
-void FUN_00a49fe0(void)
+void w_TlsAlloc(void)
 
 {
   DWORD DVar1;
@@ -9249,15 +9263,15 @@ void FUN_00a49fe0(void)
 
 
 
-// 00a4a050  FUN_00a4a050
+// 00a4a050  hkThreadMemory::vf04
 
-void FUN_00a4a050(byte param_1)
+void hkThreadMemory::vf04(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = hkThreadMemory::vftable;
-  FUN_00a49e90();
+  *in_ECX = vftable;
+  vf03();
   if ((param_1 & 1) != 0) {
     (*(code *)PTR__aligned_free_0110ecc0)();
   }
@@ -9266,23 +9280,23 @@ void FUN_00a4a050(byte param_1)
 
 
 
-// 00a4a130  FUN_00a4a130
+// 00a4a130  hkMemory::ctor_dtor
 
-void FUN_00a4a130(void)
+void hkMemory::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = hkMemory::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a4a140  _aligned_malloc
+// 00a4a140  MSVCR80.DLL::_aligned_malloc
 // (thunk/external - skipped)
 
-// 00a4a150  _aligned_free
+// 00a4a150  MSVCR80.DLL::_aligned_free
 // (thunk/external - skipped)
 
 // 00a4a160  FUN_00a4a160
@@ -9306,9 +9320,9 @@ void FUN_00a4a160(int param_1)
 
 
 
-// 00a4a1a0  FUN_00a4a1a0
+// 00a4a1a0  CustomMemory::vf0B
 
-int FUN_00a4a1a0(int param_1)
+int CustomMemory::vf0B(int param_1)
 
 {
   if (param_1 < 0x11) {
@@ -9319,9 +9333,9 @@ int FUN_00a4a1a0(int param_1)
 
 
 
-// 00a4a1c0  FUN_00a4a1c0
+// 00a4a1c0  CustomMemory::vf0D
 
-void FUN_00a4a1c0(undefined1 *param_1)
+void CustomMemory::vf0D(undefined1 *param_1)
 
 {
   *param_1 = 1;
@@ -9330,14 +9344,14 @@ void FUN_00a4a1c0(undefined1 *param_1)
 
 
 
-// 00a4a1d0  FUN_00a4a1d0
+// 00a4a1d0  hkMemory::ctor_dtor
 
-void FUN_00a4a1d0(void)
+void hkMemory::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = hkMemory::vftable;
+  *in_ECX = vftable;
   in_ECX[3] = 1;
   in_ECX[4] = 0;
   in_ECX[5] = 0;
@@ -9353,14 +9367,14 @@ void FUN_00a4a1d0(void)
 
 
 
-// 00a4a220  FUN_00a4a220
+// 00a4a220  hkMemory::vf00
 
-void FUN_00a4a220(byte param_1)
+void hkMemory::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = hkMemory::vftable;
+  *in_ECX = vftable;
   if ((param_1 & 1) != 0) {
     (*(code *)PTR__aligned_free_0110ecc0)();
   }
@@ -9369,9 +9383,9 @@ void FUN_00a4a220(byte param_1)
 
 
 
-// 00a4a240  FUN_00a4a240
+// 00a4a240  w_CreateSemaphoreA
 
-void FUN_00a4a240(LONG param_1,LONG param_2)
+void w_CreateSemaphoreA(LONG param_1,LONG param_2)
 
 {
   HANDLE pvVar1;
@@ -9384,9 +9398,9 @@ void FUN_00a4a240(LONG param_1,LONG param_2)
 
 
 
-// 00a4a260  FUN_00a4a260
+// 00a4a260  w_CloseHandle
 
-void FUN_00a4a260(void)
+void w_CloseHandle(void)
 
 {
   undefined4 *in_ECX;
@@ -9397,9 +9411,9 @@ void FUN_00a4a260(void)
 
 
 
-// 00a4a270  FUN_00a4a270
+// 00a4a270  w_WaitForSingleObject
 
-void FUN_00a4a270(void)
+void w_WaitForSingleObject(void)
 
 {
   undefined4 *in_ECX;
@@ -9410,9 +9424,9 @@ void FUN_00a4a270(void)
 
 
 
-// 00a4a280  FUN_00a4a280
+// 00a4a280  w_ReleaseSemaphore
 
-void FUN_00a4a280(LONG param_1)
+void w_ReleaseSemaphore(LONG param_1)
 
 {
   undefined4 *in_ECX;
@@ -9423,9 +9437,9 @@ void FUN_00a4a280(LONG param_1)
 
 
 
-// 00a4a2a0  FUN_00a4a2a0
+// 00a4a2a0  w_TlsAlloc
 
-void FUN_00a4a2a0(void)
+void w_TlsAlloc(void)
 
 {
   DWORD DVar1;
@@ -9452,7 +9466,7 @@ void FUN_00a4a310(undefined4 param_1)
   undefined4 uStack_4;
   
   uStack_4 = 0xa4a31a;
-  FUN_00a4de30(local_2728,0x2728,&DAT_00fca580,param_1);
+  w__vsnprintf(local_2728,0x2728,&DAT_00fca580,param_1);
   iVar1 = **(int **)(in_ECX + 8);
   uVar2 = FUN_00a4e000(local_2728);
   (**(code **)(iVar1 + 0xc))(local_2728,uVar2);
@@ -9509,7 +9523,7 @@ void FUN_00a4a440(short param_1)
   undefined4 uStack_4;
   
   uStack_4 = 0xa4a44a;
-  FUN_00a4de30(local_2728,0x2728,&DAT_00fca584,(int)param_1);
+  w__vsnprintf(local_2728,0x2728,&DAT_00fca584,(int)param_1);
   iVar1 = **(int **)(in_ECX + 8);
   uVar2 = FUN_00a4e000(local_2728);
   (**(code **)(iVar1 + 0xc))(local_2728,uVar2);
@@ -9532,7 +9546,7 @@ void FUN_00a4a4a0(undefined2 param_1)
   undefined4 uStack_4;
   
   uStack_4 = 0xa4a4aa;
-  FUN_00a4de30(local_2728,0x2728,&DAT_00fca588,param_1);
+  w__vsnprintf(local_2728,0x2728,&DAT_00fca588,param_1);
   iVar1 = **(int **)(in_ECX + 8);
   uVar2 = FUN_00a4e000(local_2728);
   (**(code **)(iVar1 + 0xc))(local_2728,uVar2);
@@ -9555,7 +9569,7 @@ void FUN_00a4a500(undefined4 param_1)
   undefined4 uStack_4;
   
   uStack_4 = 0xa4a50a;
-  FUN_00a4de30(local_2728,0x2728,&DAT_00fca584,param_1);
+  w__vsnprintf(local_2728,0x2728,&DAT_00fca584,param_1);
   iVar1 = **(int **)(in_ECX + 8);
   uVar2 = FUN_00a4e000(local_2728);
   (**(code **)(iVar1 + 0xc))(local_2728,uVar2);
@@ -9578,7 +9592,7 @@ void FUN_00a4a560(undefined4 param_1)
   undefined4 uStack_4;
   
   uStack_4 = 0xa4a56a;
-  FUN_00a4de30(local_2728,0x2728,&DAT_00fca588,param_1);
+  w__vsnprintf(local_2728,0x2728,&DAT_00fca588,param_1);
   iVar1 = **(int **)(in_ECX + 8);
   uVar2 = FUN_00a4e000(local_2728);
   (**(code **)(iVar1 + 0xc))(local_2728,uVar2);
@@ -9601,7 +9615,7 @@ void FUN_00a4a5c0(float param_1)
   undefined4 uStack_4;
   
   uStack_4 = 0xa4a5ca;
-  FUN_00a4de30(local_2728,0x2728,&DAT_00f1b6f0,(double)param_1);
+  w__vsnprintf(local_2728,0x2728,&DAT_00f1b6f0,(double)param_1);
   iVar1 = **(int **)(in_ECX + 8);
   uVar2 = FUN_00a4e000(local_2728);
   (**(code **)(iVar1 + 0xc))(local_2728,uVar2);
@@ -9624,7 +9638,7 @@ void FUN_00a4a620(undefined4 param_1,undefined4 param_2)
   undefined4 uStack_4;
   
   uStack_4 = 0xa4a62a;
-  FUN_00a4de30(local_2728,0x2728,"%I64i",param_1,param_2);
+  w__vsnprintf(local_2728,0x2728,"%I64i",param_1,param_2);
   iVar1 = **(int **)(in_ECX + 8);
   uVar2 = FUN_00a4e000(local_2728);
   (**(code **)(iVar1 + 0xc))(local_2728,uVar2);
@@ -9647,7 +9661,7 @@ void FUN_00a4a680(undefined4 param_1,undefined4 param_2)
   undefined4 uStack_4;
   
   uStack_4 = 0xa4a68a;
-  FUN_00a4de30(local_2728,0x2728,"%I64u",param_1,param_2);
+  w__vsnprintf(local_2728,0x2728,"%I64u",param_1,param_2);
   iVar1 = **(int **)(in_ECX + 8);
   uVar2 = FUN_00a4e000(local_2728);
   (**(code **)(iVar1 + 0xc))(local_2728,uVar2);
@@ -9678,15 +9692,15 @@ void FUN_00a4a6e0(int param_1,char *param_2,char param_3)
 
 
 
-// 00a4a800  FUN_00a4a800
+// 00a4a800  hkOstream::ctor_dtor
 
-void FUN_00a4a800(int param_1)
+void hkOstream::ctor_dtor(int param_1)
 
 {
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkOstream::vftable;
+  *in_ECX = vftable;
   in_ECX[2] = param_1;
   if ((param_1 != 0) && (*(short *)(param_1 + 4) != 0)) {
     *(short *)(param_1 + 6) = *(short *)(param_1 + 6) + 1;
@@ -9696,9 +9710,9 @@ void FUN_00a4a800(int param_1)
 
 
 
-// 00a4a860  FUN_00a4a860
+// 00a4a860  hkBaseObject::ctor_dtor
 
-void FUN_00a4a860(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -9711,7 +9725,7 @@ void FUN_00a4a860(void)
      *(short *)((int)puVar1 + 6) == 0)) {
     (**(code **)*puVar1)(1);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
@@ -9730,9 +9744,9 @@ void FUN_00a4a8a0(int *param_1)
 
 
 
-// 00a4a8c0  FUN_00a4a8c0
+// 00a4a8c0  hkOstream::ctor_dtor
 
-void FUN_00a4a8c0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void hkOstream::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -9740,20 +9754,20 @@ void FUN_00a4a8c0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkOstream::vftable;
+  *in_ECX = vftable;
   TlsGetValue(DAT_0195b754);
   iVar1 = FUN_00a49c70(0x1c,0x18);
   *(undefined2 *)(iVar1 + 4) = 0x1c;
-  uVar2 = FUN_00a4f2f0(param_1,param_2,param_3);
+  uVar2 = hkBufferedStreamWriter::ctor_dtor(param_1,param_2,param_3);
   in_ECX[2] = uVar2;
   return;
 }
 
 
 
-// 00a4a910  FUN_00a4a910
+// 00a4a910  hkOstream::ctor_dtor
 
-void FUN_00a4a910(undefined4 param_1)
+void hkOstream::ctor_dtor(undefined4 param_1)
 
 {
   int iVar1;
@@ -9761,27 +9775,27 @@ void FUN_00a4a910(undefined4 param_1)
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkOstream::vftable;
+  *in_ECX = vftable;
   TlsGetValue(DAT_0195b754);
   iVar1 = FUN_00a49c70(0x14,0x18);
   *(undefined2 *)(iVar1 + 4) = 0x14;
-  uVar2 = FUN_0061cce0(param_1,1);
+  uVar2 = hkArrayStreamWriter::ctor_dtor(param_1,1);
   in_ECX[2] = uVar2;
   return;
 }
 
 
 
-// 00a4a9f0  FUN_00a4a9f0
+// 00a4a9f0  hkOstream::vf00
 
-void FUN_00a4a9f0(byte param_1)
+void hkOstream::vf00(byte param_1)
 
 {
   undefined4 *puVar1;
   undefined4 *in_ECX;
   
   puVar1 = (undefined4 *)in_ECX[2];
-  *in_ECX = hkOstream::vftable;
+  *in_ECX = vftable;
   if (((puVar1 != (undefined4 *)0x0) && (*(short *)(puVar1 + 1) != 0)) &&
      (*(short *)((int)puVar1 + 6) = *(short *)((int)puVar1 + 6) + -1,
      *(short *)((int)puVar1 + 6) == 0)) {
@@ -9797,22 +9811,23 @@ void FUN_00a4a9f0(byte param_1)
 
 
 
-// 00a4aa60  FUN_00a4aa60
+// 00a4aa60  hkErrStream::ctor_dtor
 
-void FUN_00a4aa60(int param_1,int param_2)
+void hkErrStream::ctor_dtor(int param_1,int param_2)
 
 {
   int iVar1;
   undefined4 *in_ECX;
   
-  FUN_00a4a800(0);
+  hkOstream::ctor_dtor(0);
   iVar1 = param_1 + -0x20 + param_2;
-  *in_ECX = hkErrStream::vftable;
+  *in_ECX = vftable;
   if (iVar1 == 0) {
     iVar1 = 0;
   }
   else {
-    iVar1 = FUN_00a4f2f0(param_1,param_2 + -0x20,CONCAT31((int3)((uint)iVar1 >> 8),1));
+    iVar1 = hkBufferedStreamWriter::ctor_dtor
+                      (param_1,param_2 + -0x20,CONCAT31((int3)((uint)iVar1 >> 8),1));
   }
   in_ECX[2] = iVar1;
   if (*(short *)(iVar1 + 4) != 0) {
@@ -9823,37 +9838,39 @@ void FUN_00a4aa60(int param_1,int param_2)
 
 
 
-// 00a4abb0  FUN_00a4abb0
+// 00a4abb0  hkErrStream::ctor_dtor
 
-void FUN_00a4abb0(undefined4 param_1)
+/* Source: r.cpp */
+
+void hkErrStream::ctor_dtor(undefined4 param_1)
 
 {
   int iVar1;
   undefined **ppuVar2;
   undefined1 local_200 [512];
   
-  FUN_00a4a800(0);
-  ppuVar2 = hkErrStream::vftable;
-  iVar1 = FUN_00a4f2f0(local_200,0x1e0,1);
+  hkOstream::ctor_dtor(0);
+  ppuVar2 = vftable;
+  iVar1 = hkBufferedStreamWriter::ctor_dtor(local_200,0x1e0,1);
   if (*(short *)(iVar1 + 4) != 0) {
     *(short *)(iVar1 + 6) = *(short *)(iVar1 + 6) + 1;
   }
   FUN_00a4a3f0(param_1);
   (**(code **)(*DAT_0195b8f4 + 8))(3,0x2636fe25,local_200,".\\error\\hkError.cpp",0x25,ppuVar2);
-  FUN_00a4a860();
+  hkBaseObject::ctor_dtor();
   return;
 }
 
 
 
-// 00a4ac40  FUN_00a4ac40
+// 00a4ac40  hkErrStream::vf00
 
-void FUN_00a4ac40(byte param_1)
+void hkErrStream::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00a4a860();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x18);
@@ -9871,7 +9888,7 @@ void FUN_00a4ac90(void)
   LPVOID lpTlsValue;
   undefined4 *puVar1;
   
-  lpTlsValue = (LPVOID)thunk_FUN_00401ec0(0x14);
+  lpTlsValue = (LPVOID)std::bad_alloc::ctor_dtor(0x14);
   TlsSetValue(DAT_0195b8f8,lpTlsValue);
   puVar1 = TlsGetValue(DAT_0195b8f8);
   *(undefined1 *)(puVar1 + 4) = 0;
@@ -9905,9 +9922,9 @@ void FUN_00a4acd0(int *param_1)
 
 
 
-// 00a4ade0  FUN_00a4ade0
+// 00a4ade0  w_TlsAlloc
 
-void FUN_00a4ade0(void)
+void w_TlsAlloc(void)
 
 {
   DWORD DVar1;
@@ -9920,9 +9937,9 @@ void FUN_00a4ade0(void)
 
 
 
-// 00a4ae80  FUN_00a4ae80
+// 00a4ae80  w_CloseHandle
 
-void FUN_00a4ae80(void)
+void w_CloseHandle(void)
 
 {
   undefined4 *in_ECX;
@@ -9936,9 +9953,9 @@ void FUN_00a4ae80(void)
 
 
 
-// 00a4af00  FUN_00a4af00
+// 00a4af00  w_GetCurrentThreadId
 
-void FUN_00a4af00(void)
+void w_GetCurrentThreadId(void)
 
 {
   GetCurrentThreadId();
@@ -9947,9 +9964,9 @@ void FUN_00a4af00(void)
 
 
 
-// 00a4af30  FUN_00a4af30
+// 00a4af30  w_CloseHandle
 
-void FUN_00a4af30(void)
+void w_CloseHandle(void)
 
 {
   undefined4 *in_ECX;
@@ -9968,7 +9985,7 @@ void FUN_00a4af30(void)
 undefined4 FUN_00a4afa0(undefined4 param_1)
 
 {
-  FUN_00a49e50();
+  w_TlsSetValue();
   FUN_00a49e10(param_1);
   FUN_00a4ac90();
   return 0;
@@ -10061,9 +10078,10 @@ LAB_00a4b07f:
 
 
 
-// 00a4b150  FUN_00a4b150
+// 00a4b150  hkDefaultStreambufFactory::ctor_dtor
 
-undefined4 FUN_00a4b150(int param_1,int param_2,undefined4 param_3,undefined4 param_4)
+undefined4
+hkDefaultStreambufFactory::ctor_dtor(int param_1,int param_2,undefined4 param_3,undefined4 param_4)
 
 {
   code *pcVar1;
@@ -10084,15 +10102,15 @@ undefined4 FUN_00a4b150(int param_1,int param_2,undefined4 param_3,undefined4 pa
         uVar3 = 0;
       }
       else {
-        uVar3 = FUN_00a498b0(param_1,0x10);
+        uVar3 = hkThreadMemory::ctor_dtor(param_1,0x10);
       }
-      FUN_00a49e50();
+      w_TlsSetValue();
       FUN_00a49e10(uVar3);
       FUN_00a4ac90();
       FUN_00a49850();
     }
     else {
-      FUN_00a49e50();
+      w_TlsSetValue();
       FUN_00a49e10(param_2);
       FUN_00a4ac90();
     }
@@ -10100,12 +10118,12 @@ undefined4 FUN_00a4b150(int param_1,int param_2,undefined4 param_3,undefined4 pa
     puVar4 = (undefined4 *)FUN_00a49c70(8,0x16);
     *(undefined2 *)(puVar4 + 1) = 8;
     *(undefined2 *)((int)puVar4 + 6) = 1;
-    *puVar4 = hkDefaultStreambufFactory::vftable;
+    *puVar4 = vftable;
     FUN_00a4b3e0(puVar4);
     TlsGetValue(DAT_0195b754);
     iVar2 = FUN_00a49c70(0x28,0x16);
     *(undefined2 *)(iVar2 + 4) = 0x28;
-    uVar3 = FUN_00a4be30(param_3,param_4);
+    uVar3 = hkDefaultError::ctor_dtor(param_3,param_4);
     FUN_0060a0b0(uVar3);
     FUN_00a4b040();
     (**(code **)(*DAT_0195b8fc + 8))();
@@ -10217,9 +10235,9 @@ void FUN_00a4b3e0(undefined4 param_1)
 
 
 
-// 00a4b520  FUN_00a4b520
+// 00a4b520  hkDummySingleton::vf02
 
-void FUN_00a4b520(void)
+void hkDummySingleton::vf02(void)
 
 {
   return;
@@ -10227,9 +10245,9 @@ void FUN_00a4b520(void)
 
 
 
-// 00a4b5e0  FUN_00a4b5e0
+// 00a4b5e0  hkSingleton<hkStreambufFactory>::vf00
 
-void FUN_00a4b5e0(byte param_1)
+void hkSingleton<hkStreambufFactory>::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -10244,9 +10262,9 @@ void FUN_00a4b5e0(byte param_1)
 
 
 
-// 00a4b620  FUN_00a4b620
+// 00a4b620  hkSingleton<hkDummySingleton>::vf00
 
-void FUN_00a4b620(byte param_1)
+void hkSingleton<hkDummySingleton>::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -10278,9 +10296,9 @@ void FUN_00a4b660(undefined4 *param_1)
 
 
 
-// 00a4b7b0  FUN_00a4b7b0
+// 00a4b7b0  hkSeekableStreamReader::vf05
 
-void FUN_00a4b7b0(undefined1 *param_1)
+void hkSeekableStreamReader::vf05(undefined1 *param_1)
 
 {
   *param_1 = 1;
@@ -10289,9 +10307,9 @@ void FUN_00a4b7b0(undefined1 *param_1)
 
 
 
-// 00a4b7c0  FUN_00a4b7c0
+// 00a4b7c0  hkSeekableStreamReader::vf06
 
-bool FUN_00a4b7c0(void)
+bool hkSeekableStreamReader::vf06(void)
 
 {
   int iVar1;
@@ -10304,9 +10322,9 @@ bool FUN_00a4b7c0(void)
 
 
 
-// 00a4b7e0  FUN_00a4b7e0
+// 00a4b7e0  hkSeekableStreamReader::vf07
 
-void FUN_00a4b7e0(void)
+void hkSeekableStreamReader::vf07(void)
 
 {
   int *in_ECX;
@@ -10317,9 +10335,9 @@ void FUN_00a4b7e0(void)
 
 
 
-// 00a4b7f0  FUN_00a4b7f0
+// 00a4b7f0  hkSeekableStreamReader::vf08
 
-void FUN_00a4b7f0(undefined1 *param_1)
+void hkSeekableStreamReader::vf08(undefined1 *param_1)
 
 {
   *param_1 = 1;
@@ -10328,26 +10346,9 @@ void FUN_00a4b7f0(undefined1 *param_1)
 
 
 
-// 00a4b800  FUN_00a4b800
+// 00a4b800  hkSeekableStreamReader::vf00
 
-void FUN_00a4b800(byte param_1)
-
-{
-  undefined4 *in_ECX;
-  
-  *in_ECX = hkBaseObject::vftable;
-  if ((param_1 & 1) != 0) {
-    TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x18);
-  }
-  return;
-}
-
-
-
-// 00a4b840  FUN_00a4b840
-
-void FUN_00a4b840(byte param_1)
+void hkSeekableStreamReader::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -10362,9 +10363,26 @@ void FUN_00a4b840(byte param_1)
 
 
 
-// 00a4b880  FUN_00a4b880
+// 00a4b840  hkStreamReader::vf00
 
-void FUN_00a4b880(char *param_1)
+void hkStreamReader::vf00(byte param_1)
+
+{
+  undefined4 *in_ECX;
+  
+  *in_ECX = hkBaseObject::vftable;
+  if ((param_1 & 1) != 0) {
+    TlsGetValue(DAT_0195b754);
+    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x18);
+  }
+  return;
+}
+
+
+
+// 00a4b880  hkStdioStreamReader::ctor_dtor
+
+void hkStdioStreamReader::ctor_dtor(char *param_1)
 
 {
   FILE *pFVar1;
@@ -10372,7 +10390,7 @@ void FUN_00a4b880(char *param_1)
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
   in_ECX[2] = 0xffffffff;
-  *in_ECX = hkStdioStreamReader::vftable;
+  *in_ECX = vftable;
   *(undefined1 *)(in_ECX + 4) = 1;
   pFVar1 = fopen(param_1,"rb");
   in_ECX[3] = pFVar1;
@@ -10382,9 +10400,9 @@ void FUN_00a4b880(char *param_1)
 
 
 
-// 00a4b8c0  FUN_00a4b8c0
+// 00a4b8c0  hkBaseObject::ctor_dtor
 
-void FUN_00a4b8c0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
@@ -10393,15 +10411,15 @@ void FUN_00a4b8c0(void)
   if ((FILE *)in_ECX[3] != (FILE *)0x0) {
     fclose((FILE *)in_ECX[3]);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a4b8f0  FUN_00a4b8f0
+// 00a4b8f0  hkStdioStreamReader::vf03
 
-void FUN_00a4b8f0(void *param_1,size_t param_2)
+void hkStdioStreamReader::vf03(void *param_1,size_t param_2)
 
 {
   size_t sVar1;
@@ -10416,9 +10434,9 @@ void FUN_00a4b8f0(void *param_1,size_t param_2)
 
 
 
-// 00a4b920  FUN_00a4b920
+// 00a4b920  hkStdioStreamReader::vf02
 
-void FUN_00a4b920(undefined1 *param_1)
+void hkStdioStreamReader::vf02(undefined1 *param_1)
 
 {
   int in_ECX;
@@ -10451,9 +10469,9 @@ void FUN_00a4b940(undefined1 *param_1)
 
 
 
-// 00a4b950  FUN_00a4b950
+// 00a4b950  w_fseek
 
-bool FUN_00a4b950(long param_1,int param_2)
+bool w_fseek(long param_1,int param_2)
 
 {
   int iVar1;
@@ -10465,9 +10483,9 @@ bool FUN_00a4b950(long param_1,int param_2)
 
 
 
-// 00a4b970  FUN_00a4b970
+// 00a4b970  w_ftell
 
-void FUN_00a4b970(void)
+void w_ftell(void)
 
 {
   int in_ECX;
@@ -10478,14 +10496,14 @@ void FUN_00a4b970(void)
 
 
 
-// 00a4b980  FUN_00a4b980
+// 00a4b980  hkStdioStreamReader::vf00
 
-void FUN_00a4b980(byte param_1)
+void hkStdioStreamReader::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = hkStdioStreamReader::vftable;
+  *in_ECX = vftable;
   if ((FILE *)in_ECX[3] != (FILE *)0x0) {
     fclose((FILE *)in_ECX[3]);
   }
@@ -10499,9 +10517,9 @@ void FUN_00a4b980(byte param_1)
 
 
 
-// 00a4ba10  FUN_00a4ba10
+// 00a4ba10  w_fclose
 
-void FUN_00a4ba10(void)
+void w_fclose(void)
 
 {
   int in_ECX;
@@ -10515,9 +10533,9 @@ void FUN_00a4ba10(void)
 
 
 
-// 00a4ba40  FUN_00a4ba40
+// 00a4ba40  hkStdioStreamWriter::vf03
 
-size_t FUN_00a4ba40(void *param_1,size_t param_2)
+size_t hkStdioStreamWriter::vf03(void *param_1,size_t param_2)
 
 {
   size_t sVar1;
@@ -10538,9 +10556,9 @@ size_t FUN_00a4ba40(void *param_1,size_t param_2)
 
 
 
-// 00a4baa0  FUN_00a4baa0
+// 00a4baa0  hkStdioStreamWriter::vf04
 
-void FUN_00a4baa0(void)
+void hkStdioStreamWriter::vf04(void)
 
 {
   int in_ECX;
@@ -10553,9 +10571,9 @@ void FUN_00a4baa0(void)
 
 
 
-// 00a4bab0  FUN_00a4bab0
+// 00a4bab0  hkStdioStreamWriter::vf02
 
-void FUN_00a4bab0(undefined4 param_1)
+void hkStdioStreamWriter::vf02(undefined4 param_1)
 
 {
   int in_ECX;
@@ -10566,20 +10584,9 @@ void FUN_00a4bab0(undefined4 param_1)
 
 
 
-// 00a4bac0  FUN_00a4bac0
+// 00a4bac0  hkStdioStreamWriter::vf08
 
-void FUN_00a4bac0(undefined1 *param_1)
-
-{
-  *param_1 = 1;
-  return;
-}
-
-
-
-// 00a4bad0  FUN_00a4bad0
-
-void FUN_00a4bad0(undefined1 *param_1)
+void hkStdioStreamWriter::vf08(undefined1 *param_1)
 
 {
   *param_1 = 1;
@@ -10588,9 +10595,20 @@ void FUN_00a4bad0(undefined1 *param_1)
 
 
 
-// 00a4bae0  FUN_00a4bae0
+// 00a4bad0  hkStdioStreamWriter::vf05
 
-bool FUN_00a4bae0(long param_1,int param_2)
+void hkStdioStreamWriter::vf05(undefined1 *param_1)
+
+{
+  *param_1 = 1;
+  return;
+}
+
+
+
+// 00a4bae0  hkStdioStreamWriter::vf06
+
+bool hkStdioStreamWriter::vf06(long param_1,int param_2)
 
 {
   int iVar1;
@@ -10602,9 +10620,9 @@ bool FUN_00a4bae0(long param_1,int param_2)
 
 
 
-// 00a4bb00  FUN_00a4bb00
+// 00a4bb00  hkStdioStreamWriter::vf07
 
-void FUN_00a4bb00(void)
+void hkStdioStreamWriter::vf07(void)
 
 {
   int in_ECX;
@@ -10615,9 +10633,9 @@ void FUN_00a4bb00(void)
 
 
 
-// 00a4bb10  FUN_00a4bb10
+// 00a4bb10  hkBaseObject::ctor_dtor
 
-void FUN_00a4bb10(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
@@ -10627,15 +10645,15 @@ void FUN_00a4bb10(void)
     fclose((FILE *)in_ECX[2]);
   }
   in_ECX[2] = 0;
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a4bb40  FUN_00a4bb40
+// 00a4bb40  hkDefaultStreambufFactory::vf02
 
-int * FUN_00a4bb40(char *param_1)
+int * hkDefaultStreambufFactory::vf02(char *param_1)
 
 {
   int *piVar1;
@@ -10661,7 +10679,7 @@ int * FUN_00a4bb40(char *param_1)
   TlsGetValue(DAT_0195b754);
   iVar4 = FUN_00a49c70(0x24,0x18);
   *(undefined2 *)(iVar4 + 4) = 0x24;
-  piVar5 = (int *)FUN_00a4f8c0(piVar1,0x1000);
+  piVar5 = (int *)hkBufferedStreamReader::ctor_dtor(piVar1,0x1000);
   if (((short)piVar1[1] != 0) &&
      (*(short *)((int)piVar1 + 6) = *(short *)((int)piVar1 + 6) + -1,
      *(short *)((int)piVar1 + 6) == 0)) {
@@ -10672,14 +10690,14 @@ int * FUN_00a4bb40(char *param_1)
 
 
 
-// 00a4bc10  FUN_00a4bc10
+// 00a4bc10  hkStdioStreamWriter::vf00
 
-void FUN_00a4bc10(byte param_1)
+void hkStdioStreamWriter::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = hkStdioStreamWriter::vftable;
+  *in_ECX = vftable;
   if (((FILE *)in_ECX[2] != (FILE *)0x0) && (*(char *)(in_ECX + 3) != '\0')) {
     fclose((FILE *)in_ECX[2]);
   }
@@ -10694,9 +10712,9 @@ void FUN_00a4bc10(byte param_1)
 
 
 
-// 00a4bc70  FUN_00a4bc70
+// 00a4bc70  hkDefaultStreambufFactory::vf03
 
-undefined4 FUN_00a4bc70(char *param_1)
+undefined4 hkDefaultStreambufFactory::vf03(char *param_1)
 
 {
   undefined4 *puVar1;
@@ -10717,7 +10735,7 @@ undefined4 FUN_00a4bc70(char *param_1)
   TlsGetValue(DAT_0195b754);
   iVar3 = FUN_00a49c70(0x1c,0x18);
   *(undefined2 *)(iVar3 + 4) = 0x1c;
-  uVar4 = FUN_00a4f350(puVar1,0x1000);
+  uVar4 = hkBufferedStreamWriter::ctor_dtor(puVar1,0x1000);
   if ((*(short *)(puVar1 + 1) != 0) &&
      (*(short *)((int)puVar1 + 6) = *(short *)((int)puVar1 + 6) + -1,
      *(short *)((int)puVar1 + 6) == 0)) {
@@ -10728,26 +10746,9 @@ undefined4 FUN_00a4bc70(char *param_1)
 
 
 
-// 00a4bd10  FUN_00a4bd10
+// 00a4bd10  hkDefaultStreambufFactory::vf00
 
-void FUN_00a4bd10(byte param_1)
-
-{
-  undefined4 *in_ECX;
-  
-  *in_ECX = hkBaseObject::vftable;
-  if ((param_1 & 1) != 0) {
-    TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x16);
-  }
-  return;
-}
-
-
-
-// 00a4bd50  FUN_00a4bd50
-
-void FUN_00a4bd50(byte param_1)
+void hkDefaultStreambufFactory::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -10762,9 +10763,9 @@ void FUN_00a4bd50(byte param_1)
 
 
 
-// 00a4bd90  FUN_00a4bd90
+// 00a4bd50  hkStreambufFactory::vf00
 
-void FUN_00a4bd90(byte param_1)
+void hkStreambufFactory::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -10779,15 +10780,32 @@ void FUN_00a4bd90(byte param_1)
 
 
 
-// 00a4be30  FUN_00a4be30
+// 00a4bd90  hkDummySingleton::vf00
 
-void FUN_00a4be30(undefined4 param_1,undefined4 param_2)
+void hkDummySingleton::vf00(byte param_1)
+
+{
+  undefined4 *in_ECX;
+  
+  *in_ECX = hkBaseObject::vftable;
+  if ((param_1 & 1) != 0) {
+    TlsGetValue(DAT_0195b754);
+    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x16);
+  }
+  return;
+}
+
+
+
+// 00a4be30  hkDefaultError::ctor_dtor
+
+void hkDefaultError::ctor_dtor(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkDefaultError::vftable;
+  *in_ECX = vftable;
   FUN_00a4d860();
   in_ECX[5] = 0;
   in_ECX[6] = 0;
@@ -10819,9 +10837,9 @@ void FUN_00a4be70(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   undefined1 auStack_248 [72];
   undefined1 local_200 [512];
   
-  FUN_00a4de50(local_278,&DAT_00fca82c,param_2);
-  FUN_00a4f2f0(local_200,0x200,1);
-  FUN_00a4a800(local_26c);
+  w_vsprintf(local_278,&DAT_00fca82c,param_2);
+  hkBufferedStreamWriter::ctor_dtor(local_200,0x200,1);
+  hkOstream::ctor_dtor(local_26c);
   puVar7 = &DAT_00fca828;
   puVar6 = &DAT_00fca820;
   puVar5 = &DAT_00fca81c;
@@ -10840,25 +10858,25 @@ void FUN_00a4be70(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   FUN_00a4a3f0(puVar7);
   (**(code **)(in_ECX + 0x20))(local_200,*(undefined4 *)(in_ECX + 0x24));
   if (param_6 != '\0') {
-    FUN_00a4fa00();
+    hkStackTracer::ctor_dtor();
     iVar1 = FUN_00a4fd00(auStack_250,0x14);
     if (2 < iVar1) {
       (**(code **)(in_ECX + 0x20))("Stack trace is:\n",*(undefined4 *)(in_ECX + 0x24));
       FUN_00a4fb70(auStack_248,iVar1 + -2,*(undefined4 *)(in_ECX + 0x20),
                    *(undefined4 *)(in_ECX + 0x24));
     }
-    FUN_00a4fb10();
+    hkBaseObject::ctor_dtor();
   }
-  FUN_00a4a860();
-  FUN_00a4f3c0();
+  hkBaseObject::ctor_dtor();
+  hkBaseObject::ctor_dtor();
   return;
 }
 
 
 
-// 00a4bff0  FUN_00a4bff0
+// 00a4bff0  hkDefaultError::vf03
 
-void FUN_00a4bff0(undefined4 param_1,char param_2)
+void hkDefaultError::vf03(undefined4 param_1,char param_2)
 
 {
   if (param_2 == '\0') {
@@ -10871,9 +10889,9 @@ void FUN_00a4bff0(undefined4 param_1,char param_2)
 
 
 
-// 00a4c020  FUN_00a4c020
+// 00a4c020  hkDefaultError::vf04
 
-void FUN_00a4c020(undefined4 param_1,undefined4 param_2)
+void hkDefaultError::vf04(undefined4 param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -10885,20 +10903,20 @@ void FUN_00a4c020(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00a4c040  FUN_00a4c040
+// 00a4c040  hkDefaultError::vf05
 
-void FUN_00a4c040(void)
+void hkDefaultError::vf05(void)
 
 {
-  FUN_00a4ca00();
+  ::w_memset();
   return;
 }
 
 
 
-// 00a4c050  FUN_00a4c050
+// 00a4c050  hkDefaultError::vf02
 
-undefined4 FUN_00a4c050(undefined4 param_1,int param_2,undefined4 param_3)
+undefined4 hkDefaultError::vf02(undefined4 param_1,int param_2,undefined4 param_3)
 
 {
   char *pcVar1;
@@ -10941,9 +10959,9 @@ LAB_00a4c0bd:
 
 
 
-// 00a4c110  FUN_00a4c110
+// 00a4c110  hkDefaultError::vf07
 
-void FUN_00a4c110(void)
+void hkDefaultError::vf07(void)
 
 {
   int in_ECX;
@@ -10954,9 +10972,9 @@ void FUN_00a4c110(void)
 
 
 
-// 00a4c120  FUN_00a4c120
+// 00a4c120  hkDefaultError::vf06
 
-void FUN_00a4c120(undefined4 param_1)
+void hkDefaultError::vf06(undefined4 param_1)
 
 {
   int in_ECX;
@@ -10971,9 +10989,9 @@ void FUN_00a4c120(undefined4 param_1)
 
 
 
-// 00a4c150  FUN_00a4c150
+// 00a4c150  hkBaseObject::ctor_dtor
 
-void FUN_00a4c150(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   int iVar1;
@@ -10985,15 +11003,15 @@ void FUN_00a4c150(void)
     FUN_00a49ce0(in_ECX[5],iVar1 * 4,0x15);
   }
   FUN_00a4d8b0();
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a4c1e0  FUN_00a4c1e0
+// 00a4c1e0  hkDefaultError::vf00
 
-void FUN_00a4c1e0(byte param_1)
+void hkDefaultError::vf00(byte param_1)
 
 {
   int iVar1;
@@ -11358,7 +11376,7 @@ void FUN_00a4c660(int param_1)
   int local_14;
   
   uVar1 = param_1;
-  FUN_00a50d20(param_1,in_ECX & 0xffffff00);
+  hkOArchive::ctor_dtor(param_1,in_ECX & 0xffffff00);
   FUN_00a50e10(*(undefined4 *)(in_ECX + 0xc));
   iVar3 = 0;
   if (0 < *(int *)(in_ECX + 0x14)) {
@@ -11395,7 +11413,7 @@ void FUN_00a4c660(int param_1)
     } while (local_14 < *(int *)(in_ECX + 0x1c));
   }
   FUN_00a50e10(*(undefined4 *)(in_ECX + 0x1c));
-  FUN_00a50d90();
+  hkBaseObject::ctor_dtor();
   return;
 }
 
@@ -11409,7 +11427,7 @@ void FUN_00a4c7b0(byte param_1)
   int in_ECX;
   undefined1 local_c [12];
   
-  FUN_00a513e0(0);
+  hkCrc32StreamWriter::ctor_dtor(0);
   while (in_ECX != 0) {
     FUN_00a4c660(local_c);
     if ((~param_1 & 1) == 0) {
@@ -11425,9 +11443,9 @@ void FUN_00a4c7b0(byte param_1)
 
 
 
-// 00a4c910  FUN_00a4c910
+// 00a4c910  w_memset
 
-void FUN_00a4c910(void *param_1,uint param_2)
+void w_memset(void *param_1,uint param_2)
 
 {
   undefined4 *in_ECX;
@@ -11441,9 +11459,9 @@ void FUN_00a4c910(void *param_1,uint param_2)
 
 
 
-// 00a4ca00  FUN_00a4ca00
+// 00a4ca00  w_memset
 
-void FUN_00a4ca00(void)
+void w_memset(void)
 
 {
   undefined4 *in_ECX;
@@ -11455,9 +11473,9 @@ void FUN_00a4ca00(void)
 
 
 
-// 00a4ca80  FUN_00a4ca80
+// 00a4ca80  w_memset
 
-void FUN_00a4ca80(void *param_1,uint param_2)
+void w_memset(void *param_1,uint param_2)
 
 {
   undefined4 *in_ECX;
@@ -11471,9 +11489,9 @@ void FUN_00a4ca80(void *param_1,uint param_2)
 
 
 
-// 00a4cb90  FUN_00a4cb90
+// 00a4cb90  w_memset
 
-void FUN_00a4cb90(void)
+void w_memset(void)
 
 {
   undefined4 *in_ECX;
@@ -12180,9 +12198,9 @@ void FUN_00a4dd00(undefined4 *param_1,int param_2,void *param_3,uint param_4)
 
 
 
-// 00a4ddb0  FUN_00a4ddb0
+// 00a4ddb0  hkStreamWriter::vf06
 
-undefined4 FUN_00a4ddb0(void)
+undefined4 hkStreamWriter::vf06(void)
 
 {
   return 1;
@@ -12190,9 +12208,9 @@ undefined4 FUN_00a4ddb0(void)
 
 
 
-// 00a4ddc0  FUN_00a4ddc0
+// 00a4ddc0  hkStreamWriter::vf07
 
-undefined4 FUN_00a4ddc0(void)
+undefined4 hkStreamWriter::vf07(void)
 
 {
   return 0xffffffff;
@@ -12200,9 +12218,9 @@ undefined4 FUN_00a4ddc0(void)
 
 
 
-// 00a4ddd0  FUN_00a4ddd0
+// 00a4ddd0  hkStreamWriter::vf05
 
-void FUN_00a4ddd0(undefined1 *param_1)
+void hkStreamWriter::vf05(undefined1 *param_1)
 
 {
   *param_1 = 0;
@@ -12211,12 +12229,12 @@ void FUN_00a4ddd0(undefined1 *param_1)
 
 
 
-// 00a4de20  _vsnprintf
+// 00a4de20  MSVCR80.DLL::_vsnprintf
 // (thunk/external - skipped)
 
-// 00a4de30  FUN_00a4de30
+// 00a4de30  w__vsnprintf
 
-void FUN_00a4de30(char *param_1,size_t param_2,char *param_3,char param_4)
+void w__vsnprintf(char *param_1,size_t param_2,char *param_3,char param_4)
 
 {
   _vsnprintf(param_1,param_2,param_3,&param_4);
@@ -12225,9 +12243,9 @@ void FUN_00a4de30(char *param_1,size_t param_2,char *param_3,char param_4)
 
 
 
-// 00a4de50  FUN_00a4de50
+// 00a4de50  w_vsprintf
 
-void FUN_00a4de50(char *param_1,char *param_2,char param_3)
+void w_vsprintf(char *param_1,char *param_2,char param_3)
 
 {
   vsprintf(param_1,param_2,&param_3);
@@ -12265,7 +12283,7 @@ int FUN_00a4de70(byte *param_1,byte *param_2)
 
 
 
-// 00a4dea0  strncmp
+// 00a4dea0  MSVCR80.DLL::strncmp
 // (thunk/external - skipped)
 
 // 00a4deb0  FUN_00a4deb0
@@ -12344,19 +12362,19 @@ int FUN_00a4e000(char *param_1)
 
 
 
-// 00a4e070  strchr
+// 00a4e070  MSVCR80.DLL::strchr
 // (thunk/external - skipped)
 
-// 00a4e080  strrchr
+// 00a4e080  MSVCR80.DLL::strrchr
 // (thunk/external - skipped)
 
-// 00a4e0f0  memcpy
+// 00a4e0f0  MSVCR80.DLL::memcpy
 // (thunk/external - skipped)
 
-// 00a4e100  memmove
+// 00a4e100  MSVCR80.DLL::memmove
 // (thunk/external - skipped)
 
-// 00a4e110  memset
+// 00a4e110  MSVCR80.DLL::memset
 // (thunk/external - skipped)
 
 // 00a4e2c0  FUN_00a4e2c0
@@ -12867,9 +12885,9 @@ joined_r0x00a4ec9e:
 
 
 
-// 00a4ee00  FUN_00a4ee00
+// 00a4ee00  hkMemoryStreamReader::vf02
 
-void FUN_00a4ee00(undefined4 param_1)
+void hkMemoryStreamReader::vf02(undefined4 param_1)
 
 {
   int in_ECX;
@@ -12880,9 +12898,9 @@ void FUN_00a4ee00(undefined4 param_1)
 
 
 
-// 00a4ee20  FUN_00a4ee20
+// 00a4ee20  hkMemoryStreamReader::vf05
 
-void FUN_00a4ee20(undefined4 param_1)
+void hkMemoryStreamReader::vf05(undefined4 param_1)
 
 {
   int in_ECX;
@@ -12893,9 +12911,9 @@ void FUN_00a4ee20(undefined4 param_1)
 
 
 
-// 00a4ee30  FUN_00a4ee30
+// 00a4ee30  hkMemoryStreamReader::vf06
 
-undefined4 FUN_00a4ee30(void)
+undefined4 hkMemoryStreamReader::vf06(void)
 
 {
   int in_ECX;
@@ -12906,9 +12924,9 @@ undefined4 FUN_00a4ee30(void)
 
 
 
-// 00a4ee40  FUN_00a4ee40
+// 00a4ee40  hkMemoryStreamReader::vf07
 
-undefined4 FUN_00a4ee40(void)
+undefined4 hkMemoryStreamReader::vf07(void)
 
 {
   int in_ECX;
@@ -12922,9 +12940,9 @@ undefined4 FUN_00a4ee40(void)
 
 
 
-// 00a4ee60  FUN_00a4ee60
+// 00a4ee60  hkMemoryStreamReader::vf08
 
-void FUN_00a4ee60(undefined1 *param_1)
+void hkMemoryStreamReader::vf08(undefined1 *param_1)
 
 {
   *param_1 = 1;
@@ -12933,9 +12951,9 @@ void FUN_00a4ee60(undefined1 *param_1)
 
 
 
-// 00a4ee70  FUN_00a4ee70
+// 00a4ee70  hkMemoryStreamReader::vf09
 
-undefined4 FUN_00a4ee70(int param_1,int param_2)
+undefined4 hkMemoryStreamReader::vf09(int param_1,int param_2)
 
 {
   int in_ECX;
@@ -12967,9 +12985,9 @@ undefined4 FUN_00a4ee70(int param_1,int param_2)
 
 
 
-// 00a4eed0  FUN_00a4eed0
+// 00a4eed0  hkMemoryStreamReader::vf0A
 
-undefined4 FUN_00a4eed0(void)
+undefined4 hkMemoryStreamReader::vf0A(void)
 
 {
   int in_ECX;
@@ -12979,9 +12997,9 @@ undefined4 FUN_00a4eed0(void)
 
 
 
-// 00a4eee0  FUN_00a4eee0
+// 00a4eee0  hkMemoryStreamReader::vf03
 
-size_t FUN_00a4eee0(size_t param_1)
+size_t hkMemoryStreamReader::vf03(size_t param_1)
 
 {
   char *pcVar1;
@@ -13010,9 +13028,9 @@ size_t FUN_00a4eee0(size_t param_1)
 
 
 
-// 00a4ef50  FUN_00a4ef50
+// 00a4ef50  hkMemoryStreamReader::vf04
 
-int FUN_00a4ef50(void)
+int hkMemoryStreamReader::vf04(void)
 
 {
   char *pcVar1;
@@ -13038,16 +13056,16 @@ int FUN_00a4ef50(void)
 
 
 
-// 00a4efa0  FUN_00a4efa0
+// 00a4efa0  hkMemoryStreamReader::ctor_dtor
 
-void FUN_00a4efa0(void *param_1,size_t param_2,int param_3)
+void hkMemoryStreamReader::ctor_dtor(void *param_1,size_t param_2,int param_3)
 
 {
   void *_Dst;
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkMemoryStreamReader::vftable;
+  *in_ECX = vftable;
   in_ECX[3] = 0;
   in_ECX[4] = param_2;
   in_ECX[5] = 0xffffffff;
@@ -13065,9 +13083,9 @@ void FUN_00a4efa0(void *param_1,size_t param_2,int param_3)
 
 
 
-// 00a4f010  FUN_00a4f010
+// 00a4f010  hkBaseObject::ctor_dtor
 
-void FUN_00a4f010(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 uVar1;
@@ -13079,21 +13097,21 @@ void FUN_00a4f010(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49f00(uVar1);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a4f050  FUN_00a4f050
+// 00a4f050  hkMemoryStreamReader::vf00
 
-void FUN_00a4f050(byte param_1)
+void hkMemoryStreamReader::vf00(byte param_1)
 
 {
   undefined4 uVar1;
   undefined4 *in_ECX;
   
-  *in_ECX = hkMemoryStreamReader::vftable;
+  *in_ECX = vftable;
   if ((in_ECX[6] == 0) || (in_ECX[6] == 1)) {
     uVar1 = in_ECX[2];
     TlsGetValue(DAT_0195b754);
@@ -13140,9 +13158,9 @@ int FUN_00a4f0b0(void)
 
 
 
-// 00a4f100  FUN_00a4f100
+// 00a4f100  hkBufferedStreamWriter::vf03
 
-size_t FUN_00a4f100(void *param_1,size_t param_2)
+size_t hkBufferedStreamWriter::vf03(void *param_1,size_t param_2)
 
 {
   int iVar1;
@@ -13187,9 +13205,9 @@ LAB_00a4f168:
 
 
 
-// 00a4f1b0  FUN_00a4f1b0
+// 00a4f1b0  hkBufferedStreamWriter::vf04
 
-void FUN_00a4f1b0(void)
+void hkBufferedStreamWriter::vf04(void)
 
 {
   int in_ECX;
@@ -13206,9 +13224,9 @@ void FUN_00a4f1b0(void)
 
 
 
-// 00a4f1d0  FUN_00a4f1d0
+// 00a4f1d0  hkBufferedStreamWriter::vf02
 
-void FUN_00a4f1d0(undefined4 param_1)
+void hkBufferedStreamWriter::vf02(undefined4 param_1)
 
 {
   undefined1 *puVar1;
@@ -13227,9 +13245,9 @@ void FUN_00a4f1d0(undefined4 param_1)
 
 
 
-// 00a4f210  FUN_00a4f210
+// 00a4f210  hkBufferedStreamWriter::vf05
 
-void FUN_00a4f210(undefined1 *param_1)
+void hkBufferedStreamWriter::vf05(undefined1 *param_1)
 
 {
   undefined1 *puVar1;
@@ -13248,9 +13266,9 @@ void FUN_00a4f210(undefined1 *param_1)
 
 
 
-// 00a4f250  FUN_00a4f250
+// 00a4f250  hkBufferedStreamWriter::vf06
 
-uint FUN_00a4f250(int param_1,int param_2)
+uint hkBufferedStreamWriter::vf06(int param_1,int param_2)
 
 {
   int iVar1;
@@ -13293,9 +13311,9 @@ uint FUN_00a4f250(int param_1,int param_2)
 
 
 
-// 00a4f2c0  FUN_00a4f2c0
+// 00a4f2c0  hkBufferedStreamWriter::vf07
 
-int FUN_00a4f2c0(void)
+int hkBufferedStreamWriter::vf07(void)
 
 {
   int iVar1;
@@ -13313,16 +13331,16 @@ int FUN_00a4f2c0(void)
 
 
 
-// 00a4f2f0  FUN_00a4f2f0
+// 00a4f2f0  hkBufferedStreamWriter::ctor_dtor
 
-void FUN_00a4f2f0(void *param_1,size_t param_2,char param_3)
+void hkBufferedStreamWriter::ctor_dtor(void *param_1,size_t param_2,char param_3)
 
 {
   size_t sVar1;
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkBufferedStreamWriter::vftable;
+  *in_ECX = vftable;
   in_ECX[2] = 0;
   in_ECX[3] = param_1;
   in_ECX[4] = 0;
@@ -13340,9 +13358,9 @@ void FUN_00a4f2f0(void *param_1,size_t param_2,char param_3)
 
 
 
-// 00a4f350  FUN_00a4f350
+// 00a4f350  hkBufferedStreamWriter::ctor_dtor
 
-void FUN_00a4f350(undefined4 param_1,undefined4 param_2)
+void hkBufferedStreamWriter::ctor_dtor(undefined4 param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -13352,7 +13370,7 @@ void FUN_00a4f350(undefined4 param_1,undefined4 param_2)
   
   in_ECX[2] = param_1;
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkBufferedStreamWriter::vftable;
+  *in_ECX = vftable;
   *(undefined1 *)(in_ECX + 6) = 1;
   iVar1 = in_ECX[2];
   if ((iVar1 != 0) && (*(short *)(iVar1 + 4) != 0)) {
@@ -13368,9 +13386,9 @@ void FUN_00a4f350(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00a4f3c0  FUN_00a4f3c0
+// 00a4f3c0  hkBaseObject::ctor_dtor
 
-void FUN_00a4f3c0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -13394,20 +13412,20 @@ void FUN_00a4f3c0(void)
     piVar3 = TlsGetValue(DAT_0195b754);
     (**(code **)(*piVar3 + 4))(uVar2);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a4f480  FUN_00a4f480
+// 00a4f480  hkBufferedStreamWriter::vf00
 
-void FUN_00a4f480(byte param_1)
+void hkBufferedStreamWriter::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00a4f3c0();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x18);
@@ -13417,9 +13435,9 @@ void FUN_00a4f480(byte param_1)
 
 
 
-// 00a4f4b0  FUN_00a4f4b0
+// 00a4f4b0  hkStreamReader::vf04
 
-int FUN_00a4f4b0(int param_1)
+int hkStreamReader::vf04(int param_1)
 
 {
   int iVar1;
@@ -13440,19 +13458,9 @@ int FUN_00a4f4b0(int param_1)
 
 
 
-// 00a4f530  FUN_00a4f530
+// 00a4f530  hkStreamReader::vf06
 
-undefined4 FUN_00a4f530(void)
-
-{
-  return 1;
-}
-
-
-
-// 00a4f540  FUN_00a4f540
-
-undefined4 FUN_00a4f540(void)
+undefined4 hkStreamReader::vf06(void)
 
 {
   return 1;
@@ -13460,9 +13468,9 @@ undefined4 FUN_00a4f540(void)
 
 
 
-// 00a4f550  FUN_00a4f550
+// 00a4f540  hkStreamReader::vf07
 
-undefined4 FUN_00a4f550(void)
+undefined4 hkStreamReader::vf07(void)
 
 {
   return 1;
@@ -13470,9 +13478,19 @@ undefined4 FUN_00a4f550(void)
 
 
 
-// 00a4f560  FUN_00a4f560
+// 00a4f550  hkStreamReader::vf09
 
-undefined4 FUN_00a4f560(void)
+undefined4 hkStreamReader::vf09(void)
+
+{
+  return 1;
+}
+
+
+
+// 00a4f560  hkStreamReader::vf0A
+
+undefined4 hkStreamReader::vf0A(void)
 
 {
   return 0xffffffff;
@@ -13480,9 +13498,9 @@ undefined4 FUN_00a4f560(void)
 
 
 
-// 00a4f570  FUN_00a4f570
+// 00a4f570  hkStreamReader::vf05
 
-void FUN_00a4f570(undefined1 *param_1)
+void hkStreamReader::vf05(undefined1 *param_1)
 
 {
   *param_1 = 0;
@@ -13491,9 +13509,9 @@ void FUN_00a4f570(undefined1 *param_1)
 
 
 
-// 00a4f580  FUN_00a4f580
+// 00a4f580  hkStreamReader::vf08
 
-void FUN_00a4f580(undefined1 *param_1)
+void hkStreamReader::vf08(undefined1 *param_1)
 
 {
   *param_1 = 0;
@@ -13548,9 +13566,9 @@ void FUN_00a4f590(void)
 
 
 
-// 00a4f620  FUN_00a4f620
+// 00a4f620  hkBufferedStreamReader::vf0B
 
-bool FUN_00a4f620(void)
+bool hkBufferedStreamReader::vf0B(void)
 
 {
   char *pcVar1;
@@ -13583,9 +13601,9 @@ bool FUN_00a4f620(void)
 
 
 
-// 00a4f690  FUN_00a4f690
+// 00a4f690  hkBufferedStreamReader::vf03
 
-size_t FUN_00a4f690(void *param_1,size_t param_2)
+size_t hkBufferedStreamReader::vf03(void *param_1,size_t param_2)
 
 {
   code *pcVar1;
@@ -13619,9 +13637,9 @@ size_t FUN_00a4f690(void *param_1,size_t param_2)
 
 
 
-// 00a4f710  FUN_00a4f710
+// 00a4f710  hkBufferedStreamReader::vf04
 
-int FUN_00a4f710(int param_1)
+int hkBufferedStreamReader::vf04(int param_1)
 
 {
   int iVar1;
@@ -13646,9 +13664,9 @@ int FUN_00a4f710(int param_1)
 
 
 
-// 00a4f760  FUN_00a4f760
+// 00a4f760  hkBufferedStreamReader::vf02
 
-void FUN_00a4f760(undefined1 *param_1)
+void hkBufferedStreamReader::vf02(undefined1 *param_1)
 
 {
   char *pcVar1;
@@ -13668,9 +13686,9 @@ void FUN_00a4f760(undefined1 *param_1)
 
 
 
-// 00a4f7a0  FUN_00a4f7a0
+// 00a4f7a0  hkBufferedStreamReader::vf05
 
-void FUN_00a4f7a0(undefined4 param_1)
+void hkBufferedStreamReader::vf05(undefined4 param_1)
 
 {
   int in_ECX;
@@ -13681,9 +13699,9 @@ void FUN_00a4f7a0(undefined4 param_1)
 
 
 
-// 00a4f7b0  FUN_00a4f7b0
+// 00a4f7b0  hkBufferedStreamReader::vf06
 
-bool FUN_00a4f7b0(int param_1)
+bool hkBufferedStreamReader::vf06(int param_1)
 
 {
   int in_ECX;
@@ -13695,9 +13713,9 @@ bool FUN_00a4f7b0(int param_1)
 
 
 
-// 00a4f7d0  FUN_00a4f7d0
+// 00a4f7d0  hkBufferedStreamReader::vf07
 
-undefined4 FUN_00a4f7d0(void)
+undefined4 hkBufferedStreamReader::vf07(void)
 
 {
   int in_ECX;
@@ -13711,9 +13729,9 @@ undefined4 FUN_00a4f7d0(void)
 
 
 
-// 00a4f7f0  FUN_00a4f7f0
+// 00a4f7f0  hkBufferedStreamReader::vf08
 
-undefined4 FUN_00a4f7f0(undefined4 param_1)
+undefined4 hkBufferedStreamReader::vf08(undefined4 param_1)
 
 {
   int in_ECX;
@@ -13724,9 +13742,9 @@ undefined4 FUN_00a4f7f0(undefined4 param_1)
 
 
 
-// 00a4f810  FUN_00a4f810
+// 00a4f810  hkBufferedStreamReader::vf09
 
-void FUN_00a4f810(void)
+void hkBufferedStreamReader::vf09(void)
 
 {
   int in_ECX;
@@ -13743,9 +13761,9 @@ void FUN_00a4f810(void)
 
 
 
-// 00a4f830  FUN_00a4f830
+// 00a4f830  hkBufferedStreamReader::vf0A
 
-int FUN_00a4f830(void)
+int hkBufferedStreamReader::vf0A(void)
 
 {
   int iVar1;
@@ -13760,9 +13778,9 @@ int FUN_00a4f830(void)
 
 
 
-// 00a4f8c0  FUN_00a4f8c0
+// 00a4f8c0  hkBufferedStreamReader::ctor_dtor
 
-void FUN_00a4f8c0(undefined4 param_1,undefined4 param_2)
+void hkBufferedStreamReader::ctor_dtor(undefined4 param_1,undefined4 param_2)
 
 {
   short *psVar1;
@@ -13771,7 +13789,7 @@ void FUN_00a4f8c0(undefined4 param_1,undefined4 param_2)
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkBufferedStreamReader::vftable;
+  *in_ECX = vftable;
   in_ECX[2] = param_1;
   puVar2 = TlsGetValue(DAT_0195b754);
   uVar3 = (**(code **)*puVar2)(0x40,param_2,0x18);
@@ -13790,9 +13808,9 @@ void FUN_00a4f8c0(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00a4f930  FUN_00a4f930
+// 00a4f930  hkBaseObject::ctor_dtor
 
-void FUN_00a4f930(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -13810,15 +13828,15 @@ void FUN_00a4f930(void)
   uVar2 = in_ECX[3];
   piVar3 = TlsGetValue(DAT_0195b754);
   (**(code **)(*piVar3 + 4))(uVar2);
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a4f980  FUN_00a4f980
+// 00a4f980  hkBufferedStreamReader::vf00
 
-void FUN_00a4f980(void)
+void hkBufferedStreamReader::vf00(void)
 
 {
   undefined4 *puVar1;
@@ -13828,7 +13846,7 @@ void FUN_00a4f980(void)
   byte unaff_retaddr;
   
   puVar1 = (undefined4 *)in_ECX[2];
-  *in_ECX = hkBufferedStreamReader::vftable;
+  *in_ECX = vftable;
   if ((*(short *)(puVar1 + 1) != 0) &&
      (*(short *)((int)puVar1 + 6) = *(short *)((int)puVar1 + 6) + -1,
      *(short *)((int)puVar1 + 6) == 0)) {
@@ -13847,11 +13865,11 @@ void FUN_00a4f980(void)
 
 
 
-// 00a4fa00  FUN_00a4fa00
+// 00a4fa00  hkStackTracer::ctor_dtor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00a4fa00(void)
+void hkStackTracer::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -13863,7 +13881,7 @@ void FUN_00a4fa00(void)
   
   bVar3 = DAT_0195b940 == (HMODULE)0x0;
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkStackTracer::vftable;
+  *in_ECX = vftable;
   if (bVar3) {
     DAT_0195b940 = LoadLibraryA(PTR_s_dbghelp_dll_0110eef8);
     _DAT_0195b93c = 1;
@@ -13889,11 +13907,11 @@ void FUN_00a4fa00(void)
 
 
 
-// 00a4fb10  FUN_00a4fb10
+// 00a4fb10  hkBaseObject::ctor_dtor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00a4fb10(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
@@ -13914,7 +13932,7 @@ void FUN_00a4fb10(void)
     FreeLibrary(DAT_0195b940);
     DAT_0195b940 = (HMODULE)0x0;
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
@@ -14022,14 +14040,14 @@ undefined4 FUN_00a4fd00(void)
 
 
 
-// 00a4fd30  FUN_00a4fd30
+// 00a4fd30  hkStackTracer::vf00
 
-void FUN_00a4fd30(byte param_1)
+void hkStackTracer::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00a4fb10();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x13);
@@ -14039,9 +14057,9 @@ void FUN_00a4fd30(byte param_1)
 
 
 
-// 00a4fd60  FUN_00a4fd60
+// 00a4fd60  hkSocket::ReaderAdapter::vf03
 
-int FUN_00a4fd60(int param_1,int param_2)
+int hkSocket::ReaderAdapter::vf03(int param_1,int param_2)
 
 {
   int iVar1;
@@ -14063,9 +14081,9 @@ int FUN_00a4fd60(int param_1,int param_2)
 
 
 
-// 00a4fdb0  FUN_00a4fdb0
+// 00a4fdb0  hkSocket::ReaderAdapter::vf02
 
-undefined4 FUN_00a4fdb0(undefined4 param_1)
+undefined4 hkSocket::ReaderAdapter::vf02(undefined4 param_1)
 
 {
   int in_ECX;
@@ -14076,9 +14094,9 @@ undefined4 FUN_00a4fdb0(undefined4 param_1)
 
 
 
-// 00a4fdd0  FUN_00a4fdd0
+// 00a4fdd0  hkSocket::WriterAdapter::vf03
 
-int FUN_00a4fdd0(int param_1,int param_2)
+int hkSocket::WriterAdapter::vf03(int param_1,int param_2)
 
 {
   int iVar1;
@@ -14100,9 +14118,9 @@ int FUN_00a4fdd0(int param_1,int param_2)
 
 
 
-// 00a4fe20  FUN_00a4fe20
+// 00a4fe20  hkSocket::WriterAdapter::vf02
 
-undefined4 FUN_00a4fe20(undefined4 param_1)
+undefined4 hkSocket::WriterAdapter::vf02(undefined4 param_1)
 
 {
   int in_ECX;
@@ -14113,9 +14131,9 @@ undefined4 FUN_00a4fe20(undefined4 param_1)
 
 
 
-// 00a4fe70  FUN_00a4fe70
+// 00a4fe70  hkSocket::ReaderAdapter::ctor_dtor
 
-void FUN_00a4fe70(void)
+void hkSocket::ReaderAdapter::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
@@ -14123,9 +14141,9 @@ void FUN_00a4fe70(void)
   *(undefined2 *)((int)in_ECX + 6) = 1;
   *in_ECX = hkSocket::vftable;
   *(undefined2 *)((int)in_ECX + 0xe) = 1;
-  in_ECX[2] = hkSocket::ReaderAdapter::vftable;
+  in_ECX[2] = vftable;
   *(undefined2 *)((int)in_ECX + 0x1a) = 1;
-  in_ECX[5] = hkSocket::WriterAdapter::vftable;
+  in_ECX[5] = WriterAdapter::vftable;
   in_ECX[4] = in_ECX;
   in_ECX[7] = in_ECX;
   if ((DAT_0195b945 == '\0') && (PTR_FUN_0110ef18 != (undefined *)0x0)) {
@@ -14137,26 +14155,9 @@ void FUN_00a4fe70(void)
 
 
 
-// 00a4ff20  FUN_00a4ff20
+// 00a4ff20  hkSocket::ReaderAdapter::vf00
 
-void FUN_00a4ff20(byte param_1)
-
-{
-  undefined4 *in_ECX;
-  
-  *in_ECX = hkBaseObject::vftable;
-  if ((param_1 & 1) != 0) {
-    TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x18);
-  }
-  return;
-}
-
-
-
-// 00a4ff60  FUN_00a4ff60
-
-void FUN_00a4ff60(byte param_1)
+void hkSocket::ReaderAdapter::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -14171,9 +14172,26 @@ void FUN_00a4ff60(byte param_1)
 
 
 
-// 00a4ffd0  FUN_00a4ffd0
+// 00a4ff60  hkSocket::WriterAdapter::vf00
 
-undefined4 FUN_00a4ffd0(void)
+void hkSocket::WriterAdapter::vf00(byte param_1)
+
+{
+  undefined4 *in_ECX;
+  
+  *in_ECX = hkBaseObject::vftable;
+  if ((param_1 & 1) != 0) {
+    TlsGetValue(DAT_0195b754);
+    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x18);
+  }
+  return;
+}
+
+
+
+// 00a4ffd0  hkSocket::vf08
+
+undefined4 hkSocket::vf08(void)
 
 {
   return 1;
@@ -14181,9 +14199,9 @@ undefined4 FUN_00a4ffd0(void)
 
 
 
-// 00a4fff0  FUN_00a4fff0
+// 00a4fff0  hkSocket::vf00
 
-void FUN_00a4fff0(byte param_1)
+void hkSocket::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -14673,15 +14691,15 @@ undefined4 FUN_00a50cd0(void)
 
 
 
-// 00a50d20  FUN_00a50d20
+// 00a50d20  hkOArchive::ctor_dtor
 
-void FUN_00a50d20(int param_1,undefined1 param_2)
+void hkOArchive::ctor_dtor(int param_1,undefined1 param_2)
 
 {
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkOArchive::vftable;
+  *in_ECX = vftable;
   in_ECX[2] = param_1;
   *(undefined1 *)(in_ECX + 3) = param_2;
   if (*(short *)(param_1 + 4) != 0) {
@@ -14692,9 +14710,9 @@ void FUN_00a50d20(int param_1,undefined1 param_2)
 
 
 
-// 00a50d90  FUN_00a50d90
+// 00a50d90  hkBaseObject::ctor_dtor
 
-void FUN_00a50d90(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -14707,7 +14725,7 @@ void FUN_00a50d90(void)
      *(short *)((int)puVar1 + 6) == 0)) {
     (**(code **)*puVar1)(1);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
@@ -14757,16 +14775,16 @@ void FUN_00a50f70(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00a510e0  FUN_00a510e0
+// 00a510e0  hkOArchive::vf00
 
-void FUN_00a510e0(byte param_1)
+void hkOArchive::vf00(byte param_1)
 
 {
   undefined4 *puVar1;
   undefined4 *in_ECX;
   
   puVar1 = (undefined4 *)in_ECX[2];
-  *in_ECX = hkOArchive::vftable;
+  *in_ECX = vftable;
   if ((*(short *)(puVar1 + 1) != 0) &&
      (*(short *)((int)puVar1 + 6) = *(short *)((int)puVar1 + 6) + -1,
      *(short *)((int)puVar1 + 6) == 0)) {
@@ -14845,7 +14863,7 @@ void FUN_00a51210(undefined4 param_1)
   undefined4 *in_ECX;
   int iVar5;
   
-  FUN_00a50d20(param_1,(uint)in_ECX & 0xffffff00);
+  hkOArchive::ctor_dtor(param_1,(uint)in_ECX & 0xffffff00);
   uVar1 = *in_ECX;
   uVar4 = FUN_00a4e000(uVar1);
   FUN_00a50c80(uVar1,uVar4);
@@ -14862,7 +14880,7 @@ void FUN_00a51210(undefined4 param_1)
     } while (iVar5 < iVar2);
   }
   FUN_00a50e10(iVar2);
-  FUN_00a50d90();
+  hkBaseObject::ctor_dtor();
   return;
 }
 
@@ -14875,7 +14893,7 @@ void FUN_00a512b0(void)
 {
   undefined1 local_c [12];
   
-  FUN_00a513e0(0);
+  hkCrc32StreamWriter::ctor_dtor(0);
   FUN_00a51210(local_c);
   FUN_00a513c0();
   return;
@@ -14938,9 +14956,9 @@ uint FUN_00a512e0(uint param_1)
 
 
 
-// 00a51360  FUN_00a51360
+// 00a51360  hkCrc32StreamWriter::vf03
 
-int FUN_00a51360(int param_1,int param_2)
+int hkCrc32StreamWriter::vf03(int param_1,int param_2)
 
 {
   uint uVar1;
@@ -14975,9 +14993,9 @@ uint FUN_00a513c0(void)
 
 
 
-// 00a513d0  FUN_00a513d0
+// 00a513d0  hkCrc32StreamWriter::vf02
 
-void FUN_00a513d0(undefined1 *param_1)
+void hkCrc32StreamWriter::vf02(undefined1 *param_1)
 
 {
   *param_1 = 1;
@@ -14986,24 +15004,24 @@ void FUN_00a513d0(undefined1 *param_1)
 
 
 
-// 00a513e0  FUN_00a513e0
+// 00a513e0  hkCrc32StreamWriter::ctor_dtor
 
-void FUN_00a513e0(uint param_1)
+void hkCrc32StreamWriter::ctor_dtor(uint param_1)
 
 {
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkCrc32StreamWriter::vftable;
+  *in_ECX = vftable;
   in_ECX[2] = ~param_1;
   return;
 }
 
 
 
-// 00a51400  FUN_00a51400
+// 00a51400  hkCrc32StreamWriter::vf00
 
-void FUN_00a51400(byte param_1)
+void hkCrc32StreamWriter::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -15028,9 +15046,9 @@ void FUN_00a51440(void)
 
 
 
-// 00a51450  FUN_00a51450
+// 00a51450  hkBsdSocket::vf02
 
-void FUN_00a51450(undefined4 param_1)
+void hkBsdSocket::vf02(undefined4 param_1)
 
 {
   int in_ECX;
@@ -15041,9 +15059,9 @@ void FUN_00a51450(undefined4 param_1)
 
 
 
-// 00a51460  FUN_00a51460
+// 00a51460  hkBsdSocket::vf03
 
-void FUN_00a51460(void)
+void hkBsdSocket::vf03(void)
 
 {
   int in_ECX;
@@ -15057,9 +15075,9 @@ void FUN_00a51460(void)
 
 
 
-// 00a51480  FUN_00a51480
+// 00a51480  w_Ordinal_23
 
-bool FUN_00a51480(void)
+bool w_Ordinal_23(void)
 
 {
   int iVar1;
@@ -15073,9 +15091,9 @@ bool FUN_00a51480(void)
 
 
 
-// 00a514b0  FUN_00a514b0
+// 00a514b0  hkBsdSocket::vf04
 
-int FUN_00a514b0(undefined4 param_1,undefined4 param_2)
+int hkBsdSocket::vf04(undefined4 param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -15096,9 +15114,9 @@ int FUN_00a514b0(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00a51500  FUN_00a51500
+// 00a51500  hkBsdSocket::vf05
 
-int FUN_00a51500(undefined4 param_1,undefined4 param_2)
+int hkBsdSocket::vf05(undefined4 param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -15119,9 +15137,9 @@ int FUN_00a51500(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00a51560  FUN_00a51560
+// 00a51560  hkBsdSocket::vf06
 
-undefined4 FUN_00a51560(void)
+undefined4 hkBsdSocket::vf06(void)
 
 {
   int iVar1;
@@ -15163,6 +15181,8 @@ undefined4 FUN_00a51560(void)
 
 // 00a51660  FUN_00a51660
 
+/* Source: t.cpp */
+
 void FUN_00a51660(void)
 
 {
@@ -15173,11 +15193,11 @@ void FUN_00a51660(void)
   if (DAT_0195b946 == '\0') {
     iVar1 = Ordinal_115(0x202,local_190);
     if (iVar1 == -1) {
-      FUN_00a4aa60(auStack_398,0x200);
+      hkErrStream::ctor_dtor(auStack_398,0x200);
       FUN_00a4a3f0("(Windows)WSAStartup failed with error!");
       (**(code **)(*DAT_0195b8f4 + 8))
                 (3,0x321825f8,auStack_398,".\\stream\\impl\\hkBsdSocket.cpp",0x48);
-      FUN_00a4a860();
+      hkBaseObject::ctor_dtor();
     }
     DAT_0195b946 = '\x01';
   }
@@ -15186,9 +15206,9 @@ void FUN_00a51660(void)
 
 
 
-// 00a516e0  FUN_00a516e0
+// 00a516e0  hkBaseObject::ctor_dtor
 
-void FUN_00a516e0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
@@ -15198,27 +15218,27 @@ void FUN_00a516e0(void)
     Ordinal_3(in_ECX[8]);
     in_ECX[8] = 0xffffffff;
   }
-  in_ECX[5] = hkBaseObject::vftable;
-  in_ECX[2] = hkBaseObject::vftable;
-  *in_ECX = hkBaseObject::vftable;
+  in_ECX[5] = vftable;
+  in_ECX[2] = vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a518f0  FUN_00a518f0
+// 00a518f0  hkBsdSocket::ctor_dtor
 
-void FUN_00a518f0(int param_1)
+void hkBsdSocket::ctor_dtor(int param_1)
 
 {
   undefined4 uVar1;
   undefined4 *in_ECX;
   
-  FUN_00a4fe70();
-  *in_ECX = hkBsdSocket::vftable;
+  hkSocket::ReaderAdapter::ctor_dtor();
+  *in_ECX = vftable;
   in_ECX[8] = param_1;
   if (param_1 == -1) {
-    FUN_00a51460();
+    vf03();
     uVar1 = Ordinal_23(2,1,0);
     in_ECX[8] = uVar1;
   }
@@ -15227,14 +15247,14 @@ void FUN_00a518f0(int param_1)
 
 
 
-// 00a51af0  FUN_00a51af0
+// 00a51af0  hkBsdSocket::vf00
 
-void FUN_00a51af0(byte param_1)
+void hkBsdSocket::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = hkBsdSocket::vftable;
+  *in_ECX = vftable;
   if (in_ECX[8] != -1) {
     Ordinal_3(in_ECX[8]);
     in_ECX[8] = 0xffffffff;
@@ -15269,9 +15289,9 @@ int FUN_00a51b50(void)
 
 
 
-// 00a51b80  FUN_00a51b80
+// 00a51b80  hkAllCdBodyPairCollector::vf01
 
-void FUN_00a51b80(int param_1,int param_2)
+void hkAllCdBodyPairCollector::vf01(int param_1,int param_2)
 
 {
   int iVar1;
@@ -15306,9 +15326,9 @@ void FUN_00a51b80(int param_1,int param_2)
 
 
 
-// 00a51c10  FUN_00a51c10
+// 00a51c10  hkSphereShape::vf01
 
-void FUN_00a51c10(int *param_1)
+void hkSphereShape::vf01(int *param_1)
 
 {
   (**(code **)(*param_1 + 4))("SphereShape",1);
@@ -15318,9 +15338,9 @@ void FUN_00a51c10(int *param_1)
 
 
 
-// 00a51c40  FUN_00a51c40
+// 00a51c40  hkSphereShape::vf08
 
-undefined4 FUN_00a51c40(void)
+undefined4 hkSphereShape::vf08(void)
 
 {
   return 1;
@@ -15328,9 +15348,9 @@ undefined4 FUN_00a51c40(void)
 
 
 
-// 00a51c50  FUN_00a51c50
+// 00a51c50  hkSphereShape::vf0B
 
-void FUN_00a51c50(undefined4 param_1,undefined4 *param_2)
+void hkSphereShape::vf0B(undefined4 param_1,undefined4 *param_2)
 
 {
   param_2[3] = 0;
@@ -15342,9 +15362,9 @@ void FUN_00a51c50(undefined4 param_1,undefined4 *param_2)
 
 
 
-// 00a51c70  FUN_00a51c70
+// 00a51c70  hkSphereShape::vf0C
 
-void FUN_00a51c70(undefined4 param_1,int param_2,undefined4 *param_3)
+void hkSphereShape::vf0C(undefined4 param_1,int param_2,undefined4 *param_3)
 
 {
   param_2 = param_2 + -1;
@@ -15363,23 +15383,9 @@ void FUN_00a51c70(undefined4 param_1,int param_2,undefined4 *param_3)
 
 
 
-// 00a51ca0  FUN_00a51ca0
+// 00a51ca0  hkSphereShape::vf0E
 
-void FUN_00a51ca0(undefined4 *param_1)
-
-{
-  param_1[3] = 0;
-  param_1[2] = 0;
-  param_1[1] = 0;
-  *param_1 = 0;
-  return;
-}
-
-
-
-// 00a51cc0  FUN_00a51cc0
-
-void FUN_00a51cc0(undefined4 *param_1)
+void hkSphereShape::vf0E(undefined4 *param_1)
 
 {
   param_1[3] = 0;
@@ -15391,9 +15397,23 @@ void FUN_00a51cc0(undefined4 *param_1)
 
 
 
-// 00a51ce0  FUN_00a51ce0
+// 00a51cc0  hkSphereShape::vf0A
 
-void FUN_00a51ce0(int param_1,float param_2,float *param_3)
+void hkSphereShape::vf0A(undefined4 *param_1)
+
+{
+  param_1[3] = 0;
+  param_1[2] = 0;
+  param_1[1] = 0;
+  *param_1 = 0;
+  return;
+}
+
+
+
+// 00a51ce0  hkSphereShape::vf06
+
+void hkSphereShape::vf06(int param_1,float param_2,float *param_3)
 
 {
   int in_ECX;
@@ -15412,9 +15432,9 @@ void FUN_00a51ce0(int param_1,float param_2,float *param_3)
 
 
 
-// 00a51d50  FUN_00a51d50
+// 00a51d50  hkSphereShape::vf09
 
-void FUN_00a51d50(undefined4 *param_1)
+void hkSphereShape::vf09(undefined4 *param_1)
 
 {
   undefined4 uVar1;
@@ -15430,9 +15450,9 @@ void FUN_00a51d50(undefined4 *param_1)
 
 
 
-// 00a51db0  FUN_00a51db0
+// 00a51db0  hkSphereShape::ctor_dtor
 
-void FUN_00a51db0(undefined4 param_1)
+void hkSphereShape::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -15441,15 +15461,15 @@ void FUN_00a51db0(undefined4 param_1)
   *(undefined2 *)((int)in_ECX + 6) = 1;
   in_ECX[2] = 0;
   in_ECX[3] = 3;
-  *in_ECX = hkSphereShape::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a51de0  FUN_00a51de0
+// 00a51de0  hkSphereShape::vf07
 
-undefined4 FUN_00a51de0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+undefined4 hkSphereShape::vf07(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 *puVar1;
@@ -15553,9 +15573,9 @@ LAB_00a5217e:
 
 
 
-// 00a521b0  FUN_00a521b0
+// 00a521b0  hkShape::vf04
 
-undefined4 FUN_00a521b0(void)
+undefined4 hkShape::vf04(void)
 
 {
   return 0;
@@ -15563,26 +15583,9 @@ undefined4 FUN_00a521b0(void)
 
 
 
-// 00a521c0  FUN_00a521c0
+// 00a521c0  hkShape::vf00
 
-void FUN_00a521c0(byte param_1)
-
-{
-  undefined4 *in_ECX;
-  
-  *in_ECX = hkBaseObject::vftable;
-  if ((param_1 & 1) != 0) {
-    TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x25);
-  }
-  return;
-}
-
-
-
-// 00a52260  FUN_00a52260
-
-void FUN_00a52260(byte param_1)
+void hkShape::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -15597,9 +15600,9 @@ void FUN_00a52260(byte param_1)
 
 
 
-// 00a522c0  FUN_00a522c0
+// 00a52260  hkSphereRepShape::vf00
 
-void FUN_00a522c0(byte param_1)
+void hkSphereRepShape::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -15614,9 +15617,26 @@ void FUN_00a522c0(byte param_1)
 
 
 
-// 00a52350  FUN_00a52350
+// 00a522c0  hkConvexShape::vf00
 
-undefined4 FUN_00a52350(void)
+void hkConvexShape::vf00(byte param_1)
+
+{
+  undefined4 *in_ECX;
+  
+  *in_ECX = hkBaseObject::vftable;
+  if ((param_1 & 1) != 0) {
+    TlsGetValue(DAT_0195b754);
+    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x25);
+  }
+  return;
+}
+
+
+
+// 00a52350  hkSphereShape::vf05
+
+undefined4 hkSphereShape::vf05(void)
 
 {
   return 0x14;
@@ -15624,9 +15644,9 @@ undefined4 FUN_00a52350(void)
 
 
 
-// 00a52360  FUN_00a52360
+// 00a52360  hkSphereShape::vf00
 
-void FUN_00a52360(byte param_1)
+void hkSphereShape::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -15661,9 +15681,9 @@ void FUN_00a523a0(undefined4 *param_1)
 
 
 
-// 00a523e0  FUN_00a523e0
+// 00a523e0  hkSimpleClosestContactCollector::vf01
 
-void FUN_00a523e0(undefined4 *param_1)
+void hkSimpleClosestContactCollector::vf01(undefined4 *param_1)
 
 {
   int in_ECX;
@@ -15685,9 +15705,9 @@ void FUN_00a523e0(undefined4 *param_1)
 
 
 
-// 00a52460  FUN_00a52460
+// 00a52460  hkCapsuleShape::vf08
 
-undefined4 FUN_00a52460(void)
+undefined4 hkCapsuleShape::vf08(void)
 
 {
   return 2;
@@ -15695,9 +15715,9 @@ undefined4 FUN_00a52460(void)
 
 
 
-// 00a52470  FUN_00a52470
+// 00a52470  hkCapsuleShape::vf01
 
-void FUN_00a52470(int *param_1)
+void hkCapsuleShape::vf01(int *param_1)
 
 {
   (**(code **)(*param_1 + 4))("CapsuleShape",1);
@@ -15707,9 +15727,9 @@ void FUN_00a52470(int *param_1)
 
 
 
-// 00a524a0  FUN_00a524a0
+// 00a524a0  hkCapsuleShape::vf0B
 
-void FUN_00a524a0(float *param_1,undefined4 *param_2)
+void hkCapsuleShape::vf0B(float *param_1,undefined4 *param_2)
 
 {
   int in_ECX;
@@ -15734,9 +15754,9 @@ void FUN_00a524a0(float *param_1,undefined4 *param_2)
 
 
 
-// 00a52560  FUN_00a52560
+// 00a52560  hkCapsuleShape::vf0C
 
-void FUN_00a52560(ushort *param_1,uint param_2,undefined4 *param_3)
+void hkCapsuleShape::vf0C(ushort *param_1,uint param_2,undefined4 *param_3)
 
 {
   undefined4 *puVar1;
@@ -15798,9 +15818,9 @@ void FUN_00a52560(ushort *param_1,uint param_2,undefined4 *param_3)
 
 
 
-// 00a52690  FUN_00a52690
+// 00a52690  hkCapsuleShape::vf0E
 
-void FUN_00a52690(float *param_1)
+void hkCapsuleShape::vf0E(float *param_1)
 
 {
   int in_ECX;
@@ -15818,9 +15838,9 @@ void FUN_00a52690(float *param_1)
 
 
 
-// 00a526e0  FUN_00a526e0
+// 00a526e0  hkCapsuleShape::vf0A
 
-void FUN_00a526e0(undefined4 *param_1)
+void hkCapsuleShape::vf0A(undefined4 *param_1)
 
 {
   int in_ECX;
@@ -15834,9 +15854,9 @@ void FUN_00a526e0(undefined4 *param_1)
 
 
 
-// 00a52700  FUN_00a52700
+// 00a52700  hkCapsuleShape::vf09
 
-void FUN_00a52700(undefined4 *param_1)
+void hkCapsuleShape::vf09(undefined4 *param_1)
 
 {
   int in_ECX;
@@ -15967,9 +15987,9 @@ void FUN_00a529e0(float *param_1,float *param_2,float *param_3,float *param_4)
 
 
 
-// 00a52b50  FUN_00a52b50
+// 00a52b50  hkCapsuleShape::ctor_dtor
 
-void FUN_00a52b50(undefined4 *param_1,undefined4 *param_2,undefined4 param_3)
+void hkCapsuleShape::ctor_dtor(undefined4 *param_1,undefined4 *param_2,undefined4 param_3)
 
 {
   undefined4 *in_ECX;
@@ -15978,7 +15998,7 @@ void FUN_00a52b50(undefined4 *param_1,undefined4 *param_2,undefined4 param_3)
   *(undefined2 *)((int)in_ECX + 6) = 1;
   in_ECX[2] = 0;
   in_ECX[3] = 7;
-  *in_ECX = hkCapsuleShape::vftable;
+  *in_ECX = vftable;
   in_ECX[8] = *param_1;
   in_ECX[9] = param_1[1];
   in_ECX[10] = param_1[2];
@@ -15994,9 +16014,9 @@ void FUN_00a52b50(undefined4 *param_1,undefined4 *param_2,undefined4 param_3)
 
 
 
-// 00a52bc0  FUN_00a52bc0
+// 00a52bc0  hkCapsuleShape::vf06
 
-void FUN_00a52bc0(float *param_1,float param_2,float *param_3)
+void hkCapsuleShape::vf06(float *param_1,float param_2,float *param_3)
 
 {
   float fVar1;
@@ -16110,9 +16130,9 @@ void FUN_00a52bc0(float *param_1,float param_2,float *param_3)
 
 
 
-// 00a52e30  FUN_00a52e30
+// 00a52e30  hkCapsuleShape::vf07
 
-undefined1 * FUN_00a52e30(undefined1 *param_1,float *param_2,float *param_3)
+undefined1 * hkCapsuleShape::vf07(undefined1 *param_1,float *param_2,float *param_3)
 
 {
   float fVar1;
@@ -16357,9 +16377,9 @@ LAB_00a535c0:
 
 
 
-// 00a536b0  FUN_00a536b0
+// 00a536b0  hkCapsuleShape::vf05
 
-undefined4 FUN_00a536b0(void)
+undefined4 hkCapsuleShape::vf05(void)
 
 {
   return 0x40;
@@ -16367,9 +16387,9 @@ undefined4 FUN_00a536b0(void)
 
 
 
-// 00a536d0  FUN_00a536d0
+// 00a536d0  hkCapsuleShape::vf00
 
-void FUN_00a536d0(byte param_1)
+void hkCapsuleShape::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -16440,9 +16460,9 @@ void FUN_00a53710(float *param_1,int param_2,int param_3,int param_4)
 
 
 
-// 00a53880  FUN_00a53880
+// 00a53880  hkTriangleShape::vf01
 
-void FUN_00a53880(int *param_1)
+void hkTriangleShape::vf01(int *param_1)
 
 {
   (**(code **)(*param_1 + 4))("TriangleShp",1);
@@ -16452,9 +16472,9 @@ void FUN_00a53880(int *param_1)
 
 
 
-// 00a538d0  FUN_00a538d0
+// 00a538d0  hkTriangleShape::vf08
 
-int FUN_00a538d0(void)
+int hkTriangleShape::vf08(void)
 
 {
   int in_ECX;
@@ -16464,9 +16484,9 @@ int FUN_00a538d0(void)
 
 
 
-// 00a538e0  FUN_00a538e0
+// 00a538e0  hkTriangleShape::vf0A
 
-void FUN_00a538e0(undefined4 *param_1)
+void hkTriangleShape::vf0A(undefined4 *param_1)
 
 {
   int in_ECX;
@@ -16480,9 +16500,9 @@ void FUN_00a538e0(undefined4 *param_1)
 
 
 
-// 00a53900  FUN_00a53900
+// 00a53900  hkTriangleShape::vf0C
 
-void FUN_00a53900(ushort *param_1,uint param_2,float *param_3)
+void hkTriangleShape::vf0C(ushort *param_1,uint param_2,float *param_3)
 
 {
   float fVar1;
@@ -16570,9 +16590,9 @@ void FUN_00a53900(ushort *param_1,uint param_2,float *param_3)
 
 
 
-// 00a53bb0  FUN_00a53bb0
+// 00a53bb0  hkTriangleShape::vf0E
 
-void FUN_00a53bb0(float *param_1)
+void hkTriangleShape::vf0E(float *param_1)
 
 {
   int in_ECX;
@@ -16653,9 +16673,9 @@ void FUN_00a53c20(float *param_1)
 
 
 
-// 00a53d60  FUN_00a53d60
+// 00a53d60  hkTriangleShape::vf06
 
-void FUN_00a53d60(undefined4 param_1,float param_2,float *param_3)
+void hkTriangleShape::vf06(undefined4 param_1,float param_2,float *param_3)
 
 {
   float fVar1;
@@ -16822,9 +16842,9 @@ void FUN_00a53d60(undefined4 param_1,float param_2,float *param_3)
 
 
 
-// 00a54170  FUN_00a54170
+// 00a54170  hkTriangleShape::vf09
 
-void FUN_00a54170(undefined4 *param_1)
+void hkTriangleShape::vf09(undefined4 *param_1)
 
 {
   int in_ECX;
@@ -16866,9 +16886,9 @@ void FUN_00a54170(undefined4 *param_1)
 
 
 
-// 00a542a0  FUN_00a542a0
+// 00a542a0  hkTriangleShape::vf0B
 
-void FUN_00a542a0(float *param_1,float *param_2)
+void hkTriangleShape::vf0B(float *param_1,float *param_2)
 
 {
   float fVar1;
@@ -16919,11 +16939,12 @@ void FUN_00a542a0(float *param_1,float *param_2)
 
 
 
-// 00a543e0  FUN_00a543e0
+// 00a543e0  hkTriangleShape::vf0D
 
 undefined4
-FUN_00a543e0(ushort *param_1,byte *param_2,float *param_3,undefined4 param_4,int *param_5,
-            undefined4 param_6,float *param_7)
+hkTriangleShape::vf0D
+          (ushort *param_1,byte *param_2,float *param_3,undefined4 param_4,int *param_5,
+          undefined4 param_6,float *param_7)
 
 {
   float fVar1;
@@ -17149,9 +17170,9 @@ FUN_00a543e0(ushort *param_1,byte *param_2,float *param_3,undefined4 param_4,int
 
 
 
-// 00a54c50  FUN_00a54c50
+// 00a54c50  hkTriangleShape::vf07
 
-void FUN_00a54c50(undefined1 *param_1,float *param_2,float *param_3)
+void hkTriangleShape::vf07(undefined1 *param_1,float *param_2,float *param_3)
 
 {
   undefined8 uVar1;
@@ -17487,9 +17508,9 @@ void FUN_00a55800(float *param_1,float *param_2,int param_3,int param_4,float *p
 
 
 
-// 00a559c0  FUN_00a559c0
+// 00a559c0  hkTriangleShape::vf05
 
-undefined4 FUN_00a559c0(void)
+undefined4 hkTriangleShape::vf05(void)
 
 {
   return 0x60;
@@ -17497,9 +17518,9 @@ undefined4 FUN_00a559c0(void)
 
 
 
-// 00a559e0  FUN_00a559e0
+// 00a559e0  hkTriangleShape::vf00
 
-void FUN_00a559e0(byte param_1)
+void hkTriangleShape::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -17514,9 +17535,9 @@ void FUN_00a559e0(byte param_1)
 
 
 
-// 00a55a30  FUN_00a55a30
+// 00a55a30  hkShapeContainer::vf06
 
-undefined1 FUN_00a55a30(void)
+undefined1 hkShapeContainer::vf06(void)
 
 {
   return 1;
@@ -17524,14 +17545,14 @@ undefined1 FUN_00a55a30(void)
 
 
 
-// 00a55a40  FUN_00a55a40
+// 00a55a40  hkShapeContainer::vf00
 
-void FUN_00a55a40(byte param_1)
+void hkShapeContainer::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = hkShapeContainer::vftable;
+  *in_ECX = vftable;
   if ((param_1 & 1) != 0) {
     thunk_FUN_00401f40();
   }

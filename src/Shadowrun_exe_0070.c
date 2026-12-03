@@ -370,7 +370,7 @@ void Unwind_00e41cd0(void)
 void Unwind_00e41d00(void)
 
 {
-  FUN_00668fc0();
+  w_CloseHandle();
   return;
 }
 
@@ -381,7 +381,7 @@ void Unwind_00e41d00(void)
 void Unwind_00e41d0e(void)
 
 {
-  FUN_00668fc0();
+  w_CloseHandle();
   return;
 }
 
@@ -392,7 +392,7 @@ void Unwind_00e41d0e(void)
 void Unwind_00e41d1c(void)
 
 {
-  FUN_00668fc0();
+  w_CloseHandle();
   return;
 }
 
@@ -403,7 +403,7 @@ void Unwind_00e41d1c(void)
 void Unwind_00e41d2a(void)
 
 {
-  FUN_00668fc0();
+  w_CloseHandle();
   return;
 }
 
@@ -414,7 +414,7 @@ void Unwind_00e41d2a(void)
 void Unwind_00e41d38(void)
 
 {
-  FUN_00668fc0();
+  w_CloseHandle();
   return;
 }
 
@@ -425,7 +425,7 @@ void Unwind_00e41d38(void)
 void Unwind_00e41d46(void)
 
 {
-  FUN_00668fc0();
+  w_CloseHandle();
   return;
 }
 
@@ -436,7 +436,7 @@ void Unwind_00e41d46(void)
 void Unwind_00e41d70(void)
 
 {
-  FUN_00668fc0();
+  w_CloseHandle();
   return;
 }
 
@@ -447,7 +447,7 @@ void Unwind_00e41d70(void)
 void Unwind_00e41d7e(void)
 
 {
-  FUN_00668fc0();
+  w_CloseHandle();
   return;
 }
 
@@ -458,7 +458,7 @@ void Unwind_00e41d7e(void)
 void Unwind_00e41d8c(void)
 
 {
-  FUN_00668fc0();
+  w_CloseHandle();
   return;
 }
 
@@ -469,7 +469,7 @@ void Unwind_00e41d8c(void)
 void Unwind_00e41d9a(void)
 
 {
-  FUN_00668fc0();
+  w_CloseHandle();
   return;
 }
 
@@ -480,7 +480,7 @@ void Unwind_00e41d9a(void)
 void Unwind_00e41da8(void)
 
 {
-  FUN_00668fc0();
+  w_CloseHandle();
   return;
 }
 
@@ -491,7 +491,7 @@ void Unwind_00e41da8(void)
 void Unwind_00e41db6(void)
 
 {
-  FUN_00668fc0();
+  w_CloseHandle();
   return;
 }
 
@@ -1266,7 +1266,7 @@ void Unwind_00e4258e(void)
 void Unwind_00e425c0(void)
 
 {
-  FUN_004d33e0();
+  Netlib::Transaction::ctor_dtor();
   return;
 }
 
@@ -1587,7 +1587,7 @@ void Unwind_00e42910(void)
 void Unwind_00e42940(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1598,7 +1598,7 @@ void Unwind_00e42940(void)
 void Unwind_00e42970(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1609,7 +1609,7 @@ void Unwind_00e42970(void)
 void Unwind_00e429a0(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1620,7 +1620,7 @@ void Unwind_00e429a0(void)
 void Unwind_00e429d0(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1631,7 +1631,7 @@ void Unwind_00e429d0(void)
 void Unwind_00e42a00(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1642,7 +1642,7 @@ void Unwind_00e42a00(void)
 void Unwind_00e42a30(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1653,7 +1653,7 @@ void Unwind_00e42a30(void)
 void Unwind_00e42a60(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1664,7 +1664,7 @@ void Unwind_00e42a60(void)
 void Unwind_00e42a90(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1675,7 +1675,7 @@ void Unwind_00e42a90(void)
 void Unwind_00e42ac0(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1686,7 +1686,7 @@ void Unwind_00e42ac0(void)
 void Unwind_00e42af0(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1697,7 +1697,7 @@ void Unwind_00e42af0(void)
 void Unwind_00e42b20(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1708,7 +1708,7 @@ void Unwind_00e42b20(void)
 void Unwind_00e42b50(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1719,7 +1719,7 @@ void Unwind_00e42b50(void)
 void Unwind_00e42b80(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1730,7 +1730,7 @@ void Unwind_00e42b80(void)
 void Unwind_00e42bb0(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1741,7 +1741,7 @@ void Unwind_00e42bb0(void)
 void Unwind_00e42be0(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1752,7 +1752,7 @@ void Unwind_00e42be0(void)
 void Unwind_00e42c10(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1763,7 +1763,7 @@ void Unwind_00e42c10(void)
 void Unwind_00e42c40(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1774,7 +1774,7 @@ void Unwind_00e42c40(void)
 void Unwind_00e42c70(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1785,7 +1785,7 @@ void Unwind_00e42c70(void)
 void Unwind_00e42ca0(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1796,7 +1796,7 @@ void Unwind_00e42ca0(void)
 void Unwind_00e42cd0(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1807,7 +1807,7 @@ void Unwind_00e42cd0(void)
 void Unwind_00e42d00(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1818,7 +1818,7 @@ void Unwind_00e42d00(void)
 void Unwind_00e42d30(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1829,7 +1829,7 @@ void Unwind_00e42d30(void)
 void Unwind_00e42d60(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1840,7 +1840,7 @@ void Unwind_00e42d60(void)
 void Unwind_00e42d90(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1851,7 +1851,7 @@ void Unwind_00e42d90(void)
 void Unwind_00e42dc0(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1862,7 +1862,7 @@ void Unwind_00e42dc0(void)
 void Unwind_00e42df0(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1873,7 +1873,7 @@ void Unwind_00e42df0(void)
 void Unwind_00e42e20(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1884,7 +1884,7 @@ void Unwind_00e42e20(void)
 void Unwind_00e42e50(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1895,7 +1895,7 @@ void Unwind_00e42e50(void)
 void Unwind_00e42e80(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1906,7 +1906,7 @@ void Unwind_00e42e80(void)
 void Unwind_00e42eb0(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1917,7 +1917,7 @@ void Unwind_00e42eb0(void)
 void Unwind_00e42ee0(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1928,7 +1928,7 @@ void Unwind_00e42ee0(void)
 void Unwind_00e42f10(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1939,7 +1939,7 @@ void Unwind_00e42f10(void)
 void Unwind_00e42f40(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1950,7 +1950,7 @@ void Unwind_00e42f40(void)
 void Unwind_00e42f70(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1961,7 +1961,7 @@ void Unwind_00e42f70(void)
 void Unwind_00e42fa0(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1972,7 +1972,7 @@ void Unwind_00e42fa0(void)
 void Unwind_00e42fd0(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1983,7 +1983,7 @@ void Unwind_00e42fd0(void)
 void Unwind_00e43000(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -1994,7 +1994,7 @@ void Unwind_00e43000(void)
 void Unwind_00e43030(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -2005,7 +2005,7 @@ void Unwind_00e43030(void)
 void Unwind_00e43060(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -2016,7 +2016,7 @@ void Unwind_00e43060(void)
 void Unwind_00e43090(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -2027,7 +2027,7 @@ void Unwind_00e43090(void)
 void Unwind_00e430c0(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -2038,7 +2038,7 @@ void Unwind_00e430c0(void)
 void Unwind_00e430f0(void)
 
 {
-  FUN_0063c2a0();
+  Netlib::AbstractMessageClass::ctor_dtor();
   return;
 }
 
@@ -3355,7 +3355,7 @@ void Unwind_00e43c18(void)
 void Unwind_00e43c50(void)
 
 {
-  FUN_0063d000();
+  Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor();
   return;
 }
 
@@ -4565,7 +4565,7 @@ void Unwind_00e44840(void)
 void Unwind_00e44870(void)
 
 {
-  FUN_006580c0();
+  Netlib::CGameSearchBase::ctor_dtor();
   return;
 }
 
@@ -4587,7 +4587,7 @@ void Unwind_00e44878(void)
 void Unwind_00e448b0(void)
 
 {
-  FUN_006580c0();
+  Netlib::CGameSearchBase::ctor_dtor();
   return;
 }
 
@@ -4631,7 +4631,7 @@ void Unwind_00e448f8(void)
 void Unwind_00e44930(void)
 
 {
-  FUN_006580c0();
+  Netlib::CGameSearchBase::ctor_dtor();
   return;
 }
 
@@ -4653,7 +4653,7 @@ void Unwind_00e44938(void)
 void Unwind_00e44970(void)
 
 {
-  FUN_006580c0();
+  Netlib::CGameSearchBase::ctor_dtor();
   return;
 }
 
@@ -5007,7 +5007,7 @@ void Unwind_00e44d50(void)
 void Unwind_00e44d80(void)
 
 {
-  FUN_00659100();
+  Netlib::HiveState::ctor_dtor();
   return;
 }
 
@@ -5029,7 +5029,7 @@ void Unwind_00e44d88(void)
 void Unwind_00e44db0(void)
 
 {
-  FUN_00658a90();
+  Netlib::Hive::ctor_dtor();
   return;
 }
 
@@ -5150,7 +5150,7 @@ void Unwind_00e44ef0(void)
 void Unwind_00e44f20(void)
 
 {
-  FUN_0065df80();
+  Netlib::Bitstream::ctor_dtor();
   return;
 }
 
@@ -5440,7 +5440,7 @@ void Unwind_00e45230(void)
 void Unwind_00e45260(void)
 
 {
-  FUN_0065df80();
+  Netlib::Bitstream::ctor_dtor();
   return;
 }
 
@@ -5451,7 +5451,7 @@ void Unwind_00e45260(void)
 void Unwind_00e45290(void)
 
 {
-  FUN_0065df80();
+  Netlib::Bitstream::ctor_dtor();
   return;
 }
 
@@ -5473,7 +5473,7 @@ void Unwind_00e452c0(void)
 void Unwind_00e452f0(void)
 
 {
-  FUN_0065df80();
+  Netlib::Bitstream::ctor_dtor();
   return;
 }
 
@@ -5506,7 +5506,7 @@ void Unwind_00e45330(void)
 void Unwind_00e45360(void)
 
 {
-  FUN_0065df80();
+  Netlib::Bitstream::ctor_dtor();
   return;
 }
 
@@ -5550,7 +5550,7 @@ void Unwind_00e453de(void)
 void Unwind_00e45410(void)
 
 {
-  FUN_0065df80();
+  Netlib::Bitstream::ctor_dtor();
   return;
 }
 

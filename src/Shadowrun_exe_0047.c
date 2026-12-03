@@ -2777,9 +2777,9 @@ uint FUN_009a3890(void)
 
 
 
-// 009a39a0  FUN_009a39a0
+// 009a39a0  w_DeleteCriticalSection
 
-void FUN_009a39a0(void)
+void w_DeleteCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -5379,9 +5379,9 @@ void FUN_009a6a00(void)
 
 
 
-// 009a6a40  FUN_009a6a40
+// 009a6a40  w_InterlockedIncrement
 
-void FUN_009a6a40(void)
+void w_InterlockedIncrement(void)
 
 {
   int in_ECX;
@@ -5436,23 +5436,9 @@ undefined4 FUN_009a6aa0(void)
 
 
 
-// 009a6b30  FUN_009a6b30
+// 009a6b30  w_InitializeCriticalSection
 
-void FUN_009a6b30(void)
-
-{
-  LPCRITICAL_SECTION in_ECX;
-  
-  InitializeCriticalSection(in_ECX);
-  in_ECX[6].LockCount = 0;
-  return;
-}
-
-
-
-// 009a6b60  FUN_009a6b60
-
-void FUN_009a6b60(void)
+void w_InitializeCriticalSection(void)
 
 {
   LPCRITICAL_SECTION in_ECX;
@@ -5464,23 +5450,9 @@ void FUN_009a6b60(void)
 
 
 
-// 009a6b90  FUN_009a6b90
+// 009a6b60  w_InitializeCriticalSection
 
-void FUN_009a6b90(void)
-
-{
-  LPCRITICAL_SECTION in_ECX;
-  
-  InitializeCriticalSection(in_ECX);
-  in_ECX[6].LockCount = 0;
-  return;
-}
-
-
-
-// 009a6bc0  FUN_009a6bc0
-
-void FUN_009a6bc0(void)
+void w_InitializeCriticalSection(void)
 
 {
   LPCRITICAL_SECTION in_ECX;
@@ -5492,9 +5464,37 @@ void FUN_009a6bc0(void)
 
 
 
-// 009a6bf0  FUN_009a6bf0
+// 009a6b90  w_InitializeCriticalSection
 
-void FUN_009a6bf0(void)
+void w_InitializeCriticalSection(void)
+
+{
+  LPCRITICAL_SECTION in_ECX;
+  
+  InitializeCriticalSection(in_ECX);
+  in_ECX[6].LockCount = 0;
+  return;
+}
+
+
+
+// 009a6bc0  w_InitializeCriticalSection
+
+void w_InitializeCriticalSection(void)
+
+{
+  LPCRITICAL_SECTION in_ECX;
+  
+  InitializeCriticalSection(in_ECX);
+  in_ECX[6].LockCount = 0;
+  return;
+}
+
+
+
+// 009a6bf0  w_InitializeCriticalSection
+
+void w_InitializeCriticalSection(void)
 
 {
   LPCRITICAL_SECTION in_ECX;
@@ -7055,7 +7055,7 @@ void FUN_009a8c20(undefined4 param_1,undefined4 param_2,int *param_3)
   iVar1 = *param_3;
   in_ECX[0x12] = iVar1;
   if (iVar1 != 0) {
-    FUN_009a9980();
+    w_InterlockedIncrement();
   }
   in_ECX[0x24] = 0;
   in_ECX[0x25] = 0;
@@ -7346,7 +7346,7 @@ undefined4 FUN_009a9010(int param_1)
   local_17 = *(byte *)(in_ECX + 0x3c) >> 1 & 1;
   if (iVar3 != 0) {
     piStack_40 = (int *)0x9a90cb;
-    FUN_009a9980();
+    w_InterlockedIncrement();
   }
   if (local_14 != 0) {
     piStack_40 = (int *)0x9a90d8;
@@ -7783,9 +7783,9 @@ void FUN_009a9970(void)
 
 
 
-// 009a9980  FUN_009a9980
+// 009a9980  w_InterlockedIncrement
 
-void FUN_009a9980(void)
+void w_InterlockedIncrement(void)
 
 {
   int in_ECX;
@@ -11158,7 +11158,7 @@ void FUN_009ae6a0(int param_1)
   
   *in_ECX = param_1;
   if (param_1 != 0) {
-    FUN_009a9980();
+    w_InterlockedIncrement();
   }
   return;
 }
@@ -12372,7 +12372,7 @@ int * FUN_009b0110(int param_1,int param_2)
   undefined4 *in_ECX;
   
   if (param_1 != 0) {
-    FUN_009a9980();
+    w_InterlockedIncrement();
   }
   puVar1 = (undefined4 *)*in_ECX;
   do {
@@ -12386,7 +12386,7 @@ LAB_009b0148:
         piVar3 = (int *)FUN_009afa00();
         if (piVar3 != (int *)0x0) {
           if (param_1 != 0) {
-            FUN_009a9980();
+            w_InterlockedIncrement();
           }
           if (*piVar3 != 0) {
             FUN_009a9b10();
@@ -12679,7 +12679,7 @@ undefined4 FUN_009b0a70(int param_1)
   undefined4 uVar4;
   
   if (param_1 != 0) {
-    FUN_009a9980();
+    w_InterlockedIncrement();
   }
   puVar2 = *(undefined4 **)(in_ECX + 0x120);
   do {
@@ -12690,7 +12690,7 @@ undefined4 FUN_009b0a70(int param_1)
 LAB_009b0aaa:
       uVar4 = 1;
       if (param_1 != 0) {
-        FUN_009a9980(param_1,1);
+        w_InterlockedIncrement(param_1,1);
       }
       iVar3 = FUN_009b0110(param_1,uVar4);
       uVar4 = 2;
@@ -12993,7 +12993,7 @@ int FUN_009b0fb0(int param_1)
   int iVar3;
   
   if (param_1 != 0) {
-    FUN_009a9980();
+    w_InterlockedIncrement();
   }
   puVar2 = *(undefined4 **)(in_ECX + 0x120);
   while( true ) {
@@ -13023,7 +13023,7 @@ int FUN_009b0fb0(int param_1)
     iVar3 = param_1;
   }
   if (param_1 != 0) {
-    FUN_009a9980(param_1);
+    w_InterlockedIncrement(param_1);
   }
   FUN_009b0c70(param_1);
   return iVar3;
@@ -13041,7 +13041,7 @@ undefined4 FUN_009b1050(int param_1)
   int in_ECX;
   
   if (param_1 != 0) {
-    FUN_009a9980();
+    w_InterlockedIncrement();
   }
   puVar2 = *(undefined4 **)(in_ECX + 0x120);
   while( true ) {
@@ -13067,7 +13067,7 @@ undefined4 FUN_009b1050(int param_1)
     return 1;
   }
   if (param_1 != 0) {
-    FUN_009a9980(param_1);
+    w_InterlockedIncrement(param_1);
   }
   FUN_009b0c70(param_1);
   return 1;

@@ -38,7 +38,7 @@ void Unwind_00e3a590(void)
 void Unwind_00e3a5c0(void)
 
 {
-  FUN_004905e0();
+  Generic::TriggeredThread::ctor_dtor();
   return;
 }
 
@@ -60,7 +60,7 @@ void Unwind_00e3a5c8(void)
 void Unwind_00e3a5f0(void)
 
 {
-  FUN_004905e0();
+  Generic::TriggeredThread::ctor_dtor();
   return;
 }
 
@@ -118,7 +118,7 @@ void Unwind_00e3a650(void)
 void Unwind_00e3a680(void)
 
 {
-  FUN_004905e0();
+  Generic::TriggeredThread::ctor_dtor();
   return;
 }
 
@@ -129,7 +129,7 @@ void Unwind_00e3a680(void)
 void Unwind_00e3a6b0(void)
 
 {
-  FUN_004905e0();
+  Generic::TriggeredThread::ctor_dtor();
   return;
 }
 
@@ -140,7 +140,7 @@ void Unwind_00e3a6b0(void)
 void Unwind_00e3a6e0(void)
 
 {
-  FUN_004905e0();
+  Generic::TriggeredThread::ctor_dtor();
   return;
 }
 
@@ -151,7 +151,7 @@ void Unwind_00e3a6e0(void)
 void Unwind_00e3a710(void)
 
 {
-  FUN_00585190();
+  Havok::BaseGroupRayCaster::ctor_dtor();
   return;
 }
 
@@ -162,7 +162,7 @@ void Unwind_00e3a710(void)
 void Unwind_00e3a740(void)
 
 {
-  FUN_00585280();
+  Havok::BaseGroupRayCaster::ctor_dtor();
   return;
 }
 
@@ -173,7 +173,7 @@ void Unwind_00e3a740(void)
 void Unwind_00e3a74b(void)
 
 {
-  thunk_FUN_00bbb600();
+  w_InterlockedExchangeAdd();
   return;
 }
 
@@ -184,7 +184,7 @@ void Unwind_00e3a74b(void)
 void Unwind_00e3a756(void)
 
 {
-  FUN_0076e840();
+  hkRayHitCollector::ctor_dtor();
   return;
 }
 
@@ -195,7 +195,7 @@ void Unwind_00e3a756(void)
 void Unwind_00e3a761(void)
 
 {
-  thunk_FUN_00bbb600();
+  w_InterlockedExchangeAdd();
   return;
 }
 
@@ -206,7 +206,7 @@ void Unwind_00e3a761(void)
 void Unwind_00e3a76c(void)
 
 {
-  FUN_0060bae0();
+  Havok::BaseRayCaster::ctor_dtor();
   return;
 }
 
@@ -217,7 +217,7 @@ void Unwind_00e3a76c(void)
 void Unwind_00e3a777(void)
 
 {
-  thunk_FUN_00bbb600();
+  w_InterlockedExchangeAdd();
   return;
 }
 
@@ -650,7 +650,7 @@ void Unwind_00e3ac5b(void)
 void Unwind_00e3ac90(void)
 
 {
-  FUN_0051b2f0();
+  Adept::Cinema::ctor_dtor();
   return;
 }
 
@@ -691,7 +691,7 @@ void Unwind_00e3accb(void)
 void Unwind_00e3ad00(void)
 
 {
-  FUN_0051b2f0();
+  Adept::Cinema::ctor_dtor();
   return;
 }
 
@@ -724,7 +724,7 @@ void Unwind_00e3ad13(void)
 void Unwind_00e3ad40(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -735,7 +735,7 @@ void Unwind_00e3ad40(void)
 void Unwind_00e3ad4b(void)
 
 {
-  FUN_00489820();
+  IO::Stream::ctor_dtor();
   return;
 }
 
@@ -841,7 +841,7 @@ void Unwind_00e3ae60(void)
 void Unwind_00e3ae90(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -852,7 +852,7 @@ void Unwind_00e3ae90(void)
 void Unwind_00e3ae9b(void)
 
 {
-  FUN_00489820();
+  IO::Stream::ctor_dtor();
   return;
 }
 
@@ -896,7 +896,7 @@ void Unwind_00e3aef0(void)
 void Unwind_00e3aefb(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -907,7 +907,7 @@ void Unwind_00e3aefb(void)
 void Unwind_00e3af06(void)
 
 {
-  FUN_00489820();
+  IO::Stream::ctor_dtor();
   return;
 }
 
@@ -940,7 +940,7 @@ void Unwind_00e3af70(void)
 void Unwind_00e3af7b(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -951,7 +951,7 @@ void Unwind_00e3af7b(void)
 void Unwind_00e3afc0(void)
 
 {
-  FUN_0051c8d0();
+  Adept::Mission::ctor_dtor();
   return;
 }
 
@@ -1041,7 +1041,7 @@ void Unwind_00e3b023(void)
 void Unwind_00e3b0f0(void)
 
 {
-  FUN_0051c8d0();
+  Adept::Mission::ctor_dtor();
   return;
 }
 
@@ -1131,7 +1131,7 @@ void Unwind_00e3b170(void)
 void Unwind_00e3b17b(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -1204,7 +1204,7 @@ void Unwind_00e3b200(void)
 void Unwind_00e3b230(void)
 
 {
-  FUN_0051d6d0();
+  Adept::GameTypeRounds::ctor_dtor();
   return;
 }
 
@@ -1267,7 +1267,7 @@ void Unwind_00e3b2b0(void)
 void Unwind_00e3b2e0(void)
 
 {
-  FUN_0051d6d0();
+  Adept::GameTypeRounds::ctor_dtor();
   return;
 }
 
@@ -1278,7 +1278,7 @@ void Unwind_00e3b2e0(void)
 void Unwind_00e3b310(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -1289,7 +1289,7 @@ void Unwind_00e3b310(void)
 void Unwind_00e3b31b(void)
 
 {
-  FUN_00489820();
+  IO::Stream::ctor_dtor();
   return;
 }
 
@@ -1418,7 +1418,7 @@ void Unwind_00e3b450(void)
 void Unwind_00e3b480(void)
 
 {
-  FUN_0060ec10();
+  Havok::World::ctor_dtor();
   return;
 }
 
@@ -1451,7 +1451,7 @@ void Unwind_00e3b496(void)
 void Unwind_00e3b4c0(void)
 
 {
-  FUN_00489820();
+  IO::Stream::ctor_dtor();
   return;
 }
 
@@ -1473,7 +1473,7 @@ void Unwind_00e3b4cb(void)
 void Unwind_00e3b4d6(void)
 
 {
-  FUN_00489820();
+  IO::Stream::ctor_dtor();
   return;
 }
 
@@ -1484,7 +1484,7 @@ void Unwind_00e3b4d6(void)
 void Unwind_00e3b4e1(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -1495,7 +1495,7 @@ void Unwind_00e3b4e1(void)
 void Unwind_00e3b4ec(void)
 
 {
-  FUN_00489820();
+  IO::Stream::ctor_dtor();
   return;
 }
 
@@ -1506,7 +1506,7 @@ void Unwind_00e3b4ec(void)
 void Unwind_00e3b530(void)
 
 {
-  FUN_0060ec10();
+  Havok::World::ctor_dtor();
   return;
 }
 
@@ -1595,7 +1595,7 @@ void Unwind_00e3b5ee(void)
 void Unwind_00e3b620(void)
 
 {
-  FUN_005941e0();
+  hkCdPointCollector::ctor_dtor();
   return;
 }
 
@@ -1846,7 +1846,7 @@ void Unwind_00e3b810(void)
 void Unwind_00e3b880(void)
 
 {
-  FUN_005e6e10();
+  gaia::AIMap_PositionInfo::ctor_dtor();
   return;
 }
 
@@ -1868,7 +1868,7 @@ void Unwind_00e3b8b0(void)
 void Unwind_00e3b8b8(void)
 
 {
-  FUN_005e6e10();
+  gaia::AIMap_PositionInfo::ctor_dtor();
   return;
 }
 
@@ -2031,7 +2031,7 @@ void Unwind_00e3ba50(void)
 void Unwind_00e3ba5b(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -2119,7 +2119,7 @@ void Unwind_00e3bb40(void)
 void Unwind_00e3bb70(void)
 
 {
-  FUN_005cbb30();
+  gaia::AI::ctor_dtor();
   return;
 }
 
@@ -2195,7 +2195,7 @@ void Unwind_00e3bbf0(void)
 void Unwind_00e3bbfb(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -2217,7 +2217,7 @@ void Unwind_00e3bc06(void)
 void Unwind_00e3bc11(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -2228,7 +2228,7 @@ void Unwind_00e3bc11(void)
 void Unwind_00e3bc50(void)
 
 {
-  FUN_005cbb30();
+  gaia::AI::ctor_dtor();
   return;
 }
 
@@ -2354,7 +2354,7 @@ void Unwind_00e3bd70(void)
 void Unwind_00e3bd7b(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -2742,7 +2742,7 @@ void Unwind_00e3c060(void)
 void Unwind_00e3c06b(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -2764,7 +2764,7 @@ void Unwind_00e3c0b0(void)
 void Unwind_00e3c0e0(void)
 
 {
-  FUN_005cbb30();
+  gaia::AI::ctor_dtor();
   return;
 }
 
@@ -2786,7 +2786,7 @@ void Unwind_00e3c0e8(void)
 void Unwind_00e3c120(void)
 
 {
-  FUN_005cbb30();
+  gaia::AI::ctor_dtor();
   return;
 }
 
@@ -2893,7 +2893,7 @@ void Unwind_00e3c210(void)
 void Unwind_00e3c21b(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -2984,7 +2984,7 @@ void Unwind_00e3c360(void)
 void Unwind_00e3c390(void)
 
 {
-  FUN_005cbb30();
+  gaia::AI::ctor_dtor();
   return;
 }
 
@@ -3237,7 +3237,7 @@ void Unwind_00e3c4be(void)
 void Unwind_00e3c4f0(void)
 
 {
-  FUN_005cbb30();
+  gaia::AI::ctor_dtor();
   return;
 }
 
@@ -3630,7 +3630,7 @@ void Unwind_00e3c712(void)
 void Unwind_00e3c71d(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -3652,7 +3652,7 @@ void Unwind_00e3c728(void)
 void Unwind_00e3c733(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -3674,7 +3674,7 @@ void Unwind_00e3c73e(void)
 void Unwind_00e3c749(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -3696,7 +3696,7 @@ void Unwind_00e3c754(void)
 void Unwind_00e3c75f(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -3718,7 +3718,7 @@ void Unwind_00e3c76a(void)
 void Unwind_00e3c775(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -3759,7 +3759,7 @@ void Unwind_00e3c7bb(void)
 void Unwind_00e3c7f0(void)
 
 {
-  FUN_005b2260();
+  gaia::Action::ctor_dtor();
   return;
 }
 
@@ -3770,7 +3770,7 @@ void Unwind_00e3c7f0(void)
 void Unwind_00e3c820(void)
 
 {
-  FUN_005b2260();
+  gaia::Action::ctor_dtor();
   return;
 }
 
@@ -3896,7 +3896,7 @@ void Unwind_00e3c960(void)
 void Unwind_00e3c990(void)
 
 {
-  FUN_005b2260();
+  gaia::Action::ctor_dtor();
   return;
 }
 
@@ -4019,7 +4019,7 @@ void Unwind_00e3ca7b(void)
 void Unwind_00e3cab0(void)
 
 {
-  FUN_005b2260();
+  gaia::Action::ctor_dtor();
   return;
 }
 
@@ -4060,7 +4060,7 @@ void Unwind_00e3caeb(void)
 void Unwind_00e3cb20(void)
 
 {
-  FUN_005b2260();
+  gaia::Action::ctor_dtor();
   return;
 }
 
@@ -4093,7 +4093,7 @@ void Unwind_00e3cb33(void)
 void Unwind_00e3cb60(void)
 
 {
-  FUN_005b2260();
+  gaia::Action::ctor_dtor();
   return;
 }
 
@@ -4186,7 +4186,7 @@ void Unwind_00e3cbeb(void)
 void Unwind_00e3cc20(void)
 
 {
-  FUN_005b2260();
+  gaia::Action::ctor_dtor();
   return;
 }
 
@@ -4197,7 +4197,7 @@ void Unwind_00e3cc20(void)
 void Unwind_00e3cc50(void)
 
 {
-  FUN_005b2260();
+  gaia::Action::ctor_dtor();
   return;
 }
 
@@ -4290,7 +4290,7 @@ void Unwind_00e3cd08(void)
 void Unwind_00e3cd30(void)
 
 {
-  FUN_005b2ac0();
+  gaia::Condition::ctor_dtor();
   return;
 }
 
@@ -4301,7 +4301,7 @@ void Unwind_00e3cd30(void)
 void Unwind_00e3cd60(void)
 
 {
-  FUN_005b2ac0();
+  gaia::Condition::ctor_dtor();
   return;
 }
 
@@ -4364,7 +4364,7 @@ void Unwind_00e3cdd8(void)
 void Unwind_00e3ce00(void)
 
 {
-  FUN_005b2ac0();
+  gaia::Condition::ctor_dtor();
   return;
 }
 
@@ -4386,7 +4386,7 @@ void Unwind_00e3ce08(void)
 void Unwind_00e3ce30(void)
 
 {
-  FUN_005b2ac0();
+  gaia::Condition::ctor_dtor();
   return;
 }
 
@@ -4456,7 +4456,7 @@ void Unwind_00e3cea0(void)
 void Unwind_00e3ced0(void)
 
 {
-  FUN_005b2ac0();
+  gaia::Condition::ctor_dtor();
   return;
 }
 
@@ -4489,7 +4489,7 @@ void Unwind_00e3cee3(void)
 void Unwind_00e3cf10(void)
 
 {
-  FUN_005b2ac0();
+  gaia::Condition::ctor_dtor();
   return;
 }
 
@@ -4570,7 +4570,7 @@ void Unwind_00e3cff0(void)
 void Unwind_00e3d020(void)
 
 {
-  FUN_0060bae0();
+  Havok::BaseRayCaster::ctor_dtor();
   return;
 }
 
@@ -4581,7 +4581,7 @@ void Unwind_00e3d020(void)
 void Unwind_00e3d050(void)
 
 {
-  FUN_005b2ac0();
+  gaia::Condition::ctor_dtor();
   return;
 }
 
@@ -4603,7 +4603,7 @@ void Unwind_00e3d058(void)
 void Unwind_00e3d090(void)
 
 {
-  FUN_005b2ac0();
+  gaia::Condition::ctor_dtor();
   return;
 }
 
@@ -4673,7 +4673,7 @@ void Unwind_00e3d150(void)
 void Unwind_00e3d180(void)
 
 {
-  FUN_005b2ac0();
+  gaia::Condition::ctor_dtor();
   return;
 }
 
@@ -4706,7 +4706,7 @@ void Unwind_00e3d193(void)
 void Unwind_00e3d200(void)
 
 {
-  FUN_005b2ac0();
+  gaia::Condition::ctor_dtor();
   return;
 }
 
@@ -4791,7 +4791,7 @@ void Unwind_00e3d2b0(void)
 void Unwind_00e3d2e0(void)
 
 {
-  FUN_0050af90();
+  Adept::AICoreObject::ctor_dtor();
   return;
 }
 
@@ -4802,7 +4802,7 @@ void Unwind_00e3d2e0(void)
 void Unwind_00e3d310(void)
 
 {
-  FUN_0050af90();
+  Adept::AICoreObject::ctor_dtor();
   return;
 }
 
@@ -4873,7 +4873,7 @@ void Unwind_00e3d38b(void)
 void Unwind_00e3d3c0(void)
 
 {
-  FUN_0050af90();
+  Adept::AICoreObject::ctor_dtor();
   return;
 }
 
@@ -4895,7 +4895,7 @@ void Unwind_00e3d3c8(void)
 void Unwind_00e3d3f0(void)
 
 {
-  FUN_0050af90();
+  Adept::AICoreObject::ctor_dtor();
   return;
 }
 
@@ -4917,7 +4917,7 @@ void Unwind_00e3d3f8(void)
 void Unwind_00e3d420(void)
 
 {
-  FUN_005b73e0();
+  gaia::Trigger::ctor_dtor();
   return;
 }
 
@@ -4928,7 +4928,7 @@ void Unwind_00e3d420(void)
 void Unwind_00e3d450(void)
 
 {
-  FUN_005b73e0();
+  gaia::Trigger::ctor_dtor();
   return;
 }
 
@@ -5106,7 +5106,7 @@ void Unwind_00e3d620(void)
 void Unwind_00e3d62b(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -5128,7 +5128,7 @@ void Unwind_00e3d670(void)
 void Unwind_00e3d6a0(void)
 
 {
-  FUN_0050af90();
+  Adept::AICoreObject::ctor_dtor();
   return;
 }
 
@@ -5227,7 +5227,7 @@ void Unwind_00e3d6f8(void)
 void Unwind_00e3d730(void)
 
 {
-  FUN_0050af90();
+  Adept::AICoreObject::ctor_dtor();
   return;
 }
 
@@ -5438,7 +5438,7 @@ void Unwind_00e3d87b(void)
 void Unwind_00e3d8b0(void)
 
 {
-  FUN_0050af90();
+  Adept::AICoreObject::ctor_dtor();
   return;
 }
 
@@ -5523,7 +5523,7 @@ void Unwind_00e3d950(void)
 void Unwind_00e3d95b(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -5625,7 +5625,7 @@ void Unwind_00e3da66(void)
 void Unwind_00e3da71(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -5636,7 +5636,7 @@ void Unwind_00e3da71(void)
 void Unwind_00e3dab0(void)
 
 {
-  FUN_005cbb30();
+  gaia::AI::ctor_dtor();
   return;
 }
 
@@ -5716,7 +5716,7 @@ void Unwind_00e3db08(void)
 void Unwind_00e3db40(void)
 
 {
-  FUN_005cbb30();
+  gaia::AI::ctor_dtor();
   return;
 }
 
@@ -5807,7 +5807,7 @@ void Unwind_00e3dbd0(void)
 void Unwind_00e3dc00(void)
 
 {
-  FUN_00485b70();
+  Connect::ParamErrorBase::ctor_dtor();
   return;
 }
 
@@ -5829,7 +5829,7 @@ void Unwind_00e3dc0b(void)
 void Unwind_00e3dc50(void)
 
 {
-  FUN_005cbb30();
+  gaia::AI::ctor_dtor();
   return;
 }
 
@@ -5953,7 +5953,7 @@ void Unwind_00e3dce0(void)
 void Unwind_00e3dd10(void)
 
 {
-  FUN_005e6e10();
+  gaia::AIMap_PositionInfo::ctor_dtor();
   return;
 }
 
@@ -5964,7 +5964,7 @@ void Unwind_00e3dd10(void)
 void Unwind_00e3dd40(void)
 
 {
-  FUN_005cbb30();
+  gaia::AI::ctor_dtor();
   return;
 }
 

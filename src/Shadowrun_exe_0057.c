@@ -96,14 +96,14 @@ void FUN_00b5e090(uint param_1)
 
 
 
-// 00b5e160  FUN_00b5e160
+// 00b5e160  hkCharacterProxy::vf00
 
-void FUN_00b5e160(byte param_1)
+void hkCharacterProxy::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00b5a790();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x32);
@@ -3402,7 +3402,7 @@ void FUN_00b63610(int *param_1,undefined4 *param_2,undefined4 param_3)
       local_358 = local_3c8;
       local_354 = local_3c4;
       FUN_00b3bfa0(&local_390,piVar3);
-      FUN_00a51db0(piVar3[3]);
+      hkSphereShape::ctor_dtor(piVar3[3]);
       FUN_00b63610(local_2f4,&local_390,param_3);
       local_394 = local_394 + 1;
       piVar3 = piVar3 + 4;
@@ -4022,6 +4022,8 @@ void FUN_00b64bb0(uint param_1)
 
 // 00b64fc0  FUN_00b64fc0
 
+/* Source: s.cpp */
+
 undefined4 FUN_00b64fc0(int param_1,int *param_2,int *param_3)
 
 {
@@ -4055,13 +4057,13 @@ undefined4 FUN_00b64fc0(int param_1,int *param_2,int *param_3)
     param_3[3] = piVar1[0x27];
     return 0;
   default:
-    FUN_00a4aa60(auStack_200,0x200);
+    hkErrStream::ctor_dtor(auStack_200,0x200);
     FUN_00a4a3f0("Unsupported type of constraint in prepareSystemForRagdoll()");
     (**(code **)(*DAT_0195b8f4 + 8))
               (1,0xabbabf3b,auStack_200,
                "G:\\dev\\external\\Havok\\4.5\\PC\\sdk\\include\\physics\\hkutilities\\constraint\\hkConstraintUtils.cpp"
                ,200);
-    FUN_00a4a860();
+    hkBaseObject::ctor_dtor();
     return 1;
   }
 }
@@ -4069,6 +4071,8 @@ undefined4 FUN_00b64fc0(int param_1,int *param_2,int *param_3)
 
 
 // 00b65100  FUN_00b65100
+
+/* Source: s.cpp */
 
 undefined4 FUN_00b65100(int *param_1,int *param_2,undefined4 *param_3,undefined4 *param_4)
 
@@ -4096,19 +4100,21 @@ undefined4 FUN_00b65100(int *param_1,int *param_2,undefined4 *param_3,undefined4
   *param_4 = 0;
   *param_3 = 0;
   *param_2 = 0;
-  FUN_00a4aa60(auStack_200,0x200);
+  hkErrStream::ctor_dtor(auStack_200,0x200);
   FUN_00a4a3f0("This type of constraint does not have motors");
   (**(code **)(*DAT_0195b8f4 + 8))
             (1,0xabbae233,auStack_200,
              "G:\\dev\\external\\Havok\\4.5\\PC\\sdk\\include\\physics\\hkutilities\\constraint\\hkConstraintUtils.cpp"
              ,0xea);
-  FUN_00a4a860();
+  hkBaseObject::ctor_dtor();
   return 1;
 }
 
 
 
 // 00b65220  FUN_00b65220
+
+/* Source: s.cpp */
 
 void FUN_00b65220(undefined1 *param_1,int param_2,float param_3,float param_4)
 
@@ -4136,7 +4142,7 @@ void FUN_00b65220(undefined1 *param_1,int param_2,float param_3,float param_4)
   iVar3 = FUN_00b64fc0(param_2,&local_240,local_220);
   if (iVar3 == 0) {
     if (1e-06 < local_238 * local_238 + local_23c * local_23c + local_240 * local_240) {
-      FUN_00a4aa60(local_210,0x200);
+      hkErrStream::ctor_dtor(local_210,0x200);
       FUN_00a4a3f0(
                   "Pivot of child rigid body (A) is expected to be aligned with the constraint at setup time."
                   );
@@ -4144,7 +4150,7 @@ void FUN_00b65220(undefined1 *param_1,int param_2,float param_3,float param_4)
                 (1,0xabba5dff,local_210,
                  "G:\\dev\\external\\Havok\\4.5\\PC\\sdk\\include\\physics\\hkutilities\\constraint\\hkConstraintUtils.cpp"
                  ,0x103);
-      FUN_00a4a860();
+      hkBaseObject::ctor_dtor();
     }
     iVar3 = *(int *)(param_2 + 0x18);
     iVar1 = *(int *)(param_2 + 0x14);
@@ -4174,19 +4180,9 @@ void FUN_00b65220(undefined1 *param_1,int param_2,float param_3,float param_4)
 
 
 
-// 00b65860  FUN_00b65860
+// 00b65860  hkCharacterState::vf03
 
-void FUN_00b65860(void)
-
-{
-  return;
-}
-
-
-
-// 00b65870  FUN_00b65870
-
-void FUN_00b65870(void)
+void hkCharacterState::vf03(void)
 
 {
   return;
@@ -4194,16 +4190,26 @@ void FUN_00b65870(void)
 
 
 
-// 00b65880  FUN_00b65880
+// 00b65870  hkCharacterState::vf04
 
-void FUN_00b65880(int param_1,undefined4 param_2)
+void hkCharacterState::vf04(void)
+
+{
+  return;
+}
+
+
+
+// 00b65880  hkCharacterContext::ctor_dtor
+
+void hkCharacterContext::ctor_dtor(int param_1,undefined4 param_2)
 
 {
   undefined4 *in_ECX;
   
   in_ECX[3] = param_2;
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkCharacterContext::vftable;
+  *in_ECX = vftable;
   in_ECX[2] = param_1;
   if (*(short *)(param_1 + 4) != 0) {
     *(short *)(param_1 + 6) = *(short *)(param_1 + 6) + 1;
@@ -4213,9 +4219,9 @@ void FUN_00b65880(int param_1,undefined4 param_2)
 
 
 
-// 00b658b0  FUN_00b658b0
+// 00b658b0  hkBaseObject::ctor_dtor
 
-void FUN_00b658b0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -4228,7 +4234,7 @@ void FUN_00b658b0(void)
      *(short *)((int)puVar1 + 6) == 0)) {
     (**(code **)*puVar1)(1);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
@@ -4283,16 +4289,16 @@ void FUN_00b65950(int param_1,undefined4 *param_2)
 
 
 
-// 00b659a0  FUN_00b659a0
+// 00b659a0  hkCharacterContext::vf00
 
-void FUN_00b659a0(byte param_1)
+void hkCharacterContext::vf00(byte param_1)
 
 {
   undefined4 *puVar1;
   undefined4 *in_ECX;
   
   puVar1 = (undefined4 *)in_ECX[2];
-  *in_ECX = hkCharacterContext::vftable;
+  *in_ECX = vftable;
   if ((*(short *)(puVar1 + 1) != 0) &&
      (*(short *)((int)puVar1 + 6) = *(short *)((int)puVar1 + 6) + -1,
      *(short *)((int)puVar1 + 6) == 0)) {
@@ -4308,9 +4314,9 @@ void FUN_00b659a0(byte param_1)
 
 
 
-// 00b65a00  FUN_00b65a00
+// 00b65a00  Havok::BadgerCharacterStateInAir::vf02
 
-undefined4 FUN_00b65a00(void)
+undefined4 Havok::BadgerCharacterStateInAir::vf02(void)
 
 {
   return 2;
@@ -4344,25 +4350,25 @@ void FUN_00b65a40(undefined4 param_1)
 
 
 
-// 00b65a50  FUN_00b65a50
+// 00b65a50  hkCharacterStateInAir::ctor_dtor
 
-void FUN_00b65a50(void)
+void hkCharacterStateInAir::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
   in_ECX[2] = 0x3d4ccccd;
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkCharacterStateInAir::vftable;
+  *in_ECX = vftable;
   in_ECX[3] = 0x41200000;
   return;
 }
 
 
 
-// 00b65a80  FUN_00b65a80
+// 00b65a80  hkCharacterStateInAir::vf05
 
-void FUN_00b65a80(undefined4 param_1,float *param_2,float *param_3)
+void hkCharacterStateInAir::vf05(undefined4 param_1,float *param_2,float *param_3)
 
 {
   float fVar1;
@@ -4449,9 +4455,9 @@ void FUN_00b65a80(undefined4 param_1,float *param_2,float *param_3)
 
 
 
-// 00b65ca0  FUN_00b65ca0
+// 00b65ca0  hkCharacterStateInAir::vf00
 
-void FUN_00b65ca0(byte param_1)
+void hkCharacterStateInAir::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -4466,9 +4472,9 @@ void FUN_00b65ca0(byte param_1)
 
 
 
-// 00b65ce0  FUN_00b65ce0
+// 00b65ce0  Havok::BadgerCharacterStateOnGround::vf02
 
-undefined4 FUN_00b65ce0(void)
+undefined4 Havok::BadgerCharacterStateOnGround::vf02(void)
 
 {
   return 0;
@@ -4515,9 +4521,9 @@ void FUN_00b65d40(undefined1 param_1)
 
 
 
-// 00b65d70  FUN_00b65d70
+// 00b65d70  hkCharacterStateOnGround::ctor_dtor
 
-void FUN_00b65d70(void)
+void hkCharacterStateOnGround::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
@@ -4525,7 +4531,7 @@ void FUN_00b65d70(void)
   in_ECX[2] = 0x3f800000;
   *(undefined2 *)((int)in_ECX + 6) = 1;
   in_ECX[3] = 0x41200000;
-  *in_ECX = hkCharacterStateOnGround::vftable;
+  *in_ECX = vftable;
   *(undefined1 *)(in_ECX + 4) = 1;
   *(undefined1 *)((int)in_ECX + 0x11) = 0;
   *(undefined1 *)((int)in_ECX + 0x12) = 0;
@@ -4534,9 +4540,9 @@ void FUN_00b65d70(void)
 
 
 
-// 00b65da0  FUN_00b65da0
+// 00b65da0  hkCharacterStateOnGround::vf05
 
-void FUN_00b65da0(undefined4 param_1,float *param_2,float *param_3)
+void hkCharacterStateOnGround::vf05(undefined4 param_1,float *param_2,float *param_3)
 
 {
   float fVar1;
@@ -4674,9 +4680,9 @@ void FUN_00b65da0(undefined4 param_1,float *param_2,float *param_3)
 
 
 
-// 00b66210  FUN_00b66210
+// 00b66210  hkCharacterStateOnGround::vf00
 
-void FUN_00b66210(byte param_1)
+void hkCharacterStateOnGround::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -4691,9 +4697,9 @@ void FUN_00b66210(byte param_1)
 
 
 
-// 00b66250  FUN_00b66250
+// 00b66250  hkCharacterStateClimbing::vf02
 
-undefined4 FUN_00b66250(void)
+undefined4 hkCharacterStateClimbing::vf02(void)
 
 {
   return 3;
@@ -4701,9 +4707,9 @@ undefined4 FUN_00b66250(void)
 
 
 
-// 00b66260  FUN_00b66260
+// 00b66260  hkCharacterStateClimbing::vf05
 
-void FUN_00b66260(undefined4 param_1,float *param_2,float *param_3)
+void hkCharacterStateClimbing::vf05(undefined4 param_1,float *param_2,float *param_3)
 
 {
   float fVar1;
@@ -4781,9 +4787,9 @@ void FUN_00b66260(undefined4 param_1,float *param_2,float *param_3)
 
 
 
-// 00b66410  FUN_00b66410
+// 00b66410  Havok::BadgerCharacterStateJumping::vf02
 
-undefined4 FUN_00b66410(void)
+undefined4 Havok::BadgerCharacterStateJumping::vf02(void)
 
 {
   return 1;
@@ -4791,9 +4797,9 @@ undefined4 FUN_00b66410(void)
 
 
 
-// 00b66420  FUN_00b66420
+// 00b66420  hkCharacterStateJumping::vf05
 
-void FUN_00b66420(undefined4 param_1,int param_2,float *param_3)
+void hkCharacterStateJumping::vf05(undefined4 param_1,int param_2,float *param_3)
 
 {
   float fVar1;
@@ -4825,9 +4831,9 @@ void FUN_00b66420(undefined4 param_1,int param_2,float *param_3)
 
 
 
-// 00b665a0  FUN_00b665a0
+// 00b665a0  Havok::BadgerCharacterStateJumping::vf03
 
-void FUN_00b665a0(void)
+void Havok::BadgerCharacterStateJumping::vf03(void)
 
 {
   int in_ECX;
@@ -4838,24 +4844,24 @@ void FUN_00b665a0(void)
 
 
 
-// 00b665b0  FUN_00b665b0
+// 00b665b0  hkCharacterStateJumping::ctor_dtor
 
-void FUN_00b665b0(void)
+void hkCharacterStateJumping::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
   in_ECX[2] = 0x3fc00000;
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkCharacterStateJumping::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00b665d0  FUN_00b665d0
+// 00b665d0  hkCharacterStateJumping::vf00
 
-void FUN_00b665d0(byte param_1)
+void hkCharacterStateJumping::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -4870,15 +4876,15 @@ void FUN_00b665d0(byte param_1)
 
 
 
-// 00b66610  FUN_00b66610
+// 00b66610  hkCharacterStateManager::ctor_dtor
 
-void FUN_00b66610(void)
+void hkCharacterStateManager::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkCharacterStateManager::vftable;
+  *in_ECX = vftable;
   in_ECX[2] = 0;
   in_ECX[3] = 0;
   in_ECX[4] = 0;
@@ -4895,9 +4901,9 @@ void FUN_00b66610(void)
 
 
 
-// 00b66650  FUN_00b66650
+// 00b66650  hkBaseObject::ctor_dtor
 
-void FUN_00b66650(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -4921,7 +4927,7 @@ void FUN_00b66650(void)
     piVar2 = piVar2 + 1;
     iVar3 = iVar3 + -1;
   } while (iVar3 != 0);
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
@@ -4962,14 +4968,14 @@ undefined4 FUN_00b666f0(int param_1)
 
 
 
-// 00b66700  FUN_00b66700
+// 00b66700  hkCharacterStateManager::vf00
 
-void FUN_00b66700(byte param_1)
+void hkCharacterStateManager::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00b66650();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x32);
@@ -5092,6 +5098,8 @@ void FUN_00b669d0(int param_1,int param_2,undefined4 param_3,undefined4 param_4,
 
 // 00b66aa0  FUN_00b66aa0
 
+/* Source: l.cpp */
+
 undefined4 * FUN_00b66aa0(int *param_1,char param_2)
 
 {
@@ -5127,11 +5135,11 @@ undefined4 * FUN_00b66aa0(int *param_1,char param_2)
   TlsGetValue(DAT_0195b754);
   iVar6 = FUN_00a49c70(0x40,0x2a);
   *(undefined2 *)(iVar6 + 4) = 0x40;
-  puVar7 = (undefined4 *)FUN_00ab50a0();
+  puVar7 = (undefined4 *)hkPoweredChainData::ctor_dtor();
   TlsGetValue(DAT_0195b754);
   iVar6 = FUN_00a49c70(0x3c,0x2a);
   *(undefined2 *)(iVar6 + 4) = 0x3c;
-  puVar8 = (undefined4 *)FUN_00abe110(puVar7);
+  puVar8 = (undefined4 *)hkConstraintChainInstanceAction::ctor_dtor(puVar7);
   iVar6 = *(int *)*param_1;
   iVar9 = *(int *)(iVar6 + 0x14);
   if ((1 < param_1[1]) &&
@@ -5149,13 +5157,13 @@ undefined4 * FUN_00b66aa0(int *param_1,char param_2)
       uVar3 = local_23c;
       uVar2 = local_240;
       if (iVar6 == 1) {
-        FUN_00a4aa60(local_210,0x200);
+        hkErrStream::ctor_dtor(local_210,0x200);
         FUN_00a4a3f0("Not supported types of constraints used to build a chain!");
         (**(code **)(*DAT_0195b8f4 + 8))
                   (1,0xabbad88d,local_210,
                    "G:\\dev\\external\\Havok\\4.5\\PC\\sdk\\include\\physics\\hkutilities\\constraint\\hkConstraintChainUtil.cpp"
                    ,0xb7);
-        FUN_00a4a860();
+        hkBaseObject::ctor_dtor();
         if ((*(short *)(puVar7 + 1) != 0) &&
            (*(short *)((int)puVar7 + 6) = *(short *)((int)puVar7 + 6) + -1,
            *(short *)((int)puVar7 + 6) == 0)) {
@@ -5183,7 +5191,7 @@ undefined4 * FUN_00b66aa0(int *param_1,char param_2)
         local_228 = uVar4;
         local_224 = uVar5;
         if (*(int *)(*local_254 + 0x18) != *(int *)(puVar8[0xb] + -4 + puVar8[0xc] * 4)) {
-          FUN_00a4aa60(local_210,0x200);
+          hkErrStream::ctor_dtor(local_210,0x200);
           FUN_00a4a3f0(
                       "Constraints are not ordered properly ! Two consecutive constraint share no common hkEntity."
                       );
@@ -5197,14 +5205,14 @@ undefined4 * FUN_00b66aa0(int *param_1,char param_2)
       FUN_00ac4600(*(int *)(*local_254 + 0x14) + 0x120,*(int *)(*local_254 + 0x18) + 0x120);
       FUN_00b65100(*(undefined4 *)(*local_254 + 0xc),&local_264,&local_260,&local_25c);
       if (local_264 == (int *)0x0) {
-        FUN_00a4aa60(local_210,0x200);
+        hkErrStream::ctor_dtor(local_210,0x200);
         FUN_00a4a3f0("No motors extracted from the original constraint.");
         (**(code **)(*DAT_0195b8f4 + 8))
                   (1,0xabba88d3,local_210,
                    "G:\\dev\\external\\Havok\\4.5\\PC\\sdk\\include\\physics\\hkutilities\\constraint\\hkConstraintChainUtil.cpp"
                    ,0xcf);
 LAB_00b66e11:
-        FUN_00a4a860();
+        hkBaseObject::ctor_dtor();
         if ((*(short *)(puVar7 + 1) != 0) &&
            (*(short *)((int)puVar7 + 6) = *(short *)((int)puVar7 + 6) + -1,
            *(short *)((int)puVar7 + 6) == 0)) {
@@ -5978,9 +5986,9 @@ void FUN_00b68180(float *param_1,float *param_2)
 
 
 
-// 00b68650  FUN_00b68650
+// 00b68650  hkVehicleRaycastWheelCollide::vf07
 
-void FUN_00b68650(void)
+void hkVehicleRaycastWheelCollide::vf07(void)
 
 {
   return;
@@ -5988,9 +5996,9 @@ void FUN_00b68650(void)
 
 
 
-// 00b686b0  FUN_00b686b0
+// 00b686b0  hkRejectRayChassisListener::vf00
 
-void FUN_00b686b0(int param_1)
+void hkRejectRayChassisListener::vf00(int param_1)
 
 {
   int in_ECX;
@@ -6003,9 +6011,9 @@ void FUN_00b686b0(int param_1)
 
 
 
-// 00b686d0  FUN_00b686d0
+// 00b686d0  hkRejectRayChassisListener::vf01
 
-void FUN_00b686d0(void)
+void hkRejectRayChassisListener::vf01(void)
 
 {
   return;
@@ -6013,9 +6021,9 @@ void FUN_00b686d0(void)
 
 
 
-// 00b68760  FUN_00b68760
+// 00b68760  hkVehicleRaycastWheelCollide::vf03
 
-void FUN_00b68760(int param_1)
+void hkVehicleRaycastWheelCollide::vf03(int param_1)
 
 {
   int iVar1;
@@ -6044,7 +6052,7 @@ void FUN_00b68760(int param_1)
   TlsGetValue(DAT_0195b754);
   iVar1 = FUN_00a49c70(0xa0,0x2f);
   *(undefined2 *)(iVar1 + 4) = 0xa0;
-  iVar1 = FUN_00ac12d0(auStack_38,in_ECX[3]);
+  iVar1 = hkAabbPhantom::ctor_dtor(auStack_38,in_ECX[3]);
   in_ECX[4] = iVar1;
   in_ECX[8] = *(int *)(param_1 + 0x18) + 0x10;
   if (in_ECX == (int *)0xffffffec) {
@@ -6057,9 +6065,9 @@ void FUN_00b68760(int param_1)
 
 
 
-// 00b68830  FUN_00b68830
+// 00b68830  hkBaseObject::ctor_dtor
 
-void FUN_00b68830(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -6080,16 +6088,16 @@ void FUN_00b68830(void)
   }
   in_ECX[7] = hkRejectRayChassisListener::vftable;
   in_ECX[7] = hkPhantomOverlapListener::vftable;
-  in_ECX[5] = hkBaseObject::vftable;
-  *in_ECX = hkBaseObject::vftable;
+  in_ECX[5] = vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00b68890  FUN_00b68890
+// 00b68890  hkVehicleRaycastWheelCollide::vf06
 
-void FUN_00b68890(int param_1,float *param_2)
+void hkVehicleRaycastWheelCollide::vf06(int param_1,float *param_2)
 
 {
   float fVar1;
@@ -6272,9 +6280,9 @@ void FUN_00b68890(int param_1,float *param_2)
 
 
 
-// 00b68bf0  FUN_00b68bf0
+// 00b68bf0  hkVehicleRaycastWheelCollide::vf08
 
-void FUN_00b68bf0(int param_1,undefined4 param_2,undefined4 param_3)
+void hkVehicleRaycastWheelCollide::vf08(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -6305,9 +6313,9 @@ void FUN_00b68bf0(int param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00b68c60  FUN_00b68c60
+// 00b68c60  hkVehicleRaycastWheelCollide::vf09
 
-void FUN_00b68c60(undefined4 param_1)
+void hkVehicleRaycastWheelCollide::vf09(undefined4 param_1)
 
 {
   int *in_ECX;
@@ -6321,9 +6329,9 @@ void FUN_00b68c60(undefined4 param_1)
 
 
 
-// 00b68ca0  FUN_00b68ca0
+// 00b68ca0  hkVehicleRaycastWheelCollide::vf02
 
-void FUN_00b68ca0(undefined4 param_1,int param_2,int param_3)
+void hkVehicleRaycastWheelCollide::vf02(undefined4 param_1,int param_2,int param_3)
 
 {
   float *pfVar1;
@@ -6455,9 +6463,9 @@ void FUN_00b68ca0(undefined4 param_1,int param_2,int param_3)
 
 
 
-// 00b68fe0  FUN_00b68fe0
+// 00b68fe0  hkVehicleRaycastWheelCollide::vf05
 
-undefined4 * FUN_00b68fe0(undefined4 *param_1)
+undefined4 * hkVehicleRaycastWheelCollide::vf05(undefined4 *param_1)
 
 {
   undefined4 *puVar1;
@@ -6468,7 +6476,7 @@ undefined4 * FUN_00b68fe0(undefined4 *param_1)
   TlsGetValue(DAT_0195b754);
   puVar1 = (undefined4 *)FUN_00a49c70(0x24,0xb);
   *(undefined2 *)(puVar1 + 1) = 0x24;
-  *puVar1 = hkVehicleRaycastWheelCollide::vftable;
+  *puVar1 = vftable;
   *(undefined2 *)((int)puVar1 + 6) = 1;
   *(undefined2 *)((int)puVar1 + 0x1a) = 1;
   puVar1[7] = hkPhantomOverlapListener::vftable;
@@ -6497,9 +6505,9 @@ undefined4 * FUN_00b68fe0(undefined4 *param_1)
 
 
 
-// 00b69080  FUN_00b69080
+// 00b69080  hkVehicleRaycastWheelCollide::vf04
 
-void FUN_00b69080(int *param_1)
+void hkVehicleRaycastWheelCollide::vf04(int *param_1)
 
 {
   undefined4 uVar1;
@@ -6516,25 +6524,25 @@ void FUN_00b69080(int *param_1)
 
 
 
-// 00b69100  FUN_00b69100
+// 00b69100  hkRejectRayChassisListener::vf02
 
-void FUN_00b69100(void)
+void hkRejectRayChassisListener::vf02(void)
 
 {
-  FUN_00b691e0();
+  vf00();
   return;
 }
 
 
 
-// 00b691e0  FUN_00b691e0
+// 00b691e0  hkRejectRayChassisListener::vf00
 
-void FUN_00b691e0(byte param_1)
+void hkRejectRayChassisListener::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  in_ECX[2] = hkRejectRayChassisListener::vftable;
+  in_ECX[2] = vftable;
   in_ECX[2] = hkPhantomOverlapListener::vftable;
   *in_ECX = hkBaseObject::vftable;
   if ((param_1 & 1) != 0) {
@@ -6546,14 +6554,14 @@ void FUN_00b691e0(byte param_1)
 
 
 
-// 00b69260  FUN_00b69260
+// 00b69260  hkVehicleRaycastWheelCollide::vf00
 
-void FUN_00b69260(byte param_1)
+void hkVehicleRaycastWheelCollide::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00b68830();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0xb);
@@ -6563,9 +6571,9 @@ void FUN_00b69260(byte param_1)
 
 
 
-// 00b69290  FUN_00b69290
+// 00b69290  hkVehicleWheelCollide::vf00
 
-void FUN_00b69290(byte param_1)
+void hkVehicleWheelCollide::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -6580,9 +6588,9 @@ void FUN_00b69290(byte param_1)
 
 
 
-// 00b692f0  FUN_00b692f0
+// 00b692f0  hkVehicleInstance::vf09
 
-float10 FUN_00b692f0(void)
+float10 hkVehicleInstance::vf09(void)
 
 {
   int in_ECX;
@@ -6592,9 +6600,9 @@ float10 FUN_00b692f0(void)
 
 
 
-// 00b69300  FUN_00b69300
+// 00b69300  hkVehicleInstance::vf04
 
-void FUN_00b69300(void)
+void hkVehicleInstance::vf04(void)
 
 {
   int in_ECX;
@@ -6670,9 +6678,9 @@ void FUN_00b69310(void)
 
 
 
-// 00b69440  FUN_00b69440
+// 00b69440  hkVehicleInstance::vf0C
 
-void FUN_00b69440(undefined4 param_1,undefined1 *param_2)
+void hkVehicleInstance::vf0C(undefined4 param_1,undefined1 *param_2)
 
 {
   *param_2 = 1;
@@ -6754,9 +6762,9 @@ void FUN_00b694b0(undefined4 param_1)
 
 
 
-// 00b695b0  FUN_00b695b0
+// 00b695b0  hkVehicleInstance::vf0A
 
-float10 FUN_00b695b0(void)
+float10 hkVehicleInstance::vf0A(void)
 
 {
   int iVar1;
@@ -6772,9 +6780,9 @@ float10 FUN_00b695b0(void)
 
 
 
-// 00b69600  FUN_00b69600
+// 00b69600  hkVehicleInstance::vf0B
 
-float10 FUN_00b69600(void)
+float10 hkVehicleInstance::vf0B(void)
 
 {
   int iVar1;
@@ -6790,15 +6798,15 @@ float10 FUN_00b69600(void)
 
 
 
-// 00b69650  FUN_00b69650
+// 00b69650  hkVehicleInstance::ctor_dtor
 
-void FUN_00b69650(undefined4 param_1)
+void hkVehicleInstance::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
   
-  FUN_00c21610(param_1,0);
-  *in_ECX = hkVehicleInstance::vftable;
+  hkUnaryAction::ctor_dtor(param_1,0);
+  *in_ECX = vftable;
   in_ECX[0x12] = 0;
   in_ECX[0x13] = 0;
   in_ECX[0x14] = 0x80000000;
@@ -6843,9 +6851,9 @@ void FUN_00b69650(undefined4 param_1)
 
 
 
-// 00b69720  FUN_00b69720
+// 00b69720  hkVehicleInstance::ctor_dtor
 
-void FUN_00b69720(void)
+void hkVehicleInstance::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -6854,7 +6862,7 @@ void FUN_00b69720(void)
   undefined4 *in_ECX;
   
   puVar1 = (undefined4 *)in_ECX[7];
-  *in_ECX = hkVehicleInstance::vftable;
+  *in_ECX = vftable;
   if ((*(short *)(puVar1 + 1) != 0) &&
      (*(short *)((int)puVar1 + 6) = *(short *)((int)puVar1 + 6) + -1,
      *(short *)((int)puVar1 + 6) == 0)) {
@@ -6941,15 +6949,15 @@ void FUN_00b69720(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[0x12],(uVar3 & 0x3fffffff) * 0xc0,0x15);
   }
-  FUN_00c21650();
+  hkBaseObject::ctor_dtor();
   return;
 }
 
 
 
-// 00b69940  FUN_00b69940
+// 00b69940  hkVehicleInstance::vf07
 
-void FUN_00b69940(void)
+void hkVehicleInstance::vf07(void)
 
 {
   float fVar1;
@@ -7077,9 +7085,9 @@ void FUN_00b69940(void)
 
 
 
-// 00b69c80  FUN_00b69c80
+// 00b69c80  hkVehicleInstance::vf08
 
-void FUN_00b69c80(int param_1,int param_2,int param_3,float *param_4)
+void hkVehicleInstance::vf08(int param_1,int param_2,int param_3,float *param_4)
 
 {
   float fVar1;
@@ -7121,9 +7129,9 @@ void FUN_00b69c80(int param_1,int param_2,int param_3,float *param_4)
 
 
 
-// 00b69df0  FUN_00b69df0
+// 00b69df0  hkVehicleInstance::vf01
 
-void FUN_00b69df0(int *param_1)
+void hkVehicleInstance::vf01(int *param_1)
 
 {
   int in_ECX;
@@ -7162,9 +7170,9 @@ void FUN_00b69df0(int *param_1)
 
 
 
-// 00b69fb0  FUN_00b69fb0
+// 00b69fb0  hkVehicleInstance::vf02
 
-void FUN_00b69fb0(int param_1)
+void hkVehicleInstance::vf02(int param_1)
 
 {
   float *pfVar1;
@@ -8219,9 +8227,9 @@ void FUN_00b69fb0(int param_1)
 
 
 
-// 00b6bf30  FUN_00b6bf30
+// 00b6bf30  hkVehicleInstance::vf06
 
-int FUN_00b6bf30(undefined4 *param_1,undefined4 param_2)
+int hkVehicleInstance::vf06(undefined4 *param_1,undefined4 param_2)
 
 {
   short *psVar1;
@@ -8234,7 +8242,7 @@ int FUN_00b6bf30(undefined4 *param_1,undefined4 param_2)
   TlsGetValue(DAT_0195b754);
   iVar2 = FUN_00a49c70(0xd4,0xb);
   *(undefined2 *)(iVar2 + 4) = 0xd4;
-  iVar2 = FUN_00b69650(uVar4);
+  iVar2 = ctor_dtor(uVar4);
   FUN_00b6ca10(in_ECX);
   *(undefined4 *)(iVar2 + 8) = 0;
   *(undefined4 *)(iVar2 + 0xc) = 0;
@@ -8382,14 +8390,14 @@ void FUN_00b6c800(int *param_1)
 
 
 
-// 00b6c900  FUN_00b6c900
+// 00b6c900  hkVehicleInstance::vf00
 
-void FUN_00b6c900(byte param_1)
+void hkVehicleInstance::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00b69720();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0xb);
@@ -8581,9 +8589,9 @@ void FUN_00b6ca10(int param_1)
 
 
 
-// 00b6cdb0  FUN_00b6cdb0
+// 00b6cdb0  hkVehicleDefaultAnalogDriverInput::vf03
 
-float10 FUN_00b6cdb0(undefined4 param_1,int param_2,int param_3)
+float10 hkVehicleDefaultAnalogDriverInput::vf03(undefined4 param_1,int param_2,int param_3)
 
 {
   float fVar1;
@@ -8603,9 +8611,9 @@ float10 FUN_00b6cdb0(undefined4 param_1,int param_2,int param_3)
 
 
 
-// 00b6ce10  FUN_00b6ce10
+// 00b6ce10  hkVehicleDefaultAnalogDriverInput::vf04
 
-void FUN_00b6ce10(undefined4 param_1,int param_2,int param_3)
+void hkVehicleDefaultAnalogDriverInput::vf04(undefined4 param_1,int param_2,int param_3)
 
 {
   float fVar1;
@@ -8625,9 +8633,10 @@ void FUN_00b6ce10(undefined4 param_1,int param_2,int param_3)
 
 
 
-// 00b6ce60  FUN_00b6ce60
+// 00b6ce60  hkVehicleDefaultAnalogDriverInput::vf02
 
-void FUN_00b6ce60(undefined4 param_1,undefined4 param_2,int param_3,float *param_4)
+void hkVehicleDefaultAnalogDriverInput::vf02
+               (undefined4 param_1,undefined4 param_2,int param_3,float *param_4)
 
 {
   undefined1 *puVar1;
@@ -8665,9 +8674,9 @@ void FUN_00b6ce60(undefined4 param_1,undefined4 param_2,int param_3,float *param
 
 
 
-// 00b6cf70  FUN_00b6cf70
+// 00b6cf70  hkVehicleDefaultAnalogDriverInput::vf06
 
-float10 FUN_00b6cf70(undefined4 param_1,undefined4 param_2,int param_3)
+float10 hkVehicleDefaultAnalogDriverInput::vf06(undefined4 param_1,undefined4 param_2,int param_3)
 
 {
   float fVar1;
@@ -8697,9 +8706,10 @@ float10 FUN_00b6cf70(undefined4 param_1,undefined4 param_2,int param_3)
 
 
 
-// 00b6d040  FUN_00b6d040
+// 00b6d040  hkVehicleDefaultAnalogDriverInput::vf05
 
-void FUN_00b6d040(char *param_1,undefined4 param_2,int param_3,int param_4)
+void hkVehicleDefaultAnalogDriverInput::vf05
+               (char *param_1,undefined4 param_2,int param_3,int param_4)
 
 {
   float fVar1;
@@ -8780,9 +8790,9 @@ LAB_00b6d336:
 
 
 
-// 00b6d360  FUN_00b6d360
+// 00b6d360  hkVehicleDriverInputAnalogStatus::vf02
 
-void FUN_00b6d360(void)
+void hkVehicleDriverInputAnalogStatus::vf02(void)
 
 {
   undefined4 *puVar1;
@@ -8792,7 +8802,7 @@ void FUN_00b6d360(void)
   puVar1 = (undefined4 *)FUN_00a49c70(0x14,0xb);
   *(undefined2 *)(puVar1 + 1) = 0x14;
   *(undefined2 *)((int)puVar1 + 6) = 1;
-  *puVar1 = hkVehicleDriverInputAnalogStatus::vftable;
+  *puVar1 = vftable;
   *(undefined2 *)(puVar1 + 1) = *(undefined2 *)(in_ECX + 4);
   *(undefined2 *)((int)puVar1 + 6) = *(undefined2 *)(in_ECX + 6);
   puVar1[2] = *(undefined4 *)(in_ECX + 8);
@@ -8804,26 +8814,9 @@ void FUN_00b6d360(void)
 
 
 
-// 00b6d4e0  FUN_00b6d4e0
+// 00b6d4e0  hkVehicleDriverInputStatus::vf00
 
-void FUN_00b6d4e0(byte param_1)
-
-{
-  undefined4 *in_ECX;
-  
-  *in_ECX = hkBaseObject::vftable;
-  if ((param_1 & 1) != 0) {
-    TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0xb);
-  }
-  return;
-}
-
-
-
-// 00b6d540  FUN_00b6d540
-
-void FUN_00b6d540(byte param_1)
+void hkVehicleDriverInputStatus::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -8838,26 +8831,9 @@ void FUN_00b6d540(byte param_1)
 
 
 
-// 00b6d580  FUN_00b6d580
+// 00b6d540  hkVehicleDriverInput::vf00
 
-void FUN_00b6d580(byte param_1)
-
-{
-  undefined4 *in_ECX;
-  
-  *in_ECX = hkBaseObject::vftable;
-  if ((param_1 & 1) != 0) {
-    TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0xb);
-  }
-  return;
-}
-
-
-
-// 00b6d5c0  FUN_00b6d5c0
-
-void FUN_00b6d5c0(byte param_1)
+void hkVehicleDriverInput::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -8872,9 +8848,43 @@ void FUN_00b6d5c0(byte param_1)
 
 
 
-// 00b6d6a0  FUN_00b6d6a0
+// 00b6d580  hkVehicleDriverInputAnalogStatus::vf00
 
-void FUN_00b6d6a0(float param_1,int param_2)
+void hkVehicleDriverInputAnalogStatus::vf00(byte param_1)
+
+{
+  undefined4 *in_ECX;
+  
+  *in_ECX = hkBaseObject::vftable;
+  if ((param_1 & 1) != 0) {
+    TlsGetValue(DAT_0195b754);
+    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0xb);
+  }
+  return;
+}
+
+
+
+// 00b6d5c0  hkVehicleDefaultAnalogDriverInput::vf00
+
+void hkVehicleDefaultAnalogDriverInput::vf00(byte param_1)
+
+{
+  undefined4 *in_ECX;
+  
+  *in_ECX = hkBaseObject::vftable;
+  if ((param_1 & 1) != 0) {
+    TlsGetValue(DAT_0195b754);
+    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0xb);
+  }
+  return;
+}
+
+
+
+// 00b6d6a0  hkVehicleDefaultVelocityDamper::vf02
+
+void hkVehicleDefaultVelocityDamper::vf02(float param_1,int param_2)
 
 {
   float fVar1;
@@ -8911,26 +8921,9 @@ void FUN_00b6d6a0(float param_1,int param_2)
 
 
 
-// 00b6d840  FUN_00b6d840
+// 00b6d840  hkVehicleDefaultVelocityDamper::vf00
 
-void FUN_00b6d840(byte param_1)
-
-{
-  undefined4 *in_ECX;
-  
-  *in_ECX = hkBaseObject::vftable;
-  if ((param_1 & 1) != 0) {
-    TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0xb);
-  }
-  return;
-}
-
-
-
-// 00b6d880  FUN_00b6d880
-
-void FUN_00b6d880(byte param_1)
+void hkVehicleDefaultVelocityDamper::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -8945,9 +8938,26 @@ void FUN_00b6d880(byte param_1)
 
 
 
-// 00b6d930  FUN_00b6d930
+// 00b6d880  hkVehicleVelocityDamper::vf00
 
-float10 FUN_00b6d930(undefined4 param_1,int param_2)
+void hkVehicleVelocityDamper::vf00(byte param_1)
+
+{
+  undefined4 *in_ECX;
+  
+  *in_ECX = hkBaseObject::vftable;
+  if ((param_1 & 1) != 0) {
+    TlsGetValue(DAT_0195b754);
+    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0xb);
+  }
+  return;
+}
+
+
+
+// 00b6d930  hkVehicleDefaultTransmission::vf03
+
+float10 hkVehicleDefaultTransmission::vf03(undefined4 param_1,int param_2)
 
 {
   int *in_ECX;
@@ -8963,9 +8973,9 @@ float10 FUN_00b6d930(undefined4 param_1,int param_2)
 
 
 
-// 00b6d970  FUN_00b6d970
+// 00b6d970  hkVehicleDefaultTransmission::vf05
 
-void FUN_00b6d970(undefined1 *param_1,int param_2,int param_3)
+void hkVehicleDefaultTransmission::vf05(undefined1 *param_1,int param_2,int param_3)
 
 {
   if ((*(char *)(param_2 + 0xb0) == '\0') || ('\0' < *(char *)(param_3 + 0xe))) {
@@ -8978,9 +8988,9 @@ void FUN_00b6d970(undefined1 *param_1,int param_2,int param_3)
 
 
 
-// 00b6d9a0  FUN_00b6d9a0
+// 00b6d9a0  hkVehicleDefaultTransmission::vf07
 
-float10 FUN_00b6d9a0(undefined4 param_1,int param_2)
+float10 hkVehicleDefaultTransmission::vf07(undefined4 param_1,int param_2)
 
 {
   int in_ECX;
@@ -8994,9 +9004,9 @@ float10 FUN_00b6d9a0(undefined4 param_1,int param_2)
 
 
 
-// 00b6d9f0  FUN_00b6d9f0
+// 00b6d9f0  hkVehicleDefaultTransmission::vf02
 
-void FUN_00b6d9f0(undefined4 param_1,undefined4 param_2,float *param_3)
+void hkVehicleDefaultTransmission::vf02(undefined4 param_1,undefined4 param_2,float *param_3)
 
 {
   int iVar1;
@@ -9029,9 +9039,9 @@ void FUN_00b6d9f0(undefined4 param_1,undefined4 param_2,float *param_3)
 
 
 
-// 00b6da70  FUN_00b6da70
+// 00b6da70  hkVehicleDefaultTransmission::vf04
 
-float10 FUN_00b6da70(int param_1,undefined4 param_2)
+float10 hkVehicleDefaultTransmission::vf04(int param_1,undefined4 param_2)
 
 {
   int *in_ECX;
@@ -9062,9 +9072,9 @@ float10 FUN_00b6da70(int param_1,undefined4 param_2)
 
 
 
-// 00b6dbb0  FUN_00b6dbb0
+// 00b6dbb0  hkVehicleDefaultTransmission::vf06
 
-void FUN_00b6dbb0(float param_1,undefined4 param_2,float *param_3)
+void hkVehicleDefaultTransmission::vf06(float param_1,undefined4 param_2,float *param_3)
 
 {
   float fVar1;
@@ -9093,9 +9103,9 @@ void FUN_00b6dbb0(float param_1,undefined4 param_2,float *param_3)
 
 
 
-// 00b6dd10  FUN_00b6dd10
+// 00b6dd10  hkBaseObject::ctor_dtor
 
-void FUN_00b6dd10(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   int iVar1;
@@ -9111,15 +9121,15 @@ void FUN_00b6dd10(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[7],iVar1 * 4,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00b6dd80  FUN_00b6dd80
+// 00b6dd80  hkVehicleTransmission::vf00
 
-void FUN_00b6dd80(byte param_1)
+void hkVehicleTransmission::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -9134,14 +9144,14 @@ void FUN_00b6dd80(byte param_1)
 
 
 
-// 00b6ddc0  FUN_00b6ddc0
+// 00b6ddc0  hkVehicleDefaultTransmission::vf00
 
-void FUN_00b6ddc0(byte param_1)
+void hkVehicleDefaultTransmission::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00b6dd10();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0xb);
@@ -9151,9 +9161,9 @@ void FUN_00b6ddc0(byte param_1)
 
 
 
-// 00b6de00  FUN_00b6de00
+// 00b6de00  hkVehicleDefaultSuspension::vf02
 
-void FUN_00b6de00(undefined4 param_1,int param_2,int param_3,int param_4)
+void hkVehicleDefaultSuspension::vf02(undefined4 param_1,int param_2,int param_3,int param_4)
 
 {
   float fVar1;
@@ -9200,9 +9210,9 @@ void FUN_00b6de00(undefined4 param_1,int param_2,int param_3,int param_4)
 
 
 
-// 00b6e0a0  FUN_00b6e0a0
+// 00b6e0a0  hkBaseObject::ctor_dtor
 
-void FUN_00b6e0a0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -9213,15 +9223,15 @@ void FUN_00b6e0a0(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[2],(uVar1 & 0x3fffffff) * 0x30,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00b6e100  FUN_00b6e100
+// 00b6e100  hkBaseObject::ctor_dtor
 
-void FUN_00b6e100(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -9237,15 +9247,15 @@ void FUN_00b6e100(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[2],(uVar1 & 0x3fffffff) * 0x30,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00b6e170  FUN_00b6e170
+// 00b6e170  hkVehicleSuspension::vf00
 
-void FUN_00b6e170(byte param_1)
+void hkVehicleSuspension::vf00(byte param_1)
 
 {
   uint uVar1;
@@ -9266,14 +9276,14 @@ void FUN_00b6e170(byte param_1)
 
 
 
-// 00b6e1e0  FUN_00b6e1e0
+// 00b6e1e0  hkVehicleDefaultSuspension::vf00
 
-void FUN_00b6e1e0(byte param_1)
+void hkVehicleDefaultSuspension::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00b6e100();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0xb);
@@ -9283,9 +9293,9 @@ void FUN_00b6e1e0(byte param_1)
 
 
 
-// 00b6e230  FUN_00b6e230
+// 00b6e230  hkVehicleDefaultSteering::vf03
 
-void FUN_00b6e230(undefined4 param_1,int param_2,int param_3,float *param_4)
+void hkVehicleDefaultSteering::vf03(undefined4 param_1,int param_2,int param_3,float *param_4)
 
 {
   int iVar1;
@@ -9313,9 +9323,10 @@ void FUN_00b6e230(undefined4 param_1,int param_2,int param_3,float *param_4)
 
 
 
-// 00b6e2d0  FUN_00b6e2d0
+// 00b6e2d0  hkVehicleDefaultSteering::vf02
 
-void FUN_00b6e2d0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 *param_4)
+void hkVehicleDefaultSteering::vf02
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 *param_4)
 
 {
   int iVar1;
@@ -9339,9 +9350,9 @@ void FUN_00b6e2d0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00b6e3f0  FUN_00b6e3f0
+// 00b6e3f0  hkBaseObject::ctor_dtor
 
-void FUN_00b6e3f0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -9352,15 +9363,15 @@ void FUN_00b6e3f0(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[4],uVar1 & 0x3fffffff,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00b6e430  FUN_00b6e430
+// 00b6e430  hkVehicleSteering::vf00
 
-void FUN_00b6e430(byte param_1)
+void hkVehicleSteering::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -9375,9 +9386,9 @@ void FUN_00b6e430(byte param_1)
 
 
 
-// 00b6e470  FUN_00b6e470
+// 00b6e470  hkVehicleDefaultSteering::vf00
 
-void FUN_00b6e470(byte param_1)
+void hkVehicleDefaultSteering::vf00(byte param_1)
 
 {
   uint uVar1;
@@ -9398,10 +9409,10 @@ void FUN_00b6e470(byte param_1)
 
 
 
-// 00b6e4f0  FUN_00b6e4f0
+// 00b6e4f0  hkVehicleDefaultEngine::vf02
 
-void FUN_00b6e4f0(undefined4 param_1,undefined4 param_2,float *param_3,float *param_4,float *param_5
-                 )
+void hkVehicleDefaultEngine::vf02
+               (undefined4 param_1,undefined4 param_2,float *param_3,float *param_4,float *param_5)
 
 {
   float fVar1;
@@ -9453,26 +9464,9 @@ void FUN_00b6e4f0(undefined4 param_1,undefined4 param_2,float *param_3,float *pa
 
 
 
-// 00b6e7b0  FUN_00b6e7b0
+// 00b6e7b0  hkVehicleDefaultEngine::vf00
 
-void FUN_00b6e7b0(byte param_1)
-
-{
-  undefined4 *in_ECX;
-  
-  *in_ECX = hkBaseObject::vftable;
-  if ((param_1 & 1) != 0) {
-    TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0xb);
-  }
-  return;
-}
-
-
-
-// 00b6e7f0  FUN_00b6e7f0
-
-void FUN_00b6e7f0(byte param_1)
+void hkVehicleDefaultEngine::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -9487,9 +9481,26 @@ void FUN_00b6e7f0(byte param_1)
 
 
 
-// 00b6e850  FUN_00b6e850
+// 00b6e7f0  hkVehicleEngine::vf00
 
-void FUN_00b6e850(float param_1,int param_2,int param_3,int *param_4)
+void hkVehicleEngine::vf00(byte param_1)
+
+{
+  undefined4 *in_ECX;
+  
+  *in_ECX = hkBaseObject::vftable;
+  if ((param_1 & 1) != 0) {
+    TlsGetValue(DAT_0195b754);
+    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0xb);
+  }
+  return;
+}
+
+
+
+// 00b6e850  hkVehicleDefaultBrake::vf02
+
+void hkVehicleDefaultBrake::vf02(float param_1,int param_2,int param_3,int *param_4)
 
 {
   float fVar1;
@@ -9567,9 +9578,9 @@ void FUN_00b6e850(float param_1,int param_2,int param_3,int *param_4)
 
 
 
-// 00b6eb40  FUN_00b6eb40
+// 00b6eb40  hkVehicleBrake::vf00
 
-void FUN_00b6eb40(byte param_1)
+void hkVehicleBrake::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -9584,9 +9595,9 @@ void FUN_00b6eb40(byte param_1)
 
 
 
-// 00b6ebe0  FUN_00b6ebe0
+// 00b6ebe0  hkBaseObject::ctor_dtor
 
-void FUN_00b6ebe0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -9597,15 +9608,15 @@ void FUN_00b6ebe0(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[2],(uVar1 & 0x3fffffff) * 0xc,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00b6ec20  FUN_00b6ec20
+// 00b6ec20  hkVehicleDefaultBrake::vf00
 
-void FUN_00b6ec20(byte param_1)
+void hkVehicleDefaultBrake::vf00(byte param_1)
 
 {
   uint uVar1;
@@ -9626,9 +9637,9 @@ void FUN_00b6ec20(byte param_1)
 
 
 
-// 00b6ecb0  FUN_00b6ecb0
+// 00b6ecb0  hkVehicleDefaultAerodynamics::vf04
 
-float10 FUN_00b6ecb0(float param_1)
+float10 hkVehicleDefaultAerodynamics::vf04(float param_1)
 
 {
   int in_ECX;
@@ -9640,9 +9651,9 @@ float10 FUN_00b6ecb0(float param_1)
 
 
 
-// 00b6ed10  FUN_00b6ed10
+// 00b6ed10  hkVehicleDefaultAerodynamics::vf03
 
-float10 FUN_00b6ed10(float param_1)
+float10 hkVehicleDefaultAerodynamics::vf03(float param_1)
 
 {
   int in_ECX;
@@ -9653,9 +9664,9 @@ float10 FUN_00b6ed10(float param_1)
 
 
 
-// 00b6ed70  FUN_00b6ed70
+// 00b6ed70  hkVehicleDefaultAerodynamics::vf02
 
-void FUN_00b6ed70(undefined4 param_1,int param_2,float *param_3)
+void hkVehicleDefaultAerodynamics::vf02(undefined4 param_1,int param_2,float *param_3)
 
 {
   float fVar1;
@@ -9719,26 +9730,9 @@ void FUN_00b6ed70(undefined4 param_1,int param_2,float *param_3)
 
 
 
-// 00b6f030  FUN_00b6f030
+// 00b6f030  hkVehicleDefaultAerodynamics::vf00
 
-void FUN_00b6f030(byte param_1)
-
-{
-  undefined4 *in_ECX;
-  
-  *in_ECX = hkBaseObject::vftable;
-  if ((param_1 & 1) != 0) {
-    TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0xb);
-  }
-  return;
-}
-
-
-
-// 00b6f070  FUN_00b6f070
-
-void FUN_00b6f070(byte param_1)
+void hkVehicleDefaultAerodynamics::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -9753,9 +9747,26 @@ void FUN_00b6f070(byte param_1)
 
 
 
-// 00b6f190  FUN_00b6f190
+// 00b6f070  hkVehicleAerodynamics::vf00
 
-void FUN_00b6f190(int *param_1,int param_2)
+void hkVehicleAerodynamics::vf00(byte param_1)
+
+{
+  undefined4 *in_ECX;
+  
+  *in_ECX = hkBaseObject::vftable;
+  if ((param_1 & 1) != 0) {
+    TlsGetValue(DAT_0195b754);
+    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0xb);
+  }
+  return;
+}
+
+
+
+// 00b6f190  hkVehicleData::vf02
+
+void hkVehicleData::vf02(int *param_1,int param_2)
 
 {
   float fVar1;
@@ -9985,9 +9996,9 @@ void FUN_00b6f190(int *param_1,int param_2)
 
 
 
-// 00b6f870  FUN_00b6f870
+// 00b6f870  hkVehicleData::vf01
 
-void FUN_00b6f870(int *param_1)
+void hkVehicleData::vf01(int *param_1)
 
 {
   uint uVar1;
@@ -10006,9 +10017,9 @@ void FUN_00b6f870(int *param_1)
 
 
 
-// 00b6faa0  FUN_00b6faa0
+// 00b6faa0  hkBaseObject::ctor_dtor
 
-void FUN_00b6faa0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -10024,20 +10035,20 @@ void FUN_00b6faa0(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[0x22],((uVar1 & 0x3fffffff) + uVar1 * 4) * 8,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00b6fb20  FUN_00b6fb20
+// 00b6fb20  hkVehicleData::vf00
 
-void FUN_00b6fb20(byte param_1)
+void hkVehicleData::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00b6faa0();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0xb);
@@ -10047,9 +10058,9 @@ void FUN_00b6fb20(byte param_1)
 
 
 
-// 00b6fbe0  FUN_00b6fbe0
+// 00b6fbe0  hkTyremarksInfo::vf03
 
-int FUN_00b6fbe0(undefined4 param_1,int param_2,int param_3)
+int hkTyremarksInfo::vf03(undefined4 param_1,int param_2,int param_3)
 
 {
   int iVar1;
@@ -10174,9 +10185,9 @@ void FUN_00b6fd80(int param_1)
 
 
 
-// 00b6fe00  FUN_00b6fe00
+// 00b6fe00  hkTyremarksInfo::vf01
 
-void FUN_00b6fe00(int *param_1)
+void hkTyremarksInfo::vf01(int *param_1)
 
 {
   int iVar1;
@@ -10237,9 +10248,9 @@ int FUN_00b6fe70(undefined4 *param_1)
 
 
 
-// 00b6fef0  FUN_00b6fef0
+// 00b6fef0  hkTyremarksInfo::vf02
 
-void FUN_00b6fef0(float param_1,int param_2)
+void hkTyremarksInfo::vf02(float param_1,int param_2)
 
 {
   float fVar1;
@@ -10313,9 +10324,9 @@ void FUN_00b6fef0(float param_1,int param_2)
 
 
 
-// 00b70350  FUN_00b70350
+// 00b70350  hkBaseObject::ctor_dtor
 
-void FUN_00b70350(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -10340,7 +10351,7 @@ void FUN_00b70350(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[4],iVar2 * 4,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
@@ -10410,9 +10421,9 @@ void FUN_00b70690(void)
 
 
 
-// 00b70770  FUN_00b70770
+// 00b70770  hkBaseObject::ctor_dtor
 
-void FUN_00b70770(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   int iVar1;
@@ -10424,21 +10435,21 @@ void FUN_00b70770(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[4],iVar1 << 5,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00b707b0  FUN_00b707b0
+// 00b707b0  hkTyremarksWheel::vf00
 
-void FUN_00b707b0(byte param_1)
+void hkTyremarksWheel::vf00(byte param_1)
 
 {
   int iVar1;
   undefined4 *in_ECX;
   
-  *in_ECX = hkTyremarksWheel::vftable;
+  *in_ECX = vftable;
   iVar1 = in_ECX[6];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
@@ -10454,14 +10465,14 @@ void FUN_00b707b0(byte param_1)
 
 
 
-// 00b70860  FUN_00b70860
+// 00b70860  hkTyremarksInfo::vf00
 
-void FUN_00b70860(byte param_1)
+void hkTyremarksInfo::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00b70350();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0xb);
@@ -11393,9 +11404,9 @@ void FUN_00b71e40(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00b71e80  FUN_00b71e80
+// 00b71e80  hkDebugDisplay::ctor_dtor
 
-void FUN_00b71e80(void)
+void hkDebugDisplay::ctor_dtor(void)
 
 {
   LPVOID pvVar1;
@@ -11404,7 +11415,7 @@ void FUN_00b71e80(void)
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkDebugDisplay::vftable;
+  *in_ECX = vftable;
   in_ECX[2] = 0;
   in_ECX[3] = 0;
   in_ECX[4] = 0x80000000;
@@ -11428,9 +11439,9 @@ void FUN_00b71e80(void)
 
 
 
-// 00b71ef0  FUN_00b71ef0
+// 00b71ef0  hkBaseObject::ctor_dtor
 
-void FUN_00b71ef0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   int iVar1;
@@ -11445,7 +11456,7 @@ void FUN_00b71ef0(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[2],iVar1 * 4,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
@@ -11468,9 +11479,9 @@ void FUN_00b71f90(undefined4 *param_1)
 
 
 
-// 00b72010  FUN_00b72010
+// 00b72010  hkSingleton<hkDebugDisplay>::vf00
 
-void FUN_00b72010(byte param_1)
+void hkSingleton<hkDebugDisplay>::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -11485,14 +11496,14 @@ void FUN_00b72010(byte param_1)
 
 
 
-// 00b720b0  FUN_00b720b0
+// 00b720b0  hkDebugDisplay::vf00
 
-void FUN_00b720b0(byte param_1)
+void hkDebugDisplay::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00b71ef0();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x33);
@@ -11502,73 +11513,73 @@ void FUN_00b720b0(byte param_1)
 
 
 
-// 00b73bf0  DirectInput8Create
+// 00b73bf0  DINPUT8.DLL::DirectInput8Create
 // (thunk/external - skipped)
 
-// 00b73bf6  Ordinal_3
+// 00b73bf6  XINPUT1_3.DLL::Ordinal_3
 // (thunk/external - skipped)
 
-// 00b73bfc  Ordinal_2
+// 00b73bfc  XINPUT1_3.DLL::Ordinal_2
 // (thunk/external - skipped)
 
-// 00b73c02  Ordinal_9
+// 00b73c02  WSOCK32.DLL::Ordinal_9
 // (thunk/external - skipped)
 
-// 00b73c08  Ordinal_111
+// 00b73c08  WSOCK32.DLL::Ordinal_111
 // (thunk/external - skipped)
 
-// 00b73c0e  Ordinal_3
+// 00b73c0e  WSOCK32.DLL::Ordinal_3
 // (thunk/external - skipped)
 
-// 00b73c14  Ordinal_23
+// 00b73c14  WSOCK32.DLL::Ordinal_23
 // (thunk/external - skipped)
 
-// 00b73c1a  Ordinal_16
+// 00b73c1a  WSOCK32.DLL::Ordinal_16
 // (thunk/external - skipped)
 
-// 00b73c20  Ordinal_19
+// 00b73c20  WSOCK32.DLL::Ordinal_19
 // (thunk/external - skipped)
 
-// 00b73c26  Ordinal_4
+// 00b73c26  WSOCK32.DLL::Ordinal_4
 // (thunk/external - skipped)
 
-// 00b73c2c  Ordinal_52
+// 00b73c2c  WSOCK32.DLL::Ordinal_52
 // (thunk/external - skipped)
 
-// 00b73c32  Ordinal_10
+// 00b73c32  WSOCK32.DLL::Ordinal_10
 // (thunk/external - skipped)
 
-// 00b73c38  Ordinal_101
+// 00b73c38  WSOCK32.DLL::Ordinal_101
 // (thunk/external - skipped)
 
-// 00b73c3e  Ordinal_115
+// 00b73c3e  WSOCK32.DLL::Ordinal_115
 // (thunk/external - skipped)
 
-// 00b73c44  Ordinal_57
+// 00b73c44  WSOCK32.DLL::Ordinal_57
 // (thunk/external - skipped)
 
-// 00b73c4a  Ordinal_13
+// 00b73c4a  WSOCK32.DLL::Ordinal_13
 // (thunk/external - skipped)
 
-// 00b73c50  Ordinal_2
+// 00b73c50  WSOCK32.DLL::Ordinal_2
 // (thunk/external - skipped)
 
-// 00b73c56  Ordinal_21
+// 00b73c56  WSOCK32.DLL::Ordinal_21
 // (thunk/external - skipped)
 
-// 00b73c5c  Ordinal_11
+// 00b73c5c  WSOCK32.DLL::Ordinal_11
 // (thunk/external - skipped)
 
-// 00b73c62  Ordinal_15
+// 00b73c62  WSOCK32.DLL::Ordinal_15
 // (thunk/external - skipped)
 
-// 00b73c68  Ordinal_1
+// 00b73c68  WSOCK32.DLL::Ordinal_1
 // (thunk/external - skipped)
 
-// 00b73c6e  Ordinal_151
+// 00b73c6e  WSOCK32.DLL::Ordinal_151
 // (thunk/external - skipped)
 
-// 00b73c74  Ordinal_18
+// 00b73c74  WSOCK32.DLL::Ordinal_18
 // (thunk/external - skipped)
 
 // 00b73c80  FUN_00b73c80
@@ -12197,9 +12208,9 @@ void FUN_00b7486c(undefined4 param_1)
 
 
 
-// 00b74887  FUN_00b74887
+// 00b74887  w_memset
 
-void FUN_00b74887(void)
+void w_memset(void)
 
 {
   void *in_EAX;
@@ -12242,7 +12253,7 @@ void FUN_00b74a22(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   undefined4 *unaff_EBX;
   
   FUN_00b7486c(8);
-  FUN_00b74887();
+  w_memset();
   *unaff_EBX = param_1;
   unaff_EBX[1] = param_2;
   unaff_EBX[2] = param_3;
@@ -12260,7 +12271,7 @@ void FUN_00b74a59(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   undefined4 *unaff_EBX;
   
   FUN_00b7486c(0x10);
-  FUN_00b74887();
+  w_memset();
   *unaff_EBX = param_1;
   unaff_EBX[1] = param_2;
   unaff_EBX[2] = param_3;
@@ -12278,7 +12289,7 @@ void FUN_00b74a8f(undefined4 param_1)
   undefined4 *unaff_EBX;
   
   FUN_00b7486c(0x12);
-  FUN_00b74887();
+  w_memset();
   *unaff_EBX = param_1;
   return;
 }
@@ -12293,7 +12304,7 @@ void FUN_00b74ab1(void)
   undefined4 *unaff_EBX;
   
   FUN_00b7486c(0x18);
-  FUN_00b74887();
+  w_memset();
   *unaff_EBX = 0;
   return;
 }
@@ -12308,7 +12319,7 @@ void FUN_00b74ace(void)
   undefined4 *unaff_EBX;
   
   FUN_00b7486c(0x19);
-  FUN_00b74887();
+  w_memset();
   *unaff_EBX = 0;
   return;
 }
@@ -12343,7 +12354,7 @@ void FUN_00b74b75(undefined4 param_1,undefined4 param_2,undefined4 param_3)
   undefined4 *unaff_EBX;
   
   FUN_00b7486c(0x7df);
-  FUN_00b74887();
+  w_memset();
   unaff_EBX[4] = 0xbf800000;
   *unaff_EBX = param_1;
   unaff_EBX[1] = param_2;
@@ -12361,7 +12372,7 @@ void FUN_00b74bc7(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   undefined4 *unaff_EBX;
   
   FUN_00b7486c(0x7e0);
-  FUN_00b74887();
+  w_memset();
   *unaff_EBX = param_1;
   unaff_EBX[1] = param_2;
   unaff_EBX[2] = param_3;
@@ -12433,7 +12444,7 @@ void FUN_00b74c98(undefined4 param_1)
   undefined4 *unaff_EBX;
   
   FUN_00b7486c(0x7fa);
-  FUN_00b74887();
+  w_memset();
   *unaff_EBX = param_1;
   return;
 }

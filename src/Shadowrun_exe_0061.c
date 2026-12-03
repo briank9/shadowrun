@@ -2473,9 +2473,9 @@ void FUN_00bab7ea(int param_1)
 
 
 
-// 00bab82b  FUN_00bab82b
+// 00bab82b  w_towlower
 
-int FUN_00bab82b(wint_t *param_1)
+int w_towlower(wint_t *param_1)
 
 {
   wint_t wVar1;
@@ -2613,7 +2613,7 @@ int FUN_00bab999(int *param_1,int param_2,undefined4 *param_3,undefined4 *param_
   
   if ((param_2 != 0) && (param_3 != (undefined4 *)0x0)) {
     *param_3 = 0;
-    uVar2 = FUN_00bab82b(param_2);
+    uVar2 = w_towlower(param_2);
     lpCriticalSection = (LPCRITICAL_SECTION)(param_1 + 0x19);
     EnterCriticalSection(lpCriticalSection);
     iVar3 = FUN_00bab6ed(param_2,uVar2);
@@ -2689,7 +2689,7 @@ int * FUN_00baba9c(int *param_1,short *param_2,int param_3,int *param_4,int *par
   }
   else {
     *param_5 = 0;
-    uVar2 = FUN_00bab82b(param_2);
+    uVar2 = w_towlower(param_2);
     EnterCriticalSection((LPCRITICAL_SECTION)(param_1 + 0x19));
     iVar3 = FUN_00bab6ed(param_2,uVar2);
     if (iVar3 == 0) {
@@ -3173,9 +3173,9 @@ void FUN_00bac176(int param_1,undefined4 param_2,undefined4 param_3,undefined4 p
 
 
 
-// 00bac19c  FUN_00bac19c
+// 00bac19c  w_longjmp
 
-void FUN_00bac19c(int *param_1,undefined4 param_2)
+void w_longjmp(int *param_1,undefined4 param_2)
 
 {
   if ((code *)param_1[0x10] != (code *)0x0) {
@@ -3211,7 +3211,7 @@ void FUN_00bac1d1(undefined4 param_1,undefined4 param_2)
   local_8 = DAT_01106d90 ^ (uint)(local_58 + 0x54);
   FUN_00bac0c4(param_1,param_2);
                     /* WARNING: Subroutine does not return */
-  FUN_00bac19c(param_1,local_58);
+  w_longjmp(param_1,local_58);
 }
 
 
@@ -3249,7 +3249,7 @@ int FUN_00bac237(char *param_1,undefined4 param_2,undefined4 param_3,undefined4 
       FUN_00bac176(iVar1,param_2,param_3,param_4);
       if ((param_1 == (char *)0x0) || (*param_1 != '1')) {
                     /* WARNING: Subroutine does not return */
-        FUN_00bac19c(iVar1,&DAT_00f0b108);
+        w_longjmp(iVar1,&DAT_00f0b108);
       }
       *(undefined4 *)(iVar1 + 0xa0) = 0x2000;
       uVar3 = FUN_00bb0846(iVar1,0x2000);
@@ -3260,7 +3260,7 @@ int FUN_00bac237(char *param_1,undefined4 param_2,undefined4 param_3,undefined4 
       iVar2 = FUN_00bb0316(iVar1 + 100,"1.1.4",0x38);
       if ((((iVar2 == -6) || (iVar2 == -4)) || (iVar2 == -2)) || (iVar2 != 0)) {
                     /* WARNING: Subroutine does not return */
-        FUN_00bac19c(iVar1,&DAT_00f0b108);
+        w_longjmp(iVar1,&DAT_00f0b108);
       }
       *(undefined4 *)(iVar1 + 0x70) = *(undefined4 *)(iVar1 + 0x9c);
       *(undefined4 *)(iVar1 + 0x74) = *(undefined4 *)(iVar1 + 0xa0);
@@ -3310,7 +3310,7 @@ void FUN_00bac31e(undefined4 *param_1)
   iVar2 = FUN_00bb0316(param_1 + 0x19,"1.1.4",0x38);
   if ((((iVar2 == -6) || (iVar2 == -4)) || (iVar2 == -2)) || (iVar2 != 0)) {
                     /* WARNING: Subroutine does not return */
-    FUN_00bac19c(param_1,&DAT_00f0b108);
+    w_longjmp(param_1,&DAT_00f0b108);
   }
   param_1[0x1c] = param_1[0x27];
   param_1[0x1d] = param_1[0x28];
@@ -3342,7 +3342,7 @@ void FUN_00bac3d1(int param_1,int param_2)
         FUN_00baef69(param_2 + 0x20,uVar3,-uVar3 + 4);
       }
                     /* WARNING: Subroutine does not return */
-      FUN_00bac19c(iVar1,&DAT_00f0b108);
+      w_longjmp(iVar1,&DAT_00f0b108);
     }
   }
   while( true ) {
@@ -3380,7 +3380,7 @@ void FUN_00bac3d1(int param_1,int param_2)
   if (((*(uint *)(iVar1 + 0x58) & 1) == 0) ||
      ((*(char *)(iVar1 + 0x116) == '\x03' && ((*(uint *)(iVar1 + 0x58) & 2) == 0)))) {
                     /* WARNING: Subroutine does not return */
-    FUN_00bac19c(iVar1,&DAT_00f0b108);
+    w_longjmp(iVar1,&DAT_00f0b108);
   }
   *(uint *)(iVar1 + 0x58) = *(uint *)(iVar1 + 0x58) | 4;
   *(undefined4 *)(iVar1 + 0xfc) = uVar2;
@@ -3474,7 +3474,7 @@ LAB_00bac669:
   }
   if ((*(byte *)(iVar3 + 0x58) & 4) == 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00bac19c(iVar3,&DAT_00f0b108);
+    w_longjmp(iVar3,&DAT_00f0b108);
   }
   *(undefined4 *)(iVar3 + 0x70) = *(undefined4 *)(iVar3 + 0xdc);
   *(undefined4 *)(iVar3 + 0x74) = *(undefined4 *)(iVar3 + 0xcc);
@@ -3490,7 +3490,7 @@ LAB_00bac669:
           FUN_00bb0900(iVar3,(int *)(iVar3 + 0x10c),4);
           if (*(int *)(iVar3 + 0x10c) != 0x54414449) {
                     /* WARNING: Subroutine does not return */
-            FUN_00bac19c(iVar3,&DAT_00f0b108);
+            w_longjmp(iVar3,&DAT_00f0b108);
           }
         } while (*(int *)(iVar3 + 0xfc) == 0);
       }
@@ -3507,7 +3507,7 @@ LAB_00bac669:
       if (((*(int *)(iVar3 + 0x74) != 0) || (*(int *)(iVar3 + 0x68) != 0)) ||
          (*(int *)(iVar3 + 0xfc) != 0)) {
                     /* WARNING: Subroutine does not return */
-        FUN_00bac19c(iVar3,&DAT_00f0b108);
+        w_longjmp(iVar3,&DAT_00f0b108);
       }
       *(uint *)(iVar3 + 0x58) = *(uint *)(iVar3 + 0x58) | 8;
       *(uint *)(iVar3 + 0x5c) = *(uint *)(iVar3 + 0x5c) | 0x20;
@@ -3519,7 +3519,7 @@ LAB_00bac669:
         puVar6 = &DAT_00f0b108;
       }
                     /* WARNING: Subroutine does not return */
-      FUN_00bac19c(iVar3,puVar6);
+      w_longjmp(iVar3,puVar6);
     }
   } while (*(int *)(iVar3 + 0x74) != 0);
   *(undefined1 *)(iVar3 + 0xfa) = *(undefined1 *)(iVar3 + 0x11a);
@@ -3531,8 +3531,8 @@ LAB_00bac669:
   *(uint *)(iVar3 + 0xf4) = (uint)*(byte *)(iVar3 + 0x119) * *(int *)(iVar3 + 0xd0) + 7 >> 3;
   FUN_00bb0e78(iVar3,piVar1,*(undefined1 **)(iVar3 + 0xdc) + 1,*(int *)(iVar3 + 0xd8) + 1,
                **(undefined1 **)(iVar3 + 0xdc));
-  FUN_00bb0896(iVar3,*(undefined4 *)(iVar3 + 0xd8),*(undefined4 *)(iVar3 + 0xdc),
-               *(int *)(iVar3 + 200) + 1);
+  w_memcpy(iVar3,*(undefined4 *)(iVar3 + 0xd8),*(undefined4 *)(iVar3 + 0xdc),
+           *(int *)(iVar3 + 200) + 1);
   if (*(int *)(iVar3 + 0x60) != 0) {
     FUN_00baecdf(iVar3);
   }
@@ -3661,7 +3661,7 @@ void FUN_00bac98c(int param_1,undefined4 param_2)
     else if (iVar1 == 0x54414449) {
       if ((iVar3 != 0) || ((*(byte *)(iVar2 + 0x58) & 8) != 0)) {
                     /* WARNING: Subroutine does not return */
-        FUN_00bac19c(iVar2,&DAT_00f0b108);
+        w_longjmp(iVar2,&DAT_00f0b108);
       }
       FUN_00bb1208(iVar2,0);
     }
@@ -3707,10 +3707,10 @@ void FUN_00baca79(undefined4 *param_1,int param_2,int param_3)
   
   iVar6 = 0;
   if (param_2 != 0) {
-    FUN_00baf093(param_1,param_2);
+    w_memset(param_1,param_2);
   }
   if (param_3 != 0) {
-    FUN_00baf093(param_1,param_3);
+    w_memset(param_1,param_3);
   }
   FUN_00bb087c(param_1,param_1[0x27]);
   FUN_00bb087c(param_1,param_1[0x37]);
@@ -5907,7 +5907,7 @@ void FUN_00baecdf(int param_1)
   
   if (*(int *)(param_1 + 0xdc) == 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00bac19c(param_1,"NULL row buffer");
+    w_longjmp(param_1,"NULL row buffer");
   }
   if ((*(ushort *)(param_1 + 0x60) & 0x1000) != 0) {
     if (*(char *)(param_1 + 0xf8) == '\x03') {
@@ -5940,7 +5940,7 @@ void FUN_00baecdf(int param_1)
                  *(undefined4 *)(param_1 + 0x178));
     if (*(int *)(param_1 + 0xf4) == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00bac19c(param_1,&DAT_00f0b108);
+      w_longjmp(param_1,&DAT_00f0b108);
     }
   }
   if ((*(byte *)(param_1 + 0x60) & 8) != 0) {
@@ -5974,7 +5974,7 @@ void FUN_00baeece(int param_1,undefined4 param_2,undefined4 param_3)
 {
   if (*(code **)(param_1 + 0x50) == (code *)0x0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00bac19c(param_1,&DAT_00f0b108);
+    w_longjmp(param_1,&DAT_00f0b108);
   }
   (**(code **)(param_1 + 0x50))(param_1,param_2,param_3);
   return;
@@ -6107,9 +6107,9 @@ void FUN_00baf03f(int param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00baf093  FUN_00baf093
+// 00baf093  w_memset
 
-void FUN_00baf093(undefined4 param_1,void *param_2)
+void w_memset(undefined4 param_1,void *param_2)
 
 {
   memset(param_2,0,0x40);
@@ -7778,7 +7778,7 @@ undefined4 FUN_00bb0698(int param_1,int param_2,uint param_3)
         param_2 = param_2 + (param_3 - uVar2);
         param_3 = uVar2;
       }
-      FUN_00bb3b16(*(undefined4 *)(*(int *)(param_1 + 0x1c) + 0x14),param_2,param_3);
+      w_memcpy(*(undefined4 *)(*(int *)(param_1 + 0x1c) + 0x14),param_2,param_3);
       **(undefined4 **)(param_1 + 0x1c) = 7;
       return 0;
     }
@@ -7928,7 +7928,7 @@ int FUN_00bb0846(int param_1,int param_2)
     iVar1 = FUN_00427700(param_2);
     if (iVar1 == 0) {
                     /* WARNING: Subroutine does not return */
-      FUN_00bac19c(param_1,&DAT_00f0b108);
+      w_longjmp(param_1,&DAT_00f0b108);
     }
   }
   return iVar1;
@@ -7949,9 +7949,9 @@ void FUN_00bb087c(int param_1,int param_2)
 
 
 
-// 00bb0896  FUN_00bb0896
+// 00bb0896  w_memcpy
 
-void FUN_00bb0896(undefined4 param_1,void *param_2,void *param_3,size_t param_4)
+void w_memcpy(undefined4 param_1,void *param_2,void *param_3,size_t param_4)
 
 {
   memcpy(param_2,param_3,param_4);
@@ -7960,9 +7960,9 @@ void FUN_00bb0896(undefined4 param_1,void *param_2,void *param_3,size_t param_4)
 
 
 
-// 00bb08ad  FUN_00bb08ad
+// 00bb08ad  w_memset
 
-void FUN_00bb08ad(undefined4 param_1,void *param_2,int param_3,size_t param_4)
+void w_memset(undefined4 param_1,void *param_2,int param_3,size_t param_4)
 
 {
   memset(param_2,param_3,param_4);
@@ -8550,7 +8550,7 @@ void FUN_00bb0fef(int param_1)
   *(undefined4 *)(param_1 + 0xdc) = uVar5;
   uVar5 = FUN_00bb0846(param_1,*(int *)(param_1 + 200) + 1);
   *(undefined4 *)(param_1 + 0xd8) = uVar5;
-  FUN_00bb08ad(param_1,uVar5,0,*(int *)(param_1 + 200) + 1);
+  w_memset(param_1,uVar5,0,*(int *)(param_1 + 200) + 1);
   *(uint *)(param_1 + 0x5c) = *(uint *)(param_1 + 0x5c) | 0x40;
   return;
 }
@@ -8567,7 +8567,7 @@ uint FUN_00bb11e0(undefined4 param_1,undefined4 param_2)
   uVar1 = FUN_00bb08c4(param_2);
   if (0x7fffffff < uVar1) {
                     /* WARNING: Subroutine does not return */
-    FUN_00bac19c(param_1,&DAT_00f0b108);
+    w_longjmp(param_1,&DAT_00f0b108);
   }
   return uVar1;
 }
@@ -8631,11 +8631,11 @@ void FUN_00bb1291(int param_1,undefined4 param_2,int param_3)
   local_8 = DAT_01106d90 ^ (uint)(local_14 + 0x10);
   if (*(int *)(param_1 + 0x58) != 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00bac19c(param_1,&DAT_00f0b108);
+    w_longjmp(param_1,&DAT_00f0b108);
   }
   if (param_3 != 0xd) {
                     /* WARNING: Subroutine does not return */
-    FUN_00bac19c(param_1,&DAT_00f0b108);
+    w_longjmp(param_1,&DAT_00f0b108);
   }
   *(uint *)(param_1 + 0x58) = *(uint *)(param_1 + 0x58) | 1;
   FUN_00bb0900(param_1,local_18,0xd);
@@ -8644,33 +8644,33 @@ void FUN_00bb1291(int param_1,undefined4 param_2,int param_3)
   uVar3 = FUN_00bb08c4(local_14);
   if ((((uVar2 == 0) || (0x7fffffff < uVar2)) || (uVar3 == 0)) || (0x7fffffff < uVar3)) {
                     /* WARNING: Subroutine does not return */
-    FUN_00bac19c(param_1,&DAT_00f0b108);
+    w_longjmp(param_1,&DAT_00f0b108);
   }
   if (((local_10 != 1) && (local_10 != 2)) &&
      ((local_10 != 4 && ((local_10 != 8 && (local_10 != 0x10)))))) {
                     /* WARNING: Subroutine does not return */
-    FUN_00bac19c(param_1,&DAT_00f0b108);
+    w_longjmp(param_1,&DAT_00f0b108);
   }
   if (((local_f == 1) || (local_f == 5)) || (6 < local_f)) {
                     /* WARNING: Subroutine does not return */
-    FUN_00bac19c(param_1,&DAT_00f0b108);
+    w_longjmp(param_1,&DAT_00f0b108);
   }
   if (((local_f == 3) && (8 < local_10)) ||
      (((local_f == 2 || ((local_f == 4 || (local_f == 6)))) && (local_10 < 8)))) {
                     /* WARNING: Subroutine does not return */
-    FUN_00bac19c(param_1,&DAT_00f0b108);
+    w_longjmp(param_1,&DAT_00f0b108);
   }
   if (1 < local_c) {
                     /* WARNING: Subroutine does not return */
-    FUN_00bac19c(param_1,&DAT_00f0b108);
+    w_longjmp(param_1,&DAT_00f0b108);
   }
   if (local_e != '\0') {
                     /* WARNING: Subroutine does not return */
-    FUN_00bac19c(param_1,&DAT_00f0b108);
+    w_longjmp(param_1,&DAT_00f0b108);
   }
   if (local_d != '\0') {
                     /* WARNING: Subroutine does not return */
-    FUN_00bac19c(param_1,&DAT_00f0b108);
+    w_longjmp(param_1,&DAT_00f0b108);
   }
   *(byte *)(param_1 + 0x113) = local_c;
   *(uint *)(param_1 + 0xb8) = uVar2;
@@ -8720,7 +8720,7 @@ void FUN_00bb1473(int param_1,int param_2,uint param_3)
   if ((uVar1 & 1) == 0) {
 LAB_00bb14a3:
                     /* WARNING: Subroutine does not return */
-    FUN_00bac19c(param_1,&DAT_00f0b108);
+    w_longjmp(param_1,&DAT_00f0b108);
   }
   if ((uVar1 & 4) == 0) {
     if ((uVar1 & 2) != 0) goto LAB_00bb14a3;
@@ -8731,7 +8731,7 @@ LAB_00bb14a3:
       *(int *)(param_1 + 0x104) = iVar4;
       if (iVar4 == 0) {
                     /* WARNING: Subroutine does not return */
-        FUN_00bac19c(param_1,&DAT_00f0b108);
+        w_longjmp(param_1,&DAT_00f0b108);
       }
       *(uint *)(param_1 + 0x5c) = *(uint *)(param_1 + 0x5c) | 0x1000;
       if (0 < iVar3) {
@@ -8767,7 +8767,7 @@ LAB_00bb14a3:
     }
     if (*(char *)(param_1 + 0x116) == '\x03') {
                     /* WARNING: Subroutine does not return */
-      FUN_00bac19c(param_1,&DAT_00f0b108);
+      w_longjmp(param_1,&DAT_00f0b108);
     }
   }
   FUN_00bac1ba(param_1,&DAT_00f0b108);
@@ -8784,7 +8784,7 @@ void FUN_00bb159c(int param_1,undefined4 param_2,int param_3)
 {
   if (((*(uint *)(param_1 + 0x58) & 1) == 0) || ((*(uint *)(param_1 + 0x58) & 4) == 0)) {
                     /* WARNING: Subroutine does not return */
-    FUN_00bac19c(param_1,&DAT_00f0b108);
+    w_longjmp(param_1,&DAT_00f0b108);
   }
   *(uint *)(param_1 + 0x58) = *(uint *)(param_1 + 0x58) | 0x18;
   if (param_3 != 0) {
@@ -8812,7 +8812,7 @@ void FUN_00bb15e1(int param_1,int param_2,float param_3)
   uVar1 = *(uint *)(param_1 + 0x58);
   if ((uVar1 & 1) == 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00bac19c(param_1,&DAT_00f0b108);
+    w_longjmp(param_1,&DAT_00f0b108);
   }
   if ((uVar1 & 4) == 0) {
     if ((uVar1 & 2) == 0) {
@@ -8834,7 +8834,7 @@ void FUN_00bb15e1(int param_1,int param_2,float param_3)
       }
       if (iVar4 == 0) {
                     /* WARNING: Subroutine does not return */
-        FUN_00bac19c(iVar3,&DAT_00f0b108);
+        w_longjmp(iVar3,&DAT_00f0b108);
       }
       if ((*(ushort *)(iVar4 + 8) & 0x800) != 0) {
         fVar2 = (float)iVar5;
@@ -8878,7 +8878,7 @@ void FUN_00bb16ee(uint param_1,int param_2,int param_3)
   uVar1 = *(uint *)(param_1 + 0x58);
   if ((uVar1 & 1) == 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00bac19c(param_1,"Missing IHDR before sRGB");
+    w_longjmp(param_1,"Missing IHDR before sRGB");
   }
   if ((uVar1 & 4) == 0) {
     if ((uVar1 & 2) == 0) {
@@ -8900,7 +8900,7 @@ void FUN_00bb16ee(uint param_1,int param_2,int param_3)
       }
       if (param_2 == 0) {
                     /* WARNING: Subroutine does not return */
-        FUN_00bac19c(uVar2,&DAT_00f0b108);
+        w_longjmp(uVar2,&DAT_00f0b108);
       }
       if (((*(byte *)(param_2 + 8) & 1) != 0) &&
          (500.0 < ABS((*(float *)(uVar2 + 0x130) * 100000.0 + 0.5) - 45455.0))) {
@@ -8935,7 +8935,7 @@ void FUN_00bb17d1(int param_1,int param_2,uint param_3)
   local_10 = param_2;
   if ((*(uint *)(param_1 + 0x58) & 1) == 0) {
                     /* WARNING: Subroutine does not return */
-    FUN_00bac19c(param_1,&DAT_00f0b108);
+    w_longjmp(param_1,&DAT_00f0b108);
   }
   if (((*(uint *)(param_1 + 0x58) & 4) != 0) ||
      ((param_2 != 0 && ((*(byte *)(param_2 + 8) & 0x10) != 0)))) goto LAB_00bb194f;
@@ -9035,7 +9035,7 @@ void FUN_00bb19b5(int param_1)
   if (*(uint *)(param_1 + 0xc0) <= *puVar1) {
     if (*(char *)(param_1 + 0x113) != '\0') {
       *puVar1 = 0;
-      FUN_00bb08ad(param_1,*(undefined4 *)(param_1 + 0xd8),0,*(int *)(param_1 + 200) + 1);
+      w_memset(param_1,*(undefined4 *)(param_1 + 0xd8),0,*(int *)(param_1 + 200) + 1);
       do {
         *(char *)(iVar3 + 0x114) = *(char *)(iVar3 + 0x114) + '\x01';
         bVar2 = *(byte *)(iVar3 + 0x114);
@@ -9070,7 +9070,7 @@ LAB_00bb1a7f:
               FUN_00bb0900(iVar3,(int *)(iVar3 + 0x10c),4);
               if (*(int *)(iVar3 + 0x10c) != 0x54414449) {
                     /* WARNING: Subroutine does not return */
-                FUN_00bac19c(iVar3,&DAT_00f0b108);
+                w_longjmp(iVar3,&DAT_00f0b108);
               }
             } while (*(int *)(iVar3 + 0xfc) == 0);
           }
@@ -9090,17 +9090,17 @@ LAB_00bb1a7f:
             puVar6 = &DAT_00f0b108;
           }
                     /* WARNING: Subroutine does not return */
-          FUN_00bac19c(iVar3,puVar6);
+          w_longjmp(iVar3,puVar6);
         }
         if (*(int *)(iVar3 + 0x74) == 0) {
                     /* WARNING: Subroutine does not return */
-          FUN_00bac19c(iVar3,&DAT_00f0b108);
+          w_longjmp(iVar3,&DAT_00f0b108);
         }
       }
       if (((*(int *)(iVar3 + 0x74) == 0) || (*(int *)(iVar3 + 0x68) != 0)) ||
          (*(int *)(iVar3 + 0xfc) != 0)) {
                     /* WARNING: Subroutine does not return */
-        FUN_00bac19c(iVar3,&DAT_00f0b108);
+        w_longjmp(iVar3,&DAT_00f0b108);
       }
       *(uint *)(iVar3 + 0x58) = *(uint *)(iVar3 + 0x58) | 8;
       *(uint *)(iVar3 + 0x5c) = *(uint *)(iVar3 + 0x5c) | 0x20;
@@ -9108,7 +9108,7 @@ LAB_00bb1a7f:
     }
     if ((*(int *)(iVar3 + 0xfc) != 0) || (*(int *)(iVar3 + 0x68) != 0)) {
                     /* WARNING: Subroutine does not return */
-      FUN_00bac19c(iVar3,&DAT_00f0b108);
+      w_longjmp(iVar3,&DAT_00f0b108);
     }
     FUN_00bb01be(iVar3 + 100);
     *(uint *)(iVar3 + 0x58) = *(uint *)(iVar3 + 0x58) | 8;
@@ -11067,9 +11067,9 @@ undefined4 FUN_00bb3ae3(int param_1,int param_2)
 
 
 
-// 00bb3b16  FUN_00bb3b16
+// 00bb3b16  w_memcpy
 
-void FUN_00bb3b16(int param_1,void *param_2,size_t param_3)
+void w_memcpy(int param_1,void *param_2,size_t param_3)
 
 {
   int iVar1;
@@ -11201,7 +11201,7 @@ void FUN_00bb3ccf(int param_1,uint *param_2,uint param_3,uint param_4,char param
   if ((param_1 != 0) && (param_2 != (uint *)0x0)) {
     if ((1000000 < param_3) || (1000000 < param_4)) {
                     /* WARNING: Subroutine does not return */
-      FUN_00bac19c(param_1,&DAT_00f0b108);
+      w_longjmp(param_1,&DAT_00f0b108);
     }
     *(undefined1 *)((int)param_2 + 0x1a) = param_8;
     *(undefined1 *)((int)param_2 + 0x1b) = param_9;
@@ -18030,340 +18030,340 @@ LAB_00bbb1f2:
 
 
 
-// 00bbb302  Ordinal_652
+// 00bbb302  XLIVE.DLL::Ordinal_652
 // (thunk/external - skipped)
 
-// 00bbb308  Ordinal_5215
+// 00bbb308  XLIVE.DLL::Ordinal_5215
 // (thunk/external - skipped)
 
-// 00bbb30e  Ordinal_5275
+// 00bbb30e  XLIVE.DLL::Ordinal_5275
 // (thunk/external - skipped)
 
-// 00bbb314  Ordinal_72
+// 00bbb314  XLIVE.DLL::Ordinal_72
 // (thunk/external - skipped)
 
-// 00bbb31a  Ordinal_70
+// 00bbb31a  XLIVE.DLL::Ordinal_70
 // (thunk/external - skipped)
 
-// 00bbb320  Ordinal_5016
+// 00bbb320  XLIVE.DLL::Ordinal_5016
 // (thunk/external - skipped)
 
-// 00bbb326  Ordinal_5017
+// 00bbb326  XLIVE.DLL::Ordinal_5017
 // (thunk/external - skipped)
 
-// 00bbb32c  Ordinal_5314
+// 00bbb32c  XLIVE.DLL::Ordinal_5314
 // (thunk/external - skipped)
 
-// 00bbb332  Ordinal_5008
+// 00bbb332  XLIVE.DLL::Ordinal_5008
 // (thunk/external - skipped)
 
-// 00bbb338  Ordinal_5265
+// 00bbb338  XLIVE.DLL::Ordinal_5265
 // (thunk/external - skipped)
 
-// 00bbb33e  Ordinal_5261
+// 00bbb33e  XLIVE.DLL::Ordinal_5261
 // (thunk/external - skipped)
 
-// 00bbb344  Ordinal_5256
+// 00bbb344  XLIVE.DLL::Ordinal_5256
 // (thunk/external - skipped)
 
-// 00bbb34a  Ordinal_5280
+// 00bbb34a  XLIVE.DLL::Ordinal_5280
 // (thunk/external - skipped)
 
-// 00bbb350  Ordinal_5274
+// 00bbb350  XLIVE.DLL::Ordinal_5274
 // (thunk/external - skipped)
 
-// 00bbb356  Ordinal_5263
+// 00bbb356  XLIVE.DLL::Ordinal_5263
 // (thunk/external - skipped)
 
-// 00bbb35c  Ordinal_5262
+// 00bbb35c  XLIVE.DLL::Ordinal_5262
 // (thunk/external - skipped)
 
-// 00bbb362  Ordinal_52
+// 00bbb362  XLIVE.DLL::Ordinal_52
 // (thunk/external - skipped)
 
-// 00bbb368  Ordinal_2
+// 00bbb368  XLIVE.DLL::Ordinal_2
 // (thunk/external - skipped)
 
-// 00bbb36e  Ordinal_5311
+// 00bbb36e  XLIVE.DLL::Ordinal_5311
 // (thunk/external - skipped)
 
-// 00bbb374  Ordinal_73
+// 00bbb374  XLIVE.DLL::Ordinal_73
 // (thunk/external - skipped)
 
-// 00bbb37a  Ordinal_5310
+// 00bbb37a  XLIVE.DLL::Ordinal_5310
 // (thunk/external - skipped)
 
-// 00bbb380  Ordinal_84
+// 00bbb380  XLIVE.DLL::Ordinal_84
 // (thunk/external - skipped)
 
-// 00bbb386  Ordinal_38
+// 00bbb386  XLIVE.DLL::Ordinal_38
 // (thunk/external - skipped)
 
-// 00bbb38c  Ordinal_1
+// 00bbb38c  XLIVE.DLL::Ordinal_1
 // (thunk/external - skipped)
 
-// 00bbb392  Ordinal_51
+// 00bbb392  XLIVE.DLL::Ordinal_51
 // (thunk/external - skipped)
 
-// 00bbb398  Ordinal_5005
+// 00bbb398  XLIVE.DLL::Ordinal_5005
 // (thunk/external - skipped)
 
-// 00bbb39e  Ordinal_5006
+// 00bbb39e  XLIVE.DLL::Ordinal_5006
 // (thunk/external - skipped)
 
-// 00bbb3a4  Ordinal_5007
+// 00bbb3a4  XLIVE.DLL::Ordinal_5007
 // (thunk/external - skipped)
 
-// 00bbb3aa  Ordinal_5002
+// 00bbb3aa  XLIVE.DLL::Ordinal_5002
 // (thunk/external - skipped)
 
-// 00bbb3b0  Ordinal_5001
+// 00bbb3b0  XLIVE.DLL::Ordinal_5001
 // (thunk/external - skipped)
 
-// 00bbb3b6  Ordinal_5003
+// 00bbb3b6  XLIVE.DLL::Ordinal_5003
 // (thunk/external - skipped)
 
-// 00bbb3bc  Ordinal_5022
+// 00bbb3bc  XLIVE.DLL::Ordinal_5022
 // (thunk/external - skipped)
 
-// 00bbb3c2  Ordinal_5024
+// 00bbb3c2  XLIVE.DLL::Ordinal_5024
 // (thunk/external - skipped)
 
-// 00bbb3c8  Ordinal_5000
+// 00bbb3c8  XLIVE.DLL::Ordinal_5000
 // (thunk/external - skipped)
 
-// 00bbb3ce  Ordinal_5332
+// 00bbb3ce  XLIVE.DLL::Ordinal_5332
 // (thunk/external - skipped)
 
-// 00bbb3d4  Ordinal_5322
+// 00bbb3d4  XLIVE.DLL::Ordinal_5322
 // (thunk/external - skipped)
 
-// 00bbb3da  Ordinal_5318
+// 00bbb3da  XLIVE.DLL::Ordinal_5318
 // (thunk/external - skipped)
 
-// 00bbb3e0  Ordinal_5323
+// 00bbb3e0  XLIVE.DLL::Ordinal_5323
 // (thunk/external - skipped)
 
-// 00bbb3e6  Ordinal_5330
+// 00bbb3e6  XLIVE.DLL::Ordinal_5330
 // (thunk/external - skipped)
 
-// 00bbb3ec  Ordinal_5325
+// 00bbb3ec  XLIVE.DLL::Ordinal_5325
 // (thunk/external - skipped)
 
-// 00bbb3f2  Ordinal_5327
+// 00bbb3f2  XLIVE.DLL::Ordinal_5327
 // (thunk/external - skipped)
 
-// 00bbb3f8  Ordinal_5277
+// 00bbb3f8  XLIVE.DLL::Ordinal_5277
 // (thunk/external - skipped)
 
-// 00bbb3fe  Ordinal_5336
+// 00bbb3fe  XLIVE.DLL::Ordinal_5336
 // (thunk/external - skipped)
 
-// 00bbb404  Ordinal_5326
+// 00bbb404  XLIVE.DLL::Ordinal_5326
 // (thunk/external - skipped)
 
-// 00bbb40a  Ordinal_651
+// 00bbb40a  XLIVE.DLL::Ordinal_651
 // (thunk/external - skipped)
 
-// 00bbb410  Ordinal_5270
+// 00bbb410  XLIVE.DLL::Ordinal_5270
 // (thunk/external - skipped)
 
-// 00bbb416  Ordinal_71
+// 00bbb416  XLIVE.DLL::Ordinal_71
 // (thunk/external - skipped)
 
-// 00bbb41c  Ordinal_5324
+// 00bbb41c  XLIVE.DLL::Ordinal_5324
 // (thunk/external - skipped)
 
-// 00bbb422  Ordinal_5293
+// 00bbb422  XLIVE.DLL::Ordinal_5293
 // (thunk/external - skipped)
 
-// 00bbb428  Ordinal_5292
+// 00bbb428  XLIVE.DLL::Ordinal_5292
 // (thunk/external - skipped)
 
-// 00bbb42e  Ordinal_5315
+// 00bbb42e  XLIVE.DLL::Ordinal_5315
 // (thunk/external - skipped)
 
-// 00bbb434  Ordinal_39
+// 00bbb434  XLIVE.DLL::Ordinal_39
 // (thunk/external - skipped)
 
-// 00bbb43a  Ordinal_57
+// 00bbb43a  XLIVE.DLL::Ordinal_57
 // (thunk/external - skipped)
 
-// 00bbb440  Ordinal_55
+// 00bbb440  XLIVE.DLL::Ordinal_55
 // (thunk/external - skipped)
 
-// 00bbb446  Ordinal_56
+// 00bbb446  XLIVE.DLL::Ordinal_56
 // (thunk/external - skipped)
 
-// 00bbb44c  Ordinal_54
+// 00bbb44c  XLIVE.DLL::Ordinal_54
 // (thunk/external - skipped)
 
-// 00bbb452  Ordinal_62
+// 00bbb452  XLIVE.DLL::Ordinal_62
 // (thunk/external - skipped)
 
-// 00bbb458  Ordinal_5281
+// 00bbb458  XLIVE.DLL::Ordinal_5281
 // (thunk/external - skipped)
 
-// 00bbb45e  Ordinal_37
+// 00bbb45e  XLIVE.DLL::Ordinal_37
 // (thunk/external - skipped)
 
-// 00bbb464  Ordinal_5321
+// 00bbb464  XLIVE.DLL::Ordinal_5321
 // (thunk/external - skipped)
 
-// 00bbb46a  Ordinal_5312
+// 00bbb46a  XLIVE.DLL::Ordinal_5312
 // (thunk/external - skipped)
 
-// 00bbb470  Ordinal_5320
+// 00bbb470  XLIVE.DLL::Ordinal_5320
 // (thunk/external - skipped)
 
-// 00bbb476  Ordinal_5344
+// 00bbb476  XLIVE.DLL::Ordinal_5344
 // (thunk/external - skipped)
 
-// 00bbb47c  Ordinal_5305
+// 00bbb47c  XLIVE.DLL::Ordinal_5305
 // (thunk/external - skipped)
 
-// 00bbb482  Ordinal_5345
+// 00bbb482  XLIVE.DLL::Ordinal_5345
 // (thunk/external - skipped)
 
-// 00bbb488  Ordinal_27
+// 00bbb488  XLIVE.DLL::Ordinal_27
 // (thunk/external - skipped)
 
-// 00bbb48e  Ordinal_31
+// 00bbb48e  XLIVE.DLL::Ordinal_31
 // (thunk/external - skipped)
 
-// 00bbb494  Ordinal_4
+// 00bbb494  XLIVE.DLL::Ordinal_4
 // (thunk/external - skipped)
 
-// 00bbb49a  Ordinal_30
+// 00bbb49a  XLIVE.DLL::Ordinal_30
 // (thunk/external - skipped)
 
-// 00bbb4a0  Ordinal_32
+// 00bbb4a0  XLIVE.DLL::Ordinal_32
 // (thunk/external - skipped)
 
-// 00bbb4a6  Ordinal_40
+// 00bbb4a6  XLIVE.DLL::Ordinal_40
 // (thunk/external - skipped)
 
-// 00bbb4ac  Ordinal_17
+// 00bbb4ac  XLIVE.DLL::Ordinal_17
 // (thunk/external - skipped)
 
-// 00bbb4b2  Ordinal_33
+// 00bbb4b2  XLIVE.DLL::Ordinal_33
 // (thunk/external - skipped)
 
-// 00bbb4b8  Ordinal_16
+// 00bbb4b8  XLIVE.DLL::Ordinal_16
 // (thunk/external - skipped)
 
-// 00bbb4be  Ordinal_21
+// 00bbb4be  XLIVE.DLL::Ordinal_21
 // (thunk/external - skipped)
 
-// 00bbb4c4  Ordinal_25
+// 00bbb4c4  XLIVE.DLL::Ordinal_25
 // (thunk/external - skipped)
 
-// 00bbb4ca  Ordinal_6
+// 00bbb4ca  XLIVE.DLL::Ordinal_6
 // (thunk/external - skipped)
 
-// 00bbb4d0  Ordinal_9
+// 00bbb4d0  XLIVE.DLL::Ordinal_9
 // (thunk/external - skipped)
 
-// 00bbb4d6  Ordinal_11
+// 00bbb4d6  XLIVE.DLL::Ordinal_11
 // (thunk/external - skipped)
 
-// 00bbb4dc  Ordinal_7
+// 00bbb4dc  XLIVE.DLL::Ordinal_7
 // (thunk/external - skipped)
 
-// 00bbb4e2  Ordinal_3
+// 00bbb4e2  XLIVE.DLL::Ordinal_3
 // (thunk/external - skipped)
 
-// 00bbb4e8  Ordinal_29
+// 00bbb4e8  XLIVE.DLL::Ordinal_29
 // (thunk/external - skipped)
 
-// 00bbb4ee  Ordinal_5317
+// 00bbb4ee  XLIVE.DLL::Ordinal_5317
 // (thunk/external - skipped)
 
-// 00bbb4f4  Ordinal_69
+// 00bbb4f4  XLIVE.DLL::Ordinal_69
 // (thunk/external - skipped)
 
-// 00bbb4fa  Ordinal_5254
+// 00bbb4fa  XLIVE.DLL::Ordinal_5254
 // (thunk/external - skipped)
 
-// 00bbb500  Ordinal_1083
+// 00bbb500  XLIVE.DLL::Ordinal_1083
 // (thunk/external - skipped)
 
-// 00bbb506  Ordinal_1082
+// 00bbb506  XLIVE.DLL::Ordinal_1082
 // (thunk/external - skipped)
 
-// 00bbb50c  Ordinal_66
+// 00bbb50c  XLIVE.DLL::Ordinal_66
 // (thunk/external - skipped)
 
-// 00bbb512  Ordinal_5300
+// 00bbb512  XLIVE.DLL::Ordinal_5300
 // (thunk/external - skipped)
 
-// 00bbb518  Ordinal_5231
+// 00bbb518  XLIVE.DLL::Ordinal_5231
 // (thunk/external - skipped)
 
-// 00bbb51e  Ordinal_5233
+// 00bbb51e  XLIVE.DLL::Ordinal_5233
 // (thunk/external - skipped)
 
-// 00bbb524  Ordinal_5303
+// 00bbb524  XLIVE.DLL::Ordinal_5303
 // (thunk/external - skipped)
 
-// 00bbb52a  Ordinal_5230
+// 00bbb52a  XLIVE.DLL::Ordinal_5230
 // (thunk/external - skipped)
 
-// 00bbb530  Ordinal_5236
+// 00bbb530  XLIVE.DLL::Ordinal_5236
 // (thunk/external - skipped)
 
-// 00bbb536  Ordinal_5238
+// 00bbb536  XLIVE.DLL::Ordinal_5238
 // (thunk/external - skipped)
 
-// 00bbb53c  Ordinal_5237
+// 00bbb53c  XLIVE.DLL::Ordinal_5237
 // (thunk/external - skipped)
 
-// 00bbb542  Ordinal_5234
+// 00bbb542  XLIVE.DLL::Ordinal_5234
 // (thunk/external - skipped)
 
-// 00bbb548  Ordinal_5259
+// 00bbb548  XLIVE.DLL::Ordinal_5259
 // (thunk/external - skipped)
 
-// 00bbb54e  Ordinal_5257
+// 00bbb54e  XLIVE.DLL::Ordinal_5257
 // (thunk/external - skipped)
 
-// 00bbb554  Ordinal_5337
+// 00bbb554  XLIVE.DLL::Ordinal_5337
 // (thunk/external - skipped)
 
-// 00bbb55a  Ordinal_5331
+// 00bbb55a  XLIVE.DLL::Ordinal_5331
 // (thunk/external - skipped)
 
-// 00bbb56c  Ordinal_5021
+// 00bbb56c  XLIVE.DLL::Ordinal_5021
 // (thunk/external - skipped)
 
-// 00bbb572  Ordinal_5020
+// 00bbb572  XLIVE.DLL::Ordinal_5020
 // (thunk/external - skipped)
 
-// 00bbb578  Ordinal_5278
+// 00bbb578  XLIVE.DLL::Ordinal_5278
 // (thunk/external - skipped)
 
-// 00bbb57e  Ordinal_12
+// 00bbb57e  XLIVE.DLL::Ordinal_12
 // (thunk/external - skipped)
 
-// 00bbb584  Ordinal_24
+// 00bbb584  XLIVE.DLL::Ordinal_24
 // (thunk/external - skipped)
 
-// 00bbb58a  Ordinal_20
+// 00bbb58a  XLIVE.DLL::Ordinal_20
 // (thunk/external - skipped)
 
-// 00bbb590  Ordinal_65
+// 00bbb590  XLIVE.DLL::Ordinal_65
 // (thunk/external - skipped)
 
-// 00bbb596  Ordinal_58
+// 00bbb596  XLIVE.DLL::Ordinal_58
 // (thunk/external - skipped)
 
-// 00bbb59c  Ordinal_5335
+// 00bbb59c  XLIVE.DLL::Ordinal_5335
 // (thunk/external - skipped)
 
-// 00bbb5a2  Ordinal_63
+// 00bbb5a2  XLIVE.DLL::Ordinal_63
 // (thunk/external - skipped)
 
-// 00bbb5a8  Ordinal_5334
+// 00bbb5a8  XLIVE.DLL::Ordinal_5334
 // (thunk/external - skipped)
 
 // 00bbb5b0  FUN_00bbb5b0
@@ -18389,9 +18389,9 @@ void FUN_00bbb5b0(void)
 
 
 
-// 00bbb600  FUN_00bbb600
+// 00bbb600  w_InterlockedExchangeAdd
 
-void FUN_00bbb600(void)
+void w_InterlockedExchangeAdd(void)
 
 {
   int in_ECX;

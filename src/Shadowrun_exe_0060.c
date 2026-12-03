@@ -1319,7 +1319,7 @@ void FUN_00b9c226(void)
   
   uVar2 = *(undefined4 *)(in_ECX[1] + 8);
   iVar1 = FUN_00b9aefd(*in_ECX);
-  FUN_00b883cf(in_ECX + 2,L"%d/%d",iVar1 + 1,uVar2);
+  w__vswprintf(in_ECX + 2,L"%d/%d",iVar1 + 1,uVar2);
   return;
 }
 
@@ -5213,9 +5213,9 @@ void FUN_00b9fd85(undefined4 param_1)
 
 
 
-// 00b9fd95  FUN_00b9fd95
+// 00b9fd95  w__wcslwr
 
-undefined4 FUN_00b9fd95(wchar_t *param_1)
+undefined4 w__wcslwr(wchar_t *param_1)
 
 {
   wchar_t wVar1;
@@ -5686,7 +5686,7 @@ int FUN_00ba034f(int param_1,short *param_2,undefined4 *param_3)
   else {
     iVar1 = FUN_00b75378(&local_8,param_2);
     if (iVar1 < 0) goto LAB_00ba042c;
-    iVar1 = FUN_00b9fd95(local_8);
+    iVar1 = w__wcslwr(local_8);
     if (iVar1 < 0) goto LAB_00ba042c;
     piVar2 = (int *)FUN_00ba02d3(local_8);
     if (piVar2 == (int *)0x0) {
@@ -5746,7 +5746,7 @@ int FUN_00ba043d(short *param_1,undefined4 *param_2,undefined4 *param_3)
   else {
     iVar1 = FUN_00b75378(&local_8,param_1);
     if (-1 < iVar1) {
-      iVar1 = FUN_00b9fd95(local_8);
+      iVar1 = w__wcslwr(local_8);
       if (-1 < iVar1) {
         puVar2 = (undefined4 *)FUN_00ba02d3(local_8);
         if (puVar2 == (undefined4 *)0x0) {
@@ -5991,7 +5991,7 @@ LAB_00ba0856:
               goto LAB_00ba0873;
             }
 LAB_00ba07fc:
-            iVar6 = FUN_00b9fd95(param_1);
+            iVar6 = w__wcslwr(param_1);
             if (iVar6 < 0) goto LAB_00ba0856;
             iVar6 = FUN_00ba052b(param_1,&local_8);
             if (iVar6 == 0) {
@@ -7059,9 +7059,9 @@ undefined4 FUN_00ba154e(wchar_t *param_1,undefined4 *param_2,int *param_3)
 
 
 
-// 00ba15f4  FUN_00ba15f4
+// 00ba15f4  w_memcpy
 
-undefined4 FUN_00ba15f4(int *param_1,uint param_2,size_t *param_3)
+undefined4 w_memcpy(int *param_1,uint param_2,size_t *param_3)
 
 {
   uint uVar1;
@@ -7375,9 +7375,9 @@ void FUN_00ba1a86(undefined4 param_1)
 
 
 
-// 00ba1aa1  FUN_00ba1aa1
+// 00ba1aa1  w_memset
 
-void FUN_00ba1aa1(void)
+void w_memset(void)
 
 {
   void *in_EAX;
@@ -7398,7 +7398,7 @@ void FUN_00ba1ab4(void)
 
 {
   FUN_00ba1a86(6);
-  FUN_00ba1aa1();
+  w_memset();
   return;
 }
 
@@ -7410,7 +7410,7 @@ void FUN_00ba1ad2(void)
 
 {
   FUN_00ba1a86(0x7d2);
-  FUN_00ba1aa1();
+  w_memset();
   return;
 }
 
@@ -7422,7 +7422,7 @@ void FUN_00ba1af3(void)
 
 {
   FUN_00ba1a86(0x7d6);
-  FUN_00ba1aa1();
+  w_memset();
   return;
 }
 
@@ -7434,7 +7434,7 @@ void FUN_00ba1b14(void)
 
 {
   FUN_00ba1a86(0x7d7);
-  FUN_00ba1aa1();
+  w_memset();
   return;
 }
 
@@ -7448,7 +7448,7 @@ void FUN_00ba1b35(undefined4 param_1)
   undefined4 *unaff_EBX;
   
   FUN_00ba1a86(0x7d8);
-  FUN_00ba1aa1();
+  w_memset();
   *unaff_EBX = param_1;
   return;
 }
@@ -7463,7 +7463,7 @@ void FUN_00ba1b5a(undefined4 param_1)
   undefined4 *unaff_EBX;
   
   FUN_00ba1a86(0x7dc);
-  FUN_00ba1aa1();
+  w_memset();
   *unaff_EBX = param_1;
   return;
 }
@@ -7476,7 +7476,7 @@ void FUN_00ba1b7f(void)
 
 {
   FUN_00ba1a86(0x7da);
-  FUN_00ba1aa1();
+  w_memset();
   return;
 }
 
@@ -7490,7 +7490,7 @@ void FUN_00ba1ba0(undefined4 param_1)
   undefined4 *unaff_EBX;
   
   FUN_00ba1a86(0x7db);
-  FUN_00ba1aa1();
+  w_memset();
   *unaff_EBX = param_1;
   return;
 }
@@ -7505,7 +7505,7 @@ void FUN_00ba1bc5(undefined1 param_1)
   int unaff_EBX;
   
   FUN_00ba1a86(0x7e5);
-  FUN_00ba1aa1();
+  w_memset();
   *(undefined1 *)(unaff_EBX + 4) = param_1;
   return;
 }
@@ -8668,9 +8668,9 @@ void FUN_00ba28f1(int param_1)
 
 
 
-// 00ba2931  FUN_00ba2931
+// 00ba2931  w__CIsqrt
 
-float10 FUN_00ba2931(void)
+float10 w__CIsqrt(void)
 
 {
   float10 fVar1;
@@ -8681,9 +8681,9 @@ float10 FUN_00ba2931(void)
 
 
 
-// 00ba2970  FUN_00ba2970
+// 00ba2970  w__CIsqrt
 
-float10 FUN_00ba2970(void)
+float10 w__CIsqrt(void)
 
 {
   float10 fVar1;

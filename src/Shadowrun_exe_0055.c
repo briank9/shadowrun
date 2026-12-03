@@ -743,9 +743,9 @@ void FUN_00ae16a0(float *param_1,float param_2,undefined4 param_3,int *param_4,i
 
 
 
-// 00ae1d80  FUN_00ae1d80
+// 00ae1d80  hkRagdollLimitsData::vf0A
 
-void FUN_00ae1d80(undefined4 param_1)
+void hkRagdollLimitsData::vf0A(undefined4 param_1)
 
 {
   int in_ECX;
@@ -756,9 +756,9 @@ void FUN_00ae1d80(undefined4 param_1)
 
 
 
-// 00ae1da0  FUN_00ae1da0
+// 00ae1da0  hkRagdollLimitsData::vf04
 
-void FUN_00ae1da0(undefined4 param_1,undefined4 *param_2)
+void hkRagdollLimitsData::vf04(undefined4 param_1,undefined4 *param_2)
 
 {
   param_2[1] = 3;
@@ -768,9 +768,9 @@ void FUN_00ae1da0(undefined4 param_1,undefined4 *param_2)
 
 
 
-// 00ae1dc0  FUN_00ae1dc0
+// 00ae1dc0  hkRagdollLimitsData::vf02
 
-char * FUN_00ae1dc0(char *param_1)
+char * hkRagdollLimitsData::vf02(char *param_1)
 
 {
   float fVar1;
@@ -833,9 +833,9 @@ LAB_00ae1e10:
 
 
 
-// 00ae1ec0  FUN_00ae1ec0
+// 00ae1ec0  hkRagdollLimitsData::vf03
 
-undefined4 FUN_00ae1ec0(void)
+undefined4 hkRagdollLimitsData::vf03(void)
 
 {
   return 0x13;
@@ -943,9 +943,9 @@ void FUN_00ae23c0(float *param_1,float *param_2,float *param_3,float *param_4)
 
 
 
-// 00ae2810  FUN_00ae2810
+// 00ae2810  hkRagdollLimitsData::vf00
 
-void FUN_00ae2810(byte param_1)
+void hkRagdollLimitsData::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -960,9 +960,9 @@ void FUN_00ae2810(byte param_1)
 
 
 
-// 00ae28a0  FUN_00ae28a0
+// 00ae28a0  hkRagdollConstraintData::vf0A
 
-void FUN_00ae28a0(undefined4 param_1)
+void hkRagdollConstraintData::vf0A(undefined4 param_1)
 
 {
   int in_ECX;
@@ -973,9 +973,9 @@ void FUN_00ae28a0(undefined4 param_1)
 
 
 
-// 00ae28c0  FUN_00ae28c0
+// 00ae28c0  hkRagdollConstraintData::vf04
 
-void FUN_00ae28c0(undefined4 param_1,undefined4 *param_2)
+void hkRagdollConstraintData::vf04(undefined4 param_1,undefined4 *param_2)
 
 {
   param_2[1] = 0xc;
@@ -1034,9 +1034,9 @@ undefined4 FUN_00ae2a10(void)
 
 
 
-// 00ae2a80  FUN_00ae2a80
+// 00ae2a80  hkRagdollConstraintData::vf03
 
-undefined4 FUN_00ae2a80(void)
+undefined4 hkRagdollConstraintData::vf03(void)
 
 {
   return 7;
@@ -1091,9 +1091,9 @@ void FUN_00ae2e20(float param_1,float param_2)
 
 
 
-// 00ae3030  FUN_00ae3030
+// 00ae3030  hkRagdollConstraintData::vf02
 
-char * FUN_00ae3030(char *param_1)
+char * hkRagdollConstraintData::vf02(char *param_1)
 
 {
   float fVar1;
@@ -1156,9 +1156,9 @@ LAB_00ae3080:
 
 
 
-// 00ae31e0  FUN_00ae31e0
+// 00ae31e0  hkBaseObject::ctor_dtor
 
-void FUN_00ae31e0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -1179,7 +1179,7 @@ void FUN_00ae31e0(void)
     piVar2 = piVar2 + 1;
     iVar3 = iVar3 + -1;
   } while (iVar3 != 0);
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
@@ -1228,16 +1228,16 @@ void FUN_00ae3350(int param_1,char param_2)
 
 
 
-// 00ae33d0  FUN_00ae33d0
+// 00ae33d0  hkRagdollConstraintData::ctor_dtor
 
-void FUN_00ae33d0(void)
+void hkRagdollConstraintData::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
   in_ECX[2] = 0;
-  *in_ECX = hkRagdollConstraintData::vftable;
+  *in_ECX = vftable;
   FUN_00ae39f0();
   in_ECX[8] = 0;
   in_ECX[9] = 0;
@@ -1471,14 +1471,14 @@ void FUN_00ae39f0(void)
 
 
 
-// 00ae3aa0  FUN_00ae3aa0
+// 00ae3aa0  hkRagdollConstraintData::vf00
 
-void FUN_00ae3aa0(byte param_1)
+void hkRagdollConstraintData::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00ae31e0();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x2a);
@@ -1488,9 +1488,9 @@ void FUN_00ae3aa0(byte param_1)
 
 
 
-// 00ae3b60  FUN_00ae3b60
+// 00ae3b60  hkBaseObject::ctor_dtor
 
-void FUN_00ae3b60(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -1502,21 +1502,21 @@ void FUN_00ae3b60(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[8],uVar1 & 0x3fffffff,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00ae3ba0  FUN_00ae3ba0
+// 00ae3ba0  hkMoppCode::vf00
 
-void FUN_00ae3ba0(byte param_1)
+void hkMoppCode::vf00(byte param_1)
 
 {
   uint uVar1;
   undefined4 *in_ECX;
   
-  *in_ECX = hkMoppCode::vftable;
+  *in_ECX = vftable;
   uVar1 = in_ECX[10];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
@@ -1532,9 +1532,9 @@ void FUN_00ae3ba0(byte param_1)
 
 
 
-// 00ae3ca0  FUN_00ae3ca0
+// 00ae3ca0  hkBaseObject::ctor_dtor
 
-void FUN_00ae3ca0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   int iVar1;
@@ -1555,20 +1555,20 @@ void FUN_00ae3ca0(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[2],iVar1 * 4,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00ae3d40  FUN_00ae3d40
+// 00ae3d40  hkConvexPieceStreamData::vf00
 
-void FUN_00ae3d40(byte param_1)
+void hkConvexPieceStreamData::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00ae3ca0();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
@@ -5161,6 +5161,8 @@ undefined4 FUN_00aea120(float *param_1,undefined4 param_2,undefined4 param_3)
 
 // 00aea4c0  FUN_00aea4c0
 
+/* Source: e.inl */
+
 void FUN_00aea4c0(int *param_1,byte *param_2,float *param_3)
 
 {
@@ -5307,7 +5309,7 @@ LAB_00aea4dc:
     pfStack_3b4 = (float *)0x200;
     pfStack_3b8 = (float *)local_210;
     piStack_3bc = (int *)0xaeb536;
-    FUN_00a4aa60();
+    hkErrStream::ctor_dtor();
     pfStack_3b4 = (float *)0xfea388;
     pfStack_3b8 = (float *)0xaeb547;
     FUN_00a4a3f0();
@@ -5319,7 +5321,7 @@ LAB_00aea4dc:
     afStack_3ec[9] = 1.604446e-38;
     (**(code **)(*DAT_0195b8f4 + 8))();
     pfStack_3b4 = (float *)0xaeb579;
-    FUN_00a4a860();
+    hkBaseObject::ctor_dtor();
     goto LAB_00aea4dc;
   case 9:
     if (param_1 != &local_378) {
@@ -5901,6 +5903,8 @@ LAB_00aeb2ee:
 
 
 // 00aeb6e0  FUN_00aeb6e0
+
+/* Source: e.inl */
 
 void FUN_00aeb6e0(int *param_1,byte *param_2,float *param_3)
 
@@ -6661,7 +6665,7 @@ switchD_00aeb711_caseD_8:
   pfStack_3a4 = (float *)0x200;
   pbStack_3a8 = local_210;
   piStack_3ac = (int *)0xaec9c6;
-  FUN_00a4aa60();
+  hkErrStream::ctor_dtor();
   pfStack_3a4 = (float *)0xfea388;
   pbStack_3a8 = (byte *)0xaec9d7;
   FUN_00a4a3f0();
@@ -6673,13 +6677,15 @@ switchD_00aeb711_caseD_8:
   afStack_3ec[0xd] = 1.6051836e-38;
   (**(code **)(*DAT_0195b8f4 + 8))();
   pfStack_3a4 = (float *)0xaeca09;
-  FUN_00a4a860();
+  hkBaseObject::ctor_dtor();
   goto LAB_00aeb6fc;
 }
 
 
 
 // 00aecba0  FUN_00aecba0
+
+/* Source: e.inl */
 
 void FUN_00aecba0(int *param_1,byte *param_2,float *param_3)
 
@@ -6797,7 +6803,7 @@ LAB_00aecbbc:
     pfStack_374 = (float *)0x200;
     pbStack_378 = local_210;
     piStack_37c = (int *)0xaed9f5;
-    FUN_00a4aa60();
+    hkErrStream::ctor_dtor();
     pfStack_374 = (float *)0xfea388;
     pbStack_378 = (byte *)0xaeda06;
     FUN_00a4a3f0();
@@ -6809,7 +6815,7 @@ LAB_00aecbbc:
     afStack_3bc[0xd] = 1.6057642e-38;
     (**(code **)(*DAT_0195b8f4 + 8))();
     pfStack_374 = (float *)0xaeda38;
-    FUN_00a4a860();
+    hkBaseObject::ctor_dtor();
     goto LAB_00aecbbc;
   case 9:
     if (param_1 != &local_348) {
@@ -7276,6 +7282,8 @@ LAB_00aed99a:
 
 // 00aedbb0  FUN_00aedbb0
 
+/* Source: e.inl */
+
 void FUN_00aedbb0(int *param_1,byte *param_2,float *param_3)
 
 {
@@ -7391,7 +7399,7 @@ LAB_00aedbcc:
     pfStack_374 = (float *)0x200;
     pbStack_378 = local_210;
     piStack_37c = (int *)0xaeea37;
-    FUN_00a4aa60();
+    hkErrStream::ctor_dtor();
     pfStack_374 = (float *)0xfea388;
     pbStack_378 = (byte *)0xaeea48;
     FUN_00a4a3f0();
@@ -7403,7 +7411,7 @@ LAB_00aedbcc:
     afStack_3bc[0xd] = 1.6063474e-38;
     (**(code **)(*DAT_0195b8f4 + 8))();
     pfStack_374 = (float *)0xaeea7a;
-    FUN_00a4a860();
+    hkBaseObject::ctor_dtor();
     goto LAB_00aedbcc;
   case 9:
     if (param_1 != &local_348) {
@@ -8448,6 +8456,8 @@ void FUN_00aef7c0(float *param_1,float *param_2,float param_3,int *param_4)
 
 // 00aefae0  FUN_00aefae0
 
+/* Source: e.cpp */
+
 void FUN_00aefae0(int *param_1,byte *param_2,uint param_3)
 
 {
@@ -8530,7 +8540,7 @@ LAB_00aefb19:
     pcStack_284 = (char *)0x200;
     pbStack_288 = local_210;
     piStack_28c = (int *)0xaf0093;
-    FUN_00a4aa60();
+    hkErrStream::ctor_dtor();
     pcStack_284 = 
     "Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkMoppBvTreeShape has been pointed at invalid mopp data.\n"
     ;
@@ -8544,7 +8554,7 @@ LAB_00aefb19:
     auStack_3cc[0x4d] = 0xaf00c4;
     (**(code **)(*DAT_0195b8f4 + 8))();
     pcStack_284 = (char *)0xaf00cd;
-    FUN_00a4a860();
+    hkBaseObject::ctor_dtor();
     param_2 = pbVar10;
     goto LAB_00aefb19;
   case 9:
@@ -9037,6 +9047,8 @@ void FUN_00af07e0(undefined4 *param_1)
 
 // 00af0870  FUN_00af0870
 
+/* Source: e.cpp */
+
 void FUN_00af0870(float *param_1,byte *param_2,float *param_3,uint param_4)
 
 {
@@ -9167,7 +9179,7 @@ LAB_00af08bb:
     pfStack_2f4 = (float *)0x200;
     pfStack_2f8 = (float *)local_210;
     pbStack_2fc = (byte *)0xaf176f;
-    FUN_00a4aa60();
+    hkErrStream::ctor_dtor();
     pfStack_2f4 = (float *)0xfea388;
     pfStack_2f8 = (float *)0xaf1780;
     FUN_00a4a3f0();
@@ -9179,7 +9191,7 @@ LAB_00af08bb:
     auStack_434[0x4b] = 0xaf17a6;
     (**(code **)(*DAT_0195b8f4 + 8))();
     pfStack_2f4 = (float *)0xaf17b2;
-    FUN_00a4a860();
+    hkBaseObject::ctor_dtor();
     goto LAB_00af08bb;
   case 9:
     local_2d8 = (float)(uint)param_2[1];
@@ -9916,7 +9928,7 @@ LAB_00af1e64:
     pbStack_254 = (byte *)0x200;
     piStack_258 = (int *)local_200;
     puStack_25c = (undefined1 *)0xaf22d5;
-    FUN_00a4aa60();
+    hkErrStream::ctor_dtor();
     pbStack_254 = (byte *)0xfea388;
     piStack_258 = (int *)0xaf22e3;
     FUN_00a4a3f0();
@@ -9928,7 +9940,7 @@ LAB_00af1e64:
     auStack_3b8[0x54] = 0xaf2306;
     (**(code **)(*DAT_0195b8f4 + 8))();
     pbStack_254 = (byte *)0xaf230f;
-    FUN_00a4a860();
+    hkBaseObject::ctor_dtor();
     param_2 = pbVar9;
     goto LAB_00af1e64;
   case 9:
@@ -10825,8 +10837,9 @@ void FUN_00af3550(undefined4 *param_1,int param_2)
       *(undefined2 *)(iVar3 + 4) = 0x40;
       fVar1 = *(float *)(iVar4 + 0x10);
       fVar7 = (float10)FUN_00a655c0();
-      iVar4 = FUN_00a52b50(iVar4 + 0x20,iVar4 + 0x30,
-                           (float)(fVar7 + (float10)fVar1 + (float10)0.0020000000949949026));
+      iVar4 = hkCapsuleShape::ctor_dtor
+                        (iVar4 + 0x20,iVar4 + 0x30,
+                         (float)(fVar7 + (float10)fVar1 + (float10)0.0020000000949949026));
       if (piVar6 != (int *)0xc) {
         iVar3 = *(int *)(*(int *)*param_1 + 8);
         *piVar6 = *(int *)*param_1;
@@ -11034,9 +11047,9 @@ LAB_00af3a20:
             fVar1 = *(float *)(iVar24 + 0x10);
             local_1f0 = (double)CONCAT44(local_1f0._4_4_,iVar23);
             fVar28 = (float10)FUN_00a655c0();
-            iVar24 = FUN_00a52b50(iVar24 + 0x20,iVar24 + 0x30,
-                                  (float)(fVar28 + (float10)fVar1 + (float10)0.0020000000949949026))
-            ;
+            iVar24 = hkCapsuleShape::ctor_dtor
+                               (iVar24 + 0x20,iVar24 + 0x30,
+                                (float)(fVar28 + (float10)fVar1 + (float10)0.0020000000949949026));
             if (piVar27 != (int *)0xc) {
               iVar23 = *(int *)(*piVar15 + 8);
               *piVar27 = *piVar15;
@@ -11266,7 +11279,7 @@ LAB_00af3a20:
       fVar28 = (float10)FUN_00a655c0();
       local_1e0 = (int *)(float)(fVar28 + (float10)(float)local_1e0 + (float10)0.0020000000949949026
                                 );
-      iVar24 = FUN_00a52b50(iVar24 + 0x20,iVar24 + 0x30,local_1e0);
+      iVar24 = hkCapsuleShape::ctor_dtor(iVar24 + 0x20,iVar24 + 0x30,local_1e0);
       if (piVar27 != (int *)0xc) {
         iVar23 = *(int *)(*piVar15 + 8);
         *piVar27 = *piVar15;
@@ -27305,7 +27318,7 @@ LAB_00b15ab0:
     pfStack_314 = (float *)0x200;
     pfStack_318 = (float *)local_210;
     pbStack_31c = (byte *)0xb16abc;
-    FUN_00a4aa60();
+    hkErrStream::ctor_dtor();
     pfStack_314 = (float *)0xfea388;
     pfStack_318 = (float *)0xb16acd;
     FUN_00a4a3f0();
@@ -27317,7 +27330,7 @@ LAB_00b15ab0:
     iStack_328 = 0xb16af3;
     (**(code **)(*DAT_0195b8f4 + 8))();
     pfStack_314 = (float *)0xb16aff;
-    FUN_00a4a860();
+    hkBaseObject::ctor_dtor();
     goto LAB_00b15ab0;
   case 9:
     bVar9 = param_2[1];
@@ -29185,19 +29198,9 @@ void FUN_00b192f0(int param_1,int param_2,int param_3)
 
 
 
-// 00b19400  FUN_00b19400
+// 00b19400  hkContinuousSimulation::vf08
 
-void FUN_00b19400(void)
-
-{
-  return;
-}
-
-
-
-// 00b194a0  FUN_00b194a0
-
-void FUN_00b194a0(void)
+void hkContinuousSimulation::vf08(void)
 
 {
   return;
@@ -29205,9 +29208,19 @@ void FUN_00b194a0(void)
 
 
 
-// 00b194b0  FUN_00b194b0
+// 00b194a0  hkContinuousSimulation::vf0A
 
-void FUN_00b194b0(float param_1)
+void hkContinuousSimulation::vf0A(void)
+
+{
+  return;
+}
+
+
+
+// 00b194b0  hkMultiThreadedSimulation::vf0D
+
+void hkMultiThreadedSimulation::vf0D(float param_1)
 
 {
   float *pfVar1;
@@ -29724,9 +29737,9 @@ int FUN_00b19cd0(void)
 
 
 
-// 00b19f00  FUN_00b19f00
+// 00b19f00  hkMultiThreadedSimulation::vf09
 
-void FUN_00b19f00(int param_1)
+void hkMultiThreadedSimulation::vf09(int param_1)
 
 {
   int iVar1;
@@ -29773,6 +29786,8 @@ void FUN_00b19f00(int param_1)
 
 // 00b19fb0  FUN_00b19fb0
 
+/* Source: n.cpp */
+
 void FUN_00b19fb0(int param_1,int param_2)
 
 {
@@ -29782,14 +29797,14 @@ void FUN_00b19fb0(int param_1,int param_2)
   undefined1 local_200 [512];
   
   if (*(uint *)(in_ECX + 0x34) == (*(uint *)(in_ECX + 0x38) & 0x3fffffff)) {
-    FUN_00a4aa60(local_200,0x200);
+    hkErrStream::ctor_dtor(local_200,0x200);
     FUN_00a4a3f0(
                 "Toi event queue full, consider using HK_COLLIDABLE_QUALITY_DEBRIS for some objects or increase hkWorldCinfo::m_sizeOfToiEventQueue"
                 );
     (**(code **)(*DAT_0195b8f4 + 8))
               (1,0xf0323454,local_200,
                ".\\dynamics\\world\\simulation\\continuous\\hkContinuousSimulation.cpp",0x3c9);
-    FUN_00a4a860();
+    hkBaseObject::ctor_dtor();
     return;
   }
   iVar1 = *(int *)(in_ECX + 0x34);
@@ -30442,9 +30457,9 @@ void FUN_00b1ae20(undefined1 *param_1,int *param_2,int *param_3,undefined4 param
 
 
 
-// 00b1af80  FUN_00b1af80
+// 00b1af80  hkContinuousSimulation::ctor_dtor
 
-void FUN_00b1af80(int param_1)
+void hkContinuousSimulation::ctor_dtor(int param_1)
 
 {
   int iVar1;
@@ -30452,8 +30467,8 @@ void FUN_00b1af80(int param_1)
   int iVar3;
   undefined4 *in_ECX;
   
-  FUN_00ac4700(param_1);
-  *in_ECX = hkContinuousSimulation::vftable;
+  hkSimulation::ctor_dtor(param_1);
+  *in_ECX = vftable;
   in_ECX[0xc] = 0;
   in_ECX[0xd] = 0;
   in_ECX[0xe] = 0x80000000;
@@ -30461,7 +30476,7 @@ void FUN_00b1af80(int param_1)
   TlsGetValue(DAT_0195b754);
   iVar1 = FUN_00a49c70(0xc,0x13);
   *(undefined2 *)(iVar1 + 4) = 0xc;
-  uVar2 = FUN_00b39900();
+  uVar2 = hkDefaultToiResourceMgr::ctor_dtor();
   in_ECX[0xf] = uVar2;
   in_ECX[0x10] = 0;
   iVar1 = *(int *)(param_1 + 0x304);
@@ -30477,15 +30492,15 @@ void FUN_00b1af80(int param_1)
 
 
 
-// 00b1b010  FUN_00b1b010
+// 00b1b010  hkContinuousSimulation::ctor_dtor
 
-void FUN_00b1b010(void)
+void hkContinuousSimulation::ctor_dtor(void)
 
 {
   int iVar1;
   undefined4 *in_ECX;
   
-  *in_ECX = hkContinuousSimulation::vftable;
+  *in_ECX = vftable;
   if ((undefined4 *)in_ECX[0xf] != (undefined4 *)0x0) {
     (*(code *)**(undefined4 **)in_ECX[0xf])(1);
   }
@@ -30494,15 +30509,15 @@ void FUN_00b1b010(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[0xc],iVar1 << 6,0x15);
   }
-  FUN_00ac4740();
+  hkBaseObject::ctor_dtor();
   return;
 }
 
 
 
-// 00b1b060  FUN_00b1b060
+// 00b1b060  hkMultiThreadedSimulation::vf05
 
-undefined4 FUN_00b1b060(void)
+undefined4 hkMultiThreadedSimulation::vf05(void)
 
 {
   float fVar1;
@@ -30542,12 +30557,13 @@ undefined4 FUN_00b1b060(void)
 
 
 
-// 00b1b110  FUN_00b1b110
+// 00b1b110  hkMultiThreadedSimulation::vf07
 
-void FUN_00b1b110(undefined4 *param_1,int param_2,undefined4 param_3,undefined4 param_4)
+void hkMultiThreadedSimulation::vf07
+               (undefined4 *param_1,int param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  FUN_00ac5f20(param_1,param_2,param_3,param_4);
+  hkSimulation::vf07(param_1,param_2,param_3,param_4);
   if (param_2 == 1) {
     FUN_00b1a250(*param_1);
     return;
@@ -30949,7 +30965,7 @@ void FUN_00b1b430(int *param_1,int param_2,int param_3,char *param_4)
     iStack_d0 = param_2;
     (**(code **)(**(int **)(param_3 + 0x54) + 0x1c))(local_84,local_a0);
     if (*(int *)(*(int *)(param_3 + 0x54) + 0x10) != 0) {
-      FUN_00b28b60();
+      w_LeaveCriticalSection();
     }
     DVar16 = DAT_0195b754;
     piVar11 = (int *)(*pcVar14)(DAT_0195b754);
@@ -31453,9 +31469,9 @@ code_r0x00b1c46b:
 
 
 
-// 00b1c860  FUN_00b1c860
+// 00b1c860  hkMultiThreadedSimulation::vf0B
 
-void FUN_00b1c860(int param_1,int param_2,int param_3)
+void hkMultiThreadedSimulation::vf0B(int param_1,int param_2,int param_3)
 
 {
   int *piVar1;
@@ -31531,9 +31547,9 @@ void FUN_00b1c860(int param_1,int param_2,int param_3)
 
 
 
-// 00b1ca00  FUN_00b1ca00
+// 00b1ca00  hkMultiThreadedSimulation::vf0C
 
-void FUN_00b1ca00(undefined4 *param_1)
+void hkMultiThreadedSimulation::vf0C(undefined4 *param_1)
 
 {
   int *piVar1;
@@ -31696,11 +31712,11 @@ LAB_00b1cca4:
 
 
 
-// 00b1cd70  FUN_00b1cd70
+// 00b1cd70  hkMultiThreadedSimulation::vf0E
 
 /* WARNING: Function: __alloca_probe replaced with injection: alloca_probe */
 
-void FUN_00b1cd70(int param_1,float *param_2,float param_3)
+void hkMultiThreadedSimulation::vf0E(int param_1,float *param_2,float param_3)
 
 {
   undefined4 *puVar1;
@@ -32401,15 +32417,15 @@ void FUN_00b1e490(uint param_1)
 
 
 
-// 00b1e5e0  FUN_00b1e5e0
+// 00b1e5e0  hkContinuousSimulation::vf00
 
-void FUN_00b1e5e0(byte param_1)
+void hkContinuousSimulation::vf00(byte param_1)
 
 {
   int iVar1;
   undefined4 *in_ECX;
   
-  *in_ECX = hkContinuousSimulation::vftable;
+  *in_ECX = vftable;
   if ((undefined4 *)in_ECX[0xf] != (undefined4 *)0x0) {
     (*(code *)**(undefined4 **)in_ECX[0xf])(1);
   }
@@ -32418,7 +32434,7 @@ void FUN_00b1e5e0(byte param_1)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[0xc],iVar1 << 6,0x15);
   }
-  FUN_00ac4740();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x13);
@@ -32752,9 +32768,9 @@ void FUN_00b1eea0(ushort *param_1,int param_2,ushort *param_3)
 
 
 
-// 00b1f020  FUN_00b1f020
+// 00b1f020  hk3AxisSweep::vf0B
 
-void FUN_00b1f020(float *param_1,float *param_2)
+void hk3AxisSweep::vf0B(float *param_1,float *param_2)
 
 {
   float fVar1;
@@ -32820,9 +32836,9 @@ void FUN_00b1f110(ushort *param_1,ushort *param_2,ushort param_3)
 
 
 
-// 00b1f170  FUN_00b1f170
+// 00b1f170  hk3AxisSweep::vf0F
 
-void FUN_00b1f170(float *param_1,float *param_2,undefined4 param_3)
+void hk3AxisSweep::vf0F(float *param_1,float *param_2,undefined4 param_3)
 
 {
   int *in_ECX;
@@ -33051,9 +33067,9 @@ void FUN_00b1f490(int param_1,int param_2,int param_3,ushort param_4,undefined4 
 
 
 
-// 00b1f640  FUN_00b1f640
+// 00b1f640  hk3AxisSweep::vf06
 
-int FUN_00b1f640(void)
+int hk3AxisSweep::vf06(void)
 
 {
   int in_ECX;
@@ -33063,9 +33079,9 @@ int FUN_00b1f640(void)
 
 
 
-// 00b1f650  FUN_00b1f650
+// 00b1f650  hk3AxisSweep::vf11
 
-int FUN_00b1f650(void)
+int hk3AxisSweep::vf11(void)
 
 {
   int in_ECX;
@@ -33279,9 +33295,9 @@ void FUN_00b1fa50(undefined4 param_1,ushort param_2,ushort param_3,ushort param_
 
 
 
-// 00b1faf0  FUN_00b1faf0
+// 00b1faf0  hk3AxisSweep::vf0D
 
-void FUN_00b1faf0(int *param_1,int *param_2)
+void hk3AxisSweep::vf0D(int *param_1,int *param_2)
 
 {
   uint uVar1;
@@ -33353,11 +33369,11 @@ void FUN_00b1faf0(int *param_1,int *param_2)
 
 
 
-// 00b1fc70  FUN_00b1fc70
+// 00b1fc70  hk3AxisSweep::vf02
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00b1fc70(undefined4 *param_1,float *param_2,int *param_3)
+void hk3AxisSweep::vf02(undefined4 *param_1,float *param_2,int *param_3)
 
 {
   undefined4 uVar1;
@@ -33511,9 +33527,9 @@ void FUN_00b1fc70(undefined4 *param_1,float *param_2,int *param_3)
 
 
 
-// 00b20170  FUN_00b20170
+// 00b20170  hk3AxisSweep::vf04
 
-void FUN_00b20170(uint *param_1,int *param_2)
+void hk3AxisSweep::vf04(uint *param_1,int *param_2)
 
 {
   int *piVar1;
@@ -33683,9 +33699,9 @@ LAB_00b20527:
 
 
 
-// 00b20590  FUN_00b20590
+// 00b20590  hk3AxisSweep::vf09
 
-void FUN_00b20590(int *param_1)
+void hk3AxisSweep::vf09(int *param_1)
 
 {
   int iVar1;
@@ -33718,9 +33734,9 @@ void FUN_00b20590(int *param_1)
 
 
 
-// 00b20610  FUN_00b20610
+// 00b20610  hk3AxisSweep::vf0A
 
-void FUN_00b20610(void)
+void hk3AxisSweep::vf0A(void)
 
 {
   FUN_00b1f670();
@@ -33729,11 +33745,11 @@ void FUN_00b20610(void)
 
 
 
-// 00b20630  FUN_00b20630
+// 00b20630  hk3AxisSweep::vf0C
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00b20630(float *param_1,int *param_2)
+void hk3AxisSweep::vf0C(float *param_1,int *param_2)
 
 {
   ushort uVar1;
@@ -33959,9 +33975,9 @@ void FUN_00b20630(float *param_1,int *param_2)
 
 
 
-// 00b20ce0  FUN_00b20ce0
+// 00b20ce0  hk3AxisSweep::vf01
 
-void FUN_00b20ce0(int *param_1)
+void hk3AxisSweep::vf01(int *param_1)
 
 {
   undefined4 *puVar1;
@@ -34012,9 +34028,9 @@ void FUN_00b20ce0(int *param_1)
 
 
 
-// 00b20e50  FUN_00b20e50
+// 00b20e50  hk3AxisSweep::vf0E
 
-void FUN_00b20e50(float *param_1,float *param_2,int *param_3)
+void hk3AxisSweep::vf0E(float *param_1,float *param_2,int *param_3)
 
 {
   ushort *puVar1;
@@ -34101,11 +34117,11 @@ LAB_00b20fbc:
 
 
 
-// 00b21010  FUN_00b21010
+// 00b21010  hk3AxisSweep::vf07
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00b21010(undefined4 *param_1,float *param_2,int param_3,int *param_4,int *param_5)
+void hk3AxisSweep::vf07(undefined4 *param_1,float *param_2,int param_3,int *param_4,int *param_5)
 
 {
   undefined4 *puVar1;
@@ -34587,11 +34603,11 @@ void FUN_00b21010(undefined4 *param_1,float *param_2,int param_3,int *param_4,in
 
 
 
-// 00b21c40  FUN_00b21c40
+// 00b21c40  hk3AxisSweep::vf10
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00b21c40(float *param_1,int *param_2,int param_3)
+void hk3AxisSweep::vf10(float *param_1,int *param_2,int param_3)
 
 {
   ushort *puVar1;
@@ -34997,11 +35013,11 @@ LAB_00b22548:
 
 
 
-// 00b226e0  FUN_00b226e0
+// 00b226e0  hk3AxisSweep::vf14
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00b226e0(float *param_1,int *param_2)
+void hk3AxisSweep::vf14(float *param_1,int *param_2)
 
 {
   ushort *puVar1;
@@ -35443,11 +35459,11 @@ LAB_00b232b7:
 
 
 
-// 00b232f0  FUN_00b232f0
+// 00b232f0  hk3AxisSweep::ctor_dtor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00b232f0(float *param_1,float *param_2,int param_3)
+void hk3AxisSweep::ctor_dtor(float *param_1,float *param_2,int param_3)
 
 {
   int *piVar1;
@@ -35475,8 +35491,8 @@ void FUN_00b232f0(float *param_1,float *param_2,int param_3)
   float local_38;
   float local_20;
   
-  FUN_00b28ac0();
-  *in_ECX = hk3AxisSweep::vftable;
+  hkBroadPhase::ctor_dtor();
+  *in_ECX = vftable;
   in_ECX[8] = *param_1;
   in_ECX[9] = param_1[1];
   in_ECX[10] = param_1[2];
@@ -35965,9 +35981,9 @@ void FUN_00b23d00(undefined4 *param_1,int *param_2)
 
 
 
-// 00b23f20  FUN_00b23f20
+// 00b23f20  hk3AxisSweep::vf08
 
-void FUN_00b23f20(void)
+void hk3AxisSweep::vf08(void)
 
 {
   uint uVar1;
@@ -36130,15 +36146,15 @@ void FUN_00b241e0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
   TlsGetValue(DAT_0195b754);
   iVar1 = FUN_00a49c70(0xb0,0x1f);
   *(undefined2 *)(iVar1 + 4) = 0xb0;
-  FUN_00b232f0(param_1,param_2,param_3);
+  hk3AxisSweep::ctor_dtor(param_1,param_2,param_3);
   return;
 }
 
 
 
-// 00b24220  FUN_00b24220
+// 00b24220  hk3AxisSweep::ctor_dtor
 
-void FUN_00b24220(void)
+void hk3AxisSweep::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -36149,7 +36165,7 @@ void FUN_00b24220(void)
   int local_8;
   int local_4;
   
-  *in_ECX = hk3AxisSweep::vftable;
+  *in_ECX = vftable;
   local_8 = 0;
   if (0 < (int)in_ECX[0x28]) {
     local_4 = 0;
@@ -36183,17 +36199,17 @@ void FUN_00b24220(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[0x1c],iVar3 << 4,0x15);
   }
-  FUN_00b28b80();
+  hkBaseObject::ctor_dtor();
   return;
 }
 
 
 
-// 00b24330  FUN_00b24330
+// 00b24330  hk3AxisSweep::vf03
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00b24330(int *param_1,int *param_2,undefined4 param_3)
+void hk3AxisSweep::vf03(int *param_1,int *param_2,undefined4 param_3)
 
 {
   short *psVar1;
@@ -36468,9 +36484,9 @@ void FUN_00b24330(int *param_1,int *param_2,undefined4 param_3)
 
 
 
-// 00b249c0  FUN_00b249c0
+// 00b249c0  hk3AxisSweep::vf05
 
-void FUN_00b249c0(int *param_1,undefined4 param_2)
+void hk3AxisSweep::vf05(int *param_1,undefined4 param_2)
 
 {
   short *psVar1;
@@ -36642,11 +36658,11 @@ void FUN_00b249c0(int *param_1,undefined4 param_2)
 
 
 
-// 00b24d00  FUN_00b24d00
+// 00b24d00  hk3AxisSweep::vf13
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00b24d00(float *param_1,undefined4 param_2)
+void hk3AxisSweep::vf13(float *param_1,undefined4 param_2)
 
 {
   uint uVar1;
@@ -36894,9 +36910,9 @@ void FUN_00b24d00(float *param_1,undefined4 param_2)
 
 
 
-// 00b253f0  FUN_00b253f0
+// 00b253f0  hk3AxisSweep::vf12
 
-void FUN_00b253f0(int *param_1,undefined4 param_2)
+void hk3AxisSweep::vf12(int *param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -37860,14 +37876,14 @@ void FUN_00b28a50(void)
 
 
 
-// 00b28a90  FUN_00b28a90
+// 00b28a90  hk3AxisSweep::vf00
 
-void FUN_00b28a90(byte param_1)
+void hk3AxisSweep::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00b24220();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x1f);
@@ -37877,15 +37893,15 @@ void FUN_00b28a90(byte param_1)
 
 
 
-// 00b28ac0  FUN_00b28ac0
+// 00b28ac0  hkBroadPhase::ctor_dtor
 
-void FUN_00b28ac0(void)
+void hkBroadPhase::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkBroadPhase::vftable;
+  *in_ECX = vftable;
   in_ECX[2] = 0xffffffd1;
   *(undefined2 *)(in_ECX + 3) = 0;
   in_ECX[4] = 0;
@@ -37940,9 +37956,9 @@ void FUN_00b28b50(void)
 
 
 
-// 00b28b60  FUN_00b28b60
+// 00b28b60  w_LeaveCriticalSection
 
-void FUN_00b28b60(void)
+void w_LeaveCriticalSection(void)
 
 {
   int iVar1;
@@ -37957,9 +37973,9 @@ void FUN_00b28b60(void)
 
 
 
-// 00b28b80  FUN_00b28b80
+// 00b28b80  hkBaseObject::ctor_dtor
 
-void FUN_00b28b80(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
@@ -37969,20 +37985,20 @@ void FUN_00b28b80(void)
     FUN_00aabd30(1);
     in_ECX[4] = 0;
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00b28bb0  FUN_00b28bb0
+// 00b28bb0  hkBroadPhase::vf00
 
-void FUN_00b28bb0(byte param_1)
+void hkBroadPhase::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = hkBroadPhase::vftable;
+  *in_ECX = vftable;
   if (in_ECX[4] != 0) {
     FUN_00aabd30(1);
     in_ECX[4] = 0;
@@ -40049,7 +40065,7 @@ void FUN_00b2c240(int param_1)
   iVar2 = 0;
   if (0 < *(int *)(param_1 + 8)) {
     do {
-      FUN_00a4de50(uVar1,"%d(%d)",iVar2,*(undefined2 *)(*(int *)(param_1 + 4) + 4 + iVar2 * 8));
+      w_vsprintf(uVar1,"%d(%d)",iVar2,*(undefined2 *)(*(int *)(param_1 + 4) + 4 + iVar2 * 8));
       iVar2 = iVar2 + 1;
     } while (iVar2 < *(int *)(param_1 + 8));
   }
@@ -40732,11 +40748,11 @@ void FUN_00b2ca40(float *param_1,int param_2,size_t param_3,int *param_4,int *pa
 
 
 
-// 00b2d840  FUN_00b2d840
+// 00b2d840  hkBaseObject::ctor_dtor
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00b2d840(undefined4 param_1,undefined4 param_2,int *param_3,int *param_4)
+void hkBaseObject::ctor_dtor(undefined4 param_1,undefined4 param_2,int *param_3,int *param_4)
 
 {
   float fVar1;
@@ -40839,7 +40855,7 @@ void FUN_00b2d840(undefined4 param_1,undefined4 param_2,int *param_3,int *param_
   uStack_14c = 0;
   uStack_148 = 0;
   iStack_144 = -0x80000000;
-  FUN_00a683e0(param_1,param_2,0x10,&uStack_14c,_DAT_0110fde8);
+  hkConvexVerticesShape::ctor_dtor(param_1,param_2,0x10,&uStack_14c,_DAT_0110fde8);
   pfVar3 = local_140 + 2;
   local_174 = 1.82169e-44;
   do {
@@ -40905,7 +40921,7 @@ void FUN_00b2d840(undefined4 param_1,undefined4 param_2,int *param_3,int *param_
     FUN_00a49ce0(uStack_30,(uStack_28 & 0x3fffffff) * 0x30,0x15);
   }
   iVar4 = iStack_144;
-  ppuStack_70 = hkBaseObject::vftable;
+  ppuStack_70 = vftable;
   if (-1 < iStack_144) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(uStack_14c,iVar4 << 4,0x15);
@@ -44560,7 +44576,7 @@ switchD_00b34760_caseD_0:
       pbStack_284 = (byte *)0x200;
       piStack_288 = (int *)local_208;
       puStack_28c = (undefined1 *)0xb34c74;
-      FUN_00a4aa60();
+      hkErrStream::ctor_dtor();
       pbStack_284 = (byte *)0xfea388;
       piStack_288 = (int *)0xb34c82;
       FUN_00a4a3f0();
@@ -44572,7 +44588,7 @@ switchD_00b34760_caseD_0:
       auStack_3c4[0x4b] = 0xb34ca8;
       (**(code **)(*DAT_0195b8f4 + 8))();
       pbStack_284 = (byte *)0xb34cb1;
-      FUN_00a4a860();
+      hkBaseObject::ctor_dtor();
       pbVar9 = param_2;
       break;
     case 9:
@@ -45040,6 +45056,8 @@ LAB_00b353ca:
 
 // 00b353f0  FUN_00b353f0
 
+/* Source: e.cpp */
+
 void FUN_00b353f0(int *param_1,byte *param_2)
 
 {
@@ -45111,7 +45129,7 @@ LAB_00b35420:
     pbStack_254 = (byte *)0x200;
     local_258 = (int *)local_200;
     puStack_25c = (undefined1 *)0xb35671;
-    FUN_00a4aa60();
+    hkErrStream::ctor_dtor();
     pbStack_254 = (byte *)0xfea388;
     local_258 = (int *)0xb3567f;
     FUN_00a4a3f0();
@@ -45123,7 +45141,7 @@ LAB_00b35420:
     auStack_3b0[0x52] = 0xb356a2;
     (**(code **)(*DAT_0195b8f4 + 8))();
     pbStack_254 = (byte *)0xb356ab;
-    FUN_00a4a860();
+    hkBaseObject::ctor_dtor();
     goto LAB_00b356ab;
   case 9:
     if (param_1 != &local_224) {
@@ -45590,6 +45608,8 @@ void FUN_00b360b0(int param_1,undefined4 *param_2,undefined4 param_3)
 
 // 00b361b0  FUN_00b361b0
 
+/* Source: e.cpp */
+
 void FUN_00b361b0(int *param_1,byte *param_2)
 
 {
@@ -45635,7 +45655,7 @@ LAB_00b361d0:
     pbStack_234 = (byte *)0x200;
     piStack_238 = (int *)local_208;
     puStack_23c = (undefined1 *)0xb363bd;
-    FUN_00a4aa60();
+    hkErrStream::ctor_dtor();
     pbStack_234 = (byte *)0xfea388;
     piStack_238 = (int *)0xb363cb;
     FUN_00a4a3f0();
@@ -45647,7 +45667,7 @@ LAB_00b361d0:
     auStack_3bc[0x5d] = 0xb363eb;
     (**(code **)(*DAT_0195b8f4 + 8))();
     pbStack_234 = (byte *)0xb363f4;
-    FUN_00a4a860();
+    hkBaseObject::ctor_dtor();
     goto LAB_00b361d0;
   case 9:
     if (param_1 != &local_220) {
@@ -45816,6 +45836,8 @@ switchD_00b361e3_caseD_0:
 
 // 00b36550  FUN_00b36550
 
+/* Source: e.cpp */
+
 void FUN_00b36550(int *param_1,byte *param_2)
 
 {
@@ -45856,7 +45878,7 @@ LAB_00b36570:
     pcStack_22c = (char *)0x200;
     piStack_230 = (int *)local_208;
     puStack_234 = (undefined1 *)0xb36721;
-    FUN_00a4aa60();
+    hkErrStream::ctor_dtor();
     pcStack_22c = 
     "Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkMoppBvTreeShape has been pointed at invalid mopp data.\n"
     ;
@@ -45870,7 +45892,7 @@ LAB_00b36570:
     auStack_3b8[0x5e] = 0xb36752;
     (**(code **)(*DAT_0195b8f4 + 8))();
     pcStack_22c = (char *)0xb3675b;
-    FUN_00a4a860();
+    hkBaseObject::ctor_dtor();
     goto LAB_00b36570;
   case 9:
     if (param_1 != &local_21c) {
@@ -46026,6 +46048,8 @@ switchD_00b36583_caseD_0:
 
 // 00b368b0  FUN_00b368b0
 
+/* Source: e.cpp */
+
 void FUN_00b368b0(int *param_1,byte *param_2)
 
 {
@@ -46079,7 +46103,7 @@ LAB_00b368d0:
     pcStack_22c = (char *)0x200;
     piStack_230 = (int *)local_208;
     puStack_234 = (undefined1 *)0xb36a6a;
-    FUN_00a4aa60();
+    hkErrStream::ctor_dtor();
     pcStack_22c = 
     "Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkMoppBvTreeShape has been pointed at invalid mopp data.\n"
     ;
@@ -46093,7 +46117,7 @@ LAB_00b368d0:
     auStack_3b8[0x5e] = 0xb36a9b;
     (**(code **)(*DAT_0195b8f4 + 8))();
     pcStack_22c = (char *)0xb36aa4;
-    FUN_00a4a860();
+    hkBaseObject::ctor_dtor();
     goto LAB_00b368d0;
   case 9:
     if (param_1 != &local_21c) {
@@ -46232,6 +46256,8 @@ switchD_00b368e3_caseD_0:
 
 // 00b36c30  FUN_00b36c30
 
+/* Source: e.cpp */
+
 void FUN_00b36c30(undefined1 *param_1,int *param_2,byte *param_3,uint param_4)
 
 {
@@ -46317,7 +46343,7 @@ LAB_00b36c50:
     pbStack_294 = (byte *)0x200;
     pbStack_298 = local_210;
     piStack_29c = (int *)0xb36f0f;
-    FUN_00a4aa60();
+    hkErrStream::ctor_dtor();
     pbStack_294 = (byte *)0xfea388;
     pbStack_298 = (byte *)0xb36f1d;
     FUN_00a4a3f0();
@@ -46329,7 +46355,7 @@ LAB_00b36c50:
     auStack_3cc[0x49] = 0xb36f43;
     (**(code **)(*DAT_0195b8f4 + 8))();
     pbStack_294 = (byte *)0xb36f4c;
-    FUN_00a4a860();
+    hkBaseObject::ctor_dtor();
     goto LAB_00b36c50;
   case 9:
     bVar8 = param_3[1];
@@ -47969,9 +47995,9 @@ int FUN_00b39660(void)
 
 
 
-// 00b398d0  FUN_00b398d0
+// 00b398d0  hkDefaultToiResourceMgr::vf04
 
-undefined4 FUN_00b398d0(void)
+undefined4 hkDefaultToiResourceMgr::vf04(void)
 
 {
   return 1;
@@ -47979,9 +48005,9 @@ undefined4 FUN_00b398d0(void)
 
 
 
-// 00b398e0  FUN_00b398e0
+// 00b398e0  hkDefaultToiResourceMgr::vf03
 
-undefined4 FUN_00b398e0(void)
+undefined4 hkDefaultToiResourceMgr::vf03(void)
 
 {
   return 0;
@@ -47989,24 +48015,24 @@ undefined4 FUN_00b398e0(void)
 
 
 
-// 00b39900  FUN_00b39900
+// 00b39900  hkDefaultToiResourceMgr::ctor_dtor
 
-void FUN_00b39900(void)
+void hkDefaultToiResourceMgr::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkDefaultToiResourceMgr::vftable;
+  *in_ECX = vftable;
   in_ECX[2] = 0x20000;
   return;
 }
 
 
 
-// 00b39920  FUN_00b39920
+// 00b39920  hkDefaultToiResourceMgr::vf02
 
-undefined4 FUN_00b39920(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
+undefined4 hkDefaultToiResourceMgr::vf02(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
 
 {
   uint uVar1;
@@ -48040,9 +48066,9 @@ undefined4 FUN_00b39920(undefined4 param_1,undefined4 param_2,undefined4 *param_
 
 
 
-// 00b39990  FUN_00b39990
+// 00b39990  hkDefaultToiResourceMgr::vf05
 
-void FUN_00b39990(undefined4 param_1,undefined4 param_2,int param_3)
+void hkDefaultToiResourceMgr::vf05(undefined4 param_1,undefined4 param_2,int param_3)
 
 {
   int iVar1;
@@ -48059,9 +48085,9 @@ void FUN_00b39990(undefined4 param_1,undefined4 param_2,int param_3)
 
 
 
-// 00b399e0  FUN_00b399e0
+// 00b399e0  hkToiResourceMgr::vf03
 
-undefined4 FUN_00b399e0(void)
+undefined4 hkToiResourceMgr::vf03(void)
 
 {
   return 0;
@@ -48069,9 +48095,9 @@ undefined4 FUN_00b399e0(void)
 
 
 
-// 00b399f0  FUN_00b399f0
+// 00b399f0  hkToiResourceMgr::vf04
 
-undefined4 FUN_00b399f0(void)
+undefined4 hkToiResourceMgr::vf04(void)
 
 {
   return 1;
@@ -48079,9 +48105,9 @@ undefined4 FUN_00b399f0(void)
 
 
 
-// 00b39a00  FUN_00b39a00
+// 00b39a00  hkToiResourceMgr::vf00
 
-void FUN_00b39a00(byte param_1)
+void hkToiResourceMgr::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -48096,9 +48122,9 @@ void FUN_00b39a00(byte param_1)
 
 
 
-// 00b39a40  FUN_00b39a40
+// 00b39a40  hkDefaultToiResourceMgr::vf00
 
-void FUN_00b39a40(byte param_1)
+void hkDefaultToiResourceMgr::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;

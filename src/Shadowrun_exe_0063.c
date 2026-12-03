@@ -1,14 +1,14 @@
 // Ghidra decompile of Shadowrun.exe - chunk 63
 
-// 00bdb560  FUN_00bdb560
+// 00bdb560  hkOffsetOnlyStreamWriter::ctor_dtor
 
-void FUN_00bdb560(void)
+void hkOffsetOnlyStreamWriter::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkOffsetOnlyStreamWriter::vftable;
+  *in_ECX = vftable;
   in_ECX[2] = 0;
   in_ECX[3] = 0;
   return;
@@ -16,9 +16,9 @@ void FUN_00bdb560(void)
 
 
 
-// 00bdb580  FUN_00bdb580
+// 00bdb580  hkOffsetOnlyStreamWriter::vf00
 
-void FUN_00bdb580(byte param_1)
+void hkOffsetOnlyStreamWriter::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -33,9 +33,9 @@ void FUN_00bdb580(byte param_1)
 
 
 
-// 00bdb5c0  FUN_00bdb5c0
+// 00bdb5c0  hkSimpleWorldRayCaster::vf01
 
-float10 FUN_00bdb5c0(int param_1,int param_2)
+float10 hkSimpleWorldRayCaster::vf01(int param_1,int param_2)
 
 {
   float fVar1;
@@ -543,9 +543,9 @@ void FUN_00bdbf20(int *param_1,int param_2)
 
 
 
-// 00bdbf60  FUN_00bdbf60
+// 00bdbf60  hkNullBroadPhaseListener::ctor_dtor
 
-void FUN_00bdbf60(void)
+void hkNullBroadPhaseListener::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -556,7 +556,7 @@ void FUN_00bdbf60(void)
   puVar1 = (undefined4 *)FUN_00a49c70(8,0x1f);
   *(undefined2 *)(puVar1 + 1) = 8;
   *(undefined2 *)((int)puVar1 + 6) = 1;
-  *puVar1 = hkNullBroadPhaseListener::vftable;
+  *puVar1 = vftable;
   *(undefined4 **)(in_ECX + 0x100) = puVar1;
   puVar1 = (undefined4 *)(in_ECX + 8);
   iVar2 = 8;
@@ -615,7 +615,7 @@ void FUN_00bdc000(int *param_1,int *param_2)
     else {
       piVar4[8] = uVar5;
     }
-    FUN_00a4ca80(local_10,iVar8);
+    w_memset(local_10,iVar8);
     iVar8 = 0;
     if (0 < param_1[1]) {
       do {
@@ -772,9 +772,9 @@ void FUN_00bdc000(int *param_1,int *param_2)
 
 
 
-// 00bdc3d0  FUN_00bdc3d0
+// 00bdc3d0  hkNullBroadPhaseListener::vf00
 
-void FUN_00bdc3d0(byte param_1)
+void hkNullBroadPhaseListener::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -789,9 +789,9 @@ void FUN_00bdc3d0(byte param_1)
 
 
 
-// 00bdc4d0  FUN_00bdc4d0
+// 00bdc4d0  hkWorldLinearCaster::vf01
 
-float10 FUN_00bdc4d0(int param_1)
+float10 hkWorldLinearCaster::vf01(int param_1)
 
 {
   int iVar1;
@@ -957,9 +957,9 @@ void FUN_00bdc760(float param_1,float param_2)
 
 
 
-// 00bdc980  FUN_00bdc980
+// 00bdc980  hkNullBroadPhaseListener::vf02
 
-void FUN_00bdc980(void)
+void hkNullBroadPhaseListener::vf02(void)
 
 {
   return;
@@ -967,9 +967,9 @@ void FUN_00bdc980(void)
 
 
 
-// 00bdc990  FUN_00bdc990
+// 00bdc990  hkNullBroadPhaseListener::vf03
 
-void FUN_00bdc990(void)
+void hkNullBroadPhaseListener::vf03(void)
 
 {
   return;
@@ -26079,7 +26079,7 @@ undefined4 FUN_00c1cb60(int param_1)
         pcVar3 = (char *)(0xfe - ((int)pcVar3 - (int)(local_100 + 1)));
       }
       strncat(local_100,(&PTR_s_Constraint_Solver_011666f0)[param_1],(size_t)pcVar3);
-      FUN_00a4abb0(local_100);
+      hkErrStream::ctor_dtor(local_100);
     }
     pcVar3 = pcVar6 + 2;
     cVar2 = pcVar6[2];
@@ -26099,25 +26099,28 @@ undefined4 FUN_00c1cb60(int param_1)
     }
     if (((uVar5 ^ uVar1) & 0x7fffffff) == 0x2e4e2fdf) {
       if ((param_1 != 0) && (local_104 - 6U < 4)) {
-        FUN_00a4abb0(
-                    "Product mismatch: Prime keyvalue detected in non prime keycode.\nPlease check your keycode or contact your Havok Account Manager."
-                    );
+        hkErrStream::ctor_dtor
+                  (
+                  "Product mismatch: Prime keyvalue detected in non prime keycode.\nPlease check your keycode or contact your Havok Account Manager."
+                  );
         return 0;
       }
       if ((param_1 == 4) || (local_104 < 10)) {
         return 1;
       }
-      FUN_00a4abb0(
-                  "Product mismatch: FX keyvalue detected in non FX keycode.\nPlease check your keycode or contact your Havok Account Manager."
-                  );
+      hkErrStream::ctor_dtor
+                (
+                "Product mismatch: FX keyvalue detected in non FX keycode.\nPlease check your keycode or contact your Havok Account Manager."
+                );
       return 0;
     }
     local_104 = local_104 + 1;
   } while (local_104 < 0xc);
 LAB_00c1cd95:
-  FUN_00a4abb0(
-              "Havok Physics evaluation key has expired or is invalid.\nPlease contact Havok.com for an extension.\nNo simulation possible."
-              );
+  hkErrStream::ctor_dtor
+            (
+            "Havok Physics evaluation key has expired or is invalid.\nPlease contact Havok.com for an extension.\nNo simulation possible."
+            );
   return 0;
 }
 
@@ -27860,9 +27863,9 @@ void FUN_00c1f810(float *param_1,int param_2,int param_3,float *param_4)
 
 
 
-// 00c213b0  FUN_00c213b0
+// 00c213b0  w__time64
 
-__time64_t FUN_00c213b0(void)
+__time64_t w__time64(void)
 
 {
   __time64_t _Var1;
@@ -27892,9 +27895,9 @@ void FUN_00c213c0(void)
 
 
 
-// 00c213e0  FUN_00c213e0
+// 00c213e0  hkBinaryAction::vf05
 
-void FUN_00c213e0(void)
+void hkBinaryAction::vf05(void)
 
 {
   int in_ECX;
@@ -27956,9 +27959,9 @@ void FUN_00c21450(undefined4 param_1)
 
 
 
-// 00c214a0  FUN_00c214a0
+// 00c214a0  hkBinaryAction::ctor_dtor
 
-void FUN_00c214a0(int param_1,int param_2,undefined4 param_3)
+void hkBinaryAction::ctor_dtor(int param_1,int param_2,undefined4 param_3)
 
 {
   undefined4 *in_ECX;
@@ -27968,7 +27971,7 @@ void FUN_00c214a0(int param_1,int param_2,undefined4 param_3)
   in_ECX[2] = 0;
   in_ECX[3] = 0;
   in_ECX[5] = 0;
-  *in_ECX = hkBinaryAction::vftable;
+  *in_ECX = vftable;
   in_ECX[6] = param_1;
   in_ECX[7] = param_2;
   if (param_2 == 0) {
@@ -27987,9 +27990,9 @@ LAB_00c214ec:
 
 
 
-// 00c21500  FUN_00c21500
+// 00c21500  hkBaseObject::ctor_dtor
 
-void FUN_00c21500(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
@@ -28003,15 +28006,15 @@ void FUN_00c21500(void)
     FUN_00ac1820();
     in_ECX[7] = 0;
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00c21540  FUN_00c21540
+// 00c21540  hkBinaryAction::vf03
 
-void FUN_00c21540(int *param_1)
+void hkBinaryAction::vf03(int *param_1)
 
 {
   int in_ECX;
@@ -28031,9 +28034,9 @@ void FUN_00c21540(int *param_1)
 
 
 
-// 00c215a0  FUN_00c215a0
+// 00c215a0  hkUnaryAction::vf05
 
-void FUN_00c215a0(void)
+void hkUnaryAction::vf05(void)
 
 {
   int in_ECX;
@@ -28071,9 +28074,9 @@ void FUN_00c215c0(undefined4 param_1)
 
 
 
-// 00c21610  FUN_00c21610
+// 00c21610  hkUnaryAction::ctor_dtor
 
-void FUN_00c21610(int param_1,undefined4 param_2)
+void hkUnaryAction::ctor_dtor(int param_1,undefined4 param_2)
 
 {
   undefined4 *in_ECX;
@@ -28083,7 +28086,7 @@ void FUN_00c21610(int param_1,undefined4 param_2)
   in_ECX[2] = 0;
   in_ECX[3] = 0;
   in_ECX[5] = 0;
-  *in_ECX = hkUnaryAction::vftable;
+  *in_ECX = vftable;
   in_ECX[6] = param_1;
   if (param_1 != 0) {
     FUN_00ac1810();
@@ -28093,9 +28096,9 @@ void FUN_00c21610(int param_1,undefined4 param_2)
 
 
 
-// 00c21650  FUN_00c21650
+// 00c21650  hkBaseObject::ctor_dtor
 
-void FUN_00c21650(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
@@ -28105,15 +28108,15 @@ void FUN_00c21650(void)
     FUN_00ac1820();
     in_ECX[6] = 0;
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00c21680  FUN_00c21680
+// 00c21680  hkUnaryAction::vf03
 
-void FUN_00c21680(int *param_1)
+void hkUnaryAction::vf03(int *param_1)
 
 {
   int in_ECX;
@@ -28714,7 +28717,7 @@ void FUN_00c22cbc(void)
 
 
 
-// 00c22cbe  strncat
+// 00c22cbe  MSVCR80.DLL::strncat
 // (thunk/external - skipped)
 
 // 00e2a410  Unwind@00e2a410
@@ -28788,7 +28791,7 @@ void Unwind_00e2a49c(void)
 void Unwind_00e2a4e0(void)
 
 {
-  FUN_004e4ed0();
+  Adept::MainThread::ctor_dtor();
   return;
 }
 
@@ -28832,7 +28835,7 @@ void Unwind_00e2a501(void)
 void Unwind_00e2a50c(void)
 
 {
-  thunk_FUN_00408300();
+  srPCRenderThread::ctor_dtor();
   return;
 }
 
@@ -28843,7 +28846,7 @@ void Unwind_00e2a50c(void)
 void Unwind_00e2a517(void)
 
 {
-  FUN_0047c060();
+  IO::LoaderThread::ctor_dtor();
   return;
 }
 
@@ -28854,7 +28857,7 @@ void Unwind_00e2a517(void)
 void Unwind_00e2a522(void)
 
 {
-  FUN_0047c060();
+  IO::LoaderThread::ctor_dtor();
   return;
 }
 
@@ -28889,7 +28892,7 @@ void Unwind_00e2a53b(void)
 void Unwind_00e2a549(void)
 
 {
-  FUN_00674cb0();
+  PC::DInput::ctor_dtor();
   return;
 }
 
@@ -28900,7 +28903,7 @@ void Unwind_00e2a549(void)
 void Unwind_00e2a554(void)
 
 {
-  FUN_0071d830();
+  sr::srResourceManager::ctor_dtor();
   return;
 }
 
@@ -28911,7 +28914,7 @@ void Unwind_00e2a554(void)
 void Unwind_00e2a55f(void)
 
 {
-  FUN_00723d80();
+  sr::ObjectManager::ctor_dtor();
   return;
 }
 
@@ -28922,7 +28925,7 @@ void Unwind_00e2a55f(void)
 void Unwind_00e2a56a(void)
 
 {
-  FUN_0067daa0();
+  PCNetwork::PCNetworkManager::ctor_dtor();
   return;
 }
 
@@ -28977,7 +28980,7 @@ void Unwind_00e2a596(void)
 void Unwind_00e2a5a1(void)
 
 {
-  FUN_005822c0();
+  Generic::TriggeredThread::ctor_dtor();
   return;
 }
 
@@ -28988,7 +28991,7 @@ void Unwind_00e2a5a1(void)
 void Unwind_00e2a5ac(void)
 
 {
-  FUN_00584180();
+  Generic::TriggeredThread::ctor_dtor();
   return;
 }
 
@@ -28999,7 +29002,7 @@ void Unwind_00e2a5ac(void)
 void Unwind_00e2a5b7(void)
 
 {
-  FUN_00584f10();
+  Generic::TriggeredThread::ctor_dtor();
   return;
 }
 
@@ -29010,7 +29013,7 @@ void Unwind_00e2a5b7(void)
 void Unwind_00e2a5c2(void)
 
 {
-  FUN_004d9790();
+  Generic::TriggeredThread::ctor_dtor();
   return;
 }
 
@@ -29032,7 +29035,7 @@ void Unwind_00e2a5cd(void)
 void Unwind_00e2a5d8(void)
 
 {
-  FUN_00480200();
+  Generic::WorkerThread::ctor_dtor();
   return;
 }
 
@@ -29043,7 +29046,7 @@ void Unwind_00e2a5d8(void)
 void Unwind_00e2a5e3(void)
 
 {
-  FUN_00480200();
+  Generic::WorkerThread::ctor_dtor();
   return;
 }
 
@@ -29054,7 +29057,7 @@ void Unwind_00e2a5e3(void)
 void Unwind_00e2a5ee(void)
 
 {
-  FUN_00480200();
+  Generic::WorkerThread::ctor_dtor();
   return;
 }
 
@@ -29076,7 +29079,7 @@ void Unwind_00e2a5f9(void)
 void Unwind_00e2a604(void)
 
 {
-  FUN_00480200();
+  Generic::WorkerThread::ctor_dtor();
   return;
 }
 
@@ -29098,7 +29101,7 @@ void Unwind_00e2a60f(void)
 void Unwind_00e2a61a(void)
 
 {
-  FUN_004d9ba0();
+  Generic::TriggeredThread::ctor_dtor();
   return;
 }
 
@@ -29415,7 +29418,7 @@ void Unwind_00e2aa50(void)
 void Unwind_00e2aa80(void)
 
 {
-  FUN_0073b620();
+  sr::XUICommand::ctor_dtor();
   return;
 }
 
@@ -29867,7 +29870,7 @@ void Unwind_00e2aeb0(void)
 void Unwind_00e2aee0(void)
 
 {
-  FUN_00408fb0();
+  CXuiModule::ctor_dtor();
   return;
 }
 
@@ -29911,7 +29914,7 @@ void Unwind_00e2af01(void)
 void Unwind_00e2af30(void)
 
 {
-  FUN_00408fb0();
+  CXuiModule::ctor_dtor();
   return;
 }
 
@@ -30255,7 +30258,7 @@ void Unwind_00e2b2a0(void)
 void Unwind_00e2b2d0(void)
 
 {
-  FUN_0044f660();
+  CSRInGameScene::ctor_dtor();
   return;
 }
 
@@ -30266,7 +30269,7 @@ void Unwind_00e2b2d0(void)
 void Unwind_00e2b300(void)
 
 {
-  FUN_0044f660();
+  CSRInGameScene::ctor_dtor();
   return;
 }
 
@@ -30277,7 +30280,7 @@ void Unwind_00e2b300(void)
 void Unwind_00e2b330(void)
 
 {
-  FUN_0044f660();
+  CSRInGameScene::ctor_dtor();
   return;
 }
 
@@ -30299,7 +30302,7 @@ void Unwind_00e2b338(void)
 void Unwind_00e2b360(void)
 
 {
-  FUN_0044f660();
+  CSRInGameScene::ctor_dtor();
   return;
 }
 

@@ -1,15 +1,16 @@
 // Ghidra decompile of Shadowrun.exe - chunk 54
 
-// 00abda60  FUN_00abda60
+// 00abda60  hkConstraintInstance::ctor_dtor
 
-void FUN_00abda60(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined1 param_4)
+void hkConstraintInstance::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined1 param_4)
 
 {
   short *psVar1;
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkConstraintInstance::vftable;
+  *in_ECX = vftable;
   in_ECX[2] = 0;
   in_ECX[3] = param_3;
   *(undefined1 *)(in_ECX + 7) = param_4;
@@ -33,15 +34,15 @@ void FUN_00abda60(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00abdad0  FUN_00abdad0
+// 00abdad0  hkConstraintInstance::ctor_dtor
 
-void FUN_00abdad0(undefined1 param_1)
+void hkConstraintInstance::ctor_dtor(undefined1 param_1)
 
 {
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkConstraintInstance::vftable;
+  *in_ECX = vftable;
   in_ECX[2] = 0;
   in_ECX[4] = 0;
   *(undefined1 *)(in_ECX + 7) = param_1;
@@ -70,9 +71,9 @@ void FUN_00abdb00(undefined1 param_1)
 
 
 
-// 00abdb20  FUN_00abdb20
+// 00abdb20  hkConstraintInstance::vf03
 
-void FUN_00abdb20(int param_1)
+void hkConstraintInstance::vf03(int param_1)
 
 {
   int in_ECX;
@@ -96,7 +97,8 @@ void FUN_00abdb90(undefined4 param_1,undefined4 param_2)
   TlsGetValue(DAT_0195b754);
   iVar1 = FUN_00a49c70(0x2c,0x2a);
   *(undefined2 *)(iVar1 + 4) = 0x2c;
-  FUN_00abda60(param_1,param_2,*(undefined4 *)(in_ECX + 0xc),*(undefined1 *)(in_ECX + 0x1c));
+  hkConstraintInstance::ctor_dtor
+            (param_1,param_2,*(undefined4 *)(in_ECX + 0xc),*(undefined1 *)(in_ECX + 0x1c));
   return;
 }
 
@@ -129,9 +131,9 @@ void FUN_00abdbd0(void)
 
 
 
-// 00abdc40  FUN_00abdc40
+// 00abdc40  hkConstraintInstance::vf05
 
-undefined4 FUN_00abdc40(void)
+undefined4 hkConstraintInstance::vf05(void)
 
 {
   return 0;
@@ -139,14 +141,14 @@ undefined4 FUN_00abdc40(void)
 
 
 
-// 00abdcc0  FUN_00abdcc0
+// 00abdcc0  hkConstraintInstance::vf00
 
-void FUN_00abdcc0(byte param_1)
+void hkConstraintInstance::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00abda10();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x2a);
@@ -156,9 +158,9 @@ void FUN_00abdcc0(byte param_1)
 
 
 
-// 00abdd30  FUN_00abdd30
+// 00abdd30  hkConstraintChainInstanceAction::vf02
 
-void FUN_00abdd30(void)
+void hkConstraintChainInstanceAction::vf02(void)
 
 {
   return;
@@ -166,9 +168,9 @@ void FUN_00abdd30(void)
 
 
 
-// 00abdd40  FUN_00abdd40
+// 00abdd40  hkConstraintChainInstanceAction::vf06
 
-undefined4 FUN_00abdd40(void)
+undefined4 hkConstraintChainInstanceAction::vf06(void)
 
 {
   return 0;
@@ -176,9 +178,9 @@ undefined4 FUN_00abdd40(void)
 
 
 
-// 00abdd50  FUN_00abdd50
+// 00abdd50  hkConstraintChainInstanceAction::vf05
 
-void FUN_00abdd50(void)
+void hkConstraintChainInstanceAction::vf05(void)
 
 {
   int in_ECX;
@@ -191,9 +193,9 @@ void FUN_00abdd50(void)
 
 
 
-// 00abdd90  FUN_00abdd90
+// 00abdd90  hkConstraintChainInstanceAction::vf03
 
-void FUN_00abdd90(int *param_1)
+void hkConstraintChainInstanceAction::vf03(int *param_1)
 
 {
   uint uVar1;
@@ -230,9 +232,9 @@ void FUN_00abdd90(int *param_1)
 
 
 
-// 00abde90  FUN_00abde90
+// 00abde90  hkAction::vf04
 
-void FUN_00abde90(void)
+void hkAction::vf04(void)
 
 {
   return;
@@ -240,9 +242,9 @@ void FUN_00abde90(void)
 
 
 
-// 00abdef0  FUN_00abdef0
+// 00abdef0  hkAction::vf00
 
-void FUN_00abdef0(byte param_1)
+void hkAction::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -257,9 +259,9 @@ void FUN_00abdef0(byte param_1)
 
 
 
-// 00abdf30  FUN_00abdf30
+// 00abdf30  hkConstraintChainInstanceAction::vf00
 
-void FUN_00abdf30(byte param_1)
+void hkConstraintChainInstanceAction::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -312,9 +314,9 @@ void FUN_00abdf70(int *param_1)
 
 
 
-// 00abe030  FUN_00abe030
+// 00abe030  hkConstraintChainInstance::vf03
 
-void FUN_00abe030(int param_1)
+void hkConstraintChainInstance::vf03(int param_1)
 
 {
   int *piVar1;
@@ -359,15 +361,15 @@ void FUN_00abe080(undefined4 param_1)
 
 
 
-// 00abe110  FUN_00abe110
+// 00abe110  hkConstraintChainInstanceAction::ctor_dtor
 
-void FUN_00abe110(int param_1)
+void hkConstraintChainInstanceAction::ctor_dtor(int param_1)
 
 {
   undefined4 *puVar1;
   undefined4 *in_ECX;
   
-  FUN_00abdad0(1);
+  hkConstraintInstance::ctor_dtor(1);
   *in_ECX = hkConstraintChainInstance::vftable;
   in_ECX[0xb] = 0;
   in_ECX[0xc] = 0;
@@ -387,16 +389,16 @@ void FUN_00abe110(int param_1)
   puVar1[6] = in_ECX;
   *(undefined2 *)(puVar1 + 1) = 0x1c;
   *(undefined2 *)((int)puVar1 + 6) = 1;
-  *puVar1 = hkConstraintChainInstanceAction::vftable;
+  *puVar1 = vftable;
   in_ECX[0xe] = puVar1;
   return;
 }
 
 
 
-// 00abe190  FUN_00abe190
+// 00abe190  hkConstraintChainInstance::ctor_dtor
 
-void FUN_00abe190(void)
+void hkConstraintChainInstance::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -404,7 +406,7 @@ void FUN_00abe190(void)
   int iVar2;
   
   iVar2 = 0;
-  *in_ECX = hkConstraintChainInstance::vftable;
+  *in_ECX = vftable;
   if (0 < (int)in_ECX[0xc]) {
     do {
       FUN_00ac1820();
@@ -422,7 +424,7 @@ void FUN_00abe190(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[0xb],iVar2 * 4,0x15);
   }
-  FUN_00abda10();
+  hkBaseObject::ctor_dtor();
   return;
 }
 
@@ -445,9 +447,9 @@ void FUN_00abe280(undefined4 *param_1)
 
 
 
-// 00abe310  FUN_00abe310
+// 00abe310  hkConstraintChainInstance::vf05
 
-undefined4 FUN_00abe310(void)
+undefined4 hkConstraintChainInstance::vf05(void)
 
 {
   return 1;
@@ -455,14 +457,14 @@ undefined4 FUN_00abe310(void)
 
 
 
-// 00abe340  FUN_00abe340
+// 00abe340  hkConstraintChainInstance::vf00
 
-void FUN_00abe340(byte param_1)
+void hkConstraintChainInstance::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00abe190();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x2a);
@@ -472,9 +474,9 @@ void FUN_00abe340(byte param_1)
 
 
 
-// 00abe3f0  FUN_00abe3f0
+// 00abe3f0  hkCallbackConstraintMotor::vf02
 
-void FUN_00abe3f0(void)
+void hkCallbackConstraintMotor::vf02(void)
 
 {
   int iVar1;
@@ -483,15 +485,15 @@ void FUN_00abe3f0(void)
   TlsGetValue(DAT_0195b754);
   iVar1 = FUN_00a49c70(0x28,0x2a);
   *(undefined2 *)(iVar1 + 4) = 0x28;
-  FUN_00abe4b0(in_ECX);
+  hkConstraintMotor::ctor_dtor(in_ECX);
   return;
 }
 
 
 
-// 00abe470  FUN_00abe470
+// 00abe470  hkCallbackConstraintMotor::vf00
 
-void FUN_00abe470(byte param_1)
+void hkCallbackConstraintMotor::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -506,16 +508,16 @@ void FUN_00abe470(byte param_1)
 
 
 
-// 00abe4b0  FUN_00abe4b0
+// 00abe4b0  hkConstraintMotor::ctor_dtor
 
-void FUN_00abe4b0(int param_1)
+void hkConstraintMotor::ctor_dtor(int param_1)
 
 {
   undefined4 uVar1;
   undefined1 uVar2;
   undefined4 *in_ECX;
   
-  *in_ECX = hkConstraintMotor::vftable;
+  *in_ECX = vftable;
   *(undefined2 *)((int)in_ECX + 6) = 1;
   uVar2 = *(undefined1 *)(param_1 + 8);
   *in_ECX = hkLimitedForceConstraintMotor::vftable;
@@ -534,9 +536,9 @@ void FUN_00abe4b0(int param_1)
 
 
 
-// 00abe520  FUN_00abe520
+// 00abe520  CustomCachingShapePhantom::vf04
 
-undefined4 FUN_00abe520(void)
+undefined4 CustomCachingShapePhantom::vf04(void)
 
 {
   return 2;
@@ -544,9 +546,9 @@ undefined4 FUN_00abe520(void)
 
 
 
-// 00abe530  FUN_00abe530
+// 00abe530  CustomCachingShapePhantom::vf0D
 
-void FUN_00abe530(undefined4 param_1)
+void CustomCachingShapePhantom::vf0D(undefined4 param_1)
 
 {
   undefined4 *puVar1;
@@ -577,9 +579,9 @@ void FUN_00abe530(undefined4 param_1)
 
 
 
-// 00abe5a0  FUN_00abe5a0
+// 00abe5a0  CustomCachingShapePhantom::vf0E
 
-void FUN_00abe5a0(int param_1)
+void CustomCachingShapePhantom::vf0E(int param_1)
 
 {
   undefined4 *puVar1;
@@ -611,9 +613,9 @@ void FUN_00abe5a0(int param_1)
 
 
 
-// 00abe620  FUN_00abe620
+// 00abe620  CustomCachingShapePhantom::vf07
 
-void FUN_00abe620(undefined1 *param_1,int param_2)
+void CustomCachingShapePhantom::vf07(undefined1 *param_1,int param_2)
 
 {
   int iVar1;
@@ -638,9 +640,9 @@ void FUN_00abe620(undefined1 *param_1,int param_2)
 
 
 
-// 00abe670  FUN_00abe670
+// 00abe670  hkCachingShapePhantom::vf08
 
-void FUN_00abe670(int *param_1)
+void hkCachingShapePhantom::vf08(int *param_1)
 
 {
   int *piVar1;
@@ -683,9 +685,9 @@ void FUN_00abe670(int *param_1)
 
 
 
-// 00abe720  FUN_00abe720
+// 00abe720  CustomCachingShapePhantom::vf0A
 
-void FUN_00abe720(void)
+void CustomCachingShapePhantom::vf0A(void)
 
 {
   undefined4 *puVar1;
@@ -720,9 +722,10 @@ void FUN_00abe720(void)
 
 
 
-// 00abe7b0  FUN_00abe7b0
+// 00abe7b0  CustomCachingShapePhantom::vf0C
 
-void FUN_00abe7b0(float *param_1,float *param_2,undefined4 param_3,undefined4 param_4)
+void CustomCachingShapePhantom::vf0C
+               (float *param_1,float *param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined4 *puVar1;
@@ -849,9 +852,9 @@ void FUN_00abe7b0(float *param_1,float *param_2,undefined4 param_3,undefined4 pa
 
 
 
-// 00abea80  FUN_00abea80
+// 00abea80  hkCachingShapePhantom::vf06
 
-void FUN_00abea80(int *param_1)
+void hkCachingShapePhantom::vf06(int *param_1)
 
 {
   undefined4 *puVar1;
@@ -894,16 +897,16 @@ void FUN_00abea80(int *param_1)
 
 
 
-// 00abeb50  FUN_00abeb50
+// 00abeb50  CustomCachingShapePhantom::vf01
 
-void FUN_00abeb50(int *param_1)
+void CustomCachingShapePhantom::vf01(int *param_1)
 
 {
   int in_ECX;
   int iVar1;
   
   (**(code **)(*param_1 + 4))("CachngPhantm",2);
-  FUN_00ac3ff0(param_1);
+  hkPhantom::vf01(param_1);
   if (-1 < *(int *)(in_ECX + 0x138)) {
     (**(code **)(*param_1 + 8))
               ("AgentPtr",8,*(undefined4 *)(in_ECX + 0x130),*(int *)(in_ECX + 0x134) * 8,
@@ -923,20 +926,20 @@ void FUN_00abeb50(int *param_1)
 
 
 
-// 00abec00  FUN_00abec00
+// 00abec00  hkCachingShapePhantom::ctor_dtor
 
-void FUN_00abec00(undefined4 *param_1)
+void hkCachingShapePhantom::ctor_dtor(undefined4 *param_1)
 
 {
   if (param_1 != (undefined4 *)0x0) {
-    FUN_00ac1b60(1);
+    hkWorldObject::ctor_dtor(1);
     param_1[0x16] = 0;
     param_1[0x17] = 0;
     param_1[0x18] = 0x80000000;
     param_1[0x19] = 0;
     param_1[0x1a] = 0;
     param_1[0x1b] = 0x80000000;
-    *param_1 = hkCachingShapePhantom::vftable;
+    *param_1 = vftable;
     param_1[0x4c] = 0;
     param_1[0x4d] = 0;
     param_1[0x4e] = 0x80000000;
@@ -946,26 +949,26 @@ void FUN_00abec00(undefined4 *param_1)
 
 
 
-// 00abec50  FUN_00abec50
+// 00abec50  hkCachingShapePhantom::ctor_dtor
 
-undefined ** FUN_00abec50(void)
+undefined ** hkCachingShapePhantom::ctor_dtor(void)
 
 {
-  FUN_00ac1b60(0);
-  return hkCachingShapePhantom::vftable;
+  hkWorldObject::ctor_dtor(0);
+  return vftable;
 }
 
 
 
-// 00abec80  FUN_00abec80
+// 00abec80  hkCachingShapePhantom::ctor_dtor
 
-void FUN_00abec80(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void hkCachingShapePhantom::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 *in_ECX;
   
-  FUN_00aaec10(param_1,param_2);
-  *in_ECX = hkCachingShapePhantom::vftable;
+  hkShapePhantom::ctor_dtor(param_1,param_2);
+  *in_ECX = vftable;
   in_ECX[0x4c] = 0;
   in_ECX[0x4d] = 0;
   in_ECX[0x4e] = 0x80000000;
@@ -975,9 +978,9 @@ void FUN_00abec80(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00abecc0  FUN_00abecc0
+// 00abecc0  hkConstraintOwner::ctor_dtor
 
-void FUN_00abecc0(void)
+void hkConstraintOwner::ctor_dtor(void)
 
 {
   int iVar1;
@@ -988,7 +991,7 @@ void FUN_00abecc0(void)
   iVar1 = in_ECX[0x4d];
   *in_ECX = hkCachingShapePhantom::vftable;
   local_12 = 1;
-  local_18 = hkConstraintOwner::vftable;
+  local_18 = vftable;
   while (iVar1 = iVar1 + -1, -1 < iVar1) {
     (**(code **)(**(int **)(in_ECX[0x4c] + iVar1 * 8) + 0x18))(&local_18);
   }
@@ -998,15 +1001,15 @@ void FUN_00abecc0(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[0x4c],iVar1 * 8,0x15);
   }
-  FUN_00ac4060();
+  hkPhantom::ctor_dtor();
   return;
 }
 
 
 
-// 00abed60  FUN_00abed60
+// 00abed60  CustomCachingShapePhantom::vf09
 
-undefined4 * FUN_00abed60(void)
+undefined4 * CustomCachingShapePhantom::vf09(void)
 
 {
   uint uVar1;
@@ -1021,7 +1024,7 @@ undefined4 * FUN_00abed60(void)
   puVar2 = (undefined4 *)FUN_00a49c70(0x140,0x2f);
   *(undefined2 *)(puVar2 + 1) = 0x140;
   uVar3 = *(undefined4 *)(in_ECX + 0x2c);
-  FUN_00aaec10(*(undefined4 *)(in_ECX + 0x10),in_ECX + 0x70);
+  hkShapePhantom::ctor_dtor(*(undefined4 *)(in_ECX + 0x10),in_ECX + 0x70);
   *puVar2 = hkCachingShapePhantom::vftable;
   puVar2[0x4c] = 0;
   puVar2[0x4d] = 0;
@@ -1077,9 +1080,9 @@ undefined4 * FUN_00abed60(void)
 
 
 
-// 00abeed0  FUN_00abeed0
+// 00abeed0  CustomCachingShapePhantom::vf0B
 
-void FUN_00abeed0(void)
+void CustomCachingShapePhantom::vf0B(void)
 
 {
   int iVar1;
@@ -1095,15 +1098,15 @@ void FUN_00abeed0(void)
     *(undefined4 *)(in_ECX + 0x134) = 0;
     *(uint *)(in_ECX + 0x138) = *(uint *)(in_ECX + 0x138) & 0xc0000000 | 0x80000000;
   }
-  thunk_FUN_00ac40e0();
+  hkPhantom::vf0B();
   return;
 }
 
 
 
-// 00abef60  FUN_00abef60
+// 00abef60  hkConstraintOwner::vf02
 
-void FUN_00abef60(void)
+void hkConstraintOwner::vf02(void)
 
 {
   return;
@@ -1111,19 +1114,9 @@ void FUN_00abef60(void)
 
 
 
-// 00abef70  FUN_00abef70
+// 00abef70  hkConstraintOwner::vf03
 
-void FUN_00abef70(void)
-
-{
-  return;
-}
-
-
-
-// 00abef80  FUN_00abef80
-
-void FUN_00abef80(void)
+void hkConstraintOwner::vf03(void)
 
 {
   return;
@@ -1131,9 +1124,19 @@ void FUN_00abef80(void)
 
 
 
-// 00abef90  FUN_00abef90
+// 00abef80  hkConstraintOwner::vf04
 
-void FUN_00abef90(void)
+void hkConstraintOwner::vf04(void)
+
+{
+  return;
+}
+
+
+
+// 00abef90  hkConstraintOwner::vf05
+
+void hkConstraintOwner::vf05(void)
 
 {
   return;
@@ -1159,9 +1162,9 @@ int FUN_00abf030(void)
 
 
 
-// 00abf100  FUN_00abf100
+// 00abf100  hkConstraintOwner::vf00
 
-void FUN_00abf100(byte param_1)
+void hkConstraintOwner::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -1197,14 +1200,14 @@ void FUN_00abf180(void)
 
 
 
-// 00abf230  FUN_00abf230
+// 00abf230  hkCachingShapePhantom::vf00
 
-void FUN_00abf230(byte param_1)
+void hkCachingShapePhantom::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00abecc0();
+  hkConstraintOwner::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x2f);
@@ -1214,9 +1217,9 @@ void FUN_00abf230(byte param_1)
 
 
 
-// 00abf290  FUN_00abf290
+// 00abf290  hkBreakableConstraintData::vf0A
 
-void FUN_00abf290(int param_1)
+void hkBreakableConstraintData::vf0A(int param_1)
 
 {
   int in_ECX;
@@ -1229,9 +1232,9 @@ void FUN_00abf290(int param_1)
 
 
 
-// 00abf2c0  FUN_00abf2c0
+// 00abf2c0  hkBreakableConstraintData::vf04
 
-void FUN_00abf2c0(undefined4 param_1,int *param_2)
+void hkBreakableConstraintData::vf04(undefined4 param_1,int *param_2)
 
 {
   int in_ECX;
@@ -1243,9 +1246,9 @@ void FUN_00abf2c0(undefined4 param_1,int *param_2)
 
 
 
-// 00abf2e0  FUN_00abf2e0
+// 00abf2e0  hkBreakableConstraintData::vf02
 
-undefined4 FUN_00abf2e0(undefined4 param_1)
+undefined4 hkBreakableConstraintData::vf02(undefined4 param_1)
 
 {
   int in_ECX;
@@ -1256,9 +1259,9 @@ undefined4 FUN_00abf2e0(undefined4 param_1)
 
 
 
-// 00abf300  FUN_00abf300
+// 00abf300  hkBreakableConstraintData::vf03
 
-undefined4 FUN_00abf300(void)
+undefined4 hkBreakableConstraintData::vf03(void)
 
 {
   return 0xc;
@@ -1266,15 +1269,15 @@ undefined4 FUN_00abf300(void)
 
 
 
-// 00abf390  FUN_00abf390
+// 00abf390  hkBreakableConstraintData::ctor_dtor
 
-void FUN_00abf390(void)
+void hkBreakableConstraintData::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkBreakableConstraintData::vftable;
+  *in_ECX = vftable;
   FUN_00ad3210(in_ECX[5]);
   FUN_00ad3210(in_ECX);
   return;
@@ -1282,9 +1285,9 @@ void FUN_00abf390(void)
 
 
 
-// 00abf3c0  FUN_00abf3c0
+// 00abf3c0  hkBaseObject::ctor_dtor
 
-void FUN_00abf3c0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -1297,15 +1300,15 @@ void FUN_00abf3c0(void)
      *(short *)((int)puVar1 + 6) == 0)) {
     (**(code **)*puVar1)(1);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00abf400  FUN_00abf400
+// 00abf400  hkBreakableConstraintData::vf09
 
-void FUN_00abf400(int param_1)
+void hkBreakableConstraintData::vf09(int param_1)
 
 {
   byte *pbVar1;
@@ -1418,9 +1421,9 @@ void FUN_00abf400(int param_1)
 
 
 
-// 00abf720  FUN_00abf720
+// 00abf720  hkBreakableConstraintData::vf07
 
-void FUN_00abf720(int param_1,undefined4 param_2)
+void hkBreakableConstraintData::vf07(int param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -1464,14 +1467,14 @@ void FUN_00abf720(int param_1,undefined4 param_2)
 
 
 
-// 00abf810  FUN_00abf810
+// 00abf810  hkBreakableConstraintData::ctor_dtor
 
-void FUN_00abf810(undefined4 *param_1)
+void hkBreakableConstraintData::ctor_dtor(undefined4 *param_1)
 
 {
   if (param_1 != (undefined4 *)0x0) {
     *(undefined2 *)((int)param_1 + 6) = 1;
-    *param_1 = hkBreakableConstraintData::vftable;
+    *param_1 = vftable;
     FUN_00ad3210(param_1[5]);
     FUN_00ad3210(param_1);
   }
@@ -1480,9 +1483,9 @@ void FUN_00abf810(undefined4 *param_1)
 
 
 
-// 00abf840  FUN_00abf840
+// 00abf840  hkBreakableConstraintData::ctor_dtor
 
-undefined ** FUN_00abf840(void)
+undefined ** hkBreakableConstraintData::ctor_dtor(void)
 
 {
   undefined **local_40;
@@ -1490,7 +1493,7 @@ undefined ** FUN_00abf840(void)
   undefined4 local_2c;
   
   local_3a = 1;
-  local_40 = hkBreakableConstraintData::vftable;
+  local_40 = vftable;
   FUN_00ad3210(local_2c);
   FUN_00ad3210(&local_40);
   return local_40;
@@ -1498,9 +1501,9 @@ undefined ** FUN_00abf840(void)
 
 
 
-// 00abf8b0  FUN_00abf8b0
+// 00abf8b0  hkBreakableConstraintData::vf08
 
-void FUN_00abf8b0(undefined1 *param_1)
+void hkBreakableConstraintData::vf08(undefined1 *param_1)
 
 {
   *param_1 = 1;
@@ -1509,16 +1512,16 @@ void FUN_00abf8b0(undefined1 *param_1)
 
 
 
-// 00abf8c0  FUN_00abf8c0
+// 00abf8c0  hkBreakableConstraintData::vf00
 
-void FUN_00abf8c0(byte param_1)
+void hkBreakableConstraintData::vf00(byte param_1)
 
 {
   undefined4 *puVar1;
   undefined4 *in_ECX;
   
   puVar1 = (undefined4 *)in_ECX[6];
-  *in_ECX = hkBreakableConstraintData::vftable;
+  *in_ECX = vftable;
   if ((*(short *)(puVar1 + 1) != 0) &&
      (*(short *)((int)puVar1 + 6) = *(short *)((int)puVar1 + 6) + -1,
      *(short *)((int)puVar1 + 6) == 0)) {
@@ -1534,9 +1537,9 @@ void FUN_00abf8c0(byte param_1)
 
 
 
-// 00abf930  FUN_00abf930
+// 00abf930  hkThinBoxMotion::vf02
 
-void FUN_00abf930(float param_1)
+void hkThinBoxMotion::vf02(float param_1)
 
 {
   int *in_ECX;
@@ -1547,15 +1550,15 @@ void FUN_00abf930(float param_1)
 
 
 
-// 00abf950  FUN_00abf950
+// 00abf950  hkBoxMotion::ctor_dtor
 
-void FUN_00abf950(undefined4 param_1,undefined4 param_2)
+void hkBoxMotion::ctor_dtor(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *in_ECX;
   
-  FUN_00aa3a20(param_1,param_2,0);
-  *in_ECX = hkBoxMotion::vftable;
+  hkMotion::ctor_dtor(param_1,param_2,0);
+  *in_ECX = vftable;
   in_ECX[0x34] = 0x3f800000;
   in_ECX[0x35] = 0x3f800000;
   in_ECX[0x36] = 0x3f800000;
@@ -1566,9 +1569,9 @@ void FUN_00abf950(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00abf990  FUN_00abf990
+// 00abf990  hkThinBoxMotion::vf04
 
-void FUN_00abf990(float *param_1)
+void hkThinBoxMotion::vf04(float *param_1)
 
 {
   float fVar1;
@@ -1599,9 +1602,9 @@ void FUN_00abf990(float *param_1)
 
 
 
-// 00abfa10  FUN_00abfa10
+// 00abfa10  hkThinBoxMotion::vf06
 
-void FUN_00abfa10(float *param_1)
+void hkThinBoxMotion::vf06(float *param_1)
 
 {
   float fVar1;
@@ -1619,9 +1622,9 @@ void FUN_00abfa10(float *param_1)
 
 
 
-// 00abfa70  FUN_00abfa70
+// 00abfa70  hkThinBoxMotion::vf08
 
-void FUN_00abfa70(undefined4 *param_1)
+void hkThinBoxMotion::vf08(undefined4 *param_1)
 
 {
   undefined4 uVar1;
@@ -1652,9 +1655,9 @@ void FUN_00abfa70(undefined4 *param_1)
 
 
 
-// 00abfae0  FUN_00abfae0
+// 00abfae0  hkThinBoxMotion::vf07
 
-void FUN_00abfae0(undefined4 *param_1)
+void hkThinBoxMotion::vf07(undefined4 *param_1)
 
 {
   undefined4 uVar1;
@@ -1672,9 +1675,9 @@ void FUN_00abfae0(undefined4 *param_1)
 
 
 
-// 00abfb30  FUN_00abfb30
+// 00abfb30  hkThinBoxMotion::vf09
 
-void FUN_00abfb30(void)
+void hkThinBoxMotion::vf09(void)
 
 {
   int in_ECX;
@@ -1712,9 +1715,9 @@ void FUN_00abfb30(void)
 
 
 
-// 00abfbf0  FUN_00abfbf0
+// 00abfbf0  hkThinBoxMotion::vf05
 
-void FUN_00abfbf0(float *param_1)
+void hkThinBoxMotion::vf05(float *param_1)
 
 {
   float fVar1;
@@ -1746,9 +1749,9 @@ void FUN_00abfbf0(float *param_1)
 
 
 
-// 00abfc70  FUN_00abfc70
+// 00abfc70  hkThinBoxMotion::vf15
 
-void FUN_00abfc70(float param_1,float *param_2)
+void hkThinBoxMotion::vf15(float param_1,float *param_2)
 
 {
   float fVar1;
@@ -1770,9 +1773,9 @@ void FUN_00abfc70(float param_1,float *param_2)
 
 
 
-// 00abfd00  FUN_00abfd00
+// 00abfd00  hkThinBoxMotion::vf14
 
-void FUN_00abfd00(float param_1,float *param_2,undefined4 param_3)
+void hkThinBoxMotion::vf14(float param_1,float *param_2,undefined4 param_3)
 
 {
   int *in_ECX;
@@ -1791,9 +1794,9 @@ void FUN_00abfd00(float param_1,float *param_2,undefined4 param_3)
 
 
 
-// 00abfd50  FUN_00abfd50
+// 00abfd50  hkThinBoxMotion::vf16
 
-void FUN_00abfd50(float param_1,float *param_2)
+void hkThinBoxMotion::vf16(float param_1,float *param_2)
 
 {
   int *in_ECX;
@@ -1812,9 +1815,9 @@ void FUN_00abfd50(float param_1,float *param_2)
 
 
 
-// 00abfdd0  FUN_00abfdd0
+// 00abfdd0  hkThinBoxMotion::vf12
 
-void FUN_00abfdd0(float *param_1,float *param_2)
+void hkThinBoxMotion::vf12(float *param_1,float *param_2)
 
 {
   float fVar1;
@@ -1861,9 +1864,9 @@ void FUN_00abfdd0(float *param_1,float *param_2)
 
 
 
-// 00abffc0  FUN_00abffc0
+// 00abffc0  hkThinBoxMotion::vf13
 
-void FUN_00abffc0(float *param_1)
+void hkThinBoxMotion::vf13(float *param_1)
 
 {
   float fVar1;
@@ -1903,9 +1906,9 @@ void FUN_00abffc0(float *param_1)
 
 
 
-// 00ac0120  FUN_00ac0120
+// 00ac0120  hkBallSocketChainData::vf03
 
-undefined4 FUN_00ac0120(void)
+undefined4 hkBallSocketChainData::vf03(void)
 
 {
   return 0x65;
@@ -1913,9 +1916,9 @@ undefined4 FUN_00ac0120(void)
 
 
 
-// 00ac0130  FUN_00ac0130
+// 00ac0130  hkBallSocketChainData::vf0A
 
-void FUN_00ac0130(undefined4 *param_1)
+void hkBallSocketChainData::vf0A(undefined4 *param_1)
 
 {
   int iVar1;
@@ -1936,9 +1939,9 @@ void FUN_00ac0130(undefined4 *param_1)
 
 
 
-// 00ac0180  FUN_00ac0180
+// 00ac0180  hkBallSocketChainData::vf04
 
-void FUN_00ac0180(char param_1,int *param_2)
+void hkBallSocketChainData::vf04(char param_1,int *param_2)
 
 {
   int iVar1;
@@ -1985,15 +1988,15 @@ void FUN_00ac01c0(undefined4 *param_1,undefined4 *param_2)
 
 
 
-// 00ac0290  FUN_00ac0290
+// 00ac0290  hkBallSocketChainData::ctor_dtor
 
-void FUN_00ac0290(void)
+void hkBallSocketChainData::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkBallSocketChainData::vftable;
+  *in_ECX = vftable;
   FUN_00ad3210(in_ECX[5]);
   FUN_00ad3210(in_ECX);
   return;
@@ -2001,9 +2004,9 @@ void FUN_00ac0290(void)
 
 
 
-// 00ac02c0  FUN_00ac02c0
+// 00ac02c0  hkBaseObject::ctor_dtor
 
-void FUN_00ac02c0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   int iVar1;
@@ -2015,20 +2018,20 @@ void FUN_00ac02c0(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[6],iVar1 << 5,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00ac0300  FUN_00ac0300
+// 00ac0300  hkBallSocketChainData::ctor_dtor
 
-void FUN_00ac0300(undefined4 *param_1)
+void hkBallSocketChainData::ctor_dtor(undefined4 *param_1)
 
 {
   if (param_1 != (undefined4 *)0x0) {
     *(undefined2 *)((int)param_1 + 6) = 1;
-    *param_1 = hkBallSocketChainData::vftable;
+    *param_1 = vftable;
     FUN_00ad3210(param_1[5]);
     FUN_00ad3210(param_1);
   }
@@ -2037,9 +2040,9 @@ void FUN_00ac0300(undefined4 *param_1)
 
 
 
-// 00ac0330  FUN_00ac0330
+// 00ac0330  hkBallSocketChainData::ctor_dtor
 
-undefined ** FUN_00ac0330(void)
+undefined ** hkBallSocketChainData::ctor_dtor(void)
 
 {
   undefined **local_50;
@@ -2047,7 +2050,7 @@ undefined ** FUN_00ac0330(void)
   undefined4 local_3c;
   
   local_4a = 1;
-  local_50 = hkBallSocketChainData::vftable;
+  local_50 = vftable;
   FUN_00ad3210(local_3c);
   FUN_00ad3210(&local_50);
   return local_50;
@@ -2055,9 +2058,9 @@ undefined ** FUN_00ac0330(void)
 
 
 
-// 00ac0370  FUN_00ac0370
+// 00ac0370  hkBallSocketChainData::vf07
 
-void FUN_00ac0370(undefined4 *param_1,undefined4 *param_2)
+void hkBallSocketChainData::vf07(undefined4 *param_1,undefined4 *param_2)
 
 {
   float fVar1;
@@ -2227,9 +2230,9 @@ void FUN_00ac0770(void)
 
 
 
-// 00ac07a0  FUN_00ac07a0
+// 00ac07a0  hkBallSocketChainData::vf02
 
-void FUN_00ac07a0(undefined1 *param_1)
+void hkBallSocketChainData::vf02(undefined1 *param_1)
 
 {
   *param_1 = 1;
@@ -2238,9 +2241,9 @@ void FUN_00ac07a0(undefined1 *param_1)
 
 
 
-// 00ac07d0  FUN_00ac07d0
+// 00ac07d0  hkBallSocketChainData::vf0B
 
-undefined4 FUN_00ac07d0(void)
+undefined4 hkBallSocketChainData::vf0B(void)
 
 {
   int in_ECX;
@@ -2250,15 +2253,15 @@ undefined4 FUN_00ac07d0(void)
 
 
 
-// 00ac07e0  FUN_00ac07e0
+// 00ac07e0  hkBallSocketChainData::vf00
 
-void FUN_00ac07e0(byte param_1)
+void hkBallSocketChainData::vf00(byte param_1)
 
 {
   int iVar1;
   undefined4 *in_ECX;
   
-  *in_ECX = hkBallSocketChainData::vftable;
+  *in_ECX = vftable;
   iVar1 = in_ECX[8];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
@@ -2274,9 +2277,9 @@ void FUN_00ac07e0(byte param_1)
 
 
 
-// 00ac08f0  FUN_00ac08f0
+// 00ac08f0  hkBallAndSocketConstraintData::vf0A
 
-void FUN_00ac08f0(undefined4 param_1)
+void hkBallAndSocketConstraintData::vf0A(undefined4 param_1)
 
 {
   int in_ECX;
@@ -2287,9 +2290,9 @@ void FUN_00ac08f0(undefined4 param_1)
 
 
 
-// 00ac0910  FUN_00ac0910
+// 00ac0910  hkBallAndSocketConstraintData::vf04
 
-void FUN_00ac0910(char param_1,undefined4 *param_2)
+void hkBallAndSocketConstraintData::vf04(char param_1,undefined4 *param_2)
 
 {
   if (param_1 == '\0') {
@@ -2304,9 +2307,9 @@ void FUN_00ac0910(char param_1,undefined4 *param_2)
 
 
 
-// 00ac0940  FUN_00ac0940
+// 00ac0940  hkBallAndSocketConstraintData::vf02
 
-void FUN_00ac0940(undefined1 *param_1)
+void hkBallAndSocketConstraintData::vf02(undefined1 *param_1)
 
 {
   *param_1 = 1;
@@ -2315,9 +2318,9 @@ void FUN_00ac0940(undefined1 *param_1)
 
 
 
-// 00ac0950  FUN_00ac0950
+// 00ac0950  hkBallAndSocketConstraintData::vf03
 
-undefined4 FUN_00ac0950(void)
+undefined4 hkBallAndSocketConstraintData::vf03(void)
 
 {
   return 0;
@@ -2325,9 +2328,9 @@ undefined4 FUN_00ac0950(void)
 
 
 
-// 00ac0a20  FUN_00ac0a20
+// 00ac0a20  hkBallAndSocketConstraintData::vf00
 
-void FUN_00ac0a20(byte param_1)
+void hkBallAndSocketConstraintData::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -2342,9 +2345,9 @@ void FUN_00ac0a20(byte param_1)
 
 
 
-// 00ac0a70  FUN_00ac0a70
+// 00ac0a70  CustomAabbPhantom::vf04
 
-undefined4 FUN_00ac0a70(void)
+undefined4 CustomAabbPhantom::vf04(void)
 
 {
   return 0;
@@ -2352,9 +2355,9 @@ undefined4 FUN_00ac0a70(void)
 
 
 
-// 00ac0a80  FUN_00ac0a80
+// 00ac0a80  CustomAabbPhantom::vf05
 
-void FUN_00ac0a80(undefined4 *param_1)
+void CustomAabbPhantom::vf05(undefined4 *param_1)
 
 {
   int in_ECX;
@@ -2393,9 +2396,9 @@ void FUN_00ac0ad0(undefined4 *param_1)
 
 
 
-// 00ac0b10  FUN_00ac0b10
+// 00ac0b10  CustomAabbPhantom::vf07
 
-void FUN_00ac0b10(undefined1 *param_1,int param_2)
+void CustomAabbPhantom::vf07(undefined1 *param_1,int param_2)
 
 {
   int iVar1;
@@ -2420,9 +2423,9 @@ void FUN_00ac0b10(undefined1 *param_1,int param_2)
 
 
 
-// 00ac0b50  FUN_00ac0b50
+// 00ac0b50  hkAabbPhantom::vf08
 
-void FUN_00ac0b50(int param_1)
+void hkAabbPhantom::vf08(int param_1)
 
 {
   int iVar1;
@@ -2623,9 +2626,9 @@ void FUN_00ac0db0(float *param_1,int param_2)
 
 
 
-// 00ac0fb0  FUN_00ac0fb0
+// 00ac0fb0  TthkAabbPhantom::linearCast
 
-void FUN_00ac0fb0(int *param_1,float *param_2,undefined4 param_3,undefined4 param_4)
+void TthkAabbPhantom::linearCast(int *param_1,float *param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined4 *puVar1;
@@ -2718,9 +2721,9 @@ void FUN_00ac0fb0(int *param_1,float *param_2,undefined4 param_3,undefined4 para
 
 
 
-// 00ac1190  FUN_00ac1190
+// 00ac1190  hkAabbPhantom::vf06
 
-void FUN_00ac1190(undefined4 param_1)
+void hkAabbPhantom::vf06(undefined4 param_1)
 
 {
   int iVar1;
@@ -2739,15 +2742,15 @@ void FUN_00ac1190(undefined4 param_1)
 
 
 
-// 00ac11e0  FUN_00ac11e0
+// 00ac11e0  CustomAabbPhantom::vf01
 
-void FUN_00ac11e0(int *param_1)
+void CustomAabbPhantom::vf01(int *param_1)
 
 {
   int in_ECX;
   
   (**(code **)(*param_1 + 4))("AabbPhantom",2);
-  FUN_00ac3ff0(param_1);
+  hkPhantom::vf01(param_1);
   if (-1 < *(int *)(in_ECX + 0x98)) {
     (**(code **)(*param_1 + 8))
               ("OvrlpCollPtr",8,*(undefined4 *)(in_ECX + 0x90),*(int *)(in_ECX + 0x94) * 4,
@@ -2759,20 +2762,20 @@ void FUN_00ac11e0(int *param_1)
 
 
 
-// 00ac1250  FUN_00ac1250
+// 00ac1250  hkAabbPhantom::ctor_dtor
 
-void FUN_00ac1250(undefined4 *param_1)
+void hkAabbPhantom::ctor_dtor(undefined4 *param_1)
 
 {
   if (param_1 != (undefined4 *)0x0) {
-    FUN_00ac1b60(1);
+    hkWorldObject::ctor_dtor(1);
     param_1[0x16] = 0;
     param_1[0x17] = 0;
     param_1[0x18] = 0x80000000;
     param_1[0x19] = 0;
     param_1[0x1a] = 0;
     param_1[0x1b] = 0x80000000;
-    *param_1 = hkAabbPhantom::vftable;
+    *param_1 = vftable;
     param_1[0x24] = 0;
     param_1[0x25] = 0;
     param_1[0x26] = 0x80000000;
@@ -2782,25 +2785,25 @@ void FUN_00ac1250(undefined4 *param_1)
 
 
 
-// 00ac12a0  FUN_00ac12a0
+// 00ac12a0  hkAabbPhantom::ctor_dtor
 
-undefined ** FUN_00ac12a0(void)
+undefined ** hkAabbPhantom::ctor_dtor(void)
 
 {
-  FUN_00ac1b60(0);
-  return hkAabbPhantom::vftable;
+  hkWorldObject::ctor_dtor(0);
+  return vftable;
 }
 
 
 
-// 00ac12d0  FUN_00ac12d0
+// 00ac12d0  hkAabbPhantom::ctor_dtor
 
-void FUN_00ac12d0(undefined4 *param_1,undefined4 param_2)
+void hkAabbPhantom::ctor_dtor(undefined4 *param_1,undefined4 param_2)
 
 {
   undefined4 *in_ECX;
   
-  FUN_00ac1bc0(0,2);
+  hkWorldObject::ctor_dtor(0,2);
   in_ECX[0x16] = 0;
   in_ECX[0x17] = 0;
   in_ECX[0x18] = 0x80000000;
@@ -2808,7 +2811,7 @@ void FUN_00ac12d0(undefined4 *param_1,undefined4 param_2)
   in_ECX[0x1a] = 0;
   in_ECX[0x1b] = 0x80000000;
   *(undefined1 *)(in_ECX + 8) = 0xf0;
-  *in_ECX = hkAabbPhantom::vftable;
+  *in_ECX = vftable;
   in_ECX[0x24] = 0;
   in_ECX[0x25] = 0;
   in_ECX[0x26] = 0x80000000;
@@ -2826,29 +2829,29 @@ void FUN_00ac12d0(undefined4 *param_1,undefined4 param_2)
 
 
 
-// 00ac1370  FUN_00ac1370
+// 00ac1370  hkAabbPhantom::ctor_dtor
 
-void FUN_00ac1370(void)
+void hkAabbPhantom::ctor_dtor(void)
 
 {
   int iVar1;
   undefined4 *in_ECX;
   
-  *in_ECX = hkAabbPhantom::vftable;
+  *in_ECX = vftable;
   iVar1 = in_ECX[0x26];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[0x24],iVar1 * 4,0x15);
   }
-  FUN_00ac4060();
+  hkPhantom::ctor_dtor();
   return;
 }
 
 
 
-// 00ac13c0  FUN_00ac13c0
+// 00ac13c0  CustomAabbPhantom::vf09
 
-int FUN_00ac13c0(void)
+int CustomAabbPhantom::vf09(void)
 
 {
   uint uVar1;
@@ -2862,7 +2865,7 @@ int FUN_00ac13c0(void)
   TlsGetValue(DAT_0195b754);
   iVar2 = FUN_00a49c70(0xa0,0x2f);
   *(undefined2 *)(iVar2 + 4) = 0xa0;
-  iVar2 = FUN_00ac12d0(in_ECX + 0x70,*(undefined4 *)(in_ECX + 0x2c));
+  iVar2 = hkAabbPhantom::ctor_dtor(in_ECX + 0x70,*(undefined4 *)(in_ECX + 0x2c));
   uVar1 = *(uint *)(iVar2 + 0x60);
   if ((int)(uVar1 & 0x3fffffff) < *(int *)(in_ECX + 0x5c)) {
     if (-1 < (int)uVar1) {
@@ -2913,9 +2916,9 @@ int FUN_00ac13c0(void)
 
 
 
-// 00ac1500  FUN_00ac1500
+// 00ac1500  CustomAabbPhantom::vf0B
 
-void FUN_00ac1500(void)
+void CustomAabbPhantom::vf0B(void)
 
 {
   int iVar1;
@@ -2931,7 +2934,7 @@ void FUN_00ac1500(void)
     *(undefined4 *)(in_ECX + 0x94) = 0;
     *(uint *)(in_ECX + 0x98) = *(uint *)(in_ECX + 0x98) & 0xc0000000 | 0x80000000;
   }
-  FUN_00ac40e0();
+  hkPhantom::vf0B();
   return;
 }
 
@@ -2975,21 +2978,21 @@ void FUN_00ac16e0(void)
 
 
 
-// 00ac1790  FUN_00ac1790
+// 00ac1790  hkAabbPhantom::vf00
 
-void FUN_00ac1790(byte param_1)
+void hkAabbPhantom::vf00(byte param_1)
 
 {
   int iVar1;
   undefined4 *in_ECX;
   
-  *in_ECX = hkAabbPhantom::vftable;
+  *in_ECX = vftable;
   iVar1 = in_ECX[0x26];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[0x24],iVar1 * 4,0x15);
   }
-  FUN_00ac4060();
+  hkPhantom::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x2f);
@@ -2999,9 +3002,9 @@ void FUN_00ac1790(byte param_1)
 
 
 
-// 00ac1800  FUN_00ac1800
+// 00ac1800  CustomAabbPhantom::vf02
 
-undefined4 FUN_00ac1800(void)
+undefined4 CustomAabbPhantom::vf02(void)
 
 {
   return 1;
@@ -3145,9 +3148,9 @@ void FUN_00ac1a50(void)
 
 
 
-// 00ac1ae0  FUN_00ac1ae0
+// 00ac1ae0  hkWorldObject::vf01
 
-void FUN_00ac1ae0(int *param_1)
+void hkWorldObject::vf01(int *param_1)
 
 {
   int in_ECX;
@@ -3168,16 +3171,16 @@ void FUN_00ac1ae0(int *param_1)
 
 
 
-// 00ac1b60  FUN_00ac1b60
+// 00ac1b60  hkWorldObject::ctor_dtor
 
-void FUN_00ac1b60(int param_1)
+void hkWorldObject::ctor_dtor(int param_1)
 
 {
   char cVar1;
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkWorldObject::vftable;
+  *in_ECX = vftable;
   cVar1 = (char)in_ECX;
   if (param_1 != 0) {
     *(char *)((int)in_ECX + 0x29) = (cVar1 + '\x10') - (cVar1 + '$');
@@ -3195,16 +3198,16 @@ void FUN_00ac1b60(int param_1)
 
 
 
-// 00ac1bc0  FUN_00ac1bc0
+// 00ac1bc0  hkWorldObject::ctor_dtor
 
-void FUN_00ac1bc0(int param_1,undefined1 param_2)
+void hkWorldObject::ctor_dtor(int param_1,undefined1 param_2)
 
 {
   undefined4 *in_ECX;
   char cVar1;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkWorldObject::vftable;
+  *in_ECX = vftable;
   in_ECX[2] = 0;
   in_ECX[3] = 0;
   in_ECX[6] = 0;
@@ -3566,15 +3569,15 @@ undefined4 FUN_00ac2510(int param_1)
 
 
 
-// 00ac2570  FUN_00ac2570
+// 00ac2570  hkRigidBody::vf01
 
-void FUN_00ac2570(int *param_1)
+void hkRigidBody::vf01(int *param_1)
 
 {
   int in_ECX;
   
   (**(code **)(*param_1 + 4))("Entity",2);
-  FUN_00ac1ae0(param_1);
+  hkWorldObject::vf01(param_1);
   (**(code **)(*param_1 + 0xc))("SavedMotion",4,*(undefined4 *)(in_ECX + 0x1c0));
   (**(code **)(*param_1 + 0xc))("Deactivator",4,*(undefined4 *)(in_ECX + 0x8c));
   if ((*(ushort *)(in_ECX + 0x1d6) & 0x8000) == 0) {
@@ -3729,14 +3732,14 @@ void FUN_00ac27d0(void)
 
 
 
-// 00ac2880  FUN_00ac2880
+// 00ac2880  hkMaxSizeMotion::ctor_dtor
 
-void FUN_00ac2880(undefined4 param_1)
+void hkMaxSizeMotion::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
   
-  FUN_00ac1bc0(param_1,1);
+  hkWorldObject::ctor_dtor(param_1,1);
   *in_ECX = hkEntity::vftable;
   in_ECX[0x17] = 0x3f000000;
   in_ECX[0x18] = 0x3ecccccd;
@@ -3751,7 +3754,7 @@ void FUN_00ac2880(undefined4 param_1)
   in_ECX[0x22] = 0x80000000;
   in_ECX[0x70] = 0;
   *(undefined2 *)((int)in_ECX + 0xa6) = 1;
-  in_ECX[0x28] = hkMaxSizeMotion::vftable;
+  in_ECX[0x28] = vftable;
   in_ECX[0x74] = 0;
   *(undefined2 *)(in_ECX + 0x75) = 0;
   *(undefined2 *)((int)in_ECX + 0x1d6) = 0x8000;
@@ -3774,15 +3777,15 @@ void FUN_00ac2880(undefined4 param_1)
 
 
 
-// 00ac2970  FUN_00ac2970
+// 00ac2970  hkThinBoxMotion::ctor_dtor
 
-void FUN_00ac2970(int param_1)
+void hkThinBoxMotion::ctor_dtor(int param_1)
 
 {
   undefined4 *puVar1;
   undefined4 *in_ECX;
   
-  FUN_00ac1b60(param_1);
+  hkWorldObject::ctor_dtor(param_1);
   *in_ECX = hkEntity::vftable;
   in_ECX[0x1b] = 0;
   *(undefined2 *)(in_ECX + 0x1c) = 0;
@@ -3854,7 +3857,7 @@ void FUN_00ac2970(int param_1)
       break;
     case 8:
       if (puVar1 != (undefined4 *)0x0) {
-        *puVar1 = hkThinBoxMotion::vftable;
+        *puVar1 = vftable;
         *(undefined2 *)((int)in_ECX + 0xa6) = 1;
       }
     }
@@ -3864,9 +3867,9 @@ void FUN_00ac2970(int param_1)
 
 
 
-// 00ac2b00  FUN_00ac2b00
+// 00ac2b00  hkEntity::ctor_dtor
 
-void FUN_00ac2b00(void)
+void hkEntity::ctor_dtor(void)
 
 {
   ushort uVar1;
@@ -3875,7 +3878,7 @@ void FUN_00ac2b00(void)
   int iVar4;
   undefined4 *in_ECX;
   
-  *in_ECX = hkEntity::vftable;
+  *in_ECX = vftable;
   FUN_00acc2a0();
   puVar2 = (undefined4 *)in_ECX[0x23];
   if (((puVar2 != (undefined4 *)0x0) && (*(short *)(puVar2 + 1) != 0)) &&
@@ -3903,7 +3906,7 @@ void FUN_00ac2b00(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[0x74],uVar1 * 4,0x15);
   }
-  FUN_00ab8c60();
+  hkBaseObject::ctor_dtor();
   uVar3 = in_ECX[0x22];
   if (-1 < (int)uVar3) {
     TlsGetValue(DAT_0195b754);
@@ -3919,15 +3922,15 @@ void FUN_00ac2b00(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[0x1b],(uVar1 & 0x3fff) * 0x30,0x15);
   }
-  FUN_00aae6c0();
+  hkBaseObject::ctor_dtor();
   return;
 }
 
 
 
-// 00ac2cb0  FUN_00ac2cb0
+// 00ac2cb0  hkRigidBody::vf04
 
-void FUN_00ac2cb0(void)
+void hkRigidBody::vf04(void)
 
 {
   ushort uVar1;
@@ -4052,7 +4055,7 @@ undefined4 FUN_00ac2ff0(void)
 {
   undefined4 local_210;
   
-  FUN_00ac2970(0);
+  hkThinBoxMotion::ctor_dtor(0);
   return local_210;
 }
 
@@ -4277,9 +4280,9 @@ void FUN_00ac3970(void)
 
 
 
-// 00ac39d0  FUN_00ac39d0
+// 00ac39d0  hkEntity::vf03
 
-undefined4 FUN_00ac39d0(void)
+undefined4 hkEntity::vf03(void)
 
 {
   return 0;
@@ -4287,14 +4290,14 @@ undefined4 FUN_00ac39d0(void)
 
 
 
-// 00ac39e0  FUN_00ac39e0
+// 00ac39e0  hkEntity::vf00
 
-void FUN_00ac39e0(byte param_1)
+void hkEntity::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00ac2b00();
+  ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x2b);
@@ -4615,14 +4618,14 @@ void FUN_00ac3fc0(undefined4 param_1)
 
 
 
-// 00ac3ff0  FUN_00ac3ff0
+// 00ac3ff0  hkPhantom::vf01
 
-void FUN_00ac3ff0(int *param_1)
+void hkPhantom::vf01(int *param_1)
 
 {
   int in_ECX;
   
-  FUN_00ac1ae0(param_1);
+  hkWorldObject::vf01(param_1);
   if (-1 < *(int *)(in_ECX + 0x60)) {
     (**(code **)(*param_1 + 8))
               ("OvrlapLisPtr",4,*(undefined4 *)(in_ECX + 0x58),*(int *)(in_ECX + 0x5c) * 4,
@@ -4638,15 +4641,15 @@ void FUN_00ac3ff0(int *param_1)
 
 
 
-// 00ac4060  FUN_00ac4060
+// 00ac4060  hkPhantom::ctor_dtor
 
-void FUN_00ac4060(void)
+void hkPhantom::ctor_dtor(void)
 
 {
   int iVar1;
   undefined4 *in_ECX;
   
-  *in_ECX = hkPhantom::vftable;
+  *in_ECX = vftable;
   FUN_00ac3e00();
   iVar1 = in_ECX[0x1b];
   if (-1 < iVar1) {
@@ -4658,15 +4661,15 @@ void FUN_00ac4060(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[0x16],iVar1 * 4,0x15);
   }
-  FUN_00aae6c0();
+  hkBaseObject::ctor_dtor();
   return;
 }
 
 
 
-// 00ac40e0  FUN_00ac40e0
+// 00ac40e0  hkPhantom::vf0B
 
-void FUN_00ac40e0(void)
+void hkPhantom::vf0B(void)
 
 {
   int iVar1;
@@ -4780,7 +4783,7 @@ void FUN_00ac4190(undefined4 param_1)
       FUN_00ac3dc0();
     }
     if (*(int *)(*(int *)(*(int *)(in_ECX + 8) + 0x54) + 0x10) != 0) {
-      FUN_00b28b60();
+      w_LeaveCriticalSection();
     }
     iVar4 = *(int *)(in_ECX + 8);
     piVar3 = (int *)(iVar4 + 0x80);
@@ -4906,9 +4909,9 @@ void FUN_00ac4600(float *param_1,float *param_2)
 
 
 
-// 00ac4700  FUN_00ac4700
+// 00ac4700  hkSimulation::ctor_dtor
 
-void FUN_00ac4700(undefined4 param_1)
+void hkSimulation::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -4917,7 +4920,7 @@ void FUN_00ac4700(undefined4 param_1)
   in_ECX[5] = 0;
   *(undefined2 *)((int)in_ECX + 6) = 1;
   in_ECX[7] = 0xbf800000;
-  *in_ECX = hkSimulation::vftable;
+  *in_ECX = vftable;
   in_ECX[2] = param_1;
   in_ECX[8] = 0x38d1b717;
   in_ECX[9] = 0;
@@ -4927,22 +4930,22 @@ void FUN_00ac4700(undefined4 param_1)
 
 
 
-// 00ac4740  FUN_00ac4740
+// 00ac4740  hkBaseObject::ctor_dtor
 
-void FUN_00ac4740(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00ac4790  FUN_00ac4790
+// 00ac4790  hkSimulation::vf02
 
-int FUN_00ac4790(undefined4 param_1)
+int hkSimulation::vf02(undefined4 param_1)
 
 {
   int iVar1;
@@ -5067,9 +5070,9 @@ float10 FUN_00ac49c0(void)
 
 
 
-// 00ac4a40  FUN_00ac4a40
+// 00ac4a40  hkSimulation::vf05
 
-undefined4 FUN_00ac4a40(void)
+undefined4 hkSimulation::vf05(void)
 
 {
   float fVar1;
@@ -5177,9 +5180,9 @@ void FUN_00ac4b70(void)
 
 
 
-// 00ac4c40  FUN_00ac4c40
+// 00ac4c40  hkSimulation::vf04
 
-undefined4 FUN_00ac4c40(void)
+undefined4 hkSimulation::vf04(void)
 
 {
   undefined4 *puVar1;
@@ -5751,9 +5754,9 @@ LAB_00ac5d1d:
 
 
 
-// 00ac5d30  FUN_00ac5d30
+// 00ac5d30  hkSimulation::vf03
 
-undefined4 FUN_00ac5d30(undefined4 param_1)
+undefined4 hkSimulation::vf03(undefined4 param_1)
 
 {
   undefined4 *puVar1;
@@ -5836,9 +5839,9 @@ undefined4 FUN_00ac5d30(undefined4 param_1)
 
 
 
-// 00ac5f20  FUN_00ac5f20
+// 00ac5f20  hkSimulation::vf07
 
-void FUN_00ac5f20(undefined4 param_1,undefined4 param_2,int param_3,char param_4)
+void hkSimulation::vf07(undefined4 param_1,undefined4 param_2,int param_3,char param_4)
 
 {
   if (param_4 == '\0') {
@@ -6072,9 +6075,9 @@ LAB_00ac632d:
 
 
 
-// 00ac63d0  FUN_00ac63d0
+// 00ac63d0  hkSimulation::vf0C
 
-void FUN_00ac63d0(undefined4 *param_1)
+void hkSimulation::vf0C(undefined4 *param_1)
 
 {
   int *piVar1;
@@ -6233,10 +6236,10 @@ void FUN_00ac63d0(undefined4 *param_1)
 
 
 
-// 00ac6760  FUN_00ac6760
+// 00ac6760  hkSimulation::vf06
 
-void FUN_00ac6760(undefined4 param_1,undefined4 param_2,int param_3,undefined4 *param_4,
-                 undefined4 param_5)
+void hkSimulation::vf06(undefined4 param_1,undefined4 param_2,int param_3,undefined4 *param_4,
+                       undefined4 param_5)
 
 {
   int *piVar1;
@@ -6272,9 +6275,9 @@ void FUN_00ac6760(undefined4 param_1,undefined4 param_2,int param_3,undefined4 *
 
 
 
-// 00ac6820  FUN_00ac6820
+// 00ac6820  hkSimulation::vf0B
 
-void FUN_00ac6820(int param_1,int param_2,int param_3)
+void hkSimulation::vf0B(int param_1,int param_2,int param_3)
 
 {
   int *piVar1;
@@ -6338,19 +6341,9 @@ void FUN_00ac6820(int param_1,int param_2,int param_3)
 
 
 
-// 00ac6990  FUN_00ac6990
+// 00ac6990  hkSimulation::vf08
 
-void FUN_00ac6990(void)
-
-{
-  return;
-}
-
-
-
-// 00ac69a0  FUN_00ac69a0
-
-void FUN_00ac69a0(void)
+void hkSimulation::vf08(void)
 
 {
   return;
@@ -6358,9 +6351,9 @@ void FUN_00ac69a0(void)
 
 
 
-// 00ac69b0  FUN_00ac69b0
+// 00ac69a0  hkSimulation::vf09
 
-void FUN_00ac69b0(void)
+void hkSimulation::vf09(void)
 
 {
   return;
@@ -6368,9 +6361,19 @@ void FUN_00ac69b0(void)
 
 
 
-// 00ac69c0  FUN_00ac69c0
+// 00ac69b0  hkSimulation::vf0A
 
-void FUN_00ac69c0(void)
+void hkSimulation::vf0A(void)
+
+{
+  return;
+}
+
+
+
+// 00ac69c0  hkSimulation::vf0D
+
+void hkSimulation::vf0D(void)
 
 {
   return;
@@ -6402,9 +6405,9 @@ void FUN_00ac6af0(int param_1,int param_2)
 
 
 
-// 00ac6ba0  FUN_00ac6ba0
+// 00ac6ba0  hkSimulation::vf00
 
-void FUN_00ac6ba0(byte param_1)
+void hkSimulation::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -6419,9 +6422,9 @@ void FUN_00ac6ba0(byte param_1)
 
 
 
-// 00ac6e80  FUN_00ac6e80
+// 00ac6e80  hkMultiThreadedSimulation::MtPhantomBroadPhaseListener::vf02
 
-void FUN_00ac6e80(int *param_1)
+void hkMultiThreadedSimulation::MtPhantomBroadPhaseListener::vf02(int *param_1)
 
 {
   int iVar1;
@@ -6445,9 +6448,9 @@ void FUN_00ac6e80(int *param_1)
 
 
 
-// 00ac6ee0  FUN_00ac6ee0
+// 00ac6ee0  hkMultiThreadedSimulation::MtPhantomBroadPhaseListener::vf03
 
-void FUN_00ac6ee0(int *param_1)
+void hkMultiThreadedSimulation::MtPhantomBroadPhaseListener::vf03(int *param_1)
 
 {
   int iVar1;
@@ -6471,9 +6474,9 @@ void FUN_00ac6ee0(int *param_1)
 
 
 
-// 00ac6f40  FUN_00ac6f40
+// 00ac6f40  hkMultiThreadedSimulation::MtBroadPhaseBorderListener::vf02
 
-void FUN_00ac6f40(int *param_1)
+void hkMultiThreadedSimulation::MtBroadPhaseBorderListener::vf02(int *param_1)
 
 {
   int iVar1;
@@ -6501,9 +6504,9 @@ void FUN_00ac6f40(int *param_1)
 
 
 
-// 00ac6fb0  FUN_00ac6fb0
+// 00ac6fb0  hkMultiThreadedSimulation::MtBroadPhaseBorderListener::vf03
 
-void FUN_00ac6fb0(int *param_1)
+void hkMultiThreadedSimulation::MtBroadPhaseBorderListener::vf03(int *param_1)
 
 {
   int iVar1;
@@ -6544,9 +6547,9 @@ void FUN_00ac7020(void)
 
 
 
-// 00ac7030  FUN_00ac7030
+// 00ac7030  hkMultiThreadedSimulation::vf10
 
-void FUN_00ac7030(undefined4 *param_1)
+void hkMultiThreadedSimulation::vf10(undefined4 *param_1)
 
 {
   int in_ECX;
@@ -6557,9 +6560,9 @@ void FUN_00ac7030(undefined4 *param_1)
 
 
 
-// 00ac7040  FUN_00ac7040
+// 00ac7040  hkMultiThreadedSimulation::vf11
 
-void FUN_00ac7040(undefined4 *param_1)
+void hkMultiThreadedSimulation::vf11(undefined4 *param_1)
 
 {
   int in_ECX;
@@ -6570,9 +6573,9 @@ void FUN_00ac7040(undefined4 *param_1)
 
 
 
-// 00ac7080  FUN_00ac7080
+// 00ac7080  hkMultiThreadedSimulation::vf0A
 
-void FUN_00ac7080(void)
+void hkMultiThreadedSimulation::vf0A(void)
 
 {
   return;
@@ -6580,9 +6583,9 @@ void FUN_00ac7080(void)
 
 
 
-// 00ac7090  FUN_00ac7090
+// 00ac7090  hkMultiThreadedSimulation::vf08
 
-void FUN_00ac7090(void)
+void hkMultiThreadedSimulation::vf08(void)
 
 {
   return;
@@ -6661,7 +6664,7 @@ void FUN_00ac70a0(undefined4 param_1)
         iVar2 = func_0x00ada320(puVar4,iVar1,local_90);
         break;
       case 0xd:
-        iVar2 = FUN_00ad9c60(puVar4,iVar1,local_90);
+        iVar2 = hkDeferredConstraintOwner::ctor_dtor(puVar4,iVar1,local_90);
         break;
       case 0xe:
         iVar5 = func_0x00ad98f0(puVar4,iVar1,local_90);
@@ -6732,9 +6735,9 @@ void FUN_00ac73d0(int *param_1)
 
 
 
-// 00ac7480  FUN_00ac7480
+// 00ac7480  hkMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::vf02
 
-void FUN_00ac7480(int *param_1)
+void hkMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::vf02(int *param_1)
 
 {
   int iVar1;
@@ -6767,9 +6770,9 @@ void FUN_00ac7480(int *param_1)
 
 
 
-// 00ac7530  FUN_00ac7530
+// 00ac7530  hkMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::vf03
 
-void FUN_00ac7530(int *param_1)
+void hkMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::vf03(int *param_1)
 
 {
   int iVar1;
@@ -7190,27 +7193,27 @@ void FUN_00ac7960(void)
 
 
 
-// 00ac7e90  FUN_00ac7e90
+// 00ac7e90  hkMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::ctor_dtor
 
-void FUN_00ac7e90(int param_1)
+void hkMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::ctor_dtor(int param_1)
 
 {
   undefined4 *puVar1;
   undefined4 *puVar2;
   undefined4 *in_ECX;
   
-  FUN_00b1af80(param_1);
+  hkContinuousSimulation::ctor_dtor(param_1);
   *in_ECX = hkMultiThreadedSimulation::vftable;
-  in_ECX[0x14] = hkMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::vftable;
+  in_ECX[0x14] = vftable;
   in_ECX[0x16] = 0;
   *(undefined2 *)((int)in_ECX + 0x56) = 1;
   *(undefined2 *)((int)in_ECX + 0x62) = 1;
-  in_ECX[0x17] = hkMultiThreadedSimulation::MtPhantomBroadPhaseListener::vftable;
+  in_ECX[0x17] = MtPhantomBroadPhaseListener::vftable;
   in_ECX[0x19] = 0;
   puVar1 = in_ECX + 0x17;
   puVar2 = in_ECX + 0x1a;
   *(undefined2 *)((int)in_ECX + 0x6e) = 1;
-  *puVar2 = hkMultiThreadedSimulation::MtBroadPhaseBorderListener::vftable;
+  *puVar2 = MtBroadPhaseBorderListener::vftable;
   in_ECX[0x1c] = 0;
   in_ECX[0x1e] = 0;
   in_ECX[0x1f] = 0;
@@ -7221,7 +7224,7 @@ void FUN_00ac7e90(int param_1)
   in_ECX[0x30] = 0x80000000;
   FUN_00609a40(4000);
   FUN_00aa4320();
-  FUN_00a4a240(0,10);
+  w_CreateSemaphoreA(0,10);
   FUN_00609a40(4000);
   FUN_00bd9b10();
   FUN_00609a40(4000);
@@ -7249,9 +7252,9 @@ void FUN_00ac7e90(int param_1)
 
 
 
-// 00ac8010  FUN_00ac8010
+// 00ac8010  hkBaseObject::ctor_dtor
 
-void FUN_00ac8010(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   int iVar1;
@@ -7259,7 +7262,7 @@ void FUN_00ac8010(void)
   
   *in_ECX = hkMultiThreadedSimulation::vftable;
   DeleteCriticalSection((LPCRITICAL_SECTION)(in_ECX + 0xf3));
-  FUN_00a4a270();
+  w_WaitForSingleObject();
   if (in_ECX[0xf1] == 0) {
     DAT_0195b8e8 = in_ECX[0xf2];
   }
@@ -7269,9 +7272,9 @@ void FUN_00ac8010(void)
   if (in_ECX[0xf2] != 0) {
     *(undefined4 *)(in_ECX[0xf2] + 4) = in_ECX[0xf1];
   }
-  FUN_00a4a280(1);
+  w_ReleaseSemaphore(1);
   DeleteCriticalSection((LPCRITICAL_SECTION)(in_ECX + 0xe3));
-  FUN_00a4a270();
+  w_WaitForSingleObject();
   if (in_ECX[0xe1] == 0) {
     DAT_0195b8e8 = in_ECX[0xe2];
   }
@@ -7281,10 +7284,10 @@ void FUN_00ac8010(void)
   if (in_ECX[0xe2] != 0) {
     *(undefined4 *)(in_ECX[0xe2] + 4) = in_ECX[0xe1];
   }
-  FUN_00a4a280(1);
+  w_ReleaseSemaphore(1);
   FUN_00bda470();
   DeleteCriticalSection((LPCRITICAL_SECTION)(in_ECX + 0x53));
-  FUN_00a4a270();
+  w_WaitForSingleObject();
   if (in_ECX[0x51] == 0) {
     DAT_0195b8e8 = in_ECX[0x52];
   }
@@ -7294,10 +7297,10 @@ void FUN_00ac8010(void)
   if (in_ECX[0x52] != 0) {
     *(undefined4 *)(in_ECX[0x52] + 4) = in_ECX[0x51];
   }
-  FUN_00a4a280(1);
-  FUN_00a4a260();
+  w_ReleaseSemaphore(1);
+  w_CloseHandle();
   DeleteCriticalSection((LPCRITICAL_SECTION)(in_ECX + 0x35));
-  FUN_00a4a270();
+  w_WaitForSingleObject();
   if (in_ECX[0x33] == 0) {
     DAT_0195b8e8 = in_ECX[0x34];
   }
@@ -7307,14 +7310,14 @@ void FUN_00ac8010(void)
   if (in_ECX[0x34] != 0) {
     *(undefined4 *)(in_ECX[0x34] + 4) = in_ECX[0x33];
   }
-  FUN_00a4a280(1);
+  w_ReleaseSemaphore(1);
   iVar1 = in_ECX[0x30];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[0x2e],iVar1 * 8,0x15);
   }
   DeleteCriticalSection((LPCRITICAL_SECTION)(in_ECX + 0x25));
-  FUN_00a4a270();
+  w_WaitForSingleObject();
   if (in_ECX[0x23] == 0) {
     DAT_0195b8e8 = in_ECX[0x24];
   }
@@ -7324,24 +7327,24 @@ void FUN_00ac8010(void)
   if (in_ECX[0x24] != 0) {
     *(undefined4 *)(in_ECX[0x24] + 4) = in_ECX[0x23];
   }
-  FUN_00a4a280(1);
+  w_ReleaseSemaphore(1);
   iVar1 = in_ECX[0x20];
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[0x1e],iVar1 * 8,0x15);
   }
-  in_ECX[0x1a] = hkBaseObject::vftable;
-  in_ECX[0x17] = hkBaseObject::vftable;
-  in_ECX[0x14] = hkBaseObject::vftable;
-  FUN_00b1b010();
+  in_ECX[0x1a] = vftable;
+  in_ECX[0x17] = vftable;
+  in_ECX[0x14] = vftable;
+  hkContinuousSimulation::ctor_dtor();
   return;
 }
 
 
 
-// 00ac8260  FUN_00ac8260
+// 00ac8260  hkMultiThreadedSimulation::vf02
 
-undefined4 FUN_00ac8260(undefined4 param_1)
+undefined4 hkMultiThreadedSimulation::vf02(undefined4 param_1)
 
 {
   int iVar1;
@@ -7357,9 +7360,9 @@ undefined4 FUN_00ac8260(undefined4 param_1)
   local_4 = iVar1;
   if (iVar1 == 0) {
     FUN_00ac7680(param_1);
-    FUN_00a4a280(*(undefined4 *)(in_ECX + 0xfc));
+    w_ReleaseSemaphore(*(undefined4 *)(in_ECX + 0xfc));
   }
-  FUN_00a4a270();
+  w_WaitForSingleObject();
   FUN_00ac73d0(&local_4);
   if (iVar1 == 0) {
     FUN_00ac7960();
@@ -7489,26 +7492,9 @@ void FUN_00ac84d0(int param_1,int param_2,int param_3,code *param_4)
 
 
 
-// 00ac8660  FUN_00ac8660
+// 00ac8660  hkMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::vf00
 
-void FUN_00ac8660(byte param_1)
-
-{
-  undefined4 *in_ECX;
-  
-  *in_ECX = hkBaseObject::vftable;
-  if ((param_1 & 1) != 0) {
-    TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1f);
-  }
-  return;
-}
-
-
-
-// 00ac86a0  FUN_00ac86a0
-
-void FUN_00ac86a0(byte param_1)
+void hkMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -7523,9 +7509,26 @@ void FUN_00ac86a0(byte param_1)
 
 
 
-// 00ac86e0  FUN_00ac86e0
+// 00ac86a0  hkMultiThreadedSimulation::MtPhantomBroadPhaseListener::vf00
 
-void FUN_00ac86e0(byte param_1)
+void hkMultiThreadedSimulation::MtPhantomBroadPhaseListener::vf00(byte param_1)
+
+{
+  undefined4 *in_ECX;
+  
+  *in_ECX = hkBaseObject::vftable;
+  if ((param_1 & 1) != 0) {
+    TlsGetValue(DAT_0195b754);
+    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1f);
+  }
+  return;
+}
+
+
+
+// 00ac86e0  hkMultiThreadedSimulation::MtBroadPhaseBorderListener::vf00
+
+void hkMultiThreadedSimulation::MtBroadPhaseBorderListener::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -7582,9 +7585,9 @@ void FUN_00ac88f0(undefined4 *param_1)
 
 
 
-// 00ac8b30  FUN_00ac8b30
+// 00ac8b30  hkMultiThreadedSimulation::vf0F
 
-int FUN_00ac8b30(void)
+int hkMultiThreadedSimulation::vf0F(void)
 
 {
   int in_ECX;
@@ -7594,14 +7597,14 @@ int FUN_00ac8b30(void)
 
 
 
-// 00ac8b40  FUN_00ac8b40
+// 00ac8b40  hkMultiThreadedSimulation::vf00
 
-void FUN_00ac8b40(byte param_1)
+void hkMultiThreadedSimulation::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00ac8010();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x13);
@@ -7611,9 +7614,9 @@ void FUN_00ac8b40(byte param_1)
 
 
 
-// 00ac8b70  FUN_00ac8b70
+// 00ac8b70  hkBroadPhaseBorderListener::vf02
 
-void FUN_00ac8b70(int *param_1)
+void hkBroadPhaseBorderListener::vf02(int *param_1)
 
 {
   int iVar1;
@@ -7641,9 +7644,9 @@ void FUN_00ac8b70(int *param_1)
 
 
 
-// 00ac8be0  FUN_00ac8be0
+// 00ac8be0  hkBroadPhaseBorderListener::vf03
 
-void FUN_00ac8be0(int *param_1)
+void hkBroadPhaseBorderListener::vf03(int *param_1)
 
 {
   int iVar1;
@@ -7931,7 +7934,7 @@ void FUN_00ac9190(void)
   undefined4 *in_ECX;
   
   DeleteCriticalSection((LPCRITICAL_SECTION)(in_ECX + 0xb));
-  FUN_00a4a270();
+  w_WaitForSingleObject();
   if (in_ECX[9] == 0) {
     DAT_0195b8e8 = in_ECX[10];
   }
@@ -7941,7 +7944,7 @@ void FUN_00ac9190(void)
   if (in_ECX[10] != 0) {
     *(undefined4 *)(in_ECX[10] + 4) = in_ECX[9];
   }
-  FUN_00a4a280(1);
+  w_ReleaseSemaphore(1);
   uVar1 = in_ECX[6];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
@@ -8538,9 +8541,9 @@ void FUN_00aca010(int param_1,int param_2,int param_3,code *param_4)
 
 
 
-// 00aca3c0  FUN_00aca3c0
+// 00aca3c0  hkPhantomBroadPhaseListener::vf02
 
-void FUN_00aca3c0(int *param_1)
+void hkPhantomBroadPhaseListener::vf02(int *param_1)
 
 {
   int iVar1;
@@ -8564,9 +8567,9 @@ void FUN_00aca3c0(int *param_1)
 
 
 
-// 00aca420  FUN_00aca420
+// 00aca420  hkPhantomBroadPhaseListener::vf03
 
-void FUN_00aca420(int *param_1)
+void hkPhantomBroadPhaseListener::vf03(int *param_1)
 
 {
   int iVar1;
@@ -8590,19 +8593,9 @@ void FUN_00aca420(int *param_1)
 
 
 
-// 00aca6a0  FUN_00aca6a0
+// 00aca6a0  hkDynamicsContactMgr::vf09
 
-undefined4 FUN_00aca6a0(void)
-
-{
-  return 0;
-}
-
-
-
-// 00aca6b0  FUN_00aca6b0
-
-undefined4 FUN_00aca6b0(void)
+undefined4 hkDynamicsContactMgr::vf09(void)
 
 {
   return 0;
@@ -8610,39 +8603,9 @@ undefined4 FUN_00aca6b0(void)
 
 
 
-// 00aca6c0  FUN_00aca6c0
+// 00aca6b0  hkDynamicsContactMgr::vf0A
 
-void FUN_00aca6c0(void)
-
-{
-  return;
-}
-
-
-
-// 00aca6d0  FUN_00aca6d0
-
-void FUN_00aca6d0(void)
-
-{
-  return;
-}
-
-
-
-// 00aca6e0  FUN_00aca6e0
-
-void FUN_00aca6e0(void)
-
-{
-  return;
-}
-
-
-
-// 00aca6f0  FUN_00aca6f0
-
-undefined4 FUN_00aca6f0(void)
+undefined4 hkDynamicsContactMgr::vf0A(void)
 
 {
   return 0;
@@ -8650,9 +8613,9 @@ undefined4 FUN_00aca6f0(void)
 
 
 
-// 00aca700  FUN_00aca700
+// 00aca6c0  hkDynamicsContactMgr::vf0B
 
-void FUN_00aca700(void)
+void hkDynamicsContactMgr::vf0B(void)
 
 {
   return;
@@ -8660,11 +8623,52 @@ void FUN_00aca700(void)
 
 
 
-// 00aca8f0  FUN_00aca8f0
+// 00aca6d0  hkDynamicsContactMgr::vf0D
+
+void hkDynamicsContactMgr::vf0D(void)
+
+{
+  return;
+}
+
+
+
+// 00aca6e0  hkDynamicsContactMgr::vf0E
+
+void hkDynamicsContactMgr::vf0E(void)
+
+{
+  return;
+}
+
+
+
+// 00aca6f0  hkDynamicsContactMgr::vf0F
+
+undefined4 hkDynamicsContactMgr::vf0F(void)
+
+{
+  return 0;
+}
+
+
+
+// 00aca700  hkDynamicsContactMgr::vf10
+
+void hkDynamicsContactMgr::vf10(void)
+
+{
+  return;
+}
+
+
+
+// 00aca8f0  hkReportContactMgr::vf02
 
 undefined4
-FUN_00aca8f0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-            undefined4 param_5,int param_6)
+hkReportContactMgr::vf02
+          (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+          undefined4 param_5,int param_6)
 
 {
   int iVar1;
@@ -8723,12 +8727,12 @@ FUN_00aca8f0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4
 
 
 
-// 00acaa20  FUN_00acaa20
+// 00acaa20  hkReportContactMgr::vf06
 
 undefined4
-FUN_00acaa20(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-            undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 *param_8,int param_9
-            )
+hkReportContactMgr::vf06
+          (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+          undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 *param_8,int param_9)
 
 {
   int iVar1;
@@ -8775,9 +8779,9 @@ FUN_00acaa20(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4
 
 
 
-// 00acaaf0  FUN_00acaaf0
+// 00acaaf0  hkReportContactMgr::vf07
 
-void FUN_00acaaf0(int param_1,int param_2,undefined4 param_3,undefined4 param_4)
+void hkReportContactMgr::vf07(int param_1,int param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined2 local_1c [2];
@@ -8815,9 +8819,9 @@ void FUN_00acaaf0(int param_1,int param_2,undefined4 param_3,undefined4 param_4)
 
 
 
-// 00acab90  FUN_00acab90
+// 00acab90  hkReportContactMgr::vf04
 
-void FUN_00acab90(undefined2 param_1,undefined4 param_2)
+void hkReportContactMgr::vf04(undefined2 param_1,undefined4 param_2)
 
 {
   int iVar1;
@@ -8848,9 +8852,9 @@ void FUN_00acab90(undefined2 param_1,undefined4 param_2)
 
 
 
-// 00acac10  FUN_00acac10
+// 00acac10  hkReportContactMgr::vf10
 
-void FUN_00acac10(int param_1,undefined4 param_2)
+void hkReportContactMgr::vf10(int param_1,undefined4 param_2)
 
 {
   int local_24;
@@ -8882,24 +8886,24 @@ void FUN_00acac10(int param_1,undefined4 param_2)
 
 
 
-// 00acacb0  FUN_00acacb0
+// 00acacb0  hkReportContactMgr::Factory::ctor_dtor
 
-void FUN_00acacb0(undefined4 param_1)
+void hkReportContactMgr::Factory::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkReportContactMgr::Factory::vftable;
+  *in_ECX = vftable;
   in_ECX[2] = param_1;
   return;
 }
 
 
 
-// 00acacd0  FUN_00acacd0
+// 00acacd0  hkReportContactMgr::vf05
 
-void FUN_00acacd0(int param_1,int param_2,undefined4 param_3,int *param_4)
+void hkReportContactMgr::vf05(int param_1,int param_2,undefined4 param_3,int *param_4)
 
 {
   short sVar1;
@@ -8946,9 +8950,9 @@ void FUN_00acacd0(int param_1,int param_2,undefined4 param_3,int *param_4)
 
 
 
-// 00acadc0  FUN_00acadc0
+// 00acadc0  hkReportContactMgr::Factory::vf02
 
-void FUN_00acadc0(int param_1,int param_2)
+void hkReportContactMgr::Factory::vf02(int param_1,int param_2)
 
 {
   ushort uVar1;
@@ -8984,9 +8988,9 @@ void FUN_00acadc0(int param_1,int param_2)
 
 
 
-// 00acae50  FUN_00acae50
+// 00acae50  hkReportContactMgr::vf03
 
-undefined4 FUN_00acae50(void)
+undefined4 hkReportContactMgr::vf03(void)
 
 {
   return 0;
@@ -8994,9 +8998,9 @@ undefined4 FUN_00acae50(void)
 
 
 
-// 00acae60  FUN_00acae60
+// 00acae60  hkReportContactMgr::vf08
 
-void FUN_00acae60(void)
+void hkReportContactMgr::vf08(void)
 
 {
   undefined4 *in_ECX;
@@ -9009,9 +9013,9 @@ void FUN_00acae60(void)
 
 
 
-// 00acae70  FUN_00acae70
+// 00acae70  hkReportContactMgr::vf0C
 
-undefined4 FUN_00acae70(void)
+undefined4 hkReportContactMgr::vf0C(void)
 
 {
   return 1;
@@ -9019,26 +9023,9 @@ undefined4 FUN_00acae70(void)
 
 
 
-// 00acae90  FUN_00acae90
+// 00acae90  hkReportContactMgr::Factory::vf00
 
-void FUN_00acae90(byte param_1)
-
-{
-  undefined4 *in_ECX;
-  
-  *in_ECX = hkBaseObject::vftable;
-  if ((param_1 & 1) != 0) {
-    TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x20);
-  }
-  return;
-}
-
-
-
-// 00acaf00  FUN_00acaf00
-
-void FUN_00acaf00(byte param_1)
+void hkReportContactMgr::Factory::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -9053,9 +9040,9 @@ void FUN_00acaf00(byte param_1)
 
 
 
-// 00acaf40  FUN_00acaf40
+// 00acaf00  hkDynamicsContactMgr::vf00
 
-void FUN_00acaf40(byte param_1)
+void hkDynamicsContactMgr::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -9070,9 +9057,26 @@ void FUN_00acaf40(byte param_1)
 
 
 
-// 00acb010  FUN_00acb010
+// 00acaf40  hkReportContactMgr::vf00
 
-int FUN_00acb010(void)
+void hkReportContactMgr::vf00(byte param_1)
+
+{
+  undefined4 *in_ECX;
+  
+  *in_ECX = hkBaseObject::vftable;
+  if ((param_1 & 1) != 0) {
+    TlsGetValue(DAT_0195b754);
+    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x20);
+  }
+  return;
+}
+
+
+
+// 00acb010  hkSimpleConstraintContactMgr::vf0F
+
+int hkSimpleConstraintContactMgr::vf0F(void)
 
 {
   int in_ECX;
@@ -9082,9 +9086,9 @@ int FUN_00acb010(void)
 
 
 
-// 00acb020  FUN_00acb020
+// 00acb020  hkSimpleConstraintContactMgr::vf03
 
-undefined4 FUN_00acb020(int param_1)
+undefined4 hkSimpleConstraintContactMgr::vf03(int param_1)
 
 {
   int in_ECX;
@@ -9099,9 +9103,9 @@ undefined4 FUN_00acb020(int param_1)
 
 
 
-// 00acb060  FUN_00acb060
+// 00acb060  hkSimpleConstraintContactMgr::vf0D
 
-void FUN_00acb060(void)
+void hkSimpleConstraintContactMgr::vf0D(void)
 
 {
   int in_ECX;
@@ -9114,10 +9118,11 @@ void FUN_00acb060(void)
 
 
 
-// 00acb070  FUN_00acb070
+// 00acb070  hkSimpleConstraintContactMgr::vf0E
 
-void FUN_00acb070(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5,undefined4 param_6)
+void hkSimpleConstraintContactMgr::vf0E
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6)
 
 {
   int in_ECX;
@@ -9128,11 +9133,12 @@ void FUN_00acb070(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00acb0f0  FUN_00acb0f0
+// 00acb0f0  hkSimpleConstraintContactMgr::vf06
 
 undefined4
-FUN_00acb0f0(int param_1,int param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5,
-            undefined4 param_6,undefined4 param_7,undefined4 *param_8,int param_9)
+hkSimpleConstraintContactMgr::vf06
+          (int param_1,int param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5,
+          undefined4 param_6,undefined4 param_7,undefined4 *param_8,int param_9)
 
 {
   int iVar1;
@@ -9197,9 +9203,10 @@ FUN_00acb0f0(int param_1,int param_2,undefined4 param_3,undefined4 param_4,undef
 
 
 
-// 00acb250  FUN_00acb250
+// 00acb250  hkSimpleConstraintContactMgr::vf07
 
-void FUN_00acb250(int param_1,int param_2,undefined4 param_3,undefined4 param_4)
+void hkSimpleConstraintContactMgr::vf07
+               (int param_1,int param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined2 local_1c [2];
@@ -9237,9 +9244,9 @@ void FUN_00acb250(int param_1,int param_2,undefined4 param_3,undefined4 param_4)
 
 
 
-// 00acb2f0  FUN_00acb2f0
+// 00acb2f0  hkSimpleConstraintContactMgr::vf04
 
-void FUN_00acb2f0(uint param_1,int *param_2)
+void hkSimpleConstraintContactMgr::vf04(uint param_1,int *param_2)
 
 {
   int iVar1;
@@ -9281,9 +9288,9 @@ void FUN_00acb2f0(uint param_1,int *param_2)
 
 
 
-// 00acb3d0  FUN_00acb3d0
+// 00acb3d0  hkSimpleConstraintContactMgr::vf0A
 
-int FUN_00acb3d0(ushort param_1)
+int hkSimpleConstraintContactMgr::vf0A(ushort param_1)
 
 {
   int in_ECX;
@@ -9294,9 +9301,9 @@ int FUN_00acb3d0(ushort param_1)
 
 
 
-// 00acb3f0  FUN_00acb3f0
+// 00acb3f0  hkSimpleConstraintContactMgr::vf09
 
-int FUN_00acb3f0(ushort param_1)
+int hkSimpleConstraintContactMgr::vf09(ushort param_1)
 
 {
   int in_ECX;
@@ -9307,24 +9314,24 @@ int FUN_00acb3f0(ushort param_1)
 
 
 
-// 00acb420  FUN_00acb420
+// 00acb420  hkSimpleConstraintContactMgr::Factory::ctor_dtor
 
-void FUN_00acb420(undefined4 param_1)
+void hkSimpleConstraintContactMgr::Factory::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkSimpleConstraintContactMgr::Factory::vftable;
+  *in_ECX = vftable;
   in_ECX[2] = param_1;
   return;
 }
 
 
 
-// 00acb440  FUN_00acb440
+// 00acb440  hkSimpleConstraintContactMgr::vf10
 
-void FUN_00acb440(int param_1,undefined4 param_2,undefined4 param_3)
+void hkSimpleConstraintContactMgr::vf10(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   char cVar1;
@@ -9364,10 +9371,11 @@ void FUN_00acb440(int param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00acb520  FUN_00acb520
+// 00acb520  hkSimpleConstraintContactMgr::vf02
 
-uint FUN_00acb520(int param_1,int param_2,undefined4 param_3,int param_4,undefined4 param_5,
-                 undefined4 *param_6)
+uint hkSimpleConstraintContactMgr::vf02
+               (int param_1,int param_2,undefined4 param_3,int param_4,undefined4 param_5,
+               undefined4 *param_6)
 
 {
   int iVar1;
@@ -9501,9 +9509,9 @@ uint FUN_00acb520(int param_1,int param_2,undefined4 param_3,int param_4,undefin
 
 
 
-// 00acb890  FUN_00acb890
+// 00acb890  hkSimpleConstraintContactMgr::vf0B
 
-void FUN_00acb890(void)
+void hkSimpleConstraintContactMgr::vf0B(void)
 
 {
   FUN_00acbef0();
@@ -9512,9 +9520,10 @@ void FUN_00acb890(void)
 
 
 
-// 00acb8a0  FUN_00acb8a0
+// 00acb8a0  hkSimpleConstraintContactMgr::vf05
 
-void FUN_00acb8a0(int param_1,int param_2,undefined4 param_3,undefined4 *param_4)
+void hkSimpleConstraintContactMgr::vf05
+               (int param_1,int param_2,undefined4 param_3,undefined4 *param_4)
 
 {
   undefined4 *puVar1;
@@ -9640,9 +9649,9 @@ void FUN_00acb8a0(int param_1,int param_2,undefined4 param_3,undefined4 *param_4
 
 
 
-// 00acbb60  FUN_00acbb60
+// 00acbb60  hkSimpleConstraintContactMgr::vf01
 
-void FUN_00acbb60(int *param_1)
+void hkSimpleConstraintContactMgr::vf01(int *param_1)
 
 {
   int in_ECX;
@@ -9662,18 +9671,18 @@ void FUN_00acbb60(int *param_1)
 
 
 
-// 00acbbd0  FUN_00acbbd0
+// 00acbbd0  hkSimpleConstraintContactMgr::ctor_dtor
 
-void FUN_00acbbd0(int param_1,int param_2,int param_3)
+void hkSimpleConstraintContactMgr::ctor_dtor(int param_1,int param_2,int param_3)
 
 {
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
   in_ECX[2] = 0;
-  *in_ECX = hkSimpleConstraintContactMgr::vftable;
-  FUN_00ade8e0(in_ECX + 0x11);
-  FUN_00abdad0(1);
+  *in_ECX = vftable;
+  hkSimpleContactConstraintData::ctor_dtor(in_ECX + 0x11);
+  hkConstraintInstance::ctor_dtor(1);
   in_ECX[0x17] = param_3;
   in_ECX[0x16] = param_2;
   in_ECX[0x14] = in_ECX + 5;
@@ -9691,9 +9700,9 @@ void FUN_00acbbd0(int param_1,int param_2,int param_3)
 
 
 
-// 00acbc60  FUN_00acbc60
+// 00acbc60  hkBaseObject::ctor_dtor
 
-void FUN_00acbc60(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -9706,7 +9715,7 @@ void FUN_00acbc60(void)
   in_ECX[0x16] = 0;
   in_ECX[0x17] = 0;
   in_ECX[0x14] = 0;
-  FUN_00abda10();
+  ctor_dtor();
   in_ECX[5] = hkSimpleContactConstraintData::vftable;
   if (in_ECX[0xf] != 0) {
     FUN_00adeb70(in_ECX[0xf]);
@@ -9716,16 +9725,16 @@ void FUN_00acbc60(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[8],uVar1 & 0x3fffffff,0x15);
   }
-  in_ECX[5] = hkBaseObject::vftable;
-  *in_ECX = hkBaseObject::vftable;
+  in_ECX[5] = vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00acbcf0  FUN_00acbcf0
+// 00acbcf0  hkSimpleConstraintContactMgr::Factory::vf02
 
-void FUN_00acbcf0(int param_1,int param_2)
+void hkSimpleConstraintContactMgr::Factory::vf02(int param_1,int param_2)
 
 {
   char cVar1;
@@ -9738,15 +9747,16 @@ void FUN_00acbcf0(int param_1,int param_2)
   TlsGetValue(DAT_0195b754);
   iVar3 = FUN_00a49c70(0x80,0x20);
   *(undefined2 *)(iVar3 + 4) = 0x80;
-  FUN_00acbbd0(*(undefined4 *)(in_ECX + 8),cVar1 + param_1,cVar2 + param_2);
+  hkSimpleConstraintContactMgr::ctor_dtor
+            (*(undefined4 *)(in_ECX + 8),cVar1 + param_1,cVar2 + param_2);
   return;
 }
 
 
 
-// 00acbea0  FUN_00acbea0
+// 00acbea0  hkSimpleConstraintContactMgr::Factory::vf00
 
-void FUN_00acbea0(byte param_1)
+void hkSimpleConstraintContactMgr::Factory::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -9787,9 +9797,9 @@ void FUN_00acbef0(int *param_1)
 
 
 
-// 00acbfa0  FUN_00acbfa0
+// 00acbfa0  hkBaseObject::ctor_dtor
 
-void FUN_00acbfa0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -9804,15 +9814,15 @@ void FUN_00acbfa0(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[3],uVar1 & 0x3fffffff,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00acbff0  FUN_00acbff0
+// 00acbff0  hkSimpleConstraintContactMgr::vf08
 
-void FUN_00acbff0(void)
+void hkSimpleConstraintContactMgr::vf08(void)
 
 {
   undefined4 *in_ECX;
@@ -9825,9 +9835,9 @@ void FUN_00acbff0(void)
 
 
 
-// 00acc000  FUN_00acc000
+// 00acc000  hkSimpleConstraintContactMgr::vf0C
 
-undefined4 FUN_00acc000(void)
+undefined4 hkSimpleConstraintContactMgr::vf0C(void)
 
 {
   return 0;
@@ -9835,15 +9845,15 @@ undefined4 FUN_00acc000(void)
 
 
 
-// 00acc010  FUN_00acc010
+// 00acc010  hkSimpleContactConstraintData::vf00
 
-void FUN_00acc010(byte param_1)
+void hkSimpleContactConstraintData::vf00(byte param_1)
 
 {
   uint uVar1;
   undefined4 *in_ECX;
   
-  *in_ECX = hkSimpleContactConstraintData::vftable;
+  *in_ECX = vftable;
   if (in_ECX[10] != 0) {
     FUN_00adeb70(in_ECX[10]);
   }
@@ -9862,14 +9872,14 @@ void FUN_00acc010(byte param_1)
 
 
 
-// 00acc090  FUN_00acc090
+// 00acc090  hkSimpleConstraintContactMgr::vf00
 
-void FUN_00acc090(byte param_1)
+void hkSimpleConstraintContactMgr::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00acbc60();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x20);
@@ -10810,7 +10820,7 @@ void FUN_00acd2f0(int param_1,int param_2,int param_3)
     TlsGetValue(DAT_0195b754);
     iVar3 = FUN_00a49c70(0x70,0x30);
     *(undefined2 *)(iVar3 + 4) = 0x70;
-    iVar3 = FUN_00ad1840(param_1);
+    iVar3 = hkSimulationIsland::ctor_dtor(param_1);
     *(byte *)(iVar3 + 0x28) = *(byte *)(iVar3 + 0x28) & 0xf0 | bVar9 * '\x04' | bVar9;
     iVar5 = piVar8[1];
     *(short *)(iVar3 + 0x20) = (short)iVar5;
@@ -11118,9 +11128,9 @@ void FUN_00acdac0(int param_1,int param_2)
 
 
 
-// 00acdb20  FUN_00acdb20
+// 00acdb20  hkMaxSizeMotion::ctor_dtor
 
-void FUN_00acdb20(int param_1,uint param_2,char param_3,char param_4,int param_5)
+void hkMaxSizeMotion::ctor_dtor(int param_1,uint param_2,char param_3,char param_4,int param_5)
 
 {
   int *piVar1;
@@ -11156,7 +11166,7 @@ void FUN_00acdb20(int param_1,uint param_2,char param_3,char param_4,int param_5
     puVar3 = (undefined4 *)(param_1 + 0xa0);
     uStack_16a = 1;
     local_50 = 0;
-    local_170 = hkMaxSizeMotion::vftable;
+    local_170 = vftable;
     puVar6 = (undefined4 *)((int)puVar3 + (int)(local_160 + (-0xa8 - param_1)));
     iVar8 = 0x13;
     puVar5 = puVar3;
@@ -11174,7 +11184,7 @@ void FUN_00acdb20(int param_1,uint param_2,char param_3,char param_4,int param_5
         local_180 = (int *)0x0;
       }
       else {
-        local_180 = (int *)FUN_00abd7d0(param_1 + 0xe0,param_1 + 0x120);
+        local_180 = (int *)hkFixedRigidMotion::ctor_dtor(param_1 + 0xe0,param_1 + 0x120);
       }
       FUN_00aa3cb0(local_160);
       *(undefined1 *)((int)local_180 + 9) = uStack_168._1_1_;
@@ -11190,11 +11200,11 @@ void FUN_00acdb20(int param_1,uint param_2,char param_3,char param_4,int param_5
     }
     else if (puVar3 == (undefined4 *)0x0) {
       local_180 = (int *)0x0;
-      FUN_00aa3b10(0);
+      hkMotion::vf17(0);
     }
     else {
-      local_180 = (int *)FUN_00ab8c00(param_1 + 0xe0,param_1 + 0x120);
-      FUN_00aa3b10(local_180);
+      local_180 = (int *)hkKeyframedRigidMotion::ctor_dtor(param_1 + 0xe0,param_1 + 0x120);
+      hkMotion::vf17(local_180);
     }
     if (param_4 == '\0') {
       (**(code **)(*local_180 + 100))(local_50);
@@ -11207,7 +11217,7 @@ void FUN_00acdb20(int param_1,uint param_2,char param_3,char param_4,int param_5
       *(undefined2 *)(puVar6 + 1) = 0x130;
       *(undefined2 *)((int)puVar6 + 6) = 1;
       puVar6[0x48] = 0;
-      *puVar6 = hkMaxSizeMotion::vftable;
+      *puVar6 = vftable;
       uVar2 = *(undefined2 *)(puVar6 + 1);
       iVar8 = (int)pppuVar9 - (int)puVar6;
       puVar3 = puVar6 + 2;
@@ -11255,7 +11265,7 @@ void FUN_00acdb20(int param_1,uint param_2,char param_3,char param_4,int param_5
     piVar7 = (int *)((int)piVar1 + (int)(local_160 + (-0xa8 - param_1)));
     uStack_16a = 1;
     local_50 = 0;
-    local_170 = hkMaxSizeMotion::vftable;
+    local_170 = vftable;
     iVar8 = 0x13;
     piVar4 = piVar1;
     do {
@@ -11270,11 +11280,11 @@ void FUN_00acdb20(int param_1,uint param_2,char param_3,char param_4,int param_5
     (**(code **)(*piVar1 + 0x10))(auStack_40);
     fVar10 = (float10)FUN_00aa3900(auStack_40,auStack_e0,uStack_bc,uStack_b8,piVar1);
     FUN_00ab29e0(param_2,auStack_130,auStack_f0,(float)fVar10);
-    FUN_00aa3b10(piVar1);
+    hkMotion::vf17(piVar1);
     *(undefined4 *)(param_1 + 0x15c) = uStack_b4;
     *(undefined4 *)(param_1 + 0x160) = uStack_b0;
   }
-  FUN_00ab8c60();
+  hkBaseObject::ctor_dtor();
 LAB_00acdeaa:
   *(int *)(param_1 + 0x18) = param_1 + 0xb0;
   if (param_5 != 0) {
@@ -12503,7 +12513,7 @@ LAB_00acf869:
         TlsGetValue(DAT_0195b754);
         iVar12 = FUN_00a49c70(0x70,0x30);
         *(undefined2 *)(iVar12 + 4) = 0x70;
-        iVar12 = FUN_00ad1840(param_2);
+        iVar12 = hkSimulationIsland::ctor_dtor(param_2);
         *(byte *)(iVar12 + 0x28) = *(byte *)(iVar12 + 0x28) & 0xf5 | 5;
         *(byte *)(iVar12 + 0x27) =
              *(byte *)(iVar12 + 0x27) ^
@@ -12971,7 +12981,7 @@ void FUN_00ad00d0(int param_1,uint param_2,undefined4 param_3,undefined4 param_4
       FUN_00ac1810();
       iVar2 = *(int *)(param_1 + 8);
       if ((iVar2 == 0) || ((uVar8 == 7) == (uVar6 == 7))) {
-        FUN_00acdb20(param_1,uVar6,local_ad,cVar7,iVar2);
+        hkMaxSizeMotion::ctor_dtor(param_1,uVar6,local_ad,cVar7,iVar2);
         if (iVar2 != 0) {
           FUN_00aa6d70(param_1,param_4,1);
         }
@@ -13001,7 +13011,7 @@ void FUN_00ad00d0(int param_1,uint param_2,undefined4 param_3,undefined4 param_4
           *(byte *)(iVar9 + 0x27) = *(byte *)(iVar9 + 0x27) & 0xfd | 1;
         }
         FUN_00acdef0(iVar2,param_1);
-        FUN_00acdb20(param_1,uVar6,local_ad,cVar7,iVar2);
+        hkMaxSizeMotion::ctor_dtor(param_1,uVar6,local_ad,cVar7,iVar2);
         FUN_00acd2f0(iVar2,param_1,param_3);
         FUN_00acf0f0(iVar2,param_1,&local_4c);
         iVar9 = 0;
@@ -13143,9 +13153,9 @@ void FUN_00ad0b20(int param_1,int *param_2)
 
 
 
-// 00ad0fd0  FUN_00ad0fd0
+// 00ad0fd0  hkSimulationIsland::vf02
 
-void FUN_00ad0fd0(int param_1)
+void hkSimulationIsland::vf02(int param_1)
 
 {
   FUN_00acce90(*(undefined4 *)(*(int *)(param_1 + 0x14) + 8),param_1);
@@ -13154,9 +13164,9 @@ void FUN_00ad0fd0(int param_1)
 
 
 
-// 00ad0ff0  FUN_00ad0ff0
+// 00ad0ff0  hkSimulationIsland::vf03
 
-void FUN_00ad0ff0(int param_1)
+void hkSimulationIsland::vf03(int param_1)
 
 {
   FUN_00accf00(*(undefined4 *)(*(int *)(param_1 + 0x14) + 8),param_1);
@@ -13165,9 +13175,9 @@ void FUN_00ad0ff0(int param_1)
 
 
 
-// 00ad1010  FUN_00ad1010
+// 00ad1010  hkSimulationIsland::vf04
 
-void FUN_00ad1010(int param_1,byte param_2)
+void hkSimulationIsland::vf04(int param_1,byte param_2)
 
 {
   byte *pbVar1;
@@ -13357,9 +13367,9 @@ void FUN_00ad1280(int param_1)
 
 
 
-// 00ad12d0  FUN_00ad12d0
+// 00ad12d0  hkSimulationIsland::vf01
 
-void FUN_00ad12d0(int *param_1)
+void hkSimulationIsland::vf01(int *param_1)
 
 {
   int iVar1;
@@ -13456,9 +13466,9 @@ void FUN_00ad14f0(int param_1)
 
 
 
-// 00ad1530  FUN_00ad1530
+// 00ad1530  hkBaseObject::ctor_dtor
 
-void FUN_00ad1530(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   int iVar1;
@@ -13480,7 +13490,7 @@ void FUN_00ad1530(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[0xf],iVar1 * 4,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
@@ -13603,9 +13613,9 @@ LAB_00ad1780:
 
 
 
-// 00ad1840  FUN_00ad1840
+// 00ad1840  hkSimulationIsland::ctor_dtor
 
-void FUN_00ad1840(undefined4 param_1)
+void hkSimulationIsland::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -13613,7 +13623,7 @@ void FUN_00ad1840(undefined4 param_1)
   *(byte *)((int)in_ECX + 0x27) = *(byte *)((int)in_ECX + 0x27) & 0xcc;
   in_ECX[6] = param_1;
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkSimulationIsland::vftable;
+  *in_ECX = vftable;
   *(undefined2 *)((int)in_ECX + 0x22) = 0xffff;
   *(undefined1 *)((int)in_ECX + 0x25) = 0;
   *(undefined1 *)((int)in_ECX + 0x26) = 0;
@@ -13645,14 +13655,14 @@ void FUN_00ad1840(undefined4 param_1)
 
 
 
-// 00ad1b70  FUN_00ad1b70
+// 00ad1b70  hkSimulationIsland::vf00
 
-void FUN_00ad1b70(byte param_1)
+void hkSimulationIsland::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00ad1530();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x30);
@@ -13838,9 +13848,9 @@ void FUN_00ad1e90(int param_1)
 
 
 
-// 00ad1fe0  FUN_00ad1fe0
+// 00ad1fe0  hkDefaultWorldMaintenanceMgr::vf02
 
-void FUN_00ad1fe0(int param_1)
+void hkDefaultWorldMaintenanceMgr::vf02(int param_1)
 
 {
   int iVar1;
@@ -13854,25 +13864,25 @@ void FUN_00ad1fe0(int param_1)
 
 
 
-// 00ad2000  FUN_00ad2000
+// 00ad2000  hkDefaultWorldMaintenanceMgr::ctor_dtor
 
-void FUN_00ad2000(void)
+void hkDefaultWorldMaintenanceMgr::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
   
   in_ECX[2] = 0x42040000;
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkDefaultWorldMaintenanceMgr::vftable;
+  *in_ECX = vftable;
   in_ECX[3] = 0x427c0000;
   return;
 }
 
 
 
-// 00ad2030  FUN_00ad2030
+// 00ad2030  hkDefaultWorldMaintenanceMgr::vf03
 
-void FUN_00ad2030(int param_1,float *param_2)
+void hkDefaultWorldMaintenanceMgr::vf03(int param_1,float *param_2)
 
 {
   float fVar1;
@@ -13929,9 +13939,9 @@ void FUN_00ad2030(int param_1,float *param_2)
 
 
 
-// 00ad2140  FUN_00ad2140
+// 00ad2140  hkDefaultWorldMaintenanceMgr::vf04
 
-void FUN_00ad2140(int param_1,float *param_2)
+void hkDefaultWorldMaintenanceMgr::vf04(int param_1,float *param_2)
 
 {
   float fVar1;
@@ -13979,9 +13989,9 @@ void FUN_00ad2140(int param_1,float *param_2)
 
 
 
-// 00ad2230  FUN_00ad2230
+// 00ad2230  hkDefaultWorldMaintenanceMgr::vf00
 
-void FUN_00ad2230(byte param_1)
+void hkDefaultWorldMaintenanceMgr::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -13996,9 +14006,9 @@ void FUN_00ad2230(byte param_1)
 
 
 
-// 00ad2270  FUN_00ad2270
+// 00ad2270  hkWorldMaintenanceMgr::vf00
 
-void FUN_00ad2270(byte param_1)
+void hkWorldMaintenanceMgr::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -14099,14 +14109,14 @@ void FUN_00ad23f0(int param_1,undefined4 param_2)
 
 
 
-// 00ad2450  FUN_00ad2450
+// 00ad2450  hkWorldDeletionListener::vf00
 
-void FUN_00ad2450(byte param_1)
+void hkWorldDeletionListener::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
   
-  *in_ECX = hkWorldDeletionListener::vftable;
+  *in_ECX = vftable;
   if ((param_1 & 1) != 0) {
     thunk_FUN_00401f40();
   }
@@ -14115,9 +14125,9 @@ void FUN_00ad2450(byte param_1)
 
 
 
-// 00ad2480  FUN_00ad2480
+// 00ad2480  hkBaseObject::ctor_dtor
 
-void FUN_00ad2480(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *in_ECX;
@@ -14139,15 +14149,15 @@ void FUN_00ad2480(void)
   } while (iVar1 != 0);
   in_ECX[3] = hkPhantomOverlapListener::vftable;
   in_ECX[2] = hkWorldDeletionListener::vftable;
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00ad24e0  FUN_00ad24e0
+// 00ad24e0  hkBroadPhaseBorder::vf01
 
-void FUN_00ad24e0(void)
+void hkBroadPhaseBorder::vf01(void)
 
 {
   return;
@@ -14155,9 +14165,9 @@ void FUN_00ad24e0(void)
 
 
 
-// 00ad24f0  FUN_00ad24f0
+// 00ad24f0  hkBroadPhaseBorder::vf02
 
-void FUN_00ad24f0(undefined4 param_1)
+void hkBroadPhaseBorder::vf02(undefined4 param_1)
 
 {
   int iVar1;
@@ -14176,9 +14186,9 @@ void FUN_00ad24f0(undefined4 param_1)
 
 
 
-// 00ad2530  FUN_00ad2530
+// 00ad2530  hkBroadPhaseBorder::vf01
 
-void FUN_00ad2530(void)
+void hkBroadPhaseBorder::vf01(void)
 
 {
   uint in_ECX;
@@ -14196,9 +14206,9 @@ void FUN_00ad2530(void)
 
 
 
-// 00ad2570  FUN_00ad2570
+// 00ad2570  hkBroadPhaseBorder::vf03
 
-void FUN_00ad2570(void)
+void hkBroadPhaseBorder::vf03(void)
 
 {
   int in_ECX;
@@ -14224,9 +14234,9 @@ void FUN_00ad2570(void)
 
 
 
-// 00ad25d0  FUN_00ad25d0
+// 00ad25d0  hkBroadPhaseBorder::vf00
 
-void FUN_00ad25d0(int param_1)
+void hkBroadPhaseBorder::vf00(int param_1)
 
 {
   int iVar1;
@@ -14244,9 +14254,9 @@ void FUN_00ad25d0(int param_1)
 
 
 
-// 00ad2600  FUN_00ad2600
+// 00ad2600  hkPhantomOverlapListener::ctor_dtor
 
-void FUN_00ad2600(undefined4 param_1,undefined4 param_2)
+void hkPhantomOverlapListener::ctor_dtor(undefined4 param_1,undefined4 param_2)
 
 {
   undefined4 *puVar1;
@@ -14271,7 +14281,7 @@ void FUN_00ad2600(undefined4 param_1,undefined4 param_2)
   puVar1 = in_ECX + 2;
   *(undefined2 *)((int)in_ECX + 6) = 1;
   *puVar1 = hkWorldDeletionListener::vftable;
-  in_ECX[3] = hkPhantomOverlapListener::vftable;
+  in_ECX[3] = vftable;
   puVar2 = in_ECX + 3;
   *in_ECX = hkBroadPhaseBorder::vftable;
   *puVar1 = hkBroadPhaseBorder::vftable;
@@ -14300,7 +14310,7 @@ void FUN_00ad2600(undefined4 param_1,undefined4 param_2)
   TlsGetValue(DAT_0195b754);
   iVar9 = FUN_00a49c70(0xa0,0x2f);
   *(undefined2 *)(iVar9 + 4) = 0xa0;
-  iVar9 = FUN_00ac12d0(&local_30,0);
+  iVar9 = hkAabbPhantom::ctor_dtor(&local_30,0);
   *(undefined1 *)(iVar9 + 0x28) = 3;
   FUN_00ac3fc0(puVar2);
   in_ECX[5] = iVar9;
@@ -14316,7 +14326,7 @@ void FUN_00ad2600(undefined4 param_1,undefined4 param_2)
   TlsGetValue(DAT_0195b754);
   iVar9 = FUN_00a49c70(0xa0,0x2f);
   *(undefined2 *)(iVar9 + 4) = 0xa0;
-  iVar9 = FUN_00ac12d0(&local_30,0);
+  iVar9 = hkAabbPhantom::ctor_dtor(&local_30,0);
   *(undefined1 *)(iVar9 + 0x28) = 3;
   FUN_00ac3fc0(puVar2);
   in_ECX[6] = iVar9;
@@ -14332,7 +14342,7 @@ void FUN_00ad2600(undefined4 param_1,undefined4 param_2)
   TlsGetValue(DAT_0195b754);
   iVar9 = FUN_00a49c70(0xa0,0x2f);
   *(undefined2 *)(iVar9 + 4) = 0xa0;
-  iVar9 = FUN_00ac12d0(&local_30,0);
+  iVar9 = hkAabbPhantom::ctor_dtor(&local_30,0);
   *(undefined1 *)(iVar9 + 0x28) = 3;
   FUN_00ac3fc0(puVar2);
   in_ECX[7] = iVar9;
@@ -14348,7 +14358,7 @@ void FUN_00ad2600(undefined4 param_1,undefined4 param_2)
   TlsGetValue(DAT_0195b754);
   iVar9 = FUN_00a49c70(0xa0,0x2f);
   *(undefined2 *)(iVar9 + 4) = 0xa0;
-  iVar9 = FUN_00ac12d0(&local_30,0);
+  iVar9 = hkAabbPhantom::ctor_dtor(&local_30,0);
   *(undefined1 *)(iVar9 + 0x28) = 3;
   FUN_00ac3fc0(puVar2);
   in_ECX[8] = iVar9;
@@ -14364,7 +14374,7 @@ void FUN_00ad2600(undefined4 param_1,undefined4 param_2)
   TlsGetValue(DAT_0195b754);
   iVar9 = FUN_00a49c70(0xa0,0x2f);
   *(undefined2 *)(iVar9 + 4) = 0xa0;
-  iVar9 = FUN_00ac12d0(&local_30,0);
+  iVar9 = hkAabbPhantom::ctor_dtor(&local_30,0);
   *(undefined1 *)(iVar9 + 0x28) = 3;
   FUN_00ac3fc0(puVar2);
   in_ECX[9] = iVar9;
@@ -14380,7 +14390,7 @@ void FUN_00ad2600(undefined4 param_1,undefined4 param_2)
   TlsGetValue(DAT_0195b754);
   iVar9 = FUN_00a49c70(0xa0,0x2f);
   *(undefined2 *)(iVar9 + 4) = 0xa0;
-  iVar9 = FUN_00ac12d0(&local_30,0);
+  iVar9 = hkAabbPhantom::ctor_dtor(&local_30,0);
   *(undefined1 *)(iVar9 + 0x28) = 3;
   FUN_00ac3fc0(puVar2);
   in_ECX[10] = iVar9;
@@ -14390,36 +14400,36 @@ void FUN_00ad2600(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00ad29e0  FUN_00ad29e0
+// 00ad29e0  hkBroadPhaseBorder::vf00
 
-void FUN_00ad29e0(void)
+void hkBroadPhaseBorder::vf00(void)
 
 {
-  FUN_00ad2a30();
+  vf00();
   return;
 }
 
 
 
-// 00ad29f0  FUN_00ad29f0
+// 00ad29f0  hkBroadPhaseBorder::vf02
 
-void FUN_00ad29f0(void)
+void hkBroadPhaseBorder::vf02(void)
 
 {
-  FUN_00ad2a30();
+  vf00();
   return;
 }
 
 
 
-// 00ad2a30  FUN_00ad2a30
+// 00ad2a30  hkBroadPhaseBorder::vf00
 
-void FUN_00ad2a30(byte param_1)
+void hkBroadPhaseBorder::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00ad2480();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0xc);
@@ -14429,24 +14439,24 @@ void FUN_00ad2a30(byte param_1)
 
 
 
-// 00ad2a60  FUN_00ad2a60
+// 00ad2a60  hkEntityEntityBroadPhaseListener::ctor_dtor
 
-void FUN_00ad2a60(undefined4 param_1)
+void hkEntityEntityBroadPhaseListener::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkEntityEntityBroadPhaseListener::vftable;
+  *in_ECX = vftable;
   in_ECX[2] = param_1;
   return;
 }
 
 
 
-// 00ad2a80  FUN_00ad2a80
+// 00ad2a80  hkEntityEntityBroadPhaseListener::vf02
 
-void FUN_00ad2a80(int *param_1)
+void hkEntityEntityBroadPhaseListener::vf02(int *param_1)
 
 {
   char cVar1;
@@ -14471,9 +14481,9 @@ void FUN_00ad2a80(int *param_1)
 
 
 
-// 00ad2af0  FUN_00ad2af0
+// 00ad2af0  hkEntityEntityBroadPhaseListener::vf03
 
-void FUN_00ad2af0(int *param_1)
+void hkEntityEntityBroadPhaseListener::vf03(int *param_1)
 
 {
   int iVar1;
@@ -14488,9 +14498,9 @@ void FUN_00ad2af0(int *param_1)
 
 
 
-// 00ad2b30  FUN_00ad2b30
+// 00ad2b30  hkEntityEntityBroadPhaseListener::vf00
 
-void FUN_00ad2b30(byte param_1)
+void hkEntityEntityBroadPhaseListener::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -14505,9 +14515,9 @@ void FUN_00ad2b30(byte param_1)
 
 
 
-// 00ad2cf0  FUN_00ad2cf0
+// 00ad2cf0  hkConstraintData::vf06
 
-void FUN_00ad2cf0(undefined4 param_1,void *param_2,size_t param_3)
+void hkConstraintData::vf06(undefined4 param_1,void *param_2,size_t param_3)
 
 {
   if (param_2 != (void *)0x0) {
@@ -14518,9 +14528,9 @@ void FUN_00ad2cf0(undefined4 param_1,void *param_2,size_t param_3)
 
 
 
-// 00ad2d10  FUN_00ad2d10
+// 00ad2d10  hkConstraintData::vf05
 
-undefined4 FUN_00ad2d10(undefined4 param_1)
+undefined4 hkConstraintData::vf05(undefined4 param_1)
 
 {
   return param_1;
@@ -17943,9 +17953,9 @@ void FUN_00ad9270(float *param_1,float *param_2,float *param_3,float *param_4)
 
 
 
-// 00ad9c00  FUN_00ad9c00
+// 00ad9c00  hkDeferredConstraintOwner::vf02
 
-void FUN_00ad9c00(undefined4 param_1)
+void hkDeferredConstraintOwner::vf02(undefined4 param_1)
 
 {
   int in_ECX;
@@ -17957,9 +17967,9 @@ void FUN_00ad9c00(undefined4 param_1)
 
 
 
-// 00ad9c10  FUN_00ad9c10
+// 00ad9c10  hkDeferredConstraintOwner::vf03
 
-void FUN_00ad9c10(undefined4 param_1)
+void hkDeferredConstraintOwner::vf03(undefined4 param_1)
 
 {
   int in_ECX;
@@ -17971,9 +17981,9 @@ void FUN_00ad9c10(undefined4 param_1)
 
 
 
-// 00ad9c20  FUN_00ad9c20
+// 00ad9c20  hkDeferredConstraintOwner::vf04
 
-void FUN_00ad9c20(int param_1,uint param_2)
+void hkDeferredConstraintOwner::vf04(int param_1,uint param_2)
 
 {
   byte *pbVar1;
@@ -17990,11 +18000,11 @@ void FUN_00ad9c20(int param_1,uint param_2)
 
 
 
-// 00ad9c60  FUN_00ad9c60
+// 00ad9c60  hkDeferredConstraintOwner::ctor_dtor
 
 /* WARNING: Function: __alloca_probe replaced with injection: alloca_probe */
 
-void FUN_00ad9c60(undefined4 *param_1,undefined4 param_2,int param_3)
+void hkDeferredConstraintOwner::ctor_dtor(undefined4 *param_1,undefined4 param_2,int param_3)
 
 {
   undefined4 uVar1;
@@ -18053,7 +18063,7 @@ void FUN_00ad9c60(undefined4 *param_1,undefined4 param_2,int param_3)
   local_34f0 = *(int *)(param_3 + 0x14) * 4;
   local_3500 = *(int *)(param_3 + 0x14) + 1;
   local_34ba = 1;
-  local_34c0 = hkDeferredConstraintOwner::vftable;
+  local_34c0 = vftable;
   local_3490[0] = 0x10;
   local_3490[1] = 0;
   local_3490[2] = 0x400;
@@ -18205,9 +18215,9 @@ void FUN_00ad9c60(undefined4 *param_1,undefined4 param_2,int param_3)
 
 
 
-// 00ada0d0  FUN_00ada0d0
+// 00ada0d0  hkDeferredConstraintOwner::vf00
 
-void FUN_00ada0d0(byte param_1)
+void hkDeferredConstraintOwner::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -18696,7 +18706,7 @@ void FUN_00adb4e0(int param_1,char param_2,int param_3,undefined4 *param_4,undef
   else {
     piVar8[8] = uVar21;
   }
-  FUN_00a4c910(local_80,iVar9 * 0x10);
+  w_memset(local_80,iVar9 * 0x10);
   iVar9 = 0;
   if (0 < iVar17) {
     do {
@@ -20005,9 +20015,9 @@ void FUN_00ade040(undefined4 *param_1)
 
 
 
-// 00ade0f0  FUN_00ade0f0
+// 00ade0f0  hkSimpleContactConstraintData::vf0A
 
-void FUN_00ade0f0(undefined4 param_1)
+void hkSimpleContactConstraintData::vf0A(undefined4 param_1)
 
 {
   int in_ECX;
@@ -20018,9 +20028,9 @@ void FUN_00ade0f0(undefined4 param_1)
 
 
 
-// 00ade110  FUN_00ade110
+// 00ade110  hkSimpleContactConstraintData::vf04
 
-void FUN_00ade110(undefined4 param_1,undefined4 *param_2)
+void hkSimpleContactConstraintData::vf04(undefined4 param_1,undefined4 *param_2)
 
 {
   *param_2 = 0;
@@ -20030,9 +20040,9 @@ void FUN_00ade110(undefined4 param_1,undefined4 *param_2)
 
 
 
-// 00ade130  FUN_00ade130
+// 00ade130  hkSimpleContactConstraintData::vf05
 
-undefined4 FUN_00ade130(void)
+undefined4 hkSimpleContactConstraintData::vf05(void)
 
 {
   return 0;
@@ -20040,9 +20050,9 @@ undefined4 FUN_00ade130(void)
 
 
 
-// 00ade140  FUN_00ade140
+// 00ade140  hkSimpleContactConstraintData::vf02
 
-void FUN_00ade140(undefined1 *param_1)
+void hkSimpleContactConstraintData::vf02(undefined1 *param_1)
 
 {
   *param_1 = 1;
@@ -20051,9 +20061,9 @@ void FUN_00ade140(undefined1 *param_1)
 
 
 
-// 00ade150  FUN_00ade150
+// 00ade150  hkSimpleContactConstraintData::vf03
 
-undefined4 FUN_00ade150(void)
+undefined4 hkSimpleContactConstraintData::vf03(void)
 
 {
   return 0xb;
@@ -20121,10 +20131,11 @@ void FUN_00ade160(int param_1,ushort param_2)
 
 
 
-// 00ade260  FUN_00ade260
+// 00ade260  hkSimpleContactConstraintData::vf0B
 
-void FUN_00ade260(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5)
+void hkSimpleContactConstraintData::vf0B
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5)
 
 {
   ushort uVar1;
@@ -20153,10 +20164,11 @@ void FUN_00ade260(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00ade2f0  FUN_00ade2f0
+// 00ade2f0  hkSimpleContactConstraintData::vf0C
 
-void FUN_00ade2f0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5,undefined4 param_6)
+void hkSimpleContactConstraintData::vf0C
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6)
 
 {
   ushort uVar1;
@@ -20373,9 +20385,9 @@ void FUN_00ade4b0(undefined4 param_1,float *param_2,int param_3)
 
 
 
-// 00ade8e0  FUN_00ade8e0
+// 00ade8e0  hkSimpleContactConstraintData::ctor_dtor
 
-void FUN_00ade8e0(undefined4 param_1)
+void hkSimpleContactConstraintData::ctor_dtor(undefined4 param_1)
 
 {
   int iVar1;
@@ -20383,7 +20395,7 @@ void FUN_00ade8e0(undefined4 param_1)
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
   in_ECX[2] = 0;
-  *in_ECX = hkSimpleContactConstraintData::vftable;
+  *in_ECX = vftable;
   in_ECX[3] = in_ECX + 6;
   in_ECX[4] = 0;
   in_ECX[5] = 0x80000008;
@@ -20405,9 +20417,9 @@ void FUN_00ade8e0(undefined4 param_1)
 
 
 
-// 00ade950  FUN_00ade950
+// 00ade950  hkSimpleContactConstraintData::ctor_dtor
 
-void FUN_00ade950(void)
+void hkSimpleContactConstraintData::ctor_dtor(void)
 
 {
   int iVar1;
@@ -20415,7 +20427,7 @@ void FUN_00ade950(void)
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
   in_ECX[2] = 0;
-  *in_ECX = hkSimpleContactConstraintData::vftable;
+  *in_ECX = vftable;
   in_ECX[3] = in_ECX + 6;
   in_ECX[4] = 0;
   in_ECX[5] = 0x80000008;

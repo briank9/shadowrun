@@ -1,27 +1,8 @@
 // Ghidra decompile of Shadowrun.exe - chunk 52
 
-// 00a76970  FUN_00a76970
+// 00a76970  hkBaseObject::ctor_dtor
 
-void FUN_00a76970(void)
-
-{
-  uint uVar1;
-  undefined4 *in_ECX;
-  
-  uVar1 = in_ECX[5];
-  if (-1 < (int)uVar1) {
-    TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
-  }
-  *in_ECX = hkBaseObject::vftable;
-  return;
-}
-
-
-
-// 00a769b0  FUN_00a769b0
-
-void FUN_00a769b0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -32,15 +13,34 @@ void FUN_00a769b0(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a76a20  FUN_00a76a20
+// 00a769b0  hkBaseObject::ctor_dtor
 
-void FUN_00a76a20(void)
+void hkBaseObject::ctor_dtor(void)
+
+{
+  uint uVar1;
+  undefined4 *in_ECX;
+  
+  uVar1 = in_ECX[5];
+  if (-1 < (int)uVar1) {
+    TlsGetValue(DAT_0195b754);
+    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
+  }
+  *in_ECX = vftable;
+  return;
+}
+
+
+
+// 00a76a20  hkSymmetricAgentLinearCast<hkMultiRayConvexAgent>::vf07
+
+void hkSymmetricAgentLinearCast<hkMultiRayConvexAgent>::vf07(void)
 
 {
   return;
@@ -48,9 +48,10 @@ void FUN_00a76a20(void)
 
 
 
-// 00a76a30  FUN_00a76a30
+// 00a76a30  hkSymmetricAgentLinearCast<hkMultiRayConvexAgent>::vf03
 
-void FUN_00a76a30(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkMultiRayConvexAgent>::vf03
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -60,15 +61,16 @@ void FUN_00a76a30(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   local_4 = param_4;
   local_8 = 0x7f7fffee;
   local_c = hkSymmetricAgentFlipCollector::vftable;
-  FUN_00a75640(param_2,param_1,param_3,&local_c);
+  hkMultiRayConvexAgent::vf03(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a76a70  FUN_00a76a70
+// 00a76a70  hkSymmetricAgentLinearCast<hkMultiRayConvexAgent>::vf02
 
-void FUN_00a76a70(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkMultiRayConvexAgent>::vf02
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -84,9 +86,10 @@ void FUN_00a76a70(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00a76ab0  FUN_00a76ab0
+// 00a76ab0  hkSymmetricAgentLinearCast<hkMultiRayConvexAgent>::vf05
 
-void FUN_00a76ab0(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
+void hkSymmetricAgentLinearCast<hkMultiRayConvexAgent>::vf05
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
 
 {
   int iVar1;
@@ -102,7 +105,7 @@ void FUN_00a76ab0(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
   
   fVar2 = (float)param_4[0xc0c];
   pfVar9 = (float *)*param_4;
-  FUN_00a765b0(param_2,param_1,param_3,param_4);
+  hkMultiRayConvexAgent::vf05(param_2,param_1,param_3,param_4);
   if (pfVar9 < (float *)*param_4) {
     pfVar8 = pfVar9 + 6;
     do {
@@ -146,32 +149,9 @@ void FUN_00a76ab0(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
 
 
 
-// 00a76c20  FUN_00a76c20
+// 00a76c20  hkSymmetricAgentLinearCast<hkMultiRayConvexAgent>::vf00
 
-void FUN_00a76c20(byte param_1)
-
-{
-  uint uVar1;
-  undefined4 *in_ECX;
-  
-  uVar1 = in_ECX[5];
-  if (-1 < (int)uVar1) {
-    TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
-  }
-  *in_ECX = hkBaseObject::vftable;
-  if ((param_1 & 1) != 0) {
-    TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
-  }
-  return;
-}
-
-
-
-// 00a76c80  FUN_00a76c80
-
-void FUN_00a76c80(byte param_1)
+void hkSymmetricAgentLinearCast<hkMultiRayConvexAgent>::vf00(byte param_1)
 
 {
   uint uVar1;
@@ -192,10 +172,34 @@ void FUN_00a76c80(byte param_1)
 
 
 
-// 00a76d10  FUN_00a76d10
+// 00a76c80  hkMultiRayConvexAgent::vf00
 
-void FUN_00a76d10(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-                 int param_5)
+void hkMultiRayConvexAgent::vf00(byte param_1)
+
+{
+  uint uVar1;
+  undefined4 *in_ECX;
+  
+  uVar1 = in_ECX[5];
+  if (-1 < (int)uVar1) {
+    TlsGetValue(DAT_0195b754);
+    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
+  }
+  *in_ECX = hkBaseObject::vftable;
+  if ((param_1 & 1) != 0) {
+    TlsGetValue(DAT_0195b754);
+    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+  }
+  return;
+}
+
+
+
+// 00a76d10  hkSymmetricAgent<hkMultiRayConvexAgent>::vf04
+
+void hkSymmetricAgent<hkMultiRayConvexAgent>::vf04
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               int param_5)
 
 {
   int iVar1;
@@ -253,15 +257,15 @@ void FUN_00a76d10(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
     local_60 = param_5;
     pppuVar4 = &local_80;
   }
-  FUN_00a943e0(param_2,param_1,local_50,&local_b0,pppuVar4);
+  hkIterativeLinearCastAgent::vf04(param_2,param_1,local_50,&local_b0,pppuVar4);
   return;
 }
 
 
 
-// 00a76e00  FUN_00a76e00
+// 00a76e00  hkBaseObject::ctor_dtor
 
-void FUN_00a76e00(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -272,15 +276,15 @@ void FUN_00a76e00(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a76e40  FUN_00a76e40
+// 00a76e40  hkSymmetricAgent<hkMultiRayConvexAgent>::vf00
 
-void FUN_00a76e40(byte param_1)
+void hkSymmetricAgent<hkMultiRayConvexAgent>::vf00(byte param_1)
 
 {
   uint uVar1;
@@ -318,9 +322,9 @@ void FUN_00a76eb0(undefined4 *param_1,undefined4 param_2)
 
 
 
-// 00a76fc0  FUN_00a76fc0
+// 00a76fc0  hkMultiSphereTriangleAgent::vf06
 
-void FUN_00a76fc0(undefined4 param_1)
+void hkMultiSphereTriangleAgent::vf06(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -344,9 +348,9 @@ void FUN_00a76fc0(undefined4 param_1)
 
 
 
-// 00a77080  FUN_00a77080
+// 00a77080  hkMultiSphereTriangleAgent::vf02
 
-void FUN_00a77080(int *param_1,int *param_2,undefined4 param_3,int *param_4)
+void hkMultiSphereTriangleAgent::vf02(int *param_1,int *param_2,undefined4 param_3,int *param_4)
 
 {
   float fVar1;
@@ -615,9 +619,9 @@ void FUN_00a77390(int *param_1,int *param_2,undefined4 param_3,int *param_4)
 
 
 
-// 00a776c0  FUN_00a776c0
+// 00a776c0  hkMultiSphereTriangleAgent::vf03
 
-void FUN_00a776c0(int *param_1,int *param_2,int param_3,int *param_4)
+void hkMultiSphereTriangleAgent::vf03(int *param_1,int *param_2,int param_3,int *param_4)
 
 {
   float fVar1;
@@ -955,16 +959,16 @@ void FUN_00a77f20(void)
   undefined1 local_3;
   
   local_14 = &LAB_00a77010;
-  local_10 = FUN_00a781a0;
-  local_c = FUN_00a786e0;
-  local_8 = FUN_00a78000;
+  local_10 = hkSymmetricAgentFlipBodyCollector::ctor_dtor;
+  local_c = hkSymmetricAgentFlipCollector::ctor_dtor;
+  local_8 = hkSymmetricAgentFlipCastCollector::ctor_dtor;
   local_4 = 1;
   local_3 = 0;
   FUN_00a90fe0(&local_14,5,0x10);
   local_14 = &LAB_00a76f60;
   local_10 = FUN_00a77390;
   local_c = FUN_00a77af0;
-  local_8 = FUN_00a94830;
+  local_8 = hkSimpleClosestContactCollector::ctor_dtor;
   local_4 = 0;
   local_3 = 0;
   FUN_00a90fe0(&local_14,0x10,5);
@@ -973,10 +977,11 @@ void FUN_00a77f20(void)
 
 
 
-// 00a78000  FUN_00a78000
+// 00a78000  hkSymmetricAgentFlipCastCollector::ctor_dtor
 
-void FUN_00a78000(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-                 int param_5)
+void hkSymmetricAgentFlipCastCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               int param_5)
 
 {
   float fVar1;
@@ -1020,28 +1025,28 @@ void FUN_00a78000(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
   local_98 = param_3[10];
   local_94 = param_3[0xb];
   local_90 = param_4;
-  local_b0 = hkSymmetricAgentFlipCastCollector::vftable;
+  local_b0 = vftable;
   local_30 = -fVar1;
   if (param_5 == 0) {
-    FUN_00a94830(param_2,param_1,local_50,&local_b0,0);
+    hkSimpleClosestContactCollector::ctor_dtor(param_2,param_1,local_50,&local_b0,0);
     return;
   }
-  local_80 = hkSymmetricAgentFlipCastCollector::vftable;
+  local_80 = vftable;
   local_7c = 0x7f7fffee;
   local_70 = param_3[8];
   local_6c = param_3[9];
   local_68 = param_3[10];
   local_64 = param_3[0xb];
   local_60 = param_5;
-  FUN_00a94830(param_2,param_1,local_50,&local_b0,&local_80);
+  hkSimpleClosestContactCollector::ctor_dtor(param_2,param_1,local_50,&local_b0,&local_80);
   return;
 }
 
 
 
-// 00a78100  FUN_00a78100
+// 00a78100  hkSymmetricAgentLinearCast<hkMultiSphereTriangleAgent>::vf07
 
-void FUN_00a78100(void)
+void hkSymmetricAgentLinearCast<hkMultiSphereTriangleAgent>::vf07(void)
 
 {
   return;
@@ -1049,9 +1054,9 @@ void FUN_00a78100(void)
 
 
 
-// 00a78120  FUN_00a78120
+// 00a78120  hkMultiSphereTriangleAgent::vf00
 
-void FUN_00a78120(byte param_1)
+void hkMultiSphereTriangleAgent::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -1066,9 +1071,10 @@ void FUN_00a78120(byte param_1)
 
 
 
-// 00a78160  FUN_00a78160
+// 00a78160  hkSymmetricAgentLinearCast<hkMultiSphereTriangleAgent>::vf02
 
-void FUN_00a78160(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkMultiSphereTriangleAgent>::vf02
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -1078,15 +1084,16 @@ void FUN_00a78160(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   local_4 = param_4;
   local_8 = 0;
   local_c = hkSymmetricAgentFlipBodyCollector::vftable;
-  FUN_00a77080(param_2,param_1,param_3,&local_c);
+  hkMultiSphereTriangleAgent::vf02(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a781a0  FUN_00a781a0
+// 00a781a0  hkSymmetricAgentFlipBodyCollector::ctor_dtor
 
-void FUN_00a781a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentFlipBodyCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -1095,16 +1102,16 @@ void FUN_00a781a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   
   local_4 = param_4;
   local_8 = 0;
-  local_c = hkSymmetricAgentFlipBodyCollector::vftable;
+  local_c = vftable;
   FUN_00a77390(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a781e0  FUN_00a781e0
+// 00a781e0  hkSymmetricAgentLinearCast<hkMultiSphereTriangleAgent>::vf00
 
-void FUN_00a781e0(byte param_1)
+void hkSymmetricAgentLinearCast<hkMultiSphereTriangleAgent>::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -1119,9 +1126,9 @@ void FUN_00a781e0(byte param_1)
 
 
 
-// 00a78230  FUN_00a78230
+// 00a78230  hkMultiSphereTriangleAgent::vf05
 
-void FUN_00a78230(int *param_1,int *param_2,int param_3,int *param_4)
+void hkMultiSphereTriangleAgent::vf05(int *param_1,int *param_2,int param_3,int *param_4)
 
 {
   float fVar1;
@@ -1291,9 +1298,10 @@ LAB_00a7863b:
 
 
 
-// 00a786a0  FUN_00a786a0
+// 00a786a0  hkSymmetricAgentLinearCast<hkMultiSphereTriangleAgent>::vf03
 
-void FUN_00a786a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkMultiSphereTriangleAgent>::vf03
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -1303,15 +1311,16 @@ void FUN_00a786a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   local_4 = param_4;
   local_8 = 0x7f7fffee;
   local_c = hkSymmetricAgentFlipCollector::vftable;
-  FUN_00a776c0(param_2,param_1,param_3,&local_c);
+  hkMultiSphereTriangleAgent::vf03(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a786e0  FUN_00a786e0
+// 00a786e0  hkSymmetricAgentFlipCollector::ctor_dtor
 
-void FUN_00a786e0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentFlipCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -1320,16 +1329,17 @@ void FUN_00a786e0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   
   local_8 = 0x7f7fffee;
   local_4 = param_4;
-  local_c = hkSymmetricAgentFlipCollector::vftable;
+  local_c = vftable;
   FUN_00a77af0(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a78720  FUN_00a78720
+// 00a78720  hkSymmetricAgentLinearCast<hkMultiSphereTriangleAgent>::vf05
 
-void FUN_00a78720(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
+void hkSymmetricAgentLinearCast<hkMultiSphereTriangleAgent>::vf05
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
 
 {
   int iVar1;
@@ -1345,7 +1355,7 @@ void FUN_00a78720(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
   
   fVar2 = (float)param_4[0xc0c];
   pfVar9 = (float *)*param_4;
-  FUN_00a78230(param_2,param_1,param_3,param_4);
+  hkMultiSphereTriangleAgent::vf05(param_2,param_1,param_3,param_4);
   if (pfVar9 < (float *)*param_4) {
     pfVar8 = pfVar9 + 6;
     do {
@@ -1389,9 +1399,9 @@ void FUN_00a78720(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
 
 
 
-// 00a78950  FUN_00a78950
+// 00a78950  hkCapsuleTriangleAgent::vf06
 
-void FUN_00a78950(undefined4 param_1)
+void hkCapsuleTriangleAgent::vf06(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -1650,9 +1660,9 @@ FUN_00a78ca0(int *param_1,int *param_2,int param_3,undefined4 param_4,undefined4
 
 
 
-// 00a79010  FUN_00a79010
+// 00a79010  hkCapsuleTriangleAgent::vf03
 
-void FUN_00a79010(int *param_1,int *param_2,int param_3,int *param_4)
+void hkCapsuleTriangleAgent::vf03(int *param_1,int *param_2,int param_3,int *param_4)
 
 {
   float fVar1;
@@ -1973,9 +1983,9 @@ LAB_00a797d6:
 
 
 
-// 00a79810  FUN_00a79810
+// 00a79810  hkCapsuleTriangleAgent::vf02
 
-void FUN_00a79810(int *param_1,int *param_2,int param_3,int *param_4)
+void hkCapsuleTriangleAgent::vf02(int *param_1,int *param_2,int param_3,int *param_4)
 
 {
   float fVar1;
@@ -2233,16 +2243,16 @@ void FUN_00a79e80(void)
   undefined1 local_3;
   
   local_14 = &LAB_00a789a0;
-  local_10 = FUN_00a7aaf0;
-  local_c = FUN_00a7ab70;
-  local_8 = FUN_00a79f60;
+  local_10 = hkSymmetricAgentFlipBodyCollector::ctor_dtor;
+  local_c = hkSymmetricAgentFlipCollector::ctor_dtor;
+  local_8 = hkSymmetricAgentFlipCastCollector::ctor_dtor;
   local_4 = 1;
   local_3 = 0;
   FUN_00a90fe0(&local_14,5,7);
   local_14 = &LAB_00a788f0;
   local_10 = FUN_00a79b40;
   local_c = FUN_00a79410;
-  local_8 = FUN_00a94830;
+  local_8 = hkSimpleClosestContactCollector::ctor_dtor;
   local_4 = 0;
   local_3 = 0;
   FUN_00a90fe0(&local_14,7,5);
@@ -2251,10 +2261,11 @@ void FUN_00a79e80(void)
 
 
 
-// 00a79f60  FUN_00a79f60
+// 00a79f60  hkSymmetricAgentFlipCastCollector::ctor_dtor
 
-void FUN_00a79f60(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-                 int param_5)
+void hkSymmetricAgentFlipCastCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               int param_5)
 
 {
   float fVar1;
@@ -2298,28 +2309,28 @@ void FUN_00a79f60(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
   local_98 = param_3[10];
   local_94 = param_3[0xb];
   local_90 = param_4;
-  local_b0 = hkSymmetricAgentFlipCastCollector::vftable;
+  local_b0 = vftable;
   local_30 = -fVar1;
   if (param_5 == 0) {
-    FUN_00a94830(param_2,param_1,local_50,&local_b0,0);
+    hkSimpleClosestContactCollector::ctor_dtor(param_2,param_1,local_50,&local_b0,0);
     return;
   }
-  local_80 = hkSymmetricAgentFlipCastCollector::vftable;
+  local_80 = vftable;
   local_7c = 0x7f7fffee;
   local_70 = param_3[8];
   local_6c = param_3[9];
   local_68 = param_3[10];
   local_64 = param_3[0xb];
   local_60 = param_5;
-  FUN_00a94830(param_2,param_1,local_50,&local_b0,&local_80);
+  hkSimpleClosestContactCollector::ctor_dtor(param_2,param_1,local_50,&local_b0,&local_80);
   return;
 }
 
 
 
-// 00a7a060  FUN_00a7a060
+// 00a7a060  hkSymmetricAgentLinearCast<hkCapsuleTriangleAgent>::vf07
 
-void FUN_00a7a060(void)
+void hkSymmetricAgentLinearCast<hkCapsuleTriangleAgent>::vf07(void)
 
 {
   return;
@@ -2327,9 +2338,9 @@ void FUN_00a7a060(void)
 
 
 
-// 00a7a080  FUN_00a7a080
+// 00a7a080  hkCapsuleTriangleAgent::vf00
 
-void FUN_00a7a080(byte param_1)
+void hkCapsuleTriangleAgent::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -2344,9 +2355,9 @@ void FUN_00a7a080(byte param_1)
 
 
 
-// 00a7a0c0  FUN_00a7a0c0
+// 00a7a0c0  hkSymmetricAgentLinearCast<hkCapsuleTriangleAgent>::vf00
 
-void FUN_00a7a0c0(byte param_1)
+void hkSymmetricAgentLinearCast<hkCapsuleTriangleAgent>::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -2595,9 +2606,9 @@ FUN_00a7a390(int *param_1,int *param_2,int param_3,undefined4 param_4,undefined4
 
 
 
-// 00a7a6f0  FUN_00a7a6f0
+// 00a7a6f0  hkCapsuleTriangleAgent::vf05
 
-void FUN_00a7a6f0(int *param_1,int *param_2,int param_3,int *param_4)
+void hkCapsuleTriangleAgent::vf05(int *param_1,int *param_2,int param_3,int *param_4)
 
 {
   float fVar1;
@@ -2752,9 +2763,10 @@ LAB_00a7aa64:
 
 
 
-// 00a7aab0  FUN_00a7aab0
+// 00a7aab0  hkSymmetricAgentLinearCast<hkCapsuleTriangleAgent>::vf02
 
-void FUN_00a7aab0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkCapsuleTriangleAgent>::vf02
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -2764,15 +2776,16 @@ void FUN_00a7aab0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   local_4 = param_4;
   local_8 = 0;
   local_c = hkSymmetricAgentFlipBodyCollector::vftable;
-  FUN_00a79810(param_2,param_1,param_3,&local_c);
+  hkCapsuleTriangleAgent::vf02(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a7aaf0  FUN_00a7aaf0
+// 00a7aaf0  hkSymmetricAgentFlipBodyCollector::ctor_dtor
 
-void FUN_00a7aaf0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentFlipBodyCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -2781,16 +2794,17 @@ void FUN_00a7aaf0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   
   local_4 = param_4;
   local_8 = 0;
-  local_c = hkSymmetricAgentFlipBodyCollector::vftable;
+  local_c = vftable;
   FUN_00a79b40(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a7ab30  FUN_00a7ab30
+// 00a7ab30  hkSymmetricAgentLinearCast<hkCapsuleTriangleAgent>::vf03
 
-void FUN_00a7ab30(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkCapsuleTriangleAgent>::vf03
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -2800,15 +2814,16 @@ void FUN_00a7ab30(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   local_4 = param_4;
   local_8 = 0x7f7fffee;
   local_c = hkSymmetricAgentFlipCollector::vftable;
-  FUN_00a79010(param_2,param_1,param_3,&local_c);
+  hkCapsuleTriangleAgent::vf03(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a7ab70  FUN_00a7ab70
+// 00a7ab70  hkSymmetricAgentFlipCollector::ctor_dtor
 
-void FUN_00a7ab70(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentFlipCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -2817,16 +2832,17 @@ void FUN_00a7ab70(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   
   local_8 = 0x7f7fffee;
   local_4 = param_4;
-  local_c = hkSymmetricAgentFlipCollector::vftable;
+  local_c = vftable;
   FUN_00a79410(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a7abb0  FUN_00a7abb0
+// 00a7abb0  hkSymmetricAgentLinearCast<hkCapsuleTriangleAgent>::vf05
 
-void FUN_00a7abb0(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
+void hkSymmetricAgentLinearCast<hkCapsuleTriangleAgent>::vf05
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
 
 {
   int iVar1;
@@ -2842,7 +2858,7 @@ void FUN_00a7abb0(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
   
   fVar2 = (float)param_4[0xc0c];
   pfVar9 = (float *)*param_4;
-  FUN_00a7a6f0(param_2,param_1,param_3,param_4);
+  hkCapsuleTriangleAgent::vf05(param_2,param_1,param_3,param_4);
   if (pfVar9 < (float *)*param_4) {
     pfVar8 = pfVar9 + 6;
     do {
@@ -2886,9 +2902,9 @@ void FUN_00a7abb0(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
 
 
 
-// 00a7adb0  FUN_00a7adb0
+// 00a7adb0  hkCapsuleCapsuleAgent::vf06
 
-void FUN_00a7adb0(undefined4 param_1)
+void hkCapsuleCapsuleAgent::vf06(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -3052,9 +3068,10 @@ void FUN_00a7ae00(int *param_1,int *param_2,undefined4 param_3,int *param_4)
 
 
 
-// 00a7b1b0  FUN_00a7b1b0
+// 00a7b1b0  hkCapsuleCapsuleAgent::vf02
 
-void FUN_00a7b1b0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkCapsuleCapsuleAgent::vf02
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   FUN_00a7ae00(param_1,param_2,param_3,param_4);
@@ -3264,9 +3281,9 @@ void FUN_00a7b460(int param_1,undefined4 param_2)
 
 
 
-// 00a7b6f0  FUN_00a7b6f0
+// 00a7b6f0  hkCapsuleCapsuleAgent::vf03
 
-void FUN_00a7b6f0(int *param_1,int *param_2,int param_3,int *param_4)
+void hkCapsuleCapsuleAgent::vf03(int *param_1,int *param_2,int param_3,int *param_4)
 
 {
   float fVar1;
@@ -3529,16 +3546,16 @@ void FUN_00a7bd40(void)
   local_14 = &LAB_00a7ad60;
   local_10 = FUN_00a7ae00;
   local_c = FUN_00a7ba20;
-  local_8 = FUN_00a94830;
+  local_8 = hkSimpleClosestContactCollector::ctor_dtor;
   FUN_00a90fe0(&local_14,7,7);
   return;
 }
 
 
 
-// 00a7bda0  FUN_00a7bda0
+// 00a7bda0  hkCapsuleCapsuleAgent::vf00
 
-void FUN_00a7bda0(byte param_1)
+void hkCapsuleCapsuleAgent::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -3553,9 +3570,9 @@ void FUN_00a7bda0(byte param_1)
 
 
 
-// 00a7bde0  FUN_00a7bde0
+// 00a7bde0  hkCapsuleCapsuleAgent::vf05
 
-void FUN_00a7bde0(int *param_1,int *param_2,int param_3,int *param_4)
+void hkCapsuleCapsuleAgent::vf05(int *param_1,int *param_2,int param_3,int *param_4)
 
 {
   float fVar1;
@@ -3716,9 +3733,9 @@ LAB_00a7c164:
 
 
 
-// 00a7c250  FUN_00a7c250
+// 00a7c250  hkSphereBoxAgent::vf06
 
-void FUN_00a7c250(undefined4 param_1)
+void hkSphereBoxAgent::vf06(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -3806,9 +3823,10 @@ void FUN_00a7c300(int *param_1,int *param_2,undefined4 param_3,int *param_4)
 
 
 
-// 00a7c520  FUN_00a7c520
+// 00a7c520  hkSphereBoxAgent::vf02
 
-void FUN_00a7c520(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSphereBoxAgent::vf02
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   FUN_00a7c300(param_1,param_2,param_3,param_4);
@@ -3817,9 +3835,9 @@ void FUN_00a7c520(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00a7c540  FUN_00a7c540
+// 00a7c540  hkSphereBoxAgent::vf05
 
-void FUN_00a7c540(int *param_1,int *param_2,int param_3,int *param_4)
+void hkSphereBoxAgent::vf05(int *param_1,int *param_2,int param_3,int *param_4)
 
 {
   undefined4 *puVar1;
@@ -3958,9 +3976,9 @@ LAB_00a7c9a3:
 
 
 
-// 00a7c9e0  FUN_00a7c9e0
+// 00a7c9e0  hkSphereBoxAgent::vf03
 
-void FUN_00a7c9e0(int *param_1,int *param_2,int param_3,int *param_4)
+void hkSphereBoxAgent::vf03(int *param_1,int *param_2,int param_3,int *param_4)
 
 {
   undefined4 *puVar1;
@@ -4251,16 +4269,16 @@ void FUN_00a7d2c0(void)
   undefined1 local_3;
   
   local_14 = &LAB_00a7c280;
-  local_10 = FUN_00a7d550;
-  local_c = FUN_00a7d9e0;
-  local_8 = FUN_00a7d380;
+  local_10 = hkSymmetricAgentFlipBodyCollector::ctor_dtor;
+  local_c = hkSymmetricAgentFlipCollector::ctor_dtor;
+  local_8 = hkSymmetricAgentFlipCastCollector::ctor_dtor;
   local_4 = 1;
   local_3 = 0;
   FUN_00a90fe0(&local_14,6,3);
   local_14 = &LAB_00a7c2c0;
   local_10 = FUN_00a7c300;
   local_c = FUN_00a7ce50;
-  local_8 = FUN_00a94830;
+  local_8 = hkSimpleClosestContactCollector::ctor_dtor;
   local_4 = 0;
   local_3 = 0;
   FUN_00a90fe0(&local_14,3,6);
@@ -4269,10 +4287,11 @@ void FUN_00a7d2c0(void)
 
 
 
-// 00a7d380  FUN_00a7d380
+// 00a7d380  hkSymmetricAgentFlipCastCollector::ctor_dtor
 
-void FUN_00a7d380(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-                 int param_5)
+void hkSymmetricAgentFlipCastCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               int param_5)
 
 {
   float fVar1;
@@ -4316,28 +4335,28 @@ void FUN_00a7d380(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
   local_98 = param_3[10];
   local_94 = param_3[0xb];
   local_90 = param_4;
-  local_b0 = hkSymmetricAgentFlipCastCollector::vftable;
+  local_b0 = vftable;
   local_30 = -fVar1;
   if (param_5 == 0) {
-    FUN_00a94830(param_2,param_1,local_50,&local_b0,0);
+    hkSimpleClosestContactCollector::ctor_dtor(param_2,param_1,local_50,&local_b0,0);
     return;
   }
-  local_80 = hkSymmetricAgentFlipCastCollector::vftable;
+  local_80 = vftable;
   local_7c = 0x7f7fffee;
   local_70 = param_3[8];
   local_6c = param_3[9];
   local_68 = param_3[10];
   local_64 = param_3[0xb];
   local_60 = param_5;
-  FUN_00a94830(param_2,param_1,local_50,&local_b0,&local_80);
+  hkSimpleClosestContactCollector::ctor_dtor(param_2,param_1,local_50,&local_b0,&local_80);
   return;
 }
 
 
 
-// 00a7d480  FUN_00a7d480
+// 00a7d480  hkSymmetricAgentLinearCast<hkSphereBoxAgent>::vf07
 
-void FUN_00a7d480(void)
+void hkSymmetricAgentLinearCast<hkSphereBoxAgent>::vf07(void)
 
 {
   return;
@@ -4345,26 +4364,9 @@ void FUN_00a7d480(void)
 
 
 
-// 00a7d490  FUN_00a7d490
+// 00a7d490  hkSphereBoxAgent::vf00
 
-void FUN_00a7d490(byte param_1)
-
-{
-  undefined4 *in_ECX;
-  
-  *in_ECX = hkBaseObject::vftable;
-  if ((param_1 & 1) != 0) {
-    TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
-  }
-  return;
-}
-
-
-
-// 00a7d4d0  FUN_00a7d4d0
-
-void FUN_00a7d4d0(byte param_1)
+void hkSphereBoxAgent::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -4379,9 +4381,27 @@ void FUN_00a7d4d0(byte param_1)
 
 
 
-// 00a7d510  FUN_00a7d510
+// 00a7d4d0  hkSymmetricAgentLinearCast<hkSphereBoxAgent>::vf00
 
-void FUN_00a7d510(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkSphereBoxAgent>::vf00(byte param_1)
+
+{
+  undefined4 *in_ECX;
+  
+  *in_ECX = hkBaseObject::vftable;
+  if ((param_1 & 1) != 0) {
+    TlsGetValue(DAT_0195b754);
+    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+  }
+  return;
+}
+
+
+
+// 00a7d510  hkSymmetricAgentLinearCast<hkSphereBoxAgent>::vf02
+
+void hkSymmetricAgentLinearCast<hkSphereBoxAgent>::vf02
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -4397,9 +4417,10 @@ void FUN_00a7d510(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00a7d550  FUN_00a7d550
+// 00a7d550  hkSymmetricAgentFlipBodyCollector::ctor_dtor
 
-void FUN_00a7d550(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentFlipBodyCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -4408,7 +4429,7 @@ void FUN_00a7d550(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   
   local_4 = param_4;
   local_8 = 0;
-  local_c = hkSymmetricAgentFlipBodyCollector::vftable;
+  local_c = vftable;
   FUN_00a7c300(param_2,param_1,param_3,&local_c);
   return;
 }
@@ -4527,9 +4548,10 @@ LAB_00a7d941:
 
 
 
-// 00a7d9a0  FUN_00a7d9a0
+// 00a7d9a0  hkSymmetricAgentLinearCast<hkSphereBoxAgent>::vf03
 
-void FUN_00a7d9a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkSphereBoxAgent>::vf03
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -4539,15 +4561,16 @@ void FUN_00a7d9a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   local_4 = param_4;
   local_8 = 0x7f7fffee;
   local_c = hkSymmetricAgentFlipCollector::vftable;
-  FUN_00a7c9e0(param_2,param_1,param_3,&local_c);
+  hkSphereBoxAgent::vf03(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a7d9e0  FUN_00a7d9e0
+// 00a7d9e0  hkSymmetricAgentFlipCollector::ctor_dtor
 
-void FUN_00a7d9e0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentFlipCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -4556,16 +4579,17 @@ void FUN_00a7d9e0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   
   local_8 = 0x7f7fffee;
   local_4 = param_4;
-  local_c = hkSymmetricAgentFlipCollector::vftable;
+  local_c = vftable;
   FUN_00a7ce50(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a7da20  FUN_00a7da20
+// 00a7da20  hkSymmetricAgentLinearCast<hkSphereBoxAgent>::vf05
 
-void FUN_00a7da20(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
+void hkSymmetricAgentLinearCast<hkSphereBoxAgent>::vf05
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
 
 {
   int iVar1;
@@ -4581,7 +4605,7 @@ void FUN_00a7da20(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
   
   fVar2 = (float)param_4[0xc0c];
   pfVar9 = (float *)*param_4;
-  FUN_00a7c540(param_2,param_1,param_3,param_4);
+  hkSphereBoxAgent::vf05(param_2,param_1,param_3,param_4);
   if (pfVar9 < (float *)*param_4) {
     pfVar8 = pfVar9 + 6;
     do {
@@ -4625,9 +4649,9 @@ void FUN_00a7da20(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
 
 
 
-// 00a7dc40  FUN_00a7dc40
+// 00a7dc40  hkSphereTriangleAgent::vf06
 
-void FUN_00a7dc40(undefined4 param_1)
+void hkSphereTriangleAgent::vf06(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -4641,9 +4665,9 @@ void FUN_00a7dc40(undefined4 param_1)
 
 
 
-// 00a7dcd0  FUN_00a7dcd0
+// 00a7dcd0  hkSphereTriangleAgent::vf02
 
-void FUN_00a7dcd0(int *param_1,int *param_2,undefined4 param_3,int *param_4)
+void hkSphereTriangleAgent::vf02(int *param_1,int *param_2,undefined4 param_3,int *param_4)
 
 {
   undefined4 *puVar1;
@@ -4845,9 +4869,9 @@ char FUN_00a7df90(int *param_1,int *param_2,int param_3,undefined4 param_4,float
 
 
 
-// 00a7e1a0  FUN_00a7e1a0
+// 00a7e1a0  hkSphereTriangleAgent::vf03
 
-void FUN_00a7e1a0(int *param_1,int *param_2,int param_3,int *param_4)
+void hkSphereTriangleAgent::vf03(int *param_1,int *param_2,int param_3,int *param_4)
 
 {
   float fVar1;
@@ -5089,16 +5113,16 @@ void FUN_00a7e6e0(void)
   undefined1 local_3;
   
   local_14 = &LAB_00a7dc70;
-  local_10 = FUN_00a7e950;
-  local_c = FUN_00a7eef0;
-  local_8 = FUN_00a7e7b0;
+  local_10 = hkSymmetricAgentFlipBodyCollector::ctor_dtor;
+  local_c = hkSymmetricAgentFlipCollector::ctor_dtor;
+  local_8 = hkSymmetricAgentFlipCastCollector::ctor_dtor;
   local_4 = 1;
   local_3 = 0;
   FUN_00a90fe0(&local_14,5,3);
   local_14 = &LAB_00a7dbe0;
   local_10 = FUN_00a7de30;
   local_c = FUN_00a7e430;
-  local_8 = FUN_00a94830;
+  local_8 = hkSimpleClosestContactCollector::ctor_dtor;
   local_4 = 0;
   local_3 = 0;
   FUN_00a90fe0(&local_14,3,5);
@@ -5107,10 +5131,11 @@ void FUN_00a7e6e0(void)
 
 
 
-// 00a7e7b0  FUN_00a7e7b0
+// 00a7e7b0  hkSymmetricAgentFlipCastCollector::ctor_dtor
 
-void FUN_00a7e7b0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-                 int param_5)
+void hkSymmetricAgentFlipCastCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               int param_5)
 
 {
   float fVar1;
@@ -5154,28 +5179,28 @@ void FUN_00a7e7b0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
   local_98 = param_3[10];
   local_94 = param_3[0xb];
   local_90 = param_4;
-  local_b0 = hkSymmetricAgentFlipCastCollector::vftable;
+  local_b0 = vftable;
   local_30 = -fVar1;
   if (param_5 == 0) {
-    FUN_00a94830(param_2,param_1,local_50,&local_b0,0);
+    hkSimpleClosestContactCollector::ctor_dtor(param_2,param_1,local_50,&local_b0,0);
     return;
   }
-  local_80 = hkSymmetricAgentFlipCastCollector::vftable;
+  local_80 = vftable;
   local_7c = 0x7f7fffee;
   local_70 = param_3[8];
   local_6c = param_3[9];
   local_68 = param_3[10];
   local_64 = param_3[0xb];
   local_60 = param_5;
-  FUN_00a94830(param_2,param_1,local_50,&local_b0,&local_80);
+  hkSimpleClosestContactCollector::ctor_dtor(param_2,param_1,local_50,&local_b0,&local_80);
   return;
 }
 
 
 
-// 00a7e8b0  FUN_00a7e8b0
+// 00a7e8b0  hkSymmetricAgentLinearCast<hkSphereTriangleAgent>::vf07
 
-void FUN_00a7e8b0(void)
+void hkSymmetricAgentLinearCast<hkSphereTriangleAgent>::vf07(void)
 
 {
   return;
@@ -5183,9 +5208,9 @@ void FUN_00a7e8b0(void)
 
 
 
-// 00a7e8d0  FUN_00a7e8d0
+// 00a7e8d0  hkSphereTriangleAgent::vf00
 
-void FUN_00a7e8d0(byte param_1)
+void hkSphereTriangleAgent::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -5200,9 +5225,10 @@ void FUN_00a7e8d0(byte param_1)
 
 
 
-// 00a7e910  FUN_00a7e910
+// 00a7e910  hkSymmetricAgentLinearCast<hkSphereTriangleAgent>::vf02
 
-void FUN_00a7e910(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkSphereTriangleAgent>::vf02
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -5212,15 +5238,16 @@ void FUN_00a7e910(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   local_4 = param_4;
   local_8 = 0;
   local_c = hkSymmetricAgentFlipBodyCollector::vftable;
-  FUN_00a7dcd0(param_2,param_1,param_3,&local_c);
+  hkSphereTriangleAgent::vf02(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a7e950  FUN_00a7e950
+// 00a7e950  hkSymmetricAgentFlipBodyCollector::ctor_dtor
 
-void FUN_00a7e950(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentFlipBodyCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -5229,16 +5256,16 @@ void FUN_00a7e950(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   
   local_4 = param_4;
   local_8 = 0;
-  local_c = hkSymmetricAgentFlipBodyCollector::vftable;
+  local_c = vftable;
   FUN_00a7de30(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a7e990  FUN_00a7e990
+// 00a7e990  hkSymmetricAgentLinearCast<hkSphereTriangleAgent>::vf00
 
-void FUN_00a7e990(byte param_1)
+void hkSymmetricAgentLinearCast<hkSphereTriangleAgent>::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -5336,9 +5363,9 @@ char FUN_00a7e9d0(int *param_1,int *param_2,int param_3,undefined4 param_4,float
 
 
 
-// 00a7ebe0  FUN_00a7ebe0
+// 00a7ebe0  hkSphereTriangleAgent::vf05
 
-void FUN_00a7ebe0(int *param_1,int *param_2,int param_3,int *param_4)
+void hkSphereTriangleAgent::vf05(int *param_1,int *param_2,int param_3,int *param_4)
 
 {
   float fVar1;
@@ -5456,9 +5483,10 @@ void FUN_00a7ebe0(int *param_1,int *param_2,int param_3,int *param_4)
 
 
 
-// 00a7eeb0  FUN_00a7eeb0
+// 00a7eeb0  hkSymmetricAgentLinearCast<hkSphereTriangleAgent>::vf03
 
-void FUN_00a7eeb0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkSphereTriangleAgent>::vf03
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -5468,15 +5496,16 @@ void FUN_00a7eeb0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   local_4 = param_4;
   local_8 = 0x7f7fffee;
   local_c = hkSymmetricAgentFlipCollector::vftable;
-  FUN_00a7e1a0(param_2,param_1,param_3,&local_c);
+  hkSphereTriangleAgent::vf03(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a7eef0  FUN_00a7eef0
+// 00a7eef0  hkSymmetricAgentFlipCollector::ctor_dtor
 
-void FUN_00a7eef0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentFlipCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -5485,16 +5514,17 @@ void FUN_00a7eef0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   
   local_8 = 0x7f7fffee;
   local_4 = param_4;
-  local_c = hkSymmetricAgentFlipCollector::vftable;
+  local_c = vftable;
   FUN_00a7e430(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a7ef30  FUN_00a7ef30
+// 00a7ef30  hkSymmetricAgentLinearCast<hkSphereTriangleAgent>::vf05
 
-void FUN_00a7ef30(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
+void hkSymmetricAgentLinearCast<hkSphereTriangleAgent>::vf05
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
 
 {
   int iVar1;
@@ -5510,7 +5540,7 @@ void FUN_00a7ef30(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
   
   fVar2 = (float)param_4[0xc0c];
   pfVar9 = (float *)*param_4;
-  FUN_00a7ebe0(param_2,param_1,param_3,param_4);
+  hkSphereTriangleAgent::vf05(param_2,param_1,param_3,param_4);
   if (pfVar9 < (float *)*param_4) {
     pfVar8 = pfVar9 + 6;
     do {
@@ -5554,9 +5584,9 @@ void FUN_00a7ef30(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
 
 
 
-// 00a7f110  FUN_00a7f110
+// 00a7f110  hkSphereCapsuleAgent::vf06
 
-void FUN_00a7f110(undefined4 param_1)
+void hkSphereCapsuleAgent::vf06(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -5674,9 +5704,10 @@ void FUN_00a7f180(int *param_1,int *param_2,undefined4 param_3,int *param_4)
 
 
 
-// 00a7f3c0  FUN_00a7f3c0
+// 00a7f3c0  hkSphereCapsuleAgent::vf02
 
-void FUN_00a7f3c0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSphereCapsuleAgent::vf02
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   FUN_00a7f180(param_1,param_2,param_3,param_4);
@@ -5826,9 +5857,9 @@ undefined4 FUN_00a7f3e0(int *param_1,int *param_2,int param_3,float *param_4)
 
 
 
-// 00a7f7b0  FUN_00a7f7b0
+// 00a7f7b0  hkSphereCapsuleAgent::vf03
 
-void FUN_00a7f7b0(int *param_1,int *param_2,int param_3,int *param_4)
+void hkSphereCapsuleAgent::vf03(int *param_1,int *param_2,int param_3,int *param_4)
 
 {
   float fVar1;
@@ -6181,16 +6212,16 @@ void FUN_00a800d0(void)
   undefined1 local_3;
   
   local_14 = &LAB_00a7f140;
-  local_10 = FUN_00a80320;
-  local_c = FUN_00a80c60;
-  local_8 = FUN_00a80180;
+  local_10 = hkSymmetricAgentFlipBodyCollector::ctor_dtor;
+  local_c = hkSymmetricAgentFlipCollector::ctor_dtor;
+  local_8 = hkSymmetricAgentFlipCastCollector::ctor_dtor;
   local_4 = 1;
   local_3 = 0;
   FUN_00a90fe0(&local_14,7,3);
   local_14 = &LAB_00a7f0d0;
   local_10 = FUN_00a7f180;
   local_c = FUN_00a7fc40;
-  local_8 = FUN_00a94830;
+  local_8 = hkSimpleClosestContactCollector::ctor_dtor;
   local_4 = 0;
   local_3 = 0;
   FUN_00a90fe0(&local_14,3,7);
@@ -6199,10 +6230,11 @@ void FUN_00a800d0(void)
 
 
 
-// 00a80180  FUN_00a80180
+// 00a80180  hkSymmetricAgentFlipCastCollector::ctor_dtor
 
-void FUN_00a80180(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-                 int param_5)
+void hkSymmetricAgentFlipCastCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               int param_5)
 
 {
   float fVar1;
@@ -6246,28 +6278,28 @@ void FUN_00a80180(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
   local_98 = param_3[10];
   local_94 = param_3[0xb];
   local_90 = param_4;
-  local_b0 = hkSymmetricAgentFlipCastCollector::vftable;
+  local_b0 = vftable;
   local_30 = -fVar1;
   if (param_5 == 0) {
-    FUN_00a94830(param_2,param_1,local_50,&local_b0,0);
+    hkSimpleClosestContactCollector::ctor_dtor(param_2,param_1,local_50,&local_b0,0);
     return;
   }
-  local_80 = hkSymmetricAgentFlipCastCollector::vftable;
+  local_80 = vftable;
   local_7c = 0x7f7fffee;
   local_70 = param_3[8];
   local_6c = param_3[9];
   local_68 = param_3[10];
   local_64 = param_3[0xb];
   local_60 = param_5;
-  FUN_00a94830(param_2,param_1,local_50,&local_b0,&local_80);
+  hkSimpleClosestContactCollector::ctor_dtor(param_2,param_1,local_50,&local_b0,&local_80);
   return;
 }
 
 
 
-// 00a80280  FUN_00a80280
+// 00a80280  hkSymmetricAgentLinearCast<hkSphereCapsuleAgent>::vf07
 
-void FUN_00a80280(void)
+void hkSymmetricAgentLinearCast<hkSphereCapsuleAgent>::vf07(void)
 
 {
   return;
@@ -6275,9 +6307,9 @@ void FUN_00a80280(void)
 
 
 
-// 00a802a0  FUN_00a802a0
+// 00a802a0  hkSphereCapsuleAgent::vf00
 
-void FUN_00a802a0(byte param_1)
+void hkSphereCapsuleAgent::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -6292,27 +6324,10 @@ void FUN_00a802a0(byte param_1)
 
 
 
-// 00a802e0  FUN_00a802e0
+// 00a802e0  hkSymmetricAgentLinearCast<hkSphereCapsuleAgent>::vf02
 
-void FUN_00a802e0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
-
-{
-  undefined **local_c;
-  undefined1 local_8;
-  undefined4 local_4;
-  
-  local_4 = param_4;
-  local_8 = 0;
-  local_c = hkSymmetricAgentFlipBodyCollector::vftable;
-  FUN_00a7f180(param_2,param_1,param_3,&local_c);
-  return;
-}
-
-
-
-// 00a80320  FUN_00a80320
-
-void FUN_00a80320(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkSphereCapsuleAgent>::vf02
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -6328,9 +6343,28 @@ void FUN_00a80320(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00a80360  FUN_00a80360
+// 00a80320  hkSymmetricAgentFlipBodyCollector::ctor_dtor
 
-void FUN_00a80360(byte param_1)
+void hkSymmetricAgentFlipBodyCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  undefined **local_c;
+  undefined1 local_8;
+  undefined4 local_4;
+  
+  local_4 = param_4;
+  local_8 = 0;
+  local_c = vftable;
+  FUN_00a7f180(param_2,param_1,param_3,&local_c);
+  return;
+}
+
+
+
+// 00a80360  hkSymmetricAgentLinearCast<hkSphereCapsuleAgent>::vf00
+
+void hkSymmetricAgentLinearCast<hkSphereCapsuleAgent>::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -6486,9 +6520,9 @@ undefined4 FUN_00a803a0(int *param_1,int *param_2,int param_3,float *param_4)
 
 
 
-// 00a80780  FUN_00a80780
+// 00a80780  hkSphereCapsuleAgent::vf05
 
-void FUN_00a80780(int *param_1,int *param_2,int param_3,int *param_4)
+void hkSphereCapsuleAgent::vf05(int *param_1,int *param_2,int param_3,int *param_4)
 
 {
   float fVar1;
@@ -6662,9 +6696,10 @@ void FUN_00a80780(int *param_1,int *param_2,int param_3,int *param_4)
 
 
 
-// 00a80c20  FUN_00a80c20
+// 00a80c20  hkSymmetricAgentLinearCast<hkSphereCapsuleAgent>::vf03
 
-void FUN_00a80c20(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkSphereCapsuleAgent>::vf03
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -6674,15 +6709,16 @@ void FUN_00a80c20(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   local_4 = param_4;
   local_8 = 0x7f7fffee;
   local_c = hkSymmetricAgentFlipCollector::vftable;
-  FUN_00a7f7b0(param_2,param_1,param_3,&local_c);
+  hkSphereCapsuleAgent::vf03(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a80c60  FUN_00a80c60
+// 00a80c60  hkSymmetricAgentFlipCollector::ctor_dtor
 
-void FUN_00a80c60(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentFlipCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -6691,16 +6727,17 @@ void FUN_00a80c60(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   
   local_8 = 0x7f7fffee;
   local_4 = param_4;
-  local_c = hkSymmetricAgentFlipCollector::vftable;
+  local_c = vftable;
   FUN_00a7fc40(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a80ca0  FUN_00a80ca0
+// 00a80ca0  hkSymmetricAgentLinearCast<hkSphereCapsuleAgent>::vf05
 
-void FUN_00a80ca0(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
+void hkSymmetricAgentLinearCast<hkSphereCapsuleAgent>::vf05
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
 
 {
   int iVar1;
@@ -6716,7 +6753,7 @@ void FUN_00a80ca0(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
   
   fVar2 = (float)param_4[0xc0c];
   pfVar9 = (float *)*param_4;
-  FUN_00a80780(param_2,param_1,param_3,param_4);
+  hkSphereCapsuleAgent::vf05(param_2,param_1,param_3,param_4);
   if (pfVar9 < (float *)*param_4) {
     pfVar8 = pfVar9 + 6;
     do {
@@ -6760,9 +6797,9 @@ void FUN_00a80ca0(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
 
 
 
-// 00a80e40  FUN_00a80e40
+// 00a80e40  hkSphereSphereAgent::vf06
 
-void FUN_00a80e40(undefined4 param_1)
+void hkSphereSphereAgent::vf06(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -6822,9 +6859,9 @@ void FUN_00a80ec0(int *param_1,int *param_2,undefined4 param_3,int *param_4)
 
 
 
-// 00a80fb0  FUN_00a80fb0
+// 00a80fb0  hkSphereSphereAgent::vf05
 
-void FUN_00a80fb0(int *param_1,int *param_2,int param_3,int *param_4)
+void hkSphereSphereAgent::vf05(int *param_1,int *param_2,int param_3,int *param_4)
 
 {
   float fVar1;
@@ -6917,9 +6954,9 @@ void FUN_00a80fb0(int *param_1,int *param_2,int param_3,int *param_4)
 
 
 
-// 00a81200  FUN_00a81200
+// 00a81200  hkSphereSphereAgent::vf03
 
-void FUN_00a81200(int *param_1,int *param_2,int param_3,int *param_4)
+void hkSphereSphereAgent::vf03(int *param_1,int *param_2,int param_3,int *param_4)
 
 {
   float fVar1;
@@ -7097,9 +7134,10 @@ void FUN_00a81400(int *param_1,int *param_2,int param_3,int *param_4)
 
 
 
-// 00a81600  FUN_00a81600
+// 00a81600  hkSphereSphereAgent::vf02
 
-void FUN_00a81600(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSphereSphereAgent::vf02
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   FUN_00a80ec0(param_1,param_2,param_3,param_4);
@@ -7125,16 +7163,16 @@ void FUN_00a81620(void)
   local_14 = &LAB_00a80e80;
   local_10 = FUN_00a80ec0;
   local_c = FUN_00a81400;
-  local_8 = FUN_00a94830;
+  local_8 = hkSimpleClosestContactCollector::ctor_dtor;
   FUN_00a90fe0(&local_14,3,3);
   return;
 }
 
 
 
-// 00a81670  FUN_00a81670
+// 00a81670  hkSphereSphereAgent::vf00
 
-void FUN_00a81670(byte param_1)
+void hkSphereSphereAgent::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -7302,9 +7340,9 @@ void FUN_00a818a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00a81aa0  FUN_00a81aa0
+// 00a81aa0  hkBoxBoxAgent::vf06
 
-void FUN_00a81aa0(undefined4 param_1)
+void hkBoxBoxAgent::vf06(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -7326,9 +7364,9 @@ void FUN_00a81aa0(undefined4 param_1)
 
 
 
-// 00a81ba0  FUN_00a81ba0
+// 00a81ba0  hkBoxBoxAgent::vf05
 
-void FUN_00a81ba0(int param_1,int param_2)
+void hkBoxBoxAgent::vf05(int param_1,int param_2)
 
 {
   undefined4 *puVar1;
@@ -7530,9 +7568,10 @@ void FUN_00a81e80(int *param_1,int *param_2,int param_3,int *param_4)
 
 
 
-// 00a821a0  FUN_00a821a0
+// 00a821a0  hkBoxBoxAgent::vf03
 
-void FUN_00a821a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkBoxBoxAgent::vf03(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4
+                        )
 
 {
   FUN_00a81e80(param_1,param_2,param_3,param_4);
@@ -7629,9 +7668,10 @@ void FUN_00a821c0(int *param_1,int *param_2,int param_3,int *param_4)
 
 
 
-// 00a824b0  FUN_00a824b0
+// 00a824b0  hkBoxBoxAgent::vf02
 
-void FUN_00a824b0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkBoxBoxAgent::vf02(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4
+                        )
 
 {
   FUN_00a821c0(param_1,param_2,param_3,param_4);
@@ -7657,16 +7697,16 @@ void FUN_00a824d0(void)
   local_14 = &LAB_00a81af0;
   local_10 = FUN_00a821c0;
   local_c = FUN_00a81e80;
-  local_8 = FUN_00a94830;
+  local_8 = hkSimpleClosestContactCollector::ctor_dtor;
   FUN_00a90fe0(&local_14,6,6);
   return;
 }
 
 
 
-// 00a82520  FUN_00a82520
+// 00a82520  hkBoxBoxAgent::vf00
 
-void FUN_00a82520(byte param_1)
+void hkBoxBoxAgent::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -7729,9 +7769,9 @@ void FUN_00a82610(undefined4 param_1)
 
 
 
-// 00a82740  FUN_00a82740
+// 00a82740  hkPredGskfAgent::vf00
 
-void FUN_00a82740(byte param_1)
+void hkPredGskfAgent::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -7862,7 +7902,7 @@ void FUN_00a82b80(void)
   local_14 = &LAB_00a82b00;
   local_10 = FUN_00a956c0;
   local_c = FUN_00a95860;
-  local_8 = FUN_00a94830;
+  local_8 = hkSimpleClosestContactCollector::ctor_dtor;
   local_4 = 0;
   local_3 = 1;
   FUN_00a90fe0(&local_14,1,1);
@@ -7871,9 +7911,9 @@ void FUN_00a82b80(void)
 
 
 
-// 00a82bd0  FUN_00a82bd0
+// 00a82bd0  hkPredGskfAgent::vf05
 
-void FUN_00a82bd0(float *param_1,float *param_2,int param_3,int param_4)
+void hkPredGskfAgent::vf05(float *param_1,float *param_2,int param_3,int param_4)
 
 {
   undefined4 *puVar1;
@@ -8137,9 +8177,9 @@ LAB_00a83364:
 
 
 
-// 00a83410  FUN_00a83410
+// 00a83410  hkHeightFieldAgent::vf06
 
-void FUN_00a83410(undefined4 param_1)
+void hkHeightFieldAgent::vf06(undefined4 param_1)
 
 {
   short sVar1;
@@ -8161,9 +8201,10 @@ void FUN_00a83410(undefined4 param_1)
 
 
 
-// 00a83470  FUN_00a83470
+// 00a83470  hkHeightFieldAgent::ctor_dtor
 
-void FUN_00a83470(undefined4 *param_1,undefined4 param_2,undefined4 param_3,int param_4)
+void hkHeightFieldAgent::ctor_dtor
+               (undefined4 *param_1,undefined4 param_2,undefined4 param_3,int param_4)
 
 {
   int *piVar1;
@@ -8175,7 +8216,7 @@ void FUN_00a83470(undefined4 *param_1,undefined4 param_2,undefined4 param_3,int 
   piVar1 = in_ECX + 3;
   *(undefined2 *)((int)in_ECX + 6) = 1;
   in_ECX[2] = param_4;
-  *in_ECX = hkHeightFieldAgent::vftable;
+  *in_ECX = vftable;
   *piVar1 = 0;
   in_ECX[4] = 0;
   in_ECX[5] = 0x80000000;
@@ -8588,9 +8629,10 @@ void FUN_00a838b0(undefined4 *param_1,undefined4 *param_2,int param_3,int *param
 
 
 
-// 00a83df0  FUN_00a83df0
+// 00a83df0  hkHeightFieldRayForwardingCollector::ctor_dtor
 
-void FUN_00a83df0(undefined4 *param_1,float *param_2,int param_3,undefined4 param_4,int param_5)
+void hkHeightFieldRayForwardingCollector::ctor_dtor
+               (undefined4 *param_1,float *param_2,int param_3,undefined4 param_4,int param_5)
 
 {
   float fVar1;
@@ -8714,7 +8756,7 @@ void FUN_00a83df0(undefined4 *param_1,float *param_2,int param_3,undefined4 para
   uStack_28 = *(undefined4 *)(param_3 + 0x2c);
   uStack_84 = 0;
   uStack_80 = 0;
-  ppuStack_64 = hkHeightFieldRayForwardingCollector::vftable;
+  ppuStack_64 = vftable;
   puStack_24 = param_1;
   uStack_20 = param_4;
   if (0 < iVar22) {
@@ -8763,21 +8805,23 @@ void FUN_00a83df0(undefined4 *param_1,float *param_2,int param_3,undefined4 para
 
 
 
-// 00a84220  FUN_00a84220
+// 00a84220  hkHeightFieldAgent::vf04
 
-void FUN_00a84220(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5)
+void hkHeightFieldAgent::vf04
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5)
 
 {
-  FUN_00a83df0(param_1,param_2,param_3,param_4,param_5);
+  hkHeightFieldRayForwardingCollector::ctor_dtor(param_1,param_2,param_3,param_4,param_5);
   return;
 }
 
 
 
-// 00a84250  FUN_00a84250
+// 00a84250  hkHeightFieldAgent::vf02
 
-void FUN_00a84250(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkHeightFieldAgent::vf02
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   FUN_00a83540(param_1,param_2,param_3,param_4);
@@ -8786,9 +8830,10 @@ void FUN_00a84250(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00a84270  FUN_00a84270
+// 00a84270  hkHeightFieldAgent::vf03
 
-void FUN_00a84270(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkHeightFieldAgent::vf03
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   FUN_00a838b0(param_1,param_2,param_3,param_4);
@@ -8810,16 +8855,16 @@ void FUN_00a842e0(void)
   undefined1 local_3;
   
   local_14 = &LAB_00a84290;
-  local_10 = FUN_00a84ba0;
-  local_c = FUN_00a84be0;
-  local_8 = FUN_00a84c20;
+  local_10 = hkSymmetricAgentFlipBodyCollector::ctor_dtor;
+  local_c = hkSymmetricAgentFlipCollector::ctor_dtor;
+  local_8 = hkSymmetricAgentFlipCastCollector::ctor_dtor;
   local_4 = 1;
   local_3 = 1;
   FUN_00a90fe0(&local_14,0x15,0x18);
   local_14 = &LAB_00a83500;
   local_10 = FUN_00a83540;
   local_c = FUN_00a838b0;
-  local_8 = FUN_00a83df0;
+  local_8 = hkHeightFieldRayForwardingCollector::ctor_dtor;
   local_4 = 0;
   local_3 = 1;
   FUN_00a90fe0(&local_14,0x18,0x15);
@@ -8828,9 +8873,9 @@ void FUN_00a842e0(void)
 
 
 
-// 00a84370  FUN_00a84370
+// 00a84370  hkHeightFieldRayForwardingCollector::vf01
 
-void FUN_00a84370(byte param_1)
+void hkHeightFieldRayForwardingCollector::vf01(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -8844,9 +8889,9 @@ void FUN_00a84370(byte param_1)
 
 
 
-// 00a84400  FUN_00a84400
+// 00a84400  hkHeightFieldRayForwardingCollector::vf00
 
-void FUN_00a84400(int param_1,float *param_2)
+void hkHeightFieldRayForwardingCollector::vf00(int param_1,float *param_2)
 
 {
   float fVar1;
@@ -8894,9 +8939,9 @@ void FUN_00a84400(int param_1,float *param_2)
 
 
 
-// 00a845e0  FUN_00a845e0
+// 00a845e0  hkBaseObject::ctor_dtor
 
-void FUN_00a845e0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -8908,21 +8953,21 @@ void FUN_00a845e0(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a84620  FUN_00a84620
+// 00a84620  hkHeightFieldAgent::vf00
 
-void FUN_00a84620(byte param_1)
+void hkHeightFieldAgent::vf00(byte param_1)
 
 {
   uint uVar1;
   undefined4 *in_ECX;
   
-  *in_ECX = hkHeightFieldAgent::vftable;
+  *in_ECX = vftable;
   uVar1 = in_ECX[5];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
@@ -8938,9 +8983,9 @@ void FUN_00a84620(byte param_1)
 
 
 
-// 00a84690  FUN_00a84690
+// 00a84690  hkHeightFieldAgent::vf05
 
-void FUN_00a84690(undefined4 *param_1,undefined4 *param_2,int param_3,int *param_4)
+void hkHeightFieldAgent::vf05(undefined4 *param_1,undefined4 *param_2,int param_3,int *param_4)
 
 {
   float fVar1;
@@ -9138,9 +9183,10 @@ void FUN_00a84690(undefined4 *param_1,undefined4 *param_2,int param_3,int *param
 
 
 
-// 00a84ba0  FUN_00a84ba0
+// 00a84ba0  hkSymmetricAgentFlipBodyCollector::ctor_dtor
 
-void FUN_00a84ba0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentFlipBodyCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -9149,16 +9195,17 @@ void FUN_00a84ba0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   
   local_4 = param_4;
   local_8 = 0;
-  local_c = hkSymmetricAgentFlipBodyCollector::vftable;
+  local_c = vftable;
   FUN_00a83540(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a84be0  FUN_00a84be0
+// 00a84be0  hkSymmetricAgentFlipCollector::ctor_dtor
 
-void FUN_00a84be0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentFlipCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -9167,17 +9214,18 @@ void FUN_00a84be0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   
   local_8 = 0x7f7fffee;
   local_4 = param_4;
-  local_c = hkSymmetricAgentFlipCollector::vftable;
+  local_c = vftable;
   FUN_00a838b0(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a84c20  FUN_00a84c20
+// 00a84c20  hkSymmetricAgentFlipCastCollector::ctor_dtor
 
-void FUN_00a84c20(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-                 int param_5)
+void hkSymmetricAgentFlipCastCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               int param_5)
 
 {
   float fVar1;
@@ -9221,28 +9269,28 @@ void FUN_00a84c20(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
   local_98 = param_3[10];
   local_94 = param_3[0xb];
   local_90 = param_4;
-  local_b0 = hkSymmetricAgentFlipCastCollector::vftable;
+  local_b0 = vftable;
   local_30 = -fVar1;
   if (param_5 == 0) {
-    FUN_00a83df0(param_2,param_1,local_50,&local_b0,0);
+    hkHeightFieldRayForwardingCollector::ctor_dtor(param_2,param_1,local_50,&local_b0,0);
     return;
   }
-  local_80 = hkSymmetricAgentFlipCastCollector::vftable;
+  local_80 = vftable;
   local_7c = 0x7f7fffee;
   local_70 = param_3[8];
   local_6c = param_3[9];
   local_68 = param_3[10];
   local_64 = param_3[0xb];
   local_60 = param_5;
-  FUN_00a83df0(param_2,param_1,local_50,&local_b0,&local_80);
+  hkHeightFieldRayForwardingCollector::ctor_dtor(param_2,param_1,local_50,&local_b0,&local_80);
   return;
 }
 
 
 
-// 00a84d20  FUN_00a84d20
+// 00a84d20  hkBaseObject::ctor_dtor
 
-void FUN_00a84d20(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -9254,15 +9302,15 @@ void FUN_00a84d20(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a84d90  FUN_00a84d90
+// 00a84d90  hkSymmetricAgentLinearCast<hkHeightFieldAgent>::vf07
 
-void FUN_00a84d90(void)
+void hkSymmetricAgentLinearCast<hkHeightFieldAgent>::vf07(void)
 
 {
   return;
@@ -9270,9 +9318,10 @@ void FUN_00a84d90(void)
 
 
 
-// 00a84da0  FUN_00a84da0
+// 00a84da0  hkSymmetricAgentLinearCast<hkHeightFieldAgent>::vf05
 
-void FUN_00a84da0(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
+void hkSymmetricAgentLinearCast<hkHeightFieldAgent>::vf05
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
 
 {
   int iVar1;
@@ -9288,7 +9337,7 @@ void FUN_00a84da0(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
   
   fVar2 = (float)param_4[0xc0c];
   pfVar9 = (float *)*param_4;
-  FUN_00a84690(param_2,param_1,param_3,param_4);
+  hkHeightFieldAgent::vf05(param_2,param_1,param_3,param_4);
   if (pfVar9 < (float *)*param_4) {
     pfVar8 = pfVar9 + 6;
     do {
@@ -9332,9 +9381,9 @@ void FUN_00a84da0(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
 
 
 
-// 00a84f10  FUN_00a84f10
+// 00a84f10  hkSymmetricAgentLinearCast<hkHeightFieldAgent>::vf00
 
-void FUN_00a84f10(byte param_1)
+void hkSymmetricAgentLinearCast<hkHeightFieldAgent>::vf00(byte param_1)
 
 {
   uint uVar1;
@@ -9356,10 +9405,11 @@ void FUN_00a84f10(byte param_1)
 
 
 
-// 00a84fb0  FUN_00a84fb0
+// 00a84fb0  hkSymmetricAgent<hkHeightFieldAgent>::vf04
 
-void FUN_00a84fb0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-                 int param_5)
+void hkSymmetricAgent<hkHeightFieldAgent>::vf04
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               int param_5)
 
 {
   float fVar1;
@@ -9406,7 +9456,7 @@ void FUN_00a84fb0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
   local_b0 = hkSymmetricAgentFlipCastCollector::vftable;
   local_30 = -fVar1;
   if (param_5 == 0) {
-    FUN_00a83df0(param_2,param_1,local_50,&local_b0,0);
+    hkHeightFieldRayForwardingCollector::ctor_dtor(param_2,param_1,local_50,&local_b0,0);
     return;
   }
   local_80 = hkSymmetricAgentFlipCastCollector::vftable;
@@ -9416,15 +9466,15 @@ void FUN_00a84fb0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
   local_68 = param_3[10];
   local_64 = param_3[0xb];
   local_60 = param_5;
-  FUN_00a83df0(param_2,param_1,local_50,&local_b0,&local_80);
+  hkHeightFieldRayForwardingCollector::ctor_dtor(param_2,param_1,local_50,&local_b0,&local_80);
   return;
 }
 
 
 
-// 00a850b0  FUN_00a850b0
+// 00a850b0  hkBaseObject::ctor_dtor
 
-void FUN_00a850b0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -9436,15 +9486,16 @@ void FUN_00a850b0(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 2,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a850f0  FUN_00a850f0
+// 00a850f0  hkSymmetricAgentLinearCast<hkHeightFieldAgent>::vf02
 
-void FUN_00a850f0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkHeightFieldAgent>::vf02
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -9460,9 +9511,10 @@ void FUN_00a850f0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00a85130  FUN_00a85130
+// 00a85130  hkSymmetricAgentLinearCast<hkHeightFieldAgent>::vf03
 
-void FUN_00a85130(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkHeightFieldAgent>::vf03
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -9478,9 +9530,9 @@ void FUN_00a85130(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00a85170  FUN_00a85170
+// 00a85170  hkSymmetricAgent<hkHeightFieldAgent>::vf00
 
-void FUN_00a85170(byte param_1)
+void hkSymmetricAgent<hkHeightFieldAgent>::vf00(byte param_1)
 
 {
   uint uVar1;
@@ -9502,9 +9554,9 @@ void FUN_00a85170(byte param_1)
 
 
 
-// 00a85210  FUN_00a85210
+// 00a85210  hkConvexListAgent::vf08
 
-void FUN_00a85210(undefined4 param_1)
+void hkConvexListAgent::vf08(undefined4 param_1)
 
 {
   int in_ECX;
@@ -9513,15 +9565,15 @@ void FUN_00a85210(undefined4 param_1)
     FUN_00af6640(in_ECX + 0x30,param_1);
     return;
   }
-  FUN_00a95270();
+  hkPredGskfAgent::vf08();
   return;
 }
 
 
 
-// 00a85240  FUN_00a85240
+// 00a85240  hkConvexListAgent::vf09
 
-void FUN_00a85240(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void hkConvexListAgent::vf09(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -9530,15 +9582,15 @@ void FUN_00a85240(undefined4 param_1,undefined4 param_2,undefined4 param_3)
     FUN_00af6700(in_ECX + 0x30,param_1,param_2,param_3);
     return;
   }
-  FUN_00a95290(param_1,param_2,param_3);
+  hkPredGskfAgent::vf09(param_1,param_2,param_3);
   return;
 }
 
 
 
-// 00a85290  FUN_00a85290
+// 00a85290  hkConvexListAgent::vf0A
 
-void FUN_00a85290(void)
+void hkConvexListAgent::vf0A(void)
 
 {
   int in_ECX;
@@ -9546,15 +9598,15 @@ void FUN_00a85290(void)
   if (*(char *)(in_ECX + 0x84) == '\0') {
     return;
   }
-  FUN_00a94dc0();
+  hkPredGskfAgent::vf0A();
   return;
 }
 
 
 
-// 00a852b0  FUN_00a852b0
+// 00a852b0  hkConvexListAgent::vf0B
 
-void FUN_00a852b0(void)
+void hkConvexListAgent::vf0B(void)
 
 {
   int in_ECX;
@@ -9562,15 +9614,15 @@ void FUN_00a852b0(void)
   if (*(char *)(in_ECX + 0x84) == '\0') {
     return;
   }
-  FUN_00a94e00();
+  hkPredGskfAgent::vf0B();
   return;
 }
 
 
 
-// 00a852d0  FUN_00a852d0
+// 00a852d0  hkConvexListAgent::vf0C
 
-void FUN_00a852d0(void)
+void hkConvexListAgent::vf0C(void)
 
 {
   int in_ECX;
@@ -9578,15 +9630,15 @@ void FUN_00a852d0(void)
   if (*(char *)(in_ECX + 0x84) == '\0') {
     return;
   }
-  FUN_00a94e40();
+  hkPredGskfAgent::vf0C();
   return;
 }
 
 
 
-// 00a85330  FUN_00a85330
+// 00a85330  hkConvexListAgent::vf06
 
-void FUN_00a85330(undefined4 param_1)
+void hkConvexListAgent::vf06(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -9603,9 +9655,10 @@ void FUN_00a85330(undefined4 param_1)
 
 
 
-// 00a85380  FUN_00a85380
+// 00a85380  hkConvexListAgent::ctor_dtor
 
-void FUN_00a85380(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3,undefined4 param_4)
+void hkConvexListAgent::ctor_dtor
+               (undefined4 *param_1,undefined4 *param_2,undefined4 *param_3,undefined4 param_4)
 
 {
   undefined4 uVar1;
@@ -9613,8 +9666,8 @@ void FUN_00a85380(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3,un
   undefined4 *in_ECX;
   undefined1 local_50 [76];
   
-  FUN_00a94e80(param_1,param_2,param_4);
-  *in_ECX = hkConvexListAgent::vftable;
+  hkGskfAgent::ctor_dtor(param_1,param_2,param_4);
+  *in_ECX = vftable;
   in_ECX[0x20] = *param_3;
   *(undefined1 *)(in_ECX + 0x21) = 1;
   *(undefined1 *)((int)in_ECX + 0x85) = 0;
@@ -9629,9 +9682,10 @@ void FUN_00a85380(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3,un
 
 
 
-// 00a85410  FUN_00a85410
+// 00a85410  hkClosestCdPointCollector::ctor_dtor
 
-void FUN_00a85410(undefined4 param_1,int *param_2,undefined4 param_3,int *param_4)
+void hkClosestCdPointCollector::ctor_dtor
+               (undefined4 param_1,int *param_2,undefined4 param_3,int *param_4)
 
 {
   undefined4 *puVar1;
@@ -9666,7 +9720,7 @@ void FUN_00a85410(undefined4 param_1,int *param_2,undefined4 param_3,int *param_
   if (local_90 == '\0') {
     local_54 = 3.40282e+38;
     local_7c = 0x7f7fffee;
-    local_80 = hkClosestCdPointCollector::vftable;
+    local_80 = vftable;
     local_50 = 0;
     FUN_00a95860(param_1,param_2,param_3,&local_80);
     if (local_50 != 0) {
@@ -9685,7 +9739,7 @@ void FUN_00a85410(undefined4 param_1,int *param_2,undefined4 param_3,int *param_
           puVar1[1] = (int)uVar2;
           *(undefined4 **)((int)pvVar3 + 4) = puVar1 + 3;
         }
-        FUN_00a866e0(param_1,param_2,param_3,param_4);
+        hkSymmetricAgentFlipCollector::ctor_dtor(param_1,param_2,param_3,param_4);
       }
     }
   }
@@ -9716,20 +9770,22 @@ void FUN_00a85410(undefined4 param_1,int *param_2,undefined4 param_3,int *param_
 
 
 
-// 00a855e0  FUN_00a855e0
+// 00a855e0  hkConvexListAgent::vf03
 
-void FUN_00a855e0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkConvexListAgent::vf03
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  FUN_00a85410(param_1,param_2,param_3,param_4);
+  hkClosestCdPointCollector::ctor_dtor(param_1,param_2,param_3,param_4);
   return;
 }
 
 
 
-// 00a85600  FUN_00a85600
+// 00a85600  hkSymmetricAgentFlipBodyCollector::ctor_dtor
 
-void FUN_00a85600(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentFlipBodyCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined4 *puVar1;
@@ -9763,7 +9819,7 @@ void FUN_00a85600(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
       *(undefined4 **)((int)pvVar3 + 4) = puVar1 + 3;
     }
     local_8 = 0;
-    local_c = hkSymmetricAgentFlipBodyCollector::vftable;
+    local_c = vftable;
     local_4 = param_4;
     FUN_00a89d60(param_2,param_1,param_3,&local_c);
   }
@@ -9780,21 +9836,23 @@ void FUN_00a85600(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00a85700  FUN_00a85700
+// 00a85700  hkConvexListAgent::vf02
 
-void FUN_00a85700(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkConvexListAgent::vf02
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  FUN_00a85600(param_1,param_2,param_3,param_4);
+  hkSymmetricAgentFlipBodyCollector::ctor_dtor(param_1,param_2,param_3,param_4);
   return;
 }
 
 
 
-// 00a85720  FUN_00a85720
+// 00a85720  hkSimpleClosestContactCollector::ctor_dtor
 
-void FUN_00a85720(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5)
+void hkSimpleClosestContactCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5)
 
 {
   undefined4 *puVar1;
@@ -9816,9 +9874,9 @@ void FUN_00a85720(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   }
   local_14 = 0x7f7fffee;
   local_3c = 0x7f7fffee;
-  local_40 = hkSimpleClosestContactCollector::vftable;
+  local_40 = vftable;
   local_38 = '\0';
-  FUN_00a94830(param_1,param_2,param_3,&local_40,&local_40);
+  ctor_dtor(param_1,param_2,param_3,&local_40,&local_40);
   if (local_38 != '\0') {
     pvVar3 = TlsGetValue(DAT_0195b8f8);
     puVar1 = *(undefined4 **)((int)pvVar3 + 4);
@@ -9828,7 +9886,7 @@ void FUN_00a85720(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
       puVar1[1] = (int)uVar2;
       *(undefined4 **)((int)pvVar3 + 4) = puVar1 + 3;
     }
-    FUN_00a86720(param_1,param_2,param_3,param_4,param_5);
+    hkSymmetricAgentFlipCastCollector::ctor_dtor(param_1,param_2,param_3,param_4,param_5);
   }
   pvVar3 = TlsGetValue(DAT_0195b8f8);
   puVar1 = *(undefined4 **)((int)pvVar3 + 4);
@@ -9843,23 +9901,24 @@ void FUN_00a85720(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00a85820  FUN_00a85820
+// 00a85820  hkConvexListAgent::vf04
 
-void FUN_00a85820(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5)
+void hkConvexListAgent::vf04
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5)
 
 {
-  FUN_00a85720(param_1,param_2,param_3,param_4,param_5);
+  hkSimpleClosestContactCollector::ctor_dtor(param_1,param_2,param_3,param_4,param_5);
   return;
 }
 
 
 
-// 00a858a0  FUN_00a858a0
+// 00a858a0  hkConvexListAgent::vf05
 
 /* WARNING: Function: __alloca_probe replaced with injection: alloca_probe */
 
-void FUN_00a858a0(float *param_1,int *param_2,int param_3,undefined4 *param_4)
+void hkConvexListAgent::vf05(float *param_1,int *param_2,int param_3,undefined4 *param_4)
 
 {
   uint uVar1;
@@ -10047,7 +10106,7 @@ LAB_00a85b2b:
     local_1148 = 2.8026e-45;
     local_1150 = hkMapPointsToSubShapeContactMgr::vftable;
     local_1140 = local_1140 & 0xffffff00;
-    FUN_00a82bd0(param_1,param_2,param_3,param_4);
+    hkPredGskfAgent::vf05(param_1,param_2,param_3,param_4);
     *(int *)(in_ECX + 8) = local_1144;
     if ((char)local_1140 == '\0') {
       if ((*(char *)(in_ECX + 0x32) == '\0') || (*(char *)(in_ECX + 0x85) != '\0'))
@@ -10087,9 +10146,11 @@ LAB_00a85b2b:
 
 
 
-// 00a85ea0  FUN_00a85ea0
+// 00a85ea0  hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor
 
-undefined4 * FUN_00a85ea0(undefined4 param_1,undefined4 param_2,int param_3,int param_4)
+undefined4 *
+hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor
+          (undefined4 param_1,undefined4 param_2,int param_3,int param_4)
 
 {
   int iVar1;
@@ -10099,7 +10160,7 @@ undefined4 * FUN_00a85ea0(undefined4 param_1,undefined4 param_2,int param_3,int 
     TlsGetValue(DAT_0195b754);
     iVar1 = FUN_00a49c70(0x38,0x1d);
     *(undefined2 *)(iVar1 + 4) = 0x38;
-    puVar2 = (undefined4 *)FUN_00a8a070(param_1,param_2,param_3,0);
+    puVar2 = (undefined4 *)hkShapeCollectionAgent::ctor_dtor(param_1,param_2,param_3,0);
     return puVar2;
   }
   iVar1 = (**(code **)(**(int **)(param_3 + 0xc) + 8))(param_2,param_1,param_3);
@@ -10107,22 +10168,22 @@ undefined4 * FUN_00a85ea0(undefined4 param_1,undefined4 param_2,int param_3,int 
     TlsGetValue(DAT_0195b754);
     iVar1 = FUN_00a49c70(0x90,0x1d);
     *(undefined2 *)(iVar1 + 4) = 0x90;
-    puVar2 = (undefined4 *)FUN_00a85380(param_1,param_2,param_3,param_4);
+    puVar2 = (undefined4 *)hkConvexListAgent::ctor_dtor(param_1,param_2,param_3,param_4);
     return puVar2;
   }
   if (iVar1 == 1) {
     TlsGetValue(DAT_0195b754);
     puVar2 = (undefined4 *)FUN_00a49c70(0x38,0x1d);
     *(undefined2 *)(puVar2 + 1) = 0x38;
-    FUN_00a8a070(param_2,param_1,param_3,param_1);
-    *puVar2 = hkSymmetricAgent<hkShapeCollectionAgent>::vftable;
+    hkShapeCollectionAgent::ctor_dtor(param_2,param_1,param_3,param_1);
+    *puVar2 = vftable;
     return puVar2;
   }
   if (iVar1 == 2) {
     TlsGetValue(DAT_0195b754);
     puVar2 = (undefined4 *)FUN_00a49c70(0x80,0x1d);
     *(undefined2 *)(puVar2 + 1) = 0x80;
-    FUN_00a94e80(param_1,param_2,param_1);
+    hkGskfAgent::ctor_dtor(param_1,param_2,param_1);
     *puVar2 = hkPredGskfAgent::vftable;
     return puVar2;
   }
@@ -10131,9 +10192,11 @@ undefined4 * FUN_00a85ea0(undefined4 param_1,undefined4 param_2,int param_3,int 
 
 
 
-// 00a85fd0  FUN_00a85fd0
+// 00a85fd0  hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor
 
-undefined4 * FUN_00a85fd0(undefined4 param_1,undefined4 param_2,int param_3,int param_4)
+undefined4 *
+hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor
+          (undefined4 param_1,undefined4 param_2,int param_3,int param_4)
 
 {
   int iVar1;
@@ -10143,8 +10206,8 @@ undefined4 * FUN_00a85fd0(undefined4 param_1,undefined4 param_2,int param_3,int 
     TlsGetValue(DAT_0195b754);
     puVar2 = (undefined4 *)FUN_00a49c70(0x38,0x1d);
     *(undefined2 *)(puVar2 + 1) = 0x38;
-    FUN_00a8a070(param_2,param_1,param_3,0);
-    *puVar2 = hkSymmetricAgent<hkShapeCollectionAgent>::vftable;
+    hkShapeCollectionAgent::ctor_dtor(param_2,param_1,param_3,0);
+    *puVar2 = vftable;
     return puVar2;
   }
   iVar1 = (**(code **)(**(int **)(param_3 + 0xc) + 8))(param_1,param_2,param_3);
@@ -10152,7 +10215,7 @@ undefined4 * FUN_00a85fd0(undefined4 param_1,undefined4 param_2,int param_3,int 
     TlsGetValue(DAT_0195b754);
     puVar2 = (undefined4 *)FUN_00a49c70(0x90,0x1d);
     *(undefined2 *)(puVar2 + 1) = 0x90;
-    FUN_00a85380(param_2,param_1,param_3,param_1);
+    hkConvexListAgent::ctor_dtor(param_2,param_1,param_3,param_1);
     *puVar2 = hkSymmetricAgent<hkConvexListAgent>::vftable;
     return puVar2;
   }
@@ -10160,14 +10223,14 @@ undefined4 * FUN_00a85fd0(undefined4 param_1,undefined4 param_2,int param_3,int 
     TlsGetValue(DAT_0195b754);
     iVar1 = FUN_00a49c70(0x38,0x1d);
     *(undefined2 *)(iVar1 + 4) = 0x38;
-    puVar2 = (undefined4 *)FUN_00a8a070(param_1,param_2,param_3,param_4);
+    puVar2 = (undefined4 *)hkShapeCollectionAgent::ctor_dtor(param_1,param_2,param_3,param_4);
     return puVar2;
   }
   if (iVar1 == 2) {
     TlsGetValue(DAT_0195b754);
     puVar2 = (undefined4 *)FUN_00a49c70(0x80,0x1d);
     *(undefined2 *)(puVar2 + 1) = 0x80;
-    FUN_00a94e80(param_1,param_2,param_1);
+    hkGskfAgent::ctor_dtor(param_1,param_2,param_1);
     *puVar2 = hkPredGskfAgent::vftable;
     return puVar2;
   }
@@ -10176,9 +10239,11 @@ undefined4 * FUN_00a85fd0(undefined4 param_1,undefined4 param_2,int param_3,int 
 
 
 
-// 00a86100  FUN_00a86100
+// 00a86100  hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor
 
-undefined4 * FUN_00a86100(undefined4 param_1,undefined4 param_2,int param_3,int param_4)
+undefined4 *
+hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor
+          (undefined4 param_1,undefined4 param_2,int param_3,int param_4)
 
 {
   int iVar1;
@@ -10189,7 +10254,7 @@ undefined4 * FUN_00a86100(undefined4 param_1,undefined4 param_2,int param_3,int 
     TlsGetValue(DAT_0195b754);
     iVar1 = FUN_00a49c70(0x38,0x1d);
     *(undefined2 *)(iVar1 + 4) = 0x38;
-    puVar2 = (undefined4 *)FUN_00a8a070(param_1,param_2,param_3,0);
+    puVar2 = (undefined4 *)hkShapeCollectionAgent::ctor_dtor(param_1,param_2,param_3,0);
     return puVar2;
   }
   iVar1 = (**(code **)(**(int **)(param_3 + 0xc) + 8))(param_1,param_2,param_3);
@@ -10197,7 +10262,7 @@ undefined4 * FUN_00a86100(undefined4 param_1,undefined4 param_2,int param_3,int 
     TlsGetValue(DAT_0195b754);
     puVar2 = (undefined4 *)FUN_00a49c70(0x90,0x1d);
     *(undefined2 *)(puVar2 + 1) = 0x90;
-    FUN_00a85380(param_2,param_1,param_3,param_1);
+    hkConvexListAgent::ctor_dtor(param_2,param_1,param_3,param_1);
     *puVar2 = hkSymmetricAgent<hkConvexListAgent>::vftable;
     return puVar2;
   }
@@ -10205,7 +10270,7 @@ undefined4 * FUN_00a86100(undefined4 param_1,undefined4 param_2,int param_3,int 
     TlsGetValue(DAT_0195b754);
     iVar1 = FUN_00a49c70(0x38,0x1d);
     *(undefined2 *)(iVar1 + 4) = 0x38;
-    puVar2 = (undefined4 *)FUN_00a8a070(param_1,param_2,param_3,param_4);
+    puVar2 = (undefined4 *)hkShapeCollectionAgent::ctor_dtor(param_1,param_2,param_3,param_4);
     return puVar2;
   }
   if (iVar1 == 2) {
@@ -10214,22 +10279,22 @@ undefined4 * FUN_00a86100(undefined4 param_1,undefined4 param_2,int param_3,int 
       TlsGetValue(DAT_0195b754);
       iVar1 = FUN_00a49c70(0x90,0x1d);
       *(undefined2 *)(iVar1 + 4) = 0x90;
-      puVar2 = (undefined4 *)FUN_00a85380(param_1,param_2,param_3,param_4);
+      puVar2 = (undefined4 *)hkConvexListAgent::ctor_dtor(param_1,param_2,param_3,param_4);
       return puVar2;
     }
     if (iVar1 == 1) {
       TlsGetValue(DAT_0195b754);
       puVar2 = (undefined4 *)FUN_00a49c70(0x38,0x1d);
       *(undefined2 *)(puVar2 + 1) = 0x38;
-      FUN_00a8a070(param_2,param_1,param_3,unaff_EBX);
-      *puVar2 = hkSymmetricAgent<hkShapeCollectionAgent>::vftable;
+      hkShapeCollectionAgent::ctor_dtor(param_2,param_1,param_3,unaff_EBX);
+      *puVar2 = vftable;
       return puVar2;
     }
     if (iVar1 == 2) {
       TlsGetValue(DAT_0195b754);
       puVar2 = (undefined4 *)FUN_00a49c70(0x80,0x1d);
       *(undefined2 *)(puVar2 + 1) = 0x80;
-      FUN_00a94e80(param_1,param_2,param_4);
+      hkGskfAgent::ctor_dtor(param_1,param_2,param_4);
       *puVar2 = hkPredGskfAgent::vftable;
       return puVar2;
     }
@@ -10251,24 +10316,24 @@ void FUN_00a862c0(void)
   undefined1 local_4;
   undefined1 local_3;
   
-  local_14 = FUN_00a85fd0;
-  local_10 = FUN_00a86d60;
-  local_c = FUN_00a86da0;
-  local_8 = FUN_00a86de0;
+  local_14 = hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor;
+  local_10 = hkSymmetricAgentFlipBodyCollector::ctor_dtor;
+  local_c = hkSymmetricAgentFlipCollector::ctor_dtor;
+  local_8 = hkSymmetricAgentFlipCastCollector::ctor_dtor;
   local_4 = 1;
   local_3 = 1;
   FUN_00a90fe0(&local_14,0x11,1);
-  local_14 = FUN_00a85ea0;
-  local_10 = FUN_00a85600;
-  local_c = FUN_00a85410;
-  local_8 = FUN_00a85720;
+  local_14 = hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor;
+  local_10 = hkSymmetricAgentFlipBodyCollector::ctor_dtor;
+  local_c = hkClosestCdPointCollector::ctor_dtor;
+  local_8 = hkSimpleClosestContactCollector::ctor_dtor;
   local_4 = 0;
   local_3 = 1;
   FUN_00a90fe0(&local_14,1,0x11);
-  local_14 = FUN_00a86100;
-  local_10 = FUN_00a85600;
-  local_c = FUN_00a85410;
-  local_8 = FUN_00a85720;
+  local_14 = hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor;
+  local_10 = hkSymmetricAgentFlipBodyCollector::ctor_dtor;
+  local_c = hkClosestCdPointCollector::ctor_dtor;
+  local_8 = hkSimpleClosestContactCollector::ctor_dtor;
   local_4 = 0;
   local_3 = 1;
   FUN_00a90fe0(&local_14,0x11,0x11);
@@ -10307,9 +10372,9 @@ void FUN_00a86380(undefined4 *param_1)
 
 
 
-// 00a864b0  FUN_00a864b0
+// 00a864b0  hkContactMgr::vf08
 
-void FUN_00a864b0(void)
+void hkContactMgr::vf08(void)
 
 {
   return;
@@ -10317,9 +10382,9 @@ void FUN_00a864b0(void)
 
 
 
-// 00a865a0  FUN_00a865a0
+// 00a865a0  hkMapPointsToSubShapeContactMgr::vf08
 
-void FUN_00a865a0(void)
+void hkMapPointsToSubShapeContactMgr::vf08(void)
 
 {
   int in_ECX;
@@ -10332,9 +10397,9 @@ void FUN_00a865a0(void)
 
 
 
-// 00a86630  FUN_00a86630
+// 00a86630  hkMapPointsToSubShapeContactMgr::vf03
 
-void FUN_00a86630(void)
+void hkMapPointsToSubShapeContactMgr::vf03(void)
 
 {
   int in_ECX;
@@ -10347,9 +10412,9 @@ void FUN_00a86630(void)
 
 
 
-// 00a86640  FUN_00a86640
+// 00a86640  hkMapPointsToSubShapeContactMgr::vf04
 
-void FUN_00a86640(void)
+void hkMapPointsToSubShapeContactMgr::vf04(void)
 
 {
   int in_ECX;
@@ -10362,9 +10427,9 @@ void FUN_00a86640(void)
 
 
 
-// 00a86650  FUN_00a86650
+// 00a86650  hkMapPointsToSubShapeContactMgr::vf05
 
-void FUN_00a86650(void)
+void hkMapPointsToSubShapeContactMgr::vf05(void)
 
 {
   int in_ECX;
@@ -10377,9 +10442,9 @@ void FUN_00a86650(void)
 
 
 
-// 00a86660  FUN_00a86660
+// 00a86660  hkMapPointsToSubShapeContactMgr::vf07
 
-void FUN_00a86660(void)
+void hkMapPointsToSubShapeContactMgr::vf07(void)
 
 {
   int in_ECX;
@@ -10392,9 +10457,10 @@ void FUN_00a86660(void)
 
 
 
-// 00a866a0  FUN_00a866a0
+// 00a866a0  hkSymmetricAgentFlipBodyCollector::ctor_dtor
 
-void FUN_00a866a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentFlipBodyCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -10403,16 +10469,17 @@ void FUN_00a866a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   
   local_4 = param_4;
   local_8 = 0;
-  local_c = hkSymmetricAgentFlipBodyCollector::vftable;
+  local_c = vftable;
   FUN_00a89d60(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a866e0  FUN_00a866e0
+// 00a866e0  hkSymmetricAgentFlipCollector::ctor_dtor
 
-void FUN_00a866e0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentFlipCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -10421,17 +10488,18 @@ void FUN_00a866e0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   
   local_8 = 0x7f7fffee;
   local_4 = param_4;
-  local_c = hkSymmetricAgentFlipCollector::vftable;
+  local_c = vftable;
   FUN_00a89910(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a86720  FUN_00a86720
+// 00a86720  hkSymmetricAgentFlipCastCollector::ctor_dtor
 
-void FUN_00a86720(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-                 int param_5)
+void hkSymmetricAgentFlipCastCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               int param_5)
 
 {
   float fVar1;
@@ -10475,13 +10543,13 @@ void FUN_00a86720(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
   local_98 = param_3[10];
   local_94 = param_3[0xb];
   local_90 = param_4;
-  local_b0 = hkSymmetricAgentFlipCastCollector::vftable;
+  local_b0 = vftable;
   local_30 = -fVar1;
   if (param_5 == 0) {
     FUN_00a89b30(param_2,param_1,local_50,&local_b0,0);
     return;
   }
-  local_80 = hkSymmetricAgentFlipCastCollector::vftable;
+  local_80 = vftable;
   local_7c = 0x7f7fffee;
   local_70 = param_3[8];
   local_6c = param_3[9];
@@ -10494,9 +10562,9 @@ void FUN_00a86720(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
 
 
 
-// 00a868c0  FUN_00a868c0
+// 00a868c0  hkContactMgr::vf00
 
-void FUN_00a868c0(byte param_1)
+void hkContactMgr::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -10511,9 +10579,9 @@ void FUN_00a868c0(byte param_1)
 
 
 
-// 00a86910  FUN_00a86910
+// 00a86910  hkFlagCdBodyPairCollector::vf00
 
-void FUN_00a86910(byte param_1)
+void hkFlagCdBodyPairCollector::vf00(byte param_1)
 
 {
   LPVOID pvVar1;
@@ -10534,9 +10602,9 @@ void FUN_00a86910(byte param_1)
 
 
 
-// 00a86960  FUN_00a86960
+// 00a86960  hkConvexListAgent::vf00
 
-void FUN_00a86960(byte param_1)
+void hkConvexListAgent::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -10583,11 +10651,12 @@ void FUN_00a869f0(int param_1,int param_2,undefined4 *param_3,int *param_4)
 
 
 
-// 00a86a90  FUN_00a86a90
+// 00a86a90  hkMapPointsToSubShapeContactMgr::vf02
 
 undefined4
-FUN_00a86a90(int *param_1,int *param_2,undefined4 param_3,undefined4 param_4,int param_5,
-            undefined4 param_6)
+hkMapPointsToSubShapeContactMgr::vf02
+          (int *param_1,int *param_2,undefined4 param_3,undefined4 param_4,int param_5,
+          undefined4 param_6)
 
 {
   int iVar1;
@@ -10650,11 +10719,12 @@ LAB_00a86bad:
 
 
 
-// 00a86bd0  FUN_00a86bd0
+// 00a86bd0  hkMapPointsToSubShapeContactMgr::vf06
 
 undefined4
-FUN_00a86bd0(int *param_1,int *param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5,
-            undefined4 param_6,int param_7,undefined4 param_8,undefined4 param_9)
+hkMapPointsToSubShapeContactMgr::vf06
+          (int *param_1,int *param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5,
+          undefined4 param_6,int param_7,undefined4 param_8,undefined4 param_9)
 
 {
   int iVar1;
@@ -10717,9 +10787,9 @@ LAB_00a86cfc:
 
 
 
-// 00a86d20  FUN_00a86d20
+// 00a86d20  hkMapPointsToSubShapeContactMgr::vf00
 
-void FUN_00a86d20(byte param_1)
+void hkMapPointsToSubShapeContactMgr::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -10734,9 +10804,142 @@ void FUN_00a86d20(byte param_1)
 
 
 
-// 00a86d60  FUN_00a86d60
+// 00a86d60  hkSymmetricAgentFlipBodyCollector::ctor_dtor
 
-void FUN_00a86d60(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentFlipBodyCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  undefined **local_c;
+  undefined1 local_8;
+  undefined4 local_4;
+  
+  local_4 = param_4;
+  local_8 = 0;
+  local_c = vftable;
+  ctor_dtor(param_2,param_1,param_3,&local_c);
+  return;
+}
+
+
+
+// 00a86da0  hkSymmetricAgentFlipCollector::ctor_dtor
+
+void hkSymmetricAgentFlipCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  undefined **local_c;
+  undefined4 local_8;
+  undefined4 local_4;
+  
+  local_8 = 0x7f7fffee;
+  local_4 = param_4;
+  local_c = vftable;
+  hkClosestCdPointCollector::ctor_dtor(param_2,param_1,param_3,&local_c);
+  return;
+}
+
+
+
+// 00a86de0  hkSymmetricAgentFlipCastCollector::ctor_dtor
+
+void hkSymmetricAgentFlipCastCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               int param_5)
+
+{
+  float fVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  undefined4 *puVar4;
+  undefined **local_b0;
+  undefined4 local_ac;
+  undefined4 local_a0;
+  undefined4 local_9c;
+  undefined4 local_98;
+  undefined4 local_94;
+  undefined4 local_90;
+  undefined **local_80;
+  undefined4 local_7c;
+  undefined4 local_70;
+  undefined4 local_6c;
+  undefined4 local_68;
+  undefined4 local_64;
+  int local_60;
+  undefined4 local_50 [8];
+  float local_30;
+  float local_2c;
+  float local_28;
+  float local_24;
+  
+  fVar1 = (float)param_3[8];
+  puVar3 = param_3;
+  puVar4 = local_50;
+  for (iVar2 = 0x10; iVar2 != 0; iVar2 = iVar2 + -1) {
+    *puVar4 = *puVar3;
+    puVar3 = puVar3 + 1;
+    puVar4 = puVar4 + 1;
+  }
+  local_2c = -(float)param_3[9];
+  local_28 = -(float)param_3[10];
+  local_24 = -(float)param_3[0xb];
+  local_a0 = param_3[8];
+  local_ac = 0x7f7fffee;
+  local_9c = param_3[9];
+  local_98 = param_3[10];
+  local_94 = param_3[0xb];
+  local_90 = param_4;
+  local_b0 = vftable;
+  local_30 = -fVar1;
+  if (param_5 == 0) {
+    hkSimpleClosestContactCollector::ctor_dtor(param_2,param_1,local_50,&local_b0,0);
+    return;
+  }
+  local_80 = vftable;
+  local_7c = 0x7f7fffee;
+  local_70 = param_3[8];
+  local_6c = param_3[9];
+  local_68 = param_3[10];
+  local_64 = param_3[0xb];
+  local_60 = param_5;
+  hkSimpleClosestContactCollector::ctor_dtor(param_2,param_1,local_50,&local_b0,&local_80);
+  return;
+}
+
+
+
+// 00a86f90  hkSymmetricAgentLinearCast<hkConvexListAgent>::vf07
+
+void hkSymmetricAgentLinearCast<hkConvexListAgent>::vf07(void)
+
+{
+  return;
+}
+
+
+
+// 00a86fa0  hkSymmetricAgentLinearCast<hkConvexListAgent>::vf00
+
+void hkSymmetricAgentLinearCast<hkConvexListAgent>::vf00(byte param_1)
+
+{
+  undefined4 *in_ECX;
+  
+  *in_ECX = hkBaseObject::vftable;
+  if ((param_1 & 1) != 0) {
+    TlsGetValue(DAT_0195b754);
+    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+  }
+  return;
+}
+
+
+
+// 00a86fe0  hkSymmetricAgentLinearCast<hkConvexListAgent>::vf02
+
+void hkSymmetricAgentLinearCast<hkConvexListAgent>::vf02
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -10746,15 +10949,16 @@ void FUN_00a86d60(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   local_4 = param_4;
   local_8 = 0;
   local_c = hkSymmetricAgentFlipBodyCollector::vftable;
-  FUN_00a85600(param_2,param_1,param_3,&local_c);
+  hkSymmetricAgentFlipBodyCollector::ctor_dtor(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a86da0  FUN_00a86da0
+// 00a87020  hkSymmetricAgentLinearCast<hkConvexListAgent>::vf03
 
-void FUN_00a86da0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkConvexListAgent>::vf03
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -10764,16 +10968,17 @@ void FUN_00a86da0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   local_8 = 0x7f7fffee;
   local_4 = param_4;
   local_c = hkSymmetricAgentFlipCollector::vftable;
-  FUN_00a85410(param_2,param_1,param_3,&local_c);
+  hkClosestCdPointCollector::ctor_dtor(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a86de0  FUN_00a86de0
+// 00a870a0  hkSymmetricAgent<hkConvexListAgent>::vf04
 
-void FUN_00a86de0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-                 int param_5)
+void hkSymmetricAgent<hkConvexListAgent>::vf04
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               int param_5)
 
 {
   float fVar1;
@@ -10820,7 +11025,7 @@ void FUN_00a86de0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
   local_b0 = hkSymmetricAgentFlipCastCollector::vftable;
   local_30 = -fVar1;
   if (param_5 == 0) {
-    FUN_00a85720(param_2,param_1,local_50,&local_b0,0);
+    hkSimpleClosestContactCollector::ctor_dtor(param_2,param_1,local_50,&local_b0,0);
     return;
   }
   local_80 = hkSymmetricAgentFlipCastCollector::vftable;
@@ -10830,25 +11035,15 @@ void FUN_00a86de0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
   local_68 = param_3[10];
   local_64 = param_3[0xb];
   local_60 = param_5;
-  FUN_00a85720(param_2,param_1,local_50,&local_b0,&local_80);
+  hkSimpleClosestContactCollector::ctor_dtor(param_2,param_1,local_50,&local_b0,&local_80);
   return;
 }
 
 
 
-// 00a86f90  FUN_00a86f90
+// 00a871a0  hkSymmetricAgent<hkConvexListAgent>::vf00
 
-void FUN_00a86f90(void)
-
-{
-  return;
-}
-
-
-
-// 00a86fa0  FUN_00a86fa0
-
-void FUN_00a86fa0(byte param_1)
+void hkSymmetricAgent<hkConvexListAgent>::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -10863,128 +11058,10 @@ void FUN_00a86fa0(byte param_1)
 
 
 
-// 00a86fe0  FUN_00a86fe0
+// 00a871e0  hkSymmetricAgentLinearCast<hkConvexListAgent>::vf05
 
-void FUN_00a86fe0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
-
-{
-  undefined **local_c;
-  undefined1 local_8;
-  undefined4 local_4;
-  
-  local_4 = param_4;
-  local_8 = 0;
-  local_c = hkSymmetricAgentFlipBodyCollector::vftable;
-  FUN_00a85600(param_2,param_1,param_3,&local_c);
-  return;
-}
-
-
-
-// 00a87020  FUN_00a87020
-
-void FUN_00a87020(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
-
-{
-  undefined **local_c;
-  undefined4 local_8;
-  undefined4 local_4;
-  
-  local_8 = 0x7f7fffee;
-  local_4 = param_4;
-  local_c = hkSymmetricAgentFlipCollector::vftable;
-  FUN_00a85410(param_2,param_1,param_3,&local_c);
-  return;
-}
-
-
-
-// 00a870a0  FUN_00a870a0
-
-void FUN_00a870a0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-                 int param_5)
-
-{
-  float fVar1;
-  int iVar2;
-  undefined4 *puVar3;
-  undefined4 *puVar4;
-  undefined **local_b0;
-  undefined4 local_ac;
-  undefined4 local_a0;
-  undefined4 local_9c;
-  undefined4 local_98;
-  undefined4 local_94;
-  undefined4 local_90;
-  undefined **local_80;
-  undefined4 local_7c;
-  undefined4 local_70;
-  undefined4 local_6c;
-  undefined4 local_68;
-  undefined4 local_64;
-  int local_60;
-  undefined4 local_50 [8];
-  float local_30;
-  float local_2c;
-  float local_28;
-  float local_24;
-  
-  fVar1 = (float)param_3[8];
-  puVar3 = param_3;
-  puVar4 = local_50;
-  for (iVar2 = 0x10; iVar2 != 0; iVar2 = iVar2 + -1) {
-    *puVar4 = *puVar3;
-    puVar3 = puVar3 + 1;
-    puVar4 = puVar4 + 1;
-  }
-  local_2c = -(float)param_3[9];
-  local_28 = -(float)param_3[10];
-  local_24 = -(float)param_3[0xb];
-  local_a0 = param_3[8];
-  local_ac = 0x7f7fffee;
-  local_9c = param_3[9];
-  local_98 = param_3[10];
-  local_94 = param_3[0xb];
-  local_90 = param_4;
-  local_b0 = hkSymmetricAgentFlipCastCollector::vftable;
-  local_30 = -fVar1;
-  if (param_5 == 0) {
-    FUN_00a85720(param_2,param_1,local_50,&local_b0,0);
-    return;
-  }
-  local_80 = hkSymmetricAgentFlipCastCollector::vftable;
-  local_7c = 0x7f7fffee;
-  local_70 = param_3[8];
-  local_6c = param_3[9];
-  local_68 = param_3[10];
-  local_64 = param_3[0xb];
-  local_60 = param_5;
-  FUN_00a85720(param_2,param_1,local_50,&local_b0,&local_80);
-  return;
-}
-
-
-
-// 00a871a0  FUN_00a871a0
-
-void FUN_00a871a0(byte param_1)
-
-{
-  undefined4 *in_ECX;
-  
-  *in_ECX = hkBaseObject::vftable;
-  if ((param_1 & 1) != 0) {
-    TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
-  }
-  return;
-}
-
-
-
-// 00a871e0  FUN_00a871e0
-
-void FUN_00a871e0(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
+void hkSymmetricAgentLinearCast<hkConvexListAgent>::vf05
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
 
 {
   int iVar1;
@@ -11000,7 +11077,7 @@ void FUN_00a871e0(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
   
   fVar2 = (float)param_4[0xc0c];
   pfVar9 = (float *)*param_4;
-  FUN_00a858a0(param_2,param_1,param_3,param_4);
+  hkConvexListAgent::vf05(param_2,param_1,param_3,param_4);
   if (pfVar9 < (float *)*param_4) {
     pfVar8 = pfVar9 + 6;
     do {
@@ -11044,9 +11121,9 @@ void FUN_00a871e0(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
 
 
 
-// 00a87350  FUN_00a87350
+// 00a87350  hkListAgent::vf06
 
-void FUN_00a87350(undefined4 param_1)
+void hkListAgent::vf06(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -11058,9 +11135,9 @@ void FUN_00a87350(undefined4 param_1)
 
 
 
-// 00a87380  FUN_00a87380
+// 00a87380  hkListAgent::vf08
 
-void FUN_00a87380(undefined4 param_1)
+void hkListAgent::vf08(undefined4 param_1)
 
 {
   int in_ECX;
@@ -11071,9 +11148,9 @@ void FUN_00a87380(undefined4 param_1)
 
 
 
-// 00a873a0  FUN_00a873a0
+// 00a873a0  hkListAgent::vf09
 
-void FUN_00a873a0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void hkListAgent::vf09(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -11084,9 +11161,9 @@ void FUN_00a873a0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00a873d0  FUN_00a873d0
+// 00a873d0  hkListAgent::vf07
 
-void FUN_00a873d0(undefined4 param_1,undefined4 *param_2,undefined4 param_3,undefined4 param_4)
+void hkListAgent::vf07(undefined4 param_1,undefined4 *param_2,undefined4 param_3,undefined4 param_4)
 
 {
   int in_ECX;
@@ -11109,9 +11186,47 @@ void FUN_00a873d0(undefined4 param_1,undefined4 *param_2,undefined4 param_3,unde
 
 
 
-// 00a87430  FUN_00a87430
+// 00a87430  hkSymmetricAgentFlipCollector::ctor_dtor
 
-void FUN_00a87430(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentFlipCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  undefined **local_c;
+  undefined4 local_8;
+  undefined4 local_4;
+  
+  local_8 = 0x7f7fffee;
+  local_4 = param_4;
+  local_c = vftable;
+  FUN_00a89910(param_2,param_1,param_3,&local_c);
+  return;
+}
+
+
+
+// 00a87480  hkSymmetricAgentFlipBodyCollector::ctor_dtor
+
+void hkSymmetricAgentFlipBodyCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  undefined **local_c;
+  undefined1 local_8;
+  undefined4 local_4;
+  
+  local_4 = param_4;
+  local_8 = 0;
+  local_c = vftable;
+  FUN_00a89d60(param_2,param_1,param_3,&local_c);
+  return;
+}
+
+
+
+// 00a874c0  hkListAgent::vf03
+
+void hkListAgent::vf03(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -11127,9 +11242,21 @@ void FUN_00a87430(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00a87480  FUN_00a87480
+// 00a87500  hkListAgent::vf04
 
-void FUN_00a87480(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkListAgent::vf04(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+                      undefined4 param_5)
+
+{
+  hkSymmetricAgentFlipCastCollector::ctor_dtor(param_1,param_2,param_3,param_4,param_5);
+  return;
+}
+
+
+
+// 00a87530  hkListAgent::vf02
+
+void hkListAgent::vf02(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -11145,57 +11272,9 @@ void FUN_00a87480(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00a874c0  FUN_00a874c0
+// 00a875c0  hkListAgent::vf05
 
-void FUN_00a874c0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
-
-{
-  undefined **local_c;
-  undefined4 local_8;
-  undefined4 local_4;
-  
-  local_8 = 0x7f7fffee;
-  local_4 = param_4;
-  local_c = hkSymmetricAgentFlipCollector::vftable;
-  FUN_00a89910(param_2,param_1,param_3,&local_c);
-  return;
-}
-
-
-
-// 00a87500  FUN_00a87500
-
-void FUN_00a87500(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5)
-
-{
-  FUN_00a86720(param_1,param_2,param_3,param_4,param_5);
-  return;
-}
-
-
-
-// 00a87530  FUN_00a87530
-
-void FUN_00a87530(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
-
-{
-  undefined **local_c;
-  undefined1 local_8;
-  undefined4 local_4;
-  
-  local_4 = param_4;
-  local_8 = 0;
-  local_c = hkSymmetricAgentFlipBodyCollector::vftable;
-  FUN_00a89d60(param_2,param_1,param_3,&local_c);
-  return;
-}
-
-
-
-// 00a875c0  FUN_00a875c0
-
-void FUN_00a875c0(int param_1,int *param_2,int param_3,undefined4 param_4)
+void hkListAgent::vf05(int param_1,int *param_2,int param_3,undefined4 param_4)
 
 {
   uint uVar1;
@@ -11285,9 +11364,9 @@ void FUN_00a878a0(void)
   local_3 = 1;
   FUN_00a90fe0(&local_14,10,0xffffffff);
   local_14 = &LAB_00a877d0;
-  local_10 = FUN_00a866a0;
-  local_c = FUN_00a866e0;
-  local_8 = FUN_00a86720;
+  local_10 = hkSymmetricAgentFlipBodyCollector::ctor_dtor;
+  local_c = hkSymmetricAgentFlipCollector::ctor_dtor;
+  local_8 = hkSymmetricAgentFlipCastCollector::ctor_dtor;
   local_4 = 0;
   local_3 = 1;
   FUN_00a90fe0(&local_14,0xffffffff,10);
@@ -11296,28 +11375,9 @@ void FUN_00a878a0(void)
 
 
 
-// 00a87930  FUN_00a87930
+// 00a87930  hkBaseObject::ctor_dtor
 
-void FUN_00a87930(void)
-
-{
-  int iVar1;
-  undefined4 *in_ECX;
-  
-  iVar1 = in_ECX[6];
-  if (-1 < iVar1) {
-    TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[4],iVar1 * 4,0x15);
-  }
-  *in_ECX = hkBaseObject::vftable;
-  return;
-}
-
-
-
-// 00a87970  FUN_00a87970
-
-void FUN_00a87970(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   int iVar1;
@@ -11328,15 +11388,34 @@ void FUN_00a87970(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[4],iVar1 * 4,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a879b0  FUN_00a879b0
+// 00a87970  hkBaseObject::ctor_dtor
 
-void FUN_00a879b0(byte param_1)
+void hkBaseObject::ctor_dtor(void)
+
+{
+  int iVar1;
+  undefined4 *in_ECX;
+  
+  iVar1 = in_ECX[6];
+  if (-1 < iVar1) {
+    TlsGetValue(DAT_0195b754);
+    FUN_00a49ce0(in_ECX[4],iVar1 * 4,0x15);
+  }
+  *in_ECX = vftable;
+  return;
+}
+
+
+
+// 00a879b0  hkListAgent::vf00
+
+void hkListAgent::vf00(byte param_1)
 
 {
   int iVar1;
@@ -11357,9 +11436,10 @@ void FUN_00a879b0(byte param_1)
 
 
 
-// 00a87a70  FUN_00a87a70
+// 00a87a70  hkSymmetricAgentLinearCast<hkListAgent>::vf07
 
-void FUN_00a87a70(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkListAgent>::vf07
+               (undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   int in_ECX;
@@ -11382,9 +11462,10 @@ void FUN_00a87a70(undefined4 *param_1,undefined4 param_2,undefined4 param_3,unde
 
 
 
-// 00a87ad0  FUN_00a87ad0
+// 00a87ad0  hkSymmetricAgentLinearCast<hkListAgent>::vf02
 
-void FUN_00a87ad0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkListAgent>::vf02
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_18;
@@ -11406,9 +11487,10 @@ void FUN_00a87ad0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00a87b20  FUN_00a87b20
+// 00a87b20  hkSymmetricAgentLinearCast<hkListAgent>::vf03
 
-void FUN_00a87b20(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkListAgent>::vf03
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_18;
@@ -11430,9 +11512,9 @@ void FUN_00a87b20(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00a87b70  FUN_00a87b70
+// 00a87b70  hkSymmetricAgentLinearCast<hkListAgent>::vf00
 
-void FUN_00a87b70(byte param_1)
+void hkSymmetricAgentLinearCast<hkListAgent>::vf00(byte param_1)
 
 {
   int iVar1;
@@ -11453,9 +11535,10 @@ void FUN_00a87b70(byte param_1)
 
 
 
-// 00a87be0  FUN_00a87be0
+// 00a87be0  hkSymmetricAgentLinearCast<hkListAgent>::vf05
 
-void FUN_00a87be0(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
+void hkSymmetricAgentLinearCast<hkListAgent>::vf05
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
 
 {
   int iVar1;
@@ -11471,7 +11554,7 @@ void FUN_00a87be0(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
   
   fVar2 = (float)param_4[0xc0c];
   pfVar9 = (float *)*param_4;
-  FUN_00a875c0(param_2,param_1,param_3,param_4);
+  hkListAgent::vf05(param_2,param_1,param_3,param_4);
   if (pfVar9 < (float *)*param_4) {
     pfVar8 = pfVar9 + 6;
     do {
@@ -11515,10 +11598,11 @@ void FUN_00a87be0(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
 
 
 
-// 00a87da0  FUN_00a87da0
+// 00a87da0  hkSymmetricAgent<hkListAgent>::vf04
 
-void FUN_00a87da0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-                 int param_5)
+void hkSymmetricAgent<hkListAgent>::vf04
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               int param_5)
 
 {
   float fVar1;
@@ -11565,7 +11649,7 @@ void FUN_00a87da0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
   local_b0 = hkSymmetricAgentFlipCastCollector::vftable;
   local_30 = -fVar1;
   if (param_5 == 0) {
-    FUN_00a86720(param_2,param_1,local_50,&local_b0,0);
+    hkSymmetricAgentFlipCastCollector::ctor_dtor(param_2,param_1,local_50,&local_b0,0);
     return;
   }
   local_80 = hkSymmetricAgentFlipCastCollector::vftable;
@@ -11575,15 +11659,15 @@ void FUN_00a87da0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
   local_68 = param_3[10];
   local_64 = param_3[0xb];
   local_60 = param_5;
-  FUN_00a86720(param_2,param_1,local_50,&local_b0,&local_80);
+  hkSymmetricAgentFlipCastCollector::ctor_dtor(param_2,param_1,local_50,&local_b0,&local_80);
   return;
 }
 
 
 
-// 00a87ea0  FUN_00a87ea0
+// 00a87ea0  hkBaseObject::ctor_dtor
 
-void FUN_00a87ea0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   int iVar1;
@@ -11594,15 +11678,15 @@ void FUN_00a87ea0(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[4],iVar1 * 4,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a87ee0  FUN_00a87ee0
+// 00a87ee0  hkSymmetricAgent<hkListAgent>::vf00
 
-void FUN_00a87ee0(byte param_1)
+void hkSymmetricAgent<hkListAgent>::vf00(byte param_1)
 
 {
   int iVar1;
@@ -11623,9 +11707,9 @@ void FUN_00a87ee0(byte param_1)
 
 
 
-// 00a87f50  FUN_00a87f50
+// 00a87f50  hkPhantomAgent::vf06
 
-void FUN_00a87f50(void)
+void hkPhantomAgent::vf06(void)
 
 {
   undefined4 *in_ECX;
@@ -11642,9 +11726,9 @@ void FUN_00a87f50(void)
 
 
 
-// 00a87fa0  FUN_00a87fa0
+// 00a87fa0  hkPhantomAgent::vf05
 
-void FUN_00a87fa0(void)
+void hkPhantomAgent::vf05(void)
 
 {
   return;
@@ -11652,9 +11736,9 @@ void FUN_00a87fa0(void)
 
 
 
-// 00a87fb0  FUN_00a87fb0
+// 00a87fb0  hkPhantomAgent::vf02
 
-void FUN_00a87fb0(undefined4 param_1,undefined4 param_2,undefined4 param_3,int *param_4)
+void hkPhantomAgent::vf02(undefined4 param_1,undefined4 param_2,undefined4 param_3,int *param_4)
 
 {
   (**(code **)(*param_4 + 4))(param_1,param_2);
@@ -11663,19 +11747,9 @@ void FUN_00a87fb0(undefined4 param_1,undefined4 param_2,undefined4 param_3,int *
 
 
 
-// 00a87ff0  FUN_00a87ff0
+// 00a87ff0  hkPhantomAgent::vf03
 
-void FUN_00a87ff0(void)
-
-{
-  return;
-}
-
-
-
-// 00a88010  FUN_00a88010
-
-void FUN_00a88010(void)
+void hkPhantomAgent::vf03(void)
 
 {
   return;
@@ -11683,9 +11757,19 @@ void FUN_00a88010(void)
 
 
 
-// 00a88030  FUN_00a88030
+// 00a88010  hkPhantomAgent::vf04
 
-void FUN_00a88030(int *param_1,int *param_2,undefined4 param_3)
+void hkPhantomAgent::vf04(void)
+
+{
+  return;
+}
+
+
+
+// 00a88030  hkPhantomAgent::ctor_dtor
+
+void hkPhantomAgent::ctor_dtor(int *param_1,int *param_2,undefined4 param_3)
 
 {
   int *piVar1;
@@ -11695,7 +11779,7 @@ void FUN_00a88030(int *param_1,int *param_2,undefined4 param_3)
   
   in_ECX[2] = param_3;
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkPhantomAgent::vftable;
+  *in_ECX = vftable;
   piVar3 = (int *)param_1[3];
   piVar2 = param_1;
   while (piVar1 = piVar3, piVar1 != (int *)0x0) {
@@ -11742,9 +11826,9 @@ void FUN_00a88200(void)
 
 
 
-// 00a88270  FUN_00a88270
+// 00a88270  hkPhantomAgent::vf00
 
-void FUN_00a88270(byte param_1)
+void hkPhantomAgent::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -11759,9 +11843,9 @@ void FUN_00a88270(byte param_1)
 
 
 
-// 00a882d0  FUN_00a882d0
+// 00a882d0  hkTransformAgent::vf06
 
-void FUN_00a882d0(undefined4 param_1)
+void hkTransformAgent::vf06(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -11773,9 +11857,9 @@ void FUN_00a882d0(undefined4 param_1)
 
 
 
-// 00a882f0  FUN_00a882f0
+// 00a882f0  hkTransformAgent::vf08
 
-void FUN_00a882f0(void)
+void hkTransformAgent::vf08(void)
 
 {
   int in_ECX;
@@ -11788,9 +11872,9 @@ void FUN_00a882f0(void)
 
 
 
-// 00a88300  FUN_00a88300
+// 00a88300  hkTransformAgent::vf09
 
-void FUN_00a88300(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void hkTransformAgent::vf09(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -11801,9 +11885,9 @@ void FUN_00a88300(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00a88330  FUN_00a88330
+// 00a88330  hkTransformAgent::vf0A
 
-void FUN_00a88330(void)
+void hkTransformAgent::vf0A(void)
 
 {
   int in_ECX;
@@ -11816,9 +11900,9 @@ void FUN_00a88330(void)
 
 
 
-// 00a88340  FUN_00a88340
+// 00a88340  hkTransformAgent::vf0B
 
-void FUN_00a88340(void)
+void hkTransformAgent::vf0B(void)
 
 {
   int in_ECX;
@@ -11831,9 +11915,9 @@ void FUN_00a88340(void)
 
 
 
-// 00a88350  FUN_00a88350
+// 00a88350  hkTransformAgent::vf0C
 
-void FUN_00a88350(void)
+void hkTransformAgent::vf0C(void)
 
 {
   int in_ECX;
@@ -11846,9 +11930,9 @@ void FUN_00a88350(void)
 
 
 
-// 00a88360  FUN_00a88360
+// 00a88360  hkTransformAgent::ctor_dtor
 
-undefined4 * FUN_00a88360(int *param_1,int *param_2,int *param_3,undefined4 param_4)
+undefined4 * hkTransformAgent::ctor_dtor(int *param_1,int *param_2,int *param_3,undefined4 param_4)
 
 {
   int iVar1;
@@ -11867,7 +11951,7 @@ undefined4 * FUN_00a88360(int *param_1,int *param_2,int *param_3,undefined4 para
   puVar3[2] = param_4;
   *(undefined2 *)(puVar3 + 1) = 0x10;
   *(undefined2 *)((int)puVar3 + 6) = 1;
-  *puVar3 = hkTransformAgent::vftable;
+  *puVar3 = vftable;
   iVar5 = *param_1;
   iVar1 = *(int *)(iVar5 + 0x14);
   FUN_00a88c20(param_1[2]);
@@ -11891,9 +11975,9 @@ undefined4 * FUN_00a88360(int *param_1,int *param_2,int *param_3,undefined4 para
 
 
 
-// 00a88440  FUN_00a88440
+// 00a88440  hkTransformAgent::vf05
 
-void FUN_00a88440(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkTransformAgent::vf05(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined4 *puVar1;
@@ -11982,10 +12066,11 @@ void FUN_00a88440(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 
 
 
 
-// 00a88670  FUN_00a88670
+// 00a88670  hkTransformAgent::vf04
 
-void FUN_00a88670(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5)
+void hkTransformAgent::vf04
+               (int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5)
 
 {
   int iVar1;
@@ -12034,9 +12119,9 @@ void FUN_00a886e0(int *param_1,int *param_2,int *param_3,undefined4 param_4,unde
 
 
 
-// 00a88760  FUN_00a88760
+// 00a88760  hkTransformAgent::vf03
 
-void FUN_00a88760(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkTransformAgent::vf03(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   int iVar1;
@@ -12085,9 +12170,9 @@ void FUN_00a887d0(int *param_1,int *param_2,int *param_3,undefined4 param_4)
 
 
 
-// 00a88850  FUN_00a88850
+// 00a88850  hkTransformAgent::vf02
 
-void FUN_00a88850(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkTransformAgent::vf02(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   int iVar1;
@@ -12136,9 +12221,9 @@ void FUN_00a888c0(int *param_1,int *param_2,int *param_3,undefined4 param_4)
 
 
 
-// 00a88940  FUN_00a88940
+// 00a88940  hkTransformAgent::vf07
 
-void FUN_00a88940(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkTransformAgent::vf07(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   int iVar1;
@@ -12161,9 +12246,9 @@ void FUN_00a88940(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 
 
 
 
-// 00a889b0  FUN_00a889b0
+// 00a889b0  hkTransformAgent::ctor_dtor
 
-undefined4 * FUN_00a889b0(int *param_1,int *param_2,int *param_3,undefined4 param_4)
+undefined4 * hkTransformAgent::ctor_dtor(int *param_1,int *param_2,int *param_3,undefined4 param_4)
 
 {
   int iVar1;
@@ -12182,7 +12267,7 @@ undefined4 * FUN_00a889b0(int *param_1,int *param_2,int *param_3,undefined4 para
   puVar3[2] = param_4;
   *(undefined2 *)(puVar3 + 1) = 0x10;
   *(undefined2 *)((int)puVar3 + 6) = 1;
-  *puVar3 = hkTransformAgent::vftable;
+  *puVar3 = vftable;
   iVar5 = *param_2;
   iVar1 = *(int *)(iVar5 + 0x14);
   FUN_00a88c20(param_2[2]);
@@ -12219,14 +12304,14 @@ void FUN_00a88aa0(void)
   undefined1 local_4;
   undefined1 local_3;
   
-  local_14 = FUN_00a889b0;
-  local_10 = FUN_00a88f60;
-  local_c = FUN_00a88fa0;
-  local_8 = FUN_00a88fe0;
+  local_14 = hkTransformAgent::ctor_dtor;
+  local_10 = hkSymmetricAgentFlipBodyCollector::ctor_dtor;
+  local_c = hkSymmetricAgentFlipCollector::ctor_dtor;
+  local_8 = hkSymmetricAgentFlipCastCollector::ctor_dtor;
   local_4 = 1;
   local_3 = 1;
   FUN_00a90fe0(&local_14,0xffffffff,0x1c);
-  local_14 = FUN_00a88360;
+  local_14 = hkTransformAgent::ctor_dtor;
   local_10 = FUN_00a888c0;
   local_c = FUN_00a887d0;
   local_8 = FUN_00a886e0;
@@ -12319,9 +12404,9 @@ void FUN_00a88c20(undefined4 *param_1)
 
 
 
-// 00a88e50  FUN_00a88e50
+// 00a88e50  hkTransformAgent::ctor_dtor
 
-void FUN_00a88e50(int *param_1,int *param_2,int *param_3,undefined4 param_4)
+void hkTransformAgent::ctor_dtor(int *param_1,int *param_2,int *param_3,undefined4 param_4)
 
 {
   int iVar1;
@@ -12337,7 +12422,7 @@ void FUN_00a88e50(int *param_1,int *param_2,int *param_3,undefined4 param_4)
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
   in_ECX[2] = param_4;
-  *in_ECX = hkTransformAgent::vftable;
+  *in_ECX = vftable;
   iVar4 = *param_1;
   iVar1 = *(int *)(iVar4 + 0x14);
   FUN_00a88c20(param_1[2]);
@@ -12361,9 +12446,9 @@ void FUN_00a88e50(int *param_1,int *param_2,int *param_3,undefined4 param_4)
 
 
 
-// 00a88f20  FUN_00a88f20
+// 00a88f20  hkTransformAgent::vf00
 
-void FUN_00a88f20(byte param_1)
+void hkTransformAgent::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -12378,9 +12463,10 @@ void FUN_00a88f20(byte param_1)
 
 
 
-// 00a88f60  FUN_00a88f60
+// 00a88f60  hkSymmetricAgentFlipBodyCollector::ctor_dtor
 
-void FUN_00a88f60(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentFlipBodyCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -12389,16 +12475,17 @@ void FUN_00a88f60(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   
   local_4 = param_4;
   local_8 = 0;
-  local_c = hkSymmetricAgentFlipBodyCollector::vftable;
+  local_c = vftable;
   FUN_00a888c0(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a88fa0  FUN_00a88fa0
+// 00a88fa0  hkSymmetricAgentFlipCollector::ctor_dtor
 
-void FUN_00a88fa0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentFlipCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -12407,17 +12494,18 @@ void FUN_00a88fa0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   
   local_8 = 0x7f7fffee;
   local_4 = param_4;
-  local_c = hkSymmetricAgentFlipCollector::vftable;
+  local_c = vftable;
   FUN_00a887d0(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a88fe0  FUN_00a88fe0
+// 00a88fe0  hkSymmetricAgentFlipCastCollector::ctor_dtor
 
-void FUN_00a88fe0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-                 int param_5)
+void hkSymmetricAgentFlipCastCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               int param_5)
 
 {
   float fVar1;
@@ -12461,13 +12549,13 @@ void FUN_00a88fe0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
   local_98 = param_3[10];
   local_94 = param_3[0xb];
   local_90 = param_4;
-  local_b0 = hkSymmetricAgentFlipCastCollector::vftable;
+  local_b0 = vftable;
   local_30 = -fVar1;
   if (param_5 == 0) {
     FUN_00a886e0(param_2,param_1,local_50,&local_b0,0);
     return;
   }
-  local_80 = hkSymmetricAgentFlipCastCollector::vftable;
+  local_80 = vftable;
   local_7c = 0x7f7fffee;
   local_70 = param_3[8];
   local_6c = param_3[9];
@@ -12480,9 +12568,9 @@ void FUN_00a88fe0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
 
 
 
-// 00a890e0  FUN_00a890e0
+// 00a890e0  hkTransformAgent::ctor_dtor
 
-void FUN_00a890e0(int *param_1,int *param_2,int *param_3,undefined4 param_4)
+void hkTransformAgent::ctor_dtor(int *param_1,int *param_2,int *param_3,undefined4 param_4)
 
 {
   int iVar1;
@@ -12498,7 +12586,7 @@ void FUN_00a890e0(int *param_1,int *param_2,int *param_3,undefined4 param_4)
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
   in_ECX[2] = param_4;
-  *in_ECX = hkTransformAgent::vftable;
+  *in_ECX = vftable;
   iVar4 = *param_2;
   iVar1 = *(int *)(iVar4 + 0x14);
   FUN_00a88c20(param_2[2]);
@@ -12523,9 +12611,10 @@ void FUN_00a890e0(int *param_1,int *param_2,int *param_3,undefined4 param_4)
 
 
 
-// 00a891b0  FUN_00a891b0
+// 00a891b0  hkSymmetricAgentLinearCast<hkTransformAgent>::vf02
 
-void FUN_00a891b0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkTransformAgent>::vf02
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -12535,15 +12624,16 @@ void FUN_00a891b0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   local_4 = param_4;
   local_8 = 0;
   local_c = hkSymmetricAgentFlipBodyCollector::vftable;
-  FUN_00a88850(param_2,param_1,param_3,&local_c);
+  hkTransformAgent::vf02(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a891f0  FUN_00a891f0
+// 00a891f0  hkSymmetricAgentLinearCast<hkTransformAgent>::vf03
 
-void FUN_00a891f0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkTransformAgent>::vf03
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -12553,15 +12643,16 @@ void FUN_00a891f0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   local_4 = param_4;
   local_8 = 0x7f7fffee;
   local_c = hkSymmetricAgentFlipCollector::vftable;
-  FUN_00a88760(param_2,param_1,param_3,&local_c);
+  hkTransformAgent::vf03(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a89230  FUN_00a89230
+// 00a89230  hkSymmetricAgentLinearCast<hkTransformAgent>::vf05
 
-void FUN_00a89230(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
+void hkSymmetricAgentLinearCast<hkTransformAgent>::vf05
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
 
 {
   int iVar1;
@@ -12577,7 +12668,7 @@ void FUN_00a89230(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
   
   fVar2 = (float)param_4[0xc0c];
   pfVar9 = (float *)*param_4;
-  FUN_00a88440(param_2,param_1,param_3,param_4);
+  hkTransformAgent::vf05(param_2,param_1,param_3,param_4);
   if (pfVar9 < (float *)*param_4) {
     pfVar8 = pfVar9 + 6;
     do {
@@ -12621,20 +12712,21 @@ void FUN_00a89230(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
 
 
 
-// 00a893a0  FUN_00a893a0
+// 00a893a0  hkSymmetricAgentLinearCast<hkTransformAgent>::vf07
 
-void FUN_00a893a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkTransformAgent>::vf07
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  FUN_00a88940(param_2,param_1,param_3,param_4);
+  hkTransformAgent::vf07(param_2,param_1,param_3,param_4);
   return;
 }
 
 
 
-// 00a893c0  FUN_00a893c0
+// 00a893c0  hkSymmetricAgentLinearCast<hkTransformAgent>::vf00
 
-void FUN_00a893c0(byte param_1)
+void hkSymmetricAgentLinearCast<hkTransformAgent>::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -12649,9 +12741,9 @@ void FUN_00a893c0(byte param_1)
 
 
 
-// 00a89400  FUN_00a89400
+// 00a89400  hkTransformAgent::ctor_dtor
 
-void FUN_00a89400(int *param_1,int *param_2,int *param_3,undefined4 param_4)
+void hkTransformAgent::ctor_dtor(int *param_1,int *param_2,int *param_3,undefined4 param_4)
 
 {
   int iVar1;
@@ -12667,7 +12759,7 @@ void FUN_00a89400(int *param_1,int *param_2,int *param_3,undefined4 param_4)
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
   in_ECX[2] = param_4;
-  *in_ECX = hkTransformAgent::vftable;
+  *in_ECX = vftable;
   iVar4 = *param_2;
   iVar1 = *(int *)(iVar4 + 0x14);
   FUN_00a88c20(param_2[2]);
@@ -12692,10 +12784,11 @@ void FUN_00a89400(int *param_1,int *param_2,int *param_3,undefined4 param_4)
 
 
 
-// 00a894e0  FUN_00a894e0
+// 00a894e0  hkSymmetricAgent<hkTransformAgent>::vf04
 
-void FUN_00a894e0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-                 int param_5)
+void hkSymmetricAgent<hkTransformAgent>::vf04
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               int param_5)
 
 {
   int iVar1;
@@ -12753,15 +12846,15 @@ void FUN_00a894e0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
     local_60 = param_5;
     pppuVar4 = &local_80;
   }
-  FUN_00a88670(param_2,param_1,local_50,&local_b0,pppuVar4);
+  hkTransformAgent::vf04(param_2,param_1,local_50,&local_b0,pppuVar4);
   return;
 }
 
 
 
-// 00a895d0  FUN_00a895d0
+// 00a895d0  hkSymmetricAgent<hkTransformAgent>::vf00
 
-void FUN_00a895d0(byte param_1)
+void hkSymmetricAgent<hkTransformAgent>::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -12776,9 +12869,9 @@ void FUN_00a895d0(byte param_1)
 
 
 
-// 00a896a0  FUN_00a896a0
+// 00a896a0  hkSymmetricAgentLinearCast<hkShapeCollectionAgent>::vf06
 
-void FUN_00a896a0(undefined4 param_1)
+void hkSymmetricAgentLinearCast<hkShapeCollectionAgent>::vf06(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -12797,9 +12890,9 @@ void FUN_00a896a0(undefined4 param_1)
 
 
 
-// 00a896e0  FUN_00a896e0
+// 00a896e0  hkSymmetricAgentLinearCast<hkShapeCollectionAgent>::vf08
 
-void FUN_00a896e0(undefined4 param_1)
+void hkSymmetricAgentLinearCast<hkShapeCollectionAgent>::vf08(undefined4 param_1)
 
 {
   int in_ECX;
@@ -12817,9 +12910,10 @@ void FUN_00a896e0(undefined4 param_1)
 
 
 
-// 00a89710  FUN_00a89710
+// 00a89710  hkSymmetricAgentLinearCast<hkShapeCollectionAgent>::vf09
 
-void FUN_00a89710(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void hkSymmetricAgentLinearCast<hkShapeCollectionAgent>::vf09
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -12838,9 +12932,10 @@ void FUN_00a89710(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00a89750  FUN_00a89750
+// 00a89750  hkShapeCollectionAgent::vf05
 
-void FUN_00a89750(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkShapeCollectionAgent::vf05
+               (undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined4 *puVar1;
@@ -12883,9 +12978,10 @@ void FUN_00a89750(undefined4 *param_1,undefined4 param_2,undefined4 param_3,unde
 
 
 
-// 00a89830  FUN_00a89830
+// 00a89830  hkShapeCollectionAgent::vf03
 
-void FUN_00a89830(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkShapeCollectionAgent::vf03
+               (undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined4 *puVar1;
@@ -12985,10 +13081,11 @@ void FUN_00a89910(undefined4 *param_1,int *param_2,int *param_3,undefined4 param
 
 
 
-// 00a89a40  FUN_00a89a40
+// 00a89a40  hkSymmetricAgentLinearCast<hkShapeCollectionAgent>::vf04
 
-void FUN_00a89a40(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5)
+void hkSymmetricAgentLinearCast<hkShapeCollectionAgent>::vf04
+               (undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5)
 
 {
   undefined4 *puVar1;
@@ -13089,9 +13186,10 @@ void FUN_00a89b30(undefined4 *param_1,int *param_2,int *param_3,undefined4 param
 
 
 
-// 00a89c70  FUN_00a89c70
+// 00a89c70  hkShapeCollectionAgent::vf02
 
-void FUN_00a89c70(undefined4 *param_1,undefined4 param_2,undefined4 param_3,int param_4)
+void hkShapeCollectionAgent::vf02
+               (undefined4 *param_1,undefined4 param_2,undefined4 param_3,int param_4)
 
 {
   undefined4 *puVar1;
@@ -13192,9 +13290,9 @@ void FUN_00a89d60(undefined4 *param_1,int *param_2,int *param_3,int param_4)
 
 
 
-// 00a89ea0  FUN_00a89ea0
+// 00a89ea0  hkShapeCollectionAgent::vf07
 
-void FUN_00a89ea0(undefined4 *param_1,int *param_2,int *param_3,undefined4 param_4)
+void hkShapeCollectionAgent::vf07(undefined4 *param_1,int *param_2,int *param_3,undefined4 param_4)
 
 {
   undefined4 *puVar1;
@@ -13288,9 +13386,10 @@ LAB_00a89f17:
 
 
 
-// 00a8a070  FUN_00a8a070
+// 00a8a070  hkShapeCollectionAgent::ctor_dtor
 
-undefined4 * FUN_00a8a070(undefined4 *param_1,int *param_2,int *param_3,undefined4 param_4)
+undefined4 *
+hkShapeCollectionAgent::ctor_dtor(undefined4 *param_1,int *param_2,int *param_3,undefined4 param_4)
 
 {
   int *piVar1;
@@ -13314,7 +13413,7 @@ undefined4 * FUN_00a8a070(undefined4 *param_1,int *param_2,int *param_3,undefine
   
   in_ECX[2] = param_4;
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkShapeCollectionAgent::vftable;
+  *in_ECX = vftable;
   piVar1 = in_ECX + 3;
   *piVar1 = (int)(in_ECX + 6);
   in_ECX[4] = 0;
@@ -13378,9 +13477,9 @@ void FUN_00a8a290(void)
   undefined1 local_3;
   
   local_14 = &LAB_00a8a240;
-  local_10 = FUN_00a866a0;
-  local_c = FUN_00a866e0;
-  local_8 = FUN_00a86720;
+  local_10 = hkSymmetricAgentFlipBodyCollector::ctor_dtor;
+  local_c = hkSymmetricAgentFlipCollector::ctor_dtor;
+  local_8 = hkSymmetricAgentFlipCastCollector::ctor_dtor;
   local_4 = 1;
   local_3 = 1;
   FUN_00a90fe0(&local_14,0xffffffff,2);
@@ -13414,9 +13513,9 @@ int FUN_00a8a380(void)
 
 
 
-// 00a8a3f0  FUN_00a8a3f0
+// 00a8a3f0  hkShapeCollectionAgent::vf00
 
-void FUN_00a8a3f0(byte param_1)
+void hkShapeCollectionAgent::vf00(byte param_1)
 
 {
   int iVar1;
@@ -13437,9 +13536,10 @@ void FUN_00a8a3f0(byte param_1)
 
 
 
-// 00a8a460  FUN_00a8a460
+// 00a8a460  hkSymmetricAgentFlipBodyCollector::ctor_dtor
 
-void FUN_00a8a460(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentFlipBodyCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -13448,16 +13548,17 @@ void FUN_00a8a460(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   
   local_4 = param_4;
   local_8 = 0;
-  local_c = hkSymmetricAgentFlipBodyCollector::vftable;
+  local_c = vftable;
   FUN_00a8d770(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a8a4a0  FUN_00a8a4a0
+// 00a8a4a0  hkSymmetricAgentFlipCollector::ctor_dtor
 
-void FUN_00a8a4a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentFlipCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -13466,17 +13567,18 @@ void FUN_00a8a4a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   
   local_8 = 0x7f7fffee;
   local_4 = param_4;
-  local_c = hkSymmetricAgentFlipCollector::vftable;
+  local_c = vftable;
   FUN_00a8d560(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a8a4e0  FUN_00a8a4e0
+// 00a8a4e0  hkSymmetricAgentFlipCastCollector::ctor_dtor
 
-void FUN_00a8a4e0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-                 int param_5)
+void hkSymmetricAgentFlipCastCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               int param_5)
 
 {
   float fVar1;
@@ -13520,13 +13622,13 @@ void FUN_00a8a4e0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
   local_98 = param_3[10];
   local_94 = param_3[0xb];
   local_90 = param_4;
-  local_b0 = hkSymmetricAgentFlipCastCollector::vftable;
+  local_b0 = vftable;
   local_30 = -fVar1;
   if (param_5 == 0) {
     FUN_00a8a840(param_2,param_1,local_50,&local_b0,0);
     return;
   }
-  local_80 = hkSymmetricAgentFlipCastCollector::vftable;
+  local_80 = vftable;
   local_7c = 0x7f7fffee;
   local_70 = param_3[8];
   local_6c = param_3[9];
@@ -13552,9 +13654,9 @@ void FUN_00a8a5e0(void)
   undefined1 local_3;
   
   local_14 = &LAB_00a731e0;
-  local_10 = FUN_00a8a460;
-  local_c = FUN_00a8a4a0;
-  local_8 = FUN_00a8a4e0;
+  local_10 = hkSymmetricAgentFlipBodyCollector::ctor_dtor;
+  local_c = hkSymmetricAgentFlipCollector::ctor_dtor;
+  local_8 = hkSymmetricAgentFlipCastCollector::ctor_dtor;
   local_4 = 1;
   local_3 = 1;
   FUN_00a90fe0(&local_14,0x1b,1);
@@ -13577,9 +13679,9 @@ void FUN_00a8a5e0(void)
 
 
 
-// 00a8a760  FUN_00a8a760
+// 00a8a760  hkBaseObject::ctor_dtor
 
-void FUN_00a8a760(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -13591,21 +13693,21 @@ void FUN_00a8a760(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a8a7b0  FUN_00a8a7b0
+// 00a8a7b0  hkBvTreeAgent::vf00
 
-void FUN_00a8a7b0(byte param_1)
+void hkBvTreeAgent::vf00(byte param_1)
 
 {
   uint uVar1;
   undefined4 *in_ECX;
   
-  *in_ECX = hkBvTreeAgent::vftable;
+  *in_ECX = vftable;
   uVar1 = in_ECX[5];
   if (-1 < (int)uVar1) {
     TlsGetValue(DAT_0195b754);
@@ -13671,9 +13773,9 @@ void FUN_00a8aac0(void)
   undefined1 local_3;
   
   local_14 = &LAB_00a8d990;
-  local_10 = FUN_00a8a460;
-  local_c = FUN_00a8a4a0;
-  local_8 = FUN_00a8a4e0;
+  local_10 = hkSymmetricAgentFlipBodyCollector::ctor_dtor;
+  local_c = hkSymmetricAgentFlipCollector::ctor_dtor;
+  local_8 = hkSymmetricAgentFlipCastCollector::ctor_dtor;
   local_4 = 1;
   local_3 = 0;
   FUN_00a90fe0(&local_14,0x1b,0xffffffff);
@@ -13696,29 +13798,9 @@ void FUN_00a8aac0(void)
 
 
 
-// 00a8ab80  FUN_00a8ab80
+// 00a8ab80  hkBaseObject::ctor_dtor
 
-void FUN_00a8ab80(void)
-
-{
-  uint uVar1;
-  undefined4 *in_ECX;
-  
-  *in_ECX = hkBvTreeAgent::vftable;
-  uVar1 = in_ECX[5];
-  if (-1 < (int)uVar1) {
-    TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
-  }
-  *in_ECX = hkBaseObject::vftable;
-  return;
-}
-
-
-
-// 00a8abd0  FUN_00a8abd0
-
-void FUN_00a8abd0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -13730,26 +13812,48 @@ void FUN_00a8abd0(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a8ac40  FUN_00a8ac40
+// 00a8abd0  hkBaseObject::ctor_dtor
 
-void FUN_00a8ac40(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkBaseObject::ctor_dtor(void)
 
 {
-  FUN_00a8b280(param_2,param_1,param_3,param_4);
+  uint uVar1;
+  undefined4 *in_ECX;
+  
+  *in_ECX = hkBvTreeAgent::vftable;
+  uVar1 = in_ECX[5];
+  if (-1 < (int)uVar1) {
+    TlsGetValue(DAT_0195b754);
+    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
+  }
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a8ac60  FUN_00a8ac60
+// 00a8ac40  hkSymmetricAgentLinearCast<hkMoppAgent>::vf07
 
-void FUN_00a8ac60(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkMoppAgent>::vf07
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  hkBvTreeAgent::vf07(param_2,param_1,param_3,param_4);
+  return;
+}
+
+
+
+// 00a8ac60  hkSymmetricAgentLinearCast<hkMoppAgent>::vf02
+
+void hkSymmetricAgentLinearCast<hkMoppAgent>::vf02
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -13759,15 +13863,16 @@ void FUN_00a8ac60(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   local_4 = param_4;
   local_8 = 0;
   local_c = hkSymmetricAgentFlipBodyCollector::vftable;
-  FUN_00a8daf0(param_2,param_1,param_3,&local_c);
+  hkBvTreeAgent::vf02(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a8aca0  FUN_00a8aca0
+// 00a8aca0  hkSymmetricAgentLinearCast<hkMoppAgent>::vf03
 
-void FUN_00a8aca0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkMoppAgent>::vf03
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -13777,15 +13882,16 @@ void FUN_00a8aca0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   local_4 = param_4;
   local_8 = 0x7f7fffee;
   local_c = hkSymmetricAgentFlipCollector::vftable;
-  FUN_00a8dad0(param_2,param_1,param_3,&local_c);
+  hkBvTreeAgent::vf03(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a8ace0  FUN_00a8ace0
+// 00a8ace0  hkSymmetricAgentLinearCast<hkMoppAgent>::vf05
 
-void FUN_00a8ace0(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
+void hkSymmetricAgentLinearCast<hkMoppAgent>::vf05
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
 
 {
   int iVar1;
@@ -13801,7 +13907,7 @@ void FUN_00a8ace0(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
   
   fVar2 = (float)param_4[0xc0c];
   pfVar9 = (float *)*param_4;
-  FUN_00a8beb0(param_2,param_1,param_3,param_4);
+  hkBvTreeAgent::vf05(param_2,param_1,param_3,param_4);
   if (pfVar9 < (float *)*param_4) {
     pfVar8 = pfVar9 + 6;
     do {
@@ -13845,33 +13951,9 @@ void FUN_00a8ace0(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
 
 
 
-// 00a8ae50  FUN_00a8ae50
+// 00a8ae50  hkSymmetricAgentLinearCast<hkMoppAgent>::vf00
 
-void FUN_00a8ae50(byte param_1)
-
-{
-  uint uVar1;
-  undefined4 *in_ECX;
-  
-  *in_ECX = hkBvTreeAgent::vftable;
-  uVar1 = in_ECX[5];
-  if (-1 < (int)uVar1) {
-    TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
-  }
-  *in_ECX = hkBaseObject::vftable;
-  if ((param_1 & 1) != 0) {
-    TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
-  }
-  return;
-}
-
-
-
-// 00a8aec0  FUN_00a8aec0
-
-void FUN_00a8aec0(byte param_1)
+void hkSymmetricAgentLinearCast<hkMoppAgent>::vf00(byte param_1)
 
 {
   uint uVar1;
@@ -13893,10 +13975,35 @@ void FUN_00a8aec0(byte param_1)
 
 
 
-// 00a8af50  FUN_00a8af50
+// 00a8aec0  hkMoppAgent::vf00
 
-void FUN_00a8af50(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-                 int param_5)
+void hkMoppAgent::vf00(byte param_1)
+
+{
+  uint uVar1;
+  undefined4 *in_ECX;
+  
+  *in_ECX = hkBvTreeAgent::vftable;
+  uVar1 = in_ECX[5];
+  if (-1 < (int)uVar1) {
+    TlsGetValue(DAT_0195b754);
+    FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
+  }
+  *in_ECX = hkBaseObject::vftable;
+  if ((param_1 & 1) != 0) {
+    TlsGetValue(DAT_0195b754);
+    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+  }
+  return;
+}
+
+
+
+// 00a8af50  hkSymmetricAgent<hkMoppAgent>::vf04
+
+void hkSymmetricAgent<hkMoppAgent>::vf04
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               int param_5)
 
 {
   int iVar1;
@@ -13954,15 +14061,15 @@ void FUN_00a8af50(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
     local_60 = param_5;
     pppuVar4 = &local_80;
   }
-  FUN_00a8daa0(param_2,param_1,local_50,&local_b0,pppuVar4);
+  hkBvTreeAgent::vf04(param_2,param_1,local_50,&local_b0,pppuVar4);
   return;
 }
 
 
 
-// 00a8b040  FUN_00a8b040
+// 00a8b040  hkBaseObject::ctor_dtor
 
-void FUN_00a8b040(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -13974,15 +14081,15 @@ void FUN_00a8b040(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a8b090  FUN_00a8b090
+// 00a8b090  hkSymmetricAgent<hkMoppAgent>::vf00
 
-void FUN_00a8b090(byte param_1)
+void hkSymmetricAgent<hkMoppAgent>::vf00(byte param_1)
 
 {
   uint uVar1;
@@ -14004,9 +14111,9 @@ void FUN_00a8b090(byte param_1)
 
 
 
-// 00a8b140  FUN_00a8b140
+// 00a8b140  hkBvTreeAgent::vf06
 
-void FUN_00a8b140(undefined4 param_1)
+void hkBvTreeAgent::vf06(undefined4 param_1)
 
 {
   int iVar1;
@@ -14026,9 +14133,9 @@ void FUN_00a8b140(undefined4 param_1)
 
 
 
-// 00a8b190  FUN_00a8b190
+// 00a8b190  hkBvTreeAgent::vf08
 
-void FUN_00a8b190(undefined4 param_1)
+void hkBvTreeAgent::vf08(undefined4 param_1)
 
 {
   int iVar1;
@@ -14047,9 +14154,9 @@ void FUN_00a8b190(undefined4 param_1)
 
 
 
-// 00a8b1d0  FUN_00a8b1d0
+// 00a8b1d0  hkBvTreeAgent::vf09
 
-void FUN_00a8b1d0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void hkBvTreeAgent::vf09(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int iVar1;
@@ -14068,9 +14175,9 @@ void FUN_00a8b1d0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00a8b280  FUN_00a8b280
+// 00a8b280  hkBvTreeAgent::vf07
 
-void FUN_00a8b280(int *param_1,undefined4 *param_2,int *param_3,undefined4 param_4)
+void hkBvTreeAgent::vf07(int *param_1,undefined4 *param_2,int *param_3,undefined4 param_4)
 
 {
   int iVar1;
@@ -14141,9 +14248,9 @@ void FUN_00a8b280(int *param_1,undefined4 *param_2,int *param_3,undefined4 param
 
 
 
-// 00a8b400  FUN_00a8b400
+// 00a8b400  hkBvTreeAgent::vf01
 
-void FUN_00a8b400(int *param_1)
+void hkBvTreeAgent::vf01(int *param_1)
 
 {
   int iVar1;
@@ -14168,16 +14275,16 @@ void FUN_00a8b400(int *param_1)
 
 
 
-// 00a8b490  FUN_00a8b490
+// 00a8b490  hkBvTreeAgent::ctor_dtor
 
-void FUN_00a8b490(undefined4 param_1)
+void hkBvTreeAgent::ctor_dtor(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
   
   in_ECX[2] = param_1;
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkBvTreeAgent::vftable;
+  *in_ECX = vftable;
   in_ECX[5] = 0x80000000;
   in_ECX[3] = 0;
   in_ECX[4] = 0;
@@ -14612,9 +14719,9 @@ joined_r0x00a8bc6f:
 
 
 
-// 00a8beb0  FUN_00a8beb0
+// 00a8beb0  hkBvTreeAgent::vf05
 
-void FUN_00a8beb0(int *param_1,undefined4 *param_2,int *param_3,int param_4)
+void hkBvTreeAgent::vf05(int *param_1,undefined4 *param_2,int *param_3,int param_4)
 
 {
   float *pfVar1;
@@ -15572,10 +15679,10 @@ void FUN_00a8d770(undefined4 *param_1,undefined4 *param_2,int *param_3,int param
 
 
 
-// 00a8daa0  FUN_00a8daa0
+// 00a8daa0  hkBvTreeAgent::vf04
 
-void FUN_00a8daa0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5)
+void hkBvTreeAgent::vf04(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4
+                        ,undefined4 param_5)
 
 {
   FUN_00a8d380(param_1,param_2,param_3,param_4,param_5);
@@ -15584,9 +15691,10 @@ void FUN_00a8daa0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00a8dad0  FUN_00a8dad0
+// 00a8dad0  hkBvTreeAgent::vf03
 
-void FUN_00a8dad0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkBvTreeAgent::vf03(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4
+                        )
 
 {
   FUN_00a8d560(param_1,param_2,param_3,param_4);
@@ -15595,9 +15703,10 @@ void FUN_00a8dad0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00a8daf0  FUN_00a8daf0
+// 00a8daf0  hkBvTreeAgent::vf02
 
-void FUN_00a8daf0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkBvTreeAgent::vf02(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4
+                        )
 
 {
   FUN_00a8d770(param_1,param_2,param_3,param_4);
@@ -15619,9 +15728,9 @@ void FUN_00a8db10(void)
   undefined1 local_3;
   
   local_14 = &LAB_00a8d990;
-  local_10 = FUN_00a73860;
-  local_c = FUN_00a738a0;
-  local_8 = FUN_00a738e0;
+  local_10 = hkSymmetricAgentFlipBodyCollector::ctor_dtor;
+  local_c = hkSymmetricAgentFlipCollector::ctor_dtor;
+  local_8 = hkSymmetricAgentFlipCastCollector::ctor_dtor;
   local_4 = 1;
   local_3 = 1;
   FUN_00a90fe0(&local_14,0x13,0xffffffff);
@@ -15936,9 +16045,9 @@ void FUN_00a8e450(int *param_1)
 
 
 
-// 00a8e500  FUN_00a8e500
+// 00a8e500  hkBaseObject::ctor_dtor
 
-void FUN_00a8e500(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -15950,26 +16059,27 @@ void FUN_00a8e500(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a8e5a0  FUN_00a8e5a0
+// 00a8e5a0  hkSymmetricAgentLinearCast<hkBvTreeAgent>::vf07
 
-void FUN_00a8e5a0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkBvTreeAgent>::vf07
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  FUN_00a8b280(param_2,param_1,param_3,param_4);
+  hkBvTreeAgent::vf07(param_2,param_1,param_3,param_4);
   return;
 }
 
 
 
-// 00a8e5c0  FUN_00a8e5c0
+// 00a8e5c0  hkSymmetricAgentLinearCast<hkBvTreeAgent>::vf00
 
-void FUN_00a8e5c0(byte param_1)
+void hkSymmetricAgentLinearCast<hkBvTreeAgent>::vf00(byte param_1)
 
 {
   uint uVar1;
@@ -16852,9 +16962,9 @@ joined_r0x00a8fce9:
 
 
 
-// 00a8fd80  FUN_00a8fd80
+// 00a8fd80  hkBaseObject::ctor_dtor
 
-void FUN_00a8fd80(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   uint uVar1;
@@ -16866,15 +16976,15 @@ void FUN_00a8fd80(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[3],(uVar1 & 0x3fffffff) * 0xc,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a8fdd0  FUN_00a8fdd0
+// 00a8fdd0  hkSymmetricAgent<hkBvTreeAgent>::vf00
 
-void FUN_00a8fdd0(byte param_1)
+void hkSymmetricAgent<hkBvTreeAgent>::vf00(byte param_1)
 
 {
   uint uVar1;
@@ -16896,9 +17006,10 @@ void FUN_00a8fdd0(byte param_1)
 
 
 
-// 00a8fe40  FUN_00a8fe40
+// 00a8fe40  hkSymmetricAgentLinearCast<hkBvTreeAgent>::vf05
 
-void FUN_00a8fe40(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
+void hkSymmetricAgentLinearCast<hkBvTreeAgent>::vf05
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
 
 {
   int iVar1;
@@ -16914,7 +17025,7 @@ void FUN_00a8fe40(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
   
   fVar2 = (float)param_4[0xc0c];
   pfVar9 = (float *)*param_4;
-  FUN_00a8beb0(param_2,param_1,param_3,param_4);
+  hkBvTreeAgent::vf05(param_2,param_1,param_3,param_4);
   if (pfVar9 < (float *)*param_4) {
     pfVar8 = pfVar9 + 6;
     do {
@@ -16958,10 +17069,11 @@ void FUN_00a8fe40(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
 
 
 
-// 00a8ffb0  FUN_00a8ffb0
+// 00a8ffb0  hkSymmetricAgent<hkBvTreeAgent>::vf04
 
-void FUN_00a8ffb0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-                 int param_5)
+void hkSymmetricAgent<hkBvTreeAgent>::vf04
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               int param_5)
 
 {
   float fVar1;
@@ -17024,9 +17136,10 @@ void FUN_00a8ffb0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
 
 
 
-// 00a900b0  FUN_00a900b0
+// 00a900b0  hkSymmetricAgentLinearCast<hkBvTreeAgent>::vf02
 
-void FUN_00a900b0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkBvTreeAgent>::vf02
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -17042,9 +17155,10 @@ void FUN_00a900b0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 
 
 
-// 00a900f0  FUN_00a900f0
+// 00a900f0  hkSymmetricAgentLinearCast<hkBvTreeAgent>::vf03
 
-void FUN_00a900f0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkBvTreeAgent>::vf03
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -17222,9 +17336,9 @@ void FUN_00a90380(int param_1,int param_2)
 
 
 
-// 00a90410  FUN_00a90410
+// 00a90410  hkCollisionDispatcher::vf01
 
-void FUN_00a90410(int *param_1)
+void hkCollisionDispatcher::vf01(int *param_1)
 
 {
   int in_ECX;
@@ -17310,7 +17424,7 @@ void FUN_00a904b0(int param_1,undefined4 param_2,int param_3,int param_4,undefin
               uVar3 = FUN_00a940b0((int)*pcVar7);
               uVar4 = FUN_00a940b0(param_3);
               uVar5 = FUN_00a940b0(param_4);
-              FUN_00a4de30(local_400,1000,
+              w__vsnprintf(local_400,1000,
                            "Agent handling types <%s-%s> would override more specialized agent <%s-%s>\nMaybe the order of registering your collision agent is wrong, make sure you register your alternate type agents first"
                            ,uVar4,uVar5,uVar2,uVar3);
             }
@@ -17692,9 +17806,9 @@ void FUN_00a91220(int param_1,int param_2)
 
 
 
-// 00a912f0  FUN_00a912f0
+// 00a912f0  hkCollisionDispatcher::ctor_dtor
 
-void FUN_00a912f0(undefined4 param_1,int param_2)
+void hkCollisionDispatcher::ctor_dtor(undefined4 param_1,int param_2)
 
 {
   undefined1 *puVar1;
@@ -17706,7 +17820,7 @@ void FUN_00a912f0(undefined4 param_1,int param_2)
   
   in_ECX[2] = param_1;
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkCollisionDispatcher::vftable;
+  *in_ECX = vftable;
   iVar4 = 0x3f;
   puVar1 = (undefined1 *)((int)in_ECX + 0x9a5);
   do {
@@ -17766,9 +17880,9 @@ void FUN_00a912f0(undefined4 param_1,int param_2)
 
 
 
-// 00a913f0  FUN_00a913f0
+// 00a913f0  hkBaseObject::ctor_dtor
 
-void FUN_00a913f0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   undefined4 *puVar1;
@@ -17800,7 +17914,7 @@ void FUN_00a913f0(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[0x739],iVar3 * 8,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
@@ -17824,14 +17938,14 @@ int FUN_00a91560(void)
 
 
 
-// 00a91650  FUN_00a91650
+// 00a91650  hkCollisionDispatcher::vf00
 
-void FUN_00a91650(byte param_1)
+void hkCollisionDispatcher::vf00(byte param_1)
 
 {
   int in_ECX;
   
-  FUN_00a913f0();
+  hkBaseObject::ctor_dtor();
   if ((param_1 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 4),0x25);
@@ -17841,9 +17955,9 @@ void FUN_00a91650(byte param_1)
 
 
 
-// 00a916f0  FUN_00a916f0
+// 00a916f0  hkMultiSphereAgent::vf06
 
-void FUN_00a916f0(undefined4 param_1)
+void hkMultiSphereAgent::vf06(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -17862,9 +17976,9 @@ void FUN_00a916f0(undefined4 param_1)
 
 
 
-// 00a91730  FUN_00a91730
+// 00a91730  hkMultiSphereAgent::vf05
 
-void FUN_00a91730(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkMultiSphereAgent::vf05(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   float fVar1;
@@ -17906,7 +18020,7 @@ void FUN_00a91730(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 
   
   iVar4 = *param_1;
   FUN_00a88c20(param_1[2]);
-  FUN_00a51db0(0);
+  hkSphereShape::ctor_dtor(0);
   piVar8 = *(int **)(in_ECX + 0xc);
   iVar5 = *(int *)(in_ECX + 0x10);
   local_ec = &local_d0;
@@ -17943,9 +18057,9 @@ void FUN_00a91730(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 
 
 
 
-// 00a91900  FUN_00a91900
+// 00a91900  hkMultiSphereAgent::vf03
 
-void FUN_00a91900(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkMultiSphereAgent::vf03(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   float fVar1;
@@ -17979,7 +18093,7 @@ void FUN_00a91900(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 
   
   iVar4 = *param_1;
   FUN_00a88c20(param_1[2]);
-  FUN_00a51db0(0);
+  hkSphereShape::ctor_dtor(0);
   piVar8 = *(int **)(in_ECX + 0xc);
   iVar5 = *(int *)(in_ECX + 0x10);
   local_ec = &local_d0;
@@ -18041,7 +18155,7 @@ void FUN_00a91a60(int *param_1,int *param_2,int *param_3,undefined4 param_4)
   
   iVar4 = *param_1;
   FUN_00a88c20(param_1[2]);
-  FUN_00a51db0(0);
+  hkSphereShape::ctor_dtor(0);
   local_e8 = param_1;
   local_ec = &local_d0;
   iVar5 = *(int *)(*param_2 + 0xc);
@@ -18071,10 +18185,11 @@ void FUN_00a91a60(int *param_1,int *param_2,int *param_3,undefined4 param_4)
 
 
 
-// 00a91be0  FUN_00a91be0
+// 00a91be0  hkMultiSphereAgent::vf04
 
-void FUN_00a91be0(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5)
+void hkMultiSphereAgent::vf04
+               (int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5)
 
 {
   float fVar1;
@@ -18107,7 +18222,7 @@ void FUN_00a91be0(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 
   
   iVar4 = *param_1;
   FUN_00a88c20(param_1[2]);
-  FUN_00a51db0(0);
+  hkSphereShape::ctor_dtor(0);
   iVar5 = *(int *)(in_ECX + 0xc);
   iVar7 = *(int *)(in_ECX + 0x10) + -1;
   local_ec = &local_d0;
@@ -18172,7 +18287,7 @@ void FUN_00a91d50(int *param_1,int *param_2,int *param_3,undefined4 param_4,unde
   
   iVar4 = *param_1;
   FUN_00a88c20(param_1[2]);
-  FUN_00a51db0(0);
+  hkSphereShape::ctor_dtor(0);
   local_e8 = param_1;
   local_ec = &local_d0;
   iVar5 = *(int *)(*param_2 + 0xc);
@@ -18203,9 +18318,9 @@ void FUN_00a91d50(int *param_1,int *param_2,int *param_3,undefined4 param_4,unde
 
 
 
-// 00a91ee0  FUN_00a91ee0
+// 00a91ee0  hkMultiSphereAgent::vf02
 
-void FUN_00a91ee0(int *param_1,undefined4 param_2,undefined4 param_3,int param_4)
+void hkMultiSphereAgent::vf02(int *param_1,undefined4 param_2,undefined4 param_3,int param_4)
 
 {
   float fVar1;
@@ -18239,7 +18354,7 @@ void FUN_00a91ee0(int *param_1,undefined4 param_2,undefined4 param_3,int param_4
   
   iVar4 = *param_1;
   FUN_00a88c20(param_1[2]);
-  FUN_00a51db0(0);
+  hkSphereShape::ctor_dtor(0);
   piVar8 = *(int **)(in_ECX + 0xc);
   iVar5 = *(int *)(in_ECX + 0x10);
   local_ec = &local_d0;
@@ -18306,7 +18421,7 @@ void FUN_00a92050(int *param_1,int *param_2,int *param_3,int param_4)
   
   iVar4 = *param_1;
   FUN_00a88c20(param_1[2]);
-  FUN_00a51db0(0);
+  hkSphereShape::ctor_dtor(0);
   local_e8 = param_1;
   local_ec = &local_d0;
   iVar5 = *(int *)(*param_2 + 0xc);
@@ -18340,9 +18455,10 @@ void FUN_00a92050(int *param_1,int *param_2,int *param_3,int param_4)
 
 
 
-// 00a921e0  FUN_00a921e0
+// 00a921e0  hkMultiSphereAgent::ctor_dtor
 
-undefined4 * FUN_00a921e0(int *param_1,int *param_2,int *param_3,undefined4 param_4)
+undefined4 *
+hkMultiSphereAgent::ctor_dtor(int *param_1,int *param_2,int *param_3,undefined4 param_4)
 
 {
   int *piVar1;
@@ -18387,7 +18503,7 @@ undefined4 * FUN_00a921e0(int *param_1,int *param_2,int *param_3,undefined4 para
   
   in_ECX[2] = param_4;
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkMultiSphereAgent::vftable;
+  *in_ECX = vftable;
   piVar1 = in_ECX + 3;
   *piVar1 = (int)(in_ECX + 6);
   in_ECX[4] = 0;
@@ -18401,7 +18517,7 @@ undefined4 * FUN_00a921e0(int *param_1,int *param_2,int *param_3,undefined4 para
     }
     FUN_00a4dbe0(piVar1,iVar8,8);
   }
-  FUN_00a51db0(0);
+  hkSphereShape::ctor_dtor(0);
   FUN_00a88c20(param_1[2]);
   local_e8 = param_1;
   local_ec = &local_d0;
@@ -18465,9 +18581,9 @@ void FUN_00a924e0(void)
   undefined1 local_3;
   
   local_14 = &LAB_00a92490;
-  local_10 = FUN_00a92640;
-  local_c = FUN_00a92680;
-  local_8 = FUN_00a926c0;
+  local_10 = hkSymmetricAgentFlipBodyCollector::ctor_dtor;
+  local_c = hkSymmetricAgentFlipCollector::ctor_dtor;
+  local_8 = hkSymmetricAgentFlipCastCollector::ctor_dtor;
   local_4 = 1;
   local_3 = 1;
   FUN_00a90fe0(&local_14,0xffffffff,0x10);
@@ -18483,9 +18599,10 @@ void FUN_00a924e0(void)
 
 
 
-// 00a92640  FUN_00a92640
+// 00a92640  hkSymmetricAgentFlipBodyCollector::ctor_dtor
 
-void FUN_00a92640(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentFlipBodyCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -18494,16 +18611,17 @@ void FUN_00a92640(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   
   local_4 = param_4;
   local_8 = 0;
-  local_c = hkSymmetricAgentFlipBodyCollector::vftable;
+  local_c = vftable;
   FUN_00a92050(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a92680  FUN_00a92680
+// 00a92680  hkSymmetricAgentFlipCollector::ctor_dtor
 
-void FUN_00a92680(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentFlipCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -18512,17 +18630,18 @@ void FUN_00a92680(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   
   local_8 = 0x7f7fffee;
   local_4 = param_4;
-  local_c = hkSymmetricAgentFlipCollector::vftable;
+  local_c = vftable;
   FUN_00a91a60(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a926c0  FUN_00a926c0
+// 00a926c0  hkSymmetricAgentFlipCastCollector::ctor_dtor
 
-void FUN_00a926c0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-                 int param_5)
+void hkSymmetricAgentFlipCastCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               int param_5)
 
 {
   float fVar1;
@@ -18566,13 +18685,13 @@ void FUN_00a926c0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
   local_98 = param_3[10];
   local_94 = param_3[0xb];
   local_90 = param_4;
-  local_b0 = hkSymmetricAgentFlipCastCollector::vftable;
+  local_b0 = vftable;
   local_30 = -fVar1;
   if (param_5 == 0) {
     FUN_00a91d50(param_2,param_1,local_50,&local_b0,0);
     return;
   }
-  local_80 = hkSymmetricAgentFlipCastCollector::vftable;
+  local_80 = vftable;
   local_7c = 0x7f7fffee;
   local_70 = param_3[8];
   local_6c = param_3[9];
@@ -18585,28 +18704,9 @@ void FUN_00a926c0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
 
 
 
-// 00a92820  FUN_00a92820
+// 00a92820  hkBaseObject::ctor_dtor
 
-void FUN_00a92820(void)
-
-{
-  int iVar1;
-  undefined4 *in_ECX;
-  
-  iVar1 = in_ECX[5];
-  if (-1 < iVar1) {
-    TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],iVar1 * 8,0x15);
-  }
-  *in_ECX = hkBaseObject::vftable;
-  return;
-}
-
-
-
-// 00a92860  FUN_00a92860
-
-void FUN_00a92860(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   int iVar1;
@@ -18617,15 +18717,34 @@ void FUN_00a92860(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[3],iVar1 * 8,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a928d0  FUN_00a928d0
+// 00a92860  hkBaseObject::ctor_dtor
 
-void FUN_00a928d0(void)
+void hkBaseObject::ctor_dtor(void)
+
+{
+  int iVar1;
+  undefined4 *in_ECX;
+  
+  iVar1 = in_ECX[5];
+  if (-1 < iVar1) {
+    TlsGetValue(DAT_0195b754);
+    FUN_00a49ce0(in_ECX[3],iVar1 * 8,0x15);
+  }
+  *in_ECX = vftable;
+  return;
+}
+
+
+
+// 00a928d0  hkSymmetricAgentLinearCast<hkMultiSphereAgent>::vf07
+
+void hkSymmetricAgentLinearCast<hkMultiSphereAgent>::vf07(void)
 
 {
   return;
@@ -18633,9 +18752,10 @@ void FUN_00a928d0(void)
 
 
 
-// 00a928e0  FUN_00a928e0
+// 00a928e0  hkSymmetricAgentLinearCast<hkMultiSphereAgent>::vf02
 
-void FUN_00a928e0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkMultiSphereAgent>::vf02
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -18645,15 +18765,16 @@ void FUN_00a928e0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   local_4 = param_4;
   local_8 = 0;
   local_c = hkSymmetricAgentFlipBodyCollector::vftable;
-  FUN_00a91ee0(param_2,param_1,param_3,&local_c);
+  hkMultiSphereAgent::vf02(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a92920  FUN_00a92920
+// 00a92920  hkSymmetricAgentLinearCast<hkMultiSphereAgent>::vf03
 
-void FUN_00a92920(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkMultiSphereAgent>::vf03
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -18663,15 +18784,16 @@ void FUN_00a92920(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   local_4 = param_4;
   local_8 = 0x7f7fffee;
   local_c = hkSymmetricAgentFlipCollector::vftable;
-  FUN_00a91900(param_2,param_1,param_3,&local_c);
+  hkMultiSphereAgent::vf03(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a92960  FUN_00a92960
+// 00a92960  hkSymmetricAgentLinearCast<hkMultiSphereAgent>::vf05
 
-void FUN_00a92960(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
+void hkSymmetricAgentLinearCast<hkMultiSphereAgent>::vf05
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
 
 {
   int iVar1;
@@ -18687,7 +18809,7 @@ void FUN_00a92960(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
   
   fVar2 = (float)param_4[0xc0c];
   pfVar9 = (float *)*param_4;
-  FUN_00a91730(param_2,param_1,param_3,param_4);
+  hkMultiSphereAgent::vf05(param_2,param_1,param_3,param_4);
   if (pfVar9 < (float *)*param_4) {
     pfVar8 = pfVar9 + 6;
     do {
@@ -18731,32 +18853,9 @@ void FUN_00a92960(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
 
 
 
-// 00a92ad0  FUN_00a92ad0
+// 00a92ad0  hkSymmetricAgentLinearCast<hkMultiSphereAgent>::vf00
 
-void FUN_00a92ad0(byte param_1)
-
-{
-  int iVar1;
-  undefined4 *in_ECX;
-  
-  iVar1 = in_ECX[5];
-  if (-1 < iVar1) {
-    TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX[3],iVar1 * 8,0x15);
-  }
-  *in_ECX = hkBaseObject::vftable;
-  if ((param_1 & 1) != 0) {
-    TlsGetValue(DAT_0195b754);
-    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
-  }
-  return;
-}
-
-
-
-// 00a92b40  FUN_00a92b40
-
-void FUN_00a92b40(byte param_1)
+void hkSymmetricAgentLinearCast<hkMultiSphereAgent>::vf00(byte param_1)
 
 {
   int iVar1;
@@ -18777,10 +18876,34 @@ void FUN_00a92b40(byte param_1)
 
 
 
-// 00a92be0  FUN_00a92be0
+// 00a92b40  hkMultiSphereAgent::vf00
 
-void FUN_00a92be0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-                 int param_5)
+void hkMultiSphereAgent::vf00(byte param_1)
+
+{
+  int iVar1;
+  undefined4 *in_ECX;
+  
+  iVar1 = in_ECX[5];
+  if (-1 < iVar1) {
+    TlsGetValue(DAT_0195b754);
+    FUN_00a49ce0(in_ECX[3],iVar1 * 8,0x15);
+  }
+  *in_ECX = hkBaseObject::vftable;
+  if ((param_1 & 1) != 0) {
+    TlsGetValue(DAT_0195b754);
+    FUN_00a49ce0(in_ECX,*(undefined2 *)(in_ECX + 1),0x1d);
+  }
+  return;
+}
+
+
+
+// 00a92be0  hkSymmetricAgent<hkMultiSphereAgent>::vf04
+
+void hkSymmetricAgent<hkMultiSphereAgent>::vf04
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               int param_5)
 
 {
   int iVar1;
@@ -18838,15 +18961,15 @@ void FUN_00a92be0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
     local_60 = param_5;
     pppuVar4 = &local_80;
   }
-  FUN_00a91be0(param_2,param_1,local_50,&local_b0,pppuVar4);
+  hkMultiSphereAgent::vf04(param_2,param_1,local_50,&local_b0,pppuVar4);
   return;
 }
 
 
 
-// 00a92cd0  FUN_00a92cd0
+// 00a92cd0  hkBaseObject::ctor_dtor
 
-void FUN_00a92cd0(void)
+void hkBaseObject::ctor_dtor(void)
 
 {
   int iVar1;
@@ -18857,15 +18980,15 @@ void FUN_00a92cd0(void)
     TlsGetValue(DAT_0195b754);
     FUN_00a49ce0(in_ECX[3],iVar1 * 8,0x15);
   }
-  *in_ECX = hkBaseObject::vftable;
+  *in_ECX = vftable;
   return;
 }
 
 
 
-// 00a92d10  FUN_00a92d10
+// 00a92d10  hkSymmetricAgent<hkMultiSphereAgent>::vf00
 
-void FUN_00a92d10(byte param_1)
+void hkSymmetricAgent<hkMultiSphereAgent>::vf00(byte param_1)
 
 {
   int iVar1;
@@ -18886,9 +19009,9 @@ void FUN_00a92d10(byte param_1)
 
 
 
-// 00a92d80  FUN_00a92d80
+// 00a92d80  hkBvAgent::vf06
 
-void FUN_00a92d80(undefined4 param_1)
+void hkBvAgent::vf06(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -18904,9 +19027,9 @@ void FUN_00a92d80(undefined4 param_1)
 
 
 
-// 00a92dc0  FUN_00a92dc0
+// 00a92dc0  hkBvAgent::vf08
 
-void FUN_00a92dc0(undefined4 param_1)
+void hkBvAgent::vf08(undefined4 param_1)
 
 {
   int in_ECX;
@@ -18920,9 +19043,9 @@ void FUN_00a92dc0(undefined4 param_1)
 
 
 
-// 00a92df0  FUN_00a92df0
+// 00a92df0  hkBvAgent::vf09
 
-void FUN_00a92df0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void hkBvAgent::vf09(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int in_ECX;
@@ -18938,9 +19061,9 @@ void FUN_00a92df0(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 
 
-// 00a92e40  FUN_00a92e40
+// 00a92e40  hkBvAgent::vf0A
 
-void FUN_00a92e40(void)
+void hkBvAgent::vf0A(void)
 
 {
   int in_ECX;
@@ -18956,9 +19079,9 @@ void FUN_00a92e40(void)
 
 
 
-// 00a92e60  FUN_00a92e60
+// 00a92e60  hkBvAgent::vf0B
 
-void FUN_00a92e60(void)
+void hkBvAgent::vf0B(void)
 
 {
   int in_ECX;
@@ -18974,9 +19097,9 @@ void FUN_00a92e60(void)
 
 
 
-// 00a92e80  FUN_00a92e80
+// 00a92e80  hkBvAgent::vf0C
 
-void FUN_00a92e80(void)
+void hkBvAgent::vf0C(void)
 
 {
   int in_ECX;
@@ -18992,9 +19115,9 @@ void FUN_00a92e80(void)
 
 
 
-// 00a92ea0  FUN_00a92ea0
+// 00a92ea0  hkBvAgent::vf07
 
-void FUN_00a92ea0(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkBvAgent::vf07(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   int in_ECX;
@@ -19017,9 +19140,9 @@ void FUN_00a92ea0(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 
 
 
 
-// 00a92f20  FUN_00a92f20
+// 00a92f20  hkBvAgent::ctor_dtor
 
-void FUN_00a92f20(int *param_1,int *param_2,int *param_3,undefined4 param_4)
+void hkBvAgent::ctor_dtor(int *param_1,int *param_2,int *param_3,undefined4 param_4)
 
 {
   int iVar1;
@@ -19033,7 +19156,7 @@ void FUN_00a92f20(int *param_1,int *param_2,int *param_3,undefined4 param_4)
   
   *(undefined2 *)((int)in_ECX + 6) = 1;
   in_ECX[2] = param_4;
-  *in_ECX = hkBvAgent::vftable;
+  *in_ECX = vftable;
   local_8 = param_1[2];
   local_4 = param_1;
   local_10 = *(int *)(*param_1 + 0x10);
@@ -19054,9 +19177,9 @@ void FUN_00a92f20(int *param_1,int *param_2,int *param_3,undefined4 param_4)
 
 
 
-// 00a93000  FUN_00a93000
+// 00a93000  hkBvAgent::vf05
 
-void FUN_00a93000(int *param_1,int *param_2,int *param_3)
+void hkBvAgent::vf05(int *param_1,int *param_2,int *param_3)
 
 {
   undefined4 *puVar1;
@@ -19138,9 +19261,9 @@ void FUN_00a93000(int *param_1,int *param_2,int *param_3)
 
 
 
-// 00a931a0  FUN_00a931a0
+// 00a931a0  hkBvAgent::vf04
 
-void FUN_00a931a0(int *param_1,int *param_2,int *param_3,undefined4 param_4,undefined4 param_5)
+void hkBvAgent::vf04(int *param_1,int *param_2,int *param_3,undefined4 param_4,undefined4 param_5)
 
 {
   undefined4 *puVar1;
@@ -19223,9 +19346,10 @@ void FUN_00a931a0(int *param_1,int *param_2,int *param_3,undefined4 param_4,unde
 
 
 
-// 00a93340  FUN_00a93340
+// 00a93340  hkSimpleClosestContactCollector::ctor_dtor
 
-void FUN_00a93340(int *param_1,int *param_2,int *param_3,undefined4 param_4,undefined4 param_5)
+void hkSimpleClosestContactCollector::ctor_dtor
+               (int *param_1,int *param_2,int *param_3,undefined4 param_4,undefined4 param_5)
 
 {
   undefined4 *puVar1;
@@ -19259,7 +19383,7 @@ void FUN_00a93340(int *param_1,int *param_2,int *param_3,undefined4 param_4,unde
   iVar3 = *(int *)(*param_2 + 0xc);
   local_14 = 0x7f7fffee;
   local_3c = 0x7f7fffee;
-  local_40 = hkSimpleClosestContactCollector::vftable;
+  local_40 = vftable;
   local_38 = '\0';
   (**(code **)(*param_3 + 0x9a0 +
               (uint)*(byte *)(*(int *)(local_50 + 0xc) * 0x20 + *param_3 + 0x194 + iVar3) * 0x14))
@@ -19292,9 +19416,9 @@ void FUN_00a93340(int *param_1,int *param_2,int *param_3,undefined4 param_4,unde
 
 
 
-// 00a934c0  FUN_00a934c0
+// 00a934c0  hkBvAgent::vf03
 
-void FUN_00a934c0(int *param_1,int *param_2,int *param_3)
+void hkBvAgent::vf03(int *param_1,int *param_2,int *param_3)
 
 {
   undefined4 *puVar1;
@@ -19371,9 +19495,9 @@ void FUN_00a934c0(int *param_1,int *param_2,int *param_3)
 
 
 
-// 00a93640  FUN_00a93640
+// 00a93640  hkFlagCdBodyPairCollector::ctor_dtor
 
-void FUN_00a93640(int *param_1,int *param_2,int *param_3,undefined4 param_4)
+void hkFlagCdBodyPairCollector::ctor_dtor(int *param_1,int *param_2,int *param_3,undefined4 param_4)
 
 {
   undefined4 *puVar1;
@@ -19403,7 +19527,7 @@ void FUN_00a93640(int *param_1,int *param_2,int *param_3,undefined4 param_4)
   iVar2 = *param_1;
   local_10 = *(int *)(iVar2 + 0x10);
   iVar3 = *(int *)(*param_2 + 0xc);
-  local_18 = hkFlagCdBodyPairCollector::vftable;
+  local_18 = vftable;
   local_14 = '\0';
   (**(code **)(*param_3 + 0x998 +
               (uint)*(byte *)(*(int *)(local_10 + 0xc) * 0x20 + *param_3 + 0x194 + iVar3) * 0x14))
@@ -19436,9 +19560,9 @@ void FUN_00a93640(int *param_1,int *param_2,int *param_3,undefined4 param_4)
 
 
 
-// 00a937a0  FUN_00a937a0
+// 00a937a0  hkBvAgent::vf02
 
-void FUN_00a937a0(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkBvAgent::vf02(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined4 *puVar1;
@@ -19530,16 +19654,16 @@ void FUN_00a93970(void)
   undefined1 local_3;
   
   local_14 = &LAB_00a93920;
-  local_10 = FUN_00a93a70;
-  local_c = FUN_00a93ab0;
-  local_8 = FUN_00a93af0;
+  local_10 = hkSymmetricAgentFlipBodyCollector::ctor_dtor;
+  local_c = hkSymmetricAgentFlipCollector::ctor_dtor;
+  local_8 = hkSymmetricAgentFlipCastCollector::ctor_dtor;
   local_4 = 1;
   local_3 = 1;
   FUN_00a90fe0(&local_14,0xffffffff,0x19);
   local_14 = &LAB_00a92fc0;
   local_10 = FUN_00a93850;
-  local_c = FUN_00a93640;
-  local_8 = FUN_00a93340;
+  local_c = hkFlagCdBodyPairCollector::ctor_dtor;
+  local_8 = hkSimpleClosestContactCollector::ctor_dtor;
   local_4 = 0;
   local_3 = 1;
   FUN_00a90fe0(&local_14,0x19,0xffffffff);
@@ -19548,9 +19672,9 @@ void FUN_00a93970(void)
 
 
 
-// 00a93a30  FUN_00a93a30
+// 00a93a30  hkBvAgent::vf00
 
-void FUN_00a93a30(byte param_1)
+void hkBvAgent::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -19565,9 +19689,10 @@ void FUN_00a93a30(byte param_1)
 
 
 
-// 00a93a70  FUN_00a93a70
+// 00a93a70  hkSymmetricAgentFlipBodyCollector::ctor_dtor
 
-void FUN_00a93a70(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentFlipBodyCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -19576,16 +19701,17 @@ void FUN_00a93a70(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   
   local_4 = param_4;
   local_8 = 0;
-  local_c = hkSymmetricAgentFlipBodyCollector::vftable;
+  local_c = vftable;
   FUN_00a93850(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a93ab0  FUN_00a93ab0
+// 00a93ab0  hkSymmetricAgentFlipCollector::ctor_dtor
 
-void FUN_00a93ab0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentFlipCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -19594,17 +19720,18 @@ void FUN_00a93ab0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   
   local_8 = 0x7f7fffee;
   local_4 = param_4;
-  local_c = hkSymmetricAgentFlipCollector::vftable;
-  FUN_00a93640(param_2,param_1,param_3,&local_c);
+  local_c = vftable;
+  hkFlagCdBodyPairCollector::ctor_dtor(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a93af0  FUN_00a93af0
+// 00a93af0  hkSymmetricAgentFlipCastCollector::ctor_dtor
 
-void FUN_00a93af0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-                 int param_5)
+void hkSymmetricAgentFlipCastCollector::ctor_dtor
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               int param_5)
 
 {
   float fVar1;
@@ -19648,39 +19775,41 @@ void FUN_00a93af0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
   local_98 = param_3[10];
   local_94 = param_3[0xb];
   local_90 = param_4;
-  local_b0 = hkSymmetricAgentFlipCastCollector::vftable;
+  local_b0 = vftable;
   local_30 = -fVar1;
   if (param_5 == 0) {
-    FUN_00a93340(param_2,param_1,local_50,&local_b0,0);
+    hkSimpleClosestContactCollector::ctor_dtor(param_2,param_1,local_50,&local_b0,0);
     return;
   }
-  local_80 = hkSymmetricAgentFlipCastCollector::vftable;
+  local_80 = vftable;
   local_7c = 0x7f7fffee;
   local_70 = param_3[8];
   local_6c = param_3[9];
   local_68 = param_3[10];
   local_64 = param_3[0xb];
   local_60 = param_5;
-  FUN_00a93340(param_2,param_1,local_50,&local_b0,&local_80);
+  hkSimpleClosestContactCollector::ctor_dtor(param_2,param_1,local_50,&local_b0,&local_80);
   return;
 }
 
 
 
-// 00a93c20  FUN_00a93c20
+// 00a93c20  hkSymmetricAgentLinearCast<hkBvAgent>::vf07
 
-void FUN_00a93c20(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkBvAgent>::vf07
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  FUN_00a92ea0(param_2,param_1,param_3,param_4);
+  hkBvAgent::vf07(param_2,param_1,param_3,param_4);
   return;
 }
 
 
 
-// 00a93c40  FUN_00a93c40
+// 00a93c40  hkSymmetricAgentLinearCast<hkBvAgent>::vf02
 
-void FUN_00a93c40(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkBvAgent>::vf02
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -19690,15 +19819,16 @@ void FUN_00a93c40(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   local_4 = param_4;
   local_8 = 0;
   local_c = hkSymmetricAgentFlipBodyCollector::vftable;
-  FUN_00a937a0(param_2,param_1,param_3,&local_c);
+  hkBvAgent::vf02(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a93c80  FUN_00a93c80
+// 00a93c80  hkSymmetricAgentLinearCast<hkBvAgent>::vf03
 
-void FUN_00a93c80(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void hkSymmetricAgentLinearCast<hkBvAgent>::vf03
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
   undefined **local_c;
@@ -19708,15 +19838,16 @@ void FUN_00a93c80(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
   local_4 = param_4;
   local_8 = 0x7f7fffee;
   local_c = hkSymmetricAgentFlipCollector::vftable;
-  FUN_00a934c0(param_2,param_1,param_3,&local_c);
+  hkBvAgent::vf03(param_2,param_1,param_3,&local_c);
   return;
 }
 
 
 
-// 00a93cc0  FUN_00a93cc0
+// 00a93cc0  hkSymmetricAgentLinearCast<hkBvAgent>::vf05
 
-void FUN_00a93cc0(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
+void hkSymmetricAgentLinearCast<hkBvAgent>::vf05
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,uint *param_4)
 
 {
   int iVar1;
@@ -19732,7 +19863,7 @@ void FUN_00a93cc0(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
   
   fVar2 = (float)param_4[0xc0c];
   pfVar9 = (float *)*param_4;
-  FUN_00a93000(param_2,param_1,param_3,param_4);
+  hkBvAgent::vf05(param_2,param_1,param_3,param_4);
   if (pfVar9 < (float *)*param_4) {
     pfVar8 = pfVar9 + 6;
     do {
@@ -19776,9 +19907,9 @@ void FUN_00a93cc0(undefined4 param_1,undefined4 param_2,undefined4 param_3,uint 
 
 
 
-// 00a93e30  FUN_00a93e30
+// 00a93e30  hkSymmetricAgentLinearCast<hkBvAgent>::vf00
 
-void FUN_00a93e30(byte param_1)
+void hkSymmetricAgentLinearCast<hkBvAgent>::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -19793,10 +19924,11 @@ void FUN_00a93e30(byte param_1)
 
 
 
-// 00a93eb0  FUN_00a93eb0
+// 00a93eb0  hkSymmetricAgent<hkBvAgent>::vf04
 
-void FUN_00a93eb0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-                 int param_5)
+void hkSymmetricAgent<hkBvAgent>::vf04
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               int param_5)
 
 {
   int iVar1;
@@ -19854,15 +19986,15 @@ void FUN_00a93eb0(undefined4 param_1,undefined4 param_2,undefined4 *param_3,unde
     local_60 = param_5;
     pppuVar4 = &local_80;
   }
-  FUN_00a931a0(param_2,param_1,local_50,&local_b0,pppuVar4);
+  hkBvAgent::vf04(param_2,param_1,local_50,&local_b0,pppuVar4);
   return;
 }
 
 
 
-// 00a93fa0  FUN_00a93fa0
+// 00a93fa0  hkSymmetricAgent<hkBvAgent>::vf00
 
-void FUN_00a93fa0(byte param_1)
+void hkSymmetricAgent<hkBvAgent>::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -19981,19 +20113,9 @@ char * FUN_00a940b0(undefined4 param_1)
 
 
 
-// 00a94220  FUN_00a94220
+// 00a94220  hkCollisionAgent::vf08
 
-void FUN_00a94220(void)
-
-{
-  return;
-}
-
-
-
-// 00a94230  FUN_00a94230
-
-void FUN_00a94230(void)
+void hkCollisionAgent::vf08(void)
 
 {
   return;
@@ -20001,19 +20123,9 @@ void FUN_00a94230(void)
 
 
 
-// 00a94240  FUN_00a94240
+// 00a94230  hkCollisionAgent::vf09
 
-void FUN_00a94240(void)
-
-{
-  return;
-}
-
-
-
-// 00a94250  FUN_00a94250
-
-void FUN_00a94250(void)
+void hkCollisionAgent::vf09(void)
 
 {
   return;
@@ -20021,9 +20133,9 @@ void FUN_00a94250(void)
 
 
 
-// 00a94260  FUN_00a94260
+// 00a94240  hkCollisionAgent::vf0A
 
-void FUN_00a94260(void)
+void hkCollisionAgent::vf0A(void)
 
 {
   return;
@@ -20031,9 +20143,29 @@ void FUN_00a94260(void)
 
 
 
-// 00a94290  FUN_00a94290
+// 00a94250  hkCollisionAgent::vf0B
 
-void FUN_00a94290(int param_1)
+void hkCollisionAgent::vf0B(void)
+
+{
+  return;
+}
+
+
+
+// 00a94260  hkCollisionAgent::vf0C
+
+void hkCollisionAgent::vf0C(void)
+
+{
+  return;
+}
+
+
+
+// 00a94290  hkSymmetricAgentFlipCollector::vf01
+
+void hkSymmetricAgentFlipCollector::vf01(int param_1)
 
 {
   int in_ECX;
@@ -20051,9 +20183,9 @@ void FUN_00a94290(int param_1)
 
 
 
-// 00a942e0  FUN_00a942e0
+// 00a942e0  hkSymmetricAgentFlipCastCollector::vf01
 
-void FUN_00a942e0(float *param_1)
+void hkSymmetricAgentFlipCastCollector::vf01(float *param_1)
 
 {
   float fVar1;
@@ -20087,9 +20219,9 @@ void FUN_00a942e0(float *param_1)
 
 
 
-// 00a94380  FUN_00a94380
+// 00a94380  hkSymmetricAgentFlipBodyCollector::vf01
 
-void FUN_00a94380(undefined4 param_1,undefined4 param_2)
+void hkSymmetricAgentFlipBodyCollector::vf01(undefined4 param_1,undefined4 param_2)
 
 {
   int in_ECX;
@@ -20101,10 +20233,11 @@ void FUN_00a94380(undefined4 param_1,undefined4 param_2)
 
 
 
-// 00a943e0  FUN_00a943e0
+// 00a943e0  hkIterativeLinearCastAgent::vf04
 
-void FUN_00a943e0(undefined4 *param_1,undefined4 param_2,undefined4 *param_3,int *param_4,
-                 int *param_5)
+void hkIterativeLinearCastAgent::vf04
+               (undefined4 *param_1,undefined4 param_2,undefined4 *param_3,int *param_4,int *param_5
+               )
 
 {
   int iVar1;
@@ -20253,9 +20386,10 @@ void FUN_00a943e0(undefined4 *param_1,undefined4 param_2,undefined4 *param_3,int
 
 
 
-// 00a94830  FUN_00a94830
+// 00a94830  hkSimpleClosestContactCollector::ctor_dtor
 
-void FUN_00a94830(int *param_1,int *param_2,int *param_3,int *param_4,int *param_5)
+void hkSimpleClosestContactCollector::ctor_dtor
+               (int *param_1,int *param_2,int *param_3,int *param_4,int *param_5)
 
 {
   code *pcVar1;
@@ -20317,7 +20451,7 @@ void FUN_00a94830(int *param_1,int *param_2,int *param_3,int *param_4,int *param
   local_150 = (float)param_3[0xd] + (float)param_3[1];
   local_144 = param_3[4];
   local_148 = param_3[3];
-  local_110 = hkSimpleClosestContactCollector::vftable;
+  local_110 = vftable;
   local_108 = '\0';
   pcVar1 = *(code **)(*param_3 +
                      (*(byte *)(*(int *)(*param_1 + 0xc) * 0x20 + *(int *)(*param_2 + 0xc) + 0x194 +
@@ -20345,7 +20479,7 @@ void FUN_00a94830(int *param_1,int *param_2,int *param_3,int *param_4,int *param
         return;
       }
       if (*(float *)param_3[0xe] < local_e4) {
-        ppuStack_140 = hkSimpleClosestContactCollector::vftable;
+        ppuStack_140 = vftable;
         fStack_174 = local_e4 / (local_e4 - fVar4);
         cStack_138 = '\0';
         fStack_114 = 3.40282e+38;
@@ -20502,9 +20636,9 @@ void FUN_00a94d60(int param_1)
 
 
 
-// 00a94d90  FUN_00a94d90
+// 00a94d90  hkPredGskfAgent::vf06
 
-void FUN_00a94d90(undefined4 param_1)
+void hkPredGskfAgent::vf06(undefined4 param_1)
 
 {
   undefined4 *in_ECX;
@@ -20516,9 +20650,9 @@ void FUN_00a94d90(undefined4 param_1)
 
 
 
-// 00a94dc0  FUN_00a94dc0
+// 00a94dc0  hkPredGskfAgent::vf0A
 
-void FUN_00a94dc0(short param_1)
+void hkPredGskfAgent::vf0A(short param_1)
 
 {
   int iVar1;
@@ -20542,9 +20676,9 @@ void FUN_00a94dc0(short param_1)
 
 
 
-// 00a94e00  FUN_00a94e00
+// 00a94e00  hkPredGskfAgent::vf0B
 
-void FUN_00a94e00(undefined2 param_1)
+void hkPredGskfAgent::vf0B(undefined2 param_1)
 
 {
   int iVar1;
@@ -20568,9 +20702,9 @@ void FUN_00a94e00(undefined2 param_1)
 
 
 
-// 00a94e40  FUN_00a94e40
+// 00a94e40  hkPredGskfAgent::vf0C
 
-void FUN_00a94e40(short param_1)
+void hkPredGskfAgent::vf0C(short param_1)
 
 {
   int iVar1;
@@ -20595,24 +20729,25 @@ void FUN_00a94e40(short param_1)
 
 
 
-// 00a94e80  FUN_00a94e80
+// 00a94e80  hkGskfAgent::ctor_dtor
 
-void FUN_00a94e80(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+void hkGskfAgent::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
   undefined4 *in_ECX;
   
-  FUN_00a952d0(param_1,param_2,param_3);
-  *in_ECX = hkGskfAgent::vftable;
+  hkGskBaseAgent::ctor_dtor(param_1,param_2,param_3);
+  *in_ECX = vftable;
   in_ECX[0xc] = 0;
   return;
 }
 
 
 
-// 00a94eb0  FUN_00a94eb0
+// 00a94eb0  hkGskfAgent::ctor_dtor
 
-undefined4 * FUN_00a94eb0(undefined4 param_1,undefined4 param_2,undefined4 param_3,int param_4)
+undefined4 *
+hkGskfAgent::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 param_3,int param_4)
 
 {
   undefined4 *puVar1;
@@ -20622,14 +20757,14 @@ undefined4 * FUN_00a94eb0(undefined4 param_1,undefined4 param_2,undefined4 param
     TlsGetValue(DAT_0195b754);
     iVar2 = FUN_00a49c70(0x30,0x1d);
     *(undefined2 *)(iVar2 + 4) = 0x30;
-    puVar1 = (undefined4 *)FUN_00a952d0(param_1,param_2,0);
+    puVar1 = (undefined4 *)hkGskBaseAgent::ctor_dtor(param_1,param_2,0);
     return puVar1;
   }
   TlsGetValue(DAT_0195b754);
   puVar1 = (undefined4 *)FUN_00a49c70(0x80,0x1d);
   *(undefined2 *)(puVar1 + 1) = 0x80;
-  FUN_00a952d0(param_1,param_2,param_4);
-  *puVar1 = hkGskfAgent::vftable;
+  hkGskBaseAgent::ctor_dtor(param_1,param_2,param_4);
+  *puVar1 = vftable;
   puVar1[0xc] = 0;
   return puVar1;
 }
@@ -20650,10 +20785,10 @@ void FUN_00a94f30(void)
   
   local_4 = 0;
   local_3 = 0;
-  local_14 = FUN_00a94eb0;
+  local_14 = hkGskfAgent::ctor_dtor;
   local_10 = FUN_00a956c0;
   local_c = FUN_00a95860;
-  local_8 = FUN_00a94830;
+  local_8 = hkSimpleClosestContactCollector::ctor_dtor;
   FUN_00a90fe0(&local_14,1,1);
   return;
 }
@@ -20683,9 +20818,9 @@ void FUN_00a94f80(int param_1,int param_2,undefined4 param_3,undefined4 param_4)
 
 
 
-// 00a94ff0  FUN_00a94ff0
+// 00a94ff0  hkGskfAgent::vf05
 
-void FUN_00a94ff0(int param_1,int param_2,int param_3,undefined4 param_4)
+void hkGskfAgent::vf05(int param_1,int param_2,int param_3,undefined4 param_4)
 
 {
   undefined4 *puVar1;
@@ -20755,9 +20890,9 @@ LAB_00a951c4:
 
 
 
-// 00a95200  FUN_00a95200
+// 00a95200  hkGskfAgent::vf00
 
-void FUN_00a95200(byte param_1)
+void hkGskfAgent::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -20772,9 +20907,9 @@ void FUN_00a95200(byte param_1)
 
 
 
-// 00a95240  FUN_00a95240
+// 00a95240  hkGskBaseAgent::vf05
 
-void FUN_00a95240(void)
+void hkGskBaseAgent::vf05(void)
 
 {
   return;
@@ -20782,9 +20917,9 @@ void FUN_00a95240(void)
 
 
 
-// 00a95250  FUN_00a95250
+// 00a95250  hkGskBaseAgent::vf06
 
-void FUN_00a95250(void)
+void hkGskBaseAgent::vf06(void)
 
 {
   undefined4 *in_ECX;
@@ -20802,9 +20937,9 @@ void FUN_00a95250(void)
 
 
 
-// 00a95270  FUN_00a95270
+// 00a95270  hkPredGskfAgent::vf08
 
-void FUN_00a95270(void)
+void hkPredGskfAgent::vf08(void)
 
 {
   int in_ECX;
@@ -20819,9 +20954,9 @@ void FUN_00a95270(void)
 
 
 
-// 00a95290  FUN_00a95290
+// 00a95290  hkPredGskfAgent::vf09
 
-void FUN_00a95290(float param_1,undefined4 param_2)
+void hkPredGskfAgent::vf09(float param_1,undefined4 param_2)
 
 {
   int in_ECX;
@@ -20840,9 +20975,9 @@ void FUN_00a95290(float param_1,undefined4 param_2)
 
 
 
-// 00a952d0  FUN_00a952d0
+// 00a952d0  hkGskBaseAgent::ctor_dtor
 
-void FUN_00a952d0(undefined4 *param_1,int *param_2,undefined4 param_3)
+void hkGskBaseAgent::ctor_dtor(undefined4 *param_1,int *param_2,undefined4 param_3)
 
 {
   undefined4 uVar1;
@@ -20856,7 +20991,7 @@ void FUN_00a952d0(undefined4 *param_1,int *param_2,undefined4 param_3)
   
   in_ECX[2] = param_3;
   *(undefined2 *)((int)in_ECX + 6) = 1;
-  *in_ECX = hkGskBaseAgent::vftable;
+  *in_ECX = vftable;
   uVar1 = *param_1;
   iVar2 = *param_2;
   FUN_00b3d020(param_1[2],param_2[2]);
@@ -20921,9 +21056,9 @@ void FUN_00a953e0(int *param_1,int *param_2,undefined4 param_3,undefined4 param_
 
 
 
-// 00a95490  FUN_00a95490
+// 00a95490  hkPredGskfAgent::vf02
 
-void FUN_00a95490(int *param_1,int param_2,undefined4 param_3,int *param_4)
+void hkPredGskfAgent::vf02(int *param_1,int param_2,undefined4 param_3,int *param_4)
 
 {
   int iVar1;
@@ -21323,9 +21458,9 @@ void FUN_00a95c30(undefined1 *param_1,int *param_2,int *param_3,int param_4,floa
 
 
 
-// 00a95ec0  FUN_00a95ec0
+// 00a95ec0  hkPredGskfAgent::vf03
 
-void FUN_00a95ec0(undefined4 *param_1,undefined4 *param_2,int param_3,int *param_4)
+void hkPredGskfAgent::vf03(undefined4 *param_1,undefined4 *param_2,int param_3,int *param_4)
 
 {
   undefined4 *puVar1;
@@ -21399,9 +21534,9 @@ void FUN_00a95ec0(undefined4 *param_1,undefined4 *param_2,int param_3,int *param
 
 
 
-// 00a96000  FUN_00a96000
+// 00a96000  hkGskBaseAgent::vf00
 
-void FUN_00a96000(byte param_1)
+void hkGskBaseAgent::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;
@@ -21563,9 +21698,9 @@ void FUN_00a962e0(undefined1 *param_1,int *param_2,undefined4 *param_3,float *pa
 
 
 
-// 00a964d0  FUN_00a964d0
+// 00a964d0  hkFlagCdBodyPairCollector::vf01
 
-void FUN_00a964d0(void)
+void hkFlagCdBodyPairCollector::vf01(void)
 
 {
   int in_ECX;
@@ -21586,19 +21721,9 @@ undefined ** FUN_00a96520(void)
 
 
 
-// 00a96560  FUN_00a96560
+// 00a96560  hkNullAgent::vf02
 
-void FUN_00a96560(void)
-
-{
-  return;
-}
-
-
-
-// 00a96570  FUN_00a96570
-
-void FUN_00a96570(void)
+void hkNullAgent::vf02(void)
 
 {
   return;
@@ -21606,19 +21731,9 @@ void FUN_00a96570(void)
 
 
 
-// 00a96580  FUN_00a96580
+// 00a96570  hkNullAgent::vf03
 
-void FUN_00a96580(void)
-
-{
-  return;
-}
-
-
-
-// 00a96590  FUN_00a96590
-
-void FUN_00a96590(void)
+void hkNullAgent::vf03(void)
 
 {
   return;
@@ -21626,9 +21741,9 @@ void FUN_00a96590(void)
 
 
 
-// 00a965a0  FUN_00a965a0
+// 00a96580  hkNullAgent::vf04
 
-void FUN_00a965a0(void)
+void hkNullAgent::vf04(void)
 
 {
   return;
@@ -21636,9 +21751,29 @@ void FUN_00a965a0(void)
 
 
 
-// 00a965b0  FUN_00a965b0
+// 00a96590  hkNullAgent::vf05
 
-void FUN_00a965b0(byte param_1)
+void hkNullAgent::vf05(void)
+
+{
+  return;
+}
+
+
+
+// 00a965a0  hkNullAgent::vf06
+
+void hkNullAgent::vf06(void)
+
+{
+  return;
+}
+
+
+
+// 00a965b0  hkNullAgent::vf00
+
+void hkNullAgent::vf00(byte param_1)
 
 {
   undefined4 *in_ECX;

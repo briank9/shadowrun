@@ -3492,9 +3492,9 @@ undefined4 FUN_009ce950(undefined4 param_1)
 
 
 
-// 009ce970  FUN_009ce970
+// 009ce970  w__CIpow
 
-undefined4 FUN_009ce970(void)
+undefined4 w__CIpow(void)
 
 {
   int in_ECX;
@@ -3522,9 +3522,9 @@ undefined4 FUN_009ce9a0(undefined4 param_1)
 
 
 
-// 009ce9c0  FUN_009ce9c0
+// 009ce9c0  w__CIpow
 
-undefined4 FUN_009ce9c0(void)
+undefined4 w__CIpow(void)
 
 {
   int in_ECX;
@@ -3659,10 +3659,10 @@ undefined4 FUN_009ceb60(void)
   }
   if (*(int *)(in_ECX + 0x74) != 0) {
     FUN_009c1640(*(int *)(in_ECX + 0x74));
-    FUN_009c7fd0();
+    w_EnterCriticalSection();
     (**(code **)(**(int **)(in_ECX + 0x74) + 0xc))(&PTR_PTR_0110c810);
     *(undefined4 *)(in_ECX + 0x74) = 0;
-    FUN_009c7fe0();
+    w_LeaveCriticalSection();
   }
   return 1;
 }
@@ -3827,10 +3827,10 @@ int FUN_009cedd0(undefined4 param_1)
   *(undefined4 *)(in_ECX + 0x60) = 0xffffffff;
   if (*(int *)(in_ECX + 0x74) != 0) {
     FUN_009c1640(*(int *)(in_ECX + 0x74));
-    FUN_009c7fd0();
+    w_EnterCriticalSection();
     (**(code **)(**(int **)(in_ECX + 0x74) + 0xc))(&PTR_PTR_0110c810);
     *(undefined4 *)(in_ECX + 0x74) = 0;
-    FUN_009c7fe0();
+    w_LeaveCriticalSection();
   }
   if (local_10 == -1) {
     return 1;
@@ -3892,10 +3892,10 @@ int FUN_009cedd0(undefined4 param_1)
     return iVar4;
   }
   FUN_009c1640(*(int *)(in_ECX + 0x74));
-  FUN_009c7fd0();
+  w_EnterCriticalSection();
   (**(code **)(**(int **)(in_ECX + 0x74) + 0xc))(&PTR_PTR_0110c810);
   *(undefined4 *)(in_ECX + 0x74) = 0;
-  FUN_009c7fe0();
+  w_LeaveCriticalSection();
   return iVar4;
 }
 
@@ -5431,9 +5431,9 @@ undefined4 FUN_009d09f0(int param_1)
 
 
 
-// 009d0a60  FUN_009d0a60
+// 009d0a60  w__CIpow
 
-undefined4 FUN_009d0a60(void)
+undefined4 w__CIpow(void)
 
 {
   int in_ECX;
@@ -5446,9 +5446,9 @@ undefined4 FUN_009d0a60(void)
 
 
 
-// 009d0a90  FUN_009d0a90
+// 009d0a90  w__CIpow
 
-undefined4 FUN_009d0a90(void)
+undefined4 w__CIpow(void)
 
 {
   int in_ECX;
@@ -5562,10 +5562,10 @@ undefined4 FUN_009d0b50(void)
   }
   if (*(int *)(in_ECX + 0xb0) != 0) {
     FUN_009c1640(*(int *)(in_ECX + 0xb0));
-    FUN_009c7fd0();
+    w_EnterCriticalSection();
     (**(code **)(**(int **)(in_ECX + 0xb0) + 0xc))(&PTR_PTR_0110c810);
     *(undefined4 *)(in_ECX + 0xb0) = 0;
-    FUN_009c7fe0();
+    w_LeaveCriticalSection();
   }
   return 1;
 }
@@ -5757,10 +5757,10 @@ int FUN_009d0f30(void)
   *(undefined4 *)(in_ECX + 0x9c) = 0xffffffff;
   if (*(int *)(in_ECX + 0xb0) != 0) {
     FUN_009c1640(*(int *)(in_ECX + 0xb0));
-    FUN_009c7fd0();
+    w_EnterCriticalSection();
     (**(code **)(**(int **)(in_ECX + 0xb0) + 0xc))(&PTR_PTR_0110c810);
     *(undefined4 *)(in_ECX + 0xb0) = 0;
-    FUN_009c7fe0();
+    w_LeaveCriticalSection();
   }
   if (local_10 == -1) {
     return 1;
@@ -5813,10 +5813,10 @@ int FUN_009d0f30(void)
     return iVar4;
   }
   FUN_009c1640(*(int *)(in_ECX + 0xb0));
-  FUN_009c7fd0();
+  w_EnterCriticalSection();
   (**(code **)(**(int **)(in_ECX + 0xb0) + 0xc))(&PTR_PTR_0110c810);
   *(undefined4 *)(in_ECX + 0xb0) = 0;
-  FUN_009c7fe0();
+  w_LeaveCriticalSection();
   return iVar4;
 }
 
@@ -6727,9 +6727,9 @@ LAB_009d220f:
 
 
 
-// 009d2230  FUN_009d2230
+// 009d2230  w_GetTickCount
 
-undefined4 FUN_009d2230(void)
+undefined4 w_GetTickCount(void)
 
 {
   DWORD DVar1;
@@ -11444,7 +11444,7 @@ void FUN_009d8cd0(void)
 
 
 
-// 009d8d00  IsInitialized
+// 009d8d00  AK::MemoryMgr::IsInitialized
 
 /* bool __cdecl AK::MemoryMgr::IsInitialized(void) */
 
@@ -11457,7 +11457,7 @@ bool __cdecl AK::MemoryMgr::IsInitialized(void)
 
 
 
-// 009d8d20  SetPoolName
+// 009d8d20  AK::MemoryMgr::SetPoolName
 
 /* enum AKRESULT __cdecl AK::MemoryMgr::SetPoolName(long,wchar_t *) */
 
@@ -11472,7 +11472,7 @@ AKRESULT __cdecl AK::MemoryMgr::SetPoolName(long param_1,wchar_t *param_2)
 
 
 
-// 009d8d50  GetPoolName
+// 009d8d50  AK::MemoryMgr::GetPoolName
 
 /* wchar_t * __cdecl AK::MemoryMgr::GetPoolName(long) */
 
@@ -11491,7 +11491,7 @@ wchar_t * __cdecl AK::MemoryMgr::GetPoolName(long param_1)
 
 
 
-// 009d8d70  SetMonitoring
+// 009d8d70  AK::MemoryMgr::SetMonitoring
 
 /* enum AKRESULT __cdecl AK::MemoryMgr::SetMonitoring(long,bool) */
 
@@ -11586,7 +11586,7 @@ LAB_009d8ed4:
 
 
 
-// 009d8f20  GetNumPools
+// 009d8f20  AK::MemoryMgr::GetNumPools
 
 /* long __cdecl AK::MemoryMgr::GetNumPools(void) */
 
@@ -11599,7 +11599,7 @@ long __cdecl AK::MemoryMgr::GetNumPools(void)
 
 
 
-// 009d8f30  GetMaxPools
+// 009d8f30  AK::MemoryMgr::GetMaxPools
 
 /* long __cdecl AK::MemoryMgr::GetMaxPools(void) */
 
@@ -11612,7 +11612,7 @@ long __cdecl AK::MemoryMgr::GetMaxPools(void)
 
 
 
-// 009d8f40  CheckPoolId
+// 009d8f40  AK::MemoryMgr::CheckPoolId
 
 /* enum AKRESULT __cdecl AK::MemoryMgr::CheckPoolId(long) */
 
@@ -11630,9 +11630,9 @@ AKRESULT __cdecl AK::MemoryMgr::CheckPoolId(long param_1)
 
 
 
-// 009d8f70  FUN_009d8f70
+// 009d8f70  w_InitializeCriticalSection
 
-void FUN_009d8f70(void)
+void w_InitializeCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -11721,7 +11721,7 @@ void FUN_009d9060(byte param_1)
 
 
 
-// 009d9090  Malloc
+// 009d9090  AK::MemoryMgr::Malloc
 
 /* void * __cdecl AK::MemoryMgr::Malloc(long,unsigned long) */
 
@@ -11771,7 +11771,7 @@ void * __cdecl AK::MemoryMgr::Malloc(long param_1,ulong param_2)
 
 
 
-// 009d9150  Free
+// 009d9150  AK::MemoryMgr::Free
 
 /* enum AKRESULT __cdecl AK::MemoryMgr::Free(long,void *) */
 
@@ -11879,7 +11879,7 @@ undefined4 FUN_009d9290(int *param_1)
 
 
 
-// 009d9380  Term
+// 009d9380  AK::MemoryMgr::Term
 
 /* void __cdecl AK::MemoryMgr::Term(void) */
 
@@ -11916,7 +11916,7 @@ void __cdecl AK::MemoryMgr::Term(void)
 
 
 
-// 009d9400  GetPoolStats
+// 009d9400  AK::MemoryMgr::GetPoolStats
 
 /* enum AKRESULT __cdecl AK::MemoryMgr::GetPoolStats(long,struct AK::MemoryMgr::PoolStats &) */
 
@@ -11972,7 +11972,7 @@ undefined4 FUN_009d94c0(int param_1)
 
 
 
-// 009d94f0  CreatePool
+// 009d94f0  AK::MemoryMgr::CreatePool
 
 /* long __cdecl AK::MemoryMgr::CreatePool(void *,unsigned long,unsigned long,enum
    AkBlockAlloc,unsigned long) */
@@ -12008,7 +12008,7 @@ AK::MemoryMgr::CreatePool
         if (param_1 == (void *)0x0) {
           if (param_4 == 2) {
             if (iVar2 != 0) {
-              uVar3 = FUN_004da3a0(0,iVar2,0x1000,0x40);
+              uVar3 = w_VirtualAlloc(0,iVar2,0x1000,0x40);
               puVar5[4] = uVar3;
             }
           }
@@ -12059,7 +12059,7 @@ LAB_009d9616:
 
 
 
-// 009d9660  DestroyPool
+// 009d9660  AK::MemoryMgr::DestroyPool
 
 /* enum AKRESULT __cdecl AK::MemoryMgr::DestroyPool(long) */
 
@@ -12077,7 +12077,7 @@ AKRESULT __cdecl AK::MemoryMgr::DestroyPool(long param_1)
     FUN_004dbea0(*(undefined4 *)(iVar2 + 0x18));
     if (*(char *)(iVar2 + 0x14) != '\0') {
       if (*(int *)(iVar2 + 0x20) == 2) {
-        FUN_004da3d0(*(undefined4 *)(iVar2 + 0x10),0,0x8000);
+        w_VirtualFree(*(undefined4 *)(iVar2 + 0x10),0,0x8000);
       }
       else {
         FUN_004dbea0(*(undefined4 *)(iVar2 + 0xc));
@@ -12685,7 +12685,7 @@ void FUN_009da860(byte param_1)
   
   *in_ECX = &PTR_LAB_00f65890;
   in_ECX[1] = &PTR_LAB_00f6588c;
-  FUN_009dbaa0();
+  w_DeleteCriticalSection();
   if ((param_1 & 1) != 0) {
     FUN_009c7610();
   }
@@ -12723,7 +12723,7 @@ void FUN_009da8d0(byte param_1)
   *in_ECX = &PTR_FUN_00f6595c;
   in_ECX[2] = &PTR_FUN_00f6592c;
   in_ECX[0x26] = &PTR_LAB_00f65928;
-  FUN_009dc200();
+  w_DeleteCriticalSection();
   if ((param_1 & 1) != 0) {
     FUN_009c7610();
   }
@@ -12798,7 +12798,7 @@ void FUN_009daa30(byte param_1)
   
   *in_ECX = &PTR_LAB_00f65994;
   in_ECX[1] = &PTR_LAB_00f65990;
-  FUN_009dbaa0();
+  w_DeleteCriticalSection();
   if ((param_1 & 1) != 0) {
     FUN_009c7610();
   }
@@ -12949,9 +12949,9 @@ void FUN_009dadc0(void)
 
 
 
-// 009dade0  FUN_009dade0
+// 009dade0  w_SetEvent
 
-void FUN_009dade0(void)
+void w_SetEvent(void)
 
 {
   int in_ECX;
@@ -12965,9 +12965,9 @@ void FUN_009dade0(void)
 
 
 
-// 009dae00  FUN_009dae00
+// 009dae00  w_ResetEvent
 
-void FUN_009dae00(void)
+void w_ResetEvent(void)
 
 {
   int in_ECX;
@@ -13459,9 +13459,9 @@ float10 FUN_009db9f0(void)
 
 
 
-// 009dbaa0  FUN_009dbaa0
+// 009dbaa0  w_DeleteCriticalSection
 
-void FUN_009dbaa0(void)
+void w_DeleteCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -13550,9 +13550,9 @@ void FUN_009dbbc0(void)
 
 
 
-// 009dbc00  FUN_009dbc00
+// 009dbc00  w_InitializeCriticalSection
 
-void FUN_009dbc00(void)
+void w_InitializeCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -13650,9 +13650,9 @@ void FUN_009dc170(void)
 
 
 
-// 009dc200  FUN_009dc200
+// 009dc200  w_DeleteCriticalSection
 
-void FUN_009dc200(void)
+void w_DeleteCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -14551,7 +14551,7 @@ int * FUN_009dd460(int *param_1)
                   iVar5 = (**(code **)(*piVar6 + 0x20))();
                   *param_1 = iVar5;
                   if (iVar5 == 0) {
-                    FUN_009dae00();
+                    w_ResetEvent();
                   }
                   LeaveCriticalSection((LPCRITICAL_SECTION)(in_ECX + 0x28));
                   if (*param_1 == 0) {
@@ -16527,9 +16527,9 @@ undefined4 FUN_009e08d0(int *param_1)
 
 
 
-// 009e0a20  FUN_009e0a20
+// 009e0a20  w_InitializeCriticalSection
 
-void FUN_009e0a20(void)
+void w_InitializeCriticalSection(void)
 
 {
   LPCRITICAL_SECTION in_ECX;
@@ -16540,9 +16540,9 @@ void FUN_009e0a20(void)
 
 
 
-// 009e0b30  FUN_009e0b30
+// 009e0b30  w_DeleteCriticalSection
 
-void FUN_009e0b30(void)
+void w_DeleteCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -16554,9 +16554,9 @@ void FUN_009e0b30(void)
 
 
 
-// 009e0ca0  FUN_009e0ca0
+// 009e0ca0  w_InitializeCriticalSection
 
-void FUN_009e0ca0(void)
+void w_InitializeCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -16613,9 +16613,9 @@ undefined4 * FUN_009e0d10(undefined4 *param_1)
 
 
 
-// 009e0d70  FUN_009e0d70
+// 009e0d70  w_DeleteCriticalSection
 
-undefined4 FUN_009e0d70(int *param_1)
+undefined4 w_DeleteCriticalSection(int *param_1)
 
 {
   undefined4 *in_ECX;
@@ -16630,9 +16630,9 @@ undefined4 FUN_009e0d70(int *param_1)
 
 
 
-// 009e0da0  FUN_009e0da0
+// 009e0da0  w_InitializeCriticalSection
 
-void FUN_009e0da0(void)
+void w_InitializeCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -17408,9 +17408,9 @@ undefined4 FUN_009e2200(int *param_1)
 
 
 
-// 009e2580  FUN_009e2580
+// 009e2580  w_DeleteCriticalSection
 
-void FUN_009e2580(void)
+void w_DeleteCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -17474,9 +17474,9 @@ undefined4 * FUN_009e2750(undefined4 *param_1)
 
 
 
-// 009e27a0  FUN_009e27a0
+// 009e27a0  w_DeleteCriticalSection
 
-undefined4 FUN_009e27a0(int *param_1)
+undefined4 w_DeleteCriticalSection(int *param_1)
 
 {
   undefined4 *in_ECX;
@@ -17491,9 +17491,9 @@ undefined4 FUN_009e27a0(int *param_1)
 
 
 
-// 009e27d0  FUN_009e27d0
+// 009e27d0  w_InitializeCriticalSection
 
-void FUN_009e27d0(void)
+void w_InitializeCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -30758,9 +30758,9 @@ undefined4 FUN_009f6080(undefined4 param_1,undefined4 param_2,char param_3)
 
 
 
-// 009f6450  FUN_009f6450
+// 009f6450  w_DeleteCriticalSection
 
-void FUN_009f6450(void)
+void w_DeleteCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -30906,9 +30906,9 @@ undefined4 * FUN_009f66f0(undefined4 *param_1)
 
 
 
-// 009f6750  FUN_009f6750
+// 009f6750  w_DeleteCriticalSection
 
-undefined4 FUN_009f6750(int *param_1)
+undefined4 w_DeleteCriticalSection(int *param_1)
 
 {
   undefined4 *in_ECX;
@@ -30923,9 +30923,9 @@ undefined4 FUN_009f6750(int *param_1)
 
 
 
-// 009f6780  FUN_009f6780
+// 009f6780  w_InitializeCriticalSection
 
-void FUN_009f6780(void)
+void w_InitializeCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -31520,9 +31520,9 @@ undefined4 FUN_009f7860(int *param_1)
 
 
 
-// 009f7c30  FUN_009f7c30
+// 009f7c30  w_DeleteCriticalSection
 
-void FUN_009f7c30(void)
+void w_DeleteCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -31587,9 +31587,9 @@ undefined4 * FUN_009f7e30(undefined4 *param_1)
 
 
 
-// 009f7e80  FUN_009f7e80
+// 009f7e80  w_DeleteCriticalSection
 
-undefined4 FUN_009f7e80(int *param_1)
+undefined4 w_DeleteCriticalSection(int *param_1)
 
 {
   undefined4 *in_ECX;
@@ -31604,9 +31604,9 @@ undefined4 FUN_009f7e80(int *param_1)
 
 
 
-// 009f7eb0  FUN_009f7eb0
+// 009f7eb0  w_InitializeCriticalSection
 
-void FUN_009f7eb0(void)
+void w_InitializeCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -41000,9 +41000,9 @@ void FUN_00a06b40(void)
 
 
 
-// 00a06cb0  FUN_00a06cb0
+// 00a06cb0  w_DeleteCriticalSection
 
-void FUN_00a06cb0(void)
+void w_DeleteCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -41014,9 +41014,9 @@ void FUN_00a06cb0(void)
 
 
 
-// 00a06dd0  FUN_00a06dd0
+// 00a06dd0  w_InitializeCriticalSection
 
-void FUN_00a06dd0(int param_1)
+void w_InitializeCriticalSection(int param_1)
 
 {
   undefined4 *in_ECX;
@@ -41057,9 +41057,9 @@ undefined4 * FUN_00a06e10(undefined4 *param_1)
 
 
 
-// 00a06e70  FUN_00a06e70
+// 00a06e70  w_DeleteCriticalSection
 
-undefined4 FUN_00a06e70(int *param_1)
+undefined4 w_DeleteCriticalSection(int *param_1)
 
 {
   undefined4 *in_ECX;
@@ -41074,9 +41074,9 @@ undefined4 FUN_00a06e70(int *param_1)
 
 
 
-// 00a06ea0  FUN_00a06ea0
+// 00a06ea0  w_InitializeCriticalSection
 
-void FUN_00a06ea0(void)
+void w_InitializeCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -45899,9 +45899,9 @@ undefined4 FUN_00a0e989(undefined4 param_1,undefined4 param_2,undefined4 param_3
 
 
 
-// 00a0ea20  FUN_00a0ea20
+// 00a0ea20  w_DeleteCriticalSection
 
-void FUN_00a0ea20(void)
+void w_DeleteCriticalSection(void)
 
 {
   undefined4 *in_ECX;
@@ -45974,9 +45974,9 @@ undefined4 * FUN_00a0ed20(undefined4 *param_1)
 
 
 
-// 00a0ed70  FUN_00a0ed70
+// 00a0ed70  w_DeleteCriticalSection
 
-undefined4 FUN_00a0ed70(int *param_1)
+undefined4 w_DeleteCriticalSection(int *param_1)
 
 {
   undefined4 *in_ECX;
@@ -45991,9 +45991,9 @@ undefined4 FUN_00a0ed70(int *param_1)
 
 
 
-// 00a0eda0  FUN_00a0eda0
+// 00a0eda0  w_InitializeCriticalSection
 
-void FUN_00a0eda0(void)
+void w_InitializeCriticalSection(void)
 
 {
   undefined4 *in_ECX;
