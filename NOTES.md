@@ -104,3 +104,4 @@ Recommended: separate STANDARD Windows account `decomp` for agents + SSH (contai
   Unnamed FUN_ now 17,928 (was 30,506). 9,958 more are compiler exception handlers (Catch@/Unwind@, not real work).
   1,925 named functions are Havok (hk* classes) -> to be marked library/skip. Export index now uses Class::name.
   NEXT free steps: mark Havok, group identical functions; then PC agents. Waiting on user: finish line (functional vs matching), PC setup.
+- 2026-12-03: MarkLibDup pass (a7006b0): 471 more Havok functions (Havok::hk_<addr>; 2,705 Havok total), 2,365 identical-code groups (19,412 members, src/dup_groups.tsv), 118 named _dup. Unnamed now 17,339.
