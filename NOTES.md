@@ -105,3 +105,7 @@ Recommended: separate STANDARD Windows account `decomp` for agents + SSH (contai
   1,925 named functions are Havok (hk* classes) -> to be marked library/skip. Export index now uses Class::name.
   NEXT free steps: mark Havok, group identical functions; then PC agents. Waiting on user: finish line (functional vs matching), PC setup.
 - 2026-12-03: MarkLibDup pass (a7006b0): 471 more Havok functions (Havok::hk_<addr>; 2,705 Havok total), 2,365 identical-code groups (19,412 members, src/dup_groups.tsv), 118 named _dup. Unnamed now 17,339.
+- 2026-12-03: USER GOAL = BYTE MATCHING. Rich header of Shadowrun.exe: 1,635 C++ objs + 35 C objs from MSVC 14.00 build 50727 (VS2005;
+  RTM .42 vs SP1 .762 not distinguishable from Rich - test both); ~160 objs from VS2003 7.10 builds 3077/4035 (prob. middleware libs e.g. Havok -> skip).
+  Needed: VS2005 cl.exe/link.exe (user's own legit copy), flags found by trial. Approach: reccmp-style project (annotations
+  `// FUNCTION: SHADOWRUN 0x...`, recompile + compare per function, as LEGO Island decomp does) driven by agents.
