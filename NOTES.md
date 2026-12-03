@@ -152,3 +152,8 @@ Recommended: separate STANDARD Windows account `decomp` for agents + SSH (contai
   sessions (was 1-2 weeks). Types deepen further during matching anyway.
   NEXT: (1) extract exact class hierarchy from RTTI (free, one Ghidra run) so agents know each base + order;
   (2) Haiku layer 1 base-first; (3) core classes by Claude.
+- 2026-12-03 ~16:45: CLASS HIERARCHY from RTTI (tools/ClassHierarchy.java + run_hierarchy.sh, read-only, 6 s, 0 AI):
+  src/class_hierarchy.tsv = 1,461 classes (1,084 non-library), exact direct bases + offsets, depth 0-9
+  (107/469/279/255/223/83/38/5/1/1 per depth), 125 with multiple/virtual inheritance. Verified against hand work
+  (Entity->Component->Receiver->Connect::Node; Biped->sr::Object->Havok::Collidable). Struct layer 1 runs one
+  depth level at a time (bases first) - 10 waves, no Ghidra needed between waves (agents read base specs as TSV).
