@@ -1,0 +1,20 @@
+008313b0	54.5	-	6	default	vtable slot 0x270 tail call; original also writes 0 to the arg slot before jmp, not reproduced
+008313d0	54.5	-	1	default	same as 008313b0 with slot 0x26c
+00872f90	100.0	-	1	default	MATCH Obj::ResetSubstateField
+00887950	100.0	-	1	default	MATCH Obj::StorePerfCounterSeconds
+00887af0	100.0	-	1	default	MATCH select subobject by mode (0x384/0x360)
+00887b10	100.0	-	1	default	MATCH get subobject by mode (0x388/0x364)
+00887b30	100.0	-	1	default	MATCH select slot by state (0x390/0x36c)
+00887b50	100.0	-	1	default	MATCH get subobject by mode (0x38c/0x368)
+008d5860	100.0	-	2	default	MATCH sr::Projectile::vf1B (unsigned short field)
+008da4c0	79.2	-	5	default	vtable slot 0x1a4 call then tail jmp; original keeps slot in edx, ours in eax
+009098f0	100.0	-	1	default	MATCH Obj reset pair 0x180/0x184
+00909910	100.0	-	1	default	MATCH Obj init state 4 and zero float
+00958da0	100.0	-	1	default	MATCH srAIStimulus::vf01 (float global, tail jmp)
+009842e0	90.9	-	4	default	vf04 forwards to stdcall helper; original keeps arg in edx, ours ecx
+00984300	90.9	-	1	default	vf06 same register issue as vf04
+00984320	90.9	-	1	default	vf0D same register issue as vf04
+00984750	100.0	-	1	default	MATCH MagicEffectsUpdate ctor_dtor (vptr store, call, tail jmp)
+00988c6f	31.0	-	6	default	stdcall count of non-zero dwords; loop shape close, loop compare against literal 0 still differs
+009898a0	0.0	-	0	default	CRT __alloca_probe_16 (library code), not attempted
+009898b6	0.0	-	0	default	CRT __alloca_probe_8 (library code), not attempted

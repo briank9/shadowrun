@@ -1,0 +1,20 @@
+00b751b5	100.0	16	4	/O1 /Gy	releases owned ptr then clears 3 fields; default flags gave a mov eax copy
+00b75450	90.9	16	14	/O1 /Gy	free-list pop; original loads next pointer into edx, ours eax (many shapes tried)
+00b7cdf1	100.0	16	2	/O1 /Gy	stdcall wrapper: Open(a,b,c,0)
+00b8002f	100.0	16	3	/O1 /Gy	flag test; the && / || single return matched, if-chain did not
+00b800b3	100.0	16	1	/O1 /Gy	thiscall: two stdcall calls, returns this
+00b883cf	100.0	16	1	/O1 /Gy	cdecl wrapper passing &c as third arg
+00b8ca9c	13.8	16	2	default	call with no args leaves ecx (this) live; original does not reload it, unresolved
+00b99c03	100.0	16	2	/O1 /Gy	stdcall; short array truncate (count at +8)
+00b9bdf1	100.0	16	1	/O1 /Gy	stdcall flag set/clear bit 0
+00ba7467	100.0	16	1	/O1 /Gy	thiscall: call then default from global
+00baf6c9	100.0	16	2	/O1 /Gy	float*double then _ftol-like call, 7 minus result; default flags gave SSE code
+00bb0316	100.0	16	1	/O1 /Gy	stdcall wrapper with literal 15 as second arg
+00bb3e65	100.0	16	1	/O1 /Gy	stdcall circular list sentinel init
+00bbb640	100.0	16	1	default	two imports (dllimport), no flags needed
+00bcb7a0	90.9	16	3	default	vtable slot 13 call (__stdcall); original uses edx for the slot, ours ecx
+00bcec90	100.0	16	1	default	namespace DirectX class vf03
+00bd9060	100.0	16	5	/O1 /Gy	returns this; hdr store first is wrong, value computed into local first
+00410260	100.0	16	3	default	two dllimport stdcalls on this+0x20 and +0x28
+00423320	100.0	16	1	default	three thiscall calls, final one a tail jmp
+0042a820	100.0	16	2	default	range check lo==0 && hi==INT_MIN; the if-chain form did not match

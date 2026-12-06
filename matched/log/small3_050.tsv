@@ -1,0 +1,20 @@
+00431000	100.0	14	2		Handle_CloseAndZero: this->value passed to stdcall helper, zeroed if >=0
+00484c40	21.7	60	9		vf03: original loads arg into edx (mov edx,[esp+4]); ours folds it into add eax,[esp+4]; tried locals, unsigned/int, /O1, /Oy-
+00484c80	4.3	40	4		vf05: original keeps this in eax and arg in ecx; ours loads arg into eax first
+00489210	100.0	15	1		Wrap::Wrap_InterlockedCmpXchg: member wrapper call, returns this
+004a39d0	91.3	150	12		vf0E: original loads vtable slot into edx then call edx; ours uses eax; variants with local fn pointers went to 33 bytes
+004e6e30	100.0	10	1		Adept::GameType::vf32: stdcall free function, calls helper(0xff), returns arg
+004ea9e0	100.0	20	2		Obj_ClearPoisonAAAA: g_pool->Release(this); field=0xaaaaaaaa
+00526d80	100.0	20	3		vf2C: string literal L"Not Implemented" to stub (literal address is not masked, pushing a raw imm failed)
+00526da0	100.0	10	1		vf2B: same as vf2C, two args
+00529450	100.0	25	2		vf39: virtual slot 0xac/4 call with this as argument (typedef thiscall fn ptr)
+0052f6f0	100.0	10	1		Wrap_EngineCall128: vtable call slot 0x128 on global engine ptr
+00530b30	100.0	10	1		Wrap_ForwardToVtable13c: same shape, slot 0x13c
+00544070	100.0	15	1		SectorMap::vf14: flag bits 0x200 clear, 0x100 set
+005440b0	100.0	15	1		SectorMap::vf1B: table lookup from (field_84>>3)&3
+00544120	100.0	15	1		SectorMap::vf1C: a->Callee(b, this, c), three stack args ret 0xc
+00555b40	100.0	20	2		Wrap_GetField0C: field_2e0[idx]->Get(); pointer local pp = field+idx needed
+00585c50	100.0	10	1		Wrap_ArchiveWriteWString: cdecl WriteWString(arg1,arg2), returns arg1
+0058bd50	100.0	15	1		gaiaCinema::vf15: field_4c=0, Helper, tail call to other (void)
+005946b0	100.0	30	3		Class_DecEntryCount900: char* field_18 with pointer arithmetic (idx*0x384 + field_18 + 0x380) += -1
+0059c450	100.0	10	1		Encounter::vf56: if flag call A else call B, ret 4

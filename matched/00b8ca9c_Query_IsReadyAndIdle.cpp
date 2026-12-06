@@ -1,4 +1,4 @@
-// STATUS: 0% not attempted beyond first shape
+// STATUS: 13.8% ours returns through a different compare shape; the call preserves ecx in the original (no reload of this)
 int __cdecl Query_Ready_b8ca77();
 
 struct QueryObj {

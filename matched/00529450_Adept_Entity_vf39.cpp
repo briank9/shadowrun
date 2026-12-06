@@ -1,4 +1,4 @@
-// STATUS: 0% <not yet checked>
+// STATUS: MATCH
 // Adept::Entity::vf39: if field_5c is set, calls its virtual slot 0x2b with this as the argument.
 struct Entity;
 

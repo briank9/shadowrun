@@ -1,0 +1,3 @@
+0052e460	100.0	18	1	default	first try; x87 tail from plain float return expr
+0053ab50	100.0	19	2	default	base[row-1]; i[entries] (index-first) gives [eax+edx] operand order
+0056d180	100.0	14	1	default	cvtps2pd of float const + comisd = (double)d < (double)g_floatGlobal

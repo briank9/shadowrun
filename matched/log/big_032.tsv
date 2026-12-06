@@ -1,0 +1,3 @@
+00ba3bf3	100.0	34	2	/O1 /Oy- /Gy	x87 (no SSE2); zero stores = chained assignment right-to-left
+00ba6083	95.4	204	27	/O1 /Oy- /Gy	D3D CreateTexture wrapper; spilled usage arg only via volatile local; 2 insns scheduled differently
+00484fd0	100.0	75	10	default	scoped CS lock in dead param slot; Handle* local + lock ctor storing member then Enter(c) fixed reg order

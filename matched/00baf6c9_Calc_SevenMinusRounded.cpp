@@ -1,4 +1,5 @@
-// STATUS: 0% not attempted
+// STATUS: MATCH
+// FLAGS: /O1 /Gy
 struct CalcObj {
     char pad_0[0x14];
     float f14;

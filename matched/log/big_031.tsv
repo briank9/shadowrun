@@ -1,0 +1,3 @@
+00b744d5	100.0	40	3	/O1 /Gy	function-local static with __forceinline ctor (field +0 untouched)
+00b74618	100.0	20	1	/O1 /Gy	same as 00b744d5, kind 8
+00ba1f69	99.2	233	13	/O1 /GS- /Gy	only diff: callee 00ba1af3 takes this in eax (LTCG custom convention); ltcg.py with static helpers gives eax but whole-program reg choice for its other args differs (scratch/big_031_ltcg_custom.cpp)

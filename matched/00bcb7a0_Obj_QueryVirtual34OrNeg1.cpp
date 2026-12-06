@@ -1,4 +1,4 @@
-// STATUS: 0% not attempted
+// STATUS: 90.9% call target register: ours loads vtable slot into ecx, original edx
 typedef int (__stdcall *VFn)(void*);
 
 struct QueryHolder {

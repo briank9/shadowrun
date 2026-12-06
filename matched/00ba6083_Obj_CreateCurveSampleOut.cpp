@@ -1,3 +1,4 @@
+// STATUS: 95.4% only "push 0" vs "mov ecx,[device]" scheduled in the other order; usage spill reproduced with a volatile local
 // FLAGS: /O1 /Oy- /Gy
 struct ITexture {
     virtual long __stdcall QueryInterface(void*, void**) = 0;
@@ -20,7 +21,7 @@ struct IDevice {
 struct State {
     IDevice* device;
     int pad;
-    unsigned dynamic : 1;
+    unsigned flags;
 };
 extern State g_state;
 
@@ -31,13 +32,11 @@ long __stdcall Obj_CreateCurveSampleOut(unsigned width, void* a, void* b, ITextu
 {
     *out = 0;
     ITexture* tex = 0;
-    unsigned long usage = 0;
-    int pool = 1;
-    if (g_state.dynamic) {
-        usage = 0x200;
-        pool = 0;
-    }
-    long hr = g_state.device->CreateTexture(width, 1, 1, usage, 0x15, pool, &tex, 0);
+    IDevice* dev = g_state.device;
+    int dyn = g_state.flags & 1;
+    int pool = dyn ? 0 : 1;
+    volatile unsigned long usage = dyn ? 0x200 : 0;
+    long hr = dev->CreateTexture(width, 1, 1, usage, 0x15, pool, &tex, 0);
     if (hr < 0)
         return hr;
     hr = Curve_SampleKeyframes(g_state.device, tex, a, b);

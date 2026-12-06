@@ -18,7 +18,7 @@ struct ByteArray {
 
 struct AnimSlot {
     char pad_0[0x24];
-    union { int id; unsigned type; };
+    int id;
 };
 
 struct AnimMultiHolder {
@@ -26,15 +26,20 @@ struct AnimMultiHolder {
     int pad_4;
     AnimSlot* slots[8];
     int current;
-    bool HasActive() const { return current >= 0 && slots[current]->id != 0x19; }
+    AnimSlot* const* GetActive() const {
+        if (current < 0) return 0;
+        if (slots[current]->id == 0x19) return 0;
+        return &slots[current];
+    }
     void vf1D(AnimNode** nodes, ByteArray* activated, ByteArray* started, int a, float t, float startTime);
 };
 
 // FUNCTION: 004a2ee0 ?vf1D@AnimMultiHolder@@QAEXPAPAUAnimNode@@PAUByteArray@@1HMM@Z
 void AnimMultiHolder::vf1D(AnimNode** nodes, ByteArray* activated, ByteArray* started, int a, float t, float startTime)
 {
-    if (current >= 0 && slots[current]->type != 0x19) {
-        int id = slots[current]->id;
+    AnimSlot* const* p = GetActive();
+    if (p) {
+        int id = (*p)->id;
         if (nodes[id] == 0) id = 0xc;
         if (started->data[id] == 0) {
             started->data[id] = 1;

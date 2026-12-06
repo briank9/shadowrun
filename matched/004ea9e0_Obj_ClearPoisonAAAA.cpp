@@ -1,4 +1,4 @@
-// STATUS: 0% <not yet checked>
+// STATUS: MATCH
 // Obj_ClearPoisonAAAA: releases this via the global pool object, then stamps the first dword with 0xAAAAAAAA.
 struct Pool {
   void Release(void* p);

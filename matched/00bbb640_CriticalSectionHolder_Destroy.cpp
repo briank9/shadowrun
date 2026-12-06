@@ -1,4 +1,4 @@
-// STATUS: 0% not attempted
+// STATUS: MATCH
 extern "C" __declspec(dllimport) void __stdcall Imp_198b244(void*);
 extern "C" __declspec(dllimport) void __stdcall Imp_198b11c(void*);
 
