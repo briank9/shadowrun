@@ -181,3 +181,8 @@ original compiler behaves (patterns that always differ, flags that changed somet
 - Ghidra sizes are sometimes too short (a final `ret` cut off) or too long (run into the next function). check.py
   extends the original to your length when your function is longer and the next function starts later; put the exact
   mangled symbol on the `// FUNCTION:` line if the .obj has several functions.
+- Small struct passed BY VALUE: `push ecx; mov eax,esp; mov [eax],imm` (or `sub esp,8; mov eax,esp; ...`) = the
+  struct has a user-written copy ctor (`Tag(const Tag&)`), called as `f(sz, Tag(0x38))`. Without a copy ctor the same
+  call gives `mov eax,imm; push eax`. A float arg built by `fld dword [const]; fstp [esp]` = an `extern const float`.
+- Switch where one case does nothing: `case 2: return;` keeps the jump table; `case 2: break;` gives a sub/je chain.
+- Range test `add reg,-6; cmp reg,3; ja` = `switch (x) { case 6: case 7: case 8: case 9: ... }`.

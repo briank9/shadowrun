@@ -1,13 +1,9 @@
-// STATUS: 35.0% original keeps 4 in eax and pushes it twice; ours folds the constants to immediate pushes
-namespace std {
-struct bad_alloc {
-    static void ctor_dtor(int, int, int, int);
-};
-}
+// STATUS: MATCH
+// The last argument is a 4-byte tag struct passed by value (no user copy ctor) -> mov eax,4; push eax.
+struct MemTag { int v; MemTag(int x) : v(x) {} };
+void Err_CtorDtorHelper(int a, int b, int c, MemTag n);
 
-// FUNCTION: 0x00712ae0
-void Wrap_ErrCode7()
-{
-    int four = 4;
-    std::bad_alloc::ctor_dtor(four, 7, 0, four);
+// FUNCTION: 00712ae0
+void Wrap_ErrCode7() {
+  Err_CtorDtorHelper(4, 7, 0, MemTag(4));
 }

@@ -1,0 +1,3 @@
+0074d4e0	100.0	41	3	default	new via inline operator new, MemTag by value w/ user copy ctor, ctor throw()
+00752f20	100.0	25	3	default	using g->list.X() twice (not a ItemList* local) gave lea edi,[eax+0x1c] + right regs
+007b12a0	100.0	27	1	default	ctor {data,count}; new (desc) Elem8[n] w/o placement delete gives mul/seto + vector_constructor_iterator

@@ -1,0 +1,18 @@
+// STATUS: MATCH
+// Constructor: calls the base constructor (0x??bc87d0) on this, stores the vtable and zeroes +0x60.
+struct OrderFormBase {
+  virtual void vf00();
+  char pad_4[0x5c];
+  OrderFormBase();
+};
+
+struct OrderFormAmmo : OrderFormBase {
+  int field_60;
+  OrderFormAmmo();
+  virtual void vf00();
+};
+
+// FUNCTION: 00863390
+OrderFormAmmo::OrderFormAmmo() {
+  field_60 = 0;
+}

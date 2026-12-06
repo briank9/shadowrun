@@ -1,0 +1,20 @@
+008c5330	100.0	24	2	default	thiscall member calling 2 thiscall vfuncs; Wrap returns eax used as 2nd arg
+00985de0	100.0	8	1	default	dllimport strcpy_s cdecl
+00a4de50	100.0	7	1	default	vsprintf via &param (char arg as va pointer)
+00ad07d0	100.0	7	1	default	thiscall member, index+1 compare with field at +8
+00b5ef60	100.0	33	6	/O2 /Gy /EHsc (no SSE2)	x87 float field*=param then ScaleAll on subobject; static noinline + caller in file; SSE2 default gave cvtps2pd junk
+00b60e60	4.0	48	3	/O2 /Gy /EHsc (x87)	size 25 is a cut prefix of a 400+ byte Havok hull function; prologue (fldz, sub 0x40, fcomp, jne) matches; rest not attempted
+00b77c8c	100.0	19	3	/O1 /Gy	push [esi] memory operand for call arg = /O1 (default /O2 gave mov eax+push)
+00b80cf3	100.0	20	4	/O1 /Gy	stdcall, result kept in one var (v=f(); if v v=[v+0x18]; return v) avoids jmp
+00b80d0c	100.0	4	1	/O1 /Gy	same shape as Prop_LookupValue with +0x1c
+00b80d8a	100.0	17	1	/O1 /Gy	same template as Prop_LookupValue with +4 offset
+00b83e04	100.0	?	1	/O1 /Gy	ATL CSimpleArray InternalSetAtIndex: 12-byte struct copy as 3 movsd under /O1; marker by address only (mangled ATL name not found)
+00b8621a	100.0	?	2	/O1 /Gy	stdcall; push arg from memory; *p=8 then thiscall Vec4_Copy on p+4
+00b8cab2	13.3	?	4	/O1 /Gy	call then reads [ecx+..] without saving this in the original (callee keeps ecx); ours pushes esi; unresolved
+00b8fe09	100.0	?	1	/O1 /Gy	stdcall float pair forwarded to stdcall callee
+00b9a72d	100.0	?	1	default	stdcall; zero stores in source order w0,d4,w2,d8,dc
+00b9b124	100.0	?	1	/O1 /Gy	thiscall; push field before the vptr store, extern vtable symbols
+00b9b209	100.0	?	1	/O1 /Gy	same shape as Dtor_FreeOwnedPtr at +0x10 with vtable ff2908
+00b9b9b6	100.0	?	1	/O1 /Gy	thiscall; short test at +0x14; tail jmp to RebuildWideCopy
+00bacc44	100.0	?	4	/O1 /Gy	stdcall; if/else with shared epilogue needs /O1 (default /O2 gave jmp-less duplicate ret)
+00bb3e87	100.0	?	1	default	linked list insert before, stdcall two pointers

@@ -1,0 +1,20 @@
+0042a390	100.0	20	1	default	loop calls Array_ZeroSlot(i) via thiscall on sub-object at +0x58
+004e5570	100.0	20	1	default	virtual vf64 returns object, tail jmp to slot 17 with same 2 args (thiscall, ret 8)
+004e5590	100.0	20	1	default	same as vf16 with slot 18
+005115c0	46.2	40	4	default	stdcall; virtual slot 17 then or [this+0x84],4; original has an extra push ecx before the call (unused 4-byte slot not reproduced)
+0051d8c0	100.0	120	6	ltcg	needs LTCG build (tools/match/ltcg.py); Lookup defined in file as a switch so callee register use is known
+005518d0	100.0	15	1	default	bool thiscall: if field30==0 return false; global=0; return true
+00587d40	100.0	15	1	default	lazy getter: if field10==0 Init(a); return field10
+005ad0f0	100.0	20	1	default	derived vf32 calls base vf32, then EvaluateCompare, returns byte at +0x21
+005c2200	100.0	20	1	default	stdcall; Registry_FindByTypeKey(a,0) then UpdateStep if nonzero
+005f6040	100.0	15	1	default	forward to owner->+0x184->vf4(9,value) (tail call)
+005f6060	100.0	15	1	default	same as vf12 with id 10
+0060c490	73.1	40	6	default	cdecl helper call with stride-0x80 table read; original uses eax temp and add esp,4, ours pop ecx
+00614f80	57.7	60	4	default	helper call then tail jmp through vptr of field at +0xa0 (ecx=&field); vptr load order differs
+00614fa0	57.7	20	1	default	same wrapper as 00614f80 with slot 18 (vptr load order differs)
+00614fc0	57.7	20	1	default	same wrapper with slot 19 (vptr load order differs)
+00614fe0	57.7	20	2	default	same wrapper with slot 15 (vptr load order differs)
+00615000	57.7	20	2	default	same wrapper with slot 16 (vptr load order differs)
+00654570	100.0	15	1	default	thiscall; dllimport wcscpy_s(this+0x20c, 0x20, src) via IAT
+00654590	100.0	10	1	default	thiscall vf2: stores 0, 0x80000000, bools at +0x94/+0x95
+00668770	100.0	20	2	default	member Event::Init: Event4::Create on +4, ctor_dtor at +0x30, returns this

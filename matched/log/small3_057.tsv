@@ -1,0 +1,20 @@
+004a3a20	100.0	24	2	/Od /Gy	thiscall setter: two byte stores at +0xd/+0xe, needs /Od frame (push ebp, spill ecx)
+004b47e0	100.0	18	2	default	ctor: call SetFieldOff4 (stdcall) then explicit vtable store via extern char[] symbol
+004ea950	60.0	51	~18	/O1 /Gy	best 60%: ours reloads param from stack; /O2 gives 14.8%; reg alloc of ~v^v never matched
+0051d630	100.0	7	1	default	int thiscall: field==3 || field==4 -> 1 else 0
+00536bc0	66.7	27	8	default	COM-style virtual slot2 __stdcall call matches; final store of 0 uses immediate, original xor eax + store reg
+0053a4e0	19.2	54	9	default	thiscall virtual slot15 on global device; add must precede vtable load, not matched
+00543480	100.0	10	1	default	thiscall virtual slot 39 (+0x9c) on field_0c with field_18 arg, bool stored to field_15
+00566470	100.0	12	1	default	thiscall float getter: field_138 if arg==0 else const 1/640 (global float)
+00566490	100.0	0	1	default	same shape as 00566470, field_13c and const 1/360
+0057f620	100.0	9	1	default	thiscall member on the ushort (this=ushort*), stdcall-style 2 args, *out = idx*16 + t->base_264
+005c16d0	100.0	11	1	default	thiscall count: begin==0 -> 0 else (end-begin)>>2
+005f00f0	100.0	8	1	default	thiscall 1 arg: call void cdecl Stub_Empty then i*0x20+field_194
+00608420	8.0	23	4	default	thiscall 3-dword copy; register choice (this in eax, src in ecx) not reproduced
+00609fb0	100.0	0	1	/O2 /Gy /EHsc	cdecl float Vec3 copy (fld/fstp) matched with /O2 /Gy /EHsc (no /arch:SSE2)
+0063f150	100.0	52	3	default	g_allocator->Free(this, MemTag(imm)), MemTag by value w/ user copy ctor (fixed by orchestrator)
+0063f320	100.0	0	0	default	g_allocator->Free(this, MemTag(imm)), MemTag by value w/ user copy ctor (fixed by orchestrator)
+0063f490	100.0	0	0	default	g_allocator->Free(this, MemTag(imm)), MemTag by value w/ user copy ctor (fixed by orchestrator)
+0063f530	100.0	0	0	default	g_allocator->Free(this, MemTag(imm)), MemTag by value w/ user copy ctor (fixed by orchestrator)
+0063faa0	100.0	0	0	default	g_allocator->Free(this, MemTag(imm)), MemTag by value w/ user copy ctor (fixed by orchestrator)
+0063fbe0	100.0	0	0	default	g_allocator->Free(this, MemTag(imm)), MemTag by value w/ user copy ctor (fixed by orchestrator)

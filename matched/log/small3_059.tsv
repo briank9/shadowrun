@@ -1,0 +1,20 @@
+00690860	100.0	12	7	default	g_allocator->Free(this, MemTag(imm)), MemTag by value w/ user copy ctor (fixed by orchestrator)
+006906e0	100.0	10	1	default	g_allocator->Free(this, MemTag(imm)), MemTag by value w/ user copy ctor (fixed by orchestrator)
+006db6f0	100.0	8	1	default	stdcall with object as 2nd stack arg (ret 0xc), not ecx
+006dc450	100.0	8	1	default	stdcall one arg, stores 1.0f via +0xe0 pointer
+006fbab0	100.0	20	4	default	int arg stored before float copy (fld/fstp order); other order gives 60%
+0070c630	100.0	8	1	default	thiscall int return, null/flag check
+00712b20	16.0	20	6	default	cdecl wrapper calling 0x73ef20 with (4,9,a,4); original keeps constant 4 in eax for first push, not matched
+00744ff0	100.0	8	1	default	thiscall, (end-begin)>>2 with null check
+00750930	100.0	15	2	default	stdcall member (this at [esp+4]); field offsets 0x4b0/0x4b4/0x4e8 (gap 0x30)
+00750950	100.0	8	1	default	stdcall member, same shape as vf7F
+00752880	100.0	8	1	default	thiscall, same shape as 00744ff0 at other offsets
+00760360	100.0	15	2	default	ctor: base ctor call on this, vtable store, field +0x10=0; base modelled as polymorphic 0x10-byte class so derived vptr is at 0
+0076a2c0	100.0	8	1	default	thiscall float compare with flag test
+0077ba00	24.0	25	8	default	0->7, 1->4, else 0; original sub/je/sub/jne chain not reproduced by if/return/switch forms
+0077bc70	100.0	10	1	default	thiscall forwarding (this,a,b) to global manager member, callee cleans
+007a5fc0	96.0	15	3	default	stdcall bit-30 test; original uses js for the sign test, ours jl
+007a5fe0	100.0	8	1	default	stdcall, bit-30 test and low 16 bits, else -1
+007ab400	100.0	8	1	default	thiscall, null-check returning this+0xe10 or arg+0x90
+00863390	100.0	10	1	default	ctor shape (base ctor call, vtable store, +0x60=0), same as 00760360
+008bc590	40.0	15	1	default	stdcall wrapper; original keeps a 16-byte frame (sub esp,0x10, store via eax=esp, ret 4), not reproduced

@@ -1,8 +1,10 @@
-// STATUS: 16.7% same as Wrap_ErrCode1: the original loads the first literal 4 into eax before pushing; immediate pushes do not
-// Wrap_ErrCode6Param: forwards (4, 6, arg, 4) to the shared error helper (cdecl).
-void __cdecl Err_CtorDtorHelper(int a, int b, int c, int d);
+// STATUS: MATCH
+// The last argument is a 4-byte tag struct passed by value (no user copy ctor) -> mov eax,4; push eax.
+struct MemTag { int v; MemTag(int x) : v(x) {} };
+void Err_Ctor(int code, unsigned long p, MemTag n);
+void Err_CtorDtorHelper(int a, int b, int c, MemTag n);
 
 // FUNCTION: 00712b90
-void __cdecl Wrap_ErrCode6Param(int param_1) {
-  Err_CtorDtorHelper(4, 6, param_1, 4);
+void Wrap_ErrCode6Param(int p) {
+  Err_CtorDtorHelper(4, 6, p, MemTag(4));
 }

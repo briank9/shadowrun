@@ -9,7 +9,7 @@
 00bac524	100.0	15	1	/O1 /Gy	match first try (stdcall, bit test, two calls); timer shared with vf02 (info ran together)
 004090e0	60.0	34	4	/O2 /Gy	best: push 0 for 2nd arg (orig passes stale ecx after virtual call, no esi save); C cannot express it
 006842f0	20.0	19	4	/O2 /Gy	NOT matched: orig does push ecx then overwrites that slot with 0x6e (stack arg reuse); C variants give 8-20 percent
-00640380	20.0	6	1	/O2 /Gy	NOT matched: same push ecx + overwrite pattern as 006842f0 (0x26 instead of 0x6e)
+00640380	100.0	6	1	/O2 /Gy	g_allocator->Free(this, MemTag(imm)), MemTag by value w/ user copy ctor (fixed by orchestrator)
 005aa210	100.0	12	1	/O2 /Gy	match first try (base call then byte flag set); timer started with the PixelStorm info
 006e0050	0.0	10	0	-	not attempted: the symbol is 17 bytes (prologue only, sub esp 0xc4, and esp -16) but Ghidra shows a ~200-line body, so the symbol boundary looks wrong; too big for the budget
 00a4de30	100.0	5	1	/O2 /Gy	match first try (cdecl wrapper over IAT _vsnprintf, passes &arg)

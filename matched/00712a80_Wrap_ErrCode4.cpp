@@ -1,8 +1,9 @@
-// STATUS: 36.8% original loads the constant 4 into eax before the pushes (mov eax,4; push eax); push-immediate form does not match
-// Wrap_ErrCode4: cdecl wrapper calling the bad_alloc constructor helper with (4, 4, 0, 4).
-void __cdecl Bad_alloc_ctor4(unsigned a, unsigned b, unsigned c, unsigned d);
+// STATUS: MATCH
+// The last argument is a 4-byte tag struct passed by value (no user copy ctor) -> mov eax,4; push eax.
+struct MemTag { int v; MemTag(int x) : v(x) {} };
+void Err_CtorDtorHelper(int a, int b, int c, MemTag n);
 
 // FUNCTION: 00712a80
-void __cdecl Wrap_ErrCode4() {
-  Bad_alloc_ctor4(4u, 4u, 0u, 4u);
+void Wrap_ErrCode4() {
+  Err_CtorDtorHelper(4, 4, 0, MemTag(4));
 }

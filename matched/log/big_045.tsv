@@ -1,0 +1,3 @@
+008d7a80	100.0	23	1	default	dtor: vector-dtor-iterator over 0x70 elems (cookie p-0x10), base dtor
+008d82e0	100.0	11	1	default	dtor: vector-dtor-iterator over 4-byte elems (cookie p-4), base dtor
+00922b40	100.0	18	1	default	copy ctor; gap at +0xc = __int64 member at +0x10 alignment; InterlockedIncrement via ebx (dllimport)
