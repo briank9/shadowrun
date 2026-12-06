@@ -36,33 +36,7 @@ field	Netlib::TransferAuthorityResponseMessage	0xf64	byte	field_f64	copied from 
 field	Netlib::TransferAuthorityResponseMessage	0xf68	uint	field_f68	timeGetTime value in ctor
 field	Netlib::TransferAuthorityResponseMessage	0xf6c	uint	field_f6c	timeGetTime value in ctor
 
-struct	PCNetwork::GameUserCreateRequestMessage	0x138	Netlib::PipeMessage	base size 0x10 guessed from ctor 006832c0; sub-objects at 0x10 (0x48) and 0x60 (0x44, DyconetConnectionIndex vftable); size is a minimum
-field	PCNetwork::GameUserCreateRequestMessage	0x10	byte[0x48]	field_10	embedded sub-object (vftable at 0x10); byte 0x14 zeroed in ctor
-field	PCNetwork::GameUserCreateRequestMessage	0x58	uint	field_58	zeroed in ctor
-field	PCNetwork::GameUserCreateRequestMessage	0x5c	uint	field_5c	0x80000000 in ctor
-field	PCNetwork::GameUserCreateRequestMessage	0x60	byte[0x44]	field_60	embedded DyconetConnectionIndex (vftable at 0x60); byte 0x64 zeroed in ctor
-field	PCNetwork::GameUserCreateRequestMessage	0xa4	uint	field_a4	0x80000000 in ctor
-field	PCNetwork::GameUserCreateRequestMessage	0xa8	int	field_a8	4 in ctor
-field	PCNetwork::GameUserCreateRequestMessage	0xac	byte[0x40]	field_ac	zeroed in ctor (memset 0x40)
-field	PCNetwork::GameUserCreateRequestMessage	0xec	uint	field_ec	0x80000000 in ctor
-field	PCNetwork::GameUserCreateRequestMessage	0xf4	byte	field_f4	zeroed in ctor
-field	PCNetwork::GameUserCreateRequestMessage	0x134	uint	field_134	0x80000000 in ctor
 
-struct	PCNetwork::PartyDestinationRequestMessage	0x180	Netlib::PipeMessage	base size 0x10 guessed from ctor 00690530; embedded sub-objects at 0x10 (0x48), 0x68, 0xc8, 0x10c (0x44 each); size is a minimum
-field	PCNetwork::PartyDestinationRequestMessage	0x10	byte[0x48]	field_10	embedded sub-object (vftable at 0x10); 64-bit value read/written in vf01
-field	PCNetwork::PartyDestinationRequestMessage	0x58	uint	field_58	zeroed in ctor
-field	PCNetwork::PartyDestinationRequestMessage	0x5c	uint	field_5c	0x80000000 in ctor
-field	PCNetwork::PartyDestinationRequestMessage	0x60	int	field_60	2 in ctor; vf01 passes &this[0x60] to a bit read/write
-field	PCNetwork::PartyDestinationRequestMessage	0x64	int	field_64	3 in ctor
-field	PCNetwork::PartyDestinationRequestMessage	0x68	byte[0x44]	field_68	embedded KeyPair sub-object (vftable at 0x68); byte 0x6c zeroed in ctor
-field	PCNetwork::PartyDestinationRequestMessage	0xac	byte	field_ac	1 in ctor
-field	PCNetwork::PartyDestinationRequestMessage	0xb6	byte	field_b6	1 in ctor
-field	PCNetwork::PartyDestinationRequestMessage	0xc8	byte[0x44]	field_c8	embedded NetworkTrunkPortAddress sub-object (vftable at 0xc8); byte 0xcc zeroed in ctor
-field	PCNetwork::PartyDestinationRequestMessage	0x10c	byte[0x44]	field_10c	embedded NetworkAddress sub-object (vftable at 0x10c); byte 0x110 zeroed in ctor
-field	PCNetwork::PartyDestinationRequestMessage	0x150	byte	field_150	1 in ctor
-field	PCNetwork::PartyDestinationRequestMessage	0x178	int	field_178	4 in ctor
-field	PCNetwork::PartyDestinationRequestMessage	0x17c	uint	field_17c	0x80000000 in ctor
-method	00690610	Serialize	vf01: branches on archive mode (param_2+4 == 2 reads, otherwise writes) for each member
 
 struct	PCNetwork::PartyDestinationResponseMessage	0x10f0	Netlib::PipeMessage	base size 0x10 guessed from ctor ctor_dtor 00690ee0 (not decoded further); size is a minimum
 field	PCNetwork::PartyDestinationResponseMessage	0x10e8	int	field_10e8	compared with *piVar7 in a list-walk loop (pair with 0x10ec)
@@ -106,3 +80,39 @@ field	PixelStorm::Collider	0x94	int	field_94	zeroed in ctor
 field	PixelStorm::Collider	0x98	int	field_98	zeroed in ctor
 field	PixelStorm::Collider	0x9c	float	field_9c	0.2f in ctor (0x3e4ccccd)
 field	PixelStorm::Collider	0xa0	float	field_a0	6.0f in ctor (0x40c00000)
+# --- redo pass (field_usage fix) ---
+struct	PCNetwork::GameUserCreateRequestMessage	0x190	Netlib::PipeMessage	base PipeMessage 0x10; ctors 006832c0 and 0074c410 read; size is a minimum (last field 0x18c)
+field	PCNetwork::GameUserCreateRequestMessage	0x10	byte[0x48]	field_10	embedded UserIdentifier sub-object (vftable at 0x10)
+field	PCNetwork::GameUserCreateRequestMessage	0x58	uint	field_58	zeroed in ctor
+field	PCNetwork::GameUserCreateRequestMessage	0x5c	uint	field_5c	0x80000000 in ctor
+field	PCNetwork::GameUserCreateRequestMessage	0x60	byte[0x44]	field_60	embedded DyconetConnectionIndex sub-object (vftable at 0x60)
+field	PCNetwork::GameUserCreateRequestMessage	0xa4	uint	field_a4	0x80000000 in ctor
+field	PCNetwork::GameUserCreateRequestMessage	0xa8	int	field_a8	4 in ctor
+field	PCNetwork::GameUserCreateRequestMessage	0xac	byte[0x40]	field_ac	memset 0 in ctor
+field	PCNetwork::GameUserCreateRequestMessage	0xec	uint	field_ec	0x80000000 in ctor
+field	PCNetwork::GameUserCreateRequestMessage	0xf0	byte[0x44]	field_f0	embedded RaceIdentifier sub-object (vftable at 0xf0); byte 0xf4 zeroed in ctor
+field	PCNetwork::GameUserCreateRequestMessage	0x134	uint	field_134	0x80000000 in ctor (006832c0); copied from param in 0074c410
+field	PCNetwork::GameUserCreateRequestMessage	0x138	uint	field_138	0 in ctor (006832c0); copied from param 9 in 0074c410
+field	PCNetwork::GameUserCreateRequestMessage	0x13c	uint	field_13c	0 in ctor (006832c0); copied from param 10 in 0074c410
+field	PCNetwork::GameUserCreateRequestMessage	0x140	byte[0x44]	field_140	embedded DyconetConnectionIdentifier sub-object (vftable at 0x140); 16-dword copy from param in 0074c410
+field	PCNetwork::GameUserCreateRequestMessage	0x188	uint	field_188	0 in ctor (006832c0); copied from param in 0074c410
+field	PCNetwork::GameUserCreateRequestMessage	0x18c	uint	field_18c	0x80000000 in ctor (006832c0); copied from param in 0074c410
+struct	PCNetwork::PartyDestinationRequestMessage	0x182	Netlib::PipeMessage	base PipeMessage 0x10; ctors 00690530 and 00690700 read; size is a minimum (last field 0x181)
+field	PCNetwork::PartyDestinationRequestMessage	0x10	byte[0x48]	field_10	embedded UserIdentifier sub-object (vftable at 0x10)
+field	PCNetwork::PartyDestinationRequestMessage	0x58	uint	field_58	zeroed in ctor
+field	PCNetwork::PartyDestinationRequestMessage	0x5c	uint	field_5c	0x80000000 in ctor
+field	PCNetwork::PartyDestinationRequestMessage	0x60	int	field_60	2 in default ctor 00690530; vf01 passes &this[0x60] to a bit read/write
+field	PCNetwork::PartyDestinationRequestMessage	0x64	int	field_64	3 in default ctor 00690530
+field	PCNetwork::PartyDestinationRequestMessage	0x68	byte[0x44]	field_68	embedded KeyPair sub-object (vftable at 0x68)
+field	PCNetwork::PartyDestinationRequestMessage	0xac	byte[8]	field_ac	8-byte copy from param in ctor 00690700; byte 1 in default ctor 00690530
+field	PCNetwork::PartyDestinationRequestMessage	0xb4	short	field_b4	copied from param in ctor 00690700
+field	PCNetwork::PartyDestinationRequestMessage	0xb6	byte[8]	field_b6	8-byte copy from param in ctor 00690700; byte 1 in default ctor 00690530
+field	PCNetwork::PartyDestinationRequestMessage	0xbe	byte[8]	field_be	8-byte copy from param in ctor 00690700
+field	PCNetwork::PartyDestinationRequestMessage	0xc6	short	field_c6	copied from param in ctor 00690700
+field	PCNetwork::PartyDestinationRequestMessage	0xc8	byte[0x44]	field_c8	embedded NetworkTrunkPortAddress sub-object (vftable at 0xc8); byte 0xcc zeroed in default ctor
+field	PCNetwork::PartyDestinationRequestMessage	0x10c	byte[0x44]	field_10c	embedded NetworkAddress sub-object (vftable at 0x10c); byte 0x110 zeroed in default ctor
+field	PCNetwork::PartyDestinationRequestMessage	0x150	byte	field_150	1 in default ctor
+field	PCNetwork::PartyDestinationRequestMessage	0x178	int	field_178	4 in default ctor
+field	PCNetwork::PartyDestinationRequestMessage	0x17c	uint	field_17c	0x80000000 in default ctor
+field	PCNetwork::PartyDestinationRequestMessage	0x180	byte	field_180	copied from ctor param 8 in ctor 00690700
+field	PCNetwork::PartyDestinationRequestMessage	0x181	byte	field_181	copied from ctor param 9 in ctor 00690700

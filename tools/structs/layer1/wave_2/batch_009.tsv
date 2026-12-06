@@ -5,15 +5,6 @@ method	004d32b0	RenderLoop	vf01: waits on event 0x1c (500 ms), runs pool flush, 
 struct	Adept::SimThread	0x34	Generic::TriggeredThread	simulation thread; no own fields: all offsets used (0x14-0x24) lie inside the TriggeredThread range; size is the base size (minimum)
 method	004d9820	SimLoop	vf01: waits on event 0x1c (30 ms), runs the sim step and queue pumping, sets event 0x20
 
-struct	Generic::Spooler	0x70	Generic::TriggeredThread	spooler; hidden ctor 00491260 (filed as std::bad_alloc::ctor_dtor) runs base ctor, then sets event 0x1c, critical section 0x38, zeroes 0x34; base-range 0x20/0x24/0x28/0x2c/0x30 (handles, list head, VirtualAlloc block) not listed; size is a minimum (last field 0x6c)
-field	Generic::Spooler	0x34	int	field_34	zeroed in ctor
-field	Generic::Spooler	0x38	byte[0x18]	cs	CRITICAL_SECTION: InitializeCriticalSection in ctor, Enter/Leave in methods, Delete in dtor
-field	Generic::Spooler	0x58	void*	field_58	Mem alloc in ctor, freed in dtor
-field	Generic::Spooler	0x5c	int	field_5c	zeroed in ctor
-field	Generic::Spooler	0x60	bool	field_60	ctor param 5 flag; if set, ctor allocates 0x10000 bytes into 0x64
-field	Generic::Spooler	0x64	void*	field_64	0x10000 buffer when flag at 0x60 is set; freed in dtor
-field	Generic::Spooler	0x68	void*	field_68	buffer copied from ctor param 3; freed in dtor
-field	Generic::Spooler	0x6c	uint	field_6c	size from ctor param 4 (length of the buffer at 0x68)
 
 struct	IO::ReadThread	0x58	Generic::TriggeredThread	read thread; ctor not located in the index (004bda20 is the destructor body); DeleteCriticalSection on this+0x30 overlaps the base range 0x30-0x33, not listed; size is a minimum (last field 0x54)
 field	IO::ReadThread	0x54	void*	field_54	refcounted pointer (refcount at p-4, freed when it reaches 0 in dtor)
@@ -48,3 +39,13 @@ field	IO::BufferedFile	0x40	uint	field_40	zeroed in ctor; read as byte count in 
 method	00497470	FlushBuffer	vf0D: writes pending bytes from buffer at 0x38 when flag at 0x34 is set, then frees buffer
 
 struct	sr::CSrMessageBasedQosManager	0x36e1	Netlib::CMessageBasedQosManager	no own fields: ctor 00786ae0 only calls the base ctor and stores its vftable; offsets 0x36c4 and 0x36d8 used by methods lie inside the base range; size is the base size (minimum)
+# --- redo pass (field_usage fix) ---
+struct	Generic::Spooler	0x70	Generic::TriggeredThread	base TriggeredThread 0x34; ctor 00491260 (hidden) and dtor 00491410 read; base-range 0x1c/0x20/0x24/0x28/0x2c/0x30 not listed; size is a minimum (last field 0x6c)
+field	Generic::Spooler	0x34	int	field_34	zeroed in ctor
+field	Generic::Spooler	0x38	byte[0x18]	cs	CRITICAL_SECTION: InitializeCriticalSection in ctor, Enter/Leave in methods, Delete in dtor
+field	Generic::Spooler	0x58	void*	field_58	Mem alloc in ctor, freed in dtor
+field	Generic::Spooler	0x5c	int	field_5c	zeroed in ctor
+field	Generic::Spooler	0x60	bool	field_60	ctor param 5 flag; if set, ctor allocates 0x10000 bytes into 0x64
+field	Generic::Spooler	0x64	void*	field_64	0x10000 buffer when flag at 0x60 is set; freed in dtor
+field	Generic::Spooler	0x68	void*	field_68	buffer copied from ctor param 3; freed in dtor
+field	Generic::Spooler	0x6c	uint	field_6c	size from ctor param 4 (length of the buffer at 0x68)

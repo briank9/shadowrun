@@ -1,0 +1,144 @@
+# REDO batch 001 (complete specs, replace the old ones in wave_2/batch_002, batch_009, batch_013).
+# Helper fixed: uncovered offsets from misattributed functions are ignored (see comments).
+# Offsets below the base size belong to the base and are not listed.
+# sr::srPlayer: base Adept::Player (0x12c). Ctor 00784f30 (filed as std::bad_alloc::ctor_dtor) and dtor 00783ff0 (filed as Generic::Obfuscated::ctor_dtor) read. Size is a minimum (last field 0x544). Uncovered list entries above 0x548 (0x5e0, 0x720, 0x8e8, ...) come from std::bad_alloc::ctor_dtor 007f2dd0 and other functions, not srPlayer; ignored.
+struct	sr::srPlayer	0x548	Adept::Player	base Adept::Player 0x12c; ctor 00784f30 and dtor 00783ff0 read; size is a minimum (last field 0x544)
+field	sr::srPlayer	0x130	void*	vftable_130	PlayerIdentifier vftable, embedded object (ctor)
+field	sr::srPlayer	0x134	byte	field_134	zeroed in ctor
+field	sr::srPlayer	0x178	uint	field_178	zeroed in ctor
+field	sr::srPlayer	0x17c	uint	field_17c	0x80000000 in ctor
+field	sr::srPlayer	0x180	void*	vftable_180	PlayerIdentifier vftable, second embedded object (ctor)
+field	sr::srPlayer	0x184	byte	field_184	zeroed in ctor
+field	sr::srPlayer	0x1c8	int	field_1c8	zeroed in ctor
+field	sr::srPlayer	0x1cc	uint	field_1cc	0x80000000 in ctor
+field	sr::srPlayer	0x1d0	byte	field_1d0	zeroed in a method
+field	sr::srPlayer	0x1d8	uint	field_1d8	copied from global DAT_01277b08 in a method; zeroed in ctor
+field	sr::srPlayer	0x1dc	uint	field_1dc	copied from global DAT_01277b0c in a method; zeroed in ctor
+field	sr::srPlayer	0x1e0	byte	field_1e0	1 in ctor and in a method
+field	sr::srPlayer	0x1e8	void*	list_head_1e8	circular list sentinel, allocated in ctor, freed in dtor (same pattern as sr::ObjectManager 0x184)
+field	sr::srPlayer	0x1ec	int	list_count_1ec	zeroed in ctor and dtor
+field	sr::srPlayer	0x1f4	void*	list_head_1f4	circular list sentinel, allocated in ctor (ctor_dtor result stored at +0x1f4), its nodes freed in dtor
+field	sr::srPlayer	0x1f8	int	list_count_1f8	zeroed in ctor; dtor sets it to 0 after freeing the 0x1f4 list
+field	sr::srPlayer	0x200	double	time_200	copy of the game-time double (DAT_0126deec + 0x30) in a method
+field	sr::srPlayer	0x208	byte	field_208	zeroed in ctor
+field	sr::srPlayer	0x209	byte	field_209	zeroed in ctor
+field	sr::srPlayer	0x210	double	time_210	compared with game time in methods
+field	sr::srPlayer	0x218	byte	field_218	zeroed in ctor
+field	sr::srPlayer	0x219	byte	field_219	zeroed in ctor
+field	sr::srPlayer	0x21a	byte	field_21a	zeroed in ctor
+field	sr::srPlayer	0x21c	int	index_21c	-1 in ctor
+field	sr::srPlayer	0x220	byte	field_220	zeroed in ctor
+field	sr::srPlayer	0x221	byte	field_221	zeroed in ctor
+field	sr::srPlayer	0x224	void*	wstr_224	WString buffer (WString_Assign; refcount at -4 in dtor)
+field	sr::srPlayer	0x228	uint[2]	pair_228	8 bytes; zeroed in ctor, set from param in vf2F, returned by address in vf30
+field	sr::srPlayer	0x230	int	index_230	-1 in ctor
+field	sr::srPlayer	0x234	int	field_234	zeroed in ctor
+field	sr::srPlayer	0x238	byte	field_238	zeroed in ctor
+field	sr::srPlayer	0x239	byte	field_239	zeroed in ctor
+field	sr::srPlayer	0x23a	byte	field_23a	zeroed in ctor
+field	sr::srPlayer	0x23b	byte	field_23b	zeroed in ctor
+field	sr::srPlayer	0x23c	byte	field_23c	zeroed in ctor
+field	sr::srPlayer	0x240	uint	field_240	zeroed in ctor
+field	sr::srPlayer	0x244	int	field_244	zeroed in ctor
+field	sr::srPlayer	0x248	int	refcount_248	zeroed in ctor; decremented in a method
+field	sr::srPlayer	0x24c	byte	field_24c	zeroed in ctor
+field	sr::srPlayer	0x250	float	field_250	0x4479c000 (999.0f) in ctor, compared to 999.0 in a method
+field	sr::srPlayer	0x258	double	field_258	8 bytes copied from game time in a method
+field	sr::srPlayer	0x260	uint[3]	triple_260	copied from global DAT_01279040 in ctor (static init once)
+field	sr::srPlayer	0x26c	uint[3]	triple_26c	copied from global DAT_01279060 in ctor (static init once)
+field	sr::srPlayer	0x278	int	index_278	-1 in ctor; slot released in dtor (Slot_DecrementRefAt)
+field	sr::srPlayer	0x280	double	field_280	zeroed in ctor
+field	sr::srPlayer	0x288	uint	field_288	zeroed in ctor
+field	sr::srPlayer	0x28c	int	field_28c	zeroed in ctor
+field	sr::srPlayer	0x290	double	time_290	zeroed in ctor; set to game time in a method
+field	sr::srPlayer	0x298	byte	field_298	zeroed in ctor
+field	sr::srPlayer	0x299	byte	field_299	zeroed in ctor
+field	sr::srPlayer	0x29a	byte	field_29a	zeroed in ctor
+field	sr::srPlayer	0x29c	float	field_29c	compared as float in a method
+field	sr::srPlayer	0x2a0	double	time_2a0	set to game time in a method
+field	sr::srPlayer	0x2a8	double	field_2a8	set in a method
+field	sr::srPlayer	0x2b0	double	field_2b0	set in a method
+field	sr::srPlayer	0x2b8	double	field_2b8	zeroed in ctor; read in a method
+field	sr::srPlayer	0x2c0	int	slot_2c0	-1 in ctor; Slots_ClearIfMatchId in dtor
+field	sr::srPlayer	0x2c4	int	slot_2c4	-1 in ctor; Slots_ClearIfMatchId in dtor
+field	sr::srPlayer	0x2c8	int	slot_2c8	-1 in ctor; Slots_ClearIfMatchId in dtor
+field	sr::srPlayer	0x2cc	int	field_2cc	set from a list record in a method
+field	sr::srPlayer	0x2d4	void*	vec_begin	vector of pointers, each freed in dtor (Mem_FreeOrRelease)
+field	sr::srPlayer	0x2d8	void*	vec_end	vector end (dtor loop)
+field	sr::srPlayer	0x2dc	void*	vec_capacity	vector capacity, zeroed in dtor
+field	sr::srPlayer	0x2e0	int	field_2e0	zeroed in ctor
+field	sr::srPlayer	0x2e4	Handle	hRef_2e4	handle into g_HandleTable, zeroed in ctor and validated in methods
+field	sr::srPlayer	0x2e8	byte[0x10]	arr_2e8	2 x 8-byte {char* buffer (10 bytes), int size}; destroyed with Wrap_FreeMemberPtr in dtor
+field	sr::srPlayer	0x2f8	byte[0x10]	arr_2f8	2 x 8-byte {char* buffer (9 bytes), int size}; destroyed with Wrap_FreeMemberPtr in dtor
+field	sr::srPlayer	0x308	byte[0x30]	rec_308	6 x 8-byte records (int id, int flag); ctor sets id -1 and flag -1 or 0 (same pattern as rec_338)
+field	sr::srPlayer	0x338	byte[0x30]	rec_338	6 x 8-byte records (int id, int flag); each id set to -1 in methods
+field	sr::srPlayer	0x368	byte[0x30]	rec_368	copy of rec_338 records (same layout, offset +0x30)
+field	sr::srPlayer	0x398	int	field_398	zeroed in ctor
+field	sr::srPlayer	0x3a0	int	field_3a0	zeroed in ctor
+field	sr::srPlayer	0x3a4	byte	field_3a4	byte array base for index writes (in_ECX[idx + 0x3a4] = 7 in ctor and a method)
+field	sr::srPlayer	0x3a5	byte	field_3a5	set in a method
+field	sr::srPlayer	0x3a8	int[16]	arr_3a8	zeroed in ctor and shifted in ctor
+field	sr::srPlayer	0x428	byte[0x10]	arr_428	2 x 8-byte {void* data, int count}; destroyed in dtor (LAB_0072ee30)
+field	sr::srPlayer	0x43c	int	field_43c	zeroed in ctor
+field	sr::srPlayer	0x440	uint	field_440	copied to 0x454 in ctor
+field	sr::srPlayer	0x444	byte	field_444	1 in ctor
+field	sr::srPlayer	0x448	void*	vftable_448	embedded ObfuscatedTypeOf<int> vftable (ctor and dtor)
+field	sr::srPlayer	0x44c	int	key_44c	Bitset key (Bitset_ClearForKey in dtor, Ordinal_5021 arg in ctor)
+field	sr::srPlayer	0x450	int	field_450	Bitset value; Ordinal_5021 arg in ctor
+field	sr::srPlayer	0x454	int	field_454	copy of 0x440 in ctor
+field	sr::srPlayer	0x458	byte	field_458	zeroed in ctor
+field	sr::srPlayer	0x460	int[0x27]	arr_460	zeroed in ctor (39 ints)
+field	sr::srPlayer	0x4fc	byte[3]	flags_4fc	zeroed in ctor
+field	sr::srPlayer	0x500	int[0x12]	arr_500	zeroed in ctor (18 ints)
+
+# sr::srPlayer ends at 0x548. Gap 0x3e8-0x427 is written by the ctor loop but no single owner is clear; left unnamed.
+
+# Generic::Spooler: base Generic::TriggeredThread (0x34). Hidden ctor 00491260 (filed as std::bad_alloc::ctor_dtor) read. Uncovered offsets 0x70-0x1b0 (stride 0x10) come from other functions (e.g. CriticalList_Destroy, 00486f50, and free functions in Shadowrun_exe_0006.c), not Spooler; ignored. Size is a minimum (last field 0x6c).
+struct	Generic::Spooler	0x70	Generic::TriggeredThread	base TriggeredThread 0x34; ctor 00491260 (hidden) and dtor 00491410 read; base-range 0x1c/0x20/0x24/0x28/0x2c/0x30 not listed; size is a minimum (last field 0x6c)
+field	Generic::Spooler	0x34	int	field_34	zeroed in ctor
+field	Generic::Spooler	0x38	byte[0x18]	cs	CRITICAL_SECTION: InitializeCriticalSection in ctor, Enter/Leave in methods, Delete in dtor
+field	Generic::Spooler	0x58	void*	field_58	Mem alloc in ctor, freed in dtor
+field	Generic::Spooler	0x5c	int	field_5c	zeroed in ctor
+field	Generic::Spooler	0x60	bool	field_60	ctor param 5 flag; if set, ctor allocates 0x10000 bytes into 0x64
+field	Generic::Spooler	0x64	void*	field_64	0x10000 buffer when flag at 0x60 is set; freed in dtor
+field	Generic::Spooler	0x68	void*	field_68	buffer copied from ctor param 3; freed in dtor
+field	Generic::Spooler	0x6c	uint	field_6c	size from ctor param 4 (length of the buffer at 0x68)
+
+# PCNetwork::GameUserCreateRequestMessage: base Netlib::PipeMessage (0x10). Hidden ctors read: 006832c0 (filed as Netlib::UserIdentifier::ctor_dtor) and 0074c410 (filed as Netlib::Moniker::ctor_dtor). Size is a minimum (last field 0x18c). Offsets 0x4/0x8/0xc are the base and not listed.
+struct	PCNetwork::GameUserCreateRequestMessage	0x190	Netlib::PipeMessage	base PipeMessage 0x10; ctors 006832c0 and 0074c410 read; size is a minimum (last field 0x18c)
+field	PCNetwork::GameUserCreateRequestMessage	0x10	byte[0x48]	field_10	embedded UserIdentifier sub-object (vftable at 0x10)
+field	PCNetwork::GameUserCreateRequestMessage	0x58	uint	field_58	zeroed in ctor
+field	PCNetwork::GameUserCreateRequestMessage	0x5c	uint	field_5c	0x80000000 in ctor
+field	PCNetwork::GameUserCreateRequestMessage	0x60	byte[0x44]	field_60	embedded DyconetConnectionIndex sub-object (vftable at 0x60)
+field	PCNetwork::GameUserCreateRequestMessage	0xa4	uint	field_a4	0x80000000 in ctor
+field	PCNetwork::GameUserCreateRequestMessage	0xa8	int	field_a8	4 in ctor
+field	PCNetwork::GameUserCreateRequestMessage	0xac	byte[0x40]	field_ac	memset 0 in ctor
+field	PCNetwork::GameUserCreateRequestMessage	0xec	uint	field_ec	0x80000000 in ctor
+field	PCNetwork::GameUserCreateRequestMessage	0xf0	byte[0x44]	field_f0	embedded RaceIdentifier sub-object (vftable at 0xf0); byte 0xf4 zeroed in ctor
+field	PCNetwork::GameUserCreateRequestMessage	0x134	uint	field_134	0x80000000 in ctor (006832c0); copied from param in 0074c410
+field	PCNetwork::GameUserCreateRequestMessage	0x138	uint	field_138	0 in ctor (006832c0); copied from param 9 in 0074c410
+field	PCNetwork::GameUserCreateRequestMessage	0x13c	uint	field_13c	0 in ctor (006832c0); copied from param 10 in 0074c410
+field	PCNetwork::GameUserCreateRequestMessage	0x140	byte[0x44]	field_140	embedded DyconetConnectionIdentifier sub-object (vftable at 0x140); 16-dword copy from param in 0074c410
+field	PCNetwork::GameUserCreateRequestMessage	0x188	uint	field_188	0 in ctor (006832c0); copied from param in 0074c410
+field	PCNetwork::GameUserCreateRequestMessage	0x18c	uint	field_18c	0x80000000 in ctor (006832c0); copied from param in 0074c410
+
+# PCNetwork::PartyDestinationRequestMessage: base Netlib::PipeMessage (0x10). Hidden ctors read: 00690530 (default, filed as Netlib::UserIdentifier::ctor_dtor) and 00690700 (copy, filed as Netlib::Moniker::ctor_dtor). Size is a minimum (last field 0x181).
+struct	PCNetwork::PartyDestinationRequestMessage	0x182	Netlib::PipeMessage	base PipeMessage 0x10; ctors 00690530 and 00690700 read; size is a minimum (last field 0x181)
+field	PCNetwork::PartyDestinationRequestMessage	0x10	byte[0x48]	field_10	embedded UserIdentifier sub-object (vftable at 0x10)
+field	PCNetwork::PartyDestinationRequestMessage	0x58	uint	field_58	zeroed in ctor
+field	PCNetwork::PartyDestinationRequestMessage	0x5c	uint	field_5c	0x80000000 in ctor
+field	PCNetwork::PartyDestinationRequestMessage	0x60	int	field_60	2 in default ctor 00690530; vf01 passes &this[0x60] to a bit read/write
+field	PCNetwork::PartyDestinationRequestMessage	0x64	int	field_64	3 in default ctor 00690530
+field	PCNetwork::PartyDestinationRequestMessage	0x68	byte[0x44]	field_68	embedded KeyPair sub-object (vftable at 0x68)
+field	PCNetwork::PartyDestinationRequestMessage	0xac	byte[8]	field_ac	8-byte copy from param in ctor 00690700; byte 1 in default ctor 00690530
+field	PCNetwork::PartyDestinationRequestMessage	0xb4	short	field_b4	copied from param in ctor 00690700
+field	PCNetwork::PartyDestinationRequestMessage	0xb6	byte[8]	field_b6	8-byte copy from param in ctor 00690700; byte 1 in default ctor 00690530
+field	PCNetwork::PartyDestinationRequestMessage	0xbe	byte[8]	field_be	8-byte copy from param in ctor 00690700
+field	PCNetwork::PartyDestinationRequestMessage	0xc6	short	field_c6	copied from param in ctor 00690700
+field	PCNetwork::PartyDestinationRequestMessage	0xc8	byte[0x44]	field_c8	embedded NetworkTrunkPortAddress sub-object (vftable at 0xc8); byte 0xcc zeroed in default ctor
+field	PCNetwork::PartyDestinationRequestMessage	0x10c	byte[0x44]	field_10c	embedded NetworkAddress sub-object (vftable at 0x10c); byte 0x110 zeroed in default ctor
+field	PCNetwork::PartyDestinationRequestMessage	0x150	byte	field_150	1 in default ctor
+field	PCNetwork::PartyDestinationRequestMessage	0x178	int	field_178	4 in default ctor
+field	PCNetwork::PartyDestinationRequestMessage	0x17c	uint	field_17c	0x80000000 in default ctor
+field	PCNetwork::PartyDestinationRequestMessage	0x180	byte	field_180	copied from ctor param 8 in ctor 00690700
+field	PCNetwork::PartyDestinationRequestMessage	0x181	byte	field_181	copied from ctor param 9 in ctor 00690700
