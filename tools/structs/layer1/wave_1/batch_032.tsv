@@ -94,65 +94,6 @@ field	Netlib::Conduit	0x174c	int	field_174c	0x80000000 in ctor
 field	Netlib::Conduit	0x1768	Netlib::MessagePipe	pipe	embedded; ctor calls MessagePipe::ctor_dtor on this+0x1768 (size 0x807d, ends 0x97e5); ctor also stores this at 0x97e0 (inside the pipe range, not listed separately)
 field	Netlib::Conduit	0x97f8	byte	byte_97f8	zeroed in ctor
 field	Netlib::Conduit	0x97f9	byte	byte_97f9	zeroed in ctor
-struct	Netlib::KeyPair	0x1c0	Netlib::Moniker	size 0x1c0 by review (Claude): real ctor 0067cda0 (filed as UserIdentifier::ctor_dtor) writes up to 0x16c; AdvertisedGameMessage and LiveConnection embed a 0x1c0-byte KeyPair. Old 0x15fc came from misfiled functions. size is a minimum (last field 0x15f8); base size 0x50; ctor not identified; fields from method use; 0x320-0x358 dropped (zeroed/doubles written by misfiled ctor 006f25e0, real class sr::DSManager); offsets above 0x100000 ignored (uncovered 0xa4 0xe8 0x118 0x160-0x16c had no access line)
-field	Netlib::KeyPair	0x50	byte[8]	field_50	8-byte value read in methods
-field	Netlib::KeyPair	0x58	uint	field_58	zeroed
-field	Netlib::KeyPair	0x5c	int	field_5c	0x80000000 in ctor
-field	Netlib::KeyPair	0x60	uint	field_60	zeroed
-field	Netlib::KeyPair	0x64	int	field_64	0x80000000 in ctor
-field	Netlib::KeyPair	0x68	uint	field_68	zeroed
-field	Netlib::KeyPair	0x6c	uint	field_6c	zeroed
-field	Netlib::KeyPair	0x70	uint	field_70	zeroed
-field	Netlib::KeyPair	0x74	int	field_74	0x80000000 in ctor
-field	Netlib::KeyPair	0x78	uint	field_78	0x16 in ctor
-field	Netlib::KeyPair	0x7c	uint	field_7c	zeroed
-field	Netlib::KeyPair	0x80	uint	field_80	zeroed
-field	Netlib::KeyPair	0x84	uint	field_84	zeroed
-field	Netlib::KeyPair	0x88	uint	field_88	zeroed
-field	Netlib::KeyPair	0x8c	uint	field_8c	zeroed
-field	Netlib::KeyPair	0x90	uint	field_90	zeroed
-field	Netlib::KeyPair	0x94	uint	field_94	zeroed
-field	Netlib::KeyPair	0x98	int	field_98	incremented in a method
-field	Netlib::KeyPair	0xa8	uint	field_a8	zeroed
-field	Netlib::KeyPair	0xb4	uint	field_b4	base of 0xc4-byte records (index from 0xc8)
-field	Netlib::KeyPair	0xb8	int	field_b8	0x80000000 in ctor
-field	Netlib::KeyPair	0xbc	uint	field_bc	zeroed
-field	Netlib::KeyPair	0xc0	void*	field_c0	DyconetConnectionIdentifier vftable stored in a KeyPair-named function (may be a misfiled object)
-field	Netlib::KeyPair	0xc4	byte	field_c4	set 0 in the same function
-field	Netlib::KeyPair	0xc8	int	field_c8	record counter, incremented
-field	Netlib::KeyPair	0xcc	int	field_cc	0x80000000 in ctor
-field	Netlib::KeyPair	0xd0	uint	field_d0	4 in ctor
-field	Netlib::KeyPair	0xd4	int	field_d4	0x80000000 in ctor
-field	Netlib::KeyPair	0xd8	byte	field_d8	set 0 or 1
-field	Netlib::KeyPair	0xe2	byte	field_e2	set 1
-field	Netlib::KeyPair	0xec	uint	field_ec	set to 1
-field	Netlib::KeyPair	0xf0	uint	field_f0	1 or 3 in ctor
-field	Netlib::KeyPair	0xf4	uint	field_f4	zeroed
-field	Netlib::KeyPair	0xf8	void*	field_f8	pointer to this+4 (self reference)
-field	Netlib::KeyPair	0xfc	uint	field_fc	zeroed
-field	Netlib::KeyPair	0x108	uint	field_108	zeroed
-field	Netlib::KeyPair	0x10c	int	field_10c	zeroed or 0x80000000
-field	Netlib::KeyPair	0x110	uint	field_110	zeroed
-field	Netlib::KeyPair	0x114	uint	field_114	zeroed
-field	Netlib::KeyPair	0x11c	uint	field_11c	zeroed
-field	Netlib::KeyPair	0x120	uint	field_120	0 or 4 in ctor
-field	Netlib::KeyPair	0x124	int	field_124	0x80000000 in ctor
-field	Netlib::KeyPair	0x128	uint	field_128	zeroed
-field	Netlib::KeyPair	0x12c	int	field_12c	zeroed
-field	Netlib::KeyPair	0x130	uint	field_130	zeroed
-field	Netlib::KeyPair	0x134	uint	field_134	zeroed
-field	Netlib::KeyPair	0x138	uint	field_138	zeroed
-field	Netlib::KeyPair	0x154	byte	field_154	set 0 or 1
-field	Netlib::KeyPair	0x15e	byte	field_15e	set 1
-field	Netlib::KeyPair	0x170	ushort	field_170	zeroed
-field	Netlib::KeyPair	0x178	void*	field_178	DyconetConnectionIndex vftable stored
-field	Netlib::KeyPair	0x17c	uint	field_17c	4 in ctor
-field	Netlib::KeyPair	0x180	int	field_180	0x80000000 in ctor
-field	Netlib::KeyPair	0x1a4	uint	field_1a4	4 in ctor
-field	Netlib::KeyPair	0x1a8	int	field_1a8	0x80000000 in ctor
-field	Netlib::KeyPair	0x1b0	byte[8]	field_1b0	zeroed (8 bytes)
-field	Netlib::KeyPair	0x1b8	uint	field_1b8	3 in ctor
-field	Netlib::KeyPair	0x1bc	int	field_1bc	4 or 0x80000000 in ctor
 struct	Netlib::NetworkAddress	0x74	Netlib::Moniker	review (Claude): 0x74 exact-by-embedding (KeyPair ctor 0067cda0: 0xa4..0x118).
 field	Netlib::NetworkAddress	0x44	byte	field_44	set 1 in both embedded copies (KeyPair 0xe8 / 0xa0)
 field	Netlib::NetworkAddress	0x6c	uint	field_6c	set 4 in both embedded copies
@@ -163,3 +104,16 @@ struct	Netlib::PortAddress	0x50	Netlib::Moniker	review (Claude): real ctor 0042e
 field	Netlib::PortAddress	0x44	uint	field_44	ctor param 2
 field	Netlib::PortAddress	0x48	uint	field_48	ctor param 3
 field	Netlib::PortAddress	0x4c	uint	field_4c	ctor param 4
+# --- redo pass (field_usage fix) ---
+struct	Netlib::KeyPair	0x1c0	Netlib::Moniker	exact size 0x1c0 (real ctor 0067cda0, filed as UserIdentifier::ctor_dtor, embedded twice as 0x1c0). Layout proven by copy ctors 00691140 / 00453210 (filed as Moniker::ctor_dtor, store KeyPair::vftable last). Embeds NetworkTrunkPortAddress 0x60, NetworkAddress 0xa4, UserIdentifier 0x118 (0x50, nonce at 0x160). Ignored: offsets from misfiled functions building other classes (0067ce20=PCNetwork::PartyStateTransaction, 006f25e0=sr::DSManager, 004174a0 etc per ctor_index.tsv) incl. old 0x178 DyconetConnectionIndex, 0x1ac+; 0x64 0xe8 0x110 0x114 lie inside the embedded address objects; 0x171-0x1bf not written by ctor/copy ctor (unknown)
+field	Netlib::KeyPair	0x44	byte[8]	field_44	byte 0x44 = 1 in ctor; qword copied
+field	Netlib::KeyPair	0x4c	ushort	field_4c	word copied
+field	Netlib::KeyPair	0x4e	byte[8]	field_4e	byte 0x4e = 1 in ctor; qword copied
+field	Netlib::KeyPair	0x56	byte[8]	field_56	qword copied
+field	Netlib::KeyPair	0x5e	ushort	field_5e	word copied
+field	Netlib::KeyPair	0x60	Netlib::NetworkTrunkPortAddress	trunkPortAddress	NetworkTrunkPortAddress::vftable stored here in ctor; size 0x44
+field	Netlib::KeyPair	0xa4	Netlib::NetworkAddress	networkAddress	NetworkAddress::vftable stored here in ctor; size 0x74
+field	Netlib::KeyPair	0x118	Netlib::UserIdentifier	userIdentifier	embedded UserIdentifier (vftable at 0x118, 0x10 dwords copied to 0x11c, nonce at 0x160/0x164 = 0 / 0x80000000 in ctor)
+field	Netlib::KeyPair	0x168	byte	field_168	0 in ctor; copied
+field	Netlib::KeyPair	0x16c	uint	field_16c	3 in ctor; copied
+field	Netlib::KeyPair	0x170	byte	field_170	copied in copy ctor 00691140 (last field written)

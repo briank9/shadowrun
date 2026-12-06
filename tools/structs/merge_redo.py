@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """merge_redo.py - put redo-pass specs back into their original batch files.
 
-Usage: python3 -I tools/structs/merge_redo.py <wave dir> [--write]
+Usage: python3 -I tools/structs/merge_redo.py <wave dir> [--write] [--only batch_NNN]
+--only: merge just that redo file. ALWAYS use it for a later redo in a wave that was already merged: without it every
+redo/*.tsv is re-applied and old (pre-review) specs come back (happened 2026-12-05, caught and reverted).
 For every class with a struct line in <wave dir>/redo/*.tsv: its struct/field lines and its method lines (methods whose
 address belongs to that class's functions) are removed from the original <wave dir>/batch_NNN.tsv and the redo lines
 are appended there, so ApplyStructs (which reads <wave dir>/*.tsv only) sees one spec per class. Dry run without --write.
@@ -16,7 +18,8 @@ def main():
         if '::' in r['name']:
             owner[r['address'].lower()] = r['name'].rsplit('::', 1)[0]
     redo = {}    # class -> lines
-    for fn in sorted(glob.glob(os.path.join(wd, 'redo', '*.tsv'))):
+    only = sys.argv[sys.argv.index('--only') + 1] if '--only' in sys.argv else None
+    for fn in sorted(glob.glob(os.path.join(wd, 'redo', (only + '.tsv') if only else '*.tsv'))):
         cur = None
         for l in open(fn, encoding='utf-8'):
             p = l.rstrip('\n').split('\t')
