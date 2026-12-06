@@ -205,3 +205,13 @@ Recommended: separate STANDARD Windows account `decomp` for agents + SSH (contai
   search on ~20 small functions (RTM vs SP1, /O1 /O2 /Oy /Ob /GS /EHsc, /Gy) -> FIRST MATCH. Layer 2 (not blocking):
   retype misfiled functions' `this` from ctor_index.tsv (e.g. 0067cda0 is KeyPair's ctor but typed UserIdentifier),
   HUD field types, method name consistency (ScalarDtor/ScalarDeletingDtor/Destructor).
+- 2026-12-05 SESSION END (user: save here). User is downloading VS2005 (not installed yet - checked: no cl.exe in VM).
+  VM facts: Parallels "Windows 11" {7c5bd206-97a9-4f2d-86e8-824d1d27cb43}, ARM64 (x86 cl.exe runs under emulation),
+  Mac home shared as Z: -> repo = Z:\shadowrun-decomp; run commands with prlctl exec <uuid> cmd /c "...".
+  VM can stay ON during Ghidra struct runs now (peak ~0.6 GB).
+  Install advice given: Custom setup, Visual C++ only (+ Platform SDK); keep SP1 (VS80sp1) installer but do not install
+  yet (test RTM first, then SP1). The game folder has no compiler/runtime (CRT is static in the exe).
+  RESUME (user says "VS2005 is installed"): 1) cl.exe hookup script (Mac writes .c -> prlctl exec cl /c /Gy ... in Z: ->
+  compare.py on Mac), 2) S3 flag search on ~20 small functions -> first match, 3) USER GOAL: match a few percent to MEASURE
+  speed - stratified random sample by function size (~1-2% of 17,339), time per bucket, 4) extrapolate total decomp time
+  (low/high) per size bucket.
