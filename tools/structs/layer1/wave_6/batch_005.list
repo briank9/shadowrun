@@ -1,0 +1,3 @@
+# wave 6 batch 005: 1 classes. Output: tools/structs/layer1/wave_6/batch_005.tsv
+class sr::srGameTypeSP	20 methods	direct bases: sr::srGameType@0x0
+  base sr::srGameType at 0x0: SPEC size 0x398 (its base gaia::gaiaGameType) in tools/structs/layer1/wave_5/batch_003.tsv

@@ -1,0 +1,142 @@
+# Struct spec, layer 1, wave 6 batch 004. Format as adept_entity.tsv.
+# Evidence: field_usage.py, method bodies, ctor/dtor (HIDDEN ctors read from their PlayerIdentifier::ctor_dtor addresses).
+# Base-first: own fields start at the base SPEC size (sr::Tech 0x48, sr::srGameType 0x398). Nothing inside a base range is listed.
+struct	sr::Reflexes	0x4c	sr::Tech	base sr::Tech (spec 0x48) at 0x00; own fields from 0x48; size is a minimum (last field 0x48); no own ctor found (vftable stored in vf00 dtor); offsets 0x2c/0x3c/0x40/0x44 used by methods lie inside Tech's range and are not listed
+field	sr::Reflexes	0x48	float	field_48	countdown: active while > 0 (checked with bool 0x2c), decremented by a float parameter in one method
+
+struct	sr::Smartlink	0x80	sr::Tech	base sr::Tech (spec 0x48) at 0x00; own fields from 0x4c; size is a minimum (last field 0x7c); dtor = 00873880 (sr::Smartlink::ctor_dtor)
+field	sr::Smartlink	0x4c	Handle	hdl_4c	handle, validated against g_HandleTable in several methods; zeroed in dtor
+field	sr::Smartlink	0x54	bool	flag_54	selects ptr_58 (set) or hdl_5c (clear); dtor clears it
+field	sr::Smartlink	0x58	void*	ptr_58	released via vfunc +4 when flag_54 is set; zeroed in dtor
+field	sr::Smartlink	0x5c	Handle	hdl_5c	released via Handle_GetValueIfValid when flag_54 is clear; zeroed in dtor
+field	sr::Smartlink	0x60	bool	flag_60	selects ptr_64 (set) or hdl_68 (clear); dtor clears it
+field	sr::Smartlink	0x64	void*	ptr_64	released via vfunc +4 when flag_60 is set; zeroed in dtor
+field	sr::Smartlink	0x68	Handle	hdl_68	released via Handle_GetValueIfValid when flag_60 is clear; zeroed in dtor
+field	sr::Smartlink	0x6c	bool	flag_6c	tested in one method
+field	sr::Smartlink	0x70	Handle	hdl_70	handle validated and released (vfunc +0x1c) in dtor
+field	sr::Smartlink	0x74	int	field_74	set from the handle's object +4 in one method
+field	sr::Smartlink	0x78	float	field_78	value adjusted by a float parameter (times 5.0 in one method)
+field	sr::Smartlink	0x7c	float	field_7c	accumulates product of object float +0xfc, field_78 and a parameter
+
+struct	sr::Vision	0x88	sr::Tech	base sr::Tech (spec 0x48) at 0x00; own fields from 0x48; size is a minimum (last field Handle at 0x84); ctor = 00870ba0 (dtor 00870c70, both sr::Vision::ctor_dtor)
+field	sr::Vision	0x48	int	field_48	zeroed in ctor; incremented in 3 methods
+field	sr::Vision	0x50	void*	ptr_50	allocated in ctor (std::bad_alloc::ctor_dtor result), replaced in methods, freed in dtor
+field	sr::Vision	0x54	int	field_54	zeroed in ctor; decremented in 2 methods
+field	sr::Vision	0x58	void*	ptr_58	zeroed in ctor; stored into a node in one method
+field	sr::Vision	0x5c	void*	ptr_5c	ctor = this+0x64 (self-pointer into this struct); swapped with ptr_60 in methods
+field	sr::Vision	0x60	void*	ptr_60	ctor = this+0x74 (self-pointer into this struct); swapped with ptr_5c in methods
+field	sr::Vision	0x64	void*	field_64	zeroed in ctor; end of the ptr_5c self-pointer target
+field	sr::Vision	0x68	int	field_68	zeroed in ctor
+field	sr::Vision	0x6c	void*	ptr_6c	zeroed in ctor; freed in dtor when nonzero
+field	sr::Vision	0x70	int	field_70	zeroed in ctor
+field	sr::Vision	0x74	int	field_74	zeroed in ctor; target of ptr_60
+field	sr::Vision	0x78	int	field_78	zeroed in ctor
+field	sr::Vision	0x7c	void*	ptr_7c	zeroed in ctor; freed in dtor when nonzero
+field	sr::Vision	0x80	int	field_80	zeroed in ctor
+field	sr::Vision	0x84	Handle	hdl_84	handle; released via g_HandleTable in dtor
+
+struct	sr::Zoom	0x48	sr::Tech	base sr::Tech (spec 0x48) at 0x00; no own fields seen (methods vf00 dtor and vf01 forward to Tech only); size is the base size
+
+struct	sr::srGameTypeCTF	0x498	sr::srGameType	base sr::srGameType (spec 0x398) at 0x00; own fields from 0x398; size is a minimum (last field 0x494); ctor = 00767880 (HIDDEN, filed as Adept::PlayerIdentifier::ctor_dtor), dtor = 00767b50; a second vftable is stored at 0x448 (secondary base or embedded object, not described)
+field	sr::srGameTypeCTF	0x398	float	field_398	zeroed in ctor; compared as float in one method
+field	sr::srGameTypeCTF	0x39c	int	field_39c	ctor 0xfe
+field	sr::srGameTypeCTF	0x3a0	uint[12]	field_3a0	ctor sets all 12 dwords to the sentinel pair DAT_01277b08/0c (Obf_StoreEncodedValue block)
+field	sr::srGameTypeCTF	0x3e8	double	field_3e8	used in 4 methods (compared with a constant)
+field	sr::srGameTypeCTF	0x3f0	bool	flag_3f0	ctor 0; tested in 3 methods
+field	sr::srGameTypeCTF	0x3f1	bool	flag_3f1	ctor 0; set 1 in 6 methods
+field	sr::srGameTypeCTF	0x3f2	bool	flag_3f2	ctor 0; set 1 in 2 methods
+field	sr::srGameTypeCTF	0x3f3	bool	flag_3f3	ctor 0; cleared in dtor path
+field	sr::srGameTypeCTF	0x3f8	double	field_3f8	ctor 0; compared with a constant in 2 methods
+field	sr::srGameTypeCTF	0x400	bool	flag_400	ctor 0
+field	sr::srGameTypeCTF	0x401	bool	flag_401	ctor 0
+field	sr::srGameTypeCTF	0x402	bool	flag_402	ctor 0
+field	sr::srGameTypeCTF	0x403	bool	flag_403	cleared in 2 methods
+field	sr::srGameTypeCTF	0x404	bool	flag_404	cleared in 2 methods
+field	sr::srGameTypeCTF	0x405	bool	flag_405	ctor 0
+field	sr::srGameTypeCTF	0x408	Handle	hdl_408	handle validated in 8 methods; dtor calls vfunc +0x54 on the object
+field	sr::srGameTypeCTF	0x410	uint[2]	field_410	ctor sentinel pair DAT_01277b08/0c; compared with a parameter pair in one method
+field	sr::srGameTypeCTF	0x418	int	field_418	added into field_42c in one method
+field	sr::srGameTypeCTF	0x41c	int	field_41c	compared with field_42c in one method
+field	sr::srGameTypeCTF	0x420	float	field_420	compared as float in one method
+field	sr::srGameTypeCTF	0x424	bool	flag_424	tested in one method, cleared in 2
+field	sr::srGameTypeCTF	0x425	bool	flag_425	cleared in 3 methods
+field	sr::srGameTypeCTF	0x426	bool	flag_426	set 1 in 2 methods
+field	sr::srGameTypeCTF	0x427	bool	flag_427	set 1 in one method
+field	sr::srGameTypeCTF	0x428	bool	flag_428	ctor 0; cleared in 2 methods
+field	sr::srGameTypeCTF	0x42c	int	field_42c	zeroed in 2 methods; counter compared with field_41c
+field	sr::srGameTypeCTF	0x430	int	field_430	copied from another object's +0xb4 in 2 methods
+field	sr::srGameTypeCTF	0x434	int	field_434	written in 2 methods
+field	sr::srGameTypeCTF	0x438	int	field_438	written in 2 methods
+field	sr::srGameTypeCTF	0x440	double	field_440	zeroed in 2 methods; accumulated with a constant in one
+field	sr::srGameTypeCTF	0x448	void*	vftable_2nd	vftable stored by ctor (secondary base or embedded object at 0x448)
+field	sr::srGameTypeCTF	0x44c	bool	flag_44c	ctor 0
+field	sr::srGameTypeCTF	0x490	int	field_490	zeroed in ctor and in 2 methods
+field	sr::srGameTypeCTF	0x494	int	field_494	ctor 0x80000000 (sentinel)
+
+struct	sr::srGameTypeDeathMatch	0x488	sr::srGameType	base sr::srGameType (spec 0x398) at 0x00; own fields from 0x398; size is a minimum (last field 0x484); ctor = 00761ba0 (HIDDEN, filed as Adept::PlayerIdentifier::ctor_dtor), dtor = 007612c0; a second vftable is stored at 0x428 (secondary base or embedded object, not described)
+field	sr::srGameTypeDeathMatch	0x398	int	field_398	ctor 0
+field	sr::srGameTypeDeathMatch	0x39c	int	field_39c	ctor 0
+field	sr::srGameTypeDeathMatch	0x3a0	uint[16]	field_3a0	ctor sets all 16 dwords to the sentinel pair DAT_01277b08/0c
+field	sr::srGameTypeDeathMatch	0x3e0	bool	flag_3e0	ctor 0; tested in 3 methods
+field	sr::srGameTypeDeathMatch	0x3e8	float	field_3e8	ctor 15.0f (0x41700000); read as float in one method
+field	sr::srGameTypeDeathMatch	0x3f0	double	field_3f0	ctor 0; used in 4 methods
+field	sr::srGameTypeDeathMatch	0x3f8	bool	flag_3f8	ctor 0; set/tested in 2 methods
+field	sr::srGameTypeDeathMatch	0x3fc	int	field_3fc	written in 2 methods
+field	sr::srGameTypeDeathMatch	0x400	bool	flag_400	ctor 0; set 1 in 4 methods
+field	sr::srGameTypeDeathMatch	0x401	bool	flag_401	set 1 in 2 methods
+field	sr::srGameTypeDeathMatch	0x402	bool	flag_402	set 1 in one method
+field	sr::srGameTypeDeathMatch	0x403	bool	flag_403	written in 2 methods
+field	sr::srGameTypeDeathMatch	0x404	bool	flag_404	written in 2 methods
+field	sr::srGameTypeDeathMatch	0x405	bool	flag_405	written in 2 methods
+field	sr::srGameTypeDeathMatch	0x406	bool	flag_406	cleared in 2 methods
+field	sr::srGameTypeDeathMatch	0x407	bool	flag_407	cleared in 2 methods
+field	sr::srGameTypeDeathMatch	0x408	bool	flag_408	cleared in 2 methods
+field	sr::srGameTypeDeathMatch	0x40c	int	field_40c	written in 2 methods
+field	sr::srGameTypeDeathMatch	0x410	int	field_410	copied from another object's field 0x80 in 2 methods
+field	sr::srGameTypeDeathMatch	0x414	bool	flag_414	cleared in 2 methods
+field	sr::srGameTypeDeathMatch	0x415	bool	flag_415	set 1 in 2 methods
+field	sr::srGameTypeDeathMatch	0x416	bool	flag_416	set 1 in one method
+field	sr::srGameTypeDeathMatch	0x417	bool	flag_417	cleared in 2 methods
+field	sr::srGameTypeDeathMatch	0x418	int	field_418	written in 2 methods
+field	sr::srGameTypeDeathMatch	0x41c	int	field_41c	written in 2 methods
+field	sr::srGameTypeDeathMatch	0x420	int	field_420	written in 2 methods
+field	sr::srGameTypeDeathMatch	0x428	void*	vftable_2nd	vftable stored by ctor (secondary base or embedded object at 0x428)
+field	sr::srGameTypeDeathMatch	0x42c	bool	flag_42c	ctor 0
+field	sr::srGameTypeDeathMatch	0x470	int	field_470	ctor 0; written in 2 methods
+field	sr::srGameTypeDeathMatch	0x474	int	field_474	ctor 0x80000000; written in 2 methods
+field	sr::srGameTypeDeathMatch	0x478	Handle	hdl_478	handle validated in 7 methods; ctor 0
+field	sr::srGameTypeDeathMatch	0x480	uint[2]	field_480	ctor 0 then sentinel pair DAT_01277b08/0c
+
+struct	sr::srGameTypeExtraction	0x4b0	sr::srGameType	base sr::srGameType (spec 0x398) at 0x00; own fields from 0x398; size is a minimum (last field 0x4ac); ctor = 007647e0 (HIDDEN, filed as Adept::PlayerIdentifier::ctor_dtor), dtor = 00764b20; a second vftable is stored at 0x460 (secondary base or embedded object, not described)
+field	sr::srGameTypeExtraction	0x398	float	field_398	ctor 0; compared as float in one method
+field	sr::srGameTypeExtraction	0x3a0	uint[20]	field_3a0	ctor sets all 20 dwords (0x3a0-0x3ec) to the sentinel pair DAT_01277b08/0c
+field	sr::srGameTypeExtraction	0x3f0	double	field_3f0	ctor 0; used in 4 methods
+field	sr::srGameTypeExtraction	0x3f8	bool	flag_3f8	set/cleared in 3 methods
+field	sr::srGameTypeExtraction	0x3fc	int	field_3fc	written in 2 methods
+field	sr::srGameTypeExtraction	0x400	bool	flag_400	ctor 0; tested in 2 methods
+field	sr::srGameTypeExtraction	0x404	int	field_404	written in 2 methods
+field	sr::srGameTypeExtraction	0x408	int	field_408	copied from another object's field 0x80 in 2 methods
+field	sr::srGameTypeExtraction	0x40c	bool	flag_40c	ctor 0; set 1 in 5 methods
+field	sr::srGameTypeExtraction	0x40d	bool	flag_40d	set 1 in 2 methods
+field	sr::srGameTypeExtraction	0x410	Handle	hdl_410	ctor 0; handle validated in 9 methods; dtor calls vfunc +0x54 on the object
+field	sr::srGameTypeExtraction	0x418	uint[2]	field_418	ctor sentinel pair DAT_01277b08/0c; compared with a parameter pair in one method
+field	sr::srGameTypeExtraction	0x420	double	field_420	ctor 0; compared with a constant in 2 methods
+field	sr::srGameTypeExtraction	0x428	int	field_428	ctor 0xff; written in 2 methods
+field	sr::srGameTypeExtraction	0x43c	bool	flag_43c	set 1 in one method
+field	sr::srGameTypeExtraction	0x43d	bool	flag_43d	set 1 in one method
+field	sr::srGameTypeExtraction	0x43e	bool	flag_43e	set 1 in one method
+field	sr::srGameTypeExtraction	0x43f	bool	flag_43f	cleared in 2 methods
+field	sr::srGameTypeExtraction	0x440	bool	flag_440	cleared in 2 methods
+field	sr::srGameTypeExtraction	0x441	bool	flag_441	cleared in 2 methods
+field	sr::srGameTypeExtraction	0x448	bool	flag_448	tested and cleared in 2 methods
+field	sr::srGameTypeExtraction	0x449	bool	flag_449	cleared in 2 methods
+field	sr::srGameTypeExtraction	0x44a	bool	flag_44a	set 1 in 2 methods
+field	sr::srGameTypeExtraction	0x44b	bool	flag_44b	set 1 in one method
+field	sr::srGameTypeExtraction	0x44c	bool	flag_44c	cleared in 2 methods
+field	sr::srGameTypeExtraction	0x450	int	field_450	written in 2 methods
+field	sr::srGameTypeExtraction	0x454	int	field_454	written in 2 methods
+field	sr::srGameTypeExtraction	0x458	int	field_458	written in 2 methods
+field	sr::srGameTypeExtraction	0x460	void*	vftable_2nd	vftable stored by ctor (secondary base or embedded object at 0x460)
+field	sr::srGameTypeExtraction	0x464	bool	flag_464	ctor 0
+field	sr::srGameTypeExtraction	0x4a8	int	field_4a8	ctor 0; written in 2 methods
+field	sr::srGameTypeExtraction	0x4ac	int	field_4ac	ctor 0x80000000; written in 2 methods

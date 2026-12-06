@@ -1,0 +1,54 @@
+# wave 6 batch 002: 8 classes, all derive from sr::Magic (0x00, SPEC size 0xd8). Own fields listed only at offsets >= 0xd8.
+# Method lines skipped: no method name was obvious enough to rename.
+struct	sr::Ghost	0xe1	sr::Magic	own fields from 0xd8; size is a minimum (last field 0xe0). ctor 008690a0 stores vftable only, no own init seen
+field	sr::Ghost	0xd8	float	field_d8	timer-like: += param_2 in a method (not set in ctor)
+field	sr::Ghost	0xdc	float	field_dc	set 1.0 or 1.0 - x / *(entity+0x88) in methods
+field	sr::Ghost	0xe0	byte	field_e0	set to 1 in methods; not set in ctor
+
+struct	sr::Gust	0xd8	sr::Magic	no own fields found: all 15 offsets used (0x1c..0xbc) lie inside the Magic range; no ctor_dtor in the function index; size is the base size (minimum)
+
+struct	sr::Minion	0xf8	sr::Magic	own fields from 0xdc; size is a minimum (last field 0xf4). ctor 0087b710 (second ctor 0087b7e0 is the dtor)
+field	sr::Minion	0xdc	void*	list_head_dc	list head sentinel: loop via **(this+0xdc), freed in dtor
+field	sr::Minion	0xe0	uint	field_e0	zeroed in ctor
+field	sr::Minion	0xe8	void*	list_head_e8	list head sentinel (bad_alloc::ctor_dtor result), loop via **(this+0xe8) in dtor
+field	sr::Minion	0xec	uint	field_ec	zeroed in ctor
+field	sr::Minion	0xf0	bool	field_f0	set 0 in ctor, 1 in one method
+field	sr::Minion	0xf4	float	field_f4	zeroed in ctor; 2.0 (0x40000000) in one method
+
+struct	sr::Resurrection	0xec	sr::Magic	own fields from 0xdc; size is a minimum (last field 0xe8). ctor 00866fc0 (dtor 00867100)
+field	sr::Resurrection	0xdc	void*	list_head_dc	list head sentinel, loop via **(this+0xdc), freed in dtor
+field	sr::Resurrection	0xe0	uint	field_e0	zeroed in ctor
+field	sr::Resurrection	0xe4	bool	field_e4	zeroed in ctor, set in methods
+field	sr::Resurrection	0xe8	int	field_e8	-1 (0xffffffff) in ctor
+
+struct	sr::Strangle	0xfc	sr::Magic	own fields from 0xdc; size is a minimum (last field 0xf8). ctor 0086bcc0 (dtor 0086bd80)
+field	sr::Strangle	0xdc	void*	list_head_dc	list head sentinel, loop via **(this+0xdc) in dtor
+field	sr::Strangle	0xe0	int	field_e0	count: zeroed in ctor, decremented in dtor loop
+field	sr::Strangle	0xe8	void*	vec_begin	vector-style begin, compared with 0xec in dtor
+field	sr::Strangle	0xec	void*	vec_end	vector-style end, zeroed in ctor
+field	sr::Strangle	0xf0	uint	field_f0	zeroed in ctor
+field	sr::Strangle	0xf4	uint	field_f4	zeroed in ctor
+field	sr::Strangle	0xf8	uint	field_f8	zeroed in ctor
+
+struct	sr::TreeOfLife	0xe4	sr::Magic	own fields from 0xdc; size is a minimum (last field 0xe0). ctor 0086eb70 (dtor 0086ec10)
+field	sr::TreeOfLife	0xdc	void*	list_head_dc	list head sentinel (circular, *(head+4) = head in ctor), freed in dtor
+field	sr::TreeOfLife	0xe0	uint	field_e0	zeroed in ctor
+
+struct	sr::Teleport	0x144	sr::Magic	own fields from 0xd8; size is a minimum (last field 0x140). ctor 008771a0 (dtor 008770a0). dtor calls IO::DynamicStream::ctor_dtor on 0xf4 and 0x118; IO::DynamicStream spec is 0x38, which would overlap 0x118 and the fields at 0x13c, so those two regions are left as byte[0x24] (unknown type)
+field	sr::Teleport	0xd8	float[3]	field_d8	vec3 set to param_2 minus an object position (+0x24/+0x28 of another entity); ctor sets DAT constants
+field	sr::Teleport	0xe4	float[3]	field_e4	vec3 copied from param_2; ctor sets DAT constants
+field	sr::Teleport	0xf0	uint	field_f0	ring index: (x + 1) & 7; zeroed in ctor
+field	sr::Teleport	0xf4	byte[0x24]	stream_f4	embedded stream (IO::DynamicStream::ctor_dtor called on it in dtor); size unknown
+field	sr::Teleport	0x118	byte[0x24]	stream_118	embedded stream (IO::DynamicStream::ctor_dtor called on it in dtor); size unknown
+field	sr::Teleport	0x13c	bool	field_13c	zeroed in ctor, zeroed in one method
+field	sr::Teleport	0x13d	bool	field_13d	zeroed in ctor, zeroed in one method
+field	sr::Teleport	0x13e	bool	field_13e	zeroed in ctor, toggled in methods
+field	sr::Teleport	0x13f	bool	field_13f	zeroed in ctor, toggled in methods
+field	sr::Teleport	0x140	float	field_140	zeroed in ctor; 0.1f (0x3dcccccd) in methods
+
+struct	sr::Device	0x3e8	sr::Object	own fields from 0x350 (sr::Object SPEC size 0x34b, base at 0x00); size is a minimum (last field 0x3e4). no ctor in the function index; Device.vf00/vf01/vf02/vf2C/vf37 only
+field	sr::Device	0x350	float[12]	field_350	12 dwords copied from puVar6; 0x374..0x37c get an offset from entity+0x338..0x340 added
+field	sr::Device	0x3a4	float[3]	field_3a4	vec3 set from computed position values
+field	sr::Device	0x3b0	bool	field_3b0	0 -> set to 1 in one method
+field	sr::Device	0x3b4	float[3]	field_3b4	set from DAT constants in one method
+field	sr::Device	0x3c0	float[10]	field_3c0	scaled by a factor in methods (0x3c0..0x3e4)

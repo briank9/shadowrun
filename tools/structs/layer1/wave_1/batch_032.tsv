@@ -153,129 +153,14 @@ field	Netlib::KeyPair	0x1a8	int	field_1a8	0x80000000 in ctor
 field	Netlib::KeyPair	0x1b0	byte[8]	field_1b0	zeroed (8 bytes)
 field	Netlib::KeyPair	0x1b8	uint	field_1b8	3 in ctor
 field	Netlib::KeyPair	0x1bc	int	field_1bc	4 or 0x80000000 in ctor
-struct	Netlib::NetworkAddress	0x1750	Netlib::Moniker	size is a minimum (last field 0x174c); base size 0x50; ctor 00412620 is a different class (NetworkTrunkPortAddress); offsets above 0x100000 ignored (0x15198 onward: PortAddress array stores, not this class); 0x2c1218 etc. are outside the object
+struct	Netlib::NetworkAddress	0x74	Netlib::Moniker	review (Claude): size 0x74 exact-by-embedding: in KeyPair ctor 0067cda0 it spans 0xa4..0x118 (next vftable); both embedded copies write +0x44=1, +0x6c=4, +0x70=0x80000000. Old 0x1750 came from misfiled functions.
 field	Netlib::NetworkAddress	0x50	byte[4]	field_50	bytes printed by the NA# format (0x50-0x53); 0x54 byte[8] follows
 field	Netlib::NetworkAddress	0x54	byte[8]	field_54	8-byte copy read in a method
 field	Netlib::NetworkAddress	0x5c	int	field_5c	0x80000000 in ctor
 field	Netlib::NetworkAddress	0x60	uint	field_60	zeroed
 field	Netlib::NetworkAddress	0x64	int	field_64	0x80000000 in ctor
 field	Netlib::NetworkAddress	0x6e	ushort	field_6e	copied from param_2+0xa2
-field	Netlib::NetworkAddress	0x74	byte	field_74	set 1 in one method
-field	Netlib::NetworkAddress	0x9c	byte	field_9c	set 0 or 1 in one method
-field	Netlib::NetworkAddress	0x9d	byte[8]	field_9d	zeroed (8 bytes)
-field	Netlib::NetworkAddress	0xa8	uint	field_a8	2 in ctor
-field	Netlib::NetworkAddress	0xac	ushort	field_ac	zeroed
-field	Netlib::NetworkAddress	0xae	ushort	field_ae	zeroed
-field	Netlib::NetworkAddress	0xb0	uint	field_b0	4 in ctor
-field	Netlib::NetworkAddress	0xb4	int	field_b4	0x80000000 in ctor
-field	Netlib::NetworkAddress	0xc0	uint	field_c0	zeroed
-field	Netlib::NetworkAddress	0xc4	int	field_c4	0x80000000 in ctor
-field	Netlib::NetworkAddress	0xc8	uint	field_c8	4 in ctor
-field	Netlib::NetworkAddress	0xcc	int	field_cc	0x80000000 in ctor
-field	Netlib::NetworkAddress	0xd0	uint	field_d0	4 in ctor
-field	Netlib::NetworkAddress	0xd4	uint	field_d4	2 in ctor
-field	Netlib::NetworkAddress	0xd8	ushort	field_d8	zeroed
-field	Netlib::NetworkAddress	0xda	ushort	field_da	zeroed
-field	Netlib::NetworkAddress	0x104	uint	field_104	4 in ctor
-field	Netlib::NetworkAddress	0x108	int	field_108	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x10c	int	field_10c	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x110	uint	field_110	2 in ctor
-field	Netlib::NetworkAddress	0x114	ushort	field_114	zeroed
-field	Netlib::NetworkAddress	0x116	ushort	field_116	zeroed
-field	Netlib::NetworkAddress	0x118	int	field_118	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x120	uint	field_120	zeroed
-field	Netlib::NetworkAddress	0x124	int	field_124	0x80000000 or 7 in ctor
-field	Netlib::NetworkAddress	0x128	uint	field_128	zeroed or 10
-field	Netlib::NetworkAddress	0x12c	int	field_12c	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x130	uint	field_130	zeroed
-field	Netlib::NetworkAddress	0x134	uint	field_134	zeroed, compared in a method
-field	Netlib::NetworkAddress	0x138	void*	field_138	refcounted buffer pointer (InterlockedDecrement at ptr-4)
-field	Netlib::NetworkAddress	0x13c	int	field_13c	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x140	uint	field_140	3 in ctor
-field	Netlib::NetworkAddress	0x144	byte	field_144	flag bit xor-ed from param_2+0xb2 in one method
-field	Netlib::NetworkAddress	0x154	uint	field_154	4 in ctor
-field	Netlib::NetworkAddress	0x158	uint	field_158	zeroed
-field	Netlib::NetworkAddress	0x15c	int	field_15c	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x160	int	field_160	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x168	ushort	field_168	zeroed
-field	Netlib::NetworkAddress	0x16a	ushort	field_16a	zeroed
-field	Netlib::NetworkAddress	0x174	int	field_174	0x80000000 or 4 in ctor
-field	Netlib::NetworkAddress	0x178	uint	field_178	4 in ctor
-field	Netlib::NetworkAddress	0x17c	int	field_17c	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x180	uint	field_180	0 or 5 in ctor
-field	Netlib::NetworkAddress	0x184	int	field_184	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x188	uint	field_188	zeroed
-field	Netlib::NetworkAddress	0x18c	int	field_18c	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x190	uint	field_190	zeroed
-field	Netlib::NetworkAddress	0x194	int	field_194	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x198	uint	field_198	zeroed
-field	Netlib::NetworkAddress	0x1a0	uint	field_1a0	zeroed
-field	Netlib::NetworkAddress	0x1a4	int	field_1a4	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x1a8	uint	field_1a8	zeroed
-field	Netlib::NetworkAddress	0x1ac	int	field_1ac	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x1b0	uint	field_1b0	zeroed
-field	Netlib::NetworkAddress	0x1b4	int	field_1b4	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x1c0	uint	field_1c0	zeroed
-field	Netlib::NetworkAddress	0x1c4	int	field_1c4	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x1cc	uint	field_1cc	4 in ctor
-field	Netlib::NetworkAddress	0x1d0	int	field_1d0	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x1d4	int	field_1d4	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x1dc	uint	field_1dc	0x1e in ctor
-field	Netlib::NetworkAddress	0x1e0	uint	field_1e0	0 or 5 in ctor
-field	Netlib::NetworkAddress	0x220	uint	field_220	zeroed
-field	Netlib::NetworkAddress	0x224	int	field_224	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x228	uint	field_228	4 in ctor
-field	Netlib::NetworkAddress	0x22c	int	field_22c	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x230	uint	field_230	3 in ctor
-field	Netlib::NetworkAddress	0x26c	int	field_26c	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x270	uint	field_270	7 in ctor
-field	Netlib::NetworkAddress	0x278	uint	field_278	zeroed or 0x80000000
-field	Netlib::NetworkAddress	0x27c	int	field_27c	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x280	uint	field_280	zeroed
-field	Netlib::NetworkAddress	0x284	int	field_284	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x378	uint	field_378	zeroed
-field	Netlib::NetworkAddress	0x510	uint	field_510	zeroed
-field	Netlib::NetworkAddress	0x524	int	field_524	shifted left 3 in a method
-field	Netlib::NetworkAddress	0x528	int	field_528	= field_530 - iVar2
-field	Netlib::NetworkAddress	0x52c	int	field_52c	= iVar2 * 8
-field	Netlib::NetworkAddress	0x530	int	field_530	set from iVar2
-field	Netlib::NetworkAddress	0x540	uint	field_540	zeroed
-field	Netlib::NetworkAddress	0x544	int	field_544	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x548	uint	field_548	zeroed
-field	Netlib::NetworkAddress	0x54c	int	field_54c	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x550	uint	field_550	zeroed
-field	Netlib::NetworkAddress	0x554	int	field_554	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x558	uint	field_558	zeroed
-field	Netlib::NetworkAddress	0x55c	int	field_55c	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x5f8	uint	field_5f8	zeroed
-field	Netlib::NetworkAddress	0x5fc	int	field_5fc	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x1738	uint	field_1738	zeroed
-field	Netlib::NetworkAddress	0x173c	int	field_173c	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x1740	uint	field_1740	zeroed
-field	Netlib::NetworkAddress	0x1744	int	field_1744	0x80000000 in ctor
-field	Netlib::NetworkAddress	0x1748	uint	field_1748	zeroed
-field	Netlib::NetworkAddress	0x174c	int	field_174c	0x80000000 in ctor
-struct	Netlib::NetworkTrunkPortAddress	0x18c	Netlib::Moniker	size is a minimum (last field 0x188); base size 0x50 (its 0x44/0x48 fields are inside the base, not listed); ctor 0065ba80 (filed as Netlib::NetworkAddress::ctor_dtor, real_class NetworkTrunkPortAddress) gives all fields 0x88-0x188; shorter ctor 00412620 (same real_class) only covers up to 0xb4
-field	Netlib::NetworkTrunkPortAddress	0x88	byte	field_88	1 in both ctors; vf00 prints the address only when 0
-field	Netlib::NetworkTrunkPortAddress	0x8a	byte[8]	field_8a	8-byte value read in vf00
-field	Netlib::NetworkTrunkPortAddress	0x92	byte[8]	field_92	8-byte value read in vf00
-field	Netlib::NetworkTrunkPortAddress	0x9a	byte[8]	field_9a	8-byte value read in vf00
-field	Netlib::NetworkTrunkPortAddress	0xa2	byte[8]	field_a2	8-byte value read in vf00
-field	Netlib::NetworkTrunkPortAddress	0xaa	uint	field_aa	read in vf00
-field	Netlib::NetworkTrunkPortAddress	0xb0	uint	field_b0	4 in both ctors; vf00 requires < 4 and prints it with %u
-field	Netlib::NetworkTrunkPortAddress	0xb4	int	field_b4	0x80000000 in both ctors (unset); vf00 requires != 0x80000000
-field	Netlib::NetworkTrunkPortAddress	0xbc	void*	field_bc	set to this+0xc4 in ctor 0065ba80 (self pointer of an embedded list head)
-field	Netlib::NetworkTrunkPortAddress	0xc0	uint	field_c0	zeroed in ctor 0065ba80; count-like (not verified beyond the ctor)
-field	Netlib::NetworkTrunkPortAddress	0xc4	void*	vftable_c4	vftable of the embedded sub-object at 0xc4 (NTPA vftable in ctor 0065ba80)
-field	Netlib::NetworkTrunkPortAddress	0xc8	byte	field_c8	zeroed in ctor 0065ba80
-field	Netlib::NetworkTrunkPortAddress	0x108	void*	vftable_108	vftable of the embedded sub-object at 0x108 (generic vftable in ctor 0065ba80)
-field	Netlib::NetworkTrunkPortAddress	0x10c	byte	field_10c	zeroed in ctor 0065ba80
-field	Netlib::NetworkTrunkPortAddress	0x14c	byte	field_14c	1 in ctor 0065ba80 (flag of the 0x108 sub-object, same layout as 0x88)
-field	Netlib::NetworkTrunkPortAddress	0x174	uint	field_174	4 in ctor 0065ba80 (same as 0xb0)
-field	Netlib::NetworkTrunkPortAddress	0x178	int	field_178	0x80000000 in ctor 0065ba80 (same as 0xb4, unset)
-field	Netlib::NetworkTrunkPortAddress	0x180	uint	field_180	zeroed in ctor 0065ba80
-field	Netlib::NetworkTrunkPortAddress	0x184	void*	field_184	set to this in ctor 0065ba80 (self pointer)
-field	Netlib::NetworkTrunkPortAddress	0x188	uint	field_188	zeroed in ctor 0065ba80
+struct	Netlib::NetworkTrunkPortAddress	0x44	Netlib::Moniker	review (Claude): size 0x44 exact-by-embedding: KeyPair embeds it at 0x60 (and 0x18) with the NetworkAddress 0x44 bytes later in both ctors. Old size came from misfiled functions.
 method	0063b020	ToString	vf00: formats "NTPA#%u:%u:%02x%02x%02x%02x%02x%02x:%s" from the fields above, or "NTPA#null" when the flag at 0x88 is set
 struct	Netlib::PortAddress	0xa86b	Netlib::Moniker	base Moniker size 0x50; own fields from 0x50; ctor 0042ef10 stores params at 0x44/0x48/0x4c (inside Moniker, not listed); size is a minimum (last field 0xa86a). 0xab018/0xab019 not included (beyond the object, likely from misnamed functions; offsets above 0x100000 ignored). Misnamed ctor_dtor entries in ctor_index (Packet, PartyStatusResponseMessage, etc.) excluded
 field	Netlib::PortAddress	0x50	int	field_50	0 in ctor; param copy in one method

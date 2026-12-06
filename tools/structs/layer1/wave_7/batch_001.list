@@ -1,0 +1,9 @@
+# wave 7 batch 001: 4 classes. Output: tools/structs/layer1/wave_7/batch_001.tsv
+class sr::srBiped	2 methods	direct bases: sr::Biped@0x0
+  base sr::Biped at 0x0: SPEC size 0xfb4 (its base sr::Object) in tools/structs/sr_biped.tsv
+class sr::srPlayerAI	9 methods	direct bases: sr::srAI@0x0
+  base sr::srAI at 0x0: no spec (no methods or not done) - find its size from the ctor
+class sr::srCinemaAI	10 methods	direct bases: sr::srMissCineCoreAI@0x0
+  base sr::srMissCineCoreAI at 0x0: no spec (no methods or not done) - find its size from the ctor
+class sr::srMissionAI	4 methods	direct bases: sr::srMissCineCoreAI@0x0
+  base sr::srMissCineCoreAI at 0x0: no spec (no methods or not done) - find its size from the ctor

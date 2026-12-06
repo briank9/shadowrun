@@ -1,0 +1,19 @@
+# wave 6 batch 003: 9 classes. Output: tools/structs/layer1/wave_6/batch_003.tsv
+class sr::Projectile	27 methods	direct bases: sr::Object@0x0
+  base sr::Object at 0x0: SPEC size 0x34b (its base Havok::Collidable) in tools/structs/layer1/wave_5/batch_001.tsv
+class sr::VTV	56 methods	direct bases: sr::Object@0x0
+  base sr::Object at 0x0: SPEC size 0x34b (its base Havok::Collidable) in tools/structs/layer1/wave_5/batch_001.tsv
+class sr::Weapon	22 methods	direct bases: sr::Object@0x0
+  base sr::Object at 0x0: SPEC size 0x34b (its base Havok::Collidable) in tools/structs/layer1/wave_5/batch_001.tsv
+class sr::AntiMagicTech	8 methods	direct bases: sr::Tech@0x0
+  base sr::Tech at 0x0: SPEC size 0x48 (its base sr::Equipment) in tools/structs/layer1/wave_5/batch_003.tsv
+class sr::Gecko	2 methods	direct bases: sr::Tech@0x0
+  base sr::Tech at 0x0: SPEC size 0x48 (its base sr::Equipment) in tools/structs/layer1/wave_5/batch_003.tsv
+class sr::Glider	5 methods	direct bases: sr::Tech@0x0
+  base sr::Tech at 0x0: SPEC size 0x48 (its base sr::Equipment) in tools/structs/layer1/wave_5/batch_003.tsv
+class sr::Grapple	12 methods	direct bases: sr::Tech@0x0
+  base sr::Tech at 0x0: SPEC size 0x48 (its base sr::Equipment) in tools/structs/layer1/wave_5/batch_003.tsv
+class sr::Hearing	3 methods	direct bases: sr::Tech@0x0
+  base sr::Tech at 0x0: SPEC size 0x48 (its base sr::Equipment) in tools/structs/layer1/wave_5/batch_003.tsv
+class sr::Hologram	9 methods	direct bases: sr::Tech@0x0
+  base sr::Tech at 0x0: SPEC size 0x48 (its base sr::Equipment) in tools/structs/layer1/wave_5/batch_003.tsv

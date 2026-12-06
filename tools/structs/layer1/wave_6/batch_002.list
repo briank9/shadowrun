@@ -1,0 +1,17 @@
+# wave 6 batch 002: 8 classes. Output: tools/structs/layer1/wave_6/batch_002.tsv
+class sr::Ghost	12 methods	direct bases: sr::Magic@0x0
+  base sr::Magic at 0x0: SPEC size 0xd8 (its base sr::Equipment) in tools/structs/layer1/wave_5/batch_003.tsv
+class sr::Gust	17 methods	direct bases: sr::Magic@0x0
+  base sr::Magic at 0x0: SPEC size 0xd8 (its base sr::Equipment) in tools/structs/layer1/wave_5/batch_003.tsv
+class sr::Minion	15 methods	direct bases: sr::Magic@0x0
+  base sr::Magic at 0x0: SPEC size 0xd8 (its base sr::Equipment) in tools/structs/layer1/wave_5/batch_003.tsv
+class sr::Resurrection	44 methods	direct bases: sr::Magic@0x0
+  base sr::Magic at 0x0: SPEC size 0xd8 (its base sr::Equipment) in tools/structs/layer1/wave_5/batch_003.tsv
+class sr::Strangle	14 methods	direct bases: sr::Magic@0x0
+  base sr::Magic at 0x0: SPEC size 0xd8 (its base sr::Equipment) in tools/structs/layer1/wave_5/batch_003.tsv
+class sr::Teleport	12 methods	direct bases: sr::Magic@0x0
+  base sr::Magic at 0x0: SPEC size 0xd8 (its base sr::Equipment) in tools/structs/layer1/wave_5/batch_003.tsv
+class sr::TreeOfLife	16 methods	direct bases: sr::Magic@0x0
+  base sr::Magic at 0x0: SPEC size 0xd8 (its base sr::Equipment) in tools/structs/layer1/wave_5/batch_003.tsv
+class sr::Device	5 methods	direct bases: sr::Object@0x0
+  base sr::Object at 0x0: SPEC size 0x34b (its base Havok::Collidable) in tools/structs/layer1/wave_5/batch_001.tsv

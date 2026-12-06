@@ -1,0 +1,12 @@
+# REDO batch 101 (review, Claude): Netlib::Moniker was cut from 0x50 to 0x08 (old size came from PlayerIdentifier's copy ctor 00441650).
+# These Moniker-derived classes lost their fields 0x08..0x4f (they were dropped as "inside the base"). Write a COMPLETE new spec
+# for each (it replaces the old one in ../batch_NNN.tsv). Base Netlib::Moniker = 0x08 (vftable + byte at +4): list own fields from 0x08.
+# Ignore offsets that come from functions building OTHER classes (src/ctor_index.tsv real_class) and say which you ignored.
+# Output: tools/structs/layer1/wave_1/redo/batch_101.tsv
+class Netlib::KeyPair	old spec in tools/structs/layer1/wave_1/batch_032.tsv	base: Netlib::Moniker (size 0x08)
+  size is FIXED at 0x1c0 (real ctor 0067cda0 filed as Netlib::UserIdentifier::ctor_dtor; embedded twice as 0x1c0). It embeds Netlib::NetworkTrunkPortAddress (0x44) at 0x60 and Netlib::NetworkAddress (0x74) at 0xa4 - type those as the class names. Second ctor: Netlib::KeyPair::ctor_dtor.
+class Netlib::UserIdentifier	old spec in tools/structs/layer1/wave_1/batch_033.tsv	base: Netlib::Moniker (size 0x08); second base Netlib::Nonce at 0x48
+  many functions named Netlib::UserIdentifier::* build OTHER classes (see ctor_index.tsv) - use only functions whose real class is UserIdentifier. Its size may be much smaller than the old 0x2098: say what proves the size.
+class Adept::PlayerIdentifier	old spec in tools/structs/layer1/wave_1/batch_033.tsv	base: Netlib::Moniker (size 0x08)
+  copy ctor 00441650 (filed as Netlib::Moniker::ctor_dtor) copies 0x10 dwords from +0x04 and sets 0x48/0x4c -> size 0x50.
+class Netlib::DyconetConnectionIdentifier	old spec in tools/structs/layer1/wave_1/batch_033.tsv	base: Netlib::Moniker (size 0x08)

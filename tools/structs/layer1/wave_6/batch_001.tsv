@@ -1,0 +1,199 @@
+# wave 6 batch 001 (layer 1 struct specs). Offsets hex; base at 0x0; base sizes from the list file.
+# Evidence: field_usage.py, ctor/dtor bodies (srEncounter 00843440/008447a0, srMissCineCoreAI 0089e140/0089e1b0, srAI 00779170 + hidden 00778be0, srPlatoon 00846e30/00847690, srSquad 0084a9e0/0084aaa0, srWorldModel 007f5920/007f5ad0, MeshShape 006180a0/00618160, CustomCachingShapePhantom 00882b80).
+
+struct	sr::srEncounter	0x1a8	gaia::Encounter	base size 0x190 from SPEC (gaia::AI); fields from ctor 008447a0; size is a minimum (last field 0x1a4)
+field	sr::srEncounter	0x194	uint	field_194	result of std::bad_alloc::ctor_dtor() stored in ctor
+field	sr::srEncounter	0x198	uint	field_198	zeroed in ctor
+field	sr::srEncounter	0x19c	int	index_19c	-1 in ctor (unset index)
+field	sr::srEncounter	0x1a0	byte	byte_1a0	zeroed in ctor
+field	sr::srEncounter	0x1a4	uint	field_1a4	zeroed in ctor
+method	00843770	DeletingDtor	vf00: calls ctor_dtor then frees this when flag bit 0 set
+
+struct	sr::srMissCineCoreAI	0x390	gaia::MissCineCoreAI	base size 0x340 from SPEC (gaia::AI); own fields from ctor 0089e140; size is a minimum (last field 0x38c)
+field	sr::srMissCineCoreAI	0x374	void*	vec_a_begin	begin of a Handle array (entries looked up in g_HandleTable); zeroed in ctor
+field	sr::srMissCineCoreAI	0x378	void*	vec_a_end	end of Handle array; zeroed in ctor
+field	sr::srMissCineCoreAI	0x37c	void*	vec_a_capacity	zeroed in ctor (capacity end, by analogy)
+field	sr::srMissCineCoreAI	0x384	void*	vec_b_begin	begin of 8-byte records (count = (end - begin) >> 3); zeroed in ctor
+field	sr::srMissCineCoreAI	0x388	void*	vec_b_end	end of 8-byte record vector; zeroed in ctor
+field	sr::srMissCineCoreAI	0x38c	void*	vec_b_capacity	zeroed in ctor (capacity end, by analogy)
+
+struct	sr::srAI	0x4a8	gaia::MoverAI	base size 0x288 from SPEC (gaia::AI); own fields from hidden ctor 00778be0 (Adept::PlayerIdentifier::ctor_dtor, writes sr::srAI vftable) and ctor 00779170; secondary vtable at 0x290 (embedded object); size is a minimum (last field 0x4a4)
+field	sr::srAI	0x290	void*	field_290	secondary vtable pointer of an embedded object (stored in ctor)
+field	sr::srAI	0x294	byte	byte_294	zeroed in ctor
+field	sr::srAI	0x2d8	uint	field_2d8	zeroed in ctor
+field	sr::srAI	0x2dc	uint	field_2dc	0x80000000 in ctor
+field	sr::srAI	0x2e0	Handle	field_2e0	handle into g_HandleTable, validated (generation check) before use
+field	sr::srAI	0x2e4	byte	byte_2e4	flag, set in ctor/methods
+field	sr::srAI	0x2e5	byte	byte_2e5	flag, set in ctor/methods
+field	sr::srAI	0x2e6	byte	byte_2e6	flag, 1 in ctor
+field	sr::srAI	0x2e7	byte	byte_2e7	flag, read in methods
+field	sr::srAI	0x2f8	uint	field_2f8	copied from a param in methods; zeroed in ctor
+field	sr::srAI	0x2fc	uint	field_2fc	copied from a param in methods; zeroed in ctor
+field	sr::srAI	0x300	uint	field_300	copied from a param in methods; zeroed in ctor
+field	sr::srAI	0x304	int	slot_304	-1 in ctor; passed to Slot_DecrementRefAt (slot index)
+field	sr::srAI	0x308	double	field_308	-10.0 in ctor
+field	sr::srAI	0x310	uint	field_310	zeroed in ctor
+field	sr::srAI	0x314	uint	field_314	zeroed in ctor
+field	sr::srAI	0x318	double	field_318	zeroed in ctor; compared with 0x30 (time) in methods
+field	sr::srAI	0x324	uint	field_324	zeroed in ctor
+field	sr::srAI	0x328	int	field_328	6 in ctor
+field	sr::srAI	0x330	double	field_330	time value compared with 0x30 in methods
+field	sr::srAI	0x338	byte[8]	field_338	8 bytes zeroed in ctor (pair with 0x330)
+field	sr::srAI	0x340	void*	obj_340	object with vtable (vfunc +0x1c called in dtor, +0x20 used); freed-style reset in dtor
+field	sr::srAI	0x348	void*	vec_c_begin	begin of 8-byte record vector (count = (end - begin) >> 3)
+field	sr::srAI	0x34c	void*	vec_c_end	end of vec_c; zeroed in dtor
+field	sr::srAI	0x350	void*	vec_c_capacity	zeroed in dtor
+field	sr::srAI	0x358	uint	field_358	set to DAT_01277b08 (sentinel) in ctor/dtor
+field	sr::srAI	0x35c	uint	field_35c	set to DAT_01277b0c (sentinel) in ctor/dtor
+field	sr::srAI	0x360	byte	byte_360	zeroed in ctor
+field	sr::srAI	0x364	uint	field_364	zeroed in ctor
+field	sr::srAI	0x368	float	field_368	1.0 in ctor
+field	sr::srAI	0x36c	float	field_36c	2.0 in ctor
+field	sr::srAI	0x370	float	field_370	5.0 in ctor
+field	sr::srAI	0x374	float	field_374	2.0 in ctor
+field	sr::srAI	0x378	float	field_378	5.0 in ctor
+field	sr::srAI	0x380	byte[8]	field_380	8 bytes zeroed in ctor
+field	sr::srAI	0x388	byte[8]	field_388	8 bytes zeroed in ctor
+field	sr::srAI	0x390	float	field_390	2.0 in ctor
+field	sr::srAI	0x394	float	field_394	5.0 in ctor
+field	sr::srAI	0x398	float	field_398	4.0 in ctor; squared in methods
+field	sr::srAI	0x39c	float	field_39c	25.0 in ctor; set to squared 0x394 in methods
+field	sr::srAI	0x3a0	float	field_3a0	1.0 in ctor
+field	sr::srAI	0x3a4	float	field_3a4	read in methods
+field	sr::srAI	0x3a8	float	field_3a8	read in methods
+field	sr::srAI	0x3ac	float	field_3ac	read in methods
+field	sr::srAI	0x3b0	float	field_3b0	1.0 in ctor; used with Math_LerpWithFactor
+field	sr::srAI	0x3b4	float	field_3b4	1.0 in ctor; used with Math_LerpWithFactor
+field	sr::srAI	0x3b8	uint	field_3b8	zeroed in ctor
+field	sr::srAI	0x3bc	float	field_3bc	1.0 in ctor
+field	sr::srAI	0x3c0	float	field_3c0	-1e6 in ctor
+field	sr::srAI	0x3c4	byte	byte_3c4	zeroed in ctor
+field	sr::srAI	0x3c8	float	field_3c8	5.0 in ctor; compared in methods
+field	sr::srAI	0x3cc	float	field_3cc	1.0 in ctor; used with Math_LerpWithFactor
+field	sr::srAI	0x3d0	float	field_3d0	1.0 in ctor; used with Math_LerpWithFactor
+field	sr::srAI	0x3d4	float	field_3d4	1.0 in ctor (first block)
+field	sr::srAI	0x3d8	float	field_3d8	1.0 in ctor
+field	sr::srAI	0x3dc	float	field_3dc	-1e6 in ctor
+field	sr::srAI	0x3e0	byte	byte_3e0	zeroed in ctor
+field	sr::srAI	0x3e4	float	field_3e4	5.0 in ctor; compared in methods
+field	sr::srAI	0x3ec	void*	vec_d_begin	begin of 8-byte record vector; zeroed in ctor and dtor
+field	sr::srAI	0x3f0	void*	vec_d_end	end of vec_d; zeroed in ctor and dtor
+field	sr::srAI	0x3f4	void*	vec_d_capacity	zeroed in ctor and dtor
+field	sr::srAI	0x3f8	byte	byte_3f8	zeroed in ctor
+field	sr::srAI	0x400	void*	alloc_400	freed in dtor; zeroed in ctor
+field	sr::srAI	0x404	uint	field_404	zeroed in ctor and dtor
+field	sr::srAI	0x408	uint	field_408	zeroed in ctor and dtor
+field	sr::srAI	0x410	uint	field_410	zeroed in ctor
+field	sr::srAI	0x414	uint	field_414	zeroed in ctor
+field	sr::srAI	0x418	uint	field_418	zeroed in ctor
+field	sr::srAI	0x41c	uint	field_41c	zeroed in ctor
+field	sr::srAI	0x420	double	field_420	copied from 0x30 in methods; zeroed in ctor
+field	sr::srAI	0x42c	void*	vec_e_begin	array pointer (8-byte records); freed in dtor
+field	sr::srAI	0x430	void*	vec_e_end	end of vec_e; zeroed in dtor
+field	sr::srAI	0x434	void*	vec_e_capacity	zeroed in dtor
+field	sr::srAI	0x438	void*	refcounted_438	pointer with refcount at -4 (InterlockedDecrement in dtor)
+field	sr::srAI	0x440	uint	field_440	compared with DAT_01277b08 (sentinel pair with 0x444)
+field	sr::srAI	0x444	uint	field_444	compared with DAT_01277b0c (sentinel pair with 0x440)
+field	sr::srAI	0x448	Handle	field_448	handle into g_HandleTable, validated (generation check) before use
+field	sr::srAI	0x44c	ushort	field_44c	short compared to 0 in methods
+field	sr::srAI	0x450	uint	field_450	zeroed in ctor
+field	sr::srAI	0x454	float	field_454	FLT_MAX in ctor (first block, shared static)
+field	sr::srAI	0x458	float	field_458	FLT_MAX in ctor (shared static)
+field	sr::srAI	0x45c	float	field_45c	FLT_MAX in ctor (shared static)
+field	sr::srAI	0x460	uint	field_460	zeroed in ctor
+field	sr::srAI	0x464	uint	field_464	zeroed in ctor (shared static)
+field	sr::srAI	0x468	uint	field_468	zeroed in ctor (shared static)
+field	sr::srAI	0x46c	uint	field_46c	zeroed in ctor (shared static)
+field	sr::srAI	0x470	float	field_470	1.0 in ctor; multiplied by local_4 in methods
+field	sr::srAI	0x474	float	field_474	1.0 in ctor; multiplied by local_4 in methods
+field	sr::srAI	0x478	float	field_478	1.0 in ctor; multiplied by local_4 in methods
+field	sr::srAI	0x47c	float	field_47c	5.0 in ctor
+field	sr::srAI	0x480	uint	field_480	zeroed in ctor
+field	sr::srAI	0x484	uint	field_484	zeroed in ctor
+field	sr::srAI	0x488	float	field_488	15.0 in ctor
+field	sr::srAI	0x48c	byte	byte_48c	zeroed in ctor and methods
+field	sr::srAI	0x490	uint	field_490	zeroed in ctor and methods
+field	sr::srAI	0x498	uint	field_498	result of std::bad_alloc::ctor_dtor() stored in ctor
+field	sr::srAI	0x49c	uint	field_49c	zeroed in ctor
+field	sr::srAI	0x4a0	int	index_4a0	-1 in ctor (unset index)
+field	sr::srAI	0x4a4	uint	field_4a4	zeroed in ctor
+
+struct	sr::srPlatoon	0x25c	gaia::Platoon	base size 0x1f1 from SPEC (gaia::AI); own fields from ctor 00846e30 and dtor 00847690; size is a minimum (last field 0x258)
+field	sr::srPlatoon	0x1fc	uint	field_1fc	result of std::bad_alloc::ctor_dtor() stored in ctor
+field	sr::srPlatoon	0x200	uint	field_200	zeroed in ctor
+field	sr::srPlatoon	0x204	int	index_204	-1 in ctor (unset index)
+field	sr::srPlatoon	0x208	uint	field_208	zeroed in ctor
+field	sr::srPlatoon	0x210	void*	alloc_210	freed in dtor (Mem_FreeOrRelease); zeroed in ctor
+field	sr::srPlatoon	0x214	uint	field_214	zeroed in ctor
+field	sr::srPlatoon	0x218	uint	field_218	zeroed in ctor
+field	sr::srPlatoon	0x220	void*	vec_begin	begin of pointer array, freed in dtor
+field	sr::srPlatoon	0x224	void*	vec_end	end of vec; zeroed in ctor and dtor
+field	sr::srPlatoon	0x228	void*	vec_capacity	zeroed in ctor and dtor
+field	sr::srPlatoon	0x230	uint	field_230	result of std::bad_alloc::ctor_dtor() stored in ctor
+field	sr::srPlatoon	0x234	uint	field_234	zeroed in ctor
+field	sr::srPlatoon	0x238	int	index_238	-1 in ctor (unset index)
+field	sr::srPlatoon	0x240	uint	field_240	result stored in ctor
+field	sr::srPlatoon	0x244	uint	field_244	zeroed in ctor
+field	sr::srPlatoon	0x248	int	index_248	-1 in ctor (unset index)
+field	sr::srPlatoon	0x24c	uint	field_24c	zeroed in ctor
+field	sr::srPlatoon	0x250	ushort	id_250	short id, checked with Table_GetEntryIfValidB; ctor writes 4 bytes (0x252-0x253 unused)
+field	sr::srPlatoon	0x254	uint	field_254	zeroed in ctor
+field	sr::srPlatoon	0x258	uint	field_258	zeroed in ctor
+
+struct	sr::srSquad	0x3bc	gaia::Squad	base size 0x364 from SPEC (gaia::AI); own fields from ctor 0084a9e0 and dtor 0084aaa0; size is a minimum (last field 0x3b8)
+field	sr::srSquad	0x368	ushort	field_368	written from a local in methods
+field	sr::srSquad	0x36a	byte	byte_36a	zeroed in ctor; tested in methods
+field	sr::srSquad	0x370	uint	field_370	zeroed in ctor
+field	sr::srSquad	0x374	uint	field_374	zeroed in ctor
+field	sr::srSquad	0x378	void*	ptr_378	freed-style pointer, zeroed in ctor
+field	sr::srSquad	0x37c	uint	field_37c	zeroed in ctor
+field	sr::srSquad	0x380	void*	ptr_380	pointer, zeroed in ctor
+field	sr::srSquad	0x384	uint	field_384	zeroed in ctor
+field	sr::srSquad	0x388	uint	field_388	zeroed in ctor
+field	sr::srSquad	0x390	void*	vec_a_begin	pointer array begin, zeroed in ctor
+field	sr::srSquad	0x394	void*	vec_a_end	pointer array end, zeroed in ctor
+field	sr::srSquad	0x398	uint	field_398	zeroed in ctor
+field	sr::srSquad	0x3a0	void*	vec_b_begin	pointer array (each freed in dtor), zeroed in ctor
+field	sr::srSquad	0x3a4	void*	vec_b_end	end of vec_b, zeroed in ctor
+field	sr::srSquad	0x3a8	uint	field_3a8	zeroed in ctor
+field	sr::srSquad	0x3b0	void*	vec_c_begin	pointer array (each entry freed in dtor), zeroed in ctor
+field	sr::srSquad	0x3b4	void*	vec_c_end	end of vec_c, zeroed in ctor
+field	sr::srSquad	0x3b8	uint	field_3b8	zeroed in ctor
+
+struct	sr::srWorldModel	0x98	gaia::gaiaWorldModel	base size 0x90 from SPEC (Havok::WorldModel); own field from vf01 (8 bytes read through the archive at 0x90); size is a minimum
+field	sr::srWorldModel	0x90	byte[8]	field_90	8 bytes read/written through archive vfunc in vf01 and vf02
+method	007f5920	DeletingDtor	vf00: stores vftable, calls gaiaWorldModel dtor, frees this when flag bit 0 set
+
+struct	CustomCachingShapePhantom	0x13c	hkCachingShapePhantom	LIBRARY base, size NOT known (no spec; ctor 00882b80 calls base ctor then stores vftable and initialises nothing); fields below are offsets used by methods and may partly belong to the base; size is a minimum
+field	CustomCachingShapePhantom	0x58	void*	field_58	pointer array begin (compared with 0x64 array in methods); may belong to base
+field	CustomCachingShapePhantom	0x5c	int	count_5c	element count for the 0x58 array (Alloc_FreeSized(count*4))
+field	CustomCachingShapePhantom	0x64	void*	field_64	pointer array begin (second array); may belong to base
+field	CustomCachingShapePhantom	0x68	int	count_68	element count for the 0x64 array (Alloc_FreeSized(count*4))
+field	CustomCachingShapePhantom	0xa0	float	field_a0	written from a float4 parameter in methods
+field	CustomCachingShapePhantom	0xa4	float	field_a4	written from a float4 parameter in methods
+field	CustomCachingShapePhantom	0xa8	float	field_a8	written from a float4 parameter in methods
+field	CustomCachingShapePhantom	0xac	float	field_ac	written from a float4 parameter in methods
+field	CustomCachingShapePhantom	0x130	void*	field_130	pointer array (8-byte records, indexed by count at 0x134)
+field	CustomCachingShapePhantom	0x134	int	count_134	count for the 0x130 array
+field	CustomCachingShapePhantom	0x138	int	field_138	sign-tested in methods (index, -1 = none)
+
+struct	MeshShape	0x7c	hkStorageMeshShape	LIBRARY base, size NOT known; ctor 00618160 calls base ctor, then stores the vftable at 0x00 and a second vftable at 0x10 (secondary base subobject starts at 0x10, so base guessed 0x10 from ctor); own fields from method use; size is a minimum (last field 0x78)
+field	MeshShape	0x10	void*	vftable_10	secondary vtable pointer stored in ctor
+field	MeshShape	0x14	float	field_14	float read in methods (may belong to the secondary subobject)
+field	MeshShape	0x18	float	field_18	float read in methods (may belong to the secondary subobject)
+field	MeshShape	0x20	uint	field_20	shift amount (low 5 bits used) in methods
+field	MeshShape	0x24	void*	field_24	pointer; indexed with a row offset in methods
+field	MeshShape	0x28	uint	count_28	compared with an index in methods
+field	MeshShape	0x30	void*	ptr_30	ushort array pointer, indexed in methods
+field	MeshShape	0x34	void*	records_34	array of 0x34-byte records (index * 0x34 + base)
+field	MeshShape	0x38	uint	index_38	record index, compared with 0x3c mask
+field	MeshShape	0x3c	uint	mask_3c	low 30 bits compared with index 0x38; high bits flags
+field	MeshShape	0x40	uint	field_40	read in methods
+field	MeshShape	0x50	float	field_50	added to a parameter in methods
+field	MeshShape	0x64	uint	index_64	compared with mask at 0x68
+field	MeshShape	0x68	uint	mask_68	low 30 bits compared with index at 0x64
+field	MeshShape	0x70	void*	alloc_70	freed in ctor/dtor with Pool_FreeBlock (size = count at 0x78 * 4)
+field	MeshShape	0x78	int	count_78	-1 means none; used as pool count in dtor
+
+struct	sr::srBipedModel	0x9c9	sr::BipedModel	no own fields seen in the 3 methods; size equals the SPEC base size 0x9c9 (sr::ObjectModel)
+method	007ea2f0	DeletingDtor	vf00: stores vftable, calls BipedModel dtor, frees this when flag bit 0 set

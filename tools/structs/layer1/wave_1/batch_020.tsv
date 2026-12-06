@@ -7,13 +7,8 @@ struct	Adept::WatchdogThread	0x24	Generic::Thread	watchdog thread; ctor/dtor clo
 field	Adept::WatchdogThread	0x1c	byte	field_1c	set to 1 at start of vf01, cleared when the event is signalled
 field	Adept::WatchdogThread	0x20	void*	hEvent	Win32 event; WaitForSingleObject(10000ms) in vf01, CloseHandle in dtor
 
-struct	Generic::TriggeredThread	0x34	Generic::Thread	thread driven by events; ctor variants (Simulation, Render) create 2-3 events; size is a minimum (last field 0x30); helper also saw offsets 0xa040-0xa04c, not listed (unverified)
+struct	Generic::TriggeredThread	0x20	Generic::Thread	review (Claude): size 0x20 - the ctors that build only TriggeredThread (004905e0, 004d9ba0: last vftable stored is its own) write up to 0x1c; offsets 0x20-0x30 came from derived ctors (RenderThread, DecalThread, gaiaThread, ...). Was 0x34.
 field	Generic::TriggeredThread	0x1c	void*	hEvent	CreateEventA in ctor, CloseHandle in dtor
-field	Generic::TriggeredThread	0x20	void*	hEvent2	CreateEventA in ctor, CloseHandle in dtor
-field	Generic::TriggeredThread	0x24	void*	field_24	Simulation variant stores ctor param 2; Render variant stores a CreateEventA handle
-field	Generic::TriggeredThread	0x28	uint	field_28	written 0x100 in one method, 0 in ctor (the Render ctor writes bytes at 0x28/0x29)
-field	Generic::TriggeredThread	0x2c	uint	field_2c	zeroed in Render ctor; tested non-zero in one method
-field	Generic::TriggeredThread	0x30	int	field_30	compared with 0x100 in one method
 
 struct	Generic::WorkerThread	0x24	Generic::Thread	worker thread; ctor stores param 3 at 0x20 and zeroes the counter at 0x1c; size is a minimum (last field 0x20)
 field	Generic::WorkerThread	0x1c	int	field_1c	loop counter 0..5 (wraps at 6) in vf01

@@ -1,0 +1,7 @@
+# Struct spec, layer 1, wave 6 batch 005. Format as adept_entity.tsv.
+# Evidence: field_usage.py + ctor_dtor at 008b8890 (calls base ctor, stores vftable, then own fields).
+struct	sr::srGameTypeSP	0x3a9	sr::srGameType	base sr::srGameType (spec 0x398) at 0x00; own fields from 0x398; base ctor called first in ctor_dtor; size is a minimum (last field byte at 0x3a8)
+field	sr::srGameTypeSP	0x398	uint	field_398	zeroed in ctor; getter returns this+0x398 (address taken)
+field	sr::srGameTypeSP	0x3a0	uint	field_3a0	zeroed in ctor, then set to DAT_01277b08 (default id pair with 0x3a4); its address is passed to a vfunc (+0x144)
+field	sr::srGameTypeSP	0x3a4	uint	field_3a4	zeroed in ctor, then set to DAT_01277b0c (pair with 0x3a0)
+field	sr::srGameTypeSP	0x3a8	bool	field_3a8	ctor 1; getter/setter pair (vf methods read and write this[0x3a8])

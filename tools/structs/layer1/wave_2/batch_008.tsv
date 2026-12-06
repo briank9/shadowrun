@@ -75,3 +75,5 @@ field	PixelStorm::Component	0x214	short	field_214	element count for Array_Reserv
 field	PixelStorm::Component	0x216	ushort	field_216	loop value in one method
 field	PixelStorm::Component	0x218	ushort	field_218	compared with an argument in a search loop
 struct	Adept::DecalThread	0x34	Generic::TriggeredThread	size is the base size; no own fields seen (offsets 0x14-0x24 used by the methods are inside the base TriggeredThread 0x34)
+field	Adept::DecalThread	0x20	uint	field_20	review: re-added after base TriggeredThread was cut to 0x20 (4-byte access, field_usage)
+field	Adept::DecalThread	0x24	uint	field_24	review: re-added after base TriggeredThread was cut to 0x20 (4-byte access, field_usage)

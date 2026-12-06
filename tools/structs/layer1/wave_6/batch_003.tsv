@@ -1,0 +1,172 @@
+# Layer 1 struct specs, wave 6 batch 003 (9 classes). Offsets from field_usage.py + ctor/dtor reads.
+# Base sr::Object at 0x00 (SPEC size 0x34b, wave_5/batch_001): own fields start at 0x34b; sr::Object owns 0x32c..0x34a.
+# Base sr::Tech at 0x00 (SPEC size 0x48, wave_5/batch_003): own fields start at 0x48; Tech owns 0x28..0x47.
+# Sizes are minimums (last field + width), no exact allocation size seen.
+
+struct	sr::Projectile	0x455	sr::Object	base sr::Object (0x34b) at 0x00; own fields from 0x354; ctor 008d4480 zeroes 0x3b8..0x44c; size is a minimum (last field 0x454)
+field	sr::Projectile	0x354	float[3]	field_354	vector (xyz) written from param in method
+field	sr::Projectile	0x360	float[3]	field_360	vector (xyz) written from param in method
+field	sr::Projectile	0x36c	float[6]	field_36c	floats written in one method
+field	sr::Projectile	0x385	byte	field_385	set 0/1 in a method
+field	sr::Projectile	0x3a0	void*[6]	field_3a0	object pointers written in a method (3 pairs, loaded back later)
+field	sr::Projectile	0x3b8	uint	field_3b8	zeroed in ctor
+field	sr::Projectile	0x3bc	Handle	hField_3bc	zeroed in ctor; validated via g_HandleTable_check in methods
+field	sr::Projectile	0x3c0	byte	field_3c0	zeroed in ctor
+field	sr::Projectile	0x3c4	void*	field_3c4	zeroed in ctor; vfunc +4 called and freed in dtor path
+field	sr::Projectile	0x3c8	uint	field_3c8	zeroed in ctor and dtor
+field	sr::Projectile	0x3cf	byte	field_3cf	flag; passed to Class_SendOrderFormEvents
+field	sr::Projectile	0x3d4	uint	field_3d4	zeroed in ctor
+field	sr::Projectile	0x3d8	int	field_3d8	0x3b in ctor
+field	sr::Projectile	0x3dc	float	field_3dc	set from a time value (DAT_0126deec + 0x30) in a method
+field	sr::Projectile	0x3e4	int	field_3e4	zeroed in one method, incremented in another
+field	sr::Projectile	0x3ea	byte	field_3ea	flag
+field	sr::Projectile	0x3eb	byte	field_3eb	flag, cleared in a method
+field	sr::Projectile	0x3ec	byte	field_3ec	flag, cleared in a method
+field	sr::Projectile	0x3f0	float[3]	field_3f0	set to 1000.0 (0x447a0000) in a method, decremented by a float
+field	sr::Projectile	0x3fc	byte	field_3fc	flag tested in a method
+field	sr::Projectile	0x400	int	field_400	refcount-style: incremented in a method
+field	sr::Projectile	0x404	void*[6]	field_404	object pointers (3 pairs) copied to/from locals in a method
+field	sr::Projectile	0x41c	float[2]	field_41c	floats adjusted by a float in a method
+field	sr::Projectile	0x424	byte	field_424	flag tested in a method
+field	sr::Projectile	0x428	uint	field_428	zeroed in ctor
+field	sr::Projectile	0x42c	uint	field_42c	zeroed in ctor
+field	sr::Projectile	0x43c	int	field_43c	3 in ctor
+field	sr::Projectile	0x440	uint	field_440	zeroed in ctor
+field	sr::Projectile	0x448	int	field_448	compared to 2 in a method
+field	sr::Projectile	0x44c	uint	field_44c	zeroed in ctor
+field	sr::Projectile	0x454	byte	field_454	flag, set to 1 in a method
+
+struct	sr::VTV	0x34b	sr::Object	base sr::Object (0x34b) at 0x00; no own fields found beyond the base (all VTV offsets seen are below 0x34b); size is the base size
+# all VTV offsets used (0x004..0x349) fall inside sr::Object's range; left to the sr::Object spec
+
+struct	sr::Weapon	0x560	sr::Object	base sr::Object (0x34b) at 0x00; own fields from 0x350; ctor 00898af0 zeroes 0x350..0x3bc; size is a minimum (last field 0x55c)
+field	sr::Weapon	0x350	uint	field_350	zeroed in ctor
+field	sr::Weapon	0x354	byte	field_354	flag, set/cleared in a method
+field	sr::Weapon	0x358	float	field_358	float compared to param_2 + 0x10 in a method
+field	sr::Weapon	0x35c	uint	field_35c	written in methods
+field	sr::Weapon	0x360	uint[14]	field_360	zeroed in ctor (0x360..0x394)
+field	sr::Weapon	0x398	float	field_398	0x41000000 (8.0) in a method
+field	sr::Weapon	0x39c	float	field_39c	1.0 (0x3f800000) in a method
+field	sr::Weapon	0x3a0	uint	field_3a0	zeroed in a method
+field	sr::Weapon	0x3a4	uint	field_3a4	zeroed in ctor
+field	sr::Weapon	0x3ac	uint	field_3ac	zeroed in a method
+field	sr::Weapon	0x3b0	uint	field_3b0	zeroed in a method
+field	sr::Weapon	0x3b4	uint	field_3b4	zeroed in ctor
+field	sr::Weapon	0x3b8	uint	field_3b8	zeroed in a method
+field	sr::Weapon	0x3bc	uint	field_3bc	zeroed in a method
+field	sr::Weapon	0x3c0	uint	field_3c0	masked with 0x18 in a method
+field	sr::Weapon	0x3c4	void*	field_3c4	pointer; compared and loaded in a method
+field	sr::Weapon	0x3c8	uint	field_3c8	compared in a method
+field	sr::Weapon	0x3cc	void*	field_3cc	pointer; indexed (table of uints) in a method
+field	sr::Weapon	0x3d0	uint	field_3d0	compared in a method
+field	sr::Weapon	0x3d4	void*	field_3d4	pointer; indexed in a method
+field	sr::Weapon	0x3d8	uint	field_3d8	compared in a method
+field	sr::Weapon	0x3dc	void*	field_3dc	pointer loaded in a method
+field	sr::Weapon	0x3e0	uint	field_3e0	compared in a method
+field	sr::Weapon	0x3e4	void*	field_3e4	pointer; indexed in a method
+field	sr::Weapon	0x3e8	uint	field_3e8	compared in a method
+field	sr::Weapon	0x3ec	void*	field_3ec	pointer; indexed in a method
+field	sr::Weapon	0x3f0	uint	field_3f0	compared in a method
+field	sr::Weapon	0x3f4	Handle	hField_3f4	validated via g_HandleTable_check in methods
+field	sr::Weapon	0x3f8	Handle	hField_3f8	validated via g_HandleTable_check in methods
+field	sr::Weapon	0x3fc	uint	field_3fc	zeroed in methods
+field	sr::Weapon	0x400	uint	field_400	zeroed in methods
+field	sr::Weapon	0x404	int	field_404	compared to 2 in a method; 3 stored at 0x408 in one path
+field	sr::Weapon	0x408	int	field_408	3 in a method
+field	sr::Weapon	0x40c	byte	field_40c	zeroed in a method
+field	sr::Weapon	0x410	uint	field_410	-1 in a method
+field	sr::Weapon	0x414	float[3]	field_414	copied from a global float triple (DAT_01279040..48)
+field	sr::Weapon	0x420	byte[11]	field_420	flags 0x420..0x42a, zeroed/set in methods
+field	sr::Weapon	0x42c	byte[3]	field_42c	flags 0x42c..0x42e, zeroed/set in methods
+field	sr::Weapon	0x430	uint	field_430	written from a local in a method
+field	sr::Weapon	0x434	uint	field_434	zeroed in a method
+field	sr::Weapon	0x438	float	field_438	compared to 0.0 and subtracted from in methods
+field	sr::Weapon	0x43c	float	field_43c	subtracted from 0x438 in a method
+field	sr::Weapon	0x440	byte	field_440	flag tested in a method
+field	sr::Weapon	0x444	void*	field_444	pointer; compared and zeroed in a method
+field	sr::Weapon	0x448	uint	field_448	zeroed in methods
+field	sr::Weapon	0x44c	Handle	hField_44c	validated via g_HandleTable_check in methods
+field	sr::Weapon	0x450	uint	field_450	zeroed in a method
+field	sr::Weapon	0x454	uint	field_454	zeroed in a method
+field	sr::Weapon	0x458	uint	field_458	copied from a sibling object (+0x370) in a method
+field	sr::Weapon	0x45c	uint[3]	field_45c	zeroed in a method (0x45c..0x464)
+field	sr::Weapon	0x468	void*	field_468	freed (Mem_FreeOrRelease) in a method, then zeroed
+field	sr::Weapon	0x46c	uint	field_46c	freed/zeroed in a method
+field	sr::Weapon	0x470	double	field_470	written from a float value in a method
+field	sr::Weapon	0x478	void*	field_478	float table: written at index iVar4 in a method
+field	sr::Weapon	0x47c	uint	field_47c	written in a method
+field	sr::Weapon	0x480	void*	field_480	freed in a method
+field	sr::Weapon	0x488	uint	field_488	written in a method
+field	sr::Weapon	0x48c	uint	field_48c	read in methods
+field	sr::Weapon	0x490	byte	field_490	flag tested in a method
+field	sr::Weapon	0x498	uint	field_498	passed to Ordinal_5020 in methods
+field	sr::Weapon	0x49c	uint	field_49c	passed to Ordinal_5020 in methods
+field	sr::Weapon	0x4a0	uint	field_4a0	read in a method
+field	sr::Weapon	0x4a4	float	field_4a4	divided by 2*pi in a method
+field	sr::Weapon	0x4a8	uint	field_4a8	zeroed in methods
+field	sr::Weapon	0x4ac	float[3]	field_4ac	copied from a global float triple (DAT_01279040..48)
+field	sr::Weapon	0x4bc	void*	field_4bc	written from an int in a method
+field	sr::Weapon	0x4c0	uint[3]	field_4c0	zeroed in a method (0x4c0..0x4c8)
+field	sr::Weapon	0x4d0	void*	field_4d0	written from an int in a method
+field	sr::Weapon	0x4d4	uint[3]	field_4d4	zeroed in a method (0x4d4..0x4dc)
+field	sr::Weapon	0x4e0	uint	field_4e0	zeroed in a method
+field	sr::Weapon	0x4e4	void*	field_4e4	freed in methods
+field	sr::Weapon	0x4e8	uint	field_4e8	compared in a method
+field	sr::Weapon	0x4ec	uint	field_4ec	loaded from a sibling object (+0x23c)
+field	sr::Weapon	0x4f0	void*	field_4f0	freed in methods
+field	sr::Weapon	0x4f4	uint	field_4f4	compared in a method
+field	sr::Weapon	0x4f8	uint	field_4f8	loaded from a sibling object (+0x23c)
+field	sr::Weapon	0x4fc	void*	field_4fc	freed in methods
+field	sr::Weapon	0x500	uint	field_500	compared in a method
+field	sr::Weapon	0x504	uint[3]	field_504	zeroed in a method (0x504..0x50c)
+field	sr::Weapon	0x510	uint	field_510	loaded from a sibling object (+0x4e4)
+field	sr::Weapon	0x514	byte	field_514	flag tested in a method
+field	sr::Weapon	0x518	uint	field_518	zeroed in a method
+field	sr::Weapon	0x51c	uint	field_51c	zeroed in a method
+field	sr::Weapon	0x520	float[3]	field_520	tested against 0.0 in methods (0x520..0x528)
+field	sr::Weapon	0x52c	byte	field_52c	flag tested in a method
+field	sr::Weapon	0x530	uint	field_530	zeroed in a method
+field	sr::Weapon	0x534	uint	field_534	zeroed in a method
+field	sr::Weapon	0x538	byte	field_538	flag tested in a method
+field	sr::Weapon	0x53c	uint	field_53c	zeroed in a method
+field	sr::Weapon	0x540	uint	field_540	zeroed in a method
+field	sr::Weapon	0x544	byte	field_544	flag tested in a method
+field	sr::Weapon	0x548	uint	field_548	zeroed in a method
+field	sr::Weapon	0x54c	uint	field_54c	zeroed in a method
+field	sr::Weapon	0x550	float	field_550	float written in methods
+field	sr::Weapon	0x554	uint[3]	field_554	zeroed in methods (0x554..0x55c)
+
+struct	sr::AntiMagicTech	0x51	sr::Tech	base sr::Tech (0x48) at 0x00; own fields from 0x48; size is a minimum (last field 0x50)
+field	sr::AntiMagicTech	0x48	float	field_48	written in a method
+field	sr::AntiMagicTech	0x4c	float	field_4c	tested against 0.0 in a method
+field	sr::AntiMagicTech	0x50	byte	field_50	flag tested in methods
+
+struct	sr::Gecko	0x48	sr::Tech	base sr::Tech (0x48) at 0x00; no own fields seen (only vf00/vf01 in the index); size is the base size
+# methods: vf00 (dtor), vf01 (Load/Save-style); no fields
+
+struct	sr::Glider	0x54	sr::Tech	base sr::Tech (0x48) at 0x00; own fields from 0x48; size is a minimum (last field 0x50)
+field	sr::Glider	0x48	byte	field_48	flag, cleared in a method
+field	sr::Glider	0x4c	float	field_4c	updated by a float in a method
+field	sr::Glider	0x50	Handle	hField_50	validated via g_HandleTable_check
+
+struct	sr::Grapple	0x98	sr::Tech	base sr::Tech (0x48) at 0x00; own fields from 0x48; size is a minimum (last field 0x94)
+field	sr::Grapple	0x48	int	field_48	set to 1, compared in methods
+field	sr::Grapple	0x4c	float	field_4c	compared against a sibling float (+0xc0)
+field	sr::Grapple	0x50	float[3]	field_50	copied from a sibling object (+0xbd0..0xbd8)
+field	sr::Grapple	0x5c	float[3]	field_5c	float vector, updated in methods
+field	sr::Grapple	0x68	float	field_68	zeroed in a method
+field	sr::Grapple	0x6c	int	field_6c	3 in a method
+field	sr::Grapple	0x70	uint	field_70	zeroed in methods
+field	sr::Grapple	0x74	byte	field_74	flag cleared in a method
+field	sr::Grapple	0x78	void*	field_78	vfunc called and freed in a method
+field	sr::Grapple	0x7c	uint	field_7c	zeroed in a method
+field	sr::Grapple	0x80	uint	field_80	zeroed in methods
+field	sr::Grapple	0x84	float[4]	field_84	float vector written from locals in methods (0x84..0x93)
+field	sr::Grapple	0x94	uint	field_94	copied from a sibling object (+4)
+
+struct	sr::Hearing	0x48	sr::Tech	base sr::Tech (0x48) at 0x00; no own fields seen (only base-range offsets 0x1c, 0x28); size is the base size
+
+struct	sr::Hologram	0x85	sr::Tech	base sr::Tech (0x48) at 0x00; own fields from 0x48; size is a minimum (last field 0x84)
+field	sr::Hologram	0x68	float[6]	field_68	float vector; differences of 0x68..0x7c taken in a method (0x68..0x7b)
+field	sr::Hologram	0x80	float	field_80	compared against 0.0 in a method
+field	sr::Hologram	0x84	byte	field_84	cleared in a method

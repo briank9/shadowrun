@@ -52,16 +52,9 @@ field	gaia::AIEmotion	0x28	uint	field_28	zeroed in ctor
 method	005f7860	DestructOptionalFree	vf00: resets 0x14/0x1c, frees this when flag bit 1 is set
 
 # --- redo pass (field_usage fix) ---
-struct	Netlib::Moniker	0x50	-	copy ctor 00441650 gives size minimum 0x50 (last field 0x4c); 0x04..0x43 is a copied block split only where the old spec had evidence
+struct	Netlib::Moniker	0x8	-	review (Claude): size 0x08 = vftable + byte at +4 (both embedded Moniker-derived objects in the KeyPair ctors 0067cda0/KeyPair::ctor_dtor write only +4 at Moniker level). Old 0x50 came from 00441650, which is Adept::PlayerIdentifier's copy ctor (stores its vftable last).
 field	Netlib::Moniker	0x00	void*	vftable	stored in ctor
 field	Netlib::Moniker	0x04	uint[7]	copied_04	copied block from copy source (ctor 00441650), not split
-field	Netlib::Moniker	0x20	int	refcount_20	+1 in one method
-field	Netlib::Moniker	0x24	uint	field_24	copied block
-field	Netlib::Moniker	0x28	Handle	hRef_28	g_HandleTable lookup in one method
-field	Netlib::Moniker	0x2c	uint[6]	copied_2c	copied block 0x2c..0x43, not split
-field	Netlib::Moniker	0x44	uint	field_44	set from copy source +0x44 in one ctor
-field	Netlib::Moniker	0x48	uint	field_48	copied from copy source +0x48 in copy ctors
-field	Netlib::Moniker	0x4c	uint	field_4c	copied from copy source +0x4c in copy ctors
 struct	Netlib::User	0x148	-	vftable in ctor 0065e4b0 (misfiled as UserIdentifier::ctor_dtor in ctor_index) and in ctor 0065e7c0; embedded sub-objects at 0x0c (UserIndex vptr), 0x58 (list node), 0xa8 (DyconetConnectionIndex vptr); size is a minimum (last field 0x140 double)
 field	Netlib::User	0x00	void*	vftable	stored in ctor 0065e7c0
 field	Netlib::User	0x08	void*	owner	object whose vfunc +0x4c is called in ctor; vfunc +0x48 called on it at the end of 0065e4b0

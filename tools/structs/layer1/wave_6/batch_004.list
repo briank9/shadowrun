@@ -1,0 +1,18 @@
+# wave 6 batch 004: 7 classes. Output: tools/structs/layer1/wave_6/batch_004.tsv
+class sr::Reflexes	32 methods	direct bases: sr::Tech@0x0
+  base sr::Tech at 0x0: SPEC size 0x48 (its base sr::Equipment) in tools/structs/layer1/wave_5/batch_003.tsv
+class sr::Smartlink	10 methods	direct bases: sr::Tech@0x0
+  base sr::Tech at 0x0: SPEC size 0x48 (its base sr::Equipment) in tools/structs/layer1/wave_5/batch_003.tsv
+class sr::Vision	10 methods	direct bases: sr::Tech@0x0
+  base sr::Tech at 0x0: SPEC size 0x48 (its base sr::Equipment) in tools/structs/layer1/wave_5/batch_003.tsv
+class sr::Zoom	2 methods	direct bases: sr::Tech@0x0
+  base sr::Tech at 0x0: SPEC size 0x48 (its base sr::Equipment) in tools/structs/layer1/wave_5/batch_003.tsv
+class sr::srGameTypeCTF	33 methods	direct bases: sr::srGameType@0x0
+  base sr::srGameType at 0x0: SPEC size 0x398 (its base gaia::gaiaGameType) in tools/structs/layer1/wave_5/batch_003.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 00767880 (filed as Adept::PlayerIdentifier::ctor_dtor)
+class sr::srGameTypeDeathMatch	26 methods	direct bases: sr::srGameType@0x0
+  base sr::srGameType at 0x0: SPEC size 0x398 (its base gaia::gaiaGameType) in tools/structs/layer1/wave_5/batch_003.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 00761ba0 (filed as Adept::PlayerIdentifier::ctor_dtor)
+class sr::srGameTypeExtraction	31 methods	direct bases: sr::srGameType@0x0
+  base sr::srGameType at 0x0: SPEC size 0x398 (its base gaia::gaiaGameType) in tools/structs/layer1/wave_5/batch_003.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 007647e0 (filed as Adept::PlayerIdentifier::ctor_dtor)

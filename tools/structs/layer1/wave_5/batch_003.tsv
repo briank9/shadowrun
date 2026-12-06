@@ -155,7 +155,6 @@ field	sr::srGameType	0x38c	bool	field_38c	zero in ctor
 field	sr::srGameType	0x38d	bool	field_38d	zero in ctor
 field	sr::srGameType	0x390	double	field_390	ctor 5.0
 
-struct	CustomAabbPhantom	0xa0	hkAabbPhantom	exact size: alloc 0xa0 (sr::Phenomena::vf01, Alloc_FreeSized(0xa0)); this+4 ushort = 0xa0, used by Pool_FreeBlock in vf00. Base hkAabbPhantom is a library class with no spec; its ctor (00ac12d0) writes 0x58-0x6c and 0x90-0x98, so the base's own fields start at 0x58 and span to at least 0x9c. Own fields not separable from base: none listed.
 
 struct	sr::Magic	0xd8	sr::Equipment	base sr::Equipment (spec 0x28) at 0x00; own fields from 0x28; size is a minimum (last field 0xd4); ctor = 0087fd30, dtor = 0087e530
 field	sr::Magic	0x28	int	field_28	ctor 6
@@ -229,3 +228,5 @@ field	sr::GhostModel	0x160	float[4]	vec4_160	ctor 1.0 x4 (from static DAT_01279a
 field	sr::GhostModel	0x170	float[4]	vec4_170	ctor 1.0 x4 (from static DAT_01279af0)
 
 struct	sr::GustModel	0xf8	sr::MagicModel	base sr::MagicModel (spec 0xf8) at 0x00; no own fields found (its 4 methods use no offsets, no ctor in the index); size = base size
+# --- redo pass (field_usage fix) ---
+struct	CustomAabbPhantom	0xa0	hkAabbPhantom	exact size: alloc 0xa0 (CustomAabbPhantom::vf09, Alloc_FreeSized(0xa0); vf00 frees with Pool_FreeBlock using ushort at +4 = 0xa0); base hkAabbPhantom (no spec) at 0x00, base size 0x9c from hkAabbPhantom::ctor 00ac12d0 (last write in_ECX[0x26] at 0x98); offsets 0x00-0x9b belong to the base (incl. 0x4 ushort, 0x2c, 0x58-0x98) and are not listed; no own field at or above 0x9c seen

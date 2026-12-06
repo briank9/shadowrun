@@ -1,0 +1,20 @@
+# wave 6 batch 001: 9 classes. Output: tools/structs/layer1/wave_6/batch_001.tsv
+class sr::srEncounter	14 methods	direct bases: gaia::Encounter@0x0
+  base gaia::Encounter at 0x0: SPEC size 0x190 (its base gaia::AI) in tools/structs/layer1/wave_5/batch_001.tsv
+class sr::srMissCineCoreAI	7 methods	direct bases: gaia::MissCineCoreAI@0x0
+  base gaia::MissCineCoreAI at 0x0: SPEC size 0x340 (its base gaia::AI) in tools/structs/layer1/wave_5/batch_001.tsv
+class sr::srAI	63 methods	direct bases: gaia::MoverAI@0x0
+  base gaia::MoverAI at 0x0: SPEC size 0x288 (its base gaia::AI) in tools/structs/layer1/wave_5/batch_002.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 00778be0 (filed as Adept::PlayerIdentifier::ctor_dtor)
+class sr::srPlatoon	15 methods	direct bases: gaia::Platoon@0x0
+  base gaia::Platoon at 0x0: SPEC size 0x1f1 (its base gaia::AI) in tools/structs/layer1/wave_5/batch_002.tsv
+class sr::srSquad	11 methods	direct bases: gaia::Squad@0x0
+  base gaia::Squad at 0x0: SPEC size 0x364 (its base gaia::AI) in tools/structs/layer1/wave_5/batch_002.tsv
+class sr::srWorldModel	3 methods	direct bases: gaia::gaiaWorldModel@0x0
+  base gaia::gaiaWorldModel at 0x0: SPEC size 0x90 (its base Havok::WorldModel) in tools/structs/layer1/wave_5/batch_001.tsv
+class CustomCachingShapePhantom	15 methods	direct bases: hkCachingShapePhantom@0x0
+  base hkCachingShapePhantom at 0x0: LIBRARY class, no spec - find its size from the ctor (first own field)
+class MeshShape	19 methods	direct bases: hkStorageMeshShape@0x0
+  base hkStorageMeshShape at 0x0: LIBRARY class, no spec - find its size from the ctor (first own field)
+class sr::srBipedModel	3 methods	direct bases: sr::BipedModel@0x0
+  base sr::BipedModel at 0x0: SPEC size 0x9c9 (its base sr::ObjectModel) in tools/structs/layer1/wave_5/batch_004.tsv

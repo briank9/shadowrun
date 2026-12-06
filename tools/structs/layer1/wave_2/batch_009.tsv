@@ -1,13 +1,19 @@
 # wave 2 batch 009 (layer 1): 10 classes. Base sizes from wave_1 batch_020 (Generic::TriggeredThread 0x34), wave_1 batch_024 (IO::File 0x38), wave_1 batch_030 (Netlib::CMessageBasedQosManager 0x36e1). Only offsets >= base size are listed as fields.
 struct	Adept::RenderThread	0x34	Generic::TriggeredThread	render thread; no own fields: all offsets used (0x14-0x29, incl. byte 0x29 flag) lie inside the TriggeredThread range; size is the base size (minimum)
+field	Adept::RenderThread	0x20	uint	field_20	review: re-added after base TriggeredThread was cut to 0x20 (4-byte access, field_usage)
+field	Adept::RenderThread	0x29	byte	field_29	review: re-added after base TriggeredThread was cut to 0x20 (1-byte access, field_usage)
 method	004d32b0	RenderLoop	vf01: waits on event 0x1c (500 ms), runs pool flush, sets event 0x20 each pass
 
 struct	Adept::SimThread	0x34	Generic::TriggeredThread	simulation thread; no own fields: all offsets used (0x14-0x24) lie inside the TriggeredThread range; size is the base size (minimum)
+field	Adept::SimThread	0x20	uint	field_20	review: re-added after base TriggeredThread was cut to 0x20 (4-byte access, field_usage)
+field	Adept::SimThread	0x24	uint	field_24	review: re-added after base TriggeredThread was cut to 0x20 (4-byte access, field_usage)
 method	004d9820	SimLoop	vf01: waits on event 0x1c (30 ms), runs the sim step and queue pumping, sets event 0x20
 
 
 struct	IO::ReadThread	0x58	Generic::TriggeredThread	read thread; ctor not located in the index (004bda20 is the destructor body); DeleteCriticalSection on this+0x30 overlaps the base range 0x30-0x33, not listed; size is a minimum (last field 0x54)
 field	IO::ReadThread	0x54	void*	field_54	refcounted pointer (refcount at p-4, freed when it reaches 0 in dtor)
+field	IO::ReadThread	0x20	uint	field_20	review: re-added after base TriggeredThread was cut to 0x20 (4-byte access, field_usage)
+field	IO::ReadThread	0x28	uint	field_28	review: re-added after base TriggeredThread was cut to 0x20 (4-byte access, field_usage)
 method	004be000	ReadLoop	vf01: dequeues requests (Queue_TryDequeueLocked) and calls AsyncFile_ReadRequest until stop flag 0x14
 
 struct	gaia::HavokManager	0xa050	Generic::TriggeredThread	havok manager thread; the TriggeredThread spec notes 0xa040-0xa04c as unverified; those are confirmed here by vf01; size is a minimum (last field 0xa04c); base-range uses (0x0c, 0x14, 0x1c) are not listed
@@ -19,8 +25,15 @@ struct	gaia::PathManager	0x62	Generic::TriggeredThread	path manager thread; hidd
 field	gaia::PathManager	0x48	byte[0x18]	cs	CRITICAL_SECTION: InitializeCriticalSection in ctor
 field	gaia::PathManager	0x60	byte	field_60	zeroed in ctor
 field	gaia::PathManager	0x61	bool	field_61	flag set to 1 and cleared to 0 in methods (vf01 path)
+field	gaia::PathManager	0x20	uint	field_20	review: re-added after base TriggeredThread was cut to 0x20 (4-byte access, field_usage)
+field	gaia::PathManager	0x24	uint	field_24	review: re-added after base TriggeredThread was cut to 0x20 (4-byte access, field_usage)
+field	gaia::PathManager	0x28	uint	field_28	review: re-added after base TriggeredThread was cut to 0x20 (4-byte access, field_usage)
+field	gaia::PathManager	0x2c	uint	field_2c	review: re-added after base TriggeredThread was cut to 0x20 (4-byte access, field_usage)
 
 struct	gaia::gaiaThread	0x34	Generic::TriggeredThread	gaia thread; no own fields seen: vf01 uses 0x14-0x2c (stop flag, event 0x1c, count at 0x24, pointer array at 0x2c), all inside the TriggeredThread range; size is the base size (minimum)
+field	gaia::gaiaThread	0x20	uint	field_20	review: re-added after base TriggeredThread was cut to 0x20 (4-byte access, field_usage)
+field	gaia::gaiaThread	0x24	uint	field_24	review: re-added after base TriggeredThread was cut to 0x20 (4-byte access, field_usage)
+field	gaia::gaiaThread	0x2c	uint	field_2c	review: re-added after base TriggeredThread was cut to 0x20 (4-byte access, field_usage)
 
 struct	gaia::gaiaWorld	0x1b8	Havok::World	gaia world; Havok::World has no spec: base size guessed 0x128 from ctor (first own byte at 0x128 written after the Havok::World::ctor_dtor call; own ctor 00593cb0 writes 0x19c-0x1b4). Handle lookup at 0x9c (checked against g_HandleTable_check, a Handle) and 0x28/0x78/0xac are below the guessed base size, not listed; size is a minimum (last field 0x1b4)
 field	gaia::gaiaWorld	0x128	bool	field_128	zeroed in ctor; tested in 3 methods
@@ -49,3 +62,8 @@ field	Generic::Spooler	0x60	bool	field_60	ctor param 5 flag; if set, ctor alloca
 field	Generic::Spooler	0x64	void*	field_64	0x10000 buffer when flag at 0x60 is set; freed in dtor
 field	Generic::Spooler	0x68	void*	field_68	buffer copied from ctor param 3; freed in dtor
 field	Generic::Spooler	0x6c	uint	field_6c	size from ctor param 4 (length of the buffer at 0x68)
+field	Generic::Spooler	0x20	uint	field_20	review: re-added after base TriggeredThread was cut to 0x20 (4-byte access, field_usage)
+field	Generic::Spooler	0x24	uint	field_24	review: re-added after base TriggeredThread was cut to 0x20 (4-byte access, field_usage)
+field	Generic::Spooler	0x28	uint	field_28	review: re-added after base TriggeredThread was cut to 0x20 (4-byte access, field_usage)
+field	Generic::Spooler	0x2c	uint	field_2c	review: re-added after base TriggeredThread was cut to 0x20 (4-byte access, field_usage)
+field	Generic::Spooler	0x30	uint	field_30	review: re-added after base TriggeredThread was cut to 0x20 (4-byte access, field_usage)
