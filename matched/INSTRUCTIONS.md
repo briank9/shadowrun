@@ -171,3 +171,6 @@ original compiler behaves (patterns that always differ, flags that changed somet
   unwind map of {prevState, funclet}. Each funclet is `mov ecx,[ebp-0x10]; add ecx,N; jmp dtor`: N is the offset of a
   member with a destructor. Read it from bin/Shadowrun.exe with tools/match/pecoff.py (`PE(...).rva_to_off`). Each
   top-level member with a dtor = one EH state; nested members/bases do not add states.
+- `xor eax,eax; cmp [mem],eax; je ...; ret` at the top of a function (even a tail call) = an INT-returning function
+  written `int r = 0; if (p) r = p->f(); return r;` (the original returns 0 on the null path). A void version or
+  `if (p) return p->f(); return 0;` does not produce it.

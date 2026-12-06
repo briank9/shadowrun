@@ -1,0 +1,14 @@
+// STATUS: MATCH
+// Wrap_ResetAndAlloc: calls this->Reset() then this->Alloc(arg) (thiscall, ret 4).
+struct Wrap {
+  char pad_0[0x4];
+  void Reset();
+  void Alloc(int arg);
+  void ResetAndAlloc(int arg);
+};
+
+// FUNCTION: 007db910
+void Wrap::ResetAndAlloc(int arg) {
+  Reset();
+  Alloc(arg);
+}

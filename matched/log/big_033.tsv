@@ -1,0 +1,3 @@
+0048e0e0	100.0	19	1	/O2 /Gy /EHsc /arch:SSE2 /MD	init refcount + new(throw bad_alloc) ring obj + 6 init calls
+004a2ee0	100.0	408	37	default	id compared in memory then re-read: only *(volatile int*)&s->id for the 2nd read reproduces it; inline helpers with pointer/int phi got close
+004ac580	100.0	27	1	default	virtual dtor: Release() loop, member array dtor (state 0), base dtor; GS EH cookie comes for free

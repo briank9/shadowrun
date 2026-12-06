@@ -1,0 +1,3 @@
+00744ed0	100.0	60	6	default	vector size() null-check + 64-bit handle compare (forces idx reload)
+00744f60	100.0	14	1	default	same as 00744ed0 with table at 0xac
+0074a3b0	100.0	140	6	default	dst computed first; Player* local gives lea ecx,[eax+0x50]

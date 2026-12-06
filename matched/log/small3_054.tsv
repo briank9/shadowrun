@@ -1,0 +1,20 @@
+0063d050	100.0	47	13	default	int return, r=0; if(sub) r=sub->vf1(); return r (fixed by orchestrator from the 0063d030 shape)
+006693a0	12.5	33	5	default	this kept in eax by original (mov eax,ecx; constant in ecx); ours reverses registers
+00670be0	12.5	0	1	default	not timed separately; same register pattern as 006693a0 (not retried)
+006ba090	100.0	10	2	default	value loaded into a local before the and-store (order matters)
+00712a60	20.8	60	8	default	original pushes literal 4 via eax (mov eax,4; push eax) before loading the param; ours pushes immediate
+00712b90	16.7	0	1	default	same as 00712a60 (not retried, not timed)
+0074a310	100.0	0	2	default	plain stores with a local unsigned char for the 1 value (cl)
+007639a0	100.0	5	1	default	three-call shape: base step, second step, clear byte (each file separately)
+007658a0	100.0	5	1	default	three-call shape: base step, second step, clear byte (each file separately)
+00768690	100.0	5	1	default	three-call shape: base step, second step, clear byte (each file separately)
+00784280	100.0	5	1	default	matched first try (see file)
+007a9720	100.0	5	1	default	matched first try (see file)
+007bfc70	100.0	5	1	default	matched first try (see file)
+007c04d0	100.0	5	1	default	matched first try (see file)
+007db910	100.0	8	1	default	calls this->Reset then this->Alloc(arg)
+00800c50	100.0	8	1	default	thiscall step then store dword 1
+00832020	100.0	8	2	default	stdcall 2 args: member __stdcall adds this as an arg, so a free function matched
+00843510	100.0	11	1	default	base step then two stores of zero
+00845040	100.0	11	3	default	virtual slot 128 via inline vtable cast; if(r) form; vtable load must be inside the call expression
+0089e7f0	100.0	11	1	default	virtual slot 2 on child then tail call to Finish

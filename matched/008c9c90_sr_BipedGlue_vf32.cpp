@@ -5,6 +5,8 @@ struct BipedGlue {
 };
 // FUNCTION: 008c9c90
 bool BipedGlue::vf32(unsigned int* p) {
-    return (*p & 0x7ffc0000) == 0x240000;
+    unsigned int v = *p & 0x7ffc0000;
+    if (v == 0x240000) return true;
+    return false;
 }
 }

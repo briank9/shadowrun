@@ -40,6 +40,7 @@ void PlayerList_CopyNames(PlayerList* list)
     if (src == 0) return;
     for (int i = 0; i < src->GetCount(); i++) {
         wchar_t* dst = list->slots[list->count++].name;
-        wcscpy_s(dst, 0x104, src->GetPlayer(i)->name.Decode());
+        Player* p = src->GetPlayer(i);
+        wcscpy_s(dst, 0x104, p->name.Decode());
     }
 }

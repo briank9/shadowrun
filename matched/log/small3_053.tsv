@@ -1,0 +1,20 @@
+004a9af0	100.0	10	1		Anim::AnimBlender3D::vf22 three stores
+004ab590	62.5	34	6	/O1 /Oy- /Gy	Array_GetElementPtr: data/index register order differs (ecx/edx swapped)
+004d4750	100.0	9	2		Global_GetStateNineFlag: char return, || short-circuit
+004e5080	100.0	6	1		Iter_NextIndexed: local copy of pos, items[p], store p+1
+004e55d0	100.0	9	1		Adept::GameType::vf18: virtual 0x100 then tail-jump 0x4c via casted fn-ptr
+004f5e50	100.0	8	1		w_memset: plain extern C memset call (cdecl), global array
+00504a50	100.0	10	1		Wrap_SyncWaitCountZero: thiscall on global+0x130, return this
+0051d960	100.0	25	4		GameTypeRounds::vf2B: switch 0..9 with a separate return per case gives the dword jump table (grouped cases gave a byte table)
+0052bf30	100.0	8	1		Adept::Entity::vf49: if arg==0 sub_60.Resolve(), return arg+0x90
+00535700	100.0	15	2		DirectX::Rasterizer::vf58: if (p!=0) return vt[2](p) stdcall; else 0
+00582f60	100.0	9	1		w_SetEvent: thiscall; field_c!=0 SetEvent(handle 0x1c) else tail vt[1]
+0059b220	100.0	8	1		gaia::Encounter::vf32: base call, vt[0x108] call, return 1
+005d8690	100.0	6	1		Ptr_ReleaseAndNull: local o=obj, vt[7] call, obj=0
+005f4af0	100.0	8	1		Obj_SetFlagAndValue: float store at +0x184, byte flag +0x191
+005f4b40	100.0	6	1		Obj_SetPendingValueFlag: float store at +0x1c0, flag +0x198
+00602eb0	100.0	7	1		Class_AllocAndZeroMember: call helper, +4 = result, +8 = 0, return this, one unused arg
+00609ed0	100.0	16	2		CustomMemory::vf04: thiscall 3 args (ret 0xc), free arg0 if non-null, stdcall Mem_FreeOrRelease
+0060c280	100.0	5	1		Table_HasEntry: bool, table+index*0x80+0x60 != 0
+0062fea0	100.0	6	1		Callback_RunOnce: nested if, cdecl callback at +0x18, done flag +0x14
+00634c90	100.0	6	1		Obj_SetFields1C50_54: three int stores at +0x1c, +0x50, +0x54

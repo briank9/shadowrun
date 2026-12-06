@@ -1,0 +1,20 @@
+00b76aa1	16.7	54	9	/O2 /Gy /EHsc /arch:SSE2	stdcall callee; compiler loads the param into eax before the or (original pushes [esp+4] after it)
+00b9a5ee	100.0	5	1	/O1 /Gy	stdcall, four int stores
+00b9e39c	100.0	20	1	default	IsReadyCheck then InitOnce, thiscall with 4 unused args (ret 0x10)
+00ba4720	100.0	14	5	/O1 /Gy	single-return if/else matched only with /O1 (/O2 gives early ret per branch)
+00bab048	100.0	25	3	default (+EH frame)	virtual dtor; member dtor must be throw() to avoid EH frame; pinned symbol ??1Class (deleting dtor shares address)
+00bac1ba	100.0	20	3	/O1 /Gy	cdecl fn-pointer call with pop ecx cleanup needs /O1
+00baf028	100.0	13	2	/O1 /Gy	three zero pushes need /O1 (xor eax + push eax)
+00baf99f	100.0	24	4	/O1 /Gy	callee takes one unused stack arg so the tail jmp is legal; null test inverted (if h!=0 fall-through)
+00bb0896	100.0	10	2	/O1 /Gy	stdcall 4 args forwarding to cdecl memcpy
+00bb08e9	100.0	20	5	/O1 /Gy	byte pair to uint16: must go through an unsigned short local r=p[0]; r=r<<8; r=r+p[1] (16-bit shl/add)
+00bb0900	100.0	8	1	/O1 /Oy- /Gy	ebp frame, 3 pushes of args, tail jmp to the cdecl void helper
+00bcd9e0	100.0	12	2	default	thiscall float getter through Sub** table; x87 fld return; pin symbol without the name (symbol is ?vf07@DInput@@)
+00409420	100.0	8	1	default	thiscall two field compares, 0x80000000 sentinel
+00412510	100.0	10	1	default	QPC imports as dllimport, returns this (mov eax,esi)
+00427760	100.0	8	1	default	stdcall: xor eax first then test/je around a 2-arg stdcall call
+00428510	100.0	8	1	default	thiscall two out-pointers, returns 0
+0042c500	100.0	6	1	default	thiscall, two-compare then 1
+0047bf70	100.0	10	1	default	FILETIME returned by value (eax:edx), dllimport GetSystemTimeAsFileTime
+0048f120	83.3	20	4	default	thiscall forwarder, pushes this as 3rd cdecl arg; only the call row differs (rel32 to a linked fn, ours reloc)
+00449b2e	9.4	20	2	default	catch(...) funclet inside a parent function; not matchable standalone
