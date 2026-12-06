@@ -1,0 +1,231 @@
+# Struct spec, layer 1, wave 5 batch 003. Format as adept_entity.tsv.
+# Evidence: field_usage.py + ctor/dtor of each class (HIDDEN ctors read from their std::bad_alloc::ctor_dtor address).
+struct	gaia::WorldAI	0x3c4	gaia::AI	base gaia::AI (spec 0x178) at 0x00; own fields from 0x178; 0x3c0 alloc freed in dtor; size is a minimum; ctor = 005bc810 (HIDDEN, filed as std::bad_alloc::ctor_dtor)
+field	gaia::WorldAI	0x178	bool	flag_178	ctor 0; toggled 0/1 in methods
+field	gaia::WorldAI	0x179	bool	flag_179	ctor 0; toggled 0/1 in methods
+field	gaia::WorldAI	0x180	void*	field_180	ctor result pointer; not freed in dtor
+field	gaia::WorldAI	0x184	uint	field_184	zero in ctor
+field	gaia::WorldAI	0x188	int	field_188	-1 in ctor
+field	gaia::WorldAI	0x190	void*	field_190	ctor result pointer
+field	gaia::WorldAI	0x194	uint	field_194	zero in ctor
+field	gaia::WorldAI	0x198	int	field_198	-1 in ctor
+field	gaia::WorldAI	0x1a0	void*	field_1a0	ctor result pointer
+field	gaia::WorldAI	0x1a4	uint	field_1a4	zero in ctor
+field	gaia::WorldAI	0x1a8	int	field_1a8	-1 in ctor
+field	gaia::WorldAI	0x1b0	void*	field_1b0	ctor result pointer
+field	gaia::WorldAI	0x1b4	uint	field_1b4	zero in ctor
+field	gaia::WorldAI	0x1b8	int	field_1b8	-1 in ctor
+field	gaia::WorldAI	0x1c0	void*	field_1c0	ctor result pointer
+field	gaia::WorldAI	0x1c4	uint	field_1c4	zero in ctor
+field	gaia::WorldAI	0x1c8	int	field_1c8	-1 in ctor
+field	gaia::WorldAI	0x1d0	void*	vec_1d0_begin	vector of 0x24-byte records (vfunc +0 called on each in dtor); freed in dtor
+field	gaia::WorldAI	0x1d4	void*	vec_1d4_end	vector end (see vec_1d0_begin)
+field	gaia::WorldAI	0x1d8	void*	vec_1d8_cap	vector capacity; zero in ctor
+field	gaia::WorldAI	0x1dc	uint	field_1dc	zero in ctor
+field	gaia::WorldAI	0x1e0	uint	field_1e0	zero in ctor
+field	gaia::WorldAI	0x1e8	void*	vec_1e8_begin	second vector of 0x24-byte records (vfunc +0 called on each in dtor); freed in dtor
+field	gaia::WorldAI	0x1ec	void*	vec_1ec_end	vector end (see vec_1e8_begin)
+field	gaia::WorldAI	0x1f0	void*	vec_1f0_cap	vector capacity (see vec_1e8_begin)
+field	gaia::WorldAI	0x1f4	uint	field_1f4	zero in ctor
+field	gaia::WorldAI	0x1f8	uint	field_1f8	zero in ctor
+field	gaia::WorldAI	0x200	void*	vec_200_begin	vector of Handle (4-byte entries); released in dtor
+field	gaia::WorldAI	0x204	void*	vec_204_end	vector end (see vec_200_begin)
+field	gaia::WorldAI	0x208	void*	vec_208_cap	vector capacity (see vec_200_begin); zero in ctor
+field	gaia::WorldAI	0x210	byte[0x180]	field_210	array of 8 records of 0x30 bytes (ctor/dtor per element)
+field	gaia::WorldAI	0x3c0	void*	field_3c0	0xc-byte object allocated in ctor, freed in dtor
+
+struct	sr::srGameType	0x398	gaia::gaiaGameType	base gaia::gaiaGameType (spec 0x150) at 0x00; own fields from 0x150; size is a minimum (last field double at 0x390); ctors = 00759e20 (HIDDEN) and 0075f7b0 (dtor)
+field	sr::srGameType	0x150	int	field_150	used with field_1b4 (float) in one method
+field	sr::srGameType	0x154	int	field_154
+field	sr::srGameType	0x158	int	field_158
+field	sr::srGameType	0x15c	int	field_15c
+field	sr::srGameType	0x160	int	field_160
+field	sr::srGameType	0x164	int	field_164
+field	sr::srGameType	0x184	int	field_184
+field	sr::srGameType	0x188	int	field_188
+field	sr::srGameType	0x18c	int	field_18c
+field	sr::srGameType	0x190	int	field_190
+field	sr::srGameType	0x198	int	field_198
+field	sr::srGameType	0x19c	int	field_19c	ctor 5; bound for an index
+field	sr::srGameType	0x1a4	int	field_1a4	zero in ctor
+field	sr::srGameType	0x1a8	int	field_1a8	zero in ctor
+field	sr::srGameType	0x1ac	int	field_1ac	zero in ctor
+field	sr::srGameType	0x1b0	int	field_1b0	zero in ctor
+field	sr::srGameType	0x1b4	float	field_1b4	multiplier with field_150
+field	sr::srGameType	0x1b8	int	field_1b8
+field	sr::srGameType	0x1bc	float	field_1bc	compared with a float parameter
+field	sr::srGameType	0x1c0	bool	field_1c0	ctor 0; set 1 in one method
+field	sr::srGameType	0x1c1	bool	field_1c1	ctor 1
+field	sr::srGameType	0x1c4	int	field_1c4	ctor 1
+field	sr::srGameType	0x1c8	int	field_1c8	zero in ctor
+field	sr::srGameType	0x1cc	int	field_1cc	zero in ctor
+field	sr::srGameType	0x1d0	int	field_1d0	zero in ctor; compared with DAT_01277b08 pair (0x1d4)
+field	sr::srGameType	0x1d4	int	field_1d4	zero in ctor; pair with field_1d0
+field	sr::srGameType	0x1d8	int	field_1d8	ctor 2
+field	sr::srGameType	0x1dc	float	field_1dc	ctor 4.0
+field	sr::srGameType	0x1e0	int	field_1e0	ctor 1
+field	sr::srGameType	0x1e4	float	field_1e4	ctor 2.0
+field	sr::srGameType	0x1ec	void*	vec_1ec_begin	vector of 4-byte items; freed in dtor
+field	sr::srGameType	0x1f0	void*	vec_1f0_end	vector end (see vec_1ec_begin)
+field	sr::srGameType	0x1f4	void*	vec_1f4_cap	vector capacity (see vec_1ec_begin); zero in ctor
+field	sr::srGameType	0x1f8	float	field_1f8	ctor 10.0
+field	sr::srGameType	0x200	double	field_200	zero in ctor
+field	sr::srGameType	0x208	bool	field_208	zero in ctor
+field	sr::srGameType	0x209	bool	field_209	zero in ctor
+field	sr::srGameType	0x20a	bool	field_20a	zero in methods
+field	sr::srGameType	0x20c	void*	cs_block_20c	block with CRITICAL_SECTION at +0x10; deleted and freed in dtor
+field	sr::srGameType	0x210	Handle	hdl_210	g_HandleTable entry; released via vfunc +0x1c in dtor
+field	sr::srGameType	0x218	uint	field_218	ctor DAT_01277b08 (default id pair with 0x21c)
+field	sr::srGameType	0x21c	uint	field_21c	ctor DAT_01277b0c
+field	sr::srGameType	0x220	double	field_220
+field	sr::srGameType	0x228	double	field_228
+field	sr::srGameType	0x230	double	field_230
+field	sr::srGameType	0x238	double	field_238
+field	sr::srGameType	0x240	bool	field_240	zero in methods
+field	sr::srGameType	0x241	bool	field_241	zero in methods
+field	sr::srGameType	0x250	bool	field_250	zero in methods
+field	sr::srGameType	0x254	int	field_254	counter; incremented, tested for 1 in methods
+field	sr::srGameType	0x25c	void*	vec_25c_begin	vector of object pointers (vfunc +0x1c called on each in dtor)
+field	sr::srGameType	0x260	void*	vec_260_end	vector end (see vec_25c_begin)
+field	sr::srGameType	0x264	void*	vec_264_cap	vector capacity (see vec_25c_begin); zero in ctor
+field	sr::srGameType	0x268	int	field_268	zero in ctor
+field	sr::srGameType	0x26c	float	field_26c	ctor 0.3
+field	sr::srGameType	0x270	bool	field_270	zero in ctor
+field	sr::srGameType	0x274	int	field_274	zero in ctor
+field	sr::srGameType	0x278	float	field_278	ctor 0.25
+field	sr::srGameType	0x27c	float	field_27c	ctor 0.5
+field	sr::srGameType	0x280	float	field_280	ctor 0.75
+field	sr::srGameType	0x284	float	field_284	ctor 1.0
+field	sr::srGameType	0x288	float	field_288	ctor 1.0; multiplier in one method
+field	sr::srGameType	0x28c	int	field_28c	ctor 10
+field	sr::srGameType	0x290	double	field_290	zero in ctor
+field	sr::srGameType	0x298	bool	field_298
+field	sr::srGameType	0x299	bool	field_299	zero in ctor
+field	sr::srGameType	0x29a	bool	field_29a	zero in ctor
+field	sr::srGameType	0x29b	bool	field_29b	zero in ctor
+field	sr::srGameType	0x29c	bool	field_29c	ctor 1
+field	sr::srGameType	0x2a0	float	field_2a0	zero in ctor
+field	sr::srGameType	0x2a4	uint	field_2a4	zero in ctor
+field	sr::srGameType	0x2a8	float	field_2a8	zero in ctor
+field	sr::srGameType	0x2ac	float	field_2ac	zero in ctor
+field	sr::srGameType	0x2b0	bool	field_2b0	ctor 1
+field	sr::srGameType	0x2b4	float	field_2b4	ctor 4.0
+field	sr::srGameType	0x2b8	float	field_2b8	ctor 15.0
+field	sr::srGameType	0x2bc	int	field_2bc	ctor = param_1
+field	sr::srGameType	0x2c0	int	field_2c0	zero in ctor
+field	sr::srGameType	0x2c4	int	field_2c4	ctor = param_1
+field	sr::srGameType	0x2c8	uint	field_2c8	ctor = param_1; compared with a TypeDescriptor name pointer
+field	sr::srGameType	0x2cc	uint	field_2cc	zero in ctor
+field	sr::srGameType	0x2d0	bool	field_2d0	set 1 in methods
+field	sr::srGameType	0x2d8	int	field_2d8	zero in ctor
+field	sr::srGameType	0x2dc	int	field_2dc	zero in ctor
+field	sr::srGameType	0x2e0	int	field_2e0	zero in ctor
+field	sr::srGameType	0x2e4	int	field_2e4	zero in ctor
+field	sr::srGameType	0x2e8	int	field_2e8	zero in ctor; incremented in methods
+field	sr::srGameType	0x2ec	int	field_2ec	zero in ctor; incremented in methods
+field	sr::srGameType	0x2f0	void*[2]	arr_2f0	2 StrBuf entries (StrBuf_Release in dtor)
+field	sr::srGameType	0x2f8	void*[2]	arr_2f8	2 StrBuf entries
+field	sr::srGameType	0x300	void*[2]	arr_300	2 StrBuf entries
+field	sr::srGameType	0x308	void*[2]	arr_308	2 StrBuf entries
+field	sr::srGameType	0x310	void*[2]	arr_310	2 StrBuf entries
+field	sr::srGameType	0x318	void*[2]	arr_318	2 StrBuf entries
+field	sr::srGameType	0x320	void*	buf_320	ref-counted buffer (InterlockedDecrement at ptr-4)
+field	sr::srGameType	0x324	void*	buf_324	ref-counted buffer (InterlockedDecrement at ptr-4)
+field	sr::srGameType	0x328	bool	field_328	zero in methods
+field	sr::srGameType	0x32c	int	field_32c	zero in ctor
+field	sr::srGameType	0x330	int	field_330	ctor 1
+field	sr::srGameType	0x334	int	field_334	ctor 1
+field	sr::srGameType	0x338	int	field_338	ctor 1
+field	sr::srGameType	0x33c	int	field_33c	ctor 1; divisor in one method
+field	sr::srGameType	0x340	int	field_340	ctor 1
+field	sr::srGameType	0x348	double	field_348	ctor 1.0
+field	sr::srGameType	0x350	int	field_350	zero in ctor
+field	sr::srGameType	0x354	int	field_354	zero in ctor
+field	sr::srGameType	0x358	int	field_358	zero in ctor
+field	sr::srGameType	0x35c	int	field_35c	zero in ctor
+field	sr::srGameType	0x360	int	field_360	zero in ctor
+field	sr::srGameType	0x368	int	field_368	pair with field_36c (8-byte value)
+field	sr::srGameType	0x36c	int	field_36c	pair with field_368
+field	sr::srGameType	0x370	int	field_370	zero in ctor
+field	sr::srGameType	0x374	int	field_374	zero in ctor
+field	sr::srGameType	0x378	void*	obj_378	object pointer (vfunc +0x1c released in dtor)
+field	sr::srGameType	0x37c	Handle	hdl_37c	g_HandleTable entry; released in dtor
+field	sr::srGameType	0x380	bool	field_380	zero in ctor
+field	sr::srGameType	0x38c	bool	field_38c	zero in ctor
+field	sr::srGameType	0x38d	bool	field_38d	zero in ctor
+field	sr::srGameType	0x390	double	field_390	ctor 5.0
+
+struct	CustomAabbPhantom	0xa0	hkAabbPhantom	exact size: alloc 0xa0 (sr::Phenomena::vf01, Alloc_FreeSized(0xa0)); this+4 ushort = 0xa0, used by Pool_FreeBlock in vf00. Base hkAabbPhantom is a library class with no spec; its ctor (00ac12d0) writes 0x58-0x6c and 0x90-0x98, so the base's own fields start at 0x58 and span to at least 0x9c. Own fields not separable from base: none listed.
+
+struct	sr::Magic	0xd8	sr::Equipment	base sr::Equipment (spec 0x28) at 0x00; own fields from 0x28; size is a minimum (last field 0xd4); ctor = 0087fd30, dtor = 0087e530
+field	sr::Magic	0x28	int	field_28	ctor 6
+field	sr::Magic	0x2c	byte[0xc]	field_2c	Generic::ObfuscatedTypeOf<float>, size guessed 0xc from next field at 0x38
+field	sr::Magic	0x38	uint	field_38	zero in ctor
+field	sr::Magic	0x3c	bool	flag_3c	0: handle at 0x44 used; else pointer at 0x40 (vfunc +4 released)
+field	sr::Magic	0x40	void*	ptr_40	released when flag_3c set
+field	sr::Magic	0x44	Handle	hdl_44	released when flag_3c is 0
+field	sr::Magic	0x48	bool	flag_48	0: handle at 0x50 used; else pointer at 0x4c
+field	sr::Magic	0x4c	void*	ptr_4c	released when flag_48 set
+field	sr::Magic	0x50	Handle	hdl_50	released when flag_48 is 0
+field	sr::Magic	0x54	bool	flag_54	0: handle at 0x5c used; else pointer at 0x58
+field	sr::Magic	0x58	void*	ptr_58	released when flag_54 set
+field	sr::Magic	0x5c	Handle	hdl_5c	released when flag_54 is 0
+field	sr::Magic	0x60	uint	field_60	zero in ctor
+field	sr::Magic	0x64	uint	field_64	zero in ctor
+field	sr::Magic	0x68	byte[0x24]	field_68	IO::DynamicStream (ctor_dtor at this+0x68), size guessed from next field at 0x8c
+field	sr::Magic	0x8c	float[3]	vec_8c	copied from static triple DAT_012779a8 (zero)
+field	sr::Magic	0x98	float[3]	vec_98	copied from static triple DAT_01279040 (zero)
+field	sr::Magic	0xa4	float[3]	vec_a4	copied from static triple DAT_0127994c (0xa8 = 1.0)
+field	sr::Magic	0xb0	Handle	hdl_b0	g_HandleTable entry; released in dtor
+field	sr::Magic	0xb4	uint	field_b4	zero in ctor
+field	sr::Magic	0xb8	bool	field_b8	zero in ctor
+field	sr::Magic	0xb9	bool	field_b9	zero in ctor
+field	sr::Magic	0xba	bool	field_ba	zero in ctor
+field	sr::Magic	0xbb	bool	field_bb	set 1 in one method
+field	sr::Magic	0xbc	bool	field_bc	zero in ctor
+field	sr::Magic	0xc4	void*	field_c4	freed in dtor
+field	sr::Magic	0xc8	uint	field_c8	zero in ctor
+field	sr::Magic	0xcc	uint	field_cc	zero in ctor
+field	sr::Magic	0xd0	uint	field_d0	zero in ctor
+field	sr::Magic	0xd4	uint	field_d4	zero in ctor
+
+struct	sr::Tech	0x48	sr::Equipment	base sr::Equipment (spec 0x28) at 0x00; own fields from 0x28; ctor = 00880f50, dtor = 00880e20
+field	sr::Tech	0x28	int	field_28	zero in ctor
+field	sr::Tech	0x2c	bool	field_2c	zero in ctor
+field	sr::Tech	0x30	bool	flag_30	0: handle at 0x38 used; else pointer at 0x34
+field	sr::Tech	0x34	void*	ptr_34	released (vfunc +4) when flag_30 set
+field	sr::Tech	0x38	Handle	hdl_38	released when flag_30 is 0
+field	sr::Tech	0x3c	uint	field_3c	zero in ctor
+field	sr::Tech	0x40	uint	field_40	zero in ctor
+field	sr::Tech	0x44	Handle	hdl_44	g_HandleTable entry; released in dtor
+
+struct	sr::GhostModel	0x180	sr::MagicModel	base sr::MagicModel (spec 0xf8) at 0x00; own fields from 0xf8; size is a minimum (last field 0x17c); ctor = 007dfa10, dtor = 007df940
+field	sr::GhostModel	0xf8	float	field_f8	ctor 1.0
+field	sr::GhostModel	0xfc	float	field_fc	ctor 21.0
+field	sr::GhostModel	0x100	float	field_100	ctor 0.3
+field	sr::GhostModel	0x104	float	field_104	ctor 9.6; divisor for field_10c and field_110
+field	sr::GhostModel	0x108	float	field_108	ctor 1.0
+field	sr::GhostModel	0x10c	float	field_10c	= 7.8 / field_104 in ctor
+field	sr::GhostModel	0x110	float	field_110	= 8.4 / field_104 in ctor
+field	sr::GhostModel	0x114	float	field_114	ctor 3.5
+field	sr::GhostModel	0x118	float	field_118	ctor 0.5
+field	sr::GhostModel	0x11c	float	field_11c	ctor 8.4; divisor for field_124 and field_128
+field	sr::GhostModel	0x120	float	field_120	ctor 1.0
+field	sr::GhostModel	0x124	float	field_124	= 6.6 / field_11c in ctor
+field	sr::GhostModel	0x128	float	field_128	= 7.2 / field_11c in ctor
+field	sr::GhostModel	0x12c	uint	field_12c	zero in ctor
+field	sr::GhostModel	0x130	uint	field_130	zero in ctor
+field	sr::GhostModel	0x134	uint	field_134	zero in ctor
+field	sr::GhostModel	0x138	uint	field_138	ctor DAT_01277b08 (8-byte id pair with field_13c); zero in one method
+field	sr::GhostModel	0x13c	uint	field_13c	ctor DAT_01277b0c (pair with field_138)
+field	sr::GhostModel	0x140	uint	field_140	ctor DAT_01277b08 (pair with field_144)
+field	sr::GhostModel	0x144	uint	field_144	ctor DAT_01277b0c (pair with field_140)
+field	sr::GhostModel	0x148	uint	field_148	zero in methods (pair with field_14c)
+field	sr::GhostModel	0x14c	uint	field_14c	zero in methods (pair with field_148)
+field	sr::GhostModel	0x150	uint	field_150	zero in ctor
+field	sr::GhostModel	0x154	uint	field_154	zero in ctor
+field	sr::GhostModel	0x158	uint	field_158	zero in ctor
+field	sr::GhostModel	0x160	float[4]	vec4_160	ctor 1.0 x4 (from static DAT_01279af0)
+field	sr::GhostModel	0x170	float[4]	vec4_170	ctor 1.0 x4 (from static DAT_01279af0)
+
+struct	sr::GustModel	0xf8	sr::MagicModel	base sr::MagicModel (spec 0xf8) at 0x00; no own fields found (its 4 methods use no offsets, no ctor in the index); size = base size

@@ -1,0 +1,11 @@
+# wave 5 batch 007: 5 classes. Output: tools/structs/layer1/wave_5/batch_007.tsv
+class sr::teamp_search	5 methods	direct bases: sr::teamp_State@0x0
+  base sr::teamp_State at 0x0: SPEC size 0x44 (its base gaia::State) in tools/structs/layer1/wave_4/batch_014.tsv
+class sr::teams_cowboy	5 methods	direct bases: sr::teams_State@0x0
+  base sr::teams_State at 0x0: SPEC size 0x44 (its base gaia::State) in tools/structs/layer1/wave_4/batch_014.tsv
+class sr::teams_defend	6 methods	direct bases: sr::teams_State@0x0
+  base sr::teams_State at 0x0: SPEC size 0x44 (its base gaia::State) in tools/structs/layer1/wave_4/batch_014.tsv
+class sr::teams_drawOut	4 methods	direct bases: sr::teams_State@0x0
+  base sr::teams_State at 0x0: SPEC size 0x44 (its base gaia::State) in tools/structs/layer1/wave_4/batch_014.tsv
+class sr::teams_flag	5 methods	direct bases: sr::teams_State@0x0
+  base sr::teams_State at 0x0: SPEC size 0x44 (its base gaia::State) in tools/structs/layer1/wave_4/batch_014.tsv

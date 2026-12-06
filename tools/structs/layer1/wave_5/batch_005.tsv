@@ -1,0 +1,135 @@
+# wave 5 batch 005: 10 classes. Layout from ctor/dtor and archive Load (vf01) calls. Sizes below 0xb8 / 0x8c come from the bases.
+struct	sr::ForcePhenomena	0x8c	sr::Phenomena	base sr::Phenomena (size 0x8c, its base sr::Component) at 0x0; no own fields: all offsets used by its 6 methods are below 0x8c; vf00 stores vftable then calls Phenomena dtor; size is the base size only
+
+struct	sr::TransferPhenomena	0x8c	sr::Phenomena	base sr::Phenomena (size 0x8c) at 0x0; no own fields: offsets 0x1c-0x6c used by vf14 are inside the base; vf00 stores vftable then calls Phenomena dtor; size is the base size only
+
+struct	sr::AntiMagicTechModel	0xc8	sr::TechModel	base sr::TechModel (size 0xb8) at 0x0; ctor 007de320 (TechModel ctor call, then own fields); size is a minimum (last field 0xc4)
+field	sr::AntiMagicTechModel	0xb8	float[2]	field_b8	DAT_01277b08/0c pair in ctor; archive 8 bytes
+field	sr::AntiMagicTechModel	0xc0	int	field_c0	4 in ctor; archive 4 bytes
+field	sr::AntiMagicTechModel	0xc4	float	field_c4	0x41f00000 (30.0) in ctor; archive 4 bytes
+
+struct	sr::GeckoModel	0xd4	sr::TechModel	base sr::TechModel (size 0xb8) at 0x0; no ctor found in the index, layout from vf01 archive reads only; size is a minimum (last field 0xd0)
+field	sr::GeckoModel	0xb8	float[3]	field_b8	archive 0xc bytes in vf01
+field	sr::GeckoModel	0xc4	float[3]	field_c4	archive 0xc bytes in vf01
+field	sr::GeckoModel	0xd0	float	field_d0	archive 4 bytes in vf01
+method	007e2bd0	Load	vf01: TechModel::vf01 then reads b8/c4/d0 from archive
+
+struct	sr::GliderModel	0xf8	sr::TechModel	base sr::TechModel (size 0xb8) at 0x0; ctor 007e1cb0 (TechModel ctor call, then own fields); size is a minimum (last field 0xf4)
+field	sr::GliderModel	0xb8	float	field_b8	8.0 in ctor; archive 4 bytes
+field	sr::GliderModel	0xbc	float	field_bc	8.0 in ctor
+field	sr::GliderModel	0xc0	float	field_c0	1.0 in ctor
+field	sr::GliderModel	0xc4	float	field_c4	0.8 in ctor
+field	sr::GliderModel	0xc8	float	field_c8	0.8 in ctor
+field	sr::GliderModel	0xcc	float	field_cc	6.0 in ctor
+field	sr::GliderModel	0xd0	float	field_d0	0.15 in ctor
+field	sr::GliderModel	0xd4	float	field_d4	0.015 in ctor
+field	sr::GliderModel	0xd8	float	field_d8	0.15 in ctor; archive 4 bytes
+field	sr::GliderModel	0xdc	int	field_dc	0 in ctor; archive 4 bytes
+field	sr::GliderModel	0xe0	float	field_e0	-5.0 in ctor
+field	sr::GliderModel	0xe4	int	field_e4	2 in ctor; archive 4 bytes
+field	sr::GliderModel	0xe8	float	field_e8	0.2 in ctor; archive 4 bytes
+field	sr::GliderModel	0xf0	float[2]	field_f0	DAT_01277b08/0c pair in ctor; archive 8 bytes
+method	007e1ed0	Load	vf01: reads glider tuning fields from archive
+
+struct	sr::GrappleModel	0x150	sr::TechModel	base sr::TechModel (size 0xb8) at 0x0; ctor 007e2220 (TechModel ctor call, then own fields); dtor 007e2170 frees 0x140 and 0x148; size is a minimum (last field 0x14c)
+field	sr::GrappleModel	0xb8	float[2]	field_b8	DAT_01277b08/0c pair in ctor; archive 8 bytes
+field	sr::GrappleModel	0xc0	float	field_c0	0.5 in ctor; archive 4 bytes
+field	sr::GrappleModel	0xc4	float	field_c4	45.0 in ctor; archive 4 bytes
+field	sr::GrappleModel	0xc8	float	field_c8	30.0 in ctor; archive 4 bytes
+field	sr::GrappleModel	0xcc	float	field_cc	24.0 in ctor; archive 4 bytes
+field	sr::GrappleModel	0xd0	float	field_d0	12.0 in ctor; archive 4 bytes
+field	sr::GrappleModel	0xd4	float	field_d4	10.0 in ctor; archive 4 bytes
+field	sr::GrappleModel	0xd8	float	field_d8	1.0 in ctor; archive 4 bytes
+field	sr::GrappleModel	0xdc	float[3]	field_dc	0.4 x3 in ctor; archive 0xc bytes
+field	sr::GrappleModel	0xe8	float[2]	field_e8	DAT_01277b08/0c pair in ctor; archive 8 bytes
+field	sr::GrappleModel	0xf0	float[2]	field_f0	DAT_01277b08/0c pair in ctor; archive 8 bytes
+field	sr::GrappleModel	0xf8	float[2]	field_f8	DAT_01277b08/0c pair in ctor; archive 8 bytes
+field	sr::GrappleModel	0x100	float[2]	field_100	DAT_01277b08/0c pair in ctor; archive 8 bytes
+field	sr::GrappleModel	0x108	float[2]	field_108	DAT_01277b08/0c pair in ctor; archive 8 bytes
+field	sr::GrappleModel	0x110	float[2]	field_110	DAT_01277b08/0c pair in ctor; archive 8 bytes
+field	sr::GrappleModel	0x118	float[2]	field_118	DAT_01277b08/0c pair in ctor; archive 8 bytes
+field	sr::GrappleModel	0x120	float[2]	field_120	DAT_01277b08/0c pair in ctor; archive 8 bytes
+field	sr::GrappleModel	0x128	float[2]	field_128	DAT_01277b08/0c pair in ctor; archive 8 bytes
+field	sr::GrappleModel	0x130	float[2]	field_130	DAT_01277b08/0c pair in ctor; archive 8 bytes
+field	sr::GrappleModel	0x138	float[2]	field_138	DAT_01277b08/0c pair in ctor; archive 8 bytes
+field	sr::GrappleModel	0x140	void*	field_140	heap array, written with Archive_WriteIntArray in vf02; freed in dtor
+field	sr::GrappleModel	0x144	int	field_144	0 in ctor
+field	sr::GrappleModel	0x148	void*	field_148	heap array, written with Archive_WriteIntArray in vf02; freed in dtor
+field	sr::GrappleModel	0x14c	int	field_14c	0 in ctor
+method	007e25c0	Load	vf01: reads grapple tuning fields from archive
+method	007e2780	Save	vf02: writes the two int arrays (0x140, 0x148) via Archive_WriteIntArray
+
+struct	sr::HearingModel	0xcc	sr::TechModel	base sr::TechModel (size 0xb8) at 0x0; no ctor found in the index, layout from vf01 archive reads only; size is a minimum (last field 0xc8)
+field	sr::HearingModel	0xb8	float	field_b8	archive 4 bytes in vf01
+field	sr::HearingModel	0xbc	float[3]	field_bc	archive 0xc bytes in vf01
+field	sr::HearingModel	0xc8	float	field_c8	archive 4 bytes in vf01
+method	007e0700	Load	vf01: TechModel::vf01 then reads b8/bc/c8 from archive
+
+struct	sr::HologramModel	0xd9	sr::TechModel	base sr::TechModel (size 0xb8) at 0x0; ctor 007de780 (TechModel ctor call, then own fields); size is a minimum (last field 0xd8)
+field	sr::HologramModel	0xb8	float[3]	field_b8	zeroed in ctor; archive 0xc bytes
+field	sr::HologramModel	0xc4	float	field_c4	zeroed in ctor; archive 4 bytes
+field	sr::HologramModel	0xc8	byte	field_c8	0 in ctor; archive 1 byte
+field	sr::HologramModel	0xd0	float[2]	field_d0	zeroed in ctor; archive 8 bytes
+field	sr::HologramModel	0xd8	byte	field_d8	1 in ctor; archive 1 byte
+method	007de630	Load	vf01: TechModel::vf01 then reads b8/c4/c8/d0/d8 from archive
+
+struct	sr::ReflexesModel	0x140	sr::TechModel	base sr::TechModel (size 0xb8) at 0x0; ctor is std::bad_alloc::ctor_dtor 007dd850 (hidden, TechModel ctor call, then own fields); dtor 007dd7a0 frees 0xf4 and 0x134; size is a minimum (last field 0x13c)
+field	sr::ReflexesModel	0xb8	byte	field_b8	1 in ctor; archive 1 byte
+field	sr::ReflexesModel	0xbc	float	field_bc	5.0 in ctor; archive 4 bytes
+field	sr::ReflexesModel	0xc0	float	field_c0	21.0 in ctor; archive 4 bytes
+field	sr::ReflexesModel	0xc4	float	field_c4	0.3 in ctor; archive 4 bytes
+field	sr::ReflexesModel	0xc8	float	field_c8	8.0 in ctor
+field	sr::ReflexesModel	0xcc	float	field_cc	1.0 in ctor
+field	sr::ReflexesModel	0xd0	float	field_d0	6.5 / field_c8 in ctor
+field	sr::ReflexesModel	0xd4	float	field_d4	7.0 / field_c8 in ctor
+field	sr::ReflexesModel	0xd8	float	field_d8	3.5 in ctor; archive 4 bytes
+field	sr::ReflexesModel	0xdc	float	field_dc	0.5 in ctor; archive 4 bytes
+field	sr::ReflexesModel	0xe0	float	field_e0	7.0 in ctor; archive 4 bytes
+field	sr::ReflexesModel	0xe4	float	field_e4	1.0 in ctor
+field	sr::ReflexesModel	0xe8	float	field_e8	5.5 / field_e0 in ctor
+field	sr::ReflexesModel	0xec	float	field_ec	6.0 / field_e0 in ctor
+field	sr::ReflexesModel	0xf0	float	field_f0	5.0 in ctor; archive 4 bytes
+field	sr::ReflexesModel	0xf4	void*	field_f4	heap block of 4 floats (alloc 0x10), count in field_f8; freed in dtor
+field	sr::ReflexesModel	0xf8	int	field_f8	4 in ctor (element count of block at 0xf4)
+field	sr::ReflexesModel	0xfc	float	field_fc	0.75 in ctor; archive 4 bytes
+field	sr::ReflexesModel	0x100	float	field_100	21.0 in ctor; archive 4 bytes
+field	sr::ReflexesModel	0x104	float	field_104	0.3 in ctor; archive 4 bytes
+field	sr::ReflexesModel	0x108	float	field_108	8.0 in ctor; archive 4 bytes
+field	sr::ReflexesModel	0x10c	float	field_10c	1.0 in ctor
+field	sr::ReflexesModel	0x110	float	field_110	6.5 / field_108 in ctor
+field	sr::ReflexesModel	0x114	float	field_114	7.0 / field_108 in ctor
+field	sr::ReflexesModel	0x118	float	field_118	3.5 in ctor
+field	sr::ReflexesModel	0x11c	float	field_11c	0.5 in ctor; archive 4 bytes
+field	sr::ReflexesModel	0x120	float	field_120	7.0 in ctor; archive 4 bytes
+field	sr::ReflexesModel	0x124	float	field_124	1.0 in ctor
+field	sr::ReflexesModel	0x128	float	field_128	5.5 / field_120 in ctor
+field	sr::ReflexesModel	0x12c	float	field_12c	6.0 / field_120 in ctor
+field	sr::ReflexesModel	0x130	float	field_130	6.0 in ctor; archive 4 bytes
+field	sr::ReflexesModel	0x134	void*	field_134	heap block of 4 floats (alloc 0x10), count in field_138; freed in dtor
+field	sr::ReflexesModel	0x138	int	field_138	4 in ctor (element count of block at 0x134)
+field	sr::ReflexesModel	0x13c	float	field_13c	0.5 in ctor; archive 4 bytes
+method	007dde40	Load	vf01: TechModel::vf01 then reads reflex tuning fields from archive
+
+struct	sr::SmartlinkModel	0x124	sr::TechModel	base sr::TechModel (size 0xb8) at 0x0; ctor 007e1910 (TechModel ctor call, then own fields); dtor 007e1860 releases the refcounted pointer at 0xe0; size is a minimum (last field 0x123)
+field	sr::SmartlinkModel	0xb8	float	field_b8	0.05 in ctor; archive 4 bytes
+field	sr::SmartlinkModel	0xbc	float	field_bc	1.0 in ctor; archive 4 bytes
+field	sr::SmartlinkModel	0xc0	float	field_c0	1.0 in ctor; archive 4 bytes
+field	sr::SmartlinkModel	0xc4	float	field_c4	0.05 in ctor; archive 4 bytes
+field	sr::SmartlinkModel	0xc8	float	field_c8	0.5 in ctor; archive 4 bytes
+field	sr::SmartlinkModel	0xcc	float	field_cc	0.5 in ctor; archive 4 bytes
+field	sr::SmartlinkModel	0xd0	float[2]	field_d0	DAT_01277b08/0c pair in ctor; archive 8 bytes
+field	sr::SmartlinkModel	0xd8	float[2]	field_d8	static pair DAT_01279a7c/80 in ctor; archive 8 bytes
+field	sr::SmartlinkModel	0xe0	void*	field_e0	refcounted block (refcount at ptr-4, InterlockedDecrement in dtor); zeroed in ctor; released by Obj_ReleaseVirtualPtr in Load
+field	sr::SmartlinkModel	0xe4	int	field_e4	8 in ctor; archive 4 bytes
+field	sr::SmartlinkModel	0xe8	float	field_e8	0.01 in ctor; archive 4 bytes
+field	sr::SmartlinkModel	0xec	float	field_ec	0.01 in ctor; archive 4 bytes
+field	sr::SmartlinkModel	0xf0	float	field_f0	0.01 in ctor; archive 4 bytes
+field	sr::SmartlinkModel	0xf4	float	field_f4	0.01 in ctor; archive 4 bytes
+field	sr::SmartlinkModel	0xf8	float	field_f8	1.0 in ctor; archive 4 bytes
+field	sr::SmartlinkModel	0xfc	float	field_fc	1.0 in ctor; archive 4 bytes
+field	sr::SmartlinkModel	0x100	int	field_100	0 in ctor; archive 4 bytes
+field	sr::SmartlinkModel	0x104	int	field_104	0 in ctor; archive 4 bytes
+field	sr::SmartlinkModel	0x108	float[2]	field_108	zeroed in ctor; archive 8 bytes
+field	sr::SmartlinkModel	0x110	float[2]	field_110	zeroed in ctor; archive 8 bytes
+field	sr::SmartlinkModel	0x118	float[3]	field_118	static triple DAT_01279040/44/48 in ctor; archive 0xc bytes
+method	007e14d0	Load	vf01: TechModel::vf01 then reads smartlink tuning fields from archive

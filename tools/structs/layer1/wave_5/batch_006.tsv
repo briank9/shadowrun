@@ -1,0 +1,121 @@
+# wave 5 batch 006 (layer 1): 10 classes. Bases: sr::TechModel 0xb8 (wave_4 batch_015), sr::teame_State 0x44 and sr::teamp_State 0x44 (from the list). Only offsets >= the base size are listed.
+struct	sr::VisionModel	0x168	sr::TechModel	base sr::TechModel@0x0 (size 0xb8); ctor 007e0d20 calls TechModel ctor, stores vftable, then own fields; size is a minimum (last field 0x164)
+field	sr::VisionModel	0xb8	float	field_b8	75.0f in ctor
+field	sr::VisionModel	0xbc	float	field_bc	76.0f in ctor
+field	sr::VisionModel	0xc0	float	field_c0	100.0f in ctor
+field	sr::VisionModel	0xc4	float	field_c4	0.0228f in ctor
+field	sr::VisionModel	0xc8	float	field_c8	15.2f in ctor
+field	sr::VisionModel	0xcc	float	field_cc	76.0f in ctor
+field	sr::VisionModel	0xd0	float	field_d0	228.0f in ctor
+field	sr::VisionModel	0xd8	float	field_d8	25.0f in ctor
+field	sr::VisionModel	0xdc	float	field_dc	0.3f in ctor
+field	sr::VisionModel	0xe0	uint	field_e0	zeroed in ctor; DAT_01277b08 in a method
+field	sr::VisionModel	0xe4	uint	field_e4	zeroed in ctor; DAT_01277b0c in a method
+field	sr::VisionModel	0xe8	uint	field_e8	zeroed in ctor
+field	sr::VisionModel	0xec	uint	field_ec	zeroed in ctor
+field	sr::VisionModel	0xf0	uint	field_f0	zeroed in ctor
+field	sr::VisionModel	0xf4	uint	field_f4	zeroed in ctor
+field	sr::VisionModel	0xf8	uint	field_f8	zeroed in ctor
+field	sr::VisionModel	0xfc	uint	field_fc	zeroed in ctor
+field	sr::VisionModel	0x100	uint	field_100	zeroed in ctor
+field	sr::VisionModel	0x104	uint	field_104	zeroed in ctor
+field	sr::VisionModel	0x108	uint	field_108	zeroed in ctor
+field	sr::VisionModel	0x10c	uint	field_10c	zeroed in ctor
+field	sr::VisionModel	0x110	uint	field_110	zeroed in ctor
+field	sr::VisionModel	0x114	uint	field_114	zeroed in ctor
+field	sr::VisionModel	0x118	uint	field_118	zeroed in ctor
+field	sr::VisionModel	0x11c	uint	field_11c	zeroed in ctor
+field	sr::VisionModel	0x120	uint	field_120	zeroed in ctor
+field	sr::VisionModel	0x124	uint	field_124	zeroed in ctor
+field	sr::VisionModel	0x128	uint	field_128	zeroed in ctor
+field	sr::VisionModel	0x12c	uint	field_12c	zeroed in ctor
+field	sr::VisionModel	0x130	uint	field_130	zeroed in ctor
+field	sr::VisionModel	0x134	uint	field_134	zeroed in ctor
+field	sr::VisionModel	0x138	uint	field_138	zeroed in ctor
+field	sr::VisionModel	0x13c	uint	field_13c	zeroed in ctor
+field	sr::VisionModel	0x140	uint	field_140	zeroed in ctor
+field	sr::VisionModel	0x144	uint	field_144	zeroed in ctor
+field	sr::VisionModel	0x148	uint	field_148	zeroed in ctor
+field	sr::VisionModel	0x14c	uint	field_14c	zeroed in ctor
+field	sr::VisionModel	0x150	uint	field_150	zeroed in ctor
+field	sr::VisionModel	0x154	uint	field_154	zeroed in ctor
+field	sr::VisionModel	0x158	uint	field_158	zeroed in ctor
+field	sr::VisionModel	0x15c	uint	field_15c	zeroed in ctor
+field	sr::VisionModel	0x160	float	field_160	1.0f in ctor
+field	sr::VisionModel	0x164	float	field_164	0.1f in ctor
+
+struct	sr::ZoomModel	0xb8	sr::TechModel	base sr::TechModel@0x0 (size 0xb8); no own fields seen (no offsets used beyond the base); size is the base size
+
+struct	sr::teame_ctfAttack	0x148	sr::teame_State	base sr::teame_State@0x0 (size 0x44); ctor 00852f90 calls teame_State ctor, stores vftable, then own fields; size is a minimum (last field 0x144)
+field	sr::teame_ctfAttack	0x44	uint	field_44	switch selector in methods; zeroed in a method
+field	sr::teame_ctfAttack	0x4c	uint	field_4c	set from a helper call result in ctor
+field	sr::teame_ctfAttack	0x50	int	field_50	zeroed in ctor
+field	sr::teame_ctfAttack	0x54	int	field_54	-1 in ctor
+field	sr::teame_ctfAttack	0x5c	uint	field_5c	set from a helper call result in ctor
+field	sr::teame_ctfAttack	0x60	int	field_60	zeroed in ctor
+field	sr::teame_ctfAttack	0x64	int	field_64	-1 in ctor
+field	sr::teame_ctfAttack	0x6c	uint	field_6c	set from a helper call result in ctor
+field	sr::teame_ctfAttack	0x70	int	field_70	zeroed in ctor
+field	sr::teame_ctfAttack	0x74	int	field_74	-1 in ctor
+field	sr::teame_ctfAttack	0x7c	uint	field_7c	set from a helper call result in ctor
+field	sr::teame_ctfAttack	0x80	int	field_80	zeroed in ctor
+field	sr::teame_ctfAttack	0x84	int	field_84	-1 in ctor
+field	sr::teame_ctfAttack	0xb0	double	field_b0	read in a method (with a global table base + 0x30)
+field	sr::teame_ctfAttack	0xbc	double	field_bc	zeroed in ctor
+field	sr::teame_ctfAttack	0xc4	double	field_c4	zeroed in ctor
+field	sr::teame_ctfAttack	0xcc	uint	field_cc	zeroed in ctor
+field	sr::teame_ctfAttack	0xd5	byte	field_d5	set 0 or 1 in methods
+field	sr::teame_ctfAttack	0xf8	byte	field_f8	set in methods
+field	sr::teame_ctfAttack	0x100	double	field_100	zeroed in ctor
+field	sr::teame_ctfAttack	0x108	uint	field_108	copied from a local in a method
+field	sr::teame_ctfAttack	0x10c	uint	field_10c	copied from a local in a method
+field	sr::teame_ctfAttack	0x110	uint	field_110	copied from a local in a method
+field	sr::teame_ctfAttack	0x114	uint	field_114	copied from another object (+0x24) in a method
+field	sr::teame_ctfAttack	0x118	uint	field_118	copied from another object (+0x28) in a method
+field	sr::teame_ctfAttack	0x11c	uint	field_11c	copied from another object (+0x2c) in a method
+field	sr::teame_ctfAttack	0x120	uint	field_120	zeroed in ctor and a method
+field	sr::teame_ctfAttack	0x124	byte	field_124	set 0 or 1 in methods
+field	sr::teame_ctfAttack	0x125	byte	field_125	tested and set 0 in methods
+field	sr::teame_ctfAttack	0x139	byte	field_139	zeroed in ctor and methods
+field	sr::teame_ctfAttack	0x13a	byte	field_13a	zeroed in methods
+field	sr::teame_ctfAttack	0x13b	byte	field_13b	passed to a call in a method
+field	sr::teame_ctfAttack	0x13c	uint	field_13c	passed to a call in a method
+field	sr::teame_ctfAttack	0x140	uint	field_140	passed to a call in a method
+field	sr::teame_ctfAttack	0x144	uint	field_144	passed to a call in a method
+
+struct	sr::teame_ctfDefend	0xdc	sr::teame_State	base sr::teame_State@0x0 (size 0x44); ctor 008511d0 calls teame_State ctor, stores vftable, then own fields; size is a minimum (last field 0xd8)
+field	sr::teame_ctfDefend	0x48	uint	field_48	set from a helper call result in ctor
+field	sr::teame_ctfDefend	0x4c	int	field_4c	zeroed in ctor
+field	sr::teame_ctfDefend	0x50	int	field_50	-1 in ctor
+field	sr::teame_ctfDefend	0x58	uint	field_58	set from a helper call result in ctor
+field	sr::teame_ctfDefend	0x5c	int	field_5c	zeroed in ctor
+field	sr::teame_ctfDefend	0x60	int	field_60	-1 in ctor
+field	sr::teame_ctfDefend	0x64	uint	field_64	switch selector in a method; zeroed in a method
+field	sr::teame_ctfDefend	0x90	uint	field_90	copied from a local in a method
+field	sr::teame_ctfDefend	0x94	uint	field_94	copied from a local in a method
+field	sr::teame_ctfDefend	0x98	uint	field_98	copied from a local in a method
+field	sr::teame_ctfDefend	0x9c	uint	field_9c	copied from another object (+0x24) or global in methods
+field	sr::teame_ctfDefend	0xa0	uint	field_a0	copied from another object (+0x28) or global in methods
+field	sr::teame_ctfDefend	0xa4	uint	field_a4	copied from another object (+0x2c) or global in methods
+field	sr::teame_ctfDefend	0xb0	byte	field_b0	set 1 in a method; tested in others
+field	sr::teame_ctfDefend	0xb1	byte	field_b1	set 0 in a method; tested in others
+field	sr::teame_ctfDefend	0xb2	byte	field_b2	tested and set 0 in methods
+field	sr::teame_ctfDefend	0xb3	byte	field_b3	set 0 or 1 in methods
+field	sr::teame_ctfDefend	0xb6	byte	field_b6	passed to a call in a method
+field	sr::teame_ctfDefend	0xb7	byte	field_b7	zeroed in ctor and methods
+field	sr::teame_ctfDefend	0xb8	byte	field_b8	zeroed in ctor and tested in a method
+field	sr::teame_ctfDefend	0xd0	uint	field_d0	passed to Ai_BeginTimedState in a method
+field	sr::teame_ctfDefend	0xd4	uint	field_d4	passed to Ai_BeginTimedState in a method
+field	sr::teame_ctfDefend	0xd8	uint	field_d8	passed to a call in a method
+
+struct	sr::teamp_capture	0x44	sr::teamp_State	base sr::teamp_State@0x0 (size 0x44); no own fields seen (only base-range offsets 0x2c, 0x40 used); size is the base size
+
+struct	sr::teamp_cowboy	0x44	sr::teamp_State	base sr::teamp_State@0x0 (size 0x44); no own fields seen (only base-range offsets 0x2c, 0x40 used); size is the base size
+
+struct	sr::teamp_defend	0x44	sr::teamp_State	base sr::teamp_State@0x0 (size 0x44); no own fields seen (only base-range offsets 0x2c, 0x40 used); size is the base size
+
+struct	sr::teamp_feint	0x44	sr::teamp_State	base sr::teamp_State@0x0 (size 0x44); no own fields seen (only base-range offsets 0x2c, 0x40 used); size is the base size
+
+struct	sr::teamp_flag	0x44	sr::teamp_State	base sr::teamp_State@0x0 (size 0x44); no own fields seen (only base-range offsets 0x2c, 0x40 used); size is the base size
+
+struct	sr::teamp_regroup	0x44	sr::teamp_State	base sr::teamp_State@0x0 (size 0x44); no own fields seen (only base-range offsets 0x2c, 0x40 used); size is the base size

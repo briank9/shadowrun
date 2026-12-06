@@ -1,0 +1,21 @@
+# wave 5 batch 006: 10 classes. Output: tools/structs/layer1/wave_5/batch_006.tsv
+class sr::VisionModel	6 methods	direct bases: sr::TechModel@0x0
+  base sr::TechModel at 0x0: SPEC size 0xb8 (its base sr::EquipmentModel) in tools/structs/layer1/wave_4/batch_015.tsv
+class sr::ZoomModel	3 methods	direct bases: sr::TechModel@0x0
+  base sr::TechModel at 0x0: SPEC size 0xb8 (its base sr::EquipmentModel) in tools/structs/layer1/wave_4/batch_015.tsv
+class sr::teame_ctfAttack	9 methods	direct bases: sr::teame_State@0x0
+  base sr::teame_State at 0x0: SPEC size 0x44 (its base gaia::State) in tools/structs/layer1/wave_4/batch_014.tsv
+class sr::teame_ctfDefend	10 methods	direct bases: sr::teame_State@0x0
+  base sr::teame_State at 0x0: SPEC size 0x44 (its base gaia::State) in tools/structs/layer1/wave_4/batch_014.tsv
+class sr::teamp_capture	4 methods	direct bases: sr::teamp_State@0x0
+  base sr::teamp_State at 0x0: SPEC size 0x44 (its base gaia::State) in tools/structs/layer1/wave_4/batch_014.tsv
+class sr::teamp_cowboy	4 methods	direct bases: sr::teamp_State@0x0
+  base sr::teamp_State at 0x0: SPEC size 0x44 (its base gaia::State) in tools/structs/layer1/wave_4/batch_014.tsv
+class sr::teamp_defend	5 methods	direct bases: sr::teamp_State@0x0
+  base sr::teamp_State at 0x0: SPEC size 0x44 (its base gaia::State) in tools/structs/layer1/wave_4/batch_014.tsv
+class sr::teamp_feint	4 methods	direct bases: sr::teamp_State@0x0
+  base sr::teamp_State at 0x0: SPEC size 0x44 (its base gaia::State) in tools/structs/layer1/wave_4/batch_014.tsv
+class sr::teamp_flag	4 methods	direct bases: sr::teamp_State@0x0
+  base sr::teamp_State at 0x0: SPEC size 0x44 (its base gaia::State) in tools/structs/layer1/wave_4/batch_014.tsv
+class sr::teamp_regroup	5 methods	direct bases: sr::teamp_State@0x0
+  base sr::teamp_State at 0x0: SPEC size 0x44 (its base gaia::State) in tools/structs/layer1/wave_4/batch_014.tsv

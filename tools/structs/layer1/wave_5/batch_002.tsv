@@ -1,0 +1,157 @@
+# Wave 5 batch 002 (layer 1 layout). Base gaia::AI (SPEC size 0x178) at 0x00; fields listed from 0x178 on.
+# MoverAI: ctor is the HIDDEN std::bad_alloc::ctor_dtor at 005c4240 (reads it as the ctor); dtor is 005c46a0.
+# Platoon: ctor 005a2190, dtor 005a22a0. Squad: ctor 005a7390, dtor 005a7790. Fields inside the AI range (below 0x178) are not listed.
+struct	gaia::MoverAI	0x288	gaia::AI	AI-derived mover; ctor 005c4240 (HIDDEN) and dtor 005c46a0; AI range 0x00-0x177 not listed; size is a minimum (last field 0x284)
+field	gaia::MoverAI	0x178	int	field_178	zeroed in ctor
+field	gaia::MoverAI	0x17c	int	field_17c	zeroed in ctor
+field	gaia::MoverAI	0x180	void*	field_180	object with vfunc +0x30 (dtor calls +0x00 with 1); set from a vfunc result
+field	gaia::MoverAI	0x184	void*	field_184	object; dtor deletes it; reads its +0x0c and +0x08
+field	gaia::MoverAI	0x188	void*	field_188	object from Gaia_CreateAreaOfOperation(4) in ctor; dtor calls vfunc +0x1c
+field	gaia::MoverAI	0x18c	void*	field_18c	object from Gaia_CreateAreaOfOperation(4) in ctor; dtor calls vfunc +0x1c
+field	gaia::MoverAI	0x190	void*	field_190	object from Gaia_CreateAreaOfOperation(4) in ctor; dtor calls vfunc +0x1c
+field	gaia::MoverAI	0x198	int	field_198	-1 in ctor
+field	gaia::MoverAI	0x19c	bool	field_19c	tested, set to 1 in a method
+field	gaia::MoverAI	0x1b8	float	field_1b8	compared against param range
+field	gaia::MoverAI	0x1cc	bool	field_1cc	1 in ctor; tested with Actor_GetStateFlag
+field	gaia::MoverAI	0x1cd	bool	field_1cd	cleared in a method
+field	gaia::MoverAI	0x1d0	void*	field_1d0	allocated (Mem_Free in dtor); set from ctor_dtor result in ctor
+field	gaia::MoverAI	0x1d4	void*	field_1d4	ref-counted buffer (InterlockedDecrement at ptr-4); zeroed in ctor
+field	gaia::MoverAI	0x1d8	void*	field_1d8	object; dtor calls its vfunc +0x00 with 1; returns it +0x40 in a getter
+field	gaia::MoverAI	0x1dc	float	field_1dc	500.0 in ctor (0x43fa0000)
+field	gaia::MoverAI	0x1e0	float	field_1e0	pi/2 in ctor (0x3fc90fdb)
+field	gaia::MoverAI	0x1e4	float	field_1e4	pi/2 in ctor (0x3fc90fdb)
+field	gaia::MoverAI	0x1e8	float	field_1e8	1.0 in ctor
+field	gaia::MoverAI	0x1ec	float	field_1ec	compared (squared) in a method
+field	gaia::MoverAI	0x1f0	float[10]	field_1f0	1.0 in ctor for every element (0x1f0, 0x1f4, 0x1f8 .. 0x214)
+field	gaia::MoverAI	0x224	float	field_224	zeroed in a method
+field	gaia::MoverAI	0x22c	void*	field_22c	vector begin (pointers to Threat objects; dtor frees them)
+field	gaia::MoverAI	0x230	void*	field_230	vector end
+field	gaia::MoverAI	0x234	int	field_234	vector capacity; zeroed in ctor
+field	gaia::MoverAI	0x23c	void*	field_23c	vector begin (pointers to Threat objects)
+field	gaia::MoverAI	0x240	void*	field_240	vector end
+field	gaia::MoverAI	0x244	int	field_244	vector capacity; zeroed in ctor
+field	gaia::MoverAI	0x24c	void*	field_24c	vector begin
+field	gaia::MoverAI	0x250	void*	field_250	vector end
+field	gaia::MoverAI	0x254	int	field_254	vector capacity; zeroed in ctor
+field	gaia::MoverAI	0x258	double	field_258	zeroed in ctor
+field	gaia::MoverAI	0x264	void*	field_264	vector begin (4-byte elements; released via Obj_ReleaseRef with this+0x260)
+field	gaia::MoverAI	0x268	void*	field_268	vector end
+field	gaia::MoverAI	0x26c	int	field_26c	vector capacity; zeroed in ctor
+field	gaia::MoverAI	0x270	void*	field_270	ref-counted buffer (InterlockedDecrement at ptr-4); zeroed in ctor
+field	gaia::MoverAI	0x278	int	field_278	result of ctor_dtor call in ctor; read in a method
+field	gaia::MoverAI	0x280	int	field_280	-1 in ctor
+field	gaia::MoverAI	0x284	Handle	hField_284	handle into g_HandleTable (validated with the generation check before use); zeroed in ctor
+# Gap 0x260-0x263 is used by the dtor only (address this+0x260 passed to Obj_ReleaseRef), no type evidence.
+
+struct	gaia::Platoon	0x1f1	gaia::AI	AI-derived platoon; base size 0x178 from SPEC; size is a minimum (last field 0x1f0); AI range not listed
+field	gaia::Platoon	0x178	bool	field_178	zeroed in ctor; tested in 3 methods
+field	gaia::Platoon	0x179	bool	field_179	zeroed in ctor and in a method
+field	gaia::Platoon	0x17a	byte	field_17a	zeroed in ctor
+field	gaia::Platoon	0x17b	bool	field_17b	zeroed in ctor and in methods; tested with 0x1d4
+field	gaia::Platoon	0x18c	int	field_18c	zeroed in a method
+field	gaia::Platoon	0x1b8	int	field_1b8	zeroed in a method
+field	gaia::Platoon	0x1d4	void*	field_1d4	ref-counted buffer (InterlockedDecrement at ptr-4); zeroed in ctor
+field	gaia::Platoon	0x1d8	void*	field_1d8	zeroed in ctor
+field	gaia::Platoon	0x1dc	byte	field_1dc	zeroed in ctor and in a method
+field	gaia::Platoon	0x1e0	double	field_1e0	-99.0 in ctor (0xc058c00000000000)
+field	gaia::Platoon	0x1e8	double	field_1e8	-99.0 in ctor (0xc058c00000000000)
+field	gaia::Platoon	0x1f0	bool	field_1f0	1 in ctor; tested (==0) in 2 methods
+
+struct	gaia::Squad	0x364	gaia::AI	AI-derived squad; base size 0x178 from SPEC; size is a minimum (last field 0x360); AI range not listed; many vectors of 0x2c-byte records (begin/end/cap at +0/+4/+8)
+field	gaia::Squad	0x17c	uint	field_17c	result of std::bad_alloc::ctor_dtor call in ctor (HIDDEN helper, handle-like)
+field	gaia::Squad	0x180	int	field_180	zeroed in ctor
+field	gaia::Squad	0x184	int	field_184	-1 in ctor
+field	gaia::Squad	0x188	int	field_188	zeroed in ctor
+field	gaia::Squad	0x18c	int	field_18c	limit; compared against running total (0x1a4)
+field	gaia::Squad	0x190	int	field_190	zeroed in ctor; compared with 0x198
+field	gaia::Squad	0x194	int	field_194	zeroed in ctor; compared with 0x1a4 sum
+field	gaia::Squad	0x198	int	field_198	zeroed in ctor; compared with 0x190
+field	gaia::Squad	0x19c	int	field_19c	zeroed in ctor and in a method
+field	gaia::Squad	0x1a0	int	field_1a0	zeroed in ctor and in a method
+field	gaia::Squad	0x1a4	int	field_1a4	zeroed in ctor; summed with 0x18c
+field	gaia::Squad	0x1a8	int	field_1a8	zeroed in ctor
+field	gaia::Squad	0x1ac	int	field_1ac	zeroed in ctor
+field	gaia::Squad	0x1b0	int	field_1b0	zeroed in ctor
+field	gaia::Squad	0x1b4	int	field_1b4	zeroed in ctor
+field	gaia::Squad	0x1b8	int	field_1b8	zeroed in ctor and in a method; passed with 0x1bc array
+field	gaia::Squad	0x1bc	void*	field_1bc	pointer to Handle array (count at 0x1c0); dtor loops over it
+field	gaia::Squad	0x1c0	int	field_1c0	count of Handles at 0x1bc; zeroed in ctor
+field	gaia::Squad	0x1c8	void*	field_1c8	vector begin (object pointers; dtor calls vfunc +0x1c)
+field	gaia::Squad	0x1cc	void*	field_1cc	vector end
+field	gaia::Squad	0x1d0	void*	field_1d0	vector capacity; zeroed in ctor
+field	gaia::Squad	0x1d8	void*	field_1d8	vector begin (object pointers; dtor calls vfunc +0x1c)
+field	gaia::Squad	0x1dc	void*	field_1dc	vector end
+field	gaia::Squad	0x1e0	void*	field_1e0	vector capacity; zeroed in ctor
+field	gaia::Squad	0x1e4	float	field_1e4	FLT_MAX (global default) in ctor
+field	gaia::Squad	0x1e8	float	field_1e8	FLT_MAX (global default) in ctor
+field	gaia::Squad	0x1ec	float	field_1ec	FLT_MAX (global default) in ctor
+field	gaia::Squad	0x1f0	ushort	field_1f0	zeroed in a method (2-byte store)
+field	gaia::Squad	0x1f2	byte	field_1f2	zeroed in a method
+field	gaia::Squad	0x1f4	void*	field_1f4	zeroed in ctor; non-null tested before use
+field	gaia::Squad	0x1f8	int	field_1f8	zeroed in ctor and in a method
+field	gaia::Squad	0x1fc	int	field_1fc	zeroed in ctor
+field	gaia::Squad	0x204	void*	field_204	vector begin (object pointers; dtor calls vfunc +0x1c)
+field	gaia::Squad	0x208	void*	field_208	vector end
+field	gaia::Squad	0x20c	void*	field_20c	vector capacity; zeroed in ctor
+field	gaia::Squad	0x214	void*	field_214	vector begin (object pointers; dtor calls vfunc +0x1c)
+field	gaia::Squad	0x218	void*	field_218	vector end
+field	gaia::Squad	0x21c	void*	field_21c	vector capacity; zeroed in ctor
+field	gaia::Squad	0x224	void*	field_224	vector begin (object pointers; dtor calls vfunc +0x1c)
+field	gaia::Squad	0x228	void*	field_228	vector end
+field	gaia::Squad	0x22c	void*	field_22c	vector capacity; zeroed in ctor
+field	gaia::Squad	0x230	float	field_230	1.0 in ctor
+field	gaia::Squad	0x234	int	field_234	zeroed in ctor and in a method
+field	gaia::Squad	0x238	float	field_238	-1000000.0 in ctor (0xc97423f0)
+field	gaia::Squad	0x23c	bool	field_23c	zeroed in ctor and in a method
+field	gaia::Squad	0x240	float	field_240	1.0 in ctor
+field	gaia::Squad	0x244	int	field_244	zeroed in ctor and in a method
+field	gaia::Squad	0x248	float	field_248	-1000000.0 in ctor (0xc97423f0)
+field	gaia::Squad	0x24c	bool	field_24c	zeroed in ctor and in a method
+field	gaia::Squad	0x250	float	field_250	1.0 in ctor
+field	gaia::Squad	0x254	int	field_254	zeroed in ctor and in a method
+field	gaia::Squad	0x258	float	field_258	-1000000.0 in ctor (0xc97423f0)
+field	gaia::Squad	0x25c	bool	field_25c	zeroed in ctor and in a method
+field	gaia::Squad	0x264	void*	field_264	vector begin (object pointers); zeroed in ctor
+field	gaia::Squad	0x268	void*	field_268	vector end; zeroed in ctor
+field	gaia::Squad	0x26c	void*	field_26c	vector capacity; zeroed in ctor
+field	gaia::Squad	0x274	void*	field_274	allocated buffer (freed in dtor); zeroed in ctor
+field	gaia::Squad	0x278	int	field_278	zeroed in ctor
+field	gaia::Squad	0x27c	int	field_27c	zeroed in ctor
+field	gaia::Squad	0x280	bool	field_280	cleared in ctor and tested in methods
+field	gaia::Squad	0x281	bool	field_281	set from a parameter in a method; tested
+field	gaia::Squad	0x2b0	bool	field_2b0	zeroed in ctor and tested
+field	gaia::Squad	0x2b1	bool	field_2b1	1 in ctor; cleared in methods
+field	gaia::Squad	0x2b8	uint	field_2b8	result of std::bad_alloc::ctor_dtor call in ctor (handle-like)
+field	gaia::Squad	0x2bc	int	field_2bc	zeroed in ctor
+field	gaia::Squad	0x2c0	int	field_2c0	-1 in ctor
+field	gaia::Squad	0x2c8	uint	field_2c8	result of std::bad_alloc::ctor_dtor call in ctor (handle-like)
+field	gaia::Squad	0x2cc	int	field_2cc	zeroed in ctor
+field	gaia::Squad	0x2d0	int	field_2d0	-1 in ctor
+field	gaia::Squad	0x2d8	void*	field_2d8	vector begin of 0x2c-byte records (dtor loops by 0x2c)
+field	gaia::Squad	0x2dc	void*	field_2dc	vector end of 0x2c-byte records
+field	gaia::Squad	0x2e0	void*	field_2e0	vector capacity of 0x2c-byte records; zeroed in ctor
+field	gaia::Squad	0x2e8	void*	field_2e8	vector begin of 0x2c-byte records
+field	gaia::Squad	0x2ec	void*	field_2ec	vector end of 0x2c-byte records
+field	gaia::Squad	0x2f0	void*	field_2f0	vector capacity of 0x2c-byte records; zeroed in ctor
+field	gaia::Squad	0x2f8	uint	field_2f8	result of std::bad_alloc::ctor_dtor call in ctor (handle-like)
+field	gaia::Squad	0x2fc	int	field_2fc	zeroed in ctor
+field	gaia::Squad	0x300	int	field_300	-1 in ctor
+field	gaia::Squad	0x308	uint	field_308	result of std::bad_alloc::ctor_dtor call in ctor (handle-like)
+field	gaia::Squad	0x30c	int	field_30c	zeroed in ctor
+field	gaia::Squad	0x310	int	field_310	-1 in ctor
+field	gaia::Squad	0x318	void*	field_318	vector begin of 0x2c-byte records; zeroed in ctor
+field	gaia::Squad	0x31c	void*	field_31c	vector end of 0x2c-byte records; zeroed in ctor
+field	gaia::Squad	0x320	void*	field_320	vector capacity of 0x2c-byte records; zeroed in ctor
+field	gaia::Squad	0x328	void*	field_328	vector begin of 0x2c-byte records; zeroed in ctor
+field	gaia::Squad	0x32c	void*	field_32c	vector end of 0x2c-byte records; zeroed in ctor
+field	gaia::Squad	0x330	void*	field_330	vector capacity of 0x2c-byte records; zeroed in ctor
+field	gaia::Squad	0x338	void*	field_338	vector begin of 0x2c-byte records; zeroed in ctor
+field	gaia::Squad	0x33c	void*	field_33c	vector end of 0x2c-byte records; zeroed in ctor
+field	gaia::Squad	0x340	void*	field_340	vector capacity of 0x2c-byte records; zeroed in ctor
+field	gaia::Squad	0x348	uint	field_348	result of std::bad_alloc::ctor_dtor call in ctor (handle-like)
+field	gaia::Squad	0x34c	int	field_34c	zeroed in ctor
+field	gaia::Squad	0x350	int	field_350	-1 in ctor
+field	gaia::Squad	0x354	Handle	hField_354	handle into g_HandleTable (generation-checked before use); zeroed in ctor
+field	gaia::Squad	0x358	int	field_358	zeroed in ctor and in a method
+field	gaia::Squad	0x35c	Handle	hField_35c	handle into g_HandleTable (looked up in 3 methods); zeroed in ctor
+field	gaia::Squad	0x360	int	field_360	zeroed in ctor and in a method

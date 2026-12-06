@@ -1,0 +1,11 @@
+# Struct spec read by tools/ApplyStructs.java. Lines (tab-separated):
+#   struct   <Class::Path>  <size hex>  <base Class::Path or ->  <comment>
+#   field    <Class::Path>  <offset hex> <type>  <name>  <comment>
+# Wave 5 batch 007: five sr::teams_/teamp_ classes derived from a 0x44-byte base. Each derived ctor (vf00) stores its own
+# vftable at 0x00 (same slot as the base) and calls the base ctor_dtor; no own fields are initialised. Every offset
+# the methods touch (0x2c float, 0x40 handle) lies inside the base range, so no fields are listed here.
+struct	sr::teamp_search	0x44	sr::teamp_State	no own fields seen; size = base size 0x44 (gaia::State 0x3d); uses base 0x2c (float) and 0x40 (handle, base field_40)
+struct	sr::teams_cowboy	0x44	sr::teams_State	no own fields seen; size = base size 0x44 (gaia::State 0x3d); uses base 0x2c (float) and 0x40 (handle, base field_40)
+struct	sr::teams_defend	0x44	sr::teams_State	no own fields seen; size = base size 0x44 (gaia::State 0x3d); uses base 0x2c (float) and 0x40 (handle, base field_40)
+struct	sr::teams_drawOut	0x44	sr::teams_State	no own fields seen; size = base size 0x44 (gaia::State 0x3d); vf42 uses no fields; no offsets beyond base
+struct	sr::teams_flag	0x44	sr::teams_State	no own fields seen; size = base size 0x44 (gaia::State 0x3d); uses base 0x2c (float) and 0x40 (handle, base field_40)

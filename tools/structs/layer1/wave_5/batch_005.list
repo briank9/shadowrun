@@ -1,0 +1,22 @@
+# wave 5 batch 005: 10 classes. Output: tools/structs/layer1/wave_5/batch_005.tsv
+class sr::ForcePhenomena	6 methods	direct bases: sr::Phenomena@0x0
+  base sr::Phenomena at 0x0: SPEC size 0x8c (its base sr::Component) in tools/structs/layer1/wave_4/batch_015.tsv
+class sr::TransferPhenomena	3 methods	direct bases: sr::Phenomena@0x0
+  base sr::Phenomena at 0x0: SPEC size 0x8c (its base sr::Component) in tools/structs/layer1/wave_4/batch_015.tsv
+class sr::AntiMagicTechModel	5 methods	direct bases: sr::TechModel@0x0
+  base sr::TechModel at 0x0: SPEC size 0xb8 (its base sr::EquipmentModel) in tools/structs/layer1/wave_4/batch_015.tsv
+class sr::GeckoModel	5 methods	direct bases: sr::TechModel@0x0
+  base sr::TechModel at 0x0: SPEC size 0xb8 (its base sr::EquipmentModel) in tools/structs/layer1/wave_4/batch_015.tsv
+class sr::GliderModel	6 methods	direct bases: sr::TechModel@0x0
+  base sr::TechModel at 0x0: SPEC size 0xb8 (its base sr::EquipmentModel) in tools/structs/layer1/wave_4/batch_015.tsv
+class sr::GrappleModel	6 methods	direct bases: sr::TechModel@0x0
+  base sr::TechModel at 0x0: SPEC size 0xb8 (its base sr::EquipmentModel) in tools/structs/layer1/wave_4/batch_015.tsv
+class sr::HearingModel	4 methods	direct bases: sr::TechModel@0x0
+  base sr::TechModel at 0x0: SPEC size 0xb8 (its base sr::EquipmentModel) in tools/structs/layer1/wave_4/batch_015.tsv
+class sr::HologramModel	6 methods	direct bases: sr::TechModel@0x0
+  base sr::TechModel at 0x0: SPEC size 0xb8 (its base sr::EquipmentModel) in tools/structs/layer1/wave_4/batch_015.tsv
+class sr::ReflexesModel	6 methods	direct bases: sr::TechModel@0x0
+  base sr::TechModel at 0x0: SPEC size 0xb8 (its base sr::EquipmentModel) in tools/structs/layer1/wave_4/batch_015.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 007dd850 (filed as std::bad_alloc::ctor_dtor)
+class sr::SmartlinkModel	7 methods	direct bases: sr::TechModel@0x0
+  base sr::TechModel at 0x0: SPEC size 0xb8 (its base sr::EquipmentModel) in tools/structs/layer1/wave_4/batch_015.tsv

@@ -1,0 +1,22 @@
+# wave 5 batch 004: 10 classes. Output: tools/structs/layer1/wave_5/batch_004.tsv
+class sr::MinionModel	6 methods	direct bases: sr::MagicModel@0x0
+  base sr::MagicModel at 0x0: SPEC size 0xf8 (its base sr::EquipmentModel) in tools/structs/layer1/wave_4/batch_015.tsv
+class sr::ResurrectionModel	7 methods	direct bases: sr::MagicModel@0x0
+  base sr::MagicModel at 0x0: SPEC size 0xf8 (its base sr::EquipmentModel) in tools/structs/layer1/wave_4/batch_015.tsv
+class sr::StrangleModel	7 methods	direct bases: sr::MagicModel@0x0
+  base sr::MagicModel at 0x0: SPEC size 0xf8 (its base sr::EquipmentModel) in tools/structs/layer1/wave_4/batch_015.tsv
+class sr::TeleportModel	7 methods	direct bases: sr::MagicModel@0x0
+  base sr::MagicModel at 0x0: SPEC size 0xf8 (its base sr::EquipmentModel) in tools/structs/layer1/wave_4/batch_015.tsv
+class sr::TreeOfLifeModel	6 methods	direct bases: sr::MagicModel@0x0
+  base sr::MagicModel at 0x0: SPEC size 0xf8 (its base sr::EquipmentModel) in tools/structs/layer1/wave_4/batch_015.tsv
+class sr::BipedModel	5 methods	direct bases: sr::ObjectModel@0x0
+  base sr::ObjectModel at 0x0: SPEC size 0x130 (its base Havok::CollidableModel) in tools/structs/layer1/wave_4/batch_003.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 007f2dd0 (filed as std::bad_alloc::ctor_dtor)
+class sr::DeviceModel	5 methods	direct bases: sr::ObjectModel@0x0
+  base sr::ObjectModel at 0x0: SPEC size 0x130 (its base Havok::CollidableModel) in tools/structs/layer1/wave_4/batch_003.tsv
+class sr::ProjectileModel	6 methods	direct bases: sr::ObjectModel@0x0
+  base sr::ObjectModel at 0x0: SPEC size 0x130 (its base Havok::CollidableModel) in tools/structs/layer1/wave_4/batch_003.tsv
+class sr::VTVModel	5 methods	direct bases: sr::ObjectModel@0x0
+  base sr::ObjectModel at 0x0: SPEC size 0x130 (its base Havok::CollidableModel) in tools/structs/layer1/wave_4/batch_003.tsv
+class sr::WeaponModel	5 methods	direct bases: sr::ObjectModel@0x0
+  base sr::ObjectModel at 0x0: SPEC size 0x130 (its base Havok::CollidableModel) in tools/structs/layer1/wave_4/batch_003.tsv

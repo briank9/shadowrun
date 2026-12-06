@@ -1,0 +1,13 @@
+# wave 5 batch 001: 5 classes. Output: tools/structs/layer1/wave_5/batch_001.tsv
+class sr::Object	7 methods	direct bases: Havok::Collidable@0x0
+  base Havok::Collidable at 0x0: LIBRARY class, no spec - find its size from the ctor (first own field)
+  HIDDEN ctor/dtor of this class under another name (read these too): 008e58c0 (filed as sr::ObjectApplyCallback::ctor_dtor)
+class gaia::gaiaWorldModel	5 methods	direct bases: Havok::WorldModel@0x0
+  base Havok::WorldModel at 0x0: LIBRARY class, no spec - find its size from the ctor (first own field)
+class sr::srEvent	18 methods	direct bases: PixelStorm::Event@0x0
+  base PixelStorm::Event at 0x0: SPEC size 0x225 (its base Adept::Entity) in tools/structs/layer1/wave_4/batch_001.tsv
+class gaia::Encounter	79 methods	direct bases: gaia::AI@0x0
+  base gaia::AI at 0x0: SPEC size 0x178 (its base Adept::AIInterface) in tools/structs/layer1/wave_4/batch_001.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 0059c250 (filed as std::bad_alloc::ctor_dtor)
+class gaia::MissCineCoreAI	14 methods	direct bases: gaia::AI@0x0
+  base gaia::AI at 0x0: SPEC size 0x178 (its base Adept::AIInterface) in tools/structs/layer1/wave_4/batch_001.tsv

@@ -1,0 +1,138 @@
+# wave 5 batch 001: layer 1 layout specs (offsets, sizes, types). Base at offset 0 for every class.
+# Sizes are minimums (last own field + size) unless the comment says exact.
+struct	sr::Object	0x34b	Havok::Collidable	game object; base Havok::Collidable at 0x00 (Havok::Collidable = Adept::Entity 0x88 + own fields to 0xa4, guessed); own fields start 0xb0 per ctor 008e4320 / HIDDEN ctor 008e58c0 (base ctor call first); size is a minimum (last field 0x34a)
+field	sr::Object	0xb0	int	field_b0	set from std::bad_alloc::ctor_dtor result in HIDDEN ctor; used as index into array at 0x168
+field	sr::Object	0xb4	uint	field_b4	zeroed in ctor
+field	sr::Object	0xb8	int	field_b8	-1 in ctor (unset index)
+field	sr::Object	0xbc	byte	byte_bc	cleared in dtor; when zero the handle at 0xc4 is released
+field	sr::Object	0xc0	void*	ptr_c0	object with vtable (vfunc +4 called and cleared in dtor)
+field	sr::Object	0xc4	Handle	hRef_c4	handle into g_HandleTable, released via vfunc +0x1c in dtor
+field	sr::Object	0xd8	void*	alloc_d8	freed in dtor
+field	sr::Object	0xdc	uint	field_dc	zeroed in dtor
+field	sr::Object	0xe0	uint	field_e0	zeroed in dtor
+field	sr::Object	0xe4	uint	field_e4	zeroed in ctor
+field	sr::Object	0xe8	uint	field_e8	zeroed in ctor
+field	sr::Object	0x100	uint	field_100	zeroed in ctor
+field	sr::Object	0x104	uint	field_104	zeroed in ctor
+field	sr::Object	0x108	uint	field_108	zeroed in ctor
+field	sr::Object	0x140	void*	alloc_140	freed in dtor
+field	sr::Object	0x144	uint	field_144	zeroed in ctor
+field	sr::Object	0x148	void*	alloc_148	freed in dtor
+field	sr::Object	0x14c	uint	field_14c	zeroed in ctor
+field	sr::Object	0x150	void*	vec_150	vector-style array (eh destructor, RefBuf_ReleaseMember) freed in dtor
+field	sr::Object	0x154	uint	field_154	zeroed in ctor
+field	sr::Object	0x158	void*	alloc_158	freed in dtor
+field	sr::Object	0x15c	uint	field_15c	zeroed in ctor
+field	sr::Object	0x160	void*	alloc_160	freed in dtor
+field	sr::Object	0x164	uint	field_164	zeroed in ctor
+field	sr::Object	0x168	void*	ptrs_168	array of object pointers; count at 0x16c; each element vfunc +0x1c called in dtor
+field	sr::Object	0x16c	int	count_16c	loop count for array at 0x168
+field	sr::Object	0x174	uint	field_174	= DAT_01279060 in ctor
+field	sr::Object	0x178	uint	field_178	= DAT_01279064 in ctor
+field	sr::Object	0x17c	uint	field_17c	= DAT_01279068 in ctor
+field	sr::Object	0x180	uint	field_180	= DAT_01279040 in ctor
+field	sr::Object	0x184	uint	field_184	= DAT_01279044 in ctor
+field	sr::Object	0x188	uint	field_188	= DAT_01279048 in ctor
+field	sr::Object	0x220	uint	field_220	= DAT_01279318 in ctor
+field	sr::Object	0x224	uint	field_224	= DAT_0127931c in ctor
+field	sr::Object	0x228	uint	field_228	= DAT_01279320 in ctor
+field	sr::Object	0x22c	uint	field_22c	= DAT_01279318 in ctor
+field	sr::Object	0x230	uint	field_230	= DAT_0127931c in ctor
+field	sr::Object	0x234	uint	field_234	= DAT_01279320 in ctor
+field	sr::Object	0x238	Handle	hRef_238	handle into g_HandleTable (validated); vfunc +0x78 called on target
+field	sr::Object	0x23c	void*	alloc_23c	freed in dtor (after Dtor_ClearObjectArrays)
+field	sr::Object	0x240	void*	vec_240	eh vector (4-byte elements), freed in dtor
+field	sr::Object	0x244	uint	field_244	compared in a method
+field	sr::Object	0x248	uint	field_248	written in a method
+field	sr::Object	0x24c	int	field_24c	compared in a method
+field	sr::Object	0x250	void*	vec_250	eh vector (0x18-byte records, Dtor_ReleaseMemberAndRefs) freed in dtor
+field	sr::Object	0x254	uint	field_254	compared in a method
+field	sr::Object	0x258	int	field_258	set to 1 in a method
+field	sr::Object	0x25c	int	field_25c	set to 1 if < 1
+field	sr::Object	0x260	void*	alloc_260	freed in dtor
+field	sr::Object	0x264	uint	field_264	compared in a method
+field	sr::Object	0x268	int	field_268	read in a method
+field	sr::Object	0x26c	int	field_26c	written in a method
+field	sr::Object	0x270	void*	alloc_270	freed in dtor
+field	sr::Object	0x274	uint	field_274	compared in a method
+field	sr::Object	0x284	uint	mask_284	bit mask pair with 0x298
+field	sr::Object	0x288	byte	byte_288	flag tested in methods
+field	sr::Object	0x28c	void*	obf_28c	Generic::Obfuscated wrapper; vtable stored in ctor/dtor
+field	sr::Object	0x290	void*	vec_290	pair with 0x294 (Ordinal_5020/5021 args); freed by Bitset_ClearForKey
+field	sr::Object	0x294	uint	field_294	pair with 0x290
+field	sr::Object	0x298	uint	mask_298	bit mask pair with 0x284
+field	sr::Object	0x29c	uint	field_29c	bit mask in a method
+field	sr::Object	0x2a0	byte	byte_2a0	flag tested in a method
+field	sr::Object	0x2a4	void*	obf_2a4	Generic::Obfuscated wrapper; vtable stored in methods
+field	sr::Object	0x2a8	uint	field_2a8	pair with 0x2ac (Ordinal_5020/5021 args)
+field	sr::Object	0x2ac	uint	field_2ac	pair with 0x2a8
+field	sr::Object	0x2b0	uint	field_2b0	written in a method
+field	sr::Object	0x2b8	void*	list_2b8	list sentinel head; freed in dtor
+field	sr::Object	0x2bc	uint	field_2bc	zeroed in a method
+field	sr::Object	0x2d8	byte	byte_2d8	flag tested in a method
+field	sr::Object	0x2dc	Handle	hRef_2dc	handle into g_HandleTable (validated)
+field	sr::Object	0x308	byte	byte_308	cleared in dtor
+field	sr::Object	0x30c	void*	ptr_30c	object with vtable (vfunc +4 called in dtor)
+field	sr::Object	0x310	Handle	hRef_310	handle into g_HandleTable, cleared in dtor
+field	sr::Object	0x328	void*	refbuf_328	refcounted buffer (InterlockedDecrement on ptr-4)
+field	sr::Object	0x32c	void*	refbuf_32c	refcounted buffer (InterlockedDecrement on ptr-4)
+field	sr::Object	0x334	byte	byte_334	zeroed in a method
+field	sr::Object	0x338	byte	byte_338	set to 1 in a method
+field	sr::Object	0x344	byte	byte_344	flag tested in a method
+field	sr::Object	0x34a	byte	byte_34a	flag cleared in a method
+
+struct	gaia::gaiaWorldModel	0x90	Havok::WorldModel	world model; base Havok::WorldModel at 0x00 (no own fields seen in its ctor; base size 0x78 = Adept::WorldModel spec size, gaia ctor 0058a7a0 writes from 0x78); exact size not proven (last field 0x8c)
+field	gaia::gaiaWorldModel	0x78	uint	field_78	zeroed in ctor, then = DAT_01277b08
+field	gaia::gaiaWorldModel	0x7c	uint	field_7c	zeroed in ctor, then = DAT_01277b0c
+field	gaia::gaiaWorldModel	0x80	uint	field_80	zeroed in ctor, then = DAT_01277b08
+field	gaia::gaiaWorldModel	0x84	uint	field_84	zeroed in ctor, then = DAT_01277b0c
+field	gaia::gaiaWorldModel	0x88	uint	field_88	zeroed in ctor, then = DAT_01277b08
+field	gaia::gaiaWorldModel	0x8c	uint	field_8c	zeroed in ctor, then = DAT_01277b0c
+
+struct	sr::srEvent	0x2a5	PixelStorm::Event	event with a 3x4 transform; base PixelStorm::Event (0x225 min, Adept::Entity at 0x00) at 0x00; own fields from 0x230 per ctor 007fd690 and dtor 007fdcb0; size is a minimum (last field 0x2a4)
+field	sr::srEvent	0x230	void*	vec_230	array (0xc-byte elements, Class_ResetAndDetach) freed in dtor
+field	sr::srEvent	0x234	uint	field_234	zeroed in ctor
+field	sr::srEvent	0x238	byte	byte_238	set to 1 in ctor
+field	sr::srEvent	0x239	byte	byte_239	zeroed in ctor, set to 1 in a method
+field	sr::srEvent	0x240	float[12]	matrix_240	3x4 transform (row stride 0x10); identity diagonal set in ctor (1.0 at 0x240, 0x250, 0x260)
+field	sr::srEvent	0x270	void*	alloc_270	freed in methods; zeroed in ctor
+field	sr::srEvent	0x274	float	scale_274	1.0 in ctor; multiplied with 0xe8 in a method
+field	sr::srEvent	0x278	float	field_278	1.0 in ctor
+field	sr::srEvent	0x27c	uint	field_27c	zeroed in ctor and dtor
+field	sr::srEvent	0x280	float	field_280	zeroed in ctor; compared with 0.0
+field	sr::srEvent	0x284	float	field_284	zeroed in ctor; compared with 0.0
+field	sr::srEvent	0x288	uint	field_288	zeroed in ctor and dtor
+field	sr::srEvent	0x28c	Handle	hRef_28c	zeroed in ctor; resolved with Handle_ResolveSelfC
+field	sr::srEvent	0x290	void*	obj_290	object with vtable (vfunc +0 called); freed in dtor
+field	sr::srEvent	0x294	Handle	hRef_294	handle into g_HandleTable (refcount at +0xc decremented in dtor)
+field	sr::srEvent	0x298	void*	alloc_298	freed in dtor
+field	sr::srEvent	0x29c	uint	field_29c	zeroed in ctor
+field	sr::srEvent	0x2a0	byte	byte_2a0	flag passed to Class_AdvanceTimerWrap
+field	sr::srEvent	0x2a1	byte	byte_2a1	zeroed in ctor
+field	sr::srEvent	0x2a2	byte	byte_2a2	zeroed in ctor
+field	sr::srEvent	0x2a3	byte	byte_2a3	set to 1 in ctor
+field	sr::srEvent	0x2a4	byte	byte_2a4	zeroed in ctor
+
+struct	gaia::Encounter	0x190	gaia::AI	encounter; base gaia::AI (0x178 min) at 0x00; own fields from 0x178 per ctor 0059cc00 (AI::ctor_dtor call first); size is a minimum (last field 0x18c)
+field	gaia::Encounter	0x178	void*	obj_178	object with a CRITICAL_SECTION at +0x10; freed in dtor (zeroed first)
+field	gaia::Encounter	0x17c	uint	field_17c	copied from *param_2 in a method
+field	gaia::Encounter	0x184	void*	vec_184	vector of uint (4-byte elements), begin
+field	gaia::Encounter	0x188	void*	vec_188	vector end
+field	gaia::Encounter	0x18c	void*	vec_18c	vector capacity end; zeroed in dtor
+
+struct	gaia::MissCineCoreAI	0x340	gaia::AI	cinematic AI; base gaia::AI (0x178 min) at 0x00; own fields from 0x17c per ctor 005bae80 (AI::ctor_dtor call first); size is a minimum (array at 0x1c0 ends at 0x340)
+field	gaia::MissCineCoreAI	0x17c	void*	vec_17c	vector begin (8-byte records); zero check in methods
+field	gaia::MissCineCoreAI	0x180	void*	vec_180	vector end
+field	gaia::MissCineCoreAI	0x184	uint	field_184	zeroed in ctor
+field	gaia::MissCineCoreAI	0x188	uint	field_188	zeroed in ctor
+field	gaia::MissCineCoreAI	0x190	void*	vec_190	vector begin (8-byte records); freed in dtor
+field	gaia::MissCineCoreAI	0x194	void*	vec_194	vector end
+field	gaia::MissCineCoreAI	0x198	uint	field_198	zeroed in ctor
+field	gaia::MissCineCoreAI	0x1a0	void*	vec_1a0	array of Handle (uint elements), each released via vfunc +0x1c in dtor
+field	gaia::MissCineCoreAI	0x1a4	void*	vec_1a4	array end
+field	gaia::MissCineCoreAI	0x1a8	uint	field_1a8	zeroed in ctor
+field	gaia::MissCineCoreAI	0x1b0	void*	rbtree_1b0	RB tree head (Ctor_InitTripleHandle result), freed in dtor
+field	gaia::MissCineCoreAI	0x1b4	uint	field_1b4	zeroed in ctor; read as ushort in one method
+field	gaia::MissCineCoreAI	0x1b8	uint	field_1b8	zeroed in ctor
+field	gaia::MissCineCoreAI	0x1bc	uint	field_1bc	zeroed in ctor
+field	gaia::MissCineCoreAI	0x1c0	byte[0x180]	array_1c0	8 records of 0x30 bytes (eh vector ctor/dtor in 005bae80 and 005bafc0); record layout unknown

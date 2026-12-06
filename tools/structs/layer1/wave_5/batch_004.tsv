@@ -1,0 +1,312 @@
+# wave 5 batch 004 (layer 1): 10 classes. Bases: sr::MagicModel 0xf8 (wave_4 batch_015), sr::ObjectModel 0x130 (wave_4 batch_003). Only offsets >= the base size are listed.
+# MagicModel-derived classes: base vftable at 0x00 is stored by each ctor, so no own vftable field. Sizes are minimums unless stated.
+struct	sr::MinionModel	0x130	sr::MagicModel	base sr::MagicModel@0x0 (size 0xf8); ctor 007e3770 calls MagicModel ctor, stores vftable, then own fields; size is a minimum (last field 0x12c)
+field	sr::MinionModel	0xf8	int	field_f8	DAT_01277b08 in ctor (zeroed first)
+field	sr::MinionModel	0xfc	int	field_fc	DAT_01277b0c in ctor (zeroed first)
+field	sr::MinionModel	0x100	int	field_100	DAT_01277b08 in ctor (zeroed first)
+field	sr::MinionModel	0x104	int	field_104	DAT_01277b0c in ctor (zeroed first)
+field	sr::MinionModel	0x108	float	field_108	5.0f in ctor
+field	sr::MinionModel	0x10c	float	field_10c	-1.0f in ctor
+field	sr::MinionModel	0x110	int	field_110	zero in ctor
+field	sr::MinionModel	0x114	float	field_114	2.0f in ctor
+field	sr::MinionModel	0x118	int	field_118	DAT_01277b08 in ctor (zeroed first)
+field	sr::MinionModel	0x11c	int	field_11c	DAT_01277b0c in ctor (zeroed first)
+field	sr::MinionModel	0x120	int	field_120	DAT_01277b08 in ctor (zeroed first)
+field	sr::MinionModel	0x124	int	field_124	DAT_01277b0c in ctor (zeroed first)
+field	sr::MinionModel	0x128	int	field_128	DAT_01277b08 in ctor (zeroed first)
+field	sr::MinionModel	0x12c	int	field_12c	DAT_01277b0c in ctor (zeroed first)
+struct	sr::ResurrectionModel	0x1a0	sr::MagicModel	base sr::MagicModel@0x0 (size 0xf8); ctor 007def20 calls MagicModel ctor, stores vftable, zeroes 0xf8..0x12c, then sets own fields; dtor 007dee20 releases 0x130 and 0x134; size is a minimum (last field 0x19c)
+field	sr::ResurrectionModel	0xf8	int	field_f8	DAT_01277b08 in ctor
+field	sr::ResurrectionModel	0xfc	int	field_fc	DAT_01277b0c in ctor
+field	sr::ResurrectionModel	0x100	int	field_100	DAT_01277b08 in ctor
+field	sr::ResurrectionModel	0x104	int	field_104	DAT_01277b0c in ctor
+field	sr::ResurrectionModel	0x108	int	field_108	zero in ctor
+field	sr::ResurrectionModel	0x10c	int	field_10c	zero in ctor
+field	sr::ResurrectionModel	0x110	int	field_110	DAT_01277b08 in ctor
+field	sr::ResurrectionModel	0x114	int	field_114	DAT_01277b0c in ctor
+field	sr::ResurrectionModel	0x118	int	field_118	DAT_01277b08 in ctor
+field	sr::ResurrectionModel	0x11c	int	field_11c	DAT_01277b0c in ctor
+field	sr::ResurrectionModel	0x120	int	field_120	DAT_01277b08 in ctor
+field	sr::ResurrectionModel	0x124	int	field_124	DAT_01277b0c in ctor
+field	sr::ResurrectionModel	0x128	int	field_128	DAT_01277b08 in ctor
+field	sr::ResurrectionModel	0x12c	int	field_12c	DAT_01277b0c in ctor
+field	sr::ResurrectionModel	0x130	void*	field_130	refcounted buffer: InterlockedDecrement on ptr-4 in dtor, freed at 0
+field	sr::ResurrectionModel	0x134	void*	field_134	refcounted buffer: same release as 0x130 in dtor
+field	sr::ResurrectionModel	0x138	float	field_138	5.0f in ctor
+field	sr::ResurrectionModel	0x13c	float	field_13c	2.0f in ctor
+field	sr::ResurrectionModel	0x140	float	field_140	pi (0x40490fdb) in ctor
+field	sr::ResurrectionModel	0x148	int	field_148	5 in ctor
+field	sr::ResurrectionModel	0x14c	int	field_14c	20 in ctor
+field	sr::ResurrectionModel	0x150	int	field_150	5 in ctor
+field	sr::ResurrectionModel	0x154	int	field_154	1 in ctor
+field	sr::ResurrectionModel	0x158	int	field_158	5 in ctor
+field	sr::ResurrectionModel	0x15c	float	field_15c	1.0f in ctor
+field	sr::ResurrectionModel	0x160	int	field_160	zero in ctor
+field	sr::ResurrectionModel	0x164	float	field_164	1.0f in ctor
+field	sr::ResurrectionModel	0x168	float	field_168	15.0f in ctor
+field	sr::ResurrectionModel	0x16c	float	field_16c	2.0f in ctor
+field	sr::ResurrectionModel	0x170	float	field_170	2.5f in ctor
+field	sr::ResurrectionModel	0x174	float	field_174	0.1f in ctor
+field	sr::ResurrectionModel	0x178	float	field_178	0.1f in ctor
+field	sr::ResurrectionModel	0x17c	float	field_17c	2.0f in ctor
+field	sr::ResurrectionModel	0x180	float	field_180	2.0f in ctor
+field	sr::ResurrectionModel	0x184	float	field_184	0.1f in ctor
+field	sr::ResurrectionModel	0x188	float	field_188	0.2f in ctor
+field	sr::ResurrectionModel	0x18c	float	field_18c	10.0f in ctor
+field	sr::ResurrectionModel	0x190	float	field_190	2.0f in ctor (offset 400)
+field	sr::ResurrectionModel	0x194	int	field_194	zero in ctor
+field	sr::ResurrectionModel	0x198	int	field_198	zero in ctor
+field	sr::ResurrectionModel	0x19c	int	field_19c	zero in ctor
+struct	sr::StrangleModel	0x124	sr::MagicModel	base sr::MagicModel@0x0 (size 0xf8); ctor 007dfec0 calls MagicModel ctor, stores vftable, then own fields; dtor 007dfe30 frees 0xf8; size is a minimum (last field 0x120)
+field	sr::StrangleModel	0xf8	void*	field_f8	freed with Mem_FreeOrRelease in dtor
+field	sr::StrangleModel	0xfc	int	field_fc	zero in ctor
+field	sr::StrangleModel	0x100	int	field_100	5 in ctor
+field	sr::StrangleModel	0x104	int	field_104	20 in ctor
+field	sr::StrangleModel	0x108	float	field_108	1.5f in ctor
+field	sr::StrangleModel	0x10c	float	field_10c	0.8f in ctor
+field	sr::StrangleModel	0x110	float	field_110	0.5f in ctor
+field	sr::StrangleModel	0x114	float	field_114	-0.3f in ctor
+field	sr::StrangleModel	0x118	int	field_118	zero in ctor
+field	sr::StrangleModel	0x11c	float	field_11c	5.0f in ctor
+field	sr::StrangleModel	0x120	float	field_120	~0.1745 (10 degrees in radians) in ctor
+struct	sr::TeleportModel	0x185	sr::MagicModel	base sr::MagicModel@0x0 (size 0xf8); ctor 007e2dd0 calls MagicModel ctor, stores vftable, then own fields; dtor 007e2f70 frees 0x164; size is a minimum (last field 0x184 byte)
+field	sr::TeleportModel	0xf8	int	field_f8	zero in ctor
+field	sr::TeleportModel	0xfc	int	field_fc	zero in ctor
+field	sr::TeleportModel	0x100	int	field_100	zero in ctor
+field	sr::TeleportModel	0x104	int	field_104	zero in ctor
+field	sr::TeleportModel	0x108	int	field_108	zero in ctor
+field	sr::TeleportModel	0x10c	int	field_10c	zero in ctor
+field	sr::TeleportModel	0x110	float	field_110	8.0f in ctor
+field	sr::TeleportModel	0x114	float	field_114	5.0f in ctor
+field	sr::TeleportModel	0x118	float	field_118	8.0f in ctor
+field	sr::TeleportModel	0x11c	float	field_11c	6.0f in ctor
+field	sr::TeleportModel	0x120	float	field_120	5.0f in ctor
+field	sr::TeleportModel	0x128	int	field_128	zero in ctor
+field	sr::TeleportModel	0x12c	int	field_12c	zero in ctor
+field	sr::TeleportModel	0x130	int	field_130	zero in ctor
+field	sr::TeleportModel	0x134	int	field_134	zero in ctor
+field	sr::TeleportModel	0x138	int	field_138	DAT_01277b08 in ctor (zeroed first)
+field	sr::TeleportModel	0x13c	int	field_13c	DAT_01277b0c in ctor (zeroed first)
+field	sr::TeleportModel	0x140	int	field_140	zero in ctor
+field	sr::TeleportModel	0x144	int	field_144	zero in ctor
+field	sr::TeleportModel	0x148	int	field_148	zero in ctor
+field	sr::TeleportModel	0x14c	int	field_14c	zero in ctor
+field	sr::TeleportModel	0x150	int	field_150	zero in ctor
+field	sr::TeleportModel	0x154	float	field_154	0x3f060a92 (~0.5236) in ctor
+field	sr::TeleportModel	0x158	float	field_158	0x3f75be0b (~0.9622) in ctor
+field	sr::TeleportModel	0x15c	float	field_15c	0x3f060a92 (~0.5236) in ctor
+field	sr::TeleportModel	0x160	float	field_160	0x3f75be0b (~0.9622) in ctor
+field	sr::TeleportModel	0x164	void*	field_164	freed with Mem_FreeOrRelease in dtor
+field	sr::TeleportModel	0x168	int	field_168	zero in ctor
+field	sr::TeleportModel	0x16c	float	field_16c	1.0f in ctor
+field	sr::TeleportModel	0x170	float	field_170	1.0f in ctor
+field	sr::TeleportModel	0x174	float	field_174	1.0f in ctor
+field	sr::TeleportModel	0x178	int	field_178	zero in ctor
+field	sr::TeleportModel	0x17c	float	field_17c	0.9f in ctor
+field	sr::TeleportModel	0x180	int	field_180	zero in ctor
+field	sr::TeleportModel	0x184	bool	field_184	cleared in ctor
+struct	sr::TreeOfLifeModel	0x104	sr::MagicModel	base sr::MagicModel@0x0 (size 0xf8); ctor 007e02f0 calls MagicModel ctor, stores vftable, then own fields; size is a minimum (last field 0x100)
+field	sr::TreeOfLifeModel	0xf8	int	field_f8	DAT_01277b08 in ctor (zeroed first)
+field	sr::TreeOfLifeModel	0xfc	int	field_fc	DAT_01277b0c in ctor (zeroed first)
+field	sr::TreeOfLifeModel	0x100	int	field_100	1 in ctor
+struct	sr::BipedModel	0x9c9	sr::ObjectModel	base sr::ObjectModel@0x0 (size 0x130); ctor is HIDDEN under std::bad_alloc::ctor_dtor 007f2dd0 (base ctor call, vftable, then own fields from 0x480 on); dtor 007f2830; layout from method/ctor usage; runs without evidence are int[N] arrays, so element types there are not separated; size is a minimum (last field 0x9c8 byte)
+field	sr::BipedModel	0x340	int[16]	field_340	0x340..0x35c copied to 0x360..0x37c in a method; ctor init
+field	sr::BipedModel	0x380	int[24]	field_380	ctor init block (0x380..0x3dc)
+field	sr::BipedModel	0x3e0	int[16]	field_3e0	0x3e0..0x3fc copied to 0x400..0x41c in a method
+field	sr::BipedModel	0x420	int[44]	field_420	ctor init block (0x420..0x4cc)
+field	sr::BipedModel	0x4d0	float[8]	field_4d0	scaled by a float factor in a method (0x4d0..0x4e8); 0x4ec zeroed in ctor
+field	sr::BipedModel	0x4f0	int[26]	field_4f0	ctor init block (0x4f0..0x554)
+field	sr::BipedModel	0x558	void*	field_558	released via vfunc +0x10 in dtor
+field	sr::BipedModel	0x55c	int[26]	field_55c	ctor init block; 0x5a0 set to 1 in ctor, 0x5c0 zeroed
+field	sr::BipedModel	0x5c4	int	field_5c4	compared with DAT_01277b0c in a method
+field	sr::BipedModel	0x5c8	Handle	field_5c8	g_HandleTable handle, released in dtor; zeroed in ctor
+field	sr::BipedModel	0x5cc	int[2]	field_5cc	unknown
+field	sr::BipedModel	0x5d4	void*	field_5d4	released via vfunc +0x10 in dtor
+field	sr::BipedModel	0x5d8	void*	field_5d8	released via vfunc +0x10 in dtor
+field	sr::BipedModel	0x5dc	int[2]	field_5dc	unknown
+field	sr::BipedModel	0x5e4	void*	field_5e4	released via vfunc +0x10 in dtor
+field	sr::BipedModel	0x5e8	int[6]	field_5e8	zeroed in ctor
+field	sr::BipedModel	0x600	int[5]	field_600	zeroed in ctor (0x600, 0x604) and unknown
+field	sr::BipedModel	0x614	void*	field_614	list head (sentinel) walked in method and dtor
+field	sr::BipedModel	0x618	void*	field_618	list node pointer, zeroed in ctor
+field	sr::BipedModel	0x61c	int	field_61c	unknown
+field	sr::BipedModel	0x620	void*	field_620	list head (sentinel), same pattern as 0x614
+field	sr::BipedModel	0x624	void*	field_624	list node pointer, zeroed in ctor
+field	sr::BipedModel	0x628	int[11]	field_628	zeroed in ctor (0x628..0x634 and 0x648/0x64c)
+field	sr::BipedModel	0x654	void*	field_654	list head (sentinel), same pattern as 0x614
+field	sr::BipedModel	0x658	void*	field_658	list node pointer, zeroed in ctor
+field	sr::BipedModel	0x65c	int[17]	field_65c	ctor init block (0x65c..0x69c)
+field	sr::BipedModel	0x6a0	void*	field_6a0	released via vfunc +0x10 in dtor
+field	sr::BipedModel	0x6a4	void*	field_6a4	released via vfunc +0x10 in dtor
+field	sr::BipedModel	0x6a8	int[12]	field_6a8	ctor init block
+field	sr::BipedModel	0x6d8	int[10]	field_6d8	zeroed in ctor (0x6d8, 0x6dc, 0x6e8, 0x6ec)
+field	sr::BipedModel	0x700	int[22]	field_700	ctor init block (0x700..0x754)
+field	sr::BipedModel	0x758	void*	field_758	list head (sentinel), walked in method and dtor
+field	sr::BipedModel	0x75c	void*	field_75c	zeroed in ctor, read in method
+field	sr::BipedModel	0x760	int[2]	field_760	zeroed in ctor
+field	sr::BipedModel	0x768	Handle	field_768	g_HandleTable handle; zeroed in ctor
+field	sr::BipedModel	0x76c	int	field_76c	copied from another object (+0x1c) in method
+field	sr::BipedModel	0x770	int[12]	field_770	zeroed in ctor
+field	sr::BipedModel	0x7a0	float[4]	field_7a0	0.5f, 0.5f, 1.0f, 4.0f in ctor
+field	sr::BipedModel	0x7b0	int[3]	field_7b0	zeroed in ctor
+field	sr::BipedModel	0x7bc	float	field_7bc	0.75f in ctor
+field	sr::BipedModel	0x7c0	float	field_7c0	5.0f in ctor
+field	sr::BipedModel	0x7c4	float	field_7c4	1.0f in ctor
+field	sr::BipedModel	0x7c8	int[8]	field_7c8	ctor init block
+field	sr::BipedModel	0x7e8	void*	field_7e8	freed with Mem_FreeOrRelease in method
+field	sr::BipedModel	0x7ec	int[3]	field_7ec	zeroed in ctor
+field	sr::BipedModel	0x7f8	int	field_7f8	added to an index in methods
+field	sr::BipedModel	0x7fc	int	field_7fc	zeroed in ctor
+field	sr::BipedModel	0x800	int[4]	field_800	zeroed in ctor
+field	sr::BipedModel	0x810	void*	field_810	array base (index * 4 in a method), zeroed in ctor
+field	sr::BipedModel	0x814	void*	field_814	iterator end pointer, zeroed in ctor
+field	sr::BipedModel	0x818	int	field_818	DAT_01277b08 in ctor
+field	sr::BipedModel	0x81c	int	field_81c	DAT_01277b0c in ctor
+field	sr::BipedModel	0x820	void*	field_820	freed with Mem_FreeOrRelease in dtor
+field	sr::BipedModel	0x824	int	field_824	compared with 0xb in a method
+field	sr::BipedModel	0x828	void*	field_828	vector of objects, element dtor loop in dtor (count at -4)
+field	sr::BipedModel	0x82c	int	field_82c	read in a method
+field	sr::BipedModel	0x834	void*	field_834	tree head, walked in method and dtor
+field	sr::BipedModel	0x838	void*	field_838	tree node pointer, zeroed in ctor
+field	sr::BipedModel	0x83c	int	field_83c	unknown
+field	sr::BipedModel	0x840	void*	field_840	tree head, same pattern as 0x834
+field	sr::BipedModel	0x844	void*	field_844	tree node pointer, zeroed in ctor
+field	sr::BipedModel	0x848	int	field_848	unknown
+field	sr::BipedModel	0x84c	void*	field_84c	freed in dtor
+field	sr::BipedModel	0x850	int	field_850	unknown
+field	sr::BipedModel	0x854	void*	field_854	freed in dtor
+field	sr::BipedModel	0x858	int	field_858	unknown
+field	sr::BipedModel	0x85c	void*	field_85c	freed in dtor
+field	sr::BipedModel	0x860	int	field_860	unknown
+field	sr::BipedModel	0x864	void*	field_864	array base (index * 4), freed in dtor
+field	sr::BipedModel	0x868	int	field_868	compared with 4 in a method
+field	sr::BipedModel	0x86c	void*	field_86c	array base (index * 8 pairs), freed in dtor
+field	sr::BipedModel	0x870	int	field_870	element count for 0x86c (loop bound in dtor)
+field	sr::BipedModel	0x874	void*	field_874	array base (pairs), vector dtor in dtor
+field	sr::BipedModel	0x878	int	field_878	element count for 0x874
+field	sr::BipedModel	0x87c	int	field_87c	unknown
+field	sr::BipedModel	0x880	int[8]	field_880	DAT_01277b08 / DAT_01277b0c pairs in ctor
+field	sr::BipedModel	0x8a0	void*	field_8a0	freed in dtor
+field	sr::BipedModel	0x8a4	int	field_8a4	unknown
+field	sr::BipedModel	0x8a8	void*	field_8a8	freed in dtor
+field	sr::BipedModel	0x8ac	int	field_8ac	unknown
+field	sr::BipedModel	0x8b0	void*	field_8b0	freed in dtor
+field	sr::BipedModel	0x8b4	int	field_8b4	unknown
+field	sr::BipedModel	0x8b8	void*	field_8b8	freed in dtor
+field	sr::BipedModel	0x8bc	int	field_8bc	unknown
+field	sr::BipedModel	0x8c0	void*	field_8c0	freed in dtor
+field	sr::BipedModel	0x8c4	int[2]	field_8c4	unknown
+field	sr::BipedModel	0x8cc	int	field_8cc	copied to 0x97c in a method
+field	sr::BipedModel	0x8d0	int[4]	field_8d0	-1 in ctor (0x8d4..0x8e4 region)
+field	sr::BipedModel	0x8e0	int[2]	field_8e0	-1 in ctor
+field	sr::BipedModel	0x8e8	int[4]	field_8e8	unknown
+field	sr::BipedModel	0x8f8	int	field_8f8	zeroed in ctor
+field	sr::BipedModel	0x8fc	int	field_8fc	unknown
+field	sr::BipedModel	0x900	int	field_900	copied to 0x980 in a method
+field	sr::BipedModel	0x904	int[24]	field_904	unknown (ctor init range)
+field	sr::BipedModel	0x964	int[4]	field_964	-1 in ctor
+field	sr::BipedModel	0x974	int[2]	field_974	unknown
+field	sr::BipedModel	0x97c	int	field_97c	written from 0x8cc in a method
+field	sr::BipedModel	0x980	int	field_980	written from 0x900 in a method
+field	sr::BipedModel	0x984	int	field_984	-1 in ctor
+field	sr::BipedModel	0x988	void*	field_988	freed in dtor
+field	sr::BipedModel	0x98c	int[2]	field_98c	unknown
+field	sr::BipedModel	0x994	int	field_994	compared with DAT_01277b0c in a method
+field	sr::BipedModel	0x998	Handle	field_998	g_HandleTable handle, released in dtor
+field	sr::BipedModel	0x99c	int[5]	field_99c	unknown (ctor range)
+field	sr::BipedModel	0x9b0	void*[5]	field_9b0	array of 5 items, element dtor (StrBuf_Release) in dtor
+field	sr::BipedModel	0x9c8	bool	field_9c8	cleared in ctor
+struct	sr::DeviceModel	0x350	sr::ObjectModel	base sr::ObjectModel@0x0 (size 0x130); ctor 007e69d0 (base ctor, vftable, own fields); size is a minimum (last field 0x34c)
+field	sr::DeviceModel	0x338	int	field_338	DAT_01279040 in ctor
+field	sr::DeviceModel	0x33c	int	field_33c	DAT_01279044 in ctor
+field	sr::DeviceModel	0x340	int	field_340	DAT_01279048 in ctor
+field	sr::DeviceModel	0x344	float	field_344	1.0f in ctor
+field	sr::DeviceModel	0x348	int	field_348	zero in ctor
+field	sr::DeviceModel	0x34c	int	field_34c	zero in ctor
+struct	sr::VTVModel	0x3ec	sr::ObjectModel	base sr::ObjectModel@0x0 (size 0x130); ctor 007dbec0 (base ctor, vftable, own fields); size is a minimum (last field 0x3e8)
+field	sr::VTVModel	0x338	int[16]	field_338	ctor init block (0x338..0x374), DAT_01277b08 / DAT_01277b0c pairs or zero
+field	sr::VTVModel	0x378	float	field_378	DAT_01101258 in ctor; read in a method
+field	sr::VTVModel	0x37c	float	field_37c	DAT_01101258 * 0.9 in ctor
+field	sr::VTVModel	0x380	float	field_380	DAT_01101258 in ctor; divided by 100.0 in a method
+field	sr::VTVModel	0x384	float	field_384	0x378 / 20.0 in a method
+field	sr::VTVModel	0x388	float	field_388	0.3f in ctor
+field	sr::VTVModel	0x38c	float	field_38c	written in a method from 0x380 / 100.0
+field	sr::VTVModel	0x390	float	field_390	0.2f in ctor
+field	sr::VTVModel	0x394	float	field_394	pi/2 (0x3f490fdb) in ctor
+field	sr::VTVModel	0x398	float	field_398	0x38c * 987.0 - 0x380 in a method
+field	sr::VTVModel	0x39c	float	field_39c	8.0f in ctor
+field	sr::VTVModel	0x3a0	float	field_3a0	0.14f in ctor
+field	sr::VTVModel	0x3a4	float	field_3a4	0.1f in ctor
+field	sr::VTVModel	0x3a8	float	field_3a8	17.5f in ctor
+field	sr::VTVModel	0x3ac	float	field_3ac	0.2f in ctor
+field	sr::VTVModel	0x3b0	float	field_3b0	0x4462c1e3 (~900.0) in ctor
+field	sr::VTVModel	0x3b4	float	field_3b4	0x470db92e in ctor
+field	sr::VTVModel	0x3b8	float	field_3b8	0x4bfc74af in ctor
+field	sr::VTVModel	0x3bc	float	field_3bc	0x480141e3 in ctor
+field	sr::VTVModel	0x3c0	float	field_3c0	0.1f in ctor
+field	sr::VTVModel	0x3c4	float	field_3c4	0.8f in ctor
+field	sr::VTVModel	0x3c8	float	field_3c8	pi/4 (0x3f490fdb) in ctor
+field	sr::VTVModel	0x3cc	float	field_3cc	0x3e71463b in ctor
+field	sr::VTVModel	0x3d0	float	field_3d0	pi/4 (0x3f490fdb) in ctor
+field	sr::VTVModel	0x3d4	int	field_3d4	-1 in ctor
+field	sr::VTVModel	0x3d8	int	field_3d8	2 in ctor
+field	sr::VTVModel	0x3dc	int	field_3dc	6 in ctor
+field	sr::VTVModel	0x3e0	int	field_3e0	-1 in ctor
+field	sr::VTVModel	0x3e4	int	field_3e4	3 in ctor
+field	sr::VTVModel	0x3e8	int	field_3e8	-1 in ctor
+struct	sr::ProjectileModel	0x405	sr::ObjectModel	base sr::ObjectModel@0x0 (size 0x130); ctor 007e6e10 (base ctor, vftable, own fields); size is a minimum (last field 0x404 byte)
+field	sr::ProjectileModel	0x338	int[10]	field_338	ctor init block (0x338..0x35c)
+field	sr::ProjectileModel	0x360	void*	field_360	freed in a method (Mem_FreeOrRelease)
+field	sr::ProjectileModel	0x364	int	field_364	zero in ctor; compared with 0xb in a method
+field	sr::ProjectileModel	0x368	int	field_368	unknown
+field	sr::ProjectileModel	0x36c	int	field_36c	6 in ctor
+field	sr::ProjectileModel	0x3b8	int	field_3b8	zero in ctor
+field	sr::ProjectileModel	0x3bc	int	field_3bc	zero in ctor
+field	sr::ProjectileModel	0x3c0	float	field_3c0	1.0f in ctor
+field	sr::ProjectileModel	0x3c4	int	field_3c4	zero in ctor
+field	sr::ProjectileModel	0x3c8	float	field_3c8	1.0f in ctor
+field	sr::ProjectileModel	0x3cc	float	field_3cc	10.0f in ctor
+field	sr::ProjectileModel	0x3d0	int	field_3d0	zero in ctor
+field	sr::ProjectileModel	0x3d4	float	field_3d4	80.0f in ctor
+field	sr::ProjectileModel	0x3d8	float	field_3d8	1000.0f in ctor
+field	sr::ProjectileModel	0x3dc	int	field_3dc	zero in ctor
+field	sr::ProjectileModel	0x3e0	int	field_3e0	zero in ctor
+field	sr::ProjectileModel	0x3e4	float	field_3e4	-1.0f in ctor
+field	sr::ProjectileModel	0x3e8	float	field_3e8	10.0f in ctor
+field	sr::ProjectileModel	0x3ec	int	field_3ec	1 in ctor
+field	sr::ProjectileModel	0x3f0	void*	field_3f0	released via vfunc +0x10 when non-null
+field	sr::ProjectileModel	0x3f4	int	field_3f4	2 in ctor
+field	sr::ProjectileModel	0x3fc	bool[9]	field_3fc	flags set in ctor (0x3fc..0x404)
+struct	sr::WeaponModel	0x5f4	sr::ObjectModel	base sr::ObjectModel@0x0 (size 0x130); ctor 007e7b60 (base ctor, vftable, own fields); size is a minimum (last field 0x5f0)
+field	sr::WeaponModel	0x338	void*	field_338	freed in dtor (Mem_FreeOrRelease)
+field	sr::WeaponModel	0x33c	int	field_33c	zero in ctor; compared with 0xb in a method
+field	sr::WeaponModel	0x344	bool[13]	field_344	flags set in ctor (0x344..0x350)
+field	sr::WeaponModel	0x354	int[5]	field_354	zero in ctor
+field	sr::WeaponModel	0x368	int	field_368	2 in ctor
+field	sr::WeaponModel	0x36c	int	field_36c	zero in ctor
+field	sr::WeaponModel	0x370	float	field_370	0.1f in ctor
+field	sr::WeaponModel	0x374	float	field_374	0.1f in ctor
+field	sr::WeaponModel	0x378	int	field_378	zero in ctor
+field	sr::WeaponModel	0x37c	int	field_37c	zero in ctor
+field	sr::WeaponModel	0x380	int	field_380	zero in ctor
+field	sr::WeaponModel	0x384	int	field_384	4 in ctor
+field	sr::WeaponModel	0x388	int	field_388	1 in ctor
+field	sr::WeaponModel	0x38c	void*	field_38c	zero in ctor; read in a method
+field	sr::WeaponModel	0x390	int[2]	field_390	zero in ctor
+field	sr::WeaponModel	0x398	int	field_398	DAT_01277b08 in ctor
+field	sr::WeaponModel	0x39c	int	field_39c	DAT_01277b0c in ctor
+field	sr::WeaponModel	0x3a0	int	field_3a0	1 in ctor
+field	sr::WeaponModel	0x3a4	float	field_3a4	1.0f in ctor
+field	sr::WeaponModel	0x3a8	float	field_3a8	1.0f in ctor
+field	sr::WeaponModel	0x3ac	float	field_3ac	0x3cd67750 in ctor
+field	sr::WeaponModel	0x3b0	float	field_3b0	20.0f in ctor
+field	sr::WeaponModel	0x3b4	float	field_3b4	3.0f in ctor
+field	sr::WeaponModel	0x3b8	float	field_3b8	2.0f in ctor
+field	sr::WeaponModel	0x3bc	float	field_3bc	0x3d567750 in ctor
+field	sr::WeaponModel	0x3c0	float	field_3c0	20.0f in ctor
+field	sr::WeaponModel	0x3c4	float	field_3c4	2.0f in ctor
+field	sr::WeaponModel	0x3c8	float	field_3c8	2.0f in ctor
+field	sr::WeaponModel	0x3cc	int[63]	field_3cc	zero-initialised block in ctor (0x3cc..0x4c4)
+field	sr::WeaponModel	0x4c8	int	field_4c8	zero in ctor
+field	sr::WeaponModel	0x4cc	bool[5]	field_4cc	flags (0x4cc..0x4d0)
+field	sr::WeaponModel	0x4d4	int[72]	field_4d4	ctor init block (0x4d4..0x5f0); element types not separated

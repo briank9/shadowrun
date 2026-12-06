@@ -1,0 +1,8 @@
+# wave 5 batch 002: 3 classes. Output: tools/structs/layer1/wave_5/batch_002.tsv
+class gaia::MoverAI	86 methods	direct bases: gaia::AI@0x0
+  base gaia::AI at 0x0: SPEC size 0x178 (its base Adept::AIInterface) in tools/structs/layer1/wave_4/batch_001.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 005c4240 (filed as std::bad_alloc::ctor_dtor)
+class gaia::Platoon	25 methods	direct bases: gaia::AI@0x0
+  base gaia::AI at 0x0: SPEC size 0x178 (its base Adept::AIInterface) in tools/structs/layer1/wave_4/batch_001.tsv
+class gaia::Squad	29 methods	direct bases: gaia::AI@0x0
+  base gaia::AI at 0x0: SPEC size 0x178 (its base Adept::AIInterface) in tools/structs/layer1/wave_4/batch_001.tsv
