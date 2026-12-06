@@ -1,0 +1,3 @@
+0056d9a0	100.0	26	1	default	dtor: explicit vector-dtor-iterator + Mem_FreeOrRelease, base Light virtual dtor
+005abc30	100.0	29	2	default	read field_58 directly (a bool local spilled to stack); inline IsActive via vector size()
+005ad730	100.0	20	1	default	empty Finder helper in dead param slot (lea ecx,[esp+X]); base vf01 + stream reads

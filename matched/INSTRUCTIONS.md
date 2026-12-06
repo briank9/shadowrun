@@ -166,3 +166,8 @@ original compiler behaves (patterns that always differ, flags that changed somet
   done) and libpng (png_create_read_struct 0x00bac237, png_read_init 0x00bac31e, png_malloc 0x00bb0846), flags
   `/O1 /Gy /Gz`. Constant-table lookups only fold to immediates if the table is DEFINED with its real values in the
   file. Fixed-size memcpy -> rep movsd under /O1 needs `#pragma intrinsic(memcpy)`.
+- Finding a constructor's/destructor's members: read the original EH data instead of guessing. The handler pushed in
+  the prologue does `mov eax, FuncInfo; jmp ___CxxFrameHandler`. FuncInfo = magic 0x19930522, maxState, pointer to the
+  unwind map of {prevState, funclet}. Each funclet is `mov ecx,[ebp-0x10]; add ecx,N; jmp dtor`: N is the offset of a
+  member with a destructor. Read it from bin/Shadowrun.exe with tools/match/pecoff.py (`PE(...).rva_to_off`). Each
+  top-level member with a dtor = one EH state; nested members/bases do not add states.

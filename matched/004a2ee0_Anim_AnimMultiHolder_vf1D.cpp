@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// The id is compared in memory (cmp [eax+0x24],0x19) and then read again: only a volatile second read reproduces that
+// (plain reads get merged into one load; a volatile field makes both reads register loads).
 
 struct AnimNode {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -26,20 +28,16 @@ struct AnimMultiHolder {
     int pad_4;
     AnimSlot* slots[8];
     int current;
-    AnimSlot* const* GetActive() const {
-        if (current < 0) return 0;
-        if (slots[current]->id == 0x19) return 0;
-        return &slots[current];
-    }
     void vf1D(AnimNode** nodes, ByteArray* activated, ByteArray* started, int a, float t, float startTime);
 };
 
 // FUNCTION: 004a2ee0 ?vf1D@AnimMultiHolder@@QAEXPAPAUAnimNode@@PAUByteArray@@1HMM@Z
 void AnimMultiHolder::vf1D(AnimNode** nodes, ByteArray* activated, ByteArray* started, int a, float t, float startTime)
 {
-    AnimSlot* const* p = GetActive();
-    if (p) {
-        int id = (*p)->id;
+    if (current < 0) return;
+    AnimSlot* s = slots[current];
+    if (s->id != 0x19) {
+        int id = *(volatile int*)&s->id;
         if (nodes[id] == 0) id = 0xc;
         if (started->data[id] == 0) {
             started->data[id] = 1;
