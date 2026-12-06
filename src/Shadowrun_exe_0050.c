@@ -9478,12 +9478,10 @@ void hkThreadMemory::vf04(byte param_1)
 
 // 00a4a130  hkMemory::ctor_dtor
 
-void hkMemory::ctor_dtor(void)
+void __thiscall hkMemory::ctor_dtor(hkMemory *this)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = vftable;
+  *(undefined ***)this = vftable;
   return;
 }
 
@@ -9544,22 +9542,20 @@ void __thiscall CustomMemory::vf0D(undefined4 param_1,undefined1 *param_2)
 
 // 00a4a1d0  hkMemory::ctor_dtor
 
-void hkMemory::ctor_dtor(void)
+void __thiscall hkMemory::ctor_dtor(hkMemory *this)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = vftable;
-  in_ECX[3] = 1;
-  in_ECX[4] = 0;
-  in_ECX[5] = 0;
-  in_ECX[6] = 0;
-  in_ECX[7] = 0;
-  in_ECX[8] = 0;
-  in_ECX[9] = 0;
-  in_ECX[10] = 0;
-  in_ECX[1] = 0;
-  in_ECX[2] = 0x7fffffff;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)&this->field_0xc = 1;
+  *(undefined4 *)&this->field_0x10 = 0;
+  *(undefined4 *)&this->field_0x14 = 0;
+  *(undefined4 *)&this->field_0x18 = 0;
+  *(undefined4 *)&this->field_0x1c = 0;
+  *(undefined4 *)&this->field_0x20 = 0;
+  *(undefined4 *)&this->field_0x24 = 0;
+  *(undefined4 *)&this->field_0x28 = 0;
+  *(undefined4 *)&this->field_0x4 = 0;
+  *(undefined4 *)&this->field_0x8 = 0x7fffffff;
   return;
 }
 
@@ -9567,16 +9563,14 @@ void hkMemory::ctor_dtor(void)
 
 // 00a4a220  hkMemory::vf00
 
-void hkMemory::vf00(byte param_1)
+hkMemory * __thiscall hkMemory::vf00(hkMemory *this,byte param_2)
 
 {
-  undefined4 *in_ECX;
-  
-  *in_ECX = vftable;
-  if ((param_1 & 1) != 0) {
-    (*(code *)PTR__aligned_free_0110ecc0)();
+  *(undefined ***)this = vftable;
+  if ((param_2 & 1) != 0) {
+    (*(code *)PTR__aligned_free_0110ecc0)(this);
   }
-  return;
+  return this;
 }
 
 

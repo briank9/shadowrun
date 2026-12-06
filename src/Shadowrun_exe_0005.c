@@ -2921,7 +2921,7 @@ void Pool_SetBitmapFreeList(int param_1,HANDLE param_2)
 TestNode * __thiscall TestNode::vf00(TestNode *this,byte param_2)
 
 {
-  *(undefined ***)this = vftable;
+  (this->base).vftable = vftable;
   Pool_ReleaseSlotLocked();
   if ((param_2 & 1) != 0) {
     Mem_FreeOrRelease(this,DAT_011e86d8);
@@ -3022,8 +3022,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01268cf0,4,2,0,&DAT_00f1b22c);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_0046bbc0;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_0046bbc0;
   DAT_011e8cec = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -3934,7 +3934,7 @@ void __thiscall TestNode::vf07(TestNode *this)
 
 {
   if (this != (TestNode *)0x0) {
-    (*(code *)**(undefined4 **)this)(1);
+    (**(code **)(this->base).vftable)(1);
   }
   return;
 }
@@ -4464,8 +4464,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_30[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_30,DAT_0126e4c4,4,0,0,0);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined4 *)(pCVar1 + 0x20) = 0;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = (void *)0x0;
   local_4 = 0xffffffff;
   DAT_01268cf0 = pCVar1;
   if (local_30[0] != 0) {
@@ -4556,8 +4556,7 @@ IO_ConstructStreamAndCall
 {
   uint uVar1;
   undefined4 uVar2;
-  Resource local_44 [2];
-  Resource aRStack_42 [54];
+  Stream local_44;
   void *local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -4565,13 +4564,13 @@ IO_ConstructStreamAndCall
   local_4 = 0xffffffff;
   puStack_8 = &LAB_00e2d978;
   local_c = ExceptionList;
-  uVar1 = DAT_01106d90 ^ (uint)(local_44 + -4);
+  uVar1 = DAT_01106d90 ^ (int)register0x00000010 - 0x48U;
   ExceptionList = &local_c;
-  IO::Resource::ctor_dtor(local_44,param_1,1,1);
+  IO::Resource::ctor_dtor((Resource *)&local_44,param_1,1,1);
   local_4 = 0;
-  uVar2 = Serial_CreateObjectFromClass(local_44,param_2,param_3,param_4,uVar1);
+  uVar2 = Serial_CreateObjectFromClass(&local_44,param_2,param_3,param_4,uVar1);
   local_4 = 0xffffffff;
-  IO::Stream::ctor_dtor((Stream *)local_44);
+  IO::Stream::ctor_dtor(&local_44);
   ExceptionList = local_c;
   return uVar2;
 }
@@ -7023,9 +7022,12 @@ undefined4 * __thiscall FasaAnim::ChannelData::ctor_dtor(undefined4 param_1,unde
 void __thiscall FasaAnim::ChannelData::ctor_dtor(ChannelData *this)
 
 {
-  *(undefined ***)this = vftable;
-  if (*(int *)(this + 0x24) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x24),DAT_011e86d8);
+  void *pvVar1;
+  
+  pvVar1 = this->field_24;
+  (this->base).vftable = vftable;
+  if (pvVar1 != (void *)0x0) {
+    Mem_FreeOrRelease(pvVar1,DAT_011e86d8);
   }
   Pool_ReleaseSlotLocked();
   return;
@@ -7148,8 +7150,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01268cf0,0x15,10,0,&DAT_00f1b618);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(code **)(pCVar1 + 0x20) = FasaAnim::ChannelData::ctor_dtor;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = FasaAnim::ChannelData::ctor_dtor;
   DAT_01268d00 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -7168,9 +7170,12 @@ void std::bad_alloc::ctor_dtor(void)
 ChannelData * __thiscall FasaAnim::ChannelData::vf00(ChannelData *this,byte param_2)
 
 {
-  *(undefined ***)this = vftable;
-  if (*(int *)(this + 0x24) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x24),DAT_011e86d8);
+  void *pvVar1;
+  
+  pvVar1 = this->field_24;
+  (this->base).vftable = vftable;
+  if (pvVar1 != (void *)0x0) {
+    Mem_FreeOrRelease(pvVar1,DAT_011e86d8);
   }
   Pool_ReleaseSlotLocked();
   if ((param_2 & 1) != 0) {
@@ -7281,61 +7286,61 @@ void std::bad_alloc::ctor_dtor(int param_1)
 void __thiscall FasaAnim::ChannelData::vf02(ChannelData *this,int *param_2,int param_3)
 
 {
-  ChannelData *pCVar1;
+  int *piVar1;
   int iVar2;
   int iVar3;
   
   Serialize_WriteSizeWord(param_2,param_3);
   if (*(int *)(param_3 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x1c))(this + 0x28,4);
-    pCVar1 = this + 0xc;
-    (**(code **)(*param_2 + 0x1c))(pCVar1,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x10,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x14,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x18,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1c,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x2c,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x30,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x34);
-    (**(code **)(*param_2 + 0x1c))(this + 0x38,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x3c,4);
-    iVar2 = *(int *)(this + 0x2c) + *(int *)(this + 0x24);
+    (**(code **)(*param_2 + 0x1c))(&this->field_28,4);
+    piVar1 = &this->field_0c;
+    (**(code **)(*param_2 + 0x1c))(piVar1,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_10,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_14,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_18,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_1c,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_2c,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_30,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_34);
+    (**(code **)(*param_2 + 0x1c))(&this->field_38,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_3c,4);
+    iVar2 = this->field_2c + (int)this->field_24;
     iVar3 = 0;
-    if (0 < *(int *)pCVar1) {
+    if (0 < *piVar1) {
       do {
         (**(code **)(*param_2 + 0x1c))(iVar2,0x10);
         iVar2 = iVar2 + 0x10;
         iVar3 = iVar3 + 1;
-      } while (iVar3 < *(int *)pCVar1);
+      } while (iVar3 < *piVar1);
     }
-    iVar3 = *(int *)(this + 0x30) + *(int *)(this + 0x24);
+    iVar3 = this->field_30 + (int)this->field_24;
     iVar2 = 0;
-    if (0 < *(int *)(this + 0x10)) {
+    if (0 < this->field_10) {
       do {
         (**(code **)(*param_2 + 0x1c))(iVar3,0x10);
         iVar2 = iVar2 + 1;
         iVar3 = iVar3 + 0x10;
-      } while (iVar2 < *(int *)(this + 0x10));
+      } while (iVar2 < this->field_10);
     }
-    iVar3 = *(int *)(this + 0x34) + *(int *)(this + 0x24);
+    iVar3 = this->field_34 + (int)this->field_24;
     iVar2 = 0;
-    if (0 < *(int *)(this + 0x14)) {
+    if (0 < this->field_14) {
       do {
         (**(code **)(*param_2 + 0x1c))(iVar3,0x10);
         iVar2 = iVar2 + 1;
         iVar3 = iVar3 + 0x10;
-      } while (iVar2 < *(int *)(this + 0x14));
+      } while (iVar2 < this->field_14);
     }
-    iVar3 = *(int *)(this + 0x38) + *(int *)(this + 0x24);
+    iVar3 = this->field_38 + (int)this->field_24;
     iVar2 = 0;
-    if (0 < *(int *)(this + 0x18)) {
+    if (0 < this->field_18) {
       do {
         (**(code **)(*param_2 + 0x1c))(iVar3,4);
         iVar2 = iVar2 + 1;
         iVar3 = iVar3 + 4;
-      } while (iVar2 < *(int *)(this + 0x18));
+      } while (iVar2 < this->field_18);
     }
-    iVar2 = *(int *)(this + 0x3c) + *(int *)(this + 0x24);
+    iVar2 = this->field_3c + (int)this->field_24;
     iVar3 = 0;
     if (0 < iRam00000004) {
       do {
@@ -7356,94 +7361,94 @@ void __thiscall
 FasaAnim::ChannelData::vf01(ChannelData *this,int *param_2,undefined4 param_3,int param_4)
 
 {
-  ChannelData *pCVar1;
+  int *piVar1;
   void *_Dst;
   undefined **ppuStack_64;
-  ChannelData *pCStack_60;
+  int *piStack_60;
   undefined4 uStack_5c;
-  ChannelData *pCStack_58;
+  int *piStack_58;
   undefined4 uStack_54;
-  ChannelData *pCStack_50;
+  int *piStack_50;
   undefined4 uStack_4c;
-  ChannelData *pCStack_48;
+  int *piStack_48;
   undefined4 uStack_44;
-  ChannelData *pCStack_40;
+  int *piStack_40;
   undefined4 uStack_3c;
-  ChannelData *pCStack_38;
+  int *piStack_38;
   undefined4 uStack_34;
-  ChannelData *pCStack_30;
+  int *piStack_30;
   undefined4 uStack_2c;
-  ChannelData *pCStack_28;
+  int *piStack_28;
   int *piStack_24;
-  ChannelData *pCStack_20;
+  int *piStack_20;
   int iStack_1c;
   
   iStack_1c = param_4;
-  pCStack_20 = (ChannelData *)DAT_01268d00;
+  piStack_20 = (int *)DAT_01268d00;
   piStack_24 = (int *)param_3;
-  pCStack_28 = (ChannelData *)0x471ab1;
-  pCStack_20 = (ChannelData *)Table_FindIndexBinary();
+  piStack_28 = (int *)0x471ab1;
+  piStack_20 = (int *)Table_FindIndexBinary();
   piStack_24 = param_2;
-  pCStack_28 = (ChannelData *)0x471abe;
+  piStack_28 = (int *)0x471abe;
   Stub_NoOp_46d8a0();
   if (*(int *)(param_4 + 0xc) < 1) {
-    pCStack_20 = *(ChannelData **)(this + 0x24);
-    if (pCStack_20 != (ChannelData *)0x0) {
+    piStack_20 = this->field_24;
+    if (piStack_20 != (void *)0x0) {
       iStack_1c = DAT_011e86d8;
       piStack_24 = (int *)0x471adc;
       Mem_FreeOrRelease();
     }
     iStack_1c = 4;
-    pCVar1 = this + 0x28;
+    piVar1 = &this->field_28;
     piStack_24 = (int *)0x471aeb;
-    pCStack_20 = pCVar1;
+    piStack_20 = piVar1;
     (**(code **)(*param_2 + 0x18))();
     piStack_24 = (int *)0x4;
-    pCStack_28 = this + 0xc;
+    piStack_28 = &this->field_0c;
     uStack_2c = 0x471afa;
     (**(code **)(*param_2 + 0x18))();
     uStack_2c = 4;
-    pCStack_30 = this + 0x10;
+    piStack_30 = &this->field_10;
     uStack_34 = 0x471b09;
     (**(code **)(*param_2 + 0x18))();
     uStack_34 = 4;
-    pCStack_38 = this + 0x14;
+    piStack_38 = &this->field_14;
     uStack_3c = 0x471b18;
     (**(code **)(*param_2 + 0x18))();
     uStack_3c = 4;
-    pCStack_40 = this + 0x18;
+    piStack_40 = &this->field_18;
     uStack_44 = 0x471b27;
     (**(code **)(*param_2 + 0x18))();
     uStack_44 = 4;
-    pCStack_48 = this + 0x1c;
+    piStack_48 = &this->field_1c;
     uStack_4c = 0x471b36;
     (**(code **)(*param_2 + 0x18))();
     uStack_4c = 4;
-    pCStack_50 = this + 0x2c;
+    piStack_50 = &this->field_2c;
     uStack_54 = 0x471b45;
     (**(code **)(*param_2 + 0x18))();
     uStack_54 = 4;
-    pCStack_58 = this + 0x30;
+    piStack_58 = &this->field_30;
     uStack_5c = 0x471b54;
     (**(code **)(*param_2 + 0x18))();
     uStack_5c = 4;
-    pCStack_60 = this + 0x34;
+    piStack_60 = &this->field_34;
     ppuStack_64 = (undefined **)0x471b63;
     (**(code **)(*param_2 + 0x18))();
     ppuStack_64 = (undefined **)0x4;
-    (**(code **)(*param_2 + 0x18))(this + 0x38);
-    (**(code **)(*param_2 + 0x18))(this + 0x3c,4);
-    *(undefined4 *)(this + 0x20) = 0;
-    _Dst = (void *)Mem_AllocWithTlsHeap(*(rsize_t *)pCVar1,DAT_0127690c);
+    (**(code **)(*param_2 + 0x18))(&this->field_38);
+    (**(code **)(*param_2 + 0x18))(&this->field_3c,4);
+    this->field_20 = 0;
+    _Dst = (void *)Mem_AllocWithTlsHeap(*piVar1,DAT_0127690c);
     if (_Dst == (void *)0x0) {
       std::exception::exception((exception *)&ppuStack_64,&PTR_s_bad_allocation_010f0880,1);
       ppuStack_64 = std::bad_alloc::vftable;
                     /* WARNING: Subroutine does not return */
       _CxxThrowException(&ppuStack_64,(ThrowInfo *)&DAT_01050758);
     }
-    *(void **)(this + 0x24) = _Dst;
-    memcpy_s(_Dst,*(rsize_t *)pCVar1,(void *)param_2[4],*(rsize_t *)pCVar1);
-    param_2[4] = param_2[4] + *(rsize_t *)pCVar1;
+    this->field_24 = _Dst;
+    memcpy_s(_Dst,*piVar1,(void *)param_2[4],*piVar1);
+    param_2[4] = param_2[4] + *piVar1;
     if ((uint)param_2[5] < (uint)param_2[4]) {
       param_2[5] = param_2[4];
     }
@@ -10243,7 +10248,7 @@ void __thiscall IO::RequestQueue::ctor_dtor(RequestQueue *this)
 {
   int iVar1;
   
-  *(undefined ***)this = vftable;
+  this->vftable = vftable;
   EnterCriticalSection((LPCRITICAL_SECTION)&DAT_01268d7c);
   iVar1 = 0;
   if (0 < DAT_01268d78) {
@@ -10257,7 +10262,7 @@ void __thiscall IO::RequestQueue::ctor_dtor(RequestQueue *this)
   }
   LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_01268d7c);
   Class_ClearPtrArray();
-  DeleteCriticalSection((LPCRITICAL_SECTION)(this + 4));
+  DeleteCriticalSection((LPCRITICAL_SECTION)&this->field_0x4);
   return;
 }
 
@@ -10520,13 +10525,13 @@ void __thiscall IO::RequestQueue::vf01(RequestQueue *this,int *param_2)
   puStack_8 = &LAB_00e2e268;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  EnterCriticalSection((LPCRITICAL_SECTION)(this + 4));
+  EnterCriticalSection((LPCRITICAL_SECTION)&this->field_0x4);
   local_4 = 0;
   if (*param_2 != 0) {
     param_2 = *(int **)(*param_2 + 4);
     SegArray_PushBack(&param_2);
   }
-  LeaveCriticalSection((LPCRITICAL_SECTION)(this + 4));
+  LeaveCriticalSection((LPCRITICAL_SECTION)&this->field_0x4);
   ExceptionList = local_c;
   return;
 }
@@ -11132,10 +11137,9 @@ undefined1 BufferedFile_SaveToPath(int param_1,undefined4 param_2)
   int *piVar5;
   char *in_ECX;
   undefined1 uVar6;
-  int local_58;
-  int local_54;
-  int local_50 [11];
-  char local_24;
+  undefined4 local_58;
+  undefined4 local_54;
+  BufferedFile local_50;
   void *local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -11143,7 +11147,7 @@ undefined1 BufferedFile_SaveToPath(int param_1,undefined4 param_2)
   local_4 = 0xffffffff;
   puStack_8 = &LAB_00e2e2d0;
   local_c = ExceptionList;
-  uVar1 = DAT_01106d90 ^ (uint)(local_50 + -6);
+  uVar1 = DAT_01106d90 ^ (int)register0x00000010 - 0x68U;
   ExceptionList = &local_c;
   uVar6 = 1;
   if (*in_ECX != '\0') {
@@ -11152,7 +11156,7 @@ undefined1 BufferedFile_SaveToPath(int param_1,undefined4 param_2)
       SetLastError(0);
       uVar3 = String_AssignFromUtf8(&local_58,in_ECX + 0x24,uVar1);
       local_4 = 0;
-      IO::BufferedFile::ctor_dtor((BufferedFile *)local_50,uVar3,0x40000000,0,2,0x80,param_2,0);
+      IO::BufferedFile::ctor_dtor(&local_50,uVar3,0x40000000,0,2,0x80,param_2,0);
       local_4 = CONCAT31(local_4._1_3_,2);
       if (local_58 != 0) {
         LVar4 = InterlockedDecrement((LONG *)(local_58 + -4));
@@ -11160,7 +11164,7 @@ undefined1 BufferedFile_SaveToPath(int param_1,undefined4 param_2)
           Mem_FreeOrRelease(local_58 + -4,DAT_011e86d8);
         }
       }
-      if (local_24 == '\0') {
+      if (local_50.base.base.field_2c == 0) {
         uVar6 = 0;
         SetLastError(5);
       }
@@ -11171,15 +11175,15 @@ undefined1 BufferedFile_SaveToPath(int param_1,undefined4 param_2)
         local_54 = CONCAT31(local_54._1_3_,param_1 == 2);
         if (param_1 == 2) {
           param_2 = CONCAT31(param_2._1_3_,0xfe);
-          piVar5 = (int *)(**(code **)(local_50[0] + 0x1c))(&param_2,1);
+          piVar5 = (int *)(**(code **)((int)local_50.base.base.vftable + 0x1c))(&param_2,1);
           (**(code **)(*piVar5 + 0x1c))(&local_4,1);
         }
-        Dump_WriteEntriesLoop(local_50,local_54,0);
+        Dump_WriteEntriesLoop(&local_50,local_54,0);
         *in_ECX = '\0';
         uVar6 = 1;
       }
       local_4 = 0xffffffff;
-      FID_conflict__CProgressCtrl(local_50);
+      FID_conflict__CProgressCtrl(&local_50);
     }
   }
   ExceptionList = local_c;
@@ -11199,10 +11203,9 @@ undefined1 File_WriteBufferedUnicode(int param_1,int param_2,int param_3)
   LONG LVar2;
   int iVar3;
   undefined1 *in_ECX;
+  undefined1 uStack_52;
   undefined1 local_51;
-  int local_50 [7];
-  undefined1 local_34 [16];
-  char local_24;
+  BufferedFile local_50;
   void *local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -11212,9 +11215,9 @@ undefined1 File_WriteBufferedUnicode(int param_1,int param_2,int param_3)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   local_51 = 1;
-  uVar1 = String_AssignFromUtf8(&param_1,param_1,DAT_01106d90 ^ (uint)(local_50 + -4));
+  uVar1 = String_AssignFromUtf8(&param_1,param_1,DAT_01106d90 ^ (int)register0x00000010 - 0x60U);
   local_4 = 0;
-  IO::BufferedFile::ctor_dtor((BufferedFile *)local_50,uVar1,0x40000000,0,2,0x80,param_3,0);
+  IO::BufferedFile::ctor_dtor(&local_50,uVar1,0x40000000,0,2,0x80,param_3,0);
   local_4._0_1_ = 2;
   if (param_1 != 0) {
     LVar2 = InterlockedDecrement((LONG *)(param_1 + -4));
@@ -11222,12 +11225,12 @@ undefined1 File_WriteBufferedUnicode(int param_1,int param_2,int param_3)
       Mem_FreeOrRelease(param_1 + -4,DAT_011e86d8);
     }
   }
-  if (local_24 == '\0') {
+  if (local_50.base.base.field_2c == 0) {
     local_51 = 0;
   }
   else {
     SetLastError(0);
-    uVar1 = String_AssignFromWide(&param_3,local_34);
+    uVar1 = String_AssignFromWide(&param_3,&local_50.base.base.field_1c);
     local_4._0_1_ = 3;
     SharedPtr_AssignPair(uVar1);
     local_4 = CONCAT31(local_4._1_3_,2);
@@ -11244,13 +11247,13 @@ undefined1 File_WriteBufferedUnicode(int param_1,int param_2,int param_3)
     param_2 = CONCAT31(param_2._1_3_,iVar3 == 2);
     if (iVar3 == 2) {
       param_3 = 0xfeff;
-      (**(code **)(local_50[0] + 0x1c))(&param_3,2);
+      (**(code **)((int)local_50.base.base.vftable + 0x1c))(&param_3,2);
     }
-    Dump_WriteEntriesLoop(local_50,param_2,0);
+    Dump_WriteEntriesLoop(&local_50,param_2,0);
     *in_ECX = 0;
   }
   local_4 = 0xffffffff;
-  FID_conflict__CProgressCtrl(local_50);
+  FID_conflict__CProgressCtrl(&local_50);
   ExceptionList = local_c;
   return local_51;
 }
@@ -13003,7 +13006,7 @@ void Config_ParseLine(wchar_t *param_1,undefined4 param_2,undefined4 param_3)
   undefined4 uVar8;
   bool bVar9;
   undefined1 auStack_52 [2];
-  BufferedFile local_50 [68];
+  BufferedFile local_50;
   void *local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -13035,7 +13038,7 @@ void Config_ParseLine(wchar_t *param_1,undefined4 param_2,undefined4 param_3)
       if (DAT_01268d98 == 0) {
         WString_Assign(pwVar3 + 1);
         local_4 = 0;
-        IO::BufferedFile::ctor_dtor(local_50,&param_1,0x80000000,1,3,0x8000000,0,0);
+        IO::BufferedFile::ctor_dtor(&local_50,&param_1,0x80000000,1,3,0x8000000,0,0);
         local_4 = CONCAT31(local_4._1_3_,2);
         if (param_1 != (wchar_t *)0x0) {
           LVar5 = InterlockedDecrement((LONG *)(param_1 + -2));
@@ -13043,10 +13046,10 @@ void Config_ParseLine(wchar_t *param_1,undefined4 param_2,undefined4 param_3)
             Mem_FreeOrRelease(param_1 + -2,DAT_011e86d8);
           }
         }
-        uVar6 = Stream_CheckBomMarker(local_50);
-        std::bad_alloc::ctor_dtor(local_50,param_2,param_3,0,uVar6);
+        uVar6 = Stream_CheckBomMarker(&local_50);
+        std::bad_alloc::ctor_dtor(&local_50,param_2,param_3,0,uVar6);
         local_4 = 0xffffffff;
-        FID_conflict__CProgressCtrl(local_50);
+        FID_conflict__CProgressCtrl(&local_50);
         ExceptionList = local_c;
         return;
       }
@@ -13925,7 +13928,7 @@ void Container_DestroyRefFields(int *param_1,undefined4 param_2,undefined4 param
   undefined1 auStack_ca [6];
   int local_c4 [4];
   undefined1 *local_b4;
-  BufferedFile local_50 [68];
+  BufferedFile local_50;
   void *local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -13980,7 +13983,7 @@ void Container_DestroyRefFields(int *param_1,undefined4 param_2,undefined4 param
     InterlockedIncrement((LONG *)(iVar6 + -4));
   }
   Path_StripToDirectory();
-  IO::BufferedFile::ctor_dtor(local_50);
+  IO::BufferedFile::ctor_dtor(&local_50);
   local_4._0_1_ = 7;
   cVar1 = Str_FileExistsIgnoreSuffix(*piVar8);
   if (cVar1 != '\0') {
@@ -13999,9 +14002,9 @@ void Container_DestroyRefFields(int *param_1,undefined4 param_2,undefined4 param
   }
   pcVar10 = InterlockedDecrement_exref;
 LAB_0047a53b:
-  uVar4 = Stream_CheckBomMarker(local_50);
+  uVar4 = Stream_CheckBomMarker(&local_50);
   *(undefined4 *)(local_b4 + 4) = uVar4;
-  std::bad_alloc::ctor_dtor(local_50,0,0,0,uVar4);
+  std::bad_alloc::ctor_dtor(&local_50,0,0,0,uVar4);
   *local_b4 = 0;
   if ((*(int *)(local_b4 + 8) == 1) && (*(int *)(local_b4 + 0xc) == 0)) {
     puVar5 = (undefined4 *)String_AssignFromUtf8(local_c4,param_1);
@@ -14018,7 +14021,7 @@ LAB_0047a53b:
     }
   }
   local_4 = CONCAT31(local_4._1_3_,6);
-  FID_conflict__CProgressCtrl(local_50);
+  FID_conflict__CProgressCtrl(&local_50);
   ExceptionList = local_c;
   return;
 }
@@ -14095,19 +14098,19 @@ void Debug_SetThreadName(undefined4 param_1)
 
 // 0047aa80  Generic::Thread::ctor_dtor
 
-Thread * __thiscall Generic::Thread::ctor_dtor(Thread *this,undefined4 param_2)
+Thread * __thiscall Generic::Thread::ctor_dtor(Thread *this,uint param_2)
 
 {
   DWORD DVar1;
   
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0xc) = 0;
+  this->vftable = vftable;
+  this->hThread = (void *)0x0;
   DVar1 = GetCurrentThreadId();
-  *(DWORD *)(this + 0x10) = DVar1;
-  *(undefined4 *)(this + 4) = param_2;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  this[0x19] = (Thread)0x0;
+  this->threadId = DVar1;
+  this->field_04 = param_2;
+  this->field_14 = 0;
+  this->field_08 = 0;
+  this->registered = false;
   return this;
 }
 
@@ -14254,14 +14257,14 @@ void __thiscall Generic::Thread::ctor_dtor(Thread *this)
   undefined4 *puVar4;
   undefined4 *puVar5;
   
-  *(undefined ***)this = vftable;
-  if (*(HANDLE *)(this + 0xc) != (HANDLE)0x0) {
-    WaitForSingleObject(*(HANDLE *)(this + 0xc),0xffffffff);
-    CloseHandle(*(HANDLE *)(this + 0xc));
-    *(undefined4 *)(this + 0xc) = 0;
+  this->vftable = vftable;
+  if (this->hThread != (HANDLE)0x0) {
+    WaitForSingleObject(this->hThread,0xffffffff);
+    CloseHandle(this->hThread);
+    this->hThread = (void *)0x0;
   }
   p_Var1 = DAT_01268de8;
-  if (this[0x19] != (Thread)0x0) {
+  if (this->registered != false) {
     EnterCriticalSection(DAT_01268de8);
     iVar2 = 0;
     if (0 < DAT_01268da0) {
@@ -14359,22 +14362,22 @@ int Timer_GetTimestampIfFlagged(undefined4 param_1,undefined4 param_2)
 
 LoadCommand * __thiscall
 IO::LoadCommand::ctor_dtor
-          (LoadCommand *this,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-          undefined4 param_5,undefined4 param_6,undefined4 param_7)
+          (LoadCommand *this,uint param_2,uint param_3,uint param_4,uint param_5,uint param_6,
+          uint param_7)
 
 {
-  *(undefined4 *)(this + 8) = param_2;
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0xc) = param_3;
-  *(undefined4 *)(this + 0x10) = param_4;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 4) = 1;
+  this->field_08 = param_2;
+  this->vftable = vftable;
+  this->field_0c = param_3;
+  this->field_10 = param_4;
+  this->field_14 = 0;
+  this->field_18 = 0;
+  this->field_04 = 1;
   InterlockedIncrement((LONG *)&DAT_0127792c);
-  *(undefined4 *)(this + 0x1c) = param_5;
-  *(undefined ***)this = RecordCommand::vftable;
-  *(undefined4 *)(this + 0x20) = param_6;
-  *(undefined4 *)(this + 0x24) = param_7;
+  this->field_1c = param_5;
+  this->vftable = RecordCommand::vftable;
+  this->field_20 = param_6;
+  this->field_24 = param_7;
   return this;
 }
 
@@ -14437,7 +14440,7 @@ void Log_WriteIfEnabled(undefined4 param_1,undefined4 param_2)
 LoadCommand * __thiscall IO::LoadCommand::vf00(LoadCommand *this,byte param_2)
 
 {
-  *(undefined ***)this = vftable;
+  this->vftable = vftable;
   InterlockedDecrement((LONG *)&DAT_0127792c);
   if ((param_2 & 1) != 0) {
     Mem_FreeOrRelease(this,DAT_011e86d8);
@@ -14475,7 +14478,7 @@ void std::bad_alloc::ctor_dtor
 RecordCommand * __thiscall IO::RecordCommand::vf00(RecordCommand *this,byte param_2)
 
 {
-  *(undefined ***)this = LoadCommand::vftable;
+  (this->base).vftable = LoadCommand::vftable;
   InterlockedDecrement((LONG *)&DAT_0127792c);
   if ((param_2 & 1) != 0) {
     Mem_FreeOrRelease(this,DAT_011e86d8);
@@ -14626,12 +14629,14 @@ void Obj_CallVirt18Flag1(int *param_1,undefined4 param_2)
 void __thiscall IO::RecordCommand::vf01(RecordCommand *this)
 
 {
-  int iVar1;
-  uint uVar2;
-  LONG LVar3;
-  undefined4 uVar4;
-  int *piVar5;
-  int iVar6;
+  uint uVar1;
+  int iVar2;
+  uint uVar3;
+  LONG LVar4;
+  undefined4 uVar5;
+  int *piVar6;
+  int iVar7;
+  int iVar8;
   LPCRITICAL_SECTION lpCriticalSection;
   undefined1 auStackY_c0 [128];
   undefined1 auStack_24 [4];
@@ -14647,18 +14652,19 @@ void __thiscall IO::RecordCommand::vf01(RecordCommand *this)
   local_4 = 0xffffffff;
   puStack_8 = &LAB_00e2e926;
   local_c = ExceptionList;
-  uVar2 = DAT_01106d90 ^ (uint)(auStackY_c0 + 0x8c);
+  uVar3 = DAT_01106d90 ^ (uint)(auStackY_c0 + 0x8c);
   ExceptionList = &local_c;
-  lpCriticalSection = *(LPCRITICAL_SECTION *)(this + 0x24);
+  lpCriticalSection = (LPCRITICAL_SECTION)(this->base).field_24;
   local_18 = lpCriticalSection;
   local_14 = lpCriticalSection;
   EnterCriticalSection(lpCriticalSection);
+  uVar1 = *(uint *)((this->base).field_20 + 0x30);
   local_4 = 0;
-  if (((*(uint *)(*(int *)(this + 0x20) + 0x30) & 0x20000) != 0) &&
-     (*(uint *)(*(int *)(this + 0x20) + 0x30) = *(uint *)(*(int *)(this + 0x20) + 0x30) & 0xfffdffff
-     , **(int **)(this + 0x20) != 0)) {
+  if (((uVar1 & 0x20000) != 0) &&
+     (*(uint *)((this->base).field_20 + 0x30) = uVar1 & 0xfffdffff,
+     *(int *)(this->base).field_20 != 0)) {
     if (DAT_01268e18 == (int *)0x0) {
-      CritSect_EnterAddRef(uVar2);
+      CritSect_EnterAddRef(uVar3);
       if ((DAT_01268e14 & 1) == 0) {
         DAT_01268e14 = DAT_01268e14 | 1;
         local_4._0_1_ = 1;
@@ -14668,45 +14674,45 @@ void __thiscall IO::RecordCommand::vf01(RecordCommand *this)
       DAT_01268e18 = &DAT_01268e0c;
       CritSection_ReleaseRef();
     }
-    iVar1 = *DAT_01268e18;
-    if ((((*(char *)(iVar1 + 9) != '\0') || (*(char *)(iVar1 + 10) != '\0')) ||
-        (*(char *)(iVar1 + 0xb) != '\0')) && (*(int *)(iVar1 + 0x6c) <= DAT_01268e18[1])) {
-      String_AssignCStr(*(int *)(this + 0x20) + 0x36);
-      iVar1 = *DAT_01268e18;
-      uVar4 = *(undefined4 *)(this + 0x14);
-      iVar6 = 0;
+    iVar7 = *DAT_01268e18;
+    if ((((*(char *)(iVar7 + 9) != '\0') || (*(char *)(iVar7 + 10) != '\0')) ||
+        (*(char *)(iVar7 + 0xb) != '\0')) && (*(int *)(iVar7 + 0x6c) <= DAT_01268e18[1])) {
+      String_AssignCStr((this->base).field_20 + 0x36);
+      iVar7 = *DAT_01268e18;
+      iVar2 = (this->base).field_14;
+      iVar8 = 0;
       local_4 = CONCAT31(local_4._1_3_,2);
-      if ((((*(char *)(iVar1 + 9) != '\0') || (*(char *)(iVar1 + 10) != '\0')) ||
-          (*(char *)(iVar1 + 0xb) != '\0')) &&
-         ((*(int *)(iVar1 + 0x6c) <= DAT_01268e18[1] &&
-          (iVar6 = Timer_SerializeTimestamps(0x65), iVar6 != 0)))) {
-        w_strnlen(iVar6,&local_20);
-        Stream_WriteByte(iVar6,uVar4);
+      if ((((*(char *)(iVar7 + 9) != '\0') || (*(char *)(iVar7 + 10) != '\0')) ||
+          (*(char *)(iVar7 + 0xb) != '\0')) &&
+         ((*(int *)(iVar7 + 0x6c) <= DAT_01268e18[1] &&
+          (iVar8 = Timer_SerializeTimestamps(0x65), iVar8 != 0)))) {
+        w_strnlen(iVar8,&local_20);
+        Stream_WriteByte(iVar8,iVar2);
       }
-      Obj_ShutdownAndFree(iVar6);
-      if ((local_20 != 0) && (LVar3 = InterlockedDecrement((LONG *)(local_20 + -4)), LVar3 == 0)) {
+      Obj_ShutdownAndFree(iVar8);
+      if ((local_20 != 0) && (LVar4 = InterlockedDecrement((LONG *)(local_20 + -4)), LVar4 == 0)) {
         Mem_FreeOrRelease(local_20 + -4,DAT_011e86d8);
       }
     }
-    *(undefined4 *)(*(int *)(this + 0x20) + 0x18) = *(undefined4 *)(this + 0x14);
+    *(int *)((this->base).field_20 + 0x18) = (this->base).field_14;
     puStack_10 = &DAT_01277934;
     EnterCriticalSection((LPCRITICAL_SECTION)&DAT_01277934);
     local_4._0_1_ = 3;
     Obj_ClearPtrField();
     local_4._0_1_ = 4;
-    uVar4 = RingQueue_Pop(auStack_1c);
+    uVar5 = RingQueue_Pop(auStack_1c);
     local_4._0_1_ = 5;
-    piVar5 = (int *)RefTable_ExchangeCas(uVar4);
-    iVar1 = *piVar5;
+    piVar6 = (int *)RefTable_ExchangeCas(uVar5);
+    iVar7 = *piVar6;
     local_4 = CONCAT31(local_4._1_3_,4);
     RefTable_ReleaseThis();
-    while (iVar1 != 0) {
+    while (iVar7 != 0) {
       InterlockedDecrement((LONG *)&DAT_01268e04);
-      (**(code **)(**(int **)(this + 0x1c) + 4))(auStack_24);
-      uVar4 = RingQueue_Pop(auStack_1c);
+      (**(code **)(*(int *)(this->base).field_1c + 4))(auStack_24);
+      uVar5 = RingQueue_Pop(auStack_1c);
       local_4._0_1_ = 5;
-      piVar5 = (int *)RefTable_ExchangeCas(uVar4);
-      iVar1 = *piVar5;
+      piVar6 = (int *)RefTable_ExchangeCas(uVar5);
+      iVar7 = *piVar6;
       local_4 = CONCAT31(local_4._1_3_,4);
       RefTable_ReleaseThis();
     }
@@ -14715,13 +14721,13 @@ void __thiscall IO::RecordCommand::vf01(RecordCommand *this)
     RefTable_ReleaseThis();
     local_4 = (uint)local_4._1_3_ << 8;
     LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_01277934);
-    **(undefined4 **)(this + 0x20) = 0;
+    *(undefined4 *)(this->base).field_20 = 0;
     lpCriticalSection = local_18;
   }
-  iVar1 = *(int *)(this + 4);
-  *(int *)(this + 4) = iVar1 + -1;
-  if (iVar1 + -1 == 0) {
-    (*(code *)**(undefined4 **)this)(1);
+  iVar7 = (this->base).field_04 + -1;
+  (this->base).field_04 = iVar7;
+  if (iVar7 == 0) {
+    (**(code **)(this->base).vftable)(1);
   }
   LeaveCriticalSection(lpCriticalSection);
   ExceptionList = local_c;
@@ -15188,9 +15194,9 @@ IO::LoaderThread::ctor_dtor(LoaderThread *this,undefined4 param_2,undefined4 par
   puStack_8 = &LAB_00e2e9d8;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  Generic::Thread::ctor_dtor((Thread *)this,param_2);
+  Generic::Thread::ctor_dtor(&this->base,param_2);
   local_4 = 0;
-  *(undefined ***)this = vftable;
+  (this->base).vftable = vftable;
   EventPool_Init(param_3,0);
   ExceptionList = local_c;
   return this;
@@ -15213,43 +15219,43 @@ void __thiscall IO::LoaderThread::ctor_dtor(LoaderThread *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).vftable = vftable;
   local_4 = 0;
   Event_DestroyWithCS(uVar1);
   local_4 = 0xffffffff;
-  Generic::Thread::ctor_dtor((Thread *)this);
+  Generic::Thread::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 0047c0c0  IO::LoaderThread::vf01
+// 0047c0c0  IO::LoaderThread::LoaderLoop
 
-undefined4 __thiscall IO::LoaderThread::vf01(LoaderThread *this)
+undefined4 __thiscall IO::LoaderThread::LoaderLoop(LoaderThread *this)
 
 {
   LPVOID pvVar1;
   DWORD DVar2;
-  HANDLE local_8;
+  void *local_8;
   undefined4 local_4;
   
   pvVar1 = TlsGetValue(DAT_01268e00);
-  local_8 = *(HANDLE *)(this + 0x1c);
+  local_8 = this->hEvent;
   local_4 = *(undefined4 *)((int)pvVar1 + 0x38);
-  if (*(int *)(this + 0x14) != 0) {
+  if ((this->base).field_14 != 0) {
     return 0;
   }
   do {
     DVar2 = WaitForMultipleObjects(2,&local_8,0,0x1e);
-    if (*(int *)(this + 0x14) != 0) {
+    if ((this->base).field_14 != 0) {
       return 0;
     }
     if (DVar2 == 0) {
       WorkQueue_RunItems(0);
     }
     Scheduler_RunUntilDeadline(0x7f7fffff);
-  } while (*(int *)(this + 0x14) == 0);
+  } while ((this->base).field_14 == 0);
   return 0;
 }
 
@@ -15260,9 +15266,12 @@ undefined4 __thiscall IO::LoaderThread::vf01(LoaderThread *this)
 void __thiscall IO::LoaderRequestQueue::ctor_dtor(LoaderRequestQueue *this)
 
 {
-  *(undefined ***)this = vftable;
-  CloseHandle(*(HANDLE *)(this + 0x38));
-  RequestQueue::ctor_dtor((RequestQueue *)this);
+  HANDLE hObject;
+  
+  hObject = (HANDLE)this->hEvent;
+  (this->base).vftable = vftable;
+  CloseHandle(hObject);
+  RequestQueue::ctor_dtor(&this->base);
   return;
 }
 
@@ -15273,10 +15282,10 @@ void __thiscall IO::LoaderRequestQueue::ctor_dtor(LoaderRequestQueue *this)
 void __thiscall IO::LoaderRequestQueue::vf01(LoaderRequestQueue *this,undefined4 param_2)
 
 {
-  RequestQueue::vf01((RequestQueue *)this,param_2);
+  RequestQueue::vf01(&this->base,param_2);
                     /* WARNING: Could not recover jumptable at 0x0047c1b5. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  SetEvent(*(HANDLE *)(this + 0x38));
+  SetEvent((HANDLE)this->hEvent);
   return;
 }
 
@@ -15331,9 +15340,12 @@ undefined4 std::bad_alloc::ctor_dtor(undefined4 param_1)
 LoaderRequestQueue * __thiscall IO::LoaderRequestQueue::vf00(LoaderRequestQueue *this,byte param_2)
 
 {
-  *(undefined ***)this = vftable;
-  CloseHandle(*(HANDLE *)(this + 0x38));
-  RequestQueue::ctor_dtor((RequestQueue *)this);
+  HANDLE hObject;
+  
+  hObject = (HANDLE)this->hEvent;
+  (this->base).vftable = vftable;
+  CloseHandle(hObject);
+  RequestQueue::ctor_dtor(&this->base);
   if ((param_2 & 1) != 0) {
     Mem_FreeOrRelease(this,DAT_011e86d8);
   }
@@ -15357,13 +15369,13 @@ void __thiscall FasaAnim::Rig::ctor_dtor(Rig *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  *(undefined ***)&this->base = vftable;
   local_4 = 0;
-  if (*(int **)(this + 0x40) != (int *)0x0) {
-    (**(code **)(**(int **)(this + 0x40) + 0x1c))(uVar1);
+  if (this->field_40 != (int *)0x0) {
+    (**(code **)(*(int *)this->field_40 + 0x1c))(uVar1);
   }
-  if (*(int **)(this + 0x44) != (int *)0x0) {
-    (**(code **)(**(int **)(this + 0x44) + 0x1c))();
+  if (this->field_44 != (int *)0x0) {
+    (**(code **)(*(int *)this->field_44 + 0x1c))();
   }
   local_4 = 0xffffffff;
   Class_ClearTwoArraysRelease();
@@ -15434,7 +15446,7 @@ void Handle_AssignNodeRef(int param_1)
   }
   pTVar1 = (TestNode *)(&g_HandleTable)[(*in_ECX & 0xffff) * 2];
   if ((((&g_HandleTable_check)[(*in_ECX & 0xffff) * 2] == *in_ECX) && (pTVar1 != (TestNode *)0x0))
-     && (LVar2 = InterlockedDecrement((LONG *)(pTVar1 + 0xc)), LVar2 == 0)) {
+     && (LVar2 = InterlockedDecrement((LONG *)(pTVar1 + 1)), LVar2 == 0)) {
     TestNode::vf07(pTVar1);
   }
   if (param_1 == 0) {
@@ -15461,23 +15473,24 @@ Rig * __thiscall FasaAnim::Rig::vf00(Rig *this,byte param_2)
 
 
 
-// 0047c870  FasaAnim::Rig::vf01
+// 0047c870  FasaAnim::Rig::Load
 
-void __thiscall FasaAnim::Rig::vf01(Rig *this,undefined4 param_2,undefined4 param_3,int param_4)
+void __thiscall FasaAnim::Rig::Load(Rig *this,undefined4 param_2,undefined4 param_3,int param_4)
 
 {
   undefined4 uVar1;
-  int iVar2;
+  void *pvVar2;
+  int iVar3;
   
-  iVar2 = param_4;
+  iVar3 = param_4;
   uVar1 = Table_FindIndexBinary(param_3,DAT_01268e34);
-  Resource_LoadStreamPos(param_2,uVar1,iVar2);
+  Resource_LoadStreamPos(param_2,uVar1,iVar3);
   if (*(int *)(param_4 + 0xc) < 1) {
-    uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01268d00);
-    *(undefined4 *)(this + 0x40) = uVar1;
-    uVar1 = ChannelData::ctor_dtor();
-    *(undefined4 *)(this + 0x44) = uVar1;
-    std::bad_alloc::ctor_dtor(*(undefined4 *)(this + 0x40));
+    pvVar2 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01268d00);
+    this->field_40 = pvVar2;
+    pvVar2 = (void *)ChannelData::ctor_dtor();
+    this->field_44 = pvVar2;
+    std::bad_alloc::ctor_dtor(this->field_40);
   }
   return;
 }
@@ -15627,8 +15640,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_30[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_30,DAT_01277960,0x15,8,0,&PTR_00f1b9a0);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_0047c800;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_0047c800;
   local_4 = 0xffffffff;
   DAT_01268e34 = pCVar1;
   if (local_30[0] != 0) {
@@ -16924,13 +16937,13 @@ void Buffer_ShutdownAndFree(void)
 // 004801d0  Generic::WorkerThread::ctor_dtor
 
 WorkerThread * __thiscall
-Generic::WorkerThread::ctor_dtor(WorkerThread *this,undefined4 param_2,undefined4 param_3)
+Generic::WorkerThread::ctor_dtor(WorkerThread *this,undefined4 param_2,void *param_3)
 
 {
-  Thread::ctor_dtor((Thread *)this,param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x20) = param_3;
-  *(undefined4 *)(this + 0x1c) = 0;
+  Thread::ctor_dtor(&this->base,param_2);
+  (this->base).vftable = vftable;
+  this->field_20 = param_3;
+  this->field_1c = 0;
   return this;
 }
 
@@ -16941,7 +16954,7 @@ Generic::WorkerThread::ctor_dtor(WorkerThread *this,undefined4 param_2,undefined
 void __thiscall Generic::WorkerThread::ctor_dtor(WorkerThread *this)
 
 {
-  *(undefined ***)this = vftable;
+  (this->base).vftable = vftable;
   Thread::ctor_dtor();
   return;
 }
@@ -17118,7 +17131,7 @@ void Queue_WaitUntilDrained(undefined4 param_1,DWORD param_2)
 WorkerThread * __thiscall Generic::WorkerThread::vf00(WorkerThread *this,byte param_2)
 
 {
-  *(undefined ***)this = vftable;
+  (this->base).vftable = vftable;
   Thread::ctor_dtor();
   if ((param_2 & 1) != 0) {
     Mem_FreeOrRelease(this,DAT_011e86d8);
@@ -17128,31 +17141,31 @@ WorkerThread * __thiscall Generic::WorkerThread::vf00(WorkerThread *this,byte pa
 
 
 
-// 004804a0  Generic::WorkerThread::vf01
+// 004804a0  Generic::WorkerThread::WorkerLoop
 
-undefined4 __thiscall Generic::WorkerThread::vf01(WorkerThread *this)
+undefined4 __thiscall Generic::WorkerThread::WorkerLoop(WorkerThread *this)
 
 {
   undefined4 *puVar1;
   DWORD DVar2;
   
-  puVar1 = *(undefined4 **)(this + 0x20);
-  if (*(int *)(this + 0x14) != 0) {
+  puVar1 = this->field_20;
+  if ((this->base).field_14 != 0) {
     return 0;
   }
   do {
-    *(int *)(this + 0x1c) = *(int *)(this + 0x1c) + 1;
-    if (*(int *)(this + 0x1c) == 6) {
-      *(undefined4 *)(this + 0x1c) = 0;
+    this->field_1c = this->field_1c + 1;
+    if (this->field_1c == 6) {
+      this->field_1c = 0;
     }
     DVar2 = WaitForSingleObject((HANDLE)*puVar1,0x21);
     if (DVar2 != 0x102) {
-      if (*(int *)(this + 0x14) != 0) {
+      if ((this->base).field_14 != 0) {
         return 0;
       }
       WorkQueue_RunItems(1);
     }
-  } while (*(int *)(this + 0x14) == 0);
+  } while ((this->base).field_14 == 0);
   return 0;
 }
 

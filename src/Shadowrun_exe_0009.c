@@ -35,7 +35,7 @@ void __thiscall Adept::Network::vf04(Network *this)
       (*(char *)(iVar1 + 0xb) != '\0')) && (*(int *)(iVar1 + 0x6c) <= piVar2[1])) {
     Log_PrintFormatted(piVar2,"client started");
   }
-  (**(code **)(*(int *)this + 0x18))();
+  (**(code **)((int)this->vftable + 0x18))();
   ExceptionList = local_c;
   return;
 }
@@ -77,7 +77,7 @@ void __thiscall Adept::Network::vf05(Network *this,undefined4 param_2)
       (*(char *)(iVar1 + 0xb) != '\0')) && (*(int *)(iVar1 + 0x6c) <= piVar2[1])) {
     Log_PrintFormatted(piVar2,"disconnect from game for reason %s",param_2);
   }
-  (**(code **)(*(int *)this + 0x1c))();
+  (**(code **)((int)this->vftable + 0x1c))();
   ExceptionList = local_c;
   return;
 }
@@ -120,8 +120,8 @@ void __thiscall Adept::SectorMap::vf29(SectorMap *this,undefined4 param_2,undefi
 {
   undefined4 unaff_retaddr;
   
-  (**(code **)(*(int *)this + 0x9c))(param_3);
-  (**(code **)(*(int *)this + 0xa0))(unaff_retaddr);
+  (**(code **)((int)(this->base).vftable + 0x9c))(param_3);
+  (**(code **)((int)(this->base).vftable + 0xa0))(unaff_retaddr);
   return;
 }
 
@@ -208,9 +208,9 @@ void __thiscall Adept::SectorMap::vf23(SectorMap *this,int param_2)
   
   if ((*(uint *)(param_2 + 0x28) >> 0x13 & 1) == 0) {
     uVar1 = Handle_ResolveObject();
-    pSVar2 = (SectorMap *)(**(code **)(*(int *)this + 0xac))(uVar1,1);
+    pSVar2 = (SectorMap *)(**(code **)((int)(this->base).vftable + 0xac))(uVar1,1);
     if ((pSVar2 != (SectorMap *)0x0) && (pSVar2 != this)) {
-      (**(code **)(*(int *)pSVar2 + 0x8c))(param_2);
+      (**(code **)((int)(pSVar2->base).vftable + 0x8c))(param_2);
       return;
     }
   }
@@ -509,12 +509,12 @@ SectorMap * __thiscall Adept::SectorMap::ctor_dtor(SectorMap *this,undefined4 pa
 
 {
   Obj_InitCriticalSection(param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x174) = 0;
-  *(undefined4 *)(this + 0x178) = 0;
-  *(undefined4 *)(this + 0x17c) = 0;
-  *(undefined4 *)(this + 0x180) = 0;
-  *(undefined4 *)(this + 0x184) = 0;
+  (this->base).vftable = vftable;
+  this->handles_174 = (void *)0x0;
+  this->handles_174_count = 0;
+  this->handles_17c = (void *)0x0;
+  this->handles_17c_count = 0;
+  this->hHandle_184 = 0;
   return this;
 }
 
@@ -522,20 +522,20 @@ SectorMap * __thiscall Adept::SectorMap::ctor_dtor(SectorMap *this,undefined4 pa
 
 // 004cf050  Adept::SectorMap::vf2A
 
-undefined4 __thiscall Adept::SectorMap::vf2A(SectorMap *this)
+int __thiscall Adept::SectorMap::vf2A(SectorMap *this)
 
 {
-  return *(undefined4 *)(this + 0x120);
+  return this->counter_120;
 }
 
 
 
 // 004cf060  Adept::SectorMap::vf19
 
-SectorMap * __thiscall Adept::SectorMap::vf19(SectorMap *this)
+uint * __thiscall Adept::SectorMap::vf19(SectorMap *this)
 
 {
-  return this + 0x40;
+  return this->block_40;
 }
 
 
@@ -612,21 +612,21 @@ void __thiscall Adept::SectorMap::vf30(void)
 
 // 004cf0e0  Adept::SectorMap::vf16
 
-void __thiscall Adept::SectorMap::vf16(SectorMap *this,undefined4 *param_2)
+void __thiscall Adept::SectorMap::vf16(SectorMap *this,uint *param_2)
 
 {
-  *(undefined4 *)(this + 0x90) = *param_2;
-  *(undefined4 *)(this + 0x94) = param_2[1];
-  *(undefined4 *)(this + 0x98) = param_2[2];
-  *(undefined4 *)(this + 0x9c) = param_2[3];
-  *(undefined4 *)(this + 0xa0) = param_2[4];
-  *(undefined4 *)(this + 0xa4) = param_2[5];
-  *(undefined4 *)(this + 0xa8) = param_2[6];
-  *(undefined4 *)(this + 0xac) = param_2[7];
-  *(undefined4 *)(this + 0xb0) = param_2[8];
-  *(undefined4 *)(this + 0xb4) = param_2[9];
-  *(undefined4 *)(this + 0xb8) = param_2[10];
-  *(undefined4 *)(this + 0xbc) = param_2[0xb];
+  this->block_90[0] = *param_2;
+  this->block_90[1] = param_2[1];
+  this->block_90[2] = param_2[2];
+  this->block_90[3] = param_2[3];
+  this->block_90[4] = param_2[4];
+  this->block_90[5] = param_2[5];
+  this->block_90[6] = param_2[6];
+  this->block_90[7] = param_2[7];
+  this->block_90[8] = param_2[8];
+  this->block_90[9] = param_2[9];
+  this->block_90[10] = param_2[10];
+  this->block_90[0xb] = param_2[0xb];
   return;
 }
 
@@ -634,20 +634,20 @@ void __thiscall Adept::SectorMap::vf16(SectorMap *this,undefined4 *param_2)
 
 // 004cf160  Adept::SectorMap::vf1A
 
-void __thiscall Adept::SectorMap::vf1A(SectorMap *this,undefined4 *param_2)
+void __thiscall Adept::SectorMap::vf1A(SectorMap *this,uint *param_2)
 
 {
-  *(undefined4 *)(this + 0x50) = param_2[4];
-  *(undefined4 *)(this + 0x54) = param_2[5];
-  *(undefined4 *)(this + 0x58) = param_2[6];
-  *(undefined4 *)(this + 0x5c) = param_2[7];
-  *(undefined4 *)(this + 0x60) = param_2[8];
-  *(undefined4 *)(this + 100) = param_2[9];
-  *(undefined4 *)(this + 0x68) = param_2[10];
-  *(undefined4 *)(this + 0x40) = *param_2;
-  *(undefined4 *)(this + 0x44) = param_2[1];
-  *(undefined4 *)(this + 0x48) = param_2[2];
-  *(undefined4 *)(this + 0x4c) = param_2[3];
+  this->block_40[4] = param_2[4];
+  this->block_40[5] = param_2[5];
+  this->block_40[6] = param_2[6];
+  this->block_40[7] = param_2[7];
+  this->block_40[8] = param_2[8];
+  this->block_40[9] = param_2[9];
+  this->block_40[10] = param_2[10];
+  this->block_40[0] = *param_2;
+  this->block_40[1] = param_2[1];
+  this->block_40[2] = param_2[2];
+  this->block_40[3] = param_2[3];
   return;
 }
 
@@ -671,7 +671,7 @@ void __thiscall Adept::SectorMap::vf02(SectorMap *this,int *param_2,int param_3)
   Obj_SerializeFlagsPair(param_2,param_3);
   if (*(int *)(iVar2 + 0xc) < 1) {
     Serialize_WriteRange(piVar1,iVar2);
-    param_2 = *(int **)(this + 0x178);
+    param_2 = (int *)this->handles_174_count;
     (**(code **)(*piVar1 + 0x1c))(&param_2,4);
     iVar2 = 0;
     if (0 < iStack_4) {
@@ -721,32 +721,32 @@ void Class_OnEventIfUnhandled(undefined4 param_1)
 
 // 004cf3c0  Adept::SectorMap::vf27
 
-void __thiscall Adept::SectorMap::vf27(SectorMap *this,undefined4 *param_2)
+void __thiscall Adept::SectorMap::vf27(SectorMap *this,uint *param_2)
 
 {
   int *piVar1;
   
-  if (*(int *)(this + 0x10c) != 0x30) {
-    (**(code **)(*(int *)this + 0x94))(0x30);
+  if (this->field_10c != 0x30) {
+    (**(code **)((int)(this->base).vftable + 0x94))(0x30);
   }
   piVar1 = (int *)Class_OnEventIfUnhandled(param_2);
   (**(code **)(*piVar1 + 0x9c))(param_2);
-  *(int *)(this + 0x120) = *(int *)(this + 0x120) + 1;
-  *(undefined4 *)(this + 0x140) = param_2[4];
-  *(undefined4 *)(this + 0x144) = param_2[5];
-  *(undefined4 *)(this + 0x148) = param_2[6];
-  *(undefined4 *)(this + 0x14c) = param_2[7];
-  *(undefined4 *)(this + 0x150) = param_2[8];
-  *(undefined4 *)(this + 0x154) = param_2[9];
-  *(undefined4 *)(this + 0x158) = param_2[10];
-  *(undefined4 *)(this + 0x130) = *param_2;
-  *(undefined4 *)(this + 0x134) = param_2[1];
-  *(undefined4 *)(this + 0x138) = param_2[2];
-  *(undefined4 *)(this + 0x13c) = param_2[3];
-  *(short *)(this + 0x160) = (short)piVar1[0x50];
-  *(undefined4 *)(this + 0x164) = *param_2;
-  *(undefined4 *)(this + 0x168) = param_2[1];
-  *(undefined4 *)(this + 0x16c) = param_2[2];
+  this->counter_120 = this->counter_120 + 1;
+  this->block_130[4] = param_2[4];
+  this->block_130[5] = param_2[5];
+  this->block_130[6] = param_2[6];
+  this->block_130[7] = param_2[7];
+  this->block_130[8] = param_2[8];
+  this->block_130[9] = param_2[9];
+  this->block_130[10] = param_2[10];
+  this->block_130[0] = *param_2;
+  this->block_130[1] = param_2[1];
+  this->block_130[2] = param_2[2];
+  this->block_130[3] = param_2[3];
+  this->field_160 = (short)piVar1[0x50];
+  this->block_164[0] = *param_2;
+  this->block_164[1] = param_2[1];
+  this->block_164[2] = param_2[2];
   return;
 }
 
@@ -761,7 +761,7 @@ void __thiscall Adept::SectorMap::vf28(SectorMap *this,undefined4 param_2)
   
   piVar1 = (int *)Class_OnEventIfUnhandled(param_2);
   (**(code **)(*piVar1 + 0xa0))(param_2);
-  *(int *)(this + 0x120) = *(int *)(this + 0x120) + -1;
+  this->counter_120 = this->counter_120 + -1;
   return;
 }
 
@@ -776,8 +776,8 @@ undefined4 __thiscall Adept::SectorMap::vf2C(SectorMap *this)
   short sVar2;
   uint uVar3;
   
-  sVar2 = Tree_TraversePlaneSplit(*(undefined4 *)(*(int *)(this + 0x170) + 0x48));
-  puVar1 = (uint *)(*(int *)(this + 0x174) + sVar2 * 4);
+  sVar2 = Tree_TraversePlaneSplit(*(undefined4 *)((int)this->obj_170 + 0x48));
+  puVar1 = (uint *)((int)this->handles_174 + sVar2 * 4);
   uVar3 = *puVar1 & 0xffff;
   if ((&g_HandleTable_check)[uVar3 * 2] == *puVar1) {
     return (&g_HandleTable)[uVar3 * 2];
@@ -800,21 +800,21 @@ void __thiscall Adept::SectorMap::vf17(SectorMap *this,uint param_2)
   Hell::vf17((Hell *)this,param_2);
   if ((param_2 & 4) != 0) {
     iVar4 = 0;
-    if (0 < *(int *)(this + 0x178)) {
+    if (0 < this->handles_174_count) {
       do {
-        uVar2 = *(uint *)(*(int *)(this + 0x174) + iVar4 * 4) & 0xffff;
+        uVar2 = *(uint *)((int)this->handles_174 + iVar4 * 4) & 0xffff;
         piVar3 = (int *)(&g_HandleTable)[uVar2 * 2];
-        if ((&g_HandleTable_check)[uVar2 * 2] != *(int *)(*(int *)(this + 0x174) + iVar4 * 4)) {
+        if ((&g_HandleTable_check)[uVar2 * 2] != *(int *)((int)this->handles_174 + iVar4 * 4)) {
           piVar3 = (int *)0x0;
         }
         (**(code **)(*piVar3 + 0x5c))(param_2);
         iVar4 = iVar4 + 1;
-      } while (iVar4 < *(int *)(this + 0x178));
+      } while (iVar4 < this->handles_174_count);
     }
     iVar4 = 0;
-    if (0 < *(int *)(this + 0x180)) {
+    if (0 < this->handles_17c_count) {
       do {
-        puVar1 = (uint *)(*(int *)(this + 0x17c) + iVar4 * 4);
+        puVar1 = (uint *)((int)this->handles_17c + iVar4 * 4);
         uVar2 = *puVar1 & 0xffff;
         piVar3 = (int *)(&g_HandleTable)[uVar2 * 2];
         if ((&g_HandleTable_check)[uVar2 * 2] != *puVar1) {
@@ -822,7 +822,7 @@ void __thiscall Adept::SectorMap::vf17(SectorMap *this,uint param_2)
         }
         (**(code **)(*piVar3 + 0x5c))(param_2);
         iVar4 = iVar4 + 1;
-      } while (iVar4 < *(int *)(this + 0x180));
+      } while (iVar4 < this->handles_17c_count);
     }
   }
   return;
@@ -843,9 +843,9 @@ Adept::SectorMap::vf1D(SectorMap *this,int param_2,undefined4 param_3,undefined4
   uint uVar5;
   int iVar6;
   uint uVar7;
-  int *piVar8;
+  uint uVar8;
   int *piVar9;
-  uint uVar10;
+  int *piVar10;
   float fVar11;
   uint local_9c;
   uint uStack_98;
@@ -870,104 +870,104 @@ Adept::SectorMap::vf1D(SectorMap *this,int param_2,undefined4 param_3,undefined4
   if (DAT_010f1bc4 == '\0') {
     DAT_01279214 = 1;
     if (DAT_010f1bc8 == 0xffffffff) {
-      uVar10 = 0;
-      if (0 < *(int *)(this + 0x178)) {
+      uVar7 = 0;
+      if (0 < this->handles_174_count) {
         uVar5 = 0;
         do {
-          uVar7 = *(uint *)(*(int *)(this + 0x174) + uVar5 * 4) & 0xffff;
-          uVar4 = (&g_HandleTable)[uVar7 * 2];
-          if ((&g_HandleTable_check)[uVar7 * 2] != *(int *)(*(int *)(this + 0x174) + uVar5 * 4)) {
+          uVar8 = *(uint *)((int)this->handles_174 + uVar5 * 4) & 0xffff;
+          uVar4 = (&g_HandleTable)[uVar8 * 2];
+          if ((&g_HandleTable_check)[uVar8 * 2] != *(int *)((int)this->handles_174 + uVar5 * 4)) {
             uVar4 = 0;
           }
-          (**(code **)(*(int *)this + 0xc4))(param_2,param_3,uVar4);
-          uVar10 = uVar10 + 1;
-          uVar5 = uVar10 & 0xffff;
-        } while ((int)uVar5 < *(int *)(this + 0x178));
+          (**(code **)((int)(this->base).vftable + 0xc4))(param_2,param_3,uVar4);
+          uVar7 = uVar7 + 1;
+          uVar5 = uVar7 & 0xffff;
+        } while ((int)uVar5 < this->handles_174_count);
       }
-      uVar10 = 0;
-      if (0 < *(int *)(this + 0x180)) {
+      uVar7 = 0;
+      if (0 < this->handles_17c_count) {
         uVar5 = 0;
         do {
-          puVar1 = (uint *)(*(int *)(this + 0x17c) + uVar5 * 4);
+          puVar1 = (uint *)((int)this->handles_17c + uVar5 * 4);
           uVar5 = *puVar1 & 0xffff;
-          piVar8 = (int *)(&g_HandleTable)[uVar5 * 2];
+          piVar9 = (int *)(&g_HandleTable)[uVar5 * 2];
           if ((&g_HandleTable_check)[uVar5 * 2] != *puVar1) {
-            piVar8 = (int *)0x0;
+            piVar9 = (int *)0x0;
           }
-          (**(code **)(*piVar8 + 0x74))(param_2,param_3,0);
-          uVar10 = uVar10 + 1;
-          uVar5 = uVar10 & 0xffff;
-        } while ((int)uVar5 < *(int *)(this + 0x180));
+          (**(code **)(*piVar9 + 0x74))(param_2,param_3,0);
+          uVar7 = uVar7 + 1;
+          uVar5 = uVar7 & 0xffff;
+        } while ((int)uVar5 < this->handles_17c_count);
       }
-      (**(code **)(*(int *)this + 200))(param_3);
+      (**(code **)((int)(this->base).vftable + 200))(param_3);
     }
     else {
       uVar4 = Table_LookupIdValue();
-      uVar10 = DAT_010f1bc8;
+      uVar7 = DAT_010f1bc8;
       if (DAT_01278c79 == '\0') {
-        (**(code **)(*(int *)this + 0xc4))(param_2,param_3,uVar4);
-        (**(code **)(*(int *)this + 200))(param_3);
-        uVar10 = 0;
-        if (0 < *(int *)(this + 0x180)) {
+        (**(code **)((int)(this->base).vftable + 0xc4))(param_2,param_3,uVar4);
+        (**(code **)((int)(this->base).vftable + 200))(param_3);
+        uVar7 = 0;
+        if (0 < this->handles_17c_count) {
           uVar5 = 0;
           do {
-            puVar1 = (uint *)(*(int *)(this + 0x17c) + uVar5 * 4);
+            puVar1 = (uint *)((int)this->handles_17c + uVar5 * 4);
             uVar5 = *puVar1 & 0xffff;
-            piVar8 = (int *)(&g_HandleTable)[uVar5 * 2];
+            piVar9 = (int *)(&g_HandleTable)[uVar5 * 2];
             if ((&g_HandleTable_check)[uVar5 * 2] != *puVar1) {
-              piVar8 = (int *)0x0;
+              piVar9 = (int *)0x0;
             }
-            (**(code **)(*piVar8 + 0x74))(param_2,param_3,0);
-            uVar10 = uVar10 + 1;
-            uVar5 = uVar10 & 0xffff;
-          } while ((int)uVar5 < *(int *)(this + 0x180));
+            (**(code **)(*piVar9 + 0x74))(param_2,param_3,0);
+            uVar7 = uVar7 + 1;
+            uVar5 = uVar7 & 0xffff;
+          } while ((int)uVar5 < this->handles_17c_count);
         }
       }
       else {
         if (DAT_01278c78 != '\0') {
           DAT_010f1bc8 = 0xffffffff;
-          (**(code **)(*(int *)this + 200))(param_3);
+          (**(code **)((int)(this->base).vftable + 200))(param_3);
         }
-        piVar8 = DAT_012799ac;
+        piVar9 = DAT_012799ac;
         local_9c = 0;
-        DAT_010f1bc8 = uVar10;
-        if (0 < *(int *)(this + 0x178)) {
-          uVar10 = 0;
+        DAT_010f1bc8 = uVar7;
+        if (0 < this->handles_174_count) {
+          uVar7 = 0;
           do {
-            cVar3 = Table_FindMatchingEntry(uVar10);
-            if ((cVar3 != '\0') || (uStack_94 = 0, uVar10 == DAT_010f1bc8)) {
+            cVar3 = Table_FindMatchingEntry(uVar7);
+            if ((cVar3 != '\0') || (uStack_94 = 0, uVar7 == DAT_010f1bc8)) {
               uStack_94 = 1;
             }
-            cVar3 = (**(code **)(*piVar8 + 0x74))(uStack_94,local_9c,DAT_010f1bc8);
+            cVar3 = (**(code **)(*piVar9 + 0x74))(uStack_94,local_9c,DAT_010f1bc8);
             if (cVar3 != '\0') {
               iVar6 = Table_LookupIdValue();
-              (**(code **)(*(int *)this + 0xc4))(param_2,param_3,iVar6);
+              (**(code **)((int)(this->base).vftable + 0xc4))(param_2,param_3,iVar6);
               uVar5 = DAT_010f1bc8;
-              uVar7 = 0;
+              uVar8 = 0;
               uStack_98 = 0;
-              DAT_010f1bc8 = uVar10;
+              DAT_010f1bc8 = uVar7;
               if (0 < *(int *)(iVar6 + 0x124)) {
                 do {
-                  uVar7 = (uint)*(ushort *)(uVar7 * 0x80 + 0x70 + *(int *)(iVar6 + 0x120));
-                  uVar10 = *(uint *)(*(int *)(this + 0x17c) + uVar7 * 4) & 0xffff;
-                  piVar9 = (int *)(&g_HandleTable)[uVar10 * 2];
-                  if ((&g_HandleTable_check)[uVar10 * 2] !=
-                      *(int *)(*(int *)(this + 0x17c) + uVar7 * 4)) {
-                    piVar9 = (int *)0x0;
+                  uVar8 = (uint)*(ushort *)(uVar8 * 0x80 + 0x70 + *(int *)(iVar6 + 0x120));
+                  uVar7 = *(uint *)((int)this->handles_17c + uVar8 * 4) & 0xffff;
+                  piVar10 = (int *)(&g_HandleTable)[uVar7 * 2];
+                  if ((&g_HandleTable_check)[uVar7 * 2] !=
+                      *(int *)((int)this->handles_17c + uVar8 * 4)) {
+                    piVar10 = (int *)0x0;
                   }
-                  (**(code **)(*piVar9 + 0x74))(param_2,param_3,0);
+                  (**(code **)(*piVar10 + 0x74))(param_2,param_3,0);
                   if (DAT_01278c78 == '\0') {
-                    (**(code **)(*(int *)this + 200))(param_3);
+                    (**(code **)((int)(this->base).vftable + 200))(param_3);
                   }
                   uStack_98 = uStack_98 + 1;
-                  uVar7 = uStack_98 & 0xffff;
-                } while ((int)uVar7 < *(int *)(iVar6 + 0x124));
+                  uVar8 = uStack_98 & 0xffff;
+                } while ((int)uVar8 < *(int *)(iVar6 + 0x124));
               }
               DAT_010f1bc8 = uVar5;
             }
             local_9c = local_9c + 1;
-            uVar10 = local_9c & 0xffff;
-          } while ((int)uVar10 < *(int *)(this + 0x178));
+            uVar7 = local_9c & 0xffff;
+          } while ((int)uVar7 < this->handles_174_count);
         }
       }
     }
@@ -979,13 +979,13 @@ Adept::SectorMap::vf1D(SectorMap *this,int param_2,undefined4 param_3,undefined4
     local_4c = (local_90 * fVar11 - local_68 * local_8c) - local_64 * local_88;
     local_48 = (fVar11 * local_84 - local_68 * local_80) - local_64 * local_7c;
     local_44 = (fVar11 * local_78 - local_68 * local_74) - local_64 * local_70;
-    uVar4 = (**(code **)(*(int *)this + 0xb0))(&local_4c);
-    (**(code **)(*(int *)this + 0xc4))(param_2,param_3,uVar4);
+    uVar4 = (**(code **)((int)(this->base).vftable + 0xb0))(&local_4c);
+    (**(code **)((int)(this->base).vftable + 0xc4))(param_2,param_3,uVar4);
   }
-  if (((&g_HandleTable_check)[(*(uint *)(this + 0x184) & 0xffff) * 2] == *(int *)(this + 0x184)) &&
-     ((int *)(&g_HandleTable)[(*(uint *)(this + 0x184) & 0xffff) * 2] != (int *)0x0)) {
-    (**(code **)(*(int *)(&g_HandleTable)[(*(uint *)(this + 0x184) & 0xffff) * 2] + 0x74))
-              (param_2,param_3,param_4);
+  uVar7 = this->hHandle_184 & 0xffff;
+  if (((&g_HandleTable_check)[uVar7 * 2] == this->hHandle_184) &&
+     ((int *)(&g_HandleTable)[uVar7 * 2] != (int *)0x0)) {
+    (**(code **)(*(int *)(&g_HandleTable)[uVar7 * 2] + 0x74))(param_2,param_3,param_4);
   }
   if (DAT_012799ac != (int *)0x0) {
     (**(code **)(*DAT_012799ac + 0x3c))(param_2,param_3,param_4);
@@ -1161,45 +1161,47 @@ void __thiscall Adept::SectorMap::ctor_dtor(SectorMap *this)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_16 + -0xe);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).vftable = vftable;
   local_4 = 2;
-  (**(code **)(**(int **)(this + 0x170) + 0x1c))(uVar2);
+  (**(code **)(*(int *)this->obj_170 + 0x1c))(uVar2);
   iVar3 = 0;
-  if (0 < *(int *)(this + 0x178)) {
+  if (0 < this->handles_174_count) {
     do {
-      uVar2 = *(uint *)(*(int *)(this + 0x174) + iVar3 * 4) & 0xffff;
-      if (((&g_HandleTable_check)[uVar2 * 2] == *(int *)(*(int *)(this + 0x174) + iVar3 * 4)) &&
+      uVar2 = *(uint *)((int)this->handles_174 + iVar3 * 4) & 0xffff;
+      if (((&g_HandleTable_check)[uVar2 * 2] == *(int *)((int)this->handles_174 + iVar3 * 4)) &&
          ((int *)(&g_HandleTable)[uVar2 * 2] != (int *)0x0)) {
         (**(code **)(*(int *)(&g_HandleTable)[uVar2 * 2] + 0x1c))();
       }
       iVar3 = iVar3 + 1;
-    } while (iVar3 < *(int *)(this + 0x178));
+    } while (iVar3 < this->handles_174_count);
   }
   iVar3 = 0;
-  if (0 < *(int *)(this + 0x180)) {
+  if (0 < this->handles_17c_count) {
     do {
-      puVar1 = (uint *)(*(int *)(this + 0x17c) + iVar3 * 4);
+      puVar1 = (uint *)((int)this->handles_17c + iVar3 * 4);
       uVar2 = *puVar1 & 0xffff;
       if (((&g_HandleTable_check)[uVar2 * 2] == *puVar1) &&
          ((int *)(&g_HandleTable)[uVar2 * 2] != (int *)0x0)) {
         (**(code **)(*(int *)(&g_HandleTable)[uVar2 * 2] + 0x1c))();
       }
       iVar3 = iVar3 + 1;
-    } while (iVar3 < *(int *)(this + 0x180));
+    } while (iVar3 < this->handles_17c_count);
   }
-  if (((&g_HandleTable_check)[(*(uint *)(this + 0x184) & 0xffff) * 2] == *(int *)(this + 0x184)) &&
-     ((&g_HandleTable)[(*(uint *)(this + 0x184) & 0xffff) * 2] != 0)) {
+  uVar2 = this->hHandle_184 & 0xffff;
+  if (((&g_HandleTable_check)[uVar2 * 2] == this->hHandle_184) && ((&g_HandleTable)[uVar2 * 2] != 0)
+     ) {
     Container_ShutdownLocked();
   }
-  if (((&g_HandleTable_check)[(*(uint *)(this + 0x184) & 0xffff) * 2] == *(int *)(this + 0x184)) &&
-     ((int *)(&g_HandleTable)[(*(uint *)(this + 0x184) & 0xffff) * 2] != (int *)0x0)) {
-    (**(code **)(*(int *)(&g_HandleTable)[(*(uint *)(this + 0x184) & 0xffff) * 2] + 0x1c))();
+  uVar2 = this->hHandle_184 & 0xffff;
+  if (((&g_HandleTable_check)[uVar2 * 2] == this->hHandle_184) &&
+     ((int *)(&g_HandleTable)[uVar2 * 2] != (int *)0x0)) {
+    (**(code **)(*(int *)(&g_HandleTable)[uVar2 * 2] + 0x1c))();
   }
-  if (*(int *)(this + 0x17c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x17c),DAT_011e86d8);
+  if (this->handles_17c != (void *)0x0) {
+    Mem_FreeOrRelease(this->handles_17c,DAT_011e86d8);
   }
-  if (*(int *)(this + 0x174) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x174),DAT_011e86d8);
+  if (this->handles_174 != (void *)0x0) {
+    Mem_FreeOrRelease(this->handles_174,DAT_011e86d8);
   }
   local_4 = 0xffffffff;
   Queue_DrainAndDestroy();
@@ -1232,13 +1234,13 @@ void __thiscall Adept::SectorMap::vf01(SectorMap *this,int *param_2,undefined4 p
   uVar3 = Table_FindIndexBinary(param_3,DAT_01278c74);
   Obj_RefreshCachedState(param_2,uVar3,piVar8);
   if (piVar6[3] < 1) {
-    uVar3 = Serial_CreateObjectFromClass(param_2,piVar6,4,DAT_01279240);
-    *(undefined4 *)(this + 0x170) = uVar3;
+    pvVar4 = (void *)Serial_CreateObjectFromClass(param_2,piVar6,4,DAT_01279240);
+    this->obj_170 = pvVar4;
     (**(code **)(*param_2 + 0x18))(&param_3,4);
-    if (unaff_retaddr != *(int **)(this + 0x178)) {
+    if (unaff_retaddr != (int *)this->handles_174_count) {
       if ((int)unaff_retaddr < 1) {
-        Mem_FreeOrRelease(*(undefined4 *)(this + 0x174),DAT_011e86d8);
-        *(undefined4 *)(this + 0x174) = 0;
+        Mem_FreeOrRelease(this->handles_174,DAT_011e86d8);
+        this->handles_174 = (void *)0x0;
       }
       else {
         pvVar4 = (void *)std::bad_alloc::ctor_dtor
@@ -1251,28 +1253,28 @@ void __thiscall Adept::SectorMap::vf01(SectorMap *this,int *param_2,undefined4 p
           _vector_constructor_iterator_
                     (pvVar4,4,(int)unaff_retaddr,(_func_void_ptr_void_ptr *)&LAB_004ce9d0);
         }
-        if (*(int *)(this + 0x174) != 0) {
-          piVar6 = *(int **)(this + 0x178);
-          if ((int)unaff_retaddr < (int)*(int **)(this + 0x178)) {
+        if (this->handles_174 != (void *)0x0) {
+          piVar6 = (int *)this->handles_174_count;
+          if ((int)unaff_retaddr < this->handles_174_count) {
             piVar6 = unaff_retaddr;
           }
           while (piVar6 != (int *)0x0) {
             *(undefined4 *)((int)pvVar4 + ((int)piVar6 + -1) * 4) =
-                 *(undefined4 *)(*(int *)(this + 0x174) + -4 + (int)piVar6 * 4);
+                 *(undefined4 *)((int)this->handles_174 + (int)piVar6 * 4 + -4);
             piVar6 = (int *)((int)piVar6 + -1);
           }
-          Mem_FreeOrRelease(*(undefined4 *)(this + 0x174),DAT_011e86d8);
+          Mem_FreeOrRelease(this->handles_174,DAT_011e86d8);
         }
-        *(void **)(this + 0x174) = pvVar4;
+        this->handles_174 = pvVar4;
         piVar6 = param_2;
       }
-      *(int **)(this + 0x178) = unaff_retaddr;
+      this->handles_174_count = (int)unaff_retaddr;
     }
     iVar7 = 0;
     if (0 < (int)unaff_retaddr) {
       do {
         iVar5 = Serial_CreateObjectFromClass(param_2,piVar6,4,DAT_01279218);
-        puVar1 = (undefined4 *)(*(int *)(this + 0x174) + iVar7 * 4);
+        puVar1 = (undefined4 *)((int)this->handles_174 + iVar7 * 4);
         if (iVar5 == 0) {
           *puVar1 = 0;
         }
@@ -1284,10 +1286,10 @@ void __thiscall Adept::SectorMap::vf01(SectorMap *this,int *param_2,undefined4 p
     }
     (**(code **)(*param_2 + 0x18))(aeStack_12 + -10,4);
     uVar9 = unaff_EDI;
-    if (unaff_EDI != *(uint *)(this + 0x180)) {
+    if (unaff_EDI != this->handles_17c_count) {
       if ((int)unaff_EDI < 1) {
-        Mem_FreeOrRelease(*(undefined4 *)(this + 0x17c),DAT_011e86d8);
-        *(undefined4 *)(this + 0x17c) = 0;
+        Mem_FreeOrRelease(this->handles_17c,DAT_011e86d8);
+        this->handles_17c = (void *)0x0;
       }
       else {
         pvVar4 = (void *)Mem_AllocWithTlsHeap
@@ -1299,28 +1301,28 @@ void __thiscall Adept::SectorMap::vf01(SectorMap *this,int *param_2,undefined4 p
           _CxxThrowException(aeStack_12 + -10,(ThrowInfo *)&DAT_01050758);
         }
         _vector_constructor_iterator_(pvVar4,4,unaff_EDI,(_func_void_ptr_void_ptr *)&LAB_004ce9f0);
-        if (*(int *)(this + 0x17c) != 0) {
-          uVar2 = *(uint *)(this + 0x180);
-          if ((int)unaff_EDI < (int)*(uint *)(this + 0x180)) {
+        if (this->handles_17c != (void *)0x0) {
+          uVar2 = this->handles_17c_count;
+          if ((int)unaff_EDI < this->handles_17c_count) {
             uVar2 = unaff_EDI;
           }
           while (uVar2 != 0) {
             *(undefined4 *)((int)pvVar4 + (uVar2 - 1) * 4) =
-                 *(undefined4 *)(*(int *)(this + 0x17c) + -4 + uVar2 * 4);
+                 *(undefined4 *)((int)this->handles_17c + uVar2 * 4 + -4);
             uVar2 = uVar2 - 1;
           }
-          Mem_FreeOrRelease(*(undefined4 *)(this + 0x17c),DAT_011e86d8);
+          Mem_FreeOrRelease(this->handles_17c,DAT_011e86d8);
         }
-        *(void **)(this + 0x17c) = pvVar4;
+        this->handles_17c = pvVar4;
         piVar6 = unaff_retaddr;
       }
-      *(uint *)(this + 0x180) = unaff_EDI;
+      this->handles_17c_count = unaff_EDI;
     }
     iVar7 = 0;
     if (0 < (int)uVar9) {
       do {
         iVar5 = Serial_CreateObjectFromClass(param_2,piVar6,4,DAT_0127923c);
-        puVar1 = (undefined4 *)(*(int *)(this + 0x17c) + iVar7 * 4);
+        puVar1 = (undefined4 *)((int)this->handles_17c + iVar7 * 4);
         if (iVar5 == 0) {
           *puVar1 = 0;
         }
@@ -1330,7 +1332,7 @@ void __thiscall Adept::SectorMap::vf01(SectorMap *this,int *param_2,undefined4 p
         iVar7 = iVar7 + 1;
       } while (iVar7 < (int)uVar9);
     }
-    *(undefined2 *)(this + 0x160) = 0xffff;
+    this->field_160 = -1;
   }
   return;
 }
@@ -1339,7 +1341,7 @@ void __thiscall Adept::SectorMap::vf01(SectorMap *this,int *param_2,undefined4 p
 
 // 004d0c00  Adept::SectorMap::vf26
 
-void __thiscall Adept::SectorMap::vf26(SectorMap *this,undefined4 *param_2)
+void __thiscall Adept::SectorMap::vf26(SectorMap *this,uint *param_2)
 
 {
   uint *puVar1;
@@ -1348,10 +1350,10 @@ void __thiscall Adept::SectorMap::vf26(SectorMap *this,undefined4 *param_2)
   int *unaff_EBX;
   int *local_8;
   
-  if (*(int *)(this + 0x10c) != 0x30) {
-    (**(code **)(*(int *)this + 0x94))(0x30);
+  if (this->field_10c != 0x30) {
+    (**(code **)((int)(this->base).vftable + 0x94))(0x30);
   }
-  puVar1 = (uint *)(*(int *)(this + 0x174) + (uint)*(ushort *)(this + 0x160) * 4);
+  puVar1 = (uint *)((int)this->handles_174 + (uint)(ushort)this->field_160 * 4);
   uVar3 = *puVar1 & 0xffff;
   local_8 = (int *)(&g_HandleTable)[uVar3 * 2];
   if ((&g_HandleTable_check)[uVar3 * 2] != *puVar1) {
@@ -1360,23 +1362,23 @@ void __thiscall Adept::SectorMap::vf26(SectorMap *this,undefined4 *param_2)
   piVar2 = (int *)Class_OnEventIfUnhandled(param_2);
   if (local_8 != piVar2) {
     (**(code **)(*piVar2 + 0x9c))(param_2);
-    (**(code **)(*unaff_EBX + 0xa0))(this + 0x130);
-    *(short *)(this + 0x160) = (short)piVar2[0x50];
+    (**(code **)(*unaff_EBX + 0xa0))(this->block_130);
+    this->field_160 = (short)piVar2[0x50];
   }
-  *(undefined4 *)(this + 0x140) = param_2[4];
-  *(undefined4 *)(this + 0x144) = param_2[5];
-  *(undefined4 *)(this + 0x148) = param_2[6];
-  *(undefined4 *)(this + 0x14c) = param_2[7];
-  *(undefined4 *)(this + 0x150) = param_2[8];
-  *(undefined4 *)(this + 0x154) = param_2[9];
-  *(undefined4 *)(this + 0x158) = param_2[10];
-  *(undefined4 *)(this + 0x130) = *param_2;
-  *(undefined4 *)(this + 0x134) = param_2[1];
-  *(undefined4 *)(this + 0x138) = param_2[2];
-  *(undefined4 *)(this + 0x13c) = param_2[3];
-  *(undefined4 *)(this + 0x164) = *param_2;
-  *(undefined4 *)(this + 0x168) = param_2[1];
-  *(undefined4 *)(this + 0x16c) = param_2[2];
+  this->block_130[4] = param_2[4];
+  this->block_130[5] = param_2[5];
+  this->block_130[6] = param_2[6];
+  this->block_130[7] = param_2[7];
+  this->block_130[8] = param_2[8];
+  this->block_130[9] = param_2[9];
+  this->block_130[10] = param_2[10];
+  this->block_130[0] = *param_2;
+  this->block_130[1] = param_2[1];
+  this->block_130[2] = param_2[2];
+  this->block_130[3] = param_2[3];
+  this->block_164[0] = *param_2;
+  this->block_164[1] = param_2[1];
+  this->block_164[2] = param_2[2];
   return;
 }
 
@@ -1686,8 +1688,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_30[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_30,DAT_01279210,8,0x2b,6,&DAT_00f1ec7c);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_004d06f0;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_004d06f0;
   local_4 = 0xffffffff;
   DAT_01278c74 = pCVar1;
   if (local_30[0] != 0) {
@@ -1822,19 +1824,19 @@ int __thiscall Adept::SectorMap::vf2B(SectorMap *this,int param_2)
     local_50 = *(undefined4 *)(param_2 + 0x40);
     local_4c = *(undefined4 *)(param_2 + 0x44);
     local_48 = *(undefined4 *)(param_2 + 0x48);
-    local_3c = *(int *)(this + 0x170) + 0x40;
+    local_3c = (int)this->obj_170 + 0x40;
     local_44 = *(undefined4 *)(param_2 + 0x4c);
-    local_38 = *(int *)(this + 0x170) + 0x48;
+    local_38 = (int)this->obj_170 + 0x48;
     local_34 = 0;
     local_54 = 0xff7fffff;
-    Geom_TraverseSweepHulls(piVar1,*(undefined4 *)(*(int *)(this + 0x170) + 0x48));
+    Geom_TraverseSweepHulls(piVar1,*(undefined4 *)((int)this->obj_170 + 0x48));
   }
   else {
     if (uVar2 != 8) {
       local_78 = *(undefined4 *)(param_2 + 0x40);
       local_74 = *(undefined4 *)(param_2 + 0x44);
       local_70 = *(undefined4 *)(param_2 + 0x48);
-      iVar3 = (**(code **)(*(int *)this + 0xb0))(&local_78);
+      iVar3 = (**(code **)((int)(this->base).vftable + 0xb0))(&local_78);
       return iVar3;
     }
     if (piVar1[1] < 0) {
@@ -1871,9 +1873,8 @@ int __thiscall Adept::SectorMap::vf2B(SectorMap *this,int param_2)
     }
     *piVar1 = 0;
     Class_CopyStateFromParam
-              (param_2 + 0x40,*(int *)(this + 0x170) + 0x40,*(int *)(this + 0x170) + 0x48,0x38d1b717
-              );
-    Mesh_TraverseEdgeCandidates(piVar1,*(undefined4 *)(*(int *)(this + 0x170) + 0x48));
+              (param_2 + 0x40,(int)this->obj_170 + 0x40,(int)this->obj_170 + 0x48,0x38d1b717);
+    Mesh_TraverseEdgeCandidates(piVar1,*(undefined4 *)((int)this->obj_170 + 0x48));
   }
   pvVar5 = TlsGetValue(DAT_01278c7c);
   iVar3 = std::bad_alloc::ctor_dtor(pvVar5);
@@ -1884,7 +1885,7 @@ int __thiscall Adept::SectorMap::vf2B(SectorMap *this,int param_2)
   local_6c = *(undefined4 *)(param_2 + 0x40);
   local_68 = *(undefined4 *)(param_2 + 0x44);
   local_64 = *(undefined4 *)(param_2 + 0x48);
-  iVar3 = (**(code **)(*(int *)this + 0xb0))(&local_6c);
+  iVar3 = (**(code **)((int)(this->base).vftable + 0xb0))(&local_6c);
   iVar4 = 0;
   if (0 < *piVar1) {
     while (iVar6 = Table_LookupIdValue(), iVar6 != iVar3) {
@@ -2309,7 +2310,7 @@ void __thiscall Adept::SectorMap::vf31(SectorMap *this,int param_2,undefined4 pa
       ExceptionList = local_2c;
       return;
     }
-    uVar12 = *(uint *)(this + 0x178);
+    uVar12 = this->handles_174_count;
     if (*(int *)(param_2 + 0x304) < (int)uVar12) {
       *(uint *)(param_2 + 0x304) = uVar12;
     }
@@ -2377,7 +2378,7 @@ void __thiscall Adept::SectorMap::vf31(SectorMap *this,int param_2,undefined4 pa
         uVar11 = uVar11 + 1;
       } while (uVar11 < uVar12);
     }
-    uVar11 = *(uint *)(this + 0x180);
+    uVar11 = this->handles_17c_count;
     if (*(int *)(param_2 + 0x314) < (int)uVar11) {
       *(uint *)(param_2 + 0x314) = uVar11;
     }
@@ -2784,18 +2785,18 @@ TriggeredThread * __thiscall Generic::TriggeredThread::ctor_dtor(TriggeredThread
 {
   HANDLE pvVar1;
   
-  Thread::ctor_dtor((Thread *)this,"Render");
-  *(undefined ***)this = vftable;
+  Thread::ctor_dtor(&this->base,"Render");
+  (this->base).vftable = vftable;
   pvVar1 = CreateEventA((LPSECURITY_ATTRIBUTES)0x0,0,0,(LPCSTR)0x0);
-  *(HANDLE *)(this + 0x1c) = pvVar1;
-  *(undefined ***)this = Adept::RenderThread::vftable;
+  this->hEvent = pvVar1;
+  (this->base).vftable = Adept::RenderThread::vftable;
   pvVar1 = CreateEventA((LPSECURITY_ATTRIBUTES)0x0,0,0,(LPCSTR)0x0);
-  *(HANDLE *)(this + 0x24) = pvVar1;
+  this[1].base.field_04 = (uint)pvVar1;
   pvVar1 = CreateEventA((LPSECURITY_ATTRIBUTES)0x0,0,0,(LPCSTR)0x0);
-  *(HANDLE *)(this + 0x20) = pvVar1;
-  this[0x28] = (TriggeredThread)0x0;
-  this[0x29] = (TriggeredThread)0x0;
-  *(undefined4 *)(this + 0x2c) = 0;
+  this[1].base.vftable = pvVar1;
+  *(undefined1 *)&this[1].base.field_08 = 0;
+  *(undefined1 *)((int)&this[1].base.field_08 + 1) = 0;
+  this[1].base.hThread = (void *)0x0;
   return this;
 }
 
@@ -2806,11 +2807,14 @@ TriggeredThread * __thiscall Generic::TriggeredThread::ctor_dtor(TriggeredThread
 void __thiscall Generic::TriggeredThread::ctor_dtor(TriggeredThread *this)
 
 {
-  *(undefined ***)this = Adept::RenderThread::vftable;
-  CloseHandle(*(HANDLE *)(this + 0x20));
-  *(undefined ***)this = vftable;
-  CloseHandle(*(HANDLE *)(this + 0x1c));
-  Thread::ctor_dtor((Thread *)this);
+  HANDLE hObject;
+  
+  (this->base).vftable = Adept::RenderThread::vftable;
+  CloseHandle(this[1].base.vftable);
+  hObject = this->hEvent;
+  (this->base).vftable = vftable;
+  CloseHandle(hObject);
+  Thread::ctor_dtor(&this->base);
   return;
 }
 
@@ -2877,10 +2881,14 @@ void Obj_ClearAndFree(byte param_1)
 RenderThread * __thiscall Adept::RenderThread::vf00(RenderThread *this,byte param_2)
 
 {
-  *(undefined ***)this = vftable;
-  CloseHandle(*(HANDLE *)(this + 0x20));
-  *(undefined ***)this = Generic::TriggeredThread::vftable;
-  CloseHandle(*(HANDLE *)(this + 0x1c));
+  HANDLE pvVar1;
+  
+  pvVar1 = (HANDLE)this->field_20;
+  (this->base).base.vftable = vftable;
+  CloseHandle(pvVar1);
+  pvVar1 = (this->base).hEvent;
+  (this->base).base.vftable = Generic::TriggeredThread::vftable;
+  CloseHandle(pvVar1);
   Generic::Thread::ctor_dtor((Thread *)this);
   if ((param_2 & 1) != 0) {
     Mem_FreeOrRelease(this,DAT_011e86d8);
@@ -2929,9 +2937,9 @@ void Pool_FlushSLists(int param_1)
 
 
 
-// 004d32b0  Adept::RenderThread::vf01
+// 004d32b0  Adept::RenderThread::RenderLoop
 
-undefined4 __thiscall Adept::RenderThread::vf01(RenderThread *this)
+undefined4 __thiscall Adept::RenderThread::RenderLoop(RenderThread *this)
 
 {
   LPVOID pvVar1;
@@ -2939,20 +2947,20 @@ undefined4 __thiscall Adept::RenderThread::vf01(RenderThread *this)
   
   pvVar1 = TlsGetValue(DAT_01268e00);
   do {
-    DVar2 = WaitForSingleObject(*(HANDLE *)(this + 0x1c),500);
+    DVar2 = WaitForSingleObject((this->base).hEvent,500);
     if (DVar2 != 0x102) {
       Obj_CallVtbl30Member();
       Pool_FlushSLists(this);
       if (pvVar1 != (LPVOID)0x0) {
         Scheduler_RunUntilDeadline(0x3ba3d70a);
       }
-      if (this[0x29] != (RenderThread)0x0) {
-        this[0x29] = (RenderThread)0x0;
+      if (this->field_29 != 0) {
+        this->field_29 = 0;
         DAT_01279688 = *(undefined4 *)(DAT_01279050 + 0x10);
       }
-      SetEvent(*(HANDLE *)(this + 0x20));
+      SetEvent((HANDLE)this->field_20);
     }
-  } while (*(int *)(this + 0x14) == 0);
+  } while ((this->base).base.field_14 == 0);
   (**(code **)(*DAT_0127967c + 4))();
   Pool_FlushSLists(this);
   DAT_01279688 = *(undefined4 *)(DAT_01279050 + 0x10);
@@ -2986,7 +2994,7 @@ undefined1 __thiscall Netlib::Transaction::vf04(void)
 void __thiscall Netlib::Transaction::ctor_dtor(Transaction *this)
 
 {
-  *(undefined ***)this = vftable;
+  this->vftable = vftable;
   return;
 }
 
@@ -3426,7 +3434,7 @@ void Wrap_FactoryCall0x38(undefined4 param_1)
 Transaction * __thiscall Netlib::Transaction::vf00(Transaction *this,byte param_2)
 
 {
-  *(undefined ***)this = vftable;
+  this->vftable = vftable;
   if ((param_2 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))(this,0x38);
   }
@@ -3440,11 +3448,11 @@ Transaction * __thiscall Netlib::Transaction::vf00(Transaction *this,byte param_
 void __thiscall Netlib::UserIndex::vf00(UserIndex *this)
 
 {
-  if (*(int *)(this + 0x44) == -0x80000000) {
+  if (*(int *)&this->field_0x44 == -0x80000000) {
     w__vsnprintf_s(this,"UID#null");
     return;
   }
-  w__vsnprintf_s(this,"UID#%u",*(int *)(this + 0x44));
+  w__vsnprintf_s(this,"UID#%u",*(int *)&this->field_0x44);
   return;
 }
 
@@ -3580,20 +3588,20 @@ void __thiscall Adept::VoiceManager::vf0F(VoiceManager *this,undefined4 param_2,
 
 {
   int iVar1;
-  VoiceManager *pVVar2;
+  bool *pbVar2;
   int iVar3;
   
   iVar3 = 0;
-  if (0 < *(int *)(this + 0x2014)) {
-    pVVar2 = this + 0x2018;
+  if (0 < this->count_2014) {
+    pbVar2 = &this->field_2018;
     do {
-      if ((*pVVar2 != (VoiceManager)0x0) &&
+      if ((*pbVar2 != false) &&
          (iVar1 = Pool_FindMatchingEntry((&DAT_0153cdc0)[iVar3] + 8), iVar1 == 0)) {
         *param_3 = *param_3 | 1 << ((byte)iVar3 & 0x1f);
       }
       iVar3 = iVar3 + 1;
-      pVVar2 = pVVar2 + 0x6c;
-    } while (iVar3 < *(int *)(this + 0x2014));
+      pbVar2 = pbVar2 + 0x6c;
+    } while (iVar3 < this->count_2014);
   }
   return;
 }
@@ -3607,18 +3615,18 @@ void __thiscall Adept::VoiceManager::vf10(VoiceManager *this,uint *param_2,char 
 {
   int iVar1;
   int iVar2;
-  VoiceManager *pVVar3;
+  bool *pbVar3;
   
-  if ((param_3 == '\0') && (iVar2 = 0, 0 < *(int *)(this + 0x2014))) {
-    pVVar3 = this + 0x2018;
+  if ((param_3 == '\0') && (iVar2 = 0, 0 < this->count_2014)) {
+    pbVar3 = &this->field_2018;
     do {
-      if ((*pVVar3 != (VoiceManager)0x0) &&
+      if ((*pbVar3 != false) &&
          (iVar1 = Pool_FindMatchingEntry((&DAT_0153cdc0)[iVar2] + 8), iVar1 != 0)) {
         *param_2 = *param_2 | 1 << ((byte)iVar2 & 0x1f);
       }
       iVar2 = iVar2 + 1;
-      pVVar3 = pVVar3 + 0x6c;
-    } while (iVar2 < *(int *)(this + 0x2014));
+      pbVar3 = pbVar3 + 0x6c;
+    } while (iVar2 < this->count_2014);
   }
   return;
 }
@@ -4030,7 +4038,7 @@ DyconetHiveTransaction * __thiscall
 Netlib::DyconetHiveTransaction::vf00(DyconetHiveTransaction *this,byte param_2)
 
 {
-  *(undefined ***)this = Transaction::vftable;
+  (this->base).vftable = Transaction::vftable;
   if ((param_2 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))(this,0x38);
   }
@@ -4044,31 +4052,75 @@ Netlib::DyconetHiveTransaction::vf00(DyconetHiveTransaction *this,byte param_2)
 UserIdentifier * __thiscall Netlib::UserIdentifier::ctor_dtor(UserIdentifier *this)
 
 {
-  *(undefined4 *)(this + 8) = DAT_0153dcac;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0x80000000;
-  this[0x1c] = (UserIdentifier)0x0;
-  *(undefined ***)(this + 0x18) = NetworkTrunkPortAddress::vftable;
-  *(undefined ***)(this + 0x5c) = NetworkAddress::vftable;
-  this[0xa0] = (UserIdentifier)0x1;
-  this[0x60] = (UserIdentifier)0x0;
-  *(undefined4 *)(this + 200) = 4;
-  *(undefined4 *)(this + 0xcc) = 0x80000000;
-  *(undefined ***)this = UserTransaction::vftable;
-  *(undefined4 *)(this + 0xd0) = 4;
-  *(undefined4 *)(this + 0x120) = 0;
-  *(undefined4 *)(this + 0x124) = 0x80000000;
-  this[0xdc] = (UserIdentifier)0x0;
-  *(undefined ***)(this + 0xd8) = vftable;
-  *(undefined4 *)(this + 0x16c) = 0x80000000;
-  this[300] = (UserIdentifier)0x0;
-  *(undefined ***)(this + 0x128) = UserIndex::vftable;
-  *(undefined4 *)(this + 0x1b4) = 0x80000000;
-  this[0x174] = (UserIdentifier)0x0;
-  *(undefined ***)(this + 0x170) = DyconetConnectionIndex::vftable;
-  *(undefined4 *)(this + 0x1b8) = 4;
-  memset(this + 0x1bc,0,0x40);
-  *(undefined4 *)(this + 0x1fc) = 0x80000000;
+  UserIdentifier *pUVar1;
+  
+  *(undefined4 *)((this->base).name + 4) = DAT_0153dcac;
+  (this->base).name[0xc] = '\0';
+  (this->base).name[0xd] = '\0';
+  (this->base).name[0xe] = '\0';
+  (this->base).name[0xf] = '\0';
+  (this->base).name[0x10] = '\0';
+  (this->base).name[0x11] = '\0';
+  (this->base).name[0x12] = '\0';
+  (this->base).name[0x13] = -0x80;
+  (this->base).name[0x18] = '\0';
+  *(undefined ***)((this->base).name + 0x14) = NetworkTrunkPortAddress::vftable;
+  *(undefined ***)(this[1].base.name + 8) = NetworkAddress::vftable;
+  *(undefined1 *)&this[2].base.vftable = 1;
+  this[1].base.name[0xc] = '\0';
+  pUVar1 = this + 2;
+  (pUVar1->base).name[0x24] = '\x04';
+  (pUVar1->base).name[0x25] = '\0';
+  (pUVar1->base).name[0x26] = '\0';
+  (pUVar1->base).name[0x27] = '\0';
+  pUVar1 = this + 2;
+  (pUVar1->base).name[0x28] = '\0';
+  (pUVar1->base).name[0x29] = '\0';
+  (pUVar1->base).name[0x2a] = '\0';
+  (pUVar1->base).name[0x2b] = -0x80;
+  (this->base).vftable = UserTransaction::vftable;
+  pUVar1 = this + 2;
+  (pUVar1->base).name[0x2c] = '\x04';
+  (pUVar1->base).name[0x2d] = '\0';
+  (pUVar1->base).name[0x2e] = '\0';
+  (pUVar1->base).name[0x2f] = '\0';
+  pUVar1 = this + 3;
+  (pUVar1->base).name[0x2c] = '\0';
+  (pUVar1->base).name[0x2d] = '\0';
+  (pUVar1->base).name[0x2e] = '\0';
+  (pUVar1->base).name[0x2f] = '\0';
+  pUVar1 = this + 3;
+  (pUVar1->base).name[0x30] = '\0';
+  (pUVar1->base).name[0x31] = '\0';
+  (pUVar1->base).name[0x32] = '\0';
+  (pUVar1->base).name[0x33] = -0x80;
+  this[2].base.name[0x38] = '\0';
+  *(undefined ***)(this[2].base.name + 0x34) = vftable;
+  pUVar1 = this + 4;
+  (pUVar1->base).name[0x28] = '\0';
+  (pUVar1->base).name[0x29] = '\0';
+  (pUVar1->base).name[0x2a] = '\0';
+  (pUVar1->base).name[0x2b] = -0x80;
+  this[3].base.name[0x38] = '\0';
+  *(undefined ***)(this[3].base.name + 0x34) = UserIndex::vftable;
+  pUVar1 = this + 5;
+  (pUVar1->base).name[0x20] = '\0';
+  (pUVar1->base).name[0x21] = '\0';
+  (pUVar1->base).name[0x22] = '\0';
+  (pUVar1->base).name[0x23] = -0x80;
+  this[4].base.name[0x30] = '\0';
+  *(undefined ***)(this[4].base.name + 0x2c) = DyconetConnectionIndex::vftable;
+  pUVar1 = this + 5;
+  (pUVar1->base).name[0x24] = '\x04';
+  (pUVar1->base).name[0x25] = '\0';
+  (pUVar1->base).name[0x26] = '\0';
+  (pUVar1->base).name[0x27] = '\0';
+  memset(this[5].base.name + 0x28,0,0x40);
+  pUVar1 = this + 6;
+  (pUVar1->base).name[0x18] = '\0';
+  (pUVar1->base).name[0x19] = '\0';
+  (pUVar1->base).name[0x1a] = '\0';
+  (pUVar1->base).name[0x1b] = -0x80;
   return this;
 }
 
@@ -4079,7 +4131,7 @@ UserIdentifier * __thiscall Netlib::UserIdentifier::ctor_dtor(UserIdentifier *th
 UserTransaction * __thiscall Netlib::UserTransaction::vf00(UserTransaction *this,byte param_2)
 
 {
-  *(undefined ***)this = Transaction::vftable;
+  (this->base).base.vftable = Transaction::vftable;
   if ((param_2 & 1) != 0) {
     (**(code **)(*DAT_0153caa8 + 0x10))(this,0x47);
   }
@@ -4397,57 +4449,57 @@ void Class_ConditionalAdd(int *param_1)
 void __thiscall Netlib::UserTransaction::vf01(UserTransaction *this,int param_2)
 
 {
-  UserTransaction *pUVar1;
+  undefined1 *puVar1;
   
   Transaction::vf01((Transaction *)this,param_2);
-  pUVar1 = this + 0xd0;
+  puVar1 = &(this->base).base.field_0xd0;
   if (*(int *)(param_2 + 4) == 2) {
-    Wrap_ReadBits3_3(pUVar1);
+    Wrap_ReadBits3_3(puVar1);
   }
   else {
-    Wrap_WriteBits3_3(pUVar1);
+    Wrap_WriteBits3_3(puVar1);
   }
   if (*(int *)(param_2 + 4) == 2) {
     Thunk_BitstreamReadU64();
   }
   else {
-    Wrap_ShiftU64Pair(this + 0xd8);
+    Wrap_ShiftU64Pair(&(this->base).base.field_0xd8);
   }
-  if (*(int *)pUVar1 == 0) {
+  if (*(int *)puVar1 == 0) {
     if (*(int *)(param_2 + 4) == 2) {
-      Wrap_0062ed70(this + 0x170);
+      Wrap_0062ed70(&this->vftable_170);
     }
     else {
-      Wrap_WriteBitsCode5(this + 0x170);
+      Wrap_WriteBitsCode5(&this->vftable_170);
     }
     if (*(int *)(param_2 + 4) == 2) {
-      Wrap_CallFlag3_0062f780(this + 0x1b8);
+      Wrap_CallFlag3_0062f780(&this->field_1b8);
     }
     else {
-      Wrap_SetMode3(this + 0x1b8);
+      Wrap_SetMode3(&this->field_1b8);
     }
     if (*(int *)(param_2 + 4) == 2) {
-      Bitstream_Read16x32(this + 0x1bc);
+      Bitstream_Read16x32(this->field_1bc);
     }
     else {
-      Bitstream_Write16x32(this + 0x1bc);
+      Bitstream_Write16x32(this->field_1bc);
     }
     if (*(int *)(param_2 + 4) == 2) {
-      Obj_ResetSubobject(this + 0x128);
+      Obj_ResetSubobject(&this->vftable_128);
     }
     else {
-      Class_ResetSubobject(this + 0x128);
+      Class_ResetSubobject(&this->vftable_128);
     }
   }
-  if ((*(int *)pUVar1 == 0) || (*(int *)pUVar1 == 2)) {
-    Class_ConditionalAdd(this + 0x1fc);
+  if ((*(int *)puVar1 == 0) || (*(int *)puVar1 == 2)) {
+    Class_ConditionalAdd(&this->field_1fc);
   }
-  if ((*(int *)pUVar1 == 0) || (*(int *)pUVar1 == 3)) {
+  if ((*(int *)puVar1 == 0) || (*(int *)puVar1 == 3)) {
     if (*(int *)(param_2 + 4) == 2) {
-      Bitstream_ReadDword(this + 0x200);
+      Bitstream_ReadDword(this + 1);
       return;
     }
-    BitWriter_Flush32(this + 0x200);
+    BitWriter_Flush32(this + 1);
   }
   return;
 }
@@ -5285,7 +5337,7 @@ LAB_004d609b:
       local_18 = local_7c;
       local_14 = local_78;
       piVar5 = (int *)RBTree_LowerBoundKey(local_64,&local_7c);
-      if (*piVar5 == *(int *)(this + 0x2094)) {
+      if (*piVar5 == *(int *)(this[0x68].base.name + 0x10)) {
         piVar5 = DAT_01278dd0;
         if (DAT_01278dd0 == (int *)0x0) {
           CritSect_EnterAddRef();
@@ -5313,7 +5365,7 @@ LAB_004d609b:
       local_74 = 0;
       local_6c = uVar2;
       if ((DAT_0193e588 == 7) && (DAT_0193e52c != 3)) {
-        if ((this[0xc] == (UserIdentifier)0x0) || (DAT_019401c8 != 7)) {
+        if (((this->base).name[8] == '\0') || (DAT_019401c8 != 7)) {
           cVar1 = Wrap_Call_0065bc70(&local_60);
           if (cVar1 == '\0') {
             puVar7 = DAT_01278db0;
@@ -5343,10 +5395,10 @@ LAB_004d609b:
           local_80 = CONCAT31(local_80._1_3_,cVar1);
           iVar3 = Pool_FindMatchingEntry(&local_60);
           if ((iVar3 == 0) || (cVar1 != '\0')) {
-            (**(code **)(*(int *)this + 0x40))(&local_74,local_80);
+            (**(code **)((int)(this->base).vftable + 0x40))(&local_74,local_80);
           }
           else {
-            (**(code **)(*(int *)this + 0x3c))(iVar3,&local_74);
+            (**(code **)((int)(this->base).vftable + 0x3c))(iVar3,&local_74);
           }
           iVar6 = Wrap_Tree_FindValueOrZero(&local_68);
           cVar1 = Voice_SetAudibility(&DAT_0193e520,iVar6,local_74 | local_6c);
@@ -5394,9 +5446,9 @@ LAB_004d65f6:
         }
       }
       else if (DAT_019401c8 == 7) goto LAB_004d65f6;
+      piVar5 = *(int **)(this[0x66].base.name + 0x2c);
       local_70 = param_4;
-      iVar3 = (**(code **)(**(int **)(this + 0x2010) + 0x4c))
-                        (*(int **)(this + 0x2010),local_7c,local_78,local_68,&local_70);
+      iVar3 = (**(code **)(*piVar5 + 0x4c))(piVar5,local_7c,local_78,local_68,&local_70);
       if (iVar3 < 0) {
         puVar7 = DAT_01278d90;
         if (DAT_01278d90 == (undefined *)0x0) {
@@ -6140,7 +6192,7 @@ VoiceManager * __thiscall Adept::VoiceManager::ctor_dtor(VoiceManager *this,unde
 
 {
   uint uVar1;
-  int iVar2;
+  void *pvVar2;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
@@ -6152,23 +6204,24 @@ VoiceManager * __thiscall Adept::VoiceManager::ctor_dtor(VoiceManager *this,unde
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -0xe);
   ExceptionList = &local_c;
   Obj_SetField8(param_2);
-  *(undefined ***)this = vftable;
+  (this->base).vftable = vftable;
   local_4 = 0;
-  this[0x2018] = (VoiceManager)0x0;
-  *(undefined4 *)(this + 0x2080) = 0;
-  iVar2 = std::bad_alloc::ctor_dtor(uVar1);
-  *(int *)(this + 0x2094) = iVar2;
-  *(undefined1 *)(iVar2 + 0x21) = 1;
-  *(int *)(*(int *)(this + 0x2094) + 4) = *(int *)(this + 0x2094);
-  *(undefined4 *)*(undefined4 *)(this + 0x2094) = *(undefined4 *)(this + 0x2094);
-  *(int *)(*(int *)(this + 0x2094) + 8) = *(int *)(this + 0x2094);
-  *(undefined4 *)(this + 0x2098) = 0;
+  this->field_2018 = false;
+  this->field_2080 = 0;
+  pvVar2 = (void *)std::bad_alloc::ctor_dtor(uVar1);
+  this->tree_head = pvVar2;
+  *(undefined1 *)((int)pvVar2 + 0x21) = 1;
+  *(void **)((int)this->tree_head + 4) = this->tree_head;
+  *(void **)this->tree_head = this->tree_head;
+  *(void **)((int)this->tree_head + 8) = this->tree_head;
+  this->field_2098 = 0;
   DAT_01278d08 = this;
-  *(undefined4 *)(this + 0x2014) = 1;
-  this[0xc] = (VoiceManager)0x0;
-  *(undefined8 *)(this + 0x2088) = 0;
-  *(undefined4 *)(this + 0x2010) = 0;
-  memset(this + 0x10,0,0x2000);
+  this->count_2014 = 1;
+  this->field_0c = false;
+  this->field_2088[0] = 0;
+  this->field_2088[1] = 0;
+  this->field_2010 = (void *)0x0;
+  memset(this->voice_slots,0,0x2000);
   ExceptionList = local_c;
   return this;
 }
@@ -6651,7 +6704,7 @@ void __thiscall Netlib::UserIdentifier::ctor_dtor(UserIdentifier *this)
   uint uStack_110;
   int iStack_10c;
   uint uStack_108;
-  UserIdentifier *pUStack_104;
+  char *pcStack_104;
   uint uStack_fc;
   undefined4 *puStack_f8;
   undefined4 *puStack_f4;
@@ -6661,10 +6714,7 @@ void __thiscall Netlib::UserIdentifier::ctor_dtor(UserIdentifier *this)
   undefined4 uStack_e4;
   undefined1 auStack_dc [4];
   uint auStack_d8 [30];
-  undefined **ppuStack_60;
-  undefined1 uStack_5c;
-  uint uStack_18;
-  uint uStack_14;
+  undefined1 auStack_60 [80];
   uint local_10;
   void *local_c;
   undefined1 *puStack_8;
@@ -6676,7 +6726,7 @@ void __thiscall Netlib::UserIdentifier::ctor_dtor(UserIdentifier *this)
   local_10 = DAT_01106d90 ^ (uint)auStack_11c;
   ExceptionList = &local_c;
   local_118 = this;
-  if (*(int *)(this + 0x2010) == 0) {
+  if (*(int *)(this[0x66].base.name + 0x2c) == 0) {
     piVar12 = DAT_01278f24;
     if (DAT_01278f24 == (int *)0x0) {
       CritSect_EnterAddRef();
@@ -6700,10 +6750,10 @@ void __thiscall Netlib::UserIdentifier::ctor_dtor(UserIdentifier *this)
     goto LAB_004d82c6;
   }
   AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_11c + -0x10));
+  piVar12 = *(int **)(this[0x66].base.name + 0x2c);
   uStack_110 = 0xf;
   local_4 = 1;
-  uVar3 = (**(code **)(**(int **)(this + 0x2010) + 0x30))
-                    (*(int **)(this + 0x2010),&uStack_110,auStack_d8);
+  uVar3 = (**(code **)(*piVar12 + 0x30))(piVar12,&uStack_110,auStack_d8);
   if ((int)uVar3 < 0) {
     piVar12 = DAT_01278f00;
     if (DAT_01278f00 == (int *)0x0) {
@@ -6756,10 +6806,10 @@ LAB_004d7efe:
   if (uStack_110 != 0) {
     while( true ) {
       uStack_fc = auStack_d8[uStack_108 * 2 + 1];
+      puStack_f8 = *(undefined4 **)(this[0x68].base.name + 0x10);
       uVar3 = auStack_d8[uStack_108 * 2];
-      puVar9 = (undefined4 *)(*(undefined4 **)(this + 0x2094))[1];
+      puVar9 = (undefined4 *)puStack_f8[1];
       cVar2 = *(char *)((int)puVar9 + 0x21);
-      puStack_f8 = *(undefined4 **)(this + 0x2094);
       while (cVar2 == '\0') {
         if ((uStack_fc < (uint)puVar9[5]) ||
            ((uStack_fc <= (uint)puVar9[5] && (uVar3 <= (uint)puVar9[4])))) {
@@ -6773,9 +6823,10 @@ LAB_004d7efe:
         puVar9 = puVar8;
         cVar2 = *(char *)((int)puVar8 + 0x21);
       }
-      if (((puStack_f8 == *(undefined4 **)(this + 0x2094)) || (uStack_fc < (uint)puStack_f8[5])) ||
+      puVar9 = *(undefined4 **)(this[0x68].base.name + 0x10);
+      if (((puStack_f8 == puVar9) || (uStack_fc < (uint)puStack_f8[5])) ||
          ((uStack_fc <= (uint)puStack_f8[5] && (uVar3 < (uint)puStack_f8[4])))) {
-        puStack_f4 = *(undefined4 **)(this + 0x2094);
+        puStack_f4 = puVar9;
         ppuVar4 = &puStack_f4;
       }
       else {
@@ -6784,10 +6835,10 @@ LAB_004d7efe:
       uStack_f0 = (*ppuVar4)[6];
       iVar10 = 0;
       uStack_114 = 0;
-      if (0 < *(int *)(local_118 + 0x2014)) {
-        pUStack_104 = local_118 + 0x2018;
+      if (0 < *(int *)(local_118[0x66].base.name + 0x30)) {
+        pcStack_104 = local_118[0x66].base.name + 0x34;
         do {
-          if (*pUStack_104 != (UserIdentifier)0x0) {
+          if (*pcStack_104 != '\0') {
             iVar5 = Ordinal_5314(iVar10,uVar3,uStack_fc,&iStack_10c);
             if (iVar5 == 0) {
               piVar12 = DAT_01278ef0;
@@ -6844,17 +6895,17 @@ LAB_004d7efe:
               iStack_10c = 0;
             }
           }
-          pUStack_104 = pUStack_104 + 0x6c;
+          pcStack_104 = pcStack_104 + 0x6c;
           iVar10 = iVar10 + 1;
-        } while (iVar10 < *(int *)(local_118 + 0x2014));
+        } while (iVar10 < *(int *)(local_118[0x66].base.name + 0x30));
       }
-      uStack_5c = 0;
-      ppuStack_60 = vftable;
-      uStack_14 = uStack_fc;
-      uStack_18 = uVar3;
-      DyconetIdentifier::vf00_dup((DyconetIdentifier *)&ppuStack_60);
-      if ((DAT_019401c8 == 7) && (cVar2 = Wrap_Call_0065bc70(&ppuStack_60), cVar2 != '\0')) {
-        uVar6 = Wrap_Tree_FindValueOrZero(&ppuStack_60);
+      auStack_60[4] = '\0';
+      auStack_60._0_4_ = vftable;
+      auStack_60._76_4_ = uStack_fc;
+      auStack_60._72_4_ = uVar3;
+      DyconetIdentifier::vf00_dup((DyconetIdentifier *)auStack_60);
+      if ((DAT_019401c8 == 7) && (cVar2 = Wrap_Call_0065bc70(auStack_60), cVar2 != '\0')) {
+        uVar6 = Wrap_Tree_FindValueOrZero(auStack_60);
         uVar14 = uStack_114;
         pUVar11 = local_118;
         Net_SyncHiveTransactionBits(&DAT_01940160,uVar6,uStack_114);
@@ -6863,14 +6914,14 @@ LAB_004d7efe:
         pUVar11 = local_118;
         uVar14 = uStack_114;
       }
-      if ((DAT_0193e588 == 7) && (cVar2 = Wrap_Call_0065bc70(&ppuStack_60), cVar2 != '\0')) {
-        uVar6 = Wrap_Tree_FindValueOrZero(&ppuStack_60);
+      if ((DAT_0193e588 == 7) && (cVar2 = Wrap_Call_0065bc70(auStack_60), cVar2 != '\0')) {
+        uVar6 = Wrap_Tree_FindValueOrZero(auStack_60);
         Net_SyncHiveTransactionBits(&DAT_0193e520,uVar6,uVar14);
       }
-      puVar9 = (undefined4 *)(*(undefined4 **)(pUVar11 + 0x2094))[1];
+      puVar8 = *(undefined4 **)(pUVar11[0x68].base.name + 0x10);
+      puVar9 = (undefined4 *)puVar8[1];
       uVar13 = uStack_f0 & 0xffffff00;
       cVar2 = *(char *)((int)puVar9 + 0x21);
-      puVar8 = *(undefined4 **)(pUVar11 + 0x2094);
       while (cVar2 == '\0') {
         if ((uStack_fc < (uint)puVar9[5]) ||
            ((uStack_fc <= (uint)puVar9[5] && (uVar3 <= (uint)puVar9[4])))) {
@@ -6884,7 +6935,7 @@ LAB_004d7efe:
         puVar9 = puVar7;
         cVar2 = *(char *)((int)puVar7 + 0x21);
       }
-      if ((puVar8 == *(undefined4 **)(pUVar11 + 0x2094)) ||
+      if ((puVar8 == *(undefined4 **)(pUVar11[0x68].base.name + 0x10)) ||
          ((uStack_fc <= (uint)puVar8[5] &&
           ((uStack_fc < (uint)puVar8[5] || (uVar3 < (uint)puVar8[4])))))) {
         uStack_e8 = uStack_fc;
@@ -7204,8 +7255,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01268cf0,8,0xbf,0,&DAT_00f1eda0);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_004d72e0;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_004d72e0;
   DAT_01278d04 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -7226,11 +7277,12 @@ void std::bad_alloc::ctor_dtor(void)
 void VoiceManager_RegisterLocalTalker(int param_1)
 
 {
-  int iVar1;
+  undefined1 *puVar1;
   int iVar2;
   int iVar3;
+  int iVar4;
   UserIdentifier *in_ECX;
-  int *piVar4;
+  int *piVar5;
   undefined1 auStack_12 [6];
   void *local_c;
   undefined1 *puStack_8;
@@ -7240,8 +7292,8 @@ void VoiceManager_RegisterLocalTalker(int param_1)
   puStack_8 = &LAB_00e335a4;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  if (*(int *)(in_ECX + 0x2010) == 0) {
-    piVar4 = DAT_01278fcc;
+  if (*(int *)(in_ECX[0x66].base.name + 0x2c) == 0) {
+    piVar5 = DAT_01278fcc;
     if (DAT_01278fcc == (int *)0x0) {
       CritSect_EnterAddRef(DAT_01106d90 ^ (uint)(auStack_12 + -0x12));
       if (DAT_01278fcc == (int *)0x0) {
@@ -7253,19 +7305,20 @@ void VoiceManager_RegisterLocalTalker(int param_1)
         }
         DAT_01278fcc = &DAT_01278fbc;
       }
-      piVar4 = DAT_01278fcc;
+      piVar5 = DAT_01278fcc;
       CritSection_ReleaseRef();
     }
-    iVar1 = *piVar4;
-    if ((((*(char *)(iVar1 + 9) != '\0') || (*(char *)(iVar1 + 10) != '\0')) ||
-        (*(char *)(iVar1 + 0xb) != '\0')) && (*(int *)(iVar1 + 0x6c) <= piVar4[1])) {
-      Log_PrintFormatted(piVar4,"VoiceManager::RegisterLocalTalker -- XHV engine not created");
+    iVar4 = *piVar5;
+    if ((((*(char *)(iVar4 + 9) != '\0') || (*(char *)(iVar4 + 10) != '\0')) ||
+        (*(char *)(iVar4 + 0xb) != '\0')) && (*(int *)(iVar4 + 0x6c) <= piVar5[1])) {
+      Log_PrintFormatted(piVar5,"VoiceManager::RegisterLocalTalker -- XHV engine not created");
     }
   }
   else {
-    iVar1 = *(int *)(param_1 + 0xb94);
-    if (in_ECX[iVar1 * 0x6c + 0x2018] != (UserIdentifier)0x0) {
-      piVar4 = DAT_01278fb8;
+    iVar4 = *(int *)(param_1 + 0xb94);
+    puVar1 = (undefined1 *)(iVar4 * 0x6c + 0x2018 + (int)in_ECX);
+    if (*(char *)(iVar4 * 0x6c + 0x2018 + (int)in_ECX) != '\0') {
+      piVar5 = DAT_01278fb8;
       if (DAT_01278fb8 == (int *)0x0) {
         CritSect_EnterAddRef(DAT_01106d90 ^ (uint)(auStack_12 + -0x12));
         if (DAT_01278fb8 == (int *)0x0) {
@@ -7277,18 +7330,19 @@ void VoiceManager_RegisterLocalTalker(int param_1)
           }
           DAT_01278fb8 = &DAT_01278fac;
         }
-        piVar4 = DAT_01278fb8;
+        piVar5 = DAT_01278fb8;
         CritSection_ReleaseRef();
       }
-      iVar3 = *piVar4;
+      iVar3 = *piVar5;
       if ((((*(char *)(iVar3 + 9) != '\0') || (*(char *)(iVar3 + 10) != '\0')) ||
-          (*(char *)(iVar3 + 0xb) != '\0')) && (*(int *)(iVar3 + 0x6c) <= piVar4[1])) {
-        Log_PrintFormatted(piVar4,"LocalUser %d is already registered",iVar1);
+          (*(char *)(iVar3 + 0xb) != '\0')) && (*(int *)(iVar3 + 0x6c) <= piVar5[1])) {
+        Log_PrintFormatted(piVar5,"LocalUser %d is already registered",iVar4);
       }
     }
-    iVar3 = (**(code **)(**(int **)(in_ECX + 0x2010) + 0x20))(*(int **)(in_ECX + 0x2010),iVar1);
+    piVar5 = *(int **)(in_ECX[0x66].base.name + 0x2c);
+    iVar3 = (**(code **)(*piVar5 + 0x20))(piVar5,iVar4);
     if (iVar3 < 0) {
-      piVar4 = DAT_01278f78;
+      piVar5 = DAT_01278f78;
       if (DAT_01278f78 == (int *)0x0) {
         CritSect_EnterAddRef();
         if (DAT_01278f78 == (int *)0x0) {
@@ -7300,17 +7354,17 @@ void VoiceManager_RegisterLocalTalker(int param_1)
           }
           DAT_01278f78 = &DAT_01278f6c;
         }
-        piVar4 = DAT_01278f78;
+        piVar5 = DAT_01278f78;
         CritSection_ReleaseRef();
       }
-      iVar2 = *piVar4;
+      iVar2 = *piVar5;
       if ((((*(char *)(iVar2 + 9) != '\0') || (*(char *)(iVar2 + 10) != '\0')) ||
-          (*(char *)(iVar2 + 0xb) != '\0')) && (*(int *)(iVar2 + 0x6c) <= piVar4[1])) {
-        Log_PrintFormatted(piVar4,"Failed to register local talker %d; hr=0x%x",iVar1,iVar3);
+          (*(char *)(iVar2 + 0xb) != '\0')) && (*(int *)(iVar2 + 0x6c) <= piVar5[1])) {
+        Log_PrintFormatted(piVar5,"Failed to register local talker %d; hr=0x%x",iVar4,iVar3);
       }
     }
     else {
-      piVar4 = DAT_01278fa8;
+      piVar5 = DAT_01278fa8;
       if (DAT_01278fa8 == (int *)0x0) {
         CritSect_EnterAddRef();
         if (DAT_01278fa8 == (int *)0x0) {
@@ -7322,19 +7376,19 @@ void VoiceManager_RegisterLocalTalker(int param_1)
           }
           DAT_01278fa8 = &DAT_01278f9c;
         }
-        piVar4 = DAT_01278fa8;
+        piVar5 = DAT_01278fa8;
         CritSection_ReleaseRef();
       }
-      iVar3 = *piVar4;
+      iVar3 = *piVar5;
       if ((((*(char *)(iVar3 + 9) != '\0') || (*(char *)(iVar3 + 10) != '\0')) ||
-          (*(char *)(iVar3 + 0xb) != '\0')) && (*(int *)(iVar3 + 0x6c) <= piVar4[1])) {
-        Log_PrintFormatted(piVar4,"Registered local talker %d",iVar1);
+          (*(char *)(iVar3 + 0xb) != '\0')) && (*(int *)(iVar3 + 0x6c) <= piVar5[1])) {
+        Log_PrintFormatted(piVar5,"Registered local talker %d",iVar4);
       }
       param_1 = 2;
-      iVar3 = (**(code **)(**(int **)(in_ECX + 0x2010) + 0xc))
-                        (*(int **)(in_ECX + 0x2010),iVar1,&param_1,1);
-      if (iVar3 < 0) {
-        piVar4 = DAT_01278f88;
+      piVar5 = *(int **)(in_ECX[0x66].base.name + 0x2c);
+      iVar4 = (**(code **)(*piVar5 + 0xc))(piVar5,iVar4,&param_1,1);
+      if (iVar4 < 0) {
+        piVar5 = DAT_01278f88;
         if (DAT_01278f88 == (int *)0x0) {
           CritSect_EnterAddRef();
           if (DAT_01278f88 == (int *)0x0) {
@@ -7346,18 +7400,18 @@ void VoiceManager_RegisterLocalTalker(int param_1)
             }
             DAT_01278f88 = &DAT_01278f7c;
           }
-          piVar4 = DAT_01278f88;
+          piVar5 = DAT_01278f88;
           CritSection_ReleaseRef();
         }
-        iVar2 = *piVar4;
-        if ((((*(char *)(iVar2 + 9) != '\0') || (*(char *)(iVar2 + 10) != '\0')) ||
-            (*(char *)(iVar2 + 0xb) != '\0')) && (*(int *)(iVar2 + 0x6c) <= piVar4[1])) {
-          Log_PrintFormatted(piVar4,"StartLocalProcessingModes(0x%x) failed, hr=0x%x",param_1,iVar3)
+        iVar3 = *piVar5;
+        if ((((*(char *)(iVar3 + 9) != '\0') || (*(char *)(iVar3 + 10) != '\0')) ||
+            (*(char *)(iVar3 + 0xb) != '\0')) && (*(int *)(iVar3 + 0x6c) <= piVar5[1])) {
+          Log_PrintFormatted(piVar5,"StartLocalProcessingModes(0x%x) failed, hr=0x%x",param_1,iVar4)
           ;
         }
       }
       else {
-        piVar4 = DAT_01278f98;
+        piVar5 = DAT_01278f98;
         if (DAT_01278f98 == (int *)0x0) {
           CritSect_EnterAddRef();
           if (DAT_01278f98 == (int *)0x0) {
@@ -7369,20 +7423,20 @@ void VoiceManager_RegisterLocalTalker(int param_1)
             }
             DAT_01278f98 = &DAT_01278f8c;
           }
-          piVar4 = DAT_01278f98;
+          piVar5 = DAT_01278f98;
           CritSection_ReleaseRef();
         }
-        iVar3 = *piVar4;
-        if ((((*(char *)(iVar3 + 9) != '\0') || (*(char *)(iVar3 + 10) != '\0')) ||
-            (*(char *)(iVar3 + 0xb) != '\0')) && (*(int *)(iVar3 + 0x6c) <= piVar4[1])) {
-          Log_PrintFormatted(piVar4,"Local processing modes %x started",param_1);
-          in_ECX[iVar1 * 0x6c + 0x2018] = (UserIdentifier)0x1;
+        iVar4 = *piVar5;
+        if ((((*(char *)(iVar4 + 9) != '\0') || (*(char *)(iVar4 + 10) != '\0')) ||
+            (*(char *)(iVar4 + 0xb) != '\0')) && (*(int *)(iVar4 + 0x6c) <= piVar5[1])) {
+          Log_PrintFormatted(piVar5,"Local processing modes %x started",param_1);
+          *puVar1 = 1;
           Netlib::UserIdentifier::ctor_dtor(in_ECX);
           ExceptionList = local_c;
           return;
         }
       }
-      in_ECX[iVar1 * 0x6c + 0x2018] = (UserIdentifier)0x1;
+      *puVar1 = 1;
       Netlib::UserIdentifier::ctor_dtor(in_ECX);
     }
   }
@@ -7796,20 +7850,20 @@ void __thiscall Adept::VoiceManager::ctor_dtor(VoiceManager *this)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_12 + -0xe);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
-  piVar1 = *(int **)(this + 0x2010);
+  (this->base).vftable = vftable;
+  piVar1 = this->field_2010;
   local_4 = 1;
   if (piVar1 != (int *)0x0) {
     (**(code **)(*piVar1 + 4))(piVar1,uVar2);
-    *(undefined4 *)(this + 0x2010) = 0;
+    this->field_2010 = (void *)0x0;
     Notify_Unregister(0x11,&LAB_004d8950,this);
   }
   DAT_01278d08 = 0;
   local_4 = local_4 & 0xffffff00;
-  Tree_EraseRange(local_10,**(undefined4 **)(this + 0x2094),*(undefined4 **)(this + 0x2094));
-  Mem_FreeOrRelease(*(undefined4 *)(this + 0x2094),DAT_011e86d8);
-  *(undefined4 *)(this + 0x2094) = 0;
-  *(undefined4 *)(this + 0x2098) = 0;
+  Tree_EraseRange(local_10,*(undefined4 *)this->tree_head,this->tree_head);
+  Mem_FreeOrRelease(this->tree_head,DAT_011e86d8);
+  this->tree_head = (void *)0x0;
+  this->field_2098 = 0;
   local_4 = 0xffffffff;
   Pool_ReleaseSlotLocked();
   ExceptionList = local_c;
@@ -7836,21 +7890,20 @@ VoiceManager * __thiscall Adept::VoiceManager::vf00(VoiceManager *this,byte para
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-TriggeredThread * __thiscall
-Generic::TriggeredThread::ctor_dtor(TriggeredThread *this,undefined4 param_2)
+TriggeredThread * __thiscall Generic::TriggeredThread::ctor_dtor(TriggeredThread *this,uint param_2)
 
 {
   HANDLE pvVar1;
   
-  Thread::ctor_dtor((Thread *)this,"Simulation");
-  *(undefined ***)this = vftable;
+  Thread::ctor_dtor(&this->base,"Simulation");
+  (this->base).vftable = vftable;
   pvVar1 = CreateEventA((LPSECURITY_ATTRIBUTES)0x0,0,0,(LPCSTR)0x0);
-  *(HANDLE *)(this + 0x1c) = pvVar1;
-  *(undefined ***)this = Adept::SimThread::vftable;
+  this->hEvent = pvVar1;
+  (this->base).vftable = Adept::SimThread::vftable;
   _DAT_01279028 = this;
-  *(undefined4 *)(this + 0x24) = param_2;
+  this[1].base.field_04 = param_2;
   pvVar1 = CreateEventA((LPSECURITY_ATTRIBUTES)0x0,0,0,(LPCSTR)0x0);
-  *(HANDLE *)(this + 0x20) = pvVar1;
+  this[1].base.vftable = pvVar1;
   return this;
 }
 
@@ -7863,6 +7916,7 @@ Generic::TriggeredThread::ctor_dtor(TriggeredThread *this,undefined4 param_2)
 void __thiscall Generic::TriggeredThread::ctor_dtor(TriggeredThread *this)
 
 {
+  HANDLE hObject;
   uint uVar1;
   undefined1 auStack_e [2];
   void *local_c;
@@ -7873,71 +7927,73 @@ void __thiscall Generic::TriggeredThread::ctor_dtor(TriggeredThread *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -10);
   ExceptionList = &local_c;
-  *(undefined ***)this = Adept::SimThread::vftable;
+  (this->base).vftable = Adept::SimThread::vftable;
   local_4 = 0;
-  if (*(int *)(this + 0xc) != 0) {
+  if ((this->base).hThread != (void *)0x0) {
     Thread_WaitAndCloseHandle(uVar1);
   }
-  CloseHandle(*(HANDLE *)(this + 0x20));
+  CloseHandle(this[1].base.vftable);
   _DAT_01279028 = 0;
+  hObject = this->hEvent;
   local_4 = 0xffffffff;
-  *(undefined ***)this = vftable;
-  CloseHandle(*(HANDLE *)(this + 0x1c));
-  Thread::ctor_dtor((Thread *)this);
+  (this->base).vftable = vftable;
+  CloseHandle(hObject);
+  Thread::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
 
 
 
-// 004d9820  Adept::SimThread::vf01
+// 004d9820  Adept::SimThread::SimLoop
 
-undefined4 __thiscall Adept::SimThread::vf01(SimThread *this)
+undefined4 __thiscall Adept::SimThread::SimLoop(SimThread *this)
 
 {
   int iVar1;
-  int iVar2;
-  int *piVar3;
-  int iVar4;
-  DWORD DVar5;
-  LPVOID pvVar6;
-  int iVar7;
+  uint uVar2;
+  int iVar3;
+  int *piVar4;
+  int iVar5;
+  DWORD DVar6;
+  LPVOID pvVar7;
+  int iVar8;
   
   iVar1 = *(int *)(DAT_01279050 + 0x1c);
-  iVar2 = *(int *)(DAT_01279050 + 0x24);
-  piVar3 = *(int **)(this + 0x24);
-  iVar7 = *(int *)(this + 0x14);
-  while (iVar7 == 0) {
-    DVar5 = WaitForSingleObject(*(HANDLE *)(this + 0x1c),0x1e);
-    if (DVar5 != 0x102) {
-      if (*(int *)(this + 0x14) != 0) break;
-      (**(code **)(*piVar3 + 0x5c))();
-      iVar7 = iVar2;
-      if (0 < iVar2) {
+  iVar3 = *(int *)(DAT_01279050 + 0x24);
+  piVar4 = (int *)this->field_24;
+  uVar2 = (this->base).base.field_14;
+  while (uVar2 == 0) {
+    DVar6 = WaitForSingleObject((this->base).hEvent,0x1e);
+    if (DVar6 != 0x102) {
+      if ((this->base).base.field_14 != 0) break;
+      (**(code **)(*piVar4 + 0x5c))();
+      iVar8 = iVar3;
+      if (0 < iVar3) {
         do {
           Queue_PushEventPair(&LAB_004d96f0,0);
-          iVar7 = iVar7 + -1;
-        } while (iVar7 != 0);
+          iVar8 = iVar8 + -1;
+        } while (iVar8 != 0);
       }
-      pvVar6 = TlsGetValue(DAT_01268e00);
-      if (pvVar6 != (LPVOID)0x0) {
+      pvVar7 = TlsGetValue(DAT_01268e00);
+      if (pvVar7 != (LPVOID)0x0) {
         Scheduler_RunUntilDeadline(0x3c23d70a);
       }
-      if (0 < iVar2) {
+      if (0 < iVar3) {
         do {
           WaitForSingleObject(*(HANDLE *)(iVar1 + 4),0xffffffff);
           EnterCriticalSection((LPCRITICAL_SECTION)(iVar1 + 0x20));
-          iVar4 = *(int *)(iVar1 + 0x18);
-          iVar7 = *(int *)(iVar1 + 0x1c);
+          iVar5 = *(int *)(iVar1 + 0x18);
+          iVar8 = *(int *)(iVar1 + 0x1c);
           LeaveCriticalSection((LPCRITICAL_SECTION)(iVar1 + 0x20));
-        } while (iVar4 != iVar7);
+        } while (iVar5 != iVar8);
       }
-      SetEvent(*(HANDLE *)(this + 0x20));
+      SetEvent((HANDLE)this->field_20);
     }
-    iVar7 = *(int *)(this + 0x14);
+    uVar2 = (this->base).base.field_14;
   }
   do {
-  } while (*(int *)(this + 0x14) == 0);
+  } while ((this->base).base.field_14 == 0);
   return 0;
 }
 
@@ -8075,19 +8131,19 @@ void RingBuffer_PushEntry(undefined4 *param_1,undefined4 *param_2)
 // 004d9b50  Generic::TriggeredThread::ctor_dtor
 
 TriggeredThread * __thiscall
-Generic::TriggeredThread::ctor_dtor(TriggeredThread *this,undefined4 param_2,undefined4 param_3)
+Generic::TriggeredThread::ctor_dtor(TriggeredThread *this,undefined4 param_2,int param_3)
 
 {
   HANDLE pvVar1;
   
-  Thread::ctor_dtor((Thread *)this,param_2);
-  *(undefined ***)this = vftable;
+  Thread::ctor_dtor(&this->base,param_2);
+  (this->base).vftable = vftable;
   pvVar1 = CreateEventA((LPSECURITY_ATTRIBUTES)0x0,0,0,(LPCSTR)0x0);
-  *(HANDLE *)(this + 0x1c) = pvVar1;
-  *(undefined ***)this = Adept::DecalThread::vftable;
-  *(undefined4 *)(this + 0x28) = param_3;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x24) = 0;
+  this->hEvent = pvVar1;
+  (this->base).vftable = Adept::DecalThread::vftable;
+  this[1].base.field_08 = param_3;
+  this[1].base.vftable = (void *)0x0;
+  this[1].base.field_04 = 0;
   return this;
 }
 
@@ -8098,9 +8154,12 @@ Generic::TriggeredThread::ctor_dtor(TriggeredThread *this,undefined4 param_2,und
 void __thiscall Generic::TriggeredThread::ctor_dtor(TriggeredThread *this)
 
 {
-  *(undefined ***)this = vftable;
-  CloseHandle(*(HANDLE *)(this + 0x1c));
-  Thread::ctor_dtor((Thread *)this);
+  HANDLE hObject;
+  
+  hObject = this->hEvent;
+  (this->base).vftable = vftable;
+  CloseHandle(hObject);
+  Thread::ctor_dtor(&this->base);
   return;
 }
 
@@ -8331,8 +8390,11 @@ void Event_SignalUnderLock(void)
 DecalThread * __thiscall Adept::DecalThread::vf00(DecalThread *this,byte param_2)
 
 {
-  *(undefined ***)this = Generic::TriggeredThread::vftable;
-  CloseHandle(*(HANDLE *)(this + 0x1c));
+  HANDLE hObject;
+  
+  hObject = (this->base).hEvent;
+  (this->base).base.vftable = Generic::TriggeredThread::vftable;
+  CloseHandle(hObject);
   Generic::Thread::ctor_dtor((Thread *)this);
   if ((param_2 & 1) != 0) {
     Mem_FreeOrRelease(this,DAT_011e86d8);
@@ -8349,24 +8411,24 @@ undefined4 __thiscall Adept::DecalThread::vf01(DecalThread *this)
 {
   DWORD DVar1;
   
-  if (*(int *)(this + 0x14) != 0) {
+  if ((this->base).base.field_14 != 0) {
     return 0;
   }
   do {
-    *(int *)(this + 0x20) = *(int *)(this + 0x20) + 1;
-    if (*(int *)(this + 0x20) == 6) {
-      *(undefined4 *)(this + 0x20) = 0;
+    this->field_20 = this->field_20 + 1;
+    if (this->field_20 == 6) {
+      this->field_20 = 0;
     }
-    DVar1 = WaitForSingleObject(*(HANDLE *)(this + 0x1c),0x21);
+    DVar1 = WaitForSingleObject((this->base).hEvent,0x21);
     if (DVar1 != 0x102) {
-      if (*(int *)(this + 0x14) != 0) {
+      if ((this->base).base.field_14 != 0) {
         return 0;
       }
-      if (*(int *)(this + 0x24) != 0) {
-        Event_SignalUnderLock(*(int *)(this + 0x24));
+      if (this->field_24 != 0) {
+        Event_SignalUnderLock(this->field_24);
       }
     }
-  } while (*(int *)(this + 0x14) == 0);
+  } while ((this->base).base.field_14 == 0);
   return 0;
 }
 
@@ -9558,13 +9620,13 @@ int __thiscall Adept::WSoundIO::vf05(undefined4 param_1,uint param_2,undefined4 
 
 // 004dbe30  Adept::WSoundIO::vf07
 
-undefined4 __thiscall Adept::WSoundIO::vf07(WSoundIO *this,int param_2,undefined4 *param_3)
+undefined4 __thiscall Adept::WSoundIO::vf07(WSoundIO *this,int param_2,int *param_3)
 
 {
-  if (param_2 == *(int *)(this + 4)) {
+  if (param_2 == this->field_04) {
     *(undefined1 *)((int)param_3 + 5) = 1;
     *(undefined1 *)(param_3 + 1) = 0;
-    *param_3 = *(undefined4 *)(this + 4);
+    *param_3 = this->field_04;
     wcsncpy_s((wchar_t *)((int)param_3 + 6),0x10,(wchar_t *)(AK::IAkLowLevelIO::vftable + 8),0x10);
     *(undefined2 *)(param_3 + 9) = 0;
     param_3[10] = 0xc;
@@ -10917,23 +10979,23 @@ undefined4 __thiscall Adept::WSoundIO::vf02(WSoundIO *this,int param_2)
   if ((*piVar1 == 0) && (iVar2 = IdTable_GetValue(), iVar2 != 0)) {
     Handle_DecRefAndClose();
   }
-  piVar3 = (int *)**(int **)(this + 0x18);
-  if (piVar3 != *(int **)(this + 0x18)) {
+  piVar3 = *(int **)this->list_head;
+  if (piVar3 != this->list_head) {
     do {
       if ((int *)piVar3[2] == piVar1) {
         piVar4 = (int *)*piVar3;
-        if (piVar3 != *(int **)(this + 0x18)) {
+        if (piVar3 != this->list_head) {
           *(int **)piVar3[1] = piVar4;
           *(int *)(*piVar3 + 4) = piVar3[1];
           Mem_FreeOrRelease(piVar3,DAT_011e86d8);
-          *(int *)(this + 0x1c) = *(int *)(this + 0x1c) + -1;
+          this->list_count = this->list_count + -1;
         }
       }
       else {
         piVar4 = (int *)*piVar3;
       }
       piVar3 = piVar4;
-    } while (piVar4 != *(int **)(this + 0x18));
+    } while (piVar4 != this->list_head);
   }
   Mem_FreeOrRelease(piVar1,DAT_011e86d8);
   return 1;
@@ -13828,7 +13890,7 @@ int * Sound_PostEventWithMaterial
   undefined4 local_4;
   
   piVar5 = (int *)0x0;
-  if (in_ECX[0xd] != (WSoundInstance)0x0) {
+  if (*(char *)((int)&in_ECX->index_0c + 1) != '\0') {
     piVar5 = (int *)Adept::WSoundInstance::ctor_dtor(in_ECX,4);
     uVar2 = param_3;
     if (param_3 == 0) {
@@ -13839,13 +13901,13 @@ int * Sound_PostEventWithMaterial
         Audio_ResetGameObjectParams(uVar2);
       }
       else {
-        if (*(int *)(in_ECX + 0x1c) == 0) {
+        if (in_ECX->field_1c == 0) {
           local_4 = 0;
           local_8 = 0;
           param_5 = 0;
         }
         else {
-          (**(code **)(**(int **)(in_ECX + 0x1c) + 8))(param_5 + 0x24,&local_4,&local_8,&param_5);
+          (**(code **)(*(int *)in_ECX->field_1c + 8))(param_5 + 0x24,&local_4,&local_8,&param_5);
         }
         uVar6 = local_4;
         uVar7 = local_8;
@@ -13922,33 +13984,34 @@ Adept::WSoundIO::vf00
 
 {
   WSoundIO *pWVar1;
-  int *piVar2;
-  int iVar3;
-  int iVar4;
-  undefined4 uVar5;
+  undefined4 uVar2;
+  int *piVar3;
+  void *pvVar4;
+  int iVar5;
+  void *pvVar6;
   WSoundIO *local_4;
   
-  uVar5 = param_2;
+  uVar2 = param_2;
   if (param_3 != (undefined4 *)0x0) {
     return 0x1f;
   }
   param_3 = param_2;
   local_4 = this;
-  piVar2 = (int *)RbTree_LowerBound(&param_2,&param_3);
-  iVar3 = *piVar2;
-  if (iVar3 == *(int *)(this + 0x38)) {
-    param_3 = (undefined4 *)uVar5;
-    piVar2 = (int *)RbTree_LowerBound(&local_4,&param_3);
-    iVar3 = *piVar2;
-    if (iVar3 == *(int *)(this + 0x28)) {
+  piVar3 = (int *)RbTree_LowerBound(&param_2,&param_3);
+  pvVar4 = (void *)*piVar3;
+  if (pvVar4 == this->list_head_38) {
+    param_3 = (undefined4 *)uVar2;
+    piVar3 = (int *)RbTree_LowerBound(&local_4,&param_3);
+    pvVar4 = (void *)*piVar3;
+    if (pvVar4 == this->list_head_28) {
       return 0x42;
     }
-    uVar5 = *(undefined4 *)(this + 0x20);
+    pvVar6 = this->hWin32_20;
   }
   else {
-    uVar5 = *(undefined4 *)(this + 0x30);
+    pvVar6 = this->hWin32_30;
   }
-  pWVar1 = *(WSoundIO **)(iVar3 + 0x10);
+  pWVar1 = *(WSoundIO **)((int)pvVar4 + 0x10);
   local_4 = pWVar1;
   param_3 = (undefined4 *)std::bad_alloc::ctor_dtor(0x20);
   if (param_3 == (undefined4 *)0x0) {
@@ -13956,23 +14019,23 @@ Adept::WSoundIO::vf00
   }
   else {
     *param_3 = 1;
-    param_3[1] = uVar5;
+    param_3[1] = pvVar6;
     param_3[2] = pWVar1;
     param_3[4] = 0;
     param_3[5] = 0;
     param_3[6] = 0;
   }
-  iVar3 = *(int *)(this + 0x18);
+  pvVar4 = this->list_head;
   param_2 = param_3;
-  iVar4 = std::bad_alloc::ctor_dtor(iVar3,*(undefined4 *)(iVar3 + 4),&param_2);
+  iVar5 = std::bad_alloc::ctor_dtor(pvVar4,*(undefined4 *)((int)pvVar4 + 4),&param_2);
   std::length_error::ctor_dtor(1);
-  *(int *)(iVar3 + 4) = iVar4;
-  **(int **)(iVar4 + 4) = iVar4;
-  uVar5 = *(undefined4 *)(this + 4);
+  *(int *)((int)pvVar4 + 4) = iVar5;
+  **(int **)(iVar5 + 4) = iVar5;
+  iVar5 = this->field_04;
   param_5[5] = param_3;
-  param_5[6] = uVar5;
-  *param_5 = *(undefined4 *)(local_4 + 8);
-  param_5[1] = *(undefined4 *)(local_4 + 0xc);
+  param_5[6] = iVar5;
+  *param_5 = *(undefined4 *)&local_4->field_0x8;
+  param_5[1] = local_4->tree_head;
   param_5[4] = 0;
   param_5[3] = 0;
   param_5[2] = 0;
@@ -14009,7 +14072,7 @@ Adept::WSoundIO::vf01(WSoundIO *this,int param_2,int param_3,undefined4 param_4,
   ExceptionList = &local_c;
   std::bad_alloc::ctor_dtor(param_2);
   piVar3 = (int *)Map_LookupWideStrKey(&param_2,&local_10);
-  if (*piVar3 == *(int *)(this + 0xc)) {
+  if ((void *)*piVar3 == this->tree_head) {
     if (local_10 != 0) {
       LVar4 = InterlockedDecrement((LONG *)(local_10 + -4));
       if (LVar4 == 0) {
@@ -14035,7 +14098,7 @@ Adept::WSoundIO::vf01(WSoundIO *this,int param_2,int param_3,undefined4 param_4,
   }
   param_2 = iVar6;
   Havok::hk_008f4910_dup(&param_2);
-  param_5[6] = *(int *)(this + 4);
+  param_5[6] = this->field_04;
   param_5[5] = iVar6;
   *param_5 = param_3;
   param_5[1] = 0;
@@ -14722,7 +14785,7 @@ void Audio_PauseAllSounds(void)
   ulong uVar3;
   WSoundInstance *in_ECX;
   
-  if (in_ECX[0xd] == (WSoundInstance)0x0) {
+  if (*(char *)((int)&in_ECX->index_0c + 1) == '\0') {
     return;
   }
   piVar1 = (int *)Adept::WSoundInstance::ctor_dtor(in_ECX,4);
@@ -14757,7 +14820,7 @@ void Audio_ResumeAll(void)
   ulong uVar3;
   WSoundInstance *in_ECX;
   
-  if (in_ECX[0xd] == (WSoundInstance)0x0) {
+  if (*(char *)((int)&in_ECX->index_0c + 1) == '\0') {
     return;
   }
   piVar1 = (int *)Adept::WSoundInstance::ctor_dtor(in_ECX,4);
@@ -14786,47 +14849,50 @@ void __thiscall Adept::WSoundManager::vf04(WSoundManager *this)
 
 {
   int iVar1;
-  WSoundInstance *pWVar2;
-  int *piVar3;
-  ulong uVar4;
+  bool bVar2;
+  WSoundInstance *pWVar3;
+  int *piVar4;
   ulong uVar5;
-  uint uVar6;
-  int iVar7;
+  ulong uVar6;
+  uint uVar7;
+  int iVar8;
   
-  iVar7 = 0;
+  iVar8 = 0;
   do {
-    iVar1 = iVar7 * 4;
-    uVar6 = *(uint *)(*(int *)(this + 0x28) + iVar1) & 0xffff;
-    if (((&g_HandleTable_check)[uVar6 * 2] == *(int *)(*(int *)(this + 0x28) + iVar1)) &&
-       ((&g_HandleTable)[uVar6 * 2] != 0)) {
+    iVar1 = iVar8 * 4;
+    uVar7 = *(uint *)((int)this->field_28 + iVar1) & 0xffff;
+    if (((&g_HandleTable_check)[uVar7 * 2] == *(int *)((int)this->field_28 + iVar1)) &&
+       ((&g_HandleTable)[uVar7 * 2] != 0)) {
       Audio_PostEventIfValid();
     }
     std::bad_alloc::ctor_dtor(&DAT_00f0d35c);
-    *(undefined1 *)(iVar7 + *(int *)(this + 0x38)) = 0;
-    pWVar2 = *(WSoundInstance **)(this + 0x48);
-    *(undefined4 *)(pWVar2 + iVar1) = 0;
-    iVar7 = iVar7 + 1;
-    *(undefined4 *)(iVar1 + *(int *)(this + 0x50)) = 0;
-  } while (iVar7 < 2);
-  *(undefined8 *)(this + 0x30) = 0;
-  if (this[0xd] == (WSoundManager)0x0) {
+    *(undefined1 *)(iVar8 + (int)this->field_38) = 0;
+    pWVar3 = this->field_48;
+    (&(pWVar3->base).vftable)[iVar8] = (void *)0x0;
+    iVar8 = iVar8 + 1;
+    *(undefined4 *)(iVar1 + (int)this->field_50) = 0;
+  } while (iVar8 < 2);
+  bVar2 = this->akSoundInit;
+  this->field_30[0] = 0;
+  this->field_30[1] = 0;
+  if (bVar2 == false) {
     return;
   }
-  piVar3 = (int *)WSoundInstance::ctor_dtor(pWVar2,4);
-  uVar4 = Audio_RegisterGameObjId();
-  if (uVar4 != 0xffffffff) {
-    Audio_ResetGameObjectParams(uVar4);
-    uVar5 = AK::SoundEngine::PostEvent
-                      (L"stop_all",uVar4,1,Audio_PostPlayEvent,piVar3,(AkCustomParamType *)0x0);
-    if (uVar5 != 0) {
-      Audio_SetStopEventName(0,uVar4);
+  piVar4 = (int *)WSoundInstance::ctor_dtor(pWVar3,4);
+  uVar5 = Audio_RegisterGameObjId();
+  if (uVar5 != 0xffffffff) {
+    Audio_ResetGameObjectParams(uVar5);
+    uVar6 = AK::SoundEngine::PostEvent
+                      (L"stop_all",uVar5,1,Audio_PostPlayEvent,piVar4,(AkCustomParamType *)0x0);
+    if (uVar6 != 0) {
+      Audio_SetStopEventName(0,uVar5);
       return;
     }
-    List_PushBackLocked(uVar4);
+    List_PushBackLocked(uVar5);
   }
                     /* WARNING: Could not recover jumptable at 0x004e20d1. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(*piVar3 + 0x1c))();
+  (**(code **)(*piVar4 + 0x1c))();
   return;
 }
 
@@ -16414,30 +16480,30 @@ void __thiscall Adept::WSoundIO::ctor_dtor(WSoundIO *this)
   ExceptionList = &local_c;
   *(undefined ***)this = vftable;
   local_4 = 3;
-  if (*(int *)(this + 4) != -1) {
-    Wwise::Table_CallIndexedHandler(*(int *)(this + 4),uVar3);
+  if (this->field_04 != -1) {
+    Wwise::Table_CallIndexedHandler(this->field_04,uVar3);
   }
-  Tree_DestroySubtree(*(undefined4 *)(*(int *)(this + 0xc) + 4));
-  *(int *)(*(int *)(this + 0xc) + 4) = *(int *)(this + 0xc);
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)*(undefined4 *)(this + 0xc) = *(undefined4 *)(this + 0xc);
-  *(int *)(*(int *)(this + 0xc) + 8) = *(int *)(this + 0xc);
-  piVar4 = (int *)**(int **)(this + 0x18);
-  if (piVar4 != *(int **)(this + 0x18)) {
+  Tree_DestroySubtree(*(undefined4 *)((int)this->tree_head + 4));
+  *(void **)((int)this->tree_head + 4) = this->tree_head;
+  this->field_10 = 0;
+  *(void **)this->tree_head = this->tree_head;
+  *(void **)((int)this->tree_head + 8) = this->tree_head;
+  piVar4 = *(int **)this->list_head;
+  if (piVar4 != this->list_head) {
     do {
       Mem_FreeOrRelease(piVar4[2],DAT_011e86d8);
       piVar1 = (int *)*piVar4;
-      if (piVar4 != *(int **)(this + 0x18)) {
+      if (piVar4 != this->list_head) {
         *(int **)piVar4[1] = piVar1;
         *(int *)(*piVar4 + 4) = piVar4[1];
         Mem_FreeOrRelease(piVar4,DAT_011e86d8);
-        *(int *)(this + 0x1c) = *(int *)(this + 0x1c) + -1;
+        this->list_count = this->list_count + -1;
       }
       piVar4 = piVar1;
-    } while (piVar1 != (int *)*(int *)(this + 0x18));
+    } while (piVar1 != this->list_head);
   }
-  piVar4 = (int *)**(int **)(this + 0x28);
-  if (piVar4 != *(int **)(this + 0x28)) {
+  piVar4 = *(int **)this->list_head_28;
+  if (piVar4 != this->list_head_28) {
     do {
       iVar2 = *(int *)((int)piVar4 + 0x10);
       if (iVar2 != 0) {
@@ -16451,10 +16517,10 @@ void __thiscall Adept::WSoundIO::ctor_dtor(WSoundIO *this)
       }
       piVar4 = (int *)std::out_of_range::ctor_dtor(local_10,piVar4);
       piVar4 = (int *)*piVar4;
-    } while (piVar4 != (int *)*(int *)(this + 0x28));
+    } while (piVar4 != this->list_head_28);
   }
-  piVar4 = (int *)**(int **)(this + 0x38);
-  if (piVar4 != *(int **)(this + 0x38)) {
+  piVar4 = *(int **)this->list_head_38;
+  if (piVar4 != this->list_head_38) {
     do {
       iVar2 = *(int *)((int)piVar4 + 0x10);
       if (iVar2 != 0) {
@@ -16468,32 +16534,32 @@ void __thiscall Adept::WSoundIO::ctor_dtor(WSoundIO *this)
       }
       piVar4 = (int *)std::out_of_range::ctor_dtor(local_10,piVar4);
       piVar4 = (int *)*piVar4;
-    } while (piVar4 != (int *)*(int *)(this + 0x38));
+    } while (piVar4 != this->list_head_38);
   }
-  if (*(HANDLE *)(this + 0x20) != (HANDLE)0xffffffff) {
-    CloseHandle(*(HANDLE *)(this + 0x20));
+  if (this->hWin32_20 != (HANDLE)0xffffffff) {
+    CloseHandle(this->hWin32_20);
   }
-  if (*(HANDLE *)(this + 0x30) != (HANDLE)0xffffffff) {
-    CloseHandle(*(HANDLE *)(this + 0x30));
+  if (this->hWin32_30 != (HANDLE)0xffffffff) {
+    CloseHandle(this->hWin32_30);
   }
   local_4._0_1_ = 2;
-  Tree_EraseRange(local_10,**(undefined4 **)(this + 0x38),*(undefined4 **)(this + 0x38));
-  Mem_FreeOrRelease(*(undefined4 *)(this + 0x38),DAT_011e86d8);
-  *(undefined4 *)(this + 0x38) = 0;
-  *(undefined4 *)(this + 0x3c) = 0;
+  Tree_EraseRange(local_10,*(undefined4 *)this->list_head_38,this->list_head_38);
+  Mem_FreeOrRelease(this->list_head_38,DAT_011e86d8);
+  this->list_head_38 = (void *)0x0;
+  this->field_3c = 0;
   local_4 = CONCAT31(local_4._1_3_,1);
-  Tree_EraseRange(local_10,**(undefined4 **)(this + 0x28),*(undefined4 **)(this + 0x28));
-  Mem_FreeOrRelease(*(undefined4 *)(this + 0x28),DAT_011e86d8);
-  *(undefined4 *)(this + 0x28) = 0;
-  *(undefined4 *)(this + 0x2c) = 0;
+  Tree_EraseRange(local_10,*(undefined4 *)this->list_head_28,this->list_head_28);
+  Mem_FreeOrRelease(this->list_head_28,DAT_011e86d8);
+  this->list_head_28 = (void *)0x0;
+  this->field_2c = 0;
   Obj_DeleteSelf();
-  Mem_FreeOrRelease(*(undefined4 *)(this + 0x18),DAT_011e86d8);
-  *(undefined4 *)(this + 0x18) = 0;
+  Mem_FreeOrRelease(this->list_head,DAT_011e86d8);
+  this->list_head = (void *)0x0;
   local_4 = 0xffffffff;
-  Tree_EraseRange(local_10,**(undefined4 **)(this + 0xc),*(undefined4 **)(this + 0xc));
-  Mem_FreeOrRelease(*(undefined4 *)(this + 0xc),DAT_011e86d8);
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
+  Tree_EraseRange(local_10,*(undefined4 *)this->tree_head,this->tree_head);
+  Mem_FreeOrRelease(this->tree_head,DAT_011e86d8);
+  this->tree_head = (void *)0x0;
+  this->field_10 = 0;
   ExceptionList = local_c;
   return;
 }
@@ -16662,8 +16728,7 @@ WSoundIO * __thiscall Adept::WSoundIO::ctor_dtor(WSoundIO *this)
 
 {
   uint uVar1;
-  int iVar2;
-  undefined4 uVar3;
+  void *pvVar2;
   undefined1 auStackY_a0 [128];
   void *local_c;
   undefined1 *puStack_8;
@@ -16675,37 +16740,37 @@ WSoundIO * __thiscall Adept::WSoundIO::ctor_dtor(WSoundIO *this)
   uVar1 = DAT_01106d90 ^ (uint)(auStackY_a0 + 0x84);
   ExceptionList = &local_c;
   *(undefined ***)this = vftable;
-  iVar2 = std::bad_alloc::ctor_dtor(uVar1);
-  *(int *)(this + 0xc) = iVar2;
-  *(undefined1 *)(iVar2 + 0x15) = 1;
-  *(int *)(*(int *)(this + 0xc) + 4) = *(int *)(this + 0xc);
-  *(undefined4 *)*(undefined4 *)(this + 0xc) = *(undefined4 *)(this + 0xc);
-  *(int *)(*(int *)(this + 0xc) + 8) = *(int *)(this + 0xc);
-  *(undefined4 *)(this + 0x10) = 0;
+  pvVar2 = (void *)std::bad_alloc::ctor_dtor(uVar1);
+  this->tree_head = pvVar2;
+  *(undefined1 *)((int)pvVar2 + 0x15) = 1;
+  *(void **)((int)this->tree_head + 4) = this->tree_head;
+  *(void **)this->tree_head = this->tree_head;
+  *(void **)((int)this->tree_head + 8) = this->tree_head;
+  this->field_10 = 0;
   local_4 = 0;
-  uVar3 = std::bad_alloc::ctor_dtor();
-  *(undefined4 *)(this + 0x18) = uVar3;
-  *(undefined4 *)(this + 0x1c) = 0;
+  pvVar2 = (void *)std::bad_alloc::ctor_dtor();
+  this->list_head = pvVar2;
+  this->list_count = 0;
   local_4._0_1_ = 1;
-  iVar2 = std::bad_alloc::ctor_dtor();
-  *(int *)(this + 0x28) = iVar2;
-  *(undefined1 *)(iVar2 + 0x15) = 1;
-  *(int *)(*(int *)(this + 0x28) + 4) = *(int *)(this + 0x28);
-  *(undefined4 *)*(undefined4 *)(this + 0x28) = *(undefined4 *)(this + 0x28);
-  *(int *)(*(int *)(this + 0x28) + 8) = *(int *)(this + 0x28);
-  *(undefined4 *)(this + 0x2c) = 0;
+  pvVar2 = (void *)std::bad_alloc::ctor_dtor();
+  this->list_head_28 = pvVar2;
+  *(undefined1 *)((int)pvVar2 + 0x15) = 1;
+  *(void **)((int)this->list_head_28 + 4) = this->list_head_28;
+  *(void **)this->list_head_28 = this->list_head_28;
+  *(void **)((int)this->list_head_28 + 8) = this->list_head_28;
+  this->field_2c = 0;
   local_4 = CONCAT31(local_4._1_3_,2);
-  iVar2 = std::bad_alloc::ctor_dtor();
-  *(int *)(this + 0x38) = iVar2;
-  *(undefined1 *)(iVar2 + 0x15) = 1;
-  *(int *)(*(int *)(this + 0x38) + 4) = *(int *)(this + 0x38);
-  *(undefined4 *)*(undefined4 *)(this + 0x38) = *(undefined4 *)(this + 0x38);
-  *(int *)(*(int *)(this + 0x38) + 8) = *(int *)(this + 0x38);
-  *(undefined4 *)(this + 0x3c) = 0;
-  *(undefined4 *)(this + 4) = 0xffffffff;
-  *(undefined4 *)(this + 0x20) = 0xffffffff;
-  *(undefined4 *)(this + 0x30) = 0xffffffff;
-  this[0x40] = (WSoundIO)0x0;
+  pvVar2 = (void *)std::bad_alloc::ctor_dtor();
+  this->list_head_38 = pvVar2;
+  *(undefined1 *)((int)pvVar2 + 0x15) = 1;
+  *(void **)((int)this->list_head_38 + 4) = this->list_head_38;
+  *(void **)this->list_head_38 = this->list_head_38;
+  *(void **)((int)this->list_head_38 + 8) = this->list_head_38;
+  this->field_3c = 0;
+  this->field_04 = -1;
+  this->hWin32_20 = (void *)0xffffffff;
+  this->hWin32_30 = (void *)0xffffffff;
+  this->field_40 = 0;
   ExceptionList = local_c;
   return this;
 }
@@ -16786,8 +16851,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_20 = (undefined **)0x1;
   Connect::ClassData::ctor_dtor(pCVar2,&local_24,DAT_01268cf0,8,0xc1,0,&PTR_00f1f9d4);
-  *(undefined ***)pCVar2 = Connect::NodeClassData::vftable;
-  *(code **)(pCVar2 + 0x20) = Factory_Create0xD8Object;
+  pCVar2->vftable = Connect::NodeClassData::vftable;
+  pCVar2[1].vftable = Factory_Create0xD8Object;
   local_4 = 0xffffffff;
   DAT_0127902c = pCVar2;
   if (local_24 != 0) {
@@ -16808,7 +16873,7 @@ void std::bad_alloc::ctor_dtor(void)
 void __thiscall Adept::WSoundManager::ctor_dtor(WSoundManager *this)
 
 {
-  LPCRITICAL_SECTION lpCriticalSection;
+  byte *lpCriticalSection;
   WSoundIO *pWVar1;
   void *pvVar2;
   uint uVar3;
@@ -16822,63 +16887,63 @@ void __thiscall Adept::WSoundManager::ctor_dtor(WSoundManager *this)
   local_c = ExceptionList;
   uVar3 = DAT_01106d90 ^ (uint)(auStack_12 + -0x12);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).vftable = vftable;
   local_4 = 10;
   List_ClearLocked_004df2e0(uVar3);
   List_ClearAndFree();
-  if (this[0xd] != (WSoundManager)0x0) {
+  if (this->akSoundInit != false) {
     AK::SoundEngine::Term();
   }
-  if (*(undefined4 **)(this + 0x14) != (undefined4 *)0x0) {
-    (**(code **)**(undefined4 **)(this + 0x14))();
+  if (this->field_14 != (undefined4 *)0x0) {
+    (*(code *)**(undefined4 **)this->field_14)();
   }
-  pWVar1 = *(WSoundIO **)(this + 0x10);
+  pWVar1 = this->field_10;
   if (pWVar1 != (WSoundIO *)0x0) {
     WSoundIO::ctor_dtor(pWVar1);
     Mem_FreeOrRelease(pWVar1,DAT_011e86d8);
   }
-  if (this[0xc] != (WSoundManager)0x0) {
-    if (*(int *)(this + 0x18) != -1) {
-      AK::MemoryMgr::DestroyPool(*(int *)(this + 0x18));
+  if (this->akMemInit != false) {
+    if (this->pool_id != -1) {
+      AK::MemoryMgr::DestroyPool(this->pool_id);
     }
     AK::MemoryMgr::Term();
   }
-  lpCriticalSection = (LPCRITICAL_SECTION)(this + 0xbc);
-  p_Stack_10 = lpCriticalSection;
-  EnterCriticalSection(lpCriticalSection);
+  lpCriticalSection = this->cs_bc;
+  p_Stack_10 = (LPCRITICAL_SECTION)lpCriticalSection;
+  EnterCriticalSection((LPCRITICAL_SECTION)lpCriticalSection);
   local_4._0_1_ = 0xb;
   List_DrainAndFree();
-  LeaveCriticalSection(lpCriticalSection);
+  LeaveCriticalSection((LPCRITICAL_SECTION)lpCriticalSection);
   DAT_01279030 = 0;
   local_4._0_1_ = 9;
-  DeleteCriticalSection((LPCRITICAL_SECTION)(this + 0xbc));
+  DeleteCriticalSection((LPCRITICAL_SECTION)this->cs_bc);
   Node_UnlinkAndDelete();
-  DeleteCriticalSection((LPCRITICAL_SECTION)(this + 0x90));
+  DeleteCriticalSection((LPCRITICAL_SECTION)this->cs_90);
   List_ClearAndFree();
-  Mem_FreeOrRelease(*(undefined4 *)(this + 0x84),DAT_011e86d8);
-  *(undefined4 *)(this + 0x84) = 0;
+  Mem_FreeOrRelease(this->field_84,DAT_011e86d8);
+  this->field_84 = (void *)0x0;
   local_4 = CONCAT31(local_4._1_3_,6);
-  DeleteCriticalSection((LPCRITICAL_SECTION)(this + 100));
-  Tree_EraseRange2(&p_Stack_10,**(undefined4 **)(this + 0x5c),*(undefined4 **)(this + 0x5c));
-  Mem_FreeOrRelease(*(undefined4 *)(this + 0x5c),DAT_011e86d8);
-  *(undefined4 *)(this + 0x5c) = 0;
-  *(undefined4 *)(this + 0x60) = 0;
-  if (*(int *)(this + 0x50) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x50),DAT_011e86d8);
+  DeleteCriticalSection((LPCRITICAL_SECTION)this->cs_64);
+  Tree_EraseRange2(&p_Stack_10,*(undefined4 *)this->tree_head,this->tree_head);
+  Mem_FreeOrRelease(this->tree_head,DAT_011e86d8);
+  this->tree_head = (void *)0x0;
+  this->field_60 = 0;
+  if (this->field_50 != (void *)0x0) {
+    Mem_FreeOrRelease(this->field_50,DAT_011e86d8);
   }
-  if (*(int *)(this + 0x48) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x48),DAT_011e86d8);
+  if (this->field_48 != (void *)0x0) {
+    Mem_FreeOrRelease(this->field_48,DAT_011e86d8);
   }
-  if (*(int *)(this + 0x40) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x40),DAT_011e86d8);
+  if (this->field_40 != (void *)0x0) {
+    Mem_FreeOrRelease(this->field_40,DAT_011e86d8);
   }
-  if (*(int *)(this + 0x38) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x38),DAT_011e86d8);
+  if (this->field_38 != (void *)0x0) {
+    Mem_FreeOrRelease(this->field_38,DAT_011e86d8);
   }
-  if (*(int *)(this + 0x28) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x28),DAT_011e86d8);
+  if (this->field_28 != (void *)0x0) {
+    Mem_FreeOrRelease(this->field_28,DAT_011e86d8);
   }
-  pvVar2 = *(void **)(this + 0x20);
+  pvVar2 = this->field_20;
   local_4 = local_4 & 0xffffff00;
   if (pvVar2 != (void *)0x0) {
     _eh_vector_destructor_iterator_(pvVar2,4,*(int *)((int)pvVar2 + -4),StrBuf_Release);
@@ -17110,19 +17175,19 @@ Adept::MainThread::ctor_dtor(MainThread *this,undefined4 param_2,undefined4 para
 
 {
   std::bad_alloc::ctor_dtor(param_2,param_3);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x24) = 0;
-  *(undefined4 *)(this + 0x2c) = 0;
-  *(undefined4 *)(this + 0x30) = 0;
-  *(undefined4 *)(this + 0x34) = 0;
-  *(undefined4 *)(this + 0x38) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x28) = 0;
-  *(undefined4 *)(this + 0x40) = 0;
-  *(undefined4 *)(this + 0x3c) = 0;
-  *(undefined4 *)(this + 0x48) = 0;
-  *(undefined4 *)(this + 0x44) = 0;
+  (this->base).vftable = vftable;
+  this->field_20 = (void *)0x0;
+  this->field_24 = 0;
+  this->field_2c = (void *)0x0;
+  this->field_30 = 0;
+  this->field_34 = 0;
+  this->field_38 = 0;
+  this->field_1c = 0;
+  this->field_28 = 0;
+  this->field_40 = 0;
+  this->field_3c = 0;
+  this->field_48 = 0;
+  this->field_44 = 0;
   DAT_01279050 = this;
   return this;
 }
@@ -17134,17 +17199,17 @@ Adept::MainThread::ctor_dtor(MainThread *this,undefined4 param_2,undefined4 para
 void __thiscall Adept::MainThread::ctor_dtor(MainThread *this)
 
 {
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x14) = 1;
+  (this->base).vftable = vftable;
+  (this->base).hThread = (void *)0x0;
+  (this->base).field_14 = 1;
   DAT_01279050 = 0;
-  if (*(int *)(this + 0x2c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x2c),DAT_011e86d8);
+  if (this->field_2c != (void *)0x0) {
+    Mem_FreeOrRelease(this->field_2c,DAT_011e86d8);
   }
-  if (*(int *)(this + 0x20) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x20),DAT_011e86d8);
+  if (this->field_20 != (void *)0x0) {
+    Mem_FreeOrRelease(this->field_20,DAT_011e86d8);
   }
-  Generic::Thread::ctor_dtor((Thread *)this);
+  Generic::Thread::ctor_dtor(&this->base);
   return;
 }
 
@@ -17253,31 +17318,33 @@ void __thiscall Adept::WSoundInstance::ctor_dtor(WSoundInstance *this)
   undefined4 *puVar1;
   LPCRITICAL_SECTION lpCriticalSection;
   undefined4 *puVar2;
-  uint uVar3;
+  int iVar3;
   uint uVar4;
-  int iVar5;
+  uint uVar5;
+  int iVar6;
   
-  iVar5 = 0;
-  *(undefined ***)this = vftable;
-  if (0 < *(int *)(this + 0x14)) {
+  iVar6 = 0;
+  iVar3 = this->count;
+  (this->base).vftable = vftable;
+  if (0 < iVar3) {
     do {
-      Mem_FreeOrRelease(*(undefined4 *)(*(int *)(this + 0x18) + iVar5 * 4),DAT_011e86d8);
-      iVar5 = iVar5 + 1;
-    } while (iVar5 < *(int *)(this + 0x14));
+      Mem_FreeOrRelease(*(undefined4 *)((int)this->items + iVar6 * 4),DAT_011e86d8);
+      iVar6 = iVar6 + 1;
+    } while (iVar6 < this->count);
   }
-  Mem_FreeOrRelease(*(undefined4 *)(this + 0x18),DAT_011e86d8);
-  uVar3 = *(uint *)(this + 4);
-  if (uVar3 >> 0x10 < 0xfff2) {
-    if ((uVar3 & 0x8000) == 0) {
-      uVar4 = (uVar3 & 0xffff) >> 0xd & 3;
-      uVar3 = uVar3 & 0x1fff;
+  Mem_FreeOrRelease(this->items,DAT_011e86d8);
+  uVar4 = *(uint *)&(this->base).field_0x4;
+  if (uVar4 >> 0x10 < 0xfff2) {
+    if ((uVar4 & 0x8000) == 0) {
+      uVar5 = (uVar4 & 0xffff) >> 0xd & 3;
+      uVar4 = uVar4 & 0x1fff;
     }
     else {
-      uVar4 = 4;
-      uVar3 = uVar3 & 0x7fff;
+      uVar5 = 4;
+      uVar4 = uVar4 & 0x7fff;
     }
-    lpCriticalSection = (LPCRITICAL_SECTION)(&DAT_011e8cd8)[uVar4];
-    puVar1 = (undefined4 *)(lpCriticalSection[1].LockCount + uVar3 * 8);
+    lpCriticalSection = (LPCRITICAL_SECTION)(&DAT_011e8cd8)[uVar5];
+    puVar1 = (undefined4 *)(lpCriticalSection[1].LockCount + uVar4 * 8);
     EnterCriticalSection(lpCriticalSection);
     *puVar1 = 0;
     puVar1[1] = 0;
@@ -17425,8 +17492,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01268cf0,8,0xc0,0,&PTR_00f1fbe8);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(code **)(pCVar1 + 0x20) = Adept::WSoundInstance::ctor_dtor;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = Adept::WSoundInstance::ctor_dtor;
   DAT_01279054 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -17475,9 +17542,9 @@ void Global_ReleaseObjectA(void)
 void __thiscall Adept::GameType::vf46(GameType *this)
 
 {
-  this[0x59] = (GameType)0x0;
-  this[0x5c] = (GameType)0x0;
-  this[0x5a] = (GameType)0x0;
+  this->byte_59 = 0;
+  this->byte_5c = 0;
+  this->byte_5a = 0;
   return;
 }
 
@@ -17520,13 +17587,13 @@ void __thiscall Adept::GameType::vf14(void)
 void __thiscall Adept::GameType::vf25(GameType *this)
 
 {
-  this[0x58] = (GameType)0x1;
-  this[0x59] = (GameType)0x1;
-  if (this[0x34] == (GameType)0x0) {
-    *(undefined8 *)(this + 0x50) = 0;
+  this->byte_58 = 1;
+  this->byte_59 = 1;
+  if (this->byte_34 == 0) {
+    this->field_50 = 0.0;
     return;
   }
-  *(double *)(this + 0x50) = (double)*(float *)(this + 0x38);
+  this->field_50 = (double)this->field_38;
   return;
 }
 
@@ -17540,8 +17607,8 @@ undefined4 __thiscall Adept::GameType::vf1A(GameType *this)
   char cVar1;
   undefined4 uVar2;
   
-  cVar1 = (**(code **)(*(int *)this + 0x8c))();
-  if ((cVar1 != '\0') || (uVar2 = 1, this[0x2c] != (GameType)0x1)) {
+  cVar1 = (**(code **)((int)(this->base).base.vftable + 0x8c))();
+  if ((cVar1 != '\0') || (uVar2 = 1, this->byte_2c != 1)) {
     uVar2 = 0;
   }
   return uVar2;
@@ -17566,7 +17633,7 @@ bool __thiscall Adept::GameType::vf15(GameType *this)
 {
   int iVar1;
   
-  iVar1 = (**(code **)(*(int *)this + 0x100))();
+  iVar1 = (**(code **)((int)(this->base).base.vftable + 0x100))();
   return iVar1 == 0;
 }
 
@@ -17579,7 +17646,7 @@ void __thiscall Adept::GameType::vf16(GameType *this)
 {
   int *piVar1;
   
-  piVar1 = (int *)(**(code **)(*(int *)this + 0x100))();
+  piVar1 = (int *)(**(code **)((int)(this->base).base.vftable + 0x100))();
   if (piVar1 == (int *)0x0) {
     return;
   }
@@ -17598,7 +17665,7 @@ void __thiscall Adept::GameType::vf17(GameType *this)
 {
   int *piVar1;
   
-  piVar1 = (int *)(**(code **)(*(int *)this + 0x100))();
+  piVar1 = (int *)(**(code **)((int)(this->base).base.vftable + 0x100))();
   if (piVar1 == (int *)0x0) {
     return;
   }
@@ -17617,7 +17684,7 @@ void __thiscall Adept::GameType::vf18(GameType *this)
 {
   int *piVar1;
   
-  piVar1 = (int *)(**(code **)(*(int *)this + 0x100))();
+  piVar1 = (int *)(**(code **)((int)(this->base).base.vftable + 0x100))();
   if (piVar1 == (int *)0x0) {
     return;
   }
@@ -17767,14 +17834,14 @@ void __thiscall Adept::GameType::vf22(GameType *this)
 {
   double dVar1;
   
-  if (this[0x34] != (GameType)0x0) {
-    dVar1 = *(double *)(this + 0x50) - *(double *)(DAT_0126deec + 0x40);
-    *(double *)(this + 0x50) = dVar1;
+  if (this->byte_34 != 0) {
+    dVar1 = this->field_50 - *(double *)(DAT_0126deec + 0x40);
+    this->field_50 = dVar1;
     if (dVar1 < 0.0) {
-      *(undefined8 *)(this + 0x50) = 0;
+      this->field_50 = 0.0;
     }
-    if ((this[0x34] != (GameType)0x0) && (*(double *)(this + 0x50) <= 0.0)) {
-      (**(code **)(*(int *)this + 0x98))(0);
+    if ((this->byte_34 != 0) && (this->field_50 <= 0.0)) {
+      (**(code **)((int)(this->base).base.vftable + 0x98))(0);
     }
   }
   return;
@@ -18094,32 +18161,32 @@ GameType * __thiscall Adept::GameType::ctor_dtor(GameType *this,undefined4 param
   puStack_8 = &LAB_00e33eb9;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  Receiver::ctor_dtor((Receiver *)this,param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x24) = 0;
-  *(undefined4 *)(this + 0x28) = 0;
+  Receiver::ctor_dtor(&this->base,param_2);
+  (this->base).base.vftable = vftable;
+  this->field_1c = (void *)0x0;
+  this->field_20 = 0;
+  this->handles_24 = (void *)0x0;
+  this->count_28 = 0;
   local_4 = 2;
   Obf_StoreEncodedValue(0);
   local_4 = CONCAT31(local_4._1_3_,3);
   Class_SetHandle(0xff);
-  *(undefined4 *)(this + 0x44) = 0;
-  *(undefined4 *)(this + 0x48) = 0;
+  this->handles_44 = (void *)0x0;
+  this->count_48 = 0;
   DAT_0127905c = this;
-  *(undefined8 *)(this + 0x50) = 0;
-  this[0x5b] = (GameType)0x0;
-  this[0x58] = (GameType)0x0;
-  this[0x59] = (GameType)0x0;
-  this[0x5c] = (GameType)0x0;
-  this[0x5a] = (GameType)0x0;
-  this[0x2c] = (GameType)0x0;
-  *(undefined4 *)(this + 0x30) = 0;
-  this[0x34] = (GameType)0x0;
-  *(undefined4 *)(this + 0x38) = 0;
-  *(undefined4 *)(this + 0x60) = 0x10;
-  this[0x68] = (GameType)0x0;
-  *(undefined4 *)(this + 0x40) = 0xff;
+  this->field_50 = 0.0;
+  this->byte_5b = 0;
+  this->byte_58 = 0;
+  this->byte_59 = 0;
+  this->byte_5c = 0;
+  this->byte_5a = 0;
+  this->byte_2c = 0;
+  this->field_30 = 0;
+  this->byte_34 = 0;
+  this->field_38 = 0.0;
+  this->field_60 = 0x10;
+  this->byte_68 = 0;
+  this->field_40 = 0xff;
   ExceptionList = local_c;
   return this;
 }
@@ -18201,7 +18268,7 @@ void __thiscall Adept::GameType::vf21(void)
 undefined4 __thiscall Adept::GameType::vf23(GameType *this)
 
 {
-  if ((this[0x58] == (GameType)0x0) && (this[0x59] != (GameType)0x0)) {
+  if ((this->byte_58 == 0) && (this->byte_59 != 0)) {
     return 1;
   }
   return 0;
@@ -18443,20 +18510,20 @@ void __thiscall Adept::GameType::vf4A(void)
 
 // 004e6f00  Adept::GameType::vf34
 
-undefined4 __thiscall Adept::GameType::vf34(GameType *this)
+int __thiscall Adept::GameType::vf34(GameType *this)
 
 {
-  return *(undefined4 *)(this + 0x48);
+  return this->count_48;
 }
 
 
 
 // 004e6f10  Adept::GameType::vf41
 
-undefined4 __thiscall Adept::GameType::vf41(GameType *this)
+int __thiscall Adept::GameType::vf41(GameType *this)
 
 {
-  return *(undefined4 *)(this + 0x28);
+  return this->count_28;
 }
 
 
@@ -18470,22 +18537,22 @@ void __thiscall Adept::GameType::vf49(GameType *this)
   uint uVar2;
   int iVar3;
   
-  iVar1 = *(int *)(this + 0x48);
+  iVar1 = this->count_48;
   iVar3 = 0;
-  *(undefined8 *)(this + 0x50) = 0;
-  this[0x58] = (GameType)0x0;
-  this[0x59] = (GameType)0x0;
+  this->field_50 = 0.0;
+  this->byte_58 = 0;
+  this->byte_59 = 0;
   if (0 < iVar1) {
     do {
-      uVar2 = *(uint *)(*(int *)(this + 0x44) + iVar3 * 4) & 0xffff;
-      if (((&g_HandleTable_check)[uVar2 * 2] == *(int *)(*(int *)(this + 0x44) + iVar3 * 4)) &&
+      uVar2 = *(uint *)((int)this->handles_44 + iVar3 * 4) & 0xffff;
+      if (((&g_HandleTable_check)[uVar2 * 2] == *(int *)((int)this->handles_44 + iVar3 * 4)) &&
          ((&g_HandleTable)[uVar2 * 2] != 0)) {
         ClearField0x54();
       }
       iVar3 = iVar3 + 1;
     } while (iVar3 < iVar1);
   }
-  this[0x5a] = (GameType)0x1;
+  this->byte_5a = 1;
   return;
 }
 
@@ -18593,7 +18660,7 @@ int __thiscall Adept::GameType::vf42(GameType *this,int param_2)
   uint *puVar1;
   uint uVar2;
   
-  puVar1 = (uint *)(*(int *)(this + 0x24) + param_2 * 4);
+  puVar1 = (uint *)((int)this->handles_24 + param_2 * 4);
   uVar2 = *puVar1 & 0xffff;
   if ((&g_HandleTable_check)[uVar2 * 2] == *puVar1) {
     return (&g_HandleTable)[uVar2 * 2] + 0x24;
@@ -18611,7 +18678,7 @@ int __thiscall Adept::GameType::vf43(GameType *this,int param_2)
   uint *puVar1;
   uint uVar2;
   
-  puVar1 = (uint *)(*(int *)(this + 0x24) + param_2 * 4);
+  puVar1 = (uint *)((int)this->handles_24 + param_2 * 4);
   uVar2 = *puVar1 & 0xffff;
   if ((&g_HandleTable_check)[uVar2 * 2] == *puVar1) {
     return (&g_HandleTable)[uVar2 * 2] + 0x38;
@@ -18750,15 +18817,15 @@ void __thiscall Adept::GameType::ctor_dtor(GameType *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStackY_b4 + 0x8c);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.vftable = vftable;
   iVar3 = 0;
   DAT_0127905c = 0;
-  iVar4 = *(int *)(this + 0x48);
+  iVar4 = this->count_48;
   local_4 = 4;
   if (0 < iVar4) {
     do {
-      uVar2 = *(uint *)(*(int *)(this + 0x44) + iVar3 * 4) & 0xffff;
-      if (((&g_HandleTable_check)[uVar2 * 2] == *(int *)(*(int *)(this + 0x44) + iVar3 * 4)) &&
+      uVar2 = *(uint *)((int)this->handles_44 + iVar3 * 4) & 0xffff;
+      if (((&g_HandleTable_check)[uVar2 * 2] == *(int *)((int)this->handles_44 + iVar3 * 4)) &&
          ((int *)(&g_HandleTable)[uVar2 * 2] != (int *)0x0)) {
         (**(code **)(*(int *)(&g_HandleTable)[uVar2 * 2] + 0x1c))(uVar1);
       }
@@ -18766,42 +18833,42 @@ void __thiscall Adept::GameType::ctor_dtor(GameType *this)
     } while (iVar3 < iVar4);
   }
   iVar4 = 0;
-  if (*(int *)(this + 0x48) != 0) {
-    Mem_FreeOrRelease(*(undefined4 *)(this + 0x44),DAT_011e86d8);
-    *(undefined4 *)(this + 0x44) = 0;
-    *(undefined4 *)(this + 0x48) = 0;
+  if (this->count_48 != 0) {
+    Mem_FreeOrRelease(this->handles_44,DAT_011e86d8);
+    this->handles_44 = (void *)0x0;
+    this->count_48 = 0;
   }
-  iVar3 = *(int *)(this + 0x28);
+  iVar3 = this->count_28;
   if (0 < iVar3) {
     do {
-      uVar1 = *(uint *)(*(int *)(this + 0x24) + iVar4 * 4) & 0xffff;
-      if (((&g_HandleTable_check)[uVar1 * 2] == *(int *)(*(int *)(this + 0x24) + iVar4 * 4)) &&
+      uVar1 = *(uint *)((int)this->handles_24 + iVar4 * 4) & 0xffff;
+      if (((&g_HandleTable_check)[uVar1 * 2] == *(int *)((int)this->handles_24 + iVar4 * 4)) &&
          ((int *)(&g_HandleTable)[uVar1 * 2] != (int *)0x0)) {
         (**(code **)(*(int *)(&g_HandleTable)[uVar1 * 2] + 0x1c))();
       }
       iVar4 = iVar4 + 1;
     } while (iVar4 < iVar3);
   }
-  if (*(int *)(this + 0x28) != 0) {
-    Mem_FreeOrRelease(*(undefined4 *)(this + 0x24),DAT_011e86d8);
-    *(undefined4 *)(this + 0x24) = 0;
-    *(undefined4 *)(this + 0x28) = 0;
+  if (this->count_28 != 0) {
+    Mem_FreeOrRelease(this->handles_24,DAT_011e86d8);
+    this->handles_24 = (void *)0x0;
+    this->count_28 = 0;
   }
   SoundBank_UnloadNonInit();
-  (**(code **)(**(int **)(this + 100) + 0x1c))();
-  if (*(int *)(this + 0x44) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x44),DAT_011e86d8);
+  (**(code **)(*(int *)this->field_64 + 0x1c))();
+  if (this->handles_44 != (void *)0x0) {
+    Mem_FreeOrRelease(this->handles_44,DAT_011e86d8);
   }
   local_4 = CONCAT31(local_4._1_3_,2);
   Obj_ClearPoisonAAAA_004eaa00();
-  if (*(int *)(this + 0x24) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x24),DAT_011e86d8);
+  if (this->handles_24 != (void *)0x0) {
+    Mem_FreeOrRelease(this->handles_24,DAT_011e86d8);
   }
-  if (*(int *)(this + 0x1c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x1c),DAT_011e86d8);
+  if (this->field_1c != (void *)0x0) {
+    Mem_FreeOrRelease(this->field_1c,DAT_011e86d8);
   }
   local_4 = 0xffffffff;
-  Receiver::ctor_dtor((Receiver *)this);
+  Receiver::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }

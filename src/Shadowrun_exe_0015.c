@@ -32,8 +32,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01277960,7,0x4a,2,&DAT_00f298fc);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_0057d830;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_0057d830;
   DAT_01279be0 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -52,9 +52,8 @@ void std::bad_alloc::ctor_dtor(void)
 void __thiscall Elemental::ConstantTable::ctor_dtor(ConstantTable *this)
 
 {
-  int iVar1;
-  void *pvVar2;
-  uint uVar3;
+  void *pvVar1;
+  uint uVar2;
   undefined1 auStack_12 [2];
   undefined1 local_10 [4];
   void *local_c;
@@ -63,36 +62,36 @@ void __thiscall Elemental::ConstantTable::ctor_dtor(ConstantTable *this)
   
   puStack_8 = &LAB_00e3a293;
   local_c = ExceptionList;
-  uVar3 = DAT_01106d90 ^ (uint)(auStack_12 + -0xe);
+  uVar2 = DAT_01106d90 ^ (uint)(auStack_12 + -0xe);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
-  iVar1 = *(int *)(this + 0x40);
+  *(undefined ***)&this->base = vftable;
+  pvVar1 = this->map_40;
   local_4 = 1;
-  if (iVar1 != 0) {
-    Tree_EraseRange(local_10,**(undefined4 **)(iVar1 + 4),*(undefined4 **)(iVar1 + 4));
-    Mem_FreeOrRelease(*(undefined4 *)(iVar1 + 4),DAT_011e86d8);
-    *(undefined4 *)(iVar1 + 4) = 0;
-    *(undefined4 *)(iVar1 + 8) = 0;
-    Mem_FreeOrRelease(iVar1,DAT_011e86d8);
+  if (pvVar1 != (void *)0x0) {
+    Tree_EraseRange(local_10,**(undefined4 **)((int)pvVar1 + 4),*(undefined4 **)((int)pvVar1 + 4));
+    Mem_FreeOrRelease(*(undefined4 *)((int)pvVar1 + 4),DAT_011e86d8);
+    *(undefined4 *)((int)pvVar1 + 4) = 0;
+    *(undefined4 *)((int)pvVar1 + 8) = 0;
+    Mem_FreeOrRelease(pvVar1,DAT_011e86d8);
   }
-  iVar1 = *(int *)(this + 0x54);
-  *(undefined4 *)(this + 0x40) = 0;
-  if (iVar1 != 0) {
-    Tree_EraseRange(local_10,**(undefined4 **)(iVar1 + 4),*(undefined4 **)(iVar1 + 4));
-    Mem_FreeOrRelease(*(undefined4 *)(iVar1 + 4),DAT_011e86d8);
-    *(undefined4 *)(iVar1 + 4) = 0;
-    *(undefined4 *)(iVar1 + 8) = 0;
-    Mem_FreeOrRelease(iVar1,DAT_011e86d8);
+  pvVar1 = this->map_54;
+  this->map_40 = (void *)0x0;
+  if (pvVar1 != (void *)0x0) {
+    Tree_EraseRange(local_10,**(undefined4 **)((int)pvVar1 + 4),*(undefined4 **)((int)pvVar1 + 4));
+    Mem_FreeOrRelease(*(undefined4 *)((int)pvVar1 + 4),DAT_011e86d8);
+    *(undefined4 *)((int)pvVar1 + 4) = 0;
+    *(undefined4 *)((int)pvVar1 + 8) = 0;
+    Mem_FreeOrRelease(pvVar1,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x54) = 0;
-  pvVar2 = *(void **)(this + 0x4c);
+  this->map_54 = (void *)0x0;
+  pvVar1 = this->strings_4c;
   local_4 = local_4 & 0xffffff00;
-  if (pvVar2 != (void *)0x0) {
-    _eh_vector_destructor_iterator_(pvVar2,4,*(int *)((int)pvVar2 + -4),StrBuf_Release);
-    Mem_FreeOrRelease((int)pvVar2 + -4,DAT_011e86d8);
+  if (pvVar1 != (void *)0x0) {
+    _eh_vector_destructor_iterator_(pvVar1,4,*(int *)((int)pvVar1 + -4),StrBuf_Release);
+    Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
   }
   local_4 = 0xffffffff;
-  Class_ClearTwoArraysRelease(uVar3);
+  Class_ClearTwoArraysRelease(uVar2);
   ExceptionList = local_c;
   return;
 }
@@ -139,11 +138,11 @@ int __thiscall Elemental::VolumeTexture::vf13(VolumeTexture *this)
 {
   int iVar1;
   
-  iVar1 = Texture_FourCCToBlockSize(*(undefined4 *)(this + 0x58));
-  iVar1 = (uint)*(ushort *)(this + 0x60) * (uint)*(ushort *)(this + 0x5e) *
-          (uint)*(ushort *)(this + 0x5c) * iVar1;
+  iVar1 = Texture_FourCCToBlockSize((this->base).fourcc);
+  iVar1 = (uint)(this->base).field_60 * (uint)(this->base).height * (uint)(this->base).width * iVar1
+  ;
   iVar1 = (int)(iVar1 + (iVar1 >> 0x1f & 7U)) >> 3;
-  if (*(short *)(this + 100) != 1) {
+  if ((this->base).field_64 != 1) {
     iVar1 = (int)((float)iVar1 * 1.142853);
   }
   return iVar1;
@@ -198,7 +197,7 @@ void __thiscall Elemental::VolumeTexture::vf12(void)
 VolumeTexture * __thiscall Elemental::VolumeTexture::vf00(VolumeTexture *this,byte param_2)
 
 {
-  *(undefined ***)this = vftable;
+  *(undefined ***)&this->base = vftable;
   std::bad_alloc::ctor_dtor();
   if ((param_2 & 1) != 0) {
     Mem_FreeOrRelease(this,DAT_011e86d8);
@@ -240,8 +239,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01279a70,7,0x59,0,&DAT_00f29974);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_0057db70;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_0057db70;
   DAT_01279be4 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -274,15 +273,13 @@ Elemental::VolumeTexture::vf01(VolumeTexture *this,int *param_2,undefined4 param
   if (*(int *)(iVar1 + 0xc) < 1) {
     (**(code **)(*param_2 + 0x18))(&param_4,4);
     if (0 < (int)param_2) {
-      piVar3 = (int *)(**(code **)(*(int *)this + 0x48))();
-      bVar4 = (char)*(undefined2 *)(this + 100) - (char)param_2;
-      *(int **)(this + 0x40) = piVar3;
+      piVar3 = (int *)(**(code **)(*(int *)&this->base + 0x48))();
+      bVar4 = (char)(this->base).field_64 - (char)param_2;
+      (this->base).field_40 = (uint)piVar3;
       (**(code **)(*piVar3 + 0x14))
-                (param_2,*(ushort *)(this + 0x5c) >> (bVar4 & 0x1f),
-                 *(ushort *)(this + 0x5e) >> (bVar4 & 0x1f),
-                 *(ushort *)(this + 0x60) >> (bVar4 & 0x1f),param_2,0,*(undefined4 *)(this + 0x58),1
-                );
-      (**(code **)(**(int **)(this + 0x40) + 0x1c))(this);
+                (param_2,(this->base).width >> (bVar4 & 0x1f),(this->base).height >> (bVar4 & 0x1f),
+                 (this->base).field_60 >> (bVar4 & 0x1f),param_2,0,(this->base).fourcc,1);
+      (**(code **)(*(int *)(this->base).field_40 + 0x1c))(this);
     }
   }
   return;
@@ -374,12 +371,12 @@ void __thiscall Elemental::DrawBucket::vf01(DrawBucket *this,undefined4 param_2)
   int iVar2;
   
   iVar2 = 0;
-  if (0 < *(int *)(this + 0xc)) {
+  if (0 < this->field_0c) {
     do {
-      iVar1 = *(int *)(*(int *)(this + 4) + iVar2 * 4);
-      (**(code **)(**(int **)(iVar1 + 0x38) + 0x4c))(param_2,iVar1,*(undefined4 *)(this + 0x10));
+      iVar1 = *(int *)((int)this->field_04 + iVar2 * 4);
+      (**(code **)(**(int **)(iVar1 + 0x38) + 0x4c))(param_2,iVar1,this->field_10);
       iVar2 = iVar2 + 1;
-    } while (iVar2 < *(int *)(this + 0xc));
+    } while (iVar2 < this->field_0c);
   }
   return;
 }
@@ -520,12 +517,12 @@ void Dtor_FreeMember0(void)
 
 // 0057e2d0  Elemental::DrawBucket::ctor_dtor
 
-DrawBucket * __thiscall Elemental::DrawBucket::ctor_dtor(DrawBucket *this,undefined4 param_2)
+DrawBucket * __thiscall Elemental::DrawBucket::ctor_dtor(DrawBucket *this,uint param_2)
 
 {
   int iVar1;
   uint uVar2;
-  int iVar3;
+  void *pvVar3;
   int iVar4;
   undefined1 auStack_e [2];
   void *local_c;
@@ -536,29 +533,30 @@ DrawBucket * __thiscall Elemental::DrawBucket::ctor_dtor(DrawBucket *this,undefi
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -0xe);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = param_2;
-  *(code **)(this + 0x14) = Sort_ByKeyInsertion;
+  this->vftable = vftable;
+  this->field_04 = (void *)0x0;
+  this->field_08 = 0;
+  this->field_0c = 0;
+  this->field_10 = param_2;
+  this->field_14 = Sort_ByKeyInsertion;
   local_4 = 0;
-  if (*(int *)(this + 8) != 5) {
-    iVar3 = std::bad_alloc::ctor_dtor(0x14,&DAT_011e86e0,uVar2);
-    if (*(int *)(this + 4) != 0) {
-      iVar4 = *(int *)(this + 8);
+  if (this->field_08 != 5) {
+    pvVar3 = (void *)std::bad_alloc::ctor_dtor(0x14,&DAT_011e86e0,uVar2);
+    if (this->field_04 != (void *)0x0) {
+      iVar4 = this->field_08;
       if (iVar4 < 6) goto joined_r0x0057e35c;
       iVar4 = 5;
       do {
         iVar1 = iVar4 * 4;
         iVar4 = iVar4 + -1;
-        *(undefined4 *)(iVar3 + iVar4 * 4) = *(undefined4 *)(*(int *)(this + 4) + -4 + iVar1);
+        *(undefined4 *)((int)pvVar3 + iVar4 * 4) = *(undefined4 *)((int)this->field_04 + iVar1 + -4)
+        ;
 joined_r0x0057e35c:
       } while (iVar4 != 0);
-      Mem_FreeOrRelease(*(undefined4 *)(this + 4),DAT_011e86d8);
+      Mem_FreeOrRelease(this->field_04,DAT_011e86d8);
     }
-    *(int *)(this + 4) = iVar3;
-    *(undefined4 *)(this + 8) = 5;
+    this->field_04 = pvVar3;
+    this->field_08 = 5;
   }
   ExceptionList = local_c;
   return this;
@@ -837,9 +835,9 @@ void Sort_ByDistanceKeys(int param_1,undefined4 param_2)
 DrawBucket * __thiscall Elemental::DrawBucket::vf00(DrawBucket *this,byte param_2)
 
 {
-  *(undefined ***)this = vftable;
-  if (*(int *)(this + 4) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 4),DAT_011e86d8);
+  this->vftable = vftable;
+  if (this->field_04 != (void *)0x0) {
+    Mem_FreeOrRelease(this->field_04,DAT_011e86d8);
   }
   if ((param_2 & 1) != 0) {
     Mem_FreeOrRelease(this,DAT_011e86d8);
@@ -971,7 +969,7 @@ void __thiscall Elemental::RasterizerElemental::ctor_dtor(RasterizerElemental *t
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).vftable = vftable;
   local_4 = 3;
   DAT_01279be8 = 0;
   TableRef_ReleaseEntry(uVar1);
@@ -982,7 +980,7 @@ void __thiscall Elemental::RasterizerElemental::ctor_dtor(RasterizerElemental *t
   local_4 = (uint)local_4._1_3_ << 8;
   TableRef_ReleaseEntry();
   local_4 = 0xffffffff;
-  DirectX::Rasterizer::ctor_dtor((Rasterizer *)this);
+  DirectX::Rasterizer::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -1022,7 +1020,7 @@ void __thiscall Elemental::RasterizerElemental::vf00(RasterizerElemental *this,i
         goto LAB_0057ed75;
       }
     }
-    uVar3 = D3DXGetVertexShaderProfile(*(undefined4 *)(this + 4));
+    uVar3 = D3DXGetVertexShaderProfile((this->base).field_04);
     std::bad_alloc::ctor_dtor(uVar3);
     cVar2 = Str_CompareBytes(&param_2,"vs_2_0");
     if (cVar2 != '\0') {
@@ -1046,7 +1044,7 @@ LAB_0057ed70:
         goto LAB_0057ed75;
       }
     }
-    uVar3 = D3DXGetPixelShaderProfile(*(undefined4 *)(this + 4));
+    uVar3 = D3DXGetPixelShaderProfile((this->base).field_04);
     std::bad_alloc::ctor_dtor(uVar3);
     cVar2 = Str_CompareBytes(&param_2,"ps_2_0");
     if (cVar2 != '\0') {
@@ -1074,7 +1072,7 @@ LAB_0057ed75:
     }
   }
 LAB_0057edb2:
-  DirectX::Rasterizer::vf00((Rasterizer *)this,iVar1);
+  DirectX::Rasterizer::vf00(&this->base,iVar1);
   ExceptionList = local_c;
   return;
 }
@@ -1169,7 +1167,8 @@ Elemental::RasterizerElemental::ctor_dtor
 {
   TestNode *pTVar1;
   uint uVar2;
-  LONG LVar3;
+  uint uVar3;
+  LONG LVar4;
   undefined1 auStackY_b4 [128];
   void *local_c;
   undefined1 *puStack_8;
@@ -1181,33 +1180,33 @@ Elemental::RasterizerElemental::ctor_dtor
   uVar2 = DAT_01106d90 ^ (uint)(auStackY_b4 + 0x8c);
   ExceptionList = &local_c;
   std::bad_alloc::ctor_dtor(param_2,param_3);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x24) = 0;
-  *(undefined4 *)(this + 0x28) = 0;
-  *(undefined4 *)(this + 0x2c) = 0;
-  *(undefined4 *)(this + 0x30) = 0;
-  pTVar1 = (TestNode *)(&g_HandleTable)[(*(uint *)(this + 0x2c) & 0xffff) * 2];
+  (this->base).vftable = vftable;
+  this->field_24 = 0;
+  this->field_28 = 0;
+  this->field_2c = 0;
+  this->field_30 = 0;
+  uVar3 = this->field_2c & 0xffff;
+  pTVar1 = (TestNode *)(&g_HandleTable)[uVar3 * 2];
   local_4 = 4;
-  if ((((&g_HandleTable_check)[(*(uint *)(this + 0x2c) & 0xffff) * 2] == *(int *)(this + 0x2c)) &&
-      (pTVar1 != (TestNode *)0x0)) &&
-     (LVar3 = InterlockedDecrement((LONG *)(pTVar1 + 0xc)), LVar3 == 0)) {
+  if ((((&g_HandleTable_check)[uVar3 * 2] == this->field_2c) && (pTVar1 != (TestNode *)0x0)) &&
+     (LVar4 = InterlockedDecrement((LONG *)(pTVar1 + 1)), LVar4 == 0)) {
     TestNode::vf07(pTVar1,uVar2);
   }
-  *(undefined4 *)(this + 0x2c) = 0;
-  pTVar1 = (TestNode *)(&g_HandleTable)[(*(uint *)(this + 0x24) & 0xffff) * 2];
-  if ((((&g_HandleTable_check)[(*(uint *)(this + 0x24) & 0xffff) * 2] == *(int *)(this + 0x24)) &&
-      (pTVar1 != (TestNode *)0x0)) &&
-     (LVar3 = InterlockedDecrement((LONG *)(pTVar1 + 0xc)), LVar3 == 0)) {
+  this->field_2c = 0;
+  uVar3 = this->field_24 & 0xffff;
+  pTVar1 = (TestNode *)(&g_HandleTable)[uVar3 * 2];
+  if ((((&g_HandleTable_check)[uVar3 * 2] == this->field_24) && (pTVar1 != (TestNode *)0x0)) &&
+     (LVar4 = InterlockedDecrement((LONG *)(pTVar1 + 1)), LVar4 == 0)) {
     TestNode::vf07(pTVar1,uVar2);
   }
-  *(undefined4 *)(this + 0x24) = 0;
-  pTVar1 = (TestNode *)(&g_HandleTable)[(*(uint *)(this + 0x28) & 0xffff) * 2];
-  if ((((&g_HandleTable_check)[(*(uint *)(this + 0x28) & 0xffff) * 2] == *(int *)(this + 0x28)) &&
-      (pTVar1 != (TestNode *)0x0)) &&
-     (LVar3 = InterlockedDecrement((LONG *)(pTVar1 + 0xc)), LVar3 == 0)) {
+  this->field_24 = 0;
+  uVar3 = this->field_28 & 0xffff;
+  pTVar1 = (TestNode *)(&g_HandleTable)[uVar3 * 2];
+  if ((((&g_HandleTable_check)[uVar3 * 2] == this->field_28) && (pTVar1 != (TestNode *)0x0)) &&
+     (LVar4 = InterlockedDecrement((LONG *)(pTVar1 + 1)), LVar4 == 0)) {
     TestNode::vf07(pTVar1,uVar2);
   }
-  *(undefined4 *)(this + 0x28) = 0;
+  this->field_28 = 0;
   DAT_01279be8 = this;
   ExceptionList = local_c;
   return this;
@@ -1236,33 +1235,34 @@ void __thiscall Elemental::RasterizerElemental::vf01(RasterizerElemental *this)
 
 {
   TestNode *pTVar1;
-  LONG LVar2;
+  uint uVar2;
+  LONG LVar3;
   
-  pTVar1 = (TestNode *)(&g_HandleTable)[(*(uint *)(this + 0x2c) & 0xffff) * 2];
-  if ((((&g_HandleTable_check)[(*(uint *)(this + 0x2c) & 0xffff) * 2] == *(int *)(this + 0x2c)) &&
-      (pTVar1 != (TestNode *)0x0)) &&
-     (LVar2 = InterlockedDecrement((LONG *)(pTVar1 + 0xc)), LVar2 == 0)) {
+  uVar2 = this->field_2c & 0xffff;
+  pTVar1 = (TestNode *)(&g_HandleTable)[uVar2 * 2];
+  if ((((&g_HandleTable_check)[uVar2 * 2] == this->field_2c) && (pTVar1 != (TestNode *)0x0)) &&
+     (LVar3 = InterlockedDecrement((LONG *)(pTVar1 + 1)), LVar3 == 0)) {
     TestNode::vf07(pTVar1);
   }
-  *(undefined4 *)(this + 0x2c) = 0;
-  pTVar1 = (TestNode *)(&g_HandleTable)[(*(uint *)(this + 0x24) & 0xffff) * 2];
-  if ((((&g_HandleTable_check)[(*(uint *)(this + 0x24) & 0xffff) * 2] == *(int *)(this + 0x24)) &&
-      (pTVar1 != (TestNode *)0x0)) &&
-     (LVar2 = InterlockedDecrement((LONG *)(pTVar1 + 0xc)), LVar2 == 0)) {
+  this->field_2c = 0;
+  uVar2 = this->field_24 & 0xffff;
+  pTVar1 = (TestNode *)(&g_HandleTable)[uVar2 * 2];
+  if ((((&g_HandleTable_check)[uVar2 * 2] == this->field_24) && (pTVar1 != (TestNode *)0x0)) &&
+     (LVar3 = InterlockedDecrement((LONG *)(pTVar1 + 1)), LVar3 == 0)) {
     TestNode::vf07(pTVar1);
   }
-  *(undefined4 *)(this + 0x24) = 0;
-  pTVar1 = (TestNode *)(&g_HandleTable)[(*(uint *)(this + 0x28) & 0xffff) * 2];
-  if ((((&g_HandleTable_check)[(*(uint *)(this + 0x28) & 0xffff) * 2] == *(int *)(this + 0x28)) &&
-      (pTVar1 != (TestNode *)0x0)) &&
-     (LVar2 = InterlockedDecrement((LONG *)(pTVar1 + 0xc)), LVar2 == 0)) {
+  this->field_24 = 0;
+  uVar2 = this->field_28 & 0xffff;
+  pTVar1 = (TestNode *)(&g_HandleTable)[uVar2 * 2];
+  if ((((&g_HandleTable_check)[uVar2 * 2] == this->field_28) && (pTVar1 != (TestNode *)0x0)) &&
+     (LVar3 = InterlockedDecrement((LONG *)(pTVar1 + 1)), LVar3 == 0)) {
     TestNode::vf07(pTVar1);
   }
-  *(undefined4 *)(this + 0x28) = 0;
+  this->field_28 = 0;
   if (DAT_01279898 != (int *)0x0) {
     (**(code **)(*DAT_01279898 + 8))(0xffffffff);
   }
-  DirectX::Rasterizer::vf01((Rasterizer *)this);
+  DirectX::Rasterizer::vf01(&this->base);
   return;
 }
 
@@ -1317,9 +1317,8 @@ int __thiscall Elemental::RasterizerElemental::vf0E(RasterizerElemental *this)
   uVar4 = Texture::ctor_dtor();
   Class_CacheSurfaceInfo(uVar3);
   Handle_AssignNodeRef(uVar4);
-  uVar1 = *(uint *)(this + 0x24) & 0xffff;
-  if (((&g_HandleTable_check)[uVar1 * 2] == *(uint *)(this + 0x24)) &&
-     ((&g_HandleTable)[uVar1 * 2] != 0)) {
+  uVar1 = this->field_24 & 0xffff;
+  if (((&g_HandleTable_check)[uVar1 * 2] == this->field_24) && ((&g_HandleTable)[uVar1 * 2] != 0)) {
     pDVar2 = (DXTexture *)Mem_AllocWithTlsHeap(8,DAT_0127968c);
     if (pDVar2 == (DXTexture *)0x0) {
       std::exception::exception((exception *)local_3c,&PTR_s_bad_allocation_010f33a4,1);
@@ -1682,150 +1681,155 @@ void __thiscall
 Elemental::DrawPrimitiveCommand::vf00(DrawPrimitiveCommand *this,undefined4 *param_2)
 
 {
-  uint uVar1;
-  int iVar2;
-  int iVar3;
+  uint *puVar1;
+  uint uVar2;
+  uint uVar3;
   int iVar4;
   int iVar5;
   int iVar6;
-  undefined4 *puVar7;
+  int iVar7;
   int iVar8;
+  undefined4 *puVar9;
+  int iVar10;
   
-  iVar3 = (int)param_2;
-  *(undefined4 *)(this + 0x2c) = *(undefined4 *)((int)param_2 + 0x27c);
-  iVar8 = *(int *)(this + 0x2c) + *(int *)(this + 0x28);
-  *(int *)(this + 0x30) = *(int *)(this + 0x28);
-  if (*(int *)((int)param_2 + 0x280) < iVar8) {
-    *(int *)((int)param_2 + 0x280) = iVar8;
+  iVar4 = (int)param_2;
+  (this->base).field_2c = *(uint *)((int)param_2 + 0x27c);
+  uVar2 = (this->base).field_28;
+  iVar10 = (this->base).field_2c + uVar2;
+  (this->base).field_30 = uVar2;
+  if (*(int *)((int)param_2 + 0x280) < iVar10) {
+    *(int *)((int)param_2 + 0x280) = iVar10;
   }
-  if (*(int *)((int)param_2 + 0x288) < iVar8) {
-    uVar1 = *(uint *)((int)param_2 + 0x280);
-    iVar6 = *(int *)((int)param_2 + 0x27c);
-    if (uVar1 != *(uint *)((int)param_2 + 0x288)) {
-      if ((int)uVar1 < 1) {
+  if (*(int *)((int)param_2 + 0x288) < iVar10) {
+    uVar2 = *(uint *)((int)param_2 + 0x280);
+    iVar7 = *(int *)((int)param_2 + 0x27c);
+    if (uVar2 != *(uint *)((int)param_2 + 0x288)) {
+      if ((int)uVar2 < 1) {
         Mem_FreeOrRelease(*(undefined4 *)((int)param_2 + 0x284),DAT_011e86d8);
         *(undefined4 *)((int)param_2 + 0x284) = 0;
       }
       else {
-        iVar4 = std::bad_alloc::ctor_dtor
-                          (-(uint)((int)((ulonglong)uVar1 * 8 >> 0x20) != 0) |
-                           (uint)((ulonglong)uVar1 * 8),&DAT_01279918);
+        iVar5 = std::bad_alloc::ctor_dtor
+                          (-(uint)((int)((ulonglong)uVar2 * 8 >> 0x20) != 0) |
+                           (uint)((ulonglong)uVar2 * 8),&DAT_01279918);
         if (*(int *)((int)param_2 + 0x284) != 0) {
-          iVar2 = *(int *)((int)param_2 + 0x288);
-          if (iVar6 < *(int *)((int)param_2 + 0x288)) {
-            iVar2 = iVar6;
+          iVar8 = *(int *)((int)param_2 + 0x288);
+          if (iVar7 < *(int *)((int)param_2 + 0x288)) {
+            iVar8 = iVar7;
           }
-          while (iVar2 != 0) {
-            iVar6 = *(int *)((int)param_2 + 0x284);
-            iVar5 = iVar2 + -1;
-            *(undefined4 *)(iVar4 + iVar5 * 8) = *(undefined4 *)(iVar6 + -8 + iVar2 * 8);
-            *(undefined4 *)(iVar4 + 4 + iVar5 * 8) = *(undefined4 *)(iVar6 + 4 + iVar5 * 8);
-            iVar2 = iVar5;
+          while (iVar8 != 0) {
+            iVar7 = *(int *)((int)param_2 + 0x284);
+            iVar6 = iVar8 + -1;
+            *(undefined4 *)(iVar5 + iVar6 * 8) = *(undefined4 *)(iVar7 + -8 + iVar8 * 8);
+            *(undefined4 *)(iVar5 + 4 + iVar6 * 8) = *(undefined4 *)(iVar7 + 4 + iVar6 * 8);
+            iVar8 = iVar6;
           }
           Mem_FreeOrRelease(*(undefined4 *)((int)param_2 + 0x284),DAT_011e86d8);
         }
-        *(int *)((int)param_2 + 0x284) = iVar4;
+        *(int *)((int)param_2 + 0x284) = iVar5;
       }
-      *(uint *)((int)param_2 + 0x288) = uVar1;
+      *(uint *)((int)param_2 + 0x288) = uVar2;
     }
   }
-  *(int *)((int)param_2 + 0x27c) = iVar8;
-  puVar7 = (undefined4 *)(*(int *)((int)param_2 + 0x284) + *(int *)(this + 0x24) * 8);
-  iVar8 = 0;
-  param_2 = (undefined4 *)(*(int *)((int)param_2 + 0x284) + *(int *)(this + 0x2c) * 8);
-  if (0 < *(int *)(this + 0x28)) {
+  *(int *)((int)param_2 + 0x27c) = iVar10;
+  puVar9 = (undefined4 *)(*(int *)((int)param_2 + 0x284) + (this->base).field_24 * 8);
+  iVar10 = 0;
+  param_2 = (undefined4 *)(*(int *)((int)param_2 + 0x284) + (this->base).field_2c * 8);
+  if (0 < (int)(this->base).field_28) {
     do {
-      iVar6 = Table_BinarySearchKey(puVar7[1]);
-      if (iVar6 == 0) {
-        *(int *)(this + 0x30) = *(int *)(this + 0x30) + -1;
+      iVar7 = Table_BinarySearchKey(puVar9[1]);
+      if (iVar7 == 0) {
+        puVar1 = &(this->base).field_30;
+        *puVar1 = *puVar1 - 1;
       }
       else {
-        *param_2 = *puVar7;
-        param_2[1] = puVar7[1];
+        *param_2 = *puVar9;
+        param_2[1] = puVar9[1];
         param_2 = param_2 + 2;
       }
-      iVar8 = iVar8 + 1;
-      puVar7 = puVar7 + 2;
-    } while (iVar8 < *(int *)(this + 0x28));
+      iVar10 = iVar10 + 1;
+      puVar9 = puVar9 + 2;
+    } while (iVar10 < (int)(this->base).field_28);
   }
-  if (*(int *)(this + 0x30) != *(int *)(this + 0x28)) {
-    iVar8 = *(int *)(this + 0x2c) + *(int *)(this + 0x30);
-    if (*(int *)(iVar3 + 0x280) < iVar8) {
-      *(int *)(iVar3 + 0x280) = iVar8;
+  uVar2 = (this->base).field_30;
+  if (uVar2 != (this->base).field_28) {
+    iVar10 = (this->base).field_2c + uVar2;
+    if (*(int *)(iVar4 + 0x280) < iVar10) {
+      *(int *)(iVar4 + 0x280) = iVar10;
     }
-    if (*(int *)(iVar3 + 0x288) < iVar8) {
-      uVar1 = *(uint *)(iVar3 + 0x280);
-      iVar6 = *(int *)(iVar3 + 0x27c);
-      if (uVar1 != *(uint *)(iVar3 + 0x288)) {
-        if (0 < (int)uVar1) {
-          iVar4 = std::bad_alloc::ctor_dtor
-                            (-(uint)((int)((ulonglong)uVar1 * 8 >> 0x20) != 0) |
-                             (uint)((ulonglong)uVar1 * 8),&DAT_01279918);
-          if (*(int *)(iVar3 + 0x284) != 0) {
-            iVar2 = *(int *)(iVar3 + 0x288);
-            if (iVar6 < *(int *)(iVar3 + 0x288)) {
-              iVar2 = iVar6;
+    if (*(int *)(iVar4 + 0x288) < iVar10) {
+      uVar2 = *(uint *)(iVar4 + 0x280);
+      iVar7 = *(int *)(iVar4 + 0x27c);
+      if (uVar2 != *(uint *)(iVar4 + 0x288)) {
+        if (0 < (int)uVar2) {
+          iVar5 = std::bad_alloc::ctor_dtor
+                            (-(uint)((int)((ulonglong)uVar2 * 8 >> 0x20) != 0) |
+                             (uint)((ulonglong)uVar2 * 8),&DAT_01279918);
+          if (*(int *)(iVar4 + 0x284) != 0) {
+            iVar8 = *(int *)(iVar4 + 0x288);
+            if (iVar7 < *(int *)(iVar4 + 0x288)) {
+              iVar8 = iVar7;
             }
-            while (iVar2 != 0) {
-              iVar6 = *(int *)(iVar3 + 0x284);
-              iVar5 = iVar2 + -1;
-              *(undefined4 *)(iVar4 + iVar5 * 8) = *(undefined4 *)(iVar6 + -8 + iVar2 * 8);
-              *(undefined4 *)(iVar4 + 4 + iVar5 * 8) = *(undefined4 *)(iVar6 + 4 + iVar5 * 8);
-              iVar2 = iVar5;
+            while (iVar8 != 0) {
+              iVar7 = *(int *)(iVar4 + 0x284);
+              iVar6 = iVar8 + -1;
+              *(undefined4 *)(iVar5 + iVar6 * 8) = *(undefined4 *)(iVar7 + -8 + iVar8 * 8);
+              *(undefined4 *)(iVar5 + 4 + iVar6 * 8) = *(undefined4 *)(iVar7 + 4 + iVar6 * 8);
+              iVar8 = iVar6;
             }
-            Mem_FreeOrRelease(*(undefined4 *)(iVar3 + 0x284),DAT_011e86d8);
+            Mem_FreeOrRelease(*(undefined4 *)(iVar4 + 0x284),DAT_011e86d8);
           }
-          *(int *)(iVar3 + 0x284) = iVar4;
-          *(uint *)(iVar3 + 0x288) = uVar1;
-          *(int *)(iVar3 + 0x27c) = iVar8;
+          *(int *)(iVar4 + 0x284) = iVar5;
+          *(uint *)(iVar4 + 0x288) = uVar2;
+          *(int *)(iVar4 + 0x27c) = iVar10;
           return;
         }
-        Mem_FreeOrRelease(*(undefined4 *)(iVar3 + 0x284),DAT_011e86d8);
-        *(undefined4 *)(iVar3 + 0x284) = 0;
-        *(uint *)(iVar3 + 0x288) = uVar1;
+        Mem_FreeOrRelease(*(undefined4 *)(iVar4 + 0x284),DAT_011e86d8);
+        *(undefined4 *)(iVar4 + 0x284) = 0;
+        *(uint *)(iVar4 + 0x288) = uVar2;
       }
     }
-    *(int *)(iVar3 + 0x27c) = iVar8;
+    *(int *)(iVar4 + 0x27c) = iVar10;
     return;
   }
-  iVar8 = *(int *)(this + 0x2c);
-  if (*(int *)(iVar3 + 0x280) < iVar8) {
-    *(int *)(iVar3 + 0x280) = iVar8;
+  uVar2 = (this->base).field_2c;
+  if (*(int *)(iVar4 + 0x280) < (int)uVar2) {
+    *(uint *)(iVar4 + 0x280) = uVar2;
   }
-  if (*(int *)(iVar3 + 0x288) < iVar8) {
-    uVar1 = *(uint *)(iVar3 + 0x280);
-    iVar6 = *(int *)(iVar3 + 0x27c);
-    if (uVar1 != *(uint *)(iVar3 + 0x288)) {
-      if ((int)uVar1 < 1) {
-        Mem_FreeOrRelease(*(undefined4 *)(iVar3 + 0x284),DAT_011e86d8);
-        *(undefined4 *)(iVar3 + 0x284) = 0;
+  if (*(int *)(iVar4 + 0x288) < (int)uVar2) {
+    uVar3 = *(uint *)(iVar4 + 0x280);
+    iVar10 = *(int *)(iVar4 + 0x27c);
+    if (uVar3 != *(uint *)(iVar4 + 0x288)) {
+      if ((int)uVar3 < 1) {
+        Mem_FreeOrRelease(*(undefined4 *)(iVar4 + 0x284),DAT_011e86d8);
+        *(undefined4 *)(iVar4 + 0x284) = 0;
       }
       else {
-        iVar4 = std::bad_alloc::ctor_dtor
-                          (-(uint)((int)((ulonglong)uVar1 * 8 >> 0x20) != 0) |
-                           (uint)((ulonglong)uVar1 * 8),&DAT_01279918);
-        if (*(int *)(iVar3 + 0x284) != 0) {
-          iVar2 = *(int *)(iVar3 + 0x288);
-          if (iVar6 < *(int *)(iVar3 + 0x288)) {
-            iVar2 = iVar6;
+        iVar7 = std::bad_alloc::ctor_dtor
+                          (-(uint)((int)((ulonglong)uVar3 * 8 >> 0x20) != 0) |
+                           (uint)((ulonglong)uVar3 * 8),&DAT_01279918);
+        if (*(int *)(iVar4 + 0x284) != 0) {
+          iVar5 = *(int *)(iVar4 + 0x288);
+          if (iVar10 < *(int *)(iVar4 + 0x288)) {
+            iVar5 = iVar10;
           }
-          while (iVar2 != 0) {
-            iVar6 = *(int *)(iVar3 + 0x284);
-            iVar5 = iVar2 + -1;
-            *(undefined4 *)(iVar4 + iVar5 * 8) = *(undefined4 *)(iVar6 + -8 + iVar2 * 8);
-            *(undefined4 *)(iVar4 + 4 + iVar5 * 8) = *(undefined4 *)(iVar6 + 4 + iVar5 * 8);
-            iVar2 = iVar5;
+          while (iVar5 != 0) {
+            iVar10 = *(int *)(iVar4 + 0x284);
+            iVar8 = iVar5 + -1;
+            *(undefined4 *)(iVar7 + iVar8 * 8) = *(undefined4 *)(iVar10 + -8 + iVar5 * 8);
+            *(undefined4 *)(iVar7 + 4 + iVar8 * 8) = *(undefined4 *)(iVar10 + 4 + iVar8 * 8);
+            iVar5 = iVar8;
           }
-          Mem_FreeOrRelease(*(undefined4 *)(iVar3 + 0x284),DAT_011e86d8);
+          Mem_FreeOrRelease(*(undefined4 *)(iVar4 + 0x284),DAT_011e86d8);
         }
-        *(int *)(iVar3 + 0x284) = iVar4;
+        *(int *)(iVar4 + 0x284) = iVar7;
       }
-      *(uint *)(iVar3 + 0x288) = uVar1;
+      *(uint *)(iVar4 + 0x288) = uVar3;
     }
   }
-  *(int *)(iVar3 + 0x27c) = iVar8;
-  *(undefined4 *)(this + 0x2c) = *(undefined4 *)(this + 0x24);
-  *(undefined4 *)(this + 0x30) = *(undefined4 *)(this + 0x28);
+  *(uint *)(iVar4 + 0x27c) = uVar2;
+  (this->base).field_2c = (this->base).field_24;
+  (this->base).field_30 = (this->base).field_28;
   return;
 }
 
@@ -3285,7 +3289,9 @@ void Dtor_FreeSubBuffer(void)
 void __thiscall Generic::TriggeredThread::ctor_dtor(TriggeredThread *this)
 
 {
-  uint uVar1;
+  void *pvVar1;
+  HANDLE hObject;
+  uint uVar2;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
@@ -3293,22 +3299,24 @@ void __thiscall Generic::TriggeredThread::ctor_dtor(TriggeredThread *this)
   
   puStack_8 = &LAB_00e3a5d3;
   local_c = ExceptionList;
-  uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -10);
+  uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -10);
   ExceptionList = &local_c;
-  *(undefined ***)this = gaia::gaiaThread::vftable;
+  (this->base).vftable = gaia::gaiaThread::vftable;
   local_4 = 1;
-  if (*(int *)(this + 0xc) != 0) {
-    Thread_WaitAndCloseHandle(uVar1);
+  if ((this->base).hThread != (void *)0x0) {
+    Thread_WaitAndCloseHandle(uVar2);
   }
-  CloseHandle(*(HANDLE *)(this + 0x20));
+  CloseHandle(this[1].base.vftable);
   DAT_01279c14 = 0;
-  if (*(int *)(this + 0x2c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x2c),DAT_011e86d8);
+  pvVar1 = this[1].base.hThread;
+  if (pvVar1 != (void *)0x0) {
+    Mem_FreeOrRelease(pvVar1,DAT_011e86d8);
   }
+  hObject = this->hEvent;
   local_4 = 0xffffffff;
-  *(undefined ***)this = vftable;
-  CloseHandle(*(HANDLE *)(this + 0x1c));
-  Thread::ctor_dtor((Thread *)this);
+  (this->base).vftable = vftable;
+  CloseHandle(hObject);
+  Thread::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -3337,8 +3345,7 @@ TriggeredThread * __thiscall Generic::TriggeredThread::ctor_dtor(TriggeredThread
   int iVar1;
   uint uVar2;
   HANDLE pvVar3;
-  int iVar4;
-  int iVar5;
+  void *pvVar4;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
@@ -3349,40 +3356,41 @@ TriggeredThread * __thiscall Generic::TriggeredThread::ctor_dtor(TriggeredThread
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -0x12);
   ExceptionList = &local_c;
-  Thread::ctor_dtor((Thread *)this,"AI Thread");
-  *(undefined ***)this = vftable;
+  Thread::ctor_dtor(&this->base,"AI Thread");
+  (this->base).vftable = vftable;
   pvVar3 = CreateEventA((LPSECURITY_ATTRIBUTES)0x0,0,0,(LPCSTR)0x0);
-  *(HANDLE *)(this + 0x1c) = pvVar3;
-  *(undefined ***)this = gaia::gaiaThread::vftable;
-  *(undefined4 *)(this + 0x24) = 0;
-  *(undefined4 *)(this + 0x28) = 0;
-  *(undefined4 *)(this + 0x2c) = 0;
-  *(undefined4 *)(this + 0x30) = 0;
+  this->hEvent = pvVar3;
+  (this->base).vftable = gaia::gaiaThread::vftable;
+  this[1].base.field_04 = 0;
+  this[1].base.field_08 = 0;
+  this[1].base.hThread = (void *)0x0;
+  this[1].base.threadId = 0;
   local_4 = 1;
   DAT_01279c14 = this;
   pvVar3 = CreateEventA((LPSECURITY_ATTRIBUTES)0x0,0,0,(LPCSTR)0x0);
-  *(HANDLE *)(this + 0x20) = pvVar3;
-  if (0x100 < *(int *)(this + 0x24)) {
-    *(undefined4 *)(this + 0x24) = 0x100;
+  this[1].base.vftable = pvVar3;
+  if (0x100 < (int)this[1].base.field_04) {
+    this[1].base.field_04 = 0x100;
   }
-  if (0x100 < *(int *)(this + 0x30)) {
-    iVar4 = std::bad_alloc::ctor_dtor(0x400,&DAT_011e86e0,uVar2);
-    if (*(int *)(this + 0x2c) != 0) {
-      iVar5 = *(int *)(this + 0x30);
-      if (iVar5 < 0x101) goto joined_r0x005826fc;
-      iVar5 = 0x100;
+  if (0x100 < (int)this[1].base.threadId) {
+    pvVar4 = (void *)std::bad_alloc::ctor_dtor(0x400,&DAT_011e86e0,uVar2);
+    if (this[1].base.hThread != (void *)0x0) {
+      uVar2 = this[1].base.threadId;
+      if ((int)uVar2 < 0x101) goto joined_r0x005826fc;
+      uVar2 = 0x100;
       do {
-        iVar1 = iVar5 * 4;
-        iVar5 = iVar5 + -1;
-        *(undefined4 *)(iVar4 + iVar5 * 4) = *(undefined4 *)(*(int *)(this + 0x2c) + -4 + iVar1);
+        iVar1 = uVar2 * 4;
+        uVar2 = uVar2 - 1;
+        *(undefined4 *)((int)pvVar4 + uVar2 * 4) =
+             *(undefined4 *)((int)this[1].base.hThread + iVar1 + -4);
 joined_r0x005826fc:
-      } while (iVar5 != 0);
-      Mem_FreeOrRelease(*(undefined4 *)(this + 0x2c),DAT_011e86d8);
+      } while (uVar2 != 0);
+      Mem_FreeOrRelease(this[1].base.hThread,DAT_011e86d8);
     }
-    *(int *)(this + 0x2c) = iVar4;
-    *(undefined4 *)(this + 0x30) = 0x100;
+    this[1].base.hThread = pvVar4;
+    this[1].base.threadId = 0x100;
   }
-  *(undefined4 *)(this + 0x28) = 0x100;
+  this[1].base.field_08 = 0x100;
   ExceptionList = local_c;
   return this;
 }
@@ -3507,13 +3515,13 @@ undefined4 __thiscall gaia::gaiaThread::vf01(gaiaThread *this)
   DWORD DVar1;
   int iVar2;
   
-  if (*(int *)(this + 0x14) != 0) {
+  if ((this->base).base.field_14 != 0) {
     return 0;
   }
   do {
-    DVar1 = WaitForSingleObject(*(HANDLE *)(this + 0x1c),0x1e);
+    DVar1 = WaitForSingleObject((this->base).hEvent,0x1e);
     if (DVar1 != 0x102) {
-      if (*(int *)(this + 0x14) != 0) {
+      if ((this->base).base.field_14 != 0) {
         return 0;
       }
       std::bad_alloc::ctor_dtor();
@@ -3521,15 +3529,15 @@ undefined4 __thiscall gaia::gaiaThread::vf01(gaiaThread *this)
       Global_SetDc4Value(3);
       (**(code **)(*DAT_0127905c + 0x1d8))();
       iVar2 = 0;
-      if (0 < *(int *)(this + 0x24)) {
+      if (0 < (int)this->field_24) {
         do {
-          (**(code **)(**(int **)(*(int *)(this + 0x2c) + iVar2 * 4) + 200))();
+          (**(code **)(**(int **)(this->field_2c + iVar2 * 4) + 200))();
           iVar2 = iVar2 + 1;
-        } while (iVar2 < *(int *)(this + 0x24));
+        } while (iVar2 < (int)this->field_24);
       }
-      SetEvent(*(HANDLE *)(this + 0x20));
+      SetEvent((HANDLE)this->field_20);
     }
-  } while (*(int *)(this + 0x14) == 0);
+  } while ((this->base).base.field_14 == 0);
   return 0;
 }
 
@@ -3972,127 +3980,129 @@ undefined4 __thiscall gaia::PathManager::vf01(PathManager *this)
 
 {
   int *piVar1;
-  LPCRITICAL_SECTION p_Var2;
-  int iVar3;
-  int *piVar4;
+  undefined1 *lpCriticalSection;
+  byte *lpCriticalSection_00;
+  uint uVar2;
+  int *piVar3;
+  HANDLE hHandle;
   undefined4 *_Dst;
-  AIMap_PositionInfo *pAVar5;
+  AIMap_PositionInfo *pAVar4;
   void *_Dst_00;
-  rsize_t rVar6;
-  int iVar7;
+  rsize_t rVar5;
+  int iVar6;
   
-  iVar3 = *(int *)(this + 0x14);
+  uVar2 = (this->base).base.field_14;
   do {
-    if (iVar3 != 0) {
+    if (uVar2 != 0) {
       return 0;
     }
-    if ((DAT_010f33f0 != '\0') && (*(int *)(this + 0xc) != 0)) {
-      WaitForSingleObject(*(HANDLE *)(this + 0x1c),0xffffffff);
+    if ((DAT_010f33f0 != '\0') && ((this->base).base.hThread != (void *)0x0)) {
+      WaitForSingleObject((this->base).hEvent,0xffffffff);
     }
-    if (*(int *)(this + 0x14) != 0) {
+    if ((this->base).base.field_14 != 0) {
       return 1;
     }
-    EnterCriticalSection((LPCRITICAL_SECTION)(this + 0x30));
-    piVar4 = *(int **)(*(int *)(this + 0x24) + 4);
-    if (piVar4 != *(int **)(*(int *)(this + 0x24) + 8)) {
+    EnterCriticalSection((LPCRITICAL_SECTION)&this->field_0x30);
+    piVar3 = *(int **)(this->field_24 + 4);
+    if (piVar3 != *(int **)(this->field_24 + 8)) {
       do {
-        iVar3 = *piVar4;
-        if (iVar3 != 0) {
+        iVar6 = *piVar3;
+        if (iVar6 != 0) {
           CriticalSectionPair_Dtor();
-          Mem_FreeOrRelease(iVar3,DAT_011e86d8);
+          Mem_FreeOrRelease(iVar6,DAT_011e86d8);
         }
-        iVar3 = *(int *)(this + 0x24);
-        iVar7 = *(int *)(iVar3 + 8) - (int)(piVar4 + 1) >> 2;
-        if (0 < iVar7) {
-          rVar6 = iVar7 * 4;
-          memmove_s(piVar4,rVar6,piVar4 + 1,rVar6);
+        uVar2 = this->field_24;
+        iVar6 = *(int *)(uVar2 + 8) - (int)(piVar3 + 1) >> 2;
+        if (0 < iVar6) {
+          rVar5 = iVar6 * 4;
+          memmove_s(piVar3,rVar5,piVar3 + 1,rVar5);
         }
-        piVar1 = (int *)(iVar3 + 8);
+        piVar1 = (int *)(uVar2 + 8);
         *piVar1 = *piVar1 + -4;
-      } while (piVar4 != *(int **)(*(int *)(this + 0x24) + 8));
+      } while (piVar3 != *(int **)(this->field_24 + 8));
     }
-    LeaveCriticalSection((LPCRITICAL_SECTION)(this + 0x30));
-    EnterCriticalSection((LPCRITICAL_SECTION)(this + 0x48));
-    piVar4 = *(int **)(*(int *)(this + 0x2c) + 4);
-    if (piVar4 != *(int **)(*(int *)(this + 0x2c) + 8)) {
+    LeaveCriticalSection((LPCRITICAL_SECTION)&this->field_0x30);
+    EnterCriticalSection((LPCRITICAL_SECTION)this->cs);
+    piVar3 = *(int **)(this->field_2c + 4);
+    if (piVar3 != *(int **)(this->field_2c + 8)) {
       do {
-        iVar3 = *piVar4;
-        if (iVar3 != 0) {
+        iVar6 = *piVar3;
+        if (iVar6 != 0) {
           gaia_AIMap_Dtor();
-          Mem_FreeOrRelease(iVar3,DAT_011e86d8);
+          Mem_FreeOrRelease(iVar6,DAT_011e86d8);
         }
-        iVar3 = *(int *)(this + 0x2c);
-        iVar7 = *(int *)(iVar3 + 8) - (int)(piVar4 + 1) >> 2;
-        if (0 < iVar7) {
-          rVar6 = iVar7 * 4;
-          memmove_s(piVar4,rVar6,piVar4 + 1,rVar6);
+        uVar2 = this->field_2c;
+        iVar6 = *(int *)(uVar2 + 8) - (int)(piVar3 + 1) >> 2;
+        if (0 < iVar6) {
+          rVar5 = iVar6 * 4;
+          memmove_s(piVar3,rVar5,piVar3 + 1,rVar5);
         }
-        piVar1 = (int *)(iVar3 + 8);
+        piVar1 = (int *)(uVar2 + 8);
         *piVar1 = *piVar1 + -4;
-      } while (piVar4 != *(int **)(*(int *)(this + 0x2c) + 8));
+      } while (piVar3 != *(int **)(this->field_2c + 8));
     }
-    LeaveCriticalSection((LPCRITICAL_SECTION)(this + 0x48));
-    iVar3 = *(int *)(*(int *)(this + 0x20) + 4);
-    if ((iVar3 == 0) || (*(int *)(*(int *)(this + 0x20) + 8) - iVar3 >> 2 == 0)) {
-      iVar3 = *(int *)(*(int *)(this + 0x28) + 4);
-      if ((iVar3 != 0) && (*(int *)(*(int *)(this + 0x28) + 8) - iVar3 >> 2 != 0))
-      goto LAB_00583d1f;
-      if (*(int *)(this + 0xc) != 0) {
-        this[0x61] = (PathManager)0x0;
-        WaitForSingleObject(*(HANDLE *)(this + 0x1c),0xfa);
+    LeaveCriticalSection((LPCRITICAL_SECTION)this->cs);
+    iVar6 = *(int *)(this->field_20 + 4);
+    if ((iVar6 == 0) || (*(int *)(this->field_20 + 8) - iVar6 >> 2 == 0)) {
+      iVar6 = *(int *)(this->field_28 + 4);
+      if ((iVar6 != 0) && (*(int *)(this->field_28 + 8) - iVar6 >> 2 != 0)) goto LAB_00583d1f;
+      if ((this->base).base.hThread != (void *)0x0) {
+        hHandle = (this->base).hEvent;
+        this->field_61 = false;
+        WaitForSingleObject(hHandle,0xfa);
       }
     }
     else {
 LAB_00583d1f:
-      p_Var2 = (LPCRITICAL_SECTION)(this + 0x30);
-      EnterCriticalSection(p_Var2);
-      iVar3 = *(int *)(this + 0x20);
-      _Dst = *(undefined4 **)(iVar3 + 4);
-      if ((_Dst == (undefined4 *)0x0) || (*(int *)(iVar3 + 8) - (int)_Dst >> 2 == 0)) {
-        LeaveCriticalSection(p_Var2);
+      lpCriticalSection = &this->field_0x30;
+      EnterCriticalSection((LPCRITICAL_SECTION)lpCriticalSection);
+      uVar2 = this->field_20;
+      _Dst = *(undefined4 **)(uVar2 + 4);
+      if ((_Dst == (undefined4 *)0x0) || (*(int *)(uVar2 + 8) - (int)_Dst >> 2 == 0)) {
+        LeaveCriticalSection((LPCRITICAL_SECTION)lpCriticalSection);
       }
       else {
-        pAVar5 = (AIMap_PositionInfo *)*_Dst;
-        iVar7 = *(int *)(iVar3 + 8) - (int)(_Dst + 1) >> 2;
-        if (0 < iVar7) {
-          rVar6 = iVar7 * 4;
-          memmove_s(_Dst,rVar6,_Dst + 1,rVar6);
+        pAVar4 = (AIMap_PositionInfo *)*_Dst;
+        iVar6 = *(int *)(uVar2 + 8) - (int)(_Dst + 1) >> 2;
+        if (0 < iVar6) {
+          rVar5 = iVar6 * 4;
+          memmove_s(_Dst,rVar5,_Dst + 1,rVar5);
         }
-        *(int *)(iVar3 + 8) = *(int *)(iVar3 + 8) + -4;
+        *(int *)(uVar2 + 8) = *(int *)(uVar2 + 8) + -4;
         w_EnterCriticalSection();
-        LeaveCriticalSection(p_Var2);
+        LeaveCriticalSection((LPCRITICAL_SECTION)lpCriticalSection);
         ThreadCtx_BeginSection();
-        this[0x61] = (PathManager)0x1;
+        this->field_61 = true;
         Table_InitSlots();
         ::w_LeaveCriticalSection();
-        AIMap_PositionInfo::ctor_dtor(pAVar5);
+        AIMap_PositionInfo::ctor_dtor(pAVar4);
         ::w_LeaveCriticalSection();
       }
-      p_Var2 = (LPCRITICAL_SECTION)(this + 0x48);
-      EnterCriticalSection(p_Var2);
-      iVar3 = *(int *)(this + 0x28);
-      _Dst_00 = *(void **)(iVar3 + 4);
-      if ((_Dst_00 == (void *)0x0) || (*(int *)(iVar3 + 8) - (int)_Dst_00 >> 2 == 0)) {
-        LeaveCriticalSection(p_Var2);
+      lpCriticalSection_00 = this->cs;
+      EnterCriticalSection((LPCRITICAL_SECTION)lpCriticalSection_00);
+      uVar2 = this->field_28;
+      _Dst_00 = *(void **)(uVar2 + 4);
+      if ((_Dst_00 == (void *)0x0) || (*(int *)(uVar2 + 8) - (int)_Dst_00 >> 2 == 0)) {
+        LeaveCriticalSection((LPCRITICAL_SECTION)lpCriticalSection_00);
       }
       else {
-        iVar7 = *(int *)(iVar3 + 8) - ((int)_Dst_00 + 4) >> 2;
-        if (0 < iVar7) {
-          rVar6 = iVar7 * 4;
-          memmove_s(_Dst_00,rVar6,(void *)((int)_Dst_00 + 4),rVar6);
+        iVar6 = *(int *)(uVar2 + 8) - ((int)_Dst_00 + 4) >> 2;
+        if (0 < iVar6) {
+          rVar5 = iVar6 * 4;
+          memmove_s(_Dst_00,rVar5,(void *)((int)_Dst_00 + 4),rVar5);
         }
-        *(int *)(iVar3 + 8) = *(int *)(iVar3 + 8) + -4;
+        *(int *)(uVar2 + 8) = *(int *)(uVar2 + 8) + -4;
         w_EnterCriticalSection();
-        LeaveCriticalSection(p_Var2);
+        LeaveCriticalSection((LPCRITICAL_SECTION)lpCriticalSection_00);
         ThreadCtx_EnterLocked();
-        this[0x61] = (PathManager)0x1;
+        this->field_61 = true;
         Obj_ResetDefaults();
         ::w_LeaveCriticalSection();
         Class_UpdateTimers();
         ::w_LeaveCriticalSection();
       }
     }
-    iVar3 = *(int *)(this + 0x14);
+    uVar2 = (this->base).base.field_14;
   } while( true );
 }
 
@@ -4189,14 +4199,14 @@ void std::bad_alloc::ctor_dtor(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   Generic::Thread::ctor_dtor(in_ECX,"Path Manager");
-  *(undefined ***)in_ECX = Generic::TriggeredThread::vftable;
+  in_ECX->vftable = Generic::TriggeredThread::vftable;
   pvVar1 = CreateEventA((LPSECURITY_ATTRIBUTES)0x0,0,0,(LPCSTR)0x0);
-  *(HANDLE *)(in_ECX + 0x1c) = pvVar1;
-  *(undefined ***)in_ECX = gaia::PathManager::vftable;
+  *(HANDLE *)((int)&in_ECX[1].vftable + 2) = pvVar1;
+  in_ECX->vftable = gaia::PathManager::vftable;
   local_4 = 0;
   DAT_01279c18 = in_ECX;
-  InitializeCriticalSection((LPCRITICAL_SECTION)(in_ECX + 0x48));
-  InitializeCriticalSection((LPCRITICAL_SECTION)(in_ECX + 0x30));
+  InitializeCriticalSection((LPCRITICAL_SECTION)&in_ECX[2].field_14);
+  InitializeCriticalSection((LPCRITICAL_SECTION)((int)&in_ECX[1].field_14 + 2));
   iVar2 = Mem_AllocWithTlsHeap(0x10,DAT_01279c10);
   if (iVar2 == 0) {
     std::exception::exception((exception *)local_3c,&PTR_s_bad_allocation_010f33f4,1);
@@ -4207,7 +4217,7 @@ void std::bad_alloc::ctor_dtor(void)
   *(undefined4 *)(iVar2 + 4) = 0;
   *(undefined4 *)(iVar2 + 8) = 0;
   *(undefined4 *)(iVar2 + 0xc) = 0;
-  *(int *)(in_ECX + 0x20) = iVar2;
+  *(int *)((int)&in_ECX[1].field_04 + 2) = iVar2;
   iVar2 = Mem_AllocWithTlsHeap(0x10,DAT_01279c10);
   if (iVar2 == 0) {
     std::exception::exception((exception *)local_30,&PTR_s_bad_allocation_010f33f4,1);
@@ -4218,7 +4228,7 @@ void std::bad_alloc::ctor_dtor(void)
   *(undefined4 *)(iVar2 + 4) = 0;
   *(undefined4 *)(iVar2 + 8) = 0;
   *(undefined4 *)(iVar2 + 0xc) = 0;
-  *(int *)(in_ECX + 0x24) = iVar2;
+  *(int *)((int)&in_ECX[1].field_08 + 2) = iVar2;
   iVar2 = Mem_AllocWithTlsHeap(0x10,DAT_01279c10);
   if (iVar2 == 0) {
     std::exception::exception((exception *)local_24,&PTR_s_bad_allocation_010f33f4,1);
@@ -4229,7 +4239,7 @@ void std::bad_alloc::ctor_dtor(void)
   *(undefined4 *)(iVar2 + 4) = 0;
   *(undefined4 *)(iVar2 + 8) = 0;
   *(undefined4 *)(iVar2 + 0xc) = 0;
-  *(int *)(in_ECX + 0x28) = iVar2;
+  *(int *)((int)&in_ECX[1].hThread + 2) = iVar2;
   iVar2 = Mem_AllocWithTlsHeap(0x10,DAT_01279c10);
   if (iVar2 == 0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f33f4,1);
@@ -4240,9 +4250,9 @@ void std::bad_alloc::ctor_dtor(void)
   *(undefined4 *)(iVar2 + 4) = 0;
   *(undefined4 *)(iVar2 + 8) = 0;
   *(undefined4 *)(iVar2 + 0xc) = 0;
-  *(int *)(in_ECX + 0x2c) = iVar2;
-  in_ECX[0x61] = (Thread)0x0;
-  in_ECX[0x60] = (Thread)0x0;
+  *(int *)((int)&in_ECX[1].threadId + 2) = iVar2;
+  *(undefined1 *)((int)&in_ECX[3].threadId + 3) = 0;
+  *(undefined1 *)((int)&in_ECX[3].threadId + 2) = 0;
   ExceptionList = local_c;
   return;
 }
@@ -4255,11 +4265,12 @@ void __thiscall Generic::TriggeredThread::ctor_dtor(TriggeredThread *this)
 
 {
   int *piVar1;
-  int iVar2;
+  HANDLE pvVar2;
   int *piVar3;
-  rsize_t rVar4;
-  uint uVar5;
-  int iVar6;
+  void *pvVar4;
+  rsize_t rVar5;
+  uint uVar6;
+  int iVar7;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
@@ -4267,99 +4278,102 @@ void __thiscall Generic::TriggeredThread::ctor_dtor(TriggeredThread *this)
   
   puStack_8 = &LAB_00e3a6b8;
   local_c = ExceptionList;
-  uVar5 = DAT_01106d90 ^ (uint)(auStack_e + -0x12);
+  uVar6 = DAT_01106d90 ^ (uint)(auStack_e + -0x12);
   ExceptionList = &local_c;
-  *(undefined ***)this = gaia::PathManager::vftable;
+  (this->base).vftable = gaia::PathManager::vftable;
   local_4 = 0;
-  SetEvent(*(HANDLE *)(this + 0x1c));
-  *(undefined4 *)(this + 0x14) = 1;
-  SetEvent(*(HANDLE *)(this + 0x1c));
-  if (*(int *)(this + 0xc) != 0) {
-    Thread_WaitAndCloseHandle(uVar5);
+  SetEvent(this->hEvent);
+  pvVar2 = this->hEvent;
+  (this->base).field_14 = 1;
+  SetEvent(pvVar2);
+  if ((this->base).hThread != (void *)0x0) {
+    Thread_WaitAndCloseHandle(uVar6);
   }
-  iVar2 = *(int *)(this + 0x24);
-  if ((iVar2 != 0) && (piVar3 = *(int **)(iVar2 + 4), piVar3 != *(int **)(iVar2 + 8))) {
+  uVar6 = this[1].base.field_04;
+  if ((uVar6 != 0) && (piVar3 = *(int **)(uVar6 + 4), piVar3 != *(int **)(uVar6 + 8))) {
     do {
-      iVar2 = *piVar3;
-      if (iVar2 != 0) {
+      iVar7 = *piVar3;
+      if (iVar7 != 0) {
         CriticalSectionPair_Dtor();
-        Mem_FreeOrRelease(iVar2,DAT_011e86d8);
+        Mem_FreeOrRelease(iVar7,DAT_011e86d8);
       }
-      iVar2 = *(int *)(this + 0x24);
-      iVar6 = *(int *)(iVar2 + 8) - (int)(piVar3 + 1) >> 2;
-      if (0 < iVar6) {
-        rVar4 = iVar6 * 4;
-        memmove_s(piVar3,rVar4,piVar3 + 1,rVar4);
+      uVar6 = this[1].base.field_04;
+      iVar7 = *(int *)(uVar6 + 8) - (int)(piVar3 + 1) >> 2;
+      if (0 < iVar7) {
+        rVar5 = iVar7 * 4;
+        memmove_s(piVar3,rVar5,piVar3 + 1,rVar5);
       }
-      piVar1 = (int *)(iVar2 + 8);
+      piVar1 = (int *)(uVar6 + 8);
       *piVar1 = *piVar1 + -4;
-    } while (piVar3 != *(int **)(*(int *)(this + 0x24) + 8));
+    } while (piVar3 != *(int **)(this[1].base.field_04 + 8));
   }
-  iVar2 = *(int *)(this + 0x20);
-  if (iVar2 != 0) {
-    if (*(int *)(iVar2 + 4) != 0) {
-      Mem_FreeOrRelease(*(int *)(iVar2 + 4),DAT_011e86d8);
+  pvVar4 = this[1].base.vftable;
+  if (pvVar4 != (void *)0x0) {
+    if (*(int *)((int)pvVar4 + 4) != 0) {
+      Mem_FreeOrRelease(*(int *)((int)pvVar4 + 4),DAT_011e86d8);
     }
-    *(undefined4 *)(iVar2 + 4) = 0;
-    *(undefined4 *)(iVar2 + 8) = 0;
-    *(undefined4 *)(iVar2 + 0xc) = 0;
-    Mem_FreeOrRelease(iVar2,DAT_011e86d8);
+    *(undefined4 *)((int)pvVar4 + 4) = 0;
+    *(undefined4 *)((int)pvVar4 + 8) = 0;
+    *(undefined4 *)((int)pvVar4 + 0xc) = 0;
+    Mem_FreeOrRelease(pvVar4,DAT_011e86d8);
   }
-  iVar2 = *(int *)(this + 0x24);
-  if (iVar2 != 0) {
-    if (*(int *)(iVar2 + 4) != 0) {
-      Mem_FreeOrRelease(*(int *)(iVar2 + 4),DAT_011e86d8);
+  uVar6 = this[1].base.field_04;
+  if (uVar6 != 0) {
+    if (*(int *)(uVar6 + 4) != 0) {
+      Mem_FreeOrRelease(*(int *)(uVar6 + 4),DAT_011e86d8);
     }
-    *(undefined4 *)(iVar2 + 4) = 0;
-    *(undefined4 *)(iVar2 + 8) = 0;
-    *(undefined4 *)(iVar2 + 0xc) = 0;
-    Mem_FreeOrRelease(iVar2,DAT_011e86d8);
+    *(undefined4 *)(uVar6 + 4) = 0;
+    *(undefined4 *)(uVar6 + 8) = 0;
+    *(undefined4 *)(uVar6 + 0xc) = 0;
+    Mem_FreeOrRelease(uVar6,DAT_011e86d8);
   }
-  iVar2 = *(int *)(this + 0x2c);
-  if ((iVar2 != 0) && (piVar3 = *(int **)(iVar2 + 4), piVar3 != *(int **)(iVar2 + 8))) {
+  pvVar4 = this[1].base.hThread;
+  if ((pvVar4 != (void *)0x0) &&
+     (piVar3 = *(int **)((int)pvVar4 + 4), piVar3 != *(int **)((int)pvVar4 + 8))) {
     do {
-      iVar2 = *piVar3;
-      if (iVar2 != 0) {
+      iVar7 = *piVar3;
+      if (iVar7 != 0) {
         gaia_AIMap_Dtor();
-        Mem_FreeOrRelease(iVar2,DAT_011e86d8);
+        Mem_FreeOrRelease(iVar7,DAT_011e86d8);
       }
-      iVar2 = *(int *)(this + 0x2c);
-      iVar6 = *(int *)(iVar2 + 8) - (int)(piVar3 + 1) >> 2;
-      if (0 < iVar6) {
-        rVar4 = iVar6 * 4;
-        memmove_s(piVar3,rVar4,piVar3 + 1,rVar4);
+      pvVar4 = this[1].base.hThread;
+      iVar7 = *(int *)((int)pvVar4 + 8) - (int)(piVar3 + 1) >> 2;
+      if (0 < iVar7) {
+        rVar5 = iVar7 * 4;
+        memmove_s(piVar3,rVar5,piVar3 + 1,rVar5);
       }
-      piVar1 = (int *)(iVar2 + 8);
+      piVar1 = (int *)((int)pvVar4 + 8);
       *piVar1 = *piVar1 + -4;
-    } while (piVar3 != *(int **)(*(int *)(this + 0x2c) + 8));
+    } while (piVar3 != *(int **)((int)this[1].base.hThread + 8));
   }
-  iVar2 = *(int *)(this + 0x28);
-  if (iVar2 != 0) {
-    if (*(int *)(iVar2 + 4) != 0) {
-      Mem_FreeOrRelease(*(int *)(iVar2 + 4),DAT_011e86d8);
+  iVar7 = this[1].base.field_08;
+  if (iVar7 != 0) {
+    if (*(int *)(iVar7 + 4) != 0) {
+      Mem_FreeOrRelease(*(int *)(iVar7 + 4),DAT_011e86d8);
     }
-    *(undefined4 *)(iVar2 + 4) = 0;
-    *(undefined4 *)(iVar2 + 8) = 0;
-    *(undefined4 *)(iVar2 + 0xc) = 0;
-    Mem_FreeOrRelease(iVar2,DAT_011e86d8);
+    *(undefined4 *)(iVar7 + 4) = 0;
+    *(undefined4 *)(iVar7 + 8) = 0;
+    *(undefined4 *)(iVar7 + 0xc) = 0;
+    Mem_FreeOrRelease(iVar7,DAT_011e86d8);
   }
-  iVar2 = *(int *)(this + 0x2c);
-  if (iVar2 != 0) {
-    if (*(int *)(iVar2 + 4) != 0) {
-      Mem_FreeOrRelease(*(int *)(iVar2 + 4),DAT_011e86d8);
+  pvVar4 = this[1].base.hThread;
+  if (pvVar4 != (void *)0x0) {
+    if (*(int *)((int)pvVar4 + 4) != 0) {
+      Mem_FreeOrRelease(*(int *)((int)pvVar4 + 4),DAT_011e86d8);
     }
-    *(undefined4 *)(iVar2 + 4) = 0;
-    *(undefined4 *)(iVar2 + 8) = 0;
-    *(undefined4 *)(iVar2 + 0xc) = 0;
-    Mem_FreeOrRelease(iVar2,DAT_011e86d8);
+    *(undefined4 *)((int)pvVar4 + 4) = 0;
+    *(undefined4 *)((int)pvVar4 + 8) = 0;
+    *(undefined4 *)((int)pvVar4 + 0xc) = 0;
+    Mem_FreeOrRelease(pvVar4,DAT_011e86d8);
   }
-  DeleteCriticalSection((LPCRITICAL_SECTION)(this + 0x48));
-  DeleteCriticalSection((LPCRITICAL_SECTION)(this + 0x30));
+  DeleteCriticalSection((LPCRITICAL_SECTION)&this[2].base.field_08);
+  DeleteCriticalSection((LPCRITICAL_SECTION)&this[1].base.threadId);
   DAT_01279c18 = 0;
+  pvVar2 = this->hEvent;
   local_4 = 0xffffffff;
-  *(undefined ***)this = vftable;
-  CloseHandle(*(HANDLE *)(this + 0x1c));
-  Thread::ctor_dtor((Thread *)this);
+  (this->base).vftable = vftable;
+  CloseHandle(pvVar2);
+  Thread::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -5048,7 +5062,8 @@ void Class_ResetSlotTables(void)
 void __thiscall Generic::TriggeredThread::ctor_dtor(TriggeredThread *this)
 
 {
-  uint uVar1;
+  HANDLE pvVar1;
+  uint uVar2;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
@@ -5056,22 +5071,24 @@ void __thiscall Generic::TriggeredThread::ctor_dtor(TriggeredThread *this)
   
   puStack_8 = &LAB_00e3a6e8;
   local_c = ExceptionList;
-  uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -10);
+  uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -10);
   ExceptionList = &local_c;
-  *(undefined ***)this = gaia::HavokManager::vftable;
+  (this->base).vftable = gaia::HavokManager::vftable;
   local_4 = 0;
-  SetEvent(*(HANDLE *)(this + 0x1c));
-  *(undefined4 *)(this + 0x14) = 1;
-  SetEvent(*(HANDLE *)(this + 0x1c));
-  if (*(int *)(this + 0xc) != 0) {
-    Thread_WaitAndCloseHandle(uVar1);
+  SetEvent(this->hEvent);
+  pvVar1 = this->hEvent;
+  (this->base).field_14 = 1;
+  SetEvent(pvVar1);
+  if ((this->base).hThread != (void *)0x0) {
+    Thread_WaitAndCloseHandle(uVar2);
   }
-  DeleteCriticalSection((LPCRITICAL_SECTION)(this + 0x20));
+  DeleteCriticalSection((LPCRITICAL_SECTION)(this + 1));
   DAT_01279c1c = 0;
+  pvVar1 = this->hEvent;
   local_4 = 0xffffffff;
-  *(undefined ***)this = vftable;
-  CloseHandle(*(HANDLE *)(this + 0x1c));
-  Thread::ctor_dtor((Thread *)this);
+  (this->base).vftable = vftable;
+  CloseHandle(pvVar1);
+  Thread::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -5331,41 +5348,43 @@ TriggeredThread * __thiscall Generic::TriggeredThread::ctor_dtor(TriggeredThread
 
 {
   HANDLE pvVar1;
-  TriggeredThread *pTVar2;
-  int iVar3;
+  uint *puVar2;
+  undefined4 *puVar3;
+  void **ppvVar4;
+  int iVar5;
   
-  Thread::ctor_dtor((Thread *)this,"Havok Manager");
-  *(undefined ***)this = vftable;
+  Thread::ctor_dtor(&this->base,"Havok Manager");
+  (this->base).vftable = vftable;
   pvVar1 = CreateEventA((LPSECURITY_ATTRIBUTES)0x0,0,0,(LPCSTR)0x0);
-  *(HANDLE *)(this + 0x1c) = pvVar1;
-  *(undefined ***)this = gaia::HavokManager::vftable;
-  iVar3 = 0x1ff;
-  pTVar2 = this + 0x8044;
+  this->hEvent = pvVar1;
+  (this->base).vftable = gaia::HavokManager::vftable;
+  iVar5 = 0x1ff;
+  puVar2 = &this[0x402].base.field_04;
   do {
-    *(undefined4 *)pTVar2 = 0;
-    pTVar2 = pTVar2 + 0x10;
-    iVar3 = iVar3 + -1;
-  } while (-1 < iVar3);
-  *(undefined4 *)(this + 0xa040) = 0;
-  *(undefined4 *)(this + 0xa044) = 0;
+    *puVar2 = 0;
+    puVar2 = puVar2 + 4;
+    iVar5 = iVar5 + -1;
+  } while (-1 < iVar5);
+  this[0x502].base.vftable = (void *)0x0;
+  this[0x502].base.field_04 = 0;
   DAT_01279c1c = this;
-  this[0xa048] = (TriggeredThread)0x0;
-  InitializeCriticalSection((LPCRITICAL_SECTION)(this + 0x20));
-  pTVar2 = this + 0xb8;
-  iVar3 = 0x100;
+  *(undefined1 *)&this[0x502].base.field_08 = 0;
+  InitializeCriticalSection((LPCRITICAL_SECTION)(this + 1));
+  puVar3 = (undefined4 *)&this[5].base.field_0x18;
+  iVar5 = 0x100;
   do {
-    *(undefined4 *)pTVar2 = 0xffffffff;
-    pTVar2 = pTVar2 + 0x80;
-    iVar3 = iVar3 + -1;
-  } while (iVar3 != 0);
-  pTVar2 = this + 0x804c;
-  iVar3 = 0x200;
+    *puVar3 = 0xffffffff;
+    puVar3 = puVar3 + 0x20;
+    iVar5 = iVar5 + -1;
+  } while (iVar5 != 0);
+  ppvVar4 = &this[0x402].base.hThread;
+  iVar5 = 0x200;
   do {
-    *(undefined4 *)pTVar2 = 0xffffffff;
-    pTVar2 = pTVar2 + 0x10;
-    iVar3 = iVar3 + -1;
-  } while (iVar3 != 0);
-  *(undefined4 *)(this + 0xa04c) = 0;
+    *ppvVar4 = (void *)0xffffffff;
+    ppvVar4 = ppvVar4 + 4;
+    iVar5 = iVar5 + -1;
+  } while (iVar5 != 0);
+  this[0x502].base.hThread = (void *)0x0;
   return this;
 }
 
@@ -5376,17 +5395,15 @@ TriggeredThread * __thiscall Generic::TriggeredThread::ctor_dtor(TriggeredThread
 undefined4 __thiscall gaia::HavokManager::vf01(HavokManager *this)
 
 {
-  LPCRITICAL_SECTION lpCriticalSection;
   uint uVar1;
   undefined2 uVar2;
   void **ppvVar3;
   char cVar4;
   int iVar5;
-  int iVar6;
-  HavokManager *pHVar7;
-  undefined4 uVar8;
-  undefined1 *puVar9;
-  int iVar10;
+  int *piVar6;
+  int iVar7;
+  undefined1 *puVar8;
+  int iVar9;
   uint local_274;
   int local_268;
   undefined1 local_258 [24];
@@ -5398,34 +5415,34 @@ undefined4 __thiscall gaia::HavokManager::vf01(HavokManager *this)
   int local_1cc;
   int local_1c8;
   undefined2 local_1c4;
-  SightCasterHitCollector local_1c0 [208];
-  undefined1 local_f0 [212];
+  SightCasterHitCollector local_1c0;
+  BaseRayCaster local_f0 [2];
   void *local_1c;
   undefined1 *puStack_18;
   uint local_14;
   
   local_14 = 0xffffffff;
   puStack_18 = &LAB_00e3a782;
-  iVar5 = *(int *)(this + 0x14);
+  uVar1 = (this->base).base.field_14;
   ppvVar3 = &local_1c;
   local_1c = ExceptionList;
   do {
     ExceptionList = ppvVar3;
-    if (iVar5 != 0) {
+    if (uVar1 != 0) {
       ExceptionList = local_1c;
       return 0;
     }
-    if (*(int *)(this + 0x14) != 0) {
+    if ((this->base).base.field_14 != 0) {
       ExceptionList = local_1c;
       return 1;
     }
     if (DAT_012790c4 == 0) {
-      WaitForSingleObject(*(HANDLE *)(this + 0x1c),0xfa);
+      WaitForSingleObject((this->base).hEvent,0xfa);
     }
-    lpCriticalSection = (LPCRITICAL_SECTION)(this + 0x20);
-    EnterCriticalSection(lpCriticalSection);
-    uVar1 = *(uint *)(this + 0xa040);
-    iVar5 = uVar1 - *(int *)(this + 0xa044);
+    puVar8 = &this->field_0x20;
+    EnterCriticalSection((LPCRITICAL_SECTION)puVar8);
+    uVar1 = this->field_a040;
+    iVar5 = uVar1 - this->field_a044;
     if (iVar5 < 0) {
       iVar5 = iVar5 + 0x40000000;
     }
@@ -5437,31 +5454,31 @@ undefined4 __thiscall gaia::HavokManager::vf01(HavokManager *this)
       local_274 = local_274 + 0x40000000;
     }
     if (local_274 == uVar1) {
-      if (*(int *)(this + 0xc) == 0) goto LAB_0058585d;
-      LeaveCriticalSection(lpCriticalSection);
-      WaitForSingleObject(*(HANDLE *)(this + 0x1c),0x32);
+      if ((this->base).base.hThread == (void *)0x0) goto LAB_0058585d;
+      LeaveCriticalSection((LPCRITICAL_SECTION)puVar8);
+      WaitForSingleObject((this->base).hEvent,0x32);
     }
     else {
-      *(undefined4 *)(this + 0xa04c) = 0;
-      Unk_WriteShortFields(this + (local_274 & 0xff) * 0x80 + 0x40);
-      *(undefined4 *)(this + (local_274 & 0xff) * 0x80 + 0xb8) = 0xffffffff;
+      this->field_a04c = 0;
+      Unk_WriteShortFields(&this->field_0x40 + (local_274 & 0xff) * 0x80);
+      *(undefined4 *)(&this->field_0xb8 + (local_274 & 0xff) * 0x80) = 0xffffffff;
       if (local_1c8 != -1) {
-        LeaveCriticalSection(lpCriticalSection);
-        uVar8 = 0;
+        LeaveCriticalSection((LPCRITICAL_SECTION)puVar8);
+        iVar5 = 0;
         local_268 = 0;
         if (local_1cc < 2) {
           if (local_240 == DAT_01279c08) {
             sr::SightCasterHitCollector::ctor_dtor
-                      (local_1c0,CONCAT22(uStack_23c,uStack_23e),local_230,local_220);
+                      (&local_1c0,CONCAT22(uStack_23c,uStack_23e),local_230,local_220);
             local_14 = 2;
             Sync_WaitCountZero();
             local_14 = CONCAT31(local_14._1_3_,3);
-            cVar4 = Havok::AdeptWorldRayCaster::ctor_dtor(local_1c0);
+            cVar4 = Havok::AdeptWorldRayCaster::ctor_dtor(&local_1c0);
             if (cVar4 != '\0') {
               local_268 = 1;
-              iVar5 = Wrap_Fwd_00611d40();
-              if (iVar5 != 0) {
-                uVar8 = *(undefined4 *)(iVar5 + 4);
+              iVar7 = Wrap_Fwd_00611d40();
+              if (iVar7 != 0) {
+                iVar5 = *(int *)(iVar7 + 4);
               }
             }
             local_14 = CONCAT31(local_14._1_3_,2);
@@ -5479,53 +5496,53 @@ undefined4 __thiscall gaia::HavokManager::vf01(HavokManager *this)
             cVar4 = Havok::AdeptWorldRayCaster::ctor_dtor(local_f0);
             if (cVar4 != '\0') {
               local_268 = 1;
-              iVar5 = Wrap_ReleaseMember0xB0();
-              if (iVar5 != 0) {
-                uVar8 = *(undefined4 *)(iVar5 + 4);
+              iVar7 = Wrap_ReleaseMember0xB0();
+              if (iVar7 != 0) {
+                iVar5 = *(int *)(iVar7 + 4);
               }
             }
             local_14 = CONCAT31(local_14._1_3_,4);
             w_InterlockedExchangeAdd();
             local_14 = 0xffffffff;
-            Havok::BaseRayCaster::ctor_dtor();
+            Havok::BaseRayCaster::ctor_dtor(local_f0);
           }
         }
         else {
           Havok::GroupRayCaster::ctor_dtor(local_1cc);
-          iVar5 = 0;
+          iVar7 = 0;
           local_14 = 0;
           if (0 < local_1cc) {
-            puVar9 = local_220;
+            puVar8 = local_220;
             do {
-              AIMap_SetNodeEntry(iVar5,CONCAT22(uStack_23e,local_240),
+              AIMap_SetNodeEntry(iVar7,CONCAT22(uStack_23e,local_240),
                                  CONCAT22(uStack_23c,uStack_23e));
-              Obj_WriteTwoVec4AtIndex(iVar5,local_230,puVar9);
-              iVar5 = iVar5 + 1;
-              puVar9 = puVar9 + 0x10;
-            } while (iVar5 < local_1cc);
+              Obj_WriteTwoVec4AtIndex(iVar7,local_230,puVar8);
+              iVar7 = iVar7 + 1;
+              puVar8 = puVar8 + 0x10;
+            } while (iVar7 < local_1cc);
           }
           local_268 = 0;
-          iVar10 = 0;
+          iVar9 = 0;
           Sync_WaitCountZero();
           local_14 = CONCAT31(local_14._1_3_,1);
           Havok::AdeptWorldRayCaster::ctor_dtor(local_258);
-          iVar5 = 0;
+          iVar7 = 0;
           if (0 < local_1cc) {
             do {
-              cVar4 = Table_HasEntry(iVar5);
+              cVar4 = Table_HasEntry(iVar7);
               if (cVar4 != '\0') {
-                iVar10 = iVar10 + 1;
-                iVar6 = Table_ReleaseEntry80(iVar5);
-                if (iVar6 == 0) {
-                  uVar8 = 0;
+                iVar9 = iVar9 + 1;
+                iVar5 = Table_ReleaseEntry80(iVar7);
+                if (iVar5 == 0) {
+                  iVar5 = 0;
                 }
                 else {
-                  uVar8 = *(undefined4 *)(iVar6 + 4);
+                  iVar5 = *(int *)(iVar5 + 4);
                 }
               }
-              iVar5 = iVar5 + 1;
-            } while (iVar5 < local_1cc);
-            local_268 = iVar10;
+              iVar7 = iVar7 + 1;
+            } while (iVar7 < local_1cc);
+            local_268 = iVar9;
           }
           local_14 = local_14 & 0xffffff00;
           w_InterlockedExchangeAdd();
@@ -5533,19 +5550,19 @@ undefined4 __thiscall gaia::HavokManager::vf01(HavokManager *this)
           Havok::BaseGroupRayCaster::ctor_dtor();
         }
         uVar2 = local_1c4;
-        iVar5 = local_1c8;
-        EnterCriticalSection((LPCRITICAL_SECTION)(this + 0x20));
-        pHVar7 = this + ((local_274 & 0x1ff) + 0x804) * 0x10;
-        *(int *)pHVar7 = local_268;
-        *(undefined4 *)(pHVar7 + 4) = uVar8;
-        *(int *)(pHVar7 + 0xc) = iVar5;
-        *(undefined2 *)(pHVar7 + 8) = uVar2;
+        iVar7 = local_1c8;
+        EnterCriticalSection((LPCRITICAL_SECTION)&this->field_0x20);
+        piVar6 = (int *)(&this->field_0x8040 + (local_274 & 0x1ff) * 0x10);
+        *piVar6 = local_268;
+        piVar6[1] = iVar5;
+        piVar6[3] = iVar7;
+        *(undefined2 *)(piVar6 + 2) = uVar2;
       }
-      *(uint *)(this + 0xa044) = local_274 + 1 & 0x3fffffff;
+      this->field_a044 = local_274 + 1 & 0x3fffffff;
 LAB_0058585d:
-      LeaveCriticalSection((LPCRITICAL_SECTION)(this + 0x20));
+      LeaveCriticalSection((LPCRITICAL_SECTION)&this->field_0x20);
     }
-    iVar5 = *(int *)(this + 0x14);
+    uVar1 = (this->base).base.field_14;
     ppvVar3 = ExceptionList;
   } while( true );
 }
@@ -8823,19 +8840,19 @@ void __thiscall gaia::ScriptStringTable::vf02(ScriptStringTable *this,int *param
   iVar1 = param_3;
   Serialize_WriteSizeWord(param_2,param_3);
   if (*(int *)(iVar1 + 0xc) < 1) {
-    Stream_WritePairArray(param_2,this + 0xc);
-    if (*(int *)(this + 0x18) == 0) {
+    Stream_WritePairArray(param_2,&this->field_0c);
+    if (this->pairs_begin == (void *)0x0) {
       param_3 = 0;
     }
     else {
-      param_3 = *(int *)(this + 0x1c) - *(int *)(this + 0x18) >> 3;
+      param_3 = (int)this->pairs_end - (int)this->pairs_begin >> 3;
     }
     (**(code **)(*param_2 + 0x1c))(&param_3,4);
     iVar1 = 0;
     if (0 < unaff_retaddr) {
       do {
-        Archive_WriteWString(param_2,*(int *)(this + 0x18) + iVar1 * 8);
-        Stream_WriteU32(param_2,*(undefined4 *)(*(int *)(this + 0x18) + 4 + iVar1 * 8));
+        Archive_WriteWString(param_2,(void *)((int)this->pairs_begin + iVar1 * 8));
+        Stream_WriteU32(param_2,*(undefined4 *)((int)this->pairs_begin + iVar1 * 8 + 4));
         iVar1 = iVar1 + 1;
       } while (iVar1 < unaff_retaddr);
     }
@@ -9174,12 +9191,12 @@ gaia::ScriptStringTable::ctor_dtor(ScriptStringTable *this,undefined4 param_2)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   Obj_SetField8(param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
+  (this->base).vftable = vftable;
+  this->field_0c = (void *)0x0;
+  this->field_10 = 0;
+  this->pairs_begin = (void *)0x0;
+  this->pairs_end = (void *)0x0;
+  this->pairs_cap = (void *)0x0;
   ExceptionList = local_c;
   return this;
 }
@@ -9191,10 +9208,10 @@ gaia::ScriptStringTable::ctor_dtor(ScriptStringTable *this,undefined4 param_2)
 void __thiscall gaia::ScriptStringTable::ctor_dtor(ScriptStringTable *this)
 
 {
-  int iVar1;
+  void *pvVar1;
   int iVar2;
   uint uVar3;
-  int iVar4;
+  void *pvVar4;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
@@ -9204,26 +9221,26 @@ void __thiscall gaia::ScriptStringTable::ctor_dtor(ScriptStringTable *this)
   puStack_8 = &LAB_00e3ab0e;
   uVar3 = DAT_01106d90 ^ (uint)(auStack_e + -0x12);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
-  iVar1 = *(int *)(this + 0x1c);
-  iVar4 = *(int *)(this + 0x18);
+  (this->base).vftable = vftable;
+  pvVar1 = this->pairs_end;
+  pvVar4 = this->pairs_begin;
   local_4 = 2;
-  for (; iVar4 != iVar1; iVar4 = iVar4 + 8) {
-    iVar2 = *(int *)(iVar4 + 4);
+  for (; pvVar4 != pvVar1; pvVar4 = (void *)((int)pvVar4 + 8)) {
+    iVar2 = *(int *)((int)pvVar4 + 4);
     if (iVar2 != 0) {
       Obj_ClearPoisonAAAA_004eaa00(uVar3);
       Mem_FreeOrRelease(iVar2,DAT_011e86d8);
     }
   }
-  if (*(int *)(this + 0x18) != 0) {
-    StrPairs_ReleaseRange(*(int *)(this + 0x18),*(undefined4 *)(this + 0x1c),this + 0x14,this);
-    Mem_FreeOrRelease(*(undefined4 *)(this + 0x18),DAT_011e86d8);
+  if (this->pairs_begin != (void *)0x0) {
+    StrPairs_ReleaseRange(this->pairs_begin,this->pairs_end,&this->field_14,this);
+    Mem_FreeOrRelease(this->pairs_begin,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  if (*(int *)(this + 0xc) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0xc),DAT_011e86d8);
+  this->pairs_begin = (void *)0x0;
+  this->pairs_end = (void *)0x0;
+  this->pairs_cap = (void *)0x0;
+  if (this->field_0c != (void *)0x0) {
+    Mem_FreeOrRelease(this->field_0c,DAT_011e86d8);
   }
   local_4 = 0xffffffff;
   Pool_ReleaseSlotLocked();
@@ -9331,8 +9348,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01268cf0,10,0x69,1,&DAT_00f29e68);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_00589fb0;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_00589fb0;
   DAT_01279c20 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -9352,10 +9369,11 @@ void __thiscall
 gaia::ScriptStringTable::vf01(ScriptStringTable *this,int *param_2,uint *param_3,int param_4)
 
 {
-  int iVar1;
+  void *pvVar1;
   void *pvVar2;
   int iVar3;
-  int iVar4;
+  uint uVar4;
+  int iVar5;
   undefined **appuStack_18 [3];
   void *local_c;
   undefined1 *puStack_8;
@@ -9369,7 +9387,7 @@ gaia::ScriptStringTable::vf01(ScriptStringTable *this,int *param_2,uint *param_3
   Stub_NoOp_46d8a0(param_2);
   if (*(int *)(param_4 + 0xc) < 1) {
     if ((*param_3 & 0xfff00000) < 0x100000) {
-      if (*(int *)(this + 0x10) != 0xb) {
+      if (this->field_10 != 0xb) {
         pvVar2 = (void *)std::bad_alloc::ctor_dtor();
         if (pvVar2 == (void *)0x0) {
           pvVar2 = (void *)0x0;
@@ -9377,22 +9395,22 @@ gaia::ScriptStringTable::vf01(ScriptStringTable *this,int *param_2,uint *param_3
         else {
           _vector_constructor_iterator_(pvVar2,8,0xb,(_func_void_ptr_void_ptr *)&LAB_00409360);
         }
-        if (*(int *)(this + 0xc) != 0) {
-          iVar4 = *(int *)(this + 0x10);
-          if (iVar4 < 0xc) goto joined_r0x0058a208;
-          iVar4 = 0xb;
+        if (this->field_0c != (void *)0x0) {
+          uVar4 = this->field_10;
+          if ((int)uVar4 < 0xc) goto joined_r0x0058a208;
+          uVar4 = 0xb;
           do {
-            iVar1 = *(int *)(this + 0xc);
-            iVar4 = iVar4 + -1;
-            iVar3 = iVar4 * 8;
-            *(undefined4 *)(iVar3 + (int)pvVar2) = *(undefined4 *)(iVar1 + iVar3);
-            *(undefined4 *)(iVar3 + 4 + (int)pvVar2) = *(undefined4 *)(iVar1 + iVar3 + 4);
+            pvVar1 = this->field_0c;
+            uVar4 = uVar4 - 1;
+            iVar5 = uVar4 * 8;
+            *(undefined4 *)(iVar5 + (int)pvVar2) = *(undefined4 *)((int)pvVar1 + iVar5);
+            *(undefined4 *)(iVar5 + 4 + (int)pvVar2) = *(undefined4 *)((int)pvVar1 + iVar5 + 4);
 joined_r0x0058a208:
-          } while (iVar4 != 0);
+          } while (uVar4 != 0);
           Mem_FreeOrRelease();
         }
-        *(void **)(this + 0xc) = pvVar2;
-        *(undefined4 *)(this + 0x10) = 0xb;
+        this->field_0c = pvVar2;
+        this->field_10 = 0xb;
       }
       (**(code **)(*param_2 + 0x18))();
     }
@@ -9401,7 +9419,7 @@ joined_r0x0058a208:
     }
     (**(code **)(*param_2 + 0x18))();
     Vec_ResizeRefPtr(param_4);
-    iVar4 = 0;
+    iVar5 = 0;
     if (0 < param_4) {
       do {
         Stream_ReadWString();
@@ -9414,12 +9432,12 @@ joined_r0x0058a208:
         }
         uStack_4 = 0;
         Obf_StoreEncodedValue();
-        *(int *)(iVar4 * 8 + 4 + *(int *)(this + 0x18)) = iVar3;
+        *(int *)(iVar5 * 8 + 4 + (int)this->pairs_begin) = iVar3;
         uStack_4 = 0xffffffff;
         FUN_004eaa20();
         Value_DecodeXorAndForward();
-        iVar4 = iVar4 + 1;
-      } while (iVar4 < param_4);
+        iVar5 = iVar5 + 1;
+      } while (iVar5 < param_4);
     }
   }
   ExceptionList = local_c;
@@ -9450,20 +9468,20 @@ LocatorObject * __thiscall gaia::LocatorObject::ctor_dtor(LocatorObject *this,un
 
 {
   Obj_SetField8(param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0x3f800000;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0x3f800000;
-  *(undefined4 *)(this + 0x24) = 0;
-  *(undefined4 *)(this + 0x28) = 0;
-  *(undefined4 *)(this + 0x2c) = 0;
-  *(undefined4 *)(this + 0x30) = 0x3f800000;
-  *(undefined4 *)(this + 0x34) = 0;
-  *(undefined4 *)(this + 0x38) = 0;
-  *(undefined4 *)(this + 0x3c) = 0;
+  (this->base).vftable = vftable;
+  this->field_0c = (void *)0x0;
+  this->field_10 = 1.0;
+  this->field_14 = 0.0;
+  this->field_18 = 0.0;
+  this->field_1c = 0.0;
+  this->field_20 = 1.0;
+  this->field_24 = 0.0;
+  this->field_28 = 0.0;
+  this->field_2c = 0.0;
+  this->field_30 = 1.0;
+  this->field_34 = 0.0;
+  this->field_38 = 0.0;
+  this->field_3c = 0.0;
   return this;
 }
 
@@ -9471,10 +9489,10 @@ LocatorObject * __thiscall gaia::LocatorObject::ctor_dtor(LocatorObject *this,un
 
 // 0058a410  gaia::LocatorObject::vf08
 
-LocatorObject * __thiscall gaia::LocatorObject::vf08(LocatorObject *this)
+void ** __thiscall gaia::LocatorObject::vf08(LocatorObject *this)
 
 {
-  return this + 0xc;
+  return &this->field_0c;
 }
 
 
@@ -9486,11 +9504,11 @@ void __thiscall gaia::LocatorObject::ctor_dtor(LocatorObject *this)
 {
   LONG LVar1;
   
-  *(undefined ***)this = vftable;
-  if (*(int *)(this + 0xc) != 0) {
-    LVar1 = InterlockedDecrement((LONG *)(*(int *)(this + 0xc) + -4));
+  (this->base).vftable = vftable;
+  if (this->field_0c != (void *)0x0) {
+    LVar1 = InterlockedDecrement((LONG *)((int)this->field_0c + -4));
     if (LVar1 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0xc) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)this->field_0c + -4,DAT_011e86d8);
     }
   }
   Pool_ReleaseSlotLocked();
@@ -9543,8 +9561,8 @@ gaia::LocatorObject::vf01(LocatorObject *this,int *param_2,undefined4 param_3,in
   uVar1 = Table_FindIndexBinary(param_3,DAT_01279c24);
   Stub_NoOp_46d8a0(param_2,uVar1,iVar2);
   if (*(int *)(param_4 + 0xc) < 1) {
-    Stream_ReadWString(param_2,this + 0xc);
-    (**(code **)(*param_2 + 0x18))(this + 0x10,0x30);
+    Stream_ReadWString(param_2,&this->field_0c);
+    (**(code **)(*param_2 + 0x18))(&this->field_10,0x30);
   }
   return;
 }
@@ -9557,8 +9575,8 @@ void __thiscall gaia::LocatorObject::vf02(LocatorObject *this,int *param_2,undef
 
 {
   Serialize_WriteSizeWord(param_2,param_3);
-  Archive_WriteWString(param_2,this + 0xc);
-  (**(code **)(*param_2 + 0x1c))(this + 0x10,0x30);
+  Archive_WriteWString(param_2,&this->field_0c);
+  (**(code **)(*param_2 + 0x1c))(&this->field_10,0x30);
   return;
 }
 
@@ -9596,8 +9614,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01268cf0,10,0x4f,0,&DAT_00f29ee8);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(code **)(pCVar1 + 0x20) = gaia::LocatorObject::ctor_dtor;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = gaia::LocatorObject::ctor_dtor;
   DAT_01279c24 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -9618,11 +9636,11 @@ LocatorObject * __thiscall gaia::LocatorObject::vf00(LocatorObject *this,byte pa
 {
   LONG LVar1;
   
-  *(undefined ***)this = vftable;
-  if (*(int *)(this + 0xc) != 0) {
-    LVar1 = InterlockedDecrement((LONG *)(*(int *)(this + 0xc) + -4));
+  (this->base).vftable = vftable;
+  if (this->field_0c != (void *)0x0) {
+    LVar1 = InterlockedDecrement((LONG *)((int)this->field_0c + -4));
     if (LVar1 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0xc) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)this->field_0c + -4,DAT_011e86d8);
     }
   }
   Pool_ReleaseSlotLocked();
@@ -9697,18 +9715,18 @@ gaiaWorldModel * __thiscall gaia::gaiaWorldModel::ctor_dtor(gaiaWorldModel *this
 {
   Havok::WorldModel::ctor_dtor(param_2);
   *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x78) = 0;
-  *(undefined4 *)(this + 0x7c) = 0;
-  *(undefined4 *)(this + 0x80) = 0;
-  *(undefined4 *)(this + 0x84) = 0;
-  *(undefined4 *)(this + 0x88) = 0;
-  *(undefined4 *)(this + 0x8c) = 0;
-  *(undefined4 *)(this + 0x78) = DAT_01277b08;
-  *(undefined4 *)(this + 0x7c) = DAT_01277b0c;
-  *(undefined4 *)(this + 0x80) = DAT_01277b08;
-  *(undefined4 *)(this + 0x84) = DAT_01277b0c;
-  *(undefined4 *)(this + 0x88) = DAT_01277b08;
-  *(undefined4 *)(this + 0x8c) = DAT_01277b0c;
+  this->field_78 = 0;
+  this->field_7c = 0;
+  this->field_80 = 0;
+  this->field_84 = 0;
+  this->field_88 = 0;
+  this->field_8c = 0;
+  this->field_78 = DAT_01277b08;
+  this->field_7c = DAT_01277b0c;
+  this->field_80 = DAT_01277b08;
+  this->field_84 = DAT_01277b0c;
+  this->field_88 = DAT_01277b08;
+  this->field_8c = DAT_01277b0c;
   return this;
 }
 
@@ -9788,9 +9806,9 @@ gaia::gaiaWorldModel::vf01(gaiaWorldModel *this,int *param_2,undefined4 param_3,
   uVar1 = Table_FindIndexBinary(param_3,DAT_01279c28);
   Havok::WorldModel::vf01(param_2,uVar1,iVar2);
   if (*(int *)(param_4 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x18))(this + 0x78,8);
-    (**(code **)(*param_2 + 0x18))(this + 0x80,8);
-    (**(code **)(*param_2 + 0x18))(this + 0x88,8);
+    (**(code **)(*param_2 + 0x18))(&this->field_78,8);
+    (**(code **)(*param_2 + 0x18))(&this->field_80,8);
+    (**(code **)(*param_2 + 0x18))(&this->field_88,8);
   }
   return;
 }
@@ -9804,9 +9822,9 @@ void __thiscall gaia::gaiaWorldModel::vf02(gaiaWorldModel *this,int *param_2,int
 {
   Adept::WorldModel::vf02((WorldModel *)this,param_2,param_3);
   if (*(int *)(param_3 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x1c))(this + 0x78,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0x80,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0x88,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_78,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_80,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_88,8);
   }
   return;
 }
@@ -9877,31 +9895,31 @@ gaia::gaiaMapProperties::ctor_dtor(gaiaMapProperties *this,undefined4 param_2)
   float fVar1;
   
   Obj_SetField8(param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x4c) = 0x3ff33333;
-  *(undefined4 *)(this + 0x50) = 0x41000000;
-  *(undefined4 *)(this + 0x54) = 0x42800000;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x24) = 0;
-  *(undefined4 *)(this + 0x28) = 0;
-  *(undefined4 *)(this + 0x2c) = 0;
-  *(undefined4 *)(this + 0x30) = 0;
-  *(undefined4 *)(this + 0x58) = 0x40d00000;
-  *(undefined4 *)(this + 0x44) = 0x40000000;
-  *(undefined4 *)(this + 0x60) = 0x40e00000;
-  *(undefined4 *)(this + 0x48) = 0x41400000;
-  *(undefined4 *)(this + 100) = 0x41100000;
+  (this->base).vftable = vftable;
+  this->field_4c = 1.9;
+  this->field_50 = 8.0;
+  this->field_54 = 64.0;
+  this->field_0c = 0;
+  this->field_10 = 0;
+  this->field_14 = 0;
+  this->field_18 = 0;
+  this->field_1c = 0;
+  this->field_20 = 0;
+  this->field_24 = 0;
+  this->field_28 = 0;
+  this->field_2c = 0;
+  this->field_30 = 0;
+  this->field_58 = 6.5;
+  this->field_44 = 2.0;
+  this->field_60 = 7.0;
+  this->field_48 = 12.0;
+  this[1].base.vftable = (void *)0x41100000;
   fVar1 = DAT_010f41b0;
-  *(undefined4 *)(this + 0x34) = 0x41400000;
-  *(undefined4 *)(this + 0x38) = 0x3dcccccd;
-  *(undefined4 *)(this + 0x3c) = 0x41200000;
-  *(float *)(this + 0x5c) = fVar1 / 10.0;
-  *(undefined4 *)(this + 0x40) = 0x40400000;
+  this->field_34 = 12.0;
+  this->field_38 = 0.1;
+  this->field_3c = 10.0;
+  this->field_5c = fVar1 / 10.0;
+  this->field_40 = 3.0;
   return this;
 }
 
@@ -9912,7 +9930,7 @@ gaia::gaiaMapProperties::ctor_dtor(gaiaMapProperties *this,undefined4 param_2)
 gaiaMapProperties * __thiscall gaia::gaiaMapProperties::vf00(gaiaMapProperties *this,byte param_2)
 
 {
-  *(undefined ***)this = vftable;
+  (this->base).vftable = vftable;
   Pool_ReleaseSlotLocked();
   if ((param_2 & 1) != 0) {
     Mem_FreeOrRelease(this,DAT_011e86d8);
@@ -10101,8 +10119,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01268cf0,10,0x65,0,&DAT_00f29fd0);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_0058b4d0;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_0058b4d0;
   DAT_01279c2c = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -10147,11 +10165,11 @@ void __thiscall gaia::gaiaCinema::ctor_dtor(gaiaCinema *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.vftable = vftable;
   local_4 = 0;
   StrRef_ReleasePair(uVar1);
   local_4 = 0xffffffff;
-  Adept::Cinema::ctor_dtor((Cinema *)this);
+  Adept::Cinema::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -10207,7 +10225,7 @@ gaiaCinema * __thiscall gaia::gaiaCinema::vf00(gaiaCinema *this,byte param_2)
 bool __thiscall gaia::gaiaCinema::vf1A(gaiaCinema *this)
 
 {
-  return *(uint *)(this + 0x14) <= *(uint *)(this + 0x68);
+  return (this->base).field_14 <= (void *)this->field_68;
 }
 
 
@@ -10261,8 +10279,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01279344,10,0x4b,1,&DAT_00f2a160);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined4 *)(pCVar1 + 0x20) = 0;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = (void *)0x0;
   DAT_01279c30 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -10293,17 +10311,17 @@ gaiaCinema * __thiscall gaia::gaiaCinema::ctor_dtor(gaiaCinema *this,int param_2
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -0xe);
   ExceptionList = &local_c;
-  Adept::Cinema::ctor_dtor((Cinema *)this,param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x30) = 0;
-  *(undefined4 *)(this + 0x34) = 0;
+  Adept::Cinema::ctor_dtor(&this->base,param_2);
+  (this->base).base.vftable = vftable;
+  this->field_30 = 0;
+  this->field_34 = 0;
   local_4 = 0;
-  *(undefined4 *)(this + 0x38) = 0;
+  this->field_38 = 0;
   Obj_InitFromString(uVar1);
-  *(undefined4 *)(this + 0x30) = DAT_01277b08;
-  *(undefined4 *)(this + 0x34) = DAT_01277b0c;
+  this->field_30 = DAT_01277b08;
+  this->field_34 = DAT_01277b0c;
   local_4._0_1_ = 1;
-  *(undefined4 *)(this + 0x68) = 0;
+  this->field_68 = 0;
   WString_Assign(L"cinema_cleanup");
   local_4 = CONCAT31(local_4._1_3_,2);
   Ref_AssignFromPointer(&param_2);
@@ -10329,9 +10347,9 @@ void __thiscall gaia::gaiaCinema::vf01(gaiaCinema *this,int *param_2,undefined4 
   
   iVar2 = param_4;
   uVar1 = Table_FindIndexBinary(param_3,DAT_01279c30);
-  Adept::Cinema::vf01((Cinema *)this,param_2,uVar1,iVar2);
+  Adept::Cinema::vf01(&this->base,param_2,uVar1,iVar2);
   if (*(int *)(param_4 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x18))(this + 0x30,8);
+    (**(code **)(*param_2 + 0x18))(&this->field_30,8);
   }
   return;
 }
@@ -10343,9 +10361,9 @@ void __thiscall gaia::gaiaCinema::vf01(gaiaCinema *this,int *param_2,undefined4 
 void __thiscall gaia::gaiaCinema::vf02(gaiaCinema *this,int *param_2,int param_3)
 
 {
-  Adept::Cinema::vf02((Cinema *)this,param_2,param_3);
+  Adept::Cinema::vf02(&this->base,param_2,param_3);
   if (*(int *)(param_3 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x1c))(this + 0x30,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_30,8);
   }
   return;
 }
@@ -10358,25 +10376,27 @@ char __thiscall gaia::gaiaCinema::vf14(gaiaCinema *this)
 
 {
   char cVar1;
-  undefined4 uVar2;
-  int iVar3;
-  int *piVar4;
+  uint uVar2;
+  undefined4 uVar3;
+  int iVar4;
+  int *piVar5;
   
-  uVar2 = (&g_HandleTable)[(*(uint *)(this + 0x38) & 0xffff) * 2];
-  if ((&g_HandleTable_check)[(*(uint *)(this + 0x38) & 0xffff) * 2] != *(int *)(this + 0x38)) {
-    uVar2 = 0;
+  uVar2 = this->field_38 & 0xffff;
+  uVar3 = (&g_HandleTable)[uVar2 * 2];
+  if ((&g_HandleTable_check)[uVar2 * 2] != this->field_38) {
+    uVar3 = 0;
   }
-  iVar3 = Lookup_ResolveWithFilter(uVar2,10);
-  if ((iVar3 != 0) &&
-     ((*(char *)(iVar3 + 0x30) != '\0' ||
-      ((*(int *)(iVar3 + 0x7c) != 0 && (*(int *)(iVar3 + 0x80) - *(int *)(iVar3 + 0x7c) >> 2 != 0)))
+  iVar4 = Lookup_ResolveWithFilter(uVar3,10);
+  if ((iVar4 != 0) &&
+     ((*(char *)(iVar4 + 0x30) != '\0' ||
+      ((*(int *)(iVar4 + 0x7c) != 0 && (*(int *)(iVar4 + 0x80) - *(int *)(iVar4 + 0x7c) >> 2 != 0)))
       ))) {
     return '\0';
   }
-  cVar1 = Adept::Cinema::vf14((Cinema *)this);
+  cVar1 = Adept::Cinema::vf14(&this->base);
   if (cVar1 != '\0') {
-    piVar4 = (int *)Table_LookupIdValue_2();
-    (**(code **)(*piVar4 + 0xd4))();
+    piVar5 = (int *)Table_LookupIdValue_2();
+    (**(code **)(*piVar5 + 0xd4))();
   }
   return cVar1;
 }
@@ -10388,18 +10408,20 @@ char __thiscall gaia::gaiaCinema::vf14(gaiaCinema *this)
 void __thiscall gaia::gaiaCinema::vf16(gaiaCinema *this)
 
 {
-  undefined4 uVar1;
-  int *piVar2;
+  uint uVar1;
+  undefined4 uVar2;
+  int *piVar3;
   
   Adept::Cinema::vf16();
-  uVar1 = (&g_HandleTable)[(*(uint *)(this + 0x38) & 0xffff) * 2];
-  if ((&g_HandleTable_check)[(*(uint *)(this + 0x38) & 0xffff) * 2] != *(int *)(this + 0x38)) {
-    uVar1 = 0;
+  uVar1 = this->field_38 & 0xffff;
+  uVar2 = (&g_HandleTable)[uVar1 * 2];
+  if ((&g_HandleTable_check)[uVar1 * 2] != this->field_38) {
+    uVar2 = 0;
   }
-  piVar2 = (int *)Lookup_ResolveWithFilter(uVar1,10);
-  if (piVar2 != (int *)0x0) {
-    (**(code **)(*piVar2 + 0xe0))(1);
-    *(undefined1 *)((int)piVar2 + 0x6a) = 1;
+  piVar3 = (int *)Lookup_ResolveWithFilter(uVar2,10);
+  if (piVar3 != (int *)0x0) {
+    (**(code **)(*piVar3 + 0xe0))(1);
+    *(undefined1 *)((int)piVar3 + 0x6a) = 1;
   }
   return;
 }
@@ -10414,10 +10436,8 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
 
 {
   int iVar1;
-  Resource local_6660 [2];
-  Resource aRStack_665e [54];
-  undefined **local_6628;
-  void *local_6624;
+  Stream local_6660;
+  ParamErrorBase local_6628 [12];
   uint local_10;
   void *local_c;
   undefined1 *puStack_8;
@@ -10426,32 +10446,34 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
   local_4 = 0xffffffff;
   puStack_8 = &LAB_00e3ad56;
   local_c = ExceptionList;
-  local_10 = DAT_01106d90 ^ (uint)local_6660;
+  local_10 = DAT_01106d90 ^ (uint)&local_6660;
   ExceptionList = &local_c;
-  if ((*(int *)(this + 0x30) != DAT_01277b08) || (*(int *)(this + 0x34) != DAT_01277b0c)) {
-    ctor_dtor((ParamErrorBase *)&local_6628,DAT_01106d90 ^ (uint)(local_6660 + -8));
+  if ((this->field_30 != DAT_01277b08) || (this->field_34 != DAT_01277b0c)) {
+    ctor_dtor(local_6628,DAT_01106d90 ^ (uint)&local_6628[-1].field_0x80a);
     local_4 = 0;
-    IO::Resource::ctor_dtor(local_6660,this + 0x30,1,1);
+    IO::Resource::ctor_dtor((Resource *)&local_6660,&this->field_30,1,1);
     local_4._0_1_ = 1;
-    iVar1 = Serial_CreateObjectFromClass(local_6660,&local_6628,4,DAT_01279d78);
+    iVar1 = Serial_CreateObjectFromClass(&local_6660,local_6628,4,DAT_01279d78);
     if (iVar1 == 0) {
-      *(undefined4 *)(this + 0x38) = 0;
+      this->field_38 = 0;
     }
     else {
-      *(undefined4 *)(this + 0x38) = *(undefined4 *)(iVar1 + 4);
+      this->field_38 = *(int *)(iVar1 + 4);
     }
-    *(undefined4 *)(iVar1 + 0x188) = *(undefined4 *)(this + 4);
+    *(void **)(iVar1 + 0x188) = this->field_04;
     local_4 = (uint)local_4._1_3_ << 8;
-    IO::Stream::ctor_dtor((Stream *)local_6660);
+    IO::Stream::ctor_dtor(&local_6660);
     local_4 = 0xffffffff;
-    local_6628 = vftable;
-    if (local_6624 != (void *)0x0) {
-      _eh_vector_destructor_iterator_(local_6624,4,*(int *)((int)local_6624 + -4),StrBuf_Release);
-      Mem_FreeOrRelease((int)local_6624 + -4,DAT_011e86d8);
+    local_6628[0].vftable = vftable;
+    if (local_6628[0].field_04 != (void *)0x0) {
+      _eh_vector_destructor_iterator_
+                (local_6628[0].field_04,4,*(int *)((int)local_6628[0].field_04 + -4),StrBuf_Release)
+      ;
+      Mem_FreeOrRelease((int)local_6628[0].field_04 + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
-  __security_check_cookie(local_10 ^ (uint)local_6660);
+  __security_check_cookie(local_10 ^ (uint)&local_6660);
   return;
 }
 
@@ -10462,9 +10484,9 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
 void __thiscall gaia::gaiaCinema::vf15(gaiaCinema *this)
 
 {
-  *(undefined4 *)(this + 0x4c) = 0;
+  this->field_4c = 0;
   Connect::ParamErrorBase::ctor_dtor();
-  Adept::Cinema::vf15((Cinema *)this);
+  Adept::Cinema::vf15(&this->base);
   return;
 }
 
@@ -10495,7 +10517,7 @@ AICache * __thiscall gaia::AICache::ctor_dtor(AICache *this)
 
 {
   std::bad_alloc::ctor_dtor();
-  *(undefined ***)this = vftable;
+  (this->base).vftable = vftable;
   return this;
 }
 
@@ -10566,7 +10588,7 @@ void NodeCache_Destroy(byte param_1)
 void __thiscall gaia::gaiaMission::vf12(gaiaMission *this,undefined4 param_2,undefined4 param_3)
 
 {
-  Adept::Mission::vf12((Mission *)this,param_2,param_3);
+  Adept::Mission::vf12(&this->base,param_2,param_3);
   Connect::ParamErrorBase::ctor_dtor(*(ParamErrorBase **)(DAT_01279d80 + 0x3c0));
   return;
 }
@@ -10815,8 +10837,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_0127934c,10,0x49,10,&DAT_00f2a228);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined4 *)(pCVar1 + 0x20) = 0;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = (void *)0x0;
   DAT_01279c38 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -10953,7 +10975,7 @@ void __thiscall gaia::CSoundArea::vf00(CSoundArea *this,int param_2,undefined4 p
   if (iVar2 == 0) {
     iVar2 = Handle_FindMatchingEntry(param_3,0x3f800000,7);
   }
-  puVar1 = (undefined4 *)(*(int *)(this + 8) + param_2 * 4);
+  puVar1 = (undefined4 *)((int)this->entries_08 + param_2 * 4);
   if (iVar2 == 0) {
     *puVar1 = 0;
     return;
@@ -10998,10 +11020,10 @@ LAB_0058d061:
   fVar8 = 1.0;
   local_1c = 0;
   do {
-    uVar5 = *(uint *)(*(int *)(this + 8) + local_1c) & 0xffff;
+    uVar5 = *(uint *)((int)this->entries_08 + local_1c) & 0xffff;
     iVar1 = (&g_HandleTable)[uVar5 * 2];
     iVar6 = 0;
-    if ((&g_HandleTable_check)[uVar5 * 2] != *(int *)(*(int *)(this + 8) + local_1c)) {
+    if ((&g_HandleTable_check)[uVar5 * 2] != *(int *)((int)this->entries_08 + local_1c)) {
       iVar1 = 0;
     }
     if (iVar1 == param_2) {
@@ -11189,9 +11211,9 @@ void Mem_CopyPairsN_0058d540(undefined4 *param_1,int param_2,undefined4 *param_3
 CSoundArea * __thiscall gaia::CSoundArea::ctor_dtor(CSoundArea *this,byte param_2)
 
 {
-  *(undefined ***)this = vftable;
-  if (*(int *)(this + 8) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 8),DAT_011e86d8);
+  (this->base).vftable = vftable;
+  if (this->entries_08 != (void *)0x0) {
+    Mem_FreeOrRelease(this->entries_08,DAT_011e86d8);
   }
   if ((param_2 & 1) != 0) {
     Mem_FreeOrRelease(this,DAT_011e86d8);
@@ -11213,9 +11235,10 @@ void __thiscall gaia::gaiaMission::vf02(gaiaMission *this,int *param_2,int param
   int iVar5;
   int iVar6;
   int iVar7;
-  gaiaMission *pgStack_38;
+  void *pvVar8;
+  byte *pbStack_38;
   int iStack_34;
-  gaiaMission *pgStack_30;
+  uint *puStack_30;
   int iStack_2c;
   undefined4 uStack_18;
   int aiStack_14 [2];
@@ -11223,135 +11246,135 @@ void __thiscall gaia::gaiaMission::vf02(gaiaMission *this,int *param_2,int param
   uint uStack_4;
   
   iStack_2c = param_3;
-  pgStack_30 = (gaiaMission *)param_2;
+  puStack_30 = (uint *)param_2;
   iStack_34 = 0x58d758;
   Adept::Mission::vf02();
   if (*(int *)(param_3 + 0xc) < 1) {
     iStack_2c = 8;
-    pgStack_30 = this + 0x168;
+    puStack_30 = &this->field_168;
     iStack_34 = 0x58d775;
     (**(code **)(*param_2 + 0x1c))();
-    if (*(int *)(this + 0x158) == 0) {
+    if (this->field_158 == (void *)0x0) {
       uStack_4 = 0;
     }
     else {
-      uStack_4 = *(int *)(this + 0x15c) - *(int *)(this + 0x158) >> 3 & 0xffff;
+      uStack_4 = (int)this->field_15c - (int)this->field_158 >> 3 & 0xffff;
     }
     iStack_34 = 2;
-    pgStack_38 = (gaiaMission *)&uStack_4;
+    pbStack_38 = (byte *)&uStack_4;
     (**(code **)(*param_2 + 0x1c))();
-    iVar7 = *(int *)(this + 0x158);
-    if (iVar7 != *(int *)(this + 0x15c)) {
+    pvVar8 = this->field_158;
+    if (pvVar8 != this->field_15c) {
       do {
-        (**(code **)(*param_2 + 0x1c))(iVar7,8);
-        iVar7 = iVar7 + 8;
-      } while (iVar7 != *(int *)(this + 0x15c));
+        (**(code **)(*param_2 + 0x1c))(pvVar8,8);
+        pvVar8 = (void *)((int)pvVar8 + 8);
+      } while (pvVar8 != this->field_15c);
     }
-    if (*(int *)(this + 0x74) == 0) {
+    if (this->field_74 == (void *)0x0) {
       auStack_c[0] = 0;
     }
     else {
-      auStack_c[0] = *(int *)(this + 0x78) - *(int *)(this + 0x74) >> 4 & 0xffff;
+      auStack_c[0] = (int)this->field_78 - (int)this->field_74 >> 4 & 0xffff;
     }
     (**(code **)(*param_2 + 0x1c))(auStack_c,2);
-    iVar7 = *(int *)(this + 0x74);
-    if (iVar7 != *(int *)(this + 0x78)) {
+    pvVar8 = this->field_74;
+    if (pvVar8 != this->field_78) {
       do {
-        (**(code **)(*param_2 + 0x1c))(iVar7,8);
-        (**(code **)(*param_2 + 0x1c))(iVar7 + 8,4);
-        iVar7 = iVar7 + 0x10;
-      } while (iVar7 != *(int *)(this + 0x78));
+        (**(code **)(*param_2 + 0x1c))(pvVar8,8);
+        (**(code **)(*param_2 + 0x1c))((int)pvVar8 + 8,4);
+        pvVar8 = (void *)((int)pvVar8 + 0x10);
+      } while (pvVar8 != this->field_78);
     }
-    if (*(int *)(this + 0xd4) == 0) {
+    if (*(int *)(this->field_d0 + 4) == 0) {
       uVar1 = 0;
     }
     else {
-      uVar1 = *(int *)(this + 0xd8) - *(int *)(this + 0xd4) >> 2;
+      uVar1 = *(int *)(this->field_d0 + 8) - *(int *)(this->field_d0 + 4) >> 2;
     }
-    if (*(int *)(this + 0xe4) == 0) {
-      iVar7 = 0;
-    }
-    else {
-      iVar7 = *(int *)(this + 0xe8) - *(int *)(this + 0xe4) >> 2;
-    }
-    if (*(int *)(this + 0xf4) == 0) {
+    if (*(int *)(this->field_d0 + 0x14) == 0) {
       iVar2 = 0;
     }
     else {
-      iVar2 = *(int *)(this + 0xf8) - *(int *)(this + 0xf4) >> 2;
+      iVar2 = *(int *)(this->field_d0 + 0x18) - *(int *)(this->field_d0 + 0x14) >> 2;
     }
-    if (*(int *)(this + 0x104) == 0) {
+    if (*(int *)(this->field_d0 + 0x24) == 0) {
       iVar3 = 0;
     }
     else {
-      iVar3 = *(int *)(this + 0x108) - *(int *)(this + 0x104) >> 2;
+      iVar3 = *(int *)(this->field_d0 + 0x28) - *(int *)(this->field_d0 + 0x24) >> 2;
     }
-    if (*(int *)(this + 0x114) == 0) {
+    if (*(int *)(this->field_d0 + 0x34) == 0) {
       iVar4 = 0;
     }
     else {
-      iVar4 = *(int *)(this + 0x118) - *(int *)(this + 0x114) >> 2;
+      iVar4 = *(int *)(this->field_d0 + 0x38) - *(int *)(this->field_d0 + 0x34) >> 2;
     }
-    if (*(int *)(this + 0x124) == 0) {
+    if (*(int *)(this->field_d0 + 0x44) == 0) {
       iVar5 = 0;
     }
     else {
-      iVar5 = *(int *)(this + 0x128) - *(int *)(this + 0x124) >> 2;
+      iVar5 = *(int *)(this->field_d0 + 0x48) - *(int *)(this->field_d0 + 0x44) >> 2;
     }
-    if (*(int *)(this + 0x134) == 0) {
+    if (*(int *)(this->field_d0 + 0x54) == 0) {
       iVar6 = 0;
     }
     else {
-      iVar6 = *(int *)(this + 0x138) - *(int *)(this + 0x134) >> 2;
+      iVar6 = *(int *)(this->field_d0 + 0x58) - *(int *)(this->field_d0 + 0x54) >> 2;
     }
-    if (*(int *)(this + 0x144) == 0) {
+    if (*(int *)(this->field_d0 + 100) == 0) {
+      iVar7 = 0;
+    }
+    else {
+      iVar7 = *(int *)(this->field_d0 + 0x68) - *(int *)(this->field_d0 + 100) >> 2;
+    }
+    if (*(int *)(this->field_d0 + 0x74) == 0) {
       aiStack_14[0] = 0;
     }
     else {
-      aiStack_14[0] = *(int *)(this + 0x148) - *(int *)(this + 0x144) >> 2;
+      aiStack_14[0] = *(int *)(this->field_d0 + 0x78) - *(int *)(this->field_d0 + 0x74) >> 2;
     }
-    aiStack_14[0] = (uVar1 & 0xffff) + iVar7 + iVar2 + iVar3 + iVar4 + iVar5 + iVar6 + aiStack_14[0]
+    aiStack_14[0] = (uVar1 & 0xffff) + iVar2 + iVar3 + iVar4 + iVar5 + iVar6 + iVar7 + aiStack_14[0]
     ;
     (**(code **)(*param_2 + 0x1c))(aiStack_14,2);
-    pgStack_38 = this + 0xd8;
+    pbStack_38 = this->field_d0 + 8;
     iStack_34 = 8;
     do {
-      iStack_2c = *(int *)pgStack_38;
-      iVar7 = *(int *)(pgStack_38 + -4);
-      if (iVar7 != iStack_2c) {
+      iStack_2c = *(int *)pbStack_38;
+      iVar2 = *(int *)(pbStack_38 + -4);
+      if (iVar2 != iStack_2c) {
         do {
           Serialize_WriteRange(param_2,uStack_18);
-          iVar7 = iVar7 + 4;
-        } while (iVar7 != iStack_2c);
+          iVar2 = iVar2 + 4;
+        } while (iVar2 != iStack_2c);
       }
-      pgStack_38 = pgStack_38 + 0x10;
+      pbStack_38 = pbStack_38 + 0x10;
       iStack_34 = iStack_34 + -1;
     } while (iStack_34 != 0);
     (**(code **)(*param_2 + 0x1c))(aiStack_14 + -2,2);
-    iVar7 = *(int *)(this + 0xc4);
-    if (iVar7 != *(int *)(this + 200)) {
+    pvVar8 = this->field_c4;
+    if (pvVar8 != this->field_c8) {
       do {
-        (**(code **)(*param_2 + 0x1c))(iVar7,8);
-        iVar7 = iVar7 + 8;
-      } while (iVar7 != *(int *)(this + 200));
+        (**(code **)(*param_2 + 0x1c))(pvVar8,8);
+        pvVar8 = (void *)((int)pvVar8 + 8);
+      } while (pvVar8 != this->field_c8);
     }
-    if (*(int *)(this + 0xb4) == 0) {
-      pgStack_38 = (gaiaMission *)0x0;
+    if (this->field_b4 == (void *)0x0) {
+      pbStack_38 = (byte *)0x0;
     }
     else {
-      pgStack_38 = (gaiaMission *)(*(int *)(this + 0xb8) - *(int *)(this + 0xb4) >> 3 & 0xffff);
+      pbStack_38 = (byte *)((int)this->field_b8 - (int)this->field_b4 >> 3 & 0xffff);
     }
-    (**(code **)(*param_2 + 0x1c))(&pgStack_38,2);
-    iVar7 = *(int *)(this + 0xb4);
-    if (iVar7 != *(int *)(this + 0xb8)) {
+    (**(code **)(*param_2 + 0x1c))(&pbStack_38,2);
+    pvVar8 = this->field_b4;
+    if (pvVar8 != this->field_b8) {
       do {
-        (**(code **)(*param_2 + 0x1c))(iVar7,8);
-        iVar7 = iVar7 + 8;
-      } while (iVar7 != *(int *)(this + 0xb8));
+        (**(code **)(*param_2 + 0x1c))(pvVar8,8);
+        pvVar8 = (void *)((int)pvVar8 + 8);
+      } while (pvVar8 != this->field_b8);
     }
-    (**(code **)(*param_2 + 0x1c))(this + 0x84,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x88,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x8c,1);
+    (**(code **)(*param_2 + 0x1c))(&this->field_84,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_88,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_8c,1);
   }
   return;
 }
@@ -11360,7 +11383,7 @@ void __thiscall gaia::gaiaMission::vf02(gaiaMission *this,int *param_2,int param
 
 // 0058da90  gaia::CSoundArea::ctor_dtor
 
-CSoundArea * __thiscall gaia::CSoundArea::ctor_dtor(CSoundArea *this,undefined4 param_2)
+CSoundArea * __thiscall gaia::CSoundArea::ctor_dtor(CSoundArea *this,uint param_2)
 
 {
   int iVar1;
@@ -11376,12 +11399,12 @@ CSoundArea * __thiscall gaia::CSoundArea::ctor_dtor(CSoundArea *this,undefined4 
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -10);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 4) = param_2;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
+  (this->base).vftable = vftable;
+  this->field_04 = param_2;
+  this->entries_08 = (void *)0x0;
+  this->entry_count_0c = 0;
   local_4 = 0;
-  if (*(int *)(this + 0xc) != 2) {
+  if (this->entry_count_0c != 2) {
     pvVar3 = (void *)std::bad_alloc::ctor_dtor(8,&DAT_011e86e0,uVar2);
     if (pvVar3 == (void *)0x0) {
       pvVar3 = (void *)0x0;
@@ -11389,20 +11412,21 @@ CSoundArea * __thiscall gaia::CSoundArea::ctor_dtor(CSoundArea *this,undefined4 
     else {
       _vector_constructor_iterator_(pvVar3,4,2,(_func_void_ptr_void_ptr *)&LAB_0058c9e0);
     }
-    if (*(int *)(this + 8) != 0) {
-      iVar4 = *(int *)(this + 0xc);
+    if (this->entries_08 != (void *)0x0) {
+      iVar4 = this->entry_count_0c;
       if (iVar4 < 3) goto joined_r0x0058db39;
       iVar4 = 2;
       do {
         iVar1 = iVar4 * 4;
         iVar4 = iVar4 + -1;
-        *(undefined4 *)((int)pvVar3 + iVar4 * 4) = *(undefined4 *)(*(int *)(this + 8) + -4 + iVar1);
+        *(undefined4 *)((int)pvVar3 + iVar4 * 4) =
+             *(undefined4 *)((int)this->entries_08 + iVar1 + -4);
 joined_r0x0058db39:
       } while (iVar4 != 0);
-      Mem_FreeOrRelease(*(undefined4 *)(this + 8),DAT_011e86d8);
+      Mem_FreeOrRelease(this->entries_08,DAT_011e86d8);
     }
-    *(void **)(this + 8) = pvVar3;
-    *(undefined4 *)(this + 0xc) = 2;
+    this->entries_08 = pvVar3;
+    this->entry_count_0c = 2;
   }
   ExceptionList = local_c;
   return this;
@@ -11425,7 +11449,7 @@ undefined4 * __thiscall gaia::CSoundArea::vf01(CSoundArea *this,int param_2)
     DAT_01279c3c = 0;
     Wrap_OnExit(&LAB_00f00f60);
   }
-  puVar1 = (uint *)(*(int *)(this + 8) + param_2 * 4);
+  puVar1 = (uint *)((int)this->entries_08 + param_2 * 4);
   uVar2 = *puVar1 & 0xffff;
   if (((&g_HandleTable_check)[uVar2 * 2] == *puVar1) && ((&g_HandleTable)[uVar2 * 2] != 0)) {
     return (undefined4 *)((&g_HandleTable)[uVar2 * 2] + 0xa0);
@@ -11583,12 +11607,11 @@ void __thiscall gaia::gaiaMission::vf14(gaiaMission *this)
   undefined4 uStack_6678;
   gaiaMission *local_6674;
   int iStack_6670;
-  gaiaMission *pgStack_666c;
+  byte *pbStack_666c;
   int iStack_6668;
   int iStack_6664;
-  Resource local_6660 [56];
-  undefined **local_6628;
-  void *pvStack_6624;
+  Stream local_6660;
+  ParamErrorBase local_6628 [12];
   uint local_10;
   void *local_c;
   undefined1 *puStack_8;
@@ -11598,25 +11621,25 @@ void __thiscall gaia::gaiaMission::vf14(gaiaMission *this)
   puStack_8 = &LAB_00e3aebc;
   local_c = ExceptionList;
   local_10 = DAT_01106d90 ^ (uint)&uStack_6678;
-  uVar2 = DAT_01106d90 ^ (uint)(local_6660 + -0x28);
+  uVar2 = DAT_01106d90 ^ (uint)&local_6628[-1].field_0x7ea;
   ExceptionList = &local_c;
   local_6674 = this;
   AICache_ProcessPathEntries(this);
-  if ((*(int *)(this + 0x168) != DAT_01277b08) || (*(int *)(this + 0x16c) != DAT_01277b0c)) {
-    Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)&local_6628,uVar2);
+  if ((this->field_168 != DAT_01277b08) || (this->field_16c != DAT_01277b0c)) {
+    Connect::ParamErrorBase::ctor_dtor(local_6628,uVar2);
     iVar7 = 0;
     local_4 = 0;
-    IO::Resource::ctor_dtor(local_6660,this + 0x168,1,1);
+    IO::Resource::ctor_dtor((Resource *)&local_6660,&this->field_168,1,1);
     local_4 = CONCAT31(local_4._1_3_,1);
-    piVar3 = (int *)Serial_CreateObjectFromClass(local_6660,&local_6628,4,DAT_01279db4);
+    piVar3 = (int *)Serial_CreateObjectFromClass(&local_6660,local_6628,4,DAT_01279db4);
     if (piVar3 == (int *)0x0) {
-      *(int *)(this + 0x170) = 0;
+      this->field_170 = 0;
     }
     else {
-      *(int *)(this + 0x170) = piVar3[1];
+      this->field_170 = piVar3[1];
     }
     iVar4 = Table_LookupIdValue_2();
-    *(undefined4 *)(iVar4 + 0x188) = *(undefined4 *)(this + 4);
+    *(undefined4 *)(iVar4 + 0x188) = *(undefined4 *)&(this->base).base.field_0x4;
     piVar3 = (int *)(**(code **)(*piVar3 + 0x20))();
     iStack_6670 = *piVar3;
     if (iStack_6670 != 0) {
@@ -11624,16 +11647,16 @@ void __thiscall gaia::gaiaMission::vf14(gaiaMission *this)
     }
     local_4 = CONCAT31(local_4._1_3_,2);
     do {
-      pgStack_666c = this + (iVar7 + 0xd) * 0x10;
+      pbStack_666c = this->field_d0 + iVar7 * 0x10;
       for (uVar2 = 0;
-          (*(int *)(pgStack_666c + 4) != 0 &&
-          (uVar2 < (uint)(*(int *)(pgStack_666c + 8) - *(int *)(pgStack_666c + 4) >> 2)));
+          (*(int *)(pbStack_666c + 4) != 0 &&
+          (uVar2 < (uint)(*(int *)(pbStack_666c + 8) - *(int *)(pbStack_666c + 4) >> 2)));
           uVar2 = uVar2 + 1) {
-        uVar6 = *(uint *)(*(int *)(this + iVar7 * 0x10 + 0xd4) + uVar2 * 4) & 0xffff;
+        uVar6 = *(uint *)(*(int *)(this->field_d0 + iVar7 * 0x10 + 4) + uVar2 * 4) & 0xffff;
         iVar4 = (&g_HandleTable)[uVar6 * 2];
         iStack_6664 = (&g_HandleTable_check)[uVar6 * 2];
         iStack_6668 = iVar4;
-        if (iStack_6664 == *(int *)(*(int *)(this + iVar7 * 0x10 + 0xd4) + uVar2 * 4)) {
+        if (iStack_6664 == *(int *)(*(int *)(this->field_d0 + iVar7 * 0x10 + 4) + uVar2 * 4)) {
           if (iVar4 != 0) {
             cVar1 = Str_IsBlankWide();
             if (cVar1 == '\0') {
@@ -11670,13 +11693,14 @@ void __thiscall gaia::gaiaMission::vf14(gaiaMission *this)
       }
     }
     local_4 = local_4 & 0xffffff00;
-    IO::Stream::ctor_dtor((Stream *)local_6660);
+    IO::Stream::ctor_dtor(&local_6660);
     local_4 = 0xffffffff;
-    local_6628 = Connect::ParamErrorBase::vftable;
-    if (pvStack_6624 != (void *)0x0) {
+    local_6628[0].vftable = Connect::ParamErrorBase::vftable;
+    if (local_6628[0].field_04 != (void *)0x0) {
       _eh_vector_destructor_iterator_
-                (pvStack_6624,4,*(int *)((int)pvStack_6624 + -4),StrBuf_Release);
-      Mem_FreeOrRelease((int)pvStack_6624 + -4,DAT_011e86d8);
+                (local_6628[0].field_04,4,*(int *)((int)local_6628[0].field_04 + -4),StrBuf_Release)
+      ;
+      Mem_FreeOrRelease((int)local_6628[0].field_04 + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -11698,7 +11722,7 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
   int *piVar3;
   int *piVar4;
   undefined4 local_6664;
-  Resource local_6660 [56];
+  Stream local_6660;
   undefined **local_6628;
   void *local_6624;
   undefined4 local_6620;
@@ -11712,11 +11736,11 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
   puStack_8 = &LAB_00e3af11;
   local_c = ExceptionList;
   local_10 = DAT_01106d90 ^ (uint)&local_6664;
-  uVar2 = DAT_01106d90 ^ (uint)(local_6660 + -0x14);
+  uVar2 = DAT_01106d90 ^ (int)register0x00000010 - 0x6674U;
   ExceptionList = &local_c;
-  piVar4 = *(int **)(this + 0x158);
+  piVar4 = (int *)this->field_158;
   local_6664 = this;
-  if (piVar4 != *(int **)(this + 0x15c)) {
+  if (piVar4 != this->field_15c) {
     do {
       if ((*piVar4 != DAT_01277b08) || (piVar4[1] != DAT_01277b0c)) {
         local_6628 = vftable;
@@ -11726,13 +11750,13 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
         local_661c = 0;
         Class_ResetFlags(uVar2);
         local_4 = 1;
-        IO::Resource::ctor_dtor(local_6660,piVar4,1,1);
+        IO::Resource::ctor_dtor((Resource *)&local_6660,piVar4,1,1);
         local_4._0_1_ = 2;
-        piVar3 = (int *)Serial_CreateObjectFromClass(local_6660,&local_6628,4,DAT_01279c60);
+        piVar3 = (int *)Serial_CreateObjectFromClass(&local_6660,&local_6628,4,DAT_01279c60);
         Obj_SyncField14From10();
         (**(code **)(*piVar3 + 0x1c))();
         local_4 = CONCAT31(local_4._1_3_,1);
-        IO::Stream::ctor_dtor((Stream *)local_6660);
+        IO::Stream::ctor_dtor(&local_6660);
         local_4 = 0xffffffff;
         local_6628 = vftable;
         if (local_6624 != (void *)0x0) {
@@ -11743,7 +11767,7 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
         }
       }
       piVar4 = piVar4 + 2;
-    } while (piVar4 != *(int **)(local_6664 + 0x15c));
+    } while (piVar4 != local_6664->field_15c);
   }
   ExceptionList = local_c;
   __security_check_cookie(local_10 ^ (uint)&local_6664);
@@ -11764,8 +11788,8 @@ void __thiscall gaia::gaiaMission::vf0F(gaiaMission *this)
   uint uVar5;
   
   for (uVar5 = 0;
-      (iVar3 = *(int *)(this + 0xd4), iVar3 != 0 &&
-      (uVar5 < (uint)(*(int *)(this + 0xd8) - iVar3 >> 2))); uVar5 = uVar5 + 1) {
+      (iVar3 = *(int *)(this->field_d0 + 4), iVar3 != 0 &&
+      (uVar5 < (uint)(*(int *)(this->field_d0 + 8) - iVar3 >> 2))); uVar5 = uVar5 + 1) {
     uVar4 = *(uint *)(iVar3 + uVar5 * 4) & 0xffff;
     if (((&g_HandleTable_check)[uVar4 * 2] == *(int *)(iVar3 + uVar5 * 4)) &&
        ((&g_HandleTable)[uVar4 * 2] != 0)) {
@@ -11787,7 +11811,7 @@ void __thiscall gaia::gaiaMission::vf0F(gaiaMission *this)
     }
     piVar1 = (int *)Cache_FindNextEntry();
   }
-  Adept::Mission::vf0F((Mission *)this);
+  Adept::Mission::vf0F(&this->base);
   return;
 }
 
@@ -12010,7 +12034,7 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
   int iVar3;
   int *piVar4;
   undefined4 local_6644;
-  ParamErrorBase *pPStack_6640;
+  undefined1 *puStack_6640;
   undefined4 uStack_663c;
   undefined **local_6638;
   void *local_6634;
@@ -12030,8 +12054,8 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
   local_6644 = this;
   pPStack_18 = this;
   Queue_DrainAndRelease(DAT_01106d90 ^ (int)register0x00000010 - 0x6650U);
-  piVar4 = *(int **)(this + 0xb4);
-  if (piVar4 != *(int **)(this + 0xb8)) {
+  piVar4 = (int *)this->field_b4;
+  if (piVar4 != (int *)this->field_b8) {
     do {
       if ((*piVar4 != DAT_01277b08) || (piVar4[1] != DAT_01277b0c)) {
         local_6638 = vftable;
@@ -12051,9 +12075,9 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
             return;
           }
         }
-        List_RebuildFromIterator(local_6644 + 0x90);
+        List_RebuildFromIterator(&local_6644->field_0x90);
         (**(code **)(*piVar2 + 0x1c))();
-        pPStack_6640 = local_6644 + 0x90;
+        puStack_6640 = &local_6644->field_0x90;
         uStack_663c = 0;
         Cache_ReclaimStaleNodes();
         piVar2 = (int *)Cache_FindNextEntry();
@@ -12073,7 +12097,7 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
         this = local_6644;
       }
       piVar4 = piVar4 + 2;
-    } while (piVar4 != *(int **)(this + 0xb8));
+    } while (piVar4 != (int *)this->field_b8);
   }
   Mission_ScanFolderEntries();
   ExceptionList = local_14;
@@ -12090,11 +12114,11 @@ void __thiscall gaia::gaiaMission::vf17(gaiaMission *this)
 {
   int *piVar1;
   
-  if (this[0x174] == (gaiaMission)0x0) {
+  if (this->field_174 == false) {
     Connect::ParamErrorBase::ctor_dtor();
     Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)this);
     Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)this);
-    this[0x174] = (gaiaMission)0x1;
+    this->field_174 = true;
   }
   Cache_ReclaimStaleNodes();
   piVar1 = (int *)Cache_FindNextEntry();
@@ -12215,7 +12239,7 @@ void __thiscall gaia::CSoundArea::ctor_dtor(CSoundArea *this)
   int *piVar5;
   uint *puVar6;
   undefined1 auStack_22 [2];
-  CSoundArea *local_20;
+  void **local_20;
   int local_1c;
   void *local_c;
   undefined1 *puStack_8;
@@ -12225,35 +12249,35 @@ void __thiscall gaia::CSoundArea::ctor_dtor(CSoundArea *this)
   local_c = ExceptionList;
   uVar4 = DAT_01106d90 ^ (uint)(auStack_22 + -0x12);
   ExceptionList = &local_c;
-  *(undefined ***)this = gaiaMission::vftable;
-  pNVar1 = *(NodeCache **)(this + 0x80);
+  (this->base).vftable = gaiaMission::vftable;
+  pNVar1 = this[8].base.vftable;
   local_4 = 7;
   if (pNVar1 != (NodeCache *)0x0) {
     Connect::NodeCache::ctor_dtor(pNVar1,uVar4);
     Mem_FreeOrRelease(pNVar1,DAT_011e86d8);
   }
-  local_20 = this + 0xd8;
+  local_20 = &this[0xd].entries_08;
   local_1c = 8;
   do {
-    puVar2 = *(uint **)local_20;
-    for (puVar6 = *(uint **)(local_20 + -4); puVar6 != puVar2; puVar6 = puVar6 + 1) {
+    puVar2 = *local_20;
+    for (puVar6 = local_20[-1]; puVar6 != puVar2; puVar6 = puVar6 + 1) {
       piVar5 = (int *)(&g_HandleTable)[(*puVar6 & 0xffff) * 2];
       if ((&g_HandleTable_check)[(*puVar6 & 0xffff) * 2] != *puVar6) {
         piVar5 = (int *)0x0;
       }
       (**(code **)(*piVar5 + 0x1c))();
     }
-    if (*(int *)(local_20 + -4) != *(int *)local_20) {
-      *(int *)local_20 = *(int *)(local_20 + -4);
+    if (local_20[-1] != *local_20) {
+      *local_20 = local_20[-1];
     }
-    local_20 = local_20 + 0x10;
+    local_20 = local_20 + 4;
     local_1c = local_1c + -1;
   } while (local_1c != 0);
   Queue_DrainAndRelease();
   if (DAT_01279030 != 0) {
     FUN_004da1a0(0);
   }
-  puVar3 = *(undefined4 **)(this + 0x150);
+  puVar3 = this[0x15].base.vftable;
   if (puVar3 != (undefined4 *)0x0) {
     *puVar3 = vftable;
     if (puVar3[2] != 0) {
@@ -12261,36 +12285,36 @@ void __thiscall gaia::CSoundArea::ctor_dtor(CSoundArea *this)
     }
     Mem_FreeOrRelease(puVar3,DAT_011e86d8);
   }
-  if (*(int *)(this + 0x158) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x158),DAT_011e86d8);
+  if (this[0x15].entries_08 != (void *)0x0) {
+    Mem_FreeOrRelease(this[0x15].entries_08,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x158) = 0;
-  *(undefined4 *)(this + 0x15c) = 0;
-  *(undefined4 *)(this + 0x160) = 0;
+  this[0x15].entries_08 = (void *)0x0;
+  this[0x15].entry_count_0c = 0;
+  this[0x16].base.vftable = (void *)0x0;
   local_4 = CONCAT31(local_4._1_3_,5);
-  _eh_vector_destructor_iterator_(this + 0xd0,0x10,8,ResetOwnedBufferFieldsB);
-  if (*(int *)(this + 0xc4) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0xc4),DAT_011e86d8);
+  _eh_vector_destructor_iterator_(this + 0xd,0x10,8,ResetOwnedBufferFieldsB);
+  if (this[0xc].field_04 != 0) {
+    Mem_FreeOrRelease(this[0xc].field_04,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0xc4) = 0;
-  *(undefined4 *)(this + 200) = 0;
-  *(undefined4 *)(this + 0xcc) = 0;
-  if (*(int *)(this + 0xb4) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0xb4),DAT_011e86d8);
+  this[0xc].field_04 = 0;
+  this[0xc].entries_08 = (void *)0x0;
+  this[0xc].entry_count_0c = 0;
+  if (this[0xb].field_04 != 0) {
+    Mem_FreeOrRelease(this[0xb].field_04,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0xb4) = 0;
-  *(undefined4 *)(this + 0xb8) = 0;
-  *(undefined4 *)(this + 0xbc) = 0;
+  this[0xb].field_04 = 0;
+  this[0xb].entries_08 = (void *)0x0;
+  this[0xb].entry_count_0c = 0;
   local_4._0_1_ = 2;
   Node_UnlinkAndDelete();
   local_4 = CONCAT31(local_4._1_3_,1);
   Node_UnlinkAndDelete();
-  if (*(int *)(this + 0x74) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x74),DAT_011e86d8);
+  if (this[7].field_04 != 0) {
+    Mem_FreeOrRelease(this[7].field_04,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x74) = 0;
-  *(undefined4 *)(this + 0x78) = 0;
-  *(undefined4 *)(this + 0x7c) = 0;
+  this[7].field_04 = 0;
+  this[7].entries_08 = (void *)0x0;
+  this[7].entry_count_0c = 0;
   local_4 = 0xffffffff;
   Adept::Mission::ctor_dtor((Mission *)this);
   ExceptionList = local_c;
@@ -12932,9 +12956,8 @@ void Catch_All_0058f9bd(void)
 gaiaMission * __thiscall gaia::gaiaMission::ctor_dtor(gaiaMission *this,undefined4 param_2)
 
 {
-  int iVar1;
-  uint uVar2;
-  undefined4 uVar3;
+  uint uVar1;
+  void *pvVar2;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
@@ -12943,49 +12966,49 @@ gaiaMission * __thiscall gaia::gaiaMission::ctor_dtor(gaiaMission *this,undefine
   local_4 = 0xffffffff;
   puStack_8 = &LAB_00e3b153;
   local_c = ExceptionList;
-  uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -0xe);
+  uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -0xe);
   ExceptionList = &local_c;
-  Adept::Mission::ctor_dtor((Mission *)this,param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x74) = 0;
-  *(undefined4 *)(this + 0x78) = 0;
-  *(undefined4 *)(this + 0x7c) = 0;
+  Adept::Mission::ctor_dtor(&this->base,param_2);
+  (this->base).base.vftable = vftable;
+  this->field_74 = (void *)0x0;
+  this->field_78 = (void *)0x0;
+  this->field_7c = (void *)0x0;
   local_4 = 1;
-  uVar3 = std::bad_alloc::ctor_dtor(uVar2);
-  *(undefined4 *)(this + 0x94) = uVar3;
-  *(undefined4 *)(this + 0x98) = 0;
-  *(undefined4 *)(this + 0x9c) = 0xffffffff;
+  pvVar2 = (void *)std::bad_alloc::ctor_dtor(uVar1);
+  this->field_94 = pvVar2;
+  this->field_98 = 0;
+  this->field_9c = -1;
   local_4._0_1_ = 2;
-  uVar3 = std::bad_alloc::ctor_dtor();
-  *(undefined4 *)(this + 0xa4) = uVar3;
-  *(undefined4 *)(this + 0xa8) = 0;
-  *(undefined4 *)(this + 0xac) = 0xffffffff;
-  *(undefined4 *)(this + 0xb4) = 0;
-  *(undefined4 *)(this + 0xb8) = 0;
-  *(undefined4 *)(this + 0xbc) = 0;
-  *(undefined4 *)(this + 0xc4) = 0;
-  *(undefined4 *)(this + 200) = 0;
-  *(undefined4 *)(this + 0xcc) = 0;
+  pvVar2 = (void *)std::bad_alloc::ctor_dtor();
+  this->field_a4 = pvVar2;
+  this->field_a8 = 0;
+  this->field_ac = -1;
+  this->field_b4 = (void *)0x0;
+  this->field_b8 = (void *)0x0;
+  this->field_bc = (void *)0x0;
+  this->field_c4 = (void *)0x0;
+  this->field_c8 = (void *)0x0;
+  this->field_cc = 0;
   local_4 = CONCAT31(local_4._1_3_,5);
   _eh_vector_constructor_iterator_
-            (this + 0xd0,0x10,8,(_func_void_void_ptr *)&LAB_0058e7d0,ResetOwnedBufferFieldsB);
-  *(undefined4 *)(this + 0x158) = 0;
-  *(undefined4 *)(this + 0x15c) = 0;
-  *(undefined4 *)(this + 0x160) = 0;
-  *(undefined4 *)(this + 0x168) = 0;
-  *(undefined4 *)(this + 0x16c) = 0;
-  *(undefined4 *)(this + 0x170) = 0;
-  this[0x174] = (gaiaMission)0x0;
-  iVar1 = *(int *)(this + 0x78);
-  if (*(int *)(this + 0x74) != iVar1) {
-    uVar3 = Record12_CopyForward(iVar1,iVar1,*(int *)(this + 0x74));
-    *(undefined4 *)(this + 0x78) = uVar3;
+            (this->field_d0,0x10,8,(_func_void_void_ptr *)&LAB_0058e7d0,ResetOwnedBufferFieldsB);
+  this->field_158 = (void *)0x0;
+  this->field_15c = (void *)0x0;
+  this->field_160 = (void *)0x0;
+  this->field_168 = 0;
+  this->field_16c = 0;
+  this->field_170 = 0;
+  this->field_174 = false;
+  pvVar2 = this->field_78;
+  if (this->field_74 != pvVar2) {
+    pvVar2 = (void *)Record12_CopyForward(pvVar2,pvVar2,this->field_74);
+    this->field_78 = pvVar2;
   }
-  *(undefined4 *)(this + 0x84) = 2;
-  *(undefined4 *)(this + 0x88) = 2;
-  *(undefined4 *)(this + 0x80) = 0;
-  this[0x8c] = (gaiaMission)0x0;
-  *(undefined4 *)(this + 0x150) = 0;
+  this->field_84 = 2;
+  this->field_88 = 2;
+  this->field_80 = (void *)0x0;
+  this->field_8c = false;
+  this->field_150 = (void *)0x0;
   ExceptionList = local_c;
   return this;
 }
@@ -13174,15 +13197,16 @@ void __thiscall gaia::gaiaMission::vf01(gaiaMission *this,int *param_2,uint para
   int iVar5;
   int *piVar6;
   undefined4 *puVar7;
-  CSoundArea *pCVar8;
-  uint *puVar9;
+  gaiaMission *pgVar8;
+  void *pvVar9;
+  uint *puVar10;
   uint *unaff_ESI;
-  int iVar10;
-  gaiaMission *pgVar11;
+  int iVar11;
+  byte *pbVar12;
   uint unaff_EDI;
   int iStack_66c8;
   uint local_66c4;
-  CSoundArea *local_66c0;
+  gaiaMission *local_66c0;
   uint auStack_66bc [2];
   undefined1 auStack_66b4 [4];
   gaiaMission *local_66b0;
@@ -13223,27 +13247,27 @@ void __thiscall gaia::gaiaMission::vf01(gaiaMission *this,int *param_2,uint para
   ExceptionList = &local_c;
   local_66c4 = param_3;
   local_6684 = param_4;
-  iVar10 = param_4;
+  iVar11 = param_4;
   local_66b0 = this;
   uVar3 = Table_FindIndexBinary(param_3,DAT_01279c38);
-  Adept::Mission::vf01((Mission *)this,param_2,uVar3,iVar10);
+  Adept::Mission::vf01(&this->base,param_2,uVar3,iVar11);
   if (*(int *)(param_4 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x18))(this + 0x168,8,uVar2);
+    (**(code **)(*param_2 + 0x18))(&this->field_168,8,uVar2);
     (**(code **)(*param_2 + 0x18))(auStack_66bc + -5,2);
-    iVar10 = 0;
+    iVar11 = 0;
     if ((short)unaff_EDI != 0) {
       do {
         piStack_6690 = (int *)0x0;
         iStack_668c = 0;
         (**(code **)(*param_2 + 0x18))(&piStack_6690,8);
         Vec8_PushBack(&piStack_6690);
-        iVar10 = iVar10 + 1;
-      } while (iVar10 < (int)(unaff_EDI & 0xffff));
+        iVar11 = iVar11 + 1;
+      } while (iVar11 < (int)(unaff_EDI & 0xffff));
     }
     if (0xfffff < (*unaff_ESI & 0xfff00000)) {
       (**(code **)(*param_2 + 0x18))(auStack_66bc + -7,2);
       Vec16_Reserve(unaff_EDI & 0xffff);
-      iVar10 = 0;
+      iVar11 = 0;
       if ((short)unaff_EDI != 0) {
         do {
           uStack_669c = 0;
@@ -13256,14 +13280,14 @@ void __thiscall gaia::gaiaMission::vf01(gaiaMission *this,int *param_2,uint para
           uStack_6654 = uStack_669c;
           uStack_664c = uStack_6670;
           Vec_PushBackStride16(&uStack_6654);
-          iVar10 = iVar10 + 1;
-        } while (iVar10 < (int)(unaff_EDI & 0xffff));
+          iVar11 = iVar11 + 1;
+        } while (iVar11 < (int)(unaff_EDI & 0xffff));
       }
     }
     if (0x1fffff < (*unaff_ESI & 0xfff00000)) {
       auStack_66bc[0] = 0;
       (**(code **)(*param_2 + 0x18))(auStack_66bc,2);
-      iVar10 = 0;
+      iVar11 = 0;
       if ((short)auStack_66bc[0] != 0) {
         do {
           ppuStack_6638 = Connect::ParamErrorBase::vftable;
@@ -13289,19 +13313,19 @@ void __thiscall gaia::gaiaMission::vf01(gaiaMission *this,int *param_2,uint para
           else {
             local_66b0 = *(gaiaMission **)(iVar4 + 4);
           }
-          iVar5 = (*(int *)(iVar4 + 0x24) + 0xd) * 0x10;
-          iVar4 = *(int *)(this + iVar5 + 4);
-          pgVar11 = this + iVar5;
+          iVar5 = *(int *)(iVar4 + 0x24) * 0x10;
+          iVar4 = *(int *)(this->field_d0 + iVar5 + 4);
+          pbVar12 = this->field_d0 + iVar5;
           if ((iVar4 == 0) ||
-             ((uint)(*(int *)(pgVar11 + 0xc) - iVar4 >> 2) <=
-              (uint)(*(int *)(pgVar11 + 8) - iVar4 >> 2))) {
-            String_AppendChecked(*(undefined4 *)(pgVar11 + 8),1,&local_66b0);
+             ((uint)(*(int *)(pbVar12 + 0xc) - iVar4 >> 2) <=
+              (uint)(*(int *)(pbVar12 + 8) - iVar4 >> 2))) {
+            String_AppendChecked(*(undefined4 *)(pbVar12 + 8),1,&local_66b0);
           }
           else {
-            iVar4 = *(int *)(pgVar11 + 8);
+            iVar4 = *(int *)(pbVar12 + 8);
             uStack_667c = uStack_667c & 0xffffff00;
-            Struct_CopyWithOffset(iVar4,1,&local_66b0,pgVar11,0,uStack_667c);
-            *(int *)(pgVar11 + 8) = iVar4 + 4;
+            Struct_CopyWithOffset(iVar4,1,&local_66b0,pbVar12,0,uStack_667c);
+            *(int *)(pbVar12 + 8) = iVar4 + 4;
           }
           uStack_14 = 0xffffffff;
           ppuStack_6638 = Connect::ParamErrorBase::vftable;
@@ -13311,8 +13335,8 @@ void __thiscall gaia::gaiaMission::vf01(gaiaMission *this,int *param_2,uint para
                       (pvStack_6634,4,*(int *)((int)pvStack_6634 + -4),StrBuf_Release);
             Mem_FreeOrRelease(iVar4,DAT_011e86d8);
           }
-          iVar10 = iVar10 + 1;
-        } while (iVar10 < (int)(auStack_66bc[0] & 0xffff));
+          iVar11 = iVar11 + 1;
+        } while (iVar11 < (int)(auStack_66bc[0] & 0xffff));
       }
     }
     if (0x2fffff < (*unaff_ESI & 0xfff00000)) {
@@ -13325,57 +13349,56 @@ void __thiscall gaia::gaiaMission::vf01(gaiaMission *this,int *param_2,uint para
           uStack_66ac = 0;
           uStack_66a8 = 0;
           (**(code **)(*param_2 + 0x18))(&uStack_66ac,8);
-          iVar10 = *(int *)(this + 0xc4);
-          if ((iVar10 == 0) ||
-             ((uint)(*(int *)(this + 0xcc) - iVar10 >> 3) <=
-              (uint)(*(int *)(this + 200) - iVar10 >> 3))) {
-            Vec_InsertGrow8(*(undefined4 *)(this + 200),1,auStack_66b4);
+          pvVar9 = this->field_c4;
+          if ((pvVar9 == (void *)0x0) ||
+             ((uint)(this->field_cc - (int)pvVar9 >> 3) <=
+              (uint)((int)this->field_c8 - (int)pvVar9 >> 3))) {
+            Vec_InsertGrow8(this->field_c8,1,auStack_66b4);
           }
           else {
-            iVar10 = *(int *)(this + 200);
+            pvVar9 = this->field_c8;
             uStack_6674 = uStack_6674 & 0xffffff00;
-            Mem_CopyPairsN_0058d540
-                      (iVar10,1,auStack_66b4,(CSoundArea *)(this + 0xc0),unaff_EDI,uStack_6674);
-            *(int *)(this + 200) = iVar10 + 8;
+            Mem_CopyPairsN_0058d540(pvVar9,1,auStack_66b4,&this->field_0xc0,unaff_EDI,uStack_6674);
+            this->field_c8 = (void *)((int)pvVar9 + 8);
           }
           piVar6 = (int *)IO_ConstructStreamAndCall(auStack_66b4,uStack_669c,4,DAT_01279cb8);
-          puVar9 = (uint *)piVar6[4];
+          puVar10 = (uint *)piVar6[4];
           piStack_6690 = piVar6;
-          if (puVar9 != (uint *)piVar6[5]) {
+          if (puVar10 != (uint *)piVar6[5]) {
             do {
-              auStack_66bc[0] = *puVar9;
+              auStack_66bc[0] = *puVar10;
               iStack_668c = (&g_HandleTable)[(auStack_66bc[0] & 0xffff) * 2];
               uStack_6688 = (&g_HandleTable_check)[(auStack_66bc[0] & 0xffff) * 2];
               if (uStack_6688 == auStack_66bc[0]) {
-                iVar10 = iStack_668c;
+                iVar11 = iStack_668c;
               }
               else {
-                iVar10 = 0;
+                iVar11 = 0;
               }
-              iVar4 = (*(int *)(iVar10 + 0x24) + 0xd) * 0x10 + iStack_66c8;
-              iVar10 = *(int *)(iVar4 + 4);
-              if ((iVar10 == 0) ||
-                 ((uint)(*(int *)(iVar4 + 0xc) - iVar10 >> 2) <=
-                  (uint)(*(int *)(iVar4 + 8) - iVar10 >> 2))) {
+              iVar4 = (*(int *)(iVar11 + 0x24) + 0xd) * 0x10 + iStack_66c8;
+              iVar11 = *(int *)(iVar4 + 4);
+              if ((iVar11 == 0) ||
+                 ((uint)(*(int *)(iVar4 + 0xc) - iVar11 >> 2) <=
+                  (uint)(*(int *)(iVar4 + 8) - iVar11 >> 2))) {
                 String_AppendChecked(*(undefined4 *)(iVar4 + 8),1,auStack_66bc);
               }
               else {
-                iVar10 = *(int *)(iVar4 + 8);
+                iVar11 = *(int *)(iVar4 + 8);
                 uStack_6680 = uStack_6680 & 0xffffff00;
-                Struct_CopyWithOffset(iVar10,1,auStack_66bc,iVar4,unaff_EDI,uStack_6680);
-                *(int *)(iVar4 + 8) = iVar10 + 4;
+                Struct_CopyWithOffset(iVar11,1,auStack_66bc,iVar4,unaff_EDI,uStack_6680);
+                *(int *)(iVar4 + 8) = iVar11 + 4;
                 piVar6 = piStack_6690;
               }
-              puVar9 = puVar9 + 1;
-            } while (puVar9 != (uint *)piVar6[5]);
+              puVar10 = puVar10 + 1;
+            } while (puVar10 != (uint *)piVar6[5]);
           }
           if (piVar6[4] != piVar6[5]) {
-            local_66c0 = (CSoundArea *)((uint)local_66c0 & 0xffffff);
+            local_66c0 = (gaiaMission *)((uint)local_66c0 & 0xffffff);
             piVar6[5] = piVar6[4];
           }
           (**(code **)(*piVar6 + 0x1c))();
           iStack_66c8 = iStack_66c8 + 1;
-          this = (gaiaMission *)local_66c0;
+          this = local_66c0;
         } while (iStack_66c8 < (int)(local_66c4 & 0xffff));
       }
     }
@@ -13393,36 +13416,36 @@ void __thiscall gaia::gaiaMission::vf01(gaiaMission *this,int *param_2,uint para
     uStack_14 = 2;
     std::bad_alloc::ctor_dtor();
     *puVar7 = AICache::vftable;
-    *(undefined4 **)(this + 0x80) = puVar7;
+    this->field_80 = puVar7;
     uStack_14 = 0xffffffff;
     if (7 < *unaff_ESI >> 0x14) {
       if (*unaff_ESI >> 0x14 < 10) {
-        (**(code **)(*param_2 + 0x18))((CSoundArea *)(this + 0x84),4);
-        *(undefined4 *)(this + 0x88) = *(undefined4 *)(this + 0x84);
+        (**(code **)(*param_2 + 0x18))(&this->field_84,4);
+        this->field_88 = this->field_84;
       }
       else {
-        (**(code **)(*param_2 + 0x18))((CSoundArea *)(this + 0x84));
-        (**(code **)(*param_2 + 0x18))((CSoundArea *)(this + 0x88),4);
+        (**(code **)(*param_2 + 0x18))(&this->field_84);
+        (**(code **)(*param_2 + 0x18))(&this->field_88,4);
       }
     }
     if (0x8fffff < (*unaff_ESI & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))((CSoundArea *)(this + 0x8c),1);
+      (**(code **)(*param_2 + 0x18))(&this->field_8c,1);
     }
-    ObjTable_RebuildLists((CSoundArea *)(this + 0xd0));
+    ObjTable_RebuildLists(this->field_d0);
     if (DAT_01279030 != 0) {
-      pCVar8 = (CSoundArea *)Mem_AllocWithTlsHeap(0x10,DAT_011e86d8);
-      if (pCVar8 == (CSoundArea *)0x0) {
+      pgVar8 = (gaiaMission *)Mem_AllocWithTlsHeap(0x10,DAT_011e86d8);
+      if (pgVar8 == (gaiaMission *)0x0) {
         std::exception::exception((exception *)&ppuStack_6650,&PTR_s_bad_allocation_010f3614,1);
         ppuStack_6650 = std::bad_alloc::vftable;
                     /* WARNING: Subroutine does not return */
         _CxxThrowException(&ppuStack_6650,(ThrowInfo *)&DAT_01050758);
       }
       uStack_4 = 3;
-      local_66c0 = pCVar8;
-      uVar3 = CSoundArea::ctor_dtor(pCVar8,this);
+      local_66c0 = pgVar8;
+      pvVar9 = (void *)CSoundArea::ctor_dtor((CSoundArea *)pgVar8,this);
       uStack_4 = 0xffffffff;
-      *(undefined4 *)(this + 0x150) = uVar3;
-      FUN_004da1a0(uVar3);
+      this->field_150 = pvVar9;
+      FUN_004da1a0(pvVar9);
     }
   }
   ExceptionList = local_c;
@@ -13460,11 +13483,12 @@ void Global_ReleaseSingletonObj(void)
 bool __thiscall gaia::gaiaGameType::vf7B(gaiaGameType *this)
 
 {
-  char cVar1;
+  int iVar1;
+  char cVar2;
   
-  cVar1 = (**(code **)(*(int *)this + 0x1a8))();
-  if ((cVar1 == '\0') && (*(int *)(this + 0xa8) != 2)) {
-    return *(int *)(this + 0xa8) == 5;
+  cVar2 = (**(code **)((int)(this->base).base.base.base.vftable + 0x1a8))();
+  if ((cVar2 == '\0') && (iVar1 = (this->base).field_a8, iVar1 != 2)) {
+    return iVar1 == 5;
   }
   return true;
 }
@@ -13593,19 +13617,19 @@ void __thiscall gaia::gaiaGameType::ctor_dtor(gaiaGameType *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStackY_9c + 0x84);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.base.base.vftable = vftable;
   local_4 = 1;
   Queue_DrainAndRelease(uVar1);
-  if (*(int **)(this + 0x128) != (int *)0x0) {
-    (**(code **)(**(int **)(this + 0x128) + 0x1c))();
+  if (this->field_128 != (int *)0x0) {
+    (**(code **)(*(int *)this->field_128 + 0x1c))();
   }
-  if (*(int **)(this + 0x138) != (int *)0x0) {
-    (**(code **)(**(int **)(this + 0x138) + 0x1c))();
+  if (this->field_138 != (int *)0x0) {
+    (**(code **)(*(int *)this->field_138 + 0x1c))();
   }
   local_4 = local_4 & 0xffffff00;
   Node_UnlinkAndDelete();
   local_4 = 0xffffffff;
-  Adept::GameTypeRounds::ctor_dtor((GameTypeRounds *)this);
+  Adept::GameTypeRounds::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -13617,7 +13641,7 @@ void __thiscall gaia::gaiaGameType::ctor_dtor(gaiaGameType *this)
 void __thiscall gaia::gaiaGameType::vf78(gaiaGameType *this)
 
 {
-  *(undefined4 *)(this + 0x118) = 0;
+  this->field_118 = 0;
   return;
 }
 
@@ -13628,7 +13652,7 @@ void __thiscall gaia::gaiaGameType::vf78(gaiaGameType *this)
 void __thiscall gaia::gaiaGameType::vf7A(gaiaGameType *this)
 
 {
-  *(undefined4 *)(this + 0x118) = 5;
+  this->field_118 = 5;
   return;
 }
 
@@ -13650,7 +13674,7 @@ void __thiscall gaia::gaiaGameType::vf46(gaiaGameType *this)
 
 {
   Adept::GameTypeRounds::vf46();
-  *(undefined4 *)(this + 0x118) = 0;
+  this->field_118 = 0;
   Queue_DrainAndRelease();
   return;
 }
@@ -13688,16 +13712,16 @@ void __thiscall gaia::gaiaGameType::vf76(void)
 void __thiscall gaia::gaiaGameType::vf77(gaiaGameType *this)
 
 {
-  int iVar1;
+  uint uVar1;
   
   (**(code **)(*DAT_01279348 + 100))();
-  if ((*(int *)(this + 0x118) == 0) ||
-     (iVar1 = *(int *)(this + 0x118) + -1, *(int *)(this + 0x118) = iVar1, iVar1 != 0)) {
+  if ((this->field_118 == 0) || (uVar1 = this->field_118 - 1, this->field_118 = uVar1, uVar1 != 0))
+  {
     return;
   }
                     /* WARNING: Could not recover jumptable at 0x00590ec0. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(*(int *)this + 0x1e0))();
+  (**(code **)((int)(this->base).base.base.base.vftable + 0x1e0))();
   return;
 }
 
@@ -13745,9 +13769,12 @@ int * Node_FindLowestCost(void)
 void __thiscall gaia::gaiaGameType::vf57(gaiaGameType *this)
 
 {
+  byte bVar1;
+  
   Adept::GameTypeRounds::vf57();
-  *(undefined4 *)(this + 0x14c) = 0;
-  if (this[0x5b] != (gaiaGameType)0x0) {
+  bVar1 = (this->base).base.byte_5b;
+  this->field_14c = 0;
+  if (bVar1 != 0) {
     *(undefined1 *)(DAT_01279d80 + 0xc9) = 1;
   }
   return;
@@ -13937,42 +13964,43 @@ gaiaGameType * __thiscall gaia::gaiaGameType::vf00(gaiaGameType *this,byte param
 void __thiscall gaia::gaiaGameType::vf01(gaiaGameType *this,int *param_2,uint *param_3,int param_4)
 
 {
-  gaiaGameType *pgVar1;
+  uint *puVar1;
   undefined4 uVar2;
-  int iVar3;
+  void *pvVar3;
+  int iVar4;
   
-  iVar3 = param_4;
+  iVar4 = param_4;
   uVar2 = Table_FindIndexBinary(param_3,DAT_01279c44);
-  Adept::GameTypeRounds::vf01((GameTypeRounds *)this,param_2,uVar2,iVar3);
+  Adept::GameTypeRounds::vf01(&this->base,param_2,uVar2,iVar4);
   if (*(int *)(param_4 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x18))(this + 0x108,8);
+    (**(code **)(*param_2 + 0x18))(&this->field_108,8);
     if (0x8fffff < (*param_3 & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(this + 0x110,8);
+      (**(code **)(*param_2 + 0x18))(&this->field_110,8);
     }
     if (0xfffff < (*param_3 & 0xfff00000)) {
-      pgVar1 = this + 0x120;
-      (**(code **)(*param_2 + 0x18))(pgVar1,8);
-      if ((*(int *)pgVar1 != DAT_01277b08) || (*(int *)(this + 0x124) != DAT_01277b0c)) {
-        uVar2 = IO_ConstructStreamAndCall(pgVar1,param_2,4,DAT_01279c48);
-        *(undefined4 *)(this + 0x128) = uVar2;
+      puVar1 = &this->field_120;
+      (**(code **)(*param_2 + 0x18))(puVar1,8);
+      if ((*puVar1 != DAT_01277b08) || (this->field_124 != DAT_01277b0c)) {
+        pvVar3 = (void *)IO_ConstructStreamAndCall(puVar1,param_2,4,DAT_01279c48);
+        this->field_128 = pvVar3;
       }
     }
     if (0x1fffff < (*param_3 & 0xfff00000)) {
-      pgVar1 = this + 0x130;
-      (**(code **)(*param_2 + 0x18))(pgVar1,8);
-      if ((*(int *)pgVar1 != DAT_01277b08) || (*(int *)(this + 0x134) != DAT_01277b0c)) {
-        uVar2 = IO_ConstructStreamAndCall(pgVar1,param_2,4,DAT_01279c20);
-        *(undefined4 *)(this + 0x138) = uVar2;
+      puVar1 = &this->field_130;
+      (**(code **)(*param_2 + 0x18))(puVar1,8);
+      if ((*puVar1 != DAT_01277b08) || (this->field_134 != DAT_01277b0c)) {
+        pvVar3 = (void *)IO_ConstructStreamAndCall(puVar1,param_2,4,DAT_01279c20);
+        this->field_138 = pvVar3;
       }
     }
     if (0x2fffff < (*param_3 & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(this + 0x140,8);
+      (**(code **)(*param_2 + 0x18))(&this->field_140,8);
     }
     if (0x7fffff < (*param_3 & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(this + 0x100,1);
+      (**(code **)(*param_2 + 0x18))(&this->field_100,1);
     }
     if (0x9fffff < (*param_3 & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(this + 0x148,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_148,4);
     }
   }
   return;
@@ -13985,15 +14013,15 @@ void __thiscall gaia::gaiaGameType::vf01(gaiaGameType *this,int *param_2,uint *p
 void __thiscall gaia::gaiaGameType::vf02(gaiaGameType *this,int *param_2,int param_3)
 
 {
-  Adept::GameTypeRounds::vf02((GameTypeRounds *)this,param_2,param_3);
+  Adept::GameTypeRounds::vf02(&this->base,param_2,param_3);
   if (*(int *)(param_3 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x1c))(this + 0x108,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0x110,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0x120,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0x130,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0x140,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0x100,1);
-    (**(code **)(*param_2 + 0x1c))(this + 0x148,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_108,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_110,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_120,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_130,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_140,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_100,1);
+    (**(code **)(*param_2 + 0x1c))(&this->field_148,4);
   }
   return;
 }
@@ -14204,8 +14232,8 @@ void __thiscall gaia::botNameTable::vf02(botNameTable *this,undefined4 param_2,i
 {
   Serialize_WriteSizeWord(param_2,param_3);
   if (*(int *)(param_3 + 0xc) < 1) {
-    Stream_WritePairArray(param_2,this + 0xc);
-    Archive_WriteIntVector(param_2,this + 0x14);
+    Stream_WritePairArray(param_2,&this->field_0c);
+    Archive_WriteIntVector(param_2,&this->vec_14);
   }
   return;
 }
@@ -14452,7 +14480,7 @@ void __thiscall gaia::gaiaGameType::vf25(gaiaGameType *this)
       local_24 = this;
     } while (iVar2 != 0);
   }
-  Adept::GameTypeRounds::vf25((GameTypeRounds *)this);
+  Adept::GameTypeRounds::vf25(&this->base);
   return;
 }
 
@@ -14887,7 +14915,7 @@ gaiaGameType * __thiscall gaia::gaiaGameType::ctor_dtor(gaiaGameType *this,undef
 
 {
   uint uVar1;
-  undefined4 uVar2;
+  void *pvVar2;
   undefined1 auStackY_a4 [128];
   void *local_c;
   undefined1 *puStack_8;
@@ -14898,39 +14926,39 @@ gaiaGameType * __thiscall gaia::gaiaGameType::ctor_dtor(gaiaGameType *this,undef
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStackY_a4 + 0x88);
   ExceptionList = &local_c;
-  Adept::GameTypeRounds::ctor_dtor((GameTypeRounds *)this,param_2);
+  Adept::GameTypeRounds::ctor_dtor(&this->base,param_2);
   local_4 = 0;
-  *(undefined ***)this = vftable;
-  uVar2 = std::bad_alloc::ctor_dtor(uVar1);
-  *(undefined4 *)(this + 0xf4) = uVar2;
-  *(undefined4 *)(this + 0xf8) = 0;
-  *(undefined4 *)(this + 0xfc) = 0xffffffff;
-  *(undefined4 *)(this + 0x108) = 0;
-  *(undefined4 *)(this + 0x10c) = 0;
-  *(undefined4 *)(this + 0x110) = 0;
-  *(undefined4 *)(this + 0x114) = 0;
-  *(undefined4 *)(this + 0x120) = 0;
-  *(undefined4 *)(this + 0x124) = 0;
-  *(undefined4 *)(this + 0x130) = 0;
-  *(undefined4 *)(this + 0x134) = 0;
-  *(undefined4 *)(this + 0x140) = 0;
-  *(undefined4 *)(this + 0x144) = 0;
-  *(undefined4 *)(this + 0x108) = DAT_01277b08;
-  *(undefined4 *)(this + 0x10c) = DAT_01277b0c;
-  *(undefined4 *)(this + 0x110) = DAT_01277b08;
-  *(undefined4 *)(this + 0x114) = DAT_01277b0c;
-  *(undefined4 *)(this + 0x120) = DAT_01277b08;
-  *(undefined4 *)(this + 0x124) = DAT_01277b0c;
-  *(undefined4 *)(this + 0x130) = DAT_01277b08;
-  *(undefined4 *)(this + 0x134) = DAT_01277b0c;
-  *(undefined4 *)(this + 0x118) = 0;
-  *(undefined4 *)(this + 0x128) = 0;
-  *(undefined4 *)(this + 0x138) = 0;
-  *(undefined4 *)(this + 0x140) = DAT_01277b08;
-  *(undefined4 *)(this + 0x144) = DAT_01277b0c;
-  this[0x100] = (gaiaGameType)0x0;
-  *(undefined4 *)(this + 0x14c) = 0;
-  *(undefined4 *)(this + 0x148) = 0;
+  (this->base).base.base.base.vftable = vftable;
+  pvVar2 = (void *)std::bad_alloc::ctor_dtor(uVar1);
+  this->field_f4 = pvVar2;
+  this->field_f8 = 0;
+  this->field_fc = -1;
+  this->field_108 = 0;
+  this->field_10c = 0;
+  this->field_110 = 0;
+  this->field_114 = 0;
+  this->field_120 = 0;
+  this->field_124 = 0;
+  this->field_130 = 0;
+  this->field_134 = 0;
+  this->field_140 = 0;
+  this->field_144 = 0;
+  this->field_108 = DAT_01277b08;
+  this->field_10c = DAT_01277b0c;
+  this->field_110 = DAT_01277b08;
+  this->field_114 = DAT_01277b0c;
+  this->field_120 = DAT_01277b08;
+  this->field_124 = DAT_01277b0c;
+  this->field_130 = DAT_01277b08;
+  this->field_134 = DAT_01277b0c;
+  this->field_118 = 0;
+  this->field_128 = (void *)0x0;
+  this->field_138 = (void *)0x0;
+  this->field_140 = DAT_01277b08;
+  this->field_144 = DAT_01277b0c;
+  this->field_100 = false;
+  this->field_14c = 0;
+  this->field_148 = 0;
   ExceptionList = local_c;
   return this;
 }
@@ -14953,9 +14981,8 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
   int local_666c;
   uint local_6668;
   uint *local_6664;
-  Resource local_6660 [56];
-  undefined **local_6628;
-  void *pvStack_6624;
+  Stream local_6660;
+  ParamErrorBase local_6628 [12];
   uint local_10;
   void *local_c;
   undefined1 *puStack_8;
@@ -14966,12 +14993,12 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
   local_c = ExceptionList;
   local_10 = DAT_01106d90 ^ (uint)&local_6674;
   ExceptionList = &local_c;
-  if ((*(int *)(this + 0x140) != DAT_01277b08) || (*(int *)(this + 0x144) != DAT_01277b0c)) {
-    ctor_dtor((ParamErrorBase *)&local_6628,DAT_01106d90 ^ (uint)(local_6660 + -0x24));
+  if ((this->field_140 != DAT_01277b08) || (this->field_144 != DAT_01277b0c)) {
+    ctor_dtor(local_6628,DAT_01106d90 ^ (uint)&local_6628[-1].field_0x7ee);
     local_4 = 0;
-    IO::Resource::ctor_dtor(local_6660,this + 0x140,1,1);
+    IO::Resource::ctor_dtor((Resource *)&local_6660,&this->field_140,1,1);
     local_4 = CONCAT31(local_4._1_3_,1);
-    local_6670 = (int *)Serial_CreateObjectFromClass(local_6660,&local_6628,4,DAT_01279c60);
+    local_6670 = (int *)Serial_CreateObjectFromClass(&local_6660,local_6628,4,DAT_01279c60);
     local_6664 = (uint *)local_6670[5];
     puVar4 = (uint *)local_6670[4];
     if (puVar4 != local_6664) {
@@ -14984,7 +15011,7 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
         else {
           local_6674 = 0;
         }
-        iVar1 = *(int *)(this + 0xf4);
+        iVar1 = this->field_f4;
         iVar3 = std::bad_alloc::ctor_dtor(iVar1,*(undefined4 *)(iVar1 + 4),&local_6674);
         std::length_error::ctor_dtor(1);
         *(int *)(iVar1 + 4) = iVar3;
@@ -14996,13 +15023,14 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
     Obj_SyncField14From10();
     (**(code **)(*piVar2 + 0x1c))();
     local_4 = local_4 & 0xffffff00;
-    IO::Stream::ctor_dtor((Stream *)local_6660);
+    IO::Stream::ctor_dtor(&local_6660);
     local_4 = 0xffffffff;
-    local_6628 = vftable;
-    if (pvStack_6624 != (void *)0x0) {
+    local_6628[0].vftable = vftable;
+    if (local_6628[0].field_04 != (void *)0x0) {
       _eh_vector_destructor_iterator_
-                (pvStack_6624,4,*(int *)((int)pvStack_6624 + -4),StrBuf_Release);
-      Mem_FreeOrRelease((int)pvStack_6624 + -4,DAT_011e86d8);
+                (local_6628[0].field_04,4,*(int *)((int)local_6628[0].field_04 + -4),StrBuf_Release)
+      ;
+      Mem_FreeOrRelease((int)local_6628[0].field_04 + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -15170,18 +15198,18 @@ botNameTable * __thiscall gaia::botNameTable::ctor_dtor(botNameTable *this,undef
   local_c = ExceptionList;
   ExceptionList = &local_c;
   Obj_SetField8(param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x24) = 0;
-  *(undefined4 *)(this + 0x28) = 0;
-  *(undefined4 *)(this + 0x2c) = 0;
-  *(undefined4 *)(this + 0x34) = 0;
-  *(undefined4 *)(this + 0x38) = 0;
-  *(undefined4 *)(this + 0x3c) = 0;
+  (this->base).vftable = vftable;
+  this->field_0c = (void *)0x0;
+  this->field_10 = 0;
+  this->vec_14 = (void *)0x0;
+  this->field_18 = 0;
+  this->field_1c = 0;
+  this->field_24 = (void *)0x0;
+  this->field_28 = 0;
+  this->field_2c = 0;
+  this->refArray_34 = (void *)0x0;
+  this->count_38 = 0;
+  this->field_3c = 0;
   ExceptionList = local_c;
   return this;
 }
@@ -15204,30 +15232,30 @@ void __thiscall gaia::botNameTable::ctor_dtor(botNameTable *this)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -0xe);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).vftable = vftable;
   local_4 = 1;
-  if (*(int *)(this + 0x34) != 0) {
-    ReleaseRefArrayRange(*(int *)(this + 0x34),*(undefined4 *)(this + 0x38),this + 0x30,this,uVar2);
-    Mem_FreeOrRelease(*(undefined4 *)(this + 0x34),DAT_011e86d8);
+  if (this->refArray_34 != (void *)0x0) {
+    ReleaseRefArrayRange(this->refArray_34,this->count_38,&this->field_0x30,this,uVar2);
+    Mem_FreeOrRelease(this->refArray_34,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x34) = 0;
-  *(undefined4 *)(this + 0x38) = 0;
-  *(undefined4 *)(this + 0x3c) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  if (*(int *)(this + 0x24) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x24),DAT_011e86d8);
+  this->refArray_34 = (void *)0x0;
+  this->count_38 = 0;
+  this->field_3c = 0;
+  this->field_1c = 0;
+  if (this->field_24 != (void *)0x0) {
+    Mem_FreeOrRelease(this->field_24,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x24) = 0;
-  *(undefined4 *)(this + 0x28) = 0;
-  *(undefined4 *)(this + 0x2c) = 0;
-  pvVar1 = *(void **)(this + 0x14);
+  this->field_24 = (void *)0x0;
+  this->field_28 = 0;
+  this->field_2c = 0;
+  pvVar1 = this->vec_14;
   if (pvVar1 != (void *)0x0) {
     _eh_vector_destructor_iterator_
               (pvVar1,4,*(int *)((int)pvVar1 + -4),Obj_ClearPoisonAAAA_004eaa00);
     Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
   }
-  if (*(int *)(this + 0xc) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0xc),DAT_011e86d8);
+  if (this->field_0c != (void *)0x0) {
+    Mem_FreeOrRelease(this->field_0c,DAT_011e86d8);
   }
   local_4 = 0xffffffff;
   Pool_ReleaseSlotLocked();
@@ -15348,8 +15376,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01268cf0,10,0x67,1,&DAT_00f2a36c);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_00593060;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_00593060;
   DAT_01279c48 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -15368,103 +15396,103 @@ void std::bad_alloc::ctor_dtor(void)
 void __thiscall gaia::botNameTable::vf01(botNameTable *this,int *param_2,uint *param_3,int param_4)
 
 {
-  botNameTable *pbVar1;
-  uint *puVar2;
-  uint uVar3;
-  undefined4 uVar4;
-  void *pvVar5;
-  LONG LVar6;
-  int iVar7;
-  int *piVar8;
-  int iVar9;
+  void **ppvVar1;
+  void *pvVar2;
+  uint *puVar3;
+  uint uVar4;
+  undefined4 uVar5;
+  void *pvVar6;
+  LONG LVar7;
+  int iVar8;
+  int *piVar9;
   int iVar10;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
   
-  iVar7 = param_4;
-  puVar2 = param_3;
+  iVar8 = param_4;
+  puVar3 = param_3;
   local_4 = 0xffffffff;
   puStack_8 = &LAB_00e3b428;
   local_c = ExceptionList;
-  uVar3 = DAT_01106d90 ^ (uint)(auStack_e + -0x12);
+  uVar4 = DAT_01106d90 ^ (uint)(auStack_e + -0x12);
   ExceptionList = &local_c;
-  iVar9 = param_4;
-  uVar4 = Table_FindIndexBinary(param_3,DAT_01279c48);
-  piVar8 = param_2;
-  Stub_NoOp_46d8a0(param_2,uVar4,iVar9);
-  if (*(int *)(iVar7 + 0xc) < 1) {
-    pbVar1 = this + 0xc;
-    if ((*puVar2 & 0xfff00000) < 0x100000) {
-      if (*(int *)(this + 0x10) != 0xb) {
-        pvVar5 = (void *)std::bad_alloc::ctor_dtor(0x58,&DAT_011e86e0,uVar3);
-        if (pvVar5 == (void *)0x0) {
-          pvVar5 = (void *)0x0;
+  iVar10 = param_4;
+  uVar5 = Table_FindIndexBinary(param_3,DAT_01279c48);
+  piVar9 = param_2;
+  Stub_NoOp_46d8a0(param_2,uVar5,iVar10);
+  if (*(int *)(iVar8 + 0xc) < 1) {
+    ppvVar1 = &this->field_0c;
+    if ((*puVar3 & 0xfff00000) < 0x100000) {
+      if (this->field_10 != 0xb) {
+        pvVar6 = (void *)std::bad_alloc::ctor_dtor(0x58,&DAT_011e86e0,uVar4);
+        if (pvVar6 == (void *)0x0) {
+          pvVar6 = (void *)0x0;
         }
         else {
-          _vector_constructor_iterator_(pvVar5,8,0xb,(_func_void_ptr_void_ptr *)&LAB_00409360);
+          _vector_constructor_iterator_(pvVar6,8,0xb,(_func_void_ptr_void_ptr *)&LAB_00409360);
         }
-        if (*(int *)pbVar1 != 0) {
-          iVar7 = *(int *)(this + 0x10);
-          if (iVar7 < 0xc) goto joined_r0x005932d8;
-          iVar7 = 0xb;
+        if (*ppvVar1 != (void *)0x0) {
+          iVar8 = this->field_10;
+          if (iVar8 < 0xc) goto joined_r0x005932d8;
+          iVar8 = 0xb;
           do {
-            iVar10 = *(int *)pbVar1;
-            iVar7 = iVar7 + -1;
-            iVar9 = iVar7 * 8;
-            *(undefined4 *)(iVar9 + (int)pvVar5) = *(undefined4 *)(iVar10 + iVar9);
-            *(undefined4 *)(iVar9 + 4 + (int)pvVar5) = *(undefined4 *)(iVar10 + iVar9 + 4);
+            pvVar2 = *ppvVar1;
+            iVar8 = iVar8 + -1;
+            iVar10 = iVar8 * 8;
+            *(undefined4 *)(iVar10 + (int)pvVar6) = *(undefined4 *)((int)pvVar2 + iVar10);
+            *(undefined4 *)(iVar10 + 4 + (int)pvVar6) = *(undefined4 *)((int)pvVar2 + iVar10 + 4);
 joined_r0x005932d8:
-          } while (iVar7 != 0);
-          Mem_FreeOrRelease(*(int *)pbVar1,DAT_011e86d8);
+          } while (iVar8 != 0);
+          Mem_FreeOrRelease(*ppvVar1,DAT_011e86d8);
         }
-        *(void **)pbVar1 = pvVar5;
-        *(undefined4 *)(this + 0x10) = 0xb;
-        piVar8 = param_2;
+        *ppvVar1 = pvVar6;
+        this->field_10 = 0xb;
+        piVar9 = param_2;
       }
-      (**(code **)(*piVar8 + 0x18))(*(int *)pbVar1,8);
+      (**(code **)(*piVar9 + 0x18))(*ppvVar1,8);
     }
     else {
-      Vec_Resize8Byte(piVar8,pbVar1);
+      Vec_Resize8Byte(piVar9,ppvVar1);
     }
-    Archive_ReadIntVector(param_2,this + 0x14);
-    iVar7 = *(int *)(this + 0x18);
-    iVar9 = 0;
-    if (0 < iVar7) {
+    Archive_ReadIntVector(param_2,&this->vec_14);
+    iVar8 = this->field_18;
+    iVar10 = 0;
+    if (0 < iVar8) {
       do {
-        Value_DecodeXorAndForward(pbVar1);
-        iVar9 = iVar9 + 1;
-      } while (iVar9 < iVar7);
+        Value_DecodeXorAndForward(ppvVar1);
+        iVar10 = iVar10 + 1;
+      } while (iVar10 < iVar8);
     }
     param_4 = 0;
-    if (0 < iVar7) {
+    if (0 < iVar8) {
       do {
         iVar10 = param_4;
-        uVar4 = Obf_DecodeFieldValue();
-        WString_Assign(uVar4);
-        iVar9 = *(int *)(this + 0x34);
+        uVar5 = Obf_DecodeFieldValue();
+        WString_Assign(uVar5);
+        pvVar6 = this->refArray_34;
         local_4 = 0;
-        if ((iVar9 == 0) ||
-           ((uint)(*(int *)(this + 0x3c) - iVar9 >> 2) <= (uint)(*(int *)(this + 0x38) - iVar9 >> 2)
-           )) {
-          Vector_InsertCopies(*(undefined4 *)(this + 0x38),1,&param_2);
+        if ((pvVar6 == (void *)0x0) ||
+           ((uint)(this->field_3c - (int)pvVar6 >> 2) <= (uint)(this->count_38 - (int)pvVar6 >> 2)))
+        {
+          Vector_InsertCopies(this->count_38,1,&param_2);
         }
         else {
-          iVar9 = *(int *)(this + 0x38);
+          iVar10 = this->count_38;
           param_3 = (uint *)((uint)param_3 & 0xffffff00);
-          Vec_CopyRetain(iVar9,1,&param_2,this + 0x30,param_2,param_3);
-          *(int *)(this + 0x38) = iVar9 + 4;
+          Vec_CopyRetain(iVar10,1,&param_2,&this->field_0x30,param_2,param_3);
+          this->count_38 = iVar10 + 4;
           iVar10 = param_4;
         }
         local_4 = 0xffffffff;
-        if ((param_2 != (int *)0x0) && (LVar6 = InterlockedDecrement(param_2 + -1), LVar6 == 0)) {
+        if ((param_2 != (int *)0x0) && (LVar7 = InterlockedDecrement(param_2 + -1), LVar7 == 0)) {
           Mem_FreeOrRelease(param_2 + -1,DAT_011e86d8);
         }
         param_4 = iVar10 + 1;
-      } while (param_4 < iVar7);
+      } while (param_4 < iVar8);
     }
-    Bitset_ResizeOrTruncate(iVar7,0);
+    Bitset_ResizeOrTruncate(iVar8,0);
   }
   ExceptionList = local_c;
   return;
@@ -15582,7 +15610,7 @@ void __thiscall gaia::gaiaWorld::ctor_dtor(gaiaWorld *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStackY_9c + 0x84);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  *(undefined ***)&this->base = vftable;
   local_4 = 2;
   FUN_005cd340(uVar1);
   if (DAT_01279dc0 != (int *)0x0) {
@@ -15594,7 +15622,7 @@ void __thiscall gaia::gaiaWorld::ctor_dtor(gaiaWorld *this)
   local_4 = (uint)local_4._1_3_ << 8;
   Node_UnlinkAndDelete();
   local_4 = 0xffffffff;
-  Havok::World::ctor_dtor();
+  Havok::World::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -15677,18 +15705,16 @@ gaiaWorld * __thiscall gaia::gaiaWorld::vf00(gaiaWorld *this,byte param_2)
 /* WARNING: Function: __alloca_probe replaced with injection: alloca_probe */
 
 void __thiscall
-gaia::gaiaWorld::vf01(undefined4 param_1,undefined4 param_2,undefined4 param_3,int param_4)
+gaia::gaiaWorld::vf01(gaiaWorld *this,undefined4 param_2,undefined4 param_3,int param_4)
 
 {
   uint uVar1;
   undefined4 uVar2;
   int iVar3;
   undefined4 local_669c;
-  Resource local_6698 [24];
-  int local_6680;
-  int local_666c;
-  Resource local_6660 [56];
-  ParamErrorBase local_6628 [26136];
+  Stream local_6698;
+  Stream local_6660;
+  ParamErrorBase local_6628 [12];
   uint local_10;
   void *local_c;
   undefined1 *puStack_8;
@@ -15698,11 +15724,11 @@ gaia::gaiaWorld::vf01(undefined4 param_1,undefined4 param_2,undefined4 param_3,i
   puStack_8 = &LAB_00e3b4f7;
   local_c = ExceptionList;
   local_10 = DAT_01106d90 ^ (uint)&local_669c;
-  uVar1 = DAT_01106d90 ^ (uint)(local_6698 + -0x10);
+  uVar1 = DAT_01106d90 ^ (uint)&local_6628[-1].field_0x7ca;
   ExceptionList = &local_c;
   iVar3 = param_4;
   uVar2 = Table_FindIndexBinary(param_3,DAT_01279c4c);
-  Havok::World::vf01(param_2,uVar2,iVar3);
+  Havok::World::vf01(&this->base,param_2,uVar2,iVar3);
   if (*(int *)(param_4 + 0xc) < 1) {
     iVar3 = Table_GetEntryByHandle(uVar1);
     if ((*(int *)(iVar3 + 0x78) == DAT_01277b08) && (*(int *)(iVar3 + 0x7c) == DAT_01277b0c)) {
@@ -15713,35 +15739,35 @@ gaia::gaiaWorld::vf01(undefined4 param_1,undefined4 param_2,undefined4 param_3,i
           RefBuf_ReleaseMember();
           goto LAB_005939c9;
         }
-        IO::Resource::ctor_dtor(local_6698,local_669c,0,1);
+        IO::Resource::ctor_dtor((Resource *)&local_6698,local_669c,0,1);
         local_4._0_1_ = 2;
-        if ((local_666c != 0) && (local_6680 != 0)) {
+        if ((local_6698._44_4_ != 0) && (local_6698.field_18 != 0)) {
           Sync_LockedDispatch(1);
           Connect::ParamErrorBase::ctor_dtor(local_6628);
           local_4._0_1_ = 3;
-          Serial_CreateObjectFromClass(local_6698,local_6628,4,DAT_01279dbc);
+          Serial_CreateObjectFromClass(&local_6698,local_6628,4,DAT_01279dbc);
           local_4._0_1_ = 2;
           Connect::ParamErrorBase::ctor_dtor(local_6628);
         }
         local_4 = CONCAT31(local_4._1_3_,1);
-        IO::Stream::ctor_dtor((Stream *)local_6698);
+        IO::Stream::ctor_dtor(&local_6698);
         local_4 = 0xffffffff;
         RefBuf_ReleaseMember();
       }
     }
     else {
-      IO::Resource::ctor_dtor(local_6698,iVar3 + 0x78,1,1);
+      IO::Resource::ctor_dtor((Resource *)&local_6698,iVar3 + 0x78,1,1);
       local_4 = 0;
-      Serial_CreateObjectFromClass(local_6698,param_4,4,DAT_01279dbc);
+      Serial_CreateObjectFromClass(&local_6698,param_4,4,DAT_01279dbc);
       local_4 = 0xffffffff;
-      IO::Stream::ctor_dtor((Stream *)local_6698);
+      IO::Stream::ctor_dtor(&local_6698);
     }
     if ((*(int *)(iVar3 + 0x88) != DAT_01277b08) || (*(int *)(iVar3 + 0x8c) != DAT_01277b0c)) {
-      IO::Resource::ctor_dtor(local_6660,iVar3 + 0x88,1,1);
+      IO::Resource::ctor_dtor((Resource *)&local_6660,iVar3 + 0x88,1,1);
       local_4 = 4;
-      Serial_CreateObjectFromClass(local_6660,param_4,4,DAT_01279d7c);
+      Serial_CreateObjectFromClass(&local_6660,param_4,4,DAT_01279d7c);
       local_4 = 0xffffffff;
-      IO::Stream::ctor_dtor((Stream *)local_6660);
+      IO::Stream::ctor_dtor(&local_6660);
     }
     Player_InitEncounterSquad();
   }
@@ -15838,7 +15864,7 @@ void __thiscall gaia::gaiaWorld::vf50(gaiaWorld *this)
   undefined4 local_8;
   undefined4 local_4;
   
-  if (this[0x128] == (gaiaWorld)0x0) {
+  if ((this->base).field_0x128 == '\0') {
     return;
   }
   local_10 = 0;
@@ -15857,7 +15883,7 @@ void __thiscall gaia::gaiaWorld::vf50(gaiaWorld *this)
 void __thiscall gaia::gaiaWorld::vf58(gaiaWorld *this)
 
 {
-  if (this[0x128] == (gaiaWorld)0x0) {
+  if ((this->base).field_0x128 == '\0') {
     return;
   }
   Cache_ForEachCallVirtC0();
@@ -15921,7 +15947,7 @@ gaiaWorld * __thiscall gaia::gaiaWorld::ctor_dtor(gaiaWorld *this,undefined4 par
 
 {
   uint uVar1;
-  undefined4 uVar2;
+  void *pvVar2;
   undefined1 auStackY_a4 [128];
   void *local_c;
   undefined1 *puStack_8;
@@ -15932,19 +15958,19 @@ gaiaWorld * __thiscall gaia::gaiaWorld::ctor_dtor(gaiaWorld *this,undefined4 par
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStackY_a4 + 0x88);
   ExceptionList = &local_c;
-  Havok::World::ctor_dtor(param_2);
+  Havok::World::ctor_dtor(&this->base,param_2);
   local_4 = 0;
-  *(undefined ***)this = vftable;
-  uVar2 = std::bad_alloc::ctor_dtor(uVar1);
-  *(undefined4 *)(this + 0x19c) = uVar2;
-  *(undefined4 *)(this + 0x1a0) = 0;
-  *(undefined4 *)(this + 0x1a4) = 0xffffffff;
+  *(undefined ***)&this->base = vftable;
+  pvVar2 = (void *)std::bad_alloc::ctor_dtor(uVar1);
+  this->field_19c = pvVar2;
+  this->field_1a0 = 0;
+  this->field_1a4 = -1;
   local_4 = CONCAT31(local_4._1_3_,1);
-  uVar2 = std::bad_alloc::ctor_dtor();
-  *(undefined4 *)(this + 0x1ac) = uVar2;
-  *(undefined4 *)(this + 0x1b0) = 0;
-  *(undefined4 *)(this + 0x1b4) = 0xffffffff;
-  this[0x128] = (gaiaWorld)0x0;
+  pvVar2 = (void *)std::bad_alloc::ctor_dtor();
+  this->field_1ac = pvVar2;
+  this->field_1b0 = 0;
+  this->field_1b4 = -1;
+  (this->base).field_0x128 = 0;
   ExceptionList = local_c;
   return this;
 }
@@ -15956,13 +15982,13 @@ gaiaWorld * __thiscall gaia::gaiaWorld::ctor_dtor(gaiaWorld *this,undefined4 par
 void __thiscall gaia::gaiaWorld::vf02(gaiaWorld *this,int *param_2,int param_3)
 
 {
-  LPCRITICAL_SECTION lpCriticalSection;
+  undefined1 *lpCriticalSection;
   uint uVar1;
   int iVar2;
   undefined1 auStack_2a [2];
   undefined4 local_28;
-  LPCRITICAL_SECTION local_24;
-  gaiaWorld *pgStack_20;
+  undefined1 *local_24;
+  undefined1 *puStack_20;
   undefined4 uStack_1c;
   void *local_14;
   undefined1 *puStack_10;
@@ -15975,15 +16001,15 @@ void __thiscall gaia::gaiaWorld::vf02(gaiaWorld *this,int *param_2,int param_3)
   ExceptionList = &local_14;
   Adept_ProcessEntityQueue(param_2,param_3);
   if ((*(int *)(param_3 + 0xc) < 1) && (*(char *)(DAT_0126de9c + 0x20) != '\0')) {
-    lpCriticalSection = (LPCRITICAL_SECTION)(this + 0xec);
+    lpCriticalSection = &(this->base).field_0xec;
     local_24 = lpCriticalSection;
-    EnterCriticalSection(lpCriticalSection);
-    InterlockedIncrement((LONG *)(this + 0x104));
+    EnterCriticalSection((LPCRITICAL_SECTION)lpCriticalSection);
+    InterlockedIncrement((LONG *)&(this->base).field_0x104);
     local_c = 0;
     local_28 = Handles_CountValid(uVar1);
     (**(code **)(*param_2 + 0x1c))(&local_28,4);
     uStack_1c = 0;
-    pgStack_20 = this + 0xdc;
+    puStack_20 = &(this->base).field_0xdc;
     List_PruneInactiveEntries();
     iVar2 = IdList_AdvanceValid();
     while (iVar2 != 0) {
@@ -15991,8 +16017,8 @@ void __thiscall gaia::gaiaWorld::vf02(gaiaWorld *this,int *param_2,int param_3)
       Serialize_WriteRange(param_2,param_3);
       iVar2 = IdList_AdvanceValid();
     }
-    InterlockedDecrement((LONG *)(this + 0x104));
-    LeaveCriticalSection(lpCriticalSection);
+    InterlockedDecrement((LONG *)&(this->base).field_0x104);
+    LeaveCriticalSection((LPCRITICAL_SECTION)lpCriticalSection);
   }
   ExceptionList = local_14;
   return;
@@ -16002,8 +16028,7 @@ void __thiscall gaia::gaiaWorld::vf02(gaiaWorld *this,int *param_2,int param_3)
 
 // 00593e60  gaia::gaiaWorld::vf53
 
-undefined4 __thiscall
-gaia::gaiaWorld::vf53(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+undefined4 __thiscall gaia::gaiaWorld::vf53(gaiaWorld *this,undefined4 param_2,undefined4 param_3)
 
 {
   char cVar1;
@@ -16011,7 +16036,7 @@ gaia::gaiaWorld::vf53(undefined4 param_1,undefined4 param_2,undefined4 param_3)
   
   cVar1 = Tree_IsAncestorOf(DAT_01279c24);
   if (cVar1 == '\0') {
-    uVar2 = Havok::World::vf53(param_2,param_3);
+    uVar2 = Havok::World::vf53(&this->base,param_2,param_3);
     return uVar2;
   }
   uVar2 = LocatorObject::ctor_dtor();

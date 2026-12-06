@@ -335,7 +335,9 @@ void Unwind_00e6585b(void)
 void Unwind_00e65890(void)
 
 {
-  Havok::BaseRayCaster::ctor_dtor();
+  int unaff_EBP;
+  
+  Havok::BaseRayCaster::ctor_dtor((BaseRayCaster *)(unaff_EBP + -0xe0));
   return;
 }
 
@@ -698,7 +700,9 @@ void Unwind_00e65cd0(void)
 void Unwind_00e65d00(void)
 
 {
-  Havok::Collidable::ctor_dtor();
+  int unaff_EBP;
+  
+  Havok::Collidable::ctor_dtor(*(Collidable **)(unaff_EBP + -0x24));
   return;
 }
 
@@ -957,7 +961,9 @@ void Unwind_00e65e40(void)
 void Unwind_00e65e70(void)
 
 {
-  Havok::Collidable::ctor_dtor();
+  int unaff_EBP;
+  
+  Havok::Collidable::ctor_dtor(*(Collidable **)(unaff_EBP + -0x14));
   return;
 }
 
@@ -2133,7 +2139,9 @@ void Unwind_00e667cd(void)
 void Unwind_00e66810(void)
 
 {
-  Havok::BaseRayCaster::ctor_dtor();
+  int unaff_EBP;
+  
+  Havok::BaseRayCaster::ctor_dtor((BaseRayCaster *)(unaff_EBP + -0xe0));
   return;
 }
 

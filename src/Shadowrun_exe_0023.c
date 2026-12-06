@@ -5,59 +5,61 @@
 void __thiscall Netlib::UserIdentifier::ctor_dtor(UserIdentifier *this)
 
 {
-  undefined **ppuVar1;
-  int *piVar2;
-  int iVar3;
-  UserIdentifier *pUVar4;
+  void *pvVar1;
+  undefined **ppuVar2;
+  int *piVar3;
+  int iVar4;
+  char *pcVar5;
   int unaff_ESI;
   int unaff_EDI;
-  uint uVar5;
+  uint uVar6;
   undefined4 uStack_5c;
   undefined1 local_58;
   
-  piVar2 = (int *)w_timeGetTime();
-  iVar3 = piVar2[1];
-  if (((*(int *)this != 0) || (*(int *)(this + 4) != -0x80000000)) &&
-     ((uint)(*piVar2 - *(int *)this) < 1000)) {
+  piVar3 = (int *)w_timeGetTime();
+  pvVar1 = (this->base).vftable;
+  iVar4 = piVar3[1];
+  if (((pvVar1 != (void *)0x0) || (*(int *)(this->base).name != -0x80000000)) &&
+     ((uint)(*piVar3 - (int)pvVar1) < 1000)) {
     return;
   }
-  *(int *)this = *piVar2;
-  *(int *)(this + 4) = iVar3;
-  pUVar4 = this + 8;
-  for (uVar5 = 0; uVar5 < 4; uVar5 = uVar5 + 1) {
-    iVar3 = Ordinal_5262(uVar5);
-    if ((iVar3 != 2) && (pUVar4[0xd60] != (UserIdentifier)0x0)) {
+  (this->base).vftable = (void *)*piVar3;
+  *(int *)(this->base).name = iVar4;
+  pcVar5 = (this->base).name + 4;
+  for (uVar6 = 0; uVar6 < 4; uVar6 = uVar6 + 1) {
+    iVar4 = Ordinal_5262(uVar6);
+    if ((iVar4 != 2) && (pcVar5[0xd60] != '\0')) {
       UserStorage_Close();
     }
-    pUVar4 = pUVar4 + 0xd68;
+    pcVar5 = pcVar5 + 0xd68;
   }
-  ppuVar1 = *(undefined ***)(DAT_01279fd8 + 0x2d0);
-  if ((undefined **)0x3 < ppuVar1) {
+  ppuVar2 = *(undefined ***)(DAT_01279fd8 + 0x2d0);
+  if ((undefined **)0x3 < ppuVar2) {
     return;
   }
-  uStack_5c = ppuVar1;
-  iVar3 = Ordinal_5262();
-  if (iVar3 != 2) {
+  uStack_5c = ppuVar2;
+  iVar4 = Ordinal_5262();
+  if (iVar4 != 2) {
     return;
   }
-  iVar3 = (int)ppuVar1 * 0xd68;
-  Ordinal_5261(ppuVar1,&uStack_5c);
-  if (this[iVar3 + 0xd68] != (UserIdentifier)0x0) {
-    if ((unaff_EDI != *(int *)(this + iVar3 + 0x50)) || (unaff_ESI != *(int *)(this + iVar3 + 0x54))
-       ) {
+  iVar4 = (int)ppuVar2 * 0xd68;
+  Ordinal_5261(ppuVar2,&uStack_5c);
+  if (*(char *)((int)this + iVar4 + 0xd68) != '\0') {
+    if ((unaff_EDI != *(int *)((int)this + iVar4 + 0x50)) ||
+       (unaff_ESI != *(int *)((int)this + iVar4 + 0x54))) {
       UserStorage_Close();
     }
-    if (this[iVar3 + 0xd68] != (UserIdentifier)0x0) goto LAB_00660d38;
+    if (*(char *)((int)this + iVar4 + 0xd68) != '\0') goto LAB_00660d38;
   }
   local_58 = 0;
   uStack_5c = vftable;
   UserStorage_Open(&uStack_5c,(int)register0x00000010 + -0x68);
 LAB_00660d38:
-  iVar3 = 3;
+  iVar4 = 3;
   do {
     Net_UpdatePeriodicSends_00660410();
-    iVar3 = iVar3 + -1;
-  } while (iVar3 != 0);
+    iVar4 = iVar4 + -1;
+  } while (iVar4 != 0);
   return;
 }
 
@@ -460,8 +462,7 @@ void Bitstream_ReadBlockAndReset(int param_1)
 
 {
   int in_ECX;
-  Bitstream aBStack_44 [8];
-  void *pvStack_3c;
+  Bitstream BStack_44;
   void *local_c;
   undefined1 *puStack_8;
   undefined4 uStack_4;
@@ -472,14 +473,14 @@ void Bitstream_ReadBlockAndReset(int param_1)
   ExceptionList = &local_c;
   w_memset(in_ECX + 0x18,0);
   if (*(int *)(param_1 + 8) != 0) {
-    Netlib::Bitstream::ctor_dtor(aBStack_44,*(int *)(param_1 + 8),0);
+    Netlib::Bitstream::ctor_dtor(&BStack_44,*(int *)(param_1 + 8),0);
     uStack_4 = 0;
-    memmove(pvStack_3c,*(void **)(param_1 + 0xc),*(size_t *)(param_1 + 8));
-    Netlib::Bitstream::vf05(aBStack_44);
+    memmove(BStack_44.field_08,*(void **)(param_1 + 0xc),*(size_t *)(param_1 + 8));
+    Netlib::Bitstream::vf05(&BStack_44);
     Bitstream_ReadDword();
     SetFlagOne4();
     uStack_4 = 0xffffffff;
-    Netlib::Bitstream::ctor_dtor(aBStack_44);
+    Netlib::Bitstream::ctor_dtor(&BStack_44);
   }
   w_memset(in_ECX + 0x18,0);
   *(undefined4 *)(in_ECX + 0x14) = 0;
@@ -506,9 +507,7 @@ void Serialize_WriteStateBlock(void)
   uint local_50;
   undefined4 local_4c;
   int local_48;
-  Bitstream local_44 [8];
-  undefined4 local_3c;
-  int local_2c;
+  Bitstream local_44;
   void *local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -530,9 +529,9 @@ void Serialize_WriteStateBlock(void)
     } while (uVar3 != 0);
   }
   local_48 = in_ECX;
-  Netlib::Bitstream::ctor_dtor(local_44,iVar2 + 7U >> 3,0,0);
+  Netlib::Bitstream::ctor_dtor(&local_44,iVar2 + 7U >> 3,0,0);
   local_4 = 0;
-  Netlib::Bitstream::vf03(local_44,0);
+  Netlib::Bitstream::vf03(&local_44,0);
   local_4c = 0x2024;
   BitWriter_Flush32(&local_4c);
   BitWriter_Flush32(puVar1);
@@ -554,11 +553,11 @@ void Serialize_WriteStateBlock(void)
       piVar5 = piVar5 + 8;
     } while (local_50 < *puVar1);
   }
-  Netlib::Bitstream::vf04(local_44);
-  Buffer_CopyReplace(local_2c + 7U >> 3,local_3c);
+  Netlib::Bitstream::vf04(&local_44);
+  Buffer_CopyReplace(local_44.field_18 + 7U >> 3,local_44.field_08);
   *(undefined1 *)(in_ECX + 2) = 0;
   local_4 = 0xffffffff;
-  Netlib::Bitstream::ctor_dtor(local_44);
+  Netlib::Bitstream::ctor_dtor(&local_44);
   ExceptionList = local_c;
   return;
 }
@@ -932,9 +931,7 @@ void Netlib_BuildBitstreamMsg(int param_1)
   char local_69;
   int local_68;
   int iStack_64;
-  Bitstream aBStack_60 [8];
-  void *pvStack_58;
-  char cStack_2f;
+  Bitstream BStack_60;
   undefined1 auStack_28 [24];
   uint local_10;
   void *local_c;
@@ -953,17 +950,17 @@ void Netlib_BuildBitstreamMsg(int param_1)
   w_memset(iVar3,0,0xc80,uVar2);
   iVar5 = *(int *)(*(int *)(param_1 + 0x10) + 0xc);
   if (iVar5 != 0) {
-    Netlib::Bitstream::ctor_dtor(aBStack_60,iVar5,0,0);
+    Netlib::Bitstream::ctor_dtor(&BStack_60,iVar5,0,0);
     uStack_4 = 0;
-    memmove(pvStack_58,*(void **)(*(int *)(param_1 + 0x10) + 0x10),
+    memmove(BStack_60.field_08,*(void **)(*(int *)(param_1 + 0x10) + 0x10),
             *(size_t *)(*(int *)(param_1 + 0x10) + 0xc));
-    Netlib::Bitstream::vf05(aBStack_60);
+    Netlib::Bitstream::vf05(&BStack_60);
     iStack_64 = 0;
     Bitstream_ReadDword(&iStack_64);
     if (iStack_64 == 0x2020) {
       puVar8 = (uint *)(in_ECX + 0xc);
       Bitstream_ReadDword(puVar8);
-      if ((cStack_2f == '\0') && (*puVar8 < 0xc9)) {
+      if ((BStack_60.field_31 == 0) && (*puVar8 < 0xc9)) {
         if (*puVar8 != 0) {
           uVar7 = 0;
           iVar5 = iVar3;
@@ -975,13 +972,13 @@ void Netlib_BuildBitstreamMsg(int param_1)
             iVar5 = iVar5 + 0x10;
           } while (uVar7 < *puVar8);
         }
-        local_69 = cStack_2f == '\0';
+        local_69 = BStack_60.field_31 == 0;
         in_ECX = local_68;
       }
     }
     SetFlagOne4();
     uStack_4 = 0xffffffff;
-    Netlib::Bitstream::ctor_dtor(aBStack_60);
+    Netlib::Bitstream::ctor_dtor(&BStack_60);
     if (local_69 != '\0') {
       uVar2 = 0;
       if (*(int *)(in_ECX + 0xc) != 0) {
@@ -1239,10 +1236,7 @@ void Netlib_SerializeRecordsToBitstream(void)
   int in_ECX;
   uint uVar3;
   undefined4 local_48;
-  Bitstream local_44 [8];
-  undefined4 local_3c;
-  int local_2c;
-  char local_13;
+  Bitstream local_44;
   void *local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -1253,16 +1247,16 @@ void Netlib_SerializeRecordsToBitstream(void)
   ExceptionList = &local_c;
   puVar1 = (uint *)(in_ECX + 0xc);
   uVar3 = 0;
-  Netlib::Bitstream::ctor_dtor(local_44,*(int *)(in_ECX + 0xc) * 0x60 + 0x48U >> 3,0,0);
+  Netlib::Bitstream::ctor_dtor(&local_44,*(int *)(in_ECX + 0xc) * 0x60 + 0x48U >> 3,0,0);
   local_4 = 0;
-  Netlib::Bitstream::vf03(local_44,0);
+  Netlib::Bitstream::vf03(&local_44,0);
   local_48 = 0x2020;
   BitWriter_Flush32(&local_48);
   BitWriter_Flush32(puVar1);
   iVar2 = in_ECX;
   if (*puVar1 != 0) {
     do {
-      if (local_13 != '\0') break;
+      if (local_44.field_31 != 0) break;
       Bitset_AppendBit(iVar2 + 0x1c);
       Wrap_CallWithConst3F_0062ed00(iVar2 + 0x10);
       BitWriter_Flush32(iVar2 + 0x18);
@@ -1270,11 +1264,11 @@ void Netlib_SerializeRecordsToBitstream(void)
       iVar2 = iVar2 + 0x10;
     } while (uVar3 < *puVar1);
   }
-  Netlib::Bitstream::vf04(local_44);
-  Buffer_ReplaceCopyData(local_2c + 7U >> 3,local_3c);
+  Netlib::Bitstream::vf04(&local_44);
+  Buffer_ReplaceCopyData(local_44.field_18 + 7U >> 3,local_44.field_08);
   *(undefined1 *)(in_ECX + 1) = 0;
   local_4 = 0xffffffff;
-  Netlib::Bitstream::ctor_dtor(local_44);
+  Netlib::Bitstream::ctor_dtor(&local_44);
   ExceptionList = local_c;
   return;
 }
@@ -1544,10 +1538,7 @@ void Netlib_HandleHostingReport(int param_1)
   uint uVar5;
   undefined *puVar6;
   bool bVar7;
-  Bitstream aBStack_44 [2];
-  Bitstream aBStack_42 [6];
-  void *pvStack_3c;
-  char cStack_13;
+  Bitstream BStack_44;
   void *local_c;
   undefined1 *puStack_8;
   undefined4 uStack_4;
@@ -1555,21 +1546,21 @@ void Netlib_HandleHostingReport(int param_1)
   uStack_4 = 0xffffffff;
   puStack_8 = &LAB_00e45426;
   local_c = ExceptionList;
-  uVar3 = DAT_01106d90 ^ (uint)(aBStack_44 + -0x10);
+  uVar3 = DAT_01106d90 ^ (int)register0x00000010 - 0x54U;
   ExceptionList = &local_c;
   bVar7 = false;
   w_memset(in_ECX + 0x10,0,200,uVar3);
   iVar2 = param_1;
   if (*(int *)(param_1 + 8) != 0) {
-    Netlib::Bitstream::ctor_dtor(aBStack_44,*(int *)(param_1 + 8),0,0);
+    Netlib::Bitstream::ctor_dtor(&BStack_44,*(int *)(param_1 + 8),0,0);
     uStack_4 = 0;
-    memmove(pvStack_3c,*(void **)(iVar2 + 0xc),*(size_t *)(iVar2 + 8));
-    Netlib::Bitstream::vf05(aBStack_44);
+    memmove(BStack_44.field_08,*(void **)(iVar2 + 0xc),*(size_t *)(iVar2 + 8));
+    Netlib::Bitstream::vf05(&BStack_44);
     Bitstream_ReadDword(&param_1);
     if (param_1 == 0x4040) {
       puVar1 = (uint *)(in_ECX + 0xc);
       Bitstream_ReadDword(puVar1);
-      if ((cStack_13 == '\0') && (*puVar1 < 0xc9)) {
+      if ((BStack_44.field_31 == 0) && (*puVar1 < 0xc9)) {
         uVar5 = 0;
         if (*puVar1 != 0) {
           do {
@@ -1577,12 +1568,12 @@ void Netlib_HandleHostingReport(int param_1)
             uVar5 = uVar5 + 1;
           } while (uVar5 < *puVar1);
         }
-        bVar7 = cStack_13 == '\0';
+        bVar7 = BStack_44.field_31 == 0;
       }
     }
     SetFlagOne4();
     uStack_4 = 0xffffffff;
-    Netlib::Bitstream::ctor_dtor(aBStack_44);
+    Netlib::Bitstream::ctor_dtor(&BStack_44);
     if (bVar7) {
       uVar3 = 0;
       if (*(int *)(in_ECX + 0xc) == 0) {
@@ -1739,10 +1730,7 @@ void Bitstream_WriteObject(void)
   int in_ECX;
   uint uVar2;
   undefined4 local_48;
-  Bitstream local_44 [8];
-  undefined4 local_3c;
-  int local_2c;
-  char local_13;
+  Bitstream local_44;
   void *local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -1752,25 +1740,25 @@ void Bitstream_WriteObject(void)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   puVar1 = (uint *)(in_ECX + 0xc);
-  Netlib::Bitstream::ctor_dtor(local_44,*(int *)(in_ECX + 0xc) + 0x48U >> 3,0,0);
+  Netlib::Bitstream::ctor_dtor(&local_44,*(int *)(in_ECX + 0xc) + 0x48U >> 3,0,0);
   local_4 = 0;
-  Netlib::Bitstream::vf03(local_44,0);
+  Netlib::Bitstream::vf03(&local_44,0);
   local_48 = 0x4040;
   BitWriter_Flush32(&local_48);
   BitWriter_Flush32(puVar1);
   uVar2 = 0;
   if (*puVar1 != 0) {
     do {
-      if (local_13 != '\0') break;
+      if (local_44.field_31 != 0) break;
       Bitset_AppendBit(uVar2 + 0x10 + in_ECX);
       uVar2 = uVar2 + 1;
     } while (uVar2 < *puVar1);
   }
-  Netlib::Bitstream::vf04(local_44);
-  Buffer_CopyReplace(local_2c + 7U >> 3,local_3c);
+  Netlib::Bitstream::vf04(&local_44);
+  Buffer_CopyReplace(local_44.field_18 + 7U >> 3,local_44.field_08);
   *(undefined1 *)(in_ECX + 8) = 0;
   local_4 = 0xffffffff;
-  Netlib::Bitstream::ctor_dtor(local_44);
+  Netlib::Bitstream::ctor_dtor(&local_44);
   ExceptionList = local_c;
   return;
 }
@@ -1845,21 +1833,21 @@ void Stub_Empty(void)
 PortAddress * __thiscall Netlib::PortAddress::ctor_dtor(PortAddress *this)
 
 {
-  PortAddress *pPVar1;
+  char *pcVar1;
   int iVar2;
   
-  pPVar1 = this + 0x88;
+  pcVar1 = this[1].base.name + 0x34;
   iVar2 = 0x1f;
   do {
-    pPVar1[4] = (PortAddress)0x0;
-    *(undefined ***)pPVar1 = vftable;
-    *(undefined4 *)(pPVar1 + 0x44) = 0x80000000;
-    *(undefined4 *)(pPVar1 + 0x48) = 0;
-    *(undefined4 *)(pPVar1 + 0x4c) = 0x80000000;
-    pPVar1 = pPVar1 + 0x50;
+    pcVar1[4] = '\0';
+    *(undefined ***)pcVar1 = vftable;
+    *(undefined4 *)(pcVar1 + 0x44) = 0x80000000;
+    *(undefined4 *)(pcVar1 + 0x48) = 0;
+    *(undefined4 *)(pcVar1 + 0x4c) = 0x80000000;
+    pcVar1 = pcVar1 + 0x50;
     iVar2 = iVar2 + -1;
   } while (-1 < iVar2);
-  memset(this + 0xa88,0,0x800);
+  memset(this[0x21].base.name + 0x34,0,0x800);
   return this;
 }
 
@@ -2140,18 +2128,20 @@ LAB_00663155:
 
 
 
-// 006632b0  Netlib::Packet::vf04
+// 006632b0  Netlib::Packet::Netlib::Packet::vf04
 
-void __thiscall Netlib::Packet::vf04(Packet *this)
+void __thiscall Netlib::Packet::Netlib__Packet__vf04(Packet *this)
 
 {
   short sVar1;
+  uint uVar2;
   
   Bitstream::vf04();
-  if (this[0x17c] != (Packet)0x0) {
-    sVar1 = ((short)(*(int *)(this + 0x18) + 7U >> 3) - *(short *)(this + 0x178)) + -2;
-    *(short *)(this + 0x17a) = sVar1;
-    FUN_0065d240(CONCAT22((ushort)(*(int *)(this + 0x18) + 7U >> 0x13),sVar1));
+  if (this->field_17c != false) {
+    uVar2 = (this->base).field_18 + 7;
+    sVar1 = ((short)(uVar2 >> 3) - this->field_178) + -2;
+    this->field_17a = sVar1;
+    FUN_0065d240(CONCAT22((ushort)(uVar2 >> 0x13),sVar1));
   }
   return;
 }
@@ -2372,8 +2362,7 @@ void w__vsnprintf_s(char *param_1,size_t param_2,char *param_3,char param_4)
 
 // 00663660  Netlib::PortAddress::ctor_dtor
 
-PortAddress * __thiscall
-Netlib::PortAddress::ctor_dtor(PortAddress *this,int param_2,PortAddress param_3)
+PortAddress * __thiscall Netlib::PortAddress::ctor_dtor(PortAddress *this,int param_2,char param_3)
 
 {
   uint uVar1;
@@ -2388,30 +2377,46 @@ Netlib::PortAddress::ctor_dtor(PortAddress *this,int param_2,PortAddress param_3
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -10);
   ExceptionList = &local_c;
   Bitstream::ctor_dtor((Bitstream *)this,param_2,param_2 + 0x10,0);
-  *(undefined ***)this = Packet::vftable;
-  *(undefined4 *)(this + 0x38) = 0;
-  *(undefined4 *)(this + 0x3c) = 0x80000000;
-  *(undefined4 *)(this + 0x40) = 0;
-  *(undefined4 *)(this + 0x44) = 0x80000000;
-  *(undefined4 *)(this + 0x48) = 0;
-  *(undefined4 *)(this + 0x4c) = 0x80000000;
-  this[0x5c] = (PortAddress)0x0;
-  *(undefined ***)(this + 0x58) = vftable;
-  *(undefined4 *)(this + 0x9c) = 0x80000000;
-  *(undefined4 *)(this + 0xa0) = 0;
-  *(undefined4 *)(this + 0xa4) = 0x80000000;
-  this[0xac] = (PortAddress)0x0;
-  *(undefined ***)(this + 0xa8) = vftable;
-  *(undefined4 *)(this + 0xec) = 0x80000000;
+  (this->base).vftable = Packet::vftable;
+  (this->base).name[0x34] = '\0';
+  (this->base).name[0x35] = '\0';
+  (this->base).name[0x36] = '\0';
+  (this->base).name[0x37] = '\0';
+  (this->base).name[0x38] = '\0';
+  (this->base).name[0x39] = '\0';
+  (this->base).name[0x3a] = '\0';
+  (this->base).name[0x3b] = -0x80;
+  (this->base).name[0x3c] = '\0';
+  (this->base).name[0x3d] = '\0';
+  (this->base).name[0x3e] = '\0';
+  (this->base).name[0x3f] = '\0';
+  this->field_44 = 0x80000000;
+  this->field_48 = 0;
+  this->field_4c = 0x80000000;
+  this[1].base.name[8] = '\0';
+  *(undefined ***)(this[1].base.name + 4) = vftable;
+  this[1].field_4c = 0x80000000;
+  this[2].base.vftable = (void *)0x0;
+  this[2].base.name[0] = '\0';
+  this[2].base.name[1] = '\0';
+  this[2].base.name[2] = '\0';
+  this[2].base.name[3] = -0x80;
+  this[2].base.name[8] = '\0';
+  *(undefined ***)(this[2].base.name + 4) = vftable;
+  this[2].field_4c = 0x80000000;
   local_4 = 0;
-  *(undefined4 *)(this + 0xf0) = 0;
-  *(undefined4 *)(this + 0xf4) = 0x80000000;
-  ::w_memset(this + 0xf8,0,0x40,uVar1);
-  ::w_memset(this + 0x138,0,0x40);
-  *(undefined2 *)(this + 0x178) = 0;
-  this[0x17c] = param_3;
-  *(undefined4 *)(this + 0x48) = 0;
-  *(undefined4 *)(this + 0x4c) = 0;
+  this[3].base.vftable = (void *)0x0;
+  this[3].base.name[0] = '\0';
+  this[3].base.name[1] = '\0';
+  this[3].base.name[2] = '\0';
+  this[3].base.name[3] = -0x80;
+  ::w_memset(this[3].base.name + 4,0,0x40,uVar1);
+  ::w_memset(&this[3].field_48,0,0x40);
+  this[4].base.name[0x34] = '\0';
+  this[4].base.name[0x35] = '\0';
+  this[4].base.name[0x38] = param_3;
+  this->field_48 = 0;
+  this->field_4c = 0;
   ExceptionList = local_c;
   return this;
 }
@@ -2488,29 +2493,33 @@ void Obj_CopyRecordAndFields(int param_1)
 void __thiscall Netlib::Packet::vf01(Packet *this)
 
 {
-  if (this[0x17c] != (Packet)0x0) {
-    if (*(int *)(this + 4) == 2) {
+  int iVar1;
+  
+  if (this->field_17c != false) {
+    if ((this->base).field_04 == 2) {
       BitReader_Read16(&DAT_01540210);
     }
     else {
       BitStream_Write16Bits(&DAT_01540210);
     }
   }
-  *(undefined4 *)(this + 0x54) = *(undefined4 *)(this + 0x14);
-  if (*(int *)(this + 4) == 2) {
+  iVar1 = (this->base).field_04;
+  this->field_54 = (this->base).position;
+  if (iVar1 == 2) {
     Buf_InitZero32(&DAT_01540218);
   }
   else {
     Thunk_CallWithConst20_0062ecf0(&DAT_01540218);
   }
-  *(undefined4 *)(this + 0x50) = *(undefined4 *)(this + 0x14);
-  if (*(int *)(this + 4) == 2) {
-    Buf_InitZero32(this + 0x48);
-    Bitstream::vf01((Bitstream *)this);
+  iVar1 = (this->base).field_04;
+  this->field_50 = (this->base).position;
+  if (iVar1 == 2) {
+    Buf_InitZero32(&this->field_48);
+    Bitstream::vf01(&this->base);
     return;
   }
-  Thunk_CallWithConst20_0062ecf0(this + 0x48);
-  Bitstream::vf01((Bitstream *)this);
+  Thunk_CallWithConst20_0062ecf0(&this->field_48);
+  Bitstream::vf01(&this->base);
   return;
 }
 
@@ -2521,27 +2530,27 @@ void __thiscall Netlib::Packet::vf01(Packet *this)
 void __thiscall Netlib::Packet::vf02(Packet *this)
 
 {
-  if (this[0x17c] != (Packet)0x0) {
-    if (*(int *)(this + 4) == 2) {
-      BitReader_Read16(this + 0x17a);
+  if (this->field_17c != false) {
+    if ((this->base).field_04 == 2) {
+      BitReader_Read16(&this->field_17a);
     }
     else {
-      BitStream_Write16Bits(this + 0x17a);
+      BitStream_Write16Bits(&this->field_17a);
     }
   }
-  if (*(int *)(this + 4) == 2) {
-    Buf_InitZero32(this + 0x38);
+  if ((this->base).field_04 == 2) {
+    Buf_InitZero32(&this->field_38);
   }
   else {
-    Thunk_CallWithConst20_0062ecf0(this + 0x38);
+    Thunk_CallWithConst20_0062ecf0(&this->field_38);
   }
-  if (*(int *)(this + 4) == 2) {
-    Buf_InitZero32(this + 0x48);
-    Bitstream::vf02((Bitstream *)this);
+  if ((this->base).field_04 == 2) {
+    Buf_InitZero32(&this->field_48);
+    Bitstream::vf02(&this->base);
     return;
   }
-  Thunk_CallWithConst20_0062ecf0(this + 0x48);
-  Bitstream::vf02((Bitstream *)this);
+  Thunk_CallWithConst20_0062ecf0(&this->field_48);
+  Bitstream::vf02(&this->base);
   return;
 }
 
@@ -3332,9 +3341,10 @@ uint Sprocket_ComputeBandwidthDelay(void)
 // 00664890  Netlib::PortAddress::ctor_dtor
 
 PortAddress * __thiscall
-Netlib::PortAddress::ctor_dtor(PortAddress *this,char *param_2,PortAddress param_3)
+Netlib::PortAddress::ctor_dtor(PortAddress *this,char *param_2,undefined1 param_3)
 
 {
+  PortAddress *pPVar1;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
@@ -3348,56 +3358,155 @@ Netlib::PortAddress::ctor_dtor(PortAddress *this,char *param_2,PortAddress param
   local_4 = 0;
   Net_InitDefaultParams();
   local_4._0_1_ = 1;
-  *(undefined4 *)(this + 0x2344) = 0;
-  *(undefined4 *)(this + 0x2340) = 0;
-  ::w_memset(this + 0x234c,0,0x200);
-  InitializeCriticalSection((LPCRITICAL_SECTION)(this + 0x254c));
+  this[0x70].field_44 = 0;
+  pPVar1 = this + 0x70;
+  (pPVar1->base).name[0x3c] = '\0';
+  (pPVar1->base).name[0x3d] = '\0';
+  (pPVar1->base).name[0x3e] = '\0';
+  (pPVar1->base).name[0x3f] = '\0';
+  ::w_memset(&this[0x70].field_4c,0,0x200);
+  InitializeCriticalSection((LPCRITICAL_SECTION)(this[0x77].base.name + 0x18));
   local_4._0_1_ = 2;
-  *(undefined4 *)(this + 0x2568) = 0;
-  *(undefined4 *)(this + 0x2564) = 0;
-  ::w_memset(this + 0x2570,0,0x200);
-  InitializeCriticalSection((LPCRITICAL_SECTION)(this + 0x2770));
+  pPVar1 = this + 0x77;
+  (pPVar1->base).name[0x34] = '\0';
+  (pPVar1->base).name[0x35] = '\0';
+  (pPVar1->base).name[0x36] = '\0';
+  (pPVar1->base).name[0x37] = '\0';
+  pPVar1 = this + 0x77;
+  (pPVar1->base).name[0x30] = '\0';
+  (pPVar1->base).name[0x31] = '\0';
+  (pPVar1->base).name[0x32] = '\0';
+  (pPVar1->base).name[0x33] = '\0';
+  ::w_memset(this[0x77].base.name + 0x3c,0,0x200);
+  InitializeCriticalSection((LPCRITICAL_SECTION)(this[0x7e].base.name + 0xc));
   local_4._0_1_ = 3;
-  *(undefined4 *)(this + 0x2798) = 0;
-  *(undefined4 *)(this + 0x279c) = 0x80000000;
+  pPVar1 = this + 0x7e;
+  (pPVar1->base).name[0x34] = '\0';
+  (pPVar1->base).name[0x35] = '\0';
+  (pPVar1->base).name[0x36] = '\0';
+  (pPVar1->base).name[0x37] = '\0';
+  pPVar1 = this + 0x7e;
+  (pPVar1->base).name[0x38] = '\0';
+  (pPVar1->base).name[0x39] = '\0';
+  (pPVar1->base).name[0x3a] = '\0';
+  (pPVar1->base).name[0x3b] = -0x80;
   Table_InitZeroed1024();
-  *(undefined4 *)(this + 0x27a4) = 0x46800000;
-  *(undefined4 *)(this + 0x2788) = 0;
-  *(undefined4 *)(this + 0x27ac) = 0;
-  *(undefined4 *)(this + 0x27a0) = 0x100000;
-  *(undefined4 *)(this + 0x278c) = 100;
-  *(undefined4 *)(this + 0x2790) = 100;
-  *(undefined4 *)(this + 0x2794) = 5;
-  *(undefined4 *)(this + 0x27a8) = 0;
+  this[0x7e].field_44 = 0x46800000;
+  pPVar1 = this + 0x7e;
+  (pPVar1->base).name[0x24] = '\0';
+  (pPVar1->base).name[0x25] = '\0';
+  (pPVar1->base).name[0x26] = '\0';
+  (pPVar1->base).name[0x27] = '\0';
+  this[0x7e].field_4c = 0;
+  pPVar1 = this + 0x7e;
+  (pPVar1->base).name[0x3c] = '\0';
+  (pPVar1->base).name[0x3d] = '\0';
+  (pPVar1->base).name[0x3e] = '\x10';
+  (pPVar1->base).name[0x3f] = '\0';
+  pPVar1 = this + 0x7e;
+  (pPVar1->base).name[0x28] = 'd';
+  (pPVar1->base).name[0x29] = '\0';
+  (pPVar1->base).name[0x2a] = '\0';
+  (pPVar1->base).name[0x2b] = '\0';
+  pPVar1 = this + 0x7e;
+  (pPVar1->base).name[0x2c] = 'd';
+  (pPVar1->base).name[0x2d] = '\0';
+  (pPVar1->base).name[0x2e] = '\0';
+  (pPVar1->base).name[0x2f] = '\0';
+  pPVar1 = this + 0x7e;
+  (pPVar1->base).name[0x30] = '\x05';
+  (pPVar1->base).name[0x31] = '\0';
+  (pPVar1->base).name[0x32] = '\0';
+  (pPVar1->base).name[0x33] = '\0';
+  this[0x7e].field_48 = 0;
   local_4 = CONCAT31(local_4._1_3_,4);
-  *(undefined4 *)(this + 0x67c8) = 0;
-  *(undefined4 *)(this + 0x67cc) = 0x80000000;
+  pPVar1 = this + 0x14c;
+  (pPVar1->base).name[4] = '\0';
+  (pPVar1->base).name[5] = '\0';
+  (pPVar1->base).name[6] = '\0';
+  (pPVar1->base).name[7] = '\0';
+  pPVar1 = this + 0x14c;
+  (pPVar1->base).name[8] = '\0';
+  (pPVar1->base).name[9] = '\0';
+  (pPVar1->base).name[10] = '\0';
+  (pPVar1->base).name[0xb] = -0x80;
   Table_InitZeroed1024();
-  *(undefined4 *)(this + 0x67d4) = 0x46800000;
-  *(undefined4 *)(this + 0x67b8) = 1;
-  *(undefined4 *)(this + 0x67dc) = 0;
-  *(undefined4 *)(this + 0x67d0) = 0x100000;
-  *(undefined4 *)(this + 0x67bc) = 100;
-  *(undefined4 *)(this + 0x67c0) = 100;
-  *(undefined4 *)(this + 0x67c4) = 5;
-  *(undefined4 *)(this + 0x67d8) = 0;
-  *(undefined4 *)(this + 0xa7fc) = 0x80000000;
-  this[0xa804] = (PortAddress)0x0;
-  *(undefined ***)(this + 0xa800) = vftable;
-  *(undefined4 *)(this + 0xa844) = 0x80000000;
-  *(undefined4 *)(this + 0xa848) = 0;
-  *(undefined4 *)(this + 0xa84c) = 0x80000000;
-  this[0xa865] = param_3;
-  strncpy_s((char *)(this + 0x2320),0x20,param_2,0x20);
-  this[0x233f] = (PortAddress)0x0;
-  *(undefined4 *)(this + 43000) = 0;
-  *(undefined4 *)(this + 0xa7f0) = 0xffffffff;
-  *(undefined4 *)(this + 0xa7e8) = 0;
-  *(undefined4 *)(this + 0xa7f4) = 0;
-  this[0xa869] = (PortAddress)0x0;
-  this[0xa868] = (PortAddress)0x0;
-  this[0xa86a] = (PortAddress)0x0;
-  this[0xa866] = (PortAddress)0x0;
+  pPVar1 = this + 0x14c;
+  (pPVar1->base).name[0x10] = '\0';
+  (pPVar1->base).name[0x11] = '\0';
+  (pPVar1->base).name[0x12] = -0x80;
+  (pPVar1->base).name[0x13] = 'F';
+  this[0x14b].field_48 = 1;
+  pPVar1 = this + 0x14c;
+  (pPVar1->base).name[0x18] = '\0';
+  (pPVar1->base).name[0x19] = '\0';
+  (pPVar1->base).name[0x1a] = '\0';
+  (pPVar1->base).name[0x1b] = '\0';
+  pPVar1 = this + 0x14c;
+  (pPVar1->base).name[0xc] = '\0';
+  (pPVar1->base).name[0xd] = '\0';
+  (pPVar1->base).name[0xe] = '\x10';
+  (pPVar1->base).name[0xf] = '\0';
+  this[0x14b].field_4c = 100;
+  this[0x14c].base.vftable = (void *)0x64;
+  this[0x14c].base.name[0] = '\x05';
+  this[0x14c].base.name[1] = '\0';
+  this[0x14c].base.name[2] = '\0';
+  this[0x14c].base.name[3] = '\0';
+  pPVar1 = this + 0x14c;
+  (pPVar1->base).name[0x14] = '\0';
+  (pPVar1->base).name[0x15] = '\0';
+  (pPVar1->base).name[0x16] = '\0';
+  (pPVar1->base).name[0x17] = '\0';
+  pPVar1 = this + 0x219;
+  (pPVar1->base).name[0x28] = '\0';
+  (pPVar1->base).name[0x29] = '\0';
+  (pPVar1->base).name[0x2a] = '\0';
+  (pPVar1->base).name[0x2b] = -0x80;
+  this[0x219].base.name[0x30] = '\0';
+  *(undefined ***)(this[0x219].base.name + 0x2c) = vftable;
+  pPVar1 = this + 0x21a;
+  (pPVar1->base).name[0x20] = '\0';
+  (pPVar1->base).name[0x21] = '\0';
+  (pPVar1->base).name[0x22] = '\0';
+  (pPVar1->base).name[0x23] = -0x80;
+  pPVar1 = this + 0x21a;
+  (pPVar1->base).name[0x24] = '\0';
+  (pPVar1->base).name[0x25] = '\0';
+  (pPVar1->base).name[0x26] = '\0';
+  (pPVar1->base).name[0x27] = '\0';
+  pPVar1 = this + 0x21a;
+  (pPVar1->base).name[0x28] = '\0';
+  (pPVar1->base).name[0x29] = '\0';
+  (pPVar1->base).name[0x2a] = '\0';
+  (pPVar1->base).name[0x2b] = -0x80;
+  *(undefined1 *)((int)&this[0x21a].field_44 + 1) = param_3;
+  strncpy_s(this[0x70].base.name + 0x1c,0x20,param_2,0x20);
+  this[0x70].base.name[0x3b] = '\0';
+  pPVar1 = this + 0x219;
+  (pPVar1->base).name[0x24] = '\0';
+  (pPVar1->base).name[0x25] = '\0';
+  (pPVar1->base).name[0x26] = '\0';
+  (pPVar1->base).name[0x27] = '\0';
+  pPVar1 = this + 0x219;
+  (pPVar1->base).name[0x1c] = -1;
+  (pPVar1->base).name[0x1d] = -1;
+  (pPVar1->base).name[0x1e] = -1;
+  (pPVar1->base).name[0x1f] = -1;
+  pPVar1 = this + 0x219;
+  (pPVar1->base).name[0x14] = '\0';
+  (pPVar1->base).name[0x15] = '\0';
+  (pPVar1->base).name[0x16] = '\0';
+  (pPVar1->base).name[0x17] = '\0';
+  pPVar1 = this + 0x219;
+  (pPVar1->base).name[0x20] = '\0';
+  (pPVar1->base).name[0x21] = '\0';
+  (pPVar1->base).name[0x22] = '\0';
+  (pPVar1->base).name[0x23] = '\0';
+  *(undefined1 *)((int)&this[0x21a].field_48 + 1) = 0;
+  *(undefined1 *)&this[0x21a].field_48 = 0;
+  *(undefined1 *)((int)&this[0x21a].field_48 + 2) = 0;
+  *(undefined1 *)((int)&this[0x21a].field_44 + 2) = 0;
   ExceptionList = local_c;
   return this;
 }
@@ -3557,7 +3666,7 @@ void __thiscall Netlib::PortAddress::ctor_dtor(PortAddress *this,int param_2)
   uint local_4;
   
   local_4 = DAT_01106d90 ^ (uint)&local_54;
-  local_10 = *(undefined4 *)(this + 0xa7fc);
+  local_10 = *(undefined4 *)(this[0x219].base.name + 0x28);
   local_c = DAT_010f55e8;
   local_8 = DAT_010f55ec;
   local_50 = 0;
@@ -3642,6 +3751,7 @@ void __thiscall Netlib::PortAddress::ctor_dtor(PortAddress *this)
 
 {
   int *piVar1;
+  LPCRITICAL_SECTION lpCriticalSection;
   size_t _Size;
   PortAddress *pPVar2;
   int iVar3;
@@ -3674,14 +3784,14 @@ void __thiscall Netlib::PortAddress::ctor_dtor(PortAddress *this)
   piVar6 = (int *)0x0;
   local_c = (void *)0x0;
   if (pPVar2 != (PortAddress *)0x0) {
-    piVar6 = (int *)ctor_dtor(pPVar2,sStack_4,this[0xa867]);
+    piVar6 = (int *)ctor_dtor(pPVar2,sStack_4,*(undefined1 *)((int)&this[0x21a].field_44 + 3));
   }
   local_c = (void *)0xffffffff;
-  memmove((void *)piVar6[2],this + 800,_Size);
+  memmove((void *)piVar6[2],this + 10,_Size);
   (**(code **)(*piVar6 + 0x14))();
   SetFlagOne4();
-  iVar3 = Ordinal_39(*(undefined4 *)(this + 0xa854));
-  uStack_2c = Ordinal_40(*(undefined2 *)(this + 0xa852));
+  iVar3 = Ordinal_39(*(undefined4 *)(this[0x21a].base.name + 0x30));
+  uStack_2c = Ordinal_40(*(undefined2 *)(this[0x21a].base.name + 0x2e));
   uStack_6c = 0;
   iStack_24 = 0;
   uStack_2c = uStack_2c & 0xffff;
@@ -3693,12 +3803,12 @@ void __thiscall Netlib::PortAddress::ctor_dtor(PortAddress *this)
   piVar6[0x3b] = uStack_2c;
   piVar6[0x3c] = iStack_28;
   piVar6[0x3d] = iStack_24;
-  Table_CopyEntry64(this + 0xa800,piVar6 + 0x3e);
+  Table_CopyEntry64(this[0x219].base.name + 0x2c,piVar6 + 0x3e);
   *(undefined1 *)(piVar6 + 0x17) = 0;
-  piVar6[0x27] = *(int *)(this + 0xa844);
-  piVar6[0x28] = *(int *)(this + 0xa848);
-  piVar6[0x29] = *(int *)(this + 0xa84c);
-  if (this[0xa86a] == (PortAddress)0x0) {
+  piVar6[0x27] = *(int *)(this[0x21a].base.name + 0x20);
+  piVar6[0x28] = *(int *)(this[0x21a].base.name + 0x24);
+  piVar6[0x29] = *(int *)(this[0x21a].base.name + 0x28);
+  if (*(char *)((int)&this[0x21a].field_48 + 2) == '\0') {
     piVar4 = (int *)w_timeGetTime(auStack_74 + -4);
     piVar6[0x10] = *piVar4;
     piVar6[0x11] = piVar4[1];
@@ -3724,7 +3834,8 @@ void __thiscall Netlib::PortAddress::ctor_dtor(PortAddress *this)
       Log_FormatMessage(puVar5,"packet #%d from %s sent at time %x received at time %x",piVar6[0x12]
                         ,piVar1,piVar6[0xe],piVar6[0x10]);
     }
-    if ((*(int *)(this + 0x2564) + 1U & 0x7f) == *(uint *)(this + 0x2568)) {
+    if ((*(int *)(this[0x77].base.name + 0x30) + 1U & 0x7f) ==
+        *(uint *)(this[0x77].base.name + 0x34)) {
       puVar5 = DAT_01540344;
       if (DAT_01540344 == (undefined *)0x0) {
         FUN_00633280();
@@ -3748,10 +3859,11 @@ void __thiscall Netlib::PortAddress::ctor_dtor(PortAddress *this)
       (**(code **)*piVar6)(1);
     }
     else {
-      EnterCriticalSection((LPCRITICAL_SECTION)(this + 0x2770));
-      *(int **)(this + *(int *)(this + 0x2564) * 4 + 0x2570) = piVar6;
-      *(uint *)(this + 0x2564) = *(int *)(this + 0x2564) + 1U & 0x7f;
-      LeaveCriticalSection((LPCRITICAL_SECTION)(this + 0x2770));
+      lpCriticalSection = (LPCRITICAL_SECTION)(this[0x7e].base.name + 0xc);
+      EnterCriticalSection(lpCriticalSection);
+      *(int **)(this[0x77].base.name + *(int *)(this[0x77].base.name + 0x30) * 4 + 0x3c) = piVar6;
+      *(uint *)(this[0x77].base.name + 0x30) = *(int *)(this[0x77].base.name + 0x30) + 1U & 0x7f;
+      LeaveCriticalSection(lpCriticalSection);
     }
   }
   else {
@@ -3794,18 +3906,19 @@ void __thiscall Netlib::PortAddress::ctor_dtor(PortAddress *this)
 void Sprocket_ReaderWriterStart(void)
 
 {
-  PortAddress PVar1;
-  char cVar2;
-  uint uVar3;
-  int iVar4;
-  undefined4 uVar5;
-  uint *puVar6;
+  LPCRITICAL_SECTION lpCriticalSection;
+  char cVar1;
+  uint uVar2;
+  int iVar3;
+  undefined4 uVar4;
+  uint *puVar5;
   PortAddress *in_ECX;
-  int *piVar7;
-  PortAddress *pPVar8;
-  undefined *puVar9;
-  int *piVar10;
-  bool bVar11;
+  int *piVar6;
+  PortAddress *pPVar7;
+  undefined *puVar8;
+  int *piVar9;
+  bool bVar10;
+  char *pcVar11;
   char *pcVar12;
   undefined1 auStack_ac [2];
   char local_aa;
@@ -3845,14 +3958,14 @@ void Sprocket_ReaderWriterStart(void)
   puStack_10 = &LAB_00e45972;
   local_14 = ExceptionList;
   local_1c = DAT_01106d90 ^ (uint)auStack_ac;
-  uVar3 = DAT_01106d90 ^ (uint)(auStack_ac + -0xc);
+  uVar2 = DAT_01106d90 ^ (uint)(auStack_ac + -0xc);
   ExceptionList = &local_14;
-  piVar10 = (int *)0x0;
+  piVar9 = (int *)0x0;
   local_aa = '\0';
-  puVar9 = DAT_015404ac;
+  puVar8 = DAT_015404ac;
   local_a4 = in_ECX;
   if (DAT_015404ac == (undefined *)0x0) {
-    FUN_00633280(uVar3);
+    FUN_00633280(uVar2);
     w_EnterCriticalSection();
     if (DAT_015404ac == (undefined *)0x0) {
       if ((DAT_015404a8 & 1) == 0) {
@@ -3863,16 +3976,16 @@ void Sprocket_ReaderWriterStart(void)
       }
       DAT_015404ac = &DAT_0154049c;
     }
-    puVar9 = DAT_015404ac;
+    puVar8 = DAT_015404ac;
     FUN_00633280();
     w_LeaveCriticalSection();
   }
-  if (*(int *)(*(int *)(puVar9 + 4) + 0x20c) <= *(int *)(puVar9 + 8)) {
-    Log_FormatMessage(puVar9,"start");
+  if (*(int *)(*(int *)(puVar8 + 4) + 0x20c) <= *(int *)(puVar8 + 8)) {
+    Log_FormatMessage(puVar8,"start");
   }
-  puVar9 = DAT_01540498;
+  puVar8 = DAT_01540498;
   if (DAT_01540498 == (undefined *)0x0) {
-    FUN_00633280(uVar3);
+    FUN_00633280(uVar2);
     w_EnterCriticalSection();
     if (DAT_01540498 == (undefined *)0x0) {
       if ((DAT_015404a8 & 2) == 0) {
@@ -3883,24 +3996,25 @@ void Sprocket_ReaderWriterStart(void)
       }
       DAT_01540498 = &DAT_0154048c;
     }
-    puVar9 = DAT_01540498;
+    puVar8 = DAT_01540498;
     FUN_00633280();
     w_LeaveCriticalSection();
   }
-  if (*(int *)(*(int *)(puVar9 + 4) + 0x20c) <= *(int *)(puVar9 + 8)) {
-    Log_FormatMessage(puVar9,"%s: reader writer main loop (%d)",in_ECX + 0x2320,in_ECX[0xa869]);
+  if (*(int *)(*(int *)(puVar8 + 4) + 0x20c) <= *(int *)(puVar8 + 8)) {
+    Log_FormatMessage(puVar8,"%s: reader writer main loop (%d)",in_ECX[0x70].base.name + 0x1c,
+                      *(undefined1 *)((int)&in_ECX[0x21a].field_48 + 1));
   }
-  PVar1 = in_ECX[0xa869];
+  cVar1 = *(char *)((int)&in_ECX[0x21a].field_48 + 1);
   do {
-    if ((PVar1 != (PortAddress)0x0) || (in_ECX[0xa868] != (PortAddress)0x0)) {
-      Ordinal_17(*(undefined4 *)(in_ECX + 0xa7f0));
-      if (piVar10 != (int *)0x0) {
-        (**(code **)*piVar10)(1);
+    if ((cVar1 != '\0') || ((char)in_ECX[0x21a].field_48 != '\0')) {
+      Ordinal_17(*(undefined4 *)(in_ECX[0x219].base.name + 0x1c));
+      if (piVar9 != (int *)0x0) {
+        (**(code **)*piVar9)(1);
       }
-      puVar9 = DAT_01540388;
-      bVar11 = DAT_01540388 == (undefined *)0x0;
-      in_ECX[0xa869] = (PortAddress)0x1;
-      if (bVar11) {
+      puVar8 = DAT_01540388;
+      bVar10 = DAT_01540388 == (undefined *)0x0;
+      *(undefined1 *)((int)&in_ECX[0x21a].field_48 + 1) = 1;
+      if (bVar10) {
         FUN_00633280();
         w_EnterCriticalSection();
         if (DAT_01540388 == (undefined *)0x0) {
@@ -3912,14 +4026,14 @@ void Sprocket_ReaderWriterStart(void)
           }
           DAT_01540388 = &DAT_0154037c;
         }
-        puVar9 = DAT_01540388;
+        puVar8 = DAT_01540388;
         FUN_00633280();
         w_LeaveCriticalSection();
       }
-      if (*(int *)(*(int *)(puVar9 + 4) + 0x20c) <= *(int *)(puVar9 + 8)) {
-        Log_FormatMessage(puVar9,&DAT_00f3858c);
+      if (*(int *)(*(int *)(puVar8 + 4) + 0x20c) <= *(int *)(puVar8 + 8)) {
+        Log_FormatMessage(puVar8,&DAT_00f3858c);
       }
-      puVar9 = DAT_01540378;
+      puVar8 = DAT_01540378;
       if (DAT_01540378 == (undefined *)0x0) {
         FUN_00633280();
         w_EnterCriticalSection();
@@ -3932,55 +4046,57 @@ void Sprocket_ReaderWriterStart(void)
           }
           DAT_01540378 = &DAT_0154036c;
         }
-        puVar9 = DAT_01540378;
+        puVar8 = DAT_01540378;
         FUN_00633280();
         w_LeaveCriticalSection();
       }
-      if (*(int *)(*(int *)(puVar9 + 4) + 0x20c) <= *(int *)(puVar9 + 8)) {
-        Log_FormatMessage(puVar9,"%s: reader writer main loop done (%d)",in_ECX + 0x2320,
-                          in_ECX[0xa869]);
+      if (*(int *)(*(int *)(puVar8 + 4) + 0x20c) <= *(int *)(puVar8 + 8)) {
+        Log_FormatMessage(puVar8,"%s: reader writer main loop done (%d)",
+                          in_ECX[0x70].base.name + 0x1c,
+                          *(undefined1 *)((int)&in_ECX[0x21a].field_48 + 1));
       }
       ExceptionList = pvStack_18;
       __security_check_cookie(uStack_20 ^ (uint)(auStack_ac + -4));
       return;
     }
-    Ordinal_32(*(undefined4 *)(in_ECX + 43000));
-    if (in_ECX[0xa86a] != (PortAddress)0x0) {
+    Ordinal_32(*(undefined4 *)(in_ECX[0x219].base.name + 0x24));
+    if (*(char *)((int)&in_ECX[0x21a].field_48 + 2) != '\0') {
       Net_ProcessTickQueues();
     }
-    if (piVar10 == (int *)0x0) {
-      if (in_ECX[0xa86a] == (PortAddress)0x0) {
-        if (*(int *)(in_ECX + 0x2340) != *(int *)(in_ECX + 0x2344)) {
-          EnterCriticalSection((LPCRITICAL_SECTION)(in_ECX + 0x254c));
-          piVar10 = *(int **)(in_ECX + *(int *)(in_ECX + 0x2344) * 4 + 0x234c);
-          *(uint *)(in_ECX + 0x2344) = *(int *)(in_ECX + 0x2344) + 1U & 0x7f;
-          LeaveCriticalSection((LPCRITICAL_SECTION)(in_ECX + 0x254c));
-          piVar7 = (int *)w_timeGetTime(auStack_38);
-          piVar10[0xe] = *piVar7;
-          piVar10[0xf] = piVar7[1];
-          Stats_AddInt64ToCounters(piVar10[6] + 7U >> 3);
+    if (piVar9 == (int *)0x0) {
+      if (*(char *)((int)&in_ECX[0x21a].field_48 + 2) == '\0') {
+        if (*(uint *)(in_ECX[0x70].base.name + 0x3c) != in_ECX[0x70].field_44) {
+          lpCriticalSection = (LPCRITICAL_SECTION)(in_ECX[0x77].base.name + 0x18);
+          EnterCriticalSection(lpCriticalSection);
+          piVar9 = *(int **)((int)(&in_ECX[0x70].base + 1) + (in_ECX[0x70].field_44 + 2) * 4);
+          in_ECX[0x70].field_44 = in_ECX[0x70].field_44 + 1 & 0x7f;
+          LeaveCriticalSection(lpCriticalSection);
+          piVar6 = (int *)w_timeGetTime(auStack_38);
+          piVar9[0xe] = *piVar6;
+          piVar9[0xf] = piVar6[1];
+          Stats_AddInt64ToCounters(piVar9[6] + 7U >> 3);
           goto LAB_006656da;
         }
       }
       else {
-        cVar2 = Timer_UpdateAndCheckDue();
-        if (cVar2 == '\0') {
-          piVar10 = (int *)Sim_PopPacketFromQueue();
+        cVar1 = Timer_UpdateAndCheckDue();
+        if (cVar1 == '\0') {
+          piVar9 = (int *)Sim_PopPacketFromQueue();
 LAB_006656da:
-          if (piVar10 != (int *)0x0) {
+          if (piVar9 != (int *)0x0) {
             Net_FillSockAddr(auStack_2c);
-            iStack_80 = piVar10[0xe];
-            uStack_7c = piVar10[0xf];
-            iVar4 = piVar10[5];
-            (**(code **)(*piVar10 + 0xc))(1);
-            FUN_0065d230(piVar10[0x15]);
+            iStack_80 = piVar9[0xe];
+            uStack_7c = piVar9[0xf];
+            iVar3 = piVar9[5];
+            (**(code **)(*piVar9 + 0xc))(1);
+            FUN_0065d230(piVar9[0x15]);
             Thunk_CallWithConst20_0062ecf0(&pPStack_84);
-            FUN_0065d230(iVar4);
-            (**(code **)(*piVar10 + 0x10))();
-            iStack_78 = piVar10[2];
-            uStack_7c = piVar10[6] + 7U >> 3;
-            uStack_40 = *(undefined4 *)(in_ECX + 43000);
-            puVar9 = DAT_01540488;
+            FUN_0065d230(iVar3);
+            (**(code **)(*piVar9 + 0x10))();
+            iStack_78 = piVar9[2];
+            uStack_7c = piVar9[6] + 7U >> 3;
+            uStack_40 = *(undefined4 *)(in_ECX[0x219].base.name + 0x24);
+            puVar8 = DAT_01540488;
             if (DAT_01540488 == (undefined *)0x0) {
               FUN_00633280();
               w_EnterCriticalSection();
@@ -3993,18 +4109,18 @@ LAB_006656da:
                 }
                 DAT_01540488 = &DAT_0154047c;
               }
-              puVar9 = DAT_01540488;
+              puVar8 = DAT_01540488;
               FUN_00633280();
               w_LeaveCriticalSection();
             }
-            if (*(int *)(*(int *)(puVar9 + 4) + 0x20c) <= *(int *)(puVar9 + 8)) {
-              Log_FormatMessage(puVar9,"packet #%d sent to %s at time %x",piVar10[0x12],
-                                piVar10 + 0x3e,piVar10[0xe]);
+            if (*(int *)(*(int *)(puVar8 + 4) + 0x20c) <= *(int *)(puVar8 + 8)) {
+              Log_FormatMessage(puVar8,"packet #%d sent to %s at time %x",piVar9[0x12],piVar9 + 0x3e
+                                ,piVar9[0xe]);
             }
-            iVar4 = Ordinal_25(*(undefined4 *)(in_ECX + 0xa7f0),&uStack_7c,1,auStack_74,0,auStack_30
-                               ,0x10,&uStack_50,0);
-            if (iVar4 == 0) {
-              puVar9 = DAT_01540478;
+            iVar3 = Ordinal_25(*(undefined4 *)(in_ECX[0x219].base.name + 0x1c),&uStack_7c,1,
+                               auStack_74,0,auStack_30,0x10,&uStack_50,0);
+            if (iVar3 == 0) {
+              puVar8 = DAT_01540478;
               if (DAT_01540478 == (undefined *)0x0) {
                 FUN_00633280();
                 w_EnterCriticalSection();
@@ -4017,19 +4133,19 @@ LAB_006656da:
                   }
                   DAT_01540478 = &DAT_0154046c;
                 }
-                puVar9 = DAT_01540478;
+                puVar8 = DAT_01540478;
                 FUN_00633280();
                 w_LeaveCriticalSection();
               }
-              if (*(int *)(*(int *)(puVar9 + 4) + 0x20c) <= *(int *)(puVar9 + 8)) {
-                Log_FormatMessage(puVar9,"packet #%d send completed immediately",piVar10[0x12]);
+              if (*(int *)(*(int *)(puVar8 + 4) + 0x20c) <= *(int *)(puVar8 + 8)) {
+                Log_FormatMessage(puVar8,"packet #%d send completed immediately",piVar9[0x12]);
               }
               goto LAB_00665aa5;
             }
             iStack_a8 = Ordinal_27();
             if (iStack_a8 != 0x3e5) {
               if (iStack_a8 == 0x2751) {
-                puVar9 = DAT_01540468;
+                puVar8 = DAT_01540468;
                 if (DAT_01540468 == (undefined *)0x0) {
                   FUN_00633280();
                   w_EnterCriticalSection();
@@ -4042,20 +4158,20 @@ LAB_006656da:
                     }
                     DAT_01540468 = &DAT_0154045c;
                   }
-                  puVar9 = DAT_01540468;
+                  puVar8 = DAT_01540468;
                   FUN_00633280();
                   w_LeaveCriticalSection();
                 }
-                if (*(int *)(*(int *)(puVar9 + 4) + 0x20c) <= *(int *)(puVar9 + 8)) {
-                  pPVar8 = (PortAddress *)piVar10[0x12];
-                  piVar7 = piVar10 + 0x3e;
-                  pcVar12 = "packet #%d send to %s failed, host unreachable";
+                if (*(int *)(*(int *)(puVar8 + 4) + 0x20c) <= *(int *)(puVar8 + 8)) {
+                  pcVar12 = (char *)piVar9[0x12];
+                  piVar6 = piVar9 + 0x3e;
+                  pcVar11 = "packet #%d send to %s failed, host unreachable";
 LAB_00665a9c:
-                  Log_FormatMessage(puVar9,pcVar12,pPVar8,piVar7);
+                  Log_FormatMessage(puVar8,pcVar11,pcVar12,piVar6);
                 }
               }
               else {
-                puVar9 = DAT_01540458;
+                puVar8 = DAT_01540458;
                 if (DAT_01540458 == (undefined *)0x0) {
                   FUN_00633280();
                   w_EnterCriticalSection();
@@ -4068,18 +4184,18 @@ LAB_00665a9c:
                     }
                     DAT_01540458 = &DAT_0154044c;
                   }
-                  puVar9 = DAT_01540458;
+                  puVar8 = DAT_01540458;
                   FUN_00633280();
                   w_LeaveCriticalSection();
                 }
-                if (*(int *)(*(int *)(puVar9 + 4) + 0x20c) <= *(int *)(puVar9 + 8)) {
-                  Log_FormatMessage(puVar9,"error %d when attempting to send",iStack_a8);
+                if (*(int *)(*(int *)(puVar8 + 4) + 0x20c) <= *(int *)(puVar8 + 8)) {
+                  Log_FormatMessage(puVar8,"error %d when attempting to send",iStack_a8);
                 }
-                puVar9 = DAT_01540448;
-                bVar11 = DAT_01540448 == (undefined *)0x0;
-                *(int *)(in_ECX + 0xa7f4) = iStack_a8;
-                in_ECX[0xa869] = (PortAddress)0x1;
-                if (bVar11) {
+                puVar8 = DAT_01540448;
+                bVar10 = DAT_01540448 == (undefined *)0x0;
+                *(int *)(in_ECX[0x219].base.name + 0x20) = iStack_a8;
+                *(undefined1 *)((int)&in_ECX[0x21a].field_48 + 1) = 1;
+                if (bVar10) {
                   FUN_00633280();
                   w_EnterCriticalSection();
                   if (DAT_01540448 == (undefined *)0x0) {
@@ -4091,35 +4207,39 @@ LAB_00665a9c:
                     }
                     DAT_01540448 = &DAT_0154043c;
                   }
-                  puVar9 = DAT_01540448;
+                  puVar8 = DAT_01540448;
                   FUN_00633280();
                   w_LeaveCriticalSection();
                 }
-                if (*(int *)(*(int *)(puVar9 + 4) + 0x20c) <= *(int *)(puVar9 + 8)) {
-                  piVar7 = (int *)(uint)(byte)in_ECX[0xa869];
-                  pPVar8 = in_ECX + 0x2320;
-                  pcVar12 = "%s: error attempting to send (%d)";
+                if (*(int *)(*(int *)(puVar8 + 4) + 0x20c) <= *(int *)(puVar8 + 8)) {
+                  piVar6 = (int *)(uint)*(byte *)((int)&in_ECX[0x21a].field_48 + 1);
+                  pcVar12 = in_ECX[0x70].base.name + 0x1c;
+                  pcVar11 = "%s: error attempting to send (%d)";
                   goto LAB_00665a9c;
                 }
               }
 LAB_00665aa5:
-              (**(code **)*piVar10)(1);
-              piVar10 = (int *)0x0;
+              (**(code **)*piVar9)(1);
+              piVar9 = (int *)0x0;
             }
           }
         }
       }
     }
     if (local_aa == '\0') {
-      uStack_50 = *(undefined4 *)(in_ECX + 43000);
-      pPStack_84 = in_ECX + 800;
-      *(undefined4 *)(in_ECX + 0xa860) = 0x10;
+      uStack_50 = *(undefined4 *)(in_ECX[0x219].base.name + 0x24);
+      pPStack_84 = in_ECX + 10;
+      pcVar12 = in_ECX[0x21a].base.name + 0x3c;
+      pcVar12[0] = '\x10';
+      pcVar12[1] = '\0';
+      pcVar12[2] = '\0';
+      pcVar12[3] = '\0';
       uStack_88 = 0x2000;
       uStack_98 = 0;
-      iVar4 = Ordinal_21(*(undefined4 *)(in_ECX + 0xa7f0),&uStack_88,1,&uStack_9c,&uStack_98,
-                         in_ECX + 0xa850,in_ECX + 0xa860,auStack_60,0);
-      if (iVar4 == 0) {
-        puVar9 = DAT_01540438;
+      iVar3 = Ordinal_21(*(undefined4 *)(in_ECX[0x219].base.name + 0x1c),&uStack_88,1,&uStack_9c,
+                         &uStack_98,in_ECX[0x21a].base.name + 0x2c,pcVar12,auStack_60,0);
+      if (iVar3 == 0) {
+        puVar8 = DAT_01540438;
         if (DAT_01540438 == (undefined *)0x0) {
           FUN_00633280();
           w_EnterCriticalSection();
@@ -4132,12 +4252,12 @@ LAB_00665aa5:
             }
             DAT_01540438 = &DAT_0154042c;
           }
-          puVar9 = DAT_01540438;
+          puVar8 = DAT_01540438;
           FUN_00633280();
           w_LeaveCriticalSection();
         }
-        if (*(int *)(*(int *)(puVar9 + 4) + 0x20c) <= *(int *)(puVar9 + 8)) {
-          Log_FormatMessage(puVar9,"overlapped receive completed receiving %d bytes",uStack_9c);
+        if (*(int *)(*(int *)(puVar8 + 4) + 0x20c) <= *(int *)(puVar8 + 8)) {
+          Log_FormatMessage(puVar8,"overlapped receive completed receiving %d bytes",uStack_9c);
         }
         Netlib::PortAddress::ctor_dtor(in_ECX,uStack_9c);
       }
@@ -4147,7 +4267,7 @@ LAB_00665aa5:
           local_aa = '\x01';
         }
         else if (iStack_a8 != 0x2746) {
-          puVar9 = DAT_01540428;
+          puVar8 = DAT_01540428;
           if (DAT_01540428 == (undefined *)0x0) {
             FUN_00633280();
             w_EnterCriticalSection();
@@ -4160,19 +4280,19 @@ LAB_00665aa5:
               }
               DAT_01540428 = &DAT_0154041c;
             }
-            puVar9 = DAT_01540428;
+            puVar8 = DAT_01540428;
             FUN_00633280();
             w_LeaveCriticalSection();
           }
-          if (*(int *)(*(int *)(puVar9 + 4) + 0x20c) <= *(int *)(puVar9 + 8)) {
-            Log_FormatMessage(puVar9,"error %d when attempting to receive",iStack_a8);
+          if (*(int *)(*(int *)(puVar8 + 4) + 0x20c) <= *(int *)(puVar8 + 8)) {
+            Log_FormatMessage(puVar8,"error %d when attempting to receive",iStack_a8);
           }
-          uVar5 = Ordinal_27();
-          puVar9 = DAT_01540418;
-          bVar11 = DAT_01540418 == (undefined *)0x0;
-          *(undefined4 *)(in_ECX + 0xa7f4) = uVar5;
-          in_ECX[0xa869] = (PortAddress)0x1;
-          if (bVar11) {
+          uVar4 = Ordinal_27();
+          puVar8 = DAT_01540418;
+          bVar10 = DAT_01540418 == (undefined *)0x0;
+          *(undefined4 *)(in_ECX[0x219].base.name + 0x20) = uVar4;
+          *(undefined1 *)((int)&in_ECX[0x21a].field_48 + 1) = 1;
+          if (bVar10) {
             FUN_00633280();
             w_EnterCriticalSection();
             if (DAT_01540418 == (undefined *)0x0) {
@@ -4184,24 +4304,26 @@ LAB_00665aa5:
               }
               DAT_01540418 = &DAT_0154040c;
             }
-            puVar9 = DAT_01540418;
+            puVar8 = DAT_01540418;
             FUN_00633280();
             w_LeaveCriticalSection();
           }
-          if (*(int *)(*(int *)(puVar9 + 4) + 0x20c) <= *(int *)(puVar9 + 8)) {
-            Log_FormatMessage(puVar9,"%s: error attempting to receive (%d)",in_ECX + 0x2320,
-                              in_ECX[0xa869]);
+          if (*(int *)(*(int *)(puVar8 + 4) + 0x20c) <= *(int *)(puVar8 + 8)) {
+            Log_FormatMessage(puVar8,"%s: error attempting to receive (%d)",
+                              in_ECX[0x70].base.name + 0x1c,
+                              *(undefined1 *)((int)&in_ECX[0x21a].field_48 + 1));
           }
         }
       }
     }
-    if (piVar10 != (int *)0x0) {
-      iVar4 = Ordinal_16(*(undefined4 *)(in_ECX + 0xa7f0),auStack_4c,auStack_64,0,auStack_68);
-      if (iVar4 == 0) {
+    if (piVar9 != (int *)0x0) {
+      iVar3 = Ordinal_16(*(undefined4 *)(in_ECX[0x219].base.name + 0x1c),auStack_4c,auStack_64,0,
+                         auStack_68);
+      if (iVar3 == 0) {
         iStack_a8 = Ordinal_27();
         if (iStack_a8 != 0x3e4) {
           if (iStack_a8 == 0x2751) {
-            puVar9 = DAT_015403f8;
+            puVar8 = DAT_015403f8;
             if (DAT_015403f8 == (undefined *)0x0) {
               FUN_00633280();
               w_EnterCriticalSection();
@@ -4214,21 +4336,21 @@ LAB_00665aa5:
                 }
                 DAT_015403f8 = &DAT_015403ec;
               }
-              puVar9 = DAT_015403f8;
+              puVar8 = DAT_015403f8;
               FUN_00633280();
               w_LeaveCriticalSection();
             }
-            if (*(int *)(*(int *)(puVar9 + 4) + 0x20c) <= *(int *)(puVar9 + 8)) {
-              Log_FormatMessage(puVar9,"packet #%d send to %s failed, host unreachable",
-                                piVar10[0x12],piVar10 + 0x3e);
+            if (*(int *)(*(int *)(puVar8 + 4) + 0x20c) <= *(int *)(puVar8 + 8)) {
+              Log_FormatMessage(puVar8,"packet #%d send to %s failed, host unreachable",piVar9[0x12]
+                                ,piVar9 + 0x3e);
             }
-            (**(code **)*piVar10)(1);
-            piVar10 = (int *)0x0;
+            (**(code **)*piVar9)(1);
+            piVar9 = (int *)0x0;
           }
           else {
-            (**(code **)*piVar10)(1);
-            piVar10 = (int *)0x0;
-            puVar9 = DAT_015403e8;
+            (**(code **)*piVar9)(1);
+            piVar9 = (int *)0x0;
+            puVar8 = DAT_015403e8;
             if (DAT_015403e8 == (undefined *)0x0) {
               FUN_00633280();
               w_EnterCriticalSection();
@@ -4241,18 +4363,18 @@ LAB_00665aa5:
                 }
                 DAT_015403e8 = &DAT_015403dc;
               }
-              puVar9 = DAT_015403e8;
+              puVar8 = DAT_015403e8;
               FUN_00633280();
               w_LeaveCriticalSection();
             }
-            if (*(int *)(*(int *)(puVar9 + 4) + 0x20c) <= *(int *)(puVar9 + 8)) {
-              Log_FormatMessage(puVar9,"error %d on overlapped write",iStack_a8);
+            if (*(int *)(*(int *)(puVar8 + 4) + 0x20c) <= *(int *)(puVar8 + 8)) {
+              Log_FormatMessage(puVar8,"error %d on overlapped write",iStack_a8);
             }
-            puVar9 = DAT_015403d8;
-            bVar11 = DAT_015403d8 == (undefined *)0x0;
-            *(int *)(in_ECX + 0xa7f4) = iStack_a8;
-            in_ECX[0xa869] = (PortAddress)0x1;
-            if (bVar11) {
+            puVar8 = DAT_015403d8;
+            bVar10 = DAT_015403d8 == (undefined *)0x0;
+            *(int *)(in_ECX[0x219].base.name + 0x20) = iStack_a8;
+            *(undefined1 *)((int)&in_ECX[0x21a].field_48 + 1) = 1;
+            if (bVar10) {
               FUN_00633280();
               w_EnterCriticalSection();
               if (DAT_015403d8 == (undefined *)0x0) {
@@ -4264,19 +4386,20 @@ LAB_00665aa5:
                 }
                 DAT_015403d8 = &DAT_015403cc;
               }
-              puVar9 = DAT_015403d8;
+              puVar8 = DAT_015403d8;
               FUN_00633280();
               w_LeaveCriticalSection();
             }
-            if (*(int *)(*(int *)(puVar9 + 4) + 0x20c) <= *(int *)(puVar9 + 8)) {
-              Log_FormatMessage(puVar9,"%s: error overlapped write (%d)",in_ECX + 0x2320,
-                                in_ECX[0xa869]);
+            if (*(int *)(*(int *)(puVar8 + 4) + 0x20c) <= *(int *)(puVar8 + 8)) {
+              Log_FormatMessage(puVar8,"%s: error overlapped write (%d)",
+                                in_ECX[0x70].base.name + 0x1c,
+                                *(undefined1 *)((int)&in_ECX[0x21a].field_48 + 1));
             }
           }
         }
       }
       else {
-        puVar9 = DAT_01540408;
+        puVar8 = DAT_01540408;
         if (DAT_01540408 == (undefined *)0x0) {
           FUN_00633280();
           w_EnterCriticalSection();
@@ -4289,28 +4412,29 @@ LAB_00665aa5:
             }
             DAT_01540408 = &DAT_015403fc;
           }
-          puVar9 = DAT_01540408;
+          puVar8 = DAT_01540408;
           FUN_00633280();
           w_LeaveCriticalSection();
         }
-        if (*(int *)(*(int *)(puVar9 + 4) + 0x20c) <= *(int *)(puVar9 + 8)) {
-          Log_FormatMessage(puVar9,"packet #%d overlapped send completed",piVar10[0x12]);
+        if (*(int *)(*(int *)(puVar8 + 4) + 0x20c) <= *(int *)(puVar8 + 8)) {
+          Log_FormatMessage(puVar8,"packet #%d overlapped send completed",piVar9[0x12]);
         }
-        (**(code **)*piVar10)(1);
-        piVar10 = (int *)0x0;
+        (**(code **)*piVar9)(1);
+        piVar9 = (int *)0x0;
       }
     }
-    pPVar8 = local_a4;
+    pPVar7 = local_a4;
     if (local_aa != '\0') {
-      iVar4 = Ordinal_16(*(undefined4 *)(local_a4 + 0xa7f0),auStack_60,&uStack_8c,0,auStack_6c);
-      if (iVar4 == 0) {
-        iVar4 = Ordinal_27();
-        if (iVar4 != 0x3e4) {
-          if (iVar4 == 0x2746) {
+      iVar3 = Ordinal_16(*(undefined4 *)(local_a4[0x219].base.name + 0x1c),auStack_60,&uStack_8c,0,
+                         auStack_6c);
+      if (iVar3 == 0) {
+        iVar3 = Ordinal_27();
+        if (iVar3 != 0x3e4) {
+          if (iVar3 == 0x2746) {
             local_aa = '\0';
           }
           else {
-            puVar9 = DAT_015403c8;
+            puVar8 = DAT_015403c8;
             if (DAT_015403c8 == (undefined *)0x0) {
               FUN_00633280();
               w_EnterCriticalSection();
@@ -4323,18 +4447,18 @@ LAB_00665aa5:
                 }
                 DAT_015403c8 = &DAT_015403bc;
               }
-              puVar9 = DAT_015403c8;
+              puVar8 = DAT_015403c8;
               FUN_00633280();
               w_LeaveCriticalSection();
             }
-            if (*(int *)(*(int *)(puVar9 + 4) + 0x20c) <= *(int *)(puVar9 + 8)) {
-              Log_FormatMessage(puVar9,"error %d on overlapped read",iVar4);
+            if (*(int *)(*(int *)(puVar8 + 4) + 0x20c) <= *(int *)(puVar8 + 8)) {
+              Log_FormatMessage(puVar8,"error %d on overlapped read",iVar3);
             }
-            puVar9 = DAT_015403b8;
-            bVar11 = DAT_015403b8 == (undefined *)0x0;
-            *(int *)(local_a4 + 0xa7f4) = iVar4;
-            local_a4[0xa869] = (PortAddress)0x1;
-            if (bVar11) {
+            puVar8 = DAT_015403b8;
+            bVar10 = DAT_015403b8 == (undefined *)0x0;
+            *(int *)(local_a4[0x219].base.name + 0x20) = iVar3;
+            *(undefined1 *)((int)&local_a4[0x21a].field_48 + 1) = 1;
+            if (bVar10) {
               FUN_00633280();
               w_EnterCriticalSection();
               if (DAT_015403b8 == (undefined *)0x0) {
@@ -4346,56 +4470,58 @@ LAB_00665aa5:
                 }
                 DAT_015403b8 = &DAT_015403ac;
               }
-              puVar9 = DAT_015403b8;
+              puVar8 = DAT_015403b8;
               FUN_00633280();
               w_LeaveCriticalSection();
             }
-            if (*(int *)(*(int *)(puVar9 + 4) + 0x20c) <= *(int *)(puVar9 + 8)) {
-              Log_FormatMessage(puVar9,"%s: error overlapped read (%d)",local_a4 + 0x2320,
-                                local_a4[0xa869]);
+            if (*(int *)(*(int *)(puVar8 + 4) + 0x20c) <= *(int *)(puVar8 + 8)) {
+              Log_FormatMessage(puVar8,"%s: error overlapped read (%d)",
+                                local_a4[0x70].base.name + 0x1c,
+                                *(undefined1 *)((int)&local_a4[0x21a].field_48 + 1));
             }
           }
         }
       }
       else {
-        Netlib::PortAddress::ctor_dtor(pPVar8,uStack_8c);
+        Netlib::PortAddress::ctor_dtor(pPVar7,uStack_8c);
         local_aa = '\0';
       }
     }
-    pPVar8 = local_a4;
+    pPVar7 = local_a4;
     cStack_a9 = local_aa != '\0';
-    if (piVar10 == (int *)0x0) {
-      if (local_a4[0xa86a] == (PortAddress)0x0) {
-        if (*(int *)(local_a4 + 0x2340) == *(int *)(local_a4 + 0x2344)) goto LAB_006661fc;
+    if (piVar9 == (int *)0x0) {
+      if (*(char *)((int)&local_a4[0x21a].field_48 + 2) == '\0') {
+        if (*(uint *)(local_a4[0x70].base.name + 0x3c) == local_a4[0x70].field_44)
+        goto LAB_006661fc;
         goto LAB_006663c4;
       }
-      cVar2 = Timer_UpdateAndCheckDue();
-      if (cVar2 != '\0') goto LAB_006661fc;
+      cVar1 = Timer_UpdateAndCheckDue();
+      if (cVar1 != '\0') goto LAB_006661fc;
     }
     else {
 LAB_006661fc:
-      pPVar8 = local_a4;
+      pPVar7 = local_a4;
       if (cStack_a9 == '\0') {
 LAB_006663c4:
-        pPVar8 = local_a4;
+        pPVar7 = local_a4;
       }
       else {
         uStack_a0 = 0xffffffff;
-        if (local_a4[0xa86a] != (PortAddress)0x0) {
-          uVar3 = Sprocket_ComputeBandwidthDelay();
-          uStack_a0 = uVar3;
-          uStack_90 = uVar3;
+        if (*(char *)((int)&local_a4[0x21a].field_48 + 2) != '\0') {
+          uVar2 = Sprocket_ComputeBandwidthDelay();
+          uStack_a0 = uVar2;
+          uStack_90 = uVar2;
           uStack_94 = Sprocket_ComputeBandwidthDelay();
-          puVar6 = &uStack_a0;
-          if (uStack_94 <= uVar3) {
-            puVar6 = &uStack_94;
+          puVar5 = &uStack_a0;
+          if (uStack_94 <= uVar2) {
+            puVar5 = &uStack_94;
           }
-          uStack_a0 = *puVar6;
+          uStack_a0 = *puVar5;
         }
-        iVar4 = Ordinal_33(1,pPVar8 + 43000,0,uStack_a0,0);
-        if (iVar4 == -1) {
+        iVar3 = Ordinal_33(1,pPVar7[0x219].base.name + 0x24,0,uStack_a0,0);
+        if (iVar3 == -1) {
           iStack_a8 = Ordinal_27();
-          puVar9 = DAT_015403a8;
+          puVar8 = DAT_015403a8;
           if (DAT_015403a8 == (undefined *)0x0) {
             FUN_00633280();
             w_EnterCriticalSection();
@@ -4408,18 +4534,18 @@ LAB_006663c4:
               }
               DAT_015403a8 = &DAT_0154039c;
             }
-            puVar9 = DAT_015403a8;
+            puVar8 = DAT_015403a8;
             FUN_00633280();
             w_LeaveCriticalSection();
           }
-          if (*(int *)(*(int *)(puVar9 + 4) + 0x20c) <= *(int *)(puVar9 + 8)) {
-            Log_FormatMessage(puVar9,"error %d waiting for socket event",iStack_a8);
+          if (*(int *)(*(int *)(puVar8 + 4) + 0x20c) <= *(int *)(puVar8 + 8)) {
+            Log_FormatMessage(puVar8,"error %d waiting for socket event",iStack_a8);
           }
-          puVar9 = DAT_01540398;
-          bVar11 = DAT_01540398 == (undefined *)0x0;
-          *(int *)(pPVar8 + 0xa7f4) = iStack_a8;
-          pPVar8[0xa869] = (PortAddress)0x1;
-          if (bVar11) {
+          puVar8 = DAT_01540398;
+          bVar10 = DAT_01540398 == (undefined *)0x0;
+          *(int *)(pPVar7[0x219].base.name + 0x20) = iStack_a8;
+          *(undefined1 *)((int)&pPVar7[0x21a].field_48 + 1) = 1;
+          if (bVar10) {
             FUN_00633280();
             w_EnterCriticalSection();
             if (DAT_01540398 == (undefined *)0x0) {
@@ -4431,18 +4557,19 @@ LAB_006663c4:
               }
               DAT_01540398 = &DAT_0154038c;
             }
-            puVar9 = DAT_01540398;
+            puVar8 = DAT_01540398;
             FUN_00633280();
             w_LeaveCriticalSection();
           }
-          if (*(int *)(*(int *)(puVar9 + 4) + 0x20c) <= *(int *)(puVar9 + 8)) {
-            Log_FormatMessage(puVar9,"%s: error waiting for socket event (%d)",pPVar8 + 0x2320,
-                              pPVar8[0xa869]);
+          if (*(int *)(*(int *)(puVar8 + 4) + 0x20c) <= *(int *)(puVar8 + 8)) {
+            Log_FormatMessage(puVar8,"%s: error waiting for socket event (%d)",
+                              pPVar7[0x70].base.name + 0x1c,
+                              *(undefined1 *)((int)&pPVar7[0x21a].field_48 + 1));
           }
         }
       }
     }
-    PVar1 = pPVar8[0xa869];
+    cVar1 = *(char *)((int)&pPVar7[0x21a].field_48 + 1);
     in_ECX = local_a4;
   } while( true );
 }
@@ -4454,7 +4581,7 @@ LAB_006663c4:
 void __thiscall Netlib::PortAddress::ctor_dtor(PortAddress *this,int *param_2,undefined4 *param_3)
 
 {
-  PortAddress PVar1;
+  undefined1 uVar1;
   uint uVar2;
   int iVar3;
   undefined4 uVar4;
@@ -4486,17 +4613,17 @@ void __thiscall Netlib::PortAddress::ctor_dtor(PortAddress *this,int *param_2,un
   local_10 = DAT_01106d90 ^ (uint)&uStack_90;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_30 + -0x70);
   ExceptionList = &local_c;
-  *(undefined4 *)(this + 0xa7fc) = *param_3;
+  *(undefined4 *)(this[0x219].base.name + 0x28) = *param_3;
   puVar7 = DAT_01540570;
   bVar9 = false;
   if ((*param_2 == DAT_010f55f0) && (param_2[1] == DAT_010f55f4)) {
-    PVar1 = (PortAddress)0x1;
+    uVar1 = 1;
   }
   else {
-    PVar1 = (PortAddress)0x0;
+    uVar1 = 0;
   }
   bVar8 = DAT_01540570 == (undefined *)0x0;
-  this[0xa866] = PVar1;
+  *(undefined1 *)((int)&this[0x21a].field_44 + 2) = uVar1;
   if (bVar8) {
     FUN_00633280(uVar2);
     w_EnterCriticalSection();
@@ -4514,18 +4641,19 @@ void __thiscall Netlib::PortAddress::ctor_dtor(PortAddress *this,int *param_2,un
     ::w_LeaveCriticalSection();
   }
   if (*(int *)(*(int *)(puVar7 + 4) + 0x20c) <= *(int *)(puVar7 + 8)) {
-    Log_FormatMessage(puVar7,"%s: opening (%d)",this + 0x2320,this[0xa869]);
+    Log_FormatMessage(puVar7,"%s: opening (%d)",this[0x70].base.name + 0x1c,
+                      *(undefined1 *)((int)&this[0x21a].field_48 + 1));
   }
   puVar7 = DAT_015404bc;
-  if (this[0xa866] != (PortAddress)0x0) {
+  if (*(char *)((int)&this[0x21a].field_44 + 2) != '\0') {
     iVar3 = param_2[1];
     bVar9 = DAT_015404bc == (undefined *)0x0;
-    *(int *)(this + 0xa848) = *param_2;
-    *(int *)(this + 0xa84c) = iVar3;
-    this[0xa804] = (PortAddress)0x0;
-    *(uint *)(this + 0xa844) = DAT_010f55fc;
-    this[0xa804] = (PortAddress)0x0;
-    this[0xa869] = (PortAddress)0x1;
+    *(int *)(this[0x21a].base.name + 0x24) = *param_2;
+    *(int *)(this[0x21a].base.name + 0x28) = iVar3;
+    this[0x219].base.name[0x30] = '\0';
+    *(uint *)(this[0x21a].base.name + 0x20) = DAT_010f55fc;
+    this[0x219].base.name[0x30] = '\0';
+    *(undefined1 *)((int)&this[0x21a].field_48 + 1) = 1;
     if (bVar9) {
       FUN_00633280(uVar2);
       w_EnterCriticalSection();
@@ -4543,8 +4671,9 @@ void __thiscall Netlib::PortAddress::ctor_dtor(PortAddress *this,int *param_2,un
       ::w_LeaveCriticalSection();
     }
     if (*(int *)(*(int *)(puVar7 + 4) + 0x20c) <= *(int *)(puVar7 + 8)) {
-      Log_FormatMessage(puVar7,"%s: open loop back, no reader writer is needed (%d)",this + 0x2320,
-                        this[0xa869]);
+      Log_FormatMessage(puVar7,"%s: open loop back, no reader writer is needed (%d)",
+                        this[0x70].base.name + 0x1c,*(undefined1 *)((int)&this[0x21a].field_48 + 1))
+      ;
     }
 LAB_00666a0b:
     puVar7 = DAT_0154051c;
@@ -4565,16 +4694,16 @@ LAB_00666a0b:
       ::w_LeaveCriticalSection();
     }
     if (*(int *)(*(int *)(puVar7 + 4) + 0x20c) <= *(int *)(puVar7 + 8)) {
-      if (this[0xa804] == (PortAddress)0x0) {
-        (*(code *)**(undefined4 **)(this + 0xa800))();
+      if (this[0x219].base.name[0x30] == '\0') {
+        (*(code *)**(undefined4 **)(this[0x219].base.name + 0x2c))();
       }
-      Log_FormatMessage(puVar7,"opened sprocket at %s",this + 0xa804);
+      Log_FormatMessage(puVar7,"opened sprocket at %s",this[0x219].base.name + 0x30);
     }
-    this[0xa864] = (PortAddress)0x1;
+    *(undefined1 *)&this[0x21a].field_44 = 1;
     goto LAB_00666dba;
   }
   iVar3 = Ordinal_29();
-  *(int *)(this + 43000) = iVar3;
+  *(int *)(this[0x219].base.name + 0x24) = iVar3;
   if (iVar3 == 0) {
     puVar7 = DAT_0154055c;
     if (DAT_0154055c == (undefined *)0x0) {
@@ -4603,15 +4732,15 @@ LAB_006668aa:
     bVar9 = true;
   }
   else {
-    if (this[0xa865] == (PortAddress)0x0) {
+    if (*(char *)((int)&this[0x21a].field_44 + 1) == '\0') {
       iVar3 = Ordinal_3(2,2,0xfe);
-      this[0xa867] = (PortAddress)0x1;
+      *(undefined1 *)((int)&this[0x21a].field_44 + 3) = 1;
     }
     else {
       iVar3 = Ordinal_3(2,2,0x11);
-      this[0xa867] = (PortAddress)0x0;
+      *(undefined1 *)((int)&this[0x21a].field_44 + 3) = 0;
     }
-    *(int *)(this + 0xa7f0) = iVar3;
+    *(int *)(this[0x219].base.name + 0x1c) = iVar3;
     if (iVar3 == -1) {
       puVar7 = DAT_0154054c;
       if (DAT_0154054c == (undefined *)0x0) {
@@ -4637,7 +4766,7 @@ LAB_006668aa:
       }
       goto LAB_006668aa;
     }
-    if (this[0xa865] != (PortAddress)0x0) {
+    if (*(char *)((int)&this[0x21a].field_44 + 1) != '\0') {
       uStack_8c = 1;
       iVar3 = Ordinal_7(iVar3,0xffff,4,&uStack_8c,4);
       if (iVar3 == -1) {
@@ -4674,25 +4803,25 @@ LAB_006668aa:
   iStack_34 = -0x80000000;
   if (bVar9) {
 LAB_006669f9:
-    this[0xa869] = (PortAddress)0x1;
+    *(undefined1 *)((int)&this[0x21a].field_48 + 1) = 1;
   }
   else {
     iStack_38 = *param_2;
     iStack_34 = param_2[1];
-    if (this[0xa865] == (PortAddress)0x0) {
+    if (*(char *)((int)&this[0x21a].field_44 + 1) == '\0') {
       uStack_3c = DAT_010f55fc;
     }
     else {
-      uStack_3c = *(uint *)(this + 0xa7fc);
+      uStack_3c = *(uint *)(this[0x219].base.name + 0x28);
     }
     iVar3 = 0;
     while( true ) {
       uStack_7c = 0;
       Net_FillSockAddr(auStack_30);
-      iVar5 = Ordinal_11(*(undefined4 *)(this + 0xa7f0),auStack_30,0x10);
+      iVar5 = Ordinal_11(*(undefined4 *)(this[0x219].base.name + 0x1c),auStack_30,0x10);
       if (iVar5 != -1) break;
-      if (((this[0xa865] != (PortAddress)0x0) || (iVar5 = Ordinal_27(), iVar5 != 0x2740)) ||
-         (iVar3 = iVar3 + 1, 9 < iVar3)) {
+      if (((*(char *)((int)&this[0x21a].field_44 + 1) != '\0') ||
+          (iVar5 = Ordinal_27(), iVar5 != 0x2740)) || (iVar3 = iVar3 + 1, 9 < iVar3)) {
         puVar7 = DAT_0154052c;
         if (DAT_0154052c == (undefined *)0x0) {
           FUN_00633280();
@@ -4718,7 +4847,7 @@ LAB_006669f9:
       uStack_3c = uStack_3c + 1 & 0xffff;
     }
     uStack_88 = 0x10;
-    iVar3 = Ordinal_9(*(undefined4 *)(this + 0xa7f0),auStack_20,&uStack_88);
+    iVar3 = Ordinal_9(*(undefined4 *)(this[0x219].base.name + 0x1c),auStack_20,&uStack_88);
     if (iVar3 == -1) {
       puVar7 = DAT_0154050c;
       if (DAT_0154050c == (undefined *)0x0) {
@@ -4745,12 +4874,12 @@ LAB_006669ee:
       }
       goto LAB_006669f9;
     }
-    this[0xa804] = (PortAddress)0x0;
-    *(uint *)(this + 0xa844) = uStack_3c;
-    *(int *)(this + 0xa848) = iStack_38;
-    *(int *)(this + 0xa84c) = iStack_34;
+    this[0x219].base.name[0x30] = '\0';
+    *(uint *)(this[0x21a].base.name + 0x20) = uStack_3c;
+    *(int *)(this[0x21a].base.name + 0x24) = iStack_38;
+    *(int *)(this[0x21a].base.name + 0x28) = iStack_34;
     uStack_84 = 1;
-    iVar3 = Ordinal_6(*(undefined4 *)(this + 0xa7f0),0x8004667e,&uStack_84);
+    iVar3 = Ordinal_6(*(undefined4 *)(this[0x219].base.name + 0x1c),0x8004667e,&uStack_84);
     if (iVar3 == -1) {
       puVar7 = DAT_015404fc;
       if (DAT_015404fc == (undefined *)0x0) {
@@ -4776,9 +4905,9 @@ LAB_006669ee:
       }
       goto LAB_006669f9;
     }
-    if (this[0xa865] != (PortAddress)0x0) {
+    if (*(char *)((int)&this[0x21a].field_44 + 1) != '\0') {
       uStack_90 = 1;
-      iVar3 = Ordinal_7(*(undefined4 *)(this + 0xa7f0),0xffff,0x20,&uStack_90,4);
+      iVar3 = Ordinal_7(*(undefined4 *)(this[0x219].base.name + 0x1c),0xffff,0x20,&uStack_90,4);
       if (iVar3 == -1) {
         puVar7 = DAT_015404ec;
         if (DAT_015404ec == (undefined *)0x0) {
@@ -4806,8 +4935,8 @@ LAB_006669ee:
       }
     }
     pvVar6 = CreateThread((LPSECURITY_ATTRIBUTES)0x0,0,(LPTHREAD_START_ROUTINE)&LAB_00666550,this,0,
-                          (LPDWORD)(this + 0xa7ec));
-    *(HANDLE *)(this + 0xa7e8) = pvVar6;
+                          (LPDWORD)(this[0x219].base.name + 0x18));
+    *(HANDLE *)(this[0x219].base.name + 0x14) = pvVar6;
     if (pvVar6 != (HANDLE)0x0) {
       puVar7 = DAT_015404cc;
       if (DAT_015404cc == (undefined *)0x0) {
@@ -4827,8 +4956,8 @@ LAB_006669ee:
         ::w_LeaveCriticalSection();
       }
       if (*(int *)(*(int *)(puVar7 + 4) + 0x20c) <= *(int *)(puVar7 + 8)) {
-        Log_FormatMessage(puVar7,"%s: reader writer thread created (%d)",this + 0x2320,this[0xa869])
-        ;
+        Log_FormatMessage(puVar7,"%s: reader writer thread created (%d)",this[0x70].base.name + 0x1c
+                          ,*(undefined1 *)((int)&this[0x21a].field_48 + 1));
       }
       goto LAB_00666a0b;
     }
@@ -4852,7 +4981,7 @@ LAB_006669ee:
     if (*(int *)(*(int *)(puVar7 + 4) + 0x20c) <= *(int *)(puVar7 + 8)) {
       Log_FormatMessage(puVar7,"failed to create thread");
     }
-    this[0xa869] = (PortAddress)0x1;
+    *(undefined1 *)((int)&this[0x21a].field_48 + 1) = 1;
   }
   Sprocket_CloseDebugThread();
 LAB_00666dba:
@@ -4901,20 +5030,23 @@ Net_FindFreePortSlot
   pPVar1 = (PortAddress *)(in_ECX + 0x10);
   do {
     if ((((pPVar3 != (PortAddress *)0x0) ||
-         ((pPVar1[0x97f8] == (PortAddress)0x0 && (pPVar3 = pPVar1, pPVar1 != (PortAddress *)0x0))))
-        || ((pPVar1[0x12ff8] == (PortAddress)0x0 &&
-            (pPVar3 = pPVar1 + 0x9800, pPVar3 != (PortAddress *)0x0)))) ||
-       ((((pPVar1[0x1c7f8] == (PortAddress)0x0 &&
-          (pPVar3 = pPVar1 + 0x13000, pPVar3 != (PortAddress *)0x0)) ||
-         ((pPVar1[0x25ff8] == (PortAddress)0x0 &&
-          (pPVar3 = pPVar1 + 0x1c800, pPVar3 != (PortAddress *)0x0)))) ||
-        ((pPVar1[0x2f7f8] == (PortAddress)0x0 &&
-         (pPVar3 = pPVar1 + 0x26000, pPVar3 != (PortAddress *)0x0)))))) goto LAB_006670c7;
-    if (pPVar1[0x38ff8] == (PortAddress)0x0) {
-      pPVar3 = pPVar1 + 0x2f800;
+         ((pPVar1[0x1e6].base.name[0x14] == '\0' && (pPVar3 = pPVar1, pPVar1 != (PortAddress *)0x0))
+         )) || ((pPVar1[0x3cc].base.name[0x34] == '\0' &&
+                (pPVar3 = (PortAddress *)(pPVar1[0x1e6].base.name + 0x1c),
+                pPVar3 != (PortAddress *)0x0)))) ||
+       ((((pPVar1[0x5b3].base.name[4] == '\0' &&
+          (pPVar3 = (PortAddress *)(pPVar1[0x3cc].base.name + 0x3c), pPVar3 != (PortAddress *)0x0))
+         || ((pPVar1[0x799].base.name[0x24] == '\0' &&
+             (pPVar3 = (PortAddress *)(pPVar1[0x5b3].base.name + 0xc), pPVar3 != (PortAddress *)0x0)
+             ))) ||
+        (((char)pPVar1[0x97f].field_48 == '\0' &&
+         (pPVar3 = (PortAddress *)(pPVar1[0x799].base.name + 0x2c), pPVar3 != (PortAddress *)0x0))))
+       )) goto LAB_006670c7;
+    if (pPVar1[0xb66].base.name[0x14] == '\0') {
+      pPVar3 = pPVar1 + 0x980;
     }
     iVar2 = iVar2 + 6;
-    pPVar1 = pPVar1 + 0x39000;
+    pPVar1 = (PortAddress *)(pPVar1[0xb66].base.name + 0x1c);
   } while (iVar2 < 0x12);
   if (pPVar3 != (PortAddress *)0x0) {
 LAB_006670c7:
@@ -4957,13 +5089,13 @@ void PortAddr_Init(void)
   pPVar1 = (PortAddress *)(in_ECX + 0x10);
   iVar2 = 0x12;
   do {
-    if (pPVar1[0x97f8] != (PortAddress)0x0) {
-      if (*(int *)(pPVar1 + 0x174) == 0) {
+    if (pPVar1[0x1e6].base.name[0x14] != '\0') {
+      if (*(int *)(pPVar1[4].base.name + 0x30) == 0) {
         Net_StopConduit(0x11);
       }
       Netlib::PortAddress::ctor_dtor(pPVar1);
     }
-    pPVar1 = pPVar1 + 0x9800;
+    pPVar1 = (PortAddress *)(pPVar1[0x1e6].base.name + 0x1c);
     iVar2 = iVar2 + -1;
   } while (iVar2 != 0);
   *(undefined4 *)(in_ECX + 0xab014) = 0;
@@ -4980,16 +5112,16 @@ void __thiscall Netlib::PortAddress::ctor_dtor(PortAddress *this)
 {
   PortAddress *pPVar1;
   bool bVar2;
-  PortAddress *pPVar3;
+  uint *puVar3;
   char cVar4;
   uint uVar5;
   int *piVar6;
   int iVar7;
   int iVar8;
-  PortAddress *pPVar9;
+  uint *puVar9;
   undefined4 uVar10;
   undefined1 auStack_7a [2];
-  PortAddress *local_78 [2];
+  uint *local_78 [2];
   int local_70;
   undefined4 uStack_6c;
   int aiStack_68 [2];
@@ -5008,37 +5140,37 @@ void __thiscall Netlib::PortAddress::ctor_dtor(PortAddress *this)
   local_c = ExceptionList;
   uVar5 = DAT_01106d90 ^ (uint)(auStack_7a + -0x12);
   ExceptionList = &local_c;
-  local_78[0] = this + 0x184;
+  local_78[0] = &this[4].field_44;
   bVar2 = false;
   local_70 = 0x12;
   do {
-    pPVar3 = local_78[0];
-    pPVar1 = local_78[0] + -0x174;
-    pPVar9 = local_78[0];
-    if ((local_78[0][0x9684] != (PortAddress)0x0) && (*(int *)local_78[0] == 0)) {
+    puVar3 = local_78[0];
+    pPVar1 = (PortAddress *)(local_78[0] + -0x5d);
+    puVar9 = local_78[0];
+    if (((char)local_78[0][0x25a1] != '\0') && (*local_78[0] == 0)) {
       do {
-        pPVar9 = local_78[0];
+        puVar9 = local_78[0];
         if ((bVar2) ||
-           ((Net_UpdateTimedStep(uVar5), *(int *)pPVar9 != 0 ||
-            (cVar4 = Obj_IsBusyFlags(), cVar4 == '\0')))) goto LAB_006674a0;
+           ((Net_UpdateTimedStep(uVar5), *puVar9 != 0 || (cVar4 = Obj_IsBusyFlags(), cVar4 == '\0'))
+           )) goto LAB_006674a0;
         pPStack_60 = (PortAddress *)(**(code **)(*DAT_0153caa8 + 0xc))(0x180,5);
         uStack_4 = 0;
         if (pPStack_60 == (PortAddress *)0x0) {
           piVar6 = (int *)0x0;
         }
         else {
-          uStack_6c = CONCAT31(uStack_6c._1_3_,*(undefined1 *)(*(int *)this + 0xa867));
-          piVar6 = (int *)ctor_dtor(pPStack_60,*(int *)(pPVar3 + 0x3b4),uStack_6c);
+          uStack_6c = CONCAT31(uStack_6c._1_3_,*(undefined1 *)((int)(this->base).vftable + 0xa867));
+          piVar6 = (int *)ctor_dtor(pPStack_60,puVar3[0xed],uStack_6c);
         }
         uStack_4 = 0xffffffff;
         if (piVar6 == (int *)0x0) {
           bVar2 = true;
         }
         else {
-          if ((this[0xab018] != (PortAddress)0x0) && (pPVar3[0x9685] == (PortAddress)0x0)) {
+          if ((this[0x2233].base.name[0x24] != '\0') && (*(char *)((int)puVar3 + 0x9685) == '\0')) {
             *(undefined1 *)(piVar6 + 0xd) = 1;
           }
-          if ((this[0xab019] != (PortAddress)0x0) && (pPVar3[0x9685] == (PortAddress)0x0)) {
+          if ((this[0x2233].base.name[0x25] != '\0') && (*(char *)((int)puVar3 + 0x9685) == '\0')) {
             *(undefined1 *)((int)piVar6 + 0x35) = 1;
           }
           (**(code **)(*piVar6 + 0xc))(0);
@@ -5049,9 +5181,9 @@ void __thiscall Netlib::PortAddress::ctor_dtor(PortAddress *this)
           else {
             Wrap_Dispatch_0065d700_8(local_78);
           }
-          uStack_6c = *(undefined4 *)(this + 4);
+          uStack_6c = *(undefined4 *)(this->base).name;
           Wrap_0065d700_Arg3(&uStack_6c);
-          aiStack_68[0] = *(int *)(pPVar3 + -0x20);
+          aiStack_68[0] = puVar3[-8];
           Wrap_0065d700_Arg3(aiStack_68);
           ctor_dtor(pPVar1,piVar6);
           (**(code **)(*piVar6 + 0x10))();
@@ -5060,21 +5192,21 @@ void __thiscall Netlib::PortAddress::ctor_dtor(PortAddress *this)
           iVar7 = Const_Return0x2C(1);
           iVar7 = iVar7 * 8;
           iVar8 = Class_GetAlignedBytes(iVar7);
-          Netlib_AccumulateDeltas(pPVar3 + 0x3f8,iVar8 * 8,iVar7,uVar10);
-          iStack_18 = *(int *)(pPVar3 + -0x14);
-          iStack_10 = *(int *)(pPVar3 + -0x18);
-          iStack_14 = *(int *)(pPVar3 + -0x1c);
+          Netlib_AccumulateDeltas(puVar3 + 0xfe,iVar8 * 8,iVar7,uVar10);
+          iStack_18 = puVar3[-5];
+          iStack_10 = puVar3[-6];
+          iStack_14 = puVar3[-7];
           uStack_58 = 0;
           ppuStack_5c = vftable;
           Obj_CopyRecordAndFields(&ppuStack_5c);
-          Net_EnqueuePacketForSend(piVar6,pPVar3[0x9685]);
-          if (pPVar3[0x9685] == (PortAddress)0x0) break;
+          Net_EnqueuePacketForSend(piVar6,*(undefined1 *)((int)puVar3 + 0x9685));
+          if (*(char *)((int)puVar3 + 0x9685) == '\0') break;
         }
-      } while (*(int *)local_78[0] == 0);
-      pPVar9 = local_78[0];
+      } while (*local_78[0] == 0);
+      puVar9 = local_78[0];
     }
 LAB_006674a0:
-    local_78[0] = pPVar9 + 0x9800;
+    local_78[0] = puVar9 + 0x2600;
     local_70 = local_70 + -1;
     if (local_70 == 0) {
       ExceptionList = local_c;
@@ -5315,7 +5447,7 @@ void __thiscall Netlib::Message::vf01(Message *this,int param_2)
 {
   undefined4 local_4;
   
-  local_4 = *(undefined4 *)(*(int *)(this + 4) + 4);
+  local_4 = *(undefined4 *)((int)this->field_04 + 4);
   if (*(int *)(param_2 + 4) == 2) {
     Class_ZeroAndInit8(&local_4);
     return;
@@ -5440,17 +5572,17 @@ void __thiscall Netlib::MessengerMessage::vf04(MessengerMessage *this,int param_
   int *piVar1;
   
   if (*(int *)(param_2 + 4) == 2) {
-    *(undefined4 *)(this + 8) = *(undefined4 *)(param_2 + 0x38);
-    *(undefined4 *)(this + 0xc) = *(undefined4 *)(param_2 + 0x3c);
-    *(undefined4 *)(this + 0x10) = *(undefined4 *)(param_2 + 0x40);
-    *(undefined4 *)(this + 0x14) = *(undefined4 *)(param_2 + 0x44);
-    this[0x1c] = (MessengerMessage)0x0;
-    *(undefined4 *)(this + 0x5c) = *(undefined4 *)(param_2 + 0xec);
-    *(undefined4 *)(this + 0x60) = *(undefined4 *)(param_2 + 0xf0);
-    *(undefined4 *)(this + 100) = *(undefined4 *)(param_2 + 0xf4);
+    this->field_08 = *(uint *)(param_2 + 0x38);
+    this->field_0c = *(uint *)(param_2 + 0x3c);
+    this->field_10 = *(uint *)(param_2 + 0x40);
+    this->field_14 = *(uint *)(param_2 + 0x44);
+    (this->portAddress_18).base.name[0] = '\0';
+    (this->portAddress_18).field_44 = *(uint *)(param_2 + 0xec);
+    (this->portAddress_18).field_48 = *(uint *)(param_2 + 0xf0);
+    (this->portAddress_18).field_4c = *(uint *)(param_2 + 0xf4);
   }
   piVar1 = (int *)(param_2 + 4);
-  param_2 = *(undefined4 *)(*(int *)(this + 4) + 4);
+  param_2 = *(undefined4 *)((int)(this->base).field_04 + 4);
   if (*piVar1 == 2) {
     Class_ZeroAndInit8(&param_2);
     return;
@@ -5550,35 +5682,35 @@ void __thiscall Netlib::Moniker::ctor_dtor(Moniker *this,undefined4 *param_2)
 {
   undefined4 *puVar1;
   int iVar2;
-  Moniker *pMVar3;
+  char *pcVar3;
   
-  *(undefined4 *)this = *param_2;
-  *(undefined4 *)(this + 4) = param_2[1];
+  this->vftable = (void *)*param_2;
+  *(undefined4 *)this->name = param_2[1];
   if (param_2 == (undefined4 *)0xfffffff8) {
     puVar1 = (undefined4 *)0x0;
   }
   else {
     puVar1 = param_2 + 0x14;
   }
-  *(undefined4 *)(this + 0x50) = *puVar1;
-  *(undefined4 *)(this + 0x54) = puVar1[1];
-  *(undefined ***)(this + 8) = vftable;
+  *(undefined4 *)(this[1].name + 8) = *puVar1;
+  *(undefined4 *)(this[1].name + 0xc) = puVar1[1];
+  *(undefined ***)(this->name + 4) = vftable;
   puVar1 = param_2 + 3;
-  pMVar3 = this + 0xc;
+  pcVar3 = this->name + 8;
   for (iVar2 = 0x10; iVar2 != 0; iVar2 = iVar2 + -1) {
-    *(undefined4 *)pMVar3 = *puVar1;
+    *(undefined4 *)pcVar3 = *puVar1;
     puVar1 = puVar1 + 1;
-    pMVar3 = pMVar3 + 4;
+    pcVar3 = pcVar3 + 4;
   }
-  *(undefined ***)(this + 8) = UserIdentifier::vftable;
-  *(undefined8 *)(this + 0x58) = *(undefined8 *)(param_2 + 0x16);
-  *(undefined4 *)(this + 0x60) = param_2[0x18];
+  *(undefined ***)(this->name + 4) = UserIdentifier::vftable;
+  *(undefined8 *)(this[1].name + 0x10) = *(undefined8 *)(param_2 + 0x16);
+  *(undefined4 *)(this[1].name + 0x18) = param_2[0x18];
   puVar1 = param_2 + 0x1a;
-  pMVar3 = this + 0x68;
+  pcVar3 = this[1].name + 0x20;
   for (iVar2 = 0x18; iVar2 != 0; iVar2 = iVar2 + -1) {
-    *(undefined4 *)pMVar3 = *puVar1;
+    *(undefined4 *)pcVar3 = *puVar1;
     puVar1 = puVar1 + 1;
-    pMVar3 = pMVar3 + 4;
+    pcVar3 = pcVar3 + 4;
   }
   return;
 }
@@ -5627,23 +5759,60 @@ undefined1 Obj_IsIdle(void)
 void __thiscall Netlib::UserIdentifier::ctor_dtor(UserIdentifier *this)
 
 {
-  *(undefined4 *)this = 0;
-  this[0xc] = (UserIdentifier)0x0;
-  *(undefined ***)(this + 8) = vftable;
-  *(undefined4 *)(this + 0x50) = 0;
-  *(undefined4 *)(this + 4) = 0xffff0000;
-  *(UserIdentifier **)(this + 200) = this + 0xd0;
-  *(undefined4 *)(this + 0xcc) = 0;
-  *(undefined4 *)(this + 0x54) = 0x80000000;
-  *(undefined4 *)(this + 0xd0) = 0;
-  this[0xdc] = (UserIdentifier)0x0;
-  *(undefined ***)(this + 0xd8) = vftable;
-  *(undefined4 *)(this + 0x124) = 0x80000000;
-  *(undefined4 *)(this + 0x120) = 0;
-  *(undefined4 *)(this + 0xd4) = 0xffff0000;
-  *(undefined4 *)(this + 0x198) = 0;
-  *(UserIdentifier **)(this + 0x19c) = this;
-  *(undefined4 *)(this + 0x1a0) = 0;
+  char *pcVar1;
+  UserIdentifier *pUVar2;
+  
+  (this->base).vftable = (void *)0x0;
+  (this->base).name[8] = '\0';
+  *(undefined ***)((this->base).name + 4) = vftable;
+  pcVar1 = this[2].base.name + 0x2c;
+  this[1].base.vftable = (void *)0x0;
+  (this->base).name[0] = '\0';
+  (this->base).name[1] = '\0';
+  (this->base).name[2] = -1;
+  (this->base).name[3] = -1;
+  *(char **)(this[2].base.name + 0x24) = pcVar1;
+  pUVar2 = this + 2;
+  (pUVar2->base).name[0x28] = '\0';
+  (pUVar2->base).name[0x29] = '\0';
+  (pUVar2->base).name[0x2a] = '\0';
+  (pUVar2->base).name[0x2b] = '\0';
+  this[1].base.name[0] = '\0';
+  this[1].base.name[1] = '\0';
+  this[1].base.name[2] = '\0';
+  this[1].base.name[3] = -0x80;
+  pcVar1[0] = '\0';
+  pcVar1[1] = '\0';
+  pcVar1[2] = '\0';
+  pcVar1[3] = '\0';
+  this[2].base.name[0x38] = '\0';
+  *(undefined ***)(this[2].base.name + 0x34) = vftable;
+  pUVar2 = this + 3;
+  (pUVar2->base).name[0x30] = '\0';
+  (pUVar2->base).name[0x31] = '\0';
+  (pUVar2->base).name[0x32] = '\0';
+  (pUVar2->base).name[0x33] = -0x80;
+  pUVar2 = this + 3;
+  (pUVar2->base).name[0x2c] = '\0';
+  (pUVar2->base).name[0x2d] = '\0';
+  (pUVar2->base).name[0x2e] = '\0';
+  (pUVar2->base).name[0x2f] = '\0';
+  pUVar2 = this + 2;
+  (pUVar2->base).name[0x30] = '\0';
+  (pUVar2->base).name[0x31] = '\0';
+  (pUVar2->base).name[0x32] = -1;
+  (pUVar2->base).name[0x33] = -1;
+  pUVar2 = this + 5;
+  (pUVar2->base).name[4] = '\0';
+  (pUVar2->base).name[5] = '\0';
+  (pUVar2->base).name[6] = '\0';
+  (pUVar2->base).name[7] = '\0';
+  *(UserIdentifier **)(this[5].base.name + 8) = this;
+  this = this + 5;
+  (this->base).name[0xc] = '\0';
+  (this->base).name[0xd] = '\0';
+  (this->base).name[0xe] = '\0';
+  (this->base).name[0xf] = '\0';
   return;
 }
 
@@ -5656,22 +5825,22 @@ void __thiscall Netlib::UserIdentifier::ctor_dtor(UserIdentifier *this)
 void Netlib_AddMonikerNode(void)
 
 {
-  int iVar1;
+  void *pvVar1;
   Moniker *pMVar2;
   int in_ECX;
   undefined4 unaff_EBX;
   
-  iVar1 = *(int *)(in_ECX + 0x19c);
+  pvVar1 = *(void **)(in_ECX + 0x19c);
   pMVar2 = (Moniker *)(**(code **)(*DAT_0153caa8 + 0xc))(0xd0,0x18);
   if (pMVar2 == (Moniker *)0x0) {
     pMVar2 = (Moniker *)0x0;
   }
   else {
     Netlib::Moniker::ctor_dtor(pMVar2,unaff_EBX);
-    *(int *)(pMVar2 + 200) = in_ECX + 0xd0;
-    *(int *)(pMVar2 + 0xcc) = iVar1;
+    *(int *)(pMVar2[2].name + 0x3c) = in_ECX + 0xd0;
+    pMVar2[3].vftable = pvVar1;
   }
-  *(Moniker **)(iVar1 + 200) = pMVar2;
+  *(Moniker **)((int)pvVar1 + 200) = pMVar2;
   *(Moniker **)(in_ECX + 0x19c) = pMVar2;
   *(int *)(in_ECX + 0x1a0) = *(int *)(in_ECX + 0x1a0) + 1;
   return;
@@ -5761,7 +5930,7 @@ Netlib::UserIdentifier::ctor_dtor
   uint local_4;
   
   local_4 = DAT_01106d90 ^ (uint)&local_cc;
-  local_cc = *(undefined4 *)(this + 0x28);
+  local_cc = *(undefined4 *)((this->base).name + 0x24);
   local_c4 = vftable;
   local_c8 = 0xffff0000;
   if (param_2 == 0) {
@@ -5809,7 +5978,7 @@ void Netlib_UpdateSkillEntry(void)
   undefined *puVar4;
   undefined4 local_e0;
   undefined1 local_dc [4];
-  Moniker local_d8 [80];
+  Moniker local_d8;
   undefined4 local_88;
   undefined4 local_84;
   undefined8 local_80;
@@ -5841,7 +6010,7 @@ void Netlib_UpdateSkillEntry(void)
   if (in_ECX[4] == '\0') {
     if (*(int *)(in_ECX + 0x1d0) == 0) goto LAB_00668712;
     uVar3 = *(undefined4 *)(in_ECX + 0xf8);
-    Netlib::Moniker::ctor_dtor(local_d8,uVar3);
+    Netlib::Moniker::ctor_dtor(&local_d8,uVar3);
     List_UnlinkFreeNode(local_dc,uVar3);
     *(undefined8 *)(in_ECX + 0x1e4) = local_80;
     puVar4 = DAT_015405c8;
@@ -7663,14 +7832,14 @@ MessagePipe * __thiscall Netlib::MessagePipe::ctor_dtor(MessagePipe *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStackY_a0 + 0x84);
   ExceptionList = &local_c;
-  this[4] = (MessagePipe)0x0;
-  *(undefined ***)this = vftable;
+  (this->base).name[0] = '\0';
+  (this->base).vftable = vftable;
   Bounds_ResetToInvalid(uVar1);
   local_4 = 0;
   Obj_InitNegInfSentinels();
-  *(MessagePipe **)(this + 0x48) = this;
-  *(MessagePipe **)(this + 0x4068) = this;
-  this[0x807c] = (MessagePipe)0x0;
+  *(MessagePipe **)&this->field_0x48 = this;
+  this->self_4068 = this;
+  this->field_807c = 0;
   ExceptionList = local_c;
   return this;
 }
@@ -7692,7 +7861,7 @@ void __thiscall Netlib::MessagePipe::ctor_dtor(MessagePipe *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).vftable = vftable;
   local_4 = 0;
   Wrap_PipeInboundStop2(uVar1);
   local_4 = 0xffffffff;
@@ -7879,22 +8048,22 @@ void Stub_NoOpB(void)
 void __thiscall Netlib::GameDataPipe::ctor_dtor(GameDataPipe *this)
 
 {
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 4) = 0;
-  this[8] = (GameDataPipe)0x0;
+  this->vftable = vftable;
+  this->field_04 = 0;
+  this->field_08 = false;
   return;
 }
 
 
 
-// 0066a6f0  Netlib::GameDataPipe::vf07
+// 0066a6f0  Netlib::GameDataPipe::SetData
 
-void __thiscall Netlib::GameDataPipe::vf07(GameDataPipe *this,undefined4 param_2,undefined4 param_3)
+void __thiscall Netlib::GameDataPipe::SetData(GameDataPipe *this,uint param_2,uint param_3)
 
 {
-  *(undefined4 *)(this + 4) = param_3;
-  *(undefined4 *)(this + 0xc) = param_2;
-  this[8] = (GameDataPipe)0x1;
+  this->field_04 = param_3;
+  this->field_0c = param_2;
+  this->field_08 = true;
   return;
 }
 
@@ -7905,9 +8074,9 @@ void __thiscall Netlib::GameDataPipe::vf07(GameDataPipe *this,undefined4 param_2
 void __thiscall Netlib::GameDataPipe::vf08(GameDataPipe *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  this[8] = (GameDataPipe)0x0;
+  this->field_04 = 0;
+  this->field_0c = 0;
+  this->field_08 = false;
   return;
 }
 
@@ -7918,14 +8087,14 @@ void __thiscall Netlib::GameDataPipe::vf08(GameDataPipe *this)
 void __thiscall Netlib::VoiceDataPipe::ctor_dtor(VoiceDataPipe *this)
 
 {
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x1c) = 0;
-  this[0x18] = (VoiceDataPipe)0x0;
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
+  this->vftable = vftable;
+  this->field_1c = 0;
+  this->flag_18 = false;
+  this->buf_04 = (void *)0x0;
+  this->field_08 = 0;
+  this->field_0c = 0;
+  this->buf_10 = (void *)0x0;
+  this->field_14 = 0;
   return;
 }
 
@@ -7936,9 +8105,9 @@ void __thiscall Netlib::VoiceDataPipe::ctor_dtor(VoiceDataPipe *this)
 void __thiscall Netlib::VoiceDataPipe::vf0B(VoiceDataPipe *this)
 
 {
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  this[0x18] = (VoiceDataPipe)0x0;
+  this->field_1c = 0;
+  this[1].vftable = (void *)0x0;
+  this->flag_18 = false;
   return;
 }
 
@@ -7949,7 +8118,7 @@ void __thiscall Netlib::VoiceDataPipe::vf0B(VoiceDataPipe *this)
 bool __thiscall Netlib::VoiceDataPipe::vf02(VoiceDataPipe *this)
 
 {
-  return *(int *)(this + 0xc) != 0;
+  return this->field_0c != 0;
 }
 
 
@@ -7987,12 +8156,11 @@ bool Net_SerializeAndSendBitstream(int *param_1)
   undefined1 auStack_72 [6];
   undefined4 *puStack_5c;
   uint local_58;
-  int iStack_54;
+  void *pvStack_54;
   uint uStack_50;
   undefined1 *puStack_4c;
-  Bitstream aBStack_48 [4];
-  Bitstream local_44 [4];
-  int iStack_40;
+  undefined1 auStack_48 [8];
+  void *pvStack_40;
   int iStack_30;
   void *pvStack_10;
   void *local_c;
@@ -8003,14 +8171,14 @@ bool Net_SerializeAndSendBitstream(int *param_1)
   puStack_8 = &LAB_00e45f00;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  Netlib::Bitstream::ctor_dtor(local_44,0x4000);
+  Netlib::Bitstream::ctor_dtor((Bitstream *)(auStack_48 + 4),0x4000);
   local_4 = 0;
-  Netlib::Bitstream::vf03(local_44);
+  Netlib::Bitstream::vf03((Bitstream *)(auStack_48 + 4));
   (**(code **)(*param_1 + 4))();
-  Netlib::Bitstream::vf04(aBStack_48);
+  Netlib::Bitstream::vf04((Bitstream *)auStack_48);
   iVar5 = *(int *)(in_ECX[0x201e] + 0x174);
   uVar1 = iStack_30 + 7U >> 3;
-  iStack_54 = iStack_40;
+  pvStack_54 = pvStack_40;
   puVar7 = DAT_017b7764;
   while( true ) {
     DAT_017b7764 = puVar7;
@@ -8024,7 +8192,7 @@ bool Net_SerializeAndSendBitstream(int *param_1)
         puVar4 = &uStack_50;
       }
       uVar1 = *puVar4;
-      iVar5 = OutboundFragment_Alloc(iStack_54);
+      iVar5 = OutboundFragment_Alloc(pvStack_54);
       in_ECX = puStack_5c;
       if (iVar5 == 0) {
         puVar7 = DAT_017b7784;
@@ -8051,7 +8219,7 @@ bool Net_SerializeAndSendBitstream(int *param_1)
         Net_StopConduit();
       }
       else {
-        iStack_54 = iStack_54 + uVar1;
+        pvStack_54 = (void *)((int)pvStack_54 + uVar1);
         local_58 = local_58 - uVar1;
         if (local_58 == 0) {
           *(undefined1 *)(iVar5 + 4) = 1;
@@ -8141,7 +8309,7 @@ bool Net_SerializeAndSendBitstream(int *param_1)
     Log_FormatMessage(puVar7,"%s: message \'%s\' of size %u %s",puStack_5c + 1,uVar6);
   }
   puStack_8 = (undefined1 *)0xffffffff;
-  Netlib::Bitstream::ctor_dtor(aBStack_48);
+  Netlib::Bitstream::ctor_dtor((Bitstream *)auStack_48);
   ExceptionList = pvStack_10;
   return iVar5 == 0;
 }
@@ -8255,10 +8423,10 @@ void __thiscall Netlib::MessagePipe::vf00(MessagePipe *this)
   char *pcVar1;
   
   pcVar1 = "game";
-  if (*(int *)(*(int *)(*(int *)(this + 0x8078) + 0x4c) + 4) != 0) {
+  if (*(int *)(*(int *)((int)this->conduit_8078 + 0x4c) + 4) != 0) {
     pcVar1 = "party";
   }
-  w__vsnprintf_s(this,"PIPE#%s#%s",pcVar1,*(undefined4 *)(*(int *)(this + 0x8078) + 0x16c));
+  w__vsnprintf_s(this,"PIPE#%s#%s",pcVar1,*(undefined4 *)((int)this->conduit_8078 + 0x16c));
   return;
 }
 
@@ -8285,9 +8453,9 @@ undefined4 Obj_HasActiveSubobjFlag(void)
 void __thiscall Netlib::VoiceDataPipe::ctor_dtor(VoiceDataPipe *this)
 
 {
-  *(undefined ***)this = vftable;
-  (**(code **)(*DAT_0153caa8 + 0x10))(*(undefined4 *)(this + 0x10),0x69);
-  (**(code **)(*DAT_0153caa8 + 0x10))(*(undefined4 *)(this + 4),0x68);
+  this->vftable = vftable;
+  (**(code **)(*DAT_0153caa8 + 0x10))(this->buf_10,0x69);
+  (**(code **)(*DAT_0153caa8 + 0x10))(this->buf_04,0x68);
   return;
 }
 
@@ -8295,12 +8463,10 @@ void __thiscall Netlib::VoiceDataPipe::ctor_dtor(VoiceDataPipe *this)
 
 // 0066aed0  Netlib::VoiceDataPipe::vf0A
 
-void __thiscall
-Netlib::VoiceDataPipe::vf0A(VoiceDataPipe *this,undefined4 param_2,undefined4 param_3)
+void __thiscall Netlib::VoiceDataPipe::vf0A(VoiceDataPipe *this,void *param_2,uint param_3)
 
 {
   void *pvVar1;
-  undefined4 uVar2;
   void *local_c;
   undefined1 *puStack_8;
   undefined4 uStack_4;
@@ -8309,10 +8475,11 @@ Netlib::VoiceDataPipe::vf0A(VoiceDataPipe *this,undefined4 param_2,undefined4 pa
   puStack_8 = &LAB_00e45f6b;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  *(undefined4 *)(this + 0x1c) = param_3;
-  *(undefined4 *)(this + 0x20) = param_2;
-  this[0x18] = (VoiceDataPipe)0x1;
-  if (*(int *)(this + 0x10) == 0) {
+  pvVar1 = this->buf_10;
+  this->field_1c = param_3;
+  this[1].vftable = param_2;
+  this->flag_18 = true;
+  if (pvVar1 == (void *)0x0) {
     pvVar1 = (void *)(**(code **)(*DAT_0153caa8 + 0xc))();
     local_c = (void *)0x0;
     if (pvVar1 == (void *)0x0) {
@@ -8321,14 +8488,14 @@ Netlib::VoiceDataPipe::vf0A(VoiceDataPipe *this,undefined4 param_2,undefined4 pa
     else {
       _vector_constructor_iterator_(pvVar1,0x54,0x20,(_func_void_ptr_void_ptr *)&LAB_0066a7a0);
     }
-    *(undefined4 *)(this + 0x14) = 0xc80;
-    *(void **)(this + 4) = pvVar1;
+    this->field_14 = 0xc80;
+    this->buf_04 = pvVar1;
     local_c = (void *)0xffffffff;
-    uVar2 = (**(code **)(*DAT_0153caa8 + 0xc))(*(undefined4 *)(this + 0x14));
-    *(undefined4 *)(this + 0x10) = uVar2;
+    pvVar1 = (void *)(**(code **)(*DAT_0153caa8 + 0xc))(this->field_14);
+    this->buf_10 = pvVar1;
   }
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 8) = 0;
+  this->field_0c = 0;
+  this->field_08 = 0;
   ExceptionList = local_c;
   return;
 }
@@ -8340,13 +8507,13 @@ Netlib::VoiceDataPipe::vf0A(VoiceDataPipe *this,undefined4 param_2,undefined4 pa
 VoiceDataPipe * __thiscall Netlib::VoiceDataPipe::vf00(VoiceDataPipe *this)
 
 {
-  uint uVar1;
+  void *pvVar1;
   
-  *(undefined ***)this = vftable;
-  uVar1 = *(uint *)(this + 0x10);
-  (**(code **)(*DAT_0153caa8 + 0x10))(uVar1,0x69);
-  (**(code **)(*DAT_0153caa8 + 0x10))(*(undefined4 *)(this + 4),0x68);
-  if ((uVar1 & 1) != 0) {
+  this->vftable = vftable;
+  pvVar1 = this->buf_10;
+  (**(code **)(*DAT_0153caa8 + 0x10))(pvVar1,0x69);
+  (**(code **)(*DAT_0153caa8 + 0x10))(this->buf_04,0x68);
+  if (((uint)pvVar1 & 1) != 0) {
     Wrap_FreeWithAllocator(this);
   }
   return this;
@@ -8361,7 +8528,7 @@ Netlib::VoiceDataPipe::vf01
           (VoiceDataPipe *this,undefined4 param_2,int param_3,void *param_4,size_t param_5)
 
 {
-  int iVar1;
+  void *pvVar1;
   uint uVar2;
   int iVar3;
   undefined4 *puVar4;
@@ -8375,7 +8542,7 @@ Netlib::VoiceDataPipe::vf01
   puStack_8 = &LAB_00e45f9e;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  if (*(int *)(this + 0xc) == 0x20) {
+  if (this->field_0c == 0x20) {
     puVar5 = DAT_017b77d0;
     local_10 = this;
     if (DAT_017b77d0 == (undefined *)0x0) {
@@ -8395,38 +8562,38 @@ Netlib::VoiceDataPipe::vf01
       ::w_LeaveCriticalSection();
     }
     if (*(int *)(*(int *)(puVar5 + 4) + 0x20c) <= *(int *)(puVar5 + 8)) {
-      iVar1 = *(int *)(this + 0x20);
-      if (*(char *)(iVar1 + 0x4c) == '\0') {
-        (*(code *)**(undefined4 **)(iVar1 + 0x48))();
+      pvVar1 = this[1].vftable;
+      if (*(char *)((int)pvVar1 + 0x4c) == '\0') {
+        (*(code *)**(undefined4 **)((int)pvVar1 + 0x48))();
       }
       Log_FormatMessage(puVar5,
                         "Voice> VoiceDataPipe buffer size limit reached; throwing out old voice data intended for Client #%u [%s]"
-                        ,*(undefined4 *)(*(int *)(this + 0x20) + 0xdc),iVar1 + 0x4c);
+                        ,*(undefined4 *)((int)this[1].vftable + 0xdc),(int)pvVar1 + 0x4c);
     }
-    *(int *)(this + 0xc) = *(int *)(this + 0xc) + -1;
-    *(uint *)(this + 8) = *(int *)(this + 8) + 1U & 0x1f;
+    this->field_0c = this->field_0c - 1;
+    this->field_08 = this->field_08 + 1 & 0x1f;
   }
   if (99 < param_5) {
     param_5 = 100;
   }
   local_10 = (VoiceDataPipe *)0x0;
   Crc32_Update(param_4,param_5,&local_10);
-  uVar2 = *(int *)(this + 8) + *(int *)(this + 0xc) & 0x1f;
+  uVar2 = this->field_08 + this->field_0c & 0x1f;
   iVar3 = uVar2 * 0x54;
-  *(undefined4 *)(iVar3 + *(int *)(this + 4)) = param_2;
-  iVar1 = *(int *)(this + 4) + 0xc + iVar3;
+  *(undefined4 *)(iVar3 + (int)this->buf_04) = param_2;
+  pvVar1 = this->buf_04;
   if (param_3 == 0) {
     puVar4 = (undefined4 *)0x0;
   }
   else {
     puVar4 = (undefined4 *)(param_3 + 0x44);
   }
-  *(undefined4 *)(iVar1 + 0x44) = *puVar4;
-  *(undefined1 *)(iVar1 + 4) = 0;
-  *(size_t *)(*(int *)(this + 4) + 8 + iVar3) = param_5;
-  *(VoiceDataPipe **)(*(int *)(this + 4) + 4 + iVar3) = local_10;
-  memmove((void *)(uVar2 * 100 + *(int *)(this + 0x10)),param_4,param_5);
-  *(int *)(this + 0xc) = *(int *)(this + 0xc) + 1;
+  *(undefined4 *)((int)pvVar1 + iVar3 + 0x50) = *puVar4;
+  *(undefined1 *)((int)pvVar1 + iVar3 + 0x10) = 0;
+  *(size_t *)((int)this->buf_04 + iVar3 + 8) = param_5;
+  *(VoiceDataPipe **)((int)this->buf_04 + iVar3 + 4) = local_10;
+  memmove((void *)(uVar2 * 100 + (int)this->buf_10),param_4,param_5);
+  this->field_0c = this->field_0c + 1;
   ExceptionList = local_c;
   return;
 }
@@ -8448,9 +8615,9 @@ void __thiscall Netlib::Conduit::ctor_dtor(Conduit *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).vftable = vftable;
   local_4 = 2;
-  MessagePipe::ctor_dtor((MessagePipe *)(this + 0x1768),uVar1);
+  MessagePipe::ctor_dtor(&this->pipe,uVar1);
   local_4._0_1_ = 1;
   Stub_NoOp4();
   local_4 = (uint)local_4._1_3_ << 8;
@@ -8663,8 +8830,10 @@ void Ring_ClearCompletedBits(void)
 void __thiscall Netlib::PortAddress::ctor_dtor(PortAddress *this)
 
 {
-  uint uVar1;
-  undefined *puVar2;
+  int *piVar1;
+  PortAddress *pPVar2;
+  uint uVar3;
+  undefined *puVar4;
   undefined4 local_5c;
   undefined1 local_58;
   undefined4 local_18;
@@ -8677,26 +8846,36 @@ void __thiscall Netlib::PortAddress::ctor_dtor(PortAddress *this)
   uStack_4 = 0xffffffff;
   puStack_8 = &LAB_00e4604e;
   local_c = ExceptionList;
-  uVar1 = DAT_01106d90 ^ (int)register0x00000010 - 0x6cU;
+  uVar3 = DAT_01106d90 ^ (int)register0x00000010 - 0x6cU;
   ExceptionList = &local_c;
-  local_18 = *(undefined4 *)(this + 0x160);
-  local_14 = *(undefined4 *)(this + 0x158);
-  local_10 = *(undefined4 *)(this + 0x15c);
+  local_18 = *(undefined4 *)(this[4].base.name + 0x1c);
+  local_14 = *(undefined4 *)(this[4].base.name + 0x14);
+  local_10 = *(undefined4 *)(this[4].base.name + 0x18);
   local_58 = 0;
   local_5c = vftable;
   Sprocket_DeregisterMachine(&local_5c);
-  Obj_ResetCounter8080(uVar1);
-  if (*(int **)(this + 0x97f0) != (int *)0x0) {
-    (**(code **)(**(int **)(this + 0x97f0) + 0x2c))();
-    (**(code **)(**(int **)(this + 0x97f0) + 0x24))();
-    *(undefined4 *)(this + 0x97f0) = 0;
+  Obj_ResetCounter8080(uVar3);
+  piVar1 = *(int **)(this[0x1e6].base.name + 0xc);
+  if (piVar1 != (int *)0x0) {
+    (**(code **)(*piVar1 + 0x2c))();
+    (**(code **)(**(int **)(this[0x1e6].base.name + 0xc) + 0x24))();
+    pPVar2 = this + 0x1e6;
+    (pPVar2->base).name[0xc] = '\0';
+    (pPVar2->base).name[0xd] = '\0';
+    (pPVar2->base).name[0xe] = '\0';
+    (pPVar2->base).name[0xf] = '\0';
   }
-  if (*(int **)(this + 0x97f4) != (int *)0x0) {
-    (**(code **)(**(int **)(this + 0x97f4) + 0x20))();
-    (**(code **)(**(int **)(this + 0x97f4) + 0x18))();
-    *(undefined4 *)(this + 0x97f4) = 0;
+  piVar1 = *(int **)(this[0x1e6].base.name + 0x10);
+  if (piVar1 != (int *)0x0) {
+    (**(code **)(*piVar1 + 0x20))();
+    (**(code **)(**(int **)(this[0x1e6].base.name + 0x10) + 0x18))();
+    pPVar2 = this + 0x1e6;
+    (pPVar2->base).name[0x10] = '\0';
+    (pPVar2->base).name[0x11] = '\0';
+    (pPVar2->base).name[0x12] = '\0';
+    (pPVar2->base).name[0x13] = '\0';
   }
-  puVar2 = DAT_017b77f8;
+  puVar4 = DAT_017b77f8;
   if (DAT_017b77f8 == (undefined *)0x0) {
     FUN_00633280();
     w_EnterCriticalSection();
@@ -8709,19 +8888,19 @@ void __thiscall Netlib::PortAddress::ctor_dtor(PortAddress *this)
       }
       DAT_017b77f8 = &DAT_017b77e8;
     }
-    puVar2 = DAT_017b77f8;
+    puVar4 = DAT_017b77f8;
     FUN_00633280();
     ::w_LeaveCriticalSection();
   }
-  if (*(int *)(*(int *)(puVar2 + 4) + 0x20c) <= *(int *)(puVar2 + 8)) {
-    if (this[4] == (PortAddress)0x0) {
-      (*(code *)**(undefined4 **)this)();
+  if (*(int *)(*(int *)(puVar4 + 4) + 0x20c) <= *(int *)(puVar4 + 8)) {
+    if ((this->base).name[0] == '\0') {
+      (**(code **)(this->base).vftable)();
     }
-    Log_FormatMessage(puVar2,"closed %s",this + 4);
+    Log_FormatMessage(puVar4,"closed %s",(this->base).name);
   }
   String_ResetEmpty();
-  *(undefined4 *)(this + 0x50) = 0;
-  this[0x97f8] = (PortAddress)0x0;
+  this[1].base.vftable = (void *)0x0;
+  this[0x1e6].base.name[0x14] = '\0';
   ExceptionList = local_c;
   return;
 }
@@ -8877,10 +9056,10 @@ void __thiscall Netlib::Conduit::vf00(Conduit *this)
   char *pcVar1;
   
   pcVar1 = "game";
-  if (*(int *)(*(int *)(this + 0x4c) + 4) != 0) {
+  if (*(int *)(*(int *)&this->field_0x4c + 4) != 0) {
     pcVar1 = "party";
   }
-  w__vsnprintf_s(this,"CON#%s#%s",pcVar1,*(undefined4 *)(this + 0x16c));
+  w__vsnprintf_s(this,"CON#%s#%s",pcVar1,this->field_16c);
   return;
 }
 
@@ -9196,8 +9375,11 @@ void Ring_AdvanceClearSlots(uint param_1)
 NetworkAddress * __thiscall Netlib::NetworkAddress::ctor_dtor(NetworkAddress *this)
 
 {
-  uint uVar1;
-  int iVar2;
+  char *pcVar1;
+  NetworkAddress *pNVar2;
+  uint uVar3;
+  int iVar4;
+  int iVar5;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
@@ -9205,90 +9387,189 @@ NetworkAddress * __thiscall Netlib::NetworkAddress::ctor_dtor(NetworkAddress *th
   
   puStack_8 = &LAB_00e46148;
   local_c = ExceptionList;
-  uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -0x12);
+  uVar3 = DAT_01106d90 ^ (uint)(auStack_e + -0x12);
   ExceptionList = &local_c;
-  *(undefined ***)this = Conduit::vftable;
-  this[4] = (NetworkAddress)0x0;
-  this[0x58] = (NetworkAddress)0x0;
-  *(undefined ***)(this + 0x54) = NetworkTrunkPortAddress::vftable;
-  *(undefined ***)(this + 0x98) = vftable;
-  this[0xdc] = (NetworkAddress)0x1;
-  this[0x9c] = (NetworkAddress)0x0;
-  *(undefined4 *)(this + 0x104) = 4;
-  *(undefined4 *)(this + 0x108) = 0x80000000;
-  this[0x114] = (NetworkAddress)0x0;
-  *(undefined ***)(this + 0x110) = TrunkPortAddress::vftable;
-  *(undefined4 *)(this + 0x154) = 4;
-  *(undefined4 *)(this + 0x158) = 0;
-  *(undefined4 *)(this + 0x15c) = 0x80000000;
-  *(undefined4 *)(this + 0x160) = 0x80000000;
-  *(undefined2 *)(this + 0x168) = 0;
-  *(undefined2 *)(this + 0x16a) = 0;
-  *(NetworkAddress **)(this + 0x16c) = this + 0x16a;
-  *(undefined4 *)(this + 0x174) = 0x12;
-  *(undefined4 *)(this + 0x180) = 0;
-  *(undefined4 *)(this + 0x184) = 0x80000000;
-  *(undefined4 *)(this + 0x188) = 0;
-  *(undefined4 *)(this + 0x18c) = 0x80000000;
-  *(undefined4 *)(this + 400) = 0;
-  *(undefined4 *)(this + 0x194) = 0x80000000;
-  *(undefined4 *)(this + 0x1a0) = 0;
-  *(undefined4 *)(this + 0x1a4) = 0x80000000;
-  *(undefined4 *)(this + 0x1a8) = 0;
-  *(undefined4 *)(this + 0x1ac) = 0x80000000;
-  *(undefined4 *)(this + 0x1b0) = 0;
-  *(undefined4 *)(this + 0x1b4) = 0x80000000;
-  *(undefined4 *)(this + 0x1c0) = 0;
-  *(undefined4 *)(this + 0x1c4) = 0x80000000;
-  *(undefined4 *)(this + 0x1d0) = 0;
-  *(undefined4 *)(this + 0x1d4) = 0x80000000;
+  (this->base).vftable = Conduit::vftable;
+  (this->base).name[0] = '\0';
+  this->field_0x58 = 0;
+  *(undefined ***)&this->field_0x54 = NetworkTrunkPortAddress::vftable;
+  *(undefined ***)(this[1].base.name + 0x20) = vftable;
+  this[1].field_0x68 = 1;
+  this[1].base.name[0x24] = '\0';
+  pNVar2 = this + 2;
+  (pNVar2->base).name[0x18] = '\x04';
+  (pNVar2->base).name[0x19] = '\0';
+  (pNVar2->base).name[0x1a] = '\0';
+  (pNVar2->base).name[0x1b] = '\0';
+  pNVar2 = this + 2;
+  (pNVar2->base).name[0x1c] = '\0';
+  (pNVar2->base).name[0x1d] = '\0';
+  (pNVar2->base).name[0x1e] = '\0';
+  (pNVar2->base).name[0x1f] = -0x80;
+  this[2].base.name[0x28] = '\0';
+  *(undefined ***)(this[2].base.name + 0x24) = TrunkPortAddress::vftable;
+  this[2].field_6c = 4;
+  this[2].field_70 = 0;
+  this[3].base.vftable = (void *)0x80000000;
+  this[3].base.name[0] = '\0';
+  this[3].base.name[1] = '\0';
+  this[3].base.name[2] = '\0';
+  this[3].base.name[3] = -0x80;
+  pcVar1 = this[3].base.name + 10;
+  this[3].base.name[8] = '\0';
+  this[3].base.name[9] = '\0';
+  pcVar1[0] = '\0';
+  pcVar1[1] = '\0';
+  *(char **)(this[3].base.name + 0xc) = pcVar1;
+  pNVar2 = this + 3;
+  (pNVar2->base).name[0x14] = '\x12';
+  (pNVar2->base).name[0x15] = '\0';
+  (pNVar2->base).name[0x16] = '\0';
+  (pNVar2->base).name[0x17] = '\0';
+  pNVar2 = this + 3;
+  (pNVar2->base).name[0x20] = '\0';
+  (pNVar2->base).name[0x21] = '\0';
+  (pNVar2->base).name[0x22] = '\0';
+  (pNVar2->base).name[0x23] = '\0';
+  pNVar2 = this + 3;
+  (pNVar2->base).name[0x24] = '\0';
+  (pNVar2->base).name[0x25] = '\0';
+  (pNVar2->base).name[0x26] = '\0';
+  (pNVar2->base).name[0x27] = -0x80;
+  pNVar2 = this + 3;
+  (pNVar2->base).name[0x28] = '\0';
+  (pNVar2->base).name[0x29] = '\0';
+  (pNVar2->base).name[0x2a] = '\0';
+  (pNVar2->base).name[0x2b] = '\0';
+  pNVar2 = this + 3;
+  (pNVar2->base).name[0x2c] = '\0';
+  (pNVar2->base).name[0x2d] = '\0';
+  (pNVar2->base).name[0x2e] = '\0';
+  (pNVar2->base).name[0x2f] = -0x80;
+  pNVar2 = this + 3;
+  (pNVar2->base).name[0x30] = '\0';
+  (pNVar2->base).name[0x31] = '\0';
+  (pNVar2->base).name[0x32] = '\0';
+  (pNVar2->base).name[0x33] = '\0';
+  pNVar2 = this + 3;
+  (pNVar2->base).name[0x34] = '\0';
+  (pNVar2->base).name[0x35] = '\0';
+  (pNVar2->base).name[0x36] = '\0';
+  (pNVar2->base).name[0x37] = -0x80;
+  *(undefined4 *)&this[3].field_44 = 0;
+  *(undefined4 *)&this[3].field_0x48 = 0x80000000;
+  *(undefined4 *)&this[3].field_0x4c = 0;
+  *(undefined4 *)&this[3].field_0x50 = 0x80000000;
+  *(undefined4 *)&this[3].field_0x54 = 0;
+  *(undefined4 *)&this[3].field_0x58 = 0x80000000;
+  *(undefined4 *)&this[3].field_0x64 = 0;
+  *(undefined4 *)&this[3].field_0x68 = 0x80000000;
+  this[4].base.vftable = (void *)0x0;
+  this[4].base.name[0] = '\0';
+  this[4].base.name[1] = '\0';
+  this[4].base.name[2] = '\0';
+  this[4].base.name[3] = -0x80;
   local_4 = 0;
-  *(undefined4 *)(this + 0x1e0) = 5;
-  Net_InitDefaultParams(uVar1);
+  pNVar2 = this + 4;
+  (pNVar2->base).name[0xc] = '\x05';
+  (pNVar2->base).name[0xd] = '\0';
+  (pNVar2->base).name[0xe] = '\0';
+  (pNVar2->base).name[0xf] = '\0';
+  Net_InitDefaultParams(uVar3);
   local_4._0_1_ = 1;
   Net_InitDefaultParams();
-  *(undefined4 *)(this + 0x540) = 0;
-  *(undefined4 *)(this + 0x544) = 0x80000000;
-  *(undefined4 *)(this + 0x548) = 0;
-  *(undefined4 *)(this + 0x54c) = 0x80000000;
-  *(undefined4 *)(this + 0x550) = 0;
-  *(undefined4 *)(this + 0x554) = 0x80000000;
+  *(undefined4 *)&this[0xb].field_44 = 0;
+  *(undefined4 *)&this[0xb].field_0x48 = 0x80000000;
+  *(undefined4 *)&this[0xb].field_0x4c = 0;
+  *(undefined4 *)&this[0xb].field_0x50 = 0x80000000;
+  *(undefined4 *)&this[0xb].field_0x54 = 0;
+  *(undefined4 *)&this[0xb].field_0x58 = 0x80000000;
   local_4._0_1_ = 2;
-  *(undefined4 *)(this + 0x558) = 0;
-  *(undefined4 *)(this + 0x55c) = 0x80000000;
-  ::w_memset(this + 0x56c,0,0x78);
-  *(undefined4 *)(this + 0x5f8) = 0;
-  *(undefined4 *)(this + 0x5fc) = 0x80000000;
+  *(undefined4 *)&this[0xb].field_0x5c = 0;
+  *(undefined4 *)&this[0xb].field_0x60 = 0x80000000;
+  ::w_memset(&this[0xb].field_70,0,0x78);
+  pNVar2 = this + 0xd;
+  (pNVar2->base).name[0x10] = '\0';
+  (pNVar2->base).name[0x11] = '\0';
+  (pNVar2->base).name[0x12] = '\0';
+  (pNVar2->base).name[0x13] = '\0';
+  pNVar2 = this + 0xd;
+  (pNVar2->base).name[0x14] = '\0';
+  (pNVar2->base).name[0x15] = '\0';
+  (pNVar2->base).name[0x16] = '\0';
+  (pNVar2->base).name[0x17] = -0x80;
   Obj_InitMinMaxArrays();
   Obj_InitMinMaxArrays();
-  *(undefined4 *)(this + 0x1738) = 0;
-  *(undefined4 *)(this + 0x173c) = 0x80000000;
-  *(undefined4 *)(this + 0x1740) = 0;
-  *(undefined4 *)(this + 0x1744) = 0x80000000;
-  *(undefined4 *)(this + 0x1748) = 0;
-  *(undefined4 *)(this + 0x174c) = 0x80000000;
-  MessagePipe::ctor_dtor((MessagePipe *)(this + 0x1768));
+  pNVar2 = this + 0x33;
+  (pNVar2->base).name[0x18] = '\0';
+  (pNVar2->base).name[0x19] = '\0';
+  (pNVar2->base).name[0x1a] = '\0';
+  (pNVar2->base).name[0x1b] = '\0';
+  pNVar2 = this + 0x33;
+  (pNVar2->base).name[0x1c] = '\0';
+  (pNVar2->base).name[0x1d] = '\0';
+  (pNVar2->base).name[0x1e] = '\0';
+  (pNVar2->base).name[0x1f] = -0x80;
+  pNVar2 = this + 0x33;
+  (pNVar2->base).name[0x20] = '\0';
+  (pNVar2->base).name[0x21] = '\0';
+  (pNVar2->base).name[0x22] = '\0';
+  (pNVar2->base).name[0x23] = '\0';
+  pNVar2 = this + 0x33;
+  (pNVar2->base).name[0x24] = '\0';
+  (pNVar2->base).name[0x25] = '\0';
+  (pNVar2->base).name[0x26] = '\0';
+  (pNVar2->base).name[0x27] = -0x80;
+  pNVar2 = this + 0x33;
+  (pNVar2->base).name[0x28] = '\0';
+  (pNVar2->base).name[0x29] = '\0';
+  (pNVar2->base).name[0x2a] = '\0';
+  (pNVar2->base).name[0x2b] = '\0';
+  pNVar2 = this + 0x33;
+  (pNVar2->base).name[0x2c] = '\0';
+  (pNVar2->base).name[0x2d] = '\0';
+  (pNVar2->base).name[0x2e] = '\0';
+  (pNVar2->base).name[0x2f] = -0x80;
+  MessagePipe::ctor_dtor((MessagePipe *)&this[0x33].field_0x4c);
   local_4 = CONCAT31(local_4._1_3_,3);
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x97f8] = (NetworkAddress)0x0;
-  *(NetworkAddress **)(this + 0x97e0) = this;
+  *(undefined4 *)&this->field_0x4c = 0;
+  this[0x14f].base.name[0x28] = '\0';
+  *(NetworkAddress **)(this[0x14f].base.name + 0x10) = this;
   Timer_SetTickRate(4000);
   Timer_SetTickRate(4000);
-  *(undefined4 *)(this + 0x378) = 0;
-  *(undefined4 *)(this + 0x510) = 0;
-  this[0x97f9] = (NetworkAddress)0x0;
-  *(undefined4 *)(this + 0x198) = 0;
-  *(undefined4 *)(this + 0x1e0) = 0;
-  iVar2 = FUN_006632f0();
-  *(int *)(this + 0x530) = iVar2;
-  *(int *)(this + 0x52c) = iVar2 * 8;
-  iVar2 = Const_Return0x2C();
-  *(int *)(this + 0x524) = *(int *)(this + 0x524) << 3;
-  *(int *)(this + 0x528) = *(int *)(this + 0x530) - iVar2;
-  this[0x51c] = (NetworkAddress)0x0;
-  *(undefined4 *)(this + 0x1dc) = 0x1e;
-  *(undefined4 *)(this + 0x44) = 0;
-  this[0x48] = (NetworkAddress)0x0;
+  *(undefined4 *)&this[7].field_0x4c = 0;
+  pNVar2 = this + 0xb;
+  (pNVar2->base).name[0x10] = '\0';
+  (pNVar2->base).name[0x11] = '\0';
+  (pNVar2->base).name[0x12] = '\0';
+  (pNVar2->base).name[0x13] = '\0';
+  this[0x14f].base.name[0x29] = '\0';
+  pNVar2 = this + 3;
+  (pNVar2->base).name[0x38] = '\0';
+  (pNVar2->base).name[0x39] = '\0';
+  (pNVar2->base).name[0x3a] = '\0';
+  (pNVar2->base).name[0x3b] = '\0';
+  pNVar2 = this + 4;
+  (pNVar2->base).name[0xc] = '\0';
+  (pNVar2->base).name[0xd] = '\0';
+  (pNVar2->base).name[0xe] = '\0';
+  (pNVar2->base).name[0xf] = '\0';
+  iVar4 = FUN_006632f0();
+  *(int *)(this[0xb].base.name + 0x30) = iVar4;
+  *(int *)(this[0xb].base.name + 0x2c) = iVar4 * 8;
+  iVar5 = Const_Return0x2C();
+  iVar4 = *(int *)(this[0xb].base.name + 0x30);
+  pcVar1 = this[0xb].base.name + 0x24;
+  *(int *)pcVar1 = *(int *)pcVar1 << 3;
+  *(int *)(this[0xb].base.name + 0x28) = iVar4 - iVar5;
+  this[0xb].base.name[0x1c] = '\0';
+  pNVar2 = this + 4;
+  (pNVar2->base).name[8] = '\x1e';
+  (pNVar2->base).name[9] = '\0';
+  (pNVar2->base).name[10] = '\0';
+  (pNVar2->base).name[0xb] = '\0';
+  *(undefined4 *)&this->field_44 = 0;
+  this->field_0x48 = 0;
   ExceptionList = local_c;
   return this;
 }
@@ -9299,12 +9580,13 @@ NetworkAddress * __thiscall Netlib::NetworkAddress::ctor_dtor(NetworkAddress *th
 
 void __thiscall
 Netlib::PortAddress::ctor_dtor
-          (PortAddress *this,int param_2,int param_3,undefined4 param_4,int param_5,int *param_6,
+          (PortAddress *this,void *param_2,int param_3,undefined4 param_4,int param_5,int *param_6,
           int *param_7)
 
 {
-  uint uVar1;
-  undefined *puVar2;
+  PortAddress *pPVar1;
+  uint uVar2;
+  undefined *puVar3;
   undefined4 uStack_9c;
   undefined1 uStack_98;
   undefined4 uStack_58;
@@ -9318,42 +9600,54 @@ Netlib::PortAddress::ctor_dtor
   uStack_4 = 0xffffffff;
   puStack_8 = &LAB_00e4617e;
   local_c = ExceptionList;
-  uVar1 = DAT_01106d90 ^ (uint)(auStack_4c + -0x60);
+  uVar2 = DAT_01106d90 ^ (uint)(auStack_4c + -0x60);
   ExceptionList = &local_c;
   Copy_StateFromSource(param_4);
-  this[0x114] = (PortAddress)0x0;
-  *(undefined4 *)(this + 0x154) = *(undefined4 *)(param_5 + 0x44);
-  *(undefined4 *)(this + 0x158) = *(undefined4 *)(param_5 + 0x48);
-  *(undefined4 *)(this + 0x15c) = *(undefined4 *)(param_5 + 0x4c);
-  *(undefined4 *)(this + 0x160) = *(undefined4 *)(param_5 + 0x50);
+  this[3].base.name[0x20] = '\0';
+  *(undefined4 *)(this[4].base.name + 0x10) = *(undefined4 *)(param_5 + 0x44);
+  *(undefined4 *)(this[4].base.name + 0x14) = *(undefined4 *)(param_5 + 0x48);
+  *(undefined4 *)(this[4].base.name + 0x18) = *(undefined4 *)(param_5 + 0x4c);
+  *(undefined4 *)(this[4].base.name + 0x1c) = *(undefined4 *)(param_5 + 0x50);
   Netlib_CopyStringField(param_3);
-  *(undefined4 *)(this + 0x44) = 0;
-  this[0x48] = (PortAddress)0x0;
-  *(int *)(this + 0x50) = param_2;
-  this[0x1b8] = (PortAddress)0x0;
-  *(undefined4 *)(this + 0x174) = 1;
-  *(undefined4 *)(this + 0x170) = 0;
+  this->field_44 = 0;
+  *(undefined1 *)&this->field_48 = 0;
+  this[1].base.vftable = param_2;
+  this[5].base.name[0x24] = '\0';
+  pPVar1 = this + 4;
+  (pPVar1->base).name[0x30] = '\x01';
+  (pPVar1->base).name[0x31] = '\0';
+  (pPVar1->base).name[0x32] = '\0';
+  (pPVar1->base).name[0x33] = '\0';
+  pPVar1 = this + 4;
+  (pPVar1->base).name[0x2c] = '\0';
+  (pPVar1->base).name[0x2d] = '\0';
+  (pPVar1->base).name[0x2e] = '\0';
+  (pPVar1->base).name[0x2f] = '\0';
   Class_SetPendingValue(param_2);
-  *(int **)(this + 0x97f0) = param_7;
+  *(int **)(this[0x1e6].base.name + 0xc) = param_7;
   if (param_7 != (int *)0x0) {
-    (**(code **)(*param_7 + 0x28))(*(undefined4 *)(this + 0x50),this,uVar1);
+    (**(code **)(*param_7 + 0x28))(this[1].base.vftable,this,uVar2);
   }
-  *(int **)(this + 0x97f4) = param_6;
+  *(int **)(this[0x1e6].base.name + 0x10) = param_6;
   if (param_6 != (int *)0x0) {
-    (**(code **)(*param_6 + 0x1c))(*(undefined4 *)(this + 0x50),this);
+    (**(code **)(*param_6 + 0x1c))(this[1].base.vftable,this);
   }
-  *(undefined4 *)(this + 0x178) = 0;
-  this[0x97f8] = (PortAddress)0x1;
-  this[0x97f9] = *(PortAddress *)(param_2 + 0x1b0);
-  (*(code *)**(undefined4 **)this)();
+  pPVar1 = this + 4;
+  (pPVar1->base).name[0x34] = '\0';
+  (pPVar1->base).name[0x35] = '\0';
+  (pPVar1->base).name[0x36] = '\0';
+  (pPVar1->base).name[0x37] = '\0';
+  this[0x1e6].base.name[0x14] = '\x01';
+  this[0x1e6].base.name[0x15] = *(char *)((int)param_2 + 0x1b0);
+  (**(code **)(this->base).vftable)();
   StrBuf64_SetCopy(*(undefined4 *)(param_3 + 4));
-  uStack_58 = *(undefined4 *)(this + 0x160);
-  uStack_54 = *(undefined4 *)(this + 0x158);
-  uStack_50 = *(undefined4 *)(this + 0x15c);
+  uStack_58 = *(undefined4 *)(this[4].base.name + 0x1c);
+  uStack_54 = *(undefined4 *)(this[4].base.name + 0x14);
+  uStack_50 = *(undefined4 *)(this[4].base.name + 0x18);
   uStack_98 = 0;
   uStack_9c = vftable;
   Sprocket_RegisterMachine(&uStack_9c,auStack_4c);
-  puVar2 = DAT_017b7858;
+  puVar3 = DAT_017b7858;
   if (DAT_017b7858 == (undefined *)0x0) {
     FUN_00633280();
     w_EnterCriticalSection();
@@ -9366,15 +9660,15 @@ Netlib::PortAddress::ctor_dtor
       }
       DAT_017b7858 = &DAT_017b7848;
     }
-    puVar2 = DAT_017b7858;
+    puVar3 = DAT_017b7858;
     FUN_00633280();
     ::w_LeaveCriticalSection();
   }
-  if (*(int *)(*(int *)(puVar2 + 4) + 0x20c) <= *(int *)(puVar2 + 8)) {
-    if (this[4] == (PortAddress)0x0) {
-      (*(code *)**(undefined4 **)this)();
+  if (*(int *)(*(int *)(puVar3 + 4) + 0x20c) <= *(int *)(puVar3 + 8)) {
+    if ((this->base).name[0] == '\0') {
+      (**(code **)(this->base).vftable)();
     }
-    Log_FormatMessage(puVar2,"opened %s",this + 4);
+    Log_FormatMessage(puVar3,"opened %s",(this->base).name);
   }
   ExceptionList = local_c;
   return;
@@ -9772,11 +10066,11 @@ void Ring_BuildOccupancyBits(uint *param_1)
 void __thiscall Netlib::PortAddress::ctor_dtor(PortAddress *this,int param_2)
 
 {
-  PortAddress *pPVar1;
-  undefined4 uVar2;
+  char *pcVar1;
+  uint uVar2;
   int iVar3;
-  uint uVar4;
-  undefined4 *puVar5;
+  int *piVar4;
+  uint *puVar5;
   int iVar6;
   undefined *puVar7;
   bool bVar8;
@@ -9789,11 +10083,11 @@ void __thiscall Netlib::PortAddress::ctor_dtor(PortAddress *this,int param_2)
   undefined1 local_b1;
   int iStack_b0;
   undefined4 local_ac;
-  undefined4 local_a8;
-  undefined4 local_a4;
+  uint local_a8;
+  uint local_a4;
   int local_a0;
   int local_9c [3];
-  undefined4 local_90;
+  uint local_90;
   undefined4 local_8c;
   undefined4 local_88;
   int local_84 [2];
@@ -9814,67 +10108,71 @@ void __thiscall Netlib::PortAddress::ctor_dtor(PortAddress *this,int param_2)
   local_c = ExceptionList;
   local_10 = DAT_01106d90 ^ (uint)auStack_b8;
   ExceptionList = &local_c;
-  puVar5 = (undefined4 *)w_timeGetTime(local_7c,DAT_01106d90 ^ (uint)(auStack_b8 + -0x10));
+  puVar5 = (uint *)w_timeGetTime(local_7c,DAT_01106d90 ^ (uint)(auStack_b8 + -0x10));
   uVar2 = *puVar5;
   local_a4 = puVar5[1];
   local_a8 = uVar2;
-  if (this[0x17c] == (PortAddress)0x0) {
-    pPVar1 = this + 0x608;
-    if (0x3e < (uint)(*(int *)(this + 0x608) - *(int *)(this + 0x610))) {
+  if (this[4].base.name[0x38] == '\0') {
+    pcVar1 = this[0x13].base.name + 0x14;
+    if (0x3e < (uint)(*(int *)(this[0x13].base.name + 0x14) - *(int *)(this[0x13].base.name + 0x1c))
+       ) {
       local_9c[1] = 2;
       do {
         local_ac = 0;
-        local_8c = *(undefined4 *)(this + 0x610);
-        local_88 = *(undefined4 *)(this + 0x614);
+        local_8c = *(undefined4 *)(this[0x13].base.name + 0x1c);
+        local_88 = *(undefined4 *)(this[0x13].base.name + 0x20);
         Conduit_HandlePacketLoss(&local_a8,&local_8c,local_9c + 1);
-      } while (0x3e < (uint)(*(int *)pPVar1 - *(int *)(this + 0x610)));
+      } while (0x3e < (uint)(*(int *)pcVar1 - *(int *)(this[0x13].base.name + 0x1c)));
     }
     local_ac = 0;
     local_b2 = 0;
     Bitset_AppendBit(&local_b2);
-    local_ac = *(undefined4 *)(this + 0x60c);
-    iVar3 = *(int *)pPVar1;
+    local_ac = *(undefined4 *)(this[0x13].base.name + 0x18);
+    iVar3 = *(int *)pcVar1;
     *(undefined4 *)(param_2 + 0x4c) = local_ac;
     *(int *)(param_2 + 0x48) = iVar3;
-    local_84[0] = (*(int *)pPVar1 - *(int *)(this + 0x610)) + 1;
+    local_84[0] = (*(int *)pcVar1 - *(int *)(this[0x13].base.name + 0x1c)) + 1;
     local_84[1] = 0;
     local_9c[0] = iVar3;
     Bitstream_WriteBitsWithCtx(*(undefined4 *)(param_2 + 0x50),local_9c,0x20);
     Wrap_WriteBitsA_0062eb50(local_84);
-    local_9c[2] = *(int *)(this + 0xea0);
-    local_90 = *(undefined4 *)(this + 0xea4);
+    local_9c[2] = *(int *)(this[0x2e].base.name + 0x3c);
+    local_90 = this[0x2e].field_44;
     local_24[0] = 0;
     Ring_BuildOccupancyBits(local_24);
     Thunk_CallWithConst20_0062ecf0(local_9c + 2);
     Bitstream_WriteHeaderAndBits(local_24);
-    Thunk_CallWithConst20_0062ecf0(this + 0x1740);
-    Thunk_CallWithConst20_0062ecf0(this + 0x1748);
+    Thunk_CallWithConst20_0062ecf0(this[0x4a].base.name + 0x1c);
+    Thunk_CallWithConst20_0062ecf0(this[0x4a].base.name + 0x24);
     Obj_NotifyIfEnabled(param_2);
     Wrap_CheckFragmentsInFlight(iVar3,local_ac,param_2);
+    piVar4 = *(int **)(this[0x1e6].base.name + 0xc);
     local_a0 = 0;
-    if (*(int **)(this + 0x97f0) != (int *)0x0) {
-      (**(code **)(**(int **)(this + 0x97f0) + 0x10))(param_2);
-      local_a0 = (**(code **)(**(int **)(this + 0x97f0) + 0x14))();
+    if (piVar4 != (int *)0x0) {
+      (**(code **)(*piVar4 + 0x10))(param_2);
+      local_a0 = (**(code **)(**(int **)(this[0x1e6].base.name + 0xc) + 0x14))();
     }
-    if (*(int **)(this + 0x97f4) != (int *)0x0) {
-      (**(code **)(**(int **)(this + 0x97f4) + 8))(iVar3,local_ac,param_2);
+    piVar4 = *(int **)(this[0x1e6].base.name + 0x10);
+    if (piVar4 != (int *)0x0) {
+      (**(code **)(*piVar4 + 8))(iVar3,local_ac,param_2);
     }
-    if (*(int **)(this + 0x97f0) != (int *)0x0) {
-      (**(code **)(**(int **)(this + 0x97f0) + 0x18))(iVar3,local_ac,param_2);
+    piVar4 = *(int **)(this[0x1e6].base.name + 0xc);
+    if (piVar4 != (int *)0x0) {
+      (**(code **)(*piVar4 + 0x18))(iVar3,local_ac,param_2);
     }
-    if (this[0x51c] != (PortAddress)0x0) {
-      uVar4 = *(uint *)(this + 0x524);
-      if (*(uint *)(param_2 + 0x14) < uVar4) {
-        *(uint *)(param_2 + 0x1c) = uVar4 - *(uint *)(param_2 + 0x14);
-        *(uint *)(param_2 + 0x14) = uVar4;
+    if (this[0x10].base.name[0x18] != '\0') {
+      uVar2 = *(uint *)(this[0x10].base.name + 0x20);
+      if (*(uint *)(param_2 + 0x14) < uVar2) {
+        *(uint *)(param_2 + 0x1c) = uVar2 - *(uint *)(param_2 + 0x14);
+        *(uint *)(param_2 + 0x14) = uVar2;
       }
     }
-    if (*(int *)(this + 0x97f0) != 0) {
-      if (this[0x51c] != (PortAddress)0x0) {
+    if (*(int *)(this[0x1e6].base.name + 0xc) != 0) {
+      if (this[0x10].base.name[0x18] != '\0') {
         Buffer_SetPosition(*(int *)(param_2 + 0x14) - local_a0);
       }
       *(uint *)(param_2 + 0x14) = *(int *)(param_2 + 0x14) + 7U & 0xfffffff8;
-      (**(code **)(**(int **)(this + 0x97f0) + 0x1c))(iVar3,local_ac,param_2);
+      (**(code **)(**(int **)(this[0x1e6].base.name + 0xc) + 0x1c))(iVar3,local_ac,param_2);
     }
     iVar6 = Class_GetAlignedBytes();
     Ring_PushRecord(&local_a8,iVar6 * 8);
@@ -9897,64 +10195,64 @@ void __thiscall Netlib::PortAddress::ctor_dtor(PortAddress *this,int param_2)
       ::w_LeaveCriticalSection();
     }
     if (*(int *)(*(int *)(puVar7 + 4) + 0x20c) <= *(int *)(puVar7 + 8)) {
-      iStack_b0 = *(int *)pPVar1;
-      local_ac = *(undefined4 *)(this + 0x60c);
-      if (this[4] == (PortAddress)0x0) {
-        (*(code *)**(undefined4 **)this)();
+      iStack_b0 = *(int *)pcVar1;
+      local_ac = *(undefined4 *)(this[0x13].base.name + 0x18);
+      if ((this->base).name[0] == '\0') {
+        (**(code **)(this->base).vftable)();
       }
-      Log_FormatMessage(puVar7,"%s : packet #%d sent, outbound leading edge=%d",this + 4,iVar3,
-                        iStack_b0,local_ac);
+      Log_FormatMessage(puVar7,"%s : packet #%d sent, outbound leading edge=%d",(this->base).name,
+                        iVar3,iStack_b0,local_ac);
     }
-    *(undefined4 *)(this + 0x1c0) = local_a8;
-    *(undefined4 *)(this + 0x1c4) = local_a4;
-    this[0x1b8] = (PortAddress)0x0;
+    *(uint *)(this[5].base.name + 0x2c) = local_a8;
+    *(uint *)(this[5].base.name + 0x30) = local_a4;
+    this[5].base.name[0x24] = '\0';
   }
   else {
     local_b1 = 1;
     Bitset_AppendBit(&local_b1);
-    Math_ShiftU64Pair(this + 0x1a8);
-    if ((*(int *)(this + 0x1b0) != 0) || (local_b5 = '\x01', *(int *)(this + 0x1b4) != -0x80000000))
-    {
+    Math_ShiftU64Pair(this[5].base.name + 0x14);
+    if ((*(int *)(this[5].base.name + 0x1c) != 0) ||
+       (local_b5 = '\x01', *(int *)(this[5].base.name + 0x20) != -0x80000000)) {
       local_b5 = '\0';
     }
     Bitset_AppendBit(&local_b5);
     if (local_b5 == '\0') {
-      Math_ShiftU64Pair(this + 0x1b0);
+      Math_ShiftU64Pair(this[5].base.name + 0x1c);
     }
-    BitWriter_Flush32(this + 0x178);
-    if ((*(int *)(this + 0x1740) != 0) ||
-       (local_b6 = '\x01', *(int *)(this + 0x1744) != -0x80000000)) {
+    BitWriter_Flush32(this[4].base.name + 0x34);
+    if ((*(int *)(this[0x4a].base.name + 0x1c) != 0) ||
+       (local_b6 = '\x01', *(int *)(this[0x4a].base.name + 0x20) != -0x80000000)) {
       local_b6 = '\0';
     }
     Bitset_AppendBit(&local_b6);
     if (local_b6 == '\0') {
-      Thunk_CallWithConst20_0062ecf0(this + 0x1740);
+      Thunk_CallWithConst20_0062ecf0(this[0x4a].base.name + 0x1c);
     }
-    if ((*(int *)(this + 0x1748) != 0) ||
-       (local_b4 = '\x01', *(int *)(this + 0x174c) != -0x80000000)) {
+    if ((*(int *)(this[0x4a].base.name + 0x24) != 0) ||
+       (local_b4 = '\x01', *(int *)(this[0x4a].base.name + 0x28) != -0x80000000)) {
       local_b4 = '\0';
     }
     Bitset_AppendBit(&local_b4);
     if (local_b4 == '\0') {
-      Thunk_CallWithConst20_0062ecf0(this + 0x1748);
+      Thunk_CallWithConst20_0062ecf0(this[0x4a].base.name + 0x24);
     }
-    local_b3 = *(int *)(this + 0x170) != 2;
+    local_b3 = *(int *)(this[4].base.name + 0x2c) != 2;
     Bitset_AppendBit(&local_b3);
-    local_30 = *(undefined4 *)(this + 0x160);
-    local_2c = *(undefined4 *)(this + 0x158);
-    local_28 = *(undefined4 *)(this + 0x15c);
+    local_30 = *(undefined4 *)(this[4].base.name + 0x1c);
+    local_2c = *(undefined4 *)(this[4].base.name + 0x14);
+    local_28 = *(undefined4 *)(this[4].base.name + 0x18);
     local_70 = 0;
     local_74 = vftable;
     Obj_CopyRecordAndFields(&local_74);
-    *(undefined4 *)(this + 0x180) = uVar2;
-    *(undefined4 *)(this + 0x184) = local_a4;
-    if ((*(int *)(this + 0x188) == 0) && (*(int *)(this + 0x18c) == -0x80000000)) {
-      *(undefined4 *)(this + 0x188) = uVar2;
-      *(undefined4 *)(this + 0x18c) = local_a4;
+    *(uint *)(this[4].base.name + 0x3c) = uVar2;
+    this[4].field_44 = local_a4;
+    if ((this[4].field_48 == 0) && (this[4].field_4c == 0x80000000)) {
+      this[4].field_48 = uVar2;
+      this[4].field_4c = local_a4;
     }
     puVar7 = DAT_017b78d4;
     bVar8 = DAT_017b78d4 == (undefined *)0x0;
-    this[0x17c] = (PortAddress)0x0;
+    this[4].base.name[0x38] = '\0';
     if (bVar8) {
       FUN_00633280();
       w_EnterCriticalSection();
@@ -9972,10 +10270,10 @@ void __thiscall Netlib::PortAddress::ctor_dtor(PortAddress *this,int param_2)
       ::w_LeaveCriticalSection();
     }
     if (*(int *)(*(int *)(puVar7 + 4) + 0x20c) <= *(int *)(puVar7 + 8)) {
-      if (this[4] == (PortAddress)0x0) {
-        (*(code *)**(undefined4 **)this)();
+      if ((this->base).name[0] == '\0') {
+        (**(code **)(this->base).vftable)();
       }
-      Log_FormatMessage(puVar7,"%s : connection packet sent",this + 4);
+      Log_FormatMessage(puVar7,"%s : connection packet sent",(this->base).name);
     }
   }
   ExceptionList = local_c;
@@ -12213,9 +12511,7 @@ int NetQueue_FlushPackedMessages(void)
   int local_50;
   int local_4c;
   undefined4 local_48;
-  Bitstream local_44 [8];
-  int local_3c;
-  char cStack_13;
+  Bitstream local_44;
   void *local_c;
   undefined1 *puStack_8;
   int local_4;
@@ -12253,14 +12549,15 @@ int NetQueue_FlushPackedMessages(void)
 LAB_00670e9c:
   iVar9 = 0;
   ExceptionList = &local_c;
-  Netlib::Bitstream::ctor_dtor(local_44,local_50,local_50 + 0x10,0);
+  Netlib::Bitstream::ctor_dtor(&local_44,local_50,local_50 + 0x10,0);
   uVar8 = in_ECX[2];
   local_4 = 0;
   if (uVar8 != in_ECX[1]) {
     do {
       if (iVar9 == local_50) break;
       iVar1 = in_ECX[uVar8 + 3];
-      memmove((void *)(local_3c + iVar9),(void *)(iVar1 + 0xc),*(int *)(iVar1 + 8) + 7U >> 3);
+      memmove((void *)((int)local_44.field_08 + iVar9),(void *)(iVar1 + 0xc),
+              *(int *)(iVar1 + 8) + 7U >> 3);
       iVar2 = *(int *)(iVar1 + 8);
       *(undefined1 *)(iVar1 + 0x2c) = 0;
       DAT_017b7bd0 = DAT_017b7bd0 + -1;
@@ -12297,9 +12594,9 @@ LAB_00670e9c:
     Log_FormatMessage(puVar10,"%s: trailing edge moved to #%d",puVar3 + 1,iVar9);
   }
   local_48 = 0x80000000;
-  Netlib::Bitstream::vf05(local_44);
+  Netlib::Bitstream::vf05(&local_44);
   Obj_InitBitBuffer8(&local_48);
-  if (cStack_13 != '\0') {
+  if (local_44.field_31 != 0) {
     puVar10 = DAT_017b7b10;
     if (DAT_017b7b10 == (undefined *)0x0) {
       FUN_00633280();
@@ -12355,7 +12652,7 @@ LAB_00670e9c:
     }
     Log_FormatMessage(puVar10,"%s: read message \'%s\' of size %u",puVar3 + 1,iVar9,local_50);
   }
-  local_4c = (**(code **)(*piVar7 + 4))(local_44,*in_ECX);
+  local_4c = (**(code **)(*piVar7 + 4))(&local_44,*in_ECX);
   if (local_4c == 0) {
     puVar10 = DAT_017b7b20;
     if (DAT_017b7b20 == (undefined *)0x0) {
@@ -12416,7 +12713,7 @@ LAB_006711d3:
   SetFlagOne4();
 LAB_0067127a:
   local_4 = 0xffffffff;
-  Netlib::Bitstream::ctor_dtor(local_44);
+  Netlib::Bitstream::ctor_dtor(&local_44);
   ExceptionList = local_c;
   return local_4c;
 }
@@ -12889,19 +13186,19 @@ void Global_ReleasePair_126deec(void)
 
 // 00671b50  Generic::Clock::ctor_dtor
 
-void __thiscall Generic::Clock::ctor_dtor(Clock *this,int param_2)
+void __thiscall Generic::Clock::ctor_dtor(Clock *this,Clock *param_2)
 
 {
-  *(undefined ***)this = vftable;
-  *(int *)(this + 8) = param_2;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 1;
-  if (param_2 != 0) {
-    *(undefined4 *)(this + 0xc) = *(undefined4 *)(param_2 + 0x10);
-    *(Clock **)(param_2 + 0x10) = this;
+  this->vftable = vftable;
+  this->parent = param_2;
+  this->children = (Clock *)0x0;
+  this->field_14 = 1;
+  if (param_2 != (Clock *)0x0) {
+    this->next = param_2->children;
+    param_2->children = this;
   }
-  *(undefined8 *)(this + 0x18) = 0;
-  *(undefined8 *)(this + 0x20) = 0;
+  this->field_18 = 0.0;
+  this->field_20 = 0.0;
   return;
 }
 
@@ -15131,11 +15428,11 @@ void __thiscall PC::DXController::vf03(DXController *this)
 {
   int *piVar1;
   
-  piVar1 = *(int **)(this + 0x18);
+  piVar1 = this->field_18;
   if (piVar1 != (int *)0x0) {
     (**(code **)(*piVar1 + 8))(piVar1);
   }
-  *(undefined4 *)(this + 0x18) = 0;
+  this->field_18 = (void *)0x0;
   return;
 }
 
@@ -15148,15 +15445,15 @@ bool __thiscall PC::DXController::vf04(DXController *this)
 {
   int iVar1;
   
-  if (this[9] == (DXController)0x0) {
+  if ((this->base).field_0x9 == '\0') {
     return false;
   }
-  iVar1 = (**(code **)(**(int **)(this + 0x18) + 0x1c))(*(int **)(this + 0x18));
+  iVar1 = (**(code **)(*(int *)this->field_18 + 0x1c))(this->field_18);
   if ((iVar1 < 0) && (iVar1 != -0x7ff8fffb)) {
-    this[9] = (DXController)0x0;
+    (this->base).field_0x9 = 0;
     return -1 < iVar1;
   }
-  this[0x14] = (DXController)0x1;
+  this->field_0x14 = 1;
   return -1 < iVar1;
 }
 
@@ -15222,15 +15519,15 @@ void __thiscall PC::DInput::ctor_dtor(DInput *this)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).vftable = vftable;
   DAT_0193de5c = 0;
-  piVar1 = *(int **)(this + 0x58);
+  piVar1 = this->field_58;
   local_4 = 0;
   if (piVar1 != (int *)0x0) {
     (**(code **)(*piVar1 + 8))(piVar1,uVar2);
   }
   local_4 = 0xffffffff;
-  DirectX::GenericInput::ctor_dtor((GenericInput *)this);
+  DirectX::GenericInput::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -15291,7 +15588,7 @@ undefined4 w_GetForegroundWindow(void)
 void __thiscall PC::DInput::vf01(DInput *this)
 
 {
-  this[0x91] = (DInput)0x1;
+  this->field_91 = 1;
   return;
 }
 
@@ -15306,7 +15603,7 @@ void __thiscall PC::DInput::vf04(DInput *this,float *param_2)
   
   local_8.x = (LONG)*param_2;
   local_8.y = (LONG)param_2[1];
-  ClientToScreen(*(HWND *)(this + 0x50),&local_8);
+  ClientToScreen(this->hwnd,&local_8);
   SetCursorPos(local_8.x,local_8.y);
   return;
 }
@@ -15428,8 +15725,8 @@ void Net_SetConnectionEnabled(char param_1)
 void __thiscall PC::DXController::vf07(DXController *this)
 
 {
-  if (this[8] != (DXController)0x0) {
-    (**(code **)(*(int *)this + 0x18))(0,0);
+  if ((this->base).field_0x8 != '\0') {
+    (**(code **)((int)(this->base).vftable + 0x18))(0,0);
   }
   return;
 }
@@ -15444,8 +15741,8 @@ void __thiscall PC::XInputController::vf0A(XInputController *this)
   float10 fVar1;
   
   fVar1 = (float10)Timer_GetPerfCounterSeconds();
-  *(double *)(this + 0x28) = (double)fVar1;
-  this[0x1c] = (XInputController)0x0;
+  this->start_time_28 = (double)fVar1;
+  this->field_1c = 0;
   return;
 }
 
@@ -15458,7 +15755,7 @@ void __thiscall PC::XInputController::vf06(XInputController *this,float param_2,
 {
   if (DAT_010fcebd != '\0') {
     param_2 = (float)CONCAT22((short)(int)(param_3 * 65535.0),(short)(int)(param_2 * 65535.0));
-    Ordinal_3(*(undefined4 *)(this + 0x18),&param_2);
+    Ordinal_3(this->field_18,&param_2);
   }
   return;
 }
@@ -15473,7 +15770,7 @@ void __thiscall PC::XInputController::vf07(XInputController *this)
   undefined4 local_4;
   
   local_4 = 0;
-  Ordinal_3(*(undefined4 *)(this + 0x18),&local_4);
+  Ordinal_3(this->field_18,&local_4);
   return;
 }
 
@@ -15496,21 +15793,21 @@ void __thiscall PC::KeyboardMouseInputController::ctor_dtor(KeyboardMouseInputCo
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).vftable = vftable;
   local_4 = 0;
-  (**(code **)(**(int **)(this + 0x14) + 0x20))(*(int **)(this + 0x14),uVar2);
-  (**(code **)(**(int **)(this + 0x18) + 0x20))(*(int **)(this + 0x18));
-  piVar1 = *(int **)(this + 0x18);
-  this[0x1d] = (KeyboardMouseInputController)0x0;
+  (**(code **)(*(int *)this->field_14 + 0x20))(this->field_14,uVar2);
+  (**(code **)(*(int *)this->field_18 + 0x20))(this->field_18);
+  piVar1 = this->field_18;
+  this->field_1d = 0;
   if (piVar1 != (int *)0x0) {
     (**(code **)(*piVar1 + 8))(piVar1);
   }
-  piVar1 = *(int **)(this + 0x14);
+  piVar1 = this->field_14;
   if (piVar1 != (int *)0x0) {
     (**(code **)(*piVar1 + 8))(piVar1);
   }
   local_c = (void *)0xffffffff;
-  DirectX::Controller::ctor_dtor((Controller *)this);
+  DirectX::Controller::ctor_dtor(&this->base);
   ExceptionList = unaff_ESI;
   return;
 }
@@ -15529,22 +15826,20 @@ void __thiscall PC::KeyboardMouseInputController::vf03(void)
 
 // 00675110  PC::KeyboardMouseInputController::vf08
 
-KeyboardMouseInputController __thiscall
-PC::KeyboardMouseInputController::vf08(KeyboardMouseInputController *this)
+byte __thiscall PC::KeyboardMouseInputController::vf08(KeyboardMouseInputController *this)
 
 {
-  return this[0x1d];
+  return this->field_1d;
 }
 
 
 
 // 00675120  PC::KeyboardMouseInputController::vf09
 
-KeyboardMouseInputController __thiscall
-PC::KeyboardMouseInputController::vf09(KeyboardMouseInputController *this)
+undefined1 __thiscall PC::KeyboardMouseInputController::vf09(KeyboardMouseInputController *this)
 
 {
-  return this[0x1e];
+  return this->field_0x1e;
 }
 
 
@@ -15567,8 +15862,8 @@ void __thiscall PC::KeyboardMouseInputController::vf0A(KeyboardMouseInputControl
   float10 fVar1;
   
   fVar1 = (float10)Timer_GetPerfCounterSeconds();
-  *(double *)(this + 0x20) = (double)fVar1;
-  this[0x1e] = (KeyboardMouseInputController)0x0;
+  this->field_20 = (double)fVar1;
+  this->field_0x1e = 0;
   return;
 }
 
@@ -15579,10 +15874,10 @@ void __thiscall PC::KeyboardMouseInputController::vf0A(KeyboardMouseInputControl
 void __thiscall PC::KeyboardMouseInputController::vf05(KeyboardMouseInputController *this)
 
 {
-  if (this[0x1d] != (KeyboardMouseInputController)0x0) {
-    (**(code **)(**(int **)(this + 0x14) + 0x20))(*(int **)(this + 0x14));
-    (**(code **)(**(int **)(this + 0x18) + 0x20))(*(int **)(this + 0x18));
-    this[0x1d] = (KeyboardMouseInputController)0x0;
+  if (this->field_1d != 0) {
+    (**(code **)(*(int *)this->field_14 + 0x20))(this->field_14);
+    (**(code **)(*(int *)this->field_18 + 0x20))(this->field_18);
+    this->field_1d = 0;
   }
   return;
 }
@@ -15614,20 +15909,20 @@ void __thiscall PC::KeyboardMouseInputController::vf07(void)
 void __thiscall PC::DXController::vf05(DXController *this)
 
 {
-  (**(code **)(**(int **)(this + 0x18) + 0x20))(*(int **)(this + 0x18));
-  **(undefined4 **)(this + 0xc) = 0;
-  *(undefined4 *)(*(int *)(this + 0xc) + 4) = 0;
-  *(undefined4 *)(*(int *)(this + 0xc) + 8) = 0;
-  *(undefined4 *)(*(int *)(this + 0xc) + 0xc) = 0;
-  *(undefined4 *)(*(int *)(this + 0xc) + 0x10) = 0;
-  *(undefined4 *)(*(int *)(this + 0xc) + 0x14) = 0;
-  *(undefined4 *)(*(int *)(this + 0xc) + 0x18) = 0;
-  *(undefined4 *)(*(int *)(this + 0xc) + 0x1c) = 0;
-  *(undefined4 *)(*(int *)(this + 0xc) + 0x20) = 0;
-  *(undefined4 *)(*(int *)(this + 0xc) + 0x24) = 0;
-  *(undefined4 *)(*(int *)(this + 0xc) + 0x28) = 0;
-  *(undefined4 *)(*(int *)(this + 0xc) + 0x2c) = 0;
-  this[0x14] = (DXController)0x0;
+  (**(code **)(*(int *)this->field_18 + 0x20))(this->field_18);
+  *(undefined4 *)(this->base).field_0c = 0;
+  *(undefined4 *)((int)(this->base).field_0c + 4) = 0;
+  *(undefined4 *)((int)(this->base).field_0c + 8) = 0;
+  *(undefined4 *)((int)(this->base).field_0c + 0xc) = 0;
+  *(undefined4 *)((int)(this->base).field_0c + 0x10) = 0;
+  *(undefined4 *)((int)(this->base).field_0c + 0x14) = 0;
+  *(undefined4 *)((int)(this->base).field_0c + 0x18) = 0;
+  *(undefined4 *)((int)(this->base).field_0c + 0x1c) = 0;
+  *(undefined4 *)((int)(this->base).field_0c + 0x20) = 0;
+  *(undefined4 *)((int)(this->base).field_0c + 0x24) = 0;
+  *(undefined4 *)((int)(this->base).field_0c + 0x28) = 0;
+  *(undefined4 *)((int)(this->base).field_0c + 0x2c) = 0;
+  this->field_0x14 = 0;
   return;
 }
 
@@ -15676,11 +15971,13 @@ void Map_MarkTileFlags(int param_1,int param_2)
 void __thiscall PC::DXController::vf02(DXController *this)
 
 {
-  int iVar1;
-  float fVar2;
+  char cVar1;
+  void *pvVar2;
   int iVar3;
-  int iVar4;
-  undefined4 uVar5;
+  float fVar4;
+  int iVar5;
+  int iVar6;
+  undefined4 uVar7;
   int local_114;
   int iStack_110;
   int iStack_10c;
@@ -15692,185 +15989,193 @@ void __thiscall PC::DXController::vf02(DXController *this)
   uint local_4;
   
   local_4 = DAT_01106d90 ^ (uint)&local_114;
-  this[0x14] = (DXController)0x0;
-  if (this[9] != (DXController)0x0) {
+  cVar1 = (this->base).field_0x9;
+  this->field_0x14 = 0;
+  if (cVar1 != '\0') {
     memset(&local_114,0,0x110);
-    iVar3 = (**(code **)(**(int **)(this + 0x18) + 100))(*(int **)(this + 0x18));
-    if ((((iVar3 != 0) && (iVar3 != 1)) ||
-        (iVar3 = (**(code **)(**(int **)(this + 0x18) + 0x24))
-                           (*(int **)(this + 0x18),0x110,&local_114), iVar3 == -0x7ff8ffe2)) ||
-       (iVar3 == -0x7ff8fff4)) {
+    iVar5 = (**(code **)(*(int *)this->field_18 + 100))(this->field_18);
+    if ((((iVar5 != 0) && (iVar5 != 1)) ||
+        (iVar5 = (**(code **)(*(int *)this->field_18 + 0x24))(this->field_18,0x110,&local_114),
+        iVar5 == -0x7ff8ffe2)) || (iVar5 == -0x7ff8fff4)) {
       __security_check_cookie(local_4 ^ (uint)&local_114);
       return;
     }
-    iVar3 = 0;
-    this[0x14] = (DXController)0x1;
-    if (0 < *(int *)(this + 0x24)) {
+    iVar5 = 0;
+    this->field_0x14 = 1;
+    if (0 < this->count_24) {
       do {
-        if (acStack_e4[iVar3] == -0x80) {
-          uVar5 = 0x3f800000;
+        if (acStack_e4[iVar5] == -0x80) {
+          uVar7 = 0x3f800000;
         }
         else {
-          uVar5 = 0;
+          uVar7 = 0;
         }
-        iVar4 = iVar3 * 4;
-        iVar3 = iVar3 + 1;
+        iVar6 = iVar5 * 4;
+        iVar5 = iVar5 + 1;
         *(undefined4 *)
-         (*(int *)(this + 0xc) +
-         (*(int *)(*(int *)(this + 0x34) + iVar4) + *(int *)(this + 0x28)) * 4) = uVar5;
-      } while (iVar3 < *(int *)(this + 0x24));
+         ((int)(this->base).field_0c + (*(int *)((int)this->field_34 + iVar6) + this->field_28) * 4)
+             = uVar7;
+      } while (iVar5 < this->count_24);
     }
-    iVar3 = **(int **)(this + 0x3c);
-    local_114 = *(int *)(*(int *)(this + 0x4c) + iVar3 * 4) + local_114;
-    if ((iVar3 == 4) || (iVar3 == 5)) {
-      fVar2 = ((float)local_114 + 32768.0) / 65535.0;
-    }
-    else {
-      fVar2 = (((float)local_114 + 32768.0) / 65535.0) * 2.0 - 1.0;
-    }
-    if (fVar2 < 0.0) {
-      *(float *)(*(int *)(this + 0xc) + 4 + iVar3 * 8) = -0.0 - fVar2;
-      *(undefined4 *)(*(int *)(this + 0xc) + iVar3 * 8) = 0;
+    iVar5 = *(int *)this->field_3c;
+    local_114 = *(int *)((int)this->field_4c + iVar5 * 4) + local_114;
+    if ((iVar5 == 4) || (iVar5 == 5)) {
+      fVar4 = ((float)local_114 + 32768.0) / 65535.0;
     }
     else {
-      *(float *)(*(int *)(this + 0xc) + iVar3 * 8) = fVar2;
-      *(undefined4 *)(*(int *)(this + 0xc) + 4 + iVar3 * 8) = 0;
+      fVar4 = (((float)local_114 + 32768.0) / 65535.0) * 2.0 - 1.0;
     }
-    iVar3 = *(int *)(*(int *)(this + 0x3c) + 4);
-    iStack_110 = *(int *)(*(int *)(this + 0x4c) + iVar3 * 4) + iStack_110;
-    if ((iVar3 == 4) || (iVar3 == 5)) {
-      fVar2 = ((float)iStack_110 + 32768.0) / 65535.0;
-    }
-    else {
-      fVar2 = (((float)iStack_110 + 32768.0) / 65535.0) * 2.0 - 1.0;
-    }
-    if (fVar2 < 0.0) {
-      *(float *)(*(int *)(this + 0xc) + 4 + iVar3 * 8) = -0.0 - fVar2;
-      *(undefined4 *)(*(int *)(this + 0xc) + iVar3 * 8) = 0;
+    pvVar2 = (this->base).field_0c;
+    if (fVar4 < 0.0) {
+      *(float *)((int)pvVar2 + iVar5 * 8 + 4) = -0.0 - fVar4;
+      *(undefined4 *)((int)(this->base).field_0c + iVar5 * 8) = 0;
     }
     else {
-      *(float *)(*(int *)(this + 0xc) + iVar3 * 8) = fVar2;
-      *(undefined4 *)(*(int *)(this + 0xc) + 4 + iVar3 * 8) = 0;
+      *(float *)((int)pvVar2 + iVar5 * 8) = fVar4;
+      *(undefined4 *)((int)(this->base).field_0c + iVar5 * 8 + 4) = 0;
     }
-    iVar3 = *(int *)(*(int *)(this + 0x3c) + 8);
-    iStack_108 = *(int *)(*(int *)(this + 0x4c) + iVar3 * 4) + iStack_108;
-    if ((iVar3 == 4) || (iVar3 == 5)) {
-      fVar2 = ((float)iStack_108 + 32768.0) / 65535.0;
-    }
-    else {
-      fVar2 = (((float)iStack_108 + 32768.0) / 65535.0) * 2.0 - 1.0;
-    }
-    if (fVar2 < 0.0) {
-      *(float *)(*(int *)(this + 0xc) + 4 + iVar3 * 8) = -0.0 - fVar2;
-      *(undefined4 *)(*(int *)(this + 0xc) + iVar3 * 8) = 0;
+    iVar5 = *(int *)((int)this->field_3c + 4);
+    iStack_110 = *(int *)((int)this->field_4c + iVar5 * 4) + iStack_110;
+    if ((iVar5 == 4) || (iVar5 == 5)) {
+      fVar4 = ((float)iStack_110 + 32768.0) / 65535.0;
     }
     else {
-      *(float *)(*(int *)(this + 0xc) + iVar3 * 8) = fVar2;
-      *(undefined4 *)(*(int *)(this + 0xc) + 4 + iVar3 * 8) = 0;
+      fVar4 = (((float)iStack_110 + 32768.0) / 65535.0) * 2.0 - 1.0;
     }
-    iVar3 = *(int *)(*(int *)(this + 0x3c) + 0xc);
-    iStack_104 = *(int *)(*(int *)(this + 0x4c) + iVar3 * 4) + iStack_104;
-    if ((iVar3 == 4) || (iVar3 == 5)) {
-      fVar2 = ((float)iStack_104 + 32768.0) / 65535.0;
-    }
-    else {
-      fVar2 = (((float)iStack_104 + 32768.0) / 65535.0) * 2.0 - 1.0;
-    }
-    if (fVar2 < 0.0) {
-      *(float *)(*(int *)(this + 0xc) + 4 + iVar3 * 8) = -0.0 - fVar2;
-      *(undefined4 *)(*(int *)(this + 0xc) + iVar3 * 8) = 0;
+    pvVar2 = (this->base).field_0c;
+    if (fVar4 < 0.0) {
+      *(float *)((int)pvVar2 + iVar5 * 8 + 4) = -0.0 - fVar4;
+      *(undefined4 *)((int)(this->base).field_0c + iVar5 * 8) = 0;
     }
     else {
-      *(float *)(*(int *)(this + 0xc) + iVar3 * 8) = fVar2;
-      *(undefined4 *)(*(int *)(this + 0xc) + 4 + iVar3 * 8) = 0;
+      *(float *)((int)pvVar2 + iVar5 * 8) = fVar4;
+      *(undefined4 *)((int)(this->base).field_0c + iVar5 * 8 + 4) = 0;
     }
-    iVar3 = *(int *)(*(int *)(this + 0x3c) + 0x10);
-    iStack_10c = *(int *)(*(int *)(this + 0x4c) + iVar3 * 4) + iStack_10c;
-    if ((iVar3 == 4) || (iVar3 == 5)) {
-      fVar2 = ((float)iStack_10c + 32768.0) / 65535.0;
-    }
-    else {
-      fVar2 = (((float)iStack_10c + 32768.0) / 65535.0) * 2.0 - 1.0;
-    }
-    if (fVar2 < 0.0) {
-      *(float *)(*(int *)(this + 0xc) + 4 + iVar3 * 8) = -0.0 - fVar2;
-      *(undefined4 *)(*(int *)(this + 0xc) + iVar3 * 8) = 0;
+    iVar5 = *(int *)((int)this->field_3c + 8);
+    iStack_108 = *(int *)((int)this->field_4c + iVar5 * 4) + iStack_108;
+    if ((iVar5 == 4) || (iVar5 == 5)) {
+      fVar4 = ((float)iStack_108 + 32768.0) / 65535.0;
     }
     else {
-      *(float *)(*(int *)(this + 0xc) + iVar3 * 8) = fVar2;
-      *(undefined4 *)(*(int *)(this + 0xc) + 4 + iVar3 * 8) = 0;
+      fVar4 = (((float)iStack_108 + 32768.0) / 65535.0) * 2.0 - 1.0;
     }
-    iVar3 = *(int *)(*(int *)(this + 0x3c) + 0x14);
-    iStack_100 = *(int *)(*(int *)(this + 0x4c) + iVar3 * 4) + iStack_100;
-    if ((iVar3 == 4) || (iVar3 == 5)) {
-      fVar2 = ((float)iStack_100 + 32768.0) / 65535.0;
-    }
-    else {
-      fVar2 = (((float)iStack_100 + 32768.0) / 65535.0) * 2.0 - 1.0;
-    }
-    if (fVar2 < 0.0) {
-      *(float *)(*(int *)(this + 0xc) + 4 + iVar3 * 8) = -0.0 - fVar2;
-      *(undefined4 *)(*(int *)(this + 0xc) + iVar3 * 8) = 0;
+    pvVar2 = (this->base).field_0c;
+    if (fVar4 < 0.0) {
+      *(float *)((int)pvVar2 + iVar5 * 8 + 4) = -0.0 - fVar4;
+      *(undefined4 *)((int)(this->base).field_0c + iVar5 * 8) = 0;
     }
     else {
-      *(float *)(*(int *)(this + 0xc) + iVar3 * 8) = fVar2;
-      *(undefined4 *)(*(int *)(this + 0xc) + 4 + iVar3 * 8) = 0;
+      *(float *)((int)pvVar2 + iVar5 * 8) = fVar4;
+      *(undefined4 *)((int)(this->base).field_0c + iVar5 * 8 + 4) = 0;
     }
-    if (*(int *)(this + 0x54) != -1) {
-      fVar2 = ((float)(int)((-(uint)(acStack_e4[*(int *)(this + 0x54)] != -0x80) & 0xffff0001) +
-                            0x7fff + *(int *)(*(int *)(this + 0x4c) + 0x10)) + 32768.0) / 65535.0;
-      if (fVar2 < 0.0) {
-        *(float *)(*(int *)(this + 0xc) + 0x24) = -0.0 - fVar2;
-        *(undefined4 *)(*(int *)(this + 0xc) + 0x20) = 0;
+    iVar5 = *(int *)((int)this->field_3c + 0xc);
+    iStack_104 = *(int *)((int)this->field_4c + iVar5 * 4) + iStack_104;
+    if ((iVar5 == 4) || (iVar5 == 5)) {
+      fVar4 = ((float)iStack_104 + 32768.0) / 65535.0;
+    }
+    else {
+      fVar4 = (((float)iStack_104 + 32768.0) / 65535.0) * 2.0 - 1.0;
+    }
+    pvVar2 = (this->base).field_0c;
+    if (fVar4 < 0.0) {
+      *(float *)((int)pvVar2 + iVar5 * 8 + 4) = -0.0 - fVar4;
+      *(undefined4 *)((int)(this->base).field_0c + iVar5 * 8) = 0;
+    }
+    else {
+      *(float *)((int)pvVar2 + iVar5 * 8) = fVar4;
+      *(undefined4 *)((int)(this->base).field_0c + iVar5 * 8 + 4) = 0;
+    }
+    iVar5 = *(int *)((int)this->field_3c + 0x10);
+    iStack_10c = *(int *)((int)this->field_4c + iVar5 * 4) + iStack_10c;
+    if ((iVar5 == 4) || (iVar5 == 5)) {
+      fVar4 = ((float)iStack_10c + 32768.0) / 65535.0;
+    }
+    else {
+      fVar4 = (((float)iStack_10c + 32768.0) / 65535.0) * 2.0 - 1.0;
+    }
+    pvVar2 = (this->base).field_0c;
+    if (fVar4 < 0.0) {
+      *(float *)((int)pvVar2 + iVar5 * 8 + 4) = -0.0 - fVar4;
+      *(undefined4 *)((int)(this->base).field_0c + iVar5 * 8) = 0;
+    }
+    else {
+      *(float *)((int)pvVar2 + iVar5 * 8) = fVar4;
+      *(undefined4 *)((int)(this->base).field_0c + iVar5 * 8 + 4) = 0;
+    }
+    iVar5 = *(int *)((int)this->field_3c + 0x14);
+    iStack_100 = *(int *)((int)this->field_4c + iVar5 * 4) + iStack_100;
+    if ((iVar5 == 4) || (iVar5 == 5)) {
+      fVar4 = ((float)iStack_100 + 32768.0) / 65535.0;
+    }
+    else {
+      fVar4 = (((float)iStack_100 + 32768.0) / 65535.0) * 2.0 - 1.0;
+    }
+    pvVar2 = (this->base).field_0c;
+    if (fVar4 < 0.0) {
+      *(float *)((int)pvVar2 + iVar5 * 8 + 4) = -0.0 - fVar4;
+      *(undefined4 *)((int)(this->base).field_0c + iVar5 * 8) = 0;
+    }
+    else {
+      *(float *)((int)pvVar2 + iVar5 * 8) = fVar4;
+      *(undefined4 *)((int)(this->base).field_0c + iVar5 * 8 + 4) = 0;
+    }
+    if (this->field_54 != -1) {
+      pvVar2 = (this->base).field_0c;
+      fVar4 = ((float)(int)((-(uint)(acStack_e4[this->field_54] != -0x80) & 0xffff0001) + 0x7fff +
+                           *(int *)((int)this->field_4c + 0x10)) + 32768.0) / 65535.0;
+      if (fVar4 < 0.0) {
+        *(float *)((int)pvVar2 + 0x24) = -0.0 - fVar4;
+        *(undefined4 *)((int)(this->base).field_0c + 0x20) = 0;
       }
       else {
-        *(float *)(*(int *)(this + 0xc) + 0x20) = fVar2;
-        *(undefined4 *)(*(int *)(this + 0xc) + 0x24) = 0;
+        *(float *)((int)pvVar2 + 0x20) = fVar4;
+        *(undefined4 *)((int)(this->base).field_0c + 0x24) = 0;
       }
     }
-    if (*(int *)(this + 0x58) != -1) {
-      fVar2 = ((float)(int)((-(uint)(acStack_e4[*(int *)(this + 0x58)] != -0x80) & 0xffff0001) +
-                            0x7fff + *(int *)(*(int *)(this + 0x4c) + 0x14)) + 32768.0) / 65535.0;
-      if (fVar2 < 0.0) {
-        *(float *)(*(int *)(this + 0xc) + 0x2c) = -0.0 - fVar2;
-        *(undefined4 *)(*(int *)(this + 0xc) + 0x28) = 0;
+    if (this->field_58 != -1) {
+      fVar4 = ((float)(int)((-(uint)(acStack_e4[this->field_58] != -0x80) & 0xffff0001) + 0x7fff +
+                           *(int *)((int)this->field_4c + 0x14)) + 32768.0) / 65535.0;
+      if (fVar4 < 0.0) {
+        *(float *)((int)(this->base).field_0c + 0x2c) = -0.0 - fVar4;
+        *(undefined4 *)((int)(this->base).field_0c + 0x28) = 0;
       }
       else {
-        *(float *)(*(int *)(this + 0xc) + 0x28) = fVar2;
-        *(undefined4 *)(*(int *)(this + 0xc) + 0x2c) = 0;
+        *(float *)((int)(this->base).field_0c + 0x28) = fVar4;
+        *(undefined4 *)((int)(this->base).field_0c + 0x2c) = 0;
       }
     }
-    iVar3 = 0;
-    if (0 < *(int *)(this + 0x48)) {
+    iVar5 = 0;
+    if (0 < this->count_48) {
       do {
-        iVar4 = *(int *)(*(int *)(this + 0x44) + iVar3 * 4);
-        if (iVar4 != -1) {
-          iVar1 = *(int *)(*(int *)(this + 0x3c) + iVar3 * 4);
-          iVar4 = *(int *)(*(int *)(this + 0x4c) + iVar1 * 4) + aiStack_fc[iVar4];
-          if ((iVar1 == 4) || (iVar1 == 5)) {
-            fVar2 = ((float)iVar4 + 32768.0) / 65535.0;
+        iVar6 = *(int *)((int)this->field_44 + iVar5 * 4);
+        if (iVar6 != -1) {
+          iVar3 = *(int *)((int)this->field_3c + iVar5 * 4);
+          iVar6 = *(int *)((int)this->field_4c + iVar3 * 4) + aiStack_fc[iVar6];
+          if ((iVar3 == 4) || (iVar3 == 5)) {
+            fVar4 = ((float)iVar6 + 32768.0) / 65535.0;
           }
           else {
-            fVar2 = (((float)iVar4 + 32768.0) / 65535.0) * 2.0 - 1.0;
+            fVar4 = (((float)iVar6 + 32768.0) / 65535.0) * 2.0 - 1.0;
           }
-          if (fVar2 < 0.0) {
-            *(float *)(*(int *)(this + 0xc) + 4 + iVar1 * 8) = -0.0 - fVar2;
-            *(undefined4 *)(*(int *)(this + 0xc) + iVar1 * 8) = 0;
+          pvVar2 = (this->base).field_0c;
+          if (fVar4 < 0.0) {
+            *(float *)((int)pvVar2 + iVar3 * 8 + 4) = -0.0 - fVar4;
+            *(undefined4 *)((int)(this->base).field_0c + iVar3 * 8) = 0;
           }
           else {
-            *(float *)(*(int *)(this + 0xc) + iVar1 * 8) = fVar2;
-            *(undefined4 *)(*(int *)(this + 0xc) + 4 + iVar1 * 8) = 0;
+            *(float *)((int)pvVar2 + iVar3 * 8) = fVar4;
+            *(undefined4 *)((int)(this->base).field_0c + iVar3 * 8 + 4) = 0;
           }
         }
-        iVar3 = iVar3 + 1;
-      } while (iVar3 < *(int *)(this + 0x48));
+        iVar5 = iVar5 + 1;
+      } while (iVar5 < this->count_48);
     }
-    iVar3 = 0;
-    if (0 < *(int *)(this + 0x2c)) {
+    iVar5 = 0;
+    if (0 < this->count_2c) {
       do {
-        Map_MarkTileFlags(*(int *)(this + 0x30) + iVar3 * 4,aiStack_fc[iVar3 + 2]);
-        iVar3 = iVar3 + 1;
-      } while (iVar3 < *(int *)(this + 0x2c));
+        Map_MarkTileFlags((void *)((int)this->field_30 + iVar5 * 4),aiStack_fc[iVar5 + 2]);
+        iVar5 = iVar5 + 1;
+      } while (iVar5 < this->count_2c);
     }
   }
   __security_check_cookie(local_4 ^ (uint)&local_114);
@@ -15901,13 +16206,12 @@ void __thiscall PC::DInput::vf0B(DInput *this)
   HWND pHVar1;
   int iVar2;
   
-  if (((this[0x5c] != (DInput)0x0) ||
-      (pHVar1 = GetForegroundWindow(), pHVar1 == *(HWND *)(this + 0x50))) &&
-     (iVar2 = 0, 0 < *(int *)(this + 0x30))) {
+  if (((this->field_5c != 0) || (pHVar1 = GetForegroundWindow(), pHVar1 == this->hwnd)) &&
+     (iVar2 = 0, 0 < (this->base).field_30)) {
     do {
-      (**(code **)(**(int **)(*(int *)(this + 0x2c) + iVar2 * 4) + 0x10))();
+      (**(code **)(**(int **)((int)(this->base).field_2c + iVar2 * 4) + 0x10))();
       iVar2 = iVar2 + 1;
-    } while (iVar2 < *(int *)(this + 0x30));
+    } while (iVar2 < (this->base).field_30);
   }
   return;
 }
@@ -15922,11 +16226,11 @@ void __thiscall PC::DInput::vf0D(DInput *this)
   int iVar1;
   
   iVar1 = 0;
-  if (0 < *(int *)(this + 0x30)) {
+  if (0 < (this->base).field_30) {
     do {
-      (**(code **)(**(int **)(*(int *)(this + 0x2c) + iVar1 * 4) + 0x14))();
+      (**(code **)(**(int **)((int)(this->base).field_2c + iVar1 * 4) + 0x14))();
       iVar1 = iVar1 + 1;
-    } while (iVar1 < *(int *)(this + 0x30));
+    } while (iVar1 < (this->base).field_30);
   }
   return;
 }
@@ -15944,31 +16248,30 @@ void __thiscall PC::DInput::vf0E(DInput *this,undefined4 param_2)
   HWND pHVar4;
   int iVar5;
   
-  if (this[0x91] != (DInput)0x0) {
-    iVar1 = *(int *)(this + 0x30);
+  if (this->field_91 != 0) {
+    iVar1 = (this->base).field_30;
     iVar5 = 0;
     if (0 < iVar1) {
       do {
-        piVar2 = *(int **)(*(int *)(this + 0x2c) + iVar5 * 4);
+        piVar2 = *(int **)((int)(this->base).field_2c + iVar5 * 4);
         pcVar3 = *(code **)(*piVar2 + 8);
         *(undefined1 *)((int)piVar2 + 9) = 1;
         (*pcVar3)();
         iVar5 = iVar5 + 1;
       } while (iVar5 < iVar1);
     }
-    this[0x91] = (DInput)0x0;
+    this->field_91 = 0;
   }
   Input_UpdateCursorClip(0);
-  if (this[8] != (DInput)0x0) {
-    (**(code **)(*(int *)this + 0x2c))();
-    this[8] = (DInput)0x0;
+  if ((this->base).field_08 != 0) {
+    (**(code **)((int)(this->base).vftable + 0x2c))();
+    (this->base).field_08 = 0;
   }
-  if (*(int *)(this + 0x58) != 0) {
-    if ((this[0x5c] == (DInput)0x0) &&
-       (pHVar4 = GetForegroundWindow(), pHVar4 != *(HWND *)(this + 0x50))) {
+  if (this->field_58 != (void *)0x0) {
+    if ((this->field_5c == 0) && (pHVar4 = GetForegroundWindow(), pHVar4 != this->hwnd)) {
       return;
     }
-    DirectX::GenericInput::vf0E((GenericInput *)this,param_2);
+    DirectX::GenericInput::vf0E(&this->base,param_2);
   }
   return;
 }
@@ -16042,24 +16345,23 @@ void __thiscall PC::DXController::vf06(DXController *this,float param_2,float pa
   undefined4 local_3c;
   undefined4 local_38;
   undefined4 local_34;
-  undefined4 local_1c;
+  uint local_1c;
   undefined4 *local_14;
   undefined4 local_10;
   undefined4 local_c;
   int *local_8;
   undefined4 local_4;
   
-  if ((this[8] != (DXController)0x0) &&
-     ((0.0001 < ABS(param_2 - *(float *)(this + 100)) ||
-      (0.0001 < ABS(param_3 - *(float *)(this + 0x68)))))) {
-    *(float *)(this + 100) = param_2;
-    *(float *)(this + 0x68) = param_3;
+  if (((this->base).field_0x8 != '\0') &&
+     ((0.0001 < ABS(param_2 - this->field_64) || (0.0001 < ABS(param_3 - this->field_68))))) {
+    this->field_64 = param_2;
+    this->field_68 = param_3;
     local_40 = 0;
     local_3c = 0;
     memset(&local_38,0,0x38);
-    local_1c = *(undefined4 *)(this + 0x6c);
+    local_1c = this->field_6c;
     local_8 = &local_48;
-    piVar1 = *(int **)(this + 0x5c);
+    piVar1 = this->field_5c;
     local_14 = &local_40;
     local_38 = 0x38;
     local_34 = 0x12;
@@ -16071,7 +16373,7 @@ void __thiscall PC::DXController::vf06(DXController *this,float param_2,float pa
       local_44 = local_48;
       (**(code **)(*piVar1 + 0x18))(piVar1,&local_38,0x20000100);
     }
-    piVar1 = *(int **)(this + 0x60);
+    piVar1 = this->field_60;
     if (piVar1 != (int *)0x0) {
       local_48 = (int)(param_3 * 10000.0);
       local_44 = (int)(param_3 * 10000.0);
@@ -16090,8 +16392,8 @@ void __thiscall PC::DInput::vf13(DInput *this,int param_2,undefined4 param_3,und
 {
   int *piVar1;
   
-  if ((param_2 < *(int *)(this + 0x30)) &&
-     (piVar1 = *(int **)(*(int *)(this + 0x2c) + param_2 * 4), piVar1 != (int *)0x0)) {
+  if ((param_2 < (this->base).field_30) &&
+     (piVar1 = *(int **)((int)(this->base).field_2c + param_2 * 4), piVar1 != (int *)0x0)) {
     (**(code **)(*piVar1 + 0x18))(param_3,param_4);
   }
   return;
@@ -16106,8 +16408,8 @@ void __thiscall PC::DInput::vf14(DInput *this,int param_2)
 {
   int *piVar1;
   
-  if ((param_2 < *(int *)(this + 0x30)) &&
-     (piVar1 = *(int **)(*(int *)(this + 0x2c) + param_2 * 4), piVar1 != (int *)0x0)) {
+  if ((param_2 < (this->base).field_30) &&
+     (piVar1 = *(int **)((int)(this->base).field_2c + param_2 * 4), piVar1 != (int *)0x0)) {
     (**(code **)(*piVar1 + 0x1c))();
   }
   return;
@@ -16123,10 +16425,10 @@ uint __thiscall PC::XInputController::vf02(XInputController *this)
 
 {
   double dVar1;
-  int iVar2;
-  float fVar3;
+  char cVar2;
+  void *pvVar3;
   float fVar4;
-  uint uVar5;
+  float fVar5;
   uint in_EAX;
   undefined4 unaff_EBX;
   undefined4 unaff_ESI;
@@ -16134,9 +16436,10 @@ uint __thiscall PC::XInputController::vf02(XInputController *this)
   undefined4 uVar7;
   undefined4 uVar8;
   undefined4 uVar9;
-  short *psVar10;
-  undefined8 uVar11;
-  int iStack_34;
+  uint uVar10;
+  short *psVar11;
+  undefined8 uVar12;
+  uint uStack_34;
   uint uStack_30;
   short local_2c;
   short sStack_2a;
@@ -16144,25 +16447,26 @@ uint __thiscall PC::XInputController::vf02(XInputController *this)
   short sStack_26;
   tagINPUT tStack_24;
   
-  uVar11 = CONCAT44(unaff_EBX,unaff_ESI);
-  this[0x14] = (XInputController)0x0;
-  if (this[9] != (XInputController)0x0) {
-    uVar7 = *(undefined4 *)(this + 0x18);
-    psVar10 = &local_2c;
-    in_EAX = Ordinal_2(uVar7,psVar10);
+  uVar12 = CONCAT44(unaff_EBX,unaff_ESI);
+  cVar2 = (this->base).field_0x9;
+  this->field_14 = 0;
+  if (cVar2 != '\0') {
+    uVar10 = this->field_18;
+    psVar11 = &local_2c;
+    in_EAX = Ordinal_2(uVar10,psVar11);
     if (in_EAX == 0) {
-      if (*(int *)(this + 0x20) == iStack_34) {
-        fVar6 = (float10)Timer_GetPerfCounterSeconds(uVar7,psVar10,uVar11);
-        this[0x1c] = (XInputController)((float10)600.0 < fVar6 - (float10)*(double *)(this + 0x28));
+      if (this->field_20 == uStack_34) {
+        fVar6 = (float10)Timer_GetPerfCounterSeconds(uVar10,psVar11,uVar12);
+        this->field_1c = (float10)600.0 < fVar6 - (float10)this->start_time_28;
       }
       else {
-        this[0x1c] = (XInputController)0x0;
-        fVar6 = (float10)Timer_GetPerfCounterSeconds(uVar7,psVar10,uVar11);
-        uVar5 = _DAT_0193de68 & 1;
-        dVar1 = *(double *)(this + 0x28);
-        *(int *)(this + 0x20) = iStack_34;
-        *(double *)(this + 0x28) = (double)fVar6;
-        if (uVar5 == 0) {
+        this->field_1c = 0;
+        fVar6 = (float10)Timer_GetPerfCounterSeconds(uVar10,psVar11,uVar12);
+        uVar10 = _DAT_0193de68 & 1;
+        dVar1 = this->start_time_28;
+        this->field_20 = uStack_34;
+        this->start_time_28 = (double)fVar6;
+        if (uVar10 == 0) {
           _DAT_0193de68 = _DAT_0193de68 | 1;
           DAT_0193de60 = 30.0;
         }
@@ -16178,49 +16482,50 @@ uint __thiscall PC::XInputController::vf02(XInputController *this)
           SendInput(1,&tStack_24,0x1c);
         }
       }
-      fVar4 = 0.0;
-      this[0x14] = (XInputController)0x1;
-      *(float *)(*(int *)(this + 0xc) + 0x20) = (float)(uStack_30 >> 0x10 & 0xff) / 255.0;
-      *(float *)(*(int *)(this + 0xc) + 0x28) = (float)(uStack_30 >> 0x18) / 255.0;
-      fVar3 = fVar4;
+      fVar5 = 0.0;
+      pvVar3 = (this->base).field_0c;
+      this->field_14 = 1;
+      *(float *)((int)pvVar3 + 0x20) = (float)(uStack_30 >> 0x10 & 0xff) / 255.0;
+      *(float *)((int)(this->base).field_0c + 0x28) = (float)(uStack_30 >> 0x18) / 255.0;
+      fVar4 = fVar5;
       if (0 < local_2c) {
-        fVar3 = (float)(int)local_2c / 32767.0;
+        fVar4 = (float)(int)local_2c / 32767.0;
       }
-      **(float **)(this + 0xc) = fVar3;
-      fVar3 = fVar4;
+      *(float *)(this->base).field_0c = fVar4;
+      fVar4 = fVar5;
       if (local_2c < 0) {
-        fVar3 = (float)(int)local_2c * -3.0517578e-05;
+        fVar4 = (float)(int)local_2c * -3.0517578e-05;
       }
-      *(float *)(*(int *)(this + 0xc) + 4) = fVar3;
-      fVar3 = fVar4;
+      *(float *)((int)(this->base).field_0c + 4) = fVar4;
+      fVar4 = fVar5;
       if (0 < sStack_2a) {
-        fVar3 = (float)(int)sStack_2a / 32767.0;
+        fVar4 = (float)(int)sStack_2a / 32767.0;
       }
-      *(float *)(*(int *)(this + 0xc) + 0xc) = fVar3;
-      fVar3 = fVar4;
+      *(float *)((int)(this->base).field_0c + 0xc) = fVar4;
+      fVar4 = fVar5;
       if (sStack_2a < 0) {
-        fVar3 = (float)(int)sStack_2a * -3.0517578e-05;
+        fVar4 = (float)(int)sStack_2a * -3.0517578e-05;
       }
-      *(float *)(*(int *)(this + 0xc) + 8) = fVar3;
-      fVar3 = fVar4;
+      *(float *)((int)(this->base).field_0c + 8) = fVar4;
+      fVar4 = fVar5;
       if (0 < sStack_28) {
-        fVar3 = (float)(int)sStack_28 / 32767.0;
+        fVar4 = (float)(int)sStack_28 / 32767.0;
       }
-      *(float *)(*(int *)(this + 0xc) + 0x10) = fVar3;
-      fVar3 = fVar4;
+      *(float *)((int)(this->base).field_0c + 0x10) = fVar4;
+      fVar4 = fVar5;
       if (sStack_28 < 0) {
-        fVar3 = (float)(int)sStack_28 * -3.0517578e-05;
+        fVar4 = (float)(int)sStack_28 * -3.0517578e-05;
       }
-      *(float *)(*(int *)(this + 0xc) + 0x14) = fVar3;
-      fVar3 = fVar4;
+      *(float *)((int)(this->base).field_0c + 0x14) = fVar4;
+      fVar4 = fVar5;
       if (0 < sStack_26) {
-        fVar3 = (float)(int)sStack_26 / 32767.0;
+        fVar4 = (float)(int)sStack_26 / 32767.0;
       }
-      *(float *)(*(int *)(this + 0xc) + 0x1c) = fVar3;
+      *(float *)((int)(this->base).field_0c + 0x1c) = fVar4;
       if (sStack_26 < 0) {
-        fVar4 = (float)(int)sStack_26 * -3.0517578e-05;
+        fVar5 = (float)(int)sStack_26 * -3.0517578e-05;
       }
-      *(float *)(*(int *)(this + 0xc) + 0x18) = fVar4;
+      *(float *)((int)(this->base).field_0c + 0x18) = fVar5;
       uVar7 = 0;
       uVar8 = 0;
       if ((uStack_30 & 1) == 0) {
@@ -16229,74 +16534,74 @@ uint __thiscall PC::XInputController::vf02(XInputController *this)
       else {
         uVar9 = 0x3f800000;
       }
-      *(undefined4 *)(*(int *)(this + 0xc) + 0x5c) = uVar9;
+      *(undefined4 *)((int)(this->base).field_0c + 0x5c) = uVar9;
       uVar9 = uVar8;
       if ((uStack_30 & 2) != 0) {
         uVar9 = 0x3f800000;
       }
-      *(undefined4 *)(*(int *)(this + 0xc) + 0x58) = uVar9;
+      *(undefined4 *)((int)(this->base).field_0c + 0x58) = uVar9;
       if ((uStack_30 & 4) != 0) {
         uVar7 = 0x3f800000;
       }
-      *(undefined4 *)(*(int *)(this + 0xc) + 100) = uVar7;
+      *(undefined4 *)((int)(this->base).field_0c + 100) = uVar7;
       uVar7 = uVar8;
       if ((uStack_30 & 8) != 0) {
         uVar7 = 0x3f800000;
       }
-      *(undefined4 *)(*(int *)(this + 0xc) + 0x60) = uVar7;
+      *(undefined4 *)((int)(this->base).field_0c + 0x60) = uVar7;
       uVar7 = uVar8;
       if ((uStack_30 & 0x10) != 0) {
         uVar7 = 0x3f800000;
       }
-      *(undefined4 *)(*(int *)(this + 0xc) + 0x48) = uVar7;
+      *(undefined4 *)((int)(this->base).field_0c + 0x48) = uVar7;
       uVar7 = uVar8;
       if ((uStack_30 & 0x20) != 0) {
         uVar7 = 0x3f800000;
       }
-      *(undefined4 *)(*(int *)(this + 0xc) + 0x4c) = uVar7;
+      *(undefined4 *)((int)(this->base).field_0c + 0x4c) = uVar7;
       uVar7 = uVar8;
       if ((uStack_30 & 0x40) != 0) {
         uVar7 = 0x3f800000;
       }
-      *(undefined4 *)(*(int *)(this + 0xc) + 0x50) = uVar7;
+      *(undefined4 *)((int)(this->base).field_0c + 0x50) = uVar7;
       uVar7 = uVar8;
       if ((uStack_30 & 0x80) != 0) {
         uVar7 = 0x3f800000;
       }
-      *(undefined4 *)(*(int *)(this + 0xc) + 0x54) = uVar7;
+      *(undefined4 *)((int)(this->base).field_0c + 0x54) = uVar7;
       uVar7 = uVar8;
       if ((uStack_30 & 0x100) != 0) {
         uVar7 = 0x3f800000;
       }
-      *(undefined4 *)(*(int *)(this + 0xc) + 0x44) = uVar7;
+      *(undefined4 *)((int)(this->base).field_0c + 0x44) = uVar7;
       uVar7 = uVar8;
       if ((uStack_30 & 0x200) != 0) {
         uVar7 = 0x3f800000;
       }
-      *(undefined4 *)(*(int *)(this + 0xc) + 0x40) = uVar7;
+      *(undefined4 *)((int)(this->base).field_0c + 0x40) = uVar7;
       uVar7 = uVar8;
       if ((uStack_30 & 0x1000) != 0) {
         uVar7 = 0x3f800000;
       }
-      *(undefined4 *)(*(int *)(this + 0xc) + 0x30) = uVar7;
+      *(undefined4 *)((int)(this->base).field_0c + 0x30) = uVar7;
       uVar7 = uVar8;
       if ((uStack_30 & 0x2000) != 0) {
         uVar7 = 0x3f800000;
       }
-      iVar2 = *(int *)(this + 0xc);
-      *(undefined4 *)(iVar2 + 0x34) = uVar7;
+      pvVar3 = (this->base).field_0c;
+      *(undefined4 *)((int)pvVar3 + 0x34) = uVar7;
       uVar7 = uVar8;
       if ((uStack_30 & 0x4000) != 0) {
         uVar7 = 0x3f800000;
       }
-      *(undefined4 *)(*(int *)(this + 0xc) + 0x38) = uVar7;
+      *(undefined4 *)((int)(this->base).field_0c + 0x38) = uVar7;
       if ((uStack_30 & 0x8000) != 0) {
         uVar8 = 0x3f800000;
       }
-      *(undefined4 *)(*(int *)(this + 0xc) + 0x3c) = uVar8;
-      return CONCAT31((int3)((uint)iVar2 >> 8),1);
+      *(undefined4 *)((int)(this->base).field_0c + 0x3c) = uVar8;
+      return CONCAT31((int3)((uint)pvVar3 >> 8),1);
     }
-    this[9] = (XInputController)0x0;
+    (this->base).field_0x9 = 0;
   }
   return in_EAX & 0xffffff00;
 }
@@ -16325,18 +16630,18 @@ void __thiscall PC::KeyboardMouseInputController::vf0C(KeyboardMouseInputControl
 {
   int iVar1;
   
-  if (this[0x1c] == (KeyboardMouseInputController)0x0) {
+  if (this->field_1c == 0) {
     return;
   }
-  (**(code **)(*(int *)this + 0x14))();
-  iVar1 = (**(code **)(**(int **)(this + 0x18) + 0x34))
-                    (*(int **)(this + 0x18),*(undefined4 *)(DAT_01279680 + 0x50),6);
+  (**(code **)((int)(this->base).vftable + 0x14))();
+  iVar1 = (**(code **)(*(int *)this->field_18 + 0x34))
+                    (this->field_18,*(undefined4 *)(DAT_01279680 + 0x50),6);
   if (iVar1 == 0) {
-    this[0x1c] = (KeyboardMouseInputController)0x0;
+    this->field_1c = 0;
   }
                     /* WARNING: Could not recover jumptable at 0x00676166. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(*(int *)this + 0x10))();
+  (**(code **)((int)(this->base).vftable + 0x10))();
   return;
 }
 
@@ -16349,20 +16654,19 @@ undefined4 __thiscall PC::KeyboardMouseInputController::vf04(KeyboardMouseInputC
 {
   int iVar1;
   
-  if (this[0x1d] != (KeyboardMouseInputController)0x0) {
+  if (this->field_1d != 0) {
     return 1;
   }
-  iVar1 = (**(code **)(**(int **)(this + 0x14) + 0x1c))(*(int **)(this + 0x14));
+  iVar1 = (**(code **)(*(int *)this->field_14 + 0x1c))(this->field_14);
   if (-1 < iVar1) {
-    if ((this[0x1c] != (KeyboardMouseInputController)0x0) &&
-       (iVar1 = (**(code **)(**(int **)(this + 0x18) + 0x34))
-                          (*(int **)(this + 0x18),*(undefined4 *)(DAT_01279680 + 0x50),5), iVar1 < 0
-       )) {
+    if ((this->field_1c != 0) &&
+       (iVar1 = (**(code **)(*(int *)this->field_18 + 0x34))
+                          (this->field_18,*(undefined4 *)(DAT_01279680 + 0x50),5), iVar1 < 0)) {
       return 0;
     }
-    iVar1 = (**(code **)(**(int **)(this + 0x18) + 0x1c))(*(int **)(this + 0x18));
+    iVar1 = (**(code **)(*(int *)this->field_18 + 0x1c))(this->field_18);
     if (-1 < iVar1) {
-      this[0x1d] = (KeyboardMouseInputController)0x1;
+      this->field_1d = 1;
       return 1;
     }
   }
@@ -16373,13 +16677,12 @@ undefined4 __thiscall PC::KeyboardMouseInputController::vf04(KeyboardMouseInputC
 
 // 00676260  PC::XInputController::ctor_dtor
 
-XInputController * __thiscall
-PC::XInputController::ctor_dtor(XInputController *this,undefined4 param_2)
+XInputController * __thiscall PC::XInputController::ctor_dtor(XInputController *this,uint param_2)
 
 {
   int iVar1;
-  int iVar2;
-  int iVar3;
+  void *pvVar2;
+  uint uVar3;
   float10 fVar4;
   undefined1 auStack_e [2];
   void *local_c;
@@ -16390,32 +16693,33 @@ PC::XInputController::ctor_dtor(XInputController *this,undefined4 param_2)
   puStack_8 = &LAB_00e46958;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  DirectX::Controller::ctor_dtor((Controller *)this,DAT_01106d90 ^ (uint)(auStack_e + -0xe));
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x18) = param_2;
-  this[0x14] = (XInputController)0x0;
+  DirectX::Controller::ctor_dtor(&this->base,DAT_01106d90 ^ (uint)(auStack_e + -0xe));
+  (this->base).vftable = vftable;
+  this->field_18 = param_2;
+  this->field_14 = 0;
   local_4 = 0;
-  if (*(int *)(this + 0x10) != 0x1a) {
-    iVar2 = std::bad_alloc::ctor_dtor(0x68,&DAT_011e86e0);
-    if (*(int *)(this + 0xc) != 0) {
-      iVar3 = *(int *)(this + 0x10);
-      if (iVar3 < 0x1b) goto joined_r0x006762e4;
-      iVar3 = 0x1a;
+  if ((this->base).field_10 != 0x1a) {
+    pvVar2 = (void *)std::bad_alloc::ctor_dtor(0x68,&DAT_011e86e0);
+    if ((this->base).field_0c != (void *)0x0) {
+      uVar3 = (this->base).field_10;
+      if ((int)uVar3 < 0x1b) goto joined_r0x006762e4;
+      uVar3 = 0x1a;
       do {
-        iVar1 = iVar3 * 4;
-        iVar3 = iVar3 + -1;
-        *(undefined4 *)(iVar2 + iVar3 * 4) = *(undefined4 *)(*(int *)(this + 0xc) + -4 + iVar1);
+        iVar1 = uVar3 * 4;
+        uVar3 = uVar3 - 1;
+        *(undefined4 *)((int)pvVar2 + uVar3 * 4) =
+             *(undefined4 *)((int)(this->base).field_0c + iVar1 + -4);
 joined_r0x006762e4:
-      } while (iVar3 != 0);
-      Mem_FreeOrRelease(*(undefined4 *)(this + 0xc),DAT_011e86d8);
+      } while (uVar3 != 0);
+      Mem_FreeOrRelease((this->base).field_0c,DAT_011e86d8);
     }
-    *(int *)(this + 0xc) = iVar2;
-    *(undefined4 *)(this + 0x10) = 0x1a;
+    (this->base).field_0c = pvVar2;
+    (this->base).field_10 = 0x1a;
   }
-  this[0x1c] = (XInputController)0x0;
-  *(undefined4 *)(this + 0x20) = 0;
+  this->field_1c = 0;
+  this->field_20 = 0;
   fVar4 = (float10)Timer_GetPerfCounterSeconds();
-  *(double *)(this + 0x28) = (double)fVar4;
+  this->start_time_28 = (double)fVar4;
   ExceptionList = local_c;
   return this;
 }
@@ -16474,20 +16778,20 @@ void __thiscall PC::XInputController::vf05(void)
 
 // 006763a0  PC::XInputController::vf08
 
-XInputController __thiscall PC::XInputController::vf08(XInputController *this)
+byte __thiscall PC::XInputController::vf08(XInputController *this)
 
 {
-  return this[0x14];
+  return this->field_14;
 }
 
 
 
 // 006763b0  PC::XInputController::vf09
 
-XInputController __thiscall PC::XInputController::vf09(XInputController *this)
+byte __thiscall PC::XInputController::vf09(XInputController *this)
 
 {
-  return this[0x1c];
+  return this->field_1c;
 }
 
 
@@ -16497,7 +16801,7 @@ XInputController __thiscall PC::XInputController::vf09(XInputController *this)
 XInputController * __thiscall PC::XInputController::vf00(XInputController *this,byte param_2)
 
 {
-  *(undefined ***)this = vftable;
+  (this->base).vftable = vftable;
   DirectX::Controller::ctor_dtor();
   if ((param_2 & 1) != 0) {
     Mem_FreeOrRelease(this,DAT_011e86d8);
@@ -16513,28 +16817,28 @@ DXController * __thiscall PC::DXController::ctor_dtor(DXController *this)
 
 {
   DirectX::Controller::ctor_dtor();
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x34) = 0;
-  *(undefined4 *)(this + 0x38) = 0;
-  *(undefined4 *)(this + 0x3c) = 0;
-  *(undefined4 *)(this + 0x40) = 0;
-  *(undefined4 *)(this + 0x44) = 0;
-  *(undefined4 *)(this + 0x48) = 0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  *(undefined4 *)(this + 0x50) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x24) = 0;
-  *(undefined4 *)(this + 0x28) = 0;
-  *(undefined4 *)(this + 0x2c) = 0;
-  *(undefined4 *)(this + 0x30) = 0;
-  *(undefined4 *)(this + 0x5c) = 0;
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 0x54) = 0xffffffff;
-  *(undefined4 *)(this + 0x58) = 0xffffffff;
-  *(undefined4 *)(this + 100) = 0;
-  *(undefined4 *)(this + 0x68) = 0;
+  (this->base).vftable = vftable;
+  this->field_34 = (void *)0x0;
+  this->field_38 = 0;
+  this->field_3c = (void *)0x0;
+  this->field_40 = 0;
+  this->field_44 = (void *)0x0;
+  this->count_48 = 0;
+  this->field_4c = (void *)0x0;
+  this->field_50 = 0;
+  this->field_18 = (void *)0x0;
+  this->field_1c = 0;
+  this->field_20 = 0;
+  this->count_24 = 0;
+  this->field_28 = 0;
+  this->count_2c = 0;
+  this->field_30 = (void *)0x0;
+  this->field_5c = (void *)0x0;
+  this->field_60 = (void *)0x0;
+  this->field_54 = -1;
+  this->field_58 = -1;
+  this->field_64 = 0.0;
+  this->field_68 = 0.0;
   return this;
 }
 
@@ -16562,10 +16866,10 @@ void __thiscall PC::DXController::vf0A(void)
 
 // 00676470  PC::DXController::vf08
 
-DXController __thiscall PC::DXController::vf08(DXController *this)
+undefined1 __thiscall PC::DXController::vf08(DXController *this)
 
 {
-  return this[0x14];
+  return this->field_0x14;
 }
 
 
@@ -16586,36 +16890,36 @@ void __thiscall PC::DXController::ctor_dtor(DXController *this)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
-  piVar1 = *(int **)(this + 0x5c);
+  (this->base).vftable = vftable;
+  piVar1 = this->field_5c;
   local_4 = 4;
   if (piVar1 != (int *)0x0) {
     (**(code **)(*piVar1 + 0x2c))(piVar1,uVar2);
-    (**(code **)(**(int **)(this + 0x5c) + 8))(*(int **)(this + 0x5c));
+    (**(code **)(*(int *)this->field_5c + 8))(this->field_5c);
   }
-  if (*(float *)(this + 0x68) != 0.0) {
-    (**(code **)(**(int **)(this + 0x60) + 0x2c))(*(int **)(this + 0x60));
-    (**(code **)(**(int **)(this + 0x60) + 8))(*(int **)(this + 0x60));
+  if (this->field_68 != 0.0) {
+    (**(code **)(*(int *)this->field_60 + 0x2c))(this->field_60);
+    (**(code **)(*(int *)this->field_60 + 8))(this->field_60);
   }
-  piVar1 = *(int **)(this + 0x18);
+  piVar1 = this->field_18;
   if (piVar1 != (int *)0x0) {
     (**(code **)(*piVar1 + 8))(piVar1);
   }
-  *(undefined4 *)(this + 0x18) = 0;
-  if (*(int *)(this + 0x4c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x4c),DAT_011e86d8);
+  this->field_18 = (void *)0x0;
+  if (this->field_4c != (void *)0x0) {
+    Mem_FreeOrRelease(this->field_4c,DAT_011e86d8);
   }
-  if (*(int *)(this + 0x44) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x44),DAT_011e86d8);
+  if (this->field_44 != (void *)0x0) {
+    Mem_FreeOrRelease(this->field_44,DAT_011e86d8);
   }
-  if (*(int *)(this + 0x3c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x3c),DAT_011e86d8);
+  if (this->field_3c != (void *)0x0) {
+    Mem_FreeOrRelease(this->field_3c,DAT_011e86d8);
   }
-  if (*(int *)(this + 0x34) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x34),DAT_011e86d8);
+  if (this->field_34 != (void *)0x0) {
+    Mem_FreeOrRelease(this->field_34,DAT_011e86d8);
   }
   local_4 = 0xffffffff;
-  DirectX::Controller::ctor_dtor((Controller *)this);
+  DirectX::Controller::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -16961,11 +17265,11 @@ KeyboardMouseInputController * __thiscall
 PC::KeyboardMouseInputController::ctor_dtor(KeyboardMouseInputController *this)
 
 {
-  KeyboardMouseInputController *pKVar1;
+  void **ppvVar1;
   int iVar2;
   int *piVar3;
-  int iVar4;
-  int iVar5;
+  void *pvVar4;
+  uint uVar5;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
@@ -16975,38 +17279,39 @@ PC::KeyboardMouseInputController::ctor_dtor(KeyboardMouseInputController *this)
   puStack_8 = &LAB_00e46a28;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  DirectX::Controller::ctor_dtor((Controller *)this,DAT_01106d90 ^ (uint)(auStack_e + -0xe));
-  *(undefined ***)this = vftable;
-  this[0x1d] = (KeyboardMouseInputController)0x0;
+  DirectX::Controller::ctor_dtor(&this->base,DAT_01106d90 ^ (uint)(auStack_e + -0xe));
+  (this->base).vftable = vftable;
+  this->field_1d = 0;
   local_4 = 0;
-  if (*(int *)(this + 0x10) != 0xba) {
-    iVar4 = std::bad_alloc::ctor_dtor(0x2e8,&DAT_011e86e0);
-    if (*(int *)(this + 0xc) != 0) {
-      iVar5 = *(int *)(this + 0x10);
-      if (iVar5 < 0xbb) goto joined_r0x00676d60;
-      iVar5 = 0xba;
+  if ((this->base).field_10 != 0xba) {
+    pvVar4 = (void *)std::bad_alloc::ctor_dtor(0x2e8,&DAT_011e86e0);
+    if ((this->base).field_0c != (void *)0x0) {
+      uVar5 = (this->base).field_10;
+      if ((int)uVar5 < 0xbb) goto joined_r0x00676d60;
+      uVar5 = 0xba;
       do {
-        iVar2 = iVar5 * 4;
-        iVar5 = iVar5 + -1;
-        *(undefined4 *)(iVar4 + iVar5 * 4) = *(undefined4 *)(*(int *)(this + 0xc) + -4 + iVar2);
+        iVar2 = uVar5 * 4;
+        uVar5 = uVar5 - 1;
+        *(undefined4 *)((int)pvVar4 + uVar5 * 4) =
+             *(undefined4 *)((int)(this->base).field_0c + iVar2 + -4);
 joined_r0x00676d60:
-      } while (iVar5 != 0);
-      Mem_FreeOrRelease(*(undefined4 *)(this + 0xc),DAT_011e86d8);
+      } while (uVar5 != 0);
+      Mem_FreeOrRelease((this->base).field_0c,DAT_011e86d8);
     }
-    *(int *)(this + 0xc) = iVar4;
-    *(undefined4 *)(this + 0x10) = 0xba;
+    (this->base).field_0c = pvVar4;
+    (this->base).field_10 = 0xba;
   }
-  iVar4 = DAT_01279680;
-  pKVar1 = this + 0x14;
+  iVar2 = DAT_01279680;
+  ppvVar1 = &this->field_14;
   (**(code **)(**(int **)(DAT_01279680 + 0x58) + 0xc))
-            (*(int **)(DAT_01279680 + 0x58),&DAT_00fefa1c,pKVar1,0);
-  (**(code **)(**(int **)pKVar1 + 0x2c))(*(int **)pKVar1,&DAT_00fee7e4);
-  (**(code **)(**(int **)pKVar1 + 0x34))(*(int **)pKVar1,*(undefined4 *)(iVar4 + 0x50),6);
-  piVar3 = *(int **)(iVar4 + 0x58);
-  (**(code **)(*piVar3 + 0xc))(piVar3,&DAT_00fefa2c,this + 0x18);
-  piVar3 = *(int **)(this + 0x18);
+            (*(int **)(DAT_01279680 + 0x58),&DAT_00fefa1c,ppvVar1,0);
+  (**(code **)(*(int *)*ppvVar1 + 0x2c))(*ppvVar1,&DAT_00fee7e4);
+  (**(code **)(*(int *)*ppvVar1 + 0x34))(*ppvVar1,*(undefined4 *)(iVar2 + 0x50),6);
+  piVar3 = *(int **)(iVar2 + 0x58);
+  (**(code **)(*piVar3 + 0xc))(piVar3,&DAT_00fefa2c,&this->field_18);
+  piVar3 = this->field_18;
   (**(code **)(*piVar3 + 0x2c))(piVar3,&DAT_00fee5dc);
-  this[0x1c] = (KeyboardMouseInputController)0x0;
+  this->field_1c = 0;
   ExceptionList = (void *)0x0;
   return this;
 }
@@ -17019,20 +17324,22 @@ void __thiscall PC::KeyboardMouseInputController::vf02(KeyboardMouseInputControl
 
 {
   int iVar1;
-  bool bVar2;
-  int iVar3;
-  ushort uVar4;
-  int iVar5;
-  HWND pHVar6;
-  uint uVar7;
+  void *pvVar2;
+  bool bVar3;
+  int iVar4;
+  ushort uVar5;
+  int iVar6;
+  HWND pHVar7;
+  uint uVar8;
+  uint uVar9;
   int unaff_EBX;
-  float10 fVar8;
-  undefined4 uVar9;
-  float fVar10;
+  float10 fVar10;
   undefined4 uVar11;
+  float fVar12;
+  undefined4 uVar13;
   tagPOINT atStackY_560 [128];
   RECT *lpRect;
-  int *piVar12;
+  int *piVar14;
   int iStack_130;
   int iStack_12c;
   int iStack_128;
@@ -17047,262 +17354,269 @@ void __thiscall PC::KeyboardMouseInputController::vf02(KeyboardMouseInputControl
   uint uStack_10;
   uint local_4;
   
-  iVar3 = DAT_01279680;
+  iVar4 = DAT_01279680;
   local_4 = DAT_01106d90 ^ (uint)&iStack_130;
   memset(local_104,0,0x100);
-  if (this[0x1e] == (KeyboardMouseInputController)0x0) {
-    fVar8 = (float10)Timer_GetPerfCounterSeconds();
-    this[0x1e] = (KeyboardMouseInputController)
-                 ((float10)600.0 < fVar8 - (float10)*(double *)(this + 0x20));
+  if (this->field_0x1e == '\0') {
+    fVar10 = (float10)Timer_GetPerfCounterSeconds();
+    this->field_0x1e = (float10)600.0 < fVar10 - (float10)this->field_20;
   }
-  piVar12 = *(int **)(this + 0x14);
-  iVar5 = (**(code **)(*piVar12 + 0x24))();
-  if (iVar5 < 0) {
-    (**(code **)(*(int *)this + 0x14))();
+  piVar14 = this->field_14;
+  iVar6 = (**(code **)(*piVar14 + 0x24))();
+  if (iVar6 < 0) {
+    (**(code **)((int)(this->base).vftable + 0x14))();
     __security_check_cookie(uStack_10 ^ (uint)&atStackY_560[0x84].y);
     return;
   }
-  iVar5 = 0;
-  bVar2 = false;
+  iVar6 = 0;
+  bVar3 = false;
   if (0 < DAT_010fcee8) {
     do {
-      iVar1 = (&DAT_0193daa0)[iVar5];
+      iVar1 = (&DAT_0193daa0)[iVar6];
       if (iVar1 != -1) {
-        if ((abStack_110[iVar5] & 0x80) == 0) {
-          *(undefined4 *)(*(int *)(this + 0xc) + iVar1 * 4) = 0;
+        pvVar2 = (this->base).field_0c;
+        if ((abStack_110[iVar6] & 0x80) == 0) {
+          *(undefined4 *)((int)pvVar2 + iVar1 * 4) = 0;
         }
         else {
-          *(undefined4 *)(*(int *)(this + 0xc) + iVar1 * 4) = 0x3f800000;
-          bVar2 = true;
+          *(undefined4 *)((int)pvVar2 + iVar1 * 4) = 0x3f800000;
+          bVar3 = true;
         }
       }
-      iVar5 = iVar5 + 1;
-    } while (iVar5 < DAT_010fcee8);
+      iVar6 = iVar6 + 1;
+    } while (iVar6 < DAT_010fcee8);
   }
-  iVar5 = *(int *)(this + 0xc);
-  if ((0.0 < *(float *)(iVar5 + 0x144)) || (0.0 < *(float *)(iVar5 + 0x23c))) {
-    *(undefined4 *)(iVar5 + 0xa0) = 0;
-    *(undefined4 *)(*(int *)(this + 0xc) + 0x68) = 0;
+  pvVar2 = (this->base).field_0c;
+  if ((0.0 < *(float *)((int)pvVar2 + 0x144)) || (0.0 < *(float *)((int)pvVar2 + 0x23c))) {
+    *(undefined4 *)((int)pvVar2 + 0xa0) = 0;
+    *(undefined4 *)((int)(this->base).field_0c + 0x68) = 0;
   }
-  uVar4 = GetKeyState(0x90);
-  if ((uVar4 & 1) == 0) {
-    *(undefined4 *)(*(int *)(this + 0xc) + 0x180) = 0;
+  uVar5 = GetKeyState(0x90);
+  if ((uVar5 & 1) == 0) {
+    *(undefined4 *)((int)(this->base).field_0c + 0x180) = 0;
   }
-  iVar5 = (**(code **)(**(int **)(this + 0x18) + 0x24))(*(int **)(this + 0x18),0x14,&bStack_124);
-  if (iVar5 < 0) {
-    (**(code **)(*(int *)this + 0x14))();
+  iVar6 = (**(code **)(*(int *)this->field_18 + 0x24))(this->field_18,0x14,&bStack_124);
+  if (iVar6 < 0) {
+    (**(code **)((int)(this->base).vftable + 0x14))();
     __security_check_cookie(uStack_1c ^ (uint)(atStackY_560 + 0x83));
     return;
   }
   if (iStack_130 < 1) {
-    fVar10 = 0.0;
+    fVar12 = 0.0;
   }
   else {
-    fVar10 = (float)iStack_130 / 300.0;
+    fVar12 = (float)iStack_130 / 300.0;
   }
-  *(float *)(*(int *)(this + 0xc) + 0x2a8) = fVar10;
+  *(float *)((int)(this->base).field_0c + 0x2a8) = fVar12;
   if (iStack_130 < 0) {
-    fVar10 = -0.0 - (float)iStack_130 / 300.0;
+    fVar12 = -0.0 - (float)iStack_130 / 300.0;
   }
   else {
-    fVar10 = 0.0;
+    fVar12 = 0.0;
   }
-  *(float *)(*(int *)(this + 0xc) + 0x2ac) = fVar10;
+  *(float *)((int)(this->base).field_0c + 0x2ac) = fVar12;
   if (iStack_12c < 1) {
-    fVar10 = 0.0;
+    fVar12 = 0.0;
   }
   else {
-    fVar10 = (float)iStack_12c / 300.0;
+    fVar12 = (float)iStack_12c / 300.0;
   }
-  *(float *)(*(int *)(this + 0xc) + 0x2b0) = fVar10;
+  *(float *)((int)(this->base).field_0c + 0x2b0) = fVar12;
   if (iStack_12c < 0) {
-    fVar10 = -0.0 - (float)iStack_12c / 300.0;
+    fVar12 = -0.0 - (float)iStack_12c / 300.0;
   }
   else {
-    fVar10 = 0.0;
+    fVar12 = 0.0;
   }
-  *(float *)(*(int *)(this + 0xc) + 0x2b4) = fVar10;
+  *(float *)((int)(this->base).field_0c + 0x2b4) = fVar12;
   if (iStack_128 < 1) {
-    fVar10 = 0.0;
+    fVar12 = 0.0;
   }
   else {
-    fVar10 = (float)iStack_128 / 120.0;
+    fVar12 = (float)iStack_128 / 120.0;
   }
-  *(float *)(*(int *)(this + 0xc) + 0x2b8) = fVar10;
+  *(float *)((int)(this->base).field_0c + 0x2b8) = fVar12;
   if (iStack_128 < 0) {
-    fVar10 = -0.0 - (float)iStack_128 / 120.0;
+    fVar12 = -0.0 - (float)iStack_128 / 120.0;
   }
   else {
-    fVar10 = 0.0;
+    fVar12 = 0.0;
   }
-  *(float *)(*(int *)(this + 0xc) + 700) = fVar10;
-  fVar10 = *(float *)(*(int *)(this + 0xc) + 0x2a8);
-  uVar9 = 0;
-  if (0.0 <= fVar10) {
-    if (1.0 < fVar10) {
-      fVar10 = 1.0;
+  *(float *)((int)(this->base).field_0c + 700) = fVar12;
+  pvVar2 = (this->base).field_0c;
+  fVar12 = *(float *)((int)pvVar2 + 0x2a8);
+  uVar11 = 0;
+  if (0.0 <= fVar12) {
+    if (1.0 < fVar12) {
+      fVar12 = 1.0;
     }
   }
   else {
-    fVar10 = 0.0;
+    fVar12 = 0.0;
   }
-  *(float *)(*(int *)(this + 0xc) + 0x2a8) = fVar10;
-  fVar10 = *(float *)(*(int *)(this + 0xc) + 0x2ac);
-  if (0.0 <= fVar10) {
-    if (1.0 < fVar10) {
-      fVar10 = 1.0;
+  *(float *)((int)pvVar2 + 0x2a8) = fVar12;
+  pvVar2 = (this->base).field_0c;
+  fVar12 = *(float *)((int)pvVar2 + 0x2ac);
+  if (0.0 <= fVar12) {
+    if (1.0 < fVar12) {
+      fVar12 = 1.0;
     }
   }
   else {
-    fVar10 = 0.0;
+    fVar12 = 0.0;
   }
-  *(float *)(*(int *)(this + 0xc) + 0x2ac) = fVar10;
-  fVar10 = *(float *)(*(int *)(this + 0xc) + 0x2b0);
-  if (0.0 <= fVar10) {
-    if (1.0 < fVar10) {
-      fVar10 = 1.0;
+  *(float *)((int)pvVar2 + 0x2ac) = fVar12;
+  pvVar2 = (this->base).field_0c;
+  fVar12 = *(float *)((int)pvVar2 + 0x2b0);
+  if (0.0 <= fVar12) {
+    if (1.0 < fVar12) {
+      fVar12 = 1.0;
     }
   }
   else {
-    fVar10 = 0.0;
+    fVar12 = 0.0;
   }
-  *(float *)(*(int *)(this + 0xc) + 0x2b0) = fVar10;
-  fVar10 = *(float *)(*(int *)(this + 0xc) + 0x2b4);
-  if (0.0 <= fVar10) {
-    if (1.0 < fVar10) {
-      fVar10 = 1.0;
+  *(float *)((int)pvVar2 + 0x2b0) = fVar12;
+  pvVar2 = (this->base).field_0c;
+  fVar12 = *(float *)((int)pvVar2 + 0x2b4);
+  if (0.0 <= fVar12) {
+    if (1.0 < fVar12) {
+      fVar12 = 1.0;
     }
   }
   else {
-    fVar10 = 0.0;
+    fVar12 = 0.0;
   }
-  *(float *)(*(int *)(this + 0xc) + 0x2b4) = fVar10;
-  fVar10 = *(float *)(*(int *)(this + 0xc) + 0x2b8);
-  if (0.0 <= fVar10) {
-    if (1.0 < fVar10) {
-      fVar10 = 1.0;
+  *(float *)((int)pvVar2 + 0x2b4) = fVar12;
+  pvVar2 = (this->base).field_0c;
+  fVar12 = *(float *)((int)pvVar2 + 0x2b8);
+  if (0.0 <= fVar12) {
+    if (1.0 < fVar12) {
+      fVar12 = 1.0;
     }
   }
   else {
-    fVar10 = 0.0;
+    fVar12 = 0.0;
   }
-  *(float *)(*(int *)(this + 0xc) + 0x2b8) = fVar10;
-  fVar10 = *(float *)(*(int *)(this + 0xc) + 700);
-  if (0.0 <= fVar10) {
-    if (1.0 < fVar10) {
-      fVar10 = 1.0;
+  *(float *)((int)pvVar2 + 0x2b8) = fVar12;
+  pvVar2 = (this->base).field_0c;
+  fVar12 = *(float *)((int)pvVar2 + 700);
+  if (0.0 <= fVar12) {
+    if (1.0 < fVar12) {
+      fVar12 = 1.0;
     }
   }
   else {
-    fVar10 = 0.0;
+    fVar12 = 0.0;
   }
-  *(float *)(*(int *)(this + 0xc) + 700) = fVar10;
+  *(float *)((int)pvVar2 + 700) = fVar12;
   if ((bStack_124 & 0x80) == 0) {
-    uVar11 = 0;
+    uVar13 = 0;
   }
   else {
-    uVar11 = 0x3f800000;
+    uVar13 = 0x3f800000;
   }
-  *(undefined4 *)(*(int *)(this + 0xc) + 0x2c0) = uVar11;
+  *(undefined4 *)((int)(this->base).field_0c + 0x2c0) = uVar13;
   if ((bStack_123 & 0x80) == 0) {
-    uVar11 = 0;
+    uVar13 = 0;
   }
   else {
-    uVar11 = 0x3f800000;
+    uVar13 = 0x3f800000;
   }
-  *(undefined4 *)(*(int *)(this + 0xc) + 0x2c4) = uVar11;
+  *(undefined4 *)((int)(this->base).field_0c + 0x2c4) = uVar13;
   if ((bStack_122 & 0x80) == 0) {
-    uVar11 = 0;
+    uVar13 = 0;
   }
   else {
-    uVar11 = 0x3f800000;
+    uVar13 = 0x3f800000;
   }
-  *(undefined4 *)(*(int *)(this + 0xc) + 0x2c8) = uVar11;
+  *(undefined4 *)((int)(this->base).field_0c + 0x2c8) = uVar13;
   if ((bStack_121 & 0x80) == 0) {
-    uVar11 = 0;
+    uVar13 = 0;
   }
   else {
-    uVar11 = 0x3f800000;
+    uVar13 = 0x3f800000;
   }
-  *(undefined4 *)(*(int *)(this + 0xc) + 0x2cc) = uVar11;
+  *(undefined4 *)((int)(this->base).field_0c + 0x2cc) = uVar13;
   if (((byte)tStack_120.left & 0x80) == 0) {
-    uVar11 = 0;
+    uVar13 = 0;
   }
   else {
-    uVar11 = 0x3f800000;
+    uVar13 = 0x3f800000;
   }
-  *(undefined4 *)(*(int *)(this + 0xc) + 0x2d0) = uVar11;
+  *(undefined4 *)((int)(this->base).field_0c + 0x2d0) = uVar13;
   if ((tStack_120.left._1_1_ & 0x80) == 0) {
-    uVar11 = 0;
+    uVar13 = 0;
   }
   else {
-    uVar11 = 0x3f800000;
+    uVar13 = 0x3f800000;
   }
-  *(undefined4 *)(*(int *)(this + 0xc) + 0x2d4) = uVar11;
+  *(undefined4 *)((int)(this->base).field_0c + 0x2d4) = uVar13;
   if ((tStack_120.left._2_1_ & 0x80) == 0) {
-    uVar11 = 0;
+    uVar13 = 0;
   }
   else {
+    uVar13 = 0x3f800000;
+  }
+  *(undefined4 *)((int)(this->base).field_0c + 0x2d8) = uVar13;
+  if ((tStack_120.left._3_1_ & 0x80) != 0) {
     uVar11 = 0x3f800000;
   }
-  *(undefined4 *)(*(int *)(this + 0xc) + 0x2d8) = uVar11;
-  if ((tStack_120.left._3_1_ & 0x80) != 0) {
-    uVar9 = 0x3f800000;
+  *(undefined4 *)((int)(this->base).field_0c + 0x2dc) = uVar11;
+  pvVar2 = (this->base).field_0c;
+  if (0.1 < *(float *)((int)pvVar2 + 0x2c0)) {
+    bVar3 = true;
   }
-  *(undefined4 *)(*(int *)(this + 0xc) + 0x2dc) = uVar9;
-  iVar5 = *(int *)(this + 0xc);
-  if (0.1 < *(float *)(iVar5 + 0x2c0)) {
-    bVar2 = true;
+  if (0.1 < *(float *)((int)pvVar2 + 0x2c4)) {
+    bVar3 = true;
   }
-  if (0.1 < *(float *)(iVar5 + 0x2c4)) {
-    bVar2 = true;
+  if (0.1 < *(float *)((int)pvVar2 + 0x2c8)) {
+    bVar3 = true;
   }
-  if (0.1 < *(float *)(iVar5 + 0x2c8)) {
-    bVar2 = true;
+  if (0.1 < *(float *)((int)pvVar2 + 0x2cc)) {
+    bVar3 = true;
   }
-  if (0.1 < *(float *)(iVar5 + 0x2cc)) {
-    bVar2 = true;
+  if (0.1 < *(float *)((int)pvVar2 + 0x2d0)) {
+    bVar3 = true;
   }
-  if (0.1 < *(float *)(iVar5 + 0x2d0)) {
-    bVar2 = true;
+  if (0.1 < *(float *)((int)pvVar2 + 0x2d4)) {
+    bVar3 = true;
   }
-  if (0.1 < *(float *)(iVar5 + 0x2d4)) {
-    bVar2 = true;
+  if (0.1 < *(float *)((int)pvVar2 + 0x2d8)) {
+    bVar3 = true;
   }
-  if (0.1 < *(float *)(iVar5 + 0x2d8)) {
-    bVar2 = true;
+  if (0.1 < *(float *)((int)pvVar2 + 0x2dc)) {
+    bVar3 = true;
   }
-  if (0.1 < *(float *)(iVar5 + 0x2dc)) {
-    bVar2 = true;
-  }
-  if (((this[0x1c] == (KeyboardMouseInputController)0x0) ||
-      (pHVar6 = GetFocus(), pHVar6 != *(HWND *)(iVar3 + 0x50))) && (DAT_0193da73 == '\0')) {
-    lpRect = (RECT *)(iVar3 + 0x80);
+  if (((this->field_1c == 0) || (pHVar7 = GetFocus(), pHVar7 != *(HWND *)(iVar4 + 0x50))) &&
+     (DAT_0193da73 == '\0')) {
+    lpRect = (RECT *)(iVar4 + 0x80);
   }
   else {
-    GetWindowRect(*(HWND *)(iVar3 + 0x50),(LPRECT)(atStackY_560 + 0x84));
+    GetWindowRect(*(HWND *)(iVar4 + 0x50),(LPRECT)(atStackY_560 + 0x84));
     lpRect = (RECT *)(atStackY_560 + 0x84);
   }
   ClipCursor(lpRect);
   GetCursorPos(atStackY_560 + 0x83);
-  ScreenToClient(*(HWND *)(iVar3 + 0x50),atStackY_560 + 0x83);
-  *(int *)(iVar3 + 0x68) = unaff_EBX;
-  *(int **)(iVar3 + 0x6c) = piVar12;
-  *(float *)(*(int *)(this + 0xc) + 0x2e0) = (float)unaff_EBX;
-  *(float *)(*(int *)(this + 0xc) + 0x2e4) = (float)(int)piVar12;
-  uVar7 = unaff_EBX - *(int *)(this + 0x28) >> 0x1f;
-  if (((int)((unaff_EBX - *(int *)(this + 0x28) ^ uVar7) - uVar7) < 2) &&
-     (uVar7 = (int)piVar12 - *(int *)(this + 0x2c) >> 0x1f,
-     (int)(((int)piVar12 - *(int *)(this + 0x2c) ^ uVar7) - uVar7) < 2)) {
-    if (!bVar2) goto LAB_006773d5;
+  ScreenToClient(*(HWND *)(iVar4 + 0x50),atStackY_560 + 0x83);
+  *(int *)(iVar4 + 0x68) = unaff_EBX;
+  *(int **)(iVar4 + 0x6c) = piVar14;
+  *(float *)((int)(this->base).field_0c + 0x2e0) = (float)unaff_EBX;
+  *(float *)((int)(this->base).field_0c + 0x2e4) = (float)(int)piVar14;
+  uVar8 = unaff_EBX - this->field_28;
+  uVar9 = (int)uVar8 >> 0x1f;
+  if (((int)((uVar8 ^ uVar9) - uVar9) < 2) &&
+     (uVar8 = (int)piVar14 - this->field_2c, uVar9 = (int)uVar8 >> 0x1f,
+     (int)((uVar8 ^ uVar9) - uVar9) < 2)) {
+    if (!bVar3) goto LAB_006773d5;
   }
   else {
-    *(int *)(this + 0x28) = unaff_EBX;
-    *(int **)(this + 0x2c) = piVar12;
+    this->field_28 = unaff_EBX;
+    this->field_2c = (int)piVar14;
   }
-  this[0x1e] = (KeyboardMouseInputController)0x0;
-  fVar8 = (float10)Timer_GetPerfCounterSeconds();
-  *(double *)(this + 0x20) = (double)fVar8;
+  this->field_0x1e = 0;
+  fVar10 = (float10)Timer_GetPerfCounterSeconds();
+  this->field_20 = (double)fVar10;
 LAB_006773d5:
   __security_check_cookie(uStack_1c ^ (uint)(atStackY_560 + 0x83));
   return;
@@ -17316,8 +17630,8 @@ NullController * __thiscall PC::NullController::ctor_dtor(NullController *this)
 
 {
   int iVar1;
-  int iVar2;
-  int iVar3;
+  void *pvVar2;
+  uint uVar3;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
@@ -17327,25 +17641,26 @@ NullController * __thiscall PC::NullController::ctor_dtor(NullController *this)
   puStack_8 = &LAB_00e46a58;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  DXController::ctor_dtor((DXController *)this,DAT_01106d90 ^ (uint)(auStack_e + -10));
-  *(undefined ***)this = vftable;
+  DXController::ctor_dtor(&this->base,DAT_01106d90 ^ (uint)(auStack_e + -10));
+  (this->base).base.vftable = vftable;
   local_4 = 0;
-  if (*(int *)(this + 0x10) != 0xba) {
-    iVar2 = std::bad_alloc::ctor_dtor(0x2e8,&DAT_011e86e0);
-    if (*(int *)(this + 0xc) != 0) {
-      iVar3 = *(int *)(this + 0x10);
-      if (iVar3 < 0xbb) goto joined_r0x00677473;
-      iVar3 = 0xba;
+  if ((this->base).base.field_10 != 0xba) {
+    pvVar2 = (void *)std::bad_alloc::ctor_dtor(0x2e8,&DAT_011e86e0);
+    if ((this->base).base.field_0c != (void *)0x0) {
+      uVar3 = (this->base).base.field_10;
+      if ((int)uVar3 < 0xbb) goto joined_r0x00677473;
+      uVar3 = 0xba;
       do {
-        iVar1 = iVar3 * 4;
-        iVar3 = iVar3 + -1;
-        *(undefined4 *)(iVar2 + iVar3 * 4) = *(undefined4 *)(*(int *)(this + 0xc) + -4 + iVar1);
+        iVar1 = uVar3 * 4;
+        uVar3 = uVar3 - 1;
+        *(undefined4 *)((int)pvVar2 + uVar3 * 4) =
+             *(undefined4 *)((int)(this->base).base.field_0c + iVar1 + -4);
 joined_r0x00677473:
-      } while (iVar3 != 0);
-      Mem_FreeOrRelease(*(undefined4 *)(this + 0xc),DAT_011e86d8);
+      } while (uVar3 != 0);
+      Mem_FreeOrRelease((this->base).base.field_0c,DAT_011e86d8);
     }
-    *(int *)(this + 0xc) = iVar2;
-    *(undefined4 *)(this + 0x10) = 0xba;
+    (this->base).base.field_0c = pvVar2;
+    (this->base).base.field_10 = 0xba;
   }
   ExceptionList = local_c;
   return this;
@@ -17418,7 +17733,7 @@ void __thiscall PC::NullController::vf07(void)
 NullController * __thiscall PC::NullController::vf00(NullController *this,byte param_2)
 
 {
-  *(undefined ***)this = vftable;
+  (this->base).base.vftable = vftable;
   DXController::ctor_dtor();
   if ((param_2 & 1) != 0) {
     Mem_FreeOrRelease(this,DAT_011e86d8);
@@ -17538,16 +17853,17 @@ joined_r0x006776c3:
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void std::bad_alloc::ctor_dtor
-               (undefined4 param_1,undefined4 param_2,GenericInput param_3,undefined4 param_4,
-               GenericInput param_5)
+               (undefined4 param_1,undefined4 param_2,undefined1 param_3,undefined4 param_4,
+               undefined1 param_5)
 
 {
-  uint uVar1;
-  NullController *pNVar2;
-  undefined4 uVar3;
+  char cVar1;
+  uint uVar2;
+  NullController *pNVar3;
+  undefined4 uVar4;
   GenericInput *in_ECX;
-  int iVar4;
-  undefined4 *puVar5;
+  int iVar5;
+  undefined4 *puVar6;
   undefined1 auStack_1a [2];
   undefined **local_18 [3];
   void *local_c;
@@ -17557,24 +17873,24 @@ void std::bad_alloc::ctor_dtor
   local_4 = 0xffffffff;
   puStack_8 = &LAB_00e46aff;
   local_c = ExceptionList;
-  uVar1 = DAT_01106d90 ^ (uint)(auStack_1a + -0x12);
+  uVar2 = DAT_01106d90 ^ (uint)(auStack_1a + -0x12);
   ExceptionList = &local_c;
   DirectX::GenericInput::ctor_dtor(in_ECX,param_4);
-  *(undefined ***)in_ECX = PC::DInput::vftable;
-  *(undefined4 *)(in_ECX + 0x58) = 0;
+  in_ECX->vftable = PC::DInput::vftable;
+  *(undefined4 *)&in_ECX[1].field_0xf = 0;
   DAT_0193de5c = in_ECX;
-  *(undefined4 *)(in_ECX + 0x50) = param_1;
-  *(undefined4 *)(in_ECX + 0x54) = param_2;
-  in_ECX[0x5c] = param_3;
-  in_ECX[0x48] = (GenericInput)0x0;
-  in_ECX[0x90] = param_5;
-  in_ECX[0x91] = (GenericInput)0x0;
+  *(undefined4 *)&in_ECX[1].field_0x7 = param_1;
+  *(undefined4 *)&in_ECX[1].field_0xb = param_2;
+  *(undefined1 *)((int)&in_ECX[1].field_10 + 3) = param_3;
+  in_ECX->field_48 = false;
+  *(undefined1 *)((int)&in_ECX[1].field_40 + 7) = param_5;
+  in_ECX[1].field_48 = false;
   local_4 = 0;
   if (0 < DAT_010fcee8) {
-    puVar5 = &DAT_0193daa0;
-    for (iVar4 = DAT_010fcee8; iVar4 != 0; iVar4 = iVar4 + -1) {
-      *puVar5 = 0xffffffff;
-      puVar5 = puVar5 + 1;
+    puVar6 = &DAT_0193daa0;
+    for (iVar5 = DAT_010fcee8; iVar5 != 0; iVar5 = iVar5 + -1) {
+      *puVar6 = 0xffffffff;
+      puVar6 = puVar6 + 1;
     }
   }
   DAT_0193daa4 = 0x1a;
@@ -17721,76 +18037,77 @@ void std::bad_alloc::ctor_dtor
   _DAT_0193de4c = 0xa7;
   _DAT_0193de50 = 0xa8;
   _DAT_0193de54 = 0xa9;
-  *(undefined4 *)(in_ECX + 0x68) = 0;
-  *(undefined4 *)(in_ECX + 0x6c) = 0;
-  *(undefined4 *)(in_ECX + 0x60) = 0;
-  *(undefined4 *)(in_ECX + 100) = 0;
-  if (in_ECX[0x90] == (GenericInput)0x0) {
-    iVar4 = DirectInput8Create(param_2,0x800,&DAT_00fefb8c,in_ECX + 0x58,0,uVar1);
-    if (iVar4 == 0) {
+  cVar1 = *(char *)((int)&in_ECX[1].field_40 + 7);
+  *(undefined4 *)((int)&in_ECX[1].field_18 + 7) = 0;
+  *(undefined4 *)&in_ECX[1].field_0x23 = 0;
+  *(undefined4 *)((int)&in_ECX[1].field_10 + 7) = 0;
+  *(undefined4 *)((int)&in_ECX[1].field_18 + 3) = 0;
+  if (cVar1 == '\0') {
+    iVar5 = DirectInput8Create(param_2,0x800,&DAT_00fefb8c,&in_ECX[1].field_0xf,0,uVar2);
+    if (iVar5 == 0) {
       ctor_dtor();
     }
   }
   else {
-    pNVar2 = (NullController *)Mem_AllocWithTlsHeap(0x70,DAT_011e86d8);
-    if (pNVar2 == (NullController *)0x0) {
+    pNVar3 = (NullController *)Mem_AllocWithTlsHeap(0x70,DAT_011e86d8);
+    if (pNVar3 == (NullController *)0x0) {
       std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010fceec,1);
       local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
       _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
     }
     local_4._0_1_ = 1;
-    uVar3 = PC::NullController::ctor_dtor(pNVar2);
+    uVar4 = PC::NullController::ctor_dtor(pNVar3);
     local_4 = (uint)local_4._1_3_ << 8;
-    Vec_PushPointerOrGrow(uVar3);
-    pNVar2 = (NullController *)Mem_AllocWithTlsHeap(0x70,DAT_011e86d8);
-    if (pNVar2 == (NullController *)0x0) {
+    Vec_PushPointerOrGrow(uVar4);
+    pNVar3 = (NullController *)Mem_AllocWithTlsHeap(0x70,DAT_011e86d8);
+    if (pNVar3 == (NullController *)0x0) {
       std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010fceec,1);
       local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
       _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
     }
     local_4._0_1_ = 2;
-    uVar3 = PC::NullController::ctor_dtor(pNVar2);
+    uVar4 = PC::NullController::ctor_dtor(pNVar3);
     local_4 = (uint)local_4._1_3_ << 8;
-    Vec_PushPointerOrGrow(uVar3);
-    pNVar2 = (NullController *)Mem_AllocWithTlsHeap(0x70,DAT_011e86d8);
-    if (pNVar2 == (NullController *)0x0) {
+    Vec_PushPointerOrGrow(uVar4);
+    pNVar3 = (NullController *)Mem_AllocWithTlsHeap(0x70,DAT_011e86d8);
+    if (pNVar3 == (NullController *)0x0) {
       std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010fceec,1);
       local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
       _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
     }
     local_4._0_1_ = 3;
-    uVar3 = PC::NullController::ctor_dtor(pNVar2);
+    uVar4 = PC::NullController::ctor_dtor(pNVar3);
     local_4 = (uint)local_4._1_3_ << 8;
-    Vec_PushPointerOrGrow(uVar3);
-    pNVar2 = (NullController *)Mem_AllocWithTlsHeap(0x70,DAT_011e86d8);
-    if (pNVar2 == (NullController *)0x0) {
+    Vec_PushPointerOrGrow(uVar4);
+    pNVar3 = (NullController *)Mem_AllocWithTlsHeap(0x70,DAT_011e86d8);
+    if (pNVar3 == (NullController *)0x0) {
       std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010fceec,1);
       local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
       _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
     }
     local_4._0_1_ = 4;
-    uVar3 = PC::NullController::ctor_dtor(pNVar2);
+    uVar4 = PC::NullController::ctor_dtor(pNVar3);
     local_4 = (uint)local_4._1_3_ << 8;
-    Vec_PushPointerOrGrow(uVar3);
-    pNVar2 = (NullController *)Mem_AllocWithTlsHeap(0x70,DAT_011e86d8);
-    if (pNVar2 == (NullController *)0x0) {
+    Vec_PushPointerOrGrow(uVar4);
+    pNVar3 = (NullController *)Mem_AllocWithTlsHeap(0x70,DAT_011e86d8);
+    if (pNVar3 == (NullController *)0x0) {
       std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010fceec,1);
       local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
       _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
     }
     local_4._0_1_ = 5;
-    uVar3 = PC::NullController::ctor_dtor(pNVar2);
+    uVar4 = PC::NullController::ctor_dtor(pNVar3);
     local_4 = (uint)local_4._1_3_ << 8;
-    Vec_PushPointerOrGrow(uVar3);
+    Vec_PushPointerOrGrow(uVar4);
   }
-  GetClipCursor((LPRECT)(in_ECX + 0x80));
-  *(undefined8 *)(in_ECX + 0x70) = *(undefined8 *)(in_ECX + 0x80);
-  *(undefined8 *)(in_ECX + 0x78) = *(undefined8 *)(in_ECX + 0x88);
+  GetClipCursor((LPRECT)&in_ECX[1].field_0x37);
+  *(undefined8 *)((int)&in_ECX[1].field_24 + 3) = *(undefined8 *)&in_ECX[1].field_0x37;
+  *(undefined8 *)((int)&in_ECX[1].field_2c + 3) = *(undefined8 *)((int)&in_ECX[1].field_3c + 3);
   ExceptionList = local_c;
   return;
 }
@@ -17912,16 +18229,16 @@ RasterizerPC9 * __thiscall
 PC::RasterizerPC9::ctor_dtor(RasterizerPC9 *this,undefined4 param_2,undefined4 param_3)
 
 {
-  Elemental::RasterizerElemental::ctor_dtor((RasterizerElemental *)this,param_2,param_3);
-  this[0x84] = (RasterizerPC9)0x0;
-  this[0x6c] = (RasterizerPC9)0x0;
-  *(undefined4 *)(this + 0x70) = 0;
-  this[0x74] = (RasterizerPC9)0x0;
-  *(undefined2 *)(this + 0x76) = 0;
-  *(undefined2 *)(this + 0x78) = 0;
-  *(undefined4 *)(this + 0x80) = 0;
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x7c) = 4;
+  Elemental::RasterizerElemental::ctor_dtor(&this->base,param_2,param_3);
+  this->field_84 = false;
+  this->field_6c = false;
+  this->field_70 = 0;
+  this->field_74 = false;
+  this->field_76 = 0;
+  this->field_78 = 0;
+  this->field_80 = (void *)0x0;
+  (this->base).base.vftable = vftable;
+  this->field_7c = 4;
   return this;
 }
 
@@ -18049,13 +18366,13 @@ void __thiscall PC::RasterizerPC9::vf01(RasterizerPC9 *this)
 {
   int *piVar1;
   
-  memset(this + 0x34,0,0x38);
-  piVar1 = *(int **)(this + 0x80);
+  memset(this->field_34,0,0x38);
+  piVar1 = this->field_80;
   if (piVar1 != (int *)0x0) {
     (**(code **)(*piVar1 + 8))(piVar1);
-    *(undefined4 *)(this + 0x80) = 0;
+    this->field_80 = (void *)0x0;
   }
-  Elemental::RasterizerElemental::vf01((RasterizerElemental *)this);
+  Elemental::RasterizerElemental::vf01(&this->base);
   return;
 }
 
@@ -18068,10 +18385,10 @@ void __thiscall PC::NullRasterizer::vf02(NullRasterizer *this)
 {
   int *piVar1;
   
-  piVar1 = *(int **)(this + 0x80);
+  piVar1 = (this->base).field_80;
   if (piVar1 != (int *)0x0) {
     (**(code **)(*piVar1 + 8))(piVar1);
-    *(undefined4 *)(this + 0x80) = 0;
+    (this->base).field_80 = (void *)0x0;
   }
   DirectX::Rasterizer::vf02((Rasterizer *)this);
   return;
@@ -18095,18 +18412,18 @@ void __thiscall PC::RasterizerPC9::ctor_dtor(RasterizerPC9 *this)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.vftable = vftable;
   local_4 = 0;
-  memset(this + 0x34,0,0x38);
-  piVar1 = *(int **)(this + 0x80);
+  memset(this->field_34,0,0x38);
+  piVar1 = this->field_80;
   if (piVar1 != (int *)0x0) {
     (**(code **)(*piVar1 + 8))(piVar1,uVar2);
-    *(undefined4 *)(this + 0x80) = 0;
+    this->field_80 = (void *)0x0;
   }
-  Elemental::RasterizerElemental::vf01((RasterizerElemental *)this);
+  Elemental::RasterizerElemental::vf01(&this->base);
   DAT_0193de70 = 0;
   local_4 = 0xffffffff;
-  Elemental::RasterizerElemental::ctor_dtor((RasterizerElemental *)this);
+  Elemental::RasterizerElemental::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -18337,20 +18654,22 @@ undefined4 Obj_ComputeCountByMode(void)
 undefined4 __thiscall PC::NullRasterizer::vf05(NullRasterizer *this)
 
 {
+  int *piVar1;
   undefined4 unaff_ESI;
-  NullRasterizer **ppNVar1;
-  undefined4 uVar2;
+  NullRasterizer **ppNVar2;
   undefined4 uVar3;
+  undefined4 uVar4;
   NullRasterizer *local_4;
   
-  ppNVar1 = &local_4;
+  ppNVar2 = &local_4;
+  piVar1 = (this->base).base.base.field_04;
+  uVar4 = 0;
   uVar3 = 0;
-  uVar2 = 0;
   local_4 = this;
-  (**(code **)(**(int **)(this + 4) + 0x48))(*(int **)(this + 4),0,0,0);
-  uVar2 = D3DXSaveSurfaceToFileA(uVar3,&local_4,uVar2,0,unaff_ESI);
-  (**(code **)((int)*ppNVar1 + 8))(ppNVar1);
-  return uVar2;
+  (**(code **)(*piVar1 + 0x48))(piVar1,0,0,0);
+  uVar3 = D3DXSaveSurfaceToFileA(uVar4,&local_4,uVar3,0,unaff_ESI);
+  (**(code **)((int)*ppNVar2 + 8))(ppNVar2);
+  return uVar3;
 }
 
 
@@ -18474,11 +18793,13 @@ void GPU_SetNvidiaSetting(void)
 RasterizerElemental * std::bad_alloc::ctor_dtor(void *param_1,char param_2)
 
 {
-  RasterizerElemental *pRVar1;
-  int iVar2;
+  int *piVar1;
+  void *pvVar2;
   RasterizerElemental *pRVar3;
-  undefined4 uVar4;
-  undefined4 *puVar5;
+  int iVar4;
+  RasterizerElemental *pRVar5;
+  undefined4 uVar6;
+  undefined4 *puVar7;
   undefined1 auStack_66 [2];
   undefined **local_50 [7];
   void *pvStack_34;
@@ -18490,56 +18811,58 @@ RasterizerElemental * std::bad_alloc::ctor_dtor(void *param_1,char param_2)
   puStack_8 = &LAB_00e46b8b;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  pRVar1 = (RasterizerElemental *)Mem_AllocWithTlsHeap(0x88);
-  if (pRVar1 == (RasterizerElemental *)0x0) {
+  pRVar3 = (RasterizerElemental *)Mem_AllocWithTlsHeap(0x88);
+  if (pRVar3 == (RasterizerElemental *)0x0) {
     std::exception::exception((exception *)local_50,&PTR_s_bad_allocation_010fd020,1);
     local_50[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_50,(ThrowInfo *)&DAT_01050758);
   }
   local_4 = 0;
-  Elemental::RasterizerElemental::ctor_dtor(pRVar1,0);
-  *(undefined ***)pRVar1 = PC::RasterizerPC9::vftable;
-  pRVar1[0x84] = (RasterizerElemental)0x0;
-  pRVar1[0x6c] = (RasterizerElemental)0x0;
-  *(undefined4 *)(pRVar1 + 0x70) = 0;
-  pRVar1[0x74] = (RasterizerElemental)0x0;
-  *(undefined2 *)(pRVar1 + 0x76) = 0;
-  *(undefined2 *)(pRVar1 + 0x78) = 0;
-  *(undefined4 *)(pRVar1 + 0x7c) = 4;
-  *(undefined4 *)(pRVar1 + 0x80) = 0;
+  Elemental::RasterizerElemental::ctor_dtor(pRVar3,0);
+  (pRVar3->base).vftable = PC::RasterizerPC9::vftable;
+  *(undefined1 *)&pRVar3[2].base.field_1c = 0;
+  *(undefined1 *)&pRVar3[2].base.field_04 = 0;
+  pRVar3[2].base.field_08 = 0;
+  pRVar3[2].base.field_0c = false;
+  *(undefined2 *)&pRVar3[2].base.field_0xe = 0;
+  *(undefined2 *)&pRVar3[2].base.field_0x10 = 0;
+  pRVar3[2].base.field_14 = (void *)0x4;
+  pRVar3[2].base.field_18 = (void *)0x0;
   local_4 = 0xffffffff;
-  DAT_0127967c = pRVar1;
-  DAT_0193de70 = pRVar1;
-  memcpy_s(pRVar1 + 0x34,0x38,param_1,0x38);
-  DAT_010f2ab4 = *(undefined4 *)(DAT_0193de70 + 0x34);
-  DAT_010f2ab8 = *(undefined4 *)(DAT_0193de70 + 0x38);
-  uVar4 = DAT_010fd01c;
+  DAT_0127967c = pRVar3;
+  DAT_0193de70 = pRVar3;
+  memcpy_s(pRVar3 + 1,0x38,param_1,0x38);
+  DAT_010f2ab4 = DAT_0193de70[1].base.vftable;
+  DAT_010f2ab8 = DAT_0193de70[1].base.field_04;
+  uVar6 = DAT_010fd01c;
   if (param_2 == '\0') {
-    uVar4 = DAT_010fd018;
+    uVar6 = DAT_010fd018;
   }
-  *(uint *)(DAT_0193de70 + 0x68) = (-(uint)(DAT_010fcec0 != '\0') & 0x80000001) + 0x80000000;
+  DAT_0193de70[2].base.vftable = (void *)((-(uint)(DAT_010fcec0 != '\0') & 0x80000001) + 0x80000000)
+  ;
   (**(code **)(*DAT_01279744 + 0x40))
-            (DAT_01279744,0,1,*(undefined4 *)(DAT_0193de70 + 0x50),uVar4,DAT_0193de70 + 0x34);
-  (**(code **)(*(int *)pRVar1 + 0x134))();
+            (DAT_01279744,0,1,DAT_0193de70[1].base.field_1c,uVar6,DAT_0193de70 + 1);
+  (**(code **)((int)(pRVar3->base).vftable + 0x134))();
   Obj_LazyCreateFromTemplate();
-  (**(code **)(*(int *)pRVar1 + 0x38))();
-  iVar2 = (**(code **)(**(int **)(DAT_0193de70 + 4) + 0x1d8))(*(int **)(DAT_0193de70 + 4),8,0);
-  if (-1 < iVar2) {
-    (**(code **)(**(int **)(DAT_0193de70 + 4) + 0x1d8))
-              (*(int **)(DAT_0193de70 + 4),8,DAT_0193de70 + 0x80);
+  (**(code **)((int)(pRVar3->base).vftable + 0x38))();
+  piVar1 = (DAT_0193de70->base).field_04;
+  iVar4 = (**(code **)(*piVar1 + 0x1d8))(piVar1,8,0);
+  if (-1 < iVar4) {
+    piVar1 = (DAT_0193de70->base).field_04;
+    (**(code **)(*piVar1 + 0x1d8))(piVar1,8,&DAT_0193de70[2].base.field_18);
   }
-  uVar4 = *(undefined4 *)(pRVar1 + 4);
-  pRVar3 = pRVar1 + 0x34;
-  puVar5 = (undefined4 *)(auStack_66 + -6);
-  for (iVar2 = 0xe; iVar2 != 0; iVar2 = iVar2 + -1) {
-    *puVar5 = *(undefined4 *)pRVar3;
-    pRVar3 = pRVar3 + 4;
-    puVar5 = puVar5 + 1;
+  pvVar2 = (pRVar3->base).field_04;
+  pRVar5 = pRVar3 + 1;
+  puVar7 = (undefined4 *)(auStack_66 + -6);
+  for (iVar4 = 0xe; iVar4 != 0; iVar4 = iVar4 + -1) {
+    *puVar7 = (pRVar5->base).vftable;
+    pRVar5 = (RasterizerElemental *)&(pRVar5->base).field_04;
+    puVar7 = puVar7 + 1;
   }
-  w_Ordinal_5005(uVar4,auStack_66 + -6);
+  w_Ordinal_5005(pvVar2,auStack_66 + -6);
   ExceptionList = pvStack_34;
-  return pRVar1;
+  return pRVar3;
 }
 
 
@@ -18566,8 +18889,8 @@ undefined4 __thiscall PC::NullRasterizer::vf5B(NullRasterizer *this)
   
   local_8 = 0;
   local_4 = 0;
-  (**(code **)(*(int *)this + 0x158))(&local_8);
-  (**(code **)(*(int *)this + 0x15c))(&local_8);
+  (**(code **)((int)(this->base).base.base.vftable + 0x158))(&local_8);
+  (**(code **)((int)(this->base).base.base.vftable + 0x15c))(&local_8);
   if (_uStack00000000 != (int *)0x0) {
     (**(code **)(*_uStack00000000 + 0x48))(_uStack00000000,0,&uStack00000000);
   }
@@ -18587,23 +18910,25 @@ undefined4 __thiscall PC::NullRasterizer::vf5B(NullRasterizer *this)
 RasterizerElemental * std::bad_alloc::ctor_dtor(HWND param_1)
 
 {
-  code *pcVar1;
-  char cVar2;
-  RasterizerElemental *pRVar3;
-  int iVar4;
-  undefined4 uVar5;
-  LONG LVar6;
-  RasterizerElemental *pRVar7;
-  undefined4 *puVar8;
-  char cVar9;
-  RasterizerElemental *pRVar10;
+  void **ppvVar1;
+  int *piVar2;
+  code *pcVar3;
+  char cVar4;
+  RasterizerElemental *pRVar5;
+  int iVar6;
+  undefined4 uVar7;
+  LONG LVar8;
+  RasterizerElemental *pRVar9;
+  undefined4 *puVar10;
+  char cVar11;
+  void **ppvVar12;
   undefined1 auStack_8a [2];
   undefined1 auStack_76 [2];
   undefined1 local_74 [4];
   undefined **local_70;
   int iStack_6c;
   int iStack_68;
-  int iStack_58;
+  uint uStack_58;
   void *pvStack_44;
   void *pvStack_3c;
   undefined4 uStack_30;
@@ -18615,123 +18940,124 @@ RasterizerElemental * std::bad_alloc::ctor_dtor(HWND param_1)
   puStack_8 = &LAB_00e46bc3;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  pRVar3 = (RasterizerElemental *)Mem_AllocWithTlsHeap();
-  if (pRVar3 == (RasterizerElemental *)0x0) {
+  pRVar5 = (RasterizerElemental *)Mem_AllocWithTlsHeap();
+  if (pRVar5 == (RasterizerElemental *)0x0) {
     std::exception::exception((exception *)&local_70,&PTR_s_bad_allocation_010fd020,1);
     local_70 = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(&local_70,(ThrowInfo *)&DAT_01050758);
   }
   local_4 = 0;
-  local_74 = (undefined1  [4])pRVar3;
-  Elemental::RasterizerElemental::ctor_dtor(pRVar3);
-  *(undefined ***)pRVar3 = PC::RasterizerPC9::vftable;
-  pRVar3[0x84] = (RasterizerElemental)0x0;
-  pRVar3[0x6c] = (RasterizerElemental)0x0;
-  *(undefined4 *)(pRVar3 + 0x70) = 0;
-  pRVar3[0x74] = (RasterizerElemental)0x0;
-  *(undefined2 *)(pRVar3 + 0x76) = 0;
-  *(undefined2 *)(pRVar3 + 0x78) = 0;
-  *(undefined4 *)(pRVar3 + 0x7c) = 4;
-  *(undefined4 *)(pRVar3 + 0x80) = 0;
+  local_74 = (undefined1  [4])pRVar5;
+  Elemental::RasterizerElemental::ctor_dtor(pRVar5);
+  (pRVar5->base).vftable = PC::RasterizerPC9::vftable;
+  *(undefined1 *)&pRVar5[2].base.field_1c = 0;
+  *(undefined1 *)&pRVar5[2].base.field_04 = 0;
+  pRVar5[2].base.field_08 = 0;
+  pRVar5[2].base.field_0c = false;
+  *(undefined2 *)&pRVar5[2].base.field_0xe = 0;
+  *(undefined2 *)&pRVar5[2].base.field_0x10 = 0;
+  pRVar5[2].base.field_14 = (void *)0x4;
+  pRVar5[2].base.field_18 = (void *)0x0;
   local_4 = 0xffffffff;
   Compat_LoadGraphicsSettings();
-  iVar4 = (**(code **)(*DAT_01279744 + 0x10))();
-  if ((iVar4 < 1) && (iVar4 = Stub_ReturnZero_004811c0(), iVar4 != 0)) {
-    pcVar1 = (code *)swi(3);
-    pRVar3 = (RasterizerElemental *)(*pcVar1)();
-    return pRVar3;
+  iVar6 = (**(code **)(*DAT_01279744 + 0x10))();
+  if ((iVar6 < 1) && (iVar6 = Stub_ReturnZero_004811c0(), iVar6 != 0)) {
+    pcVar3 = (code *)swi(3);
+    pRVar5 = (RasterizerElemental *)(*pcVar3)();
+    return pRVar5;
   }
   GPU_SetNvidiaSetting();
-  DAT_0127967c = pRVar3;
-  DAT_0193de70 = pRVar3;
-  memset(pRVar3 + 0x34,0,0x38);
+  DAT_0127967c = pRVar5;
+  DAT_0193de70 = pRVar5;
+  memset(pRVar5 + 1,0,0x38);
   (**(code **)(*DAT_01279744 + 0x20))();
   if ((char)puStack_8 == '\0') {
-    uVar5 = DAT_010fd018;
+    uVar7 = DAT_010fd018;
   }
   else {
-    uVar5 = DAT_010fd01c;
+    uVar7 = DAT_010fd01c;
   }
   GetClientRect(param_1,(LPRECT)local_74);
-  *(int *)(DAT_0193de70 + 0x34) = iStack_6c - (int)local_74;
-  *(int *)(DAT_0193de70 + 0x38) = iStack_68 - (int)local_70;
-  *(uint *)(DAT_0193de70 + 0x54) = (uint)((char)local_4 == '\0');
-  if (iStack_58 == 0x16) {
-    iStack_58 = 0x15;
+  DAT_0193de70[1].base.vftable = (void *)(iStack_6c - (int)local_74);
+  DAT_0193de70[1].base.field_04 = (void *)(iStack_68 - (int)local_70);
+  DAT_0193de70[1].base.field_20 = (uint)((char)local_4 == '\0');
+  if (uStack_58 == 0x16) {
+    uStack_58 = 0x15;
   }
-  *(int *)(DAT_0193de70 + 0x3c) = iStack_58;
-  *(HWND *)(DAT_0193de70 + 0x50) = param_1;
-  *(undefined4 *)(DAT_0193de70 + 0x40) = 1;
-  *(undefined4 *)(DAT_0193de70 + 0x44) = 0;
-  *(undefined4 *)(DAT_0193de70 + 0x4c) = 1;
-  *(undefined4 *)(DAT_0193de70 + 0x58) = 0;
-  *(undefined4 *)(DAT_0193de70 + 0x5c) = 0;
-  *(undefined4 *)(DAT_0193de70 + 0x60) = 0;
-  *(undefined4 *)(DAT_0193de70 + 100) = 0;
-  *(uint *)(DAT_0193de70 + 0x68) = (-(uint)(DAT_010fcec0 != '\0') & 0x80000001) + 0x80000000;
+  DAT_0193de70[1].base.field_08 = uStack_58;
+  DAT_0193de70[1].base.field_1c = (uint)param_1;
+  *(undefined4 *)&DAT_0193de70[1].base.field_0c = 1;
+  *(undefined4 *)&DAT_0193de70[1].base.field_0x10 = 0;
+  DAT_0193de70[1].base.field_18 = (void *)0x1;
+  DAT_0193de70[1].field_24 = 0;
+  DAT_0193de70[1].field_28 = 0;
+  DAT_0193de70[1].field_2c = 0;
+  DAT_0193de70[1].field_30 = 0;
+  DAT_0193de70[2].base.vftable = (void *)((-(uint)(DAT_010fcec0 != '\0') & 0x80000001) + 0x80000000)
+  ;
   DAT_01279688 = GetCurrentThreadId();
   if (DAT_01279730 == '\0') {
-    pRVar7 = pRVar3 + 4;
-    pRVar10 = pRVar7;
-    iVar4 = (**(code **)(*DAT_01279744 + 0x40))
-                      (DAT_01279744,0,1,*(undefined4 *)(DAT_0193de70 + 0x50),uVar5);
-    cVar9 = -1 < iVar4;
-    if ((bool)cVar9) {
-      uVar5 = D3DXGetVertexShaderProfile(*(undefined4 *)pRVar7);
-      String_AssignCStr(uVar5);
+    ppvVar1 = &(pRVar5->base).field_04;
+    ppvVar12 = ppvVar1;
+    iVar6 = (**(code **)(*DAT_01279744 + 0x40))
+                      (DAT_01279744,0,1,DAT_0193de70[1].base.field_1c,uVar7);
+    cVar11 = -1 < iVar6;
+    if ((bool)cVar11) {
+      uVar7 = D3DXGetVertexShaderProfile(*ppvVar1);
+      String_AssignCStr(uVar7);
       uStack_30 = 1;
-      cVar2 = Str_CompareBytes(auStack_8a + -0x16,"vs_1_1");
-      if (cVar2 == '\0') {
-        (**(code **)(**(int **)pRVar7 + 8))(*(int **)pRVar7);
-        *(undefined4 *)pRVar7 = 0;
-        cVar9 = '\0';
+      cVar4 = Str_CompareBytes(auStack_8a + -0x16,"vs_1_1");
+      if (cVar4 == '\0') {
+        (**(code **)(*(int *)*ppvVar1 + 8))(*ppvVar1);
+        *ppvVar1 = (void *)0x0;
+        cVar11 = '\0';
       }
       uStack_30 = 0xffffffff;
-      if ((pRVar10 != (RasterizerElemental *)0x0) &&
-         (LVar6 = InterlockedDecrement((LONG *)(pRVar10 + -4)), LVar6 == 0)) {
-        Mem_FreeOrRelease(pRVar10 + -4,DAT_011e86d8);
+      if ((ppvVar12 != (void **)0x0) &&
+         (LVar8 = InterlockedDecrement((LONG *)(ppvVar12 + -1)), LVar8 == 0)) {
+        Mem_FreeOrRelease((Rasterizer *)(ppvVar12 + -1),DAT_011e86d8);
       }
-      if (cVar9 != '\0') goto LAB_006791f2;
+      if (cVar11 != '\0') goto LAB_006791f2;
     }
-    iVar4 = (**(code **)(*DAT_01279744 + 0x40))
-                      (DAT_01279744,0,1,*(undefined4 *)(DAT_0193de70 + 0x50),DAT_010fd01c,
-                       DAT_0193de70 + 0x34,pRVar3 + 4);
+    iVar6 = (**(code **)(*DAT_01279744 + 0x40))
+                      (DAT_01279744,0,1,DAT_0193de70[1].base.field_1c,DAT_010fd01c,DAT_0193de70 + 1,
+                       &(pRVar5->base).field_04);
   }
   else {
-    iVar4 = (**(code **)(*DAT_01279744 + 0x40))
-                      (DAT_01279744,0,2,*(undefined4 *)(DAT_0193de70 + 0x50),0x22,
-                       DAT_0193de70 + 0x34);
+    iVar6 = (**(code **)(*DAT_01279744 + 0x40))
+                      (DAT_01279744,0,2,DAT_0193de70[1].base.field_1c,0x22,DAT_0193de70 + 1);
   }
-  if (iVar4 < 0) {
-    (**(code **)(*(int *)pRVar3 + 0xc))(1);
+  if (iVar6 < 0) {
+    (**(code **)((int)(pRVar5->base).vftable + 0xc))(1);
     DAT_0193de70 = (RasterizerElemental *)0x0;
     DAT_0127967c = (RasterizerElemental *)0x0;
     ExceptionList = pvStack_3c;
     return (RasterizerElemental *)0x0;
   }
 LAB_006791f2:
-  iVar4 = (**(code **)(**(int **)(DAT_0193de70 + 4) + 0x1d8))(*(int **)(DAT_0193de70 + 4),8,0);
-  if (-1 < iVar4) {
-    (**(code **)(**(int **)(DAT_0193de70 + 4) + 0x1d8))
-              (*(int **)(DAT_0193de70 + 4),8,DAT_0193de70 + 0x80);
+  piVar2 = (DAT_0193de70->base).field_04;
+  iVar6 = (**(code **)(*piVar2 + 0x1d8))(piVar2,8,0);
+  if (-1 < iVar6) {
+    piVar2 = (DAT_0193de70->base).field_04;
+    (**(code **)(*piVar2 + 0x1d8))(piVar2,8,&DAT_0193de70[2].base.field_18);
   }
-  DAT_010f2ab4 = *(undefined4 *)(DAT_0193de70 + 0x34);
-  DAT_010f2ab8 = *(undefined4 *)(DAT_0193de70 + 0x38);
+  DAT_010f2ab4 = DAT_0193de70[1].base.vftable;
+  DAT_010f2ab8 = DAT_0193de70[1].base.field_04;
   DAT_01279688 = GetCurrentThreadId();
-  (**(code **)(*(int *)pRVar3 + 0x134))();
+  (**(code **)((int)(pRVar5->base).vftable + 0x134))();
   Obj_LazyCreateFromTemplate();
-  (**(code **)(*(int *)pRVar3 + 0x38))();
-  pRVar7 = pRVar3 + 0x34;
-  puVar8 = (undefined4 *)(auStack_76 + -6);
-  for (iVar4 = 0xe; iVar4 != 0; iVar4 = iVar4 + -1) {
-    *puVar8 = *(undefined4 *)pRVar7;
-    pRVar7 = pRVar7 + 4;
-    puVar8 = puVar8 + 1;
+  (**(code **)((int)(pRVar5->base).vftable + 0x38))();
+  pRVar9 = pRVar5 + 1;
+  puVar10 = (undefined4 *)(auStack_76 + -6);
+  for (iVar6 = 0xe; iVar6 != 0; iVar6 = iVar6 + -1) {
+    *puVar10 = (pRVar9->base).vftable;
+    pRVar9 = (RasterizerElemental *)&(pRVar9->base).field_04;
+    puVar10 = puVar10 + 1;
   }
-  w_Ordinal_5005(*(undefined4 *)(pRVar3 + 4),auStack_76 + -6);
+  w_Ordinal_5005((pRVar5->base).field_04,auStack_76 + -6);
   ExceptionList = pvStack_44;
-  return pRVar3;
+  return pRVar5;
 }
 
 
@@ -18881,12 +19207,12 @@ int Timer_GetMilliseconds(void)
 
 
 
-// 006796c0  Netlib::Memory::vf00
+// 006796c0  Netlib::Memory::ScalarDeletingDtor
 
-Memory * __thiscall Netlib::Memory::vf00(Memory *this,byte param_2)
+Memory * __thiscall Netlib::Memory::ScalarDeletingDtor(Memory *this,byte param_2)
 
 {
-  *(undefined ***)this = vftable;
+  this->vftable = vftable;
   DAT_0153caa8 = 0;
   if ((param_2 & 1) != 0) {
     Mem_FreeOrRelease(this,DAT_011e86d8);
@@ -18904,9 +19230,9 @@ Memory * __thiscall Netlib::Memory::vf00(Memory *this,byte param_2)
 void __thiscall PCNetwork::WrapperMessage::ctor_dtor(WrapperMessage *this)
 
 {
-  *(undefined ***)this = vftable;
-  if (*(int *)(this + 0xb0) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0xb0),DAT_011e86d8);
+  (this->base).base.vftable = vftable;
+  if (this->field_b0 != (void *)0x0) {
+    Mem_FreeOrRelease(this->field_b0,DAT_011e86d8);
   }
   return;
 }
@@ -18918,7 +19244,7 @@ void __thiscall PCNetwork::WrapperMessage::ctor_dtor(WrapperMessage *this)
 undefined4 __thiscall PCNetwork::WrapperMessage::vf00(WrapperMessage *this)
 
 {
-  return (&DAT_01278038)[(byte)this[0xbc]];
+  return (&DAT_01278038)[this->field_bc];
 }
 
 
@@ -18928,29 +19254,30 @@ undefined4 __thiscall PCNetwork::WrapperMessage::vf00(WrapperMessage *this)
 void __thiscall ShadowrunMemory::ctor_dtor(ShadowrunMemory *this)
 
 {
-  int iVar1;
+  byte *pbVar1;
+  int iVar2;
   
   DAT_0153caa8 = this;
-  *(undefined ***)this = vftable;
-  this[4] = (ShadowrunMemory)0x0;
-  this = this + 8;
-  iVar1 = 0x20;
+  (this->base).vftable = vftable;
+  this->field_04 = 0;
+  pbVar1 = this->field_08;
+  iVar2 = 0x20;
   do {
-    *(uint *)this = *(uint *)this & 0xffff7000 | 0x7000;
-    this[2] = (ShadowrunMemory)0x0;
-    *(uint *)this = *(uint *)this & 0xffffff | 0x20000000;
-    *(uint *)(this + 4) = *(uint *)(this + 4) & 0xffff7000 | 0x7000;
-    this[6] = (ShadowrunMemory)0x0;
-    *(uint *)(this + 4) = *(uint *)(this + 4) & 0xffffff | 0x20000000;
-    *(uint *)(this + 8) = *(uint *)(this + 8) & 0xffff7000 | 0x7000;
-    this[10] = (ShadowrunMemory)0x0;
-    *(uint *)(this + 8) = *(uint *)(this + 8) & 0xffffff | 0x20000000;
-    *(uint *)(this + 0xc) = *(uint *)(this + 0xc) & 0xffff7000 | 0x7000;
-    this[0xe] = (ShadowrunMemory)0x0;
-    *(uint *)(this + 0xc) = *(uint *)(this + 0xc) & 0xffffff | 0x20000000;
-    this = this + 0x10;
-    iVar1 = iVar1 + -1;
-  } while (iVar1 != 0);
+    *(uint *)pbVar1 = *(uint *)pbVar1 & 0xffff7000 | 0x7000;
+    pbVar1[2] = 0;
+    *(uint *)pbVar1 = *(uint *)pbVar1 & 0xffffff | 0x20000000;
+    *(uint *)(pbVar1 + 4) = *(uint *)(pbVar1 + 4) & 0xffff7000 | 0x7000;
+    pbVar1[6] = 0;
+    *(uint *)(pbVar1 + 4) = *(uint *)(pbVar1 + 4) & 0xffffff | 0x20000000;
+    *(uint *)(pbVar1 + 8) = *(uint *)(pbVar1 + 8) & 0xffff7000 | 0x7000;
+    pbVar1[10] = 0;
+    *(uint *)(pbVar1 + 8) = *(uint *)(pbVar1 + 8) & 0xffffff | 0x20000000;
+    *(uint *)(pbVar1 + 0xc) = *(uint *)(pbVar1 + 0xc) & 0xffff7000 | 0x7000;
+    pbVar1[0xe] = 0;
+    *(uint *)(pbVar1 + 0xc) = *(uint *)(pbVar1 + 0xc) & 0xffffff | 0x20000000;
+    pbVar1 = pbVar1 + 0x10;
+    iVar2 = iVar2 + -1;
+  } while (iVar2 != 0);
   return;
 }
 
@@ -18961,7 +19288,7 @@ void __thiscall ShadowrunMemory::ctor_dtor(ShadowrunMemory *this)
 void __thiscall ShadowrunMemory::vf02(ShadowrunMemory *this)
 
 {
-  this[4] = (ShadowrunMemory)0x0;
+  this->field_04 = 0;
   return;
 }
 
@@ -18972,7 +19299,7 @@ void __thiscall ShadowrunMemory::vf02(ShadowrunMemory *this)
 ShadowrunMemory * __thiscall ShadowrunMemory::vf00(ShadowrunMemory *this,byte param_2)
 
 {
-  *(undefined ***)this = Netlib::Memory::vftable;
+  (this->base).vftable = Netlib::Memory::vftable;
   DAT_0153caa8 = 0;
   if ((param_2 & 1) != 0) {
     Mem_FreeOrRelease(this,DAT_011e86d8);
@@ -19008,7 +19335,7 @@ ShadowrunConsole * __thiscall ShadowrunConsole::ctor_dtor(ShadowrunConsole *this
 
 {
   Netlib::Console::ctor_dtor();
-  *(undefined ***)this = vftable;
+  (this->base).vftable = vftable;
   return this;
 }
 
@@ -19030,7 +19357,7 @@ ShadowrunLogger * __thiscall ShadowrunLogger::ctor_dtor(ShadowrunLogger *this)
 
 {
   Netlib::Logger::ctor_dtor();
-  *(undefined ***)this = vftable;
+  (this->base).vftable = vftable;
   return this;
 }
 
@@ -19078,10 +19405,10 @@ void __thiscall PCNetwork::PCNetworkManager::vf07(PCNetworkManager *this)
 
 {
   Adept::Network::vf07();
-  this[0x101] = (PCNetworkManager)0x0;
-  *(undefined4 *)(this + 0xe0) = 0;
+  this->field_101 = 0;
+  this->field_e0 = 0;
   Counter_DecLockedCall();
-  this[0x102] = (PCNetworkManager)0x0;
+  this->field_102 = 0;
   return;
 }
 
@@ -19122,7 +19449,7 @@ void __thiscall PCNetwork::PCNetworkManager::vf02(PCNetworkManager *this)
       (*(char *)(iVar1 + 0xb) != '\0')) && (*(int *)(iVar1 + 0x6c) <= piVar2[1])) {
     Log_PrintFormatted(piVar2,"start single");
   }
-  Adept::Network::vf02((Network *)this);
+  Adept::Network::vf02(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -19722,11 +20049,11 @@ void Audio_RenderAndUpdateVolume(void)
 void __thiscall PCNetwork::RaceIdentifier::vf00(RaceIdentifier *this)
 
 {
-  if (*(int *)(this + 0x44) == -0x80000000) {
+  if (*(int *)&this->field_0x44 == -0x80000000) {
     w__vsnprintf_s(this,"RID#null");
     return;
   }
-  w__vsnprintf_s(this,"RID#%d",*(int *)(this + 0x44));
+  w__vsnprintf_s(this,"RID#%d",*(int *)&this->field_0x44);
   return;
 }
 
@@ -20119,9 +20446,12 @@ void Loop_WriteEntriesByType(int param_1,int param_2)
 WrapperMessage * __thiscall PCNetwork::WrapperMessage::ctor_dtor(WrapperMessage *this,byte param_2)
 
 {
-  *(undefined ***)this = vftable;
-  if (*(int *)(this + 0xb0) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0xb0),DAT_011e86d8);
+  void *pvVar1;
+  
+  pvVar1 = this->field_b0;
+  (this->base).base.vftable = vftable;
+  if (pvVar1 != (void *)0x0) {
+    Mem_FreeOrRelease(pvVar1,DAT_011e86d8);
   }
   if ((param_2 & 1) != 0) {
     free(this);
@@ -20150,11 +20480,11 @@ Bitstream * __thiscall Memory::Bitstream::vf00(Bitstream *this,byte param_2)
 void __thiscall PCNetwork::TeamIdentifier::vf00(TeamIdentifier *this)
 
 {
-  if (*(int *)(this + 0x44) == -0x80000000) {
+  if (*(int *)&this->field_0x44 == -0x80000000) {
     w__vsnprintf_s(this,"TID#null");
     return;
   }
-  w__vsnprintf_s(this,"TID#%d",*(int *)(this + 0x44));
+  w__vsnprintf_s(this,"TID#%d",*(int *)&this->field_0x44);
   return;
 }
 
@@ -20166,23 +20496,54 @@ void __thiscall
 Netlib::TrunkPortAddress::ctor_dtor(TrunkPortAddress *this,undefined4 param_2,undefined4 param_3)
 
 {
-  *(undefined4 *)(this + 4) = param_2;
-  *(undefined4 *)(this + 8) = param_3;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined ***)this = PCNetwork::WrapperMessage::vftable;
-  this[0x14] = (TrunkPortAddress)0x0;
-  *(undefined ***)(this + 0x10) = vftable;
-  *(undefined4 *)(this + 0x54) = 4;
-  *(undefined4 *)(this + 0x58) = 0;
-  *(undefined4 *)(this + 0x5c) = 0x80000000;
-  *(undefined4 *)(this + 0x60) = 0x80000000;
-  *(undefined4 *)(this + 0xac) = 0x80000000;
-  this[0x6c] = (TrunkPortAddress)0x0;
-  *(undefined ***)(this + 0x68) = DyconetConnectionIndex::vftable;
-  *(undefined4 *)(this + 0xb0) = 0;
-  *(undefined4 *)(this + 0xb4) = 0;
-  *(undefined4 *)(this + 0xb8) = 0;
-  this[0xbc] = (TrunkPortAddress)0x0;
+  TrunkPortAddress *pTVar1;
+  
+  *(undefined4 *)(this->base).name = param_2;
+  *(undefined4 *)((this->base).name + 4) = param_3;
+  (this->base).name[8] = '\0';
+  (this->base).name[9] = '\0';
+  (this->base).name[10] = '\0';
+  (this->base).name[0xb] = '\0';
+  (this->base).vftable = PCNetwork::WrapperMessage::vftable;
+  (this->base).name[0x10] = '\0';
+  *(undefined ***)((this->base).name + 0xc) = vftable;
+  this[1].base.vftable = (void *)0x4;
+  this[1].base.name[0] = '\0';
+  this[1].base.name[1] = '\0';
+  this[1].base.name[2] = '\0';
+  this[1].base.name[3] = '\0';
+  pTVar1 = this + 1;
+  (pTVar1->base).name[4] = '\0';
+  (pTVar1->base).name[5] = '\0';
+  (pTVar1->base).name[6] = '\0';
+  (pTVar1->base).name[7] = -0x80;
+  pTVar1 = this + 1;
+  (pTVar1->base).name[8] = '\0';
+  (pTVar1->base).name[9] = '\0';
+  (pTVar1->base).name[10] = '\0';
+  (pTVar1->base).name[0xb] = -0x80;
+  this[2].base.name[0] = '\0';
+  this[2].base.name[1] = '\0';
+  this[2].base.name[2] = '\0';
+  this[2].base.name[3] = -0x80;
+  this[1].base.name[0x14] = '\0';
+  *(undefined ***)(this[1].base.name + 0x10) = DyconetConnectionIndex::vftable;
+  pTVar1 = this + 2;
+  (pTVar1->base).name[4] = '\0';
+  (pTVar1->base).name[5] = '\0';
+  (pTVar1->base).name[6] = '\0';
+  (pTVar1->base).name[7] = '\0';
+  pTVar1 = this + 2;
+  (pTVar1->base).name[8] = '\0';
+  (pTVar1->base).name[9] = '\0';
+  (pTVar1->base).name[10] = '\0';
+  (pTVar1->base).name[0xb] = '\0';
+  pTVar1 = this + 2;
+  (pTVar1->base).name[0xc] = '\0';
+  (pTVar1->base).name[0xd] = '\0';
+  (pTVar1->base).name[0xe] = '\0';
+  (pTVar1->base).name[0xf] = '\0';
+  this[2].base.name[0x10] = '\0';
   return;
 }
 
@@ -20193,21 +20554,21 @@ Netlib::TrunkPortAddress::ctor_dtor(TrunkPortAddress *this,undefined4 param_2,un
 void __thiscall PCNetwork::WrapperMessage::vf01(WrapperMessage *this,int param_2)
 
 {
-  WrapperMessage *pWVar1;
+  int *piVar1;
   int iVar2;
-  undefined4 uVar3;
+  void *pvVar3;
   WrapperMessage *local_4;
   
   iVar2 = param_2;
   local_4 = this;
   Netlib::Message::vf01((Message *)this,param_2);
   if (*(int *)(iVar2 + 4) == 2) {
-    Bitstream_ReadBit(this + 0xbc);
+    Bitstream_ReadBit(&this->field_bc);
   }
   else {
-    BitWriter_WriteByte(this + 0xbc);
+    BitWriter_WriteByte(&this->field_bc);
   }
-  param_2 = CONCAT31(param_2._1_3_,*(uint *)(this + 0x54) < 4);
+  param_2 = CONCAT31(param_2._1_3_,(uint)this->field_54 < 4);
   if (*(int *)(iVar2 + 4) == 2) {
     BitStream_ReadBool(&param_2);
   }
@@ -20216,40 +20577,40 @@ void __thiscall PCNetwork::WrapperMessage::vf01(WrapperMessage *this,int param_2
   }
   if ((char)param_2 != '\0') {
     if (*(int *)(iVar2 + 4) == 2) {
-      Reset_ThreeSubobjects(this + 0x10);
+      Reset_ThreeSubobjects(this->field_10);
     }
     else {
-      Obj_ResetThreeSubobjects(this + 0x10);
+      Obj_ResetThreeSubobjects(this->field_10);
     }
   }
   if (*(int *)(iVar2 + 4) == 2) {
-    Wrap_0062ed70(this + 0x68);
+    Wrap_0062ed70(this->field_68);
   }
   else {
-    Wrap_WriteBitsCode5(this + 0x68);
+    Wrap_WriteBitsCode5(this->field_68);
   }
-  pWVar1 = this + 0xb4;
+  piVar1 = &this->field_b4;
   if (*(int *)(iVar2 + 4) == 2) {
-    Bitstream_ReadDword(pWVar1);
+    Bitstream_ReadDword(piVar1);
   }
   else {
-    BitWriter_Flush32(pWVar1);
+    BitWriter_Flush32(piVar1);
   }
-  local_4 = *(WrapperMessage **)pWVar1;
+  local_4 = (WrapperMessage *)*piVar1;
   if (*(int *)(iVar2 + 4) == 2) {
     Bitstream_ReadDword(&local_4);
   }
   else {
     BitWriter_Flush32(&local_4);
   }
-  if (*(int *)pWVar1 != 0) {
+  if (*piVar1 != 0) {
     if (*(int *)(iVar2 + 4) == 2) {
-      iVar2 = *(int *)pWVar1 + 0x10;
-      *(int *)(this + 0xb8) = iVar2;
-      uVar3 = std::bad_alloc::ctor_dtor(iVar2,&DAT_0193e158);
-      *(undefined4 *)(this + 0xb0) = uVar3;
+      iVar2 = *piVar1 + 0x10;
+      this->field_b8 = iVar2;
+      pvVar3 = (void *)std::bad_alloc::ctor_dtor(iVar2,&DAT_0193e158);
+      this->field_b0 = pvVar3;
     }
-    Loop_WriteEntriesByType(*(undefined4 *)(this + 0xb0),*(int *)pWVar1);
+    Loop_WriteEntriesByType(this->field_b0,*piVar1);
   }
   return;
 }
@@ -20261,7 +20622,7 @@ void __thiscall PCNetwork::WrapperMessage::vf01(WrapperMessage *this,int param_2
 void __thiscall PCNetwork::AdvertisedGameMessage::vf02(AdvertisedGameMessage *this)
 
 {
-  Cache_FindOrCreateEntry(this + 0x68,0);
+  Cache_FindOrCreateEntry(this->keyPair_68,0);
   return;
 }
 
@@ -20411,7 +20772,7 @@ ShadowrunLogger::vf02(ShadowrunLogger *this,int param_2,int param_3,undefined4 p
   else {
     Logger_InitFromFlags(&param_2,param_4,param_3,uVar4);
   }
-  Netlib::Logger::vf02((Logger *)this,iVar1,iVar2,uVar3);
+  Netlib::Logger::vf02(&this->base,iVar1,iVar2,uVar3);
   if (param_2 != 0) {
     LVar5 = InterlockedDecrement((LONG *)(param_2 + -4));
     if (LVar5 == 0) {
@@ -20430,14 +20791,14 @@ void __thiscall ShadowrunMemory::vf01(ShadowrunMemory *this)
 
 {
   uint uVar1;
-  ShadowrunMemory *pSVar2;
+  byte *pbVar2;
   
-  pSVar2 = this + 8;
+  pbVar2 = this->field_08;
   for (uVar1 = 0; uVar1 < 0x80; uVar1 = uVar1 + 1) {
-    *(uint *)pSVar2 = uVar1 & 0x1fff | 0x20166000;
-    pSVar2 = pSVar2 + 4;
+    *(uint *)pbVar2 = uVar1 & 0x1fff | 0x20166000;
+    pbVar2 = pbVar2 + 4;
   }
-  this[4] = (ShadowrunMemory)0x1;
+  this->field_04 = 1;
   return;
 }
 
@@ -20463,7 +20824,7 @@ void __thiscall ShadowrunMemory::vf04(ShadowrunMemory *this,void *param_2,int pa
   void *pvVar2;
   
   pvVar2 = param_2;
-  param_3 = *(int *)(this + param_3 * 4 + 8);
+  param_3 = *(int *)(this->field_08 + param_3 * 4);
   if (param_2 != (void *)0x0) {
     if ((DAT_011e86d4 != 0) && (DAT_011e86cc == '\0')) {
       if ((*(byte *)((int)param_2 + -1) & 0x7f) == 0x7f) {

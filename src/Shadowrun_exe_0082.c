@@ -5356,7 +5356,9 @@ void Unwind_00e6b5d0(void)
 void Unwind_00e6b600(void)
 
 {
-  Havok::BaseRayCaster::ctor_dtor();
+  int unaff_EBP;
+  
+  Havok::BaseRayCaster::ctor_dtor((BaseRayCaster *)(unaff_EBP + -0xe0));
   return;
 }
 

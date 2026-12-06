@@ -5140,7 +5140,9 @@ void Unwind_00e5750c(void)
 void Unwind_00e57517(void)
 
 {
-  Havok::BaseRayCaster::ctor_dtor();
+  int unaff_EBP;
+  
+  Havok::BaseRayCaster::ctor_dtor((BaseRayCaster *)(unaff_EBP + -0x1b0));
   return;
 }
 
@@ -5162,7 +5164,9 @@ void Unwind_00e57522(void)
 void Unwind_00e5752d(void)
 
 {
-  Havok::BaseRayCaster::ctor_dtor();
+  int unaff_EBP;
+  
+  Havok::BaseRayCaster::ctor_dtor((BaseRayCaster *)(unaff_EBP + -0xe0));
   return;
 }
 
@@ -5239,7 +5243,9 @@ void Unwind_00e5759c(void)
 void Unwind_00e575a7(void)
 
 {
-  Havok::BaseRayCaster::ctor_dtor();
+  int unaff_EBP;
+  
+  Havok::BaseRayCaster::ctor_dtor((BaseRayCaster *)(unaff_EBP + -0x1b0));
   return;
 }
 

@@ -6195,7 +6195,8 @@ void hkRejectRayChassisListener::vf01(void)
 void hkVehicleRaycastWheelCollide::vf03(int param_1)
 
 {
-  int iVar1;
+  hkAabbPhantom *phVar1;
+  int iVar2;
   int *in_ECX;
   undefined4 local_50;
   undefined4 uStack_4c;
@@ -6219,10 +6220,10 @@ void hkVehicleRaycastWheelCollide::vf03(int param_1)
   uStack_20 = uStack_40;
   uStack_1c = uStack_3c;
   TlsGetValue(DAT_0195b754);
-  iVar1 = Alloc_FreeSized(0xa0,0x2f);
-  *(undefined2 *)(iVar1 + 4) = 0xa0;
-  iVar1 = hkAabbPhantom::ctor_dtor(auStack_38,in_ECX[3]);
-  in_ECX[4] = iVar1;
+  phVar1 = (hkAabbPhantom *)Alloc_FreeSized(0xa0,0x2f);
+  *(undefined2 *)&phVar1->field_0x4 = 0xa0;
+  iVar2 = hkAabbPhantom::ctor_dtor(phVar1,auStack_38,in_ECX[3]);
+  in_ECX[4] = iVar2;
   in_ECX[8] = *(int *)(param_1 + 0x18) + 0x10;
   if (in_ECX == (int *)0xffffffec) {
     ::Vec_PushBackDword(0);

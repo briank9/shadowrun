@@ -2911,13 +2911,13 @@ void Init_ResetGlobalSlots(void)
 void Havok_RegisterStorageMeshType(void)
 
 {
-  undefined4 local_80;
+  hkStorageMeshShape local_80;
   
-  hkStorageMeshShape::ctor_dtor(0);
+  hkStorageMeshShape::ctor_dtor(&local_80,0);
   _DAT_0195c2b4 = "hkStorageMeshShape";
   _DAT_0195c2b8 = &LAB_00a58cf0;
   _DAT_0195c2bc = &LAB_00a584b0;
-  _DAT_0195c2c0 = local_80;
+  _DAT_0195c2c0 = local_80._0_4_;
   return;
 }
 
@@ -3150,7 +3150,7 @@ void hkGenericConstraintData::ctor_dtor(void)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void hkCachingShapePhantom::ctor_dtor(void)
+void __thiscall hkCachingShapePhantom::ctor_dtor(void)
 
 {
   hkWorldObject::ctor_dtor(0);
@@ -3215,7 +3215,7 @@ void hkBallSocketChainData::ctor_dtor(void)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void hkAabbPhantom::ctor_dtor(void)
+void __thiscall hkAabbPhantom::ctor_dtor(void)
 
 {
   hkWorldObject::ctor_dtor(0);

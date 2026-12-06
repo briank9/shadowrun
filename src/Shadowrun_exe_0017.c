@@ -32,11 +32,11 @@ Action_Timer * __thiscall gaia::Action_Timer::ctor_dtor(Action_Timer *this,undef
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  Action::ctor_dtor((Action *)this,param_2);
+  Action::ctor_dtor(&this->base,param_2);
   local_4 = 0;
-  *(undefined ***)this = vftable;
+  (this->base).base.base.base.vftable = vftable;
   Obj_InitFromString(uVar1);
-  *(undefined4 *)(this + 0x84) = 0;
+  this->field_84 = 0;
   ExceptionList = local_c;
   return this;
 }
@@ -78,11 +78,11 @@ void __thiscall gaia::Action_Timer::ctor_dtor(Action_Timer *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.base.base.vftable = vftable;
   local_4 = 0;
   StrRef_ReleasePair(uVar1);
   local_4 = 0xffffffff;
-  Action::ctor_dtor((Action *)this);
+  Action::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -108,10 +108,10 @@ Action_Timer * __thiscall gaia::Action_Timer::vf00(Action_Timer *this,byte param
 void __thiscall gaia::Action_Timer::vf02(Action_Timer *this,int *param_2,int param_3)
 
 {
-  Action::vf02((Action *)this,param_2,param_3);
+  Action::vf02(&this->base,param_2,param_3);
   if (*(int *)(param_3 + 0xc) < 1) {
-    Wrap_ArchiveWriteWString(param_2,this + 0x58);
-    (**(code **)(*param_2 + 0x1c))(this + 0x84,4);
+    Wrap_ArchiveWriteWString(param_2,&this->field_0x58);
+    (**(code **)(*param_2 + 0x1c))(&this->field_84,4);
   }
   return;
 }
@@ -132,18 +132,18 @@ undefined4 __thiscall gaia::Action_Timer::vf32(Action_Timer *this)
     if (cVar1 == '\0') {
       uVar2 = Handle_ResolveSelfPtr();
       Table_ResolveNodeByKey(uVar2);
-      switch(*(undefined4 *)(this + 0x84)) {
+      switch(this->field_84) {
       case 1:
         Class_CopyStampIfDirty();
-        this[0x50] = (Action_Timer)0x1;
+        (this->base).field_50 = 1;
         return 1;
       case 2:
         Timer_ScopedAccumulate(1);
-        this[0x50] = (Action_Timer)0x1;
+        (this->base).field_50 = 1;
         return 1;
       case 3:
         Timer_ScopedAccumulate(0);
-        this[0x50] = (Action_Timer)0x1;
+        (this->base).field_50 = 1;
         return 1;
       case 4:
         Class_CopyStampIfDirty();
@@ -151,7 +151,7 @@ undefined4 __thiscall gaia::Action_Timer::vf32(Action_Timer *this)
         Obj_InitTimestamped();
       }
     }
-    this[0x50] = (Action_Timer)0x1;
+    (this->base).field_50 = 1;
   }
   return 1;
 }
@@ -211,15 +211,15 @@ void __thiscall gaia::Action_Timer::vf01(Action_Timer *this,int *param_2,uint *p
   iVar1 = param_4;
   iVar3 = param_4;
   uVar2 = Table_FindIndexBinary(param_3,DAT_01279d34);
-  Action::vf01((Action *)this,param_2,uVar2,iVar3);
+  Action::vf01(&this->base,param_2,uVar2,iVar3);
   if (*(int *)(iVar1 + 0xc) < 1) {
     if ((*param_3 & 0xfff00000) < 0x200000) {
       (**(code **)(*param_2 + 0x18))(&param_4,4);
     }
     else {
-      Stream_ReadWStringTemp(param_2,this + 0x58);
+      Stream_ReadWStringTemp(param_2,&this->field_0x58);
     }
-    (**(code **)(*param_2 + 0x18))(this + 0x84,4);
+    (**(code **)(*param_2 + 0x18))(&this->field_84,4);
   }
   return;
 }
@@ -255,10 +255,10 @@ void Global_ReleaseSingleton_D38(void)
 
 // 005ac1a0  gaia::Condition_Exist::vf08
 
-Condition_Exist * __thiscall gaia::Condition_Exist::vf08(Condition_Exist *this)
+void ** __thiscall gaia::Condition_Exist::vf08(Condition_Exist *this)
 
 {
-  return this + 0x1c;
+  return &(this->base).field_1c;
 }
 
 
@@ -285,10 +285,10 @@ void __thiscall gaia::Condition_Exist::vf33(void)
 
 // 005ac1d0  gaia::Condition_Exist::vf37
 
-Condition_Exist __thiscall gaia::Condition_Exist::vf37(Condition_Exist *this)
+byte __thiscall gaia::Condition_Exist::vf37(Condition_Exist *this)
 
 {
-  return this[0x21];
+  return (this->base).field_21;
 }
 
 
@@ -298,7 +298,7 @@ Condition_Exist __thiscall gaia::Condition_Exist::vf37(Condition_Exist *this)
 void __thiscall gaia::Condition_Exist::vf04(Condition_Exist *this)
 
 {
-  this[0x21] = this[0x20];
+  (this->base).field_21 = (this->base).field_20;
   return;
 }
 
@@ -339,18 +339,21 @@ void __thiscall gaia::Condition_Exist::vf3A(void)
 void __thiscall gaia::Condition_Exist::vf36(Condition_Exist *this,char param_2)
 
 {
-  if (*(int *)(this + 0x58) != 0) {
+  int iVar1;
+  
+  if ((this->base).field_58 != 0) {
     return;
   }
+  iVar1 = *(int *)(this->base).field_54;
   if (param_2 == '\0') {
                     /* WARNING: Could not recover jumptable at 0x005ac256. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(**(int **)(this + 0x54) + 0xec))();
+    (**(code **)(iVar1 + 0xec))();
     return;
   }
                     /* WARNING: Could not recover jumptable at 0x005ac24e. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(**(int **)(this + 0x54) + 0xe8))();
+  (**(code **)(iVar1 + 0xe8))();
   return;
 }
 
@@ -361,7 +364,7 @@ void __thiscall gaia::Condition_Exist::vf36(Condition_Exist *this,char param_2)
 Condition_Exist * __thiscall gaia::Condition_Exist::vf00(Condition_Exist *this,byte param_2)
 
 {
-  *(undefined ***)this = vftable;
+  (this->base).base.base.base.vftable = vftable;
   Condition::ctor_dtor();
   if ((param_2 & 1) != 0) {
     Mem_FreeOrRelease(this,DAT_011e86d8);
@@ -423,13 +426,13 @@ gaia::Condition_Exist::vf01(Condition_Exist *this,int *param_2,uint *param_3,int
   
   iVar2 = param_4;
   uVar1 = Table_FindIndexBinary(param_3,DAT_01279d38);
-  Condition::vf01((Condition *)this,param_2,uVar1,iVar2);
+  Condition::vf01(&this->base,param_2,uVar1,iVar2);
   if (*(int *)(param_4 + 0xc) < 1) {
     if (0x1fffff < (*param_3 & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(this + 0x68,1);
+      (**(code **)(*param_2 + 0x18))(&this->field_68,1);
     }
     if (0x2fffff < (*param_3 & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(this + 0x69,1);
+      (**(code **)(*param_2 + 0x18))(&this->field_69,1);
     }
   }
   return;
@@ -442,10 +445,10 @@ gaia::Condition_Exist::vf01(Condition_Exist *this,int *param_2,uint *param_3,int
 void __thiscall gaia::Condition_Exist::vf02(Condition_Exist *this,int *param_2,int param_3)
 
 {
-  Condition::vf02((Condition *)this,param_2,param_3);
+  Condition::vf02(&this->base,param_2,param_3);
   if (*(int *)(param_3 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x1c))(this + 0x68,1);
-    (**(code **)(*param_2 + 0x1c))(this + 0x69,1);
+    (**(code **)(*param_2 + 0x1c))(&this->field_68,1);
+    (**(code **)(*param_2 + 0x1c))(&this->field_69,1);
   }
   return;
 }
@@ -454,13 +457,14 @@ void __thiscall gaia::Condition_Exist::vf02(Condition_Exist *this,int *param_2,i
 
 // 005ac4a0  gaia::Condition_Exist::vf32
 
-Condition_Exist __thiscall gaia::Condition_Exist::vf32(Condition_Exist *this)
+byte __thiscall gaia::Condition_Exist::vf32(Condition_Exist *this)
 
 {
-  char cVar1;
-  int iVar2;
-  int *piVar3;
-  bool bVar4;
+  byte bVar1;
+  char cVar2;
+  int iVar3;
+  int *piVar4;
+  bool bVar5;
   undefined1 auStackY_d8 [128];
   undefined1 local_38 [4];
   undefined4 local_34;
@@ -478,49 +482,50 @@ Condition_Exist __thiscall gaia::Condition_Exist::vf32(Condition_Exist *this)
   puStack_10 = &LAB_00e3cd10;
   local_14 = ExceptionList;
   ExceptionList = &local_14;
-  cVar1 = Condition_OnScreen::vf32
+  cVar2 = Condition_OnScreen::vf32
                     ((Condition_OnScreen *)this,DAT_01106d90 ^ (uint)(auStackY_d8 + 0x88));
-  if (cVar1 == '\0') {
+  if (cVar2 == '\0') {
     ExceptionList = local_14;
-    return (Condition_Exist)0x0;
+    return 0;
   }
-  *(undefined4 *)(this + 0x34) = 0;
-  if (this[0x69] == (Condition_Exist)0x0) {
-    if (this[0x68] == (Condition_Exist)0x0) {
-      iVar2 = Handle_StateOutputByTag();
-      this[0x21] = (Condition_Exist)(iVar2 == 0);
+  bVar1 = this->field_69;
+  *(undefined4 *)&(this->base).field_0x34 = 0;
+  if (bVar1 == 0) {
+    if (this->field_68 == 0) {
+      iVar3 = Handle_StateOutputByTag();
+      (this->base).field_21 = iVar3 == 0;
     }
     else {
-      piVar3 = (int *)Handle_StateOutputByTag();
-      bVar4 = piVar3 == (int *)0x0;
-      if (!bVar4) {
-        cVar1 = Tree_IsAncestorOf(DAT_01279618);
-        if ((cVar1 != '\0') && (cVar1 = (**(code **)(*piVar3 + 0x9c))(), cVar1 != '\0')) {
-          piVar3 = (int *)0x0;
+      piVar4 = (int *)Handle_StateOutputByTag();
+      bVar5 = piVar4 == (int *)0x0;
+      if (!bVar5) {
+        cVar2 = Tree_IsAncestorOf(DAT_01279618);
+        if ((cVar2 != '\0') && (cVar2 = (**(code **)(*piVar4 + 0x9c))(), cVar2 != '\0')) {
+          piVar4 = (int *)0x0;
         }
-        bVar4 = piVar3 == (int *)0x0;
+        bVar5 = piVar4 == (int *)0x0;
       }
-      this[0x21] = (Condition_Exist)!bVar4;
+      (this->base).field_21 = !bVar5;
     }
   }
-  else if (this[0x68] == (Condition_Exist)0x0) {
+  else if (this->field_68 == 0) {
     local_24 = std::bad_alloc::ctor_dtor();
     local_20 = 0;
     local_1c = 0xffffffff;
     local_c = 1;
     Obj_DispatchStateByHandle(local_28);
-    this[0x21] = (Condition_Exist)0x1;
-    iVar2 = Pool_ReleaseInactiveNodes();
-    if (iVar2 != 0) {
+    (this->base).field_21 = 1;
+    iVar3 = Pool_ReleaseInactiveNodes();
+    if (iVar3 != 0) {
       Cache_ReclaimStaleNodes();
-      piVar3 = (int *)Cache_FindNextEntry();
-      while (piVar3 != (int *)0x0) {
+      piVar4 = (int *)Cache_FindNextEntry();
+      while (piVar4 != (int *)0x0) {
         Pool_ReleaseNodes();
-        if ((piVar3 != (int *)0x0) && (cVar1 = (**(code **)(*piVar3 + 0x9c))(), cVar1 == '\0')) {
-          this[0x21] = (Condition_Exist)0x0;
+        if ((piVar4 != (int *)0x0) && (cVar2 = (**(code **)(*piVar4 + 0x9c))(), cVar2 == '\0')) {
+          (this->base).field_21 = 0;
           break;
         }
-        piVar3 = (int *)Cache_FindNextEntry();
+        piVar4 = (int *)Cache_FindNextEntry();
       }
     }
     local_c = 0xffffffff;
@@ -532,27 +537,27 @@ Condition_Exist __thiscall gaia::Condition_Exist::vf32(Condition_Exist *this)
     local_2c = 0xffffffff;
     local_c = 0;
     Obj_DispatchStateByHandle(local_38);
-    this[0x21] = (Condition_Exist)0x0;
-    iVar2 = Pool_ReleaseInactiveNodes();
-    if (iVar2 != 0) {
+    (this->base).field_21 = 0;
+    iVar3 = Pool_ReleaseInactiveNodes();
+    if (iVar3 != 0) {
       Cache_ReclaimStaleNodes();
-      piVar3 = (int *)Cache_FindNextEntry();
-      if (piVar3 != (int *)0x0) {
+      piVar4 = (int *)Cache_FindNextEntry();
+      if (piVar4 != (int *)0x0) {
         do {
           Pool_ReleaseNodes();
-          if ((piVar3 != (int *)0x0) && (cVar1 = (**(code **)(*piVar3 + 0x9c))(), cVar1 == '\0')) {
-            this[0x21] = (Condition_Exist)0x1;
+          if ((piVar4 != (int *)0x0) && (cVar2 = (**(code **)(*piVar4 + 0x9c))(), cVar2 == '\0')) {
+            (this->base).field_21 = 1;
             break;
           }
-          piVar3 = (int *)Cache_FindNextEntry();
-        } while (piVar3 != (int *)0x0);
+          piVar4 = (int *)Cache_FindNextEntry();
+        } while (piVar4 != (int *)0x0);
       }
     }
     local_c = 0xffffffff;
     Node_UnlinkAndDelete();
   }
   ExceptionList = local_14;
-  return this[0x21];
+  return (this->base).field_21;
 }
 
 
@@ -591,9 +596,9 @@ gaia::Condition_Threat::ctor_dtor(Condition_Threat *this,undefined4 param_2)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  Condition::ctor_dtor((Condition *)this,param_2);
+  Condition::ctor_dtor(&this->base,param_2);
   local_4 = 0;
-  *(undefined ***)this = vftable;
+  (this->base).base.base.base.vftable = vftable;
   Obj_InitFromString(uVar1);
   ExceptionList = local_c;
   return this;
@@ -616,11 +621,11 @@ void __thiscall gaia::Condition_Threat::ctor_dtor(Condition_Threat *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.base.base.vftable = vftable;
   local_4 = 0;
   StrRef_ReleasePair(uVar1);
   local_4 = 0xffffffff;
-  Condition::ctor_dtor((Condition *)this);
+  Condition::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -632,18 +637,21 @@ void __thiscall gaia::Condition_Threat::ctor_dtor(Condition_Threat *this)
 void __thiscall gaia::Condition_Threat::vf36(Condition_Threat *this,char param_2)
 
 {
-  if (*(int *)(this + 0x58) != 0) {
+  int iVar1;
+  
+  if ((this->base).field_58 != 0) {
     return;
   }
+  iVar1 = *(int *)(this->base).field_54;
   if (param_2 == '\0') {
                     /* WARNING: Could not recover jumptable at 0x005ac806. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(**(int **)(this + 0x54) + 0xec))();
+    (**(code **)(iVar1 + 0xec))();
     return;
   }
                     /* WARNING: Could not recover jumptable at 0x005ac7fe. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(**(int **)(this + 0x54) + 0xe8))();
+  (**(code **)(iVar1 + 0xe8))();
   return;
 }
 
@@ -674,10 +682,10 @@ gaia::Condition_Threat::vf01(Condition_Threat *this,int *param_2,undefined4 para
   
   iVar2 = param_4;
   uVar1 = Table_FindIndexBinary(param_3,DAT_01279d3c);
-  Condition::vf01((Condition *)this,param_2,uVar1,iVar2);
+  Condition::vf01(&this->base,param_2,uVar1,iVar2);
   if (*(int *)(param_4 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x18))(this + 0x68,4);
-    Stream_ReadWStringTemp(param_2,this + 0x6c);
+    (**(code **)(*param_2 + 0x18))(&this->field_68,4);
+    Stream_ReadWStringTemp(param_2,this + 1);
   }
   return;
 }
@@ -689,10 +697,10 @@ gaia::Condition_Threat::vf01(Condition_Threat *this,int *param_2,undefined4 para
 void __thiscall gaia::Condition_Threat::vf02(Condition_Threat *this,int *param_2,int param_3)
 
 {
-  Condition::vf02((Condition *)this,param_2,param_3);
+  Condition::vf02(&this->base,param_2,param_3);
   if (*(int *)(param_3 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x1c))(this + 0x68,4);
-    Wrap_ArchiveWriteWString(param_2,this + 0x6c);
+    (**(code **)(*param_2 + 0x1c))(&this->field_68,4);
+    Wrap_ArchiveWriteWString(param_2,this + 1);
   }
   return;
 }
@@ -742,10 +750,10 @@ void std::bad_alloc::ctor_dtor(void)
 
 // 005aca70  gaia::Condition_Threat::vf32
 
-Condition_Threat __thiscall gaia::Condition_Threat::vf32(Condition_Threat *this)
+byte __thiscall gaia::Condition_Threat::vf32(Condition_Threat *this)
 
 {
-  Condition_Threat CVar1;
+  byte bVar1;
   char cVar2;
   undefined4 uVar3;
   int iVar4;
@@ -770,7 +778,7 @@ Condition_Threat __thiscall gaia::Condition_Threat::vf32(Condition_Threat *this)
                     ((Condition_OnScreen *)this,DAT_01106d90 ^ (uint)(auStack_4e + -10));
   if (cVar2 == '\0') {
     ExceptionList = local_14;
-    return (Condition_Threat)0x0;
+    return 0;
   }
   local_24 = std::bad_alloc::ctor_dtor();
   local_20 = 0;
@@ -784,39 +792,38 @@ Condition_Threat __thiscall gaia::Condition_Threat::vf32(Condition_Threat *this)
   uVar3 = Handle_ResolveSelfPtr();
   Obj_DispatchByTypeTag(local_38,uVar3);
   Cache_ReclaimStaleNodes();
-  this[0x21] = (Condition_Threat)0x0;
+  (this->base).field_21 = 0;
   iVar4 = Cache_FindNextEntry();
   while (iVar4 != 0) {
     Pool_ReleaseNodes();
-    if (*(int *)(this + 0x68) == 1) {
+    if (this->field_68 == 1) {
       cVar2 = Tree_IsAncestorOf(DAT_01279d84);
       if (cVar2 != '\0') {
         Cache_ReclaimStaleNodes();
         iVar4 = Cache_FindNextEntry();
-        while ((iVar4 != 0 && (this[0x21] == (Condition_Threat)0x0))) {
+        while ((iVar4 != 0 && ((this->base).field_21 == 0))) {
           Pool_ReleaseNodes();
           cVar2 = Tree_IsAncestorOf(DAT_01279d84);
           if ((cVar2 != '\0') && (iVar4 = Registry_FindByTypeKey(iVar4,0), iVar4 != 0)) {
-            this[0x21] = (Condition_Threat)0x1;
+            (this->base).field_21 = 1;
           }
           iVar4 = Cache_FindNextEntry();
         }
       }
     }
-    else if (((*(int *)(this + 0x68) == 2) &&
-             (cVar2 = Tree_IsAncestorOf(DAT_01279d84), cVar2 != '\0')) &&
+    else if (((this->field_68 == 2) && (cVar2 = Tree_IsAncestorOf(DAT_01279d84), cVar2 != '\0')) &&
             (cVar2 = List_FindReadyItem(), cVar2 != '\0')) {
-      this[0x21] = (Condition_Threat)0x1;
+      (this->base).field_21 = 1;
     }
     iVar4 = Cache_FindNextEntry();
   }
-  CVar1 = this[0x21];
+  bVar1 = (this->base).field_21;
   local_c = local_c & 0xffffff00;
   Node_UnlinkAndDelete();
   local_c = 0xffffffff;
   Node_UnlinkAndDelete();
   ExceptionList = local_14;
-  return CVar1;
+  return bVar1;
 }
 
 
@@ -854,13 +861,13 @@ gaia::Condition_Counter::ctor_dtor(Condition_Counter *this,undefined4 param_2)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  Condition::ctor_dtor((Condition *)this,param_2);
+  Condition::ctor_dtor(&this->base,param_2);
   local_4 = 0;
-  *(undefined ***)this = vftable;
+  (this->base).base.base.base.vftable = vftable;
   Obj_InitFromString(uVar1);
   local_4 = CONCAT31(local_4._1_3_,1);
   Obj_InitFromString();
-  *(undefined4 *)(this + 0x6c) = 0;
+  this->field_6c = 0;
   ExceptionList = local_c;
   return this;
 }
@@ -882,13 +889,13 @@ void __thiscall gaia::Condition_Counter::ctor_dtor(Condition_Counter *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.base.base.vftable = vftable;
   local_4 = 1;
   StrRef_ReleasePair(uVar1);
   local_4 = local_4 & 0xffffff00;
   StrRef_ReleasePair();
   local_4 = 0xffffffff;
-  Condition::ctor_dtor((Condition *)this);
+  Condition::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -900,18 +907,21 @@ void __thiscall gaia::Condition_Counter::ctor_dtor(Condition_Counter *this)
 void __thiscall gaia::Condition_Counter::vf36(Condition_Counter *this,char param_2)
 
 {
-  if (*(int *)(this + 0x58) != 0) {
+  int iVar1;
+  
+  if ((this->base).field_58 != 0) {
     return;
   }
+  iVar1 = *(int *)(this->base).field_54;
   if (param_2 == '\0') {
                     /* WARNING: Could not recover jumptable at 0x005acdd6. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(**(int **)(this + 0x54) + 0xec))();
+    (**(code **)(iVar1 + 0xec))();
     return;
   }
                     /* WARNING: Could not recover jumptable at 0x005acdce. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(**(int **)(this + 0x54) + 0xe8))();
+  (**(code **)(iVar1 + 0xe8))();
   return;
 }
 
@@ -1058,17 +1068,17 @@ void Condition_EvaluateCompare(void)
 
 // 005ad0f0  gaia::Condition_Counter::vf32
 
-Condition_Counter __thiscall gaia::Condition_Counter::vf32(Condition_Counter *this)
+byte __thiscall gaia::Condition_Counter::vf32(Condition_Counter *this)
 
 {
   char cVar1;
   
   cVar1 = Condition_OnScreen::vf32();
   if (cVar1 == '\0') {
-    return (Condition_Counter)0x0;
+    return 0;
   }
   Condition_EvaluateCompare();
-  return this[0x21];
+  return (this->base).field_21;
 }
 
 
@@ -1125,12 +1135,12 @@ gaia::Condition_Counter::vf01(Condition_Counter *this,int *param_2,undefined4 pa
   
   iVar2 = param_4;
   uVar1 = Table_FindIndexBinary(param_3,DAT_01279d44);
-  Condition::vf01((Condition *)this,param_2,uVar1,iVar2);
+  Condition::vf01(&this->base,param_2,uVar1,iVar2);
   if (*(int *)(param_4 + 0xc) < 1) {
-    Stream_ReadWStringTemp(param_2,this + 0x70);
-    (**(code **)(*param_2 + 0x18))(this + 0x68,4);
-    Stream_ReadWStringTemp(param_2,this + 0x9c);
-    (**(code **)(*param_2 + 0x18))(this + 0x6c,4);
+    Stream_ReadWStringTemp(param_2,this + 1);
+    (**(code **)(*param_2 + 0x18))(&this->field_0x68,4);
+    Stream_ReadWStringTemp(param_2,&this[1].base.field_0x2c);
+    (**(code **)(*param_2 + 0x18))(&this->field_6c,4);
   }
   return;
 }
@@ -1142,12 +1152,12 @@ gaia::Condition_Counter::vf01(Condition_Counter *this,int *param_2,undefined4 pa
 void __thiscall gaia::Condition_Counter::vf02(Condition_Counter *this,int *param_2,int param_3)
 
 {
-  Condition::vf02((Condition *)this,param_2,param_3);
+  Condition::vf02(&this->base,param_2,param_3);
   if (*(int *)(param_3 + 0xc) < 1) {
-    Wrap_ArchiveWriteWString(param_2,this + 0x70);
-    (**(code **)(*param_2 + 0x1c))(this + 0x68,4);
-    Wrap_ArchiveWriteWString(param_2,this + 0x9c);
-    (**(code **)(*param_2 + 0x1c))(this + 0x6c,4);
+    Wrap_ArchiveWriteWString(param_2,this + 1);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x68,4);
+    Wrap_ArchiveWriteWString(param_2,&this[1].base.field_0x2c);
+    (**(code **)(*param_2 + 0x1c))(&this->field_6c,4);
   }
   return;
 }
@@ -1175,18 +1185,21 @@ void Global_ReleaseSingleton_005ad2f0(void)
 void __thiscall gaia::Condition_IsNear::vf36(Condition_IsNear *this,char param_2)
 
 {
-  if (*(int *)(this + 0x58) != 0) {
+  int iVar1;
+  
+  if ((this->base).field_58 != 0) {
     return;
   }
+  iVar1 = *(int *)(this->base).field_54;
   if (param_2 == '\0') {
                     /* WARNING: Could not recover jumptable at 0x005ad336. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(**(int **)(this + 0x54) + 0xec))();
+    (**(code **)(iVar1 + 0xec))();
     return;
   }
                     /* WARNING: Could not recover jumptable at 0x005ad32e. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(**(int **)(this + 0x54) + 0xe8))();
+  (**(code **)(iVar1 + 0xe8))();
   return;
 }
 
@@ -1269,13 +1282,13 @@ gaia::Condition_IsNear::vf01(Condition_IsNear *this,int *param_2,undefined4 para
   
   iVar2 = param_4;
   uVar1 = Table_FindIndexBinary(param_3,DAT_01279d4c);
-  Condition::vf01((Condition *)this,param_2,uVar1,iVar2);
+  Condition::vf01(&this->base,param_2,uVar1,iVar2);
   if (*(int *)(param_4 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x18))(this + 0xb8,4);
-    (**(code **)(*param_2 + 0x18))(this + 0x68,1);
-    (**(code **)(*param_2 + 0x18))(this + 0x69,1);
-    (**(code **)(*param_2 + 0x18))(this + 0x6a,1);
-    Stream_ReadWStringTemp(param_2,this + 0x6c);
+    (**(code **)(*param_2 + 0x18))(&this->field_b8,4);
+    (**(code **)(*param_2 + 0x18))(&this->field_68,1);
+    (**(code **)(*param_2 + 0x18))(&this->field_69,1);
+    (**(code **)(*param_2 + 0x18))(&this->field_6a,1);
+    Stream_ReadWStringTemp(param_2,&this->field_0x6c);
   }
   return;
 }
@@ -1287,13 +1300,13 @@ gaia::Condition_IsNear::vf01(Condition_IsNear *this,int *param_2,undefined4 para
 void __thiscall gaia::Condition_IsNear::vf02(Condition_IsNear *this,int *param_2,int param_3)
 
 {
-  Condition::vf02((Condition *)this,param_2,param_3);
+  Condition::vf02(&this->base,param_2,param_3);
   if (*(int *)(param_3 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x1c))(this + 0xb8,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x68,1);
-    (**(code **)(*param_2 + 0x1c))(this + 0x69,1);
-    (**(code **)(*param_2 + 0x1c))(this + 0x6a,1);
-    Wrap_ArchiveWriteWString(param_2,this + 0x6c);
+    (**(code **)(*param_2 + 0x1c))(&this->field_b8,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_68,1);
+    (**(code **)(*param_2 + 0x1c))(&this->field_69,1);
+    (**(code **)(*param_2 + 0x1c))(&this->field_6a,1);
+    Wrap_ArchiveWriteWString(param_2,&this->field_0x6c);
   }
   return;
 }
@@ -1430,41 +1443,42 @@ LAB_005adbee:
 
 // 005adc30  gaia::Condition_IsNear::vf32
 
-Condition_IsNear __thiscall gaia::Condition_IsNear::vf32(Condition_IsNear *this)
+byte __thiscall gaia::Condition_IsNear::vf32(Condition_IsNear *this)
 
 {
-  Condition_IsNear CVar1;
+  byte bVar1;
   char cVar2;
-  Condition_IsNear CVar3;
+  byte bVar3;
+  double dVar4;
   
   cVar2 = Condition_OnScreen::vf32();
   if (cVar2 == '\0') {
-    return (Condition_IsNear)0x0;
+    return 0;
   }
-  if (*(double *)(DAT_0126deec + 0x30) <= (double)*(float *)(this + 0x50) + *(double *)(this + 0x60)
-      && (double)*(float *)(this + 0x50) + *(double *)(this + 0x60) !=
-         *(double *)(DAT_0126deec + 0x30)) goto LAB_005adc91;
+  dVar4 = (double)(float)(this->base).field_50 + (this->base).field_60;
+  if (*(double *)(DAT_0126deec + 0x30) <= dVar4 && dVar4 != *(double *)(DAT_0126deec + 0x30))
+  goto LAB_005adc91;
   Thunk_List_UnlinkAll();
-  CVar3 = (Condition_IsNear)Proximity_CheckPairsRadius();
-  CVar1 = CVar3;
-  if (this[0x68] == (Condition_IsNear)0x0) {
-    if (CVar3 == (Condition_IsNear)0x0) {
-      CVar1 = this[0x6b];
+  bVar3 = Proximity_CheckPairsRadius();
+  bVar1 = bVar3;
+  if (this->field_68 == 0) {
+    if (bVar3 == 0) {
+      bVar1 = this->field_6b;
       goto joined_r0x005adc7c;
     }
   }
   else {
 joined_r0x005adc7c:
-    if (CVar1 != (Condition_IsNear)0x0) {
-      this[0x21] = (Condition_IsNear)0x1;
-      this[0x6b] = CVar3;
-      return this[0x21];
+    if (bVar1 != 0) {
+      (this->base).field_21 = 1;
+      this->field_6b = bVar3;
+      return (this->base).field_21;
     }
   }
-  this[0x21] = (Condition_IsNear)0x0;
-  this[0x6b] = CVar3;
+  (this->base).field_21 = 0;
+  this->field_6b = bVar3;
 LAB_005adc91:
-  return this[0x21];
+  return (this->base).field_21;
 }
 
 
@@ -1603,20 +1617,20 @@ gaia::Condition_IsNear::ctor_dtor(Condition_IsNear *this,undefined4 param_2)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -10);
   ExceptionList = &local_c;
-  Condition::ctor_dtor((Condition *)this,param_2);
+  Condition::ctor_dtor(&this->base,param_2);
   local_4 = 0;
-  *(undefined ***)this = vftable;
+  (this->base).base.base.base.vftable = vftable;
   Obj_InitFromString(uVar1);
-  *(undefined4 *)(this + 0x9c) = 0;
-  *(undefined4 *)(this + 0xa0) = 0;
-  *(undefined4 *)(this + 0xa4) = 0;
-  *(undefined4 *)(this + 0xac) = 0;
-  *(undefined4 *)(this + 0xb0) = 0;
-  *(undefined4 *)(this + 0xb4) = 0;
-  this[0x6a] = (Condition_IsNear)0x1;
-  this[0x68] = (Condition_IsNear)0x1;
-  *(undefined4 *)(this + 0xb8) = 0;
-  this[0x69] = (Condition_IsNear)0x0;
+  this->field_9c = (void *)0x0;
+  this->field_a0 = 0;
+  this->field_a4 = 0;
+  this->field_ac = (void *)0x0;
+  this->field_b0 = 0;
+  this->field_b4 = 0;
+  this->field_6a = 1;
+  this->field_68 = 1;
+  this->field_b8 = 0;
+  this->field_69 = 0;
   ExceptionList = local_c;
   return this;
 }
@@ -1648,23 +1662,23 @@ void __thiscall gaia::Condition_IsNear::ctor_dtor(Condition_IsNear *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -10);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.base.base.vftable = vftable;
   local_4 = 0;
-  if (*(int *)(this + 0xac) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0xac),DAT_011e86d8);
+  if (this->field_ac != (void *)0x0) {
+    Mem_FreeOrRelease(this->field_ac,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0xac) = 0;
-  *(undefined4 *)(this + 0xb0) = 0;
-  *(undefined4 *)(this + 0xb4) = 0;
-  if (*(int *)(this + 0x9c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x9c),DAT_011e86d8);
+  this->field_ac = (void *)0x0;
+  this->field_b0 = 0;
+  this->field_b4 = 0;
+  if (this->field_9c != (void *)0x0) {
+    Mem_FreeOrRelease(this->field_9c,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x9c) = 0;
-  *(undefined4 *)(this + 0xa0) = 0;
-  *(undefined4 *)(this + 0xa4) = 0;
+  this->field_9c = (void *)0x0;
+  this->field_a0 = 0;
+  this->field_a4 = 0;
   StrRef_ReleasePair(uVar1);
   local_4 = 0xffffffff;
-  Condition::ctor_dtor((Condition *)this);
+  Condition::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -2108,9 +2122,10 @@ void Container_ResetAndNotify(uint param_1,int *param_2)
 void __thiscall gaia::Condition_IsNear::vf31(Condition_IsNear *this)
 
 {
-  int iVar1;
-  undefined4 uVar2;
-  uint uVar3;
+  uint uVar1;
+  int iVar2;
+  undefined4 uVar3;
+  uint uVar4;
   undefined1 auStackY_d0 [128];
   undefined1 local_2c [4];
   undefined4 local_28;
@@ -2129,31 +2144,32 @@ void __thiscall gaia::Condition_IsNear::vf31(Condition_IsNear *this)
   local_c = ExceptionList;
   ExceptionList = &local_c;
   Adept::AIInterface::vf31((AIInterface *)this,DAT_01106d90 ^ (uint)(auStackY_d0 + 0x8c));
-  uVar3 = *(uint *)(*(int *)(this + 0x54) + 0x70) & 0xffff;
-  uVar2 = (&g_HandleTable)[uVar3 * 2];
-  if ((&g_HandleTable_check)[uVar3 * 2] != *(int *)(*(int *)(this + 0x54) + 0x70)) {
-    uVar2 = 0;
+  uVar1 = (this->base).field_54;
+  uVar4 = *(uint *)(uVar1 + 0x70) & 0xffff;
+  uVar3 = (&g_HandleTable)[uVar4 * 2];
+  if ((&g_HandleTable_check)[uVar4 * 2] != *(int *)(uVar1 + 0x70)) {
+    uVar3 = 0;
   }
-  iVar1 = Class_GetLazyHandle(uVar2);
-  if (iVar1 == 1) {
-    uVar2 = State_GetOutputForMode(uVar2);
-    Container_ResetAndNotify(this + 0xa8,uVar2);
+  iVar2 = Class_GetLazyHandle(uVar3);
+  if (iVar2 == 1) {
+    uVar3 = State_GetOutputForMode(uVar3);
+    Container_ResetAndNotify(&this->field_0xa8,uVar3);
   }
   else {
     local_28 = std::bad_alloc::ctor_dtor();
     local_24 = 0;
     local_20 = 0xffffffff;
     local_4 = 0;
-    uVar2 = Handle_ResolveSelfPtr();
-    Obj_DispatchByTypeTag(local_2c,uVar2);
-    Scene_RebuildFromNodeList(this + 0xa8,local_2c);
+    uVar3 = Handle_ResolveSelfPtr();
+    Obj_DispatchByTypeTag(local_2c,uVar3);
+    Scene_RebuildFromNodeList(&this->field_0xa8,local_2c);
     local_4 = 0xffffffff;
     Node_UnlinkAndDelete();
   }
-  iVar1 = FUN_005b28d0();
-  if (iVar1 == 1) {
-    uVar2 = Handle_StateOutputByTag();
-    Container_ResetAndNotify(this + 0x98,uVar2);
+  iVar2 = FUN_005b28d0();
+  if (iVar2 == 1) {
+    uVar3 = Handle_StateOutputByTag();
+    Container_ResetAndNotify(&this->field_0x98,uVar3);
     ExceptionList = local_c;
     return;
   }
@@ -2162,7 +2178,7 @@ void __thiscall gaia::Condition_IsNear::vf31(Condition_IsNear *this)
   local_10 = 0xffffffff;
   local_4 = 1;
   Obj_LookupEntryAndCall(local_1c);
-  Scene_RebuildFromNodeList(this + 0x98,local_1c);
+  Scene_RebuildFromNodeList(&this->field_0x98,local_1c);
   local_4 = 0xffffffff;
   Node_UnlinkAndDelete();
   ExceptionList = local_c;
@@ -2210,18 +2226,21 @@ void Wrap_ObjInitFromString(void)
 void __thiscall gaia::Condition_OnScreen::vf36(Condition_OnScreen *this,char param_2)
 
 {
-  if (*(int *)(this + 0x58) != 0) {
+  int iVar1;
+  
+  if ((this->base).field_58 != 0) {
     return;
   }
+  iVar1 = *(int *)(this->base).field_54;
   if (param_2 == '\0') {
                     /* WARNING: Could not recover jumptable at 0x005aeae6. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(**(int **)(this + 0x54) + 0xec))();
+    (**(code **)(iVar1 + 0xec))();
     return;
   }
                     /* WARNING: Could not recover jumptable at 0x005aeade. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(**(int **)(this + 0x54) + 0xe8))();
+  (**(code **)(iVar1 + 0xe8))();
   return;
 }
 
@@ -2333,16 +2352,16 @@ gaia::Condition_OnScreen::vf01(Condition_OnScreen *this,int *param_2,undefined4 
   
   iVar2 = param_4;
   uVar1 = Table_FindIndexBinary(param_3,DAT_01279d54);
-  Condition::vf01((Condition *)this,param_2,uVar1,iVar2);
+  Condition::vf01(&this->base,param_2,uVar1,iVar2);
   if (*(int *)(param_4 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x18))(this + 0x6c,4);
-    (**(code **)(*param_2 + 0x18))(this + 0x68,1);
-    (**(code **)(*param_2 + 0x18))(this + 0x70,4);
-    (**(code **)(*param_2 + 0x18))(this + 0x74,4);
-    (**(code **)(*param_2 + 0x18))(this + 0x7c,1);
-    (**(code **)(*param_2 + 0x18))(this + 0x78,4);
-    (**(code **)(*param_2 + 0x18))(this + 0x69,1);
-    Wrap_ReleasePairReturnFirst(param_2,this + 0x80);
+    (**(code **)(*param_2 + 0x18))(&this->field_6c,4);
+    (**(code **)(*param_2 + 0x18))(&this->field_68,1);
+    (**(code **)(*param_2 + 0x18))(&this->field_70,4);
+    (**(code **)(*param_2 + 0x18))(&this->field_74,4);
+    (**(code **)(*param_2 + 0x18))(&this->field_7c,1);
+    (**(code **)(*param_2 + 0x18))(&this->field_78,4);
+    (**(code **)(*param_2 + 0x18))(&this->field_0x69,1);
+    Wrap_ReleasePairReturnFirst(param_2,&this->field_0x80);
   }
   return;
 }
@@ -2354,16 +2373,16 @@ gaia::Condition_OnScreen::vf01(Condition_OnScreen *this,int *param_2,undefined4 
 void __thiscall gaia::Condition_OnScreen::vf02(Condition_OnScreen *this,int *param_2,int param_3)
 
 {
-  Condition::vf02((Condition *)this,param_2,param_3);
+  Condition::vf02(&this->base,param_2,param_3);
   if (*(int *)(param_3 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x1c))(this + 0x6c,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x68,1);
-    (**(code **)(*param_2 + 0x1c))(this + 0x70,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x74,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x7c,1);
-    (**(code **)(*param_2 + 0x1c))(this + 0x78,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x69,1);
-    Wrap_Call_00585c50(param_2,this + 0x80);
+    (**(code **)(*param_2 + 0x1c))(&this->field_6c,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_68,1);
+    (**(code **)(*param_2 + 0x1c))(&this->field_70,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_74,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_7c,1);
+    (**(code **)(*param_2 + 0x1c))(&this->field_78,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x69,1);
+    Wrap_Call_00585c50(param_2,&this->field_0x80);
   }
   return;
 }
@@ -2464,7 +2483,7 @@ uint Obj_UpdateNearbyFlags(void)
   int *local_12c;
   undefined1 local_110 [16];
   undefined1 local_100 [16];
-  undefined1 local_f0 [212];
+  BaseRayCaster local_f0 [2];
   void *local_1c;
   undefined1 *puStack_18;
   undefined4 local_14;
@@ -2564,7 +2583,7 @@ LAB_005afa1e:
                 cVar11 = Havok::AdeptWorldRayCaster::ctor_dtor(local_f0);
                 bVar20 = cVar11 == '\0';
                 local_14 = 0xffffffff;
-                Havok::BaseRayCaster::ctor_dtor();
+                Havok::BaseRayCaster::ctor_dtor(local_f0);
               }
               goto LAB_005afa1e;
             }
@@ -2707,19 +2726,19 @@ gaia::Condition_OnScreen::ctor_dtor(Condition_OnScreen *this,undefined4 param_2)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -10);
   ExceptionList = &local_c;
-  Condition::ctor_dtor((Condition *)this,param_2);
+  Condition::ctor_dtor(&this->base,param_2);
   local_4 = 0;
-  *(undefined ***)this = vftable;
+  (this->base).base.base.base.vftable = vftable;
   Obj_InitFromString(uVar1);
-  *(undefined4 *)(this + 0xbc) = 0;
-  *(undefined4 *)(this + 0xc0) = 0;
-  *(undefined4 *)(this + 0xc4) = 0;
-  *(undefined4 *)(this + 0x6c) = 0;
-  this[0x68] = (Condition_OnScreen)0x0;
-  this[0x7c] = (Condition_OnScreen)0x1;
-  *(undefined4 *)(this + 0x70) = 0;
-  *(undefined4 *)(this + 0x74) = 0;
-  *(undefined4 *)(this + 0x78) = 0;
+  this->field_bc = (void *)0x0;
+  this->field_c0 = 0;
+  this->field_c4 = 0;
+  this->field_6c = 0;
+  this->field_68 = 0;
+  this->field_7c = 1;
+  this->field_70 = 0;
+  this->field_74 = 0;
+  this->field_78 = 0;
   ExceptionList = local_c;
   return this;
 }
@@ -2767,7 +2786,7 @@ void Vector_ClearAndTrim(void)
 void __thiscall gaia::Condition_OnScreen::vf04(Condition_OnScreen *this)
 
 {
-  this[0x21] = this[0x20];
+  (this->base).field_21 = (this->base).field_20;
   Vector_ClearAndTrim();
   return;
 }
@@ -2911,18 +2930,18 @@ void __thiscall gaia::Condition_OnScreen::ctor_dtor(Condition_OnScreen *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -10);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.base.base.vftable = vftable;
   local_4 = 0;
   Vector_ClearAndTrim(uVar1);
-  if (*(int *)(this + 0xbc) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0xbc),DAT_011e86d8);
+  if (this->field_bc != (void *)0x0) {
+    Mem_FreeOrRelease(this->field_bc,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0xbc) = 0;
-  *(undefined4 *)(this + 0xc0) = 0;
-  *(undefined4 *)(this + 0xc4) = 0;
+  this->field_bc = (void *)0x0;
+  this->field_c0 = 0;
+  this->field_c4 = 0;
   StrRef_ReleasePair();
   local_4 = 0xffffffff;
-  Condition::ctor_dtor((Condition *)this);
+  Condition::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -3239,10 +3258,12 @@ void Class_ClearItemFlags(int *param_1)
 void __thiscall gaia::Condition_OnScreen::vf31(Condition_OnScreen *this)
 
 {
-  Condition_OnScreen CVar1;
-  int iVar2;
-  undefined4 uVar3;
-  uint uVar4;
+  uint uVar1;
+  byte bVar2;
+  int iVar3;
+  undefined4 uVar4;
+  uint uVar5;
+  double dVar6;
   undefined1 auStack_66 [6];
   undefined1 local_60 [4];
   undefined4 local_5c;
@@ -3258,19 +3279,20 @@ void __thiscall gaia::Condition_OnScreen::vf31(Condition_OnScreen *this)
   local_1c = ExceptionList;
   ExceptionList = &local_1c;
   Adept::AIInterface::vf31((AIInterface *)this,DAT_01106d90 ^ (uint)(auStack_66 + -10));
-  uVar4 = *(uint *)(*(int *)(this + 0x54) + 0x70) & 0xffff;
-  uVar3 = (&g_HandleTable)[uVar4 * 2];
-  if ((&g_HandleTable_check)[uVar4 * 2] != *(int *)(*(int *)(this + 0x54) + 0x70)) {
-    uVar3 = 0;
+  uVar1 = (this->base).field_54;
+  uVar5 = *(uint *)(uVar1 + 0x70) & 0xffff;
+  uVar4 = (&g_HandleTable)[uVar5 * 2];
+  if ((&g_HandleTable_check)[uVar5 * 2] != *(int *)(uVar1 + 0x70)) {
+    uVar4 = 0;
   }
-  iVar2 = Scene_ComputeAveragePosition(local_50,uVar3);
-  *(undefined4 *)(this + 0xac) = *(undefined4 *)(iVar2 + 0x24);
-  *(undefined4 *)(this + 0xb0) = *(undefined4 *)(iVar2 + 0x28);
-  *(undefined4 *)(this + 0xb4) = *(undefined4 *)(iVar2 + 0x2c);
-  iVar2 = FUN_005b28d0();
-  if (iVar2 == 1) {
-    uVar3 = Handle_StateOutputByTag();
-    Class_ClearItemFlags(uVar3);
+  iVar3 = Scene_ComputeAveragePosition(local_50,uVar4);
+  this->field_ac = *(uint *)(iVar3 + 0x24);
+  this->field_b0 = *(uint *)(iVar3 + 0x28);
+  this->field_b4 = *(uint *)(iVar3 + 0x2c);
+  iVar3 = FUN_005b28d0();
+  if (iVar3 == 1) {
+    uVar4 = Handle_StateOutputByTag();
+    Class_ClearItemFlags(uVar4);
   }
   else {
     local_5c = std::bad_alloc::ctor_dtor();
@@ -3282,12 +3304,11 @@ void __thiscall gaia::Condition_OnScreen::vf31(Condition_OnScreen *this)
     local_14 = 0xffffffff;
     Node_UnlinkAndDelete();
   }
-  if ((double)*(float *)(this + 0x50) + *(double *)(this + 0x60) < *(double *)(DAT_0126deec + 0x30)
-      || (double)*(float *)(this + 0x50) + *(double *)(this + 0x60) ==
-         *(double *)(DAT_0126deec + 0x30)) {
+  dVar6 = (double)(float)(this->base).field_50 + (this->base).field_60;
+  if (dVar6 < *(double *)(DAT_0126deec + 0x30) || dVar6 == *(double *)(DAT_0126deec + 0x30)) {
     Thunk_List_UnlinkAll();
-    CVar1 = (Condition_OnScreen)Obj_UpdateNearbyFlags();
-    this[0x21] = CVar1;
+    bVar2 = Obj_UpdateNearbyFlags();
+    (this->base).field_21 = bVar2;
   }
   ExceptionList = local_1c;
   return;
@@ -3388,19 +3409,19 @@ gaia::Condition_IsWithin::vf01(Condition_IsWithin *this,int *param_2,uint *param
   
   iVar2 = param_4;
   uVar1 = Table_FindIndexBinary(param_3,DAT_01279d5c);
-  Condition::vf01((Condition *)this,param_2,uVar1,iVar2);
+  Condition::vf01(&this->base,param_2,uVar1,iVar2);
   if (*(int *)(param_4 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x18))(this + 0x69,1);
-    (**(code **)(*param_2 + 0x18))(this + 0x68,1);
-    Stream_ReadWStringTemp(param_2,this + 0x74);
+    (**(code **)(*param_2 + 0x18))(&this->field_69,1);
+    (**(code **)(*param_2 + 0x18))(&this->field_68,1);
+    Stream_ReadWStringTemp(param_2,&this->field_0x74);
     if (0x1fffff < (*param_3 & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(this + 0x6a,1);
+      (**(code **)(*param_2 + 0x18))(&this->field_6a,1);
     }
     if (0x2fffff < (*param_3 & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(this + 0x6c,1);
+      (**(code **)(*param_2 + 0x18))(&this->field_6c,1);
     }
     if (0x3fffff < (*param_3 & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(this + 0x6d,1);
+      (**(code **)(*param_2 + 0x18))(&this->field_6d,1);
     }
   }
   return;
@@ -3413,14 +3434,14 @@ gaia::Condition_IsWithin::vf01(Condition_IsWithin *this,int *param_2,uint *param
 void __thiscall gaia::Condition_IsWithin::vf02(Condition_IsWithin *this,int *param_2,int param_3)
 
 {
-  Condition::vf02((Condition *)this,param_2,param_3);
+  Condition::vf02(&this->base,param_2,param_3);
   if (*(int *)(param_3 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x1c))(this + 0x69,1);
-    (**(code **)(*param_2 + 0x1c))(this + 0x68,1);
-    Wrap_ArchiveWriteWString(param_2,this + 0x74);
-    (**(code **)(*param_2 + 0x1c))(this + 0x6a,1);
-    (**(code **)(*param_2 + 0x1c))(this + 0x6c,1);
-    (**(code **)(*param_2 + 0x1c))(this + 0x6d,1);
+    (**(code **)(*param_2 + 0x1c))(&this->field_69,1);
+    (**(code **)(*param_2 + 0x1c))(&this->field_68,1);
+    Wrap_ArchiveWriteWString(param_2,&this->field_0x74);
+    (**(code **)(*param_2 + 0x1c))(&this->field_6a,1);
+    (**(code **)(*param_2 + 0x1c))(&this->field_6c,1);
+    (**(code **)(*param_2 + 0x1c))(&this->field_6d,1);
   }
   return;
 }
@@ -3619,19 +3640,19 @@ void __thiscall gaia::Condition_IsWithin::ctor_dtor(Condition_IsWithin *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -10);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.base.base.vftable = vftable;
   local_4 = 2;
   Node_UnlinkAndDelete(uVar1);
-  if (*(int *)(this + 0xa4) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0xa4),DAT_011e86d8);
+  if (this->field_a4 != (void *)0x0) {
+    Mem_FreeOrRelease(this->field_a4,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0xa4) = 0;
-  *(undefined4 *)(this + 0xa8) = 0;
-  *(undefined4 *)(this + 0xac) = 0;
+  this->field_a4 = (void *)0x0;
+  this->field_a8 = 0;
+  this->field_ac = 0;
   local_4 = local_4 & 0xffffff00;
   StrRef_ReleasePair();
   local_4 = 0xffffffff;
-  Condition::ctor_dtor((Condition *)this);
+  Condition::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -3900,7 +3921,6 @@ gaia::Condition_IsWithin::ctor_dtor(Condition_IsWithin *this,undefined4 param_2)
 
 {
   uint uVar1;
-  undefined4 uVar2;
   undefined1 auStackY_a4 [128];
   void *local_c;
   undefined1 *puStack_8;
@@ -3911,24 +3931,24 @@ gaia::Condition_IsWithin::ctor_dtor(Condition_IsWithin *this,undefined4 param_2)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStackY_a4 + 0x88);
   ExceptionList = &local_c;
-  Condition::ctor_dtor((Condition *)this,param_2);
+  Condition::ctor_dtor(&this->base,param_2);
   local_4 = 0;
-  *(undefined ***)this = vftable;
+  (this->base).base.base.base.vftable = vftable;
   Obj_InitFromString(uVar1);
-  *(undefined4 *)(this + 0xa4) = 0;
-  *(undefined4 *)(this + 0xa8) = 0;
-  *(undefined4 *)(this + 0xac) = 0;
+  this->field_a4 = (void *)0x0;
+  this->field_a8 = 0;
+  this->field_ac = 0;
   local_4 = CONCAT31(local_4._1_3_,2);
-  uVar2 = std::bad_alloc::ctor_dtor();
-  *(undefined4 *)(this + 0xb4) = uVar2;
-  *(undefined4 *)(this + 0xb8) = 0;
-  *(undefined4 *)(this + 0xbc) = 0xffffffff;
-  this[0x69] = (Condition_IsWithin)0x1;
-  this[0x68] = (Condition_IsWithin)0x1;
-  this[0x6b] = (Condition_IsWithin)0x0;
-  this[0x6a] = (Condition_IsWithin)0x0;
-  this[0x6c] = (Condition_IsWithin)0x0;
-  this[0x6d] = (Condition_IsWithin)0x0;
+  uVar1 = std::bad_alloc::ctor_dtor();
+  this->field_b4 = uVar1;
+  this->field_b8 = 0;
+  this->field_bc = -1;
+  this->field_69 = 1;
+  this->field_68 = 1;
+  this->field_6b = 0;
+  this->field_6a = 0;
+  this->field_6c = 0;
+  this->field_6d = 0;
   ExceptionList = local_c;
   return this;
 }
@@ -3941,22 +3961,24 @@ void __thiscall gaia::Condition_IsWithin::vf36(Condition_IsWithin *this,char par
 
 {
   int iVar1;
-  undefined4 uVar2;
-  uint unaff_retaddr;
+  void *pvVar2;
   uint uVar3;
+  uint unaff_retaddr;
   
-  *(undefined4 *)(this + 0x70) = 0;
-  if (*(int *)(this + 0x58) == 0) {
+  uVar3 = (this->base).field_58;
+  this->field_70 = 0;
+  if (uVar3 == 0) {
+    iVar1 = *(int *)(this->base).field_54;
     if (param_2 == '\0') {
-      (**(code **)(**(int **)(this + 0x54) + 0xec))(this);
+      (**(code **)(iVar1 + 0xec))(this);
     }
     else {
-      (**(code **)(**(int **)(this + 0x54) + 0xe8))();
-      iVar1 = *(int *)(this + 0xa8);
-      if (*(int *)(this + 0xa4) != iVar1) {
+      (**(code **)(iVar1 + 0xe8))();
+      pvVar2 = (void *)this->field_a8;
+      if (this->field_a4 != pvVar2) {
         uVar3 = unaff_retaddr & 0xffffff00;
-        uVar2 = Copy_Stride16Range(iVar1,iVar1,*(int *)(this + 0xa4),uVar3,uVar3,uVar3);
-        *(undefined4 *)(this + 0xa8) = uVar2;
+        uVar3 = Copy_Stride16Range(pvVar2,pvVar2,this->field_a4,uVar3,uVar3,uVar3);
+        this->field_a8 = uVar3;
         return;
       }
     }
@@ -4285,22 +4307,22 @@ LAB_005b2088:
 void __thiscall gaia::Condition_IsWithin::vf33(Condition_IsWithin *this)
 
 {
-  int iVar1;
-  Condition_IsWithin CVar2;
+  uint uVar1;
+  byte bVar2;
   undefined4 uVar3;
+  double dVar4;
   
-  iVar1 = *(int *)(this + 0x54);
-  if (*(char *)(iVar1 + 0x30) == '\0') {
-    if (*(int *)(iVar1 + 0x7c) == 0) {
+  uVar1 = (this->base).field_54;
+  if (*(char *)(uVar1 + 0x30) == '\0') {
+    if (*(int *)(uVar1 + 0x7c) == 0) {
       return;
     }
-    if (*(int *)(iVar1 + 0x80) - *(int *)(iVar1 + 0x7c) >> 2 == 0) {
+    if (*(int *)(uVar1 + 0x80) - *(int *)(uVar1 + 0x7c) >> 2 == 0) {
       return;
     }
   }
-  if (*(double *)(DAT_0126deec + 0x30) <= (double)*(float *)(this + 0x50) + *(double *)(this + 0x60)
-      && (double)*(float *)(this + 0x50) + *(double *)(this + 0x60) !=
-         *(double *)(DAT_0126deec + 0x30)) {
+  dVar4 = (double)(float)(this->base).field_50 + (this->base).field_60;
+  if (*(double *)(DAT_0126deec + 0x30) <= dVar4 && dVar4 != *(double *)(DAT_0126deec + 0x30)) {
     return;
   }
   uVar3 = FUN_005b28d0();
@@ -4316,27 +4338,27 @@ void __thiscall gaia::Condition_IsWithin::vf33(Condition_IsWithin *this)
     Scene_UpdateEntityBounds();
   }
   Thunk_List_UnlinkAll();
-  CVar2 = (Condition_IsWithin)Actor_UpdateAudioSlots();
-  if (this[0x68] == (Condition_IsWithin)0x0) {
-    if ((CVar2 == (Condition_IsWithin)0x0) && (this[0x6b] != (Condition_IsWithin)0x0)) {
-      *(int *)(this + 0x70) = *(int *)(this + 0x70) + 1;
+  bVar2 = Actor_UpdateAudioSlots();
+  if (this->field_68 == 0) {
+    if ((bVar2 == 0) && (this->field_6b != 0)) {
+      this->field_70 = this->field_70 + 1;
       goto LAB_005b2181;
     }
   }
-  else if (CVar2 != (Condition_IsWithin)0x0) {
-    *(int *)(this + 0x70) = *(int *)(this + 0x70) + 1;
+  else if (bVar2 != 0) {
+    this->field_70 = this->field_70 + 1;
     goto LAB_005b2181;
   }
-  *(undefined4 *)(this + 0x70) = 0;
+  this->field_70 = 0;
 LAB_005b2181:
-  if (*(int *)(this + 0x70) < 3) {
-    this[0x21] = (Condition_IsWithin)0x0;
-    this[0x6b] = CVar2;
+  if ((int)this->field_70 < 3) {
+    (this->base).field_21 = 0;
+    this->field_6b = bVar2;
     return;
   }
-  *(undefined4 *)(this + 0x70) = 3;
-  this[0x21] = (Condition_IsWithin)0x1;
-  this[0x6b] = CVar2;
+  this->field_70 = 3;
+  (this->base).field_21 = 1;
+  this->field_6b = bVar2;
   return;
 }
 
@@ -4374,13 +4396,13 @@ Action * __thiscall gaia::Action::ctor_dtor(Action *this,undefined4 param_2)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  Adept::AICoreObject::ctor_dtor((AICoreObject *)this,param_2);
+  Adept::AICoreObject::ctor_dtor(&this->base,param_2);
   local_4 = 0;
-  *(undefined ***)this = vftable;
+  (this->base).base.base.vftable = vftable;
   Obj_InitFromString(uVar1);
-  this[0x50] = (Action)0x0;
-  this[0x48] = (Action)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
+  this->field_50 = 0;
+  this->field_48 = 0;
+  this->field_4c = 0;
   ExceptionList = local_c;
   return this;
 }
@@ -4412,11 +4434,11 @@ void __thiscall gaia::Action::ctor_dtor(Action *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.base.vftable = vftable;
   local_4 = 0;
   StrRef_ReleasePair(uVar1);
   local_4 = 0xffffffff;
-  Adept::AICoreObject::ctor_dtor((AICoreObject *)this);
+  Adept::AICoreObject::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -4425,11 +4447,11 @@ void __thiscall gaia::Action::ctor_dtor(Action *this)
 
 // 005b22c0  gaia::Action_Migrate::vf32
 
-Action_Migrate __thiscall gaia::Action_Migrate::vf32(Action_Migrate *this)
+byte __thiscall gaia::Action_Migrate::vf32(Action_Migrate *this)
 
 {
   Adept::AIInterface::vf32();
-  return this[0x50];
+  return (this->base).field_50;
 }
 
 
@@ -4439,7 +4461,7 @@ Action_Migrate __thiscall gaia::Action_Migrate::vf32(Action_Migrate *this)
 void __thiscall gaia::Action_Migrate::vf04(Action_Migrate *this)
 
 {
-  this[0x50] = this[0x48];
+  (this->base).field_50 = (this->base).field_48;
   return;
 }
 
@@ -4624,11 +4646,11 @@ void __thiscall gaia::Action::vf02(Action *this,int *param_2,int param_3)
 {
   Serialize_WriteSizeWord(param_2,param_3);
   if (*(int *)(param_3 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x1c))(this + 0x50,1);
-    Wrap_ArchiveWriteWString(param_2,this + 0x1c);
-    (**(code **)(*param_2 + 0x1c))(this + 0x48,1);
-    (**(code **)(*param_2 + 0x1c))(this + 0x50,1);
-    (**(code **)(*param_2 + 0x1c))(this + 0x4c,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_50,1);
+    Wrap_ArchiveWriteWString(param_2,&this->field_0x1c);
+    (**(code **)(*param_2 + 0x1c))(&this->field_48,1);
+    (**(code **)(*param_2 + 0x1c))(&this->field_50,1);
+    (**(code **)(*param_2 + 0x1c))(&this->field_4c,4);
   }
   return;
 }
@@ -4645,13 +4667,13 @@ void __thiscall gaia::Action::vf01(Action *this,int *param_2,undefined4 param_3,
   
   iVar2 = param_4;
   uVar1 = Table_FindIndexBinary(param_3,DAT_01279d60);
-  Adept::AICoreObject::vf01((AICoreObject *)this,param_2,uVar1,iVar2);
+  Adept::AICoreObject::vf01(&this->base,param_2,uVar1,iVar2);
   if (*(int *)(param_4 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x18))(this + 0x50,1);
-    Stream_ReadWStringTemp(param_2,this + 0x1c);
-    (**(code **)(*param_2 + 0x18))(this + 0x48,1);
-    (**(code **)(*param_2 + 0x18))(this + 0x50,1);
-    (**(code **)(*param_2 + 0x18))(this + 0x4c,4);
+    (**(code **)(*param_2 + 0x18))(&this->field_50,1);
+    Stream_ReadWStringTemp(param_2,&this->field_0x1c);
+    (**(code **)(*param_2 + 0x18))(&this->field_48,1);
+    (**(code **)(*param_2 + 0x18))(&this->field_50,1);
+    (**(code **)(*param_2 + 0x18))(&this->field_4c,4);
   }
   return;
 }
@@ -4838,17 +4860,17 @@ Condition * __thiscall gaia::Condition::ctor_dtor(Condition *this,undefined4 par
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -10);
   ExceptionList = &local_c;
-  Adept::AICoreObject::ctor_dtor((AICoreObject *)this,param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x1c) = 0;
+  Adept::AICoreObject::ctor_dtor(&this->base,param_2);
+  (this->base).base.base.vftable = vftable;
+  this->field_1c = (void *)0x0;
   local_4 = 1;
   Obj_InitFromString(uVar1);
-  *(undefined4 *)(this + 0x50) = 0;
-  this[0x21] = (Condition)0x0;
-  *(undefined8 *)(this + 0x60) = 0;
-  this[0x20] = (Condition)0x0;
-  *(undefined4 *)(this + 0x54) = 0;
-  *(undefined4 *)(this + 0x58) = 0;
+  this->field_50 = 0;
+  this->field_21 = 0;
+  this->field_60 = 0.0;
+  this->field_20 = 0;
+  this->field_54 = 0;
+  this->field_58 = 0;
   ExceptionList = local_c;
   return this;
 }
@@ -4871,17 +4893,17 @@ void __thiscall gaia::Condition::ctor_dtor(Condition *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.base.vftable = vftable;
   local_4 = 1;
   StrRef_ReleasePair(uVar1);
-  if (*(int *)(this + 0x1c) != 0) {
-    LVar2 = InterlockedDecrement((LONG *)(*(int *)(this + 0x1c) + -4));
+  if (this->field_1c != (void *)0x0) {
+    LVar2 = InterlockedDecrement((LONG *)((int)this->field_1c + -4));
     if (LVar2 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0x1c) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)this->field_1c + -4,DAT_011e86d8);
     }
   }
   local_4 = 0xffffffff;
-  Adept::AICoreObject::ctor_dtor((AICoreObject *)this);
+  Adept::AICoreObject::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -4898,15 +4920,15 @@ void __thiscall gaia::Condition::vf01(Condition *this,int *param_2,undefined4 pa
   
   iVar2 = param_4;
   uVar1 = Table_FindIndexBinary(param_3,DAT_01279d64);
-  Adept::AICoreObject::vf01((AICoreObject *)this,param_2,uVar1,iVar2);
+  Adept::AICoreObject::vf01(&this->base,param_2,uVar1,iVar2);
   if (*(int *)(param_4 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x18))(this + 0x21,1);
-    (**(code **)(*param_2 + 0x18))(this + 0x50,4);
-    (**(code **)(*param_2 + 0x18))(this + 0x60,8);
-    (**(code **)(*param_2 + 0x18))(this + 0x20,1);
-    Stream_ReadWStringTemp(param_2,this + 0x24);
+    (**(code **)(*param_2 + 0x18))(&this->field_21,1);
+    (**(code **)(*param_2 + 0x18))(&this->field_50,4);
+    (**(code **)(*param_2 + 0x18))(&this->field_60,8);
+    (**(code **)(*param_2 + 0x18))(&this->field_20,1);
+    Stream_ReadWStringTemp(param_2,&this->field_0x24);
     if (*(char *)(DAT_0126de9c + 0x20) == '\0') {
-      this[0x21] = this[0x20];
+      this->field_21 = this->field_20;
     }
   }
   return;
@@ -4921,11 +4943,11 @@ void __thiscall gaia::Condition::vf02(Condition *this,int *param_2,int param_3)
 {
   Serialize_WriteSizeWord(param_2,param_3);
   if (*(int *)(param_3 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x1c))(this + 0x21,1);
-    (**(code **)(*param_2 + 0x1c))(this + 0x50,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x60,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0x20,1);
-    Wrap_ArchiveWriteWString(param_2,this + 0x24);
+    (**(code **)(*param_2 + 0x1c))(&this->field_21,1);
+    (**(code **)(*param_2 + 0x1c))(&this->field_50,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_60,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_20,1);
+    Wrap_ArchiveWriteWString(param_2,&this->field_0x24);
   }
   return;
 }
@@ -4978,9 +5000,9 @@ CinemaTrigger * __thiscall gaia::CinemaTrigger::ctor_dtor(CinemaTrigger *this,un
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  Trigger::ctor_dtor((Trigger *)this,param_2);
+  Trigger::ctor_dtor(&this->base,param_2);
   local_4 = 0;
-  *(undefined ***)this = vftable;
+  (this->base).base.base.base.vftable = vftable;
   Class_ZeroInit(uVar1);
   ExceptionList = local_c;
   return this;
@@ -5003,11 +5025,11 @@ void __thiscall gaia::CinemaTrigger::ctor_dtor(CinemaTrigger *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.base.base.vftable = vftable;
   local_4 = 0;
   FUN_005cd310(uVar1);
   local_4 = 0xffffffff;
-  Trigger::ctor_dtor((Trigger *)this);
+  Trigger::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -5016,20 +5038,20 @@ void __thiscall gaia::CinemaTrigger::ctor_dtor(CinemaTrigger *this)
 
 // 005b3060  gaia::CinemaTrigger::vf08
 
-CinemaTrigger * __thiscall gaia::CinemaTrigger::vf08(CinemaTrigger *this)
+void ** __thiscall gaia::CinemaTrigger::vf08(CinemaTrigger *this)
 
 {
-  return this + 0x20;
+  return &(this->base).field_20;
 }
 
 
 
 // 005b3070  gaia::CinemaTrigger::vf35
 
-CinemaTrigger * __thiscall gaia::CinemaTrigger::vf35(CinemaTrigger *this)
+void ** __thiscall gaia::CinemaTrigger::vf35(CinemaTrigger *this)
 
 {
-  return this + 0x1c;
+  return &(this->base).field_1c;
 }
 
 
@@ -5088,7 +5110,7 @@ gaia::CinemaTrigger::vf01
   undefined4 uVar1;
   
   uVar1 = Table_FindIndexBinary(param_3,DAT_01279d68);
-  Trigger::vf01((Trigger *)this,param_2,uVar1,param_4);
+  Trigger::vf01(&this->base,param_2,uVar1,param_4);
   return;
 }
 
@@ -5177,10 +5199,10 @@ void __thiscall gaia::CinemaTrigger::vf37(CinemaTrigger *this,int param_2)
 
 {
   if (param_2 == 0) {
-    *(undefined4 *)(this + 0x70) = 0;
+    (this->base).field_70 = 0;
     return;
   }
-  *(undefined4 *)(this + 0x70) = *(undefined4 *)(param_2 + 4);
+  (this->base).field_70 = *(uint *)(param_2 + 4);
   return;
 }
 
@@ -5797,102 +5819,110 @@ void Algo_SortRangeByPredicate(undefined4 *param_1,int param_2,undefined4 param_
 undefined4 __thiscall gaia::CinemaTrigger::vf32(CinemaTrigger *this)
 
 {
-  double dVar1;
-  float fVar2;
-  int iVar3;
-  byte bVar4;
-  uint3 uVar5;
-  byte bVar6;
-  undefined4 *puVar7;
-  float10 fVar8;
+  void **ppvVar1;
+  double dVar2;
+  float fVar3;
+  void *pvVar4;
+  undefined4 *puVar5;
+  int *piVar6;
+  byte bVar7;
+  uint3 uVar8;
+  byte bVar9;
+  undefined4 *puVar10;
+  float10 fVar11;
   
   Adept::AIInterface::vf32();
-  if (this[0x68] != (CinemaTrigger)0x0) {
-    (**(code **)(*(int *)this + 0xd8))();
+  if ((this->base).field_68 != 0) {
+    (**(code **)((int)(this->base).base.base.base.vftable + 0xd8))();
   }
-  if (*(int *)(this + 0x7c) != *(int *)(this + 0x80)) {
-    *(int *)(this + 0x80) = *(int *)(this + 0x7c);
+  pvVar4 = (this->base).vec0_begin;
+  if (pvVar4 != (this->base).vec0_end) {
+    (this->base).vec0_end = pvVar4;
   }
-  this[0x26] = (CinemaTrigger)0x0;
-  if (this[0x30] == (CinemaTrigger)0x0) {
+  (this->base).field_26 = 0;
+  if ((this->base).field_30 == 0) {
     return 1;
   }
-  if ((0.0 < *(double *)(this + 0x60)) &&
-     (*(double *)(this + 0x60) <= *(double *)(DAT_0126deec + 0x30))) {
-    (**(code **)(*(int *)this + 0x10))();
+  dVar2 = (this->base).field_60;
+  if ((0.0 < dVar2) && (dVar2 <= *(double *)(DAT_0126deec + 0x30))) {
+    (**(code **)((int)(this->base).base.base.base.vftable + 0x10))();
   }
-  if (this[0x25] == (CinemaTrigger)0x0) {
-    puVar7 = *(undefined4 **)(this + 0x8c);
-    if (puVar7 != *(undefined4 **)(this + 0x90)) {
+  if ((this->base).field_25 == 0) {
+    puVar10 = (this->base).vec1_begin;
+    if (puVar10 != (this->base).vec1_end) {
       do {
-        (**(code **)(*(int *)*puVar7 + 200))();
-        puVar7 = puVar7 + 1;
-      } while (puVar7 != *(undefined4 **)(this + 0x90));
+        (**(code **)(*(int *)*puVar10 + 200))();
+        puVar10 = puVar10 + 1;
+      } while (puVar10 != (this->base).vec1_end);
     }
-    puVar7 = *(undefined4 **)(this + 0x9c);
-    if (puVar7 != *(undefined4 **)(this + 0xa0)) {
-      bVar6 = 1;
+    puVar10 = (this->base).vec2_begin;
+    if (puVar10 != (this->base).vec2_end) {
+      bVar9 = 1;
       do {
-        bVar4 = (**(code **)(*(int *)*puVar7 + 0xdc))();
-        puVar7 = puVar7 + 1;
-        bVar6 = bVar6 & bVar4;
-      } while (puVar7 != *(undefined4 **)(this + 0xa0));
-      if (bVar6 == 0) goto LAB_005b434d;
+        bVar7 = (**(code **)(*(int *)*puVar10 + 0xdc))();
+        puVar10 = puVar10 + 1;
+        bVar9 = bVar9 & bVar7;
+      } while (puVar10 != (this->base).vec2_end);
+      if (bVar9 == 0) goto LAB_005b434d;
     }
-    if (this[0x25] == (CinemaTrigger)0x0) {
-      puVar7 = *(undefined4 **)(this + 0xac);
-      if (puVar7 != *(undefined4 **)(this + 0xb0)) {
+    if ((this->base).field_25 == 0) {
+      puVar10 = (this->base).vec3_begin;
+      if (puVar10 != (this->base).vec3_end) {
         do {
-          (**(code **)(*(int *)*puVar7 + 0x10))();
-          puVar7 = puVar7 + 1;
-        } while (puVar7 != *(undefined4 **)(this + 0xb0));
+          (**(code **)(*(int *)*puVar10 + 0x10))();
+          puVar10 = puVar10 + 1;
+        } while (puVar10 != (this->base).vec3_end);
       }
-      this[0x25] = (CinemaTrigger)0x1;
-      this[0x26] = (CinemaTrigger)0x1;
+      (this->base).field_25 = 1;
+      (this->base).field_26 = 1;
     }
   }
 LAB_005b434d:
-  if (this[0x6a] != (CinemaTrigger)0x0) {
-    this[0x25] = (CinemaTrigger)0x1;
-    this[0x26] = (CinemaTrigger)0x1;
-    this[0x6a] = (CinemaTrigger)0x0;
+  if ((this->base).field_6a != 0) {
+    (this->base).field_25 = 1;
+    (this->base).field_26 = 1;
+    (this->base).field_6a = 0;
   }
-  if (this[0x26] != (CinemaTrigger)0x0) {
+  if ((this->base).field_26 != 0) {
     Class_CopyStampIfDirty();
     Obj_InitTimestamped();
-    *(undefined4 *)(this + 0xb8) = *(undefined4 *)(this + 0xac);
+    (this->base).field_b8 = (this->base).vec3_begin;
   }
-  if (this[0x25] != (CinemaTrigger)0x0) {
-    fVar2 = *(float *)(**(int **)(this + 0xb8) + 0x4c);
-    fVar8 = (float10)Calc_RemainingTimeDelta();
-    if ((float10)fVar2 < fVar8) {
+  if ((this->base).field_25 != 0) {
+    fVar3 = *(float *)(*(int *)(this->base).field_b8 + 0x4c);
+    fVar11 = (float10)Calc_RemainingTimeDelta();
+    if ((float10)fVar3 < fVar11) {
       do {
-        iVar3 = *(int *)(this + 0x7c);
-        if ((iVar3 == 0) ||
-           ((uint)(*(int *)(this + 0x84) - iVar3 >> 2) <= (uint)(*(int *)(this + 0x80) - iVar3 >> 2)
-           )) {
-          Vec_InsertNCopies2(*(undefined4 *)(this + 0x80),1,*(undefined4 **)(this + 0xb8));
+        pvVar4 = (this->base).vec0_begin;
+        puVar10 = (this->base).field_b8;
+        if ((pvVar4 == (void *)0x0) ||
+           ((uint)((int)(this->base).vec0_cap - (int)pvVar4 >> 2) <=
+            (uint)((int)(this->base).vec0_end - (int)pvVar4 >> 2))) {
+          Vec_InsertNCopies2((this->base).vec0_end,1,puVar10);
         }
         else {
-          puVar7 = *(undefined4 **)(this + 0x80);
-          *puVar7 = **(undefined4 **)(this + 0xb8);
-          *(undefined4 **)(this + 0x80) = puVar7 + 1;
+          puVar5 = (this->base).vec0_end;
+          *puVar5 = *puVar10;
+          (this->base).vec0_end = puVar5 + 1;
         }
-        (**(code **)(*(int *)**(undefined4 **)(this + 0xb8) + 200))();
-        *(int *)(this + 0xb8) = *(int *)(this + 0xb8) + 4;
-      } while ((*(int **)(this + 0xb8) != *(int **)(this + 0xb0)) &&
-              (fVar2 = *(float *)(**(int **)(this + 0xb8) + 0x4c),
-              fVar8 = (float10)Calc_RemainingTimeDelta(), (float10)fVar2 < fVar8));
+        (**(code **)(**(int **)(this->base).field_b8 + 200))();
+        ppvVar1 = &(this->base).field_b8;
+        *ppvVar1 = (void *)((int)*ppvVar1 + 4);
+        piVar6 = (this->base).field_b8;
+      } while ((piVar6 != (this->base).vec3_end) &&
+              (fVar3 = *(float *)(*piVar6 + 0x4c), fVar11 = (float10)Calc_RemainingTimeDelta(),
+              (float10)fVar3 < fVar11));
     }
-    if (*(int *)(this + 0xb8) == *(int *)(this + 0xb0)) {
-      dVar1 = *(double *)(DAT_0126deec + 0x30);
-      uVar5 = Rand_NextWord();
-      *(double *)(this + 0x60) =
-           ((double)*(float *)(this + 0x38) - (double)*(float *)(this + 0x34)) *
-           (double)((float)uVar5 * DAT_0126e4b8) + (double)*(float *)(this + 0x34) + dVar1;
-      this[0x25] = (CinemaTrigger)0x0;
-      if (this[0x6b] != (CinemaTrigger)0x0) {
-        this[0x30] = (CinemaTrigger)0x0;
+    if ((this->base).field_b8 == (this->base).vec3_end) {
+      dVar2 = *(double *)(DAT_0126deec + 0x30);
+      uVar8 = Rand_NextWord();
+      fVar3 = (this->base).field_34;
+      (this->base).field_60 =
+           ((double)(this->base).field_38 - (double)fVar3) * (double)((float)uVar8 * DAT_0126e4b8) +
+           (double)fVar3 + dVar2;
+      (this->base).field_25 = 0;
+      if ((this->base).field_6b != 0) {
+        (this->base).field_30 = 0;
       }
     }
   }
@@ -5952,9 +5982,13 @@ void Sort_IntroSortRange(int param_1,int param_2,int param_3,undefined4 param_4)
 void __thiscall gaia::CinemaTrigger::vf36(CinemaTrigger *this)
 
 {
-  Sort_IntroSortRange(*(int *)(this + 0xac),*(int *)(this + 0xb0),
-                      *(int *)(this + 0xb0) - *(int *)(this + 0xac) >> 2,&LAB_005b2d90);
-  Trigger::vf36((Trigger *)this);
+  void *pvVar1;
+  void *pvVar2;
+  
+  pvVar1 = (this->base).vec3_end;
+  pvVar2 = (this->base).vec3_begin;
+  Sort_IntroSortRange(pvVar2,pvVar1,(int)pvVar1 - (int)pvVar2 >> 2,&LAB_005b2d90);
+  Trigger::vf36(&this->base);
   return;
 }
 
@@ -5981,12 +6015,12 @@ void Singleton_ReleaseDestroyD(void)
 void __thiscall gaia::CinemaTrigger::vf34(CinemaTrigger *this)
 
 {
-  this[0x25] = (CinemaTrigger)0x0;
-  if (this[0x30] != (CinemaTrigger)0x0) {
-    (**(code **)(*(int *)this + 0xe0))(0);
+  (this->base).field_25 = 0;
+  if ((this->base).field_30 != 0) {
+    (**(code **)((int)(this->base).base.base.base.vftable + 0xe0))(0);
   }
-  if (this[0x24] != (CinemaTrigger)0x0) {
-    (**(code **)(*(int *)this + 0xe0))(1);
+  if ((this->base).field_24 != 0) {
+    (**(code **)((int)(this->base).base.base.base.vftable + 0xe0))(1);
   }
   return;
 }
@@ -6059,7 +6093,7 @@ void __thiscall gaia::TriggerList::ctor_dtor(TriggerList *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStackY_9c + 0x84);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).vftable = vftable;
   local_4 = 1;
   Queue_DrainAndRelease(uVar1);
   local_4 = local_4 & 0xffffff00;
@@ -6320,26 +6354,28 @@ int * SharedPtr_CopyConstruct(int *param_1,int *param_2)
 void __thiscall gaia::CinemaTrigger::vf3B(CinemaTrigger *this,int param_2)
 
 {
-  int *piVar1;
+  void **ppvVar1;
+  int *piVar2;
   rsize_t _DstSize;
   int *_Dst;
-  int iVar2;
+  int iVar3;
   
-  _Dst = *(int **)(this + 0x8c);
-  piVar1 = *(int **)(this + 0x90);
-  if (_Dst != piVar1) {
+  _Dst = (this->base).vec1_begin;
+  piVar2 = (this->base).vec1_end;
+  if (_Dst != piVar2) {
     while (*_Dst != param_2) {
       _Dst = _Dst + 1;
-      if (_Dst == piVar1) {
+      if (_Dst == piVar2) {
         return;
       }
     }
-    iVar2 = (int)piVar1 - (int)(_Dst + 1) >> 2;
-    if (0 < iVar2) {
-      _DstSize = iVar2 * 4;
+    iVar3 = (int)piVar2 - (int)(_Dst + 1) >> 2;
+    if (0 < iVar3) {
+      _DstSize = iVar3 * 4;
       memmove_s(_Dst,_DstSize,_Dst + 1,_DstSize);
     }
-    *(int *)(this + 0x90) = *(int *)(this + 0x90) + -4;
+    ppvVar1 = &(this->base).vec1_end;
+    *ppvVar1 = (void *)((int)*ppvVar1 + -4);
   }
   return;
 }
@@ -6421,21 +6457,21 @@ void __thiscall gaia::CinemaTrigger::vf04(CinemaTrigger *this)
 {
   undefined4 *puVar1;
   
-  puVar1 = *(undefined4 **)(this + 0x9c);
-  this[0x25] = (CinemaTrigger)0x0;
-  *(undefined8 *)(this + 0x60) = 0xbff0000000000000;
-  if (puVar1 != *(undefined4 **)(this + 0xa0)) {
+  puVar1 = (this->base).vec2_begin;
+  (this->base).field_25 = 0;
+  (this->base).field_60 = -1.0;
+  if (puVar1 != (this->base).vec2_end) {
     do {
       (**(code **)(*(int *)*puVar1 + 0x10))();
       puVar1 = puVar1 + 1;
-    } while (puVar1 != *(undefined4 **)(this + 0xa0));
+    } while (puVar1 != (this->base).vec2_end);
   }
-  puVar1 = *(undefined4 **)(this + 0xac);
-  if (puVar1 != *(undefined4 **)(this + 0xb0)) {
+  puVar1 = (this->base).vec3_begin;
+  if (puVar1 != (this->base).vec3_end) {
     do {
       (**(code **)(*(int *)*puVar1 + 0x10))();
       puVar1 = puVar1 + 1;
-    } while (puVar1 != *(undefined4 **)(this + 0xb0));
+    } while (puVar1 != (this->base).vec3_end);
   }
   return;
 }
@@ -6449,19 +6485,19 @@ void __thiscall gaia::CinemaTrigger::vf30(CinemaTrigger *this)
 {
   undefined4 *puVar1;
   
-  puVar1 = *(undefined4 **)(this + 0x9c);
-  if (puVar1 != *(undefined4 **)(this + 0xa0)) {
+  puVar1 = (this->base).vec2_begin;
+  if (puVar1 != (this->base).vec2_end) {
     do {
       (**(code **)(*(int *)*puVar1 + 0xc0))();
       puVar1 = puVar1 + 1;
-    } while (puVar1 != *(undefined4 **)(this + 0xa0));
+    } while (puVar1 != (this->base).vec2_end);
   }
-  puVar1 = *(undefined4 **)(this + 0xac);
-  if (puVar1 != *(undefined4 **)(this + 0xb0)) {
+  puVar1 = (this->base).vec3_begin;
+  if (puVar1 != (this->base).vec3_end) {
     do {
       (**(code **)(*(int *)*puVar1 + 0xc0))();
       puVar1 = puVar1 + 1;
-    } while (puVar1 != *(undefined4 **)(this + 0xb0));
+    } while (puVar1 != (this->base).vec3_end);
   }
   return;
 }
@@ -6476,20 +6512,20 @@ void __thiscall gaia::CinemaTrigger::vf31(CinemaTrigger *this)
   undefined4 *puVar1;
   
   Adept::AIInterface::vf31();
-  if (this[0x30] != (CinemaTrigger)0x0) {
-    puVar1 = *(undefined4 **)(this + 0x9c);
-    if (puVar1 != *(undefined4 **)(this + 0xa0)) {
+  if ((this->base).field_30 != 0) {
+    puVar1 = (this->base).vec2_begin;
+    if (puVar1 != (this->base).vec2_end) {
       do {
         (**(code **)(*(int *)*puVar1 + 0xc4))();
         puVar1 = puVar1 + 1;
-      } while (puVar1 != *(undefined4 **)(this + 0xa0));
+      } while (puVar1 != (this->base).vec2_end);
     }
-    puVar1 = *(undefined4 **)(this + 0xac);
-    if (puVar1 != *(undefined4 **)(this + 0xb0)) {
+    puVar1 = (this->base).vec3_begin;
+    if (puVar1 != (this->base).vec3_end) {
       do {
         (**(code **)(*(int *)*puVar1 + 0xc4))();
         puVar1 = puVar1 + 1;
-      } while (puVar1 != *(undefined4 **)(this + 0xb0));
+      } while (puVar1 != (this->base).vec3_end);
     }
   }
   return;
@@ -6502,42 +6538,42 @@ void __thiscall gaia::CinemaTrigger::vf31(CinemaTrigger *this)
 void __thiscall gaia::CinemaTrigger::vf38(CinemaTrigger *this,undefined4 param_2)
 
 {
-  CinemaTrigger CVar1;
+  byte bVar1;
   undefined4 *puVar2;
   
-  CVar1 = SUB41(param_2,0);
-  this[0x30] = CVar1;
-  if (CVar1 != (CinemaTrigger)0x0) {
-    (**(code **)(*(int *)this + 0x44))();
+  bVar1 = (byte)param_2;
+  (this->base).field_30 = bVar1;
+  if (bVar1 != 0) {
+    (**(code **)((int)(this->base).base.base.base.vftable + 0x44))();
   }
-  puVar2 = *(undefined4 **)(this + 0x9c);
-  if (puVar2 != *(undefined4 **)(this + 0xa0)) {
+  puVar2 = (this->base).vec2_begin;
+  if (puVar2 != (this->base).vec2_end) {
     do {
-      if (CVar1 != (CinemaTrigger)0x0) {
+      if (bVar1 != 0) {
         (**(code **)(*(int *)*puVar2 + 0x44))();
       }
       (**(code **)(*(int *)*puVar2 + 0xd8))(param_2);
-      if (CVar1 != (CinemaTrigger)0x0) {
+      if (bVar1 != 0) {
         (**(code **)(*(int *)*puVar2 + 0x10))();
       }
       puVar2 = puVar2 + 1;
-    } while (puVar2 != *(undefined4 **)(this + 0xa0));
+    } while (puVar2 != (this->base).vec2_end);
   }
-  puVar2 = *(undefined4 **)(this + 0xac);
-  if (puVar2 != *(undefined4 **)(this + 0xb0)) {
+  puVar2 = (this->base).vec3_begin;
+  if (puVar2 != (this->base).vec3_end) {
     do {
-      if (CVar1 != (CinemaTrigger)0x0) {
+      if (bVar1 != 0) {
         (**(code **)(*(int *)*puVar2 + 0x44))();
       }
       (**(code **)(*(int *)*puVar2 + 0xdc))(param_2);
-      if (CVar1 != (CinemaTrigger)0x0) {
+      if (bVar1 != 0) {
         (**(code **)(*(int *)*puVar2 + 0x10))();
       }
       puVar2 = puVar2 + 1;
-    } while (puVar2 != *(undefined4 **)(this + 0xb0));
+    } while (puVar2 != (this->base).vec3_end);
   }
-  this[0x25] = (CinemaTrigger)0x0;
-  *(undefined8 *)(this + 0x60) = *(undefined8 *)(DAT_0126deec + 0x30);
+  (this->base).field_25 = 0;
+  (this->base).field_60 = *(double *)(DAT_0126deec + 0x30);
   return;
 }
 
@@ -6622,29 +6658,30 @@ void __thiscall gaia::Trigger::vf02(Trigger *this,int *param_2,int param_3)
   undefined4 uVar4;
   LONG LVar5;
   int *piVar6;
-  Trigger *pTVar7;
-  Trigger *pTStack_8c;
+  void *pvVar7;
+  byte *pbVar8;
+  byte *pbStack_8c;
   undefined4 uStack_88;
-  Trigger *pTStack_84;
+  byte *pbStack_84;
   int iStack_80;
-  Trigger *pTStack_7c;
+  double *pdStack_7c;
   int iStack_78;
-  Trigger *pTStack_74;
+  float *pfStack_74;
   undefined4 uStack_70;
-  Trigger *pTStack_6c;
+  float *pfStack_6c;
   undefined4 uStack_68;
-  Trigger *pTStack_64;
+  byte *pbStack_64;
   undefined4 uStack_60;
-  Trigger *pTStack_5c;
+  byte *pbStack_5c;
   undefined4 uStack_58;
-  Trigger *pTStack_54;
+  double *pdStack_54;
   undefined4 uStack_50;
-  Trigger *pTStack_4c;
+  byte *pbStack_4c;
   undefined4 uStack_48;
-  Trigger *pTStack_44;
+  byte *pbStack_44;
   undefined4 uStack_40;
-  Trigger *pTStack_3c;
-  Trigger *pTStack_38;
+  byte *pbStack_3c;
+  void **ppvStack_38;
   uint uStack_34;
   int aiStack_18 [3];
   void *local_c;
@@ -6656,63 +6693,63 @@ void __thiscall gaia::Trigger::vf02(Trigger *this,int *param_2,int param_3)
   local_c = ExceptionList;
   uStack_34 = DAT_01106d90 ^ (uint)(aiStack_18 + -6);
   ExceptionList = &local_c;
-  pTStack_38 = (Trigger *)param_3;
-  pTStack_3c = (Trigger *)param_2;
+  ppvStack_38 = (void **)param_3;
+  pbStack_3c = (byte *)param_2;
   uStack_40 = 0x5b59d8;
   Serialize_WriteSizeWord();
-  pTVar7 = (Trigger *)0x0;
+  pbVar8 = (byte *)0x0;
   if (*(int *)(param_3 + 0xc) < 1) {
-    pTStack_38 = this + 0x1c;
-    pTStack_3c = (Trigger *)param_2;
+    ppvStack_38 = &this->field_1c;
+    pbStack_3c = (byte *)param_2;
     uStack_40 = 0x5b59ed;
     Archive_WriteWString();
-    pTStack_38 = (Trigger *)0x1;
-    pTStack_3c = this + 0x26;
+    ppvStack_38 = (void **)0x1;
+    pbStack_3c = &this->field_26;
     uStack_40 = 0x5b59ff;
     (**(code **)(*param_2 + 0x1c))();
     uStack_40 = 1;
-    pTStack_44 = this + 0x6a;
+    pbStack_44 = &this->field_6a;
     uStack_48 = 0x5b5a0e;
     (**(code **)(*param_2 + 0x1c))();
     uStack_48 = 1;
-    pTStack_4c = this + 0x25;
+    pbStack_4c = &this->field_25;
     uStack_50 = 0x5b5a1d;
     (**(code **)(*param_2 + 0x1c))();
     uStack_50 = 8;
-    pTStack_54 = this + 0x28;
+    pdStack_54 = &this->field_28;
     uStack_58 = 0x5b5a2c;
     (**(code **)(*param_2 + 0x1c))();
     uStack_58 = 1;
-    pTStack_5c = this + 0x30;
+    pbStack_5c = &this->field_30;
     uStack_60 = 0x5b5a3b;
     (**(code **)(*param_2 + 0x1c))();
     uStack_60 = 1;
-    pTStack_64 = this + 0x31;
+    pbStack_64 = &this->field_31;
     uStack_68 = 0x5b5a4a;
     (**(code **)(*param_2 + 0x1c))();
     uStack_68 = 4;
-    pTStack_6c = this + 0x34;
+    pfStack_6c = &this->field_34;
     uStack_70 = 0x5b5a59;
     (**(code **)(*param_2 + 0x1c))();
     uStack_70 = 4;
-    pTStack_74 = this + 0x38;
+    pfStack_74 = &this->field_38;
     iStack_78 = 0x5b5a68;
     (**(code **)(*param_2 + 0x1c))();
     iStack_78 = 8;
-    pTStack_7c = this + 0x60;
+    pdStack_7c = &this->field_60;
     iStack_80 = 0x5b5a77;
     (**(code **)(*param_2 + 0x1c))();
     iStack_80 = 1;
-    pTStack_84 = this + 0x68;
+    pbStack_84 = &this->field_68;
     uStack_88 = 0x5b5a86;
     (**(code **)(*param_2 + 0x1c))();
-    pTStack_8c = this + 0x6b;
+    pbStack_8c = &this->field_6b;
     uStack_88 = 1;
     (**(code **)(*param_2 + 0x1c))();
-    pTStack_54 = (Trigger *)Pool_ReleaseInactiveNodes();
-    (**(code **)(*param_2 + 0x1c))(&pTStack_54,4);
+    pdStack_54 = (double *)Pool_ReleaseInactiveNodes();
+    (**(code **)(*param_2 + 0x1c))(&pdStack_54,4);
     uStack_70 = 0;
-    pTStack_74 = this + 0x3c;
+    pfStack_74 = (float *)&this->field_0x3c;
     Cache_ReclaimStaleNodes();
     piVar2 = (int *)Cache_FindNextEntry();
     while (piVar2 != (int *)0x0) {
@@ -6720,9 +6757,9 @@ void __thiscall gaia::Trigger::vf02(Trigger *this,int *param_2,int param_3)
       if ((piVar2 == (int *)0x0) || (iVar3 = (**(code **)(*piVar2 + 0x20))(), iVar3 == 0)) {
 LAB_005b5b1a:
         uVar4 = WString_Assign(&DAT_00f0d35c);
-        pTStack_64 = (Trigger *)0x0;
+        pbStack_64 = (byte *)0x0;
         Archive_WriteWString(param_2,uVar4);
-        pTStack_64 = (Trigger *)0xffffffff;
+        pbStack_64 = (byte *)0xffffffff;
         if ((iStack_80 != 0) && (LVar5 = InterlockedDecrement((LONG *)(iStack_80 + -4)), LVar5 == 0)
            ) {
           Mem_FreeOrRelease(iStack_80 + -4,DAT_011e86d8);
@@ -6737,80 +6774,80 @@ LAB_005b5b1a:
       }
       piVar2 = (int *)Cache_FindNextEntry();
     }
-    if (*(int *)(this + 0x9c) == 0) {
-      pTStack_5c = (Trigger *)0x0;
+    if (this->vec2_begin == (void *)0x0) {
+      pbStack_5c = (byte *)0x0;
     }
     else {
-      pTStack_5c = (Trigger *)(*(int *)(this + 0xa0) - *(int *)(this + 0x9c) >> 2);
+      pbStack_5c = (byte *)((int)this->vec2_end - (int)this->vec2_begin >> 2);
     }
-    (**(code **)(*param_2 + 0x1c))(&pTStack_5c,4);
-    iVar3 = *(int *)(this + 0x9c);
-    if (iVar3 != *(int *)(this + 0xa0)) {
+    (**(code **)(*param_2 + 0x1c))(&pbStack_5c,4);
+    pvVar7 = this->vec2_begin;
+    if (pvVar7 != this->vec2_end) {
       do {
         Serialize_WriteRange(param_2,uStack_60);
-        iVar3 = iVar3 + 4;
-      } while (iVar3 != *(int *)(this + 0xa0));
+        pvVar7 = (void *)((int)pvVar7 + 4);
+      } while (pvVar7 != this->vec2_end);
     }
-    pTStack_84 = (Trigger *)0x0;
-    if (*(int *)(this + 0xac) == 0) {
-      pTStack_64 = (Trigger *)0x0;
+    pbStack_84 = (byte *)0x0;
+    if (this->vec3_begin == (void *)0x0) {
+      pbStack_64 = (byte *)0x0;
     }
     else {
-      pTStack_64 = (Trigger *)(*(int *)(this + 0xb0) - *(int *)(this + 0xac) >> 2);
+      pbStack_64 = (byte *)((int)this->vec3_end - (int)this->vec3_begin >> 2);
     }
-    (**(code **)(*param_2 + 0x1c))(&pTStack_64,4);
-    iVar3 = *(int *)(this + 0xac);
-    if (iVar3 != *(int *)(this + 0xb0)) {
+    (**(code **)(*param_2 + 0x1c))(&pbStack_64,4);
+    pvVar7 = this->vec3_begin;
+    if (pvVar7 != this->vec3_end) {
       do {
         Serialize_WriteRange(param_2,uStack_68);
-        if (iVar3 == *(int *)(this + 0xb8)) {
-          pTStack_8c = pTVar7;
+        if (pvVar7 == this->field_b8) {
+          pbStack_8c = pbVar8;
         }
-        iVar3 = iVar3 + 4;
-        pTVar7 = pTVar7 + 1;
-      } while (iVar3 != *(int *)(this + 0xb0));
+        pvVar7 = (void *)((int)pvVar7 + 4);
+        pbVar8 = pbVar8 + 1;
+      } while (pvVar7 != this->vec3_end);
     }
-    (**(code **)(*param_2 + 0x1c))(&pTStack_8c,4);
-    if (*(int *)(this + 0x8c) == 0) {
-      pTStack_74 = (Trigger *)0x0;
+    (**(code **)(*param_2 + 0x1c))(&pbStack_8c,4);
+    if (this->vec1_begin == (void *)0x0) {
+      pfStack_74 = (float *)0x0;
     }
     else {
-      pTStack_74 = (Trigger *)(*(int *)(this + 0x90) - *(int *)(this + 0x8c) >> 2);
+      pfStack_74 = (float *)((int)this->vec1_end - (int)this->vec1_begin >> 2);
     }
-    (**(code **)(*param_2 + 0x1c))(&pTStack_74,4);
-    piVar2 = *(int **)(this + 0x8c);
-    if (piVar2 != *(int **)(this + 0x90)) {
+    (**(code **)(*param_2 + 0x1c))(&pfStack_74,4);
+    piVar2 = this->vec1_begin;
+    if (piVar2 != this->vec1_end) {
       do {
         iStack_78 = 0;
-        for (piVar6 = *(int **)(this + 0x9c);
-            (piVar6 != *(int **)(this + 0xa0) && (*piVar6 != *piVar2)); piVar6 = piVar6 + 1) {
+        for (piVar6 = this->vec2_begin; (piVar6 != this->vec2_end && (*piVar6 != *piVar2));
+            piVar6 = piVar6 + 1) {
           iStack_78 = iStack_78 + 1;
         }
         (**(code **)(*param_2 + 0x1c))(&iStack_78,4);
         piVar2 = piVar2 + 1;
-      } while (piVar2 != *(int **)(this + 0x90));
+      } while (piVar2 != this->vec1_end);
     }
-    if (*(int *)(this + 0x7c) == 0) {
-      pTStack_7c = (Trigger *)0x0;
+    if (this->vec0_begin == (void *)0x0) {
+      pdStack_7c = (double *)0x0;
     }
     else {
-      pTStack_7c = (Trigger *)(*(int *)(this + 0x80) - *(int *)(this + 0x7c) >> 2);
+      pdStack_7c = (double *)((int)this->vec0_end - (int)this->vec0_begin >> 2);
     }
-    (**(code **)(*param_2 + 0x1c))(&pTStack_7c,4);
-    piVar2 = *(int **)(this + 0x7c);
-    if (piVar2 != *(int **)(this + 0x80)) {
+    (**(code **)(*param_2 + 0x1c))(&pdStack_7c,4);
+    piVar2 = this->vec0_begin;
+    if (piVar2 != this->vec0_end) {
       do {
         aiStack_18[0] = 0;
-        for (piVar6 = *(int **)(this + 0xac);
-            (piVar6 != *(int **)(this + 0xb0) && (*piVar6 != *piVar2)); piVar6 = piVar6 + 1) {
+        for (piVar6 = this->vec3_begin; (piVar6 != this->vec3_end && (*piVar6 != *piVar2));
+            piVar6 = piVar6 + 1) {
           aiStack_18[0] = aiStack_18[0] + 1;
         }
-        pTStack_38 = (Trigger *)0x4;
-        pTStack_3c = (Trigger *)aiStack_18;
+        ppvStack_38 = (void **)0x4;
+        pbStack_3c = (byte *)aiStack_18;
         uStack_40 = 0x5b5d46;
         (**(code **)(*param_2 + 0x1c))();
         piVar2 = piVar2 + 1;
-      } while (piVar2 != *(int **)(this + 0x80));
+      } while (piVar2 != this->vec0_end);
     }
   }
   ExceptionList = local_c;
@@ -6826,25 +6863,27 @@ LAB_005b5b1a:
 void __thiscall gaia::CinemaTrigger::vf33(CinemaTrigger *this)
 
 {
-  undefined4 *puVar1;
+  void *pvVar1;
+  undefined4 *puVar2;
   
   Adept::AIInterface::vf33();
-  puVar1 = *(undefined4 **)(this + 0x7c);
-  if (puVar1 != *(undefined4 **)(this + 0x80)) {
+  puVar2 = (this->base).vec0_begin;
+  if (puVar2 != (this->base).vec0_end) {
     do {
-      (**(code **)(*(int *)*puVar1 + 0xcc))();
-      puVar1 = puVar1 + 1;
-    } while (puVar1 != *(undefined4 **)(this + 0x80));
+      (**(code **)(*(int *)*puVar2 + 0xcc))();
+      puVar2 = puVar2 + 1;
+    } while (puVar2 != (this->base).vec0_end);
   }
-  if (*(int *)(this + 0x7c) != *(int *)(this + 0x80)) {
-    *(int *)(this + 0x80) = *(int *)(this + 0x7c);
+  pvVar1 = (this->base).vec0_begin;
+  if (pvVar1 != (this->base).vec0_end) {
+    (this->base).vec0_end = pvVar1;
   }
-  puVar1 = *(undefined4 **)(this + 0x9c);
-  if (puVar1 != *(undefined4 **)(this + 0xa0)) {
+  puVar2 = (this->base).vec2_begin;
+  if (puVar2 != (this->base).vec2_end) {
     do {
-      (**(code **)(*(int *)*puVar1 + 0xcc))();
-      puVar1 = puVar1 + 1;
-    } while (puVar1 != *(undefined4 **)(this + 0xa0));
+      (**(code **)(*(int *)*puVar2 + 0xcc))();
+      puVar2 = puVar2 + 1;
+    } while (puVar2 != (this->base).vec2_end);
   }
   return;
 }
@@ -7283,7 +7322,7 @@ TriggerList * __thiscall gaia::TriggerList::ctor_dtor(TriggerList *this,undefine
 
 {
   uint uVar1;
-  undefined4 uVar2;
+  void *pvVar2;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
@@ -7296,11 +7335,11 @@ TriggerList * __thiscall gaia::TriggerList::ctor_dtor(TriggerList *this,undefine
   ExceptionList = &local_c;
   Obj_SetField8(param_2);
   local_4 = 0;
-  *(undefined ***)this = vftable;
-  uVar2 = std::bad_alloc::ctor_dtor(uVar1);
-  *(undefined4 *)(this + 0x10) = uVar2;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0xffffffff;
+  (this->base).vftable = vftable;
+  pvVar2 = (void *)std::bad_alloc::ctor_dtor(uVar1);
+  this->field_10 = pvVar2;
+  this->field_14 = 0;
+  this->field_18 = -1;
   ExceptionList = local_c;
   return this;
 }
@@ -7315,10 +7354,11 @@ void __thiscall
 gaia::TriggerList::vf01(TriggerList *this,int *param_2,undefined4 param_3,int param_4)
 
 {
-  code *pcVar1;
-  uint uVar2;
-  int iVar3;
+  void *pvVar1;
+  code *pcVar2;
+  uint uVar3;
   int iVar4;
+  int iVar5;
   undefined4 local_6638;
   int iStack_6634;
   undefined4 uStack_6630;
@@ -7336,13 +7376,13 @@ gaia::TriggerList::vf01(TriggerList *this,int *param_2,undefined4 param_3,int pa
   puStack_8 = &LAB_00e3d636;
   local_c = ExceptionList;
   local_10 = DAT_01106d90 ^ (uint)&local_6638;
-  uVar2 = DAT_01106d90 ^ (int)register0x00000010 - 0x6648U;
+  uVar3 = DAT_01106d90 ^ (int)register0x00000010 - 0x6648U;
   ExceptionList = &local_c;
   local_662c = param_2;
   Stub_NoOp_46d8a0(param_2,param_3,param_4);
   if (*(int *)(param_4 + 0xc) < 1) {
     local_6638 = 0;
-    (**(code **)(*param_2 + 0x18))(&local_6638,2,uVar2);
+    (**(code **)(*param_2 + 0x18))(&local_6638,2,uVar3);
     iStack_6634 = 0;
     if ((short)local_6638 != 0) {
       while( true ) {
@@ -7353,34 +7393,34 @@ gaia::TriggerList::vf01(TriggerList *this,int *param_2,undefined4 param_3,int pa
         iStack_661c = 0;
         Class_ResetFlags();
         uStack_4 = 1;
-        iVar3 = Serial_CreateObjectFromClass(param_2,&ppuStack_6628,4,DAT_01279d6c);
+        iVar4 = Serial_CreateObjectFromClass(param_2,&ppuStack_6628,4,DAT_01279d6c);
         if (0 < iStack_661c) {
           Stub_ReturnVoid();
-          iVar4 = Stub_ReturnZero_004811c0(L"failed load, check spew log");
-          if (iVar4 != 0) {
-            pcVar1 = (code *)swi(3);
-            (*pcVar1)();
+          iVar5 = Stub_ReturnZero_004811c0(L"failed load, check spew log");
+          if (iVar5 != 0) {
+            pcVar2 = (code *)swi(3);
+            (*pcVar2)();
             return;
           }
         }
-        if (iVar3 == 0) {
+        if (iVar4 == 0) {
           uStack_6630 = 0;
         }
         else {
-          uStack_6630 = *(undefined4 *)(iVar3 + 4);
+          uStack_6630 = *(undefined4 *)(iVar4 + 4);
         }
-        iVar3 = *(int *)(this + 0x10);
-        iVar4 = std::bad_alloc::ctor_dtor(iVar3,*(undefined4 *)(iVar3 + 4),&uStack_6630);
+        pvVar1 = this->field_10;
+        iVar4 = std::bad_alloc::ctor_dtor(pvVar1,*(undefined4 *)((int)pvVar1 + 4),&uStack_6630);
         std::length_error::ctor_dtor(1);
-        *(int *)(iVar3 + 4) = iVar4;
+        *(int *)((int)pvVar1 + 4) = iVar4;
         **(int **)(iVar4 + 4) = iVar4;
         uStack_4 = 0xffffffff;
         ppuStack_6628 = Connect::ParamErrorBase::vftable;
         if (pvStack_6624 != (void *)0x0) {
-          iVar3 = (int)pvStack_6624 + -4;
+          iVar4 = (int)pvStack_6624 + -4;
           _eh_vector_destructor_iterator_
                     (pvStack_6624,4,*(int *)((int)pvStack_6624 + -4),StrBuf_Release);
-          Mem_FreeOrRelease(iVar3,DAT_011e86d8);
+          Mem_FreeOrRelease(iVar4,DAT_011e86d8);
         }
         iStack_6634 = iStack_6634 + 1;
         if ((int)(local_6638 & 0xffff) <= iStack_6634) break;
@@ -7505,19 +7545,19 @@ void __thiscall gaia::CinemaTrigger::vf39(CinemaTrigger *this)
   undefined4 *puVar1;
   
   Obj_RebuildEntryList();
-  puVar1 = *(undefined4 **)(this + 0x9c);
-  if (puVar1 != *(undefined4 **)(this + 0xa0)) {
+  puVar1 = (this->base).vec2_begin;
+  if (puVar1 != (this->base).vec2_end) {
     do {
       (**(code **)(*(int *)*puVar1 + 0xd4))();
       puVar1 = puVar1 + 1;
-    } while (puVar1 != *(undefined4 **)(this + 0xa0));
+    } while (puVar1 != (this->base).vec2_end);
   }
-  puVar1 = *(undefined4 **)(this + 0xac);
-  if (puVar1 != *(undefined4 **)(this + 0xb0)) {
+  puVar1 = (this->base).vec3_begin;
+  if (puVar1 != (this->base).vec3_end) {
     do {
       (**(code **)(*(int *)*puVar1 + 0xd4))();
       puVar1 = puVar1 + 1;
-    } while (puVar1 != *(undefined4 **)(this + 0xb0));
+    } while (puVar1 != (this->base).vec3_end);
   }
   return;
 }
@@ -7532,9 +7572,9 @@ void __thiscall gaia::Trigger::vf36(Trigger *this)
   code *pcVar1;
   
   Obj_RebuildEntryList();
-  pcVar1 = *(code **)(*(int *)this + 0xe0);
-  this[0x68] = (Trigger)0x0;
-  (*pcVar1)(this[0x30]);
+  pcVar1 = *(code **)((int)(this->base).base.base.vftable + 0xe0);
+  this->field_68 = 0;
+  (*pcVar1)(this->field_30);
   return;
 }
 
@@ -7545,20 +7585,21 @@ void __thiscall gaia::Trigger::vf36(Trigger *this)
 void __thiscall gaia::CinemaTrigger::vf3A(CinemaTrigger *this,undefined4 param_2)
 
 {
-  int iVar1;
+  void *pvVar1;
   undefined4 *puVar2;
   undefined1 uStack00000000;
   
-  (**(code **)(*(int *)this + 0xec))(param_2);
-  iVar1 = *(int *)(this + 0x8c);
-  if ((iVar1 == 0) ||
-     ((uint)(*(int *)(this + 0x94) - iVar1 >> 2) <= (uint)(*(int *)(this + 0x90) - iVar1 >> 2))) {
-    Vec_InsertRange(*(undefined4 *)(this + 0x90),1,&uStack00000000);
+  (**(code **)((int)(this->base).base.base.base.vftable + 0xec))(param_2);
+  pvVar1 = (this->base).vec1_begin;
+  if ((pvVar1 == (void *)0x0) ||
+     ((uint)((int)(this->base).vec1_cap - (int)pvVar1 >> 2) <=
+      (uint)((int)(this->base).vec1_end - (int)pvVar1 >> 2))) {
+    Vec_InsertRange((this->base).vec1_end,1,&uStack00000000);
     return;
   }
-  puVar2 = *(undefined4 **)(this + 0x90);
+  puVar2 = (this->base).vec1_end;
   *puVar2 = param_2;
-  *(undefined4 **)(this + 0x90) = puVar2 + 1;
+  (this->base).vec1_end = puVar2 + 1;
   return;
 }
 
@@ -7571,7 +7612,7 @@ void __thiscall gaia::CinemaTrigger::vf3A(CinemaTrigger *this,undefined4 param_2
 undefined4 __thiscall gaia::Trigger::vf32(Trigger *this)
 
 {
-  int iVar1;
+  void *pvVar1;
   undefined4 *puVar2;
   byte bVar3;
   char cVar4;
@@ -7581,122 +7622,121 @@ undefined4 __thiscall gaia::Trigger::vf32(Trigger *this)
   double dVar8;
   
   Adept::AIInterface::vf32();
-  if (this[0x68] != (Trigger)0x0) {
-    (**(code **)(*(int *)this + 0xd8))();
+  if (this->field_68 != 0) {
+    (**(code **)((int)(this->base).base.base.vftable + 0xd8))();
   }
-  if (*(int *)(this + 0x7c) != *(int *)(this + 0x80)) {
-    *(int *)(this + 0x80) = *(int *)(this + 0x7c);
+  if (this->vec0_begin != this->vec0_end) {
+    this->vec0_end = this->vec0_begin;
   }
-  this[0x26] = (Trigger)0x0;
-  if (this[0x30] == (Trigger)0x0) {
+  this->field_26 = 0;
+  if (this->field_30 == 0) {
     return 1;
   }
-  if ((0.0 <= *(double *)(this + 0x60)) &&
-     (*(double *)(this + 0x60) <= *(double *)(DAT_0126deec + 0x30))) {
-    (**(code **)(*(int *)this + 0x10))();
+  if ((0.0 <= this->field_60) && (this->field_60 <= *(double *)(DAT_0126deec + 0x30))) {
+    (**(code **)((int)(this->base).base.base.vftable + 0x10))();
   }
-  if (this[0x25] == (Trigger)0x0) {
-    puVar7 = *(undefined4 **)(this + 0x8c);
-    if (puVar7 != *(undefined4 **)(this + 0x90)) {
+  if (this->field_25 == 0) {
+    puVar7 = this->vec1_begin;
+    if (puVar7 != this->vec1_end) {
       do {
         (**(code **)(*(int *)*puVar7 + 200))();
         puVar7 = puVar7 + 1;
-      } while (puVar7 != *(undefined4 **)(this + 0x90));
+      } while (puVar7 != this->vec1_end);
     }
-    puVar7 = *(undefined4 **)(this + 0x9c);
+    puVar7 = this->vec2_begin;
     bVar6 = 1;
-    if (puVar7 != *(undefined4 **)(this + 0xa0)) {
+    if (puVar7 != this->vec2_end) {
       do {
         bVar3 = (**(code **)(*(int *)*puVar7 + 0xdc))();
         puVar7 = puVar7 + 1;
         bVar6 = bVar6 & bVar3;
-      } while (puVar7 != *(undefined4 **)(this + 0xa0));
+      } while (puVar7 != this->vec2_end);
       if (bVar6 == 0) goto LAB_005b6d9f;
     }
-    if (this[0x25] == (Trigger)0x0) {
-      puVar7 = *(undefined4 **)(this + 0xac);
-      if (puVar7 != *(undefined4 **)(this + 0xb0)) {
+    if (this->field_25 == 0) {
+      puVar7 = this->vec3_begin;
+      if (puVar7 != this->vec3_end) {
         do {
           (**(code **)(*(int *)*puVar7 + 0x10))();
           puVar7 = puVar7 + 1;
-        } while (puVar7 != *(undefined4 **)(this + 0xb0));
+        } while (puVar7 != this->vec3_end);
       }
-      this[0x25] = (Trigger)0x1;
-      this[0x26] = (Trigger)0x1;
+      this->field_25 = 1;
+      this->field_26 = 1;
     }
   }
 LAB_005b6d9f:
-  if (this[0x6a] != (Trigger)0x0) {
-    this[0x25] = (Trigger)0x1;
-    this[0x26] = (Trigger)0x1;
-    this[0x6a] = (Trigger)0x0;
+  if (this->field_6a != 0) {
+    this->field_25 = 1;
+    this->field_26 = 1;
+    this->field_6a = 0;
   }
-  if ((this[0x26] == (Trigger)0x0) || (this[0x31] == (Trigger)0x0)) {
-    if (this[0x25] == (Trigger)0x0) {
+  if ((this->field_26 == 0) || (this->field_31 == 0)) {
+    if (this->field_25 == 0) {
       return 1;
     }
-    if (this[0x31] != (Trigger)0x0) {
+    if (this->field_31 != 0) {
       return 1;
     }
-    if (this[0x26] != (Trigger)0x0) {
-      *(undefined4 *)(this + 0xb8) = *(undefined4 *)(this + 0xac);
+    if (this->field_26 != 0) {
+      this->field_b8 = this->vec3_begin;
     }
-    if (*(int *)(this + 0xb8) != *(int *)(this + 0xb0)) {
+    if (this->field_b8 != this->vec3_end) {
       do {
-        iVar1 = *(int *)(this + 0x7c);
-        if ((iVar1 == 0) ||
-           ((uint)(*(int *)(this + 0x84) - iVar1 >> 2) <= (uint)(*(int *)(this + 0x80) - iVar1 >> 2)
-           )) {
-          Vec_InsertNCopies2(*(undefined4 *)(this + 0x80),1,*(undefined4 **)(this + 0xb8));
+        pvVar1 = this->vec0_begin;
+        if ((pvVar1 == (void *)0x0) ||
+           ((uint)((int)this->vec0_cap - (int)pvVar1 >> 2) <=
+            (uint)((int)this->vec0_end - (int)pvVar1 >> 2))) {
+          Vec_InsertNCopies2(this->vec0_end,1,this->field_b8);
         }
         else {
-          puVar7 = *(undefined4 **)(this + 0x80);
-          *puVar7 = **(undefined4 **)(this + 0xb8);
-          *(undefined4 **)(this + 0x80) = puVar7 + 1;
+          puVar7 = this->vec0_end;
+          *puVar7 = *(undefined4 *)this->field_b8;
+          this->vec0_end = puVar7 + 1;
         }
-        cVar4 = (**(code **)(*(int *)**(undefined4 **)(this + 0xb8) + 200))();
+        cVar4 = (**(code **)(**(int **)this->field_b8 + 200))();
         if (cVar4 == '\0') break;
-        if (this[0x30] == (Trigger)0x0) {
-          *(int *)(this + 0xb8) = *(int *)(this + 0xb8) + 4;
+        if (this->field_30 == 0) {
+          this->field_b8 = (void *)((int)this->field_b8 + 4);
           break;
         }
-        *(int *)(this + 0xb8) = *(int *)(this + 0xb8) + 4;
-      } while (*(int *)(this + 0xb8) != *(int *)(this + 0xb0));
+        this->field_b8 = (void *)((int)this->field_b8 + 4);
+      } while (this->field_b8 != this->vec3_end);
     }
-    if (*(int *)(this + 0xb8) != *(int *)(this + 0xb0)) {
+    if (this->field_b8 != this->vec3_end) {
       return 1;
     }
-    if (0.0 < *(double *)(this + 0x60) || *(double *)(this + 0x60) == 0.0) goto LAB_005b6f72;
+    if (0.0 < this->field_60 || this->field_60 == 0.0) goto LAB_005b6f72;
     dVar8 = *(double *)(DAT_0126deec + 0x30);
   }
   else {
-    puVar7 = *(undefined4 **)(this + 0xac);
-    if (puVar7 != *(undefined4 **)(this + 0xb0)) {
+    puVar7 = this->vec3_begin;
+    if (puVar7 != this->vec3_end) {
       do {
         (**(code **)(*(int *)*puVar7 + 200))();
-        iVar1 = *(int *)(this + 0x7c);
-        if ((iVar1 == 0) ||
-           ((uint)(*(int *)(this + 0x84) - iVar1 >> 2) <= (uint)(*(int *)(this + 0x80) - iVar1 >> 2)
-           )) {
-          Vec_InsertNCopies2(*(undefined4 *)(this + 0x80),1,puVar7);
+        pvVar1 = this->vec0_begin;
+        if ((pvVar1 == (void *)0x0) ||
+           ((uint)((int)this->vec0_cap - (int)pvVar1 >> 2) <=
+            (uint)((int)this->vec0_end - (int)pvVar1 >> 2))) {
+          Vec_InsertNCopies2(this->vec0_end,1,puVar7);
         }
         else {
-          puVar2 = *(undefined4 **)(this + 0x80);
+          puVar2 = this->vec0_end;
           *puVar2 = *puVar7;
-          *(undefined4 **)(this + 0x80) = puVar2 + 1;
+          this->vec0_end = puVar2 + 1;
         }
         puVar7 = puVar7 + 1;
-      } while (puVar7 != *(undefined4 **)(this + 0xb0));
+      } while (puVar7 != this->vec3_end);
     }
     dVar8 = *(double *)(DAT_0126deec + 0x30);
   }
   uVar5 = Rand_NextWord();
-  *(double *)(this + 0x60) =
-       ((double)*(float *)(this + 0x38) - (double)*(float *)(this + 0x34)) *
-       (double)((float)uVar5 * DAT_0126e4b8) + (double)*(float *)(this + 0x34) + dVar8;
+  this->field_60 =
+       ((double)this->field_38 - (double)this->field_34) * (double)((float)uVar5 * DAT_0126e4b8) +
+       (double)this->field_34 + dVar8;
 LAB_005b6f72:
-  if (this[0x6b] != (Trigger)0x0) {
-    this[0x30] = (Trigger)0x0;
+  if (this->field_6b != 0) {
+    this->field_30 = 0;
   }
   return 1;
 }
@@ -7892,7 +7932,6 @@ Trigger * __thiscall gaia::Trigger::ctor_dtor(Trigger *this,undefined4 param_2)
 
 {
   uint uVar1;
-  undefined4 uVar2;
   undefined1 auStackY_a4 [128];
   void *local_c;
   undefined1 *puStack_8;
@@ -7903,45 +7942,45 @@ Trigger * __thiscall gaia::Trigger::ctor_dtor(Trigger *this,undefined4 param_2)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStackY_a4 + 0x88);
   ExceptionList = &local_c;
-  Adept::AICoreObject::ctor_dtor((AICoreObject *)this,param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
+  Adept::AICoreObject::ctor_dtor(&this->base,param_2);
+  (this->base).base.base.vftable = vftable;
+  this->field_1c = (void *)0x0;
+  this->field_20 = (void *)0x0;
   local_4 = 2;
-  uVar2 = std::bad_alloc::ctor_dtor(uVar1);
-  *(undefined4 *)(this + 0x40) = uVar2;
-  *(undefined4 *)(this + 0x44) = 0;
-  *(undefined4 *)(this + 0x48) = 0xffffffff;
-  *(undefined4 *)(this + 0x50) = 0;
-  *(undefined4 *)(this + 0x54) = 0;
-  *(undefined4 *)(this + 0x58) = 0;
-  *(undefined4 *)(this + 0x70) = 0;
-  *(undefined4 *)(this + 0x74) = 0;
-  *(undefined4 *)(this + 0x7c) = 0;
-  *(undefined4 *)(this + 0x80) = 0;
-  *(undefined4 *)(this + 0x84) = 0;
-  *(undefined4 *)(this + 0x8c) = 0;
-  *(undefined4 *)(this + 0x90) = 0;
-  *(undefined4 *)(this + 0x94) = 0;
-  *(undefined4 *)(this + 0x9c) = 0;
-  *(undefined4 *)(this + 0xa0) = 0;
-  *(undefined4 *)(this + 0xa4) = 0;
-  *(undefined4 *)(this + 0xac) = 0;
-  *(undefined4 *)(this + 0xb0) = 0;
-  *(undefined4 *)(this + 0xb4) = 0;
-  *(undefined4 *)(this + 0xb8) = 0;
-  this[0x30] = (Trigger)0x1;
-  this[0x68] = (Trigger)0x1;
-  this[0x6b] = (Trigger)0x1;
-  this[0x69] = (Trigger)0x0;
-  this[0x25] = (Trigger)0x0;
-  *(undefined8 *)(this + 0x28) = 0xbff0000000000000;
-  this[0x31] = (Trigger)0x0;
-  *(undefined4 *)(this + 0x34) = 0;
-  *(undefined4 *)(this + 0x38) = 0;
-  *(undefined8 *)(this + 0x60) = 0xbff0000000000000;
-  this[0x26] = (Trigger)0x0;
-  this[0x6a] = (Trigger)0x0;
+  uVar1 = std::bad_alloc::ctor_dtor(uVar1);
+  this->field_40 = uVar1;
+  this->field_44 = 0;
+  this->field_48 = -1;
+  this->field_50 = (void *)0x0;
+  this->field_54 = 0;
+  this->field_58 = 0;
+  this->field_70 = 0;
+  this->field_74 = (void *)0x0;
+  this->vec0_begin = (void *)0x0;
+  this->vec0_end = (void *)0x0;
+  this->vec0_cap = (void *)0x0;
+  this->vec1_begin = (void *)0x0;
+  this->vec1_end = (void *)0x0;
+  this->vec1_cap = (void *)0x0;
+  this->vec2_begin = (void *)0x0;
+  this->vec2_end = (void *)0x0;
+  this->vec2_cap = (void *)0x0;
+  this->vec3_begin = (void *)0x0;
+  this->vec3_end = (void *)0x0;
+  this->vec3_cap = (void *)0x0;
+  this->field_b8 = (void *)0x0;
+  this->field_30 = 1;
+  this->field_68 = 1;
+  this->field_6b = 1;
+  this->field_69 = 0;
+  this->field_25 = 0;
+  this->field_28 = -1.0;
+  this->field_31 = 0;
+  this->field_34 = 0.0;
+  this->field_38 = 0.0;
+  this->field_60 = -1.0;
+  this->field_26 = 0;
+  this->field_6a = 0;
   ExceptionList = local_c;
   return this;
 }
@@ -7965,72 +8004,72 @@ void __thiscall gaia::Trigger::ctor_dtor(Trigger *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -0x12);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
-  puVar3 = *(undefined4 **)(this + 0x9c);
+  (this->base).base.base.vftable = vftable;
+  puVar3 = this->vec2_begin;
   local_4 = 9;
-  if (puVar3 != *(undefined4 **)(this + 0xa0)) {
+  if (puVar3 != this->vec2_end) {
     do {
       (**(code **)(*(int *)*puVar3 + 0x1c))(uVar1);
       puVar3 = puVar3 + 1;
-    } while (puVar3 != *(undefined4 **)(this + 0xa0));
+    } while (puVar3 != this->vec2_end);
   }
-  puVar3 = *(undefined4 **)(this + 0xac);
-  if (puVar3 != *(undefined4 **)(this + 0xb0)) {
+  puVar3 = this->vec3_begin;
+  if (puVar3 != this->vec3_end) {
     do {
       (**(code **)(*(int *)*puVar3 + 0x1c))();
       puVar3 = puVar3 + 1;
-    } while (puVar3 != *(undefined4 **)(this + 0xb0));
+    } while (puVar3 != this->vec3_end);
   }
   if (DAT_01277b18 != 0) {
     Registry_UnregisterObject(this);
   }
-  if (*(int *)(this + 0xac) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0xac),DAT_011e86d8);
+  if (this->vec3_begin != (void *)0x0) {
+    Mem_FreeOrRelease(this->vec3_begin,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0xac) = 0;
-  *(undefined4 *)(this + 0xb0) = 0;
-  *(undefined4 *)(this + 0xb4) = 0;
-  if (*(int *)(this + 0x9c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x9c),DAT_011e86d8);
+  this->vec3_begin = (void *)0x0;
+  this->vec3_end = (void *)0x0;
+  this->vec3_cap = (void *)0x0;
+  if (this->vec2_begin != (void *)0x0) {
+    Mem_FreeOrRelease(this->vec2_begin,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x9c) = 0;
-  *(undefined4 *)(this + 0xa0) = 0;
-  *(undefined4 *)(this + 0xa4) = 0;
-  if (*(int *)(this + 0x8c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x8c),DAT_011e86d8);
+  this->vec2_begin = (void *)0x0;
+  this->vec2_end = (void *)0x0;
+  this->vec2_cap = (void *)0x0;
+  if (this->vec1_begin != (void *)0x0) {
+    Mem_FreeOrRelease(this->vec1_begin,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x8c) = 0;
-  *(undefined4 *)(this + 0x90) = 0;
-  *(undefined4 *)(this + 0x94) = 0;
-  if (*(int *)(this + 0x7c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x7c),DAT_011e86d8);
+  this->vec1_begin = (void *)0x0;
+  this->vec1_end = (void *)0x0;
+  this->vec1_cap = (void *)0x0;
+  if (this->vec0_begin != (void *)0x0) {
+    Mem_FreeOrRelease(this->vec0_begin,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x7c) = 0;
-  *(undefined4 *)(this + 0x80) = 0;
-  *(undefined4 *)(this + 0x84) = 0;
-  if ((*(int *)(this + 0x74) != 0) &&
-     (LVar2 = InterlockedDecrement((LONG *)(*(int *)(this + 0x74) + -4)), LVar2 == 0)) {
-    Mem_FreeOrRelease(*(int *)(this + 0x74) + -4,DAT_011e86d8);
+  this->vec0_begin = (void *)0x0;
+  this->vec0_end = (void *)0x0;
+  this->vec0_cap = (void *)0x0;
+  if ((this->field_74 != (void *)0x0) &&
+     (LVar2 = InterlockedDecrement((LONG *)((int)this->field_74 + -4)), LVar2 == 0)) {
+    Mem_FreeOrRelease((int)this->field_74 + -4,DAT_011e86d8);
   }
-  if (*(int *)(this + 0x50) != 0) {
-    Obj_ReleaseRef(*(int *)(this + 0x50),*(undefined4 *)(this + 0x54),this + 0x4c,this);
-    Mem_FreeOrRelease(*(undefined4 *)(this + 0x50),DAT_011e86d8);
+  if (this->field_50 != (void *)0x0) {
+    Obj_ReleaseRef(this->field_50,this->field_54,&this->field_0x4c,this);
+    Mem_FreeOrRelease(this->field_50,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x50) = 0;
-  *(undefined4 *)(this + 0x54) = 0;
-  *(undefined4 *)(this + 0x58) = 0;
+  this->field_50 = (void *)0x0;
+  this->field_54 = 0;
+  this->field_58 = 0;
   local_4 = CONCAT31(local_4._1_3_,2);
   Node_UnlinkAndDelete();
-  if ((*(int *)(this + 0x20) != 0) &&
-     (LVar2 = InterlockedDecrement((LONG *)(*(int *)(this + 0x20) + -4)), LVar2 == 0)) {
-    Mem_FreeOrRelease(*(int *)(this + 0x20) + -4,DAT_011e86d8);
+  if ((this->field_20 != (void *)0x0) &&
+     (LVar2 = InterlockedDecrement((LONG *)((int)this->field_20 + -4)), LVar2 == 0)) {
+    Mem_FreeOrRelease((int)this->field_20 + -4,DAT_011e86d8);
   }
-  if ((*(int *)(this + 0x1c) != 0) &&
-     (LVar2 = InterlockedDecrement((LONG *)(*(int *)(this + 0x1c) + -4)), LVar2 == 0)) {
-    Mem_FreeOrRelease(*(int *)(this + 0x1c) + -4,DAT_011e86d8);
+  if ((this->field_1c != (void *)0x0) &&
+     (LVar2 = InterlockedDecrement((LONG *)((int)this->field_1c + -4)), LVar2 == 0)) {
+    Mem_FreeOrRelease((int)this->field_1c + -4,DAT_011e86d8);
   }
   local_4 = 0xffffffff;
-  Adept::AICoreObject::ctor_dtor((AICoreObject *)this);
+  Adept::AICoreObject::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -8069,8 +8108,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01268cf0,10,0xe,0,&DAT_00f2c9ac);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_005b6f90;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_005b6f90;
   DAT_01279d70 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -8193,113 +8232,113 @@ void std::bad_alloc::ctor_dtor(void)
 void __thiscall gaia::Trigger::vf01(Trigger *this,int *param_2,int param_3,int param_4)
 
 {
-  undefined4 *puVar1;
+  void *pvVar1;
   undefined4 *puVar2;
-  int *piVar3;
-  LONG LVar4;
-  int iVar5;
+  undefined4 *puVar3;
+  int *piVar4;
+  LONG LVar5;
   int *piVar6;
   int iVar7;
   int *piStack_84;
-  Trigger *pTStack_80;
+  byte *pbStack_80;
   int iStack_7c;
-  Trigger *pTStack_78;
+  byte *pbStack_78;
   int iStack_74;
-  Trigger *pTStack_70;
+  double *pdStack_70;
   int iStack_6c;
-  Trigger *pTStack_68;
+  float *pfStack_68;
   int iStack_64;
-  Trigger *pTStack_60;
+  float *pfStack_60;
   int iStack_5c;
-  Trigger *pTStack_58;
+  byte *pbStack_58;
   undefined4 uStack_54;
-  Trigger *pTStack_50;
+  byte *pbStack_50;
   undefined4 uStack_4c;
-  Trigger *pTStack_48;
+  double *pdStack_48;
   undefined4 uStack_44;
-  Trigger *pTStack_40;
+  byte *pbStack_40;
   undefined4 uStack_3c;
-  Trigger *pTStack_38;
+  byte *pbStack_38;
   int *piStack_34;
-  Trigger *pTStack_30;
+  byte *pbStack_30;
   int aiStack_14 [2];
   void *local_c;
   undefined1 *puStack_8;
   undefined4 uStack_4;
   
-  piVar3 = param_2;
+  piVar4 = param_2;
   uStack_4 = 0xffffffff;
   puStack_8 = &LAB_00e3d848;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  pTStack_30 = (Trigger *)DAT_01279d6c;
+  pbStack_30 = (byte *)DAT_01279d6c;
   piStack_34 = (int *)param_3;
-  pTStack_38 = (Trigger *)0x5b7952;
-  pTStack_30 = (Trigger *)Table_FindIndexBinary();
+  pbStack_38 = (byte *)0x5b7952;
+  pbStack_30 = (byte *)Table_FindIndexBinary();
   piStack_34 = param_2;
-  pTStack_38 = (Trigger *)0x5b795f;
-  Adept::AICoreObject::vf01((AICoreObject *)this);
+  pbStack_38 = (byte *)0x5b795f;
+  Adept::AICoreObject::vf01(&this->base);
   if (*(int *)(param_4 + 0xc) < 1) {
-    pTStack_30 = (Trigger *)param_2;
+    pbStack_30 = (byte *)param_2;
     piStack_34 = (int *)0x5b7974;
     Stream_ReadWString();
-    if (*(int *)(this + 0x20) != 0) {
-      pTStack_30 = (Trigger *)0x5b7988;
-      LVar4 = InterlockedDecrement((LONG *)(*(int *)(this + 0x20) + -4));
-      if (LVar4 == 0) {
-        pTStack_30 = (Trigger *)(*(int *)(this + 0x20) + -4);
+    if (this->field_20 != (void *)0x0) {
+      pbStack_30 = (byte *)0x5b7988;
+      LVar5 = InterlockedDecrement((LONG *)((int)this->field_20 + -4));
+      if (LVar5 == 0) {
+        pbStack_30 = (byte *)((int)this->field_20 + -4);
         piStack_34 = (int *)0x5b799f;
         Mem_FreeOrRelease();
       }
     }
-    iVar7 = *(int *)(this + 0x1c);
-    *(int *)(this + 0x20) = iVar7;
-    if (iVar7 != 0) {
-      pTStack_30 = (Trigger *)0x5b79b2;
-      InterlockedIncrement((LONG *)(iVar7 + -4));
+    pvVar1 = this->field_1c;
+    this->field_20 = pvVar1;
+    if (pvVar1 != (void *)0x0) {
+      pbStack_30 = (byte *)0x5b79b2;
+      InterlockedIncrement((LONG *)((int)pvVar1 + -4));
     }
-    pTStack_30 = this + 0x26;
+    pbStack_30 = &this->field_26;
     piStack_34 = (int *)0x5b79c1;
     (**(code **)(*param_2 + 0x18))();
-    piStack_34 = (int *)0x1;
-    pTStack_38 = this + 0x6a;
+    piStack_34 = (void *)0x1;
+    pbStack_38 = &this->field_6a;
     uStack_3c = 0x5b79d0;
     (**(code **)(*param_2 + 0x18))();
     uStack_3c = 1;
-    pTStack_40 = this + 0x25;
+    pbStack_40 = &this->field_25;
     uStack_44 = 0x5b79df;
     (**(code **)(*param_2 + 0x18))();
     uStack_44 = 8;
-    pTStack_48 = this + 0x28;
+    pdStack_48 = &this->field_28;
     uStack_4c = 0x5b79ee;
     (**(code **)(*param_2 + 0x18))();
     uStack_4c = 1;
     uStack_54 = 0x5b79fd;
-    pTStack_50 = this + 0x30;
+    pbStack_50 = &this->field_30;
     (**(code **)(*param_2 + 0x18))();
-    this[0x24] = this[0x30];
+    this->field_24 = this->field_30;
     uStack_54 = 1;
-    pTStack_58 = this + 0x31;
+    pbStack_58 = &this->field_31;
     iStack_5c = 0x5b7a11;
     (**(code **)(*param_2 + 0x18))();
     iStack_5c = 4;
-    pTStack_60 = this + 0x34;
+    pfStack_60 = &this->field_34;
     iStack_64 = 0x5b7a20;
     (**(code **)(*param_2 + 0x18))();
     iStack_64 = 4;
-    pTStack_68 = this + 0x38;
+    pfStack_68 = &this->field_38;
     iStack_6c = 0x5b7a2f;
     (**(code **)(*param_2 + 0x18))();
     iStack_6c = 8;
-    pTStack_70 = this + 0x60;
+    pdStack_70 = &this->field_60;
     iStack_74 = 0x5b7a3e;
     (**(code **)(*param_2 + 0x18))();
     iStack_74 = 1;
-    pTStack_78 = this + 0x68;
+    pbStack_78 = &this->field_68;
     iStack_7c = 0x5b7a4d;
     (**(code **)(*param_2 + 0x18))();
     iStack_7c = 1;
-    pTStack_80 = this + 0x6b;
+    pbStack_80 = &this->field_6b;
     piStack_84 = (int *)0x5b7a5c;
     (**(code **)(*param_2 + 0x18))();
     uStack_54 = 0;
@@ -8315,100 +8354,100 @@ void __thiscall gaia::Trigger::vf01(Trigger *this,int *param_2,int param_3,int p
       } while (iVar7 < iStack_74);
     }
     iStack_64 = 0xffffffff;
-    if ((iStack_5c != 0) && (LVar4 = InterlockedDecrement((LONG *)(iStack_5c + -4)), LVar4 == 0)) {
+    if ((iStack_5c != 0) && (LVar5 = InterlockedDecrement((LONG *)(iStack_5c + -4)), LVar5 == 0)) {
       Mem_FreeOrRelease(iStack_5c + -4,DAT_011e86d8);
     }
-    (**(code **)(*param_2 + 0x18))(&pTStack_58,4);
+    (**(code **)(*param_2 + 0x18))(&pbStack_58,4);
     iStack_64 = 0;
-    if (0 < (int)pTStack_60) {
+    if (0 < (int)pfStack_60) {
       do {
-        iVar5 = Serial_CreateObjectFromClass(param_2,iStack_5c,4,DAT_01279d64);
-        iVar7 = *(int *)(this + 0x9c);
-        iStack_7c = iVar5;
-        if ((iVar7 == 0) ||
-           ((uint)(*(int *)(this + 0xa4) - iVar7 >> 2) <= (uint)(*(int *)(this + 0xa0) - iVar7 >> 2)
-           )) {
-          Vec_InsertRange(*(undefined4 *)(this + 0xa0),1,&iStack_7c);
+        iVar7 = Serial_CreateObjectFromClass(param_2,iStack_5c,4,DAT_01279d64);
+        pvVar1 = this->vec2_begin;
+        iStack_7c = iVar7;
+        if ((pvVar1 == (void *)0x0) ||
+           ((uint)((int)this->vec2_cap - (int)pvVar1 >> 2) <=
+            (uint)((int)this->vec2_end - (int)pvVar1 >> 2))) {
+          Vec_InsertRange(this->vec2_end,1,&iStack_7c);
         }
         else {
-          piVar6 = *(int **)(this + 0xa0);
-          *piVar6 = iVar5;
-          *(int **)(this + 0xa0) = piVar6 + 1;
+          piVar6 = this->vec2_end;
+          *piVar6 = iVar7;
+          this->vec2_end = piVar6 + 1;
         }
         iStack_64 = iStack_64 + 1;
-        *(Trigger **)(iVar5 + 0x54) = this;
-      } while (iStack_64 < (int)pTStack_60);
+        *(Trigger **)(iVar7 + 0x54) = this;
+      } while (iStack_64 < (int)pfStack_60);
     }
-    (**(code **)(*param_2 + 0x18))(&pTStack_60,4);
+    (**(code **)(*param_2 + 0x18))(&pfStack_60,4);
     iStack_6c = 0;
-    if (0 < (int)pTStack_68) {
+    if (0 < (int)pfStack_68) {
       do {
         piVar6 = (int *)Serial_CreateObjectFromClass(param_2,iStack_64,4,DAT_01279d60);
-        iVar7 = *(int *)(this + 0xac);
+        pvVar1 = this->vec3_begin;
         piStack_84 = piVar6;
-        if ((iVar7 == 0) ||
-           ((uint)(*(int *)(this + 0xb4) - iVar7 >> 2) <= (uint)(*(int *)(this + 0xb0) - iVar7 >> 2)
-           )) {
-          Vec_InsertNCopies2(*(undefined4 *)(this + 0xb0),1,&piStack_84);
+        if ((pvVar1 == (void *)0x0) ||
+           ((uint)((int)this->vec3_cap - (int)pvVar1 >> 2) <=
+            (uint)((int)this->vec3_end - (int)pvVar1 >> 2))) {
+          Vec_InsertNCopies2(this->vec3_end,1,&piStack_84);
         }
         else {
-          puVar1 = *(undefined4 **)(this + 0xb0);
-          *puVar1 = piVar6;
-          *(undefined4 **)(this + 0xb0) = puVar1 + 1;
+          puVar2 = this->vec3_end;
+          *puVar2 = piVar6;
+          this->vec3_end = puVar2 + 1;
         }
         (**(code **)(*piVar6 + 0xd8))(this);
         iStack_6c = iStack_6c + 1;
-      } while (iStack_6c < (int)pTStack_68);
+      } while (iStack_6c < (int)pfStack_68);
     }
-    (**(code **)(*param_2 + 0x18))(&pTStack_68,4);
-    *(undefined4 *)(this + 0xb8) = *(undefined4 *)(this + 0xac);
-    *(int *)(this + 0xb8) = *(int *)(this + 0xb8) + (int)pTStack_70 * 4;
-    (**(code **)(*param_2 + 0x18))(&pTStack_70,4);
+    (**(code **)(*param_2 + 0x18))(&pfStack_68,4);
+    this->field_b8 = this->vec3_begin;
+    this->field_b8 = (void *)((int)this->field_b8 + (int)pdStack_70 * 4);
+    (**(code **)(*param_2 + 0x18))(&pdStack_70,4);
     iStack_7c = 0;
-    if (0 < (int)pTStack_78) {
+    if (0 < (int)pbStack_78) {
       do {
         (**(code **)(*param_2 + 0x18))(&iStack_74,4);
-        puVar1 = (undefined4 *)(*(int *)(this + 0x9c) + iStack_74 * 4);
-        iVar7 = *(int *)(this + 0x8c);
-        if ((iVar7 == 0) ||
-           ((uint)(*(int *)(this + 0x94) - iVar7 >> 2) <= (uint)(*(int *)(this + 0x90) - iVar7 >> 2)
-           )) {
-          Vec_InsertRange(*(undefined4 *)(this + 0x90),1,puVar1);
+        puVar2 = (undefined4 *)((int)this->vec2_begin + iStack_74 * 4);
+        pvVar1 = this->vec1_begin;
+        if ((pvVar1 == (void *)0x0) ||
+           ((uint)((int)this->vec1_cap - (int)pvVar1 >> 2) <=
+            (uint)((int)this->vec1_end - (int)pvVar1 >> 2))) {
+          Vec_InsertRange(this->vec1_end,1,puVar2);
         }
         else {
-          puVar2 = *(undefined4 **)(this + 0x90);
-          *puVar2 = *puVar1;
-          *(undefined4 **)(this + 0x90) = puVar2 + 1;
+          puVar3 = this->vec1_end;
+          *puVar3 = *puVar2;
+          this->vec1_end = puVar3 + 1;
         }
         iStack_7c = iStack_7c + 1;
-      } while (iStack_7c < (int)pTStack_78);
+      } while (iStack_7c < (int)pbStack_78);
     }
-    (**(code **)(*param_2 + 0x18))(&pTStack_78,4);
+    (**(code **)(*param_2 + 0x18))(&pbStack_78,4);
     param_2 = (int *)0x0;
     if (0 < param_3) {
       do {
-        pTStack_30 = (Trigger *)aiStack_14;
-        piStack_34 = (int *)0x5b7d05;
-        (**(code **)(*piVar3 + 0x18))();
-        iVar7 = *(int *)(this + 0x7c);
-        if ((iVar7 == 0) ||
-           ((uint)(*(int *)(this + 0x84) - iVar7 >> 2) <= (uint)(*(int *)(this + 0x80) - iVar7 >> 2)
-           )) {
-          piStack_34 = *(int **)(this + 0x80);
-          pTStack_30 = (Trigger *)0x1;
-          pTStack_38 = (Trigger *)0x5b7d53;
+        pbStack_30 = (byte *)aiStack_14;
+        piStack_34 = (void *)0x5b7d05;
+        (**(code **)(*piVar4 + 0x18))();
+        pvVar1 = this->vec0_begin;
+        if ((pvVar1 == (void *)0x0) ||
+           ((uint)((int)this->vec0_cap - (int)pvVar1 >> 2) <=
+            (uint)((int)this->vec0_end - (int)pvVar1 >> 2))) {
+          piStack_34 = this->vec0_end;
+          pbStack_30 = (byte *)0x1;
+          pbStack_38 = (byte *)0x5b7d53;
           Vec_InsertNCopies2();
         }
         else {
-          puVar1 = *(undefined4 **)(this + 0x80);
-          *puVar1 = *(undefined4 *)(*(int *)(this + 0xac) + aiStack_14[0] * 4);
-          *(undefined4 **)(this + 0x80) = puVar1 + 1;
+          puVar2 = this->vec0_end;
+          *puVar2 = *(undefined4 *)((int)this->vec3_begin + aiStack_14[0] * 4);
+          this->vec0_end = puVar2 + 1;
         }
         param_2 = (int *)((int)param_2 + 1);
       } while ((int)param_2 < param_3);
     }
     if (DAT_01277b18 != 0) {
-      pTStack_30 = (Trigger *)0x5b7d74;
+      pbStack_30 = (byte *)0x5b7d74;
       Class_InsertUnderLock();
     }
   }
@@ -8453,7 +8492,7 @@ undefined1 __thiscall gaia::State_nullLower::vf32(void)
 void __thiscall gaia::State_Migrate::vf04(State_Migrate *this)
 
 {
-  this[0x3c] = (State_Migrate)0x0;
+  (this->base).field_3c = 0;
   return;
 }
 
@@ -8464,7 +8503,7 @@ void __thiscall gaia::State_Migrate::vf04(State_Migrate *this)
 void __thiscall gaia::State_nullLower::vf36(State_nullLower *this)
 
 {
-  this[0x28] = (State_nullLower)0x1;
+  (this->base).field_28 = 1;
   return;
 }
 
@@ -8475,8 +8514,8 @@ void __thiscall gaia::State_nullLower::vf36(State_nullLower *this)
 void __thiscall gaia::State_nullLower::vf37(State_nullLower *this)
 
 {
-  this[0x28] = (State_nullLower)0x0;
-  this[0x3c] = (State_nullLower)0x0;
+  (this->base).field_28 = 0;
+  (this->base).field_3c = 0;
   return;
 }
 
@@ -8528,8 +8567,8 @@ void std::bad_alloc::ctor_dtor(void)
 State * __thiscall gaia::State::ctor_dtor(State *this,undefined4 param_2)
 
 {
-  State *pSVar1;
-  int iVar2;
+  void **ppvVar1;
+  void *pvVar2;
   char cVar3;
   uint uVar4;
   LONG LVar5;
@@ -8543,35 +8582,35 @@ State * __thiscall gaia::State::ctor_dtor(State *this,undefined4 param_2)
   local_c = ExceptionList;
   uVar4 = DAT_01106d90 ^ (uint)(auStackY_ac + 0x8c);
   ExceptionList = &local_c;
-  Adept::AICoreObject::ctor_dtor((AICoreObject *)this,param_2);
-  pSVar1 = this + 0x1c;
-  *(undefined ***)this = vftable;
-  *(int *)pSVar1 = 0;
-  *(undefined4 *)(this + 0x20) = 0;
+  Adept::AICoreObject::ctor_dtor(&this->base,param_2);
+  ppvVar1 = &this->field_1c;
+  (this->base).base.base.vftable = vftable;
+  *ppvVar1 = (void *)0x0;
+  this->field_20 = 0;
   local_4 = 1;
-  *(undefined4 *)(this + 0x38) = 0;
+  this->field_38 = 0;
   cVar3 = Str_IsBlankWide(uVar4);
   if (cVar3 != '\0') {
-    iVar2 = *(int *)(this + 8);
-    if (*(int *)pSVar1 != 0) {
-      LVar5 = InterlockedDecrement((LONG *)(*(int *)pSVar1 + -4));
+    uVar4 = (this->base).base.base.id_08;
+    if (*ppvVar1 != (void *)0x0) {
+      LVar5 = InterlockedDecrement((LONG *)((int)*ppvVar1 + -4));
       if (LVar5 == 0) {
-        Mem_FreeOrRelease(*(int *)pSVar1 + -4,DAT_011e86d8);
+        Mem_FreeOrRelease((int)*ppvVar1 + -4,DAT_011e86d8);
       }
     }
-    iVar2 = *(int *)(iVar2 + 4);
-    *(int *)pSVar1 = iVar2;
-    if (iVar2 != 0) {
-      InterlockedIncrement((LONG *)(iVar2 + -4));
+    pvVar2 = *(void **)(uVar4 + 4);
+    *ppvVar1 = pvVar2;
+    if (pvVar2 != (void *)0x0) {
+      InterlockedIncrement((LONG *)((int)pvVar2 + -4));
     }
   }
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 0x447a0000;
-  this[0x28] = (State)0x0;
-  *(undefined4 *)(this + 0x30) = 0x3f800000;
-  *(undefined4 *)(this + 0x24) = 2;
-  *(undefined4 *)(this + 0x34) = 0;
-  this[0x3c] = (State)0x0;
+  this->field_20 = 0;
+  this->field_2c = 1000.0;
+  this->field_28 = 0;
+  this->field_30 = 1.0;
+  this->field_24 = 2;
+  this->field_34 = 0;
+  this->field_3c = 0;
   ExceptionList = local_c;
   return this;
 }
@@ -8585,14 +8624,14 @@ void __thiscall gaia::State::ctor_dtor(State *this)
 {
   LONG LVar1;
   
-  *(undefined ***)this = vftable;
-  if (*(int *)(this + 0x1c) != 0) {
-    LVar1 = InterlockedDecrement((LONG *)(*(int *)(this + 0x1c) + -4));
+  (this->base).base.base.vftable = vftable;
+  if (this->field_1c != (void *)0x0) {
+    LVar1 = InterlockedDecrement((LONG *)((int)this->field_1c + -4));
     if (LVar1 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0x1c) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)this->field_1c + -4,DAT_011e86d8);
     }
   }
-  Adept::AICoreObject::ctor_dtor((AICoreObject *)this);
+  Adept::AICoreObject::ctor_dtor(&this->base);
   return;
 }
 
@@ -8611,18 +8650,18 @@ void __thiscall gaia::State::vf01(State *this,int *param_2,uint *param_3,int par
   iVar1 = param_4;
   iVar4 = param_4;
   uVar3 = Table_FindIndexBinary(param_3,DAT_01279d74);
-  Adept::AICoreObject::vf01((AICoreObject *)this,param_2,uVar3,iVar4);
+  Adept::AICoreObject::vf01(&this->base,param_2,uVar3,iVar4);
   if (*(int *)(iVar1 + 0xc) < 1) {
-    Stream_ReadWString(param_2,this + 0x1c);
+    Stream_ReadWString(param_2,&this->field_1c);
     if ((*param_3 & 0xfff00000) < 0x200000) {
       (**(code **)(*param_2 + 0x18))(&param_4,4);
     }
     if (0xfffff < (*param_3 & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(this + 0x30,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_30,4);
     }
     cVar2 = Str_IsBlankWide();
     if (cVar2 != '\0') {
-      SmartPtr_AssignRefcounted(*(int *)(this + 8) + 4);
+      SmartPtr_AssignRefcounted((this->base).base.base.id_08 + 4);
     }
   }
   return;
@@ -8637,8 +8676,8 @@ void __thiscall gaia::State::vf02(State *this,int *param_2,int param_3)
 {
   Serialize_WriteSizeWord(param_2,param_3);
   if (*(int *)(param_3 + 0xc) < 1) {
-    Archive_WriteWString(param_2,this + 0x1c);
-    (**(code **)(*param_2 + 0x1c))(this + 0x30,4);
+    Archive_WriteWString(param_2,&this->field_1c);
+    (**(code **)(*param_2 + 0x1c))(&this->field_30,4);
   }
   return;
 }
@@ -8650,15 +8689,18 @@ void __thiscall gaia::State::vf02(State *this,int *param_2,int param_3)
 void __thiscall gaia::State_Migrate::vf35(State_Migrate *this,int param_2)
 
 {
-  if (((&g_HandleTable_check)[(*(uint *)(this + 0x20) & 0xffff) * 2] == *(int *)(this + 0x20)) &&
-     ((&g_HandleTable)[(*(uint *)(this + 0x20) & 0xffff) * 2] != 0)) {
-    (**(code **)(*(int *)this + 0x10))();
+  uint uVar1;
+  
+  uVar1 = (this->base).field_20 & 0xffff;
+  if (((&g_HandleTable_check)[uVar1 * 2] == (this->base).field_20) &&
+     ((&g_HandleTable)[uVar1 * 2] != 0)) {
+    (**(code **)((int)(this->base).base.base.base.vftable + 0x10))();
   }
   if (param_2 == 0) {
-    *(undefined4 *)(this + 0x20) = 0;
+    (this->base).field_20 = 0;
     return;
   }
-  *(undefined4 *)(this + 0x20) = *(undefined4 *)(param_2 + 4);
+  (this->base).field_20 = *(uint *)(param_2 + 4);
   return;
 }
 
@@ -8669,7 +8711,7 @@ void __thiscall gaia::State_Migrate::vf35(State_Migrate *this,int param_2)
 void __thiscall gaia::State_Migrate::vf40(State_Migrate *this)
 
 {
-  SharedStr_Assign(*(undefined4 *)(this + 0x1c));
+  SharedStr_Assign((this->base).field_1c);
   SharedStr_Assign(&DAT_00f2cc64);
   return;
 }
@@ -8683,14 +8725,14 @@ State * __thiscall gaia::State::vf00(State *this,byte param_2)
 {
   LONG LVar1;
   
-  *(undefined ***)this = vftable;
-  if (*(int *)(this + 0x1c) != 0) {
-    LVar1 = InterlockedDecrement((LONG *)(*(int *)(this + 0x1c) + -4));
+  (this->base).base.base.vftable = vftable;
+  if (this->field_1c != (void *)0x0) {
+    LVar1 = InterlockedDecrement((LONG *)((int)this->field_1c + -4));
     if (LVar1 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0x1c) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)this->field_1c + -4,DAT_011e86d8);
     }
   }
-  Adept::AICoreObject::ctor_dtor((AICoreObject *)this);
+  Adept::AICoreObject::ctor_dtor(&this->base);
   if ((param_2 & 1) != 0) {
     Mem_FreeOrRelease(this,DAT_011e86d8);
   }
@@ -8729,13 +8771,15 @@ void __thiscall gaia::MissCineCoreAI::vf4D(MissCineCoreAI *this)
 
 // 005b8280  gaia::MissCineCoreAI::vf31
 
+/* WARNING: Type propagation algorithm not settling */
+
 void __thiscall gaia::MissCineCoreAI::vf31(MissCineCoreAI *this)
 
 {
-  if (this[0xac] != (MissCineCoreAI)0x0) {
-    (**(code **)(*(int *)this + 0x134))();
+  if ((this->base).field_ac != false) {
+    (**(code **)((int)(this->base).base.base.base.base.vftable + 0x134))();
   }
-  AI::vf31((AI *)this);
+  AI::vf31(&this->base);
   return;
 }
 
@@ -9441,6 +9485,8 @@ void Thunk_Copy_DwordRange_B(undefined4 param_1,undefined4 param_2,undefined4 pa
 
 // 005b9100  gaia::MissCineCoreAI::vf7E
 
+/* WARNING: Type propagation algorithm not settling */
+
 void __thiscall gaia::MissCineCoreAI::vf7E(MissCineCoreAI *this)
 
 {
@@ -9455,7 +9501,7 @@ void __thiscall gaia::MissCineCoreAI::vf7E(MissCineCoreAI *this)
   undefined1 auStack_36 [2];
   int local_30;
   int iStack_2c;
-  MissCineCoreAI *local_28;
+  undefined1 *local_28;
   undefined4 local_24;
   int local_20;
   uint local_1c;
@@ -9468,8 +9514,8 @@ void __thiscall gaia::MissCineCoreAI::vf7E(MissCineCoreAI *this)
   local_14 = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_36 + -10);
   ExceptionList = &local_14;
-  puVar8 = *(uint **)(this + 0x1a0);
-  if (puVar8 != *(uint **)(this + 0x1a4)) {
+  puVar8 = this->vec_1a0;
+  if (puVar8 != this->vec_1a4) {
     do {
       local_20 = (&g_HandleTable)[(*puVar8 & 0xffff) * 2];
       local_1c = (&g_HandleTable_check)[(*puVar8 & 0xffff) * 2];
@@ -9481,7 +9527,7 @@ void __thiscall gaia::MissCineCoreAI::vf7E(MissCineCoreAI *this)
       }
       local_30 = 0;
       local_c = 0;
-      piVar3 = (int *)(**(code **)(*(int *)this + 0x20))(uVar2);
+      piVar3 = (int *)(**(code **)((int)(this->base).base.base.base.base.vftable + 0x20))(uVar2);
       if ((local_30 != 0) && (LVar4 = InterlockedDecrement((LONG *)(local_30 + -4)), LVar4 == 0)) {
         Mem_FreeOrRelease(local_30 + -4,DAT_011e86d8);
       }
@@ -9497,9 +9543,9 @@ void __thiscall gaia::MissCineCoreAI::vf7E(MissCineCoreAI *this)
         Mem_FreeOrRelease(local_30 + -4,DAT_011e86d8);
       }
       puVar8 = puVar8 + 1;
-    } while (puVar8 != *(uint **)(this + 0x1a4));
+    } while (puVar8 != this->vec_1a4);
   }
-  local_28 = this + 0xcc;
+  local_28 = &(this->base).field_0xcc;
   local_24 = 0;
   Cache_ReclaimStaleNodes();
   piVar3 = (int *)Cache_FindNextEntry();
@@ -9510,7 +9556,7 @@ void __thiscall gaia::MissCineCoreAI::vf7E(MissCineCoreAI *this)
     if (cVar1 == '\0') {
       iStack_2c = 0;
       local_c = 1;
-      piVar5 = (int *)(**(code **)(*(int *)this + 0x20))();
+      piVar5 = (int *)(**(code **)((int)(this->base).base.base.base.base.vftable + 0x20))();
       if ((iStack_2c != 0) && (LVar4 = InterlockedDecrement((LONG *)(iStack_2c + -4)), LVar4 == 0))
       {
         Mem_FreeOrRelease(iStack_2c + -4,DAT_011e86d8);
@@ -9549,7 +9595,7 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
   int iVar3;
   int *piVar4;
   undefined4 local_6644;
-  ParamErrorBase *pPStack_6640;
+  undefined1 *puStack_6640;
   undefined4 uStack_663c;
   undefined **local_6638;
   void *local_6634;
@@ -9569,8 +9615,8 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
   local_6644 = this;
   pPStack_18 = this;
   Queue_DrainAndRelease(DAT_01106d90 ^ (int)register0x00000010 - 0x6650U);
-  piVar4 = *(int **)(this + 0x17c);
-  if (piVar4 != *(int **)(this + 0x180)) {
+  piVar4 = this->field_17c;
+  if (piVar4 != this->field_180) {
     do {
       if ((*piVar4 != DAT_01277b08) || (piVar4[1] != DAT_01277b0c)) {
         local_6638 = vftable;
@@ -9590,9 +9636,9 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
             return;
           }
         }
-        List_RebuildFromIterator(local_6644 + 0xcc);
+        List_RebuildFromIterator(&local_6644->field_0xcc);
         (**(code **)(*piVar2 + 0x1c))();
-        pPStack_6640 = local_6644 + 0xcc;
+        puStack_6640 = &local_6644->field_0xcc;
         uStack_663c = 0;
         Cache_ReclaimStaleNodes();
         piVar2 = (int *)Cache_FindNextEntry();
@@ -9612,7 +9658,7 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
         this = local_6644;
       }
       piVar4 = piVar4 + 2;
-    } while (piVar4 != *(int **)(this + 0x180));
+    } while (piVar4 != this->field_180);
   }
   ExceptionList = local_14;
   __security_check_cookie(local_1c ^ (uint)&local_6644);
@@ -9710,7 +9756,8 @@ void __thiscall gaia::MissCineCoreAI::vf02(MissCineCoreAI *this,int *param_2,int
   int *piVar4;
   int *piVar5;
   int iVar6;
-  uint *puVar7;
+  void *pvVar7;
+  uint *puVar8;
   undefined4 uStack_2c;
   undefined1 auStack_1c [4];
   int *piStack_18;
@@ -9721,24 +9768,24 @@ void __thiscall gaia::MissCineCoreAI::vf02(MissCineCoreAI *this,int *param_2,int
   iVar6 = param_3;
   piVar4 = param_2;
   uStack_2c = param_3;
-  AI::vf02((AI *)this,param_2);
+  AI::vf02(&this->base,param_2);
   if (*(int *)(iVar6 + 0xc) < 1) {
-    if (*(int *)(this + 0x17c) == 0) {
+    if (this->vec_17c == (void *)0x0) {
       param_2 = (int *)0x0;
     }
     else {
-      param_2 = (int *)(*(int *)(this + 0x180) - *(int *)(this + 0x17c) >> 3 & 0xffff);
+      param_2 = (int *)((int)this->vec_180 - (int)this->vec_17c >> 3 & 0xffff);
     }
     uStack_2c = 2;
     (**(code **)(*piVar4 + 0x1c))(&param_2);
-    iVar6 = *(int *)(this + 0x17c);
-    if (iVar6 != *(int *)(this + 0x180)) {
+    pvVar7 = this->vec_17c;
+    if (pvVar7 != this->vec_180) {
       do {
-        (**(code **)(*piVar4 + 0x1c))(iVar6,8);
-        iVar6 = iVar6 + 8;
-      } while (iVar6 != *(int *)(this + 0x180));
+        (**(code **)(*piVar4 + 0x1c))(pvVar7,8);
+        pvVar7 = (void *)((int)pvVar7 + 8);
+      } while (pvVar7 != this->vec_180);
     }
-    uStack_4 = (uint)*(ushort *)(this + 0x1b4);
+    uStack_4 = (uint)(ushort)this->field_1b4;
     (**(code **)(*piVar4 + 0x1c))(&uStack_4,2);
     List_InitIteratorFromHead(auStack_1c);
     piVar3 = piStack_18;
@@ -9771,34 +9818,34 @@ void __thiscall gaia::MissCineCoreAI::vf02(MissCineCoreAI *this,int *param_2,int
         }
       }
     }
-    if (*(int *)(this + 0x1a0) == 0) {
+    if (this->vec_1a0 == (void *)0x0) {
       uStack_2c = 0;
     }
     else {
-      uStack_2c = *(int *)(this + 0x1a4) - *(int *)(this + 0x1a0) >> 2 & 0xffff;
+      uStack_2c = (int)this->vec_1a4 - (int)this->vec_1a0 >> 2 & 0xffff;
     }
     (**(code **)(*piVar4 + 0x1c))(&uStack_2c,2);
-    puVar7 = *(uint **)(this + 0x1a0);
-    if (puVar7 != *(uint **)(this + 0x1a4)) {
+    puVar8 = this->vec_1a0;
+    if (puVar8 != this->vec_1a4) {
       do {
-        uStack_2c = (&g_HandleTable)[(*puVar7 & 0xffff) * 2];
+        uStack_2c = (&g_HandleTable)[(*puVar8 & 0xffff) * 2];
         Serialize_WriteRange(piVar4,uStack_10);
-        puVar7 = puVar7 + 1;
-      } while (puVar7 != *(uint **)(this + 0x1a4));
+        puVar8 = puVar8 + 1;
+      } while (puVar8 != this->vec_1a4);
     }
-    if (*(int *)(this + 400) == 0) {
+    if (this->vec_190 == (void *)0x0) {
       piStack_14 = (int *)0x0;
     }
     else {
-      piStack_14 = (int *)(*(int *)(this + 0x194) - *(int *)(this + 400) >> 3 & 0xffff);
+      piStack_14 = (int *)((int)this->vec_194 - (int)this->vec_190 >> 3 & 0xffff);
     }
     (**(code **)(*piVar4 + 0x1c))(&piStack_14,2);
-    iVar6 = *(int *)(this + 400);
-    if (iVar6 != *(int *)(this + 0x194)) {
+    pvVar7 = this->vec_190;
+    if (pvVar7 != this->vec_194) {
       do {
-        (**(code **)(*piVar4 + 0x1c))(iVar6,8);
-        iVar6 = iVar6 + 8;
-      } while (iVar6 != *(int *)(this + 0x194));
+        (**(code **)(*piVar4 + 0x1c))(pvVar7,8);
+        pvVar7 = (void *)((int)pvVar7 + 8);
+      } while (pvVar7 != this->vec_194);
     }
     if (*(char *)(DAT_0126de9c + 0x20) != '\0') {
       Obj_SerializeFields(piVar4);
@@ -10710,20 +10757,21 @@ void __thiscall
 gaia::MissCineCoreAI::vf01(MissCineCoreAI *this,int *param_2,undefined4 param_3,uint param_4)
 
 {
-  code *pcVar1;
-  undefined4 uVar2;
-  undefined4 *puVar3;
+  void *pvVar1;
+  code *pcVar2;
+  undefined4 uVar3;
   undefined4 *puVar4;
-  LONG LVar5;
-  int iVar6;
-  int *piVar7;
+  undefined4 *puVar5;
+  LONG LVar6;
+  int iVar7;
+  int *piVar8;
   ushort unaff_BX;
   MissCineCoreAI *unaff_ESI;
-  int iVar8;
-  ParamErrorBase *pPVar9;
+  int iVar9;
+  ParamErrorBase *pPVar10;
   uint unaff_EDI;
-  uint uVar10;
-  MissCineCoreAI **ppMVar11;
+  uint uVar11;
+  MissCineCoreAI **ppMVar12;
   uint uStack_6664;
   undefined4 uStack_6660;
   undefined4 uStack_664c;
@@ -10749,54 +10797,54 @@ gaia::MissCineCoreAI::vf01(MissCineCoreAI *this,int *param_2,undefined4 param_3,
   uStack_6664 = param_4;
   local_6634 = param_4;
   local_6640 = this;
-  uVar2 = Table_FindIndexBinary(param_3,DAT_01279d78);
-  AI::vf01((AI *)this,param_2,uVar2);
+  uVar3 = Table_FindIndexBinary(param_3,DAT_01279d78);
+  AI::vf01(&this->base,param_2,uVar3);
   if (*(int *)(param_4 + 0xc) < 1) {
     uStack_6664 = 2;
-    ppMVar11 = &local_6648;
+    ppMVar12 = &local_6648;
     local_6648 = (MissCineCoreAI *)0x0;
     (**(code **)(*param_2 + 0x18))();
-    iVar8 = 0;
+    iVar9 = 0;
     if (unaff_BX != 0) {
       do {
         uStack_6644 = 0;
         local_6640 = (MissCineCoreAI *)0x0;
         (**(code **)(*param_2 + 0x18))(&uStack_6644,8);
         Vec8_PushBack(&uStack_6644);
-        iVar8 = iVar8 + 1;
-      } while (iVar8 < (int)(uint)unaff_BX);
+        iVar9 = iVar9 + 1;
+      } while (iVar9 < (int)(uint)unaff_BX);
       this = local_6648;
     }
-    uVar10 = 2;
+    uVar11 = 2;
     (**(code **)(*param_2 + 0x18))((int)register0x00000010 + -0x6650);
-    iVar8 = 0;
+    iVar9 = 0;
     if ((short)unaff_ESI != 0) {
       do {
         unaff_EDI = 0;
         uStack_14 = 0;
         Stream_ReadWString(param_2,(int)register0x00000010 + -0x665c);
         (**(code **)(*param_2 + 0x18))(&uStack_664c,4);
-        puVar3 = (undefined4 *)SmartPtr_AssignFromRef((int)register0x00000010 + -0x665c,uStack_664c)
+        puVar4 = (undefined4 *)SmartPtr_AssignFromRef((int)register0x00000010 + -0x665c,uStack_664c)
         ;
         uStack_14 = CONCAT31(uStack_14._1_3_,1);
-        puVar4 = (undefined4 *)Map_FindOrInsertWString((int)register0x00000010 + -0x665c);
-        *puVar4 = *puVar3;
-        if ((puVar4[1] != 0) && (LVar5 = InterlockedDecrement((LONG *)(puVar4[1] + -4)), LVar5 == 0)
+        puVar5 = (undefined4 *)Map_FindOrInsertWString((int)register0x00000010 + -0x665c);
+        *puVar5 = *puVar4;
+        if ((puVar5[1] != 0) && (LVar6 = InterlockedDecrement((LONG *)(puVar5[1] + -4)), LVar6 == 0)
            ) {
-          Mem_FreeOrRelease(puVar4[1] + -4,DAT_011e86d8);
+          Mem_FreeOrRelease(puVar5[1] + -4,DAT_011e86d8);
         }
-        iVar6 = puVar3[1];
-        puVar4[1] = iVar6;
-        if (iVar6 != 0) {
-          InterlockedIncrement((LONG *)(iVar6 + -4));
+        iVar7 = puVar4[1];
+        puVar5[1] = iVar7;
+        if (iVar7 != 0) {
+          InterlockedIncrement((LONG *)(iVar7 + -4));
         }
         if ((local_663c != (void *)0x0) &&
-           (LVar5 = InterlockedDecrement((LONG *)((int)local_663c + -4)), LVar5 == 0)) {
+           (LVar6 = InterlockedDecrement((LONG *)((int)local_663c + -4)), LVar6 == 0)) {
           Mem_FreeOrRelease((int)local_663c + -4,DAT_011e86d8);
         }
         uStack_14 = 0xffffffff;
-        iVar8 = iVar8 + 1;
-      } while (iVar8 < (int)((uint)unaff_ESI & 0xffff));
+        iVar9 = iVar9 + 1;
+      } while (iVar9 < (int)((uint)unaff_ESI & 0xffff));
       this = (MissCineCoreAI *)0x0;
     }
     (**(code **)(*param_2 + 0x18))((int)register0x00000010 + -0x6654,2);
@@ -10810,40 +10858,40 @@ gaia::MissCineCoreAI::vf01(MissCineCoreAI *this,int *param_2,undefined4 param_3,
         local_6634 = 0;
         Class_ResetFlags();
         uStack_1c = 3;
-        iVar8 = Serial_CreateObjectFromClass(param_2,&local_6640,4,DAT_01279cbc);
+        iVar9 = Serial_CreateObjectFromClass(param_2,&local_6640,4,DAT_01279cbc);
         if (0 < (int)local_6634) {
           Stub_ReturnVoid();
-          iVar6 = Stub_ReturnZero_004811c0(L"failed load, check spew log");
-          if (iVar6 != 0) {
-            pcVar1 = (code *)swi(3);
-            (*pcVar1)();
+          iVar7 = Stub_ReturnZero_004811c0(L"failed load, check spew log");
+          if (iVar7 != 0) {
+            pcVar2 = (code *)swi(3);
+            (*pcVar2)();
             return;
           }
         }
-        if (iVar8 == 0) {
+        if (iVar9 == 0) {
           uStack_6660 = (ParamErrorBase *)0x0;
         }
         else {
-          uStack_6660 = *(ParamErrorBase **)(iVar8 + 4);
+          uStack_6660 = *(ParamErrorBase **)(iVar9 + 4);
         }
-        iVar8 = *(int *)(this + 0x1a0);
-        if ((iVar8 == 0) ||
-           ((uint)(*(int *)(this + 0x1a8) - iVar8 >> 2) <=
-            (uint)(*(int *)(this + 0x1a4) - iVar8 >> 2))) {
-          String_AppendChecked(*(undefined4 *)(this + 0x1a4),1,&uStack_6660);
+        pvVar1 = this->vec_1a0;
+        if ((pvVar1 == (void *)0x0) ||
+           ((uint)((int)(this->field_1a8 - (int)pvVar1) >> 2) <=
+            (uint)((int)this->vec_1a4 - (int)pvVar1 >> 2))) {
+          String_AppendChecked(this->vec_1a4,1,&uStack_6660);
         }
         else {
-          iVar8 = *(int *)(this + 0x1a4);
-          Struct_CopyWithOffset(iVar8,1,&uStack_6660,this + 0x19c,uStack_664c,0);
-          *(int *)(this + 0x1a4) = iVar8 + 4;
+          pvVar1 = this->vec_1a4;
+          Struct_CopyWithOffset(pvVar1,1,&uStack_6660,&this->field_0x19c,uStack_664c,0);
+          this->vec_1a4 = (void *)((int)pvVar1 + 4);
         }
         uStack_1c = 0xffffffff;
         local_6640 = (MissCineCoreAI *)Connect::ParamErrorBase::vftable;
         if (local_663c != (void *)0x0) {
-          iVar8 = (int)local_663c + -4;
+          iVar9 = (int)local_663c + -4;
           _eh_vector_destructor_iterator_
                     (local_663c,4,*(int *)((int)local_663c + -4),StrBuf_Release);
-          Mem_FreeOrRelease(iVar8,DAT_011e86d8);
+          Mem_FreeOrRelease(iVar9,DAT_011e86d8);
         }
         uStack_6664 = uStack_6664 + 1;
       } while ((int)uStack_6664 < (int)(unaff_EDI & 0xffff));
@@ -10851,49 +10899,50 @@ gaia::MissCineCoreAI::vf01(MissCineCoreAI *this,int *param_2,undefined4 param_3,
     }
     uStack_6664 = 0;
     (**(code **)(*param_2 + 0x18))(&uStack_6664,2);
-    Vec_Reserve8(uVar10 & 0xffff);
+    Vec_Reserve8(uVar11 & 0xffff);
     uStack_6664 = 0;
-    if ((short)uVar10 != 0) {
+    if ((short)uVar11 != 0) {
       do {
         uStack_664c = 0;
         (**(code **)(*param_2 + 0x18))((int)register0x00000010 + -0x6650,8);
-        iVar8 = *(int *)(this + 400);
-        if ((iVar8 == 0) ||
-           ((uint)(*(int *)(this + 0x198) - iVar8 >> 3) <=
-            (uint)(*(int *)(this + 0x194) - iVar8 >> 3))) {
-          Vec_InsertGrow8(*(undefined4 *)(this + 0x194),1,(int)register0x00000010 + -0x6658);
+        pvVar1 = this->vec_190;
+        if ((pvVar1 == (void *)0x0) ||
+           ((uint)((int)(this->field_198 - (int)pvVar1) >> 3) <=
+            (uint)((int)this->vec_194 - (int)pvVar1 >> 3))) {
+          Vec_InsertGrow8(this->vec_194,1,(int)register0x00000010 + -0x6658);
         }
         else {
-          iVar8 = *(int *)(this + 0x194);
+          pvVar1 = this->vec_194;
           uStack_6664 = uStack_6664 & 0xffffff00;
           Mem_CopyPairsN_0058d540
-                    (iVar8,1,(int)register0x00000010 + -0x6658,this + 0x18c,unaff_EDI,uStack_6664);
-          *(int *)(this + 0x194) = iVar8 + 8;
+                    (pvVar1,1,(int)register0x00000010 + -0x6658,&this->field_0x18c,unaff_EDI,
+                     uStack_6664);
+          this->vec_194 = (void *)((int)pvVar1 + 8);
         }
-        piVar7 = (int *)IO_ConstructStreamAndCall
+        piVar8 = (int *)IO_ConstructStreamAndCall
                                   ((int)register0x00000010 + -0x6658,unaff_EDI,4,DAT_01279cb8);
-        Vec4_InsertRange(ppMVar11[0x69],piVar7[4],piVar7[5],unaff_EDI);
-        if (piVar7[4] != piVar7[5]) {
-          piVar7[5] = piVar7[4];
+        Vec4_InsertRange(ppMVar12[0x69],piVar8[4],piVar8[5],unaff_EDI);
+        if (piVar8[4] != piVar8[5]) {
+          piVar8[5] = piVar8[4];
         }
-        (**(code **)(*piVar7 + 0x1c))();
+        (**(code **)(*piVar8 + 0x1c))();
         uStack_6664 = uStack_6664 + 1;
-      } while ((int)uStack_6664 < (int)(uVar10 & 0xffff));
+      } while ((int)uStack_6664 < (int)(uVar11 & 0xffff));
     }
-    pPVar9 = uStack_6660;
+    pPVar10 = uStack_6660;
     if (*(char *)(DAT_0126de9c + 0x20) == '\0') {
       Connect::ParamErrorBase::ctor_dtor(uStack_6660);
     }
     else {
       Serialize_Fields(param_2);
-      iVar8 = 8;
+      iVar9 = 8;
       do {
         Serialize_Fields(param_2);
-        iVar8 = iVar8 + -1;
-      } while (iVar8 != 0);
-      pPVar9 = uStack_6660;
+        iVar9 = iVar9 + -1;
+      } while (iVar9 != 0);
+      pPVar10 = uStack_6660;
     }
-    (**(code **)(*(int *)pPVar9 + 0x1f8))();
+    (**(code **)((int)pPVar10->vftable + 0x1f8))();
   }
   ExceptionList = local_c;
   __security_check_cookie(local_10 ^ (uint)&uStack_664c);
@@ -10969,11 +11018,13 @@ void Obj_DestroyDelete(void)
 
 // 005bae80  gaia::MissCineCoreAI::ctor_dtor
 
+/* WARNING: Type propagation algorithm not settling */
+
 MissCineCoreAI * __thiscall gaia::MissCineCoreAI::ctor_dtor(MissCineCoreAI *this,undefined4 param_2)
 
 {
   uint uVar1;
-  int iVar2;
+  void *pvVar2;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
@@ -10984,33 +11035,33 @@ MissCineCoreAI * __thiscall gaia::MissCineCoreAI::ctor_dtor(MissCineCoreAI *this
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -0xe);
   ExceptionList = &local_c;
-  AI::ctor_dtor((AI *)this,param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x17c) = 0;
-  *(undefined4 *)(this + 0x180) = 0;
-  *(undefined4 *)(this + 0x184) = 0;
-  *(undefined4 *)(this + 0x188) = 0;
-  *(undefined4 *)(this + 400) = 0;
-  *(undefined4 *)(this + 0x194) = 0;
-  *(undefined4 *)(this + 0x198) = 0;
-  *(undefined4 *)(this + 0x1a0) = 0;
-  *(undefined4 *)(this + 0x1a4) = 0;
-  *(undefined4 *)(this + 0x1a8) = 0;
+  AI::ctor_dtor(&this->base,param_2);
+  (this->base).base.base.base.base.vftable = vftable;
+  this->vec_17c = (void *)0x0;
+  this->vec_180 = (void *)0x0;
+  this->field_184 = 0;
+  this->field_188 = 0;
+  this->vec_190 = (void *)0x0;
+  this->vec_194 = (void *)0x0;
+  this->field_198 = 0;
+  this->vec_1a0 = (void *)0x0;
+  this->vec_1a4 = (void *)0x0;
+  this->field_1a8 = 0;
   local_4 = 3;
-  iVar2 = Ctor_InitTripleHandle(uVar1);
-  *(int *)(this + 0x1b0) = iVar2;
-  *(undefined1 *)(iVar2 + 0x19) = 1;
-  *(int *)(*(int *)(this + 0x1b0) + 4) = *(int *)(this + 0x1b0);
-  *(undefined4 *)*(undefined4 *)(this + 0x1b0) = *(undefined4 *)(this + 0x1b0);
-  *(int *)(*(int *)(this + 0x1b0) + 8) = *(int *)(this + 0x1b0);
-  *(undefined4 *)(this + 0x1b4) = 0;
-  *(undefined4 *)(this + 0x1b8) = 0;
-  *(undefined4 *)(this + 0x1bc) = 0;
+  pvVar2 = (void *)Ctor_InitTripleHandle(uVar1);
+  this->rbtree_1b0 = pvVar2;
+  *(undefined1 *)((int)pvVar2 + 0x19) = 1;
+  *(void **)((int)this->rbtree_1b0 + 4) = this->rbtree_1b0;
+  *(void **)this->rbtree_1b0 = this->rbtree_1b0;
+  *(void **)((int)this->rbtree_1b0 + 8) = this->rbtree_1b0;
+  this->field_1b4 = 0;
+  this->field_1b8 = 0;
+  this->field_1bc = 0;
   local_4._0_1_ = 4;
-  _eh_vector_constructor_iterator_(this + 0x1c0,0x30,8,Class_ZeroInit,FUN_005cd310);
+  _eh_vector_constructor_iterator_(this->array_1c0,0x30,8,Class_ZeroInit,FUN_005cd310);
   local_4._0_1_ = 5;
   Class_ZeroInit();
-  this[0xac] = (MissCineCoreAI)0x1;
+  (this->base).field_ac = true;
   local_4 = CONCAT31(local_4._1_3_,6);
   if (DAT_01279d80 != (int *)0x0) {
     (**(code **)(*DAT_01279d80 + 0x13c))(this);
@@ -11037,6 +11088,7 @@ void __thiscall gaia::MissCineCoreAI::vf3F(void)
 // 005bafc0  gaia::MissCineCoreAI::ctor_dtor
 
 /* WARNING: Removing unreachable block (ram,0x005bb070) */
+/* WARNING: Type propagation algorithm not settling */
 
 void __thiscall gaia::MissCineCoreAI::ctor_dtor(MissCineCoreAI *this)
 
@@ -11056,10 +11108,10 @@ void __thiscall gaia::MissCineCoreAI::ctor_dtor(MissCineCoreAI *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_1a + -0xe);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
-  puVar3 = *(uint **)(this + 0x1a0);
+  (this->base).base.base.base.base.vftable = vftable;
+  puVar3 = this->vec_1a0;
   local_4 = 6;
-  if (puVar3 != *(uint **)(this + 0x1a4)) {
+  if (puVar3 != this->vec_1a4) {
     do {
       local_14 = (int *)(&g_HandleTable)[(*puVar3 & 0xffff) * 2];
       local_10 = (&g_HandleTable_check)[(*puVar3 & 0xffff) * 2];
@@ -11071,40 +11123,40 @@ void __thiscall gaia::MissCineCoreAI::ctor_dtor(MissCineCoreAI *this)
       }
       (**(code **)(*piVar2 + 0x1c))(uVar1);
       puVar3 = puVar3 + 1;
-    } while (puVar3 != *(uint **)(this + 0x1a4));
+    } while (puVar3 != this->vec_1a4);
   }
-  if (*(int *)(this + 0x1a0) != *(int *)(this + 0x1a4)) {
-    *(int *)(this + 0x1a4) = *(int *)(this + 0x1a0);
+  if (this->vec_1a0 != this->vec_1a4) {
+    this->vec_1a4 = this->vec_1a0;
   }
   local_4._0_1_ = 5;
   FUN_005cd310();
   local_4._0_1_ = 4;
-  _eh_vector_destructor_iterator_(this + 0x1c0,0x30,8,FUN_005cd310);
+  _eh_vector_destructor_iterator_(this->array_1c0,0x30,8,FUN_005cd310);
   local_4 = CONCAT31(local_4._1_3_,3);
-  RbTree_EraseRange(auStack_18,**(undefined4 **)(this + 0x1b0),*(undefined4 **)(this + 0x1b0));
-  Mem_FreeOrRelease(*(undefined4 *)(this + 0x1b0),DAT_011e86d8);
-  *(undefined4 *)(this + 0x1b0) = 0;
-  *(undefined4 *)(this + 0x1b4) = 0;
-  if (*(int *)(this + 0x1a0) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x1a0),DAT_011e86d8);
+  RbTree_EraseRange(auStack_18,*(undefined4 *)this->rbtree_1b0,this->rbtree_1b0);
+  Mem_FreeOrRelease(this->rbtree_1b0,DAT_011e86d8);
+  this->rbtree_1b0 = (void *)0x0;
+  this->field_1b4 = 0;
+  if (this->vec_1a0 != (void *)0x0) {
+    Mem_FreeOrRelease(this->vec_1a0,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x1a0) = 0;
-  *(undefined4 *)(this + 0x1a4) = 0;
-  *(undefined4 *)(this + 0x1a8) = 0;
-  if (*(int *)(this + 400) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 400),DAT_011e86d8);
+  this->vec_1a0 = (void *)0x0;
+  this->vec_1a4 = (void *)0x0;
+  this->field_1a8 = 0;
+  if (this->vec_190 != (void *)0x0) {
+    Mem_FreeOrRelease(this->vec_190,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 400) = 0;
-  *(undefined4 *)(this + 0x194) = 0;
-  *(undefined4 *)(this + 0x198) = 0;
-  if (*(int *)(this + 0x17c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x17c),DAT_011e86d8);
+  this->vec_190 = (void *)0x0;
+  this->vec_194 = (void *)0x0;
+  this->field_198 = 0;
+  if (this->vec_17c != (void *)0x0) {
+    Mem_FreeOrRelease(this->vec_17c,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x17c) = 0;
-  *(undefined4 *)(this + 0x180) = 0;
-  *(undefined4 *)(this + 0x184) = 0;
+  this->vec_17c = (void *)0x0;
+  this->vec_180 = (void *)0x0;
+  this->field_184 = 0;
   local_4 = 0xffffffff;
-  AI::ctor_dtor((AI *)this);
+  AI::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -11395,41 +11447,45 @@ undefined4 Guard_LockedFindHandle(undefined4 param_1)
 
 // 005bbb90  gaia::WorldAI::vf02
 
+/* WARNING: Type propagation algorithm not settling */
+
 void __thiscall gaia::WorldAI::vf02(WorldAI *this,int *param_2,int param_3)
 
 {
   int *piVar1;
-  int iVar2;
+  void *pvVar2;
+  int iVar3;
   undefined4 unaff_retaddr;
   
-  iVar2 = param_3;
+  iVar3 = param_3;
   piVar1 = param_2;
-  AI::vf02((AI *)this,param_2,param_3);
-  if (*(int *)(iVar2 + 0xc) < 1) {
-    if (*(int *)(this + 0x200) == 0) {
+  AI::vf02(&this->base,param_2,param_3);
+  if (*(int *)(iVar3 + 0xc) < 1) {
+    if (this->vec_200_begin == (void *)0x0) {
       param_2 = (int *)0x0;
     }
     else {
-      param_2 = (int *)(*(int *)(this + 0x204) - *(int *)(this + 0x200) >> 2 & 0xffff);
+      param_2 = (int *)((int)this->vec_204_end - (int)this->vec_200_begin >> 2 & 0xffff);
     }
     (**(code **)(*piVar1 + 0x1c))(&param_2,2);
-    iVar2 = *(int *)(this + 0x200);
-    if (iVar2 != *(int *)(this + 0x204)) {
+    pvVar2 = this->vec_200_begin;
+    if (pvVar2 != this->vec_204_end) {
       do {
         Serialize_WriteRange(piVar1,unaff_retaddr);
-        iVar2 = iVar2 + 4;
-      } while (iVar2 != *(int *)(this + 0x204));
+        pvVar2 = (void *)((int)pvVar2 + 4);
+      } while (pvVar2 != this->vec_204_end);
     }
     if (*(char *)(DAT_0126de9c + 0x20) != '\0') {
       Obj_SerializeFields(piVar1);
-      iVar2 = 8;
+      iVar3 = 8;
       do {
         Obj_SerializeFields(piVar1);
-        iVar2 = iVar2 + -1;
-      } while (iVar2 != 0);
+        iVar3 = iVar3 + -1;
+      } while (iVar3 != 0);
     }
     if (DAT_012790c4 != 0) {
-      *(undefined4 *)(DAT_012790c4 + 0xd8) = *(undefined4 *)(this + 4);
+      *(undefined4 *)(DAT_012790c4 + 0xd8) =
+           *(undefined4 *)&(this->base).base.base.base.base.field_0x4;
     }
   }
   return;
@@ -11535,15 +11591,13 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
   undefined4 *puVar7;
   uint uVar8;
   undefined4 uStack_6654;
-  ParamErrorBase *pPStack_6650;
+  undefined1 *puStack_6650;
   undefined4 uStack_664c;
   int local_6648;
   int local_6644;
   int local_6640;
   int local_663c;
-  undefined **local_6638;
-  void *pvStack_6634;
-  int local_662c;
+  ParamErrorBase local_6638 [12];
   uint local_1c;
   ParamErrorBase *pPStack_18;
   void *local_14;
@@ -11568,10 +11622,10 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
   local_663c = *(int *)(iVar4 + 0x84);
   pPStack_18 = this;
   if (((local_6640 != DAT_01277b08) || (local_663c != DAT_01277b0c)) && (DAT_0153b258 == 0)) {
-    ctor_dtor((ParamErrorBase *)&local_6638,DAT_01106d90 ^ (int)register0x00000010 - 0x6660U);
+    ctor_dtor(local_6638,DAT_01106d90 ^ (uint)&local_6638[-1].field_0x822);
     local_c = 0;
-    piVar3 = (int *)IO_ConstructStreamAndCall(&local_6640,&local_6638,4,DAT_01279d70);
-    if (0 < local_662c) {
+    piVar3 = (int *)IO_ConstructStreamAndCall(&local_6640,local_6638,4,DAT_01279d70);
+    if (0 < local_6638[0].field_0c) {
       Stub_ReturnVoid();
       iVar4 = Stub_ReturnZero_004811c0(L"failed load or save, check spew log");
       if (iVar4 != 0) {
@@ -11581,10 +11635,10 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
       }
     }
     Queue_DrainAndRelease();
-    List_RebuildFromIterator(this + 0xcc);
+    List_RebuildFromIterator(&this->field_0xcc);
     (**(code **)(*piVar3 + 0x1c))();
     uStack_664c = 0;
-    pPStack_6650 = this + 0xcc;
+    puStack_6650 = &this->field_0xcc;
     Cache_ReclaimStaleNodes();
     piVar3 = (int *)Cache_FindNextEntry();
     while (piVar3 != (int *)0x0) {
@@ -11595,7 +11649,7 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
       if (cVar2 == '\0') {
         uStack_6654 = 0;
         local_c = CONCAT31(local_c._1_3_,1);
-        piVar5 = (int *)(**(code **)(*(int *)this + 0x20))();
+        piVar5 = (int *)(**(code **)((int)this->vftable + 0x20))();
         if ((uStack_6654 != 0) &&
            (LVar6 = InterlockedDecrement((LONG *)(uStack_6654 + -4)), LVar6 == 0)) {
           Mem_FreeOrRelease(uStack_6654 + -4,DAT_011e86d8);
@@ -11617,11 +11671,12 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
       piVar3 = (int *)Cache_FindNextEntry();
     }
     local_c = 0xffffffff;
-    local_6638 = vftable;
-    if (pvStack_6634 != (void *)0x0) {
+    local_6638[0].vftable = vftable;
+    if (local_6638[0].field_04 != (void *)0x0) {
       _eh_vector_destructor_iterator_
-                (pvStack_6634,4,*(int *)((int)pvStack_6634 + -4),StrBuf_Release);
-      Mem_FreeOrRelease((int)pvStack_6634 + -4,DAT_011e86d8);
+                (local_6638[0].field_04,4,*(int *)((int)local_6638[0].field_04 + -4),StrBuf_Release)
+      ;
+      Mem_FreeOrRelease((int)local_6638[0].field_04 + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_14;
@@ -11771,11 +11826,12 @@ undefined4 Cache_ContainsEntry(int param_1)
 // 005bc450  gaia::WorldAI::ctor_dtor
 
 /* WARNING: Removing unreachable block (ram,0x005bc530) */
+/* WARNING: Type propagation algorithm not settling */
 
 void __thiscall gaia::WorldAI::ctor_dtor(WorldAI *this)
 
 {
-  int iVar1;
+  void *pvVar1;
   undefined4 *puVar2;
   uint uVar3;
   int *piVar4;
@@ -11790,19 +11846,19 @@ void __thiscall gaia::WorldAI::ctor_dtor(WorldAI *this)
   local_c = ExceptionList;
   uVar3 = DAT_01106d90 ^ (uint)(auStack_16 + -0x12);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.base.base.base.vftable = vftable;
   local_4 = 10;
   if (DAT_012790c4 != 0) {
     *(undefined4 *)(DAT_012790c4 + 0xd8) = 0;
   }
   DAT_01279d80 = 0;
-  iVar1 = *(int *)(this + 0x3c0);
-  if (iVar1 != 0) {
+  pvVar1 = this->field_3c0;
+  if (pvVar1 != (void *)0x0) {
     Global_FreeBuffer(uVar3);
-    Mem_FreeOrRelease(iVar1,DAT_011e86d8);
+    Mem_FreeOrRelease(pvVar1,DAT_011e86d8);
   }
-  puVar5 = *(uint **)(this + 0x200);
-  if (puVar5 != *(uint **)(this + 0x204)) {
+  puVar5 = this->vec_200_begin;
+  if (puVar5 != this->vec_204_end) {
     do {
       piVar4 = (int *)(&g_HandleTable)[(*puVar5 & 0xffff) * 2];
       if ((&g_HandleTable_check)[(*puVar5 & 0xffff) * 2] != *puVar5) {
@@ -11810,48 +11866,48 @@ void __thiscall gaia::WorldAI::ctor_dtor(WorldAI *this)
       }
       (**(code **)(*piVar4 + 0x1c))();
       puVar5 = puVar5 + 1;
-    } while (puVar5 != *(uint **)(this + 0x204));
+    } while (puVar5 != this->vec_204_end);
   }
-  if (*(int *)(this + 0x200) != *(int *)(this + 0x204)) {
-    *(int *)(this + 0x204) = *(int *)(this + 0x200);
+  if (this->vec_200_begin != this->vec_204_end) {
+    this->vec_204_end = this->vec_200_begin;
   }
   local_4._0_1_ = 9;
   FUN_005cd310();
   local_4 = CONCAT31(local_4._1_3_,8);
-  _eh_vector_destructor_iterator_(this + 0x210,0x30,8,FUN_005cd310);
-  if (*(int *)(this + 0x200) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x200),DAT_011e86d8);
+  _eh_vector_destructor_iterator_(this->field_210,0x30,8,FUN_005cd310);
+  if (this->vec_200_begin != (void *)0x0) {
+    Mem_FreeOrRelease(this->vec_200_begin,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x200) = 0;
-  *(undefined4 *)(this + 0x204) = 0;
-  *(undefined4 *)(this + 0x208) = 0;
-  puVar6 = *(undefined4 **)(this + 0x1e8);
+  this->vec_200_begin = (void *)0x0;
+  this->vec_204_end = (void *)0x0;
+  this->vec_208_cap = (void *)0x0;
+  puVar6 = this->vec_1e8_begin;
   local_4._0_1_ = 6;
   if (puVar6 != (undefined4 *)0x0) {
-    puVar2 = *(undefined4 **)(this + 0x1ec);
+    puVar2 = this->vec_1ec_end;
     for (; puVar6 != puVar2; puVar6 = puVar6 + 9) {
       (**(code **)*puVar6)(0);
     }
-    Mem_FreeOrRelease(*(undefined4 *)(this + 0x1e8),DAT_011e86d8);
+    Mem_FreeOrRelease(this->vec_1e8_begin,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x1e8) = 0;
-  *(undefined4 *)(this + 0x1ec) = 0;
-  *(undefined4 *)(this + 0x1f0) = 0;
-  puVar6 = *(undefined4 **)(this + 0x1d0);
+  this->vec_1e8_begin = (void *)0x0;
+  this->vec_1ec_end = (void *)0x0;
+  this->vec_1f0_cap = (void *)0x0;
+  puVar6 = this->vec_1d0_begin;
   local_4._0_1_ = 5;
   if (puVar6 != (undefined4 *)0x0) {
-    puVar2 = *(undefined4 **)(this + 0x1d4);
+    puVar2 = this->vec_1d4_end;
     if (puVar6 != puVar2) {
       do {
         (**(code **)*puVar6)(0);
         puVar6 = puVar6 + 9;
       } while (puVar6 != puVar2);
     }
-    Mem_FreeOrRelease(*(undefined4 *)(this + 0x1d0),DAT_011e86d8);
+    Mem_FreeOrRelease(this->vec_1d0_begin,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x1d0) = 0;
-  *(undefined4 *)(this + 0x1d4) = 0;
-  *(undefined4 *)(this + 0x1d8) = 0;
+  this->vec_1d0_begin = (void *)0x0;
+  this->vec_1d4_end = (void *)0x0;
+  this->vec_1d8_cap = (void *)0x0;
   local_4._0_1_ = 4;
   Node_UnlinkAndDelete();
   local_4._0_1_ = 3;
@@ -11863,7 +11919,7 @@ void __thiscall gaia::WorldAI::ctor_dtor(WorldAI *this)
   local_4 = (uint)local_4._1_3_ << 8;
   Node_UnlinkAndDelete();
   local_4 = 0xffffffff;
-  AI::ctor_dtor((AI *)this);
+  AI::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -11897,10 +11953,10 @@ void __thiscall gaia::WorldAI::vf1D(WorldAI *this,int param_2)
 {
   short sVar1;
   uint uVar2;
-  int iVar3;
+  void *pvVar3;
   undefined1 auStackY_cc [128];
   undefined **local_30;
-  undefined4 local_2c;
+  void *local_2c;
   short local_14;
   void *local_c;
   undefined1 *puStack_8;
@@ -11911,26 +11967,26 @@ void __thiscall gaia::WorldAI::vf1D(WorldAI *this,int param_2)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStackY_cc + 0x8c);
   ExceptionList = &local_c;
-  iVar3 = *(int *)(this + 0x1e8);
+  pvVar3 = this->vec_1e8_begin;
   sVar1 = *(short *)(param_2 + 0x10);
-  if (iVar3 != *(int *)(this + 0x1ec)) {
+  if (pvVar3 != this->vec_1ec_end) {
     do {
       local_30 = AIMap_PositionInfo::vftable;
       Class_SetHandle(0xff);
-      local_2c = 0;
-      std::bad_alloc::ctor_dtor(iVar3);
+      local_2c = (void *)0x0;
+      std::bad_alloc::ctor_dtor(pvVar3);
       local_4 = 0;
       if (local_14 == sVar1) {
-        Vector_PopBack0x24(&param_2,iVar3);
+        Vector_PopBack0x24(&param_2,pvVar3);
         local_4 = 0xffffffff;
         AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)&local_30,uVar2);
         ExceptionList = local_c;
         return;
       }
-      iVar3 = iVar3 + 0x24;
+      pvVar3 = (void *)((int)pvVar3 + 0x24);
       local_4 = 0xffffffff;
       AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)&local_30,uVar2);
-    } while (iVar3 != *(int *)(this + 0x1ec));
+    } while (pvVar3 != this->vec_1ec_end);
   }
   ExceptionList = local_c;
   return;
@@ -11992,8 +12048,9 @@ void std::bad_alloc::ctor_dtor(undefined4 param_1)
 
 {
   uint uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  void *pvVar2;
+  undefined4 uVar3;
+  int iVar4;
   AI *in_ECX;
   undefined1 auStack_1a [2];
   undefined **local_18 [3];
@@ -12008,70 +12065,70 @@ void std::bad_alloc::ctor_dtor(undefined4 param_1)
   ExceptionList = &local_c;
   gaia::AI::ctor_dtor(in_ECX,param_1);
   local_4 = 0;
-  *(undefined ***)in_ECX = gaia::WorldAI::vftable;
-  uVar2 = ctor_dtor(uVar1);
-  *(undefined4 *)(in_ECX + 0x180) = uVar2;
-  *(undefined4 *)(in_ECX + 0x184) = 0;
-  *(undefined4 *)(in_ECX + 0x188) = 0xffffffff;
+  (in_ECX->base).base.base.base.vftable = gaia::WorldAI::vftable;
+  uVar1 = ctor_dtor(uVar1);
+  in_ECX[1].base.base.base.base.id_08 = uVar1;
+  *(undefined4 *)&in_ECX[1].base.base.base.field_0xc = 0;
+  in_ECX[1].base.base.base.vec_begin = (void *)0xffffffff;
   local_4._0_1_ = 1;
-  uVar2 = ctor_dtor();
-  *(undefined4 *)(in_ECX + 400) = uVar2;
-  *(undefined4 *)(in_ECX + 0x194) = 0;
-  *(undefined4 *)(in_ECX + 0x198) = 0xffffffff;
+  pvVar2 = (void *)ctor_dtor();
+  in_ECX[1].base.base.base.vec_capacity = pvVar2;
+  *(undefined4 *)&in_ECX[1].base.field_1c = 0;
+  in_ECX[1].base.field_20 = 0xffffffff;
   local_4._0_1_ = 2;
-  uVar2 = ctor_dtor();
-  *(undefined4 *)(in_ECX + 0x1a0) = uVar2;
-  *(undefined4 *)(in_ECX + 0x1a4) = 0;
-  *(undefined4 *)(in_ECX + 0x1a8) = 0xffffffff;
+  uVar3 = ctor_dtor();
+  *(undefined4 *)&in_ECX[1].field_28 = uVar3;
+  *(undefined4 *)((int)&in_ECX[1].field_28 + 4) = 0;
+  *(undefined4 *)&in_ECX[1].field_30 = 0xffffffff;
   local_4._0_1_ = 3;
-  uVar2 = ctor_dtor();
-  *(undefined4 *)(in_ECX + 0x1b0) = uVar2;
-  *(undefined4 *)(in_ECX + 0x1b4) = 0;
-  *(undefined4 *)(in_ECX + 0x1b8) = 0xffffffff;
+  uVar3 = ctor_dtor();
+  *(undefined4 *)&in_ECX[1].field_38 = uVar3;
+  in_ECX[1].field_3c = 0;
+  in_ECX[1].field_40 = 0xffffffff;
   local_4._0_1_ = 4;
-  uVar2 = ctor_dtor();
-  *(undefined4 *)(in_ECX + 0x1c0) = uVar2;
-  *(undefined4 *)(in_ECX + 0x1c4) = 0;
-  *(undefined4 *)(in_ECX + 0x1c8) = 0xffffffff;
-  *(undefined4 *)(in_ECX + 0x1d0) = 0;
-  *(undefined4 *)(in_ECX + 0x1d4) = 0;
-  *(undefined4 *)(in_ECX + 0x1d8) = 0;
-  *(undefined4 *)(in_ECX + 0x1dc) = 0;
-  *(undefined4 *)(in_ECX + 0x1e0) = 0;
-  *(undefined4 *)(in_ECX + 0x1e8) = 0;
-  *(undefined4 *)(in_ECX + 0x1ec) = 0;
-  *(undefined4 *)(in_ECX + 0x1f0) = 0;
-  *(undefined4 *)(in_ECX + 500) = 0;
-  *(undefined4 *)(in_ECX + 0x1f8) = 0;
-  *(undefined4 *)(in_ECX + 0x200) = 0;
-  *(undefined4 *)(in_ECX + 0x204) = 0;
-  *(undefined4 *)(in_ECX + 0x208) = 0;
+  uVar3 = ctor_dtor();
+  *(undefined4 *)&in_ECX[1].field_0x48 = uVar3;
+  *(undefined4 *)&in_ECX[1].field_0x4c = 0;
+  *(undefined4 *)&in_ECX[1].field_0x50 = 0xffffffff;
+  *(undefined4 *)&in_ECX[1].field_0x58 = 0;
+  *(undefined4 *)&in_ECX[1].field_0x5c = 0;
+  *(undefined4 *)&in_ECX[1].field_0x60 = 0;
+  *(undefined4 *)&in_ECX[1].field_0x64 = 0;
+  *(undefined4 *)&in_ECX[1].field_0x68 = 0;
+  *(undefined4 *)&in_ECX[1].field_0x70 = 0;
+  in_ECX[1].field_74 = 0;
+  *(undefined4 *)&in_ECX[1].field_78 = 0;
+  in_ECX[1].field_7c = 0;
+  in_ECX[1].field_80 = 0;
+  in_ECX[1].field_88 = (void *)0x0;
+  *(undefined4 *)&in_ECX[1].field_0x8c = 0;
+  in_ECX[1].field_90 = (void *)0x0;
   local_4._0_1_ = 8;
-  _eh_vector_constructor_iterator_(in_ECX + 0x210,0x30,8,Class_ZeroInit,FUN_005cd310);
+  _eh_vector_constructor_iterator_(&in_ECX[1].field_98,0x30,8,Class_ZeroInit,FUN_005cd310);
   local_4._0_1_ = 9;
   Class_ZeroInit();
   local_4._0_1_ = 10;
   DAT_01279d80 = in_ECX;
   ctor_dtor(L"worldai");
-  iVar3 = Mem_AllocWithTlsHeap(0xc,DAT_011e86d8);
-  if (iVar3 == 0) {
+  iVar4 = Mem_AllocWithTlsHeap(0xc,DAT_011e86d8);
+  if (iVar4 == 0) {
     std::exception::exception((exception *)local_18,&PTR_s_bad_allocation_010f3d30,1);
     local_18[0] = vftable;
                     /* WARNING: Subroutine does not return */
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
   local_4._0_1_ = 0xb;
-  uVar2 = ctor_dtor();
-  *(undefined4 *)(in_ECX + 0x3c0) = uVar2;
-  in_ECX[0x178] = (AI)0x0;
-  in_ECX[0x179] = (AI)0x0;
+  pvVar2 = (void *)ctor_dtor();
+  in_ECX[2].field_d0 = pvVar2;
+  *(undefined1 *)&in_ECX[1].base.base.base.base.vftable = 0;
+  *(undefined1 *)((int)&in_ECX[1].base.base.base.base.vftable + 1) = 0;
   local_4 = CONCAT31(local_4._1_3_,10);
   ctor_dtor(8,DAT_01279d7c);
   ctor_dtor(0x1b,DAT_01279d7c);
   ctor_dtor(0x1c,DAT_01279d7c);
   ctor_dtor(0x1d,DAT_01279d7c);
   if (DAT_012790c4 != 0) {
-    *(undefined4 *)(DAT_012790c4 + 0xd8) = *(undefined4 *)(in_ECX + 4);
+    *(undefined4 *)(DAT_012790c4 + 0xd8) = *(undefined4 *)&(in_ECX->base).base.base.base.field_0x4;
   }
   ExceptionList = local_c;
   return;
@@ -12272,7 +12329,7 @@ void __thiscall gaia::WorldAI::vf01(WorldAI *this,int *param_2,undefined4 param_
   iVar5 = param_4;
   local_662c = this;
   uVar3 = Table_FindIndexBinary(param_3,DAT_01279d7c);
-  AI::vf01((AI *)this,param_2,uVar3,iVar5);
+  AI::vf01(&this->base,param_2,uVar3,iVar5);
   if (*(int *)(param_4 + 0xc) < 1) {
     local_6630 = 0;
     (**(code **)(*param_2 + 0x18))(&local_6630,2,uVar2);
@@ -12367,7 +12424,7 @@ void __thiscall gaia::WorldAI::vf31(WorldAI *this)
   int iStack_1c4;
   undefined4 uStack_1c0;
   undefined4 uStack_1bc;
-  WorldAI *pWStack_1b8;
+  undefined1 *puStack_1b8;
   undefined4 uStack_1b4;
   int iStack_1b0;
   undefined1 *puStack_1ac;
@@ -12393,43 +12450,42 @@ void __thiscall gaia::WorldAI::vf31(WorldAI *this)
   int iStack_15c;
   undefined1 auStack_140 [16];
   undefined1 auStack_130 [20];
-  AIMap_PositionInfo aAStack_11c [36];
-  AIMap_PositionInfo aAStack_f8 [36];
-  AIMap_PositionInfo aAStack_d4 [36];
+  undefined1 auStack_11c [36];
+  undefined1 auStack_f8 [36];
+  undefined1 auStack_d4 [36];
   undefined1 auStack_b0 [80];
   undefined1 auStack_60 [68];
   void *local_1c;
   undefined1 *puStack_18;
-  int iStack_14;
+  uint uStack_14;
   
-  iStack_14 = 0xffffffff;
+  uStack_14 = 0xffffffff;
   puStack_18 = &LAB_00e3dee7;
   local_1c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_1d2 + -0xe);
   ExceptionList = &local_1c;
-  if (this[0x179] == (WorldAI)0x1) {
-    if (this[0x178] == (WorldAI)0x0) {
-      this[0x179] = (WorldAI)0x0;
-      this[0x178] = (WorldAI)0x1;
+  if (this->flag_179 == true) {
+    if (this->flag_178 == false) {
+      this->flag_179 = false;
+      this->flag_178 = true;
     }
-    else if (this[0x178] == (WorldAI)0x1) {
-      this[0x178] = (WorldAI)0x0;
+    else if (this->flag_178 == true) {
+      this->flag_178 = false;
     }
   }
-  if (this[0xac] != (WorldAI)0x0) {
+  if ((this->base).field_ac != false) {
     Sync_LockedCallUnderCS(uVar2);
     Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)this);
     Obj_InitTimestamped();
   }
-  if (this[0x178] == (WorldAI)0x0) {
+  if (this->flag_178 == false) {
     (**(code **)(*DAT_012790c4 + 0x15c))();
-    Array_CopyRangeStride36(auStack_164,*(undefined4 *)(this + 0x1d0),*(undefined4 *)(this + 0x1d4))
-    ;
+    Array_CopyRangeStride36(auStack_164,this->vec_1d0_begin,this->vec_1d4_end);
     iStack_1c4 = std::bad_alloc::ctor_dtor();
     uStack_1c0 = 0;
     uStack_1bc = 0xffffffff;
-    pWStack_1b8 = this + 0x18c;
-    iStack_14 = 0;
+    puStack_1b8 = &this->field_0x18c;
+    uStack_14 = 0;
     uStack_1b4 = 0;
     Cache_ReclaimStaleNodes();
     piVar3 = DAT_012790c4;
@@ -12479,10 +12535,10 @@ LAB_005bd6cf:
                   }
                 }
                 std::bad_alloc::ctor_dtor(iStack_1b0,uVar6,piVar3 + 0x20,(short)piVar3[1]);
-                iStack_14._0_1_ = 4;
-                Vec_PushBack0x24(aAStack_f8);
-                iStack_14 = (uint)iStack_14._1_3_ << 8;
-                AIMap_PositionInfo::ctor_dtor(aAStack_f8);
+                uStack_14._0_1_ = 4;
+                Vec_PushBack0x24(auStack_f8);
+                uStack_14 = (uint)uStack_14._1_3_ << 8;
+                AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)auStack_f8);
               }
               else {
                 iVar4 = Table_GetEntryPtrByKey_005bb620();
@@ -12496,11 +12552,11 @@ LAB_005bd6cf:
                        ((*(char *)(iVar4 + 0x20) != '\0' && (10 < *(int *)(DAT_01277b7c + 0x20)))))
                     {
                       Wrap_SyncWaitCountZero();
-                      iStack_14._0_1_ = 1;
+                      uStack_14._0_1_ = 1;
                       Wrap_ForwardTwoArgs_005049e0(uStack_1a4,auStack_60);
                       (**(code **)(**(int **)(iVar5 + 0x10) + 0x18))
                                 (auStack_60,0x3dcccccd,auStack_140);
-                      iStack_14 = (uint)iStack_14._1_3_ << 8;
+                      uStack_14 = (uint)uStack_14._1_3_ << 8;
                       w_InterlockedExchangeAdd();
                       Vec3_Copy(&fStack_170,auStack_140);
                       Vec3_Copy(&fStack_194,auStack_130);
@@ -12518,10 +12574,10 @@ LAB_005bd6cf:
                         Tile_GetIndexValue(auStack_160);
                       }
                       std::bad_alloc::ctor_dtor(auStack_b0,6,piVar3 + 0x20,(short)piVar3[1]);
-                      iStack_14._0_1_ = 2;
-                      Vec_PushBack0x24(aAStack_11c);
-                      iStack_14 = (uint)iStack_14._1_3_ << 8;
-                      AIMap_PositionInfo::ctor_dtor(aAStack_11c);
+                      uStack_14._0_1_ = 2;
+                      Vec_PushBack0x24(auStack_11c);
+                      uStack_14 = (uint)uStack_14._1_3_ << 8;
+                      AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)auStack_11c);
                     }
                   }
                   else {
@@ -12539,10 +12595,10 @@ LAB_005bd6cf:
                       uVar6 = 2;
                     }
                     std::bad_alloc::ctor_dtor(iStack_1b0,uVar6,piVar3 + 0x20,(short)piVar3[1]);
-                    iStack_14._0_1_ = 3;
-                    Vec_PushBack0x24(aAStack_d4);
-                    iStack_14 = (uint)iStack_14._1_3_ << 8;
-                    AIMap_PositionInfo::ctor_dtor(aAStack_d4);
+                    uStack_14._0_1_ = 3;
+                    Vec_PushBack0x24(auStack_d4);
+                    uStack_14 = (uint)uStack_14._1_3_ << 8;
+                    AIMap_PositionInfo::ctor_dtor((AIMap_PositionInfo *)auStack_d4);
                   }
                 }
               }
@@ -12575,8 +12631,8 @@ LAB_005bd6cf:
       Pool_ReleaseNodeByKey(iVar4);
       iVar4 = Cache_FindNextEntry();
     }
-    AI::vf31((AI *)this);
-    iStack_14 = 0xffffffff;
+    AI::vf31(&this->base);
+    uStack_14 = 0xffffffff;
     Node_UnlinkAndDelete();
   }
   ExceptionList = local_1c;
@@ -12678,7 +12734,7 @@ void __thiscall gaia::MoverAI::vf05(void)
 int __thiscall gaia::MoverAI::vf73(MoverAI *this)
 
 {
-  return *(int *)(this + 0x1d8) + 0x70;
+  return (int)this->field_1d8 + 0x70;
 }
 
 
@@ -12688,7 +12744,7 @@ int __thiscall gaia::MoverAI::vf73(MoverAI *this)
 int __thiscall gaia::MoverAI::vf74(MoverAI *this)
 
 {
-  return *(int *)(this + 0x1d8) + 0x40;
+  return (int)this->field_1d8 + 0x40;
 }
 
 
@@ -12710,7 +12766,7 @@ void __thiscall gaia::MoverAI::vf86(MoverAI *this)
 {
                     /* WARNING: Could not recover jumptable at 0x005bdadb. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(**(int **)(this + 0x1d8) + 0x14))();
+  (**(code **)(*(int *)this->field_1d8 + 0x14))();
   return;
 }
 
@@ -12729,25 +12785,27 @@ void __thiscall gaia::MoverAI::vf7A(void)
 
 // 005bdaf0  gaia::MoverAI::vf30
 
+/* WARNING: Type propagation algorithm not settling */
+
 void __thiscall gaia::MoverAI::vf30(MoverAI *this)
 
 {
   char cVar1;
   
   Encounter::vf30();
-  cVar1 = (**(code **)(*(int *)this + 0x108))();
+  cVar1 = (**(code **)((int)(this->base).base.base.base.base.vftable + 0x108))();
   if (cVar1 != '\0') {
                     /* WARNING: Could not recover jumptable at 0x005bdb14. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(**(int **)(this + 0x1d8) + 4))();
+    (**(code **)(*(int *)this->field_1d8 + 4))();
     return;
   }
-  if (this[0xb4] == (MoverAI)0x0) {
+  if ((this->base).field_b4 == false) {
     return;
   }
                     /* WARNING: Could not recover jumptable at 0x005bdb2b. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(**(int **)(this + 0x1d8) + 4))();
+  (**(code **)(*(int *)this->field_1d8 + 4))();
   return;
 }
 
@@ -12777,7 +12835,7 @@ uint __thiscall gaia::MoverAI::vf42(MoverAI *this)
 int __thiscall gaia::MoverAI::vf76(MoverAI *this)
 
 {
-  return *(int *)(this + 0x1d8) + 0x100;
+  return (int)this->field_1d8 + 0x100;
 }
 
 
@@ -12787,7 +12845,7 @@ int __thiscall gaia::MoverAI::vf76(MoverAI *this)
 int __thiscall gaia::MoverAI::vf75(MoverAI *this)
 
 {
-  return *(int *)(this + 0x1d8) + 0x10c;
+  return (int)this->field_1d8 + 0x10c;
 }
 
 
@@ -12797,7 +12855,7 @@ int __thiscall gaia::MoverAI::vf75(MoverAI *this)
 float10 __thiscall gaia::MoverAI::vf78(MoverAI *this)
 
 {
-  return (float10)*(float *)(*(int *)(this + 0x1d8) + 0x2c);
+  return (float10)*(float *)((int)this->field_1d8 + 0x2c);
 }
 
 
@@ -12807,12 +12865,14 @@ float10 __thiscall gaia::MoverAI::vf78(MoverAI *this)
 float10 __thiscall gaia::MoverAI::vf77(MoverAI *this)
 
 {
-  return (float10)*(float *)(*(int *)(this + 0x1d8) + 0x30);
+  return (float10)*(float *)((int)this->field_1d8 + 0x30);
 }
 
 
 
 // 005bdbb0  gaia::MoverAI::vf94
+
+/* WARNING: Type propagation algorithm not settling */
 
 int __thiscall gaia::MoverAI::vf94(MoverAI *this)
 
@@ -12821,9 +12881,9 @@ int __thiscall gaia::MoverAI::vf94(MoverAI *this)
   int iVar2;
   undefined4 uVar3;
   
-  iVar2 = (**(code **)(*(int *)this + 0x24c))(1);
+  iVar2 = (**(code **)((int)(this->base).base.base.base.base.vftable + 0x24c))(1);
   if (iVar2 != 0) {
-    uVar3 = (**(code **)(*(int *)this + 0x154))();
+    uVar3 = (**(code **)((int)(this->base).base.base.base.base.vftable + 0x154))();
     cVar1 = Table_CheckEntryFlag(uVar3);
     if (cVar1 != '\0') {
       return iVar2;
@@ -12836,6 +12896,8 @@ int __thiscall gaia::MoverAI::vf94(MoverAI *this)
 
 // 005bdbf0  gaia::MoverAI::vf96
 
+/* WARNING: Type propagation algorithm not settling */
+
 int __thiscall gaia::MoverAI::vf96(MoverAI *this)
 
 {
@@ -12843,9 +12905,9 @@ int __thiscall gaia::MoverAI::vf96(MoverAI *this)
   int iVar2;
   undefined4 uVar3;
   
-  iVar2 = (**(code **)(*(int *)this + 0x254))(1);
+  iVar2 = (**(code **)((int)(this->base).base.base.base.base.vftable + 0x254))(1);
   if (iVar2 != 0) {
-    uVar3 = (**(code **)(*(int *)this + 0x154))();
+    uVar3 = (**(code **)((int)(this->base).base.base.base.base.vftable + 0x154))();
     cVar1 = Table_CheckEntryFlag(uVar3);
     if (cVar1 != '\0') {
       return iVar2;
@@ -12868,24 +12930,26 @@ float10 __thiscall gaia::MoverAI::vf9E(void)
 
 // 005bdc40  gaia::MoverAI::vf91
 
+/* WARNING: Type propagation algorithm not settling */
+
 void __thiscall gaia::MoverAI::vf91(MoverAI *this)
 
 {
   char cVar1;
   undefined4 uVar2;
   
-  if (*(int *)(this + 0xec) != 0) {
-    cVar1 = (**(code **)(**(int **)(this + 0xec) + 0xf4))();
+  if ((this->base).field_ec != 0) {
+    cVar1 = (**(code **)(*(int *)(this->base).field_ec + 0xf4))();
     if (cVar1 != '\0') {
       uVar2 = Obj_GetLazyChildA();
-      (**(code **)(*(int *)this + 0x1c4))(uVar2,1);
+      (**(code **)((int)(this->base).base.base.base.base.vftable + 0x1c4))(uVar2,1);
     }
   }
-  if (*(int *)(this + 0xf0) != 0) {
-    cVar1 = (**(code **)(**(int **)(this + 0xf0) + 0xf4))();
+  if ((this->base).field_f0 != 0) {
+    cVar1 = (**(code **)(*(int *)(this->base).field_f0 + 0xf4))();
     if (cVar1 != '\0') {
       uVar2 = Obj_GetLazyChildB();
-      (**(code **)(*(int *)this + 0x1c4))(uVar2,1);
+      (**(code **)((int)(this->base).base.base.base.base.vftable + 0x1c4))(uVar2,1);
     }
   }
   return;
@@ -12938,11 +13002,11 @@ void __thiscall gaia::MoverAI::vf26(undefined4 param_1,int param_2)
 void __thiscall gaia::MoverAI::vf29(MoverAI *this)
 
 {
-  if (*(int *)(this + 0xec) != 0) {
-    (**(code **)(**(int **)(this + 0xec) + 0xfc))();
+  if ((this->base).field_ec != 0) {
+    (**(code **)(*(int *)(this->base).field_ec + 0xfc))();
   }
-  if (*(int *)(this + 0xf0) != 0) {
-    (**(code **)(**(int **)(this + 0xf0) + 0xfc))();
+  if ((this->base).field_f0 != 0) {
+    (**(code **)(*(int *)(this->base).field_f0 + 0xfc))();
   }
   return;
 }
@@ -12954,7 +13018,7 @@ void __thiscall gaia::MoverAI::vf29(MoverAI *this)
 void __thiscall gaia::MoverAI::vf2F(MoverAI *this)
 
 {
-  (**(code **)(**(int **)(this + 0x180) + 0x30))();
+  (**(code **)(*(int *)this->field_180 + 0x30))();
   return;
 }
 
@@ -12965,7 +13029,7 @@ void __thiscall gaia::MoverAI::vf2F(MoverAI *this)
 int __thiscall gaia::MoverAI::vf55(MoverAI *this)
 
 {
-  return *(int *)(this + 0x1d8) + 0x134;
+  return (int)this->field_1d8 + 0x134;
 }
 
 
@@ -13005,7 +13069,7 @@ void __thiscall gaia::MoverAI::vf56(MoverAI *this,char param_2)
     Obj_ClearThreeFlags0x195();
     return;
   }
-  *(undefined1 *)(*(int *)(this + 0x1d8) + 0x18) = 1;
+  *(undefined1 *)((int)this->field_1d8 + 0x18) = 1;
   return;
 }
 
@@ -13016,8 +13080,7 @@ void __thiscall gaia::MoverAI::vf56(MoverAI *this,char param_2)
 undefined4 __thiscall gaia::MoverAI::vf63(MoverAI *this)
 
 {
-  return CONCAT31((int3)((uint)*(int *)(this + 0x1d8) >> 8),
-                  *(undefined1 *)(*(int *)(this + 0x1d8) + 0x16d));
+  return CONCAT31((int3)((uint)this->field_1d8 >> 8),*(undefined1 *)((int)this->field_1d8 + 0x16d));
 }
 
 
@@ -13027,11 +13090,11 @@ undefined4 __thiscall gaia::MoverAI::vf63(MoverAI *this)
 float10 __thiscall gaia::MoverAI::vf5D(MoverAI *this)
 
 {
-  int iVar1;
+  void *pvVar1;
   
-  iVar1 = *(int *)(this + 0x1d8);
-  return (float10)(*(float *)(iVar1 + 0x138) /
-                  (*(float *)(iVar1 + 0x13c) - *(float *)(iVar1 + 0x140)));
+  pvVar1 = this->field_1d8;
+  return (float10)(*(float *)((int)pvVar1 + 0x138) /
+                  (*(float *)((int)pvVar1 + 0x13c) - *(float *)((int)pvVar1 + 0x140)));
 }
 
 
@@ -13041,8 +13104,8 @@ float10 __thiscall gaia::MoverAI::vf5D(MoverAI *this)
 float10 __thiscall gaia::MoverAI::vf5F(MoverAI *this)
 
 {
-  return (float10)(*(float *)(*(int *)(this + 0x1d8) + 0x138) -
-                  *(float *)(*(int *)(this + 0x1d8) + 0x140));
+  return (float10)(*(float *)((int)this->field_1d8 + 0x138) -
+                  *(float *)((int)this->field_1d8 + 0x140));
 }
 
 
@@ -13052,8 +13115,8 @@ float10 __thiscall gaia::MoverAI::vf5F(MoverAI *this)
 float10 __thiscall gaia::MoverAI::vf61(MoverAI *this)
 
 {
-  return (float10)(*(float *)(*(int *)(this + 0x1d8) + 0x13c) -
-                  *(float *)(*(int *)(this + 0x1d8) + 0x140));
+  return (float10)(*(float *)((int)this->field_1d8 + 0x13c) -
+                  *(float *)((int)this->field_1d8 + 0x140));
 }
 
 
@@ -13063,46 +13126,46 @@ float10 __thiscall gaia::MoverAI::vf61(MoverAI *this)
 float10 __thiscall gaia::MoverAI::vf62(MoverAI *this,undefined4 param_2)
 
 {
-  int iVar1;
+  void *pvVar1;
   
-  iVar1 = *(int *)(this + 0x1d8);
+  pvVar1 = this->field_1d8;
   switch(param_2) {
   case 6:
-    if (*(char *)(iVar1 + 0x16e) == '\0') {
+    if (*(char *)((int)pvVar1 + 0x16e) == '\0') {
       return (float10)0.0;
     }
     return (float10)1.0;
   case 7:
     break;
   case 8:
-    if (*(int *)(*(int *)(this + 0x184) + 0xc) < 2) {
+    if (*(int *)((int)this->field_184 + 0xc) < 2) {
       return (float10)0.0;
     }
     return (float10)1.0;
   case 9:
-    if ((*(char *)(iVar1 + 0x172) == '\0') && (*(int *)(*(int *)(this + 0x184) + 8) != 4)) {
+    if ((*(char *)((int)pvVar1 + 0x172) == '\0') && (*(int *)((int)this->field_184 + 8) != 4)) {
       return (float10)0.0;
     }
     return (float10)1.0;
   case 10:
-    if (*(int *)(*(int *)(this + 0x184) + 8) == 5) {
+    if (*(int *)((int)this->field_184 + 8) == 5) {
       return (float10)1.0;
     }
     return (float10)0.0;
   case 0xb:
-    if (*(int *)(*(int *)(this + 0x184) + 8) == 7) {
+    if (*(int *)((int)this->field_184 + 8) == 7) {
       return (float10)1.0;
     }
     return (float10)0.0;
   case 0xc:
-    if (*(int *)(*(int *)(this + 0x184) + 8) == 6) {
+    if (*(int *)((int)this->field_184 + 8) == 6) {
       return (float10)1.0;
     }
     return (float10)0.0;
   default:
     return (float10)0;
   }
-  if ((*(char *)(iVar1 + 0x171) == '\0') && (*(char *)(iVar1 + 0x174) == '\0')) {
+  if ((*(char *)((int)pvVar1 + 0x171) == '\0') && (*(char *)((int)pvVar1 + 0x174) == '\0')) {
     return (float10)0.0;
   }
   return (float10)1.0;
@@ -13115,11 +13178,11 @@ float10 __thiscall gaia::MoverAI::vf62(MoverAI *this,undefined4 param_2)
 void __thiscall gaia::MoverAI::vf64(MoverAI *this,undefined4 param_2)
 
 {
-  int iVar1;
+  void *pvVar1;
   
-  iVar1 = *(int *)(this + 0x1d8);
-  *(undefined1 *)(iVar1 + 0x193) = 1;
-  *(undefined4 *)(iVar1 + 0x188) = param_2;
+  pvVar1 = this->field_1d8;
+  *(undefined1 *)((int)pvVar1 + 0x193) = 1;
+  *(undefined4 *)((int)pvVar1 + 0x188) = param_2;
   return;
 }
 
@@ -13314,6 +13377,8 @@ void Threat_DestroyObject(byte param_1)
 
 // 005beb10  gaia::MoverAI::vf7C
 
+/* WARNING: Type propagation algorithm not settling */
+
 uint __thiscall
 gaia::MoverAI::vf7C(MoverAI *this,int *param_2,undefined4 param_3,undefined4 param_4)
 
@@ -13324,7 +13389,7 @@ gaia::MoverAI::vf7C(MoverAI *this,int *param_2,undefined4 param_3,undefined4 par
   undefined4 uStack_8;
   undefined4 uStack_4;
   
-  uVar1 = (**(code **)(*(int *)this + 0xec))();
+  uVar1 = (**(code **)((int)(this->base).base.base.base.base.vftable + 0xec))();
   if ((char)uVar1 != '\0') {
     return uVar1 & 0xffffff00;
   }
@@ -13334,7 +13399,8 @@ gaia::MoverAI::vf7C(MoverAI *this,int *param_2,undefined4 param_3,undefined4 par
     uStack_c = *(undefined4 *)(iVar2 + 0x24);
     uStack_8 = *(undefined4 *)(iVar2 + 0x28);
     uStack_4 = *(undefined4 *)(iVar2 + 0x2c);
-    uVar1 = (**(code **)(*(int *)this + 500))(&uStack_c,param_3,param_4);
+    uVar1 = (**(code **)((int)(this->base).base.base.base.base.vftable + 500))
+                      (&uStack_c,param_3,param_4);
     return uVar1;
   }
   return uVar1 & 0xffffff00;
@@ -13343,6 +13409,8 @@ gaia::MoverAI::vf7C(MoverAI *this,int *param_2,undefined4 param_3,undefined4 par
 
 
 // 005bebb0  gaia::MoverAI::vf87
+
+/* WARNING: Type propagation algorithm not settling */
 
 void __thiscall gaia::MoverAI::vf87(MoverAI *this,undefined4 param_2)
 
@@ -13353,7 +13421,7 @@ void __thiscall gaia::MoverAI::vf87(MoverAI *this,undefined4 param_2)
   cVar1 = Str_IsBlankWide();
   if (cVar1 == '\0') {
     uVar2 = Map_LockedFindHandle(param_2,1);
-    (**(code **)(*(int *)this + 0x220))(uVar2);
+    (**(code **)((int)(this->base).base.base.base.base.vftable + 0x220))(uVar2);
   }
   return;
 }
@@ -13387,40 +13455,42 @@ void Cmp_IfaceCompareForward
 
 // 005bec50  gaia::MoverAI::vf33
 
+/* WARNING: Type propagation algorithm not settling */
+
 void __thiscall gaia::MoverAI::vf33(MoverAI *this)
 
 {
-  int iVar1;
+  void *pvVar1;
   int iVar2;
   char cVar3;
   undefined4 uVar4;
   code *pcVar5;
   float10 fVar6;
   
-  if (*(int *)(this + 0xb0) == 0) {
-    (**(code **)(**(int **)(this + 0x1d8) + 8))();
+  if ((this->base).field_b0 == 0) {
+    (**(code **)(*(int *)this->field_1d8 + 8))();
   }
-  cVar3 = (**(code **)(*(int *)this + 0xdc))();
+  cVar3 = (**(code **)((int)(this->base).base.base.base.base.vftable + 0xdc))();
   if (cVar3 == '\0') {
-    pcVar5 = *(code **)(**(int **)(this + 0x1d8) + 0xc);
+    pcVar5 = *(code **)(*(int *)this->field_1d8 + 0xc);
   }
   else {
-    cVar3 = (**(code **)(*(int *)this + 0xdc))();
+    cVar3 = (**(code **)((int)(this->base).base.base.base.base.vftable + 0xdc))();
     if (cVar3 == '\0') goto LAB_005beca3;
-    pcVar5 = *(code **)(**(int **)(this + 0x1d8) + 0x10);
+    pcVar5 = *(code **)(*(int *)this->field_1d8 + 0x10);
   }
   (*pcVar5)();
 LAB_005beca3:
-  if (this[0x19c] == (MoverAI)0x0) {
-    cVar3 = (**(code **)(*(int *)this + 0xe0))();
+  if (this->field_19c == false) {
+    cVar3 = (**(code **)((int)(this->base).base.base.base.base.vftable + 0xe0))();
     if (cVar3 != '\0') {
-      iVar1 = *(int *)this;
+      pvVar1 = (this->base).base.base.base.base.vftable;
       iVar2 = *DAT_01277b7c;
-      uVar4 = (**(code **)(iVar1 + 0x154))();
+      uVar4 = (**(code **)((int)pvVar1 + 0x154))();
       fVar6 = (float10)(**(code **)(iVar2 + 0x8c))(2,uVar4);
-      (**(code **)(iVar1 + 400))((float)fVar6);
+      (**(code **)((int)pvVar1 + 400))((float)fVar6);
     }
-    this[0x19c] = (MoverAI)0x1;
+    this->field_19c = true;
   }
   MissCineCoreAI::vf33((MissCineCoreAI *)this);
   return;
@@ -13580,7 +13650,7 @@ void __thiscall gaia::MoverAI::vf85(MoverAI *this)
 
 {
   AIEntity *pAVar1;
-  undefined4 uVar2;
+  void *pvVar2;
   undefined **local_18 [3];
   void *local_c;
   undefined1 *puStack_8;
@@ -13598,8 +13668,8 @@ void __thiscall gaia::MoverAI::vf85(MoverAI *this)
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
   local_4 = 0;
-  uVar2 = AIEntity::ctor_dtor(pAVar1,this);
-  *(undefined4 *)(this + 0x1d8) = uVar2;
+  pvVar2 = (void *)AIEntity::ctor_dtor(pAVar1,this);
+  this->field_1d8 = pvVar2;
   ExceptionList = local_c;
   return;
 }
@@ -13612,7 +13682,7 @@ void __thiscall gaia::MoverAI::vf7F(MoverAI *this)
 
 {
   AIStimulus *pAVar1;
-  undefined4 uVar2;
+  void *pvVar2;
   undefined **local_18 [3];
   void *local_c;
   undefined1 *puStack_8;
@@ -13630,8 +13700,8 @@ void __thiscall gaia::MoverAI::vf7F(MoverAI *this)
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
   local_4 = 0;
-  uVar2 = AIStimulus::ctor_dtor(pAVar1,this);
-  *(undefined4 *)(this + 0x180) = uVar2;
+  pvVar2 = (void *)AIStimulus::ctor_dtor(pAVar1,this);
+  this->field_180 = pvVar2;
   ExceptionList = local_c;
   return;
 }
@@ -13644,7 +13714,7 @@ void __thiscall gaia::MoverAI::vf80(MoverAI *this)
 
 {
   AIEmotion *pAVar1;
-  undefined4 uVar2;
+  void *pvVar2;
   undefined **local_18 [3];
   void *local_c;
   undefined1 *puStack_8;
@@ -13662,8 +13732,8 @@ void __thiscall gaia::MoverAI::vf80(MoverAI *this)
     _CxxThrowException(local_18,(ThrowInfo *)&DAT_01050758);
   }
   local_4 = 0;
-  uVar2 = AIEmotion::ctor_dtor(pAVar1,this);
-  *(undefined4 *)(this + 0x184) = uVar2;
+  pvVar2 = (void *)AIEmotion::ctor_dtor(pAVar1,this);
+  this->field_184 = pvVar2;
   ExceptionList = local_c;
   return;
 }
@@ -13814,10 +13884,10 @@ void Vec3_InitMaxBounds(void)
 
 
 
-// 005bf9f0  Adept::ReceiverDataMessageOf<gaia::SoundData>::vf00
+// 005bf9f0  Adept::ReceiverDataMessageOf<gaia::SoundData>::Clone
 
 void __thiscall
-Adept::ReceiverDataMessageOf<gaia::SoundData>::vf00(ReceiverDataMessageOf<gaia::SoundData> *this)
+Adept::ReceiverDataMessageOf<gaia::SoundData>::Clone(ReceiverDataMessageOf<gaia::SoundData> *this)
 
 {
   undefined4 uVar1;
@@ -13900,55 +13970,57 @@ undefined4 Handle_ResolveValid(void)
 /* WARNING: Removing unreachable block (ram,0x005bfdfc) */
 /* WARNING: Removing unreachable block (ram,0x005bfe0a) */
 
-void __thiscall gaia::MoverAI::vf02(MoverAI *this,MoverAI *param_2,int param_3)
+void __thiscall gaia::MoverAI::vf02(MoverAI *this,int *param_2,int param_3)
 
 {
   int iVar1;
-  int *piVar2;
-  LONG LVar3;
-  int iVar4;
+  void *pvVar2;
+  int *piVar3;
+  LONG LVar4;
+  uint uVar5;
+  int iVar6;
   undefined4 uStack_d4;
-  MoverAI *pMStack_d0;
+  float *pfStack_d0;
   undefined4 uStack_cc;
-  MoverAI *pMStack_c8;
+  float *pfStack_c8;
   undefined4 uStack_c4;
-  MoverAI *pMStack_c0;
+  float *pfStack_c0;
   undefined4 uStack_bc;
-  MoverAI *pMStack_b8;
+  float *pfStack_b8;
   undefined4 uStack_b4;
-  MoverAI *pMStack_b0;
+  float *pfStack_b0;
   undefined4 uStack_ac;
-  MoverAI *pMStack_a8;
+  float *pfStack_a8;
   undefined4 uStack_a4;
-  MoverAI *pMStack_a0;
+  float *pfStack_a0;
   undefined4 uStack_9c;
-  MoverAI *pMStack_98;
+  float *pfStack_98;
   undefined4 uStack_94;
-  MoverAI *pMStack_90;
+  float *pfStack_90;
   undefined4 uStack_8c;
-  MoverAI *pMStack_88;
+  undefined1 *puStack_88;
   undefined4 uStack_84;
-  MoverAI *pMStack_80;
+  float *pfStack_80;
   undefined4 uStack_7c;
-  MoverAI *pMStack_78;
+  undefined1 *puStack_78;
   undefined4 uStack_74;
-  MoverAI *pMStack_70;
+  undefined1 *puStack_70;
   undefined4 uStack_6c;
-  MoverAI *pMStack_68;
+  undefined1 *puStack_68;
   undefined4 uStack_64;
-  MoverAI *pMStack_60;
+  undefined1 *puStack_60;
   undefined4 uStack_5c;
-  MoverAI *pMStack_58;
+  undefined1 *puStack_58;
   undefined4 uStack_54;
-  MoverAI *pMStack_50;
+  undefined1 *puStack_50;
   undefined4 uStack_4c;
-  MoverAI *pMStack_48;
+  undefined1 *puStack_48;
   undefined4 uStack_44;
-  MoverAI *pMStack_40;
+  undefined1 *puStack_40;
   undefined4 uStack_3c;
-  MoverAI *pMStack_38;
+  bool *pbStack_38;
   undefined4 uStack_34;
-  MoverAI *pMStack_30;
+  int *piStack_30;
   void *local_c;
   undefined1 *puStack_8;
   undefined4 uStack_4;
@@ -13957,154 +14029,154 @@ void __thiscall gaia::MoverAI::vf02(MoverAI *this,MoverAI *param_2,int param_3)
   puStack_8 = &LAB_00e3e068;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  pMStack_30 = param_2;
+  piStack_30 = param_2;
   uStack_34 = 0x5bfba8;
   AI::vf02();
   if (*(int *)(param_3 + 0xc) < 1) {
-    pMStack_30 = param_2;
+    piStack_30 = param_2;
     uStack_34 = 0x5bfbbf;
     Archive_WriteWString();
-    pMStack_30 = this + 0x178;
+    piStack_30 = &this->field_178;
     uStack_34 = 0x5bfbd4;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)(*param_2 + 0x1c))();
     uStack_34 = 1;
-    pMStack_38 = this + 0x1cc;
+    pbStack_38 = &this->field_1cc;
     uStack_3c = 0x5bfbe6;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)(*param_2 + 0x1c))();
     uStack_3c = 0xc;
-    pMStack_40 = this + 0x1c0;
+    puStack_40 = &this->field_0x1c0;
     uStack_44 = 0x5bfbf8;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)(*param_2 + 0x1c))();
     uStack_44 = 4;
-    pMStack_48 = this + 0x1a8;
+    puStack_48 = &this->field_0x1a8;
     uStack_4c = 0x5bfc0a;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)(*param_2 + 0x1c))();
     uStack_4c = 4;
-    pMStack_50 = this + 0x1ac;
+    puStack_50 = &this->field_0x1ac;
     uStack_54 = 0x5bfc1c;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)(*param_2 + 0x1c))();
     uStack_54 = 4;
-    pMStack_58 = this + 0x1a0;
+    puStack_58 = &this->field_0x1a0;
     uStack_5c = 0x5bfc2e;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)(*param_2 + 0x1c))();
     uStack_5c = 4;
-    pMStack_60 = this + 0x1a4;
+    puStack_60 = &this->field_0x1a4;
     uStack_64 = 0x5bfc40;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)(*param_2 + 0x1c))();
     uStack_64 = 4;
-    pMStack_68 = this + 0x1b0;
+    puStack_68 = &this->field_0x1b0;
     uStack_6c = 0x5bfc52;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)(*param_2 + 0x1c))();
     uStack_6c = 4;
-    pMStack_70 = this + 0x1b4;
+    puStack_70 = &this->field_0x1b4;
     uStack_74 = 0x5bfc64;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)(*param_2 + 0x1c))();
     uStack_74 = 1;
-    pMStack_78 = this + 0x19d;
+    puStack_78 = &this->field_0x19d;
     uStack_7c = 0x5bfc76;
-    (**(code **)(*(int *)param_2 + 0x1c))();
-    pMStack_80 = this + 0x1b8;
+    (**(code **)(*param_2 + 0x1c))();
+    pfStack_80 = &this->field_1b8;
     uStack_7c = 4;
     uStack_84 = 0x5bfc88;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)(*param_2 + 0x1c))();
     uStack_84 = 4;
-    pMStack_88 = this + 0x1bc;
+    puStack_88 = &this->field_0x1bc;
     uStack_8c = 0x5bfc9a;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)(*param_2 + 0x1c))();
     uStack_8c = 4;
-    pMStack_90 = this + 0x1dc;
+    pfStack_90 = &this->field_1dc;
     uStack_94 = 0x5bfcac;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)(*param_2 + 0x1c))();
     uStack_94 = 4;
-    pMStack_98 = this + 0x1e0;
+    pfStack_98 = &this->field_1e0;
     uStack_9c = 0x5bfcbe;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)(*param_2 + 0x1c))();
     uStack_9c = 4;
-    pMStack_a0 = this + 0x1e4;
+    pfStack_a0 = &this->field_1e4;
     uStack_a4 = 0x5bfcd0;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)(*param_2 + 0x1c))();
     uStack_a4 = 4;
-    pMStack_a8 = this + 0x1e8;
+    pfStack_a8 = &this->field_1e8;
     uStack_ac = 0x5bfce2;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)(*param_2 + 0x1c))();
     uStack_ac = 4;
-    pMStack_b0 = this + 0x1ec;
+    pfStack_b0 = &this->field_1ec;
     uStack_b4 = 0x5bfcf4;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)(*param_2 + 0x1c))();
     uStack_b4 = 4;
-    pMStack_b8 = this + 0x1f0;
+    pfStack_b8 = this->field_1f0;
     uStack_bc = 0x5bfd06;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)(*param_2 + 0x1c))();
     uStack_bc = 4;
-    pMStack_c0 = this + 500;
+    pfStack_c0 = this->field_1f0 + 1;
     uStack_c4 = 0x5bfd18;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)(*param_2 + 0x1c))();
     uStack_c4 = 4;
-    pMStack_c8 = this + 0x1f8;
+    pfStack_c8 = this->field_1f0 + 2;
     uStack_cc = 0x5bfd2a;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)(*param_2 + 0x1c))();
     uStack_cc = 4;
-    pMStack_d0 = this + 0x1fc;
+    pfStack_d0 = this->field_1f0 + 3;
     uStack_d4 = 0x5bfd3c;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)(*param_2 + 0x1c))();
     uStack_d4 = 4;
-    (**(code **)(*(int *)param_2 + 0x1c))(this + 0x200);
-    (**(code **)(*(int *)param_2 + 0x1c))(this + 0x204,4);
-    (**(code **)(*(int *)param_2 + 0x1c))(this + 0x208,4);
-    (**(code **)(*(int *)param_2 + 0x1c))(this + 0x20c,4);
-    (**(code **)(*(int *)param_2 + 0x1c))(this + 0x210,4);
-    (**(code **)(*(int *)param_2 + 0x1c))(this + 0x214,4);
+    (**(code **)(*param_2 + 0x1c))(this->field_1f0 + 4);
+    (**(code **)(*param_2 + 0x1c))(this->field_1f0 + 5,4);
+    (**(code **)(*param_2 + 0x1c))(this->field_1f0 + 6,4);
+    (**(code **)(*param_2 + 0x1c))(this->field_1f0 + 7,4);
+    (**(code **)(*param_2 + 0x1c))(this->field_1f0 + 8,4);
+    (**(code **)(*param_2 + 0x1c))(this->field_1f0 + 9,4);
     uStack_d4 = Pool_ReleaseInactiveNodes();
-    (**(code **)(*(int *)param_2 + 0x1c))(&uStack_d4,4);
-    iVar4 = 0;
+    (**(code **)(*param_2 + 0x1c))(&uStack_d4,4);
+    iVar6 = 0;
     if (0 < (int)param_2) {
       do {
         uStack_4 = 0;
-        pMStack_30 = (MoverAI *)0x5bfde9;
-        piVar2 = (int *)List_GetNthValidEntry();
-        piVar2 = (int *)(**(code **)(*piVar2 + 0x20))();
-        iVar1 = *piVar2;
+        piStack_30 = (int *)0x5bfde9;
+        piVar3 = (int *)List_GetNthValidEntry();
+        piVar3 = (int *)(**(code **)(*piVar3 + 0x20))();
+        iVar1 = *piVar3;
         if (iVar1 != 0) {
-          pMStack_30 = (MoverAI *)0x5bfe32;
+          piStack_30 = (int *)0x5bfe32;
           InterlockedIncrement((LONG *)(iVar1 + -4));
         }
-        pMStack_30 = param_2;
+        piStack_30 = param_2;
         uStack_34 = 0x5bfe3d;
         Archive_WriteWString();
         uStack_4 = 0xffffffff;
         if (iVar1 != 0) {
-          pMStack_30 = (MoverAI *)0x5bfe5a;
-          LVar3 = InterlockedDecrement((LONG *)(iVar1 + -4));
-          if (LVar3 == 0) {
-            pMStack_30 = (MoverAI *)(iVar1 + -4);
+          piStack_30 = (int *)0x5bfe5a;
+          LVar4 = InterlockedDecrement((LONG *)(iVar1 + -4));
+          if (LVar4 == 0) {
+            piStack_30 = (int *)(iVar1 + -4);
             uStack_34 = 0x5bfe71;
             Mem_FreeOrRelease();
           }
         }
-        iVar4 = iVar4 + 1;
-      } while (iVar4 < (int)param_2);
+        iVar6 = iVar6 + 1;
+      } while (iVar6 < (int)param_2);
     }
-    if (((&g_HandleTable_check)[(*(uint *)(this + 0x284) & 0xffff) * 2] == *(int *)(this + 0x284))
-       && ((int *)(&g_HandleTable)[(*(uint *)(this + 0x284) & 0xffff) * 2] != (int *)0x0)) {
-      piVar2 = (int *)(**(code **)(*(int *)(&g_HandleTable)[(*(uint *)(this + 0x284) & 0xffff) * 2]
-                                  + 0x20))();
-      if (*(int *)(this + 0x270) != 0) {
-        pMStack_30 = (MoverAI *)0x5bfedd;
-        LVar3 = InterlockedDecrement((LONG *)(*(int *)(this + 0x270) + -4));
-        if (LVar3 == 0) {
-          pMStack_30 = (MoverAI *)(*(int *)(this + 0x270) + -4);
+    uVar5 = this->hField_284 & 0xffff;
+    if (((&g_HandleTable_check)[uVar5 * 2] == this->hField_284) &&
+       ((int *)(&g_HandleTable)[uVar5 * 2] != (int *)0x0)) {
+      piVar3 = (int *)(**(code **)(*(int *)(&g_HandleTable)[uVar5 * 2] + 0x20))();
+      if (this->field_270 != (void *)0x0) {
+        piStack_30 = (int *)0x5bfedd;
+        LVar4 = InterlockedDecrement((LONG *)((int)this->field_270 + -4));
+        if (LVar4 == 0) {
+          piStack_30 = (int *)((int)this->field_270 + -4);
           uStack_34 = 0x5bfef7;
           Mem_FreeOrRelease();
         }
       }
-      iVar4 = *piVar2;
-      *(int *)(this + 0x270) = iVar4;
-      if (iVar4 != 0) {
-        pMStack_30 = (MoverAI *)0x5bff0d;
-        InterlockedIncrement((LONG *)(iVar4 + -4));
+      pvVar2 = (void *)*piVar3;
+      this->field_270 = pvVar2;
+      if (pvVar2 != (void *)0x0) {
+        piStack_30 = (int *)0x5bff0d;
+        InterlockedIncrement((LONG *)((int)pvVar2 + -4));
       }
     }
-    pMStack_30 = param_2;
+    piStack_30 = param_2;
     uStack_34 = 0x5bff1a;
     Archive_WriteWString();
   }
@@ -14115,6 +14187,8 @@ void __thiscall gaia::MoverAI::vf02(MoverAI *this,MoverAI *param_2,int param_3)
 
 
 // 005bff40  gaia::MoverAI::vf7D
+
+/* WARNING: Type propagation algorithm not settling */
 
 undefined4 __thiscall gaia::MoverAI::vf7D(MoverAI *this,float *param_2,float param_3,char param_4)
 
@@ -14128,7 +14202,7 @@ undefined4 __thiscall gaia::MoverAI::vf7D(MoverAI *this,float *param_2,float par
   
   cVar3 = Handle_ResolveValid();
   if (cVar3 != '\0') {
-    iVar4 = (**(code **)(*(int *)this + 0x1cc))();
+    iVar4 = (**(code **)((int)(this->base).base.base.base.base.vftable + 0x1cc))();
     fVar6 = *(float *)(iVar4 + 0x28);
     fVar5 = param_2[1];
     if (param_4 != '\0') {
@@ -14632,6 +14706,8 @@ LAB_005c0ade:
 
 // 005c0b10  gaia::MoverAI::vf92
 
+/* WARNING: Type propagation algorithm not settling */
+
 int __thiscall gaia::MoverAI::vf92(MoverAI *this)
 
 {
@@ -14639,18 +14715,18 @@ int __thiscall gaia::MoverAI::vf92(MoverAI *this)
   undefined4 uVar2;
   int *piVar3;
   
-  piVar3 = *(int **)(this + 0x22c);
-  if (piVar3 != *(int **)(this + 0x230)) {
+  piVar3 = this->field_22c;
+  if (piVar3 != this->field_230) {
     do {
       if (*(int *)(*piVar3 + 0x46c) != 0) {
-        uVar2 = (**(code **)(*(int *)this + 0x154))();
+        uVar2 = (**(code **)((int)(this->base).base.base.base.base.vftable + 0x154))();
         cVar1 = Cache_IsEntryTypeTwo(uVar2);
         if (cVar1 != '\0') {
           return *piVar3;
         }
       }
       piVar3 = piVar3 + 1;
-    } while (piVar3 != *(int **)(this + 0x230));
+    } while (piVar3 != this->field_230);
   }
   return 0;
 }
@@ -14664,57 +14740,63 @@ int __thiscall gaia::MoverAI::vf93(MoverAI *this,char param_2)
 {
   int *piVar1;
   char cVar2;
-  int iVar3;
+  uint uVar3;
+  int iVar4;
   
-  piVar1 = (int *)(&g_HandleTable)[(*(uint *)(this + 0x284) & 0xffff) * 2];
-  if ((((&g_HandleTable_check)[(*(uint *)(this + 0x284) & 0xffff) * 2] == *(int *)(this + 0x284)) &&
-      (piVar1 != (int *)0x0)) && (cVar2 = (**(code **)(*piVar1 + 0x18c))(), cVar2 != '\0')) {
-    iVar3 = Registry_FindByTypeKey(piVar1,0);
-    return iVar3;
+  uVar3 = this->hField_284 & 0xffff;
+  piVar1 = (int *)(&g_HandleTable)[uVar3 * 2];
+  if ((((&g_HandleTable_check)[uVar3 * 2] == this->hField_284) && (piVar1 != (int *)0x0)) &&
+     (cVar2 = (**(code **)(*piVar1 + 0x18c))(), cVar2 != '\0')) {
+    iVar4 = Registry_FindByTypeKey(piVar1,0);
+    return iVar4;
   }
-  piVar1 = *(int **)(this + 0x22c);
-  if (((piVar1 == (int *)0x0) || (*(int *)(this + 0x230) - (int)piVar1 >> 2 == 0)) ||
-     ((iVar3 = *piVar1, *(int *)(iVar3 + 0x46c) == 0 ||
-      ((param_2 != '\0' && (*(char *)(iVar3 + 0x492) == '\0')))))) {
-    iVar3 = 0;
+  piVar1 = this->field_22c;
+  if (((piVar1 == (int *)0x0) || ((int)this->field_230 - (int)piVar1 >> 2 == 0)) ||
+     ((iVar4 = *piVar1, *(int *)(iVar4 + 0x46c) == 0 ||
+      ((param_2 != '\0' && (*(char *)(iVar4 + 0x492) == '\0')))))) {
+    iVar4 = 0;
   }
-  return iVar3;
+  return iVar4;
 }
 
 
 
 // 005c0c20  gaia::MoverAI::vf95
 
+/* WARNING: Type propagation algorithm not settling */
+
 int __thiscall gaia::MoverAI::vf95(MoverAI *this,undefined4 param_2)
 
 {
   int *piVar1;
   char cVar2;
-  int iVar3;
-  int *piVar4;
+  uint uVar3;
+  int iVar4;
+  int *piVar5;
   
-  piVar1 = (int *)(&g_HandleTable)[(*(uint *)(this + 0x284) & 0xffff) * 2];
-  if ((((&g_HandleTable_check)[(*(uint *)(this + 0x284) & 0xffff) * 2] == *(int *)(this + 0x284)) &&
-      (piVar1 != (int *)0x0)) && (cVar2 = (**(code **)(*piVar1 + 0x18c))(), cVar2 != '\0')) {
-    iVar3 = Registry_FindByTypeKey(piVar1,0);
-    return iVar3;
+  uVar3 = this->hField_284 & 0xffff;
+  piVar1 = (int *)(&g_HandleTable)[uVar3 * 2];
+  if ((((&g_HandleTable_check)[uVar3 * 2] == this->hField_284) && (piVar1 != (int *)0x0)) &&
+     (cVar2 = (**(code **)(*piVar1 + 0x18c))(), cVar2 != '\0')) {
+    iVar4 = Registry_FindByTypeKey(piVar1,0);
+    return iVar4;
   }
-  iVar3 = (**(code **)(*(int *)this + 0x24c))(param_2);
-  piVar1 = *(int **)(this + 0x230);
-  piVar4 = *(int **)(this + 0x22c);
-  if (piVar4 != piVar1) {
-    while (*(int *)(*piVar4 + 0x468) < 3) {
+  iVar4 = (**(code **)((int)(this->base).base.base.base.base.vftable + 0x24c))(param_2);
+  piVar1 = this->field_230;
+  piVar5 = this->field_22c;
+  if (piVar5 != piVar1) {
+    while (*(int *)(*piVar5 + 0x468) < 3) {
       cVar2 = Getter_FlagAt0x443();
       if (cVar2 != '\0') {
-        return *piVar4;
+        return *piVar5;
       }
-      piVar4 = piVar4 + 1;
-      if (piVar4 == piVar1) {
-        return iVar3;
+      piVar5 = piVar5 + 1;
+      if (piVar5 == piVar1) {
+        return iVar4;
       }
     }
   }
-  return iVar3;
+  return iVar4;
 }
 
 
@@ -14731,7 +14813,7 @@ void __thiscall gaia::MoverAI::vf69(MoverAI *this,undefined4 param_2)
   if (iVar2 != 0) {
     cVar1 = Getter_Flag0x442();
     if (cVar1 != '\0') {
-      (**(code **)(**(int **)(this + 0x180) + 0x3c))(iVar2);
+      (**(code **)(*(int *)this->field_180 + 0x3c))(iVar2);
     }
   }
   return;
@@ -14787,15 +14869,16 @@ Obj_CheckPosThenCall
 
 // 005c0f70  gaia::MoverAI::vf1D
 
+/* WARNING: Type propagation algorithm not settling */
+
 void __thiscall gaia::MoverAI::vf1D(MoverAI *this,int param_2)
 
 {
   char cVar1;
   
   cVar1 = Handle_ResolveValid();
-  if ((cVar1 != '\0') && (*(short *)(param_2 + 0x10) == *(short *)(*(int *)(this + 0x1d8) + 0x130)))
-  {
-    (**(code **)(*(int *)this + 0xd8))();
+  if ((cVar1 != '\0') && (*(short *)(param_2 + 0x10) == *(short *)((int)this->field_1d8 + 0x130))) {
+    (**(code **)((int)(this->base).base.base.base.base.vftable + 0xd8))();
   }
   return;
 }
@@ -14814,7 +14897,7 @@ void __thiscall gaia::MoverAI::vf2D(MoverAI *this,int param_2)
   if ((((cVar1 != '\0') && (iVar2 = Handle_ResolveSelfC(), iVar2 != 0)) &&
       (iVar2 = Table_GetValueByWordKey2(), iVar2 != 0)) &&
      (cVar1 = Tree_IsAncestorOf(DAT_01279d84), cVar1 != '\0')) {
-    (**(code **)(**(int **)(this + 0x180) + 0x2c))(iVar2,*(undefined4 *)(param_2 + 0x24));
+    (**(code **)(*(int *)this->field_180 + 0x2c))(iVar2,*(undefined4 *)(param_2 + 0x24));
   }
   return;
 }
@@ -14838,7 +14921,7 @@ void __thiscall gaia::MoverAI::vf22(MoverAI *this)
   }
                     /* WARNING: Could not recover jumptable at 0x005c1075. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(**(int **)(this + 0x180) + 0x28))();
+  (**(code **)(*(int *)this->field_180 + 0x28))();
   return;
 }
 
@@ -14853,8 +14936,8 @@ void __thiscall gaia::MoverAI::vf24(MoverAI *this,int param_2)
   
   cVar1 = Handle_ResolveValid();
   if (cVar1 != '\0') {
-    if ((*(float *)(this + 0x1b8) < *(float *)(param_2 + 0x10)) &&
-       (*(float *)(param_2 + 0x14) <= *(float *)(this + 0x1b8))) {
+    if ((this->field_1b8 < *(float *)(param_2 + 0x10)) &&
+       (*(float *)(param_2 + 0x14) <= this->field_1b8)) {
       Flags_OrWithState(1,0);
     }
   }
@@ -14864,6 +14947,8 @@ void __thiscall gaia::MoverAI::vf24(MoverAI *this,int param_2)
 
 
 // 005c10f0  gaia::MoverAI::vf25
+
+/* WARNING: Type propagation algorithm not settling */
 
 void __thiscall gaia::MoverAI::vf25(MoverAI *this,int param_2)
 
@@ -14890,16 +14975,16 @@ void __thiscall gaia::MoverAI::vf25(MoverAI *this,int param_2)
     case 4:
       uVar4 = 100;
     }
-    uVar2 = (**(code **)(*(int *)this + 0x154))();
+    uVar2 = (**(code **)((int)(this->base).base.base.base.base.vftable + 0x154))();
     cVar1 = Table_CheckEntryFlag(uVar2);
     if ((cVar1 != '\0') || (*(char *)(iVar3 + 0x28) != '\0')) {
       std::bad_alloc::ctor_dtor
                 (*(undefined4 *)(iVar3 + 0x10),iVar3 + 0x14,*(undefined4 *)(iVar3 + 0x20),uVar4,
                  *(undefined1 *)(iVar3 + 0x28));
-      iVar3 = (**(code **)(*(int *)this + 0x1cc))();
+      iVar3 = (**(code **)((int)(this->base).base.base.base.base.vftable + 0x1cc))();
       cVar1 = Sphere_FindContaining(iVar3 + 0x24,3,&param_2);
       if (cVar1 != '\0') {
-        this[0x158] = (MoverAI)0x1;
+        (this->base).field_158 = true;
       }
     }
   }
@@ -14909,6 +14994,8 @@ void __thiscall gaia::MoverAI::vf25(MoverAI *this,int param_2)
 
 
 // 005c11c0  gaia::MoverAI::vf3F
+
+/* WARNING: Type propagation algorithm not settling */
 
 void __thiscall gaia::MoverAI::vf3F(MoverAI *this,undefined4 *param_2)
 
@@ -14924,7 +15011,7 @@ void __thiscall gaia::MoverAI::vf3F(MoverAI *this,undefined4 *param_2)
   *(undefined4 *)(iVar2 + 0x10) = uVar1;
                     /* WARNING: Could not recover jumptable at 0x005c11ec. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(*(int *)this + 0x38))();
+  (**(code **)((int)(this->base).base.base.base.base.vftable + 0x38))();
   return;
 }
 
@@ -15185,12 +15272,13 @@ int Getter_CountDwords(void)
 
 // 005c16f0  gaia::MoverAI::vf89
 
+/* WARNING: Type propagation algorithm not settling */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 float __thiscall gaia::MoverAI::vf89(MoverAI *this,float param_2)
 
 {
-  int iVar1;
+  void *pvVar1;
   char cVar2;
   float fVar3;
   undefined4 uVar4;
@@ -15227,10 +15315,10 @@ float __thiscall gaia::MoverAI::vf89(MoverAI *this,float param_2)
     DAT_012779fc = 0;
     DAT_01277a00 = 0;
   }
-  (**(code **)(*(int *)this + 0x1e4))(&DAT_012779f8);
-  iVar1 = *(int *)(this + 0x1d0);
-  if (this[0x1cc] == (MoverAI)0x0) {
-    return (float)(iVar1 + 0x60);
+  (**(code **)((int)(this->base).base.base.base.base.vftable + 0x1e4))(&DAT_012779f8);
+  pvVar1 = this->field_1d0;
+  if (this->field_1cc == false) {
+    return (float)((int)pvVar1 + 0x60);
   }
   if ((_DAT_01279dac & 1) == 0) {
     _DAT_01279dac = _DAT_01279dac | 1;
@@ -15244,9 +15332,10 @@ float __thiscall gaia::MoverAI::vf89(MoverAI *this,float param_2)
     DAT_01279d94 = 0.0;
     DAT_01279d98 = 0.0;
   }
-  fVar3 = ABS(*(float *)(iVar1 + 100) - DAT_01279d94);
-  if (((fVar3 <= _DAT_01279da4) && (ABS(*(float *)(iVar1 + 0x60) - DAT_01279d90) <= _DAT_01279da0))
-     && (ABS(*(float *)(iVar1 + 0x68) - DAT_01279d98) <= _DAT_01279da8)) {
+  fVar3 = ABS(*(float *)((int)pvVar1 + 100) - DAT_01279d94);
+  if (((fVar3 <= _DAT_01279da4) &&
+      (ABS(*(float *)((int)pvVar1 + 0x60) - DAT_01279d90) <= _DAT_01279da0)) &&
+     (ABS(*(float *)((int)pvVar1 + 0x68) - DAT_01279d98) <= _DAT_01279da8)) {
     return fVar3;
   }
   fVar3 = (float)Actor_GetStateFlag();
@@ -15259,12 +15348,12 @@ float __thiscall gaia::MoverAI::vf89(MoverAI *this,float param_2)
   if (SUB41(fVar3,0) == '\0') {
     return fVar3;
   }
-  iVar1 = *(int *)(this + 0x1d8);
+  pvVar1 = this->field_1d8;
   afStack_74[1] = 0.0;
-  fStack_68 = *(float *)(iVar1 + 0x94);
-  fStack_60 = *(float *)(iVar1 + 0x9c);
-  fStack_7c = *(float *)(iVar1 + 0x154);
-  fStack_78 = *(float *)(iVar1 + 0x158);
+  fStack_68 = *(float *)((int)pvVar1 + 0x94);
+  fStack_60 = *(float *)((int)pvVar1 + 0x9c);
+  fStack_7c = *(float *)((int)pvVar1 + 0x154);
+  fStack_78 = *(float *)((int)pvVar1 + 0x158);
   fStack_80 = 0.0;
   fStack_44 = 1.0;
   fStack_40 = 0.0;
@@ -15295,15 +15384,15 @@ float __thiscall gaia::MoverAI::vf89(MoverAI *this,float param_2)
   }
   fVar8 = (float10)IK_ComputeAngleWeight(0);
   fVar3 = (float)fVar8;
-  if ((*(char *)(*(int *)(this + 0x1d8) + 0x17c) == '\0') &&
+  if ((*(char *)((int)this->field_1d8 + 0x17c) == '\0') &&
      (pbVar5 = (byte *)Slot_ReadSeqWithLock(auStack_84), (*pbVar5 & 1) != 0)) {
-    iVar6 = Actor_GetStatePtr(*(undefined4 *)(*(int *)(this + 0x1d8) + 0x178));
-    iVar1 = *(int *)(this + 0x1d8);
-    uVar4 = *(undefined4 *)(iVar1 + 0x178);
+    iVar6 = Actor_GetStatePtr(*(undefined4 *)((int)this->field_1d8 + 0x178));
+    pvVar1 = this->field_1d8;
+    uVar4 = *(undefined4 *)((int)pvVar1 + 0x178);
     uVar9 = 0;
     iVar6 = iVar6 + 0x28;
     uVar7 = Vec3_LookupDynamicPos(afStack_50);
-    cVar2 = Cmp_GridNeighborFromEvents(iVar1 + 0x94,uVar7,uVar4,iVar6,uVar9);
+    cVar2 = Cmp_GridNeighborFromEvents((int)pvVar1 + 0x94,uVar7,uVar4,iVar6,uVar9);
     if (cVar2 != '\0') {
       Vec3_LookupDynamicPos(afStack_50);
       fStack_5c = fStack_68 - afStack_50[0];
@@ -15320,7 +15409,7 @@ float __thiscall gaia::MoverAI::vf89(MoverAI *this,float param_2)
   fStack_80 = fVar3 * fStack_80;
   fStack_7c = fVar3 * fStack_7c;
   fStack_78 = fVar3 * fStack_78;
-  fVar3 = (float)(**(code **)(*(int *)this + 0x1e4))(&fStack_80);
+  fVar3 = (float)(**(code **)((int)(this->base).base.base.base.base.vftable + 0x1e4))(&fStack_80);
   return fVar3;
 }
 
@@ -15328,12 +15417,13 @@ float __thiscall gaia::MoverAI::vf89(MoverAI *this,float param_2)
 
 // 005c1c90  gaia::MoverAI::vf8A
 
+/* WARNING: Type propagation algorithm not settling */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void __thiscall gaia::MoverAI::vf8A(MoverAI *this,float param_2,char param_3)
 
 {
-  int iVar1;
+  void *pvVar1;
   char cVar2;
   undefined4 uVar3;
   float10 fVar4;
@@ -15369,11 +15459,11 @@ void __thiscall gaia::MoverAI::vf8A(MoverAI *this,float param_2,char param_3)
     DAT_012779fc = 0;
     DAT_01277a00 = 0;
   }
-  (**(code **)(*(int *)this + 0x1e4))(&DAT_012779f8);
-  iVar1 = *(int *)(this + 0x1d0);
-  fStack_50 = *(float *)(iVar1 + 0x60);
-  fStack_4c = *(float *)(iVar1 + 100);
-  fStack_48 = *(float *)(iVar1 + 0x68);
+  (**(code **)((int)(this->base).base.base.base.base.vftable + 0x1e4))(&DAT_012779f8);
+  pvVar1 = this->field_1d0;
+  fStack_50 = *(float *)((int)pvVar1 + 0x60);
+  fStack_4c = *(float *)((int)pvVar1 + 100);
+  fStack_48 = *(float *)((int)pvVar1 + 0x68);
   if ((_DAT_01279dac & 1) == 0) {
     _DAT_01279dac = _DAT_01279dac | 1;
     _DAT_01279da0 = 0.0001;
@@ -15391,17 +15481,17 @@ void __thiscall gaia::MoverAI::vf8A(MoverAI *this,float param_2,char param_3)
      (ABS(fStack_48 - DAT_01279d98) <= _DAT_01279da8)) {
     return;
   }
-  if (((this[0x1cc] != (MoverAI)0x0) && (cVar2 = Actor_GetStateFlag(), cVar2 != '\0')) &&
-     (*(int *)(*(int *)(this + 0x1d0) + 0x48) != 0)) {
+  if (((this->field_1cc != false) && (cVar2 = Actor_GetStateFlag(), cVar2 != '\0')) &&
+     (*(int *)((int)this->field_1d0 + 0x48) != 0)) {
     Vec3_LookupDynamicPos(&fStack_74);
     uVar3 = Vec3_GetFloatMaxStatic();
     cVar2 = Vec3_IsDifferent(uVar3);
     if (cVar2 != '\0') {
-      iVar1 = *(int *)(this + 0x1d8);
-      uStack_68 = *(undefined4 *)(iVar1 + 0x94);
-      uStack_58 = *(undefined4 *)(iVar1 + 0x154);
-      uStack_60 = *(undefined4 *)(iVar1 + 0x9c);
-      uStack_54 = *(undefined4 *)(iVar1 + 0x158);
+      pvVar1 = this->field_1d8;
+      uStack_68 = *(undefined4 *)((int)pvVar1 + 0x94);
+      uStack_58 = *(undefined4 *)((int)pvVar1 + 0x154);
+      uStack_60 = *(undefined4 *)((int)pvVar1 + 0x9c);
+      uStack_54 = *(undefined4 *)((int)pvVar1 + 0x158);
       uStack_64 = 0;
       uStack_5c = 0;
       Mat4_SetIdentityWithTranslation(&uStack_68);
@@ -15434,8 +15524,8 @@ void __thiscall gaia::MoverAI::vf8A(MoverAI *this,float param_2,char param_3)
       fStack_80 = fVar5 * fStack_80;
       fStack_7c = fVar5 * fStack_7c;
       fStack_78 = fVar5 * fStack_78;
-      (**(code **)(*(int *)this + 0x1e4))(&fStack_80);
-      if (*(char *)(*(int *)(this + 0x1d8) + 0x17c) == '\0') {
+      (**(code **)((int)(this->base).base.base.base.base.vftable + 0x1e4))(&fStack_80);
+      if (*(char *)((int)this->field_1d8 + 0x17c) == '\0') {
         Obj_SetPosAndDirty(&uStack_54);
       }
     }
@@ -15555,10 +15645,10 @@ void Vec_ResetAndFree(void)
 
 
 
-// 005c2400  Adept::ReceiverDataMessageOf<gaia::MoverAI::HitData>::vf00
+// 005c2400  Adept::ReceiverDataMessageOf<gaia::MoverAI::HitData>::Clone
 
 void __thiscall
-Adept::ReceiverDataMessageOf<gaia::MoverAI::HitData>::vf00
+Adept::ReceiverDataMessageOf<gaia::MoverAI::HitData>::Clone
           (ReceiverDataMessageOf<gaia::MoverAI::HitData> *this)
 
 {
@@ -15890,8 +15980,8 @@ void Threats_PruneInactive(void)
     puVar5 = puVar4 + 1;
     do {
       pTVar1 = (Threat *)*puVar4;
-      if ((((*(int *)(pTVar1 + 0x4b4) == 0) && (pTVar1[0x148] == (Threat)0x0)) &&
-          (*(int *)(pTVar1 + 0x46c) != 6)) && (*(int *)(pTVar1 + 0x4c8) != 0)) {
+      if ((((pTVar1->field_4b4 == 0) && (pTVar1->flag_148 == 0)) && (pTVar1->field_46c != 6)) &&
+         (pTVar1->ref_4c8 != (void *)0x0)) {
         gaia::Threat::ctor_dtor(pTVar1);
         Mem_FreeOrRelease(pTVar1,DAT_011e86d8);
         iVar3 = *(int *)(in_ECX + 0x230) - (int)puVar5 >> 2;
@@ -15912,8 +16002,7 @@ void Threats_PruneInactive(void)
     puVar5 = puVar4 + 1;
     do {
       pTVar1 = (Threat *)*puVar4;
-      if (((*(int *)(pTVar1 + 0x4b4) == 0) && (pTVar1[0x148] == (Threat)0x0)) &&
-         (*(int *)(pTVar1 + 0x46c) != 6)) {
+      if (((pTVar1->field_4b4 == 0) && (pTVar1->flag_148 == 0)) && (pTVar1->field_46c != 6)) {
         if (pTVar1 != (Threat *)0x0) {
           gaia::Threat::ctor_dtor(pTVar1);
           Mem_FreeOrRelease(pTVar1,DAT_011e86d8);

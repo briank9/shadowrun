@@ -7997,12 +7997,13 @@ void hkShapeCollectionFilter::ctor_dtor(int param_1,int param_2)
   LPVOID pvVar7;
   undefined4 uVar8;
   undefined4 *puVar9;
-  int *piVar10;
+  hkPhantomOverlapListener *phVar10;
+  int *piVar11;
   undefined4 *in_ECX;
-  int iVar11;
-  float10 fVar12;
-  char *pcVar13;
+  int iVar12;
+  float10 fVar13;
   char *pcVar14;
+  char *pcVar15;
   int *piStack_30c;
   undefined4 *puStack_308;
   undefined2 uStack_304;
@@ -8119,20 +8120,20 @@ void hkShapeCollectionFilter::ctor_dtor(int param_1,int param_2)
   uVar8 = (*(code *)PTR_hk_00b241e0_01164160)
                     (in_ECX + 0xb8,in_ECX + 0xbc,*(undefined4 *)(param_1 + 0x6c));
   in_ECX[0x15] = uVar8;
-  iVar11 = *(int *)(param_1 + 0x20);
-  in_ECX[0xc2] = iVar11;
-  in_ECX[0xc3] = iVar11 / 2;
+  iVar12 = *(int *)(param_1 + 0x20);
+  in_ECX[0xc2] = iVar12;
+  in_ECX[0xc3] = iVar12 / 2;
   in_ECX[0xc1] = *(undefined4 *)(param_1 + 0x60);
   if (param_2 != 0x9e34) {
     hkErrStream::ctor_dtor(auStack_210,0x200);
-    pcVar14 = "]. **";
-    pcVar13 = "], used with code built with [";
+    pcVar15 = "]. **";
+    pcVar14 = "], used with code built with [";
     uVar8 = 0x9e34;
     Log_WriteStringOrNull("** Havok libs built with version [");
     Log_FormatMessage(uVar8);
-    Log_WriteStringOrNull(pcVar13);
-    Log_FormatAndWrite(param_2);
     Log_WriteStringOrNull(pcVar14);
+    Log_FormatAndWrite(param_2);
+    Log_WriteStringOrNull(pcVar15);
     (**(code **)(*DAT_0195b8f4 + 8))(3,0x53c94b42,auStack_210,".\\world\\hkWorld.cpp",0x98a);
     hkBaseObject::ctor_dtor();
   }
@@ -8161,14 +8162,14 @@ void hkShapeCollectionFilter::ctor_dtor(int param_1,int param_2)
   *(undefined1 *)((int)in_ECX + 0x2dd) = *(undefined1 *)(param_1 + 0xa4);
   *(undefined1 *)((int)in_ECX + 0x2de) = *(undefined1 *)(param_1 + 0xa5);
   *(undefined1 *)((int)in_ECX + 0x2df) = *(undefined1 *)(param_1 + 0xa6);
-  fVar12 = (float10)_CIsqrt();
-  fVar2 = (float)fVar12;
+  fVar13 = (float10)_CIsqrt();
+  fVar2 = (float)fVar13;
   if (fVar2 == 0.0) {
     fVar2 = 9.81;
   }
-  iVar11 = 0;
+  iVar12 = 0;
   do {
-    switch(iVar11) {
+    switch(iVar12) {
     case 0:
     case 1:
       fStack_2fc = 1.1920929e-07;
@@ -8195,7 +8196,7 @@ void hkShapeCollectionFilter::ctor_dtor(int param_1,int param_2)
     }
     puStack_308 = (undefined4 *)0x3dcccccd;
 LAB_00aa8a98:
-    pfVar1 = (float *)(in_ECX + iVar11 * 8 + 0x81);
+    pfVar1 = (float *)(in_ECX + iVar12 * 8 + 0x81);
     uStack_304 = (undefined2)(int)ROUND(((float)(int)in_ECX[0xb3] * (float)puStack_308) / 0.016);
     *(undefined2 *)(pfVar1 + 4) = uStack_304;
     fStack_2fc = fStack_2fc * fVar2;
@@ -8209,7 +8210,7 @@ LAB_00aa8a98:
       fVar3 = ((float)in_ECX[0xb6] * 0.016) / (float)piStack_30c;
     }
     pfVar1[3] = fVar3;
-    iVar11 = iVar11 + 1;
+    iVar12 = iVar12 + 1;
     fVar3 = *(float *)(param_1 + 0xac);
     pfVar1[5] = fVar3;
     pfVar1[6] = fVar3 * 4.0;
@@ -8223,11 +8224,11 @@ LAB_00aa8a98:
     *(short *)((int)pfVar1 + 0x1e) =
          (short)((uint)((float)((int)*(short *)((int)pfVar1 + 0x1e) << 0x10) *
                        (float)((int)sVar6 << 0x10)) >> 0x10);
-  } while (iVar11 < 6);
-  iVar11 = *(int *)(param_1 + 0x68);
-  in_ECX[0x14] = iVar11;
-  if ((iVar11 != 0) && (*(short *)(iVar11 + 4) != 0)) {
-    *(short *)(iVar11 + 6) = *(short *)(iVar11 + 6) + 1;
+  } while (iVar12 < 6);
+  iVar12 = *(int *)(param_1 + 0x68);
+  in_ECX[0x14] = iVar12;
+  if ((iVar12 != 0) && (*(short *)(iVar12 + 4) != 0)) {
+    *(short *)(iVar12 + 6) = *(short *)(iVar12 + 6) + 1;
   }
   cVar4 = *(char *)(param_1 + 0xb6);
   *(char *)(in_ECX + 0x30) = cVar4;
@@ -8260,8 +8261,8 @@ LAB_00aa8a98:
   *puVar9 = hkPhantomBroadPhaseListener::vftable;
   in_ECX[0x17] = puVar9;
   TlsGetValue(DAT_0195b754);
-  iVar11 = Alloc_FreeSized(0xc,0x1f);
-  *(undefined2 *)(iVar11 + 4) = 0xc;
+  iVar12 = Alloc_FreeSized(0xc,0x1f);
+  *(undefined2 *)(iVar12 + 4) = 0xc;
   uVar8 = hkEntityEntityBroadPhaseListener::ctor_dtor(in_ECX);
   in_ECX[0x18] = uVar8;
   TlsGetValue(DAT_0195b754);
@@ -8280,12 +8281,12 @@ LAB_00aa8a98:
   *(undefined4 *)(in_ECX[0x16] + 0x68) = in_ECX[0x19];
   *(undefined4 *)(in_ECX[0x16] + 0x6c) = in_ECX[0x19];
   TlsGetValue(DAT_0195b754);
-  iVar11 = Alloc_FreeSized(0xc,0x20);
-  *(undefined2 *)(iVar11 + 4) = 0xc;
+  iVar12 = Alloc_FreeSized(0xc,0x20);
+  *(undefined2 *)(iVar12 + 4) = 0xc;
   puVar9 = (undefined4 *)hkSimpleConstraintContactMgr::Factory::ctor_dtor(in_ECX);
   TlsGetValue(DAT_0195b754);
-  iVar11 = Alloc_FreeSized(0x1d10,0x25);
-  *(undefined2 *)(iVar11 + 4) = 0x1d10;
+  iVar12 = Alloc_FreeSized(0x1d10,0x25);
+  *(undefined2 *)(iVar12 + 4) = 0x1d10;
   uVar8 = hkCollisionDispatcher::ctor_dtor(&LAB_00a96510,puVar9);
   in_ECX[0x1c] = uVar8;
   if ((*(short *)(puVar9 + 1) != 0) &&
@@ -8293,8 +8294,8 @@ LAB_00aa8a98:
      *(short *)((int)puVar9 + 6) == 0)) {
     (**(code **)*puVar9)(1);
   }
-  iVar11 = *(int *)(param_1 + 0x54);
-  if (iVar11 == 0) {
+  iVar12 = *(int *)(param_1 + 0x54);
+  if (iVar12 == 0) {
     TlsGetValue(DAT_0195b754);
     puVar9 = (undefined4 *)Alloc_FreeSized(0x30,0x25);
     *(undefined2 *)(puVar9 + 1) = 0x30;
@@ -8312,13 +8313,13 @@ LAB_00aa8a98:
     in_ECX[0x1b] = puVar9;
   }
   else {
-    in_ECX[0x1b] = iVar11;
-    if (*(short *)(iVar11 + 4) != 0) {
-      *(short *)(iVar11 + 6) = *(short *)(iVar11 + 6) + 1;
+    in_ECX[0x1b] = iVar12;
+    if (*(short *)(iVar12 + 4) != 0) {
+      *(short *)(iVar12 + 6) = *(short *)(iVar12 + 6) + 1;
     }
   }
-  iVar11 = *(int *)(param_1 + 0x58);
-  if (iVar11 == 0) {
+  iVar12 = *(int *)(param_1 + 0x58);
+  if (iVar12 == 0) {
     TlsGetValue(DAT_0195b754);
     puVar9 = (undefined4 *)Alloc_FreeSized(8,0x25);
     *(undefined2 *)(puVar9 + 1) = 8;
@@ -8327,9 +8328,9 @@ LAB_00aa8a98:
     in_ECX[0x1d] = puVar9;
   }
   else {
-    in_ECX[0x1d] = iVar11;
-    if (*(short *)(iVar11 + 4) != 0) {
-      *(short *)(iVar11 + 6) = *(short *)(iVar11 + 6) + 1;
+    in_ECX[0x1d] = iVar12;
+    if (*(short *)(iVar12 + 4) != 0) {
+      *(short *)(iVar12 + 6) = *(short *)(iVar12 + 6) + 1;
     }
   }
   pvVar7 = TlsGetValue(DAT_0195b754);
@@ -8345,12 +8346,12 @@ LAB_00aa8a98:
   *piStack_30c = in_ECX[0x1c];
   piStack_30c[1] = *(int *)(param_1 + 0x50);
   if (in_ECX[0x1b] == 0) {
-    iVar11 = 0;
+    iVar12 = 0;
   }
   else {
-    iVar11 = in_ECX[0x1b] + 0xc;
+    iVar12 = in_ECX[0x1b] + 0xc;
   }
-  piStack_30c[2] = iVar11;
+  piStack_30c[2] = iVar12;
   piStack_30c[3] = in_ECX[0x1d];
   pvVar7 = TlsGetValue(DAT_0195b754);
   puVar9 = *(undefined4 **)((int)pvVar7 + 0x40);
@@ -8379,17 +8380,17 @@ LAB_00aa8a98:
     *(undefined1 *)(param_1 + 0xb5) = 3;
   }
   in_ECX[0x28] = 0;
-  iVar11 = (int)*(char *)(param_1 + 0xb5);
-  in_ECX[0x38] = iVar11;
-  if (iVar11 == 1) {
+  iVar12 = (int)*(char *)(param_1 + 0xb5);
+  in_ECX[0x38] = iVar12;
+  if (iVar12 == 1) {
     TlsGetValue(DAT_0195b754);
-    iVar11 = Alloc_FreeSized(0x28,0x13);
-    *(undefined2 *)(iVar11 + 4) = 0x28;
+    iVar12 = Alloc_FreeSized(0x28,0x13);
+    *(undefined2 *)(iVar12 + 4) = 0x28;
     uVar8 = hkSimulation::ctor_dtor(in_ECX);
   }
   else {
-    if (iVar11 != 2) {
-      if (iVar11 == 3) {
+    if (iVar12 != 2) {
+      if (iVar12 == 3) {
         pvVar7 = TlsGetValue(DAT_0195b754);
         puVar9 = *(undefined4 **)((int)pvVar7 + 0x58);
         if (puVar9 == (undefined4 *)0x0) {
@@ -8423,8 +8424,8 @@ LAB_00aa8a98:
         }
         in_ECX[0x2c] = uVar8;
         TlsGetValue(DAT_0195b754);
-        iVar11 = Alloc_FreeSized(0x400,0x13);
-        *(undefined2 *)(iVar11 + 4) = 0x400;
+        iVar12 = Alloc_FreeSized(0x400,0x13);
+        *(undefined2 *)(iVar12 + 4) = 0x400;
         uVar8 = hkMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::ctor_dtor(in_ECX);
         in_ECX[2] = uVar8;
         in_ECX[0x28] = *(undefined4 *)(param_1 + 0xb8);
@@ -8432,8 +8433,8 @@ LAB_00aa8a98:
       goto LAB_00aa9116;
     }
     TlsGetValue(DAT_0195b754);
-    iVar11 = Alloc_FreeSized(0x50,0x13);
-    *(undefined2 *)(iVar11 + 4) = 0x50;
+    iVar12 = Alloc_FreeSized(0x50,0x13);
+    *(undefined2 *)(iVar12 + 4) = 0x50;
     uVar8 = hkContinuousSimulation::ctor_dtor(in_ECX);
   }
   in_ECX[2] = uVar8;
@@ -8493,8 +8494,8 @@ LAB_00aa9116:
   }
   in_ECX[0x2b] = puStack_308;
   *(undefined4 *)(in_ECX[2] + 0x20) = *(undefined4 *)(param_1 + 0xc0);
-  fVar12 = (float10)_CIsqrt();
-  piStack_30c = (int *)(float)fVar12;
+  fVar13 = (float10)_CIsqrt();
+  piStack_30c = (int *)(float)fVar13;
   if ((float)piStack_30c == 0.0) {
     piStack_30c = (int *)0x411cf5c3;
   }
@@ -8513,31 +8514,31 @@ LAB_00aa9116:
   Havok::hk_00a90b40(&fStack_2f8);
   *(int *)(in_ECX[0x1a] + 0x30) = in_ECX[0x1c] + 0x1b3c;
   TlsGetValue(DAT_0195b754);
-  iVar11 = Alloc_FreeSized(0x70,0x30);
-  *(undefined2 *)(iVar11 + 4) = 0x70;
-  iVar11 = hkSimulationIsland::ctor_dtor(in_ECX);
-  in_ECX[8] = iVar11;
-  *(undefined2 *)(iVar11 + 0x20) = 0xffff;
+  iVar12 = Alloc_FreeSized(0x70,0x30);
+  *(undefined2 *)(iVar12 + 4) = 0x70;
+  iVar12 = hkSimulationIsland::ctor_dtor(in_ECX);
+  in_ECX[8] = iVar12;
+  *(undefined2 *)(iVar12 + 0x20) = 0xffff;
   *(byte *)(in_ECX[8] + 0x28) = *(byte *)(in_ECX[8] + 0x28) & 0xf3;
   *(byte *)(in_ECX[8] + 0x28) = *(byte *)(in_ECX[8] + 0x28) & 0xfc;
   if (*(char *)(in_ECX + 0x30) == '\0') {
     TlsGetValue(DAT_0195b754);
-    iVar11 = Alloc_FreeSized(0x70,0x30);
-    *(undefined2 *)(iVar11 + 4) = 0x70;
-    iVar11 = hkSimulationIsland::ctor_dtor(in_ECX);
+    iVar12 = Alloc_FreeSized(0x70,0x30);
+    *(undefined2 *)(iVar12 + 4) = 0x70;
+    iVar12 = hkSimulationIsland::ctor_dtor(in_ECX);
     if (in_ECX[0xb] == (in_ECX[0xc] & 0x3fffffff)) {
       Buffer_GrowDoubleCopy(in_ECX + 10,4);
     }
-    *(int *)(in_ECX[10] + in_ECX[0xb] * 4) = iVar11;
+    *(int *)(in_ECX[10] + in_ECX[0xb] * 4) = iVar12;
     in_ECX[0xb] = in_ECX[0xb] + 1;
-    *(undefined2 *)(iVar11 + 0x20) = 0;
+    *(undefined2 *)(iVar12 + 0x20) = 0;
   }
   Config_InitDefaults();
   uStack_240 = 0;
   uStack_220 = 7;
   TlsGetValue(DAT_0195b754);
-  iVar11 = Alloc_FreeSized(0x200,0x2b);
-  *(undefined2 *)(iVar11 + 4) = 0x200;
+  iVar12 = Alloc_FreeSized(0x200,0x2b);
+  *(undefined2 *)(iVar12 + 4) = 0x200;
   uVar8 = hkRigidBody::ctor_dtor(auStack_2d0);
   in_ECX[9] = uVar8;
   Sim_StepBodyGuarded(uVar8,1);
@@ -8549,17 +8550,17 @@ LAB_00aa9116:
   }
   else {
     TlsGetValue(DAT_0195b754);
-    iVar11 = Alloc_FreeSized(0x30,0xc);
-    *(undefined2 *)(iVar11 + 4) = 0x30;
-    uVar8 = hkPhantomOverlapListener::ctor_dtor(in_ECX,(int)*(char *)(param_1 + 0x28));
+    phVar10 = (hkPhantomOverlapListener *)Alloc_FreeSized(0x30,0xc);
+    *(undefined2 *)&phVar10->field_0x4 = 0x30;
+    uVar8 = hkPhantomOverlapListener::ctor_dtor(phVar10,in_ECX,(int)*(char *)(param_1 + 0x28));
     in_ECX[0x61] = uVar8;
   }
   TlsGetValue(DAT_0195b754);
-  iVar11 = Alloc_FreeSized(0x10,0x13);
-  *(undefined2 *)(iVar11 + 4) = 0x10;
-  piVar10 = (int *)hkDefaultWorldMaintenanceMgr::ctor_dtor();
-  in_ECX[0x13] = piVar10;
-  (**(code **)(*piVar10 + 8))();
+  iVar12 = Alloc_FreeSized(0x10,0x13);
+  *(undefined2 *)(iVar12 + 4) = 0x10;
+  piVar11 = (int *)hkDefaultWorldMaintenanceMgr::ctor_dtor();
+  in_ECX[0x13] = piVar11;
+  (**(code **)(*piVar11 + 8))();
   if (*(char *)(param_1 + 0xb5) != '\x03') {
     Havok::hk_00bd96b0();
   }
@@ -10752,11 +10753,10 @@ void hkSimpleShapePhantom::vf00(byte param_1)
 
 // 00aae9e0  CustomCachingShapePhantom::vf03
 
-CustomCachingShapePhantom * __thiscall
-CustomCachingShapePhantom::vf03(CustomCachingShapePhantom *this)
+undefined1 * __thiscall CustomCachingShapePhantom::vf03(CustomCachingShapePhantom *this)
 
 {
-  return this + 0x70;
+  return &(this->base).field_0x70;
 }
 
 
@@ -10776,7 +10776,7 @@ undefined4 __thiscall CustomCachingShapePhantom::vf02(CustomCachingShapePhantom 
   CustomCachingShapePhantom *local_8;
   int local_4;
   
-  iVar2 = *(int *)(this + 8);
+  iVar2 = *(int *)&(this->base).field_0x8;
   if (iVar2 != 0) {
     if (*(int *)(iVar2 + 0x80) != 0) {
       local_c[0] = 5;
@@ -10787,26 +10787,28 @@ undefined4 __thiscall CustomCachingShapePhantom::vf02(CustomCachingShapePhantom 
     }
     if (iVar2 != 0) {
       *(int *)(iVar2 + 0x80) = *(int *)(iVar2 + 0x80) + 1;
-      Collision_ScratchVtbl10Call(*(undefined4 *)(this + 8),this);
+      Collision_ScratchVtbl10Call(*(undefined4 *)&(this->base).field_0x8,this);
     }
   }
   if (*(short *)(param_2 + 4) != 0) {
     *(short *)(param_2 + 6) = *(short *)(param_2 + 6) + 1;
   }
-  puVar3 = *(undefined4 **)(this + 0x10);
+  puVar3 = *(undefined4 **)&(this->base).field_0x10;
   if (((puVar3 != (undefined4 *)0x0) && (*(short *)(puVar3 + 1) != 0)) &&
      (*(short *)((int)puVar3 + 6) = *(short *)((int)puVar3 + 6) + -1,
      *(short *)((int)puVar3 + 6) == 0)) {
     (**(code **)*puVar3)(1);
   }
-  *(int *)(this + 0x10) = param_2;
-  if (*(int *)(this + 8) != 0) {
-    List_NotifyReverseVtbl0C(*(int *)(this + 8),this);
+  iVar2 = *(int *)&(this->base).field_0x8;
+  *(int *)&(this->base).field_0x10 = param_2;
+  if (iVar2 != 0) {
+    List_NotifyReverseVtbl0C(iVar2,this);
   }
   Obj_DestroyChildrenAndClear();
-  if (*(int *)(this + 8) != 0) {
-    Collision_ProcessScratchTransform(*(int *)(this + 8),this);
-    iVar2 = *(int *)(this + 8);
+  iVar2 = *(int *)&(this->base).field_0x8;
+  if (iVar2 != 0) {
+    Collision_ProcessScratchTransform(iVar2,this);
+    iVar2 = *(int *)&(this->base).field_0x8;
     piVar1 = (int *)(iVar2 + 0x80);
     *piVar1 = *piVar1 + -1;
     if (((*piVar1 == 0) && (*(int *)(iVar2 + 0x7c) != 0)) && (*(char *)(iVar2 + 0x88) == '\0')) {
@@ -10873,8 +10875,9 @@ void Obj_SetPoseAndInterpolate(undefined4 *param_1,float param_2)
 void __thiscall CustomCachingShapePhantom::vf05(CustomCachingShapePhantom *this,undefined4 param_2)
 
 {
-  (**(code **)(**(int **)(this + 0x10) + 0x18))
-            (this + 0x70,*(float *)(*(int *)(*(int *)(this + 8) + 0x68) + 4) * 0.5,param_2);
+  (**(code **)(**(int **)&(this->base).field_0x10 + 0x18))
+            (&(this->base).field_0x70,
+             *(float *)(*(int *)(*(int *)&(this->base).field_0x8 + 0x68) + 4) * 0.5,param_2);
   return;
 }
 

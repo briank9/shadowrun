@@ -13,7 +13,7 @@ void __thiscall sr::Projectile::vf25(Projectile *this,undefined4 param_2,undefin
     DAT_012779ac = 0;
     DAT_012779b0 = 0;
   }
-  (**(code **)(*(int *)this + 0x13c))(param_2,&DAT_012779a8,&DAT_012779a8,param_3);
+  (**(code **)(*(int *)&(this->base).base + 0x13c))(param_2,&DAT_012779a8,&DAT_012779a8,param_3);
   return;
 }
 
@@ -31,40 +31,40 @@ undefined1 __thiscall sr::Projectile::vf18(void)
 
 // 008d17e0  sr::Projectile::vf42
 
-Projectile * __thiscall sr::Projectile::vf42(Projectile *this)
+float * __thiscall sr::Projectile::vf42(Projectile *this)
 
 {
-  return this + 0x354;
+  return this->field_354;
 }
 
 
 
 // 008d17f0  sr::Projectile::vf43
 
-Projectile * __thiscall sr::Projectile::vf43(Projectile *this)
+float * __thiscall sr::Projectile::vf43(Projectile *this)
 
 {
-  return this + 0x360;
+  return this->field_360;
 }
 
 
 
 // 008d1800  sr::Projectile::vf46
 
-Projectile * __thiscall sr::Projectile::vf46(Projectile *this)
+float * __thiscall sr::Projectile::vf46(Projectile *this)
 
 {
-  return this + 0x36c;
+  return this->field_36c;
 }
 
 
 
 // 008d1810  sr::Projectile::vf47
 
-Projectile * __thiscall sr::Projectile::vf47(Projectile *this)
+float * __thiscall sr::Projectile::vf47(Projectile *this)
 
 {
-  return this + 0x378;
+  return this->field_36c + 3;
 }
 
 
@@ -224,24 +224,16 @@ FUN_008d1820(float param_1,float param_2,float param_3,float param_4,float param
   float fStack_274;
   undefined4 local_268;
   undefined4 local_264;
-  undefined1 local_25c [4];
-  undefined4 local_258;
-  undefined4 local_254;
+  undefined1 local_25c [12];
   undefined1 local_250 [16];
   undefined1 local_240 [16];
   undefined1 local_230 [16];
   undefined1 local_220 [24];
   undefined1 auStack_208 [12];
   undefined1 auStack_1fc [12];
-  undefined1 local_1f0 [64];
-  undefined4 local_1b0;
-  undefined4 local_1ac;
-  int local_1a8;
+  BaseRayCaster local_1f0 [2];
   undefined1 auStack_120 [48];
-  undefined1 local_f0 [64];
-  undefined4 local_b0;
-  undefined4 local_ac;
-  float local_a8;
+  undefined1 local_f0 [212];
   void *local_1c;
   undefined1 *puStack_18;
   undefined4 local_14;
@@ -372,12 +364,12 @@ LAB_008d1ba7:
       local_268 = uVar6;
       local_264 = uVar1;
       Class_SetHandle(0xfc);
-      local_a8 = local_370;
-      local_b0 = uVar6;
-      local_ac = uVar1;
+      local_f0._72_4_ = local_370;
+      local_f0._64_4_ = uVar6;
+      local_f0._68_4_ = uVar1;
       Havok::AdeptWorldRayCaster::ctor_dtor(local_f0);
       local_14 = 0xffffffff;
-      Havok::BaseRayCaster::ctor_dtor();
+      Havok::BaseRayCaster::ctor_dtor((BaseRayCaster *)local_f0);
     }
     piVar9 = local_44c;
     iVar5 = local_450;
@@ -387,11 +379,11 @@ LAB_008d1ba7:
               (*(undefined2 *)(iVar5 + 0x3f4),local_484,local_240,local_220);
     local_14 = 3;
     if (*(char *)((int)in_ECX + 0x3e9) != '\0') {
-      local_258 = *(undefined4 *)(iVar5 + 0x350);
-      local_254 = *(undefined4 *)(iVar5 + 0x354);
-      local_1a8 = local_434;
-      local_1b0 = local_258;
-      local_1ac = local_254;
+      local_25c._4_4_ = *(undefined4 *)(iVar5 + 0x350);
+      local_25c._8_4_ = *(undefined4 *)(iVar5 + 0x354);
+      local_1f0[0]._72_4_ = local_434;
+      local_1f0[0]._64_4_ = local_25c._4_4_;
+      local_1f0[0]._68_4_ = local_25c._8_4_;
     }
     cVar3 = Havok::AdeptWorldRayCaster::ctor_dtor(local_1f0);
     if (cVar3 != '\0') {
@@ -446,7 +438,7 @@ LAB_008d1ba7:
               Log_PrintFormatted(puVar13,"TestForHit: early exit");
             }
             local_14 = 0xffffffff;
-            Havok::BaseRayCaster::ctor_dtor();
+            Havok::BaseRayCaster::ctor_dtor(local_1f0);
             goto LAB_008d3b13;
           }
           cVar3 = Tree_IsAncestorOf(DAT_01959f38);
@@ -504,7 +496,7 @@ LAB_008d1ba7:
                   Log_PrintFormatted(puVar13,"TestForHit: early exit - smart link activated save");
                 }
                 local_14 = 0xffffffff;
-                Havok::BaseRayCaster::ctor_dtor();
+                Havok::BaseRayCaster::ctor_dtor(local_1f0);
                 goto LAB_008d3b13;
               }
             }
@@ -642,7 +634,7 @@ LAB_008d27fc:
       }
     }
     local_14 = 0xffffffff;
-    Havok::BaseRayCaster::ctor_dtor();
+    Havok::BaseRayCaster::ctor_dtor(local_1f0);
   }
   if ((((*(char *)((int)in_ECX + 0x445) != '\0') && (*(char *)(local_450 + 0x400) != '\0')) &&
       (local_44c != (int *)0x0)) && (!bVar14)) {
@@ -871,14 +863,15 @@ void __thiscall sr::Projectile::vf4C(Projectile *this,uint param_2,int *param_3)
   float fVar3;
   char cVar4;
   uint uVar5;
-  int iVar6;
-  undefined4 uVar7;
-  float *pfVar8;
-  uint *puVar9;
-  int iVar10;
-  float fVar11;
-  undefined4 uVar12;
-  undefined1 *puVar13;
+  uint uVar6;
+  int iVar7;
+  undefined4 uVar8;
+  float *pfVar9;
+  uint *puVar10;
+  int iVar11;
+  float fVar12;
+  undefined4 uVar13;
+  undefined1 *puVar14;
   undefined1 auStack_222 [18];
   float fStack_210;
   float fStack_20c;
@@ -920,7 +913,7 @@ void __thiscall sr::Projectile::vf4C(Projectile *this,uint param_2,int *param_3)
   float fStack_164;
   undefined1 auStack_160 [12];
   float fStack_154;
-  undefined1 auStack_150 [208];
+  BaseRayCaster aBStack_150 [2];
   undefined1 local_80 [48];
   undefined1 local_50 [52];
   void *local_1c;
@@ -932,15 +925,17 @@ void __thiscall sr::Projectile::vf4C(Projectile *this,uint param_2,int *param_3)
   local_1c = ExceptionList;
   uVar5 = DAT_01106d90 ^ (uint)(auStack_222 + -0xe);
   ExceptionList = &local_1c;
-  if (this[0x3ea] != (Projectile)0x0) {
-    Havok::Collidable::vf4C(param_2,param_3);
+  if (this->field_3ea != 0) {
+    Havok::Collidable::vf4C((Collidable *)this,param_2,param_3);
   }
-  iVar10 = (&g_HandleTable)[(*(uint *)(this + 0x1c) & 0xffff) * 2];
-  if ((&g_HandleTable_check)[(*(uint *)(this + 0x1c) & 0xffff) * 2] != *(int *)(this + 0x1c)) {
-    iVar10 = 0;
+  uVar6 = *(uint *)&(this->base).base.field_0x1c & 0xffff;
+  iVar11 = (&g_HandleTable)[uVar6 * 2];
+  if ((&g_HandleTable_check)[uVar6 * 2] != *(int *)&(this->base).base.field_0x1c) {
+    iVar11 = 0;
   }
-  piVar1 = (int *)(&g_HandleTable)[(*(uint *)(this + 0xa0) & 0xffff) * 2];
-  if ((&g_HandleTable_check)[(*(uint *)(this + 0xa0) & 0xffff) * 2] != *(int *)(this + 0xa0)) {
+  uVar6 = *(uint *)&(this->base).base.field_0xa0 & 0xffff;
+  piVar1 = (int *)(&g_HandleTable)[uVar6 * 2];
+  if ((&g_HandleTable_check)[uVar6 * 2] != *(int *)&(this->base).base.field_0xa0) {
     ExceptionList = local_1c;
     return;
   }
@@ -948,16 +943,16 @@ void __thiscall sr::Projectile::vf4C(Projectile *this,uint param_2,int *param_3)
     ExceptionList = local_1c;
     return;
   }
-  if (this[0x3ea] != (Projectile)0x0) {
-    this[0x385] = (Projectile)0x1;
-    if ((1.0 < (float)*(double *)(DAT_0126deec + 0x30) - *(float *)(this + 0x3dc)) &&
+  if (this->field_3ea != 0) {
+    this->field_385 = 1;
+    if ((1.0 < (float)*(double *)(DAT_0126deec + 0x30) - this->field_3dc) &&
        (*(char *)(DAT_01279074 + 0x10d) != '\0')) {
-      *(float *)(this + 0x3dc) = (float)*(double *)(DAT_0126deec + 0x30);
-      if (*(int *)(iVar10 + 0x36c) == 0) {
-        iVar6 = (**(code **)(*(int *)this + 0x8c))(local_80,uVar5);
-        fStack_1f4 = *(float *)(iVar6 + 0x24);
-        uStack_1f0 = *(undefined4 *)(iVar6 + 0x28);
-        fStack_1ec = *(float *)(iVar6 + 0x2c);
+      this->field_3dc = (float)*(double *)(DAT_0126deec + 0x30);
+      if (*(int *)(iVar11 + 0x36c) == 0) {
+        iVar7 = (**(code **)(*(int *)&(this->base).base + 0x8c))(local_80,uVar5);
+        fStack_1f4 = *(float *)(iVar7 + 0x24);
+        uStack_1f0 = *(undefined4 *)(iVar7 + 0x28);
+        fStack_1ec = *(float *)(iVar7 + 0x2c);
         fStack_1ac = fStack_1f4;
         uStack_1a8 = uStack_1f0;
         fStack_1a4 = fStack_1ec;
@@ -965,68 +960,68 @@ void __thiscall sr::Projectile::vf4C(Projectile *this,uint param_2,int *param_3)
         fStack_1f4 = afStack_16c[0] * 0.3 + fStack_1f4;
         fStack_1ec = fStack_164 * 0.3 + fStack_1ec;
         Class_SetHandle(0xfc);
-        uVar7 = Event_FillRecordFields
+        uVar8 = Event_FillRecordFields
                           (0x40000000,&fStack_1ac,0x40c00000,3,1,auStack_1e0,0,0,DAT_01279268);
-        EventDispatcher_Broadcast(uVar7);
+        EventDispatcher_Broadcast(uVar8);
         Class_SetHandle(0xfc);
-        puVar13 = auStack_1e8;
-        uVar12 = 3;
-        pfVar8 = &fStack_1f4;
-        uVar7 = 0x40c00000;
+        puVar14 = auStack_1e8;
+        uVar13 = 3;
+        pfVar9 = &fStack_1f4;
+        uVar8 = 0x40c00000;
       }
       else {
-        if (*(int *)(iVar10 + 0x36c) != 1) goto LAB_008d3e6c;
+        if (*(int *)(iVar11 + 0x36c) != 1) goto LAB_008d3e6c;
         Class_SetHandle(0xfc);
-        iVar6 = (**(code **)(*(int *)this + 0x8c))(local_50);
-        puVar13 = local_1e4;
-        uVar12 = 2;
-        pfVar8 = (float *)(iVar6 + 0x24);
-        uVar7 = 0x40800000;
+        iVar7 = (**(code **)(*(int *)&(this->base).base + 0x8c))(local_50);
+        puVar14 = local_1e4;
+        uVar13 = 2;
+        pfVar9 = (float *)(iVar7 + 0x24);
+        uVar8 = 0x40800000;
       }
-      uVar7 = Event_FillRecordFields(0x40000000,pfVar8,uVar7,uVar12,1,puVar13,0,0,DAT_01279268);
-      EventDispatcher_Broadcast(uVar7);
+      uVar8 = Event_FillRecordFields(0x40000000,pfVar9,uVar8,uVar13,1,puVar14,0,0,DAT_01279268);
+      EventDispatcher_Broadcast(uVar8);
     }
   }
 LAB_008d3e6c:
-  if ((*(char *)(iVar10 + 0x3fd) != '\0') && (this[0x3ea] != (Projectile)0x0)) {
-    iVar10 = 0;
-    this[0x385] = (Projectile)0x0;
+  if ((*(char *)(iVar11 + 0x3fd) != '\0') && (this->field_3ea != 0)) {
+    iVar11 = 0;
+    this->field_385 = 0;
     if (param_2 != 0) {
-      iVar6 = 0;
+      iVar7 = 0;
       while (((param_2 & 1) == 0 ||
-             ((((iVar2 = *(int *)(*param_3 + 0x14 + iVar6), iVar2 != 10 && (iVar2 != 0xb)) &&
+             ((((iVar2 = *(int *)(*param_3 + 0x14 + iVar7), iVar2 != 10 && (iVar2 != 0xb)) &&
                (iVar2 != 0x14)) && (iVar2 != 0x15))))) {
-        iVar10 = iVar10 + 1;
-        iVar6 = iVar6 + 0x34;
+        iVar11 = iVar11 + 1;
+        iVar7 = iVar7 + 0x34;
         param_2 = param_2 >> 1;
         if (param_2 == 0) {
           ExceptionList = local_1c;
           return;
         }
       }
-      Struct_CopyWithZeroTail(&fStack_1d0,this + 0x3ac);
-      Struct_CopyWithZeroTail(&fStack_210,iVar10 * 0x34 + 0x24 + *param_3);
+      Struct_CopyWithZeroTail(&fStack_1d0,this->field_3a0 + 3);
+      Struct_CopyWithZeroTail(&fStack_210,iVar11 * 0x34 + 0x24 + *param_3);
       fStack_1d0 = fStack_210 - fStack_1d0;
       fStack_1cc = fStack_20c - fStack_1cc;
       fStack_1c8 = fStack_208 - fStack_1c8;
       fStack_154 = fStack_204 - fStack_1c4;
       fVar3 = fStack_1cc * fStack_1cc + fStack_1d0 * fStack_1d0 + fStack_1c8 * fStack_1c8;
-      fVar11 = 0.0;
+      fVar12 = 0.0;
       if (fVar3 != 0.0) {
-        fVar11 = 1.0 / SQRT(fVar3);
+        fVar12 = 1.0 / SQRT(fVar3);
       }
-      fStack_210 = fVar11 * fStack_1d0 * 1.2 + fStack_210;
-      fStack_20c = fStack_1cc * fVar11 * 1.2 + fStack_20c;
-      fStack_208 = fStack_1c8 * fVar11 * 1.2 + fStack_208;
-      fStack_204 = fStack_154 * fVar11 * 1.2 + fStack_204;
+      fStack_210 = fVar12 * fStack_1d0 * 1.2 + fStack_210;
+      fStack_20c = fStack_1cc * fVar12 * 1.2 + fStack_20c;
+      fStack_208 = fStack_1c8 * fVar12 * 1.2 + fStack_208;
+      fStack_204 = fStack_154 * fVar12 * 1.2 + fStack_204;
       Havok::ClosestHitCollector::ctor_dtor(piVar1[3],(short)piVar1[4],&fStack_1d0,&fStack_210);
       uStack_14 = 0;
-      cVar4 = Havok::AdeptWorldRayCaster::ctor_dtor(auStack_150);
+      cVar4 = Havok::AdeptWorldRayCaster::ctor_dtor(aBStack_150);
       if (cVar4 != '\0') {
-        puVar9 = (uint *)Widget_UpdateFromSource(auStack_170);
-        uVar5 = *puVar9 >> 2 & 0xffff;
+        puVar10 = (uint *)Widget_UpdateFromSource(auStack_170);
+        uVar5 = *puVar10 >> 2 & 0xffff;
         if (((uVar5 != 0xd) && (uVar5 != 0xe)) &&
-           ((iVar10 = Wrap_ReleaseMember0xB0(), iVar10 == 0 ||
+           ((iVar11 = Wrap_ReleaseMember0xB0(), iVar11 == 0 ||
             (cVar4 = Tree_IsAncestorOf(DAT_019579e8), cVar4 == '\0')))) {
           Havok::RayCaster::vf03(&fStack_1b8);
           Vec3_TransformAndNormalize(&fStack_1dc);
@@ -1043,13 +1038,13 @@ LAB_008d3e6c:
           uStack_184 = 0;
           uStack_180 = 0x3f800000;
           Matrix_BuildOrthonormalFrame(&fStack_1dc,1,2,0);
-          (**(code **)(*(int *)this + 0x94))(&uStack_1a0,0);
+          (**(code **)(*(int *)&(this->base).base + 0x94))(&uStack_1a0,0);
           (**(code **)(*piVar1 + 0x7c))();
-          this[0x385] = (Projectile)0x1;
+          this->field_385 = 1;
         }
       }
       uStack_14 = 0xffffffff;
-      Havok::BaseRayCaster::ctor_dtor();
+      Havok::BaseRayCaster::ctor_dtor(aBStack_150);
     }
   }
   ExceptionList = local_1c;
@@ -1167,20 +1162,20 @@ Projectile * __thiscall sr::Projectile::ctor_dtor(Projectile *this,undefined4 pa
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
   ObjectApplyCallback::ctor_dtor((ObjectApplyCallback *)this,param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x3b8) = 0;
-  *(undefined4 *)(this + 0x3bc) = 0;
-  this[0x3c0] = (Projectile)0x0;
-  *(undefined4 *)(this + 0x3c4) = 0;
-  *(undefined4 *)(this + 0x3c8) = 0;
-  *(undefined4 *)(this + 0x3d4) = 0;
-  *(undefined4 *)(this + 0x3d8) = 0x3b;
-  *(undefined4 *)(this + 0x428) = 0;
-  *(undefined4 *)(this + 0x42c) = 0;
-  *(undefined4 *)(this + 0x43c) = 3;
-  *(undefined4 *)(this + 0x440) = 0;
+  *(undefined ***)&(this->base).base = vftable;
+  this->field_3b8 = 0;
+  this->hField_3bc = 0;
+  this->field_3c0 = 0;
+  this->field_3c4 = (void *)0x0;
+  this->field_3c8 = 0;
+  this->field_3d4 = 0;
+  this->field_3d8 = 0x3b;
+  this->field_428 = 0;
+  this->field_42c = 0;
+  this->field_43c = 3;
+  this->field_440 = 0;
   local_4 = 1;
-  *(undefined4 *)(this + 0x44c) = 0;
+  this->field_44c = 0;
   Obj_ResetDefaults(uVar1);
   ExceptionList = local_c;
   return this;
@@ -1208,39 +1203,43 @@ void __thiscall sr::Projectile::vf2C(Projectile *this,int param_2)
 
 {
   float fVar1;
-  char cVar2;
-  int iVar3;
-  int iVar4;
-  float *pfVar5;
-  int *piVar6;
+  byte bVar2;
+  ushort uVar3;
+  float fVar4;
+  float fVar5;
+  char cVar6;
   int iVar7;
   int iVar8;
-  float10 fVar9;
-  Projectile *local_104;
-  Projectile *local_100;
-  Projectile *local_fc;
-  Projectile *local_f8;
-  Projectile *local_f4;
-  Projectile *local_f0;
-  Projectile *pPStack_ec;
-  Projectile *local_e8;
+  float *pfVar9;
+  int *piVar10;
+  int iVar11;
+  int iVar12;
+  float10 fVar13;
+  undefined4 *****local_104;
+  void **local_100;
+  float *local_fc;
+  undefined4 *****local_f8;
+  void **local_f4;
+  float *local_f0;
+  float *pfStack_ec;
+  void **local_e8;
   undefined4 uStack_e4;
-  Projectile *local_d4;
-  Projectile *local_d0;
-  Projectile *local_cc;
-  Projectile *local_c8;
-  Projectile *local_c4;
-  Projectile *local_c0;
-  Projectile *local_bc;
-  Projectile *local_b8;
-  Projectile *local_b4;
+  undefined4 *****local_d4;
+  void **local_d0;
+  float *local_cc;
+  undefined4 *****local_c8;
+  void **local_c4;
+  float *local_c0;
+  undefined4 *****local_bc;
+  void **local_b8;
+  float *local_b4;
   int local_b0;
   int *local_a8;
-  Projectile *local_a4;
-  Projectile *local_9c;
-  Projectile *local_98;
-  Projectile *local_94;
-  Projectile *local_90;
+  void **local_a4;
+  undefined4 *****local_9c;
+  void **local_98;
+  float *local_94;
+  undefined4 ****local_90;
   undefined4 local_8c;
   undefined4 local_88;
   undefined4 local_84;
@@ -1249,11 +1248,11 @@ void __thiscall sr::Projectile::vf2C(Projectile *this,int param_2)
   undefined4 local_78;
   undefined4 local_74;
   undefined4 local_70;
-  Projectile *local_6c;
-  Projectile *local_68;
-  Projectile *local_64;
+  undefined4 *****local_6c;
+  void **local_68;
+  float *local_64;
   undefined1 *local_54;
-  undefined4 local_50;
+  float local_50;
   undefined4 local_4c;
   undefined4 local_48;
   undefined4 local_44;
@@ -1262,9 +1261,9 @@ void __thiscall sr::Projectile::vf2C(Projectile *this,int param_2)
   undefined4 local_38;
   undefined4 local_34;
   undefined4 local_30;
-  Projectile *local_2c;
-  Projectile *local_28;
-  Projectile *local_24;
+  undefined4 *****local_2c;
+  void **local_28;
+  float *local_24;
   void *local_1c;
   undefined1 *puStack_18;
   undefined4 local_14;
@@ -1275,36 +1274,36 @@ void __thiscall sr::Projectile::vf2C(Projectile *this,int param_2)
   uStack_e4 = DAT_01106d90 ^ (int)register0x00000010 - 0xe0U;
   ExceptionList = &local_1c;
   local_b0 = *(int *)(param_2 + 8);
-  local_a4 = (Projectile *)(float)*(double *)(DAT_0126deec + 0x40);
-  if (this[0x424] != (Projectile)0x0) {
-    fVar1 = *(float *)(this + 0x420);
-    *(float *)(this + 0x420) = fVar1 - (float)local_a4;
-    if (fVar1 - (float)local_a4 <= 0.0) {
-      local_e8 = (Projectile *)0x8d461c;
-      (**(code **)(*(int *)this + 0x54))();
+  local_a4 = (void **)(float)*(double *)(DAT_0126deec + 0x40);
+  if (this->field_424 != 0) {
+    fVar1 = this->field_41c[1] - (float)local_a4;
+    this->field_41c[1] = fVar1;
+    if (fVar1 <= 0.0) {
+      local_e8 = (void **)0x8d461c;
+      (**(code **)(*(int *)&(this->base).base + 0x54))();
       ExceptionList = local_1c;
       return;
     }
-    local_e8 = (Projectile *)param_2;
-    pPStack_ec = (Projectile *)0x8d463a;
+    local_e8 = (void **)param_2;
+    pfStack_ec = (float *)0x8d463a;
     Physics_CollectBodyPairs();
     ExceptionList = local_1c;
     return;
   }
-  iVar7 = *(int *)(param_2 + 0xc);
-  local_50 = *(undefined4 *)(iVar7 + 0x90);
-  local_4c = *(undefined4 *)(iVar7 + 0x94);
-  local_48 = *(undefined4 *)(iVar7 + 0x98);
-  local_44 = *(undefined4 *)(iVar7 + 0x9c);
-  local_40 = *(undefined4 *)(iVar7 + 0xa0);
-  local_3c = *(undefined4 *)(iVar7 + 0xa4);
-  local_38 = *(undefined4 *)(iVar7 + 0xa8);
-  local_34 = *(undefined4 *)(iVar7 + 0xac);
-  local_30 = *(undefined4 *)(iVar7 + 0xb0);
-  local_d4 = *(Projectile **)(iVar7 + 0xb4);
-  local_d0 = *(Projectile **)(iVar7 + 0xb8);
-  local_cc = *(Projectile **)(iVar7 + 0xbc);
-  local_90 = (Projectile *)0x3f800000;
+  iVar11 = *(int *)(param_2 + 0xc);
+  local_50 = *(float *)(iVar11 + 0x90);
+  local_4c = *(undefined4 *)(iVar11 + 0x94);
+  local_48 = *(undefined4 *)(iVar11 + 0x98);
+  local_44 = *(undefined4 *)(iVar11 + 0x9c);
+  local_40 = *(undefined4 *)(iVar11 + 0xa0);
+  local_3c = *(undefined4 *)(iVar11 + 0xa4);
+  local_38 = *(undefined4 *)(iVar11 + 0xa8);
+  local_34 = *(undefined4 *)(iVar11 + 0xac);
+  local_30 = *(undefined4 *)(iVar11 + 0xb0);
+  local_d4 = *(undefined4 ******)(iVar11 + 0xb4);
+  local_d0 = *(void ***)(iVar11 + 0xb8);
+  local_cc = *(float **)(iVar11 + 0xbc);
+  local_90 = (undefined4 ****)0x3f800000;
   local_8c = 0;
   local_88 = 0;
   local_84 = 0;
@@ -1313,44 +1312,44 @@ void __thiscall sr::Projectile::vf2C(Projectile *this,int param_2)
   local_78 = 0;
   local_74 = 0;
   local_70 = 0x3f800000;
-  local_6c = (Projectile *)0x0;
-  local_68 = (Projectile *)0x0;
-  local_64 = (Projectile *)0x0;
-  *(Projectile **)(this + 0x3ac) = local_d4;
-  *(Projectile **)(this + 0x3b0) = local_d0;
-  *(Projectile **)(this + 0x3b4) = local_cc;
-  local_e8 = (Projectile *)0x8d47a7;
+  local_6c = (undefined4 *****)0x0;
+  local_68 = (void **)0x0;
+  local_64 = (float *)0x0;
+  this->field_3a0[3] = local_d4;
+  this->field_3a0[4] = local_d0;
+  this->field_3a0[5] = local_cc;
+  local_e8 = (void **)0x8d47a7;
   local_9c = local_d4;
   local_98 = local_d0;
   local_94 = local_cc;
   local_2c = local_d4;
   local_28 = local_d0;
   local_24 = local_cc;
-  iVar3 = Handle_ResolveSelfPtr();
-  local_e8 = (Projectile *)0x8d47b4;
-  iVar4 = HandleTable_ResolvePtr();
-  iVar8 = local_b0;
-  iVar7 = DAT_01279074;
-  if (((*(char *)(DAT_01279074 + 0x10d) == '\0') && ((*(ushort *)(this + 4) & 0x8000) == 0)) &&
-     ((*(ushort *)(this + 4) >> 0xd & 3) == 1)) {
+  iVar7 = Handle_ResolveSelfPtr();
+  local_e8 = (void **)0x8d47b4;
+  iVar8 = HandleTable_ResolvePtr();
+  iVar12 = local_b0;
+  iVar11 = DAT_01279074;
+  if (((*(char *)(DAT_01279074 + 0x10d) == '\0') &&
+      (uVar3 = *(ushort *)&(this->base).base.field_0x4, (uVar3 & 0x8000) == 0)) &&
+     ((uVar3 >> 0xd & 3) == 1)) {
 LAB_008d484b:
-    if (((*(char *)(local_b0 + 0x3fc) != '\0') && (iVar4 == 0)) && (this[0x454] == (Projectile)0x0))
-    {
-      this[0x454] = (Projectile)0x1;
+    if (((*(char *)(local_b0 + 0x3fc) != '\0') && (iVar8 == 0)) && (this->field_454 == 0)) {
+      this->field_454 = 1;
     }
   }
   else {
-    if (iVar3 == 0) {
+    if (iVar7 == 0) {
       if (*(char *)(local_b0 + 0x3fc) == '\0') {
-        local_e8 = (Projectile *)0x8d47f8;
-        (**(code **)(*(int *)this + 0x54))();
+        local_e8 = (void **)0x8d47f8;
+        (**(code **)(*(int *)&(this->base).base + 0x54))();
         ExceptionList = local_1c;
         return;
       }
 LAB_008d4819:
-      if ((iVar4 == 0) && (*(int *)(this + 0x448) == 2)) {
-        local_e8 = (Projectile *)0x8d482f;
-        (**(code **)(*(int *)this + 0x54))();
+      if ((iVar8 == 0) && (this->field_448 == 2)) {
+        local_e8 = (void **)0x8d482f;
+        (**(code **)(*(int *)&(this->base).base + 0x54))();
         ExceptionList = local_1c;
         return;
       }
@@ -1358,45 +1357,45 @@ LAB_008d4819:
     }
     if (*(char *)(local_b0 + 0x3fc) != '\0') goto LAB_008d4819;
   }
-  local_e8 = (Projectile *)0x8d4872;
+  local_e8 = (void **)0x8d4872;
   local_a8 = (int *)Table_GetEntryPtrByKey_005bb620();
-  if ((local_a8 == (int *)0x0) && (this[0x3cf] == (Projectile)0x0)) {
-    if (*(char *)(iVar8 + 0x400) == '\0') {
-      local_e8 = (Projectile *)&local_90;
-      pPStack_ec = this + 0x36c;
-      local_f0 = (Projectile *)&local_50;
-      local_f4 = (Projectile *)(iVar8 + 0x370);
-      local_f8 = this + 0x388;
-      local_fc = this + 0x354;
+  if ((local_a8 == (int *)0x0) && (this->field_3cf == 0)) {
+    if (*(char *)(iVar12 + 0x400) == '\0') {
+      local_e8 = &local_90;
+      pfStack_ec = this->field_36c;
+      local_f0 = &local_50;
+      local_f4 = (void **)(iVar12 + 0x370);
+      local_f8 = (undefined4 *****)&this->field_0x388;
+      local_fc = this->field_354;
       local_100 = local_a4;
-      local_104 = (Projectile *)0x8d4b2a;
+      local_104 = (undefined4 *****)0x8d4b2a;
       Physics_IntegrateFrameState();
       local_d4 = local_6c;
-      local_e8 = (Projectile *)&local_90;
+      local_e8 = &local_90;
       local_d0 = local_68;
       local_cc = local_64;
-      pPStack_ec = (Projectile *)0x8d4b6b;
-      (**(code **)(*(int *)this + 0x90))();
+      pfStack_ec = (float *)0x8d4b6b;
+      (**(code **)(*(int *)&(this->base).base + 0x90))();
     }
     else {
-      iVar3 = *(int *)(this + 0x400);
-      if (iVar3 == 0) {
-        local_e8 = (Projectile *)&local_50;
-        pPStack_ec = (Projectile *)&local_c8;
-        local_f0 = (Projectile *)0x8d48b8;
+      iVar7 = this->field_400;
+      if (iVar7 == 0) {
+        local_e8 = (void **)&local_50;
+        pfStack_ec = (float *)&local_c8;
+        local_f0 = (float *)0x8d48b8;
         Vec_ComputeNormalize();
-        fVar1 = *(float *)(iVar8 + 0x3d8);
-        local_d4 = (Projectile *)((float)local_c8 * fVar1 + (float)local_9c);
-        local_d0 = (Projectile *)((float)local_c4 * fVar1 + (float)local_98);
-        local_cc = (Projectile *)((float)local_c0 * fVar1 + (float)local_94);
+        fVar1 = *(float *)(iVar12 + 0x3d8);
+        local_d4 = (undefined4 *****)((float)local_c8 * fVar1 + (float)local_9c);
+        local_d0 = (void **)((float)local_c4 * fVar1 + (float)local_98);
+        local_cc = (float *)((float)local_c0 * fVar1 + (float)local_94);
         local_c8 = local_d4;
         local_c4 = local_d0;
         local_c0 = local_cc;
-        if (this[0x3ea] != (Projectile)0x0) {
-          local_e8 = (Projectile *)0x8d4954;
+        if (this->field_3ea != 0) {
+          local_e8 = (void **)0x8d4954;
           Wrap_SyncWaitCountZero();
-          local_e8 = (Projectile *)0x0;
-          pPStack_ec = (Projectile *)&local_bc;
+          local_e8 = (void **)0x0;
+          pfStack_ec = (float *)&local_bc;
           local_f8 = local_d4;
           local_f4 = local_d0;
           local_f0 = local_cc;
@@ -1405,287 +1404,289 @@ LAB_008d4819:
           local_100 = local_98;
           local_14 = 0;
           local_fc = local_94;
-          cVar2 = FUN_008d1820();
+          cVar6 = FUN_008d1820();
           local_d4 = local_bc;
           local_d0 = local_b8;
           local_cc = local_b4;
           local_14 = 0xffffffff;
-          local_e8 = (Projectile *)0x8d4a07;
+          local_e8 = (void **)0x8d4a07;
           w_InterlockedExchangeAdd();
-          iVar8 = local_b0;
-          if (cVar2 != '\0') {
-            this[0x343] = (Projectile)0x1;
+          iVar12 = local_b0;
+          if (cVar6 != '\0') {
+            (this->base).byte_343 = 1;
           }
         }
-        local_e8 = *(Projectile **)(iVar8 + 0x3e4);
-        pPStack_ec = (Projectile *)0x8d4a27;
+        local_e8 = *(void ***)(iVar12 + 0x3e4);
+        pfStack_ec = (float *)0x8d4a27;
         Obj_SetValue3F4IfCondition();
-        *(Projectile **)(this + 0x404) = local_d4;
-        *(Projectile **)(this + 0x408) = local_d0;
-        *(Projectile **)(this + 0x40c) = local_cc;
-        *(Projectile **)(this + 0x410) = local_c8;
-        *(Projectile **)(this + 0x414) = local_c4;
-        *(Projectile **)(this + 0x418) = local_c0;
+        this->field_404[0] = local_d4;
+        this->field_404[1] = local_d0;
+        this->field_404[2] = local_cc;
+        this->field_404[3] = local_c8;
+        this->field_404[4] = local_c4;
+        this->field_404[5] = local_c0;
       }
-      else if (iVar3 == 1) {
-        local_e8 = (Projectile *)0x0;
-        local_f0 = (Projectile *)0x2;
-        local_f4 = this + 0x410;
-        local_f8 = (Projectile *)0x8d4a9a;
-        pPStack_ec = (Projectile *)iVar3;
+      else if (iVar7 == 1) {
+        local_e8 = (void **)0x0;
+        local_f0 = (float *)0x2;
+        local_f4 = this->field_404 + 3;
+        local_f8 = (undefined4 *****)0x8d4a9a;
+        pfStack_ec = (float *)iVar7;
         Matrix_BuildOrthonormalFrame();
-        local_6c = *(Projectile **)(this + 0x404);
-        local_68 = *(Projectile **)(this + 0x408);
-        local_e8 = (Projectile *)&local_90;
-        local_64 = *(Projectile **)(this + 0x40c);
-        pPStack_ec = (Projectile *)0x8d4ad8;
-        (**(code **)(*(int *)this + 0x90))();
+        local_6c = this->field_404[0];
+        local_68 = this->field_404[1];
+        local_e8 = &local_90;
+        local_64 = this->field_404[2];
+        pfStack_ec = (float *)0x8d4ad8;
+        (**(code **)(*(int *)&(this->base).base + 0x90))();
       }
-      else if (iVar3 == 2) {
-        local_e8 = (Projectile *)0x8d4aef;
-        (**(code **)(*(int *)this + 0x54))();
+      else if (iVar7 == 2) {
+        local_e8 = (void **)0x8d4aef;
+        (**(code **)(*(int *)&(this->base).base + 0x54))();
       }
     }
   }
   else {
-    local_e8 = (Projectile *)&local_50;
-    pPStack_ec = (Projectile *)0x8d4b7e;
+    local_e8 = (void **)&local_50;
+    pfStack_ec = (float *)0x8d4b7e;
     Mat3x4_CopyFrom();
   }
-  if (((*(char *)(iVar7 + 0x10d) == '\0') && ((*(ushort *)(this + 4) & 0x8000) == 0)) &&
-     ((*(ushort *)(this + 4) >> 0xd & 3) == 1)) goto LAB_008d5282;
-  if (this[0x3ea] == (Projectile)0x0) {
-    *(undefined4 *)(this + 0x3f8) = 0x447a0000;
-    *(undefined4 *)(this + 0x3f4) = 0x447a0000;
-    *(undefined4 *)(this + 0x3f0) = 0x447a0000;
-    *(undefined4 *)(this + 0x3e4) = 0;
-    this[0x385] = (Projectile)0x0;
-    this[0x3ec] = (Projectile)0x0;
-    this[0x3eb] = (Projectile)0x0;
-    *(Projectile **)(this + 0x3a0) = local_6c;
-    *(Projectile **)(this + 0x3a4) = local_68;
-    *(Projectile **)(this + 0x3a8) = local_64;
+  if (((*(char *)(iVar11 + 0x10d) == '\0') &&
+      (uVar3 = *(ushort *)&(this->base).base.field_0x4, (uVar3 & 0x8000) == 0)) &&
+     ((uVar3 >> 0xd & 3) == 1)) goto LAB_008d5282;
+  if (this->field_3ea == 0) {
+    this->field_3f0[2] = 1000.0;
+    this->field_3f0[1] = 1000.0;
+    this->field_3f0[0] = 1000.0;
+    this->field_3e4 = 0;
+    this->field_385 = 0;
+    this->field_3ec = 0;
+    this->field_3eb = 0;
+    this->field_3a0[0] = local_6c;
+    this->field_3a0[1] = local_68;
+    this->field_3a0[2] = local_64;
     goto LAB_008d5282;
   }
-  *(float *)(this + 0x3f8) = *(float *)(this + 0x3f8) - (float)local_a4;
-  if (this[0x3ec] == (Projectile)0x0) {
-    if (this[0x385] != (Projectile)0x0) {
-      *(int *)(this + 0x3e4) = *(int *)(this + 0x3e4) + 1;
-      local_e8 = *(Projectile **)(iVar8 + 1000);
-      pPStack_ec = (Projectile *)0x8d4c00;
+  bVar2 = this->field_3ec;
+  this->field_3f0[2] = this->field_3f0[2] - (float)local_a4;
+  if (bVar2 == 0) {
+    if (this->field_385 != 0) {
+      this->field_3e4 = this->field_3e4 + 1;
+      local_e8 = *(void ***)(iVar12 + 1000);
+      pfStack_ec = (float *)0x8d4c00;
       Flag_SetIfConditionMet();
     }
     if ((local_a8 != (int *)0x0) &&
-       ((*(char *)(iVar8 + 0x401) != '\0' || (0 < *(int *)(iVar8 + 0x3ec))))) {
-      local_e8 = (Projectile *)&local_c8;
-      pPStack_ec = (Projectile *)&local_bc;
-      local_f0 = (Projectile *)0x8d4c2a;
+       ((*(char *)(iVar12 + 0x401) != '\0' || (0 < *(int *)(iVar12 + 0x3ec))))) {
+      local_e8 = &local_c8;
+      pfStack_ec = (float *)&local_bc;
+      local_f0 = (float *)0x8d4c2a;
       Pose_QueryAndForward();
-      local_e8 = (Projectile *)0x8d4c33;
-      fVar9 = (float10)Vec3_LengthSquared();
-      if (fVar9 <= (float10)0.20000000298023224) {
-        local_e8 = (Projectile *)0x8d4c4a;
-        cVar2 = (**(code **)(*local_a8 + 0x78))();
-        if (cVar2 != '\0') {
-          local_e8 = *(Projectile **)(iVar8 + 0x3e4);
-          pPStack_ec = (Projectile *)0x8d4c5f;
+      local_e8 = (void **)0x8d4c33;
+      fVar13 = (float10)Vec3_LengthSquared();
+      if (fVar13 <= (float10)0.20000000298023224) {
+        local_e8 = (void **)0x8d4c4a;
+        cVar6 = (**(code **)(*local_a8 + 0x78))();
+        if (cVar6 != '\0') {
+          local_e8 = *(void ***)(iVar12 + 0x3e4);
+          pfStack_ec = (float *)0x8d4c5f;
           Obj_SetValue3F4IfCondition();
         }
       }
     }
-    if ((0 < *(int *)(iVar8 + 0x3ec)) && (*(int *)(iVar8 + 0x3ec) <= *(int *)(this + 0x3e4))) {
-      local_e8 = *(Projectile **)(iVar8 + 0x3e4);
-      pPStack_ec = (Projectile *)0x8d4c82;
+    if ((0 < *(int *)(iVar12 + 0x3ec)) && (*(int *)(iVar12 + 0x3ec) <= this->field_3e4)) {
+      local_e8 = *(void ***)(iVar12 + 0x3e4);
+      pfStack_ec = (float *)0x8d4c82;
       Obj_SetValue3F4IfCondition();
     }
-    if (this[0x3ec] != (Projectile)0x0) goto LAB_008d4c8f;
+    if (this->field_3ec != 0) goto LAB_008d4c8f;
   }
   else {
 LAB_008d4c8f:
-    fVar1 = *(float *)(this + 0x3f4);
-    *(float *)(this + 0x3f4) = fVar1 - (float)local_a4;
-    if ((fVar1 - (float)local_a4 <= 0.0) && (*(float *)(this + 0x3f8) <= 0.0)) {
-      local_c8 = (Projectile *)((float)local_d4 - (float)local_9c);
-      local_c4 = (Projectile *)((float)local_d0 - (float)local_98);
-      local_c0 = (Projectile *)((float)local_cc - (float)local_94);
-      local_e8 = (Projectile *)0x8d4d1c;
-      pfVar5 = (float *)Singleton_GetDefaultVec();
-      local_bc = (Projectile *)*pfVar5;
-      local_b8 = (Projectile *)pfVar5[1];
-      local_b4 = (Projectile *)pfVar5[2];
-      local_e8 = (Projectile *)0x8d4d41;
-      local_e8 = (Projectile *)GetEpsilonVec3_Init();
-      pPStack_ec = (Projectile *)0x8d4d47;
-      pPStack_ec = (Projectile *)Singleton_GetList();
-      local_f0 = (Projectile *)0x8d4d51;
-      cVar2 = Vec3_NearEqual();
-      if (cVar2 == '\0') {
+    fVar1 = this->field_3f0[1] - (float)local_a4;
+    this->field_3f0[1] = fVar1;
+    if ((fVar1 <= 0.0) && (this->field_3f0[2] <= 0.0)) {
+      local_c8 = (undefined4 *****)((float)local_d4 - (float)local_9c);
+      local_c4 = (void **)((float)local_d0 - (float)local_98);
+      local_c0 = (float *)((float)local_cc - (float)local_94);
+      local_e8 = (void **)0x8d4d1c;
+      pfVar9 = (float *)Singleton_GetDefaultVec();
+      local_bc = (undefined4 *****)*pfVar9;
+      local_b8 = (void **)pfVar9[1];
+      local_b4 = (float *)pfVar9[2];
+      local_e8 = (void **)0x8d4d41;
+      local_e8 = (void **)GetEpsilonVec3_Init();
+      pfStack_ec = (float *)0x8d4d47;
+      pfStack_ec = (float *)Singleton_GetList();
+      local_f0 = (float *)0x8d4d51;
+      cVar6 = Vec3_NearEqual();
+      if (cVar6 == '\0') {
         fVar1 = 1.0 / SQRT((float)local_c8 * (float)local_c8 + (float)local_c4 * (float)local_c4 +
                            (float)local_c0 * (float)local_c0);
-        local_bc = (Projectile *)((float)local_c8 * fVar1);
-        local_b8 = (Projectile *)((float)local_c4 * fVar1);
-        local_b4 = (Projectile *)((float)local_c0 * fVar1);
+        local_bc = (undefined4 *****)((float)local_c8 * fVar1);
+        local_b8 = (void **)((float)local_c4 * fVar1);
+        local_b4 = (float *)((float)local_c0 * fVar1);
       }
-      local_e8 = (Projectile *)DAT_012790c4;
-      pPStack_ec = (Projectile *)0x1;
-      local_f0 = (Projectile *)&local_bc;
-      local_f4 = (Projectile *)&local_d4;
-      local_f8 = (Projectile *)0x8d4e10;
+      local_e8 = DAT_012790c4;
+      pfStack_ec = (float *)0x1;
+      local_f0 = (float *)&local_bc;
+      local_f4 = &local_d4;
+      local_f8 = (undefined4 *****)0x8d4e10;
       Ctrl_ForwardIfEnabled();
-      local_e8 = (Projectile *)(uint)(byte)this[0x3cf];
-      pPStack_ec = (Projectile *)&local_90;
-      local_f0 = (Projectile *)0x8d4e24;
+      local_e8 = (void **)(uint)this->field_3cf;
+      pfStack_ec = (float *)&local_90;
+      local_f0 = (float *)0x8d4e24;
       Class_SendOrderFormEvents();
-      if (this[0x3fc] != (Projectile)0x0) {
-        local_e8 = (Projectile *)0xfc;
-        pPStack_ec = (Projectile *)0x8d4e3b;
+      if (this->field_3fc != 0) {
+        local_e8 = (void **)0xfc;
+        pfStack_ec = (float *)0x8d4e3b;
         Class_SetHandle();
-        local_e8 = (Projectile *)DAT_01279268;
-        pPStack_ec = (Projectile *)0x0;
-        local_f0 = (Projectile *)0x0;
-        local_f4 = (Projectile *)&local_a8;
-        local_f8 = (Projectile *)0x1;
-        local_fc = (Projectile *)0x3;
-        local_100 = (Projectile *)0x40c00000;
-        local_104 = (Projectile *)&local_d4;
-        pPStack_ec = (Projectile *)Event_FillRecordFields(0x41200000);
-        local_f0 = (Projectile *)0x8d4e76;
+        local_e8 = (void **)DAT_01279268;
+        pfStack_ec = (float *)0x0;
+        local_f0 = (float *)0x0;
+        local_f4 = &local_a8;
+        local_f8 = (undefined4 *****)0x1;
+        local_fc = (float *)0x3;
+        local_100 = (void **)0x40c00000;
+        local_104 = &local_d4;
+        pfStack_ec = (float *)Event_FillRecordFields(0x41200000);
+        local_f0 = (float *)0x8d4e76;
         EventDispatcher_Broadcast();
       }
     }
   }
-  if ((this[0x3eb] != (Projectile)0x0) &&
-     (fVar1 = *(float *)(this + 0x3f0), *(float *)(this + 0x3f0) = fVar1 - (float)local_a4,
-     fVar1 - (float)local_a4 <= 0.0)) {
-    local_bc = (Projectile *)((float)local_d4 - (float)local_9c);
-    local_b8 = (Projectile *)((float)local_d0 - (float)local_98);
-    local_b4 = (Projectile *)((float)local_cc - (float)local_94);
-    local_e8 = (Projectile *)0x8d4f06;
-    pfVar5 = (float *)Singleton_GetDefaultVec();
-    local_c8 = (Projectile *)*pfVar5;
-    local_c4 = (Projectile *)pfVar5[1];
-    local_c0 = (Projectile *)pfVar5[2];
-    local_e8 = (Projectile *)0x8d4f2b;
-    local_e8 = (Projectile *)GetEpsilonVec3_Init();
-    pPStack_ec = (Projectile *)0x8d4f31;
-    pPStack_ec = (Projectile *)Singleton_GetList();
-    local_f0 = (Projectile *)0x8d4f3b;
-    cVar2 = Vec3_NearEqual();
-    if (cVar2 == '\0') {
+  if ((this->field_3eb != 0) &&
+     (fVar1 = this->field_3f0[0] - (float)local_a4, this->field_3f0[0] = fVar1, fVar1 <= 0.0)) {
+    local_bc = (undefined4 *****)((float)local_d4 - (float)local_9c);
+    local_b8 = (void **)((float)local_d0 - (float)local_98);
+    local_b4 = (float *)((float)local_cc - (float)local_94);
+    local_e8 = (void **)0x8d4f06;
+    pfVar9 = (float *)Singleton_GetDefaultVec();
+    local_c8 = (undefined4 *****)*pfVar9;
+    local_c4 = (void **)pfVar9[1];
+    local_c0 = (float *)pfVar9[2];
+    local_e8 = (void **)0x8d4f2b;
+    local_e8 = (void **)GetEpsilonVec3_Init();
+    pfStack_ec = (float *)0x8d4f31;
+    pfStack_ec = (float *)Singleton_GetList();
+    local_f0 = (float *)0x8d4f3b;
+    cVar6 = Vec3_NearEqual();
+    if (cVar6 == '\0') {
       fVar1 = 1.0 / SQRT((float)local_bc * (float)local_bc + (float)local_b8 * (float)local_b8 +
                          (float)local_b4 * (float)local_b4);
-      local_c8 = (Projectile *)((float)local_bc * fVar1);
-      local_c4 = (Projectile *)((float)local_b8 * fVar1);
-      local_c0 = (Projectile *)((float)local_b4 * fVar1);
+      local_c8 = (undefined4 *****)((float)local_bc * fVar1);
+      local_c4 = (void **)((float)local_b8 * fVar1);
+      local_c0 = (float *)((float)local_b4 * fVar1);
     }
-    local_e8 = (Projectile *)0x0;
-    pPStack_ec = (Projectile *)0x0;
-    local_f0 = (Projectile *)&local_c8;
-    local_f4 = (Projectile *)&local_d4;
-    local_f8 = (Projectile *)0x8d4ff6;
+    local_e8 = (void **)0x0;
+    pfStack_ec = (float *)0x0;
+    local_f0 = (float *)&local_c8;
+    local_f4 = &local_d4;
+    local_f8 = (undefined4 *****)0x8d4ff6;
     Ctrl_ForwardIfEnabled();
-    local_e8 = (Projectile *)(uint)(byte)this[0x3cf];
-    pPStack_ec = (Projectile *)&local_90;
-    local_f0 = (Projectile *)0x8d500a;
+    local_e8 = (void **)(uint)this->field_3cf;
+    pfStack_ec = (float *)&local_90;
+    local_f0 = (float *)0x8d500a;
     Class_SendOrderFormEvents();
   }
-  local_e8 = (Projectile *)0x8d5011;
-  cVar2 = Table_EntryIsValid();
-  if ((cVar2 == '\0') &&
-     (*(float *)(iVar8 + 0x3d8) * *(float *)(iVar8 + 0x3d8) <=
-      ((float)local_d4 - *(float *)(this + 0x3a0)) * ((float)local_d4 - *(float *)(this + 0x3a0)) +
-      ((float)local_d0 - *(float *)(this + 0x3a4)) * ((float)local_d0 - *(float *)(this + 0x3a4)) +
-      ((float)local_cc - *(float *)(this + 0x3a8)) * ((float)local_cc - *(float *)(this + 0x3a8))))
-  {
-    local_bc = (Projectile *)((float)local_d4 - (float)local_9c);
-    local_b8 = (Projectile *)((float)local_d0 - (float)local_98);
-    local_b4 = (Projectile *)((float)local_cc - (float)local_94);
-    local_e8 = (Projectile *)0x8d5110;
-    pfVar5 = (float *)Singleton_GetDefaultVec();
-    local_c8 = (Projectile *)*pfVar5;
-    local_c4 = (Projectile *)pfVar5[1];
-    local_c0 = (Projectile *)pfVar5[2];
-    local_e8 = (Projectile *)0x8d5135;
-    local_e8 = (Projectile *)GetEpsilonVec3_Init();
-    pPStack_ec = (Projectile *)0x8d513b;
-    pPStack_ec = (Projectile *)Singleton_GetList();
-    local_f0 = (Projectile *)0x8d5145;
-    cVar2 = Vec3_NearEqual();
-    if (cVar2 == '\0') {
+  local_e8 = (void **)0x8d5011;
+  cVar6 = Table_EntryIsValid();
+  if ((cVar6 == '\0') &&
+     (fVar1 = (float)local_d4 - (float)this->field_3a0[0],
+     fVar4 = (float)local_d0 - (float)this->field_3a0[1],
+     fVar5 = (float)local_cc - (float)this->field_3a0[2],
+     *(float *)(iVar12 + 0x3d8) * *(float *)(iVar12 + 0x3d8) <=
+     fVar1 * fVar1 + fVar4 * fVar4 + fVar5 * fVar5)) {
+    local_bc = (undefined4 *****)((float)local_d4 - (float)local_9c);
+    local_b8 = (void **)((float)local_d0 - (float)local_98);
+    local_b4 = (float *)((float)local_cc - (float)local_94);
+    local_e8 = (void **)0x8d5110;
+    pfVar9 = (float *)Singleton_GetDefaultVec();
+    local_c8 = (undefined4 *****)*pfVar9;
+    local_c4 = (void **)pfVar9[1];
+    local_c0 = (float *)pfVar9[2];
+    local_e8 = (void **)0x8d5135;
+    local_e8 = (void **)GetEpsilonVec3_Init();
+    pfStack_ec = (float *)0x8d513b;
+    pfStack_ec = (float *)Singleton_GetList();
+    local_f0 = (float *)0x8d5145;
+    cVar6 = Vec3_NearEqual();
+    if (cVar6 == '\0') {
       fVar1 = 1.0 / SQRT((float)local_bc * (float)local_bc + (float)local_b8 * (float)local_b8 +
                          (float)local_b4 * (float)local_b4);
-      local_c8 = (Projectile *)((float)local_bc * fVar1);
-      local_c4 = (Projectile *)((float)local_b8 * fVar1);
-      local_c0 = (Projectile *)((float)local_b4 * fVar1);
+      local_c8 = (undefined4 *****)((float)local_bc * fVar1);
+      local_c4 = (void **)((float)local_b8 * fVar1);
+      local_c0 = (float *)((float)local_b4 * fVar1);
     }
-    local_e8 = (Projectile *)0x0;
-    pPStack_ec = (Projectile *)0x0;
-    local_f0 = (Projectile *)&local_c8;
-    local_f4 = (Projectile *)&local_d4;
-    local_f8 = (Projectile *)0x8d5200;
+    local_e8 = (void **)0x0;
+    pfStack_ec = (float *)0x0;
+    local_f0 = (float *)&local_c8;
+    local_f4 = &local_d4;
+    local_f8 = (undefined4 *****)0x8d5200;
     Ctrl_ForwardIfEnabled();
-    local_e8 = (Projectile *)(uint)(byte)this[0x3cf];
-    pPStack_ec = (Projectile *)&local_90;
-    local_f0 = (Projectile *)0x8d5214;
+    local_e8 = (void **)(uint)this->field_3cf;
+    pfStack_ec = (float *)&local_90;
+    local_f0 = (float *)0x8d5214;
     Class_SendOrderFormEvents();
   }
 LAB_008d5282:
-  this[0x385] = (Projectile)0x0;
-  if (this[0x3ea] != (Projectile)0x0) {
-    fVar1 = *(float *)(this + 0x41c);
-    *(float *)(this + 0x41c) = fVar1 + (float)local_a4;
-    if ((0.6 < fVar1 + (float)local_a4) && (*(char *)(iVar8 + 0x404) == '\0')) {
-      local_e8 = (Projectile *)0x8d52d4;
-      piVar6 = (int *)Table_GetEntryPtrByKey_005bb620();
-      if ((piVar6 != (int *)0x0) && ((short)piVar6[4] != *(short *)(this + 4))) {
-        local_e8 = (Projectile *)0x8d52f0;
+  this->field_385 = 0;
+  if (this->field_3ea != 0) {
+    fVar1 = this->field_41c[0] + (float)local_a4;
+    this->field_41c[0] = fVar1;
+    if ((0.6 < fVar1) && (*(char *)(iVar12 + 0x404) == '\0')) {
+      local_e8 = (void **)0x8d52d4;
+      piVar10 = (int *)Table_GetEntryPtrByKey_005bb620();
+      if ((piVar10 != (int *)0x0) && ((short)piVar10[4] != *(short *)&(this->base).base.field_0x4))
+      {
+        local_e8 = (void **)0x8d52f0;
         Thunk_Sync_ResetEventAndEnter();
-        local_e8 = (Projectile *)(uint)*(ushort *)(this + 4);
-        pPStack_ec = (Projectile *)DAT_012790c4;
+        local_e8 = (void **)(uint)*(ushort *)&(this->base).base.field_0x4;
+        pfStack_ec = (float *)DAT_012790c4;
         local_14 = 1;
-        local_f0 = (Projectile *)0x8d5310;
-        (**(code **)(*piVar6 + 0x38))();
+        local_f0 = (float *)0x8d5310;
+        (**(code **)(*piVar10 + 0x38))();
         local_14 = 0xffffffff;
-        local_e8 = (Projectile *)0x8d532b;
+        local_e8 = (void **)0x8d532b;
         CriticalSection_ReleaseSignal();
       }
-      iVar8 = local_b0;
+      iVar12 = local_b0;
     }
-    if (*(int *)(iVar8 + 0x3f0) != 0) {
-      local_bc = (Projectile *)((float)local_d4 - *(float *)(this + 0x3a0));
-      local_b8 = (Projectile *)((float)local_d0 - *(float *)(this + 0x3a4));
-      local_b4 = (Projectile *)((float)local_cc - *(float *)(this + 0x3a8));
+    if (*(int *)(iVar12 + 0x3f0) != 0) {
+      local_bc = (undefined4 *****)((float)local_d4 - (float)this->field_3a0[0]);
+      local_b8 = (void **)((float)local_d0 - (float)this->field_3a0[1]);
+      local_b4 = (float *)((float)local_cc - (float)this->field_3a0[2]);
       if ((float)local_bc * (float)local_bc + (float)local_b8 * (float)local_b8 +
           (float)local_b4 * (float)local_b4 != 0.0) {
-        local_e8 = (Projectile *)0x8d53e3;
-        fVar9 = (float10)w__CIsqrt();
-        local_a4 = (Projectile *)(float)(fVar9 / (float10)*(float *)(iVar8 + 0x3d8));
+        local_e8 = (void **)0x8d53e3;
+        fVar13 = (float10)w__CIsqrt();
+        local_a4 = (void **)(float)(fVar13 / (float10)*(float *)(iVar12 + 0x3d8));
         if (1.0 < (float)local_a4) {
-          local_a4 = (Projectile *)0x3f800000;
+          local_a4 = (void **)0x3f800000;
         }
         local_e8 = local_a4;
-        pPStack_ec = (Projectile *)0x8d541c;
-        fVar9 = (float10)(**(code **)(**(int **)(iVar8 + 0x3f0) + 0x2c))();
-        local_e8 = this + 0xac;
-        local_a8 = (int *)(float)fVar9;
-        pPStack_ec = (Projectile *)0x8d5430;
+        pfStack_ec = (float *)0x8d541c;
+        fVar13 = (float10)(**(code **)(**(int **)(iVar12 + 0x3f0) + 0x2c))();
+        local_e8 = (void **)&(this->base).field_0xac;
+        local_a8 = (int *)(float)fVar13;
+        pfStack_ec = (float *)0x8d5430;
         Class_ResetListHead();
-        local_e8 = (Projectile *)0x8d5439;
-        iVar7 = Cache_FindNextEntry();
-        while (iVar7 != 0) {
-          local_e8 = (Projectile *)0x8d5449;
+        local_e8 = (void **)0x8d5439;
+        iVar11 = Cache_FindNextEntry();
+        while (iVar11 != 0) {
+          local_e8 = (void **)0x8d5449;
           Pool_ReleaseNodes();
-          *(int **)(iVar7 + 0x88) = local_a8;
-          local_e8 = (Projectile *)0x8d5460;
-          iVar7 = Cache_FindNextEntry();
+          *(int **)(iVar11 + 0x88) = local_a8;
+          local_e8 = (void **)0x8d5460;
+          iVar11 = Cache_FindNextEntry();
         }
       }
     }
   }
-  local_e8 = (Projectile *)param_2;
-  pPStack_ec = (Projectile *)0x8d5471;
-  Object::vf2C((Object *)this);
-  *(int *)(this + 0x400) = *(int *)(this + 0x400) + 1;
+  local_e8 = (void **)param_2;
+  pfStack_ec = (float *)0x8d5471;
+  Object::vf2C(&this->base);
+  this->field_400 = this->field_400 + 1;
   ExceptionList = local_1c;
   return;
 }
@@ -1715,11 +1716,11 @@ undefined4 __thiscall sr::Projectile::vf2D(Projectile *this,int param_2)
     local_14 = 0xffffffff;
     w_InterlockedExchangeAdd();
     if (cVar1 != '\0') {
-      this[0x343] = (Projectile)0x1;
+      (this->base).byte_343 = 1;
       Matrix_BuildOrthonormalFrame();
-      (**(code **)(*(int *)this + 0x90))();
-      (**(code **)(*(int *)this + 0xb8))();
-      this[0x3cf] = (Projectile)0x1;
+      (**(code **)(*(int *)&(this->base).base + 0x90))();
+      (**(code **)(*(int *)&(this->base).base + 0xb8))();
+      this->field_3cf = 1;
     }
   }
   ExceptionList = local_1c;
@@ -1762,14 +1763,16 @@ void Obj_SetFieldHighWordChain(ushort param_1)
 void __thiscall sr::Projectile::vf1C(Projectile *this)
 
 {
+  uint uVar1;
+  
   Biped::vf1C();
-  if (((&g_HandleTable_check)[(*(uint *)(this + 0x3bc) & 0xffff) * 2] == *(int *)(this + 0x3bc)) &&
-     ((&g_HandleTable)[(*(uint *)(this + 0x3bc) & 0xffff) * 2] != 0)) {
-    Obj_SetFieldHighWordChain
-              (*(undefined2 *)((&g_HandleTable)[(*(uint *)(this + 0x3bc) & 0xffff) * 2] + 4));
+  uVar1 = this->hField_3bc & 0xffff;
+  if (((&g_HandleTable_check)[uVar1 * 2] == this->hField_3bc) && ((&g_HandleTable)[uVar1 * 2] != 0))
+  {
+    Obj_SetFieldHighWordChain(*(undefined2 *)((&g_HandleTable)[uVar1 * 2] + 4));
     return;
   }
-  Obj_SetFieldHighWordChain(*(undefined2 *)(this + 4));
+  Obj_SetFieldHighWordChain(*(undefined2 *)&(this->base).base.field_0x4);
   return;
 }
 
@@ -1781,7 +1784,7 @@ void __thiscall sr::Projectile::vf1B(Projectile *this)
 
 {
   Biped::vf1B();
-  Obj_SetFieldHighWordChain(*(undefined2 *)(this + 4));
+  Obj_SetFieldHighWordChain(*(undefined2 *)&(this->base).base.field_0x4);
   return;
 }
 
@@ -2120,7 +2123,7 @@ undefined1 __thiscall sr::srAggregateDebrisPrimitive::vf16(void)
 float10 __thiscall sr::srAggregateDebrisPrimitive::vf0E(srAggregateDebrisPrimitive *this)
 
 {
-  return (float10)*(float *)(this + 200);
+  return (float10)(this->base).base.field_c8;
 }
 
 
@@ -2130,11 +2133,11 @@ float10 __thiscall sr::srAggregateDebrisPrimitive::vf0E(srAggregateDebrisPrimiti
 void __thiscall sr::srAggregateDebrisPrimitive::ctor_dtor(srAggregateDebrisPrimitive *this)
 
 {
-  *(undefined ***)this = vftable;
-  if (*(int *)(this + 0xf0) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0xf0),DAT_011e86d8);
+  *(undefined ***)&(this->base).base = vftable;
+  if (this->field_f0 != (void *)0x0) {
+    Mem_FreeOrRelease(this->field_f0,DAT_011e86d8);
   }
-  srAggregatePrimitive::ctor_dtor((srAggregatePrimitive *)this);
+  srAggregatePrimitive::ctor_dtor(&this->base);
   return;
 }
 
@@ -2153,9 +2156,9 @@ sr::srAggregateDebrisPrimitive::ctor_dtor(undefined4 param_1,undefined4 param_2)
     return (srAggregatePrimitive *)0x0;
   }
   srAggregatePrimitive::ctor_dtor(psVar1,DAT_01959f24);
-  *(undefined ***)psVar1 = vftable;
-  *(undefined4 *)(psVar1 + 0xf0) = 0;
-  *(undefined4 *)(psVar1 + 0xf4) = 0;
+  *(undefined ***)&psVar1->base = vftable;
+  *(undefined4 *)&psVar1[1].base.field_0x8 = 0;
+  *(undefined4 *)&psVar1[1].base.field_0xc = 0;
   return psVar1;
 }
 
@@ -2168,35 +2171,37 @@ sr::srAggregateDebrisPrimitive::vf12
           (srAggregateDebrisPrimitive *this,undefined4 param_2,undefined4 param_3)
 
 {
-  char cVar1;
-  int iVar2;
+  uint uVar1;
+  char cVar2;
   int iVar3;
-  undefined4 uVar4;
-  int *piVar5;
+  int iVar4;
+  undefined4 uVar5;
+  int *piVar6;
   int local_8;
   int local_4;
   
-  if ((((*(int *)(this + 0xf4) != 0) && (local_4 = Table_LookupByHandle(), local_4 != 0)) &&
-      (iVar2 = Obj_RefreshFromSource(param_2,param_3), iVar2 != 0)) &&
-     (*(char *)(iVar2 + 0x28) == '\0')) {
+  if ((((this->field_f4 != 0) && (local_4 = Table_LookupByHandle(), local_4 != 0)) &&
+      (iVar3 = Obj_RefreshFromSource(param_2,param_3), iVar3 != 0)) &&
+     (*(char *)(iVar3 + 0x28) == '\0')) {
     local_8 = 0;
-    iVar3 = Obj_LookupAndInsert(param_2,0x19a,&local_8);
-    iVar2 = local_4;
-    if (iVar3 != 0) {
-      iVar3 = 0;
-      if (0 < *(int *)(this + 0xe4)) {
-        piVar5 = (int *)(*(int *)(this + 0xf0) + 0x40);
-        while (*(int *)(local_8 + *piVar5 * 4) == 0) {
-          iVar3 = iVar3 + 1;
-          piVar5 = piVar5 + 0x30;
-          if (*(int *)(this + 0xe4) <= iVar3) {
+    iVar4 = Obj_LookupAndInsert(param_2,0x19a,&local_8);
+    iVar3 = local_4;
+    if (iVar4 != 0) {
+      uVar1 = (this->base).field_e4;
+      iVar4 = 0;
+      if (0 < (int)uVar1) {
+        piVar6 = (int *)((int)this->field_f0 + 0x40);
+        while (*(int *)(local_8 + *piVar6 * 4) == 0) {
+          iVar4 = iVar4 + 1;
+          piVar6 = piVar6 + 0x30;
+          if ((int)uVar1 <= iVar4) {
             return;
           }
         }
-        cVar1 = Thunk_RegistryForEach(param_2,param_3);
-        if (cVar1 != '\0') {
-          uVar4 = Curve_ComputeSegmentParam(param_2,param_3);
-          (**(code **)(*(int *)this + 0x54))(param_2,param_3,iVar2,uVar4);
+        cVar2 = Thunk_RegistryForEach(param_2,param_3);
+        if (cVar2 != '\0') {
+          uVar5 = Curve_ComputeSegmentParam(param_2,param_3);
+          (**(code **)(*(int *)&(this->base).base + 0x54))(param_2,param_3,iVar3,uVar5);
         }
       }
     }
@@ -2216,7 +2221,7 @@ sr::srAggregateDebrisPrimitive::vf17(srAggregateDebrisPrimitive *this,undefined4
   int iVar2;
   
   uVar1 = param_2;
-  if (*(int *)(this + 0xe4) == 0) {
+  if ((this->base).field_e4 == 0) {
     return false;
   }
   if ((DAT_01279bd0 & 1) == 0) {
@@ -2244,28 +2249,28 @@ undefined4 Class_RemoveDeadHandles(undefined4 *param_1,undefined4 param_2)
 
 {
   uint *puVar1;
-  int iVar2;
+  float fVar2;
   undefined4 uVar3;
   uint uVar4;
   int iVar5;
   
-  iVar2 = *(int *)((ParamErrorBase *)*param_1 + 0x10);
+  fVar2 = ((ParamErrorBase *)*param_1)->field_10;
   uVar3 = Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)*param_1,param_1,param_2);
-  uVar4 = *(uint *)(iVar2 + 0xd4) & 0xffff;
+  uVar4 = *(uint *)((int)fVar2 + 0xd4) & 0xffff;
   param_1 = (undefined4 *)(&g_HandleTable)[uVar4 * 2];
   iVar5 = 0;
-  if ((&g_HandleTable_check)[uVar4 * 2] != *(int *)(iVar2 + 0xd4)) {
+  if ((&g_HandleTable_check)[uVar4 * 2] != *(int *)((int)fVar2 + 0xd4)) {
     param_1 = (undefined4 *)0x0;
   }
-  if (0 < *(int *)(iVar2 + 0xe4)) {
+  if (0 < *(int *)((int)fVar2 + 0xe4)) {
     do {
-      puVar1 = (uint *)(*(int *)(iVar2 + 0xe0) + iVar5 * 4);
+      puVar1 = (uint *)(*(int *)((int)fVar2 + 0xe0) + iVar5 * 4);
       uVar4 = *puVar1 & 0xffff;
       if (((&g_HandleTable_check)[uVar4 * 2] == *puVar1) && ((&g_HandleTable)[uVar4 * 2] != 0)) {
         Wrap_HandleAssignNodeRef(param_1);
       }
       iVar5 = iVar5 + 1;
-    } while (iVar5 < *(int *)(iVar2 + 0xe4));
+    } while (iVar5 < *(int *)((int)fVar2 + 0xe4));
   }
   return uVar3;
 }
@@ -2304,8 +2309,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01959f2c,0x11,0x24b,0xb,&DAT_00f5d48c);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(code **)(pCVar1 + 0x20) = sr::srAggregateDebrisPrimitive::ctor_dtor;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = sr::srAggregateDebrisPrimitive::ctor_dtor;
   DAT_01959f24 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -2325,11 +2330,11 @@ srAggregateDebrisPrimitive * __thiscall
 sr::srAggregateDebrisPrimitive::vf00(srAggregateDebrisPrimitive *this,byte param_2)
 
 {
-  *(undefined ***)this = vftable;
-  if (*(int *)(this + 0xf0) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0xf0),DAT_011e86d8);
+  *(undefined ***)&(this->base).base = vftable;
+  if (this->field_f0 != (void *)0x0) {
+    Mem_FreeOrRelease(this->field_f0,DAT_011e86d8);
   }
-  srAggregatePrimitive::ctor_dtor((srAggregatePrimitive *)this);
+  srAggregatePrimitive::ctor_dtor(&this->base);
   if ((param_2 & 1) != 0) {
     Mem_FreeOrRelease(this,DAT_011e86d8);
   }
@@ -2350,9 +2355,11 @@ sr::srAggregateDebrisPrimitive::vf01
   
   iVar2 = param_4;
   uVar1 = Table_FindIndexBinary(param_3,DAT_01959f24);
-  srAggregatePrimitive::vf01((srAggregatePrimitive *)this,param_2,uVar1,iVar2);
+  srAggregatePrimitive::vf01(&this->base,param_2,uVar1,iVar2);
   if (*(int *)(param_4 + 0xc) < 1) {
-    Cache_FindOrCreatePush(this + 0xd8,0,this,this + 0xd4,Class_RemoveDeadHandles,this + 0x2c);
+    Cache_FindOrCreatePush
+              (&(this->base).base.field_0xd8,0,this,&(this->base).base.field_0xd4,
+               Class_RemoveDeadHandles,&(this->base).base.field_0x2c);
   }
   return;
 }
@@ -2449,14 +2456,15 @@ sr::srAggregateDebrisPrimitive::vf13
   iVar1 = Table_FindEntryByKey(param_2,0x19a);
   if (iVar1 != 0) {
     Table_ComputeEntryPtr(param_2,&local_58);
+    uVar3 = (this->base).field_e4;
     local_5c = 0;
-    if (0 < *(int *)(this + 0xe4)) {
-      piVar2 = (int *)(*(int *)(this + 0xf0) + 0x40);
+    if (0 < (int)uVar3) {
+      piVar2 = (int *)((int)this->field_f0 + 0x40);
       do {
         if (*(int *)(local_58 + *piVar2 * 4) != 0) break;
         local_5c = local_5c + 1;
         piVar2 = piVar2 + 0x30;
-      } while (local_5c < *(int *)(this + 0xe4));
+      } while (local_5c < (int)uVar3);
     }
     local_20 = *(undefined4 *)(param_3 + 0x10);
     local_1c = 0;
@@ -2545,13 +2553,14 @@ sr::srAggregateDebrisPrimitive::vf13
 void __thiscall sr::srAggregateDebrisPrimitive::vf19(srAggregateDebrisPrimitive *this)
 
 {
-  uint uVar1;
-  TestNode *pTVar2;
-  undefined4 uVar3;
-  TestNode *pTVar4;
-  LONG LVar5;
-  uint uVar6;
-  int iVar7;
+  void *pvVar1;
+  uint uVar2;
+  TestNode *pTVar3;
+  undefined4 uVar4;
+  TestNode *pTVar5;
+  LONG LVar6;
+  uint uVar7;
+  int iVar8;
   undefined1 auStackY_2c8 [128];
   int local_228;
   int local_224;
@@ -2563,66 +2572,67 @@ void __thiscall sr::srAggregateDebrisPrimitive::vf19(srAggregateDebrisPrimitive 
   
   puStack_18 = &LAB_00e655d6;
   local_1c = ExceptionList;
-  uVar1 = DAT_01106d90 ^ (uint)(auStackY_2c8 + 0x88);
+  uVar2 = DAT_01106d90 ^ (uint)(auStackY_2c8 + 0x88);
   ExceptionList = &local_1c;
   local_14 = 1;
   local_224 = 1;
-  if (1 < *(int *)(this + 0xe4)) {
+  if (1 < (int)(this->base).field_e4) {
     local_228 = 0xc0;
     do {
-      uVar6 = *(uint *)(*(int *)(this + 0xe0) + local_224 * 4) & 0xffff;
-      uVar3 = (&g_HandleTable)[uVar6 * 2];
-      if ((&g_HandleTable_check)[uVar6 * 2] != *(int *)(*(int *)(this + 0xe0) + local_224 * 4)) {
-        uVar3 = 0;
+      pvVar1 = (this->base).array_e0;
+      uVar7 = *(uint *)((int)pvVar1 + local_224 * 4) & 0xffff;
+      uVar4 = (&g_HandleTable)[uVar7 * 2];
+      if ((&g_HandleTable_check)[uVar7 * 2] != *(int *)((int)pvVar1 + local_224 * 4)) {
+        uVar4 = 0;
       }
-      Handle_AssignNodeRef(uVar3);
-      Struct_CopyFromBase(*(int *)(this + 0xf0) + local_228);
+      Handle_AssignNodeRef(uVar4);
+      Struct_CopyFromBase((int)this->field_f0 + local_228);
       if (0 < local_224) {
         local_214 = local_228;
-        iVar7 = local_224;
+        iVar8 = local_224;
         do {
-          uVar6 = *(uint *)(*(int *)(this + 0xe0) + -4 + iVar7 * 4) & 0xffff;
-          pTVar4 = (&g_HandleTable)[uVar6 * 2];
-          if ((&g_HandleTable_check)[uVar6 * 2] != *(int *)(*(int *)(this + 0xe0) + -4 + iVar7 * 4))
-          {
-            pTVar4 = (TestNode *)0x0;
+          pvVar1 = (this->base).array_e0;
+          uVar7 = *(uint *)((int)pvVar1 + iVar8 * 4 + -4) & 0xffff;
+          pTVar5 = (&g_HandleTable)[uVar7 * 2];
+          if ((&g_HandleTable_check)[uVar7 * 2] != *(int *)((int)pvVar1 + iVar8 * 4 + -4)) {
+            pTVar5 = (TestNode *)0x0;
           }
           if (g_HandleTable_check == 0) {
-            pTVar2 = g_HandleTable;
+            pTVar3 = g_HandleTable;
           }
           else {
-            pTVar2 = (TestNode *)0x0;
+            pTVar3 = (TestNode *)0x0;
           }
-          if (pTVar4 <= pTVar2) break;
-          uVar6 = *(uint *)(*(int *)(this + 0xe0) + -4 + iVar7 * 4) & 0xffff;
-          uVar3 = (&g_HandleTable)[uVar6 * 2];
-          if ((&g_HandleTable_check)[uVar6 * 2] != *(int *)(*(int *)(this + 0xe0) + iVar7 * 4 + -4))
-          {
-            uVar3 = 0;
+          if (pTVar5 <= pTVar3) break;
+          pvVar1 = (this->base).array_e0;
+          uVar7 = *(uint *)((int)pvVar1 + iVar8 * 4 + -4) & 0xffff;
+          uVar4 = (&g_HandleTable)[uVar7 * 2];
+          if ((&g_HandleTable_check)[uVar7 * 2] != *(int *)((int)pvVar1 + iVar8 * 4 + -4)) {
+            uVar4 = 0;
           }
-          Handle_AssignNodeRef(uVar3);
-          Struct_CopyFromBase(local_214 + *(int *)(this + 0xf0) + -0xc0);
-          iVar7 = iVar7 + -1;
+          Handle_AssignNodeRef(uVar4);
+          Struct_CopyFromBase((int)this->field_f0 + local_214 + -0xc0);
+          iVar8 = iVar8 + -1;
           local_214 = local_214 + -0xc0;
-        } while (0 < iVar7);
+        } while (0 < iVar8);
       }
       if (g_HandleTable_check == 0) {
-        pTVar4 = g_HandleTable;
+        pTVar5 = g_HandleTable;
       }
       else {
-        pTVar4 = (TestNode *)0x0;
+        pTVar5 = (TestNode *)0x0;
       }
-      Handle_AssignNodeRef(pTVar4);
+      Handle_AssignNodeRef(pTVar5);
       Struct_CopyFromBase(local_e0);
       local_228 = local_228 + 0xc0;
       local_224 = local_224 + 1;
-    } while (local_224 < *(int *)(this + 0xe4));
+    } while (local_224 < (int)(this->base).field_e4);
   }
-  pTVar4 = g_HandleTable;
+  pTVar5 = g_HandleTable;
   local_14 = 0xffffffff;
   if (((g_HandleTable_check == 0) && (g_HandleTable != (TestNode *)0x0)) &&
-     (LVar5 = InterlockedDecrement((LONG *)(g_HandleTable + 0xc)), LVar5 == 0)) {
-    ::TestNode::vf07(pTVar4,uVar1);
+     (LVar6 = InterlockedDecrement((LONG *)(g_HandleTable + 1)), LVar6 == 0)) {
+    ::TestNode::vf07(pTVar5,uVar2);
   }
   ExceptionList = local_1c;
   return;
@@ -2677,7 +2687,7 @@ sr::srAggregateStaticPrimitive::vf01
   undefined4 uVar1;
   
   uVar1 = Table_FindIndexBinary(param_3,DAT_01959f28);
-  srAggregatePrimitive::vf01((srAggregatePrimitive *)this,param_2,uVar1,param_4);
+  srAggregatePrimitive::vf01(&this->base,param_2,uVar1,param_4);
   return;
 }
 
@@ -2707,14 +2717,15 @@ sr::srAggregateStaticPrimitive::vf12
           (srAggregateStaticPrimitive *this,undefined4 param_2,int param_3)
 
 {
-  int iVar1;
+  uint uVar1;
   int iVar2;
   int iVar3;
-  char cVar4;
-  int iVar5;
-  undefined4 uVar6;
-  int *piVar7;
-  int iVar8;
+  int iVar4;
+  char cVar5;
+  int iVar6;
+  undefined4 uVar7;
+  int *piVar8;
+  void *pvVar9;
   int local_20;
   srAggregateStaticPrimitive *local_1c;
   int local_18;
@@ -2724,7 +2735,7 @@ sr::srAggregateStaticPrimitive::vf12
   int local_8;
   int local_4;
   
-  if (*(int *)(this + 0xe4) == 0) {
+  if ((this->base).field_e4 == 0) {
     return;
   }
   local_1c = this;
@@ -2737,20 +2748,21 @@ sr::srAggregateStaticPrimitive::vf12
     return;
   }
   local_20 = 0;
-  iVar5 = Table_FindEntryByKey(param_2,0x19a);
-  if (iVar5 == 0) {
+  iVar6 = Table_FindEntryByKey(param_2,0x19a);
+  if (iVar6 == 0) {
     return;
   }
   Table_ComputeEntryPtr(param_2,&local_20);
-  iVar5 = 0;
-  if (*(int *)(this + 0xe4) < 1) {
+  uVar1 = (this->base).field_e4;
+  iVar6 = 0;
+  if ((int)uVar1 < 1) {
     return;
   }
-  piVar7 = (int *)(*(int *)(this + 0xf0) + 0x60);
-  while (*(int *)(local_20 + *piVar7 * 4) == 0) {
-    iVar5 = iVar5 + 1;
-    piVar7 = piVar7 + 0x1c;
-    if (*(int *)(this + 0xe4) <= iVar5) {
+  piVar8 = (int *)((int)this->field_f0 + 0x60);
+  while (*(int *)(local_20 + *piVar8 * 4) == 0) {
+    iVar6 = iVar6 + 1;
+    piVar8 = piVar8 + 0x1c;
+    if ((int)uVar1 <= iVar6) {
       return;
     }
   }
@@ -2758,57 +2770,57 @@ sr::srAggregateStaticPrimitive::vf12
       (((*(char *)(local_18 + 0x29) != '\0' && (DAT_0110128c == 0)) && (DAT_01101278 != 0)))) &&
      (local_10 = Class_GetSlotValue(param_2), local_10 != 0)) {
     local_14 = 0;
-    cVar4 = Cond_CheckFlagAndGlobals();
-    if (cVar4 != '\0') {
+    cVar5 = Cond_CheckFlagAndGlobals();
+    if (cVar5 != '\0') {
       Obj_LookupAndInsert(param_2,0x1a9,&local_14);
     }
-    iVar5 = *(int *)(this + 0xf0);
-    iVar8 = 0;
+    pvVar9 = this->field_f0;
+    iVar6 = 0;
     local_c = 0;
-    if (*(int *)(this + 0xe4) < 1) {
+    if ((int)(this->base).field_e4 < 1) {
       return;
     }
     do {
-      local_4 = *(int *)(iVar5 + 0x60);
+      local_4 = *(int *)((int)pvVar9 + 0x60);
       if (*(int *)(local_20 + local_4 * 4) != 0) {
-        iVar8 = Handle_ResolvePointerA();
-        iVar1 = **(int **)(iVar8 + 0xf8);
-        iVar2 = *(int *)(iVar8 + 0xe0);
-        if (iVar1 != 0) {
+        iVar6 = Handle_ResolvePointerA();
+        iVar2 = **(int **)(iVar6 + 0xf8);
+        iVar3 = *(int *)(iVar6 + 0xe0);
+        if (iVar2 != 0) {
           if (*(char *)(local_18 + 0x28) != '\0') {
             Mat4_BuildRecordTransposed
-                      (iVar5,local_10,*(undefined4 *)(iVar1 + 4),*(undefined4 *)(iVar2 + 4),
-                       *(undefined4 *)(iVar8 + 0xd0),*(undefined2 *)(iVar8 + 0xea),
-                       *(undefined2 *)(iVar8 + 0xec),*(undefined2 *)(iVar8 + 0xe6),
-                       *(undefined2 *)(iVar8 + 0xe4),*(undefined1 *)(iVar1 + 0x10));
+                      (pvVar9,local_10,*(undefined4 *)(iVar2 + 4),*(undefined4 *)(iVar3 + 4),
+                       *(undefined4 *)(iVar6 + 0xd0),*(undefined2 *)(iVar6 + 0xea),
+                       *(undefined2 *)(iVar6 + 0xec),*(undefined2 *)(iVar6 + 0xe6),
+                       *(undefined2 *)(iVar6 + 0xe4),*(undefined1 *)(iVar2 + 0x10));
           }
           if (local_14 == 0) {
-            iVar3 = *(int *)(param_3 + 0x20);
+            iVar4 = *(int *)(param_3 + 0x20);
           }
           else {
-            iVar3 = *(int *)(local_14 + local_4 * 4);
+            iVar4 = *(int *)(local_14 + local_4 * 4);
           }
-          if (iVar3 != 0) {
+          if (iVar4 != 0) {
             RenderItem_CreateWithMatrix
-                      (iVar5,local_10,*(undefined4 *)(iVar1 + 4),*(undefined4 *)(iVar2 + 4),
-                       *(undefined4 *)(iVar8 + 0xd0),*(undefined2 *)(iVar8 + 0xea),
-                       *(undefined2 *)(iVar8 + 0xec),*(undefined2 *)(iVar8 + 0xe6),
-                       *(undefined2 *)(iVar8 + 0xe4),*(undefined1 *)(iVar1 + 0x10));
+                      (pvVar9,local_10,*(undefined4 *)(iVar2 + 4),*(undefined4 *)(iVar3 + 4),
+                       *(undefined4 *)(iVar6 + 0xd0),*(undefined2 *)(iVar6 + 0xea),
+                       *(undefined2 *)(iVar6 + 0xec),*(undefined2 *)(iVar6 + 0xe6),
+                       *(undefined2 *)(iVar6 + 0xe4),*(undefined1 *)(iVar2 + 0x10));
           }
         }
         this = local_1c;
       }
       local_c = local_c + 1;
-      iVar5 = iVar5 + 0x70;
-    } while (local_c < *(int *)(this + 0xe4));
-    if (iVar8 == 0) {
+      pvVar9 = (void *)((int)pvVar9 + 0x70);
+    } while (local_c < (int)(this->base).field_e4);
+    if (iVar6 == 0) {
       return;
     }
   }
-  cVar4 = Thunk_RegistryForEach(param_2,param_3);
-  if (cVar4 != '\0') {
-    uVar6 = Curve_ComputeSegmentParam(param_2,param_3);
-    (**(code **)(*(int *)this + 0x54))(param_2,param_3,local_8,uVar6);
+  cVar5 = Thunk_RegistryForEach(param_2,param_3);
+  if (cVar5 != '\0') {
+    uVar7 = Curve_ComputeSegmentParam(param_2,param_3);
+    (**(code **)(*(int *)&(this->base).base + 0x54))(param_2,param_3,local_8,uVar7);
   }
   return;
 }
@@ -2824,7 +2836,7 @@ sr::srAggregateStaticPrimitive::vf17(srAggregateStaticPrimitive *this,undefined4
   int iVar1;
   undefined4 uVar2;
   
-  if (*(int *)(this + 0xe4) == 0) {
+  if ((this->base).field_e4 == 0) {
     return false;
   }
   if ((DAT_01279bd0 & 1) == 0) {
@@ -2863,28 +2875,28 @@ undefined4 Connect_InitParamError(undefined4 *param_1,undefined4 param_2)
 
 {
   uint *puVar1;
-  int iVar2;
+  float fVar2;
   undefined4 uVar3;
   uint uVar4;
   int iVar5;
   
-  iVar2 = *(int *)((ParamErrorBase *)*param_1 + 0x10);
+  fVar2 = ((ParamErrorBase *)*param_1)->field_10;
   uVar3 = Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)*param_1,param_1,param_2);
-  uVar4 = *(uint *)(iVar2 + 0xd4) & 0xffff;
+  uVar4 = *(uint *)((int)fVar2 + 0xd4) & 0xffff;
   param_1 = (undefined4 *)(&g_HandleTable)[uVar4 * 2];
   iVar5 = 0;
-  if ((&g_HandleTable_check)[uVar4 * 2] != *(int *)(iVar2 + 0xd4)) {
+  if ((&g_HandleTable_check)[uVar4 * 2] != *(int *)((int)fVar2 + 0xd4)) {
     param_1 = (undefined4 *)0x0;
   }
-  if (0 < *(int *)(iVar2 + 0xe4)) {
+  if (0 < *(int *)((int)fVar2 + 0xe4)) {
     do {
-      puVar1 = (uint *)(*(int *)(iVar2 + 0xe0) + iVar5 * 4);
+      puVar1 = (uint *)(*(int *)((int)fVar2 + 0xe0) + iVar5 * 4);
       uVar4 = *puVar1 & 0xffff;
       if (((&g_HandleTable_check)[uVar4 * 2] == *puVar1) && ((&g_HandleTable)[uVar4 * 2] != 0)) {
         Wrap_HandleAssignNodeRef(param_1);
       }
       iVar5 = iVar5 + 1;
-    } while (iVar5 < *(int *)(iVar2 + 0xe4));
+    } while (iVar5 < *(int *)((int)fVar2 + 0xe4));
   }
   return uVar3;
 }
@@ -2967,20 +2979,21 @@ sr::srAggregateStaticPrimitive::vf13
   undefined4 local_8;
   undefined4 local_4;
   
-  if (*(int *)(this + 0xe4) != 0) {
+  if ((this->base).field_e4 != 0) {
     local_7c = 0;
     local_74 = this;
     iVar1 = Table_FindEntryByKey(param_2,0x19a);
     if (iVar1 != 0) {
       Table_ComputeEntryPtr(param_2,&local_7c);
+      uVar4 = (this->base).field_e4;
       local_80 = 0;
-      if (0 < *(int *)(this + 0xe4)) {
-        piVar2 = (int *)(*(int *)(this + 0xf0) + 0x60);
+      if (0 < (int)uVar4) {
+        piVar2 = (int *)((int)this->field_f0 + 0x60);
         do {
           if (*(int *)(local_7c + *piVar2 * 4) != 0) break;
           local_80 = local_80 + 1;
           piVar2 = piVar2 + 0x1c;
-        } while (local_80 < *(int *)(this + 0xe4));
+        } while (local_80 < (int)uVar4);
       }
       local_48 = *(undefined4 *)(param_3 + 0x10);
       local_44 = 0;
@@ -3097,7 +3110,7 @@ sr::srAggregateStaticPrimitive::vf13
 float10 __thiscall sr::srAggregateStaticPrimitive::vf0E(srAggregateStaticPrimitive *this)
 
 {
-  return (float10)*(float *)(this + 200);
+  return (float10)(this->base).base.field_c8;
 }
 
 
@@ -3118,8 +3131,8 @@ void __thiscall sr::srAggregateStaticPrimitive::ctor_dtor(srAggregateStaticPrimi
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -10);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
-  pvVar1 = *(void **)(this + 0xf0);
+  *(undefined ***)&(this->base).base = vftable;
+  pvVar1 = this->field_f0;
   local_4 = 0;
   if (pvVar1 != (void *)0x0) {
     _eh_vector_destructor_iterator_(pvVar1,0x70,*(int *)((int)pvVar1 + -0x10),Thunk_TableRefRelease)
@@ -3127,7 +3140,7 @@ void __thiscall sr::srAggregateStaticPrimitive::ctor_dtor(srAggregateStaticPrimi
     Mem_FreeOrRelease((int)pvVar1 + -0x10,DAT_011e86d8);
   }
   local_4 = 0xffffffff;
-  srAggregatePrimitive::ctor_dtor((srAggregatePrimitive *)this,uVar2);
+  srAggregatePrimitive::ctor_dtor(&this->base,uVar2);
   ExceptionList = local_c;
   return;
 }
@@ -3147,9 +3160,9 @@ sr::srAggregateStaticPrimitive::ctor_dtor(undefined4 param_1,undefined4 param_2)
     return (srAggregatePrimitive *)0x0;
   }
   srAggregatePrimitive::ctor_dtor(psVar1,DAT_01959f28);
-  *(undefined ***)psVar1 = vftable;
-  *(undefined4 *)(psVar1 + 0xf0) = 0;
-  *(undefined4 *)(psVar1 + 0xf4) = 0;
+  *(undefined ***)&psVar1->base = vftable;
+  *(undefined4 *)&psVar1[1].base.field_0x8 = 0;
+  *(undefined4 *)&psVar1[1].base.field_0xc = 0;
   return psVar1;
 }
 
@@ -3160,7 +3173,7 @@ sr::srAggregateStaticPrimitive::ctor_dtor(undefined4 param_1,undefined4 param_2)
 void __thiscall sr::srAggregateStaticPrimitive::vf19(srAggregateStaticPrimitive *this)
 
 {
-  int iVar1;
+  void *pvVar1;
   uint uVar2;
   TestNode *pTVar3;
   undefined4 uVar4;
@@ -3185,24 +3198,25 @@ void __thiscall sr::srAggregateStaticPrimitive::vf19(srAggregateStaticPrimitive 
   local_2c = 0;
   local_14 = 1;
   local_c4 = 1;
-  if (1 < *(int *)(this + 0xe4)) {
+  if (1 < (int)(this->base).field_e4) {
     local_d0 = 0x70;
     do {
-      uVar7 = *(uint *)(*(int *)(this + 0xe0) + local_c4 * 4) & 0xffff;
+      pvVar1 = (this->base).array_e0;
+      uVar7 = *(uint *)((int)pvVar1 + local_c4 * 4) & 0xffff;
       uVar4 = (&g_HandleTable)[uVar7 * 2];
-      if ((&g_HandleTable_check)[uVar7 * 2] != *(int *)(*(int *)(this + 0xe0) + local_c4 * 4)) {
+      if ((&g_HandleTable_check)[uVar7 * 2] != *(int *)((int)pvVar1 + local_c4 * 4)) {
         uVar4 = 0;
       }
       Handle_AssignNodeRef(uVar4);
-      Obj_CopyStateFrom(*(int *)(this + 0xf0) + local_d0);
+      Obj_CopyStateFrom((int)this->field_f0 + local_d0);
       if (0 < local_c4) {
         local_cc = local_d0;
         local_d4 = local_c4;
         do {
-          uVar7 = *(uint *)(*(int *)(this + 0xe0) + -4 + local_d4 * 4) & 0xffff;
+          pvVar1 = (this->base).array_e0;
+          uVar7 = *(uint *)((int)pvVar1 + local_d4 * 4 + -4) & 0xffff;
           pTVar5 = (&g_HandleTable)[uVar7 * 2];
-          if ((&g_HandleTable_check)[uVar7 * 2] !=
-              *(int *)(*(int *)(this + 0xe0) + -4 + local_d4 * 4)) {
+          if ((&g_HandleTable_check)[uVar7 * 2] != *(int *)((int)pvVar1 + local_d4 * 4 + -4)) {
             pTVar5 = (TestNode *)0x0;
           }
           if (g_HandleTable_check == 0) {
@@ -3212,31 +3226,44 @@ void __thiscall sr::srAggregateStaticPrimitive::vf19(srAggregateStaticPrimitive 
             pTVar3 = (TestNode *)0x0;
           }
           if (pTVar5 <= pTVar3) break;
-          uVar7 = *(uint *)(*(int *)(this + 0xe0) + -4 + local_d4 * 4) & 0xffff;
+          pvVar1 = (this->base).array_e0;
+          uVar7 = *(uint *)((int)pvVar1 + local_d4 * 4 + -4) & 0xffff;
           uVar4 = (&g_HandleTable)[uVar7 * 2];
-          if ((&g_HandleTable_check)[uVar7 * 2] !=
-              *(int *)(*(int *)(this + 0xe0) + local_d4 * 4 + -4)) {
+          if ((&g_HandleTable_check)[uVar7 * 2] != *(int *)((int)pvVar1 + local_d4 * 4 + -4)) {
             uVar4 = 0;
           }
           Handle_AssignNodeRef(uVar4);
-          iVar1 = local_cc + *(int *)(this + 0xf0);
-          Mat3x4_CopyFromBlock(iVar1 + -0x70);
-          *(undefined4 *)(iVar1 + 0x30) = *(undefined4 *)(iVar1 + -0x40);
-          *(undefined4 *)(iVar1 + 0x34) = *(undefined4 *)(iVar1 + -0x3c);
-          *(undefined4 *)(iVar1 + 0x38) = *(undefined4 *)(iVar1 + -0x38);
-          *(undefined4 *)(iVar1 + 0x3c) = *(undefined4 *)(iVar1 + -0x34);
-          *(undefined4 *)(iVar1 + 0x40) = *(undefined4 *)(iVar1 + -0x30);
-          *(undefined4 *)(iVar1 + 0x44) = *(undefined4 *)(iVar1 + -0x2c);
-          *(undefined4 *)(iVar1 + 0x48) = *(undefined4 *)(iVar1 + -0x28);
-          *(undefined4 *)(iVar1 + 0x4c) = *(undefined4 *)(iVar1 + -0x24);
-          *(undefined4 *)(iVar1 + 0x50) = *(undefined4 *)(iVar1 + -0x20);
-          *(undefined4 *)(iVar1 + 0x54) = *(undefined4 *)(iVar1 + -0x1c);
-          *(undefined4 *)(iVar1 + 0x58) = *(undefined4 *)(iVar1 + -0x18);
-          *(undefined4 *)(iVar1 + 0x5c) = *(undefined4 *)(iVar1 + -0x14);
-          *(undefined4 *)(iVar1 + 0x60) = *(undefined4 *)(iVar1 + -0x10);
-          uVar7 = *(uint *)(iVar1 + -0xc) & 0xffff;
+          pvVar1 = this->field_f0;
+          Mat3x4_CopyFromBlock((int)pvVar1 + local_cc + -0x70);
+          *(undefined4 *)((int)pvVar1 + local_cc + 0x30) =
+               *(undefined4 *)((int)pvVar1 + local_cc + -0x40);
+          *(undefined4 *)((int)pvVar1 + local_cc + 0x34) =
+               *(undefined4 *)((int)pvVar1 + local_cc + -0x3c);
+          *(undefined4 *)((int)pvVar1 + local_cc + 0x38) =
+               *(undefined4 *)((int)pvVar1 + local_cc + -0x38);
+          *(undefined4 *)((int)pvVar1 + local_cc + 0x3c) =
+               *(undefined4 *)((int)pvVar1 + local_cc + -0x34);
+          *(undefined4 *)((int)pvVar1 + local_cc + 0x40) =
+               *(undefined4 *)((int)pvVar1 + local_cc + -0x30);
+          *(undefined4 *)((int)pvVar1 + local_cc + 0x44) =
+               *(undefined4 *)((int)pvVar1 + local_cc + -0x2c);
+          *(undefined4 *)((int)pvVar1 + local_cc + 0x48) =
+               *(undefined4 *)((int)pvVar1 + local_cc + -0x28);
+          *(undefined4 *)((int)pvVar1 + local_cc + 0x4c) =
+               *(undefined4 *)((int)pvVar1 + local_cc + -0x24);
+          *(undefined4 *)((int)pvVar1 + local_cc + 0x50) =
+               *(undefined4 *)((int)pvVar1 + local_cc + -0x20);
+          *(undefined4 *)((int)pvVar1 + local_cc + 0x54) =
+               *(undefined4 *)((int)pvVar1 + local_cc + -0x1c);
+          *(undefined4 *)((int)pvVar1 + local_cc + 0x58) =
+               *(undefined4 *)((int)pvVar1 + local_cc + -0x18);
+          *(undefined4 *)((int)pvVar1 + local_cc + 0x5c) =
+               *(undefined4 *)((int)pvVar1 + local_cc + -0x14);
+          *(undefined4 *)((int)pvVar1 + local_cc + 0x60) =
+               *(undefined4 *)((int)pvVar1 + local_cc + -0x10);
+          uVar7 = *(uint *)((int)pvVar1 + local_cc + -0xc) & 0xffff;
           uVar4 = (&g_HandleTable)[uVar7 * 2];
-          if ((&g_HandleTable_check)[uVar7 * 2] != *(int *)(iVar1 + -0xc)) {
+          if ((&g_HandleTable_check)[uVar7 * 2] != *(int *)((int)pvVar1 + local_cc + -0xc)) {
             uVar4 = 0;
           }
           Handle_AssignNodeRef(uVar4);
@@ -3254,18 +3281,18 @@ void __thiscall sr::srAggregateStaticPrimitive::vf19(srAggregateStaticPrimitive 
       Obj_CopyStateFrom(local_90);
       local_d0 = local_d0 + 0x70;
       local_c4 = local_c4 + 1;
-    } while (local_c4 < *(int *)(this + 0xe4));
+    } while (local_c4 < (int)(this->base).field_e4);
   }
   pTVar5 = (&g_HandleTable)[(local_2c & 0xffff) * 2];
   local_14 = local_14 & 0xffffff00;
   if ((((&g_HandleTable_check)[(local_2c & 0xffff) * 2] == local_2c) && (pTVar5 != (TestNode *)0x0))
-     && (LVar6 = InterlockedDecrement((LONG *)(pTVar5 + 0xc)), LVar6 == 0)) {
+     && (LVar6 = InterlockedDecrement((LONG *)(pTVar5 + 1)), LVar6 == 0)) {
     ::TestNode::vf07(pTVar5,uVar2);
   }
   pTVar5 = g_HandleTable;
   local_14 = 0xffffffff;
   if (((g_HandleTable_check == 0) && (g_HandleTable != (TestNode *)0x0)) &&
-     (LVar6 = InterlockedDecrement((LONG *)(g_HandleTable + 0xc)), LVar6 == 0)) {
+     (LVar6 = InterlockedDecrement((LONG *)(g_HandleTable + 1)), LVar6 == 0)) {
     ::TestNode::vf07(pTVar5,uVar2);
   }
   ExceptionList = local_1c;
@@ -3306,8 +3333,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01959f2c,0x11,0x24a,0xb,&DAT_00f5d540);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(code **)(pCVar1 + 0x20) = sr::srAggregateStaticPrimitive::ctor_dtor;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = sr::srAggregateStaticPrimitive::ctor_dtor;
   DAT_01959f28 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -3403,8 +3430,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01279b18,0x11,0x235,0xb,&DAT_00f5d5f8);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined4 *)(pCVar1 + 0x20) = 0;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = (void *)0x0;
   DAT_01959f2c = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -3425,9 +3452,9 @@ sr::srAggregatePrimitive::ctor_dtor(srAggregatePrimitive *this,undefined4 param_
 
 {
   Reset_RenderState(param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0xe0) = 0;
-  *(undefined4 *)(this + 0xe4) = 0;
+  *(undefined ***)&this->base = vftable;
+  this->array_e0 = (void *)0x0;
+  this->field_e4 = 0;
   return this;
 }
 
@@ -3449,8 +3476,8 @@ void __thiscall sr::srAggregatePrimitive::ctor_dtor(srAggregatePrimitive *this)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -10);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
-  pvVar1 = *(void **)(this + 0xe0);
+  *(undefined ***)&this->base = vftable;
+  pvVar1 = this->array_e0;
   local_4 = 0;
   if (pvVar1 != (void *)0x0) {
     _eh_vector_destructor_iterator_(pvVar1,4,*(int *)((int)pvVar1 + -4),TableRef_ReleaseEntry);
@@ -3508,7 +3535,7 @@ sr::srAggregateShape::vf01
   undefined4 uVar1;
   
   uVar1 = Table_FindIndexBinary(param_3,DAT_01959f30);
-  Adept::Shape::vf01((Shape *)this,param_2,uVar1,param_4);
+  Adept::Shape::vf01(&this->base,param_2,uVar1,param_4);
   return;
 }
 
@@ -3532,14 +3559,14 @@ undefined1 __thiscall sr::srAggregateShape::vf1E(void)
 void __thiscall sr::srAggregateShape::ctor_dtor(srAggregateShape *this)
 
 {
-  *(undefined ***)this = vftable;
-  if (*(int *)(this + 0x178) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x178),DAT_011e86d8);
+  *(undefined ***)&(this->base).base = vftable;
+  if (this->field_178 != (void *)0x0) {
+    Mem_FreeOrRelease(this->field_178,DAT_011e86d8);
   }
-  if (*(int *)(this + 0x170) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x170),DAT_011e86d8);
+  if (this->field_170 != (void *)0x0) {
+    Mem_FreeOrRelease(this->field_170,DAT_011e86d8);
   }
-  Adept::Shape::ctor_dtor((Shape *)this);
+  Adept::Shape::ctor_dtor(&this->base);
   return;
 }
 
@@ -3557,11 +3584,11 @@ Shape * __thiscall sr::srAggregateShape::ctor_dtor(undefined4 param_1,undefined4
     return (Shape *)0x0;
   }
   Adept::Shape::ctor_dtor(pSVar1,DAT_01959f30);
-  *(undefined ***)pSVar1 = vftable;
-  *(undefined4 *)(pSVar1 + 0x170) = 0;
-  *(undefined4 *)(pSVar1 + 0x174) = 0;
-  *(undefined4 *)(pSVar1 + 0x178) = 0;
-  *(undefined4 *)(pSVar1 + 0x17c) = 0;
+  *(undefined ***)&pSVar1->base = vftable;
+  *(undefined4 *)&pSVar1[1].base.field_0x5 = 0;
+  *(undefined4 *)((int)&pSVar1[1].base.id_08 + 1) = 0;
+  *(undefined4 *)((int)&pSVar1[1].base.field_0c + 1) = 0;
+  *(undefined4 *)((int)&pSVar1[1].base.field_10 + 1) = 0;
   return pSVar1;
 }
 
@@ -3599,8 +3626,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_0127933c,0x11,0x234,2,&DAT_00f5d6a0);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(code **)(pCVar1 + 0x20) = sr::srAggregateShape::ctor_dtor;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = sr::srAggregateShape::ctor_dtor;
   DAT_01959f30 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -3619,14 +3646,14 @@ void std::bad_alloc::ctor_dtor(void)
 srAggregateShape * __thiscall sr::srAggregateShape::vf00(srAggregateShape *this,byte param_2)
 
 {
-  *(undefined ***)this = vftable;
-  if (*(int *)(this + 0x178) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x178),DAT_011e86d8);
+  *(undefined ***)&(this->base).base = vftable;
+  if (this->field_178 != (void *)0x0) {
+    Mem_FreeOrRelease(this->field_178,DAT_011e86d8);
   }
-  if (*(int *)(this + 0x170) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x170),DAT_011e86d8);
+  if (this->field_170 != (void *)0x0) {
+    Mem_FreeOrRelease(this->field_170,DAT_011e86d8);
   }
-  Adept::Shape::ctor_dtor((Shape *)this);
+  Adept::Shape::ctor_dtor(&this->base);
   if ((param_2 & 1) != 0) {
     Mem_FreeOrRelease(this,DAT_011e86d8);
   }
@@ -3945,8 +3972,7 @@ Connect::ParamErrorBase::ctor_dtor
   float local_6654;
   undefined4 local_6650;
   undefined4 local_664c;
-  undefined **local_6640;
-  void *local_663c;
+  ParamErrorBase local_6640 [12];
   uint local_24;
   void *local_1c;
   undefined1 *puStack_18;
@@ -4061,9 +4087,9 @@ Connect::ParamErrorBase::ctor_dtor
 LAB_008d970f:
       local_664c = 0;
       local_14 = 1;
-      ctor_dtor((ParamErrorBase *)&local_6640);
+      ctor_dtor(local_6640);
       local_14 = CONCAT31(local_14._1_3_,2);
-      iVar15 = Resource_LoadAndPublish(piVar7 + 0x36,&local_6640);
+      iVar15 = Resource_LoadAndPublish(piVar7 + 0x36,local_6640);
       Mat3x4_CopyFromBlock(local_66d0);
       local_6680 = *local_66b8;
       local_667c = local_66b8[1];
@@ -4211,10 +4237,12 @@ LAB_008d970f:
       }
       Obj_CopyStateFrom(local_66b0);
       local_14 = CONCAT31(local_14._1_3_,1);
-      local_6640 = vftable;
-      if (local_663c != (void *)0x0) {
-        _eh_vector_destructor_iterator_(local_663c,4,*(int *)((int)local_663c + -4),StrBuf_Release);
-        Mem_FreeOrRelease((int)local_663c + -4,DAT_011e86d8);
+      local_6640[0].vftable = vftable;
+      if (local_6640[0].field_04 != (void *)0x0) {
+        _eh_vector_destructor_iterator_
+                  (local_6640[0].field_04,4,*(int *)((int)local_6640[0].field_04 + -4),
+                   StrBuf_Release);
+        Mem_FreeOrRelease((int)local_6640[0].field_04 + -4,DAT_011e86d8);
       }
       local_14 = 0xffffffff;
       TableRef_ReleaseEntry();
@@ -4283,160 +4311,164 @@ void Physics_BuildAggregateShapes(void)
 
 {
   ParamErrorBase *pPVar1;
-  bool bVar2;
-  char cVar3;
-  int iVar4;
-  int *piVar5;
-  undefined4 uVar6;
-  ParamErrorBase *pPVar7;
-  int iVar8;
-  uint *puVar9;
+  ParamErrorBase *pPVar2;
+  bool bVar3;
+  undefined1 *puVar4;
+  char cVar5;
+  int iVar6;
+  int *piVar7;
+  undefined4 uVar8;
+  ParamErrorBase *pPVar9;
   int iVar10;
-  undefined4 *puVar11;
-  undefined4 *puVar12;
+  uint *puVar11;
+  int iVar12;
   undefined4 *puVar13;
-  uint uVar14;
-  ParamErrorBase *pPVar15;
-  ParamErrorBase *pPVar16;
+  int *piVar14;
+  undefined4 *puVar16;
+  undefined4 *puVar15;
+  uint uVar17;
+  ParamErrorBase *pPVar18;
+  undefined1 *puVar19;
   undefined4 in_stack_00000010;
-  undefined4 uVar17;
+  undefined4 uVar20;
   int local_40;
   undefined1 local_20 [28];
   
-  iVar4 = Pool_ReleaseInactiveNodes();
-  if ((iVar4 != 0) && (iVar4 = Pool_ReleaseInactiveNodes(), iVar4 != 0)) {
-    piVar5 = (int *)sr::srAggregateShape::ctor_dtor();
-    bVar2 = true;
-    iVar4 = Elemental::AtomList::ctor_dtor();
-    uVar17 = 0xffffffff;
-    uVar6 = Vec_ResizeRefcounted(iVar4);
-    Input_SetSlotBitOrValue(uVar6,uVar17);
+  iVar6 = Pool_ReleaseInactiveNodes();
+  if ((iVar6 != 0) && (iVar6 = Pool_ReleaseInactiveNodes(), iVar6 != 0)) {
+    piVar7 = (int *)sr::srAggregateShape::ctor_dtor();
+    bVar3 = true;
+    iVar6 = Elemental::AtomList::ctor_dtor();
+    uVar20 = 0xffffffff;
+    uVar8 = Vec_ResizeRefcounted(iVar6);
+    Input_SetSlotBitOrValue(uVar8,uVar20);
     local_40 = 0;
     Cache_ReclaimStaleNodes();
     Cache_ReclaimStaleNodes();
-    pPVar7 = (ParamErrorBase *)Cache_FindNextEntry();
-    if (pPVar7 != (ParamErrorBase *)0x0) {
+    pPVar9 = (ParamErrorBase *)Cache_FindNextEntry();
+    if (pPVar9 != (ParamErrorBase *)0x0) {
       do {
-        cVar3 = Tree_IsAncestorOf(DAT_0127933c);
-        if (cVar3 != '\0') {
-          iVar8 = Cache_FindNextEntry();
+        cVar5 = Tree_IsAncestorOf(DAT_0127933c);
+        if (cVar5 != '\0') {
+          iVar10 = Cache_FindNextEntry();
           Handle_DispatchTableOp
-                    (in_stack_00000010,0xffffffff,local_40,*(undefined4 *)(iVar8 + 0x28),
-                     *(undefined4 *)(iVar8 + 0x2c),local_20);
-          bVar2 = false;
-          puVar9 = (uint *)Connect::ParamErrorBase::ctor_dtor(pPVar7);
-          iVar8 = (&g_HandleTable)[(*puVar9 & 0xffff) * 2];
-          if (((&g_HandleTable_check)[(*puVar9 & 0xffff) * 2] == *puVar9) && (iVar8 != 0)) {
-            pPVar1 = (ParamErrorBase *)piVar5[0x5d];
-            pPVar16 = pPVar1 + 1;
-            if (pPVar16 != pPVar1) {
-              if ((int)pPVar16 < 1) {
-                Mem_FreeOrRelease(piVar5[0x5c],DAT_011e86d8);
-                piVar5[0x5c] = 0;
+                    (in_stack_00000010,0xffffffff,local_40,*(undefined4 *)(iVar10 + 0x28),
+                     *(undefined4 *)(iVar10 + 0x2c),local_20);
+          bVar3 = false;
+          puVar11 = (uint *)Connect::ParamErrorBase::ctor_dtor(pPVar9);
+          iVar10 = (&g_HandleTable)[(*puVar11 & 0xffff) * 2];
+          if (((&g_HandleTable_check)[(*puVar11 & 0xffff) * 2] == *puVar11) && (iVar10 != 0)) {
+            pPVar2 = (ParamErrorBase *)piVar7[0x5d];
+            pPVar1 = (ParamErrorBase *)((int)&pPVar2->vftable + 1);
+            if (pPVar1 != pPVar2) {
+              if ((int)pPVar1 < 1) {
+                Mem_FreeOrRelease(piVar7[0x5c],DAT_011e86d8);
+                piVar7[0x5c] = 0;
               }
               else {
-                iVar10 = std::bad_alloc::ctor_dtor
-                                   (-(uint)((int)(ZEXT48(pPVar16) * 0x30 >> 0x20) != 0) |
-                                    (uint)(ZEXT48(pPVar16) * 0x30),&DAT_011e86e0);
-                if (piVar5[0x5c] != 0) {
-                  pPVar15 = (ParamErrorBase *)piVar5[0x5d];
-                  if ((int)pPVar16 < piVar5[0x5d]) {
-                    pPVar15 = pPVar16;
+                iVar12 = std::bad_alloc::ctor_dtor
+                                   (-(uint)((int)(ZEXT48(pPVar1) * 0x30 >> 0x20) != 0) |
+                                    (uint)(ZEXT48(pPVar1) * 0x30),&DAT_011e86e0);
+                if (piVar7[0x5c] != 0) {
+                  pPVar18 = (ParamErrorBase *)piVar7[0x5d];
+                  if ((int)pPVar1 < piVar7[0x5d]) {
+                    pPVar18 = pPVar1;
                   }
-                  if (pPVar15 != (ParamErrorBase *)0x0) {
-                    puVar12 = (undefined4 *)((int)pPVar15 * 0x30 + 0x18 + iVar10);
+                  if (pPVar18 != (ParamErrorBase *)0x0) {
+                    puVar15 = (undefined4 *)((int)pPVar18 * 0x30 + 0x18 + iVar12);
                     do {
-                      puVar13 = puVar12 + -0xc;
-                      puVar11 = (undefined4 *)((int)puVar13 + piVar5[0x5c] + (-0x18 - iVar10));
-                      pPVar15 = pPVar15 + -1;
-                      puVar12[-0x12] = *puVar11;
-                      puVar12[-0x11] = puVar11[1];
-                      puVar12[-0x10] = puVar11[2];
-                      puVar12[-0xf] = puVar11[3];
-                      puVar12[-0xe] = puVar11[4];
-                      puVar12[-0xd] = puVar11[5];
-                      *puVar13 = puVar11[6];
-                      puVar12[-0xb] = puVar11[7];
-                      puVar12[-10] = puVar11[8];
-                      puVar12[-9] = puVar11[9];
-                      puVar12[-8] = puVar11[10];
-                      puVar12 = puVar13;
-                    } while (pPVar15 != (ParamErrorBase *)0x0);
+                      puVar16 = puVar15 + -0xc;
+                      puVar13 = (undefined4 *)((int)puVar16 + piVar7[0x5c] + (-0x18 - iVar12));
+                      pPVar18 = (ParamErrorBase *)&pPVar18[-1].field_849;
+                      puVar15[-0x12] = *puVar13;
+                      puVar15[-0x11] = puVar13[1];
+                      puVar15[-0x10] = puVar13[2];
+                      puVar15[-0xf] = puVar13[3];
+                      puVar15[-0xe] = puVar13[4];
+                      puVar15[-0xd] = puVar13[5];
+                      *puVar16 = puVar13[6];
+                      puVar15[-0xb] = puVar13[7];
+                      puVar15[-10] = puVar13[8];
+                      puVar15[-9] = puVar13[9];
+                      puVar15[-8] = puVar13[10];
+                      puVar15 = puVar16;
+                    } while (pPVar18 != (ParamErrorBase *)0x0);
                   }
-                  Mem_FreeOrRelease(piVar5[0x5c],DAT_011e86d8);
+                  Mem_FreeOrRelease(piVar7[0x5c],DAT_011e86d8);
                 }
-                piVar5[0x5c] = iVar10;
+                piVar7[0x5c] = iVar12;
               }
-              piVar5[0x5d] = (int)(pPVar1 + 1);
+              piVar7[0x5d] = (int)((int)&pPVar2->vftable + 1);
             }
-            pPVar16 = pPVar1 + 1;
-            puVar12 = (undefined4 *)((int)pPVar1 * 0x30 + piVar5[0x5c]);
-            *puVar12 = *(undefined4 *)(pPVar7 + 0x40);
-            puVar12[1] = *(undefined4 *)(pPVar7 + 0x44);
-            puVar12[2] = *(undefined4 *)(pPVar7 + 0x48);
-            puVar12[3] = *(undefined4 *)(pPVar7 + 0x4c);
-            puVar12[4] = *(undefined4 *)(pPVar7 + 0x50);
-            puVar12[5] = *(undefined4 *)(pPVar7 + 0x54);
-            puVar12[6] = *(undefined4 *)(pPVar7 + 0x58);
-            puVar12[7] = *(undefined4 *)(pPVar7 + 0x5c);
-            puVar12[8] = *(undefined4 *)(pPVar7 + 0x60);
-            puVar12[9] = *(undefined4 *)(pPVar7 + 100);
-            puVar12[10] = *(undefined4 *)(pPVar7 + 0x68);
-            if (pPVar16 != (ParamErrorBase *)piVar5[0x5f]) {
-              if ((int)pPVar16 < 1) {
-                Mem_FreeOrRelease(piVar5[0x5e],DAT_011e86d8);
-                piVar5[0x5e] = 0;
+            puVar19 = (undefined1 *)((int)&pPVar2->vftable + 1);
+            piVar14 = (int *)((int)pPVar2 * 0x30 + piVar7[0x5c]);
+            *piVar14 = pPVar9->field_40;
+            piVar14[1] = pPVar9->field_44;
+            piVar14[2] = *(int *)&pPVar9->field_0x48;
+            piVar14[3] = *(int *)&pPVar9->field_0x4c;
+            piVar14[4] = pPVar9->field_50;
+            piVar14[5] = *(int *)&pPVar9->field_0x54;
+            piVar14[6] = pPVar9->field_58;
+            piVar14[7] = pPVar9->field_5c;
+            piVar14[8] = pPVar9->field_60;
+            piVar14[9] = *(int *)&pPVar9->field_64;
+            piVar14[10] = pPVar9->field_68;
+            if (puVar19 != (undefined1 *)piVar7[0x5f]) {
+              if ((int)puVar19 < 1) {
+                Mem_FreeOrRelease(piVar7[0x5e],DAT_011e86d8);
+                piVar7[0x5e] = 0;
               }
               else {
-                iVar10 = std::bad_alloc::ctor_dtor
-                                   (-(uint)((int)(ZEXT48(pPVar16) * 4 >> 0x20) != 0) |
-                                    (uint)(ZEXT48(pPVar16) * 4),&DAT_011e86e0);
-                if (piVar5[0x5e] != 0) {
-                  pPVar15 = (ParamErrorBase *)piVar5[0x5f];
-                  if ((int)pPVar16 < piVar5[0x5f]) {
-                    pPVar15 = pPVar16;
+                iVar12 = std::bad_alloc::ctor_dtor
+                                   (-(uint)((int)(ZEXT48(puVar19) * 4 >> 0x20) != 0) |
+                                    (uint)(ZEXT48(puVar19) * 4),&DAT_011e86e0);
+                if (piVar7[0x5e] != 0) {
+                  puVar4 = (undefined1 *)piVar7[0x5f];
+                  if ((int)puVar19 < piVar7[0x5f]) {
+                    puVar4 = puVar19;
                   }
-                  for (; pPVar15 != (ParamErrorBase *)0x0; pPVar15 = pPVar15 + -1) {
-                    *(undefined4 *)(iVar10 + (int)(pPVar15 + -1) * 4) =
-                         *(undefined4 *)(piVar5[0x5e] + -4 + (int)pPVar15 * 4);
+                  for (; puVar4 != (undefined1 *)0x0; puVar4 = puVar4 + -1) {
+                    *(undefined4 *)(iVar12 + (int)(puVar4 + -1) * 4) =
+                         *(undefined4 *)(piVar7[0x5e] + -4 + (int)puVar4 * 4);
                   }
-                  Mem_FreeOrRelease(piVar5[0x5e],DAT_011e86d8);
+                  Mem_FreeOrRelease(piVar7[0x5e],DAT_011e86d8);
                 }
-                piVar5[0x5e] = iVar10;
+                piVar7[0x5e] = iVar12;
               }
-              piVar5[0x5f] = (int)(pPVar1 + 1);
+              piVar7[0x5f] = (int)((int)&pPVar2->vftable + 1);
             }
-            *(uint *)(piVar5[0x5e] + (int)pPVar1 * 4) = *(uint *)(pPVar7 + 0x84) & 0x18;
-            Connect::ParamErrorBase::ctor_dtor(pPVar1,pPVar1,iVar4,iVar8,pPVar7 + 0x90,local_20);
+            *(uint *)(piVar7[0x5e] + (int)pPVar2 * 4) = *(uint *)&pPVar9->field_0x84 & 0x18;
+            Connect::ParamErrorBase::ctor_dtor
+                      (pPVar2,pPVar2,iVar6,iVar10,&pPVar9->field_0x90,local_20);
           }
         }
         local_40 = local_40 + 1;
         Pool_ReleaseNodes();
         Pool_ReleaseNodes();
-        pPVar7 = (ParamErrorBase *)Cache_FindNextEntry();
-      } while (pPVar7 != (ParamErrorBase *)0x0);
-      if (!bVar2) {
-        piVar5[0x21] = piVar5[0x21] & 0xfffffff7U | 0x10;
-        (**(code **)(*piVar5 + 0x6c))();
-        List_InsertAfter(piVar5);
-        iVar8 = 0;
-        if (*(int *)(iVar4 + 0x74) < 1) {
+        pPVar9 = (ParamErrorBase *)Cache_FindNextEntry();
+      } while (pPVar9 != (ParamErrorBase *)0x0);
+      if (!bVar3) {
+        piVar7[0x21] = piVar7[0x21] & 0xfffffff7U | 0x10;
+        (**(code **)(*piVar7 + 0x6c))();
+        List_InsertAfter(piVar7);
+        iVar10 = 0;
+        if (*(int *)(iVar6 + 0x74) < 1) {
           return;
         }
         do {
-          puVar9 = (uint *)(*(int *)(iVar4 + 0x70) + iVar8 * 4);
-          uVar14 = *puVar9 & 0xffff;
-          piVar5 = (int *)(&g_HandleTable)[uVar14 * 2];
-          if ((&g_HandleTable_check)[uVar14 * 2] != *puVar9) {
-            piVar5 = (int *)0x0;
+          puVar11 = (uint *)(*(int *)(iVar6 + 0x70) + iVar10 * 4);
+          uVar17 = *puVar11 & 0xffff;
+          piVar7 = (int *)(&g_HandleTable)[uVar17 * 2];
+          if ((&g_HandleTable_check)[uVar17 * 2] != *puVar11) {
+            piVar7 = (int *)0x0;
           }
-          (**(code **)(*piVar5 + 100))();
-          iVar8 = iVar8 + 1;
-        } while (iVar8 < *(int *)(iVar4 + 0x74));
+          (**(code **)(*piVar7 + 100))();
+          iVar10 = iVar10 + 1;
+        } while (iVar10 < *(int *)(iVar6 + 0x74));
         return;
       }
     }
-    (**(code **)(*piVar5 + 0x1c))();
+    (**(code **)(*piVar7 + 0x1c))();
   }
   return;
 }
@@ -4469,7 +4501,7 @@ void __thiscall sr::VTV::vf1D(VTV *this)
 {
                     /* WARNING: Could not recover jumptable at 0x008da158. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(*(int *)this + 0x178))();
+  (**(code **)(*(int *)&(this->base).base + 0x178))();
   return;
 }
 
@@ -4694,7 +4726,7 @@ LAB_008da46b:
 void __thiscall sr::VTV::vf62(VTV *this)
 
 {
-  (**(code **)(*(int *)this + 0xdc))(4,0);
+  (**(code **)(*(int *)&(this->base).base + 0xdc))(4,0);
   return;
 }
 
@@ -4708,7 +4740,7 @@ undefined4 __thiscall sr::Biped::vf65(Biped *this)
   ParamErrorBase *pPVar1;
   undefined4 uVar2;
   
-  pPVar1 = (ParamErrorBase *)(**(code **)(*(int *)this + 0x1a4))();
+  pPVar1 = (ParamErrorBase *)(**(code **)(*(int *)&(this->base).base + 0x1a4))();
   if (pPVar1 == (ParamErrorBase *)0x0) {
     return 0;
   }
@@ -4725,7 +4757,7 @@ void __thiscall sr::Biped::vf67(Biped *this)
 {
   int iVar1;
   
-  iVar1 = (**(code **)(*(int *)this + 0x1a4))();
+  iVar1 = (**(code **)(*(int *)&(this->base).base + 0x1a4))();
   if (iVar1 == 0) {
     return;
   }
@@ -4740,10 +4772,10 @@ void __thiscall sr::Biped::vf67(Biped *this)
 void __thiscall sr::VTV::vf57(VTV *this,undefined4 param_2)
 
 {
-  Havok::Collidable::vf57(param_2);
-  if (this[0x347] != (VTV)0x0) {
-    (**(code **)(*(int *)this + 0x134))(1);
-    this[0x347] = (VTV)0x0;
+  Havok::Collidable::vf57((Collidable *)this,param_2);
+  if ((this->base).byte_347 != 0) {
+    (**(code **)(*(int *)&(this->base).base + 0x134))(1);
+    (this->base).byte_347 = 0;
   }
   return;
 }
@@ -4758,7 +4790,7 @@ bool __thiscall sr::Biped::vf68(Biped *this)
   char cVar1;
   int iVar2;
   
-  iVar2 = (**(code **)(*(int *)this + 0x1a4))();
+  iVar2 = (**(code **)(*(int *)&(this->base).base + 0x1a4))();
   if (iVar2 == 0) {
     return true;
   }
@@ -4906,11 +4938,11 @@ void __thiscall sr::Biped::vf3C(Biped *this,undefined4 param_2)
   Adept::Entity::CompareKey((Entity *)this,param_2);
   iVar1 = Table_FindLevelEntry(param_2);
   if (iVar1 != 0) {
-    *(undefined4 *)&this->field_0xf0 = *(undefined4 *)(iVar1 + 0x30);
-    *(undefined4 *)&this->field_0xf4 = *(undefined4 *)(iVar1 + 0x34);
-    *(undefined4 *)&this->field_0xf8 = *(undefined4 *)(iVar1 + 0x38);
-    *(undefined4 *)&this->field_0xfc = *(undefined4 *)(iVar1 + 0x3c);
-    (**(code **)(*(int *)this + 0x178))();
+    (this->base).field_f0 = *(float *)(iVar1 + 0x30);
+    (this->base).field_f4 = *(float *)(iVar1 + 0x34);
+    (this->base).field_f8 = *(float *)(iVar1 + 0x38);
+    (this->base).field_fc = *(float *)(iVar1 + 0x3c);
+    (**(code **)(*(int *)&(this->base).base + 0x178))();
   }
   return;
 }
@@ -4927,11 +4959,11 @@ void __thiscall sr::Biped::vf3B(Biped *this,undefined4 param_2)
   Adept::Entity::SetKey((Entity *)this,param_2);
   iVar1 = Table_FindLevelEntry(param_2);
   if (iVar1 != 0) {
-    *(undefined4 *)&this->field_0xf0 = *(undefined4 *)(iVar1 + 0x30);
-    *(undefined4 *)&this->field_0xf4 = *(undefined4 *)(iVar1 + 0x34);
-    *(undefined4 *)&this->field_0xf8 = *(undefined4 *)(iVar1 + 0x38);
-    *(undefined4 *)&this->field_0xfc = *(undefined4 *)(iVar1 + 0x3c);
-    (**(code **)(*(int *)this + 0x178))();
+    (this->base).field_f0 = *(float *)(iVar1 + 0x30);
+    (this->base).field_f4 = *(float *)(iVar1 + 0x34);
+    (this->base).field_f8 = *(float *)(iVar1 + 0x38);
+    (this->base).field_fc = *(float *)(iVar1 + 0x3c);
+    (**(code **)(*(int *)&(this->base).base + 0x178))();
   }
   return;
 }
@@ -4941,23 +4973,22 @@ void __thiscall sr::Biped::vf3B(Biped *this,undefined4 param_2)
 // 008db080  sr::VTV::vf4F
 
 void __thiscall
-sr::VTV::vf4F(VTV *this,undefined4 *param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5
-             )
+sr::VTV::vf4F(VTV *this,float *param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5)
 
 {
-  Havok::Collidable::vf4F(param_2,param_3,param_4,param_5);
-  *(undefined4 *)(this + 400) = *param_2;
-  *(undefined4 *)(this + 0x194) = param_2[1];
-  *(undefined4 *)(this + 0x198) = param_2[2];
-  *(undefined4 *)(this + 0x19c) = param_2[3];
-  *(undefined4 *)(this + 0x1a0) = param_2[4];
-  *(undefined4 *)(this + 0x1a4) = param_2[5];
-  *(undefined4 *)(this + 0x1a8) = param_2[6];
-  *(undefined4 *)(this + 0x1ac) = param_2[7];
-  *(undefined4 *)(this + 0x1b0) = param_2[8];
-  *(undefined4 *)(this + 0x1b4) = param_2[9];
-  *(undefined4 *)(this + 0x1b8) = param_2[10];
-  *(undefined4 *)(this + 0x1bc) = param_2[0xb];
+  Havok::Collidable::vf4F((Collidable *)this,param_2,param_3,param_4,param_5);
+  (this->base).field_190 = *param_2;
+  (this->base).field_194 = (uint)param_2[1];
+  (this->base).field_198 = (uint)param_2[2];
+  (this->base).field_19c = (uint)param_2[3];
+  (this->base).field_1a0 = param_2[4];
+  (this->base).field_1a4 = (uint)param_2[5];
+  (this->base).field_1a8 = (uint)param_2[6];
+  (this->base).field_1ac = (uint)param_2[7];
+  (this->base).field_1b0 = param_2[8];
+  (this->base).field_1b4 = (uint)param_2[9];
+  (this->base).field_1b8 = (uint)param_2[10];
+  (this->base).field_1bc = (uint)param_2[0xb];
   return;
 }
 
@@ -4987,8 +5018,8 @@ void __thiscall sr::Biped::vf5C(Biped *this,float param_2)
   local_c = *(float *)(iVar2 + 0xb4);
   local_8 = *(float *)(iVar2 + 0xb8);
   local_4 = *(float *)(iVar2 + 0xbc);
-  if (this->field_0x346 == '\0') {
-    this->field_0x346 = 1;
+  if ((this->base).byte_346 == 0) {
+    (this->base).byte_346 = 1;
     if ((DAT_01277a04 & 1) == 0) {
       DAT_01277a04 = DAT_01277a04 | 1;
       DAT_012779f8 = 0.0;
@@ -5007,15 +5038,15 @@ void __thiscall sr::Biped::vf5C(Biped *this,float param_2)
   }
   else {
     param_2 = 1.0 / param_2;
-    local_18 = param_2 * (local_c - *(float *)&this->field_0xc8);
-    local_14 = (local_8 - *(float *)&this->field_0xcc) * param_2;
-    local_10 = (local_4 - *(float *)&this->field_0xd0) * param_2;
+    local_18 = param_2 * (local_c - *(float *)&(this->base).field_0xc8);
+    local_14 = (local_8 - *(float *)&(this->base).field_0xcc) * param_2;
+    local_10 = (local_4 - *(float *)&(this->base).field_0xd0) * param_2;
   }
   local_1c = SQRT(local_14 * local_14 + local_18 * local_18 + local_10 * local_10);
-  *(float *)&this->field_0xc8 = local_c;
-  *(float *)&this->field_0xcc = local_8;
-  *(float *)&this->field_0xd0 = local_4;
-  fVar1 = *(float *)&this->field_0x33c;
+  *(float *)&(this->base).field_0xc8 = local_c;
+  *(float *)&(this->base).field_0xcc = local_8;
+  *(float *)&(this->base).field_0xd0 = local_4;
+  fVar1 = (float)(this->base).field_33c;
   if (0.0 <= local_1c) {
     if (60.0 < local_1c) {
       local_1c = 60.0;
@@ -5026,13 +5057,13 @@ void __thiscall sr::Biped::vf5C(Biped *this,float param_2)
   }
   if (fVar1 < local_1c) {
     if (local_1c - fVar1 <= 2.0) {
-      *(float *)&this->field_0x33c = local_1c;
+      (this->base).field_33c = (uint)local_1c;
     }
     else {
-      *(float *)&this->field_0x33c = fVar1 + 2.0;
+      (this->base).field_33c = (uint)(fVar1 + 2.0);
     }
   }
-  fVar4 = *(float *)&this->field_0x33c;
+  fVar4 = (float)(this->base).field_33c;
   if (0.0 <= fVar4) {
     if (60.0 < fVar4) {
       fVar4 = 60.0;
@@ -5041,14 +5072,13 @@ void __thiscall sr::Biped::vf5C(Biped *this,float param_2)
   else {
     fVar4 = 0.0;
   }
-  *(float *)&this->field_0x33c = fVar4;
+  (this->base).field_33c = (uint)fVar4;
   if (fVar4 != fVar1) {
     Audio_SetRtpcIfEnabled(L"objMaxSpeed",fVar4,this);
   }
-  if (((local_1c < 1.0) && (0.0 < *(float *)&this->field_0x33c)) &&
-     (fVar1 = *(float *)&this->field_0x33c - 1.0, *(float *)&this->field_0x33c = fVar1, fVar1 < 0.0)
-     ) {
-    *(undefined4 *)&this->field_0x33c = 0;
+  if (((local_1c < 1.0) && (fVar1 = (float)(this->base).field_33c, 0.0 < fVar1)) &&
+     (fVar1 = fVar1 - 1.0, (this->base).field_33c = (uint)fVar1, fVar1 < 0.0)) {
+    (this->base).field_33c = 0;
   }
   Audio_UpdateSoundPositionQuery(this,iVar2 + 0x90,&local_18);
   return;
@@ -5058,13 +5088,13 @@ void __thiscall sr::Biped::vf5C(Biped *this,float param_2)
 
 // 008db430  sr::Biped::vf74
 
-void __thiscall sr::Biped::vf74(Biped *this,undefined4 *param_2,undefined4 param_3)
+void __thiscall sr::Biped::vf74(Biped *this,uint *param_2,uint param_3)
 
 {
-  *(undefined4 *)&this->field_0x2c0 = *param_2;
-  *(undefined4 *)&this->field_0x2c4 = param_2[1];
-  *(undefined4 *)&this->field_0x2c8 = param_2[2];
-  *(undefined4 *)&this->field_0x2cc = param_3;
+  (this->base).field_2c0 = *param_2;
+  (this->base).field_2c4 = (float)param_2[1];
+  (this->base).field_2c8 = param_2[2];
+  (this->base).field_2cc = param_3;
   return;
 }
 
@@ -5077,8 +5107,8 @@ void __thiscall sr::VTV::vf5D(VTV *this,undefined4 *param_2)
 {
   int iVar1;
   
-  if (*(int *)(this + 0x15c) != 0) {
-    iVar1 = **(int **)(this + 0x158);
+  if ((this->base).field_15c != 0) {
+    iVar1 = *(int *)(this->base).alloc_158;
     *(undefined4 *)(iVar1 + 0x1e0) = *param_2;
     *(undefined4 *)(iVar1 + 0x1e4) = param_2[1];
     *(undefined4 *)(iVar1 + 0x1e8) = param_2[2];
@@ -5121,11 +5151,11 @@ undefined4 __thiscall sr::VTV::vf6B(VTV *this,undefined4 param_2)
 {
   int iVar1;
   
-  iVar1 = (**(code **)(*(int *)this + 0x180))(param_2);
+  iVar1 = (**(code **)(*(int *)&(this->base).base + 0x180))(param_2);
   if (iVar1 < 0) {
     return 0;
   }
-  return *(undefined4 *)(*(int *)(this + 0x158) + iVar1 * 4);
+  return *(undefined4 *)((int)(this->base).alloc_158 + iVar1 * 4);
 }
 
 
@@ -5233,25 +5263,25 @@ undefined4 __thiscall sr::VTV::vf37(VTV *this,int param_2,int param_3)
   
   uVar2 = 4;
   if (param_2 == 4) {
-    iVar1 = *(int *)(this + 0x78);
+    iVar1 = *(int *)&(this->base).base.field_0x78;
     if (iVar1 != 4) {
-      *(int *)(this + 0x280) = iVar1;
+      *(int *)&(this->base).field_0x280 = iVar1;
     }
-    *(undefined4 *)(this + 0x78) = 4;
+    *(undefined4 *)&(this->base).base.field_0x78 = 4;
     if (iVar1 == 1) {
-      (**(code **)(*(int *)this + 0xe4))();
+      (**(code **)(*(int *)&(this->base).base + 0xe4))();
     }
-    return *(undefined4 *)(this + 0x78);
+    return *(undefined4 *)&(this->base).base.field_0x78;
   }
-  if (*(int *)(this + 0x78) == 4) {
+  if (*(int *)&(this->base).base.field_0x78 == 4) {
     if (param_3 == 1) {
-      iVar1 = *(int *)this;
-      *(undefined4 *)(this + 0x78) = 2;
+      iVar1 = *(int *)&(this->base).base;
+      *(undefined4 *)&(this->base).base.field_0x78 = 2;
       uVar2 = Singleton_GetList(0);
       uVar2 = Singleton_GetList(uVar2);
-      uVar2 = (**(code **)(*(int *)this + 0x8c))(local_40,uVar2);
+      uVar2 = (**(code **)(*(int *)&(this->base).base + 0x8c))(local_40,uVar2);
       (**(code **)(iVar1 + 0x13c))(uVar2);
-      uVar2 = (**(code **)(*(int *)this + 0xdc))(param_2,0);
+      uVar2 = (**(code **)(*(int *)&(this->base).base + 0xdc))(param_2,0);
       return uVar2;
     }
   }
@@ -5347,30 +5377,30 @@ void __thiscall Netlib::Moniker::ctor_dtor(Moniker *this,undefined4 *param_2)
 {
   int iVar1;
   undefined4 *puVar2;
-  Moniker *pMVar3;
+  char *pcVar3;
   
-  *(undefined4 *)this = *param_2;
+  this->vftable = (void *)*param_2;
   if (param_2 == (undefined4 *)0xfffffff8) {
     puVar2 = (undefined4 *)0x0;
   }
   else {
     puVar2 = param_2 + 0x14;
   }
-  *(undefined4 *)(this + 0x50) = *puVar2;
-  *(undefined4 *)(this + 0x54) = puVar2[1];
-  *(undefined ***)(this + 8) = vftable;
+  *(undefined4 *)(this[1].name + 8) = *puVar2;
+  *(undefined4 *)(this[1].name + 0xc) = puVar2[1];
+  *(undefined ***)(this->name + 4) = vftable;
   puVar2 = param_2 + 3;
-  pMVar3 = this + 0xc;
+  pcVar3 = this->name + 8;
   for (iVar1 = 0x10; iVar1 != 0; iVar1 = iVar1 + -1) {
-    *(undefined4 *)pMVar3 = *puVar2;
+    *(undefined4 *)pcVar3 = *puVar2;
     puVar2 = puVar2 + 1;
-    pMVar3 = pMVar3 + 4;
+    pcVar3 = pcVar3 + 4;
   }
-  *(undefined ***)(this + 8) = Adept::PlayerIdentifier::vftable;
-  *(undefined4 *)(this + 0x58) = param_2[0x16];
-  this[0x5c] = *(Moniker *)(param_2 + 0x17);
-  this[0x5d] = *(Moniker *)((int)param_2 + 0x5d);
-  *(undefined8 *)(this + 0x60) = *(undefined8 *)(param_2 + 0x18);
+  *(undefined ***)(this->name + 4) = Adept::PlayerIdentifier::vftable;
+  *(undefined4 *)(this[1].name + 0x10) = param_2[0x16];
+  this[1].name[0x14] = *(char *)(param_2 + 0x17);
+  this[1].name[0x15] = *(char *)((int)param_2 + 0x5d);
+  *(undefined8 *)(this[1].name + 0x18) = *(undefined8 *)(param_2 + 0x18);
   return;
 }
 
@@ -5447,24 +5477,25 @@ void __thiscall Adept::PlayerIdentifier::ctor_dtor(PlayerIdentifier *this,undefi
 
 {
   undefined4 uVar1;
-  PlayerIdentifier *pPVar2;
+  UserIdentifier *pUVar2;
   int iVar3;
-  undefined4 *puVar4;
+  char *pcVar4;
+  undefined4 *puVar5;
   
   if (this == (PlayerIdentifier *)0xfffffff8) {
-    pPVar2 = (PlayerIdentifier *)0x0;
+    pUVar2 = (UserIdentifier *)0x0;
   }
   else {
-    pPVar2 = this + 0x50;
+    pUVar2 = &this->userIdentifier;
   }
-  uVar1 = *(undefined4 *)(pPVar2 + 4);
-  param_2[0x12] = *(undefined4 *)pPVar2;
+  uVar1 = *(undefined4 *)(pUVar2->base).name;
+  param_2[0x12] = (pUVar2->base).vftable;
   param_2[0x13] = uVar1;
-  pPVar2 = this + 0xc;
-  puVar4 = param_2;
-  for (iVar3 = 0x10; puVar4 = puVar4 + 1, iVar3 != 0; iVar3 = iVar3 + -1) {
-    *puVar4 = *(undefined4 *)pPVar2;
-    pPVar2 = pPVar2 + 4;
+  pcVar4 = (this->base).name + 8;
+  puVar5 = param_2;
+  for (iVar3 = 0x10; puVar5 = puVar5 + 1, iVar3 != 0; iVar3 = iVar3 + -1) {
+    *puVar5 = *(undefined4 *)pcVar4;
+    pcVar4 = pcVar4 + 4;
   }
   *param_2 = vftable;
   return;
@@ -5596,21 +5627,20 @@ void __thiscall sr::Object::vf02(Object *this,int *param_2,uint param_3)
   piVar1 = param_2;
   Adept::Entity::Save((Entity *)this,param_2,param_3);
   if (*(int *)(uVar2 + 0xc) < 1) {
-    if (this[0x288] == (Object)0x0) {
-      param_3 = ~*(uint *)(this + 0x284) & *(uint *)(this + 0x298) |
-                ~*(uint *)(this + 0x298) & *(uint *)(this + 0x284);
+    if (this->byte_288 == 0) {
+      param_3 = ~this->mask_284 & this->mask_298 | ~this->mask_298 & this->mask_284;
     }
     else {
-      Ordinal_5020(*(undefined4 *)(this + 0x290),*(undefined4 *)(this + 0x294),&param_3);
+      Ordinal_5020(this->vec_290,this->field_294,&param_3);
     }
     param_2 = (int *)param_3;
     (**(code **)(*piVar1 + 0x1c))(&param_2,4);
-    if (this[0x2a0] != (Object)0x0) {
-      Ordinal_5020(*(undefined4 *)(this + 0x2a8),*(undefined4 *)(this + 0x2ac),&uStack00000000);
+    if (this->byte_2a0 != 0) {
+      Ordinal_5020(this->field_2a8,this->field_2ac,&uStack00000000);
     }
     (**(code **)(*piVar1 + 0x1c))(auStackY_ac + 0xa8,4);
-    Archive_WriteWString(piVar1,this + 0x328);
-    Archive_WriteWString(piVar1,this + 0x32c);
+    Archive_WriteWString(piVar1,&this->refbuf_328);
+    Archive_WriteWString(piVar1,&this->refbuf_32c);
     if ((*(char *)(DAT_0126de9c + 0x20) != '\0') && (iVar3 = Handle_LookupPointer(), iVar3 != 0)) {
       Wrap_VCall74NullGuard();
       (**(code **)(*piVar1 + 0x1c))(auStackY_ac + 0xa4,4);
@@ -5930,7 +5960,7 @@ uint __thiscall sr::Biped::vf2F(Biped *this,int param_2)
   }
   fVar1 = (float10)Prop_ReadFloat0x284();
   local_8 = SUB84((double)fVar1,0);
-  fVar1 = (float10)(**(code **)(*(int *)this + 0x1dc))(param_2);
+  fVar1 = (float10)(**(code **)(*(int *)&(this->base).base + 0x1dc))(param_2);
   if ((float10)(double)CONCAT44(local_8,unaff_ESI) <= fVar1) {
     return 1;
   }
@@ -5992,13 +6022,13 @@ void __thiscall sr::Biped::vf78(Biped *this)
 {
   uint uVar1;
   
-  uVar1 = *(uint *)&this->field_0x318 & 0xffff;
-  if (((&g_HandleTable_check)[uVar1 * 2] == *(int *)&this->field_0x318) &&
+  uVar1 = (this->base).field_318 & 0xffff;
+  if (((&g_HandleTable_check)[uVar1 * 2] == (this->base).field_318) &&
      ((int *)(&g_HandleTable)[uVar1 * 2] != (int *)0x0)) {
     (**(code **)(*(int *)(&g_HandleTable)[uVar1 * 2] + 0xac))(this);
   }
-  uVar1 = *(uint *)&this->field_0x31c & 0xffff;
-  if (((&g_HandleTable_check)[uVar1 * 2] == *(int *)&this->field_0x31c) &&
+  uVar1 = (this->base).field_31c & 0xffff;
+  if (((&g_HandleTable_check)[uVar1 * 2] == (this->base).field_31c) &&
      ((int *)(&g_HandleTable)[uVar1 * 2] != (int *)0x0)) {
     (**(code **)(*(int *)(&g_HandleTable)[uVar1 * 2] + 0x6c))(this);
   }
@@ -6014,13 +6044,13 @@ void __thiscall sr::Biped::vf79(Biped *this)
 {
   uint uVar1;
   
-  uVar1 = *(uint *)&this->field_0x318 & 0xffff;
-  if (((&g_HandleTable_check)[uVar1 * 2] == *(int *)&this->field_0x318) &&
+  uVar1 = (this->base).field_318 & 0xffff;
+  if (((&g_HandleTable_check)[uVar1 * 2] == (this->base).field_318) &&
      ((int *)(&g_HandleTable)[uVar1 * 2] != (int *)0x0)) {
     (**(code **)(*(int *)(&g_HandleTable)[uVar1 * 2] + 0xb0))(this);
   }
-  uVar1 = *(uint *)&this->field_0x31c & 0xffff;
-  if (((&g_HandleTable_check)[uVar1 * 2] == *(int *)&this->field_0x31c) &&
+  uVar1 = (this->base).field_31c & 0xffff;
+  if (((&g_HandleTable_check)[uVar1 * 2] == (this->base).field_31c) &&
      ((int *)(&g_HandleTable)[uVar1 * 2] != (int *)0x0)) {
     (**(code **)(*(int *)(&g_HandleTable)[uVar1 * 2] + 0x70))(this);
   }
@@ -6034,9 +6064,11 @@ void __thiscall sr::Biped::vf79(Biped *this)
 void __thiscall sr::VTV::vf5E(VTV *this)
 
 {
-  undefined4 *puVar1;
-  int iVar2;
-  float fVar3;
+  uint uVar1;
+  uint uVar2;
+  undefined4 *puVar3;
+  int iVar4;
+  float fVar5;
   float local_60;
   float fStack_5c;
   float local_58;
@@ -6055,47 +6087,50 @@ void __thiscall sr::VTV::vf5E(VTV *this)
   undefined4 uStack_24;
   undefined1 auStack_20 [28];
   
-  local_48 = (&g_HandleTable)[(*(uint *)(this + 0x1c) & 0xffff) * 2];
-  local_44 = (&g_HandleTable_check)[(*(uint *)(this + 0x1c) & 0xffff) * 2];
-  if (local_44 == *(int *)(this + 0x1c)) {
-    iVar2 = local_48;
+  uVar2 = *(uint *)&(this->base).base.field_0x1c & 0xffff;
+  local_48 = (&g_HandleTable)[uVar2 * 2];
+  local_44 = (&g_HandleTable_check)[uVar2 * 2];
+  if (local_44 == *(int *)&(this->base).base.field_0x1c) {
+    iVar4 = local_48;
   }
   else {
-    iVar2 = 0;
+    iVar4 = 0;
   }
-  if (this[0x2a0] == (VTV)0x0) {
-    local_60 = (float)(~*(uint *)(this + 0x29c) & *(uint *)(this + 0x2b0) |
-                      ~*(uint *)(this + 0x2b0) & *(uint *)(this + 0x29c));
-  }
-  else {
-    Ordinal_5020(*(undefined4 *)(this + 0x2a8),*(undefined4 *)(this + 0x2ac),&local_60);
-  }
-  if (this[0x288] == (VTV)0x0) {
-    local_58 = (float)(~*(uint *)(this + 0x284) & *(uint *)(this + 0x298) |
-                      ~*(uint *)(this + 0x298) & *(uint *)(this + 0x284));
+  if ((this->base).byte_2a0 == 0) {
+    uVar2 = (this->base).field_29c;
+    uVar1 = (this->base).field_2b0;
+    local_60 = (float)(~uVar2 & uVar1 | ~uVar1 & uVar2);
   }
   else {
-    Ordinal_5020(*(undefined4 *)(this + 0x290),*(undefined4 *)(this + 0x294),&local_58);
+    Ordinal_5020((this->base).field_2a8,(this->base).field_2ac,&local_60);
   }
-  if (*(char *)(iVar2 + 0x8a) != '\0') {
-    if (*(char *)(iVar2 + 0x8b) != '\0') {
-      local_60 = (local_58 - *(float *)(iVar2 + 0xa4)) / (local_60 - *(float *)(iVar2 + 0xa4));
-      fVar3 = 0.0;
-      if ((local_60 < 0.0) || (fVar3 = 1.0, 1.0 < local_60)) {
-        local_60 = fVar3;
+  if ((this->base).byte_288 == 0) {
+    uVar2 = (this->base).mask_284;
+    uVar1 = (this->base).mask_298;
+    local_58 = (float)(~uVar2 & uVar1 | ~uVar1 & uVar2);
+  }
+  else {
+    Ordinal_5020((this->base).vec_290,(this->base).field_294,&local_58);
+  }
+  if (*(char *)(iVar4 + 0x8a) != '\0') {
+    if (*(char *)(iVar4 + 0x8b) != '\0') {
+      local_60 = (local_58 - *(float *)(iVar4 + 0xa4)) / (local_60 - *(float *)(iVar4 + 0xa4));
+      fVar5 = 0.0;
+      if ((local_60 < 0.0) || (fVar5 = 1.0, 1.0 < local_60)) {
+        local_60 = fVar5;
       }
-      Color_RgbToHsv(this + 0xf0,&uStack_50,auStack_4c,&fStack_5c,&uStack_54);
+      Color_RgbToHsv(&(this->base).field_f0,&uStack_50,auStack_4c,&fStack_5c,&uStack_54);
       fStack_5c = (1.0 - local_60) * 0.2 + local_60;
-      puVar1 = (undefined4 *)Color_HsvToRgb(auStack_20,uStack_50,0x3f800000,fStack_5c,uStack_54);
-      uStack_40 = *puVar1;
-      uStack_3c = puVar1[1];
-      uStack_38 = puVar1[2];
-      uStack_34 = puVar1[3];
-      (**(code **)(*(int *)this + 0x174))(&uStack_40);
+      puVar3 = (undefined4 *)Color_HsvToRgb(auStack_20,uStack_50,0x3f800000,fStack_5c,uStack_54);
+      uStack_40 = *puVar3;
+      uStack_3c = puVar3[1];
+      uStack_38 = puVar3[2];
+      uStack_34 = puVar3[3];
+      (**(code **)(*(int *)&(this->base).base + 0x174))(&uStack_40);
       return;
     }
-    if (*(char *)(iVar2 + 0x8a) != '\0') {
-      fStack_30 = (local_58 - *(float *)(iVar2 + 0xa4)) / (local_60 - *(float *)(iVar2 + 0xa4));
+    if (*(char *)(iVar4 + 0x8a) != '\0') {
+      fStack_30 = (local_58 - *(float *)(iVar4 + 0xa4)) / (local_60 - *(float *)(iVar4 + 0xa4));
       if (0.0 <= fStack_30) {
         if (1.0 < fStack_30) {
           fStack_30 = 1.0;
@@ -6107,12 +6142,12 @@ void __thiscall sr::VTV::vf5E(VTV *this)
       uStack_24 = 0x3f800000;
       fStack_2c = fStack_30;
       fStack_28 = fStack_30;
-      (**(code **)(*(int *)this + 0x174))(&fStack_30);
+      (**(code **)(*(int *)&(this->base).base + 0x174))(&fStack_30);
       return;
     }
   }
-  if (*(char *)(iVar2 + 0x8b) != '\0') {
-    (**(code **)(*(int *)this + 0x174))(this + 0xf0);
+  if (*(char *)(iVar4 + 0x8b) != '\0') {
+    (**(code **)(*(int *)&(this->base).base + 0x174))(&(this->base).field_f0);
   }
   return;
 }
@@ -6125,61 +6160,65 @@ undefined4 __thiscall sr::VTV::vf71(VTV *this,float param_2,float param_3)
 
 {
   float *pfVar1;
-  float fVar2;
-  int iVar3;
-  char cVar4;
+  uint uVar2;
+  uint uVar3;
+  float fVar4;
+  int iVar5;
+  char cVar6;
   float unaff_ESI;
   float unaff_retaddr;
   float local_4;
   
-  fVar2 = param_2;
+  fVar4 = param_2;
   if (*(char *)((int)param_2 + 0x89) == '\0') {
     return 0;
   }
-  if (this[0x2a0] == (VTV)0x0) {
-    local_4 = (float)(~*(uint *)(this + 0x29c) & *(uint *)(this + 0x2b0) |
-                     ~*(uint *)(this + 0x2b0) & *(uint *)(this + 0x29c));
+  if ((this->base).byte_2a0 == 0) {
+    uVar3 = (this->base).field_29c;
+    uVar2 = (this->base).field_2b0;
+    local_4 = (float)(~uVar3 & uVar2 | ~uVar2 & uVar3);
   }
   else {
-    Ordinal_5020(*(undefined4 *)(this + 0x2a8),*(undefined4 *)(this + 0x2ac),&param_2);
+    Ordinal_5020((this->base).field_2a8,(this->base).field_2ac,&param_2);
     local_4 = param_2;
   }
-  if (this[0x288] == (VTV)0x0) {
-    param_2 = (float)(~*(uint *)(this + 0x284) & *(uint *)(this + 0x298) |
-                     ~*(uint *)(this + 0x298) & *(uint *)(this + 0x284));
+  if ((this->base).byte_288 == 0) {
+    uVar3 = (this->base).mask_284;
+    uVar2 = (this->base).mask_298;
+    param_2 = (float)(~uVar3 & uVar2 | ~uVar2 & uVar3);
   }
   else {
-    Ordinal_5020(*(undefined4 *)(this + 0x290),*(undefined4 *)(this + 0x294),&param_2);
+    Ordinal_5020((this->base).vec_290,(this->base).field_294,&param_2);
   }
-  iVar3 = DAT_01279074;
+  iVar5 = DAT_01279074;
   if (local_4 <= param_2) {
     return 0;
   }
-  cVar4 = Class_CheckThresholdActive(fVar2);
-  if (cVar4 == '\0') {
+  cVar6 = Class_CheckThresholdActive(fVar4);
+  if (cVar6 == '\0') {
     return 0;
   }
-  if ((*(char *)(iVar3 + 0x10d) == '\0') && (cVar4 = Query_IsSpecialTypeFlag(this), cVar4 != '\0'))
+  if ((*(char *)(iVar5 + 0x10d) == '\0') && (cVar6 = Query_IsSpecialTypeFlag(this), cVar6 != '\0'))
   {
     return 1;
   }
-  iVar3 = (int)param_3;
+  iVar5 = (int)param_3;
   pfVar1 = (float *)((int)param_3 + 0x28);
   param_3 = *pfVar1;
   if (local_4 - param_2 < *pfVar1) {
     param_3 = local_4 - param_2;
   }
-  (**(code **)(*(int *)this + 0x220))(iVar3,-0.0 - param_3);
-  fVar2 = unaff_retaddr + local_4;
+  (**(code **)(*(int *)&(this->base).base + 0x220))(iVar5,-0.0 - param_3);
+  fVar4 = unaff_retaddr + local_4;
   if (unaff_ESI < unaff_retaddr + local_4) {
-    fVar2 = unaff_ESI;
+    fVar4 = unaff_ESI;
   }
-  if (this[0x288] == (VTV)0x0) {
-    *(uint *)(this + 0x298) =
-         ~*(uint *)(this + 0x284) & (uint)fVar2 | ~(uint)fVar2 & *(uint *)(this + 0x284);
+  if ((this->base).byte_288 == 0) {
+    uVar3 = (this->base).mask_284;
+    (this->base).mask_298 = ~uVar3 & (uint)fVar4 | ~(uint)fVar4 & uVar3;
     return 1;
   }
-  Ordinal_5021(*(undefined4 *)(this + 0x290),*(undefined4 *)(this + 0x294),fVar2);
+  Ordinal_5021((this->base).vec_290,(this->base).field_294,fVar4);
   return 1;
 }
 
@@ -6192,8 +6231,8 @@ float10 __thiscall sr::Biped::vf7D(Biped *this)
 {
   uint uVar1;
   
-  uVar1 = *(uint *)&this->field_0x1c & 0xffff;
-  if ((&g_HandleTable_check)[uVar1 * 2] == *(int *)&this->field_0x1c) {
+  uVar1 = *(uint *)&(this->base).base.field_0x1c & 0xffff;
+  if ((&g_HandleTable_check)[uVar1 * 2] == *(int *)&(this->base).base.field_0x1c) {
     return (float10)*(float *)((&g_HandleTable)[uVar1 * 2] + 0x9c);
   }
   return (float10)fRam0000009c;
@@ -6207,23 +6246,24 @@ void __thiscall sr::VTV::vf72(VTV *this,uint param_2)
 
 {
   int iVar1;
-  float10 fVar2;
+  uint uVar2;
+  float10 fVar3;
   
-  iVar1 = (&g_HandleTable)[(*(uint *)(this + 0x1c) & 0xffff) * 2];
-  if ((((&g_HandleTable_check)[(*(uint *)(this + 0x1c) & 0xffff) * 2] == *(int *)(this + 0x1c)) &&
-      (iVar1 != 0)) &&
-     ((*(char *)(iVar1 + 0x8d) == '\0' ||
-      (fVar2 = (float10)Prop_ReadFloat0x284(), (float10)*(float *)(iVar1 + 0xa4) < fVar2)))) {
-    if (this[0x288] == (VTV)0x0) {
-      *(uint *)(this + 0x298) =
-           ~*(uint *)(this + 0x284) & param_2 | ~param_2 & *(uint *)(this + 0x284);
+  uVar2 = *(uint *)&(this->base).base.field_0x1c & 0xffff;
+  iVar1 = (&g_HandleTable)[uVar2 * 2];
+  if ((((&g_HandleTable_check)[uVar2 * 2] == *(int *)&(this->base).base.field_0x1c) && (iVar1 != 0))
+     && ((*(char *)(iVar1 + 0x8d) == '\0' ||
+         (fVar3 = (float10)Prop_ReadFloat0x284(), (float10)*(float *)(iVar1 + 0xa4) < fVar3)))) {
+    if ((this->base).byte_288 == 0) {
+      uVar2 = (this->base).mask_284;
+      (this->base).mask_298 = ~uVar2 & param_2 | ~param_2 & uVar2;
     }
     else {
-      Ordinal_5021(*(undefined4 *)(this + 0x290),*(undefined4 *)(this + 0x294),param_2);
+      Ordinal_5021((this->base).vec_290,(this->base).field_294,param_2);
     }
     if ((*(char *)(iVar1 + 0x8d) != '\0') &&
-       (fVar2 = (float10)Prop_ReadFloat0x284(), fVar2 <= (float10)*(float *)(iVar1 + 0xa4))) {
-      (**(code **)(*(int *)this + 0x1d4))(0);
+       (fVar3 = (float10)Prop_ReadFloat0x284(), fVar3 <= (float10)*(float *)(iVar1 + 0xa4))) {
+      (**(code **)(*(int *)&(this->base).base + 0x1d4))(0);
     }
   }
   return;
@@ -6240,14 +6280,14 @@ void __thiscall sr::Biped::vf73(Biped *this)
   int iVar2;
   float10 fVar3;
   
-  uVar1 = *(uint *)&this->field_0x1c & 0xffff;
+  uVar1 = *(uint *)&(this->base).base.field_0x1c & 0xffff;
   iVar2 = (&g_HandleTable)[uVar1 * 2];
-  if ((&g_HandleTable_check)[uVar1 * 2] != *(int *)&this->field_0x1c) {
+  if ((&g_HandleTable_check)[uVar1 * 2] != *(int *)&(this->base).base.field_0x1c) {
     iVar2 = 0;
   }
   if ((*(char *)(iVar2 + 0x8d) == '\0') ||
      (fVar3 = (float10)Prop_ReadFloat0x284(), (float10)*(float *)(iVar2 + 0xa4) < fVar3)) {
-    (**(code **)(*(int *)this + 0x1d4))(0);
+    (**(code **)(*(int *)&(this->base).base + 0x1d4))(0);
   }
   return;
 }
@@ -6260,18 +6300,18 @@ void __thiscall sr::VTV::vf87(VTV *this,int param_2,int param_3)
 
 {
   if (param_2 == 0) {
-    *(undefined4 *)(this + 0x314) = 0;
+    (this->base).field_314 = 0;
   }
   else {
-    *(undefined4 *)(this + 0x314) = *(undefined4 *)(param_2 + 4);
+    (this->base).field_314 = *(uint *)(param_2 + 4);
   }
   if (param_3 == 0) {
-    *(undefined4 *)(this + 0x318) = 0;
-    *(undefined4 *)(this + 800) = *(undefined4 *)(param_2 + 0xf90);
+    (this->base).field_318 = 0;
+    (this->base).field_320 = *(uint *)(param_2 + 0xf90);
     return;
   }
-  *(undefined4 *)(this + 0x318) = *(undefined4 *)(param_3 + 4);
-  *(undefined4 *)(this + 800) = *(undefined4 *)(param_2 + 0xf90);
+  (this->base).field_318 = *(uint *)(param_3 + 4);
+  (this->base).field_320 = *(uint *)(param_2 + 0xf90);
   return;
 }
 
@@ -6283,18 +6323,18 @@ void __thiscall sr::VTV::vf86(VTV *this,int param_2,int param_3)
 
 {
   if (param_2 == 0) {
-    *(undefined4 *)(this + 0x314) = 0;
+    (this->base).field_314 = 0;
   }
   else {
-    *(undefined4 *)(this + 0x314) = *(undefined4 *)(param_2 + 4);
+    (this->base).field_314 = *(uint *)(param_2 + 4);
   }
   if (param_3 == 0) {
-    *(undefined4 *)(this + 0x31c) = 0;
-    *(undefined4 *)(this + 800) = *(undefined4 *)(param_2 + 0xf90);
+    (this->base).field_31c = 0;
+    (this->base).field_320 = *(uint *)(param_2 + 0xf90);
     return;
   }
-  *(undefined4 *)(this + 0x31c) = *(undefined4 *)(param_3 + 4);
-  *(undefined4 *)(this + 800) = *(undefined4 *)(param_2 + 0xf90);
+  (this->base).field_31c = *(uint *)(param_3 + 4);
+  (this->base).field_320 = *(uint *)(param_2 + 0xf90);
   return;
 }
 
@@ -6668,17 +6708,17 @@ void __thiscall sr::VTV::vf6D(VTV *this,float *param_2)
     fVar4 = param_2[0xb];
     local_70 = 0;
     if (fVar3 == 5.60519e-45) {
-      if (((int)fVar4 < 0) && (*(int *)(this + 0x15c) <= (int)fVar4)) {
+      if (((int)fVar4 < 0) && ((int)(this->base).field_15c <= (int)fVar4)) {
         return;
       }
-      local_70 = *(undefined4 *)(*(int *)(this + 0x158) + (int)fVar4 * 4);
+      local_70 = *(undefined4 *)((int)(this->base).alloc_158 + (int)fVar4 * 4);
     }
     else {
-      iVar9 = (int)fVar4 - *(int *)(this + 0x15c);
-      if ((iVar9 < 0) && (*(int *)(this + 0x164) <= iVar9)) {
+      iVar9 = (int)fVar4 - (this->base).field_15c;
+      if ((iVar9 < 0) && ((int)(this->base).field_164 <= iVar9)) {
         return;
       }
-      iVar9 = *(int *)(*(int *)(this + 0x160) + iVar9 * 4);
+      iVar9 = *(int *)((int)(this->base).alloc_160 + iVar9 * 4);
     }
     fVar3 = param_2[1];
     fVar4 = *param_2;
@@ -6730,11 +6770,11 @@ void __thiscall sr::VTV::vf6D(VTV *this,float *param_2)
         if (fVar3 != 4.2039e-45) {
           return;
         }
-        iVar9 = (int)param_2[0xb] - *(int *)(this + 0x15c);
-        if ((iVar9 < 0) && (*(int *)(this + 0x164) <= iVar9)) {
+        iVar9 = (int)param_2[0xb] - (this->base).field_15c;
+        if ((iVar9 < 0) && ((int)(this->base).field_164 <= iVar9)) {
           return;
         }
-        iVar9 = *(int *)(*(int *)(this + 0x160) + iVar9 * 4);
+        iVar9 = *(int *)((int)(this->base).alloc_160 + iVar9 * 4);
         if ((*(char *)(iVar9 + 0x54) == '\0') || (param_2[10] != *(float *)(iVar9 + 0x50))) {
           ExceptionList = &local_1c;
           *(float *)(iVar9 + 0x50) = param_2[10];
@@ -6744,11 +6784,11 @@ void __thiscall sr::VTV::vf6D(VTV *this,float *param_2)
         ExceptionList = local_1c;
         return;
       }
-      iVar9 = (int)param_2[0xb] - *(int *)(this + 0x15c);
-      if ((iVar9 < 0) && (*(int *)(this + 0x164) <= iVar9)) {
+      iVar9 = (int)param_2[0xb] - (this->base).field_15c;
+      if ((iVar9 < 0) && ((int)(this->base).field_164 <= iVar9)) {
         return;
       }
-      iVar9 = *(int *)(*(int *)(this + 0x160) + iVar9 * 4);
+      iVar9 = *(int *)((int)(this->base).alloc_160 + iVar9 * 4);
       ExceptionList = &local_1c;
       iVar10 = Handle_ResolveObject();
       *(undefined1 *)(iVar9 + 0x5d) = 1;
@@ -6766,11 +6806,11 @@ void __thiscall sr::VTV::vf6D(VTV *this,float *param_2)
       ExceptionList = local_1c;
       return;
     }
-    iVar9 = (int)param_2[0xb] - *(int *)(this + 0x15c);
-    if ((iVar9 < 0) && (*(int *)(this + 0x164) <= iVar9)) {
+    iVar9 = (int)param_2[0xb] - (this->base).field_15c;
+    if ((iVar9 < 0) && ((int)(this->base).field_164 <= iVar9)) {
       return;
     }
-    iVar9 = *(int *)(*(int *)(this + 0x160) + iVar9 * 4);
+    iVar9 = *(int *)((int)(this->base).alloc_160 + iVar9 * 4);
     ExceptionList = &local_1c;
     iVar10 = Handle_ResolveObject();
     *(undefined1 *)(iVar9 + 0x5d) = 1;
@@ -6810,7 +6850,7 @@ void __thiscall sr::VTV::vf6D(VTV *this,float *param_2)
   }
   local_14 = 0xffffffff;
   (*pcVar20)(0,this,this,iVar9,uVar12,0,0,1,0);
-  piVar13[0x21] = *(int *)(this + 0x80);
+  piVar13[0x21] = *(int *)&(this->base).base.field_0x80;
   (**(code **)(*piVar13 + 8))();
   ExceptionList = local_1c;
   return;
@@ -6861,7 +6901,7 @@ undefined4 * Havok_RayCastClosestHit(undefined4 *param_1)
   float local_114;
   undefined1 local_110 [16];
   undefined1 local_100 [16];
-  undefined1 local_f0 [212];
+  BaseRayCaster local_f0 [2];
   void *local_1c;
   undefined1 *puStack_18;
   int local_14;
@@ -6901,7 +6941,7 @@ undefined4 * Havok_RayCastClosestHit(undefined4 *param_1)
     local_14 = (uint)local_14._1_3_ << 8;
     w_InterlockedExchangeAdd();
     local_14 = 0xffffffff;
-    Havok::BaseRayCaster::ctor_dtor();
+    Havok::BaseRayCaster::ctor_dtor(local_f0);
     *param_1 = 3;
     ExceptionList = local_1c;
     return param_1;
@@ -6910,7 +6950,7 @@ undefined4 * Havok_RayCastClosestHit(undefined4 *param_1)
   local_14 = (uint)local_14._1_3_ << 8;
   w_InterlockedExchangeAdd();
   local_14 = 0xffffffff;
-  Havok::BaseRayCaster::ctor_dtor();
+  Havok::BaseRayCaster::ctor_dtor(local_f0);
   ExceptionList = local_1c;
   return param_1;
 }
@@ -6925,30 +6965,30 @@ OrderFormObject * __thiscall sr::OrderFormObject::ctor_dtor(OrderFormObject *thi
 
 {
   Adept::OrderForm::ctor_dtor();
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 100) = 0;
+  (this->base).base.vftable = vftable;
+  this->linked_60 = (void *)0x0;
+  this->hRef_64 = 0;
   if ((_DAT_01279324 & 1) == 0) {
     _DAT_01279324 = _DAT_01279324 | 1;
-    DAT_01279318 = 0;
-    DAT_0127931c = 0;
-    DAT_01279320 = 0;
+    DAT_01279318 = 0.0;
+    DAT_0127931c = 0.0;
+    DAT_01279320 = 0.0;
   }
-  *(undefined4 *)(this + 0x68) = DAT_01279318;
-  *(undefined4 *)(this + 0x6c) = DAT_0127931c;
-  *(undefined4 *)(this + 0x70) = DAT_01279320;
-  *(undefined4 *)(this + 0x80) = 0;
+  this->pos_68[0] = DAT_01279318;
+  this->pos_68[1] = DAT_0127931c;
+  this->pos_68[2] = DAT_01279320;
+  this->field_80 = 0;
   if ((_DAT_01279324 & 1) == 0) {
     _DAT_01279324 = _DAT_01279324 | 1;
-    DAT_01279318 = 0;
-    DAT_0127931c = 0;
-    DAT_01279320 = 0;
+    DAT_01279318 = 0.0;
+    DAT_0127931c = 0.0;
+    DAT_01279320 = 0.0;
   }
-  *(undefined4 *)(this + 0x74) = DAT_01279318;
-  *(undefined4 *)(this + 0x78) = DAT_0127931c;
-  *(undefined4 *)(this + 0x7c) = DAT_01279320;
-  *(undefined4 *)(this + 0x84) = 0;
-  *(undefined4 *)(this + 0x88) = 0xbf800000;
+  this->vec_74[0] = DAT_01279318;
+  this->vec_74[1] = DAT_0127931c;
+  this->vec_74[2] = DAT_01279320;
+  this->field_84 = 0;
+  this->field_88 = 0xbf800000;
   return this;
 }
 
@@ -6973,25 +7013,24 @@ OrderFormObject * __thiscall sr::OrderFormObject::vf00(OrderFormObject *this,byt
 OrderFormObject * __thiscall
 sr::OrderFormObject::ctor_dtor
           (OrderFormObject *this,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-          undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 *param_8,
-          undefined4 param_9,undefined4 *param_10,undefined4 param_11,undefined4 param_12,
-          undefined4 param_13)
+          undefined4 param_5,undefined4 param_6,undefined4 param_7,float *param_8,uint param_9,
+          float *param_10,uint param_11,uint param_12,undefined4 param_13)
 
 {
   Adept::OrderForm::ctor_dtor
             ((OrderForm *)this,param_2,param_4,param_5,param_6,param_3,param_7,param_13);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 100) = 0;
-  *(undefined4 *)(this + 0x68) = *param_8;
-  *(undefined4 *)(this + 0x6c) = param_8[1];
-  *(undefined4 *)(this + 0x70) = param_8[2];
-  *(undefined4 *)(this + 0x80) = param_9;
-  *(undefined4 *)(this + 0x74) = *param_10;
-  *(undefined4 *)(this + 0x78) = param_10[1];
-  *(undefined4 *)(this + 0x7c) = param_10[2];
-  *(undefined4 *)(this + 0x84) = param_11;
-  *(undefined4 *)(this + 0x88) = param_12;
+  (this->base).base.vftable = vftable;
+  this->linked_60 = (void *)0x0;
+  this->hRef_64 = 0;
+  this->pos_68[0] = *param_8;
+  this->pos_68[1] = param_8[1];
+  this->pos_68[2] = param_8[2];
+  this->field_80 = param_9;
+  this->vec_74[0] = *param_10;
+  this->vec_74[1] = param_10[1];
+  this->vec_74[2] = param_10[2];
+  this->field_84 = param_11;
+  this->field_88 = param_12;
   return this;
 }
 
@@ -7167,11 +7206,11 @@ undefined4 __thiscall sr::VTV::vf6A(VTV *this,undefined4 param_2)
 {
   int iVar1;
   
-  iVar1 = (**(code **)(*(int *)this + 0x180))(param_2);
-  if (iVar1 < *(int *)(this + 0x154)) {
+  iVar1 = (**(code **)(*(int *)&(this->base).base + 0x180))(param_2);
+  if (iVar1 < (int)(this->base).field_154) {
     return 0;
   }
-  return *(undefined4 *)(*(int *)(this + 0x160) + (iVar1 - *(int *)(this + 0x15c)) * 4);
+  return *(undefined4 *)((int)(this->base).alloc_160 + (iVar1 - (this->base).field_15c) * 4);
 }
 
 
@@ -7215,12 +7254,12 @@ void __thiscall sr::Biped::vf6C(Biped *this,int param_2,undefined4 *param_3,unde
       }
     }
     if (iVar4 == 0) goto LAB_008deb96;
-    iVar4 = (**(code **)(*(int *)this + 0x1a8))(&param_2,uVar1);
+    iVar4 = (**(code **)(*(int *)&(this->base).base + 0x1a8))(&param_2,uVar1);
     if (iVar4 == 0) goto LAB_008deb96;
     puVar5 = param_4;
   }
   else {
-    iVar4 = (**(code **)(*(int *)this + 0x1ac))(&param_2);
+    iVar4 = (**(code **)(*(int *)&(this->base).base + 0x1ac))(&param_2);
     if (iVar4 == 0) goto LAB_008deb96;
     puVar5 = param_3;
   }
@@ -7246,19 +7285,20 @@ Adept::PlayerIdentifier::ctor_dtor
           undefined4 param_6)
 
 {
-  int iVar1;
-  char cVar2;
-  undefined1 uVar3;
-  uint uVar4;
-  int iVar5;
-  int *piVar6;
-  undefined4 uVar7;
-  undefined4 *puVar8;
-  LONG LVar9;
-  undefined *puVar10;
-  PlayerIdentifier *pPVar11;
-  double dVar12;
+  char *pcVar1;
+  int iVar2;
+  char cVar3;
+  undefined1 uVar4;
+  uint uVar5;
+  int iVar6;
+  int *piVar7;
+  undefined4 uVar8;
+  undefined4 *puVar9;
+  LONG LVar10;
+  undefined *puVar11;
+  PlayerIdentifier *pPVar12;
   double dVar13;
+  double dVar14;
   undefined4 local_134;
   int iStack_130;
   undefined4 uStack_12c;
@@ -7295,7 +7335,7 @@ Adept::PlayerIdentifier::ctor_dtor
   puStack_48 = &LAB_00e65970;
   local_4c = ExceptionList;
   local_84 = DAT_01106d90 ^ (uint)&local_134;
-  uVar4 = DAT_01106d90 ^ (int)register0x00000010 - 0x140U;
+  uVar5 = DAT_01106d90 ^ (int)register0x00000010 - 0x140U;
   ExceptionList = &local_4c;
   local_134 = param_3;
   local_90 = 0;
@@ -7305,13 +7345,13 @@ Adept::PlayerIdentifier::ctor_dtor
   Class_SetHandle(0xff);
   if ((*(int *)(param_2 + 0x48) == 0) && (*(int *)(param_2 + 0x4c) == -0x80000000))
   goto LAB_008df25b;
-  cVar2 = Tree_IsAncestorOf(DAT_019579e8);
-  pPVar11 = (PlayerIdentifier *)0x0;
-  if (cVar2 != '\0') {
-    iVar5 = Table_GetEntryIfValidB(uVar4);
-    pPVar11 = this;
-    if (iVar5 != 0) {
-      Obj_CopyStateFrom(iVar5 + 0x10);
+  cVar3 = Tree_IsAncestorOf(DAT_019579e8);
+  pPVar12 = (PlayerIdentifier *)0x0;
+  if (cVar3 != '\0') {
+    iVar6 = Table_GetEntryIfValidB(uVar5);
+    pPVar12 = this;
+    if (iVar6 != 0) {
+      Obj_CopyStateFrom(iVar6 + 0x10);
       if (((local_90 != 0) || (local_8c != -0x80000000)) && (param_4 == '\0')) {
         HandleTable_ResolvePtr();
       }
@@ -7319,37 +7359,37 @@ Adept::PlayerIdentifier::ctor_dtor
   }
   if ((*(int *)(param_2 + 0x48) == 0) && (*(int *)(param_2 + 0x4c) == -0x80000000))
   goto LAB_008df25b;
-  piVar6 = (int *)Class_ValidateAndGet(param_2);
-  if ((piVar6 == (int *)0x0) || (pPVar11 == (PlayerIdentifier *)0x0)) goto LAB_008df25b;
+  piVar7 = (int *)Class_ValidateAndGet(param_2);
+  if ((piVar7 == (int *)0x0) || (pPVar12 == (PlayerIdentifier *)0x0)) goto LAB_008df25b;
   local_134 = DAT_01279348;
   String_AssignCStr("Unknown");
   local_44 = 0;
   if (local_134 != 0) {
-    iVar5 = (**(code **)(*(int *)pPVar11 + 0x124))(0);
-    iVar5 = Handle_FindMatchingEntry(iVar5 + 0x24,0,0);
-    if (iVar5 != 0) {
-      local_134 = iVar5 + 0x20;
-      iVar5 = Obf_DecodeFieldValue();
-      if (iVar5 != 0) {
-        uVar7 = Obf_DecodeFieldValue();
-        WString_Assign(uVar7);
+    iVar6 = (**(code **)((int)(pPVar12->base).vftable + 0x124))(0);
+    iVar6 = Handle_FindMatchingEntry(iVar6 + 0x24,0,0);
+    if (iVar6 != 0) {
+      local_134 = iVar6 + 0x20;
+      iVar6 = Obf_DecodeFieldValue();
+      if (iVar6 != 0) {
+        uVar8 = Obf_DecodeFieldValue();
+        WString_Assign(uVar8);
         local_44._0_1_ = 1;
-        uVar7 = String_AssignFromWide(&uStack_12c,&local_134);
-        SmartPtr_Assign(uVar7);
+        uVar8 = String_AssignFromWide(&uStack_12c,&local_134);
+        SmartPtr_Assign(uVar8);
         RefBuf_ReleaseMember();
         local_44 = (uint)local_44._1_3_ << 8;
         StrBuf_Release();
       }
     }
   }
-  iVar5 = *(int *)(param_2 + 0x48);
-  iVar1 = *(int *)(param_2 + 0x4c);
-  if ((((iVar5 == local_90) && (iVar1 == local_8c)) && ((iVar5 != 0 || (iVar1 != -0x80000000)))) &&
-     ((param_4 == '\0' && (pPVar11[0x2d8] == (PlayerIdentifier)0x0)))) {
+  iVar6 = *(int *)(param_2 + 0x48);
+  iVar2 = *(int *)(param_2 + 0x4c);
+  if ((((iVar6 == local_90) && (iVar2 == local_8c)) && ((iVar6 != 0 || (iVar2 != -0x80000000)))) &&
+     ((param_4 == '\0' && (pPVar12[2].base.name[0x34] == '\0')))) {
     iStack_130 = DAT_0127905c;
     Entity_GetPositionWithOffset(&local_120);
     Entity_GetPositionWithOffset(&fStack_e4);
-    puVar10 = DAT_0195a0d8;
+    puVar11 = DAT_0195a0d8;
     if (DAT_0195a0d8 == (undefined *)0x0) {
       CritSect_EnterAddRef();
       if (DAT_0195a0d8 == (undefined *)0x0) {
@@ -7361,36 +7401,37 @@ Adept::PlayerIdentifier::ctor_dtor
         }
         DAT_0195a0d8 = &DAT_0195a0c8;
       }
-      puVar10 = DAT_0195a0d8;
+      puVar11 = DAT_0195a0d8;
       CritSection_ReleaseRef();
     }
-    cVar2 = Obj_HasPendingWork();
-    if (cVar2 != '\0') {
+    cVar3 = Obj_HasPendingWork();
+    if (cVar3 != '\0') {
       iStack_130 = *(int *)(iStack_130 + 200);
-      puVar8 = (undefined4 *)(**(code **)(*piVar6 + 0x24))();
-      uStack_12c = *puVar8;
-      piVar6 = (int *)(**(code **)(*(int *)pPVar11 + 0x24))();
-      local_134 = *piVar6;
-      uVar3 = Table_IsEntryActive();
-      uVar7 = Chain_GetSlotField0x438(local_128,param_6,iStack_130,uVar3);
-      uVar7 = Chain_GetSlotField0x438
-                        (uStack_12c,(double)local_120,(double)fStack_11c,(double)fStack_118,uVar7);
-      dVar12 = (double)fStack_dc;
-      dVar13 = (double)fStack_e0;
+      puVar9 = (undefined4 *)(**(code **)(*piVar7 + 0x24))();
+      uStack_12c = *puVar9;
+      piVar7 = (int *)(**(code **)((int)(pPVar12->base).vftable + 0x24))();
+      local_134 = *piVar7;
+      uVar4 = Table_IsEntryActive();
+      uVar8 = Chain_GetSlotField0x438(local_128,param_6,iStack_130,uVar4);
+      uVar8 = Chain_GetSlotField0x438
+                        (uStack_12c,(double)local_120,(double)fStack_11c,(double)fStack_118,uVar8);
+      dVar13 = (double)fStack_dc;
+      dVar14 = (double)fStack_e0;
 LAB_008df216:
-      Log_PrintFormatted(puVar10,"%S,%f,%f,%f,%d,%S,%f,%f,%f,%d%d,%d,%d,%d,%d",local_134,
-                         (double)fStack_e4,dVar13,dVar12,uVar7);
+      Log_PrintFormatted(puVar11,"%S,%f,%f,%f,%d,%S,%f,%f,%f,%d%d,%d,%d,%d,%d",local_134,
+                         (double)fStack_e4,dVar14,dVar13,uVar8);
     }
   }
-  else if ((iVar5 != 0) || (iVar1 != -0x80000000)) {
-    cVar2 = Cache_IsEntryTypeTwo(pPVar11 + 0x80);
-    if (cVar2 != '\0') {
-      cVar2 = IsDefaultSentinelState();
-      if ((cVar2 == '\0') && (param_4 == '\0')) {
+  else if ((iVar6 != 0) || (iVar2 != -0x80000000)) {
+    pcVar1 = (pPVar12->userIdentifier).base.name + 0x2c;
+    cVar3 = Cache_IsEntryTypeTwo(pcVar1);
+    if (cVar3 != '\0') {
+      cVar3 = IsDefaultSentinelState();
+      if ((cVar3 == '\0') && (param_4 == '\0')) {
         iStack_130 = DAT_0127905c;
         Entity_GetPositionWithOffset(&fStack_fc);
         Entity_GetPositionWithOffset(&fStack_114);
-        puVar10 = DAT_0195a0c4;
+        puVar11 = DAT_0195a0c4;
         if (DAT_0195a0c4 == (undefined *)0x0) {
           CritSect_EnterAddRef();
           if (DAT_0195a0c4 == (undefined *)0x0) {
@@ -7402,35 +7443,35 @@ LAB_008df216:
             }
             DAT_0195a0c4 = &DAT_0195a0b8;
           }
-          puVar10 = DAT_0195a0c4;
+          puVar11 = DAT_0195a0c4;
           CritSection_ReleaseRef();
         }
-        cVar2 = Obj_HasPendingWork();
-        if (cVar2 != '\0') {
+        cVar3 = Obj_HasPendingWork();
+        if (cVar3 != '\0') {
           iStack_130 = *(int *)(iStack_130 + 200);
-          puVar8 = (undefined4 *)(**(code **)(*piVar6 + 0x24))();
-          uStack_12c = *puVar8;
-          piVar6 = (int *)(**(code **)(*(int *)pPVar11 + 0x24))();
-          local_134 = *piVar6;
-          uVar3 = Table_IsEntryActive();
-          uVar7 = Chain_GetSlotField0x438(local_128,param_6,iStack_130,uVar3);
-          uVar7 = Chain_GetSlotField0x438
-                            (uStack_12c,(double)fStack_fc,(double)fStack_f8,(double)fStack_f4,uVar7)
+          puVar9 = (undefined4 *)(**(code **)(*piVar7 + 0x24))();
+          uStack_12c = *puVar9;
+          piVar7 = (int *)(**(code **)((int)(pPVar12->base).vftable + 0x24))();
+          local_134 = *piVar7;
+          uVar4 = Table_IsEntryActive();
+          uVar8 = Chain_GetSlotField0x438(local_128,param_6,iStack_130,uVar4);
+          uVar8 = Chain_GetSlotField0x438
+                            (uStack_12c,(double)fStack_fc,(double)fStack_f8,(double)fStack_f4,uVar8)
           ;
-          dVar12 = (double)fStack_10c;
-          dVar13 = (double)fStack_110;
+          dVar13 = (double)fStack_10c;
+          dVar14 = (double)fStack_110;
           fStack_e4 = fStack_114;
           goto LAB_008df216;
         }
         goto LAB_008df231;
       }
     }
-    cVar2 = Table_CheckEntryFlag(pPVar11 + 0x80);
-    if (cVar2 != '\0') {
+    cVar3 = Table_CheckEntryFlag(pcVar1);
+    if (cVar3 != '\0') {
       iStack_130 = DAT_0127905c;
       Entity_GetPositionWithOffset(&fStack_108);
       Entity_GetPositionWithOffset(&fStack_f0);
-      puVar10 = DAT_0195a0b4;
+      puVar11 = DAT_0195a0b4;
       if (DAT_0195a0b4 == (undefined *)0x0) {
         CritSect_EnterAddRef();
         if (DAT_0195a0b4 == (undefined *)0x0) {
@@ -7442,23 +7483,23 @@ LAB_008df216:
           }
           DAT_0195a0b4 = &DAT_0195a0a8;
         }
-        puVar10 = DAT_0195a0b4;
+        puVar11 = DAT_0195a0b4;
         CritSection_ReleaseRef();
       }
-      cVar2 = Obj_HasPendingWork();
-      if (cVar2 != '\0') {
+      cVar3 = Obj_HasPendingWork();
+      if (cVar3 != '\0') {
         iStack_130 = *(int *)(iStack_130 + 200);
-        puVar8 = (undefined4 *)(**(code **)(*piVar6 + 0x24))();
-        uStack_12c = *puVar8;
-        piVar6 = (int *)(**(code **)(*(int *)pPVar11 + 0x24))();
-        local_134 = *piVar6;
-        uVar3 = Table_IsEntryActive();
-        uVar7 = Chain_GetSlotField0x438(local_128,param_6,iStack_130,uVar3);
-        uVar7 = Chain_GetSlotField0x438
-                          (uStack_12c,(double)fStack_108,(double)fStack_104,(double)fStack_100,uVar7
+        puVar9 = (undefined4 *)(**(code **)(*piVar7 + 0x24))();
+        uStack_12c = *puVar9;
+        piVar7 = (int *)(**(code **)((int)(pPVar12->base).vftable + 0x24))();
+        local_134 = *piVar7;
+        uVar4 = Table_IsEntryActive();
+        uVar8 = Chain_GetSlotField0x438(local_128,param_6,iStack_130,uVar4);
+        uVar8 = Chain_GetSlotField0x438
+                          (uStack_12c,(double)fStack_108,(double)fStack_104,(double)fStack_100,uVar8
                           );
-        dVar12 = (double)fStack_e8;
-        dVar13 = (double)fStack_ec;
+        dVar13 = (double)fStack_e8;
+        dVar14 = (double)fStack_ec;
         fStack_e4 = fStack_f0;
         goto LAB_008df216;
       }
@@ -7466,8 +7507,8 @@ LAB_008df216:
   }
 LAB_008df231:
   if (local_124 != 0) {
-    LVar9 = InterlockedDecrement((LONG *)(local_124 + -4));
-    if (LVar9 == 0) {
+    LVar10 = InterlockedDecrement((LONG *)(local_124 + -4));
+    if (LVar10 == 0) {
       Mem_FreeOrRelease(local_124 + -4,DAT_011e86d8);
     }
   }
@@ -7519,8 +7560,11 @@ void Entity_TryStartAnimState(void)
 undefined4 __thiscall sr::VTV::vf69(VTV *this)
 
 {
-  if ((&g_HandleTable_check)[(*(uint *)(this + 0x238) & 0xffff) * 2] == *(int *)(this + 0x238)) {
-    return (&g_HandleTable)[(*(uint *)(this + 0x238) & 0xffff) * 2];
+  uint uVar1;
+  
+  uVar1 = (this->base).hRef_238 & 0xffff;
+  if ((&g_HandleTable_check)[uVar1 * 2] == (this->base).hRef_238) {
+    return (&g_HandleTable)[uVar1 * 2];
   }
   return 0;
 }
@@ -7532,8 +7576,11 @@ undefined4 __thiscall sr::VTV::vf69(VTV *this)
 void __thiscall sr::VTV::vf64(VTV *this)
 
 {
-  if (((&g_HandleTable_check)[(*(uint *)(this + 0x238) & 0xffff) * 2] == *(int *)(this + 0x238)) &&
-     ((&g_HandleTable)[(*(uint *)(this + 0x238) & 0xffff) * 2] != 0)) {
+  uint uVar1;
+  
+  uVar1 = (this->base).hRef_238 & 0xffff;
+  if (((&g_HandleTable_check)[uVar1 * 2] == (this->base).hRef_238) &&
+     ((&g_HandleTable)[uVar1 * 2] != 0)) {
     AnimState_Update();
     return;
   }
@@ -7868,132 +7915,136 @@ void Ai_IssueOrderEvent(int param_1)
 void __thiscall sr::Object::vf2C(Object *this,int param_2)
 
 {
-  double dVar1;
-  int iVar2;
-  char cVar3;
-  int *piVar4;
-  int iVar5;
-  float10 fVar6;
-  undefined4 uVar7;
+  undefined1 *puVar1;
+  double dVar2;
+  int iVar3;
+  char cVar4;
+  uint uVar5;
+  int *piVar6;
+  int iVar7;
+  float10 fVar8;
+  undefined4 uVar9;
   
-  (**(code **)(*(int *)this + 0x160))(param_2);
+  (**(code **)(*(int *)&this->base + 0x160))(param_2);
   if ((_DAT_01279324 & 1) == 0) {
     _DAT_01279324 = _DAT_01279324 | 1;
     DAT_01279318 = 0;
     DAT_0127931c = 0;
     DAT_01279320 = 0;
   }
-  *(undefined4 *)(this + 0x220) = DAT_01279318;
-  *(undefined4 *)(this + 0x224) = DAT_0127931c;
-  *(undefined4 *)(this + 0x228) = DAT_01279320;
+  this->field_220 = DAT_01279318;
+  this->field_224 = DAT_0127931c;
+  this->field_228 = DAT_01279320;
   if ((_DAT_01279324 & 1) == 0) {
     _DAT_01279324 = _DAT_01279324 | 1;
     DAT_01279318 = 0;
     DAT_0127931c = 0;
     DAT_01279320 = 0;
   }
-  *(undefined4 *)(this + 0x22c) = DAT_01279318;
-  *(undefined4 *)(this + 0x230) = DAT_0127931c;
-  *(undefined4 *)(this + 0x234) = DAT_01279320;
-  dVar1 = *(double *)(DAT_0126deec + 0x40);
-  piVar4 = (int *)(&g_HandleTable)[(*(uint *)(this + 0x238) & 0xffff) * 2];
-  if ((&g_HandleTable_check)[(*(uint *)(this + 0x238) & 0xffff) * 2] != *(int *)(this + 0x238)) {
-    piVar4 = (int *)0x0;
+  this->field_22c = DAT_01279318;
+  this->field_230 = DAT_0127931c;
+  this->field_234 = DAT_01279320;
+  dVar2 = *(double *)(DAT_0126deec + 0x40);
+  uVar5 = this->hRef_238 & 0xffff;
+  piVar6 = (int *)(&g_HandleTable)[uVar5 * 2];
+  if ((&g_HandleTable_check)[uVar5 * 2] != this->hRef_238) {
+    piVar6 = (int *)0x0;
   }
-  iVar5 = *(int *)(param_2 + 8);
-  if (*(int *)(this + 0x23c) == 0) {
+  iVar7 = *(int *)(param_2 + 8);
+  if (this->alloc_23c == (void *)0x0) {
     return;
   }
-  if (piVar4 == (int *)0x0) {
+  if (piVar6 == (int *)0x0) {
     return;
   }
-  if ((((*(char *)(iVar5 + 0x8d) != '\0') &&
-       (fVar6 = (float10)Prop_ReadFloat0x284(), fVar6 <= (float10)*(float *)(iVar5 + 0xa4))) ||
-      (cVar3 = (**(code **)(*(int *)this + 0xbc))(iVar5), cVar3 != '\0')) ||
-     (cVar3 = Check_StateNotIdle(), cVar3 != '\0')) goto LAB_008dff20;
-  if (piVar4[0x18] == 0) {
-    uVar7 = 2;
+  if ((((*(char *)(iVar7 + 0x8d) != '\0') &&
+       (fVar8 = (float10)Prop_ReadFloat0x284(), fVar8 <= (float10)*(float *)(iVar7 + 0xa4))) ||
+      (cVar4 = (**(code **)(*(int *)&this->base + 0xbc))(iVar7), cVar4 != '\0')) ||
+     (cVar4 = Check_StateNotIdle(), cVar4 != '\0')) goto LAB_008dff20;
+  if (piVar6[0x18] == 0) {
+    uVar9 = 2;
 LAB_008dff1b:
-    AnimState_Update(uVar7);
+    AnimState_Update(uVar9);
   }
   else {
-    iVar5 = Wrap_VCall74NullGuard();
-    if (iVar5 == 1) {
-      uVar7 = 2;
+    iVar7 = Wrap_VCall74NullGuard();
+    if (iVar7 == 1) {
+      uVar9 = 2;
       goto LAB_008dff1b;
     }
-    iVar5 = Wrap_VCall74NullGuard();
-    if (iVar5 == 5) {
-      if (this[0x344] == (Object)0x0) {
-        uVar7 = 2;
+    iVar7 = Wrap_VCall74NullGuard();
+    if (iVar7 == 5) {
+      if (this->byte_344 == 0) {
+        uVar9 = 2;
         goto LAB_008dff1b;
       }
     }
     else {
-      iVar5 = Wrap_VCall74NullGuard();
-      if ((iVar5 == 2) && (this[0x344] != (Object)0x0)) {
-        uVar7 = 5;
+      iVar7 = Wrap_VCall74NullGuard();
+      if ((iVar7 == 2) && (this->byte_344 != 0)) {
+        uVar9 = 5;
         goto LAB_008dff1b;
       }
     }
   }
 LAB_008dff20:
-  this[0x334] = (Object)0x0;
+  this->byte_334 = 0;
   if ((_DAT_0127906c & 1) == 0) {
     _DAT_0127906c = _DAT_0127906c | 1;
     DAT_01279060 = 0;
     DAT_01279064 = 0;
     DAT_01279068 = 0;
   }
-  *(undefined4 *)(this + 0x174) = DAT_01279060;
-  *(undefined4 *)(this + 0x178) = DAT_01279064;
-  *(undefined4 *)(this + 0x17c) = DAT_01279068;
+  this->field_174 = DAT_01279060;
+  this->field_178 = DAT_01279064;
+  this->field_17c = DAT_01279068;
   if ((DAT_0127904c & 1) == 0) {
     DAT_0127904c = DAT_0127904c | 1;
     DAT_01279040 = 0;
     DAT_01279044 = 0;
     DAT_01279048 = 0;
   }
-  *(undefined4 *)(this + 0x180) = DAT_01279040;
-  *(undefined4 *)(this + 0x184) = DAT_01279044;
-  iVar5 = 0;
-  *(undefined4 *)(this + 0x188) = DAT_01279048;
-  if (0 < *(int *)(this + 0x16c)) {
+  this->field_180 = DAT_01279040;
+  this->field_184 = DAT_01279044;
+  iVar7 = 0;
+  this->field_188 = DAT_01279048;
+  if (0 < this->count_16c) {
     do {
-      iVar2 = *(int *)(*(int *)(this + 0x168) + iVar5 * 4);
-      cVar3 = Tree_IsAncestorOf(DAT_01279404);
-      if (cVar3 != '\0') {
-        *(undefined1 *)(iVar2 + 0x5d) = 0;
+      iVar3 = *(int *)((int)this->ptrs_168 + iVar7 * 4);
+      cVar4 = Tree_IsAncestorOf(DAT_01279404);
+      if (cVar4 != '\0') {
+        *(undefined1 *)(iVar3 + 0x5d) = 0;
       }
-      iVar5 = iVar5 + 1;
-    } while (iVar5 < *(int *)(this + 0x16c));
+      iVar7 = iVar7 + 1;
+    } while (iVar7 < this->count_16c);
   }
-  cVar3 = (**(code **)(*piVar4 + 0x90))((float)dVar1);
-  if (cVar3 == '\0') {
+  cVar4 = (**(code **)(*piVar6 + 0x90))((float)dVar2);
+  if (cVar4 == '\0') {
     std::bad_alloc::ctor_dtor();
   }
   else {
-    (**(code **)(*piVar4 + 0x78))(*(undefined4 *)(this + 0x23c),0x3f800000);
+    (**(code **)(*piVar6 + 0x78))(this->alloc_23c,0x3f800000);
     Vec_ResizeEhVector();
     std::bad_alloc::ctor_dtor();
-    *(uint *)(this + 0x28) = *(uint *)(this + 0x28) | 4;
+    puVar1 = &(this->base).field_0x28;
+    *(uint *)puVar1 = *(uint *)puVar1 | 4;
   }
-  cVar3 = Obj_GetActiveFlagByte();
-  if (cVar3 == '\0') {
-    if (this[0x34a] == (Object)0x0) goto LAB_008e00a8;
-    this[0x34a] = (Object)0x0;
-    uVar7 = 0;
+  cVar4 = Obj_GetActiveFlagByte();
+  if (cVar4 == '\0') {
+    if (this->byte_34a == 0) goto LAB_008e00a8;
+    this->byte_34a = 0;
+    uVar9 = 0;
   }
   else {
-    if (this[0x34a] != (Object)0x0) goto LAB_008e00a8;
-    this[0x34a] = (Object)0x1;
-    uVar7 = 1;
+    if (this->byte_34a != 0) goto LAB_008e00a8;
+    this->byte_34a = 1;
+    uVar9 = 1;
   }
-  Handle_SetFlagOnEntry(uVar7);
+  Handle_SetFlagOnEntry(uVar9);
 LAB_008e00a8:
-  iVar5 = Wrap_VCall74NullGuard();
-  if (-1 < iVar5) {
-    (**(code **)(*(int *)this + 0x134))(1);
+  iVar7 = Wrap_VCall74NullGuard();
+  if (-1 < iVar7) {
+    (**(code **)(*(int *)&this->base + 0x134))(1);
   }
   return;
 }
@@ -8018,11 +8069,12 @@ undefined4 __thiscall sr::VTV::vf59(VTV *this,int param_2)
   bool bVar11;
   char cVar12;
   int iVar13;
-  int iVar14;
+  uint uVar14;
   int iVar15;
-  undefined4 uVar16;
-  float *pfVar17;
-  undefined1 *puVar18;
+  int iVar16;
+  undefined4 uVar17;
+  float *pfVar18;
+  undefined1 *puVar19;
   float fStack_2c0;
   float fStack_2bc;
   float fStack_2b8;
@@ -8126,26 +8178,27 @@ undefined4 __thiscall sr::VTV::vf59(VTV *this,int param_2)
   undefined1 auStack_70 [48];
   undefined1 auStack_40 [60];
   
-  if ((*(int *)(this + 0x78) == 4) &&
-     (cVar12 = (**(code **)(*(int *)this + 0x1a0))(), cVar12 != '\0')) {
-    if (this[0x336] != (VTV)0x0) {
-      iVar13 = (**(code **)(*(int *)this + 0x1a4))();
+  if ((*(int *)&(this->base).base.field_0x78 == 4) &&
+     (cVar12 = (**(code **)(*(int *)&(this->base).base + 0x1a0))(), cVar12 != '\0')) {
+    if ((this->base).byte_336 != 0) {
+      iVar13 = (**(code **)(*(int *)&(this->base).base + 0x1a4))();
       if (iVar13 != 0) {
         ::Stub_Empty();
       }
-      this[0x336] = (VTV)0x0;
+      (this->base).byte_336 = 0;
     }
-    if (this[0x337] != (VTV)0x0) {
-      (**(code **)(*(int *)this + 0x18c))(*(undefined4 *)(param_2 + 8));
+    if ((this->base).byte_337 != 0) {
+      (**(code **)(*(int *)&(this->base).base + 0x18c))(*(undefined4 *)(param_2 + 8));
     }
   }
-  iVar13 = (**(code **)(*(int *)this + 0x1a4))();
-  iStack_1b8 = (&g_HandleTable)[(*(uint *)(this + 0xa0) & 0xffff) * 2];
-  fStack_1b4 = (float)(&g_HandleTable_check)[(*(uint *)(this + 0xa0) & 0xffff) * 2];
+  iVar13 = (**(code **)(*(int *)&(this->base).base + 0x1a4))();
+  uVar14 = *(uint *)&(this->base).base.field_0xa0 & 0xffff;
+  iStack_1b8 = (&g_HandleTable)[uVar14 * 2];
+  fStack_1b4 = (float)(&g_HandleTable_check)[uVar14 * 2];
   iStack_1f4 = iVar13;
-  if ((fStack_1b4 != *(float *)(this + 0xa0)) || (iStack_1b8 == 0)) {
-    iVar14 = Handle_ResolveSelfC();
-    if ((iVar14 == 0) || (this[0x333] == (VTV)0x0)) {
+  if ((fStack_1b4 != *(float *)&(this->base).base.field_0xa0) || (iStack_1b8 == 0)) {
+    iVar15 = Handle_ResolveSelfC();
+    if ((iVar15 == 0) || ((this->base).byte_333 == 0)) {
       if (iVar13 == 0) {
         return 0;
       }
@@ -8153,69 +8206,70 @@ undefined4 __thiscall sr::VTV::vf59(VTV *this,int param_2)
       if (iVar13 < 0) {
         return 0;
       }
-      if (this[0x334] == (VTV)0x0) {
+      if ((this->base).byte_334 == 0) {
         return 0;
       }
-      Class_ResetCountersAt0x24(this + 0x174);
-      fVar1 = *(float *)(this + 0x1c0);
-      fVar2 = *(float *)(this + 0x1cc);
-      fVar3 = *(float *)(this + 0x1d8);
-      fVar4 = *(float *)(this + 0x180);
-      fVar5 = *(float *)(this + 0x184);
+      Class_ResetCountersAt0x24(&(this->base).field_174);
+      fVar1 = (this->base).field_1c0;
+      fVar2 = (float)(this->base).field_1cc;
+      fVar3 = (float)(this->base).field_1d8;
+      fVar4 = (float)(this->base).field_180;
+      fVar5 = (float)(this->base).field_184;
       fStack_260 = fVar1 * fStack_290 + fVar2 * fStack_28c + fVar3 * fStack_288;
       fStack_254 = fVar1 * fStack_284 + fVar2 * fStack_280 + fVar3 * fStack_27c;
       fStack_248 = fVar1 * fStack_278 + fVar2 * fStack_274 + fVar3 * fStack_270;
-      fVar6 = *(float *)(this + 0x1dc);
-      fStack_23c = fVar1 * fVar4 + fVar2 * fVar5 + fVar3 * *(float *)(this + 0x188) +
-                   *(float *)(this + 0x1e4);
-      fVar1 = *(float *)(this + 0x1d0);
-      fVar2 = *(float *)(this + 0x1c4);
+      fVar6 = (float)(this->base).field_1dc;
+      fStack_23c = fVar1 * fVar4 + fVar2 * fVar5 + fVar3 * (float)(this->base).field_188 +
+                   (float)(this->base).field_1e4;
+      fVar1 = (this->base).field_1d0;
+      fVar2 = (float)(this->base).field_1c4;
       fStack_25c = fVar1 * fStack_28c + fVar2 * fStack_290 + fVar6 * fStack_288;
       fStack_250 = fVar1 * fStack_280 + fVar2 * fStack_284 + fVar6 * fStack_27c;
       fStack_244 = fVar1 * fStack_274 + fVar2 * fStack_278 + fVar6 * fStack_270;
-      fVar3 = *(float *)(this + 0x1e0);
-      fStack_238 = fVar1 * fVar5 + fVar2 * fVar4 + fVar6 * *(float *)(this + 0x188) +
-                   *(float *)(this + 0x1e8);
-      fVar1 = *(float *)(this + 0x1d4);
-      fVar2 = *(float *)(this + 0x1c8);
+      fVar3 = (this->base).field_1e0;
+      fStack_238 = fVar1 * fVar5 + fVar2 * fVar4 + fVar6 * (float)(this->base).field_188 +
+                   (float)(this->base).field_1e8;
+      fVar1 = (float)(this->base).field_1d4;
+      fVar2 = (float)(this->base).field_1c8;
       fStack_258 = fVar1 * fStack_28c + fVar2 * fStack_290 + fVar3 * fStack_288;
       fStack_24c = fVar1 * fStack_280 + fVar2 * fStack_284 + fVar3 * fStack_27c;
       fVar7 = fVar1 * fStack_274 + fVar2 * fStack_278 + fVar3 * fStack_270;
-      fVar6 = *(float *)(this + 0x1a8);
-      fVar5 = fVar1 * fVar5 + fVar2 * fVar4 + fVar3 * *(float *)(this + 0x188) +
-              *(float *)(this + 0x1ec);
-      fVar1 = *(float *)(this + 0x19c);
-      fVar2 = *(float *)(this + 400);
+      fVar6 = (float)(this->base).field_1a8;
+      fVar5 = fVar1 * fVar5 + fVar2 * fVar4 + fVar3 * (float)(this->base).field_188 +
+              (float)(this->base).field_1ec;
+      fVar1 = (float)(this->base).field_19c;
+      fVar2 = (this->base).field_190;
       fStack_290 = fVar1 * fStack_25c + fVar2 * fStack_260 + fVar6 * fStack_258;
       fStack_284 = fVar1 * fStack_250 + fVar2 * fStack_254 + fVar6 * fStack_24c;
       fStack_278 = fVar1 * fStack_244 + fVar2 * fStack_248 + fVar6 * fVar7;
       fStack_26c = fVar1 * fStack_238 + fVar2 * fStack_23c + fVar6 * fVar5 +
-                   *(float *)(this + 0x1b4);
-      fVar1 = *(float *)(this + 0x1ac);
-      fVar2 = *(float *)(this + 0x1a0);
-      fStack_28c = fVar2 * fStack_25c + fStack_260 * *(float *)(this + 0x194) + fVar1 * fStack_258;
-      fVar3 = *(float *)(this + 0x194);
+                   (float)(this->base).field_1b4;
+      fVar1 = (float)(this->base).field_1ac;
+      fVar2 = (this->base).field_1a0;
+      fStack_28c = fVar2 * fStack_25c + fStack_260 * (float)(this->base).field_194 +
+                   fVar1 * fStack_258;
+      fVar3 = (float)(this->base).field_194;
       fStack_280 = fVar2 * fStack_250 + fVar3 * fStack_254 + fVar1 * fStack_24c;
       fStack_274 = fVar3 * fStack_248 + fVar2 * fStack_244 + fVar1 * fVar7;
-      fVar4 = *(float *)(this + 0x198);
+      fVar4 = (float)(this->base).field_198;
       fStack_268 = fVar3 * fStack_23c + fVar2 * fStack_238 + fVar1 * fVar5 +
-                   *(float *)(this + 0x1b8);
-      fVar1 = *(float *)(this + 0x1b0);
-      fVar2 = *(float *)(this + 0x1a4);
+                   (float)(this->base).field_1b8;
+      fVar1 = (this->base).field_1b0;
+      fVar2 = (float)(this->base).field_1a4;
       fStack_288 = fVar2 * fStack_25c + fVar4 * fStack_260 + fVar1 * fStack_258;
       fStack_27c = fVar2 * fStack_250 + fVar4 * fStack_254 + fVar1 * fStack_24c;
       fStack_270 = fVar2 * fStack_244 + fVar4 * fStack_248 + fVar1 * fVar7;
       fStack_264 = fVar2 * fStack_238 + fVar4 * fStack_23c + fVar1 * fVar5 +
-                   *(float *)(this + 0x1bc);
-      pfVar17 = &fStack_290;
+                   (float)(this->base).field_1bc;
+      pfVar18 = &fStack_290;
     }
     else {
       iVar13 = Handle_ResolveObject();
-      iVar14 = Handle_ResolveSlotD();
+      iVar15 = Handle_ResolveSlotD();
       if (iVar13 != 0) {
         return 0;
       }
-      if (iVar14 == 0) {
+      if (iVar15 == 0) {
         return 0;
       }
       iVar13 = Handle_ResolveSlotD();
@@ -8237,35 +8291,38 @@ undefined4 __thiscall sr::VTV::vf59(VTV *this,int param_2)
       fStack_110 = fStack_14c * fStack_1d4 + fStack_158 * fStack_1d8 + fStack_140 * fStack_1d0;
       fStack_104 = fStack_14c * fStack_1c8 + fStack_158 * fStack_1cc + fStack_140 * fStack_1c4 +
                    fStack_134;
-      pfVar17 = &fStack_130;
+      pfVar18 = &fStack_130;
     }
-    (**(code **)(*(int *)this + 0x90))(pfVar17);
-    pcVar8 = *(code **)(*(int *)this + 0xb8);
-    *(uint *)(this + 0x28) = *(uint *)(this + 0x28) | 4;
+    (**(code **)(*(int *)&(this->base).base + 0x90))(pfVar18);
+    pcVar8 = *(code **)(*(int *)&(this->base).base + 0xb8);
+    puVar19 = &(this->base).base.field_0x28;
+    *(uint *)puVar19 = *(uint *)puVar19 | 4;
     (*pcVar8)(0,0xffffffdf);
     return 1;
   }
   iVar13 = Handle_ResolveObject();
-  iVar14 = Handle_ResolveSlotD();
+  iVar15 = Handle_ResolveSlotD();
   bVar11 = false;
   cVar12 = Tree_IsAncestorOf(DAT_01279f48);
   if (cVar12 == '\0') {
     if (iVar13 != 0) {
       Obj_CopyState12(iVar13 + 0x90);
-      iVar13 = *(int *)this;
-      uVar16 = Singleton_GetList(0);
-      uVar16 = Singleton_GetList(uVar16);
-      (**(code **)(iVar13 + 0x13c))(auStack_a0,uVar16);
-      *(uint *)(this + 0x28) = *(uint *)(this + 0x28) | 4;
+      iVar13 = *(int *)&(this->base).base;
+      uVar17 = Singleton_GetList(0);
+      uVar17 = Singleton_GetList(uVar17);
+      (**(code **)(iVar13 + 0x13c))(auStack_a0,uVar17);
+      puVar19 = &(this->base).base.field_0x28;
+      *(uint *)puVar19 = *(uint *)puVar19 | 4;
       return 1;
     }
-    if (iVar14 != 0) {
+    if (iVar15 != 0) {
       Mat4_MultiplyByLookup(auStack_70);
-      iVar13 = *(int *)this;
-      uVar16 = Singleton_GetList(0);
-      uVar16 = Singleton_GetList(uVar16);
-      (**(code **)(iVar13 + 0x13c))(auStack_70,uVar16);
-      *(uint *)(this + 0x28) = *(uint *)(this + 0x28) | 4;
+      iVar13 = *(int *)&(this->base).base;
+      uVar17 = Singleton_GetList(0);
+      uVar17 = Singleton_GetList(uVar17);
+      (**(code **)(iVar13 + 0x13c))(auStack_70,uVar17);
+      puVar19 = &(this->base).base.field_0x28;
+      *(uint *)puVar19 = *(uint *)puVar19 | 4;
       return 1;
     }
     if (iStack_1f4 == 0) {
@@ -8275,102 +8332,106 @@ undefined4 __thiscall sr::VTV::vf59(VTV *this,int param_2)
     if (iVar13 < 0) {
       return 0;
     }
-    if (this[0x334] == (VTV)0x0) {
+    if ((this->base).byte_334 == 0) {
       return 0;
     }
-    uVar16 = (**(code **)(*(int *)this + 0x8c))(auStack_40);
-    Mat3x4_CopyFrom(uVar16);
+    uVar17 = (**(code **)(*(int *)&(this->base).base + 0x8c))(auStack_40);
+    Mat3x4_CopyFrom(uVar17);
     Basis_Orthonormalize();
-    fVar1 = *(float *)(this + 0x220);
-    fVar2 = *(float *)(this + 0x224);
-    fVar3 = *(float *)(this + 0x228);
+    fVar1 = (float)(this->base).field_220;
+    fVar2 = (float)(this->base).field_224;
+    fVar3 = (float)(this->base).field_228;
     fStack_17c = fStack_1b4 * fVar1 + fStack_1a8 * fVar2 + fStack_19c * fVar3;
     fStack_178 = fStack_1b0 * fVar1 + fStack_1a4 * fVar2 + fStack_198 * fVar3;
-    fVar4 = *(float *)(this + 0x234);
-    fVar5 = *(float *)(this + 0x22c);
+    fVar4 = (float)(this->base).field_234;
+    fVar5 = (float)(this->base).field_22c;
     fStack_174 = fStack_1ac * fVar1 + fStack_1a0 * fVar2 + fStack_194 * fVar3;
-    fVar1 = *(float *)(this + 0x230);
+    fVar1 = (float)(this->base).field_230;
     fStack_170 = fVar5 * fStack_1b4 + fVar1 * fStack_1a8 + fVar4 * fStack_19c;
     fStack_16c = fVar5 * fStack_1b0 + fVar1 * fStack_1a4 + fVar4 * fStack_198;
     fStack_168 = fVar5 * fStack_1ac + fVar1 * fStack_1a0 + fVar4 * fStack_194;
-    (**(code **)(*(int *)this + 0x13c))(&fStack_1b4,&fStack_17c,&fStack_170,0);
-    *(uint *)(this + 0x28) = *(uint *)(this + 0x28) | 4;
+    (**(code **)(*(int *)&(this->base).base + 0x13c))(&fStack_1b4,&fStack_17c,&fStack_170,0);
+    puVar19 = &(this->base).base.field_0x28;
+    *(uint *)puVar19 = *(uint *)puVar19 | 4;
     return 1;
   }
   if (iVar13 == 0) {
-    if (iVar14 == 0) goto LAB_008e024f;
+    if (iVar15 == 0) goto LAB_008e024f;
     Mat4_MultiplyByLookup(auStack_d0);
     Adept::Entity::vf25((Entity *)this,auStack_d0,0);
-    puVar18 = auStack_d0;
+    puVar19 = auStack_d0;
   }
   else {
     Obj_CopyState12(iVar13 + 0x90);
     Adept::Entity::vf25((Entity *)this,auStack_100,0);
-    puVar18 = auStack_100;
+    puVar19 = auStack_100;
   }
-  CopyStruct48_Assign(puVar18);
+  CopyStruct48_Assign(puVar19);
   bVar11 = true;
 LAB_008e024f:
-  if ((((iStack_1f4 != 0) && (iVar15 = Wrap_VCall74NullGuard(), -1 < iVar15)) &&
-      (this[0x334] != (VTV)0x0)) && (((iVar13 == 0 && (iVar14 == 0)) || (this[0x332] != (VTV)0x0))))
-  {
-    Class_ResetCountersAt0x24(this + 0x174);
-    fVar1 = *(float *)(this + 0x1c0);
-    fVar2 = *(float *)(this + 0x1cc);
-    fVar3 = *(float *)(this + 0x1d8);
-    fVar4 = *(float *)(this + 0x180);
-    fVar5 = *(float *)(this + 0x184);
+  if ((((iStack_1f4 != 0) && (iVar16 = Wrap_VCall74NullGuard(), -1 < iVar16)) &&
+      ((this->base).byte_334 != 0)) &&
+     (((iVar13 == 0 && (iVar15 == 0)) || ((this->base).field_0x332 != '\0')))) {
+    Class_ResetCountersAt0x24(&(this->base).field_174);
+    fVar1 = (this->base).field_1c0;
+    fVar2 = (float)(this->base).field_1cc;
+    fVar3 = (float)(this->base).field_1d8;
+    fVar4 = (float)(this->base).field_180;
+    fVar5 = (float)(this->base).field_184;
     fStack_230 = fStack_2c0 * fVar1 + fStack_2bc * fVar2 + fStack_2b8 * fVar3;
     fStack_224 = fStack_2b4 * fVar1 + fStack_2b0 * fVar2 + fStack_2ac * fVar3;
     fStack_218 = fStack_2a8 * fVar1 + fStack_2a4 * fVar2 + fStack_2a0 * fVar3;
-    fVar6 = *(float *)(this + 0x1dc);
-    fVar7 = *(float *)(this + 0x1d0);
-    fStack_20c = fVar4 * fVar1 + fVar5 * fVar2 + *(float *)(this + 0x188) * fVar3 +
-                 *(float *)(this + 0x1e4);
-    fVar1 = *(float *)(this + 0x1c4);
+    fVar6 = (float)(this->base).field_1dc;
+    fVar7 = (this->base).field_1d0;
+    fStack_20c = fVar4 * fVar1 + fVar5 * fVar2 + (float)(this->base).field_188 * fVar3 +
+                 (float)(this->base).field_1e4;
+    fVar1 = (float)(this->base).field_1c4;
     fStack_22c = fVar7 * fStack_2bc + fVar1 * fStack_2c0 + fVar6 * fStack_2b8;
     fStack_220 = fStack_2b0 * fVar7 + fStack_2b4 * fVar1 + fStack_2ac * fVar6;
     fStack_214 = fStack_2a4 * fVar7 + fStack_2a8 * fVar1 + fStack_2a0 * fVar6;
-    fVar2 = *(float *)(this + 0x1e0);
-    fVar3 = *(float *)(this + 0x1d4);
-    fStack_208 = fVar5 * fVar7 + fVar4 * fVar1 + *(float *)(this + 0x188) * fVar6 +
-                 *(float *)(this + 0x1e8);
-    fVar1 = *(float *)(this + 0x1c8);
+    fVar2 = (this->base).field_1e0;
+    fVar3 = (float)(this->base).field_1d4;
+    fStack_208 = fVar5 * fVar7 + fVar4 * fVar1 + (float)(this->base).field_188 * fVar6 +
+                 (float)(this->base).field_1e8;
+    fVar1 = (float)(this->base).field_1c8;
     fStack_228 = fVar3 * fStack_2bc + fVar1 * fStack_2c0 + fVar2 * fStack_2b8;
     fStack_21c = fStack_2b0 * fVar3 + fStack_2b4 * fVar1 + fStack_2ac * fVar2;
     fVar9 = fStack_2a4 * fVar3 + fStack_2a8 * fVar1 + fStack_2a0 * fVar2;
-    fVar6 = *(float *)(this + 0x1a8);
-    fVar7 = *(float *)(this + 400);
-    fVar10 = fVar5 * fVar3 + fVar4 * fVar1 + *(float *)(this + 0x188) * fVar2 +
-             *(float *)(this + 0x1ec);
-    fVar1 = *(float *)(this + 0x19c);
+    fVar6 = (float)(this->base).field_1a8;
+    fVar7 = (this->base).field_190;
+    fVar10 = fVar5 * fVar3 + fVar4 * fVar1 + (float)(this->base).field_188 * fVar2 +
+             (float)(this->base).field_1ec;
+    fVar1 = (float)(this->base).field_19c;
     fStack_2c0 = fVar7 * fStack_230 + fStack_22c * fVar1 + fStack_228 * fVar6;
     fStack_2b4 = fStack_224 * fVar7 + fStack_220 * fVar1 + fStack_21c * fVar6;
     fStack_2a8 = fStack_218 * fVar7 + fStack_214 * fVar1 + fVar9 * fVar6;
-    fVar2 = *(float *)(this + 0x1ac);
-    fStack_29c = fStack_20c * fVar7 + fStack_208 * fVar1 + fVar10 * fVar6 + *(float *)(this + 0x1b4)
-    ;
-    fVar1 = *(float *)(this + 0x1a0);
-    fStack_2bc = *(float *)(this + 0x194) * fStack_230 + fStack_22c * fVar1 + fStack_228 * fVar2;
-    fVar3 = *(float *)(this + 0x194);
+    fVar2 = (float)(this->base).field_1ac;
+    fStack_29c = fStack_20c * fVar7 + fStack_208 * fVar1 + fVar10 * fVar6 +
+                 (float)(this->base).field_1b4;
+    fVar1 = (this->base).field_1a0;
+    fStack_2bc = (float)(this->base).field_194 * fStack_230 + fStack_22c * fVar1 +
+                 fStack_228 * fVar2;
+    fVar3 = (float)(this->base).field_194;
     fStack_2b0 = fStack_224 * fVar3 + fStack_220 * fVar1 + fStack_21c * fVar2;
     fStack_2a4 = fStack_218 * fVar3 + fStack_214 * fVar1 + fVar9 * fVar2;
-    fVar4 = *(float *)(this + 0x1b0);
-    fVar5 = *(float *)(this + 0x1a4);
-    fStack_298 = fStack_20c * fVar3 + fStack_208 * fVar1 + fVar10 * fVar2 + *(float *)(this + 0x1b8)
-    ;
-    fVar1 = *(float *)(this + 0x198);
+    fVar4 = (this->base).field_1b0;
+    fVar5 = (float)(this->base).field_1a4;
+    fStack_298 = fStack_20c * fVar3 + fStack_208 * fVar1 + fVar10 * fVar2 +
+                 (float)(this->base).field_1b8;
+    fVar1 = (float)(this->base).field_198;
     fStack_2b8 = fVar1 * fStack_230 + fStack_22c * fVar5 + fStack_228 * fVar4;
     fStack_2ac = fStack_220 * fVar5 + fStack_224 * fVar1 + fStack_21c * fVar4;
     fStack_2a0 = fStack_214 * fVar5 + fStack_218 * fVar1 + fVar9 * fVar4;
-    fStack_294 = fStack_208 * fVar5 + fStack_20c * fVar1 + fVar10 * fVar4 + *(float *)(this + 0x1bc)
-    ;
+    fStack_294 = fStack_208 * fVar5 + fStack_20c * fVar1 + fVar10 * fVar4 +
+                 (float)(this->base).field_1bc;
     Adept::Entity::vf25((Entity *)this,&fStack_2c0,0);
-    *(uint *)(this + 0x28) = *(uint *)(this + 0x28) | 4;
+    puVar19 = &(this->base).base.field_0x28;
+    *(uint *)puVar19 = *(uint *)puVar19 | 4;
     return 1;
   }
   if (bVar11) {
-    *(uint *)(this + 0x28) = *(uint *)(this + 0x28) | 4;
+    puVar19 = &(this->base).base.field_0x28;
+    *(uint *)puVar19 = *(uint *)puVar19 | 4;
     return 1;
   }
   return 0;
@@ -8384,165 +8445,168 @@ void __thiscall sr::VTV::vf61(VTV *this,undefined4 param_2,int param_3,int param
 
 {
   byte bVar1;
-  char cVar2;
-  undefined4 uVar3;
-  int iVar4;
-  undefined4 *puVar5;
-  LONG LVar6;
-  undefined4 *puVar7;
-  byte *pbVar8;
+  uint uVar2;
+  char cVar3;
+  void *pvVar4;
+  int iVar5;
+  undefined4 *puVar6;
+  LONG LVar7;
+  undefined4 *puVar8;
   byte *pbVar9;
-  bool bVar10;
+  byte *pbVar10;
+  bool bVar11;
   
   DAT_01959f3d = (undefined1)param_4;
   DAT_01959f3e = (undefined1)param_3;
-  cVar2 = Str_IsBlankWide();
-  if (cVar2 == '\0') {
-    iVar4 = 0;
+  cVar3 = Str_IsBlankWide();
+  if (cVar3 == '\0') {
+    iVar5 = 0;
     DAT_01959f3c = 1;
-    if (0 < *(int *)(this + 0x154)) {
+    if (0 < (int)(this->base).field_154) {
       do {
-        puVar5 = (undefined4 *)String_AssignFromWide(&param_3,param_2);
-        pbVar8 = (byte *)*puVar5;
-        pbVar9 = *(byte **)(*(int *)(this + 0x150) + iVar4 * 4);
-        if (pbVar9 == (byte *)0x0) {
-          if (pbVar8 == (byte *)0x0) {
-            bVar10 = false;
+        puVar6 = (undefined4 *)String_AssignFromWide(&param_3,param_2);
+        pbVar9 = (byte *)*puVar6;
+        pbVar10 = *(byte **)((int)(this->base).vec_150 + iVar5 * 4);
+        if (pbVar10 == (byte *)0x0) {
+          if (pbVar9 == (byte *)0x0) {
+            bVar11 = false;
           }
           else {
 LAB_008e1955:
-            bVar10 = true;
+            bVar11 = true;
           }
         }
         else {
-          if (pbVar8 == (byte *)0x0) goto LAB_008e1955;
+          if (pbVar9 == (byte *)0x0) goto LAB_008e1955;
           do {
-            bVar1 = *pbVar9;
-            bVar10 = bVar1 < *pbVar8;
-            if (bVar1 != *pbVar8) {
+            bVar1 = *pbVar10;
+            bVar11 = bVar1 < *pbVar9;
+            if (bVar1 != *pbVar9) {
 LAB_008e1949:
-              bVar10 = 1 - bVar10 != (uint)(bVar10 != 0);
+              bVar11 = 1 - bVar11 != (uint)(bVar11 != 0);
               goto LAB_008e1957;
             }
             if (bVar1 == 0) break;
-            bVar1 = pbVar9[1];
-            bVar10 = bVar1 < pbVar8[1];
-            if (bVar1 != pbVar8[1]) goto LAB_008e1949;
+            bVar1 = pbVar10[1];
+            bVar11 = bVar1 < pbVar9[1];
+            if (bVar1 != pbVar9[1]) goto LAB_008e1949;
+            pbVar10 = pbVar10 + 2;
             pbVar9 = pbVar9 + 2;
-            pbVar8 = pbVar8 + 2;
           } while (bVar1 != 0);
-          bVar10 = false;
+          bVar11 = false;
         }
 LAB_008e1957:
-        if ((param_3 != 0) && (LVar6 = InterlockedDecrement((LONG *)(param_3 + -4)), LVar6 == 0)) {
+        if ((param_3 != 0) && (LVar7 = InterlockedDecrement((LONG *)(param_3 + -4)), LVar7 == 0)) {
           Mem_FreeOrRelease(param_3 + -4,DAT_011e86d8);
         }
-        if (!bVar10) {
-          *(bool *)(*(int *)(this + 0x140) + iVar4) =
-               *(char *)(*(int *)(this + 0x140) + iVar4) == '\0';
+        if (!bVar11) {
+          pvVar4 = (this->base).alloc_140;
+          *(bool *)((int)pvVar4 + iVar5) = *(char *)((int)pvVar4 + iVar5) == '\0';
           break;
         }
-        iVar4 = iVar4 + 1;
-      } while (iVar4 < *(int *)(this + 0x154));
+        iVar5 = iVar5 + 1;
+      } while (iVar5 < (int)(this->base).field_154);
     }
-    iVar4 = 0;
-    if (0 < *(int *)(this + 0x164)) {
+    iVar5 = 0;
+    if (0 < (int)(this->base).field_164) {
       do {
-        puVar5 = (undefined4 *)String_AssignFromWide(&param_4,param_2);
-        puVar7 = (undefined4 *)w_InterlockedIncrement(&param_3);
-        pbVar8 = (byte *)*puVar7;
-        pbVar9 = (byte *)*puVar5;
-        if (pbVar8 == (byte *)0x0) {
-          if (pbVar9 == (byte *)0x0) {
-            bVar10 = false;
+        puVar6 = (undefined4 *)String_AssignFromWide(&param_4,param_2);
+        puVar8 = (undefined4 *)w_InterlockedIncrement(&param_3);
+        pbVar9 = (byte *)*puVar8;
+        pbVar10 = (byte *)*puVar6;
+        if (pbVar9 == (byte *)0x0) {
+          if (pbVar10 == (byte *)0x0) {
+            bVar11 = false;
           }
           else {
 LAB_008e1a31:
-            bVar10 = true;
+            bVar11 = true;
           }
         }
         else {
-          if (pbVar9 == (byte *)0x0) goto LAB_008e1a31;
+          if (pbVar10 == (byte *)0x0) goto LAB_008e1a31;
           do {
-            bVar1 = *pbVar8;
-            bVar10 = bVar1 < *pbVar9;
-            if (bVar1 != *pbVar9) {
+            bVar1 = *pbVar9;
+            bVar11 = bVar1 < *pbVar10;
+            if (bVar1 != *pbVar10) {
 LAB_008e1a25:
-              bVar10 = 1 - bVar10 != (uint)(bVar10 != 0);
+              bVar11 = 1 - bVar11 != (uint)(bVar11 != 0);
               goto LAB_008e1a33;
             }
             if (bVar1 == 0) break;
-            bVar1 = pbVar8[1];
-            bVar10 = bVar1 < pbVar9[1];
-            if (bVar1 != pbVar9[1]) goto LAB_008e1a25;
-            pbVar8 = pbVar8 + 2;
+            bVar1 = pbVar9[1];
+            bVar11 = bVar1 < pbVar10[1];
+            if (bVar1 != pbVar10[1]) goto LAB_008e1a25;
             pbVar9 = pbVar9 + 2;
+            pbVar10 = pbVar10 + 2;
           } while (bVar1 != 0);
-          bVar10 = false;
+          bVar11 = false;
         }
 LAB_008e1a33:
-        if ((param_3 != 0) && (LVar6 = InterlockedDecrement((LONG *)(param_3 + -4)), LVar6 == 0)) {
+        if ((param_3 != 0) && (LVar7 = InterlockedDecrement((LONG *)(param_3 + -4)), LVar7 == 0)) {
           Mem_FreeOrRelease(param_3 + -4,DAT_011e86d8);
         }
-        if ((param_4 != 0) && (LVar6 = InterlockedDecrement((LONG *)(param_4 + -4)), LVar6 == 0)) {
+        if ((param_4 != 0) && (LVar7 = InterlockedDecrement((LONG *)(param_4 + -4)), LVar7 == 0)) {
           Mem_FreeOrRelease(param_4 + -4,DAT_011e86d8);
         }
-        if (!bVar10) {
-          *(bool *)(*(int *)(this + 0x148) + iVar4) =
-               *(char *)(*(int *)(this + 0x148) + iVar4) == '\0';
+        if (!bVar11) {
+          pvVar4 = (this->base).alloc_148;
+          *(bool *)((int)pvVar4 + iVar5) = *(char *)((int)pvVar4 + iVar5) == '\0';
           return;
         }
-        iVar4 = iVar4 + 1;
-        if (*(int *)(this + 0x164) <= iVar4) {
+        iVar5 = iVar5 + 1;
+        if ((int)(this->base).field_164 <= iVar5) {
           return;
         }
       } while( true );
     }
   }
   else {
-    iVar4 = *(int *)(this + 0x154);
-    if (iVar4 != *(int *)(this + 0x144)) {
-      if (iVar4 < 1) {
-        Mem_FreeOrRelease(*(undefined4 *)(this + 0x140),DAT_011e86d8);
-        *(undefined4 *)(this + 0x140) = 0;
+    uVar2 = (this->base).field_154;
+    if (uVar2 != (this->base).field_144) {
+      if ((int)uVar2 < 1) {
+        Mem_FreeOrRelease((this->base).alloc_140,DAT_011e86d8);
+        (this->base).alloc_140 = (void *)0x0;
       }
       else {
-        if (*(int *)(this + 0x140) != 0) {
-          Mem_FreeOrRelease(*(int *)(this + 0x140),DAT_011e86d8);
+        pvVar4 = (this->base).alloc_140;
+        if (pvVar4 != (void *)0x0) {
+          Mem_FreeOrRelease(pvVar4,DAT_011e86d8);
         }
-        *(int *)(this + 0x144) = iVar4;
-        uVar3 = std::bad_alloc::ctor_dtor(iVar4,&DAT_011e86e0);
-        *(undefined4 *)(this + 0x140) = uVar3;
+        (this->base).field_144 = uVar2;
+        pvVar4 = (void *)std::bad_alloc::ctor_dtor(uVar2,&DAT_011e86e0);
+        (this->base).alloc_140 = pvVar4;
       }
     }
-    iVar4 = 0;
-    if (0 < *(int *)(this + 0x144)) {
+    iVar5 = 0;
+    if (0 < (int)(this->base).field_144) {
       do {
-        *(undefined1 *)(iVar4 + *(int *)(this + 0x140)) = DAT_01959f3c;
-        iVar4 = iVar4 + 1;
-      } while (iVar4 < *(int *)(this + 0x144));
+        *(undefined1 *)(iVar5 + (int)(this->base).alloc_140) = DAT_01959f3c;
+        iVar5 = iVar5 + 1;
+      } while (iVar5 < (int)(this->base).field_144);
     }
-    iVar4 = *(int *)(this + 0x164);
-    if (iVar4 != *(int *)(this + 0x14c)) {
-      if (iVar4 < 1) {
-        Mem_FreeOrRelease(*(undefined4 *)(this + 0x148),DAT_011e86d8);
-        *(undefined4 *)(this + 0x148) = 0;
+    uVar2 = (this->base).field_164;
+    if (uVar2 != (this->base).field_14c) {
+      if ((int)uVar2 < 1) {
+        Mem_FreeOrRelease((this->base).alloc_148,DAT_011e86d8);
+        (this->base).alloc_148 = (void *)0x0;
       }
       else {
-        if (*(int *)(this + 0x148) != 0) {
-          Mem_FreeOrRelease(*(int *)(this + 0x148),DAT_011e86d8);
+        pvVar4 = (this->base).alloc_148;
+        if (pvVar4 != (void *)0x0) {
+          Mem_FreeOrRelease(pvVar4,DAT_011e86d8);
         }
-        *(int *)(this + 0x14c) = iVar4;
-        uVar3 = std::bad_alloc::ctor_dtor(iVar4,&DAT_011e86e0);
-        *(undefined4 *)(this + 0x148) = uVar3;
+        (this->base).field_14c = uVar2;
+        pvVar4 = (void *)std::bad_alloc::ctor_dtor(uVar2,&DAT_011e86e0);
+        (this->base).alloc_148 = pvVar4;
       }
     }
-    iVar4 = 0;
-    if (0 < *(int *)(this + 0x14c)) {
+    iVar5 = 0;
+    if (0 < (int)(this->base).field_14c) {
       do {
-        *(undefined1 *)(iVar4 + *(int *)(this + 0x148)) = DAT_01959f3c;
-        iVar4 = iVar4 + 1;
-      } while (iVar4 < *(int *)(this + 0x14c));
+        *(undefined1 *)(iVar5 + (int)(this->base).alloc_148) = DAT_01959f3c;
+        iVar5 = iVar5 + 1;
+      } while (iVar5 < (int)(this->base).field_14c);
       return;
     }
   }
@@ -8556,20 +8620,19 @@ LAB_008e1a33:
 int __thiscall sr::VTV::vf60(VTV *this,int *param_2)
 
 {
-  int iVar1;
-  char cVar2;
-  uint uVar3;
-  LONG LVar4;
-  int iVar5;
-  int *piVar6;
+  char cVar1;
+  uint uVar2;
+  LONG LVar3;
+  int iVar4;
+  int *piVar5;
   LONG *lpAddend;
-  uint uVar7;
-  int iVar8;
+  uint uVar6;
+  int iVar7;
   undefined4 local_34;
   int local_30;
   int local_2c;
-  int local_28;
-  int local_24;
+  uint local_28;
+  uint local_24;
   uint local_20;
   undefined1 local_1c [4];
   undefined1 local_18 [4];
@@ -8582,12 +8645,12 @@ int __thiscall sr::VTV::vf60(VTV *this,int *param_2)
   local_4 = 0xffffffff;
   puStack_8 = &LAB_00e65a59;
   local_c = ExceptionList;
-  uVar3 = DAT_01106d90 ^ (uint)(local_1c + -0x28);
+  uVar2 = DAT_01106d90 ^ (uint)(local_1c + -0x28);
   ExceptionList = &local_c;
-  uVar7 = 0;
+  uVar6 = 0;
   local_20 = 0;
   local_34 = (char *)*param_2;
-  iVar8 = 0;
+  iVar7 = 0;
   if (local_34 != (char *)0x0) {
     InterlockedIncrement((LONG *)(local_34 + -4));
   }
@@ -8595,11 +8658,11 @@ int __thiscall sr::VTV::vf60(VTV *this,int *param_2)
   if (1 < *(int *)(local_34 + -4)) {
     std::bad_alloc::ctor_dtor(local_34);
   }
-  String_ToLowerInPlace(uVar3);
-  cVar2 = Str_CompareBytes(&local_34,"j_gun");
-  if (cVar2 == '\0') {
+  String_ToLowerInPlace(uVar2);
+  cVar1 = Str_CompareBytes(&local_34,"j_gun");
+  if (cVar1 == '\0') {
     if ((local_34 != (char *)0x0) &&
-       (LVar4 = InterlockedDecrement((LONG *)(local_34 + -4)), LVar4 == 0)) {
+       (LVar3 = InterlockedDecrement((LONG *)(local_34 + -4)), LVar3 == 0)) {
       Mem_FreeOrRelease(local_34 + -4,DAT_011e86d8);
     }
     ExceptionList = local_c;
@@ -8609,100 +8672,100 @@ int __thiscall sr::VTV::vf60(VTV *this,int *param_2)
   local_10 = Table_GetEntryField_0071eba0();
   local_14 = StringPool_Intern(&local_34);
   if (local_14 != -1) {
-    cVar2 = Slots_GetIfNotSentinel(local_14,&local_30);
-    iVar1 = local_30;
-    if (cVar2 != '\0') {
+    cVar1 = Slots_GetIfNotSentinel(local_14,&local_30);
+    iVar4 = local_30;
+    if (cVar1 != '\0') {
       if (local_34 == (char *)0x0) {
         ExceptionList = local_c;
         return local_30;
       }
-      iVar8 = InterlockedDecrement((LONG *)(local_34 + -4));
+      iVar7 = InterlockedDecrement((LONG *)(local_34 + -4));
       goto joined_r0x008e1e11;
     }
   }
-  iVar1 = *(int *)(this + 0x154);
-  local_28 = *(int *)(this + 0x164);
-  local_24 = iVar1;
-  if (((iVar1 != 0) && (iVar5 = strncmp(local_34,"j_",2), iVar5 == 0)) && (0 < iVar1)) {
+  uVar2 = (this->base).field_154;
+  local_28 = (this->base).field_164;
+  local_24 = uVar2;
+  if (((uVar2 != 0) && (iVar4 = strncmp(local_34,"j_",2), iVar4 == 0)) && (0 < (int)uVar2)) {
     do {
-      local_2c = *(int *)(*(int *)(this + 0x150) + iVar8 * 4);
+      local_2c = *(int *)((int)(this->base).vec_150 + iVar7 * 4);
       if (local_2c != 0) {
         InterlockedIncrement((LONG *)(local_2c + -4));
       }
-      iVar1 = local_2c;
+      iVar4 = local_2c;
       local_4._0_1_ = 1;
-      cVar2 = Str_CompareBytes(&local_34,local_2c);
-      if (cVar2 == '\0') {
+      cVar1 = Str_CompareBytes(&local_34,local_2c);
+      if (cVar1 == '\0') {
         local_4 = (uint)local_4._1_3_ << 8;
-        local_30 = iVar8;
-        if (iVar1 == 0) goto LAB_008e1de1;
-        LVar4 = InterlockedDecrement((LONG *)(iVar1 + -4));
-        if (LVar4 != 0) goto LAB_008e1de1;
+        local_30 = iVar7;
+        if (iVar4 == 0) goto LAB_008e1de1;
+        LVar3 = InterlockedDecrement((LONG *)(iVar4 + -4));
+        if (LVar3 != 0) goto LAB_008e1de1;
         lpAddend = (LONG *)(local_2c + -4);
         goto LAB_008e1ddc;
       }
-      piVar6 = (int *)Table_FindStringEntry_00469d70(local_18,"_blendweight_");
-      uVar7 = uVar7 | 1;
+      piVar5 = (int *)Table_FindStringEntry_00469d70(local_18,"_blendweight_");
+      uVar6 = uVar6 | 1;
       local_4 = CONCAT31(local_4._1_3_,2);
-      local_20 = uVar7;
-      if (*piVar6 == 0) {
+      local_20 = uVar6;
+      if (*piVar5 == 0) {
 LAB_008e1ca6:
         param_2 = (int *)((uint)param_2 & 0xffffff00);
       }
       else {
-        piVar6 = (int *)Wrap_FindStringEntry(local_1c,&local_2c);
-        uVar7 = 3;
+        piVar5 = (int *)Wrap_FindStringEntry(local_1c,&local_2c);
+        uVar6 = 3;
         param_2 = (int *)CONCAT31(param_2._1_3_,1);
-        if (*piVar6 == 0) goto LAB_008e1ca6;
+        if (*piVar5 == 0) goto LAB_008e1ca6;
       }
-      if ((uVar7 & 2) != 0) {
-        uVar7 = uVar7 & 0xfffffffd;
+      if ((uVar6 & 2) != 0) {
+        uVar6 = uVar6 & 0xfffffffd;
         RefBuf_ReleaseMember();
       }
       local_4 = 1;
-      if ((uVar7 & 1) != 0) {
-        uVar7 = uVar7 & 0xfffffffe;
+      if ((uVar6 & 1) != 0) {
+        uVar6 = uVar6 & 0xfffffffe;
         RefBuf_ReleaseMember();
       }
       local_4 = local_4 & 0xffffff00;
       if ((char)param_2 != '\0') {
-        local_30 = iVar8;
+        local_30 = iVar7;
         RefBuf_ReleaseMember();
         goto LAB_008e1de1;
       }
       RefBuf_ReleaseMember();
-      iVar8 = iVar8 + 1;
-    } while (iVar8 < local_24);
+      iVar7 = iVar7 + 1;
+    } while (iVar7 < (int)local_24);
   }
   if (local_28 != 0) {
-    iVar8 = strncmp(local_34,"s_",2);
-    if (iVar8 == 0) {
-      iVar8 = 0;
-      if (0 < local_28) {
+    iVar7 = strncmp(local_34,"s_",2);
+    if (iVar7 == 0) {
+      iVar7 = 0;
+      if (0 < (int)local_28) {
         do {
           w_InterlockedIncrement(&param_2);
-          piVar6 = param_2;
-          cVar2 = Str_CompareBytes(&local_34,param_2);
-          if (cVar2 == '\0') {
-            local_30 = iVar8 + local_24;
-            if (piVar6 != (int *)0x0) {
-              lpAddend = piVar6 + -1;
-              LVar4 = InterlockedDecrement(lpAddend);
-              if (LVar4 == 0) {
+          piVar5 = param_2;
+          cVar1 = Str_CompareBytes(&local_34,param_2);
+          if (cVar1 == '\0') {
+            local_30 = iVar7 + local_24;
+            if (piVar5 != (int *)0x0) {
+              lpAddend = piVar5 + -1;
+              LVar3 = InterlockedDecrement(lpAddend);
+              if (LVar3 == 0) {
 LAB_008e1ddc:
                 Mem_FreeOrRelease(lpAddend,DAT_011e86d8);
               }
             }
             break;
           }
-          if (piVar6 != (int *)0x0) {
-            LVar4 = InterlockedDecrement(piVar6 + -1);
-            if (LVar4 == 0) {
-              Mem_FreeOrRelease(piVar6 + -1,DAT_011e86d8);
+          if (piVar5 != (int *)0x0) {
+            LVar3 = InterlockedDecrement(piVar5 + -1);
+            if (LVar3 == 0) {
+              Mem_FreeOrRelease(piVar5 + -1,DAT_011e86d8);
             }
           }
-          iVar8 = iVar8 + 1;
-        } while (iVar8 < local_28);
+          iVar7 = iVar7 + 1;
+        } while (iVar7 < (int)local_28);
       }
     }
   }
@@ -8710,18 +8773,18 @@ LAB_008e1de1:
   if (local_14 != -1) {
     Class_SetSlotValue(local_14,local_30);
   }
-  iVar1 = local_30;
+  iVar4 = local_30;
   if (local_34 == (char *)0x0) {
     ExceptionList = local_c;
     return local_30;
   }
-  iVar8 = InterlockedDecrement((LONG *)(local_34 + -4));
+  iVar7 = InterlockedDecrement((LONG *)(local_34 + -4));
 joined_r0x008e1e11:
-  if (iVar8 == 0) {
+  if (iVar7 == 0) {
     Mem_FreeOrRelease(local_34 + -4,DAT_011e86d8);
   }
   ExceptionList = local_c;
-  return iVar1;
+  return iVar4;
 }
 
 
@@ -8731,16 +8794,17 @@ joined_r0x008e1e11:
 void __thiscall sr::VTV::vf14(VTV *this)
 
 {
-  int iVar1;
-  OrderFormsrEvent *pOVar2;
-  undefined4 uVar3;
-  int *piVar4;
-  int iVar5;
-  undefined4 uVar6;
+  uint uVar1;
+  int iVar2;
+  OrderFormsrEvent *pOVar3;
+  undefined4 uVar4;
+  int *piVar5;
+  int iVar6;
   undefined4 uVar7;
   undefined4 uVar8;
   undefined4 uVar9;
-  code *pcVar10;
+  undefined4 uVar10;
+  code *pcVar11;
   undefined1 auStack_22 [6];
   undefined1 auStack_1c [4];
   undefined **appuStack_18 [3];
@@ -8752,34 +8816,35 @@ void __thiscall sr::VTV::vf14(VTV *this)
   puStack_8 = &LAB_00e65a8b;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  iVar5 = (&g_HandleTable)[(*(uint *)(this + 0x1c) & 0xffff) * 2];
-  if ((&g_HandleTable_check)[(*(uint *)(this + 0x1c) & 0xffff) * 2] != *(int *)(this + 0x1c)) {
-    iVar5 = 0;
+  uVar1 = *(uint *)&(this->base).base.field_0x1c & 0xffff;
+  iVar6 = (&g_HandleTable)[uVar1 * 2];
+  if ((&g_HandleTable_check)[uVar1 * 2] != *(int *)&(this->base).base.field_0x1c) {
+    iVar6 = 0;
   }
-  (**(code **)(*(int *)this + 0x1e4))(DAT_01106d90 ^ (uint)(auStack_22 + -0x12));
-  if ((*(int *)(iVar5 + 0x100) != DAT_01277b08) || (*(int *)(iVar5 + 0x104) != DAT_01277b0c)) {
-    iVar1 = Handle_ResolveObject();
-    iVar1 = iVar1 + 0x90;
-    pOVar2 = (OrderFormsrEvent *)Mem_AllocWithTlsHeap(0x100,DAT_01942e4c);
-    if (pOVar2 == (OrderFormsrEvent *)0x0) {
+  (**(code **)(*(int *)&(this->base).base + 0x1e4))(DAT_01106d90 ^ (uint)(auStack_22 + -0x12));
+  if ((*(int *)(iVar6 + 0x100) != DAT_01277b08) || (*(int *)(iVar6 + 0x104) != DAT_01277b0c)) {
+    iVar2 = Handle_ResolveObject();
+    iVar2 = iVar2 + 0x90;
+    pOVar3 = (OrderFormsrEvent *)Mem_AllocWithTlsHeap(0x100,DAT_01942e4c);
+    if (pOVar3 == (OrderFormsrEvent *)0x0) {
       std::exception::exception((exception *)appuStack_18,&PTR_s_bad_allocation_0110581c,1);
       appuStack_18[0] = std::bad_alloc::vftable;
                     /* WARNING: Subroutine does not return */
       _CxxThrowException(appuStack_18,(ThrowInfo *)&DAT_01050758);
     }
-    pcVar10 = Entity_CloneFromTemplate;
+    pcVar11 = Entity_CloneFromTemplate;
+    uVar10 = 0;
     uVar9 = 0;
     uVar8 = 0;
-    uVar7 = 0;
-    uVar6 = 3;
+    uVar7 = 3;
     uStack_4 = 0;
-    uVar3 = Havok_RayCastClosestHit(auStack_1c);
-    piVar4 = (int *)OrderFormsrEvent::ctor_dtor
-                              (pOVar2,iVar5 + 0x100,uVar3,uVar6,uVar7,iVar1,uVar8,uVar9,pcVar10);
-    piVar4[0x21] = *(int *)(this + 0x80);
+    uVar4 = Havok_RayCastClosestHit(auStack_1c);
+    piVar5 = (int *)OrderFormsrEvent::ctor_dtor
+                              (pOVar3,iVar6 + 0x100,uVar4,uVar7,uVar8,iVar2,uVar9,uVar10,pcVar11);
+    piVar5[0x21] = *(int *)&(this->base).base.field_0x80;
     uStack_4 = 0xffffffff;
-    (**(code **)(*piVar4 + 0x20))(this,this,0,0);
-    (**(code **)(*piVar4 + 8))();
+    (**(code **)(*piVar5 + 0x20))(this,this,0,0);
+    (**(code **)(*piVar5 + 8))();
   }
   Adept::Entity::vf14((Entity *)this);
   ExceptionList = local_c;
@@ -8813,8 +8878,8 @@ void __thiscall sr::VTV::vf15(VTV *this)
   puStack_8 = &LAB_00e65abb;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  if ((*(uint *)(this + 0x28) >> 3 & 1) == 0) {
-    (**(code **)(*(int *)this + 0x1e4))(DAT_01106d90 ^ (uint)(auStack_12 + -0x12));
+  if ((*(uint *)&(this->base).base.field_0x28 >> 3 & 1) == 0) {
+    (**(code **)(*(int *)&(this->base).base + 0x1e4))(DAT_01106d90 ^ (uint)(auStack_12 + -0x12));
     iVar1 = Table_GetEntryField_0071eba0();
     if ((*(char *)(DAT_01279074 + 0x10d) != '\0') &&
        ((*(int *)(iVar1 + 0x100) != DAT_01277b08 || (*(int *)(iVar1 + 0x104) != DAT_01277b0c)))) {
@@ -8837,9 +8902,9 @@ void __thiscall sr::VTV::vf15(VTV *this)
         ;
       }
       iVar1 = *piVar5;
-      piVar5[0x21] = *(int *)(this + 0x80);
+      piVar5[0x21] = *(int *)&(this->base).base.field_0x80;
       uStack_4 = 0xffffffff;
-      uVar4 = (**(code **)(*(int *)this + 0x98))(0,0,0,0,0,0,0,0);
+      uVar4 = (**(code **)(*(int *)&(this->base).base + 0x98))(0,0,0,0,0,0,0,0);
       (**(code **)(iVar1 + 0x18))(uVar4);
       (**(code **)(*piVar5 + 8))();
     }
@@ -8885,32 +8950,32 @@ void __thiscall sr::Biped::vf76(Biped *this)
   puStack_8 = &LAB_00e65aeb;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  uVar4 = *(uint *)&this->field_0x1c & 0xffff;
+  uVar4 = *(uint *)&(this->base).base.field_0x1c & 0xffff;
   iVar9 = (&g_HandleTable)[uVar4 * 2];
-  if ((&g_HandleTable_check)[uVar4 * 2] != *(int *)&this->field_0x1c) {
+  if ((&g_HandleTable_check)[uVar4 * 2] != *(int *)&(this->base).base.field_0x1c) {
     iVar9 = 0;
   }
-  if ((this->pv_284).field_0x4 == '\0') {
-    uVar4 = (this->pv_284).a;
-    uVar2 = (this->pv_284).b;
+  if ((this->base).byte_288 == 0) {
+    uVar4 = (this->base).mask_284;
+    uVar2 = (this->base).mask_298;
     local_28 = (float)(~uVar4 & uVar2 | ~uVar2 & uVar4);
   }
   else {
-    Ordinal_5020((this->pv_284).blobA,(this->pv_284).blobB,&local_20,
+    Ordinal_5020((this->base).vec_290,(this->base).field_294,&local_20,
                  DAT_01106d90 ^ (uint)(appuStack_1c + -7));
     local_28 = local_20;
   }
   local_28 = SUB84((double)local_28,0);
-  fVar10 = (float10)(**(code **)(*(int *)this + 0x1dc))(iVar9);
+  fVar10 = (float10)(**(code **)(*(int *)&(this->base).base + 0x1dc))(iVar9);
   if (fVar10 < (float10)(double)CONCAT44(local_28,unaff_EBX)) {
-    fVar10 = (float10)(**(code **)(*(int *)this + 0x1dc))(iVar9);
+    fVar10 = (float10)(**(code **)(*(int *)&(this->base).base + 0x1dc))(iVar9);
     fVar1 = (float)fVar10;
-    if ((this->pv_284).field_0x4 == '\0') {
-      uVar4 = (this->pv_284).a;
-      (this->pv_284).b = ~uVar4 & (uint)fVar1 | ~(uint)fVar1 & uVar4;
+    if ((this->base).byte_288 == 0) {
+      uVar4 = (this->base).mask_284;
+      (this->base).mask_298 = ~uVar4 & (uint)fVar1 | ~(uint)fVar1 & uVar4;
     }
     else {
-      Ordinal_5021((this->pv_284).blobA,(this->pv_284).blobB,fVar1);
+      Ordinal_5021((this->base).vec_290,(this->base).field_294,fVar1);
     }
   }
   if ((*(char *)(DAT_01279074 + 0x10d) != '\0') ||
@@ -8919,11 +8984,11 @@ void __thiscall sr::Biped::vf76(Biped *this)
       (**(code **)(*DAT_0127905c + 0xf4))(this,1);
     }
     if (*(char *)(iVar9 + 0x90) != '\0') {
-      if (*(int *)&this->field_0x78 == 1) {
-        (**(code **)(*(int *)this + 0xdc))(2,0);
+      if (*(int *)&(this->base).base.field_0x78 == 1) {
+        (**(code **)(*(int *)&(this->base).base + 0xdc))(2,0);
       }
-      this->field_0x340 = 1;
-      *(undefined4 *)&this->field_0xa8 = *(undefined4 *)(iVar9 + 0xa8);
+      (this->base).byte_340 = 1;
+      (this->base).field_a8 = *(uint *)(iVar9 + 0xa8);
     }
   }
   if ((*(int *)(iVar9 + 0xf8) != DAT_01277b08) || (*(int *)(iVar9 + 0xfc) != DAT_01277b0c)) {
@@ -8947,17 +9012,17 @@ void __thiscall sr::Biped::vf76(Biped *this)
                               (pOVar6,iVar9 + 0xf8,uVar7,uVar11,uVar12,iVar5,uVar13,uVar14,pcVar15);
     iVar9 = *piVar8;
     puStack_8 = (undefined1 *)0xffffffff;
-    uVar7 = (**(code **)(*(int *)this + 0x98))(this,this,0,0,0,0,0,0);
+    uVar7 = (**(code **)(*(int *)&(this->base).base + 0x98))(this,this,0,0,0,0,0,0);
     (**(code **)(iVar9 + 0x18))(uVar7);
-    piVar8[0x21] = *(int *)&this->field_0x80;
+    piVar8[0x21] = *(int *)&(this->base).base.field_0x80;
     (**(code **)(*piVar8 + 8))();
   }
-  uVar4 = *(uint *)&this->field_0x238 & 0xffff;
-  if (((&g_HandleTable_check)[uVar4 * 2] == *(int *)&this->field_0x238) &&
+  uVar4 = (this->base).hRef_238 & 0xffff;
+  if (((&g_HandleTable_check)[uVar4 * 2] == (this->base).hRef_238) &&
      ((&g_HandleTable)[uVar4 * 2] != 0)) {
     AnimState_Update(4);
   }
-  iVar9 = (**(code **)(*(int *)this + 0x20))();
+  iVar9 = (**(code **)(*(int *)&(this->base).base + 0x20))();
   if ((iVar9 != 0) && (DAT_01942c1c != (int *)0x0)) {
     (**(code **)(*DAT_01942c1c + 0x6c))(iVar9);
   }
@@ -8985,7 +9050,7 @@ void __thiscall sr::Biped::vf83(Biped *this)
   undefined4 uVar11;
   undefined4 uVar12;
   undefined4 uVar13;
-  undefined1 *puVar14;
+  byte *pbVar14;
   undefined4 uVar15;
   code *pcVar16;
   undefined1 auStack_30 [4];
@@ -9002,10 +9067,10 @@ void __thiscall sr::Biped::vf83(Biped *this)
   local_c = ExceptionList;
   pvVar3 = (void *)(DAT_01106d90 ^ (uint)(auStack_30 + 4));
   ExceptionList = &local_c;
-  uVar4 = *(uint *)&this->field_0x1c & 0xffff;
+  uVar4 = *(uint *)&(this->base).base.field_0x1c & 0xffff;
   local_14 = (&g_HandleTable)[uVar4 * 2];
   local_10 = (&g_HandleTable_check)[uVar4 * 2];
-  if (local_10 == *(int *)&this->field_0x1c) {
+  if (local_10 == *(int *)&(this->base).base.field_0x1c) {
     iVar9 = local_14;
   }
   else {
@@ -9014,22 +9079,22 @@ void __thiscall sr::Biped::vf83(Biped *this)
   if (*(float *)(iVar9 + 0x118) != 0.0) {
     if ((*(char *)(iVar9 + 0x8d) == '\0') ||
        (fVar10 = (float10)Prop_ReadFloat0x284(), (float10)*(float *)(iVar9 + 0xa4) < fVar10)) {
-      if ((this->pv_284).field_0x4 == '\0') {
-        uVar4 = (this->pv_284).a;
-        uVar1 = (this->pv_284).b;
+      if ((this->base).byte_288 == 0) {
+        uVar4 = (this->base).mask_284;
+        uVar1 = (this->base).mask_298;
         local_1c = (OrderFormsrEvent *)(~uVar4 & uVar1 | ~uVar1 & uVar4);
       }
       else {
-        Ordinal_5020((this->pv_284).blobA,(this->pv_284).blobB,&local_1c);
+        Ordinal_5020((this->base).vec_290,(this->base).field_294,&local_1c);
       }
       if ((float)local_1c <= *(float *)(iVar9 + 0x118)) {
-        puVar14 = &this->field_0x308;
+        pbVar14 = &(this->base).byte_308;
         iVar5 = HandleTable_Lookup2();
         if (iVar5 != 0) {
           ExceptionList = local_c;
           return;
         }
-        if (*puVar14 != '\0') {
+        if (*pbVar14 != 0) {
           ExceptionList = local_c;
           return;
         }
@@ -9052,12 +9117,12 @@ void __thiscall sr::Biped::vf83(Biped *this)
           uVar11 = 3;
           uVar7 = Havok_RayCastClosestHit(auStack_18);
           piVar8 = (int *)OrderFormsrEvent::ctor_dtor
-                                    (pOVar6,iVar9 + 0x120,uVar7,uVar11,uVar12,uVar13,puVar14,uVar15,
+                                    (pOVar6,iVar9 + 0x120,uVar7,uVar11,uVar12,uVar13,pbVar14,uVar15,
                                      pcVar16);
         }
         iVar9 = *piVar8;
         uStack_4 = 0xffffffff;
-        uVar7 = (**(code **)(*(int *)this + 0x98))(this,this,0,0,0,0,1,0);
+        uVar7 = (**(code **)(*(int *)&(this->base).base + 0x98))(this,this,0,0,0,0,1,0);
         (**(code **)(iVar9 + 0x18))(uVar7);
         (**(code **)(*piVar8 + 8))();
         ExceptionList = pvVar3;
@@ -9149,7 +9214,8 @@ void __thiscall sr::VTV::vf4D(VTV *this,char param_2)
 {
   int *piVar1;
   char cVar2;
-  int iVar3;
+  uint uVar3;
+  int iVar4;
   undefined1 auStack_16 [10];
   void *local_c;
   undefined1 *puStack_8;
@@ -9158,10 +9224,11 @@ void __thiscall sr::VTV::vf4D(VTV *this,char param_2)
   local_4 = 0xffffffff;
   puStack_8 = &LAB_00e65b48;
   local_c = ExceptionList;
-  piVar1 = (int *)(&g_HandleTable)[(*(uint *)(this + 0xa0) & 0xffff) * 2];
-  if (((&g_HandleTable_check)[(*(uint *)(this + 0xa0) & 0xffff) * 2] != *(int *)(this + 0xa0)) ||
+  uVar3 = *(uint *)&(this->base).base.field_0xa0 & 0xffff;
+  piVar1 = (int *)(&g_HandleTable)[uVar3 * 2];
+  if (((&g_HandleTable_check)[uVar3 * 2] != *(int *)&(this->base).base.field_0xa0) ||
      (piVar1 == (int *)0x0)) {
-    this[0x347] = (VTV)0x1;
+    (this->base).byte_347 = 1;
     return;
   }
   ExceptionList = &local_c;
@@ -9179,8 +9246,8 @@ void __thiscall sr::VTV::vf4D(VTV *this,char param_2)
     }
   }
   else if ((char)piVar1[0xf] == '\0') {
-    iVar3 = Handle_ResolveObject();
-    Mat3x4_CopyFromBlock(iVar3 + 0x90);
+    iVar4 = Handle_ResolveObject();
+    Mat3x4_CopyFromBlock(iVar4 + 0x90);
     *(undefined1 *)(piVar1 + 0xf) = 1;
     if (((char)piVar1[7] != '\0') &&
        (Obj_ReleaseOptionalHandle(), *(char *)((int)piVar1 + 0x1d) == '\0')) {
@@ -9313,17 +9380,19 @@ undefined4 * std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 param_2,und
 void __thiscall sr::VTV::vf2A(VTV *this)
 
 {
-  int iVar1;
+  uint uVar1;
+  int iVar2;
   
-  iVar1 = (&g_HandleTable)[(*(uint *)(this + 0x1c) & 0xffff) * 2];
-  if ((&g_HandleTable_check)[(*(uint *)(this + 0x1c) & 0xffff) * 2] != *(int *)(this + 0x1c)) {
-    iVar1 = 0;
+  uVar1 = *(uint *)&(this->base).base.field_0x1c & 0xffff;
+  iVar2 = (&g_HandleTable)[uVar1 * 2];
+  if ((&g_HandleTable_check)[uVar1 * 2] != *(int *)&(this->base).base.field_0x1c) {
+    iVar2 = 0;
   }
-  if ((*(int *)(iVar1 + 0xe0) != DAT_01277b08) || (*(int *)(iVar1 + 0xe4) != DAT_01277b0c)) {
-    this[0x345] = (VTV)0x0;
+  if ((*(int *)(iVar2 + 0xe0) != DAT_01277b08) || (*(int *)(iVar2 + 0xe4) != DAT_01277b0c)) {
+    (this->base).byte_345 = 0;
     Order_CreateFormsrEventOnce();
-    if (*(int *)(this + 0x78) == 1) {
-      (**(code **)(*(int *)this + 0xdc))(3,0);
+    if (*(int *)&(this->base).base.field_0x78 == 1) {
+      (**(code **)(*(int *)&(this->base).base + 0xdc))(3,0);
     }
   }
   return;
@@ -9336,44 +9405,43 @@ void __thiscall sr::VTV::vf2A(VTV *this)
 void __thiscall sr::Biped::vf03(Biped *this,undefined4 param_2)
 
 {
-  undefined4 uVar1;
-  char cVar2;
-  uint uVar3;
+  char cVar1;
+  uint uVar2;
+  int iVar3;
   int iVar4;
-  int iVar5;
   
   Adept::Entity::vf03((Entity *)this,param_2);
-  uVar3 = *(uint *)&this->field_0x1c & 0xffff;
-  iVar5 = (&g_HandleTable)[uVar3 * 2];
-  if ((&g_HandleTable_check)[uVar3 * 2] != *(int *)&this->field_0x1c) {
-    iVar5 = 0;
+  uVar2 = *(uint *)&(this->base).base.field_0x1c & 0xffff;
+  iVar4 = (&g_HandleTable)[uVar2 * 2];
+  if ((&g_HandleTable_check)[uVar2 * 2] != *(int *)&(this->base).base.field_0x1c) {
+    iVar4 = 0;
   }
   Cache_ReclaimStaleNodes();
-  iVar4 = Cache_FindNextEntry();
-  while (iVar4 != 0) {
+  iVar3 = Cache_FindNextEntry();
+  while (iVar3 != 0) {
     Pool_ReleaseNodes();
-    cVar2 = Stub_ReturnTrue2();
-    if ((cVar2 != '\0') && (*(int *)&this->field_0x78 == 1)) {
-      (**(code **)(*(int *)this + 0xdc))(2,0);
+    cVar1 = Stub_ReturnTrue2();
+    if ((cVar1 != '\0') && (*(int *)&(this->base).base.field_0x78 == 1)) {
+      (**(code **)(*(int *)&(this->base).base + 0xdc))(2,0);
     }
-    iVar4 = Cache_FindNextEntry();
+    iVar3 = Cache_FindNextEntry();
   }
-  if (*(char *)(iVar5 + 0x88) != '\0') {
-    if (*(int *)&this->field_0x78 == 1) {
-      (**(code **)(*(int *)this + 0xdc))(2,0);
+  if (*(char *)(iVar4 + 0x88) != '\0') {
+    if (*(int *)&(this->base).base.field_0x78 == 1) {
+      (**(code **)(*(int *)&(this->base).base + 0xdc))(2,0);
     }
-    uVar1 = *(undefined4 *)(iVar5 + 0x94);
-    this->field_0x341 = 1;
-    *(undefined4 *)&this->field_0xa8 = uVar1;
+    uVar2 = *(uint *)(iVar4 + 0x94);
+    (this->base).byte_341 = 1;
+    (this->base).field_a8 = uVar2;
   }
-  uVar3 = *(uint *)&this->field_0x238 & 0xffff;
-  if ((((&g_HandleTable_check)[uVar3 * 2] == *(int *)&this->field_0x238) &&
-      ((&g_HandleTable)[uVar3 * 2] != 0)) && (*(int *)&this->field_0x78 == 1)) {
-    (**(code **)(*(int *)this + 0xdc))(2,0);
+  uVar2 = (this->base).hRef_238 & 0xffff;
+  if ((((&g_HandleTable_check)[uVar2 * 2] == (this->base).hRef_238) &&
+      ((&g_HandleTable)[uVar2 * 2] != 0)) && (*(int *)&(this->base).base.field_0x78 == 1)) {
+    (**(code **)(*(int *)&(this->base).base + 0xdc))(2,0);
   }
-  if (((*(int *)(iVar5 + 0xe0) != DAT_01277b08) || (*(int *)(iVar5 + 0xe4) != DAT_01277b0c)) &&
-     (*(int *)&this->field_0x78 == 1)) {
-    (**(code **)(*(int *)this + 0xdc))(3,0);
+  if (((*(int *)(iVar4 + 0xe0) != DAT_01277b08) || (*(int *)(iVar4 + 0xe4) != DAT_01277b0c)) &&
+     (*(int *)&(this->base).base.field_0x78 == 1)) {
+    (**(code **)(*(int *)&(this->base).base + 0xdc))(3,0);
   }
   return;
 }
@@ -9399,9 +9467,9 @@ undefined4 __thiscall sr::VTV::vf2E(VTV *this,undefined4 param_2,undefined4 para
   local_14 = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_22 + -0xe);
   ExceptionList = &local_14;
-  uVar1 = *(uint *)(this + 0x28);
+  uVar1 = *(uint *)&(this->base).base.field_0x28;
   uVar3 = Adept::Entity::vf2E((Entity *)this,param_2,param_3);
-  if (((uVar1 >> 2 & 1) != 0) && (this[0x343] == (VTV)0x0)) {
+  if (((uVar1 >> 2 & 1) != 0) && ((this->base).byte_343 == 0)) {
     Sync_ResetEventAndEnter(uVar2);
     local_c = 0;
     Cache_ReclaimStaleNodes();
@@ -9467,7 +9535,7 @@ void Physics_CollectBodyPairs(int param_1)
 
 // 008e30f0  sr::Biped::vf1C
 
-void __thiscall sr::Biped::vf1C(void)
+void __thiscall sr::Biped::vf1C(Biped *this)
 
 {
   int iVar1;
@@ -9480,7 +9548,7 @@ void __thiscall sr::Biped::vf1C(void)
   puStack_10 = &LAB_00e65ba8;
   local_14 = ExceptionList;
   ExceptionList = &local_14;
-  Havok::Collidable::vf1C(DAT_01106d90 ^ (uint)(auStack_22 + -6));
+  Havok::Collidable::vf1C((Collidable *)this,DAT_01106d90 ^ (uint)(auStack_22 + -6));
   Sync_ResetEventAndEnter();
   local_c = 0;
   Cache_ReclaimStaleNodes();
@@ -9500,7 +9568,7 @@ void __thiscall sr::Biped::vf1C(void)
 
 // 008e31b0  sr::Biped::vf1B
 
-void __thiscall sr::Biped::vf1B(void)
+void __thiscall sr::Biped::vf1B(Biped *this)
 
 {
   int iVar1;
@@ -9513,7 +9581,7 @@ void __thiscall sr::Biped::vf1B(void)
   puStack_10 = &LAB_00e65bd8;
   local_14 = ExceptionList;
   ExceptionList = &local_14;
-  Havok::Collidable::vf1B(DAT_01106d90 ^ (uint)(auStack_22 + -6));
+  Havok::Collidable::vf1B((Collidable *)this,DAT_01106d90 ^ (uint)(auStack_22 + -6));
   Sync_ResetEventAndEnter();
   local_c = 0;
   Cache_ReclaimStaleNodes();
@@ -9536,26 +9604,25 @@ void __thiscall sr::Biped::vf1B(void)
 /* WARNING: Function: __alloca_probe replaced with injection: alloca_probe */
 
 void __thiscall
-sr::VTV::vf6E(VTV *this,undefined4 param_2,undefined4 param_3,int param_4,undefined4 param_5,
-             uint param_6)
+sr::VTV::vf6E(VTV *this,uint param_2,uint param_3,uint param_4,uint param_5,uint param_6)
 
 {
-  VTV *pVVar1;
-  uint uVar2;
-  int iVar3;
-  OrderFormsrEvent *pOVar4;
-  undefined4 uVar5;
-  int *piVar6;
-  undefined4 uVar7;
+  uint *puVar1;
+  uint *puVar2;
+  uint uVar3;
+  int iVar4;
+  OrderFormsrEvent *pOVar5;
+  undefined4 uVar6;
+  int *piVar7;
   undefined4 uVar8;
   undefined4 uVar9;
   undefined4 uVar10;
-  code *pcVar11;
+  undefined4 uVar11;
+  code *pcVar12;
   undefined1 local_6630 [2];
   undefined1 auStack_662e [2];
   OrderFormsrEvent *local_662c;
-  undefined **local_6628;
-  void *local_6624;
+  ParamErrorBase local_6628 [12];
   uint local_10;
   void *local_c;
   undefined1 *puStack_8;
@@ -9565,68 +9632,70 @@ sr::VTV::vf6E(VTV *this,undefined4 param_2,undefined4 param_3,int param_4,undefi
   puStack_8 = &LAB_00e65c19;
   local_c = ExceptionList;
   local_10 = DAT_01106d90 ^ (uint)local_6630;
-  uVar2 = DAT_01106d90 ^ (uint)(local_6630 + -0x10);
+  uVar3 = DAT_01106d90 ^ (uint)(local_6630 + -0x10);
   ExceptionList = &local_c;
-  if (*(uint *)(this + 0x2f0) < param_6) {
-    *(undefined4 *)(this + 0x2e0) = param_2;
-    *(undefined4 *)(this + 0x2e4) = param_3;
-    pVVar1 = this + 0x2e8;
-    *(int *)pVVar1 = param_4;
-    *(undefined4 *)(this + 0x2ec) = param_5;
-    *(uint *)(this + 0x2f0) = param_6;
-    if (this[0x2d8] != (VTV)0x0) {
-      Handle_ResetAndNotifyTarget(uVar2);
+  if ((this->base).field_2f0 < param_6) {
+    (this->base).field_2e0 = param_2;
+    (this->base).field_2e4 = param_3;
+    puVar1 = &(this->base).field_2e0;
+    puVar2 = &(this->base).field_2e8;
+    *puVar2 = param_4;
+    (this->base).field_2ec = param_5;
+    (this->base).field_2f0 = param_6;
+    if ((this->base).byte_2d8 != 0) {
+      Handle_ResetAndNotifyTarget(uVar3);
     }
-    this[0x2d8] = (VTV)0x1;
-    if ((*(int *)pVVar1 != DAT_01277b08) || (*(int *)(this + 0x2ec) != DAT_01277b0c)) {
-      Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)&local_6628);
+    (this->base).byte_2d8 = 1;
+    if ((*puVar2 != DAT_01277b08) || ((this->base).field_2ec != DAT_01277b0c)) {
+      Connect::ParamErrorBase::ctor_dtor(local_6628);
       local_4 = 0;
-      iVar3 = Stream_SerializeRecord(0,pVVar1,&local_6628,4,DAT_01959d18);
+      iVar4 = Stream_SerializeRecord(0,puVar2,local_6628,4,DAT_01959d18);
       Obj_SetIdDerivedField(this);
       Audio_SetActiveState(1);
-      if (iVar3 == 0) {
-        *(undefined4 *)(this + 0x2dc) = 0;
+      if (iVar4 == 0) {
+        (this->base).hRef_2dc = 0;
       }
       else {
-        *(undefined4 *)(this + 0x2dc) = *(undefined4 *)(iVar3 + 4);
+        (this->base).hRef_2dc = *(uint *)(iVar4 + 4);
       }
-      this[0x342] = (VTV)0x1;
+      (this->base).byte_342 = 1;
       local_4 = 0xffffffff;
-      local_6628 = Connect::ParamErrorBase::vftable;
-      if (local_6624 != (void *)0x0) {
-        _eh_vector_destructor_iterator_(local_6624,4,*(int *)((int)local_6624 + -4),StrBuf_Release);
-        Mem_FreeOrRelease((int)local_6624 + -4,DAT_011e86d8);
+      local_6628[0].vftable = Connect::ParamErrorBase::vftable;
+      if (local_6628[0].field_04 != (void *)0x0) {
+        _eh_vector_destructor_iterator_
+                  (local_6628[0].field_04,4,*(int *)((int)local_6628[0].field_04 + -4),
+                   StrBuf_Release);
+        Mem_FreeOrRelease((int)local_6628[0].field_04 + -4,DAT_011e86d8);
       }
     }
-    if ((*(int *)(this + 0x2e0) != DAT_01277b08) || (*(int *)(this + 0x2e4) != DAT_01277b0c)) {
-      iVar3 = Handle_ResolveObject();
-      iVar3 = iVar3 + 0x90;
-      pOVar4 = (OrderFormsrEvent *)std::bad_alloc::ctor_dtor(0x100);
+    if ((*puVar1 != DAT_01277b08) || ((this->base).field_2e4 != DAT_01277b0c)) {
+      iVar4 = Handle_ResolveObject();
+      iVar4 = iVar4 + 0x90;
+      pOVar5 = (OrderFormsrEvent *)std::bad_alloc::ctor_dtor(0x100);
       local_4 = 1;
-      local_662c = pOVar4;
-      if (pOVar4 == (OrderFormsrEvent *)0x0) {
-        piVar6 = (int *)0x0;
+      local_662c = pOVar5;
+      if (pOVar5 == (OrderFormsrEvent *)0x0) {
+        piVar7 = (int *)0x0;
       }
       else {
-        pcVar11 = Entity_CloneFromTemplate;
+        pcVar12 = Entity_CloneFromTemplate;
+        uVar11 = 0;
         uVar10 = 0;
         uVar9 = 0;
-        uVar8 = 0;
-        uVar7 = 3;
-        uVar5 = Havok_RayCastClosestHit(local_6630);
-        piVar6 = (int *)OrderFormsrEvent::ctor_dtor
-                                  (pOVar4,this + 0x2e0,uVar5,uVar7,uVar8,iVar3,uVar9,uVar10,pcVar11)
-        ;
+        uVar8 = 3;
+        uVar6 = Havok_RayCastClosestHit(local_6630);
+        piVar7 = (int *)OrderFormsrEvent::ctor_dtor
+                                  (pOVar5,puVar1,uVar6,uVar8,uVar9,iVar4,uVar10,uVar11,pcVar12);
       }
-      iVar3 = *piVar6;
+      iVar4 = *piVar7;
       local_4 = 0xffffffff;
-      uVar5 = (**(code **)(*(int *)this + 0x98))(this,this,0,0,0,0,1,0);
-      (**(code **)(iVar3 + 0x18))(uVar5);
-      piVar6[0x21] = *(int *)(this + 0x80);
-      (**(code **)(*piVar6 + 8))();
+      uVar6 = (**(code **)(*(int *)&(this->base).base + 0x98))(this,this,0,0,0,0,1,0);
+      (**(code **)(iVar4 + 0x18))(uVar6);
+      piVar7[0x21] = *(int *)&(this->base).base.field_0x80;
+      (**(code **)(*piVar7 + 8))();
     }
   }
-  (**(code **)(*(int *)this + 0x1e0))();
+  (**(code **)(*(int *)&(this->base).base + 0x1e0))();
   ExceptionList = local_c;
   __security_check_cookie(local_10 ^ (uint)local_6630);
   return;
@@ -9640,20 +9709,22 @@ void __thiscall sr::VTV::vf75(VTV *this)
 
 {
   undefined2 uVar1;
-  char cVar2;
-  int iVar3;
-  OrderFormsrEvent *pOVar4;
-  undefined4 uVar5;
-  int *piVar6;
-  OrderFormsrEvent *pOVar7;
-  undefined4 uVar8;
-  undefined4 uVar9;
+  uint uVar2;
+  char cVar3;
+  uint uVar4;
+  int iVar5;
+  OrderFormsrEvent *pOVar6;
+  undefined4 uVar7;
+  int *piVar8;
+  OrderFormsrEvent *pOVar9;
   undefined4 uVar10;
   undefined4 uVar11;
-  code *pcVar12;
+  undefined4 uVar12;
+  undefined4 uVar13;
+  code *pcVar14;
   undefined4 local_34;
   OrderFormsrEvent *local_30;
-  int local_2c;
+  uint local_2c;
   undefined1 auStack_28 [4];
   undefined **appuStack_24 [3];
   undefined1 auStack_18 [4];
@@ -9667,87 +9738,90 @@ void __thiscall sr::VTV::vf75(VTV *this)
   puStack_8 = &LAB_00e65c5b;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  local_30 = (OrderFormsrEvent *)(&g_HandleTable)[(*(uint *)(this + 0x1c) & 0xffff) * 2];
-  local_2c = (&g_HandleTable_check)[(*(uint *)(this + 0x1c) & 0xffff) * 2];
-  if (local_2c == *(int *)(this + 0x1c)) {
-    pOVar7 = local_30;
+  uVar4 = *(uint *)&(this->base).base.field_0x1c & 0xffff;
+  local_30 = (OrderFormsrEvent *)(&g_HandleTable)[uVar4 * 2];
+  local_2c = (&g_HandleTable_check)[uVar4 * 2];
+  if (local_2c == *(int *)&(this->base).base.field_0x1c) {
+    pOVar9 = local_30;
   }
   else {
-    pOVar7 = (OrderFormsrEvent *)0x0;
+    pOVar9 = (OrderFormsrEvent *)0x0;
   }
-  if (this[0x288] == (VTV)0x0) {
-    local_34 = (OrderFormsrEvent *)
-               (~*(uint *)(this + 0x284) & *(uint *)(this + 0x298) |
-               ~*(uint *)(this + 0x298) & *(uint *)(this + 0x284));
+  if ((this->base).byte_288 == 0) {
+    uVar4 = (this->base).mask_284;
+    uVar2 = (this->base).mask_298;
+    local_34 = (OrderFormsrEvent *)(~uVar4 & uVar2 | ~uVar2 & uVar4);
     local_30 = local_34;
   }
   else {
-    Ordinal_5020(*(undefined4 *)(this + 0x290),*(undefined4 *)(this + 0x294),&local_34,
+    Ordinal_5020((this->base).vec_290,(this->base).field_294,&local_34,
                  DAT_01106d90 ^ (uint)(auStack_28 + -0x1c));
   }
-  pOVar4 = *(OrderFormsrEvent **)(pOVar7 + 0xa4);
-  if ((float)pOVar4 < (float)local_34) {
-    local_30 = pOVar4;
-    if (this[0x288] == (VTV)0x0) {
-      *(uint *)(this + 0x298) =
-           ~*(uint *)(this + 0x284) & (uint)pOVar4 | ~(uint)pOVar4 & *(uint *)(this + 0x284);
+  pOVar6 = (OrderFormsrEvent *)(pOVar9->base).field_9c[2];
+  if ((float)pOVar6 < (float)local_34) {
+    local_30 = pOVar6;
+    if ((this->base).byte_288 == 0) {
+      uVar4 = (this->base).mask_284;
+      (this->base).mask_298 = ~uVar4 & (uint)pOVar6 | ~(uint)pOVar6 & uVar4;
     }
     else {
-      Ordinal_5021(*(undefined4 *)(this + 0x290),*(undefined4 *)(this + 0x294),pOVar4);
+      Ordinal_5021((this->base).vec_290,(this->base).field_294,pOVar6);
     }
   }
-  (**(code **)(*(int *)this + 0x228))();
+  (**(code **)(*(int *)&(this->base).base + 0x228))();
   Handle_ResetAndNotifyTarget();
-  (**(code **)(*(int *)this + 0x1e0))();
-  uVar1 = *(undefined2 *)(this + 4);
-  *(undefined8 *)(this + 0x2f8) = *(undefined8 *)(DAT_0126deec + 0x30);
-  iVar3 = DAT_01279278;
+  (**(code **)(*(int *)&(this->base).base + 0x1e0))();
+  uVar1 = *(undefined2 *)&(this->base).base.field_0x4;
+  (this->base).field_2f8 = *(double *)(DAT_0126deec + 0x30);
+  iVar5 = DAT_01279278;
   *(undefined4 *)(DAT_01279278 + 4) = 9;
-  *(undefined4 *)(iVar3 + 8) = 0;
-  *(undefined4 *)(iVar3 + 0xc) = 0;
-  *(undefined2 *)(iVar3 + 0x10) = uVar1;
-  EventDispatcher_Broadcast(iVar3,DAT_01279268);
+  *(undefined4 *)(iVar5 + 8) = 0;
+  *(undefined4 *)(iVar5 + 0xc) = 0;
+  *(undefined2 *)(iVar5 + 0x10) = uVar1;
+  EventDispatcher_Broadcast(iVar5,DAT_01279268);
   if (((*(char *)(DAT_01279074 + 0x10d) != '\0') ||
-      (cVar2 = Query_IsSpecialTypeFlag(this), cVar2 == '\0')) &&
-     (pOVar7[0x8e] != (OrderFormsrEvent)0x0)) {
-    if (*(int *)(this + 0x78) == 1) {
-      (**(code **)(*(int *)this + 0xdc))(2,0);
+      (cVar3 = Query_IsSpecialTypeFlag(this), cVar3 == '\0')) &&
+     (*(char *)((int)(pOVar9->base).field_8c + 2) != '\0')) {
+    if (*(int *)&(this->base).base.field_0x78 == 1) {
+      (**(code **)(*(int *)&(this->base).base + 0xdc))(2,0);
     }
-    this[0x340] = (VTV)0x1;
-    *(undefined4 *)(this + 0xa8) = *(undefined4 *)(pOVar7 + 0xa0);
+    (this->base).byte_340 = 1;
+    (this->base).field_a8 = (uint)(pOVar9->base).field_9c[1];
   }
-  if ((*(int *)(pOVar7 + 0xf0) != DAT_01277b08) || (*(int *)(pOVar7 + 0xf4) != DAT_01277b0c)) {
-    iVar3 = Handle_ResolveObject();
-    iVar3 = iVar3 + 0x90;
-    pOVar4 = (OrderFormsrEvent *)Mem_AllocWithTlsHeap(0x100,DAT_01942e4c);
-    if (pOVar4 == (OrderFormsrEvent *)0x0) {
+  if ((pOVar9->field_f0 != DAT_01277b08) || (pOVar9->field_f4 != DAT_01277b0c)) {
+    iVar5 = Handle_ResolveObject();
+    iVar5 = iVar5 + 0x90;
+    pOVar6 = (OrderFormsrEvent *)Mem_AllocWithTlsHeap(0x100,DAT_01942e4c);
+    if (pOVar6 == (OrderFormsrEvent *)0x0) {
       std::exception::exception((exception *)appuStack_24,&PTR_s_bad_allocation_0110581c,1);
       appuStack_24[0] = std::bad_alloc::vftable;
                     /* WARNING: Subroutine does not return */
       _CxxThrowException(appuStack_24,(ThrowInfo *)&DAT_01050758);
     }
-    pcVar12 = Entity_CloneFromTemplate;
+    pcVar14 = Entity_CloneFromTemplate;
+    uVar13 = 0;
+    uVar12 = 0;
     uVar11 = 0;
-    uVar10 = 0;
-    uVar9 = 0;
-    uVar8 = 3;
+    uVar10 = 3;
     uStack_4 = 0;
-    local_30 = pOVar4;
-    uVar5 = Havok_RayCastClosestHit(auStack_28);
-    piVar6 = (int *)OrderFormsrEvent::ctor_dtor
-                              (pOVar4,pOVar7 + 0xf0,uVar5,uVar8,uVar9,iVar3,uVar10,uVar11,pcVar12);
-    iVar3 = *piVar6;
+    local_30 = pOVar6;
+    uVar7 = Havok_RayCastClosestHit(auStack_28);
+    piVar8 = (int *)OrderFormsrEvent::ctor_dtor
+                              (pOVar6,&pOVar9->field_f0,uVar7,uVar10,uVar11,iVar5,uVar12,uVar13,
+                               pcVar14);
+    iVar5 = *piVar8;
     uStack_4 = 0xffffffff;
-    uVar5 = (**(code **)(*(int *)this + 0x98))(this,this,0,0,0,0,1,0);
-    (**(code **)(iVar3 + 0x18))(uVar5);
-    pcVar12 = *(code **)(*piVar6 + 8);
-    piVar6[0x21] = *(int *)(this + 0x80);
-    (*pcVar12)();
+    uVar7 = (**(code **)(*(int *)&(this->base).base + 0x98))(this,this,0,0,0,0,1,0);
+    (**(code **)(iVar5 + 0x18))(uVar7);
+    pcVar14 = *(code **)(*piVar8 + 8);
+    piVar8[0x21] = *(int *)&(this->base).base.field_0x80;
+    (*pcVar14)();
   }
   Class_ResetStateFlags(0);
-  local_30 = (OrderFormsrEvent *)(&g_HandleTable)[(*(uint *)(this + 0x238) & 0xffff) * 2];
-  local_2c = (&g_HandleTable_check)[(*(uint *)(this + 0x238) & 0xffff) * 2];
-  if ((local_2c == *(int *)(this + 0x238)) && (local_30 != (OrderFormsrEvent *)0x0)) {
+  uVar4 = (this->base).hRef_238 & 0xffff;
+  local_30 = (OrderFormsrEvent *)(&g_HandleTable)[uVar4 * 2];
+  local_2c = (&g_HandleTable_check)[uVar4 * 2];
+  if ((local_2c == (this->base).hRef_238) && (local_30 != (OrderFormsrEvent *)0x0)) {
     AnimState_Update(3);
   }
   Obj_CopyHeaderFields(auStack_18);
@@ -9776,8 +9850,8 @@ void __thiscall sr::VTV::vf63(VTV *this,int param_2)
      (fVar4 = (float10)Prop_ReadFloat0x284(), fVar4 <= (float10)*(float *)(param_2 + 0xa4))) {
     return;
   }
-  pcVar1 = *(code **)(*(int *)this + 0x1a4);
-  this[0x337] = (VTV)0x0;
+  pcVar1 = *(code **)(*(int *)&(this->base).base + 0x1a4);
+  (this->base).byte_337 = 0;
   iVar2 = (*pcVar1)();
   if ((iVar2 != 0) && (iVar3 = Wrap_VCall74NullGuard(), iVar3 == 0)) {
     iVar2 = *(int *)(iVar2 + 0x60);
@@ -9786,8 +9860,8 @@ void __thiscall sr::VTV::vf63(VTV *this,int param_2)
   }
   iVar2 = Handle_ResolveObject();
   Mat3x4_CopyFromBlock(iVar2 + 0x90);
-  if (*(int *)(this + 0x78) == 4) {
-    (**(code **)(*(int *)this + 0xdc))(*(undefined4 *)(this + 0x280),1);
+  if (*(int *)&(this->base).base.field_0x78 == 4) {
+    (**(code **)(*(int *)&(this->base).base + 0xdc))(*(undefined4 *)&(this->base).field_0x280,1);
   }
   return;
 }
@@ -10014,26 +10088,26 @@ void __thiscall sr::Biped::vf58(Biped *this,int param_2)
   
   Adept::Entity::vf2C((Entity *)this,param_2);
   local_c = (float)*(double *)(DAT_0126deec + 0x40);
-  (**(code **)(*(int *)this + 0x170))(local_c);
+  (**(code **)(*(int *)&(this->base).base + 0x170))(local_c);
   if (*(char *)(DAT_01279074 + 0x10d) == '\0') {
     cVar5 = Query_IsSpecialTypeFlag(this);
     if (cVar5 != '\0') goto LAB_008e3c38;
   }
-  if (this->field_0x340 == '\0') {
-    if ((this->field_0x341 != '\0') &&
-       (fVar9 = *(float *)&this->field_0xa8 - unaff_EBP, *(float *)&this->field_0xa8 = fVar9,
+  if ((this->base).byte_340 == 0) {
+    if (((this->base).byte_341 != 0) &&
+       (fVar9 = (float)(this->base).field_a8 - unaff_EBP, (this->base).field_a8 = (uint)fVar9,
        fVar9 < 0.0)) {
-      pcVar1 = *(code **)(*(int *)this + 0x1d4);
-      this->field_0x341 = 0;
+      pcVar1 = *(code **)(*(int *)&(this->base).base + 0x1d4);
+      (this->base).byte_341 = 0;
       (*pcVar1)(0);
     }
   }
   else {
-    fVar9 = *(float *)&this->field_0xa8 - unaff_EBP;
-    *(float *)&this->field_0xa8 = fVar9;
+    fVar9 = (float)(this->base).field_a8 - unaff_EBP;
+    (this->base).field_a8 = (uint)fVar9;
     if (fVar9 < 0.0) {
-      pcVar1 = *(code **)(*(int *)this + 0x54);
-      this->field_0x340 = 0;
+      pcVar1 = *(code **)(*(int *)&(this->base).base + 0x54);
+      (this->base).byte_340 = 0;
       (*pcVar1)();
     }
   }
@@ -10041,22 +10115,23 @@ LAB_008e3c38:
   Physics_CollectBodyPairs(param_2);
   iVar2 = *(int *)(param_2 + 8);
   if (DAT_01279030 != 0) {
-    if (this->field_0x2a0 == '\0') {
-      local_c = (float)(~*(uint *)&this->field_0x29c & *(uint *)&this->field_0x2b0 |
-                       ~*(uint *)&this->field_0x2b0 & *(uint *)&this->field_0x29c);
+    if ((this->base).byte_2a0 == 0) {
+      uVar3 = (this->base).field_29c;
+      uVar4 = (this->base).field_2b0;
+      local_c = (float)(~uVar3 & uVar4 | ~uVar4 & uVar3);
     }
     else {
-      Ordinal_5020(*(undefined4 *)&this->field_0x2a8,*(undefined4 *)&this->field_0x2ac,&local_c);
+      Ordinal_5020((this->base).field_2a8,(this->base).field_2ac,&local_c);
     }
     fVar9 = 0.0;
     if (0.0 < local_c - *(float *)(iVar2 + 0xa4)) {
-      if ((this->pv_284).field_0x4 == '\0') {
-        uVar3 = (this->pv_284).a;
-        uVar4 = (this->pv_284).b;
+      if ((this->base).byte_288 == 0) {
+        uVar3 = (this->base).mask_284;
+        uVar4 = (this->base).mask_298;
         afStack_8[0] = (float)(~uVar3 & uVar4 | ~uVar4 & uVar3);
       }
       else {
-        Ordinal_5020((this->pv_284).blobA,(this->pv_284).blobB,afStack_8);
+        Ordinal_5020((this->base).vec_290,(this->base).field_294,afStack_8);
       }
       fVar9 = (afStack_8[0] - *(float *)(iVar2 + 0xa4)) / (local_c - *(float *)(iVar2 + 0xa4));
       fVar8 = 0.0;
@@ -10065,15 +10140,15 @@ LAB_008e3c38:
       }
     }
     Audio_SetRtpcIfEnabled(L"health",fVar9,this);
-    fVar6 = (float10)(**(code **)(*(int *)this + 0x214))();
+    fVar6 = (float10)(**(code **)(*(int *)&(this->base).base + 0x214))();
     local_c = 0.0;
     if ((float)fVar6 != 0.0) {
-      fVar7 = (float10)(**(code **)(*(int *)this + 0x210))();
+      fVar7 = (float10)(**(code **)(*(int *)&(this->base).base + 0x210))();
       local_c = (float)(fVar7 / (float10)(float)fVar6);
     }
     Audio_SetRtpcIfEnabled(L"essence",local_c,this);
   }
-  (**(code **)(*(int *)this + 0x20c))();
+  (**(code **)(*(int *)&(this->base).base + 0x20c))();
   Timer_DecayEntries(unaff_EBP);
   Ai_IssueOrderEvent(iVar2);
   return;
@@ -10096,7 +10171,7 @@ undefined4 IO_OpenResourceStream(undefined1 param_1,undefined4 param_2,undefined
   undefined4 local_50;
   void *local_4c;
   undefined4 local_48;
-  Resource local_44 [56];
+  Stream local_44;
   void *local_c;
   undefined1 *puStack_8;
   int local_4;
@@ -10104,11 +10179,11 @@ undefined4 IO_OpenResourceStream(undefined1 param_1,undefined4 param_2,undefined
   local_4 = 0xffffffff;
   puStack_8 = &LAB_00e65cb0;
   local_c = ExceptionList;
-  uVar2 = DAT_01106d90 ^ (uint)(local_44 + -0x1c);
+  uVar2 = DAT_01106d90 ^ (int)register0x00000010 - 0x60U;
   ExceptionList = &local_c;
-  IO::Resource::ctor_dtor(local_44,&param_1,1,1);
+  IO::Resource::ctor_dtor((Resource *)&local_44,&param_1,1,1);
   local_4 = 0;
-  uVar3 = Serial_CreateObjectFromClass(local_44,param_3,4,DAT_01277a2c,uVar2);
+  uVar3 = Serial_CreateObjectFromClass(&local_44,param_3,4,DAT_01277a2c,uVar2);
   local_54 = 0;
   local_50 = 0;
   local_4c = (void *)0x0;
@@ -10123,7 +10198,7 @@ undefined4 IO_OpenResourceStream(undefined1 param_1,undefined4 param_2,undefined
     Mem_FreeOrRelease(iVar1,DAT_011e86d8);
   }
   local_4 = 0xffffffff;
-  IO::Stream::ctor_dtor((Stream *)local_44);
+  IO::Stream::ctor_dtor(&local_44);
   ExceptionList = local_c;
   return uVar3;
 }
@@ -10134,8 +10209,8 @@ undefined4 IO_OpenResourceStream(undefined1 param_1,undefined4 param_2,undefined
 
 undefined1 __thiscall
 sr::VTV::vf66(VTV *this,int *param_2,int param_3,undefined4 param_4,undefined4 param_5,
-             undefined4 param_6,undefined4 param_7,char param_8,char param_9,VTV param_10,
-             VTV param_11)
+             undefined4 param_6,undefined4 param_7,char param_8,char param_9,byte param_10,
+             byte param_11)
 
 {
   char cVar1;
@@ -10159,14 +10234,15 @@ sr::VTV::vf66(VTV *this,int *param_2,int param_3,undefined4 param_4,undefined4 p
     uVar2 = 1;
   }
   else {
-    this[0x336] = param_10;
-    if (*(int *)(this + 0x78) != 4) {
-      (**(code **)(*(int *)this + 0x188))(uVar3);
-      this[0x337] = param_11;
+    iVar4 = *(int *)&(this->base).base.field_0x78;
+    (this->base).byte_336 = param_10;
+    if (iVar4 != 4) {
+      (**(code **)(*(int *)&(this->base).base + 0x188))(uVar3);
+      (this->base).byte_337 = param_11;
     }
-    cVar1 = (**(code **)(*(int *)this + 0x1a0))();
+    cVar1 = (**(code **)(*(int *)&(this->base).base + 0x1a0))();
     if ((cVar1 != '\0') || (param_8 != '\0')) {
-      iVar4 = (**(code **)(*(int *)this + 0x1a4))();
+      iVar4 = (**(code **)(*(int *)&(this->base).base + 0x1a4))();
       if (iVar4 != 0) {
         if (param_9 != '\0') {
           ::Stub_Empty();
@@ -10177,8 +10253,8 @@ sr::VTV::vf66(VTV *this,int *param_2,int param_3,undefined4 param_4,undefined4 p
         uStack_10 = 0;
         uStack_4 = 0;
         uVar2 = Sched_EnqueueWithTlsSlot
-                          (param_2,param_3,this + 600,this + 0x248,&uStack_1c,param_4,param_5,
-                           param_6,param_7);
+                          (param_2,param_3,&(this->base).field_258,&(this->base).field_248,
+                           &uStack_1c,param_4,param_5,param_6,param_7);
         uStack_4 = 0xffffffff;
         if (pvStack_14 != (void *)0x0) {
           iVar4 = (int)pvStack_14 + -4;
@@ -10364,30 +10440,31 @@ void __thiscall sr::Object::ctor_dtor(Object *this)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_22 + -0x12);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
-  iVar6 = *(int *)(this + 0x23c);
+  *(undefined ***)&this->base = vftable;
+  pvVar1 = this->alloc_23c;
   local_4 = 0x13;
-  if (iVar6 != 0) {
+  if (pvVar1 != (void *)0x0) {
     Dtor_ClearObjectArrays(uVar2);
-    Mem_FreeOrRelease(iVar6,DAT_011e86d8);
+    Mem_FreeOrRelease(pvVar1,DAT_011e86d8);
   }
   Class_ResetStateFlags(1);
-  if (((&g_HandleTable_check)[(*(uint *)(this + 0x238) & 0xffff) * 2] == *(int *)(this + 0x238)) &&
-     ((int *)(&g_HandleTable)[(*(uint *)(this + 0x238) & 0xffff) * 2] != (int *)0x0)) {
-    (**(code **)(*(int *)(&g_HandleTable)[(*(uint *)(this + 0x238) & 0xffff) * 2] + 0x1c))();
+  uVar2 = this->hRef_238 & 0xffff;
+  if (((&g_HandleTable_check)[uVar2 * 2] == this->hRef_238) &&
+     ((int *)(&g_HandleTable)[uVar2 * 2] != (int *)0x0)) {
+    (**(code **)(*(int *)(&g_HandleTable)[uVar2 * 2] + 0x1c))();
   }
   Queue_DrainAndRelease();
-  if (((&g_HandleTable_check)[(*(uint *)(this + 0x2dc) & 0xffff) * 2] == *(int *)(this + 0x2dc)) &&
-     ((&g_HandleTable)[(*(uint *)(this + 0x2dc) & 0xffff) * 2] != 0)) {
+  uVar2 = this->hRef_2dc & 0xffff;
+  if (((&g_HandleTable_check)[uVar2 * 2] == this->hRef_2dc) && ((&g_HandleTable)[uVar2 * 2] != 0)) {
     piVar3 = (int *)Table_LookupByLow16D();
     (**(code **)(*piVar3 + 0x1c))();
   }
   iVar6 = 0;
-  if (0 < *(int *)(this + 0x16c)) {
+  if (0 < this->count_16c) {
     do {
-      (**(code **)(**(int **)(*(int *)(this + 0x168) + iVar6 * 4) + 0x1c))();
+      (**(code **)(**(int **)((int)this->ptrs_168 + iVar6 * 4) + 0x1c))();
       iVar6 = iVar6 + 1;
-    } while (iVar6 < *(int *)(this + 0x16c));
+    } while (iVar6 < this->count_16c);
   }
   Obj_CopyHeaderFields(auStack_18);
   if (piStack_14 != piStack_10) {
@@ -10404,123 +10481,125 @@ void __thiscall sr::Object::ctor_dtor(Object *this)
       piStack_14 = piVar3;
     } while (piVar3 != piStack_10);
   }
-  if (this[0x2d8] != (Object)0x0) {
+  if (this->byte_2d8 != 0) {
     Handle_ResetAndNotifyTarget();
   }
   if (DAT_01279030 != 0) {
     Audio_UnregisterGameObjectLocked(this);
   }
-  if ((*(int *)(this + 0x32c) != 0) &&
-     (LVar4 = InterlockedDecrement((LONG *)(*(int *)(this + 0x32c) + -4)), LVar4 == 0)) {
-    Mem_FreeOrRelease(*(int *)(this + 0x32c) + -4,DAT_011e86d8);
+  if ((this->refbuf_32c != (void *)0x0) &&
+     (LVar4 = InterlockedDecrement((LONG *)((int)this->refbuf_32c + -4)), LVar4 == 0)) {
+    Mem_FreeOrRelease((int)this->refbuf_32c + -4,DAT_011e86d8);
   }
-  if ((*(int *)(this + 0x328) != 0) &&
-     (LVar4 = InterlockedDecrement((LONG *)(*(int *)(this + 0x328) + -4)), LVar4 == 0)) {
-    Mem_FreeOrRelease(*(int *)(this + 0x328) + -4,DAT_011e86d8);
+  if ((this->refbuf_328 != (void *)0x0) &&
+     (LVar4 = InterlockedDecrement((LONG *)((int)this->refbuf_328 + -4)), LVar4 == 0)) {
+    Mem_FreeOrRelease((int)this->refbuf_328 + -4,DAT_011e86d8);
   }
   local_4 = CONCAT31(local_4._1_3_,0x10);
-  if (this[0x308] == (Object)0x0) {
-    if (((&g_HandleTable_check)[(*(uint *)(this + 0x310) & 0xffff) * 2] == *(int *)(this + 0x310))
-       && ((int *)(&g_HandleTable)[(*(uint *)(this + 0x310) & 0xffff) * 2] != (int *)0x0)) {
-      (**(code **)(*(int *)(&g_HandleTable)[(*(uint *)(this + 0x310) & 0xffff) * 2] + 0x1c))();
-      *(undefined4 *)(this + 0x310) = 0;
+  if (this->byte_308 == 0) {
+    uVar2 = this->hRef_310 & 0xffff;
+    if (((&g_HandleTable_check)[uVar2 * 2] == this->hRef_310) &&
+       ((int *)(&g_HandleTable)[uVar2 * 2] != (int *)0x0)) {
+      (**(code **)(*(int *)(&g_HandleTable)[uVar2 * 2] + 0x1c))();
+      this->hRef_310 = 0;
     }
   }
   else {
-    this[0x308] = (Object)0x0;
-    if (*(int **)(this + 0x30c) != (int *)0x0) {
-      (**(code **)(**(int **)(this + 0x30c) + 4))();
-      *(undefined4 *)(this + 0x30c) = 0;
+    this->byte_308 = 0;
+    if (this->ptr_30c != (int *)0x0) {
+      (**(code **)(*(int *)this->ptr_30c + 4))();
+      this->ptr_30c = (void *)0x0;
     }
   }
-  piVar3 = *(int **)(this + 0x2b8);
+  piVar3 = this->list_2b8;
   piVar5 = (int *)*piVar3;
   *piVar3 = (int)piVar3;
-  *(int *)(*(int *)(this + 0x2b8) + 4) = *(int *)(this + 0x2b8);
-  *(undefined4 *)(this + 700) = 0;
-  if (piVar5 != *(int **)(this + 0x2b8)) {
+  *(void **)((int)this->list_2b8 + 4) = this->list_2b8;
+  this->field_2bc = 0;
+  if (piVar5 != this->list_2b8) {
     do {
       piVar3 = (int *)*piVar5;
       Mem_FreeOrRelease(piVar5,DAT_011e86d8);
       piVar5 = piVar3;
-    } while (piVar3 != (int *)*(int *)(this + 0x2b8));
+    } while (piVar3 != this->list_2b8);
   }
-  Mem_FreeOrRelease(*(undefined4 *)(this + 0x2b8),DAT_011e86d8);
-  *(undefined4 *)(this + 0x2b8) = 0;
-  *(undefined ***)(this + 0x2a4) = Generic::ObfuscatedTypeOf<float>::vftable;
+  Mem_FreeOrRelease(this->list_2b8,DAT_011e86d8);
+  this->list_2b8 = (void *)0x0;
+  this->obf_2a4 = Generic::ObfuscatedTypeOf<float>::vftable;
   local_4._0_1_ = 0x14;
-  Bitset_ClearForKey(this + 0x2ac,this + 0x2a8);
-  *(undefined ***)(this + 0x2a4) = Generic::Obfuscated::vftable;
-  *(undefined ***)(this + 0x28c) = Generic::ObfuscatedTypeOf<float>::vftable;
+  Bitset_ClearForKey(&this->field_2ac,&this->field_2a8);
+  this->obf_2a4 = Generic::Obfuscated::vftable;
+  this->obf_28c = Generic::ObfuscatedTypeOf<float>::vftable;
   local_4 = CONCAT31(local_4._1_3_,0x15);
-  Bitset_ClearForKey(this + 0x294,this + 0x290);
-  *(undefined ***)(this + 0x28c) = Generic::Obfuscated::vftable;
-  if (*(int *)(this + 0x270) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x270),DAT_011e86d8);
+  Bitset_ClearForKey(&this->field_294,&this->vec_290);
+  this->obf_28c = Generic::Obfuscated::vftable;
+  if (this->alloc_270 != (void *)0x0) {
+    Mem_FreeOrRelease(this->alloc_270,DAT_011e86d8);
   }
-  if (*(int *)(this + 0x260) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x260),DAT_011e86d8);
+  if (this->alloc_260 != (void *)0x0) {
+    Mem_FreeOrRelease(this->alloc_260,DAT_011e86d8);
   }
-  pvVar1 = *(void **)(this + 0x250);
+  pvVar1 = this->vec_250;
   local_4._0_1_ = 10;
   if (pvVar1 != (void *)0x0) {
     _eh_vector_destructor_iterator_
               (pvVar1,0x18,*(int *)((int)pvVar1 + -4),Dtor_ReleaseMemberAndRefs);
     Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
   }
-  pvVar1 = *(void **)(this + 0x240);
+  pvVar1 = this->vec_240;
   local_4 = CONCAT31(local_4._1_3_,9);
   if (pvVar1 != (void *)0x0) {
     _eh_vector_destructor_iterator_
               (pvVar1,4,*(int *)((int)pvVar1 + -4),(_func_void_void_ptr *)&LAB_008dbab0);
     Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
   }
-  if (*(int *)(this + 0x168) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x168),DAT_011e86d8);
+  if (this->ptrs_168 != (void *)0x0) {
+    Mem_FreeOrRelease(this->ptrs_168,DAT_011e86d8);
   }
-  if (*(int *)(this + 0x160) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x160),DAT_011e86d8);
+  if (this->alloc_160 != (void *)0x0) {
+    Mem_FreeOrRelease(this->alloc_160,DAT_011e86d8);
   }
-  if (*(int *)(this + 0x158) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x158),DAT_011e86d8);
+  if (this->alloc_158 != (void *)0x0) {
+    Mem_FreeOrRelease(this->alloc_158,DAT_011e86d8);
   }
-  pvVar1 = *(void **)(this + 0x150);
+  pvVar1 = this->vec_150;
   local_4 = CONCAT31(local_4._1_3_,5);
   if (pvVar1 != (void *)0x0) {
     _eh_vector_destructor_iterator_(pvVar1,4,*(int *)((int)pvVar1 + -4),RefBuf_ReleaseMember);
     Mem_FreeOrRelease((int)pvVar1 + -4,DAT_011e86d8);
   }
-  if (*(int *)(this + 0x148) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x148),DAT_011e86d8);
+  if (this->alloc_148 != (void *)0x0) {
+    Mem_FreeOrRelease(this->alloc_148,DAT_011e86d8);
   }
-  if (*(int *)(this + 0x140) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x140),DAT_011e86d8);
+  if (this->alloc_140 != (void *)0x0) {
+    Mem_FreeOrRelease(this->alloc_140,DAT_011e86d8);
   }
-  if (*(int *)(this + 0xd8) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0xd8),DAT_011e86d8);
+  if (this->alloc_d8 != (void *)0x0) {
+    Mem_FreeOrRelease(this->alloc_d8,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0xd8) = 0;
-  *(undefined4 *)(this + 0xdc) = 0;
-  *(undefined4 *)(this + 0xe0) = 0;
+  this->alloc_d8 = (void *)0x0;
+  this->field_dc = 0;
+  this->field_e0 = 0;
   local_4._0_1_ = 1;
-  if (this[0xbc] == (Object)0x0) {
-    if (((&g_HandleTable_check)[(*(uint *)(this + 0xc4) & 0xffff) * 2] == *(int *)(this + 0xc4)) &&
-       ((int *)(&g_HandleTable)[(*(uint *)(this + 0xc4) & 0xffff) * 2] != (int *)0x0)) {
-      (**(code **)(*(int *)(&g_HandleTable)[(*(uint *)(this + 0xc4) & 0xffff) * 2] + 0x1c))();
-      *(undefined4 *)(this + 0xc4) = 0;
+  if (this->byte_bc == 0) {
+    uVar2 = this->hRef_c4 & 0xffff;
+    if (((&g_HandleTable_check)[uVar2 * 2] == this->hRef_c4) &&
+       ((int *)(&g_HandleTable)[uVar2 * 2] != (int *)0x0)) {
+      (**(code **)(*(int *)(&g_HandleTable)[uVar2 * 2] + 0x1c))();
+      this->hRef_c4 = 0;
     }
   }
   else {
-    this[0xbc] = (Object)0x0;
-    if (*(int **)(this + 0xc0) != (int *)0x0) {
-      (**(code **)(**(int **)(this + 0xc0) + 4))();
-      *(undefined4 *)(this + 0xc0) = 0;
+    this->byte_bc = 0;
+    if (this->ptr_c0 != (int *)0x0) {
+      (**(code **)(*(int *)this->ptr_c0 + 4))();
+      this->ptr_c0 = (void *)0x0;
     }
   }
   local_4 = (uint)local_4._1_3_ << 8;
   Node_UnlinkAndDelete();
   local_4 = 0xffffffff;
-  Havok::Collidable::ctor_dtor();
+  Havok::Collidable::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -10566,18 +10645,21 @@ void __thiscall sr::Object::ctor_dtor(Object *this)
 void __thiscall sr::VTV::vf5F(VTV *this)
 
 {
-  float fVar1;
-  float fVar2;
+  void **ppvVar1;
+  float *pfVar2;
   float fVar3;
   float fVar4;
   float fVar5;
-  void *pvVar6;
-  char cVar7;
-  undefined4 uVar8;
-  int iVar9;
-  int *piVar10;
-  int *piVar11;
-  float fVar12;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  char cVar9;
+  uint uVar10;
+  void *pvVar11;
+  int iVar12;
+  int *piVar13;
+  int *piVar14;
+  float fVar15;
   undefined1 local_cf;
   undefined1 local_ce;
   undefined1 local_cd;
@@ -10621,177 +10703,189 @@ void __thiscall sr::VTV::vf5F(VTV *this)
   puStack_18 = &LAB_00e65e4e;
   local_1c = ExceptionList;
   ExceptionList = &local_1c;
-  local_c4 = (&g_HandleTable)[(*(uint *)(this + 0x1c) & 0xffff) * 2];
-  if ((&g_HandleTable_check)[(*(uint *)(this + 0x1c) & 0xffff) * 2] != *(int *)(this + 0x1c)) {
+  uVar10 = *(uint *)&(this->base).base.field_0x1c & 0xffff;
+  local_c4 = (&g_HandleTable)[uVar10 * 2];
+  if ((&g_HandleTable_check)[uVar10 * 2] != *(int *)&(this->base).base.field_0x1c) {
     local_c4 = 0;
   }
-  local_cc = (&g_HandleTable)[(*(uint *)(this + 0x60) & 0xffff) * 2];
-  if ((&g_HandleTable_check)[(*(uint *)(this + 0x60) & 0xffff) * 2] != *(int *)(this + 0x60)) {
+  uVar10 = *(uint *)&(this->base).base.field_0x60 & 0xffff;
+  local_cc = (&g_HandleTable)[uVar10 * 2];
+  if ((&g_HandleTable_check)[uVar10 * 2] != *(int *)&(this->base).base.field_0x60) {
     local_cc = 0;
   }
-  cVar7 = Tree_IsAncestorOf();
-  if (cVar7 != '\0') {
+  cVar9 = Tree_IsAncestorOf();
+  if (cVar9 != '\0') {
     local_ce = 0;
     Tree_CountNodesRecursive();
-    if (*(int *)(this + 0x154) != 0) {
-      pvVar6 = *(void **)(this + 0x150);
-      if (pvVar6 != (void *)0x0) {
-        _eh_vector_destructor_iterator_(pvVar6,4,*(int *)((int)pvVar6 + -4),RefBuf_ReleaseMember);
+    if ((this->base).field_154 != 0) {
+      pvVar11 = (this->base).vec_150;
+      if (pvVar11 != (void *)0x0) {
+        _eh_vector_destructor_iterator_(pvVar11,4,*(int *)((int)pvVar11 + -4),RefBuf_ReleaseMember);
         Mem_FreeOrRelease();
       }
-      *(undefined4 *)(this + 0x150) = 0;
-      *(undefined4 *)(this + 0x154) = 0;
+      (this->base).vec_150 = (void *)0x0;
+      (this->base).field_154 = 0;
     }
-    if (*(int *)(this + 0x15c) != 0) {
+    if ((this->base).field_15c != 0) {
       Mem_FreeOrRelease();
-      *(undefined4 *)(this + 0x158) = 0;
-      *(undefined4 *)(this + 0x15c) = 0;
+      (this->base).alloc_158 = (void *)0x0;
+      (this->base).field_15c = 0;
     }
-    if (*(int *)(this + 0x164) != 0) {
+    ppvVar1 = &(this->base).alloc_160;
+    if ((this->base).field_164 != 0) {
       Mem_FreeOrRelease();
-      *(int *)(this + 0x160) = 0;
-      *(undefined4 *)(this + 0x164) = 0;
+      *ppvVar1 = (void *)0x0;
+      (this->base).field_164 = 0;
     }
     local_cd = 0;
     local_cf = 0;
     SharedBuf_CopyRef(&local_cd,&local_cf);
     Table_ResizeDualArrays();
     if (-1 < *(int *)(local_c4 + 0xc4)) {
-      *(undefined4 *)(this + 0x170) = *(undefined4 *)(local_c4 + 0xc4);
+      *(undefined4 *)&(this->base).field_0x170 = *(undefined4 *)(local_c4 + 0xc4);
+      pfVar2 = &(this->base).field_1c0;
       Entry_GetCurrentSlot();
       Mat3x4_CopyFromBlock();
-      local_7c = *(float *)(this + 0x1d4);
-      local_80 = *(float *)(this + 0x1d0);
-      fVar1 = *(float *)(this + 0x1ec);
-      fVar2 = *(float *)(this + 0x1c8);
-      local_78 = *(float *)(this + 0x1d8);
-      fVar3 = *(float *)(this + 0x1c0);
-      fVar4 = *(float *)(this + 0x1cc);
-      local_74 = *(float *)(this + 0x1dc);
-      local_70 = *(float *)(this + 0x1e0);
-      local_6c = *(float *)(this + 0x1e4);
-      fVar5 = *(float *)(this + 0x1e8);
-      *(float *)(this + 0x1d0) = local_80;
-      *(float *)(this + 0x1d4) = local_74;
-      *(float *)(this + 0x1c0) = fVar3;
-      *(float *)(this + 0x1dc) = local_7c;
-      *(float *)(this + 0x1e0) = local_70;
-      fVar12 = -0.0 - local_6c;
-      *(float *)(this + 0x1cc) = *(float *)(this + 0x1c4);
-      *(float *)(this + 0x1c8) = local_78;
-      *(float *)(this + 0x1e4) = (fVar12 * fVar3 - fVar5 * *(float *)(this + 0x1c4)) - fVar1 * fVar2
-      ;
-      *(float *)(this + 0x1d8) = fVar2;
-      *(float *)(this + 0x1e8) = (fVar4 * fVar12 - fVar5 * local_80) - fVar1 * local_7c;
-      *(float *)(this + 0x1c4) = fVar4;
-      *(float *)(this + 0x1ec) = (local_78 * fVar12 - fVar5 * local_74) - fVar1 * local_70;
+      local_7c = (float)(this->base).field_1d4;
+      local_80 = (this->base).field_1d0;
+      fVar3 = (float)(this->base).field_1ec;
+      fVar4 = (float)(this->base).field_1c8;
+      local_78 = (float)(this->base).field_1d8;
+      fVar5 = *pfVar2;
+      fVar6 = (float)(this->base).field_1c4;
+      fVar7 = (float)(this->base).field_1cc;
+      local_74 = (float)(this->base).field_1dc;
+      local_70 = (this->base).field_1e0;
+      local_6c = (float)(this->base).field_1e4;
+      fVar8 = (float)(this->base).field_1e8;
+      (this->base).field_1d0 = local_80;
+      (this->base).field_1d4 = (uint)local_74;
+      *pfVar2 = fVar5;
+      (this->base).field_1dc = (uint)local_7c;
+      (this->base).field_1e0 = local_70;
+      fVar15 = -0.0 - local_6c;
+      (this->base).field_1cc = (uint)fVar6;
+      (this->base).field_1c8 = (uint)local_78;
+      (this->base).field_1e4 = (uint)((fVar15 * fVar5 - fVar8 * fVar6) - fVar3 * fVar4);
+      (this->base).field_1d8 = (uint)fVar4;
+      (this->base).field_1e8 = (uint)((fVar7 * fVar15 - fVar8 * local_80) - fVar3 * local_7c);
+      (this->base).field_1c4 = (uint)fVar7;
+      (this->base).field_1ec = (uint)((local_78 * fVar15 - fVar8 * local_74) - fVar3 * local_70);
     }
     if (-1 < *(int *)(local_c4 + 0xb0)) {
-      iVar9 = *(int *)(*(int *)(this + 0x160) +
-                      (*(int *)(local_c4 + 0xb0) - *(int *)(this + 0x15c)) * 4);
-      if (iVar9 == 0) {
-        *(undefined4 *)(this + 0x108) = 0;
+      iVar12 = *(int *)((int)*ppvVar1 + (*(int *)(local_c4 + 0xb0) - (this->base).field_15c) * 4);
+      if (iVar12 == 0) {
+        (this->base).field_108 = 0;
       }
       else {
-        *(undefined4 *)(this + 0x108) = *(undefined4 *)(iVar9 + 4);
+        (this->base).field_108 = *(uint *)(iVar12 + 4);
         Mat4_MultiplyByLookup();
         Mat34_InvertRigid();
-        *(float *)(this + 0x110) = local_54 * local_bc + local_60 * local_c0 + local_48 * local_b8;
-        *(float *)(this + 0x11c) = local_b0 * local_54 + local_b4 * local_60 + local_ac * local_48;
-        *(float *)(this + 0x128) = local_a4 * local_54 + local_a8 * local_60 + local_a0 * local_48;
-        *(float *)(this + 0x134) =
+        *(float *)&(this->base).field_0x110 =
+             local_54 * local_bc + local_60 * local_c0 + local_48 * local_b8;
+        *(float *)&(this->base).field_0x11c =
+             local_b0 * local_54 + local_b4 * local_60 + local_ac * local_48;
+        *(float *)&(this->base).field_0x128 =
+             local_a4 * local_54 + local_a8 * local_60 + local_a0 * local_48;
+        *(float *)&(this->base).field_0x134 =
              local_98 * local_54 + local_9c * local_60 + local_94 * local_48 + local_3c;
-        *(float *)(this + 0x114) = local_50 * local_bc + local_5c * local_c0 + local_44 * local_b8;
-        *(float *)(this + 0x120) = local_5c * local_b4 + local_50 * local_b0 + local_44 * local_ac;
-        *(float *)(this + 300) = local_50 * local_a4 + local_5c * local_a8 + local_44 * local_a0;
-        *(float *)(this + 0x138) =
+        *(float *)&(this->base).field_0x114 =
+             local_50 * local_bc + local_5c * local_c0 + local_44 * local_b8;
+        *(float *)&(this->base).field_0x120 =
+             local_5c * local_b4 + local_50 * local_b0 + local_44 * local_ac;
+        *(float *)&(this->base).field_0x12c =
+             local_50 * local_a4 + local_5c * local_a8 + local_44 * local_a0;
+        *(float *)&(this->base).field_0x138 =
              local_50 * local_98 + local_5c * local_9c + local_44 * local_94 + local_38;
-        *(float *)(this + 0x118) = local_4c * local_bc + local_58 * local_c0 + local_40 * local_b8;
-        *(float *)(this + 0x124) = local_4c * local_b0 + local_58 * local_b4 + local_40 * local_ac;
-        *(float *)(this + 0x130) = local_4c * local_a4 + local_58 * local_a8 + local_40 * local_a0;
-        *(float *)(this + 0x13c) =
+        *(float *)&(this->base).field_0x118 =
+             local_4c * local_bc + local_58 * local_c0 + local_40 * local_b8;
+        *(float *)&(this->base).field_0x124 =
+             local_4c * local_b0 + local_58 * local_b4 + local_40 * local_ac;
+        *(float *)&(this->base).field_0x130 =
+             local_4c * local_a4 + local_58 * local_a8 + local_40 * local_a0;
+        *(float *)&(this->base).field_0x13c =
              local_4c * local_98 + local_58 * local_9c + local_40 * local_94 + local_34;
       }
     }
-    iVar9 = *(int *)(this + 0x154);
-    if (iVar9 != *(int *)(this + 0x144)) {
-      if (iVar9 < 1) {
+    uVar10 = (this->base).field_154;
+    if (uVar10 != (this->base).field_144) {
+      if ((int)uVar10 < 1) {
         Mem_FreeOrRelease();
-        *(undefined4 *)(this + 0x140) = 0;
+        (this->base).alloc_140 = (void *)0x0;
       }
       else {
-        if (*(int *)(this + 0x140) != 0) {
+        if ((this->base).alloc_140 != (void *)0x0) {
           Mem_FreeOrRelease();
         }
-        *(int *)(this + 0x144) = iVar9;
-        uVar8 = std::bad_alloc::ctor_dtor();
-        *(undefined4 *)(this + 0x140) = uVar8;
+        (this->base).field_144 = uVar10;
+        pvVar11 = (void *)std::bad_alloc::ctor_dtor();
+        (this->base).alloc_140 = pvVar11;
       }
     }
-    iVar9 = 0;
-    if (0 < *(int *)(this + 0x144)) {
+    iVar12 = 0;
+    if (0 < (int)(this->base).field_144) {
       do {
-        *(undefined1 *)(iVar9 + *(int *)(this + 0x140)) = 0;
-        iVar9 = iVar9 + 1;
-      } while (iVar9 < *(int *)(this + 0x144));
+        *(undefined1 *)(iVar12 + (int)(this->base).alloc_140) = 0;
+        iVar12 = iVar12 + 1;
+      } while (iVar12 < (int)(this->base).field_144);
     }
-    iVar9 = *(int *)(this + 0x164);
-    if (iVar9 != *(int *)(this + 0x14c)) {
-      if (iVar9 < 1) {
+    uVar10 = (this->base).field_164;
+    if (uVar10 != (this->base).field_14c) {
+      if ((int)uVar10 < 1) {
         Mem_FreeOrRelease();
-        *(undefined4 *)(this + 0x148) = 0;
+        (this->base).alloc_148 = (void *)0x0;
       }
       else {
-        if (*(int *)(this + 0x148) != 0) {
+        if ((this->base).alloc_148 != (void *)0x0) {
           Mem_FreeOrRelease();
         }
-        *(int *)(this + 0x14c) = iVar9;
-        uVar8 = std::bad_alloc::ctor_dtor();
-        *(undefined4 *)(this + 0x148) = uVar8;
+        (this->base).field_14c = uVar10;
+        pvVar11 = (void *)std::bad_alloc::ctor_dtor();
+        (this->base).alloc_148 = pvVar11;
       }
     }
-    iVar9 = 0;
-    if (0 < *(int *)(this + 0x14c)) {
+    iVar12 = 0;
+    if (0 < (int)(this->base).field_14c) {
       do {
-        *(undefined1 *)(iVar9 + *(int *)(this + 0x148)) = 0;
-        iVar9 = iVar9 + 1;
-      } while (iVar9 < *(int *)(this + 0x14c));
+        *(undefined1 *)(iVar12 + (int)(this->base).alloc_148) = 0;
+        iVar12 = iVar12 + 1;
+      } while (iVar12 < (int)(this->base).field_14c);
     }
   }
   if (((*(int *)(local_c4 + 0x108) != DAT_01277b08) || (*(int *)(local_c4 + 0x10c) != DAT_01277b0c))
-     && (this[0x338] != (VTV)0x0)) {
-    iVar9 = std::bad_alloc::ctor_dtor();
+     && ((this->base).byte_338 != 0)) {
+    iVar12 = std::bad_alloc::ctor_dtor();
     local_14 = 0;
-    if (iVar9 == 0) {
-      uVar8 = 0;
+    if (iVar12 == 0) {
+      pvVar11 = (void *)0x0;
     }
     else {
-      uVar8 = std::bad_alloc::ctor_dtor();
+      pvVar11 = (void *)std::bad_alloc::ctor_dtor();
     }
-    *(undefined4 *)(this + 0x23c) = uVar8;
+    (this->base).alloc_23c = pvVar11;
     local_14 = 0xffffffff;
-    piVar10 = (int *)IO_OpenResourceStream();
-    if (piVar10 == (int *)0x0) {
-      *(undefined4 *)(this + 0x238) = 0;
+    piVar13 = (int *)IO_OpenResourceStream();
+    if (piVar13 == (int *)0x0) {
+      (this->base).hRef_238 = 0;
     }
     else {
-      *(int *)(this + 0x238) = piVar10[1];
+      (this->base).hRef_238 = piVar13[1];
     }
-    piVar10[0x1c] = *(int *)(this + 4);
-    piVar11 = (int *)State_MapSlotToIndex();
-    if (*piVar11 == 5) {
-      (**(code **)(*piVar10 + 100))();
+    piVar13[0x1c] = *(int *)&(this->base).base.field_0x4;
+    piVar14 = (int *)State_MapSlotToIndex();
+    if (*piVar14 == 5) {
+      (**(code **)(*piVar13 + 100))();
     }
     else {
       AnimState_Update();
-      cVar7 = w_GetCurrentThreadId();
-      if (cVar7 == '\0') {
+      cVar9 = w_GetCurrentThreadId();
+      if (cVar9 == '\0') {
         ExceptionList = local_1c;
         return;
       }
     }
-    (**(code **)(*piVar10 + 0x74))();
-    (**(code **)(*piVar10 + 0x78))();
+    (**(code **)(*piVar13 + 0x74))();
+    (**(code **)(*piVar13 + 0x78))();
     Vec_ResizeEhVector();
     std::bad_alloc::ctor_dtor();
   }
@@ -10841,7 +10935,7 @@ void __thiscall Adept::PlayerIdentifier::ctor_dtor(PlayerIdentifier *this,int pa
   uint local_4;
   
   local_4 = DAT_01106d90 ^ (uint)auStack_124;
-  piVar5 = (int *)**(int **)(this + 0x2b8);
+  piVar5 = (int *)**(int **)(this[2].base.name + 0x14);
   iVar3 = *(int *)(param_2 + 0x30);
   local_11c = param_2;
   local_74 = 0;
@@ -10876,7 +10970,7 @@ LAB_008e5487:
     Obj_CopyStateFrom(iVar3 + 0x10);
   }
 LAB_008e54b2:
-  if (piVar5 != *(int **)(this + 0x2b8)) {
+  if (piVar5 != *(int **)(this[2].base.name + 0x14)) {
     do {
       local_c4 = local_74;
       local_c0 = local_70;
@@ -10904,7 +10998,7 @@ LAB_008e54b2:
         }
       }
       piVar5 = (int *)*piVar5;
-    } while (piVar5 != (int *)*(int *)(this + 0x2b8));
+    } while (piVar5 != (int *)*(int *)(this[2].base.name + 0x14));
     param_2 = local_11c;
   }
   local_c = *(undefined8 *)(DAT_0126deec + 0x30);
@@ -10919,7 +11013,7 @@ LAB_008e54b2:
   else {
     local_14 = *(undefined4 *)(local_120 + 4);
   }
-  iVar3 = *(int *)(this + 0x2b8);
+  iVar3 = *(int *)(this[2].base.name + 0x14);
   local_10 = local_121;
   local_f = local_122;
   iVar4 = std::bad_alloc::ctor_dtor(iVar3,*(undefined4 *)(iVar3 + 4),local_6c);
@@ -11056,8 +11150,10 @@ ObjectApplyCallback * __thiscall
 sr::ObjectApplyCallback::ctor_dtor(ObjectApplyCallback *this,undefined4 param_2)
 
 {
-  uint uVar1;
-  undefined4 uVar2;
+  undefined8 uVar1;
+  uint uVar2;
+  void *pvVar3;
+  undefined4 uVar4;
   undefined1 auStack_32 [22];
   void *local_1c;
   undefined1 *puStack_18;
@@ -11066,203 +11162,204 @@ sr::ObjectApplyCallback::ctor_dtor(ObjectApplyCallback *this,undefined4 param_2)
   local_14 = 0xffffffff;
   puStack_18 = &LAB_00e65f82;
   local_1c = ExceptionList;
-  uVar1 = DAT_01106d90 ^ (uint)(auStack_32 + -0xe);
+  uVar2 = DAT_01106d90 ^ (uint)(auStack_32 + -0xe);
   ExceptionList = &local_1c;
-  Havok::Collidable::ctor_dtor(param_2);
+  Havok::Collidable::ctor_dtor((Collidable *)this,param_2);
   local_14 = 0;
   *(undefined ***)this = Object::vftable;
-  uVar2 = std::bad_alloc::ctor_dtor(uVar1);
-  *(undefined4 *)(this + 0xb0) = uVar2;
-  *(undefined4 *)(this + 0xb4) = 0;
-  *(undefined4 *)(this + 0xb8) = 0xffffffff;
-  this[0xbc] = (ObjectApplyCallback)0x0;
-  *(undefined4 *)(this + 0xc0) = 0;
-  *(undefined4 *)(this + 0xc4) = 0;
-  *(undefined4 *)(this + 0xd8) = 0;
-  *(undefined4 *)(this + 0xdc) = 0;
-  *(undefined4 *)(this + 0xe0) = 0;
-  *(undefined4 *)(this + 0xe4) = 0;
-  *(undefined4 *)(this + 0xe8) = 0;
-  *(undefined4 *)(this + 0x100) = 0;
-  *(undefined4 *)(this + 0x104) = 0;
-  *(undefined4 *)(this + 0x108) = 0;
-  *(undefined4 *)(this + 0x140) = 0;
-  *(undefined4 *)(this + 0x144) = 0;
-  *(undefined4 *)(this + 0x148) = 0;
-  *(undefined4 *)(this + 0x14c) = 0;
-  *(undefined4 *)(this + 0x150) = 0;
-  *(undefined4 *)(this + 0x154) = 0;
-  *(undefined4 *)(this + 0x158) = 0;
-  *(undefined4 *)(this + 0x15c) = 0;
-  *(undefined4 *)(this + 0x160) = 0;
-  *(undefined4 *)(this + 0x164) = 0;
-  *(undefined4 *)(this + 0x168) = 0;
-  *(undefined4 *)(this + 0x16c) = 0;
-  *(undefined4 *)(this + 0x238) = 0;
-  *(undefined4 *)(this + 0x240) = 0;
-  *(undefined4 *)(this + 0x244) = 0;
-  *(undefined4 *)(this + 0x248) = 0;
-  *(undefined4 *)(this + 0x24c) = 0;
-  *(undefined4 *)(this + 0x250) = 0;
-  *(undefined4 *)(this + 0x254) = 0;
-  *(undefined4 *)(this + 600) = 0;
-  *(undefined4 *)(this + 0x25c) = 0;
-  *(undefined4 *)(this + 0x260) = 0;
-  *(undefined4 *)(this + 0x264) = 0;
-  *(undefined4 *)(this + 0x268) = 0;
-  *(undefined4 *)(this + 0x26c) = 0;
-  *(undefined4 *)(this + 0x270) = 0;
-  *(undefined4 *)(this + 0x274) = 0;
+  pvVar3 = (void *)std::bad_alloc::ctor_dtor(uVar2);
+  this->field_b0 = pvVar3;
+  this->field_b4 = 0;
+  this->field_b8 = -1;
+  this->field_bc = false;
+  this->field_c0 = 0;
+  this->field_c4 = 0;
+  this->field_d8 = 0;
+  this->field_dc = 0;
+  this->field_e0 = 0;
+  this->field_e4 = 0;
+  this->field_e8 = 0;
+  this->field_100 = 0;
+  this->field_104 = 0;
+  this->field_108 = 0;
+  this->field_140 = 0;
+  this->field_144 = 0;
+  this->field_148 = 0;
+  this->field_14c = 0;
+  this->field_150 = 0;
+  this->field_154 = 0;
+  this->field_158 = 0;
+  this->field_15c = 0;
+  this->field_160 = 0;
+  this->field_164 = 0;
+  this->field_168 = 0;
+  this->field_16c = 0;
+  this->field_238 = 0;
+  this->field_240 = 0;
+  this->field_244 = 0;
+  this->field_248 = 0;
+  this->field_24c = 0;
+  this->field_250 = 0;
+  this->field_254 = 0;
+  this->field_258 = 0;
+  this->field_25c = 0;
+  this->field_260 = 0;
+  this->field_264 = 0;
+  this->field_268 = 0;
+  this->field_26c = 0;
+  this->field_270 = 0;
+  this->field_274 = 0;
   local_14._0_1_ = 0xd;
-  *(undefined ***)(this + 0x278) = vftable;
-  *(ObjectApplyCallback **)(this + 0x27c) = this;
-  Generic::ObfuscatedTypeOf<float>::ctor_dtor((ObfuscatedTypeOf<float> *)(this + 0x28c));
-  this[0x288] = (ObjectApplyCallback)0x1;
+  *(undefined ***)&this->field_0x278 = vftable;
+  *(ObjectApplyCallback **)&this->field_0x27c = this;
+  Generic::ObfuscatedTypeOf<float>::ctor_dtor(&this->obf_28c);
+  this->field_288 = true;
   local_14._0_1_ = 0xe;
-  Generic::ObfuscatedTypeOf<float>::ctor_dtor((ObfuscatedTypeOf<float> *)(this + 0x2a4));
-  this[0x2a0] = (ObjectApplyCallback)0x1;
+  Generic::ObfuscatedTypeOf<float>::ctor_dtor(&this->obf_2a4);
+  this->field_2a0 = true;
   local_14._0_1_ = 0xf;
-  uVar2 = std::bad_alloc::ctor_dtor();
-  *(undefined4 *)(this + 0x2b8) = uVar2;
-  *(undefined4 *)(this + 700) = 0;
-  *(undefined4 *)(this + 0x2dc) = 0;
-  *(undefined4 *)(this + 0x2e0) = 0;
-  *(undefined4 *)(this + 0x2e4) = 0;
-  *(undefined4 *)(this + 0x2e8) = 0;
-  *(undefined4 *)(this + 0x2ec) = 0;
-  this[0x308] = (ObjectApplyCallback)0x0;
-  *(undefined4 *)(this + 0x30c) = 0;
-  *(undefined4 *)(this + 0x310) = 0;
-  *(undefined4 *)(this + 0x314) = 0;
-  *(undefined4 *)(this + 0x318) = 0;
-  *(undefined4 *)(this + 0x31c) = 0;
-  *(undefined4 *)(this + 800) = 0;
-  *(undefined4 *)(this + 0x328) = 0;
-  *(undefined4 *)(this + 0x32c) = 0;
-  *(undefined8 *)(this + 0x300) = *(undefined8 *)(DAT_0126deec + 0x30);
-  this[0x348] = (ObjectApplyCallback)0x0;
-  this[0x349] = (ObjectApplyCallback)0x0;
-  this[0x341] = (ObjectApplyCallback)0x0;
-  this[0x340] = (ObjectApplyCallback)0x0;
-  *(undefined4 *)(this + 0xa8) = 0;
-  this[0x339] = (ObjectApplyCallback)0x0;
-  this[0x345] = (ObjectApplyCallback)0x0;
-  this[0x342] = (ObjectApplyCallback)0x1;
-  this[0x343] = (ObjectApplyCallback)0x0;
-  *(undefined4 *)(this + 0x2c0) = 0;
-  *(undefined4 *)(this + 0x2c4) = 0xbf800000;
-  *(undefined4 *)(this + 0x2c8) = 0;
-  *(undefined4 *)(this + 0x2d0) = 0;
-  *(undefined4 *)(this + 0x2d4) = 0;
-  *(undefined4 *)(this + 0x2cc) = 0;
-  this[0x330] = (ObjectApplyCallback)0x0;
-  this[0x331] = (ObjectApplyCallback)0x0;
-  this[0x335] = (ObjectApplyCallback)0x1;
-  *(undefined4 *)(this + 0x1f0) = 0x3f800000;
-  *(undefined4 *)(this + 500) = 0;
-  *(undefined4 *)(this + 0x1f8) = 0;
-  *(undefined4 *)(this + 0x1fc) = 0;
-  *(undefined4 *)(this + 0x200) = 0x3f800000;
-  *(undefined4 *)(this + 0x204) = 0;
-  *(undefined4 *)(this + 0x208) = 0;
-  *(undefined4 *)(this + 0x20c) = 0;
-  *(undefined4 *)(this + 0x210) = 0x3f800000;
-  *(undefined4 *)(this + 0x214) = 0;
-  *(undefined4 *)(this + 0x218) = 0;
-  *(undefined4 *)(this + 0x21c) = 0;
-  this[0x337] = (ObjectApplyCallback)0x0;
-  this[0x336] = (ObjectApplyCallback)0x0;
+  pvVar3 = (void *)std::bad_alloc::ctor_dtor();
+  this->field_2b8 = pvVar3;
+  this->field_2bc = 0;
+  this->field_2dc = 0;
+  this->field_2e0 = 0;
+  this->field_2e4 = 0;
+  this->field_2e8 = 0;
+  this->field_2ec = 0;
+  this->field_308 = false;
+  this->field_30c = 0;
+  this->field_310 = 0;
+  this->field_314 = 0;
+  this->field_318 = 0;
+  this->field_31c = 0;
+  this->field_320 = 0;
+  this->field_328 = 0;
+  this->field_32c = 0;
+  uVar1 = *(undefined8 *)(DAT_0126deec + 0x30);
+  this->field_300 = (int)uVar1;
+  this->field_304 = (int)((ulonglong)uVar1 >> 0x20);
+  this->field_348 = false;
+  this->field_349 = false;
+  this->field_341 = false;
+  this->field_340 = false;
+  this->field_a8 = 0;
+  this->field_339 = false;
+  this->field_345 = false;
+  this->field_342 = true;
+  this->field_343 = false;
+  this->field_2c0 = 0;
+  this->field_2c4 = -1.0;
+  this->field_2c8 = 0;
+  this->field_2d0 = 0;
+  this->field_2d4 = 0;
+  this->field_2cc = 0;
+  this->field_330 = false;
+  this->field_331 = false;
+  this->field_335 = true;
+  this->field_1f0 = 1.0;
+  this->field_1f4 = 0;
+  this->field_1f8 = 0;
+  this->field_1fc = 0;
+  this->field_200 = 1.0;
+  this->field_204 = 0;
+  this->field_208 = 0;
+  this->field_20c = 0;
+  this->field_210 = 1.0;
+  this->field_214 = 0;
+  this->field_218 = 0;
+  this->field_21c = 0;
+  this->field_337 = false;
+  this->field_336 = false;
   local_14 = CONCAT31(local_14._1_3_,0x13);
   if (DAT_01942c7b != '\0') {
-    Bits_SetMaskedValue(CONCAT22(*(undefined2 *)(this + 4),*(undefined2 *)(this + 4)));
-    Bits_SetMaskedValue(CONCAT22(*(undefined2 *)(this + 4),*(undefined2 *)(this + 4)));
+    Bits_SetMaskedValue(CONCAT22(*(undefined2 *)&this->field_0x4,*(undefined2 *)&this->field_0x4));
+    Bits_SetMaskedValue(CONCAT22(*(undefined2 *)&this->field_0x4,*(undefined2 *)&this->field_0x4));
   }
-  if (this[0x288] == (ObjectApplyCallback)0x0) {
-    *(uint *)(this + 0x298) =
-         ~*(uint *)(this + 0x284) & 0x3f800000 | *(uint *)(this + 0x284) & 0xc07fffff;
-  }
-  else {
-    Ordinal_5021(*(undefined4 *)(this + 0x290),*(undefined4 *)(this + 0x294),0x3f800000);
-  }
-  if (this[0x2a0] == (ObjectApplyCallback)0x0) {
-    *(uint *)(this + 0x2b0) =
-         ~*(uint *)(this + 0x29c) & 0x3f800000 | *(uint *)(this + 0x29c) & 0xc07fffff;
+  if (this->field_288 == false) {
+    this->field_298 = ~this->field_284 & 0x3f800000 | this->field_284 & 0xc07fffff;
   }
   else {
-    Ordinal_5021(*(undefined4 *)(this + 0x2a8),*(undefined4 *)(this + 0x2ac),0x3f800000);
+    Ordinal_5021((this->obf_28c).base.field_04,(this->obf_28c).base.field_08,0x3f800000);
   }
-  this[0x347] = (ObjectApplyCallback)0x0;
-  this[0x344] = (ObjectApplyCallback)0x0;
-  this[0x338] = (ObjectApplyCallback)0x0;
-  uVar2 = Mat3x4_GetIdentitySingleton();
-  Mat3x4_CopyFromBlock(uVar2);
-  this[0x334] = (ObjectApplyCallback)0x0;
+  if (this->field_2a0 == false) {
+    this->field_2b0 = ~this->field_29c & 0x3f800000 | this->field_29c & 0xc07fffff;
+  }
+  else {
+    Ordinal_5021((this->obf_2a4).base.field_04,(this->obf_2a4).base.field_08,0x3f800000);
+  }
+  this->field_347 = false;
+  this->field_344 = false;
+  this->field_338 = false;
+  uVar4 = Mat3x4_GetIdentitySingleton();
+  Mat3x4_CopyFromBlock(uVar4);
+  this->field_334 = false;
   if ((_DAT_012779a0 & 1) == 0) {
     _DAT_012779a0 = _DAT_012779a0 | 1;
     DAT_01277994 = 0;
     DAT_01277998 = 0;
     DAT_0127799c = 0;
   }
-  *(undefined4 *)(this + 0x174) = DAT_01277994;
-  *(undefined4 *)(this + 0x178) = DAT_01277998;
-  *(undefined4 *)(this + 0x17c) = DAT_0127799c;
+  this->field_174 = DAT_01277994;
+  this->field_178 = DAT_01277998;
+  this->field_17c = DAT_0127799c;
   if ((DAT_012779b4 & 1) == 0) {
     DAT_012779b4 = DAT_012779b4 | 1;
     DAT_012779a8 = 0;
     DAT_012779ac = 0;
     DAT_012779b0 = 0;
   }
-  *(undefined4 *)(this + 0x180) = DAT_012779a8;
-  *(undefined4 *)(this + 0x184) = DAT_012779ac;
-  *(undefined4 *)(this + 0x188) = DAT_012779b0;
-  *(undefined4 *)(this + 0x194) = 0;
-  *(undefined4 *)(this + 0x198) = 0;
-  *(undefined4 *)(this + 400) = 0x3f800000;
-  *(undefined4 *)(this + 0x19c) = 0;
-  *(undefined4 *)(this + 0x1a4) = 0;
-  *(undefined4 *)(this + 0x1a0) = 0x3f800000;
-  *(undefined4 *)(this + 0x1a8) = 0;
-  *(undefined4 *)(this + 0x1ac) = 0;
-  *(undefined4 *)(this + 0x1b0) = 0x3f800000;
-  *(undefined4 *)(this + 0x1b4) = 0;
-  *(undefined4 *)(this + 0x1b8) = 0;
-  *(undefined4 *)(this + 0x1bc) = 0;
-  *(undefined4 *)(this + 0x1c4) = 0;
-  *(undefined4 *)(this + 0x1c8) = 0;
-  *(undefined4 *)(this + 0x1c0) = 0x3f800000;
-  *(undefined4 *)(this + 0x1cc) = 0;
-  *(undefined4 *)(this + 0x1d4) = 0;
-  *(undefined4 *)(this + 0x1d0) = 0x3f800000;
-  *(undefined4 *)(this + 0x1d8) = 0;
-  *(undefined4 *)(this + 0x1dc) = 0;
-  *(undefined4 *)(this + 0x1e0) = 0x3f800000;
-  *(undefined4 *)(this + 0x1e4) = 0;
-  *(undefined4 *)(this + 0x1e8) = 0;
-  *(undefined4 *)(this + 0x1ec) = 0;
-  *(undefined4 *)(this + 0x23c) = 0;
-  this[0x2d8] = (ObjectApplyCallback)0x0;
-  this[0x34a] = (ObjectApplyCallback)0x0;
-  *(undefined4 *)(this + 0x2e0) = DAT_01277b08;
-  *(undefined4 *)(this + 0x2e4) = DAT_01277b0c;
-  *(undefined4 *)(this + 0x2e8) = DAT_01277b08;
-  *(undefined4 *)(this + 0x2ec) = DAT_01277b0c;
-  *(undefined4 *)(this + 0x2f0) = 0;
-  *(undefined4 *)(this + 0x324) = 0xffffffff;
-  *(undefined8 *)(this + 0x2f8) = 0;
+  this->field_180 = DAT_012779a8;
+  this->field_184 = DAT_012779ac;
+  this->field_188 = DAT_012779b0;
+  this->field_194 = 0;
+  this->field_198 = 0;
+  this->field_190 = 1.0;
+  this->field_19c = 0;
+  this->field_1a4 = 0;
+  this->field_1a0 = 1.0;
+  this->field_1a8 = 0;
+  this->field_1ac = 0;
+  this->field_1b0 = 1.0;
+  this->field_1b4 = 0;
+  this->field_1b8 = 0;
+  this->field_1bc = 0;
+  this->field_1c4 = 0;
+  this->field_1c8 = 0;
+  this->field_1c0 = 1.0;
+  this->field_1cc = 0;
+  this->field_1d4 = 0;
+  this->field_1d0 = 1.0;
+  this->field_1d8 = 0;
+  this->field_1dc = 0;
+  this->field_1e0 = 1.0;
+  this->field_1e4 = 0;
+  this->field_1e8 = 0;
+  this->field_1ec = 0;
+  this->field_23c = 0;
+  this->field_2d8 = false;
+  this->field_34a = false;
+  this->field_2e0 = DAT_01277b08;
+  this->field_2e4 = DAT_01277b0c;
+  this->field_2e8 = DAT_01277b08;
+  this->field_2ec = DAT_01277b0c;
+  this->field_2f0 = 0;
+  this->field_324 = -1;
+  this->field_2f8 = 0;
+  this->field_2fc = 0;
   if ((_DAT_01279310 & 1) == 0) {
     _DAT_01279310 = _DAT_01279310 | 1;
-    DAT_01279300 = 0x3f800000;
-    DAT_01279304 = 0x3f800000;
-    DAT_01279308 = 0x3f800000;
-    DAT_0127930c = 0x3f800000;
+    DAT_01279300 = 1.0;
+    DAT_01279304 = 1.0;
+    DAT_01279308 = 1.0;
+    DAT_0127930c = 1.0;
   }
-  *(undefined4 *)(this + 0xf0) = DAT_01279300;
-  *(undefined4 *)(this + 0xf4) = DAT_01279304;
-  *(undefined4 *)(this + 0xf8) = DAT_01279308;
-  *(undefined4 *)(this + 0xfc) = DAT_0127930c;
-  this[0x346] = (ObjectApplyCallback)0x0;
-  this[0x333] = (ObjectApplyCallback)0x0;
-  *(undefined4 *)(this + 0x33c) = 0;
+  this->field_f0 = DAT_01279300;
+  this->field_f4 = DAT_01279304;
+  this->field_f8 = DAT_01279308;
+  this->field_fc = DAT_0127930c;
+  this->field_346 = false;
+  this->field_333 = false;
+  this->field_33c = 0;
   if (DAT_01279030 != 0) {
     SoundMgr_RegisterGameObject(this);
   }
@@ -11291,26 +11388,27 @@ Object * __thiscall sr::Object::vf00(Object *this,byte param_2)
 void __thiscall sr::Object::vf01(Object *this,int *param_2,undefined4 param_3,int param_4)
 
 {
-  uint uVar1;
-  int iVar2;
-  char cVar3;
-  undefined4 uVar4;
+  void *pvVar1;
+  char cVar2;
+  undefined4 uVar3;
+  int iVar4;
   int iVar5;
   int iVar6;
-  int iVar7;
-  uint *puVar8;
-  void *pvVar9;
+  uint *puVar7;
+  void *pvVar8;
+  uint uVar9;
   int iVar10;
   int iVar11;
   undefined4 *puVar12;
   int iVar13;
   uint uVar14;
   uint uVar15;
-  uint *puVar16;
-  int *piVar17;
-  undefined4 *puVar18;
-  uint *puVar19;
-  int iVar20;
+  uint uVar16;
+  uint *puVar17;
+  int *piVar18;
+  undefined4 *puVar19;
+  uint *puVar20;
+  int iVar21;
   int iStack_84;
   uint uStack_60;
   uint uStack_5c;
@@ -11325,341 +11423,342 @@ void __thiscall sr::Object::vf01(Object *this,int *param_2,undefined4 param_3,in
   int *piStack_10;
   int iStack_4;
   
-  iVar5 = param_4;
-  uVar4 = Table_FindIndexBinary(param_3,DAT_01959f38);
-  Havok::Collidable::vf01(param_2,uVar4,iVar5);
+  iVar4 = param_4;
+  uVar3 = Table_FindIndexBinary(param_3,DAT_01959f38);
+  Havok::Collidable::vf01(&this->base,param_2,uVar3,iVar4);
   if (*(int *)(param_4 + 0xc) < 1) {
     (**(code **)(*param_2 + 0x18))(&local_54,4);
-    if (this[0x288] == (Object)0x0) {
-      *(uint *)(this + 0x298) =
-           ~*(uint *)(this + 0x284) & uStack_5c | ~uStack_5c & *(uint *)(this + 0x284);
+    if (this->byte_288 == 0) {
+      this->mask_298 = ~this->mask_284 & uStack_5c | ~uStack_5c & this->mask_284;
     }
     else {
-      Ordinal_5021(*(undefined4 *)(this + 0x290),*(undefined4 *)(this + 0x294),uStack_5c);
+      Ordinal_5021(this->vec_290,this->field_294,uStack_5c);
     }
     (**(code **)(*param_2 + 0x18))(&iStack_58,4);
-    if (this[0x2a0] == (Object)0x0) {
-      *(uint *)(this + 0x2b0) =
-           ~*(uint *)(this + 0x29c) & uStack_60 | ~uStack_60 & *(uint *)(this + 0x29c);
+    if (this->byte_2a0 == 0) {
+      this->field_2b0 = ~this->field_29c & uStack_60 | ~uStack_60 & this->field_29c;
     }
     else {
-      Ordinal_5021(*(undefined4 *)(this + 0x2a8),*(undefined4 *)(this + 0x2ac),uStack_60);
+      Ordinal_5021(this->field_2a8,this->field_2ac,uStack_60);
     }
-    Stream_ReadWString(param_2,this + 0x328);
-    Stream_ReadWString(param_2,this + 0x32c);
-    iVar5 = Table_GetEntryField_0071eba0();
+    Stream_ReadWString(param_2,&this->refbuf_328);
+    Stream_ReadWString(param_2,&this->refbuf_32c);
+    iVar4 = Table_GetEntryField_0071eba0();
     if (*(char *)(DAT_0126de9c + 0x20) == '\0') {
-      uVar1 = *(uint *)(iVar5 + 0x98);
-      if (this[0x288] == (Object)0x0) {
-        *(uint *)(this + 0x298) =
-             ~*(uint *)(this + 0x284) & uVar1 | ~uVar1 & *(uint *)(this + 0x284);
+      uVar9 = *(uint *)(iVar4 + 0x98);
+      if (this->byte_288 == 0) {
+        this->mask_298 = ~this->mask_284 & uVar9 | ~uVar9 & this->mask_284;
       }
       else {
-        Ordinal_5021(*(undefined4 *)(this + 0x290),*(undefined4 *)(this + 0x294),uVar1);
+        Ordinal_5021(this->vec_290,this->field_294,uVar9);
       }
-      uVar1 = *(uint *)(iVar5 + 0x98);
-      if (this[0x2a0] == (Object)0x0) {
-        *(uint *)(this + 0x2b0) =
-             ~*(uint *)(this + 0x29c) & uVar1 | ~uVar1 & *(uint *)(this + 0x29c);
+      uVar9 = *(uint *)(iVar4 + 0x98);
+      if (this->byte_2a0 == 0) {
+        this->field_2b0 = ~this->field_29c & uVar9 | ~uVar9 & this->field_29c;
       }
       else {
-        Ordinal_5021(*(undefined4 *)(this + 0x2a8),*(undefined4 *)(this + 0x2ac),uVar1);
+        Ordinal_5021(this->field_2a8,this->field_2ac,uVar9);
       }
-      cVar3 = Str_IsBlankWide();
-      if (cVar3 == '\0') {
+      cVar2 = Str_IsBlankWide();
+      if (cVar2 == '\0') {
         Class_InsertUnderLock(this);
       }
     }
-    iVar20 = 0;
-    if (0 < *(int *)(iVar5 + 0xd8)) {
+    iVar21 = 0;
+    if (0 < *(int *)(iVar4 + 0xd8)) {
       do {
-        iVar6 = *(int *)(iVar5 + 0xd4) + iVar20 * 8;
-        if ((*(int *)(*(int *)(iVar5 + 0xd4) + iVar20 * 8) != DAT_01277b08) ||
-           (*(int *)(iVar6 + 4) != DAT_01277b0c)) {
-          iVar6 = Stream_SerializeRecord(0,iVar6,param_4,4,DAT_01959d18);
-          if (iVar6 == 0) {
+        iVar5 = *(int *)(iVar4 + 0xd4) + iVar21 * 8;
+        if ((*(int *)(*(int *)(iVar4 + 0xd4) + iVar21 * 8) != DAT_01277b08) ||
+           (*(int *)(iVar5 + 4) != DAT_01277b0c)) {
+          iVar5 = Stream_SerializeRecord(0,iVar5,param_4,4,DAT_01959d18);
+          if (iVar5 == 0) {
             local_54 = 0;
           }
           else {
-            local_54 = *(undefined4 *)(iVar6 + 4);
+            local_54 = *(undefined4 *)(iVar5 + 4);
           }
-          iVar6 = *(int *)(this + 0xb0);
-          iVar7 = std::bad_alloc::ctor_dtor(iVar6,*(undefined4 *)(iVar6 + 4),&local_54);
+          iVar5 = this->field_b0;
+          iVar6 = std::bad_alloc::ctor_dtor(iVar5,*(undefined4 *)(iVar5 + 4),&local_54);
           std::length_error::ctor_dtor(1);
-          *(int *)(iVar6 + 4) = iVar7;
-          **(int **)(iVar7 + 4) = iVar7;
+          *(int *)(iVar5 + 4) = iVar6;
+          **(int **)(iVar6 + 4) = iVar6;
           Obj_SetIdDerivedField(this);
           param_4 = iStack_4;
         }
-        iVar20 = iVar20 + 1;
-      } while (iVar20 < *(int *)(iVar5 + 0xd8));
+        iVar21 = iVar21 + 1;
+      } while (iVar21 < *(int *)(iVar4 + 0xd8));
     }
-    *(undefined4 *)(this + 0x2dc) = 0;
-    uVar1 = *(uint *)(iVar5 + 0x114);
-    if (uVar1 != *(uint *)(this + 0x244)) {
-      if ((int)uVar1 < 1) {
-        pvVar9 = *(void **)(this + 0x240);
-        if (pvVar9 != (void *)0x0) {
+    this->hRef_2dc = 0;
+    uVar9 = *(uint *)(iVar4 + 0x114);
+    if (uVar9 != this->field_244) {
+      if ((int)uVar9 < 1) {
+        pvVar8 = this->vec_240;
+        if (pvVar8 != (void *)0x0) {
           _eh_vector_destructor_iterator_
-                    (pvVar9,4,*(int *)((int)pvVar9 + -4),(_func_void_void_ptr *)&LAB_008dbab0);
-          Mem_FreeOrRelease((int)pvVar9 + -4,DAT_011e86d8);
+                    (pvVar8,4,*(int *)((int)pvVar8 + -4),(_func_void_void_ptr *)&LAB_008dbab0);
+          Mem_FreeOrRelease((int)pvVar8 + -4,DAT_011e86d8);
         }
-        *(undefined4 *)(this + 0x240) = 0;
+        this->vec_240 = (void *)0x0;
       }
       else {
-        uVar14 = -(uint)((int)((ulonglong)uVar1 * 4 >> 0x20) != 0) | (uint)((ulonglong)uVar1 * 4);
-        puVar8 = (uint *)Mem_AllocWithTlsHeap
+        uVar14 = -(uint)((int)((ulonglong)uVar9 * 4 >> 0x20) != 0) | (uint)((ulonglong)uVar9 * 4);
+        puVar7 = (uint *)Mem_AllocWithTlsHeap
                                    (-(uint)(0xfffffffb < uVar14) | uVar14 + 4,DAT_011e86e0);
-        if (puVar8 == (uint *)0x0) {
+        if (puVar7 == (uint *)0x0) {
           std::exception::exception((exception *)appuStack_28,&PTR_s_bad_allocation_0110581c,1);
           appuStack_28[0] = std::bad_alloc::vftable;
                     /* WARNING: Subroutine does not return */
           _CxxThrowException(appuStack_28,(ThrowInfo *)&DAT_01050758);
         }
-        puVar16 = puVar8 + 1;
-        *puVar8 = uVar1;
-        puVar8 = puVar16;
+        puVar17 = puVar7 + 1;
+        *puVar7 = uVar9;
+        puVar7 = puVar17;
         _eh_vector_constructor_iterator_
-                  (puVar16,4,uVar1,(_func_void_void_ptr *)&LAB_008dbd50,
+                  (puVar17,4,uVar9,(_func_void_void_ptr *)&LAB_008dbd50,
                    (_func_void_void_ptr *)&LAB_008dbab0);
-        if (*(int *)(this + 0x240) != 0) {
-          uVar14 = uVar1;
-          if ((int)*(uint *)(this + 0x244) <= (int)uVar1) {
-            uVar14 = *(uint *)(this + 0x244);
+        if (this->vec_240 != (void *)0x0) {
+          uVar14 = uVar9;
+          if ((int)this->field_244 <= (int)uVar9) {
+            uVar14 = this->field_244;
           }
           for (; uVar14 != 0; uVar14 = uVar14 - 1) {
-            iVar20 = (uVar14 - 1) * 4;
-            uVar15 = *(uint *)(*(int *)(this + 0x240) + iVar20) & 0xffff;
-            uVar4 = (&g_HandleTable)[uVar15 * 2];
-            if ((&g_HandleTable_check)[uVar15 * 2] != *(int *)(*(int *)(this + 0x240) + iVar20)) {
-              uVar4 = 0;
+            iVar21 = (uVar14 - 1) * 4;
+            uVar15 = *(uint *)((int)this->vec_240 + iVar21) & 0xffff;
+            uVar3 = (&g_HandleTable)[uVar15 * 2];
+            if ((&g_HandleTable_check)[uVar15 * 2] != *(int *)((int)this->vec_240 + iVar21)) {
+              uVar3 = 0;
             }
-            puVar19 = puVar8;
-            Handle_AssignNodeRef(uVar4);
-            puVar16 = puVar8;
-            puVar8 = puVar19;
+            puVar20 = puVar7;
+            Handle_AssignNodeRef(uVar3);
+            puVar17 = puVar7;
+            puVar7 = puVar20;
           }
-          pvVar9 = *(void **)(this + 0x240);
-          if (pvVar9 != (void *)0x0) {
+          pvVar8 = this->vec_240;
+          if (pvVar8 != (void *)0x0) {
             _eh_vector_destructor_iterator_
-                      (pvVar9,4,*(int *)((int)pvVar9 + -4),(_func_void_void_ptr *)&LAB_008dbab0);
-            Mem_FreeOrRelease((int)pvVar9 + -4,DAT_011e86d8);
+                      (pvVar8,4,*(int *)((int)pvVar8 + -4),(_func_void_void_ptr *)&LAB_008dbab0);
+            Mem_FreeOrRelease((int)pvVar8 + -4,DAT_011e86d8);
           }
         }
-        *(uint **)(this + 0x240) = puVar16;
+        this->vec_240 = puVar17;
       }
-      *(uint *)(this + 0x244) = uVar1;
+      this->field_244 = uVar9;
     }
-    iVar20 = iStack_4;
-    iVar6 = 0;
-    if (0 < (int)uVar1) {
+    iVar21 = iStack_4;
+    iVar5 = 0;
+    if (0 < (int)uVar9) {
       do {
-        iVar7 = *(int *)(iVar5 + 0x110) + iVar6 * 8;
-        if ((*(int *)(*(int *)(iVar5 + 0x110) + iVar6 * 8) != DAT_01277b08) ||
-           (*(int *)(iVar7 + 4) != DAT_01277b0c)) {
-          uVar4 = Resource_LoadAndPublish(iVar7,iVar20);
-          Handle_AssignNodeRef(uVar4);
+        iVar6 = *(int *)(iVar4 + 0x110) + iVar5 * 8;
+        if ((*(int *)(*(int *)(iVar4 + 0x110) + iVar5 * 8) != DAT_01277b08) ||
+           (*(int *)(iVar6 + 4) != DAT_01277b0c)) {
+          uVar3 = Resource_LoadAndPublish(iVar6,iVar21);
+          Handle_AssignNodeRef(uVar3);
         }
-        iVar6 = iVar6 + 1;
-      } while (iVar6 < (int)uVar1);
+        iVar5 = iVar5 + 1;
+      } while (iVar5 < (int)uVar9);
     }
+    uVar14 = *(uint *)&(this->base).field_0x60 & 0xffff;
     iStack_50 = DAT_01277b08;
-    iVar5 = (&g_HandleTable)[(*(uint *)(this + 0x60) & 0xffff) * 2];
+    iVar4 = (&g_HandleTable)[uVar14 * 2];
     aiStack_4c[0] = DAT_01277b0c;
-    if ((((&g_HandleTable_check)[(*(uint *)(this + 0x60) & 0xffff) * 2] == *(int *)(this + 0x60)) &&
-        (iVar5 != 0)) && (cVar3 = Tree_IsAncestorOf(DAT_01279330), cVar3 != '\0')) {
-      iStack_50 = *(int *)(iVar5 + 0x220);
-      aiStack_4c[0] = *(int *)(iVar5 + 0x224);
+    if ((((&g_HandleTable_check)[uVar14 * 2] == *(int *)&(this->base).field_0x60) && (iVar4 != 0))
+       && (cVar2 = Tree_IsAncestorOf(DAT_01279330), cVar2 != '\0')) {
+      iStack_50 = *(int *)(iVar4 + 0x220);
+      aiStack_4c[0] = *(int *)(iVar4 + 0x224);
       if ((iStack_50 != DAT_01277b08) || (aiStack_4c[0] != DAT_01277b0c)) {
-        this[0x338] = (Object)0x1;
-        if (*(int *)(this + 0x25c) < 1) {
-          *(undefined4 *)(this + 0x25c) = 1;
+        this->byte_338 = 1;
+        if (this->field_25c < 1) {
+          this->field_25c = 1;
         }
-        if (*(int *)(this + 0x264) < 1) {
-          uVar14 = *(uint *)(this + 0x25c);
-          iVar5 = *(int *)(this + 600);
-          if (uVar14 != *(uint *)(this + 0x264)) {
+        if ((int)this->field_264 < 1) {
+          uVar14 = this->field_25c;
+          uVar15 = this->field_258;
+          if (uVar14 != this->field_264) {
             if ((int)uVar14 < 1) {
-              Mem_FreeOrRelease(*(undefined4 *)(this + 0x260),DAT_011e86d8);
-              *(undefined4 *)(this + 0x260) = 0;
+              Mem_FreeOrRelease(this->alloc_260,DAT_011e86d8);
+              this->alloc_260 = (void *)0x0;
             }
             else {
-              iVar20 = std::bad_alloc::ctor_dtor
-                                 (-(uint)((int)((ulonglong)uVar14 * 8 >> 0x20) != 0) |
-                                  (uint)((ulonglong)uVar14 * 8),&DAT_011e86e0);
-              if (*(int *)(this + 0x260) != 0) {
-                iVar6 = *(int *)(this + 0x264);
-                if (iVar5 < *(int *)(this + 0x264)) {
-                  iVar6 = iVar5;
+              pvVar8 = (void *)std::bad_alloc::ctor_dtor
+                                         (-(uint)((int)((ulonglong)uVar14 * 8 >> 0x20) != 0) |
+                                          (uint)((ulonglong)uVar14 * 8),&DAT_011e86e0);
+              if (this->alloc_260 != (void *)0x0) {
+                uVar16 = this->field_264;
+                if ((int)uVar15 < (int)this->field_264) {
+                  uVar16 = uVar15;
                 }
-                while (iVar6 != 0) {
-                  iVar5 = *(int *)(this + 0x260);
-                  iVar7 = iVar6 + -1;
-                  *(undefined4 *)(iVar20 + iVar7 * 8) = *(undefined4 *)(iVar5 + -8 + iVar6 * 8);
-                  *(undefined4 *)(iVar20 + 4 + iVar7 * 8) = *(undefined4 *)(iVar5 + 4 + iVar7 * 8);
-                  iVar6 = iVar7;
+                while (uVar16 != 0) {
+                  pvVar1 = this->alloc_260;
+                  uVar15 = uVar16 - 1;
+                  *(undefined4 *)((int)pvVar8 + uVar15 * 8) =
+                       *(undefined4 *)((int)pvVar1 + uVar16 * 8 + -8);
+                  *(undefined4 *)((int)pvVar8 + uVar15 * 8 + 4) =
+                       *(undefined4 *)((int)pvVar1 + uVar15 * 8 + 4);
+                  uVar16 = uVar15;
                 }
-                Mem_FreeOrRelease(*(undefined4 *)(this + 0x260),DAT_011e86d8);
+                Mem_FreeOrRelease(this->alloc_260,DAT_011e86d8);
               }
-              *(int *)(this + 0x260) = iVar20;
+              this->alloc_260 = pvVar8;
             }
-            *(uint *)(this + 0x264) = uVar14;
+            this->field_264 = uVar14;
           }
         }
-        *(undefined4 *)(this + 600) = 1;
+        this->field_258 = 1;
         iStack_84 = Resource_LoadAndPublish(&iStack_50,iStack_4);
-        piVar17 = *(int **)(this + 0x260);
-        piVar17[1] = iStack_84;
-        *piVar17 = (int)(this + 0x278);
-        iVar20 = *(int *)(this + 0x268);
-        iVar5 = iVar20 + 1;
-        if (*(int *)(this + 0x26c) < iVar5) {
-          *(int *)(this + 0x26c) = iVar5;
+        piVar18 = this->alloc_260;
+        piVar18[1] = iStack_84;
+        *piVar18 = (int)&this->obj_278;
+        iVar21 = this->field_268;
+        iVar4 = iVar21 + 1;
+        if (this->field_26c < iVar4) {
+          this->field_26c = iVar4;
         }
-        if (*(int *)(this + 0x274) < iVar5) {
-          uVar14 = *(uint *)(this + 0x26c);
-          iVar6 = *(int *)(this + 0x268);
-          if (uVar14 != *(uint *)(this + 0x274)) {
+        if ((int)this->field_274 < iVar4) {
+          uVar14 = this->field_26c;
+          uVar15 = this->field_268;
+          if (uVar14 != this->field_274) {
             if ((int)uVar14 < 1) {
-              Mem_FreeOrRelease(*(undefined4 *)(this + 0x270),DAT_011e86d8);
-              *(undefined4 *)(this + 0x270) = 0;
+              Mem_FreeOrRelease(this->alloc_270,DAT_011e86d8);
+              this->alloc_270 = (void *)0x0;
             }
             else {
-              pvVar9 = (void *)std::bad_alloc::ctor_dtor
+              pvVar8 = (void *)std::bad_alloc::ctor_dtor
                                          (-(uint)((int)((ulonglong)uVar14 * 4 >> 0x20) != 0) |
                                           (uint)((ulonglong)uVar14 * 4),&DAT_011e86e0);
-              if (pvVar9 == (void *)0x0) {
-                pvVar9 = (void *)0x0;
+              if (pvVar8 == (void *)0x0) {
+                pvVar8 = (void *)0x0;
               }
               else {
                 _vector_constructor_iterator_
-                          (pvVar9,4,uVar14,(_func_void_ptr_void_ptr *)&LAB_00888dd0);
+                          (pvVar8,4,uVar14,(_func_void_ptr_void_ptr *)&LAB_00888dd0);
               }
-              if (*(int *)(this + 0x270) != 0) {
-                iVar7 = *(int *)(this + 0x274);
-                if (iVar6 < *(int *)(this + 0x274)) {
-                  iVar7 = iVar6;
+              if (this->alloc_270 != (void *)0x0) {
+                uVar16 = this->field_274;
+                if ((int)uVar15 < (int)this->field_274) {
+                  uVar16 = uVar15;
                 }
-                for (; iVar7 != 0; iVar7 = iVar7 + -1) {
-                  *(undefined4 *)((int)pvVar9 + (iVar7 + -1) * 4) =
-                       *(undefined4 *)(*(int *)(this + 0x270) + -4 + iVar7 * 4);
+                for (; uVar16 != 0; uVar16 = uVar16 - 1) {
+                  *(undefined4 *)((int)pvVar8 + (uVar16 - 1) * 4) =
+                       *(undefined4 *)((int)this->alloc_270 + uVar16 * 4 + -4);
                 }
-                Mem_FreeOrRelease(*(undefined4 *)(this + 0x270),DAT_011e86d8);
+                Mem_FreeOrRelease(this->alloc_270,DAT_011e86d8);
               }
-              *(void **)(this + 0x270) = pvVar9;
+              this->alloc_270 = pvVar8;
             }
-            *(uint *)(this + 0x274) = uVar14;
+            this->field_274 = uVar14;
           }
         }
-        *(int *)(this + 0x268) = iVar5;
-        puVar12 = (undefined4 *)(*(int *)(this + 0x270) + iVar20 * 4);
+        this->field_268 = iVar4;
+        puVar12 = (undefined4 *)((int)this->alloc_270 + iVar21 * 4);
         if (iStack_84 == 0) {
           *puVar12 = 0;
         }
         else {
           *puVar12 = *(undefined4 *)(iStack_84 + 4);
-          iVar5 = uVar1 + 2;
-          if (*(int *)(this + 0x24c) < iVar5) {
-            *(int *)(this + 0x24c) = iVar5;
+          iVar4 = uVar9 + 2;
+          if (this->field_24c < iVar4) {
+            this->field_24c = iVar4;
           }
-          if (*(int *)(this + 0x254) < iVar5) {
-            uVar14 = *(uint *)(this + 0x24c);
-            iVar5 = *(int *)(this + 0x248);
-            if (uVar14 != *(uint *)(this + 0x254)) {
+          if ((int)this->field_254 < iVar4) {
+            uVar14 = this->field_24c;
+            uVar15 = this->field_248;
+            if (uVar14 != this->field_254) {
               if ((int)uVar14 < 1) {
-                pvVar9 = *(void **)(this + 0x250);
-                if (pvVar9 != (void *)0x0) {
+                pvVar8 = this->vec_250;
+                if (pvVar8 != (void *)0x0) {
                   _eh_vector_destructor_iterator_
-                            (pvVar9,0x18,*(int *)((int)pvVar9 + -4),Dtor_ReleaseMemberAndRefs);
-                  Mem_FreeOrRelease((int)pvVar9 + -4,DAT_011e86d8);
+                            (pvVar8,0x18,*(int *)((int)pvVar8 + -4),Dtor_ReleaseMemberAndRefs);
+                  Mem_FreeOrRelease((int)pvVar8 + -4,DAT_011e86d8);
                 }
-                *(undefined4 *)(this + 0x250) = 0;
+                this->vec_250 = (void *)0x0;
               }
               else {
-                uVar15 = -(uint)((int)((ulonglong)uVar14 * 0x18 >> 0x20) != 0) |
+                uVar16 = -(uint)((int)((ulonglong)uVar14 * 0x18 >> 0x20) != 0) |
                          (uint)((ulonglong)uVar14 * 0x18);
-                puVar8 = (uint *)Mem_AllocWithTlsHeap
-                                           (-(uint)(0xfffffffb < uVar15) | uVar15 + 4,DAT_011e86e0);
-                if (puVar8 == (uint *)0x0) {
+                puVar7 = (uint *)Mem_AllocWithTlsHeap
+                                           (-(uint)(0xfffffffb < uVar16) | uVar16 + 4,DAT_011e86e0);
+                if (puVar7 == (uint *)0x0) {
                   std::exception::exception
                             ((exception *)appuStack_40,&PTR_s_bad_allocation_0110581c,1);
                   appuStack_40[0] = std::bad_alloc::vftable;
                     /* WARNING: Subroutine does not return */
                   _CxxThrowException(appuStack_40,(ThrowInfo *)&DAT_01050758);
                 }
-                puVar16 = puVar8 + 1;
-                *puVar8 = uVar14;
+                puVar17 = puVar7 + 1;
+                *puVar7 = uVar14;
                 _eh_vector_constructor_iterator_
-                          (puVar16,0x18,uVar14,TestNode_Release,Dtor_ReleaseMemberAndRefs);
-                if (*(int *)(this + 0x250) != 0) {
-                  iVar20 = *(int *)(this + 0x254);
-                  if (iVar5 < *(int *)(this + 0x254)) {
-                    iVar20 = iVar5;
+                          (puVar17,0x18,uVar14,TestNode_Release,Dtor_ReleaseMemberAndRefs);
+                if (this->vec_250 != (void *)0x0) {
+                  uVar16 = this->field_254;
+                  if ((int)uVar15 < (int)this->field_254) {
+                    uVar16 = uVar15;
                   }
-                  if (iVar20 != 0) {
-                    iVar5 = -8 - (int)puVar16;
-                    puVar8 = puVar8 + iVar20 * 6 + 3;
+                  if (uVar16 != 0) {
+                    iVar4 = -8 - (int)puVar17;
+                    puVar7 = puVar7 + uVar16 * 6 + 3;
                     while( true ) {
-                      iVar20 = iVar20 + -1;
-                      puVar19 = puVar8 + -6;
-                      piVar17 = (int *)(*(int *)(this + 0x250) + iVar5 + (int)puVar19);
-                      uVar15 = *(uint *)(*(int *)(this + 0x250) + iVar5 + (int)puVar19) & 0xffff;
-                      uVar4 = (&g_HandleTable)[uVar15 * 2];
-                      if ((&g_HandleTable_check)[uVar15 * 2] != *piVar17) {
-                        uVar4 = 0;
+                      uVar16 = uVar16 - 1;
+                      iVar21 = (int)this->vec_250 + iVar4;
+                      puVar20 = puVar7 + -6;
+                      piVar18 = (int *)(iVar21 + (int)puVar20);
+                      uVar15 = *(uint *)(iVar21 + (int)puVar20) & 0xffff;
+                      uVar3 = (&g_HandleTable)[uVar15 * 2];
+                      if ((&g_HandleTable_check)[uVar15 * 2] != *piVar18) {
+                        uVar3 = 0;
                       }
-                      Handle_AssignNodeRef(uVar4);
-                      *(char *)(puVar8 + -7) = (char)piVar17[1];
-                      *puVar19 = piVar17[2];
-                      uVar4 = (&g_HandleTable)[(piVar17[3] & 0xffffU) * 2];
-                      iStack_58 = (&g_HandleTable_check)[(piVar17[3] & 0xffffU) * 2];
-                      if (iStack_58 != piVar17[3]) {
-                        uVar4 = 0;
+                      Handle_AssignNodeRef(uVar3);
+                      *(char *)(puVar7 + -7) = (char)piVar18[1];
+                      *puVar20 = piVar18[2];
+                      uVar3 = (&g_HandleTable)[(piVar18[3] & 0xffffU) * 2];
+                      iStack_58 = (&g_HandleTable_check)[(piVar18[3] & 0xffffU) * 2];
+                      if (iStack_58 != piVar18[3]) {
+                        uVar3 = 0;
                       }
-                      Handle_AssignNodeRef(uVar4);
-                      *(char *)(puVar8 + -4) = (char)piVar17[4];
-                      puVar8[-3] = piVar17[5];
-                      if (iVar20 == 0) break;
-                      puVar8 = puVar19;
+                      Handle_AssignNodeRef(uVar3);
+                      *(char *)(puVar7 + -4) = (char)piVar18[4];
+                      puVar7[-3] = piVar18[5];
+                      if (uVar16 == 0) break;
+                      puVar7 = puVar20;
                     }
                   }
-                  pvVar9 = *(void **)(this + 0x250);
-                  if (pvVar9 != (void *)0x0) {
+                  pvVar8 = this->vec_250;
+                  if (pvVar8 != (void *)0x0) {
                     _eh_vector_destructor_iterator_
-                              (pvVar9,0x18,*(int *)((int)pvVar9 + -4),Dtor_ReleaseMemberAndRefs);
-                    Mem_FreeOrRelease((int)pvVar9 + -4,DAT_011e86d8);
+                              (pvVar8,0x18,*(int *)((int)pvVar8 + -4),Dtor_ReleaseMemberAndRefs);
+                    Mem_FreeOrRelease((int)pvVar8 + -4,DAT_011e86d8);
                   }
                 }
-                *(uint **)(this + 0x250) = puVar16;
+                this->vec_250 = puVar17;
               }
-              *(uint *)(this + 0x254) = uVar14;
+              this->field_254 = uVar14;
             }
           }
-          *(uint *)(this + 0x248) = uVar1 + 2;
+          this->field_248 = uVar9 + 2;
           Handle_AssignNodeRef(iStack_84);
           Handle_AssignNodeRef(iStack_84);
-          if (0 < (int)uVar1) {
-            iVar20 = 0;
-            iVar5 = 0;
+          if (0 < (int)uVar9) {
+            iVar21 = 0;
+            iVar4 = 0;
             do {
-              uVar14 = *(uint *)(*(int *)(this + 0x240) + iVar5) & 0xffff;
-              iVar6 = (&g_HandleTable)[uVar14 * 2];
-              if ((&g_HandleTable_check)[uVar14 * 2] != *(uint *)(*(int *)(this + 0x240) + iVar5)) {
-                iVar6 = 0;
+              puVar7 = (uint *)((int)this->vec_240 + iVar4);
+              uVar14 = *puVar7 & 0xffff;
+              iVar5 = (&g_HandleTable)[uVar14 * 2];
+              if ((&g_HandleTable_check)[uVar14 * 2] != *puVar7) {
+                iVar5 = 0;
               }
-              iVar10 = Resource_LoadAndPublish(iVar6 + 0x58,iStack_4);
-              iVar7 = *(int *)(this + 0x268);
-              iVar11 = iVar7 + 1;
-              if (*(int *)(this + 0x26c) < iVar11) {
-                *(int *)(this + 0x26c) = iVar11;
+              iVar10 = Resource_LoadAndPublish(iVar5 + 0x58,iStack_4);
+              iVar6 = this->field_268;
+              iVar11 = iVar6 + 1;
+              if (this->field_26c < iVar11) {
+                this->field_26c = iVar11;
               }
-              if (*(int *)(this + 0x274) < iVar11) {
-                uVar14 = *(uint *)(this + 0x26c);
-                iVar13 = *(int *)(this + 0x268);
-                if (uVar14 != *(uint *)(this + 0x274)) {
+              if ((int)this->field_274 < iVar11) {
+                uVar14 = this->field_26c;
+                uVar15 = this->field_268;
+                if (uVar14 != this->field_274) {
                   if ((int)uVar14 < 1) {
-                    Mem_FreeOrRelease(*(undefined4 *)(this + 0x270),DAT_011e86d8);
-                    *(undefined4 *)(this + 0x270) = 0;
+                    Mem_FreeOrRelease(this->alloc_270,DAT_011e86d8);
+                    this->alloc_270 = (void *)0x0;
                   }
                   else {
                     puVar12 = (undefined4 *)
@@ -11674,50 +11773,50 @@ void __thiscall sr::Object::vf01(Object *this,int *param_2,undefined4 param_3,in
                       _CxxThrowException(local_34,(ThrowInfo *)&DAT_01050758);
                     }
                     if (-1 < (int)(uVar14 - 1)) {
-                      puVar18 = puVar12;
-                      for (uVar15 = uVar14; uVar15 != 0; uVar15 = uVar15 - 1) {
-                        *puVar18 = 0;
-                        puVar18 = puVar18 + 1;
+                      puVar19 = puVar12;
+                      for (uVar16 = uVar14; uVar16 != 0; uVar16 = uVar16 - 1) {
+                        *puVar19 = 0;
+                        puVar19 = puVar19 + 1;
                       }
                     }
-                    if (*(int *)(this + 0x270) != 0) {
-                      iVar2 = *(int *)(this + 0x274);
-                      if (iVar13 < *(int *)(this + 0x274)) {
-                        iVar2 = iVar13;
+                    if (this->alloc_270 != (void *)0x0) {
+                      uVar16 = this->field_274;
+                      if ((int)uVar15 < (int)this->field_274) {
+                        uVar16 = uVar15;
                       }
-                      for (; iVar2 != 0; iVar2 = iVar2 + -1) {
-                        puVar12[iVar2 + -1] =
-                             *(undefined4 *)(*(int *)(this + 0x270) + -4 + iVar2 * 4);
+                      for (; uVar16 != 0; uVar16 = uVar16 - 1) {
+                        puVar12[uVar16 - 1] =
+                             *(undefined4 *)((int)this->alloc_270 + uVar16 * 4 + -4);
                       }
-                      Mem_FreeOrRelease(*(undefined4 *)(this + 0x270),DAT_011e86d8);
+                      Mem_FreeOrRelease(this->alloc_270,DAT_011e86d8);
                     }
-                    *(undefined4 **)(this + 0x270) = puVar12;
+                    this->alloc_270 = puVar12;
                   }
-                  *(uint *)(this + 0x274) = uVar14;
+                  this->field_274 = uVar14;
                 }
               }
-              *(int *)(this + 0x268) = iVar11;
-              puVar12 = (undefined4 *)(*(int *)(this + 0x270) + iVar7 * 4);
+              this->field_268 = iVar11;
+              puVar12 = (undefined4 *)((int)this->alloc_270 + iVar6 * 4);
               if (iVar10 == 0) {
                 *puVar12 = 0;
               }
               else {
                 *puVar12 = *(undefined4 *)(iVar10 + 4);
               }
-              if ((*(int *)(iStack_84 + 0x10) != *(int *)(iVar6 + 0x50)) ||
-                 (*(int *)(iStack_84 + 0x14) != *(int *)(iVar6 + 0x54))) {
-                iStack_84 = Resource_LoadAndPublish((int *)(iVar6 + 0x50),iStack_4);
-                iVar13 = iVar7 + 2;
-                if (*(int *)(this + 0x26c) < iVar13) {
-                  *(int *)(this + 0x26c) = iVar13;
+              if ((*(int *)(iStack_84 + 0x10) != *(int *)(iVar5 + 0x50)) ||
+                 (*(int *)(iStack_84 + 0x14) != *(int *)(iVar5 + 0x54))) {
+                iStack_84 = Resource_LoadAndPublish((int *)(iVar5 + 0x50),iStack_4);
+                iVar13 = iVar6 + 2;
+                if (this->field_26c < iVar13) {
+                  this->field_26c = iVar13;
                 }
-                if (*(int *)(this + 0x274) < iVar13) {
-                  uVar14 = *(uint *)(this + 0x26c);
-                  iVar13 = *(int *)(this + 0x268);
-                  if (uVar14 != *(uint *)(this + 0x274)) {
+                if ((int)this->field_274 < iVar13) {
+                  uVar14 = this->field_26c;
+                  uVar15 = this->field_268;
+                  if (uVar14 != this->field_274) {
                     if ((int)uVar14 < 1) {
-                      Mem_FreeOrRelease(*(undefined4 *)(this + 0x270),DAT_011e86d8);
-                      *(undefined4 *)(this + 0x270) = 0;
+                      Mem_FreeOrRelease(this->alloc_270,DAT_011e86d8);
+                      this->alloc_270 = (void *)0x0;
                     }
                     else {
                       puVar12 = (undefined4 *)
@@ -11732,30 +11831,30 @@ void __thiscall sr::Object::vf01(Object *this,int *param_2,undefined4 param_3,in
                         _CxxThrowException(appuStack_1c,(ThrowInfo *)&DAT_01050758);
                       }
                       if (-1 < (int)(uVar14 - 1)) {
-                        puVar18 = puVar12;
-                        for (uVar15 = uVar14; uVar15 != 0; uVar15 = uVar15 - 1) {
-                          *puVar18 = 0;
-                          puVar18 = puVar18 + 1;
+                        puVar19 = puVar12;
+                        for (uVar16 = uVar14; uVar16 != 0; uVar16 = uVar16 - 1) {
+                          *puVar19 = 0;
+                          puVar19 = puVar19 + 1;
                         }
                       }
-                      if (*(int *)(this + 0x270) != 0) {
-                        iVar2 = *(int *)(this + 0x274);
-                        if (iVar13 < *(int *)(this + 0x274)) {
-                          iVar2 = iVar13;
+                      if (this->alloc_270 != (void *)0x0) {
+                        uVar16 = this->field_274;
+                        if ((int)uVar15 < (int)this->field_274) {
+                          uVar16 = uVar15;
                         }
-                        for (; iVar2 != 0; iVar2 = iVar2 + -1) {
-                          puVar12[iVar2 + -1] =
-                               *(undefined4 *)(*(int *)(this + 0x270) + -4 + iVar2 * 4);
+                        for (; uVar16 != 0; uVar16 = uVar16 - 1) {
+                          puVar12[uVar16 - 1] =
+                               *(undefined4 *)((int)this->alloc_270 + uVar16 * 4 + -4);
                         }
-                        Mem_FreeOrRelease(*(undefined4 *)(this + 0x270),DAT_011e86d8);
+                        Mem_FreeOrRelease(this->alloc_270,DAT_011e86d8);
                       }
-                      *(undefined4 **)(this + 0x270) = puVar12;
+                      this->alloc_270 = puVar12;
                     }
-                    *(uint *)(this + 0x274) = uVar14;
+                    this->field_274 = uVar14;
                   }
                 }
-                *(int *)(this + 0x268) = iVar7 + 2;
-                puVar12 = (undefined4 *)(*(int *)(this + 0x270) + iVar11 * 4);
+                this->field_268 = iVar6 + 2;
+                puVar12 = (undefined4 *)((int)this->alloc_270 + iVar11 * 4);
                 if (iStack_84 == 0) {
                   *puVar12 = 0;
                 }
@@ -11765,18 +11864,18 @@ void __thiscall sr::Object::vf01(Object *this,int *param_2,undefined4 param_3,in
               }
               Handle_AssignNodeRef(iStack_84);
               Handle_AssignNodeRef(iStack_84);
-              FasaAnim_SetupChannel(iVar6,iVar10);
-              iVar5 = iVar5 + 4;
-              iVar20 = iVar20 + 1;
-            } while (iVar20 < (int)uVar1);
+              FasaAnim_SetupChannel(iVar5,iVar10);
+              iVar4 = iVar4 + 4;
+              iVar21 = iVar21 + 1;
+            } while (iVar21 < (int)uVar9);
           }
         }
       }
     }
-    (**(code **)(*(int *)this + 0x17c))(iStack_4);
+    (**(code **)(*(int *)&this->base + 0x17c))(iStack_4);
     if (((*(char *)(DAT_0126de9c + 0x20) != '\0') &&
-        ((&g_HandleTable_check)[(*(uint *)(this + 0x238) & 0xffff) * 2] == *(int *)(this + 0x238)))
-       && ((&g_HandleTable)[(*(uint *)(this + 0x238) & 0xffff) * 2] != 0)) {
+        (uVar9 = this->hRef_238 & 0xffff, (&g_HandleTable_check)[uVar9 * 2] == this->hRef_238)) &&
+       ((&g_HandleTable)[uVar9 * 2] != 0)) {
       (**(code **)(*piStack_10 + 0x18))(aiStack_4c,4);
       AnimState_Update(local_54);
     }
@@ -11791,27 +11890,28 @@ void __thiscall sr::Object::vf01(Object *this,int *param_2,undefined4 param_3,in
 undefined4 __thiscall sr::VTV::vf2D(VTV *this,int param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  char cVar1;
-  undefined4 uVar2;
-  int *piVar3;
+  uint *puVar1;
+  char cVar2;
+  undefined4 uVar3;
+  int *piVar4;
   
-  uVar2 = Havok::Collidable::vf2D(param_2,param_3,param_4);
-  if (this[0x345] == (VTV)0x0) {
+  uVar3 = Havok::Collidable::vf2D((Collidable *)this,param_2,param_3,param_4);
+  if ((this->base).byte_345 == 0) {
     Order_CreateFormsrEventOnce();
   }
-  cVar1 = (**(code **)(*(int *)this + 0xbc))(*(undefined4 *)(param_2 + 8));
-  if ((cVar1 != '\0') &&
-     ((this[0x340] == (VTV)0x0 || (*(float *)(this + 0xa8) <= 0.0 && *(float *)(this + 0xa8) != 0.0)
-      ))) {
-    piVar3 = (int *)Handle_ResolveObject();
-    if ((piVar3 != (int *)0x0) && (((byte)piVar3[0x21] & 0x18) != 0x18)) {
-      piVar3[0x21] = piVar3[0x21] | 0x18;
-      (**(code **)(*piVar3 + 0x6c))();
+  cVar2 = (**(code **)(*(int *)&(this->base).base + 0xbc))(*(undefined4 *)(param_2 + 8));
+  if ((cVar2 != '\0') &&
+     (((this->base).byte_340 == 0 ||
+      (puVar1 = &(this->base).field_a8, (float)*puVar1 <= 0.0 && (float)*puVar1 != 0.0)))) {
+    piVar4 = (int *)Handle_ResolveObject();
+    if ((piVar4 != (int *)0x0) && (((byte)piVar4[0x21] & 0x18) != 0x18)) {
+      piVar4[0x21] = piVar4[0x21] | 0x18;
+      (**(code **)(*piVar4 + 0x6c))();
     }
   }
-  (**(code **)(*(int *)this + 0x164))(param_2);
+  (**(code **)(*(int *)&(this->base).base + 0x164))(param_2);
   Obj_RemoveMatchingFromList(*(undefined4 *)(param_2 + 0x10));
-  return uVar2;
+  return uVar3;
 }
 
 
@@ -12145,7 +12245,7 @@ void Ai_SelectBestCandidate(float param_1,undefined4 param_2)
               piVar5 = puStack_c8 + 0x16;
             }
             if ((*piVar5 == *piVar6) && (piVar5[1] == piVar6[1])) {
-              dStack_c0 = (double)CONCAT44(dStack_c0._4_4_,*(undefined4 *)pPVar8);
+              dStack_c0 = (double)CONCAT44(dStack_c0._4_4_,(pPVar8->base).vftable);
               if ((char)in_ECX[0xa8] == '\0') {
                 local_c4 = (float)(~in_ECX[0xac] & in_ECX[0xa7] | ~in_ECX[0xa7] & in_ECX[0xac]);
               }
@@ -12205,7 +12305,7 @@ void Ai_SelectBestCandidate(float param_1,undefined4 param_2)
                 piVar6 = puStack_c8 + 0x16;
               }
               if (((*piVar6 != *piVar3) || (piVar6[1] != piVar3[1])) &&
-                 (0.0 <= *(float *)(puStack_c8 + 2))) {
+                 (0.0 <= (float)(((PlayerIdentifier *)(puStack_c8 + 2))->base).vftable)) {
                 uVar4 = Adept::PlayerIdentifier::ctor_dtor
                                   ((PlayerIdentifier *)(puStack_c8 + 2),auStack_a4);
                 Obj_CopyStateFrom(uVar4);
@@ -12245,27 +12345,29 @@ undefined4 __thiscall sr::VTV::vf6F(VTV *this,float param_2,float param_3)
 {
   float fVar1;
   int iVar2;
-  float fVar3;
-  float fVar4;
+  uint uVar3;
+  uint uVar4;
   float fVar5;
-  char cVar6;
-  undefined4 uVar7;
-  float *pfVar8;
+  float fVar6;
+  float fVar7;
+  char cVar8;
   undefined4 uVar9;
-  int iVar10;
-  int *piVar11;
+  float *pfVar10;
+  undefined4 uVar11;
+  int iVar12;
+  int *piVar13;
   float unaff_EBX;
-  float fVar12;
+  float fVar14;
   float unaff_ESI;
   undefined4 unaff_EDI;
   float10 extraout_ST0;
   float10 extraout_ST0_00;
   float10 extraout_ST0_01;
-  float10 fVar13;
+  float10 fVar15;
   float10 extraout_ST0_02;
   undefined1 uStack00000000;
-  undefined4 uVar14;
-  undefined4 uVar15;
+  undefined4 uVar16;
+  undefined4 uVar17;
   float local_40;
   undefined4 uStack_34;
   undefined4 uStack_30;
@@ -12279,17 +12381,18 @@ undefined4 __thiscall sr::VTV::vf6F(VTV *this,float param_2,float param_3)
   float fStack_4;
   
   fVar1 = param_3;
-  fVar5 = param_2;
+  fVar7 = param_2;
   local_40 = *(float *)((int)param_3 + 0x28);
   iVar2 = *(int *)((int)param_3 + 0x30);
-  if (this[0x288] == (VTV)0x0) {
-    param_3 = (float)(~*(uint *)(this + 0x298) & *(uint *)(this + 0x284) |
-                     ~*(uint *)(this + 0x284) & *(uint *)(this + 0x298));
+  if ((this->base).byte_288 == 0) {
+    uVar3 = (this->base).mask_298;
+    uVar4 = (this->base).mask_284;
+    param_3 = (float)(~uVar3 & uVar4 | ~uVar4 & uVar3);
   }
   else {
-    Ordinal_5020(*(undefined4 *)(this + 0x290),*(undefined4 *)(this + 0x294),&param_3);
+    Ordinal_5020((this->base).vec_290,(this->base).field_294,&param_3);
   }
-  if (this[0x348] != (VTV)0x0) {
+  if ((this->base).byte_348 != 0) {
     if (param_3 * 0.5 < local_40) {
       local_40 = param_3 * 0.5;
     }
@@ -12305,10 +12408,10 @@ undefined4 __thiscall sr::VTV::vf6F(VTV *this,float param_2,float param_3)
   }
   if (((*(char *)((int)param_2 + 0x8d) != '\0') &&
       (Prop_ReadFloat0x284(), extraout_ST0_00 <= (float10)*(float *)((int)param_2 + 0xa4))) &&
-     (cVar6 = Obj_CheckActiveAndUpdate(iVar2), cVar6 == '\0')) {
+     (cVar8 = Obj_CheckActiveAndUpdate(iVar2), cVar8 == '\0')) {
     return 0;
   }
-  if (this[0x349] != (VTV)0x0) {
+  if ((this->base).byte_349 != 0) {
     if ((*(char *)((int)param_2 + 0x8d) != '\0') &&
        (Prop_ReadFloat0x284(), extraout_ST0_02 <= (float10)*(float *)((int)param_2 + 0xa4))) {
       return 0;
@@ -12316,33 +12419,33 @@ undefined4 __thiscall sr::VTV::vf6F(VTV *this,float param_2,float param_3)
     if (*(int *)((int)fVar1 + 0x2c) == 4) {
       return 0;
     }
-    piVar11 = (int *)Table_GetValueByWordKey2();
-    if (piVar11 != (int *)0x0) {
+    piVar13 = (int *)Table_GetValueByWordKey2();
+    if (piVar13 != (int *)0x0) {
       if (iVar2 == 0) {
         return 0;
       }
-      iVar10 = Handle_ResolveObject();
-      uStack_28 = *(undefined4 *)(iVar10 + 0x40);
-      uStack_24 = *(undefined4 *)(iVar10 + 0x44);
-      uStack_20 = *(undefined4 *)(iVar10 + 0x48);
+      iVar12 = Handle_ResolveObject();
+      uStack_28 = *(undefined4 *)(iVar12 + 0x40);
+      uStack_24 = *(undefined4 *)(iVar12 + 0x44);
+      uStack_20 = *(undefined4 *)(iVar12 + 0x48);
       Obj_InitRecordFromParams
                 (&uStack_28,iVar2 + 0x80,local_40,*(undefined4 *)((int)fVar1 + 0x2c),iVar2);
-      iVar10 = *piVar11;
-      uVar7 = Msg_FillRecordType13(auStack_1c,0,0);
-      (**(code **)(iVar10 + 0x38))(uVar7);
+      iVar12 = *piVar13;
+      uVar9 = Msg_FillRecordType13(auStack_1c,0,0);
+      (**(code **)(iVar12 + 0x38))(uVar9);
     }
     if (iVar2 == 0) {
       return 0;
     }
-    piVar11 = (int *)Table_GetValueByWordKey2();
-    if (piVar11 == (int *)0x0) {
+    piVar13 = (int *)Table_GetValueByWordKey2();
+    if (piVar13 == (int *)0x0) {
       return 0;
     }
     Handle_ResolveObject();
     FUN_008daf00(local_40,this,*(undefined4 *)((int)fVar1 + 0x2c));
-    iVar2 = *piVar11;
-    uVar7 = Record_FillFromParam(auStack_1c,0,0);
-    (**(code **)(iVar2 + 0x38))(uVar7);
+    iVar2 = *piVar13;
+    uVar9 = Record_FillFromParam(auStack_1c,0,0);
+    (**(code **)(iVar2 + 0x38))(uVar9);
     return 0;
   }
   if (*(char *)((int)param_2 + 0x89) == '\0') {
@@ -12350,188 +12453,188 @@ undefined4 __thiscall sr::VTV::vf6F(VTV *this,float param_2,float param_3)
   }
   uStack_30 = SUB84((double)param_3,0);
   uStack_2c = (undefined4)((ulonglong)(double)param_3 >> 0x20);
-  (**(code **)(*(int *)this + 0x1dc))(param_2);
+  (**(code **)(*(int *)&(this->base).base + 0x1dc))(param_2);
   if ((float10)(double)CONCAT44(uStack_30,uStack_34) <= extraout_ST0_01) {
     return 0;
   }
-  cVar6 = (**(code **)(*DAT_0127905c + 0x1a8))();
-  if (cVar6 == '\0') {
+  cVar8 = (**(code **)(*DAT_0127905c + 0x1a8))();
+  if (cVar8 == '\0') {
     return 0;
   }
-  *(undefined4 *)(this + 0x2c0) = *(undefined4 *)((int)fVar1 + 0x1c);
-  *(undefined4 *)(this + 0x2c4) = *(undefined4 *)((int)fVar1 + 0x20);
-  *(undefined4 *)(this + 0x2c8) = *(undefined4 *)((int)fVar1 + 0x24);
-  *(undefined4 *)(this + 0x2d0) = *(undefined4 *)((int)fVar1 + 0x3c);
-  *(undefined4 *)(this + 0x2d4) = *(undefined4 *)((int)fVar1 + 0x2c);
-  *(float *)(this + 0x2cc) = unaff_EBX;
-  iVar10 = DAT_01279074;
-  fVar12 = fVar5;
+  (this->base).field_2c0 = *(uint *)((int)fVar1 + 0x1c);
+  (this->base).field_2c4 = *(float *)((int)fVar1 + 0x20);
+  (this->base).field_2c8 = *(uint *)((int)fVar1 + 0x24);
+  (this->base).field_2d0 = *(uint *)((int)fVar1 + 0x3c);
+  (this->base).field_2d4 = *(uint *)((int)fVar1 + 0x2c);
+  (this->base).field_2cc = (uint)unaff_EBX;
+  iVar12 = DAT_01279074;
+  fVar14 = fVar7;
   if (((*(char *)(DAT_01279074 + 0x10d) != '\0') ||
-      (cVar6 = Query_IsSpecialTypeFlag(this), cVar6 == '\0')) ||
+      (cVar8 = Query_IsSpecialTypeFlag(this), cVar8 == '\0')) ||
      (*(char *)((int)param_2 + 0x8c) != '\0')) {
-    (**(code **)(*(int *)this + 0x220))(fVar1,unaff_EBX);
-    cVar6 = Class_CheckThresholdActive(param_2);
-    if (cVar6 == '\0') {
-      cVar6 = (**(code **)(*(int *)this + 0xbc))(param_2);
-      if (cVar6 == '\0') {
-        fVar3 = param_2 - unaff_EBX;
-        if ((*(char *)((int)param_2 + 0x8c) == '\0') || (*(char *)(iVar10 + 0x10d) != '\0')) {
-          fVar13 = (float10)(**(code **)(*(int *)this + 0x1dc))(param_2);
-          if ((float)fVar13 <= fVar3) {
-            param_2 = fVar3;
+    (**(code **)(*(int *)&(this->base).base + 0x220))(fVar1,unaff_EBX);
+    cVar8 = Class_CheckThresholdActive(param_2);
+    if (cVar8 == '\0') {
+      cVar8 = (**(code **)(*(int *)&(this->base).base + 0xbc))(param_2);
+      if (cVar8 == '\0') {
+        fVar5 = param_2 - unaff_EBX;
+        if ((*(char *)((int)param_2 + 0x8c) == '\0') || (*(char *)(iVar12 + 0x10d) != '\0')) {
+          fVar15 = (float10)(**(code **)(*(int *)&(this->base).base + 0x1dc))(param_2);
+          if ((float)fVar15 <= fVar5) {
+            param_2 = fVar5;
           }
           else {
-            param_2 = (float)fVar13;
+            param_2 = (float)fVar15;
           }
         }
         else {
-          fVar4 = *(float *)((int)param_2 + 0xac) + 1.0;
-          param_2 = fVar3;
-          if (fVar3 < fVar4) {
-            param_2 = fVar4;
+          fVar6 = *(float *)((int)param_2 + 0xac) + 1.0;
+          param_2 = fVar5;
+          if (fVar5 < fVar6) {
+            param_2 = fVar6;
           }
         }
-        if (this[0x288] == (VTV)0x0) {
-          *(uint *)(this + 0x298) =
-               ~*(uint *)(this + 0x284) & (uint)param_2 | ~(uint)param_2 & *(uint *)(this + 0x284);
+        if ((this->base).byte_288 == 0) {
+          uVar3 = (this->base).mask_284;
+          (this->base).mask_298 = ~uVar3 & (uint)param_2 | ~(uint)param_2 & uVar3;
         }
         else {
-          Ordinal_5021(*(undefined4 *)(this + 0x290),*(undefined4 *)(this + 0x294),param_2);
+          Ordinal_5021((this->base).vec_290,(this->base).field_294,param_2);
         }
-        cVar6 = (**(code **)(*(int *)this + 0xbc))(fVar5);
-        if (((cVar6 != '\0') && ((**(code **)(*(int *)this + 0x1d8))(), iVar2 != 0)) &&
-           (piVar11 = (int *)Table_GetValueByWordKey2(), iVar10 = DAT_01279278,
-           piVar11 != (int *)0x0)) {
-          *(undefined2 *)(DAT_01279278 + 0x10) = *(undefined2 *)(this + 4);
-          *(undefined4 *)(iVar10 + 4) = 0x1e;
-          *(undefined4 *)(iVar10 + 8) = 0;
-          *(undefined4 *)(iVar10 + 0xc) = 0;
-          (**(code **)(*piVar11 + 0x38))(iVar10);
+        cVar8 = (**(code **)(*(int *)&(this->base).base + 0xbc))(fVar7);
+        if (((cVar8 != '\0') && ((**(code **)(*(int *)&(this->base).base + 0x1d8))(), iVar2 != 0))
+           && (piVar13 = (int *)Table_GetValueByWordKey2(), iVar12 = DAT_01279278,
+              piVar13 != (int *)0x0)) {
+          *(undefined2 *)(DAT_01279278 + 0x10) = *(undefined2 *)&(this->base).base.field_0x4;
+          *(undefined4 *)(iVar12 + 4) = 0x1e;
+          *(undefined4 *)(iVar12 + 8) = 0;
+          *(undefined4 *)(iVar12 + 0xc) = 0;
+          (**(code **)(*piVar13 + 0x38))(iVar12);
           goto LAB_008e7d80;
         }
       }
     }
     else {
       fStack_4 = fStack_4 - unaff_ESI;
-      fVar13 = (float10)(**(code **)(*(int *)this + 0x1dc))();
-      if (fStack_8 < (float)fVar13) {
-        fStack_8 = (float)fVar13;
+      fVar15 = (float10)(**(code **)(*(int *)&(this->base).base + 0x1dc))();
+      if (fStack_8 < (float)fVar15) {
+        fStack_8 = (float)fVar15;
       }
       unaff_EBX = fStack_8;
-      if (this[0x288] == (VTV)0x0) {
-        *(uint *)(this + 0x298) =
-             ~*(uint *)(this + 0x284) & (uint)fStack_8 | ~(uint)fStack_8 & *(uint *)(this + 0x284);
+      if ((this->base).byte_288 == 0) {
+        uVar3 = (this->base).mask_284;
+        (this->base).mask_298 = ~uVar3 & (uint)fStack_8 | ~(uint)fStack_8 & uVar3;
       }
       else {
-        Ordinal_5021(*(undefined4 *)(this + 0x290),*(undefined4 *)(this + 0x294),fStack_8);
+        Ordinal_5021((this->base).vec_290,(this->base).field_294,fStack_8);
       }
-      uVar7 = Adept::PlayerIdentifier::ctor_dtor((PlayerIdentifier *)this,fVar1);
+      uVar9 = Adept::PlayerIdentifier::ctor_dtor((PlayerIdentifier *)this,fVar1);
       if ((*(char *)((int)param_2 + 0x8c) != '\0') && (*(char *)((int)unaff_ESI + 0x10d) == '\0')) {
-        fVar12 = *(float *)((int)param_2 + 0xa4) + 1.0;
-        if (fStack_8 < fVar12) {
-          fStack_8 = fVar12;
+        fVar14 = *(float *)((int)param_2 + 0xa4) + 1.0;
+        if (fStack_8 < fVar14) {
+          fStack_8 = fVar14;
         }
         unaff_EBX = fStack_8;
-        if (this[0x288] == (VTV)0x0) {
-          *(uint *)(this + 0x298) =
-               ~*(uint *)(this + 0x284) & (uint)fStack_8 | ~(uint)fStack_8 & *(uint *)(this + 0x284)
-          ;
+        if ((this->base).byte_288 == 0) {
+          uVar3 = (this->base).mask_284;
+          (this->base).mask_298 = ~uVar3 & (uint)fStack_8 | ~(uint)fStack_8 & uVar3;
         }
         else {
-          Ordinal_5021(*(undefined4 *)(this + 0x290),*(undefined4 *)(this + 0x294),fStack_8);
+          Ordinal_5021((this->base).vec_290,(this->base).field_294,fStack_8);
         }
       }
-      cVar6 = Obj_IsValueBelowThreshold(param_2);
-      fVar12 = param_2;
-      if (cVar6 != '\0') {
-        pfVar8 = (float *)Table_GetValueByWordKey2();
-        if ((pfVar8 != (float *)0x0) && (iVar2 != 0)) {
-          unaff_EBX = *pfVar8;
-          uVar15 = 0;
-          uVar14 = 0;
-          uVar9 = FUN_008daf00(unaff_EDI,iVar2,*(undefined4 *)((int)fVar1 + 0x2c));
-          uVar9 = Event_FillRecord(uVar9,uVar14,uVar15);
-          (**(code **)((int)unaff_EBX + 0x38))(uVar9);
-          iVar10 = *(int *)this;
-          uVar9 = Handle_ResolveObject();
-          iVar10 = (**(code **)(iVar10 + 0x124))(uVar9);
-          uVar9 = Event_FillRecordFields
-                            (0x41200000,iVar10 + 0x24,0x40c00000,2,0,iVar2 + 0x80,0,0,DAT_01279268);
-          EventDispatcher_Broadcast(uVar9);
+      cVar8 = Obj_IsValueBelowThreshold(param_2);
+      fVar14 = param_2;
+      if (cVar8 != '\0') {
+        pfVar10 = (float *)Table_GetValueByWordKey2();
+        if ((pfVar10 != (float *)0x0) && (iVar2 != 0)) {
+          unaff_EBX = *pfVar10;
+          uVar17 = 0;
+          uVar16 = 0;
+          uVar11 = FUN_008daf00(unaff_EDI,iVar2,*(undefined4 *)((int)fVar1 + 0x2c));
+          uVar11 = Event_FillRecord(uVar11,uVar16,uVar17);
+          (**(code **)((int)unaff_EBX + 0x38))(uVar11);
+          iVar12 = *(int *)&(this->base).base;
+          uVar11 = Handle_ResolveObject();
+          iVar12 = (**(code **)(iVar12 + 0x124))(uVar11);
+          uVar11 = Event_FillRecordFields
+                             (0x41200000,iVar12 + 0x24,0x40c00000,2,0,iVar2 + 0x80,0,0,DAT_01279268)
+          ;
+          EventDispatcher_Broadcast(uVar11);
         }
-        (**(code **)(*(int *)this + 0x1d4))(iVar2);
-        Ai_SelectBestCandidate(uVar7,*(undefined4 *)((int)fVar1 + 0x2c));
-        fVar12 = fStack_c;
+        (**(code **)(*(int *)&(this->base).base + 0x1d4))(iVar2);
+        Ai_SelectBestCandidate(uVar9,*(undefined4 *)((int)fVar1 + 0x2c));
+        fVar14 = fStack_c;
       }
-      cVar6 = (**(code **)(*(int *)this + 0xbc))(fVar12);
-      if (((cVar6 != '\0') && ((**(code **)(*(int *)this + 0x1d8))(), iVar2 != 0)) &&
-         (piVar11 = (int *)Table_GetValueByWordKey2(), iVar10 = DAT_01279278, piVar11 != (int *)0x0)
+      cVar8 = (**(code **)(*(int *)&(this->base).base + 0xbc))(fVar14);
+      if (((cVar8 != '\0') && ((**(code **)(*(int *)&(this->base).base + 0x1d8))(), iVar2 != 0)) &&
+         (piVar13 = (int *)Table_GetValueByWordKey2(), iVar12 = DAT_01279278, piVar13 != (int *)0x0)
          ) {
-        *(undefined2 *)(DAT_01279278 + 0x10) = *(undefined2 *)(this + 4);
-        *(undefined4 *)(iVar10 + 4) = 0x1e;
-        *(undefined4 *)(iVar10 + 8) = 0;
-        *(undefined4 *)(iVar10 + 0xc) = 0;
-        (**(code **)(*piVar11 + 0x38))(iVar10);
+        *(undefined2 *)(DAT_01279278 + 0x10) = *(undefined2 *)&(this->base).base.field_0x4;
+        *(undefined4 *)(iVar12 + 4) = 0x1e;
+        *(undefined4 *)(iVar12 + 8) = 0;
+        *(undefined4 *)(iVar12 + 0xc) = 0;
+        (**(code **)(*piVar13 + 0x38))(iVar12);
 LAB_008e7d80:
-        fVar12 = _uStack00000000;
+        fVar14 = _uStack00000000;
       }
     }
   }
-  (**(code **)(*(int *)this + 0x178))();
+  (**(code **)(*(int *)&(this->base).base + 0x178))();
   if (*(int *)((int)fVar1 + 0x2c) == 4) goto LAB_008e7ec1;
-  piVar11 = (int *)Table_GetValueByWordKey2();
-  if (piVar11 == (int *)0x0) {
+  piVar13 = (int *)Table_GetValueByWordKey2();
+  if (piVar13 == (int *)0x0) {
 LAB_008e7e7b:
-    if ((iVar2 != 0) && (piVar11 = (int *)Table_GetValueByWordKey2(), piVar11 != (int *)0x0)) {
-      iVar2 = *piVar11;
-      uVar14 = 0;
-      uVar9 = 0;
-      uVar7 = FUN_008daf00(unaff_EBX,this,*(undefined4 *)((int)fVar1 + 0x2c));
-      uVar7 = Record_FillFromParam(uVar7,uVar9,uVar14);
-      (**(code **)(iVar2 + 0x38))(uVar7);
+    if ((iVar2 != 0) && (piVar13 = (int *)Table_GetValueByWordKey2(), piVar13 != (int *)0x0)) {
+      iVar2 = *piVar13;
+      uVar16 = 0;
+      uVar11 = 0;
+      uVar9 = FUN_008daf00(unaff_EBX,this,*(undefined4 *)((int)fVar1 + 0x2c));
+      uVar9 = Record_FillFromParam(uVar9,uVar11,uVar16);
+      (**(code **)(iVar2 + 0x38))(uVar9);
     }
   }
   else if (iVar2 != 0) {
-    iVar10 = Handle_ResolveObject();
-    uStack_2c = *(undefined4 *)(iVar10 + 0x40);
-    uStack_28 = *(undefined4 *)(iVar10 + 0x44);
-    uStack_24 = *(undefined4 *)(iVar10 + 0x48);
+    iVar12 = Handle_ResolveObject();
+    uStack_2c = *(undefined4 *)(iVar12 + 0x40);
+    uStack_28 = *(undefined4 *)(iVar12 + 0x44);
+    uStack_24 = *(undefined4 *)(iVar12 + 0x48);
     if (*(int *)((int)fVar1 + 0x2c) == 7) {
-      uVar7 = Event_FillRecordFields
+      uVar9 = Event_FillRecordFields
                         (0x41f00000,&uStack_2c,0x40c00000,3,0,iVar2 + 0x80,0,0,DAT_01279268);
-      EventDispatcher_Broadcast(uVar7);
+      EventDispatcher_Broadcast(uVar9);
     }
-    cVar6 = Class_CheckThresholdActive(_uStack00000000);
-    if (cVar6 != '\0') {
-      iVar10 = *piVar11;
-      uVar14 = 0;
-      uVar9 = 0;
-      uVar7 = Obj_InitRecordFromParams
+    cVar8 = Class_CheckThresholdActive(_uStack00000000);
+    if (cVar8 != '\0') {
+      iVar12 = *piVar13;
+      uVar16 = 0;
+      uVar11 = 0;
+      uVar9 = Obj_InitRecordFromParams
                         (&uStack_2c,iVar2 + 0x80,unaff_EBX,*(undefined4 *)((int)fVar1 + 0x2c),iVar2)
       ;
-      uVar7 = Msg_FillRecordType13(uVar7,uVar9,uVar14);
-      (**(code **)(iVar10 + 0x38))(uVar7);
+      uVar9 = Msg_FillRecordType13(uVar9,uVar11,uVar16);
+      (**(code **)(iVar12 + 0x38))(uVar9);
     }
     goto LAB_008e7e7b;
   }
-  fVar12 = _uStack00000000;
+  fVar14 = _uStack00000000;
 LAB_008e7ec1:
-  cVar6 = Class_CheckThresholdActive(fVar12);
-  if (((cVar6 != '\0') && (fVar5 != param_2)) &&
-     (piVar11 = (int *)Table_GetValueByWordKey2(), piVar11 != (int *)0x0)) {
-    if (this[0x2a0] == (VTV)0x0) {
-      _uStack00000000 =
-           (float)(~*(uint *)(this + 0x29c) & *(uint *)(this + 0x2b0) |
-                  ~*(uint *)(this + 0x2b0) & *(uint *)(this + 0x29c));
+  cVar8 = Class_CheckThresholdActive(fVar14);
+  if (((cVar8 != '\0') && (fVar7 != param_2)) &&
+     (piVar13 = (int *)Table_GetValueByWordKey2(), piVar13 != (int *)0x0)) {
+    if ((this->base).byte_2a0 == 0) {
+      uVar3 = (this->base).field_29c;
+      uVar4 = (this->base).field_2b0;
+      _uStack00000000 = (float)(~uVar3 & uVar4 | ~uVar4 & uVar3);
     }
     else {
-      Ordinal_5020(*(undefined4 *)(this + 0x2a8),*(undefined4 *)(this + 0x2ac),&uStack00000000);
+      Ordinal_5020((this->base).field_2a8,(this->base).field_2ac,&uStack00000000);
     }
-    fVar1 = *(float *)((int)fVar12 + 0xa4);
-    iVar2 = *piVar11;
-    uVar7 = Record_SetHeader((fVar5 - fVar1) / (_uStack00000000 - fVar1),
+    fVar1 = *(float *)((int)fVar14 + 0xa4);
+    iVar2 = *piVar13;
+    uVar9 = Record_SetHeader((fVar7 - fVar1) / (_uStack00000000 - fVar1),
                              (param_2 - fVar1) / (_uStack00000000 - fVar1),0,0);
-    (**(code **)(iVar2 + 0x38))(uVar7);
+    (**(code **)(iVar2 + 0x38))(uVar9);
   }
   return 1;
 }
@@ -12581,7 +12684,7 @@ void __thiscall sr::DebrisMesh::vf16(void)
 DebrisMesh * __thiscall sr::DebrisMesh::vf00(DebrisMesh *this,byte param_2)
 
 {
-  *(undefined ***)this = vftable;
+  (this->base).base.base.base.vftable = vftable;
   SimpleMesh::ctor_dtor();
   if ((param_2 & 1) != 0) {
     Mem_FreeOrRelease(this,DAT_011e86d8);
@@ -12600,7 +12703,7 @@ sr::DebrisMesh::vf01(DebrisMesh *this,undefined4 param_2,undefined4 param_3,unde
   undefined4 uVar1;
   
   uVar1 = Table_FindIndexBinary(param_3,DAT_0195a0dc);
-  SimpleMesh::vf01((SimpleMesh *)this,param_2,uVar1,param_4);
+  SimpleMesh::vf01(&this->base,param_2,uVar1,param_4);
   return;
 }
 
@@ -12622,7 +12725,7 @@ bool Phys_RayCastHitTest(int param_1,undefined4 param_2)
   undefined1 local_11c [12];
   undefined1 local_110 [16];
   undefined1 local_100 [16];
-  SightCasterHitCollector local_f0 [212];
+  SightCasterHitCollector local_f0;
   void *local_1c;
   undefined1 *puStack_18;
   undefined4 local_14;
@@ -12635,9 +12738,9 @@ bool Phys_RayCastHitTest(int param_1,undefined4 param_2)
   Bounds_GetCenterForIndex(*(undefined4 *)(param_1 + 0x74),local_11c);
   Struct_CopyWithZeroTail(local_100,param_2,uVar2);
   Struct_CopyWithZeroTail(local_110,local_11c);
-  sr::SightCasterHitCollector::ctor_dtor(local_f0,0xffff,local_100,local_110);
+  sr::SightCasterHitCollector::ctor_dtor(&local_f0,0xffff,local_100,local_110);
   local_14 = 0;
-  cVar1 = Havok::AdeptWorldRayCaster::ctor_dtor(local_f0);
+  cVar1 = Havok::AdeptWorldRayCaster::ctor_dtor(&local_f0);
   local_14 = 0xffffffff;
   hkRayHitCollector::ctor_dtor();
   ExceptionList = local_1c;
@@ -12698,35 +12801,36 @@ void __thiscall sr::DebrisMesh::vf14(DebrisMesh *this)
 
 {
   char cVar1;
-  int iVar2;
+  uint uVar2;
   int iVar3;
-  uint uVar4;
+  int iVar4;
   int *piVar5;
   undefined4 local_c;
   undefined4 local_8;
   undefined4 local_4;
   
-  iVar3 = (&g_HandleTable)[(*(uint *)(this + 0x34) & 0xffff) * 2];
-  if ((&g_HandleTable_check)[(*(uint *)(this + 0x34) & 0xffff) * 2] != *(int *)(this + 0x34)) {
-    iVar3 = 0;
+  uVar2 = (this->base).hRef34 & 0xffff;
+  iVar4 = (&g_HandleTable)[uVar2 * 2];
+  if ((&g_HandleTable_check)[uVar2 * 2] != (this->base).hRef34) {
+    iVar4 = 0;
   }
-  uVar4 = *(uint *)(DAT_012790c4 + 0x9c) & 0xffff;
-  piVar5 = (int *)(&g_HandleTable)[uVar4 * 2];
-  if ((&g_HandleTable_check)[uVar4 * 2] != *(int *)(DAT_012790c4 + 0x9c)) {
+  uVar2 = *(uint *)(DAT_012790c4 + 0x9c) & 0xffff;
+  piVar5 = (int *)(&g_HandleTable)[uVar2 * 2];
+  if ((&g_HandleTable_check)[uVar2 * 2] != *(int *)(DAT_012790c4 + 0x9c)) {
     piVar5 = (int *)0x0;
   }
-  local_c = *(undefined4 *)(iVar3 + 0x40);
-  local_8 = *(undefined4 *)(iVar3 + 0x44);
-  local_4 = *(undefined4 *)(iVar3 + 0x48);
-  iVar2 = (**(code **)(*piVar5 + 0xb0))(&local_c);
-  iVar3 = Obj_FindCollidingEntry(iVar3);
-  if ((iVar3 == 0) || (cVar1 = Tree_IsAncestorOf(DAT_0195a0f4), cVar1 == '\0')) {
+  local_c = *(undefined4 *)(iVar4 + 0x40);
+  local_8 = *(undefined4 *)(iVar4 + 0x44);
+  local_4 = *(undefined4 *)(iVar4 + 0x48);
+  iVar3 = (**(code **)(*piVar5 + 0xb0))(&local_c);
+  iVar4 = Obj_FindCollidingEntry(iVar4);
+  if ((iVar4 == 0) || (cVar1 = Tree_IsAncestorOf(DAT_0195a0f4), cVar1 == '\0')) {
     Map_InsertPlainKeyed(this);
-    *(uint *)(this + 0x30) = (uint)*(ushort *)(iVar2 + 0x140);
+    (this->base).index_30 = (uint)*(ushort *)(iVar3 + 0x140);
     return;
   }
   FUN_008f04c0(this);
-  *(uint *)(this + 0x30) = (uint)*(ushort *)(iVar2 + 0x140);
+  (this->base).index_30 = (uint)*(ushort *)(iVar3 + 0x140);
   return;
 }
 
@@ -13003,14 +13107,15 @@ void std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 
   uint *puVar14;
   int iVar15;
   undefined4 *puVar16;
-  undefined4 *puVar17;
+  int *piVar17;
   int *piVar18;
   srAggregateShape *in_ECX;
+  undefined4 *puVar20;
   undefined4 *puVar19;
-  uint uVar20;
-  int iVar21;
-  float fVar22;
-  undefined4 uVar23;
+  uint uVar21;
+  int iVar22;
+  float fVar23;
+  undefined4 uVar24;
   undefined1 auStack_2c2 [10];
   int iStack_2b8;
   float local_2a0;
@@ -13068,9 +13173,9 @@ void std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 
                              (in_ECX,4,DAT_01106d90 ^ (uint)(auStack_2c2 + -0xe));
   bVar7 = true;
   uVar11 = Elemental::AtomList::ctor_dtor();
-  uVar23 = 0xffffffff;
+  uVar24 = 0xffffffff;
   uVar12 = Vec_ResizeRefcounted(uVar11);
-  Input_SetSlotBitOrValue(uVar12,uVar23);
+  Input_SetSlotBitOrValue(uVar12,uVar24);
   if ((_DAT_01279260 & 1) == 0) {
     _DAT_01279260 = _DAT_01279260 | 1;
     DAT_01279250 = 0.0;
@@ -13123,22 +13228,22 @@ void std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 
         (**(code **)(*piVar18 + 0x18))(1);
         Snapshot_FillBuffer(pPVar13,param_1,appuStack_218);
         (**(code **)(*piVar18 + 0x10))(pPVar13);
-        Sphere_MergeOrCopy(&local_2a0,pPVar13 + 0x40);
+        Sphere_MergeOrCopy(&local_2a0,&pPVar13->field_40);
         bVar7 = false;
         puVar14 = (uint *)Connect::ParamErrorBase::ctor_dtor(pPVar13);
-        iVar21 = (&g_HandleTable)[(*puVar14 & 0xffff) * 2];
-        if (((&g_HandleTable_check)[(*puVar14 & 0xffff) * 2] == *puVar14) && (iVar21 != 0)) {
+        iVar22 = (&g_HandleTable)[(*puVar14 & 0xffff) * 2];
+        if (((&g_HandleTable_check)[(*puVar14 & 0xffff) * 2] == *puVar14) && (iVar22 != 0)) {
           uVar3 = piVar10[0x5d];
-          uVar20 = uVar3 + 1;
-          if (uVar20 != uVar3) {
-            if ((int)uVar20 < 1) {
+          uVar21 = uVar3 + 1;
+          if (uVar21 != uVar3) {
+            if ((int)uVar21 < 1) {
               Mem_FreeOrRelease(piVar10[0x5c],DAT_011e86d8);
               piVar10[0x5c] = 0;
             }
             else {
               iVar15 = Mem_AllocWithTlsHeap
-                                 ((uint)((ulonglong)uVar20 * 0x30) |
-                                  -(uint)((int)((ulonglong)uVar20 * 0x30 >> 0x20) != 0),DAT_011e86e0
+                                 ((uint)((ulonglong)uVar21 * 0x30) |
+                                  -(uint)((int)((ulonglong)uVar21 * 0x30 >> 0x20) != 0),DAT_011e86e0
                                  );
               if (iVar15 == 0) {
                 std::exception::exception
@@ -13153,23 +13258,23 @@ void std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 
                   iStack_2b8 = uVar3 + 1;
                 }
                 if (iStack_2b8 != 0) {
-                  puVar17 = (undefined4 *)(iStack_2b8 * 0x30 + 0x18 + iVar15);
+                  puVar19 = (undefined4 *)(iStack_2b8 * 0x30 + 0x18 + iVar15);
                   do {
-                    puVar19 = puVar17 + -0xc;
-                    puVar16 = (undefined4 *)((int)puVar19 + piVar10[0x5c] + (-0x18 - iVar15));
+                    puVar20 = puVar19 + -0xc;
+                    puVar16 = (undefined4 *)((int)puVar20 + piVar10[0x5c] + (-0x18 - iVar15));
                     iStack_2b8 = iStack_2b8 + -1;
-                    puVar17[-0x12] = *puVar16;
-                    puVar17[-0x11] = puVar16[1];
-                    puVar17[-0x10] = puVar16[2];
-                    puVar17[-0xf] = puVar16[3];
-                    puVar17[-0xe] = puVar16[4];
-                    puVar17[-0xd] = puVar16[5];
-                    *puVar19 = puVar16[6];
-                    puVar17[-0xb] = puVar16[7];
-                    puVar17[-10] = puVar16[8];
-                    puVar17[-9] = puVar16[9];
-                    puVar17[-8] = puVar16[10];
-                    puVar17 = puVar19;
+                    puVar19[-0x12] = *puVar16;
+                    puVar19[-0x11] = puVar16[1];
+                    puVar19[-0x10] = puVar16[2];
+                    puVar19[-0xf] = puVar16[3];
+                    puVar19[-0xe] = puVar16[4];
+                    puVar19[-0xd] = puVar16[5];
+                    *puVar20 = puVar16[6];
+                    puVar19[-0xb] = puVar16[7];
+                    puVar19[-10] = puVar16[8];
+                    puVar19[-9] = puVar16[9];
+                    puVar19[-8] = puVar16[10];
+                    puVar19 = puVar20;
                   } while (iStack_2b8 != 0);
                 }
                 Mem_FreeOrRelease(piVar10[0x5c],DAT_011e86d8);
@@ -13178,28 +13283,28 @@ void std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 
             }
             piVar10[0x5d] = uVar3 + 1;
           }
-          puVar17 = (undefined4 *)(uVar3 * 0x30 + piVar10[0x5c]);
-          *puVar17 = *(undefined4 *)(pPVar13 + 0x40);
-          puVar17[1] = *(undefined4 *)(pPVar13 + 0x44);
-          puVar17[2] = *(undefined4 *)(pPVar13 + 0x48);
-          puVar17[3] = *(undefined4 *)(pPVar13 + 0x4c);
-          puVar17[4] = *(undefined4 *)(pPVar13 + 0x50);
-          puVar17[5] = *(undefined4 *)(pPVar13 + 0x54);
-          puVar17[6] = *(undefined4 *)(pPVar13 + 0x58);
-          puVar17[7] = *(undefined4 *)(pPVar13 + 0x5c);
-          puVar17[8] = *(undefined4 *)(pPVar13 + 0x60);
-          puVar17[9] = *(undefined4 *)(pPVar13 + 100);
-          uVar20 = uVar3 + 1;
-          puVar17[10] = *(undefined4 *)(pPVar13 + 0x68);
-          if (uVar20 != piVar10[0x5f]) {
-            if ((int)uVar20 < 1) {
+          piVar17 = (int *)(uVar3 * 0x30 + piVar10[0x5c]);
+          *piVar17 = pPVar13->field_40;
+          piVar17[1] = pPVar13->field_44;
+          piVar17[2] = *(int *)&pPVar13->field_0x48;
+          piVar17[3] = *(int *)&pPVar13->field_0x4c;
+          piVar17[4] = pPVar13->field_50;
+          piVar17[5] = *(int *)&pPVar13->field_0x54;
+          piVar17[6] = pPVar13->field_58;
+          piVar17[7] = pPVar13->field_5c;
+          piVar17[8] = pPVar13->field_60;
+          piVar17[9] = *(int *)&pPVar13->field_64;
+          uVar21 = uVar3 + 1;
+          piVar17[10] = pPVar13->field_68;
+          if (uVar21 != piVar10[0x5f]) {
+            if ((int)uVar21 < 1) {
               Mem_FreeOrRelease(piVar10[0x5e],DAT_011e86d8);
               piVar10[0x5e] = 0;
             }
             else {
               iVar15 = Mem_AllocWithTlsHeap
-                                 ((uint)((ulonglong)uVar20 * 4) |
-                                  -(uint)((int)((ulonglong)uVar20 * 4 >> 0x20) != 0),DAT_011e86e0);
+                                 ((uint)((ulonglong)uVar21 * 4) |
+                                  -(uint)((int)((ulonglong)uVar21 * 4 >> 0x20) != 0),DAT_011e86e0);
               if (iVar15 == 0) {
                 std::exception::exception
                           ((exception *)appuStack_218,&PTR_s_bad_allocation_0110594c,1);
@@ -13222,10 +13327,10 @@ void std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 
             }
             piVar10[0x5f] = uVar3 + 1;
           }
-          *(uint *)(piVar10[0x5e] + uVar3 * 4) = *(uint *)(pPVar13 + 0x84) & 0x18;
+          *(uint *)(piVar10[0x5e] + uVar3 * 4) = *(uint *)&pPVar13->field_0x84 & 0x18;
           memcpy_s(auStack_100,0x6c,auStack_190,0x6c);
           SH_BuildBandCoefficients(auStack_90,auStack_100,auStack_1a0);
-          Debris_ProcessAtom(uVar3,uVar11,iVar21,pPVar13 + 0x90,auStack_90,&local_200);
+          Debris_ProcessAtom(uVar3,uVar11,iVar22,&pPVar13->field_0x90,auStack_90,&local_200);
         }
         local_14 = 0xffffffff;
         if (local_1f8 != 0) {
@@ -13281,11 +13386,11 @@ void std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 
     fStack_24c = (float)piVar10[0x3e];
     fStack_248 = (float)piVar10[0x41];
     fStack_244 = (float)piVar10[0x44];
-    fVar22 = -0.0 - (float)piVar10[0x45];
-    fStack_240 = (fVar22 * local_264 - fVar1 * fStack_258) - fVar2 * (float)piVar10[0x3e];
-    fStack_23c = (fVar22 * fStack_260 - fVar1 * (float)piVar10[0x40]) - fVar2 * (float)piVar10[0x41]
+    fVar23 = -0.0 - (float)piVar10[0x45];
+    fStack_240 = (fVar23 * local_264 - fVar1 * fStack_258) - fVar2 * (float)piVar10[0x3e];
+    fStack_23c = (fVar23 * fStack_260 - fVar1 * (float)piVar10[0x40]) - fVar2 * (float)piVar10[0x41]
     ;
-    fStack_238 = (fVar22 * fStack_25c - fVar1 * (float)piVar10[0x43]) - fVar2 * (float)piVar10[0x44]
+    fStack_238 = (fVar23 * fStack_25c - fVar1 * (float)piVar10[0x43]) - fVar2 * (float)piVar10[0x44]
     ;
     piVar10[0x48] =
          (int)(local_264 * fVar6 + fStack_258 * local_2a0 + fStack_24c * local_29c + fStack_240);
@@ -13312,19 +13417,19 @@ void std::bad_alloc::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 
     piVar10[0x52] = local_27c;
     (**(code **)(*piVar10 + 0x5c))(0xffffffff);
     List_InsertAfter(piVar10);
-    iVar21 = 0;
+    iVar22 = 0;
     if (0 < *(int *)((int)fVar5 + 0x74)) {
       do {
-        uVar20 = *(uint *)(*(int *)((int)fVar5 + 0x70) + iVar21 * 4) & 0xffff;
-        piVar18 = (int *)(&g_HandleTable)[uVar20 * 2];
-        if ((&g_HandleTable_check)[uVar20 * 2] != *(int *)(*(int *)((int)fVar5 + 0x70) + iVar21 * 4)
+        uVar21 = *(uint *)(*(int *)((int)fVar5 + 0x70) + iVar22 * 4) & 0xffff;
+        piVar18 = (int *)(&g_HandleTable)[uVar21 * 2];
+        if ((&g_HandleTable_check)[uVar21 * 2] != *(int *)(*(int *)((int)fVar5 + 0x70) + iVar22 * 4)
            ) {
           piVar18 = (int *)0x0;
         }
         (**(code **)(*piVar18 + 100))();
-        iVar21 = iVar21 + 1;
+        iVar22 = iVar22 + 1;
         piVar18[0x3e] = (int)piVar10;
-      } while (iVar21 < *(int *)((int)fVar5 + 0x74));
+      } while (iVar22 < *(int *)((int)fVar5 + 0x74));
       ExceptionList = pvStack_24;
       return;
     }
@@ -13357,7 +13462,7 @@ void Global_ReleaseObjVtbl0(void)
 StaticMesh * __thiscall sr::StaticMesh::vf00(StaticMesh *this,byte param_2)
 
 {
-  *(undefined ***)this = vftable;
+  (this->base).base.base.base.vftable = vftable;
   SimpleMesh::ctor_dtor();
   if ((param_2 & 1) != 0) {
     Mem_FreeOrRelease(this,DAT_011e86d8);
@@ -13376,7 +13481,7 @@ sr::StaticMesh::vf01(StaticMesh *this,undefined4 param_2,undefined4 param_3,unde
   undefined4 uVar1;
   
   uVar1 = Table_FindIndexBinary(param_3,DAT_0195a0e0);
-  SimpleMesh::vf01((SimpleMesh *)this,param_2,uVar1,param_4);
+  SimpleMesh::vf01(&this->base,param_2,uVar1,param_4);
   return;
 }
 
@@ -13630,7 +13735,7 @@ void __thiscall sr::StaticMesh::vf14(StaticMesh *this,undefined4 param_2)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  SimpleMesh::vf14((SimpleMesh *)this,param_2);
+  SimpleMesh::vf14(&this->base,param_2);
   Sync_ResetEventAndEnter(uVar1);
   local_4 = 0;
   Physics_CreateRigidBodies();
@@ -13663,7 +13768,7 @@ void Global_ReleaseObject_008ea0d0(void)
 void __thiscall sr::DebrisMesh::vf07(DebrisMesh *this)
 
 {
-  (**(code **)(*(int *)this + 0x54))();
+  (**(code **)((int)(this->base).base.base.base.vftable + 0x54))();
   ::TestNode::vf07((TestNode *)this);
   return;
 }
@@ -13676,6 +13781,7 @@ void __thiscall sr::SimpleMesh::ctor_dtor(SimpleMesh *this)
 
 {
   uint uVar1;
+  uint uVar2;
   undefined1 auStackY_a4 [128];
   void *local_c;
   undefined1 *puStack_8;
@@ -13685,14 +13791,15 @@ void __thiscall sr::SimpleMesh::ctor_dtor(SimpleMesh *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStackY_a4 + 0x84);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.base.vftable = vftable;
+  uVar2 = this->hRef34 & 0xffff;
   local_4 = 0;
-  if (((&g_HandleTable_check)[(*(uint *)(this + 0x34) & 0xffff) * 2] == *(int *)(this + 0x34)) &&
-     ((int *)(&g_HandleTable)[(*(uint *)(this + 0x34) & 0xffff) * 2] != (int *)0x0)) {
-    (**(code **)(*(int *)(&g_HandleTable)[(*(uint *)(this + 0x34) & 0xffff) * 2] + 0x1c))(uVar1);
+  if (((&g_HandleTable_check)[uVar2 * 2] == this->hRef34) &&
+     ((int *)(&g_HandleTable)[uVar2 * 2] != (int *)0x0)) {
+    (**(code **)(*(int *)(&g_HandleTable)[uVar2 * 2] + 0x1c))(uVar1);
   }
   local_4 = 0xffffffff;
-  Adept::Component::ctor_dtor((Component *)this);
+  Adept::Component::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -13709,8 +13816,9 @@ void __thiscall sr::SimpleMesh::vf15(SimpleMesh *this)
   int iVar3;
   int *piVar4;
   
-  iVar3 = (&g_HandleTable)[(*(uint *)(this + 0x34) & 0xffff) * 2];
-  if ((&g_HandleTable_check)[(*(uint *)(this + 0x34) & 0xffff) * 2] != *(int *)(this + 0x34)) {
+  uVar2 = this->hRef34 & 0xffff;
+  iVar3 = (&g_HandleTable)[uVar2 * 2];
+  if ((&g_HandleTable_check)[uVar2 * 2] != this->hRef34) {
     iVar3 = 0;
   }
   uVar2 = *(uint *)(iVar3 + 0x10) & 0xffff;
@@ -13742,15 +13850,16 @@ void __thiscall sr::StaticMesh::vf16(StaticMesh *this,undefined4 param_2)
 
 {
   int *piVar1;
+  uint uVar2;
   undefined4 unaff_retaddr;
   
-  piVar1 = (int *)(&g_HandleTable)[(*(uint *)(this + 0x34) & 0xffff) * 2];
-  if (((&g_HandleTable_check)[(*(uint *)(this + 0x34) & 0xffff) * 2] == *(int *)(this + 0x34)) &&
-     (piVar1 != (int *)0x0)) {
+  uVar2 = (this->base).hRef34 & 0xffff;
+  piVar1 = (int *)(&g_HandleTable)[uVar2 * 2];
+  if (((&g_HandleTable_check)[uVar2 * 2] == (this->base).hRef34) && (piVar1 != (int *)0x0)) {
     (**(code **)(*piVar1 + 0x58))(param_2);
     (**(code **)(*piVar1 + 0x5c))(0xffffffff);
-    (**(code **)(*(int *)this + 0x54))();
-    (**(code **)(*(int *)this + 0x50))(unaff_retaddr);
+    (**(code **)((int)(this->base).base.base.base.vftable + 0x54))();
+    (**(code **)((int)(this->base).base.base.base.vftable + 0x50))(unaff_retaddr);
   }
   return;
 }
@@ -13779,12 +13888,12 @@ undefined4 Handle_ResolveF(void)
 SimpleMesh * __thiscall sr::SimpleMesh::ctor_dtor(SimpleMesh *this,undefined4 param_2)
 
 {
-  Adept::Component::ctor_dtor((Component *)this,param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x34) = 0;
-  *(undefined4 *)(this + 0x28) = 0;
-  *(undefined4 *)(this + 0x2c) = 0;
-  *(undefined4 *)(this + 0x30) = 0xffffffff;
+  Adept::Component::ctor_dtor(&this->base,param_2);
+  (this->base).base.base.vftable = vftable;
+  this->hRef34 = 0;
+  this->field_28 = 0;
+  this->field_2c = 0;
+  this->index_30 = -1;
   return this;
 }
 
@@ -13818,9 +13927,9 @@ void __thiscall sr::SimpleMesh::vf01(SimpleMesh *this,int *param_2,undefined4 pa
   
   iVar3 = param_4;
   uVar1 = Table_FindIndexBinary(param_3,DAT_0195a0e4);
-  Adept::Component::vf01((Component *)this,param_2,uVar1,iVar3);
+  Adept::Component::vf01(&this->base,param_2,uVar1,iVar3);
   if (*(int *)(param_4 + 0xc) < 1) {
-    *(undefined4 *)(this + 0x34) = 0;
+    this->hRef34 = 0;
     Handle_ResolveF();
     (**(code **)(*param_2 + 0x18))(local_40,0x30);
     piVar2 = *(int **)(unaff_ESI + 0x50);
@@ -13828,10 +13937,10 @@ void __thiscall sr::SimpleMesh::vf01(SimpleMesh *this,int *param_2,undefined4 pa
     piVar2[1] = -0x14;
     piVar2 = (int *)Serial_CreateObjectFromClass(piVar2,param_4,4,DAT_012799bc);
     if (piVar2 == (int *)0x0) {
-      *(undefined4 *)(this + 0x34) = 0;
+      this->hRef34 = 0;
     }
     else {
-      *(int *)(this + 0x34) = piVar2[1];
+      this->hRef34 = piVar2[1];
     }
     (**(code **)(*piVar2 + 0x58))(auStack_42 + -10);
     (**(code **)(*piVar2 + 0x5c))(0xffffffff);
@@ -13848,7 +13957,7 @@ void __thiscall sr::SimpleMesh::vf02(SimpleMesh *this,int *param_2,int param_3)
 {
   int iVar1;
   
-  Adept::Component::vf02((Component *)this,param_2,param_3);
+  Adept::Component::vf02(&this->base,param_2,param_3);
   if (*(int *)(param_3 + 0xc) < 1) {
     iVar1 = Handle_ResolveObject();
     (**(code **)(*param_2 + 0x1c))(iVar1 + 0x90,0x30);
@@ -13871,29 +13980,19 @@ Stream_WriteRecordDispatch
 {
   uint uVar1;
   undefined4 uVar2;
-  undefined4 local_74;
+  int local_74;
   int local_70 [8];
   undefined4 local_50;
   undefined4 local_4c;
   undefined4 local_48;
-  undefined4 local_44;
-  undefined4 local_40;
-  undefined4 local_3c;
-  undefined4 local_38;
-  undefined4 local_34;
-  undefined4 local_30;
-  undefined4 local_2c;
-  undefined4 local_28;
-  void *local_24;
-  void *local_1c;
-  undefined1 *puStack_18;
+  undefined1 local_44 [48];
   undefined4 local_14;
   
   local_14 = 0xffffffff;
-  puStack_18 = &LAB_00e66238;
-  local_1c = ExceptionList;
+  local_44._44_4_ = &LAB_00e66238;
+  local_44._40_4_ = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(local_70 + -4);
-  ExceptionList = &local_1c;
+  ExceptionList = local_44 + 0x28;
   std::bad_alloc::ctor_dtor(0x100);
   local_14 = 0;
   if (param_5 == (int *)0x0) {
@@ -13904,15 +14003,15 @@ Stream_WriteRecordDispatch
   local_50 = *param_2;
   local_4c = param_2[1];
   local_48 = param_2[2];
-  local_44 = param_2[3];
-  local_40 = param_2[4];
-  local_3c = param_2[5];
-  local_38 = param_2[6];
-  local_34 = param_2[7];
-  local_30 = param_2[8];
-  local_2c = param_2[9];
-  local_28 = param_2[10];
-  local_24 = (void *)param_2[0xb];
+  local_44._0_4_ = param_2[3];
+  local_44._4_4_ = param_2[4];
+  local_44._8_4_ = param_2[5];
+  local_44._12_4_ = param_2[6];
+  local_44._16_4_ = param_2[7];
+  local_44._20_4_ = param_2[8];
+  local_44._24_4_ = param_2[9];
+  local_44._28_4_ = param_2[10];
+  local_44._32_4_ = param_2[0xb];
   (**(code **)(*param_5 + 0x1c))(&local_50,0x30);
   uVar2 = 0;
   if (param_5 == local_70 + -3) {
@@ -13920,9 +14019,9 @@ Stream_WriteRecordDispatch
     param_5[1] = -0x14;
     uVar2 = Serial_CreateObjectFromClass(param_5,param_3,param_4,DAT_0195a0e4);
   }
-  local_1c = (void *)0xffffffff;
+  local_44._40_4_ = 0xffffffff;
   IO::DynamicStream::ctor_dtor((DynamicStream *)(local_70 + -3));
-  ExceptionList = local_24;
+  ExceptionList = (void *)local_44._32_4_;
   return uVar2;
 }
 
@@ -13994,11 +14093,11 @@ void __thiscall sr::SimpleMesh::vf14(SimpleMesh *this,uint param_2)
 
 {
   char cVar1;
-  Component *pCVar2;
-  int iVar3;
+  uint uVar2;
+  Component *pCVar3;
   int iVar4;
-  int *piVar5;
-  uint uVar6;
+  int iVar5;
+  int *piVar6;
   uint uVar7;
   int *piVar8;
   code *pcVar9;
@@ -14013,107 +14112,108 @@ void __thiscall sr::SimpleMesh::vf14(SimpleMesh *this,uint param_2)
   int local_8;
   int local_4;
   
-  piVar5 = (int *)(&g_HandleTable)[(*(uint *)(this + 0x34) & 0xffff) * 2];
-  if ((&g_HandleTable_check)[(*(uint *)(this + 0x34) & 0xffff) * 2] != *(int *)(this + 0x34)) {
-    piVar5 = (int *)0x0;
+  uVar2 = this->hRef34 & 0xffff;
+  piVar6 = (int *)(&g_HandleTable)[uVar2 * 2];
+  if ((&g_HandleTable_check)[uVar2 * 2] != this->hRef34) {
+    piVar6 = (int *)0x0;
   }
-  uVar6 = *(uint *)(DAT_012790c4 + 0x9c) & 0xffff;
-  local_48 = (int *)(&g_HandleTable)[uVar6 * 2];
-  if ((&g_HandleTable_check)[uVar6 * 2] != *(int *)(DAT_012790c4 + 0x9c)) {
+  uVar2 = *(uint *)(DAT_012790c4 + 0x9c) & 0xffff;
+  local_48 = (int *)(&g_HandleTable)[uVar2 * 2];
+  if ((&g_HandleTable_check)[uVar2 * 2] != *(int *)(DAT_012790c4 + 0x9c)) {
     local_48 = (int *)0x0;
   }
   cVar1 = Tree_IsAncestorOf(DAT_01279338);
   if ((cVar1 == '\0') || (cVar1 = Tree_IsAncestorOf(DAT_01278c74), cVar1 == '\0')) {
     if (param_2 == 0) {
-      local_c = piVar5[0x2d];
-      local_8 = piVar5[0x2e];
-      local_4 = piVar5[0x2f];
-      piVar5 = &local_c;
+      local_c = piVar6[0x2d];
+      local_8 = piVar6[0x2e];
+      local_4 = piVar6[0x2f];
+      piVar6 = &local_c;
     }
     else {
       if (param_2 != 1) {
         if (param_2 != 2) {
           return;
         }
-        piVar8 = (int *)(**(code **)(*local_48 + 0xac))(piVar5,1);
+        piVar8 = (int *)(**(code **)(*local_48 + 0xac))(piVar6,1);
         cVar1 = Tree_IsAncestorOf(DAT_01957964);
         if (cVar1 == '\0') {
           (**(code **)(*local_48 + 0xd0))(this);
-          iStack_30 = piVar5[0x10];
-          iStack_2c = piVar5[0x11];
-          iStack_28 = piVar5[0x12];
-          iVar4 = (**(code **)(*local_48 + 0xb0))(&iStack_30);
-          *(uint *)(this + 0x30) = (uint)*(ushort *)(iVar4 + 0x140);
+          iStack_30 = piVar6[0x10];
+          iStack_2c = piVar6[0x11];
+          iStack_28 = piVar6[0x12];
+          iVar5 = (**(code **)(*local_48 + 0xb0))(&iStack_30);
+          this->index_30 = (uint)*(ushort *)(iVar5 + 0x140);
           return;
         }
         (**(code **)(*piVar8 + 0xd0))();
-        *(uint *)(this + 0x30) = (uint)*(ushort *)(piVar8 + 0x50);
+        this->index_30 = (uint)*(ushort *)(piVar8 + 0x50);
         return;
       }
-      local_18 = piVar5[0x10];
-      local_14 = piVar5[0x11];
-      local_10 = piVar5[0x12];
-      piVar5 = &local_18;
+      local_18 = piVar6[0x10];
+      local_14 = piVar6[0x11];
+      local_10 = piVar6[0x12];
+      piVar6 = &local_18;
     }
     pcVar9 = *(code **)(*local_48 + 0xb0);
   }
   else {
     param_2 = 0;
-    if (0 < piVar5[0x55]) {
+    if (0 < piVar6[0x55]) {
       do {
-        pCVar2 = (Component *)std::bad_alloc::ctor_dtor(0x38,4);
-        if (pCVar2 == (Component *)0x0) {
-          pCVar2 = (Component *)0x0;
+        pCVar3 = (Component *)std::bad_alloc::ctor_dtor(0x38,4);
+        if (pCVar3 == (Component *)0x0) {
+          pCVar3 = (Component *)0x0;
         }
         else {
-          Adept::Component::ctor_dtor(pCVar2,DAT_0195a0e4);
-          (pCVar2->base).vftable = vftable;
-          *(undefined4 *)&pCVar2[1].base.field_0xc = 0;
-          pCVar2[1].base.vftable = (void *)0x0;
-          *(undefined4 *)&pCVar2[1].base.field_0x4 = 0;
-          pCVar2[1].base.id_08 = 0xffffffff;
+          Adept::Component::ctor_dtor(pCVar3,DAT_0195a0e4);
+          (pCVar3->base).base.vftable = vftable;
+          *(undefined4 *)&pCVar3[1].base.field_0xc = 0;
+          pCVar3[1].base.base.vftable = (void *)0x0;
+          *(undefined4 *)&pCVar3[1].base.base.field_0x4 = 0;
+          pCVar3[1].base.base.id_08 = 0xffffffff;
         }
-        uVar6 = param_2 + *(uint *)(this + 0x28);
-        iVar4 = param_2 * 4;
-        *(uint *)&pCVar2[1].base.field_0x4 =
-             ((int)param_2 >> 0x1f) + *(int *)(this + 0x2c) +
-             (uint)CARRY4(param_2,*(uint *)(this + 0x28)) + (uint)(0xfffffffe < uVar6);
-        pCVar2[1].base.vftable = (void *)(uVar6 + 1);
-        pCVar2[1].base.id_08 = *(uint *)(iVar4 + piVar5[0x54]);
-        uVar6 = *(uint *)(piVar5[0x56] + iVar4) & 0xffff;
-        iVar3 = (&g_HandleTable)[uVar6 * 2];
-        if ((&g_HandleTable_check)[uVar6 * 2] != *(int *)(piVar5[0x56] + iVar4)) {
-          iVar3 = 0;
+        uVar2 = param_2 + this->field_28;
+        iVar5 = param_2 * 4;
+        *(uint *)&pCVar3[1].base.base.field_0x4 =
+             ((int)param_2 >> 0x1f) + this->field_2c + (uint)CARRY4(param_2,this->field_28) +
+             (uint)(0xfffffffe < uVar2);
+        pCVar3[1].base.base.vftable = (void *)(uVar2 + 1);
+        pCVar3[1].base.base.id_08 = *(uint *)(iVar5 + piVar6[0x54]);
+        uVar2 = *(uint *)(piVar6[0x56] + iVar5) & 0xffff;
+        iVar4 = (&g_HandleTable)[uVar2 * 2];
+        if ((&g_HandleTable_check)[uVar2 * 2] != *(int *)(piVar6[0x56] + iVar5)) {
+          iVar4 = 0;
         }
-        if (iVar3 == 0) {
-          *(undefined4 *)&pCVar2[1].base.field_0xc = 0;
+        if (iVar4 == 0) {
+          *(undefined4 *)&pCVar3[1].base.field_0xc = 0;
         }
         else {
-          *(undefined4 *)&pCVar2[1].base.field_0xc = *(undefined4 *)(iVar3 + 4);
+          *(undefined4 *)&pCVar3[1].base.field_0xc = *(undefined4 *)(iVar4 + 4);
         }
-        *(undefined4 *)(iVar4 + piVar5[0x56]) = 0;
-        uVar6 = pCVar2[1].base.id_08;
-        uVar7 = *(uint *)(local_48[0x5d] + uVar6 * 4) & 0xffff;
+        *(undefined4 *)(iVar5 + piVar6[0x56]) = 0;
+        uVar2 = pCVar3[1].base.base.id_08;
+        uVar7 = *(uint *)(local_48[0x5d] + uVar2 * 4) & 0xffff;
         piVar8 = (int *)(&g_HandleTable)[uVar7 * 2];
-        if ((&g_HandleTable_check)[uVar7 * 2] != *(int *)(local_48[0x5d] + uVar6 * 4)) {
+        if ((&g_HandleTable_check)[uVar7 * 2] != *(int *)(local_48[0x5d] + uVar2 * 4)) {
           piVar8 = (int *)0x0;
         }
-        (**(code **)(*piVar8 + 0xd0))(pCVar2);
+        (**(code **)(*piVar8 + 0xd0))(pCVar3);
         param_2 = param_2 + 1;
-      } while ((int)param_2 < piVar5[0x55]);
+      } while ((int)param_2 < piVar6[0x55]);
     }
-    pcVar9 = *(code **)(*piVar5 + 0x6c);
-    piVar5[0x21] = piVar5[0x21] | 0x18;
+    pcVar9 = *(code **)(*piVar6 + 0x6c);
+    piVar6[0x21] = piVar6[0x21] | 0x18;
     (*pcVar9)();
-    iStack_30 = piVar5[0x10];
+    iStack_30 = piVar6[0x10];
     pcVar9 = *(code **)(*local_48 + 0xb0);
-    iStack_2c = piVar5[0x11];
-    iStack_28 = piVar5[0x12];
-    piVar5 = &iStack_30;
+    iStack_2c = piVar6[0x11];
+    iStack_28 = piVar6[0x12];
+    piVar6 = &iStack_30;
   }
-  piVar5 = (int *)(*pcVar9)(piVar5);
-  (**(code **)(*piVar5 + 0xd0))(this);
-  *(uint *)(this + 0x30) = (uint)*(ushort *)(piVar5 + 0x50);
+  piVar6 = (int *)(*pcVar9)(piVar6);
+  (**(code **)(*piVar6 + 0xd0))(this);
+  this->index_30 = (uint)*(ushort *)(piVar6 + 0x50);
   return;
 }
 
@@ -14331,44 +14431,44 @@ Damage * __thiscall sr::Damage::ctor_dtor(Damage *this,undefined4 param_2)
 
 {
   Class_InitDefaults(param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x7c) = 0;
-  *(undefined4 *)(this + 0x80) = 0;
-  *(undefined4 *)(this + 0x88) = 0;
-  *(undefined4 *)(this + 0x8c) = 0;
-  this[0x40] = (Damage)0x0;
-  this[0x41] = (Damage)0x0;
-  this[0x42] = (Damage)0x0;
-  this[0x43] = (Damage)0x0;
-  this[0x44] = (Damage)0x0;
-  this[0x49] = (Damage)0x0;
-  this[0x4a] = (Damage)0x0;
-  this[0x4b] = (Damage)0x0;
-  this[0x4d] = (Damage)0x0;
-  this[0x4e] = (Damage)0x0;
-  this[0x4f] = (Damage)0x0;
-  this[0x50] = (Damage)0x0;
-  this[0x52] = (Damage)0x0;
-  this[0x51] = (Damage)0x1;
-  this[0x53] = (Damage)0x1;
-  this[0x4c] = (Damage)0x1;
-  *(undefined4 *)(this + 0x78) = 0;
-  *(undefined4 *)(this + 0x84) = 0;
-  *(undefined4 *)(this + 0x58) = 0x3f800000;
-  *(undefined4 *)(this + 0x5c) = 0x3f800000;
-  *(undefined4 *)(this + 0x60) = 0x3f800000;
-  *(undefined4 *)(this + 100) = 0x3f800000;
-  this[0x55] = (Damage)0x0;
-  *(undefined4 *)(this + 0x90) = 0;
-  this[0x54] = (Damage)0x0;
-  this[0x45] = (Damage)0x0;
-  this[0x46] = (Damage)0x0;
-  this[0x47] = (Damage)0x0;
-  this[0x48] = (Damage)0x0;
-  *(undefined4 *)(this + 0x68) = 0;
-  *(undefined4 *)(this + 0x6c) = 0;
-  *(undefined4 *)(this + 0x70) = 0;
-  *(undefined4 *)(this + 0x74) = 0;
+  *(undefined ***)&this->base = vftable;
+  this->handles_7c = (void *)0x0;
+  this->count_80 = 0;
+  this->handles_88 = (void *)0x0;
+  this->count_8c = 0;
+  this->field_40[0] = 0;
+  this->field_40[1] = 0;
+  this->field_40[2] = 0;
+  this->field_40[3] = 0;
+  this->field_40[4] = 0;
+  this->field_40[9] = 0;
+  this->field_40[10] = 0;
+  this->field_40[0xb] = 0;
+  this->field_40[0xd] = 0;
+  this->field_40[0xe] = 0;
+  this->field_40[0xf] = 0;
+  this->field_40[0x10] = 0;
+  this->field_40[0x12] = 0;
+  this->field_40[0x11] = 1;
+  this->field_40[0x13] = 1;
+  this->field_40[0xc] = 1;
+  this->field_78 = 0;
+  this->field_84 = 0;
+  this->field_58 = 1.0;
+  this->field_5c = 1.0;
+  this->field_60 = 1.0;
+  this->field_64 = 1.0;
+  this->field_40[0x15] = 0;
+  this->field_90 = 0;
+  this->field_40[0x14] = 0;
+  this->field_40[5] = 0;
+  this->field_40[6] = 0;
+  this->field_40[7] = 0;
+  this->field_40[8] = 0;
+  this->field_68 = 0;
+  this->field_6c = 0;
+  this->field_70 = 0;
+  this->field_74 = 0;
   return this;
 }
 
@@ -14376,90 +14476,90 @@ Damage * __thiscall sr::Damage::ctor_dtor(Damage *this,undefined4 param_2)
 
 // 008eb490  sr::Damage::vf02
 
-void __thiscall sr::Damage::vf02(Damage *this,int *param_2,Damage *param_3)
+void __thiscall sr::Damage::vf02(Damage *this,int *param_2,byte *param_3)
 
 {
-  Damage *pDVar1;
+  byte *pbVar1;
   int iVar2;
   uint uVar3;
   int iStack_ac;
   undefined4 uStack_a8;
-  int iStack_a4;
-  Damage *pDStack_a0;
-  int iStack_9c;
-  Damage *pDStack_98;
+  uint uStack_a4;
+  byte *pbStack_a0;
+  uint uStack_9c;
+  byte *pbStack_98;
   undefined4 uStack_94;
-  Damage *pDStack_90;
+  byte *pbStack_90;
   undefined4 uStack_8c;
-  Damage *pDStack_88;
-  Damage *pDStack_84;
+  byte *pbStack_88;
+  byte *pbStack_84;
   int *piStack_80;
-  Damage *pDStack_7c;
+  byte *pbStack_7c;
   uint *puStack_78;
   undefined4 uStack_74;
-  Damage *pDStack_70;
+  byte *pbStack_70;
   int iStack_6c;
-  Damage *pDStack_68;
+  byte *pbStack_68;
   int iStack_64;
-  Damage *pDStack_60;
+  byte *pbStack_60;
   undefined4 uStack_5c;
-  Damage *pDStack_58;
+  byte *pbStack_58;
   undefined4 uStack_54;
-  Damage *pDStack_50;
+  byte *pbStack_50;
   uint uStack_4c;
-  Damage *pDStack_48;
+  byte *pbStack_48;
   undefined4 uStack_44;
-  Damage *pDStack_40;
+  byte *pbStack_40;
   undefined4 uStack_3c;
-  Damage *pDStack_38;
+  byte *pbStack_38;
   undefined4 uStack_34;
-  Damage *pDStack_30;
+  uint *puStack_30;
   undefined4 uStack_2c;
-  Damage *pDStack_28;
+  byte *pbStack_28;
   int *piStack_24;
   
   piStack_24 = param_2;
-  pDStack_28 = (Damage *)0x8eb4a7;
+  pbStack_28 = (byte *)0x8eb4a7;
   Serialize_WriteSizeWord();
   if (*(int *)(param_3 + 0xc) < 1) {
     piStack_24 = (int *)0x1;
-    pDStack_28 = this + 0x40;
+    pbStack_28 = this->field_40;
     uStack_2c = 0x8eb4c1;
     (**(code **)(*param_2 + 0x1c))();
     uStack_2c = 4;
-    pDStack_30 = this + 0x90;
+    puStack_30 = &this->field_90;
     uStack_34 = 0x8eb4d3;
     (**(code **)(*param_2 + 0x1c))();
     uStack_34 = 1;
-    pDStack_38 = this + 0x41;
+    pbStack_38 = this->field_40 + 1;
     uStack_3c = 0x8eb4e2;
     (**(code **)(*param_2 + 0x1c))();
     uStack_3c = 1;
-    pDStack_40 = this + 0x54;
+    pbStack_40 = this->field_40 + 0x14;
     uStack_44 = 0x8eb4f1;
     (**(code **)(*param_2 + 0x1c))();
     uStack_44 = 1;
-    pDStack_48 = this + 0x43;
+    pbStack_48 = this->field_40 + 3;
     uStack_4c = 0x8eb500;
     (**(code **)(*param_2 + 0x1c))();
     uStack_4c = 1;
-    pDStack_50 = this + 0x44;
+    pbStack_50 = this->field_40 + 4;
     uStack_54 = 0x8eb50f;
     (**(code **)(*param_2 + 0x1c))();
     uStack_54 = 1;
-    pDStack_58 = this + 0x4a;
+    pbStack_58 = this->field_40 + 10;
     uStack_5c = 0x8eb51e;
     (**(code **)(*param_2 + 0x1c))();
     uStack_5c = 1;
-    pDStack_60 = this + 0x4d;
+    pbStack_60 = this->field_40 + 0xd;
     iStack_64 = 0x8eb52d;
     (**(code **)(*param_2 + 0x1c))();
     iStack_64 = 1;
-    pDStack_68 = this + 0x4e;
+    pbStack_68 = this->field_40 + 0xe;
     iStack_6c = 0x8eb53c;
     (**(code **)(*param_2 + 0x1c))();
     iStack_6c = 1;
-    pDStack_70 = this + 0x50;
+    pbStack_70 = this->field_40 + 0x10;
     uStack_74 = 0x8eb54b;
     (**(code **)(*param_2 + 0x1c))();
     uStack_4c = uStack_4c & 0xffffff00;
@@ -14468,72 +14568,74 @@ void __thiscall sr::Damage::vf02(Damage *this,int *param_2,Damage *param_3)
     puStack_78 = &uStack_4c;
     uStack_74 = 1;
     if (iVar2 == 0) {
-      pDStack_7c = (Damage *)0x8eb587;
+      pbStack_7c = (byte *)0x8eb587;
       (**(code **)(*param_2 + 0x1c))();
     }
     else {
       uStack_4c = CONCAT31(uStack_4c._1_3_,1);
-      pDStack_7c = (Damage *)0x8eb573;
+      pbStack_7c = (byte *)0x8eb573;
       (**(code **)(*param_2 + 0x1c))();
-      pDStack_7c = param_3;
+      pbStack_7c = param_3;
       piStack_80 = param_2;
-      pDStack_84 = (Damage *)0x8eb57c;
+      pbStack_84 = (byte *)0x8eb57c;
       HandleTable_GetPtrF();
-      pDStack_84 = (Damage *)0x8eb583;
+      pbStack_84 = (byte *)0x8eb583;
       Serialize_WriteRange();
     }
-    iStack_64 = *(int *)(this + 0x80);
-    pDStack_7c = (Damage *)0x4;
+    iStack_64 = this->count_80;
+    pbStack_7c = (byte *)0x4;
     piStack_80 = &iStack_64;
-    pDStack_84 = (Damage *)0x8eb5a1;
+    pbStack_84 = (byte *)0x8eb5a1;
     (**(code **)(*param_2 + 0x1c))();
     iVar2 = 0;
     if (0 < iStack_6c) {
       do {
-        param_3 = pDStack_58;
-        uVar3 = *(uint *)(*(int *)(this + 0x7c) + iVar2 * 4) & 0xffff;
-        pDStack_68 = (Damage *)(&g_HandleTable)[uVar3 * 2];
+        param_3 = pbStack_58;
+        uVar3 = *(uint *)((int)this->handles_7c + iVar2 * 4) & 0xffff;
+        pbStack_68 = (byte *)(&g_HandleTable)[uVar3 * 2];
         iStack_64 = (&g_HandleTable_check)[uVar3 * 2];
-        pDStack_84 = pDStack_58;
-        pDStack_88 = (Damage *)param_2;
+        pbStack_84 = pbStack_58;
+        pbStack_88 = (byte *)param_2;
         uStack_8c = 0x8eb5fd;
         Serialize_WriteRange();
         iVar2 = iVar2 + 1;
       } while (iVar2 < iStack_6c);
     }
-    pDStack_84 = (Damage *)0x1;
-    pDStack_88 = this + 0x42;
+    pbStack_84 = (byte *)0x1;
+    pbStack_88 = this->field_40 + 2;
     uStack_8c = 0x8eb615;
     (**(code **)(*param_2 + 0x1c))();
     uStack_8c = 1;
-    pDStack_90 = this + 0x4b;
+    pbStack_90 = this->field_40 + 0xb;
     uStack_94 = 0x8eb624;
     (**(code **)(*param_2 + 0x1c))();
     uStack_94 = 1;
-    pDStack_98 = this + 0x4c;
-    iStack_9c = 0x8eb633;
+    pbStack_98 = this->field_40 + 0xc;
+    uStack_9c = 0x8eb633;
     (**(code **)(*param_2 + 0x1c))();
-    iStack_9c = 1;
-    pDStack_a0 = this + 0x45;
-    iStack_a4 = 0x8eb642;
+    uStack_9c = 1;
+    pbStack_a0 = this->field_40 + 5;
+    uStack_a4 = 0x8eb642;
     (**(code **)(*param_2 + 0x1c))();
-    iStack_a4 = 1;
-    uStack_a8 = this + 0x46;
+    uStack_a4 = 1;
+    uStack_a8 = this->field_40 + 6;
     iStack_ac = 0x8eb651;
     (**(code **)(*param_2 + 0x1c))();
     iStack_ac = 1;
-    (**(code **)(*param_2 + 0x1c))(this + 0x47);
-    (**(code **)(*param_2 + 0x1c))(this + 0x48);
-    pDVar1 = uStack_a8;
-    pDStack_a0 = (Damage *)(&g_HandleTable)[(*(uint *)(this + 0x84) & 0xffff) * 2];
-    iStack_9c = (&g_HandleTable_check)[(*(uint *)(this + 0x84) & 0xffff) * 2];
-    uStack_a8 = (Damage *)((uint)uStack_a8 & 0xffffff);
-    if ((iStack_9c == *(int *)(this + 0x84)) && (pDStack_a0 != (Damage *)0x0)) {
-      uStack_a8 = (Damage *)CONCAT13(1,(int3)pDVar1);
+    (**(code **)(*param_2 + 0x1c))(this->field_40 + 7);
+    (**(code **)(*param_2 + 0x1c))(this->field_40 + 8);
+    pbVar1 = uStack_a8;
+    uVar3 = this->field_84 & 0xffff;
+    pbStack_a0 = (byte *)(&g_HandleTable)[uVar3 * 2];
+    uStack_9c = (&g_HandleTable_check)[uVar3 * 2];
+    uStack_a8 = (byte *)((uint)uStack_a8 & 0xffffff);
+    if ((uStack_9c == this->field_84) && (pbStack_a0 != (byte *)0x0)) {
+      uStack_a8 = (byte *)CONCAT13(1,(int3)pbVar1);
       (**(code **)(*param_2 + 0x1c))((int)&uStack_a8 + 3,1);
-      uStack_a8 = (Damage *)(&g_HandleTable)[(*(uint *)(this + 0x84) & 0xffff) * 2];
-      iStack_a4 = (&g_HandleTable_check)[(*(uint *)(this + 0x84) & 0xffff) * 2];
-      if (iStack_a4 == *(int *)(this + 0x84)) {
+      uVar3 = this->field_84 & 0xffff;
+      uStack_a8 = (byte *)(&g_HandleTable)[uVar3 * 2];
+      uStack_a4 = (&g_HandleTable_check)[uVar3 * 2];
+      if (uStack_a4 == this->field_84) {
         Serialize_WriteRange(param_2,param_3);
       }
       else {
@@ -14543,29 +14645,29 @@ void __thiscall sr::Damage::vf02(Damage *this,int *param_2,Damage *param_3)
     else {
       (**(code **)(*param_2 + 0x1c))((int)&uStack_a8 + 3,1);
     }
-    iStack_ac = *(int *)(this + 0x8c);
+    iStack_ac = this->count_8c;
     (**(code **)(*param_2 + 0x1c))(&iStack_ac,4);
     iVar2 = 0;
     do {
       iStack_ac = (&g_HandleTable_check)
-                  [(*(uint *)(*(int *)(this + 0x88) + iVar2 * 4) & 0xffff) * 2];
-      Serialize_WriteRange(param_2,pDStack_a0);
+                  [(*(uint *)((int)this->handles_88 + iVar2 * 4) & 0xffff) * 2];
+      Serialize_WriteRange(param_2,pbStack_a0);
       iVar2 = iVar2 + 1;
     } while (iVar2 < 1);
-    (**(code **)(*param_2 + 0x1c))(this + 0x51,1);
-    (**(code **)(*param_2 + 0x1c))(this + 0x52,1);
-    (**(code **)(*param_2 + 0x1c))(this + 0x49,1);
-    (**(code **)(*param_2 + 0x1c))(this + 0x53,1);
-    (**(code **)(*param_2 + 0x1c))(this + 0x58,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x4f,1);
-    (**(code **)(*param_2 + 0x1c))(this + 0x5c,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x60,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x74,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x68,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x6c,4);
-    (**(code **)(*param_2 + 0x1c))(this + 100,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x70,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x55,1);
+    (**(code **)(*param_2 + 0x1c))(this->field_40 + 0x11,1);
+    (**(code **)(*param_2 + 0x1c))(this->field_40 + 0x12,1);
+    (**(code **)(*param_2 + 0x1c))(this->field_40 + 9,1);
+    (**(code **)(*param_2 + 0x1c))(this->field_40 + 0x13,1);
+    (**(code **)(*param_2 + 0x1c))(&this->field_58,4);
+    (**(code **)(*param_2 + 0x1c))(this->field_40 + 0xf,1);
+    (**(code **)(*param_2 + 0x1c))(&this->field_5c,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_60,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_74,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_68,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_6c,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_64,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_70,4);
+    (**(code **)(*param_2 + 0x1c))(this->field_40 + 0x15,1);
   }
   return;
 }
@@ -14580,8 +14682,9 @@ void __thiscall sr::Damage::ctor_dtor(Damage *this)
   uint *puVar1;
   int iVar2;
   uint uVar3;
-  int *piVar4;
-  int iVar5;
+  uint uVar4;
+  int *piVar5;
+  int iVar6;
   undefined1 auStackY_b4 [128];
   void *local_c;
   undefined1 *puStack_8;
@@ -14591,48 +14694,50 @@ void __thiscall sr::Damage::ctor_dtor(Damage *this)
   local_c = ExceptionList;
   uVar3 = DAT_01106d90 ^ (uint)(auStackY_b4 + 0x8c);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  *(undefined ***)&this->base = vftable;
+  uVar4 = this->field_78 & 0xffff;
   local_4 = 2;
-  if (((&g_HandleTable_check)[(*(uint *)(this + 0x78) & 0xffff) * 2] == *(int *)(this + 0x78)) &&
-     ((int *)(&g_HandleTable)[(*(uint *)(this + 0x78) & 0xffff) * 2] != (int *)0x0)) {
-    (**(code **)(*(int *)(&g_HandleTable)[(*(uint *)(this + 0x78) & 0xffff) * 2] + 0x1c))(uVar3);
+  if (((&g_HandleTable_check)[uVar4 * 2] == this->field_78) &&
+     ((int *)(&g_HandleTable)[uVar4 * 2] != (int *)0x0)) {
+    (**(code **)(*(int *)(&g_HandleTable)[uVar4 * 2] + 0x1c))(uVar3);
   }
-  iVar2 = *(int *)(this + 0x80);
-  iVar5 = 0;
+  iVar2 = this->count_80;
+  iVar6 = 0;
   if (0 < iVar2) {
     do {
-      uVar3 = *(uint *)(*(int *)(this + 0x7c) + iVar5 * 4) & 0xffff;
-      piVar4 = (int *)(&g_HandleTable)[uVar3 * 2];
-      if ((&g_HandleTable_check)[uVar3 * 2] != *(int *)(*(int *)(this + 0x7c) + iVar5 * 4)) {
-        piVar4 = (int *)0x0;
+      uVar3 = *(uint *)((int)this->handles_7c + iVar6 * 4) & 0xffff;
+      piVar5 = (int *)(&g_HandleTable)[uVar3 * 2];
+      if ((&g_HandleTable_check)[uVar3 * 2] != *(int *)((int)this->handles_7c + iVar6 * 4)) {
+        piVar5 = (int *)0x0;
       }
-      (**(code **)(*piVar4 + 0x1c))();
-      iVar5 = iVar5 + 1;
-    } while (iVar5 < iVar2);
+      (**(code **)(*piVar5 + 0x1c))();
+      iVar6 = iVar6 + 1;
+    } while (iVar6 < iVar2);
   }
-  if (((&g_HandleTable_check)[(*(uint *)(this + 0x84) & 0xffff) * 2] == *(int *)(this + 0x84)) &&
-     ((int *)(&g_HandleTable)[(*(uint *)(this + 0x84) & 0xffff) * 2] != (int *)0x0)) {
-    (**(code **)(*(int *)(&g_HandleTable)[(*(uint *)(this + 0x84) & 0xffff) * 2] + 0x1c))();
+  uVar3 = this->field_84 & 0xffff;
+  if (((&g_HandleTable_check)[uVar3 * 2] == this->field_84) &&
+     ((int *)(&g_HandleTable)[uVar3 * 2] != (int *)0x0)) {
+    (**(code **)(*(int *)(&g_HandleTable)[uVar3 * 2] + 0x1c))();
   }
-  iVar2 = *(int *)(this + 0x8c);
-  iVar5 = 0;
+  iVar2 = this->count_8c;
+  iVar6 = 0;
   if (0 < iVar2) {
     do {
-      puVar1 = (uint *)(*(int *)(this + 0x88) + iVar5 * 4);
+      puVar1 = (uint *)((int)this->handles_88 + iVar6 * 4);
       uVar3 = *puVar1 & 0xffff;
-      piVar4 = (int *)(&g_HandleTable)[uVar3 * 2];
+      piVar5 = (int *)(&g_HandleTable)[uVar3 * 2];
       if ((&g_HandleTable_check)[uVar3 * 2] != *puVar1) {
-        piVar4 = (int *)0x0;
+        piVar5 = (int *)0x0;
       }
-      (**(code **)(*piVar4 + 0x1c))();
-      iVar5 = iVar5 + 1;
-    } while (iVar5 < iVar2);
+      (**(code **)(*piVar5 + 0x1c))();
+      iVar6 = iVar6 + 1;
+    } while (iVar6 < iVar2);
   }
-  if (*(int *)(this + 0x88) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x88),DAT_011e86d8);
+  if (this->handles_88 != (void *)0x0) {
+    Mem_FreeOrRelease(this->handles_88,DAT_011e86d8);
   }
-  if (*(int *)(this + 0x7c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x7c),DAT_011e86d8);
+  if (this->handles_7c != (void *)0x0) {
+    Mem_FreeOrRelease(this->handles_7c,DAT_011e86d8);
   }
   local_4 = 0xffffffff;
   Class_ClearTwoArraysRelease();
@@ -14842,18 +14947,18 @@ void __thiscall sr::Damage::vf01(Damage *this,int *param_2,uint *param_3,int par
   undefined4 *puVar1;
   uint uVar2;
   uint uVar3;
-  Damage *pDVar4;
+  byte *pbVar4;
   int iVar5;
   void *pvVar6;
   int iVar7;
   undefined4 uStack_b4;
-  Damage *pDStack_b0;
+  byte *pbStack_b0;
   uint uStack_ac;
   undefined4 uStack_a8;
   undefined **ppuStack_a4;
   undefined4 uStack_a0;
   undefined4 uStack_9c;
-  Damage *pDStack_98;
+  byte *pbStack_98;
   uint uStack_94;
   undefined4 uVar8;
   int iStack_6c;
@@ -14876,18 +14981,18 @@ void __thiscall sr::Damage::vf01(Damage *this,int *param_2,uint *param_3,int par
     iStack_6c = 1;
     (**(code **)(*param_2 + 0x18))();
     (**(code **)(*param_2 + 0x18))();
-    cStack_66 = (char)((uint)(this + 0x4e) >> 0x10);
+    cStack_66 = (char)((uint)(this->field_40 + 0xe) >> 0x10);
     if (cStack_66 != '\0') {
       iVar5 = Serial_CreateObjectFromClass();
       if (iVar5 == 0) {
-        *(undefined4 *)(this + 0x78) = 0;
+        this->field_78 = 0;
       }
       else {
-        *(undefined4 *)(this + 0x78) = *(undefined4 *)(iVar5 + 4);
+        this->field_78 = *(uint *)(iVar5 + 4);
       }
     }
     (**(code **)(*param_2 + 0x18))();
-    if (*(int *)(this + 0x80) != 1) {
+    if (this->count_80 != 1) {
       pvVar6 = (void *)std::bad_alloc::ctor_dtor();
       if (pvVar6 == (void *)0x0) {
         pvVar6 = (void *)0x0;
@@ -14896,24 +15001,24 @@ void __thiscall sr::Damage::vf01(Damage *this,int *param_2,uint *param_3,int par
         uStack_94 = 0x8ec71a;
         _vector_constructor_iterator_(pvVar6,4,1,(_func_void_ptr_void_ptr *)&LAB_008eb250);
       }
-      if (*(int *)(this + 0x7c) != 0) {
-        iVar5 = *(int *)(this + 0x80);
-        if (1 < *(int *)(this + 0x80)) {
+      if (this->handles_7c != (void *)0x0) {
+        iVar5 = this->count_80;
+        if (1 < this->count_80) {
           iVar5 = iStack_6c;
         }
         while (iVar5 != 0) {
           *(undefined4 *)((int)pvVar6 + (iVar5 + -1) * 4) =
-               *(undefined4 *)(*(int *)(this + 0x7c) + -4 + iVar5 * 4);
+               *(undefined4 *)((int)this->handles_7c + iVar5 * 4 + -4);
           iVar5 = iVar5 + -1;
         }
         Mem_FreeOrRelease();
       }
-      *(void **)(this + 0x7c) = pvVar6;
-      *(undefined4 *)(this + 0x80) = 1;
+      this->handles_7c = pvVar6;
+      this->count_80 = 1;
     }
     iVar5 = 0;
     do {
-      puVar1 = (undefined4 *)(*(int *)(this + 0x7c) + iVar5 * 4);
+      puVar1 = (undefined4 *)((int)this->handles_7c + iVar5 * 4);
       uStack_94 = 0x8ec7a9;
       iVar7 = Serial_CreateObjectFromClass();
       if (iVar7 == 0) {
@@ -14929,25 +15034,25 @@ void __thiscall sr::Damage::vf01(Damage *this,int *param_2,uint *param_3,int par
     uStack_94 = 0x8ec7ea;
     (**(code **)(*param_2 + 0x18))();
     uStack_94 = 1;
-    pDStack_98 = this + 0x4c;
+    pbStack_98 = this->field_40 + 0xc;
     uStack_9c = 0x8ec7f9;
     (**(code **)(*param_2 + 0x18))();
     uStack_9c = 1;
-    uStack_a0 = this + 0x45;
+    uStack_a0 = this->field_40 + 5;
     ppuStack_a4 = (undefined **)0x8ec808;
     (**(code **)(*param_2 + 0x18))();
-    if (0x4fffff < (*(uint *)(this + 0x50) & 0xfff00000)) {
+    if (0x4fffff < (*(uint *)(this->field_40 + 0x10) & 0xfff00000)) {
       ppuStack_a4 = (undefined **)0x1;
-      uStack_a8 = this + 0x46;
+      uStack_a8 = this->field_40 + 6;
       uStack_ac = 0x8ec82b;
       (**(code **)(*param_2 + 0x18))();
     }
     ppuStack_a4 = (undefined **)0x1;
-    uStack_a8 = this + 0x47;
+    uStack_a8 = this->field_40 + 7;
     uStack_ac = 0x8ec83a;
     (**(code **)(*param_2 + 0x18))();
     uStack_ac = 1;
-    pDStack_b0 = this + 0x48;
+    pbStack_b0 = this->field_40 + 8;
     uStack_b4 = 0x8ec849;
     (**(code **)(*param_2 + 0x18))();
     uStack_b4 = 1;
@@ -14955,19 +15060,19 @@ void __thiscall sr::Damage::vf01(Damage *this,int *param_2,uint *param_3,int par
     if (uStack_a8._3_1_ != '\0') {
       iVar5 = Serial_CreateObjectFromClass(param_2,1,4,DAT_01268cf0);
       if (iVar5 == 0) {
-        *(undefined4 *)(this + 0x84) = 0;
+        this->field_84 = 0;
       }
       else {
-        *(undefined4 *)(this + 0x84) = *(undefined4 *)(iVar5 + 4);
+        this->field_84 = *(uint *)(iVar5 + 4);
       }
     }
     (**(code **)(*param_2 + 0x18))(&ppuStack_a4,4);
     uVar3 = uStack_ac;
     uStack_94 = uStack_ac;
-    if (uStack_ac != *(uint *)(this + 0x8c)) {
+    if (uStack_ac != this->count_8c) {
       if ((int)uStack_ac < 1) {
-        Mem_FreeOrRelease(*(undefined4 *)(this + 0x88),DAT_011e86d8);
-        *(undefined4 *)(this + 0x88) = 0;
+        Mem_FreeOrRelease(this->handles_88,DAT_011e86d8);
+        this->handles_88 = (void *)0x0;
       }
       else {
         pvVar6 = (void *)Mem_AllocWithTlsHeap
@@ -14980,26 +15085,26 @@ void __thiscall sr::Damage::vf01(Damage *this,int *param_2,uint *param_3,int par
           _CxxThrowException(&ppuStack_a4,(ThrowInfo *)&DAT_01050758);
         }
         _vector_constructor_iterator_(pvVar6,4,uVar3,(_func_void_ptr_void_ptr *)&LAB_008eb300);
-        if (*(int *)(this + 0x88) != 0) {
-          uVar2 = *(uint *)(this + 0x8c);
-          if ((int)uVar3 < (int)*(uint *)(this + 0x8c)) {
+        if (this->handles_88 != (void *)0x0) {
+          uVar2 = this->count_8c;
+          if ((int)uVar3 < this->count_8c) {
             uVar2 = uVar3;
           }
           while (uVar2 != 0) {
             *(undefined4 *)((int)pvVar6 + (uVar2 - 1) * 4) =
-                 *(undefined4 *)(*(int *)(this + 0x88) + -4 + uVar2 * 4);
+                 *(undefined4 *)((int)this->handles_88 + uVar2 * 4 + -4);
             uVar2 = uVar2 - 1;
           }
-          Mem_FreeOrRelease(*(undefined4 *)(this + 0x88),DAT_011e86d8);
+          Mem_FreeOrRelease(this->handles_88,DAT_011e86d8);
         }
-        *(void **)(this + 0x88) = pvVar6;
+        this->handles_88 = pvVar6;
       }
-      *(uint *)(this + 0x8c) = uStack_94;
+      this->count_8c = uStack_94;
     }
     iVar5 = 0;
     if (0 < (int)uStack_ac) {
       do {
-        puVar1 = (undefined4 *)(*(int *)(this + 0x88) + iVar5 * 4);
+        puVar1 = (undefined4 *)((int)this->handles_88 + iVar5 * 4);
         iVar7 = Serial_CreateObjectFromClass(param_2,uVar8,4,DAT_01268cf0);
         if (iVar7 == 0) {
           *puVar1 = 0;
@@ -15010,41 +15115,41 @@ void __thiscall sr::Damage::vf01(Damage *this,int *param_2,uint *param_3,int par
         iVar5 = iVar5 + 1;
       } while (iVar5 < (int)uStack_ac);
     }
-    (**(code **)(*param_2 + 0x18))(this + 0x51,1);
-    (**(code **)(*param_2 + 0x18))(this + 0x52,1);
-    pDVar4 = uStack_a0;
+    (**(code **)(*param_2 + 0x18))(this->field_40 + 0x11,1);
+    (**(code **)(*param_2 + 0x18))(this->field_40 + 0x12,1);
+    pbVar4 = uStack_a0;
     if (0x8fffff < (*(uint *)uStack_a0 & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(this + 0x49,1);
+      (**(code **)(*param_2 + 0x18))(this->field_40 + 9,1);
     }
-    if (0x4fffff < (*(uint *)pDVar4 & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(this + 0x53,1);
+    if (0x4fffff < (*(uint *)pbVar4 & 0xfff00000)) {
+      (**(code **)(*param_2 + 0x18))(this->field_40 + 0x13,1);
     }
-    if (0x3fffff < (*(uint *)pDVar4 & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(this + 0x58,4);
+    if (0x3fffff < (*(uint *)pbVar4 & 0xfff00000)) {
+      (**(code **)(*param_2 + 0x18))(&this->field_58,4);
     }
-    if (0x6fffff < (*(uint *)pDVar4 & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(this + 0x4f,1);
-      (**(code **)(*param_2 + 0x18))(this + 0x5c,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x60,4);
-      if ((*(uint *)pDVar4 & 0xfff00000) < 0x800000) {
+    if (0x6fffff < (*(uint *)pbVar4 & 0xfff00000)) {
+      (**(code **)(*param_2 + 0x18))(this->field_40 + 0xf,1);
+      (**(code **)(*param_2 + 0x18))(&this->field_5c,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_60,4);
+      if ((*(uint *)pbVar4 & 0xfff00000) < 0x800000) {
         (**(code **)(*param_2 + 0x18))(&uStack_b4,4);
       }
-      (**(code **)(*param_2 + 0x18))(this + 0x74,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_74,4);
     }
-    if (0x7fffff < (*(uint *)pDVar4 & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(this + 0x68,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x6c,4);
+    if (0x7fffff < (*(uint *)pbVar4 & 0xfff00000)) {
+      (**(code **)(*param_2 + 0x18))(&this->field_68,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_6c,4);
     }
-    if ((*(uint *)pDVar4 & 0xfff00000) < 0xa00000) {
-      *(undefined4 *)(this + 100) = *(undefined4 *)(this + 0x60);
-      *(undefined4 *)(this + 0x70) = *(undefined4 *)(this + 0x6c);
+    if ((*(uint *)pbVar4 & 0xfff00000) < 0xa00000) {
+      this->field_64 = this->field_60;
+      this->field_70 = this->field_6c;
     }
     else {
-      (**(code **)(*param_2 + 0x18))(this + 100,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x70,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_64,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_70,4);
     }
-    if (0xafffff < (*(uint *)pDVar4 & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(this + 0x55,1);
+    if (0xafffff < (*(uint *)pbVar4 & 0xfff00000)) {
+      (**(code **)(*param_2 + 0x18))(this->field_40 + 0x15,1);
     }
   }
   return;
@@ -15792,8 +15897,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01277960,0x11,0x31,0xb,&DAT_00f5dd00);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_008ec540;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_008ec540;
   DAT_0195a0e8 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -15840,7 +15945,7 @@ Connect::ParamErrorBase::ctor_dtor
   int iStack_6820;
   int *piStack_681c;
   uint local_6818;
-  int local_6814;
+  hkAabbPhantom *local_6814;
   float local_6810;
   int iStack_680c;
   undefined4 local_6808;
@@ -15889,8 +15994,7 @@ Connect::ParamErrorBase::ctor_dtor
   int aiStack_6714 [50];
   uint uStack_664c;
   undefined4 uStack_6648;
-  undefined **ppuStack_6644;
-  void *pvStack_6640;
+  ParamErrorBase aPStack_6644 [12];
   uint uStack_28;
   uint local_24;
   ParamErrorBase *pPStack_20;
@@ -15918,10 +16022,10 @@ Connect::ParamErrorBase::ctor_dtor
   Struct_CopyWithZeroTail(local_6750,&local_67f4,DAT_01106d90 ^ (uint)(auStack_6844 + -0xc));
   Struct_CopyWithZeroTail(local_6740,&local_6800);
   TlsGetValue(DAT_0195b754);
-  local_6814 = Alloc_FreeSized(0xa0,0x2f);
-  *(undefined2 *)(local_6814 + 4) = 0xa0;
+  local_6814 = (hkAabbPhantom *)Alloc_FreeSized(0xa0,0x2f);
+  *(undefined2 *)&local_6814->field_0x4 = 0xa0;
   local_14 = 0;
-  fVar2 = (float)hkAabbPhantom::ctor_dtor(local_6750,0x13);
+  fVar2 = (float)hkAabbPhantom::ctor_dtor(local_6814,local_6750,0x13);
   local_676c = local_67f4;
   local_14 = 0xffffffff;
   local_6768 = local_67f0;
@@ -15938,7 +16042,7 @@ Connect::ParamErrorBase::ctor_dtor
   Obj_RegisterChild(fVar2);
   puStack_18 = (undefined1 *)0xffffffff;
   CriticalSection_ReleaseSignal();
-  ctor_dtor((ParamErrorBase *)&ppuStack_6644);
+  ctor_dtor(aPStack_6644);
   puStack_18 = (undefined1 *)0x2;
   uStack_664c = 0;
   uStack_6648 = 0x32;
@@ -15956,7 +16060,8 @@ LAB_008ee937:
   iVar6 = 0;
   if (0 < (int)uStack_6838) {
     do {
-      iVar3 = Check_MatchTypeAndDispatch(*(undefined4 *)(*(int *)(local_6814 + 0x90) + iVar6 * 4));
+      iVar3 = Check_MatchTypeAndDispatch
+                        (*(undefined4 *)(*(int *)&local_6814->field_0x90 + iVar6 * 4));
       iVar7 = iVar6 + 1;
       aiStack_6714[iVar6] = iVar3;
       iVar6 = iVar7;
@@ -15970,8 +16075,8 @@ LAB_008ee937:
     do {
       iVar6 = aiStack_6714[iStack_6820];
       local_6810 = param_9;
-      if (((iVar6 != 0) && ((this[0x43] == (ParamErrorBase)0x0 || (iStack_680c != iVar6)))) &&
-         ((this[0x44] == (ParamErrorBase)0x0 || (param_3 != iVar6)))) {
+      if (((iVar6 != 0) && ((*(char *)((int)&this->field_40 + 3) == '\0' || (iStack_680c != iVar6)))
+          ) && (((char)this->field_44 == '\0' || (param_3 != iVar6)))) {
         Handle_ResolveAndQuery(&local_6818);
         uVar4 = *(uint *)(iVar6 + 0x60) & 0xffff;
         local_67ec = (float)(&g_HandleTable)[uVar4 * 2];
@@ -16082,10 +16187,12 @@ LAB_008eef01:
   puStack_18 = (undefined1 *)CONCAT31(puStack_18._1_3_,2);
   CriticalSection_ReleaseSignal();
   puStack_18 = (undefined1 *)0xffffffff;
-  ppuStack_6644 = vftable;
-  if (pvStack_6640 != (void *)0x0) {
-    _eh_vector_destructor_iterator_(pvStack_6640,4,*(int *)((int)pvStack_6640 + -4),StrBuf_Release);
-    Mem_FreeOrRelease((int)pvStack_6640 + -4,DAT_011e86d8);
+  aPStack_6644[0].vftable = vftable;
+  if (aPStack_6644[0].field_04 != (void *)0x0) {
+    _eh_vector_destructor_iterator_
+              (aPStack_6644[0].field_04,4,*(int *)((int)aPStack_6644[0].field_04 + -4),
+               StrBuf_Release);
+    Mem_FreeOrRelease((int)aPStack_6644[0].field_04 + -4,DAT_011e86d8);
   }
   ExceptionList = pPStack_20;
   __security_check_cookie(uStack_28 ^ (uint)(auStack_6844 + -4));
@@ -16111,8 +16218,7 @@ Connect::ParamErrorBase::ctor_dtor
   undefined4 local_6634;
   undefined4 local_6630;
   undefined4 local_662c;
-  undefined **local_6628;
-  void *local_6624;
+  ParamErrorBase local_6628 [12];
   uint local_10;
   void *local_c;
   undefined1 *puStack_8;
@@ -16127,10 +16233,10 @@ Connect::ParamErrorBase::ctor_dtor
   local_6634 = param_9;
   local_662c = param_11;
   if ((*param_6 != DAT_01277b08) || (param_6[1] != DAT_01277b0c)) {
-    ctor_dtor((ParamErrorBase *)&local_6628,DAT_01106d90 ^ (int)register0x00000010 - 0x6644U);
+    ctor_dtor(local_6628,DAT_01106d90 ^ (uint)&local_6628[-1].field_0x82e);
     local_4 = 0;
-    pPVar1 = (ParamErrorBase *)Resource_LoadAndPublish(param_6,&local_6628);
-    if (pPVar1[0x54] == (ParamErrorBase)0x0) {
+    pPVar1 = (ParamErrorBase *)Resource_LoadAndPublish(param_6,local_6628);
+    if (pPVar1->field_0x54 == '\0') {
       FUN_008edaa0(param_2,param_3,param_4,param_5,param_7,local_6630,local_6634,param_12,param_13,
                    param_14,param_15,param_16,param_17,param_18);
     }
@@ -16138,11 +16244,13 @@ Connect::ParamErrorBase::ctor_dtor
       ctor_dtor(pPVar1,param_2,param_3,param_4,param_5,param_7,param_10,local_662c,param_14,param_15
                 ,param_16,param_17,param_18);
     }
-    local_6628 = vftable;
+    local_6628[0].vftable = vftable;
     local_4 = 0xffffffff;
-    if (local_6624 != (void *)0x0) {
-      _eh_vector_destructor_iterator_(local_6624,4,*(int *)((int)local_6624 + -4),StrBuf_Release);
-      Mem_FreeOrRelease((int)local_6624 + -4,DAT_011e86d8);
+    if (local_6628[0].field_04 != (void *)0x0) {
+      _eh_vector_destructor_iterator_
+                (local_6628[0].field_04,4,*(int *)((int)local_6628[0].field_04 + -4),StrBuf_Release)
+      ;
+      Mem_FreeOrRelease((int)local_6628[0].field_04 + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -16229,37 +16337,37 @@ MaterialDamage * __thiscall sr::MaterialDamage::ctor_dtor(MaterialDamage *this,u
 
 {
   Obj_SetField8(param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x2c) = 0;
-  *(undefined4 *)(this + 0x30) = 0;
-  *(undefined4 *)(this + 0x34) = 0;
-  *(undefined4 *)(this + 0x38) = 0;
-  *(undefined4 *)(this + 0x3c) = 0;
-  *(undefined4 *)(this + 0x40) = 0;
-  *(undefined4 *)(this + 0x48) = 0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  *(undefined4 *)(this + 0x50) = 0;
-  *(undefined4 *)(this + 0x54) = 0;
-  *(undefined4 *)(this + 0x58) = 0;
-  *(undefined4 *)(this + 0x5c) = 0;
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 100) = 0;
-  *(undefined4 *)(this + 0xc) = 0x41200000;
-  *(undefined4 *)(this + 0x10) = 0x41200000;
-  *(undefined4 *)(this + 0x14) = 0x41200000;
-  *(undefined4 *)(this + 0x18) = 0x41200000;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x24) = 0x3dcccccd;
-  *(undefined4 *)(this + 0x28) = 0;
-  *(undefined4 *)(this + 0x48) = DAT_01277b08;
-  *(undefined4 *)(this + 0x4c) = DAT_01277b0c;
-  *(undefined4 *)(this + 0x50) = DAT_01277b08;
-  *(undefined4 *)(this + 0x54) = DAT_01277b0c;
-  *(undefined4 *)(this + 0x58) = DAT_01277b08;
-  *(undefined4 *)(this + 0x5c) = DAT_01277b0c;
-  *(undefined4 *)(this + 0x60) = DAT_01277b08;
-  *(undefined4 *)(this + 100) = DAT_01277b0c;
+  (this->base).vftable = vftable;
+  this->buf_2c = (void *)0x0;
+  this->field_30 = 0;
+  this->buf_34 = (void *)0x0;
+  this->field_38 = 0;
+  this->buf_3c = (void *)0x0;
+  this->field_40 = 0;
+  this->field_48[0] = 0;
+  this->field_48[1] = 0;
+  this->field_48[2] = 0;
+  this->field_48[3] = 0;
+  this->field_48[4] = 0;
+  this->field_48[5] = 0;
+  this->field_48[6] = 0;
+  this->field_48[7] = 0;
+  this->field_0c = 10.0;
+  this->field_10 = 10.0;
+  this->field_14 = 10.0;
+  this->field_18 = 10.0;
+  this->field_1c = 0;
+  this->field_20 = 0;
+  this->field_24 = 0.1;
+  this->field_28 = 0;
+  this->field_48[0] = DAT_01277b08;
+  this->field_48[1] = DAT_01277b0c;
+  this->field_48[2] = DAT_01277b08;
+  this->field_48[3] = DAT_01277b0c;
+  this->field_48[4] = DAT_01277b08;
+  this->field_48[5] = DAT_01277b0c;
+  this->field_48[6] = DAT_01277b08;
+  this->field_48[7] = DAT_01277b0c;
   return this;
 }
 
@@ -16270,15 +16378,15 @@ MaterialDamage * __thiscall sr::MaterialDamage::ctor_dtor(MaterialDamage *this,u
 void __thiscall sr::MaterialDamage::ctor_dtor(MaterialDamage *this)
 
 {
-  *(undefined ***)this = vftable;
-  if (*(int *)(this + 0x3c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x3c),DAT_011e86d8);
+  (this->base).vftable = vftable;
+  if (this->buf_3c != (void *)0x0) {
+    Mem_FreeOrRelease(this->buf_3c,DAT_011e86d8);
   }
-  if (*(int *)(this + 0x34) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x34),DAT_011e86d8);
+  if (this->buf_34 != (void *)0x0) {
+    Mem_FreeOrRelease(this->buf_34,DAT_011e86d8);
   }
-  if (*(int *)(this + 0x2c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x2c),DAT_011e86d8);
+  if (this->buf_2c != (void *)0x0) {
+    Mem_FreeOrRelease(this->buf_2c,DAT_011e86d8);
   }
   Pool_ReleaseSlotLocked();
   return;
@@ -16408,8 +16516,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01268cf0,0x11,0xa2,2,&DAT_00f5dd6c);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_008ef6a0;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_008ef6a0;
   DAT_0195a0f0 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -16436,21 +16544,21 @@ sr::MaterialDamage::vf01(MaterialDamage *this,int *param_2,uint *param_3,int par
   uVar1 = Table_FindIndexBinary(param_3,DAT_0195a0f0);
   Stub_NoOp_46d8a0(param_2,uVar1,iVar2);
   if (*(int *)(param_4 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x18))(this + 0xc,8);
-    (**(code **)(*param_2 + 0x18))(this + 0x14,8);
-    (**(code **)(*param_2 + 0x18))(this + 0x24,4);
-    Vec4_Resize(param_2,this + 0x2c);
-    Vec_ResizeTo4ByteItems(param_2,this + 0x34);
-    Vector_ResizeDwords(param_2,this + 0x3c);
-    (**(code **)(*param_2 + 0x18))(this + 0x1c,8);
+    (**(code **)(*param_2 + 0x18))(&this->field_0c,8);
+    (**(code **)(*param_2 + 0x18))(&this->field_14,8);
+    (**(code **)(*param_2 + 0x18))(&this->field_24,4);
+    Vec4_Resize(param_2,&this->buf_2c);
+    Vec_ResizeTo4ByteItems(param_2,&this->buf_34);
+    Vector_ResizeDwords(param_2,&this->buf_3c);
+    (**(code **)(*param_2 + 0x18))(&this->field_1c,8);
     if (0xfffff < (*param_3 & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(this + 0x28,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_28,4);
     }
     if (0x1fffff < (*param_3 & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(this + 0x48,8);
-      (**(code **)(*param_2 + 0x18))(this + 0x50,8);
-      (**(code **)(*param_2 + 0x18))(this + 0x58,8);
-      (**(code **)(*param_2 + 0x18))(this + 0x60,8);
+      (**(code **)(*param_2 + 0x18))(this->field_48,8);
+      (**(code **)(*param_2 + 0x18))(this->field_48 + 2,8);
+      (**(code **)(*param_2 + 0x18))(this->field_48 + 4,8);
+      (**(code **)(*param_2 + 0x18))(this->field_48 + 6,8);
     }
   }
   return;
@@ -16465,18 +16573,18 @@ void __thiscall sr::MaterialDamage::vf02(MaterialDamage *this,int *param_2,int p
 {
   Serialize_WriteSizeWord(param_2,param_3);
   if (*(int *)(param_3 + 0xc) < 1) {
-    Obj_CallVirt1CArg8(param_2,this + 0xc);
-    Obj_CallVirt1CArg8(param_2,this + 0x14);
-    (**(code **)(*param_2 + 0x1c))(this + 0x24,4);
-    Archive_WriteIntArray(param_2,this + 0x2c);
-    Serial_WriteIntArray(param_2,this + 0x34);
-    IntArray_SerializeB(param_2,this + 0x3c);
-    Obj_CallVirt1CArg8(param_2,this + 0x1c);
-    (**(code **)(*param_2 + 0x1c))(this + 0x28,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x48,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0x50,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0x58,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0x60,8);
+    Obj_CallVirt1CArg8(param_2,&this->field_0c);
+    Obj_CallVirt1CArg8(param_2,&this->field_14);
+    (**(code **)(*param_2 + 0x1c))(&this->field_24,4);
+    Archive_WriteIntArray(param_2,&this->buf_2c);
+    Serial_WriteIntArray(param_2,&this->buf_34);
+    IntArray_SerializeB(param_2,&this->buf_3c);
+    Obj_CallVirt1CArg8(param_2,&this->field_1c);
+    (**(code **)(*param_2 + 0x1c))(&this->field_28,4);
+    (**(code **)(*param_2 + 0x1c))(this->field_48,8);
+    (**(code **)(*param_2 + 0x1c))(this->field_48 + 2,8);
+    (**(code **)(*param_2 + 0x1c))(this->field_48 + 4,8);
+    (**(code **)(*param_2 + 0x1c))(this->field_48 + 6,8);
   }
   return;
 }
@@ -16513,8 +16621,8 @@ void __thiscall sr::srPortal::vf26(srPortal *this)
     (*pcVar1)();
     return;
   }
-  if (*(int *)(this + 0x10c) != 0x30) {
-    (**(code **)(*(int *)this + 0x94))(0x30);
+  if ((this->base).field_10c != 0x30) {
+    (**(code **)((int)(this->base).vftable + 0x94))(0x30);
   }
   return;
 }
@@ -16603,7 +16711,7 @@ srPortal * __thiscall sr::srPortal::vf2B(srPortal *this)
 void __thiscall sr::srPortal::vf30(srPortal *this,undefined4 param_2)
 
 {
-  std::bad_alloc::ctor_dtor(param_2,this + 0x134,this + 0x144,this + 0x154);
+  std::bad_alloc::ctor_dtor(param_2,&this->field_0x134,&this->field_0x144,&this->field_0x154);
   return;
 }
 
@@ -16624,7 +16732,7 @@ void __thiscall sr::srPortal::ctor_dtor(srPortal *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStackY_a4 + 0x84);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).vftable = vftable;
   local_4 = 3;
   Queue_DrainAndRelease(uVar1);
   Queue_DrainAndRelease();
@@ -16835,7 +16943,7 @@ void __thiscall sr::srPortal::vf1D(srPortal *this,int param_2,undefined4 param_3
   undefined4 local_44;
   undefined4 local_40;
   LPCRITICAL_SECTION local_3c;
-  srPortal *local_38;
+  undefined1 *local_38;
   undefined4 local_34;
   undefined4 local_30;
   undefined4 local_2c;
@@ -16851,9 +16959,9 @@ void __thiscall sr::srPortal::vf1D(srPortal *this,int param_2,undefined4 param_3
   uVar4 = DAT_01106d90 ^ (int)register0x00000010 - 0x50U;
   ExceptionList = &local_1c;
   if (DAT_01102258 != '\0') {
-    *(uint *)(param_2 + 0x2cc) = (uint)*(ushort *)(this + 0x120);
-    uVar1 = *(ushort *)(this + 0x122);
-    uVar2 = *(ushort *)(this + 0x124);
+    *(uint *)(param_2 + 0x2cc) = (uint)*(ushort *)&(this->base).field_0x120;
+    uVar1 = *(ushort *)&(this->base).field_0x122;
+    uVar2 = *(ushort *)&(this->base).field_0x124;
     *(uint *)(param_2 + 0x2c4) = (uint)uVar1;
     *(uint *)(param_2 + 0x2c8) = (uint)(uVar2 ^ uVar1);
   }
@@ -16865,9 +16973,9 @@ void __thiscall sr::srPortal::vf1D(srPortal *this,int param_2,undefined4 param_3
     if (DAT_01102258 != '\0') {
       *(undefined1 *)(param_2 + 0x2c1) = 1;
     }
-    local_3c = (LPCRITICAL_SECTION)(this + 0xf0);
+    local_3c = (LPCRITICAL_SECTION)&(this->base).field_0xf0;
     EnterCriticalSection(local_3c);
-    local_44 = this + 0xe0;
+    local_44 = &(this->base).field_0xe0;
     local_14 = 0;
     local_40 = 0;
     List_RemoveMatchingEntries();
@@ -16884,19 +16992,19 @@ void __thiscall sr::srPortal::vf1D(srPortal *this,int param_2,undefined4 param_3
       iVar5 = List_PruneAndGetFirst();
     }
     local_14 = 0xffffffff;
-    LeaveCriticalSection((LPCRITICAL_SECTION)(this + 0xf0));
+    LeaveCriticalSection((LPCRITICAL_SECTION)&(this->base).field_0xf0);
     if (DAT_01102258 != '\0') {
       *(undefined1 *)(param_2 + 0x2c1) = 0;
     }
   }
   if (DAT_01102256 != '\0') {
-    local_38 = this + 0x154;
+    local_38 = &this->field_0x154;
     local_34 = 0;
     Cache_ReclaimStaleNodes(uVar4);
     piVar6 = (int *)Cache_FindNextEntry();
     while (piVar6 != (int *)0x0) {
       Pool_ReleaseNodes();
-      local_44 = (srPortal *)0x0;
+      local_44 = (undefined1 *)0x0;
       local_3c = (LPCRITICAL_SECTION)0x0;
       iVar5 = (**(code **)(*piVar6 + 0x70))(param_2,param_3,0);
       if ((iVar5 != 0) &&
@@ -16905,7 +17013,7 @@ void __thiscall sr::srPortal::vf1D(srPortal *this,int param_2,undefined4 param_3
         Obj_InitOnce(param_2);
         (**(code **)(*piVar6 + 0x74))(param_2,iVar5,0);
         _DAT_0195794c = _DAT_0195794c + (int)local_44;
-        _DAT_01957950 = (int)&local_3c->DebugInfo + _DAT_01957950;
+        _DAT_01957950 = (undefined1 *)((int)&local_3c->DebugInfo + (int)_DAT_01957950);
       }
       piVar6 = (int *)Cache_FindNextEntry();
     }
@@ -16940,7 +17048,7 @@ sr::srPortal::vf31(srPortal *this,int param_2,undefined4 param_3,undefined4 para
   undefined4 local_2c;
   undefined4 local_28;
   LPCRITICAL_SECTION local_24;
-  srPortal *local_20;
+  undefined1 *local_20;
   undefined4 local_1c;
   void *local_14;
   undefined1 *puStack_10;
@@ -16952,9 +17060,9 @@ sr::srPortal::vf31(srPortal *this,int param_2,undefined4 param_3,undefined4 para
   uVar4 = DAT_01106d90 ^ (int)register0x00000010 - 0x38U;
   ExceptionList = &local_14;
   if (DAT_01102258 != '\0') {
-    *(uint *)(param_2 + 0x2cc) = (uint)*(ushort *)(this + 0x120);
-    uVar1 = *(ushort *)(this + 0x122);
-    uVar2 = *(ushort *)(this + 0x124);
+    *(uint *)(param_2 + 0x2cc) = (uint)*(ushort *)&(this->base).field_0x120;
+    uVar1 = *(ushort *)&(this->base).field_0x122;
+    uVar2 = *(ushort *)&(this->base).field_0x124;
     *(uint *)(param_2 + 0x2c4) = (uint)uVar1;
     *(uint *)(param_2 + 0x2c8) = (uint)(uVar2 ^ uVar1);
   }
@@ -16962,9 +17070,9 @@ sr::srPortal::vf31(srPortal *this,int param_2,undefined4 param_3,undefined4 para
     if (DAT_01102258 != '\0') {
       *(undefined1 *)(param_2 + 0x2c1) = 1;
     }
-    local_24 = (LPCRITICAL_SECTION)(this + 0xf0);
+    local_24 = (LPCRITICAL_SECTION)&(this->base).field_0xf0;
     EnterCriticalSection(local_24);
-    local_2c = this + 0xe0;
+    local_2c = &(this->base).field_0xe0;
     local_c = 0;
     local_28 = 0;
     List_RemoveMatchingEntries();
@@ -16981,19 +17089,19 @@ sr::srPortal::vf31(srPortal *this,int param_2,undefined4 param_3,undefined4 para
       iVar5 = List_PruneAndGetFirst();
     }
     local_c = 0xffffffff;
-    LeaveCriticalSection((LPCRITICAL_SECTION)(this + 0xf0));
+    LeaveCriticalSection((LPCRITICAL_SECTION)&(this->base).field_0xf0);
     if (DAT_01102258 != '\0') {
       *(undefined1 *)(param_2 + 0x2c1) = 0;
     }
   }
   if (DAT_01102256 != '\0') {
-    local_20 = this + 0x154;
+    local_20 = &this->field_0x154;
     local_1c = 0;
     Cache_ReclaimStaleNodes(uVar4);
     piVar6 = (int *)Cache_FindNextEntry();
     while (piVar6 != (int *)0x0) {
       Pool_ReleaseNodes();
-      local_2c = (srPortal *)0x0;
+      local_2c = (undefined1 *)0x0;
       local_24 = (LPCRITICAL_SECTION)0x0;
       iVar5 = (**(code **)(*piVar6 + 0x70))(param_2,param_3,0);
       if ((iVar5 != 0) &&
@@ -17002,7 +17110,7 @@ sr::srPortal::vf31(srPortal *this,int param_2,undefined4 param_3,undefined4 para
         Obj_InitOnce(param_2);
         (**(code **)(*piVar6 + 0x74))(param_2,iVar5,0);
         _DAT_0195794c = _DAT_0195794c + (int)local_2c;
-        _DAT_01957950 = (int)&local_24->DebugInfo + _DAT_01957950;
+        _DAT_01957950 = (undefined1 *)((int)&local_24->DebugInfo + (int)_DAT_01957950);
       }
       piVar6 = (int *)Cache_FindNextEntry();
     }
@@ -17024,7 +17132,6 @@ srPortal * __thiscall sr::srPortal::ctor_dtor(srPortal *this,undefined4 param_2)
 
 {
   uint uVar1;
-  undefined4 uVar2;
   undefined1 auStackY_a4 [128];
   void *local_c;
   undefined1 *puStack_8;
@@ -17037,22 +17144,22 @@ srPortal * __thiscall sr::srPortal::ctor_dtor(srPortal *this,undefined4 param_2)
   ExceptionList = &local_c;
   Wrap_InitObj_004f8640(param_2);
   local_4 = 0;
-  *(undefined ***)this = vftable;
-  uVar2 = std::bad_alloc::ctor_dtor(uVar1);
-  *(undefined4 *)(this + 0x138) = uVar2;
-  *(undefined4 *)(this + 0x13c) = 0;
-  *(undefined4 *)(this + 0x140) = 0xffffffff;
+  (this->base).vftable = vftable;
+  uVar1 = std::bad_alloc::ctor_dtor(uVar1);
+  this->field_138 = uVar1;
+  this->field_13c = 0;
+  this->index_140 = -1;
   local_4._0_1_ = 1;
-  uVar2 = std::bad_alloc::ctor_dtor();
-  *(undefined4 *)(this + 0x148) = uVar2;
-  *(undefined4 *)(this + 0x14c) = 0;
-  *(undefined4 *)(this + 0x150) = 0xffffffff;
+  uVar1 = std::bad_alloc::ctor_dtor();
+  this->field_148 = uVar1;
+  this->field_14c = 0;
+  this->index_150 = -1;
   local_4 = CONCAT31(local_4._1_3_,2);
-  uVar2 = std::bad_alloc::ctor_dtor();
-  *(undefined4 *)(this + 0x158) = uVar2;
-  *(undefined4 *)(this + 0x15c) = 0;
-  *(undefined4 *)(this + 0x160) = 0xffffffff;
-  *(undefined4 *)(this + 0x130) = 0;
+  uVar1 = std::bad_alloc::ctor_dtor();
+  this->field_158 = uVar1;
+  this->field_15c = 0;
+  this->index_160 = -1;
+  this->field_130 = 0;
   ExceptionList = local_c;
   return this;
 }
@@ -17174,8 +17281,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_0127923c,0x11,0x11,6,&DAT_00f5de14);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_008f0610;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_008f0610;
   DAT_0195a0f4 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -17496,7 +17603,12 @@ PlayerIdentifier * __thiscall
 Adept::PlayerIdentifier::ctor_dtor(PlayerIdentifier *this,undefined4 param_2)
 
 {
-  uint uVar1;
+  uint *puVar1;
+  UserIdentifier *pUVar2;
+  PlayerIdentifier *pPVar3;
+  undefined1 uVar4;
+  undefined2 uVar5;
+  uint uVar6;
   undefined1 auStackY_a8 [128];
   void *local_c;
   undefined1 *puStack_8;
@@ -17505,101 +17617,193 @@ Adept::PlayerIdentifier::ctor_dtor(PlayerIdentifier *this,undefined4 param_2)
   local_4 = 0xffffffff;
   puStack_8 = &LAB_00e66614;
   local_c = ExceptionList;
-  uVar1 = DAT_01106d90 ^ (uint)(auStackY_a8 + 0x88);
+  uVar6 = DAT_01106d90 ^ (uint)(auStackY_a8 + 0x88);
   ExceptionList = &local_c;
   Obj_SetField8(param_2);
-  *(undefined ***)this = sr::CameraManager::vftable;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 100) = 0x80000000;
-  this[0x1c] = (PlayerIdentifier)0x0;
-  *(undefined ***)(this + 0x18) = vftable;
-  *(undefined4 *)(this + 0xf8) = 0;
+  (this->base).vftable = sr::CameraManager::vftable;
+  (this->base).name[8] = '\0';
+  (this->base).name[9] = '\0';
+  (this->base).name[10] = '\0';
+  (this->base).name[0xb] = '\0';
+  (this->base).name[0xc] = '\0';
+  (this->base).name[0xd] = '\0';
+  (this->base).name[0xe] = '\0';
+  (this->base).name[0xf] = '\0';
+  pUVar2 = &this->userIdentifier;
+  (pUVar2->base).name[0xc] = '\0';
+  (pUVar2->base).name[0xd] = '\0';
+  (pUVar2->base).name[0xe] = '\0';
+  (pUVar2->base).name[0xf] = '\0';
+  pUVar2 = &this->userIdentifier;
+  (pUVar2->base).name[0x10] = '\0';
+  (pUVar2->base).name[0x11] = '\0';
+  (pUVar2->base).name[0x12] = '\0';
+  (pUVar2->base).name[0x13] = -0x80;
+  (this->base).name[0x18] = '\0';
+  *(undefined ***)((this->base).name + 0x14) = vftable;
+  this->field_b4[0x11] = 0;
   local_4 = 1;
   Class_SetHandle(0xff);
-  *(undefined4 *)(this + 0x100) = 0;
-  *(undefined4 *)(this + 0x10c) = 0;
-  *(undefined4 *)(this + 0x110) = 0;
-  this[0x108] = (PlayerIdentifier)0x1;
-  *(undefined4 *)(this + 0x138) = 0;
-  *(undefined4 *)(this + 0x13c) = 0;
-  *(undefined4 *)(this + 0x140) = 0;
-  *(undefined4 *)(this + 0x144) = 0;
-  Vec3_SetDefaults(uVar1);
-  *(undefined4 *)(this + 0x1c0) = 0;
-  *(undefined4 *)(this + 0x148) = 0;
-  *(undefined4 *)(this + 0x78) = 0x3fc90fdb;
-  *(undefined4 *)(this + 0x74) = 0xbfc90fdb;
-  *(undefined4 *)(this + 0x6c) = 0;
-  *(undefined4 *)(this + 0x70) = 0;
-  *(undefined4 *)(this + 0xb8) = 0;
-  *(undefined4 *)(this + 0xbc) = 0;
-  *(undefined4 *)(this + 0xc0) = 0xbf800000;
-  *(undefined4 *)(this + 200) = 0;
-  *(undefined4 *)(this + 0xc4) = 0x3e800000;
-  *(undefined4 *)(this + 0xcc) = 0xc0400000;
+  this->field_b4[0x13] = 0;
+  this->field_b4[0x16] = 0;
+  this->field_b4[0x17] = 0;
+  *(undefined1 *)(this->field_b4 + 0x15) = 1;
+  this->field_b4[0x21] = 0;
+  this->field_b4[0x22] = 0;
+  this->field_b4[0x23] = 0;
+  this->field_b4[0x24] = 0;
+  Vec3_SetDefaults(uVar6);
+  pUVar2 = &this[1].userIdentifier;
+  (pUVar2->base).name[0x1c] = '\0';
+  (pUVar2->base).name[0x1d] = '\0';
+  (pUVar2->base).name[0x1e] = '\0';
+  (pUVar2->base).name[0x1f] = '\0';
+  this->field_148[0] = 0;
+  this->field_148[1] = 0;
+  this->field_148[2] = 0;
+  this->field_148[3] = 0;
+  pUVar2 = &this->userIdentifier;
+  (pUVar2->base).name[0x24] = -0x25;
+  (pUVar2->base).name[0x25] = '\x0f';
+  (pUVar2->base).name[0x26] = -0x37;
+  (pUVar2->base).name[0x27] = '?';
+  pUVar2 = &this->userIdentifier;
+  (pUVar2->base).name[0x20] = -0x25;
+  (pUVar2->base).name[0x21] = '\x0f';
+  (pUVar2->base).name[0x22] = -0x37;
+  (pUVar2->base).name[0x23] = -0x41;
+  pUVar2 = &this->userIdentifier;
+  (pUVar2->base).name[0x18] = '\0';
+  (pUVar2->base).name[0x19] = '\0';
+  (pUVar2->base).name[0x1a] = '\0';
+  (pUVar2->base).name[0x1b] = '\0';
+  pUVar2 = &this->userIdentifier;
+  (pUVar2->base).name[0x1c] = '\0';
+  (pUVar2->base).name[0x1d] = '\0';
+  (pUVar2->base).name[0x1e] = '\0';
+  (pUVar2->base).name[0x1f] = '\0';
+  this->field_b4[1] = 0;
+  this->field_b4[2] = 0;
+  this->field_b4[3] = 0xbf800000;
+  this->field_b4[5] = 0;
+  this->field_b4[4] = 0x3e800000;
+  this->field_b4[6] = 0xc0400000;
   local_4 = CONCAT31(local_4._1_3_,2);
-  this[0xd0] = (PlayerIdentifier)0x1;
-  this[0xd1] = (PlayerIdentifier)0x0;
-  this[0xd3] = (PlayerIdentifier)0x0;
+  *(undefined1 *)(this->field_b4 + 7) = 1;
+  *(undefined1 *)((int)this->field_b4 + 0x1d) = 0;
+  *(undefined1 *)((int)this->field_b4 + 0x1f) = 0;
   std::bad_alloc::ctor_dtor(&DAT_00f0d35c);
-  this[0xf4] = (PlayerIdentifier)0x0;
-  this[0x105] = (PlayerIdentifier)0x0;
-  this[0x106] = (PlayerIdentifier)0x0;
+  *(undefined1 *)(this->field_b4 + 0x10) = 0;
+  *(undefined1 *)((int)this->field_b4 + 0x51) = 0;
+  *(undefined1 *)((int)this->field_b4 + 0x52) = 0;
   if ((DAT_012779b4 & 1) == 0) {
     DAT_012779b4 = DAT_012779b4 | 1;
     DAT_012779a8 = 0;
     DAT_012779ac = 0;
     DAT_012779b0 = 0;
   }
-  *(undefined4 *)(this + 0xdc) = DAT_012779a8;
-  *(undefined4 *)(this + 0xe0) = DAT_012779ac;
-  *(undefined4 *)(this + 0xe4) = DAT_012779b0;
+  this->field_b4[10] = DAT_012779a8;
+  this->field_b4[0xb] = DAT_012779ac;
+  this->field_b4[0xc] = DAT_012779b0;
   if ((DAT_012779b4 & 1) == 0) {
     DAT_012779b4 = DAT_012779b4 | 1;
     DAT_012779a8 = 0;
     DAT_012779ac = 0;
     DAT_012779b0 = 0;
   }
-  *(undefined4 *)(this + 0xe8) = DAT_012779a8;
-  *(undefined4 *)(this + 0xec) = DAT_012779ac;
-  *(undefined4 *)(this + 0xf0) = DAT_012779b0;
+  this->field_b4[0xd] = DAT_012779a8;
+  this->field_b4[0xe] = DAT_012779ac;
+  this->field_b4[0xf] = DAT_012779b0;
   std::bad_alloc::ctor_dtor(&DAT_00f0d35c);
-  *(undefined4 *)(this + 0x120) = 0x3e800000;
-  this[0xd2] = (PlayerIdentifier)0x1;
-  *(undefined4 *)(this + 0xac) = *(undefined4 *)(this + 0xb8);
-  *(undefined4 *)(this + 0xb0) = *(undefined4 *)(this + 0xbc);
-  *(undefined4 *)(this + 0xb4) = *(undefined4 *)(this + 0xc0);
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x128) = 0x3f800000;
-  *(undefined4 *)(this + 0xd8) = 0;
-  *(undefined4 *)(this + 0xd4) = 0;
-  this[0x124] = (PlayerIdentifier)0x0;
-  *(undefined4 *)(this + 300) = 0;
-  *(undefined4 *)(this + 0x130) = 0;
-  *(undefined4 *)(this + 0x14c) = 0;
-  *(undefined4 *)(this + 0x150) = 0;
-  *(undefined4 *)(this + 0x138) = DAT_01277b08;
-  *(undefined4 *)(this + 0x13c) = DAT_01277b0c;
-  *(undefined4 *)(this + 0x140) = DAT_01277b08;
-  *(undefined4 *)(this + 0x144) = DAT_01277b0c;
-  *(undefined4 *)(this + 0x158) = 0x3f800000;
-  *(undefined4 *)(this + 0x198) = 0x3e99999a;
-  *(undefined4 *)(this + 0x19c) = 0x3f000000;
-  *(undefined4 *)(this + 0x1a0) = 0x40800000;
-  *(undefined4 *)(this + 0x1a4) = 0x40800000;
-  *(undefined4 *)(this + 0x1a8) = 0x41f00000;
-  *(undefined4 *)(this + 0x1ac) = 0x412f456f;
-  *(undefined4 *)(this + 0x1b0) = 0x41700000;
-  *(undefined4 *)(this + 0x1b4) = 0x40f7def6;
-  *(undefined4 *)(this + 0x1b8) = 0x40a00000;
-  *(undefined4 *)(this + 0x154) = 0;
-  *(undefined4 *)(this + 0x15c) = 0;
-  *(undefined4 *)(this + 0x160) = 3;
-  *(undefined4 *)(this + 0x1bc) = 0;
-  this[0x68] = (PlayerIdentifier)0x0;
-  *(undefined4 *)(this + 400) = 0x3c888889;
+  this->field_b4[0x1b] = 0x3e800000;
+  *(undefined1 *)((int)this->field_b4 + 0x1e) = 1;
+  this->field_ac = this->field_b4[1];
+  puVar1 = this->field_b4 + 2;
+  uVar4 = *(undefined1 *)((int)puVar1 + 1);
+  uVar5 = *(undefined2 *)((int)puVar1 + 2);
+  this->field_b0 = *(undefined1 *)puVar1;
+  this->field_b1 = uVar4;
+  *(undefined2 *)&this->field_0xb2 = uVar5;
+  this->field_b4[0] = this->field_b4[3];
+  (this->base).name[0xc] = '\0';
+  (this->base).name[0xd] = '\0';
+  (this->base).name[0xe] = '\0';
+  (this->base).name[0xf] = '\0';
+  this->field_b4[0x1d] = 0x3f800000;
+  this->field_b4[9] = 0;
+  this->field_b4[8] = 0;
+  *(undefined1 *)(this->field_b4 + 0x1c) = 0;
+  this->field_b4[0x1e] = 0;
+  this->field_b4[0x1f] = 0;
+  this->field_14c = 0;
+  this[1].base.vftable = (void *)0x0;
+  this->field_b4[0x21] = DAT_01277b08;
+  this->field_b4[0x22] = DAT_01277b0c;
+  this->field_b4[0x23] = DAT_01277b08;
+  this->field_b4[0x24] = DAT_01277b0c;
+  pPVar3 = this + 1;
+  (pPVar3->base).name[4] = '\0';
+  (pPVar3->base).name[5] = '\0';
+  (pPVar3->base).name[6] = -0x80;
+  (pPVar3->base).name[7] = '?';
+  this[1].nonce_lo = 0x3e99999a;
+  this[1].nonce_hi = 0x3f000000;
+  this[1].userIdentifier.base.vftable = (void *)0x40800000;
+  pPVar3 = this + 1;
+  (pPVar3->userIdentifier).base.name[0] = '\0';
+  (pPVar3->userIdentifier).base.name[1] = '\0';
+  (pPVar3->userIdentifier).base.name[2] = -0x80;
+  (pPVar3->userIdentifier).base.name[3] = '@';
+  pUVar2 = &this[1].userIdentifier;
+  (pUVar2->base).name[4] = '\0';
+  (pUVar2->base).name[5] = '\0';
+  (pUVar2->base).name[6] = -0x10;
+  (pUVar2->base).name[7] = 'A';
+  pUVar2 = &this[1].userIdentifier;
+  (pUVar2->base).name[8] = 'o';
+  (pUVar2->base).name[9] = 'E';
+  (pUVar2->base).name[10] = '/';
+  (pUVar2->base).name[0xb] = 'A';
+  pUVar2 = &this[1].userIdentifier;
+  (pUVar2->base).name[0xc] = '\0';
+  (pUVar2->base).name[0xd] = '\0';
+  (pUVar2->base).name[0xe] = 'p';
+  (pUVar2->base).name[0xf] = 'A';
+  pUVar2 = &this[1].userIdentifier;
+  (pUVar2->base).name[0x10] = -10;
+  (pUVar2->base).name[0x11] = -0x22;
+  (pUVar2->base).name[0x12] = -9;
+  (pUVar2->base).name[0x13] = '@';
+  pUVar2 = &this[1].userIdentifier;
+  (pUVar2->base).name[0x14] = '\0';
+  (pUVar2->base).name[0x15] = '\0';
+  (pUVar2->base).name[0x16] = -0x60;
+  (pUVar2->base).name[0x17] = '@';
+  this[1].base.name[0] = '\0';
+  this[1].base.name[1] = '\0';
+  this[1].base.name[2] = '\0';
+  this[1].base.name[3] = '\0';
+  pPVar3 = this + 1;
+  (pPVar3->base).name[8] = '\0';
+  (pPVar3->base).name[9] = '\0';
+  (pPVar3->base).name[10] = '\0';
+  (pPVar3->base).name[0xb] = '\0';
+  pPVar3 = this + 1;
+  (pPVar3->base).name[0xc] = '\x03';
+  (pPVar3->base).name[0xd] = '\0';
+  (pPVar3->base).name[0xe] = '\0';
+  (pPVar3->base).name[0xf] = '\0';
+  pUVar2 = &this[1].userIdentifier;
+  (pUVar2->base).name[0x18] = '\0';
+  (pUVar2->base).name[0x19] = '\0';
+  (pUVar2->base).name[0x1a] = '\0';
+  (pUVar2->base).name[0x1b] = '\0';
+  (this->userIdentifier).base.name[0x14] = '\0';
+  pPVar3 = this + 1;
+  (pPVar3->base).name[0x3c] = -0x77;
+  (pPVar3->base).name[0x3d] = -0x78;
+  (pPVar3->base).name[0x3e] = -0x78;
+  (pPVar3->base).name[0x3f] = '<';
   ExceptionList = local_c;
   return this;
 }
@@ -17612,68 +17816,68 @@ void __thiscall
 sr::CameraManager::vf01(CameraManager *this,int *param_2,undefined4 param_3,int param_4)
 
 {
-  undefined4 uVar1;
+  void *pvVar1;
   char cVar2;
-  CameraManager *pCVar3;
-  CameraManager *pCStack_2c;
+  float *pfVar3;
+  float *pfStack_2c;
   undefined4 uStack_28;
-  CameraManager *pCStack_24;
+  int *piStack_24;
   undefined4 uStack_20;
-  CameraManager *pCStack_1c;
+  int *piStack_1c;
   undefined4 uStack_18;
   
   uStack_18 = DAT_0195a0f8;
-  pCStack_1c = (CameraManager *)param_3;
+  piStack_1c = (int *)param_3;
   uStack_20 = 0x8f1d3f;
   uStack_18 = Table_FindIndexBinary();
-  pCStack_1c = (CameraManager *)param_2;
+  piStack_1c = param_2;
   uStack_20 = 0x8f1d4c;
   Stub_NoOp_46d8a0();
   if (*(int *)(param_4 + 0xc) < 1) {
     uStack_18 = 4;
-    pCStack_1c = this + 0x70;
+    piStack_1c = &this->field_70;
     uStack_20 = 0x8f1d66;
     (**(code **)(*param_2 + 0x18))();
     uStack_20 = 4;
-    pCStack_24 = this + 0x6c;
+    piStack_24 = &this->field_6c;
     uStack_28 = 0x8f1d75;
     (**(code **)(*param_2 + 0x18))();
     uStack_28 = 4;
-    pCStack_2c = this + 0x78;
+    pfStack_2c = &this->field_78;
     (**(code **)(*param_2 + 0x18))();
-    pCVar3 = this + 0x74;
-    (**(code **)(*param_2 + 0x18))(pCVar3,4);
-    cVar2 = (char)pCVar3;
-    (**(code **)(*param_2 + 0x18))(this + 0xc4);
-    (**(code **)(*param_2 + 0x18))(this + 0xb8,0xc);
-    (**(code **)(*param_2 + 0x18))(this + 0x120,4);
-    *(undefined4 *)(this + 0xac) = *(undefined4 *)(this + 0xb8);
-    *(undefined4 *)(this + 0xb0) = *(undefined4 *)(this + 0xbc);
-    *(undefined4 *)(this + 0xb4) = *(undefined4 *)(this + 0xc0);
-    this[0xd0] = (CameraManager)0x1;
-    *(undefined4 *)(this + 0x7c) = 0;
-    *(undefined4 *)(this + 0x80) = 0x40490fdb;
-    *(undefined4 *)(this + 0x84) = 0;
-    *(undefined4 *)(this + 0x90) = 0;
-    *(undefined4 *)(this + 0x94) = 0x40490fdb;
-    *(undefined4 *)(this + 0x98) = 0;
-    *(undefined4 *)(this + 0x9c) = 0;
-    *(undefined4 *)(this + 0xa0) = 0;
-    (**(code **)(*param_2 + 0x18))(&pCStack_2c,1);
+    pfVar3 = &this->field_74;
+    (**(code **)(*param_2 + 0x18))(pfVar3,4);
+    cVar2 = (char)pfVar3;
+    (**(code **)(*param_2 + 0x18))(&this->field_c4);
+    (**(code **)(*param_2 + 0x18))(&this->field_b8,0xc);
+    (**(code **)(*param_2 + 0x18))(&this->field_120,4);
+    this->field_ac = this->field_b8;
+    this->field_b0 = this->field_bc;
+    this->field_b4 = (int)this->field_c0;
+    this->byte_d0 = 1;
+    this->field_7c = 0;
+    this->field_80 = 3.1415927;
+    this->field_84 = 0;
+    this->field_90 = 0;
+    this->field_94 = 3.1415927;
+    this->field_98 = 0;
+    this->field_9c = 0;
+    this->field_a0 = 0;
+    (**(code **)(*param_2 + 0x18))(&pfStack_2c,1);
     if (cVar2 != '\0') {
-      uVar1 = ClassFactory_CreateObject(param_2,param_4,DAT_01941a2c);
-      *(undefined4 *)(this + 0xd8) = uVar1;
+      pvVar1 = (void *)ClassFactory_CreateObject(param_2,param_4,DAT_01941a2c);
+      this->field_d8 = pvVar1;
     }
     if (0x2fffff < (uRam0000000c & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(this + 0x198,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x19c,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x1a0,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x1a4,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x1a8,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x1ac,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x1b0,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x1b4,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x1b8,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_198,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_19c,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_1a0,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_1a4,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_1a8,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_1ac,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_1b0,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_1b4,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_1b8,4);
     }
   }
   return;
@@ -17687,52 +17891,52 @@ void __thiscall sr::CameraManager::vf02(CameraManager *this,int *param_2,int par
 
 {
   undefined4 uStack_30;
-  CameraManager *pCStack_2c;
+  float *pfStack_2c;
   undefined4 uStack_28;
-  CameraManager *pCStack_24;
+  float *pfStack_24;
   undefined4 uStack_20;
-  CameraManager *pCStack_1c;
+  int *piStack_1c;
   undefined4 uStack_18;
-  CameraManager *pCStack_14;
+  int *piStack_14;
   int iStack_10;
   
   iStack_10 = param_3;
-  pCStack_14 = (CameraManager *)param_2;
+  piStack_14 = param_2;
   uStack_18 = 0x8f1f44;
   Serialize_WriteSizeWord();
   if (*(int *)(param_3 + 0xc) < 1) {
     iStack_10 = 4;
-    pCStack_14 = this + 0x70;
+    piStack_14 = &this->field_70;
     uStack_18 = 0x8f1f5d;
     (**(code **)(*param_2 + 0x1c))();
     uStack_18 = 4;
-    pCStack_1c = this + 0x6c;
+    piStack_1c = &this->field_6c;
     uStack_20 = 0x8f1f6c;
     (**(code **)(*param_2 + 0x1c))();
     uStack_20 = 4;
-    pCStack_24 = this + 0x78;
+    pfStack_24 = &this->field_78;
     uStack_28 = 0x8f1f7b;
     (**(code **)(*param_2 + 0x1c))();
     uStack_28 = 4;
-    pCStack_2c = this + 0x74;
+    pfStack_2c = &this->field_74;
     uStack_30 = 0x8f1f8a;
     (**(code **)(*param_2 + 0x1c))();
     uStack_30 = 0xc;
-    (**(code **)(*param_2 + 0x1c))(this + 0xc4);
-    (**(code **)(*param_2 + 0x1c))(this + 0xb8);
-    (**(code **)(*param_2 + 0x1c))(this + 0x120,4);
-    uStack_30 = CONCAT31(uStack_30._1_3_,*(int *)(this + 0xd8) != 0);
+    (**(code **)(*param_2 + 0x1c))(&this->field_c4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_b8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_120,4);
+    uStack_30 = CONCAT31(uStack_30._1_3_,this->field_d8 != (void *)0x0);
     (**(code **)(*param_2 + 0x1c))(&uStack_30,1);
     Stream_WriteLengthPrefixed(param_2,param_3);
-    (**(code **)(*param_2 + 0x1c))(this + 0x198,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x19c,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1a0,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1a4,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1a8,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1ac,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1b0,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1b4,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1b8,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_198,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_19c,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_1a0,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_1a4,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_1a8,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_1ac,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_1b0,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_1b4,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_1b8,4);
   }
   return;
 }
@@ -17756,37 +17960,37 @@ void __thiscall sr::CameraManager::ctor_dtor(CameraManager *this)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -10);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).vftable = vftable;
   local_4 = 2;
-  if (*(int **)(this + 0xd8) != (int *)0x0) {
-    (**(code **)(**(int **)(this + 0xd8) + 0x10))(uVar2);
+  if (this->field_d8 != (int *)0x0) {
+    (**(code **)(*(int *)this->field_d8 + 0x10))(uVar2);
   }
-  if (*(int **)(this + 300) != (int *)0x0) {
-    (**(code **)(**(int **)(this + 300) + 0x1c))();
+  if (this->field_12c != (int *)0x0) {
+    (**(code **)(*(int *)this->field_12c + 0x1c))();
   }
-  if (*(int **)(this + 0x130) != (int *)0x0) {
-    (**(code **)(**(int **)(this + 0x130) + 0x1c))();
+  if (this->field_130 != (int *)0x0) {
+    (**(code **)(*(int *)this->field_130 + 0x1c))();
   }
-  if (*(int *)(this + 0x150) != 0) {
-    ReleaseOwnedPtr8(*(int *)(this + 0x150));
+  if (this->field_150 != (void *)0x0) {
+    ReleaseOwnedPtr8(this->field_150);
     Obj_DecrementRefAndRelease();
-    puVar1 = *(undefined4 **)(this + 0x150);
+    puVar1 = this->field_150;
     if ((*(short *)(puVar1 + 1) != 0) &&
        (*(short *)((int)puVar1 + 6) = *(short *)((int)puVar1 + 6) + -1,
        *(short *)((int)puVar1 + 6) == 0)) {
       (**(code **)*puVar1)(1);
     }
   }
-  if (*(int *)(this + 0x1c0) != 0) {
-    LVar3 = InterlockedDecrement((LONG *)(*(int *)(this + 0x1c0) + -4));
+  if (this->field_1c0 != (void *)0x0) {
+    LVar3 = InterlockedDecrement((LONG *)((int)this->field_1c0 + -4));
     if (LVar3 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0x1c0) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)this->field_1c0 + -4,DAT_011e86d8);
     }
   }
-  if (*(int *)(this + 0xf8) != 0) {
-    LVar3 = InterlockedDecrement((LONG *)(*(int *)(this + 0xf8) + -4));
+  if (this->field_f8 != (void *)0x0) {
+    LVar3 = InterlockedDecrement((LONG *)((int)this->field_f8 + -4));
     if (LVar3 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0xf8) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)this->field_f8 + -4,DAT_011e86d8);
     }
   }
   local_4 = 0xffffffff;
@@ -18353,8 +18557,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01268cf0,0x11,0x13,3,&DAT_00f5dfc8);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_008f2e40;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_008f2e40;
   DAT_0195a0f8 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -18967,8 +19171,8 @@ void Net_ApplyConnectParams(int param_1)
   undefined4 uStack_668c;
   undefined4 uStack_6688;
   undefined4 uStack_6684;
-  Resource aRStack_6678 [56];
-  ParamErrorBase local_6640 [26140];
+  Stream SStack_6678;
+  ParamErrorBase local_6640 [12];
   uint local_24;
   void *local_1c;
   undefined1 *puStack_18;
@@ -18992,14 +19196,14 @@ void Net_ApplyConnectParams(int param_1)
       }
       Connect::ParamErrorBase::ctor_dtor(local_6640);
       iStack_14 = 4;
-      IO::Resource::ctor_dtor(aRStack_6678,(undefined4 *)(iVar2 + 0x880),1,1);
+      IO::Resource::ctor_dtor((Resource *)&SStack_6678,(undefined4 *)(iVar2 + 0x880),1,1);
       iStack_14._0_1_ = 5;
-      uVar3 = Serial_CreateObjectFromClass(aRStack_6678,local_6640,4,DAT_01959e08);
+      uVar3 = Serial_CreateObjectFromClass(&SStack_6678,local_6640,4,DAT_01959e08);
       *(undefined4 *)(in_ECX + 300) = uVar3;
       *(undefined4 *)(in_ECX + 0x138) = *(undefined4 *)(iVar2 + 0x880);
       *(undefined4 *)(in_ECX + 0x13c) = *(undefined4 *)(iVar2 + 0x884);
       iStack_14 = CONCAT31(iStack_14._1_3_,4);
-      IO::Stream::ctor_dtor((Stream *)aRStack_6678);
+      IO::Stream::ctor_dtor(&SStack_6678);
       iStack_14 = 0xffffffff;
       Connect::ParamErrorBase::ctor_dtor(local_6640);
     }
@@ -19013,7 +19217,7 @@ void Net_ApplyConnectParams(int param_1)
       Connect::ParamErrorBase::ctor_dtor(local_6640);
       uVar5 = 6;
       iStack_14 = 6;
-      IO::Resource::ctor_dtor(aRStack_6678,puVar6,1,1);
+      IO::Resource::ctor_dtor((Resource *)&SStack_6678,puVar6,1,1);
       iStack_14._0_1_ = 7;
       goto LAB_008f47b0;
     }
@@ -19027,12 +19231,12 @@ void Net_ApplyConnectParams(int param_1)
       }
       Connect::ParamErrorBase::ctor_dtor(local_6640);
       iStack_14 = 0;
-      IO::Resource::ctor_dtor(aRStack_6678,iVar2 + 0x890,1,1);
+      IO::Resource::ctor_dtor((Resource *)&SStack_6678,iVar2 + 0x890,1,1);
       iStack_14._0_1_ = 1;
-      uVar3 = Serial_CreateObjectFromClass(aRStack_6678,local_6640,4,DAT_01959e08);
+      uVar3 = Serial_CreateObjectFromClass(&SStack_6678,local_6640,4,DAT_01959e08);
       *(undefined4 *)(in_ECX + 300) = uVar3;
       iStack_14 = (uint)iStack_14._1_3_ << 8;
-      IO::Stream::ctor_dtor((Stream *)aRStack_6678);
+      IO::Stream::ctor_dtor(&SStack_6678);
       iStack_14 = 0xffffffff;
       Connect::ParamErrorBase::ctor_dtor(local_6640);
     }
@@ -19046,15 +19250,15 @@ void Net_ApplyConnectParams(int param_1)
       Connect::ParamErrorBase::ctor_dtor(local_6640);
       uVar5 = 2;
       iStack_14 = 2;
-      IO::Resource::ctor_dtor(aRStack_6678,puVar6,1,1);
+      IO::Resource::ctor_dtor((Resource *)&SStack_6678,puVar6,1,1);
       iStack_14._0_1_ = 3;
 LAB_008f47b0:
-      uVar3 = Serial_CreateObjectFromClass(aRStack_6678,local_6640,4,DAT_01959e08);
+      uVar3 = Serial_CreateObjectFromClass(&SStack_6678,local_6640,4,DAT_01959e08);
       *(undefined4 *)(in_ECX + 0x130) = uVar3;
       *(undefined4 *)(in_ECX + 0x140) = *puVar6;
       *(undefined4 *)(in_ECX + 0x144) = puVar6[1];
       iStack_14 = CONCAT31(iStack_14._1_3_,uVar5);
-      IO::Stream::ctor_dtor((Stream *)aRStack_6678);
+      IO::Stream::ctor_dtor(&SStack_6678);
       iStack_14 = 0xffffffff;
       Connect::ParamErrorBase::ctor_dtor(local_6640);
     }
@@ -19319,7 +19523,7 @@ void Havok::hk_008f4c90(float *param_1,float *param_2,float param_3,int param_4)
   undefined4 uStack_114;
   undefined1 auStack_110 [16];
   undefined1 auStack_100 [16];
-  undefined1 auStack_f0 [212];
+  BaseRayCaster aBStack_f0 [2];
   void *local_1c;
   undefined1 *puStack_18;
   undefined4 uStack_14;
@@ -19415,13 +19619,13 @@ void Havok::hk_008f4c90(float *param_1,float *param_2,float param_3,int param_4)
                         (2,*(undefined2 *)(iVar9 + 0x10),auStack_110,auStack_100);
               uStack_14 = 0;
               if (piVar1[0x202] == 0) {
-                cVar6 = AdeptWorldRayCaster::ctor_dtor(auStack_f0);
+                cVar6 = AdeptWorldRayCaster::ctor_dtor(aBStack_f0);
                 if (cVar6 != '\0') goto LAB_008f53df;
 LAB_008f53f1:
                 hk_008f4910(&piStack_1b8);
               }
               else {
-                cVar6 = AdeptWorldRayCaster::ctor_dtor(auStack_f0);
+                cVar6 = AdeptWorldRayCaster::ctor_dtor(aBStack_f0);
                 if (cVar6 != '\0') {
 LAB_008f53df:
                   piVar11 = (int *)Wrap_ReleaseMember0xB0();
@@ -19429,7 +19633,7 @@ LAB_008f53df:
                 }
               }
               uStack_14 = 0xffffffff;
-              BaseRayCaster::ctor_dtor();
+              BaseRayCaster::ctor_dtor(aBStack_f0);
             }
           }
         }
@@ -19951,12 +20155,11 @@ int Obj_ResolveOrCreateLinked(void)
 
 
 
-// 008f6a50  FPStateSaver::ctor_dtor
+// 008f6a50  FPStateSaver::StepPosition
 
 void __thiscall
-FPStateSaver::ctor_dtor
-          (FPStateSaver *this,undefined4 *param_2,float param_3,undefined4 param_4,
-          undefined4 param_5)
+FPStateSaver::StepPosition
+          (FPStateSaver *this,float *param_2,float param_3,undefined4 param_4,uint param_5)
 
 {
   float fVar1;
@@ -19964,17 +20167,17 @@ FPStateSaver::ctor_dtor
   float fVar3;
   float fVar4;
   char cVar5;
-  FPStateSaver FVar6;
+  bool bVar6;
   uint uVar7;
   int iVar8;
   int iVar9;
   undefined4 uVar10;
-  FPStateSaver *pFVar11;
-  float10 fVar12;
+  float10 fVar11;
+  float fVar12;
   float fVar13;
   float fVar14;
-  float fVar15;
   undefined1 auStackY_c0 [128];
+  float *pfVar15;
   void *local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -19983,80 +20186,37 @@ FPStateSaver::ctor_dtor
   local_c = ExceptionList;
   uVar7 = DAT_01106d90 ^ (uint)(auStackY_c0 + 0x8c);
   ExceptionList = &local_c;
-  *(undefined4 *)(this + 0x88) = param_2[1];
+  this->vel_x = param_2[1];
   local_4 = 0;
-  *(undefined4 *)(this + 0x8c) = *param_2;
-  fVar1 = (float)param_2[2];
+  this->vel_y = *param_2;
+  fVar1 = param_2[2];
   cVar5 = Handle_CallVirtual50(uVar7);
   iVar8 = Obj_ResolveOrCreateLinked();
   if (iVar8 == 0) {
 LAB_008f6f06:
     if (cVar5 != '\0') {
-      fVar14 = *(float *)(this + 0x8c) * 0.0333 + *(float *)(this + 0x7c);
-      fVar2 = *(float *)(this + 0x74);
-      *(float *)(this + 0x90) = fVar14;
+      fVar13 = this->vel_y * 0.0333 + this->base_y;
+      fVar2 = this->clamp_lo;
+      this->out_y = fVar13;
       fVar3 = fVar2;
-      if (fVar2 < fVar14) {
-        fVar3 = fVar14;
+      if (fVar2 < fVar13) {
+        fVar3 = fVar13;
       }
-      fVar15 = *(float *)(this + 0x78);
-      if ((fVar3 < fVar15) && (fVar15 = fVar14, fVar14 <= fVar2)) {
-        fVar15 = fVar2;
+      fVar14 = this->clamp_hi;
+      if ((fVar3 < fVar14) && (fVar14 = fVar13, fVar13 <= fVar2)) {
+        fVar14 = fVar2;
       }
-      *(float *)(this + 0x90) = fVar15;
-      *(float *)(this + 0x94) = *(float *)(this + 0x88) * 0.0333 + *(float *)(this + 0x80);
+      this->out_y = fVar14;
+      this->out_x = this->vel_x * 0.0333 + this->base_x;
       fVar1 = fVar1 * 0.0333;
       goto LAB_008f706e;
     }
   }
   else {
     iVar9 = HandleTable_ResolveE();
-    fVar2 = *(float *)(this + 0x9c);
+    fVar2 = this->prev_vx;
     if (-0.0001 <= fVar2) {
       if (fVar2 <= 0.0001) {
-        fVar14 = 0.0;
-      }
-      else {
-        fVar14 = 1.0;
-      }
-    }
-    else {
-      fVar14 = -1.0;
-    }
-    fVar2 = ABS(fVar2);
-    fVar3 = *(float *)(this + 0xa0);
-    if (-0.0001 <= fVar3) {
-      if (fVar3 <= 0.0001) {
-        fVar15 = 0.0;
-      }
-      else {
-        fVar15 = 1.0;
-      }
-    }
-    else {
-      fVar15 = -1.0;
-    }
-    fVar3 = ABS(fVar3);
-    if (cVar5 != '\0') {
-      if (DAT_0195792e != '\0') {
-        fVar2 = *(float *)(iVar9 + 0x5b8);
-        if (fVar2 * param_3 < ABS(*(float *)(this + 0x88)) * 0.0333) {
-          fVar12 = (float10)Math_SignWithEpsilon(*(float *)(this + 0x88),0x38d1b717);
-          *(float *)(this + 0x88) =
-               (float)((fVar12 * (float10)fVar2 * (float10)param_3) / (float10)0.0333000011742115);
-        }
-        fVar2 = *(float *)(iVar9 + 0x5bc);
-        if (fVar2 * param_3 < ABS(*(float *)(this + 0x8c)) * 0.0333) {
-          fVar12 = (float10)Math_SignWithEpsilon(*(float *)(this + 0x8c),0x38d1b717);
-          *(float *)(this + 0x8c) =
-               (float)((fVar12 * (float10)fVar2 * (float10)param_3) / (float10)0.0333000011742115);
-        }
-      }
-      goto LAB_008f6f06;
-    }
-    fVar4 = *(float *)(this + 0x88);
-    if (-0.0001 <= fVar4) {
-      if (fVar4 <= 0.0001) {
         fVar13 = 0.0;
       }
       else {
@@ -20066,21 +20226,10 @@ LAB_008f6f06:
     else {
       fVar13 = -1.0;
     }
-    if ((fVar14 != fVar13) || (ABS(fVar4) < fVar2)) {
-      fVar13 = fVar2 - fVar4 * fVar14;
-      fVar4 = *(float *)(iVar9 + 0x5b8);
-      if (fVar13 <= fVar4) {
-        if (fVar13 < -0.0 - fVar4) {
-          *(float *)(this + 0x88) = (fVar4 + fVar2) * fVar14;
-        }
-      }
-      else {
-        *(float *)(this + 0x88) = (fVar2 - fVar4) * fVar14;
-      }
-    }
-    fVar2 = *(float *)(this + 0x8c);
-    if (-0.0001 <= fVar2) {
-      if (fVar2 <= 0.0001) {
+    fVar2 = ABS(fVar2);
+    fVar3 = this->prev_vy;
+    if (-0.0001 <= fVar3) {
+      if (fVar3 <= 0.0001) {
         fVar14 = 0.0;
       }
       else {
@@ -20090,55 +20239,109 @@ LAB_008f6f06:
     else {
       fVar14 = -1.0;
     }
-    if ((fVar15 != fVar14) || (ABS(fVar2) < fVar3)) {
-      fVar14 = fVar3 - fVar2 * fVar15;
-      fVar2 = *(float *)(iVar9 + 0x5bc);
-      if (fVar14 <= fVar2) {
-        if (fVar14 < -0.0 - fVar2) {
-          *(float *)(this + 0x8c) = (fVar2 + fVar3) * fVar15;
+    fVar3 = ABS(fVar3);
+    if (cVar5 != '\0') {
+      if (DAT_0195792e != '\0') {
+        fVar2 = *(float *)(iVar9 + 0x5b8);
+        if (fVar2 * param_3 < ABS(this->vel_x) * 0.0333) {
+          fVar11 = (float10)Math_SignWithEpsilon(this->vel_x,0x38d1b717);
+          this->vel_x = (float)((fVar11 * (float10)fVar2 * (float10)param_3) /
+                               (float10)0.0333000011742115);
+        }
+        fVar2 = *(float *)(iVar9 + 0x5bc);
+        if (fVar2 * param_3 < ABS(this->vel_y) * 0.0333) {
+          fVar11 = (float10)Math_SignWithEpsilon(this->vel_y,0x38d1b717);
+          this->vel_y = (float)((fVar11 * (float10)fVar2 * (float10)param_3) /
+                               (float10)0.0333000011742115);
+        }
+      }
+      goto LAB_008f6f06;
+    }
+    fVar4 = this->vel_x;
+    if (-0.0001 <= fVar4) {
+      if (fVar4 <= 0.0001) {
+        fVar12 = 0.0;
+      }
+      else {
+        fVar12 = 1.0;
+      }
+    }
+    else {
+      fVar12 = -1.0;
+    }
+    if ((fVar13 != fVar12) || (ABS(fVar4) < fVar2)) {
+      fVar12 = fVar2 - fVar4 * fVar13;
+      fVar4 = *(float *)(iVar9 + 0x5b8);
+      if (fVar12 <= fVar4) {
+        if (fVar12 < -0.0 - fVar4) {
+          this->vel_x = (fVar4 + fVar2) * fVar13;
         }
       }
       else {
-        *(float *)(this + 0x8c) = (fVar3 - fVar2) * fVar15;
+        this->vel_x = (fVar2 - fVar4) * fVar13;
+      }
+    }
+    fVar2 = this->vel_y;
+    if (-0.0001 <= fVar2) {
+      if (fVar2 <= 0.0001) {
+        fVar13 = 0.0;
+      }
+      else {
+        fVar13 = 1.0;
+      }
+    }
+    else {
+      fVar13 = -1.0;
+    }
+    if ((fVar14 != fVar13) || (ABS(fVar2) < fVar3)) {
+      fVar13 = fVar3 - fVar2 * fVar14;
+      fVar2 = *(float *)(iVar9 + 0x5bc);
+      if (fVar13 <= fVar2) {
+        if (fVar13 < -0.0 - fVar2) {
+          this->vel_y = (fVar2 + fVar3) * fVar14;
+        }
+      }
+      else {
+        this->vel_y = (fVar3 - fVar2) * fVar14;
       }
     }
   }
-  fVar14 = *(float *)(this + 0x8c) * param_3 + *(float *)(this + 0x7c);
-  fVar2 = *(float *)(this + 0x74);
-  *(float *)(this + 0x90) = fVar14;
+  fVar13 = this->vel_y * param_3 + this->base_y;
+  fVar2 = this->clamp_lo;
+  this->out_y = fVar13;
   fVar3 = fVar2;
-  if (fVar2 < fVar14) {
-    fVar3 = fVar14;
+  if (fVar2 < fVar13) {
+    fVar3 = fVar13;
   }
-  fVar15 = *(float *)(this + 0x78);
-  if ((fVar3 < fVar15) && (fVar15 = fVar14, fVar14 <= fVar2)) {
-    fVar15 = fVar2;
+  fVar14 = this->clamp_hi;
+  if ((fVar3 < fVar14) && (fVar14 = fVar13, fVar13 <= fVar2)) {
+    fVar14 = fVar2;
   }
-  *(float *)(this + 0x90) = fVar15;
-  *(float *)(this + 0x94) = *(float *)(this + 0x88) * param_3 + *(float *)(this + 0x80);
+  this->out_y = fVar14;
+  this->out_x = this->vel_x * param_3 + this->base_x;
   fVar1 = fVar1 * param_3;
 LAB_008f706e:
-  pFVar11 = this + 0x90;
-  *(float *)(this + 0x98) = fVar1 + *(float *)(this + 0x84);
+  pfVar15 = &this->out_y;
+  this->out_angle = fVar1 + this->base_angle;
   Angle_WrapVec3ToTau();
-  if ((0.0001 < ABS(*(float *)(this + 0x8c))) || (0.0001 < ABS(*(float *)(this + 0x88)))) {
-    FVar6 = (FPStateSaver)0x0;
+  if ((0.0001 < ABS(this->vel_y)) || (0.0001 < ABS(this->vel_x))) {
+    bVar6 = false;
   }
   else {
-    FVar6 = (FPStateSaver)0x1;
+    bVar6 = true;
   }
-  this[0xd2] = FVar6;
+  this->is_still = bVar6;
   cVar5 = Class_CanActivateChild();
   if (cVar5 != '\0') {
-    uVar10 = HandleTable_ResolveE(pFVar11);
-    Class_PushPositionHistory(uVar10,pFVar11);
+    uVar10 = HandleTable_ResolveE(pfVar15);
+    Class_PushPositionHistory(uVar10,pfVar15);
   }
-  *(undefined4 *)(this + 0xa0) = *(undefined4 *)(this + 0x8c);
-  *(undefined4 *)(this + 0x9c) = *(undefined4 *)(this + 0x88);
+  this->prev_vy = this->vel_y;
+  this->prev_vx = this->vel_x;
   if (iVar8 != 0) {
-    *(undefined4 *)(iVar8 + 0xc7c) = *(undefined4 *)(this + 0x88);
+    *(float *)(iVar8 + 0xc7c) = this->vel_x;
   }
-  *(undefined4 *)(this + 0x1bc) = param_5;
+  this->field_1bc = param_5;
   ExceptionList = local_c;
   return;
 }
@@ -21030,11 +21233,11 @@ CollisionFilter * __thiscall CollisionFilter::ctor_dtor(CollisionFilter *this)
 
 {
   hkShapeCollectionFilter::ctor_dtor();
-  *(undefined ***)this = vftable;
-  *(undefined ***)(this + 8) = vftable;
-  *(undefined ***)(this + 0xc) = vftable;
-  *(undefined ***)(this + 0x10) = vftable;
-  *(undefined ***)(this + 0x14) = vftable;
+  *(undefined ***)&this->base = vftable;
+  *(undefined ***)&(this->base).field_0x8 = vftable;
+  *(undefined ***)&(this->base).field_0xc = vftable;
+  *(undefined ***)&(this->base).field_0x10 = vftable;
+  *(undefined ***)&(this->base).field_0x14 = vftable;
   return this;
 }
 
@@ -21108,7 +21311,7 @@ void __thiscall sr::srWorld::vf01(srWorld *this,undefined4 param_2,undefined4 pa
   local_c = ExceptionList;
   ExceptionList = &local_c;
   Table_FindIndexBinary();
-  gaia::gaiaWorld::vf01((gaiaWorld *)this);
+  gaia::gaiaWorld::vf01(&this->base);
   if (*(int *)(param_4 + 0xc) < 1) {
     TlsGetValue(DAT_0195b754);
     puVar1 = (undefined4 *)Alloc_FreeSized();
@@ -21227,13 +21430,14 @@ void __thiscall sr::srWorld::vf01(srWorld *this,undefined4 param_2,undefined4 pa
 void __thiscall sr::srWorld::vf4D(srWorld *this)
 
 {
-  if ((&g_HandleTable_check)[(*(uint *)(this + 0x9c) & 0xffff) * 2] == *(int *)(this + 0x9c)) {
+  if ((&g_HandleTable_check)[(*(uint *)&(this->base).base.field_0x9c & 0xffff) * 2] ==
+      *(int *)&(this->base).base.field_0x9c) {
     Container_ShutdownIfMatch();
-    gaia::gaiaWorld::vf4D((gaiaWorld *)this);
+    gaia::gaiaWorld::vf4D(&this->base);
     return;
   }
   Container_ShutdownIfMatch();
-  gaia::gaiaWorld::vf4D((gaiaWorld *)this);
+  gaia::gaiaWorld::vf4D(&this->base);
   return;
 }
 
@@ -21270,7 +21474,8 @@ void __thiscall sr::srWorld::vf54(srWorld *this)
 {
   int iVar1;
   uint uVar2;
-  int *piVar3;
+  uint uVar3;
+  int *piVar4;
   undefined1 auStack_132 [18];
   undefined4 local_120;
   int local_11c;
@@ -21288,10 +21493,11 @@ void __thiscall sr::srWorld::vf54(srWorld *this)
   local_1c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_132 + -0xe);
   ExceptionList = &local_1c;
-  piVar3 = (int *)(&g_HandleTable)[(*(uint *)(this + 0x9c) & 0xffff) * 2];
-  iVar1 = (&g_HandleTable_check)[(*(uint *)(this + 0x9c) & 0xffff) * 2];
-  if (iVar1 != *(int *)(this + 0x9c)) {
-    piVar3 = (int *)0x0;
+  uVar3 = *(uint *)&(this->base).base.field_0x9c & 0xffff;
+  piVar4 = (int *)(&g_HandleTable)[uVar3 * 2];
+  iVar1 = (&g_HandleTable_check)[uVar3 * 2];
+  if (iVar1 != *(int *)&(this->base).base.field_0x9c) {
+    piVar4 = (int *)0x0;
   }
   std::bad_alloc::ctor_dtor(1);
   Lookup_RefreshAllEntries(uVar2);
@@ -21302,7 +21508,7 @@ void __thiscall sr::srWorld::vf54(srWorld *this)
   local_110 = 0;
   local_10c = 0;
   local_14 = 0;
-  (**(code **)(*piVar3 + 0xc0))(&local_120);
+  (**(code **)(*piVar4 + 0xc0))(&local_120);
   if (local_11c != 0) {
     Mem_FreeOrRelease(local_11c,DAT_011e86d8);
   }
@@ -21370,9 +21576,7 @@ Connect::ParamErrorBase::ctor_dtor
   undefined4 local_664c;
   undefined4 local_6648;
   undefined4 local_6644;
-  undefined **local_6640;
-  void *local_663c;
-  int local_6634;
+  ParamErrorBase local_6640 [12];
   uint local_24;
   void *local_1c;
   undefined1 *puStack_18;
@@ -21407,10 +21611,10 @@ Connect::ParamErrorBase::ctor_dtor
   local_6648 = param_3[1];
   local_6668 = (local_6684 - local_6680) * 2.0;
   local_6644 = param_3[2];
-  ctor_dtor((ParamErrorBase *)&local_6640,DAT_01106d90 ^ (uint)(auStack_6688 + -8));
+  ctor_dtor(local_6640,DAT_01106d90 ^ (uint)(auStack_6688 + -8));
   local_14 = 0;
-  Stream_WriteRecordDispatch(param_2,&local_6670,&local_6640,param_5,0);
-  if (0 < local_6634) {
+  Stream_WriteRecordDispatch(param_2,&local_6670,local_6640,param_5,0);
+  if (0 < local_6640[0].field_0c) {
     Stub_ReturnVoid();
     iVar7 = Stub_ReturnZero_004811c0(L"failed load, check spew log");
     if (iVar7 != 0) {
@@ -21420,10 +21624,11 @@ Connect::ParamErrorBase::ctor_dtor
     }
   }
   local_14 = 0xffffffff;
-  local_6640 = vftable;
-  if (local_663c != (void *)0x0) {
-    _eh_vector_destructor_iterator_(local_663c,4,*(int *)((int)local_663c + -4),StrBuf_Release);
-    Mem_FreeOrRelease((int)local_663c + -4,DAT_011e86d8);
+  local_6640[0].vftable = vftable;
+  if (local_6640[0].field_04 != (void *)0x0) {
+    _eh_vector_destructor_iterator_
+              (local_6640[0].field_04,4,*(int *)((int)local_6640[0].field_04 + -4),StrBuf_Release);
+    Mem_FreeOrRelease((int)local_6640[0].field_04 + -4,DAT_011e86d8);
   }
   ExceptionList = local_1c;
   __security_check_cookie(local_24 ^ (uint)auStack_6688);
@@ -21465,12 +21670,13 @@ void Wrap_PruneInvalidNodes(void)
 void __thiscall sr::srWorld::vf57(srWorld *this)
 
 {
-  char cVar1;
+  void *pvVar1;
   char cVar2;
-  int iVar3;
-  uint uVar4;
-  undefined4 uVar5;
-  int iVar6;
+  char cVar3;
+  int iVar4;
+  uint uVar5;
+  undefined4 uVar6;
+  int iVar7;
   undefined4 local_38;
   int local_34;
   int local_30;
@@ -21485,77 +21691,77 @@ void __thiscall sr::srWorld::vf57(srWorld *this)
   int local_c;
   
   List_UnlinkAll();
-  iVar6 = DAT_01279074;
+  iVar7 = DAT_01279074;
   local_30 = DAT_01279074 + 0x18c;
   local_34 = DAT_01279074;
   local_2c = 0;
   Cache_ReclaimStaleNodes();
-  iVar3 = Cache_FindNextEntry();
-  if (iVar3 != 0) {
+  iVar4 = Cache_FindNextEntry();
+  if (iVar4 != 0) {
     do {
       Pool_ReleaseNodes();
-      if (((*(uint *)(iVar3 + 0x28) >> 3 & 1) == 0) &&
-         (cVar1 = Tree_IsAncestorOf(DAT_019579e8), cVar1 != '\0')) {
-        uVar4 = *(uint *)(iVar3 + 0x1c) & 0xffff;
-        local_20 = (&g_HandleTable)[uVar4 * 2];
-        local_1c = (&g_HandleTable_check)[uVar4 * 2];
-        if (local_1c == *(int *)(iVar3 + 0x1c)) {
-          uVar5 = local_20;
+      if (((*(uint *)(iVar4 + 0x28) >> 3 & 1) == 0) &&
+         (cVar2 = Tree_IsAncestorOf(DAT_019579e8), cVar2 != '\0')) {
+        uVar5 = *(uint *)(iVar4 + 0x1c) & 0xffff;
+        local_20 = (&g_HandleTable)[uVar5 * 2];
+        local_1c = (&g_HandleTable_check)[uVar5 * 2];
+        if (local_1c == *(int *)(iVar4 + 0x1c)) {
+          uVar6 = local_20;
         }
         else {
-          uVar5 = 0;
+          uVar6 = 0;
         }
-        cVar1 = Anim_IsGroundedState(uVar5);
-        if ((cVar1 == '\0') || (*(char *)(iVar3 + 0x989) != '\0')) {
-          if (*(char *)(iVar3 + 0x988) == '\0') goto LAB_008fa2f0;
-          uVar4 = *(uint *)(iVar3 + 0x314) & 0xffff;
-          local_18 = (&g_HandleTable)[uVar4 * 2];
-          local_14 = (&g_HandleTable_check)[uVar4 * 2];
-          if ((local_14 == *(int *)(iVar3 + 0x314)) && (local_18 != 0)) {
-            uVar5 = HandleTable_ResolveE();
-            HandleTable_ResolvePtr(uVar5);
-            cVar2 = Obj_IsValueBelowThreshold(uVar5);
-            if (cVar2 == '\0') goto LAB_008fa2f0;
+        cVar2 = Anim_IsGroundedState(uVar6);
+        if ((cVar2 == '\0') || (*(char *)(iVar4 + 0x989) != '\0')) {
+          if (*(char *)(iVar4 + 0x988) == '\0') goto LAB_008fa2f0;
+          uVar5 = *(uint *)(iVar4 + 0x314) & 0xffff;
+          local_18 = (&g_HandleTable)[uVar5 * 2];
+          local_14 = (&g_HandleTable_check)[uVar5 * 2];
+          if ((local_14 == *(int *)(iVar4 + 0x314)) && (local_18 != 0)) {
+            uVar6 = HandleTable_ResolveE();
+            HandleTable_ResolvePtr(uVar6);
+            cVar3 = Obj_IsValueBelowThreshold(uVar6);
+            if (cVar3 == '\0') goto LAB_008fa2f0;
           }
         }
-        iVar6 = DAT_0127905c;
-        uVar4 = *(uint *)(iVar3 + 0xf90) & 0xffff;
-        local_10 = (int *)(&g_HandleTable)[uVar4 * 2];
-        local_c = (&g_HandleTable_check)[uVar4 * 2];
-        if ((((local_c != *(int *)(iVar3 + 0xf90)) || (local_10 == (int *)0x0)) ||
-            (cVar2 = (**(code **)(*local_10 + 0x80))(), cVar2 == '\0')) ||
-           ((*(char *)(iVar6 + 0x29b) == '\0' || (cVar1 != '\0')))) {
-          local_38 = *(undefined4 *)(iVar3 + 4);
-          iVar6 = *(int *)(this + 0x19c);
-          iVar3 = std::bad_alloc::ctor_dtor(iVar6,*(undefined4 *)(iVar6 + 4),&local_38);
+        iVar7 = DAT_0127905c;
+        uVar5 = *(uint *)(iVar4 + 0xf90) & 0xffff;
+        local_10 = (int *)(&g_HandleTable)[uVar5 * 2];
+        local_c = (&g_HandleTable_check)[uVar5 * 2];
+        if ((((local_c != *(int *)(iVar4 + 0xf90)) || (local_10 == (int *)0x0)) ||
+            (cVar3 = (**(code **)(*local_10 + 0x80))(), cVar3 == '\0')) ||
+           ((*(char *)(iVar7 + 0x29b) == '\0' || (cVar2 != '\0')))) {
+          local_38 = *(undefined4 *)(iVar4 + 4);
+          pvVar1 = (this->base).field_19c;
+          iVar7 = std::bad_alloc::ctor_dtor(pvVar1,*(undefined4 *)((int)pvVar1 + 4),&local_38);
           std::length_error::ctor_dtor(1);
-          *(int *)(iVar6 + 4) = iVar3;
-          **(int **)(iVar3 + 4) = iVar3;
+          *(int *)((int)pvVar1 + 4) = iVar7;
+          **(int **)(iVar7 + 4) = iVar7;
         }
       }
 LAB_008fa2f0:
-      iVar3 = Cache_FindNextEntry();
-    } while (iVar3 != 0);
-    iVar6 = local_34;
+      iVar4 = Cache_FindNextEntry();
+    } while (iVar4 != 0);
+    iVar7 = local_34;
   }
-  local_28 = iVar6 + 0x138;
+  local_28 = iVar7 + 0x138;
   local_24 = 0;
   Cache_ReclaimStaleNodes();
-  iVar6 = Cache_FindNextEntry();
-  while (iVar6 != 0) {
+  iVar7 = Cache_FindNextEntry();
+  while (iVar7 != 0) {
     Pool_ReleaseNodes();
-    cVar1 = Class_HasValidHandle44C();
-    if (cVar1 == '\0') {
-      cVar1 = Obj_GetFlag426();
-      if (cVar1 != '\0') {
+    cVar2 = Class_HasValidHandle44C();
+    if (cVar2 == '\0') {
+      cVar2 = Obj_GetFlag426();
+      if (cVar2 != '\0') {
         Actor_SetActiveFlag(0);
       }
-      cVar1 = Lookup_GetFlagByHandle();
-      if (cVar1 != '\0') {
+      cVar2 = Lookup_GetFlagByHandle();
+      if (cVar2 != '\0') {
         Obj_UpdateFlagFromTimer(1);
       }
     }
-    iVar6 = Cache_FindNextEntry();
+    iVar7 = Cache_FindNextEntry();
   }
   return;
 }
@@ -21659,7 +21865,7 @@ int * __thiscall sr::srWorld::vf52(srWorld *this,int *param_2,undefined4 param_3
   if (cVar3 == '\0') {
     cVar3 = Tree_IsAncestorOf(DAT_01957c64);
     if (cVar3 == '\0') {
-      local_70 = (int *)gaia::gaiaWorld::vf52((gaiaWorld *)this,param_2,param_3);
+      local_70 = (int *)gaia::gaiaWorld::vf52(&this->base,param_2,param_3);
     }
     else {
       Mat3_SetFromEulerAngles(param_2 + 10);
@@ -21767,9 +21973,9 @@ void __thiscall sr::srWorld::vf5A(srWorld *this)
           iStack_60 = 0;
         }
         if ((*(int *)(iStack_60 + 0x448) != 1) && (*(int *)(iStack_60 + 0x448) != 0x11)) {
-          piVar6 = (int *)(&g_HandleTable)[(*(uint *)(this + 0x9c) & 0xffff) * 2];
-          if ((&g_HandleTable_check)[(*(uint *)(this + 0x9c) & 0xffff) * 2] != *(int *)(this + 0x9c)
-             ) {
+          uVar4 = *(uint *)&(this->base).base.field_0x9c & 0xffff;
+          piVar6 = (int *)(&g_HandleTable)[uVar4 * 2];
+          if ((&g_HandleTable_check)[uVar4 * 2] != *(int *)&(this->base).base.field_0x9c) {
             piVar6 = (int *)0x0;
           }
           uStack_40 = *(undefined4 *)(iStack_60 + 0xb4);
@@ -21839,16 +22045,16 @@ undefined4 __thiscall sr::srWorld::vf53(srWorld *this,undefined4 param_2,undefin
   ExceptionList = &local_c;
   cVar1 = Tree_IsAncestorOf(DAT_01959530);
   if (cVar1 == '\0') {
-    uVar2 = gaia::gaiaWorld::vf53((gaiaWorld *)this,param_2,param_3);
+    uVar2 = gaia::gaiaWorld::vf53(&this->base,param_2,param_3);
     ExceptionList = local_c;
     return uVar2;
   }
   uVar2 = srEmitter::ctor_dtor();
   Obj_CopyFromRecord(param_2);
-  EnterCriticalSection((LPCRITICAL_SECTION)(this + 0x1c8));
+  EnterCriticalSection((LPCRITICAL_SECTION)this->critical_section);
   local_4 = 0;
   List_InsertAfterB(uVar2);
-  LeaveCriticalSection((LPCRITICAL_SECTION)(this + 0x1c8));
+  LeaveCriticalSection((LPCRITICAL_SECTION)this->critical_section);
   ExceptionList = local_c;
   return uVar2;
 }
@@ -21881,7 +22087,7 @@ srWorld * __thiscall sr::srWorld::ctor_dtor(srWorld *this,undefined4 param_2)
 
 {
   uint uVar1;
-  undefined4 uVar2;
+  void *pvVar2;
   undefined1 auStack_e [2];
   void *local_c;
   undefined1 *puStack_8;
@@ -21892,14 +22098,14 @@ srWorld * __thiscall sr::srWorld::ctor_dtor(srWorld *this,undefined4 param_2)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -10);
   ExceptionList = &local_c;
-  gaia::gaiaWorld::ctor_dtor((gaiaWorld *)this,param_2);
+  gaia::gaiaWorld::ctor_dtor(&this->base,param_2);
   local_4 = 0;
-  *(undefined ***)this = vftable;
-  uVar2 = std::bad_alloc::ctor_dtor(uVar1);
-  *(undefined4 *)(this + 0x1bc) = uVar2;
-  *(undefined4 *)(this + 0x1c0) = 0;
-  *(undefined4 *)(this + 0x1c4) = 0xffffffff;
-  InitializeCriticalSection((LPCRITICAL_SECTION)(this + 0x1c8));
+  *(undefined ***)&(this->base).base = vftable;
+  pvVar2 = (void *)std::bad_alloc::ctor_dtor(uVar1);
+  this->field_1bc = pvVar2;
+  this->field_1c0 = 0;
+  this->field_1c4 = -1;
+  InitializeCriticalSection((LPCRITICAL_SECTION)this->critical_section);
   ExceptionList = local_c;
   return this;
 }
@@ -21921,15 +22127,15 @@ void __thiscall sr::srWorld::ctor_dtor(srWorld *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_16 + -10);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  *(undefined ***)&(this->base).base = vftable;
   local_4 = 1;
   World_UpdateAndDrainEntries(uVar1);
   CS_CallUnderLockB();
   local_4 = local_4 & 0xffffff00;
-  DeleteCriticalSection((LPCRITICAL_SECTION)(this + 0x1c8));
+  DeleteCriticalSection((LPCRITICAL_SECTION)this->critical_section);
   Node_UnlinkAndDelete();
   local_4 = 0xffffffff;
-  gaia::gaiaWorld::ctor_dtor((gaiaWorld *)this);
+  gaia::gaiaWorld::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -22087,40 +22293,41 @@ sr::HardcodedProfileList::vf01
   int *piVar1;
   int iVar2;
   undefined4 uVar3;
-  int iVar4;
+  void *pvVar4;
   uint uVar5;
   uint uVar6;
+  int iVar7;
   
   iVar2 = param_4;
-  iVar4 = param_4;
+  iVar7 = param_4;
   uVar3 = Table_FindIndexBinary(param_3,DAT_0195a128);
-  Stub_NoOp_46d8a0(param_2,uVar3,iVar4);
+  Stub_NoOp_46d8a0(param_2,uVar3,iVar7);
   if (*(int *)(iVar2 + 0xc) < 1) {
     (**(code **)(*param_2 + 0x18))(&param_4,4);
-    if (param_2 != *(int **)(this + 0x10)) {
+    if (param_2 != (int *)this->item_count) {
       if ((int)param_2 < 1) {
-        Mem_FreeOrRelease(*(undefined4 *)(this + 0xc),DAT_011e86d8);
-        *(undefined4 *)(this + 0xc) = 0;
+        Mem_FreeOrRelease(this->items,DAT_011e86d8);
+        this->items = (void *)0x0;
       }
       else {
-        iVar4 = std::bad_alloc::ctor_dtor
-                          (-(uint)((int)(ZEXT48(param_2) * 4 >> 0x20) != 0) |
-                           (uint)(ZEXT48(param_2) * 4),&DAT_011e86e0);
-        if (*(int *)(this + 0xc) != 0) {
-          piVar1 = *(int **)(this + 0x10);
-          if ((int)param_2 < (int)*(int **)(this + 0x10)) {
+        pvVar4 = (void *)std::bad_alloc::ctor_dtor
+                                   (-(uint)((int)(ZEXT48(param_2) * 4 >> 0x20) != 0) |
+                                    (uint)(ZEXT48(param_2) * 4),&DAT_011e86e0);
+        if (this->items != (void *)0x0) {
+          piVar1 = (int *)this->item_count;
+          if ((int)param_2 < this->item_count) {
             piVar1 = param_2;
           }
           while (piVar1 != (int *)0x0) {
-            *(undefined4 *)(iVar4 + ((int)piVar1 + -1) * 4) =
-                 *(undefined4 *)(*(int *)(this + 0xc) + -4 + (int)piVar1 * 4);
+            *(undefined4 *)((int)pvVar4 + ((int)piVar1 + -1) * 4) =
+                 *(undefined4 *)((int)this->items + (int)piVar1 * 4 + -4);
             piVar1 = (int *)((int)piVar1 + -1);
           }
-          Mem_FreeOrRelease(*(undefined4 *)(this + 0xc),DAT_011e86d8);
+          Mem_FreeOrRelease(this->items,DAT_011e86d8);
         }
-        *(int *)(this + 0xc) = iVar4;
+        this->items = pvVar4;
       }
-      *(int **)(this + 0x10) = param_2;
+      this->item_count = (int)param_2;
     }
     if (0 < (int)param_2) {
       uVar6 = 0;
@@ -22131,7 +22338,7 @@ sr::HardcodedProfileList::vf01
         }
         uVar5 = uVar6 & 0xffff;
         uVar6 = uVar6 + 1;
-        *(undefined4 *)(*(int *)(this + 0xc) + uVar5 * 4) = uVar3;
+        *(undefined4 *)((int)this->items + uVar5 * 4) = uVar3;
       } while ((int)(uVar6 & 0xffff) < (int)param_2);
     }
   }
@@ -22152,7 +22359,7 @@ void __thiscall sr::HardcodedProfileList::vf02(HardcodedProfileList *this,int *p
   iVar1 = param_3;
   Serialize_WriteSizeWord(param_2,param_3);
   if (*(int *)(iVar1 + 0xc) < 1) {
-    param_3 = *(int *)(this + 0x10);
+    param_3 = this->item_count;
     (**(code **)(*param_2 + 0x1c))(&param_3,4);
     uVar2 = 0;
     if (unaff_retaddr != 0) {
@@ -22187,18 +22394,18 @@ void __thiscall sr::HardcodedProfileList::ctor_dtor(HardcodedProfileList *this)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -0xe);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
-  iVar1 = *(int *)(this + 0x10);
+  (this->base).vftable = vftable;
+  iVar1 = this->item_count;
   iVar3 = 0;
   local_4 = 1;
   if (0 < iVar1) {
     do {
-      (**(code **)(**(int **)(*(int *)(this + 0xc) + iVar3 * 4) + 0x1c))(uVar2);
+      (**(code **)(**(int **)((int)this->items + iVar3 * 4) + 0x1c))(uVar2);
       iVar3 = iVar3 + 1;
     } while (iVar3 < iVar1);
   }
-  if (*(int *)(this + 0xc) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0xc),DAT_011e86d8);
+  if (this->items != (void *)0x0) {
+    Mem_FreeOrRelease(this->items,DAT_011e86d8);
   }
   local_4 = 0xffffffff;
   Pool_ReleaseSlotLocked();
@@ -22240,8 +22447,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01268cf0,0x11,0x13a,1,&DAT_00f5e1f4);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_008fb130;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_008fb130;
   DAT_0195a128 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -22305,17 +22512,17 @@ botPlayer * __thiscall sr::botPlayer::ctor_dtor(botPlayer *this,undefined4 param
 
 {
   std::bad_alloc::ctor_dtor(param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x548) = 0;
-  *(undefined4 *)(this + 0x54c) = 0;
-  *(undefined4 *)(this + 0x550) = 0;
-  *(undefined4 *)(this + 0x554) = 0;
-  *(undefined4 *)(this + 0x558) = 0;
-  *(undefined4 *)(this + 0x55c) = 0;
-  this[0x560] = (botPlayer)0x0;
-  this[0x561] = (botPlayer)0x0;
-  this[0x562] = (botPlayer)0x0;
-  this[0x563] = (botPlayer)0x0;
+  (this->base).base.base.vftable = vftable;
+  this->field_548[0] = 0;
+  this->field_548[1] = 0;
+  this->field_548[2] = 0;
+  this->field_548[3] = 0;
+  this->field_548[4] = 0;
+  this->field_548[5] = 0;
+  this->field_560 = 0;
+  this->field_561 = 0;
+  this->field_562 = 0;
+  this->field_563 = 0;
   return this;
 }
 
@@ -22326,7 +22533,7 @@ botPlayer * __thiscall sr::botPlayer::ctor_dtor(botPlayer *this,undefined4 param
 botPlayer * __thiscall sr::botPlayer::vf00(botPlayer *this,byte param_2)
 
 {
-  *(undefined ***)this = vftable;
+  (this->base).base.base.vftable = vftable;
   Generic::Obfuscated::ctor_dtor();
   if ((param_2 & 1) != 0) {
     Mem_FreeOrRelease(this,DAT_011e86d8);
@@ -22345,7 +22552,7 @@ sr::botPlayer::vf01(botPlayer *this,undefined4 param_2,undefined4 param_3,undefi
   undefined4 uVar1;
   
   uVar1 = Table_FindIndexBinary(param_3,DAT_0195a12c);
-  srPlayer::vf01((srPlayer *)this,param_2,uVar1,param_4);
+  srPlayer::vf01(&this->base,param_2,uVar1,param_4);
   return;
 }
 
@@ -22374,15 +22581,15 @@ void Obj_SetPairAndNotify(int param_1,int param_2)
 
 // 008fb410  sr::botPlayer::vf1C
 
-void __thiscall sr::botPlayer::vf1C(botPlayer *this,undefined4 *param_2)
+void __thiscall sr::botPlayer::vf1C(botPlayer *this,uint *param_2)
 
 {
-  *(undefined4 *)(this + 0x548) = *param_2;
-  *(undefined4 *)(this + 0x54c) = param_2[1];
-  *(undefined4 *)(this + 0x550) = param_2[2];
-  *(undefined4 *)(this + 0x554) = param_2[3];
-  *(undefined4 *)(this + 0x558) = param_2[4];
-  *(undefined4 *)(this + 0x55c) = param_2[5];
+  this->field_548[0] = *param_2;
+  this->field_548[1] = param_2[1];
+  this->field_548[2] = param_2[2];
+  this->field_548[3] = param_2[3];
+  this->field_548[4] = param_2[4];
+  this->field_548[5] = param_2[5];
   return;
 }
 
@@ -22420,8 +22627,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_019541c4,0x11,0x207,0,&DAT_00f5e268);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined4 *)(pCVar1 + 0x20) = 0;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = (void *)0x0;
   DAT_0195a12c = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -22440,25 +22647,27 @@ void std::bad_alloc::ctor_dtor(void)
 void __thiscall sr::botPlayer::vf2B(botPlayer *this,int param_2,undefined4 param_3)
 
 {
-  int iVar1;
-  int *piVar2;
-  undefined4 uVar3;
+  uint *puVar1;
+  int iVar2;
+  int *piVar3;
+  undefined4 uVar4;
   
-  srPlayer::vf2B((srPlayer *)this,param_2,param_3);
-  *(undefined4 *)(this + 0x558) = *(undefined4 *)(param_2 + 0x20);
-  *(undefined4 *)(this + 0x55c) = *(undefined4 *)(param_2 + 0x24);
+  srPlayer::vf2B(&this->base,param_2,param_3);
+  this->field_548[4] = *(uint *)(param_2 + 0x20);
+  this->field_548[5] = *(uint *)(param_2 + 0x24);
   if (*(char *)(DAT_01279074 + 0x10d) != '\0') {
-    iVar1 = Table_GetValueByWordKey2();
-    if (iVar1 == 0) {
-      *(undefined4 *)(this + 0x118) = 0;
+    iVar2 = Table_GetValueByWordKey2();
+    puVar1 = &(this->base).base.field_118;
+    if (iVar2 == 0) {
+      *puVar1 = 0;
     }
     else {
-      *(undefined4 *)(this + 0x118) = *(undefined4 *)(iVar1 + 4);
+      *puVar1 = *(uint *)(iVar2 + 4);
     }
-    if (this[0x560] == (botPlayer)0x0) {
-      piVar2 = (int *)List_FindByVtableKey(this + 0x128);
-      uVar3 = Table_GetValueByWordKey2();
-      (**(code **)(*piVar2 + 0x13c))(uVar3);
+    if (this->field_560 == 0) {
+      piVar3 = (int *)List_FindByVtableKey(&(this->base).base.field_128);
+      uVar4 = Table_GetValueByWordKey2();
+      (**(code **)(*piVar3 + 0x13c))(uVar4);
     }
   }
   return;
@@ -22473,7 +22682,8 @@ void __thiscall sr::botPlayer::vf2C(botPlayer *this,int param_2)
 {
   int *piVar1;
   uint uVar2;
-  LONG LVar3;
+  uint uVar3;
+  LONG LVar4;
   undefined1 auStack_12 [6];
   void *local_c;
   undefined1 *puStack_8;
@@ -22484,20 +22694,21 @@ void __thiscall sr::botPlayer::vf2C(botPlayer *this,int param_2)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_12 + -0xe);
   ExceptionList = &local_c;
-  srPlayer::vf2C((srPlayer *)this,param_2);
-  piVar1 = (int *)(&g_HandleTable)[(*(uint *)(this + 0x118) & 0xffff) * 2];
-  if (((&g_HandleTable_check)[(*(uint *)(this + 0x118) & 0xffff) * 2] == *(int *)(this + 0x118)) &&
-     (piVar1 != (int *)0x0)) {
+  srPlayer::vf2C(&this->base,param_2);
+  uVar3 = (this->base).base.field_118 & 0xffff;
+  piVar1 = (int *)(&g_HandleTable)[uVar3 * 2];
+  if (((&g_HandleTable_check)[uVar3 * 2] == (this->base).base.field_118) && (piVar1 != (int *)0x0))
+  {
     (**(code **)(*piVar1 + 0xd4))(uVar2);
     WString_Assign(&DAT_00f0d35c);
     uStack_4 = 0;
     Obj_ReplaceRefField(piVar1,&param_2);
-    if ((param_2 != 0) && (LVar3 = InterlockedDecrement((LONG *)(param_2 + -4)), LVar3 == 0)) {
+    if ((param_2 != 0) && (LVar4 = InterlockedDecrement((LONG *)(param_2 + -4)), LVar4 == 0)) {
       Mem_FreeOrRelease(param_2 + -4,DAT_011e86d8);
     }
-    *(undefined4 *)(this + 0x118) = 0;
+    (this->base).base.field_118 = 0;
   }
-  this[0x561] = (botPlayer)0x0;
+  this->field_561 = 0;
   ExceptionList = local_c;
   return;
 }
@@ -22514,8 +22725,8 @@ void __thiscall sr::botPlayer::vf41(botPlayer *this)
   int iVar3;
   
   srPlayer::vf41();
-  if (this[0x563] != (botPlayer)0x0) {
-    this[0x563] = (botPlayer)0x0;
+  if (this->field_563 != 0) {
+    this->field_563 = 0;
     piVar1 = DAT_0127905c;
     iVar3 = HandleTable_ResolvePtr();
     if (iVar3 != 0) {
@@ -22526,9 +22737,9 @@ void __thiscall sr::botPlayer::vf41(botPlayer *this)
       (**(code **)(*piVar1 + 0xe4))(iVar3,this);
     }
   }
-  if (this[0x562] != (botPlayer)0x0) {
-    this[0x562] = (botPlayer)0x0;
-    this[0x563] = (botPlayer)0x1;
+  if (this->field_562 != 0) {
+    this->field_562 = 0;
+    this->field_563 = 1;
   }
   return;
 }
@@ -22572,7 +22783,7 @@ int * __thiscall sr::botPlayer::vf38(botPlayer *this,char param_2)
   local_1c = ExceptionList;
   ExceptionList = &local_1c;
   local_9c = 0;
-  if ((this[0x560] != (botPlayer)0x0) &&
+  if ((this->field_560 != 0) &&
      (iVar1 = Table_GetValueByWordKey2(DAT_01106d90 ^ (uint)(auStack_74 + -0x3c)), iVar1 != 0)) {
     piVar2 = (int *)Table_GetValueByWordKey2();
     (**(code **)(*piVar2 + 0x284))();
@@ -22585,7 +22796,7 @@ int * __thiscall sr::botPlayer::vf38(botPlayer *this,char param_2)
   WString_Assign(&DAT_00f0d35c);
   uStack_14 = 0;
   WString_Assign(&DAT_00f0d35c);
-  pPStack_98 = (PlayerIdentifier *)CONCAT31(pPStack_98._1_3_,this[0x560]);
+  pPStack_98 = (PlayerIdentifier *)CONCAT31(pPStack_98._1_3_,this->field_560);
   uStack_88 = 0x40490fdb;
   uStack_14 = CONCAT31(uStack_14._1_3_,1);
   uStack_8c = 0;
@@ -22594,8 +22805,9 @@ int * __thiscall sr::botPlayer::vf38(botPlayer *this,char param_2)
   uStack_7c = 0x40000000;
   uStack_78 = 0;
   piVar2 = (int *)Connect_SendMessageOpts
-                            (this + 0x548,&uStack_80,&uStack_8c,this[0x560] == (botPlayer)0x0,
-                             this + 0x128,1,this + 0x550,0,&uStack_a4,&local_a0,pPStack_98);
+                            (this->field_548,&uStack_80,&uStack_8c,this->field_560 == 0,
+                             &(this->base).base.field_128,1,this->field_548 + 2,0,&uStack_a4,
+                             &local_a0,pPStack_98);
   if ((uStack_a4 != 0) && (LVar3 = InterlockedDecrement((LONG *)(uStack_a4 + -4)), LVar3 == 0)) {
     Mem_FreeOrRelease(uStack_a4 + -4,DAT_011e86d8);
   }
@@ -22611,20 +22823,20 @@ int * __thiscall sr::botPlayer::vf38(botPlayer *this,char param_2)
   else {
     piVar6 = (int *)0x0;
   }
-  piVar6[0xb8] = *(int *)(this + 4);
+  piVar6[0xb8] = *(int *)&(this->base).base.base.field_0x4;
   if (local_9c != 0) {
     (**(code **)(*piVar6 + 0x1a0))(local_9c);
     (**(code **)(*local_a0 + 0x13c))(piVar6);
   }
-  *(int *)(this + 0x550) = piVar6[0xd6];
-  *(int *)(this + 0x554) = piVar6[0xd7];
+  this->field_548[2] = piVar6[0xd6];
+  this->field_548[3] = piVar6[0xd7];
   if (param_2 != '\0') {
-    this[0x562] = (botPlayer)0x1;
+    this->field_562 = 1;
     piVar6 = DAT_0127905c;
-    (**(code **)(*piVar2 + 0xf0))(this + 0x128);
+    (**(code **)(*piVar2 + 0xf0))(&(this->base).base.field_128);
     local_9c = *piVar6;
     uVar4 = (**(code **)(*piVar2 + 300))(&uStack_78,auStack_60,0);
-    (**(code **)(local_9c + 0x110))(this + 0x128,uVar4);
+    (**(code **)(local_9c + 0x110))(&(this->base).base.field_128,uVar4);
     Mat3_SetFromEulerAngles(auStack_74);
     uStack_44 = uStack_8c;
     uStack_40 = uStack_88;
@@ -22686,14 +22898,17 @@ void Body_UpdateFromSource(void)
 
 // 008fbbd0  sr::botPlayer::vf30
 
-botPlayer * __thiscall sr::botPlayer::vf30(botPlayer *this)
+uint * __thiscall sr::botPlayer::vf30(botPlayer *this)
 
 {
-  if (((&g_HandleTable_check)[(*(uint *)(this + 0x11c) & 0xffff) * 2] == *(int *)(this + 0x11c)) &&
-     ((&g_HandleTable)[(*(uint *)(this + 0x11c) & 0xffff) * 2] != 0)) {
-    return (botPlayer *)((&g_HandleTable)[(*(uint *)(this + 0x11c) & 0xffff) * 2] + 0x20);
+  uint uVar1;
+  
+  uVar1 = (this->base).base.field_11c & 0xffff;
+  if (((&g_HandleTable_check)[uVar1 * 2] == (this->base).base.field_11c) &&
+     ((&g_HandleTable)[uVar1 * 2] != 0)) {
+    return (uint *)((&g_HandleTable)[uVar1 * 2] + 0x20);
   }
-  return this + 0x558;
+  return this->field_548 + 4;
 }
 
 
@@ -22703,11 +22918,11 @@ botPlayer * __thiscall sr::botPlayer::vf30(botPlayer *this)
 void __thiscall sr::botPlayer::vf1B(botPlayer *this)
 
 {
-  undefined4 *puVar1;
+  uint *puVar1;
   undefined **local_c [3];
   
-  puVar1 = (undefined4 *)Mem_AllocWithTlsHeap(0x18,DAT_011e86d8);
-  if (puVar1 == (undefined4 *)0x0) {
+  puVar1 = (uint *)Mem_AllocWithTlsHeap(0x18,DAT_011e86d8);
+  if (puVar1 == (uint *)0x0) {
     std::exception::exception((exception *)local_c,&PTR_s_bad_allocation_01105aa8,1);
     local_c[0] = std::bad_alloc::vftable;
                     /* WARNING: Subroutine does not return */
@@ -22719,12 +22934,12 @@ void __thiscall sr::botPlayer::vf1B(botPlayer *this)
   puVar1[3] = 0;
   puVar1[4] = 0;
   puVar1[5] = 0;
-  *puVar1 = *(undefined4 *)(this + 0x548);
-  puVar1[1] = *(undefined4 *)(this + 0x54c);
-  puVar1[2] = *(undefined4 *)(this + 0x550);
-  puVar1[3] = *(undefined4 *)(this + 0x554);
-  puVar1[4] = *(undefined4 *)(this + 0x558);
-  puVar1[5] = *(undefined4 *)(this + 0x55c);
+  *puVar1 = this->field_548[0];
+  puVar1[1] = this->field_548[1];
+  puVar1[2] = this->field_548[2];
+  puVar1[3] = this->field_548[3];
+  puVar1[4] = this->field_548[4];
+  puVar1[5] = this->field_548[5];
   return;
 }
 
@@ -22775,9 +22990,7 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(undefined4 param_1,int param_
   undefined4 unaff_EBP;
   undefined4 uStack_6648;
   undefined **ppuStack_6638;
-  int *local_6634;
-  int iStack_6630;
-  int iStack_662c;
+  ParamErrorBase local_6634 [12];
   uint uStack_20;
   void *pvStack_1c;
   undefined4 uStack_14;
@@ -22790,9 +23003,9 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(undefined4 param_1,int param_
   puStack_8 = &LAB_00e66c84;
   local_c = ExceptionList;
   local_10 = DAT_01106d90 ^ (uint)&ppuStack_6638;
-  uStack_6648 = DAT_01106d90 ^ (int)register0x00000010 - 0x6644U;
+  uStack_6648 = DAT_01106d90 ^ (uint)((int)local_6634[-1].slots_838 + 2);
   ExceptionList = &local_c;
-  local_6634 = param_3;
+  local_6634[0].vftable = param_3;
   pbVar2 = (botPlayer *)std::bad_alloc::ctor_dtor(0x568,4);
   if (pbVar2 == (botPlayer *)0x0) {
     piVar3 = (int *)0x0;
@@ -22810,10 +23023,10 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(undefined4 param_1,int param_
   piVar3[0x17] = piVar4[1];
   *(undefined1 *)(piVar3 + 5) = 0;
   (**(code **)(*piVar3 + 0xb8))(param_3);
-  local_6634 = (int *)*param_3;
-  iStack_6630 = param_3[1];
-  piVar3[0x152] = (int)local_6634;
-  piVar3[0x153] = iStack_6630;
+  local_6634[0].vftable = (void *)*param_3;
+  local_6634[0].field_04 = (void *)param_3[1];
+  piVar3[0x152] = (int)local_6634[0].vftable;
+  piVar3[0x153] = (int)local_6634[0].field_04;
   (**(code **)(*piVar3 + 0xbc))(&DAT_01277b08);
   piVar4 = DAT_0195a140;
   if (DAT_0195a140 == (int *)0x0) {
@@ -22843,10 +23056,10 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(undefined4 param_1,int param_
   pcVar1 = *(code **)(*piVar3 + 0x5c);
   piVar3[0x4a] = (int)param_3;
   (*pcVar1)(0);
-  ctor_dtor((ParamErrorBase *)&local_6634);
+  ctor_dtor(local_6634);
   local_10 = 2;
-  (**(code **)(*piVar3 + 0xc))(&local_6634);
-  if (0 < iStack_662c) {
+  (**(code **)(*piVar3 + 0xc))(local_6634);
+  if (0 < local_6634[0].field_08) {
     Stub_ReturnVoid();
     iVar5 = Stub_ReturnZero_004811c0(L"failed load or save, check spew log");
     if (iVar5 != 0) {
@@ -22857,10 +23070,11 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(undefined4 param_1,int param_
   }
   uStack_14 = 0xffffffff;
   ppuStack_6638 = vftable;
-  if (local_6634 != (int *)0x0) {
-    piVar3 = local_6634 + -1;
-    _eh_vector_destructor_iterator_(local_6634,4,local_6634[-1],StrBuf_Release);
-    Mem_FreeOrRelease(piVar3,DAT_011e86d8);
+  if (local_6634[0].vftable != (void *)0x0) {
+    iVar5 = (int)local_6634[0].vftable + -4;
+    _eh_vector_destructor_iterator_
+              (local_6634[0].vftable,4,*(int *)((int)local_6634[0].vftable + -4),StrBuf_Release);
+    Mem_FreeOrRelease(iVar5,DAT_011e86d8);
   }
   ExceptionList = pvStack_1c;
   __security_check_cookie(uStack_20 ^ (uint)&uStack_6648);
@@ -22900,34 +23114,34 @@ void __thiscall sr::Difficulty::ctor_dtor(Difficulty *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.base.vftable = vftable;
   local_4 = 0;
-  (**(code **)(**(int **)(this + 0x24) + 0x1c))(uVar1);
-  (**(code **)(**(int **)(this + 0x28) + 0x1c))();
-  (**(code **)(**(int **)(this + 0x2c) + 0x1c))();
-  (**(code **)(**(int **)(this + 0x30) + 0x1c))();
-  (**(code **)(**(int **)(this + 0x34) + 0x1c))();
-  (**(code **)(**(int **)(this + 0x38) + 0x1c))();
-  (**(code **)(**(int **)(this + 0x3c) + 0x1c))();
-  (**(code **)(**(int **)(this + 0x40) + 0x1c))();
-  (**(code **)(**(int **)(this + 0x44) + 0x1c))();
-  (**(code **)(**(int **)(this + 0x48) + 0x1c))();
-  (**(code **)(**(int **)(this + 0x4c) + 0x1c))();
-  (**(code **)(**(int **)(this + 0x50) + 0x1c))();
-  (**(code **)(**(int **)(this + 0x54) + 0x1c))();
-  (**(code **)(**(int **)(this + 0x58) + 0x1c))();
-  (**(code **)(**(int **)(this + 0x5c) + 0x1c))();
-  (**(code **)(**(int **)(this + 0x60) + 0x1c))();
-  (**(code **)(**(int **)(this + 100) + 0x1c))();
-  (**(code **)(**(int **)(this + 0x68) + 0x1c))();
-  (**(code **)(**(int **)(this + 0x6c) + 0x1c))();
-  (**(code **)(**(int **)(this + 0x70) + 0x1c))();
-  (**(code **)(**(int **)(this + 0x74) + 0x1c))();
-  (**(code **)(**(int **)(this + 0x78) + 0x1c))();
-  (**(code **)(**(int **)(this + 0x7c) + 0x1c))();
-  (**(code **)(**(int **)(this + 0x80) + 0x1c))();
+  (**(code **)(*(int *)this->field_24 + 0x1c))(uVar1);
+  (**(code **)(*(int *)this->field_28 + 0x1c))();
+  (**(code **)(*(int *)this->field_2c + 0x1c))();
+  (**(code **)(*(int *)this->field_30 + 0x1c))();
+  (**(code **)(*(int *)this->field_34 + 0x1c))();
+  (**(code **)(*(int *)this->field_38 + 0x1c))();
+  (**(code **)(*(int *)this->field_3c + 0x1c))();
+  (**(code **)(*(int *)this->field_40 + 0x1c))();
+  (**(code **)(*(int *)this->field_44 + 0x1c))();
+  (**(code **)(*(int *)this->field_48 + 0x1c))();
+  (**(code **)(*(int *)this->field_4c + 0x1c))();
+  (**(code **)(*(int *)this->field_50 + 0x1c))();
+  (**(code **)(*(int *)this->field_54 + 0x1c))();
+  (**(code **)(*(int *)this->field_58 + 0x1c))();
+  (**(code **)(*(int *)this->field_5c + 0x1c))();
+  (**(code **)(*(int *)this->field_60 + 0x1c))();
+  (**(code **)(*(int *)this->field_64 + 0x1c))();
+  (**(code **)(*(int *)this->field_68 + 0x1c))();
+  (**(code **)(*(int *)this->field_6c + 0x1c))();
+  (**(code **)(*(int *)this->field_70 + 0x1c))();
+  (**(code **)(*(int *)this->field_74 + 0x1c))();
+  (**(code **)(*(int *)this->field_78 + 0x1c))();
+  (**(code **)(*(int *)this->field_7c + 0x1c))();
+  (**(code **)(*(int *)this->field_80 + 0x1c))();
   local_4 = 0xffffffff;
-  gaia::Difficulty::ctor_dtor((Difficulty *)this);
+  gaia::Difficulty::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -23040,109 +23254,110 @@ void __thiscall sr::Difficulty::vf01(Difficulty *this,undefined4 param_2,uint *p
 
 {
   undefined4 uVar1;
-  int iVar2;
+  void *pvVar2;
+  int iVar3;
   
-  iVar2 = param_4;
+  iVar3 = param_4;
   uVar1 = Table_FindIndexBinary(param_3,DAT_0195a144);
-  gaia::Difficulty::vf01((Difficulty *)this,param_2,uVar1,iVar2);
+  gaia::Difficulty::vf01(&this->base,param_2,uVar1,iVar3);
   if (*(int *)(param_4 + 0xc) < 1) {
-    uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
-    *(undefined4 *)(this + 0x24) = uVar1;
-    uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
-    *(undefined4 *)(this + 0x28) = uVar1;
-    uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
-    *(undefined4 *)(this + 0x2c) = uVar1;
-    uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
-    *(undefined4 *)(this + 0x30) = uVar1;
-    uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
-    *(undefined4 *)(this + 0x34) = uVar1;
-    uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
-    *(undefined4 *)(this + 0x38) = uVar1;
-    uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
-    *(undefined4 *)(this + 0x3c) = uVar1;
+    pvVar2 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
+    this->field_24 = pvVar2;
+    pvVar2 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
+    this->field_28 = pvVar2;
+    pvVar2 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
+    this->field_2c = pvVar2;
+    pvVar2 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
+    this->field_30 = pvVar2;
+    pvVar2 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
+    this->field_34 = pvVar2;
+    pvVar2 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
+    this->field_38 = pvVar2;
+    pvVar2 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
+    this->field_3c = pvVar2;
     if ((*param_3 & 0xfff00000) < 0x200000) {
-      uVar1 = Adept::DifficultyEntry::ctor_dtor();
-      *(undefined4 *)(this + 0x40) = uVar1;
-      uVar1 = Adept::DifficultyEntry::ctor_dtor();
-      *(undefined4 *)(this + 0x44) = uVar1;
-      uVar1 = Adept::DifficultyEntry::ctor_dtor();
+      pvVar2 = (void *)Adept::DifficultyEntry::ctor_dtor();
+      this->field_40 = pvVar2;
+      pvVar2 = (void *)Adept::DifficultyEntry::ctor_dtor();
+      this->field_44 = pvVar2;
+      pvVar2 = (void *)Adept::DifficultyEntry::ctor_dtor();
     }
     else {
-      uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
-      *(undefined4 *)(this + 0x40) = uVar1;
-      uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
-      *(undefined4 *)(this + 0x44) = uVar1;
-      uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
+      pvVar2 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
+      this->field_40 = pvVar2;
+      pvVar2 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
+      this->field_44 = pvVar2;
+      pvVar2 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
     }
-    *(undefined4 *)(this + 0x48) = uVar1;
+    this->field_48 = pvVar2;
     if ((*param_3 & 0xfff00000) < 0x300000) {
-      uVar1 = Adept::DifficultyEntry::ctor_dtor();
-      *(undefined4 *)(this + 0x4c) = uVar1;
-      uVar1 = Adept::DifficultyEntry::ctor_dtor();
+      pvVar2 = (void *)Adept::DifficultyEntry::ctor_dtor();
+      this->field_4c = pvVar2;
+      pvVar2 = (void *)Adept::DifficultyEntry::ctor_dtor();
     }
     else {
-      uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
-      *(undefined4 *)(this + 0x4c) = uVar1;
-      uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
+      pvVar2 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
+      this->field_4c = pvVar2;
+      pvVar2 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
     }
-    *(undefined4 *)(this + 0x50) = uVar1;
+    this->field_50 = pvVar2;
     if ((*param_3 & 0xfff00000) < 0x400000) {
-      uVar1 = Adept::DifficultyEntry::ctor_dtor();
-      *(undefined4 *)(this + 0x54) = uVar1;
-      uVar1 = Adept::DifficultyEntry::ctor_dtor();
-      *(undefined4 *)(this + 0x58) = uVar1;
-      uVar1 = Adept::DifficultyEntry::ctor_dtor();
-      *(undefined4 *)(this + 0x5c) = uVar1;
-      uVar1 = Adept::DifficultyEntry::ctor_dtor();
-      *(undefined4 *)(this + 0x60) = uVar1;
-      uVar1 = Adept::DifficultyEntry::ctor_dtor();
+      pvVar2 = (void *)Adept::DifficultyEntry::ctor_dtor();
+      this->field_54 = pvVar2;
+      pvVar2 = (void *)Adept::DifficultyEntry::ctor_dtor();
+      this->field_58 = pvVar2;
+      pvVar2 = (void *)Adept::DifficultyEntry::ctor_dtor();
+      this->field_5c = pvVar2;
+      pvVar2 = (void *)Adept::DifficultyEntry::ctor_dtor();
+      this->field_60 = pvVar2;
+      pvVar2 = (void *)Adept::DifficultyEntry::ctor_dtor();
     }
     else {
-      uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
-      *(undefined4 *)(this + 0x54) = uVar1;
-      uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
-      *(undefined4 *)(this + 0x58) = uVar1;
-      uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
-      *(undefined4 *)(this + 0x5c) = uVar1;
-      uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
-      *(undefined4 *)(this + 0x60) = uVar1;
-      uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
+      pvVar2 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
+      this->field_54 = pvVar2;
+      pvVar2 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
+      this->field_58 = pvVar2;
+      pvVar2 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
+      this->field_5c = pvVar2;
+      pvVar2 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
+      this->field_60 = pvVar2;
+      pvVar2 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
     }
-    *(undefined4 *)(this + 100) = uVar1;
+    this->field_64 = pvVar2;
     if ((*param_3 & 0xfff00000) < 0x600000) {
-      uVar1 = Adept::DifficultyEntry::ctor_dtor();
-      *(undefined4 *)(this + 0x68) = uVar1;
-      uVar1 = Adept::DifficultyEntry::ctor_dtor();
+      pvVar2 = (void *)Adept::DifficultyEntry::ctor_dtor();
+      this->field_68 = pvVar2;
+      pvVar2 = (void *)Adept::DifficultyEntry::ctor_dtor();
     }
     else {
-      uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
-      *(undefined4 *)(this + 0x68) = uVar1;
-      uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
+      pvVar2 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
+      this->field_68 = pvVar2;
+      pvVar2 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
     }
-    *(undefined4 *)(this + 0x6c) = uVar1;
+    this->field_6c = pvVar2;
     if (0x6fffff < (*param_3 & 0xfff00000)) {
-      uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
-      *(undefined4 *)(this + 0x70) = uVar1;
-      uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
-      *(undefined4 *)(this + 0x74) = uVar1;
-      uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
-      *(undefined4 *)(this + 0x78) = uVar1;
-      uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
-      *(undefined4 *)(this + 0x7c) = uVar1;
-      uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
-      *(undefined4 *)(this + 0x80) = uVar1;
+      pvVar2 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
+      this->field_70 = pvVar2;
+      pvVar2 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
+      this->field_74 = pvVar2;
+      pvVar2 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
+      this->field_78 = pvVar2;
+      pvVar2 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
+      this->field_7c = pvVar2;
+      pvVar2 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_0127964c);
+      this->field_80 = pvVar2;
       return;
     }
-    uVar1 = Adept::DifficultyEntry::ctor_dtor();
-    *(undefined4 *)(this + 0x70) = uVar1;
-    uVar1 = Adept::DifficultyEntry::ctor_dtor();
-    *(undefined4 *)(this + 0x74) = uVar1;
-    uVar1 = Adept::DifficultyEntry::ctor_dtor();
-    *(undefined4 *)(this + 0x78) = uVar1;
-    uVar1 = Adept::DifficultyEntry::ctor_dtor();
-    *(undefined4 *)(this + 0x7c) = uVar1;
-    uVar1 = Adept::DifficultyEntry::ctor_dtor();
-    *(undefined4 *)(this + 0x80) = uVar1;
+    pvVar2 = (void *)Adept::DifficultyEntry::ctor_dtor();
+    this->field_70 = pvVar2;
+    pvVar2 = (void *)Adept::DifficultyEntry::ctor_dtor();
+    this->field_74 = pvVar2;
+    pvVar2 = (void *)Adept::DifficultyEntry::ctor_dtor();
+    this->field_78 = pvVar2;
+    pvVar2 = (void *)Adept::DifficultyEntry::ctor_dtor();
+    this->field_7c = pvVar2;
+    pvVar2 = (void *)Adept::DifficultyEntry::ctor_dtor();
+    this->field_80 = pvVar2;
   }
   return;
 }
@@ -23154,7 +23369,7 @@ void __thiscall sr::Difficulty::vf01(Difficulty *this,undefined4 param_2,uint *p
 void __thiscall sr::Difficulty::vf02(Difficulty *this,undefined4 param_2,int param_3)
 
 {
-  gaia::Difficulty::vf02((Difficulty *)this,param_2,param_3);
+  gaia::Difficulty::vf02(&this->base,param_2,param_3);
   if (*(int *)(param_3 + 0xc) < 1) {
     Serialize_WriteRange(param_2,param_3);
     Serialize_WriteRange(param_2,param_3);
@@ -23218,8 +23433,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01279db8,0x11,0x177,7,&DAT_00f5e3f8);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_008fc3a0;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_008fc3a0;
   DAT_0195a144 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -23361,7 +23576,7 @@ undefined4 __thiscall sr::Difficulty::vf0F(Difficulty *this,undefined4 param_2,u
     *param_3 = 0x1c;
     return 0;
   }
-  uVar2 = gaia::Difficulty::vf0F((Difficulty *)this,param_2,param_3);
+  uVar2 = gaia::Difficulty::vf0F(&this->base,param_2,param_3);
   return uVar2;
 }
 
@@ -23681,14 +23896,14 @@ void __thiscall sr::HUDNavPoint::vf02(HUDNavPoint *this,int *param_2,int param_3
   undefined4 local_c;
   int iStack_4;
   
-  HUDElement::vf02((HUDElement *)this,param_2,param_3);
+  HUDElement::vf02(&this->base,param_2,param_3);
   if (*(int *)(param_3 + 0xc) < 1) {
     Serialize_WriteRange(param_2,param_3);
-    if (*(int *)(this + 0xc4) == 0) {
+    if (this->vec_c4_begin == (void *)0x0) {
       local_c = 0;
     }
     else {
-      local_c = *(int *)(this + 200) - *(int *)(this + 0xc4) >> 2;
+      local_c = (int)this->vec_c8_end - (int)this->vec_c4_begin >> 2;
     }
     (**(code **)(*param_2 + 0x1c))(&local_c,4);
     iVar2 = 0;
@@ -23696,7 +23911,7 @@ void __thiscall sr::HUDNavPoint::vf02(HUDNavPoint *this,int *param_2,int param_3
       do {
         local_c = iVar2;
         (**(code **)(*param_2 + 0x1c))(&local_c,4);
-        iVar1 = *(int *)(*(int *)(this + 0xc4) + iVar2 * 4);
+        iVar1 = *(int *)((int)this->vec_c4_begin + iVar2 * 4);
         (**(code **)(*param_2 + 0x1c))(iVar1,8);
         (**(code **)(*param_2 + 0x1c))(iVar1 + 8,8);
         iVar1 = 0;
@@ -23711,17 +23926,17 @@ void __thiscall sr::HUDNavPoint::vf02(HUDNavPoint *this,int *param_2,int param_3
       } while (iVar2 < unaff_EBP);
       param_3 = unaff_retaddr;
     }
-    (**(code **)(*param_2 + 0x1c))(this + 0xe0,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0xf0,4);
+    (**(code **)(*param_2 + 0x1c))(this->color_e0,0x10);
+    (**(code **)(*param_2 + 0x1c))(&this->field_f0,4);
     Serialize_WriteRange(param_2,param_3);
     Serialize_WriteRange(param_2,param_3);
     Serialize_WriteRange(param_2,param_3);
-    (**(code **)(*param_2 + 0x1c))(this + 0x100,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0x110,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0x120,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0x130,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x134,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x138,4);
+    (**(code **)(*param_2 + 0x1c))(this->field_100,0x10);
+    (**(code **)(*param_2 + 0x1c))(this->field_110,0x10);
+    (**(code **)(*param_2 + 0x1c))(this->field_120,0x10);
+    (**(code **)(*param_2 + 0x1c))(&this->field_130,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_134,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_138,4);
   }
   return;
 }
@@ -24918,8 +25133,8 @@ void __thiscall sr::HUDNavPoint::vf0F(HUDNavPoint *this)
   float fStack_1c;
   
   HUDElement::vf0F();
-  if ((this[0xc] != (HUDNavPoint)0x0) && (iVar2 = Table_LookupByHandle_C(), iVar2 != 0)) {
-    if (*(char *)(*(int *)(this + 0x18) + 0x464) == '\0') {
+  if (((this->base).flag_0c != false) && (iVar2 = Table_LookupByHandle_C(), iVar2 != 0)) {
+    if (*(char *)((int)(this->base).owner + 0x464) == '\0') {
       iVar2 = HandleTable_ResolvePtr();
     }
     else {
@@ -24928,9 +25143,9 @@ void __thiscall sr::HUDNavPoint::vf0F(HUDNavPoint *this)
     }
     if (iVar2 != 0) {
       FUN_008fe360();
-      _Dst = *(int **)(this + 0xb4);
+      _Dst = this->vec_b4_begin;
       dVar1 = *(double *)(DAT_0126deec + 0x30);
-      if (_Dst != *(int **)(this + 0xb8)) {
+      if (_Dst != this->vec_b8_end) {
         _Src = _Dst + 1;
         do {
           iVar2 = *_Dst;
@@ -24938,12 +25153,12 @@ void __thiscall sr::HUDNavPoint::vf0F(HUDNavPoint *this)
           if (((0.0 < *(double *)(iVar2 + 0x68)) && (dVar5 < dVar1)) ||
              ((*(char *)(iVar2 + 0x92) != '\0' && (iVar3 = Handle_ResolveSelfC(), iVar3 == 0)))) {
             StrRef_ClearAndFree(iVar2);
-            iVar2 = *(int *)(this + 0xb8) - (int)_Src >> 2;
+            iVar2 = (int)this->vec_b8_end - (int)_Src >> 2;
             if (0 < iVar2) {
               _DstSize = iVar2 * 4;
               memmove_s(_Dst,_DstSize,_Src,_DstSize);
             }
-            *(int *)(this + 0xb8) = *(int *)(this + 0xb8) + -4;
+            this->vec_b8_end = (void *)((int)this->vec_b8_end + -4);
           }
           else {
             if ((*(char *)(iVar2 + 0x93) == '\0') && (*(char *)(iVar2 + 0x94) == '\0')) {
@@ -24959,7 +25174,7 @@ void __thiscall sr::HUDNavPoint::vf0F(HUDNavPoint *this)
             _Dst = _Dst + 1;
             _Src = _Src + 1;
           }
-        } while (_Dst != *(int **)(this + 0xb8));
+        } while (_Dst != this->vec_b8_end);
       }
     }
   }
@@ -25131,63 +25346,63 @@ HUDNavPoint * __thiscall sr::HUDNavPoint::ctor_dtor(HUDNavPoint *this,undefined4
   puStack_8 = &LAB_00e66e36;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  HUDElement::ctor_dtor((HUDElement *)this,param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0xb4) = 0;
-  *(undefined4 *)(this + 0xb8) = 0;
-  *(undefined4 *)(this + 0xbc) = 0;
-  *(undefined4 *)(this + 0xc4) = 0;
-  *(undefined4 *)(this + 200) = 0;
-  *(undefined4 *)(this + 0xcc) = 0;
-  *(undefined4 *)(this + 0xd0) = 1;
+  HUDElement::ctor_dtor(&this->base,param_2);
+  (this->base).base.vftable = vftable;
+  this->vec_b4_begin = (void *)0x0;
+  this->vec_b8_end = (void *)0x0;
+  this->vec_bc_cap = (void *)0x0;
+  this->vec_c4_begin = (void *)0x0;
+  this->vec_c8_end = (void *)0x0;
+  this->vec_cc_cap = (void *)0x0;
+  this->field_d0 = 1;
   if ((_DAT_019420e0 & 1) == 0) {
     _DAT_019420e0 = _DAT_019420e0 | 1;
-    DAT_019420d0 = 0x3f800000;
-    DAT_019420d4 = 0;
-    DAT_019420d8 = 0;
-    DAT_019420dc = 0x3f800000;
+    DAT_019420d0 = 1.0;
+    DAT_019420d4 = 0.0;
+    DAT_019420d8 = 0.0;
+    DAT_019420dc = 1.0;
   }
-  *(undefined4 *)(this + 0xe0) = DAT_019420d0;
-  *(undefined4 *)(this + 0xe4) = DAT_019420d4;
-  *(undefined4 *)(this + 0xe8) = DAT_019420d8;
-  *(undefined4 *)(this + 0xec) = DAT_019420dc;
-  *(undefined4 *)(this + 0xf0) = 0;
-  *(undefined4 *)(this + 0x138) = 0x437a0000;
+  this->color_e0[0] = DAT_019420d0;
+  this->color_e0[1] = DAT_019420d4;
+  this->color_e0[2] = DAT_019420d8;
+  this->color_e0[3] = DAT_019420dc;
+  this->field_f0 = 0;
+  this->field_138 = 250.0;
   if ((_DAT_019420e0 & 1) == 0) {
     _DAT_019420e0 = _DAT_019420e0 | 1;
-    DAT_019420d0 = 0x3f800000;
-    DAT_019420d4 = 0;
-    DAT_019420d8 = 0;
-    DAT_019420dc = 0x3f800000;
+    DAT_019420d0 = 1.0;
+    DAT_019420d4 = 0.0;
+    DAT_019420d8 = 0.0;
+    DAT_019420dc = 1.0;
   }
-  *(undefined4 *)(this + 0x100) = DAT_019420d0;
-  *(undefined4 *)(this + 0x104) = DAT_019420d4;
-  *(undefined4 *)(this + 0x108) = DAT_019420d8;
-  *(undefined4 *)(this + 0x10c) = DAT_019420dc;
+  this->field_100[0] = DAT_019420d0;
+  this->field_100[1] = DAT_019420d4;
+  this->field_100[2] = DAT_019420d8;
+  this->field_100[3] = DAT_019420dc;
   if ((_DAT_0195a160 & 1) == 0) {
     _DAT_0195a160 = _DAT_0195a160 | 1;
-    DAT_0195a150 = 0;
-    DAT_0195a154 = 0;
-    DAT_0195a158 = 0x3f800000;
-    DAT_0195a15c = 0x3f800000;
+    DAT_0195a150 = 0.0;
+    DAT_0195a154 = 0.0;
+    DAT_0195a158 = 1.0;
+    DAT_0195a15c = 1.0;
   }
-  *(undefined4 *)(this + 0x110) = DAT_0195a150;
-  *(undefined4 *)(this + 0x114) = DAT_0195a154;
-  *(undefined4 *)(this + 0x118) = DAT_0195a158;
-  *(undefined4 *)(this + 0x11c) = DAT_0195a15c;
+  this->field_110[0] = DAT_0195a150;
+  this->field_110[1] = DAT_0195a154;
+  this->field_110[2] = DAT_0195a158;
+  this->field_110[3] = DAT_0195a15c;
   if ((_DAT_01279b00 & 1) == 0) {
     _DAT_01279b00 = _DAT_01279b00 | 1;
-    DAT_01279af0 = 0x3f800000;
-    DAT_01279af4 = 0x3f800000;
-    DAT_01279af8 = 0x3f800000;
-    DAT_01279afc = 0x3f800000;
+    DAT_01279af0 = 1.0;
+    DAT_01279af4 = 1.0;
+    DAT_01279af8 = 1.0;
+    DAT_01279afc = 1.0;
   }
-  *(undefined4 *)(this + 0x120) = DAT_01279af0;
-  *(undefined4 *)(this + 0x124) = DAT_01279af4;
-  *(undefined4 *)(this + 0x128) = DAT_01279af8;
-  *(undefined4 *)(this + 300) = DAT_01279afc;
-  *(undefined4 *)(this + 0x130) = 0x3f000000;
-  *(undefined4 *)(this + 0x134) = 0x40000000;
+  this->field_120[0] = DAT_01279af0;
+  this->field_120[1] = DAT_01279af4;
+  this->field_120[2] = DAT_01279af8;
+  this->field_120[3] = DAT_01279afc;
+  this->field_130 = 0.5;
+  this->field_134 = 2.0;
   ExceptionList = local_c;
   return this;
 }
@@ -25523,8 +25738,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01957930,0x11,0xc0,8,&DAT_00f5e8c0);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_009007b0;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_009007b0;
   DAT_0195a14c = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -25563,31 +25778,31 @@ void __thiscall sr::HUDNavPoint::ctor_dtor(HUDNavPoint *this)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStackY_b4 + 0x8c);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.vftable = vftable;
   local_4 = 2;
-  if (*(int **)(this + 0xd4) != (int *)0x0) {
-    (**(code **)(**(int **)(this + 0xd4) + 0x1c))(uVar2);
+  if (this->field_d4 != (int *)0x0) {
+    (**(code **)(*(int *)this->field_d4 + 0x1c))(uVar2);
   }
-  if (*(int **)(this + 0xf4) != (int *)0x0) {
-    (**(code **)(**(int **)(this + 0xf4) + 0x1c))();
+  if (this->field_f4 != (int *)0x0) {
+    (**(code **)(*(int *)this->field_f4 + 0x1c))();
   }
-  if (*(int **)(this + 0xf8) != (int *)0x0) {
-    (**(code **)(**(int **)(this + 0xf8) + 0x1c))();
+  if (this->field_f8 != (int *)0x0) {
+    (**(code **)(*(int *)this->field_f8 + 0x1c))();
   }
-  if (*(int **)(this + 0xfc) != (int *)0x0) {
-    (**(code **)(**(int **)(this + 0xfc) + 0x1c))();
+  if (this->field_fc != (int *)0x0) {
+    (**(code **)(*(int *)this->field_fc + 0x1c))();
   }
-  if (*(int *)(this + 0xc4) == 0) {
+  if (this->vec_c4_begin == (void *)0x0) {
     iStack_18 = 0;
   }
   else {
-    iStack_18 = *(int *)(this + 200) - *(int *)(this + 0xc4) >> 2;
+    iStack_18 = (int)this->vec_c8_end - (int)this->vec_c4_begin >> 2;
   }
   iStack_14 = 0;
   if (0 < iStack_18) {
     do {
       iVar6 = 0;
-      iVar1 = *(int *)(*(int *)(this + 0xc4) + iStack_14 * 4);
+      iVar1 = *(int *)((int)this->vec_c4_begin + iStack_14 * 4);
       if (*(int *)(iVar1 + 0x14) == 0) {
         iVar4 = 0;
       }
@@ -25612,11 +25827,11 @@ void __thiscall sr::HUDNavPoint::ctor_dtor(HUDNavPoint *this)
       iStack_14 = iStack_14 + 1;
     } while (iStack_14 < iStack_18);
   }
-  if (*(int *)(this + 0xc4) != *(int *)(this + 200)) {
-    *(int *)(this + 200) = *(int *)(this + 0xc4);
+  if (this->vec_c4_begin != this->vec_c8_end) {
+    this->vec_c8_end = this->vec_c4_begin;
   }
-  piVar5 = *(int **)(this + 0xb4);
-  if (piVar5 != *(int **)(this + 0xb8)) {
+  piVar5 = this->vec_b4_begin;
+  if (piVar5 != this->vec_b8_end) {
     do {
       iVar1 = *piVar5;
       *(undefined4 *)(iVar1 + 8) = 0;
@@ -25628,25 +25843,25 @@ void __thiscall sr::HUDNavPoint::ctor_dtor(HUDNavPoint *this)
         Mem_FreeOrRelease(iVar1,DAT_011e86d8);
       }
       piVar5 = piVar5 + 1;
-    } while (piVar5 != *(int **)(this + 0xb8));
+    } while (piVar5 != this->vec_b8_end);
   }
-  if (*(int *)(this + 0xb4) != *(int *)(this + 0xb8)) {
-    *(int *)(this + 0xb8) = *(int *)(this + 0xb4);
+  if (this->vec_b4_begin != this->vec_b8_end) {
+    this->vec_b8_end = this->vec_b4_begin;
   }
-  if (*(int *)(this + 0xc4) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0xc4),DAT_011e86d8);
+  if (this->vec_c4_begin != (void *)0x0) {
+    Mem_FreeOrRelease(this->vec_c4_begin,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0xc4) = 0;
-  *(undefined4 *)(this + 200) = 0;
-  *(undefined4 *)(this + 0xcc) = 0;
-  if (*(int *)(this + 0xb4) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0xb4),DAT_011e86d8);
+  this->vec_c4_begin = (void *)0x0;
+  this->vec_c8_end = (void *)0x0;
+  this->vec_cc_cap = (void *)0x0;
+  if (this->vec_b4_begin != (void *)0x0) {
+    Mem_FreeOrRelease(this->vec_b4_begin,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0xb4) = 0;
-  *(undefined4 *)(this + 0xb8) = 0;
-  *(undefined4 *)(this + 0xbc) = 0;
+  this->vec_b4_begin = (void *)0x0;
+  this->vec_b8_end = (void *)0x0;
+  this->vec_bc_cap = (void *)0x0;
   local_4 = 0xffffffff;
-  HUDElement::ctor_dtor((HUDElement *)this);
+  HUDElement::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -25929,9 +26144,10 @@ void __thiscall sr::HUDNavPoint::vf01(HUDNavPoint *this,int *param_2,uint *param
   undefined4 *puVar2;
   uint uVar3;
   undefined4 uVar4;
-  undefined **ppuVar5;
-  int iVar6;
+  void *pvVar5;
+  undefined **ppuVar6;
   int iVar7;
+  int iVar8;
   undefined1 auStack_36 [6];
   int iStack_30;
   int iStack_2c;
@@ -25950,16 +26166,16 @@ void __thiscall sr::HUDNavPoint::vf01(HUDNavPoint *this,int *param_2,uint *param
   local_c = ExceptionList;
   uVar3 = DAT_01106d90 ^ (uint)(auStack_36 + -0x12);
   ExceptionList = &local_c;
-  iVar7 = param_4;
+  iVar8 = param_4;
   uVar4 = Table_FindIndexBinary(param_3,DAT_0195a14c);
-  HUDElement::vf01((HUDElement *)this,param_2,uVar4,iVar7);
+  HUDElement::vf01(&this->base,param_2,uVar4,iVar8);
   if (*(int *)(param_4 + 0xc) < 1) {
     if ((*param_3 & 0xfff00000) < 0x400000) {
-      *(undefined4 *)(this + 0xd4) = 0;
+      this->field_d4 = (void *)0x0;
     }
     else {
-      uVar4 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920,uVar3);
-      *(undefined4 *)(this + 0xd4) = uVar4;
+      pvVar5 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920,uVar3);
+      this->field_d4 = pvVar5;
     }
     Wrap_008ffdd0(0x15,0);
     (**(code **)(*param_2 + 0x18))(&local_28,4);
@@ -25967,89 +26183,89 @@ void __thiscall sr::HUDNavPoint::vf01(HUDNavPoint *this,int *param_2,uint *param
     if (0 < (int)local_28) {
       do {
         (**(code **)(*param_2 + 0x18))(&local_1c,4);
-        ppuVar5 = (undefined **)Mem_AllocWithTlsHeap(0x20,DAT_011e86d8);
-        local_28 = ppuVar5;
-        if (ppuVar5 == (undefined **)0x0) {
+        ppuVar6 = (undefined **)Mem_AllocWithTlsHeap(0x20,DAT_011e86d8);
+        local_28 = ppuVar6;
+        if (ppuVar6 == (undefined **)0x0) {
           std::exception::exception((exception *)&ppuStack_20,&PTR_s_bad_allocation_01105af4,1);
           ppuStack_20 = std::bad_alloc::vftable;
                     /* WARNING: Subroutine does not return */
           _CxxThrowException(&ppuStack_20,(ThrowInfo *)&DAT_01050758);
         }
-        ppuVar5[5] = (undefined *)0x0;
-        ppuVar5[6] = (undefined *)0x0;
-        ppuVar5[7] = (undefined *)0x0;
+        ppuVar6[5] = (undefined *)0x0;
+        ppuVar6[6] = (undefined *)0x0;
+        ppuVar6[7] = (undefined *)0x0;
         local_c = (void *)0xffffffff;
-        (**(code **)(*param_2 + 0x18))(ppuVar5,8);
-        (**(code **)(*param_2 + 0x18))(ppuVar5 + 2,8);
+        (**(code **)(*param_2 + 0x18))(ppuVar6,8);
+        (**(code **)(*param_2 + 0x18))(ppuVar6 + 2,8);
         (**(code **)(*param_2 + 0x18))(auStack_14,4);
         Vec_ReserveDwords(param_2);
         iStack_30 = 0;
         if (0 < (int)param_2) {
           do {
             uStack_24 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-            puVar1 = ppuVar5[5];
+            puVar1 = ppuVar6[5];
             if ((puVar1 == (undefined *)0x0) ||
-               ((uint)((int)ppuVar5[7] - (int)puVar1 >> 2) <=
-                (uint)((int)ppuVar5[6] - (int)puVar1 >> 2))) {
-              Vec_InsertCountDwords(ppuVar5[6],1,&uStack_24);
+               ((uint)((int)ppuVar6[7] - (int)puVar1 >> 2) <=
+                (uint)((int)ppuVar6[6] - (int)puVar1 >> 2))) {
+              Vec_InsertCountDwords(ppuVar6[6],1,&uStack_24);
             }
             else {
-              puVar2 = (undefined4 *)ppuVar5[6];
+              puVar2 = (undefined4 *)ppuVar6[6];
               *puVar2 = uStack_24;
-              ppuVar5[6] = (undefined *)(puVar2 + 1);
+              ppuVar6[6] = (undefined *)(puVar2 + 1);
             }
             iStack_30 = iStack_30 + 1;
           } while (iStack_30 < (int)param_2);
-          ppuVar5 = ppuStack_20;
+          ppuVar6 = ppuStack_20;
         }
-        *(undefined ***)(*(int *)(this + 0xc4) + local_1c * 4) = ppuVar5;
+        *(undefined ***)((int)this->vec_c4_begin + local_1c * 4) = ppuVar6;
         iStack_2c = iStack_2c + 1;
       } while (iStack_2c < (int)local_28);
     }
-    iVar7 = 0;
+    iVar8 = 0;
     do {
-      if (*(int *)(iVar7 + *(int *)(this + 0xc4)) == 0) {
-        iVar6 = Mem_AllocWithTlsHeap(0x20,DAT_011e86d8);
-        if (iVar6 == 0) {
+      if (*(int *)(iVar8 + (int)this->vec_c4_begin) == 0) {
+        iVar7 = Mem_AllocWithTlsHeap(0x20,DAT_011e86d8);
+        if (iVar7 == 0) {
           std::exception::exception((exception *)&ppuStack_18,&PTR_s_bad_allocation_01105af4,1);
           ppuStack_18 = std::bad_alloc::vftable;
                     /* WARNING: Subroutine does not return */
           _CxxThrowException(&ppuStack_18,(ThrowInfo *)&DAT_01050758);
         }
-        *(undefined4 *)(iVar6 + 0x14) = 0;
-        *(undefined4 *)(iVar6 + 0x18) = 0;
-        *(undefined4 *)(iVar6 + 0x1c) = 0;
+        *(undefined4 *)(iVar7 + 0x14) = 0;
+        *(undefined4 *)(iVar7 + 0x18) = 0;
+        *(undefined4 *)(iVar7 + 0x1c) = 0;
         uStack_4 = 0xffffffff;
-        *(int *)(iVar7 + *(int *)(this + 0xc4)) = iVar6;
+        *(int *)(iVar8 + (int)this->vec_c4_begin) = iVar7;
       }
-      iVar7 = iVar7 + 4;
-    } while (iVar7 < 0x54);
+      iVar8 = iVar8 + 4;
+    } while (iVar8 < 0x54);
     if ((*param_3 & 0xfff00000) < 0x500000) {
-      *(undefined4 *)(this + 0xf4) = 0;
+      this->field_f4 = (void *)0x0;
     }
     else {
-      (**(code **)(*param_2 + 0x18))(this + 0xe0,0x10);
-      (**(code **)(*param_2 + 0x18))(this + 0xf0,4);
-      uVar4 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-      *(undefined4 *)(this + 0xf4) = uVar4;
+      (**(code **)(*param_2 + 0x18))(this->color_e0,0x10);
+      (**(code **)(*param_2 + 0x18))(&this->field_f0,4);
+      pvVar5 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
+      this->field_f4 = pvVar5;
     }
     if ((*param_3 & 0xfff00000) < 0x700000) {
-      *(undefined4 *)(this + 0xf8) = 0;
-      *(undefined4 *)(this + 0xfc) = 0;
+      this->field_f8 = (void *)0x0;
+      this->field_fc = (void *)0x0;
     }
     else {
-      uVar4 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-      *(undefined4 *)(this + 0xf8) = uVar4;
-      uVar4 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-      *(undefined4 *)(this + 0xfc) = uVar4;
-      (**(code **)(*param_2 + 0x18))(this + 0x100,0x10);
-      (**(code **)(*param_2 + 0x18))(this + 0x110,0x10);
-      (**(code **)(*param_2 + 0x18))(this + 0x120,0x10);
-      (**(code **)(*param_2 + 0x18))(this + 0x130,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x134,4);
+      pvVar5 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
+      this->field_f8 = pvVar5;
+      pvVar5 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
+      this->field_fc = pvVar5;
+      (**(code **)(*param_2 + 0x18))(this->field_100,0x10);
+      (**(code **)(*param_2 + 0x18))(this->field_110,0x10);
+      (**(code **)(*param_2 + 0x18))(this->field_120,0x10);
+      (**(code **)(*param_2 + 0x18))(&this->field_130,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_134,4);
     }
     if (0x5fffff < (*param_3 & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(this + 0x138,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_138,4);
     }
   }
   ExceptionList = local_c;
@@ -26177,14 +26393,14 @@ sr::HUDSinglePlayer::vf01(HUDSinglePlayer *this,int *param_2,uint *param_3,int p
   
   iVar2 = param_4;
   uVar1 = Table_FindIndexBinary(param_3,DAT_0195a164);
-  HUDElement::vf01((HUDElement *)this,param_2,uVar1,iVar2);
+  HUDElement::vf01(&this->base,param_2,uVar1,iVar2);
   if ((*(int *)(param_4 + 0xc) < 1) && (0x1fffff < (*param_3 & 0xfff00000))) {
-    (**(code **)(*param_2 + 0x18))(this + 200,4);
-    (**(code **)(*param_2 + 0x18))(this + 0xcc,8);
-    (**(code **)(*param_2 + 0x18))(this + 0xd4,4);
-    (**(code **)(*param_2 + 0x18))(this + 0xd8,4);
-    (**(code **)(*param_2 + 0x18))(this + 0xf0,4);
-    (**(code **)(*param_2 + 0x18))(this + 0xe0,0x10);
+    (**(code **)(*param_2 + 0x18))(&this->field_0xc8,4);
+    (**(code **)(*param_2 + 0x18))(&this->field_0xcc,8);
+    (**(code **)(*param_2 + 0x18))(&this->field_d4,4);
+    (**(code **)(*param_2 + 0x18))(&this->field_d8,4);
+    (**(code **)(*param_2 + 0x18))(&this->field_f0,4);
+    (**(code **)(*param_2 + 0x18))(&this->field_0xe0,0x10);
   }
   return;
 }
@@ -26196,14 +26412,14 @@ sr::HUDSinglePlayer::vf01(HUDSinglePlayer *this,int *param_2,uint *param_3,int p
 void __thiscall sr::HUDSinglePlayer::vf02(HUDSinglePlayer *this,int *param_2,int param_3)
 
 {
-  HUDElement::vf02((HUDElement *)this,param_2,param_3);
+  HUDElement::vf02(&this->base,param_2,param_3);
   if (*(int *)(param_3 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x1c))(this + 200,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0xcc,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0xd4,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0xd8,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0xf0,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0xe0,0x10);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0xc8,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0xcc,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_d4,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_d8,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_f0,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0xe0,0x10);
   }
   return;
 }
@@ -26215,12 +26431,13 @@ void __thiscall sr::HUDSinglePlayer::vf02(HUDSinglePlayer *this,int *param_2,int
 void __thiscall sr::HUDSinglePlayer::vf0F(HUDSinglePlayer *this)
 
 {
-  float fVar1;
-  char cVar2;
-  int iVar3;
-  undefined4 uVar4;
-  float fVar5;
-  double dVar6;
+  void *pvVar1;
+  float fVar2;
+  char cVar3;
+  int iVar4;
+  undefined4 uVar5;
+  float fVar6;
+  double dVar7;
   undefined1 auStack_56 [10];
   undefined4 local_4c;
   float local_48;
@@ -26241,78 +26458,78 @@ void __thiscall sr::HUDSinglePlayer::vf0F(HUDSinglePlayer *this)
   puStack_18 = &LAB_00e66f48;
   local_1c = ExceptionList;
   ExceptionList = &local_1c;
-  HUDElement::vf0F((HUDElement *)this,DAT_01106d90 ^ (uint)(auStack_56 + -10));
-  if (this[0xc] == (HUDSinglePlayer)0x0) {
+  HUDElement::vf0F(&this->base,DAT_01106d90 ^ (uint)(auStack_56 + -10));
+  if ((this->base).flag_0c == false) {
     ExceptionList = local_1c;
     return;
   }
-  iVar3 = Table_LookupByHandle_C();
-  if (iVar3 == 0) {
+  iVar4 = Table_LookupByHandle_C();
+  if (iVar4 == 0) {
     ExceptionList = local_1c;
     return;
   }
-  iVar3 = HandleTable_ResolvePtr();
-  if (iVar3 == 0) {
+  iVar4 = HandleTable_ResolvePtr();
+  if (iVar4 == 0) {
     ExceptionList = local_1c;
     return;
   }
-  cVar2 = Str_IsBlankWide();
-  if (cVar2 != '\0') {
+  cVar3 = Str_IsBlankWide();
+  if (cVar3 != '\0') {
     ExceptionList = local_1c;
     return;
   }
   local_4c = 0;
   local_14 = 0;
-  uVar4 = Handle_ResolveSelfPtr();
-  uVar4 = Text_ExpandTimeTokens(&local_48,this + 0xb0,this + 0xb4,uVar4);
-  SmartPtr_AssignRefcounted(uVar4);
+  uVar5 = Handle_ResolveSelfPtr();
+  uVar5 = Text_ExpandTimeTokens(&local_48,&this->field_b0,&this->field_0xb4,uVar5);
+  SmartPtr_AssignRefcounted(uVar5);
   StrBuf_Release();
-  Wrap_Fwd_0078bb50(this + 0xcc,*(undefined4 *)(this + 0xd4),*(undefined4 *)(this + 0xd8),&local_38)
-  ;
-  if (*(double *)(this + 0x100) <= 0.0) {
-    local_30 = *(float *)(this + 0x120);
-    local_2c = *(float *)(this + 0x124);
+  Wrap_Fwd_0078bb50(&this->field_0xcc,this->field_d4,this->field_d8,&local_38);
+  if (this->field_100 <= 0.0) {
+    local_30 = this->field_120[0];
+    local_2c = this->field_120[1];
 code_r0x00901f3c:
-    local_28 = *(float *)(this + 0x128);
-    local_24 = *(float *)(this + 300);
+    local_28 = this->field_120[2];
+    local_24 = this->field_120[3];
     goto code_r0x00901f52;
   }
-  dVar6 = (*(double *)(DAT_0126deec + 0x30) - *(double *)(this + 0xf8)) / *(double *)(this + 0x100);
-  fVar5 = ((float)dVar6 - (float)(int)dVar6) * 4.0;
-  switch((int)fVar5) {
+  dVar7 = (*(double *)(DAT_0126deec + 0x30) - this->field_f8) / this->field_100;
+  fVar6 = ((float)dVar7 - (float)(int)dVar7) * 4.0;
+  switch((int)fVar6) {
   case 0:
-    local_30 = *(float *)(this + 0x120);
-    local_2c = *(float *)(this + 0x124);
+    local_30 = this->field_120[0];
+    local_2c = this->field_120[1];
     goto code_r0x00901f3c;
   case 1:
-    fVar5 = fVar5 - 1.0;
+    fVar6 = fVar6 - 1.0;
     break;
   case 2:
-    local_30 = *(float *)(this + 0x110);
-    local_2c = *(float *)(this + 0x114);
-    local_28 = *(float *)(this + 0x118);
-    local_24 = *(float *)(this + 0x11c);
+    local_30 = this->field_110[0];
+    local_2c = this->field_110[1];
+    local_28 = this->field_110[2];
+    local_24 = this->field_110[3];
     goto LAB_00901f58;
   case 3:
-    fVar5 = (3.0 - fVar5) + 1.0;
+    fVar6 = (3.0 - fVar6) + 1.0;
     break;
   default:
     goto LAB_00901f58;
   }
-  fVar1 = 1.0 - fVar5;
-  local_30 = fVar1 * *(float *)(this + 0x120) + *(float *)(this + 0x110) * fVar5;
-  local_2c = *(float *)(this + 0x124) * fVar1 + *(float *)(this + 0x114) * fVar5;
-  local_28 = *(float *)(this + 0x128) * fVar1 + *(float *)(this + 0x118) * fVar5;
-  local_24 = *(float *)(this + 300) * fVar1 + *(float *)(this + 0x11c) * fVar5;
+  fVar2 = 1.0 - fVar6;
+  local_30 = fVar2 * this->field_120[0] + this->field_110[0] * fVar6;
+  local_2c = this->field_120[1] * fVar2 + this->field_110[1] * fVar6;
+  local_28 = this->field_120[2] * fVar2 + this->field_110[2] * fVar6;
+  local_24 = this->field_120[3] * fVar2 + this->field_110[3] * fVar6;
 code_r0x00901f52:
 LAB_00901f58:
-  local_48 = *(float *)(*(int *)(this + 0x18) + 0x474);
-  local_44 = *(float *)(*(int *)(this + 0x18) + 0x478);
-  Motion_GetScaledVelocity(*(undefined4 *)(this + 0xf0),&local_4c,&local_40,0x3f800000);
+  pvVar1 = (this->base).owner;
+  local_48 = *(float *)((int)pvVar1 + 0x474);
+  local_44 = *(float *)((int)pvVar1 + 0x478);
+  Motion_GetScaledVelocity(this->field_f0,&local_4c,&local_40,0x3f800000);
   local_3c = local_44 * 0.2 * 0.5 + local_3c;
   local_34 = local_44 - local_3c;
   local_38 = local_48 * 0.5 - local_40 * 0.5;
-  FUN_0078d000(*(undefined4 *)(this + 0xf0),&local_38,&local_4c,&local_30,0,0x3f800000);
+  FUN_0078d000(this->field_f0,&local_38,&local_4c,&local_30,0,0x3f800000);
   StrBuf_Release();
   ExceptionList = local_1c;
   return;
@@ -26348,13 +26565,13 @@ sr::HUDSinglePlayer::ctor_dtor(HUDSinglePlayer *this,undefined4 param_2)
   puStack_8 = &LAB_00e66f86;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  HUDElement::ctor_dtor((HUDElement *)this,param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0xb0) = 0;
-  *(undefined4 *)(this + 0xb8) = 0;
-  *(undefined4 *)(this + 0xbc) = 0;
-  *(undefined4 *)(this + 0xc0) = 0;
-  *(undefined4 *)(this + 0xc4) = 0;
+  HUDElement::ctor_dtor(&this->base,param_2);
+  (this->base).base.vftable = vftable;
+  this->field_b0 = (void *)0x0;
+  this->field_b8 = 0;
+  this->field_bc = 0;
+  this->field_c0 = 0;
+  this->field_c4 = 0;
   ExceptionList = local_c;
   return this;
 }
@@ -26387,17 +26604,17 @@ void __thiscall sr::HUDSinglePlayer::ctor_dtor(HUDSinglePlayer *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.vftable = vftable;
   local_4 = 1;
   Vec_ClearStride2C(uVar1);
-  if (*(int *)(this + 0xb0) != 0) {
-    LVar2 = InterlockedDecrement((LONG *)(*(int *)(this + 0xb0) + -4));
+  if (this->field_b0 != (void *)0x0) {
+    LVar2 = InterlockedDecrement((LONG *)((int)this->field_b0 + -4));
     if (LVar2 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0xb0) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)this->field_b0 + -4,DAT_011e86d8);
     }
   }
   local_4 = 0xffffffff;
-  HUDElement::ctor_dtor((HUDElement *)this);
+  HUDElement::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -26515,8 +26732,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01957930,0x11,0x232,5,&DAT_00f5e968);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_00902140;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_00902140;
   DAT_0195a164 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));

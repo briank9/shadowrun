@@ -1227,16 +1227,16 @@ void Timer_InitQPC(void)
 CXuiModule * __thiscall CXuiModule::ctor_dtor(CXuiModule *this)
 
 {
-  *(undefined ***)this = vftable;
-  QueryPerformanceFrequency((LARGE_INTEGER *)(this + 0x20));
-  QueryPerformanceCounter((LARGE_INTEGER *)(this + 0x28));
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x30) = 0;
-  *(undefined4 *)(this + 0x34) = 0;
-  *(undefined4 *)(this + 0x14) = 1;
+  this->vftable = vftable;
+  QueryPerformanceFrequency((LARGE_INTEGER *)&this->field_20);
+  QueryPerformanceCounter((LARGE_INTEGER *)&this->field_28);
+  this->field_08 = 0;
+  this->field_0c = (void *)0x0;
+  this->field_10 = 0;
+  this->field_18 = 0;
+  this->field_30 = 0;
+  this->field_34 = 0;
+  this->field_14 = 1;
   return this;
 }
 
@@ -1247,7 +1247,7 @@ CXuiModule * __thiscall CXuiModule::ctor_dtor(CXuiModule *this)
 CXuiModule * __thiscall CXuiModule::vf00(CXuiModule *this,byte param_2)
 
 {
-  *(undefined ***)this = vftable;
+  this->vftable = vftable;
   if ((param_2 & 1) != 0) {
     Mem_FreeOrRelease(this,DAT_011e86d8);
   }
@@ -1261,13 +1261,23 @@ CXuiModule * __thiscall CXuiModule::vf00(CXuiModule *this,byte param_2)
 void __thiscall Netlib::NetworkAddress::ctor_dtor(NetworkAddress *this)
 
 {
-  *(undefined ***)this = NetworkTrunkPortAddress::vftable;
-  this[4] = (NetworkAddress)0x0;
-  *(undefined ***)(this + 0x44) = vftable;
-  this[0x88] = (NetworkAddress)0x1;
-  this[0x48] = (NetworkAddress)0x0;
-  *(undefined4 *)(this + 0xb0) = 4;
-  *(undefined4 *)(this + 0xb4) = 0x80000000;
+  NetworkAddress *pNVar1;
+  
+  (this->base).vftable = NetworkTrunkPortAddress::vftable;
+  (this->base).name[0] = '\0';
+  *(undefined ***)&this->field_44 = vftable;
+  this[1].base.name[0x10] = '\x01';
+  this->field_0x48 = 0;
+  pNVar1 = this + 1;
+  (pNVar1->base).name[0x38] = '\x04';
+  (pNVar1->base).name[0x39] = '\0';
+  (pNVar1->base).name[0x3a] = '\0';
+  (pNVar1->base).name[0x3b] = '\0';
+  this = this + 1;
+  (this->base).name[0x3c] = '\0';
+  (this->base).name[0x3d] = '\0';
+  (this->base).name[0x3e] = '\0';
+  (this->base).name[0x3f] = -0x80;
   return;
 }
 
@@ -1500,23 +1510,27 @@ void __thiscall CTeam3ColumnList1::vf01(CTeam3ColumnList1 *this,int param_2)
   
   iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    (**(code **)((int)(this->base).base.base.vftable + 8))
+              (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0x7df) {
-    (**(code **)(*(int *)this + 0x10))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    (**(code **)((int)(this->base).base.base.vftable + 0x10))
+              (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0x7e1) {
-    (**(code **)(*(int *)this + 0x14))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    (**(code **)((int)(this->base).base.base.vftable + 0x14))
+              (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if ((iVar1 == 0x7dc) && (**(int **)(param_2 + 0x10) == 0)) {
-    (**(code **)(*(int *)this + 0x18))(*(int **)(param_2 + 0x10),param_2 + 8);
+    (**(code **)((int)(this->base).base.base.vftable + 0x18))(*(int **)(param_2 + 0x10),param_2 + 8)
+    ;
     return;
   }
   if ((iVar1 == 0xe) && (piVar2 = *(int **)(param_2 + 0x10), *piVar2 == 1)) {
-    (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
+    (**(code **)((int)(this->base).base.base.vftable + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
     return;
   }
   CTeamListBase::vf01();
@@ -1623,12 +1637,12 @@ undefined4 __thiscall CMapList::vf01(CMapList *this,int param_2)
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x8000000) {
@@ -1744,74 +1758,76 @@ undefined4 __thiscall CSettings_Control_Xbox::vf01(CSettings_Control_Xbox *this,
   
   iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      uVar3 = (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      uVar3 = (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x1a) {
-    uVar3 = (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8)
+    ;
     return uVar3;
   }
   if (iVar1 == 0) {
-    uVar3 = (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x27) {
-    uVar3 = (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e6) {
-    uVar3 = (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      uVar3 = (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x7ec) {
-    uVar3 = (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x1e) {
-    uVar3 = (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xf) {
-    uVar3 = (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8)
+    ;
     return uVar3;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x004132de. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (**(code **)(*(int *)this + 0x40))();
+    uVar3 = (**(code **)(*(int *)&this->base + 0x40))();
     return uVar3;
   }
   return 0;
@@ -1825,7 +1841,7 @@ CSettings_Control_Xbox * __thiscall
 CSettings_Control_Xbox::ctor_dtor(CSettings_Control_Xbox *this,byte param_2)
 
 {
-  *(undefined ***)this = vftable;
+  *(undefined ***)&this->base = vftable;
   DAT_011e73e0 = 0;
   Dtor_ClearVectorMembers();
   if ((param_2 & 1) != 0) {
@@ -1848,74 +1864,76 @@ CSettings_Control_Xbox_Advanced::vf01(CSettings_Control_Xbox_Advanced *this,int 
   
   iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      uVar3 = (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      uVar3 = (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x1a) {
-    uVar3 = (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8)
+    ;
     return uVar3;
   }
   if (iVar1 == 0) {
-    uVar3 = (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x27) {
-    uVar3 = (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e6) {
-    uVar3 = (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      uVar3 = (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x7ec) {
-    uVar3 = (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x1e) {
-    uVar3 = (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xf) {
-    uVar3 = (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8)
+    ;
     return uVar3;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x0041350e. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (**(code **)(*(int *)this + 0x40))();
+    uVar3 = (**(code **)(*(int *)&this->base + 0x40))();
     return uVar3;
   }
   return 0;
@@ -1929,7 +1947,7 @@ CSettings_Control_Xbox_Advanced * __thiscall
 CSettings_Control_Xbox_Advanced::ctor_dtor(CSettings_Control_Xbox_Advanced *this,byte param_2)
 
 {
-  *(undefined ***)this = vftable;
+  *(undefined ***)&this->base = vftable;
   DAT_011e75f0 = 0;
   Dtor_ClearVectorMembers();
   if ((param_2 & 1) != 0) {
@@ -1952,74 +1970,76 @@ CSettings_Control_Xbox_Buttons::vf01(CSettings_Control_Xbox_Buttons *this,int pa
   
   iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      uVar3 = (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      uVar3 = (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x1a) {
-    uVar3 = (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8)
+    ;
     return uVar3;
   }
   if (iVar1 == 0) {
-    uVar3 = (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x27) {
-    uVar3 = (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e6) {
-    uVar3 = (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      uVar3 = (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x7ec) {
-    uVar3 = (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x1e) {
-    uVar3 = (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xf) {
-    uVar3 = (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8)
+    ;
     return uVar3;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x0041373e. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (**(code **)(*(int *)this + 0x40))();
+    uVar3 = (**(code **)(*(int *)&this->base + 0x40))();
     return uVar3;
   }
   return 0;
@@ -2033,7 +2053,7 @@ CSettings_Control_Xbox_Buttons * __thiscall
 CSettings_Control_Xbox_Buttons::ctor_dtor(CSettings_Control_Xbox_Buttons *this,byte param_2)
 
 {
-  *(undefined ***)this = vftable;
+  *(undefined ***)&this->base = vftable;
   DAT_011e7800 = 0;
   Dtor_ClearVectorMembers();
   if ((param_2 & 1) != 0) {
@@ -2056,74 +2076,76 @@ CSettings_Control_Xbox_Thumbsticks::vf01(CSettings_Control_Xbox_Thumbsticks *thi
   
   iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      uVar3 = (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      uVar3 = (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x1a) {
-    uVar3 = (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8)
+    ;
     return uVar3;
   }
   if (iVar1 == 0) {
-    uVar3 = (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x27) {
-    uVar3 = (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e6) {
-    uVar3 = (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      uVar3 = (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x7ec) {
-    uVar3 = (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x1e) {
-    uVar3 = (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xf) {
-    uVar3 = (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8)
+    ;
     return uVar3;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x0041396e. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (**(code **)(*(int *)this + 0x40))();
+    uVar3 = (**(code **)(*(int *)&this->base + 0x40))();
     return uVar3;
   }
   return 0;
@@ -2137,7 +2159,7 @@ CSettings_Control_Xbox_Thumbsticks * __thiscall
 CSettings_Control_Xbox_Thumbsticks::ctor_dtor(CSettings_Control_Xbox_Thumbsticks *this,byte param_2)
 
 {
-  *(undefined ***)this = vftable;
+  *(undefined ***)&this->base = vftable;
   DAT_011e7a10 = 0;
   Dtor_ClearVectorMembers();
   if ((param_2 & 1) != 0) {
@@ -2393,7 +2415,7 @@ undefined4 __thiscall Vignette1::ctor_dtor(undefined4 param_1,BaseVignette *para
 
 {
   if (param_2 != (BaseVignette *)0x0) {
-    *(undefined ***)param_2 = vftable;
+    *(undefined ***)&param_2->base = vftable;
     DAT_011e6764 = 0;
     BaseVignette::ctor_dtor(param_2);
     Mem_FreeOrRelease(param_2,DAT_011e18b8);
@@ -2409,7 +2431,7 @@ undefined4 __thiscall Vignette2::ctor_dtor(undefined4 param_1,BaseVignette *para
 
 {
   if (param_2 != (BaseVignette *)0x0) {
-    *(undefined ***)param_2 = vftable;
+    *(undefined ***)&param_2->base = vftable;
     DAT_011e6768 = 0;
     BaseVignette::ctor_dtor(param_2);
     Mem_FreeOrRelease(param_2,DAT_011e18b8);
@@ -2425,7 +2447,7 @@ undefined4 __thiscall Vignette3::ctor_dtor(undefined4 param_1,BaseVignette *para
 
 {
   if (param_2 != (BaseVignette *)0x0) {
-    *(undefined ***)param_2 = vftable;
+    *(undefined ***)&param_2->base = vftable;
     DAT_011e676c = 0;
     BaseVignette::ctor_dtor(param_2);
     Mem_FreeOrRelease(param_2,DAT_011e18b8);
@@ -2441,7 +2463,7 @@ undefined4 __thiscall Vignette4::ctor_dtor(undefined4 param_1,BaseVignette *para
 
 {
   if (param_2 != (BaseVignette *)0x0) {
-    *(undefined ***)param_2 = vftable;
+    *(undefined ***)&param_2->base = vftable;
     DAT_011e6770 = 0;
     BaseVignette::ctor_dtor(param_2);
     Mem_FreeOrRelease(param_2,DAT_011e18b8);
@@ -2457,7 +2479,7 @@ undefined4 __thiscall Vignette5::ctor_dtor(undefined4 param_1,BaseVignette *para
 
 {
   if (param_2 != (BaseVignette *)0x0) {
-    *(undefined ***)param_2 = vftable;
+    *(undefined ***)&param_2->base = vftable;
     DAT_011e6774 = 0;
     BaseVignette::ctor_dtor(param_2);
     Mem_FreeOrRelease(param_2,DAT_011e18b8);
@@ -2473,7 +2495,7 @@ undefined4 __thiscall Vignette6::ctor_dtor(undefined4 param_1,BaseVignette *para
 
 {
   if (param_2 != (BaseVignette *)0x0) {
-    *(undefined ***)param_2 = vftable;
+    *(undefined ***)&param_2->base = vftable;
     DAT_011e6778 = 0;
     BaseVignette::ctor_dtor(param_2);
     Mem_FreeOrRelease(param_2,DAT_011e18b8);
@@ -2558,8 +2580,7 @@ undefined4 CSRSmartlinkHUD_Create(undefined4 param_1,int *param_2)
 
 // 00414210  CSRPauseMenu::ctor_dtor
 
-undefined4 __thiscall
-CSRPauseMenu::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
+undefined4 __thiscall CSRPauseMenu::ctor_dtor(undefined4 param_1,void *param_2,undefined4 *param_3)
 
 {
   uint uVar1;
@@ -2581,18 +2602,18 @@ CSRPauseMenu::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_
     return 0x8007000e;
   }
   CSRInGameScene::ctor_dtor(pCVar2,uVar1);
-  *(undefined ***)pCVar2 = vftable;
-  *(undefined4 *)(pCVar2 + 0x58) = 0;
-  *(undefined4 *)(pCVar2 + 0x5c) = 0;
-  *(undefined4 *)(pCVar2 + 0x60) = 0;
-  *(undefined4 *)(pCVar2 + 100) = 0;
-  *(undefined4 *)(pCVar2 + 0x68) = 0;
-  *(undefined4 *)(pCVar2 + 0x6c) = 0;
-  *(undefined4 *)(pCVar2 + 0x70) = 0;
-  *(undefined4 *)(pCVar2 + 0x74) = 0;
-  *(undefined4 *)(pCVar2 + 0x78) = 0;
-  *(undefined4 *)(pCVar2 + 0x7c) = 0;
-  *(undefined4 *)(pCVar2 + 4) = param_2;
+  *(undefined ***)&pCVar2->base = vftable;
+  *(undefined4 *)&pCVar2[1].base = 0;
+  pCVar2[1].base.xuiScene = (void *)0x0;
+  pCVar2[1].base.pcGuideButton = (void *)0x0;
+  pCVar2[1].base.xboxBackButton = (void *)0x0;
+  pCVar2[1].base.xboxSelectButton = (void *)0x0;
+  pCVar2[1].base.xboxPartyButton = (void *)0x0;
+  pCVar2[1].base.xboxXButton = (void *)0x0;
+  pCVar2[1].base.txtHelp = (void *)0x0;
+  pCVar2[1].base.txtHelp1 = (void *)0x0;
+  *(undefined4 *)&pCVar2[1].base.field_0x24 = 0;
+  (pCVar2->base).xuiScene = param_2;
   *param_3 = pCVar2;
   ExceptionList = local_c;
   return 0;
@@ -2917,8 +2938,8 @@ undefined4 __thiscall Netlib::UserIdentifier::ctor_dtor(undefined4 param_1,int p
       (*(int *)(*(int *)(DAT_011b63d8 + 0x70) + 0x54) != 0x37)))) {
     AK::SoundEngine::RenderAudio_dup(DAT_01106d90 ^ (uint)(auStack_5e + -6));
     uStack_4 = 0;
-    if ((*(int *)(DAT_01279fd8 + param_2 * 4 + 0x24) != 0) && (3 < *(uint *)(DAT_01279fd8 + 0x2d0)))
-    {
+    if ((*(int *)((DAT_01279fd8->base).name + param_2 * 4 + 0x20) != 0) &&
+       ((void *)0x3 < DAT_01279fd8[9].base.vftable)) {
       ctor_dtor(DAT_01279fd8,&param_2);
       cVar1 = Obj_IsStateTwoForIndex(&param_2);
       if (cVar1 == '\0') {
@@ -3134,20 +3155,20 @@ void Wrap_TreeIterNext_00415020(void)
 XUICommand * __thiscall sr::XUICommand::ctor_dtor(XUICommand *this,int param_2)
 
 {
-  int iVar1;
+  void *pvVar1;
   
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 4) = *(undefined4 *)(param_2 + 4);
-  *(undefined4 *)(this + 8) = *(undefined4 *)(param_2 + 8);
-  *(undefined ***)this = XUIAlertCommand::vftable;
-  *(undefined4 *)(this + 0xc) = *(undefined4 *)(param_2 + 0xc);
-  *(undefined4 *)(this + 0x10) = *(undefined4 *)(param_2 + 0x10);
-  iVar1 = *(int *)(param_2 + 0x14);
-  *(int *)(this + 0x14) = iVar1;
-  if (iVar1 != 0) {
-    InterlockedIncrement((LONG *)(iVar1 + -4));
+  this->vftable = vftable;
+  this->field_04 = *(int *)(param_2 + 4);
+  this->field_08 = *(int *)(param_2 + 8);
+  this->vftable = XUIAlertCommand::vftable;
+  this->field_0c = *(int *)(param_2 + 0xc);
+  this->field_10 = *(int *)(param_2 + 0x10);
+  pvVar1 = *(void **)(param_2 + 0x14);
+  this->str_14 = pvVar1;
+  if (pvVar1 != (void *)0x0) {
+    InterlockedIncrement((LONG *)((int)pvVar1 + -4));
   }
-  *(undefined4 *)(this + 0x18) = *(undefined4 *)(param_2 + 0x18);
+  this->field_18 = *(int *)(param_2 + 0x18);
   return this;
 }
 
@@ -3232,8 +3253,7 @@ void SharedRefPair_Release(void)
 
 XUIAlertCommand * __thiscall
 sr::XUIAlertCommand::ctor_dtor
-          (XUIAlertCommand *this,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-          undefined4 *param_5)
+          (XUIAlertCommand *this,int param_2,int param_3,int param_4,undefined4 *param_5)
 
 {
   void *pvVar1;
@@ -3245,20 +3265,20 @@ sr::XUIAlertCommand::ctor_dtor
   puStack_8 = &LAB_00e2aa93;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  *(undefined4 *)(this + 4) = 0x1c;
-  *(undefined4 *)(this + 8) = 4;
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0xc) = param_2;
+  (this->base).field_04 = 0x1c;
+  (this->base).field_08 = 4;
+  (this->base).vftable = vftable;
+  (this->base).str_14 = (void *)0x0;
+  (this->base).field_0c = param_2;
   local_4 = 1;
-  *(undefined4 *)(this + 0x10) = param_3;
+  (this->base).field_10 = param_3;
   if (param_5 == (undefined4 *)0x0) {
-    *(undefined4 *)(this + 0x18) = param_4;
+    (this->base).field_18 = param_4;
     ExceptionList = pvVar1;
     return this;
   }
   std::bad_alloc::ctor_dtor(*param_5);
-  *(undefined4 *)(this + 0x18) = param_4;
+  (this->base).field_18 = param_4;
   ExceptionList = local_c;
   return this;
 }
@@ -3475,11 +3495,11 @@ void __thiscall CSRNavButton::vf01(CSRNavButton *this,int param_2)
 
 {
   if (*(int *)(param_2 + 4) == 0x22) {
-    (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&this->base + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (*(int *)(param_2 + 4) == 0x23) {
-    (**(code **)(*(int *)this + 0xc))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&this->base + 0xc))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   CSRBaseButton::vf01();
@@ -3612,28 +3632,28 @@ uint Xui_RegisterControlClass(void)
 void __thiscall CSRLogo::ctor_dtor(CSRLogo *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x24] = (CSRLogo)0x1;
-  this[0x34] = (CSRLogo)0x0;
-  this[0x25] = (CSRLogo)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (CSRLogo)0x0;
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x54) = 0;
-  *(undefined4 *)(this + 0x58) = 0;
-  *(undefined4 *)(this + 0x5c) = 0;
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 100) = 0;
+  (this->base).xuiScene = (void *)0x0;
+  (this->base).pcGuideButton = (void *)0x0;
+  (this->base).xboxBackButton = (void *)0x0;
+  (this->base).xboxSelectButton = (void *)0x0;
+  (this->base).xboxPartyButton = (void *)0x0;
+  (this->base).xboxXButton = (void *)0x0;
+  (this->base).txtHelp = (void *)0x0;
+  (this->base).txtHelp1 = (void *)0x0;
+  (this->base).field_2c = 4;
+  (this->base).field_30 = 4;
+  *(undefined4 *)&(this->base).field_0x38 = 0;
+  (this->base).field_0x24 = 1;
+  (this->base).field_0x34 = 0;
+  (this->base).field_0x25 = 0;
+  *(undefined4 *)&(this->base).field_0x4c = 0;
+  (this->base).field_50 = false;
+  *(undefined ***)&this->base = vftable;
+  this->field_54 = (void *)0x0;
+  this->field_58 = (void *)0x0;
+  this->field_5c = (void *)0x0;
+  this->field_60 = (void *)0x0;
+  this->field_64 = (void *)0x0;
   return;
 }
 
@@ -3644,30 +3664,30 @@ void __thiscall CSRLogo::ctor_dtor(CSRLogo *this)
 void __thiscall CSRMainMenu::ctor_dtor(CSRMainMenu *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x24] = (CSRMainMenu)0x1;
-  this[0x34] = (CSRMainMenu)0x0;
-  this[0x25] = (CSRMainMenu)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (CSRMainMenu)0x0;
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x54) = 0;
-  *(undefined4 *)(this + 0x58) = 0;
-  *(undefined4 *)(this + 0x5c) = 0;
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 100) = 0;
-  *(undefined4 *)(this + 0x68) = 0;
-  *(undefined4 *)(this + 0x6c) = 0;
+  (this->base).xuiScene = (void *)0x0;
+  (this->base).pcGuideButton = (void *)0x0;
+  (this->base).xboxBackButton = (void *)0x0;
+  (this->base).xboxSelectButton = (void *)0x0;
+  (this->base).xboxPartyButton = (void *)0x0;
+  (this->base).xboxXButton = (void *)0x0;
+  (this->base).txtHelp = (void *)0x0;
+  (this->base).txtHelp1 = (void *)0x0;
+  (this->base).field_2c = 4;
+  (this->base).field_30 = 4;
+  *(undefined4 *)&(this->base).field_0x38 = 0;
+  (this->base).field_0x24 = 1;
+  (this->base).field_0x34 = 0;
+  (this->base).field_0x25 = 0;
+  *(undefined4 *)&(this->base).field_0x4c = 0;
+  (this->base).field_50 = false;
+  *(undefined ***)&this->base = vftable;
+  this->field_54 = 0;
+  this->field_58 = 0;
+  this->field_5c = 0;
+  this->field_60 = 0;
+  this->field_64 = 0;
+  this->field_68 = 0;
+  this->field_6c = 0;
   return;
 }
 
@@ -3678,49 +3698,49 @@ void __thiscall CSRMainMenu::ctor_dtor(CSRMainMenu *this)
 CSRBaseLobby * __thiscall CSRBaseLobby::ctor_dtor(CSRBaseLobby *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x24] = (CSRBaseLobby)0x1;
-  this[0x34] = (CSRBaseLobby)0x0;
-  this[0x25] = (CSRBaseLobby)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (CSRBaseLobby)0x0;
-  *(undefined ***)this = vftable;
+  (this->base).xuiScene = (void *)0x0;
+  (this->base).pcGuideButton = (void *)0x0;
+  (this->base).xboxBackButton = (void *)0x0;
+  (this->base).xboxSelectButton = (void *)0x0;
+  (this->base).xboxPartyButton = (void *)0x0;
+  (this->base).xboxXButton = (void *)0x0;
+  (this->base).txtHelp = (void *)0x0;
+  (this->base).txtHelp1 = (void *)0x0;
+  (this->base).field_2c = 4;
+  (this->base).field_30 = 4;
+  *(undefined4 *)&(this->base).field_0x38 = 0;
+  (this->base).field_0x24 = 1;
+  (this->base).field_0x34 = 0;
+  (this->base).field_0x25 = 0;
+  *(undefined4 *)&(this->base).field_0x4c = 0;
+  (this->base).field_50 = false;
+  *(undefined ***)&this->base = vftable;
   Class_InitSlotDefaults();
-  *(undefined4 *)(this + 0x3510c) = 0;
-  *(undefined4 *)(this + 0x35110) = 0;
-  *(undefined4 *)(this + 0x35114) = 0;
-  *(undefined4 *)(this + 0x35118) = 0;
-  *(undefined4 *)(this + 0x3511c) = 0;
-  *(undefined4 *)(this + 0x35120) = 0;
-  *(undefined4 *)(this + 0x35124) = 0;
-  *(undefined4 *)(this + 0x35128) = 0;
-  *(undefined4 *)(this + 0x3512c) = 0;
-  *(undefined4 *)(this + 0x35130) = 0;
-  *(undefined4 *)(this + 0x35134) = 0;
-  *(undefined4 *)(this + 0x35138) = 0;
-  *(undefined4 *)(this + 0x3513c) = 0;
-  *(undefined4 *)(this + 0x35140) = 0;
-  *(undefined4 *)(this + 0x35144) = 0;
-  *(undefined4 *)(this + 0x35148) = 0;
-  *(undefined4 *)(this + 0x3514c) = 0;
-  *(undefined4 *)(this + 0x35158) = 0;
-  *(undefined4 *)(this + 0x3515c) = 0;
-  *(undefined4 *)(this + 0x35160) = 0;
-  *(undefined4 *)(this + 0x35164) = 0;
-  *(undefined4 *)(this + 0x35168) = 0;
-  this[0x3517c] = (CSRBaseLobby)0x0;
-  this[0x3510a] = (CSRBaseLobby)0x0;
-  this[0x3517d] = (CSRBaseLobby)0x1;
+  this->field_3510c = 0;
+  this->field_35110 = 0;
+  this->field_35114 = 0;
+  this->field_35118 = 0;
+  this->field_3511c = 0;
+  this->field_35120 = 0;
+  this->field_35124 = 0;
+  this->field_35128 = 0;
+  this->field_3512c = 0;
+  this->field_35130 = 0;
+  this->field_35134 = 0;
+  this->field_35138 = 0;
+  this->field_3513c = 0;
+  this->field_35140 = 0;
+  this->field_35144 = 0;
+  this->field_35148 = 0;
+  this->field_3514c = 0;
+  this->field_35158 = 0;
+  this->field_3515c = 0;
+  this->field_35160 = 0;
+  this->field_35164 = 0;
+  this->field_35168 = 0;
+  this->field_3517c = 0;
+  this->field_3510a = 0;
+  this->field_3517d = 1;
   return this;
 }
 
@@ -3783,7 +3803,7 @@ CPrivateLobby * __thiscall CPrivateLobby::ctor_dtor(CPrivateLobby *this)
 
 {
   CSRBaseLobby::ctor_dtor();
-  *(undefined ***)this = vftable;
+  *(undefined ***)&(this->base).base = vftable;
   return this;
 }
 
@@ -3795,7 +3815,7 @@ CPublicLobby * __thiscall CPublicLobby::ctor_dtor(CPublicLobby *this)
 
 {
   CSRBaseLobby::ctor_dtor();
-  *(undefined ***)this = vftable;
+  *(undefined ***)&(this->base).base = vftable;
   return this;
 }
 
@@ -3806,31 +3826,31 @@ CPublicLobby * __thiscall CPublicLobby::ctor_dtor(CPublicLobby *this)
 void __thiscall CSRBasicTrainingLoading::ctor_dtor(CSRBasicTrainingLoading *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x34] = (CSRBasicTrainingLoading)0x0;
-  this[0x25] = (CSRBasicTrainingLoading)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (CSRBasicTrainingLoading)0x0;
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x54) = 0;
-  *(undefined4 *)(this + 0x58) = 0;
-  *(undefined4 *)(this + 0x5c) = 0;
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 100) = 0;
-  *(undefined4 *)(this + 0x68) = 0;
-  *(undefined4 *)(this + 0x6c) = 0;
-  *(undefined4 *)(this + 0x70) = 0;
-  this[0x24] = (CSRBasicTrainingLoading)0x0;
+  (this->base).xuiScene = (void *)0x0;
+  (this->base).pcGuideButton = (void *)0x0;
+  (this->base).xboxBackButton = (void *)0x0;
+  (this->base).xboxSelectButton = (void *)0x0;
+  (this->base).xboxPartyButton = (void *)0x0;
+  (this->base).xboxXButton = (void *)0x0;
+  (this->base).txtHelp = (void *)0x0;
+  (this->base).txtHelp1 = (void *)0x0;
+  (this->base).field_2c = 4;
+  (this->base).field_30 = 4;
+  *(undefined4 *)&(this->base).field_0x38 = 0;
+  (this->base).field_0x34 = 0;
+  (this->base).field_0x25 = 0;
+  *(undefined4 *)&(this->base).field_0x4c = 0;
+  (this->base).field_50 = false;
+  *(undefined ***)&this->base = vftable;
+  this->field_54 = 0;
+  this->field_58 = 0;
+  this->field_5c = 0;
+  this->field_60 = 0;
+  this->field_64 = 0;
+  this->field_68 = 0;
+  this->field_6c = 0;
+  this->field_70 = 0;
+  (this->base).field_0x24 = 0;
   return;
 }
 
@@ -3847,74 +3867,76 @@ undefined4 __thiscall CSRBasicTrainingLoading::vf01(CSRBasicTrainingLoading *thi
   
   iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      uVar3 = (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      uVar3 = (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x1a) {
-    uVar3 = (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8)
+    ;
     return uVar3;
   }
   if (iVar1 == 0) {
-    uVar3 = (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x27) {
-    uVar3 = (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e6) {
-    uVar3 = (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      uVar3 = (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x7ec) {
-    uVar3 = (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x1e) {
-    uVar3 = (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xf) {
-    uVar3 = (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8)
+    ;
     return uVar3;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x00415dde. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (**(code **)(*(int *)this + 0x40))();
+    uVar3 = (**(code **)(*(int *)&this->base + 0x40))();
     return uVar3;
   }
   return 0;
@@ -3927,7 +3949,7 @@ undefined4 __thiscall CSRBasicTrainingLoading::vf01(CSRBasicTrainingLoading *thi
 void __thiscall CSRConnecting::ctor_dtor(CSRConnecting *this)
 
 {
-  int iVar1;
+  void *pvVar1;
   LONG LVar2;
   void *local_c;
   undefined1 *puStack_8;
@@ -3936,16 +3958,16 @@ void __thiscall CSRConnecting::ctor_dtor(CSRConnecting *this)
   puStack_8 = &LAB_00e2aafe;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  *(undefined ***)&this->base = vftable;
   local_4 = 0;
-  Registry_MarkEntryLocked(*(undefined4 *)(this + 4),0x3ef);
+  Registry_MarkEntryLocked((this->base).xuiScene,0x3ef);
   std::bad_alloc::ctor_dtor(0);
   DAT_011e7c20 = 0;
-  iVar1 = *(int *)(this + 0xe8);
-  if (iVar1 != 0) {
-    LVar2 = InterlockedDecrement((LONG *)(iVar1 + -4));
+  pvVar1 = this->field_e8;
+  if (pvVar1 != (void *)0x0) {
+    LVar2 = InterlockedDecrement((LONG *)((int)pvVar1 + -4));
     if (LVar2 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0xe8) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)this->field_e8 + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -3965,74 +3987,76 @@ undefined4 __thiscall CSRConnecting::vf01(CSRConnecting *this,int param_2)
   
   iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      uVar3 = (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      uVar3 = (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x1a) {
-    uVar3 = (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8)
+    ;
     return uVar3;
   }
   if (iVar1 == 0) {
-    uVar3 = (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x27) {
-    uVar3 = (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e6) {
-    uVar3 = (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      uVar3 = (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x7ec) {
-    uVar3 = (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x1e) {
-    uVar3 = (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xf) {
-    uVar3 = (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8)
+    ;
     return uVar3;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x0041604e. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (**(code **)(*(int *)this + 0x40))();
+    uVar3 = (**(code **)(*(int *)&this->base + 0x40))();
     return uVar3;
   }
   return 0;
@@ -4045,59 +4069,59 @@ undefined4 __thiscall CSRConnecting::vf01(CSRConnecting *this,int param_2)
 void __thiscall CSRConnecting::ctor_dtor(CSRConnecting *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x24] = (CSRConnecting)0x1;
-  this[0x34] = (CSRConnecting)0x0;
-  this[0x25] = (CSRConnecting)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (CSRConnecting)0x0;
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x54) = 0;
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 100) = 0;
-  *(undefined4 *)(this + 0x68) = 0;
-  *(undefined4 *)(this + 0x6c) = 0;
-  *(undefined4 *)(this + 0x70) = 0;
-  *(undefined4 *)(this + 0x74) = 0;
-  *(undefined4 *)(this + 0x78) = 0;
-  *(undefined4 *)(this + 0x7c) = 0;
-  *(undefined4 *)(this + 0x80) = 0;
-  *(undefined4 *)(this + 0x84) = 0;
-  *(undefined4 *)(this + 0x88) = 0;
-  *(undefined4 *)(this + 0x8c) = 0;
-  *(undefined4 *)(this + 0x90) = 0;
-  *(undefined4 *)(this + 0x94) = 0;
-  *(undefined4 *)(this + 0x98) = 0;
-  *(undefined4 *)(this + 0x9c) = 0;
-  *(undefined4 *)(this + 0xa0) = 0;
-  *(undefined4 *)(this + 0xa4) = 0;
-  *(undefined4 *)(this + 0xa8) = 0;
-  *(undefined4 *)(this + 0xac) = 0;
-  *(undefined4 *)(this + 0xb0) = 0;
-  *(undefined4 *)(this + 0xb4) = 0;
-  *(undefined4 *)(this + 0xb8) = 0;
-  *(undefined4 *)(this + 0xbc) = 0;
-  *(undefined4 *)(this + 0xc0) = 0;
-  *(undefined4 *)(this + 0xc4) = 0;
-  *(undefined4 *)(this + 200) = 0;
-  *(undefined4 *)(this + 0xcc) = 0;
-  *(undefined4 *)(this + 0xd0) = 0;
-  *(undefined4 *)(this + 0xd4) = 0;
-  *(undefined4 *)(this + 0xd8) = 0;
-  *(undefined4 *)(this + 0xdc) = 0;
-  *(undefined4 *)(this + 0xe0) = 0;
-  *(undefined4 *)(this + 0xe4) = 0;
-  *(undefined4 *)(this + 0xe8) = 0;
+  (this->base).xuiScene = (void *)0x0;
+  (this->base).pcGuideButton = (void *)0x0;
+  (this->base).xboxBackButton = (void *)0x0;
+  (this->base).xboxSelectButton = (void *)0x0;
+  (this->base).xboxPartyButton = (void *)0x0;
+  (this->base).xboxXButton = (void *)0x0;
+  (this->base).txtHelp = (void *)0x0;
+  (this->base).txtHelp1 = (void *)0x0;
+  (this->base).field_2c = 4;
+  (this->base).field_30 = 4;
+  *(undefined4 *)&(this->base).field_0x38 = 0;
+  (this->base).field_0x24 = 1;
+  (this->base).field_0x34 = 0;
+  (this->base).field_0x25 = 0;
+  *(undefined4 *)&(this->base).field_0x4c = 0;
+  (this->base).field_50 = false;
+  *(undefined ***)&this->base = vftable;
+  this->field_54 = 0;
+  this->field_60[0] = 0;
+  this->field_60[1] = 0;
+  this->field_60[2] = 0;
+  this->field_60[3] = 0;
+  this->field_60[4] = 0;
+  this->field_60[5] = 0;
+  this->field_60[6] = 0;
+  this->field_60[7] = 0;
+  this->field_60[8] = 0;
+  this->field_60[9] = 0;
+  this->field_60[10] = 0;
+  this->field_60[0xb] = 0;
+  this->field_60[0xc] = 0;
+  this->field_60[0xd] = 0;
+  this->field_60[0xe] = 0;
+  this->field_60[0xf] = 0;
+  this->field_60[0x10] = 0;
+  this->field_60[0x11] = 0;
+  this->field_60[0x12] = 0;
+  this->field_60[0x13] = 0;
+  this->field_60[0x14] = 0;
+  this->field_60[0x15] = 0;
+  this->field_60[0x16] = 0;
+  this->field_60[0x17] = 0;
+  this->field_60[0x18] = 0;
+  this->field_60[0x19] = 0;
+  this->field_60[0x1a] = 0;
+  this->field_60[0x1b] = 0;
+  this->field_60[0x1c] = 0;
+  this->field_60[0x1d] = 0;
+  this->field_60[0x1e] = 0;
+  this->field_60[0x1f] = 0;
+  this->field_60[0x20] = 0;
+  this->field_60[0x21] = 0;
+  this->field_e8 = (void *)0x0;
   return;
 }
 
@@ -4150,35 +4174,35 @@ uint XuiList_QueryClassHandle(void)
 void __thiscall CPrivateMatchBase::ctor_dtor(CPrivateMatchBase *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x24] = (CPrivateMatchBase)0x1;
-  this[0x34] = (CPrivateMatchBase)0x0;
-  this[0x25] = (CPrivateMatchBase)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (CPrivateMatchBase)0x0;
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x54) = 0;
-  *(undefined4 *)(this + 0x58) = 0;
-  *(undefined4 *)(this + 0x5c) = 0;
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 100) = 0;
-  *(undefined4 *)(this + 0x68) = 0;
-  *(undefined4 *)(this + 0x6c) = 0;
-  *(undefined4 *)(this + 0x70) = 0;
-  *(undefined4 *)(this + 0x74) = 0;
-  *(undefined4 *)(this + 0x78) = 0;
-  *(undefined4 *)(this + 0x7c) = 0;
-  *(undefined4 *)(this + 0x80) = 0;
+  (this->base).xuiScene = (void *)0x0;
+  (this->base).pcGuideButton = (void *)0x0;
+  (this->base).xboxBackButton = (void *)0x0;
+  (this->base).xboxSelectButton = (void *)0x0;
+  (this->base).xboxPartyButton = (void *)0x0;
+  (this->base).xboxXButton = (void *)0x0;
+  (this->base).txtHelp = (void *)0x0;
+  (this->base).txtHelp1 = (void *)0x0;
+  (this->base).field_2c = 4;
+  (this->base).field_30 = 4;
+  *(undefined4 *)&(this->base).field_0x38 = 0;
+  (this->base).field_0x24 = 1;
+  (this->base).field_0x34 = 0;
+  (this->base).field_0x25 = 0;
+  *(undefined4 *)&(this->base).field_0x4c = 0;
+  (this->base).field_50 = false;
+  *(undefined ***)&this->base = vftable;
+  this->field_54 = 0;
+  this->field_58 = 0;
+  this->field_5c = 0;
+  this->field_60 = 0;
+  this->field_64 = 0;
+  this->field_68 = 0;
+  this->field_6c = 0;
+  this->field_70 = 0;
+  this->field_74 = 0;
+  this->field_78 = 0;
+  this->field_7c = 0;
+  this->field_80 = 0;
   return;
 }
 
@@ -4190,7 +4214,7 @@ CPrivateMatchSysLink * __thiscall CPrivateMatchSysLink::ctor_dtor(CPrivateMatchS
 
 {
   CPrivateMatchBase::ctor_dtor();
-  *(undefined ***)this = vftable;
+  *(undefined ***)&(this->base).base = vftable;
   return this;
 }
 
@@ -4206,74 +4230,74 @@ void __thiscall CPrivateMatchSysLink::vf01(CPrivateMatchSysLink *this,int param_
   
   iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&(this->base).base + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
+      (**(code **)(*(int *)&(this->base).base + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
+      (**(code **)(*(int *)&(this->base).base + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
   }
   if (iVar1 == 0x1a) {
-    (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&(this->base).base + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0) {
-    (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&(this->base).base + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0x27) {
-    (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&(this->base).base + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0x7e6) {
-    (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&(this->base).base + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
+      (**(code **)(*(int *)&(this->base).base + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
+      (**(code **)(*(int *)&(this->base).base + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
+      (**(code **)(*(int *)&(this->base).base + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
   }
   if (iVar1 == 0x7ec) {
-    (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&(this->base).base + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0x1e) {
-    (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&(this->base).base + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0xb) {
-    (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&(this->base).base + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0xf) {
-    (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&(this->base).base + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x0041649e. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(*(int *)this + 0x40))();
+    (**(code **)(*(int *)&(this->base).base + 0x40))();
     return;
   }
   CPrivateMatchBase::vf01();
@@ -4288,9 +4312,12 @@ CPrivateMatchSysLink * __thiscall
 CPrivateMatchSysLink::vf14(CPrivateMatchSysLink *this,byte param_2)
 
 {
+  void *pvVar1;
+  
   DAT_011e2d44 = 0;
-  *(undefined ***)this = CPrivateMatchBase::vftable;
-  Registry_MarkEntryLocked(*(undefined4 *)(this + 4),0x3ef);
+  pvVar1 = (this->base).base.xuiScene;
+  *(undefined ***)&(this->base).base = CPrivateMatchBase::vftable;
+  Registry_MarkEntryLocked(pvVar1,0x3ef);
   if ((param_2 & 1) != 0) {
     Mem_FreeOrRelease(this,DAT_011e18b8);
   }
@@ -4305,7 +4332,7 @@ CPrivateMatchLocal * __thiscall CPrivateMatchLocal::ctor_dtor(CPrivateMatchLocal
 
 {
   CPrivateMatchBase::ctor_dtor();
-  *(undefined ***)this = vftable;
+  *(undefined ***)&(this->base).base = vftable;
   return this;
 }
 
@@ -4321,74 +4348,74 @@ void __thiscall CPrivateMatchLocal::vf01(CPrivateMatchLocal *this,int param_2)
   
   iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&(this->base).base + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
+      (**(code **)(*(int *)&(this->base).base + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
+      (**(code **)(*(int *)&(this->base).base + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
   }
   if (iVar1 == 0x1a) {
-    (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&(this->base).base + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0) {
-    (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&(this->base).base + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0x27) {
-    (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&(this->base).base + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0x7e6) {
-    (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&(this->base).base + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
+      (**(code **)(*(int *)&(this->base).base + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
+      (**(code **)(*(int *)&(this->base).base + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
+      (**(code **)(*(int *)&(this->base).base + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
   }
   if (iVar1 == 0x7ec) {
-    (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&(this->base).base + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0x1e) {
-    (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&(this->base).base + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0xb) {
-    (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&(this->base).base + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0xf) {
-    (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&(this->base).base + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x004166ee. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(*(int *)this + 0x40))();
+    (**(code **)(*(int *)&(this->base).base + 0x40))();
     return;
   }
   CPrivateMatchBase::vf01();
@@ -4404,9 +4431,12 @@ void __thiscall CPrivateMatchLocal::vf01(CPrivateMatchLocal *this,int param_2)
 CPrivateMatchLocal * __thiscall CPrivateMatchLocal::vf14(CPrivateMatchLocal *this,byte param_2)
 
 {
+  void *pvVar1;
+  
   _DAT_011e2d48 = 0;
-  *(undefined ***)this = CPrivateMatchBase::vftable;
-  Registry_MarkEntryLocked(*(undefined4 *)(this + 4),0x3ef);
+  pvVar1 = (this->base).base.xuiScene;
+  *(undefined ***)&(this->base).base = CPrivateMatchBase::vftable;
+  Registry_MarkEntryLocked(pvVar1,0x3ef);
   if ((param_2 & 1) != 0) {
     Mem_FreeOrRelease(this,DAT_011e18b8);
   }
@@ -4420,27 +4450,27 @@ CPrivateMatchLocal * __thiscall CPrivateMatchLocal::vf14(CPrivateMatchLocal *thi
 void __thiscall CPrivateMatch_Setup::ctor_dtor(CPrivateMatch_Setup *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x24] = (CPrivateMatch_Setup)0x1;
-  this[0x34] = (CPrivateMatch_Setup)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (CPrivateMatch_Setup)0x0;
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x6c) = 0;
-  *(undefined4 *)(this + 0x70) = 0;
-  *(undefined4 *)(this + 0x74) = 0;
-  *(undefined4 *)(this + 0x78) = 0;
-  this[0x25] = (CPrivateMatch_Setup)0x1;
+  (this->base).xuiScene = (void *)0x0;
+  (this->base).pcGuideButton = (void *)0x0;
+  (this->base).xboxBackButton = (void *)0x0;
+  (this->base).xboxSelectButton = (void *)0x0;
+  (this->base).xboxPartyButton = (void *)0x0;
+  (this->base).xboxXButton = (void *)0x0;
+  (this->base).txtHelp = (void *)0x0;
+  (this->base).txtHelp1 = (void *)0x0;
+  (this->base).field_2c = 4;
+  (this->base).field_30 = 4;
+  *(undefined4 *)&(this->base).field_0x38 = 0;
+  (this->base).field_0x24 = 1;
+  (this->base).field_0x34 = 0;
+  *(undefined4 *)&(this->base).field_0x4c = 0;
+  (this->base).field_50 = false;
+  *(undefined ***)&this->base = vftable;
+  this->field_6c = 0;
+  this->field_70 = 0;
+  this->field_74 = 0;
+  this->field_78 = 0;
+  (this->base).field_0x25 = 1;
   return;
 }
 
@@ -4500,31 +4530,31 @@ uint Xui_QueryListClass(void)
 void __thiscall CPrivateMatch_Setup_Advanced::ctor_dtor(CPrivateMatch_Setup_Advanced *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x34] = (CPrivateMatch_Setup_Advanced)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (CPrivateMatch_Setup_Advanced)0x0;
-  *(undefined ***)this = vftable;
-  this[0x24] = (CPrivateMatch_Setup_Advanced)0x1;
-  *(undefined4 *)(this + 0x54) = 0xf;
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 100) = 0;
-  *(undefined4 *)(this + 0x68) = 0;
-  *(undefined4 *)(this + 0x6c) = 0;
-  *(undefined4 *)(this + 0x70) = 0;
-  *(undefined4 *)(this + 0x74) = 0;
-  *(undefined4 *)(this + 0x78) = 0;
-  this[0x25] = (CPrivateMatch_Setup_Advanced)0x1;
+  (this->base).xuiScene = (void *)0x0;
+  (this->base).pcGuideButton = (void *)0x0;
+  (this->base).xboxBackButton = (void *)0x0;
+  (this->base).xboxSelectButton = (void *)0x0;
+  (this->base).xboxPartyButton = (void *)0x0;
+  (this->base).xboxXButton = (void *)0x0;
+  (this->base).txtHelp = (void *)0x0;
+  (this->base).txtHelp1 = (void *)0x0;
+  (this->base).field_2c = 4;
+  (this->base).field_30 = 4;
+  *(undefined4 *)&(this->base).field_0x38 = 0;
+  (this->base).field_0x34 = 0;
+  *(undefined4 *)&(this->base).field_0x4c = 0;
+  (this->base).field_50 = false;
+  *(undefined ***)&this->base = vftable;
+  (this->base).field_0x24 = 1;
+  this->field_54 = 0xf;
+  this->field_60 = 0;
+  this->field_64 = 0;
+  this->field_68 = 0;
+  this->field_6c = 0;
+  this->field_70 = 0;
+  this->field_74 = 0;
+  this->field_78 = 0;
+  (this->base).field_0x25 = 1;
   return;
 }
 
@@ -4535,29 +4565,29 @@ void __thiscall CPrivateMatch_Setup_Advanced::ctor_dtor(CPrivateMatch_Setup_Adva
 void __thiscall CBots::ctor_dtor(CBots *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x34] = (CBots)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (CBots)0x0;
-  *(undefined ***)this = vftable;
-  this[0x24] = (CBots)0x1;
-  *(undefined4 *)(this + 0x54) = 0;
-  *(undefined4 *)(this + 0x58) = 0;
-  *(undefined4 *)(this + 0x5c) = 0;
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 100) = 0;
-  *(undefined4 *)(this + 0x68) = 0;
-  this[0x25] = (CBots)0x1;
+  (this->base).xuiScene = (void *)0x0;
+  (this->base).pcGuideButton = (void *)0x0;
+  (this->base).xboxBackButton = (void *)0x0;
+  (this->base).xboxSelectButton = (void *)0x0;
+  (this->base).xboxPartyButton = (void *)0x0;
+  (this->base).xboxXButton = (void *)0x0;
+  (this->base).txtHelp = (void *)0x0;
+  (this->base).txtHelp1 = (void *)0x0;
+  (this->base).field_2c = 4;
+  (this->base).field_30 = 4;
+  *(undefined4 *)&(this->base).field_0x38 = 0;
+  (this->base).field_0x34 = 0;
+  *(undefined4 *)&(this->base).field_0x4c = 0;
+  (this->base).field_50 = false;
+  *(undefined ***)&this->base = vftable;
+  (this->base).field_0x24 = 1;
+  this->field_54 = 0;
+  this->field_58 = 0;
+  this->field_5c = 0;
+  this->field_60 = 0;
+  this->field_64 = 0;
+  this->field_68 = 0;
+  (this->base).field_0x25 = 1;
   return;
 }
 
@@ -4568,34 +4598,34 @@ void __thiscall CBots::ctor_dtor(CBots *this)
 CRace * __thiscall CRace::ctor_dtor(CRace *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x24] = (CRace)0x1;
-  this[0x34] = (CRace)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (CRace)0x0;
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 100) = 0;
-  *(undefined4 *)(this + 0x68) = 0;
-  *(undefined4 *)(this + 0x6c) = 0;
-  *(undefined4 *)(this + 0x70) = 0;
-  *(undefined4 *)(this + 0x74) = 0;
-  *(undefined4 *)(this + 0x78) = 0;
-  *(undefined4 *)(this + 0x7c) = 0;
-  *(undefined4 *)(this + 0x80) = 0;
-  *(undefined4 *)(this + 0x84) = 0;
-  *(undefined4 *)(this + 0x98) = 0;
+  (this->base).xuiScene = (void *)0x0;
+  (this->base).pcGuideButton = (void *)0x0;
+  (this->base).xboxBackButton = (void *)0x0;
+  (this->base).xboxSelectButton = (void *)0x0;
+  (this->base).xboxPartyButton = (void *)0x0;
+  (this->base).xboxXButton = (void *)0x0;
+  (this->base).txtHelp = (void *)0x0;
+  (this->base).txtHelp1 = (void *)0x0;
+  (this->base).field_2c = 4;
+  (this->base).field_30 = 4;
+  *(undefined4 *)&(this->base).field_0x38 = 0;
+  (this->base).field_0x24 = 1;
+  (this->base).field_0x34 = 0;
+  *(undefined4 *)&(this->base).field_0x4c = 0;
+  (this->base).field_50 = false;
+  *(undefined ***)&this->base = vftable;
+  this->field_64 = 0;
+  this->field_68 = 0;
+  this->field_6c = 0;
+  this->field_70 = 0;
+  this->field_74 = 0;
+  this->field_78 = 0;
+  this->field_7c = 0;
+  this->field_80 = 0;
+  this->field_84 = 0;
+  this->field_98 = 0;
   Class_InitSlotDefaults();
-  this[0x25] = (CRace)0x1;
+  (this->base).field_0x25 = 1;
   return this;
 }
 
@@ -4630,30 +4660,30 @@ uint Xui_GetNavButtonClassId(void)
 void __thiscall CSettings::ctor_dtor(CSettings *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x24] = (CSettings)0x1;
-  this[0x34] = (CSettings)0x0;
-  this[0x25] = (CSettings)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (CSettings)0x0;
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x54) = 0;
-  *(undefined4 *)(this + 0x58) = 0;
-  *(undefined4 *)(this + 0x5c) = 0;
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 100) = 0;
-  *(undefined4 *)(this + 0x68) = 0;
-  *(undefined4 *)(this + 0x6c) = 0;
+  (this->base).xuiScene = (void *)0x0;
+  (this->base).pcGuideButton = (void *)0x0;
+  (this->base).xboxBackButton = (void *)0x0;
+  (this->base).xboxSelectButton = (void *)0x0;
+  (this->base).xboxPartyButton = (void *)0x0;
+  (this->base).xboxXButton = (void *)0x0;
+  (this->base).txtHelp = (void *)0x0;
+  (this->base).txtHelp1 = (void *)0x0;
+  (this->base).field_2c = 4;
+  (this->base).field_30 = 4;
+  *(undefined4 *)&(this->base).field_0x38 = 0;
+  (this->base).field_0x24 = 1;
+  (this->base).field_0x34 = 0;
+  (this->base).field_0x25 = 0;
+  *(undefined4 *)&(this->base).field_0x4c = 0;
+  (this->base).field_50 = false;
+  *(undefined ***)&this->base = vftable;
+  this->field_54 = 0;
+  this->field_58 = (void *)0x0;
+  this->field_5c = 0;
+  this->field_60 = 0;
+  this->field_64 = 0;
+  this->field_68 = (void *)0x0;
+  this->field_6c = (void *)0x0;
   return;
 }
 
@@ -4664,29 +4694,29 @@ void __thiscall CSettings::ctor_dtor(CSettings *this)
 void __thiscall CSettings_Audio::ctor_dtor(CSettings_Audio *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x24] = (CSettings_Audio)0x1;
-  this[0x34] = (CSettings_Audio)0x0;
-  this[0x25] = (CSettings_Audio)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (CSettings_Audio)0x0;
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x54) = 0;
-  *(undefined4 *)(this + 0x58) = 0;
-  *(undefined4 *)(this + 0x5c) = 0;
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 100) = 0;
-  *(undefined4 *)(this + 0x68) = 0xd;
+  (this->base).xuiScene = (void *)0x0;
+  (this->base).pcGuideButton = (void *)0x0;
+  (this->base).xboxBackButton = (void *)0x0;
+  (this->base).xboxSelectButton = (void *)0x0;
+  (this->base).xboxPartyButton = (void *)0x0;
+  (this->base).xboxXButton = (void *)0x0;
+  (this->base).txtHelp = (void *)0x0;
+  (this->base).txtHelp1 = (void *)0x0;
+  (this->base).field_2c = 4;
+  (this->base).field_30 = 4;
+  *(undefined4 *)&(this->base).field_0x38 = 0;
+  (this->base).field_0x24 = 1;
+  (this->base).field_0x34 = 0;
+  (this->base).field_0x25 = 0;
+  *(undefined4 *)&(this->base).field_0x4c = 0;
+  (this->base).field_50 = false;
+  *(undefined ***)&this->base = vftable;
+  this->field_54 = 0;
+  this->field_58 = (void *)0x0;
+  this->field_5c = (void *)0x0;
+  this->field_60 = (void *)0x0;
+  this->field_64 = (void *)0x0;
+  this->field_68 = 0xd;
   return;
 }
 
@@ -4713,31 +4743,31 @@ undefined4 __thiscall CSettings_Control_Xbox::ctor_dtor(undefined4 param_1,undef
 CSettings_Control_Xbox * __thiscall CSettings_Control_Xbox::ctor_dtor(CSettings_Control_Xbox *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x24] = (CSettings_Control_Xbox)0x1;
-  this[0x34] = (CSettings_Control_Xbox)0x0;
-  this[0x25] = (CSettings_Control_Xbox)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (CSettings_Control_Xbox)0x0;
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x54) = 0;
-  *(undefined4 *)(this + 0x58) = 0;
-  *(undefined4 *)(this + 0x5c) = 0;
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 100) = 0;
-  *(undefined4 *)(this + 0x68) = 0;
-  *(undefined4 *)(this + 0x6c) = 0;
-  *(undefined4 *)(this + 0x70) = 0;
+  (this->base).xuiScene = (void *)0x0;
+  (this->base).pcGuideButton = (void *)0x0;
+  (this->base).xboxBackButton = (void *)0x0;
+  (this->base).xboxSelectButton = (void *)0x0;
+  (this->base).xboxPartyButton = (void *)0x0;
+  (this->base).xboxXButton = (void *)0x0;
+  (this->base).txtHelp = (void *)0x0;
+  (this->base).txtHelp1 = (void *)0x0;
+  (this->base).field_2c = 4;
+  (this->base).field_30 = 4;
+  *(undefined4 *)&(this->base).field_0x38 = 0;
+  (this->base).field_0x24 = 1;
+  (this->base).field_0x34 = 0;
+  (this->base).field_0x25 = 0;
+  *(undefined4 *)&(this->base).field_0x4c = 0;
+  (this->base).field_50 = false;
+  *(undefined ***)&this->base = vftable;
+  this->field_54 = (void *)0x0;
+  this->field_58 = (void *)0x0;
+  this->field_5c = (void *)0x0;
+  this->field_60 = (void *)0x0;
+  this->field_64 = (void *)0x0;
+  this->field_68 = (void *)0x0;
+  this->field_6c = 0;
+  this->field_70 = (void *)0x0;
   Class_InitVectorMembers();
   return this;
 }
@@ -4761,35 +4791,35 @@ CSettings_Control_Xbox_Advanced::ctor_dtor(undefined4 param_1,undefined4 *param_
 
 
 
-// 00416c40  CSettings_Control_Xbox_Advanced::ctor_dtor
+// 00416c40  CSettings_Control_Xbox_Advanced::Ctor
 
 CSettings_Control_Xbox_Advanced * __thiscall
-CSettings_Control_Xbox_Advanced::ctor_dtor(CSettings_Control_Xbox_Advanced *this)
+CSettings_Control_Xbox_Advanced::Ctor(CSettings_Control_Xbox_Advanced *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x24] = (CSettings_Control_Xbox_Advanced)0x1;
-  this[0x34] = (CSettings_Control_Xbox_Advanced)0x0;
-  this[0x25] = (CSettings_Control_Xbox_Advanced)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (CSettings_Control_Xbox_Advanced)0x0;
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x54) = 0;
-  *(undefined4 *)(this + 0x58) = 0;
-  *(undefined4 *)(this + 0x5c) = 0;
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 100) = 0;
-  *(undefined4 *)(this + 0x68) = 0;
+  (this->base).xuiScene = (void *)0x0;
+  (this->base).pcGuideButton = (void *)0x0;
+  (this->base).xboxBackButton = (void *)0x0;
+  (this->base).xboxSelectButton = (void *)0x0;
+  (this->base).xboxPartyButton = (void *)0x0;
+  (this->base).xboxXButton = (void *)0x0;
+  (this->base).txtHelp = (void *)0x0;
+  (this->base).txtHelp1 = (void *)0x0;
+  (this->base).field_2c = 4;
+  (this->base).field_30 = 4;
+  *(undefined4 *)&(this->base).field_0x38 = 0;
+  (this->base).field_0x24 = 1;
+  (this->base).field_0x34 = 0;
+  (this->base).field_0x25 = 0;
+  *(undefined4 *)&(this->base).field_0x4c = 0;
+  (this->base).field_50 = false;
+  *(undefined ***)&this->base = vftable;
+  this->field_54 = 0;
+  this->field_58 = 0;
+  this->field_5c = 0;
+  this->field_60 = 0;
+  this->field_64 = 0;
+  this->field_68 = 0;
   Class_InitVectorMembers();
   return this;
 }
@@ -4813,30 +4843,30 @@ CSettings_Control_Xbox_Buttons::ctor_dtor(undefined4 param_1,undefined4 *param_2
 
 
 
-// 00416ce0  CSettings_Control_Xbox_Buttons::ctor_dtor
+// 00416ce0  CSettings_Control_Xbox_Buttons::Ctor
 
 CSettings_Control_Xbox_Buttons * __thiscall
-CSettings_Control_Xbox_Buttons::ctor_dtor(CSettings_Control_Xbox_Buttons *this)
+CSettings_Control_Xbox_Buttons::Ctor(CSettings_Control_Xbox_Buttons *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x24] = (CSettings_Control_Xbox_Buttons)0x1;
-  this[0x34] = (CSettings_Control_Xbox_Buttons)0x0;
-  this[0x25] = (CSettings_Control_Xbox_Buttons)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (CSettings_Control_Xbox_Buttons)0x0;
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x54) = 0;
+  (this->base).xuiScene = (void *)0x0;
+  (this->base).pcGuideButton = (void *)0x0;
+  (this->base).xboxBackButton = (void *)0x0;
+  (this->base).xboxSelectButton = (void *)0x0;
+  (this->base).xboxPartyButton = (void *)0x0;
+  (this->base).xboxXButton = (void *)0x0;
+  (this->base).txtHelp = (void *)0x0;
+  (this->base).txtHelp1 = (void *)0x0;
+  (this->base).field_2c = 4;
+  (this->base).field_30 = 4;
+  *(undefined4 *)&(this->base).field_0x38 = 0;
+  (this->base).field_0x24 = 1;
+  (this->base).field_0x34 = 0;
+  (this->base).field_0x25 = 0;
+  *(undefined4 *)&(this->base).field_0x4c = 0;
+  (this->base).field_50 = false;
+  *(undefined ***)&this->base = vftable;
+  this->field_54 = 0;
   Class_InitVectorMembers();
   return this;
 }
@@ -4860,101 +4890,101 @@ CSettings_Control_Xbox_Thumbsticks::ctor_dtor(undefined4 param_1,undefined4 *par
 
 
 
-// 00416d70  CSettings_Control_Xbox_Thumbsticks::ctor_dtor
+// 00416d70  CSettings_Control_Xbox_Thumbsticks::Ctor
 
 CSettings_Control_Xbox_Thumbsticks * __thiscall
-CSettings_Control_Xbox_Thumbsticks::ctor_dtor(CSettings_Control_Xbox_Thumbsticks *this)
+CSettings_Control_Xbox_Thumbsticks::Ctor(CSettings_Control_Xbox_Thumbsticks *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x24] = (CSettings_Control_Xbox_Thumbsticks)0x1;
-  this[0x34] = (CSettings_Control_Xbox_Thumbsticks)0x0;
-  this[0x25] = (CSettings_Control_Xbox_Thumbsticks)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (CSettings_Control_Xbox_Thumbsticks)0x0;
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x54) = 0;
+  (this->base).xuiScene = (void *)0x0;
+  (this->base).pcGuideButton = (void *)0x0;
+  (this->base).xboxBackButton = (void *)0x0;
+  (this->base).xboxSelectButton = (void *)0x0;
+  (this->base).xboxPartyButton = (void *)0x0;
+  (this->base).xboxXButton = (void *)0x0;
+  (this->base).txtHelp = (void *)0x0;
+  (this->base).txtHelp1 = (void *)0x0;
+  (this->base).field_2c = 4;
+  (this->base).field_30 = 4;
+  *(undefined4 *)&(this->base).field_0x38 = 0;
+  (this->base).field_0x24 = 1;
+  (this->base).field_0x34 = 0;
+  (this->base).field_0x25 = 0;
+  *(undefined4 *)&(this->base).field_0x4c = 0;
+  (this->base).field_50 = false;
+  *(undefined ***)&this->base = vftable;
+  this->field_54 = 0;
   Class_InitVectorMembers();
   return this;
 }
 
 
 
-// 00416dc0  CSettings_Video::ctor_dtor
+// 00416dc0  CSettings_Video::Ctor
 
-void __thiscall CSettings_Video::ctor_dtor(CSettings_Video *this)
+void __thiscall CSettings_Video::Ctor(CSettings_Video *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x34] = (CSettings_Video)0x0;
-  this[0x25] = (CSettings_Video)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (CSettings_Video)0x0;
-  this[0x24] = (CSettings_Video)0x1;
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x54) = 0;
-  *(undefined4 *)(this + 0x58) = 0;
-  *(undefined4 *)(this + 0x5c) = 0;
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 100) = 0;
-  *(undefined4 *)(this + 0x68) = 0;
-  *(undefined4 *)(this + 0x6c) = 0xe;
-  *(undefined4 *)(this + 0x94) = 0xe;
+  (this->base).xuiScene = (void *)0x0;
+  (this->base).pcGuideButton = (void *)0x0;
+  (this->base).xboxBackButton = (void *)0x0;
+  (this->base).xboxSelectButton = (void *)0x0;
+  (this->base).xboxPartyButton = (void *)0x0;
+  (this->base).xboxXButton = (void *)0x0;
+  (this->base).txtHelp = (void *)0x0;
+  (this->base).txtHelp1 = (void *)0x0;
+  (this->base).field_2c = 4;
+  (this->base).field_30 = 4;
+  *(undefined4 *)&(this->base).field_0x38 = 0;
+  (this->base).field_0x34 = 0;
+  (this->base).field_0x25 = 0;
+  *(undefined4 *)&(this->base).field_0x4c = 0;
+  (this->base).field_50 = false;
+  (this->base).field_0x24 = 1;
+  *(undefined ***)&this->base = vftable;
+  this->field_54 = 0;
+  this->field_58 = 0;
+  this->field_5c = 0;
+  this->field_60 = 0;
+  this->field_64 = 0;
+  this->field_68 = 0;
+  this->field_6c = 0xe;
+  this->field_94 = 0xe;
   return;
 }
 
 
 
-// 00416e30  CSettings_Video_Advanced::ctor_dtor
+// 00416e30  CSettings_Video_Advanced::Ctor
 
-void __thiscall CSettings_Video_Advanced::ctor_dtor(CSettings_Video_Advanced *this)
+void __thiscall CSettings_Video_Advanced::Ctor(CSettings_Video_Advanced *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x34] = (CSettings_Video_Advanced)0x0;
-  this[0x25] = (CSettings_Video_Advanced)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (CSettings_Video_Advanced)0x0;
-  this[0x24] = (CSettings_Video_Advanced)0x1;
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x54) = 0;
-  *(undefined4 *)(this + 0x58) = 0;
-  *(undefined4 *)(this + 0x5c) = 0;
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 100) = 0;
-  *(undefined4 *)(this + 0x68) = 0;
-  *(undefined4 *)(this + 0x6c) = 0xe;
-  *(undefined4 *)(this + 0x94) = 0xe;
+  (this->base).xuiScene = (void *)0x0;
+  (this->base).pcGuideButton = (void *)0x0;
+  (this->base).xboxBackButton = (void *)0x0;
+  (this->base).xboxSelectButton = (void *)0x0;
+  (this->base).xboxPartyButton = (void *)0x0;
+  (this->base).xboxXButton = (void *)0x0;
+  (this->base).txtHelp = (void *)0x0;
+  (this->base).txtHelp1 = (void *)0x0;
+  (this->base).field_2c = 4;
+  (this->base).field_30 = 4;
+  *(undefined4 *)&(this->base).field_0x38 = 0;
+  (this->base).field_0x34 = 0;
+  (this->base).field_0x25 = 0;
+  *(undefined4 *)&(this->base).field_0x4c = 0;
+  (this->base).field_50 = false;
+  (this->base).field_0x24 = 1;
+  *(undefined ***)&this->base = vftable;
+  this->field_54 = 0;
+  this->field_58 = 0;
+  this->field_5c = 0;
+  this->field_60 = 0;
+  this->field_64 = 0;
+  this->field_68 = 0;
+  this->field_6c = 0xe;
+  this->field_94 = 0xe;
   return;
 }
 
@@ -5014,36 +5044,36 @@ CPublicMatch_Connecting * __thiscall
 CPublicMatch_Connecting::ctor_dtor(CPublicMatch_Connecting *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x24] = (CPublicMatch_Connecting)0x1;
-  this[0x34] = (CPublicMatch_Connecting)0x0;
-  this[0x25] = (CPublicMatch_Connecting)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (CPublicMatch_Connecting)0x0;
-  *(undefined ***)this = vftable;
+  (this->base).xuiScene = (void *)0x0;
+  (this->base).pcGuideButton = (void *)0x0;
+  (this->base).xboxBackButton = (void *)0x0;
+  (this->base).xboxSelectButton = (void *)0x0;
+  (this->base).xboxPartyButton = (void *)0x0;
+  (this->base).xboxXButton = (void *)0x0;
+  (this->base).txtHelp = (void *)0x0;
+  (this->base).txtHelp1 = (void *)0x0;
+  (this->base).field_2c = 4;
+  (this->base).field_30 = 4;
+  *(undefined4 *)&(this->base).field_0x38 = 0;
+  (this->base).field_0x24 = 1;
+  (this->base).field_0x34 = 0;
+  (this->base).field_0x25 = 0;
+  *(undefined4 *)&(this->base).field_0x4c = 0;
+  (this->base).field_50 = false;
+  *(undefined ***)&this->base = vftable;
   Class_InitSlotDefaults();
-  *(undefined4 *)(this + 0x35124) = 0;
-  *(undefined4 *)(this + 0x35128) = 0;
-  *(undefined4 *)(this + 0x3512c) = 0;
-  *(undefined4 *)(this + 0x35130) = 0;
-  *(undefined4 *)(this + 0x35134) = 0;
-  *(undefined4 *)(this + 0x35138) = 0;
-  *(undefined4 *)(this + 0x3513c) = 0;
-  *(undefined4 *)(this + 0x35140) = 0;
-  *(undefined4 *)(this + 0x35144) = 0;
-  *(undefined4 *)(this + 0x35148) = 0;
-  *(undefined4 *)(this + 0x3514c) = 0;
-  *(undefined4 *)(this + 0x35154) = 0;
+  this->field_35124 = 0;
+  this->field_35128 = 0;
+  this->field_3512c = 0;
+  this->field_35130 = 0;
+  this->field_35134 = 0;
+  this->field_35138 = 0;
+  this->field_3513c = 0;
+  this->field_35140 = 0;
+  this->field_35144 = 0;
+  this->field_35148 = 0;
+  this->field_3514c = 0;
+  this->field_35154 = 0;
   return this;
 }
 
@@ -5102,40 +5132,40 @@ uint XuiList_RegisterClass(void)
 void __thiscall CDedicatedServerBrowser::ctor_dtor(CDedicatedServerBrowser *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x24] = (CDedicatedServerBrowser)0x1;
-  this[0x34] = (CDedicatedServerBrowser)0x0;
-  this[0x25] = (CDedicatedServerBrowser)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (CDedicatedServerBrowser)0x0;
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x54) = 0;
-  *(undefined4 *)(this + 0x58) = 0;
-  *(undefined4 *)(this + 0x5c) = 0;
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 100) = 0;
-  *(undefined4 *)(this + 0x68) = 0;
-  *(undefined4 *)(this + 0x6c) = 0;
-  *(undefined4 *)(this + 0x70) = 0;
-  *(undefined4 *)(this + 0x74) = 0;
-  *(undefined4 *)(this + 0x78) = 0;
-  *(undefined4 *)(this + 0x7c) = 0;
-  *(undefined4 *)(this + 0x80) = 0;
-  *(undefined4 *)(this + 0x84) = 0;
-  *(undefined4 *)(this + 0x88) = 0;
-  *(undefined4 *)(this + 0x8c) = 0;
-  *(undefined4 *)(this + 0x90) = 0;
-  *(undefined4 *)(this + 0x94) = 0;
+  (this->base).xuiScene = (void *)0x0;
+  (this->base).pcGuideButton = (void *)0x0;
+  (this->base).xboxBackButton = (void *)0x0;
+  (this->base).xboxSelectButton = (void *)0x0;
+  (this->base).xboxPartyButton = (void *)0x0;
+  (this->base).xboxXButton = (void *)0x0;
+  (this->base).txtHelp = (void *)0x0;
+  (this->base).txtHelp1 = (void *)0x0;
+  (this->base).field_2c = 4;
+  (this->base).field_30 = 4;
+  *(undefined4 *)&(this->base).field_0x38 = 0;
+  (this->base).field_0x24 = 1;
+  (this->base).field_0x34 = 0;
+  (this->base).field_0x25 = 0;
+  *(undefined4 *)&(this->base).field_0x4c = 0;
+  (this->base).field_50 = false;
+  *(undefined ***)&this->base = vftable;
+  this->field_54 = 0;
+  this->field_58 = 0;
+  this->field_5c = 0;
+  this->field_60 = 0;
+  this->field_64 = 0;
+  this->field_68 = 0;
+  this->field_6c = 0;
+  this->field_70 = 0;
+  this->field_74 = 0;
+  this->field_78 = 0;
+  this->field_7c = 0;
+  this->field_80 = 0;
+  this->field_84 = 0;
+  this->field_88 = 0;
+  this->field_8c = 0;
+  this->field_90 = (void *)0x0;
+  this->field_94 = (void *)0x0;
   return;
 }
 
@@ -5152,74 +5182,76 @@ undefined4 __thiscall CDedicatedServerBrowser::vf01(CDedicatedServerBrowser *thi
   
   iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      uVar3 = (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      uVar3 = (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x1a) {
-    uVar3 = (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8)
+    ;
     return uVar3;
   }
   if (iVar1 == 0) {
-    uVar3 = (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x27) {
-    uVar3 = (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e6) {
-    uVar3 = (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      uVar3 = (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x7ec) {
-    uVar3 = (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x1e) {
-    uVar3 = (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xf) {
-    uVar3 = (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8)
+    ;
     return uVar3;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x004173ee. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (**(code **)(*(int *)this + 0x40))();
+    uVar3 = (**(code **)(*(int *)&this->base + 0x40))();
     return uVar3;
   }
   return 0;
@@ -5234,18 +5266,18 @@ void __thiscall CDedicatedServerBrowser::ctor_dtor(CDedicatedServerBrowser *this
 {
   LONG LVar1;
   
-  *(undefined ***)this = vftable;
+  *(undefined ***)&this->base = vftable;
   DAT_011e7e30 = 0;
-  if (*(int *)(this + 0x94) != 0) {
-    LVar1 = InterlockedDecrement((LONG *)(*(int *)(this + 0x94) + -4));
+  if (this->field_94 != (void *)0x0) {
+    LVar1 = InterlockedDecrement((LONG *)((int)this->field_94 + -4));
     if (LVar1 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0x94) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)this->field_94 + -4,DAT_011e86d8);
     }
   }
-  if (*(int *)(this + 0x90) != 0) {
-    LVar1 = InterlockedDecrement((LONG *)(*(int *)(this + 0x90) + -4));
+  if (this->field_90 != (void *)0x0) {
+    LVar1 = InterlockedDecrement((LONG *)((int)this->field_90 + -4));
     if (LVar1 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0x90) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)this->field_90 + -4,DAT_011e86d8);
     }
   }
   return;
@@ -5273,6 +5305,8 @@ CDedicatedServerBrowser::vf14(CDedicatedServerBrowser *this,byte param_2)
 KeyPair * __thiscall Netlib::KeyPair::ctor_dtor(KeyPair *this)
 
 {
+  NetworkTrunkPortAddress *pNVar1;
+  KeyPair *pKVar2;
   void *local_c;
   undefined1 *puStack_8;
   undefined4 local_4;
@@ -5280,59 +5314,167 @@ KeyPair * __thiscall Netlib::KeyPair::ctor_dtor(KeyPair *this)
   puStack_8 = &LAB_00e2ab58;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x34] = (KeyPair)0x0;
-  this[0x25] = (KeyPair)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (KeyPair)0x0;
-  *(undefined ***)this = CDedicatedServerGateway::vftable;
-  this[0x24] = (KeyPair)0x1;
-  *(undefined4 *)(this + 0x54) = 0;
-  *(undefined4 *)(this + 0x58) = 0;
-  *(undefined4 *)(this + 0x5c) = 0;
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 100) = 0;
-  *(undefined4 *)(this + 0x68) = 0;
-  *(undefined4 *)(this + 0x6c) = 0;
-  *(undefined4 *)(this + 0x70) = 0;
-  *(undefined4 *)(this + 0x74) = 0;
-  *(undefined4 *)(this + 0x78) = 0;
-  *(undefined4 *)(this + 0x7c) = 0;
-  *(undefined4 *)(this + 0x80) = 0;
-  *(undefined4 *)(this + 0x84) = 0;
-  *(undefined4 *)(this + 0x88) = 0;
-  *(undefined4 *)(this + 0x8c) = 0;
-  *(undefined4 *)(this + 0x90) = 0;
-  *(undefined4 *)(this + 0x94) = 0;
-  *(undefined4 *)(this + 0x98) = 0;
-  *(undefined4 *)(this + 0xa8) = 0;
-  this[0xb0] = (KeyPair)0x0;
-  *(undefined ***)(this + 0xac) = vftable;
-  this[0xf0] = (KeyPair)0x1;
-  this[0xfa] = (KeyPair)0x1;
-  this[0x110] = (KeyPair)0x0;
-  *(undefined ***)(this + 0x10c) = NetworkTrunkPortAddress::vftable;
-  *(undefined ***)(this + 0x150) = NetworkAddress::vftable;
-  this[0x194] = (KeyPair)0x1;
-  this[0x154] = (KeyPair)0x0;
-  *(undefined4 *)(this + 0x1bc) = 4;
-  *(undefined4 *)(this + 0x1c0) = 0x80000000;
-  *(undefined4 *)(this + 0x1d0) = 0;
-  *(undefined4 *)(this + 0x1d4) = 0;
-  *(undefined4 *)(this + 0x1d8) = 0;
+  (this->base).name[0] = '\0';
+  (this->base).name[1] = '\0';
+  (this->base).name[2] = '\0';
+  (this->base).name[3] = '\0';
+  (this->base).name[4] = '\0';
+  (this->base).name[5] = '\0';
+  (this->base).name[6] = '\0';
+  (this->base).name[7] = '\0';
+  (this->base).name[8] = '\0';
+  (this->base).name[9] = '\0';
+  (this->base).name[10] = '\0';
+  (this->base).name[0xb] = '\0';
+  (this->base).name[0xc] = '\0';
+  (this->base).name[0xd] = '\0';
+  (this->base).name[0xe] = '\0';
+  (this->base).name[0xf] = '\0';
+  (this->base).name[0x10] = '\0';
+  (this->base).name[0x11] = '\0';
+  (this->base).name[0x12] = '\0';
+  (this->base).name[0x13] = '\0';
+  (this->base).name[0x14] = '\0';
+  (this->base).name[0x15] = '\0';
+  (this->base).name[0x16] = '\0';
+  (this->base).name[0x17] = '\0';
+  (this->base).name[0x18] = '\0';
+  (this->base).name[0x19] = '\0';
+  (this->base).name[0x1a] = '\0';
+  (this->base).name[0x1b] = '\0';
+  (this->base).name[0x1c] = '\0';
+  (this->base).name[0x1d] = '\0';
+  (this->base).name[0x1e] = '\0';
+  (this->base).name[0x1f] = '\0';
+  (this->base).name[0x28] = '\x04';
+  (this->base).name[0x29] = '\0';
+  (this->base).name[0x2a] = '\0';
+  (this->base).name[0x2b] = '\0';
+  (this->base).name[0x2c] = '\x04';
+  (this->base).name[0x2d] = '\0';
+  (this->base).name[0x2e] = '\0';
+  (this->base).name[0x2f] = '\0';
+  (this->base).name[0x34] = '\0';
+  (this->base).name[0x35] = '\0';
+  (this->base).name[0x36] = '\0';
+  (this->base).name[0x37] = '\0';
+  (this->base).name[0x30] = '\0';
+  (this->base).name[0x21] = '\0';
+  this->field_4c = 0;
+  this->field_4e[0] = 0;
+  this->field_4e[1] = 0;
+  this->field_4e[2] = 0;
+  (this->base).vftable = CDedicatedServerGateway::vftable;
+  (this->base).name[0x20] = '\x01';
+  *(undefined4 *)(this->field_4e + 6) = 0;
+  this->field_56[2] = 0;
+  this->field_56[3] = 0;
+  this->field_56[4] = 0;
+  this->field_56[5] = 0;
+  *(undefined4 *)(this->field_56 + 6) = 0;
+  (this->trunkPortAddress).base.vftable = (void *)0x0;
+  (this->trunkPortAddress).base.name[0] = '\0';
+  (this->trunkPortAddress).base.name[1] = '\0';
+  (this->trunkPortAddress).base.name[2] = '\0';
+  (this->trunkPortAddress).base.name[3] = '\0';
+  pNVar1 = &this->trunkPortAddress;
+  (pNVar1->base).name[4] = '\0';
+  (pNVar1->base).name[5] = '\0';
+  (pNVar1->base).name[6] = '\0';
+  (pNVar1->base).name[7] = '\0';
+  pNVar1 = &this->trunkPortAddress;
+  (pNVar1->base).name[8] = '\0';
+  (pNVar1->base).name[9] = '\0';
+  (pNVar1->base).name[10] = '\0';
+  (pNVar1->base).name[0xb] = '\0';
+  pNVar1 = &this->trunkPortAddress;
+  (pNVar1->base).name[0xc] = '\0';
+  (pNVar1->base).name[0xd] = '\0';
+  (pNVar1->base).name[0xe] = '\0';
+  (pNVar1->base).name[0xf] = '\0';
+  pNVar1 = &this->trunkPortAddress;
+  (pNVar1->base).name[0x10] = '\0';
+  (pNVar1->base).name[0x11] = '\0';
+  (pNVar1->base).name[0x12] = '\0';
+  (pNVar1->base).name[0x13] = '\0';
+  pNVar1 = &this->trunkPortAddress;
+  (pNVar1->base).name[0x14] = '\0';
+  (pNVar1->base).name[0x15] = '\0';
+  (pNVar1->base).name[0x16] = '\0';
+  (pNVar1->base).name[0x17] = '\0';
+  pNVar1 = &this->trunkPortAddress;
+  (pNVar1->base).name[0x18] = '\0';
+  (pNVar1->base).name[0x19] = '\0';
+  (pNVar1->base).name[0x1a] = '\0';
+  (pNVar1->base).name[0x1b] = '\0';
+  pNVar1 = &this->trunkPortAddress;
+  (pNVar1->base).name[0x1c] = '\0';
+  (pNVar1->base).name[0x1d] = '\0';
+  (pNVar1->base).name[0x1e] = '\0';
+  (pNVar1->base).name[0x1f] = '\0';
+  pNVar1 = &this->trunkPortAddress;
+  (pNVar1->base).name[0x20] = '\0';
+  (pNVar1->base).name[0x21] = '\0';
+  (pNVar1->base).name[0x22] = '\0';
+  (pNVar1->base).name[0x23] = '\0';
+  pNVar1 = &this->trunkPortAddress;
+  (pNVar1->base).name[0x24] = '\0';
+  (pNVar1->base).name[0x25] = '\0';
+  (pNVar1->base).name[0x26] = '\0';
+  (pNVar1->base).name[0x27] = '\0';
+  pNVar1 = &this->trunkPortAddress;
+  (pNVar1->base).name[0x28] = '\0';
+  (pNVar1->base).name[0x29] = '\0';
+  (pNVar1->base).name[0x2a] = '\0';
+  (pNVar1->base).name[0x2b] = '\0';
+  pNVar1 = &this->trunkPortAddress;
+  (pNVar1->base).name[0x2c] = '\0';
+  (pNVar1->base).name[0x2d] = '\0';
+  (pNVar1->base).name[0x2e] = '\0';
+  (pNVar1->base).name[0x2f] = '\0';
+  pNVar1 = &this->trunkPortAddress;
+  (pNVar1->base).name[0x30] = '\0';
+  (pNVar1->base).name[0x31] = '\0';
+  (pNVar1->base).name[0x32] = '\0';
+  (pNVar1->base).name[0x33] = '\0';
+  pNVar1 = &this->trunkPortAddress;
+  (pNVar1->base).name[0x34] = '\0';
+  (pNVar1->base).name[0x35] = '\0';
+  (pNVar1->base).name[0x36] = '\0';
+  (pNVar1->base).name[0x37] = '\0';
+  (this->networkAddress).base.name[0] = '\0';
+  (this->networkAddress).base.name[1] = '\0';
+  (this->networkAddress).base.name[2] = '\0';
+  (this->networkAddress).base.name[3] = '\0';
+  (this->networkAddress).base.name[8] = '\0';
+  *(undefined ***)((this->networkAddress).base.name + 4) = vftable;
+  (this->networkAddress).field_0x4c = 1;
+  (this->networkAddress).field_0x56 = 1;
+  *(undefined1 *)&(this->networkAddress).field_6c = 0;
+  *(undefined ***)&(this->networkAddress).field_0x68 = NetworkTrunkPortAddress::vftable;
+  *(undefined ***)((this->userIdentifier).base.name + 0x34) = NetworkAddress::vftable;
+  this->field_0x194 = 1;
+  (this->userIdentifier).base.name[0x38] = '\0';
+  *(undefined4 *)&this->field_0x1bc = 4;
+  *(undefined4 *)((int)&this[1].base.vftable + 1) = 0x80000000;
+  pKVar2 = this + 1;
+  (pKVar2->base).name[0xd] = '\0';
+  (pKVar2->base).name[0xe] = '\0';
+  (pKVar2->base).name[0xf] = '\0';
+  (pKVar2->base).name[0x10] = '\0';
+  pKVar2 = this + 1;
+  (pKVar2->base).name[0x11] = '\0';
+  (pKVar2->base).name[0x12] = '\0';
+  (pKVar2->base).name[0x13] = '\0';
+  (pKVar2->base).name[0x14] = '\0';
+  pKVar2 = this + 1;
+  (pKVar2->base).name[0x15] = '\0';
+  (pKVar2->base).name[0x16] = '\0';
+  (pKVar2->base).name[0x17] = '\0';
+  (pKVar2->base).name[0x18] = '\0';
   local_4 = 3;
   _eh_vector_constructor_iterator_
-            (this + 0x1dc,4,7,(_func_void_void_ptr *)&LAB_00410480,StrBuf_Release);
+            (this[1].base.name + 0x19,4,7,(_func_void_void_ptr *)&LAB_00410480,StrBuf_Release);
   ExceptionList = local_c;
   return this;
 }
@@ -5350,74 +5492,76 @@ undefined4 __thiscall CDedicatedServerGateway::vf01(CDedicatedServerGateway *thi
   
   iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      uVar3 = (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      uVar3 = (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x1a) {
-    uVar3 = (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8)
+    ;
     return uVar3;
   }
   if (iVar1 == 0) {
-    uVar3 = (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x27) {
-    uVar3 = (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e6) {
-    uVar3 = (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      uVar3 = (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x7ec) {
-    uVar3 = (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x1e) {
-    uVar3 = (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xf) {
-    uVar3 = (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8)
+    ;
     return uVar3;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x004177be. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (**(code **)(*(int *)this + 0x40))();
+    uVar3 = (**(code **)(*(int *)&this->base + 0x40))();
     return uVar3;
   }
   return 0;
@@ -5438,32 +5582,32 @@ void __thiscall CDedicatedServerGateway::ctor_dtor(CDedicatedServerGateway *this
   puStack_8 = &LAB_00e2abb8;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  *(undefined ***)&this->base = vftable;
   local_4 = 3;
   DAT_011e8090 = 0;
-  _eh_vector_destructor_iterator_(this + 0x1dc,4,7,StrBuf_Release);
-  if (*(int *)(this + 0x1d8) != 0) {
-    LVar1 = InterlockedDecrement((LONG *)(*(int *)(this + 0x1d8) + -4));
+  _eh_vector_destructor_iterator_(this->field_1dc,4,7,StrBuf_Release);
+  if (this->field_1d8 != (void *)0x0) {
+    LVar1 = InterlockedDecrement((LONG *)((int)this->field_1d8 + -4));
     if (LVar1 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0x1d8) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)this->field_1d8 + -4,DAT_011e86d8);
     }
   }
-  if (*(int *)(this + 0x1d4) != 0) {
-    LVar1 = InterlockedDecrement((LONG *)(*(int *)(this + 0x1d4) + -4));
+  if (this->field_1d4 != (void *)0x0) {
+    LVar1 = InterlockedDecrement((LONG *)((int)this->field_1d4 + -4));
     if (LVar1 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0x1d4) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)this->field_1d4 + -4,DAT_011e86d8);
     }
   }
-  if (*(int *)(this + 0x1d0) != 0) {
-    LVar1 = InterlockedDecrement((LONG *)(*(int *)(this + 0x1d0) + -4));
+  if (this->field_1d0 != (void *)0x0) {
+    LVar1 = InterlockedDecrement((LONG *)((int)this->field_1d0 + -4));
     if (LVar1 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0x1d0) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)this->field_1d0 + -4,DAT_011e86d8);
     }
   }
-  if (*(int *)(this + 0xa8) != 0) {
-    LVar1 = InterlockedDecrement((LONG *)(*(int *)(this + 0xa8) + -4));
+  if (this->field_a8 != (void *)0x0) {
+    LVar1 = InterlockedDecrement((LONG *)((int)this->field_a8 + -4));
     if (LVar1 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0xa8) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)this->field_a8 + -4,DAT_011e86d8);
     }
   }
   ExceptionList = local_c;
@@ -5498,74 +5642,76 @@ undefined4 __thiscall XUIMessageBox::vf01(XUIMessageBox *this,int param_2)
   
   iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      uVar3 = (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      uVar3 = (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x1a) {
-    uVar3 = (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8)
+    ;
     return uVar3;
   }
   if (iVar1 == 0) {
-    uVar3 = (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x27) {
-    uVar3 = (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e6) {
-    uVar3 = (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      uVar3 = (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x7ec) {
-    uVar3 = (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x1e) {
-    uVar3 = (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xf) {
-    uVar3 = (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8)
+    ;
     return uVar3;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x00417b2e. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (**(code **)(*(int *)this + 0x40))();
+    uVar3 = (**(code **)(*(int *)&this->base + 0x40))();
     return uVar3;
   }
   return 0;
@@ -5623,33 +5769,33 @@ uint XuiList_RegisterClass(void)
 void __thiscall CSRPartyScreen::ctor_dtor(CSRPartyScreen *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x34] = (CSRPartyScreen)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (CSRPartyScreen)0x0;
-  *(undefined ***)this = vftable;
-  this[0x24] = (CSRPartyScreen)0x1;
-  *(undefined4 *)(this + 0x54) = 0;
-  *(undefined4 *)(this + 0x58) = 0;
-  *(undefined4 *)(this + 0x5c) = 0;
-  *(undefined4 *)(this + 100) = 0;
-  *(undefined ***)(this + 0x60) = CXUIBaseSpinner::vftable;
-  *(undefined4 *)(this + 0x68) = 0;
-  *(undefined4 *)(this + 0x70) = 0;
-  *(undefined4 *)(this + 0x74) = 0;
-  *(undefined4 *)(this + 0x78) = 0;
-  this[0x7c] = (CSRPartyScreen)0x0;
-  this[0x25] = (CSRPartyScreen)0x1;
+  (this->base).xuiScene = (void *)0x0;
+  (this->base).pcGuideButton = (void *)0x0;
+  (this->base).xboxBackButton = (void *)0x0;
+  (this->base).xboxSelectButton = (void *)0x0;
+  (this->base).xboxPartyButton = (void *)0x0;
+  (this->base).xboxXButton = (void *)0x0;
+  (this->base).txtHelp = (void *)0x0;
+  (this->base).txtHelp1 = (void *)0x0;
+  (this->base).field_2c = 4;
+  (this->base).field_30 = 4;
+  *(undefined4 *)&(this->base).field_0x38 = 0;
+  (this->base).field_0x34 = 0;
+  *(undefined4 *)&(this->base).field_0x4c = 0;
+  (this->base).field_50 = false;
+  *(undefined ***)&this->base = vftable;
+  (this->base).field_0x24 = 1;
+  this->field_54 = 0;
+  this->field_58 = (void *)0x0;
+  this->field_5c = 0;
+  this->field_64 = 0;
+  this->field_60 = CXUIBaseSpinner::vftable;
+  this->field_68 = 0;
+  this->field_70 = (void *)0x0;
+  this->field_74 = (void *)0x0;
+  this->field_78 = (void *)0x0;
+  this->field_7c = false;
+  (this->base).field_0x25 = 1;
   return;
 }
 
@@ -5660,31 +5806,31 @@ void __thiscall CSRPartyScreen::ctor_dtor(CSRPartyScreen *this)
 void __thiscall CBugReport::ctor_dtor(CBugReport *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x24] = (CBugReport)0x1;
-  this[0x34] = (CBugReport)0x0;
-  this[0x25] = (CBugReport)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (CBugReport)0x0;
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x54) = 0;
-  *(undefined4 *)(this + 0x58) = 0;
-  *(undefined4 *)(this + 0x5c) = 0;
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 100) = 0;
-  *(undefined4 *)(this + 0x68) = 0;
-  *(undefined4 *)(this + 0x6c) = 0;
-  *(undefined4 *)(this + 0x70) = 0;
+  (this->base).xuiScene = (void *)0x0;
+  (this->base).pcGuideButton = (void *)0x0;
+  (this->base).xboxBackButton = (void *)0x0;
+  (this->base).xboxSelectButton = (void *)0x0;
+  (this->base).xboxPartyButton = (void *)0x0;
+  (this->base).xboxXButton = (void *)0x0;
+  (this->base).txtHelp = (void *)0x0;
+  (this->base).txtHelp1 = (void *)0x0;
+  (this->base).field_2c = 4;
+  (this->base).field_30 = 4;
+  *(undefined4 *)&(this->base).field_0x38 = 0;
+  (this->base).field_0x24 = 1;
+  (this->base).field_0x34 = 0;
+  (this->base).field_0x25 = 0;
+  *(undefined4 *)&(this->base).field_0x4c = 0;
+  (this->base).field_50 = false;
+  *(undefined ***)&this->base = vftable;
+  this->field_54 = 0;
+  this->field_58 = 0;
+  this->field_5c = 0;
+  this->field_60 = 0;
+  this->field_64 = 0;
+  this->field_68 = 0;
+  this->field_6c = 0;
+  this->field_70 = 0;
   return;
 }
 
@@ -5692,10 +5838,10 @@ void __thiscall CBugReport::ctor_dtor(CBugReport *this)
 
 // 00417d50  CAlertBase::vf15
 
-void __thiscall CAlertBase::vf15(CAlertBase *this,undefined4 param_2)
+void __thiscall CAlertBase::vf15(CAlertBase *this,uint param_2)
 
 {
-  *(undefined4 *)(this + 0x54) = param_2;
+  this->field_54 = param_2;
   return;
 }
 
@@ -5739,12 +5885,12 @@ void __thiscall CToast::ctor_dtor(CToast *this)
 {
   LONG LVar1;
   
-  *(undefined ***)this = vftable;
+  *(undefined ***)&(this->base).base = vftable;
   DAT_011e52ec = 0;
-  if (*(int *)(this + 0x5c) != 0) {
-    LVar1 = InterlockedDecrement((LONG *)(*(int *)(this + 0x5c) + -4));
+  if (this->field_5c != (void *)0x0) {
+    LVar1 = InterlockedDecrement((LONG *)((int)this->field_5c + -4));
     if (LVar1 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0x5c) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)this->field_5c + -4,DAT_011e86d8);
     }
   }
   return;
@@ -5763,74 +5909,83 @@ undefined4 __thiscall CToast::vf01(CToast *this,int param_2)
   
   iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 8))
+                      (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      uVar3 = (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&(this->base).base + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      uVar3 = (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&(this->base).base + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x1a) {
-    uVar3 = (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x18))
+                      (**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0) {
-    uVar3 = (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x1c))
+                      (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x27) {
-    uVar3 = (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x20))
+                      (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e6) {
-    uVar3 = (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x24))
+                      (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&(this->base).base + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      uVar3 = (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&(this->base).base + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&(this->base).base + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x7ec) {
-    uVar3 = (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x30))
+                      (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x1e) {
-    uVar3 = (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x34))
+                      (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x38))
+                      (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xf) {
-    uVar3 = (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x3c))
+                      (**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x00417f9e. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (**(code **)(*(int *)this + 0x40))();
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x40))();
     return uVar3;
   }
   return 0;
@@ -5845,12 +6000,12 @@ CToast * __thiscall CToast::ctor_dtor(CToast *this,byte param_2)
 {
   LONG LVar1;
   
-  *(undefined ***)this = vftable;
+  *(undefined ***)&(this->base).base = vftable;
   DAT_011e52ec = 0;
-  if (*(int *)(this + 0x5c) != 0) {
-    LVar1 = InterlockedDecrement((LONG *)(*(int *)(this + 0x5c) + -4));
+  if (this->field_5c != (void *)0x0) {
+    LVar1 = InterlockedDecrement((LONG *)((int)this->field_5c + -4));
     if (LVar1 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0x5c) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)this->field_5c + -4,DAT_011e86d8);
     }
   }
   if ((param_2 & 1) != 0) {
@@ -5861,39 +6016,39 @@ CToast * __thiscall CToast::ctor_dtor(CToast *this,byte param_2)
 
 
 
-// 00418060  FinalLoading::ctor_dtor
+// 00418060  FinalLoading::Ctor
 
-void __thiscall FinalLoading::ctor_dtor(FinalLoading *this)
+void __thiscall FinalLoading::Ctor(FinalLoading *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x34] = (FinalLoading)0x0;
-  this[0x25] = (FinalLoading)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (FinalLoading)0x0;
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x54) = 0;
-  *(undefined4 *)(this + 0x58) = 0;
-  *(undefined4 *)(this + 0x5c) = 0;
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 100) = 0;
-  *(undefined4 *)(this + 0x68) = 0;
-  *(undefined4 *)(this + 0x6c) = 0;
-  *(undefined4 *)(this + 0x70) = 0;
-  *(undefined4 *)(this + 0xb8) = 0;
-  *(undefined4 *)(this + 0xbc) = 0;
-  *(undefined4 *)(this + 0xc0) = 0;
-  this[0x24] = (FinalLoading)0x0;
+  (this->base).xuiScene = (void *)0x0;
+  (this->base).pcGuideButton = (void *)0x0;
+  (this->base).xboxBackButton = (void *)0x0;
+  (this->base).xboxSelectButton = (void *)0x0;
+  (this->base).xboxPartyButton = (void *)0x0;
+  (this->base).xboxXButton = (void *)0x0;
+  (this->base).txtHelp = (void *)0x0;
+  (this->base).txtHelp1 = (void *)0x0;
+  (this->base).field_2c = 4;
+  (this->base).field_30 = 4;
+  *(undefined4 *)&(this->base).field_0x38 = 0;
+  (this->base).field_0x34 = 0;
+  (this->base).field_0x25 = 0;
+  *(undefined4 *)&(this->base).field_0x4c = 0;
+  (this->base).field_50 = false;
+  *(undefined ***)&this->base = vftable;
+  this->field_54 = 0;
+  this->field_58 = 0;
+  this->field_5c = 0;
+  this->field_60 = 0;
+  this->field_64 = 0;
+  this->field_68 = 0;
+  this->field_6c = 0;
+  this->field_70 = 0;
+  this->field_b8 = (void *)0x0;
+  this->field_bc = (void *)0x0;
+  this->field_c0 = (void *)0x0;
+  (this->base).field_0x24 = 0;
   return;
 }
 
@@ -5910,74 +6065,76 @@ undefined4 __thiscall FinalLoading::vf01(FinalLoading *this,int param_2)
   
   iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      uVar3 = (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      uVar3 = (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x1a) {
-    uVar3 = (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8)
+    ;
     return uVar3;
   }
   if (iVar1 == 0) {
-    uVar3 = (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x27) {
-    uVar3 = (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e6) {
-    uVar3 = (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      uVar3 = (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&this->base + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x7ec) {
-    uVar3 = (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x1e) {
-    uVar3 = (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xf) {
-    uVar3 = (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&this->base + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8)
+    ;
     return uVar3;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x0041828e. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (**(code **)(*(int *)this + 0x40))();
+    uVar3 = (**(code **)(*(int *)&this->base + 0x40))();
     return uVar3;
   }
   return 0;
@@ -6050,36 +6207,36 @@ void ReleaseSharedString_OffA4(void)
 void __thiscall CPreLobby::ctor_dtor(CPreLobby *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x24] = (CPreLobby)0x1;
-  this[0x34] = (CPreLobby)0x0;
-  this[0x25] = (CPreLobby)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (CPreLobby)0x0;
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x54) = 0;
-  *(undefined4 *)(this + 0x58) = 0;
-  *(undefined4 *)(this + 0x5c) = 0;
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 100) = 0;
-  *(undefined4 *)(this + 0x68) = 0;
-  *(undefined4 *)(this + 0x6c) = 0;
-  *(undefined4 *)(this + 0x70) = 0;
-  *(undefined4 *)(this + 0x74) = 0;
-  *(undefined4 *)(this + 0x78) = 0;
-  *(undefined4 *)(this + 0x7c) = 0;
-  *(undefined4 *)(this + 0x80) = 0;
-  *(undefined4 *)(this + 0x84) = 0;
+  (this->base).xuiScene = (void *)0x0;
+  (this->base).pcGuideButton = (void *)0x0;
+  (this->base).xboxBackButton = (void *)0x0;
+  (this->base).xboxSelectButton = (void *)0x0;
+  (this->base).xboxPartyButton = (void *)0x0;
+  (this->base).xboxXButton = (void *)0x0;
+  (this->base).txtHelp = (void *)0x0;
+  (this->base).txtHelp1 = (void *)0x0;
+  (this->base).field_2c = 4;
+  (this->base).field_30 = 4;
+  *(undefined4 *)&(this->base).field_0x38 = 0;
+  (this->base).field_0x24 = 1;
+  (this->base).field_0x34 = 0;
+  (this->base).field_0x25 = 0;
+  *(undefined4 *)&(this->base).field_0x4c = 0;
+  (this->base).field_50 = false;
+  *(undefined ***)&this->base = vftable;
+  this->field_54 = 0;
+  this->field_58 = 0;
+  this->field_5c = 0;
+  this->field_60 = 0;
+  this->field_64 = 0;
+  this->field_68 = 0;
+  this->field_6c = 0;
+  this->field_70 = 0;
+  this->field_74 = 0;
+  this->field_78 = 0;
+  this->field_7c = 0;
+  this->field_80 = 0;
+  this->field_84 = 0;
   return;
 }
 
@@ -6090,55 +6247,184 @@ void __thiscall CPreLobby::ctor_dtor(CPreLobby *this)
 void __thiscall Netlib::UserIdentifier::ctor_dtor(UserIdentifier *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x24] = (UserIdentifier)0x1;
-  this[0x34] = (UserIdentifier)0x0;
-  this[0x25] = (UserIdentifier)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (UserIdentifier)0x0;
-  *(undefined ***)this = VoteKickScene::vftable;
-  *(undefined4 *)(this + 0x54) = 0;
-  *(undefined4 *)(this + 0x58) = 0;
-  *(undefined4 *)(this + 0x5c) = 0;
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 100) = 0;
-  *(undefined4 *)(this + 0x68) = 0;
-  *(undefined4 *)(this + 0x6c) = 0;
-  *(undefined4 *)(this + 0x70) = 0;
-  *(undefined4 *)(this + 0x74) = 0;
-  *(undefined4 *)(this + 0x78) = 0;
-  *(undefined4 *)(this + 0x7c) = 0;
-  *(undefined4 *)(this + 0x80) = 0;
-  *(undefined4 *)(this + 0x84) = 0;
-  *(undefined4 *)(this + 0x88) = 0;
-  *(undefined4 *)(this + 0x8c) = 0;
-  *(undefined4 *)(this + 0x90) = 0;
-  *(undefined4 *)(this + 0x94) = 0;
-  *(undefined4 *)(this + 0x98) = 0;
-  *(undefined4 *)(this + 0x9c) = 0;
-  *(undefined4 *)(this + 0xa0) = 0;
-  *(undefined4 *)(this + 0xa4) = 0;
-  *(undefined4 *)(this + 0xa8) = 0;
-  *(undefined4 *)(this + 0xac) = 0;
-  *(undefined4 *)(this + 0xb0) = 0;
-  *(undefined4 *)(this + 0x100) = 0;
-  *(undefined4 *)(this + 0x104) = 0x80000000;
-  this[0xbc] = (UserIdentifier)0x0;
-  *(undefined ***)(this + 0xb8) = vftable;
-  *(undefined4 *)(this + 0x150) = 0;
-  *(undefined4 *)(this + 0x154) = 0x80000000;
-  this[0x10c] = (UserIdentifier)0x0;
-  *(undefined ***)(this + 0x108) = vftable;
+  UserIdentifier *pUVar1;
+  
+  (this->base).name[0] = '\0';
+  (this->base).name[1] = '\0';
+  (this->base).name[2] = '\0';
+  (this->base).name[3] = '\0';
+  (this->base).name[4] = '\0';
+  (this->base).name[5] = '\0';
+  (this->base).name[6] = '\0';
+  (this->base).name[7] = '\0';
+  (this->base).name[8] = '\0';
+  (this->base).name[9] = '\0';
+  (this->base).name[10] = '\0';
+  (this->base).name[0xb] = '\0';
+  (this->base).name[0xc] = '\0';
+  (this->base).name[0xd] = '\0';
+  (this->base).name[0xe] = '\0';
+  (this->base).name[0xf] = '\0';
+  (this->base).name[0x10] = '\0';
+  (this->base).name[0x11] = '\0';
+  (this->base).name[0x12] = '\0';
+  (this->base).name[0x13] = '\0';
+  (this->base).name[0x14] = '\0';
+  (this->base).name[0x15] = '\0';
+  (this->base).name[0x16] = '\0';
+  (this->base).name[0x17] = '\0';
+  (this->base).name[0x18] = '\0';
+  (this->base).name[0x19] = '\0';
+  (this->base).name[0x1a] = '\0';
+  (this->base).name[0x1b] = '\0';
+  (this->base).name[0x1c] = '\0';
+  (this->base).name[0x1d] = '\0';
+  (this->base).name[0x1e] = '\0';
+  (this->base).name[0x1f] = '\0';
+  (this->base).name[0x28] = '\x04';
+  (this->base).name[0x29] = '\0';
+  (this->base).name[0x2a] = '\0';
+  (this->base).name[0x2b] = '\0';
+  (this->base).name[0x2c] = '\x04';
+  (this->base).name[0x2d] = '\0';
+  (this->base).name[0x2e] = '\0';
+  (this->base).name[0x2f] = '\0';
+  (this->base).name[0x34] = '\0';
+  (this->base).name[0x35] = '\0';
+  (this->base).name[0x36] = '\0';
+  (this->base).name[0x37] = '\0';
+  (this->base).name[0x20] = '\x01';
+  (this->base).name[0x30] = '\0';
+  (this->base).name[0x21] = '\0';
+  this->nonce_hi = 0;
+  *(undefined1 *)&this[1].base.vftable = 0;
+  (this->base).vftable = VoteKickScene::vftable;
+  this[1].base.name[0] = '\0';
+  this[1].base.name[1] = '\0';
+  this[1].base.name[2] = '\0';
+  this[1].base.name[3] = '\0';
+  pUVar1 = this + 1;
+  (pUVar1->base).name[4] = '\0';
+  (pUVar1->base).name[5] = '\0';
+  (pUVar1->base).name[6] = '\0';
+  (pUVar1->base).name[7] = '\0';
+  pUVar1 = this + 1;
+  (pUVar1->base).name[8] = '\0';
+  (pUVar1->base).name[9] = '\0';
+  (pUVar1->base).name[10] = '\0';
+  (pUVar1->base).name[0xb] = '\0';
+  pUVar1 = this + 1;
+  (pUVar1->base).name[0xc] = '\0';
+  (pUVar1->base).name[0xd] = '\0';
+  (pUVar1->base).name[0xe] = '\0';
+  (pUVar1->base).name[0xf] = '\0';
+  pUVar1 = this + 1;
+  (pUVar1->base).name[0x10] = '\0';
+  (pUVar1->base).name[0x11] = '\0';
+  (pUVar1->base).name[0x12] = '\0';
+  (pUVar1->base).name[0x13] = '\0';
+  pUVar1 = this + 1;
+  (pUVar1->base).name[0x14] = '\0';
+  (pUVar1->base).name[0x15] = '\0';
+  (pUVar1->base).name[0x16] = '\0';
+  (pUVar1->base).name[0x17] = '\0';
+  pUVar1 = this + 1;
+  (pUVar1->base).name[0x18] = '\0';
+  (pUVar1->base).name[0x19] = '\0';
+  (pUVar1->base).name[0x1a] = '\0';
+  (pUVar1->base).name[0x1b] = '\0';
+  pUVar1 = this + 1;
+  (pUVar1->base).name[0x1c] = '\0';
+  (pUVar1->base).name[0x1d] = '\0';
+  (pUVar1->base).name[0x1e] = '\0';
+  (pUVar1->base).name[0x1f] = '\0';
+  pUVar1 = this + 1;
+  (pUVar1->base).name[0x20] = '\0';
+  (pUVar1->base).name[0x21] = '\0';
+  (pUVar1->base).name[0x22] = '\0';
+  (pUVar1->base).name[0x23] = '\0';
+  pUVar1 = this + 1;
+  (pUVar1->base).name[0x24] = '\0';
+  (pUVar1->base).name[0x25] = '\0';
+  (pUVar1->base).name[0x26] = '\0';
+  (pUVar1->base).name[0x27] = '\0';
+  pUVar1 = this + 1;
+  (pUVar1->base).name[0x28] = '\0';
+  (pUVar1->base).name[0x29] = '\0';
+  (pUVar1->base).name[0x2a] = '\0';
+  (pUVar1->base).name[0x2b] = '\0';
+  pUVar1 = this + 1;
+  (pUVar1->base).name[0x2c] = '\0';
+  (pUVar1->base).name[0x2d] = '\0';
+  (pUVar1->base).name[0x2e] = '\0';
+  (pUVar1->base).name[0x2f] = '\0';
+  pUVar1 = this + 1;
+  (pUVar1->base).name[0x30] = '\0';
+  (pUVar1->base).name[0x31] = '\0';
+  (pUVar1->base).name[0x32] = '\0';
+  (pUVar1->base).name[0x33] = '\0';
+  pUVar1 = this + 1;
+  (pUVar1->base).name[0x34] = '\0';
+  (pUVar1->base).name[0x35] = '\0';
+  (pUVar1->base).name[0x36] = '\0';
+  (pUVar1->base).name[0x37] = '\0';
+  pUVar1 = this + 1;
+  (pUVar1->base).name[0x38] = '\0';
+  (pUVar1->base).name[0x39] = '\0';
+  (pUVar1->base).name[0x3a] = '\0';
+  (pUVar1->base).name[0x3b] = '\0';
+  pUVar1 = this + 1;
+  (pUVar1->base).name[0x3c] = '\0';
+  (pUVar1->base).name[0x3d] = '\0';
+  (pUVar1->base).name[0x3e] = '\0';
+  (pUVar1->base).name[0x3f] = '\0';
+  *(undefined4 *)&this[1].field_0x44 = 0;
+  this[1].nonce_lo = 0;
+  this[1].nonce_hi = 0;
+  this[2].base.vftable = (void *)0x0;
+  this[2].base.name[0] = '\0';
+  this[2].base.name[1] = '\0';
+  this[2].base.name[2] = '\0';
+  this[2].base.name[3] = '\0';
+  pUVar1 = this + 2;
+  (pUVar1->base).name[4] = '\0';
+  (pUVar1->base).name[5] = '\0';
+  (pUVar1->base).name[6] = '\0';
+  (pUVar1->base).name[7] = '\0';
+  pUVar1 = this + 2;
+  (pUVar1->base).name[8] = '\0';
+  (pUVar1->base).name[9] = '\0';
+  (pUVar1->base).name[10] = '\0';
+  (pUVar1->base).name[0xb] = '\0';
+  pUVar1 = this + 2;
+  (pUVar1->base).name[0xc] = '\0';
+  (pUVar1->base).name[0xd] = '\0';
+  (pUVar1->base).name[0xe] = '\0';
+  (pUVar1->base).name[0xf] = '\0';
+  pUVar1 = this + 3;
+  (pUVar1->base).name[0xc] = '\0';
+  (pUVar1->base).name[0xd] = '\0';
+  (pUVar1->base).name[0xe] = '\0';
+  (pUVar1->base).name[0xf] = '\0';
+  pUVar1 = this + 3;
+  (pUVar1->base).name[0x10] = '\0';
+  (pUVar1->base).name[0x11] = '\0';
+  (pUVar1->base).name[0x12] = '\0';
+  (pUVar1->base).name[0x13] = -0x80;
+  this[2].base.name[0x18] = '\0';
+  *(undefined ***)(this[2].base.name + 0x14) = vftable;
+  pUVar1 = this + 4;
+  (pUVar1->base).name[0xc] = '\0';
+  (pUVar1->base).name[0xd] = '\0';
+  (pUVar1->base).name[0xe] = '\0';
+  (pUVar1->base).name[0xf] = '\0';
+  pUVar1 = this + 4;
+  (pUVar1->base).name[0x10] = '\0';
+  (pUVar1->base).name[0x11] = '\0';
+  (pUVar1->base).name[0x12] = '\0';
+  (pUVar1->base).name[0x13] = -0x80;
+  this[3].base.name[0x18] = '\0';
+  *(undefined ***)(this[3].base.name + 0x14) = vftable;
   return;
 }
 
@@ -6149,28 +6435,28 @@ void __thiscall Netlib::UserIdentifier::ctor_dtor(UserIdentifier *this)
 void __thiscall CBotTraining::ctor_dtor(CBotTraining *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x34] = (CBotTraining)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (CBotTraining)0x0;
-  *(undefined ***)this = vftable;
-  this[0x24] = (CBotTraining)0x1;
-  *(undefined4 *)(this + 0x54) = 0;
-  *(undefined4 *)(this + 0x58) = 0;
-  *(undefined4 *)(this + 0x5c) = 0;
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 100) = 0;
-  this[0x25] = (CBotTraining)0x1;
+  (this->base).xuiScene = (void *)0x0;
+  (this->base).pcGuideButton = (void *)0x0;
+  (this->base).xboxBackButton = (void *)0x0;
+  (this->base).xboxSelectButton = (void *)0x0;
+  (this->base).xboxPartyButton = (void *)0x0;
+  (this->base).xboxXButton = (void *)0x0;
+  (this->base).txtHelp = (void *)0x0;
+  (this->base).txtHelp1 = (void *)0x0;
+  (this->base).field_2c = 4;
+  (this->base).field_30 = 4;
+  *(undefined4 *)&(this->base).field_0x38 = 0;
+  (this->base).field_0x34 = 0;
+  *(undefined4 *)&(this->base).field_0x4c = 0;
+  (this->base).field_50 = false;
+  *(undefined ***)&this->base = vftable;
+  (this->base).field_0x24 = 1;
+  this->field_54 = 0;
+  this->field_58 = 0;
+  this->field_5c = 0;
+  this->field_60 = 0;
+  this->field_64 = 0;
+  (this->base).field_0x25 = 1;
   return;
 }
 
@@ -7216,15 +7502,17 @@ void Wrap_DtorThenDelete(byte param_1)
 XUIAlertCommand * __thiscall sr::XUIAlertCommand::vf01(XUIAlertCommand *this,byte param_2)
 
 {
-  LONG LVar1;
+  void *pvVar1;
+  LONG LVar2;
   
-  if (*(int *)(this + 0x14) != 0) {
-    LVar1 = InterlockedDecrement((LONG *)(*(int *)(this + 0x14) + -4));
-    if (LVar1 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0x14) + -4,DAT_011e86d8);
+  pvVar1 = (this->base).str_14;
+  if (pvVar1 != (void *)0x0) {
+    LVar2 = InterlockedDecrement((LONG *)((int)pvVar1 + -4));
+    if (LVar2 == 0) {
+      Mem_FreeOrRelease((int)(this->base).str_14 + -4,DAT_011e86d8);
     }
   }
-  XUICommand::ctor_dtor((XUICommand *)this);
+  XUICommand::ctor_dtor(&this->base);
   if ((param_2 & 1) != 0) {
     Mem_FreeOrRelease(this,DAT_011e86d8);
   }
@@ -7263,11 +7551,11 @@ void __thiscall CSRButton::vf01(CSRButton *this,int param_2)
 
 {
   if (*(int *)(param_2 + 4) == 0x22) {
-    (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&this->base + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (*(int *)(param_2 + 4) == 0x23) {
-    (**(code **)(*(int *)this + 0xc))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&this->base + 0xc))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   CSRBaseButton::vf01();
@@ -7469,7 +7757,7 @@ CPrivateMatchXboxLive * __thiscall CPrivateMatchXboxLive::ctor_dtor(CPrivateMatc
 
 {
   CPrivateMatchBase::ctor_dtor();
-  *(undefined ***)this = vftable;
+  *(undefined ***)&(this->base).base = vftable;
   return this;
 }
 
@@ -7485,74 +7773,74 @@ void __thiscall CPrivateMatchXboxLive::vf01(CPrivateMatchXboxLive *this,int para
   
   iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&(this->base).base + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
+      (**(code **)(*(int *)&(this->base).base + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
+      (**(code **)(*(int *)&(this->base).base + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
   }
   if (iVar1 == 0x1a) {
-    (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&(this->base).base + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0) {
-    (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&(this->base).base + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0x27) {
-    (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&(this->base).base + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0x7e6) {
-    (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&(this->base).base + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
+      (**(code **)(*(int *)&(this->base).base + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
+      (**(code **)(*(int *)&(this->base).base + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
+      (**(code **)(*(int *)&(this->base).base + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return;
     }
   }
   if (iVar1 == 0x7ec) {
-    (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&(this->base).base + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0x1e) {
-    (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&(this->base).base + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0xb) {
-    (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&(this->base).base + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0xf) {
-    (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    (**(code **)(*(int *)&(this->base).base + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x0041a63e. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(*(int *)this + 0x40))();
+    (**(code **)(*(int *)&(this->base).base + 0x40))();
     return;
   }
   CPrivateMatchBase::vf01();
@@ -7567,9 +7855,12 @@ CPrivateMatchXboxLive * __thiscall
 CPrivateMatchXboxLive::vf14(CPrivateMatchXboxLive *this,byte param_2)
 
 {
+  void *pvVar1;
+  
   DAT_011e2d40 = 0;
-  *(undefined ***)this = CPrivateMatchBase::vftable;
-  Registry_MarkEntryLocked(*(undefined4 *)(this + 4),0x3ef);
+  pvVar1 = (this->base).base.xuiScene;
+  *(undefined ***)&(this->base).base = CPrivateMatchBase::vftable;
+  Registry_MarkEntryLocked(pvVar1,0x3ef);
   if ((param_2 & 1) != 0) {
     Mem_FreeOrRelease(this,DAT_011e18b8);
   }
@@ -7812,7 +8103,7 @@ undefined4 CreateSettingsControlXboxAdvanced(undefined4 param_1,int *param_2)
   pCVar2 = (CSettings_Control_Xbox_Advanced *)Mem_AllocWithTlsHeap(0x194,DAT_011e18b8);
   local_4 = 0;
   if (pCVar2 != (CSettings_Control_Xbox_Advanced *)0x0) {
-    iVar3 = CSettings_Control_Xbox_Advanced::ctor_dtor(pCVar2,uVar1);
+    iVar3 = CSettings_Control_Xbox_Advanced::Ctor(pCVar2,uVar1);
     if (iVar3 != 0) {
       *(undefined4 *)(iVar3 + 4) = param_1;
       *param_2 = iVar3;
@@ -7849,7 +8140,7 @@ undefined4 Settings_CreateXboxButtons(undefined4 param_1,int *param_2)
   pCVar2 = (CSettings_Control_Xbox_Buttons *)Mem_AllocWithTlsHeap(0x174,DAT_011e18b8);
   local_4 = 0;
   if (pCVar2 != (CSettings_Control_Xbox_Buttons *)0x0) {
-    iVar3 = CSettings_Control_Xbox_Buttons::ctor_dtor(pCVar2,uVar1);
+    iVar3 = CSettings_Control_Xbox_Buttons::Ctor(pCVar2,uVar1);
     if (iVar3 != 0) {
       *(undefined4 *)(iVar3 + 4) = param_1;
       *param_2 = iVar3;
@@ -7886,7 +8177,7 @@ undefined4 CreateXboxThumbsticksControl(undefined4 param_1,int *param_2)
   pCVar2 = (CSettings_Control_Xbox_Thumbsticks *)Mem_AllocWithTlsHeap(0x174,DAT_011e18b8);
   local_4 = 0;
   if (pCVar2 != (CSettings_Control_Xbox_Thumbsticks *)0x0) {
-    iVar3 = CSettings_Control_Xbox_Thumbsticks::ctor_dtor(pCVar2,uVar1);
+    iVar3 = CSettings_Control_Xbox_Thumbsticks::Ctor(pCVar2,uVar1);
     if (iVar3 != 0) {
       *(undefined4 *)(iVar3 + 4) = param_1;
       *param_2 = iVar3;
@@ -7913,7 +8204,7 @@ undefined4 CreateSettingsVideo(undefined4 param_1,int *param_2)
   *param_2 = 0;
   pCVar1 = (CSettings_Video *)Mem_AllocWithTlsHeap(0xc0,DAT_011e18b8);
   if (pCVar1 != (CSettings_Video *)0x0) {
-    iVar2 = CSettings_Video::ctor_dtor(pCVar1);
+    iVar2 = CSettings_Video::Ctor(pCVar1);
     if (iVar2 != 0) {
       *(undefined4 *)(iVar2 + 4) = param_1;
       *param_2 = iVar2;
@@ -7938,7 +8229,7 @@ undefined4 CSettings_Video_Advanced_Create(undefined4 param_1,int *param_2)
   *param_2 = 0;
   pCVar1 = (CSettings_Video_Advanced *)Mem_AllocWithTlsHeap(0xc0,DAT_011e18b8);
   if (pCVar1 != (CSettings_Video_Advanced *)0x0) {
-    iVar2 = CSettings_Video_Advanced::ctor_dtor(pCVar1);
+    iVar2 = CSettings_Video_Advanced::Ctor(pCVar1);
     if (iVar2 != 0) {
       *(undefined4 *)(iVar2 + 4) = param_1;
       *param_2 = iVar2;
@@ -8116,35 +8407,35 @@ undefined4 CreateBugReport(undefined4 param_1,int *param_2)
 void __thiscall CAsserts::ctor_dtor(CAsserts *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x34] = (CAsserts)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (CAsserts)0x0;
-  this[0x24] = (CAsserts)0x1;
-  *(undefined4 *)(this + 0x5c) = 0;
-  *(undefined4 *)(this + 0x54) = 0;
-  *(undefined4 *)(this + 0x58) = 0;
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 100) = 0;
-  *(undefined4 *)(this + 0x68) = 0;
-  *(undefined4 *)(this + 0x6c) = 0;
-  *(undefined4 *)(this + 0x70) = 0;
-  *(undefined4 *)(this + 0x74) = 0;
-  *(undefined4 *)(this + 0x78) = 0;
-  *(undefined4 *)(this + 0x7c) = 0;
-  *(undefined4 *)(this + 0x80) = 0;
-  this[0x25] = (CAsserts)0x1;
+  (this->base).base.xuiScene = (void *)0x0;
+  (this->base).base.pcGuideButton = (void *)0x0;
+  (this->base).base.xboxBackButton = (void *)0x0;
+  (this->base).base.xboxSelectButton = (void *)0x0;
+  (this->base).base.xboxPartyButton = (void *)0x0;
+  (this->base).base.xboxXButton = (void *)0x0;
+  (this->base).base.txtHelp = (void *)0x0;
+  (this->base).base.txtHelp1 = (void *)0x0;
+  (this->base).base.field_2c = 4;
+  (this->base).base.field_30 = 4;
+  *(undefined4 *)&(this->base).base.field_0x38 = 0;
+  (this->base).base.field_0x34 = 0;
+  *(undefined4 *)&(this->base).base.field_0x4c = 0;
+  (this->base).base.field_50 = false;
+  (this->base).base.field_0x24 = 1;
+  this->field_5c = (void *)0x0;
+  (this->base).field_54 = 0;
+  this->field_58 = 0;
+  *(undefined ***)&(this->base).base = vftable;
+  this->field_60 = 0;
+  this->field_64 = 0;
+  this->field_68 = 0;
+  this->field_6c = 0;
+  this->field_70 = 0;
+  this->field_74 = 0;
+  this->field_78 = 0;
+  this->field_7c = 0;
+  this->field_80 = 0;
+  (this->base).base.field_0x25 = 1;
   return;
 }
 
@@ -8161,74 +8452,83 @@ undefined4 __thiscall CAsserts::vf01(CAsserts *this,int param_2)
   
   iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 8))
+                      (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      uVar3 = (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&(this->base).base + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      uVar3 = (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&(this->base).base + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x1a) {
-    uVar3 = (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x18))
+                      (**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0) {
-    uVar3 = (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x1c))
+                      (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x27) {
-    uVar3 = (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x20))
+                      (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e6) {
-    uVar3 = (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x24))
+                      (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&(this->base).base + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      uVar3 = (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&(this->base).base + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&(this->base).base + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x7ec) {
-    uVar3 = (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x30))
+                      (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x1e) {
-    uVar3 = (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x34))
+                      (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x38))
+                      (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xf) {
-    uVar3 = (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x3c))
+                      (**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x0041b29e. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (**(code **)(*(int *)this + 0x40))();
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x40))();
     return uVar3;
   }
   return 0;
@@ -8238,10 +8538,10 @@ undefined4 __thiscall CAsserts::vf01(CAsserts *this,int param_2)
 
 // 0041b2b0  CAsserts::vf16
 
-undefined4 __thiscall CAsserts::vf16(CAsserts *this)
+int __thiscall CAsserts::vf16(CAsserts *this)
 
 {
-  return *(undefined4 *)(this + 0x8c);
+  return this->field_8c;
 }
 
 
@@ -8282,7 +8582,7 @@ undefined4 FinalLoading_Create(undefined4 param_1,int *param_2)
   *param_2 = 0;
   pFVar1 = (FinalLoading *)Mem_AllocWithTlsHeap(200,DAT_011e18b8);
   if (pFVar1 != (FinalLoading *)0x0) {
-    iVar2 = FinalLoading::ctor_dtor(pFVar1);
+    iVar2 = FinalLoading::Ctor(pFVar1);
     if (iVar2 != 0) {
       *(undefined4 *)(iVar2 + 4) = param_1;
       *param_2 = iVar2;
@@ -8698,6 +8998,8 @@ undefined4 Font_InitFallbackFaces(undefined4 param_1)
 undefined4 __thiscall CXUISceneManager::vf0B(CXUISceneManager *this)
 
 {
+  int *piVar1;
+  
   Font_InitFallbackFaces(0);
   Xui_ReleaseElementRef(L"SRScoreBoard");
   Xui_ReleaseElementRef(L"SmartlinkHUD");
@@ -8776,8 +9078,9 @@ undefined4 __thiscall CXUISceneManager::vf0B(CXUISceneManager *this)
   Xui_ReleaseElementRef(L"SRUnfocusedControl");
   Xui_ReleaseElementRef(L"SRRaceButton");
   Map_RemoveEntryViaVtbl();
-  (**(code **)(**(int **)(this + 0x60) + 4))(*(int **)(this + 0x60));
-  *(undefined4 *)(this + 0x60) = 0;
+  piVar1 = (int *)(this->base).field_60;
+  (**(code **)(*piVar1 + 4))(piVar1);
+  (this->base).field_60 = 0;
   return 0;
 }
 
@@ -11751,7 +12054,7 @@ CXuiModule * __thiscall CXuiModule::ctor_dtor(CXuiModule *this)
 
 {
   uint uVar1;
-  undefined4 uVar2;
+  void *pvVar2;
   undefined1 auStackY_a4 [128];
   void *local_c;
   undefined1 *puStack_8;
@@ -11762,46 +12065,46 @@ CXuiModule * __thiscall CXuiModule::ctor_dtor(CXuiModule *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStackY_a4 + 0x88);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
-  QueryPerformanceFrequency((LARGE_INTEGER *)(this + 0x20));
-  QueryPerformanceCounter((LARGE_INTEGER *)(this + 0x28));
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 1;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x30) = 0;
-  *(undefined4 *)(this + 0x34) = 0;
-  *(undefined ***)this = CXUISceneManager::vftable;
-  *(undefined4 *)(this + 0x78) = 0;
-  *(undefined4 *)(this + 0x7c) = 0;
-  *(undefined4 *)(this + 0x80) = 0;
-  *(undefined4 *)(this + 0x84) = 0;
+  this->vftable = vftable;
+  QueryPerformanceFrequency((LARGE_INTEGER *)&this->field_20);
+  QueryPerformanceCounter((LARGE_INTEGER *)&this->field_28);
+  this->field_08 = 0;
+  this->field_0c = (void *)0x0;
+  this->field_10 = 0;
+  this->field_14 = 1;
+  this->field_18 = 0;
+  this->field_30 = 0;
+  this->field_34 = 0;
+  this->vftable = CXUISceneManager::vftable;
+  this->field_78 = 0;
+  this->field_7c = 0;
+  this->field_80 = 0;
+  this->field_84 = 0;
   local_4 = 1;
-  uVar2 = std::bad_alloc::ctor_dtor(uVar1);
-  *(undefined4 *)(this + 0x8c) = uVar2;
-  *(undefined4 *)(this + 0x90) = 0;
+  pvVar2 = (void *)std::bad_alloc::ctor_dtor(uVar1);
+  this->field_8c = pvVar2;
+  this->field_90 = 0;
   local_4._0_1_ = 2;
-  uVar2 = std::bad_alloc::ctor_dtor();
-  *(undefined4 *)(this + 0x98) = uVar2;
-  *(undefined4 *)(this + 0x9c) = 0;
+  pvVar2 = (void *)std::bad_alloc::ctor_dtor();
+  this->field_98 = pvVar2;
+  this->field_9c = 0;
   local_4 = CONCAT31(local_4._1_3_,3);
-  uVar2 = std::bad_alloc::ctor_dtor();
-  *(undefined4 *)(this + 0xa4) = uVar2;
-  *(undefined4 *)(this + 0xa8) = 0;
-  *(undefined4 *)(this + 0xb0) = 0;
-  this[0xb5] = (CXuiModule)0x0;
-  *(undefined4 *)(this + 0x3c) = 0;
-  *(undefined4 *)(this + 0xac) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x68) = 0;
-  *(undefined4 *)(this + 100) = 0;
-  *(undefined4 *)(this + 0x6c) = 0;
-  *(undefined4 *)(this + 0x70) = 0;
-  this[0xb4] = (CXuiModule)0x0;
-  *(undefined4 *)(this + 0x60) = 0;
-  this[0x5d] = (CXuiModule)0x1;
-  this[0x5c] = (CXuiModule)0x0;
+  pvVar2 = (void *)std::bad_alloc::ctor_dtor();
+  this->field_a4 = pvVar2;
+  this->field_a8 = 0;
+  this->field_b0 = 0;
+  this->field_b5 = 0;
+  this->field_3c = 0;
+  this->field_ac = 0;
+  this->field_0c = (void *)0x0;
+  this->field_68 = 0;
+  this->field_64 = 0;
+  this->field_6c = 0;
+  this->field_70 = 0;
+  this->field_b4 = 0;
+  this->field_60 = 0;
+  this->field_5d = 1;
+  this->field_5c = 0;
   ExceptionList = local_c;
   return this;
 }
@@ -11833,22 +12136,22 @@ void __thiscall CXUISceneManager::ctor_dtor(CXUISceneManager *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -0xe);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).vftable = vftable;
   local_4 = 4;
   std::bad_alloc::ctor_dtor(0);
   std::bad_alloc::ctor_dtor(0);
   List_ClearNodes(uVar1);
-  Mem_FreeOrRelease(*(undefined4 *)(this + 0xa4),DAT_011e86d8);
-  *(undefined4 *)(this + 0xa4) = 0;
+  Mem_FreeOrRelease((this->base).field_a4,DAT_011e86d8);
+  (this->base).field_a4 = (void *)0x0;
   List_ClearNodes();
-  Mem_FreeOrRelease(*(undefined4 *)(this + 0x98),DAT_011e86d8);
-  *(undefined4 *)(this + 0x98) = 0;
+  Mem_FreeOrRelease((this->base).field_98,DAT_011e86d8);
+  (this->base).field_98 = (void *)0x0;
   List_ClearNodes();
-  Mem_FreeOrRelease(*(undefined4 *)(this + 0x8c),DAT_011e86d8);
-  *(undefined4 *)(this + 0x8c) = 0;
+  Mem_FreeOrRelease((this->base).field_8c,DAT_011e86d8);
+  (this->base).field_8c = (void *)0x0;
   local_4 = local_4 & 0xffffff00;
   Class_ClearCallbackQueue();
-  *(undefined ***)this = CXuiModule::vftable;
+  (this->base).vftable = CXuiModule::vftable;
   ExceptionList = local_c;
   return;
 }
@@ -13612,31 +13915,31 @@ void __thiscall sr::XUICommand::ctor_dtor(XUICommand *this,int param_2)
   uint uVar5;
   uint uVar6;
   
-  if ((*(int *)(this + 0x70) == 0) ||
-     (*(int *)(*(int *)(this + 0x70) + 0x54) != *(int *)(param_2 + 0x10))) {
-    uVar5 = *(uint *)(this + 0x80);
-    uVar6 = *(int *)(this + 0x84) + uVar5;
+  if ((this->obj_70 == (void *)0x0) ||
+     (*(int *)((int)this->obj_70 + 0x54) != *(int *)(param_2 + 0x10))) {
+    uVar5 = this->field_80;
+    uVar6 = this->field_84 + uVar5;
     for (; uVar5 != uVar6; uVar5 = uVar5 + 1) {
       uVar3 = uVar5;
-      if (*(uint *)(this + 0x7c) <= uVar5) {
-        uVar3 = uVar5 - *(uint *)(this + 0x7c);
+      if (this->count_7c <= uVar5) {
+        uVar3 = uVar5 - this->count_7c;
       }
-      if (*(int *)(*(int *)(*(int *)(this + 0x78) + uVar3 * 4) + 0x10) == *(int *)(param_2 + 0x10))
+      if (*(int *)(*(int *)((int)this->arr_78 + uVar3 * 4) + 0x10) == *(int *)(param_2 + 0x10))
       break;
     }
-    if (uVar5 == *(int *)(this + 0x84) + *(int *)(this + 0x80)) {
-      if (*(uint *)(this + 0x7c) <= *(int *)(this + 0x84) + 1U) {
+    if (uVar5 == this->field_84 + this->field_80) {
+      if (this->count_7c <= this->field_84 + 1U) {
         Vector_ReallocInsertFill(1);
       }
-      uVar5 = *(int *)(this + 0x80) + *(int *)(this + 0x84);
-      if (*(uint *)(this + 0x7c) <= uVar5) {
-        uVar5 = uVar5 - *(uint *)(this + 0x7c);
+      uVar5 = this->field_80 + this->field_84;
+      if (this->count_7c <= uVar5) {
+        uVar5 = uVar5 - this->count_7c;
       }
-      if (*(int *)(*(int *)(this + 0x78) + uVar5 * 4) == 0) {
+      if (*(int *)((int)this->arr_78 + uVar5 * 4) == 0) {
         uVar4 = std::bad_alloc::ctor_dtor(1,0);
-        *(undefined4 *)(*(int *)(this + 0x78) + uVar5 * 4) = uVar4;
+        *(undefined4 *)((int)this->arr_78 + uVar5 * 4) = uVar4;
       }
-      puVar1 = *(undefined4 **)(*(int *)(this + 0x78) + uVar5 * 4);
+      puVar1 = *(undefined4 **)((int)this->arr_78 + uVar5 * 4);
       if (puVar1 != (undefined4 *)0x0) {
         *puVar1 = vftable;
         puVar1[1] = *(undefined4 *)(param_2 + 4);
@@ -13651,7 +13954,7 @@ void __thiscall sr::XUICommand::ctor_dtor(XUICommand *this,int param_2)
         }
         puVar1[6] = *(undefined4 *)(param_2 + 0x18);
       }
-      *(int *)(this + 0x84) = *(int *)(this + 0x84) + 1;
+      this->field_84 = this->field_84 + 1;
     }
   }
   return;
@@ -13737,9 +14040,9 @@ void XuiAlert_CreateAndRun(int *param_1)
   undefined4 uVar3;
   LONG LVar4;
   int *piVar5;
-  XUIAlertCommand aXStack_28 [2];
-  XUIAlertCommand aXStack_26 [18];
-  int iStack_14;
+  undefined1 auStack_28 [2];
+  undefined1 auStack_26 [18];
+  void *pvStack_14;
   void *local_c;
   undefined1 *puStack_8;
   undefined4 uStack_4;
@@ -13751,18 +14054,18 @@ void XuiAlert_CreateAndRun(int *param_1)
   iVar1 = param_1[0x15];
   iVar2 = param_1[0x16];
   piVar5 = param_1 + 0x17;
-  uVar3 = (**(code **)(*param_1 + 0x58))(piVar5,DAT_01106d90 ^ (uint)(aXStack_28 + -0xc));
-  sr::XUIAlertCommand::ctor_dtor(aXStack_28,iVar2,iVar1,uVar3,piVar5);
+  uVar3 = (**(code **)(*param_1 + 0x58))(piVar5,DAT_01106d90 ^ (uint)(auStack_28 + -0xc));
+  sr::XUIAlertCommand::ctor_dtor((XUIAlertCommand *)auStack_28,iVar2,iVar1,uVar3,piVar5);
   uStack_4 = 0;
   sr::XUICommand::ctor_dtor();
   uStack_4 = 0xffffffff;
-  if (iStack_14 != 0) {
-    LVar4 = InterlockedDecrement((LONG *)(iStack_14 + -4));
+  if (pvStack_14 != (void *)0x0) {
+    LVar4 = InterlockedDecrement((LONG *)((int)pvStack_14 + -4));
     if (LVar4 == 0) {
-      Mem_FreeOrRelease(iStack_14 + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)pvStack_14 + -4,DAT_011e86d8);
     }
   }
-  sr::XUICommand::ctor_dtor((XUICommand *)aXStack_28);
+  sr::XUICommand::ctor_dtor((XUICommand *)auStack_28);
   ExceptionList = local_c;
   return;
 }
@@ -14038,17 +14341,17 @@ CXUIDedicatedServerList::ctor_dtor(CXUIDedicatedServerList *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *(undefined4 *)(this + 4) = 0;
+  this->field_04 = 0;
   *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x24) = 0;
-  *(undefined4 *)(this + 0x34) = 0;
+  this->field_08 = 0;
+  this->field_0c = 0;
+  this->field_10 = 0;
+  this->field_14 = 0;
+  this->field_18 = 0;
+  this->field_1c = 0;
+  this->field_20 = 0;
+  this->field_24 = 0;
+  this->field_34 = 0;
   local_4 = 2;
   Ctor_TreeHeader(uVar1);
   ExceptionList = local_c;
@@ -14152,39 +14455,39 @@ void Obj_Destroy_0x148Array(void)
 void __thiscall BaseVignette::ctor_dtor(BaseVignette *this)
 
 {
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x1c) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x2c) = 4;
-  *(undefined4 *)(this + 0x30) = 4;
-  *(undefined4 *)(this + 0x38) = 0;
-  this[0x34] = (BaseVignette)0x0;
-  this[0x25] = (BaseVignette)0x0;
-  *(undefined4 *)(this + 0x4c) = 0;
-  this[0x50] = (BaseVignette)0x0;
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x68) = 0;
-  *(undefined4 *)(this + 0x6c) = 0;
-  *(undefined4 *)(this + 0x70) = 0;
-  *(undefined4 *)(this + 0x78) = 0;
-  *(undefined4 *)(this + 0x7c) = 0;
-  *(undefined4 *)(this + 0x80) = 0;
-  *(undefined4 *)(this + 0x88) = 0;
-  *(undefined4 *)(this + 0x8c) = 0;
-  *(undefined4 *)(this + 0x90) = 0;
-  *(undefined4 *)(this + 0x98) = 0;
-  *(undefined4 *)(this + 0x9c) = 0;
-  *(undefined4 *)(this + 0xa0) = 0;
-  *(undefined4 *)(this + 0xa8) = 0;
-  *(undefined4 *)(this + 0xac) = 0;
-  *(undefined4 *)(this + 0xb0) = 0;
-  *(undefined4 *)(this + 0xb4) = 0;
-  this[0x24] = (BaseVignette)0x1;
+  (this->base).xuiScene = (void *)0x0;
+  (this->base).pcGuideButton = (void *)0x0;
+  (this->base).xboxBackButton = (void *)0x0;
+  (this->base).xboxSelectButton = (void *)0x0;
+  (this->base).xboxPartyButton = (void *)0x0;
+  (this->base).xboxXButton = (void *)0x0;
+  (this->base).txtHelp = (void *)0x0;
+  (this->base).txtHelp1 = (void *)0x0;
+  (this->base).field_2c = 4;
+  (this->base).field_30 = 4;
+  *(undefined4 *)&(this->base).field_0x38 = 0;
+  (this->base).field_0x34 = 0;
+  (this->base).field_0x25 = 0;
+  *(undefined4 *)&(this->base).field_0x4c = 0;
+  (this->base).field_50 = false;
+  *(undefined ***)&this->base = vftable;
+  this->field_68 = (void *)0x0;
+  this->field_6c = 0;
+  this->field_70 = 0;
+  this->field_78 = (void *)0x0;
+  this->field_7c = 0;
+  this->field_80 = 0;
+  this->field_88 = (void *)0x0;
+  this->field_8c = 0;
+  this->field_90 = 0;
+  this->field_98 = (void *)0x0;
+  this->field_9c = 0;
+  this->field_a0 = 0;
+  this->field_a8 = (void *)0x0;
+  this->field_ac = 0;
+  this->field_b0 = 0;
+  this->field_b4 = 0;
+  (this->base).field_0x24 = 1;
   return;
 }
 
@@ -14196,8 +14499,8 @@ Vignette1 * __thiscall Vignette1::ctor_dtor(Vignette1 *this)
 
 {
   BaseVignette::ctor_dtor();
-  *(undefined ***)this = vftable;
-  this[0x24] = (Vignette1)0x1;
+  *(undefined ***)&(this->base).base = vftable;
+  (this->base).base.field_0x24 = 1;
   return this;
 }
 
@@ -14209,8 +14512,8 @@ Vignette2 * __thiscall Vignette2::ctor_dtor(Vignette2 *this)
 
 {
   BaseVignette::ctor_dtor();
-  *(undefined ***)this = vftable;
-  this[0x24] = (Vignette2)0x1;
+  *(undefined ***)&(this->base).base = vftable;
+  (this->base).base.field_0x24 = 1;
   return this;
 }
 
@@ -14222,8 +14525,8 @@ Vignette3 * __thiscall Vignette3::ctor_dtor(Vignette3 *this)
 
 {
   BaseVignette::ctor_dtor();
-  *(undefined ***)this = vftable;
-  this[0x24] = (Vignette3)0x1;
+  *(undefined ***)&(this->base).base = vftable;
+  (this->base).base.field_0x24 = 1;
   return this;
 }
 
@@ -14235,8 +14538,8 @@ Vignette4 * __thiscall Vignette4::ctor_dtor(Vignette4 *this)
 
 {
   BaseVignette::ctor_dtor();
-  *(undefined ***)this = vftable;
-  this[0x24] = (Vignette4)0x1;
+  *(undefined ***)&(this->base).base = vftable;
+  (this->base).base.field_0x24 = 1;
   return this;
 }
 
@@ -14248,8 +14551,8 @@ Vignette5 * __thiscall Vignette5::ctor_dtor(Vignette5 *this)
 
 {
   BaseVignette::ctor_dtor();
-  *(undefined ***)this = vftable;
-  this[0x24] = (Vignette5)0x1;
+  *(undefined ***)&(this->base).base = vftable;
+  (this->base).base.field_0x24 = 1;
   return this;
 }
 
@@ -14261,8 +14564,8 @@ Vignette6 * __thiscall Vignette6::ctor_dtor(Vignette6 *this)
 
 {
   BaseVignette::ctor_dtor();
-  *(undefined ***)this = vftable;
-  this[0x24] = (Vignette6)0x1;
+  *(undefined ***)&(this->base).base = vftable;
+  (this->base).base.field_0x24 = 1;
   return this;
 }
 
@@ -15076,8 +15379,7 @@ void Dtor_EhVectorMembers(void)
 
 // 004240a0  Vignette1::ctor_dtor
 
-undefined4 __thiscall
-Vignette1::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
+undefined4 __thiscall Vignette1::ctor_dtor(undefined4 param_1,void *param_2,undefined4 *param_3)
 
 {
   uint uVar1;
@@ -15099,9 +15401,9 @@ Vignette1::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
     return 0x8007000e;
   }
   BaseVignette::ctor_dtor(pBVar2,uVar1);
-  *(undefined ***)pBVar2 = vftable;
-  pBVar2[0x24] = (BaseVignette)0x1;
-  *(undefined4 *)(pBVar2 + 4) = param_2;
+  *(undefined ***)&pBVar2->base = vftable;
+  (pBVar2->base).field_0x24 = 1;
+  (pBVar2->base).xuiScene = param_2;
   *param_3 = pBVar2;
   ExceptionList = local_c;
   return 0;
@@ -15111,8 +15413,7 @@ Vignette1::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
 
 // 00424140  Vignette2::ctor_dtor
 
-undefined4 __thiscall
-Vignette2::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
+undefined4 __thiscall Vignette2::ctor_dtor(undefined4 param_1,void *param_2,undefined4 *param_3)
 
 {
   uint uVar1;
@@ -15134,9 +15435,9 @@ Vignette2::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
     return 0x8007000e;
   }
   BaseVignette::ctor_dtor(pBVar2,uVar1);
-  *(undefined ***)pBVar2 = vftable;
-  pBVar2[0x24] = (BaseVignette)0x1;
-  *(undefined4 *)(pBVar2 + 4) = param_2;
+  *(undefined ***)&pBVar2->base = vftable;
+  (pBVar2->base).field_0x24 = 1;
+  (pBVar2->base).xuiScene = param_2;
   *param_3 = pBVar2;
   ExceptionList = local_c;
   return 0;
@@ -15146,8 +15447,7 @@ Vignette2::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
 
 // 004241e0  Vignette3::ctor_dtor
 
-undefined4 __thiscall
-Vignette3::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
+undefined4 __thiscall Vignette3::ctor_dtor(undefined4 param_1,void *param_2,undefined4 *param_3)
 
 {
   uint uVar1;
@@ -15169,9 +15469,9 @@ Vignette3::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
     return 0x8007000e;
   }
   BaseVignette::ctor_dtor(pBVar2,uVar1);
-  *(undefined ***)pBVar2 = vftable;
-  pBVar2[0x24] = (BaseVignette)0x1;
-  *(undefined4 *)(pBVar2 + 4) = param_2;
+  *(undefined ***)&pBVar2->base = vftable;
+  (pBVar2->base).field_0x24 = 1;
+  (pBVar2->base).xuiScene = param_2;
   *param_3 = pBVar2;
   ExceptionList = local_c;
   return 0;
@@ -15181,8 +15481,7 @@ Vignette3::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
 
 // 00424280  Vignette4::ctor_dtor
 
-undefined4 __thiscall
-Vignette4::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
+undefined4 __thiscall Vignette4::ctor_dtor(undefined4 param_1,void *param_2,undefined4 *param_3)
 
 {
   uint uVar1;
@@ -15204,9 +15503,9 @@ Vignette4::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
     return 0x8007000e;
   }
   BaseVignette::ctor_dtor(pBVar2,uVar1);
-  *(undefined ***)pBVar2 = vftable;
-  pBVar2[0x24] = (BaseVignette)0x1;
-  *(undefined4 *)(pBVar2 + 4) = param_2;
+  *(undefined ***)&pBVar2->base = vftable;
+  (pBVar2->base).field_0x24 = 1;
+  (pBVar2->base).xuiScene = param_2;
   *param_3 = pBVar2;
   ExceptionList = local_c;
   return 0;
@@ -15216,8 +15515,7 @@ Vignette4::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
 
 // 00424320  Vignette5::ctor_dtor
 
-undefined4 __thiscall
-Vignette5::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
+undefined4 __thiscall Vignette5::ctor_dtor(undefined4 param_1,void *param_2,undefined4 *param_3)
 
 {
   uint uVar1;
@@ -15239,9 +15537,9 @@ Vignette5::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
     return 0x8007000e;
   }
   BaseVignette::ctor_dtor(pBVar2,uVar1);
-  *(undefined ***)pBVar2 = vftable;
-  pBVar2[0x24] = (BaseVignette)0x1;
-  *(undefined4 *)(pBVar2 + 4) = param_2;
+  *(undefined ***)&pBVar2->base = vftable;
+  (pBVar2->base).field_0x24 = 1;
+  (pBVar2->base).xuiScene = param_2;
   *param_3 = pBVar2;
   ExceptionList = local_c;
   return 0;
@@ -15251,8 +15549,7 @@ Vignette5::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
 
 // 004243c0  Vignette6::ctor_dtor
 
-undefined4 __thiscall
-Vignette6::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
+undefined4 __thiscall Vignette6::ctor_dtor(undefined4 param_1,void *param_2,undefined4 *param_3)
 
 {
   uint uVar1;
@@ -15274,9 +15571,9 @@ Vignette6::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 *param_3)
     return 0x8007000e;
   }
   BaseVignette::ctor_dtor(pBVar2,uVar1);
-  *(undefined ***)pBVar2 = vftable;
-  pBVar2[0x24] = (BaseVignette)0x1;
-  *(undefined4 *)(pBVar2 + 4) = param_2;
+  *(undefined ***)&pBVar2->base = vftable;
+  (pBVar2->base).field_0x24 = 1;
+  (pBVar2->base).xuiScene = param_2;
   *param_3 = pBVar2;
   ExceptionList = local_c;
   return 0;
@@ -15298,17 +15595,17 @@ CSRScoreBoard * __thiscall XUI::CSRScoreBoard::ctor_dtor(CSRScoreBoard *this)
   puStack_8 = &LAB_00e2b2d8;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  CSRInGameScene::ctor_dtor((CSRInGameScene *)this,DAT_01106d90 ^ (uint)(auStackY_9c + 0x84));
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x58) = 0;
-  *(undefined4 *)(this + 0x5c) = 0;
-  *(undefined4 *)(this + 0x68) = 0;
-  *(undefined4 *)(this + 0x6c) = 0;
-  *(undefined4 *)(this + 0x70) = 0;
+  CSRInGameScene::ctor_dtor(&this->base,DAT_01106d90 ^ (uint)(auStackY_9c + 0x84));
+  *(undefined ***)&(this->base).base = vftable;
+  this->field_58 = 0;
+  this->field_5c = 0;
+  this->field_68 = 0;
+  this->field_6c = 0;
+  this->field_70 = 0;
   local_4 = 0;
-  *(undefined4 *)(this + 0x74) = 0;
+  this->field_74 = 0;
   Obj_CtorTwoArrays();
-  this[0x24] = (CSRScoreBoard)0x0;
+  (this->base).base.field_0x24 = 0;
   ExceptionList = local_c;
   return this;
 }
@@ -15326,74 +15623,83 @@ undefined4 __thiscall XUI::CSRScoreBoard::vf01(CSRScoreBoard *this,int param_2)
   
   iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 8))
+                      (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      uVar3 = (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&(this->base).base + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      uVar3 = (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&(this->base).base + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x1a) {
-    uVar3 = (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x18))
+                      (**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0) {
-    uVar3 = (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x1c))
+                      (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x27) {
-    uVar3 = (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x20))
+                      (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e6) {
-    uVar3 = (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x24))
+                      (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&(this->base).base + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      uVar3 = (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&(this->base).base + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&(this->base).base + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x7ec) {
-    uVar3 = (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x30))
+                      (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x1e) {
-    uVar3 = (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x34))
+                      (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x38))
+                      (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xf) {
-    uVar3 = (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x3c))
+                      (**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x0042468e. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (**(code **)(*(int *)this + 0x40))();
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x40))();
     return uVar3;
   }
   return 0;
@@ -15426,12 +15732,12 @@ void __thiscall XUI::CSRScoreBoard::ctor_dtor(CSRScoreBoard *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  *(undefined ***)&(this->base).base = vftable;
   local_4 = 0;
   DAT_011e6da8 = 0;
   Dtor_EhVectorMembers(uVar1);
   local_4 = 0xffffffff;
-  CSRInGameScene::ctor_dtor((CSRInGameScene *)this);
+  CSRInGameScene::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -15551,28 +15857,29 @@ CStats * __thiscall CStats::ctor_dtor(CStats *this)
   puStack_8 = &LAB_00e2b343;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  CSRInGameScene::ctor_dtor((CSRInGameScene *)this,DAT_01106d90 ^ (uint)(auStack_e + -10));
+  CSRInGameScene::ctor_dtor(&this->base,DAT_01106d90 ^ (uint)(auStack_e + -10));
   local_4 = 0;
-  *(undefined ***)this = vftable;
+  *(undefined ***)&(this->base).base = vftable;
   Obj_CtorTwoArrays();
   local_4 = CONCAT31(local_4._1_3_,1);
   _eh_vector_constructor_iterator_
-            (this + 0xa0,0x150,0x10,(_func_void_void_ptr *)&LAB_00415380,ReleaseSharedString_OffA4);
-  *(undefined4 *)(this + 0x15a8) = 0;
-  *(undefined4 *)(this + 0x15ac) = 0;
-  *(undefined4 *)(this + 0x15b0) = 0;
-  *(undefined4 *)(this + 0x15b4) = 0;
-  *(undefined4 *)(this + 0x15b8) = 0;
-  *(undefined4 *)(this + 0x15bc) = 0;
-  *(undefined4 *)(this + 0x15c0) = 0;
-  *(undefined4 *)(this + 0x15c4) = 0;
-  *(undefined4 *)(this + 0x15c8) = 0;
-  *(undefined4 *)(this + 0x15cc) = 0;
-  *(undefined4 *)(this + 0x15d0) = 0;
-  *(undefined4 *)(this + 0x15d4) = 0;
-  *(undefined4 *)(this + 0x15d8) = 0;
-  *(undefined4 *)(this + 0x15dc) = 0;
-  this[0x15a1] = (CStats)0x1;
+            (this->field_a0,0x150,0x10,(_func_void_void_ptr *)&LAB_00415380,
+             ReleaseSharedString_OffA4);
+  this->field_15a8 = 0;
+  this->field_15ac = 0;
+  this->field_15b0 = 0;
+  this->field_15b4 = 0;
+  this->field_15b8 = 0;
+  this->field_15bc = 0;
+  this->field_15c0 = 0;
+  this->field_15c4 = 0;
+  this->field_15c8 = 0;
+  this->field_15cc = 0;
+  this->field_15d0 = 0;
+  this->field_15d4 = 0;
+  this->field_15d8 = 0;
+  this->field_15dc = 0;
+  this->field_15a1 = true;
   ExceptionList = local_c;
   return this;
 }
@@ -15590,74 +15897,83 @@ undefined4 __thiscall CStats::vf01(CStats *this,int param_2)
   
   iVar1 = *(int *)(param_2 + 4);
   if (iVar1 == 0x13) {
-    uVar3 = (**(code **)(*(int *)this + 8))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 8))
+                      (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 2) {
-      uVar3 = (**(code **)(*(int *)this + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&(this->base).base + 0x10))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 3) {
-      uVar3 = (**(code **)(*(int *)this + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&(this->base).base + 0x14))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x1a) {
-    uVar3 = (**(code **)(*(int *)this + 0x18))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x18))
+                      (**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0) {
-    uVar3 = (**(code **)(*(int *)this + 0x1c))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x1c))
+                      (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x27) {
-    uVar3 = (**(code **)(*(int *)this + 0x20))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x20))
+                      (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x7e6) {
-    uVar3 = (**(code **)(*(int *)this + 0x24))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x24))
+                      (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xe) {
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 4) {
-      uVar3 = (**(code **)(*(int *)this + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&(this->base).base + 0x28))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 0xb) {
-      uVar3 = (**(code **)(*(int *)this + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&(this->base).base + 0x2c))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
     piVar2 = *(int **)(param_2 + 0x10);
     if (*piVar2 == 1) {
-      uVar3 = (**(code **)(*(int *)this + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
+      uVar3 = (**(code **)(*(int *)&(this->base).base + 0xc))(piVar2[1],piVar2[3],param_2 + 8);
       return uVar3;
     }
   }
   if (iVar1 == 0x7ec) {
-    uVar3 = (**(code **)(*(int *)this + 0x30))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x30))
+                      (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x1e) {
-    uVar3 = (**(code **)(*(int *)this + 0x34))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x34))
+                      (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xb) {
-    uVar3 = (**(code **)(*(int *)this + 0x38))(*(undefined4 *)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x38))
+                      (*(undefined4 *)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0xf) {
-    uVar3 = (**(code **)(*(int *)this + 0x3c))(**(undefined4 **)(param_2 + 0x10),param_2 + 8);
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x3c))
+                      (**(undefined4 **)(param_2 + 0x10),param_2 + 8);
     return uVar3;
   }
   if (iVar1 == 0x802) {
                     /* WARNING: Could not recover jumptable at 0x00424b3e. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (**(code **)(*(int *)this + 0x40))();
+    uVar3 = (**(code **)(*(int *)&(this->base).base + 0x40))();
     return uVar3;
   }
   return 0;
@@ -15690,14 +16006,14 @@ void __thiscall CStats::ctor_dtor(CStats *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  *(undefined ***)&(this->base).base = vftable;
   local_4 = 1;
   DAT_011e5708 = 0;
-  _eh_vector_destructor_iterator_(this + 0xa0,0x150,0x10,ReleaseSharedString_OffA4);
+  _eh_vector_destructor_iterator_(this->field_a0,0x150,0x10,ReleaseSharedString_OffA4);
   local_4 = local_4 & 0xffffff00;
   Dtor_EhVectorMembers(uVar1);
   local_4 = 0xffffffff;
-  CSRInGameScene::ctor_dtor((CSRInGameScene *)this);
+  CSRInGameScene::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }

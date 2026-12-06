@@ -130,25 +130,32 @@ HUDGameType * __thiscall sr::HUDGameType::ctor_dtor(HUDGameType *this,undefined4
   puStack_8 = &LAB_00e6707a;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  HUDElement::ctor_dtor((HUDElement *)this,param_2);
+  HUDElement::ctor_dtor(&this->base,param_2);
   local_4 = 0;
-  *(undefined ***)this = vftable;
+  (this->base).base.vftable = vftable;
   _eh_vector_constructor_iterator_
-            (this + 0x214,4,4,(_func_void_void_ptr *)&LAB_00410480,StrBuf_Release);
-  *(undefined4 *)(this + 0x2dc) = 0;
-  *(undefined4 *)(this + 0x2e8) = 0;
-  *(undefined4 *)(this + 0x2fc) = 0;
+            (&this->field_0x214,4,4,(_func_void_void_ptr *)&LAB_00410480,StrBuf_Release);
+  this->field_2dc = 0;
+  this->field_2e8 = 0;
+  this->field_2fc = 0;
   local_4 = CONCAT31(local_4._1_3_,4);
-  *(undefined4 *)(this + 0x2d8) = 0xffffffff;
-  this[0x2f9] = (HUDGameType)0x0;
-  *(undefined8 *)(this + 0x2e0) = 0xbff0000000000000;
+  this->field_2d8 = -1;
+  this->field_2f9 = false;
+  this->field_2e0[0] = 0;
+  this->field_2e0[1] = 0;
+  this->field_2e0[2] = 0;
+  this->field_2e0[3] = 0;
+  this->field_2e0[4] = 0;
+  this->field_2e0[5] = 0;
+  this->field_2e0[6] = 0xf0;
+  this->field_2e0[7] = 0xbf;
   std::bad_alloc::ctor_dtor(&DAT_00f0d35c);
-  *(undefined4 *)(this + 0x1f0) = 0x3f000000;
-  *(undefined4 *)(this + 500) = 0x40000000;
-  *(undefined4 *)(this + 0x2ec) = 0;
-  *(undefined4 *)(this + 0x2f0) = 0;
-  this[0x2f8] = (HUDGameType)0x0;
-  *(undefined4 *)(this + 0x1f8) = 0x3f800000;
+  this->field_1f0 = 0x3f000000;
+  this->field_1f4 = 0x40000000;
+  this->field_2ec = 0;
+  this->field_2f0 = 0;
+  this->field_2f8 = false;
+  this->field_1f8 = 0x3f800000;
   if ((_DAT_01279310 & 1) == 0) {
     _DAT_01279310 = _DAT_01279310 | 1;
     DAT_01279300 = 0x3f800000;
@@ -156,10 +163,10 @@ HUDGameType * __thiscall sr::HUDGameType::ctor_dtor(HUDGameType *this,undefined4
     DAT_01279308 = 0x3f800000;
     DAT_0127930c = 0x3f800000;
   }
-  *(undefined4 *)(this + 0x1e0) = DAT_01279300;
-  *(undefined4 *)(this + 0x1e4) = DAT_01279304;
-  *(undefined4 *)(this + 0x1e8) = DAT_01279308;
-  *(undefined4 *)(this + 0x1ec) = DAT_0127930c;
+  this->field_1e0 = DAT_01279300;
+  this->field_1e4 = DAT_01279304;
+  this->field_1e8 = DAT_01279308;
+  this->field_1ec = DAT_0127930c;
   if ((_DAT_01942100 & 1) == 0) {
     _DAT_01942100 = _DAT_01942100 | 1;
     DAT_019420f0 = 0x3f800000;
@@ -167,13 +174,13 @@ HUDGameType * __thiscall sr::HUDGameType::ctor_dtor(HUDGameType *this,undefined4
     DAT_019420f8 = 0;
     DAT_019420fc = 0x3f800000;
   }
-  *(undefined4 *)(this + 0xb0) = DAT_019420f0;
-  *(undefined4 *)(this + 0xb4) = DAT_019420f4;
-  *(undefined4 *)(this + 0xb8) = DAT_019420f8;
-  *(undefined4 *)(this + 0xbc) = DAT_019420fc;
-  *(undefined8 *)(this + 0xc0) = 0x4014000000000000;
-  *(undefined8 *)(this + 200) = 0x3ff0000000000000;
-  *(undefined8 *)(this + 0xd0) = 0xc018000000000000;
+  this->field_b0 = DAT_019420f0;
+  this->field_b4 = DAT_019420f4;
+  this->field_b8 = DAT_019420f8;
+  this->field_bc = DAT_019420fc;
+  this->field_c0 = 5.0;
+  this->field_c8 = 1.0;
+  this->field_d0 = -6.0;
   if ((_DAT_01942100 & 1) == 0) {
     _DAT_01942100 = _DAT_01942100 | 1;
     DAT_019420f0 = 0x3f800000;
@@ -181,10 +188,10 @@ HUDGameType * __thiscall sr::HUDGameType::ctor_dtor(HUDGameType *this,undefined4
     DAT_019420f8 = 0;
     DAT_019420fc = 0x3f800000;
   }
-  *(undefined4 *)(this + 0xe0) = DAT_019420f0;
-  *(undefined4 *)(this + 0xe4) = DAT_019420f4;
-  *(undefined4 *)(this + 0xe8) = DAT_019420f8;
-  *(undefined4 *)(this + 0xec) = DAT_019420fc;
+  this->field_e0 = DAT_019420f0;
+  this->field_e4 = DAT_019420f4;
+  this->field_e8 = DAT_019420f8;
+  this->field_ec = DAT_019420fc;
   if ((_DAT_01279310 & 1) == 0) {
     _DAT_01279310 = _DAT_01279310 | 1;
     DAT_01279300 = 0x3f800000;
@@ -192,11 +199,11 @@ HUDGameType * __thiscall sr::HUDGameType::ctor_dtor(HUDGameType *this,undefined4
     DAT_01279308 = 0x3f800000;
     DAT_0127930c = 0x3f800000;
   }
-  *(undefined4 *)(this + 0xf0) = DAT_01279300;
-  *(undefined4 *)(this + 0xf4) = DAT_01279304;
-  *(undefined4 *)(this + 0xf8) = DAT_01279308;
-  *(undefined4 *)(this + 0xfc) = DAT_0127930c;
-  *(undefined4 *)(this + 0xd8) = 0x3f800000;
+  this->field_f0 = DAT_01279300;
+  this->field_f4 = DAT_01279304;
+  this->field_f8 = DAT_01279308;
+  this->field_fc = DAT_0127930c;
+  this->field_d8 = 0x3f800000;
   if ((_DAT_01942100 & 1) == 0) {
     _DAT_01942100 = _DAT_01942100 | 1;
     DAT_019420f0 = 0x3f800000;
@@ -204,10 +211,10 @@ HUDGameType * __thiscall sr::HUDGameType::ctor_dtor(HUDGameType *this,undefined4
     DAT_019420f8 = 0;
     DAT_019420fc = 0x3f800000;
   }
-  *(undefined4 *)(this + 0x100) = DAT_019420f0;
-  *(undefined4 *)(this + 0x104) = DAT_019420f4;
-  *(undefined4 *)(this + 0x108) = DAT_019420f8;
-  *(undefined4 *)(this + 0x10c) = DAT_019420fc;
+  this->field_100 = DAT_019420f0;
+  this->field_104 = DAT_019420f4;
+  this->field_108 = DAT_019420f8;
+  this->field_10c = DAT_019420fc;
   if ((_DAT_01279310 & 1) == 0) {
     _DAT_01279310 = _DAT_01279310 | 1;
     DAT_01279300 = 0x3f800000;
@@ -215,11 +222,11 @@ HUDGameType * __thiscall sr::HUDGameType::ctor_dtor(HUDGameType *this,undefined4
     DAT_01279308 = 0x3f800000;
     DAT_0127930c = 0x3f800000;
   }
-  *(undefined4 *)(this + 0x110) = DAT_01279300;
-  *(undefined4 *)(this + 0x114) = DAT_01279304;
-  *(undefined4 *)(this + 0x118) = DAT_01279308;
-  *(undefined4 *)(this + 0x11c) = DAT_0127930c;
-  *(undefined4 *)(this + 0x120) = 0x3f800000;
+  this->field_110 = DAT_01279300;
+  this->field_114 = DAT_01279304;
+  this->field_118 = DAT_01279308;
+  this->field_11c = DAT_0127930c;
+  this->field_120 = 0x3f800000;
   if ((_DAT_019420e0 & 1) == 0) {
     _DAT_019420e0 = _DAT_019420e0 | 1;
     DAT_019420d0 = 0x3f800000;
@@ -227,12 +234,12 @@ HUDGameType * __thiscall sr::HUDGameType::ctor_dtor(HUDGameType *this,undefined4
     DAT_019420d8 = 0;
     DAT_019420dc = 0x3f800000;
   }
-  *(undefined4 *)(this + 0x140) = DAT_019420d0;
-  *(undefined4 *)(this + 0x144) = DAT_019420d4;
-  *(undefined4 *)(this + 0x148) = DAT_019420d8;
-  *(undefined4 *)(this + 0x14c) = DAT_019420dc;
-  *(undefined8 *)(this + 0x128) = 0x4014000000000000;
-  *(undefined8 *)(this + 0x130) = 0x3ff0000000000000;
+  this->field_140 = DAT_019420d0;
+  this->field_144 = DAT_019420d4;
+  this->field_148 = DAT_019420d8;
+  this->field_14c = DAT_019420dc;
+  this->field_128 = 5.0;
+  this->field_130 = 1.0;
   ExceptionList = local_c;
   return this;
 }
@@ -258,27 +265,27 @@ void __thiscall sr::HUDGameType::vf01(HUDGameType *this,int *param_2,uint *param
 {
   int *piVar1;
   undefined4 uVar2;
-  HUDGameType *pHVar3;
+  int *piVar3;
   int iVar4;
   uint *puVar5;
   uint *unaff_retaddr;
   int iVar6;
   undefined1 local_8 [2];
-  HUDGameType aHStack_6 [2];
-  undefined1 auStack_4 [4];
+  undefined1 auStack_6 [2];
+  int iStack_4;
   
   iVar4 = param_4;
   puVar5 = param_3;
   iVar6 = param_4;
   uVar2 = Table_FindIndexBinary(param_3,DAT_0195a168);
   piVar1 = param_2;
-  HUDElement::vf01((HUDElement *)this,param_2,uVar2,iVar6);
+  HUDElement::vf01(&this->base,param_2,uVar2,iVar6);
   if (*(int *)(iVar4 + 0xc) < 1) {
     if ((*puVar5 & 0xfff00000) < 0x200000) {
       (**(code **)(*piVar1 + 0x18))(local_8,8);
       (**(code **)(*piVar1 + 0x18))(local_8 + -8,8);
     }
-    (**(code **)(*piVar1 + 0x18))(this + 0x150,0x10);
+    (**(code **)(*piVar1 + 0x18))(&this->field_0x150,0x10);
     if ((*puVar5 & 0xfff00000) < 0x200000) {
       (**(code **)(*piVar1 + 0x18))(&param_2,4);
       iVar4 = 0;
@@ -290,65 +297,65 @@ void __thiscall sr::HUDGameType::vf01(HUDGameType *this,int *param_2,uint *param
       }
     }
     if (0x2fffff < (*puVar5 & 0xfff00000)) {
-      (**(code **)(*piVar1 + 0x18))(this + 0x1a0,4);
-      (**(code **)(*piVar1 + 0x18))(this + 0x1a4,8);
-      (**(code **)(*piVar1 + 0x18))(this + 0x1ac,4);
-      (**(code **)(*piVar1 + 0x18))(this + 0x1b0,4);
-      (**(code **)(*piVar1 + 0x18))(this + 0x1b4,4);
-      (**(code **)(*piVar1 + 0x18))(this + 0x160,0x10);
-      (**(code **)(*piVar1 + 0x18))(this + 0x170,0x10);
-      (**(code **)(*piVar1 + 0x18))(this + 0x180,0x10);
-      (**(code **)(*piVar1 + 0x18))(this + 400,0x10);
-      (**(code **)(*piVar1 + 0x18))(this + 0x1c0,4);
-      (**(code **)(*piVar1 + 0x18))(this + 0x1b8,8);
-      (**(code **)(*piVar1 + 0x18))(this + 0x1c4,4);
-      (**(code **)(*piVar1 + 0x18))(this + 0x1c8,4);
-      (**(code **)(*piVar1 + 0x18))(this + 0x1cc,4);
-      (**(code **)(*piVar1 + 0x18))(this + 0x1d0,0x10);
+      (**(code **)(*piVar1 + 0x18))(&this->field_0x1a0,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_0x1a4,8);
+      (**(code **)(*piVar1 + 0x18))(&this->field_0x1ac,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_0x1b0,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_0x1b4,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_0x160,0x10);
+      (**(code **)(*piVar1 + 0x18))(&this->field_0x170,0x10);
+      (**(code **)(*piVar1 + 0x18))(&this->field_0x180,0x10);
+      (**(code **)(*piVar1 + 0x18))(&this->field_0x190,0x10);
+      (**(code **)(*piVar1 + 0x18))(&this->field_0x1c0,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_0x1b8,8);
+      (**(code **)(*piVar1 + 0x18))(&this->field_0x1c4,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_0x1c8,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_0x1cc,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_0x1d0,0x10);
     }
     if (8 < *puVar5 >> 0x14) {
       if (*puVar5 >> 0x14 < 10) {
-        (**(code **)(*piVar1 + 0x18))(auStack_4,4);
-        (**(code **)(*piVar1 + 0x18))(auStack_4,4);
+        (**(code **)(*piVar1 + 0x18))(&iStack_4,4);
+        (**(code **)(*piVar1 + 0x18))(&iStack_4,4);
         uVar2 = 4;
-        pHVar3 = (HUDGameType *)(local_8 + -0xc);
+        piVar3 = (int *)(local_8 + -0xc);
       }
       else {
-        (**(code **)(*piVar1 + 0x18))(this + 0x1f0,4);
-        (**(code **)(*piVar1 + 0x18))(this + 500,4);
-        (**(code **)(*piVar1 + 0x18))(this + 0x1f8,4);
+        (**(code **)(*piVar1 + 0x18))(&this->field_1f0,4);
+        (**(code **)(*piVar1 + 0x18))(&this->field_1f4,4);
+        (**(code **)(*piVar1 + 0x18))(&this->field_1f8,4);
         uVar2 = 0x10;
-        pHVar3 = this + 0x1e0;
+        piVar3 = &this->field_1e0;
       }
-      (**(code **)(*piVar1 + 0x18))(pHVar3,uVar2);
+      (**(code **)(*piVar1 + 0x18))(piVar3,uVar2);
     }
     if (0x4fffff < (*puVar5 & 0xfff00000)) {
-      (**(code **)(*piVar1 + 0x18))(this + 0x1fc,4);
-      (**(code **)(*piVar1 + 0x18))(this + 0x200,8);
-      (**(code **)(*piVar1 + 0x18))(this + 0x208,4);
-      (**(code **)(*piVar1 + 0x18))(this + 0x20c,4);
-      (**(code **)(*piVar1 + 0x18))(this + 0x210,4);
-      Stream_ReadWString(piVar1,this + 0x214);
-      Stream_ReadWString(piVar1,this + 0x218);
-      Stream_ReadWString(piVar1,this + 0x21c);
-      Stream_ReadWString(piVar1,this + 0x220);
-      (**(code **)(*piVar1 + 0x18))(this + 0x240,4);
-      (**(code **)(*piVar1 + 0x18))(this + 0x224,8);
-      (**(code **)(*piVar1 + 0x18))(this + 0x244,4);
-      (**(code **)(*piVar1 + 0x18))(this + 0x248,4);
-      (**(code **)(*piVar1 + 0x18))(this + 0x24c,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_0x1fc,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_0x200,8);
+      (**(code **)(*piVar1 + 0x18))(&this->field_0x208,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_0x20c,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_0x210,4);
+      Stream_ReadWString(piVar1,&this->field_0x214);
+      Stream_ReadWString(piVar1,&this->field_0x218);
+      Stream_ReadWString(piVar1,&this->field_0x21c);
+      Stream_ReadWString(piVar1,&this->field_0x220);
+      (**(code **)(*piVar1 + 0x18))(&this->field_0x240,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_0x224,8);
+      (**(code **)(*piVar1 + 0x18))(&this->field_0x244,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_0x248,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_0x24c,4);
     }
     if (0x5fffff < (*puVar5 & 0xfff00000)) {
-      (**(code **)(*piVar1 + 0x18))(this + 0x230,0x10);
+      (**(code **)(*piVar1 + 0x18))(&this->field_0x230,0x10);
     }
     if (0xafffff < (*puVar5 & 0xfff00000)) {
-      (**(code **)(*piVar1 + 0x18))(this + 0x250,0x10);
+      (**(code **)(*piVar1 + 0x18))(&this->field_0x250,0x10);
     }
     if (&UNK_00efffff < (undefined *)(*puVar5 & 0xfff00000)) {
-      (**(code **)(*piVar1 + 0x18))(this + 0x140,0x10);
-      (**(code **)(*piVar1 + 0x18))(this + 0x128,8);
-      (**(code **)(*piVar1 + 0x18))(this + 0x130,8);
-      *(double *)(this + 0x138) = -0.0 - (*(double *)(this + 0x130) + *(double *)(this + 0x128));
+      (**(code **)(*piVar1 + 0x18))(&this->field_140,0x10);
+      (**(code **)(*piVar1 + 0x18))(&this->field_128,8);
+      (**(code **)(*piVar1 + 0x18))(&this->field_130,8);
+      this->field_138 = -0.0 - (this->field_130 + this->field_128);
       puVar5 = unaff_retaddr;
     }
     if ((*puVar5 & 0xfff00000) < 0x800000) {
@@ -359,29 +366,29 @@ void __thiscall sr::HUDGameType::vf01(HUDGameType *this,int *param_2,uint *param
         DAT_01279308 = 0x3f800000;
         DAT_0127930c = 0x3f800000;
       }
-      *(undefined4 *)(this + 0x270) = DAT_01279300;
-      *(undefined4 *)(this + 0x274) = DAT_01279304;
-      *(undefined4 *)(this + 0x278) = DAT_01279308;
-      *(undefined4 *)(this + 0x27c) = DAT_0127930c;
+      this->field_270 = DAT_01279300;
+      this->field_274 = DAT_01279304;
+      this->field_278 = DAT_01279308;
+      this->field_27c = DAT_0127930c;
       if ((_DAT_01279a84 & 1) == 0) {
         _DAT_01279a84 = _DAT_01279a84 | 1;
         DAT_01279a7c = 0;
         DAT_01279a80 = 0;
       }
-      *(undefined4 *)(this + 0x280) = DAT_01279a7c;
-      *(undefined4 *)(this + 0x284) = DAT_01279a80;
-      *(undefined4 *)(this + 0x260) = 0;
-      *(undefined4 *)(this + 0x264) = 1;
-      *(undefined4 *)(this + 0x268) = 0;
-      *(undefined4 *)(this + 0x26c) = 5;
+      this->field_280 = DAT_01279a7c;
+      this->field_284 = DAT_01279a80;
+      this->field_260 = 0;
+      this->field_264 = 1;
+      this->field_268 = 0;
+      this->field_26c = 5;
     }
     else {
-      (**(code **)(*piVar1 + 0x18))(this + 0x260,4);
-      (**(code **)(*piVar1 + 0x18))(this + 0x280,8);
-      (**(code **)(*piVar1 + 0x18))(this + 0x264,4);
-      (**(code **)(*piVar1 + 0x18))(this + 0x268,4);
-      (**(code **)(*piVar1 + 0x18))(this + 0x26c,4);
-      (**(code **)(*piVar1 + 0x18))(this + 0x270,0x10);
+      (**(code **)(*piVar1 + 0x18))(&this->field_260,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_280,8);
+      (**(code **)(*piVar1 + 0x18))(&this->field_264,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_268,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_26c,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_270,0x10);
     }
     if ((*puVar5 & 0xfff00000) < 0xc00000) {
       if ((_DAT_01279310 & 1) == 0) {
@@ -391,21 +398,21 @@ void __thiscall sr::HUDGameType::vf01(HUDGameType *this,int *param_2,uint *param
         DAT_01279308 = 0x3f800000;
         DAT_0127930c = 0x3f800000;
       }
-      *(undefined4 *)(this + 0x2a0) = DAT_01279300;
-      *(undefined4 *)(this + 0x2a4) = DAT_01279304;
-      *(undefined4 *)(this + 0x2a8) = DAT_01279308;
-      *(undefined4 *)(this + 0x2ac) = DAT_0127930c;
+      this->field_2a0 = DAT_01279300;
+      this->field_2a4 = DAT_01279304;
+      this->field_2a8 = DAT_01279308;
+      this->field_2ac = DAT_0127930c;
       if ((_DAT_01279a84 & 1) == 0) {
         _DAT_01279a84 = _DAT_01279a84 | 1;
         DAT_01279a7c = 0;
         DAT_01279a80 = 0;
       }
-      *(undefined4 *)(this + 0x28c) = DAT_01279a7c;
-      *(undefined4 *)(this + 0x290) = DAT_01279a80;
-      *(undefined4 *)(this + 0x288) = 0;
-      *(undefined4 *)(this + 0x294) = 1;
-      *(undefined4 *)(this + 0x298) = 0;
-      *(undefined4 *)(this + 0x29c) = 5;
+      this->field_28c = DAT_01279a7c;
+      this->field_290 = DAT_01279a80;
+      this->field_288 = 0;
+      this->field_294 = 1;
+      this->field_298 = 0;
+      this->field_29c = 5;
       if ((_DAT_01279310 & 1) == 0) {
         _DAT_01279310 = _DAT_01279310 | 1;
         DAT_01279300 = 0x3f800000;
@@ -413,50 +420,50 @@ void __thiscall sr::HUDGameType::vf01(HUDGameType *this,int *param_2,uint *param
         DAT_01279308 = 0x3f800000;
         DAT_0127930c = 0x3f800000;
       }
-      *(undefined4 *)(this + 0x2b0) = DAT_01279300;
-      *(undefined4 *)(this + 0x2b4) = DAT_01279304;
-      *(undefined4 *)(this + 0x2b8) = DAT_01279308;
-      *(undefined4 *)(this + 700) = DAT_0127930c;
+      this->field_2b0 = DAT_01279300;
+      this->field_2b4 = DAT_01279304;
+      this->field_2b8 = DAT_01279308;
+      this->field_2bc = DAT_0127930c;
       if ((_DAT_01279a84 & 1) == 0) {
         _DAT_01279a84 = _DAT_01279a84 | 1;
         DAT_01279a7c = 0;
         DAT_01279a80 = 0;
       }
-      *(undefined4 *)(this + 0x2c4) = DAT_01279a7c;
-      *(undefined4 *)(this + 0x2c8) = DAT_01279a80;
-      *(undefined4 *)(this + 0x2c0) = 0;
-      *(undefined4 *)(this + 0x2cc) = 1;
-      *(undefined4 *)(this + 0x2d0) = 0;
-      *(undefined4 *)(this + 0x2d4) = 5;
+      this->field_2c4 = DAT_01279a7c;
+      this->field_2c8 = DAT_01279a80;
+      this->field_2c0 = 0;
+      this->field_2cc = 1;
+      this->field_2d0 = 0;
+      this->field_2d4 = 5;
     }
     else {
-      (**(code **)(*piVar1 + 0x18))(this + 0x288,4);
-      (**(code **)(*piVar1 + 0x18))(this + 0x28c,8);
-      (**(code **)(*piVar1 + 0x18))(this + 0x294,4);
-      (**(code **)(*piVar1 + 0x18))(this + 0x298,4);
-      (**(code **)(*piVar1 + 0x18))(this + 0x29c,4);
-      (**(code **)(*piVar1 + 0x18))(this + 0x2a0,0x10);
-      (**(code **)(*piVar1 + 0x18))(this + 0x2c0,4);
-      (**(code **)(*piVar1 + 0x18))(this + 0x2c4,8);
-      (**(code **)(*piVar1 + 0x18))(this + 0x2cc,4);
-      (**(code **)(*piVar1 + 0x18))(this + 0x2d0,4);
-      (**(code **)(*piVar1 + 0x18))(this + 0x2d4,4);
-      (**(code **)(*piVar1 + 0x18))(this + 0x2b0,0x10);
+      (**(code **)(*piVar1 + 0x18))(&this->field_288,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_28c,8);
+      (**(code **)(*piVar1 + 0x18))(&this->field_294,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_298,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_29c,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_2a0,0x10);
+      (**(code **)(*piVar1 + 0x18))(&this->field_2c0,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_2c4,8);
+      (**(code **)(*piVar1 + 0x18))(&this->field_2cc,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_2d0,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_2d4,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_2b0,0x10);
     }
     if (&UNK_00cfffff < (undefined *)(*puVar5 & 0xfff00000)) {
-      (**(code **)(*piVar1 + 0x18))(this + 0xb0,0x10);
-      (**(code **)(*piVar1 + 0x18))(this + 0xc0,8);
-      (**(code **)(*piVar1 + 0x18))(this + 200,8);
-      *(double *)(this + 0xd0) = -0.0 - (*(double *)(this + 200) + *(double *)(this + 0xc0));
+      (**(code **)(*piVar1 + 0x18))(&this->field_b0,0x10);
+      (**(code **)(*piVar1 + 0x18))(&this->field_c0,8);
+      (**(code **)(*piVar1 + 0x18))(&this->field_c8,8);
+      this->field_d0 = -0.0 - (this->field_c8 + this->field_c0);
       puVar5 = unaff_retaddr;
     }
     if (&UNK_00dfffff < (undefined *)(*puVar5 & 0xfff00000)) {
-      (**(code **)(*piVar1 + 0x18))(this + 0xe0,0x10);
-      (**(code **)(*piVar1 + 0x18))(this + 0xf0,0x10);
-      (**(code **)(*piVar1 + 0x18))(this + 0xd8,4);
-      (**(code **)(*piVar1 + 0x18))(this + 0x100,0x10);
-      (**(code **)(*piVar1 + 0x18))(this + 0x110,0x10);
-      (**(code **)(*piVar1 + 0x18))(this + 0x120,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_e0,0x10);
+      (**(code **)(*piVar1 + 0x18))(&this->field_f0,0x10);
+      (**(code **)(*piVar1 + 0x18))(&this->field_d8,4);
+      (**(code **)(*piVar1 + 0x18))(&this->field_100,0x10);
+      (**(code **)(*piVar1 + 0x18))(&this->field_110,0x10);
+      (**(code **)(*piVar1 + 0x18))(&this->field_120,4);
     }
   }
   return;
@@ -469,74 +476,74 @@ void __thiscall sr::HUDGameType::vf01(HUDGameType *this,int *param_2,uint *param
 void __thiscall sr::HUDGameType::vf02(HUDGameType *this,int *param_2,int param_3)
 
 {
-  HUDElement::vf02((HUDElement *)this,param_2,param_3);
+  HUDElement::vf02(&this->base,param_2,param_3);
   if (*(int *)(param_3 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x1c))(this + 0x150,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1a0,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1a4,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1ac,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1b0,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1b4,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x160,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0x170,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0x180,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 400,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1c0,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1b8,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1c4,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1c8,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1cc,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1d0,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1f0,4);
-    (**(code **)(*param_2 + 0x1c))(this + 500,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1f8,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1e0,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1fc,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x200,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0x208,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x20c,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x210,4);
-    Archive_WriteWString(param_2,this + 0x214);
-    Archive_WriteWString(param_2,this + 0x218);
-    Archive_WriteWString(param_2,this + 0x21c);
-    Archive_WriteWString(param_2,this + 0x220);
-    (**(code **)(*param_2 + 0x1c))(this + 0x240,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x224,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0x244,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x248,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x24c,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x230,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0x250,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0x140,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0x128,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0x130,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0x260,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x280,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0x264,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x268,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x26c,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x270,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0x288,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x28c,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0x294,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x298,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x29c,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x2a0,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0x2c0,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x2c4,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0x2cc,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x2d0,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x2d4,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x2b0,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0xb0,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0xc0,8);
-    (**(code **)(*param_2 + 0x1c))(this + 200,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0xe0,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0xf0,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0xd8,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x100,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0x110,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0x120,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x150,0x10);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x1a0,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x1a4,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x1ac,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x1b0,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x1b4,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x160,0x10);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x170,0x10);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x180,0x10);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x190,0x10);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x1c0,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x1b8,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x1c4,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x1c8,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x1cc,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x1d0,0x10);
+    (**(code **)(*param_2 + 0x1c))(&this->field_1f0,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_1f4,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_1f8,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_1e0,0x10);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x1fc,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x200,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x208,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x20c,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x210,4);
+    Archive_WriteWString(param_2,&this->field_0x214);
+    Archive_WriteWString(param_2,&this->field_0x218);
+    Archive_WriteWString(param_2,&this->field_0x21c);
+    Archive_WriteWString(param_2,&this->field_0x220);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x240,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x224,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x244,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x248,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x24c,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x230,0x10);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x250,0x10);
+    (**(code **)(*param_2 + 0x1c))(&this->field_140,0x10);
+    (**(code **)(*param_2 + 0x1c))(&this->field_128,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_130,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_260,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_280,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_264,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_268,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_26c,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_270,0x10);
+    (**(code **)(*param_2 + 0x1c))(&this->field_288,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_28c,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_294,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_298,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_29c,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_2a0,0x10);
+    (**(code **)(*param_2 + 0x1c))(&this->field_2c0,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_2c4,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_2cc,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_2d0,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_2d4,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_2b0,0x10);
+    (**(code **)(*param_2 + 0x1c))(&this->field_b0,0x10);
+    (**(code **)(*param_2 + 0x1c))(&this->field_c0,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_c8,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_e0,0x10);
+    (**(code **)(*param_2 + 0x1c))(&this->field_f0,0x10);
+    (**(code **)(*param_2 + 0x1c))(&this->field_d8,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_100,0x10);
+    (**(code **)(*param_2 + 0x1c))(&this->field_110,0x10);
+    (**(code **)(*param_2 + 0x1c))(&this->field_120,4);
   }
   return;
 }
@@ -559,29 +566,29 @@ void __thiscall sr::HUDGameType::ctor_dtor(HUDGameType *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -10);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.vftable = vftable;
   local_4 = 0;
-  if (*(int *)(this + 0x2fc) != 0) {
-    LVar2 = InterlockedDecrement((LONG *)(*(int *)(this + 0x2fc) + -4));
+  if (this->field_2fc != 0) {
+    LVar2 = InterlockedDecrement((LONG *)(this->field_2fc + -4));
     if (LVar2 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0x2fc) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(this->field_2fc + -4,DAT_011e86d8);
     }
   }
-  if (*(int *)(this + 0x2e8) != 0) {
-    LVar2 = InterlockedDecrement((LONG *)(*(int *)(this + 0x2e8) + -4));
+  if (this->field_2e8 != 0) {
+    LVar2 = InterlockedDecrement((LONG *)(this->field_2e8 + -4));
     if (LVar2 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0x2e8) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(this->field_2e8 + -4,DAT_011e86d8);
     }
   }
-  if (*(int *)(this + 0x2dc) != 0) {
-    LVar2 = InterlockedDecrement((LONG *)(*(int *)(this + 0x2dc) + -4));
+  if (this->field_2dc != 0) {
+    LVar2 = InterlockedDecrement((LONG *)(this->field_2dc + -4));
     if (LVar2 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0x2dc) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(this->field_2dc + -4,DAT_011e86d8);
     }
   }
-  _eh_vector_destructor_iterator_(this + 0x214,4,4,StrBuf_Release);
+  _eh_vector_destructor_iterator_(&this->field_0x214,4,4,StrBuf_Release);
   local_4 = 0xffffffff;
-  HUDElement::ctor_dtor((HUDElement *)this,uVar1);
+  HUDElement::ctor_dtor(&this->base,uVar1);
   ExceptionList = local_c;
   return;
 }
@@ -936,8 +943,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01957930,0x11,0x1a3,0x10,&DAT_00f5e9f8);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_00902dc0;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_00902dc0;
   DAT_0195a168 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -1483,8 +1490,8 @@ void __thiscall sr::HUDGameType::vf0F(HUDGameType *this)
   local_1c = ExceptionList;
   ExceptionList = &local_1c;
   local_6c = this;
-  HUDElement::vf0F((HUDElement *)this,DAT_01106d90 ^ (uint)(auStack_72 + -0xe));
-  if (this[0xc] == (HUDGameType)0x0) {
+  HUDElement::vf0F(&this->base,DAT_01106d90 ^ (uint)(auStack_72 + -0xe));
+  if ((this->base).flag_0c == false) {
     ExceptionList = local_1c;
     return;
   }
@@ -1497,7 +1504,7 @@ void __thiscall sr::HUDGameType::vf0F(HUDGameType *this)
   piVar6 = DAT_0127905c;
   Actor_SpawnTypedEffect();
   Render_UpdateTransformCache();
-  if (*(char *)(*(int *)(local_6c + 0x18) + 0x464) != '\0') {
+  if (*(char *)((int)(local_6c->base).owner + 0x464) != '\0') {
     Table_LookupIdValue_4();
     iVar4 = Obj_ResolveOrCreateLinked();
   }
@@ -1806,21 +1813,21 @@ void __thiscall sr::HUDElemental::vf02(HUDElemental *this,int *param_2,int param
 {
   int iVar1;
   undefined1 auStackY_b8 [128];
-  HUDElemental *pHVar2;
+  undefined1 *puVar2;
   
-  HUDElement::vf02((HUDElement *)this,param_2,param_3);
+  HUDElement::vf02(&this->base,param_2,param_3);
   iVar1 = 0;
   if (*(int *)(param_3 + 0xc) < 1) {
-    pHVar2 = this + 0xb0;
-    (**(code **)(*param_2 + 0x1c))(pHVar2,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0xb8,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0xc0,0x10);
+    puVar2 = &this->field_0xb0;
+    (**(code **)(*param_2 + 0x1c))(puVar2,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0xb8,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0xc0,0x10);
     (**(code **)(*param_2 + 0x1c))(auStackY_b8 + 0xa8,4);
-    if (0 < (int)pHVar2) {
+    if (0 < (int)puVar2) {
       do {
         Serialize_WriteRange(param_2,param_3);
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHVar2);
+      } while (iVar1 < (int)puVar2);
     }
   }
   return;
@@ -1845,29 +1852,29 @@ void __thiscall sr::HUDElemental::ctor_dtor(HUDElemental *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -0xe);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.vftable = vftable;
   local_4 = 1;
-  if (*(int *)(this + 0xd4) == 0) {
+  if (this->field_d4 == 0) {
     iVar2 = 0;
   }
   else {
-    iVar2 = *(int *)(this + 0xd8) - *(int *)(this + 0xd4) >> 2;
+    iVar2 = this->field_d8 - this->field_d4 >> 2;
   }
   iVar3 = 0;
   if (0 < iVar2) {
     do {
-      (**(code **)(**(int **)(*(int *)(this + 0xd4) + iVar3 * 4) + 0x1c))(uVar1);
+      (**(code **)(**(int **)(this->field_d4 + iVar3 * 4) + 0x1c))(uVar1);
       iVar3 = iVar3 + 1;
     } while (iVar3 < iVar2);
   }
-  if (*(int *)(this + 0xd4) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0xd4),DAT_011e86d8);
+  if (this->field_d4 != 0) {
+    Mem_FreeOrRelease(this->field_d4,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0xd4) = 0;
-  *(undefined4 *)(this + 0xd8) = 0;
-  *(undefined4 *)(this + 0xdc) = 0;
+  this->field_d4 = 0;
+  this->field_d8 = 0;
+  this->field_dc = 0;
   local_4 = 0xffffffff;
-  HUDElement::ctor_dtor((HUDElement *)this);
+  HUDElement::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -1897,11 +1904,11 @@ HUDElemental * __thiscall sr::HUDElemental::ctor_dtor(HUDElemental *this,undefin
   puStack_8 = &LAB_00e67358;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  HUDElement::ctor_dtor((HUDElement *)this,param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0xd4) = 0;
-  *(undefined4 *)(this + 0xd8) = 0;
-  *(undefined4 *)(this + 0xdc) = 0;
+  HUDElement::ctor_dtor(&this->base,param_2);
+  (this->base).base.vftable = vftable;
+  this->field_d4 = 0;
+  this->field_d8 = 0;
+  this->field_dc = 0;
   ExceptionList = local_c;
   return this;
 }
@@ -1954,8 +1961,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01957930,0x11,0x214,4,&DAT_00f5ead8);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_00906290;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_00906290;
   DAT_0195a16c = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -1977,47 +1984,46 @@ sr::HUDElemental::vf01(HUDElemental *this,int *param_2,undefined4 param_3,int pa
 {
   int iVar1;
   int *piVar2;
-  HUDElemental *pHStack_1c;
+  undefined1 *puStack_1c;
   int *piStack_18;
-  HUDElemental *pHStack_14;
+  undefined1 *puStack_14;
   undefined4 uStack_10;
   
   uStack_10 = param_4;
-  pHStack_14 = (HUDElemental *)DAT_0195a16c;
+  puStack_14 = (undefined1 *)DAT_0195a16c;
   piStack_18 = (int *)param_3;
-  pHStack_1c = (HUDElemental *)0x9063de;
-  pHStack_14 = (HUDElemental *)Table_FindIndexBinary();
+  puStack_1c = (undefined1 *)0x9063de;
+  puStack_14 = (undefined1 *)Table_FindIndexBinary();
   piStack_18 = param_2;
-  pHStack_1c = (HUDElemental *)0x9063eb;
-  HUDElement::vf01((HUDElement *)this);
+  puStack_1c = (undefined1 *)0x9063eb;
+  HUDElement::vf01(&this->base);
   if (*(int *)(param_4 + 0xc) < 1) {
     uStack_10 = 8;
-    pHStack_14 = this + 0xb0;
+    puStack_14 = &this->field_0xb0;
     piStack_18 = (int *)0x906407;
     (**(code **)(*param_2 + 0x18))();
     piStack_18 = (int *)0x8;
-    pHStack_1c = this + 0xb8;
+    puStack_1c = &this->field_0xb8;
     (**(code **)(*param_2 + 0x18))();
-    (**(code **)(*param_2 + 0x18))(this + 0xc0,0x10);
+    (**(code **)(*param_2 + 0x18))(&this->field_0xc0,0x10);
     (**(code **)(*param_2 + 0x18))((int)register0x00000010 + -0xc,4);
-    Vec_ReserveDwords(pHStack_14);
+    Vec_ReserveDwords(puStack_14);
     piStack_18 = (int *)0x0;
-    if (0 < (int)pHStack_14) {
+    if (0 < (int)puStack_14) {
       do {
-        pHStack_1c = (HUDElemental *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-        iVar1 = *(int *)(this + 0xd4);
+        puStack_1c = (undefined1 *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
+        iVar1 = this->field_d4;
         if ((iVar1 == 0) ||
-           ((uint)(*(int *)(this + 0xdc) - iVar1 >> 2) <= (uint)(*(int *)(this + 0xd8) - iVar1 >> 2)
-           )) {
-          Vec_InsertCountDwords(*(undefined4 *)(this + 0xd8),1,&pHStack_1c);
+           ((uint)(this->field_dc - iVar1 >> 2) <= (uint)(this->field_d8 - iVar1 >> 2))) {
+          Vec_InsertCountDwords(this->field_d8,1,&puStack_1c);
         }
         else {
-          piVar2 = *(int **)(this + 0xd8);
-          *piVar2 = (int)pHStack_1c;
-          *(int **)(this + 0xd8) = piVar2 + 1;
+          piVar2 = (int *)this->field_d8;
+          *piVar2 = (int)puStack_1c;
+          this->field_d8 = (int)(piVar2 + 1);
         }
         piStack_18 = (int *)((int)piStack_18 + 1);
-      } while ((int)piStack_18 < (int)pHStack_14);
+      } while ((int)piStack_18 < (int)puStack_14);
     }
   }
   return;
@@ -2047,9 +2053,9 @@ void Singleton_ReleaseObjVtbl2(void)
 void __thiscall sr::HUDResurrection::vf0E(HUDResurrection *this,undefined4 param_2)
 
 {
-  HUDElement::vf0E((HUDElement *)this,param_2);
+  HUDElement::vf0E(&this->base,param_2);
   if ((char)param_2 != '\0') {
-    *(undefined4 *)(this + 0x138) = 0;
+    this->field_138 = 0;
   }
   return;
 }
@@ -2062,97 +2068,97 @@ void __thiscall sr::HUDResurrection::vf02(HUDResurrection *this,int *param_2,int
 
 {
   int iVar1;
-  HUDResurrection *pHVar2;
-  HUDResurrection *pHStack_48;
+  float *pfVar2;
+  float *pfStack_48;
   undefined4 uStack_44;
-  HUDResurrection *pHStack_40;
+  float *pfStack_40;
   undefined4 uStack_3c;
-  HUDResurrection *pHStack_38;
+  float *pfStack_38;
   undefined4 uStack_34;
-  HUDResurrection *pHStack_30;
+  float *pfStack_30;
   undefined4 uStack_2c;
-  HUDResurrection *pHStack_28;
+  undefined1 *puStack_28;
   undefined4 uStack_24;
-  HUDResurrection *pHStack_20;
+  float *pfStack_20;
   undefined4 uStack_1c;
-  HUDResurrection *pHStack_18;
+  float *pfStack_18;
   int iStack_14;
   
   iStack_14 = param_3;
-  pHStack_18 = (HUDResurrection *)param_2;
+  pfStack_18 = (float *)param_2;
   uStack_1c = 0x906555;
   HUDElement::vf02();
   iVar1 = 0;
   if (*(int *)(param_3 + 0xc) < 1) {
     iStack_14 = 8;
-    pHStack_18 = this + 0xb0;
+    pfStack_18 = this->field_b0;
     uStack_1c = 0x906572;
     (**(code **)(*param_2 + 0x1c))();
     uStack_1c = 8;
-    pHStack_20 = this + 0xb8;
+    pfStack_20 = this->field_b0 + 2;
     uStack_24 = 0x906584;
     (**(code **)(*param_2 + 0x1c))();
     uStack_24 = 8;
-    pHStack_28 = this + 0xc0;
+    puStack_28 = &this->field_0xc0;
     uStack_2c = 0x906596;
     (**(code **)(*param_2 + 0x1c))();
     uStack_2c = 0x10;
-    pHStack_30 = this + 0xd0;
+    pfStack_30 = this->field_d0;
     uStack_34 = 0x9065a8;
     (**(code **)(*param_2 + 0x1c))();
     uStack_34 = 0x10;
-    pHStack_38 = this + 0xe0;
+    pfStack_38 = this->field_e0;
     uStack_3c = 0x9065ba;
     (**(code **)(*param_2 + 0x1c))();
     uStack_3c = 0x10;
-    pHStack_40 = this + 0xf0;
+    pfStack_40 = this->field_f0;
     uStack_44 = 0x9065cc;
     (**(code **)(*param_2 + 0x1c))();
     uStack_44 = 4;
-    pHStack_48 = this + 0x100;
+    pfStack_48 = &this->field_100;
     (**(code **)(*param_2 + 0x1c))();
-    pHVar2 = this + 0x104;
-    (**(code **)(*param_2 + 0x1c))(pHVar2,4);
-    if (*(int *)(this + 0x10c) == 0) {
-      pHStack_38 = (HUDResurrection *)0x0;
+    pfVar2 = &this->field_104;
+    (**(code **)(*param_2 + 0x1c))(pfVar2,4);
+    if (this->vec_10c_begin == (void *)0x0) {
+      pfStack_38 = (float *)0x0;
     }
     else {
-      pHStack_38 = (HUDResurrection *)(*(int *)(this + 0x110) - *(int *)(this + 0x10c) >> 2);
+      pfStack_38 = (float *)((int)this->vec_110_end - (int)this->vec_10c_begin >> 2);
     }
-    (**(code **)(*param_2 + 0x1c))(&pHStack_38,4);
-    if (0 < (int)pHStack_40) {
+    (**(code **)(*param_2 + 0x1c))(&pfStack_38,4);
+    if (0 < (int)pfStack_40) {
       do {
         Serialize_WriteRange(param_2,param_3);
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_40);
+      } while (iVar1 < (int)pfStack_40);
     }
-    if (*(int *)(this + 0x11c) == 0) {
-      pHStack_40 = (HUDResurrection *)0x0;
+    if (this->vec_11c_begin == (void *)0x0) {
+      pfStack_40 = (float *)0x0;
     }
     else {
-      pHStack_40 = (HUDResurrection *)(*(int *)(this + 0x120) - *(int *)(this + 0x11c) >> 2);
+      pfStack_40 = (float *)((int)this->vec_120_end - (int)this->vec_11c_begin >> 2);
     }
-    (**(code **)(*param_2 + 0x1c))(&pHStack_40,4);
+    (**(code **)(*param_2 + 0x1c))(&pfStack_40,4);
     iVar1 = 0;
-    if (0 < (int)pHStack_48) {
+    if (0 < (int)pfStack_48) {
       do {
         Serialize_WriteRange(param_2,param_3);
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_48);
+      } while (iVar1 < (int)pfStack_48);
     }
-    if (*(int *)(this + 300) == 0) {
-      pHStack_48 = (HUDResurrection *)0x0;
+    if (this->vec_12c_begin == (void *)0x0) {
+      pfStack_48 = (float *)0x0;
     }
     else {
-      pHStack_48 = (HUDResurrection *)(*(int *)(this + 0x130) - *(int *)(this + 300) >> 2);
+      pfStack_48 = (float *)((int)this->vec_130_end - (int)this->vec_12c_begin >> 2);
     }
-    (**(code **)(*param_2 + 0x1c))(&pHStack_48,4);
+    (**(code **)(*param_2 + 0x1c))(&pfStack_48,4);
     iVar1 = 0;
-    if (0 < (int)pHVar2) {
+    if (0 < (int)pfVar2) {
       do {
         Serialize_WriteRange(param_2,param_3);
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHVar2);
+      } while (iVar1 < (int)pfVar2);
     }
   }
   return;
@@ -2177,67 +2183,67 @@ void __thiscall sr::HUDResurrection::ctor_dtor(HUDResurrection *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStackY_ac + 0x8c);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.vftable = vftable;
   local_4 = 3;
-  if (*(int *)(this + 0x10c) == 0) {
+  if (this->vec_10c_begin == (void *)0x0) {
     iVar2 = 0;
   }
   else {
-    iVar2 = *(int *)(this + 0x110) - *(int *)(this + 0x10c) >> 2;
+    iVar2 = (int)this->vec_110_end - (int)this->vec_10c_begin >> 2;
   }
   iVar3 = 0;
   if (0 < iVar2) {
     do {
-      (**(code **)(**(int **)(*(int *)(this + 0x10c) + iVar3 * 4) + 0x1c))(uVar1);
+      (**(code **)(**(int **)((int)this->vec_10c_begin + iVar3 * 4) + 0x1c))(uVar1);
       iVar3 = iVar3 + 1;
     } while (iVar3 < iVar2);
   }
-  if (*(int *)(this + 0x11c) == 0) {
+  if (this->vec_11c_begin == (void *)0x0) {
     iVar2 = 0;
   }
   else {
-    iVar2 = *(int *)(this + 0x120) - *(int *)(this + 0x11c) >> 2;
+    iVar2 = (int)this->vec_120_end - (int)this->vec_11c_begin >> 2;
   }
   iVar3 = 0;
   if (0 < iVar2) {
     do {
-      (**(code **)(**(int **)(*(int *)(this + 0x11c) + iVar3 * 4) + 0x1c))();
+      (**(code **)(**(int **)((int)this->vec_11c_begin + iVar3 * 4) + 0x1c))();
       iVar3 = iVar3 + 1;
     } while (iVar3 < iVar2);
   }
-  if (*(int *)(this + 300) == 0) {
+  if (this->vec_12c_begin == (void *)0x0) {
     iVar2 = 0;
   }
   else {
-    iVar2 = *(int *)(this + 0x130) - *(int *)(this + 300) >> 2;
+    iVar2 = (int)this->vec_130_end - (int)this->vec_12c_begin >> 2;
   }
   iVar3 = 0;
   if (0 < iVar2) {
     do {
-      (**(code **)(**(int **)(*(int *)(this + 300) + iVar3 * 4) + 0x1c))();
+      (**(code **)(**(int **)((int)this->vec_12c_begin + iVar3 * 4) + 0x1c))();
       iVar3 = iVar3 + 1;
     } while (iVar3 < iVar2);
   }
-  if (*(int *)(this + 300) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 300),DAT_011e86d8);
+  if (this->vec_12c_begin != (void *)0x0) {
+    Mem_FreeOrRelease(this->vec_12c_begin,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 300) = 0;
-  *(undefined4 *)(this + 0x130) = 0;
-  *(undefined4 *)(this + 0x134) = 0;
-  if (*(int *)(this + 0x11c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x11c),DAT_011e86d8);
+  this->vec_12c_begin = (void *)0x0;
+  this->vec_130_end = (void *)0x0;
+  this->vec_134_cap = (void *)0x0;
+  if (this->vec_11c_begin != (void *)0x0) {
+    Mem_FreeOrRelease(this->vec_11c_begin,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x11c) = 0;
-  *(undefined4 *)(this + 0x120) = 0;
-  *(undefined4 *)(this + 0x124) = 0;
-  if (*(int *)(this + 0x10c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x10c),DAT_011e86d8);
+  this->vec_11c_begin = (void *)0x0;
+  this->vec_120_end = (void *)0x0;
+  this->vec_124_cap = (void *)0x0;
+  if (this->vec_10c_begin != (void *)0x0) {
+    Mem_FreeOrRelease(this->vec_10c_begin,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x10c) = 0;
-  *(undefined4 *)(this + 0x110) = 0;
-  *(undefined4 *)(this + 0x114) = 0;
+  this->vec_10c_begin = (void *)0x0;
+  this->vec_110_end = (void *)0x0;
+  this->vec_114_cap = (void *)0x0;
   local_4 = 0xffffffff;
-  HUDElement::ctor_dtor((HUDElement *)this);
+  HUDElement::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -2270,31 +2276,31 @@ sr::HUDResurrection::ctor_dtor(HUDResurrection *this,undefined4 param_2)
   puStack_8 = &LAB_00e67434;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  HUDElement::ctor_dtor((HUDElement *)this,param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x10c) = 0;
-  *(undefined4 *)(this + 0x110) = 0;
-  *(undefined4 *)(this + 0x114) = 0;
-  *(undefined4 *)(this + 0x11c) = 0;
-  *(undefined4 *)(this + 0x120) = 0;
-  *(undefined4 *)(this + 0x124) = 0;
-  *(undefined4 *)(this + 300) = 0;
-  *(undefined4 *)(this + 0x130) = 0;
-  *(undefined4 *)(this + 0x134) = 0;
-  *(undefined4 *)(this + 0x138) = 0;
-  *(undefined8 *)(this + 0x140) = 0;
-  this[0x148] = (HUDResurrection)0x1;
+  HUDElement::ctor_dtor(&this->base,param_2);
+  (this->base).base.vftable = vftable;
+  this->vec_10c_begin = (void *)0x0;
+  this->vec_110_end = (void *)0x0;
+  this->vec_114_cap = (void *)0x0;
+  this->vec_11c_begin = (void *)0x0;
+  this->vec_120_end = (void *)0x0;
+  this->vec_124_cap = (void *)0x0;
+  this->vec_12c_begin = (void *)0x0;
+  this->vec_130_end = (void *)0x0;
+  this->vec_134_cap = (void *)0x0;
+  this->field_138 = 0;
+  this->field_140 = 0.0;
+  this->flag_148 = true;
   if ((_DAT_019420e0 & 1) == 0) {
     _DAT_019420e0 = _DAT_019420e0 | 1;
-    DAT_019420d0 = 0x3f800000;
-    DAT_019420d4 = 0;
-    DAT_019420d8 = 0;
-    DAT_019420dc = 0x3f800000;
+    DAT_019420d0 = 1.0;
+    DAT_019420d4 = 0.0;
+    DAT_019420d8 = 0.0;
+    DAT_019420dc = 1.0;
   }
-  *(undefined4 *)(this + 0xf0) = DAT_019420d0;
-  *(undefined4 *)(this + 0xf4) = DAT_019420d4;
-  *(undefined4 *)(this + 0xf8) = DAT_019420d8;
-  *(undefined4 *)(this + 0xfc) = DAT_019420dc;
+  this->field_f0[0] = DAT_019420d0;
+  this->field_f0[1] = DAT_019420d4;
+  this->field_f0[2] = DAT_019420d8;
+  this->field_f0[3] = DAT_019420dc;
   ExceptionList = local_c;
   return this;
 }
@@ -2347,8 +2353,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01957930,0x11,0x210,5,&DAT_00f5eb64);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_009069f0;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_009069f0;
   DAT_0195a170 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -2381,10 +2387,10 @@ void __thiscall sr::HUDResurrection::vf0F(HUDResurrection *this)
   undefined4 uStack_bc;
   int local_b8;
   int local_b4;
-  undefined4 uStack_b0;
-  undefined4 uStack_ac;
-  undefined4 uStack_a8;
-  undefined4 uStack_a4;
+  float fStack_b0;
+  float fStack_ac;
+  float fStack_a8;
+  float fStack_a4;
   float fStack_98;
   float fStack_94;
   float fStack_90;
@@ -2417,31 +2423,31 @@ void __thiscall sr::HUDResurrection::vf0F(HUDResurrection *this)
   puStack_18 = &LAB_00e674a6;
   local_1c = ExceptionList;
   ExceptionList = &local_1c;
-  HUDElement::vf0F((HUDElement *)this,DAT_01106d90 ^ (uint)(auStack_d2 + -0xe));
-  if (this[0xc] == (HUDResurrection)0x0) {
+  HUDElement::vf0F(&this->base,DAT_01106d90 ^ (uint)(auStack_d2 + -0xe));
+  if ((this->base).flag_0c == false) {
     ExceptionList = local_1c;
     return;
   }
-  if (*(double *)(this + 0x140) == 0.0) {
+  if (this->field_140 == 0.0) {
     fVar8 = 0.0;
   }
   else {
-    fVar8 = (float)(*(double *)(DAT_0126deec + 0x30) - *(double *)(this + 0x140));
+    fVar8 = (float)(*(double *)(DAT_0126deec + 0x30) - this->field_140);
   }
-  fVar7 = *(float *)(this + 0x138);
-  *(undefined8 *)(this + 0x140) = *(undefined8 *)(DAT_0126deec + 0x30);
+  fVar7 = (float)this->field_138;
+  this->field_140 = *(double *)(DAT_0126deec + 0x30);
   if (fVar7 <= 0.0) {
-    if ((fVar7 != 0.0) || (fVar7 = *(float *)(this + 0x100), fVar7 <= 0.0)) goto LAB_00906bf8;
-    this[0x148] = (HUDResurrection)(this[0x148] == (HUDResurrection)0x0);
+    if ((fVar7 != 0.0) || (fVar7 = this->field_100, fVar7 <= 0.0)) goto LAB_00906bf8;
+    this->flag_148 = this->flag_148 == false;
   }
   else {
     fVar7 = fVar7 - fVar8;
-    *(float *)(this + 0x138) = fVar7;
+    this->field_138 = (uint)fVar7;
     if (fVar7 < 0.0) {
       fVar7 = 0.0;
     }
   }
-  *(float *)(this + 0x138) = fVar7;
+  this->field_138 = (uint)fVar7;
 LAB_00906bf8:
   iVar2 = Table_LookupByHandle_C();
   if (((iVar2 != 0) && (iVar2 = HandleTable_ResolvePtr(), iVar2 != 0)) &&
@@ -2466,16 +2472,15 @@ LAB_00906bf8:
              (cVar1 = (**(code **)(*local_70 + 0x6c))(), cVar1 == '\0')))))) {
           HandleTable_ResolveE();
           cVar1 = Anim_IsGroundedState();
-          if (((cVar1 != '\0') ||
-              ((*(char *)(iVar3 + 0x2d8) != '\0' && (this[0x148] != (HUDResurrection)0x0)))) &&
-             (*(char *)(iVar3 + 0x989) == '\0')) {
+          if (((cVar1 != '\0') || ((*(char *)(iVar3 + 0x2d8) != '\0' && (this->flag_148 != false))))
+             && (*(char *)(iVar3 + 0x989) == '\0')) {
             iVar4 = Handle_ResolveObject();
             fStack_58 = *(float *)(iVar4 + 0xb4) - local_80;
             fStack_54 = *(float *)(iVar4 + 0xb8) - local_7c;
             fStack_50 = *(float *)(iVar4 + 0xbc) - local_78;
             fVar6 = (float10)w__CIsqrt();
             fStack_98 = (float)fVar6;
-            if (((*(float *)(this + 0x104) == 0.0) || (fStack_98 <= *(float *)(this + 0x104))) &&
+            if (((this->field_104 == 0.0) || (fStack_98 <= this->field_104)) &&
                (cVar1 = Cache_IsEntryTypeTwo(), cVar1 != '\0')) {
               Pos_QueryPlayerPosition(auStack_40,0);
               iVar4 = Bounds_ExpandFromVertex(auStack_40,auStack_2c,&uStack_4c);
@@ -2484,51 +2489,51 @@ LAB_00906bf8:
                 if (cVar1 == '\0') {
                   cVar1 = Ai_SearchReachableRecursive(iVar3,iVar2,0);
                   if (cVar1 == '\0') {
-                    uStack_b0 = *(undefined4 *)(this + 0xe0);
-                    uStack_ac = *(undefined4 *)(this + 0xe4);
-                    uStack_a8 = *(undefined4 *)(this + 0xe8);
-                    uStack_a4 = *(undefined4 *)(this + 0xec);
+                    fStack_b0 = this->field_e0[0];
+                    fStack_ac = this->field_e0[1];
+                    fStack_a8 = this->field_e0[2];
+                    fStack_a4 = this->field_e0[3];
                   }
                   else {
-                    uStack_b0 = *(undefined4 *)(this + 0xf0);
-                    uStack_ac = *(undefined4 *)(this + 0xf4);
-                    uStack_a8 = *(undefined4 *)(this + 0xf8);
-                    uStack_a4 = *(undefined4 *)(this + 0xfc);
+                    fStack_b0 = this->field_f0[0];
+                    fStack_ac = this->field_f0[1];
+                    fStack_a8 = this->field_f0[2];
+                    fStack_a4 = this->field_f0[3];
                   }
                 }
                 else {
-                  uStack_b0 = *(undefined4 *)(this + 0xd0);
-                  uStack_ac = *(undefined4 *)(this + 0xd4);
-                  uStack_a8 = *(undefined4 *)(this + 0xd8);
-                  uStack_a4 = *(undefined4 *)(this + 0xdc);
+                  fStack_b0 = this->field_d0[0];
+                  fStack_ac = this->field_d0[1];
+                  fStack_a8 = this->field_d0[2];
+                  fStack_a4 = this->field_d0[3];
                 }
                 uStack_60 = uStack_4c;
                 uStack_5c = uStack_48;
                 pfVar5 = (float *)Viewport_ConvertNdcToScreen(auStack_34,&uStack_60);
                 fStack_94 = *pfVar5;
                 fStack_90 = pfVar5[1];
-                fStack_c4 = *(float *)(this + 0xb8) + fStack_94;
-                fStack_c0 = *(float *)(this + 0xbc) + fStack_90;
+                fStack_c4 = this->field_b0[2] + fStack_94;
+                fStack_c0 = this->field_b0[3] + fStack_90;
                 iVar2 = Vec4_Count();
                 iVar3 = 0;
                 if (0 < iVar2) {
                   do {
-                    Wrap_ForwardWithFlags(&fStack_c4,*(undefined4 *)(this + 0x18),0xbf800000);
+                    Wrap_ForwardWithFlags(&fStack_c4,(this->base).owner,0xbf800000);
                     iVar3 = iVar3 + 1;
                   } while (iVar3 < iVar2);
                 }
-                fStack_c4 = *(float *)(this + 0xb0) + fStack_94;
-                fStack_c0 = *(float *)(this + 0xb4) + fStack_90;
+                fStack_c4 = this->field_b0[0] + fStack_94;
+                fStack_c0 = this->field_b0[1] + fStack_90;
                 uStack_bc = 0;
                 local_14._0_1_ = 1;
                 FormatWideStringAlloc(&uStack_bc,L"%.1fm",(double)fStack_98);
                 Motion_GetScaledVelocity(2,&uStack_bc,auStack_8c,0x3f800000);
                 fStack_c0 = fStack_c0 - fStack_88;
-                FUN_0078d000(2,&fStack_c4,&uStack_bc,&uStack_b0,0,0x3f800000);
+                FUN_0078d000(2,&fStack_c4,&uStack_bc,&fStack_b0,0,0x3f800000);
                 iVar2 = iStack_6c + 0x224;
                 Motion_GetScaledVelocity(2,iVar2,auStack_8c,0x3f800000);
                 fStack_c0 = fStack_c0 - (fStack_88 - 4.0);
-                FUN_0078d000(2,&fStack_c4,iVar2,&uStack_b0,0,0x3f800000);
+                FUN_0078d000(2,&fStack_c4,iVar2,&fStack_b0,0,0x3f800000);
                 local_14 = (uint)local_14._1_3_ << 8;
                 StrBuf_Release();
                 iVar2 = local_64;
@@ -2553,130 +2558,129 @@ void __thiscall
 sr::HUDResurrection::vf01(HUDResurrection *this,int *param_2,uint *param_3,int param_4)
 
 {
-  int *piVar1;
-  undefined4 *puVar2;
-  int iVar3;
+  void *pvVar1;
+  int *piVar2;
+  undefined4 *puVar3;
   int iVar4;
-  HUDResurrection **ppHVar5;
-  HUDResurrection *pHStack_50;
+  float **ppfVar5;
+  float *pfStack_50;
   undefined4 uStack_4c;
-  HUDResurrection *pHStack_48;
+  float *pfStack_48;
   int iStack_44;
-  HUDResurrection *pHStack_40;
+  float *pfStack_40;
   int iStack_3c;
-  HUDResurrection *pHStack_38;
+  float *pfStack_38;
   undefined4 uStack_34;
-  HUDResurrection *pHStack_30;
+  undefined1 *puStack_30;
   undefined4 uStack_2c;
-  HUDResurrection *pHStack_28;
+  float *pfStack_28;
   uint *puStack_24;
-  HUDResurrection *pHStack_20;
+  float *pfStack_20;
   int iStack_1c;
   
   iStack_1c = param_4;
-  pHStack_20 = (HUDResurrection *)DAT_0195a170;
+  pfStack_20 = (float *)DAT_0195a170;
   puStack_24 = param_3;
-  pHStack_28 = (HUDResurrection *)0x9071c2;
-  pHStack_20 = (HUDResurrection *)Table_FindIndexBinary();
+  pfStack_28 = (float *)0x9071c2;
+  pfStack_20 = (float *)Table_FindIndexBinary();
   puStack_24 = (uint *)param_2;
-  pHStack_28 = (HUDResurrection *)0x9071cf;
-  HUDElement::vf01((HUDElement *)this);
+  pfStack_28 = (float *)0x9071cf;
+  HUDElement::vf01(&this->base);
   if (*(int *)(param_4 + 0xc) < 1) {
     iStack_1c = 8;
-    pHStack_20 = this + 0xb0;
+    pfStack_20 = this->field_b0;
     puStack_24 = (uint *)0x9071eb;
     (**(code **)(*param_2 + 0x18))();
     puStack_24 = (uint *)0x8;
-    pHStack_28 = this + 0xb8;
+    pfStack_28 = this->field_b0 + 2;
     uStack_2c = 0x9071fd;
     (**(code **)(*param_2 + 0x18))();
     uStack_2c = 8;
-    pHStack_30 = this + 0xc0;
+    puStack_30 = &this->field_0xc0;
     uStack_34 = 0x90720f;
     (**(code **)(*param_2 + 0x18))();
     uStack_34 = 0x10;
-    pHStack_38 = this + 0xd0;
+    pfStack_38 = this->field_d0;
     iStack_3c = 0x907221;
     (**(code **)(*param_2 + 0x18))();
     iStack_3c = 0x10;
-    pHStack_40 = this + 0xe0;
+    pfStack_40 = this->field_e0;
     iStack_44 = 0x907233;
     (**(code **)(*param_2 + 0x18))();
     if (0x3fffff < (*param_3 & 0xfff00000)) {
       iStack_44 = 0x10;
-      pHStack_48 = this + 0xf0;
+      pfStack_48 = this->field_f0;
       uStack_4c = 0x907253;
       (**(code **)(*param_2 + 0x18))();
     }
     iStack_44 = 4;
-    pHStack_48 = this + 0x100;
+    pfStack_48 = &this->field_100;
     uStack_4c = 0x907265;
     (**(code **)(*param_2 + 0x18))();
     uStack_4c = 4;
-    pHStack_50 = this + 0x104;
+    pfStack_50 = &this->field_104;
     (**(code **)(*param_2 + 0x18))();
-    ppHVar5 = &pHStack_40;
-    (**(code **)(*param_2 + 0x18))(ppHVar5,4);
-    Vec_ReserveDwords(pHStack_48);
+    ppfVar5 = &pfStack_40;
+    (**(code **)(*param_2 + 0x18))(ppfVar5,4);
+    Vec_ReserveDwords(pfStack_48);
     iStack_3c = 0;
-    if (0 < (int)pHStack_48) {
+    if (0 < (int)pfStack_48) {
       do {
         iStack_44 = Serial_CreateObjectFromClass(param_2,uStack_34,4,DAT_01957920);
-        iVar4 = *(int *)(this + 0x10c);
-        if ((iVar4 == 0) ||
-           ((uint)(*(int *)(this + 0x114) - iVar4 >> 2) <=
-            (uint)(*(int *)(this + 0x110) - iVar4 >> 2))) {
-          Vec_InsertCountDwords(*(undefined4 *)(this + 0x110),1,&iStack_44);
+        pvVar1 = this->vec_10c_begin;
+        if ((pvVar1 == (void *)0x0) ||
+           ((uint)((int)this->vec_114_cap - (int)pvVar1 >> 2) <=
+            (uint)((int)this->vec_110_end - (int)pvVar1 >> 2))) {
+          Vec_InsertCountDwords(this->vec_110_end,1,&iStack_44);
         }
         else {
-          piVar1 = *(int **)(this + 0x110);
-          *piVar1 = iStack_44;
-          *(int **)(this + 0x110) = piVar1 + 1;
+          piVar2 = this->vec_110_end;
+          *piVar2 = iStack_44;
+          this->vec_110_end = piVar2 + 1;
         }
         iStack_3c = iStack_3c + 1;
-      } while (iStack_3c < (int)pHStack_48);
+      } while (iStack_3c < (int)pfStack_48);
     }
-    (**(code **)(*param_2 + 0x18))(&pHStack_48,4);
-    Vec_ReserveDwords(pHStack_50);
+    (**(code **)(*param_2 + 0x18))(&pfStack_48,4);
+    Vec_ReserveDwords(pfStack_50);
     iStack_44 = 0;
-    if (0 < (int)pHStack_50) {
+    if (0 < (int)pfStack_50) {
       do {
         uStack_4c = Serial_CreateObjectFromClass(param_2,iStack_3c,4,DAT_01957920);
-        iVar4 = *(int *)(this + 0x11c);
-        if ((iVar4 == 0) ||
-           ((uint)(*(int *)(this + 0x124) - iVar4 >> 2) <=
-            (uint)(*(int *)(this + 0x120) - iVar4 >> 2))) {
-          Vec_InsertCountDwords(*(undefined4 *)(this + 0x120),1,&uStack_4c);
+        pvVar1 = this->vec_11c_begin;
+        if ((pvVar1 == (void *)0x0) ||
+           ((uint)((int)this->vec_124_cap - (int)pvVar1 >> 2) <=
+            (uint)((int)this->vec_120_end - (int)pvVar1 >> 2))) {
+          Vec_InsertCountDwords(this->vec_120_end,1,&uStack_4c);
         }
         else {
-          puVar2 = *(undefined4 **)(this + 0x120);
-          *puVar2 = uStack_4c;
-          *(undefined4 **)(this + 0x120) = puVar2 + 1;
+          puVar3 = this->vec_120_end;
+          *puVar3 = uStack_4c;
+          this->vec_120_end = puVar3 + 1;
         }
         iStack_44 = iStack_44 + 1;
-      } while (iStack_44 < (int)pHStack_50);
+      } while (iStack_44 < (int)pfStack_50);
     }
-    if (0x3fffff < (*(uint *)pHStack_40 & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(&pHStack_50,4);
-      Vec_ReserveDwords(ppHVar5);
+    if (0x3fffff < ((uint)*pfStack_40 & 0xfff00000)) {
+      (**(code **)(*param_2 + 0x18))(&pfStack_50,4);
+      Vec_ReserveDwords(ppfVar5);
       iVar4 = 0;
-      if (0 < (int)ppHVar5) {
+      if (0 < (int)ppfVar5) {
         do {
-          pHStack_48 = (HUDResurrection *)
-                       Serial_CreateObjectFromClass(param_2,iStack_44,4,DAT_01957920);
-          iVar3 = *(int *)(this + 300);
-          if ((iVar3 == 0) ||
-             ((uint)(*(int *)(this + 0x134) - iVar3 >> 2) <=
-              (uint)(*(int *)(this + 0x130) - iVar3 >> 2))) {
-            Vec_InsertCountDwords(*(undefined4 *)(this + 0x130),1,&pHStack_48);
+          pfStack_48 = (float *)Serial_CreateObjectFromClass(param_2,iStack_44,4,DAT_01957920);
+          pvVar1 = this->vec_12c_begin;
+          if ((pvVar1 == (void *)0x0) ||
+             ((uint)((int)this->vec_134_cap - (int)pvVar1 >> 2) <=
+              (uint)((int)this->vec_130_end - (int)pvVar1 >> 2))) {
+            Vec_InsertCountDwords(this->vec_130_end,1,&pfStack_48);
           }
           else {
-            puVar2 = *(undefined4 **)(this + 0x130);
-            *puVar2 = pHStack_48;
-            *(undefined4 **)(this + 0x130) = puVar2 + 1;
+            puVar3 = this->vec_130_end;
+            *puVar3 = pfStack_48;
+            this->vec_130_end = puVar3 + 1;
           }
           iVar4 = iVar4 + 1;
-        } while (iVar4 < (int)ppHVar5);
+        } while (iVar4 < (int)ppfVar5);
       }
     }
   }
@@ -2842,8 +2846,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01957930,0x11,0x1c9,4,&DAT_00f5ebf0);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_00907530;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_00907530;
   DAT_0195a174 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -2883,14 +2887,14 @@ void Ptr_ReleaseRefCounted(void)
 void __thiscall sr::HUDTextContainer::vf02(HUDTextContainer *this,int *param_2,int param_3)
 
 {
-  HUDElement::vf02((HUDElement *)this,param_2,param_3);
+  HUDElement::vf02(&this->base,param_2,param_3);
   if (*(int *)(param_3 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x1c))(this + 0xb0,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0xb4,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0xb8,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0xbc,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0xc0,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0xc4,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_b0,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_b4,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0xb8,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_bc,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0xc0,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_c4,4);
   }
   return;
 }
@@ -2930,14 +2934,16 @@ void __thiscall sr::HUDTextContainer::vf0F(HUDTextContainer *this)
   float fVar2;
   float fVar3;
   float fVar4;
-  float fVar5;
+  bool bVar5;
   float fVar6;
-  char cVar7;
-  int *piVar8;
-  int iVar9;
-  float fVar10;
-  double dVar11;
-  undefined4 uVar12;
+  float fVar7;
+  char cVar8;
+  int *piVar9;
+  int iVar10;
+  float fVar11;
+  double dVar12;
+  uint uVar13;
+  undefined4 uVar14;
   undefined4 local_50;
   float local_4c;
   undefined1 local_48 [4];
@@ -2953,51 +2959,52 @@ void __thiscall sr::HUDTextContainer::vf0F(HUDTextContainer *this)
   float local_18;
   float local_14;
   
-  *(undefined8 *)(this + 200) = *(undefined8 *)(DAT_0126deec + 0x30);
-  if (this[0xc] != (HUDTextContainer)0x0) {
-    EnterCriticalSection((LPCRITICAL_SECTION)(this + 0xd8));
-    iVar9 = 0;
-    if (0 < *(int *)(this + 0xbc)) {
+  bVar5 = (this->base).flag_0c;
+  this->field_c8 = *(double *)(DAT_0126deec + 0x30);
+  if (bVar5 != false) {
+    EnterCriticalSection((LPCRITICAL_SECTION)&this->field_0xd8);
+    iVar10 = 0;
+    if (0 < this->field_bc) {
       do {
-        RefPtr_CopyAssign(*(undefined4 *)(*(int *)(this + 0xd0) + iVar9 * 4));
-        iVar9 = iVar9 + 1;
-      } while (iVar9 < *(int *)(this + 0xbc));
+        RefPtr_CopyAssign(*(undefined4 *)((int)this->field_d0 + iVar10 * 4));
+        iVar10 = iVar10 + 1;
+      } while (iVar10 < this->field_bc);
     }
-    LeaveCriticalSection((LPCRITICAL_SECTION)(this + 0xd8));
+    LeaveCriticalSection((LPCRITICAL_SECTION)&this->field_0xd8);
     HUD_ComputeLayoutX(&local_40);
-    iVar9 = 0;
+    iVar10 = 0;
     local_50 = local_40;
     local_4c = local_3c;
-    if (0 < *(int *)(this + 0xbc)) {
+    if (0 < this->field_bc) {
       do {
-        piVar8 = (int *)(iVar9 * 0x50 + *(int *)(this + 0xd4));
-        if (*piVar8 == 0) {
-          if ((iVar9 == 0) && (cVar7 = Str_IsBlankWide(), cVar7 == '\0')) {
-            uVar12 = *(undefined4 *)(this + 0xb4);
+        piVar9 = (int *)(iVar10 * 0x50 + (int)this->field_d4);
+        if (*piVar9 == 0) {
+          if ((iVar10 == 0) && (cVar8 = Str_IsBlankWide(), cVar8 == '\0')) {
+            uVar13 = this->field_b4;
             goto LAB_00907af2;
           }
           goto LAB_00907e1e;
         }
-        local_38 = *(double *)(DAT_0126deec + 0x30) - *(double *)(piVar8 + 2);
-        if (*(double *)(piVar8 + 0xc) <= 0.0) {
-          local_24 = (float)piVar8[0xb];
-          local_30 = (float)piVar8[8];
-          local_2c = (float)piVar8[9];
-          local_28 = (float)piVar8[10];
+        local_38 = *(double *)(DAT_0126deec + 0x30) - *(double *)(piVar9 + 2);
+        if (*(double *)(piVar9 + 0xc) <= 0.0) {
+          local_24 = (float)piVar9[0xb];
+          local_30 = (float)piVar9[8];
+          local_2c = (float)piVar9[9];
+          local_28 = (float)piVar9[10];
           goto code_r0x00907dc5;
         }
-        local_1c = (float)piVar8[9];
-        fVar10 = (float)piVar8[0x10];
-        fVar1 = (float)piVar8[0x11];
-        fVar2 = (float)piVar8[0x12];
-        fVar3 = (float)piVar8[0x13];
-        fVar4 = (float)piVar8[8];
-        local_18 = (float)piVar8[10];
-        local_14 = (float)piVar8[0xb];
-        dVar11 = (*(double *)(DAT_0126deec + 0x30) - *(double *)(piVar8 + 4)) /
-                 *(double *)(piVar8 + 0xc);
-        fVar5 = ((float)dVar11 - (float)(int)dVar11) * 4.0;
-        switch((int)fVar5) {
+        local_1c = (float)piVar9[9];
+        fVar11 = (float)piVar9[0x10];
+        fVar1 = (float)piVar9[0x11];
+        fVar2 = (float)piVar9[0x12];
+        fVar3 = (float)piVar9[0x13];
+        fVar4 = (float)piVar9[8];
+        local_18 = (float)piVar9[10];
+        local_14 = (float)piVar9[0xb];
+        dVar12 = (*(double *)(DAT_0126deec + 0x30) - *(double *)(piVar9 + 4)) /
+                 *(double *)(piVar9 + 0xc);
+        fVar6 = ((float)dVar12 - (float)(int)dVar12) * 4.0;
+        switch((int)fVar6) {
         case 0:
           local_24 = local_14;
           local_30 = fVar4;
@@ -3005,78 +3012,76 @@ void __thiscall sr::HUDTextContainer::vf0F(HUDTextContainer *this)
           local_28 = local_18;
           break;
         case 1:
-          fVar5 = fVar5 - 1.0;
-          fVar6 = 1.0 - fVar5;
-          local_24 = fVar6 * local_14 + fVar3 * fVar5;
-          local_30 = fVar6 * fVar4 + fVar5 * fVar10;
-          local_2c = fVar6 * local_1c + fVar1 * fVar5;
-          local_28 = local_18 * fVar6 + fVar2 * fVar5;
+          fVar6 = fVar6 - 1.0;
+          fVar7 = 1.0 - fVar6;
+          local_24 = fVar7 * local_14 + fVar3 * fVar6;
+          local_30 = fVar7 * fVar4 + fVar6 * fVar11;
+          local_2c = fVar7 * local_1c + fVar1 * fVar6;
+          local_28 = local_18 * fVar7 + fVar2 * fVar6;
           break;
         case 2:
-          local_30 = fVar10;
+          local_30 = fVar11;
           local_2c = fVar1;
           local_28 = fVar2;
           local_24 = fVar3;
           goto LAB_00907dcb;
         case 3:
-          fVar5 = (3.0 - fVar5) + 1.0;
-          fVar6 = 1.0 - fVar5;
-          local_24 = fVar6 * local_14 + fVar5 * fVar3;
-          local_30 = fVar6 * fVar4 + fVar5 * fVar10;
-          local_2c = fVar6 * local_1c + fVar1 * fVar5;
-          local_28 = fVar6 * local_18 + fVar2 * fVar5;
+          fVar6 = (3.0 - fVar6) + 1.0;
+          fVar7 = 1.0 - fVar6;
+          local_24 = fVar7 * local_14 + fVar6 * fVar3;
+          local_30 = fVar7 * fVar4 + fVar6 * fVar11;
+          local_2c = fVar7 * local_1c + fVar1 * fVar6;
+          local_28 = fVar7 * local_18 + fVar2 * fVar6;
           break;
         default:
           goto LAB_00907dcb;
         }
 code_r0x00907dc5:
 LAB_00907dcb:
-        if ((*piVar8 == 2) || (*(int *)(this + 0xb0) == 2)) {
-          dVar11 = *(double *)(piVar8 + 6);
-          if (local_38 <= (double)*(float *)(this + 0xc4) + dVar11) {
-            if (dVar11 < local_38) {
-              local_24 = (1.0 - (float)((local_38 - dVar11) / (double)*(float *)(this + 0xc4))) *
-                         local_24;
+        if ((*piVar9 == 2) || (this->field_b0 == 2)) {
+          dVar12 = *(double *)(piVar9 + 6);
+          if (local_38 <= (double)this->field_c4 + dVar12) {
+            if (dVar12 < local_38) {
+              local_24 = (1.0 - (float)((local_38 - dVar12) / (double)this->field_c4)) * local_24;
             }
             goto LAB_00907e87;
           }
         }
         else {
-          if (*piVar8 == 1) {
-            if (*(int *)(this + 0xb0) == 3) {
+          if (*piVar9 == 1) {
+            if (this->field_b0 == 3) {
               if (0.001 < local_38) goto LAB_00907e1e;
               goto LAB_00907e87;
             }
             if (local_38 <= 0.1) goto LAB_00907e87;
-            uVar12 = *(undefined4 *)(this + 0xb4);
+            uVar13 = this->field_b4;
 LAB_00907af2:
-            Motion_GetScaledVelocity(uVar12,piVar8 + 1,local_48,0x3f800000);
+            Motion_GetScaledVelocity(uVar13,piVar9 + 1,local_48,0x3f800000);
 LAB_00907afa:
-            fVar10 = local_4c;
+            fVar11 = local_4c;
             local_4c = local_44;
           }
           else {
 LAB_00907e87:
-            Motion_GetScaledVelocity(*(undefined4 *)(this + 0xb4),piVar8 + 1,local_48,0x3f800000);
-            if ((*(int *)(this + 0xb0) == 1) || (*(int *)(this + 0xb0) == 2)) {
-              uVar12 = 2;
+            Motion_GetScaledVelocity(this->field_b4,piVar9 + 1,local_48,0x3f800000);
+            if ((this->field_b0 == 1) || (this->field_b0 == 2)) {
+              uVar14 = 2;
             }
             else {
-              uVar12 = 0;
+              uVar14 = 0;
             }
-            FUN_0078d000(*(undefined4 *)(this + 0xb4),&local_50,piVar8 + 1,&local_30,uVar12,
-                         0x3f800000);
-            if (*(int *)(this + 0xb0) != 3) goto LAB_00907afa;
+            FUN_0078d000(this->field_b4,&local_50,piVar9 + 1,&local_30,uVar14,0x3f800000);
+            if (this->field_b0 != 3) goto LAB_00907afa;
             if (1.0 < local_44) {
-              *(float *)(this + 0xf0) = local_44;
+              this->field_f0 = local_44;
             }
-            fVar10 = *(float *)(this + 0xf0);
+            fVar11 = this->field_f0;
           }
-          local_4c = fVar10 + local_4c;
+          local_4c = fVar11 + local_4c;
         }
 LAB_00907e1e:
-        iVar9 = iVar9 + 1;
-      } while (iVar9 < *(int *)(this + 0xbc));
+        iVar10 = iVar10 + 1;
+      } while (iVar10 < this->field_bc);
     }
   }
   return;
@@ -3090,13 +3095,14 @@ void __thiscall
 sr::HUDTextContainer::vf01(HUDTextContainer *this,int *param_2,undefined4 param_3,int param_4)
 
 {
-  HUDTextContainer *pHVar1;
+  int *piVar1;
   uint uVar2;
   undefined4 uVar3;
-  int iVar4;
-  uint *puVar5;
-  uint uVar6;
-  int iVar7;
+  void *pvVar4;
+  int iVar5;
+  uint *puVar6;
+  uint uVar7;
+  int iVar8;
   undefined **ppuStack_24;
   undefined **appuStack_20 [2];
   undefined **appuStack_18 [3];
@@ -3109,56 +3115,57 @@ sr::HUDTextContainer::vf01(HUDTextContainer *this,int *param_2,undefined4 param_
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(appuStack_18 + -7);
   ExceptionList = &local_c;
-  iVar4 = param_4;
+  iVar8 = param_4;
   uVar3 = Table_FindIndexBinary(param_3,DAT_0195a174);
-  HUDElement::vf01((HUDElement *)this,param_2,uVar3,iVar4);
+  HUDElement::vf01(&this->base,param_2,uVar3,iVar8);
   if (*(int *)(param_4 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x18))(this + 0xb0,4,uVar2);
-    (**(code **)(*param_2 + 0x18))(this + 0xb4,4);
-    (**(code **)(*param_2 + 0x18))(this + 0xb8,4);
-    pHVar1 = this + 0xbc;
-    (**(code **)(*param_2 + 0x18))(pHVar1,4);
-    (**(code **)(*param_2 + 0x18))(this + 0xc0,4);
-    (**(code **)(*param_2 + 0x18))(this + 0xc4,4);
-    iVar4 = Mem_AllocWithTlsHeap
-                      ((uint)((ulonglong)*(uint *)pHVar1 * 4) |
-                       -(uint)((int)((ulonglong)*(uint *)pHVar1 * 4 >> 0x20) != 0),DAT_011e86d8);
-    if (iVar4 == 0) {
+    (**(code **)(*param_2 + 0x18))(&this->field_b0,4,uVar2);
+    (**(code **)(*param_2 + 0x18))(&this->field_b4,4);
+    (**(code **)(*param_2 + 0x18))(&this->field_0xb8,4);
+    piVar1 = &this->field_bc;
+    (**(code **)(*param_2 + 0x18))(piVar1,4);
+    (**(code **)(*param_2 + 0x18))(&this->field_0xc0,4);
+    (**(code **)(*param_2 + 0x18))(&this->field_c4,4);
+    pvVar4 = (void *)Mem_AllocWithTlsHeap
+                               ((uint)((ulonglong)(uint)*piVar1 * 4) |
+                                -(uint)((int)((ulonglong)(uint)*piVar1 * 4 >> 0x20) != 0),
+                                DAT_011e86d8);
+    if (pvVar4 == (void *)0x0) {
       std::exception::exception((exception *)&ppuStack_24,&PTR_s_bad_allocation_01105bbc,1);
       ppuStack_24 = std::bad_alloc::vftable;
                     /* WARNING: Subroutine does not return */
       _CxxThrowException(&ppuStack_24,(ThrowInfo *)&DAT_01050758);
     }
-    iVar7 = 0;
-    *(int *)(this + 0xd0) = iVar4;
-    if (0 < (int)*(uint *)pHVar1) {
+    iVar8 = 0;
+    this->field_d0 = pvVar4;
+    if (0 < *piVar1) {
       do {
-        iVar4 = Mem_AllocWithTlsHeap(0x50,DAT_011e86d8);
-        if (iVar4 == 0) {
+        iVar5 = Mem_AllocWithTlsHeap(0x50,DAT_011e86d8);
+        if (iVar5 == 0) {
           std::exception::exception((exception *)&ppuStack_24,&PTR_s_bad_allocation_01105bbc,1);
           ppuStack_24 = std::bad_alloc::vftable;
                     /* WARNING: Subroutine does not return */
           _CxxThrowException(&ppuStack_24,(ThrowInfo *)&DAT_01050758);
         }
         uVar3 = Globals_InitVecPair();
-        *(undefined4 *)(*(int *)(this + 0xd0) + iVar7 * 4) = uVar3;
-        iVar7 = iVar7 + 1;
-      } while (iVar7 < (int)*(uint *)pHVar1);
+        *(undefined4 *)((int)this->field_d0 + iVar8 * 4) = uVar3;
+        iVar8 = iVar8 + 1;
+      } while (iVar8 < *piVar1);
     }
-    uVar2 = *(uint *)pHVar1;
-    uVar6 = -(uint)((int)((ulonglong)uVar2 * 0x50 >> 0x20) != 0) | (uint)((ulonglong)uVar2 * 0x50);
-    puVar5 = (uint *)Mem_AllocWithTlsHeap(-(uint)(0xffffffef < uVar6) | uVar6 + 0x10,DAT_011e86d8);
-    if (puVar5 == (uint *)0x0) {
+    uVar2 = *piVar1;
+    uVar7 = -(uint)((int)((ulonglong)uVar2 * 0x50 >> 0x20) != 0) | (uint)((ulonglong)uVar2 * 0x50);
+    puVar6 = (uint *)Mem_AllocWithTlsHeap(-(uint)(0xffffffef < uVar7) | uVar7 + 0x10,DAT_011e86d8);
+    if (puVar6 == (uint *)0x0) {
       std::exception::exception((exception *)appuStack_18,&PTR_s_bad_allocation_01105bbc,1);
       appuStack_18[0] = std::bad_alloc::vftable;
                     /* WARNING: Subroutine does not return */
       _CxxThrowException(appuStack_18,(ThrowInfo *)&DAT_01050758);
     }
     uStack_4 = 0;
-    *puVar5 = uVar2;
+    *puVar6 = uVar2;
     _eh_vector_constructor_iterator_
-              (puVar5 + 4,0x50,uVar2,Globals_InitVecPair,Ptr_ReleaseRefCounted);
-    *(uint **)(this + 0xd4) = puVar5 + 4;
+              (puVar6 + 4,0x50,uVar2,Globals_InitVecPair,Ptr_ReleaseRefCounted);
+    this->field_d4 = puVar6 + 4;
   }
   ExceptionList = local_c;
   return;
@@ -3185,13 +3192,13 @@ void __thiscall sr::HUDTextContainer::ctor_dtor(HUDTextContainer *this)
   local_c = ExceptionList;
   uVar3 = DAT_01106d90 ^ (uint)(auStack_e + -0x12);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.vftable = vftable;
   iVar5 = 0;
   local_4 = 0;
-  if (*(int *)(this + 0xd0) != 0) {
-    if (0 < *(int *)(this + 0xbc)) {
+  if (this->field_d0 != (void *)0x0) {
+    if (0 < this->field_bc) {
       do {
-        iVar1 = *(int *)(*(int *)(this + 0xd0) + iVar5 * 4);
+        iVar1 = *(int *)((int)this->field_d0 + iVar5 * 4);
         if (iVar1 != 0) {
           if ((*(int *)(iVar1 + 4) != 0) &&
              (LVar4 = InterlockedDecrement((LONG *)(*(int *)(iVar1 + 4) + -4)), LVar4 == 0)) {
@@ -3200,19 +3207,19 @@ void __thiscall sr::HUDTextContainer::ctor_dtor(HUDTextContainer *this)
           Mem_FreeOrRelease(iVar1,DAT_011e86d8);
         }
         iVar5 = iVar5 + 1;
-      } while (iVar5 < *(int *)(this + 0xbc));
+      } while (iVar5 < this->field_bc);
     }
-    Mem_FreeOrRelease(*(undefined4 *)(this + 0xd0),DAT_011e86d8);
+    Mem_FreeOrRelease(this->field_d0,DAT_011e86d8);
   }
-  pvVar2 = *(void **)(this + 0xd4);
+  pvVar2 = this->field_d4;
   if (pvVar2 != (void *)0x0) {
     _eh_vector_destructor_iterator_(pvVar2,0x50,*(int *)((int)pvVar2 + -0x10),Ptr_ReleaseRefCounted)
     ;
     Mem_FreeOrRelease((int)pvVar2 + -0x10,DAT_011e86d8);
   }
-  DeleteCriticalSection((LPCRITICAL_SECTION)(this + 0xd8));
+  DeleteCriticalSection((LPCRITICAL_SECTION)&this->field_0xd8);
   local_4 = 0xffffffff;
-  HUDElement::ctor_dtor((HUDElement *)this,uVar3);
+  HUDElement::ctor_dtor(&this->base,uVar3);
   ExceptionList = local_c;
   return;
 }
@@ -3358,10 +3365,10 @@ void Global_ReleaseSingleton_0195a178(void)
 void __thiscall sr::HUDCinema::vf0E(HUDCinema *this,undefined4 param_2)
 
 {
-  HUDElement::vf0E((HUDElement *)this,param_2);
+  HUDElement::vf0E(&this->base,param_2);
   if ((char)param_2 != '\0') {
-    *(undefined4 *)(this + 0xec) = 0;
-    *(undefined4 *)(this + 0xf0) = 0;
+    this->field_ec = 0;
+    this->field_f0 = 0.0;
   }
   return;
 }
@@ -3471,14 +3478,14 @@ void __thiscall sr::HUDCinema::vf02(HUDCinema *this,int *param_2,int param_3)
   int unaff_retaddr;
   
   iVar1 = param_3;
-  HUDElement::vf02((HUDElement *)this,param_2,param_3);
+  HUDElement::vf02(&this->base,param_2,param_3);
   iVar2 = 0;
   if (*(int *)(iVar1 + 0xc) < 1) {
-    if (*(int *)(this + 0xb4) == 0) {
+    if (this->field_b4 == 0) {
       param_3 = 0;
     }
     else {
-      param_3 = *(int *)(this + 0xb8) - *(int *)(this + 0xb4) >> 2;
+      param_3 = this->field_b8 - this->field_b4 >> 2;
     }
     (**(code **)(*param_2 + 0x1c))(&param_3,4);
     if (0 < unaff_retaddr) {
@@ -3501,7 +3508,7 @@ void __thiscall sr::HUDCinema::vf0F(HUDCinema *this)
 
 {
   float fVar1;
-  undefined4 uVar2;
+  void *pvVar2;
   undefined1 *puVar3;
   float fVar4;
   undefined4 local_28;
@@ -3509,26 +3516,26 @@ void __thiscall sr::HUDCinema::vf0F(HUDCinema *this)
   undefined1 local_20 [28];
   
   HUDElement::vf0F();
-  if (this[0xc] != (HUDCinema)0x0) {
-    if (*(double *)(this + 0xf8) == 0.0) {
+  if ((this->base).flag_0c != false) {
+    if (this->field_f8 == 0.0) {
       fVar4 = 0.0;
     }
     else {
-      fVar4 = (float)(*(double *)(DAT_0126deec + 0x30) - *(double *)(this + 0xf8));
+      fVar4 = (float)(*(double *)(DAT_0126deec + 0x30) - this->field_f8);
     }
-    *(undefined8 *)(this + 0xf8) = *(undefined8 *)(DAT_0126deec + 0x30);
-    if (0.0 < *(float *)(this + 0xf0)) {
-      fVar4 = *(float *)(this + 0xf0) - fVar4;
-      *(float *)(this + 0xf0) = fVar4;
+    this->field_f8 = *(double *)(DAT_0126deec + 0x30);
+    if (0.0 < this->field_f0) {
+      fVar4 = this->field_f0 - fVar4;
+      this->field_f0 = fVar4;
       if (fVar4 < 0.0) {
         fVar4 = 0.0;
       }
-      *(float *)(this + 0xf0) = fVar4;
+      this->field_f0 = fVar4;
     }
     local_28 = 0;
     local_24 = 0;
-    Render_EmitQuadVertices(&local_28,*(int *)(this + 0x18) + 0x474,this + 0xc0);
-    if (-1 < *(int *)(this + 0xe8)) {
+    Render_EmitQuadVertices(&local_28,(int)(this->base).owner + 0x474,&this->field_c0);
+    if (-1 < this->field_e8) {
       if ((_DAT_01279b00 & 1) == 0) {
         _DAT_01279b00 = _DAT_01279b00 | 1;
         DAT_01279af0 = 0x3f800000;
@@ -3541,43 +3548,43 @@ void __thiscall sr::HUDCinema::vf0F(HUDCinema *this)
       local_20._8_4_ = DAT_01279af8;
       local_20._12_4_ = DAT_01279afc;
       puVar3 = (undefined1 *)0x0;
-      if (*(int *)(this + 0xec) != 5) {
+      if (this->field_ec != 5) {
         do {
           if (puVar3 != (undefined1 *)0x0) goto LAB_009089ef;
-          switch(*(undefined4 *)(this + 0xec)) {
+          switch(this->field_ec) {
           case 0:
-            *(undefined4 *)(this + 0xec) = 1;
-            *(undefined4 *)(this + 0xf0) = *(undefined4 *)(this + 0xd8);
+            this->field_ec = 1;
+            this->field_f0 = this->field_d8;
             break;
           case 1:
-            if (*(float *)(this + 0xf0) != 0.0) {
-              fVar4 = *(float *)(this + 0xf0) / *(float *)(this + 0xd8);
+            if (this->field_f0 != 0.0) {
+              fVar4 = this->field_f0 / this->field_d8;
               fVar1 = 1.0 - fVar4;
               fVar4 = fVar4 * 0.0;
               goto LAB_009089c9;
             }
 LAB_009088c1:
-            *(undefined4 *)(this + 0xec) = 2;
-            *(undefined4 *)(this + 0xf0) = *(undefined4 *)(this + 0xdc);
+            this->field_ec = 2;
+            this->field_f0 = (float)this->field_dc;
             break;
           case 2:
-            if (*(float *)(this + 0xf0) != 0.0) goto LAB_009089d7;
-            if (*(int *)(this + 0xe8) < *(int *)(this + 0xd4)) {
-              *(undefined4 *)(this + 0xec) = 3;
-              *(undefined4 *)(this + 0xf0) = *(undefined4 *)(this + 0xe0);
+            if (this->field_f0 != 0.0) goto LAB_009089d7;
+            if (this->field_e8 < this->field_d4) {
+              this->field_ec = 3;
+              this->field_f0 = (float)this->field_e0;
             }
             else {
-              *(undefined4 *)(this + 0xec) = 4;
-              *(undefined4 *)(this + 0xf0) = *(undefined4 *)(this + 0xe4);
+              this->field_ec = 4;
+              this->field_f0 = this->field_e4;
             }
             break;
           case 3:
-            fVar4 = *(float *)(this + 0xf0);
+            fVar4 = this->field_f0;
             if (fVar4 == 0.0) {
-              *(int *)(this + 0xe8) = *(int *)(this + 0xe8) + 1;
+              this->field_e8 = this->field_e8 + 1;
               goto LAB_009088c1;
             }
-            fVar1 = *(float *)(this + 0xd8);
+            fVar1 = this->field_d8;
 LAB_009089a7:
             fVar4 = fVar4 / fVar1;
             fVar1 = (1.0 - fVar4) * 0.0;
@@ -3587,24 +3594,23 @@ LAB_009089d7:
             puVar3 = local_20;
             break;
           case 4:
-            fVar4 = *(float *)(this + 0xf0);
+            fVar4 = this->field_f0;
             if (fVar4 != 0.0) {
-              fVar1 = *(float *)(this + 0xe4);
+              fVar1 = this->field_e4;
               goto LAB_009089a7;
             }
-            *(undefined4 *)(this + 0xec) = 5;
+            this->field_ec = 5;
             puVar3 = (undefined1 *)0x0;
           }
-        } while (*(int *)(this + 0xec) != 5);
+        } while (this->field_ec != 5);
         if (puVar3 != (undefined1 *)0x0) {
 LAB_009089ef:
           HUD_ComputeLayoutX(&local_28);
-          Geom_BuildSpriteQuad
-                    (&local_28,&DAT_01102150,puVar3,1,1,*(undefined4 *)(this + 0x18),0xbf800000);
-          if (*(int *)(this + 0xec) == 3) {
-            uVar2 = *(undefined4 *)(this + 0x18);
+          Geom_BuildSpriteQuad(&local_28,&DAT_01102150,puVar3,1,1,(this->base).owner,0xbf800000);
+          if (this->field_ec == 3) {
+            pvVar2 = (this->base).owner;
             *(float *)(puVar3 + 0xc) = 1.0 - *(float *)(puVar3 + 0xc);
-            Geom_BuildSpriteQuad(&local_28,&DAT_01102150,puVar3,1,1,uVar2,0xbf800000);
+            Geom_BuildSpriteQuad(&local_28,&DAT_01102150,puVar3,1,1,pvVar2,0xbf800000);
           }
         }
       }
@@ -3632,29 +3638,29 @@ void __thiscall sr::HUDCinema::ctor_dtor(HUDCinema *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -0xe);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.vftable = vftable;
   local_4 = 1;
-  if (*(int *)(this + 0xb4) == 0) {
+  if (this->field_b4 == 0) {
     iVar2 = 0;
   }
   else {
-    iVar2 = *(int *)(this + 0xb8) - *(int *)(this + 0xb4) >> 2;
+    iVar2 = this->field_b8 - this->field_b4 >> 2;
   }
   iVar3 = 0;
   if (0 < iVar2) {
     do {
-      (**(code **)(**(int **)(*(int *)(this + 0xb4) + iVar3 * 4) + 0x1c))(uVar1);
+      (**(code **)(**(int **)(this->field_b4 + iVar3 * 4) + 0x1c))(uVar1);
       iVar3 = iVar3 + 1;
     } while (iVar3 < iVar2);
   }
-  if (*(int *)(this + 0xb4) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0xb4),DAT_011e86d8);
+  if (this->field_b4 != 0) {
+    Mem_FreeOrRelease(this->field_b4,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0xb4) = 0;
-  *(undefined4 *)(this + 0xb8) = 0;
-  *(undefined4 *)(this + 0xbc) = 0;
+  this->field_b4 = 0;
+  this->field_b8 = 0;
+  this->field_bc = 0;
   local_4 = 0xffffffff;
-  HUDElement::ctor_dtor((HUDElement *)this);
+  HUDElement::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -3686,11 +3692,11 @@ HUDCinema * __thiscall sr::HUDCinema::ctor_dtor(HUDCinema *this,undefined4 param
   puStack_8 = &LAB_00e675b8;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  HUDElement::ctor_dtor((HUDElement *)this,param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0xb4) = 0;
-  *(undefined4 *)(this + 0xb8) = 0;
-  *(undefined4 *)(this + 0xbc) = 0;
+  HUDElement::ctor_dtor(&this->base,param_2);
+  (this->base).base.vftable = vftable;
+  this->field_b4 = 0;
+  this->field_b8 = 0;
+  this->field_bc = 0;
   if ((_DAT_01942c30 & 1) == 0) {
     _DAT_01942c30 = _DAT_01942c30 | 1;
     DAT_01942c20 = 0;
@@ -3698,20 +3704,20 @@ HUDCinema * __thiscall sr::HUDCinema::ctor_dtor(HUDCinema *this,undefined4 param
     DAT_01942c28 = 0;
     DAT_01942c2c = 0;
   }
-  *(undefined4 *)(this + 0xc0) = DAT_01942c20;
-  *(undefined4 *)(this + 0xc4) = DAT_01942c24;
-  *(undefined4 *)(this + 200) = DAT_01942c28;
-  *(undefined4 *)(this + 0xcc) = DAT_01942c2c;
-  *(undefined4 *)(this + 0xd8) = 0;
-  *(undefined4 *)(this + 0xdc) = 0;
-  *(undefined4 *)(this + 0xe0) = 0;
-  *(undefined4 *)(this + 0xe4) = 0;
-  *(undefined4 *)(this + 0xf0) = 0;
-  *(undefined4 *)(this + 0xec) = 0;
-  *(undefined4 *)(this + 0xd0) = 0xffffffff;
-  *(undefined4 *)(this + 0xd4) = 0xffffffff;
-  *(undefined4 *)(this + 0xe8) = 0xffffffff;
-  *(undefined8 *)(this + 0xf8) = 0;
+  this->field_c0 = DAT_01942c20;
+  this->field_c4 = DAT_01942c24;
+  this->field_c8 = DAT_01942c28;
+  this->field_cc = DAT_01942c2c;
+  this->field_d8 = 0.0;
+  this->field_dc = 0;
+  this->field_e0 = 0;
+  this->field_e4 = 0.0;
+  this->field_f0 = 0.0;
+  this->field_ec = 0;
+  this->field_d0 = -1;
+  this->field_d4 = -1;
+  this->field_e8 = -1;
+  this->field_f8 = 0.0;
   ExceptionList = local_c;
   return this;
 }
@@ -3764,8 +3770,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01957930,0x11,0x1c7,4,&DAT_00f5ec84);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_00908ce0;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_00908ce0;
   DAT_0195a178 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -3796,7 +3802,7 @@ void __thiscall sr::HUDCinema::vf01(HUDCinema *this,int *param_2,undefined4 para
   iVar5 = param_4;
   local_4 = this;
   uVar4 = Table_FindIndexBinary(param_3,DAT_0195a178);
-  HUDElement::vf01((HUDElement *)this,param_2,uVar4,iVar5);
+  HUDElement::vf01(&this->base,param_2,uVar4,iVar5);
   if (*(int *)(iVar3 + 0xc) < 1) {
     (**(code **)(*param_2 + 0x18))(&param_4,4);
     Vec_ReserveDwords(param_2);
@@ -3804,22 +3810,21 @@ void __thiscall sr::HUDCinema::vf01(HUDCinema *this,int *param_2,undefined4 para
     if (0 < (int)param_2) {
       do {
         local_4 = (HUDCinema *)Serial_CreateObjectFromClass(param_2,iVar3,4,DAT_01957920);
-        iVar1 = *(int *)(this + 0xb4);
+        iVar1 = this->field_b4;
         if ((iVar1 == 0) ||
-           ((uint)(*(int *)(this + 0xbc) - iVar1 >> 2) <= (uint)(*(int *)(this + 0xb8) - iVar1 >> 2)
-           )) {
-          Vec_InsertCountDwords(*(undefined4 *)(this + 0xb8),1,&local_4);
+           ((uint)(this->field_bc - iVar1 >> 2) <= (uint)(this->field_b8 - iVar1 >> 2))) {
+          Vec_InsertCountDwords(this->field_b8,1,&local_4);
         }
         else {
-          puVar2 = *(undefined4 **)(this + 0xb8);
+          puVar2 = (undefined4 *)this->field_b8;
           *puVar2 = local_4;
-          *(undefined4 **)(this + 0xb8) = puVar2 + 1;
+          this->field_b8 = (int)(puVar2 + 1);
         }
         iVar5 = iVar5 + 1;
       } while (iVar5 < (int)param_2);
       this = unaff_EBP;
     }
-    this[0xc] = (HUDCinema)0x0;
+    (this->base).flag_0c = false;
   }
   return;
 }
@@ -3849,84 +3854,84 @@ void __thiscall sr::HUDHologram::vf02(HUDHologram *this,int *param_2,int param_3
 
 {
   int iVar1;
-  HUDHologram *pHVar2;
-  HUDHologram *pHStack_48;
+  undefined1 *puVar2;
+  undefined1 *puStack_48;
   undefined4 uStack_44;
-  HUDHologram *pHStack_40;
+  undefined1 *puStack_40;
   undefined4 uStack_3c;
-  HUDHologram *pHStack_38;
+  undefined1 *puStack_38;
   undefined4 uStack_34;
-  HUDHologram *pHStack_30;
+  float *pfStack_30;
   undefined4 uStack_2c;
-  HUDHologram *pHStack_28;
+  undefined1 *puStack_28;
   undefined4 uStack_24;
-  HUDHologram *pHStack_20;
+  float *pfStack_20;
   undefined4 uStack_1c;
-  HUDHologram *pHStack_18;
+  int *piStack_18;
   int iStack_14;
   
   iStack_14 = param_3;
-  pHStack_18 = (HUDHologram *)param_2;
+  piStack_18 = param_2;
   uStack_1c = 0x908f55;
   HUDElement::vf02();
   iVar1 = 0;
   if (*(int *)(param_3 + 0xc) < 1) {
     iStack_14 = 0x10;
-    pHStack_18 = this + 0xb0;
+    piStack_18 = (int *)&this->field_0xb0;
     uStack_1c = 0x908f72;
     (**(code **)(*param_2 + 0x1c))();
     uStack_1c = 8;
-    pHStack_20 = this + 0xc0;
+    pfStack_20 = &this->field_c0;
     uStack_24 = 0x908f84;
     (**(code **)(*param_2 + 0x1c))();
     uStack_24 = 8;
-    pHStack_28 = this + 200;
+    puStack_28 = &this->field_0xc8;
     uStack_2c = 0x908f96;
     (**(code **)(*param_2 + 0x1c))();
     uStack_2c = 8;
-    pHStack_30 = this + 0xd0;
+    pfStack_30 = &this->field_d0;
     uStack_34 = 0x908fa8;
     (**(code **)(*param_2 + 0x1c))();
     uStack_34 = 8;
-    pHStack_38 = this + 0xd8;
+    puStack_38 = &this->field_0xd8;
     uStack_3c = 0x908fba;
     (**(code **)(*param_2 + 0x1c))();
     uStack_3c = 8;
-    pHStack_40 = this + 0xe0;
+    puStack_40 = &this->field_0xe0;
     uStack_44 = 0x908fcc;
     (**(code **)(*param_2 + 0x1c))();
     uStack_44 = 4;
-    pHStack_48 = this + 0xe8;
+    puStack_48 = &this->field_0xe8;
     (**(code **)(*param_2 + 0x1c))();
-    pHVar2 = this + 0xec;
-    (**(code **)(*param_2 + 0x1c))(pHVar2,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0xf0,4);
-    if (*(int *)(this + 0xf8) == 0) {
-      pHStack_40 = (HUDHologram *)0x0;
+    puVar2 = &this->field_0xec;
+    (**(code **)(*param_2 + 0x1c))(puVar2,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0xf0,4);
+    if (this->vec_f8_begin == (void *)0x0) {
+      puStack_40 = (undefined1 *)0x0;
     }
     else {
-      pHStack_40 = (HUDHologram *)(*(int *)(this + 0xfc) - *(int *)(this + 0xf8) >> 2);
+      puStack_40 = (undefined1 *)((int)this->vec_fc_end - (int)this->vec_f8_begin >> 2);
     }
-    (**(code **)(*param_2 + 0x1c))(&pHStack_40,4);
-    if (0 < (int)pHStack_48) {
+    (**(code **)(*param_2 + 0x1c))(&puStack_40,4);
+    if (0 < (int)puStack_48) {
       do {
         Serialize_WriteRange(param_2,param_3);
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_48);
+      } while (iVar1 < (int)puStack_48);
     }
-    if (*(int *)(this + 0x108) == 0) {
-      pHStack_48 = (HUDHologram *)0x0;
+    if (this->vec_108_begin == (void *)0x0) {
+      puStack_48 = (undefined1 *)0x0;
     }
     else {
-      pHStack_48 = (HUDHologram *)(*(int *)(this + 0x10c) - *(int *)(this + 0x108) >> 2);
+      puStack_48 = (undefined1 *)((int)this->vec_10c_end - (int)this->vec_108_begin >> 2);
     }
-    (**(code **)(*param_2 + 0x1c))(&pHStack_48,4);
+    (**(code **)(*param_2 + 0x1c))(&puStack_48,4);
     iVar1 = 0;
-    if (0 < (int)pHVar2) {
+    if (0 < (int)puVar2) {
       do {
         Serialize_WriteRange(param_2,param_3);
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHVar2);
+      } while (iVar1 < (int)puVar2);
     }
   }
   return;
@@ -3965,8 +3970,8 @@ void __thiscall sr::HUDHologram::vf0F(HUDHologram *this)
   puStack_8 = &LAB_00e67628;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  HUDElement::vf0F((HUDElement *)this,DAT_01106d90 ^ (uint)(local_40 + -0x2c));
-  if (this[0xc] != (HUDHologram)0x0) {
+  HUDElement::vf0F(&this->base,DAT_01106d90 ^ (uint)(local_40 + -0x2c));
+  if ((this->base).flag_0c != false) {
     iVar2 = Table_LookupByHandle_C();
     if (iVar2 != 0) {
       iVar2 = HandleTable_ResolvePtr();
@@ -3993,21 +3998,21 @@ void __thiscall sr::HUDHologram::vf0F(HUDHologram *this)
                   pfVar4 = (float *)Viewport_ConvertNdcToScreen(local_38,&local_48);
                   local_58 = *pfVar4;
                   local_54 = pfVar4[1];
-                  local_50 = *(float *)(this + 0xc0) + local_58;
-                  local_4c = *(float *)(this + 0xc4) + local_54;
+                  local_50 = this->field_c0 + local_58;
+                  local_4c = this->field_c4 + local_54;
                   iVar2 = Vec4_Count();
                   iVar3 = 0;
                   if (0 < iVar2) {
                     do {
-                      Wrap_ForwardWithFlags(&local_50,*(undefined4 *)(this + 0x18),0xbf800000);
+                      Wrap_ForwardWithFlags(&local_50,(this->base).owner,0xbf800000);
                       iVar3 = iVar3 + 1;
                     } while (iVar3 < iVar2);
                   }
-                  local_50 = *(float *)(this + 0xd0) + local_58;
-                  local_4c = *(float *)(this + 0xd4) + local_54;
+                  local_50 = this->field_d0 + local_58;
+                  local_4c = this->field_d4 + local_54;
                   Motion_GetScaledVelocity(1,&local_5c,local_40,0x3f800000);
                   local_4c = local_4c - local_3c;
-                  FUN_0078d000(1,&local_50,&local_5c,this + 0xb0,0,0x3f800000);
+                  FUN_0078d000(1,&local_50,&local_5c,&this->field_0xb0,0,0x3f800000);
                   StrBuf_Release();
                 }
               }
@@ -4040,48 +4045,48 @@ void __thiscall sr::HUDHologram::ctor_dtor(HUDHologram *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStackY_ac + 0x8c);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.vftable = vftable;
   local_4 = 2;
-  if (*(int *)(this + 0xf8) == 0) {
+  if (this->vec_f8_begin == (void *)0x0) {
     iVar2 = 0;
   }
   else {
-    iVar2 = *(int *)(this + 0xfc) - *(int *)(this + 0xf8) >> 2;
+    iVar2 = (int)this->vec_fc_end - (int)this->vec_f8_begin >> 2;
   }
   iVar3 = 0;
   if (0 < iVar2) {
     do {
-      (**(code **)(**(int **)(*(int *)(this + 0xf8) + iVar3 * 4) + 0x1c))(uVar1);
+      (**(code **)(**(int **)((int)this->vec_f8_begin + iVar3 * 4) + 0x1c))(uVar1);
       iVar3 = iVar3 + 1;
     } while (iVar3 < iVar2);
   }
-  if (*(int *)(this + 0x108) == 0) {
+  if (this->vec_108_begin == (void *)0x0) {
     iVar2 = 0;
   }
   else {
-    iVar2 = *(int *)(this + 0x10c) - *(int *)(this + 0x108) >> 2;
+    iVar2 = (int)this->vec_10c_end - (int)this->vec_108_begin >> 2;
   }
   iVar3 = 0;
   if (0 < iVar2) {
     do {
-      (**(code **)(**(int **)(*(int *)(this + 0x108) + iVar3 * 4) + 0x1c))();
+      (**(code **)(**(int **)((int)this->vec_108_begin + iVar3 * 4) + 0x1c))();
       iVar3 = iVar3 + 1;
     } while (iVar3 < iVar2);
   }
-  if (*(int *)(this + 0x108) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x108),DAT_011e86d8);
+  if (this->vec_108_begin != (void *)0x0) {
+    Mem_FreeOrRelease(this->vec_108_begin,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x108) = 0;
-  *(undefined4 *)(this + 0x10c) = 0;
-  *(undefined4 *)(this + 0x110) = 0;
-  if (*(int *)(this + 0xf8) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0xf8),DAT_011e86d8);
+  this->vec_108_begin = (void *)0x0;
+  this->vec_10c_end = (void *)0x0;
+  this->vec_110_cap = (void *)0x0;
+  if (this->vec_f8_begin != (void *)0x0) {
+    Mem_FreeOrRelease(this->vec_f8_begin,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0xf8) = 0;
-  *(undefined4 *)(this + 0xfc) = 0;
-  *(undefined4 *)(this + 0x100) = 0;
+  this->vec_f8_begin = (void *)0x0;
+  this->vec_fc_end = (void *)0x0;
+  this->vec_100_cap = (void *)0x0;
   local_4 = 0xffffffff;
-  HUDElement::ctor_dtor((HUDElement *)this);
+  HUDElement::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -4111,14 +4116,14 @@ HUDHologram * __thiscall sr::HUDHologram::ctor_dtor(HUDHologram *this,undefined4
   puStack_8 = &LAB_00e676a6;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  HUDElement::ctor_dtor((HUDElement *)this,param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0xf8) = 0;
-  *(undefined4 *)(this + 0xfc) = 0;
-  *(undefined4 *)(this + 0x100) = 0;
-  *(undefined4 *)(this + 0x108) = 0;
-  *(undefined4 *)(this + 0x10c) = 0;
-  *(undefined4 *)(this + 0x110) = 0;
+  HUDElement::ctor_dtor(&this->base,param_2);
+  (this->base).base.vftable = vftable;
+  this->vec_f8_begin = (void *)0x0;
+  this->vec_fc_end = (void *)0x0;
+  this->vec_100_cap = (void *)0x0;
+  this->vec_108_begin = (void *)0x0;
+  this->vec_10c_end = (void *)0x0;
+  this->vec_110_cap = (void *)0x0;
   ExceptionList = local_c;
   return this;
 }
@@ -4171,8 +4176,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01957930,0x11,0x1c5,4,&DAT_00f5ed04);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_00909540;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_00909540;
   DAT_0195a17c = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -4189,108 +4194,108 @@ void std::bad_alloc::ctor_dtor(void)
 // 00909670  sr::HUDHologram::vf01
 
 void __thiscall
-sr::HUDHologram::vf01(HUDHologram *this,int *param_2,undefined4 param_3,HUDHologram *param_4)
+sr::HUDHologram::vf01(HUDHologram *this,int *param_2,undefined4 param_3,undefined1 *param_4)
 
 {
-  int iVar1;
+  void *pvVar1;
   int *piVar2;
-  HUDHologram *pHStack_54;
+  undefined1 *puStack_54;
   int iStack_50;
-  HUDHologram *pHStack_4c;
+  undefined1 *puStack_4c;
   int iStack_48;
-  HUDHologram *pHStack_44;
+  undefined1 *puStack_44;
   undefined4 uStack_40;
-  HUDHologram *pHStack_3c;
+  undefined1 *puStack_3c;
   undefined4 uStack_38;
-  HUDHologram *pHStack_34;
+  float *pfStack_34;
   undefined4 uStack_30;
-  HUDHologram *pHStack_2c;
+  undefined1 *puStack_2c;
   undefined4 uStack_28;
-  HUDHologram *pHStack_24;
+  float *pfStack_24;
   undefined4 uStack_20;
-  HUDHologram *pHStack_1c;
+  int *piStack_1c;
   undefined4 uStack_18;
   
   uStack_18 = DAT_0195a17c;
-  pHStack_1c = (HUDHologram *)param_3;
+  piStack_1c = (int *)param_3;
   uStack_20 = 0x90968f;
   uStack_18 = Table_FindIndexBinary();
-  pHStack_1c = (HUDHologram *)param_2;
+  piStack_1c = param_2;
   uStack_20 = 0x90969c;
-  HUDElement::vf01((HUDElement *)this);
+  HUDElement::vf01(&this->base);
   if (*(int *)(param_4 + 0xc) < 1) {
     uStack_18 = 0x10;
-    pHStack_1c = this + 0xb0;
+    piStack_1c = (int *)&this->field_0xb0;
     uStack_20 = 0x9096b9;
     (**(code **)(*param_2 + 0x18))();
     uStack_20 = 8;
-    pHStack_24 = this + 0xc0;
+    pfStack_24 = &this->field_c0;
     uStack_28 = 0x9096cb;
     (**(code **)(*param_2 + 0x18))();
     uStack_28 = 8;
-    pHStack_2c = this + 200;
+    puStack_2c = &this->field_0xc8;
     uStack_30 = 0x9096dd;
     (**(code **)(*param_2 + 0x18))();
     uStack_30 = 8;
-    pHStack_34 = this + 0xd0;
+    pfStack_34 = &this->field_d0;
     uStack_38 = 0x9096ef;
     (**(code **)(*param_2 + 0x18))();
     uStack_38 = 8;
-    pHStack_3c = this + 0xd8;
+    puStack_3c = &this->field_0xd8;
     uStack_40 = 0x909701;
     (**(code **)(*param_2 + 0x18))();
     uStack_40 = 8;
-    pHStack_44 = this + 0xe0;
+    puStack_44 = &this->field_0xe0;
     iStack_48 = 0x909713;
     (**(code **)(*param_2 + 0x18))();
     iStack_48 = 4;
-    pHStack_4c = this + 0xe8;
+    puStack_4c = &this->field_0xe8;
     iStack_50 = 0x909725;
     (**(code **)(*param_2 + 0x18))();
     iStack_50 = 4;
-    pHStack_54 = this + 0xec;
+    puStack_54 = &this->field_0xec;
     (**(code **)(*param_2 + 0x18))();
-    (**(code **)(*param_2 + 0x18))(this + 0xf0,4);
+    (**(code **)(*param_2 + 0x18))(&this->field_0xf0,4);
     (**(code **)(*param_2 + 0x18))(&uStack_40,4);
     Vec_ReserveDwords(iStack_48);
-    pHStack_4c = (HUDHologram *)0x0;
+    puStack_4c = (undefined1 *)0x0;
     if (0 < iStack_48) {
       do {
-        pHStack_54 = (HUDHologram *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-        iVar1 = *(int *)(this + 0xf8);
-        if ((iVar1 == 0) ||
-           ((uint)(*(int *)(this + 0x100) - iVar1 >> 2) <=
-            (uint)(*(int *)(this + 0xfc) - iVar1 >> 2))) {
-          Vec_InsertCountDwords(*(undefined4 *)(this + 0xfc),1,&pHStack_54);
+        puStack_54 = (undefined1 *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
+        pvVar1 = this->vec_f8_begin;
+        if ((pvVar1 == (void *)0x0) ||
+           ((uint)((int)this->vec_100_cap - (int)pvVar1 >> 2) <=
+            (uint)((int)this->vec_fc_end - (int)pvVar1 >> 2))) {
+          Vec_InsertCountDwords(this->vec_fc_end,1,&puStack_54);
         }
         else {
-          piVar2 = *(int **)(this + 0xfc);
-          *piVar2 = (int)pHStack_54;
-          *(int **)(this + 0xfc) = piVar2 + 1;
+          piVar2 = this->vec_fc_end;
+          *piVar2 = (int)puStack_54;
+          this->vec_fc_end = piVar2 + 1;
         }
-        pHStack_4c = pHStack_4c + 1;
-        param_4 = pHStack_44;
-      } while ((int)pHStack_4c < iStack_48);
+        puStack_4c = puStack_4c + 1;
+        param_4 = puStack_44;
+      } while ((int)puStack_4c < iStack_48);
     }
     (**(code **)(*param_2 + 0x18))(&iStack_48,4);
     Vec_ReserveDwords(iStack_50);
-    pHStack_54 = (HUDHologram *)0x0;
+    puStack_54 = (undefined1 *)0x0;
     if (0 < iStack_50) {
       do {
-        pHStack_4c = (HUDHologram *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-        iVar1 = *(int *)(this + 0x108);
-        if ((iVar1 == 0) ||
-           ((uint)(*(int *)(this + 0x110) - iVar1 >> 2) <=
-            (uint)(*(int *)(this + 0x10c) - iVar1 >> 2))) {
-          Vec_InsertCountDwords(*(undefined4 *)(this + 0x10c),1,&pHStack_4c);
+        puStack_4c = (undefined1 *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
+        pvVar1 = this->vec_108_begin;
+        if ((pvVar1 == (void *)0x0) ||
+           ((uint)((int)this->vec_110_cap - (int)pvVar1 >> 2) <=
+            (uint)((int)this->vec_10c_end - (int)pvVar1 >> 2))) {
+          Vec_InsertCountDwords(this->vec_10c_end,1,&puStack_4c);
         }
         else {
-          piVar2 = *(int **)(this + 0x10c);
-          *piVar2 = (int)pHStack_4c;
-          *(int **)(this + 0x10c) = piVar2 + 1;
+          piVar2 = this->vec_10c_end;
+          *piVar2 = (int)puStack_4c;
+          this->vec_10c_end = piVar2 + 1;
         }
-        pHStack_54 = pHStack_54 + 1;
-      } while ((int)pHStack_54 < iStack_50);
+        puStack_54 = puStack_54 + 1;
+      } while ((int)puStack_54 < iStack_50);
     }
   }
   return;
@@ -4319,10 +4324,10 @@ void Cleanup_DeleteGlobalObj_195a180(void)
 void __thiscall sr::HUDVision::vf0E(HUDVision *this,undefined4 param_2)
 
 {
-  HUDElement::vf0E((HUDElement *)this,param_2);
+  HUDElement::vf0E(&this->base,param_2);
   if ((char)param_2 != '\0') {
-    *(undefined4 *)(this + 0x180) = 4;
-    *(undefined4 *)(this + 0x184) = 0;
+    this->field_180 = 4;
+    this->field_184 = 0.0;
   }
   return;
 }
@@ -4369,139 +4374,139 @@ void __thiscall sr::HUDVision::vf02(HUDVision *this,int *param_2,int param_3)
 
 {
   int iVar1;
-  HUDVision **ppHVar2;
-  HUDVision *pHStack_80;
+  float **ppfVar2;
+  float *pfStack_80;
   undefined4 uStack_7c;
-  HUDVision *pHStack_78;
+  float *pfStack_78;
   undefined4 uStack_74;
-  HUDVision *pHStack_70;
+  float *pfStack_70;
   undefined4 uStack_6c;
-  HUDVision *pHStack_68;
+  float *pfStack_68;
   undefined4 uStack_64;
-  HUDVision *pHStack_60;
+  float *pfStack_60;
   undefined4 uStack_5c;
-  HUDVision *pHStack_58;
+  float *pfStack_58;
   undefined4 uStack_54;
-  HUDVision *pHStack_50;
+  float *pfStack_50;
   undefined4 uStack_4c;
-  HUDVision *pHStack_48;
+  float *pfStack_48;
   undefined4 uStack_44;
-  HUDVision *pHStack_40;
+  float *pfStack_40;
   undefined4 uStack_3c;
-  HUDVision *pHStack_38;
+  float *pfStack_38;
   undefined4 uStack_34;
-  HUDVision *pHStack_30;
+  float *pfStack_30;
   undefined4 uStack_2c;
-  HUDVision *pHStack_28;
+  float *pfStack_28;
   undefined4 uStack_24;
-  HUDVision *pHStack_20;
+  float *pfStack_20;
   undefined4 uStack_1c;
-  HUDVision *pHStack_18;
+  float *pfStack_18;
   int iStack_14;
   
   iStack_14 = param_3;
-  pHStack_18 = (HUDVision *)param_2;
+  pfStack_18 = (float *)param_2;
   uStack_1c = 0x9099d5;
   HUDElement::vf02();
   iVar1 = 0;
   if (*(int *)(param_3 + 0xc) < 1) {
     iStack_14 = 0x10;
-    pHStack_18 = this + 0xb0;
+    pfStack_18 = this->field_b0;
     uStack_1c = 0x9099f2;
     (**(code **)(*param_2 + 0x1c))();
     uStack_1c = 0x10;
-    pHStack_20 = this + 0xc0;
+    pfStack_20 = this->field_c0;
     uStack_24 = 0x909a04;
     (**(code **)(*param_2 + 0x1c))();
     uStack_24 = 0x10;
-    pHStack_28 = this + 0xd0;
+    pfStack_28 = this->field_d0;
     uStack_2c = 0x909a16;
     (**(code **)(*param_2 + 0x1c))();
     uStack_2c = 0x10;
-    pHStack_30 = this + 0xe0;
+    pfStack_30 = this->field_e0;
     uStack_34 = 0x909a28;
     (**(code **)(*param_2 + 0x1c))();
     uStack_34 = 0x10;
-    pHStack_38 = this + 0xf0;
+    pfStack_38 = this->field_f0;
     uStack_3c = 0x909a3a;
     (**(code **)(*param_2 + 0x1c))();
     uStack_3c = 0x10;
-    pHStack_40 = this + 0x100;
+    pfStack_40 = this->field_100;
     uStack_44 = 0x909a4c;
     (**(code **)(*param_2 + 0x1c))();
     uStack_44 = 0x10;
-    pHStack_48 = this + 0x110;
+    pfStack_48 = this->field_110;
     uStack_4c = 0x909a5e;
     (**(code **)(*param_2 + 0x1c))();
     uStack_4c = 4;
-    pHStack_50 = this + 0x120;
+    pfStack_50 = this->field_120;
     uStack_54 = 0x909a70;
     (**(code **)(*param_2 + 0x1c))();
     uStack_54 = 4;
-    pHStack_58 = this + 0x124;
+    pfStack_58 = this->field_120 + 1;
     uStack_5c = 0x909a82;
     (**(code **)(*param_2 + 0x1c))();
     uStack_5c = 4;
-    pHStack_60 = this + 0x128;
+    pfStack_60 = this->field_120 + 2;
     uStack_64 = 0x909a94;
     (**(code **)(*param_2 + 0x1c))();
     uStack_64 = 8;
-    pHStack_68 = this + 300;
+    pfStack_68 = this->field_120 + 3;
     uStack_6c = 0x909aa6;
     (**(code **)(*param_2 + 0x1c))();
     uStack_6c = 8;
-    pHStack_70 = this + 0x134;
+    pfStack_70 = this->field_130 + 1;
     uStack_74 = 0x909ab8;
     (**(code **)(*param_2 + 0x1c))();
     uStack_74 = 8;
-    pHStack_78 = this + 0x13c;
+    pfStack_78 = this->field_130 + 3;
     uStack_7c = 0x909aca;
     (**(code **)(*param_2 + 0x1c))();
     uStack_7c = 4;
-    pHStack_80 = this + 0x14c;
+    pfStack_80 = &this->field_14c;
     (**(code **)(*param_2 + 0x1c))();
-    if (*(int *)(this + 0x154) == 0) {
-      pHStack_68 = (HUDVision *)0x0;
+    if (this->vec_154_begin == (void *)0x0) {
+      pfStack_68 = (float *)0x0;
     }
     else {
-      pHStack_68 = (HUDVision *)(*(int *)(this + 0x158) - *(int *)(this + 0x154) >> 2);
+      pfStack_68 = (float *)((int)this->vec_158_end - (int)this->vec_154_begin >> 2);
     }
-    ppHVar2 = &pHStack_68;
-    (**(code **)(*param_2 + 0x1c))(ppHVar2,4);
-    if (0 < (int)pHStack_70) {
+    ppfVar2 = &pfStack_68;
+    (**(code **)(*param_2 + 0x1c))(ppfVar2,4);
+    if (0 < (int)pfStack_70) {
       do {
         Serialize_WriteRange(param_2,param_3);
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_70);
+      } while (iVar1 < (int)pfStack_70);
     }
-    (**(code **)(*param_2 + 0x1c))(this + 0x144,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x144,8);
     iVar1 = 0;
-    if (*(int *)(this + 0x164) == 0) {
-      pHStack_78 = (HUDVision *)0x0;
+    if (this->vec_164_begin == (void *)0x0) {
+      pfStack_78 = (float *)0x0;
     }
     else {
-      pHStack_78 = (HUDVision *)(*(int *)(this + 0x168) - *(int *)(this + 0x164) >> 2);
+      pfStack_78 = (float *)((int)this->vec_168_end - (int)this->vec_164_begin >> 2);
     }
-    (**(code **)(*param_2 + 0x1c))(&pHStack_78,4);
-    if (0 < (int)pHStack_80) {
+    (**(code **)(*param_2 + 0x1c))(&pfStack_78,4);
+    if (0 < (int)pfStack_80) {
       do {
         Serialize_WriteRange(param_2,param_3);
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_80);
+      } while (iVar1 < (int)pfStack_80);
     }
-    if (*(int *)(this + 0x174) == 0) {
-      pHStack_80 = (HUDVision *)0x0;
+    if (this->vec_174_begin == (void *)0x0) {
+      pfStack_80 = (float *)0x0;
     }
     else {
-      pHStack_80 = (HUDVision *)(*(int *)(this + 0x178) - *(int *)(this + 0x174) >> 2);
+      pfStack_80 = (float *)((int)this->vec_178_end - (int)this->vec_174_begin >> 2);
     }
-    (**(code **)(*param_2 + 0x1c))(&pHStack_80,4);
+    (**(code **)(*param_2 + 0x1c))(&pfStack_80,4);
     iVar1 = 0;
-    if (0 < (int)ppHVar2) {
+    if (0 < (int)ppfVar2) {
       do {
         Serialize_WriteRange(param_2,param_3);
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)ppHVar2);
+      } while (iVar1 < (int)ppfVar2);
     }
   }
   return;
@@ -4522,9 +4527,8 @@ void __thiscall sr::HUDVision::vf0F(HUDVision *this)
   int iVar6;
   int iVar7;
   float *pfVar8;
-  HUDVision *pHVar9;
-  float10 fVar10;
-  float fVar11;
+  float10 fVar9;
+  float fVar10;
   undefined1 auStack_122 [10];
   undefined4 local_118;
   float local_114;
@@ -4585,74 +4589,76 @@ void __thiscall sr::HUDVision::vf0F(HUDVision *this)
   local_1c = ExceptionList;
   uVar5 = DAT_01106d90 ^ (uint)(auStack_122 + -0xe);
   ExceptionList = &local_1c;
-  if (this[0xc] != (HUDVision)0x0) {
-    if (*(double *)(this + 0x188) == 0.0) {
-      fVar11 = 0.0;
+  if ((this->base).flag_0c != false) {
+    if (this->field_188 == 0.0) {
+      fVar10 = 0.0;
     }
     else {
-      fVar11 = (float)(*(double *)(DAT_0126deec + 0x30) - *(double *)(this + 0x188));
+      fVar10 = (float)(*(double *)(DAT_0126deec + 0x30) - this->field_188);
     }
-    *(undefined8 *)(this + 0x188) = *(undefined8 *)(DAT_0126deec + 0x30);
-    if (0.0 < *(float *)(this + 0x184)) {
-      fVar11 = *(float *)(this + 0x184) - fVar11;
-      *(float *)(this + 0x184) = fVar11;
-      if (fVar11 < 0.0) {
-        fVar11 = 0.0;
+    this->field_188 = *(double *)(DAT_0126deec + 0x30);
+    if (0.0 < this->field_184) {
+      fVar10 = this->field_184 - fVar10;
+      this->field_184 = fVar10;
+      if (fVar10 < 0.0) {
+        fVar10 = 0.0;
       }
-      *(float *)(this + 0x184) = fVar11;
+      this->field_184 = fVar10;
     }
-    pHVar9 = (HUDVision *)0x0;
-    if (*(int *)(this + 0x180) != 4) {
+    pfVar8 = (float *)0x0;
+    if (this->field_180 != 4) {
       do {
-        if (pHVar9 != (HUDVision *)0x0) goto LAB_00909ec8;
-        switch(*(undefined4 *)(this + 0x180)) {
+        if (pfVar8 != (float *)0x0) goto LAB_00909ec8;
+        switch(this->field_180) {
         case 0:
-          *(undefined4 *)(this + 0x180) = 1;
-          *(undefined4 *)(this + 0x184) = *(undefined4 *)(this + 0x120);
+          this->field_180 = 1;
+          this->field_184 = this->field_120[0];
           break;
         case 1:
-          if (*(float *)(this + 0x184) == 0.0) {
-            *(undefined4 *)(this + 0x180) = 2;
-            *(undefined4 *)(this + 0x184) = *(undefined4 *)(this + 0x124);
+          if (this->field_184 == 0.0) {
+            fVar10 = this->field_120[1];
+            this->field_180 = 2;
+            this->field_184 = fVar10;
           }
           else {
-            fVar11 = *(float *)(this + 0xb0);
-            fVar1 = 1.0 - *(float *)(this + 0x184) / *(float *)(this + 0x120);
+            fVar10 = this->field_b0[0];
+            fVar1 = 1.0 - this->field_184 / this->field_120[0];
             fVar2 = 1.0 - fVar1;
-            fStack_c0 = fVar2 * *(float *)(this + 0xb0);
+            fStack_c0 = fVar2 * this->field_b0[0];
             fVar3 = fVar1;
 code_r0x00909e0c:
-            fStack_c0 = fStack_c0 + fVar1 * fVar11;
-            fStack_bc = *(float *)(this + 0xb4) * fVar3 + *(float *)(this + 0xb4) * fVar2;
-            fStack_b8 = *(float *)(this + 0xb8) * fVar3 + *(float *)(this + 0xb8) * fVar2;
-            fStack_b4 = *(float *)(this + 0xbc) * fVar3 + fVar2 * 0.0;
-            pHVar9 = (HUDVision *)&fStack_c0;
+            fStack_c0 = fStack_c0 + fVar1 * fVar10;
+            fStack_bc = this->field_b0[1] * fVar3 + this->field_b0[1] * fVar2;
+            fStack_b8 = this->field_b0[2] * fVar3 + this->field_b0[2] * fVar2;
+            fStack_b4 = this->field_b0[3] * fVar3 + fVar2 * 0.0;
+            pfVar8 = &fStack_c0;
           }
           break;
         case 2:
-          if (*(float *)(this + 0x184) == 0.0) {
-            *(undefined4 *)(this + 0x180) = 3;
-            *(undefined4 *)(this + 0x184) = *(undefined4 *)(this + 0x128);
+          if (this->field_184 == 0.0) {
+            fVar10 = this->field_120[2];
+            this->field_180 = 3;
+            this->field_184 = fVar10;
           }
           else {
-            pHVar9 = this + 0xb0;
+            pfVar8 = this->field_b0;
           }
           break;
         case 3:
-          if (*(float *)(this + 0x184) != 0.0) {
-            fVar11 = *(float *)(this + 0x184) / *(float *)(this + 0x128);
-            fVar2 = 1.0 - fVar11;
-            fStack_c0 = fVar2 * *(float *)(this + 0xb0);
-            fVar1 = *(float *)(this + 0xb0);
-            fVar3 = fVar11;
+          if (this->field_184 != 0.0) {
+            fVar10 = this->field_184 / this->field_120[2];
+            fVar2 = 1.0 - fVar10;
+            fStack_c0 = fVar2 * this->field_b0[0];
+            fVar1 = this->field_b0[0];
+            fVar3 = fVar10;
             goto code_r0x00909e0c;
           }
-          *(undefined4 *)(this + 0x180) = 4;
+          this->field_180 = 4;
         }
-      } while (*(int *)(this + 0x180) != 4);
-      if (pHVar9 != (HUDVision *)0x0) {
+      } while (this->field_180 != 4);
+      if (pfVar8 != (float *)0x0) {
 LAB_00909ec8:
-        HUDElement::vf10((HUDElement *)this,pHVar9,0);
+        HUDElement::vf10(&this->base,pfVar8,0);
       }
     }
     iVar6 = Table_LookupByHandle_C(uVar5);
@@ -4668,8 +4674,8 @@ LAB_00909ec8:
         local_88 = *(float *)(iVar7 + 0xb8);
         local_84 = *(float *)(iVar7 + 0xbc);
         local_108 = **(int **)(iVar6 + 0x5c);
-        local_f8 = *(float *)(this + 0x134) - *(float *)(this + 300);
-        local_f4 = *(float *)(this + 0x138) - *(float *)(this + 0x130);
+        local_f8 = this->field_130[1] - this->field_120[3];
+        local_f4 = this->field_130[2] - this->field_130[0];
         local_98 = DAT_01942c18;
         if (0 < local_108) {
           local_fc = 0;
@@ -4684,10 +4690,9 @@ LAB_00909ec8:
               local_a4 = *(float *)(iVar6 + 0xbc);
               local_5c = local_88 - local_a8;
               local_58 = local_84 - local_a4;
-              fVar10 = (float10)w__CIsqrt();
-              local_10c = (float)fVar10;
-              if ((*(float *)(this + 0x14c) <= local_10c) &&
-                 (local_10c <= *(float *)(local_c4 + 0xb8))) {
+              fVar9 = (float10)w__CIsqrt();
+              local_10c = (float)fVar9;
+              if ((this->field_14c <= local_10c) && (local_10c <= *(float *)(local_c4 + 0xb8))) {
                 pfVar8 = (float *)Pos_QueryPlayerPosition(local_2c,0);
                 local_ac = *pfVar8;
                 local_a8 = pfVar8[1];
@@ -4700,50 +4705,49 @@ LAB_00909ec8:
                   Str_LocalizeDecimalSeparator();
                   iVar6 = *(int *)(iVar7 + 4);
                   if (iVar6 == 0) {
-                    local_f0 = *(float *)(this + 0xd0);
-                    local_ec = *(float *)(this + 0xd4);
-                    local_e8 = *(float *)(this + 0xd8);
-                    local_e4 = *(float *)(this + 0xdc);
-                    local_e0 = *(float *)(this + 0xc0);
-                    local_dc = *(float *)(this + 0xc4);
-                    local_d8 = *(float *)(this + 200);
-                    local_d4 = *(float *)(this + 0xcc);
+                    local_f0 = this->field_d0[0];
+                    local_ec = this->field_d0[1];
+                    local_e8 = this->field_d0[2];
+                    local_e4 = this->field_d0[3];
+                    local_e0 = this->field_c0[0];
+                    local_dc = this->field_c0[1];
+                    local_d8 = this->field_c0[2];
+                    local_d4 = this->field_c0[3];
                   }
                   else if (iVar6 == 1) {
-                    local_f0 = *(float *)(this + 0x110);
-                    local_ec = *(float *)(this + 0x114);
-                    local_e8 = *(float *)(this + 0x118);
-                    local_e4 = *(float *)(this + 0x11c);
-                    local_e0 = *(float *)(this + 0x100);
-                    local_dc = *(float *)(this + 0x104);
-                    local_d8 = *(float *)(this + 0x108);
-                    local_d4 = *(float *)(this + 0x10c);
+                    local_f0 = this->field_110[0];
+                    local_ec = this->field_110[1];
+                    local_e8 = this->field_110[2];
+                    local_e4 = this->field_110[3];
+                    local_e0 = this->field_100[0];
+                    local_dc = this->field_100[1];
+                    local_d8 = this->field_100[2];
+                    local_d4 = this->field_100[3];
                   }
                   else if (iVar6 == 2) {
-                    local_f0 = *(float *)(this + 0xf0);
-                    local_ec = *(float *)(this + 0xf4);
-                    local_e8 = *(float *)(this + 0xf8);
-                    local_e4 = *(float *)(this + 0xfc);
-                    local_e0 = *(float *)(this + 0xe0);
-                    local_dc = *(float *)(this + 0xe4);
-                    local_d8 = *(float *)(this + 0xe8);
-                    local_d4 = *(float *)(this + 0xec);
+                    local_f0 = this->field_f0[0];
+                    local_ec = this->field_f0[1];
+                    local_e8 = this->field_f0[2];
+                    local_e4 = this->field_f0[3];
+                    local_e0 = this->field_e0[0];
+                    local_dc = this->field_e0[1];
+                    local_d8 = this->field_e0[2];
+                    local_d4 = this->field_e0[3];
                   }
-                  fVar11 = *(float *)(iVar7 + 8);
-                  fVar1 = 1.0 - fVar11;
-                  local_80 = fVar1 * local_f0 + fVar11 * local_e0;
-                  local_7c = local_dc * fVar11 + local_ec * fVar1;
-                  local_78 = local_d8 * fVar11 + local_e8 * fVar1;
-                  local_74 = local_d4 * fVar11 + local_e4 * fVar1;
+                  fVar10 = *(float *)(iVar7 + 8);
+                  fVar1 = 1.0 - fVar10;
+                  local_80 = fVar1 * local_f0 + fVar10 * local_e0;
+                  local_7c = local_dc * fVar10 + local_ec * fVar1;
+                  local_78 = local_d8 * fVar10 + local_e8 * fVar1;
+                  local_74 = local_d4 * fVar10 + local_e4 * fVar1;
                   local_68 = local_4c;
                   local_64 = local_48;
                   pfVar8 = (float *)Viewport_ConvertNdcToScreen(local_40,&local_68);
                   local_a0 = *pfVar8;
                   local_9c = pfVar8[1];
-                  fVar11 = 1.0 / ((local_10c / *(float *)(local_c4 + 0xb8)) * 0.75 + 0.25);
-                  local_114 = local_a0 + *(float *)(this + 300) * fVar11;
-                  local_110 = (local_9c + *(float *)(this + 0x130) * fVar11) -
-                              *(float *)(this + 0x140);
+                  fVar10 = 1.0 / ((local_10c / *(float *)(local_c4 + 0xb8)) * 0.75 + 0.25);
+                  local_114 = local_a0 + this->field_120[3] * fVar10;
+                  local_110 = (local_9c + this->field_130[0] * fVar10) - this->field_140;
                   if (local_10c < *(float *)(local_c4 + 0xd4)) {
                     iVar6 = Vec4_Count();
                     local_104 = local_114 + local_f8;
@@ -4752,7 +4756,7 @@ LAB_00909ec8:
                     if (0 < iVar6) {
                       do {
                         Wrap_CallWithDefaultFlags
-                                  (&local_104,&local_80,*(undefined4 *)(this + 0x18),0xbf800000);
+                                  (&local_104,&local_80,(this->base).owner,0xbf800000);
                         iVar7 = iVar7 + 1;
                       } while (iVar7 < iVar6);
                     }
@@ -4765,7 +4769,7 @@ LAB_00909ec8:
                     if (0 < iVar6) {
                       do {
                         Wrap_CallWithDefaultFlags
-                                  (&local_104,&local_80,*(undefined4 *)(this + 0x18),0xbf800000);
+                                  (&local_104,&local_80,(this->base).owner,0xbf800000);
                         iVar7 = iVar7 + 1;
                       } while (iVar7 < iVar6);
                     }
@@ -4778,7 +4782,7 @@ LAB_00909ec8:
                     if (0 < iVar6) {
                       do {
                         Wrap_CallWithDefaultFlags
-                                  (&local_104,&local_80,*(undefined4 *)(this + 0x18),0xbf800000);
+                                  (&local_104,&local_80,(this->base).owner,0xbf800000);
                         iVar7 = iVar7 + 1;
                       } while (iVar7 < iVar6);
                     }
@@ -4825,67 +4829,67 @@ void __thiscall sr::HUDVision::ctor_dtor(HUDVision *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStackY_ac + 0x8c);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.vftable = vftable;
   local_4 = 3;
-  if (*(int *)(this + 0x154) == 0) {
+  if (this->vec_154_begin == (void *)0x0) {
     iVar2 = 0;
   }
   else {
-    iVar2 = *(int *)(this + 0x158) - *(int *)(this + 0x154) >> 2;
+    iVar2 = (int)this->vec_158_end - (int)this->vec_154_begin >> 2;
   }
   iVar3 = 0;
   if (0 < iVar2) {
     do {
-      (**(code **)(**(int **)(*(int *)(this + 0x154) + iVar3 * 4) + 0x1c))(uVar1);
+      (**(code **)(**(int **)((int)this->vec_154_begin + iVar3 * 4) + 0x1c))(uVar1);
       iVar3 = iVar3 + 1;
     } while (iVar3 < iVar2);
   }
-  if (*(int *)(this + 0x164) == 0) {
+  if (this->vec_164_begin == (void *)0x0) {
     iVar2 = 0;
   }
   else {
-    iVar2 = *(int *)(this + 0x168) - *(int *)(this + 0x164) >> 2;
+    iVar2 = (int)this->vec_168_end - (int)this->vec_164_begin >> 2;
   }
   iVar3 = 0;
   if (0 < iVar2) {
     do {
-      (**(code **)(**(int **)(*(int *)(this + 0x164) + iVar3 * 4) + 0x1c))();
+      (**(code **)(**(int **)((int)this->vec_164_begin + iVar3 * 4) + 0x1c))();
       iVar3 = iVar3 + 1;
     } while (iVar3 < iVar2);
   }
-  if (*(int *)(this + 0x174) == 0) {
+  if (this->vec_174_begin == (void *)0x0) {
     iVar2 = 0;
   }
   else {
-    iVar2 = *(int *)(this + 0x178) - *(int *)(this + 0x174) >> 2;
+    iVar2 = (int)this->vec_178_end - (int)this->vec_174_begin >> 2;
   }
   iVar3 = 0;
   if (0 < iVar2) {
     do {
-      (**(code **)(**(int **)(*(int *)(this + 0x174) + iVar3 * 4) + 0x1c))();
+      (**(code **)(**(int **)((int)this->vec_174_begin + iVar3 * 4) + 0x1c))();
       iVar3 = iVar3 + 1;
     } while (iVar3 < iVar2);
   }
-  if (*(int *)(this + 0x174) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x174),DAT_011e86d8);
+  if (this->vec_174_begin != (void *)0x0) {
+    Mem_FreeOrRelease(this->vec_174_begin,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x174) = 0;
-  *(undefined4 *)(this + 0x178) = 0;
-  *(undefined4 *)(this + 0x17c) = 0;
-  if (*(int *)(this + 0x164) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x164),DAT_011e86d8);
+  this->vec_174_begin = (void *)0x0;
+  this->vec_178_end = (void *)0x0;
+  this->vec_17c_cap = (void *)0x0;
+  if (this->vec_164_begin != (void *)0x0) {
+    Mem_FreeOrRelease(this->vec_164_begin,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x164) = 0;
-  *(undefined4 *)(this + 0x168) = 0;
-  *(undefined4 *)(this + 0x16c) = 0;
-  if (*(int *)(this + 0x154) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x154),DAT_011e86d8);
+  this->vec_164_begin = (void *)0x0;
+  this->vec_168_end = (void *)0x0;
+  this->vec_16c_cap = (void *)0x0;
+  if (this->vec_154_begin != (void *)0x0) {
+    Mem_FreeOrRelease(this->vec_154_begin,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x154) = 0;
-  *(undefined4 *)(this + 0x158) = 0;
-  *(undefined4 *)(this + 0x15c) = 0;
+  this->vec_154_begin = (void *)0x0;
+  this->vec_158_end = (void *)0x0;
+  this->vec_15c_cap = (void *)0x0;
   local_4 = 0xffffffff;
-  HUDElement::ctor_dtor((HUDElement *)this);
+  HUDElement::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -4915,20 +4919,20 @@ HUDVision * __thiscall sr::HUDVision::ctor_dtor(HUDVision *this,undefined4 param
   puStack_8 = &LAB_00e677b4;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  HUDElement::ctor_dtor((HUDElement *)this,param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x154) = 0;
-  *(undefined4 *)(this + 0x158) = 0;
-  *(undefined4 *)(this + 0x15c) = 0;
-  *(undefined4 *)(this + 0x164) = 0;
-  *(undefined4 *)(this + 0x168) = 0;
-  *(undefined4 *)(this + 0x16c) = 0;
-  *(undefined4 *)(this + 0x174) = 0;
-  *(undefined4 *)(this + 0x178) = 0;
-  *(undefined4 *)(this + 0x17c) = 0;
-  *(undefined4 *)(this + 0x184) = 0;
-  *(undefined4 *)(this + 0x180) = 4;
-  *(undefined8 *)(this + 0x188) = 0;
+  HUDElement::ctor_dtor(&this->base,param_2);
+  (this->base).base.vftable = vftable;
+  this->vec_154_begin = (void *)0x0;
+  this->vec_158_end = (void *)0x0;
+  this->vec_15c_cap = (void *)0x0;
+  this->vec_164_begin = (void *)0x0;
+  this->vec_168_end = (void *)0x0;
+  this->vec_16c_cap = (void *)0x0;
+  this->vec_174_begin = (void *)0x0;
+  this->vec_178_end = (void *)0x0;
+  this->vec_17c_cap = (void *)0x0;
+  this->field_184 = 0.0;
+  this->field_180 = 4;
+  this->field_188 = 0.0;
   ExceptionList = local_c;
   return this;
 }
@@ -4981,8 +4985,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01957930,0x11,0x1c1,8,&DAT_00f5ed98);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_0090a9b0;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_0090a9b0;
   DAT_0195a180 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -5000,168 +5004,168 @@ void std::bad_alloc::ctor_dtor(void)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void __thiscall sr::HUDVision::vf01(HUDVision *this,int *param_2,uint *param_3,HUDVision *param_4)
+void __thiscall sr::HUDVision::vf01(HUDVision *this,int *param_2,uint *param_3,float *param_4)
 
 {
-  int iVar1;
+  void *pvVar1;
   undefined4 *puVar2;
   int *piVar3;
-  HUDVision *pHStack_6c;
+  float *pfStack_6c;
   undefined4 uStack_68;
-  HUDVision *pHStack_64;
+  float *pfStack_64;
   undefined4 uStack_60;
-  HUDVision *pHStack_5c;
+  float *pfStack_5c;
   undefined4 uStack_58;
-  HUDVision *pHStack_54;
+  float *pfStack_54;
   int iStack_50;
-  HUDVision *pHStack_4c;
+  float *pfStack_4c;
   uint *puStack_48;
-  HUDVision *pHStack_44;
+  float *pfStack_44;
   undefined4 uStack_40;
-  HUDVision *pHStack_3c;
+  float *pfStack_3c;
   undefined4 uStack_38;
-  HUDVision *pHStack_34;
+  float *pfStack_34;
   undefined4 uStack_30;
-  HUDVision *pHStack_2c;
+  float *pfStack_2c;
   uint *puStack_28;
-  HUDVision *pHStack_24;
-  HUDVision *pHStack_20;
+  float *pfStack_24;
+  float *pfStack_20;
   
-  pHStack_20 = param_4;
-  pHStack_24 = (HUDVision *)DAT_0195a180;
+  pfStack_20 = param_4;
+  pfStack_24 = (float *)DAT_0195a180;
   puStack_28 = param_3;
-  pHStack_2c = (HUDVision *)0x90ab02;
-  pHStack_24 = (HUDVision *)Table_FindIndexBinary();
+  pfStack_2c = (float *)0x90ab02;
+  pfStack_24 = (float *)Table_FindIndexBinary();
   puStack_28 = (uint *)param_2;
-  pHStack_2c = (HUDVision *)0x90ab0f;
-  HUDElement::vf01((HUDElement *)this);
-  if (*(int *)(param_4 + 0xc) < 1) {
-    pHStack_20 = (HUDVision *)0x10;
-    pHStack_24 = this + 0xb0;
+  pfStack_2c = (float *)0x90ab0f;
+  HUDElement::vf01(&this->base);
+  if ((int)param_4[3] < 1) {
+    pfStack_20 = (float *)0x10;
+    pfStack_24 = this->field_b0;
     puStack_28 = (uint *)0x90ab2b;
     (**(code **)(*param_2 + 0x18))();
     puStack_28 = (uint *)0x10;
-    pHStack_2c = this + 0xc0;
+    pfStack_2c = this->field_c0;
     uStack_30 = 0x90ab3d;
     (**(code **)(*param_2 + 0x18))();
     uStack_30 = 0x10;
-    pHStack_34 = this + 0xd0;
+    pfStack_34 = this->field_d0;
     uStack_38 = 0x90ab4f;
     (**(code **)(*param_2 + 0x18))();
     uStack_38 = 0x10;
-    pHStack_3c = this + 0xe0;
+    pfStack_3c = this->field_e0;
     uStack_40 = 0x90ab61;
     (**(code **)(*param_2 + 0x18))();
     uStack_40 = 0x10;
-    pHStack_44 = this + 0xf0;
+    pfStack_44 = this->field_f0;
     puStack_48 = (uint *)0x90ab73;
     (**(code **)(*param_2 + 0x18))();
     puStack_48 = (uint *)0x10;
-    pHStack_4c = this + 0x100;
+    pfStack_4c = this->field_100;
     iStack_50 = 0x90ab85;
     (**(code **)(*param_2 + 0x18))();
     iStack_50 = 0x10;
-    pHStack_54 = this + 0x110;
+    pfStack_54 = this->field_110;
     uStack_58 = 0x90ab97;
     (**(code **)(*param_2 + 0x18))();
     uStack_58 = 4;
-    pHStack_5c = this + 0x120;
+    pfStack_5c = this->field_120;
     uStack_60 = 0x90aba9;
     (**(code **)(*param_2 + 0x18))();
     uStack_60 = 4;
-    pHStack_64 = this + 0x124;
+    pfStack_64 = this->field_120 + 1;
     uStack_68 = 0x90abbb;
     (**(code **)(*param_2 + 0x18))();
     uStack_68 = 4;
-    pHStack_6c = this + 0x128;
+    pfStack_6c = this->field_120 + 2;
     (**(code **)(*param_2 + 0x18))();
     if ((*param_3 & 0xfff00000) < 0x300000) {
-      *(undefined4 *)(this + 300) = 0x41200000;
+      this->field_120[3] = 10.0;
       uStack_58 = 0x40a00000;
-      pHStack_54 = (HUDVision *)0xc0400000;
-      *(undefined4 *)(this + 0x130) = 0xc0a00000;
-      *(undefined4 *)(this + 0x134) = 0x40a00000;
-      *(undefined4 *)(this + 0x138) = 0xc0400000;
+      pfStack_54 = (float *)0xc0400000;
+      this->field_130[0] = -5.0;
+      this->field_130[1] = 5.0;
+      this->field_130[2] = -3.0;
       if ((_DAT_01279a84 & 1) == 0) {
         _DAT_01279a84 = _DAT_01279a84 | 1;
-        DAT_01279a7c = 0;
-        DAT_01279a80 = 0;
+        DAT_01279a7c = 0.0;
+        DAT_01279a80 = 0.0;
       }
-      *(undefined4 *)(this + 0x13c) = DAT_01279a7c;
-      *(undefined4 *)(this + 0x140) = DAT_01279a80;
-      *(undefined4 *)(this + 0x14c) = 0x40a00000;
+      this->field_130[3] = DAT_01279a7c;
+      this->field_140 = DAT_01279a80;
+      this->field_14c = 5.0;
     }
     else {
-      (**(code **)(*param_2 + 0x18))(this + 300,8);
-      (**(code **)(*param_2 + 0x18))(this + 0x134,8);
-      (**(code **)(*param_2 + 0x18))(this + 0x13c,8);
-      (**(code **)(*param_2 + 0x18))(this + 0x14c,4);
-      (**(code **)(*param_2 + 0x18))(&pHStack_6c,4);
-      Vec_ReserveDwords(pHStack_4c);
-      pHStack_5c = (HUDVision *)0x0;
-      if (0 < (int)pHStack_4c) {
+      (**(code **)(*param_2 + 0x18))(this->field_120 + 3,8);
+      (**(code **)(*param_2 + 0x18))(this->field_130 + 1,8);
+      (**(code **)(*param_2 + 0x18))(this->field_130 + 3,8);
+      (**(code **)(*param_2 + 0x18))(&this->field_14c,4);
+      (**(code **)(*param_2 + 0x18))(&pfStack_6c,4);
+      Vec_ReserveDwords(pfStack_4c);
+      pfStack_5c = (float *)0x0;
+      if (0 < (int)pfStack_4c) {
         do {
           uStack_58 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-          iVar1 = *(int *)(this + 0x154);
-          if ((iVar1 == 0) ||
-             ((uint)(*(int *)(this + 0x15c) - iVar1 >> 2) <=
-              (uint)(*(int *)(this + 0x158) - iVar1 >> 2))) {
-            Vec_InsertCountDwords(*(undefined4 *)(this + 0x158),1,&uStack_58);
+          pvVar1 = this->vec_154_begin;
+          if ((pvVar1 == (void *)0x0) ||
+             ((uint)((int)this->vec_15c_cap - (int)pvVar1 >> 2) <=
+              (uint)((int)this->vec_158_end - (int)pvVar1 >> 2))) {
+            Vec_InsertCountDwords(this->vec_158_end,1,&uStack_58);
           }
           else {
-            puVar2 = *(undefined4 **)(this + 0x158);
+            puVar2 = this->vec_158_end;
             *puVar2 = uStack_58;
-            *(undefined4 **)(this + 0x158) = puVar2 + 1;
+            this->vec_158_end = puVar2 + 1;
           }
-          pHStack_5c = pHStack_5c + 1;
-          param_4 = pHStack_44;
-        } while ((int)pHStack_5c < (int)pHStack_4c);
+          pfStack_5c = (float *)((int)pfStack_5c + 1);
+          param_4 = pfStack_44;
+        } while ((int)pfStack_5c < (int)pfStack_4c);
       }
     }
     if (0x5fffff < (*puStack_48 & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(this + 0x144,8);
-      (**(code **)(*param_2 + 0x18))(&pHStack_54,4);
-      Vec_ReserveDwords(pHStack_4c);
-      pHStack_5c = (HUDVision *)0x0;
-      if (0 < (int)pHStack_4c) {
+      (**(code **)(*param_2 + 0x18))(&this->field_0x144,8);
+      (**(code **)(*param_2 + 0x18))(&pfStack_54,4);
+      Vec_ReserveDwords(pfStack_4c);
+      pfStack_5c = (float *)0x0;
+      if (0 < (int)pfStack_4c) {
         do {
           uStack_58 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-          iVar1 = *(int *)(this + 0x164);
-          if ((iVar1 == 0) ||
-             ((uint)(*(int *)(this + 0x16c) - iVar1 >> 2) <=
-              (uint)(*(int *)(this + 0x168) - iVar1 >> 2))) {
-            Vec_InsertCountDwords(*(undefined4 *)(this + 0x168),1,&uStack_58);
+          pvVar1 = this->vec_164_begin;
+          if ((pvVar1 == (void *)0x0) ||
+             ((uint)((int)this->vec_16c_cap - (int)pvVar1 >> 2) <=
+              (uint)((int)this->vec_168_end - (int)pvVar1 >> 2))) {
+            Vec_InsertCountDwords(this->vec_168_end,1,&uStack_58);
           }
           else {
-            puVar2 = *(undefined4 **)(this + 0x168);
+            puVar2 = this->vec_168_end;
             *puVar2 = uStack_58;
-            *(undefined4 **)(this + 0x168) = puVar2 + 1;
+            this->vec_168_end = puVar2 + 1;
           }
-          pHStack_5c = pHStack_5c + 1;
-          param_4 = pHStack_44;
-        } while ((int)pHStack_5c < (int)pHStack_4c);
+          pfStack_5c = (float *)((int)pfStack_5c + 1);
+          param_4 = pfStack_44;
+        } while ((int)pfStack_5c < (int)pfStack_4c);
       }
     }
     if (0x6fffff < (*puStack_48 & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(&pHStack_44,4);
-      Vec_ReserveDwords(pHStack_4c);
+      (**(code **)(*param_2 + 0x18))(&pfStack_44,4);
+      Vec_ReserveDwords(pfStack_4c);
       iStack_50 = 0;
-      if (0 < (int)pHStack_4c) {
+      if (0 < (int)pfStack_4c) {
         do {
-          pHStack_54 = (HUDVision *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-          iVar1 = *(int *)(this + 0x174);
-          if ((iVar1 == 0) ||
-             ((uint)(*(int *)(this + 0x17c) - iVar1 >> 2) <=
-              (uint)(*(int *)(this + 0x178) - iVar1 >> 2))) {
-            Vec_InsertCountDwords(*(undefined4 *)(this + 0x178),1,&pHStack_54);
+          pfStack_54 = (float *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
+          pvVar1 = this->vec_174_begin;
+          if ((pvVar1 == (void *)0x0) ||
+             ((uint)((int)this->vec_17c_cap - (int)pvVar1 >> 2) <=
+              (uint)((int)this->vec_178_end - (int)pvVar1 >> 2))) {
+            Vec_InsertCountDwords(this->vec_178_end,1,&pfStack_54);
           }
           else {
-            piVar3 = *(int **)(this + 0x178);
-            *piVar3 = (int)pHStack_54;
-            *(int **)(this + 0x178) = piVar3 + 1;
+            piVar3 = this->vec_178_end;
+            *piVar3 = (int)pfStack_54;
+            this->vec_178_end = piVar3 + 1;
           }
           iStack_50 = iStack_50 + 1;
-        } while (iStack_50 < (int)pHStack_4c);
+        } while (iStack_50 < (int)pfStack_4c);
       }
     }
   }
@@ -5192,41 +5196,42 @@ void __thiscall sr::HUDHit::vf01(HUDHit *this,int *param_2,undefined4 param_3,in
 
 {
   undefined4 uVar1;
-  uint *unaff_retaddr;
   int iVar2;
+  uint *unaff_retaddr;
   
   iVar2 = param_4;
   uVar1 = Table_FindIndexBinary(param_3,DAT_0195a184);
-  HUDElement::vf01((HUDElement *)this,param_2,uVar1,iVar2);
+  HUDElement::vf01(&this->base,param_2,uVar1,iVar2);
   if (*(int *)(param_4 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x18))(this + 0xb0,8);
+    (**(code **)(*param_2 + 0x18))(&this->field_b0,8);
     Cache_FindOrCreatePush
-              (this + 0xb0,0,this,this + 0xcc,Connect::ParamErrorBase::ctor_dtor,this + 0xb8);
+              (&this->field_b0,0,this,&this->field_cc,Connect::ParamErrorBase::ctor_dtor,
+               &this->field_0xb8);
     if ((*unaff_retaddr & 0xfff00000) < 0x400000) {
-      *(undefined4 *)(this + 0xd0) = 0;
-      *(undefined4 *)(this + 0xd4) = 0;
+      this->field_d0 = 0;
+      this->field_d4 = 0;
     }
     else {
-      uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-      *(undefined4 *)(this + 0xd0) = uVar1;
-      uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-      *(undefined4 *)(this + 0xd4) = uVar1;
+      iVar2 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
+      this->field_d0 = iVar2;
+      iVar2 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
+      this->field_d4 = iVar2;
     }
     if (0x4fffff < (*unaff_retaddr & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(this + 0xe0,4);
-      (**(code **)(*param_2 + 0x18))(this + 0xe4,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_e0,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_e4,4);
     }
     if (0x5fffff < (*unaff_retaddr & 0xfff00000)) {
-      uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-      *(undefined4 *)(this + 0xd8) = uVar1;
-      uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-      *(undefined4 *)(this + 0xdc) = uVar1;
-      (**(code **)(*param_2 + 0x18))(this + 0xe8,4);
-      (**(code **)(*param_2 + 0x18))(this + 0xec,4);
+      iVar2 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
+      this->field_d8 = iVar2;
+      iVar2 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
+      this->field_dc = iVar2;
+      (**(code **)(*param_2 + 0x18))(&this->field_e8,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_ec,4);
       return;
     }
-    *(undefined4 *)(this + 0xd8) = 0;
-    *(undefined4 *)(this + 0xdc) = 0;
+    this->field_d8 = 0;
+    this->field_dc = 0;
   }
   return;
 }
@@ -5238,17 +5243,17 @@ void __thiscall sr::HUDHit::vf01(HUDHit *this,int *param_2,undefined4 param_3,in
 void __thiscall sr::HUDHit::vf02(HUDHit *this,int *param_2,int param_3)
 
 {
-  HUDElement::vf02((HUDElement *)this,param_2,param_3);
+  HUDElement::vf02(&this->base,param_2,param_3);
   if (*(int *)(param_3 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x1c))(this + 0xb0,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_b0,8);
     Serialize_WriteRange(param_2,param_3);
     Serialize_WriteRange(param_2,param_3);
-    (**(code **)(*param_2 + 0x1c))(this + 0xe0,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0xe4,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_e0,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_e4,4);
     Serialize_WriteRange(param_2,param_3);
     Serialize_WriteRange(param_2,param_3);
-    (**(code **)(*param_2 + 0x1c))(this + 0xe8,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0xec,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_e8,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_ec,4);
   }
   return;
 }
@@ -5264,7 +5269,7 @@ void __thiscall sr::HUDHit::vf0F(HUDHit *this)
 {
   float fVar1;
   char cVar2;
-  int iVar3;
+  void *pvVar3;
   undefined4 uVar4;
   int iVar5;
   int *piVar6;
@@ -5312,20 +5317,20 @@ void __thiscall sr::HUDHit::vf0F(HUDHit *this)
   undefined1 local_40 [60];
   
   HUDElement::vf0F();
-  if (this[0xc] != (HUDHit)0x0) {
+  if ((this->base).flag_0c != false) {
     uVar4 = std::bad_alloc::ctor_dtor();
-    local_c8 = *(float *)(this + 0x10);
-    iVar5 = *(int *)(this + 0x18);
-    local_78 = *(undefined4 *)(iVar5 + 0x474);
-    local_6c = *(float *)(iVar5 + 0x478);
-    local_c4 = *(float *)(this + 0x14);
+    local_c8 = (this->base).field_10;
+    pvVar3 = (this->base).owner;
+    local_78 = *(undefined4 *)((int)pvVar3 + 0x474);
+    local_6c = *(float *)((int)pvVar3 + 0x478);
+    local_c4 = (this->base).field_14;
     local_80 = 0;
     local_7c = 0;
     local_74 = 0;
     local_68 = 0;
     local_70 = local_78;
     local_64 = local_6c;
-    Obj_InitFromVec4AndHandle(&local_80,this + 0xcc,iVar5);
+    Obj_InitFromVec4AndHandle(&local_80,&this->field_cc,pvVar3);
     Queue_PushLocked(uVar4);
     iVar5 = Table_LookupByHandle_C();
     if (iVar5 != 0) {
@@ -5343,11 +5348,11 @@ void __thiscall sr::HUDHit::vf0F(HUDHit *this)
            (fStack_dc - *(float *)(iVar5 + 0x50) < *(float *)(iVar5 + 0x54))) {
           if (*(float *)(iVar5 + 0x5c) <= -99.0 && *(float *)(iVar5 + 0x5c) != -99.0) {
             if (*(char *)(iVar5 + 0x58) == '\0') {
-              fVar1 = *(float *)(this + 0xe0);
+              fVar1 = this->field_e0;
               fStack_bc = fVar1;
             }
             else {
-              fVar1 = *(float *)(this + 0xe8);
+              fVar1 = this->field_e8;
               fStack_b8 = fVar1;
             }
             fVar8 = (float10)Math_LerpRandom(-0.0 - fVar1,fVar1);
@@ -5368,22 +5373,22 @@ void __thiscall sr::HUDHit::vf0F(HUDHit *this)
           }
           cVar2 = *(char *)(iVar5 + 0x58);
           if (cVar2 == '\0') {
-            fStack_ec = *(float *)(this + 0xe4);
+            fStack_ec = this->field_e4;
           }
           else {
-            fStack_ec = *(float *)(this + 0xec);
+            fStack_ec = this->field_ec;
           }
           fVar8 = (float10)_CIsin();
-          iVar3 = *(int *)(this + 0x18);
+          pvVar3 = (this->base).owner;
           fStack_e0 = (float)fVar8 * fStack_ec;
           fVar8 = (float10)_CIcos();
-          fStack_e4 = (float)fVar8 * fStack_ec + *(float *)(iVar3 + 0x484);
-          fStack_e0 = *(float *)(iVar3 + 0x488) + fStack_e0;
+          fStack_e4 = (float)fVar8 * fStack_ec + *(float *)((int)pvVar3 + 0x484);
+          fStack_e0 = *(float *)((int)pvVar3 + 0x488) + fStack_e0;
           if (cVar2 == '\0') {
-            iVar7 = *(int *)(this + 0xd4);
+            iVar7 = this->field_d4;
           }
           else {
-            iVar7 = *(int *)(this + 0xdc);
+            iVar7 = this->field_dc;
           }
           fStack_e8 = *(float *)(iVar7 + 0x34) * 0.5 * fStack_cc;
           fStack_f0 = *(float *)(iVar7 + 0x30) * 0.5 * local_c8;
@@ -5414,7 +5419,7 @@ void __thiscall sr::HUDHit::vf0F(HUDHit *this)
           uStack_8c = *(undefined4 *)(iVar5 + 0x48);
           fStack_88 = (1.0 - fVar9) * *(float *)(iVar5 + 0x4c) + fVar9 * 0.0;
           Geom_BuildQuadBounds
-                    (&fStack_a4,&fStack_f8,&fStack_d4,&fStack_b0,&uStack_94,iVar3,0xbf800000);
+                    (&fStack_a4,&fStack_f8,&fStack_d4,&fStack_b0,&uStack_94,pvVar3,0xbf800000);
         }
         iStack_d8 = iStack_d8 + 1;
       } while (iStack_d8 < 4);
@@ -5430,19 +5435,19 @@ void __thiscall sr::HUDHit::vf0F(HUDHit *this)
 HUDHit * __thiscall sr::HUDHit::ctor_dtor(HUDHit *this,undefined4 param_2)
 
 {
-  HUDElement::ctor_dtor((HUDElement *)this,param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0xb0) = 0;
-  *(undefined4 *)(this + 0xb4) = 0;
-  *(undefined4 *)(this + 0xbc) = 0;
-  *(undefined4 *)(this + 0xc0) = 0;
-  *(undefined4 *)(this + 0xc4) = 0;
-  *(undefined4 *)(this + 200) = 0;
-  *(undefined4 *)(this + 0xcc) = 0;
-  *(undefined4 *)(this + 0xe0) = 0;
-  *(undefined4 *)(this + 0xe4) = 0x42ce0000;
-  *(undefined4 *)(this + 0xe8) = 0;
-  *(undefined4 *)(this + 0xec) = 0x42ce0000;
+  HUDElement::ctor_dtor(&this->base,param_2);
+  (this->base).base.vftable = vftable;
+  this->field_b0 = 0;
+  this->field_b4 = 0;
+  this->field_bc = 0;
+  this->field_c0 = 0;
+  this->field_c4 = 0;
+  this->field_c8 = 0;
+  this->field_cc = 0;
+  this->field_e0 = 0.0;
+  this->field_e4 = 103.0;
+  this->field_e8 = 0.0;
+  this->field_ec = 103.0;
   return this;
 }
 
@@ -5473,26 +5478,26 @@ void __thiscall sr::HUDHit::ctor_dtor(HUDHit *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStackY_9c + 0x84);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.vftable = vftable;
   local_4 = 2;
-  if (*(int **)(this + 0xd0) != (int *)0x0) {
-    (**(code **)(**(int **)(this + 0xd0) + 0x1c))(uVar1);
+  if ((int *)this->field_d0 != (int *)0x0) {
+    (**(code **)(*(int *)this->field_d0 + 0x1c))(uVar1);
   }
-  if (*(int **)(this + 0xd4) != (int *)0x0) {
-    (**(code **)(**(int **)(this + 0xd4) + 0x1c))();
+  if ((int *)this->field_d4 != (int *)0x0) {
+    (**(code **)(*(int *)this->field_d4 + 0x1c))();
   }
-  if (*(int **)(this + 0xd8) != (int *)0x0) {
-    (**(code **)(**(int **)(this + 0xd8) + 0x1c))();
+  if ((int *)this->field_d8 != (int *)0x0) {
+    (**(code **)(*(int *)this->field_d8 + 0x1c))();
   }
-  if (*(int **)(this + 0xdc) != (int *)0x0) {
-    (**(code **)(**(int **)(this + 0xdc) + 0x1c))();
+  if ((int *)this->field_dc != (int *)0x0) {
+    (**(code **)(*(int *)this->field_dc + 0x1c))();
   }
   Queue_DrainItems();
   local_4 = CONCAT31(local_4._1_3_,1);
   TableRef_ReleaseEntry();
   Class_ClearPtrArray();
   local_4 = 0xffffffff;
-  HUDElement::ctor_dtor((HUDElement *)this);
+  HUDElement::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -5531,8 +5536,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01957930,0x11,0x204,7,&DAT_00f5ee24);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_0090b910;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_0090b910;
   DAT_0195a184 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -5601,109 +5606,113 @@ undefined4 Cond_IsNotDefaultPair(void)
 void __thiscall sr::HUDReticle::vf01(HUDReticle *this,int *param_2,uint *param_3,int param_4)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  float fVar1;
+  undefined4 uVar2;
+  uint uVar3;
+  int iVar4;
   
-  iVar2 = param_4;
-  uVar1 = Table_FindIndexBinary(param_3,DAT_0195a188);
-  HUDElement::vf01((HUDElement *)this,param_2,uVar1,iVar2);
+  iVar4 = param_4;
+  uVar2 = Table_FindIndexBinary(param_3,DAT_0195a188);
+  HUDElement::vf01(&this->base,param_2,uVar2,iVar4);
   if (*(int *)(param_4 + 0xc) < 1) {
     if ((*param_3 & 0xfff00000) < 0x200000) {
       if ((_DAT_0195a1a0 & 1) == 0) {
         _DAT_0195a1a0 = _DAT_0195a1a0 | 1;
-        DAT_0195a190 = 0;
-        DAT_0195a194 = 0;
-        DAT_0195a198 = 0x3f800000;
-        DAT_0195a19c = 0x3f800000;
+        DAT_0195a190 = 0.0;
+        DAT_0195a194 = 0.0;
+        DAT_0195a198 = 1.0;
+        DAT_0195a19c = 1.0;
       }
-      *(undefined4 *)(this + 0xb0) = DAT_0195a190;
-      *(undefined4 *)(this + 0xb4) = DAT_0195a194;
-      *(undefined4 *)(this + 0xb8) = DAT_0195a198;
-      *(undefined4 *)(this + 0xbc) = DAT_0195a19c;
+      this->field_b0[0] = DAT_0195a190;
+      this->field_b0[1] = DAT_0195a194;
+      this->field_b0[2] = DAT_0195a198;
+      this->field_b0[3] = DAT_0195a19c;
     }
     else {
-      (**(code **)(*param_2 + 0x18))(this + 0xb0,0x10);
+      (**(code **)(*param_2 + 0x18))(this->field_b0,0x10);
     }
-    (**(code **)(*param_2 + 0x18))(this + 0xc0,0x10);
-    (**(code **)(*param_2 + 0x18))(this + 0xd0,0x10);
-    (**(code **)(*param_2 + 0x18))(this + 0xe0,4);
-    (**(code **)(*param_2 + 0x18))(this + 0xe4,4);
+    (**(code **)(*param_2 + 0x18))(this->field_c0,0x10);
+    (**(code **)(*param_2 + 0x18))(this->field_d0,0x10);
+    (**(code **)(*param_2 + 0x18))(&this->field_e0,4);
+    (**(code **)(*param_2 + 0x18))(&this->field_e4,4);
     if ((*param_3 & 0xfff00000) < 0x300000) {
       if ((_DAT_01279a84 & 1) == 0) {
         _DAT_01279a84 = _DAT_01279a84 | 1;
-        DAT_01279a7c = 0;
-        DAT_01279a80 = 0;
+        DAT_01279a7c = 0.0;
+        DAT_01279a80 = 0.0;
       }
-      *(undefined4 *)(this + 0xe8) = DAT_01279a7c;
-      uVar1 = DAT_01279a80;
-      *(undefined4 *)(this + 0xf4) = 0;
-      *(undefined4 *)(this + 0xf8) = 0x3e800000;
-      *(undefined4 *)(this + 0xec) = uVar1;
-      *(undefined4 *)(this + 0xf0) = 10;
-      *(undefined4 *)(this + 0xfc) = 0x3f000000;
+      this->field_e8 = DAT_01279a7c;
+      fVar1 = DAT_01279a80;
+      this->field_f4 = 0;
+      this->field_f8 = 0.25;
+      this->field_ec = fVar1;
+      this->field_f0 = 10;
+      this->field_fc = 0.5;
     }
     else {
-      (**(code **)(*param_2 + 0x18))(this + 0xe8,8);
-      (**(code **)(*param_2 + 0x18))(this + 0xf0,4);
-      (**(code **)(*param_2 + 0x18))(this + 0xf4,4);
-      (**(code **)(*param_2 + 0x18))(this + 0xf8,4);
-      (**(code **)(*param_2 + 0x18))(this + 0xfc,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_e8,8);
+      (**(code **)(*param_2 + 0x18))(&this->field_f0,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_f4,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_f8,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_fc,4);
     }
-    (**(code **)(*param_2 + 0x18))(this + 0x130,8);
+    (**(code **)(*param_2 + 0x18))(&this->field_130,8);
     if ((HUDBitmap *)(*param_3 & 0xfff00000) < (HUDBitmap *)0x600000) {
-      uVar1 = HUDBitmap::ctor_dtor((HUDBitmap *)(*param_3 & 0xfff00000),4);
+      uVar3 = HUDBitmap::ctor_dtor((HUDBitmap *)(*param_3 & 0xfff00000),4);
     }
     else {
-      (**(code **)(*param_2 + 0x18))(this + 0x104,8);
-      uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
+      (**(code **)(*param_2 + 0x18))(&this->field_0x104,8);
+      uVar3 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
     }
-    *(undefined4 *)(this + 0x100) = uVar1;
+    this->field_100 = uVar3;
     if ((HUDBitmap *)(*param_3 & 0xfff00000) < (HUDBitmap *)0x700000) {
-      uVar1 = HUDBitmap::ctor_dtor((HUDBitmap *)(*param_3 & 0xfff00000),4);
-      *(undefined4 *)(this + 0x10c) = uVar1;
-      uVar1 = HUDBitmap::ctor_dtor();
-      *(undefined4 *)(this + 0x110) = uVar1;
+      uVar3 = HUDBitmap::ctor_dtor((HUDBitmap *)(*param_3 & 0xfff00000),4);
+      this->field_10c = uVar3;
+      uVar3 = HUDBitmap::ctor_dtor();
+      this->field_110 = uVar3;
     }
     else {
-      (**(code **)(*param_2 + 0x18))(this + 0x118,8);
-      uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-      *(undefined4 *)(this + 0x10c) = uVar1;
-      uVar1 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-      *(undefined4 *)(this + 0x110) = uVar1;
-      (**(code **)(*param_2 + 0x18))(this + 0x170,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x174,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x178,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x17c,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x180,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x184,4);
-      (**(code **)(*param_2 + 0x18))(this + 400,0x10);
-      (**(code **)(*param_2 + 0x18))(this + 0x1c0,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x1c4,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x1c8,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x1cc,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x1d0,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x1d4,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x1d8,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x1e0,0x10);
-      (**(code **)(*param_2 + 0x18))(this + 0x1f0,0x10);
+      (**(code **)(*param_2 + 0x18))(&this->field_118,8);
+      uVar3 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
+      this->field_10c = uVar3;
+      uVar3 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
+      this->field_110 = uVar3;
+      (**(code **)(*param_2 + 0x18))(this->field_170,4);
+      (**(code **)(*param_2 + 0x18))(this->field_170 + 1,4);
+      (**(code **)(*param_2 + 0x18))(this->field_170 + 2,4);
+      (**(code **)(*param_2 + 0x18))(this->field_170 + 3,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_180,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_184,4);
+      (**(code **)(*param_2 + 0x18))(this->field_190,0x10);
+      (**(code **)(*param_2 + 0x18))(this->field_1c0,4);
+      (**(code **)(*param_2 + 0x18))(this->field_1c0 + 1,4);
+      (**(code **)(*param_2 + 0x18))(this->field_1c0 + 2,4);
+      (**(code **)(*param_2 + 0x18))(this->field_1c0 + 3,4);
+      (**(code **)(*param_2 + 0x18))(this->field_1d0,4);
+      (**(code **)(*param_2 + 0x18))(this->field_1d0 + 1,4);
+      (**(code **)(*param_2 + 0x18))(this->field_1d0 + 2,4);
+      (**(code **)(*param_2 + 0x18))(this->field_1e0,0x10);
+      (**(code **)(*param_2 + 0x18))(this->field_1f0,0x10);
     }
     if (0x7fffff < (*param_3 & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(this + 0x200,0x10);
-      (**(code **)(*param_2 + 0x18))(this + 0x1a0,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x1b0,0x10);
-      (**(code **)(*param_2 + 0x18))(this + 0x160,0x10);
-      Stream_ReadWString(param_2,this + 0x220);
-      Stream_ReadWString(param_2,this + 0x224);
-      (**(code **)(*param_2 + 0x18))(this + 0x210,0x10);
+      (**(code **)(*param_2 + 0x18))(this->field_200,0x10);
+      (**(code **)(*param_2 + 0x18))(&this->field_1a0,4);
+      (**(code **)(*param_2 + 0x18))(this->field_1b0,0x10);
+      (**(code **)(*param_2 + 0x18))(this->field_160,0x10);
+      Stream_ReadWString(param_2,&this->audio_event_220);
+      Stream_ReadWString(param_2,&this->audio_event_224);
+      (**(code **)(*param_2 + 0x18))(this->field_210,0x10);
     }
     if (0x8fffff < (*param_3 & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(this + 0x1a4,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_1a4,4);
     }
     Cache_FindOrCreatePush
-              (this + 0x130,0,this,this + 0x14c,Connect::ParamErrorBase::ctor_dtor,this + 0x138);
-    if ((*(int *)(this + 0x118) != DAT_01277b08) || (*(int *)(this + 0x11c) != DAT_01277b0c)) {
+              (&this->field_130,0,this,&this->field_14c,Connect::ParamErrorBase::ctor_dtor,
+               &this->field_0x138);
+    if ((this->field_118 != DAT_01277b08) || (this->field_11c != DAT_01277b0c)) {
       Cache_FindOrCreatePush
-                (this + 0x118,0,this,this + 0x150,Connect::ParamErrorBase::ctor_dtor,this + 0x138);
+                (&this->field_118,0,this,&this->field_150,Connect::ParamErrorBase::ctor_dtor,
+                 &this->field_0x138);
     }
   }
   return;
@@ -5716,48 +5725,48 @@ void __thiscall sr::HUDReticle::vf01(HUDReticle *this,int *param_2,uint *param_3
 void __thiscall sr::HUDReticle::vf02(HUDReticle *this,int *param_2,int param_3)
 
 {
-  HUDElement::vf02((HUDElement *)this,param_2,param_3);
+  HUDElement::vf02(&this->base,param_2,param_3);
   if (*(int *)(param_3 + 0xc) < 1) {
-    (**(code **)(*param_2 + 0x1c))(this + 0xb0,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0xc0,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0xd0,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0xe0,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0xe4,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0xe8,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0xf0,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0xf4,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0xf8,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0xfc,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x130,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0x104,8);
+    (**(code **)(*param_2 + 0x1c))(this->field_b0,0x10);
+    (**(code **)(*param_2 + 0x1c))(this->field_c0,0x10);
+    (**(code **)(*param_2 + 0x1c))(this->field_d0,0x10);
+    (**(code **)(*param_2 + 0x1c))(&this->field_e0,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_e4,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_e8,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_f0,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_f4,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_f8,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_fc,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_130,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0x104,8);
     Serialize_WriteRange(param_2,param_3);
-    (**(code **)(*param_2 + 0x1c))(this + 0x118,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_118,8);
     Serialize_WriteRange(param_2,param_3);
     Serialize_WriteRange(param_2,param_3);
-    (**(code **)(*param_2 + 0x1c))(this + 0x170,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x174,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x178,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x17c,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x180,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x184,4);
-    (**(code **)(*param_2 + 0x1c))(this + 400,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1c0,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1c4,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1c8,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1cc,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1d0,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1d4,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1d8,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1e0,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1f0,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0x200,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1a0,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1b0,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0x160,0x10);
-    Archive_WriteWString(param_2,this + 0x220);
-    Archive_WriteWString(param_2,this + 0x224);
-    (**(code **)(*param_2 + 0x1c))(this + 0x210,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1a4,4);
+    (**(code **)(*param_2 + 0x1c))(this->field_170,4);
+    (**(code **)(*param_2 + 0x1c))(this->field_170 + 1,4);
+    (**(code **)(*param_2 + 0x1c))(this->field_170 + 2,4);
+    (**(code **)(*param_2 + 0x1c))(this->field_170 + 3,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_180,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_184,4);
+    (**(code **)(*param_2 + 0x1c))(this->field_190,0x10);
+    (**(code **)(*param_2 + 0x1c))(this->field_1c0,4);
+    (**(code **)(*param_2 + 0x1c))(this->field_1c0 + 1,4);
+    (**(code **)(*param_2 + 0x1c))(this->field_1c0 + 2,4);
+    (**(code **)(*param_2 + 0x1c))(this->field_1c0 + 3,4);
+    (**(code **)(*param_2 + 0x1c))(this->field_1d0,4);
+    (**(code **)(*param_2 + 0x1c))(this->field_1d0 + 1,4);
+    (**(code **)(*param_2 + 0x1c))(this->field_1d0 + 2,4);
+    (**(code **)(*param_2 + 0x1c))(this->field_1e0,0x10);
+    (**(code **)(*param_2 + 0x1c))(this->field_1f0,0x10);
+    (**(code **)(*param_2 + 0x1c))(this->field_200,0x10);
+    (**(code **)(*param_2 + 0x1c))(&this->field_1a0,4);
+    (**(code **)(*param_2 + 0x1c))(this->field_1b0,0x10);
+    (**(code **)(*param_2 + 0x1c))(this->field_160,0x10);
+    Archive_WriteWString(param_2,&this->audio_event_220);
+    Archive_WriteWString(param_2,&this->audio_event_224);
+    (**(code **)(*param_2 + 0x1c))(this->field_210,0x10);
+    (**(code **)(*param_2 + 0x1c))(&this->field_1a4,4);
   }
   return;
 }
@@ -5793,16 +5802,16 @@ float10 Prop_ReadFloat0x48C(void)
 void __thiscall sr::HUDReticle::vf0F(HUDReticle *this)
 
 {
-  HUDReticle *pHVar1;
-  float fVar2;
-  double dVar3;
-  bool bVar4;
-  char cVar5;
-  int iVar6;
+  uint *puVar1;
+  void *pvVar2;
+  float fVar3;
+  double dVar4;
+  bool bVar5;
+  char cVar6;
   int iVar7;
-  undefined4 uVar8;
-  int iVar9;
-  undefined4 *puVar10;
+  int iVar8;
+  undefined4 uVar9;
+  int iVar10;
   float *pfVar11;
   float *pfVar12;
   float10 fVar13;
@@ -5810,9 +5819,9 @@ void __thiscall sr::HUDReticle::vf0F(HUDReticle *this)
   float fVar15;
   float fVar16;
   float fStack_b4;
-  undefined4 uStack_a0;
-  undefined4 uStack_9c;
-  undefined4 uStack_98;
+  float fStack_a0;
+  float fStack_9c;
+  float fStack_98;
   float fStack_94;
   char cStack_85;
   undefined4 local_84;
@@ -5828,140 +5837,139 @@ void __thiscall sr::HUDReticle::vf0F(HUDReticle *this)
   int local_3c;
   float fStack_38;
   float fStack_34;
-  undefined4 uStack_30;
-  undefined4 uStack_2c;
-  undefined4 uStack_28;
+  float fStack_30;
+  float fStack_2c;
+  float fStack_28;
   float fStack_24;
   undefined4 local_18;
   undefined4 local_14;
   
   HUDElement::vf0F();
-  if (this[0xc] == (HUDReticle)0x0) {
+  if ((this->base).flag_0c == false) {
     return;
   }
-  iVar6 = Table_LookupByHandle_C();
-  if (iVar6 == 0) {
-    return;
-  }
-  iVar6 = HandleTable_ResolvePtr();
-  if (iVar6 == 0) {
-    return;
-  }
-  iVar7 = Slots_GetCurrentPtr();
+  iVar7 = Table_LookupByHandle_C();
   if (iVar7 == 0) {
     return;
   }
-  iVar7 = HandleTable_Lookup();
-  local_68 = (double)CONCAT44(local_68._4_4_,iVar7);
+  iVar7 = HandleTable_ResolvePtr();
   if (iVar7 == 0) {
     return;
   }
-  cVar5 = Check_ValueAboveThreshold();
-  if (cVar5 != '\0') {
+  iVar8 = Slots_GetCurrentPtr();
+  if (iVar8 == 0) {
+    return;
+  }
+  iVar8 = HandleTable_Lookup();
+  local_68 = (double)CONCAT44(local_68._4_4_,iVar8);
+  if (iVar8 == 0) {
+    return;
+  }
+  cVar6 = Check_ValueAboveThreshold();
+  if (cVar6 != '\0') {
     return;
   }
   local_18 = DAT_01102150;
   local_14 = DAT_01102154;
-  uVar8 = Table_LookupIdValue_5();
-  local_50 = (double)CONCAT44(local_50._4_4_,uVar8);
+  uVar9 = Table_LookupIdValue_5();
+  local_50 = (double)CONCAT44(local_50._4_4_,uVar9);
   local_3c = Table_LookupIdValue_4();
   Handle_ResolveSlotE();
   local_54 = *(float *)((int)local_50._0_4_ + 0x3ac);
   local_84 = DAT_01942c18;
-  bVar4 = false;
+  bVar5 = false;
   cStack_85 = Handle_CallVirtual50();
-  iVar7 = Map_CheckRangeNonEmpty(0x10);
-  cVar5 = Obj_ShouldTriggerTimed();
-  if ((cVar5 == '\0') || (iVar9 = Handle_CallGetter448(), 4 < iVar9)) {
-    iVar6 = local_3c;
+  iVar8 = Map_CheckRangeNonEmpty(0x10);
+  cVar6 = Obj_ShouldTriggerTimed();
+  if ((cVar6 == '\0') || (iVar10 = Handle_CallGetter448(), 4 < iVar10)) {
+    iVar7 = local_3c;
     if ((*(char *)(local_3c + 0x105) != '\0') ||
        (((*(char *)(local_3c + 0xf4) != '\0' && (*(char *)(local_3c + 0x106) != '\0')) &&
         ((*(char *)((int)local_50._0_4_ + 0x344) == '\0' ||
          (0.0 < *(float *)((int)local_50._0_4_ + 0x394))))))) {
-      if (((iVar7 != 0) && (*(char *)(iVar7 + 0x2c) != '\0')) && (DAT_0194352c != 0)) {
+      if (((iVar8 != 0) && (*(char *)(iVar8 + 0x2c) != '\0')) && (DAT_0194352c != 0)) {
         Ui_NotifyIfCurrentMatches(*(undefined1 *)(local_3c + 0x104));
       }
-      if (*(char *)(iVar6 + 0x104) != '\0') {
-        uStack_a0 = *(undefined4 *)(this + 0xd0);
-        uStack_9c = *(undefined4 *)(this + 0xd4);
-        uStack_98 = *(undefined4 *)(this + 0xd8);
-        fStack_94 = *(float *)(this + 0xdc);
-        if (((this[0x128] == (HUDReticle)0x0) && (iVar7 != 0)) && (*(char *)(iVar7 + 0x2c) != '\0'))
-        {
+      if (*(char *)(iVar7 + 0x104) != '\0') {
+        fStack_a0 = this->field_d0[0];
+        fStack_9c = this->field_d0[1];
+        fStack_98 = this->field_d0[2];
+        fStack_94 = this->field_d0[3];
+        if (((this->flag_128 == false) && (iVar8 != 0)) && (*(char *)(iVar8 + 0x2c) != '\0')) {
           if (DAT_01279030 != 0) {
-            Audio_PostPlayEventName(*(undefined4 *)(this + 0x220),0);
+            Audio_PostPlayEventName(this->audio_event_220,0);
           }
-          this[0x128] = (HUDReticle)0x1;
-          this[0x129] = (HUDReticle)0x0;
-          *(undefined8 *)(this + 0x120) = *(undefined8 *)(DAT_0126deec + 0x30);
+          this->flag_128 = true;
+          this->flag_129 = false;
+          this->field_120 = *(double *)(DAT_0126deec + 0x30);
         }
         goto LAB_0090cde3;
       }
-      uStack_a0 = *(undefined4 *)(this + 0xb0);
-      uStack_9c = *(undefined4 *)(this + 0xb4);
-      uStack_98 = *(undefined4 *)(this + 0xb8);
-      fStack_94 = *(float *)(this + 0xbc);
-      bVar4 = true;
+      fStack_a0 = this->field_b0[0];
+      fStack_9c = this->field_b0[1];
+      fStack_98 = this->field_b0[2];
+      fStack_94 = this->field_b0[3];
+      bVar5 = true;
     }
     else {
-      if (((iVar7 != 0) && (*(char *)(iVar7 + 0x2c) != '\0')) && (DAT_0194352c != 0)) {
+      if (((iVar8 != 0) && (*(char *)(iVar8 + 0x2c) != '\0')) && (DAT_0194352c != 0)) {
         Ui_NotifyIfCurrentMatches(0);
       }
-      uStack_a0 = *(undefined4 *)(this + 0xc0);
-      uStack_9c = *(undefined4 *)(this + 0xc4);
-      uStack_98 = *(undefined4 *)(this + 200);
-      fStack_94 = *(float *)(this + 0xcc);
+      fStack_a0 = this->field_c0[0];
+      fStack_9c = this->field_c0[1];
+      fStack_98 = this->field_c0[2];
+      fStack_94 = this->field_c0[3];
     }
-    if (this[0x128] != (HUDReticle)0x0) {
+    if (this->flag_128 != false) {
       if (DAT_01279030 != 0) {
-        Audio_PostPlayEventName(*(undefined4 *)(this + 0x224),0);
+        Audio_PostPlayEventName(this->audio_event_224,0);
       }
-      this[0x129] = (HUDReticle)0x1;
-      *(undefined8 *)(this + 0x120) = *(undefined8 *)(DAT_0126deec + 0x30);
+      this->flag_129 = true;
+      this->field_120 = *(double *)(DAT_0126deec + 0x30);
     }
-    this[0x128] = (HUDReticle)0x0;
+    this->flag_128 = false;
   }
   else {
-    iVar9 = Obj_InitWithCheck();
-    if (((iVar7 != 0) && (*(char *)(iVar7 + 0x2c) != '\0')) && (DAT_0194352c != 0)) {
-      if ((iVar9 == 0) || (cVar5 = Table_CheckEntryFlag(iVar6 + 0x80), cVar5 == '\0')) {
-        uVar8 = 0;
+    iVar10 = Obj_InitWithCheck();
+    if (((iVar8 != 0) && (*(char *)(iVar8 + 0x2c) != '\0')) && (DAT_0194352c != 0)) {
+      if ((iVar10 == 0) || (cVar6 = Table_CheckEntryFlag(iVar7 + 0x80), cVar6 == '\0')) {
+        uVar9 = 0;
       }
       else {
-        uVar8 = 1;
+        uVar9 = 1;
       }
-      Ui_NotifyIfCurrentMatches(uVar8);
+      Ui_NotifyIfCurrentMatches(uVar9);
     }
-    if (iVar9 == 0) {
-      uStack_a0 = *(undefined4 *)(this + 0xc0);
-      uStack_9c = *(undefined4 *)(this + 0xc4);
-      uStack_98 = *(undefined4 *)(this + 200);
-      fStack_94 = *(float *)(this + 0xcc);
+    if (iVar10 == 0) {
+      fStack_a0 = this->field_c0[0];
+      fStack_9c = this->field_c0[1];
+      fStack_98 = this->field_c0[2];
+      fStack_94 = this->field_c0[3];
     }
     else {
-      cVar5 = Table_CheckEntryFlag(iVar6 + 0x80);
-      if (cVar5 == '\0') {
-        uStack_a0 = *(undefined4 *)(this + 0xb0);
-        uStack_9c = *(undefined4 *)(this + 0xb4);
-        uStack_98 = *(undefined4 *)(this + 0xb8);
-        fStack_94 = *(float *)(this + 0xbc);
+      cVar6 = Table_CheckEntryFlag(iVar7 + 0x80);
+      if (cVar6 == '\0') {
+        fStack_a0 = this->field_b0[0];
+        fStack_9c = this->field_b0[1];
+        fStack_98 = this->field_b0[2];
+        fStack_94 = this->field_b0[3];
       }
       else {
-        uStack_a0 = *(undefined4 *)(this + 0xd0);
-        uStack_9c = *(undefined4 *)(this + 0xd4);
-        uStack_98 = *(undefined4 *)(this + 0xd8);
-        fStack_94 = *(float *)(this + 0xdc);
+        fStack_a0 = this->field_d0[0];
+        fStack_9c = this->field_d0[1];
+        fStack_98 = this->field_d0[2];
+        fStack_94 = this->field_d0[3];
       }
     }
   }
 LAB_0090cde3:
-  cVar5 = Cond_IsNotDefaultPair();
-  if (((cVar5 == '\0') || (cVar5 = Obj_ShouldTriggerTimed(), cVar5 == '\0')) ||
-     (iVar6 = Handle_CallGetter448(), 4 < iVar6)) {
-    iVar6 = (int)local_50._0_4_;
-    uStack_30 = uStack_a0;
-    uStack_2c = uStack_9c;
-    uStack_28 = uStack_98;
+  cVar6 = Cond_IsNotDefaultPair();
+  if (((cVar6 == '\0') || (cVar6 = Obj_ShouldTriggerTimed(), cVar6 == '\0')) ||
+     (iVar7 = Handle_CallGetter448(), 4 < iVar7)) {
+    iVar7 = (int)local_50._0_4_;
+    fStack_30 = fStack_a0;
+    fStack_2c = fStack_9c;
+    fStack_28 = fStack_98;
     fStack_24 = fStack_94;
     if (*(int *)((int)local_50._0_4_ + 0x428) != 0) {
       fVar13 = (float10)Prop_ReadFloat0x48C();
@@ -5974,40 +5982,38 @@ LAB_0090cde3:
       else {
         fVar16 = 0.0;
       }
-      fVar13 = (float10)(**(code **)(**(int **)(iVar6 + 0x428) + 0x2c))(1.0 - fVar16 / 100.0);
+      fVar13 = (float10)(**(code **)(**(int **)(iVar7 + 0x428) + 0x2c))(1.0 - fVar16 / 100.0);
       fStack_24 = (1.0 - (float)fVar13) * 0.0 + (float)fVar13 * fStack_24;
     }
-    iVar6 = *(int *)(this + 0x18);
-    dVar3 = *(double *)(iVar6 + 0x474);
-    fStack_38 = (*(float *)(iVar6 + 0x474) * 0.5 + *(float *)(iVar6 + 0x46c)) - 0.5;
-    uStack_80._4_4_ = (float)((ulonglong)dVar3 >> 0x20);
-    fStack_34 = (uStack_80._4_4_ * 0.5 + *(float *)(iVar6 + 0x470)) - 0.5;
-    uStack_80 = dVar3;
+    pvVar2 = (this->base).owner;
+    dVar4 = *(double *)((int)pvVar2 + 0x474);
+    fStack_38 = (*(float *)((int)pvVar2 + 0x474) * 0.5 + *(float *)((int)pvVar2 + 0x46c)) - 0.5;
+    uStack_80._4_4_ = (float)((ulonglong)dVar4 >> 0x20);
+    fStack_34 = (uStack_80._4_4_ * 0.5 + *(float *)((int)pvVar2 + 0x470)) - 0.5;
+    uStack_80 = dVar4;
     fVar13 = (float10)_CItan();
-    fVar2 = (float)fVar13 * 0.57537836 * (float)uStack_80;
-    uVar8 = std::bad_alloc::ctor_dtor();
-    fVar16 = *(float *)(this + 0xe0);
-    if ((bVar4) && (0.1 < fVar16 * 2.0 + fVar2)) {
+    fVar3 = (float)fVar13 * 0.57537836 * (float)uStack_80;
+    uVar9 = std::bad_alloc::ctor_dtor();
+    fVar16 = this->field_e0;
+    if ((bVar5) && (0.1 < fVar16 * 2.0 + fVar3)) {
       fVar16 = fVar16 * 2.0;
     }
-    pHVar1 = this + 0x14c;
+    puVar1 = &this->field_14c;
     Anim_InitRotationParams
-              (&fStack_38,0,0x3f800000,fVar2,fVar16 + fVar2,&uStack_30,pHVar1,
-               *(undefined4 *)(this + 0x18));
-    Queue_PushLocked(uVar8);
-    if ((iVar7 != 0) && (*(char *)(iVar7 + 0x2c) != '\0')) {
-      uVar8 = std::bad_alloc::ctor_dtor();
+              (&fStack_38,0,0x3f800000,fVar3,fVar16 + fVar3,&fStack_30,puVar1,(this->base).owner);
+    Queue_PushLocked(uVar9);
+    if ((iVar8 != 0) && (*(char *)(iVar8 + 0x2c) != '\0')) {
+      uVar9 = std::bad_alloc::ctor_dtor();
       Anim_InitRotationParams
-                (&fStack_38,0,0x3f800000,fVar2 / 3.0,*(float *)(this + 0xe0) + fVar2 / 3.0,
-                 &uStack_30,pHVar1,*(undefined4 *)(this + 0x18));
-      Queue_PushLocked(uVar8);
+                (&fStack_38,0,0x3f800000,fVar3 / 3.0,this->field_e0 + fVar3 / 3.0,&fStack_30,puVar1,
+                 (this->base).owner);
+      Queue_PushLocked(uVar9);
     }
     if (cStack_85 != '\0') {
-      uVar8 = std::bad_alloc::ctor_dtor();
+      uVar9 = std::bad_alloc::ctor_dtor();
       Anim_InitRotationParams
-                (&fStack_38,0,0x3f800000,0,0x40000000,&uStack_30,pHVar1,*(undefined4 *)(this + 0x18)
-                );
-      Queue_PushLocked(uVar8);
+                (&fStack_38,0,0x3f800000,0,0x40000000,&fStack_30,puVar1,(this->base).owner);
+      Queue_PushLocked(uVar9);
     }
     fStack_44 = 0.0;
     fStack_40 = 0.0;
@@ -6019,16 +6025,16 @@ LAB_0090cde3:
     afStack_78[3] = 0.0;
     Geom_ApplyOffsetClamp(&fStack_44,&fStack_5c);
     Wrap_Lerp_Vec2PairZero(afStack_78,afStack_78 + 2);
-    pfVar12 = &fStack_40;
+    pfVar11 = &fStack_40;
     if (fStack_40 <= fStack_44) {
-      pfVar12 = &fStack_44;
+      pfVar11 = &fStack_44;
     }
-    pfVar11 = &fStack_58;
+    pfVar12 = &fStack_58;
     if (fStack_58 <= fStack_5c) {
-      pfVar11 = &fStack_5c;
+      pfVar12 = &fStack_5c;
     }
-    fVar16 = (*(float *)((int)local_50._0_4_ + 0x434) * *pfVar11 +
-             *(float *)((int)local_50._0_4_ + 0x430) * *pfVar12) * 0.5;
+    fVar16 = (*(float *)((int)local_50._0_4_ + 0x434) * *pfVar12 +
+             *(float *)((int)local_50._0_4_ + 0x430) * *pfVar11) * 0.5;
     if (local_54 < fVar16) {
       fVar13 = (float10)_CItan();
       local_50 = (double)CONCAT44(local_50._4_4_,(float)fVar13);
@@ -6043,119 +6049,117 @@ LAB_0090cde3:
       fVar16 = (float)fVar13;
       if (0.0 < fVar16) {
         fVar13 = (float10)_CItan();
-        iVar6 = 0;
-        fVar2 = (float)fVar13 * 0.57537836 * (float)uStack_80;
+        iVar7 = 0;
+        fVar3 = (float)fVar13 * 0.57537836 * (float)uStack_80;
         uStack_80 = (double)fVar16 * 0.5;
         do {
-          fVar15 = (float)(((double)iVar6 * 0.25 + 0.125) - uStack_80);
-          uVar8 = std::bad_alloc::ctor_dtor();
+          fVar15 = (float)(((double)iVar7 * 0.25 + 0.125) - uStack_80);
+          uVar9 = std::bad_alloc::ctor_dtor();
           Anim_InitRotationParams
-                    (&fStack_38,fVar15,fVar15 + fVar16,fVar2,*(float *)(this + 0xe4) + fVar2,
-                     &uStack_a0,this + 0x14c,*(undefined4 *)(this + 0x18));
-          Queue_PushLocked(uVar8);
-          iVar6 = iVar6 + 1;
-        } while (iVar6 < 4);
+                    (&fStack_38,fVar15,fVar15 + fVar16,fVar3,this->field_e4 + fVar3,&fStack_a0,
+                     &this->field_14c,(this->base).owner);
+          Queue_PushLocked(uVar9);
+          iVar7 = iVar7 + 1;
+        } while (iVar7 < 4);
       }
     }
   }
   else {
-    Wrap_Fwd_0078bb50(this + 0x104,0,0,&uStack_80);
-    Geom_BuildSpriteQuad
-              (&uStack_80,&local_18,&uStack_a0,0,0,*(undefined4 *)(this + 0x18),0xbf800000);
+    Wrap_Fwd_0078bb50(&this->field_0x104,0,0,&uStack_80);
+    Geom_BuildSpriteQuad(&uStack_80,&local_18,&fStack_a0,0,0,(this->base).owner,0xbf800000);
   }
-  if (*(double *)(this + 0x230) == 0.0) {
+  if (this->field_230 == 0.0) {
     fVar16 = 0.0;
   }
   else {
-    fVar16 = (float)(*(double *)(DAT_0126deec + 0x30) - *(double *)(this + 0x230));
+    fVar16 = (float)(*(double *)(DAT_0126deec + 0x30) - this->field_230);
   }
-  *(undefined8 *)(this + 0x230) = *(undefined8 *)(DAT_0126deec + 0x30);
-  if (0.0 < *(float *)(this + 0x22c)) {
-    fVar16 = *(float *)(this + 0x22c) - fVar16;
-    *(float *)(this + 0x22c) = fVar16;
+  this->field_230 = *(double *)(DAT_0126deec + 0x30);
+  if (0.0 < this->field_22c) {
+    fVar16 = this->field_22c - fVar16;
+    this->field_22c = fVar16;
     if (fVar16 < 0.0) {
       fVar16 = 0.0;
     }
-    *(float *)(this + 0x22c) = fVar16;
+    this->field_22c = fVar16;
   }
-  iVar7 = local_3c + 0xf8;
-  cVar5 = Ustr_Compare(iVar7,*(undefined4 *)(this + 0x238));
-  iVar6 = *(int *)(this + 0x228);
-  if (cVar5 == '\0') {
-    if (iVar6 == 1) {
-      if (*(float *)(this + 0x22c) == 0.0) {
-        *(undefined4 *)(this + 0x22c) = *(undefined4 *)(this + 0xf8);
+  iVar8 = local_3c + 0xf8;
+  cVar6 = Ustr_Compare(iVar8,this->field_238);
+  iVar7 = this->field_228;
+  if (cVar6 == '\0') {
+    if (iVar7 == 1) {
+      if (this->field_22c == 0.0) {
+        this->field_22c = this->field_f8;
 LAB_0090d6b6:
-        *(undefined4 *)(this + 0x228) = 2;
+        this->field_228 = 2;
       }
     }
-    else if (iVar6 == 2) {
-      if (*(float *)(this + 0x22c) == 0.0) {
-        *(undefined4 *)(this + 0x228) = 3;
+    else if (iVar7 == 2) {
+      if (this->field_22c == 0.0) {
+        this->field_228 = 3;
       }
     }
-    else if (iVar6 == 4) {
-      *(float *)(this + 0x22c) =
-           (*(float *)(this + 0x22c) / *(float *)(this + 0xfc)) * *(float *)(this + 0xf8);
+    else if (iVar7 == 4) {
+      this->field_22c = (this->field_22c / this->field_fc) * this->field_f8;
       goto LAB_0090d6b6;
     }
   }
   else {
-    switch(iVar6) {
+    switch(iVar7) {
     case 0:
 LAB_0090d548:
-      *(undefined4 *)(this + 0x228) = 1;
+      this->field_228 = 1;
 LAB_0090d552:
-      *(undefined4 *)(this + 0x22c) = *(undefined4 *)(this + 0xf4);
-      SmartPtr_AssignRefcounted(iVar7);
+      this->field_22c = (float)this->field_f4;
+      SmartPtr_AssignRefcounted(iVar8);
       break;
     case 1:
-      cVar5 = Ustr_Compare(iVar7,&DAT_00f0d35c);
-      if (cVar5 != '\0') goto LAB_0090d552;
-      *(undefined4 *)(this + 0x228) = 0;
-      SmartPtr_AssignRefcounted(iVar7);
+      cVar6 = Ustr_Compare(iVar8,&DAT_00f0d35c);
+      if (cVar6 != '\0') goto LAB_0090d552;
+      this->field_228 = 0;
+      SmartPtr_AssignRefcounted(iVar8);
       break;
     case 2:
     case 3:
-      *(undefined4 *)(this + 0x228) = 4;
-      *(float *)(this + 0x22c) =
-           (1.0 - *(float *)(this + 0x22c) / *(float *)(this + 0xf8)) * *(float *)(this + 0xfc);
+      this->field_228 = 4;
+      this->field_22c = (1.0 - this->field_22c / this->field_f8) * this->field_fc;
       break;
     case 4:
-      if (*(float *)(this + 0x22c) == 0.0) {
-        cVar5 = Ustr_Compare(iVar7,&DAT_00f0d35c);
-        if (cVar5 != '\0') goto LAB_0090d548;
-        *(undefined4 *)(this + 0x228) = 0;
-        SmartPtr_AssignRefcounted(iVar7);
+      if (this->field_22c == 0.0) {
+        cVar6 = Ustr_Compare(iVar8,&DAT_00f0d35c);
+        if (cVar6 != '\0') goto LAB_0090d548;
+        this->field_228 = 0;
+        SmartPtr_AssignRefcounted(iVar8);
       }
     }
   }
-  switch(*(undefined4 *)(this + 0x228)) {
+  switch(this->field_228) {
   default:
     goto LAB_0090d833;
   case 2:
-    fVar16 = (*(float *)(this + 0x22c) / *(float *)(this + 0xf8)) * 0.0;
-    fStack_b4 = 1.0 - *(float *)(this + 0x22c) / *(float *)(this + 0xf8);
+    fStack_b4 = this->field_22c / this->field_f8;
+    fVar16 = fStack_b4 * 0.0;
+    fStack_b4 = 1.0 - fStack_b4;
     break;
   case 3:
     fStack_b4 = 1.0;
     goto LAB_0090d77b;
   case 4:
-    fVar16 = *(float *)(this + 0x22c) / *(float *)(this + 0xfc);
+    fVar16 = this->field_22c / this->field_fc;
     fStack_b4 = (1.0 - fVar16) * 0.0;
   }
   fStack_b4 = fStack_b4 + fVar16;
   if (fStack_b4 != 0.0) {
 LAB_0090d77b:
     HUD_ComputeLayoutX(&uStack_80);
-    fStack_5c = (float)uStack_80 + *(float *)(this + 0xe8);
-    fStack_58 = *(float *)(this + 0xec) + uStack_80._4_4_;
-    puVar10 = (undefined4 *)Get_IndexedEntryAddr(*(undefined4 *)(this + 0xf0));
-    uStack_a0 = *puVar10;
-    uStack_9c = puVar10[1];
-    uStack_98 = puVar10[2];
-    fStack_94 = (float)puVar10[3] * fStack_b4;
-    FUN_0078d000(6,&fStack_5c,this + 0x238,&uStack_a0,2,0x3f800000);
+    fStack_5c = (float)uStack_80 + this->field_e8;
+    fStack_58 = this->field_ec + uStack_80._4_4_;
+    pfVar11 = (float *)Get_IndexedEntryAddr(this->field_f0);
+    fStack_a0 = *pfVar11;
+    fStack_9c = pfVar11[1];
+    fStack_98 = pfVar11[2];
+    fStack_94 = pfVar11[3] * fStack_b4;
+    FUN_0078d000(6,&fStack_5c,&this->field_238,&fStack_a0,2,0x3f800000);
   }
 LAB_0090d833:
   return;
@@ -6170,119 +6174,119 @@ LAB_0090d833:
 HUDReticle * __thiscall sr::HUDReticle::ctor_dtor(HUDReticle *this,undefined4 param_2)
 
 {
-  HUDElement::ctor_dtor((HUDElement *)this,param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x118) = 0;
-  *(undefined4 *)(this + 0x11c) = 0;
-  *(undefined4 *)(this + 0x130) = 0;
-  *(undefined4 *)(this + 0x134) = 0;
-  *(undefined4 *)(this + 0x13c) = 0;
-  *(undefined4 *)(this + 0x140) = 0;
-  *(undefined4 *)(this + 0x144) = 0;
-  *(undefined4 *)(this + 0x148) = 0;
-  *(undefined4 *)(this + 0x14c) = 0;
-  *(undefined4 *)(this + 0x150) = 0;
-  *(undefined4 *)(this + 0x220) = 0;
-  *(undefined4 *)(this + 0x224) = 0;
-  *(undefined4 *)(this + 0x238) = 0;
-  *(undefined8 *)(this + 0x230) = 0;
-  *(undefined4 *)(this + 0x228) = 0;
-  *(undefined4 *)(this + 0x22c) = 0;
-  *(undefined4 *)(this + 0x100) = 0;
+  HUDElement::ctor_dtor(&this->base,param_2);
+  (this->base).base.vftable = vftable;
+  this->field_118 = 0;
+  this->field_11c = 0;
+  this->field_130 = 0;
+  this->field_134 = 0;
+  this->field_13c = 0;
+  this->field_140 = 0;
+  this->field_144 = 0;
+  this->field_148 = 0;
+  this->field_14c = 0;
+  this->field_150 = 0;
+  this->audio_event_220 = 0;
+  this->audio_event_224 = 0;
+  this->field_238 = 0;
+  this->field_230 = 0.0;
+  this->field_228 = 0;
+  this->field_22c = 0.0;
+  this->field_100 = 0;
   if ((_DAT_0195a160 & 1) == 0) {
     _DAT_0195a160 = _DAT_0195a160 | 1;
-    DAT_0195a150 = 0;
-    DAT_0195a154 = 0;
-    DAT_0195a158 = 0x3f800000;
-    DAT_0195a15c = 0x3f800000;
+    DAT_0195a150 = 0.0;
+    DAT_0195a154 = 0.0;
+    DAT_0195a158 = 1.0;
+    DAT_0195a15c = 1.0;
   }
-  *(undefined4 *)(this + 0x160) = DAT_0195a150;
-  *(undefined4 *)(this + 0x164) = DAT_0195a154;
-  *(undefined4 *)(this + 0x168) = DAT_0195a158;
-  *(undefined4 *)(this + 0x16c) = DAT_0195a15c;
-  *(undefined4 *)(this + 0x1c0) = 0x42000000;
-  *(undefined4 *)(this + 0x1c4) = 0x43000000;
-  *(undefined4 *)(this + 0x1c8) = 0x40c00000;
-  *(undefined4 *)(this + 0x1cc) = 0x40400000;
-  *(undefined4 *)(this + 0x1d0) = 0x420c0000;
-  *(undefined4 *)(this + 0x1d4) = 0x42700000;
-  *(undefined4 *)(this + 0x1d8) = 0x3f800000;
+  this->field_160[0] = DAT_0195a150;
+  this->field_160[1] = DAT_0195a154;
+  this->field_160[2] = DAT_0195a158;
+  this->field_160[3] = DAT_0195a15c;
+  this->field_1c0[0] = 32.0;
+  this->field_1c0[1] = 128.0;
+  this->field_1c0[2] = 6.0;
+  this->field_1c0[3] = 3.0;
+  this->field_1d0[0] = 35.0;
+  this->field_1d0[1] = 60.0;
+  this->field_1d0[2] = 1.0;
   if ((_DAT_019420e0 & 1) == 0) {
     _DAT_019420e0 = _DAT_019420e0 | 1;
-    DAT_019420d0 = 0x3f800000;
-    DAT_019420d4 = 0;
-    DAT_019420d8 = 0;
-    DAT_019420dc = 0x3f800000;
+    DAT_019420d0 = 1.0;
+    DAT_019420d4 = 0.0;
+    DAT_019420d8 = 0.0;
+    DAT_019420dc = 1.0;
   }
-  *(undefined4 *)(this + 0x1e0) = DAT_019420d0;
-  *(undefined4 *)(this + 0x1e4) = DAT_019420d4;
-  *(undefined4 *)(this + 0x1e8) = DAT_019420d8;
-  *(undefined4 *)(this + 0x1ec) = 0;
+  this->field_1e0[0] = DAT_019420d0;
+  this->field_1e0[1] = DAT_019420d4;
+  this->field_1e0[2] = DAT_019420d8;
+  this->field_1e0[3] = 0.0;
   if ((_DAT_019420e0 & 1) == 0) {
     _DAT_019420e0 = _DAT_019420e0 | 1;
-    DAT_019420d0 = 0x3f800000;
-    DAT_019420d4 = 0;
-    DAT_019420d8 = 0;
-    DAT_019420dc = 0x3f800000;
+    DAT_019420d0 = 1.0;
+    DAT_019420d4 = 0.0;
+    DAT_019420d8 = 0.0;
+    DAT_019420dc = 1.0;
   }
-  *(undefined4 *)(this + 0x1f0) = DAT_019420d0;
-  *(undefined4 *)(this + 500) = DAT_019420d4;
-  *(undefined4 *)(this + 0x1f8) = DAT_019420d8;
-  *(undefined4 *)(this + 0x1fc) = DAT_019420dc;
+  this->field_1f0[0] = DAT_019420d0;
+  this->field_1f0[1] = DAT_019420d4;
+  this->field_1f0[2] = DAT_019420d8;
+  this->field_1f0[3] = DAT_019420dc;
   if ((_DAT_019420e0 & 1) == 0) {
     _DAT_019420e0 = _DAT_019420e0 | 1;
-    DAT_019420d0 = 0x3f800000;
-    DAT_019420d4 = 0;
-    DAT_019420d8 = 0;
-    DAT_019420dc = 0x3f800000;
+    DAT_019420d0 = 1.0;
+    DAT_019420d4 = 0.0;
+    DAT_019420d8 = 0.0;
+    DAT_019420dc = 1.0;
   }
-  *(undefined4 *)(this + 0x200) = DAT_019420d0;
-  *(undefined4 *)(this + 0x204) = DAT_019420d4;
-  *(undefined4 *)(this + 0x208) = DAT_019420d8;
-  *(undefined4 *)(this + 0x20c) = 0x3e99999a;
-  *(undefined4 *)(this + 0x170) = 0x40a00000;
-  *(undefined4 *)(this + 0x174) = 0x40800000;
-  *(undefined4 *)(this + 0x178) = 0x40000000;
-  *(undefined4 *)(this + 0x17c) = 0x41a00000;
-  *(undefined4 *)(this + 0x180) = 0x42480000;
-  *(undefined4 *)(this + 0x184) = 0x42960000;
+  this->field_200[0] = DAT_019420d0;
+  this->field_200[1] = DAT_019420d4;
+  this->field_200[2] = DAT_019420d8;
+  this->field_200[3] = 0.3;
+  this->field_170[0] = 5.0;
+  this->field_170[1] = 4.0;
+  this->field_170[2] = 2.0;
+  this->field_170[3] = 20.0;
+  this->field_180 = 50.0;
+  this->field_184 = 75.0;
   if ((_DAT_0195a160 & 1) == 0) {
     _DAT_0195a160 = _DAT_0195a160 | 1;
-    DAT_0195a150 = 0;
-    DAT_0195a154 = 0;
-    DAT_0195a158 = 0x3f800000;
-    DAT_0195a15c = 0x3f800000;
+    DAT_0195a150 = 0.0;
+    DAT_0195a154 = 0.0;
+    DAT_0195a158 = 1.0;
+    DAT_0195a15c = 1.0;
   }
-  *(undefined4 *)(this + 400) = DAT_0195a150;
-  *(undefined4 *)(this + 0x194) = DAT_0195a154;
-  *(undefined4 *)(this + 0x198) = DAT_0195a158;
-  *(undefined4 *)(this + 0x19c) = DAT_0195a15c;
-  this[0x128] = (HUDReticle)0x0;
-  this[0x129] = (HUDReticle)0x0;
+  this->field_190[0] = DAT_0195a150;
+  this->field_190[1] = DAT_0195a154;
+  this->field_190[2] = DAT_0195a158;
+  this->field_190[3] = DAT_0195a15c;
+  this->flag_128 = false;
+  this->flag_129 = false;
   if ((_DAT_0195a160 & 1) == 0) {
     _DAT_0195a160 = _DAT_0195a160 | 1;
-    DAT_0195a150 = 0;
-    DAT_0195a154 = 0;
-    DAT_0195a158 = 0x3f800000;
-    DAT_0195a15c = 0x3f800000;
+    DAT_0195a150 = 0.0;
+    DAT_0195a154 = 0.0;
+    DAT_0195a158 = 1.0;
+    DAT_0195a15c = 1.0;
   }
-  *(undefined4 *)(this + 0x1b0) = DAT_0195a150;
-  *(undefined4 *)(this + 0x1b4) = DAT_0195a154;
-  *(undefined4 *)(this + 0x1b8) = DAT_0195a158;
-  *(undefined4 *)(this + 0x1bc) = 0x3f000000;
-  *(undefined4 *)(this + 0x1a0) = 0x43160000;
-  *(undefined4 *)(this + 0x1a4) = 0x43160000;
+  this->field_1b0[0] = DAT_0195a150;
+  this->field_1b0[1] = DAT_0195a154;
+  this->field_1b0[2] = DAT_0195a158;
+  this->field_1b0[3] = 0.5;
+  this->field_1a0 = 150.0;
+  this->field_1a4 = 150.0;
   if ((_DAT_019420e0 & 1) == 0) {
     _DAT_019420e0 = _DAT_019420e0 | 1;
-    DAT_019420d0 = 0x3f800000;
-    DAT_019420d4 = 0;
-    DAT_019420d8 = 0;
-    DAT_019420dc = 0x3f800000;
+    DAT_019420d0 = 1.0;
+    DAT_019420d4 = 0.0;
+    DAT_019420d8 = 0.0;
+    DAT_019420dc = 1.0;
   }
-  *(undefined4 *)(this + 0x210) = DAT_019420d0;
-  *(undefined4 *)(this + 0x214) = DAT_019420d4;
-  *(undefined4 *)(this + 0x218) = DAT_019420d8;
-  *(undefined4 *)(this + 0x21c) = DAT_019420dc;
+  this->field_210[0] = DAT_019420d0;
+  this->field_210[1] = DAT_019420d4;
+  this->field_210[2] = DAT_019420d8;
+  this->field_210[3] = DAT_019420dc;
   return this;
 }
 
@@ -6314,28 +6318,28 @@ void __thiscall sr::HUDReticle::ctor_dtor(HUDReticle *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -0xe);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.vftable = vftable;
   local_4 = 6;
   Queue_DrainItems(uVar1);
-  (**(code **)(**(int **)(this + 0x100) + 0x1c))();
-  (**(code **)(**(int **)(this + 0x10c) + 0x1c))();
-  (**(code **)(**(int **)(this + 0x110) + 0x1c))();
-  if (*(int *)(this + 0x238) != 0) {
-    LVar2 = InterlockedDecrement((LONG *)(*(int *)(this + 0x238) + -4));
+  (**(code **)(*(int *)this->field_100 + 0x1c))();
+  (**(code **)(*(int *)this->field_10c + 0x1c))();
+  (**(code **)(*(int *)this->field_110 + 0x1c))();
+  if (this->field_238 != 0) {
+    LVar2 = InterlockedDecrement((LONG *)(this->field_238 - 4));
     if (LVar2 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0x238) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(this->field_238 - 4,DAT_011e86d8);
     }
   }
-  if (*(int *)(this + 0x224) != 0) {
-    LVar2 = InterlockedDecrement((LONG *)(*(int *)(this + 0x224) + -4));
+  if (this->audio_event_224 != 0) {
+    LVar2 = InterlockedDecrement((LONG *)(this->audio_event_224 - 4));
     if (LVar2 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0x224) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(this->audio_event_224 - 4,DAT_011e86d8);
     }
   }
-  if (*(int *)(this + 0x220) != 0) {
-    LVar2 = InterlockedDecrement((LONG *)(*(int *)(this + 0x220) + -4));
+  if (this->audio_event_220 != 0) {
+    LVar2 = InterlockedDecrement((LONG *)(this->audio_event_220 - 4));
     if (LVar2 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0x220) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease(this->audio_event_220 - 4,DAT_011e86d8);
     }
   }
   local_4._0_1_ = 2;
@@ -6344,7 +6348,7 @@ void __thiscall sr::HUDReticle::ctor_dtor(HUDReticle *this)
   TableRef_ReleaseEntry();
   Class_ClearPtrArray();
   local_4 = 0xffffffff;
-  HUDElement::ctor_dtor((HUDElement *)this);
+  HUDElement::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -6383,8 +6387,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01957930,0x11,0x1bf,10,&DAT_00f5eeb4);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_0090dd00;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_0090dd00;
   DAT_0195a188 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -6656,25 +6660,25 @@ sr::HUDBinding::vf11(HUDBinding *this,float param_2,float param_3,char param_4)
   int iVar7;
   float10 fVar8;
   
-  if (this[0xc] == (HUDBinding)0x0) {
+  if ((this->base).flag_0c == false) {
     return 0;
   }
-  if (((param_4 == '\0') && (this[0xc1] == (HUDBinding)0x0)) && (this[0xc2] == (HUDBinding)0x0)) {
-    iVar2 = *(int *)(this + 0xb0);
+  if (((param_4 == '\0') && (this->field_c1 == false)) && (this->field_c2 == false)) {
+    iVar2 = this->field_b0;
     dVar1 = *(double *)(DAT_0126deec + 0x30);
-    iVar3 = *(int *)(this + 0xb4);
+    iVar3 = this->field_b4;
     iVar7 = iVar2 * 0x30;
     fVar5 = 6.2831855 / (float)*(int *)(&DAT_011062c0 + iVar7);
-    if (this[0xc3] == (HUDBinding)0x0) {
-      *(float *)(this + 0xc4) = (float)*(double *)(DAT_0126deec + 0x40) + *(float *)(this + 0xc4);
+    if (this->field_c3 == false) {
+      this->field_c4 = (float)*(double *)(DAT_0126deec + 0x40) + this->field_c4;
     }
     else {
-      *(undefined4 *)(this + 0xc4) = 0;
+      this->field_c4 = 0.0;
     }
-    if (((0.0001 < ABS((float)*(double *)(this + 0xb8))) &&
-        (0.1666666716337204 < dVar1 - *(double *)(this + 0xb8))) && (iVar3 == -1)) {
-      *(undefined4 *)(this + 0xb0) = 0;
-      *(undefined8 *)(this + 0xb8) = 0;
+    if (((0.0001 < ABS((float)this->field_b8)) && (0.1666666716337204 < dVar1 - this->field_b8)) &&
+       (iVar3 == -1)) {
+      this->field_b0 = 0;
+      this->field_b8 = 0.0;
       param_2 = 0.0;
       param_3 = 0.0;
     }
@@ -6691,26 +6695,26 @@ sr::HUDBinding::vf11(HUDBinding *this,float param_2,float param_3,char param_4)
       }
       if (iVar7 != iVar3) {
         if (*(int *)((&PTR_DAT_011062c4)[iVar2 * 0xc] + iVar7 * 0x30) != -1) {
-          *(int *)(this + 0xb0) = *(int *)((&PTR_DAT_011062c4)[iVar2 * 0xc] + iVar7 * 0x30);
-          *(undefined8 *)(this + 0xb8) = 0;
-          *(undefined4 *)(this + 0xb4) = 0xffffffff;
+          this->field_b0 = *(int *)((&PTR_DAT_011062c4)[iVar2 * 0xc] + iVar7 * 0x30);
+          this->field_b8 = 0.0;
+          this->field_b4 = -1;
           return 1;
         }
-        *(double *)(this + 0xb8) = dVar1;
-        *(int *)(this + 0xb4) = iVar7;
+        this->field_b8 = dVar1;
+        this->field_b4 = iVar7;
         if (DAT_01279030 != 0) {
           cVar6 = Check_EntryValidFlag();
           if (cVar6 != '\0') {
-            Audio_PostPlayEventName(*(undefined4 *)(this + 0x278),0);
+            Audio_PostPlayEventName(this->field_278,0);
             return 1;
           }
-          Audio_PostPlayEventName(*(undefined4 *)(this + 0x27c),0);
+          Audio_PostPlayEventName(this->field_27c,0);
         }
       }
     }
     else if (-1 < iVar3) {
-      *(double *)(this + 0xb8) = dVar1;
-      *(undefined4 *)(this + 0xb4) = 0xffffffff;
+      this->field_b8 = dVar1;
+      this->field_b4 = -1;
       return 1;
     }
   }
@@ -6816,468 +6820,468 @@ void Ptr_ReleaseField4(void)
 
 // 0090e850  sr::HUDBinding::vf02
 
-void __thiscall sr::HUDBinding::vf02(HUDBinding *this,HUDBinding *param_2,int param_3)
+void __thiscall sr::HUDBinding::vf02(HUDBinding *this,float *param_2,int param_3)
 
 {
   int unaff_EBP;
   int iVar1;
-  HUDBinding **ppHVar2;
-  HUDBinding **ppHStack_140;
+  undefined1 **ppuVar2;
+  undefined1 **ppuStack_140;
   undefined4 uStack_13c;
-  HUDBinding *pHStack_138;
+  undefined1 *puStack_138;
   undefined4 uStack_134;
-  HUDBinding *pHStack_130;
+  undefined1 *puStack_130;
   undefined4 uStack_12c;
-  HUDBinding *pHStack_128;
+  undefined1 *puStack_128;
   undefined4 uStack_124;
-  HUDBinding *pHStack_120;
+  undefined1 *puStack_120;
   undefined4 uStack_11c;
-  HUDBinding *pHStack_118;
+  undefined1 *puStack_118;
   undefined4 uStack_114;
-  HUDBinding *pHStack_110;
+  undefined1 *puStack_110;
   undefined4 uStack_10c;
-  HUDBinding *pHStack_108;
+  undefined1 *puStack_108;
   undefined4 uStack_104;
-  HUDBinding *pHStack_100;
+  undefined1 *puStack_100;
   undefined4 uStack_fc;
-  HUDBinding *pHStack_f8;
+  undefined1 *puStack_f8;
   undefined4 uStack_f4;
-  HUDBinding *pHStack_f0;
+  undefined1 *puStack_f0;
   undefined4 uStack_ec;
-  HUDBinding *pHStack_e8;
+  undefined1 *puStack_e8;
   undefined4 uStack_e4;
-  HUDBinding *pHStack_e0;
+  undefined1 *puStack_e0;
   undefined4 uStack_dc;
-  HUDBinding *pHStack_d8;
+  undefined1 *puStack_d8;
   undefined4 uStack_d4;
-  HUDBinding *pHStack_d0;
+  undefined1 *puStack_d0;
   undefined4 uStack_cc;
-  HUDBinding *pHStack_c8;
+  float *pfStack_c8;
   int iStack_c4;
-  HUDBinding *pHStack_c0;
+  undefined1 **ppuStack_c0;
   int iStack_bc;
-  HUDBinding *pHStack_b8;
+  float **ppfStack_b8;
   int iStack_b4;
-  HUDBinding *pHStack_b0;
+  float **ppfStack_b0;
   int iStack_ac;
   int ****ppppiStack_a8;
   undefined4 uStack_a4;
-  HUDBinding *pHStack_a0;
+  undefined1 *puStack_a0;
   undefined4 uStack_9c;
-  HUDBinding *pHStack_98;
+  float *pfStack_98;
   undefined4 uStack_94;
-  HUDBinding *pHStack_90;
+  float *pfStack_90;
   int iStack_8c;
-  HUDBinding ***pppHStack_88;
+  float ***pppfStack_88;
   undefined4 uStack_84;
-  HUDBinding *pHStack_80;
+  undefined1 *puStack_80;
   undefined4 uStack_7c;
-  HUDBinding *pHStack_78;
+  undefined1 *puStack_78;
   undefined4 uStack_74;
-  HUDBinding *pHStack_70;
+  float *pfStack_70;
   int iStack_6c;
-  HUDBinding **ppHStack_68;
+  float **ppfStack_68;
   undefined4 uStack_64;
-  HUDBinding *pHStack_60;
+  float *pfStack_60;
   int iStack_5c;
-  HUDBinding **ppHStack_58;
+  float **ppfStack_58;
   undefined4 uStack_54;
-  HUDBinding *pHStack_50;
+  float *pfStack_50;
   int iStack_4c;
-  HUDBinding *pHStack_48;
+  float *pfStack_48;
   int iStack_44;
   int *piStack_40;
   undefined4 uStack_3c;
-  HUDBinding *pHStack_38;
+  float *pfStack_38;
   int iStack_34;
   int *piStack_30;
-  undefined4 uStack_2c;
+  float fStack_2c;
   int iStack_20;
-  HUDBinding *pHStack_1c;
+  float *pfStack_1c;
   int iStack_18;
-  HUDBinding *pHStack_14;
+  int *piStack_14;
   int iStack_10;
   
   iStack_10 = param_3;
-  pHStack_14 = param_2;
+  piStack_14 = (int *)param_2;
   iStack_18 = 0x90e864;
   HUDElement::vf02();
   if (*(int *)(param_3 + 0xc) < 1) {
     iStack_10 = 4;
-    pHStack_14 = this + 0xd8;
+    piStack_14 = &this->field_d8;
     iStack_18 = 0x90e880;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     iStack_18 = 8;
-    pHStack_1c = this + 0xdc;
+    pfStack_1c = &this->field_dc;
     iStack_20 = 0x90e892;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     iStack_20 = 8;
-    (**(code **)(*(int *)param_2 + 0x1c))();
-    if (*(int *)(this + 0xf0) == 0) {
+    (**(code **)((int)*param_2 + 0x1c))();
+    if (this->field_f0 == 0) {
       iStack_10 = 0;
     }
     else {
-      iStack_10 = *(int *)(this + 0xf4) - *(int *)(this + 0xf0) >> 2;
+      iStack_10 = (int)(this->field_f4 - this->field_f0) >> 2;
     }
-    uStack_2c = 4;
+    fStack_2c = 5.60519e-45;
     piStack_30 = &iStack_10;
     iStack_34 = 0x90e8d4;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     iVar1 = 0;
     if (0 < iStack_18) {
       do {
         iStack_34 = param_3;
-        pHStack_38 = param_2;
+        pfStack_38 = param_2;
         uStack_3c = 0x90e8f0;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
       } while (iVar1 < iStack_18);
     }
     iStack_34 = 8;
-    pHStack_38 = this + 0xfc;
+    pfStack_38 = &this->field_fc;
     uStack_3c = 0x90e90b;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     iVar1 = 0;
-    if (*(int *)(this + 0x108) == 0) {
+    if (this->field_108 == 0) {
       iStack_20 = 0;
     }
     else {
-      iStack_20 = *(int *)(this + 0x10c) - *(int *)(this + 0x108) >> 2;
+      iStack_20 = (int)(this->field_10c - this->field_108) >> 2;
     }
     uStack_3c = 4;
     piStack_40 = &iStack_20;
     iStack_44 = 0x90e93c;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     if (0 < unaff_EBP) {
       do {
         iStack_44 = param_3;
-        pHStack_48 = param_2;
+        pfStack_48 = param_2;
         iStack_4c = 0x90e953;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
       } while (iVar1 < unaff_EBP);
     }
     iStack_44 = 4;
-    pHStack_48 = (HUDBinding *)((int)register0x00000010 + -0x28);
+    pfStack_48 = (float *)((int)register0x00000010 + -0x28);
     iStack_4c = 0x90e98b;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     iVar1 = 0;
     if (0 < (int)piStack_30) {
       do {
         iStack_4c = param_3;
-        pHStack_50 = param_2;
+        pfStack_50 = param_2;
         uStack_54 = 0x90e9a3;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
       } while (iVar1 < (int)piStack_30);
     }
     iStack_4c = 8;
-    pHStack_50 = this + 0x124;
+    pfStack_50 = &this->field_124;
     uStack_54 = 0x90e9be;
-    (**(code **)(*(int *)param_2 + 0x1c))();
-    if (*(int *)(this + 0x130) == 0) {
-      pHStack_38 = (HUDBinding *)0x0;
+    (**(code **)((int)*param_2 + 0x1c))();
+    if (this->field_130 == 0) {
+      pfStack_38 = (float *)0x0;
     }
     else {
-      pHStack_38 = (HUDBinding *)(*(int *)(this + 0x134) - *(int *)(this + 0x130) >> 2);
+      pfStack_38 = (float *)((int)(this->field_134 - this->field_130) >> 2);
     }
     uStack_54 = 4;
-    ppHStack_58 = &pHStack_38;
+    ppfStack_58 = &pfStack_38;
     iStack_5c = 0x90e9ed;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     iVar1 = 0;
     if (0 < (int)piStack_40) {
       do {
         iStack_5c = param_3;
-        pHStack_60 = param_2;
+        pfStack_60 = param_2;
         uStack_64 = 0x90ea05;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
       } while (iVar1 < (int)piStack_40);
     }
     iStack_5c = 8;
-    pHStack_60 = this + 0x13c;
+    pfStack_60 = &this->field_13c;
     uStack_64 = 0x90ea20;
-    (**(code **)(*(int *)param_2 + 0x1c))();
-    if (*(int *)(this + 0x148) == 0) {
-      pHStack_48 = (HUDBinding *)0x0;
+    (**(code **)((int)*param_2 + 0x1c))();
+    if (this->field_148 == 0) {
+      pfStack_48 = (float *)0x0;
     }
     else {
-      pHStack_48 = (HUDBinding *)(*(int *)(this + 0x14c) - *(int *)(this + 0x148) >> 2);
+      pfStack_48 = (float *)((int)(this->field_14c - this->field_148) >> 2);
     }
     uStack_64 = 4;
-    ppHStack_68 = &pHStack_48;
+    ppfStack_68 = &pfStack_48;
     iStack_6c = 0x90ea4f;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)pHStack_50) {
+    if (0 < (int)pfStack_50) {
       do {
         iStack_6c = param_3;
-        pHStack_70 = param_2;
+        pfStack_70 = param_2;
         uStack_74 = 0x90ea70;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_50);
+      } while (iVar1 < (int)pfStack_50);
     }
     iStack_6c = 4;
-    pHStack_70 = this + 0x154;
+    pfStack_70 = (float *)&this->field_0x154;
     uStack_74 = 0x90ea8b;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     uStack_74 = 8;
-    pHStack_78 = this + 0x158;
+    puStack_78 = &this->field_0x158;
     uStack_7c = 0x90ea9d;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     uStack_7c = 8;
-    pHStack_80 = this + 0x160;
+    puStack_80 = &this->field_0x160;
     uStack_84 = 0x90eaaf;
-    (**(code **)(*(int *)param_2 + 0x1c))();
-    if (*(int *)(this + 0x16c) == 0) {
-      ppHStack_68 = (HUDBinding **)0x0;
+    (**(code **)((int)*param_2 + 0x1c))();
+    if (this->field_16c == 0) {
+      ppfStack_68 = (float **)0x0;
     }
     else {
-      ppHStack_68 = (HUDBinding **)(*(int *)(this + 0x170) - *(int *)(this + 0x16c) >> 2);
+      ppfStack_68 = (float **)((int)(this->field_170 - this->field_16c) >> 2);
     }
     uStack_84 = 4;
-    pppHStack_88 = &ppHStack_68;
+    pppfStack_88 = &ppfStack_68;
     iStack_8c = 0x90eade;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)pHStack_70) {
+    if (0 < (int)pfStack_70) {
       do {
         iStack_8c = param_3;
-        pHStack_90 = param_2;
+        pfStack_90 = param_2;
         uStack_94 = 0x90eaf6;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_70);
+      } while (iVar1 < (int)pfStack_70);
     }
     iStack_8c = 8;
-    pHStack_90 = this + 0x178;
+    pfStack_90 = (float *)&this->field_0x178;
     uStack_94 = 0x90eb11;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     uStack_94 = 8;
-    pHStack_98 = this + 0x180;
+    pfStack_98 = &this->field_180;
     uStack_9c = 0x90eb23;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     uStack_9c = 4;
-    pHStack_a0 = this + 0x188;
+    puStack_a0 = &this->field_0x188;
     uStack_a4 = 0x90eb35;
-    (**(code **)(*(int *)param_2 + 0x1c))();
-    if (*(int *)(this + 400) == 0) {
-      pppHStack_88 = (HUDBinding ***)0x0;
+    (**(code **)((int)*param_2 + 0x1c))();
+    if (this->field_190 == 0) {
+      pppfStack_88 = (float ***)0x0;
     }
     else {
-      pppHStack_88 = (HUDBinding ***)(*(int *)(this + 0x194) - *(int *)(this + 400) >> 2);
+      pppfStack_88 = (float ***)((int)(this->field_194 - this->field_190) >> 2);
     }
     uStack_a4 = 4;
-    ppppiStack_a8 = (int ****)&pppHStack_88;
+    ppppiStack_a8 = (int ****)&pppfStack_88;
     iStack_ac = 0x90eb64;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)pHStack_90) {
+    if (0 < (int)pfStack_90) {
       do {
         iStack_ac = param_3;
-        pHStack_b0 = param_2;
+        ppfStack_b0 = (float **)param_2;
         iStack_b4 = 0x90eb80;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_90);
+      } while (iVar1 < (int)pfStack_90);
     }
-    if (*(int *)(this + 0x1a0) == 0) {
-      pHStack_90 = (HUDBinding *)0x0;
+    if (this->field_1a0 == 0) {
+      pfStack_90 = (float *)0x0;
     }
     else {
-      pHStack_90 = (HUDBinding *)(*(int *)(this + 0x1a4) - *(int *)(this + 0x1a0) >> 2);
+      pfStack_90 = (float *)((int)(this->field_1a4 - this->field_1a0) >> 2);
     }
     iStack_ac = 4;
-    pHStack_b0 = (HUDBinding *)&pHStack_90;
+    ppfStack_b0 = &pfStack_90;
     iStack_b4 = 0x90ebb8;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)pHStack_98) {
+    if (0 < (int)pfStack_98) {
       do {
         iStack_b4 = param_3;
-        pHStack_b8 = param_2;
+        ppfStack_b8 = (float **)param_2;
         iStack_bc = 0x90ebd0;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_98);
+      } while (iVar1 < (int)pfStack_98);
     }
-    if (*(int *)(this + 0x1b0) == 0) {
-      pHStack_98 = (HUDBinding *)0x0;
+    if (this->field_1b0 == 0) {
+      pfStack_98 = (float *)0x0;
     }
     else {
-      pHStack_98 = (HUDBinding *)(*(int *)(this + 0x1b4) - *(int *)(this + 0x1b0) >> 2);
+      pfStack_98 = (float *)((int)(this->field_1b4 - this->field_1b0) >> 2);
     }
     iStack_b4 = 4;
-    pHStack_b8 = (HUDBinding *)&pHStack_98;
+    ppfStack_b8 = &pfStack_98;
     iStack_bc = 0x90ec08;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)pHStack_a0) {
+    if (0 < (int)puStack_a0) {
       do {
         iStack_bc = param_3;
-        pHStack_c0 = param_2;
+        ppuStack_c0 = (undefined1 **)param_2;
         iStack_c4 = 0x90ec20;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_a0);
+      } while (iVar1 < (int)puStack_a0);
     }
-    if (*(int *)(this + 0x1c0) == 0) {
-      pHStack_a0 = (HUDBinding *)0x0;
+    if (this->field_1c0 == 0) {
+      puStack_a0 = (undefined1 *)0x0;
     }
     else {
-      pHStack_a0 = (HUDBinding *)(*(int *)(this + 0x1c4) - *(int *)(this + 0x1c0) >> 2);
+      puStack_a0 = (undefined1 *)((int)(this->field_1c4 - this->field_1c0) >> 2);
     }
     iStack_bc = 4;
-    pHStack_c0 = (HUDBinding *)&pHStack_a0;
+    ppuStack_c0 = &puStack_a0;
     iStack_c4 = 0x90ec58;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     iVar1 = 0;
     if (0 < (int)ppppiStack_a8) {
       do {
         iStack_c4 = param_3;
-        pHStack_c8 = param_2;
+        pfStack_c8 = param_2;
         uStack_cc = 0x90ec70;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
       } while (iVar1 < (int)ppppiStack_a8);
     }
     iStack_c4 = 4;
-    pHStack_c8 = this + 0x1cc;
+    pfStack_c8 = (float *)&this->field_0x1cc;
     uStack_cc = 0x90ec8b;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     uStack_cc = 4;
-    pHStack_d0 = this + 0x1d0;
+    puStack_d0 = &this->field_0x1d0;
     uStack_d4 = 0x90ec9d;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     uStack_d4 = 4;
-    pHStack_d8 = this + 0x1d4;
+    puStack_d8 = &this->field_0x1d4;
     uStack_dc = 0x90ecaf;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     uStack_dc = 4;
-    pHStack_e0 = this + 0x1d8;
+    puStack_e0 = &this->field_0x1d8;
     uStack_e4 = 0x90ecc1;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     uStack_e4 = 4;
-    pHStack_e8 = this + 0x1dc;
+    puStack_e8 = &this->field_0x1dc;
     uStack_ec = 0x90ecd3;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     uStack_ec = 4;
-    pHStack_f0 = this + 0x1e0;
+    puStack_f0 = &this->field_0x1e0;
     uStack_f4 = 0x90ece5;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     uStack_f4 = 4;
-    pHStack_f8 = this + 0x1e4;
+    puStack_f8 = &this->field_0x1e4;
     uStack_fc = 0x90ecf7;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     uStack_fc = 4;
-    pHStack_100 = this + 0x1e8;
+    puStack_100 = &this->field_0x1e8;
     uStack_104 = 0x90ed09;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     uStack_104 = 4;
-    pHStack_108 = this + 0x1ec;
+    puStack_108 = &this->field_0x1ec;
     uStack_10c = 0x90ed1b;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     uStack_10c = 8;
-    pHStack_110 = this + 0x1f0;
+    puStack_110 = &this->field_0x1f0;
     uStack_114 = 0x90ed2d;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     uStack_114 = 8;
-    pHStack_118 = this + 0x1f8;
+    puStack_118 = &this->field_0x1f8;
     uStack_11c = 0x90ed3f;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     uStack_11c = 8;
-    pHStack_120 = this + 0x200;
+    puStack_120 = &this->field_0x200;
     uStack_124 = 0x90ed51;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     uStack_124 = 8;
-    pHStack_128 = this + 0x208;
+    puStack_128 = &this->field_0x208;
     uStack_12c = 0x90ed63;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     uStack_12c = 4;
-    pHStack_130 = this + 0x210;
+    puStack_130 = &this->field_0x210;
     uStack_134 = 0x90ed75;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    (**(code **)((int)*param_2 + 0x1c))();
     uStack_134 = 4;
-    pHStack_138 = this + 0x214;
+    puStack_138 = &this->field_0x214;
     uStack_13c = 0x90ed87;
-    (**(code **)(*(int *)param_2 + 0x1c))();
-    if (*(int *)(this + 0x21c) == 0) {
-      pHStack_120 = (HUDBinding *)0x0;
+    (**(code **)((int)*param_2 + 0x1c))();
+    if (this->field_21c == 0) {
+      puStack_120 = (undefined1 *)0x0;
     }
     else {
-      pHStack_120 = (HUDBinding *)(*(int *)(this + 0x220) - *(int *)(this + 0x21c) >> 2);
+      puStack_120 = (undefined1 *)((int)(this->field_220 - this->field_21c) >> 2);
     }
     uStack_13c = 4;
-    ppHStack_140 = &pHStack_120;
-    (**(code **)(*(int *)param_2 + 0x1c))();
+    ppuStack_140 = &puStack_120;
+    (**(code **)((int)*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)pHStack_128) {
+    if (0 < (int)puStack_128) {
       do {
         Serialize_WriteRange(param_2,param_3);
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_128);
+      } while (iVar1 < (int)puStack_128);
     }
-    if (*(int *)(this + 0x22c) == 0) {
-      pHStack_128 = (HUDBinding *)0x0;
+    if (this->field_22c == 0) {
+      puStack_128 = (undefined1 *)0x0;
     }
     else {
-      pHStack_128 = (HUDBinding *)(*(int *)(this + 0x230) - *(int *)(this + 0x22c) >> 2);
+      puStack_128 = (undefined1 *)((int)(this->field_230 - this->field_22c) >> 2);
     }
-    ppHVar2 = &pHStack_128;
-    (**(code **)(*(int *)param_2 + 0x1c))(ppHVar2,4);
+    ppuVar2 = &puStack_128;
+    (**(code **)((int)*param_2 + 0x1c))(ppuVar2,4);
     iVar1 = 0;
-    if (0 < (int)pHStack_130) {
+    if (0 < (int)puStack_130) {
       do {
         Serialize_WriteRange(param_2,param_3);
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_130);
+      } while (iVar1 < (int)puStack_130);
     }
-    if (*(int *)(this + 0x23c) == 0) {
-      pHStack_130 = (HUDBinding *)0x0;
+    if (this->field_23c == 0) {
+      puStack_130 = (undefined1 *)0x0;
     }
     else {
-      pHStack_130 = (HUDBinding *)(*(int *)(this + 0x240) - *(int *)(this + 0x23c) >> 2);
+      puStack_130 = (undefined1 *)((int)(this->field_240 - this->field_23c) >> 2);
     }
-    (**(code **)(*(int *)param_2 + 0x1c))(&pHStack_130,4);
+    (**(code **)((int)*param_2 + 0x1c))(&puStack_130,4);
     iVar1 = 0;
-    if (0 < (int)pHStack_138) {
+    if (0 < (int)puStack_138) {
       do {
         Serialize_WriteRange(param_2,param_3);
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_138);
+      } while (iVar1 < (int)puStack_138);
     }
-    (**(code **)(*(int *)param_2 + 0x1c))(this + 0x248,8);
-    if (*(int *)(this + 0x254) == 0) {
-      ppHStack_140 = (HUDBinding **)0x0;
+    (**(code **)((int)*param_2 + 0x1c))(&this->field_248,8);
+    if (this->field_254 == 0) {
+      ppuStack_140 = (undefined1 **)0x0;
     }
     else {
-      ppHStack_140 = (HUDBinding **)(*(int *)(this + 600) - *(int *)(this + 0x254) >> 2);
+      ppuStack_140 = (undefined1 **)((int)(this->field_258 - this->field_254) >> 2);
     }
-    (**(code **)(*(int *)param_2 + 0x1c))(&ppHStack_140,4);
+    (**(code **)((int)*param_2 + 0x1c))(&ppuStack_140,4);
     iVar1 = 0;
-    if (0 < (int)ppHVar2) {
+    if (0 < (int)ppuVar2) {
       do {
         Serialize_WriteRange(param_2,param_3);
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)ppHVar2);
+      } while (iVar1 < (int)ppuVar2);
     }
-    (**(code **)(*(int *)param_2 + 0x1c))(this + 0x260,8);
-    (**(code **)(*(int *)param_2 + 0x1c))(this + 0x268,4);
-    (**(code **)(*(int *)param_2 + 0x1c))(this + 0x26c,4);
-    Archive_WriteWString(param_2,this + 0x270);
-    Archive_WriteWString(param_2,this + 0x274);
-    Archive_WriteWString(param_2,this + 0x278);
-    Archive_WriteWString(param_2,this + 0x27c);
-    Archive_WriteWString(param_2,this + 0x280);
-    Archive_WriteWString(param_2,this + 0x284);
-    Archive_WriteWString(param_2,this + 0x288);
-    (**(code **)(*(int *)param_2 + 0x1c))(this + 0x290,8);
-    (**(code **)(*(int *)param_2 + 0x1c))(this + 0x298,8);
-    (**(code **)(*(int *)param_2 + 0x1c))(this + 0x2a0,0x10);
-    (**(code **)(*(int *)param_2 + 0x1c))(this + 0x2b0,0x10);
-    (**(code **)(*(int *)param_2 + 0x1c))(this + 0x2c0,0x10);
+    (**(code **)((int)*param_2 + 0x1c))(&this->field_260,8);
+    (**(code **)((int)*param_2 + 0x1c))(&this->field_268,4);
+    (**(code **)((int)*param_2 + 0x1c))(&this->field_26c,4);
+    Archive_WriteWString(param_2,&this->field_270);
+    Archive_WriteWString(param_2,&this->field_274);
+    Archive_WriteWString(param_2,&this->field_278);
+    Archive_WriteWString(param_2,&this->field_27c);
+    Archive_WriteWString(param_2,&this->field_280);
+    Archive_WriteWString(param_2,&this->field_284);
+    Archive_WriteWString(param_2,&this->field_288);
+    (**(code **)((int)*param_2 + 0x1c))(&this->field_290,8);
+    (**(code **)((int)*param_2 + 0x1c))(&this->field_298,8);
+    (**(code **)((int)*param_2 + 0x1c))(&this->field_2a0,0x10);
+    (**(code **)((int)*param_2 + 0x1c))(&this->field_2b0,0x10);
+    (**(code **)((int)*param_2 + 0x1c))(&this->field_2c0,0x10);
   }
   return;
 }
@@ -7294,7 +7298,7 @@ undefined4 __thiscall sr::HUDBinding::vf13(HUDBinding *this,int param_2)
   int iVar3;
   undefined4 uVar4;
   
-  if ((this[0xc] == (HUDBinding)0x0) || (*(char *)(*(int *)(this + 0x18) + 0x58) == '\0')) {
+  if (((this->base).flag_0c == false) || (*(char *)((int)(this->base).owner + 0x58) == '\0')) {
     return 0;
   }
   Table_LookupByHandle_C();
@@ -7305,7 +7309,7 @@ undefined4 __thiscall sr::HUDBinding::vf13(HUDBinding *this,int param_2)
   default:
     return 0;
   case 0x13:
-    if ((*(int *)(this + 0xb4) != -1) && (*(int *)(this + 0xb0) != 0)) {
+    if ((this->field_b4 != -1) && (this->field_b0 != 0)) {
       return 0;
     }
     break;
@@ -7355,7 +7359,7 @@ undefined4 __thiscall sr::HUDBinding::vf13(HUDBinding *this,int param_2)
       }
       uVar4 = 2;
     }
-    if (*(int *)(this + 0xb4) == -1) {
+    if (this->field_b4 == -1) {
       Wrap_Fwd_00721990(uVar4,0xffffffff,0xffffffff,0xffffffff);
     }
     else {
@@ -7368,30 +7372,30 @@ undefined4 __thiscall sr::HUDBinding::vf13(HUDBinding *this,int param_2)
     Obj_UpdateAllowFlag(0);
     break;
   case 0x51:
-    iVar3 = *(int *)(this + 0xb4);
+    iVar3 = this->field_b4;
     if (iVar3 == -1) {
-      if (*(int *)(this + 0xb0) == 0) {
+      if (this->field_b0 == 0) {
         piVar2 = (int *)Handle_ResolveSlotE();
         (**(code **)(*piVar2 + 0x48))(0x4f,0,0,2,0,0);
         goto code_r0x0090f0a0;
       }
-      *(undefined4 *)(this + 0xb0) = 0;
+      this->field_b0 = 0;
     }
     else {
-      if (*(int *)(this + 0xb0) == 0) {
+      if (this->field_b0 == 0) {
         iVar3 = iVar3 + 1;
       }
       else {
-        iVar3 = *(int *)((&PTR_DAT_011062c4)[*(int *)(this + 0xb0) * 0xc] + iVar3 * 0x30);
+        iVar3 = *(int *)((&PTR_DAT_011062c4)[this->field_b0 * 0xc] + iVar3 * 0x30);
         if (iVar3 == -1) goto code_r0x0090f0a0;
       }
-      *(undefined4 *)(this + 0xb4) = 0xffffffff;
-      *(int *)(this + 0xb0) = iVar3;
+      this->field_b4 = -1;
+      this->field_b0 = iVar3;
     }
-    *(undefined8 *)(this + 0xb8) = 0;
+    this->field_b8 = 0.0;
 code_r0x0090f0a0:
-    *(undefined4 *)(this + 0xd0) = 0xc0000000;
-    *(undefined4 *)(this + 0xd4) = 0xc0000000;
+    this->field_d0 = -2.0;
+    this->field_d4 = -2.0;
     return 1;
   }
   return 1;
@@ -7405,7 +7409,7 @@ undefined4 __thiscall
 sr::HUDBinding::vf12(HUDBinding *this,float param_2,float param_3,char param_4)
 
 {
-  undefined8 uVar1;
+  double dVar1;
   int iVar2;
   undefined *puVar3;
   float fVar4;
@@ -7414,29 +7418,28 @@ sr::HUDBinding::vf12(HUDBinding *this,float param_2,float param_3,char param_4)
   int iVar7;
   float10 fVar8;
   float fVar9;
-  undefined4 uVar10;
+  void *pvVar10;
   
-  if ((this[0xc] == (HUDBinding)0x0) || (param_4 == '\0')) {
+  if (((this->base).flag_0c == false) || (param_4 == '\0')) {
     return 0;
   }
-  iVar7 = *(int *)(this + 0xb0);
-  uVar1 = *(undefined8 *)(DAT_0126deec + 0x30);
-  iVar2 = *(int *)(this + 0xb4);
+  iVar7 = this->field_b0;
+  dVar1 = *(double *)(DAT_0126deec + 0x30);
+  iVar2 = this->field_b4;
   iVar6 = iVar7 * 0x30;
   fVar4 = 6.2831855 / (float)*(int *)(&DAT_011062c0 + iVar6);
-  if (this[0xc3] == (HUDBinding)0x0) {
-    fVar9 = (float)*(double *)(DAT_0126deec + 0x40) + *(float *)(this + 0xc4);
+  if (this->field_c3 == false) {
+    fVar9 = (float)*(double *)(DAT_0126deec + 0x40) + this->field_c4;
   }
   else {
     fVar9 = 0.0;
   }
-  *(float *)(this + 0xc4) = fVar9;
-  if ((0.05 < ABS(*(float *)(this + 0xd0) - param_2)) ||
-     (0.05 < ABS(*(float *)(this + 0xd4) - param_3))) {
-    *(float *)(this + 0xd0) = param_2;
-    this[0xc1] = (HUDBinding)0x0;
-    this[0xc2] = (HUDBinding)0x0;
-    *(float *)(this + 0xd4) = param_3;
+  this->field_c4 = fVar9;
+  if ((0.05 < ABS(this->field_d0 - param_2)) || (0.05 < ABS(this->field_d4 - param_3))) {
+    this->field_d0 = param_2;
+    this->field_c1 = false;
+    this->field_c2 = false;
+    this->field_d4 = param_3;
     if ((0.1 < ABS(param_2)) || (0.1 < ABS(param_3))) {
       Table_LookupByHandle_C();
       Handle_ResolveSlotE();
@@ -7452,48 +7455,47 @@ sr::HUDBinding::vf12(HUDBinding *this,float param_2,float param_3,char param_4)
         iVar6 = iVar6 + 1;
       }
       if (((iVar6 != iVar2) &&
-          (iVar7 = *(int *)((&PTR_DAT_011062c4)[iVar7 * 0xc] + iVar6 * 0x30),
-          *(int *)(this + 0xb4) = iVar6, iVar7 == -1)) &&
-         (*(undefined8 *)(this + 0xb8) = uVar1, DAT_01279030 != 0)) {
+          (iVar7 = *(int *)((&PTR_DAT_011062c4)[iVar7 * 0xc] + iVar6 * 0x30), this->field_b4 = iVar6
+          , iVar7 == -1)) && (this->field_b8 = dVar1, DAT_01279030 != 0)) {
         cVar5 = Check_EntryValidFlag();
         if (cVar5 == '\0') {
-          uVar10 = *(undefined4 *)(this + 0x27c);
+          pvVar10 = this->field_27c;
         }
         else {
-          uVar10 = *(undefined4 *)(this + 0x278);
+          pvVar10 = this->field_278;
         }
-        Audio_PostPlayEventName(uVar10,0);
+        Audio_PostPlayEventName(pvVar10,0);
       }
     }
     else if (-1 < iVar2) {
-      *(undefined8 *)(this + 0xb8) = uVar1;
-      *(undefined4 *)(this + 0xb4) = 0xffffffff;
+      this->field_b8 = dVar1;
+      this->field_b4 = -1;
     }
-    if (*(int *)(this + 0xb4) != -1) {
-      if (*(int *)(this + 0xb0) == 0) {
-        *(int *)(this + 0xb4) = *(int *)(PTR_DAT_011062c4 + *(int *)(this + 0xb4) * 0x30) + -1;
+    if (this->field_b4 != -1) {
+      if (this->field_b0 == 0) {
+        this->field_b4 = *(int *)(PTR_DAT_011062c4 + this->field_b4 * 0x30) + -1;
       }
       else {
         Table_LookupByHandle_C();
-        puVar3 = (&PTR_DAT_011062c4)[*(int *)(this + 0xb0) * 0xc];
-        iVar7 = *(int *)(this + 0xb4) * 0x30;
+        puVar3 = (&PTR_DAT_011062c4)[this->field_b0 * 0xc];
+        iVar7 = this->field_b4 * 0x30;
         if (*(int *)(puVar3 + iVar7) != -1) {
-          *(int *)(this + 0xb0) = *(int *)(puVar3 + iVar7);
-          *(undefined8 *)(this + 0xb8) = 0;
-          *(undefined4 *)(this + 0xb4) = 0xffffffff;
+          this->field_b0 = *(int *)(puVar3 + iVar7);
+          this->field_b8 = 0.0;
+          this->field_b4 = -1;
           return 1;
         }
-        if (*(int *)(this + 0xb0) == 1) {
+        if (this->field_b0 == 1) {
           if (*(int *)(puVar3 + iVar7 + 0x20) == -1) {
             if (*(int *)(puVar3 + iVar7 + 0x28) != -1) {
-              this[0xc1] = (HUDBinding)0x1;
+              this->field_c1 = true;
               return 0xffffff01;
             }
           }
           else {
             cVar5 = Getter_GetByteAtOffset(*(int *)(puVar3 + iVar7 + 0x20));
             if (cVar5 != '\0') {
-              this[0xc1] = (HUDBinding)0x1;
+              this->field_c1 = true;
               return 1;
             }
           }
@@ -7501,7 +7503,7 @@ sr::HUDBinding::vf12(HUDBinding *this,float param_2,float param_3,char param_4)
         else {
           cVar5 = FUN_0077d060(*(undefined4 *)(puVar3 + iVar7 + 0x24));
           if (cVar5 != '\0') {
-            this[0xc2] = (HUDBinding)0x1;
+            this->field_c2 = true;
             return 1;
           }
         }
@@ -8260,206 +8262,206 @@ void __thiscall sr::HUDBinding::ctor_dtor(HUDBinding *this)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -0xe);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.vftable = vftable;
   local_4 = 0x15;
   for (uVar4 = 0;
-      (iVar1 = *(int *)(this + 0xf0), iVar1 != 0 &&
-      (uVar4 < (uint)(*(int *)(this + 0xf4) - iVar1 >> 2))); uVar4 = uVar4 + 1) {
+      (iVar1 = this->field_f0, iVar1 != 0 && (uVar4 < (uint)((int)(this->field_f4 - iVar1) >> 2)));
+      uVar4 = uVar4 + 1) {
     (**(code **)(**(int **)(iVar1 + uVar4 * 4) + 0x1c))();
   }
   for (uVar4 = 0;
-      (iVar1 = *(int *)(this + 0x108), iVar1 != 0 &&
-      (uVar4 < (uint)(*(int *)(this + 0x10c) - iVar1 >> 2))); uVar4 = uVar4 + 1) {
+      (iVar1 = this->field_108, iVar1 != 0 && (uVar4 < (uint)((int)(this->field_10c - iVar1) >> 2)))
+      ; uVar4 = uVar4 + 1) {
     (**(code **)(**(int **)(iVar1 + uVar4 * 4) + 0x1c))();
   }
   for (uVar4 = 0;
-      (iVar1 = *(int *)(this + 0x118), iVar1 != 0 &&
-      (uVar4 < (uint)(*(int *)(this + 0x11c) - iVar1 >> 2))); uVar4 = uVar4 + 1) {
+      (iVar1 = this->field_118, iVar1 != 0 && (uVar4 < (uint)((int)(this->field_11c - iVar1) >> 2)))
+      ; uVar4 = uVar4 + 1) {
     (**(code **)(**(int **)(iVar1 + uVar4 * 4) + 0x1c))();
   }
   for (uVar4 = 0;
-      (iVar1 = *(int *)(this + 0x130), iVar1 != 0 &&
-      (uVar4 < (uint)(*(int *)(this + 0x134) - iVar1 >> 2))); uVar4 = uVar4 + 1) {
+      (iVar1 = this->field_130, iVar1 != 0 && (uVar4 < (uint)((int)(this->field_134 - iVar1) >> 2)))
+      ; uVar4 = uVar4 + 1) {
     (**(code **)(**(int **)(iVar1 + uVar4 * 4) + 0x1c))(uVar2);
   }
   for (uVar2 = 0;
-      (iVar1 = *(int *)(this + 0x148), iVar1 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x14c) - iVar1 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar1 = this->field_148, iVar1 != 0 && (uVar2 < (uint)((int)(this->field_14c - iVar1) >> 2)))
+      ; uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar1 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar1 = *(int *)(this + 0x16c), iVar1 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x170) - iVar1 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar1 = this->field_16c, iVar1 != 0 && (uVar2 < (uint)((int)(this->field_170 - iVar1) >> 2)))
+      ; uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar1 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar1 = *(int *)(this + 400), iVar1 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x194) - iVar1 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar1 = this->field_190, iVar1 != 0 && (uVar2 < (uint)((int)(this->field_194 - iVar1) >> 2)))
+      ; uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar1 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar1 = *(int *)(this + 0x1a0), iVar1 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x1a4) - iVar1 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar1 = this->field_1a0, iVar1 != 0 && (uVar2 < (uint)((int)(this->field_1a4 - iVar1) >> 2)))
+      ; uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar1 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar1 = *(int *)(this + 0x1b0), iVar1 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x1b4) - iVar1 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar1 = this->field_1b0, iVar1 != 0 && (uVar2 < (uint)((int)(this->field_1b4 - iVar1) >> 2)))
+      ; uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar1 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar1 = *(int *)(this + 0x1c0), iVar1 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x1c4) - iVar1 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar1 = this->field_1c0, iVar1 != 0 && (uVar2 < (uint)((int)(this->field_1c4 - iVar1) >> 2)))
+      ; uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar1 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar1 = *(int *)(this + 0x21c), iVar1 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x220) - iVar1 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar1 = this->field_21c, iVar1 != 0 && (uVar2 < (uint)((int)(this->field_220 - iVar1) >> 2)))
+      ; uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar1 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar1 = *(int *)(this + 0x22c), iVar1 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x230) - iVar1 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar1 = this->field_22c, iVar1 != 0 && (uVar2 < (uint)((int)(this->field_230 - iVar1) >> 2)))
+      ; uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar1 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar1 = *(int *)(this + 0x23c), iVar1 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x240) - iVar1 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar1 = this->field_23c, iVar1 != 0 && (uVar2 < (uint)((int)(this->field_240 - iVar1) >> 2)))
+      ; uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar1 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar1 = *(int *)(this + 0x254), iVar1 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 600) - iVar1 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar1 = this->field_254, iVar1 != 0 && (uVar2 < (uint)((int)(this->field_258 - iVar1) >> 2)))
+      ; uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar1 + uVar2 * 4) + 0x1c))();
   }
-  if (*(int *)(this + 0x288) != 0) {
-    LVar3 = InterlockedDecrement((LONG *)(*(int *)(this + 0x288) + -4));
+  if (this->field_288 != (void *)0x0) {
+    LVar3 = InterlockedDecrement((LONG *)((int)this->field_288 + -4));
     if (LVar3 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0x288) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)this->field_288 + -4,DAT_011e86d8);
     }
   }
-  if (*(int *)(this + 0x284) != 0) {
-    LVar3 = InterlockedDecrement((LONG *)(*(int *)(this + 0x284) + -4));
+  if (this->field_284 != (void *)0x0) {
+    LVar3 = InterlockedDecrement((LONG *)((int)this->field_284 + -4));
     if (LVar3 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0x284) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)this->field_284 + -4,DAT_011e86d8);
     }
   }
-  if (*(int *)(this + 0x280) != 0) {
-    LVar3 = InterlockedDecrement((LONG *)(*(int *)(this + 0x280) + -4));
+  if (this->field_280 != (void *)0x0) {
+    LVar3 = InterlockedDecrement((LONG *)((int)this->field_280 + -4));
     if (LVar3 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0x280) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)this->field_280 + -4,DAT_011e86d8);
     }
   }
-  if (*(int *)(this + 0x27c) != 0) {
-    LVar3 = InterlockedDecrement((LONG *)(*(int *)(this + 0x27c) + -4));
+  if (this->field_27c != (void *)0x0) {
+    LVar3 = InterlockedDecrement((LONG *)((int)this->field_27c + -4));
     if (LVar3 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0x27c) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)this->field_27c + -4,DAT_011e86d8);
     }
   }
-  if (*(int *)(this + 0x278) != 0) {
-    LVar3 = InterlockedDecrement((LONG *)(*(int *)(this + 0x278) + -4));
+  if (this->field_278 != (void *)0x0) {
+    LVar3 = InterlockedDecrement((LONG *)((int)this->field_278 + -4));
     if (LVar3 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0x278) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)this->field_278 + -4,DAT_011e86d8);
     }
   }
-  if (*(int *)(this + 0x274) != 0) {
-    LVar3 = InterlockedDecrement((LONG *)(*(int *)(this + 0x274) + -4));
+  if (this->field_274 != (void *)0x0) {
+    LVar3 = InterlockedDecrement((LONG *)((int)this->field_274 + -4));
     if (LVar3 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0x274) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)this->field_274 + -4,DAT_011e86d8);
     }
   }
-  if (*(int *)(this + 0x270) != 0) {
-    LVar3 = InterlockedDecrement((LONG *)(*(int *)(this + 0x270) + -4));
+  if (this->field_270 != (void *)0x0) {
+    LVar3 = InterlockedDecrement((LONG *)((int)this->field_270 + -4));
     if (LVar3 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0x270) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)this->field_270 + -4,DAT_011e86d8);
     }
   }
-  if (*(int *)(this + 0x254) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x254),DAT_011e86d8);
+  if (this->field_254 != 0) {
+    Mem_FreeOrRelease(this->field_254,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x254) = 0;
-  *(undefined4 *)(this + 600) = 0;
-  *(undefined4 *)(this + 0x25c) = 0;
-  if (*(int *)(this + 0x23c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x23c),DAT_011e86d8);
+  this->field_254 = 0;
+  this->field_258 = 0;
+  this->field_25c = 0;
+  if (this->field_23c != 0) {
+    Mem_FreeOrRelease(this->field_23c,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x23c) = 0;
-  *(undefined4 *)(this + 0x240) = 0;
-  *(undefined4 *)(this + 0x244) = 0;
-  if (*(int *)(this + 0x22c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x22c),DAT_011e86d8);
+  this->field_23c = 0;
+  this->field_240 = 0;
+  this->field_244 = 0;
+  if (this->field_22c != 0) {
+    Mem_FreeOrRelease(this->field_22c,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x22c) = 0;
-  *(undefined4 *)(this + 0x230) = 0;
-  *(undefined4 *)(this + 0x234) = 0;
-  if (*(int *)(this + 0x21c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x21c),DAT_011e86d8);
+  this->field_22c = 0;
+  this->field_230 = 0;
+  this->field_234 = 0;
+  if (this->field_21c != 0) {
+    Mem_FreeOrRelease(this->field_21c,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x21c) = 0;
-  *(undefined4 *)(this + 0x220) = 0;
-  *(undefined4 *)(this + 0x224) = 0;
-  if (*(int *)(this + 0x1c0) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x1c0),DAT_011e86d8);
+  this->field_21c = 0;
+  this->field_220 = 0;
+  this->field_224 = 0;
+  if (this->field_1c0 != 0) {
+    Mem_FreeOrRelease(this->field_1c0,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x1c0) = 0;
-  *(undefined4 *)(this + 0x1c4) = 0;
-  *(undefined4 *)(this + 0x1c8) = 0;
-  if (*(int *)(this + 0x1b0) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x1b0),DAT_011e86d8);
+  this->field_1c0 = 0;
+  this->field_1c4 = 0;
+  this->field_1c8 = 0;
+  if (this->field_1b0 != 0) {
+    Mem_FreeOrRelease(this->field_1b0,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x1b0) = 0;
-  *(undefined4 *)(this + 0x1b4) = 0;
-  *(undefined4 *)(this + 0x1b8) = 0;
-  if (*(int *)(this + 0x1a0) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x1a0),DAT_011e86d8);
+  this->field_1b0 = 0;
+  this->field_1b4 = 0;
+  this->field_1b8 = 0;
+  if (this->field_1a0 != 0) {
+    Mem_FreeOrRelease(this->field_1a0,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x1a0) = 0;
-  *(undefined4 *)(this + 0x1a4) = 0;
-  *(undefined4 *)(this + 0x1a8) = 0;
-  if (*(int *)(this + 400) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 400),DAT_011e86d8);
+  this->field_1a0 = 0;
+  this->field_1a4 = 0;
+  this->field_1a8 = 0;
+  if (this->field_190 != 0) {
+    Mem_FreeOrRelease(this->field_190,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 400) = 0;
-  *(undefined4 *)(this + 0x194) = 0;
-  *(undefined4 *)(this + 0x198) = 0;
-  if (*(int *)(this + 0x16c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x16c),DAT_011e86d8);
+  this->field_190 = 0;
+  this->field_194 = 0;
+  this->field_198 = 0;
+  if (this->field_16c != 0) {
+    Mem_FreeOrRelease(this->field_16c,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x16c) = 0;
-  *(undefined4 *)(this + 0x170) = 0;
-  *(undefined4 *)(this + 0x174) = 0;
-  if (*(int *)(this + 0x148) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x148),DAT_011e86d8);
+  this->field_16c = 0;
+  this->field_170 = 0;
+  this->field_174 = 0;
+  if (this->field_148 != 0) {
+    Mem_FreeOrRelease(this->field_148,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x148) = 0;
-  *(undefined4 *)(this + 0x14c) = 0;
-  *(undefined4 *)(this + 0x150) = 0;
-  if (*(int *)(this + 0x130) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x130),DAT_011e86d8);
+  this->field_148 = 0;
+  this->field_14c = 0;
+  this->field_150 = 0;
+  if (this->field_130 != 0) {
+    Mem_FreeOrRelease(this->field_130,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x130) = 0;
-  *(undefined4 *)(this + 0x134) = 0;
-  *(undefined4 *)(this + 0x138) = 0;
-  if (*(int *)(this + 0x118) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x118),DAT_011e86d8);
+  this->field_130 = 0;
+  this->field_134 = 0;
+  this->field_138 = 0;
+  if (this->field_118 != 0) {
+    Mem_FreeOrRelease(this->field_118,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x118) = 0;
-  *(undefined4 *)(this + 0x11c) = 0;
-  *(undefined4 *)(this + 0x120) = 0;
-  if (*(int *)(this + 0x108) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x108),DAT_011e86d8);
+  this->field_118 = 0;
+  this->field_11c = 0;
+  this->field_120 = 0;
+  if (this->field_108 != 0) {
+    Mem_FreeOrRelease(this->field_108,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x108) = 0;
-  *(undefined4 *)(this + 0x10c) = 0;
-  *(undefined4 *)(this + 0x110) = 0;
-  if (*(int *)(this + 0xf0) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0xf0),DAT_011e86d8);
+  this->field_108 = 0;
+  this->field_10c = 0;
+  this->field_110 = 0;
+  if (this->field_f0 != 0) {
+    Mem_FreeOrRelease(this->field_f0,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0xf0) = 0;
-  *(undefined4 *)(this + 0xf4) = 0;
-  *(undefined4 *)(this + 0xf8) = 0;
+  this->field_f0 = 0;
+  this->field_f4 = 0;
+  this->field_f8 = 0;
   local_4 = 0xffffffff;
-  HUDElement::ctor_dtor((HUDElement *)this);
+  HUDElement::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -8468,10 +8470,10 @@ void __thiscall sr::HUDBinding::ctor_dtor(HUDBinding *this)
 
 // 00911660  sr::HUDBinding::vf16
 
-undefined4 __thiscall sr::HUDBinding::vf16(HUDBinding *this)
+int __thiscall sr::HUDBinding::vf16(HUDBinding *this)
 
 {
-  return *(undefined4 *)(this + 0xd8);
+  return this->field_d8;
 }
 
 
@@ -8512,8 +8514,7 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
   int local_6644;
   undefined4 local_6640;
   undefined4 local_663c;
-  undefined **local_6638;
-  void *local_6634;
+  ParamErrorBase local_6638 [12];
   uint local_1c;
   ParamErrorBase *pPStack_18;
   void *local_14;
@@ -8524,39 +8525,39 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
   puStack_10 = &LAB_00e67b52;
   local_14 = ExceptionList;
   local_1c = DAT_01106d90 ^ (uint)&local_6674;
-  uVar1 = DAT_01106d90 ^ (int)register0x00000010 - 0x6680U;
+  uVar1 = DAT_01106d90 ^ (uint)&local_6638[-1].field_0x802;
   ExceptionList = &local_14;
-  this[0xc0] = (ParamErrorBase)0x1;
+  this->field_c0 = true;
   pPStack_18 = this;
-  ctor_dtor((ParamErrorBase *)&local_6638,uVar1);
-  uVar1 = *(uint *)(*(int *)(this + 0x18) + 0x460) & 0xffff;
+  ctor_dtor(local_6638,uVar1);
+  uVar1 = *(uint *)((int)this->field_18 + 0x460) & 0xffff;
   local_6668 = (&g_HandleTable)[uVar1 * 2];
   local_6664 = (&g_HandleTable_check)[uVar1 * 2];
   local_c = 0;
-  if (((local_6664 == *(int *)(*(int *)(this + 0x18) + 0x460)) && (local_6668 != 0)) &&
+  if (((local_6664 == *(int *)((int)this->field_18 + 0x460)) && (local_6668 != 0)) &&
      (iVar2 = HandleTable_ResolvePtr(), iVar2 != 0)) {
     local_6668 = HandleTable_ResolveE();
     if (local_6668 == 0) {
       local_c = 0xffffffff;
-      ctor_dtor((ParamErrorBase *)&local_6638);
+      ctor_dtor(local_6638);
       goto LAB_00911a47;
     }
     puVar4 = &DAT_01106004;
     do {
       if (*(int *)(puVar4 + 0x1c) == -1) {
         if (*(int *)(puVar4 + 0x24) == 0) {
-          local_6660 = *(int *)(this + 0x290);
-          local_665c = *(int *)(this + 0x294);
+          local_6660 = this->field_290;
+          local_665c = this->field_294;
         }
         else {
-          local_6660 = *(int *)(this + 0x298);
-          local_665c = *(int *)(this + 0x29c);
+          local_6660 = this->field_298;
+          local_665c = this->field_29c;
         }
         if ((local_6660 == DAT_01277b08) && (local_665c == DAT_01277b0c)) {
           std::bad_alloc::ctor_dtor(L"grenade ID not set in hud");
         }
         else {
-          iVar2 = Resource_LoadAndPublish(&local_6660,&local_6638);
+          iVar2 = Resource_LoadAndPublish(&local_6660,local_6638);
           if (iVar2 == 0) {
             local_6670 = 0;
           }
@@ -8577,7 +8578,7 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
         if ((local_6658 != DAT_01277b08) || (local_6654 != DAT_01277b0c)) {
           local_663c = 0;
           local_c = CONCAT31(local_c._1_3_,2);
-          iVar2 = Resource_LoadAndPublish(&local_6658,&local_6638);
+          iVar2 = Resource_LoadAndPublish(&local_6658,local_6638);
           if (iVar2 == 0) {
             local_6674 = 0;
           }
@@ -8603,7 +8604,7 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
         uVar1 = 0;
         local_6640 = 0;
         local_c = CONCAT31(local_c._1_3_,4);
-        iVar2 = Resource_LoadAndPublish(&local_6648,&local_6638);
+        iVar2 = Resource_LoadAndPublish(&local_6648,local_6638);
         if (iVar2 == 0) {
           local_666c = 0;
         }
@@ -8624,17 +8625,19 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
       puVar4 = puVar4 + 0x30;
     } while ((int)puVar4 < 0x11062a4);
     local_c = 0xffffffff;
-    local_6638 = vftable;
-    if (local_6634 == (void *)0x0) goto LAB_00911a47;
-    _eh_vector_destructor_iterator_(local_6634,4,*(int *)((int)local_6634 + -4),StrBuf_Release);
+    local_6638[0].vftable = vftable;
+    if (local_6638[0].field_04 == (void *)0x0) goto LAB_00911a47;
+    _eh_vector_destructor_iterator_
+              (local_6638[0].field_04,4,*(int *)((int)local_6638[0].field_04 + -4),StrBuf_Release);
   }
   else {
     local_c = 0xffffffff;
-    local_6638 = vftable;
-    if (local_6634 == (void *)0x0) goto LAB_00911a47;
-    _eh_vector_destructor_iterator_(local_6634,4,*(int *)((int)local_6634 + -4),StrBuf_Release);
+    local_6638[0].vftable = vftable;
+    if (local_6638[0].field_04 == (void *)0x0) goto LAB_00911a47;
+    _eh_vector_destructor_iterator_
+              (local_6638[0].field_04,4,*(int *)((int)local_6638[0].field_04 + -4),StrBuf_Release);
   }
-  Mem_FreeOrRelease((int)local_6634 + -4,DAT_011e86d8);
+  Mem_FreeOrRelease((int)local_6638[0].field_04 + -4,DAT_011e86d8);
 LAB_00911a47:
   ExceptionList = local_14;
   __security_check_cookie(local_1c ^ (uint)&local_6674);
@@ -8648,13 +8651,14 @@ LAB_00911a47:
 void __thiscall sr::HUDBinding::vf0F(HUDBinding *this)
 
 {
-  LONG LVar1;
-  undefined4 uVar2;
-  int iVar3;
+  void *pvVar1;
+  LONG LVar2;
+  undefined4 uVar3;
   int iVar4;
-  uint uVar5;
+  int iVar5;
   uint uVar6;
-  int iVar7;
+  uint uVar7;
+  int iVar8;
   undefined1 **local_6c;
   undefined *puStack_68;
   undefined1 *puStack_64;
@@ -8676,132 +8680,131 @@ void __thiscall sr::HUDBinding::vf0F(HUDBinding *this)
   puStack_10 = &LAB_00e67b88;
   local_14 = ExceptionList;
   ExceptionList = &local_14;
-  iVar4 = 0;
+  iVar5 = 0;
   puStack_64 = (undefined1 *)0x0;
   puStack_68 = (undefined *)0x911aa9;
   HUDElement::vf10();
-  if (this[0xc] != (HUDBinding)0x0) {
-    if (*(char *)(*(int *)(this + 0x18) + 0x58) != '\0') {
+  if ((this->base).flag_0c != false) {
+    if (*(char *)((int)(this->base).owner + 0x58) != '\0') {
       puStack_64 = (undefined1 *)0x911ac1;
       Cursor_SetVisibleState();
     }
     puStack_64 = (undefined1 *)0x911ad0;
     HUD_ComputeLayoutX();
     if (*(char *)(DAT_01942c18 + 0x24) == '\0') {
-      local_40 = *(undefined1 **)(*(int *)(this + 0x18) + 0x474);
-      local_3c = *(float *)(*(int *)(this + 0x18) + 0x478);
+      pvVar1 = (this->base).owner;
+      local_40 = *(undefined1 **)((int)pvVar1 + 0x474);
+      local_3c = *(float *)((int)pvVar1 + 0x478);
       local_28 = (float)local_40 * 0.5 - (640.0 - local_28);
       local_24 = local_3c * 0.5 - (360.0 - local_24);
     }
-    local_30 = *(float *)(this + 0x10);
-    local_2c = *(float *)(this + 0x14);
-    *(undefined8 *)(this + 200) = *(undefined8 *)(DAT_0126deec + 0x30);
-    local_38 = *(float *)(this + 0xdc) * local_30 + local_28;
-    local_34 = *(float *)(this + 0xe0) * local_2c + local_24;
-    for (uVar5 = 0;
-        (*(int *)(this + 0xf0) != 0 &&
-        (uVar5 < (uint)(*(int *)(this + 0xf4) - *(int *)(this + 0xf0) >> 2))); uVar5 = uVar5 + 1) {
-      local_6c = *(undefined1 ***)(this + 0x18);
+    local_30 = (this->base).field_10;
+    local_2c = (this->base).field_14;
+    *(undefined8 *)this->field_c8 = *(undefined8 *)(DAT_0126deec + 0x30);
+    local_38 = this->field_dc * local_30 + local_28;
+    local_34 = this->field_e0 * local_2c + local_24;
+    for (uVar6 = 0;
+        (this->field_f0 != 0 && (uVar6 < (uint)((int)(this->field_f4 - this->field_f0) >> 2)));
+        uVar6 = uVar6 + 1) {
+      local_6c = (this->base).owner;
       puStack_64 = (undefined1 *)0x1;
       puStack_68 = (undefined *)0x1;
       Wrap_ForwardWithLookup(&local_38,&local_30);
     }
-    if (*(int *)(&DAT_011062a0 + *(int *)(this + 0xb0) * 0x30) != 0) {
-      local_38 = *(float *)(this + 0xe4) * local_30 + local_28;
-      local_34 = *(float *)(this + 0xe8) * local_2c + local_24;
+    if (*(int *)(&DAT_011062a0 + this->field_b0 * 0x30) != 0) {
+      local_38 = this->field_e4 * local_30 + local_28;
+      local_34 = this->field_e8 * local_2c + local_24;
       puStack_64 = (undefined1 *)0x911cbd;
       WString_Assign();
       puStack_64 = (undefined1 *)0x0;
-      puStack_68 = &DAT_011062b0 + *(int *)(this + 0xb0) * 0x30;
+      puStack_68 = &DAT_011062b0 + this->field_b0 * 0x30;
       local_6c = &local_44;
       local_c = 0;
       FUN_0078d000(0,&local_38);
       local_c = 0xffffffff;
       if (local_44 != (undefined1 *)0x0) {
         puStack_64 = (undefined1 *)0x911d03;
-        LVar1 = InterlockedDecrement((LONG *)(local_44 + -4));
-        if (LVar1 == 0) {
+        LVar2 = InterlockedDecrement((LONG *)(local_44 + -4));
+        if (LVar2 == 0) {
           puStack_64 = local_44 + -4;
           puStack_68 = (undefined *)0x911d1b;
           Mem_FreeOrRelease();
         }
       }
     }
-    local_38 = *(float *)(this + 0xfc) * local_30 + local_28;
-    local_34 = *(float *)(this + 0x100) * local_2c + local_24;
-    if (*(int *)(this + 0xb4) == -1) {
-      for (uVar5 = 0;
-          (*(int *)(this + 0x118) != 0 &&
-          (uVar5 < (uint)(*(int *)(this + 0x11c) - *(int *)(this + 0x118) >> 2))); uVar5 = uVar5 + 1
-          ) {
-        puStack_64 = *(undefined1 **)(this + 0x30);
-        puStack_68 = *(undefined **)(this + 0x2c);
-        local_6c = *(undefined1 ***)(this + 0x18);
+    local_38 = this->field_fc * local_30 + local_28;
+    local_34 = this->field_100 * local_2c + local_24;
+    if (this->field_b4 == -1) {
+      for (uVar6 = 0;
+          (this->field_118 != 0 && (uVar6 < (uint)((int)(this->field_11c - this->field_118) >> 2)));
+          uVar6 = uVar6 + 1) {
+        puStack_64 = (undefined1 *)(this->base).field_30;
+        puStack_68 = (undefined *)(this->base).field_2c;
+        local_6c = (this->base).owner;
         Wrap_ForwardWithLookup(&local_38,&local_30);
       }
     }
     else {
-      for (uVar5 = 0;
-          (*(int *)(this + 0x108) != 0 &&
-          (uVar5 < (uint)(*(int *)(this + 0x10c) - *(int *)(this + 0x108) >> 2))); uVar5 = uVar5 + 1
-          ) {
-        puStack_64 = *(undefined1 **)(this + 0x30);
-        puStack_68 = *(undefined **)(this + 0x2c);
-        local_6c = *(undefined1 ***)(this + 0x18);
+      for (uVar6 = 0;
+          (this->field_108 != 0 && (uVar6 < (uint)((int)(this->field_10c - this->field_108) >> 2)));
+          uVar6 = uVar6 + 1) {
+        puStack_64 = (undefined1 *)(this->base).field_30;
+        puStack_68 = (undefined *)(this->base).field_2c;
+        local_6c = (this->base).owner;
         Wrap_ForwardWithLookup(&local_38,&local_30);
       }
     }
-    if (*(int *)(this + 0xb0) == 0) {
-      local_38 = local_30 * *(float *)(this + 0x124) + local_28;
-      local_34 = *(float *)(this + 0x128) * local_2c + local_24;
-      uVar5 = 0;
-      for (uVar6 = 0;
-          (*(int *)(this + 0x130) != 0 &&
-          (uVar5 = *(int *)(this + 0x134) - *(int *)(this + 0x130) >> 2, uVar6 < uVar5));
-          uVar6 = uVar6 + 1) {
-        puStack_64 = *(undefined1 **)(this + 0x30);
-        puStack_68 = *(undefined **)(this + 0x2c);
-        local_6c = *(undefined1 ***)(this + 0x18);
-        uVar5 = Wrap_ForwardWithLookup(&local_38,&local_30);
+    if (this->field_b0 == 0) {
+      local_38 = local_30 * this->field_124 + local_28;
+      local_34 = this->field_128 * local_2c + local_24;
+      uVar6 = 0;
+      for (uVar7 = 0;
+          (this->field_130 != 0 &&
+          (uVar6 = (int)(this->field_134 - this->field_130) >> 2, uVar7 < uVar6)); uVar7 = uVar7 + 1
+          ) {
+        puStack_64 = (undefined1 *)(this->base).field_30;
+        puStack_68 = (undefined *)(this->base).field_2c;
+        local_6c = (this->base).owner;
+        uVar6 = Wrap_ForwardWithLookup(&local_38,&local_30);
       }
-      local_38 = *(float *)(this + 0x13c) * local_30 + local_28;
-      local_34 = *(float *)(this + 0x140) * local_2c + local_24;
-      for (uVar6 = 0;
-          (*(int *)(this + 0x148) != 0 &&
-          (uVar5 = *(int *)(this + 0x14c) - *(int *)(this + 0x148) >> 2, uVar6 < uVar5));
-          uVar6 = uVar6 + 1) {
-        puStack_64 = *(undefined1 **)(this + 0x30);
-        puStack_68 = *(undefined **)(this + 0x2c);
-        local_6c = *(undefined1 ***)(this + 0x18);
-        uVar5 = Wrap_ForwardWithLookup(&local_38,&local_30);
+      local_38 = this->field_13c * local_30 + local_28;
+      local_34 = this->field_140 * local_2c + local_24;
+      for (uVar7 = 0;
+          (this->field_148 != 0 &&
+          (uVar6 = (int)(this->field_14c - this->field_148) >> 2, uVar7 < uVar6)); uVar7 = uVar7 + 1
+          ) {
+        puStack_64 = (undefined1 *)(this->base).field_30;
+        puStack_68 = (undefined *)(this->base).field_2c;
+        local_6c = (this->base).owner;
+        uVar6 = Wrap_ForwardWithLookup(&local_38,&local_30);
       }
-      puStack_68 = (undefined *)CONCAT31((int3)(uVar5 >> 8),*(int *)(this + 0xb4) == 0);
-      local_38 = *(float *)(this + 0x180) * local_30 + local_28;
+      puStack_68 = (undefined *)CONCAT31((int3)(uVar6 >> 8),this->field_b4 == 0);
+      local_38 = this->field_180 * local_30 + local_28;
       puStack_64 = (undefined1 *)0x1;
       local_44 = (undefined1 *)&local_6c;
-      local_34 = *(float *)(this + 0x184) * local_2c + local_24;
+      local_34 = this->field_184 * local_2c + local_24;
       local_6c = (undefined1 **)0x0;
-      uVar2 = Collision_TestSweep(&local_38);
-      puStack_68 = (undefined *)CONCAT31((int3)((uint)uVar2 >> 8),*(int *)(this + 0xb4) == 1);
+      uVar3 = Collision_TestSweep(&local_38);
+      puStack_68 = (undefined *)CONCAT31((int3)((uint)uVar3 >> 8),this->field_b4 == 1);
       puStack_64 = (undefined1 *)0x1;
       local_44 = (undefined1 *)&local_6c;
       local_6c = (undefined1 **)0x40490fdb;
       Collision_TestSweep(&local_38);
     }
     else {
-      iVar3 = *(int *)(this + 0xb0) * 0x30;
-      local_44 = *(undefined1 **)(&DAT_011062c8 + iVar3);
-      iVar3 = *(int *)(&DAT_011062c0 + iVar3);
-      local_38 = *(float *)(this + 0x180) * local_30 + local_28;
-      local_34 = *(float *)(this + 0x184) * local_2c + local_24;
-      iVar7 = 0;
-      if (0 < iVar3) {
+      iVar4 = this->field_b0 * 0x30;
+      local_44 = *(undefined1 **)(&DAT_011062c8 + iVar4);
+      iVar4 = *(int *)(&DAT_011062c0 + iVar4);
+      local_38 = this->field_180 * local_30 + local_28;
+      local_34 = this->field_184 * local_2c + local_24;
+      iVar8 = 0;
+      if (0 < iVar4) {
         do {
-          puStack_64 = (&PTR_DAT_011062c4)[*(int *)(this + 0xb0) * 0xc] + iVar4;
+          puStack_64 = (&PTR_DAT_011062c4)[this->field_b0 * 0xc] + iVar5;
           puStack_68 = (undefined *)0x912171;
           Obj_QueryHandleFlags();
-          local_6c = (undefined1 **)((float)iVar7 * (6.2831855 / (float)iVar3) + (float)local_44);
-          if (*(int *)(this + 0xb4) == iVar7) {
+          local_6c = (undefined1 **)((float)iVar8 * (6.2831855 / (float)iVar4) + (float)local_44);
+          if (this->field_b4 == iVar8) {
             if (local_20 == '\0') {
               puStack_64 = (undefined1 *)0x0;
               puStack_68 = (undefined *)0x1;
@@ -8817,12 +8820,12 @@ void __thiscall sr::HUDBinding::vf0F(HUDBinding *this)
           }
           local_40 = (undefined1 *)&local_6c;
           Collision_TestSweep(&local_38);
-          iVar7 = iVar7 + 1;
-          iVar4 = iVar4 + 0x30;
-        } while (iVar7 < iVar3);
+          iVar8 = iVar8 + 1;
+          iVar5 = iVar5 + 0x30;
+        } while (iVar8 < iVar4);
       }
     }
-    if ((this[0xc1] != (HUDBinding)0x0) || (this[0xc2] != (HUDBinding)0x0)) {
+    if ((this->field_c1 != false) || (this->field_c2 != false)) {
       HUD_LayoutAndDrawElement();
     }
   }
@@ -8847,85 +8850,92 @@ HUDBinding * __thiscall sr::HUDBinding::ctor_dtor(HUDBinding *this,undefined4 pa
   puStack_8 = &LAB_00e67c6e;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  HUDElement::ctor_dtor((HUDElement *)this,param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0xf0) = 0;
-  *(undefined4 *)(this + 0xf4) = 0;
-  *(undefined4 *)(this + 0xf8) = 0;
-  *(undefined4 *)(this + 0x108) = 0;
-  *(undefined4 *)(this + 0x10c) = 0;
-  *(undefined4 *)(this + 0x110) = 0;
-  *(undefined4 *)(this + 0x118) = 0;
-  *(undefined4 *)(this + 0x11c) = 0;
-  *(undefined4 *)(this + 0x120) = 0;
-  *(undefined4 *)(this + 0x130) = 0;
-  *(undefined4 *)(this + 0x134) = 0;
-  *(undefined4 *)(this + 0x138) = 0;
-  *(undefined4 *)(this + 0x148) = 0;
-  *(undefined4 *)(this + 0x14c) = 0;
-  *(undefined4 *)(this + 0x150) = 0;
-  *(undefined4 *)(this + 0x16c) = 0;
-  *(undefined4 *)(this + 0x170) = 0;
-  *(undefined4 *)(this + 0x174) = 0;
-  *(undefined4 *)(this + 400) = 0;
-  *(undefined4 *)(this + 0x194) = 0;
-  *(undefined4 *)(this + 0x198) = 0;
-  *(undefined4 *)(this + 0x1a0) = 0;
-  *(undefined4 *)(this + 0x1a4) = 0;
-  *(undefined4 *)(this + 0x1a8) = 0;
-  *(undefined4 *)(this + 0x1b0) = 0;
-  *(undefined4 *)(this + 0x1b4) = 0;
-  *(undefined4 *)(this + 0x1b8) = 0;
-  *(undefined4 *)(this + 0x1c0) = 0;
-  *(undefined4 *)(this + 0x1c4) = 0;
-  *(undefined4 *)(this + 0x1c8) = 0;
-  *(undefined4 *)(this + 0x21c) = 0;
-  *(undefined4 *)(this + 0x220) = 0;
-  *(undefined4 *)(this + 0x224) = 0;
-  *(undefined4 *)(this + 0x22c) = 0;
-  *(undefined4 *)(this + 0x230) = 0;
-  *(undefined4 *)(this + 0x234) = 0;
-  *(undefined4 *)(this + 0x23c) = 0;
-  *(undefined4 *)(this + 0x240) = 0;
-  *(undefined4 *)(this + 0x244) = 0;
-  *(undefined4 *)(this + 0x254) = 0;
-  *(undefined4 *)(this + 600) = 0;
-  *(undefined4 *)(this + 0x25c) = 0;
-  *(undefined4 *)(this + 0x270) = 0;
-  *(undefined4 *)(this + 0x274) = 0;
-  *(undefined4 *)(this + 0x278) = 0;
-  *(undefined4 *)(this + 0x27c) = 0;
-  *(undefined4 *)(this + 0x280) = 0;
-  *(undefined4 *)(this + 0x284) = 0;
-  *(undefined4 *)(this + 0x288) = 0;
-  *(undefined4 *)(this + 0x290) = 0;
-  *(undefined4 *)(this + 0x294) = 0;
-  *(undefined4 *)(this + 0x298) = 0;
-  *(undefined4 *)(this + 0x29c) = 0;
-  *(undefined8 *)(this + 0xb8) = 0;
-  *(undefined8 *)(this + 200) = 0;
-  *(undefined4 *)(this + 0xb0) = 0;
-  *(undefined4 *)(this + 0xb4) = 0xffffffff;
-  this[0xc] = (HUDBinding)0x0;
-  this[0xc3] = (HUDBinding)0x0;
-  *(undefined4 *)(this + 0xc4) = 0;
+  HUDElement::ctor_dtor(&this->base,param_2);
+  (this->base).base.vftable = vftable;
+  this->field_f0 = 0;
+  this->field_f4 = 0;
+  this->field_f8 = 0;
+  this->field_108 = 0;
+  this->field_10c = 0;
+  this->field_110 = 0;
+  this->field_118 = 0;
+  this->field_11c = 0;
+  this->field_120 = 0;
+  this->field_130 = 0;
+  this->field_134 = 0;
+  this->field_138 = 0;
+  this->field_148 = 0;
+  this->field_14c = 0;
+  this->field_150 = 0;
+  this->field_16c = 0;
+  this->field_170 = 0;
+  this->field_174 = 0;
+  this->field_190 = 0;
+  this->field_194 = 0;
+  this->field_198 = 0;
+  this->field_1a0 = 0;
+  this->field_1a4 = 0;
+  this->field_1a8 = 0;
+  this->field_1b0 = 0;
+  this->field_1b4 = 0;
+  this->field_1b8 = 0;
+  this->field_1c0 = 0;
+  this->field_1c4 = 0;
+  this->field_1c8 = 0;
+  this->field_21c = 0;
+  this->field_220 = 0;
+  this->field_224 = 0;
+  this->field_22c = 0;
+  this->field_230 = 0;
+  this->field_234 = 0;
+  this->field_23c = 0;
+  this->field_240 = 0;
+  this->field_244 = 0;
+  this->field_254 = 0;
+  this->field_258 = 0;
+  this->field_25c = 0;
+  this->field_270 = (void *)0x0;
+  this->field_274 = (void *)0x0;
+  this->field_278 = (void *)0x0;
+  this->field_27c = (void *)0x0;
+  this->field_280 = (void *)0x0;
+  this->field_284 = (void *)0x0;
+  this->field_288 = (void *)0x0;
+  this->field_290 = 0;
+  this->field_294 = 0;
+  this->field_298 = 0;
+  this->field_29c = 0;
+  this->field_b8 = 0.0;
+  this->field_c8[0] = 0;
+  this->field_c8[1] = 0;
+  this->field_c8[2] = 0;
+  this->field_c8[3] = 0;
+  this->field_c8[4] = 0;
+  this->field_c8[5] = 0;
+  this->field_c8[6] = 0;
+  this->field_c8[7] = 0;
+  this->field_b0 = 0;
+  this->field_b4 = -1;
+  (this->base).flag_0c = false;
+  this->field_c3 = false;
+  this->field_c4 = 0.0;
   if ((_DAT_01279a84 & 1) == 0) {
     _DAT_01279a84 = _DAT_01279a84 | 1;
     DAT_01279a7c = 0;
     DAT_01279a80 = 0;
   }
-  *(undefined4 *)(this + 0x248) = DAT_01279a7c;
-  *(undefined4 *)(this + 0x24c) = DAT_01279a80;
+  this->field_248 = DAT_01279a7c;
+  this->field_24c = DAT_01279a80;
   if ((_DAT_01279a84 & 1) == 0) {
     _DAT_01279a84 = _DAT_01279a84 | 1;
     DAT_01279a7c = 0;
     DAT_01279a80 = 0;
   }
-  *(undefined4 *)(this + 0x260) = DAT_01279a7c;
-  *(undefined4 *)(this + 0x264) = DAT_01279a80;
-  *(undefined4 *)(this + 0x268) = 0;
-  *(undefined4 *)(this + 0x26c) = 0;
-  this[0xc0] = (HUDBinding)0x0;
+  this->field_260 = DAT_01279a7c;
+  this->field_264 = DAT_01279a80;
+  this->field_268 = 0;
+  this->field_26c = 0;
+  this->field_c0 = false;
   if ((_DAT_01279b00 & 1) == 0) {
     _DAT_01279b00 = _DAT_01279b00 | 1;
     DAT_01279af0 = 0x3f800000;
@@ -8933,10 +8943,10 @@ HUDBinding * __thiscall sr::HUDBinding::ctor_dtor(HUDBinding *this,undefined4 pa
     DAT_01279af8 = 0x3f800000;
     DAT_01279afc = 0x3f800000;
   }
-  *(undefined4 *)(this + 0x2a0) = DAT_01279af0;
-  *(undefined4 *)(this + 0x2a4) = DAT_01279af4;
-  *(undefined4 *)(this + 0x2a8) = DAT_01279af8;
-  *(undefined4 *)(this + 0x2ac) = DAT_01279afc;
+  this->field_2a0 = DAT_01279af0;
+  this->field_2a4 = DAT_01279af4;
+  this->field_2a8 = DAT_01279af8;
+  this->field_2ac = DAT_01279afc;
   if ((_DAT_01279b00 & 1) == 0) {
     _DAT_01279b00 = _DAT_01279b00 | 1;
     DAT_01279af0 = 0x3f800000;
@@ -8944,10 +8954,10 @@ HUDBinding * __thiscall sr::HUDBinding::ctor_dtor(HUDBinding *this,undefined4 pa
     DAT_01279af8 = 0x3f800000;
     DAT_01279afc = 0x3f800000;
   }
-  *(undefined4 *)(this + 0x2b0) = DAT_01279af0;
-  *(undefined4 *)(this + 0x2b4) = DAT_01279af4;
-  *(undefined4 *)(this + 0x2b8) = DAT_01279af8;
-  *(undefined4 *)(this + 700) = DAT_01279afc;
+  this->field_2b0 = DAT_01279af0;
+  this->field_2b4 = DAT_01279af4;
+  this->field_2b8 = DAT_01279af8;
+  this->field_2bc = DAT_01279afc;
   if ((_DAT_01279b00 & 1) == 0) {
     _DAT_01279b00 = _DAT_01279b00 | 1;
     DAT_01279af0 = 0x3f800000;
@@ -8955,10 +8965,10 @@ HUDBinding * __thiscall sr::HUDBinding::ctor_dtor(HUDBinding *this,undefined4 pa
     DAT_01279af8 = 0x3f800000;
     DAT_01279afc = 0x3f800000;
   }
-  *(undefined4 *)(this + 0x2c0) = DAT_01279af0;
-  *(undefined4 *)(this + 0x2c4) = DAT_01279af4;
-  *(undefined4 *)(this + 0x2c8) = DAT_01279af8;
-  *(undefined4 *)(this + 0x2cc) = DAT_01279afc;
+  this->field_2c0 = DAT_01279af0;
+  this->field_2c4 = DAT_01279af4;
+  this->field_2c8 = DAT_01279af8;
+  this->field_2cc = DAT_01279afc;
   ExceptionList = local_c;
   return this;
 }
@@ -8991,16 +9001,16 @@ void __thiscall sr::HUDBinding::vf0E(HUDBinding *this,undefined4 param_2)
   
   iVar1 = DAT_01279030;
   Dispatch_HandleVirtual38((char)param_2 == '\0');
-  if (this[0xc] == (HUDBinding)0x0) {
+  if ((this->base).flag_0c == false) {
     if ((char)param_2 != '\0') {
-      if (this[0xc0] == (HUDBinding)0x0) {
+      if (this->field_c0 == false) {
         Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)this);
       }
-      *(undefined4 *)(this + 0xb4) = 0xffffffff;
-      *(undefined4 *)(this + 0xb0) = 0;
-      *(undefined8 *)(this + 0xb8) = 0;
-      this[0xc1] = (HUDBinding)0x0;
-      this[0xc2] = (HUDBinding)0x0;
+      this->field_b4 = -1;
+      this->field_b0 = 0;
+      this->field_b8 = 0.0;
+      this->field_c1 = false;
+      this->field_c2 = false;
       uVar2 = Obf_DecodeFieldValue();
       std::bad_alloc::ctor_dtor(uVar2);
       uVar2 = Obf_DecodeFieldValue();
@@ -9009,28 +9019,28 @@ void __thiscall sr::HUDBinding::vf0E(HUDBinding *this,undefined4 param_2)
       _DAT_011062d0 = Obf_DecodeFieldValue();
       _DAT_01106300 = Obf_DecodeFieldValue();
       if (iVar1 != 0) {
-        Audio_PostPlayEventName(*(undefined4 *)(this + 0x270),0);
+        Audio_PostPlayEventName(this->field_270,0);
       }
     }
     if ((char)param_2 != '\0') goto LAB_00912732;
 LAB_0091275e:
-    if (*(char *)(*(int *)(this + 0x18) + 0x58) == '\0') goto LAB_00912771;
+    if (*(char *)((int)(this->base).owner + 0x58) == '\0') goto LAB_00912771;
     uVar2 = 0xffffffff;
   }
   else {
     if ((char)param_2 == '\0') {
       if (iVar1 != 0) {
-        Audio_PostPlayEventName(*(undefined4 *)(this + 0x274),0);
+        Audio_PostPlayEventName(this->field_274,0);
       }
       goto LAB_0091275e;
     }
 LAB_00912732:
-    if (*(char *)(*(int *)(this + 0x18) + 0x58) == '\0') goto LAB_00912771;
+    if (*(char *)((int)(this->base).owner + 0x58) == '\0') goto LAB_00912771;
     uVar2 = 1;
   }
   Cursor_SetVisibleState(uVar2);
 LAB_00912771:
-  HUDElement::vf0E((HUDElement *)this,param_2);
+  HUDElement::vf0E(&this->base,param_2);
   return;
 }
 
@@ -9068,8 +9078,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01957930,0x11,0x1a0,0xc,&DAT_00f5ef58);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_00912610;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_00912610;
   DAT_0195a1a4 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -9085,15 +9095,14 @@ void std::bad_alloc::ctor_dtor(void)
 
 // 00912890  sr::HUDBinding::vf01
 
-void __thiscall
-sr::HUDBinding::vf01(HUDBinding *this,HUDBinding *param_2,HUDBinding *param_3,int param_4)
+void __thiscall sr::HUDBinding::vf01(HUDBinding *this,float ***param_2,int *param_3,int param_4)
 
 {
   undefined4 *puVar1;
   int iVar2;
   int *piVar3;
-  HUDBinding *pHVar4;
-  HUDBinding **ppHVar5;
+  float **ppfVar4;
+  float *pfVar5;
   undefined4 uVar6;
   uint *puVar7;
   int iVar8;
@@ -9122,369 +9131,368 @@ sr::HUDBinding::vf01(HUDBinding *this,HUDBinding *param_2,HUDBinding *param_3,in
   undefined4 uStack_e8;
   int iStack_e4;
   undefined4 uStack_e0;
-  HUDBinding *pHStack_dc;
-  HUDBinding *pHStack_d8;
-  HUDBinding *pHStack_d4;
-  HUDBinding **ppHStack_d0;
-  HUDBinding *pHStack_cc;
+  float ***pppfStack_dc;
+  float **ppfStack_d8;
+  float ***pppfStack_d4;
+  float ***pppfStack_d0;
+  float ***pppfStack_cc;
   uint *puStack_c8;
-  HUDBinding *pHStack_c4;
+  float ***pppfStack_c4;
   int *piStack_c0;
-  HUDBinding **ppHStack_bc;
-  HUDBinding *pHStack_b8;
+  float ***pppfStack_bc;
+  float **ppfStack_b8;
   int *piStack_b4;
   int iStack_b0;
   int iStack_ac;
   int iStack_a8;
-  HUDBinding *pHStack_a4;
+  float ***pppfStack_a4;
   int iStack_a0;
   int iStack_9c;
-  HUDBinding **ppHStack_98;
+  float ****ppppfStack_98;
   int *piStack_94;
   undefined4 uStack_90;
   int iStack_8c;
   undefined4 uStack_88;
-  HUDBinding *pHStack_84;
-  HUDBinding *pHStack_80;
+  float ***pppfStack_84;
+  float **ppfStack_80;
   int iStack_7c;
-  HUDBinding **ppHStack_78;
-  HUDBinding *pHStack_74;
-  HUDBinding **ppHStack_70;
+  int ****ppppiStack_78;
+  float ***pppfStack_74;
+  int **ppiStack_70;
   int iStack_6c;
-  HUDBinding ***pppHStack_68;
-  HUDBinding *pHStack_64;
-  HUDBinding *pHStack_60;
-  HUDBinding *pHStack_5c;
-  HUDBinding *pHStack_58;
-  HUDBinding ***pppHStack_54;
-  HUDBinding **ppHStack_50;
-  HUDBinding *pHStack_4c;
-  undefined4 uStack_48;
+  int ***pppiStack_68;
+  float ***pppfStack_64;
+  float *pfStack_60;
+  float ***pppfStack_5c;
+  int *piStack_58;
+  int ***pppiStack_54;
+  float **ppfStack_50;
+  float ***pppfStack_4c;
+  uint uStack_48;
   int iStack_44;
-  HUDBinding *pHStack_40;
-  HUDBinding **ppHStack_3c;
+  float *pfStack_40;
+  int **ppiStack_3c;
   undefined4 uStack_38;
-  HUDBinding *pHStack_34;
+  float *pfStack_34;
   undefined4 uStack_30;
-  HUDBinding *pHStack_2c;
+  float *pfStack_2c;
   int iStack_28;
-  HUDBinding *pHStack_24;
+  int *piStack_24;
   undefined4 uStack_20;
   
   uStack_20 = DAT_0195a1a4;
-  pHStack_24 = param_3;
+  piStack_24 = param_3;
   iStack_28 = 0x9128b5;
   uStack_20 = Table_FindIndexBinary();
-  pHStack_24 = param_2;
+  piStack_24 = (int *)param_2;
   iStack_28 = 0x9128c2;
-  HUDElement::vf01((HUDElement *)this);
+  HUDElement::vf01(&this->base);
   if (*(int *)(param_4 + 0xc) < 1) {
     uStack_20 = 4;
-    pHStack_24 = this + 0xd8;
+    piStack_24 = &this->field_d8;
     iStack_28 = 0x9128df;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (*(code *)(*param_2)[6])();
     iStack_28 = 8;
-    pHStack_2c = this + 0xdc;
+    pfStack_2c = &this->field_dc;
     uStack_30 = 0x9128f1;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (*(code *)(*param_2)[6])();
     uStack_30 = 8;
-    pHStack_34 = this + 0xe4;
+    pfStack_34 = &this->field_e4;
     uStack_38 = 0x912903;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (*(code *)(*param_2)[6])();
     uStack_38 = 4;
-    ppHStack_3c = &pHStack_24;
-    pHStack_40 = (HUDBinding *)0x912913;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_40 = pHStack_2c;
+    ppiStack_3c = &piStack_24;
+    pfStack_40 = (float *)0x912913;
+    (*(code *)(*param_2)[6])();
+    pfStack_40 = pfStack_2c;
     iStack_44 = 0x912925;
     Vec_ReserveDwords();
     iVar8 = 0;
-    if (0 < (int)pHStack_2c) {
+    if (0 < (int)pfStack_2c) {
       do {
-        pHStack_40 = (HUDBinding *)DAT_01957920;
+        pfStack_40 = (float *)DAT_01957920;
         iStack_44 = 4;
-        pHStack_4c = param_2;
-        ppHStack_50 = (HUDBinding **)0x912944;
+        pppfStack_4c = param_2;
+        ppfStack_50 = (float **)0x912944;
         uVar6 = Serial_CreateObjectFromClass();
-        iVar9 = *(int *)(this + 0xf0);
+        iVar9 = this->field_f0;
         if ((iVar9 == 0) ||
-           ((uint)(*(int *)(this + 0xf8) - iVar9 >> 2) <= (uint)(*(int *)(this + 0xf4) - iVar9 >> 2)
-           )) {
-          uStack_48 = *(undefined4 *)(this + 0xf4);
-          pHStack_40 = (HUDBinding *)((int)register0x00000010 + -0x1c);
+           ((uint)(this->field_f8 - iVar9 >> 2) <= (uint)((int)(this->field_f4 - iVar9) >> 2))) {
+          uStack_48 = this->field_f4;
+          pfStack_40 = (float *)((int)register0x00000010 + -0x1c);
           iStack_44 = 1;
-          pHStack_4c = (HUDBinding *)0x91298d;
+          pppfStack_4c = (float ***)0x91298d;
           Vec_InsertCountDwords();
         }
         else {
-          puVar1 = *(undefined4 **)(this + 0xf4);
+          puVar1 = (undefined4 *)this->field_f4;
           *puVar1 = uVar6;
-          *(undefined4 **)(this + 0xf4) = puVar1 + 1;
+          this->field_f4 = (uint)(puVar1 + 1);
         }
         iVar8 = iVar8 + 1;
-      } while (iVar8 < (int)pHStack_2c);
+      } while (iVar8 < (int)pfStack_2c);
     }
     iVar8 = iStack_28;
-    pHStack_40 = (HUDBinding *)0x8;
+    pfStack_40 = (float *)0x8;
     iStack_44 = iStack_28 + 0xfc;
     uStack_48 = 0x9129ac;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (*(code *)(*param_2)[6])();
     uStack_48 = 4;
-    pHStack_4c = (HUDBinding *)&pHStack_34;
-    ppHStack_50 = (HUDBinding **)0x9129bc;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    ppHStack_50 = ppHStack_3c;
-    pppHStack_54 = (HUDBinding ***)0x9129ce;
+    pppfStack_4c = (float ***)&pfStack_34;
+    ppfStack_50 = (float **)0x9129bc;
+    (*(code *)(*param_2)[6])();
+    ppfStack_50 = (float **)ppiStack_3c;
+    pppiStack_54 = (int ***)0x9129ce;
     Vec_ReserveDwords();
     iVar9 = 0;
-    if (0 < (int)ppHStack_3c) {
+    if (0 < (int)ppiStack_3c) {
       do {
-        ppHStack_50 = (HUDBinding **)DAT_01957920;
-        pppHStack_54 = (HUDBinding ***)0x4;
-        pHStack_58 = pHStack_24;
-        pHStack_5c = param_2;
-        pHStack_60 = (HUDBinding *)0x9129f4;
-        pHStack_2c = (HUDBinding *)Serial_CreateObjectFromClass();
+        ppfStack_50 = (float **)DAT_01957920;
+        pppiStack_54 = (int ***)0x4;
+        piStack_58 = piStack_24;
+        pppfStack_5c = param_2;
+        pfStack_60 = (float *)0x9129f4;
+        pfStack_2c = (float *)Serial_CreateObjectFromClass();
         iVar11 = *(int *)(iVar8 + 0x108);
         if ((iVar11 == 0) ||
            ((uint)(*(int *)(iVar8 + 0x110) - iVar11 >> 2) <=
             (uint)(*(int *)(iVar8 + 0x10c) - iVar11 >> 2))) {
-          pHStack_58 = *(HUDBinding **)(iVar8 + 0x10c);
-          ppHStack_50 = &pHStack_2c;
-          pppHStack_54 = (HUDBinding ***)0x1;
-          pHStack_5c = (HUDBinding *)0x912a3d;
+          piStack_58 = *(int **)(iVar8 + 0x10c);
+          ppfStack_50 = &pfStack_2c;
+          pppiStack_54 = (int ***)0x1;
+          pppfStack_5c = (float ***)0x912a3d;
           Vec_InsertCountDwords();
         }
         else {
           puVar1 = *(undefined4 **)(iVar8 + 0x10c);
-          *puVar1 = pHStack_2c;
+          *puVar1 = pfStack_2c;
           *(undefined4 **)(iVar8 + 0x10c) = puVar1 + 1;
         }
         iVar9 = iVar9 + 1;
-      } while (iVar9 < (int)ppHStack_3c);
+      } while (iVar9 < (int)ppiStack_3c);
     }
-    ppHStack_50 = (HUDBinding **)0x4;
-    pppHStack_54 = &ppHStack_3c;
-    pHStack_58 = (HUDBinding *)0x912a56;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHVar4 = pHStack_40;
-    pHStack_58 = (HUDBinding *)iStack_44;
-    pHStack_5c = (HUDBinding *)0x912a6c;
+    ppfStack_50 = (float **)0x4;
+    pppiStack_54 = &ppiStack_3c;
+    piStack_58 = (int *)0x912a56;
+    (*(code *)(*param_2)[6])();
+    pfVar5 = pfStack_40;
+    piStack_58 = (int *)iStack_44;
+    pppfStack_5c = (float ***)0x912a6c;
     Vec_ReserveDwords();
-    pHStack_34 = (HUDBinding *)0x0;
+    pfStack_34 = (float *)0x0;
     if (0 < iStack_44) {
       do {
-        pHStack_58 = (HUDBinding *)DAT_01957920;
-        pHStack_5c = (HUDBinding *)0x4;
-        pHStack_60 = pHStack_2c;
-        pHStack_64 = param_2;
-        pppHStack_68 = (HUDBinding ***)0x912a94;
-        ppHStack_3c = (HUDBinding **)Serial_CreateObjectFromClass();
-        iVar8 = *(int *)((int)pHVar4 + 0x118);
+        piStack_58 = (int *)DAT_01957920;
+        pppfStack_5c = (float ***)0x4;
+        pfStack_60 = pfStack_2c;
+        pppfStack_64 = param_2;
+        pppiStack_68 = (int ***)0x912a94;
+        ppiStack_3c = (int **)Serial_CreateObjectFromClass();
+        iVar8 = *(int *)((int)pfVar5 + 0x118);
         if ((iVar8 == 0) ||
-           ((uint)(*(int *)((int)pHVar4 + 0x120) - iVar8 >> 2) <=
-            (uint)(*(int *)((int)pHVar4 + 0x11c) - iVar8 >> 2))) {
-          pHStack_60 = *(HUDBinding **)((int)pHVar4 + 0x11c);
-          pHStack_58 = (HUDBinding *)&ppHStack_3c;
-          pHStack_5c = (HUDBinding *)0x1;
-          pHStack_64 = (HUDBinding *)0x912add;
+           ((uint)(*(int *)((int)pfVar5 + 0x120) - iVar8 >> 2) <=
+            (uint)(*(int *)((int)pfVar5 + 0x11c) - iVar8 >> 2))) {
+          pfStack_60 = *(float **)((int)pfVar5 + 0x11c);
+          piStack_58 = (int *)&ppiStack_3c;
+          pppfStack_5c = (float ***)0x1;
+          pppfStack_64 = (float ***)0x912add;
           Vec_InsertCountDwords();
         }
         else {
-          puVar1 = *(undefined4 **)((int)pHVar4 + 0x11c);
-          *puVar1 = ppHStack_3c;
-          *(undefined4 **)((int)pHVar4 + 0x11c) = puVar1 + 1;
+          puVar1 = *(undefined4 **)((int)pfVar5 + 0x11c);
+          *puVar1 = ppiStack_3c;
+          *(undefined4 **)((int)pfVar5 + 0x11c) = puVar1 + 1;
         }
-        pHStack_34 = pHStack_34 + 1;
-      } while ((int)pHStack_34 < iStack_44);
+        pfStack_34 = (float *)((int)pfStack_34 + 1);
+      } while ((int)pfStack_34 < iStack_44);
     }
-    pHStack_58 = (HUDBinding *)0x8;
-    pHStack_5c = (HUDBinding *)((int)pHVar4 + 0x124);
-    pHStack_60 = (HUDBinding *)0x912b00;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_60 = (HUDBinding *)0x4;
-    pHStack_64 = (HUDBinding *)&pHStack_4c;
-    pppHStack_68 = (HUDBinding ***)0x912b10;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pppHStack_68 = pppHStack_54;
+    piStack_58 = (int *)0x8;
+    pppfStack_5c = (float ***)((int)pfVar5 + 0x124);
+    pfStack_60 = (float *)0x912b00;
+    (*(code *)(*param_2)[6])();
+    pfStack_60 = (float *)0x4;
+    pppfStack_64 = (float ***)&pppfStack_4c;
+    pppiStack_68 = (int ***)0x912b10;
+    (*(code *)(*param_2)[6])();
+    pppiStack_68 = pppiStack_54;
     iStack_6c = 0x912b22;
     Vec_ReserveDwords();
     iVar8 = 0;
-    if (0 < (int)pppHStack_54) {
+    if (0 < (int)pppiStack_54) {
       do {
-        pppHStack_68 = (HUDBinding ***)DAT_01957920;
+        pppiStack_68 = (int ***)DAT_01957920;
         iStack_6c = 4;
-        ppHStack_70 = ppHStack_3c;
-        pHStack_74 = param_2;
-        ppHStack_78 = (HUDBinding **)0x912b44;
+        ppiStack_70 = ppiStack_3c;
+        pppfStack_74 = param_2;
+        ppppiStack_78 = (int ****)0x912b44;
         iStack_44 = Serial_CreateObjectFromClass();
-        iVar9 = *(int *)((int)pHVar4 + 0x130);
+        iVar9 = *(int *)((int)pfVar5 + 0x130);
         if ((iVar9 == 0) ||
-           ((uint)(*(int *)((int)pHVar4 + 0x138) - iVar9 >> 2) <=
-            (uint)(*(int *)((int)pHVar4 + 0x134) - iVar9 >> 2))) {
-          ppHStack_70 = *(HUDBinding ***)((int)pHVar4 + 0x134);
-          pppHStack_68 = (HUDBinding ***)&iStack_44;
+           ((uint)(*(int *)((int)pfVar5 + 0x138) - iVar9 >> 2) <=
+            (uint)(*(int *)((int)pfVar5 + 0x134) - iVar9 >> 2))) {
+          ppiStack_70 = *(int ***)((int)pfVar5 + 0x134);
+          pppiStack_68 = (int ***)&iStack_44;
           iStack_6c = 1;
-          pHStack_74 = (HUDBinding *)0x912b8d;
+          pppfStack_74 = (float ***)0x912b8d;
           Vec_InsertCountDwords();
         }
         else {
-          piVar10 = *(int **)((int)pHVar4 + 0x134);
+          piVar10 = *(int **)((int)pfVar5 + 0x134);
           *piVar10 = iStack_44;
-          *(int **)((int)pHVar4 + 0x134) = piVar10 + 1;
+          *(int **)((int)pfVar5 + 0x134) = piVar10 + 1;
         }
         iVar8 = iVar8 + 1;
-      } while (iVar8 < (int)pppHStack_54);
+      } while (iVar8 < (int)pppiStack_54);
     }
-    ppHVar5 = ppHStack_50;
-    pppHStack_68 = (HUDBinding ***)0x8;
-    iStack_6c = (int)ppHStack_50 + 0x13c;
-    ppHStack_70 = (HUDBinding **)0x912bac;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    ppHStack_70 = (HUDBinding **)0x4;
-    pHStack_74 = (HUDBinding *)&pHStack_5c;
-    ppHStack_78 = (HUDBinding **)0x912bbc;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    ppHStack_78 = (HUDBinding **)pHStack_64;
+    ppfVar4 = ppfStack_50;
+    pppiStack_68 = (int ***)0x8;
+    iStack_6c = (int)ppfStack_50 + 0x13c;
+    ppiStack_70 = (int **)0x912bac;
+    (*(code *)(*param_2)[6])();
+    ppiStack_70 = (int **)0x4;
+    pppfStack_74 = (float ***)&pppfStack_5c;
+    ppppiStack_78 = (int ****)0x912bbc;
+    (*(code *)(*param_2)[6])();
+    ppppiStack_78 = (int ****)pppfStack_64;
     iStack_7c = 0x912bce;
     Vec_ReserveDwords();
     iVar8 = 0;
-    if (0 < (int)pHStack_64) {
+    if (0 < (int)pppfStack_64) {
       do {
-        ppHStack_78 = (HUDBinding **)DAT_01957920;
+        ppppiStack_78 = (int ****)DAT_01957920;
         iStack_7c = 4;
-        pHStack_80 = pHStack_4c;
-        pHStack_84 = param_2;
+        ppfStack_80 = (float **)pppfStack_4c;
+        pppfStack_84 = param_2;
         uStack_88 = 0x912bf4;
-        pppHStack_54 = (HUDBinding ***)Serial_CreateObjectFromClass();
-        iVar9 = *(int *)((int)ppHVar5 + 0x148);
+        pppiStack_54 = (int ***)Serial_CreateObjectFromClass();
+        iVar9 = *(int *)((int)ppfVar4 + 0x148);
         if ((iVar9 == 0) ||
-           ((uint)(*(int *)((int)ppHVar5 + 0x150) - iVar9 >> 2) <=
-            (uint)(*(int *)((int)ppHVar5 + 0x14c) - iVar9 >> 2))) {
-          pHStack_80 = *(HUDBinding **)((int)ppHVar5 + 0x14c);
-          ppHStack_78 = (HUDBinding **)&pppHStack_54;
+           ((uint)(*(int *)((int)ppfVar4 + 0x150) - iVar9 >> 2) <=
+            (uint)(*(int *)((int)ppfVar4 + 0x14c) - iVar9 >> 2))) {
+          ppfStack_80 = *(float ***)((int)ppfVar4 + 0x14c);
+          ppppiStack_78 = &pppiStack_54;
           iStack_7c = 1;
-          pHStack_84 = (HUDBinding *)0x912c3d;
+          pppfStack_84 = (float ***)0x912c3d;
           Vec_InsertCountDwords();
         }
         else {
-          puVar1 = *(undefined4 **)((int)ppHVar5 + 0x14c);
-          *puVar1 = pppHStack_54;
-          *(undefined4 **)((int)ppHVar5 + 0x14c) = puVar1 + 1;
+          puVar1 = *(undefined4 **)((int)ppfVar4 + 0x14c);
+          *puVar1 = pppiStack_54;
+          *(undefined4 **)((int)ppfVar4 + 0x14c) = puVar1 + 1;
         }
         iVar8 = iVar8 + 1;
-      } while (iVar8 < (int)pHStack_64);
+      } while (iVar8 < (int)pppfStack_64);
     }
-    pHVar4 = pHStack_60;
-    ppHStack_78 = (HUDBinding **)0x4;
-    iStack_7c = (int)pHStack_60 + 0x154;
-    pHStack_80 = (HUDBinding *)0x912c5c;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_80 = (HUDBinding *)0x8;
-    pHStack_84 = (HUDBinding *)((int)pHVar4 + 0x158);
+    pfVar5 = pfStack_60;
+    ppppiStack_78 = (int ****)0x4;
+    iStack_7c = (int)pfStack_60 + 0x154;
+    ppfStack_80 = (float **)0x912c5c;
+    (*(code *)(*param_2)[6])();
+    ppfStack_80 = (float **)0x8;
+    pppfStack_84 = (float ***)((int)pfVar5 + 0x158);
     uStack_88 = 0x912c6e;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (*(code *)(*param_2)[6])();
     uStack_88 = 8;
-    iStack_8c = (int)pHVar4 + 0x160;
+    iStack_8c = (int)pfVar5 + 0x160;
     uStack_90 = 0x912c80;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (*(code *)(*param_2)[6])();
     uStack_90 = 4;
     piStack_94 = &iStack_7c;
-    ppHStack_98 = (HUDBinding **)0x912c90;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    ppHStack_98 = (HUDBinding **)pHStack_84;
+    ppppfStack_98 = (float ****)0x912c90;
+    (*(code *)(*param_2)[6])();
+    ppppfStack_98 = (float ****)pppfStack_84;
     iStack_9c = 0x912ca2;
     Vec_ReserveDwords();
     iVar8 = 0;
-    if (0 < (int)pHStack_84) {
+    if (0 < (int)pppfStack_84) {
       do {
-        ppHStack_98 = (HUDBinding **)DAT_01957920;
+        ppppfStack_98 = (float ****)DAT_01957920;
         iStack_9c = 4;
         iStack_a0 = iStack_6c;
-        pHStack_a4 = param_2;
+        pppfStack_a4 = param_2;
         iStack_a8 = 0x912cc4;
-        pHStack_74 = (HUDBinding *)Serial_CreateObjectFromClass();
-        iVar9 = *(int *)((int)pHVar4 + 0x16c);
+        pppfStack_74 = (float ***)Serial_CreateObjectFromClass();
+        iVar9 = *(int *)((int)pfVar5 + 0x16c);
         if ((iVar9 == 0) ||
-           ((uint)(*(int *)((int)pHVar4 + 0x174) - iVar9 >> 2) <=
-            (uint)(*(int *)((int)pHVar4 + 0x170) - iVar9 >> 2))) {
-          iStack_a0 = *(undefined4 *)((int)pHVar4 + 0x170);
-          ppHStack_98 = &pHStack_74;
+           ((uint)(*(int *)((int)pfVar5 + 0x174) - iVar9 >> 2) <=
+            (uint)(*(int *)((int)pfVar5 + 0x170) - iVar9 >> 2))) {
+          iStack_a0 = *(undefined4 *)((int)pfVar5 + 0x170);
+          ppppfStack_98 = &pppfStack_74;
           iStack_9c = 1;
-          pHStack_a4 = (HUDBinding *)0x912d0d;
+          pppfStack_a4 = (float ***)0x912d0d;
           Vec_InsertCountDwords();
         }
         else {
-          piVar10 = *(int **)((int)pHVar4 + 0x170);
-          *piVar10 = (int)pHStack_74;
-          *(int **)((int)pHVar4 + 0x170) = piVar10 + 1;
+          piVar10 = *(int **)((int)pfVar5 + 0x170);
+          *piVar10 = (int)pppfStack_74;
+          *(int **)((int)pfVar5 + 0x170) = piVar10 + 1;
         }
         iVar8 = iVar8 + 1;
-      } while (iVar8 < (int)pHStack_84);
+      } while (iVar8 < (int)pppfStack_84);
     }
-    pHVar4 = pHStack_80;
-    ppHStack_98 = (HUDBinding **)0x8;
-    iStack_9c = (int)pHStack_80 + 0x178;
+    ppfVar4 = ppfStack_80;
+    ppppfStack_98 = (float ****)0x8;
+    iStack_9c = (int)ppfStack_80 + 0x178;
     iStack_a0 = 0x912d2c;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (*(code *)(*param_2)[6])();
     iStack_a0 = 8;
-    pHStack_a4 = (HUDBinding *)((int)pHVar4 + 0x180);
+    pppfStack_a4 = (float ***)((int)ppfVar4 + 0x180);
     iStack_a8 = 0x912d3e;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (*(code *)(*param_2)[6])();
     iStack_a8 = 4;
-    iStack_ac = (int)pHVar4 + 0x188;
+    iStack_ac = (int)ppfVar4 + 0x188;
     iStack_b0 = 0x912d50;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (*(code *)(*param_2)[6])();
     iStack_b0 = 4;
     piStack_b4 = &iStack_9c;
-    pHStack_b8 = (HUDBinding *)0x912d60;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_b8 = pHStack_a4;
-    ppHStack_bc = (HUDBinding **)0x912d72;
+    ppfStack_b8 = (float **)0x912d60;
+    (*(code *)(*param_2)[6])();
+    ppfStack_b8 = (float **)pppfStack_a4;
+    pppfStack_bc = (float ***)0x912d72;
     Vec_ReserveDwords();
     iVar8 = 0;
-    if (0 < (int)pHStack_a4) {
+    if (0 < (int)pppfStack_a4) {
       do {
-        pHStack_b8 = (HUDBinding *)DAT_01957920;
-        ppHStack_bc = (HUDBinding **)0x4;
+        ppfStack_b8 = (float **)DAT_01957920;
+        pppfStack_bc = (float ***)0x4;
         piStack_c0 = (int *)iStack_8c;
-        pHStack_c4 = param_2;
+        pppfStack_c4 = param_2;
         puStack_c8 = (uint *)0x912d94;
         piStack_94 = (int *)Serial_CreateObjectFromClass();
-        iVar9 = *(int *)((int)pHVar4 + 400);
+        iVar9 = *(int *)((int)ppfVar4 + 400);
         if ((iVar9 == 0) ||
-           ((uint)(*(int *)((int)pHVar4 + 0x198) - iVar9 >> 2) <=
-            (uint)(*(int *)((int)pHVar4 + 0x194) - iVar9 >> 2))) {
-          piStack_c0 = *(int **)((int)pHVar4 + 0x194);
-          pHStack_b8 = (HUDBinding *)&piStack_94;
-          ppHStack_bc = (HUDBinding **)0x1;
-          pHStack_c4 = (HUDBinding *)0x912ddd;
+           ((uint)(*(int *)((int)ppfVar4 + 0x198) - iVar9 >> 2) <=
+            (uint)(*(int *)((int)ppfVar4 + 0x194) - iVar9 >> 2))) {
+          piStack_c0 = *(int **)((int)ppfVar4 + 0x194);
+          ppfStack_b8 = (float **)&piStack_94;
+          pppfStack_bc = (float ***)0x1;
+          pppfStack_c4 = (float ***)0x912ddd;
           Vec_InsertCountDwords();
         }
         else {
-          piVar10 = *(int **)((int)pHVar4 + 0x194);
+          piVar10 = *(int **)((int)ppfVar4 + 0x194);
           *piVar10 = (int)piStack_94;
-          *(int **)((int)pHVar4 + 0x194) = piVar10 + 1;
+          *(int **)((int)ppfVar4 + 0x194) = piVar10 + 1;
         }
         iVar8 = iVar8 + 1;
-      } while (iVar8 < (int)pHStack_a4);
+      } while (iVar8 < (int)pppfStack_a4);
     }
-    pHStack_b8 = (HUDBinding *)0x4;
-    ppHStack_bc = &pHStack_a4;
+    ppfStack_b8 = (float **)0x4;
+    pppfStack_bc = (float ***)&pppfStack_a4;
     piStack_c0 = (int *)0x912df6;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (*(code *)(*param_2)[6])();
     iVar8 = iStack_a8;
     piStack_c0 = (int *)iStack_ac;
-    pHStack_c4 = (HUDBinding *)0x912e0c;
+    pppfStack_c4 = (float ***)0x912e0c;
     Vec_ReserveDwords();
     iVar9 = 0;
     if (0 < iStack_ac) {
       do {
         piStack_c0 = (int *)DAT_01957920;
-        pHStack_c4 = (HUDBinding *)0x4;
+        pppfStack_c4 = (float ***)0x4;
         puStack_c8 = (uint *)piStack_94;
-        pHStack_cc = param_2;
-        ppHStack_d0 = (HUDBinding **)0x912e28;
+        pppfStack_cc = param_2;
+        pppfStack_d0 = (float ***)0x912e28;
         iStack_9c = Serial_CreateObjectFromClass();
         iVar11 = *(int *)(iVar8 + 0x1a0);
         if ((iVar11 == 0) ||
@@ -9492,8 +9500,8 @@ sr::HUDBinding::vf01(HUDBinding *this,HUDBinding *param_2,HUDBinding *param_3,in
             (uint)(*(int *)(iVar8 + 0x1a4) - iVar11 >> 2))) {
           puStack_c8 = *(uint **)(iVar8 + 0x1a4);
           piStack_c0 = &iStack_9c;
-          pHStack_c4 = (HUDBinding *)0x1;
-          pHStack_cc = (HUDBinding *)0x912e71;
+          pppfStack_c4 = (float ***)0x1;
+          pppfStack_cc = (float ***)0x912e71;
           Vec_InsertCountDwords();
         }
         else {
@@ -9505,31 +9513,31 @@ sr::HUDBinding::vf01(HUDBinding *this,HUDBinding *param_2,HUDBinding *param_3,in
       } while (iVar9 < iStack_ac);
     }
     piStack_c0 = (int *)0x4;
-    pHStack_c4 = (HUDBinding *)&iStack_ac;
+    pppfStack_c4 = (float ***)&iStack_ac;
     puStack_c8 = (uint *)0x912e8a;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (*(code *)(*param_2)[6])();
     iVar8 = iStack_b0;
     puStack_c8 = (uint *)piStack_b4;
-    pHStack_cc = (HUDBinding *)0x912ea0;
+    pppfStack_cc = (float ***)0x912ea0;
     Vec_ReserveDwords();
     iVar9 = iStack_9c;
-    pHStack_a4 = (HUDBinding *)0x0;
+    pppfStack_a4 = (float ***)0x0;
     if (0 < (int)piStack_b4) {
       do {
         puStack_c8 = (uint *)DAT_01957920;
-        pHStack_cc = (HUDBinding *)0x4;
-        ppHStack_d0 = (HUDBinding **)iVar9;
-        pHStack_d4 = param_2;
-        pHStack_d8 = (HUDBinding *)0x912ec3;
+        pppfStack_cc = (float ***)0x4;
+        pppfStack_d0 = (float ***)iVar9;
+        pppfStack_d4 = param_2;
+        ppfStack_d8 = (float **)0x912ec3;
         iStack_ac = Serial_CreateObjectFromClass();
         iVar11 = *(int *)(iVar8 + 0x1b0);
         if ((iVar11 == 0) ||
            ((uint)(*(int *)(iVar8 + 0x1b8) - iVar11 >> 2) <=
             (uint)(*(int *)(iVar8 + 0x1b4) - iVar11 >> 2))) {
-          ppHStack_d0 = *(HUDBinding ***)(iVar8 + 0x1b4);
+          pppfStack_d0 = *(float ****)(iVar8 + 0x1b4);
           puStack_c8 = (uint *)&iStack_ac;
-          pHStack_cc = (HUDBinding *)0x1;
-          pHStack_d4 = (HUDBinding *)0x912f0c;
+          pppfStack_cc = (float ***)0x1;
+          pppfStack_d4 = (float ***)0x912f0c;
           Vec_InsertCountDwords();
         }
         else {
@@ -9537,136 +9545,136 @@ sr::HUDBinding::vf01(HUDBinding *this,HUDBinding *param_2,HUDBinding *param_3,in
           *piVar10 = iStack_ac;
           *(int **)(iVar8 + 0x1b4) = piVar10 + 1;
         }
-        pHStack_a4 = pHStack_a4 + 1;
-      } while ((int)pHStack_a4 < (int)piStack_b4);
+        pppfStack_a4 = (float ***)((int)pppfStack_a4 + 1);
+      } while ((int)pppfStack_a4 < (int)piStack_b4);
     }
     puStack_c8 = (uint *)0x4;
-    pHStack_cc = (HUDBinding *)&piStack_b4;
-    ppHStack_d0 = (HUDBinding **)0x912f2d;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHVar4 = pHStack_b8;
-    ppHStack_d0 = ppHStack_bc;
-    pHStack_d4 = (HUDBinding *)0x912f43;
+    pppfStack_cc = (float ***)&piStack_b4;
+    pppfStack_d0 = (float ***)0x912f2d;
+    (*(code *)(*param_2)[6])();
+    ppfVar4 = ppfStack_b8;
+    pppfStack_d0 = pppfStack_bc;
+    pppfStack_d4 = (float ***)0x912f43;
     Vec_ReserveDwords();
     iVar8 = 0;
-    if (0 < (int)ppHStack_bc) {
+    if (0 < (int)pppfStack_bc) {
       do {
-        ppHStack_d0 = (HUDBinding **)DAT_01957920;
-        pHStack_d4 = (HUDBinding *)0x4;
-        pHStack_d8 = pHStack_a4;
-        pHStack_dc = param_2;
+        pppfStack_d0 = (float ***)DAT_01957920;
+        pppfStack_d4 = (float ***)0x4;
+        ppfStack_d8 = (float **)pppfStack_a4;
+        pppfStack_dc = param_2;
         uStack_e0 = 0x912f64;
         iStack_ac = Serial_CreateObjectFromClass();
-        iVar9 = *(int *)((int)pHVar4 + 0x1c0);
+        iVar9 = *(int *)((int)ppfVar4 + 0x1c0);
         if ((iVar9 == 0) ||
-           ((uint)(*(int *)((int)pHVar4 + 0x1c8) - iVar9 >> 2) <=
-            (uint)(*(int *)((int)pHVar4 + 0x1c4) - iVar9 >> 2))) {
-          pHStack_d8 = *(HUDBinding **)((int)pHVar4 + 0x1c4);
-          ppHStack_d0 = (HUDBinding **)&iStack_ac;
-          pHStack_d4 = (HUDBinding *)0x1;
-          pHStack_dc = (HUDBinding *)0x912fad;
+           ((uint)(*(int *)((int)ppfVar4 + 0x1c8) - iVar9 >> 2) <=
+            (uint)(*(int *)((int)ppfVar4 + 0x1c4) - iVar9 >> 2))) {
+          ppfStack_d8 = *(float ***)((int)ppfVar4 + 0x1c4);
+          pppfStack_d0 = (float ***)&iStack_ac;
+          pppfStack_d4 = (float ***)0x1;
+          pppfStack_dc = (float ***)0x912fad;
           Vec_InsertCountDwords();
         }
         else {
-          piVar10 = *(int **)((int)pHVar4 + 0x1c4);
+          piVar10 = *(int **)((int)ppfVar4 + 0x1c4);
           *piVar10 = iStack_ac;
-          *(int **)((int)pHVar4 + 0x1c4) = piVar10 + 1;
+          *(int **)((int)ppfVar4 + 0x1c4) = piVar10 + 1;
         }
         iVar8 = iVar8 + 1;
-      } while (iVar8 < (int)ppHStack_bc);
+      } while (iVar8 < (int)pppfStack_bc);
     }
-    pHVar4 = pHStack_b8;
-    ppHStack_d0 = (HUDBinding **)0x4;
-    pHStack_d4 = (HUDBinding *)((int)pHStack_b8 + 0x1cc);
-    pHStack_d8 = (HUDBinding *)0x912fcc;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_d8 = (HUDBinding *)0x4;
-    pHStack_dc = (HUDBinding *)((int)pHVar4 + 0x1d0);
+    ppfVar4 = ppfStack_b8;
+    pppfStack_d0 = (float ***)0x4;
+    pppfStack_d4 = (float ***)((int)ppfStack_b8 + 0x1cc);
+    ppfStack_d8 = (float **)0x912fcc;
+    (*(code *)(*param_2)[6])();
+    ppfStack_d8 = (float **)0x4;
+    pppfStack_dc = (float ***)((int)ppfVar4 + 0x1d0);
     uStack_e0 = 0x912fde;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (*(code *)(*param_2)[6])();
     uStack_e0 = 4;
-    iStack_e4 = (int)pHVar4 + 0x1d4;
+    iStack_e4 = (int)ppfVar4 + 0x1d4;
     uStack_e8 = 0x912ff0;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (*(code *)(*param_2)[6])();
     uStack_e8 = 4;
     uStack_f0 = 0x913002;
-    puStack_ec = (undefined4 *)((int)pHVar4 + 0x1d8);
-    (**(code **)(*(int *)param_2 + 0x18))();
+    puStack_ec = (undefined4 *)((int)ppfVar4 + 0x1d8);
+    (*(code *)(*param_2)[6])();
     if ((*puStack_c8 & 0xfff00000) < 0x400000) {
-      *(undefined4 *)((int)pHVar4 + 0x1dc) = *(undefined4 *)((int)pHVar4 + 0x1d8);
+      *(undefined4 *)((int)ppfVar4 + 0x1dc) = *(undefined4 *)((int)ppfVar4 + 0x1d8);
     }
     else {
       uStack_f0 = 4;
-      iStack_f4 = (int)pHVar4 + 0x1dc;
+      iStack_f4 = (int)ppfVar4 + 0x1dc;
       uStack_f8 = 0x913028;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (*(code *)(*param_2)[6])();
     }
-    pHVar4 = pHStack_d8;
+    ppfVar4 = ppfStack_d8;
     uStack_f0 = 4;
-    iStack_f4 = (int)pHStack_d8 + 0x1e0;
+    iStack_f4 = (int)ppfStack_d8 + 0x1e0;
     uStack_f8 = 0x913048;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (*(code *)(*param_2)[6])();
     uStack_f8 = 4;
-    iStack_fc = (int)pHVar4 + 0x1e4;
+    iStack_fc = (int)ppfVar4 + 0x1e4;
     uStack_100 = 0x91305a;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (*(code *)(*param_2)[6])();
     uStack_100 = 4;
-    iStack_104 = (int)pHVar4 + 0x1e8;
+    iStack_104 = (int)ppfVar4 + 0x1e8;
     uStack_108 = 0x91306c;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (*(code *)(*param_2)[6])();
     uStack_108 = 4;
-    iStack_10c = (int)pHVar4 + 0x1ec;
+    iStack_10c = (int)ppfVar4 + 0x1ec;
     uStack_110 = 0x91307e;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (*(code *)(*param_2)[6])();
     uStack_110 = 8;
-    iStack_114 = (int)pHVar4 + 0x1f0;
+    iStack_114 = (int)ppfVar4 + 0x1f0;
     uStack_118 = 0x913090;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (*(code *)(*param_2)[6])();
     uStack_118 = 8;
-    aiStack_124[2] = (int)pHVar4 + 0x1f8;
+    aiStack_124[2] = (int)ppfVar4 + 0x1f8;
     aiStack_124[1] = 0x9130a2;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (*(code *)(*param_2)[6])();
     aiStack_124[1] = 8;
-    aiStack_124[0] = (int)pHVar4 + 0x200;
+    aiStack_124[0] = (int)ppfVar4 + 0x200;
     puStack_128 = (uint *)0x9130b4;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (*(code *)(*param_2)[6])();
     puStack_128 = (uint *)0x8;
-    aiStack_134[2] = (int)pHVar4 + 0x208;
+    aiStack_134[2] = (int)ppfVar4 + 0x208;
     aiStack_134[1] = 0x9130c6;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (*(code *)(*param_2)[6])();
     aiStack_134[1] = 4;
-    aiStack_134[0] = (int)pHVar4 + 0x210;
+    aiStack_134[0] = (int)ppfVar4 + 0x210;
     iStack_138 = 0x9130d8;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (*(code *)(*param_2)[6])();
     iStack_138 = 4;
-    iStack_13c = (int)pHVar4 + 0x214;
+    iStack_13c = (int)ppfVar4 + 0x214;
     uStack_140 = 0x9130ea;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (*(code *)(*param_2)[6])();
     uStack_140 = 4;
     piStack_144 = aiStack_134 + 2;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (*(code *)(*param_2)[6])();
     Vec_ReserveDwords(aiStack_134[0]);
     iVar8 = 0;
     if (0 < aiStack_134[0]) {
       do {
         aiStack_124[0] = Serial_CreateObjectFromClass(param_2,aiStack_124[2],4,DAT_01957920);
-        iVar9 = *(int *)((int)pHVar4 + 0x21c);
+        iVar9 = *(int *)((int)ppfVar4 + 0x21c);
         if ((iVar9 == 0) ||
-           ((uint)(*(int *)((int)pHVar4 + 0x224) - iVar9 >> 2) <=
-            (uint)(*(int *)((int)pHVar4 + 0x220) - iVar9 >> 2))) {
-          Vec_InsertCountDwords(*(undefined4 *)((int)pHVar4 + 0x220),1,aiStack_124);
+           ((uint)(*(int *)((int)ppfVar4 + 0x224) - iVar9 >> 2) <=
+            (uint)(*(int *)((int)ppfVar4 + 0x220) - iVar9 >> 2))) {
+          Vec_InsertCountDwords(*(undefined4 *)((int)ppfVar4 + 0x220),1,aiStack_124);
         }
         else {
-          piVar10 = *(int **)((int)pHVar4 + 0x220);
+          piVar10 = *(int **)((int)ppfVar4 + 0x220);
           *piVar10 = aiStack_124[0];
-          *(int **)((int)pHVar4 + 0x220) = piVar10 + 1;
+          *(int **)((int)ppfVar4 + 0x220) = piVar10 + 1;
         }
         iVar8 = iVar8 + 1;
       } while (iVar8 < aiStack_134[0]);
     }
     iVar11 = 4;
     piVar10 = aiStack_134;
-    (**(code **)(*(int *)param_2 + 0x18))(piVar10,4);
+    (*(code *)(*param_2)[6])(piVar10,4);
     iVar8 = iStack_138;
     Vec_ReserveDwords(iStack_13c);
     iVar9 = 0;
@@ -9692,7 +9700,7 @@ sr::HUDBinding::vf01(HUDBinding *this,HUDBinding *param_2,HUDBinding *param_3,in
       iVar8 = iStack_138;
     }
     else {
-      (**(code **)(*(int *)param_2 + 0x18))(&iStack_13c,4);
+      (*(code *)(*param_2)[6])(&iStack_13c,4);
       iVar8 = iStack_138;
       Vec_ReserveDwords(iStack_13c);
       aiStack_134[2] = 0;
@@ -9717,8 +9725,8 @@ sr::HUDBinding::vf01(HUDBinding *this,HUDBinding *param_2,HUDBinding *param_3,in
     }
     iVar9 = iStack_138;
     if (0x7fffff < (*puVar7 & 0xfff00000)) {
-      (**(code **)(*(int *)param_2 + 0x18))(iStack_138 + 0x248,8);
-      (**(code **)(*(int *)param_2 + 0x18))(&piStack_144,4);
+      (*(code *)(*param_2)[6])(iStack_138 + 0x248,8);
+      (*(code *)(*param_2)[6])(&piStack_144,4);
       Vec_ReserveDwords(piVar10);
       iVar8 = 0;
       if (0 < (int)piVar10) {
@@ -9738,9 +9746,9 @@ sr::HUDBinding::vf01(HUDBinding *this,HUDBinding *param_2,HUDBinding *param_3,in
           iVar8 = iVar8 + 1;
         } while (iVar8 < (int)piVar10);
       }
-      (**(code **)(*(int *)param_2 + 0x18))(iVar11 + 0x260,8);
-      (**(code **)(*(int *)param_2 + 0x18))(iVar11 + 0x268,4);
-      (**(code **)(*(int *)param_2 + 0x18))(iVar11 + 0x26c,4);
+      (*(code *)(*param_2)[6])(iVar11 + 0x260,8);
+      (*(code *)(*param_2)[6])(iVar11 + 0x268,4);
+      (*(code *)(*param_2)[6])(iVar11 + 0x26c,4);
       puVar7 = puStack_128;
       iVar8 = iStack_138;
     }
@@ -9756,11 +9764,11 @@ sr::HUDBinding::vf01(HUDBinding *this,HUDBinding *param_2,HUDBinding *param_3,in
       Stream_ReadWString(param_2,iVar8 + 0x288);
     }
     if (0xafffff < (*puVar7 & 0xfff00000)) {
-      (**(code **)(*(int *)param_2 + 0x18))(iVar8 + 0x290,8);
-      (**(code **)(*(int *)param_2 + 0x18))(iVar8 + 0x298,8);
-      (**(code **)(*(int *)param_2 + 0x18))(iVar8 + 0x2a0,0x10);
-      (**(code **)(*(int *)param_2 + 0x18))(iVar8 + 0x2b0,0x10);
-      (**(code **)(*(int *)param_2 + 0x18))(iVar8 + 0x2c0,0x10);
+      (*(code *)(*param_2)[6])(iVar8 + 0x290,8);
+      (*(code *)(*param_2)[6])(iVar8 + 0x298,8);
+      (*(code *)(*param_2)[6])(iVar8 + 0x2a0,0x10);
+      (*(code *)(*param_2)[6])(iVar8 + 0x2b0,0x10);
+      (*(code *)(*param_2)[6])(iVar8 + 0x2c0,0x10);
     }
   }
   return;
@@ -9905,7 +9913,7 @@ void __thiscall sr::HUDControl::vf02(HUDControl *this,int *param_2,int param_3)
   int iStack_100;
   undefined4 uStack_fc;
   int *piStack_f8;
-  HUDControl *pHStack_f4;
+  undefined1 *puStack_f4;
   int **ppiStack_f0;
   int iStack_ec;
   int *piStack_e8;
@@ -9914,156 +9922,156 @@ void __thiscall sr::HUDControl::vf02(HUDControl *this,int *param_2,int param_3)
   int iStack_dc;
   int *piStack_d8;
   int iStack_d4;
-  HUDControl *pHStack_d0;
+  undefined1 *puStack_d0;
   int iStack_cc;
-  HUDControl *pHStack_c8;
+  undefined1 *puStack_c8;
   int iStack_c4;
-  HUDControl *pHStack_c0;
+  undefined1 *puStack_c0;
   int iStack_bc;
-  HUDControl *pHStack_b8;
+  float *pfStack_b8;
   int iStack_b4;
-  HUDControl *pHStack_b0;
+  undefined1 *puStack_b0;
   undefined4 uStack_ac;
-  HUDControl *pHStack_a8;
+  float *pfStack_a8;
   undefined4 uStack_a4;
-  HUDControl *pHStack_a0;
+  float *pfStack_a0;
   undefined4 uStack_9c;
-  HUDControl *pHStack_98;
+  float *pfStack_98;
   undefined4 uStack_94;
-  HUDControl *pHStack_90;
+  float *pfStack_90;
   undefined4 uStack_8c;
-  HUDControl *pHStack_88;
+  float *pfStack_88;
   undefined4 uStack_84;
-  HUDControl *pHStack_80;
+  int *piStack_80;
   undefined4 uStack_7c;
-  HUDControl *pHStack_78;
+  int *piStack_78;
   undefined4 uStack_74;
-  HUDControl *pHStack_70;
+  int *piStack_70;
   undefined4 uStack_6c;
-  HUDControl *pHStack_68;
+  int *piStack_68;
   undefined4 uStack_64;
-  HUDControl *pHStack_60;
+  int *piStack_60;
   undefined4 uStack_5c;
-  HUDControl *pHStack_58;
+  int *piStack_58;
   undefined4 uStack_54;
-  HUDControl *pHStack_50;
+  undefined1 *puStack_50;
   undefined4 uStack_4c;
-  HUDControl *pHStack_48;
+  int *piStack_48;
   undefined4 uStack_44;
-  HUDControl *pHStack_40;
+  int *piStack_40;
   undefined4 uStack_3c;
-  HUDControl *pHStack_38;
+  undefined1 *puStack_38;
   undefined4 uStack_34;
-  HUDControl *pHStack_30;
+  undefined1 *puStack_30;
   undefined4 uStack_2c;
-  HUDControl *pHStack_28;
+  int *piStack_28;
   undefined4 uStack_24;
-  HUDControl *pHStack_20;
+  int *piStack_20;
   int iStack_1c;
   
   iStack_1c = param_3;
-  pHStack_20 = (HUDControl *)param_2;
+  piStack_20 = param_2;
   uStack_24 = 0x9138c8;
   HUDElement::vf02();
   iVar2 = 0;
   if (*(int *)(param_3 + 0xc) < 1) {
     iStack_1c = 4;
-    pHStack_20 = this + 0xb0;
+    piStack_20 = &this->field_b0;
     uStack_24 = 0x9138e5;
     (**(code **)(*param_2 + 0x1c))();
     uStack_24 = 4;
-    pHStack_28 = this + 0xbc;
+    piStack_28 = &this->field_bc;
     uStack_2c = 0x9138f7;
     (**(code **)(*param_2 + 0x1c))();
     uStack_2c = 4;
-    pHStack_30 = this + 200;
+    puStack_30 = &this->field_0xc8;
     uStack_34 = 0x913909;
     (**(code **)(*param_2 + 0x1c))();
     uStack_34 = 4;
-    pHStack_38 = this + 0xcc;
+    puStack_38 = &this->field_0xcc;
     uStack_3c = 0x91391b;
     (**(code **)(*param_2 + 0x1c))();
     uStack_3c = 4;
-    pHStack_40 = this + 0xb4;
+    piStack_40 = &this->field_b4;
     uStack_44 = 0x91392d;
     (**(code **)(*param_2 + 0x1c))();
     uStack_44 = 4;
-    pHStack_48 = this + 0xb8;
+    piStack_48 = &this->field_b8;
     uStack_4c = 0x91393f;
     (**(code **)(*param_2 + 0x1c))();
     uStack_4c = 8;
-    pHStack_50 = this + 0xc0;
+    puStack_50 = &this->field_0xc0;
     uStack_54 = 0x913951;
     (**(code **)(*param_2 + 0x1c))();
     uStack_54 = 4;
-    pHStack_58 = this + 0xd0;
+    piStack_58 = &this->field_d0;
     uStack_5c = 0x913963;
     (**(code **)(*param_2 + 0x1c))();
     uStack_5c = 4;
-    pHStack_60 = this + 0xd4;
+    piStack_60 = &this->field_d4;
     uStack_64 = 0x913975;
     (**(code **)(*param_2 + 0x1c))();
     uStack_64 = 4;
-    pHStack_68 = this + 0xd8;
+    piStack_68 = &this->field_d8;
     uStack_6c = 0x913987;
     (**(code **)(*param_2 + 0x1c))();
     uStack_6c = 4;
-    pHStack_70 = this + 0xdc;
+    piStack_70 = &this->field_dc;
     uStack_74 = 0x913999;
     (**(code **)(*param_2 + 0x1c))();
     uStack_74 = 4;
-    pHStack_78 = this + 0xe0;
+    piStack_78 = &this->field_e0;
     uStack_7c = 0x9139ab;
     (**(code **)(*param_2 + 0x1c))();
     uStack_7c = 4;
-    pHStack_80 = this + 0xe4;
+    piStack_80 = &this->field_e4;
     uStack_84 = 0x9139bd;
     (**(code **)(*param_2 + 0x1c))();
     uStack_84 = 8;
-    pHStack_88 = this + 0xe8;
+    pfStack_88 = &this->field_e8;
     uStack_8c = 0x9139cf;
     (**(code **)(*param_2 + 0x1c))();
     uStack_8c = 8;
-    pHStack_90 = this + 0xf0;
+    pfStack_90 = &this->field_f0;
     uStack_94 = 0x9139e1;
     (**(code **)(*param_2 + 0x1c))();
     uStack_94 = 8;
-    pHStack_98 = this + 0xf8;
+    pfStack_98 = &this->field_f8;
     uStack_9c = 0x9139f3;
     (**(code **)(*param_2 + 0x1c))();
     uStack_9c = 8;
-    pHStack_a0 = this + 0x100;
+    pfStack_a0 = &this->field_100;
     uStack_a4 = 0x913a05;
     (**(code **)(*param_2 + 0x1c))();
     uStack_a4 = 8;
-    pHStack_a8 = this + 0x108;
+    pfStack_a8 = &this->field_108;
     uStack_ac = 0x913a17;
     (**(code **)(*param_2 + 0x1c))();
     uStack_ac = 8;
-    pHStack_b0 = this + 0x110;
+    puStack_b0 = &this->field_0x110;
     iStack_b4 = 0x913a29;
     (**(code **)(*param_2 + 0x1c))();
     iStack_b4 = 4;
-    pHStack_b8 = this + 0x118;
+    pfStack_b8 = &this->field_118;
     iStack_bc = 0x913a3b;
     (**(code **)(*param_2 + 0x1c))();
     iStack_bc = 8;
-    pHStack_c0 = this + 0x11c;
+    puStack_c0 = &this->field_0x11c;
     iStack_c4 = 0x913a4d;
     (**(code **)(*param_2 + 0x1c))();
     iStack_c4 = 4;
-    pHStack_c8 = this + 0x124;
+    puStack_c8 = &this->field_0x124;
     iStack_cc = 0x913a5f;
     (**(code **)(*param_2 + 0x1c))();
     iStack_cc = 4;
-    pHStack_d0 = this + 0x128;
+    puStack_d0 = &this->field_0x128;
     iStack_d4 = 0x913a71;
     (**(code **)(*param_2 + 0x1c))();
-    if (*(int *)(this + 0x130) == 0) {
+    if (this->field_130 == 0) {
       iStack_b4 = 0;
     }
     else {
-      iStack_b4 = *(int *)(this + 0x134) - *(int *)(this + 0x130) >> 2;
+      iStack_b4 = (int)(this->field_134 - this->field_130) >> 2;
     }
     iStack_d4 = 4;
     piStack_d8 = &iStack_b4;
@@ -10078,11 +10086,11 @@ void __thiscall sr::HUDControl::vf02(HUDControl *this,int *param_2,int param_3)
         iVar2 = iVar2 + 1;
       } while (iVar2 < iStack_bc);
     }
-    if (*(int *)(this + 0x140) == 0) {
+    if (this->field_140 == 0) {
       iStack_bc = 0;
     }
     else {
-      iStack_bc = *(int *)(this + 0x144) - *(int *)(this + 0x140) >> 2;
+      iStack_bc = (int)(this->field_144 - this->field_140) >> 2;
     }
     iStack_dc = 4;
     piStack_e0 = &iStack_bc;
@@ -10098,11 +10106,11 @@ void __thiscall sr::HUDControl::vf02(HUDControl *this,int *param_2,int param_3)
         iVar2 = iVar2 + 1;
       } while (iVar2 < iStack_c4);
     }
-    if (*(int *)(this + 0x150) == 0) {
+    if (this->field_150 == 0) {
       iStack_c4 = 0;
     }
     else {
-      iStack_c4 = *(int *)(this + 0x154) - *(int *)(this + 0x150) >> 2;
+      iStack_c4 = (int)(this->field_154 - this->field_150) >> 2;
     }
     iStack_e4 = 4;
     piStack_e8 = &iStack_c4;
@@ -10113,78 +10121,78 @@ void __thiscall sr::HUDControl::vf02(HUDControl *this,int *param_2,int param_3)
       do {
         iStack_ec = param_3;
         ppiStack_f0 = (int **)param_2;
-        pHStack_f4 = (HUDControl *)0x913b56;
+        puStack_f4 = (undefined1 *)0x913b56;
         Serialize_WriteRange();
         iVar2 = iVar2 + 1;
       } while (iVar2 < iStack_cc);
     }
-    if (*(int *)(this + 0x160) == 0) {
+    if (this->field_160 == 0) {
       piStack_d8 = (int *)0x0;
     }
     else {
-      piStack_d8 = (int *)((*(int *)(this + 0x164) - *(int *)(this + 0x160)) / 0x44);
+      piStack_d8 = (int *)((int)(this->field_164 - this->field_160) / 0x44);
     }
     iStack_ec = 4;
     ppiStack_f0 = &piStack_d8;
-    pHStack_f4 = (HUDControl *)0x913b9c;
+    puStack_f4 = (undefined1 *)0x913b9c;
     (**(code **)(*param_2 + 0x1c))();
     iVar2 = 0;
     iStack_dc = 0;
     if (0 < (int)piStack_e0) {
       do {
-        piStack_f8 = (int *)(*(int *)(this + 0x160) + iVar2);
-        pHStack_f4 = (HUDControl *)0x8;
+        piStack_f8 = (int *)(this->field_160 + iVar2);
+        puStack_f4 = (undefined1 *)0x8;
         uStack_fc = 0x913bc4;
         (**(code **)(*param_2 + 0x1c))();
-        iStack_100 = iVar2 + 8 + *(int *)(this + 0x160);
+        iStack_100 = iVar2 + 8 + this->field_160;
         uStack_fc = 8;
         uStack_104 = 0x913bda;
         (**(code **)(*param_2 + 0x1c))();
-        iStack_108 = iVar2 + 0x10 + *(int *)(this + 0x160);
+        iStack_108 = iVar2 + 0x10 + this->field_160;
         uStack_104 = 1;
         uStack_10c = 0x913bf0;
         (**(code **)(*param_2 + 0x1c))();
-        iStack_110 = iVar2 + 0x11 + *(int *)(this + 0x160);
+        iStack_110 = iVar2 + 0x11 + this->field_160;
         uStack_10c = 1;
         uStack_114 = 0x913c06;
         (**(code **)(*param_2 + 0x1c))();
-        iStack_118 = iVar2 + 0x12 + *(int *)(this + 0x160);
+        iStack_118 = iVar2 + 0x12 + this->field_160;
         uStack_114 = 1;
         uStack_11c = 0x913c1c;
         (**(code **)(*param_2 + 0x1c))();
-        iStack_120 = iVar2 + 0x14 + *(int *)(this + 0x160);
+        iStack_120 = iVar2 + 0x14 + this->field_160;
         uStack_11c = 4;
         uStack_124 = 0x913c32;
         (**(code **)(*param_2 + 0x1c))();
-        iStack_128 = iVar2 + 0x1c + *(int *)(this + 0x160);
+        iStack_128 = iVar2 + 0x1c + this->field_160;
         uStack_124 = 4;
         uStack_12c = 0x913c48;
         (**(code **)(*param_2 + 0x1c))();
-        iStack_130 = iVar2 + 0x18 + *(int *)(this + 0x160);
+        iStack_130 = iVar2 + 0x18 + this->field_160;
         uStack_12c = 4;
         uStack_134 = 0x913c5e;
         (**(code **)(*param_2 + 0x1c))();
-        iStack_138 = iVar2 + 0x20 + *(int *)(this + 0x160);
+        iStack_138 = iVar2 + 0x20 + this->field_160;
         uStack_134 = 4;
         iStack_13c = 0x913c74;
         (**(code **)(*param_2 + 0x1c))();
         iStack_13c = 4;
-        (**(code **)(*param_2 + 0x1c))(iVar2 + 0x24 + *(int *)(this + 0x160));
-        (**(code **)(*param_2 + 0x1c))(iVar2 + 0x2c + *(int *)(this + 0x160),4);
-        (**(code **)(*param_2 + 0x1c))(iVar2 + 0x28 + *(int *)(this + 0x160),4);
-        (**(code **)(*param_2 + 0x1c))(iVar2 + 0x30 + *(int *)(this + 0x160),4);
-        iVar1 = *(int *)(iVar2 + 0x38 + *(int *)(this + 0x160));
+        (**(code **)(*param_2 + 0x1c))(iVar2 + 0x24 + this->field_160);
+        (**(code **)(*param_2 + 0x1c))(iVar2 + 0x2c + this->field_160,4);
+        (**(code **)(*param_2 + 0x1c))(iVar2 + 0x28 + this->field_160,4);
+        (**(code **)(*param_2 + 0x1c))(iVar2 + 0x30 + this->field_160,4);
+        iVar1 = *(int *)(iVar2 + 0x38 + this->field_160);
         iVar3 = 0;
         if (iVar1 == 0) {
           iStack_13c = 0;
         }
         else {
-          iStack_13c = *(int *)(iVar2 + *(int *)(this + 0x160) + 0x3c) - iVar1 >> 2;
+          iStack_13c = *(int *)(iVar2 + this->field_160 + 0x3c) - iVar1 >> 2;
         }
         (**(code **)(*param_2 + 0x1c))(&iStack_13c,4);
         if (0 < iStack_d4) {
           do {
-            pHStack_f4 = pHStack_d0;
+            puStack_f4 = puStack_d0;
             piStack_f8 = param_2;
             uStack_fc = 0x913d28;
             Serialize_WriteRange();
@@ -10265,12 +10273,12 @@ void __thiscall sr::HUDControl::vf0F(HUDControl *this)
   puStack_10 = &LAB_00e67e9b;
   local_14 = ExceptionList;
   ExceptionList = &local_14;
-  HUDElement::vf0F((HUDElement *)this,DAT_01106d90 ^ (uint)(auStack_ae + -10));
-  if (this[0xc] == (HUDControl)0x0) {
+  HUDElement::vf0F(&this->base,DAT_01106d90 ^ (uint)(auStack_ae + -10));
+  if ((this->base).flag_0c == false) {
     ExceptionList = local_14;
     return;
   }
-  if (*(int *)(this + 0xb0) == 3) {
+  if (this->field_b0 == 3) {
     ExceptionList = local_14;
     return;
   }
@@ -10284,64 +10292,64 @@ void __thiscall sr::HUDControl::vf0F(HUDControl *this)
     ExceptionList = local_14;
     return;
   }
-  local_98 = *(float *)(this + 0x10);
-  local_94 = *(float *)(this + 0x14);
+  local_98 = (this->base).field_10;
+  local_94 = (this->base).field_14;
   HUD_ComputeLayoutX(&local_28);
-  if (*(double *)(this + 0x170) == 0.0) {
+  if (this->field_170 == 0.0) {
     fVar12 = 0.0;
   }
   else {
-    fVar12 = (float)(*(double *)(DAT_0126deec + 0x30) - *(double *)(this + 0x170));
+    fVar12 = (float)(*(double *)(DAT_0126deec + 0x30) - this->field_170);
   }
-  *(undefined8 *)(this + 0x170) = *(undefined8 *)(DAT_0126deec + 0x30);
-  if (0.0 < *(float *)(this + 0x178)) {
-    fVar12 = *(float *)(this + 0x178) - fVar12;
-    *(float *)(this + 0x178) = fVar12;
+  this->field_170 = *(double *)(DAT_0126deec + 0x30);
+  if (0.0 < this->field_178) {
+    fVar12 = this->field_178 - fVar12;
+    this->field_178 = fVar12;
     if (fVar12 < 0.0) {
       fVar12 = 0.0;
     }
-    *(float *)(this + 0x178) = fVar12;
+    this->field_178 = fVar12;
   }
-  switch(*(undefined4 *)(this + 0x16c)) {
+  switch(this->field_16c) {
   case 0:
     cVar1 = FUN_0078cd70();
     if ((cVar1 == '\0') && (cVar1 = func_0x0078e570(), cVar1 == '\0')) break;
-    *(undefined4 *)(this + 0x178) = *(undefined4 *)(this + 0xb4);
+    this->field_178 = (float)this->field_b4;
     goto code_r0x00913f6b;
   case 1:
     cVar1 = FUN_0078cd70();
     if ((cVar1 == '\0') && (cVar1 = func_0x0078e570(), cVar1 == '\0')) {
-      if (*(float *)(this + 0x178) == 0.0) {
-        *(undefined4 *)(this + 0x16c) = 0;
+      if (this->field_178 == 0.0) {
+        this->field_16c = 0;
       }
     }
     else {
-      *(undefined4 *)(this + 0x16c) = 3;
+      this->field_16c = 3;
     }
     break;
   case 2:
     cVar1 = FUN_0078cd70();
     if ((cVar1 == '\0') && (cVar1 = func_0x0078e570(), cVar1 == '\0')) {
-      *(undefined4 *)(this + 0x16c) = 0;
-      *(undefined4 *)(this + 0x178) = *(undefined4 *)(this + 0xb8);
+      this->field_16c = 0;
+      this->field_178 = (float)this->field_b8;
     }
     break;
   case 3:
     cVar1 = FUN_0078cd70();
     if ((cVar1 == '\0') && (cVar1 = func_0x0078e570(), cVar1 == '\0')) {
-      *(undefined4 *)(this + 0x16c) = 1;
+      this->field_16c = 1;
       break;
     }
-    if (*(float *)(this + 0x178) != 0.0) break;
+    if (this->field_178 != 0.0) break;
 code_r0x00913f6b:
-    *(undefined4 *)(this + 0x16c) = 2;
+    this->field_16c = 2;
   }
   local_74 = 0;
   local_70 = 0;
-  while ((*(int *)(this + 0x160) != 0 &&
-         (local_74 < (uint)((*(int *)(this + 0x164) - *(int *)(this + 0x160)) / 0x44)))) {
-    pfVar10 = (float *)(*(int *)(this + 0x160) + local_70);
-    switch(*(undefined4 *)(this + 0x16c)) {
+  while ((this->field_160 != 0 &&
+         (local_74 < (uint)((int)(this->field_164 - this->field_160) / 0x44)))) {
+    pfVar10 = (float *)(this->field_160 + local_70);
+    switch(this->field_16c) {
     case 0:
       if (*(char *)(pfVar10 + 4) == '\0') {
         local_7c = *pfVar10;
@@ -10365,11 +10373,11 @@ LAB_00913ffc:
       for (uVar7 = 0;
           (pfVar10[0xe] != 0.0 && (uVar7 < (uint)((int)pfVar10[0xf] - (int)pfVar10[0xe] >> 2)));
           uVar7 = uVar7 + 1) {
-        Wrap_ForwardWithLookup(&local_a0,&local_98,*(undefined4 *)(this + 0x18),1,1,0xbf800000);
+        Wrap_ForwardWithLookup(&local_a0,&local_98,(this->base).owner,1,1,0xbf800000);
       }
       if (*(char *)((int)pfVar10 + 0x12) != '\0') {
         local_6c = local_a0;
-        uVar4 = *(undefined4 *)(*(int *)(this + 0xb0) * 0x10 + 0x338 + local_80);
+        uVar4 = *(undefined4 *)(this->field_b0 * 0x10 + 0x338 + local_80);
         iVar8 = 0;
         local_68 = local_9c;
         local_a1 = '\0';
@@ -10380,9 +10388,9 @@ LAB_00913ffc:
         local_5c = 0;
         local_64 = 0;
         iVar2 = Map_CheckRangeNonEmpty(uVar4);
-        local_34 = *(undefined4 *)(*(int *)(this + 0xb0) * 0x10 + 0x33c + local_80);
+        local_34 = *(undefined4 *)(this->field_b0 * 0x10 + 0x33c + local_80);
         iVar3 = Map_CompareRangeThenCall(local_34);
-        iVar9 = *(int *)((*(int *)(this + 0xb0) + 0x34) * 0x10 + local_80);
+        iVar9 = *(int *)((this->field_b0 + 0x34) * 0x10 + local_80);
         local_2c = iVar3;
         if (iVar2 == 0) {
           if (iVar3 == 0) {
@@ -10426,111 +10434,103 @@ LAB_0091424d:
 LAB_0091424f:
           iVar9 = local_88;
         }
-        local_20 = *(float *)(this + 0xf0) * local_98;
-        local_1c = *(float *)(this + 0xf4) * local_8c * local_94;
-        local_a0 = local_6c + *(float *)(this + 0xe8) * local_98;
-        local_9c = (1.0 - local_8c) * *(float *)(this + 0xf4) * local_94 +
-                   local_68 + *(float *)(this + 0xec) * local_94;
-        uVar4 = Get_IndexedEntryAddr(*(undefined4 *)(this + 0xd0));
+        local_20 = this->field_f0 * local_98;
+        local_1c = this->field_f4 * local_8c * local_94;
+        local_a0 = local_6c + this->field_e8 * local_98;
+        local_9c = (1.0 - local_8c) * this->field_f4 * local_94 +
+                   local_68 + this->field_ec * local_94;
+        uVar4 = Get_IndexedEntryAddr(this->field_d0);
         Render_EmitQuadVertices(&local_a0,&local_20,uVar4);
         if (iVar8 != 0) {
-          local_54 = local_6c + *(float *)(this + 0xf8) * local_98;
-          local_50 = local_68 + *(float *)(this + 0xfc) * local_94;
-          local_4c = *(float *)(this + 0x100) * local_98 + local_54;
-          local_40 = *(float *)(this + 0x104) * local_94 + local_50;
+          local_54 = local_6c + this->field_f8 * local_98;
+          local_50 = local_68 + this->field_fc * local_94;
+          local_4c = this->field_100 * local_98 + local_54;
+          local_40 = this->field_104 * local_94 + local_50;
           local_48 = local_50;
           local_44 = local_4c;
           local_3c = local_54;
           local_38 = local_40;
           if (local_a1 == '\0') {
             if (local_a2) {
-              uVar5 = Get_IndexedEntryAddr(*(undefined4 *)(this + 0xdc));
+              uVar5 = Get_IndexedEntryAddr(this->field_dc);
               uVar4 = 0x3f800000;
             }
             else {
-              uVar5 = Get_IndexedEntryAddr(*(undefined4 *)(this + 0xe4));
+              uVar5 = Get_IndexedEntryAddr(this->field_e4);
               uVar4 = 0;
             }
           }
           else {
-            uVar5 = Get_IndexedEntryAddr(*(undefined4 *)(this + 0xe0));
+            uVar5 = Get_IndexedEntryAddr(this->field_e0);
             uVar4 = 0x3f800000;
           }
           Geom_BuildQuadBounds
-                    (&local_54,&local_4c,&local_44,&local_3c,uVar5,*(undefined4 *)(this + 0x18),
-                     uVar4);
+                    (&local_54,&local_4c,&local_44,&local_3c,uVar5,(this->base).owner,uVar4);
         }
-        local_7c = *(float *)(this + 0x108) * local_98;
-        local_78 = *(float *)(this + 0x10c) * local_94;
+        local_7c = this->field_108 * local_98;
+        local_78 = this->field_10c * local_94;
         local_a0 = local_6c + local_7c;
-        local_9c = (*(float *)(this + 0x118) + *(float *)(this + 0x114)) * 3.0 * local_94 +
-                   local_68 + local_78;
+        local_9c = (this->field_118 + this->field_114) * 3.0 * local_94 + local_68 + local_78;
         if (0 < local_58) {
           iVar2 = local_58;
           do {
             for (uVar7 = 0;
-                (*(int *)(this + 0x130) != 0 &&
-                (uVar7 < (uint)(*(int *)(this + 0x134) - *(int *)(this + 0x130) >> 2)));
-                uVar7 = uVar7 + 1) {
-              Wrap_ForwardWithLookup
-                        (&local_a0,&local_98,*(undefined4 *)(this + 0x18),1,1,0xbf800000);
+                (this->field_130 != 0 &&
+                (uVar7 < (uint)((int)(this->field_134 - this->field_130) >> 2))); uVar7 = uVar7 + 1)
+            {
+              Wrap_ForwardWithLookup(&local_a0,&local_98,(this->base).owner,1,1,0xbf800000);
             }
             iVar2 = iVar2 + -1;
-            local_9c = local_9c - (*(float *)(this + 0x118) + *(float *)(this + 0x114)) * local_94;
+            local_9c = local_9c - (this->field_118 + this->field_114) * local_94;
           } while (iVar2 != 0);
         }
         if (0 < iVar9) {
           do {
             for (uVar7 = 0;
-                (*(int *)(this + 0x140) != 0 &&
-                (uVar7 < (uint)(*(int *)(this + 0x144) - *(int *)(this + 0x140) >> 2)));
-                uVar7 = uVar7 + 1) {
-              uVar4 = Get_IndexedEntryAddr(*(undefined4 *)(this + 0xd8));
-              Geom_BuildSpriteQuad
-                        (&local_a0,&local_98,uVar4,1,1,*(undefined4 *)(this + 0x18),0xbf800000);
+                (this->field_140 != 0 &&
+                (uVar7 < (uint)((int)(this->field_144 - this->field_140) >> 2))); uVar7 = uVar7 + 1)
+            {
+              uVar4 = Get_IndexedEntryAddr(this->field_d8);
+              Geom_BuildSpriteQuad(&local_a0,&local_98,uVar4,1,1,(this->base).owner,0xbf800000);
             }
             iVar9 = iVar9 + -1;
-            local_9c = local_9c - (*(float *)(this + 0x118) + *(float *)(this + 0x114)) * local_94;
+            local_9c = local_9c - (this->field_118 + this->field_114) * local_94;
           } while (iVar9 != 0);
         }
         if (0 < local_5c) {
           iVar9 = local_5c;
           do {
             for (uVar7 = 0;
-                (*(int *)(this + 0x150) != 0 &&
-                (uVar7 < (uint)(*(int *)(this + 0x154) - *(int *)(this + 0x150) >> 2)));
-                uVar7 = uVar7 + 1) {
-              uVar4 = Get_IndexedEntryAddr(*(undefined4 *)(this + 0xd8));
-              Geom_BuildSpriteQuad
-                        (&local_a0,&local_98,uVar4,1,1,*(undefined4 *)(this + 0x18),0xbf800000);
+                (this->field_150 != 0 &&
+                (uVar7 < (uint)((int)(this->field_154 - this->field_150) >> 2))); uVar7 = uVar7 + 1)
+            {
+              uVar4 = Get_IndexedEntryAddr(this->field_d8);
+              Geom_BuildSpriteQuad(&local_a0,&local_98,uVar4,1,1,(this->base).owner,0xbf800000);
             }
             iVar9 = iVar9 + -1;
-            local_9c = local_9c - (*(float *)(this + 0x118) + *(float *)(this + 0x114)) * local_94;
+            local_9c = local_9c - (this->field_118 + this->field_114) * local_94;
           } while (iVar9 != 0);
         }
         if (0 < local_64) {
           iVar9 = local_64;
           do {
             for (uVar7 = 0;
-                (*(int *)(this + 0x140) != 0 &&
-                (uVar7 < (uint)(*(int *)(this + 0x144) - *(int *)(this + 0x140) >> 2)));
-                uVar7 = uVar7 + 1) {
-              uVar4 = Get_IndexedEntryAddr(*(undefined4 *)(this + 0xd4));
-              Geom_BuildSpriteQuad
-                        (&local_a0,&local_98,uVar4,1,1,*(undefined4 *)(this + 0x18),0xbf800000);
+                (this->field_140 != 0 &&
+                (uVar7 < (uint)((int)(this->field_144 - this->field_140) >> 2))); uVar7 = uVar7 + 1)
+            {
+              uVar4 = Get_IndexedEntryAddr(this->field_d4);
+              Geom_BuildSpriteQuad(&local_a0,&local_98,uVar4,1,1,(this->base).owner,0xbf800000);
             }
             iVar9 = iVar9 + -1;
-            local_9c = local_9c - (*(float *)(this + 0x118) + *(float *)(this + 0x114)) * local_94;
+            local_9c = local_9c - (this->field_118 + this->field_114) * local_94;
           } while (iVar9 != 0);
         }
       }
       iVar9 = local_80;
       if (*(char *)((int)local_60 + 0x11) != '\0') {
-        iVar2 = Map_CheckRangeNonEmpty
-                          (*(undefined4 *)(*(int *)(this + 0xb0) * 0x10 + 0x338 + local_80));
-        iVar3 = Map_CompareRangeThenCall
-                          (*(undefined4 *)(*(int *)(this + 0xb0) * 0x10 + 0x33c + iVar9));
-        iVar9 = *(int *)((*(int *)(this + 0xb0) + 0x34) * 0x10 + iVar9);
+        iVar2 = Map_CheckRangeNonEmpty(*(undefined4 *)(this->field_b0 * 0x10 + 0x338 + local_80));
+        iVar3 = Map_CompareRangeThenCall(*(undefined4 *)(this->field_b0 * 0x10 + 0x33c + iVar9));
+        iVar9 = *(int *)((this->field_b0 + 0x34) * 0x10 + iVar9);
         local_90 = 0;
         local_c = 0;
         if (iVar2 == 0) {
@@ -10555,7 +10555,7 @@ LAB_0091487d:
             DAT_01279308 = 0x3f800000;
             DAT_0127930c = 0x3f800000;
           }
-          FUN_0078d000(0,&local_a0,&local_90,&DAT_01279300,*(undefined4 *)(this + 0xbc),0x3f800000);
+          FUN_0078d000(0,&local_a0,&local_90,&DAT_01279300,this->field_bc,0x3f800000);
         }
         local_c = 0xffffffff;
         if ((local_90 != 0) && (LVar6 = InterlockedDecrement((LONG *)(local_90 + -4)), LVar6 == 0))
@@ -11171,25 +11171,25 @@ HUDControl * __thiscall sr::HUDControl::ctor_dtor(HUDControl *this,undefined4 pa
   puStack_8 = &LAB_00e67fa2;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  HUDElement::ctor_dtor((HUDElement *)this,param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x130) = 0;
-  *(undefined4 *)(this + 0x134) = 0;
-  *(undefined4 *)(this + 0x138) = 0;
-  *(undefined4 *)(this + 0x140) = 0;
-  *(undefined4 *)(this + 0x144) = 0;
-  *(undefined4 *)(this + 0x148) = 0;
-  *(undefined4 *)(this + 0x150) = 0;
-  *(undefined4 *)(this + 0x154) = 0;
-  *(undefined4 *)(this + 0x158) = 0;
-  *(undefined4 *)(this + 0x160) = 0;
-  *(undefined4 *)(this + 0x164) = 0;
-  *(undefined4 *)(this + 0x168) = 0;
-  *(undefined4 *)(this + 0x16c) = 0;
-  this[0x180] = (HUDControl)0x0;
-  *(undefined4 *)(this + 0x178) = 0;
-  *(undefined8 *)(this + 0x170) = 0;
-  *(undefined4 *)(this + 0x17c) = 0;
+  HUDElement::ctor_dtor(&this->base,param_2);
+  (this->base).base.vftable = vftable;
+  this->field_130 = 0;
+  this->field_134 = 0;
+  this->field_138 = 0;
+  this->field_140 = 0;
+  this->field_144 = 0;
+  this->field_148 = 0;
+  this->field_150 = 0;
+  this->field_154 = 0;
+  this->field_158 = 0;
+  this->field_160 = 0;
+  this->field_164 = 0;
+  this->field_168 = 0;
+  this->field_16c = 0;
+  this->field_180 = false;
+  this->field_178 = 0.0;
+  this->field_170 = 0.0;
+  this->field_17c = 0;
   ExceptionList = local_c;
   return this;
 }
@@ -11227,42 +11227,42 @@ void __thiscall sr::HUDControl::ctor_dtor(HUDControl *this)
   local_c = ExceptionList;
   uVar4 = DAT_01106d90 ^ (uint)(auStackY_ac + 0x8c);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.vftable = vftable;
   local_4 = 4;
   for (uVar6 = 0;
-      (iVar5 = *(int *)(this + 0x130), iVar5 != 0 &&
-      (uVar6 < (uint)(*(int *)(this + 0x134) - iVar5 >> 2))); uVar6 = uVar6 + 1) {
+      (iVar5 = this->field_130, iVar5 != 0 && (uVar6 < (uint)((int)(this->field_134 - iVar5) >> 2)))
+      ; uVar6 = uVar6 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar6 * 4) + 0x1c))();
   }
   for (uVar6 = 0;
-      (iVar5 = *(int *)(this + 0x140), iVar5 != 0 &&
-      (uVar6 < (uint)(*(int *)(this + 0x144) - iVar5 >> 2))); uVar6 = uVar6 + 1) {
+      (iVar5 = this->field_140, iVar5 != 0 && (uVar6 < (uint)((int)(this->field_144 - iVar5) >> 2)))
+      ; uVar6 = uVar6 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar6 * 4) + 0x1c))();
   }
   for (uVar6 = 0;
-      (iVar5 = *(int *)(this + 0x150), iVar5 != 0 &&
-      (uVar6 < (uint)(*(int *)(this + 0x154) - iVar5 >> 2))); uVar6 = uVar6 + 1) {
+      (iVar5 = this->field_150, iVar5 != 0 && (uVar6 < (uint)((int)(this->field_154 - iVar5) >> 2)))
+      ; uVar6 = uVar6 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar6 * 4) + 0x1c))(uVar4);
   }
   uVar4 = 0;
   iVar5 = 0;
   while( true ) {
     uVar6 = 0;
-    if ((*(int *)(this + 0x160) == 0) ||
-       ((uint)((*(int *)(this + 0x164) - *(int *)(this + 0x160)) / 0x44) <= uVar4)) break;
+    if ((this->field_160 == 0) || ((uint)((int)(this->field_164 - this->field_160) / 0x44) <= uVar4)
+       ) break;
     while( true ) {
-      iVar2 = *(int *)(*(int *)(this + 0x160) + 0x38 + iVar5);
-      if ((iVar2 == 0) ||
-         ((uint)(*(int *)(*(int *)(this + 0x160) + iVar5 + 0x3c) - iVar2 >> 2) <= uVar6)) break;
+      iVar2 = *(int *)(this->field_160 + 0x38 + iVar5);
+      if ((iVar2 == 0) || ((uint)(*(int *)(this->field_160 + iVar5 + 0x3c) - iVar2 >> 2) <= uVar6))
+      break;
       (**(code **)(**(int **)(iVar2 + uVar6 * 4) + 0x1c))();
       uVar6 = uVar6 + 1;
     }
     uVar4 = uVar4 + 1;
     iVar5 = iVar5 + 0x44;
   }
-  piVar7 = *(int **)(this + 0x160);
+  piVar7 = (int *)this->field_160;
   if (piVar7 != (int *)0x0) {
-    piVar3 = *(int **)(this + 0x164);
+    piVar3 = (int *)this->field_164;
     if (piVar7 != piVar3) {
       piVar7 = piVar7 + 0xe;
       do {
@@ -11276,31 +11276,31 @@ void __thiscall sr::HUDControl::ctor_dtor(HUDControl *this)
         piVar7 = piVar7 + 0x11;
       } while (piVar1 != piVar3);
     }
-    Mem_FreeOrRelease(*(undefined4 *)(this + 0x160),DAT_011e86d8);
+    Mem_FreeOrRelease(this->field_160,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x160) = 0;
-  *(undefined4 *)(this + 0x164) = 0;
-  *(undefined4 *)(this + 0x168) = 0;
-  if (*(int *)(this + 0x150) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x150),DAT_011e86d8);
+  this->field_160 = 0;
+  this->field_164 = 0;
+  this->field_168 = 0;
+  if (this->field_150 != 0) {
+    Mem_FreeOrRelease(this->field_150,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x150) = 0;
-  *(undefined4 *)(this + 0x154) = 0;
-  *(undefined4 *)(this + 0x158) = 0;
-  if (*(int *)(this + 0x140) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x140),DAT_011e86d8);
+  this->field_150 = 0;
+  this->field_154 = 0;
+  this->field_158 = 0;
+  if (this->field_140 != 0) {
+    Mem_FreeOrRelease(this->field_140,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x140) = 0;
-  *(undefined4 *)(this + 0x144) = 0;
-  *(undefined4 *)(this + 0x148) = 0;
-  if (*(int *)(this + 0x130) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x130),DAT_011e86d8);
+  this->field_140 = 0;
+  this->field_144 = 0;
+  this->field_148 = 0;
+  if (this->field_130 != 0) {
+    Mem_FreeOrRelease(this->field_130,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x130) = 0;
-  *(undefined4 *)(this + 0x134) = 0;
-  *(undefined4 *)(this + 0x138) = 0;
+  this->field_130 = 0;
+  this->field_134 = 0;
+  this->field_138 = 0;
   local_4 = 0xffffffff;
-  HUDElement::ctor_dtor((HUDElement *)this);
+  HUDElement::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -11353,8 +11353,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01957930,0x11,0x19e,9,&DAT_00f5f03c);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_00915630;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_00915630;
   DAT_0195a1a8 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -11588,8 +11588,7 @@ void Vec_ResizeRecord68(uint param_1,undefined1 param_2)
 
 // 00915e40  sr::HUDControl::vf01
 
-void __thiscall
-sr::HUDControl::vf01(HUDControl *this,HUDControl *param_2,uint *param_3,HUDControl *param_4)
+void __thiscall sr::HUDControl::vf01(HUDControl *this,int *param_2,uint *param_3,float *param_4)
 
 {
   int iVar1;
@@ -11613,348 +11612,346 @@ sr::HUDControl::vf01(HUDControl *this,HUDControl *param_2,uint *param_3,HUDContr
   undefined4 uStack_f0;
   int iStack_ec;
   undefined4 uStack_e8;
-  HUDControl *pHStack_e4;
-  HUDControl *pHStack_e0;
-  HUDControl *pHStack_dc;
-  HUDControl *pHStack_d8;
-  HUDControl *pHStack_d4;
-  HUDControl *pHStack_d0;
-  HUDControl *pHStack_cc;
-  HUDControl *pHStack_c8;
-  HUDControl *pHStack_c4;
+  int *piStack_e4;
+  float *pfStack_e0;
+  int *piStack_dc;
+  float **ppfStack_d8;
+  float **ppfStack_d4;
+  float *pfStack_d0;
+  undefined1 **ppuStack_cc;
+  float **ppfStack_c8;
+  float **ppfStack_c4;
   int iStack_c0;
-  HUDControl *pHStack_bc;
+  float *pfStack_bc;
   undefined4 uStack_b8;
-  HUDControl *pHStack_b4;
+  undefined1 *puStack_b4;
   undefined1 *puStack_b0;
-  HUDControl *pHStack_ac;
+  float *pfStack_ac;
   uint *puStack_a8;
-  HUDControl *pHStack_a4;
+  float *pfStack_a4;
   undefined4 uStack_a0;
-  HUDControl *pHStack_9c;
+  float *pfStack_9c;
   undefined4 uStack_98;
-  HUDControl *pHStack_94;
+  float *pfStack_94;
   undefined4 uStack_90;
-  HUDControl *pHStack_8c;
+  float *pfStack_8c;
   undefined4 uStack_88;
-  HUDControl *pHStack_84;
+  int *piStack_84;
   undefined4 uStack_80;
-  HUDControl *pHStack_7c;
+  int *piStack_7c;
   undefined4 uStack_78;
-  HUDControl *pHStack_74;
+  int *piStack_74;
   undefined4 uStack_70;
-  HUDControl *pHStack_6c;
+  int *piStack_6c;
   undefined4 uStack_68;
-  HUDControl *pHStack_64;
+  int *piStack_64;
   undefined4 uStack_60;
-  HUDControl *pHStack_5c;
+  int *piStack_5c;
   undefined4 uStack_58;
-  HUDControl *pHStack_54;
+  undefined1 *puStack_54;
   undefined4 uStack_50;
-  HUDControl *pHStack_4c;
+  int *piStack_4c;
   undefined4 uStack_48;
-  HUDControl *pHStack_44;
+  int *piStack_44;
   undefined4 uStack_40;
-  HUDControl *pHStack_3c;
+  undefined1 *puStack_3c;
   undefined4 uStack_38;
-  HUDControl *pHStack_34;
+  undefined1 *puStack_34;
   undefined4 uStack_30;
-  HUDControl *pHStack_2c;
-  HUDControl *pHStack_28;
-  HUDControl *pHStack_24;
-  HUDControl *pHStack_20;
+  int *piStack_2c;
+  uint *puStack_28;
+  int *piStack_24;
+  float *pfStack_20;
   
-  pHStack_20 = param_4;
-  pHStack_24 = (HUDControl *)DAT_0195a1a8;
-  pHStack_28 = (HUDControl *)param_3;
-  pHStack_2c = (HUDControl *)0x915e62;
-  pHStack_24 = (HUDControl *)Table_FindIndexBinary();
-  pHStack_28 = param_2;
-  pHStack_2c = (HUDControl *)0x915e6f;
-  HUDElement::vf01((HUDElement *)this);
-  if (*(int *)(param_4 + 0xc) < 1) {
-    pHStack_20 = (HUDControl *)0x4;
-    pHStack_24 = this + 0xb0;
-    pHStack_28 = (HUDControl *)0x915e8b;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_28 = (HUDControl *)0x4;
-    pHStack_2c = this + 0xbc;
+  pfStack_20 = param_4;
+  piStack_24 = (int *)DAT_0195a1a8;
+  puStack_28 = param_3;
+  piStack_2c = (int *)0x915e62;
+  piStack_24 = (int *)Table_FindIndexBinary();
+  puStack_28 = (uint *)param_2;
+  piStack_2c = (int *)0x915e6f;
+  HUDElement::vf01(&this->base);
+  if ((int)param_4[3] < 1) {
+    pfStack_20 = (float *)0x4;
+    piStack_24 = &this->field_b0;
+    puStack_28 = (uint *)0x915e8b;
+    (**(code **)(*param_2 + 0x18))();
+    puStack_28 = (uint *)0x4;
+    piStack_2c = &this->field_bc;
     uStack_30 = 0x915e9d;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_30 = 4;
-    pHStack_34 = this + 200;
+    puStack_34 = &this->field_0xc8;
     uStack_38 = 0x915eaf;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_38 = 4;
-    pHStack_3c = this + 0xcc;
+    puStack_3c = &this->field_0xcc;
     uStack_40 = 0x915ec1;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_40 = 4;
-    pHStack_44 = this + 0xb4;
+    piStack_44 = &this->field_b4;
     uStack_48 = 0x915ed3;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_48 = 4;
-    pHStack_4c = this + 0xb8;
+    piStack_4c = &this->field_b8;
     uStack_50 = 0x915ee5;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_50 = 8;
-    pHStack_54 = this + 0xc0;
+    puStack_54 = &this->field_0xc0;
     uStack_58 = 0x915ef7;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_58 = 4;
-    pHStack_5c = this + 0xd0;
+    piStack_5c = &this->field_d0;
     uStack_60 = 0x915f09;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_60 = 4;
-    pHStack_64 = this + 0xd4;
+    piStack_64 = &this->field_d4;
     uStack_68 = 0x915f1b;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_68 = 4;
-    pHStack_6c = this + 0xd8;
+    piStack_6c = &this->field_d8;
     uStack_70 = 0x915f2d;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_70 = 4;
-    pHStack_74 = this + 0xdc;
+    piStack_74 = &this->field_dc;
     uStack_78 = 0x915f3f;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_78 = 4;
-    pHStack_7c = this + 0xe0;
+    piStack_7c = &this->field_e0;
     uStack_80 = 0x915f51;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_80 = 4;
-    pHStack_84 = this + 0xe4;
+    piStack_84 = &this->field_e4;
     uStack_88 = 0x915f63;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_88 = 8;
-    pHStack_8c = this + 0xe8;
+    pfStack_8c = &this->field_e8;
     uStack_90 = 0x915f75;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_90 = 8;
-    pHStack_94 = this + 0xf0;
+    pfStack_94 = &this->field_f0;
     uStack_98 = 0x915f87;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_98 = 8;
-    pHStack_9c = this + 0xf8;
+    pfStack_9c = &this->field_f8;
     uStack_a0 = 0x915f99;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_a0 = 8;
-    pHStack_a4 = this + 0x100;
+    pfStack_a4 = &this->field_100;
     puStack_a8 = (uint *)0x915fab;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     puStack_a8 = (uint *)0x8;
-    pHStack_ac = this + 0x108;
+    pfStack_ac = &this->field_108;
     puStack_b0 = (undefined1 *)0x915fbd;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     puStack_b0 = (undefined1 *)0x8;
-    pHStack_b4 = this + 0x110;
+    puStack_b4 = &this->field_0x110;
     uStack_b8 = 0x915fcf;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_b8 = 4;
-    pHStack_bc = this + 0x118;
+    pfStack_bc = &this->field_118;
     iStack_c0 = 0x915fe1;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     if (0x7fffff < (*param_3 & 0xfff00000)) {
       iStack_c0 = 8;
-      pHStack_c4 = this + 0x11c;
-      pHStack_c8 = (HUDControl *)0x916001;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      pHStack_c8 = (HUDControl *)0x4;
-      pHStack_cc = this + 0x124;
-      pHStack_d0 = (HUDControl *)0x916013;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      pHStack_d0 = (HUDControl *)0x4;
-      pHStack_d4 = this + 0x128;
-      pHStack_d8 = (HUDControl *)0x916025;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      ppfStack_c4 = (float **)&this->field_0x11c;
+      ppfStack_c8 = (float **)0x916001;
+      (**(code **)(*param_2 + 0x18))();
+      ppfStack_c8 = (float **)0x4;
+      ppuStack_cc = (undefined1 **)&this->field_0x124;
+      pfStack_d0 = (float *)0x916013;
+      (**(code **)(*param_2 + 0x18))();
+      pfStack_d0 = (float *)0x4;
+      ppfStack_d4 = (float **)&this->field_0x128;
+      ppfStack_d8 = (float **)0x916025;
+      (**(code **)(*param_2 + 0x18))();
     }
     iStack_c0 = 4;
-    pHStack_c4 = (HUDControl *)&pHStack_ac;
-    pHStack_c8 = (HUDControl *)0x916035;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_c8 = pHStack_b4;
-    pHStack_cc = (HUDControl *)0x916047;
+    ppfStack_c4 = &pfStack_ac;
+    ppfStack_c8 = (float **)0x916035;
+    (**(code **)(*param_2 + 0x18))();
+    ppfStack_c8 = (float **)puStack_b4;
+    ppuStack_cc = (undefined1 **)0x916047;
     Vec_ReserveDwords();
-    pHStack_a4 = (HUDControl *)0x0;
-    if (0 < (int)pHStack_b4) {
+    pfStack_a4 = (float *)0x0;
+    if (0 < (int)puStack_b4) {
       do {
-        pHStack_c8 = (HUDControl *)DAT_01957920;
-        pHStack_cc = (HUDControl *)0x4;
-        pHStack_d0 = param_4;
-        pHStack_d4 = param_2;
-        pHStack_d8 = (HUDControl *)0x916066;
-        pHStack_ac = (HUDControl *)Serial_CreateObjectFromClass();
-        iVar5 = *(int *)(this + 0x130);
+        ppfStack_c8 = (float **)DAT_01957920;
+        ppuStack_cc = (undefined1 **)0x4;
+        pfStack_d0 = param_4;
+        ppfStack_d4 = (float **)param_2;
+        ppfStack_d8 = (float **)0x916066;
+        pfStack_ac = (float *)Serial_CreateObjectFromClass();
+        iVar5 = this->field_130;
         if ((iVar5 == 0) ||
-           ((uint)(*(int *)(this + 0x138) - iVar5 >> 2) <=
-            (uint)(*(int *)(this + 0x134) - iVar5 >> 2))) {
-          pHStack_d0 = *(HUDControl **)(this + 0x134);
-          pHStack_c8 = (HUDControl *)&pHStack_ac;
-          pHStack_cc = (HUDControl *)0x1;
-          pHStack_d4 = (HUDControl *)0x9160b3;
+           ((uint)(this->field_138 - iVar5 >> 2) <= (uint)((int)(this->field_134 - iVar5) >> 2))) {
+          pfStack_d0 = (float *)this->field_134;
+          ppfStack_c8 = &pfStack_ac;
+          ppuStack_cc = (undefined1 **)0x1;
+          ppfStack_d4 = (float **)0x9160b3;
           Vec_InsertCountDwords();
         }
         else {
-          piVar2 = *(int **)(this + 0x134);
-          *piVar2 = (int)pHStack_ac;
-          *(int **)(this + 0x134) = piVar2 + 1;
+          piVar2 = (int *)this->field_134;
+          *piVar2 = (int)pfStack_ac;
+          this->field_134 = (uint)(piVar2 + 1);
         }
-        pHStack_a4 = pHStack_a4 + 1;
-      } while ((int)pHStack_a4 < (int)pHStack_b4);
+        pfStack_a4 = (float *)((int)pfStack_a4 + 1);
+      } while ((int)pfStack_a4 < (int)puStack_b4);
     }
-    pHStack_c8 = (HUDControl *)0x4;
-    pHStack_cc = (HUDControl *)&pHStack_b4;
-    pHStack_d0 = (HUDControl *)0x9160d4;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_d0 = pHStack_bc;
-    pHStack_d4 = (HUDControl *)0x9160e6;
+    ppfStack_c8 = (float **)0x4;
+    ppuStack_cc = &puStack_b4;
+    pfStack_d0 = (float *)0x9160d4;
+    (**(code **)(*param_2 + 0x18))();
+    pfStack_d0 = pfStack_bc;
+    ppfStack_d4 = (float **)0x9160e6;
     Vec_ReserveDwords();
-    pHStack_ac = (HUDControl *)0x0;
-    if (0 < (int)pHStack_bc) {
+    pfStack_ac = (float *)0x0;
+    if (0 < (int)pfStack_bc) {
       do {
-        pHStack_d0 = (HUDControl *)DAT_01957920;
-        pHStack_d4 = (HUDControl *)0x4;
-        pHStack_d8 = param_4;
-        pHStack_dc = param_2;
-        pHStack_e0 = (HUDControl *)0x916105;
-        pHStack_b4 = (HUDControl *)Serial_CreateObjectFromClass();
-        iVar5 = *(int *)(this + 0x140);
+        pfStack_d0 = (float *)DAT_01957920;
+        ppfStack_d4 = (float **)0x4;
+        ppfStack_d8 = (float **)param_4;
+        piStack_dc = param_2;
+        pfStack_e0 = (float *)0x916105;
+        puStack_b4 = (undefined1 *)Serial_CreateObjectFromClass();
+        iVar5 = this->field_140;
         if ((iVar5 == 0) ||
-           ((uint)(*(int *)(this + 0x148) - iVar5 >> 2) <=
-            (uint)(*(int *)(this + 0x144) - iVar5 >> 2))) {
-          pHStack_d8 = *(HUDControl **)(this + 0x144);
-          pHStack_d0 = (HUDControl *)&pHStack_b4;
-          pHStack_d4 = (HUDControl *)0x1;
-          pHStack_dc = (HUDControl *)0x916152;
+           ((uint)(this->field_148 - iVar5 >> 2) <= (uint)((int)(this->field_144 - iVar5) >> 2))) {
+          ppfStack_d8 = (float **)this->field_144;
+          pfStack_d0 = (float *)&puStack_b4;
+          ppfStack_d4 = (float **)0x1;
+          piStack_dc = (int *)0x916152;
           Vec_InsertCountDwords();
         }
         else {
-          piVar2 = *(int **)(this + 0x144);
-          *piVar2 = (int)pHStack_b4;
-          *(int **)(this + 0x144) = piVar2 + 1;
+          piVar2 = (int *)this->field_144;
+          *piVar2 = (int)puStack_b4;
+          this->field_144 = (uint)(piVar2 + 1);
         }
-        pHStack_ac = pHStack_ac + 1;
-      } while ((int)pHStack_ac < (int)pHStack_bc);
+        pfStack_ac = (float *)((int)pfStack_ac + 1);
+      } while ((int)pfStack_ac < (int)pfStack_bc);
     }
     if (0x4fffff < (*puStack_a8 & 0xfff00000)) {
-      pHStack_d0 = (HUDControl *)0x4;
-      pHStack_d4 = (HUDControl *)&pHStack_bc;
-      pHStack_d8 = (HUDControl *)0x916189;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      pHStack_d0 = pHStack_bc;
-      pHStack_d4 = (HUDControl *)0x91619b;
+      pfStack_d0 = (float *)0x4;
+      ppfStack_d4 = &pfStack_bc;
+      ppfStack_d8 = (float **)0x916189;
+      (**(code **)(*param_2 + 0x18))();
+      pfStack_d0 = pfStack_bc;
+      ppfStack_d4 = (float **)0x91619b;
       Vec_ReserveDwords();
-      pHStack_ac = (HUDControl *)0x0;
-      pHStack_d8 = param_4;
-      if (0 < (int)pHStack_bc) {
+      pfStack_ac = (float *)0x0;
+      ppfStack_d8 = (float **)param_4;
+      if (0 < (int)pfStack_bc) {
         do {
-          pHStack_d0 = (HUDControl *)DAT_01957920;
-          pHStack_d4 = (HUDControl *)0x4;
-          pHStack_dc = param_2;
-          pHStack_e0 = (HUDControl *)0x9161c0;
+          pfStack_d0 = (float *)DAT_01957920;
+          ppfStack_d4 = (float **)0x4;
+          piStack_dc = param_2;
+          pfStack_e0 = (float *)0x9161c0;
           puStack_a8 = (uint *)Serial_CreateObjectFromClass();
-          iVar5 = *(int *)(this + 0x150);
+          iVar5 = this->field_150;
           if ((iVar5 == 0) ||
-             ((uint)(*(int *)(this + 0x158) - iVar5 >> 2) <=
-              (uint)(*(int *)(this + 0x154) - iVar5 >> 2))) {
-            pHStack_d8 = *(HUDControl **)(this + 0x154);
-            pHStack_d0 = (HUDControl *)&puStack_a8;
-            pHStack_d4 = (HUDControl *)0x1;
-            pHStack_dc = (HUDControl *)0x91620b;
+             ((uint)(this->field_158 - iVar5 >> 2) <= (uint)((int)(this->field_154 - iVar5) >> 2)))
+          {
+            ppfStack_d8 = (float **)this->field_154;
+            pfStack_d0 = (float *)&puStack_a8;
+            ppfStack_d4 = (float **)0x1;
+            piStack_dc = (int *)0x91620b;
             Vec_InsertCountDwords();
           }
           else {
-            puVar3 = *(undefined4 **)(this + 0x154);
+            puVar3 = (undefined4 *)this->field_154;
             *puVar3 = puStack_a8;
-            *(undefined4 **)(this + 0x154) = puVar3 + 1;
+            this->field_154 = (uint)(puVar3 + 1);
           }
-          pHStack_ac = pHStack_ac + 1;
-          param_4 = pHStack_a4;
-          pHStack_d8 = pHStack_a4;
-        } while ((int)pHStack_ac < (int)pHStack_bc);
+          pfStack_ac = (float *)((int)pfStack_ac + 1);
+          param_4 = pfStack_a4;
+          ppfStack_d8 = (float **)pfStack_a4;
+        } while ((int)pfStack_ac < (int)pfStack_bc);
       }
     }
-    pHStack_d0 = (HUDControl *)0x4;
-    pHStack_d4 = (HUDControl *)&uStack_b8;
-    pHStack_d8 = (HUDControl *)0x916230;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    pfStack_d0 = (float *)0x4;
+    ppfStack_d4 = (float **)&uStack_b8;
+    ppfStack_d8 = (float **)0x916230;
+    (**(code **)(*param_2 + 0x18))();
     puStack_b0 = (undefined1 *)&uStack_118;
     iVar5 = 0;
     iStack_11c = iStack_c0;
-    pHStack_e0 = (HUDControl *)0x0;
-    pHStack_dc = (HUDControl *)0x0;
-    pHStack_d8 = (HUDControl *)0x0;
+    pfStack_e0 = (float *)0x0;
+    piStack_dc = (int *)0x0;
+    ppfStack_d8 = (float **)0x0;
     uStack_120 = 0x916254;
     Vec_ResizeRecord68();
-    pHStack_bc = (HUDControl *)0x0;
+    pfStack_bc = (float *)0x0;
     if (0 < iStack_c0) {
       do {
-        pHStack_dc = (HUDControl *)(*(int *)(this + 0x160) + iVar5);
-        pHStack_d8 = (HUDControl *)0x8;
-        pHStack_e0 = (HUDControl *)0x916276;
-        (**(code **)(*(int *)param_2 + 0x18))();
-        pHStack_e4 = (HUDControl *)(*(int *)(this + 0x160) + 8 + iVar5);
-        pHStack_e0 = (HUDControl *)0x8;
+        piStack_dc = (int *)(this->field_160 + iVar5);
+        ppfStack_d8 = (float **)0x8;
+        pfStack_e0 = (float *)0x916276;
+        (**(code **)(*param_2 + 0x18))();
+        piStack_e4 = (int *)(this->field_160 + 8 + iVar5);
+        pfStack_e0 = (float *)0x8;
         uStack_e8 = 0x91628c;
-        (**(code **)(*(int *)param_2 + 0x18))();
-        iStack_ec = *(int *)(this + 0x160) + 0x10 + iVar5;
+        (**(code **)(*param_2 + 0x18))();
+        iStack_ec = this->field_160 + 0x10 + iVar5;
         uStack_e8 = 1;
         uStack_f0 = 0x9162a2;
-        (**(code **)(*(int *)param_2 + 0x18))();
-        iStack_f4 = *(int *)(this + 0x160) + 0x11 + iVar5;
+        (**(code **)(*param_2 + 0x18))();
+        iStack_f4 = this->field_160 + 0x11 + iVar5;
         uStack_f0 = 1;
         uStack_f8 = 0x9162b8;
-        (**(code **)(*(int *)param_2 + 0x18))();
-        iStack_fc = *(int *)(this + 0x160) + 0x12 + iVar5;
+        (**(code **)(*param_2 + 0x18))();
+        iStack_fc = this->field_160 + 0x12 + iVar5;
         uStack_f8 = 1;
         uStack_100 = 0x9162ce;
-        (**(code **)(*(int *)param_2 + 0x18))();
-        iStack_104 = *(int *)(this + 0x160) + 0x14 + iVar5;
+        (**(code **)(*param_2 + 0x18))();
+        iStack_104 = this->field_160 + 0x14 + iVar5;
         uStack_100 = 4;
         uStack_108 = 0x9162e4;
-        (**(code **)(*(int *)param_2 + 0x18))();
-        iStack_10c = *(int *)(this + 0x160) + 0x1c + iVar5;
+        (**(code **)(*param_2 + 0x18))();
+        iStack_10c = this->field_160 + 0x1c + iVar5;
         uStack_108 = 4;
         uStack_110 = 0x9162fa;
-        (**(code **)(*(int *)param_2 + 0x18))();
-        iStack_114 = *(int *)(this + 0x160) + 0x18 + iVar5;
+        (**(code **)(*param_2 + 0x18))();
+        iStack_114 = this->field_160 + 0x18 + iVar5;
         uStack_110 = 4;
         uStack_118 = 0x916310;
-        (**(code **)(*(int *)param_2 + 0x18))();
-        iStack_11c = *(int *)(this + 0x160) + 0x20 + iVar5;
+        (**(code **)(*param_2 + 0x18))();
+        iStack_11c = this->field_160 + 0x20 + iVar5;
         uStack_118 = 4;
         uStack_120 = 0x916326;
-        (**(code **)(*(int *)param_2 + 0x18))();
-        aiStack_12c[2] = *(int *)(this + 0x160) + 0x24 + iVar5;
+        (**(code **)(*param_2 + 0x18))();
+        aiStack_12c[2] = this->field_160 + 0x24 + iVar5;
         uStack_120 = 4;
         aiStack_12c[1] = 0x91633c;
-        (**(code **)(*(int *)param_2 + 0x18))();
-        aiStack_12c[0] = *(int *)(this + 0x160) + 0x2c + iVar5;
+        (**(code **)(*param_2 + 0x18))();
+        aiStack_12c[0] = this->field_160 + 0x2c + iVar5;
         aiStack_12c[1] = 4;
-        (**(code **)(*(int *)param_2 + 0x18))();
-        (**(code **)(*(int *)param_2 + 0x18))(*(int *)(this + 0x160) + 0x28 + iVar5,4);
-        (**(code **)(*(int *)param_2 + 0x18))(*(int *)(this + 0x160) + 0x30 + iVar5,4);
-        (**(code **)(*(int *)param_2 + 0x18))(aiStack_12c,4);
-        pHStack_d8 = pHStack_c4;
-        pHStack_dc = (HUDControl *)0x9163a2;
+        (**(code **)(*param_2 + 0x18))();
+        (**(code **)(*param_2 + 0x18))(this->field_160 + 0x28 + iVar5,4);
+        (**(code **)(*param_2 + 0x18))(this->field_160 + 0x30 + iVar5,4);
+        (**(code **)(*param_2 + 0x18))(aiStack_12c,4);
+        ppfStack_d8 = ppfStack_c4;
+        piStack_dc = (int *)0x9163a2;
         Vec_ReserveDwords();
-        pHStack_b4 = (HUDControl *)0x0;
-        pHStack_e0 = param_4;
-        if (0 < (int)pHStack_c4) {
+        puStack_b4 = (undefined1 *)0x0;
+        pfStack_e0 = param_4;
+        if (0 < (int)ppfStack_c4) {
           do {
-            pHStack_d8 = (HUDControl *)DAT_01957920;
-            pHStack_dc = (HUDControl *)0x4;
-            pHStack_e4 = param_2;
+            ppfStack_d8 = (float **)DAT_01957920;
+            piStack_dc = (int *)0x4;
+            piStack_e4 = param_2;
             uStack_e8 = 0x9163c1;
             puStack_b0 = (undefined1 *)Serial_CreateObjectFromClass();
-            iVar4 = *(int *)(*(int *)(this + 0x160) + 0x38 + iVar5);
-            iVar1 = *(int *)(this + 0x160) + 0x34 + iVar5;
+            iVar4 = *(int *)(this->field_160 + 0x38 + iVar5);
+            iVar1 = this->field_160 + 0x34 + iVar5;
             if ((iVar4 == 0) ||
                ((uint)(*(int *)(iVar1 + 0xc) - iVar4 >> 2) <=
                 (uint)(*(int *)(iVar1 + 8) - iVar4 >> 2))) {
-              pHStack_e0 = *(HUDControl **)(iVar1 + 8);
-              pHStack_d8 = (HUDControl *)&puStack_b0;
-              pHStack_dc = (HUDControl *)0x1;
-              pHStack_e4 = (HUDControl *)0x916417;
+              pfStack_e0 = *(float **)(iVar1 + 8);
+              ppfStack_d8 = (float **)&puStack_b0;
+              piStack_dc = (int *)0x1;
+              piStack_e4 = (int *)0x916417;
               Vec_InsertCountDwords();
             }
             else {
@@ -11962,14 +11959,14 @@ sr::HUDControl::vf01(HUDControl *this,HUDControl *param_2,uint *param_3,HUDContr
               *puVar3 = puStack_b0;
               *(undefined4 **)(iVar1 + 8) = puVar3 + 1;
             }
-            pHStack_b4 = pHStack_b4 + 1;
-            pHStack_e0 = pHStack_ac;
-            param_4 = pHStack_ac;
-          } while ((int)pHStack_b4 < (int)pHStack_c4);
+            puStack_b4 = puStack_b4 + 1;
+            pfStack_e0 = pfStack_ac;
+            param_4 = pfStack_ac;
+          } while ((int)puStack_b4 < (int)ppfStack_c4);
         }
-        pHStack_bc = pHStack_bc + 1;
+        pfStack_bc = (float *)((int)pfStack_bc + 1);
         iVar5 = iVar5 + 0x44;
-      } while ((int)pHStack_bc < iStack_c0);
+      } while ((int)pfStack_bc < iStack_c0);
     }
   }
   return;
@@ -14486,7 +14483,7 @@ void std::length_error::ctor_dtor
 
 // 00919230  sr::HUDWeapon::vf02
 
-void __thiscall sr::HUDWeapon::vf02(HUDWeapon *this,int *param_2,int param_3)
+void __thiscall sr::HUDWeapon::vf02(HUDWeapon *this,int *param_2,float param_3)
 
 {
   char cVar1;
@@ -14497,83 +14494,83 @@ void __thiscall sr::HUDWeapon::vf02(HUDWeapon *this,int *param_2,int param_3)
   int *piVar6;
   int iVar7;
   HUDWeapon *pHVar8;
-  int iStack_74;
+  float fStack_74;
   HUDWeapon *pHStack_70;
   undefined4 uStack_6c;
   HUDWeapon *pHStack_68;
-  int iStack_64;
-  HUDWeapon *pHStack_60;
+  float fStack_64;
+  float *pfStack_60;
   int *piStack_5c;
-  HUDWeapon *pHStack_58;
+  float *pfStack_58;
   int *piStack_54;
-  HUDWeapon *pHStack_50;
-  int iStack_4c;
-  HUDWeapon *pHStack_48;
-  int iStack_44;
-  HUDWeapon *pHStack_40;
-  int iStack_3c;
-  HUDWeapon *pHStack_38;
-  undefined4 uStack_34;
-  HUDWeapon *pHStack_30;
-  int iStack_2c;
+  float *pfStack_50;
+  float fStack_4c;
+  float *pfStack_48;
+  void *pvStack_44;
+  float *pfStack_40;
+  void *pvStack_3c;
+  float *pfStack_38;
+  uint uStack_34;
+  float *pfStack_30;
+  float fStack_2c;
   
-  iStack_2c = param_3;
-  pHStack_30 = (HUDWeapon *)param_2;
+  fStack_2c = param_3;
+  pfStack_30 = (float *)param_2;
   uStack_34 = 0x91924c;
   HUDElement::vf02();
   iVar5 = 0;
-  if (*(int *)(param_3 + 0xc) < 1) {
-    iStack_2c = 8;
-    pHStack_30 = this + 0xb0;
+  if (*(int *)((int)param_3 + 0xc) < 1) {
+    fStack_2c = 1.12104e-44;
+    pfStack_30 = this->field_b0;
     uStack_34 = 0x919269;
     (**(code **)(*param_2 + 0x1c))();
     uStack_34 = 8;
-    pHStack_38 = this + 0xb8;
-    iStack_3c = 0x91927b;
+    pfStack_38 = this->field_b0 + 2;
+    pvStack_3c = (void *)0x91927b;
     (**(code **)(*param_2 + 0x1c))();
-    iStack_3c = 8;
-    pHStack_40 = this + 0xc0;
-    iStack_44 = 0x91928d;
+    pvStack_3c = (void *)0x8;
+    pfStack_40 = &this->field_c0;
+    pvStack_44 = (void *)0x91928d;
     (**(code **)(*param_2 + 0x1c))();
-    iStack_44 = 4;
-    pHStack_48 = this + 200;
-    iStack_4c = 0x91929f;
+    pvStack_44 = (void *)0x4;
+    pfStack_48 = &this->field_c8;
+    fStack_4c = 1.3368745e-38;
     (**(code **)(*param_2 + 0x1c))();
-    iStack_4c = 0x10;
-    pHStack_50 = this + 0xe0;
+    fStack_4c = 2.24208e-44;
+    pfStack_50 = this->field_e0;
     piStack_54 = (int *)0x9192b1;
     (**(code **)(*param_2 + 0x1c))();
     piStack_54 = (int *)0x10;
-    pHStack_58 = this + 0xf0;
+    pfStack_58 = this->field_e0 + 4;
     piStack_5c = (int *)0x9192c3;
     (**(code **)(*param_2 + 0x1c))();
     piStack_5c = (int *)0x10;
-    pHStack_60 = this + 0x100;
-    iStack_64 = 0x9192d5;
+    pfStack_60 = this->field_e0 + 8;
+    fStack_64 = 1.336882e-38;
     (**(code **)(*param_2 + 0x1c))();
-    iStack_64 = 4;
-    pHStack_68 = this + 0x110;
+    fStack_64 = 5.60519e-45;
+    pHStack_68 = (HUDWeapon *)&this->field_110;
     uStack_6c = 0x9192e7;
     (**(code **)(*param_2 + 0x1c))();
-    if (*(int *)(this + 0x118) == 0) {
-      iStack_3c = 0;
+    if (this->field_118 == 0) {
+      pvStack_3c = (void *)0x0;
     }
     else {
-      iStack_3c = *(int *)(this + 0x11c) - *(int *)(this + 0x118) >> 2;
+      pvStack_3c = (void *)((int)(this->field_11c - this->field_118) >> 2);
     }
     uStack_6c = 4;
-    pHStack_70 = (HUDWeapon *)&iStack_3c;
-    iStack_74 = 0x919316;
+    pHStack_70 = (HUDWeapon *)&pvStack_3c;
+    fStack_74 = 1.3368911e-38;
     (**(code **)(*param_2 + 0x1c))();
-    if (0 < iStack_44) {
+    if (0 < (int)pvStack_44) {
       do {
-        iStack_74 = param_3;
+        fStack_74 = param_3;
         Serialize_WriteRange(param_2);
         iVar5 = iVar5 + 1;
-      } while (iVar5 < iStack_44);
+      } while (iVar5 < (int)pvStack_44);
     }
-    piStack_5c = *(int **)(this + 300);
-    iStack_74 = 4;
+    piStack_5c = (int *)this->field_12c;
+    fStack_74 = 5.60519e-45;
     pHVar8 = (HUDWeapon *)&piStack_5c;
     (**(code **)(*param_2 + 0x1c))();
     piVar4 = (int *)Iter_InitFromTree(&piStack_5c);
@@ -14593,11 +14590,11 @@ void __thiscall sr::HUDWeapon::vf02(HUDWeapon *this,int *param_2,int param_3)
             piStack_5c = (int *)(*(int *)(iVar5 + 0x10) - *(int *)(iVar5 + 0xc) >> 2);
           }
           (**(code **)(*param_2 + 0x1c))(&piStack_5c,4);
-          if (0 < iStack_4c) {
+          if (0 < (int)fStack_4c) {
             do {
-              Serialize_WriteRange(param_2,pHStack_48);
+              Serialize_WriteRange(param_2,pfStack_48);
               iVar7 = iVar7 + 1;
-            } while (iVar7 < iStack_4c);
+            } while (iVar7 < (int)fStack_4c);
           }
           if (*(char *)((int)piVar6 + 0x15) == '\0') {
             piVar4 = (int *)piVar6[2];
@@ -14626,9 +14623,9 @@ void __thiscall sr::HUDWeapon::vf02(HUDWeapon *this,int *param_2,int param_3)
         this = pHStack_68;
       }
     }
-    iStack_64 = *(int *)(this + 0x140);
-    (**(code **)(*param_2 + 0x1c))(&iStack_64,4);
-    piVar4 = (int *)Iter_InitFromListBegin(&iStack_64);
+    fStack_64 = this->field_140[0];
+    (**(code **)(*param_2 + 0x1c))(&fStack_64,4);
+    piVar4 = (int *)Iter_InitFromListBegin(&fStack_64);
     if (*piVar4 != 0) {
       piVar6 = (int *)piVar4[1];
       piStack_5c = *(int **)(*piVar4 + 4);
@@ -14639,15 +14636,15 @@ void __thiscall sr::HUDWeapon::vf02(HUDWeapon *this,int *param_2,int param_3)
           (**(code **)(*param_2 + 0x1c))(iVar5,4);
           iVar7 = 0;
           if (*(int *)(iVar5 + 8) == 0) {
-            iStack_64 = 0;
+            fStack_64 = 0.0;
           }
           else {
-            iStack_64 = *(int *)(iVar5 + 0xc) - *(int *)(iVar5 + 8) >> 2;
+            fStack_64 = (float)(*(int *)(iVar5 + 0xc) - *(int *)(iVar5 + 8) >> 2);
           }
-          (**(code **)(*param_2 + 0x1c))(&iStack_64,4);
+          (**(code **)(*param_2 + 0x1c))(&fStack_64,4);
           if (0 < (int)piStack_54) {
             do {
-              Serialize_WriteRange(param_2,pHStack_50);
+              Serialize_WriteRange(param_2,pfStack_50);
               iVar7 = iVar7 + 1;
             } while (iVar7 < (int)piStack_54);
           }
@@ -14678,7 +14675,7 @@ void __thiscall sr::HUDWeapon::vf02(HUDWeapon *this,int *param_2,int param_3)
         this = pHStack_70;
       }
     }
-    pHStack_68 = *(HUDWeapon **)(this + 0x154);
+    pHStack_68 = (HUDWeapon *)this->field_154;
     (**(code **)(*param_2 + 0x1c))(&pHStack_68,4);
     piVar4 = (int *)List_InitRangeFromHead(&uStack_6c);
     if (*piVar4 != 0) {
@@ -14687,7 +14684,7 @@ void __thiscall sr::HUDWeapon::vf02(HUDWeapon *this,int *param_2,int param_3)
       this = pHVar8;
       while (piVar6 != piVar4) {
         (**(code **)(*param_2 + 0x1c))(piVar6 + 3,4);
-        Serialize_WriteRange(param_2,pHStack_58);
+        Serialize_WriteRange(param_2,pfStack_58);
         if (*(char *)((int)piVar6 + 0x15) == '\0') {
           piVar2 = (int *)piVar6[2];
           if (*(char *)((int)piVar2 + 0x15) == '\0') {
@@ -14713,15 +14710,15 @@ void __thiscall sr::HUDWeapon::vf02(HUDWeapon *this,int *param_2,int param_3)
         }
       }
     }
-    pHStack_70 = *(HUDWeapon **)(this + 0x168);
+    pHStack_70 = (HUDWeapon *)this->field_168;
     (**(code **)(*param_2 + 0x1c))(&pHStack_70,4);
-    piVar4 = (int *)List_InitRangeFromHead(&iStack_74);
+    piVar4 = (int *)List_InitRangeFromHead(&fStack_74);
     if (*piVar4 != 0) {
       piVar6 = (int *)piVar4[1];
       piVar4 = *(int **)(*piVar4 + 4);
       while (piVar6 != piVar4) {
         (**(code **)(*param_2 + 0x1c))(piVar6 + 3,4);
-        Serialize_WriteRange(param_2,pHStack_60);
+        Serialize_WriteRange(param_2,pfStack_60);
         if (*(char *)((int)piVar6 + 0x15) == '\0') {
           piVar2 = (int *)piVar6[2];
           if (*(char *)((int)piVar2 + 0x15) == '\0') {
@@ -15198,8 +15195,8 @@ void __thiscall sr::HUDWeapon::vf0F(HUDWeapon *this)
   puStack_18 = &LAB_00e681e8;
   local_1c = ExceptionList;
   ExceptionList = &local_1c;
-  HUDElement::vf0F((HUDElement *)this,DAT_01106d90 ^ (uint)(auStack_72 + -0xe));
-  if (this[0xc] == (HUDWeapon)0x0) {
+  HUDElement::vf0F(&this->base,DAT_01106d90 ^ (uint)(auStack_72 + -0xe));
+  if ((this->base).flag_0c == false) {
     ExceptionList = local_1c;
     return;
   }
@@ -15224,15 +15221,15 @@ void __thiscall sr::HUDWeapon::vf0F(HUDWeapon *this)
     return;
   }
   local_58 = Table_LookupIdValue_5();
-  local_4c = *(float *)(this + 0x10);
-  local_48 = *(float *)(this + 0x14);
+  local_4c = (this->base).field_10;
+  local_48 = (this->base).field_14;
   HUD_ComputeLayoutX(&local_44);
-  local_54 = *(float *)(this + 0xb0) + local_44;
-  local_50 = *(float *)(this + 0xb4) + local_40;
+  local_54 = this->field_b0[0] + local_44;
+  local_50 = this->field_b0[1] + local_40;
   for (uVar9 = 0;
-      (*(int *)(this + 0x118) != 0 &&
-      (uVar9 < (uint)(*(int *)(this + 0x11c) - *(int *)(this + 0x118) >> 2))); uVar9 = uVar9 + 1) {
-    Wrap_ForwardWithLookup(&local_54,&local_4c,*(undefined4 *)(this + 0x18),1,1,0xbf800000);
+      (this->field_118 != 0 && (uVar9 < (uint)((int)(this->field_11c - this->field_118) >> 2)));
+      uVar9 = uVar9 + 1) {
+    Wrap_ForwardWithLookup(&local_54,&local_4c,(this->base).owner,1,1,0xbf800000);
   }
   local_68 = Class_GetHandleSlotField0x438();
   piVar5 = (int *)Pair_ConstructFromLowerBoundInt(local_3c,&local_68);
@@ -15255,17 +15252,17 @@ void __thiscall sr::HUDWeapon::vf0F(HUDWeapon *this)
     return;
   }
   pfVar2 = *(float **)(piVar5[1] + 0x10);
-  local_50 = *(float *)(this + 0xbc) * local_48 + local_40;
-  local_54 = (*(float *)(this + 0xb8) * local_4c + local_44) - *pfVar2 * local_4c;
+  local_50 = this->field_b0[3] * local_48 + local_40;
+  local_54 = (this->field_b0[2] * local_4c + local_44) - *pfVar2 * local_4c;
   for (uVar9 = 0; (pfVar2[3] != 0.0 && (uVar9 < (uint)((int)pfVar2[4] - (int)pfVar2[3] >> 2)));
       uVar9 = uVar9 + 1) {
-    Wrap_ForwardWithLookup(&local_54,&local_4c,*(undefined4 *)(this + 0x18),1,1,0xbf800000);
+    Wrap_ForwardWithLookup(&local_54,&local_4c,(this->base).owner,1,1,0xbf800000);
   }
   for (uVar9 = 0;
       (*(int *)(local_68 + 8) != 0 &&
       (uVar9 < (uint)(*(int *)(local_68 + 0xc) - *(int *)(local_68 + 8) >> 2))); uVar9 = uVar9 + 1)
   {
-    Wrap_ForwardWithLookup(&local_54,&local_4c,*(undefined4 *)(this + 0x18),1,1,0xbf800000);
+    Wrap_ForwardWithLookup(&local_54,&local_4c,(this->base).owner,1,1,0xbf800000);
   }
   cVar3 = State_IsFlagSetOrClear();
   if (cVar3 == '\0') {
@@ -15274,7 +15271,7 @@ void __thiscall sr::HUDWeapon::vf0F(HUDWeapon *this)
   }
   local_68 = 0;
   local_14 = 0;
-  pfVar6 = (float *)Get_IndexedEntryAddr(*(undefined4 *)(this + 200));
+  pfVar6 = (float *)Get_IndexedEntryAddr(this->field_c8);
   local_30 = *pfVar6;
   local_2c = pfVar6[1];
   local_28 = pfVar6[2];
@@ -15283,28 +15280,28 @@ void __thiscall sr::HUDWeapon::vf0F(HUDWeapon *this)
   uVar7 = Wrap_GetOrdinal5020Value(uVar7);
   FormatWideStringAlloc(&local_68,L"%d/%d",uVar7);
   Motion_GetScaledVelocity(0,&local_68,&local_60,0x3f800000);
-  local_54 = local_4c * *(float *)(this + 0xc0) + local_54;
-  local_50 = (pfVar2[1] - local_5c) * local_48 + *(float *)(this + 0xc4) * local_48 + local_50;
+  local_54 = local_4c * this->field_c0 + local_54;
+  local_50 = (pfVar2[1] - local_5c) * local_48 + this->field_c4 * local_48 + local_50;
   iVar4 = Handle_CallIfResolved();
   if (((iVar4 == 0) && (cVar3 = Obj_IsStateSevenOrEight(), cVar3 == '\0')) &&
      (cVar3 = State_IsNotMode7(), cVar3 == '\0')) {
-    local_30 = *(float *)(this + 0x100);
-    local_2c = *(float *)(this + 0x104);
-    local_28 = *(float *)(this + 0x108);
-    local_24 = *(float *)(this + 0x10c);
+    local_30 = this->field_e0[8];
+    local_2c = this->field_e0[9];
+    local_28 = this->field_e0[10];
+    local_24 = this->field_e0[0xb];
   }
   else {
     iVar4 = Wrap_GetOrdinal5020Value();
     if (((iVar4 <= *(int *)(local_58 + 0x368)) && (cVar3 = Obj_IsStateSevenOrEight(), cVar3 == '\0')
         ) && (cVar3 = State_IsNotMode7(), cVar3 == '\0')) {
-      if (*(double *)(this + 0xd0) <= 0.0 && *(double *)(this + 0xd0) != 0.0) {
-        *(undefined8 *)(this + 0xd0) = *(undefined8 *)(DAT_0126deec + 0x30);
+      if (this->field_d0 <= 0.0 && this->field_d0 != 0.0) {
+        this->field_d0 = *(double *)(DAT_0126deec + 0x30);
       }
-      fVar1 = *(float *)(this + 0x110);
-      dVar11 = *(double *)(DAT_0126deec + 0x30) - *(double *)(this + 0xd0);
+      fVar1 = this->field_110;
+      dVar11 = *(double *)(DAT_0126deec + 0x30) - this->field_d0;
       if ((double)fVar1 < dVar11) {
         dVar11 = dVar11 - (double)fVar1;
-        *(double *)(this + 0xd0) = (double)fVar1 + *(double *)(this + 0xd0);
+        this->field_d0 = (double)fVar1 + this->field_d0;
       }
       dVar11 = (dVar11 / (double)fVar1) * 2.0;
       if (1.0 < dVar11) {
@@ -15312,14 +15309,14 @@ void __thiscall sr::HUDWeapon::vf0F(HUDWeapon *this)
       }
       fVar10 = (float)dVar11;
       fVar1 = 1.0 - fVar10;
-      local_30 = *(float *)(this + 0xe0) * fVar1 + *(float *)(this + 0xf0) * fVar10;
-      local_2c = *(float *)(this + 0xe4) * fVar1 + *(float *)(this + 0xf4) * fVar10;
-      local_28 = *(float *)(this + 0xe8) * fVar1 + *(float *)(this + 0xf8) * fVar10;
-      local_24 = *(float *)(this + 0xec) * fVar1 + *(float *)(this + 0xfc) * fVar10;
+      local_30 = this->field_e0[0] * fVar1 + this->field_e0[4] * fVar10;
+      local_2c = this->field_e0[1] * fVar1 + this->field_e0[5] * fVar10;
+      local_28 = this->field_e0[2] * fVar1 + this->field_e0[6] * fVar10;
+      local_24 = this->field_e0[3] * fVar1 + this->field_e0[7] * fVar10;
       goto LAB_0091a0ba;
     }
   }
-  *(undefined8 *)(this + 0xd0) = 0xbff0000000000000;
+  this->field_d0 = -1.0;
 LAB_0091a0ba:
   FUN_0078d000(5,&local_54,&local_68,&local_30,0,0x3f800000);
   if ((local_68 != 0) && (LVar8 = InterlockedDecrement((LONG *)(local_68 + -4)), LVar8 == 0)) {
@@ -15860,7 +15857,7 @@ HUDWeapon * __thiscall sr::HUDWeapon::ctor_dtor(HUDWeapon *this,undefined4 param
 
 {
   uint uVar1;
-  int iVar2;
+  void *pvVar2;
   undefined1 auStackY_a8 [128];
   void *local_c;
   undefined1 *puStack_8;
@@ -15871,84 +15868,84 @@ HUDWeapon * __thiscall sr::HUDWeapon::ctor_dtor(HUDWeapon *this,undefined4 param
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStackY_a8 + 0x88);
   ExceptionList = &local_c;
-  HUDElement::ctor_dtor((HUDElement *)this,param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x118) = 0;
-  *(undefined4 *)(this + 0x11c) = 0;
-  *(undefined4 *)(this + 0x120) = 0;
+  HUDElement::ctor_dtor(&this->base,param_2);
+  (this->base).base.vftable = vftable;
+  this->field_118 = 0;
+  this->field_11c = 0;
+  this->field_120 = 0;
   local_4 = 1;
-  iVar2 = std::bad_alloc::ctor_dtor(uVar1);
-  *(int *)(this + 0x128) = iVar2;
-  *(undefined1 *)(iVar2 + 0x15) = 1;
-  *(int *)(*(int *)(this + 0x128) + 4) = *(int *)(this + 0x128);
-  *(undefined4 *)*(undefined4 *)(this + 0x128) = *(undefined4 *)(this + 0x128);
-  *(int *)(*(int *)(this + 0x128) + 8) = *(int *)(this + 0x128);
-  *(undefined4 *)(this + 300) = 0;
-  *(undefined4 *)(this + 0x130) = 0;
-  *(undefined4 *)(this + 0x134) = 0;
+  pvVar2 = (void *)std::bad_alloc::ctor_dtor(uVar1);
+  this->list_128 = pvVar2;
+  *(undefined1 *)((int)pvVar2 + 0x15) = 1;
+  *(void **)((int)this->list_128 + 4) = this->list_128;
+  *(void **)this->list_128 = this->list_128;
+  *(void **)((int)this->list_128 + 8) = this->list_128;
+  this->field_12c = 0.0;
+  this->field_130 = 0.0;
+  this->field_134 = 0.0;
   local_4._0_1_ = 2;
-  iVar2 = std::bad_alloc::ctor_dtor();
-  *(int *)(this + 0x13c) = iVar2;
-  *(undefined1 *)(iVar2 + 0x15) = 1;
-  *(int *)(*(int *)(this + 0x13c) + 4) = *(int *)(this + 0x13c);
-  *(undefined4 *)*(undefined4 *)(this + 0x13c) = *(undefined4 *)(this + 0x13c);
-  *(int *)(*(int *)(this + 0x13c) + 8) = *(int *)(this + 0x13c);
-  *(undefined4 *)(this + 0x140) = 0;
-  *(undefined4 *)(this + 0x144) = 0;
-  *(undefined4 *)(this + 0x148) = 0;
+  pvVar2 = (void *)std::bad_alloc::ctor_dtor();
+  this->list_13c = pvVar2;
+  *(undefined1 *)((int)pvVar2 + 0x15) = 1;
+  *(void **)((int)this->list_13c + 4) = this->list_13c;
+  *(void **)this->list_13c = this->list_13c;
+  *(void **)((int)this->list_13c + 8) = this->list_13c;
+  this->field_140[0] = 0.0;
+  this->field_140[1] = 0.0;
+  this->field_140[2] = 0.0;
   local_4._0_1_ = 3;
-  iVar2 = std::bad_alloc::ctor_dtor();
-  *(int *)(this + 0x150) = iVar2;
-  *(undefined1 *)(iVar2 + 0x15) = 1;
-  *(int *)(*(int *)(this + 0x150) + 4) = *(int *)(this + 0x150);
-  *(undefined4 *)*(undefined4 *)(this + 0x150) = *(undefined4 *)(this + 0x150);
-  *(int *)(*(int *)(this + 0x150) + 8) = *(int *)(this + 0x150);
-  *(undefined4 *)(this + 0x154) = 0;
-  *(undefined4 *)(this + 0x158) = 0;
-  *(undefined4 *)(this + 0x15c) = 0;
+  pvVar2 = (void *)std::bad_alloc::ctor_dtor();
+  this->list_150 = pvVar2;
+  *(undefined1 *)((int)pvVar2 + 0x15) = 1;
+  *(void **)((int)this->list_150 + 4) = this->list_150;
+  *(void **)this->list_150 = this->list_150;
+  *(void **)((int)this->list_150 + 8) = this->list_150;
+  this->field_154 = 0;
+  this->field_158 = 0;
+  this->field_15c = 0;
   local_4 = CONCAT31(local_4._1_3_,4);
-  iVar2 = std::bad_alloc::ctor_dtor();
-  *(int *)(this + 0x164) = iVar2;
-  *(undefined1 *)(iVar2 + 0x15) = 1;
-  *(int *)(*(int *)(this + 0x164) + 4) = *(int *)(this + 0x164);
-  *(undefined4 *)*(undefined4 *)(this + 0x164) = *(undefined4 *)(this + 0x164);
-  *(int *)(*(int *)(this + 0x164) + 8) = *(int *)(this + 0x164);
-  *(undefined4 *)(this + 0x168) = 0;
-  *(undefined4 *)(this + 0x16c) = 0;
-  *(undefined4 *)(this + 0x170) = 0;
+  pvVar2 = (void *)std::bad_alloc::ctor_dtor();
+  this->list_164 = pvVar2;
+  *(undefined1 *)((int)pvVar2 + 0x15) = 1;
+  *(void **)((int)this->list_164 + 4) = this->list_164;
+  *(void **)this->list_164 = this->list_164;
+  *(void **)((int)this->list_164 + 8) = this->list_164;
+  this->field_168 = 0;
+  this->field_16c = 0;
+  this->field_170 = 0;
   if ((_DAT_019420e0 & 1) == 0) {
     _DAT_019420e0 = _DAT_019420e0 | 1;
-    DAT_019420d0 = 0x3f800000;
-    DAT_019420d4 = 0;
-    DAT_019420d8 = 0;
-    DAT_019420dc = 0x3f800000;
+    DAT_019420d0 = 1.0;
+    DAT_019420d4 = 0.0;
+    DAT_019420d8 = 0.0;
+    DAT_019420dc = 1.0;
   }
-  *(undefined4 *)(this + 0xe0) = DAT_019420d0;
-  *(undefined4 *)(this + 0xe4) = DAT_019420d4;
-  *(undefined4 *)(this + 0xe8) = DAT_019420d8;
-  *(undefined4 *)(this + 0xec) = DAT_019420dc;
+  this->field_e0[0] = DAT_019420d0;
+  this->field_e0[1] = DAT_019420d4;
+  this->field_e0[2] = DAT_019420d8;
+  this->field_e0[3] = DAT_019420dc;
   if ((_DAT_01279b00 & 1) == 0) {
     _DAT_01279b00 = _DAT_01279b00 | 1;
-    DAT_01279af0 = 0x3f800000;
-    DAT_01279af4 = 0x3f800000;
-    DAT_01279af8 = 0x3f800000;
-    DAT_01279afc = 0x3f800000;
+    DAT_01279af0 = 1.0;
+    DAT_01279af4 = 1.0;
+    DAT_01279af8 = 1.0;
+    DAT_01279afc = 1.0;
   }
-  *(undefined4 *)(this + 0xf0) = DAT_01279af0;
-  *(undefined4 *)(this + 0xf4) = DAT_01279af4;
-  *(undefined4 *)(this + 0xf8) = DAT_01279af8;
-  *(undefined4 *)(this + 0xfc) = DAT_01279afc;
+  this->field_e0[4] = DAT_01279af0;
+  this->field_e0[5] = DAT_01279af4;
+  this->field_e0[6] = DAT_01279af8;
+  this->field_e0[7] = DAT_01279afc;
   if ((_DAT_0195a1c0 & 1) == 0) {
     _DAT_0195a1c0 = _DAT_0195a1c0 | 1;
-    DAT_0195a1b0 = 0x3f000000;
-    DAT_0195a1b4 = 0x3f000000;
-    DAT_0195a1b8 = 0x3f000000;
-    DAT_0195a1bc = 0x3f800000;
+    DAT_0195a1b0 = 0.5;
+    DAT_0195a1b4 = 0.5;
+    DAT_0195a1b8 = 0.5;
+    DAT_0195a1bc = 1.0;
   }
-  *(undefined4 *)(this + 0x100) = DAT_0195a1b0;
-  *(undefined4 *)(this + 0x104) = DAT_0195a1b4;
-  *(undefined4 *)(this + 0x108) = DAT_0195a1b8;
-  *(undefined4 *)(this + 0x10c) = DAT_0195a1bc;
+  this->field_e0[8] = DAT_0195a1b0;
+  this->field_e0[9] = DAT_0195a1b4;
+  this->field_e0[10] = DAT_0195a1b8;
+  this->field_e0[0xb] = DAT_0195a1bc;
   ExceptionList = local_c;
   return this;
 }
@@ -15967,25 +15964,26 @@ undefined4 __thiscall sr::HUDWeapon::vf15(void)
 
 // 0091af00  sr::HUDWeapon::vf01
 
-void __thiscall sr::HUDWeapon::vf01(HUDWeapon *this,HUDWeapon *param_2,uint *param_3,int param_4)
+void __thiscall sr::HUDWeapon::vf01(HUDWeapon *this,float *param_2,uint *param_3,int param_4)
 
 {
-  int iVar1;
-  HUDWeapon *pHVar2;
-  int iVar3;
+  uint uVar1;
+  int iVar2;
+  float *pfVar3;
   int iVar4;
-  undefined4 uVar5;
-  int *piVar6;
-  undefined4 *puVar7;
+  int iVar5;
+  undefined4 uVar6;
+  int *piVar7;
+  undefined4 *puVar8;
   int unaff_retaddr;
   undefined4 uStack_70;
-  HUDWeapon *pHStack_6c;
+  float *pfStack_6c;
   undefined4 uStack_68;
-  HUDWeapon *pHStack_64;
-  undefined4 uStack_60;
-  undefined4 uStack_58;
+  float *pfStack_64;
+  float *pfStack_60;
+  undefined **ppuStack_58;
   undefined4 uStack_4c;
-  HUDWeapon aHStack_36 [6];
+  float fStack_34;
   int iStack_30;
   int iStack_2c;
   int iStack_28;
@@ -15996,96 +15994,96 @@ void __thiscall sr::HUDWeapon::vf01(HUDWeapon *this,HUDWeapon *param_2,uint *par
   undefined1 *puStack_8;
   undefined4 uStack_4;
   
-  pHVar2 = param_2;
+  pfVar3 = param_2;
   uStack_4 = 0xffffffff;
   puStack_8 = &LAB_00e68286;
   local_c = ExceptionList;
-  uStack_4c = DAT_01106d90 ^ (uint)(aHStack_36 + -0x12);
+  uStack_4c = DAT_01106d90 ^ (uint)(appuStack_18 + -0xc);
   ExceptionList = &local_c;
   Table_FindIndexBinary();
-  HUDElement::vf01((HUDElement *)this);
+  HUDElement::vf01(&this->base);
   if (*(int *)(param_4 + 0xc) < 1) {
-    (**(code **)(*(int *)param_2 + 0x18))();
-    uStack_60 = (HUDWeapon *)0x91af81;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    uStack_60 = (HUDWeapon *)0x8;
-    pHStack_64 = this + 0xc0;
+    (**(code **)((int)*param_2 + 0x18))();
+    pfStack_60 = (float *)0x91af81;
+    (**(code **)((int)*param_2 + 0x18))();
+    pfStack_60 = (float *)0x8;
+    pfStack_64 = &this->field_c0;
     uStack_68 = 0x91af93;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)((int)*param_2 + 0x18))();
     uStack_68 = 4;
-    pHStack_6c = this + 200;
+    pfStack_6c = &this->field_c8;
     uStack_70 = 0x91afa5;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)((int)*param_2 + 0x18))();
     if (0x5fffff < (*param_3 & 0xfff00000)) {
       uStack_70 = 0x10;
-      (**(code **)(*(int *)param_2 + 0x18))(this + 0xe0);
-      (**(code **)(*(int *)param_2 + 0x18))(this + 0xf0,0x10);
-      (**(code **)(*(int *)param_2 + 0x18))(this + 0x100,0x10);
-      (**(code **)(*(int *)param_2 + 0x18))(this + 0x110,4);
+      (**(code **)((int)*param_2 + 0x18))(this->field_e0);
+      (**(code **)((int)*param_2 + 0x18))(this->field_e0 + 4,0x10);
+      (**(code **)((int)*param_2 + 0x18))(this->field_e0 + 8,0x10);
+      (**(code **)((int)*param_2 + 0x18))(&this->field_110,4);
     }
     uStack_70 = 4;
-    (**(code **)(*(int *)param_2 + 0x18))(aHStack_36 + -0x1a);
+    (**(code **)((int)*param_2 + 0x18))(appuStack_18 + -0xe);
     Vec_ReserveDwords(8);
     iStack_24 = 0;
     while( true ) {
-      iVar3 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-      iVar4 = *(int *)(this + 0x118);
-      if ((iVar4 == 0) ||
-         ((uint)(*(int *)(this + 0x120) - iVar4 >> 2) <= (uint)(*(int *)(this + 0x11c) - iVar4 >> 2)
+      iVar4 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
+      uVar1 = this->field_118;
+      if ((uVar1 == 0) ||
+         ((uint)((int)(this->field_120 - uVar1) >> 2) <= (uint)((int)(this->field_11c - uVar1) >> 2)
          )) {
-        Vec_InsertCountDwords(*(undefined4 *)(this + 0x11c),1,aHStack_36 + -0x1e);
+        Vec_InsertCountDwords(this->field_11c,1,appuStack_18 + -0xf);
       }
       else {
-        piVar6 = *(int **)(this + 0x11c);
-        *piVar6 = iVar3;
-        *(int **)(this + 0x11c) = piVar6 + 1;
+        piVar7 = (int *)this->field_11c;
+        *piVar7 = iVar4;
+        this->field_11c = (uint)(piVar7 + 1);
       }
       iStack_24 = iStack_24 + 1;
       if (7 < iStack_24) break;
       param_4 = local_1c;
     }
-    (**(code **)(*(int *)param_2 + 0x18))(&uStack_4c,4);
-    uStack_58 = 0;
-    if (0 < iVar3) {
+    (**(code **)((int)*param_2 + 0x18))(&uStack_4c,4);
+    ppuStack_58 = (undefined **)0x0;
+    if (0 < iVar4) {
       do {
-        iVar4 = Mem_AllocWithTlsHeap(0x18,DAT_011e86d8);
-        if (iVar4 == 0) {
+        iVar5 = Mem_AllocWithTlsHeap(0x18,DAT_011e86d8);
+        if (iVar5 == 0) {
           std::exception::exception
-                    ((exception *)(aHStack_36 + -0x12),&PTR_s_bad_allocation_0110636c,1);
+                    ((exception *)(appuStack_18 + -0xc),&PTR_s_bad_allocation_0110636c,1);
                     /* WARNING: Subroutine does not return */
-          _CxxThrowException(aHStack_36 + -0x12,(ThrowInfo *)&DAT_01050758);
+          _CxxThrowException(appuStack_18 + -0xc,(ThrowInfo *)&DAT_01050758);
         }
-        *(undefined4 *)(iVar4 + 0xc) = 0;
-        *(undefined4 *)(iVar4 + 0x10) = 0;
-        *(undefined4 *)(iVar4 + 0x14) = 0;
-        (**(code **)(*(int *)param_2 + 0x18))(&uStack_4c,4);
-        (**(code **)(*(int *)param_2 + 0x18))(iVar4,8);
-        (**(code **)(*(int *)param_2 + 0x18))(&uStack_70,4);
-        Vec_ReserveDwords(uStack_60);
+        *(undefined4 *)(iVar5 + 0xc) = 0;
+        *(undefined4 *)(iVar5 + 0x10) = 0;
+        *(undefined4 *)(iVar5 + 0x14) = 0;
+        (**(code **)((int)*param_2 + 0x18))(&uStack_4c,4);
+        (**(code **)((int)*param_2 + 0x18))(iVar5,8);
+        (**(code **)((int)*param_2 + 0x18))(&uStack_70,4);
+        Vec_ReserveDwords(pfStack_60);
         iStack_2c = 0;
-        if (0 < (int)uStack_60) {
+        if (0 < (int)pfStack_60) {
           do {
-            uVar5 = Serial_CreateObjectFromClass(param_2,iStack_24,4,DAT_01957920);
-            iVar1 = *(int *)(iVar4 + 0xc);
-            if ((iVar1 == 0) ||
-               ((uint)(*(int *)(iVar4 + 0x14) - iVar1 >> 2) <=
-                (uint)(*(int *)(iVar4 + 0x10) - iVar1 >> 2))) {
-              Vec_InsertCountDwords(*(undefined4 *)(iVar4 + 0x10),1,aHStack_36 + -0x26);
+            uVar6 = Serial_CreateObjectFromClass(param_2,iStack_24,4,DAT_01957920);
+            iVar2 = *(int *)(iVar5 + 0xc);
+            if ((iVar2 == 0) ||
+               ((uint)(*(int *)(iVar5 + 0x14) - iVar2 >> 2) <=
+                (uint)(*(int *)(iVar5 + 0x10) - iVar2 >> 2))) {
+              Vec_InsertCountDwords(*(undefined4 *)(iVar5 + 0x10),1,appuStack_18 + -0x11);
             }
             else {
-              puVar7 = *(undefined4 **)(iVar4 + 0x10);
-              *puVar7 = uVar5;
-              *(undefined4 **)(iVar4 + 0x10) = puVar7 + 1;
+              puVar8 = *(undefined4 **)(iVar5 + 0x10);
+              *puVar8 = uVar6;
+              *(undefined4 **)(iVar5 + 0x10) = puVar8 + 1;
             }
             iStack_2c = iStack_2c + 1;
-          } while (iStack_2c < (int)uStack_60);
+          } while (iStack_2c < (int)pfStack_60);
         }
-        piVar6 = (int *)Map_FindOrInsertIntKey(&uStack_4c);
-        *piVar6 = iVar4;
-        uStack_58 = uStack_58 + 1;
-      } while (uStack_58 < iVar3);
+        piVar7 = (int *)Map_FindOrInsertIntKey(&uStack_4c);
+        *piVar7 = iVar5;
+        ppuStack_58 = (undefined **)((int)ppuStack_58 + 1);
+      } while ((int)ppuStack_58 < iVar4);
     }
-    (**(code **)(*(int *)param_2 + 0x18))(aHStack_36 + -0x1e,4);
+    (**(code **)((int)*param_2 + 0x18))(appuStack_18 + -0xf,4);
     iStack_28 = 0;
     if (0 < iStack_24) {
       do {
@@ -16100,65 +16098,65 @@ void __thiscall sr::HUDWeapon::vf01(HUDWeapon *this,HUDWeapon *param_2,uint *par
         *(undefined4 *)(iVar4 + 0xc) = 0;
         *(undefined4 *)(iVar4 + 0x10) = 0;
         uStack_4 = 0xffffffff;
-        (**(code **)(*(int *)pHVar2 + 0x18))();
-        uStack_60 = (HUDWeapon *)0x91b23e;
-        (**(code **)(*(int *)pHVar2 + 0x18))();
-        uStack_60 = (HUDWeapon *)0x4;
-        pHStack_64 = aHStack_36 + -10;
+        (**(code **)((int)*pfVar3 + 0x18))();
+        pfStack_60 = (float *)0x91b23e;
+        (**(code **)((int)*pfVar3 + 0x18))();
+        pfStack_60 = (float *)0x4;
+        pfStack_64 = (float *)(appuStack_18 + -10);
         uStack_68 = 0x91b24e;
-        (**(code **)(*(int *)pHVar2 + 0x18))();
+        (**(code **)((int)*pfVar3 + 0x18))();
         Vec_ReserveDwords();
-        param_2 = (HUDWeapon *)0x0;
+        param_2 = (float *)0x0;
         if (0 < iStack_30) {
           do {
-            uStack_60 = (HUDWeapon *)0x91b281;
-            uVar5 = Serial_CreateObjectFromClass();
-            iVar3 = *(int *)(iVar4 + 8);
-            if ((iVar3 == 0) ||
-               ((uint)(*(int *)(iVar4 + 0x10) - iVar3 >> 2) <=
-                (uint)(*(int *)(iVar4 + 0xc) - iVar3 >> 2))) {
+            pfStack_60 = (float *)0x91b281;
+            uVar6 = Serial_CreateObjectFromClass();
+            iVar5 = *(int *)(iVar4 + 8);
+            if ((iVar5 == 0) ||
+               ((uint)(*(int *)(iVar4 + 0x10) - iVar5 >> 2) <=
+                (uint)(*(int *)(iVar4 + 0xc) - iVar5 >> 2))) {
               Vec_InsertCountDwords();
             }
             else {
-              puVar7 = *(undefined4 **)(iVar4 + 0xc);
-              *puVar7 = uVar5;
-              *(undefined4 **)(iVar4 + 0xc) = puVar7 + 1;
+              puVar8 = *(undefined4 **)(iVar4 + 0xc);
+              *puVar8 = uVar6;
+              *(undefined4 **)(iVar4 + 0xc) = puVar8 + 1;
             }
-            param_2 = param_2 + 1;
+            param_2 = (float *)((int)param_2 + 1);
           } while ((int)param_2 < iStack_30);
         }
-        piVar6 = (int *)Tree_FindOrCreateSlot();
-        *piVar6 = iVar4;
+        piVar7 = (int *)Tree_FindOrCreateSlot();
+        *piVar7 = iVar4;
         iStack_28 = iStack_28 + 1;
       } while (iStack_28 < iStack_24);
     }
     if (0x4fffff < (*param_3 & 0xfff00000)) {
-      (**(code **)(*(int *)pHVar2 + 0x18))();
+      (**(code **)((int)*pfVar3 + 0x18))();
       iVar4 = 0;
       if (0 < unaff_retaddr) {
         do {
-          uStack_60 = (HUDWeapon *)0x91b378;
-          (**(code **)(*(int *)pHVar2 + 0x18))();
-          uStack_60 = param_2;
-          pHStack_64 = pHVar2;
+          pfStack_60 = (float *)0x91b378;
+          (**(code **)((int)*pfVar3 + 0x18))();
+          pfStack_60 = param_2;
+          pfStack_64 = pfVar3;
           uStack_68 = 0x91b38b;
-          uVar5 = Serial_CreateObjectFromClass();
-          puVar7 = (undefined4 *)Map_FindOrInsertValue();
+          uVar6 = Serial_CreateObjectFromClass();
+          puVar8 = (undefined4 *)Map_FindOrInsertValue();
           iVar4 = iVar4 + 1;
-          *puVar7 = uVar5;
+          *puVar8 = uVar6;
         } while (iVar4 < unaff_retaddr);
       }
-      uStack_60 = (HUDWeapon *)0x91b3bb;
-      (**(code **)(*(int *)pHVar2 + 0x18))();
+      pfStack_60 = (float *)0x91b3bb;
+      (**(code **)((int)*pfVar3 + 0x18))();
       iVar4 = 0;
       if (0 < (int)param_3) {
         do {
-          (**(code **)(*(int *)pHVar2 + 0x18))();
-          uStack_60 = (HUDWeapon *)0x91b3f3;
-          uVar5 = Serial_CreateObjectFromClass();
-          puVar7 = (undefined4 *)Map_FindOrInsertValue();
+          (**(code **)((int)*pfVar3 + 0x18))();
+          pfStack_60 = (float *)0x91b3f3;
+          uVar6 = Serial_CreateObjectFromClass();
+          puVar8 = (undefined4 *)Map_FindOrInsertValue();
           iVar4 = iVar4 + 1;
-          *puVar7 = uVar5;
+          *puVar8 = uVar6;
         } while (iVar4 < (int)param_3);
       }
     }
@@ -16175,13 +16173,14 @@ void __thiscall sr::HUDWeapon::ctor_dtor(HUDWeapon *this)
 
 {
   char cVar1;
-  int iVar2;
+  uint uVar2;
   int iVar3;
-  int *piVar4;
+  int iVar4;
   int *piVar5;
-  uint uVar6;
-  int *piVar7;
-  uint uVar8;
+  int *piVar6;
+  uint uVar7;
+  int *piVar8;
+  uint uVar9;
   undefined1 auStack_1e [2];
   int *piStack_1c;
   undefined1 auStack_18 [12];
@@ -16191,203 +16190,203 @@ void __thiscall sr::HUDWeapon::ctor_dtor(HUDWeapon *this)
   
   puStack_8 = &LAB_00e682fe;
   local_c = ExceptionList;
-  uVar6 = DAT_01106d90 ^ (uint)(auStack_1e + -0x12);
+  uVar7 = DAT_01106d90 ^ (uint)(auStack_1e + -0x12);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.vftable = vftable;
   local_4 = 5;
-  for (uVar8 = 0;
-      (iVar2 = *(int *)(this + 0x118), iVar2 != 0 &&
-      (uVar8 < (uint)(*(int *)(this + 0x11c) - iVar2 >> 2))); uVar8 = uVar8 + 1) {
-    (**(code **)(**(int **)(iVar2 + uVar8 * 4) + 0x1c))(uVar6);
+  for (uVar9 = 0;
+      (uVar2 = this->field_118, uVar2 != 0 && (uVar9 < (uint)((int)(this->field_11c - uVar2) >> 2)))
+      ; uVar9 = uVar9 + 1) {
+    (**(code **)(**(int **)(uVar2 + uVar9 * 4) + 0x1c))(uVar7);
   }
-  piVar7 = (int *)Iter_InitFromTree(auStack_18);
-  if (*piVar7 != 0) {
-    piStack_1c = *(int **)(*piVar7 + 4);
-    piVar7 = (int *)piVar7[1];
-    if (piVar7 != piStack_1c) {
+  piVar8 = (int *)Iter_InitFromTree(auStack_18);
+  if (*piVar8 != 0) {
+    piStack_1c = *(int **)(*piVar8 + 4);
+    piVar8 = (int *)piVar8[1];
+    if (piVar8 != piStack_1c) {
       do {
-        iVar2 = piVar7[4];
-        for (uVar6 = 0;
-            (iVar3 = *(int *)(iVar2 + 0xc), iVar3 != 0 &&
-            (uVar6 < (uint)(*(int *)(iVar2 + 0x10) - iVar3 >> 2))); uVar6 = uVar6 + 1) {
-          (**(code **)(**(int **)(iVar3 + uVar6 * 4) + 0x1c))();
+        iVar3 = piVar8[4];
+        for (uVar7 = 0;
+            (iVar4 = *(int *)(iVar3 + 0xc), iVar4 != 0 &&
+            (uVar7 < (uint)(*(int *)(iVar3 + 0x10) - iVar4 >> 2))); uVar7 = uVar7 + 1) {
+          (**(code **)(**(int **)(iVar4 + uVar7 * 4) + 0x1c))();
         }
-        if (iVar2 != 0) {
-          if (iVar3 != 0) {
-            Mem_FreeOrRelease(iVar3,DAT_011e86d8);
+        if (iVar3 != 0) {
+          if (iVar4 != 0) {
+            Mem_FreeOrRelease(iVar4,DAT_011e86d8);
           }
-          *(undefined4 *)(iVar2 + 0xc) = 0;
-          *(undefined4 *)(iVar2 + 0x10) = 0;
-          *(undefined4 *)(iVar2 + 0x14) = 0;
-          Mem_FreeOrRelease(iVar2,DAT_011e86d8);
+          *(undefined4 *)(iVar3 + 0xc) = 0;
+          *(undefined4 *)(iVar3 + 0x10) = 0;
+          *(undefined4 *)(iVar3 + 0x14) = 0;
+          Mem_FreeOrRelease(iVar3,DAT_011e86d8);
         }
-        if (*(char *)((int)piVar7 + 0x15) == '\0') {
-          piVar4 = (int *)piVar7[2];
-          if (*(char *)((int)piVar4 + 0x15) == '\0') {
-            cVar1 = *(char *)(*piVar4 + 0x15);
-            piVar7 = piVar4;
-            piVar4 = (int *)*piVar4;
+        if (*(char *)((int)piVar8 + 0x15) == '\0') {
+          piVar5 = (int *)piVar8[2];
+          if (*(char *)((int)piVar5 + 0x15) == '\0') {
+            cVar1 = *(char *)(*piVar5 + 0x15);
+            piVar8 = piVar5;
+            piVar5 = (int *)*piVar5;
             while (cVar1 == '\0') {
-              cVar1 = *(char *)(*piVar4 + 0x15);
-              piVar7 = piVar4;
-              piVar4 = (int *)*piVar4;
+              cVar1 = *(char *)(*piVar5 + 0x15);
+              piVar8 = piVar5;
+              piVar5 = (int *)*piVar5;
             }
           }
           else {
-            cVar1 = *(char *)(piVar7[1] + 0x15);
-            piVar5 = (int *)piVar7[1];
-            piVar4 = piVar7;
-            while ((piVar7 = piVar5, cVar1 == '\0' && (piVar4 == (int *)piVar7[2]))) {
-              cVar1 = *(char *)(piVar7[1] + 0x15);
-              piVar5 = (int *)piVar7[1];
-              piVar4 = piVar7;
+            cVar1 = *(char *)(piVar8[1] + 0x15);
+            piVar6 = (int *)piVar8[1];
+            piVar5 = piVar8;
+            while ((piVar8 = piVar6, cVar1 == '\0' && (piVar5 == (int *)piVar8[2]))) {
+              cVar1 = *(char *)(piVar8[1] + 0x15);
+              piVar6 = (int *)piVar8[1];
+              piVar5 = piVar8;
             }
           }
         }
-      } while (piVar7 != piStack_1c);
+      } while (piVar8 != piStack_1c);
     }
   }
-  piVar7 = (int *)Iter_InitFromListBegin(auStack_18);
-  if (*piVar7 != 0) {
-    piStack_1c = *(int **)(*piVar7 + 4);
-    piVar7 = (int *)piVar7[1];
-    if (piVar7 != piStack_1c) {
+  piVar8 = (int *)Iter_InitFromListBegin(auStack_18);
+  if (*piVar8 != 0) {
+    piStack_1c = *(int **)(*piVar8 + 4);
+    piVar8 = (int *)piVar8[1];
+    if (piVar8 != piStack_1c) {
       do {
-        iVar2 = piVar7[4];
-        for (uVar6 = 0;
-            (iVar3 = *(int *)(iVar2 + 8), iVar3 != 0 &&
-            (uVar6 < (uint)(*(int *)(iVar2 + 0xc) - iVar3 >> 2))); uVar6 = uVar6 + 1) {
-          (**(code **)(**(int **)(iVar3 + uVar6 * 4) + 0x1c))();
+        iVar3 = piVar8[4];
+        for (uVar7 = 0;
+            (iVar4 = *(int *)(iVar3 + 8), iVar4 != 0 &&
+            (uVar7 < (uint)(*(int *)(iVar3 + 0xc) - iVar4 >> 2))); uVar7 = uVar7 + 1) {
+          (**(code **)(**(int **)(iVar4 + uVar7 * 4) + 0x1c))();
         }
-        if (iVar2 != 0) {
-          if (iVar3 != 0) {
-            Mem_FreeOrRelease(iVar3,DAT_011e86d8);
+        if (iVar3 != 0) {
+          if (iVar4 != 0) {
+            Mem_FreeOrRelease(iVar4,DAT_011e86d8);
           }
-          *(undefined4 *)(iVar2 + 8) = 0;
-          *(undefined4 *)(iVar2 + 0xc) = 0;
-          *(undefined4 *)(iVar2 + 0x10) = 0;
-          Mem_FreeOrRelease(iVar2,DAT_011e86d8);
+          *(undefined4 *)(iVar3 + 8) = 0;
+          *(undefined4 *)(iVar3 + 0xc) = 0;
+          *(undefined4 *)(iVar3 + 0x10) = 0;
+          Mem_FreeOrRelease(iVar3,DAT_011e86d8);
         }
-        if (*(char *)((int)piVar7 + 0x15) == '\0') {
-          piVar4 = (int *)piVar7[2];
-          if (*(char *)((int)piVar4 + 0x15) == '\0') {
-            cVar1 = *(char *)(*piVar4 + 0x15);
-            piVar7 = piVar4;
-            piVar4 = (int *)*piVar4;
+        if (*(char *)((int)piVar8 + 0x15) == '\0') {
+          piVar5 = (int *)piVar8[2];
+          if (*(char *)((int)piVar5 + 0x15) == '\0') {
+            cVar1 = *(char *)(*piVar5 + 0x15);
+            piVar8 = piVar5;
+            piVar5 = (int *)*piVar5;
             while (cVar1 == '\0') {
-              cVar1 = *(char *)(*piVar4 + 0x15);
-              piVar7 = piVar4;
-              piVar4 = (int *)*piVar4;
+              cVar1 = *(char *)(*piVar5 + 0x15);
+              piVar8 = piVar5;
+              piVar5 = (int *)*piVar5;
             }
           }
           else {
-            cVar1 = *(char *)(piVar7[1] + 0x15);
-            piVar5 = (int *)piVar7[1];
-            piVar4 = piVar7;
-            while ((piVar7 = piVar5, cVar1 == '\0' && (piVar4 == (int *)piVar7[2]))) {
-              cVar1 = *(char *)(piVar7[1] + 0x15);
-              piVar5 = (int *)piVar7[1];
-              piVar4 = piVar7;
+            cVar1 = *(char *)(piVar8[1] + 0x15);
+            piVar6 = (int *)piVar8[1];
+            piVar5 = piVar8;
+            while ((piVar8 = piVar6, cVar1 == '\0' && (piVar5 == (int *)piVar8[2]))) {
+              cVar1 = *(char *)(piVar8[1] + 0x15);
+              piVar6 = (int *)piVar8[1];
+              piVar5 = piVar8;
             }
           }
         }
-      } while (piVar7 != piStack_1c);
+      } while (piVar8 != piStack_1c);
     }
   }
-  piVar7 = (int *)List_InitRangeFromHead(auStack_18);
-  if (*piVar7 != 0) {
-    piStack_1c = *(int **)(*piVar7 + 4);
-    piVar7 = (int *)piVar7[1];
-    if (piVar7 != piStack_1c) {
+  piVar8 = (int *)List_InitRangeFromHead(auStack_18);
+  if (*piVar8 != 0) {
+    piStack_1c = *(int **)(*piVar8 + 4);
+    piVar8 = (int *)piVar8[1];
+    if (piVar8 != piStack_1c) {
       do {
-        (**(code **)(*(int *)piVar7[4] + 0x1c))();
-        if (*(char *)((int)piVar7 + 0x15) == '\0') {
-          piVar4 = (int *)piVar7[2];
-          if (*(char *)((int)piVar4 + 0x15) == '\0') {
-            cVar1 = *(char *)(*piVar4 + 0x15);
-            piVar7 = piVar4;
-            piVar4 = (int *)*piVar4;
+        (**(code **)(*(int *)piVar8[4] + 0x1c))();
+        if (*(char *)((int)piVar8 + 0x15) == '\0') {
+          piVar5 = (int *)piVar8[2];
+          if (*(char *)((int)piVar5 + 0x15) == '\0') {
+            cVar1 = *(char *)(*piVar5 + 0x15);
+            piVar8 = piVar5;
+            piVar5 = (int *)*piVar5;
             while (cVar1 == '\0') {
-              cVar1 = *(char *)(*piVar4 + 0x15);
-              piVar7 = piVar4;
-              piVar4 = (int *)*piVar4;
+              cVar1 = *(char *)(*piVar5 + 0x15);
+              piVar8 = piVar5;
+              piVar5 = (int *)*piVar5;
             }
           }
           else {
-            cVar1 = *(char *)(piVar7[1] + 0x15);
-            piVar5 = (int *)piVar7[1];
-            piVar4 = piVar7;
-            while ((piVar7 = piVar5, cVar1 == '\0' && (piVar4 == (int *)piVar7[2]))) {
-              cVar1 = *(char *)(piVar7[1] + 0x15);
-              piVar5 = (int *)piVar7[1];
-              piVar4 = piVar7;
+            cVar1 = *(char *)(piVar8[1] + 0x15);
+            piVar6 = (int *)piVar8[1];
+            piVar5 = piVar8;
+            while ((piVar8 = piVar6, cVar1 == '\0' && (piVar5 == (int *)piVar8[2]))) {
+              cVar1 = *(char *)(piVar8[1] + 0x15);
+              piVar6 = (int *)piVar8[1];
+              piVar5 = piVar8;
             }
           }
         }
-      } while (piVar7 != piStack_1c);
+      } while (piVar8 != piStack_1c);
     }
   }
-  piVar7 = (int *)List_InitRangeFromHead(auStack_18);
-  if (*piVar7 != 0) {
-    piStack_1c = *(int **)(*piVar7 + 4);
-    piVar7 = (int *)piVar7[1];
-    if (piVar7 != piStack_1c) {
+  piVar8 = (int *)List_InitRangeFromHead(auStack_18);
+  if (*piVar8 != 0) {
+    piStack_1c = *(int **)(*piVar8 + 4);
+    piVar8 = (int *)piVar8[1];
+    if (piVar8 != piStack_1c) {
       do {
-        (**(code **)(*(int *)piVar7[4] + 0x1c))();
-        if (*(char *)((int)piVar7 + 0x15) == '\0') {
-          piVar4 = (int *)piVar7[2];
-          if (*(char *)((int)piVar4 + 0x15) == '\0') {
-            cVar1 = *(char *)(*piVar4 + 0x15);
-            piVar7 = piVar4;
-            piVar4 = (int *)*piVar4;
+        (**(code **)(*(int *)piVar8[4] + 0x1c))();
+        if (*(char *)((int)piVar8 + 0x15) == '\0') {
+          piVar5 = (int *)piVar8[2];
+          if (*(char *)((int)piVar5 + 0x15) == '\0') {
+            cVar1 = *(char *)(*piVar5 + 0x15);
+            piVar8 = piVar5;
+            piVar5 = (int *)*piVar5;
             while (cVar1 == '\0') {
-              cVar1 = *(char *)(*piVar4 + 0x15);
-              piVar7 = piVar4;
-              piVar4 = (int *)*piVar4;
+              cVar1 = *(char *)(*piVar5 + 0x15);
+              piVar8 = piVar5;
+              piVar5 = (int *)*piVar5;
             }
           }
           else {
-            cVar1 = *(char *)(piVar7[1] + 0x15);
-            piVar5 = (int *)piVar7[1];
-            piVar4 = piVar7;
-            while ((piVar7 = piVar5, cVar1 == '\0' && (piVar4 == (int *)piVar7[2]))) {
-              cVar1 = *(char *)(piVar7[1] + 0x15);
-              piVar5 = (int *)piVar7[1];
-              piVar4 = piVar7;
+            cVar1 = *(char *)(piVar8[1] + 0x15);
+            piVar6 = (int *)piVar8[1];
+            piVar5 = piVar8;
+            while ((piVar8 = piVar6, cVar1 == '\0' && (piVar5 == (int *)piVar8[2]))) {
+              cVar1 = *(char *)(piVar8[1] + 0x15);
+              piVar6 = (int *)piVar8[1];
+              piVar5 = piVar8;
             }
           }
         }
-      } while (piVar7 != piStack_1c);
+      } while (piVar8 != piStack_1c);
     }
   }
   local_4._0_1_ = 4;
-  RBTree_EraseRange2(&piStack_1c,**(undefined4 **)(this + 0x164),*(undefined4 **)(this + 0x164));
-  Mem_FreeOrRelease(*(undefined4 *)(this + 0x164),DAT_011e86d8);
-  *(undefined4 *)(this + 0x164) = 0;
-  *(undefined4 *)(this + 0x168) = 0;
+  RBTree_EraseRange2(&piStack_1c,*(undefined4 *)this->list_164,this->list_164);
+  Mem_FreeOrRelease(this->list_164,DAT_011e86d8);
+  this->list_164 = (void *)0x0;
+  this->field_168 = 0;
   local_4._0_1_ = 3;
-  RBTree_EraseRange2(&piStack_1c,**(undefined4 **)(this + 0x150),*(undefined4 **)(this + 0x150));
-  Mem_FreeOrRelease(*(undefined4 *)(this + 0x150),DAT_011e86d8);
-  *(undefined4 *)(this + 0x150) = 0;
-  *(undefined4 *)(this + 0x154) = 0;
+  RBTree_EraseRange2(&piStack_1c,*(undefined4 *)this->list_150,this->list_150);
+  Mem_FreeOrRelease(this->list_150,DAT_011e86d8);
+  this->list_150 = (void *)0x0;
+  this->field_154 = 0;
   local_4._0_1_ = 2;
-  Map_EraseRange(&piStack_1c,**(undefined4 **)(this + 0x13c),*(undefined4 **)(this + 0x13c));
-  Mem_FreeOrRelease(*(undefined4 *)(this + 0x13c),DAT_011e86d8);
-  *(undefined4 *)(this + 0x13c) = 0;
-  *(undefined4 *)(this + 0x140) = 0;
+  Map_EraseRange(&piStack_1c,*(undefined4 *)this->list_13c,this->list_13c);
+  Mem_FreeOrRelease(this->list_13c,DAT_011e86d8);
+  this->list_13c = (void *)0x0;
+  this->field_140[0] = 0.0;
   local_4 = CONCAT31(local_4._1_3_,1);
-  List_EraseRange(&piStack_1c,**(undefined4 **)(this + 0x128),*(undefined4 **)(this + 0x128));
-  Mem_FreeOrRelease(*(undefined4 *)(this + 0x128),DAT_011e86d8);
-  *(undefined4 *)(this + 0x128) = 0;
-  *(undefined4 *)(this + 300) = 0;
-  if (*(int *)(this + 0x118) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x118),DAT_011e86d8);
+  List_EraseRange(&piStack_1c,*(undefined4 *)this->list_128,this->list_128);
+  Mem_FreeOrRelease(this->list_128,DAT_011e86d8);
+  this->list_128 = (void *)0x0;
+  this->field_12c = 0.0;
+  if (this->field_118 != 0) {
+    Mem_FreeOrRelease(this->field_118,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x118) = 0;
-  *(undefined4 *)(this + 0x11c) = 0;
-  *(undefined4 *)(this + 0x120) = 0;
+  this->field_118 = 0;
+  this->field_11c = 0;
+  this->field_120 = 0;
   local_4 = 0xffffffff;
-  HUDElement::ctor_dtor((HUDElement *)this);
+  HUDElement::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -16426,8 +16425,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01957930,0x11,0x19c,7,&DAT_00f5f0c8);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_0091aed0;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_0091aed0;
   DAT_0195a1ac = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -16486,15 +16485,15 @@ void __thiscall sr::HUDSitAware::ctor_dtor(HUDSitAware *this)
   local_c = ExceptionList;
   uVar1 = DAT_01106d90 ^ (uint)(auStack_e + -6);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.vftable = vftable;
   local_4 = 0;
-  (**(code **)(**(int **)(this + 0x1c0) + 0x1c))(uVar1);
-  (**(code **)(**(int **)(this + 0x1c4) + 0x1c))();
-  (**(code **)(**(int **)(this + 0x1c8) + 0x1c))();
-  (**(code **)(**(int **)(this + 0x1cc) + 0x1c))();
-  (**(code **)(**(int **)(this + 0x1d0) + 0x1c))();
+  (**(code **)(*(int *)this->field_1c0 + 0x1c))(uVar1);
+  (**(code **)(*(int *)this->field_1c4 + 0x1c))();
+  (**(code **)(*(int *)this->field_1c8 + 0x1c))();
+  (**(code **)(*(int *)this->field_1cc + 0x1c))();
+  (**(code **)(*(int *)this->field_1d0 + 0x1c))();
   local_4 = 0xffffffff;
-  HUDElement::ctor_dtor((HUDElement *)this);
+  HUDElement::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -16548,71 +16547,72 @@ void Obj_InitStateWithTime(undefined4 param_1)
 void __thiscall sr::HUDSitAware::vf01(HUDSitAware *this,int *param_2,uint *param_3,int param_4)
 
 {
-  HUDSitAware *pHVar1;
-  HUDSitAware *pHVar2;
+  float *pfVar1;
+  float *pfVar2;
   undefined4 uVar3;
-  int iVar4;
+  void *pvVar4;
+  int iVar5;
   
-  iVar4 = param_4;
+  iVar5 = param_4;
   uVar3 = Table_FindIndexBinary(param_3,DAT_0195a1c4);
-  HUDElement::vf01((HUDElement *)this,param_2,uVar3,iVar4);
+  HUDElement::vf01(&this->base,param_2,uVar3,iVar5);
   if (*(int *)(param_4 + 0xc) < 1) {
-    uVar3 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-    *(undefined4 *)(this + 0x1c0) = uVar3;
-    uVar3 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-    *(undefined4 *)(this + 0x1c4) = uVar3;
-    uVar3 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-    *(undefined4 *)(this + 0x1c8) = uVar3;
-    uVar3 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-    *(undefined4 *)(this + 0x1cc) = uVar3;
-    uVar3 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-    *(undefined4 *)(this + 0x1d0) = uVar3;
-    (**(code **)(*param_2 + 0x18))(this + 0x180,0x10);
-    (**(code **)(*param_2 + 0x18))(this + 400,0x10);
-    (**(code **)(*param_2 + 0x18))(this + 0x1a0,0x10);
-    (**(code **)(*param_2 + 0x18))(this + 0x1b0,0x10);
-    (**(code **)(*param_2 + 0x18))(this + 0x1d4,4);
-    (**(code **)(*param_2 + 0x18))(this + 0x1d8,4);
-    (**(code **)(*param_2 + 0x18))(this + 0x1dc,4);
+    pvVar4 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
+    this->field_1c0 = pvVar4;
+    pvVar4 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
+    this->field_1c4 = pvVar4;
+    pvVar4 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
+    this->field_1c8 = pvVar4;
+    pvVar4 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
+    this->field_1cc = pvVar4;
+    pvVar4 = (void *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
+    this->field_1d0 = pvVar4;
+    (**(code **)(*param_2 + 0x18))(this->field_180,0x10);
+    (**(code **)(*param_2 + 0x18))(this->field_190,0x10);
+    (**(code **)(*param_2 + 0x18))(this->field_1a0,0x10);
+    (**(code **)(*param_2 + 0x18))(this->field_1b0,0x10);
+    (**(code **)(*param_2 + 0x18))(this + 1,4);
+    (**(code **)(*param_2 + 0x18))(&this[1].base.base.field_0x4,4);
+    (**(code **)(*param_2 + 0x18))(&this[1].base.base.id_08,4);
     if (0x3fffff < (*param_3 & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(this + 0xc0,8);
-      (**(code **)(*param_2 + 0x18))(this + 200,8);
-      (**(code **)(*param_2 + 0x18))(this + 0xd0,8);
-      (**(code **)(*param_2 + 0x18))(this + 0xd8,8);
+      (**(code **)(*param_2 + 0x18))(this->field_c0,8);
+      (**(code **)(*param_2 + 0x18))(this->field_c8,8);
+      (**(code **)(*param_2 + 0x18))(this->field_d0,8);
+      (**(code **)(*param_2 + 0x18))(this->field_d8,8);
     }
     if (0x4fffff < (*param_3 & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(this + 0xf8,4);
-      (**(code **)(*param_2 + 0x18))(this + 0xf0,8);
-      (**(code **)(*param_2 + 0x18))(this + 0xfc,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x100,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x104,4);
-      (**(code **)(*param_2 + 0x18))(this + 0xe0,0x10);
-      (**(code **)(*param_2 + 0x18))(this + 0x110,4);
-      pHVar1 = this + 0x108;
-      (**(code **)(*param_2 + 0x18))(pHVar1,8);
-      (**(code **)(*param_2 + 0x18))(this + 0x114,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x118,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x11c,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x120,0x10);
-      (**(code **)(*param_2 + 0x18))(this + 0x148,4);
-      pHVar2 = this + 0x140;
-      (**(code **)(*param_2 + 0x18))(pHVar2,8);
-      (**(code **)(*param_2 + 0x18))(this + 0x14c,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x150,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x154,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x130,0x10);
-      (**(code **)(*param_2 + 0x18))(this + 0x160,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x158,8);
-      (**(code **)(*param_2 + 0x18))(this + 0x164,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x168,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x16c,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x170,0x10);
-      *(float *)(this + 0xf4) = *(float *)(this + 0xf4) - 60.0;
-      *(float *)pHVar1 = *(float *)pHVar1 + 35.0;
-      *(float *)(this + 0x10c) = *(float *)(this + 0x10c) - 10.0;
-      *(float *)pHVar2 = *(float *)pHVar2 - 40.0;
-      *(float *)(this + 0x144) = *(float *)(this + 0x144) - 10.0;
-      *(float *)(this + 0x15c) = *(float *)(this + 0x15c) + 25.0;
+      (**(code **)(*param_2 + 0x18))(&this->field_f8,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_f0,8);
+      (**(code **)(*param_2 + 0x18))(&this->field_fc,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_100,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_104,4);
+      (**(code **)(*param_2 + 0x18))(this->field_e0,0x10);
+      (**(code **)(*param_2 + 0x18))(&this->field_110,4);
+      pfVar1 = &this->field_108;
+      (**(code **)(*param_2 + 0x18))(pfVar1,8);
+      (**(code **)(*param_2 + 0x18))(&this->field_114,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_118,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_11c,4);
+      (**(code **)(*param_2 + 0x18))(this->field_120,0x10);
+      (**(code **)(*param_2 + 0x18))(&this->field_148,4);
+      pfVar2 = &this->field_140;
+      (**(code **)(*param_2 + 0x18))(pfVar2,8);
+      (**(code **)(*param_2 + 0x18))(&this->field_14c,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_150,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_154,4);
+      (**(code **)(*param_2 + 0x18))(this->field_130,0x10);
+      (**(code **)(*param_2 + 0x18))(&this->field_160,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_158,8);
+      (**(code **)(*param_2 + 0x18))(&this->field_164,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_168,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_16c,4);
+      (**(code **)(*param_2 + 0x18))(this->field_170,0x10);
+      this->field_f4 = this->field_f4 - 60.0;
+      *pfVar1 = *pfVar1 + 35.0;
+      this->field_10c = this->field_10c - 10.0;
+      *pfVar2 = *pfVar2 - 40.0;
+      this->field_144 = this->field_144 - 10.0;
+      this->field_15c = this->field_15c + 25.0;
     }
   }
   return;
@@ -16625,48 +16625,48 @@ void __thiscall sr::HUDSitAware::vf01(HUDSitAware *this,int *param_2,uint *param
 void __thiscall sr::HUDSitAware::vf02(HUDSitAware *this,int *param_2,int param_3)
 
 {
-  HUDElement::vf02((HUDElement *)this,param_2,param_3);
+  HUDElement::vf02(&this->base,param_2,param_3);
   if (*(int *)(param_3 + 0xc) < 1) {
     Serialize_WriteRange(param_2,param_3);
     Serialize_WriteRange(param_2,param_3);
     Serialize_WriteRange(param_2,param_3);
     Serialize_WriteRange(param_2,param_3);
     Serialize_WriteRange(param_2,param_3);
-    (**(code **)(*param_2 + 0x1c))(this + 0x180,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 400,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1a0,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1b0,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1d4,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1d8,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x1dc,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0xc0,8);
-    (**(code **)(*param_2 + 0x1c))(this + 200,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0xd0,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0xd8,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0xf8,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0xf0,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0xfc,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x100,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x104,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0xe0,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0x110,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x108,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0x114,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x118,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x11c,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x120,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0x148,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x140,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0x14c,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x150,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x154,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x130,0x10);
-    (**(code **)(*param_2 + 0x1c))(this + 0x160,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x158,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0x164,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x168,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x16c,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x170,0x10);
+    (**(code **)(*param_2 + 0x1c))(this->field_180,0x10);
+    (**(code **)(*param_2 + 0x1c))(this->field_190,0x10);
+    (**(code **)(*param_2 + 0x1c))(this->field_1a0,0x10);
+    (**(code **)(*param_2 + 0x1c))(this->field_1b0,0x10);
+    (**(code **)(*param_2 + 0x1c))(this + 1,4);
+    (**(code **)(*param_2 + 0x1c))(&this[1].base.base.field_0x4,4);
+    (**(code **)(*param_2 + 0x1c))(&this[1].base.base.id_08,4);
+    (**(code **)(*param_2 + 0x1c))(this->field_c0,8);
+    (**(code **)(*param_2 + 0x1c))(this->field_c8,8);
+    (**(code **)(*param_2 + 0x1c))(this->field_d0,8);
+    (**(code **)(*param_2 + 0x1c))(this->field_d8,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_f8,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_f0,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_fc,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_100,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_104,4);
+    (**(code **)(*param_2 + 0x1c))(this->field_e0,0x10);
+    (**(code **)(*param_2 + 0x1c))(&this->field_110,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_108,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_114,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_118,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_11c,4);
+    (**(code **)(*param_2 + 0x1c))(this->field_120,0x10);
+    (**(code **)(*param_2 + 0x1c))(&this->field_148,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_140,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_14c,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_150,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_154,4);
+    (**(code **)(*param_2 + 0x1c))(this->field_130,0x10);
+    (**(code **)(*param_2 + 0x1c))(&this->field_160,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_158,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_164,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_168,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_16c,4);
+    (**(code **)(*param_2 + 0x1c))(this->field_170,0x10);
   }
   return;
 }
@@ -16806,12 +16806,12 @@ LAB_0091c3d2:
 void __thiscall sr::HUDSitAware::vf0F(HUDSitAware *this)
 
 {
-  HUDSitAware *pHVar1;
-  char cVar2;
-  undefined4 *puVar3;
+  char cVar1;
+  float *pfVar2;
+  float *pfVar3;
   undefined4 uVar4;
   LONG LVar5;
-  undefined4 uVar6;
+  uint uVar6;
   undefined4 uVar7;
   undefined4 uVar8;
   undefined1 auStack_76 [2];
@@ -16824,14 +16824,14 @@ void __thiscall sr::HUDSitAware::vf0F(HUDSitAware *this)
   float local_5c;
   float local_58;
   float local_54;
-  undefined4 local_50;
-  undefined4 local_4c;
-  undefined4 local_48;
-  undefined4 local_44;
-  undefined4 local_40;
-  undefined4 uStack_3c;
-  undefined4 uStack_38;
-  undefined4 uStack_34;
+  float local_50;
+  float local_4c;
+  float local_48;
+  float local_44;
+  float local_40;
+  float fStack_3c;
+  float fStack_38;
+  float fStack_34;
   undefined1 local_30 [20];
   void *local_1c;
   undefined1 *puStack_18;
@@ -16841,84 +16841,84 @@ void __thiscall sr::HUDSitAware::vf0F(HUDSitAware *this)
   puStack_18 = &LAB_00e68398;
   local_1c = ExceptionList;
   ExceptionList = &local_1c;
-  HUDElement::vf0F((HUDElement *)this,DAT_01106d90 ^ (uint)(auStack_76 + -10));
-  if (this[0xc] == (HUDSitAware)0x0) {
+  HUDElement::vf0F(&this->base,DAT_01106d90 ^ (uint)(auStack_76 + -10));
+  if ((this->base).flag_0c == false) {
     ExceptionList = local_1c;
     return;
   }
-  local_70 = *(float *)(this + 0x10);
-  local_6c = *(float *)(this + 0x14);
+  local_70 = (this->base).field_10;
+  local_6c = (this->base).field_14;
   HUD_ComputeLayoutX(&local_68);
-  if (*(int *)(this + 0xb0) == 0) {
-    local_50 = *(undefined4 *)(this + 0x180);
-    local_4c = *(undefined4 *)(this + 0x184);
-    local_48 = *(undefined4 *)(this + 0x188);
-    local_44 = *(undefined4 *)(this + 0x18c);
+  if (this->field_b0 == 0) {
+    local_50 = this->field_180[0];
+    local_4c = this->field_180[1];
+    local_48 = this->field_180[2];
+    local_44 = this->field_180[3];
   }
   else {
-    puVar3 = (undefined4 *)Vec4_LerpTimed(&local_40,this + 0x180,this + 400);
-    local_50 = *puVar3;
-    local_4c = puVar3[1];
-    local_48 = puVar3[2];
-    local_44 = puVar3[3];
+    pfVar2 = (float *)Vec4_LerpTimed(&local_40,this->field_180,this->field_190);
+    local_50 = *pfVar2;
+    local_4c = pfVar2[1];
+    local_48 = pfVar2[2];
+    local_44 = pfVar2[3];
   }
-  Geom_BuildSpriteQuad(&local_68,&local_70,&local_50,0,0,*(undefined4 *)(this + 0x18),0xbf800000);
-  pHVar1 = this + 0x1a0;
-  if (*(int *)(this + 0xb0) == 1) {
-    puVar3 = (undefined4 *)Vec4_LerpTimed(&local_40,pHVar1,this + 0x1b0);
-    local_50 = *puVar3;
-    local_4c = puVar3[1];
-    local_48 = puVar3[2];
-    local_44 = puVar3[3];
-  }
-  else {
-    local_50 = *(undefined4 *)pHVar1;
-    local_4c = *(undefined4 *)(this + 0x1a4);
-    local_48 = *(undefined4 *)(this + 0x1a8);
-    local_44 = *(undefined4 *)(this + 0x1ac);
-  }
-  local_60 = local_68 + *(float *)(this + 0xd0) * local_70;
-  local_5c = local_64 + *(float *)(this + 0xd4) * local_6c;
-  Geom_BuildSpriteQuad(&local_60,&local_70,&local_50,0,0,*(undefined4 *)(this + 0x18),0xbf800000);
-  if (*(int *)(this + 0xb0) == 2) {
-    puVar3 = (undefined4 *)Vec4_LerpTimed(&local_40,pHVar1,this + 0x1b0);
-    local_50 = *puVar3;
-    local_4c = puVar3[1];
-    local_48 = puVar3[2];
-    local_44 = puVar3[3];
+  Geom_BuildSpriteQuad(&local_68,&local_70,&local_50,0,0,(this->base).owner,0xbf800000);
+  pfVar2 = this->field_1a0;
+  if (this->field_b0 == 1) {
+    pfVar3 = (float *)Vec4_LerpTimed(&local_40,pfVar2,this->field_1b0);
+    local_50 = *pfVar3;
+    local_4c = pfVar3[1];
+    local_48 = pfVar3[2];
+    local_44 = pfVar3[3];
   }
   else {
-    local_50 = *(undefined4 *)pHVar1;
-    local_4c = *(undefined4 *)(this + 0x1a4);
-    local_48 = *(undefined4 *)(this + 0x1a8);
-    local_44 = *(undefined4 *)(this + 0x1ac);
+    local_50 = *pfVar2;
+    local_4c = this->field_1a0[1];
+    local_48 = this->field_1a0[2];
+    local_44 = this->field_1a0[3];
   }
-  local_60 = local_68 + *(float *)(this + 0xc0) * local_70;
-  local_5c = local_64 + *(float *)(this + 0xc4) * local_6c;
-  Geom_BuildSpriteQuad(&local_60,&local_70,&local_50,0,0,*(undefined4 *)(this + 0x18),0xbf800000);
-  if (*(int *)(this + 0xb0) == 4) {
-    puVar3 = (undefined4 *)Vec4_LerpTimed(&local_40,pHVar1,this + 0x1b0);
-    local_50 = *puVar3;
-    local_4c = puVar3[1];
-    local_48 = puVar3[2];
-    local_44 = puVar3[3];
+  local_60 = local_68 + this->field_d0[0] * local_70;
+  local_5c = local_64 + this->field_d0[1] * local_6c;
+  Geom_BuildSpriteQuad(&local_60,&local_70,&local_50,0,0,(this->base).owner,0xbf800000);
+  if (this->field_b0 == 2) {
+    pfVar3 = (float *)Vec4_LerpTimed(&local_40,pfVar2,this->field_1b0);
+    local_50 = *pfVar3;
+    local_4c = pfVar3[1];
+    local_48 = pfVar3[2];
+    local_44 = pfVar3[3];
   }
   else {
-    local_50 = *(undefined4 *)pHVar1;
-    local_4c = *(undefined4 *)(this + 0x1a4);
-    local_48 = *(undefined4 *)(this + 0x1a8);
-    local_44 = *(undefined4 *)(this + 0x1ac);
+    local_50 = *pfVar2;
+    local_4c = this->field_1a0[1];
+    local_48 = this->field_1a0[2];
+    local_44 = this->field_1a0[3];
   }
-  local_60 = local_68 + *(float *)(this + 0xd8) * local_70;
-  local_5c = local_64 + *(float *)(this + 0xdc) * local_6c;
-  Geom_BuildSpriteQuad(&local_60,&local_70,&local_50,0,0,*(undefined4 *)(this + 0x18),0xbf800000);
-  local_50 = *(undefined4 *)pHVar1;
-  local_4c = *(undefined4 *)(this + 0x1a4);
-  local_48 = *(undefined4 *)(this + 0x1a8);
-  local_44 = *(undefined4 *)(this + 0x1ac);
-  local_60 = local_68 + *(float *)(this + 200) * local_70;
-  local_5c = local_64 + *(float *)(this + 0xcc) * local_6c;
-  Geom_BuildSpriteQuad(&local_60,&local_70,&local_50,0,0,*(undefined4 *)(this + 0x18),0xbf800000);
+  local_60 = local_68 + this->field_c0[0] * local_70;
+  local_5c = local_64 + this->field_c0[1] * local_6c;
+  Geom_BuildSpriteQuad(&local_60,&local_70,&local_50,0,0,(this->base).owner,0xbf800000);
+  if (this->field_b0 == 4) {
+    pfVar3 = (float *)Vec4_LerpTimed(&local_40,pfVar2,this->field_1b0);
+    local_50 = *pfVar3;
+    local_4c = pfVar3[1];
+    local_48 = pfVar3[2];
+    local_44 = pfVar3[3];
+  }
+  else {
+    local_50 = *pfVar2;
+    local_4c = this->field_1a0[1];
+    local_48 = this->field_1a0[2];
+    local_44 = this->field_1a0[3];
+  }
+  local_60 = local_68 + this->field_d8[0] * local_70;
+  local_5c = local_64 + this->field_d8[1] * local_6c;
+  Geom_BuildSpriteQuad(&local_60,&local_70,&local_50,0,0,(this->base).owner,0xbf800000);
+  local_50 = *pfVar2;
+  local_4c = this->field_1a0[1];
+  local_48 = this->field_1a0[2];
+  local_44 = this->field_1a0[3];
+  local_60 = local_68 + this->field_c8[0] * local_70;
+  local_5c = local_64 + this->field_c8[1] * local_6c;
+  Geom_BuildSpriteQuad(&local_60,&local_70,&local_50,0,0,(this->base).owner,0xbf800000);
   local_74 = 0;
   local_14 = 0;
   if ((_DAT_01279a84 & 1) == 0) {
@@ -16929,53 +16929,53 @@ void __thiscall sr::HUDSitAware::vf0F(HUDSitAware *this)
   local_58 = DAT_01279a7c;
   uVar6 = 0;
   local_54 = DAT_01279a80;
-  switch(*(undefined4 *)(this + 0xb0)) {
+  switch(this->field_b0) {
   case 1:
-    uVar6 = Obf_DecodeFieldValue();
-    std::bad_alloc::ctor_dtor(uVar6);
-    uVar6 = *(undefined4 *)(this + 0x154);
-    local_58 = local_68 + local_70 * *(float *)(this + 0x140);
-    local_54 = local_64 + *(float *)(this + 0x144) * local_6c;
-    local_40 = *(undefined4 *)(this + 0x130);
-    uStack_3c = *(undefined4 *)(this + 0x134);
-    uStack_38 = *(undefined4 *)(this + 0x138);
-    uStack_34 = *(undefined4 *)(this + 0x13c);
+    uVar4 = Obf_DecodeFieldValue();
+    std::bad_alloc::ctor_dtor(uVar4);
+    uVar6 = this->field_154;
+    local_58 = local_68 + local_70 * this->field_140;
+    local_54 = local_64 + this->field_144 * local_6c;
+    local_40 = this->field_130[0];
+    fStack_3c = this->field_130[1];
+    fStack_38 = this->field_130[2];
+    fStack_34 = this->field_130[3];
     break;
   case 2:
-    uVar6 = Obf_DecodeFieldValue();
-    std::bad_alloc::ctor_dtor(uVar6);
-    uVar6 = *(undefined4 *)(this + 0x104);
-    local_58 = local_68 + local_70 * *(float *)(this + 0xf0);
-    local_54 = local_64 + *(float *)(this + 0xf4) * local_6c;
-    local_40 = *(undefined4 *)(this + 0xe0);
-    uStack_3c = *(undefined4 *)(this + 0xe4);
-    uStack_38 = *(undefined4 *)(this + 0xe8);
-    uStack_34 = *(undefined4 *)(this + 0xec);
+    uVar4 = Obf_DecodeFieldValue();
+    std::bad_alloc::ctor_dtor(uVar4);
+    uVar6 = this->field_104;
+    local_58 = local_68 + local_70 * this->field_f0;
+    local_54 = local_64 + this->field_f4 * local_6c;
+    local_40 = this->field_e0[0];
+    fStack_3c = this->field_e0[1];
+    fStack_38 = this->field_e0[2];
+    fStack_34 = this->field_e0[3];
     break;
   case 3:
-    uVar6 = Obf_DecodeFieldValue();
-    std::bad_alloc::ctor_dtor(uVar6);
-    uVar6 = *(undefined4 *)(this + 0x16c);
-    local_58 = local_68 + *(float *)(this + 0x158) * local_70;
-    local_54 = local_64 + *(float *)(this + 0x15c) * local_6c;
-    local_40 = *(undefined4 *)(this + 0x170);
-    uStack_3c = *(undefined4 *)(this + 0x174);
-    uStack_38 = *(undefined4 *)(this + 0x178);
-    uStack_34 = *(undefined4 *)(this + 0x17c);
+    uVar4 = Obf_DecodeFieldValue();
+    std::bad_alloc::ctor_dtor(uVar4);
+    uVar6 = this->field_16c;
+    local_58 = local_68 + this->field_158 * local_70;
+    local_54 = local_64 + this->field_15c * local_6c;
+    local_40 = this->field_170[0];
+    fStack_3c = this->field_170[1];
+    fStack_38 = this->field_170[2];
+    fStack_34 = this->field_170[3];
     break;
   case 4:
-    uVar6 = Obf_DecodeFieldValue();
-    std::bad_alloc::ctor_dtor(uVar6);
-    uVar6 = *(undefined4 *)(this + 0x11c);
-    local_58 = local_68 + *(float *)(this + 0x108) * local_70;
-    local_54 = local_64 + *(float *)(this + 0x10c) * local_6c;
-    local_40 = *(undefined4 *)(this + 0x120);
-    uStack_3c = *(undefined4 *)(this + 0x124);
-    uStack_38 = *(undefined4 *)(this + 0x128);
-    uStack_34 = *(undefined4 *)(this + 300);
+    uVar4 = Obf_DecodeFieldValue();
+    std::bad_alloc::ctor_dtor(uVar4);
+    uVar6 = this->field_11c;
+    local_58 = local_68 + this->field_108 * local_70;
+    local_54 = local_64 + this->field_10c * local_6c;
+    local_40 = this->field_120[0];
+    fStack_3c = this->field_120[1];
+    fStack_38 = this->field_120[2];
+    fStack_34 = this->field_120[3];
   }
-  cVar2 = Str_IsBlankWide();
-  if (cVar2 == '\0') {
+  cVar1 = Str_IsBlankWide();
+  if (cVar1 == '\0') {
     uVar8 = 0x3f800000;
     uVar7 = 2;
     uVar4 = Anim_ComputeFadeAlpha(local_30,&local_40);
@@ -16997,175 +16997,175 @@ void __thiscall sr::HUDSitAware::vf0F(HUDSitAware *this)
 HUDSitAware * __thiscall sr::HUDSitAware::ctor_dtor(HUDSitAware *this,undefined4 param_2)
 
 {
-  HUDElement::ctor_dtor((HUDElement *)this,param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0xb4) = 0;
-  *(undefined4 *)(this + 0xb8) = 0;
+  HUDElement::ctor_dtor(&this->base,param_2);
+  (this->base).base.vftable = vftable;
+  this->field_b4 = 0;
+  this->field_b8 = 0;
   if ((_DAT_0195a1d0 & 1) == 0) {
     _DAT_0195a1d0 = _DAT_0195a1d0 | 1;
-    DAT_0195a1c8 = 0;
-    DAT_0195a1cc = 0;
+    DAT_0195a1c8 = 0.0;
+    DAT_0195a1cc = 0.0;
   }
-  *(undefined4 *)(this + 0xc0) = DAT_0195a1c8;
-  *(undefined4 *)(this + 0xc4) = DAT_0195a1cc;
+  this->field_c0[0] = DAT_0195a1c8;
+  this->field_c0[1] = DAT_0195a1cc;
   if ((_DAT_0195a1d0 & 1) == 0) {
     _DAT_0195a1d0 = _DAT_0195a1d0 | 1;
-    DAT_0195a1c8 = 0;
-    DAT_0195a1cc = 0;
+    DAT_0195a1c8 = 0.0;
+    DAT_0195a1cc = 0.0;
   }
-  *(undefined4 *)(this + 200) = DAT_0195a1c8;
-  *(undefined4 *)(this + 0xcc) = DAT_0195a1cc;
+  this->field_c8[0] = DAT_0195a1c8;
+  this->field_c8[1] = DAT_0195a1cc;
   if ((_DAT_0195a1d0 & 1) == 0) {
     _DAT_0195a1d0 = _DAT_0195a1d0 | 1;
-    DAT_0195a1c8 = 0;
-    DAT_0195a1cc = 0;
+    DAT_0195a1c8 = 0.0;
+    DAT_0195a1cc = 0.0;
   }
-  *(undefined4 *)(this + 0xd0) = DAT_0195a1c8;
-  *(undefined4 *)(this + 0xd4) = DAT_0195a1cc;
+  this->field_d0[0] = DAT_0195a1c8;
+  this->field_d0[1] = DAT_0195a1cc;
   if ((_DAT_0195a1d0 & 1) == 0) {
     _DAT_0195a1d0 = _DAT_0195a1d0 | 1;
-    DAT_0195a1c8 = 0;
-    DAT_0195a1cc = 0;
+    DAT_0195a1c8 = 0.0;
+    DAT_0195a1cc = 0.0;
   }
-  *(undefined4 *)(this + 0xd8) = DAT_0195a1c8;
-  *(undefined4 *)(this + 0xdc) = DAT_0195a1cc;
+  this->field_d8[0] = DAT_0195a1c8;
+  this->field_d8[1] = DAT_0195a1cc;
   if ((_DAT_01942c50 & 1) == 0) {
     _DAT_01942c50 = _DAT_01942c50 | 1;
-    DAT_01942c40 = 0;
-    DAT_01942c44 = 0;
-    DAT_01942c48 = 0;
-    DAT_01942c4c = 0x3f800000;
+    DAT_01942c40 = 0.0;
+    DAT_01942c44 = 0.0;
+    DAT_01942c48 = 0.0;
+    DAT_01942c4c = 1.0;
   }
-  *(undefined4 *)(this + 0x180) = DAT_01942c40;
-  *(undefined4 *)(this + 0x184) = DAT_01942c44;
-  *(undefined4 *)(this + 0x188) = DAT_01942c48;
-  *(undefined4 *)(this + 0x18c) = DAT_01942c4c;
+  this->field_180[0] = DAT_01942c40;
+  this->field_180[1] = DAT_01942c44;
+  this->field_180[2] = DAT_01942c48;
+  this->field_180[3] = DAT_01942c4c;
   if ((_DAT_01942c50 & 1) == 0) {
     _DAT_01942c50 = _DAT_01942c50 | 1;
-    DAT_01942c40 = 0;
-    DAT_01942c44 = 0;
-    DAT_01942c48 = 0;
-    DAT_01942c4c = 0x3f800000;
+    DAT_01942c40 = 0.0;
+    DAT_01942c44 = 0.0;
+    DAT_01942c48 = 0.0;
+    DAT_01942c4c = 1.0;
   }
-  *(undefined4 *)(this + 400) = DAT_01942c40;
-  *(undefined4 *)(this + 0x194) = DAT_01942c44;
-  *(undefined4 *)(this + 0x198) = DAT_01942c48;
-  *(undefined4 *)(this + 0x19c) = DAT_01942c4c;
+  this->field_190[0] = DAT_01942c40;
+  this->field_190[1] = DAT_01942c44;
+  this->field_190[2] = DAT_01942c48;
+  this->field_190[3] = DAT_01942c4c;
   if ((_DAT_01942c50 & 1) == 0) {
     _DAT_01942c50 = _DAT_01942c50 | 1;
-    DAT_01942c40 = 0;
-    DAT_01942c44 = 0;
-    DAT_01942c48 = 0;
-    DAT_01942c4c = 0x3f800000;
+    DAT_01942c40 = 0.0;
+    DAT_01942c44 = 0.0;
+    DAT_01942c48 = 0.0;
+    DAT_01942c4c = 1.0;
   }
-  *(undefined4 *)(this + 0x1a0) = DAT_01942c40;
-  *(undefined4 *)(this + 0x1a4) = DAT_01942c44;
-  *(undefined4 *)(this + 0x1a8) = DAT_01942c48;
-  *(undefined4 *)(this + 0x1ac) = DAT_01942c4c;
+  this->field_1a0[0] = DAT_01942c40;
+  this->field_1a0[1] = DAT_01942c44;
+  this->field_1a0[2] = DAT_01942c48;
+  this->field_1a0[3] = DAT_01942c4c;
   if ((_DAT_01942c50 & 1) == 0) {
     _DAT_01942c50 = _DAT_01942c50 | 1;
-    DAT_01942c40 = 0;
-    DAT_01942c44 = 0;
-    DAT_01942c48 = 0;
-    DAT_01942c4c = 0x3f800000;
+    DAT_01942c40 = 0.0;
+    DAT_01942c44 = 0.0;
+    DAT_01942c48 = 0.0;
+    DAT_01942c4c = 1.0;
   }
-  *(undefined4 *)(this + 0x1b0) = DAT_01942c40;
-  *(undefined4 *)(this + 0x1b4) = DAT_01942c44;
-  *(undefined4 *)(this + 0x1b8) = DAT_01942c48;
-  *(undefined4 *)(this + 0x1bc) = DAT_01942c4c;
-  *(undefined4 *)(this + 0xb0) = 0;
-  *(undefined4 *)(this + 0xf8) = 0;
+  this->field_1b0[0] = DAT_01942c40;
+  this->field_1b0[1] = DAT_01942c44;
+  this->field_1b0[2] = DAT_01942c48;
+  this->field_1b0[3] = DAT_01942c4c;
+  this->field_b0 = 0;
+  this->field_f8 = 0;
   if ((_DAT_01279a84 & 1) == 0) {
     _DAT_01279a84 = _DAT_01279a84 | 1;
-    DAT_01279a7c = 0;
-    DAT_01279a80 = 0;
+    DAT_01279a7c = 0.0;
+    DAT_01279a80 = 0.0;
   }
-  *(undefined4 *)(this + 0xf0) = DAT_01279a7c;
-  *(undefined4 *)(this + 0xf4) = DAT_01279a80;
-  *(float *)(this + 0xf4) = *(float *)(this + 0xf4) - 25.0;
-  *(undefined4 *)(this + 0xfc) = 0;
-  *(undefined4 *)(this + 0x100) = 0;
-  *(undefined4 *)(this + 0x104) = 0;
+  this->field_f0 = DAT_01279a7c;
+  this->field_f4 = DAT_01279a80;
+  this->field_f4 = this->field_f4 - 25.0;
+  this->field_fc = 0;
+  this->field_100 = 0;
+  this->field_104 = 0;
   if ((_DAT_01279310 & 1) == 0) {
     _DAT_01279310 = _DAT_01279310 | 1;
-    DAT_01279300 = 0x3f800000;
-    DAT_01279304 = 0x3f800000;
-    DAT_01279308 = 0x3f800000;
-    DAT_0127930c = 0x3f800000;
+    DAT_01279300 = 1.0;
+    DAT_01279304 = 1.0;
+    DAT_01279308 = 1.0;
+    DAT_0127930c = 1.0;
   }
-  *(undefined4 *)(this + 0xe0) = DAT_01279300;
-  *(undefined4 *)(this + 0xe4) = DAT_01279304;
-  *(undefined4 *)(this + 0xe8) = DAT_01279308;
-  *(undefined4 *)(this + 0xec) = DAT_0127930c;
-  *(undefined4 *)(this + 0x110) = 0;
+  this->field_e0[0] = DAT_01279300;
+  this->field_e0[1] = DAT_01279304;
+  this->field_e0[2] = DAT_01279308;
+  this->field_e0[3] = DAT_0127930c;
+  this->field_110 = 0;
   if ((_DAT_01279a84 & 1) == 0) {
     _DAT_01279a84 = _DAT_01279a84 | 1;
-    DAT_01279a7c = 0;
-    DAT_01279a80 = 0;
+    DAT_01279a7c = 0.0;
+    DAT_01279a80 = 0.0;
   }
-  *(undefined4 *)(this + 0x108) = DAT_01279a7c;
-  *(undefined4 *)(this + 0x10c) = DAT_01279a80;
-  *(float *)(this + 0x108) = *(float *)(this + 0x108) + 25.0;
-  *(undefined4 *)(this + 0x114) = 0;
-  *(undefined4 *)(this + 0x118) = 0;
-  *(undefined4 *)(this + 0x11c) = 0;
+  this->field_108 = DAT_01279a7c;
+  this->field_10c = DAT_01279a80;
+  this->field_108 = this->field_108 + 25.0;
+  this->field_114 = 0;
+  this->field_118 = 0;
+  this->field_11c = 0;
   if ((_DAT_01279310 & 1) == 0) {
     _DAT_01279310 = _DAT_01279310 | 1;
-    DAT_01279300 = 0x3f800000;
-    DAT_01279304 = 0x3f800000;
-    DAT_01279308 = 0x3f800000;
-    DAT_0127930c = 0x3f800000;
+    DAT_01279300 = 1.0;
+    DAT_01279304 = 1.0;
+    DAT_01279308 = 1.0;
+    DAT_0127930c = 1.0;
   }
-  *(undefined4 *)(this + 0x120) = DAT_01279300;
-  *(undefined4 *)(this + 0x124) = DAT_01279304;
-  *(undefined4 *)(this + 0x128) = DAT_01279308;
-  *(undefined4 *)(this + 300) = DAT_0127930c;
-  *(undefined4 *)(this + 0x148) = 0;
+  this->field_120[0] = DAT_01279300;
+  this->field_120[1] = DAT_01279304;
+  this->field_120[2] = DAT_01279308;
+  this->field_120[3] = DAT_0127930c;
+  this->field_148 = 0;
   if ((_DAT_01279a84 & 1) == 0) {
     _DAT_01279a84 = _DAT_01279a84 | 1;
-    DAT_01279a7c = 0;
-    DAT_01279a80 = 0;
+    DAT_01279a7c = 0.0;
+    DAT_01279a80 = 0.0;
   }
-  *(undefined4 *)(this + 0x140) = DAT_01279a7c;
-  *(undefined4 *)(this + 0x144) = DAT_01279a80;
-  *(float *)(this + 0x140) = *(float *)(this + 0x140) - 25.0;
-  *(undefined4 *)(this + 0x14c) = 0;
-  *(undefined4 *)(this + 0x150) = 0;
-  *(undefined4 *)(this + 0x154) = 0;
+  this->field_140 = DAT_01279a7c;
+  this->field_144 = DAT_01279a80;
+  this->field_140 = this->field_140 - 25.0;
+  this->field_14c = 0;
+  this->field_150 = 0;
+  this->field_154 = 0;
   if ((_DAT_01279310 & 1) == 0) {
     _DAT_01279310 = _DAT_01279310 | 1;
-    DAT_01279300 = 0x3f800000;
-    DAT_01279304 = 0x3f800000;
-    DAT_01279308 = 0x3f800000;
-    DAT_0127930c = 0x3f800000;
+    DAT_01279300 = 1.0;
+    DAT_01279304 = 1.0;
+    DAT_01279308 = 1.0;
+    DAT_0127930c = 1.0;
   }
-  *(undefined4 *)(this + 0x130) = DAT_01279300;
-  *(undefined4 *)(this + 0x134) = DAT_01279304;
-  *(undefined4 *)(this + 0x138) = DAT_01279308;
-  *(undefined4 *)(this + 0x13c) = DAT_0127930c;
-  *(undefined4 *)(this + 0x160) = 0;
+  this->field_130[0] = DAT_01279300;
+  this->field_130[1] = DAT_01279304;
+  this->field_130[2] = DAT_01279308;
+  this->field_130[3] = DAT_0127930c;
+  this->field_160 = 0;
   if ((_DAT_01279a84 & 1) == 0) {
     _DAT_01279a84 = _DAT_01279a84 | 1;
-    DAT_01279a7c = 0;
-    DAT_01279a80 = 0;
+    DAT_01279a7c = 0.0;
+    DAT_01279a80 = 0.0;
   }
-  *(undefined4 *)(this + 0x158) = DAT_01279a7c;
-  *(undefined4 *)(this + 0x15c) = DAT_01279a80;
-  *(float *)(this + 0x15c) = *(float *)(this + 0x15c) + 25.0;
-  *(undefined4 *)(this + 0x164) = 0;
-  *(undefined4 *)(this + 0x168) = 0;
-  *(undefined4 *)(this + 0x16c) = 0;
+  this->field_158 = DAT_01279a7c;
+  this->field_15c = DAT_01279a80;
+  this->field_15c = this->field_15c + 25.0;
+  this->field_164 = 0;
+  this->field_168 = 0;
+  this->field_16c = 0;
   if ((_DAT_01279310 & 1) == 0) {
     _DAT_01279310 = _DAT_01279310 | 1;
-    DAT_01279300 = 0x3f800000;
-    DAT_01279304 = 0x3f800000;
-    DAT_01279308 = 0x3f800000;
-    DAT_0127930c = 0x3f800000;
+    DAT_01279300 = 1.0;
+    DAT_01279304 = 1.0;
+    DAT_01279308 = 1.0;
+    DAT_0127930c = 1.0;
   }
-  *(undefined4 *)(this + 0x170) = DAT_01279300;
-  *(undefined4 *)(this + 0x174) = DAT_01279304;
-  *(undefined4 *)(this + 0x178) = DAT_01279308;
-  *(undefined4 *)(this + 0x17c) = DAT_0127930c;
+  this->field_170[0] = DAT_01279300;
+  this->field_170[1] = DAT_01279304;
+  this->field_170[2] = DAT_01279308;
+  this->field_170[3] = DAT_0127930c;
   return this;
 }
 
@@ -17203,8 +17203,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01957930,0x11,0x283,6,&DAT_00f5f15c);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_0091d560;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_0091d560;
   DAT_0195a1c4 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -17242,11 +17242,11 @@ void Global_ReleaseInstance_0091d690(void)
 undefined4 __thiscall sr::HUDPause::vf13(HUDPause *this,int param_2)
 
 {
-  if (this[0xc] == (HUDPause)0x0) {
+  if ((this->base).flag_0c == false) {
     return 0;
   }
   if (((param_2 == 0x1d) || (param_2 == 0x50)) || (param_2 == 0x56)) {
-    (**(code **)(*(int *)this + 0x38))(0);
+    (**(code **)((int)(this->base).base.vftable + 0x38))(0);
   }
   return 1;
 }
@@ -17258,7 +17258,7 @@ undefined4 __thiscall sr::HUDPause::vf13(HUDPause *this,int param_2)
 bool __thiscall sr::HUDPause::vf11(HUDPause *this)
 
 {
-  return this[0xc] != (HUDPause)0x0;
+  return (this->base).flag_0c != false;
 }
 
 
@@ -17268,7 +17268,7 @@ bool __thiscall sr::HUDPause::vf11(HUDPause *this)
 bool __thiscall sr::HUDPause::vf12(HUDPause *this)
 
 {
-  return this[0xc] != (HUDPause)0x0;
+  return (this->base).flag_0c != false;
 }
 
 
@@ -17319,38 +17319,38 @@ void Array_CopyRangeDwords(undefined4 *param_1,undefined4 *param_2,undefined4 *p
 
 // 0091db00  sr::HUDPause::vf02
 
-void __thiscall sr::HUDPause::vf02(HUDPause *this,HUDPause *param_2,int param_3)
+void __thiscall sr::HUDPause::vf02(HUDPause *this,uint *param_2,int param_3)
 
 {
   int iVar1;
-  HUDPause *pHVar2;
-  HUDPause *pHStack_18;
+  undefined1 *puVar2;
+  uint *puStack_18;
   int iStack_14;
   
   iStack_14 = param_3;
-  pHStack_18 = param_2;
+  puStack_18 = param_2;
   HUDElement::vf02();
   iVar1 = 0;
   if (*(int *)(param_3 + 0xc) < 1) {
     iStack_14 = 4;
-    pHStack_18 = this + 0xb0;
-    (**(code **)(*(int *)param_2 + 0x1c))();
-    pHVar2 = this + 0xb4;
-    (**(code **)(*(int *)param_2 + 0x1c))(pHVar2,8);
-    (**(code **)(*(int *)param_2 + 0x1c))(this + 0xbc,4);
-    (**(code **)(*(int *)param_2 + 0x1c))(this + 0xc0,4);
-    if (*(int *)(this + 200) == 0) {
-      pHStack_18 = (HUDPause *)0x0;
+    puStack_18 = &this->field_b0;
+    (**(code **)(*param_2 + 0x1c))();
+    puVar2 = &this->field_0xb4;
+    (**(code **)(*param_2 + 0x1c))(puVar2,8);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0xbc,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_0xc0,4);
+    if (this->vec_c8_begin == (void *)0x0) {
+      puStack_18 = (uint *)0x0;
     }
     else {
-      pHStack_18 = (HUDPause *)(*(int *)(this + 0xcc) - *(int *)(this + 200) >> 2);
+      puStack_18 = (uint *)((int)this->vec_cc_end - (int)this->vec_c8_begin >> 2);
     }
-    (**(code **)(*(int *)param_2 + 0x1c))(&pHStack_18,4);
-    if (0 < (int)pHVar2) {
+    (**(code **)(*param_2 + 0x1c))(&puStack_18,4);
+    if (0 < (int)puVar2) {
       do {
         Serialize_WriteRange(param_2,param_3);
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHVar2);
+      } while (iVar1 < (int)puVar2);
     }
   }
   return;
@@ -17482,7 +17482,7 @@ void * w_memmove_s(void *param_1,int param_2,void *param_3)
 void __thiscall sr::HUDPause::ctor_dtor(HUDPause *this)
 
 {
-  int iVar1;
+  void *pvVar1;
   uint uVar2;
   uint uVar3;
   undefined1 auStack_e [2];
@@ -17494,21 +17494,21 @@ void __thiscall sr::HUDPause::ctor_dtor(HUDPause *this)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -10);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.vftable = vftable;
   local_4 = 1;
   for (uVar3 = 0;
-      (iVar1 = *(int *)(this + 200), iVar1 != 0 &&
-      (uVar3 < (uint)(*(int *)(this + 0xcc) - iVar1 >> 2))); uVar3 = uVar3 + 1) {
-    (**(code **)(**(int **)(iVar1 + uVar3 * 4) + 0x1c))();
+      (pvVar1 = this->vec_c8_begin, pvVar1 != (void *)0x0 &&
+      (uVar3 < (uint)((int)this->vec_cc_end - (int)pvVar1 >> 2))); uVar3 = uVar3 + 1) {
+    (**(code **)(**(int **)((int)pvVar1 + uVar3 * 4) + 0x1c))();
   }
-  if (iVar1 != 0) {
-    Mem_FreeOrRelease(iVar1,DAT_011e86d8);
+  if (pvVar1 != (void *)0x0) {
+    Mem_FreeOrRelease(pvVar1,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 200) = 0;
-  *(undefined4 *)(this + 0xcc) = 0;
-  *(undefined4 *)(this + 0xd0) = 0;
+  this->vec_c8_begin = (void *)0x0;
+  this->vec_cc_end = (void *)0x0;
+  this->vec_d0_cap = (void *)0x0;
   local_4 = 0xffffffff;
-  HUDElement::ctor_dtor((HUDElement *)this,uVar2);
+  HUDElement::ctor_dtor(&this->base,uVar2);
   ExceptionList = local_c;
   return;
 }
@@ -17527,10 +17527,10 @@ undefined4 __thiscall sr::HUDPause::vf15(void)
 
 // 0091e030  sr::HUDPause::vf16
 
-undefined4 __thiscall sr::HUDPause::vf16(HUDPause *this)
+uint __thiscall sr::HUDPause::vf16(HUDPause *this)
 
 {
-  return *(undefined4 *)(this + 0xb0);
+  return this->field_b0;
 }
 
 
@@ -17705,14 +17705,14 @@ HUDPause * __thiscall sr::HUDPause::ctor_dtor(HUDPause *this,undefined4 param_2)
   puStack_8 = &LAB_00e68478;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  HUDElement::ctor_dtor((HUDElement *)this,param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 200) = 0;
-  *(undefined4 *)(this + 0xcc) = 0;
-  *(undefined4 *)(this + 0xd0) = 0;
-  *(undefined4 *)(this + 0xd4) = 0;
-  *(undefined4 *)(this + 0xd8) = 0;
-  this[0xc] = (HUDPause)0x0;
+  HUDElement::ctor_dtor(&this->base,param_2);
+  (this->base).base.vftable = vftable;
+  this->vec_c8_begin = (void *)0x0;
+  this->vec_cc_end = (void *)0x0;
+  this->vec_d0_cap = (void *)0x0;
+  this->field_d4 = 0;
+  this->field_d8 = 0;
+  (this->base).flag_0c = false;
   ExceptionList = local_c;
   return this;
 }
@@ -17739,8 +17739,9 @@ void __thiscall sr::HUDPause::vf0F(HUDPause *this)
 
 {
   HUDElement::vf0F();
-  if (this[0xc] != (HUDPause)0x0) {
-    Obj_ForEachApplyEffect(*(undefined4 *)(this + 0x24),*(undefined4 *)(this + 0x28));
+  if ((this->base).flag_0c != false) {
+    Obj_ForEachApplyEffect
+              (*(undefined4 *)&(this->base).field_0x24,*(undefined4 *)&(this->base).field_0x28);
   }
   return;
 }
@@ -17871,8 +17872,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01957930,0x11,0x280,4,&DAT_00f5f1f8);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_0091e400;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_0091e400;
   DAT_0195a1d4 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -17917,55 +17918,55 @@ void Vector_PushBackOrGrow(undefined4 *param_1)
 void __thiscall sr::HUDPause::vf01(HUDPause *this,int *param_2,undefined4 param_3,int param_4)
 
 {
-  int iVar1;
+  void *pvVar1;
   int *piVar2;
-  HUDPause *pHStack_24;
+  undefined1 *puStack_24;
   int iStack_20;
-  HUDPause *pHStack_1c;
+  undefined1 *puStack_1c;
   int *piStack_18;
-  HUDPause *pHStack_14;
+  uint *puStack_14;
   int iStack_10;
   
   iStack_10 = param_4;
-  pHStack_14 = DAT_0195a1d4;
+  puStack_14 = DAT_0195a1d4;
   piStack_18 = (int *)param_3;
-  pHStack_1c = (HUDPause *)0x91e78e;
-  pHStack_14 = (HUDPause *)Table_FindIndexBinary();
+  puStack_1c = (undefined1 *)0x91e78e;
+  puStack_14 = (uint *)Table_FindIndexBinary();
   piStack_18 = param_2;
-  pHStack_1c = (HUDPause *)0x91e79b;
-  HUDElement::vf01((HUDElement *)this);
+  puStack_1c = (undefined1 *)0x91e79b;
+  HUDElement::vf01(&this->base);
   if (*(int *)(param_4 + 0xc) < 1) {
     iStack_10 = 4;
-    pHStack_14 = this + 0xb0;
+    puStack_14 = &this->field_b0;
     piStack_18 = (int *)0x91e7b7;
     (**(code **)(*param_2 + 0x18))();
     piStack_18 = (int *)0x8;
-    pHStack_1c = this + 0xb4;
+    puStack_1c = &this->field_0xb4;
     iStack_20 = 0x91e7c9;
     (**(code **)(*param_2 + 0x18))();
     iStack_20 = 4;
-    pHStack_24 = this + 0xbc;
+    puStack_24 = &this->field_0xbc;
     (**(code **)(*param_2 + 0x18))();
-    (**(code **)(*param_2 + 0x18))(this + 0xc0,4);
-    (**(code **)(*param_2 + 0x18))(&pHStack_14,4);
-    Vector_Reserve4(pHStack_1c);
+    (**(code **)(*param_2 + 0x18))(&this->field_0xc0,4);
+    (**(code **)(*param_2 + 0x18))(&puStack_14,4);
+    Vector_Reserve4(puStack_1c);
     iStack_20 = 0;
-    if (0 < (int)pHStack_1c) {
+    if (0 < (int)puStack_1c) {
       do {
-        pHStack_24 = (HUDPause *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-        iVar1 = *(int *)(this + 200);
-        if ((iVar1 == 0) ||
-           ((uint)(*(int *)(this + 0xd0) - iVar1 >> 2) <= (uint)(*(int *)(this + 0xcc) - iVar1 >> 2)
-           )) {
-          Vector_InsertCopies4(*(undefined4 *)(this + 0xcc),1,&pHStack_24);
+        puStack_24 = (undefined1 *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
+        pvVar1 = this->vec_c8_begin;
+        if ((pvVar1 == (void *)0x0) ||
+           ((uint)((int)this->vec_d0_cap - (int)pvVar1 >> 2) <=
+            (uint)((int)this->vec_cc_end - (int)pvVar1 >> 2))) {
+          Vector_InsertCopies4(this->vec_cc_end,1,&puStack_24);
         }
         else {
-          piVar2 = *(int **)(this + 0xcc);
-          *piVar2 = (int)pHStack_24;
-          *(int **)(this + 0xcc) = piVar2 + 1;
+          piVar2 = this->vec_cc_end;
+          *piVar2 = (int)puStack_24;
+          this->vec_cc_end = piVar2 + 1;
         }
         iStack_20 = iStack_20 + 1;
-      } while (iStack_20 < (int)pHStack_1c);
+      } while (iStack_20 < (int)puStack_1c);
     }
   }
   return;
@@ -18355,2200 +18356,2200 @@ void SharedStr_Assign(int *param_1,int param_2,int *param_3,int param_4,int *par
 
 // 0091fb50  sr::HUDBuy::vf02
 
-void __thiscall sr::HUDBuy::vf02(HUDBuy *this,HUDBuy **param_2,int param_3)
+void __thiscall sr::HUDBuy::vf02(HUDBuy *this,undefined1 **param_2,int param_3)
 
 {
   int iVar1;
-  HUDBuy **ppHVar2;
-  HUDBuy **ppHStack_8c0;
+  undefined1 **ppuVar2;
+  undefined1 **ppuStack_8c0;
   int iStack_8bc;
-  HUDBuy **ppHStack_8b8;
+  undefined1 **ppuStack_8b8;
   undefined4 uStack_8b4;
-  HUDBuy *pHStack_8b0;
+  undefined1 *puStack_8b0;
   undefined4 uStack_8ac;
-  HUDBuy *pHStack_8a8;
+  undefined1 *puStack_8a8;
   undefined4 uStack_8a4;
-  HUDBuy *pHStack_8a0;
+  undefined1 *puStack_8a0;
   undefined4 uStack_89c;
-  HUDBuy *pHStack_898;
+  undefined1 *puStack_898;
   undefined4 uStack_894;
-  HUDBuy *pHStack_890;
+  undefined1 *puStack_890;
   undefined4 uStack_88c;
-  HUDBuy *pHStack_888;
+  undefined1 *puStack_888;
   undefined4 uStack_884;
-  HUDBuy *pHStack_880;
+  undefined1 *puStack_880;
   undefined4 uStack_87c;
-  HUDBuy *pHStack_878;
+  undefined1 *puStack_878;
   undefined4 uStack_874;
-  HUDBuy *pHStack_870;
+  undefined1 *puStack_870;
   undefined4 uStack_86c;
-  HUDBuy *pHStack_868;
+  undefined1 *puStack_868;
   undefined4 uStack_864;
-  HUDBuy *pHStack_860;
+  undefined1 *puStack_860;
   undefined4 uStack_85c;
-  HUDBuy *pHStack_858;
+  undefined1 *puStack_858;
   undefined4 uStack_854;
-  HUDBuy *pHStack_850;
+  undefined1 *puStack_850;
   undefined4 uStack_84c;
-  HUDBuy *pHStack_848;
+  undefined1 *puStack_848;
   undefined4 uStack_844;
-  HUDBuy *pHStack_840;
+  undefined1 **ppuStack_840;
   int iStack_83c;
-  HUDBuy **ppHStack_838;
+  undefined1 **ppuStack_838;
   undefined4 uStack_834;
-  HUDBuy *pHStack_830;
+  undefined1 *puStack_830;
   undefined4 uStack_82c;
-  HUDBuy *pHStack_828;
+  undefined1 *puStack_828;
   undefined4 uStack_824;
-  HUDBuy *pHStack_820;
+  undefined1 *puStack_820;
   undefined4 uStack_81c;
-  HUDBuy *pHStack_818;
+  undefined1 *puStack_818;
   undefined4 uStack_814;
-  HUDBuy *pHStack_810;
+  undefined1 *puStack_810;
   undefined4 uStack_80c;
-  HUDBuy *pHStack_808;
+  undefined1 *puStack_808;
   undefined4 uStack_804;
-  HUDBuy *pHStack_800;
+  undefined1 *puStack_800;
   undefined4 uStack_7fc;
-  HUDBuy *pHStack_7f8;
+  undefined1 *puStack_7f8;
   undefined4 uStack_7f4;
-  HUDBuy *pHStack_7f0;
+  undefined1 *puStack_7f0;
   undefined4 uStack_7ec;
-  HUDBuy *pHStack_7e8;
+  undefined1 *puStack_7e8;
   undefined4 uStack_7e4;
-  HUDBuy *pHStack_7e0;
+  undefined1 **ppuStack_7e0;
   int iStack_7dc;
-  HUDBuy **ppHStack_7d8;
+  undefined1 **ppuStack_7d8;
   undefined4 uStack_7d4;
-  HUDBuy *pHStack_7d0;
+  undefined1 *puStack_7d0;
   undefined4 uStack_7cc;
-  HUDBuy *pHStack_7c8;
+  undefined1 *puStack_7c8;
   undefined4 uStack_7c4;
-  HUDBuy *pHStack_7c0;
+  undefined1 *puStack_7c0;
   undefined4 uStack_7bc;
-  HUDBuy *pHStack_7b8;
+  undefined1 *puStack_7b8;
   undefined4 uStack_7b4;
-  HUDBuy *pHStack_7b0;
+  undefined1 *puStack_7b0;
   undefined4 uStack_7ac;
-  HUDBuy *pHStack_7a8;
+  undefined1 *puStack_7a8;
   undefined4 uStack_7a4;
-  HUDBuy *pHStack_7a0;
+  undefined1 *puStack_7a0;
   undefined4 uStack_79c;
-  HUDBuy *pHStack_798;
+  undefined1 *puStack_798;
   undefined4 uStack_794;
-  HUDBuy *pHStack_790;
+  undefined1 *puStack_790;
   undefined4 uStack_78c;
-  HUDBuy *pHStack_788;
+  undefined1 *puStack_788;
   undefined4 uStack_784;
-  HUDBuy *pHStack_780;
+  undefined1 *puStack_780;
   undefined4 uStack_77c;
-  HUDBuy *pHStack_778;
+  undefined1 *puStack_778;
   undefined4 uStack_774;
-  HUDBuy *pHStack_770;
+  undefined1 *puStack_770;
   undefined4 uStack_76c;
-  HUDBuy *pHStack_768;
+  undefined1 *puStack_768;
   undefined4 uStack_764;
-  HUDBuy *pHStack_760;
+  undefined1 *puStack_760;
   undefined4 uStack_75c;
-  HUDBuy *pHStack_758;
+  undefined1 *puStack_758;
   undefined4 uStack_754;
-  HUDBuy *pHStack_750;
+  undefined1 *puStack_750;
   undefined4 uStack_74c;
-  HUDBuy *pHStack_748;
+  undefined1 *puStack_748;
   undefined4 uStack_744;
-  HUDBuy *pHStack_740;
+  undefined1 *puStack_740;
   undefined4 uStack_73c;
-  HUDBuy *pHStack_738;
+  undefined1 *puStack_738;
   undefined4 uStack_734;
-  HUDBuy *pHStack_730;
+  undefined1 *puStack_730;
   undefined4 uStack_72c;
-  HUDBuy *pHStack_728;
+  undefined1 *puStack_728;
   undefined4 uStack_724;
-  HUDBuy *pHStack_720;
+  undefined1 *puStack_720;
   undefined4 uStack_71c;
-  HUDBuy *pHStack_718;
+  undefined1 *puStack_718;
   undefined4 uStack_714;
-  HUDBuy *pHStack_710;
+  undefined1 *puStack_710;
   undefined4 uStack_70c;
-  HUDBuy *pHStack_708;
+  undefined1 *puStack_708;
   undefined4 uStack_704;
-  HUDBuy *pHStack_700;
+  undefined1 **ppuStack_700;
   int iStack_6fc;
-  HUDBuy **ppHStack_6f8;
+  undefined1 ***pppuStack_6f8;
   int iStack_6f4;
-  HUDBuy **ppHStack_6f0;
+  undefined1 ***pppuStack_6f0;
   int iStack_6ec;
-  HUDBuy **ppHStack_6e8;
+  undefined1 **ppuStack_6e8;
   int iStack_6e4;
-  HUDBuy **ppHStack_6e0;
+  undefined1 **ppuStack_6e0;
   int iStack_6dc;
-  HUDBuy **ppHStack_6d8;
+  undefined1 **ppuStack_6d8;
   int iStack_6d4;
-  HUDBuy **ppHStack_6d0;
+  undefined1 **ppuStack_6d0;
   undefined4 uStack_6cc;
-  HUDBuy *pHStack_6c8;
+  undefined1 *puStack_6c8;
   undefined4 uStack_6c4;
-  HUDBuy *pHStack_6c0;
+  undefined1 *puStack_6c0;
   undefined4 uStack_6bc;
-  HUDBuy *pHStack_6b8;
+  undefined1 *puStack_6b8;
   undefined4 uStack_6b4;
-  HUDBuy *pHStack_6b0;
+  undefined1 *puStack_6b0;
   undefined4 uStack_6ac;
-  HUDBuy *pHStack_6a8;
+  undefined1 *puStack_6a8;
   undefined4 uStack_6a4;
-  HUDBuy *pHStack_6a0;
+  undefined1 *puStack_6a0;
   undefined4 uStack_69c;
-  HUDBuy *pHStack_698;
+  undefined1 *puStack_698;
   undefined4 uStack_694;
-  HUDBuy *pHStack_690;
+  undefined1 *puStack_690;
   undefined4 uStack_68c;
-  HUDBuy *pHStack_688;
+  undefined1 *puStack_688;
   undefined4 uStack_684;
-  HUDBuy *pHStack_680;
+  undefined1 *puStack_680;
   undefined4 uStack_67c;
-  HUDBuy *pHStack_678;
+  undefined1 *puStack_678;
   undefined4 uStack_674;
-  HUDBuy *pHStack_670;
+  undefined1 *puStack_670;
   undefined4 uStack_66c;
-  HUDBuy *pHStack_668;
+  undefined1 *puStack_668;
   undefined4 uStack_664;
-  HUDBuy *pHStack_660;
+  undefined1 *puStack_660;
   undefined4 uStack_65c;
-  HUDBuy *pHStack_658;
+  undefined1 **ppuStack_658;
   int iStack_654;
-  HUDBuy **ppHStack_650;
+  undefined1 **ppuStack_650;
   undefined4 uStack_64c;
-  HUDBuy *pHStack_648;
+  undefined1 *puStack_648;
   undefined4 uStack_644;
-  HUDBuy *pHStack_640;
+  undefined1 *puStack_640;
   undefined4 uStack_63c;
-  HUDBuy *pHStack_638;
+  undefined1 *puStack_638;
   undefined4 uStack_634;
-  HUDBuy *pHStack_630;
+  undefined1 *puStack_630;
   undefined4 uStack_62c;
-  HUDBuy *pHStack_628;
+  undefined1 *puStack_628;
   undefined4 uStack_624;
-  HUDBuy *pHStack_620;
+  undefined1 *puStack_620;
   undefined4 uStack_61c;
-  HUDBuy *pHStack_618;
+  undefined1 *puStack_618;
   undefined4 uStack_614;
-  HUDBuy *pHStack_610;
+  undefined1 *puStack_610;
   undefined4 uStack_60c;
-  HUDBuy *pHStack_608;
+  undefined1 *puStack_608;
   undefined4 uStack_604;
-  HUDBuy *pHStack_600;
+  undefined1 *puStack_600;
   undefined4 uStack_5fc;
-  HUDBuy *pHStack_5f8;
+  undefined1 *puStack_5f8;
   undefined4 uStack_5f4;
-  HUDBuy *pHStack_5f0;
+  undefined1 **ppuStack_5f0;
   int iStack_5ec;
-  HUDBuy **ppHStack_5e8;
+  undefined1 **ppuStack_5e8;
   undefined4 uStack_5e4;
-  HUDBuy *pHStack_5e0;
+  undefined1 *puStack_5e0;
   undefined4 uStack_5dc;
-  HUDBuy *pHStack_5d8;
+  undefined1 *puStack_5d8;
   undefined4 uStack_5d4;
-  HUDBuy *pHStack_5d0;
+  undefined1 *puStack_5d0;
   undefined4 uStack_5cc;
-  HUDBuy *pHStack_5c8;
+  undefined1 *puStack_5c8;
   undefined4 uStack_5c4;
-  HUDBuy *pHStack_5c0;
+  undefined1 *puStack_5c0;
   undefined4 uStack_5bc;
-  HUDBuy *pHStack_5b8;
+  undefined1 *puStack_5b8;
   undefined4 uStack_5b4;
-  HUDBuy *pHStack_5b0;
+  undefined1 *puStack_5b0;
   undefined4 uStack_5ac;
-  HUDBuy *pHStack_5a8;
+  undefined1 *puStack_5a8;
   undefined4 uStack_5a4;
-  HUDBuy *pHStack_5a0;
+  undefined1 *puStack_5a0;
   undefined4 uStack_59c;
-  HUDBuy *pHStack_598;
+  undefined1 *puStack_598;
   undefined4 uStack_594;
-  HUDBuy *pHStack_590;
+  undefined1 *puStack_590;
   undefined4 uStack_58c;
-  HUDBuy *pHStack_588;
+  undefined1 *puStack_588;
   undefined4 uStack_584;
-  HUDBuy *pHStack_580;
+  undefined1 *puStack_580;
   undefined4 uStack_57c;
-  HUDBuy *pHStack_578;
+  undefined1 *puStack_578;
   undefined4 uStack_574;
-  HUDBuy *pHStack_570;
+  undefined1 *puStack_570;
   undefined4 uStack_56c;
-  HUDBuy *pHStack_568;
+  undefined1 *puStack_568;
   undefined4 uStack_564;
-  HUDBuy *pHStack_560;
+  undefined1 *puStack_560;
   undefined4 uStack_55c;
-  HUDBuy *pHStack_558;
+  undefined1 *puStack_558;
   undefined4 uStack_554;
-  HUDBuy *pHStack_550;
+  undefined1 *puStack_550;
   undefined4 uStack_54c;
-  HUDBuy *pHStack_548;
+  undefined1 *puStack_548;
   undefined4 uStack_544;
-  HUDBuy *pHStack_540;
+  undefined1 *puStack_540;
   undefined4 uStack_53c;
-  HUDBuy *pHStack_538;
+  undefined1 *puStack_538;
   undefined4 uStack_534;
-  HUDBuy *pHStack_530;
+  undefined1 *puStack_530;
   undefined4 uStack_52c;
-  HUDBuy *pHStack_528;
+  undefined1 *puStack_528;
   undefined4 uStack_524;
-  HUDBuy *pHStack_520;
+  undefined1 *puStack_520;
   undefined4 uStack_51c;
-  HUDBuy *pHStack_518;
+  undefined1 *puStack_518;
   undefined4 uStack_514;
-  HUDBuy *pHStack_510;
+  undefined1 **ppuStack_510;
   int iStack_50c;
-  HUDBuy **ppHStack_508;
+  undefined1 ***pppuStack_508;
   int iStack_504;
-  HUDBuy **ppHStack_500;
+  undefined1 ***pppuStack_500;
   int iStack_4fc;
-  HUDBuy **ppHStack_4f8;
+  undefined1 **ppuStack_4f8;
   int iStack_4f4;
-  HUDBuy **ppHStack_4f0;
+  undefined1 **ppuStack_4f0;
   int iStack_4ec;
-  HUDBuy **ppHStack_4e8;
+  undefined1 **ppuStack_4e8;
   int iStack_4e4;
-  HUDBuy **ppHStack_4e0;
+  undefined1 **ppuStack_4e0;
   undefined4 uStack_4dc;
-  HUDBuy *pHStack_4d8;
+  undefined1 *puStack_4d8;
   undefined4 uStack_4d4;
-  HUDBuy *pHStack_4d0;
+  undefined1 *puStack_4d0;
   undefined4 uStack_4cc;
-  HUDBuy *pHStack_4c8;
+  undefined1 *puStack_4c8;
   undefined4 uStack_4c4;
-  HUDBuy *pHStack_4c0;
+  undefined1 *puStack_4c0;
   undefined4 uStack_4bc;
-  HUDBuy *pHStack_4b8;
+  undefined1 *puStack_4b8;
   undefined4 uStack_4b4;
-  HUDBuy *pHStack_4b0;
+  undefined1 *puStack_4b0;
   undefined4 uStack_4ac;
-  HUDBuy *pHStack_4a8;
+  undefined1 *puStack_4a8;
   undefined4 uStack_4a4;
-  HUDBuy *pHStack_4a0;
+  undefined1 *puStack_4a0;
   undefined4 uStack_49c;
-  HUDBuy *pHStack_498;
+  undefined1 *puStack_498;
   undefined4 uStack_494;
-  HUDBuy *pHStack_490;
+  undefined1 *puStack_490;
   undefined4 uStack_48c;
-  HUDBuy *pHStack_488;
+  undefined1 *puStack_488;
   undefined4 uStack_484;
-  HUDBuy *pHStack_480;
+  undefined1 *puStack_480;
   undefined4 uStack_47c;
-  HUDBuy *pHStack_478;
+  undefined1 *puStack_478;
   undefined4 uStack_474;
-  HUDBuy *pHStack_470;
+  undefined1 *puStack_470;
   undefined4 uStack_46c;
-  HUDBuy *pHStack_468;
+  undefined1 **ppuStack_468;
   int iStack_464;
-  HUDBuy **ppHStack_460;
+  undefined1 **ppuStack_460;
   undefined4 uStack_45c;
-  HUDBuy *pHStack_458;
+  undefined1 *puStack_458;
   undefined4 uStack_454;
-  HUDBuy *pHStack_450;
+  undefined1 *puStack_450;
   undefined4 uStack_44c;
-  HUDBuy *pHStack_448;
+  undefined1 *puStack_448;
   undefined4 uStack_444;
-  HUDBuy *pHStack_440;
+  undefined1 *puStack_440;
   undefined4 uStack_43c;
-  HUDBuy *pHStack_438;
+  undefined1 *puStack_438;
   undefined4 uStack_434;
-  HUDBuy *pHStack_430;
+  undefined1 *puStack_430;
   undefined4 uStack_42c;
-  HUDBuy *pHStack_428;
+  undefined1 *puStack_428;
   undefined4 uStack_424;
-  HUDBuy *pHStack_420;
+  undefined1 *puStack_420;
   undefined4 uStack_41c;
-  HUDBuy *pHStack_418;
+  undefined1 *puStack_418;
   undefined4 uStack_414;
-  HUDBuy *pHStack_410;
+  undefined1 *puStack_410;
   undefined4 uStack_40c;
-  HUDBuy *pHStack_408;
+  undefined1 *puStack_408;
   undefined4 uStack_404;
-  HUDBuy *pHStack_400;
+  undefined1 **ppuStack_400;
   int iStack_3fc;
-  HUDBuy **ppHStack_3f8;
+  undefined1 **ppuStack_3f8;
   undefined4 uStack_3f4;
-  HUDBuy *pHStack_3f0;
+  undefined1 *puStack_3f0;
   undefined4 uStack_3ec;
-  HUDBuy *pHStack_3e8;
+  undefined1 *puStack_3e8;
   undefined4 uStack_3e4;
-  HUDBuy *pHStack_3e0;
+  undefined1 *puStack_3e0;
   undefined4 uStack_3dc;
-  HUDBuy *pHStack_3d8;
+  undefined1 *puStack_3d8;
   undefined4 uStack_3d4;
-  HUDBuy *pHStack_3d0;
+  undefined1 *puStack_3d0;
   undefined4 uStack_3cc;
-  HUDBuy *pHStack_3c8;
+  undefined1 *puStack_3c8;
   undefined4 uStack_3c4;
-  HUDBuy *pHStack_3c0;
+  undefined1 *puStack_3c0;
   undefined4 uStack_3bc;
-  HUDBuy *pHStack_3b8;
+  undefined1 *puStack_3b8;
   undefined4 uStack_3b4;
-  HUDBuy *pHStack_3b0;
+  undefined1 *puStack_3b0;
   undefined4 uStack_3ac;
-  HUDBuy *pHStack_3a8;
+  undefined1 *puStack_3a8;
   undefined4 uStack_3a4;
-  HUDBuy *pHStack_3a0;
+  undefined1 *puStack_3a0;
   undefined4 uStack_39c;
-  HUDBuy *pHStack_398;
+  undefined1 *puStack_398;
   undefined4 uStack_394;
-  HUDBuy *pHStack_390;
+  undefined1 *puStack_390;
   undefined4 uStack_38c;
-  HUDBuy *pHStack_388;
+  undefined1 *puStack_388;
   undefined4 uStack_384;
-  HUDBuy *pHStack_380;
+  undefined1 *puStack_380;
   undefined4 uStack_37c;
-  HUDBuy *pHStack_378;
+  undefined1 *puStack_378;
   undefined4 uStack_374;
-  HUDBuy *pHStack_370;
+  undefined1 *puStack_370;
   undefined4 uStack_36c;
-  HUDBuy *pHStack_368;
+  undefined1 *puStack_368;
   undefined4 uStack_364;
-  HUDBuy *pHStack_360;
+  undefined1 *puStack_360;
   undefined4 uStack_35c;
-  HUDBuy *pHStack_358;
+  undefined1 *puStack_358;
   undefined4 uStack_354;
-  HUDBuy *pHStack_350;
+  undefined1 *puStack_350;
   undefined4 uStack_34c;
-  HUDBuy *pHStack_348;
+  undefined1 *puStack_348;
   undefined4 uStack_344;
-  HUDBuy *pHStack_340;
+  undefined1 *puStack_340;
   undefined4 uStack_33c;
-  HUDBuy *pHStack_338;
+  undefined1 *puStack_338;
   undefined4 uStack_334;
-  HUDBuy *pHStack_330;
+  undefined1 *puStack_330;
   undefined4 uStack_32c;
-  HUDBuy *pHStack_328;
+  undefined1 *puStack_328;
   undefined4 uStack_324;
-  HUDBuy *pHStack_320;
+  undefined1 **ppuStack_320;
   int iStack_31c;
-  HUDBuy **ppHStack_318;
+  undefined1 **ppuStack_318;
   int iStack_314;
-  HUDBuy **ppHStack_310;
+  undefined1 **ppuStack_310;
   int iStack_30c;
-  HUDBuy **ppHStack_308;
+  undefined1 **ppuStack_308;
   int iStack_304;
-  HUDBuy **ppHStack_300;
+  undefined1 **ppuStack_300;
   undefined4 uStack_2fc;
-  HUDBuy *pHStack_2f8;
+  undefined1 *puStack_2f8;
   undefined4 uStack_2f4;
-  HUDBuy *pHStack_2f0;
+  undefined1 *puStack_2f0;
   undefined4 uStack_2ec;
-  HUDBuy *pHStack_2e8;
+  undefined1 *puStack_2e8;
   undefined4 uStack_2e4;
-  HUDBuy *pHStack_2e0;
+  undefined1 *puStack_2e0;
   undefined4 uStack_2dc;
-  HUDBuy *pHStack_2d8;
+  undefined1 *puStack_2d8;
   undefined4 uStack_2d4;
-  HUDBuy *pHStack_2d0;
+  undefined1 *puStack_2d0;
   undefined4 uStack_2cc;
-  HUDBuy *pHStack_2c8;
+  undefined1 *puStack_2c8;
   undefined4 uStack_2c4;
-  HUDBuy *pHStack_2c0;
+  undefined1 *puStack_2c0;
   undefined4 uStack_2bc;
-  HUDBuy *pHStack_2b8;
+  undefined1 *puStack_2b8;
   undefined4 uStack_2b4;
-  HUDBuy *pHStack_2b0;
+  undefined1 *puStack_2b0;
   undefined4 uStack_2ac;
-  HUDBuy *pHStack_2a8;
+  undefined1 *puStack_2a8;
   undefined4 uStack_2a4;
-  HUDBuy *pHStack_2a0;
+  undefined1 *puStack_2a0;
   undefined4 uStack_29c;
-  HUDBuy *pHStack_298;
+  undefined1 *puStack_298;
   undefined4 uStack_294;
-  HUDBuy *pHStack_290;
+  undefined1 *puStack_290;
   undefined4 uStack_28c;
-  HUDBuy *pHStack_288;
+  undefined1 *puStack_288;
   undefined4 uStack_284;
-  HUDBuy *pHStack_280;
+  undefined1 *puStack_280;
   undefined4 uStack_27c;
-  HUDBuy *pHStack_278;
+  undefined1 *puStack_278;
   undefined4 uStack_274;
-  HUDBuy *pHStack_270;
+  undefined1 *puStack_270;
   undefined4 uStack_26c;
-  HUDBuy *pHStack_268;
+  undefined1 *puStack_268;
   undefined4 uStack_264;
-  HUDBuy *pHStack_260;
+  undefined1 *puStack_260;
   undefined4 uStack_25c;
-  HUDBuy *pHStack_258;
+  undefined1 *puStack_258;
   undefined4 uStack_254;
-  HUDBuy *pHStack_250;
+  undefined1 *puStack_250;
   undefined4 uStack_24c;
-  HUDBuy *pHStack_248;
+  undefined1 *puStack_248;
   undefined4 uStack_244;
-  HUDBuy *pHStack_240;
+  undefined1 *puStack_240;
   undefined4 uStack_23c;
-  HUDBuy *pHStack_238;
+  undefined1 *puStack_238;
   undefined4 uStack_234;
-  HUDBuy *pHStack_230;
+  undefined1 *puStack_230;
   undefined4 uStack_22c;
-  HUDBuy *pHStack_228;
+  undefined1 *puStack_228;
   undefined4 uStack_224;
-  HUDBuy *pHStack_220;
+  undefined1 *puStack_220;
   undefined4 uStack_21c;
-  HUDBuy *pHStack_218;
+  undefined1 *puStack_218;
   undefined4 uStack_214;
-  HUDBuy *pHStack_210;
+  undefined1 *puStack_210;
   undefined4 uStack_20c;
-  HUDBuy *pHStack_208;
+  undefined1 **ppuStack_208;
   int iStack_204;
-  HUDBuy **ppHStack_200;
+  undefined1 **ppuStack_200;
   undefined4 uStack_1fc;
-  HUDBuy *pHStack_1f8;
+  undefined1 *puStack_1f8;
   undefined4 uStack_1f4;
-  HUDBuy *pHStack_1f0;
+  undefined1 *puStack_1f0;
   undefined4 uStack_1ec;
-  HUDBuy *pHStack_1e8;
+  undefined1 *puStack_1e8;
   undefined4 uStack_1e4;
-  HUDBuy *pHStack_1e0;
+  undefined1 *puStack_1e0;
   undefined4 uStack_1dc;
-  HUDBuy *pHStack_1d8;
+  undefined1 *puStack_1d8;
   undefined4 uStack_1d4;
-  HUDBuy *pHStack_1d0;
+  undefined1 *puStack_1d0;
   undefined4 uStack_1cc;
-  HUDBuy *pHStack_1c8;
+  undefined1 *puStack_1c8;
   undefined4 uStack_1c4;
-  HUDBuy *pHStack_1c0;
+  undefined1 *puStack_1c0;
   undefined4 uStack_1bc;
-  HUDBuy *pHStack_1b8;
+  undefined1 *puStack_1b8;
   undefined4 uStack_1b4;
-  HUDBuy *pHStack_1b0;
+  undefined1 *puStack_1b0;
   undefined4 uStack_1ac;
-  HUDBuy *pHStack_1a8;
+  undefined1 *puStack_1a8;
   undefined4 uStack_1a4;
-  HUDBuy *pHStack_1a0;
+  undefined1 *puStack_1a0;
   undefined4 uStack_19c;
-  HUDBuy *pHStack_198;
+  undefined1 *puStack_198;
   undefined4 uStack_194;
-  HUDBuy *pHStack_190;
+  undefined1 *puStack_190;
   undefined4 uStack_18c;
-  HUDBuy *pHStack_188;
+  undefined1 *puStack_188;
   undefined4 uStack_184;
-  HUDBuy *pHStack_180;
+  undefined1 *puStack_180;
   undefined4 uStack_17c;
-  HUDBuy *pHStack_178;
+  undefined1 *puStack_178;
   undefined4 uStack_174;
-  HUDBuy *pHStack_170;
+  undefined1 *puStack_170;
   undefined4 uStack_16c;
-  HUDBuy *pHStack_168;
+  undefined1 *puStack_168;
   undefined4 uStack_164;
-  HUDBuy *pHStack_160;
+  undefined1 *puStack_160;
   undefined4 uStack_15c;
-  HUDBuy *pHStack_158;
+  undefined1 *puStack_158;
   undefined4 uStack_154;
-  HUDBuy *pHStack_150;
+  undefined1 *puStack_150;
   undefined4 uStack_14c;
-  HUDBuy *pHStack_148;
+  undefined1 *puStack_148;
   undefined4 uStack_144;
-  HUDBuy *pHStack_140;
+  undefined1 *puStack_140;
   undefined4 uStack_13c;
-  HUDBuy *pHStack_138;
+  undefined1 *puStack_138;
   undefined4 uStack_134;
-  HUDBuy *pHStack_130;
+  undefined1 *puStack_130;
   undefined4 uStack_12c;
-  HUDBuy *pHStack_128;
+  undefined1 *puStack_128;
   undefined4 uStack_124;
-  HUDBuy *pHStack_120;
+  int *piStack_120;
   undefined4 uStack_11c;
-  HUDBuy *pHStack_118;
+  int *piStack_118;
   undefined4 uStack_114;
-  HUDBuy *pHStack_110;
+  undefined1 *puStack_110;
   undefined4 uStack_10c;
-  HUDBuy *pHStack_108;
+  int *piStack_108;
   undefined4 uStack_104;
-  HUDBuy *pHStack_100;
+  int *piStack_100;
   undefined4 uStack_fc;
-  HUDBuy *pHStack_f8;
+  undefined1 **ppuStack_f8;
   int iStack_f4;
-  HUDBuy **ppHStack_f0;
+  undefined1 **ppuStack_f0;
   undefined4 uStack_ec;
-  HUDBuy *pHStack_e8;
+  undefined1 *puStack_e8;
   undefined4 uStack_e4;
-  HUDBuy *pHStack_e0;
+  undefined1 **ppuStack_e0;
   int iStack_dc;
-  HUDBuy **ppHStack_d8;
+  undefined1 **ppuStack_d8;
   undefined4 uStack_d4;
-  HUDBuy *pHStack_d0;
+  undefined1 *puStack_d0;
   undefined4 uStack_cc;
-  HUDBuy *pHStack_c8;
+  undefined1 *puStack_c8;
   undefined4 uStack_c4;
-  HUDBuy *pHStack_c0;
+  undefined1 *puStack_c0;
   undefined4 uStack_bc;
-  HUDBuy *pHStack_b8;
+  undefined1 *puStack_b8;
   undefined4 uStack_b4;
-  HUDBuy *pHStack_b0;
+  undefined1 *puStack_b0;
   undefined4 uStack_ac;
-  HUDBuy *pHStack_a8;
+  undefined1 *puStack_a8;
   undefined4 uStack_a4;
-  HUDBuy *pHStack_a0;
+  undefined1 *puStack_a0;
   undefined4 uStack_9c;
-  HUDBuy *pHStack_98;
-  HUDBuy **ppHStack_94;
-  HUDBuy *pHStack_90;
-  HUDBuy **ppHStack_8c;
-  HUDBuy *pHStack_88;
-  HUDBuy **ppHStack_84;
-  HUDBuy *pHStack_80;
-  HUDBuy **ppHStack_7c;
-  HUDBuy *pHStack_78;
-  HUDBuy **ppHStack_74;
-  HUDBuy *pHStack_70;
-  HUDBuy **ppHStack_6c;
-  HUDBuy *pHStack_68;
-  HUDBuy **ppHStack_64;
+  undefined1 *puStack_98;
+  undefined1 **ppuStack_94;
+  void **ppvStack_90;
+  undefined1 **ppuStack_8c;
+  void **ppvStack_88;
+  undefined1 **ppuStack_84;
+  void **ppvStack_80;
+  undefined1 **ppuStack_7c;
+  void **ppvStack_78;
+  undefined1 **ppuStack_74;
+  void **ppvStack_70;
+  undefined1 **ppuStack_6c;
+  void **ppvStack_68;
+  undefined1 **ppuStack_64;
   int iStack_48;
-  HUDBuy *pHStack_44;
+  bool *pbStack_44;
   undefined4 uStack_40;
-  HUDBuy *pHStack_3c;
+  int *piStack_3c;
   undefined4 uStack_38;
-  HUDBuy *pHStack_34;
+  int *piStack_34;
   undefined4 uStack_30;
-  HUDBuy *pHStack_2c;
+  undefined1 *puStack_2c;
   undefined4 uStack_28;
-  HUDBuy *pHStack_24;
+  undefined1 *puStack_24;
   undefined4 uStack_20;
-  HUDBuy *pHStack_1c;
+  undefined1 *puStack_1c;
   undefined4 uStack_18;
-  HUDBuy *pHStack_14;
+  int *piStack_14;
   int iStack_10;
   
   iStack_10 = param_3;
-  pHStack_14 = (HUDBuy *)param_2;
+  piStack_14 = (int *)param_2;
   uStack_18 = 0x91fb64;
   HUDElement::vf02();
   if (*(int *)(param_3 + 0xc) < 1) {
     iStack_10 = 4;
-    pHStack_14 = this + 0x210;
+    piStack_14 = &this->field_210;
     uStack_18 = 0x91fb80;
     (**(code **)(*param_2 + 0x1c))();
     uStack_18 = 4;
-    pHStack_1c = this + 0x1fc;
+    puStack_1c = &this->field_0x1fc;
     uStack_20 = 0x91fb92;
     (**(code **)(*param_2 + 0x1c))();
     uStack_20 = 4;
-    pHStack_24 = this + 0x200;
+    puStack_24 = &this->field_0x200;
     uStack_28 = 0x91fba4;
     (**(code **)(*param_2 + 0x1c))();
     uStack_28 = 4;
-    pHStack_2c = this + 0x204;
+    puStack_2c = &this->field_0x204;
     uStack_30 = 0x91fbb6;
     (**(code **)(*param_2 + 0x1c))();
     uStack_30 = 4;
-    pHStack_34 = this + 0x208;
+    piStack_34 = &this->field_208;
     uStack_38 = 0x91fbc8;
     (**(code **)(*param_2 + 0x1c))();
     uStack_38 = 4;
-    pHStack_3c = this + 0x20c;
+    piStack_3c = &this->field_20c;
     uStack_40 = 0x91fbda;
     (**(code **)(*param_2 + 0x1c))();
     uStack_40 = 1;
-    pHStack_44 = this + 0xb3;
+    pbStack_44 = &this->field_b3;
     iStack_48 = 0x91fbec;
     (**(code **)(*param_2 + 0x1c))();
     iStack_48 = 4;
     (**(code **)(*param_2 + 0x1c))();
     (**(code **)(*param_2 + 0x1c))();
     Archive_WriteWString();
-    ppHStack_64 = param_2;
-    pHStack_68 = (HUDBuy *)0x91fc2a;
+    ppuStack_64 = param_2;
+    ppvStack_68 = (void **)0x91fc2a;
     Archive_WriteWString();
-    pHStack_68 = this + 0xc4;
-    ppHStack_6c = param_2;
-    pHStack_70 = (HUDBuy *)0x91fc37;
+    ppvStack_68 = &this->field_c4;
+    ppuStack_6c = param_2;
+    ppvStack_70 = (void **)0x91fc37;
     Archive_WriteWString();
-    pHStack_70 = this + 200;
-    ppHStack_74 = param_2;
-    pHStack_78 = (HUDBuy *)0x91fc44;
+    ppvStack_70 = &this->field_c8;
+    ppuStack_74 = param_2;
+    ppvStack_78 = (void **)0x91fc44;
     Archive_WriteWString();
-    pHStack_78 = this + 0xcc;
-    ppHStack_7c = param_2;
-    pHStack_80 = (HUDBuy *)0x91fc51;
+    ppvStack_78 = &this->field_cc;
+    ppuStack_7c = param_2;
+    ppvStack_80 = (void **)0x91fc51;
     Archive_WriteWString();
-    pHStack_80 = this + 0xd0;
-    ppHStack_84 = param_2;
-    pHStack_88 = (HUDBuy *)0x91fc5e;
+    ppvStack_80 = &this->field_d0;
+    ppuStack_84 = param_2;
+    ppvStack_88 = (void **)0x91fc5e;
     Archive_WriteWString();
-    pHStack_88 = this + 0xd4;
-    ppHStack_8c = param_2;
-    pHStack_90 = (HUDBuy *)0x91fc6b;
+    ppvStack_88 = &this->field_d4;
+    ppuStack_8c = param_2;
+    ppvStack_90 = (void **)0x91fc6b;
     Archive_WriteWString();
-    pHStack_90 = this + 0xd8;
-    ppHStack_94 = param_2;
-    pHStack_98 = (HUDBuy *)0x91fc78;
+    ppvStack_90 = &this->field_d8;
+    ppuStack_94 = param_2;
+    puStack_98 = (undefined1 *)0x91fc78;
     Archive_WriteWString();
     (**(code **)(*param_2 + 0x1c))();
-    if (*(int *)(this + 0x220) == 0) {
+    if (this->field_220 == 0) {
       iStack_48 = 0;
     }
     else {
-      iStack_48 = *(int *)(this + 0x224) - *(int *)(this + 0x220) >> 2;
+      iStack_48 = (int)(this->field_224 - this->field_220) >> 2;
     }
-    ppHStack_64 = (HUDBuy **)0x4;
-    pHStack_68 = (HUDBuy *)&iStack_48;
-    ppHStack_6c = (HUDBuy **)0x91fcbd;
+    ppuStack_64 = (undefined1 **)0x4;
+    ppvStack_68 = (void **)&iStack_48;
+    ppuStack_6c = (undefined1 **)0x91fcbd;
     (**(code **)(*param_2 + 0x1c))();
     iVar1 = 0;
     do {
-      ppHStack_6c = (HUDBuy **)param_3;
-      pHStack_70 = (HUDBuy *)param_2;
-      ppHStack_74 = (HUDBuy **)0x91fcd5;
+      ppuStack_6c = (undefined1 **)param_3;
+      ppvStack_70 = param_2;
+      ppuStack_74 = (undefined1 **)0x91fcd5;
       Serialize_WriteRange();
       iVar1 = iVar1 + 1;
     } while (iVar1 < 4);
-    ppHStack_6c = (HUDBuy **)0x8;
-    pHStack_70 = this + 0x234;
-    ppHStack_74 = (HUDBuy **)0x91fcf0;
+    ppuStack_6c = (undefined1 **)0x8;
+    ppvStack_70 = (void **)&this->field_0x234;
+    ppuStack_74 = (undefined1 **)0x91fcf0;
     (**(code **)(*param_2 + 0x1c))();
-    ppHStack_74 = (HUDBuy **)0x4;
-    pHStack_78 = this + 0x23c;
-    ppHStack_7c = (HUDBuy **)0x91fd02;
+    ppuStack_74 = (undefined1 **)0x4;
+    ppvStack_78 = (void **)&this->field_0x23c;
+    ppuStack_7c = (undefined1 **)0x91fd02;
     (**(code **)(*param_2 + 0x1c))();
-    ppHStack_7c = (HUDBuy **)0x4;
-    pHStack_80 = this + 0x240;
-    ppHStack_84 = (HUDBuy **)0x91fd14;
+    ppuStack_7c = (undefined1 **)0x4;
+    ppvStack_80 = (void **)&this->field_0x240;
+    ppuStack_84 = (undefined1 **)0x91fd14;
     (**(code **)(*param_2 + 0x1c))();
-    ppHStack_84 = (HUDBuy **)0x8;
-    pHStack_88 = this + 0x244;
-    ppHStack_8c = (HUDBuy **)0x91fd26;
+    ppuStack_84 = (undefined1 **)0x8;
+    ppvStack_88 = (void **)&this->field_0x244;
+    ppuStack_8c = (undefined1 **)0x91fd26;
     (**(code **)(*param_2 + 0x1c))();
-    ppHStack_8c = (HUDBuy **)0x4;
-    pHStack_90 = this + 0x24c;
-    ppHStack_94 = (HUDBuy **)0x91fd38;
+    ppuStack_8c = (undefined1 **)0x4;
+    ppvStack_90 = (void **)&this->field_0x24c;
+    ppuStack_94 = (undefined1 **)0x91fd38;
     (**(code **)(*param_2 + 0x1c))();
-    ppHStack_94 = (HUDBuy **)0x4;
-    pHStack_98 = this + 0x250;
+    ppuStack_94 = (undefined1 **)0x4;
+    puStack_98 = &this->field_0x250;
     uStack_9c = 0x91fd4a;
     (**(code **)(*param_2 + 0x1c))();
     uStack_9c = 8;
-    pHStack_a0 = this + 0x26c;
+    puStack_a0 = &this->field_0x26c;
     uStack_a4 = 0x91fd5c;
     (**(code **)(*param_2 + 0x1c))();
     uStack_a4 = 4;
-    pHStack_a8 = this + 0x274;
+    puStack_a8 = &this->field_0x274;
     uStack_ac = 0x91fd6e;
     (**(code **)(*param_2 + 0x1c))();
     uStack_ac = 4;
-    pHStack_b0 = this + 0x278;
+    puStack_b0 = &this->field_0x278;
     uStack_b4 = 0x91fd80;
     (**(code **)(*param_2 + 0x1c))();
     uStack_b4 = 4;
-    pHStack_b8 = this + 0x27c;
+    puStack_b8 = &this->field_0x27c;
     uStack_bc = 0x91fd92;
     (**(code **)(*param_2 + 0x1c))();
     uStack_bc = 8;
-    pHStack_c0 = this + 0x280;
+    puStack_c0 = &this->field_0x280;
     uStack_c4 = 0x91fda4;
     (**(code **)(*param_2 + 0x1c))();
     uStack_c4 = 8;
-    pHStack_c8 = this + 0x2a8;
+    puStack_c8 = &this->field_0x2a8;
     uStack_cc = 0x91fdb6;
     (**(code **)(*param_2 + 0x1c))();
     uStack_cc = 8;
-    pHStack_d0 = this + 0x2b0;
+    puStack_d0 = &this->field_0x2b0;
     uStack_d4 = 0x91fdc8;
     (**(code **)(*param_2 + 0x1c))();
-    if (*(int *)(this + 600) == 0) {
-      pHStack_b8 = (HUDBuy *)0x0;
+    if (this->field_258 == 0) {
+      puStack_b8 = (undefined1 *)0x0;
     }
     else {
-      pHStack_b8 = (HUDBuy *)(*(int *)(this + 0x25c) - *(int *)(this + 600) >> 2);
+      puStack_b8 = (undefined1 *)((int)(this->field_25c - this->field_258) >> 2);
     }
     uStack_d4 = 4;
-    ppHStack_d8 = &pHStack_b8;
+    ppuStack_d8 = &puStack_b8;
     iStack_dc = 0x91fdf7;
     (**(code **)(*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)pHStack_c0) {
+    if (0 < (int)puStack_c0) {
       do {
         iStack_dc = param_3;
-        pHStack_e0 = (HUDBuy *)param_2;
+        ppuStack_e0 = param_2;
         uStack_e4 = 0x91fe10;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_c0);
+      } while (iVar1 < (int)puStack_c0);
     }
     iStack_dc = 4;
-    pHStack_e0 = this + 0x288;
+    ppuStack_e0 = (undefined1 **)&this->field_0x288;
     uStack_e4 = 0x91fe2b;
     (**(code **)(*param_2 + 0x1c))();
     uStack_e4 = 4;
-    pHStack_e8 = this + 0x28c;
+    puStack_e8 = &this->field_0x28c;
     uStack_ec = 0x91fe3d;
     (**(code **)(*param_2 + 0x1c))();
-    if (*(int *)(this + 0x294) == 0) {
-      pHStack_d0 = (HUDBuy *)0x0;
+    if (this->field_294 == 0) {
+      puStack_d0 = (undefined1 *)0x0;
     }
     else {
-      pHStack_d0 = (HUDBuy *)(*(int *)(this + 0x298) - *(int *)(this + 0x294) >> 2);
+      puStack_d0 = (undefined1 *)((int)(this->field_298 - this->field_294) >> 2);
     }
     uStack_ec = 4;
-    ppHStack_f0 = &pHStack_d0;
+    ppuStack_f0 = &puStack_d0;
     iStack_f4 = 0x91fe6c;
     (**(code **)(*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)ppHStack_d8) {
+    if (0 < (int)ppuStack_d8) {
       do {
         iStack_f4 = param_3;
-        pHStack_f8 = (HUDBuy *)param_2;
+        ppuStack_f8 = param_2;
         uStack_fc = 0x91fe84;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)ppHStack_d8);
+      } while (iVar1 < (int)ppuStack_d8);
     }
     iStack_f4 = 8;
-    pHStack_f8 = this + 0x2b8;
+    ppuStack_f8 = (undefined1 **)&this->field_0x2b8;
     uStack_fc = 0x91fe9f;
     (**(code **)(*param_2 + 0x1c))();
     uStack_fc = 4;
-    pHStack_100 = this + 0x2c0;
+    piStack_100 = &this->field_2c0;
     uStack_104 = 0x91feb1;
     (**(code **)(*param_2 + 0x1c))();
     uStack_104 = 4;
-    pHStack_108 = this + 0x2c4;
+    piStack_108 = &this->field_2c4;
     uStack_10c = 0x91fec3;
     (**(code **)(*param_2 + 0x1c))();
     uStack_10c = 8;
-    pHStack_110 = this + 0x2c8;
+    puStack_110 = &this->field_0x2c8;
     uStack_114 = 0x91fed5;
     (**(code **)(*param_2 + 0x1c))();
     uStack_114 = 4;
-    pHStack_118 = this + 0x2d0;
+    piStack_118 = &this->field_2d0;
     uStack_11c = 0x91fee7;
     (**(code **)(*param_2 + 0x1c))();
     uStack_11c = 4;
-    pHStack_120 = this + 0x2d4;
+    piStack_120 = &this->field_2d4;
     uStack_124 = 0x91fef9;
     (**(code **)(*param_2 + 0x1c))();
     uStack_124 = 8;
-    pHStack_128 = this + 0x2d8;
+    puStack_128 = &this->field_0x2d8;
     uStack_12c = 0x91ff0b;
     (**(code **)(*param_2 + 0x1c))();
     uStack_12c = 4;
-    pHStack_130 = this + 0x2e0;
+    puStack_130 = &this->field_0x2e0;
     uStack_134 = 0x91ff1d;
     (**(code **)(*param_2 + 0x1c))();
     uStack_134 = 4;
-    pHStack_138 = this + 0x2e4;
+    puStack_138 = &this->field_0x2e4;
     uStack_13c = 0x91ff2f;
     (**(code **)(*param_2 + 0x1c))();
     uStack_13c = 8;
-    pHStack_140 = this + 0x300;
+    puStack_140 = &this->field_0x300;
     uStack_144 = 0x91ff41;
     (**(code **)(*param_2 + 0x1c))();
     uStack_144 = 4;
-    pHStack_148 = this + 0x308;
+    puStack_148 = &this->field_0x308;
     uStack_14c = 0x91ff53;
     (**(code **)(*param_2 + 0x1c))();
     uStack_14c = 4;
-    pHStack_150 = this + 0x30c;
+    puStack_150 = &this->field_0x30c;
     uStack_154 = 0x91ff65;
     (**(code **)(*param_2 + 0x1c))();
     uStack_154 = 8;
-    pHStack_158 = this + 0x310;
+    puStack_158 = &this->field_0x310;
     uStack_15c = 0x91ff77;
     (**(code **)(*param_2 + 0x1c))();
     uStack_15c = 4;
-    pHStack_160 = this + 0x318;
+    puStack_160 = &this->field_0x318;
     uStack_164 = 0x91ff89;
     (**(code **)(*param_2 + 0x1c))();
     uStack_164 = 4;
-    pHStack_168 = this + 0x31c;
+    puStack_168 = &this->field_0x31c;
     uStack_16c = 0x91ff9b;
     (**(code **)(*param_2 + 0x1c))();
     uStack_16c = 8;
-    pHStack_170 = this + 800;
+    puStack_170 = &this->field_0x320;
     uStack_174 = 0x91ffad;
     (**(code **)(*param_2 + 0x1c))();
     uStack_174 = 4;
-    pHStack_178 = this + 0x328;
+    puStack_178 = &this->field_0x328;
     uStack_17c = 0x91ffbf;
     (**(code **)(*param_2 + 0x1c))();
     uStack_17c = 4;
-    pHStack_180 = this + 0x32c;
+    puStack_180 = &this->field_0x32c;
     uStack_184 = 0x91ffd1;
     (**(code **)(*param_2 + 0x1c))();
     uStack_184 = 8;
-    pHStack_188 = this + 0x330;
+    puStack_188 = &this->field_0x330;
     uStack_18c = 0x91ffe3;
     (**(code **)(*param_2 + 0x1c))();
     uStack_18c = 4;
-    pHStack_190 = this + 0x338;
+    puStack_190 = &this->field_0x338;
     uStack_194 = 0x91fff5;
     (**(code **)(*param_2 + 0x1c))();
     uStack_194 = 4;
-    pHStack_198 = this + 0x33c;
+    puStack_198 = &this->field_0x33c;
     uStack_19c = 0x920007;
     (**(code **)(*param_2 + 0x1c))();
     uStack_19c = 8;
-    pHStack_1a0 = this + 0x340;
+    puStack_1a0 = &this->field_0x340;
     uStack_1a4 = 0x920019;
     (**(code **)(*param_2 + 0x1c))();
     uStack_1a4 = 4;
-    pHStack_1a8 = this + 0x348;
+    puStack_1a8 = &this->field_0x348;
     uStack_1ac = 0x92002b;
     (**(code **)(*param_2 + 0x1c))();
     uStack_1ac = 4;
-    pHStack_1b0 = this + 0x34c;
+    puStack_1b0 = &this->field_0x34c;
     uStack_1b4 = 0x92003d;
     (**(code **)(*param_2 + 0x1c))();
     uStack_1b4 = 8;
-    pHStack_1b8 = this + 0x350;
+    puStack_1b8 = &this->field_0x350;
     uStack_1bc = 0x92004f;
     (**(code **)(*param_2 + 0x1c))();
     uStack_1bc = 4;
-    pHStack_1c0 = this + 0x358;
+    puStack_1c0 = &this->field_0x358;
     uStack_1c4 = 0x920061;
     (**(code **)(*param_2 + 0x1c))();
     uStack_1c4 = 4;
-    pHStack_1c8 = this + 0x35c;
+    puStack_1c8 = &this->field_0x35c;
     uStack_1cc = 0x920073;
     (**(code **)(*param_2 + 0x1c))();
     uStack_1cc = 8;
-    pHStack_1d0 = this + 0x360;
+    puStack_1d0 = &this->field_0x360;
     uStack_1d4 = 0x920085;
     (**(code **)(*param_2 + 0x1c))();
     uStack_1d4 = 8;
-    pHStack_1d8 = this + 0x368;
+    puStack_1d8 = &this->field_0x368;
     uStack_1dc = 0x920097;
     (**(code **)(*param_2 + 0x1c))();
     uStack_1dc = 8;
-    pHStack_1e0 = this + 0x370;
+    puStack_1e0 = &this->field_0x370;
     uStack_1e4 = 0x9200a9;
     (**(code **)(*param_2 + 0x1c))();
     uStack_1e4 = 8;
-    pHStack_1e8 = this + 0x378;
+    puStack_1e8 = &this->field_0x378;
     uStack_1ec = 0x9200bb;
     (**(code **)(*param_2 + 0x1c))();
     uStack_1ec = 8;
-    pHStack_1f0 = this + 0x380;
+    puStack_1f0 = &this->field_0x380;
     uStack_1f4 = 0x9200cd;
     (**(code **)(*param_2 + 0x1c))();
     uStack_1f4 = 8;
-    pHStack_1f8 = this + 0x388;
+    puStack_1f8 = &this->field_0x388;
     uStack_1fc = 0x9200df;
     (**(code **)(*param_2 + 0x1c))();
-    if (*(int *)(this + 0x2ec) == 0) {
-      pHStack_1e0 = (HUDBuy *)0x0;
+    if (this->field_2ec == 0) {
+      puStack_1e0 = (undefined1 *)0x0;
     }
     else {
-      pHStack_1e0 = (HUDBuy *)(*(int *)(this + 0x2f0) - *(int *)(this + 0x2ec) >> 2);
+      puStack_1e0 = (undefined1 *)((int)(this->field_2f0 - this->field_2ec) >> 2);
     }
     uStack_1fc = 4;
-    ppHStack_200 = &pHStack_1e0;
+    ppuStack_200 = &puStack_1e0;
     iStack_204 = 0x92010e;
     (**(code **)(*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)pHStack_1e8) {
+    if (0 < (int)puStack_1e8) {
       do {
         iStack_204 = param_3;
-        pHStack_208 = (HUDBuy *)param_2;
+        ppuStack_208 = param_2;
         uStack_20c = 0x920126;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_1e8);
+      } while (iVar1 < (int)puStack_1e8);
     }
     iStack_204 = 4;
-    pHStack_208 = this + 0x390;
+    ppuStack_208 = (undefined1 **)&this->field_0x390;
     uStack_20c = 0x920141;
     (**(code **)(*param_2 + 0x1c))();
     uStack_20c = 4;
-    pHStack_210 = this + 0x394;
+    puStack_210 = &this->field_0x394;
     uStack_214 = 0x920153;
     (**(code **)(*param_2 + 0x1c))();
     uStack_214 = 4;
-    pHStack_218 = this + 0x398;
+    puStack_218 = &this->field_0x398;
     uStack_21c = 0x920165;
     (**(code **)(*param_2 + 0x1c))();
     uStack_21c = 4;
-    pHStack_220 = this + 0x39c;
+    puStack_220 = &this->field_0x39c;
     uStack_224 = 0x920177;
     (**(code **)(*param_2 + 0x1c))();
     uStack_224 = 4;
-    pHStack_228 = this + 0x3a0;
+    puStack_228 = &this->field_0x3a0;
     uStack_22c = 0x920189;
     (**(code **)(*param_2 + 0x1c))();
     uStack_22c = 4;
-    pHStack_230 = this + 0x3a4;
+    puStack_230 = &this->field_0x3a4;
     uStack_234 = 0x92019b;
     (**(code **)(*param_2 + 0x1c))();
     uStack_234 = 4;
-    pHStack_238 = this + 0x3a8;
+    puStack_238 = &this->field_0x3a8;
     uStack_23c = 0x9201ad;
     (**(code **)(*param_2 + 0x1c))();
     uStack_23c = 4;
-    pHStack_240 = this + 0x3ac;
+    puStack_240 = &this->field_0x3ac;
     uStack_244 = 0x9201bf;
     (**(code **)(*param_2 + 0x1c))();
     uStack_244 = 4;
-    pHStack_248 = this + 0x3b0;
+    puStack_248 = &this->field_0x3b0;
     uStack_24c = 0x9201d1;
     (**(code **)(*param_2 + 0x1c))();
     uStack_24c = 8;
-    pHStack_250 = this + 0x3b4;
+    puStack_250 = &this->field_0x3b4;
     uStack_254 = 0x9201e3;
     (**(code **)(*param_2 + 0x1c))();
     uStack_254 = 4;
-    pHStack_258 = this + 0x3bc;
+    puStack_258 = &this->field_0x3bc;
     uStack_25c = 0x9201f5;
     (**(code **)(*param_2 + 0x1c))();
     uStack_25c = 4;
-    pHStack_260 = this + 0x3c0;
+    puStack_260 = &this->field_0x3c0;
     uStack_264 = 0x920207;
     (**(code **)(*param_2 + 0x1c))();
     uStack_264 = 8;
-    pHStack_268 = this + 0x3c4;
+    puStack_268 = &this->field_0x3c4;
     uStack_26c = 0x920219;
     (**(code **)(*param_2 + 0x1c))();
     uStack_26c = 4;
-    pHStack_270 = this + 0x3cc;
+    puStack_270 = &this->field_0x3cc;
     uStack_274 = 0x92022b;
     (**(code **)(*param_2 + 0x1c))();
     uStack_274 = 4;
-    pHStack_278 = this + 0x3d0;
+    puStack_278 = &this->field_0x3d0;
     uStack_27c = 0x92023d;
     (**(code **)(*param_2 + 0x1c))();
     uStack_27c = 8;
-    pHStack_280 = this + 0x3d4;
+    puStack_280 = &this->field_0x3d4;
     uStack_284 = 0x92024f;
     (**(code **)(*param_2 + 0x1c))();
     uStack_284 = 4;
-    pHStack_288 = this + 0x3dc;
+    puStack_288 = &this->field_0x3dc;
     uStack_28c = 0x920261;
     (**(code **)(*param_2 + 0x1c))();
     uStack_28c = 4;
-    pHStack_290 = this + 0x3e0;
+    puStack_290 = &this->field_0x3e0;
     uStack_294 = 0x920273;
     (**(code **)(*param_2 + 0x1c))();
     uStack_294 = 8;
-    pHStack_298 = this + 0x3e4;
+    puStack_298 = &this->field_0x3e4;
     uStack_29c = 0x920285;
     (**(code **)(*param_2 + 0x1c))();
     uStack_29c = 4;
-    pHStack_2a0 = this + 0x3ec;
+    puStack_2a0 = &this->field_0x3ec;
     uStack_2a4 = 0x920297;
     (**(code **)(*param_2 + 0x1c))();
     uStack_2a4 = 4;
-    pHStack_2a8 = this + 0x3f0;
+    puStack_2a8 = &this->field_0x3f0;
     uStack_2ac = 0x9202a9;
     (**(code **)(*param_2 + 0x1c))();
     uStack_2ac = 8;
-    pHStack_2b0 = this + 0x3f4;
+    puStack_2b0 = &this->field_0x3f4;
     uStack_2b4 = 0x9202bb;
     (**(code **)(*param_2 + 0x1c))();
     uStack_2b4 = 4;
-    pHStack_2b8 = this + 0x3fc;
+    puStack_2b8 = &this->field_0x3fc;
     uStack_2bc = 0x9202cd;
     (**(code **)(*param_2 + 0x1c))();
     uStack_2bc = 4;
-    pHStack_2c0 = this + 0x400;
+    puStack_2c0 = &this->field_0x400;
     uStack_2c4 = 0x9202df;
     (**(code **)(*param_2 + 0x1c))();
     uStack_2c4 = 4;
-    pHStack_2c8 = this + 0x404;
+    puStack_2c8 = &this->field_0x404;
     uStack_2cc = 0x9202f1;
     (**(code **)(*param_2 + 0x1c))();
     uStack_2cc = 8;
-    pHStack_2d0 = this + 0x408;
+    puStack_2d0 = &this->field_0x408;
     uStack_2d4 = 0x920303;
     (**(code **)(*param_2 + 0x1c))();
     uStack_2d4 = 8;
-    pHStack_2d8 = this + 0x410;
+    puStack_2d8 = &this->field_0x410;
     uStack_2dc = 0x920315;
     (**(code **)(*param_2 + 0x1c))();
     uStack_2dc = 8;
-    pHStack_2e0 = this + 0x418;
+    puStack_2e0 = &this->field_0x418;
     uStack_2e4 = 0x920327;
     (**(code **)(*param_2 + 0x1c))();
     uStack_2e4 = 8;
-    pHStack_2e8 = this + 0x420;
+    puStack_2e8 = &this->field_0x420;
     uStack_2ec = 0x920339;
     (**(code **)(*param_2 + 0x1c))();
     uStack_2ec = 8;
-    pHStack_2f0 = this + 0x428;
+    puStack_2f0 = &this->field_0x428;
     uStack_2f4 = 0x92034b;
     (**(code **)(*param_2 + 0x1c))();
     uStack_2f4 = 8;
-    pHStack_2f8 = this + 0x430;
+    puStack_2f8 = &this->field_0x430;
     uStack_2fc = 0x92035d;
     (**(code **)(*param_2 + 0x1c))();
-    if (*(int *)(this + 0x43c) == 0) {
-      pHStack_2e0 = (HUDBuy *)0x0;
+    if (this->field_43c == 0) {
+      puStack_2e0 = (undefined1 *)0x0;
     }
     else {
-      pHStack_2e0 = (HUDBuy *)(*(int *)(this + 0x440) - *(int *)(this + 0x43c) >> 2);
+      puStack_2e0 = (undefined1 *)((int)(this->field_440 - this->field_43c) >> 2);
     }
     uStack_2fc = 4;
-    ppHStack_300 = &pHStack_2e0;
+    ppuStack_300 = &puStack_2e0;
     iStack_304 = 0x92038c;
     (**(code **)(*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)pHStack_2e8) {
+    if (0 < (int)puStack_2e8) {
       do {
         iStack_304 = param_3;
-        ppHStack_308 = param_2;
+        ppuStack_308 = param_2;
         iStack_30c = 0x9203a4;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_2e8);
+      } while (iVar1 < (int)puStack_2e8);
     }
-    if (*(int *)(this + 0x454) == 0) {
-      pHStack_2e8 = (HUDBuy *)0x0;
+    if (this->field_454 == 0) {
+      puStack_2e8 = (undefined1 *)0x0;
     }
     else {
-      pHStack_2e8 = (HUDBuy *)(*(int *)(this + 0x458) - *(int *)(this + 0x454) >> 2);
+      puStack_2e8 = (undefined1 *)((int)(this->field_458 - this->field_454) >> 2);
     }
     iStack_304 = 4;
-    ppHStack_308 = &pHStack_2e8;
+    ppuStack_308 = &puStack_2e8;
     iStack_30c = 0x9203dc;
     (**(code **)(*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)pHStack_2f0) {
+    if (0 < (int)puStack_2f0) {
       do {
         iStack_30c = param_3;
-        ppHStack_310 = param_2;
+        ppuStack_310 = param_2;
         iStack_314 = 0x9203f4;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_2f0);
+      } while (iVar1 < (int)puStack_2f0);
     }
-    if (*(int *)(this + 0x46c) == 0) {
-      pHStack_2f0 = (HUDBuy *)0x0;
+    if (this->field_46c == 0) {
+      puStack_2f0 = (undefined1 *)0x0;
     }
     else {
-      pHStack_2f0 = (HUDBuy *)(*(int *)(this + 0x470) - *(int *)(this + 0x46c) >> 2);
+      puStack_2f0 = (undefined1 *)((int)(this->field_470 - this->field_46c) >> 2);
     }
     iStack_30c = 4;
-    ppHStack_310 = &pHStack_2f0;
+    ppuStack_310 = &puStack_2f0;
     iStack_314 = 0x92042c;
     (**(code **)(*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)pHStack_2f8) {
+    if (0 < (int)puStack_2f8) {
       do {
         iStack_314 = param_3;
-        ppHStack_318 = param_2;
+        ppuStack_318 = param_2;
         iStack_31c = 0x920444;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_2f8);
+      } while (iVar1 < (int)puStack_2f8);
     }
-    if (*(int *)(this + 0x484) == 0) {
-      pHStack_2f8 = (HUDBuy *)0x0;
+    if (this->field_484 == 0) {
+      puStack_2f8 = (undefined1 *)0x0;
     }
     else {
-      pHStack_2f8 = (HUDBuy *)(*(int *)(this + 0x488) - *(int *)(this + 0x484) >> 2);
+      puStack_2f8 = (undefined1 *)((int)(this->field_488 - this->field_484) >> 2);
     }
     iStack_314 = 4;
-    ppHStack_318 = &pHStack_2f8;
+    ppuStack_318 = &puStack_2f8;
     iStack_31c = 0x92047c;
     (**(code **)(*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)ppHStack_300) {
+    if (0 < (int)ppuStack_300) {
       do {
         iStack_31c = param_3;
-        pHStack_320 = (HUDBuy *)param_2;
+        ppuStack_320 = param_2;
         uStack_324 = 0x920494;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)ppHStack_300);
+      } while (iVar1 < (int)ppuStack_300);
     }
     iStack_31c = 8;
-    pHStack_320 = this + 0x498;
+    ppuStack_320 = (undefined1 **)&this->field_0x498;
     uStack_324 = 0x9204af;
     (**(code **)(*param_2 + 0x1c))();
     uStack_324 = 8;
-    pHStack_328 = this + 0x4a0;
+    puStack_328 = &this->field_0x4a0;
     uStack_32c = 0x9204c1;
     (**(code **)(*param_2 + 0x1c))();
     uStack_32c = 8;
-    pHStack_330 = this + 0x4a8;
+    puStack_330 = &this->field_0x4a8;
     uStack_334 = 0x9204d3;
     (**(code **)(*param_2 + 0x1c))();
     uStack_334 = 4;
-    pHStack_338 = this + 0x4b0;
+    puStack_338 = &this->field_0x4b0;
     uStack_33c = 0x9204e5;
     (**(code **)(*param_2 + 0x1c))();
     uStack_33c = 4;
-    pHStack_340 = this + 0x4b4;
+    puStack_340 = &this->field_0x4b4;
     uStack_344 = 0x9204f7;
     (**(code **)(*param_2 + 0x1c))();
     uStack_344 = 8;
-    pHStack_348 = this + 0x4d0;
+    puStack_348 = &this->field_0x4d0;
     uStack_34c = 0x920509;
     (**(code **)(*param_2 + 0x1c))();
     uStack_34c = 4;
-    pHStack_350 = this + 0x4d8;
+    puStack_350 = &this->field_0x4d8;
     uStack_354 = 0x92051b;
     (**(code **)(*param_2 + 0x1c))();
     uStack_354 = 4;
-    pHStack_358 = this + 0x4dc;
+    puStack_358 = &this->field_0x4dc;
     uStack_35c = 0x92052d;
     (**(code **)(*param_2 + 0x1c))();
     uStack_35c = 8;
-    pHStack_360 = this + 0x4e0;
+    puStack_360 = &this->field_0x4e0;
     uStack_364 = 0x92053f;
     (**(code **)(*param_2 + 0x1c))();
     uStack_364 = 4;
-    pHStack_368 = this + 0x4e8;
+    puStack_368 = &this->field_0x4e8;
     uStack_36c = 0x920551;
     (**(code **)(*param_2 + 0x1c))();
     uStack_36c = 4;
-    pHStack_370 = this + 0x4ec;
+    puStack_370 = &this->field_0x4ec;
     uStack_374 = 0x920563;
     (**(code **)(*param_2 + 0x1c))();
     uStack_374 = 8;
-    pHStack_378 = this + 0x4f0;
+    puStack_378 = &this->field_0x4f0;
     uStack_37c = 0x920575;
     (**(code **)(*param_2 + 0x1c))();
     uStack_37c = 4;
-    pHStack_380 = this + 0x4f8;
+    puStack_380 = &this->field_0x4f8;
     uStack_384 = 0x920587;
     (**(code **)(*param_2 + 0x1c))();
     uStack_384 = 4;
-    pHStack_388 = this + 0x4fc;
+    puStack_388 = &this->field_0x4fc;
     uStack_38c = 0x920599;
     (**(code **)(*param_2 + 0x1c))();
     uStack_38c = 8;
-    pHStack_390 = this + 0x500;
+    puStack_390 = &this->field_0x500;
     uStack_394 = 0x9205ab;
     (**(code **)(*param_2 + 0x1c))();
     uStack_394 = 4;
-    pHStack_398 = this + 0x508;
+    puStack_398 = &this->field_0x508;
     uStack_39c = 0x9205bd;
     (**(code **)(*param_2 + 0x1c))();
     uStack_39c = 4;
-    pHStack_3a0 = this + 0x50c;
+    puStack_3a0 = &this->field_0x50c;
     uStack_3a4 = 0x9205cf;
     (**(code **)(*param_2 + 0x1c))();
     uStack_3a4 = 8;
-    pHStack_3a8 = this + 0x510;
+    puStack_3a8 = &this->field_0x510;
     uStack_3ac = 0x9205e1;
     (**(code **)(*param_2 + 0x1c))();
     uStack_3ac = 4;
-    pHStack_3b0 = this + 0x518;
+    puStack_3b0 = &this->field_0x518;
     uStack_3b4 = 0x9205f3;
     (**(code **)(*param_2 + 0x1c))();
     uStack_3b4 = 4;
-    pHStack_3b8 = this + 0x51c;
+    puStack_3b8 = &this->field_0x51c;
     uStack_3bc = 0x920605;
     (**(code **)(*param_2 + 0x1c))();
     uStack_3bc = 8;
-    pHStack_3c0 = this + 0x520;
+    puStack_3c0 = &this->field_0x520;
     uStack_3c4 = 0x920617;
     (**(code **)(*param_2 + 0x1c))();
     uStack_3c4 = 4;
-    pHStack_3c8 = this + 0x528;
+    puStack_3c8 = &this->field_0x528;
     uStack_3cc = 0x920629;
     (**(code **)(*param_2 + 0x1c))();
     uStack_3cc = 4;
-    pHStack_3d0 = this + 0x52c;
+    puStack_3d0 = &this->field_0x52c;
     uStack_3d4 = 0x92063b;
     (**(code **)(*param_2 + 0x1c))();
     uStack_3d4 = 8;
-    pHStack_3d8 = this + 0x530;
+    puStack_3d8 = &this->field_0x530;
     uStack_3dc = 0x92064d;
     (**(code **)(*param_2 + 0x1c))();
     uStack_3dc = 8;
-    pHStack_3e0 = this + 0x538;
+    puStack_3e0 = &this->field_0x538;
     uStack_3e4 = 0x92065f;
     (**(code **)(*param_2 + 0x1c))();
     uStack_3e4 = 8;
-    pHStack_3e8 = this + 0x540;
+    puStack_3e8 = &this->field_0x540;
     uStack_3ec = 0x920671;
     (**(code **)(*param_2 + 0x1c))();
     uStack_3ec = 8;
-    pHStack_3f0 = this + 0x548;
+    puStack_3f0 = &this->field_0x548;
     uStack_3f4 = 0x920683;
     (**(code **)(*param_2 + 0x1c))();
-    if (*(int *)(this + 0x4bc) == 0) {
-      pHStack_3d8 = (HUDBuy *)0x0;
+    if (this->field_4bc == 0) {
+      puStack_3d8 = (undefined1 *)0x0;
     }
     else {
-      pHStack_3d8 = (HUDBuy *)(*(int *)(this + 0x4c0) - *(int *)(this + 0x4bc) >> 2);
+      puStack_3d8 = (undefined1 *)((int)(this->field_4c0 - this->field_4bc) >> 2);
     }
     uStack_3f4 = 4;
-    ppHStack_3f8 = &pHStack_3d8;
+    ppuStack_3f8 = &puStack_3d8;
     iStack_3fc = 0x9206b2;
     (**(code **)(*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)pHStack_3e0) {
+    if (0 < (int)puStack_3e0) {
       do {
         iStack_3fc = param_3;
-        pHStack_400 = (HUDBuy *)param_2;
+        ppuStack_400 = param_2;
         uStack_404 = 0x9206d0;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_3e0);
+      } while (iVar1 < (int)puStack_3e0);
     }
     iStack_3fc = 4;
-    pHStack_400 = this + 0x550;
+    ppuStack_400 = (undefined1 **)&this->field_0x550;
     uStack_404 = 0x9206eb;
     (**(code **)(*param_2 + 0x1c))();
     uStack_404 = 4;
-    pHStack_408 = this + 0x554;
+    puStack_408 = &this->field_0x554;
     uStack_40c = 0x9206fd;
     (**(code **)(*param_2 + 0x1c))();
     uStack_40c = 4;
-    pHStack_410 = this + 0x558;
+    puStack_410 = &this->field_0x558;
     uStack_414 = 0x92070f;
     (**(code **)(*param_2 + 0x1c))();
     uStack_414 = 8;
-    pHStack_418 = this + 0x55c;
+    puStack_418 = &this->field_0x55c;
     uStack_41c = 0x920721;
     (**(code **)(*param_2 + 0x1c))();
     uStack_41c = 8;
-    pHStack_420 = this + 0x564;
+    puStack_420 = &this->field_0x564;
     uStack_424 = 0x920733;
     (**(code **)(*param_2 + 0x1c))();
     uStack_424 = 4;
-    pHStack_428 = this + 0x56c;
+    puStack_428 = &this->field_0x56c;
     uStack_42c = 0x920745;
     (**(code **)(*param_2 + 0x1c))();
     uStack_42c = 4;
-    pHStack_430 = this + 0x570;
+    puStack_430 = &this->field_0x570;
     uStack_434 = 0x920757;
     (**(code **)(*param_2 + 0x1c))();
     uStack_434 = 8;
-    pHStack_438 = this + 0x574;
+    puStack_438 = &this->field_0x574;
     uStack_43c = 0x920769;
     (**(code **)(*param_2 + 0x1c))();
     uStack_43c = 8;
-    pHStack_440 = this + 0x57c;
+    puStack_440 = &this->field_0x57c;
     uStack_444 = 0x92077b;
     (**(code **)(*param_2 + 0x1c))();
     uStack_444 = 8;
-    pHStack_448 = this + 0x584;
+    puStack_448 = &this->field_0x584;
     uStack_44c = 0x92078d;
     (**(code **)(*param_2 + 0x1c))();
     uStack_44c = 8;
-    pHStack_450 = this + 0x58c;
+    puStack_450 = &this->field_0x58c;
     uStack_454 = 0x92079f;
     (**(code **)(*param_2 + 0x1c))();
     uStack_454 = 8;
-    pHStack_458 = this + 0x594;
+    puStack_458 = &this->field_0x594;
     uStack_45c = 0x9207b1;
     (**(code **)(*param_2 + 0x1c))();
-    if (*(int *)(this + 0x5a0) == 0) {
-      pHStack_440 = (HUDBuy *)0x0;
+    if (this->field_5a0 == 0) {
+      puStack_440 = (undefined1 *)0x0;
     }
     else {
-      pHStack_440 = (HUDBuy *)(*(int *)(this + 0x5a4) - *(int *)(this + 0x5a0) >> 2);
+      puStack_440 = (undefined1 *)(this->field_5a4 - this->field_5a0 >> 2);
     }
     uStack_45c = 4;
-    ppHStack_460 = &pHStack_440;
+    ppuStack_460 = &puStack_440;
     iStack_464 = 0x9207e0;
     (**(code **)(*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)pHStack_448) {
+    if (0 < (int)puStack_448) {
       do {
         iStack_464 = param_3;
-        pHStack_468 = (HUDBuy *)param_2;
+        ppuStack_468 = param_2;
         uStack_46c = 0x920800;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_448);
+      } while (iVar1 < (int)puStack_448);
     }
     iStack_464 = 4;
-    pHStack_468 = this + 0x5b4;
+    ppuStack_468 = (undefined1 **)&this->field_0x5b4;
     uStack_46c = 0x92081b;
     (**(code **)(*param_2 + 0x1c))();
     uStack_46c = 4;
-    pHStack_470 = this + 0x5b8;
+    puStack_470 = &this->field_0x5b8;
     uStack_474 = 0x92082d;
     (**(code **)(*param_2 + 0x1c))();
     uStack_474 = 8;
-    pHStack_478 = this + 0x5bc;
+    puStack_478 = &this->field_0x5bc;
     uStack_47c = 0x92083f;
     (**(code **)(*param_2 + 0x1c))();
     uStack_47c = 8;
-    pHStack_480 = this + 0x5c4;
+    puStack_480 = &this->field_0x5c4;
     uStack_484 = 0x920851;
     (**(code **)(*param_2 + 0x1c))();
     uStack_484 = 8;
-    pHStack_488 = this + 0x5cc;
+    puStack_488 = &this->field_0x5cc;
     uStack_48c = 0x920863;
     (**(code **)(*param_2 + 0x1c))();
     uStack_48c = 8;
-    pHStack_490 = this + 0x5d4;
+    puStack_490 = &this->field_0x5d4;
     uStack_494 = 0x920875;
     (**(code **)(*param_2 + 0x1c))();
     uStack_494 = 8;
-    pHStack_498 = this + 0x5dc;
+    puStack_498 = &this->field_0x5dc;
     uStack_49c = 0x920887;
     (**(code **)(*param_2 + 0x1c))();
     uStack_49c = 8;
-    pHStack_4a0 = this + 0x5e4;
+    puStack_4a0 = &this->field_0x5e4;
     uStack_4a4 = 0x920899;
     (**(code **)(*param_2 + 0x1c))();
     uStack_4a4 = 4;
-    pHStack_4a8 = this + 0x5ec;
+    puStack_4a8 = &this->field_0x5ec;
     uStack_4ac = 0x9208ab;
     (**(code **)(*param_2 + 0x1c))();
     uStack_4ac = 8;
-    pHStack_4b0 = this + 0x5f0;
+    puStack_4b0 = &this->field_0x5f0;
     uStack_4b4 = 0x9208bd;
     (**(code **)(*param_2 + 0x1c))();
     uStack_4b4 = 8;
-    pHStack_4b8 = this + 0x5f8;
+    puStack_4b8 = &this->field_0x5f8;
     uStack_4bc = 0x9208cf;
     (**(code **)(*param_2 + 0x1c))();
     uStack_4bc = 8;
-    pHStack_4c0 = this + 0x600;
+    puStack_4c0 = &this->field_0x600;
     uStack_4c4 = 0x9208e1;
     (**(code **)(*param_2 + 0x1c))();
     uStack_4c4 = 8;
-    pHStack_4c8 = this + 0x608;
+    puStack_4c8 = &this->field_0x608;
     uStack_4cc = 0x9208f3;
     (**(code **)(*param_2 + 0x1c))();
     uStack_4cc = 8;
-    pHStack_4d0 = this + 0x610;
+    puStack_4d0 = &this->field_0x610;
     uStack_4d4 = 0x920905;
     (**(code **)(*param_2 + 0x1c))();
     uStack_4d4 = 8;
-    pHStack_4d8 = this + 0x618;
+    puStack_4d8 = &this->field_0x618;
     uStack_4dc = 0x920917;
     (**(code **)(*param_2 + 0x1c))();
-    if (*(int *)(this + 0x624) == 0) {
-      pHStack_4c0 = (HUDBuy *)0x0;
+    if (this->field_624 == 0) {
+      puStack_4c0 = (undefined1 *)0x0;
     }
     else {
-      pHStack_4c0 = (HUDBuy *)(*(int *)(this + 0x628) - *(int *)(this + 0x624) >> 2);
+      puStack_4c0 = (undefined1 *)(this->field_628 - this->field_624 >> 2);
     }
     uStack_4dc = 4;
-    ppHStack_4e0 = &pHStack_4c0;
+    ppuStack_4e0 = &puStack_4c0;
     iStack_4e4 = 0x920946;
     (**(code **)(*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)pHStack_4c8) {
+    if (0 < (int)puStack_4c8) {
       do {
         iStack_4e4 = param_3;
-        ppHStack_4e8 = param_2;
+        ppuStack_4e8 = param_2;
         iStack_4ec = 0x920960;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_4c8);
+      } while (iVar1 < (int)puStack_4c8);
     }
-    if (*(int *)(this + 0x63c) == 0) {
-      pHStack_4c8 = (HUDBuy *)0x0;
+    if (this->field_63c == 0) {
+      puStack_4c8 = (undefined1 *)0x0;
     }
     else {
-      pHStack_4c8 = (HUDBuy *)(*(int *)(this + 0x640) - *(int *)(this + 0x63c) >> 2);
+      puStack_4c8 = (undefined1 *)(this->field_640 - this->field_63c >> 2);
     }
     iStack_4e4 = 4;
-    ppHStack_4e8 = &pHStack_4c8;
+    ppuStack_4e8 = &puStack_4c8;
     iStack_4ec = 0x920998;
     (**(code **)(*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)pHStack_4d0) {
+    if (0 < (int)puStack_4d0) {
       do {
         iStack_4ec = param_3;
-        ppHStack_4f0 = param_2;
+        ppuStack_4f0 = param_2;
         iStack_4f4 = 0x9209b0;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_4d0);
+      } while (iVar1 < (int)puStack_4d0);
     }
-    if (*(int *)(this + 0x654) == 0) {
-      pHStack_4d0 = (HUDBuy *)0x0;
+    if (this->field_654 == 0) {
+      puStack_4d0 = (undefined1 *)0x0;
     }
     else {
-      pHStack_4d0 = (HUDBuy *)(*(int *)(this + 0x658) - *(int *)(this + 0x654) >> 2);
+      puStack_4d0 = (undefined1 *)(this->field_658 - this->field_654 >> 2);
     }
     iStack_4ec = 4;
-    ppHStack_4f0 = &pHStack_4d0;
+    ppuStack_4f0 = &puStack_4d0;
     iStack_4f4 = 0x9209e8;
     (**(code **)(*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)pHStack_4d8) {
+    if (0 < (int)puStack_4d8) {
       do {
         iStack_4f4 = param_3;
-        ppHStack_4f8 = param_2;
+        ppuStack_4f8 = param_2;
         iStack_4fc = 0x920a00;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_4d8);
+      } while (iVar1 < (int)puStack_4d8);
     }
-    if (*(int *)(this + 0x66c) == 0) {
-      pHStack_4d8 = (HUDBuy *)0x0;
+    if (this->field_66c == 0) {
+      puStack_4d8 = (undefined1 *)0x0;
     }
     else {
-      pHStack_4d8 = (HUDBuy *)(*(int *)(this + 0x670) - *(int *)(this + 0x66c) >> 2);
+      puStack_4d8 = (undefined1 *)(this->field_670 - this->field_66c >> 2);
     }
     iStack_4f4 = 4;
-    ppHStack_4f8 = &pHStack_4d8;
+    ppuStack_4f8 = &puStack_4d8;
     iStack_4fc = 0x920a38;
     (**(code **)(*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)ppHStack_4e0) {
+    if (0 < (int)ppuStack_4e0) {
       do {
         iStack_4fc = param_3;
-        ppHStack_500 = param_2;
+        pppuStack_500 = (undefined1 ***)param_2;
         iStack_504 = 0x920a50;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)ppHStack_4e0);
+      } while (iVar1 < (int)ppuStack_4e0);
     }
-    if (*(int *)(this + 0x684) == 0) {
-      ppHStack_4e0 = (HUDBuy **)0x0;
+    if (this->field_684 == 0) {
+      ppuStack_4e0 = (undefined1 **)0x0;
     }
     else {
-      ppHStack_4e0 = (HUDBuy **)(*(int *)(this + 0x688) - *(int *)(this + 0x684) >> 2);
+      ppuStack_4e0 = (undefined1 **)(this->field_688 - this->field_684 >> 2);
     }
     iStack_4fc = 4;
-    ppHStack_500 = (HUDBuy **)&ppHStack_4e0;
+    pppuStack_500 = &ppuStack_4e0;
     iStack_504 = 0x920a88;
     (**(code **)(*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)ppHStack_4e8) {
+    if (0 < (int)ppuStack_4e8) {
       do {
         iStack_504 = param_3;
-        ppHStack_508 = param_2;
+        pppuStack_508 = (undefined1 ***)param_2;
         iStack_50c = 0x920aa0;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)ppHStack_4e8);
+      } while (iVar1 < (int)ppuStack_4e8);
     }
-    if (*(int *)(this + 0x69c) == 0) {
-      ppHStack_4e8 = (HUDBuy **)0x0;
+    if (this->field_69c == 0) {
+      ppuStack_4e8 = (undefined1 **)0x0;
     }
     else {
-      ppHStack_4e8 = (HUDBuy **)(*(int *)(this + 0x6a0) - *(int *)(this + 0x69c) >> 2);
+      ppuStack_4e8 = (undefined1 **)(this->field_6a0 - this->field_69c >> 2);
     }
     iStack_504 = 4;
-    ppHStack_508 = (HUDBuy **)&ppHStack_4e8;
+    pppuStack_508 = &ppuStack_4e8;
     iStack_50c = 0x920ad8;
     (**(code **)(*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)ppHStack_4f0) {
+    if (0 < (int)ppuStack_4f0) {
       do {
         iStack_50c = param_3;
-        pHStack_510 = (HUDBuy *)param_2;
+        ppuStack_510 = param_2;
         uStack_514 = 0x920af0;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)ppHStack_4f0);
+      } while (iVar1 < (int)ppuStack_4f0);
     }
     iStack_50c = 8;
-    pHStack_510 = this + 0x6b0;
+    ppuStack_510 = (undefined1 **)&this->field_0x6b0;
     uStack_514 = 0x920b0b;
     (**(code **)(*param_2 + 0x1c))();
     uStack_514 = 8;
-    pHStack_518 = this + 0x6b8;
+    puStack_518 = &this->field_0x6b8;
     uStack_51c = 0x920b1d;
     (**(code **)(*param_2 + 0x1c))();
     uStack_51c = 8;
-    pHStack_520 = this + 0x6c0;
+    puStack_520 = &this->field_0x6c0;
     uStack_524 = 0x920b2f;
     (**(code **)(*param_2 + 0x1c))();
     uStack_524 = 4;
-    pHStack_528 = this + 0x6c8;
+    puStack_528 = &this->field_0x6c8;
     uStack_52c = 0x920b41;
     (**(code **)(*param_2 + 0x1c))();
     uStack_52c = 4;
-    pHStack_530 = this + 0x6cc;
+    puStack_530 = &this->field_0x6cc;
     uStack_534 = 0x920b53;
     (**(code **)(*param_2 + 0x1c))();
     uStack_534 = 8;
-    pHStack_538 = this + 0x6e8;
+    puStack_538 = &this->field_0x6e8;
     uStack_53c = 0x920b65;
     (**(code **)(*param_2 + 0x1c))();
     uStack_53c = 4;
-    pHStack_540 = this + 0x6f0;
+    puStack_540 = &this->field_0x6f0;
     uStack_544 = 0x920b77;
     (**(code **)(*param_2 + 0x1c))();
     uStack_544 = 4;
-    pHStack_548 = this + 0x6f4;
+    puStack_548 = &this->field_0x6f4;
     uStack_54c = 0x920b89;
     (**(code **)(*param_2 + 0x1c))();
     uStack_54c = 8;
-    pHStack_550 = this + 0x6f8;
+    puStack_550 = &this->field_0x6f8;
     uStack_554 = 0x920b9b;
     (**(code **)(*param_2 + 0x1c))();
     uStack_554 = 4;
-    pHStack_558 = this + 0x700;
+    puStack_558 = &this->field_0x700;
     uStack_55c = 0x920bad;
     (**(code **)(*param_2 + 0x1c))();
     uStack_55c = 4;
-    pHStack_560 = this + 0x704;
+    puStack_560 = &this->field_0x704;
     uStack_564 = 0x920bbf;
     (**(code **)(*param_2 + 0x1c))();
     uStack_564 = 8;
-    pHStack_568 = this + 0x708;
+    puStack_568 = &this->field_0x708;
     uStack_56c = 0x920bd1;
     (**(code **)(*param_2 + 0x1c))();
     uStack_56c = 4;
-    pHStack_570 = this + 0x710;
+    puStack_570 = &this->field_0x710;
     uStack_574 = 0x920be3;
     (**(code **)(*param_2 + 0x1c))();
     uStack_574 = 4;
-    pHStack_578 = this + 0x714;
+    puStack_578 = &this->field_0x714;
     uStack_57c = 0x920bf5;
     (**(code **)(*param_2 + 0x1c))();
     uStack_57c = 8;
-    pHStack_580 = this + 0x718;
+    puStack_580 = &this->field_0x718;
     uStack_584 = 0x920c07;
     (**(code **)(*param_2 + 0x1c))();
     uStack_584 = 4;
-    pHStack_588 = this + 0x720;
+    puStack_588 = &this->field_0x720;
     uStack_58c = 0x920c19;
     (**(code **)(*param_2 + 0x1c))();
     uStack_58c = 4;
-    pHStack_590 = this + 0x724;
+    puStack_590 = &this->field_0x724;
     uStack_594 = 0x920c2b;
     (**(code **)(*param_2 + 0x1c))();
     uStack_594 = 8;
-    pHStack_598 = this + 0x728;
+    puStack_598 = &this->field_0x728;
     uStack_59c = 0x920c3d;
     (**(code **)(*param_2 + 0x1c))();
     uStack_59c = 4;
-    pHStack_5a0 = this + 0x730;
+    puStack_5a0 = &this->field_0x730;
     uStack_5a4 = 0x920c4f;
     (**(code **)(*param_2 + 0x1c))();
     uStack_5a4 = 4;
-    pHStack_5a8 = this + 0x734;
+    puStack_5a8 = &this->field_0x734;
     uStack_5ac = 0x920c61;
     (**(code **)(*param_2 + 0x1c))();
     uStack_5ac = 8;
-    pHStack_5b0 = this + 0x738;
+    puStack_5b0 = &this->field_0x738;
     uStack_5b4 = 0x920c73;
     (**(code **)(*param_2 + 0x1c))();
     uStack_5b4 = 4;
-    pHStack_5b8 = this + 0x740;
+    puStack_5b8 = &this->field_0x740;
     uStack_5bc = 0x920c85;
     (**(code **)(*param_2 + 0x1c))();
     uStack_5bc = 4;
-    pHStack_5c0 = this + 0x744;
+    puStack_5c0 = &this->field_0x744;
     uStack_5c4 = 0x920c97;
     (**(code **)(*param_2 + 0x1c))();
     uStack_5c4 = 8;
-    pHStack_5c8 = this + 0x748;
+    puStack_5c8 = &this->field_0x748;
     uStack_5cc = 0x920ca9;
     (**(code **)(*param_2 + 0x1c))();
     uStack_5cc = 8;
-    pHStack_5d0 = this + 0x750;
+    puStack_5d0 = &this->field_0x750;
     uStack_5d4 = 0x920cbb;
     (**(code **)(*param_2 + 0x1c))();
     uStack_5d4 = 8;
-    pHStack_5d8 = this + 0x758;
+    puStack_5d8 = &this->field_0x758;
     uStack_5dc = 0x920ccd;
     (**(code **)(*param_2 + 0x1c))();
     uStack_5dc = 8;
-    pHStack_5e0 = this + 0x760;
+    puStack_5e0 = &this->field_0x760;
     uStack_5e4 = 0x920cdf;
     (**(code **)(*param_2 + 0x1c))();
-    if (*(int *)(this + 0x6d4) == 0) {
-      pHStack_5c8 = (HUDBuy *)0x0;
+    if (this->field_6d4 == 0) {
+      puStack_5c8 = (undefined1 *)0x0;
     }
     else {
-      pHStack_5c8 = (HUDBuy *)(*(int *)(this + 0x6d8) - *(int *)(this + 0x6d4) >> 2);
+      puStack_5c8 = (undefined1 *)(this->field_6d8 - this->field_6d4 >> 2);
     }
     uStack_5e4 = 4;
-    ppHStack_5e8 = &pHStack_5c8;
+    ppuStack_5e8 = &puStack_5c8;
     iStack_5ec = 0x920d0e;
     (**(code **)(*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)pHStack_5d0) {
+    if (0 < (int)puStack_5d0) {
       do {
         iStack_5ec = param_3;
-        pHStack_5f0 = (HUDBuy *)param_2;
+        ppuStack_5f0 = param_2;
         uStack_5f4 = 0x920d26;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_5d0);
+      } while (iVar1 < (int)puStack_5d0);
     }
     iStack_5ec = 4;
-    pHStack_5f0 = this + 0x768;
+    ppuStack_5f0 = (undefined1 **)&this->field_0x768;
     uStack_5f4 = 0x920d41;
     (**(code **)(*param_2 + 0x1c))();
     uStack_5f4 = 4;
-    pHStack_5f8 = this + 0x76c;
+    puStack_5f8 = &this->field_0x76c;
     uStack_5fc = 0x920d53;
     (**(code **)(*param_2 + 0x1c))();
     uStack_5fc = 4;
-    pHStack_600 = this + 0x770;
+    puStack_600 = &this->field_0x770;
     uStack_604 = 0x920d65;
     (**(code **)(*param_2 + 0x1c))();
     uStack_604 = 8;
-    pHStack_608 = this + 0x774;
+    puStack_608 = &this->field_0x774;
     uStack_60c = 0x920d77;
     (**(code **)(*param_2 + 0x1c))();
     uStack_60c = 8;
-    pHStack_610 = this + 0x77c;
+    puStack_610 = &this->field_0x77c;
     uStack_614 = 0x920d89;
     (**(code **)(*param_2 + 0x1c))();
     uStack_614 = 4;
-    pHStack_618 = this + 0x784;
+    puStack_618 = &this->field_0x784;
     uStack_61c = 0x920d9b;
     (**(code **)(*param_2 + 0x1c))();
     uStack_61c = 4;
-    pHStack_620 = this + 0x788;
+    puStack_620 = &this->field_0x788;
     uStack_624 = 0x920dad;
     (**(code **)(*param_2 + 0x1c))();
     uStack_624 = 8;
-    pHStack_628 = this + 0x78c;
+    puStack_628 = &this->field_0x78c;
     uStack_62c = 0x920dbf;
     (**(code **)(*param_2 + 0x1c))();
     uStack_62c = 8;
-    pHStack_630 = this + 0x794;
+    puStack_630 = &this->field_0x794;
     uStack_634 = 0x920dd1;
     (**(code **)(*param_2 + 0x1c))();
     uStack_634 = 8;
-    pHStack_638 = this + 0x79c;
+    puStack_638 = &this->field_0x79c;
     uStack_63c = 0x920de3;
     (**(code **)(*param_2 + 0x1c))();
     uStack_63c = 8;
-    pHStack_640 = this + 0x7a4;
+    puStack_640 = &this->field_0x7a4;
     uStack_644 = 0x920df5;
     (**(code **)(*param_2 + 0x1c))();
     uStack_644 = 8;
-    pHStack_648 = this + 0x7ac;
+    puStack_648 = &this->field_0x7ac;
     uStack_64c = 0x920e07;
     (**(code **)(*param_2 + 0x1c))();
-    if (*(int *)(this + 0x7b8) == 0) {
-      pHStack_630 = (HUDBuy *)0x0;
+    if (this->field_7b8 == 0) {
+      puStack_630 = (undefined1 *)0x0;
     }
     else {
-      pHStack_630 = (HUDBuy *)(*(int *)(this + 0x7bc) - *(int *)(this + 0x7b8) >> 2);
+      puStack_630 = (undefined1 *)(this->field_7bc - this->field_7b8 >> 2);
     }
     uStack_64c = 4;
-    ppHStack_650 = &pHStack_630;
+    ppuStack_650 = &puStack_630;
     iStack_654 = 0x920e36;
     (**(code **)(*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)pHStack_638) {
+    if (0 < (int)puStack_638) {
       do {
         iStack_654 = param_3;
-        pHStack_658 = (HUDBuy *)param_2;
+        ppuStack_658 = param_2;
         uStack_65c = 0x920e50;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_638);
+      } while (iVar1 < (int)puStack_638);
     }
     iStack_654 = 4;
-    pHStack_658 = this + 0x7cc;
+    ppuStack_658 = (undefined1 **)&this->field_0x7cc;
     uStack_65c = 0x920e6b;
     (**(code **)(*param_2 + 0x1c))();
     uStack_65c = 4;
-    pHStack_660 = this + 2000;
+    puStack_660 = &this->field_0x7d0;
     uStack_664 = 0x920e7d;
     (**(code **)(*param_2 + 0x1c))();
     uStack_664 = 8;
-    pHStack_668 = this + 0x7d4;
+    puStack_668 = &this->field_0x7d4;
     uStack_66c = 0x920e8f;
     (**(code **)(*param_2 + 0x1c))();
     uStack_66c = 8;
-    pHStack_670 = this + 0x7dc;
+    puStack_670 = &this->field_0x7dc;
     uStack_674 = 0x920ea1;
     (**(code **)(*param_2 + 0x1c))();
     uStack_674 = 8;
-    pHStack_678 = this + 0x7e4;
+    puStack_678 = &this->field_0x7e4;
     uStack_67c = 0x920eb3;
     (**(code **)(*param_2 + 0x1c))();
     uStack_67c = 8;
-    pHStack_680 = this + 0x7ec;
+    puStack_680 = &this->field_0x7ec;
     uStack_684 = 0x920ec5;
     (**(code **)(*param_2 + 0x1c))();
     uStack_684 = 8;
-    pHStack_688 = this + 0x7f4;
+    puStack_688 = &this->field_0x7f4;
     uStack_68c = 0x920ed7;
     (**(code **)(*param_2 + 0x1c))();
     uStack_68c = 8;
-    pHStack_690 = this + 0x7fc;
+    puStack_690 = &this->field_0x7fc;
     uStack_694 = 0x920ee9;
     (**(code **)(*param_2 + 0x1c))();
     uStack_694 = 4;
-    pHStack_698 = this + 0x804;
+    puStack_698 = &this->field_0x804;
     uStack_69c = 0x920efb;
     (**(code **)(*param_2 + 0x1c))();
     uStack_69c = 8;
-    pHStack_6a0 = this + 0x808;
+    puStack_6a0 = &this->field_0x808;
     uStack_6a4 = 0x920f0d;
     (**(code **)(*param_2 + 0x1c))();
     uStack_6a4 = 8;
-    pHStack_6a8 = this + 0x810;
+    puStack_6a8 = &this->field_0x810;
     uStack_6ac = 0x920f1f;
     (**(code **)(*param_2 + 0x1c))();
     uStack_6ac = 8;
-    pHStack_6b0 = this + 0x818;
+    puStack_6b0 = &this->field_0x818;
     uStack_6b4 = 0x920f31;
     (**(code **)(*param_2 + 0x1c))();
     uStack_6b4 = 8;
-    pHStack_6b8 = this + 0x820;
+    puStack_6b8 = &this->field_0x820;
     uStack_6bc = 0x920f43;
     (**(code **)(*param_2 + 0x1c))();
     uStack_6bc = 8;
-    pHStack_6c0 = this + 0x828;
+    puStack_6c0 = &this->field_0x828;
     uStack_6c4 = 0x920f55;
     (**(code **)(*param_2 + 0x1c))();
     uStack_6c4 = 8;
-    pHStack_6c8 = this + 0x830;
+    puStack_6c8 = &this->field_0x830;
     uStack_6cc = 0x920f67;
     (**(code **)(*param_2 + 0x1c))();
-    if (*(int *)(this + 0x83c) == 0) {
-      pHStack_6b0 = (HUDBuy *)0x0;
+    if (this->field_83c == 0) {
+      puStack_6b0 = (undefined1 *)0x0;
     }
     else {
-      pHStack_6b0 = (HUDBuy *)(*(int *)(this + 0x840) - *(int *)(this + 0x83c) >> 2);
+      puStack_6b0 = (undefined1 *)(this->field_840 - this->field_83c >> 2);
     }
     uStack_6cc = 4;
-    ppHStack_6d0 = &pHStack_6b0;
+    ppuStack_6d0 = &puStack_6b0;
     iStack_6d4 = 0x920f96;
     (**(code **)(*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)pHStack_6b8) {
+    if (0 < (int)puStack_6b8) {
       do {
         iStack_6d4 = param_3;
-        ppHStack_6d8 = param_2;
+        ppuStack_6d8 = param_2;
         iStack_6dc = 0x920fb0;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_6b8);
+      } while (iVar1 < (int)puStack_6b8);
     }
-    if (*(int *)(this + 0x854) == 0) {
-      pHStack_6b8 = (HUDBuy *)0x0;
+    if (this->field_854 == 0) {
+      puStack_6b8 = (undefined1 *)0x0;
     }
     else {
-      pHStack_6b8 = (HUDBuy *)(*(int *)(this + 0x858) - *(int *)(this + 0x854) >> 2);
+      puStack_6b8 = (undefined1 *)(this->field_858 - this->field_854 >> 2);
     }
     iStack_6d4 = 4;
-    ppHStack_6d8 = &pHStack_6b8;
+    ppuStack_6d8 = &puStack_6b8;
     iStack_6dc = 0x920fe8;
     (**(code **)(*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)pHStack_6c0) {
+    if (0 < (int)puStack_6c0) {
       do {
         iStack_6dc = param_3;
-        ppHStack_6e0 = param_2;
+        ppuStack_6e0 = param_2;
         iStack_6e4 = 0x921000;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_6c0);
+      } while (iVar1 < (int)puStack_6c0);
     }
-    if (*(int *)(this + 0x86c) == 0) {
-      pHStack_6c0 = (HUDBuy *)0x0;
+    if (this->field_86c == 0) {
+      puStack_6c0 = (undefined1 *)0x0;
     }
     else {
-      pHStack_6c0 = (HUDBuy *)(*(int *)(this + 0x870) - *(int *)(this + 0x86c) >> 2);
+      puStack_6c0 = (undefined1 *)(this->field_870 - this->field_86c >> 2);
     }
     iStack_6dc = 4;
-    ppHStack_6e0 = &pHStack_6c0;
+    ppuStack_6e0 = &puStack_6c0;
     iStack_6e4 = 0x921038;
     (**(code **)(*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)pHStack_6c8) {
+    if (0 < (int)puStack_6c8) {
       do {
         iStack_6e4 = param_3;
-        ppHStack_6e8 = param_2;
+        ppuStack_6e8 = param_2;
         iStack_6ec = 0x921050;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_6c8);
+      } while (iVar1 < (int)puStack_6c8);
     }
-    if (*(int *)(this + 0x884) == 0) {
-      pHStack_6c8 = (HUDBuy *)0x0;
+    if (this->field_884 == 0) {
+      puStack_6c8 = (undefined1 *)0x0;
     }
     else {
-      pHStack_6c8 = (HUDBuy *)(*(int *)(this + 0x888) - *(int *)(this + 0x884) >> 2);
+      puStack_6c8 = (undefined1 *)(this->field_888 - this->field_884 >> 2);
     }
     iStack_6e4 = 4;
-    ppHStack_6e8 = &pHStack_6c8;
+    ppuStack_6e8 = &puStack_6c8;
     iStack_6ec = 0x921088;
     (**(code **)(*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)ppHStack_6d0) {
+    if (0 < (int)ppuStack_6d0) {
       do {
         iStack_6ec = param_3;
-        ppHStack_6f0 = param_2;
+        pppuStack_6f0 = (undefined1 ***)param_2;
         iStack_6f4 = 0x9210a0;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)ppHStack_6d0);
+      } while (iVar1 < (int)ppuStack_6d0);
     }
-    if (*(int *)(this + 0x89c) == 0) {
-      ppHStack_6d0 = (HUDBuy **)0x0;
+    if (this->field_89c == 0) {
+      ppuStack_6d0 = (undefined1 **)0x0;
     }
     else {
-      ppHStack_6d0 = (HUDBuy **)(*(int *)(this + 0x8a0) - *(int *)(this + 0x89c) >> 2);
+      ppuStack_6d0 = (undefined1 **)(this->field_8a0 - this->field_89c >> 2);
     }
     iStack_6ec = 4;
-    ppHStack_6f0 = (HUDBuy **)&ppHStack_6d0;
+    pppuStack_6f0 = &ppuStack_6d0;
     iStack_6f4 = 0x9210d8;
     (**(code **)(*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)ppHStack_6d8) {
+    if (0 < (int)ppuStack_6d8) {
       do {
         iStack_6f4 = param_3;
-        ppHStack_6f8 = param_2;
+        pppuStack_6f8 = (undefined1 ***)param_2;
         iStack_6fc = 0x9210f0;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)ppHStack_6d8);
+      } while (iVar1 < (int)ppuStack_6d8);
     }
-    if (*(int *)(this + 0x8b4) == 0) {
-      ppHStack_6d8 = (HUDBuy **)0x0;
+    if (this->field_8b4 == 0) {
+      ppuStack_6d8 = (undefined1 **)0x0;
     }
     else {
-      ppHStack_6d8 = (HUDBuy **)(*(int *)(this + 0x8b8) - *(int *)(this + 0x8b4) >> 2);
+      ppuStack_6d8 = (undefined1 **)(this->field_8b8 - this->field_8b4 >> 2);
     }
     iStack_6f4 = 4;
-    ppHStack_6f8 = (HUDBuy **)&ppHStack_6d8;
+    pppuStack_6f8 = &ppuStack_6d8;
     iStack_6fc = 0x921128;
     (**(code **)(*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)ppHStack_6e0) {
+    if (0 < (int)ppuStack_6e0) {
       do {
         iStack_6fc = param_3;
-        pHStack_700 = (HUDBuy *)param_2;
+        ppuStack_700 = param_2;
         uStack_704 = 0x921140;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)ppHStack_6e0);
+      } while (iVar1 < (int)ppuStack_6e0);
     }
     iStack_6fc = 8;
-    pHStack_700 = this + 0x8c8;
+    ppuStack_700 = (undefined1 **)&this->field_0x8c8;
     uStack_704 = 0x92115b;
     (**(code **)(*param_2 + 0x1c))();
     uStack_704 = 8;
-    pHStack_708 = this + 0x8d0;
+    puStack_708 = &this->field_0x8d0;
     uStack_70c = 0x92116d;
     (**(code **)(*param_2 + 0x1c))();
     uStack_70c = 8;
-    pHStack_710 = this + 0x8d8;
+    puStack_710 = &this->field_0x8d8;
     uStack_714 = 0x92117f;
     (**(code **)(*param_2 + 0x1c))();
     uStack_714 = 4;
-    pHStack_718 = this + 0x8e0;
+    puStack_718 = &this->field_0x8e0;
     uStack_71c = 0x921191;
     (**(code **)(*param_2 + 0x1c))();
     uStack_71c = 4;
-    pHStack_720 = this + 0x8e4;
+    puStack_720 = &this->field_0x8e4;
     uStack_724 = 0x9211a3;
     (**(code **)(*param_2 + 0x1c))();
     uStack_724 = 8;
-    pHStack_728 = this + 0x900;
+    puStack_728 = &this->field_0x900;
     uStack_72c = 0x9211b5;
     (**(code **)(*param_2 + 0x1c))();
     uStack_72c = 4;
-    pHStack_730 = this + 0x908;
+    puStack_730 = &this->field_0x908;
     uStack_734 = 0x9211c7;
     (**(code **)(*param_2 + 0x1c))();
     uStack_734 = 4;
-    pHStack_738 = this + 0x90c;
+    puStack_738 = &this->field_0x90c;
     uStack_73c = 0x9211d9;
     (**(code **)(*param_2 + 0x1c))();
     uStack_73c = 8;
-    pHStack_740 = this + 0x910;
+    puStack_740 = &this->field_0x910;
     uStack_744 = 0x9211eb;
     (**(code **)(*param_2 + 0x1c))();
     uStack_744 = 4;
-    pHStack_748 = this + 0x918;
+    puStack_748 = &this->field_0x918;
     uStack_74c = 0x9211fd;
     (**(code **)(*param_2 + 0x1c))();
     uStack_74c = 4;
-    pHStack_750 = this + 0x91c;
+    puStack_750 = &this->field_0x91c;
     uStack_754 = 0x92120f;
     (**(code **)(*param_2 + 0x1c))();
     uStack_754 = 8;
-    pHStack_758 = this + 0x920;
+    puStack_758 = &this->field_0x920;
     uStack_75c = 0x921221;
     (**(code **)(*param_2 + 0x1c))();
     uStack_75c = 4;
-    pHStack_760 = this + 0x928;
+    puStack_760 = &this->field_0x928;
     uStack_764 = 0x921233;
     (**(code **)(*param_2 + 0x1c))();
     uStack_764 = 4;
-    pHStack_768 = this + 0x92c;
+    puStack_768 = &this->field_0x92c;
     uStack_76c = 0x921245;
     (**(code **)(*param_2 + 0x1c))();
     uStack_76c = 8;
-    pHStack_770 = this + 0x930;
+    puStack_770 = &this->field_0x930;
     uStack_774 = 0x921257;
     (**(code **)(*param_2 + 0x1c))();
     uStack_774 = 4;
-    pHStack_778 = this + 0x938;
+    puStack_778 = &this->field_0x938;
     uStack_77c = 0x921269;
     (**(code **)(*param_2 + 0x1c))();
     uStack_77c = 4;
-    pHStack_780 = this + 0x93c;
+    puStack_780 = &this->field_0x93c;
     uStack_784 = 0x92127b;
     (**(code **)(*param_2 + 0x1c))();
     uStack_784 = 8;
-    pHStack_788 = this + 0x940;
+    puStack_788 = &this->field_0x940;
     uStack_78c = 0x92128d;
     (**(code **)(*param_2 + 0x1c))();
     uStack_78c = 4;
-    pHStack_790 = this + 0x948;
+    puStack_790 = &this->field_0x948;
     uStack_794 = 0x92129f;
     (**(code **)(*param_2 + 0x1c))();
     uStack_794 = 4;
-    pHStack_798 = this + 0x94c;
+    puStack_798 = &this->field_0x94c;
     uStack_79c = 0x9212b1;
     (**(code **)(*param_2 + 0x1c))();
     uStack_79c = 8;
-    pHStack_7a0 = this + 0x950;
+    puStack_7a0 = &this->field_0x950;
     uStack_7a4 = 0x9212c3;
     (**(code **)(*param_2 + 0x1c))();
     uStack_7a4 = 4;
-    pHStack_7a8 = this + 0x958;
+    puStack_7a8 = &this->field_0x958;
     uStack_7ac = 0x9212d5;
     (**(code **)(*param_2 + 0x1c))();
     uStack_7ac = 4;
-    pHStack_7b0 = this + 0x95c;
+    puStack_7b0 = &this->field_0x95c;
     uStack_7b4 = 0x9212e7;
     (**(code **)(*param_2 + 0x1c))();
     uStack_7b4 = 8;
-    pHStack_7b8 = this + 0x960;
+    puStack_7b8 = &this->field_0x960;
     uStack_7bc = 0x9212f9;
     (**(code **)(*param_2 + 0x1c))();
     uStack_7bc = 8;
-    pHStack_7c0 = this + 0x968;
+    puStack_7c0 = &this->field_0x968;
     uStack_7c4 = 0x92130b;
     (**(code **)(*param_2 + 0x1c))();
     uStack_7c4 = 8;
-    pHStack_7c8 = this + 0x970;
+    puStack_7c8 = &this->field_0x970;
     uStack_7cc = 0x92131d;
     (**(code **)(*param_2 + 0x1c))();
     uStack_7cc = 8;
-    pHStack_7d0 = this + 0x978;
+    puStack_7d0 = &this->field_0x978;
     uStack_7d4 = 0x92132f;
     (**(code **)(*param_2 + 0x1c))();
-    if (*(int *)(this + 0x8ec) == 0) {
-      pHStack_7b8 = (HUDBuy *)0x0;
+    if (this->field_8ec == 0) {
+      puStack_7b8 = (undefined1 *)0x0;
     }
     else {
-      pHStack_7b8 = (HUDBuy *)(*(int *)(this + 0x8f0) - *(int *)(this + 0x8ec) >> 2);
+      puStack_7b8 = (undefined1 *)(this->field_8f0 - this->field_8ec >> 2);
     }
     uStack_7d4 = 4;
-    ppHStack_7d8 = &pHStack_7b8;
+    ppuStack_7d8 = &puStack_7b8;
     iStack_7dc = 0x92135e;
     (**(code **)(*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)pHStack_7c0) {
+    if (0 < (int)puStack_7c0) {
       do {
         iStack_7dc = param_3;
-        pHStack_7e0 = (HUDBuy *)param_2;
+        ppuStack_7e0 = param_2;
         uStack_7e4 = 0x921376;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_7c0);
+      } while (iVar1 < (int)puStack_7c0);
     }
     iStack_7dc = 4;
-    pHStack_7e0 = this + 0x980;
+    ppuStack_7e0 = (undefined1 **)&this->field_0x980;
     uStack_7e4 = 0x921391;
     (**(code **)(*param_2 + 0x1c))();
     uStack_7e4 = 4;
-    pHStack_7e8 = this + 0x984;
+    puStack_7e8 = &this->field_0x984;
     uStack_7ec = 0x9213a3;
     (**(code **)(*param_2 + 0x1c))();
     uStack_7ec = 4;
-    pHStack_7f0 = this + 0x988;
+    puStack_7f0 = &this->field_0x988;
     uStack_7f4 = 0x9213b5;
     (**(code **)(*param_2 + 0x1c))();
     uStack_7f4 = 8;
-    pHStack_7f8 = this + 0x98c;
+    puStack_7f8 = &this->field_0x98c;
     uStack_7fc = 0x9213c7;
     (**(code **)(*param_2 + 0x1c))();
     uStack_7fc = 8;
-    pHStack_800 = this + 0x994;
+    puStack_800 = &this->field_0x994;
     uStack_804 = 0x9213d9;
     (**(code **)(*param_2 + 0x1c))();
     uStack_804 = 4;
-    pHStack_808 = this + 0x99c;
+    puStack_808 = &this->field_0x99c;
     uStack_80c = 0x9213eb;
     (**(code **)(*param_2 + 0x1c))();
     uStack_80c = 8;
-    pHStack_810 = this + 0x9a0;
+    puStack_810 = &this->field_0x9a0;
     uStack_814 = 0x9213fd;
     (**(code **)(*param_2 + 0x1c))();
     uStack_814 = 8;
-    pHStack_818 = this + 0x9a8;
+    puStack_818 = &this->field_0x9a8;
     uStack_81c = 0x92140f;
     (**(code **)(*param_2 + 0x1c))();
     uStack_81c = 8;
-    pHStack_820 = this + 0x9b0;
+    puStack_820 = &this->field_0x9b0;
     uStack_824 = 0x921421;
     (**(code **)(*param_2 + 0x1c))();
     uStack_824 = 8;
-    pHStack_828 = this + 0x9b8;
+    puStack_828 = &this->field_0x9b8;
     uStack_82c = 0x921433;
     (**(code **)(*param_2 + 0x1c))();
     uStack_82c = 8;
-    pHStack_830 = this + 0x9c0;
+    puStack_830 = &this->field_0x9c0;
     uStack_834 = 0x921445;
     (**(code **)(*param_2 + 0x1c))();
-    if (*(int *)(this + 0x9cc) == 0) {
-      pHStack_818 = (HUDBuy *)0x0;
+    if (this->field_9cc == 0) {
+      puStack_818 = (undefined1 *)0x0;
     }
     else {
-      pHStack_818 = (HUDBuy *)(*(int *)(this + 0x9d0) - *(int *)(this + 0x9cc) >> 2);
+      puStack_818 = (undefined1 *)(this->field_9d0 - this->field_9cc >> 2);
     }
     uStack_834 = 4;
-    ppHStack_838 = &pHStack_818;
+    ppuStack_838 = &puStack_818;
     iStack_83c = 0x921474;
     (**(code **)(*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)pHStack_820) {
+    if (0 < (int)puStack_820) {
       do {
         iStack_83c = param_3;
-        pHStack_840 = (HUDBuy *)param_2;
+        ppuStack_840 = param_2;
         uStack_844 = 0x921490;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_820);
+      } while (iVar1 < (int)puStack_820);
     }
     iStack_83c = 4;
-    pHStack_840 = this + 0x9e0;
+    ppuStack_840 = (undefined1 **)&this->field_0x9e0;
     uStack_844 = 0x9214ab;
     (**(code **)(*param_2 + 0x1c))();
     uStack_844 = 4;
-    pHStack_848 = this + 0x9e4;
+    puStack_848 = &this->field_0x9e4;
     uStack_84c = 0x9214bd;
     (**(code **)(*param_2 + 0x1c))();
     uStack_84c = 8;
-    pHStack_850 = this + 0x9e8;
+    puStack_850 = &this->field_0x9e8;
     uStack_854 = 0x9214cf;
     (**(code **)(*param_2 + 0x1c))();
     uStack_854 = 8;
-    pHStack_858 = this + 0x9f0;
+    puStack_858 = &this->field_0x9f0;
     uStack_85c = 0x9214e1;
     (**(code **)(*param_2 + 0x1c))();
     uStack_85c = 8;
-    pHStack_860 = this + 0x9f8;
+    puStack_860 = &this->field_0x9f8;
     uStack_864 = 0x9214f3;
     (**(code **)(*param_2 + 0x1c))();
     uStack_864 = 8;
-    pHStack_868 = this + 0xa00;
+    puStack_868 = &this->field_0xa00;
     uStack_86c = 0x921505;
     (**(code **)(*param_2 + 0x1c))();
     uStack_86c = 8;
-    pHStack_870 = this + 0xa08;
+    puStack_870 = &this->field_0xa08;
     uStack_874 = 0x921517;
     (**(code **)(*param_2 + 0x1c))();
     uStack_874 = 8;
-    pHStack_878 = this + 0xa10;
+    puStack_878 = &this->field_0xa10;
     uStack_87c = 0x921529;
     (**(code **)(*param_2 + 0x1c))();
     uStack_87c = 4;
-    pHStack_880 = this + 0xa18;
+    puStack_880 = &this->field_0xa18;
     uStack_884 = 0x92153b;
     (**(code **)(*param_2 + 0x1c))();
     uStack_884 = 8;
-    pHStack_888 = this + 0xa1c;
+    puStack_888 = &this->field_0xa1c;
     uStack_88c = 0x92154d;
     (**(code **)(*param_2 + 0x1c))();
     uStack_88c = 8;
-    pHStack_890 = this + 0xa24;
+    puStack_890 = &this->field_0xa24;
     uStack_894 = 0x92155f;
     (**(code **)(*param_2 + 0x1c))();
     uStack_894 = 8;
-    pHStack_898 = this + 0xa2c;
+    puStack_898 = &this->field_0xa2c;
     uStack_89c = 0x921571;
     (**(code **)(*param_2 + 0x1c))();
     uStack_89c = 8;
-    pHStack_8a0 = this + 0xa34;
+    puStack_8a0 = &this->field_0xa34;
     uStack_8a4 = 0x921583;
     (**(code **)(*param_2 + 0x1c))();
     uStack_8a4 = 8;
-    pHStack_8a8 = this + 0xa3c;
+    puStack_8a8 = &this->field_0xa3c;
     uStack_8ac = 0x921595;
     (**(code **)(*param_2 + 0x1c))();
     uStack_8ac = 8;
-    pHStack_8b0 = this + 0xa44;
+    puStack_8b0 = &this->field_0xa44;
     uStack_8b4 = 0x9215a7;
     (**(code **)(*param_2 + 0x1c))();
-    if (*(int *)(this + 0xa50) == 0) {
-      pHStack_898 = (HUDBuy *)0x0;
+    if (this->field_a50 == 0) {
+      puStack_898 = (undefined1 *)0x0;
     }
     else {
-      pHStack_898 = (HUDBuy *)(*(int *)(this + 0xa54) - *(int *)(this + 0xa50) >> 2);
+      puStack_898 = (undefined1 *)(this->field_a54 - this->field_a50 >> 2);
     }
     uStack_8b4 = 4;
-    ppHStack_8b8 = &pHStack_898;
+    ppuStack_8b8 = &puStack_898;
     iStack_8bc = 0x9215d6;
     (**(code **)(*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)pHStack_8a0) {
+    if (0 < (int)puStack_8a0) {
       do {
         iStack_8bc = param_3;
-        ppHStack_8c0 = param_2;
+        ppuStack_8c0 = param_2;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_8a0);
+      } while (iVar1 < (int)puStack_8a0);
     }
-    if (*(int *)(this + 0xa68) == 0) {
-      pHStack_8a0 = (HUDBuy *)0x0;
+    if (this->field_a68 == 0) {
+      puStack_8a0 = (undefined1 *)0x0;
     }
     else {
-      pHStack_8a0 = (HUDBuy *)(*(int *)(this + 0xa6c) - *(int *)(this + 0xa68) >> 2);
+      puStack_8a0 = (undefined1 *)(this->field_a6c - this->field_a68 >> 2);
     }
     iStack_8bc = 4;
-    ppHStack_8c0 = &pHStack_8a0;
+    ppuStack_8c0 = &puStack_8a0;
     (**(code **)(*param_2 + 0x1c))();
     iVar1 = 0;
-    if (0 < (int)pHStack_8a8) {
+    if (0 < (int)puStack_8a8) {
       do {
         Serialize_WriteRange(param_2,param_3);
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_8a8);
+      } while (iVar1 < (int)puStack_8a8);
     }
-    if (*(int *)(this + 0xa80) == 0) {
-      pHStack_8a8 = (HUDBuy *)0x0;
+    if (this->field_a80 == 0) {
+      puStack_8a8 = (undefined1 *)0x0;
     }
     else {
-      pHStack_8a8 = (HUDBuy *)(*(int *)(this + 0xa84) - *(int *)(this + 0xa80) >> 2);
+      puStack_8a8 = (undefined1 *)(this->field_a84 - this->field_a80 >> 2);
     }
-    ppHVar2 = &pHStack_8a8;
-    (**(code **)(*param_2 + 0x1c))(ppHVar2,4);
+    ppuVar2 = &puStack_8a8;
+    (**(code **)(*param_2 + 0x1c))(ppuVar2,4);
     iVar1 = 0;
-    if (0 < (int)pHStack_8b0) {
+    if (0 < (int)puStack_8b0) {
       do {
         Serialize_WriteRange(param_2,param_3);
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_8b0);
+      } while (iVar1 < (int)puStack_8b0);
     }
-    if (*(int *)(this + 0xa98) == 0) {
-      pHStack_8b0 = (HUDBuy *)0x0;
+    if (this->field_a98 == 0) {
+      puStack_8b0 = (undefined1 *)0x0;
     }
     else {
-      pHStack_8b0 = (HUDBuy *)(*(int *)(this + 0xa9c) - *(int *)(this + 0xa98) >> 2);
+      puStack_8b0 = (undefined1 *)(this->field_a9c - this->field_a98 >> 2);
     }
-    (**(code **)(*param_2 + 0x1c))(&pHStack_8b0,4);
+    (**(code **)(*param_2 + 0x1c))(&puStack_8b0,4);
     iVar1 = 0;
-    if (0 < (int)ppHStack_8b8) {
+    if (0 < (int)ppuStack_8b8) {
       do {
         Serialize_WriteRange(param_2,param_3);
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)ppHStack_8b8);
+      } while (iVar1 < (int)ppuStack_8b8);
     }
-    if (*(int *)(this + 0xab0) == 0) {
-      ppHStack_8b8 = (HUDBuy **)0x0;
+    if (this->field_ab0 == 0) {
+      ppuStack_8b8 = (undefined1 **)0x0;
     }
     else {
-      ppHStack_8b8 = (HUDBuy **)(*(int *)(this + 0xab4) - *(int *)(this + 0xab0) >> 2);
+      ppuStack_8b8 = (undefined1 **)(this->field_ab4 - this->field_ab0 >> 2);
     }
-    (**(code **)(*param_2 + 0x1c))(&ppHStack_8b8,4);
+    (**(code **)(*param_2 + 0x1c))(&ppuStack_8b8,4);
     iVar1 = 0;
-    if (0 < (int)ppHStack_8c0) {
+    if (0 < (int)ppuStack_8c0) {
       do {
         Serialize_WriteRange(param_2,param_3);
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)ppHStack_8c0);
+      } while (iVar1 < (int)ppuStack_8c0);
     }
-    if (*(int *)(this + 0xac8) == 0) {
-      ppHStack_8c0 = (HUDBuy **)0x0;
+    if (this->field_ac8 == 0) {
+      ppuStack_8c0 = (undefined1 **)0x0;
     }
     else {
-      ppHStack_8c0 = (HUDBuy **)(*(int *)(this + 0xacc) - *(int *)(this + 0xac8) >> 2);
+      ppuStack_8c0 = (undefined1 **)(this->field_acc - this->field_ac8 >> 2);
     }
-    (**(code **)(*param_2 + 0x1c))(&ppHStack_8c0,4);
+    (**(code **)(*param_2 + 0x1c))(&ppuStack_8c0,4);
     iVar1 = 0;
-    if (0 < (int)ppHVar2) {
+    if (0 < (int)ppuVar2) {
       do {
         Serialize_WriteRange(param_2,param_3);
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)ppHVar2);
+      } while (iVar1 < (int)ppuVar2);
     }
-    (**(code **)(*param_2 + 0x1c))(this + 0xadc,8);
-    (**(code **)(*param_2 + 0x1c))(this + 0xae4,8);
+    (**(code **)(*param_2 + 0x1c))(this + 1,8);
+    (**(code **)(*param_2 + 0x1c))(&this[1].base.base.id_08,8);
   }
   return;
 }
@@ -20560,62 +20561,78 @@ void __thiscall sr::HUDBuy::vf02(HUDBuy *this,HUDBuy **param_2,int param_3)
 void __thiscall sr::HUDBuy::vf0E(HUDBuy *this,undefined4 param_2)
 
 {
-  int *piVar1;
-  undefined4 uVar2;
+  bool bVar1;
+  int *piVar2;
+  undefined4 uVar3;
   
-  if (this[0xc] == (HUDBuy)0x0) {
+  if ((this->base).flag_0c == false) {
     if ((char)param_2 == '\0') goto LAB_0092193b;
     if (DAT_01279030 != 0) {
-      Audio_PostPlayEventName(*(undefined4 *)(this + 0xc0),0);
+      Audio_PostPlayEventName(this->field_c0,0);
     }
-    *(undefined8 *)(this + 0x100) = 0;
-    *(undefined4 *)(this + 0xe4) = 0;
-    *(undefined4 *)(this + 0xe0) = 0;
-    *(undefined8 *)(this + 0xf0) = 0;
-    this[0xb0] = (HUDBuy)0x0;
-    this[0xb1] = (HUDBuy)0x0;
-    this[0xb2] = (HUDBuy)0x0;
-    *(undefined8 *)(this + 0xe8) = *(undefined8 *)(DAT_0126deec + 0x30);
-    if (this[0xb3] != (HUDBuy)0x0) {
-      piVar1 = (int *)Find_ObjectByKey(5);
-      if (piVar1 != (int *)0x0) {
-        (**(code **)(*piVar1 + 0x38))(0);
+    bVar1 = this->field_b3;
+    this->field_100[0] = 0;
+    this->field_100[1] = 0;
+    this->field_100[2] = 0;
+    this->field_100[3] = 0;
+    this->field_100[4] = 0;
+    this->field_100[5] = 0;
+    this->field_100[6] = 0;
+    this->field_100[7] = 0;
+    this->field_e4 = 0;
+    this->field_e0 = 0;
+    this->field_f0[0] = 0;
+    this->field_f0[1] = 0;
+    this->field_f0[2] = 0;
+    this->field_f0[3] = 0;
+    this->field_f0[4] = 0;
+    this->field_f0[5] = 0;
+    this->field_f0[6] = 0;
+    this->field_f0[7] = 0;
+    this->field_b0 = false;
+    this->field_b1 = false;
+    this->field_b2 = false;
+    this->field_e8 = *(double *)(DAT_0126deec + 0x30);
+    if (bVar1 != false) {
+      piVar2 = (int *)Find_ObjectByKey(5);
+      if (piVar2 != (int *)0x0) {
+        (**(code **)(*piVar2 + 0x38))(0);
       }
-      piVar1 = (int *)Find_ObjectByKey(7);
-      if (piVar1 != (int *)0x0) {
-        (**(code **)(*piVar1 + 0x38))(0);
+      piVar2 = (int *)Find_ObjectByKey(7);
+      if (piVar2 != (int *)0x0) {
+        (**(code **)(*piVar2 + 0x38))(0);
       }
-      piVar1 = (int *)Find_ObjectByKey(0x13);
-      if (piVar1 != (int *)0x0) {
-        (**(code **)(*piVar1 + 0x38))(0);
+      piVar2 = (int *)Find_ObjectByKey(0x13);
+      if (piVar2 != (int *)0x0) {
+        (**(code **)(*piVar2 + 0x38))(0);
       }
     }
-    if (*(char *)(*(int *)(this + 0x18) + 0x58) == '\0') goto LAB_0092193b;
-    uVar2 = 1;
+    if (*(char *)((int)(this->base).owner + 0x58) == '\0') goto LAB_0092193b;
+    uVar3 = 1;
   }
   else {
     if ((char)param_2 != '\0') goto LAB_0092193b;
     if (DAT_01279030 != 0) {
-      Audio_PostPlayEventName(*(undefined4 *)(this + 0xc4),0);
+      Audio_PostPlayEventName(this->field_c4,0);
     }
-    piVar1 = (int *)Find_ObjectByKey(5);
-    if (piVar1 != (int *)0x0) {
-      (**(code **)(*piVar1 + 0x38))(1);
+    piVar2 = (int *)Find_ObjectByKey(5);
+    if (piVar2 != (int *)0x0) {
+      (**(code **)(*piVar2 + 0x38))(1);
     }
-    piVar1 = (int *)Find_ObjectByKey(7);
-    if (piVar1 != (int *)0x0) {
-      (**(code **)(*piVar1 + 0x38))(1);
+    piVar2 = (int *)Find_ObjectByKey(7);
+    if (piVar2 != (int *)0x0) {
+      (**(code **)(*piVar2 + 0x38))(1);
     }
-    piVar1 = (int *)Find_ObjectByKey(0x13);
-    if (piVar1 != (int *)0x0) {
-      (**(code **)(*piVar1 + 0x38))(1);
+    piVar2 = (int *)Find_ObjectByKey(0x13);
+    if (piVar2 != (int *)0x0) {
+      (**(code **)(*piVar2 + 0x38))(1);
     }
-    if (*(char *)(*(int *)(this + 0x18) + 0x58) == '\0') goto LAB_0092193b;
-    uVar2 = 0xffffffff;
+    if (*(char *)((int)(this->base).owner + 0x58) == '\0') goto LAB_0092193b;
+    uVar3 = 0xffffffff;
   }
-  Cursor_SetVisibleState(uVar2);
+  Cursor_SetVisibleState(uVar3);
 LAB_0092193b:
-  HUDElement::vf0E((HUDElement *)this,param_2);
+  HUDElement::vf0E(&this->base,param_2);
   return;
 }
 
@@ -21337,32 +21354,32 @@ void RefObj_Reassign(int *param_1,int param_2,int param_3,int param_4,undefined4
 undefined4 __thiscall sr::HUDBuy::vf11(HUDBuy *this,undefined4 param_2,float param_3,char param_4)
 
 {
-  undefined8 uVar1;
+  double dVar1;
   undefined4 uVar2;
   
-  if (this[0xc] == (HUDBuy)0x0) {
+  if ((this->base).flag_0c == false) {
     return 0;
   }
-  if ((0.15000000596046448 <= *(double *)(DAT_0126deec + 0x30) - *(double *)(this + 0xe8)) &&
+  if ((0.15000000596046448 <= *(double *)(DAT_0126deec + 0x30) - this->field_e8) &&
      (param_4 == '\0')) {
     if (param_3 <= 0.25) {
       if (-0.25 <= param_3) {
         return 1;
       }
-      *(int *)(this + 0xe0) = *(int *)(this + 0xe0) + -1;
+      this->field_e0 = this->field_e0 + -1;
       uVar2 = Table_LookupByHandle_C();
       Timer_StepState(uVar2);
-      uVar1 = *(undefined8 *)(DAT_0126deec + 0x30);
+      dVar1 = *(double *)(DAT_0126deec + 0x30);
     }
     else {
-      *(int *)(this + 0xe0) = *(int *)(this + 0xe0) + 1;
+      this->field_e0 = this->field_e0 + 1;
       uVar2 = Table_LookupByHandle_C();
       Timer_StepState(uVar2);
-      uVar1 = *(undefined8 *)(DAT_0126deec + 0x30);
+      dVar1 = *(double *)(DAT_0126deec + 0x30);
     }
-    *(undefined8 *)(this + 0xe8) = uVar1;
+    this->field_e8 = dVar1;
     if (DAT_01279030 != 0) {
-      Audio_PostPlayEventName(*(undefined4 *)(this + 0xbc),0);
+      Audio_PostPlayEventName(this->field_bc,0);
     }
   }
   return 1;
@@ -21999,69 +22016,69 @@ uint __thiscall sr::HUDBuy::vf14(HUDBuy *this,int param_2)
   uint uVar3;
   bool bVar4;
   
-  if (this[0xc] != (HUDBuy)0x0) {
-    iVar1 = *(int *)(this + 0xe0);
-    *(int *)(this + 0xe0) = param_2 + -1;
+  if ((this->base).flag_0c != false) {
+    iVar1 = this->field_e0;
+    this->field_e0 = param_2 + -1;
     piVar2 = (int *)Table_LookupByHandle_C();
     in_EAX = Timer_StepState(piVar2);
     if ((char)in_EAX != '\0') {
-      in_EAX = *(uint *)(this + 0xe4);
+      in_EAX = this->field_e4;
       switch(in_EAX) {
       case 0:
-        uVar3 = *(uint *)(this + 0xe0);
+        uVar3 = this->field_e0;
         switch(uVar3) {
         case 0:
           bVar4 = DAT_01279030 != 0;
-          *(undefined4 *)(this + 0xe4) = 1;
+          this->field_e4 = 1;
           if (bVar4) {
-            uVar3 = Audio_PostPlayEventName(*(undefined4 *)(this + 0xcc),0);
-            *(undefined4 *)(this + 0xe0) = 0;
+            uVar3 = Audio_PostPlayEventName(this->field_cc,0);
+            this->field_e0 = 0;
             return uVar3 & 0xffffff00;
           }
           break;
         case 1:
           bVar4 = DAT_01279030 != 0;
-          *(undefined4 *)(this + 0xe4) = 2;
+          this->field_e4 = 2;
           if (bVar4) {
-            uVar3 = Audio_PostPlayEventName(*(undefined4 *)(this + 0xd0),0);
-            *(undefined4 *)(this + 0xe0) = 0;
+            uVar3 = Audio_PostPlayEventName(this->field_d0,0);
+            this->field_e0 = 0;
             return uVar3 & 0xffffff00;
           }
           break;
         case 2:
           bVar4 = DAT_01279030 != 0;
-          *(undefined4 *)(this + 0xe4) = 3;
+          this->field_e4 = 3;
           if (bVar4) {
-            uVar3 = Audio_PostPlayEventName(*(undefined4 *)(this + 0xd4),0);
-            *(undefined4 *)(this + 0xe0) = 0;
+            uVar3 = Audio_PostPlayEventName(this->field_d4,0);
+            this->field_e0 = 0;
             return uVar3 & 0xffffff00;
           }
           break;
         case 3:
           bVar4 = DAT_01279030 != 0;
-          *(undefined4 *)(this + 0xe4) = 4;
+          this->field_e4 = 4;
           if (bVar4) {
-            uVar3 = Audio_PostPlayEventName(*(undefined4 *)(this + 0xd8),0);
-            *(undefined4 *)(this + 0xe0) = 0;
+            uVar3 = Audio_PostPlayEventName(this->field_d8,0);
+            this->field_e0 = 0;
             return uVar3 & 0xffffff00;
           }
           break;
         case 4:
           uVar3 = (**(code **)(*piVar2 + 0xe8))();
         }
-        *(undefined4 *)(this + 0xe0) = 0;
+        this->field_e0 = 0;
         return uVar3 & 0xffffff00;
       case 1:
         uVar3 = Class_HandleEvent0x51(0x51);
         return uVar3 & 0xffffff00;
       case 2:
-        if (iVar1 == *(int *)(this + 0xe0)) {
+        if (iVar1 == this->field_e0) {
           uVar3 = Input_DispatchSlotHotkeyMsg(0x51);
           return uVar3 & 0xffffff00;
         }
         break;
       case 3:
-        if (iVar1 == *(int *)(this + 0xe0)) {
+        if (iVar1 == this->field_e0) {
           in_EAX = Input_HandleSlotHotkey(0x51);
         }
       }
@@ -22661,15 +22678,15 @@ undefined4 __thiscall
 sr::HUDBuy::vf13(HUDBuy *this,int param_2,undefined4 param_3,undefined4 param_4,char param_5)
 
 {
-  undefined4 uVar1;
-  undefined4 uVar2;
+  int iVar1;
+  int iVar2;
   int iVar3;
   char cVar4;
   int *piVar5;
-  HUDBuy *pHVar6;
+  undefined1 *puVar6;
   
   iVar3 = DAT_01279030;
-  if (this[0xc] == (HUDBuy)0x0) {
+  if ((this->base).flag_0c == false) {
     return 0;
   }
   piVar5 = (int *)Table_LookupByHandle_C();
@@ -22687,19 +22704,19 @@ LAB_0092544c:
     return 1;
   case 0x26:
   case 0x54:
-    *(int *)(this + 0xe0) = *(int *)(this + 0xe0) + -1;
+    this->field_e0 = this->field_e0 + -1;
     Timer_StepState(piVar5);
     if (iVar3 != 0) {
-      Audio_PostPlayEventName(*(undefined4 *)(this + 0xbc),0);
+      Audio_PostPlayEventName(this->field_bc,0);
       return 1;
     }
     break;
   case 0x28:
   case 0x55:
-    *(int *)(this + 0xe0) = *(int *)(this + 0xe0) + 1;
+    this->field_e0 = this->field_e0 + 1;
     Timer_StepState(piVar5);
     if (iVar3 != 0) {
-      Audio_PostPlayEventName(*(undefined4 *)(this + 0xbc),0);
+      Audio_PostPlayEventName(this->field_bc,0);
       return 1;
     }
     break;
@@ -22707,84 +22724,84 @@ LAB_0092544c:
   case 0x42:
   case 0x43:
   case 0x51:
-    if (((param_2 != 0x51) || (*(char *)(*(int *)(this + 0x18) + 0x58) == '\0')) ||
+    if (((param_2 != 0x51) || (*(char *)((int)(this->base).owner + 0x58) == '\0')) ||
        (param_5 == '\0')) goto switchD_009251f0_default;
     Table_LookupByHandle_C();
     Handle_ResolveSlotE();
     Handle_ResolveAtOffset0B();
-    uVar1 = *(undefined4 *)(this + 0xf8);
-    uVar2 = *(undefined4 *)(this + 0xfc);
-    cVar4 = Trigger_CheckRegionHit(uVar1,uVar2,1);
+    iVar1 = this->field_f8;
+    iVar2 = this->field_fc;
+    cVar4 = Trigger_CheckRegionHit(iVar1,iVar2,1);
     if (cVar4 != '\0') {
       return 1;
     }
-    switch(*(undefined4 *)(this + 0xe4)) {
+    switch(this->field_e4) {
     case 0:
-      pHVar6 = this + 0x108;
+      puVar6 = &this->field_0x108;
       break;
     case 1:
-      pHVar6 = this + 0x120;
+      puVar6 = &this->field_0x120;
       break;
     case 2:
-      pHVar6 = this + 0x150;
+      puVar6 = &this->field_0x150;
       break;
     case 3:
-      cVar4 = Grid_FindRectContaining(uVar1,uVar2,this + 0x138);
+      cVar4 = Grid_FindRectContaining(iVar1,iVar2,&this->field_0x138);
       if (cVar4 == '\0') {
         return 1;
       }
       goto switchD_009251f0_default;
     case 4:
-      pHVar6 = this + 0x168;
+      puVar6 = &this->field_0x168;
       break;
     default:
       goto switchD_009251f0_default;
     }
-    cVar4 = Grid_FindRectContaining(uVar1,uVar2,pHVar6);
+    cVar4 = Grid_FindRectContaining(iVar1,iVar2,puVar6);
     if (cVar4 == '\0') {
       return 1;
     }
 switchD_009251f0_default:
-    switch(*(undefined4 *)(this + 0xe4)) {
+    switch(this->field_e4) {
     case 0:
-      if ((*(char *)(*(int *)(this + 0x18) + 0x58) == '\0') || (param_2 == 0x51)) {
-        switch(*(undefined4 *)(this + 0xe0)) {
+      if ((*(char *)((int)(this->base).owner + 0x58) == '\0') || (param_2 == 0x51)) {
+        switch(this->field_e0) {
         case 0:
-          *(undefined4 *)(this + 0xe4) = 1;
+          this->field_e4 = 1;
           if (iVar3 != 0) {
-            Audio_PostPlayEventName(*(undefined4 *)(this + 0xcc),0);
-            *(undefined4 *)(this + 0xe0) = 0;
+            Audio_PostPlayEventName(this->field_cc,0);
+            this->field_e0 = 0;
             return 1;
           }
           break;
         case 1:
-          *(undefined4 *)(this + 0xe4) = 2;
+          this->field_e4 = 2;
           if (iVar3 != 0) {
-            Audio_PostPlayEventName(*(undefined4 *)(this + 0xd0),0);
-            *(undefined4 *)(this + 0xe0) = 0;
+            Audio_PostPlayEventName(this->field_d0,0);
+            this->field_e0 = 0;
             return 1;
           }
           break;
         case 2:
-          *(undefined4 *)(this + 0xe4) = 3;
+          this->field_e4 = 3;
           if (iVar3 != 0) {
-            Audio_PostPlayEventName(*(undefined4 *)(this + 0xd4),0);
-            *(undefined4 *)(this + 0xe0) = 0;
+            Audio_PostPlayEventName(this->field_d4,0);
+            this->field_e0 = 0;
             return 1;
           }
           break;
         case 3:
-          *(undefined4 *)(this + 0xe4) = 4;
+          this->field_e4 = 4;
           if (iVar3 != 0) {
-            Audio_PostPlayEventName(*(undefined4 *)(this + 0xd8),0);
-            *(undefined4 *)(this + 0xe0) = 0;
+            Audio_PostPlayEventName(this->field_d8,0);
+            this->field_e0 = 0;
             return 1;
           }
           break;
         case 4:
           (**(code **)(*piVar5 + 0xe8))();
         }
-        *(undefined4 *)(this + 0xe0) = 0;
+        this->field_e0 = 0;
         return 1;
       }
       break;
@@ -22800,27 +22817,27 @@ switchD_009251f0_default:
     }
     break;
   case 0x52:
-    if (*(int *)(this + 0xe4) == 0) goto LAB_0092544c;
-    switch(*(int *)(this + 0xe4) + -1) {
+    if (this->field_e4 == 0) goto LAB_0092544c;
+    switch(this->field_e4 - 1) {
     case 0:
-      *(undefined4 *)(this + 0xe0) = 0;
+      this->field_e0 = 0;
       break;
     case 1:
-      *(undefined4 *)(this + 0xe0) = 1;
+      this->field_e0 = 1;
       break;
     case 2:
-      *(undefined4 *)(this + 0xe0) = 2;
+      this->field_e0 = 2;
       break;
     case 3:
-      *(undefined4 *)(this + 0xe0) = 3;
+      this->field_e0 = 3;
     }
-    *(undefined4 *)(this + 0xe4) = 0;
+    this->field_e4 = 0;
     if (iVar3 != 0) {
-      Audio_PostPlayEventName(*(undefined4 *)(this + 200),0);
+      Audio_PostPlayEventName(this->field_c8,0);
     }
     break;
   case 0x53:
-    if (*(int *)(this + 0xe4) == 4) {
+    if (this->field_e4 == 4) {
       Obj_DispatchOnMessage53(param_2);
       return 1;
     }
@@ -22840,50 +22857,51 @@ undefined4 __thiscall
 sr::HUDBuy::vf12(HUDBuy *this,undefined4 param_2,undefined4 param_3,char param_4)
 
 {
-  undefined4 uVar1;
-  undefined4 uVar2;
-  int iVar3;
-  HUDBuy *pHVar4;
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  int iVar4;
+  undefined1 *puVar5;
   
-  if (this[0xc] == (HUDBuy)0x0) {
+  if ((this->base).flag_0c == false) {
     return 0;
   }
   Table_LookupByHandle_C();
   if (param_4 == '\0') {
-    uVar2 = Slot_IsActiveType1();
-    return uVar2;
+    uVar3 = Slot_IsActiveType1();
+    return uVar3;
   }
   Handle_ResolveSlotE();
-  iVar3 = Handle_ResolveAtOffset0B();
-  uVar2 = *(undefined4 *)(iVar3 + 0x28);
-  uVar1 = *(undefined4 *)(iVar3 + 0x2c);
-  iVar3 = *(int *)(this + 0xe0);
-  *(undefined4 *)(this + 0xf8) = uVar2;
-  *(undefined4 *)(this + 0xfc) = uVar1;
+  iVar4 = Handle_ResolveAtOffset0B();
+  iVar1 = *(int *)(iVar4 + 0x28);
+  iVar4 = *(int *)(iVar4 + 0x2c);
+  iVar2 = this->field_e0;
+  this->field_f8 = iVar1;
+  this->field_fc = iVar4;
   Trigger_CheckRegionHit(param_2,param_3,0);
-  switch(*(undefined4 *)(this + 0xe4)) {
+  switch(this->field_e4) {
   case 0:
-    pHVar4 = this + 0x108;
+    puVar5 = &this->field_0x108;
     break;
   case 1:
-    pHVar4 = this + 0x120;
+    puVar5 = &this->field_0x120;
     break;
   case 2:
-    pHVar4 = this + 0x150;
+    puVar5 = &this->field_0x150;
     break;
   case 3:
-    pHVar4 = this + 0x138;
+    puVar5 = &this->field_0x138;
     break;
   case 4:
-    pHVar4 = this + 0x168;
+    puVar5 = &this->field_0x168;
     break;
   default:
     goto switchD_00925628_default;
   }
-  Hitbox_FindContainingRect(uVar2,uVar1,pHVar4);
+  Hitbox_FindContainingRect(iVar1,iVar4,puVar5);
 switchD_00925628_default:
-  if ((*(int *)(this + 0xe0) != iVar3) && (DAT_01279030 != 0)) {
-    Audio_PostPlayEventName(*(undefined4 *)(this + 0xbc),0);
+  if ((this->field_e0 != iVar2) && (DAT_01279030 != 0)) {
+    Audio_PostPlayEventName(this->field_bc,0);
   }
   return 1;
 }
@@ -23813,2190 +23831,2192 @@ void Catch_All_009267ae(void)
 
 // 00926850  sr::HUDBuy::vf01
 
-void __thiscall sr::HUDBuy::vf01(HUDBuy *this,HUDBuy *param_2,uint *param_3,int param_4)
+void __thiscall sr::HUDBuy::vf01(HUDBuy *this,int *param_2,uint *param_3,int param_4)
 
 {
   int *piVar1;
-  HUDBuy **ppHVar2;
+  undefined1 ***pppuVar2;
   uint *puVar3;
   int iVar4;
-  HUDBuy **ppHStack_57c;
-  HUDBuy *pHStack_578;
-  HUDBuy **ppHStack_574;
+  undefined1 **ppuStack_57c;
+  undefined1 **ppuStack_578;
+  undefined1 **ppuStack_574;
   uint *puStack_570;
-  HUDBuy *pHStack_56c;
+  undefined1 *puStack_56c;
   undefined4 uStack_568;
-  HUDBuy *pHStack_564;
+  undefined1 *puStack_564;
   undefined4 uStack_560;
-  HUDBuy *pHStack_55c;
+  undefined1 *puStack_55c;
   undefined4 uStack_558;
-  HUDBuy *pHStack_554;
+  undefined1 *puStack_554;
   undefined4 uStack_550;
-  HUDBuy *pHStack_54c;
+  undefined1 *puStack_54c;
   undefined4 uStack_548;
-  HUDBuy *pHStack_544;
+  undefined1 *puStack_544;
   undefined4 uStack_540;
-  HUDBuy *pHStack_53c;
+  undefined1 *puStack_53c;
   undefined4 uStack_538;
-  HUDBuy *pHStack_534;
+  undefined1 *puStack_534;
   undefined4 uStack_530;
-  HUDBuy *pHStack_52c;
+  undefined1 *puStack_52c;
   undefined4 uStack_528;
-  HUDBuy *pHStack_524;
+  undefined1 *puStack_524;
   undefined4 uStack_520;
-  HUDBuy *pHStack_51c;
+  undefined1 *puStack_51c;
   undefined4 uStack_518;
-  HUDBuy *pHStack_514;
+  undefined1 *puStack_514;
   undefined4 uStack_510;
-  HUDBuy *pHStack_50c;
+  undefined1 *puStack_50c;
   undefined4 uStack_508;
-  HUDBuy *pHStack_504;
+  int *piStack_504;
   int iStack_500;
-  HUDBuy *pHStack_4fc;
-  HUDBuy *pHStack_4f8;
-  HUDBuy *pHStack_4f4;
+  undefined1 *puStack_4fc;
+  undefined1 **ppuStack_4f8;
+  undefined1 **ppuStack_4f4;
   undefined4 uStack_4f0;
-  HUDBuy *pHStack_4ec;
+  undefined1 *puStack_4ec;
   undefined4 uStack_4e8;
-  HUDBuy *pHStack_4e4;
+  undefined1 *puStack_4e4;
   undefined4 uStack_4e0;
-  HUDBuy *pHStack_4dc;
+  undefined1 *puStack_4dc;
   undefined4 uStack_4d8;
-  HUDBuy *pHStack_4d4;
+  undefined1 *puStack_4d4;
   undefined4 uStack_4d0;
-  HUDBuy *pHStack_4cc;
+  undefined1 *puStack_4cc;
   undefined4 uStack_4c8;
-  HUDBuy *pHStack_4c4;
+  undefined1 *puStack_4c4;
   undefined4 uStack_4c0;
-  HUDBuy *pHStack_4bc;
+  undefined1 *puStack_4bc;
   undefined4 uStack_4b8;
-  HUDBuy *pHStack_4b4;
+  undefined1 *puStack_4b4;
   undefined4 uStack_4b0;
-  HUDBuy *pHStack_4ac;
+  undefined1 *puStack_4ac;
   undefined4 uStack_4a8;
-  HUDBuy *pHStack_4a4;
+  int *piStack_4a4;
   int iStack_4a0;
-  HUDBuy *pHStack_49c;
-  HUDBuy *pHStack_498;
-  HUDBuy *pHStack_494;
+  undefined1 *puStack_49c;
+  int **ppiStack_498;
+  int **ppiStack_494;
   undefined4 uStack_490;
-  HUDBuy *pHStack_48c;
+  undefined1 *puStack_48c;
   undefined4 uStack_488;
-  HUDBuy *pHStack_484;
+  undefined1 *puStack_484;
   undefined4 uStack_480;
-  HUDBuy *pHStack_47c;
+  int *piStack_47c;
   int iStack_478;
-  HUDBuy *pHStack_474;
-  HUDBuy **ppHStack_470;
-  HUDBuy *pHStack_46c;
-  HUDBuy *pHStack_468;
-  HUDBuy *pHStack_464;
-  HUDBuy *pHStack_460;
-  HUDBuy *pHStack_45c;
-  HUDBuy *pHStack_458;
-  HUDBuy **ppHStack_454;
-  HUDBuy *pHStack_450;
-  HUDBuy **ppHStack_44c;
+  int *piStack_474;
+  undefined1 ***pppuStack_470;
+  int *piStack_46c;
+  undefined1 ***pppuStack_468;
+  int *piStack_464;
+  undefined1 **ppuStack_460;
+  int *piStack_45c;
+  undefined1 **ppuStack_458;
+  undefined1 **ppuStack_454;
+  undefined1 **ppuStack_450;
+  undefined1 **ppuStack_44c;
   uint *puStack_448;
-  HUDBuy *pHStack_444;
+  undefined1 *puStack_444;
   undefined4 uStack_440;
-  HUDBuy *pHStack_43c;
+  undefined1 *puStack_43c;
   undefined4 uStack_438;
-  HUDBuy *pHStack_434;
+  undefined1 *puStack_434;
   undefined4 uStack_430;
-  HUDBuy *pHStack_42c;
+  undefined1 *puStack_42c;
   undefined4 uStack_428;
-  HUDBuy *pHStack_424;
+  undefined1 *puStack_424;
   undefined4 uStack_420;
-  HUDBuy *pHStack_41c;
+  undefined1 *puStack_41c;
   undefined4 uStack_418;
-  HUDBuy *pHStack_414;
+  undefined1 *puStack_414;
   undefined4 uStack_410;
-  HUDBuy *pHStack_40c;
+  undefined1 *puStack_40c;
   undefined4 uStack_408;
-  HUDBuy *pHStack_404;
+  undefined1 *puStack_404;
   undefined4 uStack_400;
-  HUDBuy *pHStack_3fc;
+  undefined1 *puStack_3fc;
   undefined4 uStack_3f8;
-  HUDBuy *pHStack_3f4;
+  undefined1 *puStack_3f4;
   undefined4 uStack_3f0;
-  HUDBuy *pHStack_3ec;
+  undefined1 *puStack_3ec;
   undefined4 uStack_3e8;
-  HUDBuy *pHStack_3e4;
+  undefined1 *puStack_3e4;
   undefined4 uStack_3e0;
-  HUDBuy *pHStack_3dc;
+  int *piStack_3dc;
   int iStack_3d8;
-  HUDBuy *pHStack_3d4;
-  HUDBuy *pHStack_3d0;
-  HUDBuy *pHStack_3cc;
+  undefined1 *puStack_3d4;
+  undefined1 **ppuStack_3d0;
+  undefined1 **ppuStack_3cc;
   undefined4 uStack_3c8;
-  HUDBuy *pHStack_3c4;
+  undefined1 *puStack_3c4;
   undefined4 uStack_3c0;
-  HUDBuy *pHStack_3bc;
+  undefined1 *puStack_3bc;
   undefined4 uStack_3b8;
-  HUDBuy *pHStack_3b4;
+  undefined1 *puStack_3b4;
   undefined4 uStack_3b0;
-  HUDBuy *pHStack_3ac;
+  undefined1 *puStack_3ac;
   undefined4 uStack_3a8;
-  HUDBuy *pHStack_3a4;
+  undefined1 *puStack_3a4;
   undefined4 uStack_3a0;
-  HUDBuy *pHStack_39c;
+  undefined1 *puStack_39c;
   undefined4 uStack_398;
-  HUDBuy *pHStack_394;
+  undefined1 *puStack_394;
   undefined4 uStack_390;
-  HUDBuy *pHStack_38c;
+  undefined1 *puStack_38c;
   undefined4 uStack_388;
-  HUDBuy *pHStack_384;
+  undefined1 *puStack_384;
   undefined4 uStack_380;
-  HUDBuy *pHStack_37c;
+  undefined1 *puStack_37c;
   undefined4 uStack_378;
-  HUDBuy *pHStack_374;
+  int *piStack_374;
   int iStack_370;
-  HUDBuy *pHStack_36c;
-  HUDBuy *pHStack_368;
-  HUDBuy *pHStack_364;
+  undefined1 *puStack_36c;
+  int **ppiStack_368;
+  int **ppiStack_364;
   undefined4 uStack_360;
-  HUDBuy *pHStack_35c;
+  undefined1 *puStack_35c;
   undefined4 uStack_358;
-  HUDBuy *pHStack_354;
+  undefined1 *puStack_354;
   undefined4 uStack_350;
-  HUDBuy *pHStack_34c;
+  int *piStack_34c;
   int iStack_348;
-  HUDBuy *pHStack_344;
-  HUDBuy **ppHStack_340;
-  HUDBuy *pHStack_33c;
-  HUDBuy *pHStack_338;
-  HUDBuy *pHStack_334;
-  HUDBuy *pHStack_330;
-  HUDBuy *pHStack_32c;
-  HUDBuy *pHStack_328;
-  HUDBuy **ppHStack_324;
-  HUDBuy *pHStack_320;
-  HUDBuy **ppHStack_31c;
+  int *piStack_344;
+  undefined1 ***pppuStack_340;
+  int *piStack_33c;
+  undefined1 ***pppuStack_338;
+  int *piStack_334;
+  undefined1 **ppuStack_330;
+  int *piStack_32c;
+  undefined1 **ppuStack_328;
+  undefined1 **ppuStack_324;
+  undefined1 **ppuStack_320;
+  undefined1 **ppuStack_31c;
   uint *puStack_318;
-  HUDBuy *pHStack_314;
+  undefined1 *puStack_314;
   undefined4 uStack_310;
-  HUDBuy *pHStack_30c;
+  undefined1 *puStack_30c;
   undefined4 uStack_308;
-  HUDBuy *pHStack_304;
+  undefined1 *puStack_304;
   undefined4 uStack_300;
-  HUDBuy *pHStack_2fc;
+  undefined1 *puStack_2fc;
   undefined4 uStack_2f8;
-  HUDBuy *pHStack_2f4;
+  undefined1 *puStack_2f4;
   undefined4 uStack_2f0;
-  HUDBuy *pHStack_2ec;
+  undefined1 *puStack_2ec;
   undefined4 uStack_2e8;
-  HUDBuy *pHStack_2e4;
+  undefined1 *puStack_2e4;
   undefined4 uStack_2e0;
-  HUDBuy *pHStack_2dc;
+  undefined1 *puStack_2dc;
   undefined4 uStack_2d8;
-  HUDBuy *pHStack_2d4;
+  undefined1 *puStack_2d4;
   undefined4 uStack_2d0;
-  HUDBuy *pHStack_2cc;
+  undefined1 *puStack_2cc;
   undefined4 uStack_2c8;
-  HUDBuy *pHStack_2c4;
+  undefined1 *puStack_2c4;
   undefined4 uStack_2c0;
-  HUDBuy *pHStack_2bc;
+  undefined1 *puStack_2bc;
   undefined4 uStack_2b8;
-  HUDBuy *pHStack_2b4;
+  undefined1 *puStack_2b4;
   undefined4 uStack_2b0;
-  HUDBuy *pHStack_2ac;
+  int *piStack_2ac;
   int iStack_2a8;
-  HUDBuy *pHStack_2a4;
-  HUDBuy *pHStack_2a0;
-  HUDBuy *pHStack_29c;
+  undefined1 *puStack_2a4;
+  undefined1 **ppuStack_2a0;
+  undefined1 **ppuStack_29c;
   undefined4 uStack_298;
-  HUDBuy *pHStack_294;
+  undefined1 *puStack_294;
   undefined4 uStack_290;
-  HUDBuy *pHStack_28c;
+  undefined1 *puStack_28c;
   undefined4 uStack_288;
-  HUDBuy *pHStack_284;
+  undefined1 *puStack_284;
   undefined4 uStack_280;
-  HUDBuy *pHStack_27c;
+  undefined1 *puStack_27c;
   undefined4 uStack_278;
-  HUDBuy *pHStack_274;
+  undefined1 *puStack_274;
   undefined4 uStack_270;
-  HUDBuy *pHStack_26c;
+  undefined1 *puStack_26c;
   undefined4 uStack_268;
-  HUDBuy *pHStack_264;
+  undefined1 *puStack_264;
   undefined4 uStack_260;
-  HUDBuy *pHStack_25c;
+  undefined1 *puStack_25c;
   undefined4 uStack_258;
-  HUDBuy *pHStack_254;
+  undefined1 *puStack_254;
   undefined4 uStack_250;
-  HUDBuy *pHStack_24c;
+  undefined1 *puStack_24c;
   undefined4 uStack_248;
-  HUDBuy *pHStack_244;
-  int iStack_240;
-  HUDBuy *pHStack_23c;
-  HUDBuy *pHStack_238;
-  HUDBuy *pHStack_234;
+  int *piStack_244;
+  uint uStack_240;
+  undefined1 *puStack_23c;
+  undefined1 **ppuStack_238;
+  int **ppiStack_234;
   undefined4 uStack_230;
-  HUDBuy *pHStack_22c;
+  undefined1 *puStack_22c;
   undefined4 uStack_228;
-  HUDBuy *pHStack_224;
+  undefined1 *puStack_224;
   undefined4 uStack_220;
-  HUDBuy *pHStack_21c;
+  undefined1 *puStack_21c;
   undefined4 uStack_218;
-  HUDBuy *pHStack_214;
+  int *piStack_214;
   uint *puStack_210;
-  HUDBuy *pHStack_20c;
-  HUDBuy *pHStack_208;
-  HUDBuy *pHStack_204;
-  HUDBuy *pHStack_200;
-  HUDBuy *pHStack_1fc;
-  HUDBuy *pHStack_1f8;
-  HUDBuy **ppHStack_1f4;
-  HUDBuy *pHStack_1f0;
-  HUDBuy **ppHStack_1ec;
+  int *piStack_20c;
+  undefined1 ***pppuStack_208;
+  int *piStack_204;
+  undefined1 **ppuStack_200;
+  int *piStack_1fc;
+  undefined1 **ppuStack_1f8;
+  undefined1 **ppuStack_1f4;
+  undefined1 **ppuStack_1f0;
+  undefined1 **ppuStack_1ec;
   undefined4 uStack_1e8;
-  HUDBuy *pHStack_1e4;
+  undefined1 *puStack_1e4;
   undefined4 uStack_1e0;
-  HUDBuy *pHStack_1dc;
+  undefined1 *puStack_1dc;
   undefined4 uStack_1d8;
-  HUDBuy *pHStack_1d4;
+  undefined1 *puStack_1d4;
   undefined4 uStack_1d0;
-  HUDBuy *pHStack_1cc;
+  undefined1 *puStack_1cc;
   undefined4 uStack_1c8;
-  HUDBuy *pHStack_1c4;
+  undefined1 *puStack_1c4;
   undefined4 uStack_1c0;
-  HUDBuy *pHStack_1bc;
+  undefined1 *puStack_1bc;
   undefined4 uStack_1b8;
-  HUDBuy *pHStack_1b4;
+  undefined1 *puStack_1b4;
   undefined4 uStack_1b0;
-  HUDBuy *pHStack_1ac;
+  undefined1 *puStack_1ac;
   undefined4 uStack_1a8;
-  HUDBuy *pHStack_1a4;
+  undefined1 *puStack_1a4;
   undefined4 uStack_1a0;
-  HUDBuy *pHStack_19c;
+  undefined1 *puStack_19c;
   undefined4 uStack_198;
-  HUDBuy *pHStack_194;
+  undefined1 *puStack_194;
   undefined4 uStack_190;
-  HUDBuy *pHStack_18c;
+  undefined1 *puStack_18c;
   undefined4 uStack_188;
-  HUDBuy *pHStack_184;
+  undefined1 *puStack_184;
   undefined4 uStack_180;
-  HUDBuy *pHStack_17c;
+  undefined1 *puStack_17c;
   undefined4 uStack_178;
-  HUDBuy *pHStack_174;
+  undefined1 *puStack_174;
   undefined4 uStack_170;
-  HUDBuy *pHStack_16c;
+  undefined1 *puStack_16c;
   undefined4 uStack_168;
-  HUDBuy *pHStack_164;
+  undefined1 *puStack_164;
   undefined4 uStack_160;
-  HUDBuy *pHStack_15c;
+  undefined1 *puStack_15c;
   undefined4 uStack_158;
-  HUDBuy *pHStack_154;
+  undefined1 *puStack_154;
   undefined4 uStack_150;
-  HUDBuy *pHStack_14c;
+  undefined1 *puStack_14c;
   undefined4 uStack_148;
-  HUDBuy *pHStack_144;
+  undefined1 *puStack_144;
   undefined4 uStack_140;
-  HUDBuy *pHStack_13c;
+  undefined1 *puStack_13c;
   undefined4 uStack_138;
-  HUDBuy *pHStack_134;
+  undefined1 *puStack_134;
   undefined4 uStack_130;
-  HUDBuy *pHStack_12c;
+  undefined1 *puStack_12c;
   undefined4 uStack_128;
-  HUDBuy *pHStack_124;
+  undefined1 *puStack_124;
   undefined4 uStack_120;
-  HUDBuy *pHStack_11c;
+  undefined1 *puStack_11c;
   undefined4 uStack_118;
-  HUDBuy *pHStack_114;
+  undefined1 *puStack_114;
   undefined4 uStack_110;
-  HUDBuy *pHStack_10c;
+  undefined1 *puStack_10c;
   undefined4 uStack_108;
-  HUDBuy *pHStack_104;
+  undefined1 *puStack_104;
   undefined4 uStack_100;
-  HUDBuy *pHStack_fc;
-  int iStack_f8;
-  HUDBuy *pHStack_f4;
-  HUDBuy **ppHStack_f0;
-  HUDBuy *pHStack_ec;
+  int *piStack_fc;
+  uint uStack_f8;
+  int *piStack_f4;
+  undefined1 **ppuStack_f0;
+  int **ppiStack_ec;
   undefined4 uStack_e8;
-  HUDBuy *pHStack_e4;
+  int *piStack_e4;
   undefined4 uStack_e0;
-  HUDBuy *pHStack_dc;
-  int iStack_d8;
-  HUDBuy *pHStack_d4;
-  HUDBuy *pHStack_d0;
-  HUDBuy **ppHStack_cc;
+  int *piStack_dc;
+  uint uStack_d8;
+  undefined1 *puStack_d4;
+  undefined1 ***pppuStack_d0;
+  undefined1 **ppuStack_cc;
   undefined4 uStack_c8;
-  HUDBuy *pHStack_c4;
-  int iStack_c0;
-  HUDBuy *pHStack_bc;
-  HUDBuy *pHStack_b8;
-  HUDBuy **ppHStack_b4;
+  int *piStack_c4;
+  uint uStack_c0;
+  undefined1 *puStack_bc;
+  undefined1 **ppuStack_b8;
+  undefined1 **ppuStack_b4;
   uint *puStack_b0;
-  HUDBuy *pHStack_ac;
+  undefined1 *puStack_ac;
   undefined4 uStack_a8;
-  HUDBuy *pHStack_a4;
+  undefined1 *puStack_a4;
   undefined4 uStack_a0;
-  HUDBuy *pHStack_9c;
+  undefined1 *puStack_9c;
   undefined4 uStack_98;
-  HUDBuy *pHStack_94;
+  undefined1 *puStack_94;
   undefined4 uStack_90;
-  HUDBuy *pHStack_8c;
+  undefined1 *puStack_8c;
   undefined4 uStack_88;
-  HUDBuy *pHStack_84;
+  undefined1 *puStack_84;
   undefined4 uStack_80;
-  HUDBuy *pHStack_7c;
+  undefined1 *puStack_7c;
   undefined4 uStack_78;
-  HUDBuy *pHStack_74;
-  HUDBuy *pHStack_70;
-  HUDBuy *pHStack_6c;
-  HUDBuy *pHStack_68;
-  HUDBuy *pHStack_64;
-  HUDBuy *pHStack_60;
-  HUDBuy *pHStack_5c;
-  HUDBuy *pHStack_58;
-  HUDBuy *pHStack_54;
-  HUDBuy *pHStack_50;
-  HUDBuy *pHStack_4c;
-  HUDBuy *pHStack_48;
-  HUDBuy *pHStack_44;
-  HUDBuy *pHStack_40;
-  HUDBuy *pHStack_3c;
-  HUDBuy *pHStack_38;
-  HUDBuy *pHStack_34;
+  int *piStack_74;
+  void **ppvStack_70;
+  int *piStack_6c;
+  void **ppvStack_68;
+  int *piStack_64;
+  void **ppvStack_60;
+  int *piStack_5c;
+  void **ppvStack_58;
+  int *piStack_54;
+  void **ppvStack_50;
+  int *piStack_4c;
+  void **ppvStack_48;
+  int *piStack_44;
+  void **ppvStack_40;
+  bool *pbStack_3c;
+  void **ppvStack_38;
+  undefined1 *puStack_34;
   undefined4 uStack_30;
-  HUDBuy *pHStack_2c;
+  undefined1 *puStack_2c;
   undefined4 uStack_28;
-  HUDBuy *pHStack_24;
-  HUDBuy *pHStack_20;
-  HUDBuy *pHStack_1c;
+  undefined1 *puStack_24;
+  int *piStack_20;
+  int *piStack_1c;
   int iStack_18;
   
   iStack_18 = param_4;
-  pHStack_1c = DAT_0195a1d8;
-  pHStack_20 = (HUDBuy *)param_3;
-  pHStack_24 = (HUDBuy *)0x926870;
-  pHStack_1c = (HUDBuy *)Table_FindIndexBinary();
-  pHStack_20 = param_2;
-  pHStack_24 = (HUDBuy *)0x92687d;
-  HUDElement::vf01((HUDElement *)this);
+  piStack_1c = DAT_0195a1d8;
+  piStack_20 = (int *)param_3;
+  puStack_24 = (undefined1 *)0x926870;
+  piStack_1c = (int *)Table_FindIndexBinary();
+  piStack_20 = param_2;
+  puStack_24 = (undefined1 *)0x92687d;
+  HUDElement::vf01(&this->base);
   if (*(int *)(param_4 + 0xc) < 1) {
     iStack_18 = 4;
-    pHStack_1c = this + 0x210;
-    pHStack_20 = (HUDBuy *)0x926899;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_20 = (HUDBuy *)0x4;
-    pHStack_24 = this + 0x1fc;
+    piStack_1c = &this->field_210;
+    piStack_20 = (int *)0x926899;
+    (**(code **)(*param_2 + 0x18))();
+    piStack_20 = (int *)0x4;
+    puStack_24 = &this->field_0x1fc;
     uStack_28 = 0x9268ab;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_28 = 4;
-    pHStack_2c = this + 0x200;
+    puStack_2c = &this->field_0x200;
     uStack_30 = 0x9268bd;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_30 = 4;
-    pHStack_34 = this + 0x204;
-    pHStack_38 = (HUDBuy *)0x9268cf;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    puStack_34 = &this->field_0x204;
+    ppvStack_38 = (void **)0x9268cf;
+    (**(code **)(*param_2 + 0x18))();
     if (0x5fffff < (*param_3 & 0xfff00000)) {
-      pHStack_38 = (HUDBuy *)0x4;
-      pHStack_3c = this + 0x208;
-      pHStack_40 = (HUDBuy *)0x9268f0;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      pHStack_40 = (HUDBuy *)0x4;
-      pHStack_44 = this + 0x20c;
-      pHStack_48 = (HUDBuy *)0x926902;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      ppvStack_38 = (void **)0x4;
+      pbStack_3c = (bool *)&this->field_208;
+      ppvStack_40 = (void **)0x9268f0;
+      (**(code **)(*param_2 + 0x18))();
+      ppvStack_40 = (void **)0x4;
+      piStack_44 = &this->field_20c;
+      ppvStack_48 = (void **)0x926902;
+      (**(code **)(*param_2 + 0x18))();
     }
     if (0x7fffff < (*param_3 & 0xfff00000)) {
-      pHStack_38 = (HUDBuy *)0x1;
-      pHStack_3c = this + 0xb3;
-      pHStack_40 = (HUDBuy *)0x926923;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      ppvStack_38 = (void **)0x1;
+      pbStack_3c = &this->field_b3;
+      ppvStack_40 = (void **)0x926923;
+      (**(code **)(*param_2 + 0x18))();
     }
     if (0x8fffff < (*param_3 & 0xfff00000)) {
-      pHStack_38 = (HUDBuy *)0x4;
-      pHStack_3c = this + 0xb4;
-      pHStack_40 = (HUDBuy *)0x926944;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      pHStack_40 = (HUDBuy *)0x4;
-      pHStack_44 = this + 0xb8;
-      pHStack_48 = (HUDBuy *)0x926956;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      ppvStack_38 = (void **)0x4;
+      pbStack_3c = (bool *)&this->field_b4;
+      ppvStack_40 = (void **)0x926944;
+      (**(code **)(*param_2 + 0x18))();
+      ppvStack_40 = (void **)0x4;
+      piStack_44 = &this->field_b8;
+      ppvStack_48 = (void **)0x926956;
+      (**(code **)(*param_2 + 0x18))();
     }
     if (0x9fffff < (*param_3 & 0xfff00000)) {
-      pHStack_38 = this + 0xbc;
-      pHStack_3c = param_2;
-      pHStack_40 = (HUDBuy *)0x926972;
+      ppvStack_38 = &this->field_bc;
+      pbStack_3c = (bool *)param_2;
+      ppvStack_40 = (void **)0x926972;
       Stream_ReadWString();
-      pHStack_40 = this + 0xc0;
-      pHStack_44 = param_2;
-      pHStack_48 = (HUDBuy *)0x92697f;
+      ppvStack_40 = &this->field_c0;
+      piStack_44 = param_2;
+      ppvStack_48 = (void **)0x92697f;
       Stream_ReadWString();
-      pHStack_48 = this + 0xc4;
-      pHStack_4c = param_2;
-      pHStack_50 = (HUDBuy *)0x92698c;
+      ppvStack_48 = &this->field_c4;
+      piStack_4c = param_2;
+      ppvStack_50 = (void **)0x92698c;
       Stream_ReadWString();
-      pHStack_50 = this + 200;
-      pHStack_54 = param_2;
-      pHStack_58 = (HUDBuy *)0x926999;
+      ppvStack_50 = &this->field_c8;
+      piStack_54 = param_2;
+      ppvStack_58 = (void **)0x926999;
       Stream_ReadWString();
-      pHStack_58 = this + 0xcc;
-      pHStack_5c = param_2;
-      pHStack_60 = (HUDBuy *)0x9269a6;
+      ppvStack_58 = &this->field_cc;
+      piStack_5c = param_2;
+      ppvStack_60 = (void **)0x9269a6;
       Stream_ReadWString();
-      pHStack_60 = this + 0xd0;
-      pHStack_64 = param_2;
-      pHStack_68 = (HUDBuy *)0x9269b3;
+      ppvStack_60 = &this->field_d0;
+      piStack_64 = param_2;
+      ppvStack_68 = (void **)0x9269b3;
       Stream_ReadWString();
-      pHStack_68 = this + 0xd4;
-      pHStack_6c = param_2;
-      pHStack_70 = (HUDBuy *)0x9269c0;
+      ppvStack_68 = &this->field_d4;
+      piStack_6c = param_2;
+      ppvStack_70 = (void **)0x9269c0;
       Stream_ReadWString();
-      pHStack_70 = this + 0xd8;
-      pHStack_74 = param_2;
+      ppvStack_70 = &this->field_d8;
+      piStack_74 = param_2;
       uStack_78 = 0x9269cd;
       Stream_ReadWString();
     }
-    pHStack_38 = (HUDBuy *)0x8;
-    pHStack_3c = this + 0x214;
-    pHStack_40 = (HUDBuy *)0x9269e2;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_40 = (HUDBuy *)0x4;
-    pHStack_44 = (HUDBuy *)&pHStack_1c;
-    pHStack_48 = (HUDBuy *)0x9269f2;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_48 = pHStack_24;
-    pHStack_4c = (HUDBuy *)0x926a04;
+    ppvStack_38 = (void **)0x8;
+    pbStack_3c = (bool *)&this->field_0x214;
+    ppvStack_40 = (void **)0x9269e2;
+    (**(code **)(*param_2 + 0x18))();
+    ppvStack_40 = (void **)0x4;
+    piStack_44 = (int *)&piStack_1c;
+    ppvStack_48 = (void **)0x9269f2;
+    (**(code **)(*param_2 + 0x18))();
+    ppvStack_48 = (void **)puStack_24;
+    piStack_4c = (int *)0x926a04;
     Vector_Reserve4();
-    pHStack_34 = (HUDBuy *)0x0;
-    if (0 < (int)pHStack_24) {
+    puStack_34 = (undefined1 *)0x0;
+    if (0 < (int)puStack_24) {
       do {
-        pHStack_48 = (HUDBuy *)DAT_01957920;
-        pHStack_4c = (HUDBuy *)0x4;
-        pHStack_50 = (HUDBuy *)param_4;
-        pHStack_54 = param_2;
-        pHStack_58 = (HUDBuy *)0x926a23;
-        pHStack_2c = (HUDBuy *)Serial_CreateObjectFromClass();
-        iVar4 = *(int *)(this + 0x220);
+        ppvStack_48 = (void **)DAT_01957920;
+        piStack_4c = (int *)0x4;
+        ppvStack_50 = (void **)param_4;
+        piStack_54 = param_2;
+        ppvStack_58 = (void **)0x926a23;
+        puStack_2c = (undefined1 *)Serial_CreateObjectFromClass();
+        iVar4 = this->field_220;
         if ((iVar4 == 0) ||
-           ((uint)(*(int *)(this + 0x228) - iVar4 >> 2) <=
-            (uint)(*(int *)(this + 0x224) - iVar4 >> 2))) {
-          pHStack_50 = *(HUDBuy **)(this + 0x224);
-          pHStack_48 = (HUDBuy *)&pHStack_2c;
-          pHStack_4c = (HUDBuy *)0x1;
-          pHStack_54 = (HUDBuy *)0x926a70;
+           ((uint)((int)(this->field_228 - iVar4) >> 2) <=
+            (uint)((int)(this->field_224 - iVar4) >> 2))) {
+          ppvStack_50 = (void **)this->field_224;
+          ppvStack_48 = &puStack_2c;
+          piStack_4c = (int *)0x1;
+          piStack_54 = (int *)0x926a70;
           Vector_InsertCopies4();
         }
         else {
-          piVar1 = *(int **)(this + 0x224);
-          *piVar1 = (int)pHStack_2c;
-          *(int **)(this + 0x224) = piVar1 + 1;
+          piVar1 = (int *)this->field_224;
+          *piVar1 = (int)puStack_2c;
+          this->field_224 = (uint)(piVar1 + 1);
         }
-        pHStack_34 = (HUDBuy *)((int)pHStack_34 + 1);
-      } while ((int)pHStack_34 < (int)pHStack_24);
+        puStack_34 = (undefined1 *)((int)puStack_34 + 1);
+      } while ((int)puStack_34 < (int)puStack_24);
     }
-    pHStack_48 = (HUDBuy *)0x8;
-    pHStack_4c = this + 0x234;
-    pHStack_50 = (HUDBuy *)0x926a93;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_50 = (HUDBuy *)0x4;
-    pHStack_54 = this + 0x23c;
-    pHStack_58 = (HUDBuy *)0x926aa5;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_58 = (HUDBuy *)0x4;
-    pHStack_5c = this + 0x240;
-    pHStack_60 = (HUDBuy *)0x926ab7;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_60 = (HUDBuy *)0x8;
-    pHStack_64 = this + 0x244;
-    pHStack_68 = (HUDBuy *)0x926ac9;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_68 = (HUDBuy *)0x4;
-    pHStack_6c = this + 0x24c;
-    pHStack_70 = (HUDBuy *)0x926adb;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_70 = (HUDBuy *)0x4;
-    pHStack_74 = this + 0x250;
+    ppvStack_48 = (void **)0x8;
+    piStack_4c = (int *)&this->field_0x234;
+    ppvStack_50 = (void **)0x926a93;
+    (**(code **)(*param_2 + 0x18))();
+    ppvStack_50 = (void **)0x4;
+    piStack_54 = (int *)&this->field_0x23c;
+    ppvStack_58 = (void **)0x926aa5;
+    (**(code **)(*param_2 + 0x18))();
+    ppvStack_58 = (void **)0x4;
+    piStack_5c = (int *)&this->field_0x240;
+    ppvStack_60 = (void **)0x926ab7;
+    (**(code **)(*param_2 + 0x18))();
+    ppvStack_60 = (void **)0x8;
+    piStack_64 = (int *)&this->field_0x244;
+    ppvStack_68 = (void **)0x926ac9;
+    (**(code **)(*param_2 + 0x18))();
+    ppvStack_68 = (void **)0x4;
+    piStack_6c = (int *)&this->field_0x24c;
+    ppvStack_70 = (void **)0x926adb;
+    (**(code **)(*param_2 + 0x18))();
+    ppvStack_70 = (void **)0x4;
+    piStack_74 = (int *)&this->field_0x250;
     uStack_78 = 0x926aed;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_78 = 8;
-    pHStack_7c = this + 0x26c;
+    puStack_7c = &this->field_0x26c;
     uStack_80 = 0x926aff;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_80 = 4;
-    pHStack_84 = this + 0x274;
+    puStack_84 = &this->field_0x274;
     uStack_88 = 0x926b11;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_88 = 4;
-    pHStack_8c = this + 0x278;
+    puStack_8c = &this->field_0x278;
     uStack_90 = 0x926b23;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_90 = 4;
-    pHStack_94 = this + 0x27c;
+    puStack_94 = &this->field_0x27c;
     uStack_98 = 0x926b35;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_98 = 8;
-    pHStack_9c = this + 0x280;
+    puStack_9c = &this->field_0x280;
     uStack_a0 = 0x926b47;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_a0 = 8;
-    pHStack_a4 = this + 0x2a8;
+    puStack_a4 = &this->field_0x2a8;
     uStack_a8 = 0x926b59;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_a8 = 8;
-    pHStack_ac = this + 0x2b0;
+    puStack_ac = &this->field_0x2b0;
     puStack_b0 = (uint *)0x926b6b;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     puStack_b0 = (uint *)0x4;
-    ppHStack_b4 = &pHStack_8c;
-    pHStack_b8 = (HUDBuy *)0x926b7b;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_b8 = pHStack_94;
-    pHStack_bc = (HUDBuy *)0x926b8d;
+    ppuStack_b4 = &puStack_8c;
+    ppuStack_b8 = (undefined1 **)0x926b7b;
+    (**(code **)(*param_2 + 0x18))();
+    ppuStack_b8 = (undefined1 **)puStack_94;
+    puStack_bc = (undefined1 *)0x926b8d;
     Vector_Reserve4();
-    pHStack_a4 = (HUDBuy *)0x0;
-    if (0 < (int)pHStack_94) {
+    puStack_a4 = (undefined1 *)0x0;
+    if (0 < (int)puStack_94) {
       do {
-        pHStack_b8 = (HUDBuy *)DAT_01957920;
-        pHStack_bc = (HUDBuy *)0x4;
-        iStack_c0 = param_4;
-        pHStack_c4 = param_2;
+        ppuStack_b8 = (undefined1 **)DAT_01957920;
+        puStack_bc = (undefined1 *)0x4;
+        uStack_c0 = param_4;
+        piStack_c4 = param_2;
         uStack_c8 = 0x926bb0;
-        pHStack_9c = (HUDBuy *)Serial_CreateObjectFromClass();
-        iVar4 = *(int *)(this + 600);
+        puStack_9c = (undefined1 *)Serial_CreateObjectFromClass();
+        iVar4 = this->field_258;
         if ((iVar4 == 0) ||
-           ((uint)(*(int *)(this + 0x260) - iVar4 >> 2) <=
-            (uint)(*(int *)(this + 0x25c) - iVar4 >> 2))) {
-          iStack_c0 = *(int *)(this + 0x25c);
-          pHStack_b8 = (HUDBuy *)&pHStack_9c;
-          pHStack_bc = (HUDBuy *)0x1;
-          pHStack_c4 = (HUDBuy *)0x926bfd;
+           ((uint)((int)(this->field_260 - iVar4) >> 2) <=
+            (uint)((int)(this->field_25c - iVar4) >> 2))) {
+          uStack_c0 = this->field_25c;
+          ppuStack_b8 = &puStack_9c;
+          puStack_bc = (undefined1 *)0x1;
+          piStack_c4 = (int *)0x926bfd;
           Vector_InsertCopies4();
         }
         else {
-          piVar1 = *(int **)(this + 0x25c);
-          *piVar1 = (int)pHStack_9c;
-          *(int **)(this + 0x25c) = piVar1 + 1;
+          piVar1 = (int *)this->field_25c;
+          *piVar1 = (int)puStack_9c;
+          this->field_25c = (uint)(piVar1 + 1);
         }
-        pHStack_a4 = pHStack_a4 + 1;
-      } while ((int)pHStack_a4 < (int)pHStack_94);
+        puStack_a4 = puStack_a4 + 1;
+      } while ((int)puStack_a4 < (int)puStack_94);
     }
-    pHStack_b8 = (HUDBuy *)0x4;
-    pHStack_bc = this + 0x288;
-    iStack_c0 = 0x926c20;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    iStack_c0 = 4;
-    pHStack_c4 = this + 0x28c;
+    ppuStack_b8 = (undefined1 **)0x4;
+    puStack_bc = &this->field_0x288;
+    uStack_c0 = 0x926c20;
+    (**(code **)(*param_2 + 0x18))();
+    uStack_c0 = 4;
+    piStack_c4 = (int *)&this->field_0x28c;
     uStack_c8 = 0x926c32;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_c8 = 4;
-    ppHStack_cc = &pHStack_a4;
-    pHStack_d0 = (HUDBuy *)0x926c42;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_d0 = pHStack_ac;
-    pHStack_d4 = (HUDBuy *)0x926c54;
+    ppuStack_cc = &puStack_a4;
+    pppuStack_d0 = (undefined1 ***)0x926c42;
+    (**(code **)(*param_2 + 0x18))();
+    pppuStack_d0 = (undefined1 ***)puStack_ac;
+    puStack_d4 = (undefined1 *)0x926c54;
     Vector_Reserve4();
-    pHStack_bc = (HUDBuy *)0x0;
-    if (0 < (int)pHStack_ac) {
+    puStack_bc = (undefined1 *)0x0;
+    if (0 < (int)puStack_ac) {
       do {
-        pHStack_d0 = (HUDBuy *)DAT_01957920;
-        pHStack_d4 = (HUDBuy *)0x4;
-        iStack_d8 = param_4;
-        pHStack_dc = param_2;
+        pppuStack_d0 = (undefined1 ***)DAT_01957920;
+        puStack_d4 = (undefined1 *)0x4;
+        uStack_d8 = param_4;
+        piStack_dc = param_2;
         uStack_e0 = 0x926c73;
-        ppHStack_b4 = (HUDBuy **)Serial_CreateObjectFromClass();
-        iVar4 = *(int *)(this + 0x294);
+        ppuStack_b4 = (undefined1 **)Serial_CreateObjectFromClass();
+        iVar4 = this->field_294;
         if ((iVar4 == 0) ||
-           ((uint)(*(int *)(this + 0x29c) - iVar4 >> 2) <=
-            (uint)(*(int *)(this + 0x298) - iVar4 >> 2))) {
-          iStack_d8 = *(int *)(this + 0x298);
-          pHStack_d0 = (HUDBuy *)&ppHStack_b4;
-          pHStack_d4 = (HUDBuy *)0x1;
-          pHStack_dc = (HUDBuy *)0x926cc0;
+           ((uint)((int)(this->field_29c - iVar4) >> 2) <=
+            (uint)((int)(this->field_298 - iVar4) >> 2))) {
+          uStack_d8 = this->field_298;
+          pppuStack_d0 = &ppuStack_b4;
+          puStack_d4 = (undefined1 *)0x1;
+          piStack_dc = (int *)0x926cc0;
           Vector_InsertCopies4();
         }
         else {
-          piVar1 = *(int **)(this + 0x298);
-          *piVar1 = (int)ppHStack_b4;
-          *(int **)(this + 0x298) = piVar1 + 1;
+          piVar1 = (int *)this->field_298;
+          *piVar1 = (int)ppuStack_b4;
+          this->field_298 = (uint)(piVar1 + 1);
         }
-        pHStack_bc = (HUDBuy *)((int)pHStack_bc + 1);
-      } while ((int)pHStack_bc < (int)pHStack_ac);
+        puStack_bc = (undefined1 *)((int)puStack_bc + 1);
+      } while ((int)puStack_bc < (int)puStack_ac);
     }
     puVar3 = puStack_b0;
     if (0x6fffff < (*puStack_b0 & 0xfff00000)) {
-      pHStack_d0 = (HUDBuy *)0x8;
-      pHStack_d4 = this + 0x2b8;
-      iStack_d8 = 0x926cf8;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      iStack_d8 = 4;
-      pHStack_dc = this + 0x2c0;
+      pppuStack_d0 = (undefined1 ***)0x8;
+      puStack_d4 = &this->field_0x2b8;
+      uStack_d8 = 0x926cf8;
+      (**(code **)(*param_2 + 0x18))();
+      uStack_d8 = 4;
+      piStack_dc = &this->field_2c0;
       uStack_e0 = 0x926d0a;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_e0 = 4;
-      pHStack_e4 = this + 0x2c4;
+      piStack_e4 = &this->field_2c4;
       uStack_e8 = 0x926d1c;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_e8 = 8;
-      pHStack_ec = this + 0x2c8;
-      ppHStack_f0 = (HUDBuy **)0x926d2e;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      ppHStack_f0 = (HUDBuy **)0x4;
-      pHStack_f4 = this + 0x2d0;
-      iStack_f8 = 0x926d40;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      iStack_f8 = 4;
-      pHStack_fc = this + 0x2d4;
+      ppiStack_ec = (int **)&this->field_0x2c8;
+      ppuStack_f0 = (undefined1 **)0x926d2e;
+      (**(code **)(*param_2 + 0x18))();
+      ppuStack_f0 = (undefined1 **)0x4;
+      piStack_f4 = &this->field_2d0;
+      uStack_f8 = 0x926d40;
+      (**(code **)(*param_2 + 0x18))();
+      uStack_f8 = 4;
+      piStack_fc = &this->field_2d4;
       uStack_100 = 0x926d52;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
     }
-    pHStack_d0 = (HUDBuy *)0x8;
-    pHStack_d4 = this + 0x2d8;
-    iStack_d8 = 0x926d64;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    iStack_d8 = 4;
-    pHStack_dc = this + 0x2e0;
+    pppuStack_d0 = (undefined1 ***)0x8;
+    puStack_d4 = &this->field_0x2d8;
+    uStack_d8 = 0x926d64;
+    (**(code **)(*param_2 + 0x18))();
+    uStack_d8 = 4;
+    piStack_dc = (int *)&this->field_0x2e0;
     uStack_e0 = 0x926d76;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_e0 = 4;
-    pHStack_e4 = this + 0x2e4;
+    piStack_e4 = (int *)&this->field_0x2e4;
     uStack_e8 = 0x926d88;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     if (0x3fffff < (*puVar3 & 0xfff00000)) {
       uStack_e8 = 8;
-      pHStack_ec = this + 0x300;
-      ppHStack_f0 = (HUDBuy **)0x926dad;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      ppHStack_f0 = (HUDBuy **)0x4;
-      pHStack_f4 = this + 0x308;
-      iStack_f8 = 0x926dbf;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      iStack_f8 = 4;
-      pHStack_fc = this + 0x30c;
+      ppiStack_ec = (int **)&this->field_0x300;
+      ppuStack_f0 = (undefined1 **)0x926dad;
+      (**(code **)(*param_2 + 0x18))();
+      ppuStack_f0 = (undefined1 **)0x4;
+      piStack_f4 = (int *)&this->field_0x308;
+      uStack_f8 = 0x926dbf;
+      (**(code **)(*param_2 + 0x18))();
+      uStack_f8 = 4;
+      piStack_fc = (int *)&this->field_0x30c;
       uStack_100 = 0x926dd1;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_100 = 8;
-      pHStack_104 = this + 0x310;
+      puStack_104 = &this->field_0x310;
       uStack_108 = 0x926de3;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_108 = 4;
-      pHStack_10c = this + 0x318;
+      puStack_10c = &this->field_0x318;
       uStack_110 = 0x926df5;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_110 = 4;
-      pHStack_114 = this + 0x31c;
+      puStack_114 = &this->field_0x31c;
       uStack_118 = 0x926e07;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_118 = 8;
-      pHStack_11c = this + 800;
+      puStack_11c = &this->field_0x320;
       uStack_120 = 0x926e19;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_120 = 4;
-      pHStack_124 = this + 0x328;
+      puStack_124 = &this->field_0x328;
       uStack_128 = 0x926e2b;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_128 = 4;
-      pHStack_12c = this + 0x32c;
+      puStack_12c = &this->field_0x32c;
       uStack_130 = 0x926e3d;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_130 = 8;
-      pHStack_134 = this + 0x330;
+      puStack_134 = &this->field_0x330;
       uStack_138 = 0x926e4f;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_138 = 4;
-      pHStack_13c = this + 0x338;
+      puStack_13c = &this->field_0x338;
       uStack_140 = 0x926e61;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_140 = 4;
-      pHStack_144 = this + 0x33c;
+      puStack_144 = &this->field_0x33c;
       uStack_148 = 0x926e73;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_148 = 8;
-      pHStack_14c = this + 0x340;
+      puStack_14c = &this->field_0x340;
       uStack_150 = 0x926e85;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_150 = 4;
-      pHStack_154 = this + 0x348;
+      puStack_154 = &this->field_0x348;
       uStack_158 = 0x926e97;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_158 = 4;
-      pHStack_15c = this + 0x34c;
+      puStack_15c = &this->field_0x34c;
       uStack_160 = 0x926ea9;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_160 = 8;
-      pHStack_164 = this + 0x350;
+      puStack_164 = &this->field_0x350;
       uStack_168 = 0x926ebb;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_168 = 4;
-      pHStack_16c = this + 0x358;
+      puStack_16c = &this->field_0x358;
       uStack_170 = 0x926ecd;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_170 = 4;
-      pHStack_174 = this + 0x35c;
+      puStack_174 = &this->field_0x35c;
       uStack_178 = 0x926edf;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
     }
     if (0x4fffff < (*puVar3 & 0xfff00000)) {
       uStack_e8 = 8;
-      pHStack_ec = this + 0x360;
-      ppHStack_f0 = (HUDBuy **)0x926f00;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      ppHStack_f0 = (HUDBuy **)0x8;
-      pHStack_f4 = this + 0x368;
-      iStack_f8 = 0x926f12;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      iStack_f8 = 8;
-      pHStack_fc = this + 0x370;
+      ppiStack_ec = (int **)&this->field_0x360;
+      ppuStack_f0 = (undefined1 **)0x926f00;
+      (**(code **)(*param_2 + 0x18))();
+      ppuStack_f0 = (undefined1 **)0x8;
+      piStack_f4 = (int *)&this->field_0x368;
+      uStack_f8 = 0x926f12;
+      (**(code **)(*param_2 + 0x18))();
+      uStack_f8 = 8;
+      piStack_fc = (int *)&this->field_0x370;
       uStack_100 = 0x926f24;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_100 = 8;
-      pHStack_104 = this + 0x378;
+      puStack_104 = &this->field_0x378;
       uStack_108 = 0x926f36;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_108 = 8;
-      pHStack_10c = this + 0x380;
+      puStack_10c = &this->field_0x380;
       uStack_110 = 0x926f48;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_110 = 8;
-      pHStack_114 = this + 0x388;
+      puStack_114 = &this->field_0x388;
       uStack_118 = 0x926f5a;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
     }
     uStack_e8 = 4;
-    pHStack_ec = (HUDBuy *)&pHStack_c4;
-    ppHStack_f0 = (HUDBuy **)0x926f6a;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    ppHStack_f0 = ppHStack_cc;
-    pHStack_f4 = (HUDBuy *)0x926f7c;
+    ppiStack_ec = &piStack_c4;
+    ppuStack_f0 = (undefined1 **)0x926f6a;
+    (**(code **)(*param_2 + 0x18))();
+    ppuStack_f0 = ppuStack_cc;
+    piStack_f4 = (int *)0x926f7c;
     Vector_Reserve4();
-    pHStack_dc = (HUDBuy *)0x0;
-    if (0 < (int)ppHStack_cc) {
+    piStack_dc = (int *)0x0;
+    if (0 < (int)ppuStack_cc) {
       do {
-        ppHStack_f0 = (HUDBuy **)DAT_01957920;
-        pHStack_f4 = (HUDBuy *)0x4;
-        iStack_f8 = param_4;
-        pHStack_fc = param_2;
+        ppuStack_f0 = (undefined1 **)DAT_01957920;
+        piStack_f4 = (int *)0x4;
+        uStack_f8 = param_4;
+        piStack_fc = param_2;
         uStack_100 = 0x926fa0;
-        pHStack_d4 = (HUDBuy *)Serial_CreateObjectFromClass();
-        iVar4 = *(int *)(this + 0x2ec);
+        puStack_d4 = (undefined1 *)Serial_CreateObjectFromClass();
+        iVar4 = this->field_2ec;
         if ((iVar4 == 0) ||
-           ((uint)(*(int *)(this + 0x2f4) - iVar4 >> 2) <=
-            (uint)(*(int *)(this + 0x2f0) - iVar4 >> 2))) {
-          iStack_f8 = *(int *)(this + 0x2f0);
-          ppHStack_f0 = &pHStack_d4;
-          pHStack_f4 = (HUDBuy *)0x1;
-          pHStack_fc = (HUDBuy *)0x926fed;
+           ((uint)((int)(this->field_2f4 - iVar4) >> 2) <=
+            (uint)((int)(this->field_2f0 - iVar4) >> 2))) {
+          uStack_f8 = this->field_2f0;
+          ppuStack_f0 = &puStack_d4;
+          piStack_f4 = (int *)0x1;
+          piStack_fc = (int *)0x926fed;
           Vector_InsertCopies4();
         }
         else {
-          piVar1 = *(int **)(this + 0x2f0);
-          *piVar1 = (int)pHStack_d4;
-          *(int **)(this + 0x2f0) = piVar1 + 1;
+          piVar1 = (int *)this->field_2f0;
+          *piVar1 = (int)puStack_d4;
+          this->field_2f0 = (uint)(piVar1 + 1);
         }
-        pHStack_dc = (HUDBuy *)((int)pHStack_dc + 1);
-      } while ((int)pHStack_dc < (int)ppHStack_cc);
+        piStack_dc = (int *)((int)piStack_dc + 1);
+      } while ((int)piStack_dc < (int)ppuStack_cc);
     }
-    ppHStack_f0 = (HUDBuy **)0x4;
-    pHStack_f4 = this + 0x390;
-    iStack_f8 = 0x927010;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    iStack_f8 = 4;
-    pHStack_fc = this + 0x394;
+    ppuStack_f0 = (undefined1 **)0x4;
+    piStack_f4 = (int *)&this->field_0x390;
+    uStack_f8 = 0x927010;
+    (**(code **)(*param_2 + 0x18))();
+    uStack_f8 = 4;
+    piStack_fc = (int *)&this->field_0x394;
     uStack_100 = 0x927022;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_100 = 4;
-    pHStack_104 = this + 0x398;
+    puStack_104 = &this->field_0x398;
     uStack_108 = 0x927034;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_108 = 4;
-    pHStack_10c = this + 0x39c;
+    puStack_10c = &this->field_0x39c;
     uStack_110 = 0x927046;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_110 = 4;
-    pHStack_114 = this + 0x3a0;
+    puStack_114 = &this->field_0x3a0;
     uStack_118 = 0x927058;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_118 = 4;
-    pHStack_11c = this + 0x3a4;
+    puStack_11c = &this->field_0x3a4;
     uStack_120 = 0x92706a;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_120 = 4;
-    pHStack_124 = this + 0x3a8;
+    puStack_124 = &this->field_0x3a8;
     uStack_128 = 0x92707c;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_128 = 4;
-    pHStack_12c = this + 0x3ac;
+    puStack_12c = &this->field_0x3ac;
     uStack_130 = 0x92708e;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_130 = 4;
-    pHStack_134 = this + 0x3b0;
+    puStack_134 = &this->field_0x3b0;
     uStack_138 = 0x9270a0;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_138 = 8;
-    pHStack_13c = this + 0x3b4;
+    puStack_13c = &this->field_0x3b4;
     uStack_140 = 0x9270b2;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_140 = 4;
-    pHStack_144 = this + 0x3bc;
+    puStack_144 = &this->field_0x3bc;
     uStack_148 = 0x9270c4;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_148 = 4;
-    pHStack_14c = this + 0x3c0;
+    puStack_14c = &this->field_0x3c0;
     uStack_150 = 0x9270d6;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_150 = 8;
-    pHStack_154 = this + 0x3c4;
+    puStack_154 = &this->field_0x3c4;
     uStack_158 = 0x9270e8;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_158 = 4;
-    pHStack_15c = this + 0x3cc;
+    puStack_15c = &this->field_0x3cc;
     uStack_160 = 0x9270fa;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_160 = 4;
-    pHStack_164 = this + 0x3d0;
+    puStack_164 = &this->field_0x3d0;
     uStack_168 = 0x92710c;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_168 = 8;
-    pHStack_16c = this + 0x3d4;
+    puStack_16c = &this->field_0x3d4;
     uStack_170 = 0x92711e;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_170 = 4;
-    pHStack_174 = this + 0x3dc;
+    puStack_174 = &this->field_0x3dc;
     uStack_178 = 0x927130;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_178 = 4;
-    pHStack_17c = this + 0x3e0;
+    puStack_17c = &this->field_0x3e0;
     uStack_180 = 0x927142;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_180 = 8;
-    pHStack_184 = this + 0x3e4;
+    puStack_184 = &this->field_0x3e4;
     uStack_188 = 0x927154;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_188 = 4;
-    pHStack_18c = this + 0x3ec;
+    puStack_18c = &this->field_0x3ec;
     uStack_190 = 0x927166;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_190 = 4;
-    pHStack_194 = this + 0x3f0;
+    puStack_194 = &this->field_0x3f0;
     uStack_198 = 0x927178;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_198 = 8;
-    pHStack_19c = this + 0x3f4;
+    puStack_19c = &this->field_0x3f4;
     uStack_1a0 = 0x92718a;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_1a0 = 4;
-    pHStack_1a4 = this + 0x3fc;
+    puStack_1a4 = &this->field_0x3fc;
     uStack_1a8 = 0x92719c;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_1a8 = 4;
-    pHStack_1ac = this + 0x400;
+    puStack_1ac = &this->field_0x400;
     uStack_1b0 = 0x9271ae;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_1b0 = 4;
-    pHStack_1b4 = this + 0x404;
+    puStack_1b4 = &this->field_0x404;
     uStack_1b8 = 0x9271c0;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_1b8 = 8;
-    pHStack_1bc = this + 0x408;
+    puStack_1bc = &this->field_0x408;
     uStack_1c0 = 0x9271d2;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_1c0 = 8;
-    pHStack_1c4 = this + 0x410;
+    puStack_1c4 = &this->field_0x410;
     uStack_1c8 = 0x9271e4;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_1c8 = 8;
-    pHStack_1cc = this + 0x418;
+    puStack_1cc = &this->field_0x418;
     uStack_1d0 = 0x9271f6;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_1d0 = 8;
-    pHStack_1d4 = this + 0x420;
+    puStack_1d4 = &this->field_0x420;
     uStack_1d8 = 0x927208;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_1d8 = 8;
-    pHStack_1dc = this + 0x428;
+    puStack_1dc = &this->field_0x428;
     uStack_1e0 = 0x92721a;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_1e0 = 8;
-    pHStack_1e4 = this + 0x430;
+    puStack_1e4 = &this->field_0x430;
     uStack_1e8 = 0x92722c;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_1e8 = 4;
-    ppHStack_1ec = &pHStack_1c4;
-    pHStack_1f0 = (HUDBuy *)0x92723c;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_1f0 = pHStack_1cc;
-    ppHStack_1f4 = (HUDBuy **)0x92724e;
+    ppuStack_1ec = &puStack_1c4;
+    ppuStack_1f0 = (undefined1 **)0x92723c;
+    (**(code **)(*param_2 + 0x18))();
+    ppuStack_1f0 = (undefined1 **)puStack_1cc;
+    ppuStack_1f4 = (undefined1 **)0x92724e;
     Vector_Reserve4();
-    pHStack_1dc = (HUDBuy *)0x0;
-    if (0 < (int)pHStack_1cc) {
+    puStack_1dc = (undefined1 *)0x0;
+    if (0 < (int)puStack_1cc) {
       do {
-        pHStack_1f0 = (HUDBuy *)DAT_01957920;
-        ppHStack_1f4 = (HUDBuy **)0x4;
-        pHStack_1f8 = (HUDBuy *)param_4;
-        pHStack_1fc = param_2;
-        pHStack_200 = (HUDBuy *)0x927270;
-        pHStack_1d4 = (HUDBuy *)Serial_CreateObjectFromClass();
-        iVar4 = *(int *)(this + 0x43c);
+        ppuStack_1f0 = (undefined1 **)DAT_01957920;
+        ppuStack_1f4 = (undefined1 **)0x4;
+        ppuStack_1f8 = (undefined1 **)param_4;
+        piStack_1fc = param_2;
+        ppuStack_200 = (undefined1 **)0x927270;
+        puStack_1d4 = (undefined1 *)Serial_CreateObjectFromClass();
+        iVar4 = this->field_43c;
         if ((iVar4 == 0) ||
-           ((uint)(*(int *)(this + 0x444) - iVar4 >> 2) <=
-            (uint)(*(int *)(this + 0x440) - iVar4 >> 2))) {
-          pHStack_1f8 = *(HUDBuy **)(this + 0x440);
-          pHStack_1f0 = (HUDBuy *)&pHStack_1d4;
-          ppHStack_1f4 = (HUDBuy **)0x1;
-          pHStack_1fc = (HUDBuy *)0x9272bd;
+           ((uint)((int)(this->field_444 - iVar4) >> 2) <=
+            (uint)((int)(this->field_440 - iVar4) >> 2))) {
+          ppuStack_1f8 = (undefined1 **)this->field_440;
+          ppuStack_1f0 = &puStack_1d4;
+          ppuStack_1f4 = (undefined1 **)0x1;
+          piStack_1fc = (int *)0x9272bd;
           Vector_InsertCopies4();
         }
         else {
-          piVar1 = *(int **)(this + 0x440);
-          *piVar1 = (int)pHStack_1d4;
-          *(int **)(this + 0x440) = piVar1 + 1;
+          piVar1 = (int *)this->field_440;
+          *piVar1 = (int)puStack_1d4;
+          this->field_440 = (uint)(piVar1 + 1);
         }
-        pHStack_1dc = pHStack_1dc + 1;
-      } while ((int)pHStack_1dc < (int)pHStack_1cc);
+        puStack_1dc = puStack_1dc + 1;
+      } while ((int)puStack_1dc < (int)puStack_1cc);
     }
-    pHStack_1f0 = (HUDBuy *)0x4;
-    ppHStack_1f4 = &pHStack_1cc;
-    pHStack_1f8 = (HUDBuy *)0x9272de;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_1f8 = pHStack_1d4;
-    pHStack_1fc = (HUDBuy *)0x9272f0;
+    ppuStack_1f0 = (undefined1 **)0x4;
+    ppuStack_1f4 = &puStack_1cc;
+    ppuStack_1f8 = (undefined1 **)0x9272de;
+    (**(code **)(*param_2 + 0x18))();
+    ppuStack_1f8 = (undefined1 **)puStack_1d4;
+    piStack_1fc = (int *)0x9272f0;
     Vector_Reserve4();
-    pHStack_1e4 = (HUDBuy *)0x0;
-    if (0 < (int)pHStack_1d4) {
+    puStack_1e4 = (undefined1 *)0x0;
+    if (0 < (int)puStack_1d4) {
       do {
-        pHStack_1f8 = (HUDBuy *)DAT_01957920;
-        pHStack_1fc = (HUDBuy *)0x4;
-        pHStack_200 = (HUDBuy *)param_4;
-        pHStack_204 = param_2;
-        pHStack_208 = (HUDBuy *)0x927310;
-        pHStack_1dc = (HUDBuy *)Serial_CreateObjectFromClass();
-        iVar4 = *(int *)(this + 0x454);
+        ppuStack_1f8 = (undefined1 **)DAT_01957920;
+        piStack_1fc = (int *)0x4;
+        ppuStack_200 = (undefined1 **)param_4;
+        piStack_204 = param_2;
+        pppuStack_208 = (undefined1 ***)0x927310;
+        puStack_1dc = (undefined1 *)Serial_CreateObjectFromClass();
+        iVar4 = this->field_454;
         if ((iVar4 == 0) ||
-           ((uint)(*(int *)(this + 0x45c) - iVar4 >> 2) <=
-            (uint)(*(int *)(this + 0x458) - iVar4 >> 2))) {
-          pHStack_200 = *(HUDBuy **)(this + 0x458);
-          pHStack_1f8 = (HUDBuy *)&pHStack_1dc;
-          pHStack_1fc = (HUDBuy *)0x1;
-          pHStack_204 = (HUDBuy *)0x92735d;
+           ((uint)((int)(this->field_45c - iVar4) >> 2) <=
+            (uint)((int)(this->field_458 - iVar4) >> 2))) {
+          ppuStack_200 = (undefined1 **)this->field_458;
+          ppuStack_1f8 = &puStack_1dc;
+          piStack_1fc = (int *)0x1;
+          piStack_204 = (int *)0x92735d;
           Vector_InsertCopies4();
         }
         else {
-          piVar1 = *(int **)(this + 0x458);
-          *piVar1 = (int)pHStack_1dc;
-          *(int **)(this + 0x458) = piVar1 + 1;
+          piVar1 = (int *)this->field_458;
+          *piVar1 = (int)puStack_1dc;
+          this->field_458 = (uint)(piVar1 + 1);
         }
-        pHStack_1e4 = pHStack_1e4 + 1;
-      } while ((int)pHStack_1e4 < (int)pHStack_1d4);
+        puStack_1e4 = puStack_1e4 + 1;
+      } while ((int)puStack_1e4 < (int)puStack_1d4);
     }
-    pHStack_1f8 = (HUDBuy *)0x4;
-    pHStack_1fc = (HUDBuy *)&pHStack_1d4;
-    pHStack_200 = (HUDBuy *)0x92737e;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_200 = pHStack_1dc;
-    pHStack_204 = (HUDBuy *)0x927390;
+    ppuStack_1f8 = (undefined1 **)0x4;
+    piStack_1fc = (int *)&puStack_1d4;
+    ppuStack_200 = (undefined1 **)0x92737e;
+    (**(code **)(*param_2 + 0x18))();
+    ppuStack_200 = (undefined1 **)puStack_1dc;
+    piStack_204 = (int *)0x927390;
     Vector_Reserve4();
-    ppHStack_1ec = (HUDBuy **)0x0;
-    if (0 < (int)pHStack_1dc) {
+    ppuStack_1ec = (undefined1 **)0x0;
+    if (0 < (int)puStack_1dc) {
       do {
-        pHStack_200 = (HUDBuy *)DAT_01957920;
-        pHStack_204 = (HUDBuy *)0x4;
-        pHStack_208 = (HUDBuy *)param_4;
-        pHStack_20c = param_2;
+        ppuStack_200 = (undefined1 **)DAT_01957920;
+        piStack_204 = (int *)0x4;
+        pppuStack_208 = (undefined1 ***)param_4;
+        piStack_20c = param_2;
         puStack_210 = (uint *)0x9273b0;
-        pHStack_1e4 = (HUDBuy *)Serial_CreateObjectFromClass();
-        iVar4 = *(int *)(this + 0x46c);
+        puStack_1e4 = (undefined1 *)Serial_CreateObjectFromClass();
+        iVar4 = this->field_46c;
         if ((iVar4 == 0) ||
-           ((uint)(*(int *)(this + 0x474) - iVar4 >> 2) <=
-            (uint)(*(int *)(this + 0x470) - iVar4 >> 2))) {
-          pHStack_208 = *(HUDBuy **)(this + 0x470);
-          pHStack_200 = (HUDBuy *)&pHStack_1e4;
-          pHStack_204 = (HUDBuy *)0x1;
-          pHStack_20c = (HUDBuy *)0x9273fd;
+           ((uint)((int)(this->field_474 - iVar4) >> 2) <=
+            (uint)((int)(this->field_470 - iVar4) >> 2))) {
+          pppuStack_208 = (undefined1 ***)this->field_470;
+          ppuStack_200 = &puStack_1e4;
+          piStack_204 = (int *)0x1;
+          piStack_20c = (int *)0x9273fd;
           Vector_InsertCopies4();
         }
         else {
-          piVar1 = *(int **)(this + 0x470);
-          *piVar1 = (int)pHStack_1e4;
-          *(int **)(this + 0x470) = piVar1 + 1;
+          piVar1 = (int *)this->field_470;
+          *piVar1 = (int)puStack_1e4;
+          this->field_470 = (uint)(piVar1 + 1);
         }
-        ppHStack_1ec = (HUDBuy **)((int)ppHStack_1ec + 1);
-      } while ((int)ppHStack_1ec < (int)pHStack_1dc);
+        ppuStack_1ec = (undefined1 **)((int)ppuStack_1ec + 1);
+      } while ((int)ppuStack_1ec < (int)puStack_1dc);
     }
-    pHStack_200 = (HUDBuy *)0x4;
-    pHStack_204 = (HUDBuy *)&pHStack_1dc;
-    pHStack_208 = (HUDBuy *)0x92741e;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_208 = pHStack_1e4;
-    pHStack_20c = (HUDBuy *)0x927430;
+    ppuStack_200 = (undefined1 **)0x4;
+    piStack_204 = (int *)&puStack_1dc;
+    pppuStack_208 = (undefined1 ***)0x92741e;
+    (**(code **)(*param_2 + 0x18))();
+    pppuStack_208 = (undefined1 ***)puStack_1e4;
+    piStack_20c = (int *)0x927430;
     Vector_Reserve4();
-    ppHStack_1f4 = (HUDBuy **)0x0;
-    if (0 < (int)pHStack_1e4) {
+    ppuStack_1f4 = (undefined1 **)0x0;
+    if (0 < (int)puStack_1e4) {
       do {
-        pHStack_208 = (HUDBuy *)DAT_01957920;
-        pHStack_20c = (HUDBuy *)0x4;
+        pppuStack_208 = (undefined1 ***)DAT_01957920;
+        piStack_20c = (int *)0x4;
         puStack_210 = (uint *)param_4;
-        pHStack_214 = param_2;
+        piStack_214 = param_2;
         uStack_218 = 0x927450;
-        ppHStack_1ec = (HUDBuy **)Serial_CreateObjectFromClass();
-        iVar4 = *(int *)(this + 0x484);
+        ppuStack_1ec = (undefined1 **)Serial_CreateObjectFromClass();
+        iVar4 = this->field_484;
         if ((iVar4 == 0) ||
-           ((uint)(*(int *)(this + 0x48c) - iVar4 >> 2) <=
-            (uint)(*(int *)(this + 0x488) - iVar4 >> 2))) {
-          puStack_210 = *(uint **)(this + 0x488);
-          pHStack_208 = (HUDBuy *)&ppHStack_1ec;
-          pHStack_20c = (HUDBuy *)0x1;
-          pHStack_214 = (HUDBuy *)0x92749d;
+           ((uint)((int)(this->field_48c - iVar4) >> 2) <=
+            (uint)((int)(this->field_488 - iVar4) >> 2))) {
+          puStack_210 = (uint *)this->field_488;
+          pppuStack_208 = &ppuStack_1ec;
+          piStack_20c = (int *)0x1;
+          piStack_214 = (int *)0x92749d;
           Vector_InsertCopies4();
         }
         else {
-          piVar1 = *(int **)(this + 0x488);
-          *piVar1 = (int)ppHStack_1ec;
-          *(int **)(this + 0x488) = piVar1 + 1;
+          piVar1 = (int *)this->field_488;
+          *piVar1 = (int)ppuStack_1ec;
+          this->field_488 = (uint)(piVar1 + 1);
         }
-        ppHStack_1f4 = (HUDBuy **)((int)ppHStack_1f4 + 1);
-      } while ((int)ppHStack_1f4 < (int)pHStack_1e4);
+        ppuStack_1f4 = (undefined1 **)((int)ppuStack_1f4 + 1);
+      } while ((int)ppuStack_1f4 < (int)puStack_1e4);
     }
-    pHStack_208 = (HUDBuy *)0x8;
-    pHStack_20c = this + 0x498;
+    pppuStack_208 = (undefined1 ***)0x8;
+    piStack_20c = (int *)&this->field_0x498;
     puStack_210 = (uint *)0x9274c0;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     puStack_210 = (uint *)0x8;
-    pHStack_214 = this + 0x4a0;
+    piStack_214 = (int *)&this->field_0x4a0;
     uStack_218 = 0x9274d2;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_218 = 8;
-    pHStack_21c = this + 0x4a8;
+    puStack_21c = &this->field_0x4a8;
     uStack_220 = 0x9274e4;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_220 = 4;
-    pHStack_224 = this + 0x4b0;
+    puStack_224 = &this->field_0x4b0;
     uStack_228 = 0x9274f6;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_228 = 4;
-    pHStack_22c = this + 0x4b4;
+    puStack_22c = &this->field_0x4b4;
     uStack_230 = 0x927508;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     puVar3 = puStack_210;
     if (0x3fffff < (*puStack_210 & 0xfff00000)) {
       uStack_230 = 8;
-      pHStack_234 = this + 0x4d0;
-      pHStack_238 = (HUDBuy *)0x927531;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      pHStack_238 = (HUDBuy *)0x4;
-      pHStack_23c = this + 0x4d8;
-      iStack_240 = 0x927543;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      iStack_240 = 4;
-      pHStack_244 = this + 0x4dc;
+      ppiStack_234 = (int **)&this->field_0x4d0;
+      ppuStack_238 = (undefined1 **)0x927531;
+      (**(code **)(*param_2 + 0x18))();
+      ppuStack_238 = (undefined1 **)0x4;
+      puStack_23c = &this->field_0x4d8;
+      uStack_240 = 0x927543;
+      (**(code **)(*param_2 + 0x18))();
+      uStack_240 = 4;
+      piStack_244 = (int *)&this->field_0x4dc;
       uStack_248 = 0x927555;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_248 = 8;
-      pHStack_24c = this + 0x4e0;
+      puStack_24c = &this->field_0x4e0;
       uStack_250 = 0x927567;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_250 = 4;
-      pHStack_254 = this + 0x4e8;
+      puStack_254 = &this->field_0x4e8;
       uStack_258 = 0x927579;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_258 = 4;
-      pHStack_25c = this + 0x4ec;
+      puStack_25c = &this->field_0x4ec;
       uStack_260 = 0x92758b;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_260 = 8;
-      pHStack_264 = this + 0x4f0;
+      puStack_264 = &this->field_0x4f0;
       uStack_268 = 0x92759d;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_268 = 4;
-      pHStack_26c = this + 0x4f8;
+      puStack_26c = &this->field_0x4f8;
       uStack_270 = 0x9275af;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_270 = 4;
-      pHStack_274 = this + 0x4fc;
+      puStack_274 = &this->field_0x4fc;
       uStack_278 = 0x9275c1;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_278 = 8;
-      pHStack_27c = this + 0x500;
+      puStack_27c = &this->field_0x500;
       uStack_280 = 0x9275d3;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_280 = 4;
-      pHStack_284 = this + 0x508;
+      puStack_284 = &this->field_0x508;
       uStack_288 = 0x9275e5;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_288 = 4;
-      pHStack_28c = this + 0x50c;
+      puStack_28c = &this->field_0x50c;
       uStack_290 = 0x9275f7;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_290 = 8;
-      pHStack_294 = this + 0x510;
+      puStack_294 = &this->field_0x510;
       uStack_298 = 0x927609;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_298 = 4;
-      pHStack_29c = this + 0x518;
-      pHStack_2a0 = (HUDBuy *)0x92761b;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      pHStack_2a0 = (HUDBuy *)0x4;
-      pHStack_2a4 = this + 0x51c;
+      ppuStack_29c = (undefined1 **)&this->field_0x518;
+      ppuStack_2a0 = (undefined1 **)0x92761b;
+      (**(code **)(*param_2 + 0x18))();
+      ppuStack_2a0 = (undefined1 **)0x4;
+      puStack_2a4 = &this->field_0x51c;
       iStack_2a8 = 0x92762d;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       iStack_2a8 = 8;
-      pHStack_2ac = this + 0x520;
+      piStack_2ac = (int *)&this->field_0x520;
       uStack_2b0 = 0x92763f;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_2b0 = 4;
-      pHStack_2b4 = this + 0x528;
+      puStack_2b4 = &this->field_0x528;
       uStack_2b8 = 0x927651;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_2b8 = 4;
-      pHStack_2bc = this + 0x52c;
+      puStack_2bc = &this->field_0x52c;
       uStack_2c0 = 0x927663;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
     }
     if (0x4fffff < (*puVar3 & 0xfff00000)) {
       uStack_230 = 8;
-      pHStack_234 = this + 0x530;
-      pHStack_238 = (HUDBuy *)0x927684;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      pHStack_238 = (HUDBuy *)0x8;
-      pHStack_23c = this + 0x538;
-      iStack_240 = 0x927696;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      iStack_240 = 8;
-      pHStack_244 = this + 0x540;
+      ppiStack_234 = (int **)&this->field_0x530;
+      ppuStack_238 = (undefined1 **)0x927684;
+      (**(code **)(*param_2 + 0x18))();
+      ppuStack_238 = (undefined1 **)0x8;
+      puStack_23c = &this->field_0x538;
+      uStack_240 = 0x927696;
+      (**(code **)(*param_2 + 0x18))();
+      uStack_240 = 8;
+      piStack_244 = (int *)&this->field_0x540;
       uStack_248 = 0x9276a8;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_248 = 8;
-      pHStack_24c = this + 0x548;
+      puStack_24c = &this->field_0x548;
       uStack_250 = 0x9276ba;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
     }
     uStack_230 = 4;
-    pHStack_234 = (HUDBuy *)&pHStack_20c;
-    pHStack_238 = (HUDBuy *)0x9276ca;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_238 = pHStack_214;
-    pHStack_23c = (HUDBuy *)0x9276dc;
+    ppiStack_234 = &piStack_20c;
+    ppuStack_238 = (undefined1 **)0x9276ca;
+    (**(code **)(*param_2 + 0x18))();
+    ppuStack_238 = (undefined1 **)piStack_214;
+    puStack_23c = (undefined1 *)0x9276dc;
     Vector_Reserve4();
-    pHStack_224 = (HUDBuy *)0x0;
-    if (0 < (int)pHStack_214) {
+    puStack_224 = (undefined1 *)0x0;
+    if (0 < (int)piStack_214) {
       do {
-        pHStack_238 = (HUDBuy *)DAT_01957920;
-        pHStack_23c = (HUDBuy *)0x4;
-        iStack_240 = param_4;
-        pHStack_244 = param_2;
+        ppuStack_238 = (undefined1 **)DAT_01957920;
+        puStack_23c = (undefined1 *)0x4;
+        uStack_240 = param_4;
+        piStack_244 = param_2;
         uStack_248 = 0x927700;
-        pHStack_21c = (HUDBuy *)Serial_CreateObjectFromClass();
-        iVar4 = *(int *)(this + 0x4bc);
+        puStack_21c = (undefined1 *)Serial_CreateObjectFromClass();
+        iVar4 = this->field_4bc;
         if ((iVar4 == 0) ||
-           ((uint)(*(int *)(this + 0x4c4) - iVar4 >> 2) <=
-            (uint)(*(int *)(this + 0x4c0) - iVar4 >> 2))) {
-          iStack_240 = *(int *)(this + 0x4c0);
-          pHStack_238 = (HUDBuy *)&pHStack_21c;
-          pHStack_23c = (HUDBuy *)0x1;
-          pHStack_244 = (HUDBuy *)0x92774d;
+           ((uint)((int)(this->field_4c4 - iVar4) >> 2) <=
+            (uint)((int)(this->field_4c0 - iVar4) >> 2))) {
+          uStack_240 = this->field_4c0;
+          ppuStack_238 = &puStack_21c;
+          puStack_23c = (undefined1 *)0x1;
+          piStack_244 = (int *)0x92774d;
           Vector_InsertCopies4();
         }
         else {
-          piVar1 = *(int **)(this + 0x4c0);
-          *piVar1 = (int)pHStack_21c;
-          *(int **)(this + 0x4c0) = piVar1 + 1;
+          piVar1 = (int *)this->field_4c0;
+          *piVar1 = (int)puStack_21c;
+          this->field_4c0 = (uint)(piVar1 + 1);
         }
-        pHStack_224 = (HUDBuy *)((int)pHStack_224 + 1);
-      } while ((int)pHStack_224 < (int)pHStack_214);
+        puStack_224 = (undefined1 *)((int)puStack_224 + 1);
+      } while ((int)puStack_224 < (int)piStack_214);
     }
-    pHStack_238 = (HUDBuy *)0x4;
-    pHStack_23c = this + 0x550;
-    iStack_240 = 0x927770;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    iStack_240 = 4;
-    pHStack_244 = this + 0x554;
+    ppuStack_238 = (undefined1 **)0x4;
+    puStack_23c = &this->field_0x550;
+    uStack_240 = 0x927770;
+    (**(code **)(*param_2 + 0x18))();
+    uStack_240 = 4;
+    piStack_244 = (int *)&this->field_0x554;
     uStack_248 = 0x927782;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_248 = 4;
-    pHStack_24c = this + 0x558;
+    puStack_24c = &this->field_0x558;
     uStack_250 = 0x927794;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_250 = 8;
-    pHStack_254 = this + 0x55c;
+    puStack_254 = &this->field_0x55c;
     uStack_258 = 0x9277a6;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_258 = 8;
-    pHStack_25c = this + 0x564;
+    puStack_25c = &this->field_0x564;
     uStack_260 = 0x9277b8;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_260 = 4;
-    pHStack_264 = this + 0x56c;
+    puStack_264 = &this->field_0x56c;
     uStack_268 = 0x9277ca;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_268 = 4;
-    pHStack_26c = this + 0x570;
+    puStack_26c = &this->field_0x570;
     uStack_270 = 0x9277dc;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_270 = 8;
-    pHStack_274 = this + 0x574;
+    puStack_274 = &this->field_0x574;
     uStack_278 = 0x9277ee;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_278 = 8;
-    pHStack_27c = this + 0x57c;
+    puStack_27c = &this->field_0x57c;
     uStack_280 = 0x927800;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_280 = 8;
-    pHStack_284 = this + 0x584;
+    puStack_284 = &this->field_0x584;
     uStack_288 = 0x927812;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_288 = 8;
-    pHStack_28c = this + 0x58c;
+    puStack_28c = &this->field_0x58c;
     uStack_290 = 0x927824;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_290 = 8;
-    pHStack_294 = this + 0x594;
+    puStack_294 = &this->field_0x594;
     uStack_298 = 0x927836;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_298 = 4;
-    pHStack_29c = (HUDBuy *)&pHStack_274;
-    pHStack_2a0 = (HUDBuy *)0x927846;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_2a0 = pHStack_27c;
-    pHStack_2a4 = (HUDBuy *)0x927856;
+    ppuStack_29c = &puStack_274;
+    ppuStack_2a0 = (undefined1 **)0x927846;
+    (**(code **)(*param_2 + 0x18))();
+    ppuStack_2a0 = (undefined1 **)puStack_27c;
+    puStack_2a4 = (undefined1 *)0x927856;
     Vector_Reserve4();
     iVar4 = 0;
-    if (0 < (int)pHStack_27c) {
+    if (0 < (int)puStack_27c) {
       do {
-        pHStack_2a0 = (HUDBuy *)DAT_01957920;
-        pHStack_2a4 = (HUDBuy *)0x4;
+        ppuStack_2a0 = (undefined1 **)DAT_01957920;
+        puStack_2a4 = (undefined1 *)0x4;
         iStack_2a8 = param_4;
-        pHStack_2ac = param_2;
+        piStack_2ac = param_2;
         uStack_2b0 = 0x927870;
-        pHStack_284 = (HUDBuy *)Serial_CreateObjectFromClass();
-        pHStack_2a0 = (HUDBuy *)&pHStack_284;
-        pHStack_2a4 = (HUDBuy *)0x927887;
+        puStack_284 = (undefined1 *)Serial_CreateObjectFromClass();
+        ppuStack_2a0 = &puStack_284;
+        puStack_2a4 = (undefined1 *)0x927887;
         Vector_PushBackOrGrow();
         iVar4 = iVar4 + 1;
-      } while (iVar4 < (int)pHStack_27c);
+      } while (iVar4 < (int)puStack_27c);
     }
-    pHStack_2a0 = (HUDBuy *)0x4;
-    pHStack_2a4 = this + 0x5b4;
+    ppuStack_2a0 = (undefined1 **)0x4;
+    puStack_2a4 = &this->field_0x5b4;
     iStack_2a8 = 0x9278a2;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     iStack_2a8 = 4;
-    pHStack_2ac = this + 0x5b8;
+    piStack_2ac = (int *)&this->field_0x5b8;
     uStack_2b0 = 0x9278b4;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_2b0 = 8;
-    pHStack_2b4 = this + 0x5bc;
+    puStack_2b4 = &this->field_0x5bc;
     uStack_2b8 = 0x9278c6;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_2b8 = 8;
-    pHStack_2bc = this + 0x5c4;
+    puStack_2bc = &this->field_0x5c4;
     uStack_2c0 = 0x9278d8;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_2c0 = 8;
-    pHStack_2c4 = this + 0x5cc;
+    puStack_2c4 = &this->field_0x5cc;
     uStack_2c8 = 0x9278ea;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_2c8 = 8;
-    pHStack_2cc = this + 0x5d4;
+    puStack_2cc = &this->field_0x5d4;
     uStack_2d0 = 0x9278fc;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_2d0 = 8;
-    pHStack_2d4 = this + 0x5dc;
+    puStack_2d4 = &this->field_0x5dc;
     uStack_2d8 = 0x92790e;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_2d8 = 8;
-    pHStack_2dc = this + 0x5e4;
+    puStack_2dc = &this->field_0x5e4;
     uStack_2e0 = 0x927920;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_2e0 = 4;
-    pHStack_2e4 = this + 0x5ec;
+    puStack_2e4 = &this->field_0x5ec;
     uStack_2e8 = 0x927932;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_2e8 = 8;
-    pHStack_2ec = this + 0x5f0;
+    puStack_2ec = &this->field_0x5f0;
     uStack_2f0 = 0x927944;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_2f0 = 8;
-    pHStack_2f4 = this + 0x5f8;
+    puStack_2f4 = &this->field_0x5f8;
     uStack_2f8 = 0x927956;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_2f8 = 8;
-    pHStack_2fc = this + 0x600;
+    puStack_2fc = &this->field_0x600;
     uStack_300 = 0x927968;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_300 = 8;
-    pHStack_304 = this + 0x608;
+    puStack_304 = &this->field_0x608;
     uStack_308 = 0x92797a;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_308 = 8;
-    pHStack_30c = this + 0x610;
+    puStack_30c = &this->field_0x610;
     uStack_310 = 0x92798c;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_310 = 8;
-    pHStack_314 = this + 0x618;
+    puStack_314 = &this->field_0x618;
     puStack_318 = (uint *)0x92799e;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     puStack_318 = (uint *)0x4;
-    ppHStack_31c = &pHStack_2f4;
-    pHStack_320 = (HUDBuy *)0x9279ae;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_320 = pHStack_2fc;
-    ppHStack_324 = (HUDBuy **)0x9279be;
+    ppuStack_31c = &puStack_2f4;
+    ppuStack_320 = (undefined1 **)0x9279ae;
+    (**(code **)(*param_2 + 0x18))();
+    ppuStack_320 = (undefined1 **)puStack_2fc;
+    ppuStack_324 = (undefined1 **)0x9279be;
     Vector_Reserve4();
     iVar4 = 0;
-    if (0 < (int)pHStack_2fc) {
+    if (0 < (int)puStack_2fc) {
       do {
-        pHStack_320 = (HUDBuy *)DAT_01957920;
-        ppHStack_324 = (HUDBuy **)0x4;
-        pHStack_328 = (HUDBuy *)param_4;
-        pHStack_32c = param_2;
-        pHStack_330 = (HUDBuy *)0x9279d6;
-        pHStack_304 = (HUDBuy *)Serial_CreateObjectFromClass();
-        pHStack_320 = (HUDBuy *)&pHStack_304;
-        ppHStack_324 = (HUDBuy **)0x9279ed;
+        ppuStack_320 = (undefined1 **)DAT_01957920;
+        ppuStack_324 = (undefined1 **)0x4;
+        ppuStack_328 = (undefined1 **)param_4;
+        piStack_32c = param_2;
+        ppuStack_330 = (undefined1 **)0x9279d6;
+        puStack_304 = (undefined1 *)Serial_CreateObjectFromClass();
+        ppuStack_320 = &puStack_304;
+        ppuStack_324 = (undefined1 **)0x9279ed;
         Vector_PushBackOrGrow();
         iVar4 = iVar4 + 1;
-      } while (iVar4 < (int)pHStack_2fc);
+      } while (iVar4 < (int)puStack_2fc);
     }
-    pHStack_320 = (HUDBuy *)0x4;
-    ppHStack_324 = &pHStack_2fc;
-    pHStack_328 = (HUDBuy *)0x927a06;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_328 = pHStack_304;
-    pHStack_32c = (HUDBuy *)0x927a16;
+    ppuStack_320 = (undefined1 **)0x4;
+    ppuStack_324 = &puStack_2fc;
+    ppuStack_328 = (undefined1 **)0x927a06;
+    (**(code **)(*param_2 + 0x18))();
+    ppuStack_328 = (undefined1 **)puStack_304;
+    piStack_32c = (int *)0x927a16;
     Vector_Reserve4();
     iVar4 = 0;
-    if (0 < (int)pHStack_304) {
+    if (0 < (int)puStack_304) {
       do {
-        pHStack_328 = (HUDBuy *)DAT_01957920;
-        pHStack_32c = (HUDBuy *)0x4;
-        pHStack_330 = (HUDBuy *)param_4;
-        pHStack_334 = param_2;
-        pHStack_338 = (HUDBuy *)0x927a30;
-        pHStack_30c = (HUDBuy *)Serial_CreateObjectFromClass();
-        pHStack_328 = (HUDBuy *)&pHStack_30c;
-        pHStack_32c = (HUDBuy *)0x927a47;
+        ppuStack_328 = (undefined1 **)DAT_01957920;
+        piStack_32c = (int *)0x4;
+        ppuStack_330 = (undefined1 **)param_4;
+        piStack_334 = param_2;
+        pppuStack_338 = (undefined1 ***)0x927a30;
+        puStack_30c = (undefined1 *)Serial_CreateObjectFromClass();
+        ppuStack_328 = &puStack_30c;
+        piStack_32c = (int *)0x927a47;
         Vector_PushBackOrGrow();
         iVar4 = iVar4 + 1;
-      } while (iVar4 < (int)pHStack_304);
+      } while (iVar4 < (int)puStack_304);
     }
-    pHStack_328 = (HUDBuy *)0x4;
-    pHStack_32c = (HUDBuy *)&pHStack_304;
-    pHStack_330 = (HUDBuy *)0x927a60;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_330 = pHStack_30c;
-    pHStack_334 = (HUDBuy *)0x927a70;
+    ppuStack_328 = (undefined1 **)0x4;
+    piStack_32c = (int *)&puStack_304;
+    ppuStack_330 = (undefined1 **)0x927a60;
+    (**(code **)(*param_2 + 0x18))();
+    ppuStack_330 = (undefined1 **)puStack_30c;
+    piStack_334 = (int *)0x927a70;
     Vector_Reserve4();
     iVar4 = 0;
-    if (0 < (int)pHStack_30c) {
+    if (0 < (int)puStack_30c) {
       do {
-        pHStack_330 = (HUDBuy *)DAT_01957920;
-        pHStack_334 = (HUDBuy *)0x4;
-        pHStack_338 = (HUDBuy *)param_4;
-        pHStack_33c = param_2;
-        ppHStack_340 = (HUDBuy **)0x927a90;
-        pHStack_314 = (HUDBuy *)Serial_CreateObjectFromClass();
-        pHStack_330 = (HUDBuy *)&pHStack_314;
-        pHStack_334 = (HUDBuy *)0x927aa7;
+        ppuStack_330 = (undefined1 **)DAT_01957920;
+        piStack_334 = (int *)0x4;
+        pppuStack_338 = (undefined1 ***)param_4;
+        piStack_33c = param_2;
+        pppuStack_340 = (undefined1 ***)0x927a90;
+        puStack_314 = (undefined1 *)Serial_CreateObjectFromClass();
+        ppuStack_330 = &puStack_314;
+        piStack_334 = (int *)0x927aa7;
         Vector_PushBackOrGrow();
         iVar4 = iVar4 + 1;
-      } while (iVar4 < (int)pHStack_30c);
+      } while (iVar4 < (int)puStack_30c);
     }
-    pHStack_330 = (HUDBuy *)0x4;
-    pHStack_334 = (HUDBuy *)&pHStack_30c;
-    pHStack_338 = (HUDBuy *)0x927ac0;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_338 = pHStack_314;
-    pHStack_33c = (HUDBuy *)0x927ad0;
+    ppuStack_330 = (undefined1 **)0x4;
+    piStack_334 = (int *)&puStack_30c;
+    pppuStack_338 = (undefined1 ***)0x927ac0;
+    (**(code **)(*param_2 + 0x18))();
+    pppuStack_338 = (undefined1 ***)puStack_314;
+    piStack_33c = (int *)0x927ad0;
     Vector_Reserve4();
     iVar4 = 0;
-    if (0 < (int)pHStack_314) {
+    if (0 < (int)puStack_314) {
       do {
-        pHStack_338 = (HUDBuy *)DAT_01957920;
-        pHStack_33c = (HUDBuy *)0x4;
-        ppHStack_340 = (HUDBuy **)param_4;
-        pHStack_344 = param_2;
+        pppuStack_338 = (undefined1 ***)DAT_01957920;
+        piStack_33c = (int *)0x4;
+        pppuStack_340 = (undefined1 ***)param_4;
+        piStack_344 = param_2;
         iStack_348 = 0x927af0;
-        ppHStack_31c = (HUDBuy **)Serial_CreateObjectFromClass();
-        pHStack_338 = (HUDBuy *)&ppHStack_31c;
-        pHStack_33c = (HUDBuy *)0x927b07;
+        ppuStack_31c = (undefined1 **)Serial_CreateObjectFromClass();
+        pppuStack_338 = &ppuStack_31c;
+        piStack_33c = (int *)0x927b07;
         Vector_PushBackOrGrow();
         iVar4 = iVar4 + 1;
-      } while (iVar4 < (int)pHStack_314);
+      } while (iVar4 < (int)puStack_314);
     }
     if (0x5fffff < (*puStack_318 & 0xfff00000)) {
-      pHStack_338 = (HUDBuy *)0x4;
-      pHStack_33c = (HUDBuy *)&pHStack_314;
-      ppHStack_340 = (HUDBuy **)0x927b38;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      ppHStack_340 = ppHStack_31c;
-      pHStack_344 = (HUDBuy *)0x927b48;
+      pppuStack_338 = (undefined1 ***)0x4;
+      piStack_33c = (int *)&puStack_314;
+      pppuStack_340 = (undefined1 ***)0x927b38;
+      (**(code **)(*param_2 + 0x18))();
+      pppuStack_340 = (undefined1 ***)ppuStack_31c;
+      piStack_344 = (int *)0x927b48;
       Vector_Reserve4();
       iVar4 = 0;
-      if (0 < (int)ppHStack_31c) {
+      if (0 < (int)ppuStack_31c) {
         do {
-          ppHStack_340 = (HUDBuy **)DAT_01957920;
-          pHStack_344 = (HUDBuy *)0x4;
+          pppuStack_340 = (undefined1 ***)DAT_01957920;
+          piStack_344 = (int *)0x4;
           iStack_348 = param_4;
-          pHStack_34c = param_2;
+          piStack_34c = param_2;
           uStack_350 = 0x927b60;
-          ppHStack_324 = (HUDBuy **)Serial_CreateObjectFromClass();
-          ppHStack_340 = (HUDBuy **)&ppHStack_324;
-          pHStack_344 = (HUDBuy *)0x927b77;
+          ppuStack_324 = (undefined1 **)Serial_CreateObjectFromClass();
+          pppuStack_340 = &ppuStack_324;
+          piStack_344 = (int *)0x927b77;
           Vector_PushBackOrGrow();
           iVar4 = iVar4 + 1;
-        } while (iVar4 < (int)ppHStack_31c);
+        } while (iVar4 < (int)ppuStack_31c);
       }
-      ppHStack_340 = (HUDBuy **)0x4;
-      pHStack_344 = (HUDBuy *)&ppHStack_31c;
+      pppuStack_340 = (undefined1 ***)0x4;
+      piStack_344 = (int *)&ppuStack_31c;
       iStack_348 = 0x927b90;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      pHStack_338 = pHStack_314;
-      pHStack_33c = (HUDBuy *)0x927ba0;
+      (**(code **)(*param_2 + 0x18))();
+      pppuStack_338 = (undefined1 ***)puStack_314;
+      piStack_33c = (int *)0x927ba0;
       Vector_Reserve4();
       iVar4 = 0;
-      if (0 < (int)pHStack_314) {
+      if (0 < (int)puStack_314) {
         do {
-          pHStack_338 = (HUDBuy *)DAT_01957920;
-          pHStack_33c = (HUDBuy *)0x4;
-          ppHStack_340 = (HUDBuy **)param_4;
-          pHStack_344 = param_2;
+          pppuStack_338 = (undefined1 ***)DAT_01957920;
+          piStack_33c = (int *)0x4;
+          pppuStack_340 = (undefined1 ***)param_4;
+          piStack_344 = param_2;
           iStack_348 = 0x927bc0;
-          ppHStack_31c = (HUDBuy **)Serial_CreateObjectFromClass();
-          pHStack_338 = (HUDBuy *)&ppHStack_31c;
-          pHStack_33c = (HUDBuy *)0x927bd7;
+          ppuStack_31c = (undefined1 **)Serial_CreateObjectFromClass();
+          pppuStack_338 = &ppuStack_31c;
+          piStack_33c = (int *)0x927bd7;
           Vector_PushBackOrGrow();
           iVar4 = iVar4 + 1;
-        } while (iVar4 < (int)pHStack_314);
+        } while (iVar4 < (int)puStack_314);
       }
     }
-    pHStack_338 = (HUDBuy *)0x8;
-    pHStack_33c = this + 0x6b0;
-    ppHStack_340 = (HUDBuy **)0x927bf2;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    ppHStack_340 = (HUDBuy **)0x8;
-    pHStack_344 = this + 0x6b8;
+    pppuStack_338 = (undefined1 ***)0x8;
+    piStack_33c = (int *)&this->field_0x6b0;
+    pppuStack_340 = (undefined1 ***)0x927bf2;
+    (**(code **)(*param_2 + 0x18))();
+    pppuStack_340 = (undefined1 ***)0x8;
+    piStack_344 = (int *)&this->field_0x6b8;
     iStack_348 = 0x927c04;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     iStack_348 = 8;
-    pHStack_34c = this + 0x6c0;
+    piStack_34c = (int *)&this->field_0x6c0;
     uStack_350 = 0x927c16;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_350 = 4;
-    pHStack_354 = this + 0x6c8;
+    puStack_354 = &this->field_0x6c8;
     uStack_358 = 0x927c28;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_358 = 4;
-    pHStack_35c = this + 0x6cc;
+    puStack_35c = &this->field_0x6cc;
     uStack_360 = 0x927c3a;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    ppHVar2 = ppHStack_340;
-    if (0x3fffff < ((uint)*ppHStack_340 & 0xfff00000)) {
+    (**(code **)(*param_2 + 0x18))();
+    pppuVar2 = pppuStack_340;
+    if (0x3fffff < ((uint)*pppuStack_340 & 0xfff00000)) {
       uStack_360 = 8;
-      pHStack_364 = this + 0x6e8;
-      pHStack_368 = (HUDBuy *)0x927c63;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      pHStack_368 = (HUDBuy *)0x4;
-      pHStack_36c = this + 0x6f0;
+      ppiStack_364 = (int **)&this->field_0x6e8;
+      ppiStack_368 = (int **)0x927c63;
+      (**(code **)(*param_2 + 0x18))();
+      ppiStack_368 = (int **)0x4;
+      puStack_36c = &this->field_0x6f0;
       iStack_370 = 0x927c75;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       iStack_370 = 4;
-      pHStack_374 = this + 0x6f4;
+      piStack_374 = (int *)&this->field_0x6f4;
       uStack_378 = 0x927c87;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_378 = 8;
-      pHStack_37c = this + 0x6f8;
+      puStack_37c = &this->field_0x6f8;
       uStack_380 = 0x927c99;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_380 = 4;
-      pHStack_384 = this + 0x700;
+      puStack_384 = &this->field_0x700;
       uStack_388 = 0x927cab;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_388 = 4;
-      pHStack_38c = this + 0x704;
+      puStack_38c = &this->field_0x704;
       uStack_390 = 0x927cbd;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_390 = 8;
-      pHStack_394 = this + 0x708;
+      puStack_394 = &this->field_0x708;
       uStack_398 = 0x927ccf;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_398 = 4;
-      pHStack_39c = this + 0x710;
+      puStack_39c = &this->field_0x710;
       uStack_3a0 = 0x927ce1;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_3a0 = 4;
-      pHStack_3a4 = this + 0x714;
+      puStack_3a4 = &this->field_0x714;
       uStack_3a8 = 0x927cf3;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_3a8 = 8;
-      pHStack_3ac = this + 0x718;
+      puStack_3ac = &this->field_0x718;
       uStack_3b0 = 0x927d05;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_3b0 = 4;
-      pHStack_3b4 = this + 0x720;
+      puStack_3b4 = &this->field_0x720;
       uStack_3b8 = 0x927d17;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_3b8 = 4;
-      pHStack_3bc = this + 0x724;
+      puStack_3bc = &this->field_0x724;
       uStack_3c0 = 0x927d29;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_3c0 = 8;
-      pHStack_3c4 = this + 0x728;
+      puStack_3c4 = &this->field_0x728;
       uStack_3c8 = 0x927d3b;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_3c8 = 4;
-      pHStack_3cc = this + 0x730;
-      pHStack_3d0 = (HUDBuy *)0x927d4d;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      pHStack_3d0 = (HUDBuy *)0x4;
-      pHStack_3d4 = this + 0x734;
+      ppuStack_3cc = (undefined1 **)&this->field_0x730;
+      ppuStack_3d0 = (undefined1 **)0x927d4d;
+      (**(code **)(*param_2 + 0x18))();
+      ppuStack_3d0 = (undefined1 **)0x4;
+      puStack_3d4 = &this->field_0x734;
       iStack_3d8 = 0x927d5f;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       iStack_3d8 = 8;
-      pHStack_3dc = this + 0x738;
+      piStack_3dc = (int *)&this->field_0x738;
       uStack_3e0 = 0x927d71;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_3e0 = 4;
-      pHStack_3e4 = this + 0x740;
+      puStack_3e4 = &this->field_0x740;
       uStack_3e8 = 0x927d83;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_3e8 = 4;
-      pHStack_3ec = this + 0x744;
+      puStack_3ec = &this->field_0x744;
       uStack_3f0 = 0x927d95;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
     }
-    if (0x4fffff < ((uint)*ppHVar2 & 0xfff00000)) {
+    if (0x4fffff < ((uint)*pppuVar2 & 0xfff00000)) {
       uStack_360 = 8;
-      pHStack_364 = this + 0x748;
-      pHStack_368 = (HUDBuy *)0x927db6;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      pHStack_368 = (HUDBuy *)0x8;
-      pHStack_36c = this + 0x750;
+      ppiStack_364 = (int **)&this->field_0x748;
+      ppiStack_368 = (int **)0x927db6;
+      (**(code **)(*param_2 + 0x18))();
+      ppiStack_368 = (int **)0x8;
+      puStack_36c = &this->field_0x750;
       iStack_370 = 0x927dc8;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       iStack_370 = 8;
-      pHStack_374 = this + 0x758;
+      piStack_374 = (int *)&this->field_0x758;
       uStack_378 = 0x927dda;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_378 = 8;
-      pHStack_37c = this + 0x760;
+      puStack_37c = &this->field_0x760;
       uStack_380 = 0x927dec;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
     }
     uStack_360 = 4;
-    pHStack_364 = (HUDBuy *)&pHStack_33c;
-    pHStack_368 = (HUDBuy *)0x927dfc;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_368 = pHStack_344;
-    pHStack_36c = (HUDBuy *)0x927e0c;
+    ppiStack_364 = &piStack_33c;
+    ppiStack_368 = (int **)0x927dfc;
+    (**(code **)(*param_2 + 0x18))();
+    ppiStack_368 = (int **)piStack_344;
+    puStack_36c = (undefined1 *)0x927e0c;
     Vector_Reserve4();
     iVar4 = 0;
-    if (0 < (int)pHStack_344) {
+    if (0 < (int)piStack_344) {
       do {
-        pHStack_368 = (HUDBuy *)DAT_01957920;
-        pHStack_36c = (HUDBuy *)0x4;
+        ppiStack_368 = (int **)DAT_01957920;
+        puStack_36c = (undefined1 *)0x4;
         iStack_370 = param_4;
-        pHStack_374 = param_2;
+        piStack_374 = param_2;
         uStack_378 = 0x927e24;
-        pHStack_34c = (HUDBuy *)Serial_CreateObjectFromClass();
-        pHStack_368 = (HUDBuy *)&pHStack_34c;
-        pHStack_36c = (HUDBuy *)0x927e3b;
+        piStack_34c = (int *)Serial_CreateObjectFromClass();
+        ppiStack_368 = &piStack_34c;
+        puStack_36c = (undefined1 *)0x927e3b;
         Vector_PushBackOrGrow();
         iVar4 = iVar4 + 1;
-      } while (iVar4 < (int)pHStack_344);
+      } while (iVar4 < (int)piStack_344);
     }
-    pHStack_368 = (HUDBuy *)0x4;
-    pHStack_36c = this + 0x768;
+    ppiStack_368 = (int **)0x4;
+    puStack_36c = &this->field_0x768;
     iStack_370 = 0x927e56;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     iStack_370 = 4;
-    pHStack_374 = this + 0x76c;
+    piStack_374 = (int *)&this->field_0x76c;
     uStack_378 = 0x927e68;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_378 = 4;
-    pHStack_37c = this + 0x770;
+    puStack_37c = &this->field_0x770;
     uStack_380 = 0x927e7a;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_380 = 8;
-    pHStack_384 = this + 0x774;
+    puStack_384 = &this->field_0x774;
     uStack_388 = 0x927e8c;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_388 = 8;
-    pHStack_38c = this + 0x77c;
+    puStack_38c = &this->field_0x77c;
     uStack_390 = 0x927e9e;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_390 = 4;
-    pHStack_394 = this + 0x784;
+    puStack_394 = &this->field_0x784;
     uStack_398 = 0x927eb0;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_398 = 4;
-    pHStack_39c = this + 0x788;
+    puStack_39c = &this->field_0x788;
     uStack_3a0 = 0x927ec2;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_3a0 = 8;
-    pHStack_3a4 = this + 0x78c;
+    puStack_3a4 = &this->field_0x78c;
     uStack_3a8 = 0x927ed4;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_3a8 = 8;
-    pHStack_3ac = this + 0x794;
+    puStack_3ac = &this->field_0x794;
     uStack_3b0 = 0x927ee6;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_3b0 = 8;
-    pHStack_3b4 = this + 0x79c;
+    puStack_3b4 = &this->field_0x79c;
     uStack_3b8 = 0x927ef8;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_3b8 = 8;
-    pHStack_3bc = this + 0x7a4;
+    puStack_3bc = &this->field_0x7a4;
     uStack_3c0 = 0x927f0a;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_3c0 = 8;
-    pHStack_3c4 = this + 0x7ac;
+    puStack_3c4 = &this->field_0x7ac;
     uStack_3c8 = 0x927f1c;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_3c8 = 4;
-    pHStack_3cc = (HUDBuy *)&pHStack_3a4;
-    pHStack_3d0 = (HUDBuy *)0x927f2c;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_3d0 = pHStack_3ac;
-    pHStack_3d4 = (HUDBuy *)0x927f3c;
+    ppuStack_3cc = &puStack_3a4;
+    ppuStack_3d0 = (undefined1 **)0x927f2c;
+    (**(code **)(*param_2 + 0x18))();
+    ppuStack_3d0 = (undefined1 **)puStack_3ac;
+    puStack_3d4 = (undefined1 *)0x927f3c;
     Vector_Reserve4();
     iVar4 = 0;
-    if (0 < (int)pHStack_3ac) {
+    if (0 < (int)puStack_3ac) {
       do {
-        pHStack_3d0 = (HUDBuy *)DAT_01957920;
-        pHStack_3d4 = (HUDBuy *)0x4;
+        ppuStack_3d0 = (undefined1 **)DAT_01957920;
+        puStack_3d4 = (undefined1 *)0x4;
         iStack_3d8 = param_4;
-        pHStack_3dc = param_2;
+        piStack_3dc = param_2;
         uStack_3e0 = 0x927f54;
-        pHStack_3b4 = (HUDBuy *)Serial_CreateObjectFromClass();
-        pHStack_3d0 = (HUDBuy *)&pHStack_3b4;
-        pHStack_3d4 = (HUDBuy *)0x927f6b;
+        puStack_3b4 = (undefined1 *)Serial_CreateObjectFromClass();
+        ppuStack_3d0 = &puStack_3b4;
+        puStack_3d4 = (undefined1 *)0x927f6b;
         Vector_PushBackOrGrow();
         iVar4 = iVar4 + 1;
-      } while (iVar4 < (int)pHStack_3ac);
+      } while (iVar4 < (int)puStack_3ac);
     }
-    pHStack_3d0 = (HUDBuy *)0x4;
-    pHStack_3d4 = this + 0x7cc;
+    ppuStack_3d0 = (undefined1 **)0x4;
+    puStack_3d4 = &this->field_0x7cc;
     iStack_3d8 = 0x927f86;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     iStack_3d8 = 4;
-    pHStack_3dc = this + 2000;
+    piStack_3dc = (int *)&this->field_0x7d0;
     uStack_3e0 = 0x927f98;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_3e0 = 8;
-    pHStack_3e4 = this + 0x7d4;
+    puStack_3e4 = &this->field_0x7d4;
     uStack_3e8 = 0x927faa;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_3e8 = 8;
-    pHStack_3ec = this + 0x7dc;
+    puStack_3ec = &this->field_0x7dc;
     uStack_3f0 = 0x927fbc;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_3f0 = 8;
-    pHStack_3f4 = this + 0x7e4;
+    puStack_3f4 = &this->field_0x7e4;
     uStack_3f8 = 0x927fce;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_3f8 = 8;
-    pHStack_3fc = this + 0x7ec;
+    puStack_3fc = &this->field_0x7ec;
     uStack_400 = 0x927fe0;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_400 = 8;
-    pHStack_404 = this + 0x7f4;
+    puStack_404 = &this->field_0x7f4;
     uStack_408 = 0x927ff2;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_408 = 8;
-    pHStack_40c = this + 0x7fc;
+    puStack_40c = &this->field_0x7fc;
     uStack_410 = 0x928004;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_410 = 4;
-    pHStack_414 = this + 0x804;
+    puStack_414 = &this->field_0x804;
     uStack_418 = 0x928016;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_418 = 8;
-    pHStack_41c = this + 0x808;
+    puStack_41c = &this->field_0x808;
     uStack_420 = 0x928028;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_420 = 8;
-    pHStack_424 = this + 0x810;
+    puStack_424 = &this->field_0x810;
     uStack_428 = 0x92803a;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_428 = 8;
-    pHStack_42c = this + 0x818;
+    puStack_42c = &this->field_0x818;
     uStack_430 = 0x92804c;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_430 = 8;
-    pHStack_434 = this + 0x820;
+    puStack_434 = &this->field_0x820;
     uStack_438 = 0x92805e;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_438 = 8;
-    pHStack_43c = this + 0x828;
+    puStack_43c = &this->field_0x828;
     uStack_440 = 0x928070;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_440 = 8;
-    pHStack_444 = this + 0x830;
+    puStack_444 = &this->field_0x830;
     puStack_448 = (uint *)0x928082;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     puStack_448 = (uint *)0x4;
-    ppHStack_44c = &pHStack_424;
-    pHStack_450 = (HUDBuy *)0x928092;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_450 = pHStack_42c;
-    ppHStack_454 = (HUDBuy **)0x9280a2;
+    ppuStack_44c = &puStack_424;
+    ppuStack_450 = (undefined1 **)0x928092;
+    (**(code **)(*param_2 + 0x18))();
+    ppuStack_450 = (undefined1 **)puStack_42c;
+    ppuStack_454 = (undefined1 **)0x9280a2;
     Vector_Reserve4();
     iVar4 = 0;
-    if (0 < (int)pHStack_42c) {
+    if (0 < (int)puStack_42c) {
       do {
-        pHStack_450 = (HUDBuy *)DAT_01957920;
-        ppHStack_454 = (HUDBuy **)0x4;
-        pHStack_458 = (HUDBuy *)param_4;
-        pHStack_45c = param_2;
-        pHStack_460 = (HUDBuy *)0x9280c0;
-        pHStack_434 = (HUDBuy *)Serial_CreateObjectFromClass();
-        pHStack_450 = (HUDBuy *)&pHStack_434;
-        ppHStack_454 = (HUDBuy **)0x9280d7;
+        ppuStack_450 = (undefined1 **)DAT_01957920;
+        ppuStack_454 = (undefined1 **)0x4;
+        ppuStack_458 = (undefined1 **)param_4;
+        piStack_45c = param_2;
+        ppuStack_460 = (undefined1 **)0x9280c0;
+        puStack_434 = (undefined1 *)Serial_CreateObjectFromClass();
+        ppuStack_450 = &puStack_434;
+        ppuStack_454 = (undefined1 **)0x9280d7;
         Vector_PushBackOrGrow();
         iVar4 = iVar4 + 1;
-      } while (iVar4 < (int)pHStack_42c);
+      } while (iVar4 < (int)puStack_42c);
     }
-    pHStack_450 = (HUDBuy *)0x4;
-    ppHStack_454 = &pHStack_42c;
-    pHStack_458 = (HUDBuy *)0x9280f0;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_458 = pHStack_434;
-    pHStack_45c = (HUDBuy *)0x928100;
+    ppuStack_450 = (undefined1 **)0x4;
+    ppuStack_454 = &puStack_42c;
+    ppuStack_458 = (undefined1 **)0x9280f0;
+    (**(code **)(*param_2 + 0x18))();
+    ppuStack_458 = (undefined1 **)puStack_434;
+    piStack_45c = (int *)0x928100;
     Vector_Reserve4();
     iVar4 = 0;
-    if (0 < (int)pHStack_434) {
+    if (0 < (int)puStack_434) {
       do {
-        pHStack_458 = (HUDBuy *)DAT_01957920;
-        pHStack_45c = (HUDBuy *)0x4;
-        pHStack_460 = (HUDBuy *)param_4;
-        pHStack_464 = param_2;
-        pHStack_468 = (HUDBuy *)0x928120;
-        pHStack_43c = (HUDBuy *)Serial_CreateObjectFromClass();
-        pHStack_458 = (HUDBuy *)&pHStack_43c;
-        pHStack_45c = (HUDBuy *)0x928137;
+        ppuStack_458 = (undefined1 **)DAT_01957920;
+        piStack_45c = (int *)0x4;
+        ppuStack_460 = (undefined1 **)param_4;
+        piStack_464 = param_2;
+        pppuStack_468 = (undefined1 ***)0x928120;
+        puStack_43c = (undefined1 *)Serial_CreateObjectFromClass();
+        ppuStack_458 = &puStack_43c;
+        piStack_45c = (int *)0x928137;
         Vector_PushBackOrGrow();
         iVar4 = iVar4 + 1;
-      } while (iVar4 < (int)pHStack_434);
+      } while (iVar4 < (int)puStack_434);
     }
-    pHStack_458 = (HUDBuy *)0x4;
-    pHStack_45c = (HUDBuy *)&pHStack_434;
-    pHStack_460 = (HUDBuy *)0x928150;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_460 = pHStack_43c;
-    pHStack_464 = (HUDBuy *)0x928160;
+    ppuStack_458 = (undefined1 **)0x4;
+    piStack_45c = (int *)&puStack_434;
+    ppuStack_460 = (undefined1 **)0x928150;
+    (**(code **)(*param_2 + 0x18))();
+    ppuStack_460 = (undefined1 **)puStack_43c;
+    piStack_464 = (int *)0x928160;
     Vector_Reserve4();
     iVar4 = 0;
-    if (0 < (int)pHStack_43c) {
+    if (0 < (int)puStack_43c) {
       do {
-        pHStack_460 = (HUDBuy *)DAT_01957920;
-        pHStack_464 = (HUDBuy *)0x4;
-        pHStack_468 = (HUDBuy *)param_4;
-        pHStack_46c = param_2;
-        ppHStack_470 = (HUDBuy **)0x928180;
-        pHStack_444 = (HUDBuy *)Serial_CreateObjectFromClass();
-        pHStack_460 = (HUDBuy *)&pHStack_444;
-        pHStack_464 = (HUDBuy *)0x928197;
+        ppuStack_460 = (undefined1 **)DAT_01957920;
+        piStack_464 = (int *)0x4;
+        pppuStack_468 = (undefined1 ***)param_4;
+        piStack_46c = param_2;
+        pppuStack_470 = (undefined1 ***)0x928180;
+        puStack_444 = (undefined1 *)Serial_CreateObjectFromClass();
+        ppuStack_460 = &puStack_444;
+        piStack_464 = (int *)0x928197;
         Vector_PushBackOrGrow();
         iVar4 = iVar4 + 1;
-      } while (iVar4 < (int)pHStack_43c);
+      } while (iVar4 < (int)puStack_43c);
     }
-    pHStack_460 = (HUDBuy *)0x4;
-    pHStack_464 = (HUDBuy *)&pHStack_43c;
-    pHStack_468 = (HUDBuy *)0x9281b0;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_468 = pHStack_444;
-    pHStack_46c = (HUDBuy *)0x9281c0;
+    ppuStack_460 = (undefined1 **)0x4;
+    piStack_464 = (int *)&puStack_43c;
+    pppuStack_468 = (undefined1 ***)0x9281b0;
+    (**(code **)(*param_2 + 0x18))();
+    pppuStack_468 = (undefined1 ***)puStack_444;
+    piStack_46c = (int *)0x9281c0;
     Vector_Reserve4();
     iVar4 = 0;
-    if (0 < (int)pHStack_444) {
+    if (0 < (int)puStack_444) {
       do {
-        pHStack_468 = (HUDBuy *)DAT_01957920;
-        pHStack_46c = (HUDBuy *)0x4;
-        ppHStack_470 = (HUDBuy **)param_4;
-        pHStack_474 = param_2;
+        pppuStack_468 = (undefined1 ***)DAT_01957920;
+        piStack_46c = (int *)0x4;
+        pppuStack_470 = (undefined1 ***)param_4;
+        piStack_474 = param_2;
         iStack_478 = 0x9281e0;
-        ppHStack_44c = (HUDBuy **)Serial_CreateObjectFromClass();
-        pHStack_468 = (HUDBuy *)&ppHStack_44c;
-        pHStack_46c = (HUDBuy *)0x9281f7;
+        ppuStack_44c = (undefined1 **)Serial_CreateObjectFromClass();
+        pppuStack_468 = &ppuStack_44c;
+        piStack_46c = (int *)0x9281f7;
         Vector_PushBackOrGrow();
         iVar4 = iVar4 + 1;
-      } while (iVar4 < (int)pHStack_444);
+      } while (iVar4 < (int)puStack_444);
     }
     if (0x5fffff < (*puStack_448 & 0xfff00000)) {
-      pHStack_468 = (HUDBuy *)0x4;
-      pHStack_46c = (HUDBuy *)&pHStack_444;
-      ppHStack_470 = (HUDBuy **)0x928228;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      ppHStack_470 = ppHStack_44c;
-      pHStack_474 = (HUDBuy *)0x928238;
+      pppuStack_468 = (undefined1 ***)0x4;
+      piStack_46c = (int *)&puStack_444;
+      pppuStack_470 = (undefined1 ***)0x928228;
+      (**(code **)(*param_2 + 0x18))();
+      pppuStack_470 = (undefined1 ***)ppuStack_44c;
+      piStack_474 = (int *)0x928238;
       Vector_Reserve4();
       iVar4 = 0;
-      if (0 < (int)ppHStack_44c) {
+      if (0 < (int)ppuStack_44c) {
         do {
-          ppHStack_470 = (HUDBuy **)DAT_01957920;
-          pHStack_474 = (HUDBuy *)0x4;
+          pppuStack_470 = (undefined1 ***)DAT_01957920;
+          piStack_474 = (int *)0x4;
           iStack_478 = param_4;
-          pHStack_47c = param_2;
+          piStack_47c = param_2;
           uStack_480 = 0x928250;
-          ppHStack_454 = (HUDBuy **)Serial_CreateObjectFromClass();
-          ppHStack_470 = (HUDBuy **)&ppHStack_454;
-          pHStack_474 = (HUDBuy *)0x928267;
+          ppuStack_454 = (undefined1 **)Serial_CreateObjectFromClass();
+          pppuStack_470 = &ppuStack_454;
+          piStack_474 = (int *)0x928267;
           Vector_PushBackOrGrow();
           iVar4 = iVar4 + 1;
-        } while (iVar4 < (int)ppHStack_44c);
+        } while (iVar4 < (int)ppuStack_44c);
       }
-      ppHStack_470 = (HUDBuy **)0x4;
-      pHStack_474 = (HUDBuy *)&ppHStack_44c;
+      pppuStack_470 = (undefined1 ***)0x4;
+      piStack_474 = (int *)&ppuStack_44c;
       iStack_478 = 0x928280;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      pHStack_468 = pHStack_444;
-      pHStack_46c = (HUDBuy *)0x928290;
+      (**(code **)(*param_2 + 0x18))();
+      pppuStack_468 = (undefined1 ***)puStack_444;
+      piStack_46c = (int *)0x928290;
       Vector_Reserve4();
       iVar4 = 0;
-      if (0 < (int)pHStack_444) {
+      if (0 < (int)puStack_444) {
         do {
-          pHStack_468 = (HUDBuy *)DAT_01957920;
-          pHStack_46c = (HUDBuy *)0x4;
-          ppHStack_470 = (HUDBuy **)param_4;
-          pHStack_474 = param_2;
+          pppuStack_468 = (undefined1 ***)DAT_01957920;
+          piStack_46c = (int *)0x4;
+          pppuStack_470 = (undefined1 ***)param_4;
+          piStack_474 = param_2;
           iStack_478 = 0x9282b0;
-          ppHStack_44c = (HUDBuy **)Serial_CreateObjectFromClass();
-          pHStack_468 = (HUDBuy *)&ppHStack_44c;
-          pHStack_46c = (HUDBuy *)0x9282c7;
+          ppuStack_44c = (undefined1 **)Serial_CreateObjectFromClass();
+          pppuStack_468 = &ppuStack_44c;
+          piStack_46c = (int *)0x9282c7;
           Vector_PushBackOrGrow();
           iVar4 = iVar4 + 1;
-        } while (iVar4 < (int)pHStack_444);
+        } while (iVar4 < (int)puStack_444);
       }
     }
-    pHStack_468 = (HUDBuy *)0x8;
-    pHStack_46c = this + 0x8c8;
-    ppHStack_470 = (HUDBuy **)0x9282e2;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    ppHStack_470 = (HUDBuy **)0x8;
-    pHStack_474 = this + 0x8d0;
+    pppuStack_468 = (undefined1 ***)0x8;
+    piStack_46c = (int *)&this->field_0x8c8;
+    pppuStack_470 = (undefined1 ***)0x9282e2;
+    (**(code **)(*param_2 + 0x18))();
+    pppuStack_470 = (undefined1 ***)0x8;
+    piStack_474 = (int *)&this->field_0x8d0;
     iStack_478 = 0x9282f4;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     iStack_478 = 8;
-    pHStack_47c = this + 0x8d8;
+    piStack_47c = (int *)&this->field_0x8d8;
     uStack_480 = 0x928306;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_480 = 4;
-    pHStack_484 = this + 0x8e0;
+    puStack_484 = &this->field_0x8e0;
     uStack_488 = 0x928318;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_488 = 4;
-    pHStack_48c = this + 0x8e4;
+    puStack_48c = &this->field_0x8e4;
     uStack_490 = 0x92832a;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    ppHVar2 = ppHStack_470;
-    if (0x3fffff < ((uint)*ppHStack_470 & 0xfff00000)) {
+    (**(code **)(*param_2 + 0x18))();
+    pppuVar2 = pppuStack_470;
+    if (0x3fffff < ((uint)*pppuStack_470 & 0xfff00000)) {
       uStack_490 = 8;
-      pHStack_494 = this + 0x900;
-      pHStack_498 = (HUDBuy *)0x928353;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      pHStack_498 = (HUDBuy *)0x4;
-      pHStack_49c = this + 0x908;
+      ppiStack_494 = (int **)&this->field_0x900;
+      ppiStack_498 = (int **)0x928353;
+      (**(code **)(*param_2 + 0x18))();
+      ppiStack_498 = (int **)0x4;
+      puStack_49c = &this->field_0x908;
       iStack_4a0 = 0x928365;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       iStack_4a0 = 4;
-      pHStack_4a4 = this + 0x90c;
+      piStack_4a4 = (int *)&this->field_0x90c;
       uStack_4a8 = 0x928377;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_4a8 = 8;
-      pHStack_4ac = this + 0x910;
+      puStack_4ac = &this->field_0x910;
       uStack_4b0 = 0x928389;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_4b0 = 4;
-      pHStack_4b4 = this + 0x918;
+      puStack_4b4 = &this->field_0x918;
       uStack_4b8 = 0x92839b;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_4b8 = 4;
-      pHStack_4bc = this + 0x91c;
+      puStack_4bc = &this->field_0x91c;
       uStack_4c0 = 0x9283ad;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_4c0 = 8;
-      pHStack_4c4 = this + 0x920;
+      puStack_4c4 = &this->field_0x920;
       uStack_4c8 = 0x9283bf;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_4c8 = 4;
-      pHStack_4cc = this + 0x928;
+      puStack_4cc = &this->field_0x928;
       uStack_4d0 = 0x9283d1;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_4d0 = 4;
-      pHStack_4d4 = this + 0x92c;
+      puStack_4d4 = &this->field_0x92c;
       uStack_4d8 = 0x9283e3;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_4d8 = 8;
-      pHStack_4dc = this + 0x930;
+      puStack_4dc = &this->field_0x930;
       uStack_4e0 = 0x9283f5;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_4e0 = 4;
-      pHStack_4e4 = this + 0x938;
+      puStack_4e4 = &this->field_0x938;
       uStack_4e8 = 0x928407;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_4e8 = 4;
-      pHStack_4ec = this + 0x93c;
+      puStack_4ec = &this->field_0x93c;
       uStack_4f0 = 0x928419;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_4f0 = 8;
-      pHStack_4f4 = this + 0x940;
-      pHStack_4f8 = (HUDBuy *)0x92842b;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      pHStack_4f8 = (HUDBuy *)0x4;
-      pHStack_4fc = this + 0x948;
+      ppuStack_4f4 = (undefined1 **)&this->field_0x940;
+      ppuStack_4f8 = (undefined1 **)0x92842b;
+      (**(code **)(*param_2 + 0x18))();
+      ppuStack_4f8 = (undefined1 **)0x4;
+      puStack_4fc = &this->field_0x948;
       iStack_500 = 0x92843d;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       iStack_500 = 4;
-      pHStack_504 = this + 0x94c;
+      piStack_504 = (int *)&this->field_0x94c;
       uStack_508 = 0x92844f;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_508 = 8;
-      pHStack_50c = this + 0x950;
+      puStack_50c = &this->field_0x950;
       uStack_510 = 0x928461;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_510 = 4;
-      pHStack_514 = this + 0x958;
+      puStack_514 = &this->field_0x958;
       uStack_518 = 0x928473;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_518 = 4;
-      pHStack_51c = this + 0x95c;
+      puStack_51c = &this->field_0x95c;
       uStack_520 = 0x928485;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
     }
-    if (0x4fffff < ((uint)*ppHVar2 & 0xfff00000)) {
+    if (0x4fffff < ((uint)*pppuVar2 & 0xfff00000)) {
       uStack_490 = 8;
-      pHStack_494 = this + 0x960;
-      pHStack_498 = (HUDBuy *)0x9284a6;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      pHStack_498 = (HUDBuy *)0x8;
-      pHStack_49c = this + 0x968;
+      ppiStack_494 = (int **)&this->field_0x960;
+      ppiStack_498 = (int **)0x9284a6;
+      (**(code **)(*param_2 + 0x18))();
+      ppiStack_498 = (int **)0x8;
+      puStack_49c = &this->field_0x968;
       iStack_4a0 = 0x9284b8;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       iStack_4a0 = 8;
-      pHStack_4a4 = this + 0x970;
+      piStack_4a4 = (int *)&this->field_0x970;
       uStack_4a8 = 0x9284ca;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
       uStack_4a8 = 8;
-      pHStack_4ac = this + 0x978;
+      puStack_4ac = &this->field_0x978;
       uStack_4b0 = 0x9284dc;
-      (**(code **)(*(int *)param_2 + 0x18))();
+      (**(code **)(*param_2 + 0x18))();
     }
     uStack_490 = 4;
-    pHStack_494 = (HUDBuy *)&pHStack_46c;
-    pHStack_498 = (HUDBuy *)0x9284ec;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_498 = pHStack_474;
-    pHStack_49c = (HUDBuy *)0x9284fc;
+    ppiStack_494 = &piStack_46c;
+    ppiStack_498 = (int **)0x9284ec;
+    (**(code **)(*param_2 + 0x18))();
+    ppiStack_498 = (int **)piStack_474;
+    puStack_49c = (undefined1 *)0x9284fc;
     Vector_Reserve4();
     iVar4 = 0;
-    if (0 < (int)pHStack_474) {
+    if (0 < (int)piStack_474) {
       do {
-        pHStack_498 = (HUDBuy *)DAT_01957920;
-        pHStack_49c = (HUDBuy *)0x4;
+        ppiStack_498 = (int **)DAT_01957920;
+        puStack_49c = (undefined1 *)0x4;
         iStack_4a0 = param_4;
-        pHStack_4a4 = param_2;
+        piStack_4a4 = param_2;
         uStack_4a8 = 0x928514;
-        pHStack_47c = (HUDBuy *)Serial_CreateObjectFromClass();
-        pHStack_498 = (HUDBuy *)&pHStack_47c;
-        pHStack_49c = (HUDBuy *)0x92852b;
+        piStack_47c = (int *)Serial_CreateObjectFromClass();
+        ppiStack_498 = &piStack_47c;
+        puStack_49c = (undefined1 *)0x92852b;
         Vector_PushBackOrGrow();
         iVar4 = iVar4 + 1;
-      } while (iVar4 < (int)pHStack_474);
+      } while (iVar4 < (int)piStack_474);
     }
-    pHStack_498 = (HUDBuy *)0x4;
-    pHStack_49c = this + 0x980;
+    ppiStack_498 = (int **)0x4;
+    puStack_49c = &this->field_0x980;
     iStack_4a0 = 0x928546;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     iStack_4a0 = 4;
-    pHStack_4a4 = this + 0x984;
+    piStack_4a4 = (int *)&this->field_0x984;
     uStack_4a8 = 0x928558;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_4a8 = 4;
-    pHStack_4ac = this + 0x988;
+    puStack_4ac = &this->field_0x988;
     uStack_4b0 = 0x92856a;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_4b0 = 8;
-    pHStack_4b4 = this + 0x98c;
+    puStack_4b4 = &this->field_0x98c;
     uStack_4b8 = 0x92857c;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_4b8 = 8;
-    pHStack_4bc = this + 0x994;
+    puStack_4bc = &this->field_0x994;
     uStack_4c0 = 0x92858e;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_4c0 = 4;
-    pHStack_4c4 = this + 0x99c;
+    puStack_4c4 = &this->field_0x99c;
     uStack_4c8 = 0x9285a0;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_4c8 = 8;
-    pHStack_4cc = this + 0x9a0;
+    puStack_4cc = &this->field_0x9a0;
     uStack_4d0 = 0x9285b2;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_4d0 = 8;
-    pHStack_4d4 = this + 0x9a8;
+    puStack_4d4 = &this->field_0x9a8;
     uStack_4d8 = 0x9285c4;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_4d8 = 8;
-    pHStack_4dc = this + 0x9b0;
+    puStack_4dc = &this->field_0x9b0;
     uStack_4e0 = 0x9285d6;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_4e0 = 8;
-    pHStack_4e4 = this + 0x9b8;
+    puStack_4e4 = &this->field_0x9b8;
     uStack_4e8 = 0x9285e8;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_4e8 = 8;
-    pHStack_4ec = this + 0x9c0;
+    puStack_4ec = &this->field_0x9c0;
     uStack_4f0 = 0x9285fa;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_4f0 = 4;
-    pHStack_4f4 = (HUDBuy *)&pHStack_4cc;
-    pHStack_4f8 = (HUDBuy *)0x92860a;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_4f8 = pHStack_4d4;
-    pHStack_4fc = (HUDBuy *)0x92861a;
+    ppuStack_4f4 = &puStack_4cc;
+    ppuStack_4f8 = (undefined1 **)0x92860a;
+    (**(code **)(*param_2 + 0x18))();
+    ppuStack_4f8 = (undefined1 **)puStack_4d4;
+    puStack_4fc = (undefined1 *)0x92861a;
     Vector_Reserve4();
     iVar4 = 0;
-    if (0 < (int)pHStack_4d4) {
+    if (0 < (int)puStack_4d4) {
       do {
-        pHStack_4f8 = (HUDBuy *)DAT_01957920;
-        pHStack_4fc = (HUDBuy *)0x4;
+        ppuStack_4f8 = (undefined1 **)DAT_01957920;
+        puStack_4fc = (undefined1 *)0x4;
         iStack_500 = param_4;
-        pHStack_504 = param_2;
+        piStack_504 = param_2;
         uStack_508 = 0x928632;
-        pHStack_4dc = (HUDBuy *)Serial_CreateObjectFromClass();
-        pHStack_4f8 = (HUDBuy *)&pHStack_4dc;
-        pHStack_4fc = (HUDBuy *)0x928649;
+        puStack_4dc = (undefined1 *)Serial_CreateObjectFromClass();
+        ppuStack_4f8 = &puStack_4dc;
+        puStack_4fc = (undefined1 *)0x928649;
         Vector_PushBackOrGrow();
         iVar4 = iVar4 + 1;
-      } while (iVar4 < (int)pHStack_4d4);
+      } while (iVar4 < (int)puStack_4d4);
     }
-    pHStack_4f8 = (HUDBuy *)0x4;
-    pHStack_4fc = this + 0x9e0;
+    ppuStack_4f8 = (undefined1 **)0x4;
+    puStack_4fc = &this->field_0x9e0;
     iStack_500 = 0x928664;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     iStack_500 = 4;
-    pHStack_504 = this + 0x9e4;
+    piStack_504 = (int *)&this->field_0x9e4;
     uStack_508 = 0x928676;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_508 = 8;
-    pHStack_50c = this + 0x9e8;
+    puStack_50c = &this->field_0x9e8;
     uStack_510 = 0x928688;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_510 = 8;
-    pHStack_514 = this + 0x9f0;
+    puStack_514 = &this->field_0x9f0;
     uStack_518 = 0x92869a;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_518 = 8;
-    pHStack_51c = this + 0x9f8;
+    puStack_51c = &this->field_0x9f8;
     uStack_520 = 0x9286ac;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_520 = 8;
-    pHStack_524 = this + 0xa00;
+    puStack_524 = &this->field_0xa00;
     uStack_528 = 0x9286be;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_528 = 8;
-    pHStack_52c = this + 0xa08;
+    puStack_52c = &this->field_0xa08;
     uStack_530 = 0x9286d0;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_530 = 8;
-    pHStack_534 = this + 0xa10;
+    puStack_534 = &this->field_0xa10;
     uStack_538 = 0x9286e2;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_538 = 4;
-    pHStack_53c = this + 0xa18;
+    puStack_53c = &this->field_0xa18;
     uStack_540 = 0x9286f4;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_540 = 8;
-    pHStack_544 = this + 0xa1c;
+    puStack_544 = &this->field_0xa1c;
     uStack_548 = 0x928706;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_548 = 8;
-    pHStack_54c = this + 0xa24;
+    puStack_54c = &this->field_0xa24;
     uStack_550 = 0x928718;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_550 = 8;
-    pHStack_554 = this + 0xa2c;
+    puStack_554 = &this->field_0xa2c;
     uStack_558 = 0x92872a;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_558 = 8;
-    pHStack_55c = this + 0xa34;
+    puStack_55c = &this->field_0xa34;
     uStack_560 = 0x92873c;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_560 = 8;
-    pHStack_564 = this + 0xa3c;
+    puStack_564 = &this->field_0xa3c;
     uStack_568 = 0x92874e;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_568 = 8;
-    pHStack_56c = this + 0xa44;
+    puStack_56c = &this->field_0xa44;
     puStack_570 = (uint *)0x928760;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     puStack_570 = (uint *)0x4;
-    ppHStack_574 = &pHStack_54c;
-    pHStack_578 = (HUDBuy *)0x928770;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_578 = pHStack_554;
-    ppHStack_57c = (HUDBuy **)0x928780;
+    ppuStack_574 = &puStack_54c;
+    ppuStack_578 = (undefined1 **)0x928770;
+    (**(code **)(*param_2 + 0x18))();
+    ppuStack_578 = (undefined1 **)puStack_554;
+    ppuStack_57c = (undefined1 **)0x928780;
     Vector_Reserve4();
     iVar4 = 0;
-    if (0 < (int)pHStack_554) {
+    if (0 < (int)puStack_554) {
       do {
-        pHStack_578 = (HUDBuy *)DAT_01957920;
-        ppHStack_57c = (HUDBuy **)0x4;
-        pHStack_55c = (HUDBuy *)Serial_CreateObjectFromClass(param_2,param_4);
-        pHStack_578 = (HUDBuy *)&pHStack_55c;
-        ppHStack_57c = (HUDBuy **)0x9287b7;
+        ppuStack_578 = (undefined1 **)DAT_01957920;
+        ppuStack_57c = (undefined1 **)0x4;
+        puStack_55c = (undefined1 *)Serial_CreateObjectFromClass(param_2,param_4);
+        ppuStack_578 = &puStack_55c;
+        ppuStack_57c = (undefined1 **)0x9287b7;
         Vector_PushBackOrGrow();
         iVar4 = iVar4 + 1;
-      } while (iVar4 < (int)pHStack_554);
+      } while (iVar4 < (int)puStack_554);
     }
-    pHStack_578 = (HUDBuy *)0x4;
-    ppHStack_57c = &pHStack_554;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    Vector_Reserve4(pHStack_55c);
+    ppuStack_578 = (undefined1 **)0x4;
+    ppuStack_57c = &puStack_554;
+    (**(code **)(*param_2 + 0x18))();
+    Vector_Reserve4(puStack_55c);
     iVar4 = 0;
-    if (0 < (int)pHStack_55c) {
+    if (0 < (int)puStack_55c) {
       do {
-        pHStack_564 = (HUDBuy *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-        Vector_PushBackOrGrow(&pHStack_564);
+        puStack_564 = (undefined1 *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
+        Vector_PushBackOrGrow(&puStack_564);
         iVar4 = iVar4 + 1;
-      } while (iVar4 < (int)pHStack_55c);
+      } while (iVar4 < (int)puStack_55c);
     }
-    (**(code **)(*(int *)param_2 + 0x18))(&pHStack_55c,4);
-    Vector_Reserve4(pHStack_564);
+    (**(code **)(*param_2 + 0x18))(&puStack_55c,4);
+    Vector_Reserve4(puStack_564);
     iVar4 = 0;
-    if (0 < (int)pHStack_564) {
+    if (0 < (int)puStack_564) {
       do {
-        pHStack_56c = (HUDBuy *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-        Vector_PushBackOrGrow(&pHStack_56c);
+        puStack_56c = (undefined1 *)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
+        Vector_PushBackOrGrow(&puStack_56c);
         iVar4 = iVar4 + 1;
-      } while (iVar4 < (int)pHStack_564);
+      } while (iVar4 < (int)puStack_564);
     }
-    (**(code **)(*(int *)param_2 + 0x18))(&pHStack_564,4);
-    Vector_Reserve4(pHStack_56c);
+    (**(code **)(*param_2 + 0x18))(&puStack_564,4);
+    Vector_Reserve4(puStack_56c);
     iVar4 = 0;
-    if (0 < (int)pHStack_56c) {
+    if (0 < (int)puStack_56c) {
       do {
-        ppHStack_574 = (HUDBuy **)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-        Vector_PushBackOrGrow(&ppHStack_574);
+        ppuStack_574 = (undefined1 **)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
+        Vector_PushBackOrGrow(&ppuStack_574);
         iVar4 = iVar4 + 1;
-      } while (iVar4 < (int)pHStack_56c);
+      } while (iVar4 < (int)puStack_56c);
     }
     if (0x5fffff < (*puStack_570 & 0xfff00000)) {
-      (**(code **)(*(int *)param_2 + 0x18))(&pHStack_56c,4);
-      Vector_Reserve4(ppHStack_574);
+      (**(code **)(*param_2 + 0x18))(&puStack_56c,4);
+      Vector_Reserve4(ppuStack_574);
       iVar4 = 0;
-      if (0 < (int)ppHStack_574) {
+      if (0 < (int)ppuStack_574) {
         do {
-          ppHStack_57c = (HUDBuy **)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-          Vector_PushBackOrGrow(&ppHStack_57c);
+          ppuStack_57c = (undefined1 **)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920)
+          ;
+          Vector_PushBackOrGrow(&ppuStack_57c);
           iVar4 = iVar4 + 1;
-        } while (iVar4 < (int)ppHStack_574);
+        } while (iVar4 < (int)ppuStack_574);
       }
-      (**(code **)(*(int *)param_2 + 0x18))(&ppHStack_574,4);
-      Vector_Reserve4(pHStack_56c);
+      (**(code **)(*param_2 + 0x18))(&ppuStack_574,4);
+      Vector_Reserve4(puStack_56c);
       iVar4 = 0;
-      if (0 < (int)pHStack_56c) {
+      if (0 < (int)puStack_56c) {
         do {
-          ppHStack_574 = (HUDBuy **)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-          Vector_PushBackOrGrow(&ppHStack_574);
+          ppuStack_574 = (undefined1 **)Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920)
+          ;
+          Vector_PushBackOrGrow(&ppuStack_574);
           iVar4 = iVar4 + 1;
-        } while (iVar4 < (int)pHStack_56c);
+        } while (iVar4 < (int)puStack_56c);
       }
     }
-    (**(code **)(*(int *)param_2 + 0x18))(this + 0xadc,8);
-    (**(code **)(*(int *)param_2 + 0x18))(this + 0xae4,8);
+    (**(code **)(*param_2 + 0x18))(this + 1,8);
+    (**(code **)(*param_2 + 0x18))(&this[1].base.base.id_08,8);
   }
   return;
 }
@@ -26121,242 +26141,249 @@ HUDBuy * __thiscall sr::HUDBuy::ctor_dtor(HUDBuy *this,undefined4 param_2)
   puStack_8 = &LAB_00e68a82;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  HUDElement::ctor_dtor((HUDElement *)this,param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0xbc) = 0;
-  *(undefined4 *)(this + 0xc0) = 0;
-  *(undefined4 *)(this + 0xc4) = 0;
-  *(undefined4 *)(this + 200) = 0;
-  *(undefined4 *)(this + 0xcc) = 0;
-  *(undefined4 *)(this + 0xd0) = 0;
-  *(undefined4 *)(this + 0xd4) = 0;
-  *(undefined4 *)(this + 0xd8) = 0;
-  *(undefined4 *)(this + 0xdc) = 0;
-  *(undefined4 *)(this + 0x10c) = 0;
-  *(undefined4 *)(this + 0x110) = 0;
-  *(undefined4 *)(this + 0x114) = 0;
-  *(undefined4 *)(this + 0x118) = 0;
-  *(undefined4 *)(this + 0x11c) = 0;
-  *(undefined4 *)(this + 0x124) = 0;
-  *(undefined4 *)(this + 0x128) = 0;
-  *(undefined4 *)(this + 300) = 0;
-  *(undefined4 *)(this + 0x130) = 0;
-  *(undefined4 *)(this + 0x134) = 0;
-  *(undefined4 *)(this + 0x13c) = 0;
-  *(undefined4 *)(this + 0x140) = 0;
-  *(undefined4 *)(this + 0x144) = 0;
-  *(undefined4 *)(this + 0x148) = 0;
-  *(undefined4 *)(this + 0x14c) = 0;
-  *(undefined4 *)(this + 0x154) = 0;
-  *(undefined4 *)(this + 0x158) = 0;
-  *(undefined4 *)(this + 0x15c) = 0;
-  *(undefined4 *)(this + 0x160) = 0;
-  *(undefined4 *)(this + 0x164) = 0;
-  *(undefined4 *)(this + 0x16c) = 0;
-  *(undefined4 *)(this + 0x170) = 0;
-  *(undefined4 *)(this + 0x174) = 0;
-  *(undefined4 *)(this + 0x178) = 0;
-  *(undefined4 *)(this + 0x17c) = 0;
-  *(undefined4 *)(this + 0x188) = 0;
-  *(undefined4 *)(this + 0x18c) = 0;
-  *(undefined4 *)(this + 400) = 0;
-  *(undefined4 *)(this + 0x194) = 0;
-  *(undefined4 *)(this + 0x198) = 0;
-  *(undefined4 *)(this + 0x1a0) = 0;
-  *(undefined4 *)(this + 0x1a4) = 0;
-  *(undefined4 *)(this + 0x1a8) = 0;
-  *(undefined4 *)(this + 0x1ac) = 0;
-  *(undefined4 *)(this + 0x1b0) = 0;
-  *(undefined4 *)(this + 0x1b8) = 0;
-  *(undefined4 *)(this + 0x1bc) = 0;
-  *(undefined4 *)(this + 0x1c0) = 0;
-  *(undefined4 *)(this + 0x1c4) = 0;
-  *(undefined4 *)(this + 0x1c8) = 0;
-  *(undefined4 *)(this + 0x1d0) = 0;
-  *(undefined4 *)(this + 0x1d4) = 0;
-  *(undefined4 *)(this + 0x1d8) = 0;
-  *(undefined4 *)(this + 0x1dc) = 0;
-  *(undefined4 *)(this + 0x1e0) = 0;
-  *(undefined4 *)(this + 0x1e8) = 0;
-  *(undefined4 *)(this + 0x1ec) = 0;
-  *(undefined4 *)(this + 0x1f0) = 0;
-  *(undefined4 *)(this + 500) = 0;
-  *(undefined4 *)(this + 0x1f8) = 0;
-  *(undefined4 *)(this + 0x220) = 0;
-  *(undefined4 *)(this + 0x224) = 0;
-  *(undefined4 *)(this + 0x228) = 0;
-  *(undefined4 *)(this + 0x22c) = 0;
-  *(undefined4 *)(this + 0x230) = 0;
-  *(undefined4 *)(this + 600) = 0;
-  *(undefined4 *)(this + 0x25c) = 0;
-  *(undefined4 *)(this + 0x260) = 0;
-  *(undefined4 *)(this + 0x264) = 0;
-  *(undefined4 *)(this + 0x268) = 0;
-  *(undefined4 *)(this + 0x294) = 0;
-  *(undefined4 *)(this + 0x298) = 0;
-  *(undefined4 *)(this + 0x29c) = 0;
-  *(undefined4 *)(this + 0x2a0) = 0;
-  *(undefined4 *)(this + 0x2a4) = 0;
-  *(undefined4 *)(this + 0x2ec) = 0;
-  *(undefined4 *)(this + 0x2f0) = 0;
-  *(undefined4 *)(this + 0x2f4) = 0;
-  *(undefined4 *)(this + 0x2f8) = 0;
-  *(undefined4 *)(this + 0x2fc) = 0;
-  *(undefined4 *)(this + 0x43c) = 0;
-  *(undefined4 *)(this + 0x440) = 0;
-  *(undefined4 *)(this + 0x444) = 0;
-  *(undefined4 *)(this + 0x448) = 0;
-  *(undefined4 *)(this + 0x44c) = 0;
-  *(undefined4 *)(this + 0x454) = 0;
-  *(undefined4 *)(this + 0x458) = 0;
-  *(undefined4 *)(this + 0x45c) = 0;
-  *(undefined4 *)(this + 0x460) = 0;
-  *(undefined4 *)(this + 0x464) = 0;
-  *(undefined4 *)(this + 0x46c) = 0;
-  *(undefined4 *)(this + 0x470) = 0;
-  *(undefined4 *)(this + 0x474) = 0;
-  *(undefined4 *)(this + 0x478) = 0;
-  *(undefined4 *)(this + 0x47c) = 0;
-  *(undefined4 *)(this + 0x484) = 0;
-  *(undefined4 *)(this + 0x488) = 0;
-  *(undefined4 *)(this + 0x48c) = 0;
-  *(undefined4 *)(this + 0x490) = 0;
-  *(undefined4 *)(this + 0x494) = 0;
-  *(undefined4 *)(this + 0x4bc) = 0;
-  *(undefined4 *)(this + 0x4c0) = 0;
-  *(undefined4 *)(this + 0x4c4) = 0;
-  *(undefined4 *)(this + 0x4c8) = 0;
-  *(undefined4 *)(this + 0x4cc) = 0;
-  *(undefined4 *)(this + 0x5a0) = 0;
-  *(undefined4 *)(this + 0x5a4) = 0;
-  *(undefined4 *)(this + 0x5a8) = 0;
-  *(undefined4 *)(this + 0x5ac) = 0;
-  *(undefined4 *)(this + 0x5b0) = 0;
-  *(undefined4 *)(this + 0x624) = 0;
-  *(undefined4 *)(this + 0x628) = 0;
-  *(undefined4 *)(this + 0x62c) = 0;
-  *(undefined4 *)(this + 0x630) = 0;
-  *(undefined4 *)(this + 0x634) = 0;
-  *(undefined4 *)(this + 0x63c) = 0;
-  *(undefined4 *)(this + 0x640) = 0;
-  *(undefined4 *)(this + 0x644) = 0;
-  *(undefined4 *)(this + 0x648) = 0;
-  *(undefined4 *)(this + 0x64c) = 0;
-  *(undefined4 *)(this + 0x654) = 0;
-  *(undefined4 *)(this + 0x658) = 0;
-  *(undefined4 *)(this + 0x65c) = 0;
-  *(undefined4 *)(this + 0x660) = 0;
-  *(undefined4 *)(this + 0x664) = 0;
-  *(undefined4 *)(this + 0x66c) = 0;
-  *(undefined4 *)(this + 0x670) = 0;
-  *(undefined4 *)(this + 0x674) = 0;
-  *(undefined4 *)(this + 0x678) = 0;
-  *(undefined4 *)(this + 0x67c) = 0;
-  *(undefined4 *)(this + 0x684) = 0;
-  *(undefined4 *)(this + 0x688) = 0;
-  *(undefined4 *)(this + 0x68c) = 0;
-  *(undefined4 *)(this + 0x690) = 0;
-  *(undefined4 *)(this + 0x694) = 0;
-  *(undefined4 *)(this + 0x69c) = 0;
-  *(undefined4 *)(this + 0x6a0) = 0;
-  *(undefined4 *)(this + 0x6a4) = 0;
-  *(undefined4 *)(this + 0x6a8) = 0;
-  *(undefined4 *)(this + 0x6ac) = 0;
-  *(undefined4 *)(this + 0x6d4) = 0;
-  *(undefined4 *)(this + 0x6d8) = 0;
-  *(undefined4 *)(this + 0x6dc) = 0;
-  *(undefined4 *)(this + 0x6e0) = 0;
-  *(undefined4 *)(this + 0x6e4) = 0;
-  *(undefined4 *)(this + 0x7b8) = 0;
-  *(undefined4 *)(this + 0x7bc) = 0;
-  *(undefined4 *)(this + 0x7c0) = 0;
-  *(undefined4 *)(this + 0x7c4) = 0;
-  *(undefined4 *)(this + 0x7c8) = 0;
-  *(undefined4 *)(this + 0x83c) = 0;
-  *(undefined4 *)(this + 0x840) = 0;
-  *(undefined4 *)(this + 0x844) = 0;
-  *(undefined4 *)(this + 0x848) = 0;
-  *(undefined4 *)(this + 0x84c) = 0;
-  *(undefined4 *)(this + 0x854) = 0;
-  *(undefined4 *)(this + 0x858) = 0;
-  *(undefined4 *)(this + 0x85c) = 0;
-  *(undefined4 *)(this + 0x860) = 0;
-  *(undefined4 *)(this + 0x864) = 0;
-  *(undefined4 *)(this + 0x86c) = 0;
-  *(undefined4 *)(this + 0x870) = 0;
-  *(undefined4 *)(this + 0x874) = 0;
-  *(undefined4 *)(this + 0x878) = 0;
-  *(undefined4 *)(this + 0x87c) = 0;
-  *(undefined4 *)(this + 0x884) = 0;
-  *(undefined4 *)(this + 0x888) = 0;
-  *(undefined4 *)(this + 0x88c) = 0;
-  *(undefined4 *)(this + 0x890) = 0;
-  *(undefined4 *)(this + 0x894) = 0;
-  *(undefined4 *)(this + 0x89c) = 0;
-  *(undefined4 *)(this + 0x8a0) = 0;
-  *(undefined4 *)(this + 0x8a4) = 0;
-  *(undefined4 *)(this + 0x8a8) = 0;
-  *(undefined4 *)(this + 0x8ac) = 0;
-  *(undefined4 *)(this + 0x8b4) = 0;
-  *(undefined4 *)(this + 0x8b8) = 0;
-  *(undefined4 *)(this + 0x8bc) = 0;
-  *(undefined4 *)(this + 0x8c0) = 0;
-  *(undefined4 *)(this + 0x8c4) = 0;
-  *(undefined4 *)(this + 0x8ec) = 0;
-  *(undefined4 *)(this + 0x8f0) = 0;
-  *(undefined4 *)(this + 0x8f4) = 0;
-  *(undefined4 *)(this + 0x8f8) = 0;
-  *(undefined4 *)(this + 0x8fc) = 0;
-  *(undefined4 *)(this + 0x9cc) = 0;
-  *(undefined4 *)(this + 0x9d0) = 0;
-  *(undefined4 *)(this + 0x9d4) = 0;
-  *(undefined4 *)(this + 0x9d8) = 0;
-  *(undefined4 *)(this + 0x9dc) = 0;
-  *(undefined4 *)(this + 0xa50) = 0;
-  *(undefined4 *)(this + 0xa54) = 0;
-  *(undefined4 *)(this + 0xa58) = 0;
-  *(undefined4 *)(this + 0xa5c) = 0;
-  *(undefined4 *)(this + 0xa60) = 0;
-  *(undefined4 *)(this + 0xa68) = 0;
-  *(undefined4 *)(this + 0xa6c) = 0;
-  *(undefined4 *)(this + 0xa70) = 0;
-  *(undefined4 *)(this + 0xa74) = 0;
-  *(undefined4 *)(this + 0xa78) = 0;
-  *(undefined4 *)(this + 0xa80) = 0;
-  *(undefined4 *)(this + 0xa84) = 0;
-  *(undefined4 *)(this + 0xa88) = 0;
-  *(undefined4 *)(this + 0xa8c) = 0;
-  *(undefined4 *)(this + 0xa90) = 0;
-  *(undefined4 *)(this + 0xa98) = 0;
-  *(undefined4 *)(this + 0xa9c) = 0;
-  *(undefined4 *)(this + 0xaa0) = 0;
-  *(undefined4 *)(this + 0xaa4) = 0;
-  *(undefined4 *)(this + 0xaa8) = 0;
-  *(undefined4 *)(this + 0xab0) = 0;
-  *(undefined4 *)(this + 0xab4) = 0;
-  *(undefined4 *)(this + 0xab8) = 0;
-  *(undefined4 *)(this + 0xabc) = 0;
-  *(undefined4 *)(this + 0xac0) = 0;
-  *(undefined4 *)(this + 0xac8) = 0;
-  *(undefined4 *)(this + 0xacc) = 0;
-  *(undefined4 *)(this + 0xad0) = 0;
-  *(undefined4 *)(this + 0xad4) = 0;
-  *(undefined4 *)(this + 0xad8) = 0;
-  *(undefined8 *)(this + 0xf0) = 0;
+  HUDElement::ctor_dtor(&this->base,param_2);
+  (this->base).base.vftable = vftable;
+  this->field_bc = (void *)0x0;
+  this->field_c0 = (void *)0x0;
+  this->field_c4 = (void *)0x0;
+  this->field_c8 = (void *)0x0;
+  this->field_cc = (void *)0x0;
+  this->field_d0 = (void *)0x0;
+  this->field_d4 = (void *)0x0;
+  this->field_d8 = (void *)0x0;
+  this->field_dc = 0;
+  this->field_10c = 0;
+  this->field_110 = 0;
+  this->field_114 = 0;
+  this->field_118 = 0;
+  this->field_11c = 0;
+  this->field_124 = 0;
+  this->field_128 = 0;
+  this->field_12c = 0;
+  this->field_130 = 0;
+  this->field_134 = 0;
+  this->field_13c = 0;
+  this->field_140 = 0;
+  this->field_144 = 0;
+  this->field_148 = 0;
+  this->field_14c = 0;
+  this->field_154 = 0;
+  this->field_158 = 0;
+  this->field_15c = 0;
+  this->field_160 = 0;
+  this->field_164 = 0;
+  this->field_16c = 0;
+  this->field_170 = 0;
+  this->field_174 = 0;
+  this->field_178 = 0;
+  this->field_17c = 0;
+  this->field_188 = 0;
+  this->field_18c = 0;
+  this->field_190 = 0;
+  this->field_194 = 0;
+  this->field_198 = 0;
+  this->field_1a0 = 0;
+  this->field_1a4 = 0;
+  this->field_1a8 = 0;
+  this->field_1ac = 0;
+  this->field_1b0 = 0;
+  this->field_1b8 = 0;
+  this->field_1bc = 0;
+  this->field_1c0 = 0;
+  this->field_1c4 = 0;
+  this->field_1c8 = 0;
+  this->field_1d0 = 0;
+  this->field_1d4 = 0;
+  this->field_1d8 = 0;
+  this->field_1dc = 0;
+  this->field_1e0 = 0;
+  this->field_1e8 = 0;
+  this->field_1ec = (void *)0x0;
+  this->field_1f0 = 0;
+  this->field_1f4 = 0;
+  this->field_1f8 = 0;
+  this->field_220 = 0;
+  this->field_224 = 0;
+  this->field_228 = 0;
+  this->field_22c = 0;
+  this->field_230 = 0;
+  this->field_258 = 0;
+  this->field_25c = 0;
+  this->field_260 = 0;
+  this->field_264 = 0;
+  this->field_268 = 0;
+  this->field_294 = 0;
+  this->field_298 = 0;
+  this->field_29c = 0;
+  this->field_2a0 = 0;
+  this->field_2a4 = 0;
+  this->field_2ec = 0;
+  this->field_2f0 = 0;
+  this->field_2f4 = 0;
+  this->field_2f8 = 0;
+  this->field_2fc = 0;
+  this->field_43c = 0;
+  this->field_440 = 0;
+  this->field_444 = 0;
+  this->field_448 = 0;
+  this->field_44c = 0;
+  this->field_454 = 0;
+  this->field_458 = 0;
+  this->field_45c = 0;
+  this->field_460 = 0;
+  this->field_464 = 0;
+  this->field_46c = 0;
+  this->field_470 = 0;
+  this->field_474 = 0;
+  this->field_478 = 0;
+  this->field_47c = 0;
+  this->field_484 = 0;
+  this->field_488 = 0;
+  this->field_48c = 0;
+  this->field_490 = 0;
+  this->field_494 = 0;
+  this->field_4bc = 0;
+  this->field_4c0 = 0;
+  this->field_4c4 = 0;
+  this->field_4c8 = 0;
+  this->field_4cc = 0;
+  this->field_5a0 = 0;
+  this->field_5a4 = 0;
+  this->field_5a8 = 0;
+  this->field_5ac = 0;
+  this->field_5b0 = 0;
+  this->field_624 = 0;
+  this->field_628 = 0;
+  this->field_62c = 0;
+  this->field_630 = 0;
+  this->field_634 = 0;
+  this->field_63c = 0;
+  this->field_640 = 0;
+  this->field_644 = 0;
+  this->field_648 = 0;
+  this->field_64c = 0;
+  this->field_654 = 0;
+  this->field_658 = 0;
+  this->field_65c = 0;
+  this->field_660 = 0;
+  this->field_664 = 0;
+  this->field_66c = 0;
+  this->field_670 = 0;
+  this->field_674 = 0;
+  this->field_678 = 0;
+  this->field_67c = 0;
+  this->field_684 = 0;
+  this->field_688 = 0;
+  this->field_68c = 0;
+  this->field_690 = 0;
+  this->field_694 = 0;
+  this->field_69c = 0;
+  this->field_6a0 = 0;
+  this->field_6a4 = 0;
+  this->field_6a8 = 0;
+  this->field_6ac = 0;
+  this->field_6d4 = 0;
+  this->field_6d8 = 0;
+  this->field_6dc = 0;
+  this->field_6e0 = 0;
+  this->field_6e4 = 0;
+  this->field_7b8 = 0;
+  this->field_7bc = 0;
+  this->field_7c0 = 0;
+  this->field_7c4 = 0;
+  this->field_7c8 = 0;
+  this->field_83c = 0;
+  this->field_840 = 0;
+  this->field_844 = 0;
+  this->field_848 = 0;
+  this->field_84c = 0;
+  this->field_854 = 0;
+  this->field_858 = 0;
+  this->field_85c = 0;
+  this->field_860 = 0;
+  this->field_864 = 0;
+  this->field_86c = 0;
+  this->field_870 = 0;
+  this->field_874 = 0;
+  this->field_878 = 0;
+  this->field_87c = 0;
+  this->field_884 = 0;
+  this->field_888 = 0;
+  this->field_88c = 0;
+  this->field_890 = 0;
+  this->field_894 = 0;
+  this->field_89c = 0;
+  this->field_8a0 = 0;
+  this->field_8a4 = 0;
+  this->field_8a8 = 0;
+  this->field_8ac = 0;
+  this->field_8b4 = 0;
+  this->field_8b8 = 0;
+  this->field_8bc = 0;
+  this->field_8c0 = 0;
+  this->field_8c4 = 0;
+  this->field_8ec = 0;
+  this->field_8f0 = 0;
+  this->field_8f4 = 0;
+  this->field_8f8 = 0;
+  this->field_8fc = 0;
+  this->field_9cc = 0;
+  this->field_9d0 = 0;
+  this->field_9d4 = 0;
+  this->field_9d8 = 0;
+  this->field_9dc = 0;
+  this->field_a50 = 0;
+  this->field_a54 = 0;
+  this->field_a58 = 0;
+  this->field_a5c = 0;
+  this->field_a60 = 0;
+  this->field_a68 = 0;
+  this->field_a6c = 0;
+  this->field_a70 = 0;
+  this->field_a74 = 0;
+  this->field_a78 = 0;
+  this->field_a80 = 0;
+  this->field_a84 = 0;
+  this->field_a88 = 0;
+  this->field_a8c = 0;
+  this->field_a90 = 0;
+  this->field_a98 = 0;
+  this->field_a9c = 0;
+  this->field_aa0 = 0;
+  this->field_aa4 = 0;
+  this->field_aa8 = 0;
+  this->field_ab0 = 0;
+  this->field_ab4 = 0;
+  this->field_ab8 = 0;
+  this->field_abc = 0;
+  this->field_ac0 = 0;
+  this->field_ac8 = 0;
+  this->field_acc = 0;
+  this->field_ad0 = 0;
+  this->field_ad4 = 0;
+  this->field_ad8 = 0;
+  this->field_f0[0] = 0;
+  this->field_f0[1] = 0;
+  this->field_f0[2] = 0;
+  this->field_f0[3] = 0;
+  this->field_f0[4] = 0;
+  this->field_f0[5] = 0;
+  this->field_f0[6] = 0;
+  this->field_f0[7] = 0;
   local_4 = 0x33;
-  *(undefined4 *)(this + 0xe4) = 0;
-  *(undefined4 *)(this + 0xe0) = 0;
-  this[0x180] = (HUDBuy)0x0;
-  this[0xc] = (HUDBuy)0x0;
-  this[0xb3] = (HUDBuy)0x1;
-  *(undefined4 *)(this + 0xb4) = 0x3ecccccd;
-  *(undefined4 *)(this + 0xb8) = 0x3ecccccd;
-  *(undefined4 *)(this + 0x208) = 0;
-  *(undefined4 *)(this + 0x20c) = 0;
-  *(undefined4 *)(this + 0x2c0) = 0;
-  *(undefined4 *)(this + 0x2c4) = 0;
-  *(undefined4 *)(this + 0x2d0) = 0;
-  *(undefined4 *)(this + 0x2d4) = 0;
+  this->field_e4 = 0;
+  this->field_e0 = 0;
+  this->field_180 = false;
+  (this->base).flag_0c = false;
+  this->field_b3 = true;
+  this->field_b4 = 0x3ecccccd;
+  this->field_b8 = 0x3ecccccd;
+  this->field_208 = 0;
+  this->field_20c = 0;
+  this->field_2c0 = 0;
+  this->field_2c4 = 0;
+  this->field_2d0 = 0;
+  this->field_2d4 = 0;
   std::bad_alloc::ctor_dtor(L"Invulnerable to damage,%[n]less visible to Vision");
   ExceptionList = local_c;
   return this;
@@ -26376,10 +26403,10 @@ undefined4 __thiscall sr::HUDBuy::vf15(void)
 
 // 00929250  sr::HUDBuy::vf16
 
-undefined4 __thiscall sr::HUDBuy::vf16(HUDBuy *this)
+int __thiscall sr::HUDBuy::vf16(HUDBuy *this)
 
 {
-  return *(undefined4 *)(this + 0x210);
+  return this->field_210;
 }
 
 
@@ -26403,477 +26430,477 @@ void __thiscall sr::HUDBuy::ctor_dtor(HUDBuy *this)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -0x12);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.vftable = vftable;
   local_4 = 0x33;
   for (uVar4 = 0;
-      (iVar5 = *(int *)(this + 0x220), iVar5 != 0 &&
-      (uVar4 < (uint)(*(int *)(this + 0x224) - iVar5 >> 2))); uVar4 = uVar4 + 1) {
+      (iVar5 = this->field_220, iVar5 != 0 && (uVar4 < (uint)((int)(this->field_224 - iVar5) >> 2)))
+      ; uVar4 = uVar4 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar4 * 4) + 0x1c))();
   }
   for (uVar4 = 0;
-      (iVar5 = *(int *)(this + 0x43c), iVar5 != 0 &&
-      (uVar4 < (uint)(*(int *)(this + 0x440) - iVar5 >> 2))); uVar4 = uVar4 + 1) {
+      (iVar5 = this->field_43c, iVar5 != 0 && (uVar4 < (uint)((int)(this->field_440 - iVar5) >> 2)))
+      ; uVar4 = uVar4 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar4 * 4) + 0x1c))();
   }
   for (uVar4 = 0;
-      (iVar5 = *(int *)(this + 0x454), iVar5 != 0 &&
-      (uVar4 < (uint)(*(int *)(this + 0x458) - iVar5 >> 2))); uVar4 = uVar4 + 1) {
+      (iVar5 = this->field_454, iVar5 != 0 && (uVar4 < (uint)((int)(this->field_458 - iVar5) >> 2)))
+      ; uVar4 = uVar4 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar4 * 4) + 0x1c))();
   }
   for (uVar4 = 0;
-      (iVar5 = *(int *)(this + 0x46c), iVar5 != 0 &&
-      (uVar4 < (uint)(*(int *)(this + 0x470) - iVar5 >> 2))); uVar4 = uVar4 + 1) {
+      (iVar5 = this->field_46c, iVar5 != 0 && (uVar4 < (uint)((int)(this->field_470 - iVar5) >> 2)))
+      ; uVar4 = uVar4 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar4 * 4) + 0x1c))(uVar2);
   }
   for (uVar2 = 0;
-      (iVar5 = *(int *)(this + 0x484), iVar5 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x488) - iVar5 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar5 = this->field_484, iVar5 != 0 && (uVar2 < (uint)((int)(this->field_488 - iVar5) >> 2)))
+      ; uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar5 = *(int *)(this + 600), iVar5 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x25c) - iVar5 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar5 = this->field_258, iVar5 != 0 && (uVar2 < (uint)((int)(this->field_25c - iVar5) >> 2)))
+      ; uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar5 = *(int *)(this + 0x294), iVar5 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x298) - iVar5 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar5 = this->field_294, iVar5 != 0 && (uVar2 < (uint)((int)(this->field_298 - iVar5) >> 2)))
+      ; uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar5 = *(int *)(this + 0x2ec), iVar5 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x2f0) - iVar5 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar5 = this->field_2ec, iVar5 != 0 && (uVar2 < (uint)((int)(this->field_2f0 - iVar5) >> 2)))
+      ; uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar5 = *(int *)(this + 0x4bc), iVar5 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x4c0) - iVar5 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar5 = this->field_4bc, iVar5 != 0 && (uVar2 < (uint)((int)(this->field_4c0 - iVar5) >> 2)))
+      ; uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar5 = *(int *)(this + 0x5a0), iVar5 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x5a4) - iVar5 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar5 = this->field_5a0, iVar5 != 0 && (uVar2 < (uint)(this->field_5a4 - iVar5 >> 2)));
+      uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar5 = *(int *)(this + 0x624), iVar5 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x628) - iVar5 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar5 = this->field_624, iVar5 != 0 && (uVar2 < (uint)(this->field_628 - iVar5 >> 2)));
+      uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar5 = *(int *)(this + 0x63c), iVar5 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x640) - iVar5 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar5 = this->field_63c, iVar5 != 0 && (uVar2 < (uint)(this->field_640 - iVar5 >> 2)));
+      uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar5 = *(int *)(this + 0x654), iVar5 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x658) - iVar5 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar5 = this->field_654, iVar5 != 0 && (uVar2 < (uint)(this->field_658 - iVar5 >> 2)));
+      uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar5 = *(int *)(this + 0x66c), iVar5 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x670) - iVar5 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar5 = this->field_66c, iVar5 != 0 && (uVar2 < (uint)(this->field_670 - iVar5 >> 2)));
+      uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar5 = *(int *)(this + 0x684), iVar5 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x688) - iVar5 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar5 = this->field_684, iVar5 != 0 && (uVar2 < (uint)(this->field_688 - iVar5 >> 2)));
+      uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar5 = *(int *)(this + 0x69c), iVar5 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x6a0) - iVar5 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar5 = this->field_69c, iVar5 != 0 && (uVar2 < (uint)(this->field_6a0 - iVar5 >> 2)));
+      uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar5 = *(int *)(this + 0x6d4), iVar5 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x6d8) - iVar5 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar5 = this->field_6d4, iVar5 != 0 && (uVar2 < (uint)(this->field_6d8 - iVar5 >> 2)));
+      uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar5 = *(int *)(this + 0x7b8), iVar5 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x7bc) - iVar5 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar5 = this->field_7b8, iVar5 != 0 && (uVar2 < (uint)(this->field_7bc - iVar5 >> 2)));
+      uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar5 = *(int *)(this + 0x83c), iVar5 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x840) - iVar5 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar5 = this->field_83c, iVar5 != 0 && (uVar2 < (uint)(this->field_840 - iVar5 >> 2)));
+      uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar5 = *(int *)(this + 0x854), iVar5 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x858) - iVar5 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar5 = this->field_854, iVar5 != 0 && (uVar2 < (uint)(this->field_858 - iVar5 >> 2)));
+      uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar5 = *(int *)(this + 0x86c), iVar5 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x870) - iVar5 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar5 = this->field_86c, iVar5 != 0 && (uVar2 < (uint)(this->field_870 - iVar5 >> 2)));
+      uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar5 = *(int *)(this + 0x884), iVar5 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x888) - iVar5 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar5 = this->field_884, iVar5 != 0 && (uVar2 < (uint)(this->field_888 - iVar5 >> 2)));
+      uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar5 = *(int *)(this + 0x89c), iVar5 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x8a0) - iVar5 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar5 = this->field_89c, iVar5 != 0 && (uVar2 < (uint)(this->field_8a0 - iVar5 >> 2)));
+      uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar5 = *(int *)(this + 0x8b4), iVar5 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x8b8) - iVar5 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar5 = this->field_8b4, iVar5 != 0 && (uVar2 < (uint)(this->field_8b8 - iVar5 >> 2)));
+      uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar5 = *(int *)(this + 0x8ec), iVar5 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x8f0) - iVar5 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar5 = this->field_8ec, iVar5 != 0 && (uVar2 < (uint)(this->field_8f0 - iVar5 >> 2)));
+      uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar5 = *(int *)(this + 0x9cc), iVar5 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x9d0) - iVar5 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar5 = this->field_9cc, iVar5 != 0 && (uVar2 < (uint)(this->field_9d0 - iVar5 >> 2)));
+      uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar5 = *(int *)(this + 0xa50), iVar5 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0xa54) - iVar5 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar5 = this->field_a50, iVar5 != 0 && (uVar2 < (uint)(this->field_a54 - iVar5 >> 2)));
+      uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar5 = *(int *)(this + 0xa68), iVar5 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0xa6c) - iVar5 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar5 = this->field_a68, iVar5 != 0 && (uVar2 < (uint)(this->field_a6c - iVar5 >> 2)));
+      uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar5 = *(int *)(this + 0xa80), iVar5 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0xa84) - iVar5 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar5 = this->field_a80, iVar5 != 0 && (uVar2 < (uint)(this->field_a84 - iVar5 >> 2)));
+      uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar5 = *(int *)(this + 0xa98), iVar5 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0xa9c) - iVar5 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar5 = this->field_a98, iVar5 != 0 && (uVar2 < (uint)(this->field_a9c - iVar5 >> 2)));
+      uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar5 = *(int *)(this + 0xab0), iVar5 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0xab4) - iVar5 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar5 = this->field_ab0, iVar5 != 0 && (uVar2 < (uint)(this->field_ab4 - iVar5 >> 2)));
+      uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar5 = *(int *)(this + 0xac8), iVar5 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0xacc) - iVar5 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar5 = this->field_ac8, iVar5 != 0 && (uVar2 < (uint)(this->field_acc - iVar5 >> 2)));
+      uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar5 + uVar2 * 4) + 0x1c))();
   }
-  if (*(int *)(this + 0xac8) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0xac8),DAT_011e86d8);
+  if (this->field_ac8 != 0) {
+    Mem_FreeOrRelease(this->field_ac8,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0xac8) = 0;
-  *(undefined4 *)(this + 0xacc) = 0;
-  *(undefined4 *)(this + 0xad0) = 0;
-  if (*(int *)(this + 0xab0) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0xab0),DAT_011e86d8);
+  this->field_ac8 = 0;
+  this->field_acc = 0;
+  this->field_ad0 = 0;
+  if (this->field_ab0 != 0) {
+    Mem_FreeOrRelease(this->field_ab0,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0xab0) = 0;
-  *(undefined4 *)(this + 0xab4) = 0;
-  *(undefined4 *)(this + 0xab8) = 0;
-  if (*(int *)(this + 0xa98) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0xa98),DAT_011e86d8);
+  this->field_ab0 = 0;
+  this->field_ab4 = 0;
+  this->field_ab8 = 0;
+  if (this->field_a98 != 0) {
+    Mem_FreeOrRelease(this->field_a98,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0xa98) = 0;
-  *(undefined4 *)(this + 0xa9c) = 0;
-  *(undefined4 *)(this + 0xaa0) = 0;
-  if (*(int *)(this + 0xa80) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0xa80),DAT_011e86d8);
+  this->field_a98 = 0;
+  this->field_a9c = 0;
+  this->field_aa0 = 0;
+  if (this->field_a80 != 0) {
+    Mem_FreeOrRelease(this->field_a80,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0xa80) = 0;
-  *(undefined4 *)(this + 0xa84) = 0;
-  *(undefined4 *)(this + 0xa88) = 0;
-  if (*(int *)(this + 0xa68) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0xa68),DAT_011e86d8);
+  this->field_a80 = 0;
+  this->field_a84 = 0;
+  this->field_a88 = 0;
+  if (this->field_a68 != 0) {
+    Mem_FreeOrRelease(this->field_a68,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0xa68) = 0;
-  *(undefined4 *)(this + 0xa6c) = 0;
-  *(undefined4 *)(this + 0xa70) = 0;
-  if (*(int *)(this + 0xa50) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0xa50),DAT_011e86d8);
+  this->field_a68 = 0;
+  this->field_a6c = 0;
+  this->field_a70 = 0;
+  if (this->field_a50 != 0) {
+    Mem_FreeOrRelease(this->field_a50,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0xa50) = 0;
-  *(undefined4 *)(this + 0xa54) = 0;
-  *(undefined4 *)(this + 0xa58) = 0;
-  if (*(int *)(this + 0x9cc) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x9cc),DAT_011e86d8);
+  this->field_a50 = 0;
+  this->field_a54 = 0;
+  this->field_a58 = 0;
+  if (this->field_9cc != 0) {
+    Mem_FreeOrRelease(this->field_9cc,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x9cc) = 0;
-  *(undefined4 *)(this + 0x9d0) = 0;
-  *(undefined4 *)(this + 0x9d4) = 0;
-  if (*(int *)(this + 0x8ec) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x8ec),DAT_011e86d8);
+  this->field_9cc = 0;
+  this->field_9d0 = 0;
+  this->field_9d4 = 0;
+  if (this->field_8ec != 0) {
+    Mem_FreeOrRelease(this->field_8ec,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x8ec) = 0;
-  *(undefined4 *)(this + 0x8f0) = 0;
-  *(undefined4 *)(this + 0x8f4) = 0;
-  if (*(int *)(this + 0x8b4) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x8b4),DAT_011e86d8);
+  this->field_8ec = 0;
+  this->field_8f0 = 0;
+  this->field_8f4 = 0;
+  if (this->field_8b4 != 0) {
+    Mem_FreeOrRelease(this->field_8b4,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x8b4) = 0;
-  *(undefined4 *)(this + 0x8b8) = 0;
-  *(undefined4 *)(this + 0x8bc) = 0;
-  if (*(int *)(this + 0x89c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x89c),DAT_011e86d8);
+  this->field_8b4 = 0;
+  this->field_8b8 = 0;
+  this->field_8bc = 0;
+  if (this->field_89c != 0) {
+    Mem_FreeOrRelease(this->field_89c,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x89c) = 0;
-  *(undefined4 *)(this + 0x8a0) = 0;
-  *(undefined4 *)(this + 0x8a4) = 0;
-  if (*(int *)(this + 0x884) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x884),DAT_011e86d8);
+  this->field_89c = 0;
+  this->field_8a0 = 0;
+  this->field_8a4 = 0;
+  if (this->field_884 != 0) {
+    Mem_FreeOrRelease(this->field_884,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x884) = 0;
-  *(undefined4 *)(this + 0x888) = 0;
-  *(undefined4 *)(this + 0x88c) = 0;
-  if (*(int *)(this + 0x86c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x86c),DAT_011e86d8);
+  this->field_884 = 0;
+  this->field_888 = 0;
+  this->field_88c = 0;
+  if (this->field_86c != 0) {
+    Mem_FreeOrRelease(this->field_86c,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x86c) = 0;
-  *(undefined4 *)(this + 0x870) = 0;
-  *(undefined4 *)(this + 0x874) = 0;
-  if (*(int *)(this + 0x854) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x854),DAT_011e86d8);
+  this->field_86c = 0;
+  this->field_870 = 0;
+  this->field_874 = 0;
+  if (this->field_854 != 0) {
+    Mem_FreeOrRelease(this->field_854,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x854) = 0;
-  *(undefined4 *)(this + 0x858) = 0;
-  *(undefined4 *)(this + 0x85c) = 0;
-  if (*(int *)(this + 0x83c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x83c),DAT_011e86d8);
+  this->field_854 = 0;
+  this->field_858 = 0;
+  this->field_85c = 0;
+  if (this->field_83c != 0) {
+    Mem_FreeOrRelease(this->field_83c,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x83c) = 0;
-  *(undefined4 *)(this + 0x840) = 0;
-  *(undefined4 *)(this + 0x844) = 0;
-  if (*(int *)(this + 0x7b8) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x7b8),DAT_011e86d8);
+  this->field_83c = 0;
+  this->field_840 = 0;
+  this->field_844 = 0;
+  if (this->field_7b8 != 0) {
+    Mem_FreeOrRelease(this->field_7b8,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x7b8) = 0;
-  *(undefined4 *)(this + 0x7bc) = 0;
-  *(undefined4 *)(this + 0x7c0) = 0;
-  if (*(int *)(this + 0x6d4) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x6d4),DAT_011e86d8);
+  this->field_7b8 = 0;
+  this->field_7bc = 0;
+  this->field_7c0 = 0;
+  if (this->field_6d4 != 0) {
+    Mem_FreeOrRelease(this->field_6d4,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x6d4) = 0;
-  *(undefined4 *)(this + 0x6d8) = 0;
-  *(undefined4 *)(this + 0x6dc) = 0;
-  if (*(int *)(this + 0x69c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x69c),DAT_011e86d8);
+  this->field_6d4 = 0;
+  this->field_6d8 = 0;
+  this->field_6dc = 0;
+  if (this->field_69c != 0) {
+    Mem_FreeOrRelease(this->field_69c,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x69c) = 0;
-  *(undefined4 *)(this + 0x6a0) = 0;
-  *(undefined4 *)(this + 0x6a4) = 0;
-  if (*(int *)(this + 0x684) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x684),DAT_011e86d8);
+  this->field_69c = 0;
+  this->field_6a0 = 0;
+  this->field_6a4 = 0;
+  if (this->field_684 != 0) {
+    Mem_FreeOrRelease(this->field_684,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x684) = 0;
-  *(undefined4 *)(this + 0x688) = 0;
-  *(undefined4 *)(this + 0x68c) = 0;
-  if (*(int *)(this + 0x66c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x66c),DAT_011e86d8);
+  this->field_684 = 0;
+  this->field_688 = 0;
+  this->field_68c = 0;
+  if (this->field_66c != 0) {
+    Mem_FreeOrRelease(this->field_66c,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x66c) = 0;
-  *(undefined4 *)(this + 0x670) = 0;
-  *(undefined4 *)(this + 0x674) = 0;
-  if (*(int *)(this + 0x654) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x654),DAT_011e86d8);
+  this->field_66c = 0;
+  this->field_670 = 0;
+  this->field_674 = 0;
+  if (this->field_654 != 0) {
+    Mem_FreeOrRelease(this->field_654,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x654) = 0;
-  *(undefined4 *)(this + 0x658) = 0;
-  *(undefined4 *)(this + 0x65c) = 0;
-  if (*(int *)(this + 0x63c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x63c),DAT_011e86d8);
+  this->field_654 = 0;
+  this->field_658 = 0;
+  this->field_65c = 0;
+  if (this->field_63c != 0) {
+    Mem_FreeOrRelease(this->field_63c,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x63c) = 0;
-  *(undefined4 *)(this + 0x640) = 0;
-  *(undefined4 *)(this + 0x644) = 0;
-  if (*(int *)(this + 0x624) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x624),DAT_011e86d8);
+  this->field_63c = 0;
+  this->field_640 = 0;
+  this->field_644 = 0;
+  if (this->field_624 != 0) {
+    Mem_FreeOrRelease(this->field_624,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x624) = 0;
-  *(undefined4 *)(this + 0x628) = 0;
-  *(undefined4 *)(this + 0x62c) = 0;
-  if (*(int *)(this + 0x5a0) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x5a0),DAT_011e86d8);
+  this->field_624 = 0;
+  this->field_628 = 0;
+  this->field_62c = 0;
+  if (this->field_5a0 != 0) {
+    Mem_FreeOrRelease(this->field_5a0,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x5a0) = 0;
-  *(undefined4 *)(this + 0x5a4) = 0;
-  *(undefined4 *)(this + 0x5a8) = 0;
-  if (*(int *)(this + 0x4bc) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x4bc),DAT_011e86d8);
+  this->field_5a0 = 0;
+  this->field_5a4 = 0;
+  this->field_5a8 = 0;
+  if (this->field_4bc != 0) {
+    Mem_FreeOrRelease(this->field_4bc,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x4bc) = 0;
-  *(undefined4 *)(this + 0x4c0) = 0;
-  *(undefined4 *)(this + 0x4c4) = 0;
-  if (*(int *)(this + 0x484) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x484),DAT_011e86d8);
+  this->field_4bc = 0;
+  this->field_4c0 = 0;
+  this->field_4c4 = 0;
+  if (this->field_484 != 0) {
+    Mem_FreeOrRelease(this->field_484,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x484) = 0;
-  *(undefined4 *)(this + 0x488) = 0;
-  *(undefined4 *)(this + 0x48c) = 0;
-  if (*(int *)(this + 0x46c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x46c),DAT_011e86d8);
+  this->field_484 = 0;
+  this->field_488 = 0;
+  this->field_48c = 0;
+  if (this->field_46c != 0) {
+    Mem_FreeOrRelease(this->field_46c,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x46c) = 0;
-  *(undefined4 *)(this + 0x470) = 0;
-  *(undefined4 *)(this + 0x474) = 0;
-  if (*(int *)(this + 0x454) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x454),DAT_011e86d8);
+  this->field_46c = 0;
+  this->field_470 = 0;
+  this->field_474 = 0;
+  if (this->field_454 != 0) {
+    Mem_FreeOrRelease(this->field_454,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x454) = 0;
-  *(undefined4 *)(this + 0x458) = 0;
-  *(undefined4 *)(this + 0x45c) = 0;
-  if (*(int *)(this + 0x43c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x43c),DAT_011e86d8);
+  this->field_454 = 0;
+  this->field_458 = 0;
+  this->field_45c = 0;
+  if (this->field_43c != 0) {
+    Mem_FreeOrRelease(this->field_43c,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x43c) = 0;
-  *(undefined4 *)(this + 0x440) = 0;
-  *(undefined4 *)(this + 0x444) = 0;
-  if (*(int *)(this + 0x2ec) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x2ec),DAT_011e86d8);
+  this->field_43c = 0;
+  this->field_440 = 0;
+  this->field_444 = 0;
+  if (this->field_2ec != 0) {
+    Mem_FreeOrRelease(this->field_2ec,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x2ec) = 0;
-  *(undefined4 *)(this + 0x2f0) = 0;
-  *(undefined4 *)(this + 0x2f4) = 0;
-  if (*(int *)(this + 0x294) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x294),DAT_011e86d8);
+  this->field_2ec = 0;
+  this->field_2f0 = 0;
+  this->field_2f4 = 0;
+  if (this->field_294 != 0) {
+    Mem_FreeOrRelease(this->field_294,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x294) = 0;
-  *(undefined4 *)(this + 0x298) = 0;
-  *(undefined4 *)(this + 0x29c) = 0;
-  if (*(int *)(this + 600) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 600),DAT_011e86d8);
+  this->field_294 = 0;
+  this->field_298 = 0;
+  this->field_29c = 0;
+  if (this->field_258 != 0) {
+    Mem_FreeOrRelease(this->field_258,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 600) = 0;
-  *(undefined4 *)(this + 0x25c) = 0;
-  *(undefined4 *)(this + 0x260) = 0;
-  if (*(int *)(this + 0x220) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x220),DAT_011e86d8);
+  this->field_258 = 0;
+  this->field_25c = 0;
+  this->field_260 = 0;
+  if (this->field_220 != 0) {
+    Mem_FreeOrRelease(this->field_220,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x220) = 0;
-  *(undefined4 *)(this + 0x224) = 0;
-  *(undefined4 *)(this + 0x228) = 0;
-  if (*(int *)(this + 0x1e8) != 0) {
-    Array_ReleaseRangeRefs(*(int *)(this + 0x1e8),*(undefined4 *)(this + 0x1ec),this + 0x1e4,this);
-    Mem_FreeOrRelease(*(undefined4 *)(this + 0x1e8),DAT_011e86d8);
+  this->field_220 = 0;
+  this->field_224 = 0;
+  this->field_228 = 0;
+  if (this->field_1e8 != 0) {
+    Array_ReleaseRangeRefs(this->field_1e8,this->field_1ec,&this->field_0x1e4,this);
+    Mem_FreeOrRelease(this->field_1e8,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x1e8) = 0;
-  *(undefined4 *)(this + 0x1ec) = 0;
-  *(undefined4 *)(this + 0x1f0) = 0;
-  if (*(int *)(this + 0x1d0) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x1d0),DAT_011e86d8);
+  this->field_1e8 = 0;
+  this->field_1ec = (void *)0x0;
+  this->field_1f0 = 0;
+  if (this->field_1d0 != 0) {
+    Mem_FreeOrRelease(this->field_1d0,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x1d0) = 0;
-  *(undefined4 *)(this + 0x1d4) = 0;
-  *(undefined4 *)(this + 0x1d8) = 0;
-  iVar5 = *(int *)(this + 0x1b8);
+  this->field_1d0 = 0;
+  this->field_1d4 = 0;
+  this->field_1d8 = 0;
+  iVar5 = this->field_1b8;
   local_4._0_1_ = 0x10;
   if (iVar5 != 0) {
-    iVar1 = *(int *)(this + 0x1bc);
+    iVar1 = this->field_1bc;
     for (; iVar5 != iVar1; iVar5 = iVar5 + 0x38) {
       Obj_ReleaseRefPair();
     }
-    Mem_FreeOrRelease(*(undefined4 *)(this + 0x1b8),DAT_011e86d8);
+    Mem_FreeOrRelease(this->field_1b8,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x1b8) = 0;
-  *(undefined4 *)(this + 0x1bc) = 0;
-  *(undefined4 *)(this + 0x1c0) = 0;
-  iVar5 = *(int *)(this + 0x1a0);
+  this->field_1b8 = 0;
+  this->field_1bc = 0;
+  this->field_1c0 = 0;
+  iVar5 = this->field_1a0;
   local_4._0_1_ = 0xf;
   if (iVar5 != 0) {
-    iVar1 = *(int *)(this + 0x1a4);
+    iVar1 = this->field_1a4;
     for (; iVar5 != iVar1; iVar5 = iVar5 + 0x38) {
       Obj_ReleaseRefPair();
     }
-    Mem_FreeOrRelease(*(undefined4 *)(this + 0x1a0),DAT_011e86d8);
+    Mem_FreeOrRelease(this->field_1a0,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x1a0) = 0;
-  *(undefined4 *)(this + 0x1a4) = 0;
-  *(undefined4 *)(this + 0x1a8) = 0;
-  iVar5 = *(int *)(this + 0x188);
+  this->field_1a0 = 0;
+  this->field_1a4 = 0;
+  this->field_1a8 = 0;
+  iVar5 = this->field_188;
   local_4 = CONCAT31(local_4._1_3_,0xe);
   if (iVar5 != 0) {
-    iVar1 = *(int *)(this + 0x18c);
+    iVar1 = this->field_18c;
     for (; iVar5 != iVar1; iVar5 = iVar5 + 0x30) {
       Dtor_ReleaseTwoStrings();
     }
-    Mem_FreeOrRelease(*(undefined4 *)(this + 0x188),DAT_011e86d8);
+    Mem_FreeOrRelease(this->field_188,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x188) = 0;
-  *(undefined4 *)(this + 0x18c) = 0;
-  *(undefined4 *)(this + 400) = 0;
-  if (*(int *)(this + 0x16c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x16c),DAT_011e86d8);
+  this->field_188 = 0;
+  this->field_18c = 0;
+  this->field_190 = 0;
+  if (this->field_16c != 0) {
+    Mem_FreeOrRelease(this->field_16c,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x16c) = 0;
-  *(undefined4 *)(this + 0x170) = 0;
-  *(undefined4 *)(this + 0x174) = 0;
-  if (*(int *)(this + 0x154) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x154),DAT_011e86d8);
+  this->field_16c = 0;
+  this->field_170 = 0;
+  this->field_174 = 0;
+  if (this->field_154 != 0) {
+    Mem_FreeOrRelease(this->field_154,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x154) = 0;
-  *(undefined4 *)(this + 0x158) = 0;
-  *(undefined4 *)(this + 0x15c) = 0;
-  if (*(int *)(this + 0x13c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x13c),DAT_011e86d8);
+  this->field_154 = 0;
+  this->field_158 = 0;
+  this->field_15c = 0;
+  if (this->field_13c != 0) {
+    Mem_FreeOrRelease(this->field_13c,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x13c) = 0;
-  *(undefined4 *)(this + 0x140) = 0;
-  *(undefined4 *)(this + 0x144) = 0;
-  if (*(int *)(this + 0x124) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x124),DAT_011e86d8);
+  this->field_13c = 0;
+  this->field_140 = 0;
+  this->field_144 = 0;
+  if (this->field_124 != 0) {
+    Mem_FreeOrRelease(this->field_124,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x124) = 0;
-  *(undefined4 *)(this + 0x128) = 0;
-  *(undefined4 *)(this + 300) = 0;
-  if (*(int *)(this + 0x10c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x10c),DAT_011e86d8);
+  this->field_124 = 0;
+  this->field_128 = 0;
+  this->field_12c = 0;
+  if (this->field_10c != 0) {
+    Mem_FreeOrRelease(this->field_10c,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x10c) = 0;
-  *(undefined4 *)(this + 0x110) = 0;
-  *(undefined4 *)(this + 0x114) = 0;
-  if ((*(int *)(this + 0xdc) != 0) &&
-     (LVar3 = InterlockedDecrement((LONG *)(*(int *)(this + 0xdc) + -4)), LVar3 == 0)) {
-    Mem_FreeOrRelease(*(int *)(this + 0xdc) + -4,DAT_011e86d8);
+  this->field_10c = 0;
+  this->field_110 = 0;
+  this->field_114 = 0;
+  if ((this->field_dc != 0) &&
+     (LVar3 = InterlockedDecrement((LONG *)(this->field_dc + -4)), LVar3 == 0)) {
+    Mem_FreeOrRelease(this->field_dc + -4,DAT_011e86d8);
   }
-  if ((*(int *)(this + 0xd8) != 0) &&
-     (LVar3 = InterlockedDecrement((LONG *)(*(int *)(this + 0xd8) + -4)), LVar3 == 0)) {
-    Mem_FreeOrRelease(*(int *)(this + 0xd8) + -4,DAT_011e86d8);
+  if ((this->field_d8 != (void *)0x0) &&
+     (LVar3 = InterlockedDecrement((LONG *)((int)this->field_d8 + -4)), LVar3 == 0)) {
+    Mem_FreeOrRelease((int)this->field_d8 + -4,DAT_011e86d8);
   }
-  if ((*(int *)(this + 0xd4) != 0) &&
-     (LVar3 = InterlockedDecrement((LONG *)(*(int *)(this + 0xd4) + -4)), LVar3 == 0)) {
-    Mem_FreeOrRelease(*(int *)(this + 0xd4) + -4,DAT_011e86d8);
+  if ((this->field_d4 != (void *)0x0) &&
+     (LVar3 = InterlockedDecrement((LONG *)((int)this->field_d4 + -4)), LVar3 == 0)) {
+    Mem_FreeOrRelease((int)this->field_d4 + -4,DAT_011e86d8);
   }
-  if ((*(int *)(this + 0xd0) != 0) &&
-     (LVar3 = InterlockedDecrement((LONG *)(*(int *)(this + 0xd0) + -4)), LVar3 == 0)) {
-    Mem_FreeOrRelease(*(int *)(this + 0xd0) + -4,DAT_011e86d8);
+  if ((this->field_d0 != (void *)0x0) &&
+     (LVar3 = InterlockedDecrement((LONG *)((int)this->field_d0 + -4)), LVar3 == 0)) {
+    Mem_FreeOrRelease((int)this->field_d0 + -4,DAT_011e86d8);
   }
-  if ((*(int *)(this + 0xcc) != 0) &&
-     (LVar3 = InterlockedDecrement((LONG *)(*(int *)(this + 0xcc) + -4)), LVar3 == 0)) {
-    Mem_FreeOrRelease(*(int *)(this + 0xcc) + -4,DAT_011e86d8);
+  if ((this->field_cc != (void *)0x0) &&
+     (LVar3 = InterlockedDecrement((LONG *)((int)this->field_cc + -4)), LVar3 == 0)) {
+    Mem_FreeOrRelease((int)this->field_cc + -4,DAT_011e86d8);
   }
-  if ((*(int *)(this + 200) != 0) &&
-     (LVar3 = InterlockedDecrement((LONG *)(*(int *)(this + 200) + -4)), LVar3 == 0)) {
-    Mem_FreeOrRelease(*(int *)(this + 200) + -4,DAT_011e86d8);
+  if ((this->field_c8 != (void *)0x0) &&
+     (LVar3 = InterlockedDecrement((LONG *)((int)this->field_c8 + -4)), LVar3 == 0)) {
+    Mem_FreeOrRelease((int)this->field_c8 + -4,DAT_011e86d8);
   }
-  if ((*(int *)(this + 0xc4) != 0) &&
-     (LVar3 = InterlockedDecrement((LONG *)(*(int *)(this + 0xc4) + -4)), LVar3 == 0)) {
-    Mem_FreeOrRelease(*(int *)(this + 0xc4) + -4,DAT_011e86d8);
+  if ((this->field_c4 != (void *)0x0) &&
+     (LVar3 = InterlockedDecrement((LONG *)((int)this->field_c4 + -4)), LVar3 == 0)) {
+    Mem_FreeOrRelease((int)this->field_c4 + -4,DAT_011e86d8);
   }
-  if ((*(int *)(this + 0xc0) != 0) &&
-     (LVar3 = InterlockedDecrement((LONG *)(*(int *)(this + 0xc0) + -4)), LVar3 == 0)) {
-    Mem_FreeOrRelease(*(int *)(this + 0xc0) + -4,DAT_011e86d8);
+  if ((this->field_c0 != (void *)0x0) &&
+     (LVar3 = InterlockedDecrement((LONG *)((int)this->field_c0 + -4)), LVar3 == 0)) {
+    Mem_FreeOrRelease((int)this->field_c0 + -4,DAT_011e86d8);
   }
-  if ((*(int *)(this + 0xbc) != 0) &&
-     (LVar3 = InterlockedDecrement((LONG *)(*(int *)(this + 0xbc) + -4)), LVar3 == 0)) {
-    Mem_FreeOrRelease(*(int *)(this + 0xbc) + -4,DAT_011e86d8);
+  if ((this->field_bc != (void *)0x0) &&
+     (LVar3 = InterlockedDecrement((LONG *)((int)this->field_bc + -4)), LVar3 == 0)) {
+    Mem_FreeOrRelease((int)this->field_bc + -4,DAT_011e86d8);
   }
   local_4 = 0xffffffff;
-  HUDElement::ctor_dtor((HUDElement *)this);
+  HUDElement::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -29891,8 +29918,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01957930,0x11,0x26d,0xb,&DAT_00f5f27c);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_00929260;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_00929260;
   DAT_0195a1d8 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -30650,8 +30677,7 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
   int local_6750;
   int local_674c;
   uint uStack_6748;
-  undefined **local_6638;
-  void *local_6634;
+  ParamErrorBase local_6638 [12];
   uint local_1c;
   ParamErrorBase *pPStack_18;
   void *local_14;
@@ -30665,17 +30691,17 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
   ExceptionList = &local_14;
   local_67c4 = this;
   pPStack_18 = this;
-  ctor_dtor((ParamErrorBase *)&local_6638,DAT_01106d90 ^ (uint)(auStack_67ec + -0xc));
-  uVar10 = *(uint *)(*(int *)(this + 0x18) + 0x460) & 0xffff;
+  ctor_dtor(local_6638,DAT_01106d90 ^ (uint)(auStack_67ec + -0xc));
+  uVar10 = *(uint *)((int)this->field_18 + 0x460) & 0xffff;
   local_6790 = (undefined4 *)(&g_HandleTable)[uVar10 * 2];
   local_678c = (&g_HandleTable_check)[uVar10 * 2];
   local_c = 0;
-  if (((local_678c == *(int *)(*(int *)(this + 0x18) + 0x460)) && (local_6790 != (undefined4 *)0x0))
+  if (((local_678c == *(int *)((int)this->field_18 + 0x460)) && (local_6790 != (undefined4 *)0x0))
      && (iVar4 = HandleTable_ResolvePtr(), iVar4 != 0)) {
     local_6774 = HandleTable_ResolveE();
     if ((local_6774 == 0) || (iVar4 = HandleTable_LookupB(), local_67cc = iVar4, iVar4 == 0)) {
       local_c = 0xffffffff;
-      ctor_dtor((ParamErrorBase *)&local_6638);
+      ctor_dtor(local_6638);
       goto LAB_00933e12;
     }
     uVar5 = Obf_DecodeFieldValue();
@@ -30717,7 +30743,7 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
         if ((local_6750 != DAT_01277b08) || (local_674c != DAT_01277b0c)) {
           local_67a8 = 0;
           local_c = CONCAT31(local_c._1_3_,6);
-          iVar6 = Resource_LoadAndPublish(&local_6750,&local_6638);
+          iVar6 = Resource_LoadAndPublish(&local_6750,local_6638);
           if (iVar6 == 0) {
             local_67b0 = 0;
           }
@@ -30776,7 +30802,7 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
         puVar9 = (undefined4 *)(*(int *)(iVar4 + 0x50) + local_67e8);
         local_6770 = *puVar9;
         uStack_676c = puVar9[1];
-        iVar6 = Resource_LoadAndPublish(&local_6770,&local_6638);
+        iVar6 = Resource_LoadAndPublish(&local_6770,local_6638);
         if (iVar6 == 0) {
           uVar10 = 0;
           uStack_67ac = 0;
@@ -30824,7 +30850,7 @@ void __thiscall Connect::ParamErrorBase::ctor_dtor(ParamErrorBase *this)
         else {
           local_67d8 = 0;
           if ((piVar17[0xe6] != DAT_01277b08) || (piVar17[0xe7] != DAT_01277b0c)) {
-            iVar6 = Resource_LoadAndPublish(piVar17 + 0xe6,&local_6638);
+            iVar6 = Resource_LoadAndPublish(piVar17 + 0xe6,local_6638);
             if (iVar6 == 0) {
               uStack_67c0 = 0;
             }
@@ -30916,7 +30942,7 @@ joined_r0x00933ae4:
           uVar10 = 0;
           iStack_67b8 = 0;
           local_c = CONCAT31(local_c._1_3_,0x12);
-          iVar4 = Resource_LoadAndPublish(&iStack_6760,&local_6638);
+          iVar4 = Resource_LoadAndPublish(&iStack_6760,local_6638);
           if (iVar4 == 0) {
             uStack_6780 = 0;
           }
@@ -30972,7 +30998,7 @@ joined_r0x00933ae4:
           local_c._0_1_ = 0x12;
           pTStack_6758 = pTVar2;
           if (((uStack_6754 == uStack_6748) && (pTVar2 != (TestNode *)0x0)) &&
-             (LVar8 = InterlockedDecrement((LONG *)(pTVar2 + 0xc)), LVar8 == 0)) {
+             (LVar8 = InterlockedDecrement((LONG *)(pTVar2 + 1)), LVar8 == 0)) {
             TestNode::vf07(pTVar2);
           }
           local_c = (uint)local_c._1_3_ << 8;
@@ -30989,19 +31015,21 @@ joined_r0x00933ae4:
         local_67dc = local_67dc + 1;
       } while ((int)local_67dc < *(int *)(iVar4 + 0x4c));
     }
-    this[0x180] = (ParamErrorBase)0x1;
+    *(undefined1 *)&this->field_180 = 1;
     local_c = 0xffffffff;
-    local_6638 = vftable;
-    if (local_6634 == (void *)0x0) goto LAB_00933e12;
-    _eh_vector_destructor_iterator_(local_6634,4,*(int *)((int)local_6634 + -4),StrBuf_Release);
+    local_6638[0].vftable = vftable;
+    if (local_6638[0].field_04 == (void *)0x0) goto LAB_00933e12;
+    _eh_vector_destructor_iterator_
+              (local_6638[0].field_04,4,*(int *)((int)local_6638[0].field_04 + -4),StrBuf_Release);
   }
   else {
     local_c = 0xffffffff;
-    local_6638 = vftable;
-    if (local_6634 == (void *)0x0) goto LAB_00933e12;
-    _eh_vector_destructor_iterator_(local_6634,4,*(int *)((int)local_6634 + -4),StrBuf_Release);
+    local_6638[0].vftable = vftable;
+    if (local_6638[0].field_04 == (void *)0x0) goto LAB_00933e12;
+    _eh_vector_destructor_iterator_
+              (local_6638[0].field_04,4,*(int *)((int)local_6638[0].field_04 + -4),StrBuf_Release);
   }
-  Mem_FreeOrRelease((int)local_6634 + -4,DAT_011e86d8);
+  Mem_FreeOrRelease((int)local_6638[0].field_04 + -4,DAT_011e86d8);
 LAB_00933e12:
   ExceptionList = local_14;
   __security_check_cookie(local_1c ^ (uint)auStack_67ec);
@@ -31015,44 +31043,46 @@ LAB_00933e12:
 void __thiscall sr::HUDBuy::vf0F(HUDBuy *this)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  void *pvVar1;
+  int iVar2;
   undefined4 uVar3;
   undefined4 uVar4;
-  int iVar5;
+  undefined4 uVar5;
   int iVar6;
-  uint uVar7;
+  int iVar7;
+  uint uVar8;
   
   HUDElement::vf0F();
-  uVar7 = *(uint *)(*(int *)(this + 0x18) + 0x460) & 0xffff;
-  iVar1 = (&g_HandleTable)[uVar7 * 2];
-  if ((((&g_HandleTable_check)[uVar7 * 2] == *(int *)(*(int *)(this + 0x18) + 0x460)) &&
-      (iVar1 != 0)) && (this[0xc] != (HUDBuy)0x0)) {
-    if (*(char *)(*(int *)(this + 0x18) + 0x58) != '\0') {
+  pvVar1 = (this->base).owner;
+  uVar8 = *(uint *)((int)pvVar1 + 0x460) & 0xffff;
+  iVar2 = (&g_HandleTable)[uVar8 * 2];
+  if ((((&g_HandleTable_check)[uVar8 * 2] == *(int *)((int)pvVar1 + 0x460)) && (iVar2 != 0)) &&
+     ((this->base).flag_0c != false)) {
+    if (*(char *)((int)(this->base).owner + 0x58) != '\0') {
       Cursor_SetVisibleState(1);
     }
-    if ((this[0x180] != (HUDBuy)0x0) ||
-       (Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)this), this[0x180] != (HUDBuy)0x0)) {
-      uVar2 = *(undefined4 *)(this + 0x24);
-      uVar3 = *(undefined4 *)(this + 0x28);
-      iVar5 = HandleTable_ResolvePtr();
-      uVar4 = DAT_0127905c;
-      if ((iVar5 != 0) && (iVar6 = HandleTable_LookupB(), iVar6 != 0)) {
-        switch(*(undefined4 *)(this + 0xe4)) {
+    if ((this->field_180 != false) ||
+       (Connect::ParamErrorBase::ctor_dtor((ParamErrorBase *)this), this->field_180 != false)) {
+      uVar3 = *(undefined4 *)&(this->base).field_0x24;
+      uVar4 = *(undefined4 *)&(this->base).field_0x28;
+      iVar6 = HandleTable_ResolvePtr();
+      uVar5 = DAT_0127905c;
+      if ((iVar6 != 0) && (iVar7 = HandleTable_LookupB(), iVar7 != 0)) {
+        switch(this->field_e4) {
         case 0:
-          Anim_UpdateRigPositions(uVar2,uVar3,iVar6,iVar1,iVar5,uVar4);
+          Anim_UpdateRigPositions(uVar3,uVar4,iVar7,iVar2,iVar6,uVar5);
           return;
         case 1:
-          Class_UpdateMotionStep(uVar2,uVar3,iVar6,iVar1,iVar5,uVar4);
+          Class_UpdateMotionStep(uVar3,uVar4,iVar7,iVar2,iVar6,uVar5);
           return;
         case 2:
-          FUN_0092cf20(uVar2,uVar3,iVar6,iVar1,iVar5,uVar4);
+          FUN_0092cf20(uVar3,uVar4,iVar7,iVar2,iVar6,uVar5);
           return;
         case 3:
-          FUN_0092f040(uVar2,uVar3,iVar6,iVar1,iVar5,uVar4);
+          FUN_0092f040(uVar3,uVar4,iVar7,iVar2,iVar6,uVar5);
           break;
         case 4:
-          FUN_009316c0(uVar2,uVar3,iVar6,iVar1,iVar5,uVar4);
+          FUN_009316c0(uVar3,uVar4,iVar7,iVar2,iVar6,uVar5);
           return;
         }
       }
@@ -31282,250 +31312,250 @@ void Input_ResetPollState(undefined4 param_1)
 
 // 009346a0  sr::HUDEssence::vf02
 
-void __thiscall sr::HUDEssence::vf02(HUDEssence *this,HUDEssence **param_2,int param_3)
+void __thiscall sr::HUDEssence::vf02(HUDEssence *this,int **param_2,int param_3)
 
 {
   int iVar1;
-  HUDEssence ***pppHVar2;
-  HUDEssence **ppHStack_a8;
+  int ***pppiVar2;
+  int **ppiStack_a8;
   int iStack_a4;
-  HUDEssence **ppHStack_a0;
+  int **ppiStack_a0;
   int iStack_9c;
-  HUDEssence **ppHStack_98;
+  int **ppiStack_98;
   int iStack_94;
-  HUDEssence **ppHStack_90;
-  HUDEssence *pHStack_8c;
-  HUDEssence *pHStack_88;
+  int **ppiStack_90;
+  void **ppvStack_8c;
+  int *piStack_88;
   undefined4 uStack_84;
-  HUDEssence *pHStack_80;
+  int *piStack_80;
   undefined4 uStack_7c;
-  HUDEssence *pHStack_78;
+  int *piStack_78;
   undefined4 uStack_74;
-  HUDEssence *pHStack_70;
+  int *piStack_70;
   undefined4 uStack_6c;
-  HUDEssence *pHStack_68;
+  float *pfStack_68;
   undefined4 uStack_64;
-  HUDEssence *pHStack_60;
+  int *piStack_60;
   undefined4 uStack_5c;
-  HUDEssence *pHStack_58;
+  float *pfStack_58;
   undefined4 uStack_54;
-  HUDEssence *pHStack_50;
+  int *piStack_50;
   undefined4 uStack_4c;
-  HUDEssence *pHStack_48;
+  float *pfStack_48;
   undefined4 uStack_44;
-  HUDEssence *pHStack_40;
+  float *pfStack_40;
   undefined4 uStack_3c;
-  HUDEssence *pHStack_38;
+  int *piStack_38;
   undefined4 uStack_34;
-  HUDEssence *pHStack_30;
+  int *piStack_30;
   undefined4 uStack_2c;
-  HUDEssence *pHStack_28;
+  int *piStack_28;
   undefined4 uStack_24;
-  HUDEssence *pHStack_20;
+  int *piStack_20;
   undefined4 uStack_1c;
-  HUDEssence *pHStack_18;
+  int *piStack_18;
   int iStack_14;
   
   iStack_14 = param_3;
-  pHStack_18 = (HUDEssence *)param_2;
+  piStack_18 = (int *)param_2;
   uStack_1c = 0x9346b5;
   HUDElement::vf02();
   iVar1 = 0;
   if (*(int *)(param_3 + 0xc) < 1) {
     iStack_14 = 4;
-    pHStack_18 = this + 0xb0;
+    piStack_18 = &this->field_b0;
     uStack_1c = 0x9346d2;
-    (**(code **)(*param_2 + 0x1c))();
+    (*(code *)(*param_2)[7])();
     uStack_1c = 4;
-    pHStack_20 = this + 0xb4;
+    piStack_20 = &this->field_b4;
     uStack_24 = 0x9346e4;
-    (**(code **)(*param_2 + 0x1c))();
+    (*(code *)(*param_2)[7])();
     uStack_24 = 4;
-    pHStack_28 = this + 0xb8;
+    piStack_28 = &this->field_b8;
     uStack_2c = 0x9346f6;
-    (**(code **)(*param_2 + 0x1c))();
+    (*(code *)(*param_2)[7])();
     uStack_2c = 4;
-    pHStack_30 = this + 0xbc;
+    piStack_30 = &this->field_bc;
     uStack_34 = 0x934708;
-    (**(code **)(*param_2 + 0x1c))();
+    (*(code *)(*param_2)[7])();
     uStack_34 = 4;
-    pHStack_38 = this + 0xc0;
+    piStack_38 = &this->field_c0;
     uStack_3c = 0x93471a;
-    (**(code **)(*param_2 + 0x1c))();
+    (*(code *)(*param_2)[7])();
     uStack_3c = 8;
-    pHStack_40 = this + 0xc4;
+    pfStack_40 = &this->field_c4;
     uStack_44 = 0x93472c;
-    (**(code **)(*param_2 + 0x1c))();
+    (*(code *)(*param_2)[7])();
     uStack_44 = 4;
-    pHStack_48 = this + 0xcc;
+    pfStack_48 = &this->field_cc;
     uStack_4c = 0x93473e;
-    (**(code **)(*param_2 + 0x1c))();
+    (*(code *)(*param_2)[7])();
     uStack_4c = 4;
-    pHStack_50 = this + 0xd0;
+    piStack_50 = &this->field_d0;
     uStack_54 = 0x934750;
-    (**(code **)(*param_2 + 0x1c))();
+    (*(code *)(*param_2)[7])();
     uStack_54 = 4;
-    pHStack_58 = this + 0xd4;
+    pfStack_58 = &this->field_d4;
     uStack_5c = 0x934762;
-    (**(code **)(*param_2 + 0x1c))();
+    (*(code *)(*param_2)[7])();
     uStack_5c = 8;
-    pHStack_60 = this + 0xd8;
+    piStack_60 = &this->field_d8;
     uStack_64 = 0x934774;
-    (**(code **)(*param_2 + 0x1c))();
+    (*(code *)(*param_2)[7])();
     uStack_64 = 8;
-    pHStack_68 = this + 0xe0;
+    pfStack_68 = &this->field_e0;
     uStack_6c = 0x934786;
-    (**(code **)(*param_2 + 0x1c))();
+    (*(code *)(*param_2)[7])();
     uStack_6c = 4;
-    pHStack_70 = this + 0xe8;
+    piStack_70 = &this->field_e8;
     uStack_74 = 0x934798;
-    (**(code **)(*param_2 + 0x1c))();
+    (*(code *)(*param_2)[7])();
     uStack_74 = 4;
-    pHStack_78 = this + 0xec;
+    piStack_78 = &this->field_ec;
     uStack_7c = 0x9347aa;
-    (**(code **)(*param_2 + 0x1c))();
+    (*(code *)(*param_2)[7])();
     uStack_7c = 4;
-    pHStack_80 = this + 0xf0;
+    piStack_80 = &this->field_f0;
     uStack_84 = 0x9347bc;
-    (**(code **)(*param_2 + 0x1c))();
+    (*(code *)(*param_2)[7])();
     uStack_84 = 0x10;
-    pHStack_88 = this + 0x100;
-    pHStack_8c = (HUDEssence *)0x9347ce;
-    (**(code **)(*param_2 + 0x1c))();
-    pHStack_8c = this + 0x110;
-    ppHStack_90 = param_2;
+    piStack_88 = &this->field_100;
+    ppvStack_8c = (void **)0x9347ce;
+    (*(code *)(*param_2)[7])();
+    ppvStack_8c = &this->field_110;
+    ppiStack_90 = param_2;
     iStack_94 = 0x9347db;
     Archive_WriteWString();
-    if (*(int *)(this + 0x128) == 0) {
-      pHStack_70 = (HUDEssence *)0x0;
+    if (this->field_128 == 0) {
+      piStack_70 = (int *)0x0;
     }
     else {
-      pHStack_70 = (HUDEssence *)(*(int *)(this + 300) - *(int *)(this + 0x128) >> 2);
+      piStack_70 = (int *)((int)(this->field_12c - this->field_128) >> 2);
     }
-    pHStack_8c = (HUDEssence *)0x4;
-    ppHStack_90 = &pHStack_70;
+    ppvStack_8c = (void **)0x4;
+    ppiStack_90 = &piStack_70;
     iStack_94 = 0x93480d;
-    (**(code **)(*param_2 + 0x1c))();
-    if (0 < (int)pHStack_78) {
+    (*(code *)(*param_2)[7])();
+    if (0 < (int)piStack_78) {
       do {
         iStack_94 = param_3;
-        ppHStack_98 = param_2;
+        ppiStack_98 = param_2;
         iStack_9c = 0x934823;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_78);
+      } while (iVar1 < (int)piStack_78);
     }
-    if (*(int *)(this + 0x138) == 0) {
-      pHStack_78 = (HUDEssence *)0x0;
+    if (this->field_138 == 0) {
+      piStack_78 = (int *)0x0;
     }
     else {
-      pHStack_78 = (HUDEssence *)(*(int *)(this + 0x13c) - *(int *)(this + 0x138) >> 2);
+      piStack_78 = (int *)((int)(this->field_13c - this->field_138) >> 2);
     }
     iStack_94 = 4;
-    ppHStack_98 = &pHStack_78;
+    ppiStack_98 = &piStack_78;
     iStack_9c = 0x93485b;
-    (**(code **)(*param_2 + 0x1c))();
+    (*(code *)(*param_2)[7])();
     iVar1 = 0;
-    if (0 < (int)pHStack_80) {
+    if (0 < (int)piStack_80) {
       do {
         iStack_9c = param_3;
-        ppHStack_a0 = param_2;
+        ppiStack_a0 = param_2;
         iStack_a4 = 0x934873;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_80);
+      } while (iVar1 < (int)piStack_80);
     }
-    if (*(int *)(this + 0x148) == 0) {
-      pHStack_80 = (HUDEssence *)0x0;
+    if (this->field_148 == 0) {
+      piStack_80 = (int *)0x0;
     }
     else {
-      pHStack_80 = (HUDEssence *)(*(int *)(this + 0x14c) - *(int *)(this + 0x148) >> 2);
+      piStack_80 = (int *)((int)(this->field_14c - this->field_148) >> 2);
     }
     iStack_9c = 4;
-    ppHStack_a0 = &pHStack_80;
+    ppiStack_a0 = &piStack_80;
     iStack_a4 = 0x9348ab;
-    (**(code **)(*param_2 + 0x1c))();
+    (*(code *)(*param_2)[7])();
     iVar1 = 0;
-    if (0 < (int)pHStack_88) {
+    if (0 < (int)piStack_88) {
       do {
         iStack_a4 = param_3;
-        ppHStack_a8 = param_2;
+        ppiStack_a8 = param_2;
         Serialize_WriteRange();
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_88);
+      } while (iVar1 < (int)piStack_88);
     }
-    if (*(int *)(this + 0x158) == 0) {
-      pHStack_88 = (HUDEssence *)0x0;
+    if (this->field_158 == 0) {
+      piStack_88 = (int *)0x0;
     }
     else {
-      pHStack_88 = (HUDEssence *)(*(int *)(this + 0x15c) - *(int *)(this + 0x158) >> 2);
+      piStack_88 = (int *)((int)(this->field_15c - this->field_158) >> 2);
     }
     iStack_a4 = 4;
-    ppHStack_a8 = &pHStack_88;
-    (**(code **)(*param_2 + 0x1c))();
+    ppiStack_a8 = &piStack_88;
+    (*(code *)(*param_2)[7])();
     iVar1 = 0;
-    if (0 < (int)ppHStack_90) {
+    if (0 < (int)ppiStack_90) {
       do {
         Serialize_WriteRange(param_2,param_3);
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)ppHStack_90);
+      } while (iVar1 < (int)ppiStack_90);
     }
-    if (*(int *)(this + 0x168) == 0) {
-      ppHStack_90 = (HUDEssence **)0x0;
+    if (this->field_168 == 0) {
+      ppiStack_90 = (int **)0x0;
     }
     else {
-      ppHStack_90 = (HUDEssence **)(*(int *)(this + 0x16c) - *(int *)(this + 0x168) >> 2);
+      ppiStack_90 = (int **)((int)(this->field_16c - this->field_168) >> 2);
     }
-    pppHVar2 = &ppHStack_90;
-    (**(code **)(*param_2 + 0x1c))(pppHVar2,4);
+    pppiVar2 = &ppiStack_90;
+    (*(code *)(*param_2)[7])(pppiVar2,4);
     iVar1 = 0;
-    if (0 < (int)ppHStack_98) {
+    if (0 < (int)ppiStack_98) {
       do {
         Serialize_WriteRange(param_2,param_3);
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)ppHStack_98);
+      } while (iVar1 < (int)ppiStack_98);
     }
-    if (*(int *)(this + 0x178) == 0) {
-      ppHStack_98 = (HUDEssence **)0x0;
+    if (this->field_178 == 0) {
+      ppiStack_98 = (int **)0x0;
     }
     else {
-      ppHStack_98 = (HUDEssence **)(*(int *)(this + 0x17c) - *(int *)(this + 0x178) >> 2);
+      ppiStack_98 = (int **)((int)(this->field_17c - this->field_178) >> 2);
     }
-    (**(code **)(*param_2 + 0x1c))(&ppHStack_98,4);
+    (*(code *)(*param_2)[7])(&ppiStack_98,4);
     iVar1 = 0;
-    if (0 < (int)ppHStack_a0) {
+    if (0 < (int)ppiStack_a0) {
       do {
         Serialize_WriteRange(param_2,param_3);
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)ppHStack_a0);
+      } while (iVar1 < (int)ppiStack_a0);
     }
-    if (*(int *)(this + 0x188) == 0) {
-      ppHStack_a0 = (HUDEssence **)0x0;
+    if (this->field_188 == 0) {
+      ppiStack_a0 = (int **)0x0;
     }
     else {
-      ppHStack_a0 = (HUDEssence **)(*(int *)(this + 0x18c) - *(int *)(this + 0x188) >> 2);
+      ppiStack_a0 = (int **)((int)(this->field_18c - this->field_188) >> 2);
     }
-    (**(code **)(*param_2 + 0x1c))(&ppHStack_a0,4);
+    (*(code *)(*param_2)[7])(&ppiStack_a0,4);
     iVar1 = 0;
-    if (0 < (int)ppHStack_a8) {
+    if (0 < (int)ppiStack_a8) {
       do {
         Serialize_WriteRange(param_2,param_3);
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)ppHStack_a8);
+      } while (iVar1 < (int)ppiStack_a8);
     }
-    if (*(int *)(this + 0x198) == 0) {
-      ppHStack_a8 = (HUDEssence **)0x0;
+    if (this->field_198 == 0) {
+      ppiStack_a8 = (int **)0x0;
     }
     else {
-      ppHStack_a8 = (HUDEssence **)(*(int *)(this + 0x19c) - *(int *)(this + 0x198) >> 2);
+      ppiStack_a8 = (int **)((int)(this->field_19c - this->field_198) >> 2);
     }
-    (**(code **)(*param_2 + 0x1c))(&ppHStack_a8,4);
+    (*(code *)(*param_2)[7])(&ppiStack_a8,4);
     iVar1 = 0;
-    if (0 < (int)pppHVar2) {
+    if (0 < (int)pppiVar2) {
       do {
         Serialize_WriteRange(param_2,param_3);
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pppHVar2);
+      } while (iVar1 < (int)pppiVar2);
     }
   }
   return;
@@ -31604,20 +31634,21 @@ void __thiscall sr::HUDEssence::vf0F(HUDEssence *this)
   char cVar1;
   int iVar2;
   int *piVar3;
-  int iVar4;
+  void *pvVar4;
   undefined1 *puVar5;
   undefined1 *puVar6;
   undefined4 *puVar7;
   float *pfVar8;
   undefined1 *puVar9;
-  uint uVar10;
-  undefined4 ******ppppppuVar11;
-  float10 fVar12;
+  int iVar10;
+  uint uVar11;
+  undefined4 ******ppppppuVar12;
+  float10 fVar13;
   undefined4 *******pppppppuStack_cc;
   undefined4 *******pppppppuStack_c8;
   undefined1 **ppuStack_c4;
   undefined4 ******ppppppuStack_c0;
-  HUDEssence *pHStack_bc;
+  undefined1 *puStack_bc;
   undefined1 *puStack_98;
   int iStack_94;
   int iStack_90;
@@ -31654,27 +31685,27 @@ void __thiscall sr::HUDEssence::vf0F(HUDEssence *this)
   local_1c = ExceptionList;
   ExceptionList = &local_1c;
   HUDElement::vf0F();
-  if (this[0xc] != (HUDEssence)0x0) {
-    local_68 = *(undefined4 *******)(this + 0x10);
-    local_64 = *(float *)(this + 0x14);
-    pHStack_bc = (HUDEssence *)0x934cf5;
+  if ((this->base).flag_0c != false) {
+    local_68 = (undefined4 ******)(this->base).field_10;
+    local_64 = (this->base).field_14;
+    puStack_bc = (undefined1 *)0x934cf5;
     HUD_ComputeLayoutX();
     iVar2 = Table_LookupByHandle_C();
     if ((iVar2 != 0) && (piVar3 = (int *)HandleTable_ResolvePtr(), piVar3 != (int *)0x0)) {
       local_78 = piVar3;
-      fVar12 = (float10)(**(code **)(*piVar3 + 0x210))();
-      puStack_84 = (undefined1 *)(float)fVar12;
+      fVar13 = (float10)(**(code **)(*piVar3 + 0x210))();
+      puStack_84 = (undefined1 *)(float)fVar13;
       (**(code **)(*piVar3 + 0x214))();
-      iVar4 = Math_RoundDoubleToInt64();
+      pvVar4 = (void *)Math_RoundDoubleToInt64();
       puVar5 = (undefined1 *)(**(code **)(*piVar3 + 0x2e0))();
       puVar6 = (undefined1 *)(**(code **)(*piVar3 + 0x2e4))();
       pppppppuStack_70 = (undefined4 *******)local_48;
-      iVar2 = *(int *)(this + 0x120);
+      iVar2 = this->field_120;
       iStack_94 = 0;
       puStack_88 = (undefined1 *)0x0;
       puStack_98 = (undefined1 *)0x0;
       if (0 < iVar2) {
-        iStack_94 = (iVar4 - (int)puVar6) - (int)puVar5;
+        iStack_94 = (int)pvVar4 + (-(int)puVar5 - (int)puVar6);
         if (iVar2 < iStack_94) {
           iStack_94 = iVar2;
         }
@@ -31695,50 +31726,50 @@ void __thiscall sr::HUDEssence::vf0F(HUDEssence *this)
       ppppppuStack_5c =
            (undefined4 ******)
            (fStack_44 -
-           ((float)(iVar4 + -1) * *(float *)(this + 0xcc) + (float)iVar4 * *(float *)(this + 200)) *
+           ((float)((int)pvVar4 + -1) * this->field_cc + (float)(int)pvVar4 * this->field_c8) *
            local_64);
       ppppppuStack_60 = local_48;
       puStack_74 = (undefined1 *)Handle_ResolveSelfPtr80();
       iStack_80 = -1;
       puStack_7c = (undefined1 *)0xffffffff;
-      if (0 < *(int *)(this + 0x120)) {
-        iStack_80 = iVar4 - ((int)puVar6 - (int)puStack_98);
+      if (0 < this->field_120) {
+        iStack_80 = (int)pvVar4 - ((int)puVar6 - (int)puStack_98);
         puStack_7c = (undefined1 *)
-                     (iVar4 - (*(int *)(this + 0x120) + ((int)puVar6 - (int)puStack_98)));
+                     ((int)pvVar4 - (this->field_120 + ((int)puVar6 - (int)puStack_98)));
       }
       ppppppuStack_6c = ppppppuStack_5c;
       iStack_90 = 0;
-      ppppppuVar11 = pppppppuStack_70;
-      if (0 < iVar4) {
+      ppppppuVar12 = pppppppuStack_70;
+      if (0 < (int)pvVar4) {
         do {
           if ((iStack_90 < iStack_80) && ((int)puStack_7c <= iStack_90)) {
-            for (uVar10 = 0;
-                (*(int *)(this + 0x128) != 0 &&
-                (uVar10 < (uint)(*(int *)(this + 300) - *(int *)(this + 0x128) >> 2)));
-                uVar10 = uVar10 + 1) {
-              pHStack_bc = (HUDEssence *)0x934ee0;
+            for (uVar11 = 0;
+                (this->field_128 != 0 &&
+                (uVar11 < (uint)((int)(this->field_12c - this->field_128) >> 2)));
+                uVar11 = uVar11 + 1) {
+              puStack_bc = (undefined1 *)0x934ee0;
               puVar7 = (undefined4 *)Get_IndexedEntryAddr();
               pppppuStack_30 = (undefined4 *****)*puVar7;
               uStack_2c = puVar7[1];
               uStack_28 = puVar7[2];
               uStack_24 = puVar7[3];
-              pHStack_bc = (HUDEssence *)0x934f26;
+              puStack_bc = (undefined1 *)0x934f26;
               Anim_BlendVec4OverTime();
-              pHStack_bc = *(HUDEssence **)(this + 0x18);
+              puStack_bc = (this->base).owner;
               ppppppuStack_c0 = (undefined4 ******)0x1;
-              ppuStack_c4 = (undefined1 **)0x1;
+              ppuStack_c4 = (void *)0x1;
               pppppppuStack_c8 = (undefined4 *******)&pppppuStack_30;
               pppppppuStack_cc = &local_68;
               Geom_BuildSpriteQuad(&pppppppuStack_70);
             }
           }
           else {
-            for (uVar10 = 0;
-                (*(int *)(this + 0x128) != 0 &&
-                (uVar10 < (uint)(*(int *)(this + 300) - *(int *)(this + 0x128) >> 2)));
-                uVar10 = uVar10 + 1) {
-              ppuStack_c4 = *(undefined1 ***)(this + 0x18);
-              pHStack_bc = (HUDEssence *)0x1;
+            for (uVar11 = 0;
+                (this->field_128 != 0 &&
+                (uVar11 < (uint)((int)(this->field_12c - this->field_128) >> 2)));
+                uVar11 = uVar11 + 1) {
+              ppuStack_c4 = (this->base).owner;
+              puStack_bc = (undefined1 *)0x1;
               ppppppuStack_c0 = (undefined4 ******)0x1;
               pppppppuStack_c8 = &local_68;
               pppppppuStack_cc = &pppppppuStack_70;
@@ -31748,35 +31779,33 @@ void __thiscall sr::HUDEssence::vf0F(HUDEssence *this)
           iStack_90 = iStack_90 + 1;
           ppppppuStack_6c =
                (undefined4 ******)
-               ((*(float *)(this + 200) + *(float *)(this + 0xcc)) * local_64 +
-               (float)ppppppuStack_6c);
-        } while (iStack_90 < iVar4);
-        ppppppuVar11 = ppppppuStack_60;
+               ((this->field_c8 + this->field_cc) * local_64 + (float)ppppppuStack_6c);
+        } while (iStack_90 < (int)pvVar4);
+        ppppppuVar12 = ppppppuStack_60;
       }
-      pHStack_bc = (HUDEssence *)0x0;
+      puStack_bc = (undefined1 *)0x0;
       ppppppuStack_c0 = (undefined4 ******)0x0;
       puStack_7c = (undefined1 *)&pppppppuStack_cc;
       ppppppuStack_6c = ppppppuStack_5c;
       pppppppuStack_cc =
            (undefined4 *******)
-           ((*(float *)(this + 0xd4) + *(float *)(this + 0xc4)) * (float)local_68 +
-           (float)ppppppuStack_60);
+           ((this->field_d4 + this->field_c4) * (float)local_68 + (float)ppppppuStack_60);
       pppppppuStack_c8 = (undefined4 *******)ppppppuStack_5c;
-      ppuStack_c4 = (undefined1 **)iVar4;
+      ppuStack_c4 = pvVar4;
       pppppppuStack_70 = pppppppuStack_cc;
       Transform_ApplyToChildren();
       ppppppuStack_6c = ppppppuStack_5c;
       if (0 < (int)puVar5) {
         puStack_7c = puVar5;
-        pppppppuStack_70 = (undefined4 *******)ppppppuVar11;
+        pppppppuStack_70 = (undefined4 *******)ppppppuVar12;
         do {
-          uVar10 = 0;
+          uVar11 = 0;
           if ((int)puStack_88 < (int)puVar5) {
-            for (; (*(int *)(this + 0x158) != 0 &&
-                   (uVar10 < (uint)(*(int *)(this + 0x15c) - *(int *)(this + 0x158) >> 2)));
-                uVar10 = uVar10 + 1) {
-              ppuStack_c4 = *(undefined1 ***)(this + 0x18);
-              pHStack_bc = (HUDEssence *)0x1;
+            for (; (this->field_158 != 0 &&
+                   (uVar11 < (uint)((int)(this->field_15c - this->field_158) >> 2)));
+                uVar11 = uVar11 + 1) {
+              ppuStack_c4 = (this->base).owner;
+              puStack_bc = (undefined1 *)0x1;
               ppppppuStack_c0 = (undefined4 ******)0x1;
               pppppppuStack_c8 = &local_68;
               pppppppuStack_cc = &pppppppuStack_70;
@@ -31784,21 +31813,21 @@ void __thiscall sr::HUDEssence::vf0F(HUDEssence *this)
             }
           }
           else {
-            for (uVar10 = 0;
-                (*(int *)(this + 0x158) != 0 &&
-                (uVar10 < (uint)(*(int *)(this + 0x15c) - *(int *)(this + 0x158) >> 2)));
-                uVar10 = uVar10 + 1) {
-              pHStack_bc = (HUDEssence *)0x9350d0;
+            for (uVar11 = 0;
+                (this->field_158 != 0 &&
+                (uVar11 < (uint)((int)(this->field_15c - this->field_158) >> 2)));
+                uVar11 = uVar11 + 1) {
+              puStack_bc = (undefined1 *)0x9350d0;
               puVar7 = (undefined4 *)Get_IndexedEntryAddr();
               pppppuStack_30 = (undefined4 *****)*puVar7;
               uStack_2c = puVar7[1];
               uStack_28 = puVar7[2];
               uStack_24 = puVar7[3];
-              pHStack_bc = (HUDEssence *)0x935116;
+              puStack_bc = (undefined1 *)0x935116;
               Anim_BlendVec4OverTime();
-              pHStack_bc = *(HUDEssence **)(this + 0x18);
+              puStack_bc = (this->base).owner;
               ppppppuStack_c0 = (undefined4 ******)0x1;
-              ppuStack_c4 = (undefined1 **)0x1;
+              ppuStack_c4 = (void *)0x1;
               pppppppuStack_c8 = (undefined4 *******)&pppppuStack_30;
               pppppppuStack_cc = &local_68;
               Geom_BuildSpriteQuad(&pppppppuStack_70);
@@ -31806,25 +31835,24 @@ void __thiscall sr::HUDEssence::vf0F(HUDEssence *this)
           }
           ppppppuStack_6c =
                (undefined4 ******)
-               ((*(float *)(this + 200) + *(float *)(this + 0xcc)) * local_64 +
-               (float)ppppppuStack_6c);
+               ((this->field_c8 + this->field_cc) * local_64 + (float)ppppppuStack_6c);
           puVar5 = puVar5 + -1;
           puStack_7c = puStack_7c + -1;
         } while (puStack_7c != (undefined1 *)0x0);
       }
-      ppppppuStack_6c = (undefined4 ******)(fStack_44 - *(float *)(this + 200) * local_64);
+      ppppppuStack_6c = (undefined4 ******)(fStack_44 - this->field_c8 * local_64);
       pppppppuStack_70 = (undefined4 *******)local_48;
       if (0 < (int)puVar6) {
         puVar5 = puVar6;
         puStack_7c = puVar6;
         do {
-          uVar10 = 0;
+          uVar11 = 0;
           if ((int)puStack_98 < (int)puVar5) {
-            for (; (*(int *)(this + 0x148) != 0 &&
-                   (uVar10 < (uint)(*(int *)(this + 0x14c) - *(int *)(this + 0x148) >> 2)));
-                uVar10 = uVar10 + 1) {
-              ppuStack_c4 = *(undefined1 ***)(this + 0x18);
-              pHStack_bc = (HUDEssence *)0x1;
+            for (; (this->field_148 != 0 &&
+                   (uVar11 < (uint)((int)(this->field_14c - this->field_148) >> 2)));
+                uVar11 = uVar11 + 1) {
+              ppuStack_c4 = (this->base).owner;
+              puStack_bc = (undefined1 *)0x1;
               ppppppuStack_c0 = (undefined4 ******)0x1;
               pppppppuStack_c8 = &local_68;
               pppppppuStack_cc = &pppppppuStack_70;
@@ -31832,21 +31860,21 @@ void __thiscall sr::HUDEssence::vf0F(HUDEssence *this)
             }
           }
           else {
-            for (uVar10 = 0;
-                (*(int *)(this + 0x148) != 0 &&
-                (uVar10 < (uint)(*(int *)(this + 0x14c) - *(int *)(this + 0x148) >> 2)));
-                uVar10 = uVar10 + 1) {
-              pHStack_bc = (HUDEssence *)0x935272;
+            for (uVar11 = 0;
+                (this->field_148 != 0 &&
+                (uVar11 < (uint)((int)(this->field_14c - this->field_148) >> 2)));
+                uVar11 = uVar11 + 1) {
+              puStack_bc = (undefined1 *)0x935272;
               puVar7 = (undefined4 *)Get_IndexedEntryAddr();
               pppppuStack_30 = (undefined4 *****)*puVar7;
               uStack_2c = puVar7[1];
               uStack_28 = puVar7[2];
               uStack_24 = puVar7[3];
-              pHStack_bc = (HUDEssence *)0x9352b8;
+              puStack_bc = (undefined1 *)0x9352b8;
               Anim_BlendVec4OverTime();
-              pHStack_bc = *(HUDEssence **)(this + 0x18);
+              puStack_bc = (this->base).owner;
               ppppppuStack_c0 = (undefined4 ******)0x1;
-              ppuStack_c4 = (undefined1 **)0x1;
+              ppuStack_c4 = (void *)0x1;
               pppppppuStack_c8 = (undefined4 *******)&pppppuStack_30;
               pppppppuStack_cc = &local_68;
               Geom_BuildSpriteQuad(&pppppppuStack_70);
@@ -31854,33 +31882,32 @@ void __thiscall sr::HUDEssence::vf0F(HUDEssence *this)
           }
           ppppppuStack_6c =
                (undefined4 ******)
-               ((float)ppppppuStack_6c -
-               (*(float *)(this + 200) + *(float *)(this + 0xcc)) * local_64);
+               ((float)ppppppuStack_6c - (this->field_c8 + this->field_cc) * local_64);
           puVar5 = puVar5 + -1;
           puStack_7c = puStack_7c + -1;
         } while (puStack_7c != (undefined1 *)0x0);
       }
       iVar2 = (int)(float)puStack_84;
-      iVar4 = 0;
+      iVar10 = 0;
       puStack_88 = (undefined1 *)0x0;
       if (0 < iVar2) {
         do {
-          uVar10 = 0;
-          if (iVar4 < iStack_94) {
-            for (; (*(int *)(this + 0x138) != 0 &&
-                   (uVar10 < (uint)(*(int *)(this + 0x13c) - *(int *)(this + 0x138) >> 2)));
-                uVar10 = uVar10 + 1) {
-              pHStack_bc = (HUDEssence *)0x9353e2;
+          uVar11 = 0;
+          if (iVar10 < iStack_94) {
+            for (; (this->field_138 != 0 &&
+                   (uVar11 < (uint)((int)(this->field_13c - this->field_138) >> 2)));
+                uVar11 = uVar11 + 1) {
+              puStack_bc = (undefined1 *)0x9353e2;
               puVar7 = (undefined4 *)Get_IndexedEntryAddr();
               pppppuStack_30 = (undefined4 *****)*puVar7;
               uStack_2c = puVar7[1];
               uStack_28 = puVar7[2];
               uStack_24 = puVar7[3];
-              pHStack_bc = (HUDEssence *)0x935428;
+              puStack_bc = (undefined1 *)0x935428;
               Anim_BlendVec4OverTime();
-              pHStack_bc = *(HUDEssence **)(this + 0x18);
+              puStack_bc = (this->base).owner;
               ppppppuStack_c0 = (undefined4 ******)0x1;
-              ppuStack_c4 = (undefined1 **)0x1;
+              ppuStack_c4 = (void *)0x1;
               pppppppuStack_c8 = (undefined4 *******)&pppppuStack_30;
               pppppppuStack_cc = &local_68;
               Geom_BuildSpriteQuad(&pppppppuStack_70);
@@ -31888,11 +31915,11 @@ void __thiscall sr::HUDEssence::vf0F(HUDEssence *this)
             puStack_88 = puStack_88 + 1;
           }
           else {
-            for (; (*(int *)(this + 0x138) != 0 &&
-                   (uVar10 < (uint)(*(int *)(this + 0x13c) - *(int *)(this + 0x138) >> 2)));
-                uVar10 = uVar10 + 1) {
-              ppuStack_c4 = *(undefined1 ***)(this + 0x18);
-              pHStack_bc = (HUDEssence *)0x1;
+            for (; (this->field_138 != 0 &&
+                   (uVar11 < (uint)((int)(this->field_13c - this->field_138) >> 2)));
+                uVar11 = uVar11 + 1) {
+              ppuStack_c4 = (this->base).owner;
+              puStack_bc = (undefined1 *)0x1;
               ppppppuStack_c0 = (undefined4 ******)0x1;
               pppppppuStack_c8 = &local_68;
               pppppppuStack_cc = &pppppppuStack_70;
@@ -31900,43 +31927,42 @@ void __thiscall sr::HUDEssence::vf0F(HUDEssence *this)
             }
           }
           iVar2 = (int)(float)puStack_84;
-          iVar4 = iVar4 + 1;
+          iVar10 = iVar10 + 1;
           ppppppuStack_6c =
                (undefined4 ******)
-               ((float)ppppppuStack_6c -
-               (*(float *)(this + 200) + *(float *)(this + 0xcc)) * local_64);
-        } while (iVar4 < iVar2);
+               ((float)ppppppuStack_6c - (this->field_c8 + this->field_cc) * local_64);
+        } while (iVar10 < iVar2);
       }
       puVar5 = (undefined1 *)((float)puStack_84 - (float)iVar2);
       if (0.0 < (float)puVar5) {
-        uVar10 = 0;
+        uVar11 = 0;
         puStack_7c = puVar5;
         if ((int)puStack_88 < iStack_94) {
-          for (; (*(int *)(this + 0x138) != 0 &&
-                 (uVar10 < (uint)(*(int *)(this + 0x13c) - *(int *)(this + 0x138) >> 2)));
-              uVar10 = uVar10 + 1) {
-            pHStack_bc = (HUDEssence *)0x935520;
+          for (; (this->field_138 != 0 &&
+                 (uVar11 < (uint)((int)(this->field_13c - this->field_138) >> 2)));
+              uVar11 = uVar11 + 1) {
+            puStack_bc = (undefined1 *)0x935520;
             puVar7 = (undefined4 *)Get_IndexedEntryAddr();
             pppppuStack_30 = (undefined4 *****)*puVar7;
             uStack_2c = puVar7[1];
             uStack_28 = puVar7[2];
             uStack_24 = puVar7[3];
-            pHStack_bc = (HUDEssence *)0x935566;
+            puStack_bc = (undefined1 *)0x935566;
             Anim_BlendVec4OverTime();
-            pHStack_bc = *(HUDEssence **)(this + 0x18);
+            puStack_bc = (this->base).owner;
             ppppppuStack_c0 = (undefined4 ******)0x1;
-            ppuStack_c4 = (undefined1 **)0x1;
+            ppuStack_c4 = (void *)0x1;
             pppppppuStack_c8 = (undefined4 *******)&pppppuStack_30;
             pppppppuStack_cc = &local_68;
             Geom_BuildSpriteQuad(&pppppppuStack_70);
           }
         }
         else {
-          for (; (*(int *)(this + 0x138) != 0 &&
-                 (uVar10 < (uint)(*(int *)(this + 0x13c) - *(int *)(this + 0x138) >> 2)));
-              uVar10 = uVar10 + 1) {
-            ppuStack_c4 = *(undefined1 ***)(this + 0x18);
-            pHStack_bc = (HUDEssence *)0x1;
+          for (; (this->field_138 != 0 &&
+                 (uVar11 < (uint)((int)(this->field_13c - this->field_138) >> 2)));
+              uVar11 = uVar11 + 1) {
+            ppuStack_c4 = (this->base).owner;
+            puStack_bc = (undefined1 *)0x1;
             ppppppuStack_c0 = (undefined4 ******)0x1;
             pppppppuStack_c8 = &local_68;
             pppppppuStack_cc = &pppppppuStack_70;
@@ -31946,34 +31972,33 @@ void __thiscall sr::HUDEssence::vf0F(HUDEssence *this)
       }
       pppppppuStack_70 =
            (undefined4 *******)
-           ((*(float *)(this + 0xd4) + *(float *)(this + 0xc4)) * (float)local_68 +
-           (float)ppppppuStack_60);
+           ((this->field_d4 + this->field_c4) * (float)local_68 + (float)ppppppuStack_60);
       ppppppuStack_6c = ppppppuStack_5c;
       iVar2 = 10;
       do {
-        pHStack_bc = (HUDEssence *)0x935698;
+        puStack_bc = (undefined1 *)0x935698;
         cVar1 = Obj_IsStateNotThree();
         if (cVar1 != '\0') {
-          pHStack_bc = (HUDEssence *)0x9356a8;
-          iVar4 = Map_CheckRangeNonEmpty();
-          if (iVar4 != 0) {
-            iVar4 = Entry_GetXorFieldValueRaw();
-            pHStack_bc = (HUDEssence *)0x9356c8;
+          puStack_bc = (undefined1 *)0x9356a8;
+          iVar10 = Map_CheckRangeNonEmpty();
+          if (iVar10 != 0) {
+            pvVar4 = (void *)Entry_GetXorFieldValueRaw();
+            puStack_bc = (undefined1 *)0x9356c8;
             puVar7 = (undefined4 *)Get_IndexedEntryAddr();
             pppppuStack_30 = (undefined4 *****)*puVar7;
             uStack_2c = puVar7[1];
             uStack_28 = puVar7[2];
             uStack_24 = puVar7[3];
-            pHStack_bc = this + 0x174;
+            puStack_bc = &this->field_0x174;
             ppppppuStack_c0 = &pppppuStack_30;
             puStack_7c = (undefined1 *)&pppppppuStack_cc;
             pppppppuStack_cc = pppppppuStack_70;
             pppppppuStack_c8 = (undefined4 *******)ppppppuStack_6c;
-            ppuStack_c4 = (undefined1 **)iVar4;
+            ppuStack_c4 = pvVar4;
             Transform_ApplyToChildren();
             ppppppuStack_6c =
                  (undefined4 ******)
-                 ((*(float *)(this + 200) + *(float *)(this + 0xcc)) * (float)iVar4 * local_64 +
+                 ((this->field_c8 + this->field_cc) * (float)(int)pvVar4 * local_64 +
                  (float)ppppppuStack_6c);
           }
         }
@@ -31988,7 +32013,7 @@ void __thiscall sr::HUDEssence::vf0F(HUDEssence *this)
             return;
           }
           Handle_GetPageId();
-          pHStack_bc = (HUDEssence *)0x935b11;
+          puStack_bc = (undefined1 *)0x935b11;
           iVar2 = Map_CheckRangeNonEmpty();
           if (iVar2 == 0) {
             ExceptionList = local_1c;
@@ -31999,25 +32024,24 @@ void __thiscall sr::HUDEssence::vf0F(HUDEssence *this)
             ExceptionList = local_1c;
             return;
           }
-          pHStack_bc = (HUDEssence *)0x935b39;
+          puStack_bc = (undefined1 *)0x935b39;
           puVar7 = (undefined4 *)Get_IndexedEntryAddr();
           pppppuStack_40 = (undefined4 *****)*puVar7;
           uStack_3c = puVar7[1];
           uStack_38 = puVar7[2];
           uStack_34 = puVar7[3];
           ppppppuStack_6c = ppppppuStack_5c;
-          pHStack_bc = this + 0x174;
+          puStack_bc = &this->field_0x174;
           ppppppuStack_c0 = &pppppuStack_40;
           puStack_74 = (undefined1 *)&pppppppuStack_cc;
           pppppppuStack_cc =
                (undefined4 *******)
-               ((*(float *)(this + 0xd4) + *(float *)(this + 0xc4)) * (float)local_68 +
-               (float)ppppppuStack_60);
+               ((this->field_d4 + this->field_c4) * (float)local_68 + (float)ppppppuStack_60);
           pppppppuStack_c8 = (undefined4 *******)ppppppuStack_5c;
           ppuStack_c4 = (undefined1 **)iVar2;
           pppppppuStack_70 = pppppppuStack_cc;
           Transform_ApplyToChildren();
-          pHStack_bc = (HUDEssence *)0x935bf4;
+          puStack_bc = (void *)0x935bf4;
           puVar7 = (undefined4 *)Get_IndexedEntryAddr();
           pppppuStack_40 = (undefined4 *****)*puVar7;
           uStack_3c = puVar7[1];
@@ -32025,14 +32049,13 @@ void __thiscall sr::HUDEssence::vf0F(HUDEssence *this)
           uStack_34 = puVar7[3];
           ppppppuStack_6c =
                (undefined4 ******)
-               ((((*(float *)(this + 200) + *(float *)(this + 0xcc)) * (float)(iVar2 + -1) +
-                 *(float *)(this + 200)) - *(float *)(this + 0xdc)) * 0.5 * local_64 +
-               (float)ppppppuStack_6c);
-          for (uVar10 = 0;
-              (*(int *)(this + 0x198) != 0 &&
-              (uVar10 < (uint)(*(int *)(this + 0x19c) - *(int *)(this + 0x198) >> 2)));
-              uVar10 = uVar10 + 1) {
-            pHStack_bc = *(HUDEssence **)(this + 0x18);
+               ((((this->field_c8 + this->field_cc) * (float)(iVar2 + -1) + this->field_c8) -
+                this->field_dc) * 0.5 * local_64 + (float)ppppppuStack_6c);
+          for (uVar11 = 0;
+              (this->field_198 != 0 &&
+              (uVar11 < (uint)((int)(this->field_19c - this->field_198) >> 2))); uVar11 = uVar11 + 1
+              ) {
+            puStack_bc = (this->base).owner;
             ppppppuStack_c0 = (undefined4 ******)0x1;
             ppuStack_c4 = (undefined1 **)0x1;
             pppppppuStack_c8 = (undefined4 *******)&pppppuStack_40;
@@ -32040,14 +32063,12 @@ void __thiscall sr::HUDEssence::vf0F(HUDEssence *this)
             Geom_BuildSpriteQuad(&pppppppuStack_70);
           }
           pppppppuStack_70 =
-               (undefined4 *******)
-               (*(float *)(this + 0xe0) * (float)local_68 + (float)pppppppuStack_70);
-          ppppppuStack_6c =
-               (undefined4 ******)(*(float *)(this + 0xe4) * local_64 + (float)ppppppuStack_6c);
+               (undefined4 *******)(this->field_e0 * (float)local_68 + (float)pppppppuStack_70);
+          ppppppuStack_6c = (undefined4 ******)(this->field_e4 * local_64 + (float)ppppppuStack_6c);
           Obf_DecodeFieldValue();
-          pHStack_bc = (HUDEssence *)0x935d66;
+          puStack_bc = (undefined1 *)0x935d66;
           WString_Assign();
-          pHStack_bc = (HUDEssence *)0x0;
+          puStack_bc = (undefined1 *)0x0;
           ppppppuStack_c0 = &pppppuStack_40;
           ppuStack_c4 = &puStack_88;
           pppppppuStack_c8 = &pppppppuStack_70;
@@ -32058,13 +32079,13 @@ void __thiscall sr::HUDEssence::vf0F(HUDEssence *this)
             ExceptionList = local_1c;
             return;
           }
-          pHStack_bc = (HUDEssence *)0x935da4;
+          puStack_bc = (undefined1 *)0x935da4;
           iVar2 = InterlockedDecrement((LONG *)(puStack_88 + -4));
-          puVar5 = puStack_88;
+          puStack_bc = puStack_88;
         }
         else {
           Obj_GetTargetValue();
-          pHStack_bc = (HUDEssence *)0x9357c1;
+          puStack_bc = (undefined1 *)0x9357c1;
           iVar2 = Map_CompareRangeThenCall();
           if (iVar2 == 0) {
             ExceptionList = local_1c;
@@ -32076,25 +32097,24 @@ void __thiscall sr::HUDEssence::vf0F(HUDEssence *this)
             ExceptionList = local_1c;
             return;
           }
-          pHStack_bc = (HUDEssence *)0x9357ee;
+          puStack_bc = (undefined1 *)0x9357ee;
           puVar7 = (undefined4 *)Get_IndexedEntryAddr();
           ppppppuStack_60 = (undefined4 ******)*puVar7;
           ppppppuStack_5c = (undefined4 ******)puVar7[1];
           fStack_58 = (float)puVar7[2];
           fStack_54 = (float)puVar7[3];
           puStack_74 = (undefined1 *)
-                       (((*(float *)(this + 200) + *(float *)(this + 0xcc)) * (float)(iVar2 + -1) +
-                        *(float *)(this + 200)) * local_64);
+                       (((this->field_c8 + this->field_cc) * (float)(iVar2 + -1) + this->field_c8) *
+                       local_64);
           pppppppuStack_cc =
                (undefined4 *******)
-               ((*(float *)(this + 0xd4) + *(float *)(this + 0xc4)) * (float)local_68 +
-               (float)local_48);
+               ((this->field_d4 + this->field_c4) * (float)local_68 + (float)local_48);
           if (puVar6 != (undefined1 *)0x0) {
             fStack_44 = fStack_44 -
-                        ((*(float *)(this + 200) + *(float *)(this + 0xcc)) *
-                         (float)(int)(puVar6 + -1) + *(float *)(this + 200)) * local_64;
+                        ((this->field_c8 + this->field_cc) * (float)(int)(puVar6 + -1) +
+                        this->field_c8) * local_64;
           }
-          pHStack_bc = this + 0x174;
+          puStack_bc = &this->field_0x174;
           ppppppuStack_c0 = &ppppppuStack_60;
           local_78 = (int *)&pppppppuStack_cc;
           pppppppuStack_c8 = (undefined4 *******)(fStack_44 - (float)puStack_74);
@@ -32102,7 +32122,7 @@ void __thiscall sr::HUDEssence::vf0F(HUDEssence *this)
           pppppppuStack_70 = pppppppuStack_cc;
           ppppppuStack_6c = pppppppuStack_c8;
           Transform_ApplyToChildren();
-          pHStack_bc = (HUDEssence *)0x935956;
+          puStack_bc = (void *)0x935956;
           pfVar8 = (float *)Get_IndexedEntryAddr();
           ppppppuStack_60 = (undefined4 ******)*pfVar8;
           ppppppuStack_5c = (undefined4 ******)pfVar8[1];
@@ -32110,13 +32130,12 @@ void __thiscall sr::HUDEssence::vf0F(HUDEssence *this)
           fStack_54 = pfVar8[3];
           ppppppuStack_6c =
                (undefined4 ******)
-               (((float)puStack_74 - *(float *)(this + 0xdc) * local_64) * 0.5 +
-               (float)ppppppuStack_6c);
-          for (uVar10 = 0;
-              (*(int *)(this + 0x198) != 0 &&
-              (uVar10 < (uint)(*(int *)(this + 0x19c) - *(int *)(this + 0x198) >> 2)));
-              uVar10 = uVar10 + 1) {
-            pHStack_bc = *(HUDEssence **)(this + 0x18);
+               (((float)puStack_74 - this->field_dc * local_64) * 0.5 + (float)ppppppuStack_6c);
+          for (uVar11 = 0;
+              (this->field_198 != 0 &&
+              (uVar11 < (uint)((int)(this->field_19c - this->field_198) >> 2))); uVar11 = uVar11 + 1
+              ) {
+            puStack_bc = (this->base).owner;
             ppppppuStack_c0 = (undefined4 ******)0x1;
             ppuStack_c4 = (undefined1 **)0x1;
             pppppppuStack_c8 = &ppppppuStack_60;
@@ -32124,14 +32143,12 @@ void __thiscall sr::HUDEssence::vf0F(HUDEssence *this)
             Geom_BuildSpriteQuad(&pppppppuStack_70);
           }
           pppppppuStack_70 =
-               (undefined4 *******)
-               (*(float *)(this + 0xe0) * (float)local_68 + (float)pppppppuStack_70);
-          ppppppuStack_6c =
-               (undefined4 ******)(*(float *)(this + 0xe4) * local_64 + (float)ppppppuStack_6c);
+               (undefined4 *******)(this->field_e0 * (float)local_68 + (float)pppppppuStack_70);
+          ppppppuStack_6c = (undefined4 ******)(this->field_e4 * local_64 + (float)ppppppuStack_6c);
           Obf_DecodeFieldValue();
-          pHStack_bc = (HUDEssence *)0x935a97;
+          puStack_bc = (undefined1 *)0x935a97;
           WString_Assign();
-          pHStack_bc = (HUDEssence *)0x0;
+          puStack_bc = (undefined1 *)0x0;
           ppppppuStack_c0 = &ppppppuStack_60;
           ppuStack_c4 = &puStack_84;
           pppppppuStack_c8 = &pppppppuStack_70;
@@ -32142,12 +32159,12 @@ void __thiscall sr::HUDEssence::vf0F(HUDEssence *this)
             ExceptionList = local_1c;
             return;
           }
-          pHStack_bc = (HUDEssence *)0x935ad9;
+          puStack_bc = (undefined1 *)0x935ad9;
           iVar2 = InterlockedDecrement((LONG *)(puStack_84 + -4));
-          puVar5 = puStack_84;
+          puStack_bc = puStack_84;
         }
         if (iVar2 == 0) {
-          pHStack_bc = (HUDEssence *)(puVar5 + -4);
+          puStack_bc = puStack_bc + -4;
           ppppppuStack_c0 = (undefined4 ******)0x935dbc;
           Mem_FreeOrRelease();
         }
@@ -32178,104 +32195,104 @@ void __thiscall sr::HUDEssence::ctor_dtor(HUDEssence *this)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -0xe);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.vftable = vftable;
   local_4 = 9;
   for (uVar4 = 0;
-      (iVar1 = *(int *)(this + 0x128), iVar1 != 0 &&
-      (uVar4 < (uint)(*(int *)(this + 300) - iVar1 >> 2))); uVar4 = uVar4 + 1) {
+      (iVar1 = this->field_128, iVar1 != 0 && (uVar4 < (uint)((int)(this->field_12c - iVar1) >> 2)))
+      ; uVar4 = uVar4 + 1) {
     (**(code **)(**(int **)(iVar1 + uVar4 * 4) + 0x1c))();
   }
   for (uVar4 = 0;
-      (iVar1 = *(int *)(this + 0x138), iVar1 != 0 &&
-      (uVar4 < (uint)(*(int *)(this + 0x13c) - iVar1 >> 2))); uVar4 = uVar4 + 1) {
+      (iVar1 = this->field_138, iVar1 != 0 && (uVar4 < (uint)((int)(this->field_13c - iVar1) >> 2)))
+      ; uVar4 = uVar4 + 1) {
     (**(code **)(**(int **)(iVar1 + uVar4 * 4) + 0x1c))();
   }
   for (uVar4 = 0;
-      (iVar1 = *(int *)(this + 0x148), iVar1 != 0 &&
-      (uVar4 < (uint)(*(int *)(this + 0x14c) - iVar1 >> 2))); uVar4 = uVar4 + 1) {
+      (iVar1 = this->field_148, iVar1 != 0 && (uVar4 < (uint)((int)(this->field_14c - iVar1) >> 2)))
+      ; uVar4 = uVar4 + 1) {
     (**(code **)(**(int **)(iVar1 + uVar4 * 4) + 0x1c))();
   }
   for (uVar4 = 0;
-      (iVar1 = *(int *)(this + 0x158), iVar1 != 0 &&
-      (uVar4 < (uint)(*(int *)(this + 0x15c) - iVar1 >> 2))); uVar4 = uVar4 + 1) {
+      (iVar1 = this->field_158, iVar1 != 0 && (uVar4 < (uint)((int)(this->field_15c - iVar1) >> 2)))
+      ; uVar4 = uVar4 + 1) {
     (**(code **)(**(int **)(iVar1 + uVar4 * 4) + 0x1c))(uVar2);
   }
   for (uVar2 = 0;
-      (iVar1 = *(int *)(this + 0x168), iVar1 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x16c) - iVar1 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar1 = this->field_168, iVar1 != 0 && (uVar2 < (uint)((int)(this->field_16c - iVar1) >> 2)))
+      ; uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar1 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar1 = *(int *)(this + 0x178), iVar1 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x17c) - iVar1 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar1 = this->field_178, iVar1 != 0 && (uVar2 < (uint)((int)(this->field_17c - iVar1) >> 2)))
+      ; uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar1 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar1 = *(int *)(this + 0x188), iVar1 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x18c) - iVar1 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar1 = this->field_188, iVar1 != 0 && (uVar2 < (uint)((int)(this->field_18c - iVar1) >> 2)))
+      ; uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar1 + uVar2 * 4) + 0x1c))();
   }
   for (uVar2 = 0;
-      (iVar1 = *(int *)(this + 0x198), iVar1 != 0 &&
-      (uVar2 < (uint)(*(int *)(this + 0x19c) - iVar1 >> 2))); uVar2 = uVar2 + 1) {
+      (iVar1 = this->field_198, iVar1 != 0 && (uVar2 < (uint)((int)(this->field_19c - iVar1) >> 2)))
+      ; uVar2 = uVar2 + 1) {
     (**(code **)(**(int **)(iVar1 + uVar2 * 4) + 0x1c))();
   }
   if (iVar1 != 0) {
     Mem_FreeOrRelease(iVar1,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x198) = 0;
-  *(undefined4 *)(this + 0x19c) = 0;
-  *(undefined4 *)(this + 0x1a0) = 0;
-  if (*(int *)(this + 0x188) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x188),DAT_011e86d8);
+  this->field_198 = 0;
+  this->field_19c = 0;
+  this->field_1a0 = 0;
+  if (this->field_188 != 0) {
+    Mem_FreeOrRelease(this->field_188,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x188) = 0;
-  *(undefined4 *)(this + 0x18c) = 0;
-  *(undefined4 *)(this + 400) = 0;
-  if (*(int *)(this + 0x178) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x178),DAT_011e86d8);
+  this->field_188 = 0;
+  this->field_18c = 0;
+  this->field_190 = 0;
+  if (this->field_178 != 0) {
+    Mem_FreeOrRelease(this->field_178,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x178) = 0;
-  *(undefined4 *)(this + 0x17c) = 0;
-  *(undefined4 *)(this + 0x180) = 0;
-  if (*(int *)(this + 0x168) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x168),DAT_011e86d8);
+  this->field_178 = 0;
+  this->field_17c = 0;
+  this->field_180 = 0;
+  if (this->field_168 != 0) {
+    Mem_FreeOrRelease(this->field_168,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x168) = 0;
-  *(undefined4 *)(this + 0x16c) = 0;
-  *(undefined4 *)(this + 0x170) = 0;
-  if (*(int *)(this + 0x158) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x158),DAT_011e86d8);
+  this->field_168 = 0;
+  this->field_16c = 0;
+  this->field_170 = 0;
+  if (this->field_158 != 0) {
+    Mem_FreeOrRelease(this->field_158,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x158) = 0;
-  *(undefined4 *)(this + 0x15c) = 0;
-  *(undefined4 *)(this + 0x160) = 0;
-  if (*(int *)(this + 0x148) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x148),DAT_011e86d8);
+  this->field_158 = 0;
+  this->field_15c = 0;
+  this->field_160 = 0;
+  if (this->field_148 != 0) {
+    Mem_FreeOrRelease(this->field_148,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x148) = 0;
-  *(undefined4 *)(this + 0x14c) = 0;
-  *(undefined4 *)(this + 0x150) = 0;
-  if (*(int *)(this + 0x138) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x138),DAT_011e86d8);
+  this->field_148 = 0;
+  this->field_14c = 0;
+  this->field_150 = 0;
+  if (this->field_138 != 0) {
+    Mem_FreeOrRelease(this->field_138,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x138) = 0;
-  *(undefined4 *)(this + 0x13c) = 0;
-  *(undefined4 *)(this + 0x140) = 0;
-  if (*(int *)(this + 0x128) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x128),DAT_011e86d8);
+  this->field_138 = 0;
+  this->field_13c = 0;
+  this->field_140 = 0;
+  if (this->field_128 != 0) {
+    Mem_FreeOrRelease(this->field_128,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x128) = 0;
-  *(undefined4 *)(this + 300) = 0;
-  *(undefined4 *)(this + 0x130) = 0;
-  if (*(int *)(this + 0x110) != 0) {
-    LVar3 = InterlockedDecrement((LONG *)(*(int *)(this + 0x110) + -4));
+  this->field_128 = 0;
+  this->field_12c = 0;
+  this->field_130 = 0;
+  if (this->field_110 != (void *)0x0) {
+    LVar3 = InterlockedDecrement((LONG *)((int)this->field_110 + -4));
     if (LVar3 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0x110) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)this->field_110 + -4,DAT_011e86d8);
     }
   }
   local_4 = 0xffffffff;
-  HUDElement::ctor_dtor((HUDElement *)this);
+  HUDElement::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -32299,7 +32316,7 @@ undefined4 __thiscall sr::HUDEssence::vf15(void)
 HUDEssence * __thiscall sr::HUDEssence::ctor_dtor(HUDEssence *this,undefined4 param_2)
 
 {
-  undefined4 uVar1;
+  float fVar1;
   void *local_c;
   undefined1 *puStack_8;
   undefined4 uStack_4;
@@ -32308,52 +32325,52 @@ HUDEssence * __thiscall sr::HUDEssence::ctor_dtor(HUDEssence *this,undefined4 pa
   puStack_8 = &LAB_00e69508;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  HUDElement::ctor_dtor((HUDElement *)this,param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x110) = 0;
-  *(undefined4 *)(this + 0x128) = 0;
-  *(undefined4 *)(this + 300) = 0;
-  *(undefined4 *)(this + 0x130) = 0;
-  *(undefined4 *)(this + 0x138) = 0;
-  *(undefined4 *)(this + 0x13c) = 0;
-  *(undefined4 *)(this + 0x140) = 0;
-  *(undefined4 *)(this + 0x148) = 0;
-  *(undefined4 *)(this + 0x14c) = 0;
-  *(undefined4 *)(this + 0x150) = 0;
-  *(undefined4 *)(this + 0x158) = 0;
-  *(undefined4 *)(this + 0x15c) = 0;
-  *(undefined4 *)(this + 0x160) = 0;
-  *(undefined4 *)(this + 0x168) = 0;
-  *(undefined4 *)(this + 0x16c) = 0;
-  *(undefined4 *)(this + 0x170) = 0;
-  *(undefined4 *)(this + 0x178) = 0;
-  *(undefined4 *)(this + 0x17c) = 0;
-  *(undefined4 *)(this + 0x180) = 0;
-  *(undefined4 *)(this + 0x188) = 0;
-  *(undefined4 *)(this + 0x18c) = 0;
-  *(undefined4 *)(this + 400) = 0;
-  *(undefined4 *)(this + 0x198) = 0;
-  *(undefined4 *)(this + 0x19c) = 0;
-  *(undefined4 *)(this + 0x1a0) = 0;
-  *(undefined4 *)(this + 0xb0) = 0;
-  *(undefined4 *)(this + 0xb4) = 0;
-  *(undefined4 *)(this + 0xb8) = 0;
-  *(undefined4 *)(this + 0xbc) = 0;
-  *(undefined4 *)(this + 0xc0) = 0;
+  HUDElement::ctor_dtor(&this->base,param_2);
+  (this->base).base.vftable = vftable;
+  this->field_110 = (void *)0x0;
+  this->field_128 = 0;
+  this->field_12c = 0;
+  this->field_130 = 0;
+  this->field_138 = 0;
+  this->field_13c = 0;
+  this->field_140 = 0;
+  this->field_148 = 0;
+  this->field_14c = 0;
+  this->field_150 = 0;
+  this->field_158 = 0;
+  this->field_15c = 0;
+  this->field_160 = 0;
+  this->field_168 = 0;
+  this->field_16c = 0;
+  this->field_170 = 0;
+  this->field_178 = 0;
+  this->field_17c = 0;
+  this->field_180 = 0;
+  this->field_188 = 0;
+  this->field_18c = 0;
+  this->field_190 = 0;
+  this->field_198 = 0;
+  this->field_19c = 0;
+  this->field_1a0 = 0;
+  this->field_b0 = 0;
+  this->field_b4 = 0;
+  this->field_b8 = 0;
+  this->field_bc = 0;
+  this->field_c0 = 0;
   if ((_DAT_01279a84 & 1) == 0) {
     _DAT_01279a84 = _DAT_01279a84 | 1;
-    DAT_01279a7c = 0;
-    DAT_01279a80 = 0;
+    DAT_01279a7c = 0.0;
+    DAT_01279a80 = 0.0;
   }
-  *(undefined4 *)(this + 0xc4) = DAT_01279a7c;
-  uVar1 = DAT_01279a80;
-  *(undefined4 *)(this + 0xe8) = 0x3dcccccd;
-  *(undefined4 *)(this + 0xec) = 0x3e800000;
-  *(undefined4 *)(this + 200) = uVar1;
-  *(undefined4 *)(this + 0xcc) = 0;
-  *(undefined4 *)(this + 0xd0) = 0;
-  *(undefined4 *)(this + 0xd4) = 0;
-  *(undefined4 *)(this + 0xf0) = 0x3f400000;
+  this->field_c4 = DAT_01279a7c;
+  fVar1 = DAT_01279a80;
+  this->field_e8 = 0x3dcccccd;
+  this->field_ec = 0x3e800000;
+  this->field_c8 = fVar1;
+  this->field_cc = 0.0;
+  this->field_d0 = 0;
+  this->field_d4 = 0.0;
+  this->field_f0 = 0x3f400000;
   if ((_DAT_019420e0 & 1) == 0) {
     _DAT_019420e0 = _DAT_019420e0 | 1;
     DAT_019420d0 = 0x3f800000;
@@ -32361,25 +32378,25 @@ HUDEssence * __thiscall sr::HUDEssence::ctor_dtor(HUDEssence *this,undefined4 pa
     DAT_019420d8 = 0;
     DAT_019420dc = 0x3f800000;
   }
-  *(undefined4 *)(this + 0x100) = DAT_019420d0;
-  *(undefined4 *)(this + 0x104) = DAT_019420d4;
-  *(undefined4 *)(this + 0x108) = DAT_019420d8;
-  *(undefined4 *)(this + 0x10c) = DAT_019420dc;
-  *(undefined4 *)(this + 0x120) = 0;
+  this->field_100 = DAT_019420d0;
+  this->field_104 = DAT_019420d4;
+  this->field_108 = DAT_019420d8;
+  this->field_10c = DAT_019420dc;
+  this->field_120 = 0;
   if ((_DAT_01279a84 & 1) == 0) {
     _DAT_01279a84 = _DAT_01279a84 | 1;
-    DAT_01279a7c = 0;
-    DAT_01279a80 = 0;
+    DAT_01279a7c = 0.0;
+    DAT_01279a80 = 0.0;
   }
-  *(undefined4 *)(this + 0xd8) = DAT_01279a7c;
-  *(undefined4 *)(this + 0xdc) = DAT_01279a80;
+  this->field_d8 = (int)DAT_01279a7c;
+  this->field_dc = DAT_01279a80;
   if ((_DAT_01279a84 & 1) == 0) {
     _DAT_01279a84 = _DAT_01279a84 | 1;
-    DAT_01279a7c = 0;
-    DAT_01279a80 = 0;
+    DAT_01279a7c = 0.0;
+    DAT_01279a80 = 0.0;
   }
-  *(undefined4 *)(this + 0xe0) = DAT_01279a7c;
-  *(undefined4 *)(this + 0xe4) = DAT_01279a80;
+  this->field_e0 = DAT_01279a7c;
+  this->field_e4 = DAT_01279a80;
   ExceptionList = local_c;
   return this;
 }
@@ -32432,8 +32449,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01957930,0x11,0x19a,6,&DAT_00f5f39c);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_00936400;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_00936400;
   DAT_0195a1dc = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -32449,337 +32466,336 @@ void std::bad_alloc::ctor_dtor(void)
 
 // 00936530  sr::HUDEssence::vf01
 
-void __thiscall sr::HUDEssence::vf01(HUDEssence *this,HUDEssence *param_2,uint *param_3,int param_4)
+void __thiscall sr::HUDEssence::vf01(HUDEssence *this,int *param_2,uint *param_3,int param_4)
 
 {
   int iVar1;
   undefined4 *puVar2;
-  HUDEssence *pHVar3;
-  HUDEssence *pHVar4;
-  HUDEssence *pHVar5;
-  int iVar6;
-  HUDEssence **ppHVar7;
-  HUDEssence **ppHVar8;
-  HUDEssence *pHStack_94;
-  HUDEssence *pHStack_90;
-  HUDEssence *pHStack_8c;
-  HUDEssence *pHStack_88;
-  HUDEssence *pHStack_84;
-  HUDEssence *pHStack_80;
-  HUDEssence *pHStack_7c;
-  HUDEssence *pHStack_78;
-  HUDEssence *pHStack_74;
-  HUDEssence *pHStack_70;
+  float *pfVar3;
+  int *piVar4;
+  float *pfVar5;
+  int *piVar6;
+  int iVar7;
+  int **ppiVar8;
+  float **ppfVar9;
+  float *pfStack_94;
+  int *piStack_90;
+  int *piStack_8c;
+  int *piStack_88;
+  float *pfStack_84;
+  int *piStack_80;
+  int *piStack_7c;
+  int *piStack_78;
+  void **ppvStack_74;
+  float *pfStack_70;
   int iStack_6c;
-  HUDEssence *pHStack_68;
-  HUDEssence *pHStack_64;
-  HUDEssence *pHStack_60;
-  HUDEssence *pHStack_5c;
-  HUDEssence *pHStack_58;
-  HUDEssence *pHStack_54;
-  HUDEssence *pHStack_50;
+  int *piStack_68;
+  float *pfStack_64;
+  float *pfStack_60;
+  int *piStack_5c;
+  int *piStack_58;
+  float *pfStack_54;
+  float *pfStack_50;
   undefined4 uStack_4c;
-  HUDEssence *pHStack_48;
+  float *pfStack_48;
   undefined4 uStack_44;
-  HUDEssence *pHStack_40;
+  int *piStack_40;
   undefined4 uStack_3c;
-  HUDEssence *pHStack_38;
+  int *piStack_38;
   undefined4 uStack_34;
-  HUDEssence *pHStack_30;
+  int *piStack_30;
   undefined4 uStack_2c;
-  HUDEssence *pHStack_28;
-  HUDEssence *pHStack_24;
-  HUDEssence *pHStack_20;
+  int *piStack_28;
+  int *piStack_24;
+  int *piStack_20;
   int iStack_1c;
   
   iStack_1c = param_4;
-  pHStack_20 = (HUDEssence *)DAT_0195a1dc;
-  pHStack_24 = (HUDEssence *)param_3;
-  pHStack_28 = (HUDEssence *)0x936556;
-  pHStack_20 = (HUDEssence *)Table_FindIndexBinary();
-  pHStack_24 = param_2;
-  pHStack_28 = (HUDEssence *)0x936563;
-  HUDElement::vf01((HUDElement *)this);
+  piStack_20 = (int *)DAT_0195a1dc;
+  piStack_24 = (int *)param_3;
+  piStack_28 = (int *)0x936556;
+  piStack_20 = (int *)Table_FindIndexBinary();
+  piStack_24 = param_2;
+  piStack_28 = (int *)0x936563;
+  HUDElement::vf01(&this->base);
   if (*(int *)(param_4 + 0xc) < 1) {
     iStack_1c = 4;
-    pHStack_20 = this + 0xb0;
-    pHStack_24 = (HUDEssence *)0x93657f;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_24 = (HUDEssence *)0x4;
-    pHStack_28 = this + 0xb4;
+    piStack_20 = &this->field_b0;
+    piStack_24 = (int *)0x93657f;
+    (**(code **)(*param_2 + 0x18))();
+    piStack_24 = (int *)0x4;
+    piStack_28 = &this->field_b4;
     uStack_2c = 0x936591;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_2c = 4;
-    pHStack_30 = this + 0xb8;
+    piStack_30 = &this->field_b8;
     uStack_34 = 0x9365a3;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_34 = 4;
-    pHStack_38 = this + 0xbc;
+    piStack_38 = &this->field_bc;
     uStack_3c = 0x9365b5;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_3c = 4;
-    pHStack_40 = this + 0xc0;
+    piStack_40 = &this->field_c0;
     uStack_44 = 0x9365c7;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_44 = 8;
-    pHStack_48 = this + 0xc4;
+    pfStack_48 = &this->field_c4;
     uStack_4c = 0x9365d9;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     uStack_4c = 4;
-    pHStack_50 = this + 0xcc;
-    pHStack_54 = (HUDEssence *)0x9365eb;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_54 = (HUDEssence *)0x4;
-    pHStack_58 = this + 0xd0;
-    pHStack_5c = (HUDEssence *)0x9365fd;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_5c = (HUDEssence *)0x4;
-    pHStack_60 = this + 0xd4;
-    pHStack_64 = (HUDEssence *)0x93660f;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_64 = (HUDEssence *)0x8;
-    pHStack_68 = this + 0xd8;
+    pfStack_50 = &this->field_cc;
+    pfStack_54 = (float *)0x9365eb;
+    (**(code **)(*param_2 + 0x18))();
+    pfStack_54 = (float *)0x4;
+    piStack_58 = &this->field_d0;
+    piStack_5c = (int *)0x9365fd;
+    (**(code **)(*param_2 + 0x18))();
+    piStack_5c = (int *)0x4;
+    pfStack_60 = &this->field_d4;
+    pfStack_64 = (float *)0x93660f;
+    (**(code **)(*param_2 + 0x18))();
+    pfStack_64 = (float *)0x8;
+    piStack_68 = &this->field_d8;
     iStack_6c = 0x936621;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    (**(code **)(*param_2 + 0x18))();
     iStack_6c = 8;
-    pHStack_70 = this + 0xe0;
-    pHStack_74 = (HUDEssence *)0x936633;
-    (**(code **)(*(int *)param_2 + 0x18))();
+    pfStack_70 = &this->field_e0;
+    ppvStack_74 = (void **)0x936633;
+    (**(code **)(*param_2 + 0x18))();
     if (0x4fffff < (*param_3 & 0xfff00000)) {
-      pHStack_74 = (HUDEssence *)0x4;
-      pHStack_78 = this + 0xe8;
-      pHStack_7c = (HUDEssence *)0x936653;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      pHStack_7c = (HUDEssence *)0x4;
-      pHStack_80 = this + 0xec;
-      pHStack_84 = (HUDEssence *)0x936665;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      pHStack_84 = (HUDEssence *)0x4;
-      pHStack_88 = this + 0xf0;
-      pHStack_8c = (HUDEssence *)0x936677;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      pHStack_8c = (HUDEssence *)0x10;
-      pHStack_90 = this + 0x100;
-      pHStack_94 = (HUDEssence *)0x936689;
-      (**(code **)(*(int *)param_2 + 0x18))();
-      pHStack_74 = this + 0x110;
-      pHStack_78 = param_2;
-      pHStack_7c = (HUDEssence *)0x936696;
+      ppvStack_74 = (void **)0x4;
+      piStack_78 = &this->field_e8;
+      piStack_7c = (int *)0x936653;
+      (**(code **)(*param_2 + 0x18))();
+      piStack_7c = (int *)0x4;
+      piStack_80 = &this->field_ec;
+      pfStack_84 = (float *)0x936665;
+      (**(code **)(*param_2 + 0x18))();
+      pfStack_84 = (float *)0x4;
+      piStack_88 = &this->field_f0;
+      piStack_8c = (int *)0x936677;
+      (**(code **)(*param_2 + 0x18))();
+      piStack_8c = (int *)0x10;
+      piStack_90 = &this->field_100;
+      pfStack_94 = (float *)0x936689;
+      (**(code **)(*param_2 + 0x18))();
+      ppvStack_74 = &this->field_110;
+      piStack_78 = param_2;
+      piStack_7c = (int *)0x936696;
       Stream_ReadWString();
     }
-    pHStack_74 = (HUDEssence *)0x4;
-    pHStack_78 = (HUDEssence *)&pHStack_50;
-    pHStack_7c = (HUDEssence *)0x9366a9;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHStack_7c = pHStack_58;
-    pHStack_80 = (HUDEssence *)0x9366bb;
+    ppvStack_74 = (void **)0x4;
+    piStack_78 = (int *)&pfStack_50;
+    piStack_7c = (int *)0x9366a9;
+    (**(code **)(*param_2 + 0x18))();
+    piStack_7c = piStack_58;
+    piStack_80 = (int *)0x9366bb;
     Vec_ReserveDwords();
-    iVar6 = 0;
-    if (0 < (int)pHStack_58) {
+    iVar7 = 0;
+    if (0 < (int)piStack_58) {
       do {
-        pHStack_7c = DAT_01957920;
-        pHStack_80 = (HUDEssence *)0x4;
-        pHStack_84 = pHStack_54;
-        pHStack_88 = param_2;
-        pHStack_8c = (HUDEssence *)0x9366d7;
-        pHStack_5c = (HUDEssence *)Serial_CreateObjectFromClass();
-        iVar1 = *(int *)(this + 0x128);
+        piStack_7c = (int *)DAT_01957920;
+        piStack_80 = (int *)0x4;
+        pfStack_84 = pfStack_54;
+        piStack_88 = param_2;
+        piStack_8c = (int *)0x9366d7;
+        piStack_5c = (int *)Serial_CreateObjectFromClass();
+        iVar1 = this->field_128;
         if ((iVar1 == 0) ||
-           ((uint)(*(int *)(this + 0x130) - iVar1 >> 2) <= (uint)(*(int *)(this + 300) - iVar1 >> 2)
-           )) {
-          pHStack_84 = *(HUDEssence **)(this + 300);
-          pHStack_7c = (HUDEssence *)&pHStack_5c;
-          pHStack_80 = (HUDEssence *)0x1;
-          pHStack_88 = (HUDEssence *)0x936720;
+           ((uint)(this->field_130 - iVar1 >> 2) <= (uint)((int)(this->field_12c - iVar1) >> 2))) {
+          pfStack_84 = (float *)this->field_12c;
+          piStack_7c = (int *)&piStack_5c;
+          piStack_80 = (int *)0x1;
+          piStack_88 = (int *)0x936720;
           Vec_InsertCountDwords();
         }
         else {
-          puVar2 = *(undefined4 **)(this + 300);
-          *puVar2 = pHStack_5c;
-          *(undefined4 **)(this + 300) = puVar2 + 1;
+          puVar2 = (undefined4 *)this->field_12c;
+          *puVar2 = piStack_5c;
+          this->field_12c = (uint)(puVar2 + 1);
         }
-        iVar6 = iVar6 + 1;
-      } while (iVar6 < (int)pHStack_58);
+        iVar7 = iVar7 + 1;
+      } while (iVar7 < (int)piStack_58);
     }
-    pHStack_7c = (HUDEssence *)0x4;
-    pHStack_80 = (HUDEssence *)&pHStack_58;
-    pHStack_84 = (HUDEssence *)0x936739;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHVar5 = pHStack_70;
-    pHStack_84 = pHStack_60;
-    pHStack_88 = (HUDEssence *)0x93674f;
+    piStack_7c = (int *)0x4;
+    piStack_80 = (int *)&piStack_58;
+    pfStack_84 = (float *)0x936739;
+    (**(code **)(*param_2 + 0x18))();
+    pfVar5 = pfStack_70;
+    pfStack_84 = pfStack_60;
+    piStack_88 = (int *)0x93674f;
     Vec_ReserveDwords();
-    iVar6 = 0;
-    if (0 < (int)pHStack_60) {
+    iVar7 = 0;
+    if (0 < (int)pfStack_60) {
       do {
-        pHStack_84 = DAT_01957920;
-        pHStack_88 = (HUDEssence *)0x4;
-        pHStack_8c = pHStack_5c;
-        pHStack_90 = param_2;
-        pHStack_94 = (HUDEssence *)0x936774;
-        pHStack_64 = (HUDEssence *)Serial_CreateObjectFromClass();
-        iVar1 = *(int *)(pHVar5 + 0x138);
+        pfStack_84 = DAT_01957920;
+        piStack_88 = (int *)0x4;
+        piStack_8c = piStack_5c;
+        piStack_90 = param_2;
+        pfStack_94 = (float *)0x936774;
+        pfStack_64 = (float *)Serial_CreateObjectFromClass();
+        iVar1 = (int)pfVar5[0x4e];
         if ((iVar1 == 0) ||
-           ((uint)(*(int *)(pHVar5 + 0x140) - iVar1 >> 2) <=
-            (uint)(*(int *)(pHVar5 + 0x13c) - iVar1 >> 2))) {
-          pHStack_8c = *(HUDEssence **)(pHVar5 + 0x13c);
-          pHStack_84 = (HUDEssence *)&pHStack_64;
-          pHStack_88 = (HUDEssence *)0x1;
-          pHStack_90 = (HUDEssence *)0x9367bd;
+           ((uint)((int)pfVar5[0x50] - iVar1 >> 2) <= (uint)((int)pfVar5[0x4f] - iVar1 >> 2))) {
+          piStack_8c = (int *)pfVar5[0x4f];
+          pfStack_84 = (float *)&pfStack_64;
+          piStack_88 = (int *)0x1;
+          piStack_90 = (int *)0x9367bd;
           Vec_InsertCountDwords();
         }
         else {
-          puVar2 = *(undefined4 **)(pHVar5 + 0x13c);
-          *puVar2 = pHStack_64;
-          *(undefined4 **)(pHVar5 + 0x13c) = puVar2 + 1;
+          puVar2 = (undefined4 *)pfVar5[0x4f];
+          *puVar2 = pfStack_64;
+          pfVar5[0x4f] = (float)(puVar2 + 1);
         }
-        iVar6 = iVar6 + 1;
-      } while (iVar6 < (int)pHStack_60);
+        iVar7 = iVar7 + 1;
+      } while (iVar7 < (int)pfStack_60);
     }
-    pHStack_84 = (HUDEssence *)0x4;
-    pHStack_88 = (HUDEssence *)&pHStack_60;
-    pHStack_8c = (HUDEssence *)0x9367d6;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHVar5 = pHStack_78;
-    pHStack_8c = pHStack_68;
-    pHStack_90 = (HUDEssence *)0x9367ec;
+    pfStack_84 = (float *)0x4;
+    piStack_88 = (int *)&pfStack_60;
+    piStack_8c = (int *)0x9367d6;
+    (**(code **)(*param_2 + 0x18))();
+    piVar6 = piStack_78;
+    piStack_8c = piStack_68;
+    piStack_90 = (int *)0x9367ec;
     Vec_ReserveDwords();
-    pHVar4 = pHStack_64;
+    pfVar5 = pfStack_64;
     iStack_6c = 0;
-    if (0 < (int)pHStack_68) {
+    if (0 < (int)piStack_68) {
       do {
-        pHStack_8c = DAT_01957920;
-        pHStack_90 = (HUDEssence *)0x4;
-        pHStack_94 = pHVar4;
-        pHStack_74 = (HUDEssence *)Serial_CreateObjectFromClass(param_2);
-        pHVar3 = *(HUDEssence **)(pHVar5 + 0x148);
-        if ((pHVar3 == (HUDEssence *)0x0) ||
-           ((uint)((int)*(HUDEssence **)(pHVar5 + 0x150) - (int)pHVar3 >> 2) <=
-            (uint)((int)*(HUDEssence **)(pHVar5 + 0x14c) - (int)pHVar3 >> 2))) {
-          pHStack_94 = *(HUDEssence **)(pHVar5 + 0x14c);
-          pHStack_8c = (HUDEssence *)&pHStack_74;
-          pHStack_90 = (HUDEssence *)0x1;
+        piStack_8c = (int *)DAT_01957920;
+        piStack_90 = (int *)0x4;
+        pfStack_94 = pfVar5;
+        ppvStack_74 = (void **)Serial_CreateObjectFromClass(param_2);
+        pfVar3 = (float *)piVar6[0x52];
+        if ((pfVar3 == (float *)0x0) ||
+           ((uint)((int)piVar6[0x54] - (int)pfVar3 >> 2) <=
+            (uint)((int)piVar6[0x53] - (int)pfVar3 >> 2))) {
+          pfStack_94 = (float *)piVar6[0x53];
+          piStack_8c = (int *)&ppvStack_74;
+          piStack_90 = (int *)0x1;
           Vec_InsertCountDwords();
         }
         else {
-          pHVar3 = *(HUDEssence **)(pHVar5 + 0x14c);
-          *(HUDEssence **)pHVar3 = pHStack_74;
-          *(HUDEssence **)(pHVar5 + 0x14c) = pHVar3 + 4;
+          pfVar3 = (float *)piVar6[0x53];
+          *pfVar3 = (float)ppvStack_74;
+          piVar6[0x53] = (int)(pfVar3 + 1);
         }
         iStack_6c = iStack_6c + 1;
-      } while (iStack_6c < (int)pHStack_68);
+      } while (iStack_6c < (int)piStack_68);
     }
-    pHStack_8c = (HUDEssence *)0x4;
-    pHStack_90 = (HUDEssence *)&pHStack_68;
-    pHStack_94 = (HUDEssence *)0x93687a;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHVar5 = pHStack_80;
-    pHStack_94 = pHStack_70;
+    piStack_8c = (int *)0x4;
+    piStack_90 = (int *)&piStack_68;
+    pfStack_94 = (float *)0x93687a;
+    (**(code **)(*param_2 + 0x18))();
+    piVar6 = piStack_80;
+    pfStack_94 = pfStack_70;
     Vec_ReserveDwords();
-    iVar6 = 0;
-    if (0 < (int)pHStack_70) {
+    iVar7 = 0;
+    if (0 < (int)pfStack_70) {
       do {
-        pHStack_94 = DAT_01957920;
-        pHStack_74 = (HUDEssence *)Serial_CreateObjectFromClass(param_2,iStack_6c,4);
-        pHVar4 = *(HUDEssence **)(pHVar5 + 0x158);
-        if ((pHVar4 == (HUDEssence *)0x0) ||
-           ((uint)((int)*(HUDEssence **)(pHVar5 + 0x160) - (int)pHVar4 >> 2) <=
-            (uint)((int)*(HUDEssence **)(pHVar5 + 0x15c) - (int)pHVar4 >> 2))) {
-          pHStack_94 = (HUDEssence *)&pHStack_74;
-          Vec_InsertCountDwords(*(HUDEssence **)(pHVar5 + 0x15c),1);
+        pfStack_94 = DAT_01957920;
+        ppvStack_74 = (void **)Serial_CreateObjectFromClass(param_2,iStack_6c,4);
+        piVar4 = (int *)piVar6[0x56];
+        if ((piVar4 == (int *)0x0) ||
+           ((uint)((int)piVar6[0x58] - (int)piVar4 >> 2) <=
+            (uint)((int)piVar6[0x57] - (int)piVar4 >> 2))) {
+          pfStack_94 = (float *)&ppvStack_74;
+          Vec_InsertCountDwords((int *)piVar6[0x57],1);
         }
         else {
-          pHVar4 = *(HUDEssence **)(pHVar5 + 0x15c);
-          *(HUDEssence **)pHVar4 = pHStack_74;
-          *(HUDEssence **)(pHVar5 + 0x15c) = pHVar4 + 4;
+          pfVar5 = (float *)piVar6[0x57];
+          *pfVar5 = (float)ppvStack_74;
+          piVar6[0x57] = (int)(pfVar5 + 1);
         }
-        iVar6 = iVar6 + 1;
-      } while (iVar6 < (int)pHStack_70);
+        iVar7 = iVar7 + 1;
+      } while (iVar7 < (int)pfStack_70);
     }
-    pHStack_94 = (HUDEssence *)0x4;
-    ppHVar8 = &pHStack_70;
-    (**(code **)(*(int *)param_2 + 0x18))();
-    pHVar5 = pHStack_88;
-    Vec_ReserveDwords(pHStack_78);
-    iVar6 = 0;
-    if (0 < (int)pHStack_78) {
+    pfStack_94 = (float *)0x4;
+    ppfVar9 = &pfStack_70;
+    (**(code **)(*param_2 + 0x18))();
+    piVar6 = piStack_88;
+    Vec_ReserveDwords(piStack_78);
+    iVar7 = 0;
+    if (0 < (int)piStack_78) {
       do {
-        pHStack_7c = (HUDEssence *)Serial_CreateObjectFromClass(param_2,pHStack_74,4,DAT_01957920);
-        pHVar4 = *(HUDEssence **)(pHVar5 + 0x168);
-        if ((pHVar4 == (HUDEssence *)0x0) ||
-           ((uint)((int)*(HUDEssence **)(pHVar5 + 0x170) - (int)pHVar4 >> 2) <=
-            (uint)((int)*(HUDEssence **)(pHVar5 + 0x16c) - (int)pHVar4 >> 2))) {
-          Vec_InsertCountDwords(*(HUDEssence **)(pHVar5 + 0x16c),1,&pHStack_7c);
+        piStack_7c = (int *)Serial_CreateObjectFromClass(param_2,ppvStack_74,4,DAT_01957920);
+        pfVar5 = (float *)piVar6[0x5a];
+        if ((pfVar5 == (float *)0x0) ||
+           ((uint)((int)piVar6[0x5c] - (int)pfVar5 >> 2) <=
+            (uint)((int)piVar6[0x5b] - (int)pfVar5 >> 2))) {
+          Vec_InsertCountDwords((float *)piVar6[0x5b],1,&piStack_7c);
         }
         else {
-          pHVar4 = *(HUDEssence **)(pHVar5 + 0x16c);
-          *(HUDEssence **)pHVar4 = pHStack_7c;
-          *(HUDEssence **)(pHVar5 + 0x16c) = pHVar4 + 4;
+          pfVar5 = (float *)piVar6[0x5b];
+          *pfVar5 = (float)piStack_7c;
+          piVar6[0x5b] = (int)(pfVar5 + 1);
         }
-        iVar6 = iVar6 + 1;
-      } while (iVar6 < (int)pHStack_78);
+        iVar7 = iVar7 + 1;
+      } while (iVar7 < (int)piStack_78);
     }
-    ppHVar7 = &pHStack_78;
-    (**(code **)(*(int *)param_2 + 0x18))(ppHVar7,4);
-    pHVar5 = pHStack_90;
-    Vec_ReserveDwords(pHStack_80);
-    iVar6 = 0;
-    if (0 < (int)pHStack_80) {
+    ppiVar8 = &piStack_78;
+    (**(code **)(*param_2 + 0x18))(ppiVar8,4);
+    piVar6 = piStack_90;
+    Vec_ReserveDwords(piStack_80);
+    iVar7 = 0;
+    if (0 < (int)piStack_80) {
       do {
-        pHStack_84 = (HUDEssence *)Serial_CreateObjectFromClass(param_2,pHStack_7c,4,DAT_01957920);
-        pHVar4 = *(HUDEssence **)((int)pHVar5 + 0x178);
-        if ((pHVar4 == (HUDEssence *)0x0) ||
-           ((uint)((int)*(HUDEssence **)((int)pHVar5 + 0x180) - (int)pHVar4 >> 2) <=
-            (uint)((int)*(HUDEssence **)((int)pHVar5 + 0x17c) - (int)pHVar4 >> 2))) {
-          Vec_InsertCountDwords(*(HUDEssence **)((int)pHVar5 + 0x17c),1,&pHStack_84);
+        pfStack_84 = (float *)Serial_CreateObjectFromClass(param_2,piStack_7c,4,DAT_01957920);
+        piVar4 = (int *)piVar6[0x5e];
+        if ((piVar4 == (int *)0x0) ||
+           ((uint)((int)piVar6[0x60] - (int)piVar4 >> 2) <=
+            (uint)((int)piVar6[0x5f] - (int)piVar4 >> 2))) {
+          Vec_InsertCountDwords((int *)piVar6[0x5f],1,&pfStack_84);
         }
         else {
-          pHVar4 = *(HUDEssence **)((int)pHVar5 + 0x17c);
-          *(HUDEssence **)pHVar4 = pHStack_84;
-          *(HUDEssence **)((int)pHVar5 + 0x17c) = pHVar4 + 4;
+          piVar4 = (int *)piVar6[0x5f];
+          *piVar4 = (int)pfStack_84;
+          piVar6[0x5f] = (int)(piVar4 + 1);
         }
-        iVar6 = iVar6 + 1;
-      } while (iVar6 < (int)pHStack_80);
+        iVar7 = iVar7 + 1;
+      } while (iVar7 < (int)piStack_80);
     }
-    (**(code **)(*(int *)param_2 + 0x18))(&pHStack_80,4);
-    Vec_ReserveDwords(pHStack_88);
-    iVar6 = 0;
-    if (0 < (int)pHStack_88) {
+    (**(code **)(*param_2 + 0x18))(&piStack_80,4);
+    Vec_ReserveDwords(piStack_88);
+    iVar7 = 0;
+    if (0 < (int)piStack_88) {
       do {
-        pHStack_8c = (HUDEssence *)Serial_CreateObjectFromClass(param_2,pHStack_84,4,DAT_01957920);
-        pHVar5 = ppHVar8[0x62];
-        if ((pHVar5 == (HUDEssence *)0x0) ||
-           ((uint)((int)ppHVar8[100] - (int)pHVar5 >> 2) <=
-            (uint)((int)ppHVar8[99] - (int)pHVar5 >> 2))) {
-          Vec_InsertCountDwords(ppHVar8[99],1,&pHStack_8c);
+        piStack_8c = (int *)Serial_CreateObjectFromClass(param_2,pfStack_84,4,DAT_01957920);
+        pfVar5 = ppfVar9[0x62];
+        if ((pfVar5 == (float *)0x0) ||
+           ((uint)((int)ppfVar9[100] - (int)pfVar5 >> 2) <=
+            (uint)((int)ppfVar9[99] - (int)pfVar5 >> 2))) {
+          Vec_InsertCountDwords(ppfVar9[99],1,&piStack_8c);
         }
         else {
-          pHVar5 = ppHVar8[99];
-          *(HUDEssence **)pHVar5 = pHStack_8c;
-          ppHVar8[99] = pHVar5 + 4;
+          pfVar5 = ppfVar9[99];
+          *pfVar5 = (float)piStack_8c;
+          ppfVar9[99] = pfVar5 + 1;
         }
-        iVar6 = iVar6 + 1;
-      } while (iVar6 < (int)pHStack_88);
+        iVar7 = iVar7 + 1;
+      } while (iVar7 < (int)piStack_88);
     }
-    (**(code **)(*(int *)param_2 + 0x18))(&pHStack_88,4);
-    Vec_ReserveDwords(pHStack_90);
-    iVar6 = 0;
-    if (0 < (int)pHStack_90) {
+    (**(code **)(*param_2 + 0x18))(&piStack_88,4);
+    Vec_ReserveDwords(piStack_90);
+    iVar7 = 0;
+    if (0 < (int)piStack_90) {
       do {
-        pHStack_94 = (HUDEssence *)Serial_CreateObjectFromClass(param_2,pHStack_8c,4,DAT_01957920);
-        pHVar5 = ppHVar7[0x66];
-        if ((pHVar5 == (HUDEssence *)0x0) ||
-           ((uint)((int)ppHVar7[0x68] - (int)pHVar5 >> 2) <=
-            (uint)((int)ppHVar7[0x67] - (int)pHVar5 >> 2))) {
-          Vec_InsertCountDwords(ppHVar7[0x67],1,&pHStack_94);
+        pfStack_94 = (float *)Serial_CreateObjectFromClass(param_2,piStack_8c,4,DAT_01957920);
+        piVar6 = ppiVar8[0x66];
+        if ((piVar6 == (int *)0x0) ||
+           ((uint)((int)ppiVar8[0x68] - (int)piVar6 >> 2) <=
+            (uint)((int)ppiVar8[0x67] - (int)piVar6 >> 2))) {
+          Vec_InsertCountDwords(ppiVar8[0x67],1,&pfStack_94);
         }
         else {
-          pHVar5 = ppHVar7[0x67];
-          *(HUDEssence **)pHVar5 = pHStack_94;
-          ppHVar7[0x67] = pHVar5 + 4;
+          piVar6 = ppiVar8[0x67];
+          *piVar6 = (int)pfStack_94;
+          ppiVar8[0x67] = piVar6 + 1;
         }
-        iVar6 = iVar6 + 1;
-      } while (iVar6 < (int)pHStack_90);
+        iVar7 = iVar7 + 1;
+      } while (iVar7 < (int)piStack_90);
     }
   }
   return;
@@ -32827,106 +32843,106 @@ void __thiscall sr::HUDHealth::vf02(HUDHealth *this,int *param_2,int param_3)
 
 {
   int iVar1;
-  HUDHealth *pHVar2;
-  HUDHealth *pHStack_40;
+  float *pfVar2;
+  float *pfStack_40;
   undefined4 uStack_3c;
-  HUDHealth *pHStack_38;
+  float *pfStack_38;
   undefined4 uStack_34;
-  HUDHealth *pHStack_30;
+  float *pfStack_30;
   undefined4 uStack_2c;
-  HUDHealth *pHStack_28;
+  int *piStack_28;
   undefined4 uStack_24;
-  HUDHealth *pHStack_20;
+  int *piStack_20;
   undefined4 uStack_1c;
-  HUDHealth *pHStack_18;
+  int *piStack_18;
   int iStack_14;
   
   iStack_14 = param_3;
-  pHStack_18 = (HUDHealth *)param_2;
+  piStack_18 = param_2;
   uStack_1c = 0x936c35;
   HUDElement::vf02();
   iVar1 = 0;
   if (*(int *)(param_3 + 0xc) < 1) {
     iStack_14 = 0x10;
-    pHStack_18 = this + 0xb0;
+    piStack_18 = &this->field_b0;
     uStack_1c = 0x936c52;
     (**(code **)(*param_2 + 0x1c))();
     uStack_1c = 0x10;
-    pHStack_20 = this + 0xc0;
+    piStack_20 = &this->field_c0;
     uStack_24 = 0x936c64;
     (**(code **)(*param_2 + 0x1c))();
     uStack_24 = 0x10;
-    pHStack_28 = this + 0xd0;
+    piStack_28 = &this->field_d0;
     uStack_2c = 0x936c76;
     (**(code **)(*param_2 + 0x1c))();
     uStack_2c = 4;
-    pHStack_30 = this + 0x19c;
+    pfStack_30 = &this->field_19c;
     uStack_34 = 0x936c88;
     (**(code **)(*param_2 + 0x1c))();
     uStack_34 = 4;
-    pHStack_38 = this + 0x1a0;
+    pfStack_38 = &this->field_1a0;
     uStack_3c = 0x936c9a;
     (**(code **)(*param_2 + 0x1c))();
     uStack_3c = 8;
-    pHStack_40 = this + 0xf8;
+    pfStack_40 = &this->field_f8;
     (**(code **)(*param_2 + 0x1c))();
-    pHVar2 = this + 0x100;
-    (**(code **)(*param_2 + 0x1c))(pHVar2,8);
-    if (*(int *)(this + 0x10c) == 0) {
-      pHStack_30 = (HUDHealth *)0x0;
+    pfVar2 = &this->field_100;
+    (**(code **)(*param_2 + 0x1c))(pfVar2,8);
+    if (this->field_10c == 0) {
+      pfStack_30 = (float *)0x0;
     }
     else {
-      pHStack_30 = (HUDHealth *)(*(int *)(this + 0x110) - *(int *)(this + 0x10c) >> 2);
+      pfStack_30 = (float *)((int)(this->field_110 - this->field_10c) >> 2);
     }
-    (**(code **)(*param_2 + 0x1c))(&pHStack_30,4);
-    if (0 < (int)pHStack_38) {
+    (**(code **)(*param_2 + 0x1c))(&pfStack_30,4);
+    if (0 < (int)pfStack_38) {
       do {
         Serialize_WriteRange(param_2,param_3);
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_38);
+      } while (iVar1 < (int)pfStack_38);
     }
-    if (*(int *)(this + 0x11c) == 0) {
-      pHStack_38 = (HUDHealth *)0x0;
+    if (this->field_11c == 0) {
+      pfStack_38 = (float *)0x0;
     }
     else {
-      pHStack_38 = (HUDHealth *)(*(int *)(this + 0x120) - *(int *)(this + 0x11c) >> 2);
+      pfStack_38 = (float *)((int)(this->field_120 - this->field_11c) >> 2);
     }
-    (**(code **)(*param_2 + 0x1c))(&pHStack_38,4);
+    (**(code **)(*param_2 + 0x1c))(&pfStack_38,4);
     iVar1 = 0;
-    if (0 < (int)pHStack_40) {
+    if (0 < (int)pfStack_40) {
       do {
         Serialize_WriteRange(param_2,param_3);
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHStack_40);
+      } while (iVar1 < (int)pfStack_40);
     }
-    if (*(int *)(this + 300) == 0) {
-      pHStack_40 = (HUDHealth *)0x0;
+    if (this->field_12c == 0) {
+      pfStack_40 = (float *)0x0;
     }
     else {
-      pHStack_40 = (HUDHealth *)(*(int *)(this + 0x130) - *(int *)(this + 300) >> 2);
+      pfStack_40 = (float *)((int)(this->field_130 - this->field_12c) >> 2);
     }
-    (**(code **)(*param_2 + 0x1c))(&pHStack_40,4);
+    (**(code **)(*param_2 + 0x1c))(&pfStack_40,4);
     iVar1 = 0;
-    if (0 < (int)pHVar2) {
+    if (0 < (int)pfVar2) {
       do {
         Serialize_WriteRange(param_2,param_3);
         iVar1 = iVar1 + 1;
-      } while (iVar1 < (int)pHVar2);
+      } while (iVar1 < (int)pfVar2);
     }
-    (**(code **)(*param_2 + 0x1c))(this + 0x150,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x154,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x158,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x140,0x10);
-    Archive_WriteWString(param_2,this + 0x15c);
-    (**(code **)(*param_2 + 0x1c))(this + 0x170,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x174,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x178,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x160,0x10);
-    Archive_WriteWString(param_2,this + 0x17c);
-    (**(code **)(*param_2 + 0x1c))(this + 400,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x194,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x198,4);
-    (**(code **)(*param_2 + 0x1c))(this + 0x180,0x10);
+    (**(code **)(*param_2 + 0x1c))(&this->field_150,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_154,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_158,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_140,0x10);
+    Archive_WriteWString(param_2,&this->field_15c);
+    (**(code **)(*param_2 + 0x1c))(&this->field_170,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_174,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_178,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_160,0x10);
+    Archive_WriteWString(param_2,&this->field_17c);
+    (**(code **)(*param_2 + 0x1c))(&this->field_190,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_194,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_198,4);
+    (**(code **)(*param_2 + 0x1c))(&this->field_180,0x10);
   }
   return;
 }
@@ -33154,17 +33170,17 @@ void __thiscall sr::HUDHealth::vf0F(HUDHealth *this)
   float local_3c;
   float local_38;
   float local_34;
-  undefined4 local_30;
-  undefined4 local_2c;
-  undefined4 local_28;
-  undefined4 local_24;
+  int local_30;
+  int local_2c;
+  int local_28;
+  int local_24;
   undefined4 local_20;
   undefined4 local_1c;
   undefined4 local_18;
   undefined4 local_14;
   
   HUDElement::vf0F();
-  if (this[0xc] == (HUDHealth)0x0) {
+  if ((this->base).flag_0c == false) {
     return;
   }
   iVar1 = Table_LookupByHandle_C();
@@ -33175,8 +33191,8 @@ void __thiscall sr::HUDHealth::vf0F(HUDHealth *this)
   if (iVar1 == 0) {
     return;
   }
-  local_48 = *(float *)(this + 0x10);
-  local_44 = *(float *)(this + 0x14);
+  local_48 = (this->base).field_10;
+  local_44 = (this->base).field_14;
   HUD_ComputeLayoutX(&local_38);
   fVar4 = (float10)Prop_ReadFloat0x284();
   fVar5 = (float10)Prop_ReadFloat0x29c();
@@ -33184,56 +33200,56 @@ void __thiscall sr::HUDHealth::vf0F(HUDHealth *this)
   if (fVar6 < 0.0) {
     fVar6 = 0.0;
   }
-  if (*(float *)(this + 0x19c) <= fVar6) {
-    if (fVar6 < *(float *)(this + 0x1a0)) {
-      if (*(int *)(this + 0xf4) != 1) {
+  if (this->field_19c <= fVar6) {
+    if (fVar6 < this->field_1a0) {
+      if (this->field_f4 != 1) {
         Obj_NotifyIfEnabled();
       }
-      if (*(int *)(this + 0x1a8) == 0) {
-        *(undefined4 *)(this + 0x1a8) = 3;
+      if (this->field_1a8 == 0) {
+        this->field_1a8 = 3;
       }
-      this[0x1ac] = (HUDHealth)0x0;
-      local_30 = *(undefined4 *)(this + 0xd0);
-      local_2c = *(undefined4 *)(this + 0xd4);
-      local_28 = *(undefined4 *)(this + 0xd8);
-      local_24 = *(undefined4 *)(this + 0xdc);
-      *(undefined4 *)(this + 0xf4) = 1;
+      this->field_1ac = false;
+      local_30 = this->field_d0;
+      local_2c = this->field_d4;
+      local_28 = this->field_d8;
+      local_24 = this->field_dc;
+      this->field_f4 = 1;
     }
     else {
-      local_30 = *(undefined4 *)(this + 0xb0);
-      local_2c = *(undefined4 *)(this + 0xb4);
-      local_28 = *(undefined4 *)(this + 0xb8);
-      local_24 = *(undefined4 *)(this + 0xbc);
-      *(undefined4 *)(this + 0xf4) = 0;
+      local_30 = this->field_b0;
+      local_2c = this->field_b4;
+      local_28 = this->field_b8;
+      local_24 = this->field_bc;
+      this->field_f4 = 0;
     }
   }
   else {
-    if (*(int *)(this + 0x1a8) == 0) {
-      *(undefined4 *)(this + 0x1a8) = 2;
+    if (this->field_1a8 == 0) {
+      this->field_1a8 = 2;
     }
-    this[0x1ac] = (HUDHealth)0x0;
-    local_30 = *(undefined4 *)(this + 0xc0);
-    local_2c = *(undefined4 *)(this + 0xc4);
-    local_28 = *(undefined4 *)(this + 200);
-    local_24 = *(undefined4 *)(this + 0xcc);
-    *(undefined4 *)(this + 0xf4) = 2;
+    this->field_1ac = false;
+    local_30 = this->field_c0;
+    local_2c = this->field_c4;
+    local_28 = this->field_c8;
+    local_24 = this->field_cc;
+    this->field_f4 = 2;
   }
-  if ((fVar6 < *(float *)(this + 0xf0)) && (*(int *)(this + 0x1a8) != 1)) {
-    *(undefined4 *)(this + 0x1a8) = 1;
+  if ((fVar6 < this->field_f0) && (this->field_1a8 != 1)) {
+    this->field_1a8 = 1;
   }
-  *(float *)(this + 0xf0) = fVar6;
-  local_40 = local_38 + *(float *)(this + 0x100) * local_48;
-  local_3c = local_34 + *(float *)(this + 0x104) * local_44;
+  this->field_f0 = fVar6;
+  local_40 = local_38 + this->field_100 * local_48;
+  local_3c = local_34 + this->field_104 * local_44;
   for (uVar3 = 0;
-      (*(int *)(this + 300) != 0 &&
-      (uVar3 < (uint)(*(int *)(this + 0x130) - *(int *)(this + 300) >> 2))); uVar3 = uVar3 + 1) {
-    Wrap_ForwardWithLookup(&local_40,&local_48,*(undefined4 *)(this + 0x18),1,1,0xbf800000);
+      (this->field_12c != 0 && (uVar3 < (uint)((int)(this->field_130 - this->field_12c) >> 2)));
+      uVar3 = uVar3 + 1) {
+    Wrap_ForwardWithLookup(&local_40,&local_48,(this->base).owner,1,1,0xbf800000);
   }
-  local_40 = local_38 + *(float *)(this + 0xf8) * local_48;
-  local_3c = local_34 + *(float *)(this + 0xfc) * local_44;
+  local_40 = local_38 + this->field_f8 * local_48;
+  local_3c = local_34 + this->field_fc * local_44;
   for (uVar3 = 0;
-      (iVar1 = *(int *)(this + 0x10c), iVar1 != 0 &&
-      (uVar3 < (uint)(*(int *)(this + 0x110) - iVar1 >> 2))); uVar3 = uVar3 + 1) {
+      (iVar1 = this->field_10c, iVar1 != 0 && (uVar3 < (uint)((int)(this->field_110 - iVar1) >> 2)))
+      ; uVar3 = uVar3 + 1) {
     puVar2 = (undefined4 *)Get_IndexedEntryAddr(*(undefined4 *)(*(int *)(iVar1 + uVar3 * 4) + 0x48))
     ;
     local_20 = *puVar2;
@@ -33243,13 +33259,13 @@ void __thiscall sr::HUDHealth::vf0F(HUDHealth *this)
     if ((uVar3 != 0) && (uVar3 != 2)) {
       Anim_UpdatePhaseState(&local_20);
     }
-    Geom_BuildSpriteQuad(&local_40,&local_48,&local_20,1,1,*(undefined4 *)(this + 0x18),0xbf800000);
+    Geom_BuildSpriteQuad(&local_40,&local_48,&local_20,1,1,(this->base).owner,0xbf800000);
   }
   Anim_UpdatePhaseState(&local_30);
   for (uVar3 = 0;
-      (*(int *)(this + 0x11c) != 0 &&
-      (uVar3 < (uint)(*(int *)(this + 0x120) - *(int *)(this + 0x11c) >> 2))); uVar3 = uVar3 + 1) {
-    Geom_BuildSpriteQuad(&local_40,&local_48,&local_30,1,1,*(undefined4 *)(this + 0x18),fVar6);
+      (this->field_11c != 0 && (uVar3 < (uint)((int)(this->field_120 - this->field_11c) >> 2)));
+      uVar3 = uVar3 + 1) {
+    Geom_BuildSpriteQuad(&local_40,&local_48,&local_30,1,1,(this->base).owner,fVar6);
   }
   return;
 }
@@ -33271,36 +33287,36 @@ void __thiscall sr::HUDHealth::vf0E(HUDHealth *this,undefined4 param_2)
       iVar1 = Table_LookupValueById();
       if (iVar1 != 0) {
         Audio_PostEventIfValid();
-        *(undefined4 *)(this + 0xec) = 0;
+        this->field_ec = 0;
       }
     }
   }
   else {
-    *(undefined4 *)(this + 0xe8) = 0;
-    *(undefined4 *)(this + 0x1a8) = 0;
-    *(undefined4 *)(this + 0xf4) = 0;
-    *(undefined4 *)(this + 0xf0) = 0;
+    this->field_e8 = 0;
+    this->field_1a8 = 0;
+    this->field_f4 = 0;
+    this->field_f0 = 0.0;
     iVar1 = Table_LookupByHandle_C();
     if (iVar1 != 0) {
       iVar1 = HandleTable_ResolvePtr();
       if (iVar1 != 0) {
-        *(undefined4 *)(this + 0xe8) = 0;
-        *(undefined4 *)(this + 0x1a8) = 0;
-        *(undefined4 *)(this + 0xf4) = 0;
+        this->field_e8 = 0;
+        this->field_1a8 = 0;
+        this->field_f4 = 0;
         fVar2 = (float10)Prop_ReadFloat0x284();
         fVar3 = (float10)Prop_ReadFloat0x29c();
         fVar4 = (float)((float10)(double)fVar2 / fVar3);
-        *(float *)(this + 0xf0) = fVar4;
+        this->field_f0 = fVar4;
         if (fVar4 < 0.0) {
           fVar4 = 0.0;
         }
-        *(float *)(this + 0xf0) = fVar4;
-        HUDElement::vf0E((HUDElement *)this,param_2);
+        this->field_f0 = fVar4;
+        HUDElement::vf0E(&this->base,param_2);
         return;
       }
     }
   }
-  HUDElement::vf0E((HUDElement *)this,param_2);
+  HUDElement::vf0E(&this->base,param_2);
   return;
 }
 
@@ -33324,55 +33340,55 @@ void __thiscall sr::HUDHealth::ctor_dtor(HUDHealth *this)
   local_c = ExceptionList;
   uVar2 = DAT_01106d90 ^ (uint)(auStack_e + -0xe);
   ExceptionList = &local_c;
-  *(undefined ***)this = vftable;
+  (this->base).base.vftable = vftable;
   local_4 = 5;
   for (uVar4 = 0;
-      (iVar1 = *(int *)(this + 0x10c), iVar1 != 0 &&
-      (uVar4 < (uint)(*(int *)(this + 0x110) - iVar1 >> 2))); uVar4 = uVar4 + 1) {
+      (iVar1 = this->field_10c, iVar1 != 0 && (uVar4 < (uint)((int)(this->field_110 - iVar1) >> 2)))
+      ; uVar4 = uVar4 + 1) {
     (**(code **)(**(int **)(iVar1 + uVar4 * 4) + 0x1c))();
   }
   for (uVar4 = 0;
-      (iVar1 = *(int *)(this + 0x11c), iVar1 != 0 &&
-      (uVar4 < (uint)(*(int *)(this + 0x120) - iVar1 >> 2))); uVar4 = uVar4 + 1) {
+      (iVar1 = this->field_11c, iVar1 != 0 && (uVar4 < (uint)((int)(this->field_120 - iVar1) >> 2)))
+      ; uVar4 = uVar4 + 1) {
     (**(code **)(**(int **)(iVar1 + uVar4 * 4) + 0x1c))();
   }
   for (uVar4 = 0;
-      (iVar1 = *(int *)(this + 300), iVar1 != 0 &&
-      (uVar4 < (uint)(*(int *)(this + 0x130) - iVar1 >> 2))); uVar4 = uVar4 + 1) {
+      (iVar1 = this->field_12c, iVar1 != 0 && (uVar4 < (uint)((int)(this->field_130 - iVar1) >> 2)))
+      ; uVar4 = uVar4 + 1) {
     (**(code **)(**(int **)(iVar1 + uVar4 * 4) + 0x1c))(uVar2);
   }
-  if (*(int *)(this + 0x17c) != 0) {
-    LVar3 = InterlockedDecrement((LONG *)(*(int *)(this + 0x17c) + -4));
+  if (this->field_17c != (void *)0x0) {
+    LVar3 = InterlockedDecrement((LONG *)((int)this->field_17c + -4));
     if (LVar3 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0x17c) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)this->field_17c + -4,DAT_011e86d8);
     }
   }
-  if (*(int *)(this + 0x15c) != 0) {
-    LVar3 = InterlockedDecrement((LONG *)(*(int *)(this + 0x15c) + -4));
+  if (this->field_15c != (void *)0x0) {
+    LVar3 = InterlockedDecrement((LONG *)((int)this->field_15c + -4));
     if (LVar3 == 0) {
-      Mem_FreeOrRelease(*(int *)(this + 0x15c) + -4,DAT_011e86d8);
+      Mem_FreeOrRelease((int)this->field_15c + -4,DAT_011e86d8);
     }
   }
-  if (*(int *)(this + 300) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 300),DAT_011e86d8);
+  if (this->field_12c != 0) {
+    Mem_FreeOrRelease(this->field_12c,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 300) = 0;
-  *(undefined4 *)(this + 0x130) = 0;
-  *(undefined4 *)(this + 0x134) = 0;
-  if (*(int *)(this + 0x11c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x11c),DAT_011e86d8);
+  this->field_12c = 0;
+  this->field_130 = 0;
+  this->field_134 = 0;
+  if (this->field_11c != 0) {
+    Mem_FreeOrRelease(this->field_11c,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x11c) = 0;
-  *(undefined4 *)(this + 0x120) = 0;
-  *(undefined4 *)(this + 0x124) = 0;
-  if (*(int *)(this + 0x10c) != 0) {
-    Mem_FreeOrRelease(*(int *)(this + 0x10c),DAT_011e86d8);
+  this->field_11c = 0;
+  this->field_120 = 0;
+  this->field_124 = 0;
+  if (this->field_10c != 0) {
+    Mem_FreeOrRelease(this->field_10c,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x10c) = 0;
-  *(undefined4 *)(this + 0x110) = 0;
-  *(undefined4 *)(this + 0x114) = 0;
+  this->field_10c = 0;
+  this->field_110 = 0;
+  this->field_114 = 0;
   local_4 = 0xffffffff;
-  HUDElement::ctor_dtor((HUDElement *)this);
+  HUDElement::ctor_dtor(&this->base);
   ExceptionList = local_c;
   return;
 }
@@ -33404,20 +33420,20 @@ HUDHealth * __thiscall sr::HUDHealth::ctor_dtor(HUDHealth *this,undefined4 param
   puStack_8 = &LAB_00e69604;
   local_c = ExceptionList;
   ExceptionList = &local_c;
-  HUDElement::ctor_dtor((HUDElement *)this,param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0xec) = 0;
-  *(undefined4 *)(this + 0x10c) = 0;
-  *(undefined4 *)(this + 0x110) = 0;
-  *(undefined4 *)(this + 0x114) = 0;
-  *(undefined4 *)(this + 0x11c) = 0;
-  *(undefined4 *)(this + 0x120) = 0;
-  *(undefined4 *)(this + 0x124) = 0;
-  *(undefined4 *)(this + 300) = 0;
-  *(undefined4 *)(this + 0x130) = 0;
-  *(undefined4 *)(this + 0x134) = 0;
-  *(undefined4 *)(this + 0x15c) = 0;
-  *(undefined4 *)(this + 0x17c) = 0;
+  HUDElement::ctor_dtor(&this->base,param_2);
+  (this->base).base.vftable = vftable;
+  this->field_ec = 0;
+  this->field_10c = 0;
+  this->field_110 = 0;
+  this->field_114 = 0;
+  this->field_11c = 0;
+  this->field_120 = 0;
+  this->field_124 = 0;
+  this->field_12c = 0;
+  this->field_130 = 0;
+  this->field_134 = 0;
+  this->field_15c = (void *)0x0;
+  this->field_17c = (void *)0x0;
   if ((_DAT_0195a200 & 1) == 0) {
     _DAT_0195a200 = _DAT_0195a200 | 1;
     DAT_0195a1f0 = 0;
@@ -33425,10 +33441,10 @@ HUDHealth * __thiscall sr::HUDHealth::ctor_dtor(HUDHealth *this,undefined4 param
     DAT_0195a1f8 = 0;
     DAT_0195a1fc = 0x3f800000;
   }
-  *(undefined4 *)(this + 0xb0) = DAT_0195a1f0;
-  *(undefined4 *)(this + 0xb4) = DAT_0195a1f4;
-  *(undefined4 *)(this + 0xb8) = DAT_0195a1f8;
-  *(undefined4 *)(this + 0xbc) = DAT_0195a1fc;
+  this->field_b0 = DAT_0195a1f0;
+  this->field_b4 = DAT_0195a1f4;
+  this->field_b8 = DAT_0195a1f8;
+  this->field_bc = DAT_0195a1fc;
   if ((_DAT_01942100 & 1) == 0) {
     _DAT_01942100 = _DAT_01942100 | 1;
     DAT_019420f0 = 0x3f800000;
@@ -33436,10 +33452,10 @@ HUDHealth * __thiscall sr::HUDHealth::ctor_dtor(HUDHealth *this,undefined4 param
     DAT_019420f8 = 0;
     DAT_019420fc = 0x3f800000;
   }
-  *(undefined4 *)(this + 0xc0) = DAT_019420f0;
-  *(undefined4 *)(this + 0xc4) = DAT_019420f4;
-  *(undefined4 *)(this + 200) = DAT_019420f8;
-  *(undefined4 *)(this + 0xcc) = DAT_019420fc;
+  this->field_c0 = DAT_019420f0;
+  this->field_c4 = DAT_019420f4;
+  this->field_c8 = DAT_019420f8;
+  this->field_cc = DAT_019420fc;
   if ((_DAT_01957a50 & 1) == 0) {
     _DAT_01957a50 = _DAT_01957a50 | 1;
     DAT_01957a40 = 0x3f800000;
@@ -33447,29 +33463,29 @@ HUDHealth * __thiscall sr::HUDHealth::ctor_dtor(HUDHealth *this,undefined4 param
     DAT_01957a48 = 0;
     DAT_01957a4c = 0x3f800000;
   }
-  *(undefined4 *)(this + 0xd0) = DAT_01957a40;
-  *(undefined4 *)(this + 0xd4) = DAT_01957a44;
-  *(undefined4 *)(this + 0xd8) = DAT_01957a48;
-  *(undefined4 *)(this + 0xdc) = DAT_01957a4c;
-  *(undefined4 *)(this + 0x19c) = 0x3e800000;
-  *(undefined4 *)(this + 0x1a0) = 0x3f000000;
+  this->field_d0 = DAT_01957a40;
+  this->field_d4 = DAT_01957a44;
+  this->field_d8 = DAT_01957a48;
+  this->field_dc = DAT_01957a4c;
+  this->field_19c = 0.25;
+  this->field_1a0 = 0.5;
   if ((_DAT_01279a84 & 1) == 0) {
     _DAT_01279a84 = _DAT_01279a84 | 1;
-    DAT_01279a7c = 0;
-    DAT_01279a80 = 0;
+    DAT_01279a7c = 0.0;
+    DAT_01279a80 = 0.0;
   }
-  *(undefined4 *)(this + 0xf8) = DAT_01279a7c;
-  *(undefined4 *)(this + 0xfc) = DAT_01279a80;
+  this->field_f8 = DAT_01279a7c;
+  this->field_fc = DAT_01279a80;
   if ((_DAT_01279a84 & 1) == 0) {
     _DAT_01279a84 = _DAT_01279a84 | 1;
-    DAT_01279a7c = 0;
-    DAT_01279a80 = 0;
+    DAT_01279a7c = 0.0;
+    DAT_01279a80 = 0.0;
   }
-  *(undefined4 *)(this + 0x100) = DAT_01279a7c;
-  *(undefined4 *)(this + 0x104) = DAT_01279a80;
-  *(undefined4 *)(this + 0x150) = 0x3f000000;
-  *(undefined4 *)(this + 0x154) = 0x3f000000;
-  *(undefined4 *)(this + 0x158) = 0x3f000000;
+  this->field_100 = DAT_01279a7c;
+  this->field_104 = DAT_01279a80;
+  this->field_150 = 0x3f000000;
+  this->field_154 = 0x3f000000;
+  this->field_158 = 0x3f000000;
   if ((_DAT_01279b00 & 1) == 0) {
     _DAT_01279b00 = _DAT_01279b00 | 1;
     DAT_01279af0 = 0x3f800000;
@@ -33477,13 +33493,13 @@ HUDHealth * __thiscall sr::HUDHealth::ctor_dtor(HUDHealth *this,undefined4 param
     DAT_01279af8 = 0x3f800000;
     DAT_01279afc = 0x3f800000;
   }
-  *(undefined4 *)(this + 0x140) = DAT_01279af0;
-  *(undefined4 *)(this + 0x144) = DAT_01279af4;
-  *(undefined4 *)(this + 0x148) = DAT_01279af8;
-  *(undefined4 *)(this + 0x14c) = DAT_01279afc;
-  *(undefined4 *)(this + 0x170) = 0x3f800000;
-  *(undefined4 *)(this + 0x174) = 0x3f800000;
-  *(undefined4 *)(this + 0x178) = 0x3f800000;
+  this->field_140 = DAT_01279af0;
+  this->field_144 = DAT_01279af4;
+  this->field_148 = DAT_01279af8;
+  this->field_14c = DAT_01279afc;
+  this->field_170 = 0x3f800000;
+  this->field_174 = 0x3f800000;
+  this->field_178 = 0x3f800000;
   if ((_DAT_01279b00 & 1) == 0) {
     _DAT_01279b00 = _DAT_01279b00 | 1;
     DAT_01279af0 = 0x3f800000;
@@ -33491,13 +33507,13 @@ HUDHealth * __thiscall sr::HUDHealth::ctor_dtor(HUDHealth *this,undefined4 param
     DAT_01279af8 = 0x3f800000;
     DAT_01279afc = 0x3f800000;
   }
-  *(undefined4 *)(this + 0x160) = DAT_01279af0;
-  *(undefined4 *)(this + 0x164) = DAT_01279af4;
-  *(undefined4 *)(this + 0x168) = DAT_01279af8;
-  *(undefined4 *)(this + 0x16c) = DAT_01279afc;
-  *(undefined4 *)(this + 400) = 0x3e800000;
-  *(undefined4 *)(this + 0x194) = 0x3e800000;
-  *(undefined4 *)(this + 0x198) = 0x3e800000;
+  this->field_160 = DAT_01279af0;
+  this->field_164 = DAT_01279af4;
+  this->field_168 = DAT_01279af8;
+  this->field_16c = DAT_01279afc;
+  this->field_190 = 0x3e800000;
+  this->field_194 = 0x3e800000;
+  this->field_198 = 0x3e800000;
   if ((_DAT_019420e0 & 1) == 0) {
     _DAT_019420e0 = _DAT_019420e0 | 1;
     DAT_019420d0 = 0x3f800000;
@@ -33505,10 +33521,10 @@ HUDHealth * __thiscall sr::HUDHealth::ctor_dtor(HUDHealth *this,undefined4 param
     DAT_019420d8 = 0;
     DAT_019420dc = 0x3f800000;
   }
-  *(undefined4 *)(this + 0x180) = DAT_019420d0;
-  *(undefined4 *)(this + 0x184) = DAT_019420d4;
-  *(undefined4 *)(this + 0x188) = DAT_019420d8;
-  *(undefined4 *)(this + 0x18c) = DAT_019420dc;
+  this->field_180 = DAT_019420d0;
+  this->field_184 = DAT_019420d4;
+  this->field_188 = DAT_019420d8;
+  this->field_18c = DAT_019420dc;
   ExceptionList = local_c;
   return this;
 }
@@ -33561,8 +33577,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01957930,0x11,0x198,6,&DAT_00f5f428);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_00937fa0;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_00937fa0;
   DAT_0195a1e0 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -33585,136 +33601,133 @@ void __thiscall sr::HUDHealth::vf01(HUDHealth *this,int *param_2,undefined4 para
   int *piVar2;
   undefined4 *puVar3;
   undefined4 uStack_54;
-  HUDHealth *pHStack_50;
+  float *pfStack_50;
   int iStack_4c;
-  HUDHealth *pHStack_48;
+  float *pfStack_48;
   int iStack_44;
-  HUDHealth *pHStack_40;
+  float *pfStack_40;
   int iStack_3c;
-  HUDHealth *pHStack_38;
+  float *pfStack_38;
   undefined4 uStack_34;
-  HUDHealth *pHStack_30;
+  int *piStack_30;
   undefined4 uStack_2c;
-  HUDHealth *pHStack_28;
+  int *piStack_28;
   undefined4 uStack_24;
-  HUDHealth *pHStack_20;
+  int *piStack_20;
   undefined4 uStack_1c;
   
   uStack_1c = DAT_0195a1e0;
-  pHStack_20 = (HUDHealth *)param_3;
+  piStack_20 = (int *)param_3;
   uStack_24 = 0x9380f1;
   uStack_1c = Table_FindIndexBinary();
-  pHStack_20 = (HUDHealth *)param_2;
+  piStack_20 = param_2;
   uStack_24 = 0x9380fe;
-  HUDElement::vf01((HUDElement *)this);
+  HUDElement::vf01(&this->base);
   if (*(int *)(param_4 + 0xc) < 1) {
     uStack_1c = 0x10;
-    pHStack_20 = this + 0xb0;
+    piStack_20 = &this->field_b0;
     uStack_24 = 0x93811b;
     (**(code **)(*param_2 + 0x18))();
     uStack_24 = 0x10;
-    pHStack_28 = this + 0xc0;
+    piStack_28 = &this->field_c0;
     uStack_2c = 0x93812d;
     (**(code **)(*param_2 + 0x18))();
     uStack_2c = 0x10;
-    pHStack_30 = this + 0xd0;
+    piStack_30 = &this->field_d0;
     uStack_34 = 0x93813f;
     (**(code **)(*param_2 + 0x18))();
     uStack_34 = 4;
-    pHStack_38 = this + 0x19c;
+    pfStack_38 = &this->field_19c;
     iStack_3c = 0x938151;
     (**(code **)(*param_2 + 0x18))();
     iStack_3c = 4;
-    pHStack_40 = this + 0x1a0;
+    pfStack_40 = &this->field_1a0;
     iStack_44 = 0x938163;
     (**(code **)(*param_2 + 0x18))();
     iStack_44 = 8;
-    pHStack_48 = this + 0xf8;
+    pfStack_48 = &this->field_f8;
     iStack_4c = 0x938175;
     (**(code **)(*param_2 + 0x18))();
     iStack_4c = 8;
-    pHStack_50 = this + 0x100;
+    pfStack_50 = &this->field_100;
     uStack_54 = 0x938187;
     (**(code **)(*param_2 + 0x18))();
     uStack_54 = 4;
     (**(code **)(*param_2 + 0x18))();
-    Vec_ReserveDwords(pHStack_48);
+    Vec_ReserveDwords(pfStack_48);
     iStack_3c = 0;
-    if (0 < (int)pHStack_48) {
+    if (0 < (int)pfStack_48) {
       do {
         iStack_44 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-        iVar1 = *(int *)(this + 0x10c);
+        iVar1 = this->field_10c;
         if ((iVar1 == 0) ||
-           ((uint)(*(int *)(this + 0x114) - iVar1 >> 2) <=
-            (uint)(*(int *)(this + 0x110) - iVar1 >> 2))) {
-          Vec_InsertCountDwords(*(undefined4 *)(this + 0x110),1,&iStack_44);
+           ((uint)(this->field_114 - iVar1 >> 2) <= (uint)((int)(this->field_110 - iVar1) >> 2))) {
+          Vec_InsertCountDwords(this->field_110,1,&iStack_44);
         }
         else {
-          piVar2 = *(int **)(this + 0x110);
+          piVar2 = (int *)this->field_110;
           *piVar2 = iStack_44;
-          *(int **)(this + 0x110) = piVar2 + 1;
+          this->field_110 = (uint)(piVar2 + 1);
         }
         iStack_3c = iStack_3c + 1;
-      } while (iStack_3c < (int)pHStack_48);
+      } while (iStack_3c < (int)pfStack_48);
     }
-    (**(code **)(*param_2 + 0x18))(&pHStack_48,4);
-    Vec_ReserveDwords(pHStack_50);
+    (**(code **)(*param_2 + 0x18))(&pfStack_48,4);
+    Vec_ReserveDwords(pfStack_50);
     iStack_44 = 0;
-    if (0 < (int)pHStack_50) {
+    if (0 < (int)pfStack_50) {
       do {
         iStack_4c = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-        iVar1 = *(int *)(this + 0x11c);
+        iVar1 = this->field_11c;
         if ((iVar1 == 0) ||
-           ((uint)(*(int *)(this + 0x124) - iVar1 >> 2) <=
-            (uint)(*(int *)(this + 0x120) - iVar1 >> 2))) {
-          Vec_InsertCountDwords(*(undefined4 *)(this + 0x120),1,&iStack_4c);
+           ((uint)(this->field_124 - iVar1 >> 2) <= (uint)((int)(this->field_120 - iVar1) >> 2))) {
+          Vec_InsertCountDwords(this->field_120,1,&iStack_4c);
         }
         else {
-          piVar2 = *(int **)(this + 0x120);
+          piVar2 = (int *)this->field_120;
           *piVar2 = iStack_4c;
-          *(int **)(this + 0x120) = piVar2 + 1;
+          this->field_120 = (uint)(piVar2 + 1);
         }
         iStack_44 = iStack_44 + 1;
         param_4 = iStack_3c;
-      } while (iStack_44 < (int)pHStack_50);
+      } while (iStack_44 < (int)pfStack_50);
     }
-    (**(code **)(*param_2 + 0x18))(&pHStack_50,4);
-    Vec_ReserveDwords(&pHStack_40);
+    (**(code **)(*param_2 + 0x18))(&pfStack_50,4);
+    Vec_ReserveDwords(&pfStack_40);
     iStack_4c = 0;
-    if (0 < (int)&pHStack_40) {
+    if (0 < (int)&pfStack_40) {
       while( true ) {
         uStack_54 = Serial_CreateObjectFromClass(param_2,param_4,4,DAT_01957920);
-        iVar1 = *(int *)(this + 300);
+        iVar1 = this->field_12c;
         if ((iVar1 == 0) ||
-           ((uint)(*(int *)(this + 0x134) - iVar1 >> 2) <=
-            (uint)(*(int *)(this + 0x130) - iVar1 >> 2))) {
-          Vec_InsertCountDwords(*(undefined4 *)(this + 0x130),1,&uStack_54);
+           ((uint)(this->field_134 - iVar1 >> 2) <= (uint)((int)(this->field_130 - iVar1) >> 2))) {
+          Vec_InsertCountDwords(this->field_130,1,&uStack_54);
         }
         else {
-          puVar3 = *(undefined4 **)(this + 0x130);
+          puVar3 = (undefined4 *)this->field_130;
           *puVar3 = uStack_54;
-          *(undefined4 **)(this + 0x130) = puVar3 + 1;
+          this->field_130 = (uint)(puVar3 + 1);
         }
         iStack_4c = iStack_4c + 1;
-        if ((int)&pHStack_40 <= iStack_4c) break;
+        if ((int)&pfStack_40 <= iStack_4c) break;
         param_4 = iStack_44;
       }
     }
-    if (0x4fffff < (*(uint *)pHStack_48 & 0xfff00000)) {
-      (**(code **)(*param_2 + 0x18))(this + 0x150,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x154,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x158,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x140,0x10);
-      Stream_ReadWString(param_2,this + 0x15c);
-      (**(code **)(*param_2 + 0x18))(this + 0x170,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x174,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x178,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x160,0x10);
-      Stream_ReadWString(param_2,this + 0x17c);
-      (**(code **)(*param_2 + 0x18))(this + 400,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x194,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x198,4);
-      (**(code **)(*param_2 + 0x18))(this + 0x180,0x10);
+    if (0x4fffff < ((uint)*pfStack_48 & 0xfff00000)) {
+      (**(code **)(*param_2 + 0x18))(&this->field_150,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_154,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_158,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_140,0x10);
+      Stream_ReadWString(param_2,&this->field_15c);
+      (**(code **)(*param_2 + 0x18))(&this->field_170,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_174,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_178,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_160,0x10);
+      Stream_ReadWString(param_2,&this->field_17c);
+      (**(code **)(*param_2 + 0x18))(&this->field_190,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_194,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_198,4);
+      (**(code **)(*param_2 + 0x18))(&this->field_180,0x10);
     }
   }
   return;
@@ -33783,28 +33796,28 @@ void __thiscall XUIResource::vf02(XUIResource *this,int *param_2,int param_3)
   iVar1 = param_3;
   Serialize_WriteSizeWord(param_2,param_3);
   if (*(int *)(iVar1 + 0xc) < 1) {
-    if (*(int *)(this + 0x10) == 0) {
+    if (this->vec10_begin == (void *)0x0) {
       param_3 = 0;
     }
     else {
-      param_3 = *(int *)(this + 0x14) - *(int *)(this + 0x10) >> 2;
+      param_3 = (int)this->vec10_end - (int)this->vec10_begin >> 2;
     }
     (**(code **)(*param_2 + 0x1c))(&param_3,4);
     iVar1 = 0;
     if (0 < unaff_retaddr) {
       do {
-        Stream_WriteString(param_2,*(int *)(this + 0x10) + iVar1 * 4);
+        Stream_WriteString(param_2,(void *)((int)this->vec10_begin + iVar1 * 4));
         iVar1 = iVar1 + 1;
       } while (iVar1 < unaff_retaddr);
     }
-    Serialize_IndexedVector(this + 0x1c,param_2);
-    Serialize_IndexedVector(this + 0x2c,param_2);
-    Serialize_IndexedVector(this + 0x3c,param_2);
-    Serialize_IndexedVector(this + 0x4c,param_2);
-    Serialize_IndexedVector(this + 0x5c,param_2);
-    Serialize_IndexedVector(this + 0x6c,param_2);
-    Serialize_IndexedVector(this + 0x7c,param_2);
-    Serialize_IndexedVector(this + 0x8c,param_2);
+    Serialize_IndexedVector(&this->field_1c,param_2);
+    Serialize_IndexedVector(&this->field_2c,param_2);
+    Serialize_IndexedVector(&this->field_3c,param_2);
+    Serialize_IndexedVector(&this->field_4c,param_2);
+    Serialize_IndexedVector(&this->field_5c,param_2);
+    Serialize_IndexedVector(&this->field_6c,param_2);
+    Serialize_IndexedVector(&this->field_7c,param_2);
+    Serialize_IndexedVector(&this->field_8c,param_2);
   }
   return;
 }
@@ -33825,34 +33838,34 @@ XUIResource * __thiscall XUIResource::ctor_dtor(XUIResource *this,undefined4 par
   local_c = ExceptionList;
   ExceptionList = &local_c;
   Obj_SetField8(param_2);
-  *(undefined ***)this = vftable;
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x24) = 0;
-  *(undefined4 *)(this + 0x28) = 0;
-  *(undefined4 *)(this + 0x30) = 0;
-  *(undefined4 *)(this + 0x34) = 0;
-  *(undefined4 *)(this + 0x38) = 0;
-  *(undefined4 *)(this + 0x40) = 0;
-  *(undefined4 *)(this + 0x44) = 0;
-  *(undefined4 *)(this + 0x48) = 0;
-  *(undefined4 *)(this + 0x50) = 0;
-  *(undefined4 *)(this + 0x54) = 0;
-  *(undefined4 *)(this + 0x58) = 0;
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 100) = 0;
-  *(undefined4 *)(this + 0x68) = 0;
-  *(undefined4 *)(this + 0x70) = 0;
-  *(undefined4 *)(this + 0x74) = 0;
-  *(undefined4 *)(this + 0x78) = 0;
-  *(undefined4 *)(this + 0x80) = 0;
-  *(undefined4 *)(this + 0x84) = 0;
-  *(undefined4 *)(this + 0x88) = 0;
-  *(undefined4 *)(this + 0x90) = 0;
-  *(undefined4 *)(this + 0x94) = 0;
-  *(undefined4 *)(this + 0x98) = 0;
+  (this->base).vftable = vftable;
+  this->vec10_begin = (void *)0x0;
+  this->vec10_end = (void *)0x0;
+  this->vec10_cap = (void *)0x0;
+  this->vec20_begin = (void *)0x0;
+  this->vec20_end = (void *)0x0;
+  this->vec20_cap = (void *)0x0;
+  this->vec30_begin = (void *)0x0;
+  this->vec30_end = (void *)0x0;
+  this->vec30_cap = (void *)0x0;
+  this->vec40_begin = (void *)0x0;
+  this->vec40_end = (void *)0x0;
+  this->vec40_cap = (void *)0x0;
+  this->vec50_begin = (void *)0x0;
+  this->vec50_end = (void *)0x0;
+  this->vec50_cap = (void *)0x0;
+  this->vec60_begin = (void *)0x0;
+  this->vec60_end = (void *)0x0;
+  this->vec60_cap = (void *)0x0;
+  this->vec70_begin = (void *)0x0;
+  this->vec70_end = (void *)0x0;
+  this->vec70_cap = (void *)0x0;
+  this->vec80_begin = (void *)0x0;
+  this->vec80_end = (void *)0x0;
+  this->vec80_cap = (void *)0x0;
+  this->vec90_begin = (void *)0x0;
+  this->vec90_end = (void *)0x0;
+  this->vec90_cap = (void *)0x0;
   ExceptionList = local_c;
   return this;
 }
@@ -33864,79 +33877,70 @@ XUIResource * __thiscall XUIResource::ctor_dtor(XUIResource *this,undefined4 par
 void __thiscall XUIResource::ctor_dtor(XUIResource *this)
 
 {
-  *(undefined ***)this = vftable;
-  if (*(int *)(this + 0x90) != 0) {
-    Array_ReleaseRefCountedRange
-              (*(int *)(this + 0x90),*(undefined4 *)(this + 0x94),this + 0x8c,this);
-    Mem_FreeOrRelease(*(undefined4 *)(this + 0x90),DAT_011e86d8);
+  (this->base).vftable = vftable;
+  if (this->vec90_begin != (void *)0x0) {
+    Array_ReleaseRefCountedRange(this->vec90_begin,this->vec90_end,&this->field_8c,this);
+    Mem_FreeOrRelease(this->vec90_begin,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x90) = 0;
-  *(undefined4 *)(this + 0x94) = 0;
-  *(undefined4 *)(this + 0x98) = 0;
-  if (*(int *)(this + 0x80) != 0) {
-    Array_ReleaseRefCountedRange
-              (*(int *)(this + 0x80),*(undefined4 *)(this + 0x84),this + 0x7c,this);
-    Mem_FreeOrRelease(*(undefined4 *)(this + 0x80),DAT_011e86d8);
+  this->vec90_begin = (void *)0x0;
+  this->vec90_end = (void *)0x0;
+  this->vec90_cap = (void *)0x0;
+  if (this->vec80_begin != (void *)0x0) {
+    Array_ReleaseRefCountedRange(this->vec80_begin,this->vec80_end,&this->field_7c,this);
+    Mem_FreeOrRelease(this->vec80_begin,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x80) = 0;
-  *(undefined4 *)(this + 0x84) = 0;
-  *(undefined4 *)(this + 0x88) = 0;
-  if (*(int *)(this + 0x70) != 0) {
-    Array_ReleaseRefCountedRange
-              (*(int *)(this + 0x70),*(undefined4 *)(this + 0x74),this + 0x6c,this);
-    Mem_FreeOrRelease(*(undefined4 *)(this + 0x70),DAT_011e86d8);
+  this->vec80_begin = (void *)0x0;
+  this->vec80_end = (void *)0x0;
+  this->vec80_cap = (void *)0x0;
+  if (this->vec70_begin != (void *)0x0) {
+    Array_ReleaseRefCountedRange(this->vec70_begin,this->vec70_end,&this->field_6c,this);
+    Mem_FreeOrRelease(this->vec70_begin,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x70) = 0;
-  *(undefined4 *)(this + 0x74) = 0;
-  *(undefined4 *)(this + 0x78) = 0;
-  if (*(int *)(this + 0x60) != 0) {
-    Array_ReleaseRefCountedRange(*(int *)(this + 0x60),*(undefined4 *)(this + 100),this + 0x5c,this)
-    ;
-    Mem_FreeOrRelease(*(undefined4 *)(this + 0x60),DAT_011e86d8);
+  this->vec70_begin = (void *)0x0;
+  this->vec70_end = (void *)0x0;
+  this->vec70_cap = (void *)0x0;
+  if (this->vec60_begin != (void *)0x0) {
+    Array_ReleaseRefCountedRange(this->vec60_begin,this->vec60_end,&this->field_5c,this);
+    Mem_FreeOrRelease(this->vec60_begin,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x60) = 0;
-  *(undefined4 *)(this + 100) = 0;
-  *(undefined4 *)(this + 0x68) = 0;
-  if (*(int *)(this + 0x50) != 0) {
-    Array_ReleaseRefCountedRange
-              (*(int *)(this + 0x50),*(undefined4 *)(this + 0x54),this + 0x4c,this);
-    Mem_FreeOrRelease(*(undefined4 *)(this + 0x50),DAT_011e86d8);
+  this->vec60_begin = (void *)0x0;
+  this->vec60_end = (void *)0x0;
+  this->vec60_cap = (void *)0x0;
+  if (this->vec50_begin != (void *)0x0) {
+    Array_ReleaseRefCountedRange(this->vec50_begin,this->vec50_end,&this->field_4c,this);
+    Mem_FreeOrRelease(this->vec50_begin,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x50) = 0;
-  *(undefined4 *)(this + 0x54) = 0;
-  *(undefined4 *)(this + 0x58) = 0;
-  if (*(int *)(this + 0x40) != 0) {
-    Array_ReleaseRefCountedRange
-              (*(int *)(this + 0x40),*(undefined4 *)(this + 0x44),this + 0x3c,this);
-    Mem_FreeOrRelease(*(undefined4 *)(this + 0x40),DAT_011e86d8);
+  this->vec50_begin = (void *)0x0;
+  this->vec50_end = (void *)0x0;
+  this->vec50_cap = (void *)0x0;
+  if (this->vec40_begin != (void *)0x0) {
+    Array_ReleaseRefCountedRange(this->vec40_begin,this->vec40_end,&this->field_3c,this);
+    Mem_FreeOrRelease(this->vec40_begin,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x40) = 0;
-  *(undefined4 *)(this + 0x44) = 0;
-  *(undefined4 *)(this + 0x48) = 0;
-  if (*(int *)(this + 0x30) != 0) {
-    Array_ReleaseRefCountedRange
-              (*(int *)(this + 0x30),*(undefined4 *)(this + 0x34),this + 0x2c,this);
-    Mem_FreeOrRelease(*(undefined4 *)(this + 0x30),DAT_011e86d8);
+  this->vec40_begin = (void *)0x0;
+  this->vec40_end = (void *)0x0;
+  this->vec40_cap = (void *)0x0;
+  if (this->vec30_begin != (void *)0x0) {
+    Array_ReleaseRefCountedRange(this->vec30_begin,this->vec30_end,&this->field_2c,this);
+    Mem_FreeOrRelease(this->vec30_begin,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x30) = 0;
-  *(undefined4 *)(this + 0x34) = 0;
-  *(undefined4 *)(this + 0x38) = 0;
-  if (*(int *)(this + 0x20) != 0) {
-    Array_ReleaseRefCountedRange
-              (*(int *)(this + 0x20),*(undefined4 *)(this + 0x24),this + 0x1c,this);
-    Mem_FreeOrRelease(*(undefined4 *)(this + 0x20),DAT_011e86d8);
+  this->vec30_begin = (void *)0x0;
+  this->vec30_end = (void *)0x0;
+  this->vec30_cap = (void *)0x0;
+  if (this->vec20_begin != (void *)0x0) {
+    Array_ReleaseRefCountedRange(this->vec20_begin,this->vec20_end,&this->field_1c,this);
+    Mem_FreeOrRelease(this->vec20_begin,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x20) = 0;
-  *(undefined4 *)(this + 0x24) = 0;
-  *(undefined4 *)(this + 0x28) = 0;
-  if (*(int *)(this + 0x10) != 0) {
-    Array_ReleaseRefCountedRange(*(int *)(this + 0x10),*(undefined4 *)(this + 0x14),this + 0xc,this)
-    ;
-    Mem_FreeOrRelease(*(undefined4 *)(this + 0x10),DAT_011e86d8);
+  this->vec20_begin = (void *)0x0;
+  this->vec20_end = (void *)0x0;
+  this->vec20_cap = (void *)0x0;
+  if (this->vec10_begin != (void *)0x0) {
+    Array_ReleaseRefCountedRange(this->vec10_begin,this->vec10_end,&this->field_0c,this);
+    Mem_FreeOrRelease(this->vec10_begin,DAT_011e86d8);
   }
-  *(undefined4 *)(this + 0x10) = 0;
-  *(undefined4 *)(this + 0x14) = 0;
-  *(undefined4 *)(this + 0x18) = 0;
+  this->vec10_begin = (void *)0x0;
+  this->vec10_end = (void *)0x0;
+  this->vec10_cap = (void *)0x0;
   Pool_ReleaseSlotLocked();
   return;
 }
@@ -34042,8 +34046,8 @@ void std::bad_alloc::ctor_dtor(void)
   local_4 = CONCAT31(local_4._1_3_,1);
   local_24[1] = 1;
   Connect::ClassData::ctor_dtor(pCVar1,local_24,DAT_01268cf0,0x11,0x2a6,1,&DAT_0110642c);
-  *(undefined ***)pCVar1 = Connect::NodeClassData::vftable;
-  *(undefined1 **)(pCVar1 + 0x20) = &LAB_00938980;
+  pCVar1->vftable = Connect::NodeClassData::vftable;
+  pCVar1[1].vftable = &LAB_00938980;
   DAT_0195a204 = pCVar1;
   if (local_24[0] != 0) {
     LVar2 = InterlockedDecrement((LONG *)(local_24[0] + -4));
@@ -34138,8 +34142,8 @@ void __thiscall XUIResource::vf01(XUIResource *this,int *param_2,uint *param_3,i
       do {
         uStack_4 = 0;
         Obj_ReleaseVirtualPtr(param_2);
-        iVar2 = *(int *)(*(int *)(this + 0x10) + iVar5 * 4);
-        piVar1 = (int *)(*(int *)(this + 0x10) + iVar5 * 4);
+        iVar2 = *(int *)((int)this->vec10_begin + iVar5 * 4);
+        piVar1 = (int *)((int)this->vec10_begin + iVar5 * 4);
         if ((iVar2 != 0) && (LVar4 = InterlockedDecrement((LONG *)(iVar2 + -4)), LVar4 == 0)) {
           Mem_FreeOrRelease(*piVar1 + -4);
         }
@@ -34149,14 +34153,14 @@ void __thiscall XUIResource::vf01(XUIResource *this,int *param_2,uint *param_3,i
       } while (iVar5 < local_14[0]);
     }
     if (0xfffff < (*param_3 & 0xfff00000)) {
-      StrRefArray_ClearAll(this + 0x1c);
-      StrRefArray_ClearAll(this + 0x2c);
-      StrRefArray_ClearAll(this + 0x3c);
-      StrRefArray_ClearAll(this + 0x4c);
-      StrRefArray_ClearAll(this + 0x5c);
-      StrRefArray_ClearAll(this + 0x6c);
-      StrRefArray_ClearAll(this + 0x7c);
-      StrRefArray_ClearAll(this + 0x8c);
+      StrRefArray_ClearAll(&this->field_1c);
+      StrRefArray_ClearAll(&this->field_2c);
+      StrRefArray_ClearAll(&this->field_3c);
+      StrRefArray_ClearAll(&this->field_4c);
+      StrRefArray_ClearAll(&this->field_5c);
+      StrRefArray_ClearAll(&this->field_6c);
+      StrRefArray_ClearAll(&this->field_7c);
+      StrRefArray_ClearAll(&this->field_8c);
     }
   }
   ExceptionList = local_c;
@@ -34170,9 +34174,9 @@ void __thiscall XUIResource::vf01(XUIResource *this,int *param_2,uint *param_3,i
 void __thiscall sr::StateOfTheWorldChange::ctor_dtor(StateOfTheWorldChange *this)
 
 {
-  *(int *)(this + 8) = DAT_0195a208;
-  *(undefined ***)this = vftable;
-  this[4] = (StateOfTheWorldChange)0x0;
+  this->id_08 = DAT_0195a208;
+  this->vftable = vftable;
+  this->field_04 = 0;
   DAT_0195a208 = DAT_0195a208 + 1;
   return;
 }

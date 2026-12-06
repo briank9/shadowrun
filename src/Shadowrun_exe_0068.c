@@ -216,7 +216,9 @@ void Unwind_00e3a761(void)
 void Unwind_00e3a76c(void)
 
 {
-  Havok::BaseRayCaster::ctor_dtor();
+  int unaff_EBP;
+  
+  Havok::BaseRayCaster::ctor_dtor((BaseRayCaster *)(unaff_EBP + -0xe0));
   return;
 }
 
@@ -1462,7 +1464,9 @@ void Unwind_00e3b450(void)
 void Unwind_00e3b480(void)
 
 {
-  Havok::World::ctor_dtor();
+  int unaff_EBP;
+  
+  Havok::World::ctor_dtor(*(World **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -1558,7 +1562,9 @@ void Unwind_00e3b4ec(void)
 void Unwind_00e3b530(void)
 
 {
-  Havok::World::ctor_dtor();
+  int unaff_EBP;
+  
+  Havok::World::ctor_dtor(*(World **)(unaff_EBP + -0x10));
   return;
 }
 
@@ -4688,7 +4694,9 @@ void Unwind_00e3cff0(void)
 void Unwind_00e3d020(void)
 
 {
-  Havok::BaseRayCaster::ctor_dtor();
+  int unaff_EBP;
+  
+  Havok::BaseRayCaster::ctor_dtor((BaseRayCaster *)(unaff_EBP + -0xe0));
   return;
 }
 

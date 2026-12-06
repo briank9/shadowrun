@@ -573,17 +573,17 @@ void __thiscall CustomCachingShapePhantom::vf0D(CustomCachingShapePhantom *this,
   undefined4 local_8;
   undefined4 local_4;
   
-  puVar1 = *(undefined4 **)(*(int *)(this + 8) + 0x68);
+  puVar1 = *(undefined4 **)(*(int *)&(this->base).field_0x8 + 0x68);
   local_14 = *puVar1;
-  iVar2 = *(int *)(this + 0x134) + -1;
+  iVar2 = *(int *)&(this->base).field_0x134 + -1;
   local_10 = puVar1[1];
   local_c = puVar1[2];
   local_8 = puVar1[3];
   local_4 = puVar1[4];
   if (-1 < iVar2) {
     do {
-      puVar1 = (undefined4 *)(*(int *)(this + 0x130) + iVar2 * 8);
-      (**(code **)(*(int *)*puVar1 + 0xc))(this + 0x10,puVar1[1],&local_14,param_2);
+      puVar1 = (undefined4 *)(*(int *)&(this->base).field_0x130 + iVar2 * 8);
+      (**(code **)(*(int *)*puVar1 + 0xc))(&(this->base).field_0x10,puVar1[1],&local_14,param_2);
       iVar2 = iVar2 + -1;
     } while (-1 < iVar2);
   }
@@ -605,20 +605,20 @@ void __thiscall CustomCachingShapePhantom::vf0E(CustomCachingShapePhantom *this,
   undefined4 local_8;
   undefined4 local_4;
   
-  puVar1 = *(undefined4 **)(*(int *)(this + 8) + 0x68);
+  puVar1 = *(undefined4 **)(*(int *)&(this->base).field_0x8 + 0x68);
   local_14 = *puVar1;
   local_10 = puVar1[1];
   local_c = puVar1[2];
   local_8 = puVar1[3];
-  iVar2 = *(int *)(this + 0x134);
+  iVar2 = *(int *)&(this->base).field_0x134;
   local_4 = puVar1[4];
   do {
     iVar2 = iVar2 + -1;
     if (iVar2 < 0) {
       return;
     }
-    puVar1 = (undefined4 *)(*(int *)(this + 0x130) + iVar2 * 8);
-    (**(code **)(*(int *)*puVar1 + 8))(this + 0x10,puVar1[1],&local_14,param_2);
+    puVar1 = (undefined4 *)(*(int *)&(this->base).field_0x130 + iVar2 * 8);
+    (**(code **)(*(int *)*puVar1 + 8))(&(this->base).field_0x10,puVar1[1],&local_14,param_2);
   } while (*(char *)(param_2 + 4) == '\0');
   return;
 }
@@ -632,19 +632,21 @@ CustomCachingShapePhantom::vf07(CustomCachingShapePhantom *this,undefined1 *para
 
 {
   int iVar1;
-  int *piVar2;
+  int iVar2;
+  int *piVar3;
   
-  iVar1 = 0;
-  if (0 < *(int *)(this + 0x134)) {
-    piVar2 = (int *)(*(int *)(this + 0x130) + 4);
+  iVar1 = *(int *)&(this->base).field_0x134;
+  iVar2 = 0;
+  if (0 < iVar1) {
+    piVar3 = (int *)(*(int *)&(this->base).field_0x130 + 4);
     do {
-      if (*piVar2 == param_3) {
+      if (*piVar3 == param_3) {
         *param_2 = 1;
         return;
       }
-      iVar1 = iVar1 + 1;
-      piVar2 = piVar2 + 2;
-    } while (iVar1 < *(int *)(this + 0x134));
+      iVar2 = iVar2 + 1;
+      piVar3 = piVar3 + 2;
+    } while (iVar2 < iVar1);
   }
   *param_2 = 0;
   return;
@@ -654,34 +656,33 @@ CustomCachingShapePhantom::vf07(CustomCachingShapePhantom *this,undefined1 *para
 
 // 00abe670  hkCachingShapePhantom::vf08
 
-void hkCachingShapePhantom::vf08(int *param_1)
+void __thiscall hkCachingShapePhantom::vf08(hkCachingShapePhantom *this,int *param_2)
 
 {
   int *piVar1;
   int iVar2;
   int iVar3;
   undefined4 *puVar4;
-  int in_ECX;
   int iVar5;
   undefined **local_18;
   undefined2 local_12;
   
   local_12 = 1;
   local_18 = hkConstraintOwner::vftable;
-  if (*param_1 != 0) {
-    iVar5 = *(int *)(in_ECX + 0x134) + -1;
+  if (*param_2 != 0) {
+    iVar5 = *(int *)&this->field_0x134 + -1;
     if (-1 < iVar5) {
-      puVar4 = (undefined4 *)(*(int *)(in_ECX + 0x130) + 4 + iVar5 * 8);
+      puVar4 = (undefined4 *)(*(int *)&this->field_0x130 + 4 + iVar5 * 8);
       do {
-        if ((int *)*puVar4 == param_1) {
-          Havok::hk_00aae130(param_1,1);
-          piVar1 = *(int **)(*(int *)(in_ECX + 0x130) + iVar5 * 8);
+        if ((int *)*puVar4 == param_2) {
+          Havok::hk_00aae130(param_2,1);
+          piVar1 = *(int **)(*(int *)&this->field_0x130 + iVar5 * 8);
           if (piVar1 != (int *)0x0) {
             (**(code **)(*piVar1 + 0x18))(&local_18);
           }
-          *(int *)(in_ECX + 0x134) = *(int *)(in_ECX + 0x134) + -1;
-          iVar2 = *(int *)(in_ECX + 0x134);
-          iVar3 = *(int *)(in_ECX + 0x130);
+          *(int *)&this->field_0x134 = *(int *)&this->field_0x134 + -1;
+          iVar2 = *(int *)&this->field_0x134;
+          iVar3 = *(int *)&this->field_0x130;
           *(undefined4 *)(iVar3 + iVar5 * 8) = *(undefined4 *)(iVar3 + iVar2 * 8);
           *(undefined4 *)(iVar3 + 4 + iVar5 * 8) = *(undefined4 *)(iVar3 + 4 + iVar2 * 8);
           return;
@@ -690,7 +691,7 @@ void hkCachingShapePhantom::vf08(int *param_1)
         puVar4 = puVar4 + -2;
       } while (-1 < iVar5);
     }
-    Havok::hk_00aae130(param_1,(uint)param_1 & 0xffffff00);
+    Havok::hk_00aae130(param_2,(uint)param_2 & 0xffffff00);
   }
   return;
 }
@@ -712,7 +713,7 @@ void __thiscall CustomCachingShapePhantom::vf0A(CustomCachingShapePhantom *this)
   undefined **local_18;
   undefined2 local_12;
   
-  puVar1 = *(undefined4 **)(*(int *)(this + 8) + 0x68);
+  puVar1 = *(undefined4 **)(*(int *)&(this->base).field_0x8 + 0x68);
   local_2c = *puVar1;
   local_28 = puVar1[1];
   local_24 = puVar1[2];
@@ -721,12 +722,12 @@ void __thiscall CustomCachingShapePhantom::vf0A(CustomCachingShapePhantom *this)
   iVar2 = 0;
   local_12 = 1;
   local_18 = hkConstraintOwner::vftable;
-  if (0 < *(int *)(this + 0x134)) {
+  if (0 < *(int *)&(this->base).field_0x134) {
     do {
-      puVar1 = (undefined4 *)(*(int *)(this + 0x130) + iVar2 * 8);
-      (**(code **)(*(int *)*puVar1 + 0x1c))(this + 0x10,puVar1[1],&local_2c,&local_18);
+      puVar1 = (undefined4 *)(*(int *)&(this->base).field_0x130 + iVar2 * 8);
+      (**(code **)(*(int *)*puVar1 + 0x1c))(&(this->base).field_0x10,puVar1[1],&local_2c,&local_18);
       iVar2 = iVar2 + 1;
-    } while (iVar2 < *(int *)(this + 0x134));
+    } while (iVar2 < *(int *)&(this->base).field_0x134);
   }
   return;
 }
@@ -743,10 +744,11 @@ CustomCachingShapePhantom::vf0C
 {
   undefined4 *puVar1;
   int iVar2;
-  float fVar3;
-  float10 fVar4;
-  float fVar5;
+  int iVar3;
+  float fVar4;
+  float10 fVar5;
   float fVar6;
+  float fVar7;
   float local_a4;
   float fStack_8c;
   float fStack_88;
@@ -773,12 +775,13 @@ CustomCachingShapePhantom::vf0C
   float fStack_28;
   undefined4 uStack_24;
   
-  *(float *)(this + 0xa0) = *param_2;
-  *(float *)(this + 0xa4) = param_2[1];
-  *(float *)(this + 0xa8) = param_2[2];
-  *(float *)(this + 0xac) = param_2[3];
-  (**(code **)(**(int **)(this + 0x10) + 0x18))
-            (this + 0x70,*(float *)(*(int *)(*(int *)(this + 8) + 0x68) + 4) * 0.5 + param_3[5],
+  *(float *)&(this->base).field_0xa0 = *param_2;
+  *(float *)&(this->base).field_0xa4 = param_2[1];
+  *(float *)&(this->base).field_0xa8 = param_2[2];
+  *(float *)&(this->base).field_0xac = param_2[3];
+  (**(code **)(**(int **)&(this->base).field_0x10 + 0x18))
+            (&(this->base).field_0x70,
+             *(float *)(*(int *)(*(int *)&(this->base).field_0x8 + 0x68) + 4) * 0.5 + param_3[5],
              &local_70);
   fStack_3c = *param_3 - *param_2;
   fStack_38 = param_3[1] - param_2[1];
@@ -809,16 +812,16 @@ CustomCachingShapePhantom::vf0C
     fStack_80 = 0.0;
   }
   if (0.0 <= fStack_3c) {
-    fVar5 = fStack_3c;
-  }
-  else {
-    fVar5 = 0.0;
-  }
-  if (0.0 <= fStack_38) {
-    fVar6 = fStack_38;
+    fVar6 = fStack_3c;
   }
   else {
     fVar6 = 0.0;
+  }
+  if (0.0 <= fStack_38) {
+    fVar7 = fStack_38;
+  }
+  else {
+    fVar7 = 0.0;
   }
   if (0.0 <= fStack_34) {
     local_a4 = fStack_34;
@@ -827,37 +830,38 @@ CustomCachingShapePhantom::vf0C
     local_a4 = 0.0;
   }
   if (0.0 <= fStack_30) {
-    fVar3 = fStack_30;
+    fVar4 = fStack_30;
   }
   else {
-    fVar3 = 0.0;
+    fVar4 = 0.0;
   }
   fStack_7c = fStack_8c + fStack_7c;
   fStack_78 = fStack_78 + fStack_88;
   fStack_74 = fStack_74 + fStack_84;
   local_70 = local_70 + fStack_80;
-  fStack_6c = fStack_6c + fVar5;
-  fStack_68 = fStack_68 + fVar6;
+  fStack_6c = fStack_6c + fVar6;
+  fStack_68 = fStack_68 + fVar7;
   fStack_64 = fStack_64 + local_a4;
-  fStack_60 = fStack_60 + fVar3;
+  fStack_60 = fStack_60 + fVar4;
   Net_BuildAndSendTlsMessage(&fStack_7c);
   fStack_2c = 1.1920929e-07;
-  puVar1 = *(undefined4 **)(*(int *)(this + 8) + 0x68);
+  puVar1 = *(undefined4 **)(*(int *)&(this->base).field_0x8 + 0x68);
   uStack_5c = *puVar1;
   fStack_58 = (float)puVar1[1];
   uStack_54 = puVar1[2];
   uStack_50 = puVar1[3];
   uStack_4c = puVar1[4];
   uStack_24 = puVar1[0xe];
-  fVar4 = (float10)_CIsqrt();
-  fStack_28 = (float)fVar4;
-  iVar2 = *(int *)(this + 0x134);
+  fVar5 = (float10)_CIsqrt();
+  fStack_28 = (float)fVar5;
+  iVar2 = *(int *)&(this->base).field_0x134;
   fStack_58 = param_3[5];
   fStack_2c = param_3[4];
   while (iVar2 = iVar2 + -1, -1 < iVar2) {
-    (**(code **)(**(int **)(*(int *)(this + 0x130) + iVar2 * 8) + 0x10))
-              (this + 0x10,*(undefined4 *)(*(int *)(this + 0x130) + iVar2 * 8 + 4),&uStack_5c,
-               param_4,param_5);
+    iVar3 = *(int *)&(this->base).field_0x130;
+    (**(code **)(**(int **)(iVar3 + iVar2 * 8) + 0x10))
+              (&(this->base).field_0x10,*(undefined4 *)(iVar3 + iVar2 * 8 + 4),&uStack_5c,param_4,
+               param_5);
   }
   return;
 }
@@ -866,28 +870,27 @@ CustomCachingShapePhantom::vf0C
 
 // 00abea80  hkCachingShapePhantom::vf06
 
-void hkCachingShapePhantom::vf06(int *param_1)
+void __thiscall hkCachingShapePhantom::vf06(hkCachingShapePhantom *this,int *param_2)
 
 {
   undefined4 *puVar1;
   int iVar2;
   undefined4 uVar3;
-  int in_ECX;
   int *piVar4;
   int *piVar5;
   int local_50 [4];
   undefined1 local_40;
   int local_20;
   
-  if (*param_1 != 0) {
-    iVar2 = Havok::hk_00aae0e0(param_1);
+  if (*param_2 != 0) {
+    iVar2 = Havok::hk_00aae0e0(param_2);
     if (iVar2 == 0) {
-      if (*(uint *)(in_ECX + 0x134) == (*(uint *)(in_ECX + 0x138) & 0x3fffffff)) {
-        Buffer_GrowDoubleCopy((int *)(in_ECX + 0x130),8);
+      if (*(uint *)&this->field_0x134 == (*(uint *)&this->field_0x138 & 0x3fffffff)) {
+        Buffer_GrowDoubleCopy(&this->field_0x130,8);
       }
-      puVar1 = (undefined4 *)(*(int *)(in_ECX + 0x130) + *(int *)(in_ECX + 0x134) * 8);
-      *(int *)(in_ECX + 0x134) = *(int *)(in_ECX + 0x134) + 1;
-      piVar4 = *(int **)(*(int *)(in_ECX + 8) + 0x68);
+      puVar1 = (undefined4 *)(*(int *)&this->field_0x130 + *(int *)&this->field_0x134 * 8);
+      *(int *)&this->field_0x134 = *(int *)&this->field_0x134 + 1;
+      piVar4 = *(int **)(*(int *)&this->field_0x8 + 0x68);
       piVar5 = local_50;
       for (iVar2 = 0x10; iVar2 != 0; iVar2 = iVar2 + -1) {
         *piVar5 = *piVar4;
@@ -897,11 +900,11 @@ void hkCachingShapePhantom::vf06(int *param_1)
       local_20 = local_50[0] + 0x1b3c;
       local_40 = 0;
       uVar3 = (**(code **)(local_50[0] + 0x994 +
-                          (uint)*(byte *)(*(int *)(*(int *)(in_ECX + 0x10) + 0xc) * 0x20 +
-                                          local_50[0] + 0x194 + *(int *)(*param_1 + 0xc)) * 0x14))
-                        (in_ECX + 0x10,param_1,local_50,0);
+                          (uint)*(byte *)(*(int *)(*(int *)&this->field_0x10 + 0xc) * 0x20 +
+                                          local_50[0] + 0x194 + *(int *)(*param_2 + 0xc)) * 0x14))
+                        (&this->field_0x10,param_2,local_50,0);
       *puVar1 = uVar3;
-      puVar1[1] = param_1;
+      puVar1[1] = param_2;
     }
   }
   return;
@@ -918,17 +921,19 @@ void __thiscall CustomCachingShapePhantom::vf01(CustomCachingShapePhantom *this,
   
   (**(code **)(*param_2 + 4))("CachngPhantm",2,this);
   hkPhantom::vf01(param_2);
-  if (-1 < *(int *)(this + 0x138)) {
+  iVar1 = *(int *)&(this->base).field_0x138;
+  if (-1 < iVar1) {
     (**(code **)(*param_2 + 8))
-              ("AgentPtr",8,*(undefined4 *)(this + 0x130),*(int *)(this + 0x134) * 8,
-               *(int *)(this + 0x138) * 8);
+              ("AgentPtr",8,*(undefined4 *)&(this->base).field_0x130,
+               *(int *)&(this->base).field_0x134 * 8,iVar1 * 8);
   }
   iVar1 = 0;
-  if (0 < *(int *)(this + 0x134)) {
+  if (0 < *(int *)&(this->base).field_0x134) {
     do {
-      (**(code **)(*param_2 + 0xc))("Agent",8,*(undefined4 *)(*(int *)(this + 0x130) + iVar1 * 8));
+      (**(code **)(*param_2 + 0xc))
+                ("Agent",8,*(undefined4 *)(*(int *)&(this->base).field_0x130 + iVar1 * 8));
       iVar1 = iVar1 + 1;
-    } while (iVar1 < *(int *)(this + 0x134));
+    } while (iVar1 < *(int *)&(this->base).field_0x134);
   }
   (**(code **)(*param_2 + 0x18))();
   return;
@@ -938,21 +943,21 @@ void __thiscall CustomCachingShapePhantom::vf01(CustomCachingShapePhantom *this,
 
 // 00abec00  hkCachingShapePhantom::ctor_dtor
 
-void hkCachingShapePhantom::ctor_dtor(undefined4 *param_1)
+void __thiscall hkCachingShapePhantom::ctor_dtor(undefined4 param_1,undefined4 *param_2)
 
 {
-  if (param_1 != (undefined4 *)0x0) {
+  if (param_2 != (undefined4 *)0x0) {
     hkWorldObject::ctor_dtor(1);
-    param_1[0x16] = 0;
-    param_1[0x17] = 0;
-    param_1[0x18] = 0x80000000;
-    param_1[0x19] = 0;
-    param_1[0x1a] = 0;
-    param_1[0x1b] = 0x80000000;
-    *param_1 = vftable;
-    param_1[0x4c] = 0;
-    param_1[0x4d] = 0;
-    param_1[0x4e] = 0x80000000;
+    param_2[0x16] = 0;
+    param_2[0x17] = 0;
+    param_2[0x18] = 0x80000000;
+    param_2[0x19] = 0;
+    param_2[0x1a] = 0;
+    param_2[0x1b] = 0x80000000;
+    *param_2 = vftable;
+    param_2[0x4c] = 0;
+    param_2[0x4d] = 0;
+    param_2[0x4e] = 0x80000000;
   }
   return;
 }
@@ -961,7 +966,7 @@ void hkCachingShapePhantom::ctor_dtor(undefined4 *param_1)
 
 // 00abec50  hkCachingShapePhantom::ctor_dtor
 
-undefined ** hkCachingShapePhantom::ctor_dtor(void)
+undefined ** __thiscall hkCachingShapePhantom::ctor_dtor(void)
 
 {
   hkWorldObject::ctor_dtor(0);
@@ -972,18 +977,18 @@ undefined ** hkCachingShapePhantom::ctor_dtor(void)
 
 // 00abec80  hkCachingShapePhantom::ctor_dtor
 
-void hkCachingShapePhantom::ctor_dtor(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+hkCachingShapePhantom * __thiscall
+hkCachingShapePhantom::ctor_dtor
+          (hkCachingShapePhantom *this,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  undefined4 *in_ECX;
-  
-  hkShapePhantom::ctor_dtor(param_1,param_2);
-  *in_ECX = vftable;
-  in_ECX[0x4c] = 0;
-  in_ECX[0x4d] = 0;
-  in_ECX[0x4e] = 0x80000000;
-  in_ECX[0xb] = param_3;
-  return;
+  hkShapePhantom::ctor_dtor(param_2,param_3);
+  *(undefined ***)this = vftable;
+  *(undefined4 *)&this->field_0x130 = 0;
+  *(undefined4 *)&this->field_0x134 = 0;
+  *(undefined4 *)&this->field_0x138 = 0x80000000;
+  *(undefined4 *)&this->field_0x2c = param_4;
+  return this;
 }
 
 
@@ -1032,29 +1037,29 @@ undefined4 * __thiscall CustomCachingShapePhantom::vf09(CustomCachingShapePhanto
   TlsGetValue(DAT_0195b754);
   puVar2 = (undefined4 *)Alloc_FreeSized(0x140,0x2f);
   *(undefined2 *)(puVar2 + 1) = 0x140;
-  uVar3 = *(undefined4 *)(this + 0x2c);
-  hkShapePhantom::ctor_dtor(*(undefined4 *)(this + 0x10),this + 0x70);
+  uVar3 = *(undefined4 *)&(this->base).field_0x2c;
+  hkShapePhantom::ctor_dtor(*(undefined4 *)&(this->base).field_0x10,&(this->base).field_0x70);
   *puVar2 = hkCachingShapePhantom::vftable;
   puVar2[0x4c] = 0;
   puVar2[0x4d] = 0;
   puVar2[0x4e] = 0x80000000;
   puVar2[0xb] = uVar3;
   uVar1 = puVar2[0x18];
-  if ((int)(uVar1 & 0x3fffffff) < *(int *)(this + 0x5c)) {
+  if ((int)(uVar1 & 0x3fffffff) < *(int *)&(this->base).field_0x5c) {
     if (-1 < (int)uVar1) {
       TlsGetValue(DAT_0195b754);
       Pool_FreeBlock(puVar2[0x16],uVar1 * 4,0x15);
     }
     TlsGetValue(DAT_0195b754);
-    uVar3 = Alloc_FreeSized(*(int *)(this + 0x5c) * 4,0x15);
+    uVar3 = Alloc_FreeSized(*(int *)&(this->base).field_0x5c * 4,0x15);
     puVar2[0x16] = uVar3;
-    puVar2[0x18] = puVar2[0x18] & 0x40000000 | *(uint *)(this + 0x5c);
+    puVar2[0x18] = puVar2[0x18] & 0x40000000 | *(uint *)&(this->base).field_0x5c;
   }
-  iVar5 = *(int *)(this + 0x5c);
+  iVar5 = *(int *)&(this->base).field_0x5c;
   puVar4 = (undefined4 *)puVar2[0x16];
   puVar2[0x17] = iVar5;
   if (0 < iVar5) {
-    iVar6 = *(int *)(this + 0x58) - (int)puVar4;
+    iVar6 = *(int *)&(this->base).field_0x58 - (int)puVar4;
     do {
       *puVar4 = *(undefined4 *)(iVar6 + (int)puVar4);
       puVar4 = puVar4 + 1;
@@ -1062,21 +1067,21 @@ undefined4 * __thiscall CustomCachingShapePhantom::vf09(CustomCachingShapePhanto
     } while (iVar5 != 0);
   }
   uVar1 = puVar2[0x1b];
-  if ((int)(uVar1 & 0x3fffffff) < *(int *)(this + 0x68)) {
+  if ((int)(uVar1 & 0x3fffffff) < *(int *)&(this->base).field_0x68) {
     if (-1 < (int)uVar1) {
       TlsGetValue(DAT_0195b754);
       Pool_FreeBlock(puVar2[0x19],uVar1 * 4,0x15);
     }
     TlsGetValue(DAT_0195b754);
-    uVar3 = Alloc_FreeSized(*(int *)(this + 0x68) * 4,0x15);
+    uVar3 = Alloc_FreeSized(*(int *)&(this->base).field_0x68 * 4,0x15);
     puVar2[0x19] = uVar3;
-    puVar2[0x1b] = puVar2[0x1b] & 0x40000000 | *(uint *)(this + 0x68);
+    puVar2[0x1b] = puVar2[0x1b] & 0x40000000 | *(uint *)&(this->base).field_0x68;
   }
-  iVar5 = *(int *)(this + 0x68);
+  iVar5 = *(int *)&(this->base).field_0x68;
   puVar4 = (undefined4 *)puVar2[0x19];
   puVar2[0x1a] = iVar5;
   if (0 < iVar5) {
-    iVar6 = *(int *)(this + 100) - (int)puVar4;
+    iVar6 = *(int *)&(this->base).field_0x64 - (int)puVar4;
     do {
       *puVar4 = *(undefined4 *)(iVar6 + (int)puVar4);
       puVar4 = puVar4 + 1;
@@ -1096,15 +1101,16 @@ void __thiscall CustomCachingShapePhantom::vf0B(CustomCachingShapePhantom *this)
 {
   int iVar1;
   
-  if (*(int *)(this + 0x134) == 0) {
-    iVar1 = *(int *)(this + 0x138);
+  if (*(int *)&(this->base).field_0x134 == 0) {
+    iVar1 = *(int *)&(this->base).field_0x138;
     if (-1 < iVar1) {
       TlsGetValue(DAT_0195b754);
-      Pool_FreeBlock(*(undefined4 *)(this + 0x130),iVar1 * 8,0x15);
+      Pool_FreeBlock(*(undefined4 *)&(this->base).field_0x130,iVar1 * 8,0x15);
     }
-    *(undefined4 *)(this + 0x130) = 0;
-    *(undefined4 *)(this + 0x134) = 0;
-    *(uint *)(this + 0x138) = *(uint *)(this + 0x138) & 0xc0000000 | 0x80000000;
+    *(undefined4 *)&(this->base).field_0x130 = 0;
+    *(undefined4 *)&(this->base).field_0x134 = 0;
+    *(uint *)&(this->base).field_0x138 =
+         *(uint *)&(this->base).field_0x138 & 0xc0000000 | 0x80000000;
   }
   hkPhantom::vf0B();
   return;
@@ -1214,17 +1220,16 @@ void TlsBuffer_ReleaseReset(void)
 
 // 00abf230  hkCachingShapePhantom::vf00
 
-void hkCachingShapePhantom::vf00(byte param_1)
+hkCachingShapePhantom * __thiscall
+hkCachingShapePhantom::vf00(hkCachingShapePhantom *this,byte param_2)
 
 {
-  int in_ECX;
-  
   hkConstraintOwner::ctor_dtor();
-  if ((param_1 & 1) != 0) {
+  if ((param_2 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 4),0x2f);
+    Pool_FreeBlock(this,*(undefined2 *)&this->field_0x4,0x2f);
   }
-  return;
+  return this;
 }
 
 
@@ -2382,14 +2387,14 @@ undefined4 __thiscall CustomAabbPhantom::vf04(void)
 void __thiscall CustomAabbPhantom::vf05(CustomAabbPhantom *this,undefined4 *param_2)
 
 {
-  *param_2 = *(undefined4 *)(this + 0x70);
-  param_2[1] = *(undefined4 *)(this + 0x74);
-  param_2[2] = *(undefined4 *)(this + 0x78);
-  param_2[3] = *(undefined4 *)(this + 0x7c);
-  param_2[4] = *(undefined4 *)(this + 0x80);
-  param_2[5] = *(undefined4 *)(this + 0x84);
-  param_2[6] = *(undefined4 *)(this + 0x88);
-  param_2[7] = *(undefined4 *)(this + 0x8c);
+  *param_2 = *(undefined4 *)&(this->base).field_0x70;
+  param_2[1] = *(undefined4 *)&(this->base).field_0x74;
+  param_2[2] = *(undefined4 *)&(this->base).field_0x78;
+  param_2[3] = *(undefined4 *)&(this->base).field_0x7c;
+  param_2[4] = *(undefined4 *)&(this->base).field_0x80;
+  param_2[5] = *(undefined4 *)&(this->base).field_0x84;
+  param_2[6] = *(undefined4 *)&(this->base).field_0x88;
+  param_2[7] = *(undefined4 *)&(this->base).field_0x8c;
   return;
 }
 
@@ -2424,19 +2429,21 @@ void __thiscall CustomAabbPhantom::vf07(CustomAabbPhantom *this,undefined1 *para
 
 {
   int iVar1;
-  int *piVar2;
+  int iVar2;
+  int *piVar3;
   
-  iVar1 = 0;
-  if (0 < *(int *)(this + 0x94)) {
-    piVar2 = *(int **)(this + 0x90);
+  iVar1 = *(int *)&(this->base).field_0x94;
+  iVar2 = 0;
+  if (0 < iVar1) {
+    piVar3 = *(int **)&(this->base).field_0x90;
     do {
-      if (*piVar2 == param_3) {
+      if (*piVar3 == param_3) {
         *param_2 = 1;
         return;
       }
-      iVar1 = iVar1 + 1;
-      piVar2 = piVar2 + 1;
-    } while (iVar1 < *(int *)(this + 0x94));
+      iVar2 = iVar2 + 1;
+      piVar3 = piVar3 + 1;
+    } while (iVar2 < iVar1);
   }
   *param_2 = 0;
   return;
@@ -2446,31 +2453,30 @@ void __thiscall CustomAabbPhantom::vf07(CustomAabbPhantom *this,undefined1 *para
 
 // 00ac0b50  hkAabbPhantom::vf08
 
-void hkAabbPhantom::vf08(int param_1)
+void __thiscall hkAabbPhantom::vf08(hkAabbPhantom *this,int param_2)
 
 {
   int iVar1;
   int iVar2;
-  int in_ECX;
   int *piVar3;
   
-  iVar1 = *(int *)(in_ECX + 0x94);
+  iVar1 = *(int *)&this->field_0x94;
   iVar2 = 0;
   if (0 < iVar1) {
-    piVar3 = *(int **)(in_ECX + 0x90);
+    piVar3 = *(int **)&this->field_0x90;
     do {
-      if (*piVar3 == param_1) goto LAB_00ac0b81;
+      if (*piVar3 == param_2) goto LAB_00ac0b81;
       iVar2 = iVar2 + 1;
       piVar3 = piVar3 + 1;
     } while (iVar2 < iVar1);
   }
   iVar2 = -1;
 LAB_00ac0b81:
-  Havok::hk_00aae130(param_1,CONCAT31((int3)((uint)iVar1 >> 8),-1 < iVar2));
+  Havok::hk_00aae130(param_2,CONCAT31((int3)((uint)iVar1 >> 8),-1 < iVar2));
   if (-1 < iVar2) {
-    *(int *)(in_ECX + 0x94) = *(int *)(in_ECX + 0x94) + -1;
-    *(undefined4 *)(*(int *)(in_ECX + 0x90) + iVar2 * 4) =
-         *(undefined4 *)(*(int *)(in_ECX + 0x90) + *(int *)(in_ECX + 0x94) * 4);
+    *(int *)&this->field_0x94 = *(int *)&this->field_0x94 + -1;
+    *(undefined4 *)(*(int *)&this->field_0x90 + iVar2 * 4) =
+         *(undefined4 *)(*(int *)&this->field_0x90 + *(int *)&this->field_0x94 * 4);
   }
   return;
 }
@@ -2744,19 +2750,18 @@ void TthkAabbPhantom::linearCast(int *param_1,float *param_2,undefined4 param_3,
 
 // 00ac1190  hkAabbPhantom::vf06
 
-void hkAabbPhantom::vf06(undefined4 param_1)
+void __thiscall hkAabbPhantom::vf06(hkAabbPhantom *this,undefined4 param_2)
 
 {
   int iVar1;
-  int in_ECX;
   
-  iVar1 = Havok::hk_00aae0e0(param_1);
+  iVar1 = Havok::hk_00aae0e0(param_2);
   if (iVar1 == 0) {
-    if (*(uint *)(in_ECX + 0x94) == (*(uint *)(in_ECX + 0x98) & 0x3fffffff)) {
-      Buffer_GrowDoubleCopy((int *)(in_ECX + 0x90),4);
+    if (*(uint *)&this->field_0x94 == (*(uint *)&this->field_0x98 & 0x3fffffff)) {
+      Buffer_GrowDoubleCopy(&this->field_0x90,4);
     }
-    *(undefined4 *)(*(int *)(in_ECX + 0x90) + *(int *)(in_ECX + 0x94) * 4) = param_1;
-    *(int *)(in_ECX + 0x94) = *(int *)(in_ECX + 0x94) + 1;
+    *(undefined4 *)(*(int *)&this->field_0x90 + *(int *)&this->field_0x94 * 4) = param_2;
+    *(int *)&this->field_0x94 = *(int *)&this->field_0x94 + 1;
   }
   return;
 }
@@ -2768,12 +2773,15 @@ void hkAabbPhantom::vf06(undefined4 param_1)
 void __thiscall CustomAabbPhantom::vf01(CustomAabbPhantom *this,int *param_2)
 
 {
+  int iVar1;
+  
   (**(code **)(*param_2 + 4))("AabbPhantom",2,this);
   hkPhantom::vf01(param_2);
-  if (-1 < *(int *)(this + 0x98)) {
+  iVar1 = *(int *)&(this->base).field_0x98;
+  if (-1 < iVar1) {
     (**(code **)(*param_2 + 8))
-              ("OvrlpCollPtr",8,*(undefined4 *)(this + 0x90),*(int *)(this + 0x94) * 4,
-               *(int *)(this + 0x98) * 4);
+              ("OvrlpCollPtr",8,*(undefined4 *)&(this->base).field_0x90,
+               *(int *)&(this->base).field_0x94 * 4,iVar1 * 4);
   }
   (**(code **)(*param_2 + 0x18))();
   return;
@@ -2783,21 +2791,21 @@ void __thiscall CustomAabbPhantom::vf01(CustomAabbPhantom *this,int *param_2)
 
 // 00ac1250  hkAabbPhantom::ctor_dtor
 
-void hkAabbPhantom::ctor_dtor(undefined4 *param_1)
+void __thiscall hkAabbPhantom::ctor_dtor(undefined4 param_1,undefined4 *param_2)
 
 {
-  if (param_1 != (undefined4 *)0x0) {
+  if (param_2 != (undefined4 *)0x0) {
     hkWorldObject::ctor_dtor(1);
-    param_1[0x16] = 0;
-    param_1[0x17] = 0;
-    param_1[0x18] = 0x80000000;
-    param_1[0x19] = 0;
-    param_1[0x1a] = 0;
-    param_1[0x1b] = 0x80000000;
-    *param_1 = vftable;
-    param_1[0x24] = 0;
-    param_1[0x25] = 0;
-    param_1[0x26] = 0x80000000;
+    param_2[0x16] = 0;
+    param_2[0x17] = 0;
+    param_2[0x18] = 0x80000000;
+    param_2[0x19] = 0;
+    param_2[0x1a] = 0;
+    param_2[0x1b] = 0x80000000;
+    *param_2 = vftable;
+    param_2[0x24] = 0;
+    param_2[0x25] = 0;
+    param_2[0x26] = 0x80000000;
   }
   return;
 }
@@ -2806,7 +2814,7 @@ void hkAabbPhantom::ctor_dtor(undefined4 *param_1)
 
 // 00ac12a0  hkAabbPhantom::ctor_dtor
 
-undefined ** hkAabbPhantom::ctor_dtor(void)
+undefined ** __thiscall hkAabbPhantom::ctor_dtor(void)
 
 {
   hkWorldObject::ctor_dtor(0);
@@ -2817,50 +2825,48 @@ undefined ** hkAabbPhantom::ctor_dtor(void)
 
 // 00ac12d0  hkAabbPhantom::ctor_dtor
 
-void hkAabbPhantom::ctor_dtor(undefined4 *param_1,undefined4 param_2)
+hkAabbPhantom * __thiscall
+hkAabbPhantom::ctor_dtor(hkAabbPhantom *this,undefined4 *param_2,undefined4 param_3)
 
 {
-  undefined4 *in_ECX;
-  
   hkWorldObject::ctor_dtor(0,2);
-  in_ECX[0x16] = 0;
-  in_ECX[0x17] = 0;
-  in_ECX[0x18] = 0x80000000;
-  in_ECX[0x19] = 0;
-  in_ECX[0x1a] = 0;
-  in_ECX[0x1b] = 0x80000000;
-  *(undefined1 *)(in_ECX + 8) = 0xf0;
-  *in_ECX = vftable;
-  in_ECX[0x24] = 0;
-  in_ECX[0x25] = 0;
-  in_ECX[0x26] = 0x80000000;
-  in_ECX[0x1c] = *param_1;
-  in_ECX[0x1d] = param_1[1];
-  in_ECX[0x1e] = param_1[2];
-  in_ECX[0x1f] = param_1[3];
-  in_ECX[0x20] = param_1[4];
-  in_ECX[0x21] = param_1[5];
-  in_ECX[0x22] = param_1[6];
-  in_ECX[0x23] = param_1[7];
-  in_ECX[0xb] = param_2;
-  return;
+  *(undefined4 *)&this->field_0x58 = 0;
+  *(undefined4 *)&this->field_0x5c = 0;
+  *(undefined4 *)&this->field_0x60 = 0x80000000;
+  *(undefined4 *)&this->field_0x64 = 0;
+  *(undefined4 *)&this->field_0x68 = 0;
+  *(undefined4 *)&this->field_0x6c = 0x80000000;
+  this->field_0x20 = 0xf0;
+  *(undefined ***)this = vftable;
+  *(undefined4 *)&this->field_0x90 = 0;
+  *(undefined4 *)&this->field_0x94 = 0;
+  *(undefined4 *)&this->field_0x98 = 0x80000000;
+  *(undefined4 *)&this->field_0x70 = *param_2;
+  *(undefined4 *)&this->field_0x74 = param_2[1];
+  *(undefined4 *)&this->field_0x78 = param_2[2];
+  *(undefined4 *)&this->field_0x7c = param_2[3];
+  *(undefined4 *)&this->field_0x80 = param_2[4];
+  *(undefined4 *)&this->field_0x84 = param_2[5];
+  *(undefined4 *)&this->field_0x88 = param_2[6];
+  *(undefined4 *)&this->field_0x8c = param_2[7];
+  *(undefined4 *)&this->field_0x2c = param_3;
+  return this;
 }
 
 
 
 // 00ac1370  hkAabbPhantom::ctor_dtor
 
-void hkAabbPhantom::ctor_dtor(void)
+void __thiscall hkAabbPhantom::ctor_dtor(hkAabbPhantom *this)
 
 {
   int iVar1;
-  undefined4 *in_ECX;
   
-  *in_ECX = vftable;
-  iVar1 = in_ECX[0x26];
+  *(undefined ***)this = vftable;
+  iVar1 = *(int *)&this->field_0x98;
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
-    Pool_FreeBlock(in_ECX[0x24],iVar1 * 4,0x15);
+    Pool_FreeBlock(*(undefined4 *)&this->field_0x90,iVar1 * 4,0x15);
   }
   hkPhantom::ctor_dtor();
   return;
@@ -2874,62 +2880,66 @@ int __thiscall CustomAabbPhantom::vf09(CustomAabbPhantom *this)
 
 {
   uint uVar1;
-  int iVar2;
-  undefined4 uVar3;
-  undefined4 *puVar4;
-  int iVar5;
+  hkAabbPhantom *phVar2;
+  int iVar3;
+  undefined4 uVar4;
+  undefined4 *puVar5;
   int iVar6;
+  int iVar7;
   
   TlsGetValue(DAT_0195b754);
-  iVar2 = Alloc_FreeSized(0xa0,0x2f);
-  *(undefined2 *)(iVar2 + 4) = 0xa0;
-  iVar2 = hkAabbPhantom::ctor_dtor(this + 0x70,*(undefined4 *)(this + 0x2c));
-  uVar1 = *(uint *)(iVar2 + 0x60);
-  if ((int)(uVar1 & 0x3fffffff) < *(int *)(this + 0x5c)) {
+  phVar2 = (hkAabbPhantom *)Alloc_FreeSized(0xa0,0x2f);
+  *(undefined2 *)&phVar2->field_0x4 = 0xa0;
+  iVar3 = hkAabbPhantom::ctor_dtor
+                    (phVar2,&(this->base).field_0x70,*(undefined4 *)&(this->base).field_0x2c);
+  uVar1 = *(uint *)(iVar3 + 0x60);
+  if ((int)(uVar1 & 0x3fffffff) < *(int *)&(this->base).field_0x5c) {
     if (-1 < (int)uVar1) {
       TlsGetValue(DAT_0195b754);
-      Pool_FreeBlock(*(undefined4 *)(iVar2 + 0x58),uVar1 * 4,0x15);
+      Pool_FreeBlock(*(undefined4 *)(iVar3 + 0x58),uVar1 * 4,0x15);
     }
     TlsGetValue(DAT_0195b754);
-    uVar3 = Alloc_FreeSized(*(int *)(this + 0x5c) * 4,0x15);
-    *(undefined4 *)(iVar2 + 0x58) = uVar3;
-    *(uint *)(iVar2 + 0x60) = *(uint *)(iVar2 + 0x60) & 0x40000000 | *(uint *)(this + 0x5c);
+    uVar4 = Alloc_FreeSized(*(int *)&(this->base).field_0x5c * 4,0x15);
+    *(undefined4 *)(iVar3 + 0x58) = uVar4;
+    *(uint *)(iVar3 + 0x60) =
+         *(uint *)(iVar3 + 0x60) & 0x40000000 | *(uint *)&(this->base).field_0x5c;
   }
-  iVar5 = *(int *)(this + 0x5c);
-  puVar4 = *(undefined4 **)(iVar2 + 0x58);
-  *(int *)(iVar2 + 0x5c) = iVar5;
-  if (0 < iVar5) {
-    iVar6 = *(int *)(this + 0x58) - (int)puVar4;
+  iVar6 = *(int *)&(this->base).field_0x5c;
+  puVar5 = *(undefined4 **)(iVar3 + 0x58);
+  *(int *)(iVar3 + 0x5c) = iVar6;
+  if (0 < iVar6) {
+    iVar7 = *(int *)&(this->base).field_0x58 - (int)puVar5;
     do {
-      *puVar4 = *(undefined4 *)(iVar6 + (int)puVar4);
-      puVar4 = puVar4 + 1;
-      iVar5 = iVar5 + -1;
-    } while (iVar5 != 0);
+      *puVar5 = *(undefined4 *)(iVar7 + (int)puVar5);
+      puVar5 = puVar5 + 1;
+      iVar6 = iVar6 + -1;
+    } while (iVar6 != 0);
   }
-  uVar1 = *(uint *)(iVar2 + 0x6c);
-  if ((int)(uVar1 & 0x3fffffff) < *(int *)(this + 0x68)) {
+  uVar1 = *(uint *)(iVar3 + 0x6c);
+  if ((int)(uVar1 & 0x3fffffff) < *(int *)&(this->base).field_0x68) {
     if (-1 < (int)uVar1) {
       TlsGetValue(DAT_0195b754);
-      Pool_FreeBlock(*(undefined4 *)(iVar2 + 100),uVar1 * 4,0x15);
+      Pool_FreeBlock(*(undefined4 *)(iVar3 + 100),uVar1 * 4,0x15);
     }
     TlsGetValue(DAT_0195b754);
-    uVar3 = Alloc_FreeSized(*(int *)(this + 0x68) * 4,0x15);
-    *(undefined4 *)(iVar2 + 100) = uVar3;
-    *(uint *)(iVar2 + 0x6c) = *(uint *)(iVar2 + 0x6c) & 0x40000000 | *(uint *)(this + 0x68);
+    uVar4 = Alloc_FreeSized(*(int *)&(this->base).field_0x68 * 4,0x15);
+    *(undefined4 *)(iVar3 + 100) = uVar4;
+    *(uint *)(iVar3 + 0x6c) =
+         *(uint *)(iVar3 + 0x6c) & 0x40000000 | *(uint *)&(this->base).field_0x68;
   }
-  iVar5 = *(int *)(this + 0x68);
-  puVar4 = *(undefined4 **)(iVar2 + 100);
-  *(int *)(iVar2 + 0x68) = iVar5;
-  if (0 < iVar5) {
-    iVar6 = *(int *)(this + 100) - (int)puVar4;
+  iVar6 = *(int *)&(this->base).field_0x68;
+  puVar5 = *(undefined4 **)(iVar3 + 100);
+  *(int *)(iVar3 + 0x68) = iVar6;
+  if (0 < iVar6) {
+    iVar7 = *(int *)&(this->base).field_0x64 - (int)puVar5;
     do {
-      *puVar4 = *(undefined4 *)(iVar6 + (int)puVar4);
-      puVar4 = puVar4 + 1;
-      iVar5 = iVar5 + -1;
-    } while (iVar5 != 0);
+      *puVar5 = *(undefined4 *)(iVar7 + (int)puVar5);
+      puVar5 = puVar5 + 1;
+      iVar6 = iVar6 + -1;
+    } while (iVar6 != 0);
   }
   Vec_ResizeCopy16(this);
-  return iVar2;
+  return iVar3;
 }
 
 
@@ -2941,15 +2951,15 @@ void __thiscall CustomAabbPhantom::vf0B(CustomAabbPhantom *this)
 {
   int iVar1;
   
-  if (*(int *)(this + 0x94) == 0) {
-    iVar1 = *(int *)(this + 0x98);
+  if (*(int *)&(this->base).field_0x94 == 0) {
+    iVar1 = *(int *)&(this->base).field_0x98;
     if (-1 < iVar1) {
       TlsGetValue(DAT_0195b754);
-      Pool_FreeBlock(*(undefined4 *)(this + 0x90),iVar1 * 4,0x15);
+      Pool_FreeBlock(*(undefined4 *)&(this->base).field_0x90,iVar1 * 4,0x15);
     }
-    *(undefined4 *)(this + 0x90) = 0;
-    *(undefined4 *)(this + 0x94) = 0;
-    *(uint *)(this + 0x98) = *(uint *)(this + 0x98) & 0xc0000000 | 0x80000000;
+    *(undefined4 *)&(this->base).field_0x90 = 0;
+    *(undefined4 *)&(this->base).field_0x94 = 0;
+    *(uint *)&(this->base).field_0x98 = *(uint *)&(this->base).field_0x98 & 0xc0000000 | 0x80000000;
   }
   hkPhantom::vf0B();
   return;
@@ -3003,24 +3013,23 @@ void Array_FreeAndResetDwords(void)
 
 // 00ac1790  hkAabbPhantom::vf00
 
-void hkAabbPhantom::vf00(byte param_1)
+hkAabbPhantom * __thiscall hkAabbPhantom::vf00(hkAabbPhantom *this,byte param_2)
 
 {
   int iVar1;
-  undefined4 *in_ECX;
   
-  *in_ECX = vftable;
-  iVar1 = in_ECX[0x26];
+  *(undefined ***)this = vftable;
+  iVar1 = *(int *)&this->field_0x98;
   if (-1 < iVar1) {
     TlsGetValue(DAT_0195b754);
-    Pool_FreeBlock(in_ECX[0x24],iVar1 * 4,0x15);
+    Pool_FreeBlock(*(undefined4 *)&this->field_0x90,iVar1 * 4,0x15);
   }
   hkPhantom::ctor_dtor();
-  if ((param_1 & 1) != 0) {
+  if ((param_2 & 1) != 0) {
     TlsGetValue(DAT_0195b754);
-    Pool_FreeBlock(in_ECX,*(undefined2 *)(in_ECX + 1),0x2f);
+    Pool_FreeBlock(this,*(undefined2 *)&this->field_0x4,0x2f);
   }
-  return;
+  return this;
 }
 
 
@@ -14574,19 +14583,21 @@ void hkBroadPhaseBorder::vf00(int param_1)
 
 // 00ad2600  hkPhantomOverlapListener::ctor_dtor
 
-void hkPhantomOverlapListener::ctor_dtor(undefined4 param_1,undefined4 param_2)
+hkPhantomOverlapListener * __thiscall
+hkPhantomOverlapListener::ctor_dtor
+          (hkPhantomOverlapListener *this,undefined4 param_2,undefined4 param_3)
 
 {
-  undefined4 *puVar1;
-  undefined4 *puVar2;
+  undefined1 *puVar1;
+  undefined1 *puVar2;
   undefined4 uVar3;
   undefined4 uVar4;
   undefined4 uVar5;
   undefined4 uVar6;
   undefined4 uVar7;
   undefined4 uVar8;
-  int iVar9;
-  undefined4 *in_ECX;
+  hkAabbPhantom *phVar9;
+  int iVar10;
   undefined4 local_30;
   undefined4 local_2c;
   undefined4 local_28;
@@ -14596,27 +14607,27 @@ void hkPhantomOverlapListener::ctor_dtor(undefined4 param_1,undefined4 param_2)
   undefined4 local_18;
   undefined4 local_14;
   
-  puVar1 = in_ECX + 2;
-  *(undefined2 *)((int)in_ECX + 6) = 1;
-  *puVar1 = hkWorldDeletionListener::vftable;
-  in_ECX[3] = vftable;
-  puVar2 = in_ECX + 3;
-  *in_ECX = hkBroadPhaseBorder::vftable;
-  *puVar1 = hkBroadPhaseBorder::vftable;
-  *puVar2 = hkBroadPhaseBorder::vftable;
-  in_ECX[4] = param_1;
-  in_ECX[0xb] = param_2;
-  if (*(short *)(in_ECX + 1) != 0) {
-    *(short *)((int)in_ECX + 6) = *(short *)((int)in_ECX + 6) + 1;
+  puVar1 = &this->field_0x8;
+  *(undefined2 *)&this->field_0x6 = 1;
+  *(undefined ***)puVar1 = hkWorldDeletionListener::vftable;
+  *(undefined ***)&this->field_0xc = vftable;
+  puVar2 = &this->field_0xc;
+  *(undefined ***)this = hkBroadPhaseBorder::vftable;
+  *(undefined ***)puVar1 = hkBroadPhaseBorder::vftable;
+  *(undefined ***)puVar2 = hkBroadPhaseBorder::vftable;
+  *(undefined4 *)&this->field_0x10 = param_2;
+  *(undefined4 *)&this->field_0x2c = param_3;
+  if (*(short *)&this->field_0x4 != 0) {
+    *(short *)&this->field_0x6 = *(short *)&this->field_0x6 + 1;
   }
   Havok::hk_00aa5cf0(puVar1);
-  iVar9 = in_ECX[4];
-  uVar3 = *(undefined4 *)(iVar9 + 0x2e0);
-  uVar4 = *(undefined4 *)(iVar9 + 0x2e4);
-  uVar5 = *(undefined4 *)(iVar9 + 0x2e8);
-  uVar6 = *(undefined4 *)(iVar9 + 0x2f0);
-  uVar7 = *(undefined4 *)(iVar9 + 0x2f4);
-  uVar8 = *(undefined4 *)(iVar9 + 0x2f8);
+  iVar10 = *(int *)&this->field_0x10;
+  uVar3 = *(undefined4 *)(iVar10 + 0x2e0);
+  uVar4 = *(undefined4 *)(iVar10 + 0x2e4);
+  uVar5 = *(undefined4 *)(iVar10 + 0x2e8);
+  uVar6 = *(undefined4 *)(iVar10 + 0x2f0);
+  uVar7 = *(undefined4 *)(iVar10 + 0x2f4);
+  uVar8 = *(undefined4 *)(iVar10 + 0x2f8);
   local_24 = 0;
   local_14 = 0;
   local_30 = uVar6;
@@ -14626,13 +14637,13 @@ void hkPhantomOverlapListener::ctor_dtor(undefined4 param_1,undefined4 param_2)
   local_1c = uVar7;
   local_18 = uVar8;
   TlsGetValue(DAT_0195b754);
-  iVar9 = Alloc_FreeSized(0xa0,0x2f);
-  *(undefined2 *)(iVar9 + 4) = 0xa0;
-  iVar9 = hkAabbPhantom::ctor_dtor(&local_30,0);
-  *(undefined1 *)(iVar9 + 0x28) = 3;
+  phVar9 = (hkAabbPhantom *)Alloc_FreeSized(0xa0,0x2f);
+  *(undefined2 *)&phVar9->field_0x4 = 0xa0;
+  iVar10 = hkAabbPhantom::ctor_dtor(phVar9,&local_30,0);
+  *(undefined1 *)(iVar10 + 0x28) = 3;
   ::Vec_PushBackDword(puVar2);
-  in_ECX[5] = iVar9;
-  Obj_RegisterChild(iVar9);
+  *(int *)&this->field_0x14 = iVar10;
+  Obj_RegisterChild(iVar10);
   local_24 = 0;
   local_14 = 0;
   local_30 = uVar3;
@@ -14642,13 +14653,13 @@ void hkPhantomOverlapListener::ctor_dtor(undefined4 param_1,undefined4 param_2)
   local_1c = uVar7;
   local_18 = uVar8;
   TlsGetValue(DAT_0195b754);
-  iVar9 = Alloc_FreeSized(0xa0,0x2f);
-  *(undefined2 *)(iVar9 + 4) = 0xa0;
-  iVar9 = hkAabbPhantom::ctor_dtor(&local_30,0);
-  *(undefined1 *)(iVar9 + 0x28) = 3;
+  phVar9 = (hkAabbPhantom *)Alloc_FreeSized(0xa0,0x2f);
+  *(undefined2 *)&phVar9->field_0x4 = 0xa0;
+  iVar10 = hkAabbPhantom::ctor_dtor(phVar9,&local_30,0);
+  *(undefined1 *)(iVar10 + 0x28) = 3;
   ::Vec_PushBackDword(puVar2);
-  in_ECX[6] = iVar9;
-  Obj_RegisterChild(iVar9);
+  *(int *)&this->field_0x18 = iVar10;
+  Obj_RegisterChild(iVar10);
   local_24 = 0;
   local_14 = 0;
   local_30 = uVar3;
@@ -14658,13 +14669,13 @@ void hkPhantomOverlapListener::ctor_dtor(undefined4 param_1,undefined4 param_2)
   local_1c = uVar7;
   local_18 = uVar8;
   TlsGetValue(DAT_0195b754);
-  iVar9 = Alloc_FreeSized(0xa0,0x2f);
-  *(undefined2 *)(iVar9 + 4) = 0xa0;
-  iVar9 = hkAabbPhantom::ctor_dtor(&local_30,0);
-  *(undefined1 *)(iVar9 + 0x28) = 3;
+  phVar9 = (hkAabbPhantom *)Alloc_FreeSized(0xa0,0x2f);
+  *(undefined2 *)&phVar9->field_0x4 = 0xa0;
+  iVar10 = hkAabbPhantom::ctor_dtor(phVar9,&local_30,0);
+  *(undefined1 *)(iVar10 + 0x28) = 3;
   ::Vec_PushBackDword(puVar2);
-  in_ECX[7] = iVar9;
-  Obj_RegisterChild(iVar9);
+  *(int *)&this->field_0x1c = iVar10;
+  Obj_RegisterChild(iVar10);
   local_24 = 0;
   local_14 = 0;
   local_30 = uVar3;
@@ -14674,13 +14685,13 @@ void hkPhantomOverlapListener::ctor_dtor(undefined4 param_1,undefined4 param_2)
   local_1c = uVar4;
   local_18 = uVar8;
   TlsGetValue(DAT_0195b754);
-  iVar9 = Alloc_FreeSized(0xa0,0x2f);
-  *(undefined2 *)(iVar9 + 4) = 0xa0;
-  iVar9 = hkAabbPhantom::ctor_dtor(&local_30,0);
-  *(undefined1 *)(iVar9 + 0x28) = 3;
+  phVar9 = (hkAabbPhantom *)Alloc_FreeSized(0xa0,0x2f);
+  *(undefined2 *)&phVar9->field_0x4 = 0xa0;
+  iVar10 = hkAabbPhantom::ctor_dtor(phVar9,&local_30,0);
+  *(undefined1 *)(iVar10 + 0x28) = 3;
   ::Vec_PushBackDword(puVar2);
-  in_ECX[8] = iVar9;
-  Obj_RegisterChild(iVar9);
+  *(int *)&this->field_0x20 = iVar10;
+  Obj_RegisterChild(iVar10);
   local_24 = 0;
   local_14 = 0;
   local_30 = uVar3;
@@ -14690,13 +14701,13 @@ void hkPhantomOverlapListener::ctor_dtor(undefined4 param_1,undefined4 param_2)
   local_1c = uVar7;
   local_18 = uVar8;
   TlsGetValue(DAT_0195b754);
-  iVar9 = Alloc_FreeSized(0xa0,0x2f);
-  *(undefined2 *)(iVar9 + 4) = 0xa0;
-  iVar9 = hkAabbPhantom::ctor_dtor(&local_30,0);
-  *(undefined1 *)(iVar9 + 0x28) = 3;
+  phVar9 = (hkAabbPhantom *)Alloc_FreeSized(0xa0,0x2f);
+  *(undefined2 *)&phVar9->field_0x4 = 0xa0;
+  iVar10 = hkAabbPhantom::ctor_dtor(phVar9,&local_30,0);
+  *(undefined1 *)(iVar10 + 0x28) = 3;
   ::Vec_PushBackDword(puVar2);
-  in_ECX[9] = iVar9;
-  Obj_RegisterChild(iVar9);
+  *(int *)&this->field_0x24 = iVar10;
+  Obj_RegisterChild(iVar10);
   local_24 = 0;
   local_14 = 0;
   local_30 = uVar3;
@@ -14706,14 +14717,14 @@ void hkPhantomOverlapListener::ctor_dtor(undefined4 param_1,undefined4 param_2)
   local_1c = uVar7;
   local_18 = uVar5;
   TlsGetValue(DAT_0195b754);
-  iVar9 = Alloc_FreeSized(0xa0,0x2f);
-  *(undefined2 *)(iVar9 + 4) = 0xa0;
-  iVar9 = hkAabbPhantom::ctor_dtor(&local_30,0);
-  *(undefined1 *)(iVar9 + 0x28) = 3;
+  phVar9 = (hkAabbPhantom *)Alloc_FreeSized(0xa0,0x2f);
+  *(undefined2 *)&phVar9->field_0x4 = 0xa0;
+  iVar10 = hkAabbPhantom::ctor_dtor(phVar9,&local_30,0);
+  *(undefined1 *)(iVar10 + 0x28) = 3;
   ::Vec_PushBackDword(puVar2);
-  in_ECX[10] = iVar9;
-  Obj_RegisterChild(iVar9);
-  return;
+  *(int *)&this->field_0x28 = iVar10;
+  Obj_RegisterChild(iVar10);
+  return this;
 }
 
 

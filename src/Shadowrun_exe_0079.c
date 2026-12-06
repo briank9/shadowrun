@@ -3890,7 +3890,9 @@ void Unwind_00e60b60(void)
 void Unwind_00e60b90(void)
 
 {
-  Havok::BaseRayCaster::ctor_dtor();
+  int unaff_EBP;
+  
+  Havok::BaseRayCaster::ctor_dtor((BaseRayCaster *)(unaff_EBP + -0x1b0));
   return;
 }
 
@@ -3901,7 +3903,9 @@ void Unwind_00e60b90(void)
 void Unwind_00e60b9b(void)
 
 {
-  Havok::BaseRayCaster::ctor_dtor();
+  int unaff_EBP;
+  
+  Havok::BaseRayCaster::ctor_dtor((BaseRayCaster *)(unaff_EBP + -0xe0));
   return;
 }
 
@@ -4340,7 +4344,9 @@ void Unwind_00e60ff0(void)
 void Unwind_00e61020(void)
 
 {
-  Havok::BaseRayCaster::ctor_dtor();
+  int unaff_EBP;
+  
+  Havok::BaseRayCaster::ctor_dtor((BaseRayCaster *)(unaff_EBP + -0xe0));
   return;
 }
 
@@ -5708,7 +5714,9 @@ void Unwind_00e61c1b(void)
 void Unwind_00e61c40(void)
 
 {
-  Havok::BaseRayCaster::ctor_dtor();
+  int unaff_EBP;
+  
+  Havok::BaseRayCaster::ctor_dtor((BaseRayCaster *)(unaff_EBP + -0xe0));
   return;
 }
 
@@ -5730,7 +5738,9 @@ void Unwind_00e61c70(void)
 void Unwind_00e61c7b(void)
 
 {
-  Havok::BaseRayCaster::ctor_dtor();
+  int unaff_EBP;
+  
+  Havok::BaseRayCaster::ctor_dtor((BaseRayCaster *)(unaff_EBP + -0x1b0));
   return;
 }
 
@@ -5741,7 +5751,9 @@ void Unwind_00e61c7b(void)
 void Unwind_00e61c86(void)
 
 {
-  Havok::BaseRayCaster::ctor_dtor();
+  int unaff_EBP;
+  
+  Havok::BaseRayCaster::ctor_dtor((BaseRayCaster *)(unaff_EBP + -0xe0));
   return;
 }
 
@@ -6128,7 +6140,9 @@ void Unwind_00e61f96(void)
 void Unwind_00e61fa1(void)
 
 {
-  Havok::BaseRayCaster::ctor_dtor();
+  int unaff_EBP;
+  
+  Havok::BaseRayCaster::ctor_dtor((BaseRayCaster *)(unaff_EBP + -0xe0));
   return;
 }
 
