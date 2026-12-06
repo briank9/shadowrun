@@ -1,0 +1,3 @@
+0049b050	24.0	294	32	/O2 /Gy /EHsc /arch:SSE2 (also ltcg.py)	handle-entry stack spill+reload not reproduced; (raw>>32)==(u64)h gives xor edx/xor edi+cmp pair, copy-ctor struct gives lea; local stays in regs except with volatile hack
+004a8700	96.9	205	17	/Od /EHsc	/Od module (0x4a3xxx-0x4abxxx); new X(g) with local p; frame 0x10 short (4 unused temps before the ?: temp); /EHa,/EHs,/Ob1,/GR-, base-ptr return, struct arg, dtor/delete variants tried
+004a87f0	96.9	110	6	/Od /EHsc	same factory shape as 004a8700; frame 0x10 short; /Z7, /Ge, /Gs0 tried (/Zi,/ZI cannot build: pdb error in VM)

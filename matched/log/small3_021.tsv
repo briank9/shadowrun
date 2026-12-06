@@ -1,0 +1,20 @@
+005c45f0	100.0	13	1	default	__stdcall-like member, global store
+005c4660	80.0	71	10	default	ecx/eax swap: original loads field into ecx, pointer into eax; 4 variants tried
+005c4670	80.0	71	2	default	same register swap as vf97
+005d1a90	100.0	4	1	default	two field stores, thiscall
+0062eb10	100.0	2	1	default	stdcall wrapper pushes const bits, calls Bitstream_WriteBits (0x65d700) (batch-timed)
+0062eb20	100.0	2	1	default	stdcall wrapper pushes const bits, calls Bitstream_WriteBits (0x65d700) (batch-timed)
+0062eb30	100.0	2	1	default	stdcall wrapper pushes const bits, calls Bitstream_WriteBits (0x65d700) (batch-timed)
+0062eb40	100.0	2	1	default	stdcall wrapper pushes const bits, calls Bitstream_WriteBits (0x65d700) (batch-timed)
+0062eb50	100.0	2	1	default	stdcall wrapper pushes const bits, calls Bitstream_WriteBits (0x65d700) (batch-timed)
+0062eb60	100.0	2	1	default	stdcall wrapper pushes const bits, calls Bitstream_WriteBits (0x65d700) (batch-timed)
+0062eb70	100.0	2	1	default	stdcall wrapper pushes const bits, calls Bitstream_WriteBits (0x65d700) (batch-timed)
+0062ebb0	100.0	2	1	default	stdcall wrapper pushes const bits, calls Bitstream_WriteBits (0x65d700) (batch-timed)
+0062ebd0	100.0	2	1	default	stdcall wrapper pushes const bits, calls Bitstream_WriteBits (0x65d700) (batch-timed)
+0062ebf0	100.0	2	1	default	stdcall wrapper pushes const bits, calls Bitstream_WriteBits (0x65d700) (batch-timed)
+0062ecf0	100.0	2	1	default	stdcall wrapper pushes const bits, calls Bitstream_WriteBits64 (0x65d800) (batch-timed)
+0062ed00	100.0	2	1	default	stdcall wrapper pushes const bits, calls Bitstream_WriteBits64 (0x65d800) (batch-timed)
+00633cf0	100.0	2	1	default	thiscall shr/not/and
+0063aca0	100.0	2	1	default	thiscall, calls stdcall KeyPairs_Register(x,1)
+005f7800	100.0	2	1	default	if-differs store, thiscall 1 arg
+005f7810	100.0	2	1	default	same as vf03 with 2 args (ret 8, second unused)

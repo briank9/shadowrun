@@ -1,0 +1,20 @@
+00659530	100.0	11	1		MATCH member fn store byte
+0065ee50	100.0	36	1		MATCH member fn, if-differs store
+0065ff60	0.0	36	9	/O2 /Od /O1 /Os /Ot	empty loop removed by all -O flags; /Od uses stack counter
+0068cdc0	100.0	9	1		MATCH member store dword at 0x718
+0068ce40	100.0	3	1		MATCH member store byte at 0x12dc
+00711e70	100.0	14	1		MATCH extern cdecl call (0,0x37)
+00731870	100.0	15	1		MATCH ptr chase null check
+00750610	100.0	8	2		MATCH vtable slot setter (vptr + 0x2bc pad)
+00750620	100.0	0	1		MATCH vtable slot setter
+00750630	100.0	0	1		MATCH vtable slot setter
+00770150	100.0	12	1		MATCH nested pointer byte read
+007701a0	100.0	0	1		MATCH nested pointer byte read
+0077c820	100.0	0	1		MATCH vtable byte setter (vptr + pad 0x21c)
+007976b0	100.0	8	1		MATCH byte store at 0x90
+007976c0	100.0	3	1		MATCH byte store at 0x91
+007976d0	100.0	3	1		MATCH dword store at 0x17c
+007976e0	100.0	3	1		MATCH dword store at 0x180
+007976f0	100.0	3	1		MATCH dword store at 0x184
+00797700	100.0	3	1		MATCH dword store at 0x188
+007ab1a0	100.0	4	1		MATCH stdcall byte read at 0x9c9 (ret 4)

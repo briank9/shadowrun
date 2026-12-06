@@ -1,0 +1,18 @@
+0042e9e0	100.0	1	1	default	MATCH int __stdcall, stores 0 to global, ret 8
+00449e04	58.8	1	1	default	EH funclet: reads locals via ebp, not standalone-expressible
+0044eba0	100.0	1	1	default	MATCH int __stdcall (no ecx use; not a method)
+0045cbf0	100.0	1	1	default	MATCH thiscall virtual slot 8 result passed to stdcall; method with ret 0
+0046f3b0	100.0	1	1	default	MATCH member call on sub-object at +4, returns this
+004a1430	100.0	2	2	default	MATCH; `if (cur >= 0) return items[cur]; return 0;` gives the jl layout
+004af800	100.0	1	1	default	MATCH; `if (f64 != 0) return f64->f34;` layout
+004b24c0	100.0	1	1	default	MATCH thiscall 1 arg, tail call to sub-object method
+004c9de0	100.0	1	1	default	MATCH PushFront thiscall, ret 4
+004e5600	100.0	1	1	default	MATCH int __stdcall, stores -1
+004f5e40	100.0	2	2	default	MATCH cdecl (plain ret), global array indexed with (&g)[i]; __stdcall was wrong
+0051d8e0	100.0	3	3	default	MATCH thiscall fn-pointer typedef (this,8,1) keeps ecx=this, call via edx
+0051da40	100.0	3	3	default	MATCH same pattern as 0051d8e0 with (this,4,0)
+0052a660	100.0	1	1	default	MATCH thiscall ret 4, field copy at +0x80
+005311f0	100.0	1	1	default	MATCH thiscall, stdcall-style virtual call with obj as arg
+00531480	53.3	7	7	default	tail jmp via vtable slot 2: original stores eax to [esp+4] before loading edx; no source form tried reproduced that store
+00551420	100.0	2	2	default	MATCH thiscall ret 4 (needs an unused int param), two field copies
+00520053	0.0	1	1	default	address is mid-instruction (misaligned decode), no function starts here

@@ -1,0 +1,20 @@
+007ab1b0	100.0	32	1	default	stdcall byte load at +0x9ca
+007ade90	100.0	0	1	default	bool = !Table_IsEntryActive() (cdecl call)
+007adf40	100.0	0	3	default	thiscall void, unused stack arg (ret 4) needed
+007bfcd0	100.0	0	2	default	thiscall array index getter, one stack arg
+00800e30	100.0	46	2	default	int method, null check at +0x40 then field +0x34 (5 fns batch timed together)
+00846f30	100.0	0	1	default	bool short!=0 (timing shared)
+0086f810	100.0	0	1	default	swap two dwords (timing shared)
+008739a0	100.0	0	1	default	virtual slot 40 call with push 0; plain ret
+0087c540	100.0	0	2	default	virtual slot 45 call, no args, unused stack param (ret 4)
+00887a70	100.0	27	1	default	thiscall store int arg at +0x408 (batch of 5 timed together)
+008ae940	100.0	0	1	default	thiscall indexed dword read from +0x10 array
+008b8430	100.0	0	1	default	thiscall bool store byte at +0x3A8
+008da1e0	100.0	0	1	default	float return via x87, object passed as stdcall arg (ecx unused)
+008da1f0	100.0	0	2	default	thiscall int store at +0x324 (one transient timeout)
+008879f0	100.0	26	1	default	thiscall byte store at +0x427 (batch of 6 timed together)
+0090e1e0	100.0	0	1	default	thiscall byte store at +0xC3
+0093f050	100.0	0	1	default	bool byte!=7 at +0x834
+009853a0	100.0	0	1	default	TnT namespace, uint store at +0xA8
+00a44390	100.0	0	1	default	call pose fn then this+4 (saved in esi)
+00a902e0	100.0	0	1	default	thiscall byte store at +0x1CE2

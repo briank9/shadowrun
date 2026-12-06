@@ -1,0 +1,3 @@
+00606910	100.0	27	1	/O2 /Gy /EHsc /arch:SSE2	ctor: base + member w/ inline ctor+dtor + member ctor; GS cookie appeared by itself
+0062ffe0	64.8	270	18	/O2 /Gy /EHsc /arch:SSE2	table size wrong (129 of 201 bytes); whole body matches except cur_2d0 read twice (cmp mem) in original vs CSE once in ours; tried volatile/casts/helpers/ternary/NRVO
+00658210	100.0	15	1	/O2 /Gy /EHsc /arch:SSE2	virtual dtor: global=0, vcall slot 8, member dtor + base dtor

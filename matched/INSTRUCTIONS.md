@@ -86,7 +86,12 @@ Do not touch other files, do not run git, do not edit tools.
 - The 8-byte handle-table pattern (`mov [esp],edx; mov [esp+4],ecx` then `xor edx,edx; xor esi,esi; cmp ecx,eax;
   jne; cmp edx,esi`) IS plain source, not link-time magic: it is a 64-bit compare of zero-extended 32-bit values,
   e.g. `(unsigned __int64)e.check == (unsigned __int64)handle`, with the 8-byte table entry copied into a local (or
-  passed by value to an inline helper). Do try it. `tools/match/ltcg.py <file>` builds with /GL + /LTCG (as the game
+  passed by value to an inline helper). Do try it. When the original ALSO copies the entry to the stack and reloads it
+  (`mov edx,[8*eax+T]; lea eax,[8*eax+T]; mov eax,[eax+4]` + stack stores), this __forceinline helper MATCHED (0070fe40):
+      volatile HandleEntry* q = p; Obj* o = q->obj; unsigned t = q->tag;  unsigned hh = h;
+      volatile HandleEntry e; e.obj = o; e.tag = t;
+      unsigned __int64 a = e.tag; unsigned __int64 b = hh; if (a == b) return e.obj; return 0;
+  (declare a before b; a copy nobody reads is kept too, as long as it is volatile). `tools/match/ltcg.py <file>` builds with /GL + /LTCG (as the game
   was) if you suspect link-time inlining; it scores the same way as check.py.
 - macOS `sed -i` needs `sed -i ''`; prefer the Edit/Write tools for changes.
 
@@ -104,9 +109,9 @@ tried). This is very valuable information.
 One line per function: address, best score, seconds, compiles, flags, note. Plus anything you learned about how the
 original compiler behaves (patterns that always differ, flags that changed something).
 
-## PILOT RULES (batches named pilot_NN, big functions)
+## PILOT RULES (batches named pilot_NN and big_NNN: bigger functions, Opus)
 
-- An earlier, weaker attempt is already in the file: use it if it helps, rewrite freely. Keep the file name.
+- If an earlier, weaker attempt exists in matched/ (same address), use it if it helps, rewrite freely, keep its file name. Otherwise create matched/<address>_<name>.cpp. big_NNN: your functions are `grep "^big_NNN	" matched/batches/big.tsv`.
 - Budget: up to 60 compiles per function. Work structure-first: get the class/struct layout, locals with destructors
   (EH frame + state numbers), stack-frame size/alignment and calls right, then fix code shape top to bottom.
 - Time each function (`date +%s`) and log as usual to matched/log/<batch>.tsv. Aim for 100%.

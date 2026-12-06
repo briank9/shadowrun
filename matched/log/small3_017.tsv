@@ -1,0 +1,20 @@
+00ac1810	100.0	11	1	default	cmp word/je/add word; struct method
+00ae28e0	100.0	25	2	/O2 /Gy /EHsc (no arch: x87 float)	fld/fstp float store; x87 needs no /arch:SSE2
+00b465f0	100.0	60	6	default	operator= returning *this (mov eax,ecx first)
+00b89e54	100.0	15	1	default	shr/and nibble getter
+00ba00d1	100.0	20	1	default	null-check nested field
+00bcb1a0	100.0	20	1	default	unsigned bit-size math
+00bbb600	100.0	25	1	default	InterlockedExchangeAdd dllimport stdcall
+00bb663e	100.0	20	1	default	__stdcall one-arg char store
+00bcb7c0	100.0	15	1	default	setne/lea -1/+1 method
+00bd3180	100.0	20	1	default	if field then tail call method
+00c0a870	84.6	120	7	/O1 /Gy, /O1 /Gy /Oy-, /O2 /Oy- tried (worse)	dst kept in edx, original uses eax for dst after src load; stuck
+0043f030	100.0	20	1	default	global ptr method call with push 0
+00ba76eb	100.0	20	1	default	call helper then store eax to +0x10
+0048f570	21.4	150	6	default, /O1 /Gy, /Od /Gy, volatile tried	global dec: /O2 folds to sub [mem],1; original uses eax round trip; stuck
+004af720	100.0	60	3	default	if(p) return p->value; return 0
+004b5e40	100.0	20	1	default	__stdcall 1-arg add-and-return field
+004b9440	100.0	15	1	default	if head then head=head->next
+0051b9e0	100.0	60	3	default	if(r!=0) return false; return true (sete)
+005ce4d0	100.0	15	1	default	if target then target->counter -= 1
+005d1a40	100.0	30	2	default	dllimport EnterCriticalSection with this+0x538

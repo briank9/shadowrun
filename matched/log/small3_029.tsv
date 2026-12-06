@@ -1,0 +1,20 @@
+00858bd0	82.4	60	12	default	ours add ecx,X + push ecx; original lea edx,[ecx+X] + push edx; flag/param variants (scratch) did not change it
+00858bf0	82.4	5	1	default	same as 00858bd0
+00858c10	82.4	5	1	default	same as 00858bd0
+00864a90	100.0	10	1	default	base call + byte store
+00868e50	100.0	10	1	default	base call + dword store
+008bd2c0	100.0	20	3	default	field 0x450 copy then tail jmp to base vf27
+008da230	100.0	5	1	default	float store
+0093f030	100.0	5	1	default	char return with cmp 7
+0093f4b0	100.0	5	1	default	byte read via table index*8+4
+00978780	100.0	5	1	default	conditional byte clear
+009883e0	100.0	10	2	default	vtable slot 0x1c tail jmp; ecx/[esp+4] swap; struct Dispatch07 with f7(void*)
+009885b0	100.0	5	1	default	same as 009883e0 with slot 0x20
+00988748	0.0	5	0	-	linker/CRT delay-load helper stub (push ecx/edx/eax, push ImgDelayDescr, call helper, jmp eax); not written
+00a50dd0	100.0	5	1	default	stdcall wrapper, &arg passed to Mem_CopyEndianSwapped(p,2,1)
+00a50e10	100.0	5	1	default	same with size 4
+00ab2750	88.2	60	8	default	vtable slot 6 tail call on member at +0xa0: original puts target in eax, we use edx; /O1 /Gy 29.4, /O2 /Oy- /Gy 88.2 (no gain)
+00ab2770	88.2	10	2	default	same as 00ab2750 with slot 7
+00ad3210	100.0	5	1	default	store param at +8 and callback address at +4
+00b443e0	100.0	5	1	default	cdecl call with this+0x28 and this+0x18
+00b74c39	100.0	5	1	/O1 /Gy	cdecl call, then stdcall with [this]

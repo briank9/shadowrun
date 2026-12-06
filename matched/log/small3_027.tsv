@@ -1,0 +1,20 @@
+0042def0	100.0	17	2	default	call to member at +0x48 then clear byte +4
+0043a993	0.0	5	0	-	EH catch-all funclet (reads ebp frame, calls _CxxThrowException); not a standalone function, nothing written
+004a3a40	100.0	15	4	/Od /Gy	return byte at +0xd; default /O2 gives no frame; /Od /Gy matches
+004a3aa0	100.0	5	2	/Od /Gy	return byte at +0xe; default and /Oy- variants do not match
+004a3b80	100.0	4	2	/Od /Gy	Anim::AnimTransHolderState::vf1D int at +0x28
+004a4640	100.0	4	2	/Od /Gy	return int at +0x44
+004a9aa0	100.0	4	1	default	vf22 stores two pointers, thiscall with 3 stack args (ret 0xc)
+004ab570	100.0	4	1	/Od /Gy	return int at +0x18
+004ab5b0	100.0	4	1	/Od /Gy	return int at +0x4
+004cd8b0	31.6	450	8	default	ctor writes vtable: ours copies this to eax (mov eax,ecx) and global is a literal address; tried 6 ctor shapes, none removed the copy
+004dbe80	100.0	6	1	default	cdecl wrapper calling stdcall Mem_AllocWithTlsHeap(param, global)
+004f69c0	100.0	5	1	default	global pointer, thiscall RemoveByKey(&param) with byte arg
+004fa960	100.0	5	1	default	thiscall ctor-call on this+0x144 with static string address
+00504a70	0.0	0	0	-	linker/external thunk (mov ecx,[g]; add ecx,0x130; jmp to import); skipped, nothing written
+0050acf0	100.0	5	1	default	virtual slot 59 call, return bool from char
+0050bdb0	100.0	5	1	default	cdecl Serialize_WriteHeaderPair(param, this) then ret 4
+0051e0e0	100.0	5	1	default	virtual tail call at vtable +0x1b0 if byte_5b != 0 (jmp)
+0051e180	100.0	5	1	default	virtual tail call at vtable +0x1a0 if byte_5b != 0 (jmp)
+00544090	100.0	5	1	default	virtual tail jmp: slot 14 of param obj, passes this as stack arg
+005f5eb0	29.4	24	3	default	float 0 at +0 and int 0 at +4; original does mov eax,ecx copy, ours does not; local pointer and reorder tried

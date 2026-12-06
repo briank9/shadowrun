@@ -1,0 +1,3 @@
+00472e20	20.7	186	18	/O2 /Gy /EHsc /arch:SSE2 (tried /O1, /Ob1, /EHs, /EHa, /Oy-)	NRVO String; only diff: ours spills hidden ret ptr to a local for the unwind funclet
+004882a0	100.0	31	4	/O2 /Gy /EHsc (no /arch:SSE2: x87 code)	float-bits param; float local for b-a gives the fstp/fld rounding
+00497f00	100.0	33	2	/O2 /Gy /EHsc /arch:SSE2 /MD	new PreloadCommand(a,b,c) with inline class operator new throwing std::bad_alloc; /MD makes exception ctor a dllimport call

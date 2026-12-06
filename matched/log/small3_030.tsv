@@ -1,0 +1,20 @@
+00b7acff	31.8	66	9	default	null check then tail-jmp to callee; ours stores p back to arg slot (mov [esp+4],eax), original does not
+00b809bb	100.0	14	4	/O1 /Gy	slot 0xff wrapper; the library needs /O1 (push [esp+8] direct)
+00b8691a	100.0	12	2	/O1 /Gy	stdcall virtual slot 4 via fn-pointer table; /O2 turned the final call into a jmp
+00b88405	100.0	20	2	/O1 /Oy- /Gy	thiscall float diff; needs push ebp frame (/Oy-)
+00b8988e	100.0	8	2	/O1 /Gy	thiscall copy of field at 0xE0 through out-pointer
+00b8cb59	100.0	3	1	/O1 /Gy	thiscall two stores to fields 8 and 0xC
+00b924b4	100.0	14	3	/O1 /Gy	thiscall on this+4 with (*this, param) args; original pushes memory directly (O1)
+00b970ef	100.0	8	1	/O1 /Gy	wrapper: InterlockedIncrement on p+0x18 (dllimport)
+00b973e2	100.0	5	1	/O1 /Gy	three zero stores through pointer
+00bb90cd	100.0	8	2	/O1 /Gy	stdcall call through fn ptr at obj+0x24 with obj+0x28 first arg
+00bd3130	100.0	20	3	default	cdecl wrapper; vtable slot 0x58 via struct with 22 dummy virtuals (fn-ptr cast gave ecx wrong)
+0040f9b0	100.0	40	3	default	ctor: base ctor call (polymorphic base at offset 0) then vptr store; the vtable literal is a symbol here
+00427700	100.0	8	1	default	stdcall wrapper passing constant 0x24180000 (float bits) as 2nd arg
+00435700	100.0	8	1	default	thiscall with 2 unused args (ret 8): store this to global, field +8 = -1
+0045c860	100.0	5	1	default	stdcall: out = obj[0x14]; return 0 (not really a member, no ecx)
+004733b0	100.0	8	1	default	global object; if non-null tail-jmp to vtable slot 0x44 (virtual f17 in a struct of 17 dummies)
+0047f330	100.0	12	5	default	global object pointer used as this for thiscall AllocBuffer(0) (not a stdcall); cmp-mem trap otherwise
+004a2e60	100.0	25	2	default	unsigned char getter: if idx>=0 return child[idx]->byte (if body must be the positive path)
+004a2e80	100.0	8	2	default	same shape as vf22, byte at +0x21
+004a2ea0	100.0	8	2	default	same shape as vf22, byte at +0x22

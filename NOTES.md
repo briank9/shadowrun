@@ -266,3 +266,19 @@ Recommended: separate STANDARD Windows account `decomp` for agents + SSH (contai
   variant under emulation, guest tools hung, user restarted VM): cap ~10 agents; cl2005.py now times out at 120 s.
   ESTIMATE (rest of game, ~16,300 functions): ~170-200 h continuous (~7-9 days) at ~10 agents, first pass ending at
   ~70-80% of functions; big-function rate based on only 7 pilot functions.
+- 2026-12-06 Rich header of Shadowrun.exe: prodid 110/109 (VS2005 C++/C) build 50727 x1635/x35 objs; prodid 93/95/96
+  builds 3077/4035 (VS2003 RTM/SP1 era) ~164 objs -> the odd-address library at 0xb4-0xbe is likely VS2003-built
+  (explains /O1 + odd prologues; some may never match with VS2005). prodid 126 build 50327 x3. RTM vs SP1 of VS2005
+  cannot be told apart (both 50727). Open question from big_001: 00472e20 NRVO+EH, our cl spills the hidden return
+  pointer for the unwind funclet, original does not -> possibly SP1 (14.00.50727.762) codegen; watch for more cases.
+- SP1 TEST CANDIDATES (differ from RTM output only in compiler-ish details): 00472e20 (NRVO+EH extra hidden-ptr
+  spill), 0062ffe0 (original reads [this+0x2d0] twice, RTM CSEs it; Ghidra size 129, real 201 bytes), plus the
+  recurring "vtable tail call uses eax vs edx" and "mov eax,ecx before stores" cases (004cb5b0, 0085b440, 004cd8b0,
+  005f5eb0, 00668f30). RTM backup in VM: C:\vc8rtm\{bin,include,lib} (cl 14.00.50727.42).
+  TODO ltcg.py: link fails for functions with EH frames (unresolved __ehhandler$/__unwindfunclet$ symbols).
+- /Od MODULE: 0x4a3xxx-0x4abxxx (Anim) is built /Od /EHsc (no optimisation); small getters match with /Od /Gy.
+  More SP1/flag candidates: 004a8700, 004a87f0 (96.9%, /Od factory, frame 0x10 bytes short = unexplained compiler
+  temps; maybe /Zi (C1033 vc80.pdb error in VM, untested), /RTC or SP1). 0049b050 handle-table: entry spilled to an
+  8-byte stack local and reloaded, only `volatile` reproduces it (24%, placeholder).
+  + 00858bd0/bf0/c10 (orig `lea edx,[ecx+X]; push edx`, RTM gives `add ecx,X; push ecx`), 00ab2750/2770 (vtable
+  tail call target in eax vs edx) - recurring register-choice patterns, test with SP1.

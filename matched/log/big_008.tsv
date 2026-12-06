@@ -1,0 +1,3 @@
+0070fe40	100.0	470	44	/O2 /Gy /EHsc /arch:SSE2 (default)	handle-table pattern MATCHED: read entry via volatile HandleEntry* into regs, read handle, store into volatile local, compare u64(e.tag)==u64(h) via locals
+007356b0	100.0	79	5	/O2 /Gy /EHsc /arch:SSE2 (default)	ctor: std::vector members at 0x40/0x70 give the EH frame with no state stores; scalar fields in the init list keep declaration order
+007527a0	100.0	35	4	/O2 /Gy /EHsc /arch:SSE2 (default)	keep the resolved Entry* as the local (not &e->list) for the original register choice

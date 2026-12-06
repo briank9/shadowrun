@@ -1,0 +1,20 @@
+00641520	100.0	9	1	default	via nested struct pointers
+006587a0	100.0	8	2	default	through Holder*+0x8080 method call
+006594a0	100.0	8	1	default	one-arg thiscall virtual, forwarding this
+0065d1d0	100.0	8	1	default	flag byte at +0x31 gates subtract
+00668f70	6.2	25	11	default	bool result: original zeroes ecx before cmp; many bool shapes gave xor/je/setne al forms
+00670730	100.0	6	1	default	two-field init
+006733c0	100.0	10	1	default	InitializeCriticalSection then tail-jump to Window_RegisterClassEx
+006fd280	100.0	5	1	default	indexed int array getter at +0x2d8
+006fd290	100.0	5	1	default	indexed int array getter at +0x318
+006fd2a0	100.0	5	1	default	indexed int array getter at +0x2e8
+006fd2b0	100.0	5	1	default	indexed int array getter at +0x2f8
+0070bc80	100.0	5	1	default	virtual call slot 5 on global object with arg 0x27
+0070bd60	100.0	5	1	default	indexed int array getter at +0x328
+00727a80	100.0	5	1	default	indexed int array getter at +0x308
+0077d060	100.0	5	1	default	byte index from this+0x300 into arg pointer
+0078bd60	100.0	5	1	default	base + i*16
+0078c120	100.0	5	1	default	int* base + i
+007a6730	100.0	5	1	default	base + i*0x70
+007a97e0	100.0	12	3	default	global object virtual slot 13 with this as stack arg; load global into local first
+007c2b20	100.0	10	2	default	field non-null then tail call on field object

@@ -1,0 +1,20 @@
+007eae10	100.0	5	1	default	fld table[i] at this+0x864; exact
+0081c5d0	0.0	5	0	default	SEH catch funclet using parent ebp+0x10; not expressible standalone, not attempted
+00832060	100.0	5	1	default	stdcall wrapper: this loaded from 2nd arg; forwards 0,0 to thiscall SwapAttachedChildren
+0093efc0	100.0	15	3	default	bool OR of two bytes; needs if(v==0) return false; return true; form for setne
+0093f020	100.0	10	3	default	same shape as 0093efc0
+009859e0	100.0	5	1	default	WaitForSingleObject(handle, INFINITE) via dllimport
+00a4c510	100.0	5	1	default	return (int)(data + i*0x14)
+00b81f31	100.0	15	2	/O1 /Gy	stdcall 3-arg wrapper forwarding args 2,3 (ret 0xc); default flags gave register loads
+00b85834	100.0	5	1	default	if (global) Release(global)
+00b8bf02	100.0	10	2	/O1 /Gy	thiscall: stdcall helper(this+0x20, arg); default flags gave register moves
+00b99956	6.2	40	7	default, /O1 /Gy	4 dword zero stores in order +4,+0,+8,+0xc; compiler keeps this in eax and zero in ecx in original, tried locals, struct, chain assign, pointer copy: no match
+00b9fd85	100.0	10	2	/O1 /Gy	same as 00b8bf02 with offset 8
+00ba1c94	25.0	5	1	default	stub: original passes 2nd arg in eax to callee; not expressible in plain C++
+00ba1d56	100.0	5	1	default	__stdcall: p->f8 = 1; return 0
+00bc85c0	100.0	30	6	default	vtable call via fn pointer: (*(void***)o)[12](o, this); /O1 gave direct call [edx+0x30]
+00bc85d0	100.0	10	3	default	same as 00bc85c0 with slot 14 (0x38)
+00bce470	100.0	5	1	default	thiscall wrapper: list.Remove(&key) on this+0x34
+00bdaec0	100.0	5	1	default	base[f8 + i + 1]
+00bf05c0	100.0	10	2	/O1 /Gy	three float zero stores (x87 fldz/fst in original; /O1 gives x87)
+00401f40	100.0	5	1	default	cdecl tail wrapper: Mem_FreeOrRelease(p, global) stdcall

@@ -1,0 +1,20 @@
+005f7620	10.5	61	6	/O2 /Gy /EHsc	ctor: zero-reg allocation differs (ecx this vs eax)
+00669d40	100.0	1	1	/O2 /Gy /EHsc	call guarded by field==0, stdcall callee
+00670d70	100.0	1	1	/O2 /Gy /EHsc	same shape as 00669d40
+0066a6d0	100.0	9	2	/O2 /Gy /EHsc	ctor with vptr, int and bool fields
+0067b770	100.0	0	2	default	thunk-like: tail jmp to Mem fn, table at +8; seconds not timed (batched)
+006a9140	100.0	0	2	default	virtual float setter ret 4; seconds not timed (batched)
+0070bcc0	100.0	0	2	default	virtual float setter ret 4; seconds not timed (batched)
+00706690	100.0	0	1	default	call then return this-arg; seconds not timed (batched)
+0070bc90	100.0	0	1	default	virtual slot 0x48 call with (a,0); seconds not timed (batched)
+00752130	100.0	0	1	default	branch then tail jmp; seconds not timed (batched)
+00760280	100.0	0	1	default	call then field=0; seconds not timed (batched)
+007700b0	100.0	0	2	default	null-check branch order matters (!=0 first); seconds not timed (batched)
+007700d0	100.0	0	2	default	same as 007700b0; seconds not timed (batched)
+0077d040	100.0	0	1	default	byte load at offset-10; seconds not timed (batched)
+00798120	100.0	0	2	default	bool arg to stdcall helper; char field, == 0 (seconds not timed)
+007a6000	100.0	0	2	default	int param, and/or; stdcall (seconds not timed)
+007c31e0	100.0	0	2	default	subobject at +0x11c, if-form return bool (seconds not timed)
+007d0d30	100.0	0	1	default	float setter at 0x984 (seconds not timed)
+00858bb0	82.4	0	3	default	lea edx,[ecx+0x30] vs ours add ecx; tried local ptr and inline cast, same score (seconds not timed)
+006e0050	0.0	0	0	default	not attempted: real function is large (Ghidra ~150 lines, loops, memcpy_s, handle table); batch size 17 is wrong

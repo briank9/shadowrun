@@ -1,0 +1,20 @@
+005d3b00	100.0	8	1	default	thiscall wrapper: EnterCriticalSection(this+0xa98)
+005f5f50	100.0	7	1	default	stdcall(obj*) byte [obj+0x492]=1
+00609ec0	100.0	9	1	default	tail jmp: cdecl(a,b) -> Mem_AllocWithTlsHeap(a, global)
+00632fe0	100.0	9	1	default	thiscall(int): if byte[this+1] tail-jmp Ordinal_5007(a)
+00633250	100.0	6	1	default	ctor: vptr store + global=this (virtual dtor class)
+00636b80	100.0	7	1	default	cdecl memset wrapper (byte widened, tail jmp)
+0063c2a0	100.0	27	3	default	vptr via extern vtable array in void member (not a real ctor: no return this); sub at +8 tail call
+0063d020	100.0	9	1	default	thiscall: if this, virtual slot 4 (vf4) with arg 1
+0063d930	100.0	11	1	default	thiscall: this->[+0xe28]->[+8] tail-jmp member call
+0065d140	100.0	5	1	default	thiscall: [+0x18]=[+0x14]; [+4]=1
+0065d240	100.0	6	1	default	thiscall(word): *(this+8)=v
+00663300	100.0	6	1	default	cdecl int: ((n+11)&~7)-4
+00663570	100.0	6	1	default	thiscall wrapper: DeleteCriticalSection(this+0x20c)
+00668f80	100.0	13	2	default	thiscall: stdcall Ordinal_1083(this+4,0,0)
+00679db0	100.0	16	3	default	thiscall: this+0x18 sub-object call, bool via if-return (return x!=0 as expr gave neg/sbb)
+0069d230	100.0	7	1	default	thiscall: if [+0xc]!=0 then --
+006c0061	28.6	8	1	default	mid-function fragment (pop edi without push, unaligned); not matchable as standalone
+00818980	100.0	8	1	default	thiscall: base call State_nullLower::vf36 then [+0x58]=0
+0083bab0	100.0	6	1	default	thiscall(int, unused arg, ret 4): if short[+0x44]!=0 then [+0x58]=1
+0083cab0	100.0	7	1	default	thiscall: base call State_nullLower::vf36 then [+0x60]=0

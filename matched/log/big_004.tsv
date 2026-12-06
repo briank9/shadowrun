@@ -1,0 +1,3 @@
+00579c20	100.0	32	1	default	inline alloc-or-throw bad_alloc (dllimport exception ctor with global msg ref), 12 zero stores, thiscall populate
+005a63e0	100.0	23	1	default	and esp,-8 frame = __declspec(align(8)) 8-byte iterator local {owner,idx}; redundant null test kept from source
+005b2a30	100.0	22	2	default	ctor: base + member with dtor at 0x1c (state 0->1) + member obj at 0x24 (needs 4-byte alignment), body stores in source order; EH cookie appears with default flags

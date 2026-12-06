@@ -1,0 +1,20 @@
+0063acb0	100.0	8	1	default	stdcall wrapper
+0063b270	100.0	8	1	default	thiscall, returns this
+00641a80	100.0	5	1	default	thiscall getter
+0064dfb0	100.0	8	1	default	tail jmp after global store
+006691c0	100.0	13	2	default	stdcall, field offsets 0x18/0x20
+0066a5d0	100.0	6	1	default	thiscall, two stores
+006797d0	100.0	5	1	default	thiscall, table lookup by byte
+0068b8d3	58.8	17	1	default	fragment of a catch funclet, no ret in the 15 bytes; not matchable as a function
+006a4cf0	100.0	35	6	default	virtual slot 55 thiscall (ecx still this); function-pointer casts gave ecx not edx
+0070c520	100.0	6	1	default	thiscall, dllimport free via IAT
+00731410	100.0	10	1	default	thiscall 1 unused arg, cdecl call (0,0x3a)
+0074a1b0	100.0	16	2	default	thiscall, index into data at +4
+00750970	100.0	11	2	default	thiscall, one pointer arg, returns -field 0x4f4
+00750980	100.0	5	1	default	thiscall, same shape as vf81 at 0x4f0
+00760480	100.0	7	1	default	thiscall one pointer arg, fields 0x18/0x20 +9/-9
+00760520	100.0	4	1	default	same shape as vf01 with +1/-1
+00767ae0	80.0	34	9	default	store *out = field; original reuses ecx for the value, ours picks eax; tried locals, ref, char*, unsigned, /O1, /Oy-
+0077b9f0	16.7	19	4	default	cdecl 1 arg, return 0 with dead sub; optimizer removes dead code unless volatile
+00816660	100.0	8	1	default	thiscall, byte flag at 0x5c picks 4 or base field 0x34
+00800e40	100.0	8	2	default	thiscall, flag dword at 0x40 picks 1 or base field 0x24

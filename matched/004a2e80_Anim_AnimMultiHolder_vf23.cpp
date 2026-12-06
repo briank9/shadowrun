@@ -1,0 +1,24 @@
+// STATUS: MATCH
+// FUNCTION: 004a2e80
+struct Anim_Child {
+    char pad_0[0x20];
+    unsigned char b20;
+    unsigned char b21;
+    unsigned char b22;
+};
+
+struct Anim_AnimMultiHolder {
+    char pad_0[0x8];
+    Anim_Child* child_slots[8];
+    int child_index_28;
+    unsigned char vf23();
+};
+
+unsigned char Anim_AnimMultiHolder::vf23()
+{
+    int idx = child_index_28;
+    if (idx >= 0) {
+        return child_slots[idx]->b21;
+    }
+    return 0;
+}

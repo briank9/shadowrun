@@ -1,0 +1,3 @@
+006b9ac0	100.0	112	9	default	dtor; dead table-entry copy kept only via volatile local copied through a pointer (lea form)
+006f5270	100.0	46	6	default	float locals then (double)w/(double)h; int compare result cast to char gives mov eax,1/neg al
+006feb10	85.3	357	31	default (ltcg.py tried: worse)	handle-table copy pattern: volatile local copy (fieldwise from a reference = lea form) + inline Eq64(unsigned __int64,unsigned __int64) reproduces copy/reload and unfolded xor edx/xor esi/cmp; hScene reload order + one reg differ

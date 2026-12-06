@@ -1,0 +1,20 @@
+0050ec90	100.0	11	1		first try, store byte field via unsigned char param
+0050eca0	100.0	4	1		same shape as vf17 (next byte field)
+0051d580	100.0	8	1		bool return of field == 9, plain sete
+0055e760	100.0	8	1		thunk, __stdcall 2 args, 1 forwarded
+0052be30	100.0	8	1		virtual call via vftable slot via __thiscall fn-ptr typedef
+005aadb0	100.0	10	2		float return: test "!= 1" first (fldz branch first in source order)
+005b22c0	100.0	4	1		non-virtual base call via cast then return byte field
+005bdad0	100.0	4	1		virtual tail-call via fn-ptr typedef, object pointer at 0x1d8
+005bddd0	100.0	4	1		byte return through pointer member
+005d8af0	28.6	40	5		byte return of bit 7; original does 8-bit al ops (mov al/shr al), ours movzx; /O1 and /128 variants same
+005d8cf0	100.0	8	1		member fn on table (this = table), ushort or 0x8000 in place
+005d8d00	100.0	8	1		same as 005d8cf0 with 0x4000
+005f2ae0	100.0	8	1		thiscall member, reads *this+0x10 into LeaveCriticalSection import (dllimport)
+005f5e40	100.0	4	1		float param stored to first field (movss)
+0060be00	100.0	4	1		signed char field via movsx, then add base
+0063d950	100.0	4	1		nested pointer load plus 8
+006593a0	100.0	4	1		virtual tail-jump via field pointer, slot 0x5c
+00659490	100.0	4	1		calls member of other object with this as the stack arg
+00590e70	100.0	4	1		global object pointer, virtual tail-jump slot 0x5c
+00590e80	100.0	4	1		same as vf75 with slot 0x60

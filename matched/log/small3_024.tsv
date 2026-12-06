@@ -1,0 +1,20 @@
+004a28b0	100.0	11	1	default	stdcall float forward; callee pops the 4-byte arg
+004e5560	100.0	11	4	default	Adept::GameType::vf15: inline vtable call [64]; if/return gives test+sete; return x==0 gave neg/sbb; struct-with-virtuals not needed
+004e6260	100.0	11	1	default	stdcall int arg unused; vtable slot 4 on global obj
+004eafc0	100.0	11	1	default	struct SlotTable slots[] at 0x8c, thiscall ret 4
+0050a390	100.0	11	1	default	BSPTree::vf0E returns (field_4c+2*field_44)*8
+0050ad10	100.0	11	5	default	AIInterface::vf3A: unsigned char result then if/return true/false gives test+setne; plain return gives tail jmp
+00530840	100.0	11	1	default	virtual stdcall (this,arg) slot 12 pushed as args
+0053d0a0	100.0	11	1	default	Link::SetParentPointer store pair
+00562860	100.0	11	1	default	no-arg tail call via vtable slot 43 (jmp edx)
+0057ead0	100.0	11	1	default	call cdecl helper then void call on global obj (tail jmp)
+005bdd50	100.0	11	2	default	MoverAI::vf2F needs the unused int param (ret 4); without it the call is a tail jmp
+005c2f4a	41.2	11	1	default	NOT MATCHABLE standalone: catch funclet using [ebp-0x1c] of the EH frame; placeholder only
+005d8a20	100.0	11	7	default	ClearPair zeroing: needs _mm_storel_epi64 (movq) x2 with _mm_setzero; plain stores give xor+mov
+005d8ce0	100.0	11	1	default	SetWordEntry(int, ushort) thiscall ret 8
+005e8c20	100.0	11	1	default	ResetFlagsLow4 returns this, helper call then and -16
+005f0080	100.0	11	1	default	float getter after helper call (fld)
+005f0090	100.0	11	1	default	returns this+0xa48 after helper call
+0060bdf0	75.0	11	8	default	cdecl 1-arg call: VS emits add esp,4 in the original but pop ecx in ours at /O2; /O1 /Gy 50%, /Os 0%, /O2 /Oy- 75%, /GS- 75%
+0060e5b0	47.1	11	6	default	CS thunk: tail jmp with ecx=global+0x130; ours does mov ecx,[g]; add ecx instead of mov eax; lea
+0062f990	100.0	11	1	default	stdcall pointer+0x48 then tail jmp to stdcall

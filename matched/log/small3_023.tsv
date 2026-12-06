@@ -1,0 +1,20 @@
+008320e0	100.0	7	1	default	stdcall 2 args, two byte stores
+008da490	86.7	45	7	default (also /O2 /Oy-)	vtable slot 0xdc call with (4,0) stdcall; reg edx vs ecx unresolved
+00902940	100.0	7	1	default	double copy via global ptr (fld/fstp) at +0xd0
+00902950	100.0	5	1	default	same as 00902940 with offset 0x138
+0098921c	66.7	40	4	default (also /O1 /Gy)	fastcall cookie check; rep ret / branch layout differs
+00a49e50	100.0	5	2	default	TlsSetValue via dllimport IAT call
+00a49fe0	100.0	11	1	default	TlsAlloc dllimport; returns this
+00aa4650	100.0	9	1	default	field zero then tail-jmp to member on [this+0x78]
+00b895db	100.0	7	1	default	thiscall store arg at +0xe8, return 0
+00b8bef3	100.0	9	2	default	early return if value > 2 (if (value<3) gave jae layout)
+00bab2f2	41.2	25	4	default	pointer-add before load not reproduced (offset always folded)
+00bb0837	93.3	18	5	default	tail jmp to stdcall callee not produced; 1-arg callee copies arg to slot
+00bd90f0	80.0	28	6	default	setne register choice differs (cl vs al)
+00bd9a80	100.0	5	1	default	thiscall with 1 unused arg (ret 4); callee cdecl no args
+00c0a880	100.0	13	6	default	extern table + int return (movzx eax); literal address does not match (not masked)
+00408270	100.0	7	1	default	cdecl call then this-method tail jmp
+00452c00	100.0	9	1	default	thiscall 2 args; tail jmp to other class method with same args
+0045c790	81.2	28	6	default	stdcall-like 2 args; register order of value/base differs
+0045cc00	25.0	20	5	default	vtable store: original uses literal 0xf1a524 via mov eax,ecx; extern form gives mov [ecx] (no eax copy)
+00473380	50.0	18	3	default	global flag then tail jmp; compiler folds load into cmp mem, reg form not reproduced
