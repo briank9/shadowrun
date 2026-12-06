@@ -1,0 +1,10 @@
+# wave 0 batch 004: 9 classes. Output: tools/structs/layer1/wave_0/batch_004.tsv
+class IO::Request	4 methods	direct bases: -
+class IO::RequestQueue	3 methods	direct bases: -
+class IO::ResourceManager	2 methods	direct bases: -
+class IO::Stream	18 methods	direct bases: -
+class ImageProcessing::Filter	1 methods	direct bases: -
+class Netlib::AbstractMessageClass	84 methods	direct bases: -
+class Netlib::Bitstream	10 methods	direct bases: -
+class Netlib::CGameSearchBase	4 methods	direct bases: -
+class Netlib::Console	3 methods	direct bases: -

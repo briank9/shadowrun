@@ -1,0 +1,11 @@
+# wave 0 batch 001: 10 classes. Output: tools/structs/layer1/wave_0/batch_001.tsv
+class Adept::BackgroundTasks	4 methods	direct bases: -
+class Adept::Network	17 methods	direct bases: -
+class Adept::OrderForm	6 methods	direct bases: -
+class Adept::ReceiverMessage	1 methods	direct bases: -
+class Adept::ReceiverTapEntry	1 methods	direct bases: -
+class CXuiElementImplBase	2 methods	direct bases: -
+class CXuiModule	14 methods	direct bases: -
+class Connect::ClassData	3 methods	direct bases: -
+class Connect::NodeCache	1 methods	direct bases: -
+class Connect::ParamErrorBase	83 methods	direct bases: -

@@ -1,0 +1,167 @@
+# wave 0 batch 001 (layer 1 layout). Format as adept_entity.tsv. Evidence: ctors + field_usage + this-offset tallies.
+struct	Adept::BackgroundTasks	0x10	-	list-owning task set; size is a minimum (last field 0x0c)
+field	Adept::BackgroundTasks	0x00	void*	vftable
+field	Adept::BackgroundTasks	0x08	void*	list_head	circular list sentinel; entries call vfunc +4 (vf01); freed in dtor
+field	Adept::BackgroundTasks	0x0c	uint	field_0c	zeroed in ctor
+
+struct	Adept::Network	0x05	-	singleton (global DAT_01278c34 holds this); size is a minimum
+field	Adept::Network	0x00	void*	vftable
+field	Adept::Network	0x04	byte	field_04	zeroed in ctor
+
+struct	Adept::OrderForm	0x54	-	ctor 00bc84f0 sets vftable; subclass OrderFormWithPlacement overrides vftable in its ctor; size is a minimum (last field 0x50)
+field	Adept::OrderForm	0x00	void*	vftable
+field	Adept::OrderForm	0x08	uint	field_08	copied from param_2[0] (simple ctor: global DAT_01277b08)
+field	Adept::OrderForm	0x0c	uint	field_0c	copied from param_2[1] (simple ctor: global DAT_01277b0c)
+field	Adept::OrderForm	0x10	uint	field_10	ctor param_3 (zeroed in simple ctor)
+field	Adept::OrderForm	0x14	uint	field_14	ctor param_4 (zeroed in simple ctor)
+field	Adept::OrderForm	0x18	uint	field_18	ctor param_7 (zeroed in simple ctor)
+field	Adept::OrderForm	0x1c	uint	field_1c	ctor param_8 (zeroed in simple ctor)
+field	Adept::OrderForm	0x20	float	field_20	12-float matrix copied from param_5 (default block: 1.0 at 0x20, 0x30, 0x40)
+field	Adept::OrderForm	0x24	float	field_24	matrix element
+field	Adept::OrderForm	0x28	float	field_28	matrix element
+field	Adept::OrderForm	0x2c	float	field_2c	matrix element
+field	Adept::OrderForm	0x30	float	field_30	matrix element (1.0 in default block)
+field	Adept::OrderForm	0x34	float	field_34	matrix element
+field	Adept::OrderForm	0x38	float	field_38	matrix element
+field	Adept::OrderForm	0x3c	float	field_3c	matrix element
+field	Adept::OrderForm	0x40	float	field_40	matrix element (1.0 in default block)
+field	Adept::OrderForm	0x44	float	field_44	matrix element
+field	Adept::OrderForm	0x48	float	field_48	matrix element
+field	Adept::OrderForm	0x4c	float	field_4c	matrix element
+field	Adept::OrderForm	0x50	void*	field_50	param_6 object: byte flag set to 1 at +0, back-pointer to this at +4
+
+struct	Adept::ReceiverMessage	0x10	-	exact size: vf00 allocates 0x10 (Mem_AllocWithTlsHeap) and copies this+4, +8, +c into it
+field	Adept::ReceiverMessage	0x00	void*	vftable
+field	Adept::ReceiverMessage	0x04	uint	field_04	copied by vf00
+field	Adept::ReceiverMessage	0x08	uint	field_08	copied by vf00
+field	Adept::ReceiverMessage	0x0c	uint	field_0c	copied by vf00
+
+struct	Adept::ReceiverTapEntry	0x04	-	vftable only; vf00 returns 1 without touching this; size is a minimum
+field	Adept::ReceiverTapEntry	0x00	void*	vftable
+
+struct	CXuiElementImplBase	0x04	-	no this-field access in its 2 methods; vf00 calls vfunc slot 1 of *this; size is a minimum
+field	CXuiElementImplBase	0x00	void*	vftable
+
+struct	CXuiModule	0xb6	-	ctor 0041fb30 stores CXuiModule vftable then CXUISceneManager::vftable at 0 (sub-object or base not in list); size is a minimum (last field 0xb5)
+field	CXuiModule	0x00	void*	vftable
+field	CXuiModule	0x08	Handle	field_08	validated via Handle_ValidateAndFinalize; zeroed in ctor
+field	CXuiModule	0x0c	void*	field_0c	released via Obj_ReleaseMembersAndFree; zeroed in ctor
+field	CXuiModule	0x10	int	field_10	zeroed in ctor
+field	CXuiModule	0x14	int	field_14	set to 1 in ctor
+field	CXuiModule	0x18	uint	field_18	zeroed in ctor
+field	CXuiModule	0x20	uint	field_20	QueryPerformanceFrequency writes 8 bytes at 0x20-0x27 (LARGE_INTEGER)
+field	CXuiModule	0x28	uint	field_28	QueryPerformanceCounter writes 8 bytes at 0x28-0x2f (LARGE_INTEGER)
+field	CXuiModule	0x30	uint	field_30	zeroed in ctor
+field	CXuiModule	0x34	uint	field_34	zeroed in ctor
+field	CXuiModule	0x3c	uint	field_3c	zeroed in a method
+field	CXuiModule	0x5c	byte	field_5c	zeroed in ctor
+field	CXuiModule	0x5d	byte	field_5d	set to 1 in ctor
+field	CXuiModule	0x60	uint	field_60	zeroed in ctor
+field	CXuiModule	0x64	uint	field_64	zeroed in ctor
+field	CXuiModule	0x68	uint	field_68	zeroed in ctor
+field	CXuiModule	0x6c	uint	field_6c	zeroed in ctor
+field	CXuiModule	0x70	uint	field_70	zeroed in ctor
+field	CXuiModule	0x78	uint	field_78	zeroed in ctor
+field	CXuiModule	0x7c	uint	field_7c	zeroed in ctor
+field	CXuiModule	0x80	uint	field_80	zeroed in ctor
+field	CXuiModule	0x84	uint	field_84	zeroed in ctor
+field	CXuiModule	0x8c	void*	field_8c	pointer from std::bad_alloc::ctor_dtor return value in ctor
+field	CXuiModule	0x90	uint	field_90	zeroed in ctor
+field	CXuiModule	0x98	void*	field_98	pointer from helper return value in ctor
+field	CXuiModule	0x9c	uint	field_9c	zeroed in ctor
+field	CXuiModule	0xa4	void*	field_a4	pointer from helper return value in ctor
+field	CXuiModule	0xa8	uint	field_a8	zeroed in ctor
+field	CXuiModule	0xac	uint	field_ac	zeroed in ctor
+field	CXuiModule	0xb0	uint	field_b0	zeroed in ctor
+field	CXuiModule	0xb4	byte	field_b4	zeroed in ctor
+field	CXuiModule	0xb5	byte	field_b5	zeroed in ctor
+
+struct	Connect::ClassData	0x20	-	size is a minimum (last field 0x1c); ctor args packed into 0x08; 0x0c/0x10/0x14 form a parent/child/sibling link
+field	Connect::ClassData	0x00	void*	vftable
+field	Connect::ClassData	0x04	void*	field_04	refcounted buffer (InterlockedIncrement/Decrement at ptr-4); freed at 0
+field	Connect::ClassData	0x08	uint	field_08	packed from ctor args: ((param_6 << 8 | param_4) << 12) | param_5
+field	Connect::ClassData	0x0c	Connect::ClassData*	first_child	parent's list head; ctor sets parent+0xc = this
+field	Connect::ClassData	0x10	Connect::ClassData*	next_sibling	previous parent+0xc value; dtor restores parent+0xc
+field	Connect::ClassData	0x14	Connect::ClassData*	parent	parent node (0 if none)
+field	Connect::ClassData	0x18	uint	field_18	ctor param_7 (zeroed when no parent)
+field	Connect::ClassData	0x1c	int	depth	parent depth + 1 (0 if none)
+
+struct	Connect::NodeCache	0x0c	-	dtor chains sr::ProjectileCache::vf00 (base not in list, no spec); own fields guessed to start at 0x04; size is a minimum
+field	Connect::NodeCache	0x00	void*	vftable
+field	Connect::NodeCache	0x04	void*	field_04	tree holder {?, head ptr at +4, size at +8}; freed in dtor, zeroed
+field	Connect::NodeCache	0x08	void*	field_08	second tree holder (RbTree), same layout as 0x04; freed in dtor, zeroed
+
+struct	Connect::ParamErrorBase	0x5b4	-	ctor 00485b10 sets vftable, zeroes 0x04-0x0c; size is a minimum (last field 0x5ac double). Field types are guessed from mixed access (int/float/undefined4) across 83 methods, which may include other objects
+field	Connect::ParamErrorBase	0x00	void*	vftable
+field	Connect::ParamErrorBase	0x04	void*	field_04	array with element count at -4, destroyed by _eh_vector_destructor_iterator_ (StrBuf_Release)
+field	Connect::ParamErrorBase	0x08	int	field_08	zeroed in ctor
+field	Connect::ParamErrorBase	0x0c	int	field_0c	zeroed in ctor
+field	Connect::ParamErrorBase	0x10	float	field_10	access in 9 methods
+field	Connect::ParamErrorBase	0x14	float	field_14	access in 7 methods
+field	Connect::ParamErrorBase	0x18	float	field_18	access in 11 methods
+field	Connect::ParamErrorBase	0x1c	float	field_1c	access in 4 methods
+field	Connect::ParamErrorBase	0x20	float	field_20	access in 2 methods
+field	Connect::ParamErrorBase	0x24	float	field_24	access in 3 methods
+field	Connect::ParamErrorBase	0x28	int	field_28	access in 5 methods
+field	Connect::ParamErrorBase	0x2c	int	field_2c	access in 1 method
+field	Connect::ParamErrorBase	0x30	int	field_30	access in 2 methods
+field	Connect::ParamErrorBase	0x34	int	field_34	access in 3 methods
+field	Connect::ParamErrorBase	0x38	int	field_38	access in 3 methods
+field	Connect::ParamErrorBase	0x3c	int	field_3c	access in 6 methods
+field	Connect::ParamErrorBase	0x40	int	field_40	access in 3 methods
+field	Connect::ParamErrorBase	0x44	int	field_44	access in 2 methods
+field	Connect::ParamErrorBase	0x50	int	field_50	access in 2 methods
+field	Connect::ParamErrorBase	0x58	int	field_58	access in 2 methods
+field	Connect::ParamErrorBase	0x5c	int	field_5c	access in 1 method
+field	Connect::ParamErrorBase	0x60	uint	field_60	access in 6 methods
+field	Connect::ParamErrorBase	0x64	uint	field_64	access in 3 methods
+field	Connect::ParamErrorBase	0x68	int	field_68	access in 9 methods
+field	Connect::ParamErrorBase	0x6c	uint	field_6c	access in 3 methods
+field	Connect::ParamErrorBase	0x70	double	field_70	one 8-byte access
+field	Connect::ParamErrorBase	0x78	int	field_78	access in 7 methods
+field	Connect::ParamErrorBase	0x7c	int	field_7c	access in 2 methods
+field	Connect::ParamErrorBase	0x94	int	field_94	one access
+field	Connect::ParamErrorBase	0x98	int	field_98	access in 3 methods
+field	Connect::ParamErrorBase	0x9c	int	field_9c	access in 6 methods
+field	Connect::ParamErrorBase	0xa0	uint	field_a0	access in 4 methods
+field	Connect::ParamErrorBase	0xa8	int	field_a8	one access
+field	Connect::ParamErrorBase	0xb4	int	field_b4	one access (int*)
+field	Connect::ParamErrorBase	0xb8	int	field_b8	int* access in 2 methods
+field	Connect::ParamErrorBase	0xdc	int	field_dc	access in 18 methods
+field	Connect::ParamErrorBase	0xe0	uint	field_e0	access in 8 methods
+field	Connect::ParamErrorBase	0xf4	int	field_f4	one access
+field	Connect::ParamErrorBase	0x100	int	field_100	access in 2 methods
+field	Connect::ParamErrorBase	0x108	int	field_108	access in 2 methods
+field	Connect::ParamErrorBase	0x10c	int	field_10c	access in 2 methods
+field	Connect::ParamErrorBase	0x13c	void*	list_head	sentinel node of a list (pointer dereferenced to walk it)
+field	Connect::ParamErrorBase	0x140	int	field_140	one access
+field	Connect::ParamErrorBase	0x144	int	field_144	one access
+field	Connect::ParamErrorBase	0x158	int	field_158	access in 2 methods
+field	Connect::ParamErrorBase	0x15c	void*	field_15c	int* access in 1 method
+field	Connect::ParamErrorBase	0x160	int	field_160	access in 3 methods
+field	Connect::ParamErrorBase	0x168	ushort	field_168	access in 4 methods
+field	Connect::ParamErrorBase	0x17c	void*	field_17c	int* access in 1 method
+field	Connect::ParamErrorBase	0x180	void*	field_180	int* access in 2 methods
+field	Connect::ParamErrorBase	0x234	int	field_234	one access
+field	Connect::ParamErrorBase	0x288	int	field_288	one access
+field	Connect::ParamErrorBase	0x290	int	field_290	one access
+field	Connect::ParamErrorBase	0x294	int	field_294	one access
+field	Connect::ParamErrorBase	0x298	int	field_298	one access
+field	Connect::ParamErrorBase	0x29c	int	field_29c	one access
+field	Connect::ParamErrorBase	0x2e0	uint	field_2e0	access in 4 methods
+field	Connect::ParamErrorBase	0x2e4	int	field_2e4	access in 2 methods
+field	Connect::ParamErrorBase	0x384	void*	field_384	int* access in 1 method
+field	Connect::ParamErrorBase	0x388	void*	field_388	int* access in 2 methods
+field	Connect::ParamErrorBase	0x400	int	field_400	one access
+field	Connect::ParamErrorBase	0x508	int	field_508	access in 2 methods
+field	Connect::ParamErrorBase	0x50c	int	field_50c	access in 2 methods
+field	Connect::ParamErrorBase	0x564	double	field_564	8-byte access (run of doubles at 8-byte stride to 0x5b0)
+field	Connect::ParamErrorBase	0x56c	double	field_56c	8-byte access
+field	Connect::ParamErrorBase	0x574	double	field_574	8-byte access
+field	Connect::ParamErrorBase	0x57c	double	field_57c	8-byte access
+field	Connect::ParamErrorBase	0x584	double	field_584	8-byte access
+field	Connect::ParamErrorBase	0x58c	double	field_58c	8-byte access
+field	Connect::ParamErrorBase	0x594	double	field_594	8-byte access
+field	Connect::ParamErrorBase	0x59c	double	field_59c	8-byte access
+field	Connect::ParamErrorBase	0x5a4	double	field_5a4	8-byte access
+field	Connect::ParamErrorBase	0x5ac	double	field_5ac	8-byte access

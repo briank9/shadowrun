@@ -1,0 +1,11 @@
+# wave 0 batch 003: 10 classes. Output: tools/structs/layer1/wave_0/batch_003.tsv
+class Elemental::RenderTargetManager	15 methods	direct bases: -
+class Elemental::Snapshot	8 methods	direct bases: -
+class FPStateSaver	12 methods	direct bases: -
+class Generic::Clock	3 methods	direct bases: -
+class Generic::HeapSection	1 methods	direct bases: -
+class Generic::HeapTier	3 methods	direct bases: -
+class Generic::Obfuscated	7 methods	direct bases: -
+class Generic::Thread	4 methods	direct bases: -
+class IO::LoadCommand	2 methods	direct bases: -
+class IO::ReadCommand	6 methods	direct bases: -

@@ -1,0 +1,201 @@
+# wave 0 batch 007 (layer1): 9 classes, all depth-0 (no direct bases). Evidence: ctor/dtor bodies and field_usage.py offsets.
+# Sizes are minimums (largest proven offset + access size) unless marked exact.
+struct	gaia::AIMap_PositionInfo	0x520	-	no base; vftable stored at 0 in ctor; size is a minimum (largest offset 0x518 double)
+field	gaia::AIMap_PositionInfo	0x00	void*	vftable	stored in ctor
+field	gaia::AIMap_PositionInfo	0x04	void*	field_04	freed in dtor (Mem_FreeOrRelease)
+field	gaia::AIMap_PositionInfo	0x08	uint	field_08	set from constant in ctor
+field	gaia::AIMap_PositionInfo	0x0c	uint	field_0c	set from constant in ctor
+field	gaia::AIMap_PositionInfo	0x10	uint	field_10	set from constant in ctor
+field	gaia::AIMap_PositionInfo	0x20	Handle	hRef_20	handle into g_HandleTable, validated with check table
+field	gaia::AIMap_PositionInfo	0x40	int	field_40	set to 5 in ctor
+field	gaia::AIMap_PositionInfo	0x44	float	field_44	read as float in one method, 2-byte test in another (type unsure)
+field	gaia::AIMap_PositionInfo	0x48	float	field_48	set from formula in ctor
+field	gaia::AIMap_PositionInfo	0x4c	int	field_4c	zeroed in ctor
+field	gaia::AIMap_PositionInfo	0x60	int	field_60	written from return address in one method (suspect decompiler artifact)
+field	gaia::AIMap_PositionInfo	0x64	int	field_64	-1 in ctor
+field	gaia::AIMap_PositionInfo	0x74	int	field_74	read in one method
+field	gaia::AIMap_PositionInfo	0x7c	int	field_7c	copied from other object +0x450
+field	gaia::AIMap_PositionInfo	0x80	int	field_80	copied from other object +0x454
+field	gaia::AIMap_PositionInfo	0x84	int	field_84	copied from other object +0x458
+field	gaia::AIMap_PositionInfo	0x88	float	field_88	float in one method, int copy in another
+field	gaia::AIMap_PositionInfo	0x8c	int	field_8c	int copy from other object or 0
+field	gaia::AIMap_PositionInfo	0x90	int	field_90	copied from other object +0x1c
+field	gaia::AIMap_PositionInfo	0x98	double	field_98	compared against time values
+field	gaia::AIMap_PositionInfo	0xa0	void*	field_a0	object pointer, its +0x1a0 tested == 3
+field	gaia::AIMap_PositionInfo	0xa4	float	field_a4	read in one method
+field	gaia::AIMap_PositionInfo	0xa8	float	field_a8	set from constant in ctor
+field	gaia::AIMap_PositionInfo	0xac	float	field_ac	set from constant in ctor
+field	gaia::AIMap_PositionInfo	0xb0	float	field_b0	set from constant in ctor
+field	gaia::AIMap_PositionInfo	0xb8	double	field_b8	set from float value in one method
+field	gaia::AIMap_PositionInfo	0xcc	int	field_cc	read in one method
+field	gaia::AIMap_PositionInfo	0xd0	int	field_d0	index used in *0x40 table calc
+field	gaia::AIMap_PositionInfo	0xd4	int	field_d4	index used in short table (*2)
+field	gaia::AIMap_PositionInfo	0xd8	int	field_d8	index used in *0x1c table calc
+field	gaia::AIMap_PositionInfo	0xdc	int	field_dc	index used in *0x1c table calc
+field	gaia::AIMap_PositionInfo	0xec	int	field_ec	read in one method
+field	gaia::AIMap_PositionInfo	0xf0	int	field_f0	index used in *0x40 table calc
+field	gaia::AIMap_PositionInfo	0x100	uint	field_100	copied to local in one method
+field	gaia::AIMap_PositionInfo	0x104	uint	field_104	copied to local in one method
+field	gaia::AIMap_PositionInfo	0x108	uint	field_108	copied to local in one method
+field	gaia::AIMap_PositionInfo	0x10c	int	field_10c	read in one method
+field	gaia::AIMap_PositionInfo	0x110	int	field_110	index used in *0x40 table calc
+field	gaia::AIMap_PositionInfo	0x114	int	field_114	passed to Tile_ComputeGridCoords
+field	gaia::AIMap_PositionInfo	0x120	uint	field_120	copied to local in one method
+field	gaia::AIMap_PositionInfo	0x124	uint	field_124	copied to local in one method
+field	gaia::AIMap_PositionInfo	0x128	uint	field_128	copied to local in one method
+field	gaia::AIMap_PositionInfo	0x138	int	field_138	compared to 0xc, 6, 8 (state-like)
+field	gaia::AIMap_PositionInfo	0x140	int	field_140	read in one method
+field	gaia::AIMap_PositionInfo	0x144	int	field_144	read in one method
+field	gaia::AIMap_PositionInfo	0x154	float	field_154	passed to Tile_ComputeGridCoords
+field	gaia::AIMap_PositionInfo	0x15c	void*	vec_15c_begin	vector begin, 4-byte elements (count = (end-begin) >> 2)
+field	gaia::AIMap_PositionInfo	0x160	void*	vec_160_end	vector end for the 0x15c vector
+field	gaia::AIMap_PositionInfo	0x194	void*	vec_194_begin	vector begin, 32-byte elements (count = (end-begin) >> 5)
+field	gaia::AIMap_PositionInfo	0x198	void*	vec_198_end	vector end for the 0x194 vector
+field	gaia::AIMap_PositionInfo	0x19c	void*	vec_19c_cap	vector capacity end for the 0x194 vector
+field	gaia::AIMap_PositionInfo	0x1a0	uint	field_1a0	set from uVar5 in one method
+field	gaia::AIMap_PositionInfo	0x1a4	uint	field_1a4	set from uVar5 in one method
+field	gaia::AIMap_PositionInfo	0x1d0	void*	field_1d0	object pointer, its +0x60 passed to Math_ComputeDirFromAngles
+field	gaia::AIMap_PositionInfo	0x1d8	void*	field_1d8	object pointer, its +0x16c tested
+field	gaia::AIMap_PositionInfo	0x518	double	field_518	set from float math in one method
+
+struct	gaia::AIStimulus	0x68	-	no base; vftable stored at 0 in ctor; size is a minimum (largest offset 0x60 double)
+field	gaia::AIStimulus	0x00	void*	vftable	stored in ctor
+field	gaia::AIStimulus	0x08	void*	owner	object with vfunc +0x184 and time double at +0x30 (read in most methods)
+field	gaia::AIStimulus	0x0c	float	field_0c	set from param in one method, tested > 0
+field	gaia::AIStimulus	0x10	float	field_10	accumulator (+= param in one method)
+field	gaia::AIStimulus	0x18	double	field_18	timestamp copied from owner +0x30
+field	gaia::AIStimulus	0x20	double	field_20	zeroed in ctor, then timestamp from owner +0x30
+field	gaia::AIStimulus	0x28	double	field_28	timestamp copied from owner +0x30
+field	gaia::AIStimulus	0x30	double	field_30	timestamp copied from owner +0x30
+field	gaia::AIStimulus	0x38	double	field_38	zeroed in ctor, then timestamp from owner +0x30
+field	gaia::AIStimulus	0x40	short	field_40	copied from param+0x16c
+field	gaia::AIStimulus	0x42	short	field_42	copied from field 0x40, zeroed in one method
+field	gaia::AIStimulus	0x44	short	field_44	copied in one method
+field	gaia::AIStimulus	0x46	short	field_46	copied in one method
+field	gaia::AIStimulus	0x48	short	field_48	zeroed in one method
+field	gaia::AIStimulus	0x4a	short	field_4a	copied from param+0x1d8 +0x130
+field	gaia::AIStimulus	0x50	void*	vec_begin	vector begin of void* entries (dtor frees each, Mem_FreeOrRelease)
+field	gaia::AIStimulus	0x54	void*	vec_end	vector end, decremented by 4 per entry in dtor
+field	gaia::AIStimulus	0x58	int	vec_cap	capacity end, zeroed in dtor
+field	gaia::AIStimulus	0x60	double	field_60	initialised to -10.0 in ctor, timestamp compared in one method
+
+struct	gaia::AIUtil_AStar	0xe0	-	no base; vftable stored at 0 in ctor; size is a minimum (largest offset 0xdc)
+field	gaia::AIUtil_AStar	0x00	void*	vftable	stored in ctor
+field	gaia::AIUtil_AStar	0x04	byte	field_04	zeroed in ctor
+field	gaia::AIUtil_AStar	0x08	int	field_08	zeroed in ctor
+field	gaia::AIUtil_AStar	0x0c	int	field_0c	zeroed in ctor
+field	gaia::AIUtil_AStar	0x10	int	field_10	zeroed in ctor
+field	gaia::AIUtil_AStar	0x14	int	field_14	zeroed in ctor
+field	gaia::AIUtil_AStar	0x1c	void*	ptr_1c	freed in dtor (Mem_FreeOrRelease)
+field	gaia::AIUtil_AStar	0x20	int	field_20	zeroed in one method
+field	gaia::AIUtil_AStar	0x28	void*	ptr_28	freed in dtor (Mem_FreeOrRelease)
+field	gaia::AIUtil_AStar	0x2c	int	field_2c	zeroed in one method
+# 0x30..0xd0: array of 4 x 0x28-byte elements (_eh_vector_constructor_iterator_ / _eh_vector_destructor_iterator_ in ctor/dtor); element layout not listed
+field	gaia::AIUtil_AStar	0xd4	void*	ptr_d4	freed in dtor (Mem_FreeOrRelease)
+field	gaia::AIUtil_AStar	0xd8	int	field_d8	zeroed in ctor and dtor
+field	gaia::AIUtil_AStar	0xdc	int	field_dc	zeroed in ctor and dtor
+
+struct	gaia::Threat	0x4d0	-	no base; vftable stored at 0 in ctor; size is a minimum (largest offset 0x4c8 pointer)
+field	gaia::Threat	0x00	void*	vftable	stored in ctor
+field	gaia::Threat	0x14	Handle	hA_14	handle into g_HandleTable, object looked up
+field	gaia::Threat	0x18	Handle	hB_18	handle into g_HandleTable, validated with check table
+field	gaia::Threat	0x1c	int	field_1c	zeroed in one method
+field	gaia::Threat	0x104	float	field_104	read in one method
+field	gaia::Threat	0x108	float	field_108	read in one method
+field	gaia::Threat	0x10c	float	field_10c	read in one method
+field	gaia::Threat	0x140	uint	field_140	copied from other Threat +0x140 or object value
+field	gaia::Threat	0x144	uint	field_144	copied from other Threat +0x144 or object value
+field	gaia::Threat	0x14c	uint	field_14c	copied from object value (3-dword group 0x14c..0x154)
+field	gaia::Threat	0x150	uint	field_150	copied from object value (3-dword group)
+field	gaia::Threat	0x154	uint	field_154	copied from object value (3-dword group)
+field	gaia::Threat	0x15c	float	field_15c	copied from other object +0x14 (3-float group 0x15c..0x164)
+field	gaia::Threat	0x160	float	field_160	copied from other object +0x18
+field	gaia::Threat	0x164	float	field_164	copied from other object +0x1c
+field	gaia::Threat	0x16c	short	field_16c	tested != 0 in one method
+field	gaia::Threat	0x17c	float	field_17c	compared in one method
+field	gaia::Threat	0x20c	float	field_20c	read in one method
+field	gaia::Threat	0x44c	int	slot_44c	slot id, -1 = none; Slots_ClearIfMatchId in dtor
+field	gaia::Threat	0x450	int	slot_450	slot id, -1 = none; Slots_ClearIfMatchId in dtor
+field	gaia::Threat	0x454	int	slot_454	slot id, -1 = none; Slots_ClearIfMatchId in dtor
+field	gaia::Threat	0x458	float	field_458	-1.0 in one method, compared <= 0 in another
+field	gaia::Threat	0x45c	float	field_45c	copied from param+0x45c (max-style update)
+field	gaia::Threat	0x460	float	field_460	compared to 0.5 and 0.8 in one method
+field	gaia::Threat	0x464	float	field_464	copied from field 0x460
+field	gaia::Threat	0x468	int	field_468	set to 14 in two methods
+field	gaia::Threat	0x46c	int	field_46c	zeroed in two methods
+field	gaia::Threat	0x470	uint	flags_470	low 4 bits cleared (& 0xfffffff0)
+field	gaia::Threat	0x478	double	field_478	timestamp compared against owner time
+field	gaia::Threat	0x480	double	field_480	zeroed in one method, accumulated in another
+field	gaia::Threat	0x4a0	double	field_4a0	compared against time - 5.0
+field	gaia::Threat	0x4a8	double	field_4a8	copied from other object +0x30
+field	gaia::Threat	0x4b0	int	field_4b0	compared < 3 in two methods
+field	gaia::Threat	0x4b4	int	field_4b4	count tested != 0, also refcount-style field of the object at 0x4c8
+field	gaia::Threat	0x4b8	double	field_4b8	time offset compared in one method
+field	gaia::Threat	0x4c0	double	field_4c0	time offset compared in one method
+field	gaia::Threat	0x4c8	void*	ref_4c8	refcounted object pointer; dtor decrements its int at +0x4b4
+
+struct	sr::ClimbableContact	0x04	-	no base; vftable stored at 0 in vf00 (deleting dtor shape); only vftable proven, size is a minimum
+field	sr::ClimbableContact	0x00	void*	vftable	stored in vf00
+
+struct	sr::NetUpdate	0x272	-	no base; vftable stored at 0 in ctor; size is a minimum (largest offset 0x1e0). Netlib::Bitstream is constructed at 0x198 (its size unknown; fields 0x19c..0x1d4 may fall inside it, check when its spec exists)
+field	sr::NetUpdate	0x00	void*	vftable	stored in ctor
+field	sr::NetUpdate	0x09	byte	field_09	read in ctor (dtor-side tree key)
+field	sr::NetUpdate	0x0a	byte	field_0a	read in ctor (dtor-side tree key)
+field	sr::NetUpdate	0x58	int	field_58	compared with a 2-dword key (0x58,0x5c) in two methods
+field	sr::NetUpdate	0x5c	int	field_5c	compared with a 2-dword key (0x58,0x5c) in two methods
+field	sr::NetUpdate	0x60	uint	field_60	computed time value (600-based formula) in one method
+field	sr::NetUpdate	0x64	int	field_64	index, *0x10 used in one method
+field	sr::NetUpdate	0x68	void*	ptr_68	array of uint indexed by int*4, freed in dtor
+field	sr::NetUpdate	0x190	Handle	hRef_190	handle into g_HandleTable, validated with check table
+field	sr::NetUpdate	0x194	int	field_194	read in one method
+field	sr::NetUpdate	0x19c	int	field_19c	== 2 tested in ctor and in one method (flag)
+field	sr::NetUpdate	0x1d0	uint	field_1d0	set from param in one method
+field	sr::NetUpdate	0x1d4	int	field_1d4	bit count passed to Bitstream_ReadBits
+field	sr::NetUpdate	0x1e0	int	field_1e0	read in ctor (tree key)
+field	sr::NetUpdate	0x270	byte	field_270	tree key byte (ctor, passed to Tree_FindNodeOrEnd)
+field	sr::NetUpdate	0x271	byte	flag_271	!= 0 gates an out_of_range throw in ctor
+
+method	0085b3f0	ReadPayloadBits	vf04: Bitstream_ReadBits on the embedded bitstream, bit count from +0x1d4
+
+struct	sr::StateOfTheWorldChange	0x10	-	no base; vftable stored at 0 in ctor; ctor shares a 2nd ctor that stores BipedResurrectionChange::vftable first (derived class exists); exact size unknown
+field	sr::StateOfTheWorldChange	0x00	void*	vftable	stored in ctor
+field	sr::StateOfTheWorldChange	0x04	byte	field_04	zeroed in ctor
+field	sr::StateOfTheWorldChange	0x08	int	id_08	unique id from global counter DAT_0195a208 (incremented in ctor)
+field	sr::StateOfTheWorldChange	0x0c	void*	ptr_0c	freed in dtor (Mem_FreeOrRelease)
+
+struct	sr::XUICommand	0x88	-	no base; vftable stored at 0 in ctor (XUIAlertCommand::vftable stored by a copy-ctor, so XUICommand is a base of XUIAlertCommand); size is a minimum (largest offset 0x84)
+field	sr::XUICommand	0x00	void*	vftable	stored in ctor
+field	sr::XUICommand	0x04	int	field_04	copied from param in copy ctor
+field	sr::XUICommand	0x08	int	field_08	copied from param in copy ctor
+field	sr::XUICommand	0x0c	int	field_0c	copied from param in copy ctor
+field	sr::XUICommand	0x10	int	field_10	copied from param, tested != 0 in one method
+field	sr::XUICommand	0x14	void*	str_14	refcounted buffer pointer, refcount at -4 (InterlockedIncrement in copy ctor)
+field	sr::XUICommand	0x18	int	field_18	copied from param in copy ctor
+field	sr::XUICommand	0x70	void*	obj_70	object pointer, its +0x54 compared with param+0x10 (id match)
+field	sr::XUICommand	0x78	void*	arr_78	array of object pointers indexed by uint
+field	sr::XUICommand	0x7c	uint	count_7c	compared with index in one method
+field	sr::XUICommand	0x80	uint	field_80	read in one method
+field	sr::XUICommand	0x84	int	field_84	read in one method
+
+struct	sr::srTitleStorage	0x184	-	no base; a second vftable at 0x13c implies an embedded secondary interface (its range not listed); size is a minimum (largest offset 0x180)
+field	sr::srTitleStorage	0x00	int	field_00	zeroed at end of ctor (may be a base sub-object start)
+field	sr::srTitleStorage	0x38	void*	field_38	address passed as array header (in_ECX+0x38) to ReleaseRefArrayRange
+field	sr::srTitleStorage	0x3c	void*	field_3c	compared with an array pointer in one method, passed to StrArray_AssignRange
+field	sr::srTitleStorage	0x40	int	field_40	count passed to ReleaseRefArrayRange
+field	sr::srTitleStorage	0x13c	void*	vftable_13c	second vftable stored in ctor
+field	sr::srTitleStorage	0x140	int	field_140	set to 20000 in ctor
+field	sr::srTitleStorage	0x144	int	field_144	zeroed in ctor
+field	sr::srTitleStorage	0x148	float	field_148	set to 14.0 in ctor
+field	sr::srTitleStorage	0x14c	int	field_14c	zeroed in ctor
+field	sr::srTitleStorage	0x150	float	field_150	set to 15.0 in ctor
+field	sr::srTitleStorage	0x154	float	field_154	set to 24.0 in ctor
+field	sr::srTitleStorage	0x158	int	field_158	zeroed in ctor
+field	sr::srTitleStorage	0x15c	float	field_15c	set to 25.0 in ctor
+field	sr::srTitleStorage	0x160	float	field_160	set to 30.0 in ctor
+field	sr::srTitleStorage	0x164	int	field_164	zeroed in ctor
+field	sr::srTitleStorage	0x168	float	field_168	set to 35.0 in ctor
+field	sr::srTitleStorage	0x16c	float	field_16c	set to 256.0 in ctor
+field	sr::srTitleStorage	0x170	int	field_170	zeroed in ctor
+field	sr::srTitleStorage	0x178	int	field_178	zeroed in ctor
+field	sr::srTitleStorage	0x17c	int	field_17c	zeroed in ctor
+field	sr::srTitleStorage	0x180	int	field_180	zeroed in ctor

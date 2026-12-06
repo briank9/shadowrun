@@ -1,0 +1,11 @@
+# wave 0 batch 002: 10 classes. Output: tools/structs/layer1/wave_0/batch_002.tsv
+class Dice	6 methods	direct bases: -
+class DirectX::Controller	9 methods	direct bases: -
+class DirectX::DeferredDeleteable	5 methods	direct bases: -
+class DirectX::DeviceBinding	8 methods	direct bases: -
+class DirectX::GenericInput	9 methods	direct bases: -
+class DirectX::Mixer	5 methods	direct bases: -
+class DirectX::Rasterizer	81 methods	direct bases: -
+class Elemental::DrawBucket	3 methods	direct bases: -
+class Elemental::DrawCommand	2 methods	direct bases: -
+class Elemental::Ghost	2 methods	direct bases: -

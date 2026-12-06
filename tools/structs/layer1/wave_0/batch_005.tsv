@@ -1,0 +1,106 @@
+# Struct spec for wave 0 batch 005 (Netlib classes), layer 1 layout. Format as adept_entity.tsv.
+# No class in this batch has a direct base (all depth-0). Vftable at 0x00 where a class stores its vftable in the ctor or has virtuals.
+struct	Netlib::DyconetConnection	0xf70	-	size is a minimum (last offset used 0xf6c); 30 methods; timer block 0x700-0x718; fields outside 0x00-0x0c mostly from method use, not ctor
+field	Netlib::DyconetConnection	0x00	void*	vftable	depth-0 class with virtuals
+field	Netlib::DyconetConnection	0x08	int	field_08	passed to Class_CopyStateAndInit with subobject at 0x10
+field	Netlib::DyconetConnection	0x14	int	field_14	read as value in one method
+field	Netlib::DyconetConnection	0x68	int	field_68	compared with 7 in one method, logged in another
+field	Netlib::DyconetConnection	0x70	int	field_70	copied from a message member
+field	Netlib::DyconetConnection	0x74	int	field_74	copied from a message member
+field	Netlib::DyconetConnection	0x78	int	field_78	set to 0x16 in one method
+field	Netlib::DyconetConnection	0x6f8	void*	name	char* printed with %s in "added member" / "removed member" log lines
+field	Netlib::DyconetConnection	0x6fc	void*	field_6fc	zeroed in one method; +8 read in another
+field	Netlib::DyconetConnection	0x700	int	field_700	timer block: with 0x704 == INT_MIN means unset
+field	Netlib::DyconetConnection	0x704	int	field_704	copied from 0x714
+field	Netlib::DyconetConnection	0x708	int	field_708	set to now - 0x710
+field	Netlib::DyconetConnection	0x710	int	field_710	timestamp, compared against now
+field	Netlib::DyconetConnection	0x714	int	field_714	timestamp set to now
+field	Netlib::DyconetConnection	0x718	int	field_718	zeroed
+field	Netlib::DyconetConnection	0xa94	void*	field_a94	subobject pointer; byte flags read at +0x209 and +0x20b, byte written at +0x59
+field	Netlib::DyconetConnection	0xadc	uint	field_adc	8-byte copy from another object at +0x2c0
+field	Netlib::DyconetConnection	0xae4	ushort	field_ae4	2-byte copy from another object at +0x2c8
+field	Netlib::DyconetConnection	0xae6	uint	field_ae6	8-byte copy
+field	Netlib::DyconetConnection	0xaee	uint	field_aee	8-byte copy
+field	Netlib::DyconetConnection	0xaf6	ushort	field_af6	2-byte copy
+field	Netlib::DyconetConnection	0xbac	int	field_bac	set to 4
+field	Netlib::DyconetConnection	0xbb0	int	field_bb0	set to 0x80000000 (unset sentinel)
+field	Netlib::DyconetConnection	0xbfc	int	field_bfc	set to 4
+field	Netlib::DyconetConnection	0xc00	int	field_c00	copied in and out
+field	Netlib::DyconetConnection	0xc04	int	field_c04	copied in and out
+field	Netlib::DyconetConnection	0xc08	int	field_c08	copied in and out
+field	Netlib::DyconetConnection	0xc54	int	field_c54	stored from a pointer argument
+field	Netlib::DyconetConnection	0xca0	int	field_ca0	stored from a pointer argument
+field	Netlib::DyconetConnection	0xca4	int	field_ca4	stored from a pointer argument
+field	Netlib::DyconetConnection	0xca8	int	field_ca8	zeroed in 4 methods
+field	Netlib::DyconetConnection	0xd5c	int	field_d5c	set to 4
+field	Netlib::DyconetConnection	0xd60	int	field_d60	set to 0x80000000 (unset sentinel)
+field	Netlib::DyconetConnection	0xe00	int	field_e00	zeroed in 3 methods
+field	Netlib::DyconetConnection	0xe08	int	field_e08	stored from a pointer argument
+field	Netlib::DyconetConnection	0xe10	int	field_e10	timestamp copied from an argument
+field	Netlib::DyconetConnection	0xe14	int	field_e14	copied from an argument
+field	Netlib::DyconetConnection	0xe18	int	field_e18	zeroed; compared with a 100 ms style window
+field	Netlib::DyconetConnection	0xe1c	int	field_e1c	set to 0x80000000 or copied from 0x714
+field	Netlib::DyconetConnection	0xe20	int	field_e20	timestamp pair with 0xe24
+field	Netlib::DyconetConnection	0xe24	int	field_e24	timestamp pair with 0xe20 (INT_MIN sentinel)
+field	Netlib::DyconetConnection	0xe28	void*	field_e28	pointer; +8 read in 5 methods
+field	Netlib::DyconetConnection	0xe78	int	field_e78	zeroed
+field	Netlib::DyconetConnection	0xed0	int	field_ed0	timestamp pair with 0xed4
+field	Netlib::DyconetConnection	0xed4	int	field_ed4	timestamp pair with 0xed0 (INT_MIN sentinel)
+field	Netlib::DyconetConnection	0xf60	int	field_f60	zeroed or set to 0xb
+field	Netlib::DyconetConnection	0xf68	int	field_f68	stored from a local
+field	Netlib::DyconetConnection	0xf6c	int	field_f6c	stored from a local
+
+struct	Netlib::GameDataPipe	0x10	-	size is a minimum (last offset 0x0c); vf07 sets data, vf08 clears it
+field	Netlib::GameDataPipe	0x00	void*	vftable	ctor stores vftable
+field	Netlib::GameDataPipe	0x04	uint	field_04	zeroed in ctor and vf08; set to param in vf07
+field	Netlib::GameDataPipe	0x08	bool	field_08	zeroed in ctor and vf08; set to 1 in vf07
+field	Netlib::GameDataPipe	0x0c	uint	field_0c	set to param in vf07; zeroed in vf08
+method	0066a6f0	SetData	vf07 stores two values and sets the valid flag
+
+struct	Netlib::Hive	0x29	-	size is a minimum (last offset 0x28); ctor allocates an array of capacity*4 bytes at 0x1c, freed in the dtor
+field	Netlib::Hive	0x00	void*	vftable	ctor stores vftable
+field	Netlib::Hive	0x08	void*	field_08	zeroed in ctor; object with vfunc +8, called with 1 in dtor if set
+field	Netlib::Hive	0x0c	uint	capacity	ctor parameter; multiplied by 4 for the array allocation at 0x1c
+field	Netlib::Hive	0x10	byte	field_10	set to 1 in ctor
+field	Netlib::Hive	0x14	int	field_14	zeroed in ctor
+field	Netlib::Hive	0x18	int	field_18	zeroed in ctor
+field	Netlib::Hive	0x1c	void*	items	allocated capacity*4 bytes in ctor; freed in dtor
+field	Netlib::Hive	0x20	int	field_20	zeroed in ctor
+field	Netlib::Hive	0x24	int	field_24	set to 0x80000000 in ctor (unset sentinel)
+field	Netlib::Hive	0x28	byte	field_28	zeroed in ctor
+method	00658c90	ScalarDeletingDtor	vf00: calls ctor_dtor, frees the object when bit 0 of param is set
+
+struct	Netlib::HiveState	0x4	-	only the vftable is seen; size is a minimum
+field	Netlib::HiveState	0x00	void*	vftable	ctor stores vftable
+
+struct	Netlib::LiveAdvertisedGame	0x254	-	size is a minimum (last offset 0x250); fields 0xdc-0xe4 copied from a parameter object; vf00 tests 0xec/0xf0
+field	Netlib::LiveAdvertisedGame	0x00	void*	vftable	depth-0 class with virtuals
+field	Netlib::LiveAdvertisedGame	0xdc	int	field_dc	copied from parameter at +0x10
+field	Netlib::LiveAdvertisedGame	0xe0	int	field_e0	copied from parameter at +0x14
+field	Netlib::LiveAdvertisedGame	0xe4	uint	field_e4	copied from a ushort parameter at +0xe
+field	Netlib::LiveAdvertisedGame	0xec	int	field_ec	== 1 together with 0xf0 == 0 or 1 makes vf00 return 0
+field	Netlib::LiveAdvertisedGame	0xf0	int	field_f0	see 0xec
+field	Netlib::LiveAdvertisedGame	0x248	ushort	field_248	zeroed in one method
+field	Netlib::LiveAdvertisedGame	0x24c	int	field_24c	set from a local
+field	Netlib::LiveAdvertisedGame	0x250	int	field_250	set to parameter at +0x3c plus a local
+
+struct	Netlib::LiveConnection	0x4	-	only the vftable is seen; size is a minimum
+field	Netlib::LiveConnection	0x00	void*	vftable	ctor stores vftable
+
+struct	Netlib::LocalUser	0xbc9	-	size is a minimum (last offset 0xbc8); ctor destroys two arrays of 0x34-byte entries: 52 entries at 0x9c and 2 entries at 0xb2c
+# 0x9c..0xb2c: array of 52 x 0x34-byte entries (vector destructor in ctor). 0xb2c..0xb94: array of 2 x 0x34-byte entries.
+field	Netlib::LocalUser	0x00	void*	vftable	ctor stores vftable
+field	Netlib::LocalUser	0xb94	int	field_b94	index into a name table; slot in DAT_0153cdc0 zeroed in ctor
+field	Netlib::LocalUser	0xbc8	bool	field_bc8	nonzero makes the ctor call a helper (w_Ordinal_5254)
+method	0063ba40	ScalarDeletingDtor	vf00: calls ctor_dtor, frees the object when bit 0 of param is set
+
+struct	Netlib::Logger	0x4	-	only the vftable is seen; ctor also stores this in global DAT_0153b588; size is a minimum
+field	Netlib::Logger	0x00	void*	vftable	ctor stores vftable
+
+struct	Netlib::Memory	0x4	-	only the vftable is seen; size is a minimum
+field	Netlib::Memory	0x00	void*	vftable	vf00 stores vftable
+method	006796c0	ScalarDeletingDtor	vf00: sets vftable, clears global DAT_0153caa8, frees the object when bit 0 of param is set
+
+struct	Netlib::Message	0x8	-	size is a minimum (last offset 0x04); vf00 reads through the pointer at 0x04
+field	Netlib::Message	0x00	void*	vftable	depth-0 class with virtuals
+field	Netlib::Message	0x04	void*	field_04	pointer to an object; vf00 reads its +0xc field

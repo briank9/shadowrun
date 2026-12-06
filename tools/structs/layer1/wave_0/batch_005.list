@@ -1,0 +1,11 @@
+# wave 0 batch 005: 10 classes. Output: tools/structs/layer1/wave_0/batch_005.tsv
+class Netlib::DyconetConnection	30 methods	direct bases: -
+class Netlib::GameDataPipe	3 methods	direct bases: -
+class Netlib::Hive	3 methods	direct bases: -
+class Netlib::HiveState	3 methods	direct bases: -
+class Netlib::LiveAdvertisedGame	4 methods	direct bases: -
+class Netlib::LiveConnection	3 methods	direct bases: -
+class Netlib::LocalUser	2 methods	direct bases: -
+class Netlib::Logger	5 methods	direct bases: -
+class Netlib::Memory	1 methods	direct bases: -
+class Netlib::Message	4 methods	direct bases: -

@@ -1,0 +1,10 @@
+# wave 0 batch 006: 9 classes. Output: tools/structs/layer1/wave_0/batch_006.tsv
+class Netlib::Moniker	58 methods	direct bases: -
+class Netlib::Transaction	9 methods	direct bases: -
+class Netlib::User	3 methods	direct bases: -
+class Netlib::VoiceDataPipe	7 methods	direct bases: -
+class TnT::IUploadManager	3 methods	direct bases: -
+class TnT::IUploadRequest	4 methods	direct bases: -
+class gaia::AIBlackboard	12 methods	direct bases: -
+class gaia::AIEmotion	8 methods	direct bases: -
+class gaia::AIEntity	11 methods	direct bases: -

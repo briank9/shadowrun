@@ -1,5 +1,5 @@
 // ApplyStructs.java - Ghidra headless post-script.
-// Reads every <dir>/*.tsv struct spec (format at the top of tools/structs/adept_entity.tsv) and:
+// Reads <dir>/layer1/wave_*/*.tsv then <dir>/*.tsv struct specs (format at the top of tools/structs/adept_entity.tsv) and:
 //   - creates/updates one Structure per class in category /<namespace path> (e.g. /Adept/Entity), base class embedded
 //     at offset 0 as field "base"; known fields placed at their offsets; size grows if needed;
 //   - turns each spec class namespace into a Ghidra class, so __thiscall methods get `this` typed as that struct;
@@ -34,6 +34,12 @@ public class ApplyStructs extends GhidraScript {
     private String leaf(String cls) { String[] p = cls.split("::"); return p[p.length - 1]; }
 
     private DataType type(String t) {
+        // array: <type>[<count>] , count decimal or 0x hex, e.g. byte[0x34] or Handle[8]
+        java.util.regex.Matcher am = java.util.regex.Pattern.compile("(.+)\\[(0x[0-9a-fA-F]+|\\d+)\\]").matcher(t);
+        if (am.matches()) {
+            DataType el = type(am.group(1));
+            return new ArrayDataType(el, Integer.decode(am.group(2)), el.getLength(), dtm);
+        }
         switch (t) {
             case "int": return IntegerDataType.dataType;
             case "uint": case "Handle": return UnsignedIntegerDataType.dataType;
@@ -67,24 +73,46 @@ public class ApplyStructs extends GhidraScript {
         File dir = new File(a.length > 0 ? a[0] : "tools/structs");
         boolean thiscallAll = a.length > 1 && a[1].equals("-thiscallAll");
         dtm = currentProgram.getDataTypeManager();
-        File[] specs = dir.listFiles((d, n) -> n.endsWith(".tsv"));
-        if (specs == null) { printerr("no specs in " + dir); return; }
-        Arrays.sort(specs);
+        // Spec files: <dir>/layer1/wave_*/*.tsv (Haiku layer 1) FIRST, then <dir>/*.tsv (hand specs) so hand work
+        // overrides a layer-1 struct of the same class. review/ is never read.
+        List<File> specs = new ArrayList<>();
+        File l1 = new File(dir, "layer1");
+        File[] waves = l1.listFiles(File::isDirectory);
+        if (waves != null) { Arrays.sort(waves); for (File w : waves) { File[] fs = w.listFiles((d, n) -> n.endsWith(".tsv")); if (fs != null) { Arrays.sort(fs); specs.addAll(Arrays.asList(fs)); } } }
+        File[] hand = dir.listFiles((d, n) -> n.endsWith(".tsv"));
+        if (hand != null) { Arrays.sort(hand); specs.addAll(Arrays.asList(hand)); }
+        if (specs.isEmpty()) { printerr("no specs in " + dir); return; }
+        Set<String> handClasses = new HashSet<>();
+        int bad = 0;
         for (File f : specs) {
+            boolean isHand = f.getParentFile().equals(dir);
+            // fields of a class are taken from the file that owns its struct line (hand spec wins over layer 1)
             try (BufferedReader r = new BufferedReader(new FileReader(f))) {
                 String line;
                 while ((line = r.readLine()) != null) {
                     if (line.isBlank() || line.startsWith("#")) continue;
                     String[] p = line.split("\t");
-                    switch (p[0]) {
-                        case "struct": structLine.put(p[1], p); break;
-                        case "field": fields.add(p); break;
-                        case "method": methods.add(p); break;
-                        case "label": labels.add(p); break;
-                    }
+                    try {
+                        switch (p[0]) {
+                            case "struct":
+                                Integer.decode(p[2]);
+                                if (p.length < 4) throw new IllegalArgumentException("short struct line");
+                                if (handClasses.contains(p[1]) && !isHand) break;
+                                if (isHand) { handClasses.add(p[1]); fields.removeIf(q -> q[1].equals(p[1])); }
+                                structLine.put(p[1], p); break;
+                            case "field":
+                                Integer.decode(p[2]);
+                                if (p.length < 5) throw new IllegalArgumentException("short field line");
+                                if (handClasses.contains(p[1]) && !isHand) break;
+                                fields.add(p); break;
+                            case "method": toAddr(p[1]); if (p.length >= 3) methods.add(p); break;
+                            case "label": toAddr(p[1]); if (p.length >= 3) labels.add(p); break;
+                        }
+                    } catch (Exception e) { bad++; printerr("bad line in " + f.getName() + ": " + line); }
                 }
             }
         }
+        if (bad > 0) println("APPLYSTRUCTS: skipped " + bad + " bad lines");
         // 1. create empty structs first (so pointer fields can refer to any of them)
         for (String[] p : structLine.values()) {
             int size = Integer.decode(p[2]);
@@ -95,19 +123,40 @@ public class ApplyStructs extends GhidraScript {
             if (p.length > 4) s.setDescription(p[4]);
             structs.put(p[1], s);
         }
-        // 2. bases (in dependency order: repeat until stable), then fields
-        for (int pass = 0; pass < 5; pass++)
-            for (String[] p : structLine.values())
-                if (!p[3].equals("-") && structs.containsKey(p[3])) {
-                    Structure base = structs.get(p[3]);
-                    place(structs.get(p[1]), 0, base, "base", "base class " + p[3]);
+        // 2. bases first, in dependency order (a class is finished - base + own fields - before anything embeds it).
+        Map<String, List<String[]>> fieldsOf = new HashMap<>();
+        for (String[] p : fields) fieldsOf.computeIfAbsent(p[1], k -> new ArrayList<>()).add(p);
+        Set<String> done = new HashSet<>();
+        int nf = 0, skipped = 0;
+        for (String cls : new ArrayList<>(structs.keySet())) {
+            Deque<String> chain = new ArrayDeque<>();
+            for (String c = cls; c != null && !done.contains(c) && !chain.contains(c); ) {
+                chain.push(c);
+                String b = structLine.get(c)[3];
+                c = (!b.equals("-") && structs.containsKey(b)) ? b : null;
+            }
+            while (!chain.isEmpty()) {
+                String c = chain.pop();
+                Structure s = structs.get(c);
+                String b = structLine.get(c)[3];
+                int baseLen = 0;
+                if (!b.equals("-") && structs.containsKey(b) && !b.equals(c)) {
+                    Structure base = structs.get(b);
+                    baseLen = base.getLength();
+                    place(s, 0, base, "base", "base class " + b);
                 }
-        int nf = 0;
-        for (String[] p : fields) {
-            Structure s = structs.get(p[1]);
-            if (s == null) { printerr("field for unknown struct " + p[1]); continue; }
-            place(s, Integer.decode(p[2]), type(p[3]), p[4], p.length > 5 ? p[5] : null); nf++;
+                for (String[] p : fieldsOf.getOrDefault(c, List.of())) {
+                    int off = Integer.decode(p[2]);
+                    DataType dt = type(p[3]);
+                    if (off < baseLen || dt == s) { skipped++; printerr("field inside base, skipped: " + String.join(" ", p)); continue; }
+                    try { place(s, off, dt, p[4], p.length > 5 ? p[5] : null); nf++; }
+                    catch (Exception e) { skipped++; printerr("field " + String.join(" ", p) + ": " + e.getMessage()); }
+                }
+                done.add(c);
+            }
         }
+        for (String[] p : fields) if (!structs.containsKey(p[1])) { skipped++; printerr("field for unknown struct " + p[1]); }
+        if (skipped > 0) println("APPLYSTRUCTS: skipped " + skipped + " fields");
         // 3. class namespaces + thiscall + method renames
         SymbolTable st = currentProgram.getSymbolTable();
         int tc = 0, ren = 0;

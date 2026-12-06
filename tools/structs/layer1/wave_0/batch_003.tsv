@@ -1,0 +1,132 @@
+# Struct spec read by tools/ApplyStructs.java. Lines (tab-separated):
+#   struct   <Class::Path>  <size hex>  <base Class::Path or ->  <comment>
+#   field    <Class::Path>  <offset hex> <type>  <name>  <comment>
+#   method   <address>      <new name (in the same class)>  <comment>
+# Wave 0 batch 003. Layout from ctor/dtor bodies and field usage. Bases are "-" in the list.
+# Note: field_usage.py attributes some this+offset code to these classes that really belongs to other classes
+# (Generic::Obfuscated has the 00783ff0 ctor_dtor which is sr::srPlayer; its offsets 0x1e8..0x2dc are not used here).
+
+struct	Elemental::RenderTargetManager	0x1c	-	size is a minimum (last field 0x18); no own ctor seen, dtor 0053b7c0 used for layout
+field	Elemental::RenderTargetManager	0x00	void*	vftable	stored in dtor 0053b7c0
+field	Elemental::RenderTargetManager	0x04	uint	field_04	returned by vf07 (0053b820)
+field	Elemental::RenderTargetManager	0x08	void*	array_08	array of 0xa0-byte elements with count cookie at -0x10 (dtor uses _eh_vector_destructor_iterator_); vf00/vf01 use its +4 as a handle (freed via vfunc 0x160, zeroed)
+field	Elemental::RenderTargetManager	0x0c	int	field_0c	read in one method, no other evidence
+field	Elemental::RenderTargetManager	0x10	void*	field_10	freed in dtor if nonzero
+field	Elemental::RenderTargetManager	0x18	void*	field_18	freed in dtor if nonzero
+
+struct	Elemental::Snapshot	0x2fc	-	size is a minimum (last field 0x2f8); layout from dtor 0055ab00 and vf01; fields are grouped in 16-byte sets: index, pointer, count, count
+field	Elemental::Snapshot	0x00	void*	vftable	stored in dtor 0055ab00
+field	Elemental::Snapshot	0x10	int	field_10	counter; compared with count at 0x230 in vf01 (doubled as a grow step)
+field	Elemental::Snapshot	0x14	int	field_14	counter; compared with count at 0x240 in vf01
+field	Elemental::Snapshot	0x18	int	field_18	counter; compared with count at 0x250 in vf01
+field	Elemental::Snapshot	0x1c	int	field_1c	counter; compared with 0x260 in vf01
+field	Elemental::Snapshot	0x20	int	field_20	counter; compared with 0x290 in vf01
+field	Elemental::Snapshot	0x24	int	field_24	counter; compared with 0x2a0 in vf01
+field	Elemental::Snapshot	0x28	int	field_28	counter; compared with 0x270 in vf01
+field	Elemental::Snapshot	0x1f8	void*	field_1f8	nonzero-checked in one method
+field	Elemental::Snapshot	0x210	void*	field_210	struct pointer; dtor zeroes its +0x10 and +0x14 and frees its two sub-pointers and itself
+field	Elemental::Snapshot	0x214	void*	field_214	freed in dtor if nonzero
+field	Elemental::Snapshot	0x220	void*	field_220	freed in dtor if nonzero
+field	Elemental::Snapshot	0x22c	int	field_22c	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x230	int	field_230	index; zeroed in dtor and checked < 0
+field	Elemental::Snapshot	0x234	void*	field_234	freed then zeroed in dtor
+field	Elemental::Snapshot	0x238	int	field_238	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x23c	int	field_23c	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x240	int	field_240	index; zeroed in dtor and checked < 0
+field	Elemental::Snapshot	0x244	void*	field_244	freed then zeroed in dtor
+field	Elemental::Snapshot	0x248	int	field_248	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x24c	int	field_24c	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x250	int	field_250	index; zeroed in dtor and checked < 0
+field	Elemental::Snapshot	0x254	void*	field_254	freed then zeroed in dtor
+field	Elemental::Snapshot	0x258	int	field_258	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x25c	int	field_25c	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x260	int	field_260	index; zeroed in dtor and checked < 0
+field	Elemental::Snapshot	0x264	void*	field_264	freed then zeroed in dtor
+field	Elemental::Snapshot	0x268	int	field_268	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x26c	int	field_26c	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x270	int	field_270	index; zeroed in dtor and checked < 0
+field	Elemental::Snapshot	0x274	void*	field_274	freed then zeroed in dtor
+field	Elemental::Snapshot	0x278	int	field_278	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x27c	int	field_27c	zeroed in one method
+field	Elemental::Snapshot	0x280	int	field_280	index; zeroed, checked < 0
+field	Elemental::Snapshot	0x284	void*	field_284	freed in dtor if nonzero
+field	Elemental::Snapshot	0x288	uint	field_288	compared with a uint in one method
+field	Elemental::Snapshot	0x28c	int	field_28c	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x290	int	field_290	index; zeroed in dtor and checked < 0
+field	Elemental::Snapshot	0x294	void*	field_294	freed then zeroed in dtor
+field	Elemental::Snapshot	0x298	int	field_298	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x29c	int	field_29c	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x2a0	int	field_2a0	index; zeroed in dtor and checked < 0
+field	Elemental::Snapshot	0x2a4	void*	field_2a4	freed then zeroed in dtor
+field	Elemental::Snapshot	0x2a8	int	field_2a8	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x2b0	void*	field_2b0	freed in dtor if nonzero
+field	Elemental::Snapshot	0x2b8	void*	field_2b8	freed in dtor if nonzero
+field	Elemental::Snapshot	0x2e0	void*	field_2e0	array of pointers (indexed *4); element +0xc zeroed in a method
+field	Elemental::Snapshot	0x2e4	int	field_2e4	loop bound for the 0x2e0 / 0x2e8 arrays
+field	Elemental::Snapshot	0x2e8	void*	field_2e8	table of function pointers indexed by a loop counter (called with this)
+field	Elemental::Snapshot	0x2f0	void*	field_2f0	freed in dtor if nonzero
+field	Elemental::Snapshot	0x2f8	void*	field_2f8	freed in dtor if nonzero
+
+struct	FPStateSaver	0x04	-	size is a minimum; ctor 00531ed0 and vf00 only store the vftable, no other this-fields seen
+field	FPStateSaver	0x00	void*	vftable	stored in ctor 00531ed0 and vf00 (00531ee0, scalar dtor frees this when bit 0 of param set)
+
+struct	Generic::Clock	0x28	-	list node: parent at 0x08, sibling link at 0x0c, child list head at 0x10 (ctor 00671b50 pushes itself onto parent's child list; dtor 00487c10 unlinks)
+field	Generic::Clock	0x00	void*	vftable	stored in ctor/dtor
+field	Generic::Clock	0x08	Generic::Clock*	parent	ctor stores param_2 here; dtor reads parent+0x10 list head
+field	Generic::Clock	0x0c	Generic::Clock*	next	sibling link, set from parent+0x10 in ctor
+field	Generic::Clock	0x10	Generic::Clock*	children	head of this clock's child list (zeroed in ctor)
+field	Generic::Clock	0x14	int	field_14	set to 1 in ctor
+field	Generic::Clock	0x18	double	field_18	8-byte zero store in ctor (type unknown, could be an int64)
+field	Generic::Clock	0x20	double	field_20	8-byte zero store in ctor (type unknown, could be an int64)
+
+struct	Generic::HeapSection	0x18	-	size is a minimum (last field 0x14); only vf00 (00bc6b10) seen, it zeroes 5 dwords
+field	Generic::HeapSection	0x00	void*	vftable	not seen in vf00; assumed, no ctor in batch
+field	Generic::HeapSection	0x04	uint	field_04	zeroed in vf00
+field	Generic::HeapSection	0x08	uint	field_08	zeroed in vf00
+field	Generic::HeapSection	0x0c	uint	field_0c	zeroed in vf00
+field	Generic::HeapSection	0x10	uint	field_10	zeroed in vf00
+field	Generic::HeapSection	0x14	uint	field_14	zeroed in vf00
+
+struct	Generic::HeapTier	0x2c	-	ctor 00bc7330 stores 3 params at 0x20/0x24/0x28; dtor 00bc7370 frees the list at 0x18
+field	Generic::HeapTier	0x00	void*	vftable	stored in ctor/dtor
+field	Generic::HeapTier	0x18	void*	list_18	sentinel node pointer from ListNode_InitSelfLinked; dtor walks it, calls vfunc on node payload (+8), frees all nodes and the sentinel
+field	Generic::HeapTier	0x1c	uint	field_1c	zeroed in ctor and dtor
+field	Generic::HeapTier	0x20	uint	field_20	ctor param 2
+field	Generic::HeapTier	0x24	uint	field_24	ctor param 3
+field	Generic::HeapTier	0x28	uint	field_28	ctor param 4
+
+struct	Generic::Obfuscated	0x0c	-	size is a minimum (last field 0x08); ctor 0077c8e0 sets vftable then Bitset_ClearForKey(this+8, this+4)
+field	Generic::Obfuscated	0x00	void*	vftable	stored in ctor/dtor 0077c8e0 (first ObfuscatedTypeOf<int>::vftable, then vftable)
+field	Generic::Obfuscated	0x04	int	field_04	passed by address to Bitset_ClearForKey
+field	Generic::Obfuscated	0x08	int	field_08	passed by address to Bitset_ClearForKey
+
+struct	Generic::Thread	0x1a	-	size is a minimum (last field 0x19); ctor 0047aa80 sets vftable, dtor 0047acc0 closes hThread and unregisters from a global list
+field	Generic::Thread	0x00	void*	vftable	stored in ctor/dtor
+field	Generic::Thread	0x04	uint	field_04	ctor param 2 (stored as is)
+field	Generic::Thread	0x08	int	field_08	zeroed in ctor
+field	Generic::Thread	0x0c	void*	hThread	Win32 HANDLE; WaitForSingleObject then CloseHandle in dtor, zeroed
+field	Generic::Thread	0x10	uint	threadId	GetCurrentThreadId() in ctor (DWORD)
+field	Generic::Thread	0x14	uint	field_14	zeroed in ctor
+field	Generic::Thread	0x19	bool	registered	set to 0 in ctor; dtor removes this from a global thread array when set
+
+struct	IO::LoadCommand	0x28	-	base RecordCommand not in the list (ctor 0047aed0 sets vftable to RecordCommand::vftable after its own stores); size from ctor stores
+field	IO::LoadCommand	0x00	void*	vftable	ctor 0047aed0 stores LoadCommand::vftable, then RecordCommand::vftable
+field	IO::LoadCommand	0x04	int	field_04	set to 1 in ctor
+field	IO::LoadCommand	0x08	uint	field_08	ctor param 2
+field	IO::LoadCommand	0x0c	uint	field_0c	ctor param 3
+field	IO::LoadCommand	0x10	uint	field_10	ctor param 4
+field	IO::LoadCommand	0x14	int	field_14	zeroed in ctor
+field	IO::LoadCommand	0x18	int	field_18	zeroed in ctor
+field	IO::LoadCommand	0x1c	uint	field_1c	ctor param 5
+field	IO::LoadCommand	0x20	uint	field_20	ctor param 6
+field	IO::LoadCommand	0x24	uint	field_24	ctor param 7
+
+struct	IO::ReadCommand	0x20	-	size is a minimum (last field 0x1c); ctor 004bc9e0 stores params; dtor 004bca60 only decrements a global counter
+field	IO::ReadCommand	0x00	void*	vftable	stored in ctor/dtor
+field	IO::ReadCommand	0x04	uint	field_04	ctor param 2
+field	IO::ReadCommand	0x08	uint	field_08	ctor param 3
+field	IO::ReadCommand	0x0c	uint	field_0c	ctor param 4
+field	IO::ReadCommand	0x10	int	field_10	zeroed in ctor
+field	IO::ReadCommand	0x14	int	field_14	zeroed in ctor
+field	IO::ReadCommand	0x18	uint	field_18	ctor param 5
+field	IO::ReadCommand	0x1c	uint	flags	bitfield: bit 0 set to 1 in ctor; bits 16-18 cleared; bits 24-31 = byte ctor param 6 (read in 2 methods)

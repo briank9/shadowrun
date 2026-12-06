@@ -1,0 +1,65 @@
+# Struct spec read by tools/ApplyStructs.java. Lines (tab-separated):
+#   struct   <Class::Path>  <size hex>  <base Class::Path or ->  <comment>
+#   field    <Class::Path>  <offset hex> <type>  <name>  <comment>
+#   method   <address>      <new name (in the same class)>  <comment>
+# wave 0 batch 002. All classes have no direct base in the batch list.
+# Sizes are minimums unless the comment says exact.
+
+struct	Dice	0x5ec	-	size is a minimum: CRITICAL_SECTION at 0x5d4 (24 bytes, dtor DeleteCriticalSection), ctor_dtor 00bc4470
+field	Dice	0x00	void*	vftable	stored in ctor/dtor
+field	Dice	0x04	uint	field_04	stored from param_2 in method 00bc4330 (vf02)
+field	Dice	0x5d0	uint	comperand	read and zeroed in methods; named Comperand in decompile
+struct	DirectX::Controller	0x14	-	size is a minimum, covers last field at 0x10
+field	DirectX::Controller	0x00	void*	vftable	stored in ctor_dtor 00bcdd60
+field	DirectX::Controller	0x04	void*	field_04	refcounted object pointer: InterlockedDecrement at ptr-4, freed when count reaches 0; zeroed in ctor
+field	DirectX::Controller	0x0c	void*	field_0c	freed with Mem_FreeOrRelease in dtor; zeroed in ctor
+field	DirectX::Controller	0x10	uint	field_10	zeroed in ctor
+struct	DirectX::DeferredDeleteable	0x08	-	size is a minimum, covers field at 0x04
+field	DirectX::DeferredDeleteable	0x00	void*	vftable	stored in ctor_dtor 005367d0 (set to StaticIB vftable first, then own)
+field	DirectX::DeferredDeleteable	0x04	void*	field_04	object with vfuncs +0x80 and +0x8c; dtor releases it via DAT_0127967c
+struct	DirectX::DeviceBinding	0x08	-	size is a minimum, covers field at 0x04; second ctor/dtor variant sets DeviceSwitchBinding vftable first (base-like, not in list)
+field	DirectX::DeviceBinding	0x00	void*	vftable	stored in ctor_dtor 0076d2e0
+field	DirectX::DeviceBinding	0x04	void*	field_04	refcounted object pointer (InterlockedDecrement at ptr-4), freed at zero; zeroed in ctor
+struct	DirectX::GenericInput	0x49	-	size is a minimum, covers byte at 0x48; ctor_dtor 00bce570, dtor 00bce680
+field	DirectX::GenericInput	0x00	void*	vftable	stored in ctor
+field	DirectX::GenericInput	0x08	byte	field_08	set to 1 in ctor
+field	DirectX::GenericInput	0x10	double	field_10	set from QueryPerformanceCounter (scaled to seconds) in ctor
+field	DirectX::GenericInput	0x18	double	field_18	compared with a computed value in a method (time delta)
+field	DirectX::GenericInput	0x24	void*	field_24	list sentinel head (self-linked, next/prev at +0/+4), freed in dtor
+field	DirectX::GenericInput	0x28	uint	field_28	node count for list at 0x24, zeroed in ctor
+field	DirectX::GenericInput	0x2c	void*	field_2c	array of object pointers (vfunc +0xc, release +0x0), count at 0x30; freed in dtor
+field	DirectX::GenericInput	0x30	int	field_30	count for array at 0x2c, zeroed in ctor
+field	DirectX::GenericInput	0x38	void*	field_38	list sentinel head (same pattern as 0x24), freed in dtor
+field	DirectX::GenericInput	0x3c	uint	field_3c	node count for list at 0x38, zeroed in ctor
+field	DirectX::GenericInput	0x40	double	field_40	set from Timer_GetPerfCounterSeconds in ctor
+field	DirectX::GenericInput	0x48	bool	field_48	set to 0 in ctor
+struct	DirectX::Mixer	0x24	-	size is a minimum, covers field at 0x20; ctor_dtor 00536460 (exact size unknown)
+field	DirectX::Mixer	0x00	void*	vftable	stored in ctor_dtor 00536460
+field	DirectX::Mixer	0x08	void*	field_08	result of an allocation-like call in ctor (type not proven)
+field	DirectX::Mixer	0x0c	uint	field_0c	zeroed in ctor
+field	DirectX::Mixer	0x10	int	field_10	-1 in ctor (unset index)
+field	DirectX::Mixer	0x18	void*	field_18	result of an allocation-like call in ctor (type not proven)
+field	DirectX::Mixer	0x1c	uint	field_1c	zeroed in ctor
+field	DirectX::Mixer	0x20	int	field_20	-1 in ctor (unset index)
+struct	DirectX::Rasterizer	0x24	-	size is a minimum, covers field at 0x20; ctor_dtor 00534f50
+field	DirectX::Rasterizer	0x00	void*	vftable	stored in ctor_dtor 00534f50
+field	DirectX::Rasterizer	0x04	void*	field_04	object released via vfunc +0x8 in dtor, then zeroed
+field	DirectX::Rasterizer	0x08	uint	field_08	set from param_3 in a method
+field	DirectX::Rasterizer	0x0c	bool	field_0c	checked in dtor; if zero, vf01 is called
+field	DirectX::Rasterizer	0x14	void*	field_14	list-style pointer, dereferenced at +4 in methods
+field	DirectX::Rasterizer	0x18	void*	field_18	list-style pointer, dereferenced at +4 in methods
+field	DirectX::Rasterizer	0x1c	uint	field_1c	zeroed in ctor and in 2 methods
+field	DirectX::Rasterizer	0x20	uint	field_20	zeroed in a method
+struct	Elemental::DrawBucket	0x18	-	size is a minimum, covers field at 0x14; ctor_dtor 0057e2d0
+field	Elemental::DrawBucket	0x00	void*	vftable	stored in ctor
+field	Elemental::DrawBucket	0x04	void*	field_04	array of 4-byte items; ctor allocates 0x14 bytes (5 entries), freed on regrow
+field	Elemental::DrawBucket	0x08	int	field_08	capacity of array at 0x04; set to 5 in ctor
+field	Elemental::DrawBucket	0x0c	int	field_0c	item count (loop bound in methods)
+field	Elemental::DrawBucket	0x10	uint	field_10	set from ctor param_2
+field	Elemental::DrawBucket	0x14	void*	field_14	function pointer set to Sort_ByKeyInsertion in ctor
+struct	Elemental::DrawCommand	0x34	-	size is a minimum, covers field at 0x30; no ctor seen, vftable not evidenced
+field	Elemental::DrawCommand	0x24	uint	field_24	copied to 0x2c in vf00
+field	Elemental::DrawCommand	0x28	uint	field_28	copied to 0x30 in vf00
+field	Elemental::DrawCommand	0x2c	uint	field_2c	written from 0x24 in vf01
+field	Elemental::DrawCommand	0x30	uint	field_30	written from 0x28 in vf01
+struct	Elemental::Ghost	0x04	-	size UNKNOWN: placeholder minimum only; no field access in its 2 methods (vf02 returns 0, vf03 not decoded)

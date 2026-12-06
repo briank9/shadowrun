@@ -1,0 +1,90 @@
+# wave 0 batch 006: 9 classes. Layout evidence from ctor/dtor and method accesses (field_usage.py + decompiled functions).
+# Class Netlib::Moniker: copy ctors (e.g. 00429fd0, 00441650, 0063c950) write vftable at 0x00, copy a 64-byte block 0x04..0x43 wholesale, and set 0x44/0x48/0x4c separately. Several Moniker-labelled functions are derived-class code, so the tail fields are low confidence.
+struct	Netlib::Moniker	0x50	-	base of Conduit, KeyPair, NetworkAddress, etc.; size is a minimum from copy ctor tail (0x4c); 0x04..0x43 copied block not split into fields
+field	Netlib::Moniker	0x00	void*	vftable	vftable stored in every ctor
+field	Netlib::Moniker	0x20	int	refcount_20	+1 in one method (inside copied block 0x04..0x43)
+field	Netlib::Moniker	0x28	Handle	hRef_28	g_HandleTable lookup in one method (inside copied block)
+field	Netlib::Moniker	0x44	uint	field_44	set from copy source +0x44 in one ctor
+field	Netlib::Moniker	0x48	uint	field_48	copied from copy source +0x48 in copy ctors
+field	Netlib::Moniker	0x4c	uint	field_4c	copied from copy source +0x4c in copy ctors
+
+struct	Netlib::Transaction	0xf0	-	vftable only in ctor 006408e0; 0xe8/0xec are refcounted buffers (InterlockedDecrement at ptr-4); size is a minimum
+field	Netlib::Transaction	0x00	void*	vftable	stored in ctor 006408e0
+field	Netlib::Transaction	0x08	void*	field_08	dereferenced (+4) in one method
+field	Netlib::Transaction	0xe8	void*	buf_e8	refcounted buffer, header at -4, released with InterlockedDecrement
+field	Netlib::Transaction	0xec	void*	buf_ec	refcounted buffer, header at -4, released with InterlockedDecrement
+
+struct	Netlib::User	0x13c	-	vftable in ctor 0065e7c0; embedded list node at 0x58 (List_FindNodeByKey48 on this+0x58, not split); size is a minimum from 0x138
+field	Netlib::User	0x00	void*	vftable	stored in ctor 0065e7c0
+field	Netlib::User	0x08	void*	owner	object whose vfunc +0x4c is called in ctor
+field	Netlib::User	0x138	uint	field_138	read in one method
+
+struct	Netlib::VoiceDataPipe	0x20	-	vftable and zeroed fields in ctor 0066a720; dtor 0066ae90 frees 0x04 and 0x10 through DAT_0153caa8 vfunc +0x10; size is a minimum
+field	Netlib::VoiceDataPipe	0x00	void*	vftable	stored in ctor
+field	Netlib::VoiceDataPipe	0x04	void*	buf_04	freed via DAT_0153caa8 vfunc +0x10 (tag 0x68) in dtor, zeroed in ctor
+field	Netlib::VoiceDataPipe	0x08	uint	field_08	zeroed in ctor
+field	Netlib::VoiceDataPipe	0x0c	uint	field_0c	zeroed in ctor; tested != 0 in one method
+field	Netlib::VoiceDataPipe	0x10	void*	buf_10	freed via DAT_0153caa8 vfunc +0x10 (tag 0x69) in dtor, zeroed in ctor
+field	Netlib::VoiceDataPipe	0x14	uint	field_14	zeroed in ctor
+field	Netlib::VoiceDataPipe	0x18	bool	flag_18	zeroed in ctor
+field	Netlib::VoiceDataPipe	0x1c	uint	field_1c	zeroed in ctor
+
+struct	TnT::IUploadManager	0xa4	-	vftable only in ctor 00985680; event handles at 0x98/0xa0; size is a minimum
+field	TnT::IUploadManager	0x00	void*	vftable	stored in ctor
+field	TnT::IUploadManager	0x98	void*	hEvent_98	HANDLE: WaitForSingleObject when non-null
+field	TnT::IUploadManager	0xa0	void*	hEvent_a0	HANDLE: SetEvent when non-null
+
+struct	TnT::IUploadRequest	0x7f	-	vftable in base ctor 00988340 (derived ctors overwrite it); std::string members (0x1c bytes each) at 0x04, 0x20, 0x3c, 0x58 not split; size is a minimum from flag 0x7e
+field	TnT::IUploadRequest	0x00	void*	vftable	stored in ctor
+field	TnT::IUploadRequest	0x74	uint	field_74	zeroed in ctor
+field	TnT::IUploadRequest	0x78	void*	buf_78	freed with Wrap_FreeWithAllocator when flag at 0x7e is set, zeroed in ctor
+field	TnT::IUploadRequest	0x7e	bool	owns_buf_7e	gates the free of 0x78
+
+struct	gaia::AIBlackboard	0x18	-	vftable in ctor 005f8740; vector of per-slot linked lists at 0x0c/0x10/0x14 (nodes chain through +0x10); size is a minimum
+field	gaia::AIBlackboard	0x00	void*	vftable	stored in ctor
+field	gaia::AIBlackboard	0x04	void*	owner	set from ctor param; object's double at +0x30 is compared in methods
+field	gaia::AIBlackboard	0x0c	void*	vec_begin	vector begin (element count = (end-begin)>>2)
+field	gaia::AIBlackboard	0x10	void*	vec_end	vector end, zeroed in ctor
+field	gaia::AIBlackboard	0x14	void*	vec_capacity	vector capacity end, zeroed in ctor
+method	005f8760	ReleaseSlots	dtor: frees each slot's node chain, then the vector at 0x0c
+
+struct	gaia::AIEmotion	0x2c	-	vftable and owner at 0x04 set in ctor 005f7820; size is a minimum from 0x28
+field	gaia::AIEmotion	0x00	void*	vftable	stored in ctor
+field	gaia::AIEmotion	0x04	void*	owner	set from ctor param; read in methods
+field	gaia::AIEmotion	0x08	uint	field_08	zeroed in ctor
+field	gaia::AIEmotion	0x0c	uint	field_0c	compared with a param in one method; zeroed in ctor
+field	gaia::AIEmotion	0x10	uint	field_10	zeroed in ctor
+field	gaia::AIEmotion	0x14	ushort	field_14	zeroed in ctor
+field	gaia::AIEmotion	0x18	uint	field_18	zeroed in ctor
+field	gaia::AIEmotion	0x1c	ushort	field_1c	zeroed in ctor
+field	gaia::AIEmotion	0x20	uint	field_20	zeroed in ctor
+field	gaia::AIEmotion	0x24	uint	field_24	compared with a param in one method; zeroed in ctor
+field	gaia::AIEmotion	0x28	uint	field_28	zeroed in ctor
+method	005f7860	DestructOptionalFree	vf00: resets 0x14/0x1c, frees this when flag bit 1 is set
+
+struct	gaia::AIEntity	0x1d0	-	vftable, Handle at 0x10 and owner at 0x14 set in ctor 005f4df0; three 4x4 float matrices (identity-initialised) at 0x40, 0x80, 0xc0 not split; size from ctor reaching 0x1c8+8
+field	gaia::AIEntity	0x00	void*	vftable	stored in ctor
+field	gaia::AIEntity	0x10	Handle	hHandle_10	set to invalid (Class_SetHandle 0xff) in ctor; validated against g_HandleTable_check before use
+field	gaia::AIEntity	0x14	void*	owner_14	object with vfunc +0xf4; its double at +0x30 is compared against 0x1c8
+field	gaia::AIEntity	0x18	byte	field_18	zeroed in ctor
+field	gaia::AIEntity	0x1c	uint	field_1c	zeroed in ctor
+field	gaia::AIEntity	0x20	uint	field_20	zeroed in ctor
+field	gaia::AIEntity	0x24	uint	field_24	zeroed in ctor
+field	gaia::AIEntity	0x28	uint	field_28	zeroed in ctor
+field	gaia::AIEntity	0x2c	float	field_2c	set in one method
+field	gaia::AIEntity	0x30	float	field_30	set in one method
+field	gaia::AIEntity	0x100	uint	field_100	copied from a 3-dword vector in one method
+field	gaia::AIEntity	0x104	uint	field_104	copied from a 3-dword vector in one method
+field	gaia::AIEntity	0x108	uint	field_108	copied from a 3-dword vector in one method
+field	gaia::AIEntity	0x10c	uint	field_10c	copied from a 3-dword vector in one method
+field	gaia::AIEntity	0x110	uint	field_110	copied from a 3-dword vector in one method
+field	gaia::AIEntity	0x114	uint	field_114	copied from a 3-dword vector in one method
+field	gaia::AIEntity	0x130	short	field_130	set in one method
+field	gaia::AIEntity	0x132	short	field_132	set in one method
+field	gaia::AIEntity	0x134	int	field_134	set in one method
+field	gaia::AIEntity	0x14c	float	field_14c	compared to 0.0 in one method
+field	gaia::AIEntity	0x168	byte	field_168	zeroed in ctor
+field	gaia::AIEntity	0x19c	float	field_19c	read/written in one method
+field	gaia::AIEntity	0x1a0	uint	field_1a0	set in one method
+field	gaia::AIEntity	0x1a4	float	field_1a4	set in one method
+field	gaia::AIEntity	0x1c8	double	field_1c8	zeroed in ctor; compared against owner +0x30

@@ -1,0 +1,10 @@
+# wave 0 batch 007: 9 classes. Output: tools/structs/layer1/wave_0/batch_007.tsv
+class gaia::AIMap_PositionInfo	38 methods	direct bases: -
+class gaia::AIStimulus	31 methods	direct bases: -
+class gaia::AIUtil_AStar	4 methods	direct bases: -
+class gaia::Threat	18 methods	direct bases: -
+class sr::ClimbableContact	1 methods	direct bases: -
+class sr::NetUpdate	28 methods	direct bases: -
+class sr::StateOfTheWorldChange	7 methods	direct bases: -
+class sr::XUICommand	5 methods	direct bases: -
+class sr::srTitleStorage	2 methods	direct bases: -

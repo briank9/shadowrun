@@ -3,7 +3,7 @@
 #   field    <Class::Path>  <offset hex> <type>  <name>  <comment>
 #   method   <address>      <new name (in the same class)>  <comment>
 #   label    <address>      <name>  <comment>
-# Types: double, <Class::Path> (embedded spec struct), int, uint, ushort, short, byte, char, bool, float, void*, Handle, <Class::Path>* (pointer to another spec struct)
+# Types: double, <Class::Path> (embedded spec struct), int, uint, ushort, short, byte, char, bool, float, void*, Handle, <Class::Path>* (pointer to another spec struct), <type>[<count>] (array, count decimal or 0x hex)
 # Base class occupies offset 0 (MSVC single inheritance). Unknown fields stay undefined.
 # Evidence: constructors/destructors + method use, see NOTES.md "Structs". 2026-12-03 first sample (Receiver->Component->Entity).
 
