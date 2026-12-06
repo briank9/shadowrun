@@ -1,0 +1,4 @@
+// STATUS: MATCH (autostub)
+// FUN_00663970
+// FUNCTION: 00663970
+int FUN_00663970() { return 180; }

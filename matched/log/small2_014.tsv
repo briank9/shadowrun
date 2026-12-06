@@ -1,0 +1,20 @@
+005b22d0	100.0	5	2	default	gaia::Action_Migrate::vf04: mov byte copy field 0x48 -> 0x50
+005bdcd0	100.0	5	1	default	GetField0x1D0 dword getter
+005c4600	100.0	8	1	default	MoverAI::vf8B returns float 9999.0f via fld const
+005ce750	100.0	4	1	default	byte getter 0x442
+005ce760	100.0	2	1	default	byte getter 0x443
+005f4ab0	100.0	3	1	default	AIEntity ctor_dtor: vtable store via extern symbol
+0063c330	100.0	3	1	default	Netlib::Message::vf00 double deref to +0xc
+0063d190	100.0	5	1	default	byte getter 0xaf8
+0063d490	100.0	5	1	default	dword getter 0xe28
+0063d850	100.0	4	1	default	byte getter 0xef0
+0063d860	100.0	3	1	default	byte getter 0xef1
+00659100	100.0	2	1	default	HiveState ctor_dtor: vtable store via extern symbol
+00659540	100.0	4	1	default	byte getter 0xb16
+00662ca0	100.0	2	1	default	Obj_ClearDword: store 0 at object start
+00680cd0	100.0	5	1	default	returns this+0xfb8 (lea)
+0068ce30	100.0	4	1	default	byte getter 0x12dc
+0069d240	100.0	5	1	default	FUN_0069d240: add 1 to field 0xc, one int arg (ret 4)
+006a9d00	100.0	6	1	default	PixelStorm::Event::vf5B float fld 0xe8
+006b68b0	100.0	4	1	default	BakedInstance::vf0E float fld 0xc8
+006fbb80	100.0	4	1	default	srLightManager::vf1D returns first byte arg (ret 0xc)

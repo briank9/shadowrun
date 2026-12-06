@@ -1,0 +1,20 @@
+00628410	100.0	21	2	default	if-form needed (return x!=0 gave xor/cmp)
+006332a0	100.0	11	1	default	thiscall wrapper, dllimport EnterCriticalSection
+0063c990	100.0	29	2	default	tail-jmp this-adjust: member subobject at +0x11c calling Notify (MSVC emits add+jmp)
+0063cab0	100.0	10	1	default	same as previous thunk with +0x114
+0063d070	100.0	7	1	default	load member ptr then tail jmp to thiscall target
+00656710	100.0	51	1	default	if-form (same as HasPendingSet), namespaced class; timed with 3 others
+0065f4b0	100.0	0	1	default	store dword then byte (field order 4 then 0); timed with batch
+0065fdf0	100.0	0	1	default	tail-jmp subobject at +0x410 (batch timing)
+00668fc0	100.0	14	1	default	dllimport CloseHandle, thiscall wrapper (timed with 2nd)
+0069e0c0	100.0	0	1	default	load ptr field +0xb04 then tail jmp (batch timing)
+0074a1c0	100.0	30	1	default	thiscall 1 arg, ret 4; index into array at +4 (batch of 4 timed together)
+00771310	100.0	0	1	default	ptr at +0xec then byte store
+00782710	100.0	0	1	default	subobject +0x1e4 tail jmp
+00782720	100.0	0	1	default	subobject +0x1f0 tail jmp
+00784270	100.0	27	1	default	subobject +0x224 tail jmp to CRT-like target (batch timing)
+007c5910	100.0	0	1	default	subobject +0x694 tail jmp
+008001e0	100.0	0	2	default	store 0.0f; ret 4 needs one int arg (thiscall)
+00819720	100.0	21	1	default	store word 0 at +0x60 then tail jmp to base gaia::State_nullLower::vf37 (batch timing)
+00822100	100.0	0	1	default	same shape as Bot_SmartLink with +0x44
+0087c520	100.0	0	1	default	subobject +0x48 call with push 1, ret 0

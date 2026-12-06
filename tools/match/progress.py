@@ -5,7 +5,7 @@ Usage: python3 -I tools/match/progress.py [--all]     (--all: recompile every fi
 
 Scope ("game code") = every function in src/Shadowrun_exe_functions.tsv except the middleware libraries we do not
 decompile: Havok (Havok::*, hk*) and Wwise (Wwise::*, AK::*), and compiler-generated EH funclets (Unwind@/Catch@,
-they are emitted with their parent function) and XLIVE imports, and the 629 5-byte linker jmp thunks. Matched = a 100% byte match from tools/match/check.py.
+they are emitted with their parent function) and XLIVE imports, and linker stubs (5-byte jmp thunks, 6-byte jmp [IAT] import stubs). Matched = a 100% byte match from tools/match/check.py.
 Results are cached in matched/status.tsv by file hash, so only changed files are recompiled.
 """
 import csv, hashlib, os, sys, glob
@@ -20,20 +20,21 @@ STATUS = os.path.join(ROOT, 'matched/status.tsv')
 SVG = os.path.join(ROOT, 'docs/progress.svg')
 README = os.path.join(ROOT, 'README.md')
 LIB = ('Havok::', 'hk', 'Wwise::', 'AK::')
-GENERATED = ('Unwind@', 'Catch@', 'XLIVE.DLL::')   # EH funclets come with their parent; imports
+GENERATED = ('Unwind@', 'Catch@', 'Catch_All@', 'XLIVE.DLL::')   # EH funclets come with their parent; imports
 
 def in_scope(name):
     return not name.startswith(LIB + GENERATED)
 
 _PE = None
 def is_thunk(r):
-    """5-byte `jmp rel32` = incremental-link / ILT thunk made by the linker, not source code"""
+    """linker-made stubs, not source code: 5-byte `jmp rel32` (ILT thunk) and 6-byte `jmp [IAT]` (import stub)"""
     global _PE
-    if r['size'] != '5': return False
+    if r['size'] not in ('5', '6'): return False
     if _PE is None:
         from pecoff import PE
         _PE = PE(os.path.join(ROOT, 'bin/Shadowrun.exe'))
-    return _PE.func_bytes(int(r['address'], 16), 5)[0][0] == 0xe9
+    b = _PE.func_bytes(int(r['address'], 16), int(r['size']))[0]
+    return (len(b) == 5 and b[0] == 0xe9) or (len(b) == 6 and b[:2] == b'\xff\x25')
 
 def load_status():
     st = {}

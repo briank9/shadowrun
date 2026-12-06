@@ -1,0 +1,20 @@
+004da1a0	100.0	12	1	default	struct method, store arg at +0x1c
+00531090	0.0	35	1	default	10-byte span is a fragment (body continues in Obj_ResetVirtualSlots at 0x53109a); no full function fits
+005556d0	100.0	25	1	default	tail call Ctor_CopyFromSource(0,0) (stdcall callee)
+0055fee0	100.0	40	2	default	this+[0] +0xc then tail jmp ReleaseSignal; struct field pointer
+005784b0	100.0	10	1	default	bool return x==0
+005bdaa0	100.0	20	1	default	MoverAI field 0x1d8 + 0x70
+005bdab0	100.0	15	1	default	MoverAI field 0x1d8 + 0x40
+005bdb80	100.0	15	1	default	float return via fld
+005bdb90	100.0	15	1	default	float return via fld
+005c45b0	100.0	40	1	default	vtable tail jmp: typedef __thiscall fn ptr, return f(this)
+005c45c0	100.0	30	1	default	vtable tail jmp slot 0x17c
+005cd330	100.0	15	1	default	global store cdecl
+005f64d0	100.0	25	1	default	double field copy via fld/fstp
+005f7760	100.0	25	1	default	field |= arg
+0063d480	100.0	20	1	default	nested pointer +0xe28 then +8
+00653130	100.0	40	1	default	virtual call slot 3 then return true
+0065ce30	100.0	15	1	default	store arg at +0x14
+00668f90	100.0	60	3	default	Ordinal_1082(this+4) stdcall; needed (char*) cast, this+4 on struct scaled
+00682d00	100.0	15	1	default	bool field==1
+0069e260	100.0	15	1	default	field & 1

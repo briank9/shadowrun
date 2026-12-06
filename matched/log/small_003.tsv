@@ -1,0 +1,20 @@
+004b4820	100.0	5	1	default	Anim::BlenderNodeBase::vf14 virtual empty stub
+004b4830	100.0	5	1	default	Anim::BlenderNodeBase::vf15 virtual empty stub
+004b4c80	100.0	5	1	default	Stub_Empty_004b4c80 cdecl empty
+004b8530	100.0	5	1	default	Stub_NoOp_4b8530 cdecl empty
+004c9320	100.0	5	1	default	Stub_ReturnVoid2 cdecl empty
+004c9330	100.0	5	1	default	Stub_Empty cdecl empty
+004ca1b0	100.0	5	1	default	Adept::Application::vf1A virtual empty stub
+004ca1c0	100.0	5	1	default	Adept::Application::vf1B virtual empty stub
+004ca1d0	100.0	5	1	default	Adept::Application::vf20 virtual empty stub
+004ca1e0	100.0	5	1	default	Adept::Application::vf21 virtual empty stub
+004ca370	100.0	5	1	default	Adept::Application::vf31 virtual empty stub
+004cb5c0	100.0	5	1	default	Adept::Application::vf1C virtual empty stub
+004cb660	100.0	5	1	default	Adept::Application::vf2A virtual empty stub
+004cb690	100.0	5	1	default	Adept::Application::vf2F virtual empty stub
+004cb6a0	100.0	5	1	default	Adept::Application::vf30 virtual empty stub
+004cd9b0	100.0	5	1	default	Adept::Network::vf08 virtual empty stub
+004cd9c0	100.0	5	1	default	Adept::Network::vf0C virtual empty stub
+004e6d30	100.0	5	1	default	Adept::GameType::vf21 virtual empty stub
+004e6d80	100.0	5	1	default	Adept::GameType::vf27 virtual empty stub
+004e6d90	100.0	5	1	default	Adept::GameType::vf28 virtual empty stub

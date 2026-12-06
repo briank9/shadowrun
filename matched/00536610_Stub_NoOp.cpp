@@ -1,0 +1,7 @@
+// STATUS: MATCH
+// Empty stub function (ret only).
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+
+// FUNCTION: 00536610
+void Stub_NoOp() {
+}

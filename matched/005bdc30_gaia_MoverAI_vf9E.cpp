@@ -1,0 +1,13 @@
+// STATUS: 0% not tried yet
+struct MoverGlobal {
+    char pad_0[0x58];
+    float f58;
+};
+extern MoverGlobal* g_MoverGlobal;
+struct MoverAI {
+    float vf9E(int unused);
+};
+// FUNCTION: 0x005bdc30
+float MoverAI::vf9E(int unused) {
+    return g_MoverGlobal->f58;
+}

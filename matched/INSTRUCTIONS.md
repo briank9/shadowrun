@@ -25,6 +25,16 @@ Do not touch other files, do not run git, do not edit tools.
   then fix details from top to bottom.
 - Final reply: ONLY the log lines, nothing else.
 
+## BULK RULES (batches named small_NNN, small2_NNN, ...)
+
+- Your functions: `grep '^<your batch name>	' matched/batches/<batch prefix>.tsv` (e.g. small2_007 -> small2.tsv; columns: batch, address, name, size).
+- Work through ALL of them in order. Budget: up to 10 compiles per function; stop sooner when stuck (same score 3x).
+- 1-byte functions (`ret`) are `void f() {}` (cdecl) or `__thiscall`/`__stdcall` variants with `ret N`; do them fast.
+- Still log seconds per function (`date +%s`), but do not spend extra effort on timing.
+- Final reply: ONLY the log lines (plus at most 3 short lines of new compiler lessons).
+- Never write a `// FLAGS: default` line (that is not a flag); leave FLAGS out for the defaults.
+- In shell loops run check.py with `</dev/null` (it reads stdin), and never build file names from unquoted variables.
+
 ## Workflow per function
 
 1. `date +%s` -> remember the start time.
@@ -62,7 +72,7 @@ Do not touch other files, do not run git, do not edit tools.
 
 - The default flags matched most game code; /EHsc is in them, needed for constructors/destructors and anything with an exception frame (`push -1; push <handler>; mov eax, fs:[0]`); the class needs a VIRTUAL destructor
   for the vptr write + frame to appear.
-- 5-byte `jmp` thunks are made by the linker: write nothing, log `0.0 ... linker thunk`.
+- 5-byte `jmp rel32` thunks and 6-byte `jmp dword ptr [IAT]` import stubs are made by the linker: write nothing, log `0.0 ... linker thunk`.
 - Vtable stores (`mov [ecx], offset vftable`): use an extern symbol for the vtable, a literal address is not masked.
 - Code at 0x00b4xxxx-0x00bexxxx (odd, unaligned addresses) is a different library built with `/O1` (rep stosd, `dec`
   instead of `sub 1`, `and [x],0`); some of it needs `/O1 /Oy-` (push ebp frame). Functions there that take inputs in
@@ -73,9 +83,11 @@ Do not touch other files, do not run git, do not edit tools.
 - `return x == 0;` as a bool can give `sete cl; mov al, cl`; an explicit `if (x != 0) return false; return true;` gave
   the original `sete al`. Branch layout follows source order: the `if` body is the fall-through.
 - A local pointer (`char* p = base + 0x204 + i*0x48;`) vs one big expression changes register allocation - try both.
-- Known NOT matchable yet (do not spend compiles on it): an 8-byte handle-table entry copied to the stack
-  (`mov [esp], edx; mov [esp+4], ecx`) followed by `xor edx,edx; xor esi,esi; cmp edx,esi`. That is link-time
-  code generation (/GL + /LTCG) inlining; a link-based checker is being built. Note it and move on.
+- The 8-byte handle-table pattern (`mov [esp],edx; mov [esp+4],ecx` then `xor edx,edx; xor esi,esi; cmp ecx,eax;
+  jne; cmp edx,esi`) IS plain source, not link-time magic: it is a 64-bit compare of zero-extended 32-bit values,
+  e.g. `(unsigned __int64)e.check == (unsigned __int64)handle`, with the 8-byte table entry copied into a local (or
+  passed by value to an inline helper). Do try it. `tools/match/ltcg.py <file>` builds with /GL + /LTCG (as the game
+  was) if you suspect link-time inlining; it scores the same way as check.py.
 - macOS `sed -i` needs `sed -i ''`; prefer the Edit/Write tools for changes.
 
 ## Flags
@@ -91,3 +103,11 @@ tried). This is very valuable information.
 
 One line per function: address, best score, seconds, compiles, flags, note. Plus anything you learned about how the
 original compiler behaves (patterns that always differ, flags that changed something).
+
+## PILOT RULES (batches named pilot_NN, big functions)
+
+- An earlier, weaker attempt is already in the file: use it if it helps, rewrite freely. Keep the file name.
+- Budget: up to 60 compiles per function. Work structure-first: get the class/struct layout, locals with destructors
+  (EH frame + state numbers), stack-frame size/alignment and calls right, then fix code shape top to bottom.
+- Time each function (`date +%s`) and log as usual to matched/log/<batch>.tsv. Aim for 100%.
+- Final reply: the log lines plus up to 8 lines of concrete compiler lessons (what source shape produced what code).

@@ -1,0 +1,20 @@
+00b98c52	100.0	15	1	/O1 /Gy	tail-jump-free hook call: if (g) g(); needs /O1
+00bab604	100.0	15	2	default	__thiscall member stores arg at +0x60, returns 0
+00bb2f1b	100.0	15	4	/O1 /Gy	stdcall; ++field gives inc only under /O1
+00bb3e7b	100.0	15	1	default	stdcall ListHead self-links
+00bd9120	100.0	15	1	default	lea base+4*i
+00bd9170	100.0	15	1	default	lea base+2*i (short*)
+00bd91b0	100.0	15	1	default	base+i*16
+00bd91d0	100.0	15	1	default	base+i*64
+00bd91f0	100.0	15	1	default	lea base+8*i (long long*)
+00428ce0	100.0	32	2	default	thiscall wrapper: stdcall helper(this), returns this
+0045c7a0	100.0	32	1	default	stdcall vf05: f1c - f18
+0045c7b0	100.0	32	1	default	stdcall vf04: inner->f18
+004663d0	100.0	32	1	default	TlsGetValue(g) import tail wrapper
+0046d8c0	100.0	32	1	default	virtual slot0 call with 1 when this non-null
+00474e10	100.0	32	11	default	neg/sbb/add idiom; only 1+((g!=0)?-1:0) at /O2 gave it
+004b31f0	100.0	32	1	default	thiscall void setter at +0x80
+004b6990	100.0	32	1	default	LeaveCriticalSection(inner+0xc) import tail
+004ca380	100.0	32	1	default	tail jmp of virtual slot 9 via global ptr
+004ee340	100.0	32	1	default	tail jmp of virtual slot 5 via global ptr
+0050ad80	53.8	32	9	default	original calls helper then ret (push ecx frame); ours tail-jumps; /O1, /Oy-, volatile local, (void)&tmp all failed

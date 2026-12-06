@@ -1,0 +1,4 @@
+// STATUS: MATCH
+// FUNCTION: 00480730
+void Stub_NoOp_480730(void) {
+}

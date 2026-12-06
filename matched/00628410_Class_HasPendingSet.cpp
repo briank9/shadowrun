@@ -1,0 +1,12 @@
+// STATUS: MATCH
+// FUNCTION: 00628410
+struct Class {
+  char pad_0[0x8c];
+  int field_8c;
+  bool HasPendingSet();
+};
+
+bool Class::HasPendingSet() {
+  if (field_8c != 0) return true;
+  return false;
+}

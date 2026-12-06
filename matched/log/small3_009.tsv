@@ -1,0 +1,20 @@
+0045c750	100.0	16	1	default	__stdcall one-arg ref++ (ret 4, no ecx)
+0045cb60	100.0	16	1	default	__stdcall one-arg ref++ (ret 4, no ecx)
+00480720	100.0	16	1	default	global = 0
+004a3b10	100.0	16	5	/Od	empty member; /Od spills this (push ecx, mov [ebp-4],ecx); default and /O1 /Oy- give plain ret
+004e8df0	100.0	16	6	default	returns this in eax (value=v; return this) matches; plain void store gave eax/ecx swap
+0051de40	100.0	16	1	default	thiscall field 0xa8 = 0
+00541000	100.0	16	1	default	this+0x440 then tail jmp (void call at end)
+00565710	100.0	16	1	default	this+0xd4 then tail jmp (void call at end)
+00582070	100.0	16	1	default	SetEvent(this->0x1c) via dllimport stdcall
+00590e20	100.0	16	1	default	field 0x118 = 0
+00590e30	100.0	16	1	default	field 0x118 = 5
+0059b1c0	100.0	16	1	default	load ptr at 0x178, tail call member
+005aff10	100.0	16	1	default	byte copy 0x20 -> 0x21, tail call member
+005bdae0	100.0	16	1	default	load ptr at 0x1d8, tail call member
+005bdc30	100.0	16	1	default	thiscall with unused int arg, global ptr float at 0x58 (fld)
+005c7aa0	100.0	16	1	default	this+0x8c then tail jmp (void call at end)
+005d1a80	100.0	16	1	default	field 0x1a0 = 2
+005d4100	100.0	16	1	default	field 0xb0 = 3
+005d4110	100.0	16	1	default	field 0xb0 = 0
+005f76d0	100.0	16	1	default	two word stores 0x1c and 0x14 = 0

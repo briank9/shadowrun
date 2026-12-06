@@ -1,0 +1,20 @@
+00593710	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 (default)	one-byte ret stub; matched first try
+00598500	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 (default)	one-byte ret stub; matched first try
+00598510	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 (default)	one-byte ret stub; matched first try
+00598580	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 (default)	one-byte ret stub; matched first try
+005985b0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 (default)	one-byte ret stub; matched first try
+0059c3d0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 (default)	one-byte ret stub; matched first try
+0059c3e0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 (default)	one-byte ret stub; matched first try
+0059c410	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 (default)	one-byte ret stub; matched first try
+005a8ea0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 (default)	one-byte ret stub; matched first try
+005ac1b0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 (default)	one-byte ret stub; matched first try
+005ac1c0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 (default)	one-byte ret stub; matched first try
+005cd310	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 (default)	one-byte ret stub; matched first try
+005cd340	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 (default)	one-byte ret stub; matched first try
+005d1a70	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 (default)	one-byte ret stub; matched first try
+005f2890	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 (default)	one-byte ret stub; matched first try
+005f4ac0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 (default)	one-byte ret stub; matched first try
+005f4ad0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 (default)	one-byte ret stub; matched first try
+00603b20	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 (default)	one-byte ret stub; matched first try
+00618010	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 (default)	one-byte ret stub; matched first try
+005f006e	0.0	1	2	/O2 /Gy /EHsc /arch:SSE2 (default)	not matchable: address is an int3 byte inside padding; exe size table gives 0 bytes, checker reports original 0; __debugbreak and naked _emit 0xCC both tried

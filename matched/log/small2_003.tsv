@@ -1,0 +1,20 @@
+00bd9210	100.0	0	2	/O1 /Gy	member Obj::FUN_00bd9210 returns field at +4; not tried with default flags
+00409910	100.0	0	2	default	CSRLogo::vf13 sets byte at 0x50 (pad to 0x4c after vptr)
+00491c40	100.0	0	2	default	Obj::Obj_IncrementCounter2c; __thiscall needs member function
+004a1fb0	100.0	0	1	default	cdecl returns first arg
+004a39f0	100.0	0	2	default	Anim::AnimState::vf13 byte at 0x0e
+004ab4e0	100.0	0	2	default	Anim::AnimLimitedSpeedBlender::vf1A byte at 0x2c
+004ab4f0	100.0	0	2	default	Anim::AnimLimitedSpeedBlender::vf1B byte at 0x2d
+004b2510	100.0	0	1	default	Anim::AnimHolder::vf15 bool at 0x24
+004ca150	100.0	0	1	default	Adept::Application::vf18 byte at 0x24 = 0
+004cd8f0	100.0	0	1	default	Adept::Network::vf06 byte at 0x4 = 1
+004cd900	100.0	0	1	default	Adept::Network::vf07 byte at 0x4 = 0
+0051b160	100.0	0	1	default	Adept::Cinema::vf16 byte at 0x28 = 1
+00529430	100.0	0	1	default	Adept::Entity::vf1D or dword at 0x28, 0x30
+005b7dd0	100.0	0	1	default	gaia::State_Migrate::vf04 byte at 0x3c = 0
+005b7de0	100.0	0	1	default	gaia::State_nullLower::vf36 byte at 0x28 = 1
+0061a780	100.0	0	1	default	HavokError::PopBack add -1 at 0x18
+006798d0	100.0	0	1	default	ShadowrunMemory::vf02 byte at 0x4 = 0
+0069d3b0	100.0	0	1	default	Obj::Obj_IncrementCounter add 1 at 0x0c
+0071e510	100.0	0	1	default	sr::srOutboundMessageNotifier::vf00 byte at 0x8 = 1
+0071e520	100.0	0	1	default	sr::srOutboundMessageNotifier::vf01 byte at 0x9 = 1

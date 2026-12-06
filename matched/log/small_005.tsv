@@ -1,0 +1,20 @@
+0051d5d0	100.0	19	1	/O2 /Gy /EHsc /arch:SSE2	vtable slot, ret only
+0051d5e0 Adept::GameTypeRounds::vf64 1	100.0		1	/O2 /Gy /EHsc /arch:SSE2	ret only, plain stub
+0051d5f0 vf65 2	100.0		1	/O2 /Gy /EHsc /arch:SSE2	ret only, plain stub
+0051d600 vf66 2	100.0		1	/O2 /Gy /EHsc /arch:SSE2	ret only, plain stub
+0051d610 vf67 2	100.0		1	/O2 /Gy /EHsc /arch:SSE2	ret only, plain stub
+0051d620 vf69 4	100.0		1	/O2 /Gy /EHsc /arch:SSE2	ret only, plain stub
+0051dbb0 vf4D 4	100.0		1	/O2 /Gy /EHsc /arch:SSE2	ret only, plain stub
+0051dbc0 vf52 3	100.0		1	/O2 /Gy /EHsc /arch:SSE2	ret only, plain stub
+0051dc10 vf58 4	100.0		1	/O2 /Gy /EHsc /arch:SSE2	ret only, plain stub
+0051dc20 vf59 4	100.0		1	/O2 /Gy /EHsc /arch:SSE2	ret only, plain stub
+0051dc40 vf5D 3	100.0		1	/O2 /Gy /EHsc /arch:SSE2	ret only, plain stub
+0052bd30 Adept::Entity::vf16 3	100.0		1	/O2 /Gy /EHsc /arch:SSE2	ret only, plain stub
+0052bd90 vf20 4	100.0		1	/O2 /Gy /EHsc /arch:SSE2	ret only, plain stub
+0052bda0 vf29 5	100.0		1	/O2 /Gy /EHsc /arch:SSE2	ret only, plain stub
+0052bdb0 vf2A 3	100.0		1	/O2 /Gy /EHsc /arch:SSE2	ret only, plain stub
+00536260 Stub_Empty 3	100.0		1	/O2 /Gy /EHsc /arch:SSE2	ret only, plain stub
+00536270 Stub_NoOp 12	100.0		1	/O2 /Gy /EHsc /arch:SSE2	ret only, plain stub
+005364f0 Stub_Empty_005364f0 3	100.0		1	/O2 /Gy /EHsc /arch:SSE2	ret only, plain stub
+00536500 Stub_Empty_00536500 2	100.0		1	/O2 /Gy /EHsc /arch:SSE2	ret only, plain stub
+00536610 Stub_NoOp 3	100.0		1	/O2 /Gy /EHsc /arch:SSE2	ret only, plain stub

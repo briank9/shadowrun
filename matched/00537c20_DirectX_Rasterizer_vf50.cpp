@@ -1,23 +1,46 @@
-// STATUS: 28.9% prologue, macro array and first D3DX call close; the frame is 0x20 vs 0x34 and the retry path and vf 0xEC calls are rough
+// STATUS: 40.8% structure, EH states, frame and calls match; register allocation differs (orig keeps path in ebp + spills flags to [esp+0x14], errs in path's arg slot; ours enregisters flags and spills path)
 // DirectX::Rasterizer::vf50: builds the shader-macro array from the mode, calls D3DXCreateEffectCompilerFromFileA,
-// retries with a second compiler when the first fails, then calls the effect's vf 0xEC method.
-// FLAGS: /O2 /Gy /EHsc
+// retries without the extra flag when the first fails, then calls the compiler's vf 0xEC method.
 
-struct Macro { const char* name; const char* value; };
-struct Str { char* p; Str(); ~Str(); void AssignCStr(const char* s); };
-struct Include { void* vt; unsigned dir; Include(unsigned d); ~Include(); };
-struct FPState { void* vt; char a; char b; FPState(); ~FPState(); };
-struct IRef { virtual ~IRef(); virtual void f1(); virtual unsigned Release(); };
-
-__declspec(dllimport) long __stdcall InterlockedIncrement(long*);
-__declspec(dllimport) long __stdcall InterlockedDecrement(long*);
-extern "C" int __stdcall D3DXCreateEffectCompilerFromFileA(const char*, const Macro*, void*, unsigned, void**, void**);
-void __stdcall Mem_FreeOrRelease(void* p, void* heap);
-void Path_StripToDirectory();
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
+__declspec(nothrow) void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern void* g_heap;
 
+struct Str {
+  char* p;
+  Str(const char* s);
+  Str(const Str& o) : p(o.p) { if (p) InterlockedIncrement((long*)(p - 4)); }
+  ~Str() { if (p) { if (InterlockedDecrement((long*)(p - 4)) == 0) Mem_FreeOrRelease(p - 4, g_heap); } }
+  void Unshare(char* q);
+  void MakeUnique() { if (((int*)p)[-1] > 1) Unshare(p); }
+  void StripToDirectory();
+};
+
+struct Macro { const char* name; const char* value; };
+
+struct EffectIncludeManager {
+  Str dir;
+  EffectIncludeManager(const Str& d) : dir(d) {}
+  virtual void Open();
+};
+
+struct FPStateSaver {
+  int saved;
+  char a, b, c;
+  FPStateSaver() { b = 1; c = 0; }
+  virtual ~FPStateSaver() {}
+};
+
+struct IUnk { virtual long __stdcall f0(); virtual unsigned long __stdcall f1(); virtual unsigned long __stdcall Release(); };
+struct ICompiler : IUnk {};
+
+extern "C" long __stdcall D3DXCreateEffectCompilerFromFileA(const char*, const Macro*, void*, unsigned, ICompiler**, IUnk**);
+
+typedef long (__stdcall* CompileFn)(ICompiler*, unsigned, const char*, IUnk**);
+
 // FUNCTION: 00537c20
-int __stdcall DirectX_Rasterizer_vf50(const char* path, unsigned flags_in, unsigned dirp, IRef** a4, int mode, IRef** out) {
+long __stdcall Rasterizer_vf50(const char* path, unsigned flags_in, const char* a3, IUnk** a4, int mode, int a6) {
   Macro macros[2];
   macros[0].name = 0;
   macros[0].value = 0;
@@ -27,33 +50,35 @@ int __stdcall DirectX_Rasterizer_vf50(const char* path, unsigned flags_in, unsig
   else if (mode == 1) { macros[0].name = "DO_SIMPLE_SHADER"; macros[0].value = ""; }
   else if (mode == 2) { macros[0].name = "DO_FAST_SHADER"; macros[0].value = ""; }
   unsigned flags = flags_in | 0x100;
-  *out = 0;
-  Str s;
-  s.AssignCStr(path);
-  if (dirp > 1) {}
-  Path_StripToDirectory();
-  Include inc(dirp);
-  if (dirp) InterlockedIncrement((long*)(dirp - 4));
-  FPState st;
-  IRef* errs = 0;
-  int hr = D3DXCreateEffectCompilerFromFileA(path, macros, &inc, flags | 2, (void**)out, (void**)&errs);
+  unsigned f = flags | 2;
+  Str dir(path);
+  ICompiler* comp = 0;
+  dir.MakeUnique();
+  dir.StripToDirectory();
+  EffectIncludeManager inc(dir);
+  FPStateSaver fp;
+  IUnk* errs;
+  long hr = D3DXCreateEffectCompilerFromFileA(path, macros, &inc, f, &comp, &errs);
   if (errs) errs->Release();
   if (hr < 0) {
-    if (*out) { (*out)->Release(); *out = 0; }
-    hr = D3DXCreateEffectCompilerFromFileA(path, macros, &st, flags | 2, (void**)out, (void**)&errs);
+    if (comp) { comp->Release(); comp = 0; }
+    f = flags;
+    hr = D3DXCreateEffectCompilerFromFileA(path, macros, &inc, f, &comp, &errs);
     if (errs) errs->Release();
     if (hr < 0) {
-      if (*out) (*out)->Release();
+      if (comp) { comp->Release(); comp = 0; }
       return hr;
     }
   }
-  if (*out == 0) return hr;
-  typedef int (__stdcall *VfEC)(void*, unsigned, void*, void*);
-  hr = ((VfEC)(*(void***)*out)[59])(*out, flags, s.p, a4);
-  if (hr < 0) {
-    if (a4 && *a4) { (*a4)->Release(); *a4 = 0; }
-    hr = ((VfEC)(*(void***)*out)[59])(*out, dirp, s.p, a4);
+  if (comp) {
+    FPStateSaver fp2;
+    hr = ((CompileFn)(*(void***)comp)[59])(comp, f, a3, a4);
+    if (hr < 0) {
+      if (*a4) (*a4)->Release();
+      hr = ((CompileFn)(*(void***)comp)[59])(comp, flags, a3, a4);
+    }
+    comp->Release();
+    comp = 0;
   }
-  (*out)->Release();
   return hr;
 }

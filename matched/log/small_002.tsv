@@ -1,0 +1,20 @@
+00466c20	100.0	1	1	default	void stub, bare ret
+00466c30	100.0	1	1	default	void stub, bare ret
+0046b8c0	100.0	2	1	default	__thiscall method, struct TestNode, bare ret
+0046b8d0	100.0	1	1	default	__thiscall method, struct TestNode, bare ret
+00471f10	100.0	2	1	default	void stub, bare ret
+00474e00	100.0	2	1	default	void stub, bare ret
+0047f280	100.0	3	1	default	__thiscall method, Generic_TextLogger, bare ret
+00480730	100.0	4	1	default	void stub, bare ret
+004892c0	100.0	4	1	default	void stub, bare ret
+004894c0	100.0	3	1	default	void stub, bare ret
+004894d0	100.0	3	1	default	void stub, bare ret
+0048e5a0	100.0	1	1	default	void stub, bare ret
+004a2160	100.0	3	1	default	__thiscall method, Anim_AnimAimPoseHolder, bare ret
+004a2170	100.0	3	1	default	__thiscall method, Anim_AnimAimPoseHolder, bare ret
+004a2210	100.0	3	1	default	__thiscall method, Anim_AnimAimPoseHolder, bare ret
+004a2220	100.0	5	1	default	__thiscall method, Anim_AnimAimPoseHolder, bare ret
+004af880	100.0	5	1	default	void stub, bare ret
+004b0c20	100.0	2	1	default	__thiscall method, Anim_AnimStateEngine, bare ret
+004b0c30	100.0	3	1	default	__thiscall method, Anim_AnimStateEngine, bare ret
+004b4400	100.0	12	1	default	__thiscall method, Anim_PoseHolder, bare ret

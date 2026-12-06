@@ -1,0 +1,20 @@
+00b73c62	0.0	0	0	default	linker thunk (IAT jmp), nothing to write
+00b73c68	0.0	0	0	default	linker thunk (IAT jmp), nothing to write
+00b73c6e	0.0	0	0	default	linker thunk (IAT jmp), nothing to write
+00b73c74	0.0	0	0	default	linker thunk (IAT jmp), nothing to write
+00bd80a6	0.0	0	0	default	linker thunk (IAT jmp), nothing to write
+00bd80f4	0.0	0	0	default	linker thunk (IAT jmp), nothing to write
+00bd81b2	0.0	0	0	default	linker thunk (IAT jmp), nothing to write
+00bd81b8	0.0	0	0	default	linker thunk (IAT jmp), nothing to write
+00bd81fa	0.0	0	0	default	linker thunk (IAT jmp), nothing to write
+00bd8200	0.0	0	0	default	linker thunk (IAT jmp), nothing to write
+00bd8206	0.0	0	0	default	linker thunk (IAT jmp), nothing to write
+00bd820c	0.0	0	0	default	linker thunk (IAT jmp), nothing to write
+00b75c98	100.0	0	1	default	mov eax,[global]; ret
+00b75fc2	100.0	0	1	default	getter global
+00b8099a	100.0	0	1	default	getter global
+00b80e1d	100.0	0	1	default	getter global
+00b85b0d	100.0	0	1	default	getter global
+00ba42d8	100.0	0	1	default	getter global
+00bd7f10	100.0	0	1	default	getter global
+00b88d8e	100.0	0	1	default	return L"XuiElement" literal

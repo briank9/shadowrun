@@ -79,13 +79,16 @@ class COFF:
                                   'relocs': rels, 'flags': flags})
         self.symbols, i = {}, 0
         self.symlist = {}
+        self.undefined = set()
         while i < nsym:
             o = symptr + i * 18
             name = sname(d[o:o + 8])
             value, secnum, typ, cls, naux = struct.unpack_from('<IhHBB', d, o + 8)
             self.symlist[i] = name
-            if secnum > 0 and (typ >> 4) == 2:      # function symbol
-                self.symbols[name] = (secnum - 1, value)
+            if secnum > 0 and (typ >> 4) == 2 and not name.startswith('__catch$'):   # function symbol
+                self.symbols[name] = (secnum - 1, value)                            # (inline catch blocks are part of their function)
+            if secnum == 0 and cls == 2 and value == 0:   # undefined external (value>0 would be a common symbol)
+                self.undefined.add(name)
             i += 1 + naux
 
     def functions(self):

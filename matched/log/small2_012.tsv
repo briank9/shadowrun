@@ -1,0 +1,20 @@
+00bd8212	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), nothing written
+00bd8218	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), nothing written
+00bd821e	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), nothing written
+00bd8224	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), nothing written
+00bd822a	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), nothing written
+00bd8230	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), nothing written
+00bd8236	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), nothing written
+00bd8256	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), nothing written
+00bd825c	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), nothing written
+00bd8262	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), nothing written
+00bd8268	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), nothing written
+00bd826e	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), nothing written
+00bd8274	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), nothing written
+00bd827a	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), nothing written
+00bd8280	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), nothing written
+00bd828c	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), nothing written
+00bd8292	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), nothing written
+00c22cbe	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), nothing written
+00408fb0	100.0	13	1	/O2 /Gy /EHsc /arch:SSE2 (default)	CXuiModule ctor_dtor: mov [ecx], vftable; MATCH first try
+00409680	71.4	26	6	/O2 /Gy /EHsc /arch:SSE2 (default)	virtual tail call via vtable[1]: ours loads slot into edx, original into eax; 3 source variants gave same score

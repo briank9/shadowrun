@@ -1,0 +1,20 @@
+00aa4520	100.0	5	1	default	stub: ret only, void f() {}
+00ad1030	100.0	5	1	default	stub: ret only
+00b8cb54	100.0	5	1	default	stub: ret only
+00b8cc3b	100.0	5	1	default	stub: ret only
+00bcd5c0	100.0	5	1	default	DirectX::Controller vf07 as member, ret only
+00bcdd20	100.0	5	1	default	DirectX::Controller vf03 as member, ret only
+00bcdd40	100.0	5	1	default	DirectX::Controller vf05 as member, ret only
+00bce630	100.0	5	1	default	DirectX::GenericInput vf01 as member, ret only
+00bce650	100.0	5	1	default	DirectX::GenericInput vf0B as member, ret only
+00bce660	100.0	5	1	default	DirectX::GenericInput vf0D as member, ret only
+00bd3150	100.0	5	1	default	stub: ret only
+00bf33b0	100.0	5	1	default	stub: ret only
+00c22cbb	100.0	5	1	default	stub: ret only
+00c22cbc	100.0	5	1	default	stub: ret only
+004079f0	100.0	5	1	default	xor eax,eax; ret -> int return 0
+00407a00	100.0	5	1	default	ret 4 -> __stdcall 1 int arg, empty body
+00407a20	100.0	5	1	default	ret 4 -> __stdcall 1 int arg, empty body
+00407c30	100.0	5	1	default	xor eax,eax; ret -> int return 0
+00407cd0	100.0	5	1	default	ret 4 -> __stdcall 1 int arg, empty body
+00407d50	100.0	5	1	default	ret 0x14 -> __stdcall 5 int args, empty body

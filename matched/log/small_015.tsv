@@ -1,0 +1,20 @@
+0046b900	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2	TestNode::vf08 returns 0 (int); seconds batch-averaged (132s total / 20)
+0046b910	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2	TestNode::vf09 returns 0 (int)
+0046b920	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2	TestNode::vf0A void(int) ret 4
+0046b930	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2	TestNode::vf0B void(int) ret 4
+0046d8a0	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2	free __stdcall void(int,int,int) ret 0xc
+00471f20	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2	free __stdcall void(int,int) ret 0x8
+0047ab30	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2	Generic::Thread::vf01 returns 0
+004811c0	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2	free cdecl returns 0
+004811e0	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2	free cdecl returns 0
+004a1290	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2	AnimTransHolderState::vf03 void(int) ret 4
+004a12a0	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2	AnimTransHolderState::vf05 returns 0
+004a12b0	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2	AnimTransHolderState::vf06 returns 0
+004a12c0	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2	AnimTransHolderState::vf07 void(int) ret 4
+004a12d0	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2	AnimTransHolderState::vf08 void(int) ret 4
+004a1a60	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2	AnimAimPoseHolderState::vf0B float returns 0.0 (fldz)
+004a1a70	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2	AnimAimPoseHolderState::vf0C void(int,int) ret 8
+004a1a80	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2	AnimAimPoseHolderState::vf14 float returns 0.0 (fldz)
+004a2120	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2	AnimAimPoseHolder::vf11 void(int,int) ret 8
+004a2140	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2	AnimAimPoseHolder::vf16 bool returns true
+004a2190	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2	AnimAimPoseHolder::vf1D void(6 ints) ret 0x18

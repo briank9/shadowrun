@@ -28,8 +28,9 @@ def next_start(va):
     global _STARTS
     import bisect, csv
     if _STARTS is None:
-        _STARTS = sorted(int(r['address'], 16) for r in csv.DictReader(
-            open(os.path.join(ROOT, 'src/Shadowrun_exe_functions.tsv')), delimiter='\t'))
+        _STARTS = sorted(int(r['address'], 16) for r in csv.DictReader(       # inline catch blocks belong to
+            open(os.path.join(ROOT, 'src/Shadowrun_exe_functions.tsv')), delimiter='\t')  # their parent function
+            if not r['name'].startswith(('Catch@', 'Catch_All@')))
     i = bisect.bisect_right(_STARTS, va)
     return _STARTS[i] if i < len(_STARTS) else va + 0x100000
 

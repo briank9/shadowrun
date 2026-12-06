@@ -1,0 +1,20 @@
+00760240	0.0	0	0	-	linker thunk (IAT jmp)
+007603b0	0.0	0	0	-	linker thunk (IAT jmp)
+0085b590	0.0	0	0	-	linker thunk (IAT jmp)
+008a3160	100.0	0	1	default	returns DAT_01959de8
+0093b410	100.0	0	1	default	vf10 string return
+0093e9f0	100.0	0	1	default	vf10 string return
+0097cd00	100.0	0	1	default	vf10 string return
+0097cd70	100.0	0	1	default	vf10 string return
+0097ce20	100.0	0	1	default	vf10 string return
+0097ceb0	100.0	0	1	default	vf10 string return
+00981e60	100.0	0	1	default	vf10 string return
+00982050	100.0	0	1	default	vf10 string return
+00982580	100.0	0	1	default	vf10 string return
+00983410	100.0	0	1	default	vf10 string return
+009849c0	100.0	0	1	default	vf10 string return
+00984ce0	100.0	0	1	default	vf10 string return
+009887a9	0.0	0	0	-	linker thunk (IAT jmp)
+009891ec	0.0	0	0	-	linker thunk (IAT jmp)
+009891f8	0.0	0	0	-	linker thunk (IAT jmp)
+0098922c	0.0	0	0	-	linker thunk (IAT jmp)

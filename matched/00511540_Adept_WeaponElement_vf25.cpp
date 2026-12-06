@@ -1,0 +1,5 @@
+// STATUS: MATCH (autostub)
+// Adept::WeaponElement::vf25
+struct S_00511540 { int vf25(); };
+// FUNCTION: 00511540
+int S_00511540::vf25() { return *(int*)((char*)this + 0x1f4); }

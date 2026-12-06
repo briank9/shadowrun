@@ -1,0 +1,20 @@
+00a96520	100.0	9	1	default	vftable address getter, matched first try
+00b73bf0	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), no file
+00b73bf6	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), no file
+00b73bfc	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), no file
+00b73c02	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), no file
+00b73c08	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), no file
+00b73c0e	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), no file
+00b73c14	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), no file
+00b73c1a	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), no file
+00b73c20	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), no file
+00b73c26	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), no file
+00b73c2c	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), no file
+00b73c32	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), no file
+00b73c38	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), no file
+00b73c3e	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), no file
+00b73c44	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), no file
+00b73c4a	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), no file
+00b73c50	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), no file
+00b73c56	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), no file
+00b73c5c	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), no file

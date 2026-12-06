@@ -1,0 +1,20 @@
+00b28b50	100.0	18	1		thiscall tail-wrapper: field at +0x10 passed as this
+00b80696	100.0	26	2	/O1 /Gy	or-with--1 to global needs /O1 (O2 folds to mov)
+00b8542c	100.0	8	1	/O1 /Gy	and [x],0 clear global
+00ba9b73	100.0	10	1		cdecl wrapper pushing 0 to stdcall Shutdown_ResetSubsystem
+00bd3190	100.0	11	1		thiscall forwarder field+0x28 to member
+00408b20	100.0	18	1		virtual slot: add ecx,0xc then jmp [IAT] dllimport c_str
+0042a7f0	100.0	25	1		clear byte +0x50 then tail-call base vf02(int,int)
+0042a800	100.0	1	1		same shape as a7f0 with flag=true (timed together with a7f0, not separately)
+00449e13	100.0	14	1		bare throw; (rethrow)
+0045cbe0	100.0	52	2		thiscall wrapper pushes this,0 to stdcall callee (plain ret)
+00489070	100.0	59	1		zero first dword, return this (start time shared with previous fn, approximate)
+005a8f20	100.0	21	1		clear byte +0x5c then tail-call base vf04
+005b7df0	100.0	1	1		clear two bool fields; start time not taken separately
+005d236c	55.6	58	5	/O1 /Gy, /O2 /Oy- /Gy tried	original uses xor ebx,ebx + push ebx x2 for the null args; bare throw gives push 0 x2; not matched
+00618070	100.0	7	1		bool return field_4 == 0 (sete)
+00661b30	100.0	9	1		return field_4 + 16000
+0066a750	100.0	35	1		bool return field_0c != 0 (setne)
+0067e530	100.0	9	1		free(this) via dllimport CRT free
+00682cf0	100.0	7	1		bool return field_10 == 0 (sete)
+0069d250	100.0	9	1		bool return field_0c > 0 (setg)

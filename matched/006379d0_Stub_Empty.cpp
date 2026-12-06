@@ -1,0 +1,7 @@
+// STATUS: MATCH
+// Empty body: a single ret.
+// FLAGS: /O2 /Gy /EHsc
+
+// FUNCTION: 006379d0
+void Stub_Empty(void) {
+}

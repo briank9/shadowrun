@@ -1,0 +1,5 @@
+// STATUS: MATCH (autostub)
+// sr::Bot_Guard::vf41
+struct S_0080c3f0 { void vf41(int, int); };
+// FUNCTION: 0080c3f0
+void S_0080c3f0::vf41(int, int) { }

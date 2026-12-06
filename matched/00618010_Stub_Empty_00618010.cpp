@@ -1,0 +1,3 @@
+// STATUS: MATCH
+// FUNCTION: 00618010
+void Stub_Empty_00618010(void) {}

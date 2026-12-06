@@ -1,0 +1,20 @@
+004ee170	100.0	34	2	/O2 /Gy (default)	thiscall returning this (mov eax,ecx; ret); struct method
+00530930	100.0	8	1	/O2 /Gy (default)	thiscall, returns first dword of this
+00530960	100.0	4	1	/O2 /Gy (default)	same as 00530930
+005f5e30	100.0	4	1	/O2 /Gy (default)	thiscall float return via fld dword ptr [ecx]
+0093f0c0	100.0	4	1	/O2 /Gy (default)	cdecl, returns constant 2 in al (unsigned char)
+00a4c2c0	100.0	3	1	/O2 /Gy (default)	thiscall, first dword of this
+00b99ad4	100.0	3	1	/O2 /Gy (default)	thiscall returning this (mov eax,ecx)
+00bd9100	100.0	3	1	/O2 /Gy (default)	thiscall, first dword
+00bd9110	100.0	3	1	/O2 /Gy (default)	thiscall, first dword
+00407ad0	100.0	3	1	/O2 /Gy (default)	thiscall, dword at this+0x20
+004a1220	100.0	3	1	/O2 /Gy (default)	thiscall, dword at this+0x24
+004a3870	100.0	3	1	/O2 /Gy (default)	thiscall, dword at this+0x38
+005309a0	100.0	3	1	/O2 /Gy (default)	thiscall, dword at this+0x4
+0057de40	100.0	3	1	/O2 /Gy (default)	thiscall, dword at this+0xC
+005eff70	100.0	3	1	/O2 /Gy (default)	thiscall, returns this+8 (lea)
+005f6e40	100.0	6	1	/O2 /Gy (default)	thiscall, float at this+0xC via fld; namespace gaia struct
+0060bba0	100.0	4	1	/O2 /Gy (default)	thiscall, float at this+0x70 via fld
+006399c0	100.0	4	1	/O2 /Gy (default)	thiscall, writes byte 1 to this
+006399d0	100.0	4	1	/O2 /Gy (default)	thiscall, writes byte 0 to this
+00661b20	100.0	4	1	/O2 /Gy (default)	thiscall, dword at this+0x4

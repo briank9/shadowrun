@@ -1,0 +1,2 @@
+007df580	100.0	78	4	/O2 /Gy /EHsc	base vf01 takes 3 args (ctx pushed first); empty local finder object lands in dead param slot; 8-byte fields as unsigned __int64 give mov/or/je
+007d2500	100.0	410	22	/O2 /Gy /EHsc /arch:SSE2	math fns cdecl (arg slots reused); Vec3 inline ops; scale stored in dead param slot; handle copy interleaving only via __forceinline helper taking the handle by value as LAST arg

@@ -1,0 +1,5 @@
+// STATUS: MATCH (autostub)
+// gaia::State_Migrate::vf39
+struct S_00598520 { int vf39(); };
+// FUNCTION: 00598520
+int S_00598520::vf39() { return *(int*)((char*)this + 0x24); }

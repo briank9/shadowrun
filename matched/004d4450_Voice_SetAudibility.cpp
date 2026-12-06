@@ -1,5 +1,6 @@
-// STATUS: 20.5% SEH frame and cookie match; function-local static slot guards and loop register allocation still differ
-// FUNCTION: 004d4450
+// STATUS: MATCH
+// VoiceManager::SetAudibility: three logging-macro sites, each with a lazily created function-local static log
+// channel (shared guard word, EH states 0/1/2 around the channel ctor).
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -12,139 +13,127 @@ struct LogObj {
 struct LogSlot {
   LogObj* obj;
   int level;
-  LogSlot(int id, const char* name);
-  ~LogSlot();
+  int pad_8;
+  LogSlot(int level, const char* name);
+  bool Enabled() const {
+    LogObj* o = obj;
+    return (o->f9 != 0 || o->fa != 0 || o->fb != 0) && level >= o->f6c;
+  }
 };
 
-struct TreeX {
-  unsigned char __thiscall Contains(int key);
-  char* __thiscall Find(int key);
+void __stdcall CritSect_EnterAddRef();
+void __stdcall CritSection_ReleaseRef();
+int __cdecl Log_PrintFormatted(LogSlot*, const char*, ...);
+
+#define VLOG(lvl, ...)                                   \
+  do {                                                   \
+    static LogSlot* s_p;                                 \
+    LogSlot* p = s_p;                                    \
+    if (p == 0) {                                        \
+      CritSect_EnterAddRef();                            \
+      if (s_p == 0) {                                    \
+        static LogSlot s_slot(lvl, "voice");             \
+        s_p = &s_slot;                                   \
+      }                                                  \
+      p = s_p;                                           \
+      CritSection_ReleaseRef();                          \
+    }                                                    \
+    if (p->Enabled()) Log_PrintFormatted(p, __VA_ARGS__); \
+  } while (0)
+
+struct TalkerRec {
+  char pad_0[0x50];
+  int group;
 };
+
+struct TalkerTree {
+  bool Contains(const int& key);       // 0x63d930
+  TalkerRec* Find(const int& key);     // 0x63d940
+};
+
+struct PlayerEntry {
+  char pad_0[8];
+  int key;
+};
+extern PlayerEntry* g_players[];       // 0x153cdc0
 
 struct Player {
   char pad_0[0xa0];
-  unsigned int xuid_lo;
-  unsigned int xuid_hi;
+  unsigned __int64 xuid;
   char pad_a8[0x90];
   unsigned int mask;
 };
 
-extern int DAT_0153cdc0[];
-extern unsigned int DAT_01278d7c;
-extern LogSlot* DAT_01278d80;
-extern LogSlot* DAT_01278d6c;
-extern LogSlot* DAT_01278d5c;
+struct IXHVEngine {
+  virtual void f00(); virtual void f04(); virtual void f08(); virtual void f0c();
+  virtual void f10(); virtual void f14(); virtual void f18(); virtual void f1c();
+  virtual void f20(); virtual void f24(); virtual void f28(); virtual void f2c();
+  virtual void f30(); virtual void f34(); virtual void f38(); virtual void f3c();
+  virtual void f40(); virtual void f44();
+  virtual long __stdcall SetPlaybackPriority(unsigned __int64 xuid, int user, int priority);
+};
 
-void __stdcall CritSect_EnterAddRef();
-void __stdcall CritSection_ReleaseRef();
-int Log_PrintFormatted(LogSlot*, const char*, ...);
+struct LocalTalker {
+  char active;
+  char pad_1[0x6b];
+};
 
 struct VoiceMgr {
   char pad_0[0x2010];
-  void* engine;
+  IXHVEngine* engine;
   int count;
-  unsigned char __thiscall SetAudibility(TreeX* param_1, Player* param_2, unsigned int param_3);
+  LocalTalker talkers[4];
+  bool SetAudibility(TalkerTree* tree, Player* player, unsigned int flags);
 };
 
 // FUNCTION: 004d4450
-unsigned char VoiceMgr::SetAudibility(TreeX* param_1, Player* param_2, unsigned int param_3) {
-  unsigned char uVar6 = 0;
-  int iVar10 = 0;
+bool VoiceMgr::SetAudibility(TalkerTree* tree, Player* player, unsigned int flags) {
   if (engine == 0) {
-    LogSlot* piVar11 = DAT_01278d80;
-    if (piVar11 == 0) {
+    static LogSlot* s_p;
+    LogSlot* p = s_p;
+    if (p == 0) {
       CritSect_EnterAddRef();
-      if (DAT_01278d80 == 0) {
-        if ((DAT_01278d7c & 1) == 0) {
-          DAT_01278d7c = DAT_01278d7c | 1;
-          static LogSlot s70(1, "voice");
-          DAT_01278d80 = &s70;
-        }
+      p = s_p;
+      if (p == 0) {
+        static LogSlot s_slot(1, "voice");
+        p = &s_slot;
+        s_p = p;
       }
-      piVar11 = DAT_01278d80;
       CritSection_ReleaseRef();
     }
-    LogObj* o = piVar11->obj;
-    if ((o->f9 != 0 || o->fa != 0 || o->fb != 0) && o->f6c <= piVar11->level) {
-      Log_PrintFormatted(piVar11, "VoiceManager::SetAudibility -- XHV engine not created");
-    }
-    uVar6 = 0;
-  } else {
-    unsigned int uVar1 = param_2->xuid_lo;
-    unsigned int uVar2 = param_2->xuid_hi;
-    unsigned int uVar3 = param_2->mask;
-    uVar6 = 0;
-    if (0 < count) {
-      char* p = (char*)this + 0x2018;
-      do {
-        bool bVar12;
-        int iVar8;
-        if (*p == 0) {
-          bVar12 = true;
-        } else {
-          iVar8 = DAT_0153cdc0[iVar10];
-          if (param_1->Contains(iVar8 + 8) == 0) {
-            bVar12 = (param_3 & 1) == 1;
-          } else {
-            char* rec = param_1->Find(iVar8 + 8);
-            if (((param_3 & 1) != 0) ||
-                ((uVar3 & (1u << (*(int*)(rec + 0x50) & 0x1f))) != 0)) {
-              bVar12 = true;
-            } else {
-              bVar12 = false;
-            }
-          }
-        }
-        iVar8 = -(int)bVar12;
-        if (!bVar12) {
-          uVar6 = 1;
-        }
-        int iVar9 = ((int (__thiscall*)(void*, unsigned int, unsigned int, int, int))(*(void***)engine)[18])(
-            engine, uVar1, uVar2, iVar10, iVar8);
-        if (iVar9 < 0) {
-          LogSlot* piVar11 = DAT_01278d5c;
-          if (piVar11 == 0) {
-            CritSect_EnterAddRef();
-            if (DAT_01278d5c == 0) {
-              if ((DAT_01278d7c & 4) == 0) {
-                DAT_01278d7c = DAT_01278d7c | 4;
-                static LogSlot s50(3, "voice");
-                DAT_01278d5c = &s50;
-              }
-            }
-            piVar11 = DAT_01278d5c;
-            CritSection_ReleaseRef();
-          }
-          LogObj* o = piVar11->obj;
-          if ((o->f9 != 0 || o->fa != 0 || o->fb != 0) && o->f6c <= piVar11->level) {
-            Log_PrintFormatted(piVar11, "SetPlaybackPriority(0x%I64x, %d, 0x%x) failed, hr=0x%x",
-                               uVar1, uVar2, iVar10, iVar8, iVar9);
-          }
-        } else {
-          LogSlot* piVar11 = DAT_01278d6c;
-          if (piVar11 == 0) {
-            CritSect_EnterAddRef();
-            if (DAT_01278d6c == 0) {
-              if ((DAT_01278d7c & 2) == 0) {
-                DAT_01278d7c = DAT_01278d7c | 2;
-                static LogSlot s60(0, "voice");
-                DAT_01278d6c = &s60;
-              }
-            }
-            piVar11 = DAT_01278d6c;
-            CritSection_ReleaseRef();
-          }
-          LogObj* o = piVar11->obj;
-          if ((o->f9 != 0 || o->fa != 0 || o->fb != 0) && o->f6c <= piVar11->level) {
-            Log_PrintFormatted(piVar11, "Set playback priority, xuid=%I64x, local user=%d, priority=%d",
-                               uVar1, uVar2, iVar10, iVar8);
-          }
-        }
-        param_3 = param_3 >> 1;
-        p = p + 0x6c;
-        iVar10 = iVar10 + 1;
-      } while (iVar10 < count);
-    }
+    if (p->Enabled()) Log_PrintFormatted(p, "VoiceManager::SetAudibility -- XHV engine not created");
+    return false;
   }
-  return uVar6;
+  unsigned __int64 xuid = player->xuid;
+  unsigned int mask = player->mask;
+  bool changed = false;
+  for (int i = 0; i < count; i++) {
+    bool muted;
+    if (talkers[i].active != 0) {
+      PlayerEntry* e = g_players[i];
+      if (tree->Contains(e->key)) {
+        TalkerRec* r = tree->Find(e->key);
+        int g;
+        if ((flags & 1) != 0 || (g = r->group, (mask & (1 << g)) != 0))
+          muted = true;
+        else
+          muted = false;
+      } else {
+        muted = (flags & 1) == 1;
+      }
+    } else {
+      muted = true;
+    }
+    int prio = muted ? -1 : 0;
+    if (!muted)
+      changed = true;
+    long hr = engine->SetPlaybackPriority(xuid, i, prio);
+    if (hr >= 0) {
+      VLOG(0, "Set playback priority, xuid=%I64x, local user=%d, priority=%d", xuid, i, prio);
+    } else {
+      VLOG(3, "SetPlaybackPriority(0x%I64x, %d, 0x%x) failed, hr=0x%x", xuid, i, prio, hr);
+    }
+    flags >>= 1;
+  }
+  return changed;
 }

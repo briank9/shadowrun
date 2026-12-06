@@ -1,0 +1,20 @@
+007842b0	100.0	8	2	default	ret only; thiscall stub, class sr::srPlayer
+00784340	100.0	4	1	default	ret only, sr::srPlayer::vf39
+00784350	100.0	4	1	default	ret only, sr::srPlayer::vf3A
+00784370	100.0	4	1	default	ret only, sr::srPlayer::vf3C
+007843b0	100.0	2	1	default	ret only, sr::srPlayer::vf4C
+007c31d0	100.0	4	1	default	ret only, sr::humanPlayer::vf4C
+007f98a0	100.0	3	1	default	ret only, sr::VTV::vf8A
+00800c70	100.0	7	1	default	ret only, sr::State_Hologram::vf38
+00812b80	100.0	5	1	default	ret only, sr::Bot_Flag::vf04
+00814390	100.0	4	1	default	ret only, sr::Bot_Weapon::vf04
+00815840	100.0	13	1	default	ret only, sr::Bot_Ammo::vf04
+00816670	100.0	3	1	default	ret only, sr::Bot_Resurrection::vf04
+00818770	100.0	3	1	default	ret only, sr::Bot_Glider::vf04
+00818990	100.0	3	1	default	ret only, sr::Bot_Minion::vf04
+008190e0	100.0	3	1	default	ret only, sr::Bot_Hologram::vf04
+0084fad0	100.0	2	1	default	ret only, sr::teame_ctfDefend::vf33
+0085b550	100.0	2	1	default	ret only, free cdecl Stub_NoOp
+0085b560	100.0	2	1	default	ret only, free cdecl Stub_Noop_H
+0085ebc0	100.0	1	1	default	ret only, sr::NetUpdate::vf01
+00863ae0	100.0	2	1	default	ret only, sr::Reflexes::vf23

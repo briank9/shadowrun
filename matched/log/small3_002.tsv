@@ -1,0 +1,20 @@
+00407f40	100.0	20	1	default	thiscall returns global address, one stack arg (ret 4)
+0041f100	100.0	20	1	default	fastcall tail-jump after add ecx,0x74; needs __fastcall to keep ecx
+0042c4e0	100.0	20	1	default	stores byte 1 to global
+00441f10	100.0	20	1	default	thiscall dword store at +0x54
+00441f20	100.0	20	1	default	thiscall dword store at +0x54
+0046b7d0	100.0	20	1	default	__fastcall push ecx + dllimport DeleteCriticalSection tail call
+0046d9e0	100.0	60	3	default	bool return: plain "return 0 < x" gives extra xor eax,eax; explicit if/return true matches
+0049b210	100.0	20	1	default	fastcall add ecx,8 then tail jmp
+004a1210	100.0	25	1	default	mov ecx,[ecx+4] then tail call (thiscall member on pointer field)
+004a4840	100.0	30	1	/O2 /Oy- /Gy	identity with push ebp frame needs /Oy-
+004b2f40	100.0	20	1	default	byte store at +0xa0
+004b2f50	100.0	20	1	default	byte store at +0xa1
+004b9450	100.0	20	1	default	fastcall dword zero at +0x24
+004ee1c0	100.0	30	1	default	calls helper with this, returns false (xor al,al)
+0051b3a0	100.0	25	1	default	add ecx,0x18 then tail jmp (thiscall sub-object call)
+0051dc00	100.0	20	1	default	byte clear at +0xc4
+0051dc30	100.0	20	1	default	add dword [ecx+0xc8],1
+0051dc50	100.0	20	1	default	byte clear at +0xe0
+0051fbe0	100.0	20	1	default	fastcall dword zero at +0x54
+0052a620	100.0	60	3	default	bool compare +0x78 == 1; explicit if/return true gives sete al without xor

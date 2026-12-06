@@ -1,7 +1,6 @@
-// STATUS: 26.8% frame size and prologue/EH frame match; the lookup object sits 0x18 higher than the original (err/lookup slot), so every stack offset and the register choice (param_3/param_4/this) differ; the vector rebuild logic is in place but not byte-matched
-// FLAGS: /O2 /Gy /EHsc
-// sr::CameraPath::vf01: resolves two resource handles, rebuilds two arrays (0x18 and 0x8 byte entries), creates two
-// objects and stores them in the camera path; SEH frame and /GS cookie from the big local area.
+// STATUS: wip
+// sr::CameraPath::vf01: resolves two resource handles, grows two inline arrays (0x18 and 0x8 byte entries) to one
+// element, creates two objects and stores them in the camera path; SEH frame and /GS cookie from the big local.
 
 struct Stream {
   virtual void s0();
@@ -18,188 +17,157 @@ struct Ctx {
   int field_c;
 };
 
+struct Res;
+
 struct NodeRef {
-  int h;
-  void CopyFrom(NodeRef* src);
-  void Assign(int h);
+  Res* h;
+  void CopyFrom(const NodeRef& o);
+  NodeRef& operator=(const NodeRef& o) { CopyFrom(o); return *this; }
+  void Assign(Res* r);
+  NodeRef& operator=(Res* r) { Assign(r); return *this; }
 };
 
 struct ParamErrorBase {
-  void* field_00;
-  void* field_04;
+  int field_00;
+  int field_04;
   int field_08;
   int field_0c;
+  char big[0x6608];
   ParamErrorBase();
   ~ParamErrorBase();
 };
 
-struct Entry18 {
+struct Heap;
+extern Heap DAT_011e86e0;
+extern unsigned int DAT_011e86d8;
+void* __cdecl Heap_Alloc(unsigned int size, Heap* h);
+void __stdcall Mem_FreeOrRelease(void* p, unsigned int heap);
+
+struct HeapObj {
+  static void* operator new[](unsigned int size, Heap* h) { return Heap_Alloc(size, h); }
+  static void operator delete[](void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+};
+
+struct Entry18 : HeapObj {
   NodeRef r0;
   unsigned char b4;
   int c8;
   NodeRef r0c;
   unsigned char b10;
   int f14;
+  Entry18();
+  ~Entry18();
 };
 
-struct Entry8 {
-  int a;
-  int b;
+struct Entry8 : HeapObj {
+  void* a;
+  Res* b;
+};
+
+template <class T>
+struct Buf {
+  int grow;
+  T* data;
+  int cap;
+  __forceinline void Reserve(int nc, int old) {
+    if (nc != cap) {
+      if (nc > 0) {
+        T* p = new (&DAT_011e86e0) T[nc];
+        if (data) {
+          int n = old < cap ? old : cap;
+          while (n != 0) {
+            --n;
+            p[n] = data[n];
+          }
+          delete[] data;
+        }
+        data = p;
+      } else {
+        delete[] data;
+        data = 0;
+      }
+      cap = nc;
+    }
+  }
+};
+
+template <class T>
+struct Arr {
+  int size;
+  Buf<T> b;
+  __forceinline void SetSize(int n) {
+    if (b.grow < n) b.grow = n;
+    if (b.cap < n) b.Reserve(b.grow, size);
+    size = n;
+  }
 };
 
 struct Obj50 {
-  void* Init(int h, void* a, void* b);
+  char pad[0x50];
+  Obj50(Res* r, Arr<Entry8>* a, Arr<Entry18>* b);
 };
 
 struct Obj3c {
-  void* Init(void* a);
+  char pad[0x3c];
+  Obj3c(Arr<Entry8>* a);
 };
+
+void* operator new(unsigned int size);
+void operator delete(void* p);
 
 extern unsigned int DAT_01959e08;
-extern unsigned int DAT_01277b08;
-extern unsigned int DAT_01277b0c;
-extern unsigned int DAT_011e86d8;
-extern unsigned int DAT_011e86e0;
 
-int __cdecl Resource_LoadAndPublish(void* p, ParamErrorBase* err);
-void __stdcall Mem_FreeOrRelease(void* p, unsigned int heap);
-void* __cdecl Array_Alloc(unsigned int size, unsigned int* info);
-void* __cdecl Obj_Alloc(unsigned int size);
-void __stdcall _eh_vector_destructor_iterator_(void* p, unsigned int size, unsigned int count, void (*dtor)(void*));
-void __stdcall _eh_vector_constructor_iterator_(void* p, unsigned int size, unsigned int count, void (*ctor)(void*), void (*dtor)(void*));
-void Entry18_Ctor(void* p);
-void Entry18_Dtor(void* p);
+Res* __cdecl Resource_LoadAndPublish(void* p, ParamErrorBase* err);
 
-struct Lookup {
-  int field_00;
-  void* owner;
-  unsigned char big[0x6604];
-  int Find(unsigned int* key, unsigned int tbl, Ctx* c);
+struct Finder {
+  int x;
+  Finder() {}
+  unsigned int Find(unsigned int* key, unsigned int tbl, Ctx* c);
 };
+
+struct Id {
+  unsigned int a;
+  unsigned int b;
+  bool operator==(const Id& o) const { return a == o.a && b == o.b; }
+};
+extern Id DAT_01277b08;
 
 struct CameraPath {
   char pad_0[0x10];
-  int field_10;
-  int field_14;
-  void* field_18;
-  void* field_1c;
-  int field_20;
-  int field_24;
-  Entry18* field_28;
-  int field_2c;
-  int field_30;
-  int field_34;
-  Entry8* field_38;
-  int field_3c;
+  Id field_10;
+  Obj50* field_18;
+  Obj3c* field_1c;
+  Arr<Entry18> field_20;
+  Arr<Entry8> field_30;
   NodeRef field_40;
   NodeRef field_44;
-  char pad_48[0x8];
+  char field_48[0x8];
   void vf01(Stream* param_2, unsigned int* param_3, Ctx* param_4);
   void Stub_46d8a0(Stream* s, unsigned int idx);
 };
 
 // FUNCTION: 008b3970
 void CameraPath::vf01(Stream* param_2, unsigned int* param_3, Ctx* param_4) {
-  CameraPath* local_6630 = this;
-  unsigned int idx;
-  {
-    Lookup lk;
-    lk.owner = this;
-    idx = lk.Find(param_3, DAT_01959e08, param_4);
-  }
-  Stub_46d8a0(param_2, idx);
+  Stub_46d8a0(param_2, Finder().Find(param_3, DAT_01959e08, param_4));
   if (param_4->field_c <= 0) {
-    int* puVar1 = &field_10;
-    param_2->Xfer(puVar1, 8);
-    if ((0x1fffff < (*param_3 & 0xfff00000)) &&
-        ((field_10 != (int)DAT_01277b08 || field_14 != (int)DAT_01277b0c))) {
+    param_2->Xfer(&field_10, 8);
+    if ((*param_3 & 0xfff00000) >= 0x200000 && !(field_10 == DAT_01277b08)) {
       ParamErrorBase err;
-      int h1 = Resource_LoadAndPublish(puVar1, &err);
-      if (err.field_0c < 1) {
-        field_44.Assign(h1);
-        int h2 = Resource_LoadAndPublish((void*)(h1 + 0x40), &err);
-        field_40.Assign(h2);
-        if (field_24 < 1) {
-          field_24 = 1;
-        }
-        if (field_2c < 1) {
-          int old20 = field_20;
-          unsigned int uVar3 = field_24;
-          if (uVar3 != (unsigned int)field_2c) {
-            if ((int)uVar3 < 1) {
-              if (field_28 != 0) {
-                Entry18* p = field_28;
-                _eh_vector_destructor_iterator_((char*)p - 4, 0x18, *((unsigned int*)p - 1), Entry18_Dtor);
-                Mem_FreeOrRelease((char*)p - 4, DAT_011e86d8);
-              }
-              field_28 = 0;
-            } else {
-              unsigned int size = uVar3 * 0x18 + 4;
-              char* raw = (char*)Array_Alloc(size, &DAT_011e86e0);
-              Entry18* np = 0;
-              if (raw != 0) {
-                *(unsigned int*)raw = uVar3;
-                _eh_vector_constructor_iterator_(raw + 4, 0x18, uVar3, Entry18_Ctor, Entry18_Dtor);
-                np = (Entry18*)(raw + 4);
-              }
-              if (field_28 != 0) {
-                int n = old20;
-                if (field_2c <= n) n = field_2c;
-                for (int i = n; i != 0; i--) {
-                  Entry18* d = np + (i - 1);
-                  Entry18* s = field_28 + (i - 1);
-                  d->r0.CopyFrom(&s->r0);
-                  d->b4 = s->b4;
-                  d->c8 = s->c8;
-                  d->r0c.CopyFrom(&s->r0c);
-                  d->b10 = s->b10;
-                  d->f14 = s->f14;
-                }
-                _eh_vector_destructor_iterator_((char*)field_28 - 4, 0x18, *((unsigned int*)field_28 - 1), Entry18_Dtor);
-                Mem_FreeOrRelease((char*)field_28 - 4, DAT_011e86d8);
-              }
-              field_28 = np;
-            }
-            field_2c = uVar3;
-          }
-        }
-        field_20 = 1;
-        field_28->r0.Assign(h2);
-        field_28->r0c.Assign(h2);
-        if (field_34 < 1) {
-          field_34 = 1;
-        }
-        if (field_3c < 1) {
-          unsigned int uVar3 = field_34;
-          int old30 = field_30;
-          if (uVar3 != (unsigned int)field_3c) {
-            if ((int)uVar3 < 1) {
-              Mem_FreeOrRelease(field_38, DAT_011e86d8);
-              field_38 = 0;
-            } else {
-              Entry8* np = (Entry8*)Array_Alloc(uVar3 * 8, &DAT_011e86e0);
-              if (field_38 != 0) {
-                int n = old30;
-                if (field_3c <= n) n = field_3c;
-                for (int i = n; i != 0; i--) {
-                  np[i - 1].a = field_38[i - 1].a;
-                  np[i - 1].b = field_38[i - 1].b;
-                }
-                Mem_FreeOrRelease(field_38, DAT_011e86d8);
-              }
-              field_38 = np;
-            }
-            field_3c = uVar3;
-          }
-        }
-        local_6630->field_30 = 1;
-        Entry8* e8 = local_6630->field_38;
-        e8[0].a = (int)((char*)local_6630 + 0x48);
-        e8[0].b = h2;
-        Obj50* pA = (Obj50*)Obj_Alloc(0x50);
-        local_6630->field_18 = pA ? pA->Init(h1, &local_6630->field_30, &local_6630->field_20) : 0;
-        Obj3c* pB = (Obj3c*)Obj_Alloc(0x3c);
-        local_6630->field_1c = pB ? pB->Init(&local_6630->field_30) : 0;
+      Res* h1 = Resource_LoadAndPublish(&field_10, &err);
+      if (err.field_0c <= 0) {
+        field_44 = h1;
+        Res* h2 = Resource_LoadAndPublish((char*)h1 + 0x40, &err);
+        field_40 = h2;
+        field_20.SetSize(1);
+        Entry18* e18 = field_20.b.data;
+        e18->r0 = h2;
+        e18->r0c = h2;
+        field_30.SetSize(1);
+        Entry8* e8 = field_30.b.data;
+        e8->b = h2;
+        e8->a = field_48;
+        field_18 = new Obj50(h1, &field_30, &field_20);
+        field_1c = new Obj3c(&field_30);
       }
     }
   }

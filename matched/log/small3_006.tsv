@@ -1,0 +1,20 @@
+00731800	100.0	14	1	default	struct field check, __thiscall
+00989825	100.0	0	1	/O2 default	batched timing; w__unlock cdecl call to _unlock(8)
+00a4af00	100.0	0	1	default	batched timing; dllimport GetCurrentThreadId, 64-bit widen
+00ba1d4d	100.0	0	2	/O1 /Gy	batched timing; and [ecx+0x4c],0
+00ba42de	100.0	0	1	default	batched timing; global flag & 1
+00ba72a7	0.0	0	4	/O1 /Gy /Oy- /GS-	Orig has push ebp frame + jmp; ours emits only the ILT jmp; no match
+00bd9140	100.0	0	1	default	batched timing; thiscall field + arg
+004025b0	100.0	0	1	default	batched timing; dllimport LeaveCriticalSection
+0040fc20	100.0	0	1	default	batched timing; base.field_54==3
+00410280	100.0	0	1	default	batched timing; store arg at +0x6c
+00410290	100.0	0	1	default	batched timing; store arg at +0x70
+00417d50	100.0	0	1	default	batched timing; store arg at +0x54
+0042f620	100.0	0	1	default	batched timing; calls GameListEntry_UpdateStatus, ret 0xc
+0045c780	100.0	0	2	default	batched timing; one stack arg, reads [arg+0xc]
+00484c30	100.0	0	2	default	batched timing; struct layout with pad_14 (field at 0x18)
+004a3850	100.0	0	1	default	batched timing; field_24 == 6
+004a9a60	100.0	0	1	default	batched timing; store first arg at +0x38, ret 0xc
+004ab420	100.0	0	1	default	batched timing; store arg at +0x24
+004af570	100.0	0	1	default	batched timing; store arg at +0x58
+004cd880	100.0	0	1	default	batched timing; call + tail jmp to second cdecl

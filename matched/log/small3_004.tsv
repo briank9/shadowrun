@@ -1,0 +1,20 @@
+00674d70	100.0	20	1	default	mov byte [ecx+0x91],1
+0068acc0	100.0	60	5	default	unsigned int return (unsigned char/bool/int-variants: char return -> mov al/movzx mismatch; unsigned int gives movzx)
+0068cf60	100.0	20	1	default	mov byte [ecx+0x15fd],0
+0071da20	100.0	20	1	default	mov byte [ecx+0x10c],0
+00723f50	100.0	20	1	default	mov byte [ecx+0x170],1
+00779100	100.0	20	1	default	mov byte [ecx+0x2e4],1
+00779130	100.0	20	1	default	mov byte [ecx+0x2e5],1
+0077bf90	100.0	20	1	default	add dword [ecx+0x398],1
+0077bfa0	100.0	20	1	default	add dword [ecx+0x398],-1
+00784320	100.0	20	1	default	mov byte [ecx+0x208],0
+00797670	100.0	20	1	default	mov byte [ecx+0x1a8],1
+00797680	100.0	20	1	default	mov byte [ecx+0x1a8],0
+008034f0	100.0	20	1	default	tail-call style thiscall with ret 4: vf17(int) calls member without pushing the arg
+00887830	100.0	20	1	default	mov byte [ecx+0x40c],1
+008879e0	100.0	20	1	default	mov byte [ecx+0x42a],1
+008d7070	100.0	30	1	default	add ecx,0x64 then jmp: this+0x64 passed to inner member (tail jmp kept)
+009853c0	100.0	20	1	default	mov byte [ecx+0xb5],0
+00985ab0	100.0	20	1	default	mov byte [ecx+0xaf],0
+00aa44c0	100.0	30	1	default	mov ecx,[ecx+8]; jmp: call through pointer member at +8 is emitted as tail jmp
+00aa4660	100.0	30	1	default	mov ecx,[ecx+0x78]; jmp: same pattern as 00aa44c0

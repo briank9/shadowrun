@@ -1,0 +1,20 @@
+0058b7f0	100.0	?	2	default	bool vf1A: return field_68 >= field_14 (sbb/add idiom)
+005bdb60	100.0	?	1	default	vf76 field+0x100
+005bdb70	100.0	?	1	default	vf75 field+0x10c
+005bdd60	100.0	?	1	default	vf55 field+0x134
+00632ff0	100.0	?	1	/O1 /Gy	member; flags /O1 /Gy, the original has a tail jmp, ours a call; still 100
+00633290	100.0	?	1	default	bool from extern int
+0063d140	100.0	?	2	default	__stdcall 2 args, free fn (member stdcall adds this arg)
+00669f60	100.0	?	1	default	Queue::IsNonEmpty
+0066a710	100.0	?	1	default	GameDataPipe::vf08
+0066a740	100.0	?	1	default	VoiceDataPipe::vf0B
+007506d0	100.0	?	1	default	tail jmp to base vf5D
+0077bc40	100.0	?	1	default	TestNode::SetFlagAndNotify, tail jmp to vf07
+0079cee0	83.3	?	7	default	vtable slot 16 call: ours uses ecx for the slot, original edx; /O1 and member-virtual variants worse
+00802480	100.0	?	1	default	State_Aim::vf37 tail jmp to base
+0090e1f0	100.0	?	1	default	sete field==0
+0093f180	100.0	?	1	default	__stdcall member (this on stack), calls helper with ecx
+00959570	100.0	?	1	default	byte field==0
+00a4a270	100.0	?	1	default	WaitForSingleObject via dllimport
+00aa37f0	100.0	?	1	default	_time64 via dllimport, cdecl
+00b8098e	100.0	?	1	default	global int > 0

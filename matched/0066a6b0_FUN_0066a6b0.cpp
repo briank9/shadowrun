@@ -1,0 +1,5 @@
+// STATUS: MATCH
+// FUNCTION: 0066a6b0
+void FUN_0066a6b0(void)
+{
+}

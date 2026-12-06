@@ -1,0 +1,16 @@
+// STATUS: MATCH
+// CSRSmartlinkHUD::vf18: returns base.field_54 == 3.
+struct CSRSmartlinkHUDBase {
+  char pad_0[0x54];
+  int field_54;
+};
+
+struct CSRSmartlinkHUD {
+  CSRSmartlinkHUDBase base;
+  bool vf18();
+};
+
+// FUNCTION: 0040fc20
+bool CSRSmartlinkHUD::vf18() {
+  return base.field_54 == 3;
+}

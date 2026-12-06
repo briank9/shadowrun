@@ -1,0 +1,12 @@
+// STATUS: MATCH
+// Anim::AnimStateEngine::vf1B: stores its stack argument at this+0x58 (__thiscall, ret 4).
+struct AnimStateEngine {
+  char pad_0[0x58];
+  int index_58;
+  void vf1B(int);
+};
+
+// FUNCTION: 004af570
+void AnimStateEngine::vf1B(int v) {
+  index_58 = v;
+}

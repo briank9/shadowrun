@@ -1,0 +1,2 @@
+005066b0	100.0	225	9	default	VS2005 vector::_Insert_n; try/catch(...){free;throw;}; nothrow decls (throw()) remove EH state resets; check.py stops at __catch$ label (reports 66.6%), full-section bytes 100%
+004d4450	100.0	432	18	default	three log-macro sites w/ function-local statics (shared guard, EH states 0/1/2); site 1 needs p=s_p reload + p=&s_slot;s_p=p form; group via comma-assigned temp; early return false

@@ -1,0 +1,6 @@
+// STATUS: MATCH
+// Identity_Return: returns its only argument (push ebp frame, needs /Oy-)
+// FLAGS: /O2 /Oy- /Gy
+
+// FUNCTION: 004a4840
+int Identity_Return(int a) { return a; }

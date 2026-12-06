@@ -1,0 +1,20 @@
+00723f00	100.0	10	2	/O2 /Gy /EHsc /arch:SSE2 (default)	ObjectManager::vf07: byte [this+0x7c]=1; must be non-virtual (virtual adds vptr)
+00723f10	100.0	8	1	/O2 /Gy /EHsc /arch:SSE2 (default)	ObjectManager::vf08: byte [this+0x7c]=0; non-virtual
+00a50060	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2 (default)	movsx short [this+0xe]; thiscall method
+00a50290	100.0	10	2	/O2 /Gy /EHsc /arch:SSE2 (default)	movzx byte [this+0xd]; return type int (unsigned char return gave mov al, not movzx)
+0046d9d0	100.0	5	1	/O2 /Gy /EHsc /arch:SSE2 (default)	return *this >> 20 (shr eax,0x14)
+0048a6f0	0.0	2	0	-	linker/IAT import thunk (jmp dword ptr [IAT]) MSVCR80 free; nothing to write
+0048faa0	100.0	7	1	/O2 /Gy /EHsc /arch:SSE2 (default)	returns &global 0x1277b08 (extern, address masked)
+004e6ed0	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2 (default)	returns &global 0x1277b08, same as IO::Stream::vf01
+004f3da0	100.0	7	1	/O2 /Gy /EHsc /arch:SSE2 (default)	returns int global DAT_012790c8
+005a23e0	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2 (default)	gaia::Squad::vf55 returns &global 0x10f1e8c
+00609970	0.0	2	0	-	linker/IAT import thunk (jmp [IAT]) MSVCR80 _aligned_free; nothing to write
+00609b10	0.0	2	0	-	linker/IAT import thunk (jmp [IAT]) MSVCR80 _aligned_free; nothing to write
+00631000	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2 (default)	returns &global 0x127a0e8
+00633280	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2 (default)	returns int global 0x153b588
+00636b70	0.0	2	0	-	linker/IAT import thunk (jmp [IAT]) MSVCR80 memmove; nothing to write
+006678f0	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2 (default)	returns int global 0x15405a8
+00668f30	0.0	34	4	/O2 /Gy /EHsc /arch:SSE2 (default); /O1 /Gy tried	NOT MATCHED: original does mov eax,ecx then mov [eax],0; we always emit mov [ecx],0 (tried struct method, local ptr, self ptr, __fastcall free fn, /O1)
+00674a90	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2 (default)	returns int global 0x193da98
+006edd00	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2 (default)	float vf0B(int) returns float [this+8] via fld; ret 4 (thiscall, one arg)
+00711be0	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2 (default)	returns unsigned char global 0x109ac39

@@ -1,0 +1,20 @@
+00407d60	100.0	0	1	default (/O2 /Gy /EHsc /arch:SSE2)	void __stdcall, ret 4; first compile; batch total 108s, per-function timer not run
+00407f30	100.0	0	1	default (/O2 /Gy /EHsc /arch:SSE2)	void __stdcall, ret 4; first compile; batch total 108s, per-function timer not run
+00408060	100.0	0	1	default (/O2 /Gy /EHsc /arch:SSE2)	cdecl xor eax,eax; first compile; batch total 108s, per-function timer not run
+00408100	100.0	0	1	default (/O2 /Gy /EHsc /arch:SSE2)	stdcall 6 args; first compile; batch total 108s, per-function timer not run
+00408110	100.0	0	1	default (/O2 /Gy /EHsc /arch:SSE2)	stdcall 7 args; first compile; batch total 108s, per-function timer not run
+004081c0	100.0	0	1	default (/O2 /Gy /EHsc /arch:SSE2)	stdcall 2 args; first compile; batch total 108s, per-function timer not run
+004081d0	100.0	0	1	default (/O2 /Gy /EHsc /arch:SSE2)	stdcall 2 args; first compile; batch total 108s, per-function timer not run
+004081e0	100.0	0	1	default (/O2 /Gy /EHsc /arch:SSE2)	stdcall 3 args; first compile; batch total 108s, per-function timer not run
+004081f0	100.0	0	1	default (/O2 /Gy /EHsc /arch:SSE2)	stdcall 6 args; first compile; batch total 108s, per-function timer not run
+00408210	100.0	0	1	default (/O2 /Gy /EHsc /arch:SSE2)	stdcall 2 args; first compile; batch total 108s, per-function timer not run
+004089f0	100.0	0	1	default (/O2 /Gy /EHsc /arch:SSE2)	thiscall returns this; first compile; batch total 108s, per-function timer not run
+00409100	100.0	0	1	default (/O2 /Gy /EHsc /arch:SSE2)	thiscall return 0; first compile; batch total 108s, per-function timer not run
+004092f0	100.0	0	1	default (/O2 /Gy /EHsc /arch:SSE2)	thiscall return 0; first compile; batch total 108s, per-function timer not run
+0040fe30	100.0	0	1	default (/O2 /Gy /EHsc /arch:SSE2)	bool true; first compile; batch total 108s, per-function timer not run
+00417d60	100.0	0	1	default (/O2 /Gy /EHsc /arch:SSE2)	int return 0; first compile; batch total 108s, per-function timer not run
+0041fc40	100.0	0	1	default (/O2 /Gy /EHsc /arch:SSE2)	int return 0; first compile; batch total 108s, per-function timer not run
+004246a0	100.0	0	1	default (/O2 /Gy /EHsc /arch:SSE2)	bool false; first compile; batch total 108s, per-function timer not run
+00424b50	100.0	0	1	default (/O2 /Gy /EHsc /arch:SSE2)	bool false; first compile; batch total 108s, per-function timer not run
+0046b8b0	100.0	0	1	default (/O2 /Gy /EHsc /arch:SSE2)	thiscall ret 4; first compile; batch total 108s, per-function timer not run
+0046b8e0	100.0	0	1	default (/O2 /Gy /EHsc /arch:SSE2)	bool false; first compile; batch total 108s, per-function timer not run

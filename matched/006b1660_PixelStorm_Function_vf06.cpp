@@ -1,0 +1,5 @@
+// STATUS: MATCH (autostub)
+// PixelStorm::Function::vf06
+struct S_006b1660 { int vf06(); };
+// FUNCTION: 006b1660
+int S_006b1660::vf06() { return 0; }

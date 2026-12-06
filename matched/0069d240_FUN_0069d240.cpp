@@ -1,0 +1,11 @@
+// STATUS: MATCH
+struct Obj {
+  char pad_0[0xc];
+  int field_c;
+  void FUN_0069d240(int);
+};
+
+// FUNCTION: 0069d240
+void Obj::FUN_0069d240(int) {
+  field_c++;
+}

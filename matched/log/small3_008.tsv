@@ -1,0 +1,20 @@
+0076acb0	100.0	15	1	default	thiscall 2 unused args, virtual call slot 2
+0078af60	100.0	8	1	default	member byte store at +0x14
+0079f8a0	80.0	69	6	default	vcall tail jmp; original uses eax (looks like MI vcall thunk), ours edx
+00820a60	100.0	10	1	default	byte store 1 at +0x9c, one unused stack arg
+008320c0	100.0	10	1	default	load byte at +0x49 via stack arg
+008380a0	100.0	36	1	default	byte store 1 at +0x80, one unused stack arg
+008da150	100.0	8	1	default	virtual tail jmp: 95 virtual slots in struct (edx form)
+0091d6f0	100.0	41	2	default	bool from byte flag; if/return true/false form matches (return x!=0 gives xor)
+00945a10	20.0	63	9	default,/O1,/O2 /Oy-,/GS-,unsigned,long,volatile	original uses lea edx,[eax+1] (not add); no variant matched; member struct
+00b58fb0	100.0	28	1	default	nested pointer load +0x30 then +0x18, add 0x30
+00b7df70	100.0	5	1	default	stdcall one arg, load +0x34
+00b8da11	100.0	27	3	/O1 /Gy	push [ecx] directly (memory push) needs /O1; /O2 loads eax first
+00b9fa8b	100.0	5	1	default	stdcall one arg load +4
+00408300	100.0	11	2	default	vtable store via extern char symbol, then tail jmp to base ctor_dtor
+0042ffd0	100.0	114	1	default	store this into global, return 0, two stack args
+00441d10	100.0	5	1	default	store this to global, tail jmp to base vf02
+0098873e	0.0	0	0	none	linker delay-load thunk (mov eax,imm; jmp), write nothing
+00a4c5b0	100.0	5	1	default	store at +8, one stack arg
+00959560	80.0	13	2	default	tail jmp via vtable slot 0x22c (139); original eax form, ours ecx
+0079cea0	100.0	6	1	default	bool store at +0xc

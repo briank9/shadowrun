@@ -1,0 +1,20 @@
+0053d970	100.0	60	2	default	MATCH; field at +0x70 (vptr at 0 + pad_0[0x6c]); vtable literal stored via extern char array; seconds approximate (first fn)
+00543320	100.0	42	5	default	MATCH only when returning the stored value: __fastcall int FUN(int) {DAT=v; return DAT;} (eax=ecx is the return); void version gives 37.5%
+0055e9f0	100.0	5	1	default	MATCH; this-adjust thunk (add ecx,0x70; jmp) = tail call to member through field at +0x70
+005b2750	100.0	16	2	default	MATCH; derived vf32 returns bool; base call Adept::AIInterface::vf32 then mov al,1
+005b4b50	100.0	6	1	default	MATCH; this-adjust thunk (+0x3c) tail call
+005c64b0	100.0	39	1	default	MATCH; bool field at +0xad, virtual slot
+005c6500	100.0	5	1	default	MATCH; field_b0 = field_b0 + 1
+005d5250	100.0	5	1	default	MATCH; this-adjust thunk (+0x78) tail call
+00661a00	100.0	5	1	default	MATCH; this-adjust thunk (+0x10) tail call
+0066a670	100.0	3	1	default	MATCH; this-adjust thunk (+0x48) tail call (callee named Ring_FindFreeSlot here, real name unknown)
+005f4ae0	100.0	2	1	default	MATCH; bool store at +0x190
+005f4b10	100.0	1	1	default	MATCH; bool store at +0x192
+005f4b80	100.0	7	1	default	MATCH; virtual vf07, bool store at +0x19a
+005f4b90	100.0	3	1	default	MATCH; bool store at +0x19b
+0062dfb0	100.0	6	1	default	MATCH; cdecl int return of *(int*)(p+8)
+0063b2f0	100.0	3	1	default	MATCH; bool store at +0xbc0
+0063eda0	100.0	2	1	default	MATCH; virtual vf02, int store 0x16 at +0x78
+00653120	100.0	16	6	default	MATCH with `return (bool)(field_78 != 0);` (int field); `return field_78 != 0;` gives xor eax,eax first (0%)
+00653400	100.0	5	1	default	MATCH; virtual vf07, bool store at +0x36e0
+0065d1c0	100.0	2	1	default	MATCH; int store 1 at +4
