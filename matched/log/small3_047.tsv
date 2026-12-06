@@ -1,0 +1,20 @@
+00609d60	100.0	15	1	default	thiscall; obj->+28/+2c=-1 then LeaveCriticalSection(obj+0xc)
+006325a0	100.0	21	1	default	cdecl; timeGetTime stored to [0],[4]=0 returns p
+0063d000	100.0	21	2	default	dtor: non-virtual dtor with vptr to base, delete ownedObj_10 (virtual dtor) if nonnull
+006530a0	100.0	20	2	default	owner dtor with member Elem[100] (stride 0x60, dtor throw()) at +0x194
+0065e920	100.0	20	1	default	CryptReleaseContext(hProv,0); global=0
+0065e940	100.0	20	1	default	thiscall ret 8 CryptGenRandom(hProv,len,buf)
+0065fe00	100.0	18	1	default	owner dtor with Elem458[3] at +0x58
+00669d60	100.0	18	2	default	return ((head-tail)&0xfff) >= 0x800 (bool)
+00673f90	100.0	18	1	default	if(owned){owned->Release(); owned=0;}
+00712860	18.2	48	5	default	std bad_alloc-style cdecl wrapper Err_Ctor(6,p,4): original loads 4 into eax before pushing p (ours pushes imm); not matched
+00712880	18.2	48	1	default	same as Wrap_CtorCall6 with code 7; eax=4 load not reproduced
+00713d90	100.0	48	1	default	cdecl forward to global object's thiscall SetStateFlags(a,b)
+0073b1b0	100.0	48	1	default	return field_254 ? &field_260 : &field_f0 (ret pointer)
+007505d0	100.0	20	1	default	stdcall(a,b): if g_193e588==7 tail-jump g_193e520.Authorize(a,b)
+00752300	100.0	20	1	default	thiscall: if field_38d, virtual slot 0x28c/4 call with 0 (via vftable cast to __thiscall fn ptr)
+00761350	100.0	20	1	default	thiscall(int): r = vslot 0x68/4(this,arg); return r==0 (bool)
+007a96f0	100.0	28	1	default	bool: field_f98==2 || ==3
+007a9740	100.0	28	2	default	flags_b88 |= 1u << bit (bit as unsigned long, no mask)
+007fa330	100.0	28	3	default	bool; 'if (c != s && c != S) return false; return true;' (int-return forms give 76%)
+008043c0	100.0	28	1	default	State_Melee::vf35: base vf35(p) then byte [p+0xaf]=1 (p is an int arg)

@@ -1,23 +1,31 @@
-// STATUS: 6.3% register/frame layout differs (orig: sub esp,0xc, param_4 kept in ebx); the Read/alloc/memcpy sequence matches in shape
-// FasaAnim::RedirectionTable::Load: look up an index in the global table, seek the stream, then read 11 fields
-// through the stream's virtual Read (slot 6); if the record count is < 1 it allocates a buffer and copies.
-// __thiscall, 3 stack args, ret 0xc.
+// STATUS: MATCH
+// FasaAnim::RedirectionTable::Load: base-class load with the index looked up in the global table, then 11 fields
+// through the stream's virtual Read (slot 6); if the record count is <= 0 it allocates a buffer and copies.
 extern int g_redir_table;                              // DAT_01277b30
-extern unsigned g_heap_tls;                            // DAT_0127690c
-extern void* g_heap_default;                          // DAT_011e86d8
-void* __stdcall Mem_AllocWithTlsHeap(unsigned size, unsigned heap);
+extern void* g_heap_tls;                            // DAT_0127690c
+void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dst, unsigned dstSize, const void* src, unsigned count);
 
 namespace std {
 class exception {
 public:
-  __declspec(dllimport) exception(const char* what, int);
+  __declspec(dllimport) exception(const char* const& what, int);
   virtual ~exception();
+private:
+  const char* _m_what;
+  int _m_doFree;
 };
 class bad_alloc : public exception {
 public:
-  bad_alloc() : exception("bad allocation", 1) {}
+  bad_alloc() : exception(s, 1) {}
+  static const char* const s;
 };
+}
+
+inline void* TlsAlloc(unsigned n) {
+  void* p = Mem_AllocWithTlsHeap(n, g_heap_tls);
+  if (p == 0) throw std::bad_alloc();
+  return p;
 }
 
 struct Stream {
@@ -42,8 +50,12 @@ struct BinTable {
   int FindIndexBinary(int key, int table);             // Table_FindIndexBinary (0x48dec0)
 };
 
-struct RedirectionTable {
+struct Resource {
+  void LoadStreamPos(Stream* s, int idx, Rec* r);      // Resource_LoadStreamPos (0x49b0e0)
   char pad_0[0x40];
+};
+
+struct RedirectionTable : Resource {
   int f40;
   int f44;
   int f48;
@@ -51,43 +63,36 @@ struct RedirectionTable {
   char f50[8];
   char f58[8];
   void* f60;
-  int f64;
+  unsigned f64;
   int f68;
   int f6c;
   int f70;
   int f74;
-  void LoadStreamPos(Stream* s, int idx);              // Resource_LoadStreamPos (0x49b0e0)
-  void Load(Stream* param_2, int param_3, Rec* param_4);
+  void Load(Stream* s, int key, Rec* r);
 };
 
 // FUNCTION: 004b9000
-void RedirectionTable::Load(Stream* param_2, int param_3, Rec* param_4) {
-  volatile int saved = (int)param_4;
-  Rec* rec = (Rec*)saved;
-  BinTable tmp;
-  int idx = tmp.FindIndexBinary(param_3, g_redir_table);
-  LoadStreamPos(param_2, idx);
-  if (rec->count < 1) {
-    param_2->Read(f50, 8);
-    param_2->Read(f58, 8);
-    param_2->Read(&f40, 4);
-    param_2->Read(&f44, 4);
-    param_2->Read(&f48, 4);
-    param_2->Read(&f4c, 4);
-    param_2->Read(&f64, 4);
-    param_2->Read(&f68, 4);
-    param_2->Read(&f6c, 4);
-    param_2->Read(&f70, 4);
-    param_2->Read(&f74, 4);
-    void* dst = Mem_AllocWithTlsHeap(f64, g_heap_tls);
-    if (dst == 0) {
-      throw std::bad_alloc();
-    }
+void RedirectionTable::Load(Stream* s, int key, Rec* r) {
+  BinTable t;
+  LoadStreamPos(s, t.FindIndexBinary(key, g_redir_table), r);
+  if (r->count <= 0) {
+    s->Read(f50, 8);
+    s->Read(f58, 8);
+    s->Read(&f40, 4);
+    s->Read(&f44, 4);
+    s->Read(&f48, 4);
+    s->Read(&f4c, 4);
+    s->Read(&f64, 4);
+    s->Read(&f68, 4);
+    s->Read(&f6c, 4);
+    s->Read(&f70, 4);
+    s->Read(&f74, 4);
+    void* dst = TlsAlloc(f64);
     f60 = dst;
-    memcpy_s(dst, f64, param_2->cur, f64);
-    param_2->cur = param_2->cur + f64;
-    if (param_2->end < (unsigned)param_2->cur) {
-      param_2->end = (unsigned)param_2->cur;
+    memcpy_s(dst, f64, s->cur, f64);
+    s->cur += f64;
+    if ((unsigned)s->cur > s->end) {
+      s->end = (unsigned)s->cur;
     }
   }
 }

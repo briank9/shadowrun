@@ -1,4 +1,5 @@
-// STATUS: MATCH
+// STATUS: 90.9% the non-null branch loads the next pointer into eax (original uses edx)
+// FLAGS: /O1 /Gy
 void __stdcall Forward_427700(void*);
 
 struct FreeListHolder {

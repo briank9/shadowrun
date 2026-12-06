@@ -1,0 +1,25 @@
+0049b050	100.0	120	4	default	volatile Resolve helper; handle read between e.obj and e.tag stores
+006feb10	100.0	90	1	default	volatile Resolve helper (hh read before e copy) fixed load order and eax/ecx
+00967530	100.0	120	2	default	volatile Resolve helper; tail jmp = callee takes the same int arg passed through
+007cc800	93.0	400	9	default	volatile Resolve helper (hh between stores) matches handle block; r==0 store/rejump shape still differs
+00868ac0	100.0	420	5	default	volatile Resolve helper; 8-byte id local lands in the dead entry slot (4-byte one went into the dead arg slot)
+0052eda0	100.0	300	2	default	real ctor (base(a), HRef member with dtor, init list) + __forceinline HRef::Release using the volatile Resolve helper
+00875320	100.0	150	1	default	drop-in volatile Resolve helper (hh between stores); rest of old body was already right
+008ba230	100.0	200	2	default	volatile Resolve helper (hh before copy); notify is a thiscall on the resolved object
+007c60f0	100.0	420	2	default	rewrite: two volatile Resolve helpers (hh between stores), per-field Vec3 copy gives 3x movss
+00830e30	100.0	500	2	default	rewrite: align(16) float Mat34 locals give the and-esp frame w/o /GS; volatile Resolve helper; pointer to pos for the copy
+0051c8d0	100.0	500	2	default	real dtor: Buf/Vec/List members (Mem_FreeOrRelease throw()) give EH states 5/2/0/-1; Resolve helper hh-before (loop) and hh-between (single) variants
+008037a0	95.0	900	6	default	rewrite: 3 volatile Resolve helpers, PatrolTmp ctor/dtor, hidden-return R; vtable-load scheduling at vf210 call differs
+00515360	51.7	900	6	default	new body: IsValid+Release inlines w/ volatile Resolve; +0x20c Release index reload (orig reuses reg) shifts later padding
+0056c9e0	100.0	1500	9	default	it is the compiler-generated operator=: float members (x87 copies), HRef with __forceinline operator= using the volatile Resolve helper, 8-byte member at 0xe8 whose operator= copies nothing
+005b04c0	100.0	900	6	default	rewrite: HRef member Get()/Set() w/ volatile Resolve, std::exception with real 12-byte layout (frame), placement new w/o placement delete (no EH), push_back(T) by value
+008b5f00	100.0	900	3	default	rewrite: 3 volatile Resolve helpers, align(16) Mat34 local, class new/delete (EH state 0), const int& ctor arg from literal = late temp store
+00526ae0	60.0	1200	5	default	new body: ErrorLog local (vptr + MsgArray member w/ delete[] + GS buffer), volatile Resolve, std::list push_back; ebx/ebp swapped
+00865100	35.3	240	2	default	drop-in volatile Resolve helper (12 -> 35.3); stack slot layout and float math remain
+00878e90	9.6	200	1	default	drop-in helper only; body (matrix init, two new-exprs, tail) still far off
+00960f90	16.2	200	1	default	drop-in helper (9.4 -> 16.2); float sign/clamp math remains
+00957840	15.0	250	1	default	drop-in helper (10 -> 15); frame size and later branches/floats remain
+008b4b30	99.2	900	5	default	rewrite from the 008b5f00 template: out-of-line HRef::Get, volatile Resolve, 1-i inline indexing (folds to 0x8f-i), Vec3* for the point copy
+0061e1f0	13.7	250	1	default	drop-in helper + g_One/g_Zero globals (9.1 measured -> 13.7); float matrix math remains
+005cf3a0	3.0	120	1	default	sketch file (measured 2.6, old STATUS said 50); drop-in helper only, body mostly unwritten
+008642e0	21.3	200	2	default	not overwritten: drop-in helper scored 19.1 < 21.3 (orig stores the result to a stack local in each branch as well)

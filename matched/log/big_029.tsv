@@ -1,0 +1,3 @@
+0096b9c0	100.0	20	2	default	thiscall; handle array element needs size 4
+00a47610	100.0	86	10	/O2 /Gy /EHsc (no SSE2)	x87 Wwise code; align(16) local float[4]; single result var r with if/else
+00aa9e70	100.0	35	2	default	hkpWorld::addPhysicsSystem from stock Havok; hkBool isActive() by value + const-ref accessors fixed reg alloc/order

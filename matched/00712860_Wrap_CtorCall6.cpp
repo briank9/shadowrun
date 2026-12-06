@@ -1,4 +1,4 @@
-// STATUS: MATCH
+// STATUS: 18.2% original loads the constant 4 into eax before pushing the param; our version pushes an immediate
 void Err_Ctor(int code, unsigned long p, int n);
 
 // FUNCTION: 00712860

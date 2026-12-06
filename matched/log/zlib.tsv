@@ -1,0 +1,57 @@
+00bb3b4f	100.0	60	1	/O1 /Oy- /Gy /Gz	zlib adler32 verbatim
+00bb1bcb	100.0	60	1	/O1 /Gy /Gz	zlib crc32 verbatim (no /Oy-: no frame)
+00bb01be	100.0	40	1	/O1 /Gy /Gz	zlib inflateReset
+00bb01fd	100.0	40	1	/O1 /Gy /Gz	zlib inflateEnd
+00bb0239	100.0	60	1	/O1 /Gy /Gz	zlib inflateInit2_
+00bb0316	100.0	20	1	/O1 /Gy /Gz	zlib inflateInit_
+00bb0698	100.0	40	1	/O1 /Gy /Gz	zlib inflateSetDictionary (ebp frame chosen by /O1 itself)
+00bb0709	100.0	60	1	/O1 /Gy /Gz	zlib inflateSync
+00bb032c	100.0	120	1	/O1 /Gy /Gz	zlib inflate verbatim
+00bb32d5	100.0	40	1	/O1 /Gy /Gz	zlib inflate_blocks_reset
+00bb333b	100.0	40	1	/O1 /Gy /Gz	zlib inflate_blocks_new
+00bb3ae3	100.0	30	1	/O1 /Gy /Gz	zlib inflate_blocks_free
+00bb3b16	100.0	30	1	/O1 /Gy /Gz	zlib inflate_set_dictionary
+00bb3c7c	100.0	60	1	/O1 /Gy /Gz	zlib zcalloc using game __stdcall malloc + memset
+00bb8b56	100.0	40	1	/O1 /Gy /Gz	zlib inflate_codes_new
+00bb9618	100.0	40	1	/O1 /Gy /Gz	zlib inflate_flush
+00bb8b89	100.0	120	1	/O1 /Gy /Gz	zlib inflate_codes verbatim (real size 1348)
+00bb90de	100.0	240	1	/O1 /Gy /Gz	zlib huft_build: static fn, plain cl picks eax for arg m itself (no LTCG needed)
+00bb945d	100.0	30	1	/O1 /Gy /Gz	zlib inflate_trees_bits (same file as huft_build)
+00bb94d6	100.0	30	1	/O1 /Gy /Gz	zlib inflate_trees_dynamic (same file)
+00bbafcc	100.0	120	1	/O1 /Gy /Gz	zlib inflate_fast verbatim
+00bb8b36	100.0	20	1	/O1 /Gy /Gz	zlib deflateInit_ (deflate.c TU)
+00bb8987	100.0	120	3	/O1 /Gy /Gz	zlib deflateInit2_: version[0] vs ZLIB_VERSION[0] literal (static my_version not folded), plus s->status=INIT_STATE after alloc (game's patch)
+00bb7858	100.0	40	1	/O1 /Gy /Gz	zlib deflateSetDictionary
+00bb8875	100.0	40	1	/O1 /Gy /Gz	zlib deflateReset (calls static lm_init with s in esi)
+00bb793f	100.0	30	1	/O1 /Gy /Gz	zlib putShortMSB (static: s in eax, b in edx, chosen by cl itself)
+00bb7961	100.0	30	1	/O1 /Gy /Gz	zlib flush_pending (static: strm in eax)
+00bb79ae	100.0	60	1	/O1 /Gy /Gz	zlib deflate
+00bb7bdc	100.0	30	1	/O1 /Gy /Gz	zlib deflateEnd
+00bb7c65	100.0	40	1	/O1 /Gy /Gz	zlib deflateCopy
+00bb7e25	100.0	30	1	/O1 /Gy /Gz	zlib lm_init (static, s in esi)
+00bb7e9d	100.0	40	1	/O1 /Gy /Gz	zlib longest_match
+00bb7fe4	38.2	60	1	/O1 /Gy /Gz	zlib fill_window: all 337 own bytes identical; tool compares 883 bytes (runs into unlisted deflate_stored/fast/slow)
+00bba899	100.0	30	1	/O1 /Gy /Gz	zlib _tr_init (trees.c TU)
+00bb983c	100.0	20	1	/O1 /Gy /Gz	zlib init_block
+00bb989a	100.0	20	1	/O1 /Gy /Gz	zlib pqdownheap
+00bb994c	100.0	30	1	/O1 /Gy /Gz	zlib gen_bitlen
+00bba900	100.0	20	1	/O1 /Gy /Gz	zlib gen_codes (bi_reverse inlined)
+00bba984	100.0	30	1	/O1 /Gy /Gz	zlib build_tree
+00bb9b09	100.0	20	1	/O1 /Gy /Gz	zlib scan_tree
+00bb9bc7	100.0	30	1	/O1 /Gy /Gz	zlib send_tree
+00bbab62	100.0	20	1	/O1 /Gy /Gz	zlib build_bl_tree
+00bba061	100.0	20	1	/O1 /Gy /Gz	zlib send_all_trees
+00bbabc0	100.0	20	1	/O1 /Gy /Gz	zlib _tr_stored_block
+00bbac4c	100.0	60	2	/O1 /Gy /Gz	zlib _tr_align: needs static_ltree DEFINED in the TU (real trees.h values) so cl folds static_ltree[256]={0,7}
+00bbae15	100.0	30	1	/O1 /Gy /Gz	zlib _tr_flush_block
+00bba330	100.0	30	1	/O1 /Gy /Gz	zlib compress_block
+00bba6e5	100.0	20	1	/O1 /Gy /Gz	zlib set_data_type
+00bba75b	100.0	20	1	/O1 /Gy /Gz	zlib bi_flush
+00bba7c8	100.0	20	1	/O1 /Gy /Gz	zlib bi_windup
+00bba81f	100.0	20	1	/O1 /Gy /Gz	zlib copy_block
+00bb0846	100.0	60	1	/O1 /Gy /Gz	libpng png_malloc (game stdcall malloc), not zlib
+00bac31e	100.0	120	3	/O1 /Gy /Gz	libpng png_read_init (old 1-arg API); #pragma intrinsic(memcpy) for the jmp_buf copies; switch with separate png_error per zlib error
+00bac237	100.0	120	2	/O1 /Gy /Gz	libpng png_create_read_struct; setjmp -> _setjmp3(buf,0) from <setjmp.h>
+00bb9700	0.0	10	0	-	not zlib (ret 4 stub); tr_static_init does not exist as its own function
+00bb9744	0.0	10	0	-	not zlib (RLE/bitmap row decoder); skipped
+00bb980c	0.0	10	0	-	not zlib (fills a function-pointer table); skipped

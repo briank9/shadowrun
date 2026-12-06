@@ -1,4 +1,4 @@
-// STATUS: ?
+// STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
 // libpng (customised, stdcall) built next to zlib 1.1.4: pngread.c / pngmem.c
 #include <setjmp.h>

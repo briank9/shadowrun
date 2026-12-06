@@ -1,5 +1,6 @@
 // STATUS: MATCH
 struct MagicEffectsUpdate {
+  void* vt_pad;
   void vf06(int a, int b);
 };
 void __stdcall Magic_Helper9837b0(int a, int b, int c, int d);

@@ -1,7 +1,19 @@
-// STATUS: 50% first attempt: control flow and helper calls mapped from asm, handle-table lookups (LTCG-style xor/cmp pattern) not reproduced
+// STATUS: 3.0% sketch only (424 of 1852 bytes): control flow and helper calls mapped, handle lookups via the volatile Resolve helper; most of the body is not written yet
 // Actor_UpdateTargetSelection: per-frame targeting. Two handle-table lookups (+0x14 and +0x1c), vec copies, flags.
 struct HandleEntry { void* obj; unsigned check; };
 extern HandleEntry g_HandleTable[];
+__forceinline void* ResolveH(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  void* o = q->obj; unsigned t = q->check;
+  volatile HandleEntry e;
+  e.obj = o;
+  unsigned hh = h;
+  e.check = t;
+  unsigned __int64 a = e.check;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
 void* __fastcall HandleTable_ResolveSlot(void* p);
 
 #define F32(p, o) (*(float*)((char*)(p) + (o)))
@@ -23,9 +35,7 @@ struct Actor {
 
 // FUNCTION: 005cf3a0
 void Actor::UpdateTargetSelection() {
-  unsigned h14 = I32(this, 0x14) & 0xffff;
-  HandleEntry e14 = g_HandleTable[h14];
-  void* a = (e14.check == (unsigned)I32(this, 0x14)) ? e14.obj : 0;
+  void* a = ResolveH(&g_HandleTable[I32(this, 0x14) & 0xffff], I32(this, 0x14));
 
   // local vector copies
   float lx = F32(this, 0x104), ly = F32(this, 0x108), lz = F32(this, 0x10c);
@@ -53,9 +63,7 @@ void Actor::UpdateTargetSelection() {
     if ((float)(d * d) > F32(this, 0x32c)) bVar3 = true;
   }
 
-  HandleEntry e1c = g_HandleTable[I32(this, 0x1c) & 0xffff];
-  void* b = (e1c.check == (unsigned)I32(this, 0x1c)) ? e1c.obj : 0;
+  void* b = ResolveH(&g_HandleTable[I32(this, 0x1c) & 0xffff], I32(this, 0x1c));
   (void)b;
-  (void)e14;
   (void)bVar3;
 }

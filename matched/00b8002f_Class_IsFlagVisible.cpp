@@ -8,7 +8,6 @@ struct FlagHolder {
 
 // FUNCTION: 00b8002f
 int FlagHolder::Class_IsFlagVisible() {
-    if (flags & 4) return 0;
-    if ((flags & 8) && !(flags & 2)) return 0;
-    return 1;
+    if ((flags & 4) == 0 && ((flags & 8) == 0 || (flags & 2) != 0)) return 1;
+    return 0;
 }

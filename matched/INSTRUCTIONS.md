@@ -79,8 +79,11 @@ jump thunk (`sub/add ecx,N; jmp ...` or `sub dword [esp+4],N; jmp ...`) is gener
 - 5-byte `jmp rel32` thunks and 6-byte `jmp dword ptr [IAT]` import stubs are made by the linker: write nothing, log `0.0 ... linker thunk`.
 - Vtable stores (`mov [ecx], offset vftable`): use an extern symbol for the vtable, a literal address is not masked.
 - Code at 0x00b4xxxx-0x00bexxxx (odd, unaligned addresses) is a different library built with `/O1` (rep stosd, `dec`
-  instead of `sub 1`, `and [x],0`); some of it needs `/O1 /Oy-` (push ebp frame). Functions there that take inputs in
-  eax/ebx/esi/edi are NOT matchable yet: note it and move on.
+  instead of `sub 1`, `and [x],0`); some of it needs `/O1 /Oy-` (push ebp frame). Functions that take inputs in
+  eax/ebx/esi/edi/edx ARE matchable: they are `static` functions, and plain cl gives a static function a register
+  calling convention by itself when the static callee and its callers are compiled IN THE SAME FILE (zlib: huft_build
+  arg in eax, putShortMSB eax/edx, lm_init esi). Write the static function and a caller in one file, with a
+  `// FUNCTION:` marker on the one you are matching.
 - Calls through `call dword ptr [IAT]` (imports, also the CRT's operator new from MSVCR80.dll): declare the callee
   `__declspec(dllimport)`; for `new` declare a class-level `__declspec(dllimport) static void* operator new(unsigned int)`
   plus one-argument `operator delete(void*)`.
@@ -158,3 +161,8 @@ original compiler behaves (patterns that always differ, flags that changed somet
 - Havok glue (collision-agent registration, hkBool-returning filters returned via hidden pointer) matches with the
   default flags when written from the stock Havok logic. zlib 1.1.4 (0x00bac000-0x00bbc000): `/O1 /Oy- /Gy /Gz`.
 - Ghidra sizes are often too short (jump tables, trailing code): trust the "original N bytes" check.py prints.
+
+- Third-party libraries in the exe, matched from their ORIGINAL source: zlib 1.1.4 (0x00bac000-0x00bbc000, all of it
+  done) and libpng (png_create_read_struct 0x00bac237, png_read_init 0x00bac31e, png_malloc 0x00bb0846), flags
+  `/O1 /Gy /Gz`. Constant-table lookups only fold to immediates if the table is DEFINED with its real values in the
+  file. Fixed-size memcpy -> rep movsd under /O1 needs `#pragma intrinsic(memcpy)`.
