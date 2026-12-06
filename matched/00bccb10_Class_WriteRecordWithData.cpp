@@ -1,3 +1,4 @@
+// STATUS: MATCH
 struct TexDesc {
     int format;
     int f[6];
@@ -13,16 +14,15 @@ struct Stream {
     virtual void Write(const void* p, unsigned int n);
 };
 
-static __declspec(noinline) unsigned int Tex_DataSize(const TexDesc* d, const TexData* volatile t) {
-    switch (d->format) {
-    case 0x31545844: case 0x32545844: case 0x33545844: case 0x34545844: case 0x35545844: {
-        unsigned int rows = d->height >> 2;
-        if (rows == 0) rows = 1;
-        return t->pitch * rows;
-    }
-    }
+// Callee 0x00bcca60 (DXT-aware size; the real body is a switch on DXT1-5 using height>>2).
+// Simplified stand-in: the caller relies on the callee NOT clobbering edx (the compiler
+// knows a same-file callee's register use), and the address-taken pointer below keeps
+// the stack (cdecl) argument convention instead of a register convention.
+static __declspec(noinline) unsigned int Tex_DataSize(const TexDesc* d, const TexData* t) {
     return t->pitch * d->height;
 }
+
+unsigned int (* g_texDataSize)(const TexDesc*, const TexData*) = Tex_DataSize;
 
 // FUNCTION: 00bccb10
 void Class_WriteRecordWithData(Stream* s, const TexDesc* d, const TexData* t) {

@@ -1,18 +1,18 @@
-// STATUS: 6.2% stores match the shape but the compiler keeps this in eax and zero in ecx (original); tried several local/struct forms, none matched
-// FUNCTION: 00b99956
+// STATUS: trying
+// FLAGS: /O1 /Gy
 struct Obj {
   int f0;
   int f4;
   int f8;
   int fc;
-  void ZeroInitFour();
+  Obj* ZeroInitFour();
 };
 
 // FUNCTION: 00b99956
-void Obj::ZeroInitFour() {
-  int* p = (int*)this;
-  p[1] = 0;
-  p[0] = 0;
-  p[2] = 0;
-  p[3] = 0;
+Obj* Obj::ZeroInitFour() {
+  f4 = 0;
+  f0 = 0;
+  f8 = 0;
+  fc = 0;
+  return this;
 }

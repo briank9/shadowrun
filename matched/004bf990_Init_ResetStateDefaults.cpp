@@ -1,18 +1,19 @@
-// STATUS: 6.1% original keeps this in eax and zero in ecx (xor ecx,ecx); ours uses xor eax and reloads through ecx. Tried local pointer, int z, plain fields.
-// FUNCTION: 004bf990
+// STATUS: MATCH (returns this: that is what puts this in eax and frees ecx; the 0,2 pairs are an inline sub-struct Set())
+struct Pair { int a, b; void Set() { a = 0; b = 2; } };
 struct Rs {
-    int f00, f04, f08, f0c, f10, f14;
+    int f00, f04, f08, f0c;
+    Pair p10;
     int pad18, pad1c;
-    int f20, f24;
-    void ResetStateDefaults();
+    Pair p20;
+    Rs* ResetStateDefaults();
 };
-void Rs::ResetStateDefaults() {
+// FUNCTION: 004bf990
+Rs* Rs::ResetStateDefaults() {
     f00 = 0;
     f04 = 0;
     f08 = 0;
     f0c = 0;
-    f10 = 0;
-    f14 = 2;
-    f20 = 0;
-    f24 = 2;
+    p10.Set();
+    p20.Set();
+    return this;
 }

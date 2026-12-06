@@ -1,0 +1,20 @@
+004db670	100.0	10	1		wrapper: _vsnwprintf_s(buf,0x200,count,fmt,&arg4)
+004dcd90	100.0	41	8		returns this; if(p) b=p[1] else b=0 (if/else branch layout)
+004e9230	42.9	42	5		FUN_004e9230 virtual slot6 call on arg slot; esi/ecx register order differs
+004eaa50	100.0	16	1		Stream_WriteU32: virtual slot7 Write(&tmp,4), returns arg
+004ee890	100.0	28	3		BackgroundTasks ctor: vptr extern, Sub at +4 via local pointer
+004f88b0	100.0	13	2		Vec3::Dot float, operand order y,x,z
+00518d00	100.0	29	4		tail call (jmp) to thiscall member with same arg when f184==0
+0052a670	100.0	25	4		CompareKey: global mgr via local pointer, virtual Notify(this,v)
+0053d120	100.0	12	2		Camera::vf28 generated 39-slot vtable, s2 call then Vf38
+00545830	100.0	11	2		Texture::vf11 sub-object Drain then Res->s0(1)
+0059c220	100.0	9	2		stdcall range loop calling ctor_dtor, stride 0x28
+005bdde0	100.0	9	2		gaia::MoverAI::vf5D float a/(b-c)
+005c63c0	100.0	19	3		stdcall: null test first, tail-return t->Test(p,0.0f)
+005c84c0	74.3	34	7		Util_CopyQwordRange double copy loop; src/dst registers swapped (ecx/eax)
+005d8a70	5.7	18	4		Mem_CopyBlock16 thiscall byte loop; register roles (esi offset, edi count, cl temp) not matched
+005eff40	100.0	8	2		ResetCollections: calls on members 0x7c/0x74/0x78, head=0
+005f0110	100.0	8	2		Vec32_Count: (end-begin)>>5 with null check
+005f4c60	100.0	14	3		Timer::AdvanceMaxClamped double, if (t > max) max = t
+00622290	100.0	25	2		w_TlsGetValue: TlsGetValue import, virtual slot6 call
+00647050	100.0	15	1		List_CallEachVtbl18 do-while over sentinel list, virtual slot6

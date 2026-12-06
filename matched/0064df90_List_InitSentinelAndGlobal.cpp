@@ -1,5 +1,4 @@
-// STATUS: 10.7% ours loads the sentinel address into eax and this stays in ecx; original keeps this in eax (mov eax,ecx first) and the sentinel in ecx
-// List_InitSentinelAndGlobal: sets up a circular list head at this: sentinel node at +0xc, global list pointer = this.
+// STATUS: MATCH (returns this)
 struct ListHeadX;
 extern ListHeadX* g_list_head;   // [0x153ceb4]
 
@@ -17,17 +16,17 @@ struct ListHeadX {
   int f10;
   ListHeadX* f14;
   int f18;
-  void List_InitSentinelAndGlobal();
+  ListHeadX* List_InitSentinelAndGlobal();
 };
 
 // FUNCTION: 0064df90
-void ListHeadX::List_InitSentinelAndGlobal() {
-  ListHeadX* self = this;
+ListHeadX* ListHeadX::List_InitSentinelAndGlobal() {
   SentinelNode* s = (SentinelNode*)sentinel;
-  self->f4 = s;
-  self->f8 = 0;
+  f4 = s;
+  f8 = 0;
   s->n4 = 0;
-  s->n8 = self;
-  self->f18 = 0;
-  g_list_head = self;
+  s->n8 = this;
+  f18 = 0;
+  g_list_head = this;
+  return this;
 }

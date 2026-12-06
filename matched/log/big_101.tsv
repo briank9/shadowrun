@@ -1,0 +1,3 @@
+005a42c0	100.0	18	1	default	list loop, vcall slot 99, extern const float -1
+005ab4c0	100.0	21	1	default	ctor: base Action + 3 Str2C members (EH states), fdc=0
+005c8700	100.0	11	1	default	vector<Target*> loop, goto for shared zero-store tail

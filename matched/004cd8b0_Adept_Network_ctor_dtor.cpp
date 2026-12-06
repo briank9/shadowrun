@@ -1,12 +1,14 @@
-// STATUS: 31.6% vptr store is emitted with a copy of this in eax (mov eax,ecx), and the global store is a literal address; not matched
+// STATUS: MATCH (plain void member: vptr via extern vtable symbol; no this return here)
 extern int g_network_static_flag;
+extern void* Network_vftable[];
 
 struct Network {
-  Network();
-  virtual ~Network();
+  void* vftable;
+  void Init();
 };
 
 // FUNCTION: 004cd8b0
-Network::Network() {
+void Network::Init() {
+  vftable = Network_vftable;
   g_network_static_flag = 0;
 }

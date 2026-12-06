@@ -1,0 +1,3 @@
+00bcb110	100.0	25	1	default	ctor, Bitstream base, memset member
+00bccb10	100.0	237	24	default	same-file static callee that keeps edx + address taken (stack args) -> caller reuses edx across call
+00bd9550	100.0	138	13	default	hkArray-style realloc; cap local read before getInstance() stops IAT caching

@@ -1,0 +1,20 @@
+00bb2f97	100.0	9	1	/O1 /Gy	stdcall 2 args, null-check + alloc tail
+00bb6e87	100.0	15	1	/O1 /Gy	static noinline helper + dummy caller for eax arg
+00bb793f	100.0	15	1	/O1 /Gy	static noinline helper, eax=buf edx=value
+00bc86f0	100.0	22	3	default	thiscall member out-of-class; extern vftables; struct at +0x50
+00bc88a0	100.0	12	1	default	thiscall bool with double arg, field at +0xb8
+00bcda00	100.0	24	3	default	unsigned char return, return 0 on bad index; vcall slot 8 on item (default flags matched after unsigned char return)
+00427780	100.0	15	2	default	thiscall with 1 arg (ret 4) although unused; g_menu->SetCurrentItem
+0042ecb0	8.6	44	6	default	thiscall ctor; stuck on eax/ecx register choice (this copy to eax, zero in ecx)
+0043f1e0	100.0	9	1	default	thiscall void, stdcall 2-arg callee
+00444b20	100.0	12	1	default	thiscall int, two stdcall calls with extern string labels
+0045fe80	68.6	46	9	default	stdcall int range test; compiler flips return-1/return-0 polarity
+00471f90	100.0	16	1	default	thiscall deleting dtor returning this; dllimport DeleteCriticalSection
+00446cd4	0.0	1	0	default	EH catch funclet (catch(...) calling destroy then rethrow): not standalone, needs enclosing function; skipped
+00483307	0.0	1	0	default	EH catch funclet (catch(...) calling Array16_InitRangeWrap then rethrow): not standalone; skipped
+004a8790	74.3	61	8	/O2 /Oy- /Gy	frame pointer needs /Oy-; result in volatile local; arg load hoisted before store
+004af650	100.0	20	3	default	thiscall float, x87 tail jumps via vslot 0x68; local self copy; 26 dummy virtuals
+004b3e80	100.0	3	1	default	thiscall void(int), base call + conditional thiscall on member pointer
+004b5650	100.0	4	1	default	thiscall void(uint), 64-bit shift mask via __allshl
+004468d0	100.0	8	1	default	stdcall 2 ptr range loop calling thiscall ReleasePair (0x2c stride)
+004a4590	11.4	10	1	default	vf0C: frame + this spill + ret 8 + int3 assert pattern; not reproduced

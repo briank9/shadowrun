@@ -1,0 +1,3 @@
+00b9c877	100.0	120	2	/O1 /Oy- /Gy	GetStringTypeW scan, thiscall
+00bab999	100.0	120	2	/O1 /Oy- /Gy	stdcall COM-style lookup under CS
+00bb2119	100.0	900	13	/O1 /Oy- /Gy	static stdcall helper, font in ebx (caller in same file); hr-fail block with labels inside if(g) gives layout

@@ -1,4 +1,4 @@
-// FLAGS: /O1 /Oy- /Gy
+// FLAGS: /O1 /Oy- /GS- /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -69,64 +69,68 @@ __declspec(noinline) int* __stdcall Table_GetByteSlot(unsigned char idx)
 }
 
 int __stdcall Handle_ToObject(int h);
-int __stdcall Input_ReadSlotValue(unsigned int slot);
+int __stdcall Input_ReadSlotValue(unsigned char slot);
 int __stdcall Com_QueryPropertyValue(int h, int* out);
 int __stdcall Wrap_RegisterSlotFF(int h);
+int __stdcall Xui_RegisterSlot(int h, unsigned char slot);
 int __stdcall Resource_InvokeChainForHandle(int obj, XUIMessage* m);
 
 // FUNCTION: 00b8275b
-int __stdcall Xui_RegisterSlot(int h, unsigned int slot)
+int __stdcall Xui_RegisterSlot(int h, unsigned char slot)
 {
-    XUIMessage msg;
+    int obj;
     D_fc56 d;
-    if ((unsigned char)slot >= 4 && (unsigned char)slot != 0xff)
+    XUIMessage msg;
+    if (slot >= 4 && slot != 0xff)
         return 0x80070057;
-    if (h != 0)
-        h = Handle_ToObject(h);
-    if (h != 0 && (unsigned char)slot != 0xff) {
+    obj = h;
+    int* p;
+    if (obj != 0)
+        obj = Handle_ToObject(obj);
+    if (obj != 0 && slot != 0xff) {
         for (unsigned int i = 0; i < 4; i++) {
-            if (*Table_GetByteSlot(i) == h && i != (unsigned char)slot)
+            if (*Table_GetByteSlot(i) == obj && i != slot)
                 return 0x80070057;
         }
     }
-    int old;
-    if ((unsigned char)slot < 4) {
-        if (h == 0)
+    if (slot < 4) {
+        if (obj == 0)
             goto set;
         g_slot1165e90 = 0;
         g_slot198857c = 0;
         if (g_slotFF != 0)
             Wrap_RegisterSlotFF(0);
     } else {
-        if (h == 0)
+        if (obj == 0)
             goto set;
         g_slot1165e90 = 1;
-        int* ep = g_slots2;
-        for (unsigned char j = 0; j < 4; j++, ep++) {
-            *ep = 0;
+        unsigned char& j = *(unsigned char*)&h;
+        j = 0;
+        p = g_slots2;
+        for (; j < 4; j++, p++) {
+            *p = 0;
             if (Input_ReadSlotValue(j) != 0)
                 Xui_RegisterSlot(0, j);
         }
     }
     {
-        int v;
-        int hr = Com_QueryPropertyValue(h, &v);
+        int hr = Com_QueryPropertyValue(obj, &h);
         if (hr < 0)
             return hr;
-        if (v == 0)
+        if (h == 0)
             return 0x80300014;
     }
 set:
-    old = Input_ReadSlotValue(slot);
-    if (old != 0) {
-        Alloc_TypedRecordD_Flag(&msg, &d, h, (char)slot);
-        Resource_InvokeChainForHandle(old, &msg);
-    }
-    int* p = Table_GetByteSlot(slot);
-    *p = h;
+    h = Input_ReadSlotValue(slot);
     if (h != 0) {
-        Alloc_TypedRecordC_Flag(&msg, (D_fc7f*)&d, old, (char)slot);
+        Alloc_TypedRecordD_Flag(&msg, &d, obj, slot);
         Resource_InvokeChainForHandle(h, &msg);
+    }
+    p = Table_GetByteSlot(slot);
+    *p = obj;
+    if (obj != 0) {
+        Alloc_TypedRecordC_Flag(&msg, (D_fc7f*)&d, h, slot);
+        Resource_InvokeChainForHandle(obj, &msg);
         if (msg.dwFlags == 0) {
             *p = 0;
             return 0x80004005;

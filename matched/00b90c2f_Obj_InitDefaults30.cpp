@@ -1,5 +1,5 @@
-// STATUS: 3.2% original copies this to eax and zeroes via ecx (mov eax,ecx; xor ecx,ecx); ours zeroes via eax; flags /O1 and reordering did not help
-// FUNCTION: 00b90c2f
+// STATUS: trying
+// FLAGS: /O1 /Gy
 struct Obj30 {
     int f0;
     int f4;
@@ -8,9 +8,10 @@ struct Obj30 {
     int f10;
     short f14;
     short f16;
-    void __thiscall InitDefaults();
+    Obj30* InitDefaults();
 };
-void Obj30::InitDefaults()
+// FUNCTION: 00b90c2f
+Obj30* Obj30::InitDefaults()
 {
     f4 = 0;
     f8 = 0;
@@ -18,4 +19,5 @@ void Obj30::InitDefaults()
     f10 = 0;
     f14 = 48;
     f16 = 0;
+    return this;
 }

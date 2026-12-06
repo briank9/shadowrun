@@ -1,5 +1,5 @@
 // FLAGS: /O2 /Oy- /Gy
-// STATUS: 0.0 not checked yet
+// STATUS: 74.3% frame ebp + volatile local spill match; original loads [ebp+8] after the store of the result, ours hoists it before
 struct AnimTransition;
 AnimTransition* Anim_CreateAnimTransition();
 

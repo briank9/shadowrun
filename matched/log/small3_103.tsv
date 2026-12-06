@@ -1,0 +1,20 @@
+00a3bbe7	100.0	28	2	/O1 /Oy- /Gy /hotpatch	stdcall 3-arg tail call; /hotpatch gives mov edi,edi prologue
+00a4ba10	100.0	25	3	default (/O2 /Gy /EHsc /arch:SSE2)	unsigned fp (jbe for fp>0); fclose via IAT
+00a4cb90	100.0	25	1	default	memset as cdecl call (not intrinsic); flags &= 0x80000000
+00aa5880	100.0	20	1	default	thiscall ret 4 (dummy arg reused for IAT tail jmp)
+00b51050	100.0	20	1	default	returns this; reinterpret_cast<Pool*> for this and this+0xc calls
+00b7f182	100.0	60	4	/O1 /Gy	stdcall; store-order a then b (sed-order matters)
+00b826e4	100.0	60	3	/O1 /Gy	thiscall; if(target==0) r=err else r=call; single return gives original jne/jmp layout
+00b830bf	100.0	60	3	/O1 /Gy	tail jmp to thiscall Init at r+4 with same stack args
+00b85e96	100.0	40	1	/O1 /Gy	stdcall 3 args; Reset(p) then c, type 10, b stores
+00b86608	100.0	120	5	/O1 /Gy	ctor with virtual (vptr must be a reloc; literal vtable store scores 10-88%); z=0, o=z+1 locals
+00b868a4	100.0	40	1	/O1 /Gy	stdcall virtual slot 8 (this pushed as arg); int r with if/else
+00b97088	100.0	60	1	/O1 /Gy	thiscall: 3 stdcall SafeFree calls then tail thiscall FreeTwo
+00b9b48d	100.0	40	1	/O1 /Gy	thiscall clamp (int count/items at 0xac/0xb0)
+00b9fb1a	44.4	150	6	default	big-endian short: reg/slot order of the x param not matched (rol form best); original stores into x slot after push 2
+00ba0b2f	100.0	60	2	/O1 /Gy	stdcall lookup; virtual stdcall Release0 on inner; if/else with r=0 in else
+00ba1d2a	100.0	40	1	/O1 /Gy	thiscall; and [x],0 = /O1 store; flagOut[2]=1
+00ba2b06	100.0	40	1	/O1 /Gy	thiscall set-if-changed then conditional apply
+00ba2e33	100.0	32	1	/O1 /Oy- /Gy	stdcall 6-arg forward, return r==0 (frame needed: /Oy-)
+00ba3329	100.0	32	2	/O1 /Gy	virtual dtor; vptr reloc; cmp b10 first, then a4 test
+00ba3e6c	100.0	32	2	/O1 /Gy	thiscall; null branch is the if body (fall-through); SetFieldsNotify(2,2) thiscall

@@ -1,25 +1,21 @@
-// STATUS: 8.6% register allocation: original keeps this in eax and zero in ecx (mov eax,ecx; xor ecx,ecx); ours uses ecx for this and eax for the zero; vtable literal in original
-extern int TrunkPortAddress_vftable[];
-
+// STATUS: 71.4% real ctor (returns this -> mov eax,ecx/xor ecx,ecx OK); the scheduler still hoists f48=0 and the 0x80000000 load above the vptr/f44 stores. Tried explicit, init list, Range member, Addr Reset()
 namespace Netlib {
-struct TrunkPortAddress {
-    void* vftable;      // +0
-    char name[0x40];    // +4
-    int f44;            // +0x44
-    int f48;            // +0x48
-    int f4c;            // +0x4c
-    int f50;            // +0x50
-    void ctor_dtor();
+struct NameBuf {
+    char name[0x40];
+    NameBuf() { name[0] = 0; }
+};
+struct Addr {
+    int f44, f48, f4c, f50;
+    Addr() { f44 = 4; f48 = 0; f4c = 0x80000000; f50 = 0x80000000; }
+};
+struct TrunkPortAddress : NameBuf {
+    Addr a;             // +0x44
+    TrunkPortAddress();
+    virtual void v0();
 };
 }
 
 // FUNCTION: 0042ecb0
-void Netlib::TrunkPortAddress::ctor_dtor()
+Netlib::TrunkPortAddress::TrunkPortAddress()
 {
-    name[0] = 0;
-    vftable = TrunkPortAddress_vftable;
-    f44 = 4;
-    f48 = 0;
-    f4c = 0x80000000;
-    f50 = 0x80000000;
 }

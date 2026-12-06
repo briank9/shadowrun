@@ -1,0 +1,3 @@
+004dfd00	100.0	37	3	default	std::list front/pop_front free-list + CS; single return with id local
+0050ee10	100.0	19	1	default	handle array Resolve(const unsigned&) loop, copied from 00527410
+00529cf0	100.0	38	2	default	shr N; test al,1 = inline bool TestFlag(bit){return (flags>>bit)&1;}

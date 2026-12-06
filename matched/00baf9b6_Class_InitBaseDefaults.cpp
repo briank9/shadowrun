@@ -1,4 +1,4 @@
-// STATUS: 11.8% the zero comes from xor eax (this stays in ecx); the original keeps this in eax and zero in ecx, vptr is a literal
+// STATUS: trying
 // FLAGS: /O1 /Gy
 extern char PTR_Obj_StartOnce_00ff38e4;
 
@@ -11,18 +11,18 @@ struct BaseDefaults {
     int e;
     int f;
     int g;
-    void InitBaseDefaults();
+    BaseDefaults* InitBaseDefaults();
 };
 
 // FUNCTION: 00baf9b6
-void BaseDefaults::InitBaseDefaults() {
-    BaseDefaults* self = this;
-    self->f8 = 0.0f;
-    self->vptr = &PTR_Obj_StartOnce_00ff38e4;
-    self->flag = 0;
-    self->e = 0;
-    self->f = 0;
-    self->g = 0;
-    self->c = 0;
-    self->d = 0;
+BaseDefaults* BaseDefaults::InitBaseDefaults() {
+    f8 = 0.0f;
+    vptr = &PTR_Obj_StartOnce_00ff38e4;
+    flag = 0;
+    e = 0;
+    f = 0;
+    g = 0;
+    c = 0;
+    d = 0;
+    return this;
 }

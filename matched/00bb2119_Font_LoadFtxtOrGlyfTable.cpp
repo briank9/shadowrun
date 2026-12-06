@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 // Font_LoadFtxtOrGlyfTable: static helper, font object in ebx (register convention, built from its caller below).
 struct Buf { void* data; unsigned handle; unsigned size; };
@@ -15,28 +16,28 @@ struct Font {
 };
 
 
-// FUNCTION: 00bb2119
+// FUNCTION: 00bb2119 ?LoadFtxtOrGlyf@@YGJPAUFont@@PBG@Z
 static __declspec(noinline) long __stdcall LoadFtxtOrGlyf(Font* f, const unsigned short* path) {
     unsigned long tag = 0;
     long hr = Doc_LoadWidePath(path, &f->buf);
     if (hr < 0) goto done;
-    if (f->buf.size >= 12) {
-        hr = Buf_ReadRangeChecked(&f->buf, 0, 4, &tag);
-        if (hr < 0) goto fail;
+    if (f->buf.size < 12) goto bad;
+    hr = Buf_ReadRangeChecked(&f->buf, 0, 4, &tag);
+    if (hr < 0) goto fail;
+    {
         unsigned char* t = (unsigned char*)&tag;
         if ((((((unsigned)t[0] << 8) | t[1]) << 8 | t[2]) << 8 | t[3]) == 0x78747466)
             return f->LoadHeaderBlob();
-        if (g_fontNoGlyf != 0) {
-            hr = -1;
-            goto fail;
-        }
-        return f->ParseGlyfTable();
     }
-    hr = -1;
+    if (g_fontNoGlyf) {
+bad:
+        hr = -1;
 fail:
-    Buf_ReleaseIfAllocated(&f->buf);
+        Buf_ReleaseIfAllocated(&f->buf);
 done:
-    return hr;
+        return hr;
+    }
+    return f->ParseGlyfTable();
 }
 
 void* __cdecl Mem_Alloc(unsigned n);

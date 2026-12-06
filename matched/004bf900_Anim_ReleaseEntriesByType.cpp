@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH (entry cleared through an inline Clear() member: that hoists the zero into esi)
 #include <intrin.h>
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
@@ -17,7 +17,7 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
 }
 
 struct AnimRes { char pad_0[0xc]; unsigned handle; };
-struct AnimEntry { int a; AnimRes* res; };
+struct AnimEntry { int a; AnimRes* res; void Clear() { a = 0; res = 0; } };
 
 int Stub_ReturnZero_004811c0(const wchar_t* msg);
 
@@ -35,8 +35,7 @@ void AnimEntrySet::ReleaseByType(Obj* type) {
       if (Resolve(&g_HandleTable[r->handle & 0xffff], r->handle) == type) {
         if (i == 0 && Stub_ReturnZero_004811c0(L"Can not release Biped or Object animations!"))
           __debugbreak();
-        entries[i].a = 0;
-        entries[i].res = 0;
+        entries[i].Clear();
       }
     }
   }
