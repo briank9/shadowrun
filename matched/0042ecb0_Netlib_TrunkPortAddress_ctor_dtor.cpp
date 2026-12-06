@@ -1,4 +1,4 @@
-// STATUS: 71.4% real ctor (returns this -> mov eax,ecx/xor ecx,ecx OK); the scheduler still hoists f48=0 and the 0x80000000 load above the vptr/f44 stores. Tried explicit, init list, Range member, Addr Reset()
+// STATUS: 71.4% real ctor (returns this: mov eax,ecx/xor ecx,ecx right); scheduler hoists f48=0 + the 0x80000000 load above the vptr/f44 stores. Tried explicit, init list, sub-struct Set/ctor, poly base, MI, int64; float -0.0f members keep the order but give movss
 namespace Netlib {
 struct NameBuf {
     char name[0x40];

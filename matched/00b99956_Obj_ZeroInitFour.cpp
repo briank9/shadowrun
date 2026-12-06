@@ -1,4 +1,4 @@
-// STATUS: trying
+// STATUS: MATCH (returns this)
 // FLAGS: /O1 /Gy
 struct Obj {
   int f0;

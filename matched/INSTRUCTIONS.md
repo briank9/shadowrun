@@ -231,3 +231,12 @@ original compiler behaves (patterns that always differ, flags that changed somet
   `#pragma intrinsic(memset)`; wrappers /O1 /Gy, big callers /O1 /Oy- /Gy. Copy matched/00b7fb72_*.cpp or 00b84a8e_*.cpp.
 - `f(x, b ? 0 : 1)` gives sete; the original's `push edi; jmp; push 1` needs `if (b) f(x,0); else f(x,1);`.
 - Ghidra "void" functions that load the result into eax before a null test (`mov eax,[esp+8]; cmp eax,edi`) return it.
+- "std::bad_alloc::ctor_dtor" with `or eax,-1; xor edx,edx; div ecx; cmp eax,sizeof(T)` = VS2005 std::_Allocate<T> with the
+  game's operator new inlined: ALL of them are matched (generator matched/scratch/alloc_gen.py, template 00681e50).
+- Local whose address is passed, stored in a dead ARG slot: by-value parameter of an inline wrapper (see 00635c10).
+- `mov eax,ecx` as the FIRST instruction, then ecx reused as zero/scratch (`xor ecx,ecx; mov [eax+N],ecx` or
+  `mov ecx,[esp+4]` source pointer) = the function RETURNS `this` (eax is the return register). Write `T* f() {...;
+  return this; }` or `T& f() { ...; return *this; }` (operator=-style copies), or a real constructor. Ghidra calls
+  them void. Batch zreg: 14 of 16 of these matched with just that change (e.g. matched/00608420_*.cpp, 00b9ad48_*.cpp).
+  If a constant load is then scheduled too early, group the paired stores into an inline sub-struct `Set()`
+  (matched/004bf990_*.cpp). No `mov eax,ecx` (e.g. a plain vptr+global store) = a void member, not a ctor.

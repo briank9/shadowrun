@@ -1,3 +1,4 @@
+// STATUS: 80.8% block layout: original keeps the hLinked!=0 lookup inline and moves the Wrap_LookupStringResult branch after the detach code (push+jmp into the shared call); ours does the opposite
 // FLAGS: /O1 /Oy- /GS- /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)

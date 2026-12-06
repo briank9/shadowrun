@@ -1,3 +1,4 @@
+// STATUS: MATCH
 namespace PixelStorm {
 
 struct EmitterBoneBase {
@@ -6,11 +7,14 @@ struct EmitterBoneBase {
   char pad_4[0x3c];
 };
 
+struct PtrCount {
+  void* p; int n;
+  PtrCount() : p(0), n(0) {}
+};
+
 struct HighCapacityEmitterBone : EmitterBoneBase {
-  void* field_40;
-  int field_44;
-  void* field_48;
-  int field_4c;
+  PtrCount field_40;
+  PtrCount field_48;
   int pad_50[3];
   float field_5c;
   float field_60;
@@ -30,11 +34,6 @@ struct HighCapacityEmitterBone : EmitterBoneBase {
 
 // FUNCTION: 006e3610
 HighCapacityEmitterBone::HighCapacityEmitterBone(int a) : EmitterBoneBase(a) {
-  field_40 = 0;
-  field_44 = 0;
-  field_48 = 0;
-  field_4c = 0;
-  field_7c = 0.0f;
   field_5c = 1.0f;
   field_60 = 1.0f;
   field_64 = 1.0f;
@@ -43,6 +42,7 @@ HighCapacityEmitterBone::HighCapacityEmitterBone(int a) : EmitterBoneBase(a) {
   field_70 = 1.0f;
   field_74 = -1.0f;
   field_78 = 1.0f;
+  field_7c = 0.0f;
   field_80 = 10.0f;
   field_84 = -1.0f;
   field_88 = 1.0f;

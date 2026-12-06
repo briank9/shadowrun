@@ -1,8 +1,7 @@
-// STATUS: 3.0% zero-store ordering differs: original keeps this in eax and zero in ecx (mov eax,ecx; xor ecx,ecx), ours uses zero in eax
-// FLAGS: /O2 /Gy /EHsc
-// FUNCTION: 00b778d3
+// STATUS: MATCH
+// FLAGS: /O1 /Gy
 struct FieldBlock {
-    int pad_0;
+    int f0;
     int f4;
     int f8;
     int fc;
@@ -11,17 +10,19 @@ struct FieldBlock {
     int f18;
     int f1c;
     int f20;
-    void Ctor_InitFieldsDefault();
+    FieldBlock* Ctor_InitFieldsDefault();
 };
 
-void FieldBlock::Ctor_InitFieldsDefault() {
-    int z = 0;
+// FUNCTION: 00b778d3
+FieldBlock* FieldBlock::Ctor_InitFieldsDefault()
+{
     f4 = 2;
-    f8 = z;
-    f1c = z;
-    fc = z;
-    f10 = z;
-    f14 = z;
-    f18 = z;
-    f20 = z;
+    f8 = 0;
+    f1c = 0;
+    fc = 0;
+    f10 = 0;
+    f14 = 0;
+    f18 = 0;
+    f20 = 0;
+    return this;
 }

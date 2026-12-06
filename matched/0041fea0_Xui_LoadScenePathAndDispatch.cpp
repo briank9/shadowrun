@@ -1,3 +1,4 @@
+// STATUS: MATCH
 struct InitData {
     int a;
     int b;

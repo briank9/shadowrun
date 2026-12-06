@@ -1,4 +1,4 @@
-// STATUS: 99.2% only diff: the message-init helper 00ba1af3 gets its this pointer in eax (LTCG custom calling convention), we pass it in ecx
+// STATUS: MATCH (helper 00ba1af3 written as the XUI static __stdcall noinline XuiMessage helper: msg arrives in eax)
 // FLAGS: /O1 /GS- /Gy
 int __stdcall Res_GetForHandle(int handle);
 int __stdcall Xui_QueryStoredValue(int h);
@@ -8,22 +8,45 @@ void __stdcall Wrap_RegisterSlotFF(int h);
 void __stdcall Resource_InvokeChainForHandle(int h, void* msg);
 extern int g_ctlFlags;
 
-struct MsgHeader {
-    int size;
-    int type;
-    int f8;
-    int payloadSize;
-    void* payload;
+extern "C" void* __cdecl memset(void*, int, unsigned int);
+#pragma intrinsic(memset)
+
+struct XUIMessage {
+    unsigned cbSize;
+    unsigned dwMessage;
+    unsigned dwFlags;
+    unsigned cbData;
+    void* pvData;
+    __declspec(noinline) void Init(unsigned id);
 };
+
+__declspec(noinline) void XUIMessage::Init(unsigned id)
+{
+    memset(this, 0, sizeof(*this));
+    cbSize = sizeof(*this);
+    dwMessage = id;
+}
+static __declspec(noinline) void _XuiMessageExtra(XUIMessage* pMsg, void* pData, unsigned cbData)
+{
+    pMsg->pvData = pData;
+    memset(pData, 0, cbData);
+    pMsg->cbData = cbData;
+}
 
 struct Payload {
     int a, b, c, d;
 };
 
+// 00ba1af3: XuiMessage helper (msg in eax, plain cl register convention for a static callee)
+static __declspec(noinline) void __stdcall XuiMessage7d6(XUIMessage* pMsg, Payload* pData)
+{
+    pMsg->Init(0x7d6);
+    _XuiMessageExtra(pMsg, pData, sizeof(*pData));
+}
+
 struct Msg {
-    MsgHeader hdr;
+    XUIMessage hdr;
     Payload payload;
-    void Init(Payload* p);   // 00ba1af3: hdr.Init(0x7d6); SetPayload(p, 0x10) (this arrives in eax in the game)
 };
 
 struct Node {
@@ -53,7 +76,7 @@ int __thiscall Ctl::UpdateNodeState(Node* n)
         }
     } else {
         Msg m;
-        m.Init(&m.payload);
+        XuiMessage7d6(&m.hdr, &m.payload);
         m.payload.d = *pv;
         m.payload.c = 1;
         Resource_InvokeChainForHandle(h, &m);

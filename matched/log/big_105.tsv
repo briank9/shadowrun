@@ -1,0 +1,3 @@
+006c2d20	100.0	13	2	default	bool r kept in al: if(!r){r=o->f(); if(!r) continue;} r=true
+006e3610	100.0	28	4	default	vptr store before member zeroing needs member structs with inline ctors; float const reg order follows source order
+0070c190	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2 /MD	g = new T with class operator new (Mem_AllocWithTlsHeap + throw bad_alloc) + operator delete, copied from 00532ef0

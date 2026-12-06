@@ -1,32 +1,32 @@
-// STATUS: 15.6% the count check is laid out differently (original tests count > 0 and jumps over the div block, the alloc block comes first); the throw paths also differ
-// Array allocation helper: count * 0x28 bytes from the game heap, throws on count overflow or allocation failure.
-// FLAGS: /O2 /Gy /EHsc
-namespace std {
-class exception {
-public:
-  __declspec(dllimport) exception(const char* msg, int unused);
-  virtual ~exception() {}
-};
-class bad_alloc : public exception {
-public:
-  bad_alloc() : exception("bad allocation", 1) {}
-  virtual ~bad_alloc() {}
-};
+// STATUS: MATCH (std::_Allocate<0x28-byte T>, game operator new inlined)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#include <new>
+
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, int heap);
+extern int g_heap;
+
+struct Elem28 { int v[0x28 / 4]; };
+
+inline void* GameNew(unsigned int size)
+{
+    void* p = Mem_AllocWithTlsHeap(size, g_heap);
+    if (p == 0) throw std::bad_alloc();
+    return p;
 }
 
-void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);
-extern void* DAT_011e86d8;
+// std::_Allocate<0x28-byte T> with the game's operator new
+template<class _Ty> inline
+_Ty* Allocate(unsigned int _Count, _Ty*)
+{
+    if (_Count <= 0)
+        _Count = 0;
+    else if (((unsigned int)(-1) / _Count) < sizeof(_Ty))
+        throw std::bad_alloc(0);
+    return (_Ty*)GameNew(_Count * sizeof(_Ty));
+}
 
-// FUNCTION: 00460370
-void std_bad_alloc_ctor_dtor(unsigned count) {
-  unsigned n = count;
-  if (count != 0) {
-    if (0xffffffffu / count < 0x28) {
-      throw std::bad_alloc();
-    }
-  }
-  void* p = Mem_AllocWithTlsHeap(n * 0x28, DAT_011e86d8);
-  if (p == 0) {
-    throw std::bad_alloc();
-  }
+// FUNCTION: 00460370 ??$Allocate@UElem28@@@@YAPAUElem28@@IPAU0@@Z
+Elem28* Allocate_Elem28(unsigned int n)
+{
+    return Allocate(n, (Elem28*)0);
 }

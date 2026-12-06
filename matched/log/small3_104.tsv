@@ -1,0 +1,20 @@
+00ba477a	100.0	59	8	/O1 /Gy	already matched earlier (restored by orchestrator)
+00ba47d5	100.0	10	1	/O1 /Gy	thiscall method + stdcall free, null test returns 0x80070057
+00ba4f86	100.0	11	1	/O1 /Gy	thiscall method; same Obj struct as 00ba4fa9 family
+00ba4fa9	100.0	8	1	/O1 /Gy	sister of 00ba4f86 with field at +0xd4 and a different callee
+00baae8f	100.0	10	1	/O1 /Gy	stdcall wrapper; float 0.0 is the last (7th) arg, pushed via fldz/fstp
+00bab51d	100.0	11	1	/O1 /Gy	thiscall; COM-style vtable slot 2 called with push obj (stdcall virtual)
+00bb417a	100.0	15	2	/O1 /Gy	stdcall 2 args; branch order: the non-zero case is the fall-through
+00bb65c5	100.0	8	1	/O1 /Gy	stdcall 1 arg, two null-guarded frees of fields +0xc and +0x10
+00bcca10	88.6	33	5	default	virtual slot 3 with out buffer; /O1 gives ebp frame (wrong), default /O2 closest; reg allocation of fn ptr vs buffer address differs
+004101e0	22.2	34	4	/O2 /Gy	thiscall byte arg in eax to a cdecl callee with one stack int (static noinline helper in same file); helper needs a side effect or the call is dropped; eval order/reg choice for field differs
+004102a0	100.0	15	2	default	thiscall, int result; the non-null branch returns 0 early, the null path is the fall-through to return 1
+00422780	100.0	9	1	default	thiscall returning this; member at +0xc reset, then stdcall free of this with a global tag when flag bit 0 is set
+00427560	100.0	10	1	default	thiscall 5 args forwarded to a 6-arg stdcall with this->f0 first
+00427b70	100.0	15	2	default	thiscall; if (f>0) propagate else refresh (positive branch is fall-through)
+00428db0	100.0	7	1	default	thiscall, three byte flags at +0xf4..+0xf6 all nonzero
+0042ea90	100.0	9	1	default	stdcall 2 args; table of 0x418-byte entries (index*0x106 dwords), copies first dword into p1[1]
+0043b71e	0.0	5	0	n/a	catch(...) EH funclet of a parent function (uses parent EBP frame, rethrows); not a standalone function
+004620d0	62.8	19	3	default	cdecl std::find-like returning iterator through out pointer; register order (first/last) and shared store tail not matched
+0049b750	100.0	7	1	default	same shape as 00422780 with the member at +0x18
+004af580	100.0	18	3	/O2 /Gy	thiscall, one int arg; bool-typed fields gave setne; char fields with f+=1 give add byte ptr

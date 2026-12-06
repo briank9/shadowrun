@@ -1,4 +1,4 @@
-// STATUS: trying
+// STATUS: MATCH (returns this)
 // FLAGS: /O1 /Gy
 extern char PTR_Obj_StartOnce_00ff38e4;
 

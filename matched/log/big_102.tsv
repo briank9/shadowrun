@@ -1,0 +1,3 @@
+005c87b0	100.0	20	1	default	vector loop + two flag-guarded virtual calls
+005d27d0	100.0	30	2	default	vector clear() via inline erase(begin(),end()) with iterator class; struct copy loop
+00635c10	100.0	205	11	default	node local in dead arg slot = param of inline wrapper Push(Node* n){PushImpl(n);}; z=a0; z==0&&aa==z

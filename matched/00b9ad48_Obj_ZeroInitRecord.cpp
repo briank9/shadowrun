@@ -1,4 +1,4 @@
-// STATUS: trying
+// STATUS: MATCH (returns this)
 // FLAGS: /O1 /Gy
 struct Obj_ZeroInitRecord_R {
   int f0, f4, f8, fc, f10;

@@ -1,0 +1,20 @@
+006586f0	100.0	18	1	default	thiscall wrapper: InitializeCriticalSection(this), returns this
+0065eb00	100.0	17	2	default	allocator Free(ptr, MemTag 0x13) if (f2 > 0), unsigned short
+0068e600	100.0	13	1	default	stdcall(1 arg) calls stdcall Thunk_FUN_0065a760, then thiscall on this+0x18
+006adb50	23.6	107	4	default	size 35 is cut: je/jbe target 0x6adb73 is Ctx_FindMatchingEntry (separate fn), only prologue+flags check scoreable
+006b8da0	100.0	17	1	default	thiscall(1 arg) stdcall Reset_RenderState, vptr store via extern vftable, field e4=0, returns this
+00711f00	100.0	12	1	default	cdecl wrapper: _vsnwprintf_s(buf,0x104,count,fmt,&arg) via dllimport
+0075b080	100.0	14	2	default	thiscall(1 arg): r=stdcall Table_FindLevelEntry; if (r!=0) return this->Count(r); return 0
+00764780	100.0	9	1	default	thiscall bool vf38(unsigned* p): compare this+0x418 pair with p[0],p[1]
+007677c0	100.0	7	1	default	same shape as 00764780 with this+0x410 (CTF)
+0077bec0	100.0	15	1	default	thiscall(4 args) forwards this + 4 args to global object member (ret 0x10)
+007b14f0	100.0	13	1	default	cdecl loop over 16-byte {double,float} pairs; double copies via x87 fld/fstp
+007e0f80	71.4	54	7	default	struct {int,int} by value from this+0x130 (user copy ctor) as 2nd arg, ptr this+0x15c first; ptr lea placement differs
+00846b60	100.0	14	1	default	thiscall: base call vf32_base(); virtual slot 0x108 via vtable cast; if result UpdateLink(); return true
+00867170	100.0	9	1	default	thiscall(1 arg): two direct calls to Gust::vf2C(x) then Map_EraseByKey(x)
+008a79da	0.0	6	0	default	EH catch funclet inside a parent function (ebp-based locals, ends with rethrow); not standalone-matchable, no file written
+008fdd00	82.9	26	3	default	stdcall(3 args incl float) forwarder; original keeps arg1 in edx before placeholder push, ours uses ecx
+009258b0	100.0	9	1	default	stdcall(2 ptrs): loop p+=0x30 calling member on each record (ecx=p)
+009258e0	100.0	6	1	default	stdcall(2 ptrs): loop p+=0x38 calling member on each record
+0093a6b0	100.0	10	1	default	thiscall bool: EnterCS(this+0xc); r = f8==0; LeaveCS(this+0xc); return r
+00981c50	100.0	11	1	default	thiscall(1 arg): NetUpdate base call, then this+((arg->f44+0x16)<<5) FreeNestedBuffers

@@ -1,0 +1,3 @@
+0067b470	100.0	47	6	default	stream serializer; while(n--) f(p++) with n set before p
+00681e50	100.0	30	1	/O2 /Gy /EHsc /arch:SSE2 /MD	std::_Allocate<0x58 T> + inline game new throwing bad_alloc
+006beec0	100.0	27	1	default	template Load copied from 006bf1c0 neighbour; two CreateObjectFromClass handle reads
