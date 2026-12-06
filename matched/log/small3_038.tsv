@@ -1,0 +1,20 @@
+00452be0	100.0	9	1	default	thiscall 2 args ret 8
+00475a70	100.0	9	1	default	thiscall, dllimport DeleteCriticalSection on this
+0048f100	100.0	11	1	default	cdecl, thiscall helper on arg1, &arg3 passed
+004a45c0	100.0	23	5	/Od	frame ptr push ebp needs /Od; plain this->field 0x9c return
+004a4620	100.0	7	1	/Od	same /Od frame pattern as previous; int field at 0x94
+004ab620	100.0	12	2	default	if (cursor>=0) return items[cursor]->value; return 0 (branch layout)
+004b84d0	100.0	7	1	default	global refcount decrement, cdecl call on zero
+004d3430	100.0	9	1	default	virtual slot 0 call when flag byte is 0, returns this+4
+004f5940	100.0	12	2	default	stdcall; local pointer c=Lookup(a); c->count = c->count + b (+= gave extra add eax,4)
+0051d940	100.0	9	1	default	direct call to base GameType::vf46 then store 0 at 0xa8
+005434a0	100.0	21	3	default	virtual slot 40 called thiscall on field_0c object with arg field_18 (typedef __thiscall void(void*,int))
+00585920	100.0	11	2	default	if (t != 0) return t->Lookup(a); return 0 (tail jmp)
+005c6510	100.0	7	1	default	field -= 1 then clamp to 0 if negative
+005d1d50	100.0	9	1	default	member call then float 0 store at 0x20; returns this (eax)
+005fcff0	100.0	7	1	default	stdcall bool, char result from stdcall helper, return r == 0
+0060a250	100.0	23	3	default	arg v is the ecx for the callee: ((LockObj*)v)->LockWithTrace(), returns this
+00632fc0	100.0	7	1	default	if flag_1 != 0 call cdecl then clear
+00633a20	100.0	8	1	default	thiscall on member at 0x44 then tail jmp member at 0x4e
+0063d200	100.0	7	1	default	thiscall char arg, null-checked store at sub+0x59
+006533e0	100.0	12	2	default	virtual slot 12 via thiscall typedef; bool as if(r==0) return false; return true (setne)

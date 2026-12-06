@@ -1,0 +1,20 @@
+0066a5b0	100.0	9	1	default	store value + pending flag, __thiscall with one arg
+0066ae70	100.0	9	1	default	bool nonzero of subobject flag at +0x174
+00681060	100.0	9	1	default	base vf17 call then tail jmp to InitDefaultFields
+0068ce90	100.0	9	1	default	base vf17 call then tail jmp to ResetNetState
+006db6d0	100.0	9	1	default	__stdcall one arg, stores 0.0f through pointer
+0070c5b0	100.0	9	1	default	conditional tail jmp to Adept::Application::vf2E
+00712a00	35.0	9	9	default	cdecl ctor_dtor(4,3,0,4); original keeps 4 in eax and pushes it twice, ours folds to immediates; no variant matched
+00712a20	35.0	2	2	default	same shape as Wrap_ErrCode3 (ctor_dtor(4,0xD,0,4)); same mismatch
+00712a40	35.0	1	1	default	same shape as Wrap_ErrCode3 (ctor_dtor(4,0xC,0,4)); same mismatch
+00712aa0	35.0	1	1	default	same shape as Wrap_ErrCode3 (ctor_dtor(4,5,0,4)); same mismatch
+00712ac0	35.0	1	1	default	same shape as Wrap_ErrCode3 (ctor_dtor(4,0xB,0,4)); same mismatch
+00712ae0	35.0	1	1	default	same shape as Wrap_ErrCode3 (ctor_dtor(4,7,0,4)); same mismatch
+00712b00	35.0	1	1	default	same shape as Wrap_ErrCode3 (ctor_dtor(4,8,0,4)); same mismatch
+00770060	100.0	9	1	default	bool nonzero of nested field at +0x368
+00770160	100.0	9	1	default	bool (count at +0x270 > 0)
+0077bc50	90.0	9	4	default	virtual call slot 0x84 with push 0, field store; original loads vfunc into edx before the store, ours uses eax
+0077c870	100.0	9	3	default	int return; two-byte zero test, returns 0/1 (bool return did not match)
+007a5fa0	40.0	9	5	default; tried /O1 /Gy (25%), /O2 /Oy- /Gy (5%)	test mask on stack arg; compiler turns the branch into sete unless written as unsigned char return
+007acfe0	100.0	9	1	default	stdcall, conditional call to Event_CreateOrderForm
+00832c10	100.0	9	1	default	__thiscall: loads global object into ecx, calls its ReplaceRef(this, value)

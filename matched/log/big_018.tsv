@@ -1,0 +1,3 @@
+00b4d460	100.0	21	2	/O2 /Gy	local set obj ctor/dtor, no EH; name in temp before Insert
+00b546c0	100.0	38	4	default	inline array Add (cap&0x3fffffff grow), vals[idx][slot] rows of 20 ints
+00b646c0	100.0	41	4	/O1 /Gy	actually a ctor (eax=this); forceinline member ctors keep dead zero stores, x87 = no SSE2

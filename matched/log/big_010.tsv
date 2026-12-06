@@ -1,0 +1,3 @@
+007aae00	100.0	38	4	default	float eps is a float variable (movss+cvtps2pd), local r declared inside the if
+007df940	100.0	21	2	default	dtor: 3 TableRef members with inline dtors + virtual base dtor
+007facb0	100.0	12	1	default	field-wise 12-float copy (fld/fstp under SSE2) + tail call to base Entity::vf25

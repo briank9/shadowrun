@@ -1,0 +1,3 @@
+00753310	100.0	18	2	default	virtual bool at slot 0x6a, thiscall helpers
+0077e7e0	100.0	38	4	default	handle helper: read h between e.obj and e.tag stores; global obj ptr cached in local first
+0077ee60	100.0	28	4	default	handle helper taking const unsigned& and indexing itself (gives add eax,4 then [eax]); end cached in local

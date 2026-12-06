@@ -1,37 +1,51 @@
-// STATUS: 9.4% vtable-call shape and the two handle-table lookups are in place; the loads, branch and stack layout around the handle lookups differ
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
-struct HEnt {
-  void* obj;
-  unsigned int check;
+// STATUS: MATCH
+// sr::humanPlayer::vf0F: serialises a few fields to the stream param_2 (virtual Write at slot 7): an id from the
+// object behind handle +0x11c (virtual slot 8), a byte and a Vec3 of the target behind handle +0x2e4, then an
+// 8-byte pair from the resolved player's +0x458 block when its tree is under the global root.
+struct Vec3 { float x, y, z; };
+struct Pair { int a, b; };
+
+struct Stream {
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+  virtual void v4(); virtual void v5(); virtual void v6();
+  virtual void Write(const void* p, int n);
 };
-extern HEnt g_HandleTable[];
+void __cdecl Archive_WriteWString(Stream* s, unsigned v);   // 0x4904b0
 
 struct Target {
   char pad_0[0x7c];
-  void* p7c;
-  int i80;
-  int i84;
+  Vec3 pos;                                     // +0x7c
   char pad_88[0x48];
-  unsigned char b_d0;
+  unsigned char b_d0;                           // +0xd0
+};
+struct IdObj {
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+  virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+  virtual unsigned GetId();
 };
 
-struct Tree {
-  char IsAncestorOf(int x);
-};
+struct HandleEntry { void* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];
 
-struct Res {
-  void* Resolve();
-};
+__forceinline void* ResolveH(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  void* o = q->obj; unsigned t = q->tag;
+  volatile HandleEntry e;
+  e.obj = o;
+  unsigned hh = h;
+  e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
 
-struct Obj458 {
-  int pad_0[4];
-  int i10;
-  int i14;
-};
-
+struct Tree { char IsAncestorOf(int x); };      // 0x488ca0
+struct Inner { int pad_0[4]; int i10; int i14; };
+struct Block458 { Inner* Get(); };              // 0x539250
+struct humanPlayer;
+struct Res { humanPlayer* Resolve(); };         // 0x4dbae0
 extern int g_DAT_01942fa4;
-
-void Archive_WriteWString(void* a, unsigned int v);
 
 struct humanPlayer {
   char pad_0[0x8];
@@ -39,50 +53,36 @@ struct humanPlayer {
   char pad_c[0x108 - 0xc];
   int field_108;
   char pad_10c[4];
-  void* field_110;
+  Res* field_110;
   char pad_114[0x11c - 0x114];
-  unsigned int field_11c;
+  unsigned field_11c;
   char pad_120[0x2e4 - 0x120];
-  unsigned int hRef_2e4;
+  unsigned hRef_2e4;
   char pad_2e8[0x458 - 0x2e8];
-  Obj458 field_458;
-  void vf0F(int* param_2, int unused);
+  Block458 field_458;
+  void vf0F(Stream* s, int unused);
 };
 
 // FUNCTION: 007c60f0
-void humanPlayer::vf0F(int* param_2, int unused) {
-  Target* iVar5;
-  unsigned int uVar2 = hRef_2e4 & 0xffff;
-  iVar5 = (Target*)g_HandleTable[uVar2].obj;
-  if (g_HandleTable[uVar2].check != hRef_2e4) {
-    iVar5 = 0;
+void humanPlayer::vf0F(Stream* s, int unused) {
+  Target* t = (Target*)ResolveH(&g_HandleTable[hRef_2e4 & 0xffff], hRef_2e4);
+  IdObj* io = (IdObj*)ResolveH(&g_HandleTable[field_11c & 0xffff], field_11c);
+  Archive_WriteWString(s, io->GetId());
+  unsigned char b = t->b_d0;
+  s->Write(&b, 1);
+  Vec3 v;
+  v.x = t->pos.x;
+  v.y = t->pos.y;
+  v.z = t->pos.z;
+  s->Write(&v, 0xc);
+  Pair pr;
+  pr.a = 0;
+  pr.b = 0;
+  humanPlayer* p = field_108 > 0 ? field_110->Resolve() : 0;
+  if (p->tree_8->IsAncestorOf(g_DAT_01942fa4)) {
+    Inner* in = p->field_458.Get();
+    pr.a = in->i10;
+    pr.b = in->i14;
   }
-  uVar2 = field_11c & 0xffff;
-  void* local_14 = g_HandleTable[uVar2].obj;
-  unsigned int local_10 = g_HandleTable[uVar2].check;
-  void* piVar4;
-  if (local_10 == field_11c) {
-    piVar4 = local_14;
-  } else {
-    piVar4 = 0;
-  }
-  unsigned int uVar3 = ((unsigned int (__thiscall*)(void*))((*(void***)piVar4)[8]))(piVar4);
-  Archive_WriteWString(param_2, uVar3);
-  unsigned char auStack_1d = iVar5->b_d0;
-  ((void (__thiscall*)(void*, void*, int))((*(void***)param_2)[7]))(param_2, &auStack_1d, 1);
-  local_14 = iVar5->p7c;
-  local_10 = iVar5->i80;
-  int uStack_c = iVar5->i84;
-  ((void (__thiscall*)(void*, void*, int))((*(void***)param_2)[7]))(param_2, &local_14, 0xc);
-  humanPlayer* s = 0;
-  if (field_108 > 0) {
-    s = (humanPlayer*)((Res*)field_110)->Resolve();
-  }
-  int pz[4] = {0, 0, 0, 0};
-  if (s->tree_8->IsAncestorOf(g_DAT_01942fa4)) {
-    Obj458* o = &s->field_458;
-    pz[0] = o->i10;
-    pz[1] = o->i14;
-  }
-  ((void (__thiscall*)(void*, void*, int))((*(void***)param_2)[7]))(param_2, &pz[1], 8);
+  s->Write(&pr, 8);
 }

@@ -25,6 +25,10 @@ from cl2005 import VM, XCHG_MAC, XCHG_WIN, VCVARS   # noqa: E402
 from pecoff import PE, COFF                         # noqa: E402
 
 def run_vm(cmd):
+    if os.name == 'nt':
+        r = subprocess.run(['cmd', '/c', f'call "{VCVARS}" >nul && {cmd}'.replace(XCHG_WIN, XCHG_MAC)],
+                           capture_output=True, text=True, errors='replace')
+        return r.returncode, (r.stdout + r.stderr).replace('\r', '')
     r = subprocess.run(['prlctl', 'exec', VM, '--current-user', 'cmd', '/c', f'call "{VCVARS}" >nul && {cmd}'],
                        capture_output=True, text=True, errors='replace')
     return r.returncode, (r.stdout + r.stderr).replace('\r', '')

@@ -1,0 +1,20 @@
+007f4150	100.0	17	1	default	thiscall member, stores at this+0x134+idx*4
+00811a80	100.0	5	1	default	base call + two byte stores
+00814350	100.0	46	1	default	base call + two bool stores
+008b8550	72.2	46	9	default	ret 8 (2 args, 2nd unused); load-order of field_14 vs store never matched
+008c8890	66.7	80	8	default	near: __stosd gives rep stosd, register setup order differs
+008da160	100.0	80	3	default	global ptr null check + Register(this)
+008ea0f0	100.0	80	3	default	virtual slot 21 call then tail jmp to TestNode::vf07 (TestNode base at offset 0)
+00978720	100.0	21	1	default	thiscall, cmp byte + call + lea ret
+0098982e	100.0	21	2	/O1 /Gy	cdecl callee, pop ecx cleanup needs /O1
+00aa5860	100.0	21	1	default	thiscall with unused arg (ret 4), member ptr call
+00b3d6e0	22.2	31	2	/O1 /Oy- /Gy	not matched: original pushes ecx as arg, keeps stack arg in esi
+00b754a5	100.0	31	1	/O1 /Oy- /Gy	bswap + fld, stdcall float return
+00b7cd23	100.0	31	2	/O1 /Gy	stdcall forwarder, 3rd arg constant 1
+00b7de78	55.6	36	3	/O1 /Oy- /Gy	fabs: math.h version calls _fabsf; inline x87 fabs not reproduced
+00b7f793	44.4	36	2	/O1 /Gy	three movsd copy; register order (this into edi via eax) not reproduced
+00b8cf7e	100.0	36	1	default	null check then field + field*2
+00ba1cd3	100.0	23	2	/O1 /Gy	thiscall with unused stack arg (ret 4), stdcall callee, and [ecx+c],0
+00ba5f16	100.0	23	1	/O1 /Gy	stdcall forwarder with constant 0 third arg
+00bb65e8	100.0	23	1	default	stdcall one pointer arg, two byte stores
+00ab1440	100.0	23	1	default	thiscall with unused stack arg, returns this

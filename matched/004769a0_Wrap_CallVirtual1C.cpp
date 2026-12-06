@@ -1,0 +1,17 @@
+// STATUS: MATCH
+// Wrap_CallVirtual1C: calls virtual slot 1C of p with (x, 1), the callee cleans up its stack args.
+struct VObj {
+  virtual void vf0();
+  virtual void vf1();
+  virtual void vf2();
+  virtual void vf3();
+  virtual void vf4();
+  virtual void vf5();
+  virtual void vf6(int a, int b);
+  virtual void vf7(int a, int b);
+};
+
+// FUNCTION: 004769a0
+void Wrap_CallVirtual1C(VObj* p, int a) {
+  p->vf7(a, 1);
+}

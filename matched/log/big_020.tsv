@@ -1,0 +1,3 @@
+0042d930	100.0	30	1	default	first try; thiscall timer returning double, stdcall Xui callees
+00be2200	78.8	150	2	default	EAX-input (LTCG convention) not reproducible; rest identical; 16-aligned local struct gives and esp,-0x10; key read before the if hoists movzx
+00bb33bb	100.0	180	1	/O1 /Oy- /Gy /Gz	zlib 1.1.4 infblock.c inflate_blocks verbatim (1832 bytes); whole file /Gz so zalloc/zfree pointers are stdcall too

@@ -1,10 +1,6 @@
-// STATUS: 85.3% volatile local copy + Eq64(u64,u64) inline give the copy/reload and unfolded 64-bit compare; still the 2nd hScene load lands after the copy stores (orig: before) and v->value goes to ecx (orig eax)
+// STATUS: MATCH
 // sr::srLightManager::vf2E: __thiscall, one arg (ret 4). Resolves the handle at +0xd0 through the handle table;
 // if valid, walks its 0..count-1 indices, and for each indexed value found in the argument copies it into the scene.
-struct HandleEntry { void* obj; unsigned tag; };
-extern HandleEntry g_HandleTable[];                 // 0x011e8cf0
-inline bool Eq64(unsigned __int64 a, unsigned __int64 b) { return a == b; }
-
 struct Indexed { int pad_0; int value; };
 struct Source {
   Indexed* GetIndexedValue(int index, int flags);   // 0x548100
@@ -14,6 +10,20 @@ struct Scene {
   int count;
   void CopyFlaggedNodeValue(Source* src, int index, int value, int flag);   // 0x7a3f60
 };
+struct HandleEntry { Scene* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];                 // 0x011e8cf0
+
+__forceinline Scene* Resolve(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  Scene* o = q->obj; unsigned t = q->tag;
+  unsigned hh = h;
+  volatile HandleEntry e;
+  e.obj = o; e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
 
 namespace sr {
 struct srLightManager {
@@ -24,17 +34,12 @@ struct srLightManager {
 
 // FUNCTION: 006feb10
 void srLightManager::vf2E(Source* src) {
-  const HandleEntry& r = g_HandleTable[hScene & 0xffff];
-  volatile HandleEntry e;
-  e.obj = r.obj; e.tag = r.tag;
-  if (Eq64(e.tag, hScene)) {
-    Scene* s = (Scene*)e.obj;
-    if (s != 0) {
-      int n = s->count;
-      for (int i = 0; i < n; i++) {
-        Indexed* v = src->GetIndexedValue(i, -1);
-        if (v != 0) s->CopyFlaggedNodeValue(src, i, v->value, 1);
-      }
+  Scene* s = Resolve(&g_HandleTable[hScene & 0xffff], hScene);
+  if (s != 0) {
+    int n = s->count;
+    for (int i = 0; i < n; i++) {
+      Indexed* v = src->GetIndexedValue(i, -1);
+      if (v != 0) s->CopyFlaggedNodeValue(src, i, v->value, 1);
     }
   }
 }

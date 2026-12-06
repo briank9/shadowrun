@@ -1,0 +1,20 @@
+0062f950	100.0	10	1	default	stdcall 1-arg; calls WriteBits(p+0x44,5) stdcall
+00633080	100.0	19	1	default	thiscall flag check, call Ordinal_5003, clear flag
+00650063	0.0	6	1	default	linker-free fragment: entry needs eax/esi/edi+flags from caller, ends in push (no ret); not matchable standalone
+006537f0	100.0	5	1	default	virtual slot6 tail call via vtable jmp; struct with 7 virtuals
+00656410	100.0	16	3	default	bool ret: if (call==0) return false; return true (setne form via return x!=0 gave neg/sbb)
+0065df80	100.0	11	1	default	vtable store via extern char symbol; if(field04) cdecl tail call
+00667ce0	100.0	17	1	default	global=0 then tail call; thiscall with this+4 subobject
+0067bcd0	100.0	~8	1	default	thiscall; deref arg, call sub at this+0x18 (tail jmp); seconds approximate (not timed separately)
+0067c160	100.0	~10	1	default	thiscall setter then call member; seconds approximate
+006810a0	100.0	~10	1	default	load field 0x80, call member of global object (ecx=imm); seconds approximate
+0068aea0	100.0	~15	2	default	thiscall: AllocAndInit then ctor_dtor(p) on same this; seconds approximate
+00711d40	100.0	~10	1	default	cdecl 1-arg; calls bad_alloc ctor(0x19,0,p) cdecl; seconds approximate
+00739150	100.0	~10	2	default	if flag!=0 return sub->field else 0; fall-through non-null first; seconds approximate
+00739170	100.0	~5	1	default	same shape as 00739150 with offset 0x9c; seconds approximate
+00739190	100.0	~5	1	default	same shape as 00739150 with offset 0xa0; seconds approximate
+007505b0	100.0	~20	2	default	thiscall setter: if (v>4) return; field=v (if(v<5) gave cmp 5/jae)
+007a9550	100.0	~60	5	default	bool: if (field <= 0.0f) return false; return true (0<f form loaded const 0 from memory)
+007a9970	100.0	~5	1	default	float return: flush via Interp_LerpByRatio if flag, return field_c
+007c2b50	100.0	~40	3	default	tail-call: arg a passed through to Stat_IncCappedByIndex(int) so no push, jmp emitted
+0070d690	100.0	~5	1	default	if global!=0 call slot 7 (vtable tail jmp); seconds approximate

@@ -1,0 +1,20 @@
+007616f0	100.0	51	1	default	stdcall wrapper over List_FindByKey, != 0
+00767860	100.0	6	1	default	virtual slot 0x100 via dummy virtual class, + 0x248
+007725b0	100.0	5	1	default	reinterpret_cast to base, tail jmp
+0077cb40	100.0	8	2	default	reversed if: return 0 first
+00828f20	100.0	10	1	default	two zero stores + tail jmp to base
+008802e0	100.0	0	2	default	vptr slot 41 virtual call, pad 0x28 because of vptr
+00888770	100.0	15	2	default	bool via if/return true/false (return a || b gave mov eax)
+008a4820	100.0	0	1	default	int pair, if zero return 0, sar 2
+007bfcb0	100.0	0	1	default	same shape as Vec_SizeDwords
+00976670	100.0	30	4	default	struct copy 0x7e bytes (pack 2) = rep movsd + movsw
+0097cd40	100.0	0	2	default	reorder: if (f!=0) return 0; tail jmp
+00982500	100.0	0	1	default	stdcall wrapper
+00982520	100.0	0	1	default	stdcall wrapper
+00a4a280	100.0	13	1	default	stdcall ReleaseSemaphore import, thiscall wrapper
+00985440	100.0	0	1	default	member object at +0xbc, thiscall one arg
+00a4e000	100.0	0	1	default	ghidra loop shape
+00b3f740	100.0	0	2	/O2 /Gy /EHsc	x87 float copy: no /arch:SSE2
+00aa44a0	100.0	9	1	/O2 /Gy /EHsc	float param, thiscall forwards to field at +8
+00781380	100.0	7	1	default	ctor call then flag, return this
+00770080	100.0	0	1	default	two loads, store at +0x348

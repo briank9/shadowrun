@@ -1,36 +1,70 @@
-// Obj_DispatchUpdate: branches on state, calls helpers and vfuncs
-// STATUS: 35.2% frame size off (0xc4 vs 0xb4, ebp/and esp frame reproduced with aligned locals); handle-table block A not matchable (memory note)
-// FLAGS: /O2 /Gy /EHsc /GS-
+// STATUS: MATCH
+// Obj_DispatchUpdate: if param_1 is under the root and has a valid entry under the second root, builds a position +
+// euler orientation from two average-position matrices and hands them to the entry and the registry listener;
+// otherwise resolves the handle at field_54+0x70 and passes its average-position matrix to param_1's vf37.
 struct Vec3 { float x, y, z; };
-struct __declspec(align(16)) Buf48 { char b[48]; };
-struct __declspec(align(16)) Buf12 { char b[12]; };
-struct Mat { char pad_0[0x24]; Vec3 pos; };
-struct Tree { char IsAncestorOf(int h); };
+struct __declspec(align(16)) Mat34 { float r[9]; Vec3 pos; };
+struct Euler {
+  float a, b, c;
+  void FromMatrix(Mat34* m);                    // 0x5cd520
+};
+struct Tree { char IsAncestorOf(int h); };      // 0x488ca0
 struct Entry {
   char pad_0[8];
   Tree* field_8;
-  void Wrap(Vec3* a, char* b, int c);
+  void Wrap(Vec3* a, Euler* b, int c);          // 0x77cc70
 };
-struct Table { Entry* GetEntryIfValidB(); };
-struct Registry { int* GetValueByKeyA(); };
-struct Handle { unsigned ResolveSelfPtr(); };
-struct Scene { Mat* ComputeAveragePosition(void* out, unsigned h); };
-struct Mat3 { void ToEulerAngles(void* m); };
+struct Table { Entry* GetEntryIfValidB(); };    // 0x71eac0
+struct Listener {
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+  virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+  virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+  virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+  virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+  virtual void OnPose(Vec3* p, Euler* e);
+};
+struct Registry { Listener* GetValueByKeyA(); };  // 0x51ba20
+struct Handle {
+  unsigned h;
+  void* ResolveSelfPtr();                        // 0x4807b0
+};
+struct Scene { Mat34* ComputeAveragePosition(Mat34* out, void* obj); };  // 0x5f5a20
+
+struct HandleEntry { void* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];
+
+__forceinline void* ResolveH(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  void* o = q->obj; unsigned t = q->tag;
+  unsigned hh = h;
+  volatile HandleEntry e;
+  e.obj = o; e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
 
 extern int DAT_019579e8;
 extern int DAT_01957a30;
-extern unsigned g_HandleTable[];
-extern unsigned g_HandleTable_check[];
-extern char* g_registry;
+extern char* g_registry;                         // 0x1279348
 
-typedef void (__thiscall *VFn)(void* self, void* a, unsigned b);
+struct Owner { char pad_0[0x70]; Handle h; };
 
 struct Obj {
-  int vtable;
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+  virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+  virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+  virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+  virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+  virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+  virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+  virtual void v35(); virtual void v36();
+  virtual void SetTransform(Mat34* m, int flag);
   char pad_4[4];
   Tree* field_8;
   char pad_c[0x54 - 0xc];
-  char* field_54;
+  Owner* field_54;
   char pad_58[0x5c - 0x58];
   Scene field_5c;
   char pad_5d[0xf90 - 0x5d];
@@ -40,40 +74,26 @@ struct Obj {
 
 // FUNCTION: 00830e30
 void Obj::DispatchUpdate(Obj* param_1) {
-  char local_40[60];
-  char local_70[48];
-  char local_a0[48];
-  Buf12 local_ac;
-  Vec3 local_b8;
-  unsigned uVar3;
-  char c = param_1->field_8->IsAncestorOf(DAT_019579e8);
-  if (c != 0) {
+  if (param_1->field_8->IsAncestorOf(DAT_019579e8)) {
     Entry* e = param_1->field_f90.GetEntryIfValidB();
-    if (e != 0) {
-      c = e->field_8->IsAncestorOf(DAT_01957a30);
-      if (c != 0) {
-        unsigned h = ((Handle*)(field_54 + 0x70))->ResolveSelfPtr();
-        Mat* m = field_5c.ComputeAveragePosition(local_70, h);
-        local_b8.x = m->pos.x;
-        local_b8.y = m->pos.y;
-        local_b8.z = m->pos.z;
-        h = ((Handle*)(field_54 + 0x70))->ResolveSelfPtr();
-        m = field_5c.ComputeAveragePosition(local_a0, h);
-        ((Mat3*)(local_ac.b + 4))->ToEulerAngles(m);
-        e->Wrap(&local_b8, local_ac.b, 1);
-        int* p = ((Registry*)(g_registry + 0xc))->GetValueByKeyA();
-        if (p != 0) {
-          VFn* vt = *(VFn**)p;
-          vt[25](p, &local_b8, (unsigned)local_ac.b);
-        }
-        return;
-      }
+    if (e != 0 && e->field_8->IsAncestorOf(DAT_01957a30)) {
+      Mat34 m1;
+      Vec3* pp = &field_5c.ComputeAveragePosition(&m1, field_54->h.ResolveSelfPtr())->pos;
+      Vec3 pos;
+      pos.x = pp->x;
+      pos.y = pp->y;
+      pos.z = pp->z;
+      Mat34 m2;
+      Euler eu;
+      eu.FromMatrix(field_5c.ComputeAveragePosition(&m2, field_54->h.ResolveSelfPtr()));
+      e->Wrap(&pos, &eu, 1);
+      Listener* l = ((Registry*)(g_registry + 0xc))->GetValueByKeyA();
+      if (l != 0) l->OnPose(&pos, &eu);
+      return;
     }
   }
-  unsigned uVar5 = *(unsigned*)(field_54 + 0x70) & 0xffff;
-  uVar3 = g_HandleTable[uVar5 * 2];
-  if (g_HandleTable_check[uVar5 * 2] != *(unsigned*)(field_54 + 0x70)) uVar3 = 0;
-  VFn* vt = *(VFn**)param_1;
-  Mat* m = field_5c.ComputeAveragePosition(local_40, uVar3);
-  vt[37](param_1, m, 0);
+  Handle* hp = &field_54->h;
+  void* o = ResolveH(&g_HandleTable[hp->h & 0xffff], hp->h);
+  Mat34 m3;
+  param_1->SetTransform(field_5c.ComputeAveragePosition(&m3, o), 0);
 }

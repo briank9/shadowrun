@@ -1,7 +1,6 @@
-// STATUS: 15.3% handle-table copy to the stack + xor/cmp of the zero entry is the LTCG pattern (not matchable yet); the rest is structure only
+// STATUS: MATCH
 // sr::Grapple::vf28: handle-table lookup (8-byte entries: ptr, check), AntiMagicTech::vf28, sets the grapple fields,
 // entity helpers, then Ai_UpdateAlertState(0) on the entity.
-extern int g_HandleTable[];                  // 0x11e8cf0, entries [ptr, check]
 
 struct AntiMagicTech {
   void vf28(int a);
@@ -20,6 +19,22 @@ struct Entity {
   int* Resolve(int* out);
   void Update(int flag);
 };
+
+struct HandleEntry { Entity* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];          // 0x11e8cf0
+
+__forceinline Entity* ResolveH(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  Entity* o = q->obj; unsigned t = q->tag;
+  volatile HandleEntry e;
+  e.obj = o;
+  unsigned hh = h;
+  e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
 
 struct Grapple : AntiMagicTech {
   char pad_0[0x1c];
@@ -41,15 +56,7 @@ struct Grapple : AntiMagicTech {
 
 // FUNCTION: 00875320
 void Grapple::vf28(int param_2) {
-  unsigned int idx = field_28 & 0xffff;
-  int local_8 = g_HandleTable[idx * 2];
-  int local_4 = g_HandleTable[idx * 2 + 1];
-  Entity* obj;
-  if (local_4 == (int)field_28) {
-    obj = (Entity*)local_8;
-  } else {
-    obj = 0;
-  }
+  Entity* obj = ResolveH(&g_HandleTable[field_28 & 0xffff], field_28);
   if (obj->IsActive() != 0) {
     AntiMagicTech::vf28(param_2);
     field_48 = 1;

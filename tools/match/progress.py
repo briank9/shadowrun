@@ -49,7 +49,10 @@ def main():
     files = sorted(glob.glob(os.path.join(ROOT, 'matched/*.cpp')) + glob.glob(os.path.join(ROOT, 'matched/*.c')))
     def one(path):
         rel = os.path.relpath(path, ROOT)
-        h = hashlib.sha1(open(path, 'rb').read()).hexdigest()[:12]
+        try:
+            h = hashlib.sha1(open(path, 'rb').read()).hexdigest()[:12]
+        except FileNotFoundError:               # an agent renamed/removed it while we were scanning
+            return []
         if not force and rel in old and old[rel][0]['hash'] == h:
             return old[rel]
         return [{'file': rel, 'hash': h, 'address': f'{va:08x}', 'name': name, 'score': f'{sc:.1f}', 'bytes': str(el)}
@@ -70,6 +73,10 @@ def main():
     write_svg(pf, pb, nf, tf, nb, tb)
     write_readme(pf, pb, nf, tf, nb, tb, len(near))
     print(f'matched {nf}/{tf} functions ({pf:.2f}%), {nb:,}/{tb:,} bytes ({pb:.2f}%); {len(near)} at 90-99.9%')
+    try:
+        import dashboard; dashboard.main()
+    except Exception as e:                      # the dashboard must never break the progress run
+        print('dashboard failed:', e)
 
 def write_svg(pf, pb, nf, tf, nb, tb):
     W, BW = 640, 600
@@ -96,7 +103,7 @@ def write_readme(pf, pb, nf, tf, nb, tb, near):
              f'({nf:,} / {tf:,} functions = {pf:.2f}%) byte-identical with VS2005. '
              f'{near} more within 90-99.9%.  \n'
              f'Game code = all functions except the Havok and Wwise libraries and compiler-generated exception funclets. '
-             f'Updated by `python3 -I tools/match/progress.py`.\n{end}')
+             f'Updated by `python3 -I tools/match/progress.py`. **[Full dashboard](docs/PROGRESS.md)** (history, areas, who is working on what).\n{end}')
     txt = open(README).read()
     if start in txt:
         a, b = txt.index(start), txt.index(end) + len(end)

@@ -1,0 +1,52 @@
+// STATUS: MATCH
+typedef void* (*CreateFunc)(void*, void*, void*, void*);
+typedef void (*GetPenetrationsFunc)(void*, void*, void*, void*);
+typedef void (*GetClosestPointsFunc)(void*, void*, void*, void*);
+typedef void (*LinearCastFunc)(void*, void*, void*, void*, void*);
+
+struct AgentFuncs {
+    CreateFunc m_createFunc;
+    GetPenetrationsFunc m_getPenetrationsFunc;
+    GetClosestPointsFunc m_getClosestPointFunc;
+    LinearCastFunc m_linearCastFunc;
+    bool m_isFlipped;
+    bool m_isPredictive;
+};
+
+struct hkCollisionDispatcher {
+    void registerCollisionAgent(AgentFuncs& f, int typeA, int typeB);
+};
+
+void* FlipAgent_createAgent(void*, void*, void*, void*);
+void FlipAgent_staticGetPenetrations(void*, void*, void*, void*);
+void FlipAgent_staticGetClosestPoints(void*, void*, void*, void*);
+void FlipAgent_staticLinearCast(void*, void*, void*, void*, void*);
+void* Agent_createAgent(void*, void*, void*, void*);
+void Agent_staticGetPenetrations(void*, void*, void*, void*);
+void Agent_staticGetClosestPoints(void*, void*, void*, void*);
+void Agent_staticLinearCast(void*, void*, void*, void*, void*);
+
+// FUNCTION: 00a73230
+void Collision_RegisterAgentCollectors(hkCollisionDispatcher* dispatcher)
+{
+    {
+        AgentFuncs af;
+        af.m_createFunc = FlipAgent_createAgent;
+        af.m_getPenetrationsFunc = FlipAgent_staticGetPenetrations;
+        af.m_getClosestPointFunc = FlipAgent_staticGetClosestPoints;
+        af.m_linearCastFunc = FlipAgent_staticLinearCast;
+        af.m_isFlipped = true;
+        af.m_isPredictive = true;
+        dispatcher->registerCollisionAgent(af, 0x13, 1);
+    }
+    {
+        AgentFuncs af;
+        af.m_createFunc = Agent_createAgent;
+        af.m_getPenetrationsFunc = Agent_staticGetPenetrations;
+        af.m_getClosestPointFunc = Agent_staticGetClosestPoints;
+        af.m_linearCastFunc = Agent_staticLinearCast;
+        af.m_isFlipped = false;
+        af.m_isPredictive = true;
+        dispatcher->registerCollisionAgent(af, 1, 0x13);
+    }
+}

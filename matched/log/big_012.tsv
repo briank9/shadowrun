@@ -1,0 +1,3 @@
+00a73230	100.0	24	1	default	Havok registerCollisionAgent x2 with AgentFuncs struct
+00a732c0	100.0	2	1	default	same as 00a73230, types 0x13/0x14
+00a73450	100.0	2	1	default	same as 00a73230, types 0x13/0x11

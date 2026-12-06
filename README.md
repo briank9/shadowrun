@@ -5,7 +5,9 @@
 
 ![progress](docs/progress.svg)
 
-`░░░░░░░░░░░░░░░░░░░░` **0.41%** of game code bytes (2,127 / 25,923 functions = 8.21%) byte-identical with VS2005. 12 more within 90-99.9%.  
-Game code = all functions except the Havok and Wwise libraries and compiler-generated exception funclets. Updated by `python3 -I tools/match/progress.py`.
+`░░░░░░░░░░░░░░░░░░░░` **0.56%** of game code bytes (2,312 / 25,923 functions = 8.92%) byte-identical with VS2005. 14 more within 90-99.9%.  
+Game code = all functions except the Havok and Wwise libraries and compiler-generated exception funclets. Updated by `python3 -I tools/match/progress.py`. **[Full dashboard](docs/PROGRESS.md)** (history, areas, who is working on what).
 <!-- PROGRESS:END -->
+
+**Want to help with your own Claude agent?** See [CONTRIBUTING.md](CONTRIBUTING.md): claim work with `tools/match/claim.py`, no two people ever get the same batch.
 

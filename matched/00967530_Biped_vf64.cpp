@@ -1,8 +1,21 @@
-// STATUS: 26.9% the original keeps a copied HandleEntry and compares against a zeroed register (xor edx/esi) that no C variant reproduced
-// sr::Biped::vf64: looks up a handle slot, and if it is live calls the anim state engine.
-struct HandleEntry { unsigned check; unsigned value; };
+// STATUS: MATCH
+// sr::Biped::vf64: resolves the handle in slots[index_364] through the handle table and, if live, tail-calls the
+// object's anim state engine update.
+struct AnimObj { void UpdateStateEngine(int a); };          // 0x8c5350
+struct HandleEntry { AnimObj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];                    // 0x011e8cf0
-void Anim_UpdateStateEngine();
+
+__forceinline AnimObj* Resolve(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  AnimObj* o = q->obj; unsigned t = q->tag;
+  unsigned hh = h;
+  volatile HandleEntry e;
+  e.obj = o; e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
 
 struct Biped {
   char pad_0[0x354];
@@ -13,11 +26,8 @@ struct Biped {
 };
 
 // FUNCTION: 00967530
-void Biped::vf64(int) {
-  unsigned* puVar1 = slots + index_364;
-  unsigned id = *puVar1 & 0xffff;
-  HandleEntry e = g_HandleTable[id];
-  if (e.value == *puVar1 && e.value != 0) {
-    Anim_UpdateStateEngine();
-  }
+void Biped::vf64(int a) {
+  unsigned* p = slots + index_364;
+  AnimObj* o = Resolve(&g_HandleTable[*p & 0xffff], *p);
+  if (o != 0) o->UpdateStateEngine(a);
 }

@@ -1,0 +1,20 @@
+004a2ec0	100.0	13	2	default	returns byte +0x23 of child; 0 if index<0
+004a3a60	100.0	13	3	/Od	frame with spilled this needs /Od (default gives 5 bytes)
+004a3a80	100.0	13	2	/Od	same shape as vf11
+004af700	100.0	13	2	default	null check then tail jmp via vtable slot 0x74 (local temp needed)
+004b5fb0	57.7	13	4	default	stack-arg thunk (arg-8 obj, arg moved back, jmp vtable[0]); best with volatile local, load order differs
+004b6090	57.7	13	2	default	same shape as EISDInputUser vf00 (arg-4)
+004bca60	100.0	13	1	default	virtual dtor with InterlockedDecrement on global
+004c9dc0	88.9	13	7	default	free-list pop; loaded next pointer goes to eax, original uses edx (int, Node struct, temporaries tried)
+004ca350	100.0	13	1	default	this-adjust + tail call through fn ptr in [[this+0xd4]+0x30]
+004cd890	100.0	13	4	default	ctor: vptr, global=this, byte +4 (virtual dtor class)
+004e5490	100.0	13	1	default	global object tail-calls virtual slot 0x38 (index 14) if non-null
+004e54b0	100.0	13	1	default	same as vf13 with slot 0x3c (index 15)
+004ea990	50.0	13	5	default	bit-mix of dword (~v^v)&0x55555555 ^ ~v; original keeps value in ecx, ours edx
+004ee1d0	100.0	13	1	default	if global non-null call non-virtual method; return false
+00530890	100.0	13	2	default	thiscall wrapper: (this,0,arg) __stdcall call through vtable slot 0x20 via function pointer
+0053d580	100.0	13	1	default	double constant store at +0x40 then tail call
+00593520	100.0	13	2	default	if field non-null tail call member with arg passed through (local pointer needed)
+0059c490	100.0	13	1	default	virtual slot 0x18c (index 99) call, returns result == 0
+005a3940	100.0	13	1	default	byte store +0x280 and dword zero at +0x198
+006283f0	100.0	13	1	default	if handle non-null return its virtual-free member result, else 0

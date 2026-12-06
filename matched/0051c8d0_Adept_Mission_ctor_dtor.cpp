@@ -1,48 +1,77 @@
-// Adept::Mission::ctor_dtor: virtual dtor. Walks handle array, releases handle refs, frees buffers,
-// unlinks two node-link members, then the base dtor runs (EH frame from member dtor calls).
-// STATUS: 16.1% prologue has push ecx instead of sub esp,0xc; handle-table copies (non-matchable pattern) in both loops; vtable literal vs symbol
-// FLAGS: /O2 /Gy /EHsc
-struct Component {
-  virtual ~Component();
-};
-
-struct SoundBank { void UnloadNonInit(); };
-
-struct Q10 {
-  char pad_0[0x14];
-  void Unlink();
-};
-
-struct Q30 {
-  char pad_0[0x10];
-  void DrainAndRelease();
-  void Unlink();
-};
-
-extern unsigned g_HandleTable[];
-extern unsigned g_HandleTable_check[];
-extern int DAT_01279348;
+// STATUS: MATCH
+// Adept::Mission dtor: clears the global mission pointer, drains the +0x30 list, releases (vf07) every object behind
+// the handle array and the +0x58 handle, unloads the sound bank, then the members (buffers, list, vector, list)
+// and the Component base are destroyed (EH states 5 -> 2 -> 0 -> -1).
+void __stdcall Mem_FreeOrRelease(void* p, int heap) throw();   // 0x466680
 extern int DAT_011e86d8;
-extern int DAT_01106d90;
-extern int vftable_Mission;
-void __stdcall Mem_FreeOrRelease(void* p, int heap);
+extern int DAT_01279348;
 
-typedef void (__thiscall *VFv)(void* self);
+struct Component {
+  virtual ~Component();                                         // 0x46dee0
+};
 
+struct Releasable {
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+  virtual void v4(); virtual void v5(); virtual void v6();
+  virtual void Release();
+};
+struct SoundBank : Releasable { void UnloadNonInit(); };      // 0x52c760
+
+struct List {
+  char pad_0[0x10];
+  void DrainAndRelease();                                       // 0x481030
+  ~List();                                                      // 0x480fc0
+};
+struct Vec {
+  void* b; void* e; void* c;
+  ~Vec() { if (b != 0) Mem_FreeOrRelease(b, DAT_011e86d8); b = 0; e = 0; c = 0; }
+};
+template <class T> struct Buf {
+  T* p;
+  ~Buf() { if (p != 0) Mem_FreeOrRelease(p, DAT_011e86d8); }
+};
+
+struct HandleEntry { Releasable* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];
+
+__forceinline Releasable* ResolveH(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  Releasable* o = q->obj; unsigned t = q->tag;
+  unsigned hh = h;
+  volatile HandleEntry e;
+  e.obj = o; e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
+__forceinline Releasable* ResolveH2(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  Releasable* o = q->obj; unsigned t = q->tag;
+  volatile HandleEntry e;
+  e.obj = o;
+  unsigned hh = h;
+  e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
+
+namespace Adept {
 struct Mission : Component {
   char pad_4[0xc];
-  Q10 field_10;
-  void* vec_begin_24;
-  void* vec_end_28;
-  void* vec_capacity_2c;
-  Q30 field_30;
-  unsigned* handles_40;
+  List field_10;
+  int pad_20;
+  Vec vec_24;
+  List field_30;
+  Buf<unsigned> handles_40;
   int handle_count_44;
-  void* rec_array_48;
+  Buf<int> rec_array_48;
   char pad_4c[0xc];
   unsigned hRef_58;
   char pad_5c[0xc];
-  void* obj_68;
+  SoundBank* obj_68;
   virtual ~Mission();
 };
 
@@ -51,30 +80,14 @@ Mission::~Mission() {
   DAT_01279348 = 0;
   field_30.DrainAndRelease();
   int n = handle_count_44;
-  int i = 0;
-  if (n > 0) {
-    do {
-      unsigned h = handles_40[i] & 0xffff;
-      if (g_HandleTable_check[h * 2] == handles_40[i] && g_HandleTable[h * 2] != 0) {
-        void* obj = (void*)g_HandleTable[h * 2];
-        (*(VFv**)obj)[7](obj);
-      }
-      i++;
-    } while (i < n);
+  for (int i = 0; i < n; i++) {
+    unsigned* hp = &handles_40.p[i];
+    Releasable* o = ResolveH(&g_HandleTable[*hp & 0xffff], *hp);
+    if (o != 0) o->Release();
   }
-  unsigned h2 = hRef_58 & 0xffff;
-  if (g_HandleTable_check[h2 * 2] == hRef_58 && g_HandleTable[h2 * 2] != 0) {
-    void* obj = (void*)g_HandleTable[h2 * 2];
-    (*(VFv**)obj)[7](obj);
-  }
-  ((SoundBank*)obj_68)->UnloadNonInit();
-  (*(VFv**)obj_68)[7](obj_68);
-  if (rec_array_48 != 0) Mem_FreeOrRelease(rec_array_48, DAT_011e86d8);
-  if (handles_40 != 0) Mem_FreeOrRelease(handles_40, DAT_011e86d8);
-  field_30.Unlink();
-  if (vec_begin_24 != 0) Mem_FreeOrRelease(vec_begin_24, DAT_011e86d8);
-  vec_begin_24 = 0;
-  vec_end_28 = 0;
-  vec_capacity_2c = 0;
-  field_10.Unlink();
+  Releasable* o = ResolveH2(&g_HandleTable[hRef_58 & 0xffff], hRef_58);
+  if (o != 0) o->Release();
+  obj_68->UnloadNonInit();
+  obj_68->Release();
+}
 }

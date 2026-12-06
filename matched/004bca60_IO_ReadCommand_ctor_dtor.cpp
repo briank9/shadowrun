@@ -1,0 +1,14 @@
+// STATUS: MATCH
+// IO::ReadCommand::ctor_dtor: stores the ReadCommand vtable, then InterlockedDecrement on a global object counter.
+// Destructor shape with a virtual dtor (the vtable store is generated from the class).
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+extern volatile long g_ReadCommand_count;
+
+struct ReadCommand {
+  virtual ~ReadCommand();
+};
+
+// FUNCTION: 004bca60
+ReadCommand::~ReadCommand() {
+  InterlockedDecrement(&g_ReadCommand_count);
+}

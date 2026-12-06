@@ -1,0 +1,20 @@
+004ca390	100.0	39	2	default	push of a data address = masked reloc, use extern char symbol and &sym; __debugbreak gives int3
+0058be40	100.0	16	2	default	thiscall, pointer-range count with null check
+00509de0	100.0	0	1	default	thiscall returning this, stdcall callee with one arg
+0053a3b0	100.0	15	1	default	virtual slot 4 call (arg,0,0), thiscall 1 arg
+00543460	100.0	0	1	default	virtual slot 1 on member pointer then bool store
+00596a30	100.0	24	1	default	member array dtor of 10 x 0x18 at +8, dtor empty
+005d8a00	100.0	0	1	default	global table index b+a*4, cdecl
+005d8b20	100.0	0	1	default	thiscall with pointer arg, virtual slot 6 call (this,2)
+005e9cf0	100.0	20	1	default	shift/or pack, cdecl unsigned
+005f4b20	100.0	0	1	default	double zero store at +0x1c8 with xorps, byte at +0x191
+00608e70	100.0	0	1	default	virtual slot 7 call (this,4)
+00608e90	100.0	0	1	default	virtual slot 6 call (this,4)
+006423a0	100.0	23	1	default	three pointer hops then thiscall forward to handler with this
+00653070	100.0	0	1	default	virtual slot 9 call then bool store at +0x2738
+00653410	100.0	0	1	default	virtual slot 9 call then bool store at +0x36e0
+00663320	100.0	0	1	default	round-up arithmetic on field +0x14
+00712a80	36.8	61	5	default, /O1 /Gy tried	calls bad_alloc ctor helper (4,4,0,4); original does mov eax,4 then push eax, push literal does not match
+00712ca0	26.3	0	3	default, /O1 /Gy tried	calls bad_alloc ctor helper (0x28,3,4); same mov eax,4 pattern unresolved
+00752110	100.0	0	2	default	branch order: if (field) return 0; else tail call base vf2A
+00760460	100.0	0	1	default	vtable store via extern symbol, free via dllimport

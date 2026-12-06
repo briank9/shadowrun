@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""cl2005.py - compile C/C++ on the Mac with the real VS2005 cl.exe (14.00.50727.42 RTM) in the Parallels VM.
+"""cl2005.py - compile C/C++ on the Mac with the real VS2005 cl.exe (RTM .42 or SP1 .762 - identical output) in the Parallels VM,
+or directly on Windows (NATIVE). Env: SR_VM = Parallels VM name/UUID, SR_VCVARS = path to vcvars32.bat.
 
 Usage: python3 -I tools/match/cl2005.py <src.c|src.cpp> [-o out.obj] [--] [cl flags...]
        default flags: /O2 /Gy   (always added: /c /nologo)
@@ -14,11 +15,38 @@ import os, shutil, subprocess, sys, uuid
 VM = os.environ.get('SR_VM', '7c5bd206-97a9-4f2d-86e8-824d1d27cb43')
 XCHG_MAC = os.path.expanduser('~/Downloads/srmatch')
 XCHG_WIN = r'Z:\Downloads\srmatch'
-VCVARS = r'C:\Program Files (x86)\Microsoft Visual Studio 8\VC\bin\vcvars32.bat'
+VCVARS = os.environ.get('SR_VCVARS', r'C:\Program Files (x86)\Microsoft Visual Studio 8\VC\bin\vcvars32.bat')
+NATIVE = os.name == 'nt'          # on a Windows PC with VS2005: run cl.exe directly, no VM
 TIMEOUT = int(os.environ.get('SR_CL_TIMEOUT', '120'))   # seconds per compile
+
+def compile_native(src, out, flags):
+    import tempfile
+    d = tempfile.mkdtemp(prefix='srcl', dir=os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+        os.path.abspath(__file__)))), 'matched', 'scratch'))
+    try:
+        name = os.path.basename(src); shutil.copy(src, os.path.join(d, name))
+        obj = os.path.splitext(name)[0] + '.obj'
+        cmd = f'call "{VCVARS}" >nul && cd /d "{d}" && cl /c /nologo {" ".join(flags)} {name} /Fo{obj}'
+        try:
+            r = subprocess.run(['cmd', '/c', cmd], capture_output=True, text=True, errors='replace', timeout=TIMEOUT)
+        except subprocess.TimeoutExpired:
+            print(f'COMPILE TIMEOUT after {TIMEOUT} s: simplify the source'); return 1, None
+        msg = (r.stdout + r.stderr).replace('\r', '').strip()
+        if msg and msg != name: print(msg)
+        made = os.path.join(d, obj)
+        if not os.path.exists(made): return 1, None
+        out = out or os.path.splitext(src)[0] + '.obj'
+        shutil.copy(made, out)
+        return r.returncode, out
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
 
 def compile_src(src, out=None, flags=None):
     flags = flags or ['/O2', '/Gy']
+    if NATIVE:
+        os.makedirs(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                                 'matched', 'scratch'), exist_ok=True)
+        return compile_native(src, out, flags)
     job = uuid.uuid4().hex[:8]
     d = os.path.join(XCHG_MAC, job)
     os.makedirs(d)

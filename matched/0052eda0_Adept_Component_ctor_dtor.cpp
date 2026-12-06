@@ -1,45 +1,56 @@
-// STATUS: 6.5% original has an SEH frame (push -1 / handler / fs:[0]) and a /GS cookie that the local-free version lacks; the handle-table copy + xor edx/cmp pattern is the known LTCG case as in 006b7390
-// Adept::Component::ctor_dtor: __thiscall, one stack arg (ret 4). Calls the base ctor, writes the vtable, clears three
-// fields, then releases the handle-table object (InterlockedDecrement on +0xc, then vf07 when it reaches zero).
-// FLAGS: /O2 /Gy /EHsc
-struct Receiver {
-  void* vftable;
-  char pad_4[0x18];
-  void ctor_dtor(int a);
-};
+// STATUS: MATCH
+// Adept::Component ctor: base Receiver(a), a handle reference member (+0x1c, has a dtor -> EH state 1) and two
+// cleared fields, then releases whatever the handle references (InterlockedDecrement on +0xc, Destroy at zero).
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 
-struct TestNode {
+struct RefObj {
   char pad_0[0xc];
-  long refcount;
-  void vf07();
+  long refs;
+  void Destroy();                                   // 0x46d8c0
+};
+struct HandleEntry { RefObj* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];                 // 0x011e8cf0
+
+__forceinline RefObj* Resolve(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  RefObj* o = q->obj; unsigned t = q->tag;
+  volatile HandleEntry e;
+  e.obj = o;
+  unsigned hh = h;
+  e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
+
+struct HRef {
+  unsigned h;
+  HRef() : h(0) {}
+  ~HRef();
+  __forceinline void Release() {
+    RefObj* p = Resolve(&g_HandleTable[h & 0xffff], h);
+    if (p != 0 && InterlockedDecrement(&p->refs) == 0) p->Destroy();
+    h = 0;
+  }
 };
 
-struct HandleEntry { TestNode* obj; unsigned tag; };
-extern HandleEntry g_HandleTable[];                 // 0x011e8cf0
-extern void* vftable;                               // 0x00f227ec (Component vtable)
-__declspec(dllimport) long __stdcall InterlockedDecrement(long* p);
+struct Receiver {
+  char pad_4[0x18];
+  Receiver(int a);                                  // 0x4f08d0
+  virtual ~Receiver();
+};
 
-struct Component {
-  Receiver base;
-  unsigned hRef;
+namespace Adept {
+struct Component : Receiver {
+  HRef ref;
   int field_20;
   int field_24;
-  Component* ctor_dtor(int a);
+  Component(int a);
 };
 
 // FUNCTION: 0052eda0
-Component* Component::ctor_dtor(int a) {
-  base.ctor_dtor(a);
-  base.vftable = vftable;
-  hRef = 0;
-  field_20 = 0;
-  field_24 = 0;
-  unsigned key = hRef & 0xffff;
-  TestNode* p = g_HandleTable[key].obj;
-  if (g_HandleTable[key].tag == hRef && p != 0 &&
-      InterlockedDecrement((long*)&p->refcount) == 0) {
-    p->vf07();
-  }
-  hRef = 0;
-  return this;
+Component::Component(int a) : Receiver(a), field_20(0), field_24(0) {
+  ref.Release();
+}
 }
