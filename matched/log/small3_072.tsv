@@ -1,0 +1,20 @@
+0066a7e0	100.0	9	1	default	Alloc_FreeBlock0x68: g_allocator->Free(p, MemTag(0x68)) template
+00674d50	100.0	12	2	default	w_GetForegroundWindow: bool method, IAT GetForegroundWindow; needed 8 pad bytes to reach flag at +0x5c
+00679580	7.1	160	7	default	w__vswprintf_c_l: count arrives in edx; compiler puts fmt in ecx instead of stack; 24 orders tried, none matched
+0067c1a0	100.0	40	1	default	Audio::CallVirt2cAndRender: null-check virtual slot 0x2c, then tail call thiscall
+006810d0	100.0	35	1	default	GameConnection::vf1A: stdcall timer stamp pointer, cdecl 2-int forward; struct TickStamp
+0067aae0	100.0	240	8	default	STL tree _Max (fixed by orchestrator)
+0068ae50	100.0	10	1	default	Net_SendHiveTransactionRequest: member Send calls Factory then thiscall Enqueue, ret 4
+0068e7a0	100.0	8	1	default	Wrap_NotifyCode0x71: allocator template Free(p, MemTag(0x71))
+0068e920	100.0	8	1	default	Wrap_NotifyCode0x72: allocator template Free(p, MemTag(0x72))
+0073e980	100.0	15	1	default	w_InitializeCriticalSection: thiscall, zero 4 fields then InitializeCriticalSection(this), returns this
+00740f90	100.0	40	2	default	Thunk_VectorRemoveMatching: thiscall pushes this+0x108 to cdecl 3-arg helper, ret 8
+0080d2d0	100.0	40	2	default	sr::Bot_MoveToFire::vf18: needed ret 4 (one unused stack int param)
+00858660	60.7	120	4	default	Ai_CollectCandidatesNoScale: stdcall 2-arg to 5-arg helper with float 0.0; compiler push-ecx slot ordering differs
+0085b3f0	100.0	30	1	default	sr::NetUpdate::ReadPayloadBits: target->ReadBits(&bitstream, 0, field_1d4), ret 8
+0085ed60	100.0	25	2	default	Container_CountNodes: unsigned count, condition written as count > 0 (jbe)
+008886b0	100.0	15	1	default	StateObj::Notify: vtable slot 0xdc via function pointer cast, args (2,0)
+0088e060	100.0	15	1	default	ModeObj::ApplyModeEight: vcall (8,0) then SetActiveFlag(0)
+008c1560	100.0	12	1	default	IdleObj::CheckStateNotIdle: int return
+008cf560	100.0	15	1	default	FlagObj::GetTypeCode: unsigned char return, flag bit 0x8000 check
+0093f080	100.0	12	1	default	SlotObj::SlotPointerByFlag: char* return, b = (flag==0), if (b<4)

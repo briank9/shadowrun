@@ -1,0 +1,20 @@
+004733d0	100.0	8	1	default	virtual slot0 Release(1) thiscall; global ptr nulled
+004889b0	100.0	26	3	default	cdecl wcstol dllimport; local 's = *param_1' needed for eax reuse
+004a3f10	100.0	11	2	default	float thiscall; if-branch order: != 0 first
+004b5cf0	100.0	7	1	default	cdecl; strnlen dllimport + cdecl void callee
+004e9260	100.0	8	1	default	virtual slot 7 Write(&local,4) stdcall-style virtual
+0051bec0	100.0	11	1	default	thiscall member; tail-jmp to sub-object method at this+0x10 (named Owner/Pool, guesses)
+00536fd0	100.0	14	1	default	thiscall, 2 stack args (ecx unused), ret 8; Mem_FreeOrRelease stdcall
+00547d60	100.0	12	1	default	thiscall member, vslot 27 (0x6c) Refresh(); flags at +0x84 masked
+00548140	100.0	7	1	default	thiscall member, signed compare, 8-byte entry .b = -1
+00553040	100.0	9	1	default	thiscall member calling thiscall AppendIndexCount(p1,0,p2), result to +0x10
+00553060	100.0	7	1	default	same shape as 00553040 with index 1, result to +0x14
+00553080	100.0	8	1	default	same shape, constant 3, result to +0x18
+00554150	100.0	8	1	default	thiscall returning this (mov eax,esi); member call Buf_GrowAndCopy with ecx=this
+005864f0	100.0	8	1	default	thiscall returns this; zero +0,+4,+0x20 then member call
+0058edc0	100.0	8	1	default	thiscall, cdecl call Record12_CopyForward(cap,cap,f_4) with cap local
+00594690	100.0	14	1	default	thiscall Map member; row table at +0x30 (8-byte), tile=base+y*64, callee thiscall(tile) with Pos* arg
+005946f0	34.5	64	8	default	member(Map) Tile* from rows+y*64, tail jmp to callee in original; compiler gives call+pop+ret 4 for all variants tried
+005c3880	100.0	14	1	default	base call Encounter::vf36, sub at +0x184 SetMode(8), tail jmp ThreatsClear
+005c74d0	100.0	8	1	default	cdecl double* loop, for-form, x87 fld/fstp qword copy
+005ce580	100.0	7	1	default	v=g+1; g=v; if (v>=15) g=0 (store before compare)

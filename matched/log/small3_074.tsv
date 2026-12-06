@@ -1,0 +1,20 @@
+00b85d54	100.0	20	1	/O1 /Gy	Variant set-type stdcall, ResetHandle callee
+00b85e7a	100.0	8	1	/O1 /Gy	sibling of SetTypeSixValue
+00b87c80	100.0	25	1	/O1 /Gy	stdcall 5-arg virtual slot1 forwarder, struct with __stdcall virtuals
+00b87c9c	100.0	10	1	/O1 /Gy	same as slot1 with slot2
+00b88132	100.0	30	2	/O1 /Gy	floorf: cdecl ceil_std(double) call, float result via fstp
+00b8932a	100.0	40	3	/O1 /Gy	memcpy 64 via string.h intrinsic (own memcpy decl gives a call)
+00ba4d24	21.4	120	8	/O1 /Gy	stuck: original loads arg1 into ecx before test; flags/branch variants did not help
+00ba9af6	100.0	60	4	/O1 /Gy	return unsigned int (movzx eax), null path is the fall-through of je
+00bab2aa	100.0	60	2	/O1 /Gy	stdcall, 1 unused arg, forwards 4 args to vslot 19 (struct with 20 virtuals)
+00bac176	100.0	15	1	/O1 /Gy	stdcall 3 stores into +0x40/+0x44/+0x48
+00baceae	100.0	25	1	/O1 /Gy	stdcall, flag or 2 and return 7 else 1
+00bd92a0	53.6	300	10	/O1 /Gy	thiscall via Inner* GetX; out pointer register (eax vs ecx) not fixed
+00423740	65.5	240	4	/O1 /Gy	condition ok, tail jmp with stack arg overwritten not produced
+0043e350	100.0	120	3	/O2 /Gy	thiscall 2 args, zero stores need /O2 (register xor), not /O1
+004365a0	100.0	90	1	/O2 /Gy	thiscall flag check else tail-forward (written as call on same this, not jmp)
+0045c760	100.0	60	1	/O2 /Gy	stdcall 1-arg refcount dec; zero -> virtual slot 11 (thiscall, 12 virtuals)
+0045cb70	100.0	40	1	/O2 /Gy	same shape, refcount at +4, slot 7
+0046cb50	100.0	40	1	/O2 /Gy	thiscall sentinel init, returns this
+00408c30	0.0	60	1	-	not matched: register-convention helper chain (eax/ecx/esi/edi into 0x408bf0 and 0x408c10); one attempt, helper setup wrong
+00427280	0.0	10	0	-	not attempted in depth: same register-helper family as 00408c30 (calls 0x427240 and 0x427260)

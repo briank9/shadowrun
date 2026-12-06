@@ -1,18 +1,8 @@
-// STATUS: 57.1% prologue and loop exist, but the original keeps the walker in ecx and copies it to eax (p = n; n = p->next) and our register choice differs
-struct ListNode {
-    char pad_0[8];
-    ListNode* next;      // +0x8
-    char pad_c[0x79 - 0xc];
-    char flag;           // +0x79
-};
+// STATUS: MATCH
+// List_SkipToFlaggedNode: VS2005 STL tree _Max (isnil byte at +0x79); see 005318e0. Returns the rightmost node.
+struct Node { Node* left; Node* parent; Node* right; char pad[0x79 - 12]; char isnil; };
 // FUNCTION: 0067aae0
-void List_SkipToFlaggedNode(ListNode* h) {
-    ListNode* p = h;
-    ListNode* n = p->next;
-    if (n->flag == 0) {
-        do {
-            p = p->next;
-            n = p;
-        } while (n->flag == 0);
-    }
+Node* __cdecl Tree_Max_0067aae0(Node* p) {
+    while (!p->right->isnil) p = p->right;
+    return p;
 }

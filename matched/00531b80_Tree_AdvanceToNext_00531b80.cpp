@@ -1,4 +1,4 @@
-// STATUS: 0.0 pending first check
+// STATUS: MATCH
 struct TreeNode {
     char pad_0[8];
     TreeNode* link_8;
@@ -10,12 +10,10 @@ struct TreeNode {
 TreeNode* __cdecl Tree_AdvanceToNext_00531b80(TreeNode* it)
 {
     TreeNode* p = it;
-    TreeNode* c = p->link_8;
-    if (c->flag_25 == 0) {
+    if (p->link_8->flag_25 == 0) {
         do {
-            p = c;
-            c = p->link_8;
-        } while (c->flag_25 == 0);
+            p = p->link_8;
+        } while (p->link_8->flag_25 == 0);
     }
     return p;
 }

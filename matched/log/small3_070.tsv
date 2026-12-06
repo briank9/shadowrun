@@ -1,0 +1,20 @@
+004889f0	100.0	60	4	default	cdecl, dllimport _wtoi64 via IAT, bool return (mov al,1)
+00497bd0	100.0	45	2	default	thiscall 1 arg (ret 4); temp n=count-1 then store; Fire(1) virtual tail-jmp
+004a2b70	100.0	120	4	default	int i local; if(i>=0) return slot->obj->Get() (virtual slot 14 via dummy vtable), else fld -1.0
+004a27b0	100.0	60	1	default	virtual call slot 0x84 via fn-ptr typedef __thiscall(float,int,int); fld float arg
+004a2bc0	100.0	40	1	default	same template as vf0E with slot 0x48 (18 dummy virtuals)
+004a3b60	100.0	300	7	/Od /Oy- /Gy	dtor-like: vptr store via extern vftable then base call; /O2 tail-jumps, /Od keeps frame (ebp-4 spill)
+004a6dd0	100.0	60	1	/Od /Oy- /Gy	thiscall(1 arg) returns this; callee cleans (no add esp); /Od keeps this spill
+004b24d0	100.0	60	1	default	if(ptr_28) q->EnqueueType2(float,ptr) (stdcall-style 2 args)
+004d3fa0	100.0	60	1	default	allocator template: Free(p, MemTag 0x38) slot 4
+004ee770	100.0	90	1	default	cdecl callee(1,0) then self-link p and p+4
+004f1920	100.0	60	1	default	pool member at +0xa8 ReleaseNodeByKey(p) then p->0x5c=0
+004f5e70	7.9	200	8	default (tried /O1, /O2 /Oy-)	byte-register pattern (mov cl,al; mov ch,cl; shl eax,16; mov ax,cx) not reproduced
+00531b80	100.0	120	3	default	loop: p=it; if(p->link->flag==0) do p=p->link while(p->link->flag==0); reload p->link (not cached c)
+00536c70	100.0	90	2	default	global store then vtable call on field_04 with (dev,v) pushed, __stdcall callee typedef, slot 0x170
+00536d00	100.0	40	1	default	same template, slot 0x1ac
+00536d70	100.0	40	1	default	same template, slot 0x15c
+0053c3f0	100.0	60	1	default	memset declared extern "C" without string.h (plain call, cdecl)
+005706e0	100.0	60	1	default	member at +0x150 UnregisterObject(p) then p->0x10=0 (same as vf22)
+00594220	100.0	60	1	default	returns int 1/0 from ==1,==4,==3 chain
+005b8500	100.0	120	4	default	same tree-walk shape as 00531b80 (offset 0x19), returns node pointer

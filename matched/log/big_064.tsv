@@ -1,0 +1,3 @@
+0065ba80	100.0	98	8	default	list head {ptr,count} as member struct with ctor fixed lea placement
+0066b2d0	100.0	29	3	default	virtual dtor, 4 members with dtors (EH states)
+006729a0	100.0	43	4	default	volatile int priority gave mov eax/test and stopped fn CSE

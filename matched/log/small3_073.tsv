@@ -1,0 +1,20 @@
+00978820	100.0	31	3	default	lerp sub-object at +0x2c4 (flag at 0, value at +0xc); local Lerper* p = &lerp gives the original order
+00985790	100.0	32	3	default	bool: if (call == -1) return false; return true; (return call != -1 leaves an xor ecx,ecx)
+00a58d10	46.4	n/a (shared timer with 00a6b6c0)	7	/O2 /Gy /EHsc /GS- (align(16) local)	frame, ret, callee match; zero arg: original xor eax,eax + push eax, ours push 0 imm (tried int/uchar/void*/unsigned/field arg)
+00a6b6c0	46.4	n/a (shared timer with 00a58d10)	4	/O2 /Gy /EHsc /GS- (align(16) local)	same as 00a58d10: zero arg register vs immediate
+00b73f41	100.0	n/a (shared timer, 4 functions)	3	/O1 /Gy	and [eax],0 needs /O1; 4 functions of this group shared the timer (approx)
+00b74850	57.1	n/a (group)	8	/O1 /Gy	signed range check: ours jle to store, original jl/jg to error block (|| form folds to unsigned)
+00b748bb	57.1	n/a (group)	8	/O1 /Gy	same as 00b74850
+00b753d1	100.0	n/a (group)	1	default	Shutdown(this) stdcall step then flag bit 0 -> free, returns this
+00b76136	100.0	n/a (group, not timed separately)	1	/O1 /Gy	free handle at +0 if set, zero +0/+4/+8
+00b76649	100.0	n/a (group, not timed separately)	1	/O1 /Gy	this ? this+4 : 0 (neg/sbb/and), Release then free buffer
+00b77f43	100.0	n/a (group, not timed separately)	1	/O1 /Gy	if p: Finalize(p) then free; return 0
+00b800f2	100.0	n/a (group, not timed separately)	1	/O1 /Gy	thunk: this + 5 args to stdcall target
+00b8335a	100.0	n/a (group, not timed separately)	1	/O1 /Gy	thunk: 4 stdcall args plus &a4 as 5th
+00b858d3	100.0	n/a (group, not timed separately)	2	/O1 /Gy	code 1 -> 8, 2 -> 16, else 0 (needed FUNCTION marker)
+009899c0	42.9	n/a (not timed separately)	1	/O2 /Gy /EHsc	input double is in x87 st0 on entry (fstp qword [esp]); not plain C++ parameter; only the first 28 bytes are in this function
+00b73f82	96.4	n/a (not timed separately)	2	/O1 /Gy	virtual dtor; pad 0xc; vptr store is literal 0xff0acc in original, ours is the vtable symbol
+00b85ce4	100.0	n/a (group, not timed separately)	1	/O1 /Gy	Reset(v) stdcall then type=1, value=int arg
+00b85d00	100.0	n/a (group, not timed separately)	1	/O1 /Gy	same, type 2
+00b85d1c	100.0	n/a (group, not timed separately)	1	/O1 /Gy	same, type 3
+00b85d38	100.0	n/a (group, not timed separately)	1	/O1 /Gy	same, type 4 with float arg (fld/fstp)

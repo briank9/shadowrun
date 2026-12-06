@@ -1,0 +1,19 @@
+// STATUS: MATCH
+// FUNCTION: 0058edc0
+int Record12_CopyForward(int a, int b, int c);
+
+struct Container {
+    char pad_0[4];
+    int f_4;
+    int f_8;
+    void SyncCapacity();
+};
+
+void Container::SyncCapacity()
+{
+    int cap = f_8;
+    if (f_4 != cap) {
+        int r = Record12_CopyForward(cap, cap, f_4);
+        f_8 = r;
+    }
+}

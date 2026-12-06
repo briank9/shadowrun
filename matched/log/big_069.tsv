@@ -1,0 +1,3 @@
+006da2a0	100.0	67	2	default	VS2005 list::_Insert_n, iterator struct, catch(...) erase(--before) + rethrow
+006f6550	100.0	18	1	default	VS2005 std::_Adjust_heap, 8-byte elem, fn-ptr pred
+0073f2d0	100.0	149	20	default	new XUISingleIntCommand(v) (bad_alloc throw) pushed to global queue under critsec; base data ctor sets size=4, mid class (first with vptr) sets type/size, leaf sets value
