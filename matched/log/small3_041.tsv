@@ -1,0 +1,20 @@
+00bcd9a0	100.0	14	2	default	PC::DInput::vf0A: table[index]->vslot4()
+00bcd9c0	100.0	4	1	default	PC::DInput::vf0C: table[index]->vslot5()
+00bea9e0	100.0	4	1	default	Bits_Get2BitField: thiscall byte >> (2*idx) & 3
+00404920	100.0	5	1	default	Obj_FreeTargetAtField0x08: Mem_FreeOrRelease if non-null
+004089b0	100.0	5	1	default	FUN_004089b0: returns 1 if byte +0x44 or +0x4e set
+004277b0	100.0	5	1	default	Ui_PlayHighlightSoundIfEnabled: cdecl wrapper with wide literal
+00428840	100.0	5	1	default	CSRLogo::vf0C: __stdcall, sets global byte if *p==1
+00428e20	100.0	5	1	default	CSRMainMenu::vf06: copy +0x54 to +0x48, *out=1
+0042a010	100.0	13	2	default	GetSpeedByFlag: float return, branch written as flag!=0 first
+00453960	100.0	5	1	default	Pending_SetParamAndFlag: global ptr store +0x30 and +0x44
+0045d380	100.0	6	1	default	Global_StoreThisSetOutFlag: thiscall, stores this to global
+004663b0	100.0	5	1	default	w_TlsSetValue: stdcall import wrapper
+00471c30	100.0	5	1	default	Class_ResetStatusM14: virtual slot3(0) then field4=-0x14
+00471cb0	100.0	12	2	default	w_InitializeCriticalSection: returns this (mov eax,esi before ret)
+00471e30	100.0	5	1	default	Stream_WriteByte: stdcall, virtual slot7(&byte,4)
+004a4780	100.0	20	5	/Od /Gy	Thunk_ForwardVCall18A: not a thunk, cdecl call with frame; default flags tail-jump, /Od keeps frame
+004b3980	100.0	5	1	default	Anim::AnimTimeHolder::vf14: field84=-1.0f then tail jmp to base vf14
+004b55b0	100.0	5	1	default	w_Ordinal_5017: stdcall Ordinal_5017(field8), field8=0
+004cd940	100.0	9	1	default	Adept::Network::vf0D: 5 stack args, __debugbreak if Stub_ReturnZero nonzero
+004dbf50	100.0	5	1	default	CriticalObj_Destroy: DeleteCriticalSection(this+0x10), tail call base unlink

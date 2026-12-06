@@ -1,103 +1,110 @@
-// STATUS: 8.4% handle-table lookup is the known non-matchable pattern (link-time inlining, 8-byte entry copied to stack); frame and EH throw block still differ, so the score is low for now
-// Finds the item whose handle matches param_2 in the owner's vector, or the first free slot (handle 0), and fills it from param_1. If none, allocates a new 0x50-byte item and appends it.
-// FLAGS: /O2 /Gy /EHsc
+// STATUS: MATCH
+// Owner::ctor_dtor (0x5b04c0): finds the item whose handle resolves to param_2 (or the first item whose handle is
+// dead) in the owner's item vector, refreshes it from the 12-float transform; otherwise allocates a new 0x50-byte
+// item (throws bad_alloc on failure), constructs it and push_backs it.
 namespace std {
 class exception {
 public:
-  __declspec(dllimport) exception(const char* msg, int unused);
-  virtual ~exception() {}
+  __declspec(dllimport) exception(const char* const& msg, int unused);
+  __declspec(dllimport) virtual ~exception();
+private:
+  const char* _m_what;
+  int _m_doFree;
 };
 class bad_alloc : public exception {
 public:
-  bad_alloc() : exception("bad allocation", 1) {}
+  bad_alloc() : exception(_Msg(), 1) {}
+  static const char* const& _Msg() { static const char* const m = "bad allocation"; return m; }
   virtual ~bad_alloc() {}
 };
 }
 
-struct HandleEntry {
-  int value;
-  int check;
-};
-extern HandleEntry g_HandleTable[];
+void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);   // 0x4665d0
 extern void* DAT_011e86d8;
 
-void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);
-void __stdcall _CxxThrowException(void* obj, void* info);
-extern void* g_bad_alloc_vftable;      // 0x0f0a808
-extern char g_ThrowInfo_bad_alloc[];   // 0x1050758
-inline void* operator new(unsigned int, void* where) { return where; }
-void __stdcall Vec_InsertFillN(void* pos, unsigned count, void* value);
+struct Mat {
+  float m[12];
+};
+struct Target { int pad_0; unsigned handle; };
+
+struct HandleEntry { Target* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];
+
+__forceinline Target* ResolveH(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  Target* o = q->obj; unsigned t = q->tag;
+  unsigned hh = h;
+  volatile HandleEntry e;
+  e.obj = o; e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
+
+struct HRef {
+  unsigned h;
+  Target* Get() { return ResolveH(&g_HandleTable[h & 0xffff], h); }
+  void Set(Target* t) { if (t != 0) h = t->handle; else h = 0; }
+};
 
 struct Item {
-  char pad_0[0x30];
-  int handle;                 // +0x30
-  char pad_34[0xd];
+  float m[12];                // +0x00
+  HRef ref;                   // +0x30
+  char pad_34[4];
+  double t38;                 // +0x38
+  char pad_40;
   unsigned char flag41;       // +0x41
   char pad_42[0xe];
-  void* Init(const float* src, void* param_2);   // 0x5af120, thiscall
+  Item(const Mat* src, Target* tgt);              // 0x5af120
+  void SetM(const Mat* s) {
+    m[0] = s->m[0]; m[1] = s->m[1]; m[2] = s->m[2]; m[3] = s->m[3];
+    m[4] = s->m[4]; m[5] = s->m[5]; m[6] = s->m[6]; m[7] = s->m[7];
+    m[8] = s->m[8]; m[9] = s->m[9]; m[10] = s->m[10]; m[11] = s->m[11];
+  }
+  void* operator new(unsigned, void* where) { return where; }
+};
+
+struct ItemVec {
+  void* alloc;
+  Item** first;
+  Item** last;
+  Item** end;
+  unsigned size() const { return first == 0 ? 0 : last - first; }
+  unsigned capacity() const { return first == 0 ? 0 : end - first; }
+  void _Insert_n(Item** where, unsigned n, Item* const& v);   // 0x5aff50
+  void push_back(Item* v) {
+    if (size() < capacity()) { Item** l = last; *l = v; last = l + 1; }
+    else _Insert_n(last, 1, v);
+  }
 };
 
 struct Owner {
   char pad_0[0xb8];
-  void* vec_base;             // +0xb8
-  Item** begin;               // +0xbc
-  Item** end;                 // +0xc0
-  Item** cap;                 // +0xc4
-
-  float* ctor_dtor(const float* param_1, void* param_2);
+  ItemVec items;              // +0xb8
+  Item* ctor_dtor(const Mat* param_1, Target* param_2);
 };
 
 // FUNCTION: 005b04c0
-float* Owner::ctor_dtor(const float* param_1, void* param_2) {
-  Item** p = begin;
-  if (p != end) {
-    do {
-      Item* it = *p;
-      unsigned idx = (unsigned)it->handle & 0xffff;
-      int found = g_HandleTable[idx].value;
-      if (g_HandleTable[idx].check != it->handle) {
-        found = 0;
-      }
-      if (found == (int)param_2) {
-        it->flag41 = 1;
-        float* dst = (float*)it;
-        for (int i = 0; i < 12; i++) {
-          dst[i] = param_1[i];
-        }
-        return (float*)it;
-      }
-      if (found == 0) {
-        it->flag41 = 1;
-        if (param_2 == 0) {
-          it->handle = 0;
-        } else {
-          it->handle = *(int*)((char*)param_2 + 4);
-        }
-        float* dst = (float*)it;
-        for (int i = 0; i < 12; i++) {
-          dst[i] = param_1[i];
-        }
-        *(double*)((char*)it + 0x38) = -1.0;
-        return (float*)it;
-      }
-      p = p + 1;
-    } while (p != end);
+Item* Owner::ctor_dtor(const Mat* param_1, Target* param_2) {
+  for (Item** p = items.first; p != items.last; ++p) {
+    Target* o = (*p)->ref.Get();
+    if (o == param_2) {
+      (*p)->flag41 = 1;
+      (*p)->SetM(param_1);
+      return *p;
+    }
+    if (o == 0) {
+      (*p)->flag41 = 1;
+      (*p)->ref.Set(param_2);
+      (*p)->SetM(param_1);
+      (*p)->t38 = -1.0;
+      return *p;
+    }
   }
   void* mem = Mem_AllocWithTlsHeap(0x50, DAT_011e86d8);
-  if (mem == 0) {
-    void* local_c[3];
-    new (local_c) std::exception("bad allocation", 1);
-    local_c[0] = g_bad_alloc_vftable;
-    _CxxThrowException(local_c, g_ThrowInfo_bad_alloc);
-  }
-  Item* res = (Item*)((Item*)mem)->Init(param_1, param_2);
-  Item** b = begin;
-  if (b == 0 || (unsigned)(cap - b) <= (unsigned)(end - b)) {
-    Item* tmp = res;
-    Vec_InsertFillN(end, 1, &tmp);
-    return (float*)res;
-  }
-  *end = res;
-  end = end + 1;
-  return (float*)res;
+  if (mem == 0) throw std::bad_alloc();
+  Item* it = new (mem) Item(param_1, param_2);
+  items.push_back(it);
+  return it;
 }

@@ -1,0 +1,20 @@
+004e6d50	100.0	25	2	default	virtual bool-ish getter: pad after vptr (0x54), byte compares
+00517e80	100.0	20	1	default	stub call with wide literal, __debugbreak on nonzero
+0051da50	100.0	30	2	default	virtual call via vptr[75] (vtable slot 0x12c) then subtract double; call must be inline (call edx)
+0051da70	100.0	15	1	default	same shape as Obj_GetVirtualDelta, field at 0xd8
+00526d60	100.0	15	1	default	stub with wide literal, ret 8 = 2 stack args
+005308d0	100.0	46	11	default	virtual call slot 0x4c: compiler tail-jumps (jmp eax) unless the fn pointer type is __stdcall (3 args, callee pops 12 != wrapper ret 8), then call eax + ret 8
+00530850	100.0	8	2	default	same as Wrap_VCall4C with slot 0x38, __stdcall pointer type
+00558060	100.0	8	1	default	free ptr at +0xc via Mem_FreeOrRelease(ptr, global), stdcall helper
+00572bc0	100.0	12	1	default	non-virtual base call as tail jmp; derived struct with pad 0x145 and base ChunkyPrimitive
+0057de20	100.0	12	1	default	callback at +0x14 called cdecl (this, arg) then add esp 8
+0057eb70	100.0	20	2	default	if (call()!=0) return call()->field; return 0; (positive test first, else xor eax)
+0059b240	100.0	10	1	default	base non-virtual call then virtual tail jmp slot 0x108 (vptr via base struct)
+005bdcb0	100.0	8	1	default	stdcall 1 arg, thiscall callee on global ptr (ecx=global), 2 args
+005c6440	100.0	10	1	default	virtual call slot 0x14c then tail jmp to base vf35
+005f4ba0	100.0	8	1	default	three byte stores of 0 match
+005f6000	100.0	8	1	default	load owner+8, obj+0x184, vptr[4] thiscall(0xc,0) then ret (no tail: callee pops 8)
+005f6020	100.0	5	1	default	same as vf10 with arg 8
+005f6080	100.0	5	1	default	same as vf10 with arg 0xb
+0062df10	100.0	8	1	default	flag store first, then two dword copies from src (thiscall, ret 4)
+0062ed10	100.0	6	1	default	stdcall: *p=0 then stdcall helper (p,2)

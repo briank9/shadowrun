@@ -1,0 +1,3 @@
+005efd00	100.0	120	2	default	switch with local copy of enum before *out=0
+00617990	100.0	25	1	default	Havok hkpGroupFilter::isCollisionEnabled inlined, hkBool returned via hidden ptr
+00617ab0	100.0	30	1	default	same as 00617990, filter info at +0x24, table at +0x20

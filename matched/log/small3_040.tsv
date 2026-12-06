@@ -1,0 +1,20 @@
+008c0550	100.0	18	2	default	method on struct; "if (r<limit) return r; return flag!=0" matched
+00952bf0	100.0	15	1	default	plain struct method, pending byte + int store
+00952f30	100.0	6	2	default	base call via qualified name; pad 0x1d0 before handle
+00a50a80	100.0	0	1	default	virtual Write(&b,1) via stream ptr at +8 (seconds approximate)
+00989e71	0.0	0	0	-	CRT SEH epilogue fragment (pops into the caller frame), not a C++ function; skipped
+00b73e59	100.0	39	4	/O1 /Gy	needs /O1 (default /O2 gave 57%); tail jmp to holder fn comes free
+00b85c5d	100.0	19	1	default	stdcall setter, plain struct
+00b85c71	100.0	0	1	default	same shape as TwoValue (seconds not timed separately)
+00b85c85	100.0	0	3	/O2 /Gy	float param via x87 fld/fstp needs no /arch:SSE2
+00b8f26c	75.0	61	9	/O2 /Oi- /Gy	rep movsd copy; default and /O1 flags gave movq or wrong shape; register for this (eax vs edi) not matched
+00abdb00	100.0	0	1	default	plain method, byte store + child byte store
+00b973f3	100.0	0	3	/O1 /Gy	early return then tail call; /O1 gives push [mem] form
+00b9776a	20.0	0	8	/O1 /Gy	signed-compare layout not matched; ret 1 block placement differs
+00b98f7a	100.0	0	2	/O1 /Gy	push [esi] direct needs /O1
+00b98f8e	100.0	0	1	/O1 /Gy	same as MarkValidFlag with and-mask
+00ba23a7	100.0	0	2	/O1 /Gy	stdcall tail-call wrapper, int params
+00ba6ab4	100.0	0	2	/O1 /Gy	loop with do-while on unsigned
+00bc44f0	100.0	0	1	default	virtual dtor class; constructor calling vf01(1) matched
+00bcd960	100.0	0	1	default	vtable slot 11 call on items array
+00bcd980	100.0	0	1	default	vtable slot 12 call on items array

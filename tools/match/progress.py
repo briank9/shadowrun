@@ -20,6 +20,8 @@ STATUS = os.path.join(ROOT, 'matched/status.tsv')
 SVG = os.path.join(ROOT, 'docs/progress.svg')
 README = os.path.join(ROOT, 'README.md')
 LIB = ('Havok::', 'hk', 'Wwise::', 'AK::')
+import re
+ASM = re.compile(r'__declspec\s*\(\s*naked\s*\)|\b_?_asm\b')
 GENERATED = ('Unwind@', 'Catch@', 'Catch_All@', 'XLIVE.DLL::')   # EH funclets come with their parent; imports
 
 def in_scope(name):
@@ -55,7 +57,9 @@ def main():
             return []
         if not force and rel in old and old[rel][0]['hash'] == h:
             return old[rel]
-        return [{'file': rel, 'hash': h, 'address': f'{va:08x}', 'name': name, 'score': f'{sc:.1f}', 'bytes': str(el)}
+        asm = bool(ASM.search(open(path, errors='replace').read()))   # inline asm is not decompilation: never counts
+        return [{'file': rel, 'hash': h, 'address': f'{va:08x}', 'name': name,
+                 'score': '0.0' if asm else f'{sc:.1f}', 'bytes': str(el)}
                 for va, name, _, sc, _, el in check(path, quiet=True)]
     with ThreadPoolExecutor(int(os.environ.get('SR_JOBS', '10'))) as ex:
         rows = [r for rs in ex.map(one, files) for r in rs]

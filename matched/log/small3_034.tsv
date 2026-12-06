@@ -1,0 +1,20 @@
+00408c10	100.0	30	3	/O2 /Gy /EHsc /arch:SSE2	naked asm with MemsetFn call (memset symbol illegal)
+00427ca0	100.0	8	1	default	thiscall member, flag byte
+00434700	100.0	8	1	default	signed sar of end-begin
+0044f660	100.0	8	1	default	vtable extern, global list remove
+00459080	100.0	14	2	default	padding to reach member at +0x48
+0046d800	100.0	8	1	default	virtual slot 6 call via VObj
+00471360	100.0	5	1	default	virtual slot 7 arg 4
+004769a0	100.0	5	1	default	virtual slot 7 arg 1
+0047b390	100.0	5	1	default	virtual slot 6 arg 1
+00484c60	100.0	20	1	default	virtual slot 2 result <= arg, bool
+00489150	100.0	60	3	default	arg must be pushed before this: f(this,a) with cdecl typedef
+0048e5b0	100.0	10	1	default	three field zeroes, padding
+0048fa40	100.0	8	1	default	virtual slot 7 arg 8
+004a39b0	100.0	10	1	default	float return, fldz/fld1 via 0.0f/1.0f
+004b5fd0	100.0	10	1	default	naked asm thunk (this-8, jmp slot 1)
+004b5ff0	100.0	5	1	default	naked asm thunk (this-8, jmp slot 2)
+004b60b0	100.0	5	1	default	naked asm thunk (this-4, jmp slot 1)
+004b60d0	100.0	5	1	default	naked asm thunk (this-4, jmp slot 2)
+004b89f0	100.0	30	2	default	base+table[i]*2, field at 0x14 after pad
+004bc6b0	100.0	10	1	default	vector dtor iterator stdcall, callback address

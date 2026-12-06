@@ -1,0 +1,20 @@
+00b500c0	100.0	21	1	default	thunk: this+8 adjust, forwards (*p,p) to Hash_InsertStringKey (MI-style adjust)
+00b74887	100.0	19	2	naked asm	naked __asm body (esi/edi/eax inputs); callee needs a non-intrinsic extern name
+00b7f8fd	100.0	8	1	default	global ptr test, stdcall callee with one arg
+00b78602	100.0	14	2	/O1 /Gy	thiscall returns this; sub-object at +4 called with ecx; field zeroed as and [x],0 (O1)
+00b86eff	100.0	41	7	naked asm	cdecl 3-arg wrapper; plain C++ loads p2 into ecx first (20 bytes), naked asm gives 19
+00b886b9	100.0	34	1	naked asm	same naked shape as 00b74887 with offsets 0xc/0x8
+00b8938a	100.0	34	2	/O1 /Gy	12-byte Vec3 copy from this+0x2c as movsd x3 (O1); plain O2 gives movq
+00b8940e	100.0	46	1	/O1 /Gy	same 12-byte copy shape as 00b8938a at this+0x38
+00b895ae	100.0	46	1	/O1 /Gy	same copy shape at this+0x54
+00b8bee0	94.7	46	8	default	value range check; original uses test+jbe, all variants tried differ (je, or v-1<=3)
+00b9a3ec	78.9	61	6	default	naked asm; push cb/0/param then call; the call target does not show as an external reloc (call disp 0)
+00b9d058	100.0	61	4	naked asm	call+ret 4 (plain C++ tail-jumps, /Oy- gives a frame)
+00baf093	100.0	61	3	naked asm	stdcall w_memset(a, p): memset(p,0,0x40) as push 0x40/0/[param] + add esp
+00bb0028	100.0	20	1	default	thiscall, two no-arg cdecl calls, then byte store
+00bd9280	100.0	20	2	default	copy-assign returning this (eax = this at entry); void version gave 15.8pct
+00bdaed0	100.0	20	1	default	indexed dword read data[i+2+n*2]
+00bdaf40	89.5	21	4	default	cmp/setle/store bool; original keeps out ptr in eax, plain C++ reloads it into edx
+00404290	100.0	21	1	default	null check then stdcall free (ptr, DAT)
+00427740	100.0	21	1	naked asm	stdcall wrapper saving two stack args in esi/edi around a call
+00427a10	100.0	21	1	naked asm	eax/ecx register convention: push [ecx+4], eax=[ecx+8], ecx=0, call, add esp 4, return 0

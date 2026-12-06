@@ -1,4 +1,76 @@
-// STATUS: 0.0% not attempted: the handle-table entry copies (mov [esp+..], ecx / xor edi,edi / xor ebx,ebx / cmp) are the known link-time inlining (/GL + /LTCG) pattern, not matchable yet
-// FLAGS: none tried
-// Adept::RootJointElement::vf13: releases the handle-table entries of the elemArray and field_230 lists, then calls JointElement::vf13.
-// The C++ body was not written: no compiles were spent on it, per the known-not-matchable rule.
+// STATUS: 51.7% all handle blocks right; only the +0x20c Release reloads the handle for its index (orig reuses ecx = the check's handle, mov eax,ecx), which shifts the 2nd loop's alignment padding
+// Adept::RootJointElement::vf13: JointElement::vf13, then releases every live handle reference in the element array
+// (+0x1f0, ushort count +0x1f4), the single reference +0x20c and the array at +0x230 (ushort count +0x234).
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+
+struct RefObj {
+  char pad_0[0xc];
+  long refs;
+  void Destroy();                                   // 0x46d8c0
+};
+struct HandleEntry { RefObj* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];
+
+__forceinline RefObj* ResolveA(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  RefObj* o = q->obj; unsigned t = q->tag;
+  unsigned hh = h;
+  volatile HandleEntry e;
+  e.obj = o; e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
+__forceinline RefObj* ResolveB(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  RefObj* o = q->obj; unsigned t = q->tag;
+  volatile HandleEntry e;
+  e.obj = o;
+  unsigned hh = h;
+  e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
+
+struct HRef {
+  unsigned h;
+  __forceinline bool IsValid() { return ResolveA(&g_HandleTable[h & 0xffff], h) != 0; }
+  __forceinline bool IsValidB() { return ResolveB(&g_HandleTable[h & 0xffff], h) != 0; }
+  __forceinline void Release() {
+    RefObj* p = ResolveB(&g_HandleTable[h & 0xffff], h);
+    if (p != 0 && InterlockedDecrement(&p->refs) == 0) p->Destroy();
+    h = 0;
+  }
+};
+
+namespace Adept {
+struct JointElement { void vf13(); };              // 0x5180c0
+struct RootJointElement : JointElement {
+  char pad_0[0x1f0];
+  HRef* elemArray;                                  // +0x1f0
+  unsigned short elemCount;                         // +0x1f4
+  char pad_1f6[0x20c - 0x1f6];
+  HRef ref_20c;                                     // +0x20c
+  char pad_210[0x230 - 0x210];
+  HRef* list_230;                                   // +0x230
+  unsigned short count_234;                         // +0x234
+  void vf13();
+};
+
+// FUNCTION: 00515360
+void RootJointElement::vf13() {
+  JointElement::vf13();
+  unsigned short n = elemCount;
+  for (int i = 0; i < n; i++) {
+    if (elemArray[i].IsValid()) elemArray[i].Release();
+  }
+  if (ref_20c.IsValidB()) ref_20c.Release();
+  n = count_234;
+  for (int i = 0; i < n; i++) {
+    if (list_230[i].IsValid()) list_230[i].Release();
+  }
+}
+}

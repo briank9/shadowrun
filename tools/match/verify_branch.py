@@ -46,7 +46,11 @@ def main():
     def one(path):
         local = os.path.join(tmpdir, os.path.basename(path))
         open(local, 'w').write(git('show', f'{ref}:{path}'))
-        claims_match = bool(re.search(r'//\s*STATUS:\s*MATCH', open(local, errors='replace').read()))
+        txt = open(local, errors='replace').read()
+        claims_match = bool(re.search(r'//\s*STATUS:\s*MATCH', txt))
+        if re.search(r'__declspec\s*\(\s*naked\s*\)|\b_?_asm\b', txt):
+            os.remove(local)
+            return path, claims_match, [(int(os.path.basename(path)[:8], 16), 'INLINE ASM', None, 0.0, 0, 0)]
         res = check(local, quiet=True)
         os.remove(local)
         return path, claims_match, res

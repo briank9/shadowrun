@@ -141,3 +141,20 @@ original compiler behaves (patterns that always differ, flags that changed somet
   `cmp x,ebx`). 12-byte struct assignment under SSE2 = movq+mov; three separate field copies = 3x mov.
 - macOS file names ignore case: name scratch variants so they differ in more than case.
 - Compiles time out after 120 s (cl.exe is killed): if you see COMPILE TIMEOUT, simplify that variant.
+
+## Learned in the campaign (2026-12-06, big_009-024)
+
+- Two registers swapped and nothing else differs: wrap the expression in a tiny inline accessor
+  (`long* Rc() const { return (long*)(p-4); }`) - this fixed an ebx/ebp swap that flags/order/types could not.
+- Handle read twice through a pointer (`lea eax,[g+0x9c]; mov ecx,[eax] ... mov eax,[eax]`): `unsigned* ph =
+  &obj->field;` and use `*ph` twice. Handle helper taking `const unsigned&` and indexing itself gives `add eax,4; [eax]`.
+- Switch: case blocks are laid out in source order of the cases; copy the switch value to a local first if the
+  original loads it before an earlier store.
+- `new T(...)` with no EH frame: every member ctor in T's ctor must be nothrow (`throw()`); imported
+  std::exception ctor calls need `/MD`. Put the exact mangled symbol on the `// FUNCTION: <addr> <symbol>` line when
+  check.py scores the wrong (inlined) symbol.
+- `and esp,-16` + `push ecx` frame with no visible aligned data: `__declspec(align(16))` on a local that lives in a
+  register. A `char pad[N]` inside a local struct triggers /GS (use `int pad[N/4]`).
+- Havok glue (collision-agent registration, hkBool-returning filters returned via hidden pointer) matches with the
+  default flags when written from the stock Havok logic. zlib 1.1.4 (0x00bac000-0x00bbc000): `/O1 /Oy- /Gy /Gz`.
+- Ghidra sizes are often too short (jump tables, trailing code): trust the "original N bytes" check.py prints.

@@ -1,0 +1,3 @@
+0045d5b0	100.0	164	13	default	refcounted string pair op=; inline Rc() accessor (long*)(p-4) fixed ebx/ebp swap
+0049ba30	100.0	33	3	/O2 /Gy /EHsc /arch:SSE2 /MD	new Item(...) factory, inline class operator new throwing bad_alloc; member copy ctor throw() removes EH frame
+0052b290	100.0	37	2	default	handle-table Resolve helper; local pointer to the handle field gives add eax,0x9c + two reloads
