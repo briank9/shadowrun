@@ -23,6 +23,16 @@ from info import disasm_exe, disasm_obj                       # noqa: E402
 DEFAULT_FLAGS = '/O2 /Gy'
 EXE = os.path.join(ROOT, 'bin/Shadowrun.exe')
 
+_STARTS = None
+def next_start(va):
+    global _STARTS
+    import bisect, csv
+    if _STARTS is None:
+        _STARTS = sorted(int(r['address'], 16) for r in csv.DictReader(
+            open(os.path.join(ROOT, 'src/Shadowrun_exe_functions.tsv')), delimiter='\t'))
+    i = bisect.bisect_right(_STARTS, va)
+    return _STARTS[i] if i < len(_STARTS) else va + 0x100000
+
 def parse(src):
     funcs, flags = [], DEFAULT_FLAGS
     for line in open(src, errors='replace'):
@@ -50,6 +60,12 @@ def check(src, flags=None, quiet=False, show=True):
         for va, want in funcs:
             _, size, name = find_orig(table, f'{va:08x}')
             eb, emask = pe.func_bytes(va, size); eb = trim(eb)
+            # Ghidra's body size sometimes stops short of the real end (e.g. a trailing ret after a loop):
+            # if our function is longer, read the original up to our length, but never into the next function.
+            nxt = next_start(va)
+            olen_max = max((len(trim(coff.func_bytes(s)[0])) for s in ([want] if want else syms)), default=0)
+            if olen_max > len(eb) and va + olen_max <= nxt:
+                eb, emask = pe.func_bytes(va, olen_max); eb = trim(eb)
             best = (-1.0, None, 0)
             for s in ([want] if want else syms):
                 try: ob, orel = coff.func_bytes(s)

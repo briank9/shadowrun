@@ -1,0 +1,2 @@
+005a7f00	98.0	110	11	/O2 /Gy	branch layout matched; out-pointer store uses edx instead of eax after the call (tried several variants)
+00983010	100.0	60	4	/O2 /Gy	matched; if(call) with the else-branch and loop as do-while, row pointer tbl+p*10

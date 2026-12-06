@@ -1,0 +1,2 @@
+004a35b0	97.3	60	3	/O2 /Gy	all 112 bytes identical incl. final ret 0x8; checker size table (109) drops the ret so it shows 97.3
+0048ab80	100.0	120	11	/O2 /Gy /EHsc	match; needs class-level dllimport operator new/delete (ff15 IAT call + EH frame); plain new or placement new do not match

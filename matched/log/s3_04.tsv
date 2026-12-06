@@ -1,0 +1,2 @@
+00bb434c	100.0	30	4	/O1 /Oy- /Gy	matched; /O2 /Oy- gave 18.2 (dec vs sub 1 and register order)
+00922570	5.7	44	8	/O2 /Gy (default)	no match: original keeps begin in eax and reloads [this+0x188] for the store; ours caches it in esi, 68 vs 70 bytes

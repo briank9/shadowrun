@@ -223,3 +223,21 @@ Recommended: separate STANDARD Windows account `decomp` for agents + SSH (contai
   FIRST VS2005 MATCHES (/O2 /Gy, C++ empty dtors): 00408fb0 CXuiModule::ctor_dtor and 00408300 srPCRenderThread::ctor_dtor
   100%. NEXT = S3 flag search on ~20 small non-trivial functions (RTM first, SP1 only if RTM cannot match), then the
   timed stratified sample.
+- 2026-12-06 S3 FLAG SEARCH (20 random game functions 32-128 bytes, 10 Haiku agents x 2, matched/batches/s3.tsv,
+  logs matched/log/s3_*.tsv): 11/20 byte-identical + 1 at 98% + 1 at 74%. Total matched incl. List_ClearNodes = 12.
+  Workflow tools: tools/match/info.py (Ghidra C + original asm via macOS objdump), check.py (VS2005 compile + score +
+  side-by-side asm), progress.py (matched/status.tsv cache, docs/progress.svg + README bar; scope = 26,887 functions /
+  5.70 MB = all minus Havok/Wwise/Unwind@/Catch@/XLIVE imports). matched/INSTRUCTIONS.md = agent guide.
+  FINDINGS: game code = /O2 (+/EHsc for EH frames). 0x00b7-0x00bb region (odd addresses) = another lib, /O1 (some
+  /O1 /Oy-). Exe imports MSVCR80.dll + MSVCP80.dll -> dynamic CRT (/MD) - the 12-05 note "CRT static" was WRONG.
+  BUILT WITH /GL + /LTCG (very likely): (1) register-argument callees in the 0xb8 region, (2) 4 of the 9 misses share
+  "8-byte handle-table entry spilled to stack + xor edx,edx/xor esi,esi/cmp" = leftover of cross-module inlining
+  (VS2005 /O2 single-TU folds it away completely; an LTCG test link reproduced the stack spill + gave the callee a
+  register convention), (3) operator new called as call [IAT] (LTCG turns import thunks into direct IAT calls).
+  Simple functions come out the same without LTCG, hence 55% matched with plain cl /c.
+  Speed: Haiku ~1-1.5 min per function (34-192 s per 2-function batch, 1-14 compiles each).
+  check.py: Ghidra size can stop short of the final ret (004a35b0: 109 vs 112) -> reads up to our length if that does
+  not cross the next function start.
+  NEXT: LTCG link harness = compile /GL, ml.exe stubs for unresolved externals (non-GL so not inlined), link /DLL /LTCG
+  /NOENTRY /NODEFAULTLIB /INCLUDE:<target syms> /MAP, extract the function from the DLL via the map, mask DLL .reloc
+  + rel32 call/jmp targets. Then the timed sample matched/batches/sample.tsv (270 = 30 per size bucket, 9 buckets).

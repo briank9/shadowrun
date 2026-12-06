@@ -1,0 +1,2 @@
+00b887b5	17.6	75	4	/O2 /Gy (tried /O1 /Gy)	stdcall/thiscall variants tried; callees use implicit regs (eax/edi/esi/ebx), not expressible in C++
+00bab4e5	100.0	20	5	/O1 /Gy	MATCH; /O2 unrolls the 7-dword zeroing, /O1 keeps rep stosd loop

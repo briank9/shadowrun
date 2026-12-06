@@ -1,0 +1,2 @@
+007c45e0	31.0	183	9	/O2 /Gy	stack copy (volatile struct) matches layout; zero-reg compare and reload of hRef differ
+007fc2e0	27.6	183	9	/O2 /Gy	same stack-copy idiom; original keeps two zero regs (push esi/edi) compared, register choice differs

@@ -1,0 +1,2 @@
+00648de0	100.0	59	9	/O2 /Gy (default)	MATCH; __thiscall on Ctx (owner at +0xe28), p=param_1+0x204+idx*0x48 kept in a local, compare via p+0x44 (plain param_1+0x248 form gave a different register layout)
+00967530	26.9	50	7	/O2 /Gy (default)	NOT matched; orig copies the HandleEntry to stack and compares against zeroed xor edx/esi, no variant reproduced it; best = copied entry + reload handle

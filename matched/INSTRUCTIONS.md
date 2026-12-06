@@ -44,6 +44,25 @@ Do not touch other files, do not run git, do not edit tools.
 - If the code clearly is not normal compiled C++ (hand-written asm, a different compiler's style, odd unaligned
   addresses with strange prologues), say so in the note and move on after a few tries.
 
+## Learned so far (flag search 2026-12-06, 20 functions)
+
+- Default `/O2 /Gy` matched most game code. Add `/EHsc` (`// FLAGS: /O2 /Gy /EHsc`) for constructors/destructors and
+  anything with an exception frame (`push -1; push <handler>; mov eax, fs:[0]`); the class needs a VIRTUAL destructor
+  for the vptr write + frame to appear.
+- Code at 0x00b7xxxx-0x00bbxxxx (odd, unaligned addresses) is a different library built with `/O1` (rep stosd, `dec`
+  instead of `sub 1`, `and [x],0`); some of it needs `/O1 /Oy-` (push ebp frame). Functions there that take inputs in
+  eax/ebx/esi/edi are NOT matchable yet: note it and move on.
+- Calls through `call dword ptr [IAT]` (imports, also the CRT's operator new from MSVCR80.dll): declare the callee
+  `__declspec(dllimport)`; for `new` declare a class-level `__declspec(dllimport) static void* operator new(unsigned int)`
+  plus one-argument `operator delete(void*)`.
+- `return x == 0;` as a bool can give `sete cl; mov al, cl`; an explicit `if (x != 0) return false; return true;` gave
+  the original `sete al`. Branch layout follows source order: the `if` body is the fall-through.
+- A local pointer (`char* p = base + 0x204 + i*0x48;`) vs one big expression changes register allocation - try both.
+- Known NOT matchable yet (do not spend compiles on it): an 8-byte handle-table entry copied to the stack
+  (`mov [esp], edx; mov [esp+4], ecx`) followed by `xor edx,edx; xor esi,esi; cmp edx,esi`. That is link-time
+  code generation (/GL + /LTCG) inlining; a link-based checker is being built. Note it and move on.
+- macOS `sed -i` needs `sed -i ''`; prefer the Edit/Write tools for changes.
+
 ## Flags
 
 Default flags are `/O2 /Gy` (+ `/c /nologo`). The project's real flags are not known yet. If a function cannot match

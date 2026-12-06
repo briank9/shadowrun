@@ -1,0 +1,2 @@
+00652f40	100.0	22	1	/O2 /Gy (default)	MATCH first try; W member fn, handle +0x4c, state +0x54=5 (seconds = whole batch, both fns; not split)
+00734090	100.0	0	2	/O2 /Gy (default)	MATCH; returning via if(!=0) return false; return true; matches sete pattern (seconds shared with the other fn)

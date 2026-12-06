@@ -1,0 +1,2 @@
+0043a1d0	74.1	155	~13	default /O2 /Gy	cdecl; best shape "if(dstBit!=0)" first; register permutation of endBit/dstBit/dst unresolved; 2-tuple ifs tried
+007cc800	15.6	149	~8	default /O2 /Gy	thiscall; original spills a,b to stack (sub esp,8) and we do not; struct-copy and pointer variants were worse

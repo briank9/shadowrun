@@ -1,0 +1,2 @@
+007e6c20	100.0	68	4	/O2 /Gy (default)	call of base ObjectModel::vf02 then 4 puts via vslot 0x1c; cond is level<=0 (jg); field 0x344 sits inside a 0x10 block so split as 0xc+4+4+4
+00862980	100.0	68	3	/O2 /Gy /EHsc	destructor: needs virtual dtors (vptr write) and /EHsc for the SEH-style state frame; Component has no extra vptr field beyond the virtual one
