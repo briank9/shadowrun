@@ -1,13 +1,47 @@
-// STATUS: 20.0% eax-input register convention and the memset helper (0xb7fb2c, edi=size) are not reproduced
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
-// Wrap_AllocAndMemset: InitTypedHandle(0x11) on the object in eax, then zero a block (memset helper, size 4)
-struct Obj {
-  void InitTypedHandle(int tag);
+extern "C" void* __cdecl memset(void*, int, unsigned int);
+#pragma intrinsic(memset)
+
+struct XUIMessage {
+    unsigned cbSize;
+    unsigned dwMessage;
+    unsigned dwFlags;
+    unsigned cbData;
+    void* pvData;
+    __declspec(noinline) void Init(unsigned id);
 };
-static __declspec(noinline) void w_memset_reg(void* p, unsigned n) { }
+
+__declspec(noinline) void XUIMessage::Init(unsigned id)
+{
+    memset(this, 0, sizeof(*this));
+    cbSize = sizeof(*this);
+    dwMessage = id;
+}
+static __declspec(noinline) void _XuiMessageExtra(XUIMessage* pMsg, void* pData, unsigned cbData)
+{
+    pMsg->pvData = pData;
+    memset(pData, 0, cbData);
+    pMsg->cbData = cbData;
+}
+
+struct XUIData {
+    char pad0[4];
+};
 
 // FUNCTION: 00b7fd7f
-void Wrap_AllocAndMemset_impl(Obj* o, void* blk) {
-  o->InitTypedHandle(0x11);
-  w_memset_reg(blk, 4);
+static __declspec(noinline) void __stdcall Wrap_AllocAndMemset(XUIMessage* pMsg, XUIData* pData)
+{
+    pMsg->Init(0x11);
+    _XuiMessageExtra(pMsg, pData, sizeof(*pData));
+}
+
+int __stdcall Resource_InvokeChainForHandle(int h, XUIMessage* m);
+
+int __stdcall Caller(int hObj)
+{
+    XUIMessage msg;
+    XUIData d;
+    Wrap_AllocAndMemset(&msg, &d);
+    return Resource_InvokeChainForHandle(hObj, &msg);
 }

@@ -1,0 +1,20 @@
+00bab1d3	100.0	15	2	/O1 /Gy	Forwarder slot 0x44, /O1 needed (default tail-jumps)
+00bab3ac	100.0	8	1	/O1 /Gy	Forwarder slot 0x48
+00baf355	100.0	10	3	/O1 /Oy- /Gy	uninit float out-slot local, stdcall callee
+00bb420a	100.0	10	2	/O1 /Gy	memset(p,0,12) gives xor+stosd x3; stdcall
+00414aa0	100.0	15	1	/O2 default	thiscall, List::Clear member at +0 (empty) then free +4
+00436e50	100.0	15	1	/O2 default	flag byte +0x26, cdecl UI call
+00452460	100.0	15	1	/O2 default	cdecl free-if-nonnull
+00466360	100.0	15	1	/O2 default	cdecl pool alloc + TlsAlloc import
+00490210	100.0	15	1	/O2 default	vtable stores via extern vftable arrays, Mem_FreeOrRelease
+00492c70	100.0	15	4	/O2 default	idx=off>>2 computed before lo=off&3 (order matters)
+00488a40	100.0	60	6	/O2 default	_wtoi dllimport; wide ptr in local s=*p first (reg choice)
+004665b0	34.4	40	6	/O2 default	store of b back into param slot after pushes unexplained; /O1 gives push [esp+8] but loses store
+004a3dd0	100.0	60	6	/Od /Gy	original is unoptimised: this spilled to local, reloaded per use
+004a8c60	100.0	15	1	/O2 default	ctor: member call with arg, vtable store, return this
+004ab500	100.0	15	1	/O2 default	base vf14 call then float/int field stores
+004ab530	100.0	40	6	/Od /Gy	unoptimised; forwards (float, char) to base vf0F
+004bd8f0	100.0	15	1	/O2 default	thiscall Init returns this; InitializeCriticalSection import
+004da1c0	100.0	15	1	/O2 default	flag at +0xd, SetRTPCValue(L"..", float, -1) cdecl
+004f13f0	100.0	20	2	/O2 default	tail-jump to virtual slot 0x5c/0x58 on global object
+00531330	100.0	15	1	/O2 default	COM-style stdcall virtual via vt[0x114/4]

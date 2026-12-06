@@ -1,0 +1,3 @@
+004b2c50	100.0	73	7	default	dtor; heap free via inline StrFree(p) wrapper fixes arg load order
+004ec4e0	100.0	21	1	default	aligned(8) local iterator, __int64 id compare via base-class ptr
+004f7a60	100.0	18	1	default	list erase loop + volatile handle-resolve template

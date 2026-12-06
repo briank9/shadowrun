@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 // FUNCTION: 00b9b724
 int __stdcall Helper_ClampIdx(int v);

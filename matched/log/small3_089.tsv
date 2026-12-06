@@ -1,0 +1,20 @@
+005314e0	37.5	n/a	7	default	virtual forwarder slot 0x1a0; arg load order differs
+00532040	100.0	n/a	1	default	thiscall forwarder: __stdcall virtual slot 0x144 via vtable fn pointer, callee cleans
+00536c90	100.0	n/a	1	default	same forwarder as vf27, slot 0x178
+00536d20	100.0	n/a	1	default	same forwarder, slot 0x1b4
+00595050	100.0	n/a	1	default	TlsGetValue dllimport + thiscall FreeBlock with callee cleanup
+005951c0	100.0	n/a	1	default	same as Tls_FreeLogEntry with code 0x2f
+005b81a0	100.0	n/a	1	default	thiscall with 2 args (ret 8), two Assign calls, global address pushed as int
+005f64e0	100.0	n/a	1	default	double field + 1.0 compared with owner double; if (d > x) return 1
+005f7640	100.0	n/a	2	default	zeroing stores in source order; 0x14 and 0x1c are shorts (word stores)
+0060a270	100.0	n/a	1	default	same as Tls_FreeLogEntry with code 0x16
+0060ebf0	100.0	n/a	1	default	same as Tls_FreeLogEntry with code 0x2d
+00612860	100.0	n/a	1	default	same as Tls_FreeLogEntry with code 0x2b
+00617b40	100.0	n/a	1	default	same as Tls_FreeLogEntry with code 0x13
+0061c740	100.0	n/a	1	default	thiscall returning this; helper.Init() on member at +4 (0x00b4 lib call, matched with default flags)
+00629dc0	100.0	n/a	1	default	same as Tls_FreeLogEntry with code 0x32
+0062e010	100.0	n/a	1	default	if (p) { h->ptr=0; stdcall Mem_FreeOrRelease(p, g) }
+0062fc50	100.0	n/a	1	default	cdecl wrapper: _vsnprintf_s dllimport with &param_3 as va_list
+0064deb0	100.0	n/a	1	default	global list FindMatchingEntry(&field) then ctor_dtor(this) if found
+00658a10	100.0	n/a	1	default	local {0, 0x80000000} passed by pointer to __stdcall callee (add esp,8 cleans the local)
+00668ec0	6.2	n/a	6	default	memset of 28 bytes gives the pxor/movq chain but base reg differs (original lea eax,[ecx+4])

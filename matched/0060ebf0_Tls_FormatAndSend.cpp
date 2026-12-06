@@ -1,4 +1,4 @@
-// STATUS: 0% not started
+// STATUS: MATCH
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long g_tls_index_595050;
 struct PoolOwner {

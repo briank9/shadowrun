@@ -1,3 +1,5 @@
+// FLAGS: /O1 /Gy
+// STATUS: MATCH
 // FUNCTION: 00b9b645
 extern int g_TableDefaultEntries[];
 struct Table {

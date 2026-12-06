@@ -1,0 +1,20 @@
+00b798b7	100.0	0	3	/O1 /Gy	thiscall, sub-object call at +4, returns this; literal -1.0f
+00b8692b	100.0	60	3	/O1 /Gy	stdcall virtual slot 7; /O2 tail-jumps (jmp eax), /O1 does not
+00b97407	100.0	1	1	/O1 /Gy	stdcall, byte test on first dword, stores w0,w8,w4
+00b99c19	100.0	1	1	/O2 default	thiscall setter, stdcall SafeFree of empty string
+00b9f9a3	100.0	1	2	/O1 /Gy	stdcall; and [x],0 forms need /O1 (default /O2 gave mov [x],0 and no-ops differ)
+00b9fd35	100.0	1	2	/O1 /Gy	thiscall, InterlockedIncrement dllimport on this+0x18; first try had wrong pad
+00ba09c0	100.0	1	2	/O1 /Gy	virtual stdcall Release slot 1 via f4; /O2 hoisted the vtable load
+00ba2387	100.0	1	1	/O2 default	stdcall 8 dword zero stores
+00ba4a80	100.0	1	2	/O1 /Gy	virtual Get() on global then stdcall virtual M(a,b,c); /O2 hoists vtable slot load
+00bb3db0	100.0	0	0	already matched	file matched/00bb3db0_png_set_sRGB.cpp STATUS MATCH
+00bb8b36	100.0	0	0	already matched	file matched/00bb8b36_Wrap_ForwardTo_bb8987.cpp STATUS MATCH
+00bb664b	100.0	1	1	/O1 /Gy	stdcall int return 0, byte flag set high bit
+00bb6c85	100.0	1	1	/O1 /Gy	stdcall 2 ptr args, Math_ConvertFloatBitsToFixed stdcall 4 args
+00bb6e26	100.0	1	1	/O1 /Gy	stdcall identity matrix floats, fld1/fldz order from source order
+00bcecb0	100.0	40	3	default /O2 /Gy	thiscall, tail call needs /O2 (/O1 pushes+calls); if b!=0 return g_target->Notify(f0c); else f28=1
+0040de60	100.0	5	1	default /O2 /Gy	scalar dtor: ctor_dtor then stdcall Mem_FreeOrRelease(this,tag) when flag bit 1; returns this
+0043d820	100.0	5	1	default /O2 /Gy	thiscall 2 ptr args, returns 0, a[3]=a[0]*0x418+f0c
+0043eda0	100.0	20	2	default /O2 /Gy	thiscall, byte flag at +0x74 (true branch first in source), else tail jmp to base vf04
+00446356	0.0	1	0	not matched	EH catch funclet of a parent function (ebp-relative locals, rethrow), not standalone
+00446748	0.0	1	0	not matched	EH catch funclet of a parent function (ebp-relative locals, rethrow), not standalone

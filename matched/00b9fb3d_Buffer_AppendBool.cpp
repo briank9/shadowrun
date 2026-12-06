@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 // FUNCTION: 00b9fb3d
 void __stdcall Buffer_AppendBytes(void* buf, const void* data, unsigned int n);

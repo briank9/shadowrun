@@ -1,0 +1,20 @@
+00b3ec00	100.0	13	1	default	stdcall thunk: local buf + call + thiscall
+00b73c80	100.0	16	2	/O1 /Gy	thiscall loop, rotated do-while; and [x],0 = /O1
+00b57a70	100.0	65	5	default	aligned 0xc0 object by stack, return first field; Tag by value no copy ctor
+00b802a1	64.5	45	6	/O1 /Oy- /Gy	frame ptr needs /Oy-; original keeps this in ecx across call (mov eax,ecx), not matched
+00b830e2	100.0	24	5	/O1 /Gy	bl=0xff kept as unsigned char; default /O2 gives other order
+00b87e56	100.0	45	5	/O1 /Oy- /Gy	COM-style vcall: self pushed, (*(VTab**)self)->m8 call form
+00b87e75	100.0	10	1	/O1 /Oy- /Gy	same template, slot 9
+00b882f9	100.0	10	1	/O1 /Oy- /Gy	x87 float length^2, y term first in source
+00b88318	100.0	10	1	/O1 /Oy- /Gy	x87 float dot, y term first
+00b89346	100.0	12	2	/O1 /Gy	thiscall Init then rep movsd struct copy 64 bytes
+00b90c2f	3.2	20	6	default	stores: original keeps this in eax, zero in ecx; /O1, alias, reorder tried
+00b9704f	100.0	20	2	default	if (p) SafeFree twice, thiscall
+00b9793b	100.0	20	5	/O1 /Gy	branch: failure path as if-body (fallthrough)
+00b9b645	100.0	15	3	/O1 /Gy	thiscall getter; default flags give wrong branch/loads
+00b9b724	100.0	15	1	/O1 /Gy	out struct, stores flag 1 then calls helper then stores back
+00b9fb3d	100.0	15	1	/O1 /Oy- /Gy	bool local passed by address, frame pointer
+00ba26a3	100.0	15	1	/O1 /Gy	free a, free d, and [x],0 zeroing order
+00b74dd6	100.0	15	1	default	HRESULT from pointer null test; ternary form matched
+00b7afe6	52.9	40	4	/O1 /Gy	this kept in esi; early return variant best, branch layout still differs
+00b7f66f	100.0	15	1	/O1 /Gy	find index then data[i], -1 check

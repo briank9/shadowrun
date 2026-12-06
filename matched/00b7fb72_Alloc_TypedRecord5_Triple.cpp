@@ -1,16 +1,16 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned int);
-#pragma function(memset)
+#pragma intrinsic(memset)
 
 struct XUIMessage {
     unsigned cbSize;
     unsigned dwMessage;
     unsigned dwFlags;
-    void* pvData;
     unsigned cbData;
+    void* pvData;
     __declspec(noinline) void Init(unsigned id);
 };
-struct XUIMessageA { int a; int b; int c; };
 
 __declspec(noinline) void XUIMessage::Init(unsigned id)
 {
@@ -24,22 +24,29 @@ static __declspec(noinline) void _XuiMessageExtra(XUIMessage* pMsg, void* pData,
     memset(pData, 0, cbData);
     pMsg->cbData = cbData;
 }
+
+struct XUIData {
+    int f0;
+    int f4;
+    int f8;
+};
+
 // FUNCTION: 00b7fb72
-static __declspec(noinline) void __stdcall XuiMessageA(XUIMessage* pMsg, XUIMessageA* pData, int a, int b, int c)
+static __declspec(noinline) void __stdcall Alloc_TypedRecord5_Triple(XUIMessage* pMsg, XUIData* pData, int a0, int a4, int a8)
 {
-    pMsg->Init(5);
+    pMsg->Init(0x5);
     _XuiMessageExtra(pMsg, pData, sizeof(*pData));
-    pData->a = a;
-    pData->b = b;
-    pData->c = c;
+    pData->f0 = a0;
+    pData->f4 = a4;
+    pData->f8 = a8;
 }
 
 int __stdcall Resource_InvokeChainForHandle(int h, XUIMessage* m);
 
-int __stdcall Caller(int hObj, int hParent)
+int __stdcall Caller(int hObj)
 {
     XUIMessage msg;
-    XUIMessageA da;
-    XuiMessageA(&msg, &da, 1, 0, hParent);
+    XUIData d;
+    Alloc_TypedRecord5_Triple(&msg, &d, (int)hObj, (int)hObj, (int)hObj);
     return Resource_InvokeChainForHandle(hObj, &msg);
 }

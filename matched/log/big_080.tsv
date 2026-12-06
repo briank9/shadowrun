@@ -1,0 +1,3 @@
+004a8320	100.0	147	12	/Od /arch:SSE2	debug-built switch; /Od stack slot order depends on local NAMES (pFrom/pTo/pHolder), not declaration order
+004ad7b0	100.0	20	1	/O2 /Gy /EHsc /arch:SSE2 /MD	factory: return new T(g) with throwing class operator new + operator delete
+004ad8c0	100.0	116	19	default	dtor; this/i register swap fixed by inline accessors Count() and Child(i) used together in the loop
