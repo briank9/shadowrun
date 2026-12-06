@@ -1,0 +1,75 @@
+# Struct spec read by tools/ApplyStructs.java. Lines (tab-separated):
+#   struct   <Class::Path>  <size hex>  <base Class::Path or ->  <comment>
+#   field    <Class::Path>  <offset hex> <type>  <name>  <comment>
+# wave 1 batch 030 (10 classes). Base sizes from the list/specs; CQosManagerBase has no spec, size guessed from ctors.
+struct	Netlib::TransactionClass<PCNetwork::PartyUserTransaction>	0x04	Netlib::AbstractTransactionClass	base AbstractTransactionClass has no spec, size unknown; size is a minimum; ctor stores own vftable at 0x00 and calls Map_EraseAndResetSentinel(this) on a map at an unknown offset; DAT_019419d8 is a global, not a field
+
+struct	Netlib::CMessageBasedQosProber	0x82	Netlib::AllocatedObject	base AllocatedObject at 0x08 (size 0x04, 0x08-0x0b); size is a minimum (last field 0x81); vftable at 0x00 from KeyPair ctor
+field	Netlib::CMessageBasedQosProber	0x10	bool	field_10	zeroed in vf00
+field	Netlib::CMessageBasedQosProber	0x50	byte[8]	field_50	8-byte block copied from peer+0x1f0 in vf00; byte set to 1 in ctor and vf03
+field	Netlib::CMessageBasedQosProber	0x58	ushort	field_58	copied from peer+0x1f8 in vf00
+field	Netlib::CMessageBasedQosProber	0x5a	byte[8]	field_5a	copied from peer+0x1fa in vf00; byte set to 1 in ctor and vf03
+field	Netlib::CMessageBasedQosProber	0x62	byte[8]	field_62	copied from peer+0x202 in vf00
+field	Netlib::CMessageBasedQosProber	0x6a	ushort	field_6a	copied from peer+0x20a in vf00
+field	Netlib::CMessageBasedQosProber	0x70	int	field_70	zeroed in ctor and vf03
+field	Netlib::CMessageBasedQosProber	0x74	int	field_74	set to 0x80000000 in ctor and vf03
+field	Netlib::CMessageBasedQosProber	0x78	void*	field_78	peer object pointer (vf00 param; reads peer+0x1f0..+0x20a); zeroed in ctor and vf03
+field	Netlib::CMessageBasedQosProber	0x7c	int	field_7c	zeroed in vf00 and vf03
+field	Netlib::CMessageBasedQosProber	0x80	bool	field_80	cleared in ctor, vf00 and vf03
+field	Netlib::CMessageBasedQosProber	0x81	bool	field_81	cleared in ctor, vf00 and vf03
+
+struct	Adept::NetMessage	0x4039	Netlib::Bitstream	base Netlib::Bitstream at 0x00 (size 0x36); ctor: memset(+0x38, 0, 0x4001), flag at +0x38, Buffer_ResetAndInit(0x3ff0, 0x4000, +0x39); exact size not proven, size is a minimum
+field	Adept::NetMessage	0x38	byte	field_38	ctor argument stored here
+field	Adept::NetMessage	0x39	byte[0x4000]	buffer	0x4000-byte buffer initialised by Buffer_ResetAndInit in ctor
+
+struct	Memory::Bitstream	0x36	Netlib::Bitstream	base Netlib::Bitstream at 0x00 (size 0x36); no own fields seen (only deleting dtor vf00); size is base size only
+
+struct	Netlib::Packet	0x17c	Netlib::Bitstream	base Netlib::Bitstream at 0x00 (size 0x36); size is a minimum (last field 0x17b)
+field	Netlib::Packet	0x50	int	field_50	set from Bitstream +0x14 in one method
+field	Netlib::Packet	0x54	int	field_54	set from Bitstream +0x14 in one method
+field	Netlib::Packet	0x178	short	field_178	subtracted from the byte count (bit count + 7 >> 3) in one method
+field	Netlib::Packet	0x17a	short	field_17a	result of the byte-count computation in one method
+
+struct	Netlib::FriendGameSearch	0xcd	Netlib::CGameSearchBase	base CGameSearchBase at 0x00 (size 0x96, 0x00-0x95); size is a minimum (last field 0xcc)
+field	Netlib::FriendGameSearch	0xa8	uint	field_a8	zeroed in ctor
+field	Netlib::FriendGameSearch	0xac	uint	field_ac	zeroed in ctor
+field	Netlib::FriendGameSearch	0xb4	void*	field_b4	zeroed in ctor; freed through vtable +0x10 in vf04 when nonzero
+field	Netlib::FriendGameSearch	0xb8	uint	field_b8	zeroed in ctor
+field	Netlib::FriendGameSearch	0xbc	void*	field_bc	zeroed in ctor; freed through vtable +0x10 in vf04 when nonzero
+field	Netlib::FriendGameSearch	0xc0	int	field_c0	zeroed in ctor; range-checked 1..3 in methods
+field	Netlib::FriendGameSearch	0xc4	uint	field_c4	zeroed in ctor
+field	Netlib::FriendGameSearch	0xc8	uint	field_c8	zeroed in ctor
+field	Netlib::FriendGameSearch	0xcc	bool	field_cc	nonzero triggers cleanup call in vf04
+
+struct	Netlib::GameSearch	0xdc	Netlib::CGameSearchBase	base CGameSearchBase at 0x00 (size 0x96, 0x00-0x95); size is a minimum (last field 0xdb); +0xdc is passed as an address in one call (start of a further block)
+field	Netlib::GameSearch	0x9c	int	field_9c	incremented in one method
+field	Netlib::GameSearch	0xa8	bool	field_a8	zeroed in ctor
+field	Netlib::GameSearch	0xa9	bool	field_a9	zeroed in vf04; returned by vf06
+field	Netlib::GameSearch	0xac	bool	field_ac	nonzero triggers cleanup call in vf04
+field	Netlib::GameSearch	0xcc	void*	field_cc	freed through vtable +0x10 in vf04 when nonzero
+field	Netlib::GameSearch	0xd4	uint	field_d4	first argument of a call that also takes the ushorts at 0xd8 and 0xda
+field	Netlib::GameSearch	0xd8	ushort	field_d8	passed to the call with 0xd4
+field	Netlib::GameSearch	0xda	ushort	field_da	passed to the call with 0xd4
+
+struct	Netlib::CMessageBasedQosManager	0x36e1	Netlib::CQosManagerBase	base CQosManagerBase has no spec; size guessed 0x08 (ctor: vftable at 0x00, first own init is the KeyPair at 0x08); size is a minimum (last field 0x36e0)
+field	Netlib::CMessageBasedQosManager	0x08	byte[0xd8]	field_08	KeyPair subobject: Netlib::KeyPair::ctor_dtor called on this+8; 0xd8 is the minimum from its ctor writes (last at +0xd0); vf03 also reads +8 as an int (unresolved)
+field	Netlib::CMessageBasedQosManager	0x36c0	byte[0xc]	field_36c0	list sentinel area: ctor stores pointer to +0x36cc at +0x36c4 and zero at +0x36c8
+field	Netlib::CMessageBasedQosManager	0x36cc	void*	field_36cc	list sentinel node (address this+0x36cc used as a link)
+field	Netlib::CMessageBasedQosManager	0x36d0	int	field_36d0	zeroed in ctor
+field	Netlib::CMessageBasedQosManager	0x36d4	void*	field_36d4	list link: set to this+0x36c0 in ctor
+field	Netlib::CMessageBasedQosManager	0x36d8	int	field_36d8	returned by vf04
+field	Netlib::CMessageBasedQosManager	0x36dc	void*	field_36dc	object pointer: zeroed in ctor and vf03; vfunc calls on it; nonzero tested in vf0D
+field	Netlib::CMessageBasedQosManager	0x36e0	bool	field_36e0	zeroed in ctor
+
+struct	Netlib::CQosManager	0x2739	Netlib::CQosManagerBase	base CQosManagerBase has no spec; size guessed 0x08 (vftable at 0x00; int at 0x04 used as a counter in 3 methods); size is a minimum (last field 0x2738)
+field	Netlib::CQosManager	0x198	byte[0x2580]	records	array of 100 records of 0x60 bytes each (destroyed via _eh_vector_destructor_iterator_(+0x198, 0x60, 100))
+field	Netlib::CQosManager	0x2718	byte[4]	field_2718	list sentinel node (address only, used as a link at +0x272c)
+field	Netlib::CQosManager	0x271c	void*	field_271c	list head: set to this+0x2724 in ctor
+field	Netlib::CQosManager	0x2720	uint	field_2720	zeroed in ctor
+field	Netlib::CQosManager	0x2724	byte[4]	field_2724	list sentinel node (address only, used as a link at +0x271c)
+field	Netlib::CQosManager	0x2728	uint	field_2728	zeroed in ctor
+field	Netlib::CQosManager	0x272c	void*	field_272c	list tail: set to this+0x2718 in ctor
+field	Netlib::CQosManager	0x2730	uint	field_2730	zeroed in ctor; returned by vf04
+field	Netlib::CQosManager	0x2738	bool	field_2738	set to 0 in ctor when the global is unset; tested with +0x2730 in methods
+
+struct	ShadowrunConsole	0x04	Netlib::Console	base Netlib::Console at 0x00 (size 0x04); no own fields seen; ctor stores own vftable over the base slot at 0x00

@@ -27,7 +27,12 @@ def load(src):
 def usage(lines):
     # __thiscall methods (after tools/ApplyStructs.java -thiscallAll) use `this`; with a placeholder class struct
     # Ghidra does byte arithmetic on it (`*(int *)(this + 0x1c)`), so treat it like `int in_ECX`.
-    if any(re.search(r'\*this\b', l) for l in lines[:2]) and not any('in_ECX;' in l for l in lines[:40]):
+    # the signature can wrap over several lines (long parameter lists): look at everything before the opening brace
+    head = []
+    for l in lines[:12]:
+        if l.startswith('{'): break
+        head.append(l)
+    if any(re.search(r'\*this\b', l) for l in head) and not any('in_ECX;' in l for l in lines[:40]):
         lines = [re.sub(r'\bthis\b', 'in_ECX', l) for l in lines]
         lines.insert(1, '  int in_ECX;')
     decl = ' '.join(l for l in lines[:40] if 'in_ECX;' in l)
@@ -37,13 +42,15 @@ def usage(lines):
     byte_based = re.search(r'\bint in_ECX;', decl) is not None
     out = []
     for l in lines:
-        for m in re.finditer(r'\*\((\w+) \*\)\((\(int\))?in_ECX \+ (0x[0-9a-f]+|\d+)\)', l):
+        for m in re.finditer(r'\*\((\w+) \*+\)\((\(int\))?in_ECX \+ (0x[0-9a-f]+|\d+)\)', l):
             # pointer arithmetic is scaled by the element size unless in_ECX is an int or cast to (int)
             scale = 1 if (byte_based or m.group(2)) else elem
             out.append((int(m.group(3), 0) * scale, SIZES.get(m.group(1), 4), l.strip()))
+        # in_ECX[n]: element-sized when in_ECX is a typed pointer, a single byte when `this` is a byte-based class pointer
+        for m in re.finditer(r'in_ECX\[(0x[0-9a-f]+|\d+)\]', l):
+            sz = 1 if byte_based else elem
+            out.append((int(m.group(1), 0) * sz, sz, l.strip()))
         if not byte_based:
-            for m in re.finditer(r'in_ECX\[(0x[0-9a-f]+|\d+)\]', l):
-                out.append((int(m.group(1), 0) * elem, elem, l.strip()))
             if re.search(r'\*in_ECX\b(?! =\s*vftable)', l) and 'in_ECX;' not in l:
                 out.append((0, elem, l.strip()))
     return out

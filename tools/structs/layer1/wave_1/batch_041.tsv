@@ -1,0 +1,71 @@
+# wave 1 batch 041 (layer1): 10 classes, all derive from sr::StateOfTheWorldChange (SPEC size 0x10, base at 0x0).
+# Only offsets >= 0x10 are listed. Offsets 0x0c/0x0e that the ctors write (ushort ids, vector pointer) fall inside the base range and are not listed.
+# Sizes are minimums (largest proven offset + access size) unless marked exact.
+struct	sr::BipedResurrectionChange	0x20	sr::StateOfTheWorldChange	size is a minimum (largest offset 0x1c); base 0x0c vector is the base's own field
+field	sr::BipedResurrectionChange	0x10	int	field_10	element count of the base vector at 0x0c (ctor copies it from param)
+field	sr::BipedResurrectionChange	0x14	ushort	field_14	copied from param_2+4 in ctor
+field	sr::BipedResurrectionChange	0x18	int	field_18	read in 3 methods
+field	sr::BipedResurrectionChange	0x1c	int	field_1c	read in 3 methods
+
+struct	sr::BipedSlaveChange	0x20	sr::StateOfTheWorldChange	size is a minimum (largest offset 0x1c); ctor writes ushort ids at 0x0c/0x0e (base range, not listed)
+field	sr::BipedSlaveChange	0x10	int	field_10	0 if param_3 < 9, else 1 (ctor)
+field	sr::BipedSlaveChange	0x14	uint	field_14	(param_5 == 0) in ctor
+field	sr::BipedSlaveChange	0x18	uint	field_18	param_3 when param_3 < 9 (ctor)
+field	sr::BipedSlaveChange	0x1c	uint	field_1c	param_3 when param_3 >= 9 (ctor)
+
+struct	sr::BipedWeaponChange	0x1c	sr::StateOfTheWorldChange	size is a minimum (largest offset 0x18); ctor writes ushort ids at 0x0c/0x0e (base range, not listed)
+field	sr::BipedWeaponChange	0x10	byte	field_10	param_4 in the 4-arg ctor, unset in the 2-arg ctor
+field	sr::BipedWeaponChange	0x11	byte	field_11	1 in the 4-arg ctor, 0 in the 2-arg ctor
+field	sr::BipedWeaponChange	0x14	uint	field_14	return of Handle_QueryOrdinal in ctor
+field	sr::BipedWeaponChange	0x18	uint	field_18	return of Wrap_GetOrdinal5020Value in ctor
+
+struct	sr::EntityAddedChange	0x3a	sr::StateOfTheWorldChange	size is a minimum (largest offset 0x38 ushort); ctor copies entity data (0xb4..0xbc, quaternion from matrix at 0x90); 0x0c is base range
+field	sr::EntityAddedChange	0x10	float	field_10	copied from entity +0xb8 (dword copy)
+field	sr::EntityAddedChange	0x14	float	field_14	copied from entity +0xbc (dword copy)
+field	sr::EntityAddedChange	0x20	float	field_20	quaternion component from Matrix3x3_ToQuaternion
+field	sr::EntityAddedChange	0x24	float	field_24	quaternion component from Matrix3x3_ToQuaternion
+field	sr::EntityAddedChange	0x28	float	field_28	quaternion component from Matrix3x3_ToQuaternion
+field	sr::EntityAddedChange	0x2c	float	field_2c	quaternion component from Matrix3x3_ToQuaternion
+field	sr::EntityAddedChange	0x30	uint	field_30	zeroed in ctor, then param_2+0x20 (encode/apply reads it)
+field	sr::EntityAddedChange	0x34	uint	field_34	zeroed in ctor, then param_2+0x24
+field	sr::EntityAddedChange	0x38	ushort	field_38	entity id from param_2+4 (logged as %d)
+
+struct	sr::EntityAlignmentChange	0x14	sr::StateOfTheWorldChange	size is a minimum; ctor writes ushort entity id at 0x0c (base range, not listed)
+field	sr::EntityAlignmentChange	0x10	uint	field_10	param_3 from ctor (alignment value applied in vf04)
+
+struct	sr::EntityRemovedChange	0x10	sr::StateOfTheWorldChange	no own fields past base; ctor writes ushort entity id at 0x0c (base range, not listed)
+
+struct	sr::MinionSealChange	0x20	sr::StateOfTheWorldChange	size is a minimum (largest offset 0x1c); ctor writes ushort ids at 0x0c/0x0e (base range, not listed)
+field	sr::MinionSealChange	0x10	ushort	field_10	copied from param_3+4 in ctor (logged %d)
+field	sr::MinionSealChange	0x14	uint	field_14	copied from param_5[0] in ctor
+field	sr::MinionSealChange	0x18	uint	field_18	copied from param_5[1] in ctor
+field	sr::MinionSealChange	0x1c	uint	field_1c	copied from param_5[2] in ctor
+
+struct	sr::ObjectGroupIDChange	0x14	sr::StateOfTheWorldChange	size is a minimum; ctor writes ushort id at 0x0c (base range, not listed)
+field	sr::ObjectGroupIDChange	0x10	uint	field_10	param_3 from ctor (group id, logged in Apply)
+
+struct	sr::PlayerAbandonedChange	0x60	sr::StateOfTheWorldChange	size is a minimum; ctor (named Adept::PlayerIdentifier::ctor_dtor at 0x00948dd0, stores this vftable) writes 0x10 object with vftable, 0x58/0x5c; vf02 reads U64 at 0x10
+field	sr::PlayerAbandonedChange	0x10	void*	field_10	embedded object, vftable stored at +0 in ctor (Adept::PlayerIdentifier vftable)
+field	sr::PlayerAbandonedChange	0x14	byte	field_14	zeroed in ctor; name string at this+0x14 (logged as %s)
+field	sr::PlayerAbandonedChange	0x58	uint	field_58	zeroed in ctor (identifier low dword)
+field	sr::PlayerAbandonedChange	0x5c	uint	field_5c	0x80000000 in ctor (identifier high dword, sentinel)
+
+struct	sr::PlayerAddedChange	0x168	sr::StateOfTheWorldChange	size is a minimum (largest offset 0x164); embedded objects at 0x10, 0x60, 0xb0; memset 0x40 bytes at 0x11e
+field	sr::PlayerAddedChange	0x10	void*	field_10	embedded object, vftable Adept::PlayerIdentifier stored in ctor
+field	sr::PlayerAddedChange	0x14	byte	field_14	zeroed in ctor; name string at this+0x14
+field	sr::PlayerAddedChange	0x58	uint	field_58	zeroed in ctor
+field	sr::PlayerAddedChange	0x5c	uint	field_5c	0x80000000 in ctor (sentinel)
+field	sr::PlayerAddedChange	0x60	void*	field_60	embedded object, vftable stored in ctor
+field	sr::PlayerAddedChange	0xa8	uint	field_a8	zeroed in ctor
+field	sr::PlayerAddedChange	0xac	uint	field_ac	0x80000000 in ctor (sentinel)
+field	sr::PlayerAddedChange	0xb0	void*	field_b0	embedded DyconetConnectionIdentifier, vftable stored in ctor
+field	sr::PlayerAddedChange	0xb4	byte	field_b4	zeroed in ctor
+field	sr::PlayerAddedChange	0xf8	uint	field_f8	zeroed in ctor
+field	sr::PlayerAddedChange	0xfc	uint	field_fc	0x80000000 in ctor (sentinel)
+field	sr::PlayerAddedChange	0x100	uint	field_100	4 in ctor; read in vf04
+field	sr::PlayerAddedChange	0x108	byte	field_108	0 in ctor, set to 1 at end of a ctor; tested in vf04
+field	sr::PlayerAddedChange	0x109	byte	field_109	flag tested in vf04
+field	sr::PlayerAddedChange	0x10d	byte	field_10d	global-flag companion (vf04)
+field	sr::PlayerAddedChange	0x11e	byte[0x40]	field_11e	memset to 0 in ctor
+field	sr::PlayerAddedChange	0x160	uint	field_160	zeroed in ctor, then copied from param+0x152*4 in ctor
+field	sr::PlayerAddedChange	0x164	uint	field_164	zeroed in ctor, then copied from param+0x153*4 in ctor

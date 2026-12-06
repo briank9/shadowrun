@@ -1,0 +1,63 @@
+# Struct spec, layer 1, wave 1 batch 002. Evidence: field_usage.py plus ctor/vf00 bodies in src/.
+# OrderForm base spec (0x54) defines 0x20-0x2c as matrix floats; OrderFormMeleeDamage ctor writes 0x18/0x20/0x24/0x28/0x2c, so its own fields are inside the base range and are not listed (conflict, see comment on that struct).
+struct	sr::ObjectManager	0x1c4	Adept::EntityManager	base size 0x13c from EntityManager spec (phantom); size is a minimum (CRITICAL_SECTION at 0x1ac, 0x18 bytes Win32)
+field	sr::ObjectManager	0x13c	uint	field_13c	stored from call result in ctor
+field	sr::ObjectManager	0x140	uint	field_140	zeroed in ctor
+field	sr::ObjectManager	0x144	int	index_144	-1 in ctor (unset index)
+field	sr::ObjectManager	0x14c	uint	field_14c	stored from call result in ctor
+field	sr::ObjectManager	0x150	uint	field_150	zeroed in ctor
+field	sr::ObjectManager	0x154	int	index_154	-1 in ctor (unset index)
+field	sr::ObjectManager	0x158	uint	field_158	zeroed in ctor; a method copies param_2+4 into it
+field	sr::ObjectManager	0x160	void*	vec_begin	vector of pointers; each element freed in dtor (Node_UnlinkAndDelete / Mem_FreeOrRelease)
+field	sr::ObjectManager	0x164	void*	vec_end	vector end (dtor loop removes 4 bytes per element)
+field	sr::ObjectManager	0x168	void*	vec_capacity	zeroed in ctor and dtor
+field	sr::ObjectManager	0x16c	int	index_16c	-1 in ctor
+field	sr::ObjectManager	0x170	byte	byte_170	zeroed in ctor
+field	sr::ObjectManager	0x178	uint[2]	field_178	8 bytes zeroed in ctor
+field	sr::ObjectManager	0x184	void*	list_sentinel	allocated in ctor, freed in dtor; circular list head (a method links *(sentinel+4))
+field	sr::ObjectManager	0x188	uint	field_188	zeroed in ctor
+field	sr::ObjectManager	0x190	uint	field_190	stored from call result in ctor
+field	sr::ObjectManager	0x194	uint	field_194	zeroed in ctor
+field	sr::ObjectManager	0x198	int	index_198	-1 in ctor
+field	sr::ObjectManager	0x19c	void*	field_19c	destroyed and freed in dtor (Obj_DestroyAndFreeMember8)
+field	sr::ObjectManager	0x1a4	void*	field_1a4	allocated in ctor, freed in dtor
+field	sr::ObjectManager	0x1a8	uint	field_1a8	zeroed in ctor
+field	sr::ObjectManager	0x1ac	byte[0x18]	cs_1ac	CRITICAL_SECTION (InitializeCriticalSection in ctor, DeleteCriticalSection in dtor)
+
+struct	gaia::CSoundArea	0x10	Adept::ISoundArea	base ISoundArea 0x04 (vftable only); size is a minimum
+field	gaia::CSoundArea	0x04	uint	field_04	ctor param_2 stored
+field	gaia::CSoundArea	0x08	void*	entries_08	array of 4-byte entries, allocated in ctor and freed in dtor; indexed by param
+field	gaia::CSoundArea	0x0c	int	entry_count_0c	2 after ctor allocation; compared with 2 and 3 in methods
+
+struct	PCNetwork::PCNetworkManager	0xe8	Adept::Network	base Network 0x05; size is a minimum
+field	PCNetwork::PCNetworkManager	0xe0	uint	field_e0	zeroed in ctor
+field	PCNetwork::PCNetworkManager	0xe4	void*	buf_e4	refcounted buffer (refcount at -4, InterlockedDecrement in dtor, freed at 0)
+
+struct	Adept::OrderFormWithPlacement	0x54	Adept::OrderForm	no own fields found; only vf00 (vftable override in ctor)
+
+struct	sr::OrderFormMeleeDamage	0x54	Adept::OrderForm	no own fields listed: ctor writes 0x18, 0x20, 0x24, 0x28 (byte), 0x2c inside the OrderForm range, which the OrderForm spec calls matrix/param fields; conflict not resolved here
+
+struct	sr::srPortal	0x164	Adept::Portal	base Portal 0x130 (phantom); size is a minimum (last field 0x160)
+field	sr::srPortal	0x130	uint	field_130	zeroed in ctor
+field	sr::srPortal	0x138	uint	field_138	stored from call result in ctor (record start, stride 0x10)
+field	sr::srPortal	0x13c	uint	field_13c	zeroed in ctor
+field	sr::srPortal	0x140	int	index_140	-1 in ctor
+field	sr::srPortal	0x148	uint	field_148	stored from call result in ctor (record start)
+field	sr::srPortal	0x14c	uint	field_14c	zeroed in ctor
+field	sr::srPortal	0x150	int	index_150	-1 in ctor
+field	sr::srPortal	0x158	uint	field_158	stored from call result in ctor (record start)
+field	sr::srPortal	0x15c	uint	field_15c	zeroed in ctor
+field	sr::srPortal	0x160	int	index_160	-1 in ctor
+
+struct	Adept::ReceiverDataMessageOf<Adept::AIInterface*>	0x14	Adept::ReceiverMessage	exact size: vf00 allocates 0x14 and copies this+4, +8, +c and the payload at +0x10
+field	Adept::ReceiverDataMessageOf<Adept::AIInterface*>	0x10	void*	field_10	AIInterface* payload, copied by vf00
+
+struct	Adept::ReceiverDataMessageOf<Adept::AnimMessageData>	0x20	Adept::ReceiverMessage	exact size: vf00 allocates 0x20; payload is two 8-byte copies at +0x10 and +0x18
+field	Adept::ReceiverDataMessageOf<Adept::AnimMessageData>	0x10	byte[0x10]	payload_10	AnimMessageData payload (2 x 8 bytes), copied by vf00
+
+struct	Adept::ReceiverDataMessageOf<Adept::DangerZoneMessageData>	0x30	Adept::ReceiverMessage	exact size: vf00 allocates 0x30; payload is four 8-byte copies at +0x10..+0x2f (ctor copies from param_5)
+field	Adept::ReceiverDataMessageOf<Adept::DangerZoneMessageData>	0x10	byte[0x20]	payload_10	DangerZoneMessageData payload (4 x 8 bytes), set in ctor, copied by vf00
+
+struct	Adept::ReceiverDataMessageOf<Adept::TookDamageMessageData>	0x18	Adept::ReceiverMessage	exact size: vf00 allocates 0x18; payload is two dwords at +0x10 and +0x14
+field	Adept::ReceiverDataMessageOf<Adept::TookDamageMessageData>	0x10	uint	field_10	TookDamageMessageData payload, copied by vf00
+field	Adept::ReceiverDataMessageOf<Adept::TookDamageMessageData>	0x14	uint	field_14	TookDamageMessageData payload, copied by vf00

@@ -1,0 +1,174 @@
+# Struct spec read by tools/ApplyStructs.java. Lines (tab-separated):
+#   struct   <Class::Path>  <size hex>  <base Class::Path or ->  <comment>
+#   field    <Class::Path>  <offset hex> <type>  <name>  <comment>
+#   method   <address>      <new name (in the same class)>  <comment>
+# Layer 1 (layout only). Base Connect::Node (0x00-0x0b, SPEC size 0x0c) occupies offset 0 for all classes here.
+struct	gaia::UserConstants	0x78	Connect::Node	constant table; base SPEC size 0x0c from wave_0p/batch_003; ctor sets DAT_01279dc0 = this; size is a minimum (last field 0x74)
+field	gaia::UserConstants	0x0c	float	field_0c	ctor 10.0
+field	gaia::UserConstants	0x10	float	field_10	ctor 25.0
+field	gaia::UserConstants	0x14	float	field_14	ctor 50.0
+field	gaia::UserConstants	0x18	float	field_18	ctor 100.0
+field	gaia::UserConstants	0x1c	float	field_1c	ctor 25.0
+field	gaia::UserConstants	0x20	float	field_20	ctor 100.0
+field	gaia::UserConstants	0x24	float	field_24	ctor 500.0
+field	gaia::UserConstants	0x28	uint	field_28	zeroed in ctor and in one method (type unknown)
+field	gaia::UserConstants	0x2c	uint	field_2c	zeroed in ctor and in one method (type unknown)
+field	gaia::UserConstants	0x30	uint	field_30	zeroed in ctor and in one method (type unknown)
+field	gaia::UserConstants	0x34	uint	field_34	zeroed in ctor and in one method (type unknown)
+field	gaia::UserConstants	0x38	uint	field_38	zeroed in ctor and in one method (type unknown)
+field	gaia::UserConstants	0x3c	uint	field_3c	zeroed in ctor and in one method (type unknown)
+field	gaia::UserConstants	0x40	uint	field_40	zeroed in ctor and in one method (type unknown)
+field	gaia::UserConstants	0x44	uint	field_44	zeroed in ctor and in one method (type unknown)
+field	gaia::UserConstants	0x48	uint	field_48	zeroed in ctor and in one method (type unknown)
+field	gaia::UserConstants	0x4c	uint	field_4c	zeroed in ctor and in one method (type unknown)
+field	gaia::UserConstants	0x50	uint	field_50	zeroed in ctor and in one method (type unknown)
+field	gaia::UserConstants	0x54	uint	field_54	zeroed in ctor and in one method (type unknown)
+field	gaia::UserConstants	0x58	float	field_58	ctor 1.0
+field	gaia::UserConstants	0x5c	float	field_5c	ctor 800.0
+field	gaia::UserConstants	0x60	float	field_60	ctor 200.0
+field	gaia::UserConstants	0x64	float	field_64	ctor 50.0
+field	gaia::UserConstants	0x68	float	field_68	ctor 12.0
+field	gaia::UserConstants	0x6c	float	field_6c	ctor 3.0
+field	gaia::UserConstants	0x70	void*	field_70	array of Handle entries (uint), count at 0x74; released in dtor through g_HandleTable vfunc +0x1c
+field	gaia::UserConstants	0x74	int	count_74	entry count for array at 0x70 (zeroed in ctor)
+
+struct	gaia::botNameTable	0x40	Connect::Node	name table; base SPEC size 0x0c from wave_0p/batch_003; size is a minimum (last field 0x3c)
+field	gaia::botNameTable	0x0c	void*	field_0c	zeroed in ctor; freed in dtor
+field	gaia::botNameTable	0x10	int	field_10	zeroed in ctor; compared with 0xb in vf01
+field	gaia::botNameTable	0x14	void*	vec_14	zeroed in ctor; eh vector of 4-byte elements (count at -4); destroyed in dtor
+field	gaia::botNameTable	0x18	int	field_18	zeroed in ctor; read in vf01
+field	gaia::botNameTable	0x1c	int	field_1c	zeroed in ctor
+field	gaia::botNameTable	0x24	void*	field_24	zeroed in ctor; freed in dtor
+field	gaia::botNameTable	0x28	int	field_28	zeroed in ctor and in one method
+field	gaia::botNameTable	0x2c	int	field_2c	zeroed in ctor and in one method
+field	gaia::botNameTable	0x34	void*	refArray_34	zeroed in ctor; released with ReleaseRefArrayRange (count at 0x38) and freed in dtor
+field	gaia::botNameTable	0x38	int	count_38	count for array at 0x34
+field	gaia::botNameTable	0x3c	int	field_3c	zeroed in ctor and in one method
+
+struct	gaia::gaiaMapProperties	0x64	Connect::Node	map properties; base SPEC size 0x0c from wave_0p/batch_003; exact size unknown, size is a minimum (last field 0x60); no methods show field use
+field	gaia::gaiaMapProperties	0x0c	uint	field_0c	zeroed in ctor
+field	gaia::gaiaMapProperties	0x10	uint	field_10	zeroed in ctor
+field	gaia::gaiaMapProperties	0x14	uint	field_14	zeroed in ctor
+field	gaia::gaiaMapProperties	0x18	uint	field_18	zeroed in ctor
+field	gaia::gaiaMapProperties	0x1c	uint	field_1c	zeroed in ctor
+field	gaia::gaiaMapProperties	0x20	uint	field_20	zeroed in ctor
+field	gaia::gaiaMapProperties	0x24	uint	field_24	zeroed in ctor
+field	gaia::gaiaMapProperties	0x28	uint	field_28	zeroed in ctor
+field	gaia::gaiaMapProperties	0x2c	uint	field_2c	zeroed in ctor
+field	gaia::gaiaMapProperties	0x30	uint	field_30	zeroed in ctor
+field	gaia::gaiaMapProperties	0x34	float	field_34	ctor 12.0
+field	gaia::gaiaMapProperties	0x38	float	field_38	ctor 0.1
+field	gaia::gaiaMapProperties	0x3c	float	field_3c	ctor 10.0
+field	gaia::gaiaMapProperties	0x40	float	field_40	ctor 3.0
+field	gaia::gaiaMapProperties	0x44	float	field_44	ctor 2.0
+field	gaia::gaiaMapProperties	0x48	float	field_48	ctor 12.0
+field	gaia::gaiaMapProperties	0x4c	float	field_4c	ctor 1.2
+field	gaia::gaiaMapProperties	0x50	float	field_50	ctor 10.0
+field	gaia::gaiaMapProperties	0x54	float	field_54	ctor 64.0
+field	gaia::gaiaMapProperties	0x58	float	field_58	ctor 6.5
+field	gaia::gaiaMapProperties	0x5c	float	field_5c	ctor: a global constant divided by 10.0
+field	gaia::gaiaMapProperties	0x60	float	field_60	ctor 7.0
+
+struct	sr::AIControlsManager	0x18	Connect::Node	AI controls; base SPEC size 0x0c from wave_0p/batch_003; three object pointers each released through vfunc +0x10 in dtor; size is a minimum
+field	sr::AIControlsManager	0x0c	void*	field_0c	object with vfunc +0x10, called in dtor
+field	sr::AIControlsManager	0x10	void*	field_10	object with vfunc +0x10, called in dtor
+field	sr::AIControlsManager	0x14	void*	field_14	object with vfunc +0x10, called in dtor
+
+struct	sr::Achievements	0x78	Connect::Node	achievement tunables; base SPEC size 0x0c from wave_0p/batch_003; ctor zeroes 0x0c-0x6f then sets 16-bit values; size is a minimum (last field 0x74)
+field	sr::Achievements	0x0c	short	field_0c	ctor 1
+field	sr::Achievements	0x0e	short	field_0e	ctor 1
+field	sr::Achievements	0x10	short	field_10	ctor 1
+field	sr::Achievements	0x12	short	field_12	ctor 1
+field	sr::Achievements	0x14	short	field_14	ctor 11
+field	sr::Achievements	0x16	short	field_16	ctor 1
+field	sr::Achievements	0x18	short	field_18	ctor 10
+field	sr::Achievements	0x1a	short	field_1a	ctor 1
+field	sr::Achievements	0x1c	short	field_1c	ctor 100
+field	sr::Achievements	0x1e	short	field_1e	ctor 50
+field	sr::Achievements	0x20	short	field_20	ctor 100
+field	sr::Achievements	0x22	short	field_22	ctor 1
+field	sr::Achievements	0x24	short	field_24	ctor 10
+field	sr::Achievements	0x26	short	field_26	ctor 10
+field	sr::Achievements	0x28	short	field_28	ctor 6
+field	sr::Achievements	0x2a	short	field_2a	ctor 1
+field	sr::Achievements	0x2c	short	field_2c	ctor 100
+field	sr::Achievements	0x2e	short	field_2e	ctor 100
+field	sr::Achievements	0x30	short	field_30	ctor 100
+field	sr::Achievements	0x32	short	field_32	ctor 100
+field	sr::Achievements	0x34	short	field_34	ctor 100
+field	sr::Achievements	0x36	short	field_36	ctor 100
+field	sr::Achievements	0x38	short	field_38	ctor 100
+field	sr::Achievements	0x3a	short	field_3a	ctor 100
+field	sr::Achievements	0x3c	short	field_3c	ctor 50
+field	sr::Achievements	0x3e	short	field_3e	ctor 100
+field	sr::Achievements	0x40	short	field_40	ctor 1
+field	sr::Achievements	0x42	short	field_42	ctor 100
+field	sr::Achievements	0x44	short	field_44	ctor 100
+field	sr::Achievements	0x46	short	field_46	ctor 100
+field	sr::Achievements	0x48	short	field_48	ctor 100
+field	sr::Achievements	0x4a	short	field_4a	ctor 100
+field	sr::Achievements	0x4c	short	field_4c	ctor 100
+field	sr::Achievements	0x4e	short	field_4e	ctor 100
+field	sr::Achievements	0x50	short	field_50	ctor 100
+field	sr::Achievements	0x52	short	field_52	ctor 100
+field	sr::Achievements	0x54	short	field_54	ctor 100
+field	sr::Achievements	0x56	short	field_56	ctor 100
+field	sr::Achievements	0x58	short	field_58	ctor 100
+field	sr::Achievements	0x5a	short	field_5a	ctor 100
+field	sr::Achievements	0x5c	short	field_5c	ctor 1
+field	sr::Achievements	0x5e	short	field_5e	ctor 1
+field	sr::Achievements	0x60	short	field_60	ctor 1
+field	sr::Achievements	0x62	short	field_62	ctor 1
+field	sr::Achievements	0x64	short	field_64	ctor 1
+field	sr::Achievements	0x66	short	field_66	ctor 5
+field	sr::Achievements	0x68	short	field_68	ctor 1
+field	sr::Achievements	0x6a	short	field_6a	ctor 1
+field	sr::Achievements	0x6c	short	field_6c	ctor 1
+field	sr::Achievements	0x6e	short	field_6e	ctor 1
+field	sr::Achievements	0x70	uint	field_70	used in one method only (decompile shows stack/BP values; check)
+field	sr::Achievements	0x74	uint	field_74	used in one method only (decompile shows stack/BP values; check)
+
+struct	sr::BipedFacialExpression	0x1c	Connect::Node	pointer vector; base SPEC size 0x0c from wave_0p/batch_003; vector-style begin/end/capacity; elements are object pointers freed in dtor
+field	sr::BipedFacialExpression	0x10	void*	vec_begin	std::vector-style begin; elements freed in dtor
+field	sr::BipedFacialExpression	0x14	void*	vec_end	std::vector-style end; zeroed in ctor/dtor
+field	sr::BipedFacialExpression	0x18	void*	vec_capacity	std::vector-style capacity end; zeroed in ctor/dtor
+
+struct	sr::BipedRecord	0x14	Connect::Node	biped record; base SPEC size 0x0c from wave_0p/batch_003; size is a minimum (last field 0x10)
+field	sr::BipedRecord	0x0c	void*	field_0c	freed in dtor and in other methods
+field	sr::BipedRecord	0x10	int	field_10	compared against a return-address-like value in one method (decompile artifact possible)
+
+struct	sr::CameraManager	0x1c4	Connect::Node	camera manager; base SPEC size 0x0c from wave_0p/batch_003; size is a minimum (last field 0x1c0)
+field	sr::CameraManager	0xd8	void*	field_d8	object with vfunc +0x10, called in dtor
+field	sr::CameraManager	0xf8	void*	field_f8	refcounted buffer (count at -4), InterlockedDecrement in dtor
+field	sr::CameraManager	0x130	void*	field_130	object with vfunc +0x1c, called in dtor
+field	sr::CameraManager	0x150	void*	field_150	owned object released with ReleaseOwnedPtr8 in dtor
+field	sr::CameraManager	0x1c0	void*	field_1c0	refcounted buffer (count at -4), InterlockedDecrement in dtor
+
+struct	sr::CameraPath	0x3c	Connect::Node	camera path; base SPEC size 0x0c from wave_0p/batch_003; size is a minimum (last field 0x38)
+field	sr::CameraPath	0x18	void*	field_18	freed in dtor
+field	sr::CameraPath	0x1c	void*	field_1c	array freed in dtor via Dtor_ClearObjectArrays
+field	sr::CameraPath	0x28	void*	field_28	eh vector of 0x18-byte records (count at -4); destroyed in dtor
+field	sr::CameraPath	0x38	void*	field_38	freed in dtor
+
+struct	sr::ControllerProfile	0x6c	Connect::Node	controller profile; base SPEC size 0x0c from wave_0p/batch_003; size is a minimum (last field 0x68)
+field	sr::ControllerProfile	0x0c	int	field_0c	zeroed in ctor; set from a parameter in one method
+field	sr::ControllerProfile	0x10	void*	field_10	array of object pointers (each freed), array freed in dtor
+field	sr::ControllerProfile	0x14	int	field_14	count for array at 0x10
+field	sr::ControllerProfile	0x18	float	field_18	zeroed in ctor
+field	sr::ControllerProfile	0x1c	float	field_1c	zeroed in ctor
+field	sr::ControllerProfile	0x20	uint	field_20	passed with 0x24 to Gate_CheckAndForwardQuery
+field	sr::ControllerProfile	0x24	uint	field_24	passed with 0x20 to Gate_CheckAndForwardQuery
+field	sr::ControllerProfile	0x28	float	field_28	compared with 0x30 and copied in one method
+field	sr::ControllerProfile	0x2c	float	field_2c	compared with 0x34 and copied in one method
+field	sr::ControllerProfile	0x30	float	field_30	compared with 0x28 and copied in one method
+field	sr::ControllerProfile	0x34	float	field_34	compared with 0x2c and copied in one method
+field	sr::ControllerProfile	0x38	uint	field_38	zeroed in ctor; passed to a vfunc of a global object
+field	sr::ControllerProfile	0x40	byte	byte_40	flag, zeroed in ctor and tested in one method
+field	sr::ControllerProfile	0x44	float	field_44	ctor 1.15; compared with 0.15 in one method
+field	sr::ControllerProfile	0x4c	void*	field_4c	freed in dtor
+field	sr::ControllerProfile	0x50	uint	field_50	zeroed in ctor and dtor
+field	sr::ControllerProfile	0x54	uint	field_54	zeroed in ctor and dtor
+field	sr::ControllerProfile	0x58	void*	field_58	freed in dtor
+field	sr::ControllerProfile	0x5c	uint	field_5c	zeroed in ctor
+field	sr::ControllerProfile	0x64	void*	field_64	array of 8-byte records {key at +0, value at +4}; freed in dtor
+field	sr::ControllerProfile	0x68	int	field_68	count for array at 0x64

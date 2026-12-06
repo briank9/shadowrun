@@ -1,0 +1,350 @@
+# wave 1 batch 032: 10 classes. Layout from ctor/dtor and method use (field_usage.py). Offsets below the base size are not listed.
+struct	ShadowrunLogger	0x4	Netlib::Logger	no own fields; ctor stores vftable only (base size 0x4)
+struct	ShadowrunMemory	0x208	Netlib::Memory	size is a minimum; ctor zeroes byte at 0x04 and fills 32 records of 0x10 bytes from 0x08
+field	ShadowrunMemory	0x04	byte	field_04	zeroed in ctor
+field	ShadowrunMemory	0x08	byte[0x200]	field_08	32 records of 0x10 bytes (4 dwords each, flag masks 0x7000 and 0x20000000), set in ctor loop
+struct	Netlib::MessengerMessage	0x68	Netlib::Message	size is a minimum (no ctor in index); base size 0x8; fields copied from a second message (param_2) in a method
+field	Netlib::MessengerMessage	0x08	uint	field_08	copied from param_2+0x38
+field	Netlib::MessengerMessage	0x0c	uint	field_0c	copied from param_2+0x3c
+field	Netlib::MessengerMessage	0x10	uint	field_10	copied from param_2+0x40
+field	Netlib::MessengerMessage	0x14	uint	field_14	copied from param_2+0x44
+field	Netlib::MessengerMessage	0x5c	uint	field_5c	copied from param_2+0xec
+field	Netlib::MessengerMessage	0x60	uint	field_60	copied from param_2+0xf0
+field	Netlib::MessengerMessage	0x64	uint	field_64	copied from param_2+0xf4
+struct	Netlib::Conduit	0x97e5	Netlib::Moniker	size is a minimum: MessagePipe at 0x1768 (size 0x807d) ends at 0x97e5; base size 0x50 from ctor/helper
+field	Netlib::Conduit	0x16c	void*	field_16c	passed as %s argument in CON# name format
+field	Netlib::Conduit	0x1768	Netlib::MessagePipe	pipe	embedded; ctor calls MessagePipe::ctor_dtor on this+0x1768
+struct	Netlib::DyconetClient	0x15fc	Netlib::Moniker	size is a minimum (last field 0x15f8); base size 0x50 from helper
+field	Netlib::DyconetClient	0xdc	int	field_dc	used with %d in DC# name format
+field	Netlib::DyconetClient	0x1a0	int	field_1a0	argument in a method
+field	Netlib::DyconetClient	0x1b8	int	field_1b8	time pair with 0x1bc; 0 and -0x80000000 mean unset; 1000 window test
+field	Netlib::DyconetClient	0x1bc	int	field_1bc	time pair with 0x1b8
+field	Netlib::DyconetClient	0x1c0	uint	field_1c0	compared against a float in a method
+field	Netlib::DyconetClient	0x1c8	uint	field_1c8	compared in a loop (count < 0x15)
+field	Netlib::DyconetClient	0x1d0	int	field_1d0	subtracted from a tick value
+field	Netlib::DyconetClient	0x1d4	int	field_1d4	index into table PTR_DAT_010f55d8
+field	Netlib::DyconetClient	0x1d8	int	field_1d8	time pair with 0x1dc
+field	Netlib::DyconetClient	0x1dc	int	field_1dc	time pair with 0x1d8
+field	Netlib::DyconetClient	0x1e0	int	field_1e0	address pair with 0x1e4 (NetAddr_CtorDtor args)
+field	Netlib::DyconetClient	0x1e4	int	field_1e4	address pair with 0x1e0
+field	Netlib::DyconetClient	0x1f0	int	field_1f0	argument in a method
+field	Netlib::DyconetClient	0x1f4	int	field_1f4	argument in a method
+field	Netlib::DyconetClient	0x1f8	int	field_1f8	time pair with 0x1fc
+field	Netlib::DyconetClient	0x1fc	int	field_1fc	time pair with 0x1f8
+field	Netlib::DyconetClient	0x200	float	field_200	compared as float
+field	Netlib::DyconetClient	0xb04	void*	field_b04	pointer to another object (reads +0x4c and +0x174)
+field	Netlib::DyconetClient	0x1148	int	field_1148	read in a method
+field	Netlib::DyconetClient	0x15f4	uint	field_15f4	decremented in a method
+field	Netlib::DyconetClient	0x15f8	uint	field_15f8	counter used with 0x15f4
+struct	Netlib::KeyPair	0x15fc	Netlib::Moniker	size is a minimum (last field 0x15f8); base size 0x50; ctor not identified; fields from method use, unaligned copy reads at 0x46/0x4a/0x54/0x5a/0x62 left out, offsets above 0x100000 ignored
+field	Netlib::KeyPair	0x50	byte[8]	field_50	8-byte value read in methods
+field	Netlib::KeyPair	0x58	uint	field_58	zeroed
+field	Netlib::KeyPair	0x5c	int	field_5c	0x80000000 in ctor
+field	Netlib::KeyPair	0x60	uint	field_60	zeroed
+field	Netlib::KeyPair	0x64	int	field_64	0x80000000 in ctor
+field	Netlib::KeyPair	0x68	uint	field_68	zeroed
+field	Netlib::KeyPair	0x6c	uint	field_6c	zeroed
+field	Netlib::KeyPair	0x70	uint	field_70	zeroed
+field	Netlib::KeyPair	0x74	int	field_74	0x80000000 in ctor
+field	Netlib::KeyPair	0x78	uint	field_78	0x16 in ctor
+field	Netlib::KeyPair	0x7c	uint	field_7c	zeroed
+field	Netlib::KeyPair	0x80	uint	field_80	zeroed
+field	Netlib::KeyPair	0x84	uint	field_84	zeroed
+field	Netlib::KeyPair	0x88	uint	field_88	zeroed
+field	Netlib::KeyPair	0x8c	uint	field_8c	zeroed
+field	Netlib::KeyPair	0x90	uint	field_90	zeroed
+field	Netlib::KeyPair	0x94	uint	field_94	zeroed
+field	Netlib::KeyPair	0x98	int	field_98	incremented in a method
+field	Netlib::KeyPair	0xa8	uint	field_a8	zeroed
+field	Netlib::KeyPair	0xb4	uint	field_b4	base of 0xc4-byte records (index from 0xc8)
+field	Netlib::KeyPair	0xb8	int	field_b8	0x80000000 in ctor
+field	Netlib::KeyPair	0xbc	uint	field_bc	zeroed
+field	Netlib::KeyPair	0xc8	int	field_c8	record counter, incremented
+field	Netlib::KeyPair	0xcc	int	field_cc	0x80000000 in ctor
+field	Netlib::KeyPair	0xd0	uint	field_d0	4 in ctor
+field	Netlib::KeyPair	0xd4	int	field_d4	0x80000000 in ctor
+field	Netlib::KeyPair	0xec	uint	field_ec	set to 1
+field	Netlib::KeyPair	0xf0	uint	field_f0	1 or 3 in ctor
+field	Netlib::KeyPair	0xf4	uint	field_f4	zeroed
+field	Netlib::KeyPair	0xfc	uint	field_fc	zeroed
+field	Netlib::KeyPair	0x108	uint	field_108	zeroed
+field	Netlib::KeyPair	0x10c	int	field_10c	zeroed or 0x80000000
+field	Netlib::KeyPair	0x110	uint	field_110	zeroed
+field	Netlib::KeyPair	0x114	uint	field_114	zeroed
+field	Netlib::KeyPair	0x11c	uint	field_11c	zeroed
+field	Netlib::KeyPair	0x120	uint	field_120	0 or 4 in ctor
+field	Netlib::KeyPair	0x124	int	field_124	0x80000000 in ctor
+field	Netlib::KeyPair	0x128	uint	field_128	zeroed
+field	Netlib::KeyPair	0x12c	int	field_12c	zeroed
+field	Netlib::KeyPair	0x130	uint	field_130	zeroed
+field	Netlib::KeyPair	0x134	uint	field_134	zeroed
+field	Netlib::KeyPair	0x138	uint	field_138	zeroed
+field	Netlib::KeyPair	0x170	ushort	field_170	zeroed
+field	Netlib::KeyPair	0x17c	uint	field_17c	4 in ctor
+field	Netlib::KeyPair	0x180	int	field_180	0x80000000 in ctor
+field	Netlib::KeyPair	0x1a4	uint	field_1a4	4 in ctor
+field	Netlib::KeyPair	0x1a8	int	field_1a8	0x80000000 in ctor
+field	Netlib::KeyPair	0x1b0	byte[8]	field_1b0	zeroed (8 bytes)
+field	Netlib::KeyPair	0x1b8	uint	field_1b8	3 in ctor
+field	Netlib::KeyPair	0x1bc	int	field_1bc	4 or 0x80000000 in ctor
+field	Netlib::KeyPair	0x1c0	int	field_1c0	0x80000000 or 5 in ctor
+field	Netlib::KeyPair	0x1d0	uint	field_1d0	zeroed
+field	Netlib::KeyPair	0x1d4	uint	field_1d4	zeroed
+field	Netlib::KeyPair	0x1d8	uint	field_1d8	zeroed
+field	Netlib::KeyPair	0x1f0	byte[8]	field_1f0	copied from param_2+0x44 (8 bytes)
+field	Netlib::KeyPair	0x1f8	ushort	field_1f8	copied from param_2+0x4c
+field	Netlib::KeyPair	0x1fa	byte[8]	field_1fa	copied from param_2+0x4e (8 bytes)
+field	Netlib::KeyPair	0x202	byte[8]	field_202	copied from param_2+0x56 (8 bytes)
+field	Netlib::KeyPair	0x20a	ushort	field_20a	copied from param_2+0x5e
+field	Netlib::KeyPair	0x248	uint	field_248	zeroed
+field	Netlib::KeyPair	0x24c	uint	field_24c	zeroed
+field	Netlib::KeyPair	0x250	uint	field_250	0 or 5 in ctor
+field	Netlib::KeyPair	0x254	uint	field_254	zeroed
+field	Netlib::KeyPair	0x2d4	uint	field_2d4	4 in ctor
+field	Netlib::KeyPair	0x2d8	int	field_2d8	0x80000000 in ctor
+field	Netlib::KeyPair	0x2dc	uint	field_2dc	3 in ctor
+field	Netlib::KeyPair	0x320	uint	field_320	zeroed
+field	Netlib::KeyPair	0x324	uint	field_324	8 in ctor
+field	Netlib::KeyPair	0x330	uint	field_330	zeroed
+field	Netlib::KeyPair	0x338	uint	field_338	zeroed
+field	Netlib::KeyPair	0x340	byte[8]	field_340	zeroed (8 bytes)
+field	Netlib::KeyPair	0x348	byte[8]	field_348	zeroed (8 bytes)
+field	Netlib::KeyPair	0x350	byte[8]	field_350	zeroed (8 bytes)
+field	Netlib::KeyPair	0x358	byte[8]	field_358	zeroed (8 bytes)
+field	Netlib::KeyPair	0x364	uint	field_364	4 in ctor
+field	Netlib::KeyPair	0x368	int	field_368	0x80000000 in ctor
+field	Netlib::KeyPair	0x36c	uint	field_36c	3 in ctor
+field	Netlib::KeyPair	0x6e8	uint	field_6e8	zeroed
+field	Netlib::KeyPair	0x6ec	int	field_6ec	0x80000000 in ctor
+field	Netlib::KeyPair	0x6f4	ushort	field_6f4	zeroed
+field	Netlib::KeyPair	0x6f6	ushort	field_6f6	zeroed
+field	Netlib::KeyPair	0x6fc	uint	field_6fc	zeroed
+field	Netlib::KeyPair	0x700	uint	field_700	zeroed
+field	Netlib::KeyPair	0x704	int	field_704	0x80000000 in ctor
+field	Netlib::KeyPair	0x710	uint	field_710	zeroed
+field	Netlib::KeyPair	0x714	int	field_714	0x80000000 in ctor
+field	Netlib::KeyPair	0x8c8	uint	field_8c8	zeroed
+field	Netlib::KeyPair	0x8cc	uint	field_8cc	zeroed
+field	Netlib::KeyPair	0x8d0	uint	field_8d0	zeroed
+field	Netlib::KeyPair	0x8d4	uint	field_8d4	zeroed
+field	Netlib::KeyPair	0x8d8	uint	field_8d8	zeroed
+field	Netlib::KeyPair	0x8e0	uint	field_8e0	zeroed
+field	Netlib::KeyPair	0x8e4	uint	field_8e4	zeroed
+field	Netlib::KeyPair	0x8e8	uint	field_8e8	zeroed
+field	Netlib::KeyPair	0x8ec	uint	field_8ec	zeroed
+field	Netlib::KeyPair	0x8f0	uint	field_8f0	zeroed
+field	Netlib::KeyPair	0xbac	uint	field_bac	4 in ctor
+field	Netlib::KeyPair	0xbb0	int	field_bb0	0x80000000 in ctor
+field	Netlib::KeyPair	0xbfc	uint	field_bfc	4 in ctor
+field	Netlib::KeyPair	0xc00	uint	field_c00	zeroed
+field	Netlib::KeyPair	0xc04	int	field_c04	0x80000000 in ctor
+field	Netlib::KeyPair	0xc08	int	field_c08	0x80000000 in ctor
+field	Netlib::KeyPair	0xc54	int	field_c54	0x80000000 in ctor
+field	Netlib::KeyPair	0xca0	uint	field_ca0	zeroed
+field	Netlib::KeyPair	0xca4	int	field_ca4	0x80000000 in ctor
+field	Netlib::KeyPair	0xd5c	uint	field_d5c	4 in ctor
+field	Netlib::KeyPair	0xd60	int	field_d60	0x80000000 in ctor
+field	Netlib::KeyPair	0xdb0	uint	field_db0	zeroed
+field	Netlib::KeyPair	0xdb4	int	field_db4	0x80000000 in ctor
+field	Netlib::KeyPair	0xdfc	int	field_dfc	0x80000000 in ctor
+field	Netlib::KeyPair	0xe08	uint	field_e08	0x16 in ctor
+field	Netlib::KeyPair	0xe10	uint	field_e10	zeroed
+field	Netlib::KeyPair	0xe14	int	field_e14	0x80000000 in ctor
+field	Netlib::KeyPair	0xe18	uint	field_e18	zeroed
+field	Netlib::KeyPair	0xe1c	int	field_e1c	0x80000000 in ctor
+field	Netlib::KeyPair	0xe20	uint	field_e20	zeroed
+field	Netlib::KeyPair	0xe24	int	field_e24	0x80000000 in ctor
+field	Netlib::KeyPair	0xe28	uint	field_e28	zeroed
+field	Netlib::KeyPair	0xe78	int	field_e78	0x80000000 in ctor
+field	Netlib::KeyPair	0xe7c	uint	field_e7c	zeroed
+field	Netlib::KeyPair	0xe80	uint	field_e80	7 in ctor
+field	Netlib::KeyPair	0xe84	uint	field_e84	0x1e in ctor
+field	Netlib::KeyPair	0xe90	uint	field_e90	zeroed
+field	Netlib::KeyPair	0xe94	int	field_e94	0x80000000 in ctor
+field	Netlib::KeyPair	0xeb0	uint	field_eb0	zeroed
+field	Netlib::KeyPair	0xeb4	int	field_eb4	0x80000000 in ctor
+field	Netlib::KeyPair	0xec0	uint	field_ec0	zeroed
+field	Netlib::KeyPair	0xec4	int	field_ec4	0x80000000 in ctor
+field	Netlib::KeyPair	0xec8	uint	field_ec8	zeroed
+field	Netlib::KeyPair	0xecc	int	field_ecc	0x80000000 in ctor
+field	Netlib::KeyPair	0xed0	uint	field_ed0	zeroed
+field	Netlib::KeyPair	0xed4	int	field_ed4	0x80000000 in ctor
+field	Netlib::KeyPair	0xee0	uint	field_ee0	zeroed
+field	Netlib::KeyPair	0xee4	int	field_ee4	0x80000000 in ctor
+field	Netlib::KeyPair	0xee8	uint	field_ee8	zeroed
+field	Netlib::KeyPair	0xeec	int	field_eec	0x80000000 in ctor
+field	Netlib::KeyPair	0xef8	uint	field_ef8	zeroed
+field	Netlib::KeyPair	0xefc	int	field_efc	0x80000000 in ctor
+field	Netlib::KeyPair	0xf58	uint	field_f58	zeroed
+field	Netlib::KeyPair	0xf5c	int	field_f5c	0x80000000 in ctor
+field	Netlib::KeyPair	0xf68	uint	field_f68	zeroed
+field	Netlib::KeyPair	0xf6c	int	field_f6c	0x80000000 in ctor
+field	Netlib::KeyPair	0xf78	uint	field_f78	zeroed
+field	Netlib::KeyPair	0xf7c	int	field_f7c	0x80000000 in ctor
+field	Netlib::KeyPair	0x1148	int	field_1148	read in a method
+field	Netlib::KeyPair	0x15f4	uint	field_15f4	decremented in a method
+field	Netlib::KeyPair	0x15f8	uint	field_15f8	read with 0x15f4
+struct	Netlib::MessagePipe	0x807d	Netlib::Moniker	size is a minimum (byte at 0x807c); base size 0x50; ctor at 0066a4c0 gives the layout
+field	Netlib::MessagePipe	0x4068	Netlib::MessagePipe*	self_4068	ctor stores this (self link)
+field	Netlib::MessagePipe	0x8078	void*	conduit_8078	used as a Conduit (reads +0x4c and +0x16c); Conduit is not in this hierarchy
+field	Netlib::MessagePipe	0x807c	byte	field_807c	zeroed in ctor
+struct	Netlib::NetworkAddress	0x1750	Netlib::Moniker	size is a minimum (last field 0x174c); base size 0x50; ctor 00412620 is a different class layout; offsets above 0x100000 ignored
+field	Netlib::NetworkAddress	0x54	byte[8]	field_54	8-byte copy read in a method
+field	Netlib::NetworkAddress	0x5c	int	field_5c	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x60	uint	field_60	zeroed
+field	Netlib::NetworkAddress	0x64	int	field_64	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x6e	ushort	field_6e	copied from param_2+0xa2
+field	Netlib::NetworkAddress	0x9d	byte[8]	field_9d	zeroed (8 bytes)
+field	Netlib::NetworkAddress	0xa8	uint	field_a8	2 in ctor
+field	Netlib::NetworkAddress	0xac	ushort	field_ac	zeroed
+field	Netlib::NetworkAddress	0xae	ushort	field_ae	zeroed
+field	Netlib::NetworkAddress	0xb0	uint	field_b0	4 in ctor
+field	Netlib::NetworkAddress	0xb4	int	field_b4	0x80000000 in ctor
+field	Netlib::NetworkAddress	0xc0	uint	field_c0	zeroed
+field	Netlib::NetworkAddress	0xc4	int	field_c4	0x80000000 in ctor
+field	Netlib::NetworkAddress	0xc8	uint	field_c8	4 in ctor
+field	Netlib::NetworkAddress	0xcc	int	field_cc	0x80000000 in ctor
+field	Netlib::NetworkAddress	0xd0	uint	field_d0	4 in ctor
+field	Netlib::NetworkAddress	0xd4	uint	field_d4	2 in ctor
+field	Netlib::NetworkAddress	0xd8	ushort	field_d8	zeroed
+field	Netlib::NetworkAddress	0xda	ushort	field_da	zeroed
+field	Netlib::NetworkAddress	0x104	uint	field_104	4 in ctor
+field	Netlib::NetworkAddress	0x108	int	field_108	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x10c	int	field_10c	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x110	uint	field_110	2 in ctor
+field	Netlib::NetworkAddress	0x114	ushort	field_114	zeroed
+field	Netlib::NetworkAddress	0x116	ushort	field_116	zeroed
+field	Netlib::NetworkAddress	0x118	int	field_118	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x120	uint	field_120	zeroed
+field	Netlib::NetworkAddress	0x124	int	field_124	0x80000000 or 7 in ctor
+field	Netlib::NetworkAddress	0x128	uint	field_128	zeroed or 10
+field	Netlib::NetworkAddress	0x12c	int	field_12c	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x130	uint	field_130	zeroed
+field	Netlib::NetworkAddress	0x134	uint	field_134	zeroed, compared in a method
+field	Netlib::NetworkAddress	0x138	void*	field_138	refcounted buffer pointer (InterlockedDecrement at ptr-4)
+field	Netlib::NetworkAddress	0x13c	int	field_13c	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x140	uint	field_140	3 in ctor
+field	Netlib::NetworkAddress	0x154	uint	field_154	4 in ctor
+field	Netlib::NetworkAddress	0x158	uint	field_158	zeroed
+field	Netlib::NetworkAddress	0x15c	int	field_15c	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x160	int	field_160	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x168	ushort	field_168	zeroed
+field	Netlib::NetworkAddress	0x16a	ushort	field_16a	zeroed
+field	Netlib::NetworkAddress	0x174	int	field_174	0x80000000 or 4 in ctor
+field	Netlib::NetworkAddress	0x178	uint	field_178	4 in ctor
+field	Netlib::NetworkAddress	0x17c	int	field_17c	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x180	uint	field_180	0 or 5 in ctor
+field	Netlib::NetworkAddress	0x184	int	field_184	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x188	uint	field_188	zeroed
+field	Netlib::NetworkAddress	0x18c	int	field_18c	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x190	uint	field_190	zeroed
+field	Netlib::NetworkAddress	0x194	int	field_194	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x198	uint	field_198	zeroed
+field	Netlib::NetworkAddress	0x1a0	uint	field_1a0	zeroed
+field	Netlib::NetworkAddress	0x1a4	int	field_1a4	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x1a8	uint	field_1a8	zeroed
+field	Netlib::NetworkAddress	0x1ac	int	field_1ac	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x1b0	uint	field_1b0	zeroed
+field	Netlib::NetworkAddress	0x1b4	int	field_1b4	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x1c0	uint	field_1c0	zeroed
+field	Netlib::NetworkAddress	0x1c4	int	field_1c4	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x1cc	uint	field_1cc	4 in ctor
+field	Netlib::NetworkAddress	0x1d0	int	field_1d0	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x1d4	int	field_1d4	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x1dc	uint	field_1dc	0x1e in ctor
+field	Netlib::NetworkAddress	0x1e0	uint	field_1e0	0 or 5 in ctor
+field	Netlib::NetworkAddress	0x220	uint	field_220	zeroed
+field	Netlib::NetworkAddress	0x224	int	field_224	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x228	uint	field_228	4 in ctor
+field	Netlib::NetworkAddress	0x22c	int	field_22c	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x230	uint	field_230	3 in ctor
+field	Netlib::NetworkAddress	0x26c	int	field_26c	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x270	uint	field_270	7 in ctor
+field	Netlib::NetworkAddress	0x278	uint	field_278	zeroed or 0x80000000
+field	Netlib::NetworkAddress	0x27c	int	field_27c	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x280	uint	field_280	zeroed
+field	Netlib::NetworkAddress	0x284	int	field_284	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x378	uint	field_378	zeroed
+field	Netlib::NetworkAddress	0x510	uint	field_510	zeroed
+field	Netlib::NetworkAddress	0x524	int	field_524	shifted left 3 in a method
+field	Netlib::NetworkAddress	0x528	int	field_528	= field_530 - iVar2
+field	Netlib::NetworkAddress	0x52c	int	field_52c	= iVar2 * 8
+field	Netlib::NetworkAddress	0x530	int	field_530	set from iVar2
+field	Netlib::NetworkAddress	0x540	uint	field_540	zeroed
+field	Netlib::NetworkAddress	0x544	int	field_544	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x548	uint	field_548	zeroed
+field	Netlib::NetworkAddress	0x54c	int	field_54c	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x550	uint	field_550	zeroed
+field	Netlib::NetworkAddress	0x554	int	field_554	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x558	uint	field_558	zeroed
+field	Netlib::NetworkAddress	0x55c	int	field_55c	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x5f8	uint	field_5f8	zeroed
+field	Netlib::NetworkAddress	0x5fc	int	field_5fc	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x1738	uint	field_1738	zeroed
+field	Netlib::NetworkAddress	0x173c	int	field_173c	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x1740	uint	field_1740	zeroed
+field	Netlib::NetworkAddress	0x1744	int	field_1744	0x80000000 in ctor
+field	Netlib::NetworkAddress	0x1748	uint	field_1748	zeroed
+field	Netlib::NetworkAddress	0x174c	int	field_174c	0x80000000 in ctor
+struct	Netlib::NetworkTrunkPortAddress	0xb8	Netlib::Moniker	size is a minimum (last field 0xb4); base size 0x50; no ctor found, layout from its one method
+field	Netlib::NetworkTrunkPortAddress	0x88	byte	field_88	flag tested in a method
+field	Netlib::NetworkTrunkPortAddress	0x8a	byte[8]	field_8a	8-byte value read in a method
+field	Netlib::NetworkTrunkPortAddress	0x92	byte[8]	field_92	8-byte value read in a method
+field	Netlib::NetworkTrunkPortAddress	0x9a	byte[8]	field_9a	8-byte value read in a method
+field	Netlib::NetworkTrunkPortAddress	0xa2	byte[8]	field_a2	8-byte value read in a method
+field	Netlib::NetworkTrunkPortAddress	0xaa	uint	field_aa	read in a method
+field	Netlib::NetworkTrunkPortAddress	0xb0	uint	field_b0	compared with 4 in a method (printed as %u)
+field	Netlib::NetworkTrunkPortAddress	0xb4	int	field_b4	compared with 0x80000000
+struct	Netlib::PortAddress	0xa858	Netlib::Moniker	size is a minimum (last field 0xa854); base size 0x50; ctor 0042ef10 stores params at 0x44/0x48/0x4c (inside the Moniker range, not listed); offsets above 0x100000 ignored
+field	Netlib::PortAddress	0x68	byte[8]	field_68	8-byte copy from param_2, dword zeroed in ctor
+field	Netlib::PortAddress	0x70	ushort	field_70	copied from param_2+1
+field	Netlib::PortAddress	0x9c	int	field_9c	0x80000000 in ctor
+field	Netlib::PortAddress	0xa0	uint	field_a0	zeroed
+field	Netlib::PortAddress	0xa4	int	field_a4	0x80000000 in ctor
+field	Netlib::PortAddress	0xec	int	field_ec	0x80000000 in ctor
+field	Netlib::PortAddress	0xf0	uint	field_f0	zeroed
+field	Netlib::PortAddress	0xf4	int	field_f4	0x80000000 in ctor
+field	Netlib::PortAddress	0x158	uint	field_158	read in a method
+field	Netlib::PortAddress	0x15c	uint	field_15c	read in a method
+field	Netlib::PortAddress	0x160	uint	field_160	read in a method
+field	Netlib::PortAddress	0x170	int	field_170	compared with 2
+field	Netlib::PortAddress	0x178	ushort	field_178	zeroed
+field	Netlib::PortAddress	0x180	uint	field_180	set from a local
+field	Netlib::PortAddress	0x184	uint	field_184	set from a local
+field	Netlib::PortAddress	0x188	int	field_188	time pair with 0x18c (0 and -0x80000000 mean unset)
+field	Netlib::PortAddress	0x18c	int	field_18c	time pair with 0x188
+field	Netlib::PortAddress	0x1b0	int	field_1b0	pair with 0x1b4 (0 and -0x80000000 mean unset)
+field	Netlib::PortAddress	0x1b4	int	field_1b4	pair with 0x1b0
+field	Netlib::PortAddress	0x1c0	uint	field_1c0	set from a local
+field	Netlib::PortAddress	0x1c4	uint	field_1c4	set from a local
+field	Netlib::PortAddress	0x524	uint	field_524	read in a method
+field	Netlib::PortAddress	0x608	int	field_608	ring index, compared with 0x610
+field	Netlib::PortAddress	0x60c	uint	field_60c	read in a method
+field	Netlib::PortAddress	0x610	int	field_610	ring index, compared with 0x608
+field	Netlib::PortAddress	0x614	uint	field_614	read in a method
+field	Netlib::PortAddress	0x6f8	uint	field_6f8	argument in a method
+field	Netlib::PortAddress	0xe28	void*	field_e28	pointer, +8 read in a method
+field	Netlib::PortAddress	0xea0	uint	field_ea0	read in a method
+field	Netlib::PortAddress	0xea4	uint	field_ea4	read in a method
+field	Netlib::PortAddress	0xf70	uint	field_f70	argument in a Moniker ctor call
+field	Netlib::PortAddress	0xf78	uint	field_f78	copied from a pointer
+field	Netlib::PortAddress	0xf7c	uint	field_f7c	copied from a pointer
+field	Netlib::PortAddress	0xf80	uint	field_f80	stores a parameter
+field	Netlib::PortAddress	0x1740	int	field_1740	time pair with 0x1744
+field	Netlib::PortAddress	0x1744	int	field_1744	time pair with 0x1740
+field	Netlib::PortAddress	0x1748	int	field_1748	time pair with 0x174c
+field	Netlib::PortAddress	0x174c	int	field_174c	time pair with 0x1748
+field	Netlib::PortAddress	0x2564	int	field_2564	ring index into the 0x2570 array
+field	Netlib::PortAddress	0x2568	uint	field_2568	ring size (mask 0x7f)
+field	Netlib::PortAddress	0x2570	void*[0x80]	field_2570	ring of pointers, indexed by field_2564
+field	Netlib::PortAddress	0x97f0	int	field_97f0	zeroed in a method
+field	Netlib::PortAddress	0x97f4	int	field_97f4	zeroed
+field	Netlib::PortAddress	0xa7e8	void*	field_a7e8	handle stored from a Win32 call
+field	Netlib::PortAddress	0xa7f0	int	field_a7f0	passed to a socket call
+field	Netlib::PortAddress	0xa7f8	int	field_a7f8	stored from a local
+field	Netlib::PortAddress	0xa7fc	uint	field_a7fc	read from a pointer argument
+field	Netlib::PortAddress	0xa844	uint	field_a844	set from a constant
+field	Netlib::PortAddress	0xa848	int	field_a848	set from a pointer argument
+field	Netlib::PortAddress	0xa84c	int	field_a84c	set from a local
+field	Netlib::PortAddress	0xa852	ushort	field_a852	read in a method
+field	Netlib::PortAddress	0xa854	int	field_a854	read in a method

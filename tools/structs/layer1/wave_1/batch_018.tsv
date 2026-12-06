@@ -1,0 +1,44 @@
+# wave 1 batch 018: layer 1 layouts from constructors and method use. Own fields only (offsets >= base size).
+struct	sr::SmartlinkPrimitive	0xe0	Elemental::Primitive	exact size: ctor_dtor 00871d90 allocates 0xe0; no own fields past base 0xe0 (ctor writes at 0xcc/0xcd are inside base)
+struct	sr::srAggregatePrimitive	0xe8	Elemental::Primitive	size is a minimum (last field 0xe4); own fields start at base size 0xe0; ctor 008d82b0 zeroes 0xe0 and 0xe4
+field	sr::srAggregatePrimitive	0xe0	void*	array_e0	array of 4-byte elements with count cookie at -4; freed via _eh_vector_destructor_iterator_ in dtor 008d82e0
+field	sr::srAggregatePrimitive	0xe4	uint	field_e4	zeroed in ctor 008d82b0
+
+struct	sr::srRenderTargetManager	0x40	Elemental::RenderTargetManager	size is a minimum (last field 0x3c); own fields start at base size 0x1c; ctor 00732580 initialises 0x2c..0x3c
+field	sr::srRenderTargetManager	0x28	int	count_28	count of 0x50-byte elements in array at base 0x10 (stride 0x50, header 0x18); not written in ctor
+field	sr::srRenderTargetManager	0x2c	uint	field_2c	zeroed in ctor 00732580
+field	sr::srRenderTargetManager	0x30	byte	field_30	zeroed in ctor 00732580
+field	sr::srRenderTargetManager	0x34	float	field_34	set to 1.0 in ctor 00732580
+field	sr::srRenderTargetManager	0x38	float	field_38	set to 1.0 in ctor 00732580
+field	sr::srRenderTargetManager	0x3c	byte	field_3c	zeroed in ctor 00732580
+
+struct	Adept::SectorMapSnapshot	0x340	Elemental::Snapshot	size is a minimum (last field 0x33c); own fields start at base size 0x2fc; ctor 00bcb690 zeroes 0x300..0x33c; dtor 00bcb5b0 frees 0x338, 0x328, 0x318 and array 0x308
+field	Adept::SectorMapSnapshot	0x300	int	field_300	zeroed in ctor 00bcb690
+field	Adept::SectorMapSnapshot	0x304	int	field_304	zeroed in ctor 00bcb690
+field	Adept::SectorMapSnapshot	0x308	void*	array_308	array of 0x34-byte elements with count cookie at -4; dtor 00bcb5b0 (Obj_DtorFreeThree)
+field	Adept::SectorMapSnapshot	0x30c	int	field_30c	zeroed in ctor 00bcb690
+field	Adept::SectorMapSnapshot	0x310	int	field_310	zeroed in ctor 00bcb690
+field	Adept::SectorMapSnapshot	0x314	int	field_314	zeroed in ctor 00bcb690
+field	Adept::SectorMapSnapshot	0x318	void*	field_318	freed in dtor if nonzero; zeroed in ctor
+field	Adept::SectorMapSnapshot	0x31c	int	field_31c	zeroed in ctor 00bcb690
+field	Adept::SectorMapSnapshot	0x320	int	field_320	zeroed in ctor; read and zeroed in one method
+field	Adept::SectorMapSnapshot	0x324	int	field_324	zeroed in ctor; checked < 0 in one method
+field	Adept::SectorMapSnapshot	0x328	void*	field_328	freed in dtor if nonzero; zeroed in ctor
+field	Adept::SectorMapSnapshot	0x32c	int	field_32c	zeroed in ctor; checked < 0 and compared in one method
+field	Adept::SectorMapSnapshot	0x330	int	field_330	zeroed in ctor; read in one method
+field	Adept::SectorMapSnapshot	0x334	int	field_334	zeroed in ctor; checked < 0 in one method
+field	Adept::SectorMapSnapshot	0x338	void*	field_338	freed in dtor if nonzero; zeroed in ctor
+field	Adept::SectorMapSnapshot	0x33c	int	field_33c	zeroed in ctor; checked < 0 in one method
+
+struct	sr::HUDSnapshot	0x2fc	Elemental::Snapshot	no own fields seen; ctor_dtor 007c9b00 only stores the vftable; size is the base size (minimum)
+struct	sr::ShadowSnapshot	0x2fc	Elemental::Snapshot	no own fields past base; ctor_dtor 00951880 fills a function table through the pointer at 0x2e8 (inside base); size is the base size (minimum)
+
+# Biped embedded callbacks: sr::Biped ctor (Shadowrun_exe_0032.c ~12834) stores each callback vftable at this+0x7b0, 0x7b8, 0x7c8, 0x7d0 with this at +4; stride 8. Base FasaAnim::ApplyCallback has no spec: guessed size 0x04 (vftable only) from that stride. Size 0x08 is from the stride, not an allocation.
+struct	sr::Biped::BipedFirstPersonApplyCallback	0x08	FasaAnim::ApplyCallback	embedded in sr::Biped at +0x7b0; base size guessed 0x04 (vftable at 0x00 belongs to base); size from stride
+field	sr::Biped::BipedFirstPersonApplyCallback	0x04	void*	owner	sr::Biped ctor stores its this here (+0x7b4)
+struct	sr::Biped::BipedThirdPersonCallback	0x08	FasaAnim::ApplyCallback	embedded in sr::Biped at +0x7b8; base size guessed 0x04 (vftable only); size from stride
+field	sr::Biped::BipedThirdPersonCallback	0x04	void*	owner	sr::Biped ctor stores its this here (+0x7bc)
+struct	sr::Biped::BipedFPWeaponApplyCallback	0x08	FasaAnim::ApplyCallback	embedded in sr::Biped at +0x7c8; base size guessed 0x04 (vftable only); size from stride
+field	sr::Biped::BipedFPWeaponApplyCallback	0x04	void*	owner	sr::Biped ctor stores its this here (+0x7cc)
+struct	sr::Biped::BipedLargeWeaponApplyCallback	0x08	FasaAnim::ApplyCallback	embedded in sr::Biped at +0x7d0; base size guessed 0x04 (vftable only); size from stride
+field	sr::Biped::BipedLargeWeaponApplyCallback	0x04	void*	owner	sr::Biped ctor stores its this here (+0x7d4)

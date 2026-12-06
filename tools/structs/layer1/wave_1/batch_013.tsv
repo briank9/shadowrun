@@ -1,0 +1,104 @@
+# wave 1 batch 013 (layer 1). Evidence: ctor_dtor and vf00/vf01/vf02 in src/Shadowrun_exe_0007.c, 0008.c, 0015.c, 0029.c, 0034.c, 0037.c, 0040.c, 0041.c, 0062.c
+# Base Connect::Node size 0x0c (batch_003); Connect::NodeLite size 0x08 (batch_003); Connect::NodeCache size 0x0c (batch_001)
+struct	sr::srEventObject	0x49	Connect::Node	base 0x00-0x0b; fields from 0x10 are the serialized block (vf01/vf02); size is a minimum, 0x20-0x2f and 0x40-0x47 unused by serialize
+field	sr::srEventObject	0x10	byte[8]	field_10	8-byte block read/written in vf01/vf02
+field	sr::srEventObject	0x18	byte[0xc]	field_18	12-byte block read/written in vf01/vf02
+field	sr::srEventObject	0x24	byte[0xc]	field_24	12-byte block read/written in vf01/vf02
+field	sr::srEventObject	0x30	uint	field_30	4-byte value read/written in vf01/vf02
+field	sr::srEventObject	0x34	uint	field_34	4-byte value read/written in vf01/vf02
+field	sr::srEventObject	0x38	uint	field_38	4-byte value read/written in vf01/vf02
+field	sr::srEventObject	0x3c	byte[0xc]	field_3c	12-byte block, read only when (flags & 0xfff00000) > 0xfffff in vf01
+field	sr::srEventObject	0x48	byte	field_48	1-byte value, read/written last (vf01/vf02), conditional like 0x3c
+
+struct	sr::srGameTypeMasterEntry	0x20	Connect::Node	base 0x00-0x0b; size is a minimum (last field 0x1c)
+field	sr::srGameTypeMasterEntry	0x10	byte[8]	field_10	8-byte block read/written in vf01/vf02
+field	sr::srGameTypeMasterEntry	0x18	void*	obj_18	object created by Serial_CreateObjectFromClass in vf01; vfunc +0x1c called on it in dtor
+field	sr::srGameTypeMasterEntry	0x1c	void*	refbuf_1c	refcounted buffer (header dword at -4, InterlockedDecrement), freed in dtor
+
+struct	sr::srGameTypeRaceData	0xb0	Connect::Node	base 0x00-0x0b; all fields zeroed in ctor; size is a minimum (last field 0xac)
+field	sr::srGameTypeRaceData	0x10	uint	field_10	zeroed in ctor; pair (0x10,0x14) returned by vf0E
+field	sr::srGameTypeRaceData	0x14	uint	field_14	zeroed in ctor; pair (0x10,0x14) returned by vf0E
+field	sr::srGameTypeRaceData	0x18	uint	field_18	zeroed in ctor; pair (0x18,0x1c) returned by vf0E
+field	sr::srGameTypeRaceData	0x1c	uint	field_1c	zeroed in ctor; pair (0x18,0x1c) returned by vf0E
+field	sr::srGameTypeRaceData	0x20	void*	ptr_20	freed in dtor
+field	sr::srGameTypeRaceData	0x24	uint	field_24	zeroed in ctor
+field	sr::srGameTypeRaceData	0x2c	void*	vec4_begin	vector of 4-byte items (count = (end-begin)>>2), freed in dtor
+field	sr::srGameTypeRaceData	0x30	void*	vec4_end	end of vec4 (zeroed in dtor)
+field	sr::srGameTypeRaceData	0x34	void*	vec4_capacity	capacity end of vec4 (zeroed in dtor)
+field	sr::srGameTypeRaceData	0x48	uint	field_48	zeroed in ctor
+field	sr::srGameTypeRaceData	0x4c	uint	field_4c	zeroed in ctor
+field	sr::srGameTypeRaceData	0x50	uint	field_50	zeroed in ctor
+field	sr::srGameTypeRaceData	0x58	uint	field_58	zeroed in ctor
+field	sr::srGameTypeRaceData	0x5c	uint	field_5c	zeroed in ctor
+field	sr::srGameTypeRaceData	0x60	uint	field_60	zeroed in ctor
+field	sr::srGameTypeRaceData	0x64	uint	field_64	zeroed in ctor
+field	sr::srGameTypeRaceData	0x68	uint	field_68	zeroed in ctor
+field	sr::srGameTypeRaceData	0x6c	uint	field_6c	zeroed in ctor
+field	sr::srGameTypeRaceData	0x70	uint	field_70	zeroed in ctor
+field	sr::srGameTypeRaceData	0x74	uint	field_74	zeroed in ctor
+field	sr::srGameTypeRaceData	0x78	uint	field_78	zeroed in ctor
+field	sr::srGameTypeRaceData	0x7c	uint	field_7c	zeroed in ctor
+field	sr::srGameTypeRaceData	0x80	void*	refbuf_80	refcounted buffer (header dword at -4), released in dtor
+field	sr::srGameTypeRaceData	0x88	int	field_88	set to 1 in ctor
+field	sr::srGameTypeRaceData	0x8c	byte	byte_8c	set to 1 in ctor
+field	sr::srGameTypeRaceData	0x94	void*	vec8_begin	vector of 8-byte items (count = (end-begin)>>3), freed in dtor
+field	sr::srGameTypeRaceData	0x98	void*	vec8_end	end of vec8 (zeroed in dtor)
+field	sr::srGameTypeRaceData	0x9c	void*	vec8_capacity	capacity end of vec8 (zeroed in dtor)
+field	sr::srGameTypeRaceData	0xa4	void*	vec8b_begin	vector of 8-byte items (count = (end-begin)>>3), freed in dtor
+field	sr::srGameTypeRaceData	0xa8	void*	vec8b_end	end of vec8b (zeroed in dtor)
+field	sr::srGameTypeRaceData	0xac	void*	vec8b_capacity	capacity end of vec8b (zeroed in dtor)
+
+struct	sr::srGameTypeSound	0x20	Connect::Node	base 0x00-0x0b; size is a minimum (last field 0x1c)
+field	sr::srGameTypeSound	0x0c	void*	wstr_0c	wide string buffer (refcounted, header at -4), read by Stream_ReadWString in vf01, released in dtor
+field	sr::srGameTypeSound	0x10	uint	field_10	4-byte value read/written in vf01/vf02
+field	sr::srGameTypeSound	0x14	uint	field_14	4-byte value read/written in vf01/vf02
+field	sr::srGameTypeSound	0x18	byte	byte_18	1-byte value read/written in vf01/vf02
+field	sr::srGameTypeSound	0x1c	uint	field_1c	4-byte value, read/written only when (flags & 0xfff00000) > 0xfffff
+
+struct	sr::teamMapData	0x70	Connect::Node	base 0x00-0x0b; nearly all fields zeroed in ctor; size is a minimum (last field 0x6c)
+field	sr::teamMapData	0x10	void*	vec0_begin	vector of 4-byte items (count = (end-begin)>>2), elements vfunc +0x1c released in dtor
+field	sr::teamMapData	0x14	void*	vec0_end	end of vec0
+field	sr::teamMapData	0x18	void*	vec0_capacity	capacity end of vec0, zeroed in ctor
+field	sr::teamMapData	0x1c	void*	obj_1c	object pointer, vfunc +0x1c called in dtor, zeroed in ctor
+field	sr::teamMapData	0x20	void*	obj_20	object pointer, vfunc +0x1c called in dtor, zeroed in ctor
+field	sr::teamMapData	0x24	void*	obj_24	object pointer, vfunc +0x1c called in dtor, zeroed in ctor
+field	sr::teamMapData	0x28	void*	obj_28	object pointer, vfunc +0x1c called in dtor, zeroed in ctor
+field	sr::teamMapData	0x2c	void*	obj_2c	object pointer, vfunc +0x1c called in dtor, zeroed in ctor
+field	sr::teamMapData	0x34	void*	vec1_begin	vector of 4-byte items, elements released in dtor
+field	sr::teamMapData	0x38	void*	vec1_end	end of vec1
+field	sr::teamMapData	0x3c	void*	vec1_capacity	capacity end of vec1, zeroed in ctor
+field	sr::teamMapData	0x44	void*	vec2_begin	vector of 4-byte items, elements released in dtor
+field	sr::teamMapData	0x48	void*	vec2_end	end of vec2
+field	sr::teamMapData	0x4c	void*	vec2_capacity	capacity end of vec2, zeroed in ctor
+field	sr::teamMapData	0x54	void*	vec3_begin	vector of 4-byte items, elements released in dtor
+field	sr::teamMapData	0x58	void*	vec3_end	end of vec3
+field	sr::teamMapData	0x5c	void*	vec3_capacity	capacity end of vec3, zeroed in ctor
+field	sr::teamMapData	0x64	void*	vec4_begin	vector of 4-byte items (count = (end-begin)>>2)
+field	sr::teamMapData	0x68	void*	vec4_end	end of vec4
+field	sr::teamMapData	0x6c	void*	vec4_capacity	capacity end of vec4, zeroed in ctor
+
+# gaia::AICache and sr::ProjectileCache: ctor/dtor only call the base and store their vftable; no own fields found.
+# this+0x04 and this+0x08 seen in their methods are the Connect::NodeCache tree holders (inside the base), so not listed here.
+struct	gaia::AICache	0x0c	Connect::NodeCache	no own fields found in ctor/dtor; size is a minimum (equals base size)
+struct	sr::ProjectileCache	0x0c	Connect::NodeCache	no own fields found in ctor/dtor; size is a minimum (equals base size)
+
+struct	Anim::AnimState	0x20	Connect::NodeLite	base 0x00-0x07; size is a minimum (last field 0x1c); own init follows the base ctor call (SetFieldOff4) in 004a6f20
+field	Anim::AnimState	0x08	byte	byte_08	zeroed in ctor
+field	Anim::AnimState	0x09	byte	byte_09	zeroed in ctor
+field	Anim::AnimState	0x0a	byte	byte_0a	zeroed in ctor
+field	Anim::AnimState	0x0b	byte	byte_0b	set to 1 in ctor
+field	Anim::AnimState	0x0c	byte	byte_0c	zeroed in ctor
+field	Anim::AnimState	0x0d	byte	byte_0d	zeroed in ctor
+field	Anim::AnimState	0x0e	byte	byte_0e	zeroed in ctor
+field	Anim::AnimState	0x10	float	field_10	written from a float in a method
+field	Anim::AnimState	0x14	uint	field_14	zeroed in ctor
+field	Anim::AnimState	0x18	byte	byte_18	set to 1 in ctor
+field	Anim::AnimState	0x19	byte	byte_19	zeroed in ctor
+field	Anim::AnimState	0x1c	uint	field_1c	set to 1 in ctor
+
+struct	Anim::AnimTransitionData	0x24	Connect::NodeLite	base 0x00-0x07; size is a minimum (last field 0x20)
+field	Anim::AnimTransitionData	0x1c	void*	refbuf_1c	refcounted buffer (header at -4), released in dtor
+field	Anim::AnimTransitionData	0x20	void*	refbuf_20	refcounted buffer (header at -4), released in dtor
+
+struct	Anim::BlendBaseSlot	0x0c	Connect::NodeLite	base 0x00-0x07; size is a minimum (last field 0x08)
+field	Anim::BlendBaseSlot	0x08	void*	obj_08	zeroed in ctor (004a8c60); vfunc +0x10 called on it in dtor when non-null

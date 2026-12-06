@@ -1,0 +1,45 @@
+# Struct spec, wave 1 batch 020. Base Generic::Thread (size 0x1a, from wave_0/batch_003.tsv) occupies 0x00-0x19 for every Generic::Thread derivative below; own fields start at 0x1a or later.
+# Havok bases without a spec: sr::SightCaster base Havok::BaseRayCaster size guessed 0x48 from its ctor (writes 0x00-0x47); sr::Biped::FootIkRaycastInterface base Havok::hkRaycastInterface size guessed 0x04 from its ctor (vftable only, own field at 0x04).
+struct	Adept::NetworkWatchdogThread	0x20	Generic::Thread	watchdog thread; dtor closes the event at 0x1c; size is a minimum (last field 0x1c)
+field	Adept::NetworkWatchdogThread	0x1c	void*	hEvent	Win32 event; WaitForSingleObject(100ms) in vf01, CloseHandle in ctor/dtor; base 0x14 is the stop flag
+
+struct	Adept::WatchdogThread	0x24	Generic::Thread	watchdog thread; ctor/dtor close the event at 0x20; size is a minimum (last field 0x20)
+field	Adept::WatchdogThread	0x1c	byte	field_1c	set to 1 at start of vf01, cleared when the event is signalled
+field	Adept::WatchdogThread	0x20	void*	hEvent	Win32 event; WaitForSingleObject(10000ms) in vf01, CloseHandle in dtor
+
+struct	Generic::TriggeredThread	0x34	Generic::Thread	thread driven by events; ctor variants (Simulation, Render) create 2-3 events; size is a minimum (last field 0x30); helper also saw offsets 0xa040-0xa04c, not listed (unverified)
+field	Generic::TriggeredThread	0x1c	void*	hEvent	CreateEventA in ctor, CloseHandle in dtor
+field	Generic::TriggeredThread	0x20	void*	hEvent2	CreateEventA in ctor, CloseHandle in dtor
+field	Generic::TriggeredThread	0x24	void*	field_24	Simulation variant stores ctor param 2; Render variant stores a CreateEventA handle
+field	Generic::TriggeredThread	0x28	uint	field_28	written 0x100 in one method, 0 in ctor (the Render ctor writes bytes at 0x28/0x29)
+field	Generic::TriggeredThread	0x2c	uint	field_2c	zeroed in Render ctor; tested non-zero in one method
+field	Generic::TriggeredThread	0x30	int	field_30	compared with 0x100 in one method
+
+struct	Generic::WorkerThread	0x24	Generic::Thread	worker thread; ctor stores param 3 at 0x20 and zeroes the counter at 0x1c; size is a minimum (last field 0x20)
+field	Generic::WorkerThread	0x1c	int	field_1c	loop counter 0..5 (wraps at 6) in vf01
+field	Generic::WorkerThread	0x20	void*	field_20	ctor param 3; vf01 reads its first dword as a HANDLE
+
+struct	IO::LoaderThread	0x20	Generic::Thread	loader thread; ctor creates the pool/event via EventPool_Init; size is a minimum (last field 0x1c)
+field	IO::LoaderThread	0x1c	void*	hEvent	HANDLE waited on with a TLS-based second handle in vf01 (WaitForMultipleObjects 2)
+
+struct	MemoryTestThread	0x1a	Generic::Thread	test thread; no own fields seen (vf00/vf01 do not use this+0x1a and up); size is the base size only (minimum)
+
+struct	NodeTestThread	0x1a	Generic::Thread	test thread; no own fields seen; size is the base size only (minimum)
+
+struct	SpoolerTestThread	0x1a	Generic::Thread	test thread; no own fields seen; size is the base size only (minimum)
+
+struct	sr::SightCaster	0xb4	Havok::BaseRayCaster	base size guessed 0x48 from BaseRayCaster ctor; base also holds float vectors at 0x10-0x2c and 0x30-0x44 (used by SightCaster methods, not listed); own embedded hkRayHitCollector at 0x50; size is a minimum (last field 0xb0)
+field	sr::SightCaster	0x50	void*	hitCollector_vftable	vftable of the embedded hkRayHitCollector sub-object, stored in vf00
+field	sr::SightCaster	0x54	float	field_54	set to 1.0f in one method
+field	sr::SightCaster	0x70	float	field_70	set to 1.0f in one method, read as float in another
+field	sr::SightCaster	0x74	int	field_74	set to -1 in one method
+field	sr::SightCaster	0x80	int	field_80	set to -1 in one method
+field	sr::SightCaster	0xa0	int	field_a0	set to 0 in one method
+field	sr::SightCaster	0xb0	int	field_b0	set to 0 in one method; != 0 tested as a bool result
+
+struct	sr::Biped::FootIkRaycastInterface	0x08	Havok::hkRaycastInterface	ctor stores vftable at 0x00 and copies a dword from param_2+4 into 0x04; base size guessed 0x04 (vftable only); size is a minimum
+field	sr::Biped::FootIkRaycastInterface	0x04	void*	field_04	copied from the other object's +0x04 in ctor (or zeroed when no source)
+
+method	004eeb50	WatchdogLoop	vf01 of Adept::WatchdogThread: waits on the event, sets stop flag at 0x14 on timeout
+method	0047c0c0	LoaderLoop	vf01 of IO::LoaderThread: waits on hEvent and TLS handle, runs work queue
+method	004804a0	WorkerLoop	vf01 of Generic::WorkerThread: rotates counter at 0x1c, waits on handle from 0x20, runs work queue

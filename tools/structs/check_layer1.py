@@ -47,7 +47,10 @@ def main():
                 out.append(l); continue
             if p[0] == 'struct' and len(p) >= 4 and re.fullmatch(r'0x[0-9a-fA-F]+', p[2]):
                 c = p[1]
-                first = (hier.get(c, {}).get('direct_bases') or '').split(';')[0].split('@')[0] or '-'
+                # primary base = the direct base at offset 0x0 (MSVC lays it out first), not the first one listed
+                bases = [b.split('@') for b in (hier.get(c, {}).get('direct_bases') or '').split(';') if b]
+                at0 = [n for n, *o in bases if o and int(o[0], 16) == 0]
+                first = at0[0] if at0 else (bases[0][0] if bases else '-')
                 if c in hier and p[3] != first:
                     notes.append(f'{c}: base {p[3]} -> {first}'); p[3] = first
                 structs[c] = p; out.append(p); continue

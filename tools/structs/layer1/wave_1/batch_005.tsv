@@ -1,0 +1,88 @@
+# wave 1 batch 005 (layer 1 layout). Base Connect::Node = 0x0c (SPEC, wave_0p/batch_003). Evidence: ctor_dtor functions in Shadowrun_exe_0008/0011/0012.c, field_usage.py.
+struct	Adept::ComponentPlacement	0x1c	Connect::Node	size is a minimum; only 0x18 seen in ctor/dtor/vf01 evidence
+field	Adept::ComponentPlacement	0x18	void*	buffer_18	refcounted buffer (-4 header, InterlockedDecrement + free in dtor)
+
+struct	Adept::Difficulty	0x10	Connect::Node	size is a minimum; ctor writes 0x0c
+field	Adept::Difficulty	0x0c	float	field_0c	1.0f (0x3f800000) in ctor
+
+struct	Adept::DifficultyEntry	0x18	Connect::Node	exact size: alloc 0x18 in ctor_dtor 0052e6e0 (base via Obj_SetField8)
+field	Adept::DifficultyEntry	0x0c	uint	field_0c	zeroed in ctor
+field	Adept::DifficultyEntry	0x10	uint	field_10	zeroed in ctor
+
+struct	Adept::DisplayStringManager	0x19	Connect::Node	size is a minimum; tree-like container (self-linked head node), dtor erases the tree
+field	Adept::DisplayStringManager	0x10	void*	tree_head	tree head node: self-linked (+4, +8) in ctor, freed in dtor
+field	Adept::DisplayStringManager	0x14	uint	field_14	zeroed in ctor and dtor
+field	Adept::DisplayStringManager	0x18	byte	field_18	zeroed in ctor
+
+struct	Adept::DropZone	0x4c	Connect::Node	size is a minimum; ctor copies lazy-init globals into 0x10-0x48
+field	Adept::DropZone	0x10	uint	field_10	copied from global in ctor
+field	Adept::DropZone	0x14	uint	field_14	copied from global in ctor
+field	Adept::DropZone	0x18	uint	field_18	copied from global in ctor
+field	Adept::DropZone	0x20	uint	field_20	copied from global in ctor
+field	Adept::DropZone	0x24	uint	field_24	copied from global in ctor
+field	Adept::DropZone	0x28	uint	field_28	copied from global in ctor
+field	Adept::DropZone	0x2c	uint	field_2c	copied from global in ctor
+field	Adept::DropZone	0x30	uint	field_30	copied from global in ctor
+field	Adept::DropZone	0x34	uint	field_34	copied from global in ctor
+field	Adept::DropZone	0x38	uint	field_38	copied from global in ctor
+field	Adept::DropZone	0x3c	float	field_3c	copied from global; 0x3f800000 (1.0f) default
+field	Adept::DropZone	0x40	uint	field_40	copied from global in ctor
+field	Adept::DropZone	0x44	uint	field_44	copied from global in ctor
+field	Adept::DropZone	0x48	uint	field_48	copied from global in ctor
+
+struct	Adept::FData	0x2c	Connect::Node	size is a minimum; dtor releases 0x10, 0x18, 0x20, 0x28
+field	Adept::FData	0x10	void*	buf_10	freed in dtor
+field	Adept::FData	0x14	int	field_14	compared with 0x0b in methods
+field	Adept::FData	0x18	void*	buf_18	freed in dtor
+field	Adept::FData	0x1c	int	field_1c	compared with 0x0b in methods
+field	Adept::FData	0x20	void*	obj_20	object with vtable; vfunc +0x00 called in dtor
+field	Adept::FData	0x28	void*	os_handle_28	OS handle, CloseHandle in dtor
+
+struct	Adept::FDataAggregate	0x1c	Connect::Node	size is a minimum; array of 8-byte records between 0x10 and 0x14 (vfunc on element in dtor); 0x0c only passed to array helpers
+field	Adept::FDataAggregate	0x10	void*	vec_begin	array begin, zero when empty
+field	Adept::FDataAggregate	0x14	void*	vec_end	array end; count = (end - begin) >> 3
+field	Adept::FDataAggregate	0x18	void*	vec_capacity	zeroed in ctor and dtor
+
+struct	Adept::FilterSet	0x14	Connect::Node	size is a minimum; dtor loops over count at 0x10 and frees the handle array at 0x0c
+field	Adept::FilterSet	0x0c	void*	handles	array of Handle dwords (g_HandleTable lookup, generation check); freed in dtor
+field	Adept::FilterSet	0x10	int	count	loop bound for handles at 0x0c
+
+struct	Adept::GameTypeMapReference	0x4c	Connect::Node	size is a minimum; ctor zeroes 0x0c-0x38, sets 0x3c-0x48 defaults; second base-less group not seen
+field	Adept::GameTypeMapReference	0x0c	void*	buf_0c	plain buffer, freed in dtor (not refcounted)
+field	Adept::GameTypeMapReference	0x10	uint	field_10	zeroed in ctor
+field	Adept::GameTypeMapReference	0x14	void*	refbuf_14	refcounted buffer (-4 header), released in dtor
+field	Adept::GameTypeMapReference	0x18	void*	refbuf_18	refcounted buffer, released in dtor
+field	Adept::GameTypeMapReference	0x1c	void*	refbuf_1c	refcounted buffer, released in dtor
+field	Adept::GameTypeMapReference	0x20	void*	refbuf_20	refcounted buffer, released in dtor
+field	Adept::GameTypeMapReference	0x2c	void*	refbuf_2c	refcounted buffer, released in dtor
+field	Adept::GameTypeMapReference	0x30	void*	refbuf_30	refcounted buffer, released in dtor
+field	Adept::GameTypeMapReference	0x34	void*	refbuf_34	refcounted buffer, released in dtor
+field	Adept::GameTypeMapReference	0x38	void*	refbuf_38	refcounted buffer, released in dtor
+field	Adept::GameTypeMapReference	0x3c	float	field_3c	1.0f in ctor
+field	Adept::GameTypeMapReference	0x40	byte	field_40	1 in ctor
+field	Adept::GameTypeMapReference	0x41	byte	field_41	1 in ctor
+field	Adept::GameTypeMapReference	0x42	bool	field_42	0 in ctor
+field	Adept::GameTypeMapReference	0x44	int	field_44	0x10 in ctor (capacity-like)
+field	Adept::GameTypeMapReference	0x48	uint	field_48	zeroed in ctor
+
+struct	Adept::Mission	0x6c	Connect::Node	size is a minimum (last field 0x68 used); ctor calls Obj_SetField8 on the base, then stores vftable
+field	Adept::Mission	0x0c	uint	field_0c	zeroed in ctor
+field	Adept::Mission	0x14	void*	alloc_14	allocated in ctor
+field	Adept::Mission	0x18	int	field_18	zeroed in ctor
+field	Adept::Mission	0x1c	int	field_1c	-1 in ctor (unset index)
+field	Adept::Mission	0x24	void*	vec_begin_24	vector begin, freed and zeroed in dtor
+field	Adept::Mission	0x28	void*	vec_end_28	vector end, zeroed in dtor; count = (end - begin) >> 3
+field	Adept::Mission	0x2c	void*	vec_capacity_2c	zeroed in ctor and dtor
+field	Adept::Mission	0x34	void*	alloc_34	allocated in ctor
+field	Adept::Mission	0x38	uint	field_38	zeroed in ctor
+field	Adept::Mission	0x3c	int	field_3c	-1 in ctor
+field	Adept::Mission	0x40	void*	handles_40	array of Handle dwords; freed in dtor
+field	Adept::Mission	0x44	int	handle_count_44	zeroed in ctor; loop bound for handles_40 in dtor
+field	Adept::Mission	0x48	void*	rec_array_48	array of 8-byte records (vfunc on element); freed in dtor
+field	Adept::Mission	0x4c	uint	field_4c	zeroed in ctor
+field	Adept::Mission	0x50	uint	field_50	copied from global DAT_01277b08 in ctor
+field	Adept::Mission	0x54	uint	field_54	copied from global DAT_01277b0c in ctor
+field	Adept::Mission	0x58	Handle	hRef_58	validated via g_HandleTable_check in dtor
+field	Adept::Mission	0x60	uint	field_60	zeroed in ctor
+field	Adept::Mission	0x64	uint	field_64	zeroed in ctor
+field	Adept::Mission	0x68	void*	obj_68	object with vtable; vfunc +0x1c called in dtor

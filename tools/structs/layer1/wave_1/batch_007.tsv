@@ -1,0 +1,121 @@
+# wave 1 batch 007: 10 classes. Base Connect::Node (0x0c) for all, SPEC size from wave_0p/batch_003.tsv.
+# Sizes: exact only where a factory allocation is visible (Canvas 0x1c, ChannelData 0x40); others are minimums from the highest offset touched.
+struct	DirectX::Ear	0x0c	Connect::Node	no own fields seen (dtor only stores vftable and calls base dtor); size is the base size
+struct	DirectX::SoundBuffer	0x24	Connect::Node	size is a minimum (last field 0x20); ctor 00535e40 calls Obj_SetField8 (base init) then stores own fields
+field	DirectX::SoundBuffer	0x0c	byte	field_0c	flags; vf0E tests bits 0x6 and sets byte 0x1c of a cache entry
+field	DirectX::SoundBuffer	0x10	uint	field_10	zeroed in ctor
+field	DirectX::SoundBuffer	0x18	uint	field_18	stored from a call result in ctor (call is misnamed std::bad_alloc::ctor_dtor)
+field	DirectX::SoundBuffer	0x1c	uint	field_1c	zeroed in ctor
+field	DirectX::SoundBuffer	0x20	int	field_20	-1 in ctor
+struct	Elemental::Canvas	0x1c	Connect::Node	exact size: factory ctor 00543400 allocates 0x1c; base init Obj_SetField8 then vftable
+field	Elemental::Canvas	0x0c	void*	field_0c	object with vfuncs (+0x9c, +0xa0 called in vf11)
+field	Elemental::Canvas	0x10	uint	field_10	zeroed in factory; passed to vfunc in vf10 and vf11
+field	Elemental::Canvas	0x14	bool	field_14	set 1 in factory; read as flag in vf10
+field	Elemental::Canvas	0x15	bool	field_15	set 1 in factory; result of vfunc stored here in vf11
+field	Elemental::Canvas	0x18	void*	field_18	object with vfuncs (slot 0 called with delete flag in dtor); zeroed in factory
+struct	Elemental::ElementalConfig	0x7c	Connect::Node	size is a minimum (last ctor store at 0x78); ctor 00539690 initialises all fields
+field	Elemental::ElementalConfig	0x0c	float	field_0c	0.125f in ctor
+field	Elemental::ElementalConfig	0x10	float	field_10	512.0f in ctor
+field	Elemental::ElementalConfig	0x14	float	field_14	1.0f in ctor
+field	Elemental::ElementalConfig	0x18	float	field_18	1.0f in ctor
+field	Elemental::ElementalConfig	0x1c	uint	field_1c	zeroed in ctor
+field	Elemental::ElementalConfig	0x20	uint	field_20	1 in ctor
+field	Elemental::ElementalConfig	0x24	uint	field_24	1 in ctor
+field	Elemental::ElementalConfig	0x28	Handle	field_28	pair with 0x2c (default DAT_01277b08/0c); released in dtor
+field	Elemental::ElementalConfig	0x2c	uint	field_2c	check word of 0x28
+field	Elemental::ElementalConfig	0x30	Handle	field_30	pair with 0x34 (default DAT_01277b08/0c)
+field	Elemental::ElementalConfig	0x34	uint	field_34	check word of 0x30
+field	Elemental::ElementalConfig	0x38	Handle	field_38	pair with 0x3c (default DAT_01277b08/0c)
+field	Elemental::ElementalConfig	0x3c	uint	field_3c	check word of 0x38
+field	Elemental::ElementalConfig	0x40	Handle	field_40	pair with 0x44 (default DAT_01277b08/0c)
+field	Elemental::ElementalConfig	0x44	uint	field_44	check word of 0x40
+field	Elemental::ElementalConfig	0x48	Handle	field_48	pair with 0x4c (default DAT_01277b08/0c)
+field	Elemental::ElementalConfig	0x4c	uint	field_4c	check word of 0x48
+field	Elemental::ElementalConfig	0x50	Handle	field_50	pair with 0x54 (default DAT_01277b08/0c)
+field	Elemental::ElementalConfig	0x54	uint	field_54	check word of 0x50
+field	Elemental::ElementalConfig	0x58	uint	field_58	zeroed in ctor
+field	Elemental::ElementalConfig	0x5c	uint	field_5c	zeroed in ctor
+field	Elemental::ElementalConfig	0x60	uint	field_60	zeroed in ctor
+field	Elemental::ElementalConfig	0x64	uint	field_64	zeroed in ctor
+field	Elemental::ElementalConfig	0x68	uint	field_68	zeroed in ctor
+field	Elemental::ElementalConfig	0x6c	uint	field_6c	zeroed in ctor
+field	Elemental::ElementalConfig	0x70	uint	field_70	zeroed in ctor
+field	Elemental::ElementalConfig	0x74	uint	field_74	zeroed in ctor
+field	Elemental::ElementalConfig	0x78	uint	field_78	zeroed in ctor
+struct	Elemental::Mode	0x2a	Connect::Node	size is a minimum (last field 0x29); ctor 00560540 builds an inline array of 3 x 8-byte records at 0x0c
+field	Elemental::Mode	0x0c	void*	field_0c	record 0: pointer to 8-byte entries {Handle, check word}; eh vector ctor count 3
+field	Elemental::Mode	0x10	int	field_10	record 0: entry count (loop bound in vf01/vf02/dtor 005617c0)
+field	Elemental::Mode	0x14	void*	field_14	record 1: pointer to entries
+field	Elemental::Mode	0x18	int	field_18	record 1: entry count
+field	Elemental::Mode	0x1c	void*	field_1c	record 2: pointer to entries
+field	Elemental::Mode	0x20	int	field_20	record 2: entry count
+field	Elemental::Mode	0x24	int	field_24	zeroed in ctor
+field	Elemental::Mode	0x28	byte	field_28	zeroed in ctor; written by vf02 (serialize)
+field	Elemental::Mode	0x29	byte	field_29	zeroed in ctor; written by vf02 (serialize)
+struct	Elemental::Shader	0x18	Connect::Node	size is a minimum (last field 0x17); no ctor found in function index
+field	Elemental::Shader	0x10	byte[8]	field_10	8-byte block written by vf02 (serialize)
+struct	FasaAnim::ChannelData	0x40	Connect::Node	exact size: factory ctor 004713c0 allocates 0x40; all of 0x0c-0x2b zeroed there
+field	FasaAnim::ChannelData	0x0c	int	field_0c	zeroed in factory
+field	FasaAnim::ChannelData	0x10	int	field_10	zeroed in factory; loop count in a method
+field	FasaAnim::ChannelData	0x14	int	field_14	zeroed in factory; loop count in a method
+field	FasaAnim::ChannelData	0x18	int	field_18	zeroed in factory; loop count in a method
+field	FasaAnim::ChannelData	0x1c	int	field_1c	zeroed in factory
+field	FasaAnim::ChannelData	0x20	int	field_20	zeroed in factory
+field	FasaAnim::ChannelData	0x24	void*	field_24	zeroed in factory; heap buffer freed in dtor (ctor_dtor 00471410, vf00); base for offsets 0x2c-0x3c
+field	FasaAnim::ChannelData	0x28	int	field_28	zeroed in factory
+field	FasaAnim::ChannelData	0x2c	int	field_2c	offset added to the buffer at 0x24
+field	FasaAnim::ChannelData	0x30	int	field_30	offset added to the buffer at 0x24
+field	FasaAnim::ChannelData	0x34	int	field_34	offset added to the buffer at 0x24
+field	FasaAnim::ChannelData	0x38	int	field_38	offset added to the buffer at 0x24
+field	FasaAnim::ChannelData	0x3c	int	field_3c	offset added to the buffer at 0x24
+struct	PixelStorm::CameraSpringTemplate	0x14	Connect::Node	size is a minimum (last field 0x10); dtor releases handles at 0x0c and 0x10
+field	PixelStorm::CameraSpringTemplate	0x0c	Handle	field_0c	released in dtor (handle lookup with check word)
+field	PixelStorm::CameraSpringTemplate	0x10	Handle	field_10	released in dtor (handle lookup with check word)
+struct	PixelStorm::Feedback	0xe8	Connect::Node	size is a minimum (last field 0xe4); ctor 006bb360 initialises most fields, memset of 0x30 bytes at 0x9c
+field	PixelStorm::Feedback	0x10	Handle	field_10	pair with 0x14 (default DAT_01277b08/0c)
+field	PixelStorm::Feedback	0x14	uint	field_14	check word of 0x10
+field	PixelStorm::Feedback	0x18	Handle	field_18	pair with 0x1c (default DAT_01277b08/0c)
+field	PixelStorm::Feedback	0x1c	uint	field_1c	check word of 0x18
+field	PixelStorm::Feedback	0x20	Handle	field_20	pair with 0x24 (default DAT_01277b08/0c)
+field	PixelStorm::Feedback	0x24	uint	field_24	check word of 0x20
+field	PixelStorm::Feedback	0x28	Handle	field_28	pair with 0x2c (default DAT_01277b08/0c)
+field	PixelStorm::Feedback	0x2c	uint	field_2c	check word of 0x28
+field	PixelStorm::Feedback	0x30	byte	field_30	zeroed in ctor
+field	PixelStorm::Feedback	0x31	byte	field_31	zeroed in ctor
+field	PixelStorm::Feedback	0x32	byte	field_32	zeroed in ctor
+field	PixelStorm::Feedback	0x34	uint	field_34	zeroed in ctor
+field	PixelStorm::Feedback	0x38	uint	field_38	zeroed in ctor
+field	PixelStorm::Feedback	0x3c	float	field_3c	0.1f in ctor
+field	PixelStorm::Feedback	0x40	float	field_40	0.1f in ctor
+field	PixelStorm::Feedback	0x44	float	field_44	1.0f in ctor
+field	PixelStorm::Feedback	0x48	float	field_48	1.0f in ctor
+field	PixelStorm::Feedback	0x4c	float	field_4c	0.1f in ctor
+field	PixelStorm::Feedback	0x50	float	field_50	1.0f in ctor
+field	PixelStorm::Feedback	0x54	float	field_54	0.1f in ctor
+field	PixelStorm::Feedback	0x58	float	field_58	1.0f in ctor
+field	PixelStorm::Feedback	0x5c	uint	field_5c	zeroed in ctor
+field	PixelStorm::Feedback	0x60	Handle	field_60	pair with 0x64; compared to DAT_01277b08/0c in a method
+field	PixelStorm::Feedback	0x64	uint	field_64	check word of 0x60
+field	PixelStorm::Feedback	0x68	float	field_68	1.0f in ctor
+field	PixelStorm::Feedback	0x6c	float	field_6c	1.0f in ctor
+field	PixelStorm::Feedback	0x70	float	field_70	1.0f in ctor
+field	PixelStorm::Feedback	0x74	float	field_74	1.0f in ctor; copied to 0x78 in a method
+field	PixelStorm::Feedback	0x78	float	field_78	1.0f in ctor
+field	PixelStorm::Feedback	0x80	Handle	field_80	pair with 0x84 (default DAT_01277b08/0c)
+field	PixelStorm::Feedback	0x84	uint	field_84	check word of 0x80
+field	PixelStorm::Feedback	0x88	float	field_88	1.0f in ctor
+field	PixelStorm::Feedback	0x98	uint	field_98	zeroed in ctor
+field	PixelStorm::Feedback	0x9c	byte[0x30]	field_9c	zeroed by memset in ctor (0x9c-0xcb)
+field	PixelStorm::Feedback	0xcc	uint	field_cc	zeroed in ctor
+field	PixelStorm::Feedback	0xd0	uint	field_d0	zeroed in ctor
+field	PixelStorm::Feedback	0xd4	uint	field_d4	zeroed in ctor
+field	PixelStorm::Feedback	0xd8	Handle	field_d8	checked and called through the handle table in dtor (006bb680)
+field	PixelStorm::Feedback	0xdc	uint	field_dc	zeroed in ctor
+field	PixelStorm::Feedback	0xe0	uint	field_e0	zeroed in ctor
+field	PixelStorm::Feedback	0xe4	uint	field_e4	zeroed in ctor
+struct	PixelStorm::SubEffect	0x54	Connect::Node	size is a minimum (last field 0x50); vf02 serializes 0x10-0x1b and a 0x30-byte block at 0x20
+field	PixelStorm::SubEffect	0x10	uint	field_10	written by vf02 (serialize, 4 bytes)
+field	PixelStorm::SubEffect	0x14	uint	field_14	written by vf02 (serialize, 4 bytes)
+field	PixelStorm::SubEffect	0x18	uint	field_18	written by vf02 (serialize, 4 bytes)
+field	PixelStorm::SubEffect	0x20	byte[0x30]	field_20	block written by vf02 (serialize, 0x30 bytes)
+field	PixelStorm::SubEffect	0x50	void*	field_50	object with vfuncs (slot +0x10 called in dtor)

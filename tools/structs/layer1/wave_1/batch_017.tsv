@@ -1,0 +1,170 @@
+# Struct spec read by tools/ApplyStructs.java. Layer 1 (layout) for wave_1 batch_017.
+# Base classes at offset 0; fields listed only at offsets >= the base SPEC size. Base-range fields are not repeated.
+struct	sr::FlyGhost	0x36c	Elemental::Ghost	base SPEC size 0x04 is a placeholder (Ghost has no proven layout); size is a minimum (last field 0x368); FlyGhost ctor not located, 0x8a holds a byte flag used in a method (unresolved, not listed)
+field	sr::FlyGhost	0x08	float	field_08	scalar in motion update; written with -(f08)*f0c into 0x28
+field	sr::FlyGhost	0x0c	float	field_0c	scalar, multiplied into 0x28
+field	sr::FlyGhost	0x10	float	field_10	scalar, divides a speed term
+field	sr::FlyGhost	0x14	float	field_14	vector/state component; copied to 0x34 and back in 2 methods
+field	sr::FlyGhost	0x18	float	field_18	vector/state component; copied to 0x38 and back
+field	sr::FlyGhost	0x1c	float	field_1c	vector/state component; copied to 0x3c and back
+field	sr::FlyGhost	0x20	float	field_20	vector/state component; copied to 0x40 and back
+field	sr::FlyGhost	0x24	float	field_24	vector/state component; copied to 0x44 and back
+field	sr::FlyGhost	0x28	float	field_28	vector/state component; copied to 0x48 and back; also used in 0x74..0x7c terms
+field	sr::FlyGhost	0x2c	float	field_2c	zeroed or set in a method
+field	sr::FlyGhost	0x30	float	field_30	scaled by 1.5 in a method
+field	sr::FlyGhost	0x34	float	field_34	copy of 0x14 (previous state)
+field	sr::FlyGhost	0x38	float	field_38	copy of 0x18 (previous state)
+field	sr::FlyGhost	0x3c	float	field_3c	copy of 0x1c (previous state)
+field	sr::FlyGhost	0x40	float	field_40	copy of 0x20 (previous state)
+field	sr::FlyGhost	0x44	float	field_44	copy of 0x24 (previous state)
+field	sr::FlyGhost	0x48	float	field_48	copy of 0x28 (previous state)
+field	sr::FlyGhost	0x50	float	field_50	3x4 matrix/vector term, rotated in a method (0x50..0x7c)
+field	sr::FlyGhost	0x54	float	field_54	matrix/vector term (0x50..0x7c)
+field	sr::FlyGhost	0x58	float	field_58	matrix/vector term (0x50..0x7c)
+field	sr::FlyGhost	0x5c	float	field_5c	matrix/vector term (0x50..0x7c)
+field	sr::FlyGhost	0x60	float	field_60	matrix/vector term (0x50..0x7c)
+field	sr::FlyGhost	0x64	float	field_64	matrix/vector term (0x50..0x7c)
+field	sr::FlyGhost	0x68	float	field_68	matrix/vector term (0x50..0x7c)
+field	sr::FlyGhost	0x6c	float	field_6c	matrix/vector term (0x50..0x7c)
+field	sr::FlyGhost	0x70	float	field_70	matrix/vector term (0x50..0x7c)
+field	sr::FlyGhost	0x74	float	field_74	matrix/vector term (0x50..0x7c), assigned from 0x20 in one method
+field	sr::FlyGhost	0x78	float	field_78	matrix/vector term (0x50..0x7c), assigned from 0x24 in one method
+field	sr::FlyGhost	0x7c	float	field_7c	matrix/vector term (0x50..0x7c), assigned from 0x28 in one method
+field	sr::FlyGhost	0x84	float	field_84	angle-like value, converted by 100*pi/180 in a method
+field	sr::FlyGhost	0x8c	void*	field_8c	child object pointer; vtable call +0x8 (float getter)
+field	sr::FlyGhost	0xac	void*	field_ac	child object pointer; vtable call +0x8
+field	sr::FlyGhost	0xcc	void*	field_cc	child object pointer; vtable call +0x8
+field	sr::FlyGhost	0xec	void*	field_ec	child object pointer; vtable call +0x8
+field	sr::FlyGhost	0x10c	void*	field_10c	child object pointer; vtable call +0x8
+field	sr::FlyGhost	0x12c	void*	field_12c	child object pointer; vtable call +0x8
+field	sr::FlyGhost	0x14c	void*	field_14c	child object pointer; vtable call +0xc
+field	sr::FlyGhost	0x188	void*	field_188	child object pointer; vtable call +0xc
+field	sr::FlyGhost	0x1c4	void*	field_1c4	child object pointer; vtable call +0xc
+field	sr::FlyGhost	0x200	void*	field_200	child object pointer; vtable call +0xc
+field	sr::FlyGhost	0x368	void*	field_368	child object pointer; vtable call +0xc
+
+struct	sr::srLightManager	0x32c	Elemental::LightManager	base SPEC size 0x04 is an upper bound (vftable only, base layout unknown); size is a minimum (last field 0x328); no alloc size seen
+field	sr::srLightManager	0x04	int	field_04	getter returns it; compared to 0 in 2 methods
+field	sr::srLightManager	0x08	int	field_08	state value, compared to 8 in a method
+field	sr::srLightManager	0x0c	int	field_0c	getter returns it; compared to 0
+field	sr::srLightManager	0x10	int	field_10	mode value, compared to 1 and 2
+field	sr::srLightManager	0x30	int	field_30	set from a computed value
+field	sr::srLightManager	0x34	int	field_34	set to 1 in a method; zero test in another
+field	sr::srLightManager	0x38	int	field_38	count; loop bound (0 < n)
+field	sr::srLightManager	0x40	void*	field_40	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x58	int	field_58	zeroed in a method
+field	sr::srLightManager	0x5c	int	field_5c	index/offset added to a byte-array base; byte flags at that index
+field	sr::srLightManager	0xc8	int	field_c8	set from DAT_01277b08 in a method
+field	sr::srLightManager	0xcc	int	field_cc	set from DAT_01277b0c in a method
+field	sr::srLightManager	0xd0	Handle	hField_d0	handle checked against g_HandleTable_check (generation)
+field	sr::srLightManager	0xdc	void*	field_dc	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0xe4	int	field_e4	zeroed in a method; compared to 0 in another
+field	sr::srLightManager	0xe8	uint	field_e8	count; compared with param+1 in a method
+field	sr::srLightManager	0xec	void*	field_ec	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0xf8	Handle	hField_f8	handle checked against g_HandleTable_check
+field	sr::srLightManager	0xfc	uint	field_fc	count compared to 2; copied into a record
+field	sr::srLightManager	0x100	byte	field_100	bool flag (!= 0 tested)
+field	sr::srLightManager	0x104	void*	field_104	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x10c	void*	records_10c	array of 0xf0-byte records (stride 0xf0, field 0x94 in record set to -1)
+field	sr::srLightManager	0x114	void*	field_114	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x11c	uint	field_11c	set to a uint value in a method
+field	sr::srLightManager	0x120	int	field_120	record count for the 0xf0 array at 0x10c (0 < n loop)
+field	sr::srLightManager	0x124	int	field_124	counter, incremented
+field	sr::srLightManager	0x130	void*	field_130	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x13c	void*	field_13c	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x144	void*	field_144	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x14c	void*	field_14c	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x1d8	void*	field_1d8	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x1e0	int	field_1e0	zeroed in a method; compared with 0x1e4
+field	sr::srLightManager	0x1e4	int	field_1e4	zeroed in a method; compared with 0
+field	sr::srLightManager	0x1e8	int	field_1e8	zeroed in a method
+field	sr::srLightManager	0x288	int	field_288	set to 10 in a method
+field	sr::srLightManager	0x290	float	field_290	set from a double constant in a method
+field	sr::srLightManager	0x298	void*	field_298	freed, then zeroed
+field	sr::srLightManager	0x29c	int	field_29c	zeroed in a method
+field	sr::srLightManager	0x2a8	void*	field_2a8	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x2b0	void*	array_2b0	uint array indexed by (handle & 0xffff); freed when non-null
+field	sr::srLightManager	0x2b8	uint	field_2b8	index set to handle & 0xffff
+field	sr::srLightManager	0x2bc	int	field_2bc	counter, incremented
+field	sr::srLightManager	0x2c4	int	field_2c4	copied from 0x2c8 or zeroed
+field	sr::srLightManager	0x2c8	int	field_2c8	set from a parameter
+field	sr::srLightManager	0x2cc	int	field_2cc	set from a parameter or zeroed
+field	sr::srLightManager	0x2d0	int	field_2d0	count; loop bound
+field	sr::srLightManager	0x2d4	int	field_2d4	high-water index, raised in a method
+field	sr::srLightManager	0x2d8	void*	array_2d8	int array indexed by index (returned element)
+field	sr::srLightManager	0x2dc	uint	field_2dc	compared with 0x2d4
+field	sr::srLightManager	0x2e0	int	field_2e0	count; loop bound
+field	sr::srLightManager	0x2e8	void*	array_2e8	int array indexed by parameter (returned element)
+field	sr::srLightManager	0x2f0	int	field_2f0	getter returns it
+field	sr::srLightManager	0x2f8	void*	array_2f8	int array indexed by parameter (returned element)
+field	sr::srLightManager	0x300	int	field_300	getter returns it
+field	sr::srLightManager	0x308	void*	field_308	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x310	int	field_310	count; loop bound
+field	sr::srLightManager	0x318	void*	array_318	int array indexed by parameter (returned element)
+field	sr::srLightManager	0x320	int	field_320	count; loop bound
+field	sr::srLightManager	0x328	void*	array_328	int array indexed by parameter (returned element)
+
+struct	Adept::DecalSet	0x124	Elemental::Primitive	base Elemental::Primitive (SPEC 0xe0); ctor zeroes fields and inits a CRITICAL_SECTION at 0x10c (24 bytes); size is a minimum
+field	Adept::DecalSet	0xe0	int	field_e0	zeroed in ctor; compared to 0 in a method
+field	Adept::DecalSet	0xe4	int	field_e4	zeroed in ctor
+field	Adept::DecalSet	0xe8	int	field_e8	set to 0x555 in ctor
+field	Adept::DecalSet	0xec	int	field_ec	set to 0xe38 in ctor
+field	Adept::DecalSet	0xf8	int	field_f8	zeroed in ctor
+field	Adept::DecalSet	0xfc	int	field_fc	zeroed in ctor
+field	Adept::DecalSet	0x104	int	field_104	zeroed in ctor; compared to 0 in a method
+field	Adept::DecalSet	0x108	int	field_108	zeroed in ctor
+field	Adept::DecalSet	0x10c	byte[0x18]	critSection_10c	CRITICAL_SECTION, InitializeCriticalSection in ctor
+
+struct	Elemental::IndexedPrimitive	0x118	Elemental::Primitive	base Elemental::Primitive (SPEC 0xe0); size is a minimum (last field 0x114)
+field	Elemental::IndexedPrimitive	0xe0	int	field_e0	zeroed in ctor
+field	Elemental::IndexedPrimitive	0xe8	ushort	field_e8	zeroed in ctor
+field	Elemental::IndexedPrimitive	0xec	ushort	field_ec	zeroed in ctor
+field	Elemental::IndexedPrimitive	0xf0	int	field_f0	set from DAT_01277b08 in ctor (after zeroing)
+field	Elemental::IndexedPrimitive	0xf4	int	field_f4	set from DAT_01277b0c in ctor (after zeroing)
+field	Elemental::IndexedPrimitive	0xf8	int	field_f8	zeroed in ctor
+field	Elemental::IndexedPrimitive	0xfc	int	field_fc	zeroed in ctor
+field	Elemental::IndexedPrimitive	0x104	int	field_104	zeroed in ctor
+field	Elemental::IndexedPrimitive	0x108	int	field_108	zeroed in ctor
+field	Elemental::IndexedPrimitive	0x110	int	field_110	zeroed in ctor
+field	Elemental::IndexedPrimitive	0x114	int	field_114	zeroed in ctor
+
+struct	Elemental::LightShaftPrimitive	0xe0	Elemental::Primitive	exact size: operator new 0xe0 before ctor; no own fields found (only base 0xc8 read)
+
+struct	Elemental::SortedPrimitive	0xee	Elemental::Primitive	base Elemental::Primitive (SPEC 0xe0); size is a minimum (last field 0xed)
+field	Elemental::SortedPrimitive	0xe0	void*	field_e0	zeroed in ctor; freed with Mem_FreeOrRelease when non-null
+field	Elemental::SortedPrimitive	0xe4	int	field_e4	zeroed in ctor
+field	Elemental::SortedPrimitive	0xe8	ushort	field_e8	read in a method; multiplied with byte 0xed
+field	Elemental::SortedPrimitive	0xea	ushort	field_ea	read in a method; added to a param counter
+field	Elemental::SortedPrimitive	0xed	byte	field_ed	flag/count byte read in a method
+
+struct	Elemental::TextPrimitive	0x250	Elemental::Primitive	base Elemental::Primitive (SPEC 0xe0); ctor sets defaults (0.0015, 0.0027, 720.0, 1280.0); size is a minimum (last field 0x24c)
+field	Elemental::TextPrimitive	0xe0	int	field_e0	copied as part of a 3-dword block (0xe0..0xe8) in a method
+field	Elemental::TextPrimitive	0xe4	int	field_e4	copied as part of a 3-dword block in a method
+field	Elemental::TextPrimitive	0xe8	int	field_e8	copied as part of a 3-dword block in a method
+field	Elemental::TextPrimitive	0x100	void*	bufRef_100	buffer pointer, refcount at ptr-4 released with InterlockedDecrement; zeroed in ctor
+field	Elemental::TextPrimitive	0x104	uint	field_104	copied in a method
+field	Elemental::TextPrimitive	0x108	uint	field_108	copied in 2 methods
+field	Elemental::TextPrimitive	0x10c	float	field_10c	set to 1.0 in ctor (shared default)
+field	Elemental::TextPrimitive	0x110	float	field_110	set to 1.0 in ctor (shared default); scales a term in a method
+field	Elemental::TextPrimitive	0x120	int	field_120	zeroed in ctor (shared default)
+field	Elemental::TextPrimitive	0x124	int	field_124	zeroed in ctor (shared default)
+field	Elemental::TextPrimitive	0x128	int	field_128	zeroed in ctor (shared default)
+field	Elemental::TextPrimitive	0x12c	float	field_12c	set to 1.0 in ctor (shared default)
+field	Elemental::TextPrimitive	0x130	void*	array_130	array of 0x20-byte records; freed/indexed by count at 0x134; zeroed in ctor
+field	Elemental::TextPrimitive	0x134	int	field_134	record count for array at 0x130; zeroed in ctor
+field	Elemental::TextPrimitive	0x138	float	field_138	set to 0.0015 in ctor
+field	Elemental::TextPrimitive	0x13c	float	field_13c	set to 0.0027 in ctor; scales a term in a method
+field	Elemental::TextPrimitive	0x144	float	field_144	set to 720.0 in ctor (default width)
+field	Elemental::TextPrimitive	0x148	float	field_148	set to 1280.0 in ctor (default height)
+field	Elemental::TextPrimitive	0x24c	uint	field_24c	copied from param+0x21c in a method
+
+struct	PixelStorm::LayerInstance	0xe0	Elemental::Primitive	no own fields found in ctor or methods (vftable only); size is the base size (minimum)
+
+struct	sr::SegmentSet	0x100	Elemental::Primitive	base Elemental::Primitive (SPEC 0xe0); ctor zeroes fields; size is a minimum (last field 0xfc)
+field	sr::SegmentSet	0xe0	int	field_e0	zeroed in ctor
+field	sr::SegmentSet	0xe4	int	field_e4	zeroed in ctor
+field	sr::SegmentSet	0xec	int	field_ec	count; loop bound (0 < n); zeroed in ctor
+field	sr::SegmentSet	0xf0	void*	field_f0	freed with Mem_FreeOrRelease when non-null; zeroed in ctor
+field	sr::SegmentSet	0xf4	int	field_f4	zeroed in ctor
+field	sr::SegmentSet	0xf8	void*	field_f8	freed with Mem_FreeOrRelease when non-null; zeroed in ctor
+field	sr::SegmentSet	0xfc	int	field_fc	zeroed in ctor

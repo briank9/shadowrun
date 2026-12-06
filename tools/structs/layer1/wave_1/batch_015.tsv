@@ -1,0 +1,30 @@
+# wave 1 batch 015 (10 classes). Layout from ctors/dtors and field_usage.py; base sizes from wave_0 batch_002 and wave_0p batch_003/004.
+# Only offsets >= the base size are listed. Base-region accesses (e.g. Texture 0x40-0x64, DInput 0x2c-0x40) belong to the base spec.
+struct	DirectX::DeviceValueBinding	0x08	DirectX::DeviceBinding	size is a minimum = base size; no own fields seen (vf00 only touches base vftable and field_04)
+struct	PC::DInput	0x5c	DirectX::GenericInput	size is a minimum, covers field at 0x58; no alloc seen in dtor; GenericInput base size 0x49, 0x49-0x4f padding/unknown
+field	PC::DInput	0x50	void*	hwnd	HWND: ClientToScreen target, compared with GetForegroundWindow result in a method
+field	PC::DInput	0x58	void*	field_58	object pointer released via vfunc +0x8 in dtor (guarded by non-null); non-null tested in a method
+struct	Elemental::RasterizerElemental	0x34	DirectX::Rasterizer	size is a minimum, covers field at 0x30; base Rasterizer size 0x24; ctor_dtor 0057efc0 zeroes 0x24-0x30
+field	Elemental::RasterizerElemental	0x24	Handle	field_24	handle, refcount released (InterlockedDecrement at entry+0xc, then vf07) in ctor and dtor; zeroed in ctor
+field	Elemental::RasterizerElemental	0x28	Handle	field_28	handle, same release pattern as 0x24; zeroed in ctor
+field	Elemental::RasterizerElemental	0x2c	Handle	field_2c	handle, same release pattern as 0x24; zeroed in ctor
+field	Elemental::RasterizerElemental	0x30	uint	field_30	zeroed in ctor only
+struct	Elemental::AtomList	0x80	Elemental::Atom	exact size: alloc 0x80 in ctor 00572620 (base Atom vftable only, size 0x04; 0x04-0x6f unknown)
+field	Elemental::AtomList	0x70	void*	field_70	array of Handle (4-byte entries, element dtor TableRef_ReleaseEntry), header count at -4; zeroed in ctor; freed in dtor
+field	Elemental::AtomList	0x74	int	field_74	element count for the array at 0x70 (loop bound in 6 methods); zeroed in ctor
+struct	Elemental::LOD	0x78	Elemental::Atom	size is a minimum, covers field at 0x74; no ctor allocation found (dtor 00571e60 only); base Atom size 0x04
+field	Elemental::LOD	0x70	void*	field_70	array of 0x0c-byte records (element dtor at 005719d0), header count at -4; freed in dtor
+field	Elemental::LOD	0x74	int	field_74	element count for the array at 0x70 (loop bound in 5 methods)
+struct	Elemental::CubeTexture	0x70	Elemental::BaseTexture	exact size: alloc 0x70 in ctor 00569210 (base BaseTexture size 0x68; 0x68-0x6f unknown, no own fields seen)
+struct	Elemental::Texture	0x70	Elemental::BaseTexture	exact size: alloc 0x70 in ctor 00568e60 (base BaseTexture size 0x68; 0x68-0x6f unknown, no own fields seen)
+struct	Elemental::VolumeTexture	0x68	Elemental::BaseTexture	size is a minimum = base size; no ctor found; all accessed offsets (0x58-0x64) are base-region
+struct	Elemental::EnvMap	0x170	Elemental::Child	exact size: alloc 0x170 in EnvMap_CreateIfAlloc 00550dc0 (base Child size 0x150)
+field	Elemental::EnvMap	0x150	uint	field_150	set to 0x100 in ctor
+field	Elemental::EnvMap	0x154	uint	field_154	zeroed in ctor
+field	Elemental::EnvMap	0x158	uint	field_158	zeroed in ctor, then set from DAT_01277b08
+field	Elemental::EnvMap	0x15c	uint	field_15c	zeroed in ctor, then set from DAT_01277b0c
+field	Elemental::EnvMap	0x160	void*	field_160	refcounted object pointer (InterlockedDecrement at ptr-4, freed at zero) in dtor; zeroed in ctor; non-null tested in a method
+struct	Elemental::Group	0x160	Elemental::Child	size is a minimum, covers field at 0x15c; base Child size 0x150; no exact alloc seen
+field	Elemental::Group	0x154	void*	field_154	set from an allocation (std::bad_alloc::ctor_dtor result) in ctor
+field	Elemental::Group	0x158	uint	field_158	zeroed in ctor
+field	Elemental::Group	0x15c	int	field_15c	-1 in ctor (unset index)

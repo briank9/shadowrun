@@ -1,0 +1,102 @@
+# wave 1 batch 037: 10 classes. Layout from ctor_dtor/vf01/vf02/vf0E bodies. Sizes are minimums unless said otherwise.
+struct	PixelStorm::Wiggler	0x64	PixelStorm::Physics	base Physics SPEC 0x04 (low confidence); size is a minimum; byte at 0x59 (set to 0x18 in vf01) not listed because it overlaps the float at 0x58
+field	PixelStorm::Wiggler	0x50	float	field_50	position x; copied to/from param in vf0E
+field	PixelStorm::Wiggler	0x54	float	field_54	position y; copied to/from param in vf0E
+field	PixelStorm::Wiggler	0x58	float	field_58	position z; copied to/from param in vf0E
+field	PixelStorm::Wiggler	0x60	void*	field_60	object from ClassFactory_CreateObject in vf01; vfunc 0x10 in dtor, vfunc 0x2c in vf0E
+
+struct	PixelStorm::ColorFunction	0x34	PixelStorm::Pixy	base Pixy SPEC 0x08 (low confidence); size is a minimum; ctor_dtor body is the destructor
+field	PixelStorm::ColorFunction	0x0c	int	field_0c	count; multiplied into loop bounds in vf01/vf02
+field	PixelStorm::ColorFunction	0x10	void*	field_10	pool block freed with Pool_FreeBlock in vf02
+field	PixelStorm::ColorFunction	0x18	uint	field_18	packed count (low 30 bits); stored as count*0.5 float in vf01
+field	PixelStorm::ColorFunction	0x1c	void*	field_1c	freed with Mem_FreeOrRelease in dtor; zeroed in dtor
+field	PixelStorm::ColorFunction	0x20	uint	field_20	zeroed in dtor; set to the same value as 0x1c in vf01
+field	PixelStorm::ColorFunction	0x24	void*	field_24	object; vfunc 0x10 in dtor, set in vf01
+field	PixelStorm::ColorFunction	0x28	void*	field_28	object; vfunc 0x10 in dtor, set in vf01
+field	PixelStorm::ColorFunction	0x2c	void*	field_2c	object; vfunc 0x10 in dtor, set in vf01
+field	PixelStorm::ColorFunction	0x30	void*	field_30	object; vfunc 0x10 in dtor, set in vf01
+
+struct	PixelStorm::Function	0x1c	PixelStorm::Pixy	base Pixy SPEC 0x08 (low confidence); size is a minimum; bytes 0x09/0x0a/0x0b (1-byte serialize in vf01/vf02) not listed, they overlap the int at 0x08
+field	PixelStorm::Function	0x08	int	field_08	count 0..4; nonzero gates the slot loop in dtor; serialized as 4 bytes
+field	PixelStorm::Function	0x0c	void*[4]	field_0c	4 object slots 0x0c-0x1b; dtor calls vfunc 0x10 on each until null
+
+struct	PixelStorm::HexTubeRenderer	0xa3	PixelStorm::TubeRenderer	base TubeRenderer SPEC 0x04 (clamped, low confidence); size is a minimum; layout shared by all tube renderers
+field	PixelStorm::HexTubeRenderer	0x51	byte	field_51	read in vf01 (config-guarded)
+field	PixelStorm::HexTubeRenderer	0x52	byte	field_52	read in vf01
+field	PixelStorm::HexTubeRenderer	0x8a	byte	field_8a	read in vf01
+field	PixelStorm::HexTubeRenderer	0x90	uint	field_90	used in vf14
+field	PixelStorm::HexTubeRenderer	0x94	uint	field_94	used in vf14
+field	PixelStorm::HexTubeRenderer	0x98	uint	field_98	used in vf14
+field	PixelStorm::HexTubeRenderer	0x9c	uint	field_9c	used in vf14
+field	PixelStorm::HexTubeRenderer	0xa1	byte	field_a1	used in vf14
+field	PixelStorm::HexTubeRenderer	0xa2	byte	field_a2	used in vf14
+
+struct	PixelStorm::PentaTubeRenderer	0xa3	PixelStorm::TubeRenderer	base TubeRenderer SPEC 0x04 (clamped, low confidence); size is a minimum; layout shared by all tube renderers
+field	PixelStorm::PentaTubeRenderer	0x51	byte	field_51	read in vf01 (config-guarded)
+field	PixelStorm::PentaTubeRenderer	0x52	byte	field_52	read in vf01
+field	PixelStorm::PentaTubeRenderer	0x8a	byte	field_8a	read in vf01
+field	PixelStorm::PentaTubeRenderer	0x90	uint	field_90	used in vf14
+field	PixelStorm::PentaTubeRenderer	0x94	uint	field_94	used in vf14
+field	PixelStorm::PentaTubeRenderer	0x98	uint	field_98	used in vf14
+field	PixelStorm::PentaTubeRenderer	0x9c	uint	field_9c	used in vf14
+field	PixelStorm::PentaTubeRenderer	0xa1	byte	field_a1	used in vf14
+field	PixelStorm::PentaTubeRenderer	0xa2	byte	field_a2	used in vf14
+
+struct	PixelStorm::RibbonCrossRenderer	0xa3	PixelStorm::TubeRenderer	base TubeRenderer SPEC 0x04 (clamped, low confidence); size is a minimum; layout shared by all tube renderers
+field	PixelStorm::RibbonCrossRenderer	0x51	byte	field_51	read in vf01 (config-guarded)
+field	PixelStorm::RibbonCrossRenderer	0x52	byte	field_52	read in vf01
+field	PixelStorm::RibbonCrossRenderer	0x8a	byte	field_8a	read in vf01
+field	PixelStorm::RibbonCrossRenderer	0x90	uint	field_90	used in vf14
+field	PixelStorm::RibbonCrossRenderer	0x94	uint	field_94	used in vf14
+field	PixelStorm::RibbonCrossRenderer	0x98	uint	field_98	used in vf14
+field	PixelStorm::RibbonCrossRenderer	0x9c	uint	field_9c	used in vf14
+field	PixelStorm::RibbonCrossRenderer	0xa1	byte	field_a1	used in vf14
+field	PixelStorm::RibbonCrossRenderer	0xa2	byte	field_a2	used in vf14
+
+struct	PixelStorm::RibbonRenderer	0xa3	PixelStorm::TubeRenderer	base TubeRenderer SPEC 0x04 (clamped, low confidence); size is a minimum; layout shared by all tube renderers
+field	PixelStorm::RibbonRenderer	0x51	byte	field_51	read in vf01 (config-guarded)
+field	PixelStorm::RibbonRenderer	0x52	byte	field_52	read in vf01
+field	PixelStorm::RibbonRenderer	0x8a	byte	field_8a	read in vf01
+field	PixelStorm::RibbonRenderer	0x90	uint	field_90	used in vf14
+field	PixelStorm::RibbonRenderer	0x94	uint	field_94	used in vf14
+field	PixelStorm::RibbonRenderer	0x98	uint	field_98	used in vf14
+field	PixelStorm::RibbonRenderer	0x9c	uint	field_9c	used in vf14
+field	PixelStorm::RibbonRenderer	0xa1	byte	field_a1	used in vf14
+field	PixelStorm::RibbonRenderer	0xa2	byte	field_a2	used in vf14
+
+struct	PixelStorm::SquareTubeRenderer	0xa3	PixelStorm::TubeRenderer	base TubeRenderer SPEC 0x04 (clamped, low confidence); size is a minimum; layout shared by all tube renderers
+field	PixelStorm::SquareTubeRenderer	0x51	byte	field_51	read in vf01 (config-guarded)
+field	PixelStorm::SquareTubeRenderer	0x52	byte	field_52	read in vf01
+field	PixelStorm::SquareTubeRenderer	0x8a	byte	field_8a	read in vf01
+field	PixelStorm::SquareTubeRenderer	0x90	uint	field_90	used in vf14
+field	PixelStorm::SquareTubeRenderer	0x94	uint	field_94	used in vf14
+field	PixelStorm::SquareTubeRenderer	0x98	uint	field_98	used in vf14
+field	PixelStorm::SquareTubeRenderer	0x9c	uint	field_9c	used in vf14
+field	PixelStorm::SquareTubeRenderer	0xa1	byte	field_a1	used in vf14
+field	PixelStorm::SquareTubeRenderer	0xa2	byte	field_a2	used in vf14
+
+struct	PixelStorm::TriTubeRenderer	0xa3	PixelStorm::TubeRenderer	base TubeRenderer SPEC 0x04 (clamped, low confidence); size is a minimum; layout shared by all tube renderers
+field	PixelStorm::TriTubeRenderer	0x51	byte	field_51	read in vf01 (config-guarded)
+field	PixelStorm::TriTubeRenderer	0x52	byte	field_52	read in vf01
+field	PixelStorm::TriTubeRenderer	0x8a	byte	field_8a	read in vf01
+field	PixelStorm::TriTubeRenderer	0x90	uint	field_90	used in vf14
+field	PixelStorm::TriTubeRenderer	0x94	uint	field_94	used in vf14
+field	PixelStorm::TriTubeRenderer	0x98	uint	field_98	used in vf14
+field	PixelStorm::TriTubeRenderer	0x9c	uint	field_9c	used in vf14
+field	PixelStorm::TriTubeRenderer	0xa1	byte	field_a1	used in vf14
+field	PixelStorm::TriTubeRenderer	0xa2	byte	field_a2	used in vf14
+
+struct	TnT::UploadManagerBase	0xb8	TnT::IUploadManager	base IUploadManager SPEC 0xa4 (size is a minimum); ctor-set fields at 0x08-0x6c and strings at 0x18/0x34/0x50 lie inside the base range and are not listed
+field	TnT::UploadManagerBase	0xa4	uint	field_a4	zeroed in ctor; written from DVar3 in vf07/vf08
+field	TnT::UploadManagerBase	0xa8	uint	field_a8	default 16000 in ctor
+field	TnT::UploadManagerBase	0xac	ushort	field_ac	default 0x50 in ctor
+field	TnT::UploadManagerBase	0xae	byte	field_ae	zeroed in ctor
+field	TnT::UploadManagerBase	0xaf	byte	field_af	zeroed in ctor
+field	TnT::UploadManagerBase	0xb0	byte	field_b0	zeroed in ctor
+field	TnT::UploadManagerBase	0xb1	bool	flag_b1	zeroed in ctor; gates Ordinal_4 on 0x6c in vf08
+field	TnT::UploadManagerBase	0xb2	byte	field_b2	zeroed in ctor
+field	TnT::UploadManagerBase	0xb3	byte	field_b3	zeroed in ctor
+field	TnT::UploadManagerBase	0xb4	bool	flag_b4	zeroed in ctor; gates work in vf07/vf08
+field	TnT::UploadManagerBase	0xb5	bool	flag_b5	set to 1 in vf07 when flag_b4 is 0
+field	TnT::UploadManagerBase	0xb6	bool	flag_b6	re-entry guard in vf07: set to 1 on entry, 0 on exit
+field	TnT::UploadManagerBase	0xb7	byte	field_b7	zeroed in ctor

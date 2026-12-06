@@ -1,0 +1,84 @@
+# wave 1 batch 038 (10 classes). Layer 1 layout only. Base at offset 0; own fields listed only from the base SPEC size up.
+struct	TnT::CExecuteScriptRequest	0x7f	TnT::IUploadRequest	no own fields proven; size = base size only. ctor writes strings at 0x04/0x20/0x3c and flag 0x58, all inside the base range (base spec does not split them)
+struct	TnT::CUploadFileRequest	0x7f	TnT::IUploadRequest	no own fields proven beyond base; ctors write 0x74/0x78/0x7d/0x7e which are base fields (IUploadRequest spec); 0x7d byte written from param in ctor 00988240 only
+struct	sr::srAIBlackboard	0x18	gaia::AIBlackboard	no own fields; ctor only re-stores vftable over the base vftable; size = base size
+struct	sr::srAIEmotion	0x2c	gaia::AIEmotion	no own fields; ctor only re-stores vftable over the base vftable; size = base size
+struct	sr::srAIEntity	0x41a	gaia::AIEntity	derived fields from 0x1d0 (base size); ctor 00954b50 initialises them; size is a minimum (last field short at 0x418)
+field	sr::srAIEntity	0x1d0	Handle	handle	zeroed in ctor; validated through g_HandleTable in methods
+field	sr::srAIEntity	0x1d4	void*	ptr_1d4	deref +0x44c (short) in one method
+field	sr::srAIEntity	0x218	uint	flags_218	ctor clears low 4 bits (&= 0xfffffff0)
+field	sr::srAIEntity	0x21c	float	field_21c	vector component, used together with 0x220/0x224
+field	sr::srAIEntity	0x220	float	field_220	vector component
+field	sr::srAIEntity	0x224	float	field_224	vector component
+field	sr::srAIEntity	0x232	byte	byte_232	zeroed in ctor
+field	sr::srAIEntity	0x234	void*	vec_234	vector begin (indexed with 0x238), freed in ctor/dtor area
+field	sr::srAIEntity	0x238	int	count_238	loop count for vec at 0x234
+field	sr::srAIEntity	0x240	float	field_240	1.0 in ctor
+field	sr::srAIEntity	0x244	uint	field_244	zeroed in ctor
+field	sr::srAIEntity	0x248	float	field_248	set in ctor (large negative default)
+field	sr::srAIEntity	0x24c	byte	byte_24c	zeroed in ctor
+field	sr::srAIEntity	0x280	uint	field_280	zeroed in ctor
+field	sr::srAIEntity	0x284	uint	field_284	zeroed in ctor
+field	sr::srAIEntity	0x288	uint	field_288	zeroed in ctor
+field	sr::srAIEntity	0x28c	uint	field_28c	zeroed in ctor
+field	sr::srAIEntity	0x2a8	uint	field_2a8	zeroed in ctor
+field	sr::srAIEntity	0x2ac	uint	field_2ac	zeroed in ctor
+field	sr::srAIEntity	0x2b0	uint	field_2b0	zeroed in ctor
+field	sr::srAIEntity	0x2b4	uint	field_2b4	zeroed in ctor
+field	sr::srAIEntity	0x2b8	byte[0x20]	vec_2b8	array of 2 elements of 0x10 bytes (_eh_vector_constructor_iterator_ count 2, size 0x10)
+field	sr::srAIEntity	0x2dc	void*	alloc_2dc	freed (Mem_FreeOrRelease) in ctor/dtor, zeroed after
+field	sr::srAIEntity	0x2e0	uint	field_2e0	zeroed in ctor
+field	sr::srAIEntity	0x2e4	uint	field_2e4	zeroed in ctor
+field	sr::srAIEntity	0x2ec	void*	alloc_2ec	freed (Mem_FreeOrRelease) in ctor/dtor, zeroed after
+field	sr::srAIEntity	0x2f0	uint	field_2f0	zeroed in ctor
+field	sr::srAIEntity	0x2f4	uint	field_2f4	zeroed in ctor
+field	sr::srAIEntity	0x2fc	void*	ptr_2fc	allocated object pointer set in ctor 00954b50
+field	sr::srAIEntity	0x300	uint	field_300	zeroed in ctor
+field	sr::srAIEntity	0x304	int	index_304	-1 in ctor (unset index)
+field	sr::srAIEntity	0x30c	void*	ptr_30c	allocated object pointer set in ctor 00954b50
+field	sr::srAIEntity	0x310	uint	field_310	zeroed in ctor
+field	sr::srAIEntity	0x314	int	index_314	-1 in ctor (unset index)
+field	sr::srAIEntity	0x318	void*	ptr_318	nonzero-checked, zeroed in a method
+field	sr::srAIEntity	0x328	int	state_328	compared with 2 and 3 in methods
+field	sr::srAIEntity	0x32c	int	field_32c	tested and set in methods
+field	sr::srAIEntity	0x340	float	time_340	0 means unset; compared against elapsed time
+field	sr::srAIEntity	0x344	int	field_344	compared with 1 in a method
+field	sr::srAIEntity	0x348	int	index_348	set to -1 in a method
+field	sr::srAIEntity	0x361	byte	byte_361	zeroed in ctor
+field	sr::srAIEntity	0x418	short	field_418	nonzero-checked, passed to Table_GetEntryField4
+struct	sr::srAIStimulus	0x74	gaia::AIStimulus	game-side stimulus; base size 0x68; size is a minimum (last field uint at 0x70)
+field	sr::srAIStimulus	0x68	byte	byte_68	zeroed in ctor
+field	sr::srAIStimulus	0x6c	float	field_6c	-10.0 (0xc1200000) in ctor
+field	sr::srAIStimulus	0x70	uint	field_70	returned by a getter method
+struct	gaia::AIMap_FlyPath	0x1a9	gaia::AIUtil_AStar	base size 0xe0 from AIUtil_AStar spec; size is a minimum (byte at 0x1a8 set in ctor 00606910)
+field	gaia::AIMap_FlyPath	0xe4	void*	alloc_e4	freed (Mem_FreeOrRelease) in dtor, zeroed in ctors
+field	gaia::AIMap_FlyPath	0xe8	uint	field_e8	zeroed in ctors
+field	gaia::AIMap_FlyPath	0xec	uint	field_ec	zeroed in ctors
+field	gaia::AIMap_FlyPath	0xf0	uint	field_f0	zeroed in ctor 00606910
+field	gaia::AIMap_FlyPath	0x1a8	byte	byte_1a8	zeroed in ctor 00606910 after Obj_ResetDefaults
+struct	gaia::AIMap_GridPath	0x1a9	gaia::AIUtil_AStar	base size 0xe0 from AIUtil_AStar spec; size is a minimum (byte at 0x1a8 set in ctor 006076f0)
+field	gaia::AIMap_GridPath	0xe4	void*	alloc_e4	freed (Mem_FreeOrRelease) in dtor, zeroed in ctors
+field	gaia::AIMap_GridPath	0xe8	uint	field_e8	zeroed in ctors
+field	gaia::AIMap_GridPath	0xec	uint	field_ec	zeroed in ctors
+field	gaia::AIMap_GridPath	0xf0	uint	field_f0	zeroed in ctor 006076f0
+field	gaia::AIMap_GridPath	0x1a8	byte	byte_1a8	zeroed in ctor 006076f0 after Obj_ResetDefaults
+struct	gaia::AIMap_NodePath	0x16c	gaia::AIUtil_AStar	base size 0xe0 from AIUtil_AStar spec; size is a minimum (flags at 0x168)
+field	gaia::AIMap_NodePath	0xe4	void*	alloc_e4	freed (Mem_FreeOrRelease) in dtor, zeroed in ctors
+field	gaia::AIMap_NodePath	0xe8	uint	field_e8	zeroed in ctors
+field	gaia::AIMap_NodePath	0xec	uint	field_ec	zeroed in ctors
+field	gaia::AIMap_NodePath	0xf0	uint	field_f0	zeroed in ctor 005d5260
+field	gaia::AIMap_NodePath	0x168	uint	flags_168	bit 1 and bit 2 tested in methods
+struct	sr::srThreat	0x520	gaia::Threat	game threat; base size 0x4d0; size is a minimum (last field double at 0x518)
+field	sr::srThreat	0x4d0	byte[0xf]	flags_4d0	bytes 0x4d0-0x4de all zeroed in ctors 00957420/009574f0/00958c70
+field	sr::srThreat	0x4e0	float	field_4e0	0 in ctor 00957420, 1.0 in a method
+field	sr::srThreat	0x4e4	float	field_4e4	zeroed in ctor 00957420, 1.0 in a method
+field	sr::srThreat	0x4e8	float	field_4e8	set from ctor param 009574f0, zeroed in ctor 00958c70, accumulated in a method
+field	sr::srThreat	0x4ec	float	vec_4ec	copied from target at +0x24 (vector component)
+field	sr::srThreat	0x4f0	float	vec_4f0	copied from target at +0x28 (vector component)
+field	sr::srThreat	0x4f4	float	vec_4f4	copied from target at +0x2c (vector component)
+field	sr::srThreat	0x4f8	float	vec_4f8	copied from vec_4ec
+field	sr::srThreat	0x4fc	float	vec_4fc	copied from vec_4f0
+field	sr::srThreat	0x500	float	vec_500	copied from vec_4f4
+field	sr::srThreat	0x508	double	field_508	distance/time compared with owner +0x30 (double)
+field	sr::srThreat	0x510	double	field_510	compared with computed double (threshold)
+field	sr::srThreat	0x518	double	field_518	compared with computed double (threshold)

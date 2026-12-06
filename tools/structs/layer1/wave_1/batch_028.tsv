@@ -1,0 +1,47 @@
+# Struct spec read by tools/ApplyStructs.java. Lines (tab-separated):
+#   struct   <Class::Path>  <size hex>  <base Class::Path or ->  <comment>
+#   field    <Class::Path>  <offset hex> <type>  <name>  <comment>
+#   method   <address>      <new name (in the same class)>  <comment>
+# Wave 1 batch 028 (layer 1, layout only). All 10 classes are Netlib::PipeMessageClass<PCNetwork::...> instantiations.
+# Each has exactly two methods (vf00 = dtor, vf01 = create wire message) and neither uses any offset of this beyond the base.
+# Size is the base size 0x0c; "size is a minimum" for all of them (no own fields observed).
+
+struct	Netlib::PipeMessageClass<PCNetwork::GameUserCreateRequestMessage>	0x0c	Netlib::AbstractMessageClass	no own fields; size from base (0x0c); size is a minimum
+method	00683290	Destructor	vf00: calls AbstractMessageClass::ctor_dtor, deletes if param&1
+method	00683420	CreateMessage	vf01: allocs 0x190 message, stores pipe at +4, type 0x6d
+
+struct	Netlib::PipeMessageClass<PCNetwork::PartyDestinationRequestMessage>	0x0c	Netlib::AbstractMessageClass	no own fields; size from base (0x0c); size is a minimum
+method	0068f050	Destructor	vf00: calls AbstractMessageClass::ctor_dtor, deletes if param&1
+method	00692750	CreateMessage	vf01: allocs message, stores pipe at +4, creates wrapper
+
+struct	Netlib::PipeMessageClass<PCNetwork::PartyDestinationResponseMessage>	0x0c	Netlib::AbstractMessageClass	no own fields; size from base (0x0c); size is a minimum
+method	0068f1e0	Destructor	vf00: calls AbstractMessageClass::ctor_dtor, deletes if param&1
+method	0068f260	CreateMessage	vf01: allocs 0x78-byte message, stores pipe at +4, type 6
+
+struct	Netlib::PipeMessageClass<PCNetwork::PartyInformKickMessage>	0x0c	Netlib::AbstractMessageClass	no own fields; size from base (0x0c); size is a minimum
+method	0068f790	Destructor	vf00: calls AbstractMessageClass::ctor_dtor, deletes if param&1
+method	0068f820	CreateMessage	vf01: allocs message, stores pipe at +4
+
+struct	Netlib::PipeMessageClass<PCNetwork::PartyMemberResponseMessage>	0x0c	Netlib::AbstractMessageClass	no own fields; size from base (0x0c); size is a minimum
+method	0068f3f0	Destructor	vf00: calls AbstractMessageClass::ctor_dtor, deletes if param&1
+method	0068f480	CreateMessage	vf01: allocs message, stores pipe at +4
+
+struct	Netlib::PipeMessageClass<PCNetwork::PartyRequestKickMessage>	0x0c	Netlib::AbstractMessageClass	no own fields; size from base (0x0c); size is a minimum
+method	0068eed0	Destructor	vf00: calls AbstractMessageClass::ctor_dtor, deletes if param&1
+method	006926d0	CreateMessage	vf01: allocs 0x58-byte message, stores pipe at +4, type 0x76
+
+struct	Netlib::PipeMessageClass<PCNetwork::PartyUserCreateRequestMessage>	0x0c	Netlib::AbstractMessageClass	no own fields; size from base (0x0c); size is a minimum
+method	0068f610	Destructor	vf00: calls AbstractMessageClass::ctor_dtor, deletes if param&1
+method	006927b0	CreateMessage	vf01: allocs message, stores pipe at +4
+
+struct	Netlib::PipeMessageClass<PCNetwork::RequestVoteMessage>	0x0c	Netlib::AbstractMessageClass	no own fields; size from base (0x0c); size is a minimum
+method	00683690	Destructor	vf00: calls AbstractMessageClass::ctor_dtor, deletes if param&1
+method	00683600	CreateMessage	vf01: allocs message, stores pipe at +4
+
+struct	Netlib::PipeMessageClass<PCNetwork::VoteCastMessage>	0x0c	Netlib::AbstractMessageClass	no own fields; size from base (0x0c); size is a minimum
+method	006837f0	Destructor	vf00: calls AbstractMessageClass::ctor_dtor, deletes if param&1
+method	00683860	CreateMessage	vf01: allocs message, stores pipe at +4
+
+struct	Netlib::PipeMessageClass<PCNetwork::VoteResultMessage>	0x0c	Netlib::AbstractMessageClass	no own fields; size from base (0x0c); size is a minimum
+method	00683ad0	Destructor	vf00: calls AbstractMessageClass::ctor_dtor, deletes if param&1
+method	00683a50	CreateMessage	vf01: allocs message, stores pipe at +4

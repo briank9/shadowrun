@@ -1,0 +1,48 @@
+# Struct spec read by tools/ApplyStructs.java. Lines (tab-separated):
+#   struct   <Class::Path>  <size hex>  <base Class::Path or ->  <comment>
+#   field    <Class::Path>  <offset hex> <type>  <name>  <comment>
+#   method   <address>      <new name (in the same class)>  <comment>
+# Wave 1 batch 026 (layer 1, layout only). These are message factory classes: vf00 is the scalar deleting dtor
+# (calls AbstractMessageClass::ctor_dtor on this, then frees if bit 1 set); the second vfunc (vf01 for Pipe, vf02 for
+# Messenger) allocates the message object and stores this as a back-pointer in it. No own fields are used, so the
+# vftable (0x00) and all fields come from Netlib::AbstractMessageClass. Size = base size; no own fields found (minimum).
+
+struct	Netlib::MessengerMessageClass<PCNetwork::AdvertisedGameMessage>	0x0c	Netlib::AbstractMessageClass	size is a minimum; no own fields (base size 0x0c, vf00/vf02 only use base and this as back-pointer)
+method	0067c5b0	ScalarDtor	vf00 deleting dtor: AbstractMessageClass::ctor_dtor then optional free
+method	0067ef80	CreateMessage	vf02 allocates the message (0x228 bytes) and stores this as back-pointer
+
+struct	Netlib::MessengerMessageClass<PCNetwork::GameJoinReserveMessage>	0x0c	Netlib::AbstractMessageClass	size is a minimum; no own fields (base size 0x0c, vf00/vf02 only use base and this as back-pointer)
+method	00682f90	ScalarDtor	vf00 deleting dtor: AbstractMessageClass::ctor_dtor then optional free
+method	00685f80	CreateMessage	vf02 allocates the message (0xd0 bytes) and stores this as back-pointer
+
+struct	Netlib::MessengerMessageClass<PCNetwork::GameJoinResponseMessage>	0x0c	Netlib::AbstractMessageClass	size is a minimum; no own fields (base size 0x0c, vf00/vf02 only use base and this as back-pointer)
+method	00683110	ScalarDtor	vf00 deleting dtor: AbstractMessageClass::ctor_dtor then optional free
+method	00686030	CreateMessage	vf02 allocates the message and stores this as back-pointer
+
+struct	Netlib::MessengerMessageClass<PCNetwork::PartyJoinReserveMessage>	0x0c	Netlib::AbstractMessageClass	size is a minimum; no own fields (base size 0x0c, vf00/vf02 only use base and this as back-pointer)
+method	0068ea50	ScalarDtor	vf00 deleting dtor: AbstractMessageClass::ctor_dtor then optional free
+method	00692520	CreateMessage	vf02 allocates the message and stores this as back-pointer
+
+struct	Netlib::MessengerMessageClass<PCNetwork::PartyJoinResponseMessage>	0x0c	Netlib::AbstractMessageClass	size is a minimum; no own fields (base size 0x0c, vf00/vf02 only use base and this as back-pointer)
+method	0068ebd0	ScalarDtor	vf00 deleting dtor: AbstractMessageClass::ctor_dtor then optional free
+method	006925d0	CreateMessage	vf02 allocates the message and stores this as back-pointer
+
+struct	Netlib::MessengerMessageClass<PCNetwork::PartyMemberJoinAcknowledgeMessage>	0x0c	Netlib::AbstractMessageClass	size is a minimum; no own fields (base size 0x0c, vf00/vf02 only use base and this as back-pointer)
+method	0068ed50	ScalarDtor	vf00 deleting dtor: AbstractMessageClass::ctor_dtor then optional free
+method	00692640	CreateMessage	vf02 allocates the message and stores this as back-pointer
+
+struct	Netlib::MessengerMessageClass<PCNetwork::PartyStatusRequestMessage>	0x0c	Netlib::AbstractMessageClass	size is a minimum; no own fields (base size 0x0c, vf00/vf02 only use base and this as back-pointer)
+method	0068e750	ScalarDtor	vf00 deleting dtor: AbstractMessageClass::ctor_dtor then optional free
+method	00692490	CreateMessage	vf02 allocates the message (0x70 bytes) and stores this as back-pointer
+
+struct	Netlib::MessengerMessageClass<PCNetwork::PartyStatusResponseMessage>	0x0c	Netlib::AbstractMessageClass	size is a minimum; no own fields (base size 0x0c, vf00/vf02 only use base and this as back-pointer)
+method	0068e8d0	ScalarDtor	vf00 deleting dtor: AbstractMessageClass::ctor_dtor then optional free
+method	00697af0	CreateMessage	vf02 allocates the message (0x88 bytes) and stores this as back-pointer
+
+struct	Netlib::PipeMessageClass<Netlib::ChangeAuthorityMessage>	0x0c	Netlib::AbstractMessageClass	size is a minimum; no own fields (base size 0x0c, vf00/vf01 only use base and this as back-pointer)
+method	00645430	ScalarDtor	vf00 deleting dtor: AbstractMessageClass::ctor_dtor then optional free
+method	006454b0	CreateMessage	vf01 allocates the message (0x70 bytes) and stores this as back-pointer
+
+struct	Netlib::PipeMessageClass<Netlib::ClientMigrationResponse>	0x0c	Netlib::AbstractMessageClass	size is a minimum; no own fields (base size 0x0c, vf00/vf01 only use base and this as back-pointer)
+method	00645a60	ScalarDtor	vf00 deleting dtor: AbstractMessageClass::ctor_dtor then optional free
+method	00645ab0	CreateMessage	vf01 allocates the message (0x14 bytes) and stores this as back-pointer

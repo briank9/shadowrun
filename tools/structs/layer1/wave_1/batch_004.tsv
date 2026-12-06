@@ -1,0 +1,42 @@
+# wave 1 batch 004 (layer 1 layout). Format as adept_entity.tsv. Evidence: ctors/dtors + field_usage + base SPEC sizes.
+# CXUIMultiColDisplayList: no ctor in the function index; size is a minimum from the second base CXuiList at 0x04 (its size unknown), no own fields listed.
+struct	CXUIMultiColDisplayList	0x08	CXuiElementImplBase	second base CXuiList at 0x04 (size unknown, not in a spec); size is a minimum; only use is passing *(this+0x04) to Wrap_ObjHeaderInvoke
+
+struct	CXUISceneManager	0xb6	CXuiModule	no own fields past the base; ctor 0041fc50 writes its vftable at 0 and frees 0x8c/0x98/0xa4 (all inside CXuiModule spec); exact size is the base size
+# Connect::NodeClassData, Connect::NodeLiteClassData and PixelStorm::PixyClassData: ClassData base 0x20, no own fields in their methods.
+struct	Connect::NodeClassData	0x20	Connect::ClassData	no own fields; methods only read base field 0x04 (name buffer); size is the base size
+struct	Connect::NodeLiteClassData	0x24	Connect::ClassData	ctor 004a11d0 stores its param_8 at 0x20 (first own field); size is a minimum
+field	Connect::NodeLiteClassData	0x20	uint	field_20	ctor 004a11d0 param_8 copied here after the ClassData ctor
+struct	PixelStorm::PixyClassData	0x20	Connect::ClassData	no own fields (ctor 006edfb0 sets vftable then calls ClassData ctor); size is the base size
+struct	Adept::AI_MapProperties	0x14	Connect::Node	base Connect::Node size 0x0c from wave_0p/batch_003; size is a minimum (last field 0x10)
+field	Adept::AI_MapProperties	0x0c	void*	field_0c	freed under Mem_FreeOrRelease in ctor_dtor 00520410 and in methods (null-checked)
+field	Adept::AI_MapProperties	0x10	int	field_10	read in vf01/vf02 (one method uses it as a parameter value)
+struct	Adept::AI_RoomData	0x0c	Connect::Node	no own fields seen: ctor_dtor 00522a20 only stores vftable, calls Obj_ReleaseBuffers and base dtor; exact-ish size is the base size, own fields in vf00/vf01/vf02 not decoded
+struct	Adept::AI_RoomPop	0x14	Connect::Node	base Connect::Node size 0x0c; size is a minimum (last field 0x10)
+field	Adept::AI_RoomPop	0x0c	void*	array	pointer to an array of object pointers; each element gets vfunc +0x1c in ctor_dtor 00520b50 and the array is freed there
+field	Adept::AI_RoomPop	0x10	int	count	element count for the array at 0x0c (loop bound in dtor and in vf01/vf02)
+struct	Adept::BSPTree	0x50	Connect::Node	base Connect::Node size 0x0c; ctor 0050a400 calls base init (Obj_SetField8 -> 0x08); size is a minimum (last field 0x4c); 0x10-0x38 are the ctor's global-default block
+field	Adept::BSPTree	0x10	uint	field_10	ctor 0050a400: copied from global DAT_01279250 block
+field	Adept::BSPTree	0x14	uint	field_14	ctor 0050a400: copied from global DAT_01279254 block
+field	Adept::BSPTree	0x18	uint	field_18	ctor 0050a400: copied from global DAT_01279258 block
+field	Adept::BSPTree	0x1c	uint	field_1c	ctor 0050a400: copied from global DAT_0127925c block
+field	Adept::BSPTree	0x20	uint	field_20	ctor 0050a400: copied from global DAT_01268d10 block (zeroed on first init)
+field	Adept::BSPTree	0x24	uint	field_24	ctor 0050a400: copied from global DAT_01268d14 block
+field	Adept::BSPTree	0x28	uint	field_28	ctor 0050a400: copied from global DAT_01268d18 block
+field	Adept::BSPTree	0x2c	float	field_2c	ctor 0050a400: copied from DAT_01268d1c, default 0x3f800000 (1.0f)
+field	Adept::BSPTree	0x30	uint	field_30	ctor 0050a400: copied from global DAT_012779f8 block
+field	Adept::BSPTree	0x34	uint	field_34	ctor 0050a400: copied from global DAT_012779fc block
+field	Adept::BSPTree	0x38	uint	field_38	ctor 0050a400: copied from global DAT_01277a00 block
+field	Adept::BSPTree	0x40	void*	buf_40	freed in ctor_dtor 0050a350 and methods (null-checked); zeroed in ctor
+field	Adept::BSPTree	0x44	int	count_44	element count: size calc (count_4c + count_44 * 2) * 8 in one method; zeroed in ctor
+field	Adept::BSPTree	0x48	void*	buf_48	freed in ctor_dtor 0050a350 and methods (null-checked); zeroed in ctor
+field	Adept::BSPTree	0x4c	int	count_4c	element count: size calc (count_4c + count_44 * 2) * 8 in one method; zeroed in ctor
+struct	Adept::Cinema	0x2a	Connect::Node	base Connect::Node size 0x0c; ctor 0051b6c0 calls base init (Obj_SetField8); size is a minimum (last field 0x29)
+field	Adept::Cinema	0x0c	void*	buf_0c	refcounted buffer (InterlockedDecrement at ptr-4, freed at 0); zeroed in ctor
+field	Adept::Cinema	0x10	void*	field_10	freed in ctor_dtor 0051b2f0 (null-checked); zeroed in ctor
+field	Adept::Cinema	0x14	void*	field_14	read and zeroed in one method; zeroed in ctor
+field	Adept::Cinema	0x1c	int	field_1c	set from helper return value in ctor 0051b6c0; read in a method
+field	Adept::Cinema	0x20	uint	field_20	zeroed in ctor
+field	Adept::Cinema	0x24	int	field_24	-1 in ctor (unset index)
+field	Adept::Cinema	0x28	bool	field_28	zeroed in ctor
+field	Adept::Cinema	0x29	bool	field_29	set to 1 in ctor

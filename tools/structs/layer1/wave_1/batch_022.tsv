@@ -1,0 +1,104 @@
+# wave 1 batch 022: 10 classes. Base IO::Cachable (SPEC size 0x40) at 0x00 for all; fields start at 0x40.
+# Sizes are minimums (no allocation size visible in the ctor/dtor bodies read).
+struct	Elemental::TonemapEvent	0xc8	IO::Cachable	size is a minimum; last field 0xc4; ctor sets defaults 1.0/0.85/1.4/0.4/8.0 etc.; 0x40 and 0xb4 are objects freed via vfunc +0x10 in dtor
+field	Elemental::TonemapEvent	0x40	void*	field_40	object loaded by ClassFactory in vf01, zeroed in ctor, dtor calls vfunc +0x10 and frees
+field	Elemental::TonemapEvent	0x44	uint	field_44	4 bytes read in vf01 only for newer version; not set in ctor
+field	Elemental::TonemapEvent	0x48	float	field_48	1.0 in ctor
+field	Elemental::TonemapEvent	0x4c	float[3]	field_4c	vec3 read as 12 bytes in vf01/vf02; zeroed in ctor
+field	Elemental::TonemapEvent	0x58	float[3]	field_58	vec3 read as 12 bytes in vf01/vf02; 1.0 x3 in ctor
+field	Elemental::TonemapEvent	0x64	float[3]	field_64	vec3 read as 12 bytes in vf01/vf02; zeroed in ctor
+field	Elemental::TonemapEvent	0x70	uint	field_70	zeroed in ctor
+field	Elemental::TonemapEvent	0x74	float	field_74	2.0 in ctor
+field	Elemental::TonemapEvent	0x78	float	field_78	0.5 in ctor
+field	Elemental::TonemapEvent	0x7c	float	field_7c	1.0 in ctor
+field	Elemental::TonemapEvent	0x80	float	field_80	1.0 in ctor
+field	Elemental::TonemapEvent	0x84	uint	field_84	zeroed in ctor
+field	Elemental::TonemapEvent	0x88	float[2]	field_88	0.85, 1.4 in ctor; 8 bytes in vf01/vf02
+field	Elemental::TonemapEvent	0x90	float	field_90	0.75 in ctor
+field	Elemental::TonemapEvent	0x94	uint	field_94	zeroed in ctor
+field	Elemental::TonemapEvent	0x98	float[2]	field_98	0.4, 1.4 in ctor; 8 bytes in vf01/vf02
+field	Elemental::TonemapEvent	0xa0	float	field_a0	1.0 in ctor
+field	Elemental::TonemapEvent	0xa4	uint	field_a4	zeroed in ctor
+field	Elemental::TonemapEvent	0xa8	float	field_a8	1.0 in ctor
+field	Elemental::TonemapEvent	0xac	uint	field_ac	zeroed in ctor; written in vf02
+field	Elemental::TonemapEvent	0xb0	float	field_b0	8.0 in ctor
+field	Elemental::TonemapEvent	0xb4	void*	field_b4	object created in vf01 (newer version), vfunc +0x10 and freed in dtor; zeroed in ctor
+field	Elemental::TonemapEvent	0xb8	float	field_b8	1.0 in ctor
+field	Elemental::TonemapEvent	0xbc	float	field_bc	vf01/vf02 read 12 bytes from 0xbc as one vec3 (0xbc-0xc7); 1.0 in ctor
+field	Elemental::TonemapEvent	0xc0	float	field_c0	1.0 in ctor; part of vec3 at 0xbc
+field	Elemental::TonemapEvent	0xc4	float	field_c4	1.0 in ctor; part of vec3 at 0xbc
+method	0056a320	Load	vf01: reads the fields from the stream
+method	0056a530	Save	vf02: writes the fields to the stream
+
+struct	Elemental::VertexDeclaration	0x48	IO::Cachable	size is a minimum; 0x44 object freed via vfunc +0x10 in vf02
+field	Elemental::VertexDeclaration	0x40	uint	field_40	4-byte value read in vf01, written in vf02, zeroed in vf01 path
+field	Elemental::VertexDeclaration	0x44	void*	field_44	object (vfunc +0x10 used in vf02, vfunc +0x124 used in vf01)
+method	00578090	Load	vf01: reads value and creates the object at 0x44
+method	00578170	Save	vf02: writes value and serializes the object at 0x44
+
+struct	FasaAnim::CachableAnim	0x1dc	IO::Cachable	size is a minimum; vector of 2 records of 0xc8 bytes at 0x40 (ctor count 2 at 0x1d4); record +0xc0 is a wide string written in vf02
+field	FasaAnim::CachableAnim	0x40	byte[0x190]	field_40	2 records x 0xc8 bytes, constructed/destructed as a vector in ctor/dtor
+field	FasaAnim::CachableAnim	0x1d0	int	field_1d0	zeroed in ctor
+field	FasaAnim::CachableAnim	0x1d4	int	field_1d4	2 in ctor (record count for the vector at 0x40)
+field	FasaAnim::CachableAnim	0x1d8	void*	field_1d8	object with vfunc +0x0 called in dtor; zeroed in ctor
+method	004bc630	Save	vf02: writes 0x1d0 then each record's wide string and sub-object
+
+struct	FasaAnim::RedirectionTable	0x78	IO::Cachable	size is a minimum; 0x60 buffer freed in dtor; 0x6c/0x70/0x74 are offsets added to the 0x60 buffer
+field	FasaAnim::RedirectionTable	0x40	int	field_40	zeroed in ctor
+field	FasaAnim::RedirectionTable	0x44	int	field_44	zeroed in ctor
+field	FasaAnim::RedirectionTable	0x48	int	field_48	zeroed in ctor
+field	FasaAnim::RedirectionTable	0x4c	int	field_4c	zeroed in ctor
+field	FasaAnim::RedirectionTable	0x50	int	field_50	set from DAT_01277b08 in ctor
+field	FasaAnim::RedirectionTable	0x54	int	field_54	set from DAT_01277b0c in ctor
+field	FasaAnim::RedirectionTable	0x58	int	field_58	set from DAT_01277b08 in ctor
+field	FasaAnim::RedirectionTable	0x5c	int	field_5c	set from DAT_01277b0c in ctor
+field	FasaAnim::RedirectionTable	0x60	void*	field_60	buffer, freed in dtor and vf00 (Mem_FreeOrRelease); base for 0x6c/0x70/0x74 sums
+field	FasaAnim::RedirectionTable	0x6c	int	field_6c	added to the 0x60 pointer value in vf01 accesses
+field	FasaAnim::RedirectionTable	0x70	int	field_70	added to the 0x60 pointer value in vf01 accesses
+field	FasaAnim::RedirectionTable	0x74	int	field_74	added to the 0x60 pointer value in vf01 accesses
+method	004b9000	Load	vf01: reads table data from the stream
+method	004b9150	Save	vf02: writes table data to the stream
+
+struct	FasaAnim::Rig	0x48	IO::Cachable	size is a minimum; two objects created in vf01 and released via vfunc +0x1c in dtor
+field	FasaAnim::Rig	0x40	void*	field_40	object created by Serial_CreateObjectFromClass in vf01; vfunc +0x1c in dtor
+field	FasaAnim::Rig	0x44	void*	field_44	ChannelData object created in vf01; vfunc +0x1c in dtor
+method	0047c870	Load	vf01: creates the two objects from the stream
+
+struct	PixelStorm::DirectionalHitTemplate	0x70	IO::Cachable	size is a minimum; ctor sets defaults; fields 0x40 and 0x60 are 4-float groups (1,0,0,1 defaults)
+field	PixelStorm::DirectionalHitTemplate	0x40	float[4]	field_40	1.0, 0, 0, 1.0 in ctor
+field	PixelStorm::DirectionalHitTemplate	0x50	float	field_50	1.0 in ctor
+field	PixelStorm::DirectionalHitTemplate	0x54	float	field_54	1.2 (0x3f99999a) in ctor
+field	PixelStorm::DirectionalHitTemplate	0x60	float[4]	field_60	1.0, 0, 0, 1.0 in ctor
+method	006bf1c0	Load	vf01 (DirectionalHitTemplate): loads from the stream
+
+struct	PixelStorm::RumbleTemplate	0x48	IO::Cachable	size is a minimum; two objects created in vf01, released via vfunc +0x10 in dtor
+field	PixelStorm::RumbleTemplate	0x40	void*	field_40	object created by ClassFactory in vf01; vfunc +0x10 in dtor
+field	PixelStorm::RumbleTemplate	0x44	void*	field_44	object created by ClassFactory in vf01; vfunc +0x10 in dtor
+method	006be6f0	Load	vf01: creates the two objects from the stream
+method	006be750	Save	vf02
+
+struct	PixelStorm::ScreenShakeTemplate	0x70	IO::Cachable	size is a minimum; twelve object pointers, all created in vf01 and released via vfunc +0x10 in dtor
+field	PixelStorm::ScreenShakeTemplate	0x40	void*	field_40	object created in vf01; released in dtor
+field	PixelStorm::ScreenShakeTemplate	0x44	void*	field_44	object created in vf01; released in dtor
+field	PixelStorm::ScreenShakeTemplate	0x48	void*	field_48	object created in vf01; released in dtor
+field	PixelStorm::ScreenShakeTemplate	0x4c	void*	field_4c	object created in vf01; released in dtor
+field	PixelStorm::ScreenShakeTemplate	0x50	void*	field_50	object created in vf01; released in dtor
+field	PixelStorm::ScreenShakeTemplate	0x54	void*	field_54	object created in vf01; released in dtor
+field	PixelStorm::ScreenShakeTemplate	0x58	void*	field_58	object created in vf01; released in dtor
+field	PixelStorm::ScreenShakeTemplate	0x5c	void*	field_5c	object created in vf01; released in dtor (dtor checks it non-null)
+field	PixelStorm::ScreenShakeTemplate	0x60	void*	field_60	object created in vf01; released in dtor
+field	PixelStorm::ScreenShakeTemplate	0x64	void*	field_64	object created in vf01; released in dtor
+field	PixelStorm::ScreenShakeTemplate	0x68	void*	field_68	object created in vf01; released in dtor
+field	PixelStorm::ScreenShakeTemplate	0x6c	void*	field_6c	object created in vf01; released in dtor
+method	006be7d0	Load	vf01: creates the twelve objects from the stream
+
+struct	PixelStorm::StickMoveTemplate	0x50	IO::Cachable	size is a minimum; four object pointers created in vf01 and released via vfunc +0x10 in dtor
+field	PixelStorm::StickMoveTemplate	0x40	void*	field_40	object created in vf01; released in dtor
+field	PixelStorm::StickMoveTemplate	0x44	void*	field_44	object created in vf01; released in dtor
+field	PixelStorm::StickMoveTemplate	0x48	void*	field_48	object created in vf01; released in dtor
+field	PixelStorm::StickMoveTemplate	0x4c	void*	field_4c	object created in vf01; released in dtor
+method	006be9c0	Load	vf01: creates the four objects from the stream
+
+struct	PixelStorm::Specification	0x44	IO::Cachable	size is a minimum; 0x40 is an element array (count stored 4 bytes before the data) freed in dtor
+field	PixelStorm::Specification	0x40	void*	field_40	array data pointer; element count at -4; destructed with element size 4 then freed
+method	006c0dd0	Load	vf01: resource load from the stream (no other fields touched)

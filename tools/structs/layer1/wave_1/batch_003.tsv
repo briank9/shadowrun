@@ -1,0 +1,119 @@
+# wave 1 batch 003 (layer 1: layout). Base ReceiverMessage 0x10 (wave_0 batch_001), SourceElement 0x150 and Sector 0x180 (wave_0p batch_002).
+struct	Adept::ReceiverDataMessageOf<gaia::MoverAI::HitData>	0x2c	Adept::ReceiverMessage	exact size: vf00 allocates 0x2c; data copied from 0x10-0x28; payload type not known
+field	Adept::ReceiverDataMessageOf<gaia::MoverAI::HitData>	0x10	byte[8]	field_10	8-byte copy in vf00
+field	Adept::ReceiverDataMessageOf<gaia::MoverAI::HitData>	0x18	uint	field_18	copied in vf00
+field	Adept::ReceiverDataMessageOf<gaia::MoverAI::HitData>	0x1c	uint	field_1c	copied in vf00
+field	Adept::ReceiverDataMessageOf<gaia::MoverAI::HitData>	0x20	uint	field_20	copied in vf00
+field	Adept::ReceiverDataMessageOf<gaia::MoverAI::HitData>	0x24	uint	field_24	copied in vf00
+field	Adept::ReceiverDataMessageOf<gaia::MoverAI::HitData>	0x28	uint	field_28	copied in vf00
+method	005c2400	Clone	vf00: allocates 0x2c copy and copies all fields
+
+struct	Adept::ReceiverDataMessageOf<gaia::SoundData>	0x2c	Adept::ReceiverMessage	exact size: vf00 allocates 0x2c; payload type not known
+field	Adept::ReceiverDataMessageOf<gaia::SoundData>	0x10	byte[8]	field_10	8-byte copy in vf00
+field	Adept::ReceiverDataMessageOf<gaia::SoundData>	0x18	byte[8]	field_18	8-byte copy in vf00
+field	Adept::ReceiverDataMessageOf<gaia::SoundData>	0x20	byte[8]	field_20	8-byte copy in vf00
+field	Adept::ReceiverDataMessageOf<gaia::SoundData>	0x28	uint	field_28	copied in vf00
+method	005bf9f0	Clone	vf00: allocates 0x2c copy and copies all fields
+
+struct	Adept::ReceiverDataMessageOf<int>	0x14	Adept::ReceiverMessage	exact size: vf00 allocates 0x14
+field	Adept::ReceiverDataMessageOf<int>	0x10	int	field_10	payload copied in vf00
+method	004ca530	Clone	vf00: allocates 0x14 copy and copies all fields
+
+struct	Adept::ReceiverDataMessageOf<std::pair<unsigned_short,int>_>	0x18	Adept::ReceiverMessage	exact size: vf00 allocates 0x18; pair<ushort,int> copied as two dwords
+field	Adept::ReceiverDataMessageOf<std::pair<unsigned_short,int>_>	0x10	uint	field_10	pair first (ushort) copied as a dword
+field	Adept::ReceiverDataMessageOf<std::pair<unsigned_short,int>_>	0x14	int	field_14	pair second, copied in vf00
+method	0050b830	Clone	vf00: allocates 0x18 copy and copies all fields
+
+struct	Adept::ReceiverDataMessageOf<unsigned_long>	0x14	Adept::ReceiverMessage	exact size: vf00 allocates 0x14
+field	Adept::ReceiverDataMessageOf<unsigned_long>	0x10	uint	field_10	payload copied in vf00
+method	0050b5d0	Clone	vf00: allocates 0x14 copy and copies all fields
+
+struct	Adept::ReceiverDataMessageOf<unsigned_short>	0x14	Adept::ReceiverMessage	exact size: vf00 allocates 0x14
+field	Adept::ReceiverDataMessageOf<unsigned_short>	0x10	ushort	field_10	payload copied as 2 bytes in vf00
+method	0050b560	Clone	vf00: allocates 0x14 copy and copies all fields
+
+struct	sr::srSector	0x28c	Adept::Sector	size is a minimum (last field 0x288); base Adept::Sector size 0x180 from wave_0p; ctor 007a1fc0 calls Obj_InitFieldsAfterBase first
+field	sr::srSector	0x180	uint	field_180	set from DAT_01277b08 in ctor
+field	sr::srSector	0x184	uint	field_184	set from DAT_01277b0c in ctor
+field	sr::srSector	0x188	uint	field_188	zeroed in ctor
+field	sr::srSector	0x18c	uint	field_18c	zeroed in ctor
+field	sr::srSector	0x190	uint	field_190	zeroed in ctor
+field	sr::srSector	0x198	uint	field_198	set from DAT_01277b08 in ctor
+field	sr::srSector	0x19c	uint	field_19c	set from DAT_01277b0c in ctor
+field	sr::srSector	0x1a0	uint	field_1a0	zeroed in ctor
+field	sr::srSector	0x1a4	uint	field_1a4	zeroed in ctor
+field	sr::srSector	0x1a8	uint	field_1a8	zeroed in ctor
+field	sr::srSector	0x1b0	uint	field_1b0	set from DAT_01277b08 in ctor
+field	sr::srSector	0x1b4	uint	field_1b4	set from DAT_01277b0c in ctor
+field	sr::srSector	0x1b8	uint	field_1b8	zeroed in ctor
+field	sr::srSector	0x1bc	uint	field_1bc	zeroed in ctor
+field	sr::srSector	0x1c0	uint	field_1c0	zeroed in ctor
+field	sr::srSector	0x1c8	byte	byte_1c8	cleared in ctor
+field	sr::srSector	0x1cc	uint	field_1cc	zeroed in ctor
+field	sr::srSector	0x1d0	uint	field_1d0	zeroed in ctor
+field	sr::srSector	0x1d4	void*	ptr_1d4	freed (Mem_FreeOrRelease) in dtor and zeroed in ctor
+field	sr::srSector	0x1d8	uint	field_1d8	zeroed in ctor
+field	sr::srSector	0x1dc	void*	ptr_1dc	freed in dtor
+field	sr::srSector	0x1e0	uint	field_1e0	zeroed in ctor
+field	sr::srSector	0x1e4	byte	byte_1e4	cleared in ctor
+field	sr::srSector	0x1f0	uint	field_1f0	zeroed in ctor
+field	sr::srSector	0x1f4	uint	field_1f4	zeroed in ctor
+field	sr::srSector	0x1f8	uint	field_1f8	zeroed in ctor
+field	sr::srSector	0x1fc	uint	field_1fc	zeroed in ctor
+field	sr::srSector	0x200	uint	field_200	zeroed in ctor
+field	sr::srSector	0x204	uint	field_204	zeroed in ctor
+field	sr::srSector	0x208	Handle	hRef	g_HandleTable handle, validated; refcount at entry +0xc decremented in dtor; zeroed in ctor
+field	sr::srSector	0x210	uint	field_210	zeroed in ctor
+field	sr::srSector	0x214	uint	field_214	zeroed in ctor
+field	sr::srSector	0x21c	uint	field_21c	set from a ctor call result
+field	sr::srSector	0x220	uint	field_220	zeroed in ctor
+field	sr::srSector	0x224	int	field_224	-1 in ctor
+field	sr::srSector	0x22c	uint	field_22c	set from a ctor call result
+field	sr::srSector	0x230	uint	field_230	zeroed in ctor
+field	sr::srSector	0x234	int	field_234	-1 in ctor
+field	sr::srSector	0x23c	uint	field_23c	set from a ctor call result
+field	sr::srSector	0x240	uint	field_240	zeroed in ctor
+field	sr::srSector	0x244	int	field_244	-1 in ctor
+field	sr::srSector	0x24c	uint	field_24c	set from a ctor call result
+field	sr::srSector	0x250	uint	field_250	zeroed in ctor
+field	sr::srSector	0x254	int	field_254	-1 in ctor
+field	sr::srSector	0x25c	uint	field_25c	set from a ctor call result
+field	sr::srSector	0x260	uint	field_260	zeroed in ctor
+field	sr::srSector	0x264	int	field_264	-1 in ctor
+field	sr::srSector	0x26c	uint	field_26c	set from a ctor call result
+field	sr::srSector	0x270	uint	field_270	zeroed in ctor
+field	sr::srSector	0x274	int	field_274	-1 in ctor
+field	sr::srSector	0x27c	uint	field_27c	set from a ctor call result
+field	sr::srSector	0x280	uint	field_280	zeroed in ctor
+field	sr::srSector	0x284	int	field_284	-1 in ctor
+field	sr::srSector	0x288	uint	field_288	zeroed in ctor
+
+struct	Adept::ChoppedElement	0x160	Adept::SourceElement	size is a minimum (last field 0x15c); base SourceElement 0x150 from wave_0p
+field	Adept::ChoppedElement	0x150	void*	ptr_150	array freed in dtor (element size 4)
+field	Adept::ChoppedElement	0x158	void*	ptr_158	array of Handle entries, each validated and released in dtor
+field	Adept::ChoppedElement	0x15c	int	count_15c	loop count for the array at 0x158
+
+struct	Adept::JointElement	0x1f0	Adept::SourceElement	size is a minimum (last field 0x1ec); base SourceElement 0x150 from wave_0p; ctor 00518410 calls Wrap_00565850 (base ctor) first
+field	Adept::JointElement	0x150	float[4]	field_150	set to (1,0,0,0) in ctor
+field	Adept::JointElement	0x160	float[4]	field_160	set to (1,0,0,0) in ctor
+field	Adept::JointElement	0x170	float[4]	field_170	set to (1,0,0,0) in ctor
+field	Adept::JointElement	0x180	void*	ptr_180	refcounted buffer (refcount at ptr-4, InterlockedDecrement in dtor); zeroed in ctor
+field	Adept::JointElement	0x184	int	field_184	-1 in ctor
+field	Adept::JointElement	0x1c0	uint	field_1c0	zeroed in ctor
+field	Adept::JointElement	0x1c4	uint	field_1c4	zeroed in ctor
+field	Adept::JointElement	0x1c8	void*	ptr_1c8	array of object pointers, each released in dtor; freed in dtor
+field	Adept::JointElement	0x1cc	ushort	count_1cc	count for the array at 0x1c8; zeroed in ctor
+field	Adept::JointElement	0x1d2	byte	byte_1d2	cleared in ctor
+field	Adept::JointElement	0x1d4	void*	ptr_1d4	array of object pointers, each released in dtor; freed in dtor
+field	Adept::JointElement	0x1d8	ushort	count_1d8	count for the array at 0x1d4
+field	Adept::JointElement	0x1e0	float[4]	field_1e0	set to (1,1,1,1) in ctor
+
+struct	Adept::Shape	0x16b	Adept::SourceElement	size is a minimum (last field 0x16a); base SourceElement 0x150 from wave_0p; ctor 00519ef0 calls Wrap_00565850 (base ctor) first
+field	Adept::Shape	0x150	void*	ptr_150	array of Handle entries, each validated and released in dtor
+field	Adept::Shape	0x154	ushort	count_154	count for the array at 0x150; zeroed in ctor
+field	Adept::Shape	0x158	void*	ptr_158	array of Handle entries (element destructor loop, count at -4), freed in dtor
+field	Adept::Shape	0x15c	int	count_15c	bound for the array at 0x158; zeroed in ctor
+field	Adept::Shape	0x160	void*	ptr_160	array of 8-byte entries, freed in dtor; zeroed in ctor
+field	Adept::Shape	0x164	uint	field_164	zeroed in ctor; compared in a method
+field	Adept::Shape	0x168	ushort	index_168	index into the array at 0x158
+field	Adept::Shape	0x16a	byte	byte_16a	cleared in ctor

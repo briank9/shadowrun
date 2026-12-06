@@ -1,0 +1,40 @@
+# Struct spec read by tools/ApplyStructs.java (layer 1, layout only). Wave 1 batch 029.
+# Netlib::TransactionClass<X> instances are 0x10-byte objects allocated in the registration code (exact alloc 0x10, tag 0x39).
+# Netlib::AbstractTransactionClass has no spec and no indexed methods; its bytes are listed in the derived structs below (no base size known).
+struct	Netlib::PipeMessageClass<PCNetwork::WrapperMessage>	0x0c	Netlib::AbstractMessageClass	no own fields observed: vf00 only calls AbstractMessageClass::ctor_dtor; vf01 passes this to TrunkPortAddress ctor (no field access); size = base spec size
+struct	Netlib::TransactionClass<Netlib::DyconetClientTransaction>	0x10	Netlib::AbstractTransactionClass	exact alloc 0x10 (registration in InitializeDyconetHiveTransaction ctor 00647080); base has no spec
+field	Netlib::TransactionClass<Netlib::DyconetClientTransaction>	0x00	void*	vftable	stored in ctor 00640ba0
+field	Netlib::TransactionClass<Netlib::DyconetClientTransaction>	0x04	uint	field_04	0x80000000 set by Map_EraseAndResetSentinel (00658e40) in ctor; map key slot
+field	Netlib::TransactionClass<Netlib::DyconetClientTransaction>	0x08	void*	name	const char* class name string set at registration
+struct	Netlib::TransactionClass<Netlib::DyconetConnectionTransaction>	0x10	Netlib::AbstractTransactionClass	exact alloc 0x10 (registration in InitializeDyconetHiveTransaction ctor 00647080); base has no spec
+field	Netlib::TransactionClass<Netlib::DyconetConnectionTransaction>	0x00	void*	vftable	stored in ctor 00640b50
+field	Netlib::TransactionClass<Netlib::DyconetConnectionTransaction>	0x04	uint	field_04	0x80000000 set by Map_EraseAndResetSentinel in ctor; map key slot
+field	Netlib::TransactionClass<Netlib::DyconetConnectionTransaction>	0x08	void*	name	const char* class name string set at registration
+struct	Netlib::TransactionClass<Netlib::InitializeDyconetHiveTransaction>	0x10	Netlib::AbstractTransactionClass	exact alloc 0x10 (registration in ctor 00647080); base has no spec
+field	Netlib::TransactionClass<Netlib::InitializeDyconetHiveTransaction>	0x00	void*	vftable	stored in ctor 00640b00
+field	Netlib::TransactionClass<Netlib::InitializeDyconetHiveTransaction>	0x04	uint	field_04	0x80000000 set by Map_EraseAndResetSentinel in ctor; map key slot
+field	Netlib::TransactionClass<Netlib::InitializeDyconetHiveTransaction>	0x08	void*	name	const char* class name string set at registration
+struct	Netlib::TransactionClass<Netlib::UserTransaction>	0x10	Netlib::AbstractTransactionClass	exact alloc 0x10 (registration in InitializeDyconetHiveTransaction ctor 00647080); base has no spec
+field	Netlib::TransactionClass<Netlib::UserTransaction>	0x00	void*	vftable	stored in ctor 00640bf0
+field	Netlib::TransactionClass<Netlib::UserTransaction>	0x04	uint	field_04	0x80000000 set by Map_EraseAndResetSentinel in ctor; map key slot
+field	Netlib::TransactionClass<Netlib::UserTransaction>	0x08	void*	name	const char* class name string set at registration
+struct	Netlib::TransactionClass<PCNetwork::GameClientTransaction>	0x10	Netlib::AbstractTransactionClass	exact alloc 0x10 (registration in GameUserTransaction ctor 0067d800 area); base has no spec
+field	Netlib::TransactionClass<PCNetwork::GameClientTransaction>	0x00	void*	vftable	stored in ctor 0067b9f0
+field	Netlib::TransactionClass<PCNetwork::GameClientTransaction>	0x04	uint	field_04	0x80000000 set by Map_EraseAndResetSentinel in ctor; map key slot
+field	Netlib::TransactionClass<PCNetwork::GameClientTransaction>	0x08	void*	name	const char* class name string set at registration
+struct	Netlib::TransactionClass<PCNetwork::GameStateTransaction>	0x10	Netlib::AbstractTransactionClass	exact alloc 0x10 (registration in GameUserTransaction ctor 0067d800 area); base has no spec
+field	Netlib::TransactionClass<PCNetwork::GameStateTransaction>	0x00	void*	vftable	stored in ctor 0067ba40
+field	Netlib::TransactionClass<PCNetwork::GameStateTransaction>	0x04	uint	field_04	0x80000000 set by Map_EraseAndResetSentinel in ctor; map key slot
+field	Netlib::TransactionClass<PCNetwork::GameStateTransaction>	0x08	void*	name	const char* class name string set at registration
+struct	Netlib::TransactionClass<PCNetwork::GameUserTransaction>	0x10	Netlib::AbstractTransactionClass	exact alloc 0x10 (registration in GameUserTransaction ctor 0067d800 area); base has no spec
+field	Netlib::TransactionClass<PCNetwork::GameUserTransaction>	0x00	void*	vftable	stored in ctor 0067b9a0
+field	Netlib::TransactionClass<PCNetwork::GameUserTransaction>	0x04	uint	field_04	0x80000000 set by Map_EraseAndResetSentinel in ctor; map key slot
+field	Netlib::TransactionClass<PCNetwork::GameUserTransaction>	0x08	void*	name	const char* class name string set at registration
+struct	Netlib::TransactionClass<PCNetwork::PartyClientTransaction>	0x10	Netlib::AbstractTransactionClass	exact alloc 0x10 (registration in GameUserTransaction ctor 0067d800 area); base has no spec
+field	Netlib::TransactionClass<PCNetwork::PartyClientTransaction>	0x00	void*	vftable	stored in ctor 0067b900
+field	Netlib::TransactionClass<PCNetwork::PartyClientTransaction>	0x04	uint	field_04	0x80000000 set by Map_EraseAndResetSentinel in ctor; map key slot
+field	Netlib::TransactionClass<PCNetwork::PartyClientTransaction>	0x08	void*	name	const char* class name string set at registration
+struct	Netlib::TransactionClass<PCNetwork::PartyStateTransaction>	0x10	Netlib::AbstractTransactionClass	exact alloc 0x10 (registration in GameUserTransaction ctor 0067d800 area); base has no spec
+field	Netlib::TransactionClass<PCNetwork::PartyStateTransaction>	0x00	void*	vftable	stored in ctor 0067b950
+field	Netlib::TransactionClass<PCNetwork::PartyStateTransaction>	0x04	uint	field_04	0x80000000 set by Map_EraseAndResetSentinel in ctor; map key slot
+field	Netlib::TransactionClass<PCNetwork::PartyStateTransaction>	0x08	void*	name	const char* class name string set at registration

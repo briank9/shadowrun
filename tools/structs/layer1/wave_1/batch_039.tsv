@@ -1,0 +1,95 @@
+# wave 1 batch 039 (layer1): 10 classes. Evidence: ctor/dtor bodies and field_usage.py.
+# Sizes are minimums unless marked exact. Base sizes: hkMemory, hkPhantomOverlapListener and sr::DamageAppliedCallback have no spec (guessed from ctors where noted); sr::NetUpdate is 0x272 (wave_0 batch_007 spec), so only offsets >= 0x272 are listed for the Update classes.
+struct	CustomMemory	0xa64	hkMemory	base size guessed 0x2c from ctor (hkMemory ctor runs first, then first own field 0x2c); size is a minimum (last field 0xa60)
+field	CustomMemory	0x2c	int	field_2c	zeroed in ctor; tested > 0 in methods; copied from 0xa60 in one method
+field	CustomMemory	0x30	byte[0xa00]	records_30	128 records of 0x14 bytes, initialised in ctor: +0 byte 0, +4 dword 0, +8 dword 0, +0xc dword 1, +0x10 byte 0
+field	CustomMemory	0xa34	void*	list_prev	list link; zeroed/used in ctor and dtor (node +8 = next)
+field	CustomMemory	0xa38	void*	list_next	list link; written into +4 of the 0xa34 node in dtor
+field	CustomMemory	0xa3c	byte[0x18]	critical_section	CRITICAL_SECTION (DeleteCriticalSection in dtor)
+field	CustomMemory	0xa58	int	field_a58	set to -1 in two methods
+field	CustomMemory	0xa5c	int	field_a5c	set to -1 in two methods
+field	CustomMemory	0xa60	int	field_a60	zeroed in ctor; copied to 0x2c in one method
+struct	PickupListener	0x04	hkPhantomOverlapListener	no own fields seen (vf00-vf02 take the event, not this); no ctor in function index; size is a minimum, base size unknown
+struct	sr::PhantomListener	0x04	hkPhantomOverlapListener	no own fields seen (vf00/vf01 take the event, not this); no ctor in function index; size is a minimum, base size unknown
+struct	sr::MinionDamageAppliedCallback	0x08	sr::DamageAppliedCallback	base size guessed 0x04 from ctor (vftable only); size is a minimum
+field	sr::MinionDamageAppliedCallback	0x00	void*	vftable	stored in ctor
+field	sr::MinionDamageAppliedCallback	0x04	uint	field_04	copied from arg+4 in ctor, 0 when arg is null
+struct	sr::WeaponDamageCallback	0x09	sr::DamageAppliedCallback	base size guessed 0x04 from ctor (vftable only); size is a minimum (last field 0x08)
+field	sr::WeaponDamageCallback	0x00	void*	vftable	stored in ctor
+field	sr::WeaponDamageCallback	0x04	uint	field_04	copied from arg+4 in ctor, 0 when arg is null
+field	sr::WeaponDamageCallback	0x08	byte	field_08	ctor parameter (param_3) stored here
+struct	sr::BipedCombatUpdate	0x2a9	sr::NetUpdate	NetUpdate size 0x272; fields from 0x278 on, all zeroed in ctor; size is a minimum (last field 8-byte block at 0x2a1)
+field	sr::BipedCombatUpdate	0x278	int	field_278	zeroed in ctor; Lerp_ByBitFraction input in one method
+field	sr::BipedCombatUpdate	0x27c	byte	field_27c	zeroed in ctor
+field	sr::BipedCombatUpdate	0x27d	byte	field_27d	zeroed in ctor
+field	sr::BipedCombatUpdate	0x27e	byte	field_27e	zeroed in ctor
+field	sr::BipedCombatUpdate	0x27f	byte	field_27f	zeroed in ctor
+field	sr::BipedCombatUpdate	0x280	byte	field_280	zeroed in ctor
+field	sr::BipedCombatUpdate	0x281	byte	field_281	zeroed in ctor
+field	sr::BipedCombatUpdate	0x282	byte	field_282	zeroed in ctor
+field	sr::BipedCombatUpdate	0x283	byte	field_283	zeroed in ctor
+field	sr::BipedCombatUpdate	0x284	byte	field_284	zeroed in ctor
+field	sr::BipedCombatUpdate	0x285	byte	field_285	zeroed in ctor
+field	sr::BipedCombatUpdate	0x286	byte	field_286	zeroed in ctor
+field	sr::BipedCombatUpdate	0x288	byte	field_288	zeroed in ctor
+field	sr::BipedCombatUpdate	0x289	byte[8]	block_289	zeroed as 8 bytes in ctor
+field	sr::BipedCombatUpdate	0x291	byte[8]	block_291	zeroed as 8 bytes in ctor
+field	sr::BipedCombatUpdate	0x299	byte[8]	block_299	zeroed as 8 bytes in ctor
+field	sr::BipedCombatUpdate	0x2a1	byte[8]	block_2a1	zeroed as 8 bytes in ctor
+struct	sr::BipedPositionUpdate	0x6b2	sr::NetUpdate	NetUpdate size 0x272; ctor builds vector at 0x2b0 (32 x 0x20 bytes) and sets 0x6b0/0x6b1; size is a minimum (last field 0x6b1)
+field	sr::BipedPositionUpdate	0x278	int	field_278	set from Set_GetValueOrDefault in ctor
+field	sr::BipedPositionUpdate	0x27c	int	field_27c	zeroed in ctor; assigned in one method
+field	sr::BipedPositionUpdate	0x280	int	field_280	zeroed in ctor; Lerp_ByBitFraction input in two methods
+field	sr::BipedPositionUpdate	0x284	int	field_284	zeroed in ctor; Lerp_ByBitFraction input in two methods
+field	sr::BipedPositionUpdate	0x288	int	field_288	zeroed in ctor; Lerp_ByBitFraction input in two methods
+field	sr::BipedPositionUpdate	0x28c	float	field_28c	zeroed in ctor; written in two methods
+field	sr::BipedPositionUpdate	0x290	float	field_290	zeroed in ctor; written in two methods
+field	sr::BipedPositionUpdate	0x294	float	field_294	zeroed in ctor; written in two methods
+field	sr::BipedPositionUpdate	0x298	int	field_298	zeroed in ctor; Lerp_ByBitFraction input in two methods
+field	sr::BipedPositionUpdate	0x29c	float	field_29c	zeroed in ctor; written in two methods
+field	sr::BipedPositionUpdate	0x2a0	int	field_2a0	zeroed in ctor; Lerp_ByBitFraction input in two methods
+field	sr::BipedPositionUpdate	0x2a4	float	field_2a4	zeroed in ctor; written in two methods
+field	sr::BipedPositionUpdate	0x2a8	int	field_2a8	zeroed in ctor; assigned in one method
+field	sr::BipedPositionUpdate	0x2ac	byte	field_2ac	set to 1 in ctor
+field	sr::BipedPositionUpdate	0x2ad	byte	field_2ad	zeroed in ctor
+field	sr::BipedPositionUpdate	0x2ae	byte	field_2ae	zeroed in ctor
+field	sr::BipedPositionUpdate	0x2b0	byte[0x400]	entries_2b0	vector of 32 elements of 0x20 bytes; constructed in ctor, destroyed in dtor (Obj_FreeTwoBuffers)
+field	sr::BipedPositionUpdate	0x6b0	bool	field_6b0	set to (Obj_UpdateIfAvailable result == 0) in ctor
+field	sr::BipedPositionUpdate	0x6b1	byte	field_6b1	zeroed in ctor
+struct	sr::BipedVisualUpdate	0x293	sr::NetUpdate	NetUpdate size 0x272; fields 0x278-0x292 zeroed in ctor; size is a minimum (last field 0x292)
+field	sr::BipedVisualUpdate	0x278	int	field_278	zeroed in ctor; read/written in methods
+field	sr::BipedVisualUpdate	0x27c	int	field_27c	zeroed in ctor
+field	sr::BipedVisualUpdate	0x280	int	field_280	zeroed in ctor; passed to Class_SetIndexAndLookup in one method
+field	sr::BipedVisualUpdate	0x284	int	field_284	zeroed in ctor
+field	sr::BipedVisualUpdate	0x288	byte	field_288	zeroed in ctor
+field	sr::BipedVisualUpdate	0x289	byte	field_289	zeroed in ctor
+field	sr::BipedVisualUpdate	0x28a	byte	field_28a	zeroed in ctor
+field	sr::BipedVisualUpdate	0x28b	byte	field_28b	zeroed in ctor
+field	sr::BipedVisualUpdate	0x28c	byte	field_28c	zeroed in ctor
+field	sr::BipedVisualUpdate	0x28d	byte	field_28d	zeroed in ctor
+field	sr::BipedVisualUpdate	0x28e	byte	field_28e	zeroed in ctor
+field	sr::BipedVisualUpdate	0x28f	byte	field_28f	zeroed in ctor
+field	sr::BipedVisualUpdate	0x290	byte	field_290	zeroed in ctor
+field	sr::BipedVisualUpdate	0x291	byte	field_291	zeroed in ctor
+field	sr::BipedVisualUpdate	0x292	byte	field_292	zeroed in ctor
+struct	sr::CollidablePositionUpdate	0x6c9	sr::NetUpdate	NetUpdate size 0x272; ctor builds vector at 0x2c0 (32 x 0x20 bytes); size is a minimum (last field 0x6c8)
+field	sr::CollidablePositionUpdate	0x278	byte	field_278	zeroed in ctor
+field	sr::CollidablePositionUpdate	0x280	int	field_280	written in one method; Lerp_ByBitFraction input in two methods
+field	sr::CollidablePositionUpdate	0x284	int	field_284	written in one method; Lerp_ByBitFraction input in two methods
+field	sr::CollidablePositionUpdate	0x288	int	field_288	written in one method; Lerp_ByBitFraction input in two methods
+field	sr::CollidablePositionUpdate	0x28c	float	field_28c	written in two methods
+field	sr::CollidablePositionUpdate	0x290	float	field_290	written in two methods
+field	sr::CollidablePositionUpdate	0x294	float	field_294	written in two methods
+field	sr::CollidablePositionUpdate	0x298	short	field_298	16-bit value, read as signed and scaled by 1/32767 in one method
+field	sr::CollidablePositionUpdate	0x29a	short	field_29a	16-bit value, read in two methods
+field	sr::CollidablePositionUpdate	0x29c	short	field_29c	16-bit value, read in two methods
+field	sr::CollidablePositionUpdate	0x29e	short	field_29e	16-bit value, read in two methods
+field	sr::CollidablePositionUpdate	0x2a0	float	field_2a0	written in two methods
+field	sr::CollidablePositionUpdate	0x2a4	float	field_2a4	written in two methods
+field	sr::CollidablePositionUpdate	0x2a8	float	field_2a8	written in two methods
+field	sr::CollidablePositionUpdate	0x2ac	float	field_2ac	written in two methods
+field	sr::CollidablePositionUpdate	0x2c0	byte[0x400]	entries_2c0	vector of 32 elements of 0x20 bytes; constructed in ctor, destroyed in dtor
+field	sr::CollidablePositionUpdate	0x6c0	int	field_6c0	zeroed in ctor; compared against a table entry in one method
+field	sr::CollidablePositionUpdate	0x6c4	int	field_6c4	zeroed in ctor; assigned in one method
+field	sr::CollidablePositionUpdate	0x6c8	byte	field_6c8	zeroed in ctor
+struct	sr::MagicEffectsUpdate	0x272	sr::NetUpdate	no own fields at or above 0x272 seen in ctor or methods (field_usage saw only 0x20, 0x58, 0x5c, 0x64, all inside the NetUpdate range); size is the base size

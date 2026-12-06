@@ -1,0 +1,52 @@
+# wave 1 batch 042 (layer1): 10 classes, all direct-derived from sr::StateOfTheWorldChange at 0x0 (SPEC size 0x10, wave_0/batch_007).
+# Fields listed only from 0x10 up. Sizes are minimums unless marked. Player*Change classes share a layout: 0x10 key (List_FindByKeyPair / 64-bit read), 0x14 name buffer used as %s in logs.
+# Conflict to review: WeaponAmmoChange writes a byte at 0x0c and a ushort at 0x0e, but the base SPEC lists 0x0c as a pointer freed in the base dtor.
+struct	sr::PlayerAlignmentChange	0x64	sr::StateOfTheWorldChange	size is a minimum (last field 0x60 uint); name buffer 0x14-0x5f inferred from siblings
+field	sr::PlayerAlignmentChange	0x10	byte[8]	key_10	64-bit value: Wrap_BitstreamReadU64IfZero / Thunk read, passed to List_FindByKeyPair
+field	sr::PlayerAlignmentChange	0x60	uint	field_60	32-bit written with Bitstream_WriteBits(0x20); passed to Class_SetHandle (may be a Handle)
+
+struct	sr::PlayerBindBipedChange	0x80	sr::StateOfTheWorldChange	size is a minimum (last field 0x7c float)
+field	sr::PlayerBindBipedChange	0x10	byte[8]	key_10	64-bit value, List_FindByKeyPair key
+field	sr::PlayerBindBipedChange	0x60	ushort	biped	read as 16 bits, passed to Table_GetEntryField4, %d in logs
+field	sr::PlayerBindBipedChange	0x62	byte	bind_62	0 selects one branch in Apply; %d in logs
+field	sr::PlayerBindBipedChange	0x63	bool	field_63	BitStream_ReadBool / Bitset_AppendBit at offset 99
+field	sr::PlayerBindBipedChange	0x64	uint	field_64	Bitstream_ReadDword3 / Obj_DestroyThreeSubobjects
+field	sr::PlayerBindBipedChange	0x68	uint	field_68	copied in Apply, Bitstream_ReadDword3 group
+field	sr::PlayerBindBipedChange	0x6c	void*	field_6c	pointer value copied in Apply (pvStack)
+field	sr::PlayerBindBipedChange	0x70	float	field_70	float; Obj_DestroyFourMembers / Thunk_ForwardFourFields group at 0x70
+field	sr::PlayerBindBipedChange	0x74	float	field_74	float; same 0x70 group
+field	sr::PlayerBindBipedChange	0x78	float	field_78	float; same 0x70 group
+field	sr::PlayerBindBipedChange	0x7c	float	field_7c	float; same 0x70 group
+
+struct	sr::PlayerConnectToWorldChange	0x61	sr::StateOfTheWorldChange	size is a minimum (last field 0x60 byte)
+field	sr::PlayerConnectToWorldChange	0x10	byte[8]	key_10	64-bit value, List_FindByKeyPair key
+field	sr::PlayerConnectToWorldChange	0x60	byte	field_60	tested != 0 before Encode; read as one byte in Decode
+
+struct	sr::PlayerInventoryChange	0x74	sr::StateOfTheWorldChange	size is a minimum (last field 0x70 uint)
+field	sr::PlayerInventoryChange	0x10	byte[8]	key_10	64-bit value, List_FindByKeyPair key
+field	sr::PlayerInventoryChange	0x60	int	field_60	==1 selects the entity path, ==0 the object path
+field	sr::PlayerInventoryChange	0x64	int	field_64	0 = set, 1 = clear in Apply; read as wchar_t* in one swap method (decompiler type unsure)
+field	sr::PlayerInventoryChange	0x68	uint	field_68	object id for Obj_SetBitAndNotify / Obj_ClearBitAndNotify
+field	sr::PlayerInventoryChange	0x6c	uint	field_6c	entity id for Entity_SetFlagAndNotify / Obj_ClearFlagAndUpdate
+field	sr::PlayerInventoryChange	0x70	uint	field_70	flag bits passed to Entity_SetFlagAndNotify / Obj_SetBitAndNotify
+
+struct	sr::PlayerObserveBipedChange	0x10	sr::StateOfTheWorldChange	no fields used beyond base; vf02/vf03/vf04 are trivial (19-21 bytes)
+
+struct	sr::PlayerRemovedChange	0x60	sr::StateOfTheWorldChange	size 0x60 not proven: name buffer 0x4c inferred from siblings with fields at 0x60
+field	sr::PlayerRemovedChange	0x10	byte[8]	key_10	64-bit value, List_FindByKeyPair key
+
+struct	sr::PlayerRespawnSync	0x60	sr::StateOfTheWorldChange	size 0x60 not proven: name buffer 0x4c inferred from siblings with fields at 0x60
+field	sr::PlayerRespawnSync	0x10	byte[8]	key_10	64-bit value, List_FindByKeyPair key
+
+struct	sr::PlayerSpectatorChange	0x61	sr::StateOfTheWorldChange	size is a minimum (last field 0x60 byte)
+field	sr::PlayerSpectatorChange	0x10	byte[8]	key_10	64-bit value, List_FindByKeyPair key
+field	sr::PlayerSpectatorChange	0x60	byte	is_spectator	passed to vfunc +0xfc and %d in logs
+
+struct	sr::WeaponAmmoChange	0x20	sr::StateOfTheWorldChange	size is a minimum (last field 0x1c int); base-range bytes 0x0c (flag) and 0x0e (ushort) not listed, see header conflict
+field	sr::WeaponAmmoChange	0x10	ushort	field_10	copied from param ushort (+4) in ctor; read as 16 bits in Encode
+field	sr::WeaponAmmoChange	0x12	bool	field_12	1 in ctor 1, 0 in ctor 2; selects branch in Encode/Decode
+field	sr::WeaponAmmoChange	0x14	int	field_14	set from param_4 in ctor 1; sign-extended 32-bit in Decode
+field	sr::WeaponAmmoChange	0x18	int	field_18	set from param_3 in ctor 2; sign-extended 32-bit in Decode
+field	sr::WeaponAmmoChange	0x1c	int	field_1c	set from param_4 in ctor 2; sign-extended 32-bit in Decode
+
+struct	sr::WorldResetChange	0x10	sr::StateOfTheWorldChange	no fields beyond base; ctor only sets a base-range byte at 0x04 (not listed)

@@ -1,0 +1,51 @@
+# wave 1 batch 001 (layer 1, layout only). Evidence: ctor/dtor and field usage via tools/field_usage.py.
+struct	Adept::WSoundIO	0x41	AK::IAkLowLevelIO	base AK::IAkLowLevelIO (library, no spec): base size guessed 0x04 from ctor (vftable only, first own field 0x04 is -1 in ctor 004e45c0); size is a minimum (no allocation size seen, last field 0x40)
+field	Adept::WSoundIO	0x04	int	field_04	-1 in ctor (unset id), compared with a param in one vf method
+field	Adept::WSoundIO	0x0c	void*	tree_head	sentinel node of a tree (self-linked in ctor, Tree_DestroySubtree on its +4 child in dtor)
+field	Adept::WSoundIO	0x10	uint	field_10	zeroed in ctor
+field	Adept::WSoundIO	0x18	void*	list_head	ring-list sentinel, nodes freed in dtor, list_count decremented per node
+field	Adept::WSoundIO	0x1c	int	list_count	decremented when a list node is freed
+field	Adept::WSoundIO	0x20	void*	hWin32_20	Win32 HANDLE, -1 in ctor, CloseHandle if != -1
+field	Adept::WSoundIO	0x28	void*	list_head_28	ring-list sentinel, node +0x10 is an object freed in dtor
+field	Adept::WSoundIO	0x2c	uint	field_2c	zeroed in ctor
+field	Adept::WSoundIO	0x30	void*	hWin32_30	Win32 HANDLE, -1 in ctor, CloseHandle if != -1
+field	Adept::WSoundIO	0x38	void*	list_head_38	ring-list sentinel, same node pattern as 0x28
+field	Adept::WSoundIO	0x3c	uint	field_3c	zeroed in ctor
+field	Adept::WSoundIO	0x40	byte	field_40	cleared in ctor (second base-level flag)
+struct	Adept::FryDeathRowTask	0x04	Adept::ApplicationTask	no own fields: ctor (18 bytes) only stores vftable; size from base
+struct	Adept::ManageTextureCacheTask	0x04	Adept::ApplicationTask	no own fields: ctor (18 bytes) only stores vftable; size from base
+struct	Adept::ProcessAudioTask	0x04	Adept::ApplicationTask	no own fields: ctor (18 bytes) only stores vftable; size from base
+struct	Adept::ProcessVoiceTask	0x04	Adept::ApplicationTask	no own fields: ctor (18 bytes) only stores vftable; size from base
+struct	Adept::RoutePacketsTask	0x04	Adept::ApplicationTask	no own fields: ctor (18 bytes) only stores vftable; size from base
+struct	sr::DrawGraphsTask	0x04	Adept::ApplicationTask	no own fields: ctor (18 bytes) only stores vftable; size from base
+struct	Adept::CellBlock	0x128	Adept::Cell	base Adept::Cell (size 0x04); size is a minimum (last offset 0x124); the only ctor_dtor (00527270) is the destructor
+field	Adept::CellBlock	0x04	int	field_04	copied into a sub-object at +0x10 in one method
+field	Adept::CellBlock	0x120	void*	handles_120	array of Handle (4 bytes each, & 0xffff = g_HandleTable index), count at 0x124, freed in dtor
+field	Adept::CellBlock	0x124	int	handle_count	loop bound for the handle array at 0x120
+struct	Adept::Hell	0x110	Adept::Cell	base Adept::Cell (size 0x04); size is a minimum (last offset 0x10c); no ctor found
+field	Adept::Hell	0x04	int	field_04	copied into a sub-object at +0x10 in one method
+field	Adept::Hell	0x84	uint	flags	bit 0x2 cleared in one method
+field	Adept::Hell	0xe4	int	field_e4	read in one method
+field	Adept::Hell	0x10c	int	field_10c	zeroed in one method, compared with 0x10 and 0x20 in another
+struct	Adept::SectorMap	0x188	Adept::Cell	base Adept::Cell (size 0x04); ctor 004cf010 stores vftable then zeroes 0x174-0x184; size is a minimum (last field Handle at 0x184)
+field	Adept::SectorMap	0x04	int	field_04	copied into a sub-object at +0x10 in one method
+field	Adept::SectorMap	0x10	Handle	hHandle_10	validated against g_HandleTable_check before use
+field	Adept::SectorMap	0x40	uint[0xb]	block_40	11 dwords copied from param_2[0..10] in one method
+field	Adept::SectorMap	0x74	int	field_74	compared with -1 when param_2 & 1 in one method
+field	Adept::SectorMap	0x84	uint	flags	bit 0x100 set, bit 0x200 cleared in several methods
+field	Adept::SectorMap	0x90	uint[0xc]	block_90	12 dwords copied from param_2[0..11] in one method
+field	Adept::SectorMap	0xc0	void*	table_c0	array of 8-byte entries, index * 8, count at 0xc4
+field	Adept::SectorMap	0xc4	int	table_c4_count	loop bound for the table at 0xc0
+field	Adept::SectorMap	0xc8	void*	table_c8	byte array indexed by loop counter; byte set to 1 in one method
+field	Adept::SectorMap	0xe4	int	field_e4	read in one method
+field	Adept::SectorMap	0x10c	int	field_10c	compared with 0x30 in several methods
+field	Adept::SectorMap	0x120	int	counter_120	incremented and returned by one method
+field	Adept::SectorMap	0x130	uint[0xb]	block_130	11 dwords copied from param_2[0..10] in one method
+field	Adept::SectorMap	0x160	short	field_160	-1 in ctor
+field	Adept::SectorMap	0x164	uint[3]	block_164	3 dwords copied from param_2[0..2] in one method
+field	Adept::SectorMap	0x170	void*	obj_170	object with vfuncs (+0x1c called in dtor), its field +0x48 passed to Tree_TraversePlaneSplit
+field	Adept::SectorMap	0x174	void*	handles_174	Handle array, count at 0x178, zeroed in ctor, freed in dtor
+field	Adept::SectorMap	0x178	int	handles_174_count	zeroed in ctor, loop bound for 0x174
+field	Adept::SectorMap	0x17c	void*	handles_17c	Handle array, count at 0x180, zeroed in ctor, freed in dtor
+field	Adept::SectorMap	0x180	int	handles_17c_count	zeroed in ctor, loop bound for 0x17c
+field	Adept::SectorMap	0x184	Handle	hHandle_184	zeroed in ctor, validated and released in dtor

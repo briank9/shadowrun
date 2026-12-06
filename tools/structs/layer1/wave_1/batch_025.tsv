@@ -1,0 +1,14 @@
+# wave 1 batch 025: 10 classes. Layer 1 layout (offsets, sizes, types).
+struct	ImageProcessing::Lanczos3	0x08	ImageProcessing::Filter	size is a minimum: base Filter 0x00-0x03 (vftable size 4); own field at 0x04 read by vf00 (only method); no ctor seen
+field	ImageProcessing::Lanczos3	0x04	float	radius	Lanczos "a" support radius: vf00 returns 0 when |x| >= radius, else sinc window term (fVar1 = this+4 is the divisor of x)
+method	00bcfd90	Weight	Lanczos3 kernel: |x| < radius ? sinc(x)*sinc(x/radius) : 0
+
+struct	Netlib::MessengerMessageClass<Netlib::DyconetBootMessage>	0x0c	Netlib::AbstractMessageClass	template specialization adds no fields: vf00 only chains to AbstractMessageClass dtor; size from base (minimum); vftable at 0 is the derived vftable (shared base slot)
+struct	Netlib::MessengerMessageClass<Netlib::DyconetJoinRequestMessage>	0x0c	Netlib::AbstractMessageClass	template specialization adds no fields (vf00 chains to base dtor); size from base (minimum)
+struct	Netlib::MessengerMessageClass<Netlib::DyconetJoinResponseMessage>	0x0c	Netlib::AbstractMessageClass	template specialization adds no fields (vf00 chains to base dtor); vf02 is a factory that builds a NetworkAddress, not this layout; size from base (minimum)
+struct	Netlib::MessengerMessageClass<Netlib::DyconetKeepAliveMessage>	0x0c	Netlib::AbstractMessageClass	template specialization adds no fields (vf00 chains to base dtor); size from base (minimum)
+struct	Netlib::MessengerMessageClass<Netlib::DyconetLeaveRequestMessage>	0x0c	Netlib::AbstractMessageClass	template specialization adds no fields (vf00 chains to base dtor); size from base (minimum)
+struct	Netlib::MessengerMessageClass<Netlib::DyconetLeaveResponseMessage>	0x0c	Netlib::AbstractMessageClass	template specialization adds no fields (vf00 chains to base dtor); size from base (minimum)
+struct	Netlib::MessengerMessageClass<Netlib::DyconetRequestBootMessage>	0x0c	Netlib::AbstractMessageClass	template specialization adds no fields (vf00 chains to base dtor); size from base (minimum)
+struct	Netlib::MessengerMessageClass<Netlib::DyconetTimeSyncRequestMessage>	0x0c	Netlib::AbstractMessageClass	template specialization adds no fields (vf00 chains to base dtor); size from base (minimum)
+struct	Netlib::MessengerMessageClass<Netlib::DyconetTimeSyncResponseMessage>	0x0c	Netlib::AbstractMessageClass	template specialization adds no fields (vf00 chains to base dtor); vf02 is a factory that builds a 0x88-byte object, not this layout; size from base (minimum)

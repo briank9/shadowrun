@@ -1,0 +1,89 @@
+# wave 1 batch 023 (layer 1: layout from ctor/dtor and method use; offsets below each base size only)
+struct	sr::BuyMenu	0x100	IO::Cachable	menu with record vectors; ctor also stores Obf_StoreEncodedValue(0) values (not layout); size is a minimum (last field 0xfc)
+field	sr::BuyMenu	0x40	void*	field_40	vector of 0xc-byte records (dtor destroys elements, frees header at -4)
+field	sr::BuyMenu	0x44	int	field_44	zero in a method, read in another; not freed in dtor seen
+field	sr::BuyMenu	0x48	void*	field_48	vector of 0xc-byte records (dtor)
+field	sr::BuyMenu	0x4c	int	field_4c	zeroed in ctor
+field	sr::BuyMenu	0x50	void*	field_50	vector of 0x18-byte records (dtor)
+field	sr::BuyMenu	0x54	int	field_54	zeroed in ctor; compared against a counter in methods
+field	sr::BuyMenu	0x58	int	field_58	set to 0xfa in ctor
+field	sr::BuyMenu	0x5c	void*	field_5c	single allocation freed in dtor; zeroed in ctor
+field	sr::BuyMenu	0x60	int	field_60	zeroed in ctor; compared against 0xb in methods
+field	sr::BuyMenu	0xc8	float	field_c8	set to 1.0 in ctor
+field	sr::BuyMenu	0xd0	uint	field_d0	zeroed in ctor
+field	sr::BuyMenu	0xd4	uint	field_d4	zeroed in ctor
+field	sr::BuyMenu	0xd8	uint	field_d8	zeroed in ctor
+field	sr::BuyMenu	0xdc	uint	field_dc	zeroed in ctor
+field	sr::BuyMenu	0xe0	uint	field_e0	zeroed in ctor
+field	sr::BuyMenu	0xe4	uint	field_e4	zeroed in ctor
+field	sr::BuyMenu	0xe8	uint	field_e8	zeroed in ctor
+field	sr::BuyMenu	0xec	uint	field_ec	zeroed in ctor
+field	sr::BuyMenu	0xf0	uint	field_f0	zeroed in ctor
+field	sr::BuyMenu	0xf4	uint	field_f4	zeroed in ctor
+field	sr::BuyMenu	0xf8	uint	field_f8	zeroed in ctor
+field	sr::BuyMenu	0xfc	uint	field_fc	zeroed in ctor
+struct	sr::Damage	0x94	IO::Cachable	damage record; size is a minimum (last field 0x90)
+field	sr::Damage	0x40	byte[0x16]	field_40	flag bytes 0x40-0x55; ctor zeroes them except 0x4c, 0x51, 0x53 set to 1
+field	sr::Damage	0x58	float	field_58	set to 1.0 in ctor
+field	sr::Damage	0x5c	float	field_5c	set to 1.0 in ctor
+field	sr::Damage	0x60	float	field_60	set to 1.0 in ctor
+field	sr::Damage	0x64	float	field_64	set to 1.0 in ctor
+field	sr::Damage	0x68	uint	field_68	zeroed in ctor
+field	sr::Damage	0x6c	uint	field_6c	zeroed in ctor
+field	sr::Damage	0x70	uint	field_70	zeroed in ctor
+field	sr::Damage	0x74	uint	field_74	zeroed in ctor
+field	sr::Damage	0x78	Handle	field_78	released through g_HandleTable in dtor
+field	sr::Damage	0x7c	void*	handles_7c	array of Handle (4-byte elements), count at 0x80; each released in dtor
+field	sr::Damage	0x80	int	count_80	element count of array at 0x7c
+field	sr::Damage	0x84	Handle	field_84	released through g_HandleTable in dtor
+field	sr::Damage	0x88	void*	handles_88	array of Handle (4-byte elements), count at 0x8c; freed in dtor
+field	sr::Damage	0x8c	int	count_8c	element count of array at 0x88
+field	sr::Damage	0x90	uint	field_90	zeroed in ctor
+struct	sr::Segment	0x40	IO::Cachable	no own fields seen: ctor stores vftable only, dtor releases table refs and two arrays; size is base only
+struct	sr::SegmentEvent	0x98	IO::Cachable	size is a minimum (last field 0x94)
+field	sr::SegmentEvent	0x40	float	field_40	set to 5.0 in ctor
+field	sr::SegmentEvent	0x44	float	field_44	set to 5.0 in ctor
+field	sr::SegmentEvent	0x48	float	field_48	set to 5.0 in ctor
+field	sr::SegmentEvent	0x4c	float	field_4c	set to 5.0 in ctor
+field	sr::SegmentEvent	0x50	float	field_50	set to 1.0 in ctor
+field	sr::SegmentEvent	0x54	float	field_54	set to 1.0 in ctor
+field	sr::SegmentEvent	0x58	uint	field_58	zeroed in ctor
+field	sr::SegmentEvent	0x5c	uint	field_5c	zeroed in ctor
+field	sr::SegmentEvent	0x60	uint	field_60	zeroed in ctor
+field	sr::SegmentEvent	0x68	byte	field_68	zeroed in ctor
+field	sr::SegmentEvent	0x70	uint	field_70	zeroed in ctor
+field	sr::SegmentEvent	0x74	uint	field_74	zeroed in ctor
+field	sr::SegmentEvent	0x78	uint	field_78	zeroed in ctor
+field	sr::SegmentEvent	0x7c	uint	field_7c	zeroed in ctor
+field	sr::SegmentEvent	0x80	uint	field_80	zeroed in ctor
+field	sr::SegmentEvent	0x84	uint	field_84	zeroed in ctor
+field	sr::SegmentEvent	0x88	void*	strings_88	array of 4-byte elements (RefBuf release in dtor), count at 0x8c
+field	sr::SegmentEvent	0x8c	int	count_8c	element count of array at 0x88
+field	sr::SegmentEvent	0x90	void*	items_90	array of 4-byte elements (RefBuf release in dtor), count at 0x94
+field	sr::SegmentEvent	0x94	int	count_94	element count of array at 0x90
+struct	sr::XUIHudManager	0x84	IO::Cachable	size is a minimum (last field 0x80); ctor sets global DAT_0194352c to this, dtor clears it
+field	sr::XUIHudManager	0x44	void*	field_44	freed and nulled in dtor; zeroed in ctor
+field	sr::XUIHudManager	0x48	uint	field_48	zeroed in ctor and dtor
+field	sr::XUIHudManager	0x4c	uint	field_4c	zeroed in ctor and dtor
+field	sr::XUIHudManager	0x50	uint	field_50	zeroed in ctor and dtor
+field	sr::XUIHudManager	0x54	uint	field_54	zeroed in ctor
+field	sr::XUIHudManager	0x58	void*	wstrings_58	vector of 4-byte elements (StrBuf release in dtor); written with Archive_WriteWString
+field	sr::XUIHudManager	0x5c	uint	field_5c	zeroed in ctor
+field	sr::XUIHudManager	0x60	void*	records_60	array of 8-byte records, freed in dtor
+field	sr::XUIHudManager	0x64	uint	field_64	zeroed in ctor
+field	sr::XUIHudManager	0x68	void*	handles_68	array of Handle (4-byte elements), released in dtor
+field	sr::XUIHudManager	0x6c	uint	field_6c	zeroed in ctor
+field	sr::XUIHudManager	0x74	uint	field_74	zeroed in ctor
+field	sr::XUIHudManager	0x78	uint	field_78	zeroed in ctor
+field	sr::XUIHudManager	0x7c	uint	field_7c	zeroed in ctor
+field	sr::XUIHudManager	0x80	uint	field_80	zeroed in ctor
+struct	IO::RecordCommand	0x28	IO::LoadCommand	no own fields seen (0x20/0x24 used by methods are inside LoadCommand range); size is base only
+struct	PreloadCommand	0x28	IO::LoadCommand	no own fields seen; size is base only
+struct	IO::MemoryMappedFileReadCommand	0x30	IO::ReadCommand	size is a minimum (last field 0x2c); ctor stores owner pointer and increments owner record counts
+field	IO::MemoryMappedFileReadCommand	0x20	void*	owner	owner object: record array at +0x10 (stride 0x28), count at +0x0c; set in ctor
+field	IO::MemoryMappedFileReadCommand	0x28	void*	field_28	allocated in ctor, freed and nulled in dtor
+field	IO::MemoryMappedFileReadCommand	0x2c	uint	field_2c	zeroed in ctor
+struct	MegaReadCommand	0x2c	IO::ReadCommand	size is a minimum (last field 0x28); ctor also sets bits in base 0x1c
+field	MegaReadCommand	0x24	void*	field_24	allocated in ctor (std::bad_alloc result), freed in dtor
+field	MegaReadCommand	0x28	int	field_28	zeroed in ctor; decremented in a method
+struct	IO::CachableRequest	0x1c	IO::Request	no own fields seen; ctor only chains to Request and stores vftable; size is base only

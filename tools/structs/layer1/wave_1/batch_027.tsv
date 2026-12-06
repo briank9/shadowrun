@@ -1,0 +1,31 @@
+# wave 1 batch 027: Netlib::PipeMessageClass<T> instantiations. Template adds no own fields: vf00 (scalar deleting dtor) only calls Netlib::AbstractMessageClass::ctor_dtor, vf01 allocates a T message and stores `this` at +0x04 of the message (not of the pipe). Size 0x0c = base size, minimum.
+struct	Netlib::PipeMessageClass<Netlib::DyconetHiveTransactionRequestMessage>	0x0c	Netlib::AbstractMessageClass	no own fields; base size 0x0c (size is a minimum)
+method	00644e80	ScalarDeletingDtor	vf00: base ctor_dtor, delete if param_2&1
+method	00644ed0	CreateMessage	vf01: allocs 0x14 message, stores this/retaddr, vftable DyconetHiveTransactionRequestMessage
+struct	Netlib::PipeMessageClass<Netlib::ReplicationMessage>	0x0c	Netlib::AbstractMessageClass	no own fields; base size 0x0c (size is a minimum)
+method	00643710	ScalarDeletingDtor	vf00: base ctor_dtor, delete if param_2&1
+method	006511a0	CreateMessage	vf01: allocs 0x40 message, stores this/retaddr, vftable ReplicationMessage
+struct	Netlib::PipeMessageClass<Netlib::RequestLeaveMessage>	0x0c	Netlib::AbstractMessageClass	no own fields; base size 0x0c (size is a minimum)
+method	00645660	ScalarDeletingDtor	vf00: base ctor_dtor, delete if param_2&1
+method	006456b0	CreateMessage	vf01: allocs 0x10 message, stores this/retaddr, vftable RequestLeaveMessage
+struct	Netlib::PipeMessageClass<Netlib::SetVoiceDestinationsMessage>	0x0c	Netlib::AbstractMessageClass	no own fields; base size 0x0c (size is a minimum)
+method	00645830	ScalarDeletingDtor	vf00: base ctor_dtor, delete if param_2&1
+method	006458d0	CreateMessage	vf01: allocs 0x910 DyconetConnectionIndex, ctor with this as owner
+struct	Netlib::PipeMessageClass<Netlib::StartReplicationRequestMessage>	0x0c	Netlib::AbstractMessageClass	no own fields; base size 0x0c (size is a minimum)
+method	00642e10	ScalarDeletingDtor	vf00: base ctor_dtor, delete if param_2&1
+method	00642ea0	CreateMessage	vf01: allocs 0x10 message, stores this/retaddr, vftable StartReplicationRequestMessage
+struct	Netlib::PipeMessageClass<Netlib::StartReplicationResponseMessage>	0x0c	Netlib::AbstractMessageClass	no own fields; base size 0x0c (size is a minimum)
+method	00643020	ScalarDeletingDtor	vf00: base ctor_dtor, delete if param_2&1
+method	006430e0	CreateMessage	vf01: factory for StartReplicationResponseMessage
+struct	Netlib::PipeMessageClass<Netlib::StopReplicationRequestMessage>	0x0c	Netlib::AbstractMessageClass	no own fields; base size 0x0c (size is a minimum)
+method	00643270	ScalarDeletingDtor	vf00: base ctor_dtor, delete if param_2&1
+method	00643330	CreateMessage	vf01: allocs 0x14 message, stores this/retaddr, vftable StopReplicationRequestMessage
+struct	Netlib::PipeMessageClass<Netlib::StopReplicationResponseMessage>	0x0c	Netlib::AbstractMessageClass	no own fields; base size 0x0c (size is a minimum)
+method	006434e0	ScalarDeletingDtor	vf00: base ctor_dtor, delete if param_2&1
+method	00643570	CreateMessage	vf01: allocs 0x10 message, stores this/retaddr, vftable StopReplicationResponseMessage
+struct	Netlib::PipeMessageClass<Netlib::TransferAuthorityRequestMessage>	0x0c	Netlib::AbstractMessageClass	no own fields; base size 0x0c (size is a minimum)
+method	00645050	ScalarDeletingDtor	vf00: base ctor_dtor, delete if param_2&1
+method	006450a0	CreateMessage	vf01: allocs 0x18 message, stores this/retaddr, vftable TransferAuthorityRequestMessage
+struct	Netlib::PipeMessageClass<Netlib::TransferAuthorityResponseMessage>	0x0c	Netlib::AbstractMessageClass	no own fields; base size 0x0c (size is a minimum)
+method	00645230	ScalarDeletingDtor	vf00: base ctor_dtor, delete if param_2&1
+method	006452b0	CreateMessage	vf01: allocs 0x14 message, stores this/retaddr, vftable TransferAuthorityResponseMessage

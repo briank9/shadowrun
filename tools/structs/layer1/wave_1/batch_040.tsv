@@ -1,0 +1,74 @@
+# wave 1 batch 040 (layer 1 layout). NetUpdate SPEC size 0x272 (base at 0x0); StateOfTheWorldChange SPEC size 0x10 (base at 0x0). Only offsets >= base size are listed.
+struct	sr::ObjectDamageUpdate	0x308	sr::NetUpdate	size is a minimum (last field 0x288 + 0x80). Also calls Netlib::DyconetConnectionIdentifier ctor (6) in ctor
+field	sr::ObjectDamageUpdate	0x272	byte	flag_272	== 0 forces an update in vf03
+field	sr::ObjectDamageUpdate	0x278	byte	field_278	set in ctor from vfunc 0x1e8 of object at handle
+field	sr::ObjectDamageUpdate	0x279	byte	field_279	set in ctor from vfunc 0x1ec of object at handle
+field	sr::ObjectDamageUpdate	0x27c	int	field_27c	zeroed in ctor; passed to Lerp_ByBitFraction
+field	sr::ObjectDamageUpdate	0x280	int	field_280	zeroed in ctor; cast to float for a vfunc 0x1c8 call
+field	sr::ObjectDamageUpdate	0x284	byte	field_284	zeroed in ctor; used in vf03/vf09
+field	sr::ObjectDamageUpdate	0x285	byte	field_285	zeroed in ctor; used in vf03/vf09
+field	sr::ObjectDamageUpdate	0x286	byte	field_286	zeroed in ctor; used in vf03/vf09
+field	sr::ObjectDamageUpdate	0x288	int[0x20]	field_288	32 dwords zeroed in ctor (0x288..0x304); array assumed from contiguous init
+struct	sr::PlayerUpdate	0x280	sr::NetUpdate	size is a minimum (last field 0x27c)
+field	sr::PlayerUpdate	0x272	byte	flag_272	== 0 forces an update in vf03
+field	sr::PlayerUpdate	0x278	int	field_278	zeroed in ctor; 24-bit sign extend in vf08; compared in vf03
+field	sr::PlayerUpdate	0x27c	int	field_27c	zeroed in ctor; 24-bit sign extend in vf08; compared in vf03
+struct	sr::ProjectileArmedUpdate	0x280	sr::NetUpdate	size is a minimum (last field 0x27c)
+field	sr::ProjectileArmedUpdate	0x272	byte	flag_272	== 0 forces an update in vf03
+field	sr::ProjectileArmedUpdate	0x278	byte	field_278	zeroed in ctor; gates Class_TryStartOrderForm in vf09
+field	sr::ProjectileArmedUpdate	0x279	byte	field_279	zeroed in ctor; gates Obj_UpdateStateAndNotify in vf09
+field	sr::ProjectileArmedUpdate	0x27a	byte	field_27a	zeroed in ctor; object id passed to Obj_UpdateStateAndNotify
+field	sr::ProjectileArmedUpdate	0x27c	int	field_27c	zeroed in ctor; state (*4 | 3) passed to Obj_UpdateStateAndNotify
+struct	sr::SimpleObjectDamageUpdate	0x27b	sr::NetUpdate	size is a minimum (last field 0x27a)
+field	sr::SimpleObjectDamageUpdate	0x272	byte	flag_272	== 0 forces an update in vf03
+field	sr::SimpleObjectDamageUpdate	0x278	byte	field_278	zeroed in ctor; set in vf03
+field	sr::SimpleObjectDamageUpdate	0x279	byte	field_279	zeroed in ctor; set in vf03
+field	sr::SimpleObjectDamageUpdate	0x27a	byte	field_27a	ctor: byte at +0x8c of object at handle (+0x1c); used in vf08/vf19/vf1A
+struct	sr::TeamUpdate	0x27c	sr::NetUpdate	size is a minimum (last field 0x278)
+field	sr::TeamUpdate	0x272	byte	flag_272	== 0 forces an update in vf03
+field	sr::TeamUpdate	0x278	int	field_278	zeroed in ctor; set from object +0x54 in vf03
+struct	sr::TechUpdate	0x444	sr::NetUpdate	size is a minimum; record array 0x20 x 10 bytes at 0x282 and int array at 0x3c4 (both filled by ctor loop)
+field	sr::TechUpdate	0x272	byte	flag_272	== 0 forces an update in vf02/vf03
+field	sr::TechUpdate	0x278	int	field_278	zeroed in ctor (8 bytes with 0x27c)
+field	sr::TechUpdate	0x27c	int	field_27c	written in one method
+field	sr::TechUpdate	0x280	ushort	field_280	zeroed in ctor; set in vf02
+field	sr::TechUpdate	0x282	byte[0x140]	field_282	32 records of 10 bytes (stride 10): {8 bytes at +0, ushort at +8}; zeroed in ctor loop
+field	sr::TechUpdate	0x3c4	int[0x20]	field_3c4	32 dwords zeroed in ctor loop
+struct	sr::WeaponUpdate	0x298	sr::NetUpdate	size is a minimum (last field 0x297)
+field	sr::WeaponUpdate	0x27c	void*	vec_begin	dtor frees each element pointer from begin to end, then the buffer
+field	sr::WeaponUpdate	0x280	void*	vec_end	dtor loop end; decremented by 4 in methods (pop)
+field	sr::WeaponUpdate	0x284	void*	vec_capacity	zeroed in ctor and dtor
+field	sr::WeaponUpdate	0x288	int	field_288	zeroed in ctor
+field	sr::WeaponUpdate	0x28c	int	field_28c	zeroed in ctor
+field	sr::WeaponUpdate	0x290	int	field_290	zeroed in ctor; read in one method
+field	sr::WeaponUpdate	0x294	byte	field_294	set in ctor
+field	sr::WeaponUpdate	0x295	byte	field_295	set in ctor
+field	sr::WeaponUpdate	0x296	byte	field_296	zeroed in ctor
+field	sr::WeaponUpdate	0x297	byte	field_297	zeroed in ctor
+struct	sr::BipedBleedOutChange	0x28	sr::StateOfTheWorldChange	base SPEC size 0x10 (fields 0x04 and 0x08-0x0c not listed); ctor sets base byte 0x04 = 1
+field	sr::BipedBleedOutChange	0x10	int	field_10	ctor param_5
+field	sr::BipedBleedOutChange	0x14	int	field_14	ctor param_6
+field	sr::BipedBleedOutChange	0x18	int	field_18	ctor param_7
+field	sr::BipedBleedOutChange	0x1c	int	field_1c	ctor param_8
+field	sr::BipedBleedOutChange	0x20	ushort	field_20	ctor: 2 bytes copied from param_2 + 4
+field	sr::BipedBleedOutChange	0x22	byte	field_22	ctor param_3; read in vf02/vf04
+field	sr::BipedBleedOutChange	0x23	byte	field_23	ctor param_4; read in vf02/vf04
+field	sr::BipedBleedOutChange	0x24	int	field_24	ctor param_9; read in vf02
+struct	sr::BipedInventoryChange	0x24	sr::StateOfTheWorldChange	base SPEC size 0x10. CONFLICT: ctor writes ushort at 0x0c, which the base spec names ptr_0c (void*, freed in dtor); unresolved. ctor sets base byte 0x04 = 1
+field	sr::BipedInventoryChange	0x10	int	field_10	ctor: 1 if param_3 >= 9, else 0
+field	sr::BipedInventoryChange	0x14	uint	field_14	ctor: (param_4 == 0); tested != 0 in one method
+field	sr::BipedInventoryChange	0x18	uint	field_18	ctor: param_3 when param_3 < 9
+field	sr::BipedInventoryChange	0x1c	uint	field_1c	ctor: param_3 when param_3 >= 9
+field	sr::BipedInventoryChange	0x20	int	field_20	ctor param_5
+struct	sr::BipedProjectileChange	0x33	sr::StateOfTheWorldChange	size is a minimum (last field 0x32). Two ctors with different layouts (A: 0x18..0x2c from params, 0x31 = param_3; B: 0x10/0x14/0x30/0x32=1). Same CONFLICT as BipedInventoryChange at 0x0c/0x0e ushorts
+field	sr::BipedProjectileChange	0x10	int	field_10	ctor B param_4; projectileType (Wrap_WriteBits32 "projectileType")
+field	sr::BipedProjectileChange	0x14	byte	field_14	ctor B param_5
+field	sr::BipedProjectileChange	0x18	float	field_18	ctor A param_4 / ctor B global; read as degrees (*57.2958)
+field	sr::BipedProjectileChange	0x1c	float	field_1c	ctor A param_5 / ctor B global; read as degrees
+field	sr::BipedProjectileChange	0x20	int	field_20	ctor A param_6 / ctor B global
+field	sr::BipedProjectileChange	0x24	float	field_24	ctor A param_7 / ctor B global; float group with 0x28, 0x2c
+field	sr::BipedProjectileChange	0x28	float	field_28	ctor A param_8 / ctor B global
+field	sr::BipedProjectileChange	0x2c	float	field_2c	ctor A param_9 / ctor B global
+field	sr::BipedProjectileChange	0x30	byte	field_30	ctor B param_6
+field	sr::BipedProjectileChange	0x31	byte	field_31	ctor A param_3; read in vf02-vf04
+field	sr::BipedProjectileChange	0x32	byte	field_32	flag: 0 in ctor A, 1 in ctor B; tested in vf02

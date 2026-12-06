@@ -1,0 +1,134 @@
+# wave 1 batch 006: 10 classes. Base Connect::Node (size 0x0c, vftable at 0x00, id_08 at 0x08) occupies 0x00-0x0b in every class; no fields listed there.
+# Sizes are minimums (covering the last field) unless marked exact.
+struct	Adept::Player	0x12c	Connect::Node	size is a minimum; only the dtor (ctor_dtor 0050eb30) is visible, no ctor found; 0x120-0x127 unused by known methods
+field	Adept::Player	0x110	void*	field_110	freed in dtor (Mem_FreeOrRelease)
+field	Adept::Player	0x118	Handle	field_118	handle into g_HandleTable, validated in dtor; object vfunc +0xd4 called
+field	Adept::Player	0x11c	uint	field_11c	assigned from param_2+4 in one method
+field	Adept::Player	0x128	uint	field_128	compared with *param_2 in one method
+
+struct	Adept::Population	0x54	Connect::Node	size is a minimum; ctor_dtor 00525b70 calls base init (Obj_SetField8) then stores vftable; three ptr/count/index triples at 0x10, 0x20, 0x30
+field	Adept::Population	0x10	void*	field_10	ptr set from helper return in ctor; triple with 0x14/0x18
+field	Adept::Population	0x14	int	field_14	zeroed in ctor
+field	Adept::Population	0x18	int	field_18	-1 in ctor
+field	Adept::Population	0x20	void*	field_20	ptr set from helper return in ctor; triple with 0x24/0x28
+field	Adept::Population	0x24	int	field_24	zeroed in ctor
+field	Adept::Population	0x28	int	field_28	-1 in ctor
+field	Adept::Population	0x30	void*	field_30	ptr set from helper return in ctor; triple with 0x34/0x38
+field	Adept::Population	0x34	int	field_34	zeroed in ctor
+field	Adept::Population	0x38	int	field_38	-1 in ctor
+field	Adept::Population	0x40	uint	field_40	set from global DAT_01277b08 in ctor (and in one method)
+field	Adept::Population	0x44	uint	field_44	set from global DAT_01277b0c in ctor (and in one method)
+field	Adept::Population	0x48	uint	field_48	zeroed then set from DAT_01277b08 in ctor
+field	Adept::Population	0x4c	uint	field_4c	zeroed then set from DAT_01277b0c in ctor
+field	Adept::Population	0x50	void*	field_50	refcounted buffer (count at -4, InterlockedDecrement in dtor)
+
+struct	Adept::Site	0x4c	Connect::Node	size is a minimum; ctor_dtor 00528330 calls base init (Obj_SetField8) then zeroes 0x40/0x48 and sets the float block 0x10-0x3c
+field	Adept::Site	0x10	float	field_10	1.0 in ctor
+field	Adept::Site	0x14	float	field_14	0.0 in ctor
+field	Adept::Site	0x18	float	field_18	0.0 in ctor
+field	Adept::Site	0x1c	float	field_1c	0.0 in ctor
+field	Adept::Site	0x20	float	field_20	1.0 in ctor
+field	Adept::Site	0x24	float	field_24	0.0 in ctor
+field	Adept::Site	0x28	float	field_28	0.0 in ctor
+field	Adept::Site	0x2c	float	field_2c	0.0 in ctor
+field	Adept::Site	0x30	float	field_30	1.0 in ctor
+field	Adept::Site	0x34	float	field_34	0.0 in ctor
+field	Adept::Site	0x38	float	field_38	0.0 in ctor
+field	Adept::Site	0x3c	float	field_3c	0.0 in ctor
+field	Adept::Site	0x40	uint	field_40	zeroed in ctor; compared/zeroed in methods
+field	Adept::Site	0x44	uint	field_44	zeroed in ctor; zeroed in methods
+field	Adept::Site	0x48	void*	field_48	zeroed in ctor; null-tested in one method
+
+struct	Adept::VoiceManager	0x209c	Connect::Node	size is a minimum; ctor_dtor 004d7210 (ctor) calls base init, zeroes 0x2010/0x2080/0x2088, memsets 0x10-0x200f; no ctor allocation size visible
+field	Adept::VoiceManager	0x0c	bool	field_0c	zeroed in ctor
+field	Adept::VoiceManager	0x10	byte[0x2000]	voice_slots	memset to 0 in ctor (0x2000 bytes)
+field	Adept::VoiceManager	0x2010	void*	field_2010	released via vfunc +4 and Notify_Unregister in dtor; zeroed in ctor
+field	Adept::VoiceManager	0x2014	int	count_2014	loop bound for an array (loops in 3 methods); set to 1 in ctor
+field	Adept::VoiceManager	0x2018	bool	field_2018	zeroed in ctor
+field	Adept::VoiceManager	0x2080	uint	field_2080	zeroed in ctor
+field	Adept::VoiceManager	0x2088	uint[2]	field_2088	8 bytes zeroed in ctor
+field	Adept::VoiceManager	0x2094	void*	tree_head	tree/list head allocated in ctor (self-linked), freed in dtor
+field	Adept::VoiceManager	0x2098	uint	field_2098	zeroed in ctor and dtor
+
+struct	Adept::WSoundInstance	0x20	Connect::Node	exact size: factory ctor 004e4fd0 allocates 0x20 bytes (std::bad_alloc::ctor_dtor(0x20,...)); base init then vftable
+field	Adept::WSoundInstance	0x0c	int	index_0c	-1 in ctor
+field	Adept::WSoundInstance	0x10	uint	field_10	zeroed in ctor
+field	Adept::WSoundInstance	0x14	int	count	element count for the array at 0x18 (loop bound in dtor)
+field	Adept::WSoundInstance	0x18	void*	items	array of element pointers (each freed in dtor, then the array itself)
+field	Adept::WSoundInstance	0x1c	int	field_1c	1 in ctor
+
+struct	Adept::WSoundManager	0xd4	Connect::Node	size is a minimum (largest access 0xbc+0x18); no ctor found, layout from dtor 004e48d0 (ctor_dtor)
+field	Adept::WSoundManager	0x0c	bool	akMemInit	AK::MemoryMgr::Term / DestroyPool guarded by this
+field	Adept::WSoundManager	0x0d	bool	akSoundInit	AK::SoundEngine::Term guarded by this
+field	Adept::WSoundManager	0x10	void*	field_10	WSoundIO object: ctor_dtor then freed in dtor
+field	Adept::WSoundManager	0x14	void*	field_14	object with vfunc +0 called in dtor
+field	Adept::WSoundManager	0x18	int	pool_id	memory pool id, -1 = none
+field	Adept::WSoundManager	0x20	void*	field_20	eh vector array (count at -4), StrBuf_Release per element
+field	Adept::WSoundManager	0x28	void*	field_28	freed in dtor
+field	Adept::WSoundManager	0x30	uint[2]	field_30	8 bytes zeroed in one method
+field	Adept::WSoundManager	0x38	void*	field_38	byte array, freed in dtor
+field	Adept::WSoundManager	0x40	void*	field_40	freed in dtor
+field	Adept::WSoundManager	0x48	void*	field_48	freed in dtor
+field	Adept::WSoundManager	0x50	void*	field_50	freed in dtor
+field	Adept::WSoundManager	0x5c	void*	tree_head	tree erased and freed in dtor
+field	Adept::WSoundManager	0x60	uint	field_60	zeroed in dtor
+field	Adept::WSoundManager	0x64	byte[0x18]	cs_64	CRITICAL_SECTION (DeleteCriticalSection in dtor)
+field	Adept::WSoundManager	0x84	void*	field_84	freed in dtor
+field	Adept::WSoundManager	0x90	byte[0x18]	cs_90	CRITICAL_SECTION (DeleteCriticalSection in dtor)
+field	Adept::WSoundManager	0xbc	byte[0x18]	cs_bc	CRITICAL_SECTION (Enter/Leave/Delete in dtor)
+
+struct	Anim::AnimStateEngine	0x70	Connect::Node	size is a minimum; ctor 004b0bb0 calls base init (Obj_SetField8), then zeroes pointer/count pairs 0x2c-0x48, flags, and sets -1 sentinels
+field	Anim::AnimStateEngine	0x14	int	field_14	-1 in ctor
+field	Anim::AnimStateEngine	0x18	bool	field_18	zeroed in ctor
+field	Anim::AnimStateEngine	0x2c	void*	items_2c	pointer array (vfunc +0x10 per element, freed in dtor); count at 0x30
+field	Anim::AnimStateEngine	0x30	int	count_30	loop bound for array at 0x2c
+field	Anim::AnimStateEngine	0x34	void*	items_34	pointer array (vfunc +0x10 per element, freed in dtor); count at 0x38
+field	Anim::AnimStateEngine	0x38	int	count_38	loop bound for array at 0x34
+field	Anim::AnimStateEngine	0x3c	void*	items_3c	pointer array (vfunc +0x10 per element, freed in dtor); count at 0x40
+field	Anim::AnimStateEngine	0x40	int	count_40	loop bound for array at 0x3c
+field	Anim::AnimStateEngine	0x44	void*	items_44	pointer array (vfunc +0x10 per element, freed in dtor); count at 0x48
+field	Anim::AnimStateEngine	0x48	int	count_48	loop bound for array at 0x44
+field	Anim::AnimStateEngine	0x4c	int	field_4c	zeroed in ctor; compared with 0 in one method
+field	Anim::AnimStateEngine	0x50	bool	field_50	zeroed in ctor
+field	Anim::AnimStateEngine	0x51	bool	field_51	zeroed in ctor
+field	Anim::AnimStateEngine	0x52	bool	field_52	zeroed in ctor
+field	Anim::AnimStateEngine	0x54	int	index_54	-1 sentinel (checked and set in 6 methods)
+field	Anim::AnimStateEngine	0x58	int	index_58	-1 in ctor
+field	Anim::AnimStateEngine	0x5c	uint	field_5c	zeroed in ctor; compared with 0 in methods
+field	Anim::AnimStateEngine	0x60	uint	field_60	zeroed in ctor
+field	Anim::AnimStateEngine	0x64	uint	field_64	zeroed in ctor
+field	Anim::AnimStateEngine	0x68	bool	field_68	zeroed in ctor
+field	Anim::AnimStateEngine	0x69	bool	field_69	zeroed in ctor
+field	Anim::AnimStateEngine	0x6a	bool	field_6a	zeroed in ctor
+field	Anim::AnimStateEngine	0x6b	bool	field_6b	1 in ctor
+field	Anim::AnimStateEngine	0x6c	int	index_6c	-1 in ctor
+
+struct	Anim::FollowPoint	0x88	Connect::Node	size is a minimum; ctor 004a0790 calls base init, sets bool at 0x60 = 1, then three float triples copied from a shared static vector (DAT_012779a8..b0, init-once guard DAT_012779b4)
+field	Anim::FollowPoint	0x60	bool	field_60	set to 1 in ctor
+field	Anim::FollowPoint	0x64	float	field_64	from shared static vector x (DAT_012779a8)
+field	Anim::FollowPoint	0x68	float	field_68	from shared static vector y (DAT_012779ac)
+field	Anim::FollowPoint	0x6c	float	field_6c	from shared static vector z (DAT_012779b0)
+field	Anim::FollowPoint	0x70	float	field_70	copy of shared static vector x (second triple)
+field	Anim::FollowPoint	0x74	float	field_74	copy of shared static vector y
+field	Anim::FollowPoint	0x78	float	field_78	copy of shared static vector z
+field	Anim::FollowPoint	0x7c	float	field_7c	copy of shared static vector x (third triple)
+field	Anim::FollowPoint	0x80	float	field_80	copy of shared static vector y
+field	Anim::FollowPoint	0x84	float	field_84	copy of shared static vector z
+
+struct	Anim::FollowRotation	0x88	Connect::Node	size is a minimum; ctor 0049f990 has the same shape as Anim::FollowPoint (bool at 0x60 = 1, three float triples from a shared static, guard _DAT_012779a0)
+field	Anim::FollowRotation	0x60	bool	field_60	set to 1 in ctor
+field	Anim::FollowRotation	0x64	float	field_64	from shared static vector x (DAT_01277994)
+field	Anim::FollowRotation	0x68	float	field_68	from shared static vector y (DAT_01277998)
+field	Anim::FollowRotation	0x6c	float	field_6c	from shared static vector z (DAT_0127799c)
+field	Anim::FollowRotation	0x70	float	field_70	copy of shared static vector x (second triple)
+field	Anim::FollowRotation	0x74	float	field_74	copy of shared static vector y
+field	Anim::FollowRotation	0x78	float	field_78	copy of shared static vector z
+field	Anim::FollowRotation	0x7c	float	field_7c	copy of shared static vector x (third triple)
+field	Anim::FollowRotation	0x80	float	field_80	copy of shared static vector y
+field	Anim::FollowRotation	0x84	float	field_84	copy of shared static vector z
+
+struct	Connect::DisplayStringTable	0x1c	Connect::Node	size is a minimum; ctor 004b8b30 calls base init, zeroes 0x0c/0x10/0x14 and 0x18; dtor frees 0x14 and 0x0c
+field	Connect::DisplayStringTable	0x0c	void*	field_0c	buffer, freed in dtor
+field	Connect::DisplayStringTable	0x10	int	field_10	zeroed in ctor; nonzero means 0x0c buffer is live
+field	Connect::DisplayStringTable	0x14	void*	field_14	buffer, freed in dtor (passed to vfunc +0x1c with length 0x18*2)
+field	Connect::DisplayStringTable	0x18	int	count_18	element count (used as count*2 in a buffer call)

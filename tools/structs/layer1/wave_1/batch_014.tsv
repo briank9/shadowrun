@@ -1,0 +1,69 @@
+# wave 1 batch 014 (layer 1 layout). Format as adept_entity.tsv.
+# Base-first: base spec sizes taken from the list; bases with no spec use a size guessed from the ctor or the lowest offset used.
+
+struct	Anim::BlenderNodeBase	0x08	Connect::NodeLite	no own fields found in 9 methods / ctor_dtor (004b47e0, 004b4840); size is the base size, minimum
+struct	sr::ComboSlot	0x18	Connect::NodeLite	size is a minimum, covers field at 0x14; base size 0x08 from list
+field	sr::ComboSlot	0x14	void*	field_14	object with vfunc +0x10 called in ctor_dtor (008c00c0); written in vf01
+struct	sr::DSManager	0x358	DSManagerInterface	size is a minimum, covers double at 0x350; base has no spec, base size 0x04 guessed from lowest own offset (0x04); no ctor found under this name (vftable written in Netlib::KeyPair ctor_dtor 006f25e0)
+field	sr::DSManager	0x04	void*	field_04	pointer used as base of a wide-string buffer (GAMERTAGS path in vf00)
+field	sr::DSManager	0x0c	void*	field_0c	array of wchar* (USERDATA path, vf00)
+field	sr::DSManager	0x10	int	count_10	loop count for array at 0x0c (vf00)
+field	sr::DSManager	0x14	int	field_14	passed to swprintf-style call (vf00)
+field	sr::DSManager	0x4c	uint	counter_4c	incremented in one method
+field	sr::DSManager	0x248	void*	field_248	array of wchar* (wcsnlen loop, one method)
+field	sr::DSManager	0x24c	int	count_24c	loop count for array at 0x248 / 0x250
+field	sr::DSManager	0x250	void*	field_250	array of WString* (WString_Assign loop)
+field	sr::DSManager	0x320	int	field_320	switch selector (state)
+field	sr::DSManager	0x324	int	field_324	mode, set to 0xc in one method, then switched on
+field	sr::DSManager	0x340	double	field_340	time value, tested against 0.0 then set
+field	sr::DSManager	0x348	double	field_348	time value, compared with 0x350 against 120.0
+field	sr::DSManager	0x350	double	field_350	copy of 0x348 (set from it in one method)
+struct	ThreadsafeDice	0x5ec	Dice	no own fields found; the critical section at 0x5d4 is owned by Dice (Dice spec); ctor_dtor is Dice::ctor_dtor (00bc4470 / 00bc44f0); size is the base size, minimum
+struct	PC::DXController	0x70	DirectX::Controller	base size 0x14 from list; size is a minimum, covers field_6c at 0x6c
+field	PC::DXController	0x18	void*	field_18	object, released via vfunc +0x08 in dtor (00676480); zeroed in ctor (006763f0)
+field	PC::DXController	0x1c	uint	field_1c	zeroed in ctor
+field	PC::DXController	0x20	uint	field_20	zeroed in ctor
+field	PC::DXController	0x24	int	count_24	loop bound in two methods
+field	PC::DXController	0x28	int	field_28	zeroed in ctor; index added to array at 0x34
+field	PC::DXController	0x2c	int	count_2c	loop bound in two methods (array at 0x30)
+field	PC::DXController	0x30	void*	field_30	int array (Map_MarkTileFlags input), zeroed in ctor
+field	PC::DXController	0x34	void*	field_34	int array, freed in dtor; zeroed in ctor
+field	PC::DXController	0x38	uint	field_38	zeroed in ctor
+field	PC::DXController	0x3c	void*	field_3c	record freed in dtor; read at +0x04 and +0x08 in methods
+field	PC::DXController	0x40	uint	field_40	zeroed in ctor
+field	PC::DXController	0x44	void*	field_44	array freed in dtor; zeroed in ctor
+field	PC::DXController	0x48	int	count_48	loop bound for array at 0x4c
+field	PC::DXController	0x4c	void*	field_4c	int array, freed in dtor
+field	PC::DXController	0x50	uint	field_50	zeroed in ctor
+field	PC::DXController	0x54	int	field_54	index; -1 in ctor (unset)
+field	PC::DXController	0x58	int	field_58	index; -1 in ctor (unset)
+field	PC::DXController	0x5c	void*	field_5c	object with vfuncs +0x2c and +0x08, released in dtor; zeroed in ctor
+field	PC::DXController	0x60	void*	field_60	object with vfuncs +0x2c and +0x08, released in dtor when float at 0x68 != 0
+field	PC::DXController	0x64	float	field_64	set from param in a method (0.0001 tolerance compare)
+field	PC::DXController	0x68	float	field_68	zeroed in ctor; 0.0 test in dtor; set from param in a method
+field	PC::DXController	0x6c	uint	field_6c	read in one method
+struct	PC::KeyboardMouseInputController	0x30	DirectX::Controller	base size 0x14 from list; size is a minimum, covers field_2c at 0x2c
+field	PC::KeyboardMouseInputController	0x14	void*	field_14	object created in ctor via factory (vfunc +0x0c), released in dtor (vfunc +0x20, +0x08)
+field	PC::KeyboardMouseInputController	0x18	void*	field_18	object created in ctor (vfunc +0x0c), released in dtor (vfunc +0x20, +0x08)
+field	PC::KeyboardMouseInputController	0x1c	byte	field_1c	zeroed in ctor
+field	PC::KeyboardMouseInputController	0x1d	byte	field_1d	zeroed in ctor and dtor
+field	PC::KeyboardMouseInputController	0x20	double	field_20	timestamp; methods compare a difference with 600.0
+field	PC::KeyboardMouseInputController	0x28	int	field_28	compared with small deltas in one method
+field	PC::KeyboardMouseInputController	0x2c	int	field_2c	compared with small deltas in one method
+struct	PC::XInputController	0x30	DirectX::Controller	base size 0x14 from list; size is a minimum, covers double at 0x28
+field	PC::XInputController	0x14	byte	field_14	zeroed in ctor
+field	PC::XInputController	0x18	uint	field_18	set from ctor param; passed to Ordinal_3 call in two methods
+field	PC::XInputController	0x1c	byte	field_1c	zeroed in ctor
+field	PC::XInputController	0x20	uint	field_20	zeroed in ctor
+field	PC::XInputController	0x28	double	start_time_28	set from Timer_GetPerfCounterSeconds in ctor; written in one method
+struct	DirectX::DXBaseTexture	0x08	DirectX::DeferredDeleteable	no own fields (ctor_dtor 00bccac0 only writes base field_04); size is the base size, minimum
+struct	DirectX::StaticIB	0x16	DirectX::DeferredDeleteable	size is a minimum, covers word at 0x14; base size 0x08 from list
+field	DirectX::StaticIB	0x08	uint	field_08	set to 1 in both ctors (00536690, 00536730)
+field	DirectX::StaticIB	0x0c	ushort	index_count	ctor param; vfunc byte size is index_count * 2
+field	DirectX::StaticIB	0x10	uint	field_10	ctor param (dword), passed to vfunc
+field	DirectX::StaticIB	0x14	ushort	field_14	zeroed in ctor
+struct	DirectX::StaticVB	0x11	DirectX::DeferredDeleteable	size is a minimum, covers byte at 0x10; base size 0x08 from list
+field	DirectX::StaticVB	0x08	uint	field_08	set to 1 in both ctors (00538ad0, 00538b60)
+field	DirectX::StaticVB	0x0c	ushort	count_0c	ctor param; vfunc byte size is count * stride
+field	DirectX::StaticVB	0x0e	ushort	field_0e	zeroed in ctor
+field	DirectX::StaticVB	0x10	byte	stride	ctor byte param; multiplied with count at 0x0c

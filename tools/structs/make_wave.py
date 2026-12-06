@@ -41,6 +41,11 @@ def main():
     hand = {c for fn in glob.glob(os.path.join(ROOT, 'tools/structs/*.tsv'))
             for c in (l.split('\t')[1] for l in open(fn) if l.startswith('struct\t'))}
     specs = spec_structs()
+    hidden = collections.defaultdict(list)   # real class -> misfiled ctor/dtor addresses (src/ctor_index.tsv)
+    ci = os.path.join(ROOT, 'src/ctor_index.tsv')
+    if os.path.exists(ci):
+        for r in csv.DictReader(open(ci), delimiter='\t'):
+            hidden[r['real_class']].append(f"{r['address']} (filed as {r['name']})")
 
     derived = collections.defaultdict(list)
     for c, r in rows.items():
@@ -98,6 +103,8 @@ def main():
                 f.write(f'class {c}\t{meth[c]} methods\tdirect bases: {bases}\n')
                 for l in base_lines(c):
                     f.write(l + '\n')
+                if hidden[c]:
+                    f.write(f'  HIDDEN ctor/dtor of this class under another name (read these too): {"; ".join(hidden[c][:6])}\n')
     print(f'wave {tag}: {len(todo)} classes, {sum(meth[c] for c in todo)} methods -> {len(batches)} batches in {wd}')
 
 if __name__ == '__main__':

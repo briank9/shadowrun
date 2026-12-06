@@ -1,0 +1,114 @@
+# Struct spec read by tools/ApplyStructs.java. Lines (tab-separated):
+#   struct   <Class::Path>  <size hex>  <base Class::Path or ->  <comment>
+#   field    <Class::Path>  <offset hex> <type>  <name>  <comment>
+# Layer 1 batch 035 (wave 1): PixelStorm::Emitter (0x48) and PixelStorm::HighCapacityEmitter (0x40) bases from wave_0p/batch_007.tsv.
+# All sizes are minimums (last field + 4); no exact allocation sizes seen.
+struct	PixelStorm::Explosion	0x58	PixelStorm::Emitter	size is a minimum; dtor releases 4 object pointers at 0x48-0x54
+field	PixelStorm::Explosion	0x48	void*	field_48	object pointer, vfunc +0x10 called in dtor
+field	PixelStorm::Explosion	0x4c	void*	field_4c	object pointer, vfunc +0x10 called in dtor
+field	PixelStorm::Explosion	0x50	void*	field_50	object pointer, vfunc +0x10 called in dtor
+field	PixelStorm::Explosion	0x54	void*	field_54	object pointer, vfunc +0x10 called in dtor
+struct	PixelStorm::Fountain	0x68	PixelStorm::Emitter	size is a minimum; 8 object pointers 0x48-0x64, zeroed in ctor, released in dtor
+field	PixelStorm::Fountain	0x48	void*	field_48	zeroed in ctor; vfunc +0x10 called in dtor
+field	PixelStorm::Fountain	0x4c	void*	field_4c	zeroed in ctor; vfunc +0x10 called in dtor
+field	PixelStorm::Fountain	0x50	void*	field_50	zeroed in ctor; vfunc +0x10 called in dtor
+field	PixelStorm::Fountain	0x54	void*	field_54	zeroed in ctor; vfunc +0x10 called in dtor
+field	PixelStorm::Fountain	0x58	void*	field_58	zeroed in ctor; vfunc +0x10 called in dtor
+field	PixelStorm::Fountain	0x5c	void*	field_5c	zeroed in ctor; vfunc +0x10 called in dtor
+field	PixelStorm::Fountain	0x60	void*	field_60	zeroed in ctor; vfunc +0x10 called in dtor
+field	PixelStorm::Fountain	0x64	void*	field_64	zeroed in ctor; vfunc +0x10 called in dtor
+struct	PixelStorm::Singleton	0x48	PixelStorm::Emitter	size is a minimum; no field offsets seen in its 7 methods (no ctor in the index)
+struct	PixelStorm::Trail	0x64	PixelStorm::Emitter	size is a minimum; 7 object pointers 0x48-0x60, zeroed in ctor, released in dtor
+field	PixelStorm::Trail	0x48	void*	field_48	zeroed in ctor; vfunc +0x10 called in dtor
+field	PixelStorm::Trail	0x4c	void*	field_4c	zeroed in ctor; vfunc +0x10 called in dtor
+field	PixelStorm::Trail	0x50	void*	field_50	zeroed in ctor; vfunc +0x10 called in dtor
+field	PixelStorm::Trail	0x54	void*	field_54	zeroed in ctor; vfunc +0x10 called in dtor
+field	PixelStorm::Trail	0x58	void*	field_58	zeroed in ctor; vfunc +0x10 called in dtor
+field	PixelStorm::Trail	0x5c	void*	field_5c	zeroed in ctor; vfunc +0x10 called in dtor
+field	PixelStorm::Trail	0x60	void*	field_60	zeroed in ctor; vfunc +0x10 called in dtor
+struct	PixelStorm::HighCapacityEmitterBone	0x8c	PixelStorm::HighCapacityEmitter	size is a minimum; ctor sets float defaults up to 0x88
+field	PixelStorm::HighCapacityEmitterBone	0x40	void*	field_40	new[]-style array (dtor destructs elements, frees ptr-4); zeroed in ctor
+field	PixelStorm::HighCapacityEmitterBone	0x44	uint	field_44	zeroed in ctor; compared in vf01
+field	PixelStorm::HighCapacityEmitterBone	0x48	void*	field_48	new[]-style array (dtor destructs elements, frees ptr-4); zeroed in ctor
+field	PixelStorm::HighCapacityEmitterBone	0x4c	uint	field_4c	zeroed in ctor; compared in vf01
+field	PixelStorm::HighCapacityEmitterBone	0x5c	float	field_5c	ctor default 1.0; read in vf0F
+field	PixelStorm::HighCapacityEmitterBone	0x60	float	field_60	ctor default 1.0; read in vf0F
+field	PixelStorm::HighCapacityEmitterBone	0x64	float	field_64	ctor default 1.0; read in vf0F
+field	PixelStorm::HighCapacityEmitterBone	0x68	float	field_68	ctor default 1.0
+field	PixelStorm::HighCapacityEmitterBone	0x6c	float	field_6c	ctor default 1.0
+field	PixelStorm::HighCapacityEmitterBone	0x70	float	field_70	ctor default 1.0
+field	PixelStorm::HighCapacityEmitterBone	0x74	float	field_74	ctor default -1.0
+field	PixelStorm::HighCapacityEmitterBone	0x78	float	field_78	ctor default 1.0; read in vf0F
+field	PixelStorm::HighCapacityEmitterBone	0x7c	uint	field_7c	zeroed in ctor
+field	PixelStorm::HighCapacityEmitterBone	0x80	float	field_80	ctor default 10.0; read in vf0F
+field	PixelStorm::HighCapacityEmitterBone	0x84	float	field_84	ctor default -1.0
+field	PixelStorm::HighCapacityEmitterBone	0x88	float	field_88	ctor default 1.0; read in vf0F
+struct	PixelStorm::HighCapacityEmitterCube	0x7c	PixelStorm::HighCapacityEmitter	size is a minimum; no ctor in the index; float fields from vf0E/vf0F only (low confidence)
+field	PixelStorm::HighCapacityEmitterCube	0x40	float	field_40	read in vf0E
+field	PixelStorm::HighCapacityEmitterCube	0x44	float	field_44	read in vf0E
+field	PixelStorm::HighCapacityEmitterCube	0x48	float	field_48	read in vf0E
+field	PixelStorm::HighCapacityEmitterCube	0x4c	float	field_4c	read in vf0E and vf0F
+field	PixelStorm::HighCapacityEmitterCube	0x50	float	field_50	read in vf0E and vf0F
+field	PixelStorm::HighCapacityEmitterCube	0x54	float	field_54	read in vf0E and vf0F
+field	PixelStorm::HighCapacityEmitterCube	0x64	float	field_64	read in vf0E
+field	PixelStorm::HighCapacityEmitterCube	0x68	float	field_68	read in vf0E and vf0F
+field	PixelStorm::HighCapacityEmitterCube	0x6c	float	field_6c	read in vf0E
+field	PixelStorm::HighCapacityEmitterCube	0x70	float	field_70	read in vf0E and vf0F
+field	PixelStorm::HighCapacityEmitterCube	0x74	float	field_74	read in vf0E
+field	PixelStorm::HighCapacityEmitterCube	0x78	float	field_78	read in vf0E and vf0F
+struct	PixelStorm::HighCapacityEmitterPointList	0xa0	PixelStorm::HighCapacityEmitter	size is a minimum; dtor frees the pointer at 0x54; field types from method scan (low confidence)
+field	PixelStorm::HighCapacityEmitterPointList	0x40	float	field_40	read in vf0E
+field	PixelStorm::HighCapacityEmitterPointList	0x44	float	field_44	read in vf0E
+field	PixelStorm::HighCapacityEmitterPointList	0x48	float	field_48	read in vf0E
+field	PixelStorm::HighCapacityEmitterPointList	0x4c	int	field_4c	compared to 0 in vf0E
+field	PixelStorm::HighCapacityEmitterPointList	0x50	int	field_50	modulo divisor in vf0E
+field	PixelStorm::HighCapacityEmitterPointList	0x54	void*	field_54	freed in dtor; zeroed in ctor
+field	PixelStorm::HighCapacityEmitterPointList	0x58	float	field_58	read in vf0E and vf0F
+field	PixelStorm::HighCapacityEmitterPointList	0x5c	float	field_5c	read in vf0E and vf0F
+field	PixelStorm::HighCapacityEmitterPointList	0x60	float	field_60	read in vf0E and vf0F
+field	PixelStorm::HighCapacityEmitterPointList	0x70	float	field_70	read in vf0E
+field	PixelStorm::HighCapacityEmitterPointList	0x74	float	field_74	read in vf0E and vf0F
+field	PixelStorm::HighCapacityEmitterPointList	0x78	float	field_78	read in vf0E
+field	PixelStorm::HighCapacityEmitterPointList	0x7c	float	field_7c	read in vf0E and vf0F
+field	PixelStorm::HighCapacityEmitterPointList	0x80	float	field_80	read in vf0E
+field	PixelStorm::HighCapacityEmitterPointList	0x84	float	field_84	read in vf0E and vf0F
+field	PixelStorm::HighCapacityEmitterPointList	0x88	float	field_88	read in vf0E
+field	PixelStorm::HighCapacityEmitterPointList	0x8c	float	field_8c	read in vf0E
+field	PixelStorm::HighCapacityEmitterPointList	0x90	float	field_90	read in vf0E
+field	PixelStorm::HighCapacityEmitterPointList	0x94	float	field_94	read in vf0E
+field	PixelStorm::HighCapacityEmitterPointList	0x98	float	field_98	read in vf0E
+field	PixelStorm::HighCapacityEmitterPointList	0x9c	float	field_9c	read in vf0E
+struct	PixelStorm::HighCapacityEmitterRibbon	0x58	PixelStorm::HighCapacityEmitter	size is a minimum; ctor copies six words from three globals (DAT_012779f8/fc, DAT_01277a00) into 0x40-0x54
+field	PixelStorm::HighCapacityEmitterRibbon	0x40	uint	field_40	ctor copy from global DAT_012779f8
+field	PixelStorm::HighCapacityEmitterRibbon	0x44	uint	field_44	ctor copy from global DAT_012779fc
+field	PixelStorm::HighCapacityEmitterRibbon	0x48	uint	field_48	ctor copy from global DAT_01277a00
+field	PixelStorm::HighCapacityEmitterRibbon	0x4c	uint	field_4c	ctor copy from global DAT_012779f8
+field	PixelStorm::HighCapacityEmitterRibbon	0x50	uint	field_50	ctor copy from global DAT_012779fc
+field	PixelStorm::HighCapacityEmitterRibbon	0x54	uint	field_54	ctor copy from global DAT_01277a00
+struct	PixelStorm::HighCapacityEmitterRibbonBone	0x68	PixelStorm::HighCapacityEmitter	size is a minimum; same 0x40-0x54 ctor copy as Ribbon; two new[]-style arrays at 0x58 and 0x60
+field	PixelStorm::HighCapacityEmitterRibbonBone	0x40	uint	field_40	ctor copy from global DAT_012779f8
+field	PixelStorm::HighCapacityEmitterRibbonBone	0x44	uint	field_44	ctor copy from global DAT_012779fc
+field	PixelStorm::HighCapacityEmitterRibbonBone	0x48	uint	field_48	ctor copy from global DAT_01277a00
+field	PixelStorm::HighCapacityEmitterRibbonBone	0x4c	uint	field_4c	ctor copy from global DAT_012779f8
+field	PixelStorm::HighCapacityEmitterRibbonBone	0x50	uint	field_50	ctor copy from global DAT_012779fc
+field	PixelStorm::HighCapacityEmitterRibbonBone	0x54	uint	field_54	ctor copy from global DAT_01277a00
+field	PixelStorm::HighCapacityEmitterRibbonBone	0x58	void*	field_58	new[]-style array (dtor destructs elements, frees ptr-4); zeroed in ctor
+field	PixelStorm::HighCapacityEmitterRibbonBone	0x5c	int	field_5c	zeroed in ctor; count used in vf01
+field	PixelStorm::HighCapacityEmitterRibbonBone	0x60	void*	field_60	new[]-style array (dtor destructs elements, frees ptr-4); zeroed in ctor
+field	PixelStorm::HighCapacityEmitterRibbonBone	0x64	int	field_64	zeroed in ctor; count used in vf01
+struct	PixelStorm::HighCapacityEmitterSphere	0x88	PixelStorm::HighCapacityEmitter	size is a minimum; no ctor in the index; float fields from vf0E/vf0F only (low confidence)
+field	PixelStorm::HighCapacityEmitterSphere	0x44	float	field_44	read in vf0E
+field	PixelStorm::HighCapacityEmitterSphere	0x48	float	field_48	read in vf0E
+field	PixelStorm::HighCapacityEmitterSphere	0x4c	float	field_4c	read in vf0E
+field	PixelStorm::HighCapacityEmitterSphere	0x50	float	field_50	read in vf0E
+field	PixelStorm::HighCapacityEmitterSphere	0x54	float	field_54	read in vf0E and vf0F
+field	PixelStorm::HighCapacityEmitterSphere	0x58	float	field_58	read in vf0E
+field	PixelStorm::HighCapacityEmitterSphere	0x5c	float	field_5c	read in vf0E
+field	PixelStorm::HighCapacityEmitterSphere	0x68	float	field_68	read in vf0E
+field	PixelStorm::HighCapacityEmitterSphere	0x6c	float	field_6c	read in vf0E
+field	PixelStorm::HighCapacityEmitterSphere	0x70	float	field_70	read in vf0E
+field	PixelStorm::HighCapacityEmitterSphere	0x74	float	field_74	read in vf0E and vf0F
+field	PixelStorm::HighCapacityEmitterSphere	0x78	float	field_78	read in vf0E
+field	PixelStorm::HighCapacityEmitterSphere	0x7c	float	field_7c	read in vf0E and vf0F
+field	PixelStorm::HighCapacityEmitterSphere	0x80	float	field_80	read in vf0E
+field	PixelStorm::HighCapacityEmitterSphere	0x84	float	field_84	read in vf0E and vf0F

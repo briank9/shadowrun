@@ -1,0 +1,166 @@
+# wave 1 batch 012: 10 sr:: classes, all direct base Connect::Node (size 0x0c, SPEC wave_0p/batch_003). Fields from ctor/dtor and vf01 (Load) / vf02 (Save) bodies.
+struct	sr::PersonDescription	0x48	Connect::Node	size is a minimum (last field 0x3c+0x0c); dtor frees 0x28 and 0x20; vf01 reads count at 0x18
+field	sr::PersonDescription	0x10	byte[8]	field_10	8-byte blob, read/written in vf01/vf02
+field	sr::PersonDescription	0x18	int	count_18	element count for arrays 0x20 and 0x28
+field	sr::PersonDescription	0x20	void*	array_20	array of 8-byte records (vf01/vf02 loop over count); freed in dtor
+field	sr::PersonDescription	0x28	void*	array_28	array of 4-byte records (vf01/vf02 loop over count); freed in dtor
+field	sr::PersonDescription	0x30	byte[0xc]	field_30	12-byte blob, read/written in vf01/vf02
+field	sr::PersonDescription	0x3c	byte[0xc]	field_3c	12-byte blob, read/written in vf01/vf02
+method	008c82f0	Save	vf02: writes header, blob, count and both arrays
+method	008c8540	Load	vf01: reads header, blob, count and both arrays
+
+struct	sr::PlayerProfile	0x114	Connect::Node	size is a minimum (last field 0x110); dtor frees 0x108/0x110 (0x10-byte records, eh dtor) and 0xa4/0xac/0x14; ctor not found in index
+field	sr::PlayerProfile	0x10	uint	field_10	vf01 reads it, cleared/set in Load paths
+field	sr::PlayerProfile	0x14	void*	name	ref-counted wide string (Stream_ReadWString; dtor InterlockedDecrement at -4)
+field	sr::PlayerProfile	0x18	int	field_18	read in vf01; copied to 0x20/0x28/0x30 in old-version path
+field	sr::PlayerProfile	0x1c	int	field_1c	vf01 version-gated read
+field	sr::PlayerProfile	0x20	int	field_20	vf01 version-gated read
+field	sr::PlayerProfile	0x24	int	field_24	vf01 version-gated read
+field	sr::PlayerProfile	0x28	int	field_28	vf01 version-gated read
+field	sr::PlayerProfile	0x2c	int	field_2c	vf01 version-gated read
+field	sr::PlayerProfile	0x30	int	field_30	vf01 version-gated read
+field	sr::PlayerProfile	0x34	int	field_34	vf01 version-gated read
+field	sr::PlayerProfile	0x38	byte	field_38	vf01 version-gated read (1 byte)
+field	sr::PlayerProfile	0x3c	int	field_3c	read in vf01; *10 gives 0x44
+field	sr::PlayerProfile	0x40	uint	field_40	vf01 version-gated read
+field	sr::PlayerProfile	0x44	int	field_44	derived from 0x3c*10 or read
+field	sr::PlayerProfile	0x48	int	field_48	copy of 0x44 or read
+field	sr::PlayerProfile	0x50	void*	field_50	vfunc object: **(void***)(this+0x50) called in Load
+field	sr::PlayerProfile	0x98	uint	hash_98	Str_HashWideBounded512 of name (0x14)
+field	sr::PlayerProfile	0x9c	int	field_9c	zeroed in Load
+field	sr::PlayerProfile	0xa3	byte	field_a3	vf01 version-gated read
+field	sr::PlayerProfile	0xa4	void*	array_a4	Vec8 array (ResizeCopy); freed in dtor
+field	sr::PlayerProfile	0xac	void*	array_ac	Vec8 array (ResizeCopy); freed in dtor
+field	sr::PlayerProfile	0xb4	int	field_b4	vf01 version-gated read
+field	sr::PlayerProfile	0xb8	int	field_b8	vf01 version-gated read
+field	sr::PlayerProfile	0xc4	uint	field_c4	read in Load, stored as value & 7
+field	sr::PlayerProfile	0xcc	int	field_cc	vf01 version-gated read
+field	sr::PlayerProfile	0xec	int	field_ec	vf01 version-gated read
+field	sr::PlayerProfile	0xf0	int	field_f0	vf01 version-gated read
+field	sr::PlayerProfile	0xf8	int	field_f8	vf01 read; copied to 0xfc
+field	sr::PlayerProfile	0xfc	int	field_fc	copy of 0xf8
+field	sr::PlayerProfile	0x108	void*	array_108	16-byte record vector (Vector_ResizeEhElems16); eh dtor in dtor
+field	sr::PlayerProfile	0x110	void*	array_110	16-byte record vector (Vector_ResizeEhElems16); eh dtor in dtor
+method	00741270	Save	vf02: writes fields as vf01 reads them
+method	00742680	Load	vf01: reads fields in version-gated order
+
+struct	sr::ReplyControl	0x1c	Connect::Node	size is a minimum (last field 0x18); ctor 008acaa0 calls Obj_SetField8 base init; dtor releases each element via vfunc +0x1c and frees the array
+field	sr::ReplyControl	0x10	void*	vec_begin	vector begin (elements are object pointers)
+field	sr::ReplyControl	0x14	void*	vec_end	vector end
+field	sr::ReplyControl	0x18	void*	vec_capacity	vector capacity end
+method	008ac7a0	Save	vf02: writes the vector through the stream
+method	008acfa0	Load	vf01: reads the vector through the stream
+
+struct	sr::ReplyControlEntry	0x2c	Connect::Node	size is a minimum (last field 0x28); no ctor in index
+field	sr::ReplyControlEntry	0x0c	int	field_0c	4-byte value read/written in vf01/vf02
+field	sr::ReplyControlEntry	0x10	int	field_10	4-byte value read/written in vf01/vf02
+field	sr::ReplyControlEntry	0x14	int	field_14	4-byte value read/written in vf01/vf02
+field	sr::ReplyControlEntry	0x18	int	field_18	4-byte value read/written in vf01/vf02
+field	sr::ReplyControlEntry	0x1c	int	field_1c	4-byte value read/written in vf01/vf02
+field	sr::ReplyControlEntry	0x20	int	field_20	4-byte value read/written in vf01/vf02
+field	sr::ReplyControlEntry	0x24	int	field_24	4-byte value read/written in vf01/vf02
+field	sr::ReplyControlEntry	0x28	int	field_28	4-byte value read/written in vf01/vf02
+method	008ac700	Save	vf02: writes 8 dwords from 0x0c
+method	008ac650	Load	vf01: reads 8 dwords from 0x0c
+
+struct	sr::TestNode	0x0c	Connect::Node	base only: no own field is touched by vf00/vf01; size is a lower bound
+# no fields: vf01 only forwards to Table_FindIndexBinary and Stub_NoOp_46d8a0
+
+struct	sr::VocalizationTable	0x24	Connect::Node	size is a minimum (last field 0x20); dtor frees each pointer in the 0x10..0x14 range and 0x1c
+field	sr::VocalizationTable	0x10	void*	vec_begin	array of pointers (each freed in dtor)
+field	sr::VocalizationTable	0x14	void*	vec_end	vector end
+field	sr::VocalizationTable	0x18	void*	vec_capacity	vector capacity end
+field	sr::VocalizationTable	0x1c	void*	pairs	pair array (Stream_WritePairArray); freed in dtor
+field	sr::VocalizationTable	0x20	uint	field_20	zeroed in ctor
+method	008af240	Save	vf02: writes pairs and each non-null entry via Archive_WriteStateBlock
+method	008afa90	Load	vf01: reads the table through the stream (2 reads of 0x18)
+
+struct	sr::interestAreaList	0x3c	Connect::Node	size is a minimum (last field 0x38); ctor 00858e70 sets 0x0c from its param and zeroes 0x2c-0x38
+field	sr::interestAreaList	0x0c	int	field_0c	set from ctor param; passed to FUN_004e9230 in Load
+field	sr::interestAreaList	0x10	int	field_10	zeroed in ctor
+field	sr::interestAreaList	0x14	byte	field_14	bool, set to 1 in ctor
+field	sr::interestAreaList	0x18	int	field_18	set to 1 in ctor
+field	sr::interestAreaList	0x1c	int	field_1c	set to 8 in ctor
+field	sr::interestAreaList	0x20	float	field_20	0.5 in ctor
+field	sr::interestAreaList	0x24	int	field_24	-1 in ctor
+field	sr::interestAreaList	0x2c	void*	vec_begin	dword vector begin (freed in dtor)
+field	sr::interestAreaList	0x30	void*	vec_end	dword vector end
+field	sr::interestAreaList	0x34	void*	vec_capacity	dword vector capacity end
+field	sr::interestAreaList	0x38	void*	name	ref-counted wide string (Stream_ReadWString; vf08 returns this+0x38)
+method	00858c60	Save	vf02: writes fields and the vector through the stream
+method	00859090	Load	vf01: reads fields and the vector through the stream
+
+struct	sr::interestingAreaOfOp	0x58	Connect::Node	size is a minimum (last field 0x54); ctor 0085a960 (has a 0x4c value from a call); dtor frees 0x3c, 0x2c, 0x0c (eh dtor, 4-byte records)
+field	sr::interestingAreaOfOp	0x0c	void*	array_0c	4-byte record array (eh dtor with count at 0x10)
+field	sr::interestingAreaOfOp	0x10	int	count_10	element count for array 0x0c
+field	sr::interestingAreaOfOp	0x14	int	field_14	set to param in ctor; 0xff means unset
+field	sr::interestingAreaOfOp	0x18	int	len_18	length out-param for Stream_ReadWString
+field	sr::interestingAreaOfOp	0x1c	float	field_1c	0.8 in ctor
+field	sr::interestingAreaOfOp	0x20	void*	name	ref-counted wide string (Stream_ReadWString; dtor InterlockedDecrement at -4)
+field	sr::interestingAreaOfOp	0x24	byte	field_24	bool, zeroed in ctor
+field	sr::interestingAreaOfOp	0x25	byte	field_25	bool, zeroed in ctor
+field	sr::interestingAreaOfOp	0x26	byte	field_26	bool, 1 in ctor
+field	sr::interestingAreaOfOp	0x27	byte	field_27	bool, zeroed in ctor
+field	sr::interestingAreaOfOp	0x2c	void*	array_2c	4-byte array (freed in dtor)
+field	sr::interestingAreaOfOp	0x30	int	field_30	zeroed in ctor and dtor
+field	sr::interestingAreaOfOp	0x34	int	field_34	zeroed in ctor and dtor
+field	sr::interestingAreaOfOp	0x3c	void*	vec12_begin	12-byte record vector (Vec_ResizeEntries0xC); freed in dtor
+field	sr::interestingAreaOfOp	0x40	int	vec12_end	zeroed in dtor
+field	sr::interestingAreaOfOp	0x44	int	vec12_capacity	zeroed in dtor
+field	sr::interestingAreaOfOp	0x4c	int	field_4c	set from a call in ctor
+field	sr::interestingAreaOfOp	0x50	int	field_50	zeroed in ctor
+field	sr::interestingAreaOfOp	0x54	int	field_54	-1 in ctor
+method	0085af30	Load	vf01: reads count, records, name, flags and 12-byte vector through the stream
+method	00859b80	Save	vf02: writes name and records through the stream (WriteWString)
+
+struct	sr::sitAware	0xa8	Connect::Node	size is a minimum (last field 0xa4); ctor 008bcc00 sets defaults (floats: 400, 900, 1000, 25, 10, 5); dtor 008bcb00 frees 0x9c/0x8c/0x7c/0x6c/0x5c
+field	sr::sitAware	0x10	int	field_10	zeroed in ctor
+field	sr::sitAware	0x14	int	field_14	zeroed in ctor
+field	sr::sitAware	0x18	byte	field_18	bool, zeroed in ctor
+field	sr::sitAware	0x1c	int	field_1c	zeroed in ctor
+field	sr::sitAware	0x20	double	field_20	3.0 in ctor
+field	sr::sitAware	0x28	int	field_28	3 in ctor
+field	sr::sitAware	0x2c	float	field_2c	400.0 in ctor
+field	sr::sitAware	0x30	float	field_30	900.0 in ctor
+field	sr::sitAware	0x34	float	field_34	400.0 in ctor
+field	sr::sitAware	0x38	float	field_38	10.0 in ctor
+field	sr::sitAware	0x3c	float	field_3c	25.0 in ctor
+field	sr::sitAware	0x40	float	field_40	25.0 in ctor
+field	sr::sitAware	0x44	float	field_44	1000.0 in ctor
+field	sr::sitAware	0x48	float	field_48	10.0 in ctor
+field	sr::sitAware	0x4c	float	field_4c	25.0 in ctor
+field	sr::sitAware	0x50	float	field_50	5.0 in ctor
+field	sr::sitAware	0x54	int	field_54	zeroed in ctor
+field	sr::sitAware	0x58	int	field_58	zeroed in ctor
+field	sr::sitAware	0x5c	void*	field_5c	freed in dtor
+field	sr::sitAware	0x60	int	field_60	zeroed in ctor
+field	sr::sitAware	0x64	int	field_64	zeroed in ctor
+field	sr::sitAware	0x68	int	field_68	zeroed in ctor
+field	sr::sitAware	0x6c	void*	field_6c	freed in dtor
+field	sr::sitAware	0x70	int	field_70	zeroed in ctor
+field	sr::sitAware	0x74	int	count_74	element count (ctor: from call); loop bound for Vector_ResizeElem16
+field	sr::sitAware	0x7c	void*	array_7c	8-byte record array (Vec_ResizeRecords8 / Vector_ResizeElem16); freed in dtor
+field	sr::sitAware	0x80	int	field_80	zeroed in ctor
+field	sr::sitAware	0x84	int	field_84	zeroed in ctor
+field	sr::sitAware	0x8c	void*	field_8c	freed in dtor
+field	sr::sitAware	0x90	int	field_90	zeroed in ctor
+field	sr::sitAware	0x94	int	field_94	zeroed in ctor
+field	sr::sitAware	0x9c	void*	array_9c	16-byte record begin (Vec_DestroyRange16 in dtor); freed in dtor
+field	sr::sitAware	0xa0	void*	array_a0	16-byte record end
+field	sr::sitAware	0xa4	int	field_a4	zeroed in ctor
+method	008b98c0	Load	vf01: reads the record arrays and scalar fields
+method	008b9a10	Save	vf02: writes the record arrays and scalar fields
+
+struct	sr::srEmitter	0x50	Connect::Node	exact size: ctor 007f73d0 allocates 0x50 and then runs the base init; dtor 007f71c0 releases 0x24 (ref-counted) and calls vfunc at 0x10 or Handle at 0x14
+field	sr::srEmitter	0x0c	byte	field_0c	bool; dtor branches on it
+field	sr::srEmitter	0x10	void*	object_10	object with vfunc +4 (released in dtor)
+field	sr::srEmitter	0x14	Handle	hObject	handle, zeroed in ctor; Handle_GetValueIfValid in dtor
+field	sr::srEmitter	0x18	byte[8]	field_18	8-byte zeroed in ctor
+field	sr::srEmitter	0x21	byte	field_21	zeroed in ctor
+field	sr::srEmitter	0x22	byte	field_22	zeroed in ctor
+field	sr::srEmitter	0x24	void*	name	ref-counted string (InterlockedDecrement at -4 in dtor)
+field	sr::srEmitter	0x40	uint	field_40	zeroed in ctor
+field	sr::srEmitter	0x44	uint	field_44	zeroed in ctor
+field	sr::srEmitter	0x48	uint	field_48	zeroed in ctor
+field	sr::srEmitter	0x4c	uint	field_4c	zeroed in ctor
+# srEmitter vf01 (007f6f00) only forwards to Table_FindIndexBinary and Stub_NoOp_46d8a0; not renamed

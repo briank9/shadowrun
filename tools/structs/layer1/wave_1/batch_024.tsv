@@ -1,0 +1,34 @@
+# Struct spec read by tools/ApplyStructs.java. Lines (tab-separated):
+#   struct   <Class::Path>  <size hex>  <base Class::Path or ->  <comment>
+#   field    <Class::Path>  <offset hex> <type>  <name>  <comment>
+#   method   <address>      <new name (in the same class)>  <comment>
+# Batch 024 (wave 1, layer 1). Base sizes from wave_0 batch_004 (IO::RequestQueue 0x1c, IO::ResourceManager 0x38, IO::Stream 0x38) and wave_0p batch_005 (ISDActionUser/ISDClientUser/ISDInputUser 0x04). Only offsets >= base size are listed as fields.
+struct	IO::LoaderRequestQueue	0x3c	IO::RequestQueue	size is a minimum; base IO::RequestQueue 0x00-0x1b (SPEC size 0x1c)
+field	IO::LoaderRequestQueue	0x38	Handle	hEvent	CloseHandle in dtor, SetEvent in vf01 (event handle)
+
+struct	sr::srResourceManager	0x44	IO::ResourceManager	size is a minimum; base IO::ResourceManager 0x00-0x37 (SPEC size 0x38)
+field	sr::srResourceManager	0x38	int	count	loop bound for the entries array; decremented when an entry is removed in dtor
+field	sr::srResourceManager	0x40	void*	entries	array of entry pointers (count at 0x38); each entry releases two refcounted pointers and is freed in dtor
+
+struct	IO::DynamicStream	0x38	IO::Stream	no own fields found; size = base size (minimum). Methods use 0x0c-0x1c, which lie inside IO::Stream range and are left to the base spec
+struct	IO::File	0x38	IO::Stream	no own fields found; size = base size (minimum). Ctors and methods use 0x10-0x2c (HANDLE at 0x20, byte at 0x2c), all inside IO::Stream range
+struct	IO::Resource	0x38	IO::Stream	no own fields found; size = base size (minimum). Ctors use 0x20-0x34, all inside IO::Stream range
+
+struct	IO::ClientUser::EISDActionUser	0x04	ISDActionUser	nested class, base only; no own fields; methods use no fields
+struct	IO::ClientUser::EISDInputUser	0x04	ISDInputUser	nested class, base only; no own fields; methods use no fields
+
+struct	IO::ClientUser	0x10	ISDClientUser	size is a minimum; base ISDClientUser 0x00-0x03; nested subobjects at 0x04 and 0x08
+field	IO::ClientUser	0x04	IO::ClientUser::EISDActionUser	actionUser	subobject (thunk vf00 adjusts by -4)
+field	IO::ClientUser	0x08	IO::ClientUser::EISDInputUser	inputUser	subobject (thunk vf00 adjusts by -8)
+field	IO::ClientUser	0x0c	void*	field_0c	refcounted buffer (InterlockedDecrement on [ptr-4] in dtor, freed at zero)
+method	0048d080	ScalarDeletingDtor	vf0A: calls ctor_dtor, frees this if flag bit 0 set
+
+struct	CSRResourceManager	0x08	IXuiResourceManager	base size guessed 0x04 from ctor (no base ctor call visible; vftable at 0x00 and own field at 0x04); size is a minimum
+field	CSRResourceManager	0x04	int	field_04	zeroed in ctor
+method	0045cc10	ScalarDeletingDtor	vf07: sets vftable, frees this if flag bit 0 set
+
+struct	CSRResourceReader	0x18	IXuiResourceReader	base size guessed 0x04 from ctor (no base ctor call visible); size is a minimum
+field	CSRResourceReader	0x04	byte	owns	if nonzero, dtor releases the object at 0x10 (vfunc call with 1) and frees 0x14
+field	CSRResourceReader	0x0c	void*	field_0c	object with vtable; slot +4 called in dtor
+field	CSRResourceReader	0x10	void*	field_10	object with vtable; slot 0 called with 1 (delete) in dtor when owns is set
+field	CSRResourceReader	0x14	void*	field_14	freed with Mem_FreeOrRelease in dtor when owns is set

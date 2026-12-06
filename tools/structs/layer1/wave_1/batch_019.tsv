@@ -1,0 +1,196 @@
+# Struct spec read by tools/ApplyStructs.java. Wave 1 batch 019. Lines (tab-separated):
+#   struct   <Class::Path>  <size hex>  <base Class::Path or ->  <comment>
+#   field    <Class::Path>  <offset hex> <type>  <name>  <comment>
+#   method   <address>      <new name (in the same class)>  <comment>
+struct	sr::Biped::BipedWeaponApplyCallback	0x04	FasaAnim::ApplyCallback	size is a minimum; no ctor in batch (only vf00, which is a thunk); base FasaAnim::ApplyCallback has no spec; no fields seen
+struct	sr::CameraApplyCallback	0x50	FasaAnim::ApplyCallback	base size guessed 0x10 from ctor (first own store at 0x10); this+0x04 is read as a pointer in vf00 (target object, not set in ctor), inside the guessed base range so not listed; second base at 0x48 (vftable + back pointer to this at 0x4c, 0x08 bytes, not listed); size from ctor 008b3710 last own field 0x44
+field	sr::CameraApplyCallback	0x10	int	field_10	zeroed in ctor
+field	sr::CameraApplyCallback	0x14	int	field_14	zeroed in ctor
+field	sr::CameraApplyCallback	0x18	int	field_18	zeroed in ctor
+field	sr::CameraApplyCallback	0x1c	int	field_1c	zeroed in ctor
+field	sr::CameraApplyCallback	0x20	uint	field_20	zeroed in ctor
+field	sr::CameraApplyCallback	0x24	uint	field_24	zeroed in ctor
+field	sr::CameraApplyCallback	0x28	uint	field_28	zeroed in ctor
+field	sr::CameraApplyCallback	0x2c	uint	field_2c	zeroed in ctor
+field	sr::CameraApplyCallback	0x30	uint	field_30	zeroed in ctor
+field	sr::CameraApplyCallback	0x34	uint	field_34	zeroed in ctor
+field	sr::CameraApplyCallback	0x38	uint	field_38	zeroed in ctor
+field	sr::CameraApplyCallback	0x3c	uint	field_3c	zeroed in ctor
+field	sr::CameraApplyCallback	0x40	uint	field_40	zeroed in ctor
+field	sr::CameraApplyCallback	0x44	uint	field_44	zeroed in ctor
+struct	sr::ObjectApplyCallback	0x34b	FasaAnim::ApplyCallback	base size guessed 0xa8 from ctor 008e58c0 (lowest own dword store at 0xa8; ctor first calls Havok::Collidable ctor and stores Object::vftable at 0x00); second base vftable+back pointer at 0x278 (0x08 bytes); embedded Generic::ObfuscatedTypeOf<float> at 0x28c and 0x2a4; size is a minimum (last byte 0x34a)
+field	sr::ObjectApplyCallback	0x0a8	uint	field_a8	zeroed in ctor (late in ctor)
+field	sr::ObjectApplyCallback	0x0b0	void*	field_b0	result of an allocation call, stored in ctor
+field	sr::ObjectApplyCallback	0x0b4	uint	field_b4	zeroed in ctor
+field	sr::ObjectApplyCallback	0x0b8	int	field_b8	set to -1 in ctor
+field	sr::ObjectApplyCallback	0x0bc	bool	field_bc	set to 0 in ctor
+field	sr::ObjectApplyCallback	0x0c0	uint	field_c0	zeroed in ctor
+field	sr::ObjectApplyCallback	0x0c4	uint	field_c4	zeroed in ctor
+field	sr::ObjectApplyCallback	0x0d8	uint	field_d8	zeroed in ctor
+field	sr::ObjectApplyCallback	0x0dc	uint	field_dc	zeroed in ctor
+field	sr::ObjectApplyCallback	0x0e0	uint	field_e0	zeroed in ctor
+field	sr::ObjectApplyCallback	0x0e4	uint	field_e4	zeroed in ctor
+field	sr::ObjectApplyCallback	0x0e8	uint	field_e8	zeroed in ctor
+field	sr::ObjectApplyCallback	0x0f0	float	field_f0	copied from a global default (1.0f)
+field	sr::ObjectApplyCallback	0x0f4	float	field_f4	copied from a global default (1.0f)
+field	sr::ObjectApplyCallback	0x0f8	float	field_f8	copied from a global default (1.0f)
+field	sr::ObjectApplyCallback	0x0fc	float	field_fc	copied from a global default (1.0f)
+field	sr::ObjectApplyCallback	0x100	uint	field_100	zeroed in ctor
+field	sr::ObjectApplyCallback	0x104	uint	field_104	zeroed in ctor
+field	sr::ObjectApplyCallback	0x108	uint	field_108	zeroed in ctor
+field	sr::ObjectApplyCallback	0x140	uint	field_140	zeroed in ctor
+field	sr::ObjectApplyCallback	0x144	uint	field_144	zeroed in ctor
+field	sr::ObjectApplyCallback	0x148	uint	field_148	zeroed in ctor
+field	sr::ObjectApplyCallback	0x14c	uint	field_14c	zeroed in ctor
+field	sr::ObjectApplyCallback	0x150	uint	field_150	zeroed in ctor
+field	sr::ObjectApplyCallback	0x154	uint	field_154	zeroed in ctor
+field	sr::ObjectApplyCallback	0x158	uint	field_158	zeroed in ctor
+field	sr::ObjectApplyCallback	0x15c	uint	field_15c	zeroed in ctor
+field	sr::ObjectApplyCallback	0x160	uint	field_160	zeroed in ctor
+field	sr::ObjectApplyCallback	0x164	uint	field_164	zeroed in ctor
+field	sr::ObjectApplyCallback	0x168	uint	field_168	zeroed in ctor
+field	sr::ObjectApplyCallback	0x16c	uint	field_16c	zeroed in ctor
+field	sr::ObjectApplyCallback	0x174	uint	field_174	copied from a global default
+field	sr::ObjectApplyCallback	0x178	uint	field_178	copied from a global default
+field	sr::ObjectApplyCallback	0x17c	uint	field_17c	copied from a global default
+field	sr::ObjectApplyCallback	0x180	uint	field_180	copied from a global default
+field	sr::ObjectApplyCallback	0x184	uint	field_184	copied from a global default
+field	sr::ObjectApplyCallback	0x188	uint	field_188	copied from a global default
+field	sr::ObjectApplyCallback	0x190	float	field_190	set to 1.0f in ctor
+field	sr::ObjectApplyCallback	0x194	uint	field_194	zeroed in ctor
+field	sr::ObjectApplyCallback	0x198	uint	field_198	zeroed in ctor
+field	sr::ObjectApplyCallback	0x19c	uint	field_19c	zeroed in ctor
+field	sr::ObjectApplyCallback	0x1a0	float	field_1a0	set to 1.0f in ctor
+field	sr::ObjectApplyCallback	0x1a4	uint	field_1a4	zeroed in ctor
+field	sr::ObjectApplyCallback	0x1a8	uint	field_1a8	zeroed in ctor
+field	sr::ObjectApplyCallback	0x1ac	uint	field_1ac	zeroed in ctor
+field	sr::ObjectApplyCallback	0x1b0	float	field_1b0	set to 1.0f in ctor
+field	sr::ObjectApplyCallback	0x1b4	uint	field_1b4	zeroed in ctor
+field	sr::ObjectApplyCallback	0x1b8	uint	field_1b8	zeroed in ctor
+field	sr::ObjectApplyCallback	0x1bc	uint	field_1bc	zeroed in ctor
+field	sr::ObjectApplyCallback	0x1c0	float	field_1c0	set to 1.0f in ctor
+field	sr::ObjectApplyCallback	0x1c4	uint	field_1c4	zeroed in ctor
+field	sr::ObjectApplyCallback	0x1c8	uint	field_1c8	zeroed in ctor
+field	sr::ObjectApplyCallback	0x1cc	uint	field_1cc	zeroed in ctor
+field	sr::ObjectApplyCallback	0x1d0	float	field_1d0	set to 1.0f in ctor
+field	sr::ObjectApplyCallback	0x1d4	uint	field_1d4	zeroed in ctor
+field	sr::ObjectApplyCallback	0x1d8	uint	field_1d8	zeroed in ctor
+field	sr::ObjectApplyCallback	0x1dc	uint	field_1dc	zeroed in ctor
+field	sr::ObjectApplyCallback	0x1e0	float	field_1e0	set to 1.0f in ctor
+field	sr::ObjectApplyCallback	0x1e4	uint	field_1e4	zeroed in ctor
+field	sr::ObjectApplyCallback	0x1e8	uint	field_1e8	zeroed in ctor
+field	sr::ObjectApplyCallback	0x1ec	uint	field_1ec	zeroed in ctor
+field	sr::ObjectApplyCallback	0x1f0	float	field_1f0	set to 1.0f in ctor
+field	sr::ObjectApplyCallback	0x1f4	uint	field_1f4	zeroed in ctor
+field	sr::ObjectApplyCallback	0x1f8	uint	field_1f8	zeroed in ctor
+field	sr::ObjectApplyCallback	0x1fc	uint	field_1fc	zeroed in ctor
+field	sr::ObjectApplyCallback	0x200	float	field_200	set to 1.0f in ctor
+field	sr::ObjectApplyCallback	0x204	uint	field_204	zeroed in ctor
+field	sr::ObjectApplyCallback	0x208	uint	field_208	zeroed in ctor
+field	sr::ObjectApplyCallback	0x20c	uint	field_20c	zeroed in ctor
+field	sr::ObjectApplyCallback	0x210	float	field_210	set to 1.0f in ctor
+field	sr::ObjectApplyCallback	0x214	uint	field_214	zeroed in ctor
+field	sr::ObjectApplyCallback	0x218	uint	field_218	zeroed in ctor
+field	sr::ObjectApplyCallback	0x21c	uint	field_21c	zeroed in ctor
+field	sr::ObjectApplyCallback	0x238	uint	field_238	zeroed in ctor
+field	sr::ObjectApplyCallback	0x23c	uint	field_23c	zeroed in ctor
+field	sr::ObjectApplyCallback	0x240	uint	field_240	zeroed in ctor
+field	sr::ObjectApplyCallback	0x244	uint	field_244	zeroed in ctor
+field	sr::ObjectApplyCallback	0x248	uint	field_248	zeroed in ctor
+field	sr::ObjectApplyCallback	0x24c	uint	field_24c	zeroed in ctor
+field	sr::ObjectApplyCallback	0x250	uint	field_250	zeroed in ctor
+field	sr::ObjectApplyCallback	0x254	uint	field_254	zeroed in ctor
+field	sr::ObjectApplyCallback	0x258	uint	field_258	zeroed in ctor
+field	sr::ObjectApplyCallback	0x25c	uint	field_25c	zeroed in ctor
+field	sr::ObjectApplyCallback	0x260	uint	field_260	zeroed in ctor
+field	sr::ObjectApplyCallback	0x264	uint	field_264	zeroed in ctor
+field	sr::ObjectApplyCallback	0x268	uint	field_268	zeroed in ctor
+field	sr::ObjectApplyCallback	0x26c	uint	field_26c	zeroed in ctor
+field	sr::ObjectApplyCallback	0x270	uint	field_270	zeroed in ctor
+field	sr::ObjectApplyCallback	0x274	uint	field_274	zeroed in ctor
+field	sr::ObjectApplyCallback	0x284	uint	field_284	read in ctor to compute 0x298 when flag 0x288 is 0
+field	sr::ObjectApplyCallback	0x288	bool	field_288	set to 1 in ctor; selects the Ordinal_5021 path for 0x290/0x294
+field	sr::ObjectApplyCallback	0x28c	Generic::ObfuscatedTypeOf<float>	obf_28c	embedded (0x0c bytes, vftable at 0x28c, fields 0x290 and 0x294 used by Ordinal_5021)
+field	sr::ObjectApplyCallback	0x298	uint	field_298	computed in ctor from 0x284
+field	sr::ObjectApplyCallback	0x29c	uint	field_29c	read in ctor to compute 0x2b0 when flag 0x2a0 is 0
+field	sr::ObjectApplyCallback	0x2a0	bool	field_2a0	set to 1 in ctor; selects the Ordinal_5021 path for 0x2a8/0x2ac
+field	sr::ObjectApplyCallback	0x2a4	Generic::ObfuscatedTypeOf<float>	obf_2a4	embedded (0x0c bytes, fields 0x2a8 and 0x2ac used by Ordinal_5021)
+field	sr::ObjectApplyCallback	0x2b0	uint	field_2b0	computed in ctor from 0x29c
+field	sr::ObjectApplyCallback	0x2b8	void*	field_2b8	result of an allocation call, stored in ctor
+field	sr::ObjectApplyCallback	0x2bc	uint	field_2bc	zeroed in ctor
+field	sr::ObjectApplyCallback	0x2c0	uint	field_2c0	zeroed in ctor
+field	sr::ObjectApplyCallback	0x2c4	float	field_2c4	set to -1.0f in ctor
+field	sr::ObjectApplyCallback	0x2c8	uint	field_2c8	zeroed in ctor
+field	sr::ObjectApplyCallback	0x2cc	uint	field_2cc	zeroed in ctor
+field	sr::ObjectApplyCallback	0x2d0	uint	field_2d0	zeroed in ctor
+field	sr::ObjectApplyCallback	0x2d4	uint	field_2d4	zeroed in ctor
+field	sr::ObjectApplyCallback	0x2d8	bool	field_2d8	set to 0 in ctor
+field	sr::ObjectApplyCallback	0x2dc	uint	field_2dc	zeroed in ctor
+field	sr::ObjectApplyCallback	0x2e0	uint	field_2e0	copied from a global default
+field	sr::ObjectApplyCallback	0x2e4	uint	field_2e4	copied from a global default
+field	sr::ObjectApplyCallback	0x2e8	uint	field_2e8	copied from a global default
+field	sr::ObjectApplyCallback	0x2ec	uint	field_2ec	copied from a global default
+field	sr::ObjectApplyCallback	0x2f0	uint	field_2f0	zeroed in ctor
+field	sr::ObjectApplyCallback	0x2f8	uint	field_2f8	8-byte zero store in ctor (type unknown, could be an int64)
+field	sr::ObjectApplyCallback	0x2fc	uint	field_2fc	8-byte zero store in ctor (upper half)
+field	sr::ObjectApplyCallback	0x300	uint	field_300	8-byte copy from a global table in ctor (type unknown)
+field	sr::ObjectApplyCallback	0x304	uint	field_304	8-byte copy in ctor (upper half)
+field	sr::ObjectApplyCallback	0x308	bool	field_308	set to 0 in ctor
+field	sr::ObjectApplyCallback	0x30c	uint	field_30c	zeroed in ctor
+field	sr::ObjectApplyCallback	0x310	uint	field_310	zeroed in ctor
+field	sr::ObjectApplyCallback	0x314	uint	field_314	zeroed in ctor
+field	sr::ObjectApplyCallback	0x318	uint	field_318	zeroed in ctor
+field	sr::ObjectApplyCallback	0x31c	uint	field_31c	zeroed in ctor
+field	sr::ObjectApplyCallback	0x320	uint	field_320	zeroed in ctor
+field	sr::ObjectApplyCallback	0x324	int	field_324	set to -1 in ctor
+field	sr::ObjectApplyCallback	0x328	uint	field_328	zeroed in ctor
+field	sr::ObjectApplyCallback	0x32c	uint	field_32c	zeroed in ctor
+field	sr::ObjectApplyCallback	0x330	bool	field_330	set to 0 in ctor
+field	sr::ObjectApplyCallback	0x331	bool	field_331	set to 0 in ctor
+field	sr::ObjectApplyCallback	0x333	bool	field_333	set to 0 in ctor
+field	sr::ObjectApplyCallback	0x334	bool	field_334	set to 0 in ctor
+field	sr::ObjectApplyCallback	0x335	bool	field_335	set to 1 in ctor
+field	sr::ObjectApplyCallback	0x336	bool	field_336	set to 0 in ctor
+field	sr::ObjectApplyCallback	0x337	bool	field_337	set to 0 in ctor
+field	sr::ObjectApplyCallback	0x338	bool	field_338	set to 0 in ctor
+field	sr::ObjectApplyCallback	0x339	bool	field_339	set to 0 in ctor
+field	sr::ObjectApplyCallback	0x33c	uint	field_33c	zeroed in ctor
+field	sr::ObjectApplyCallback	0x340	bool	field_340	set to 0 in ctor
+field	sr::ObjectApplyCallback	0x341	bool	field_341	set to 0 in ctor
+field	sr::ObjectApplyCallback	0x342	bool	field_342	set to 1 in ctor
+field	sr::ObjectApplyCallback	0x343	bool	field_343	set to 0 in ctor
+field	sr::ObjectApplyCallback	0x344	bool	field_344	set to 0 in ctor
+field	sr::ObjectApplyCallback	0x345	bool	field_345	set to 0 in ctor
+field	sr::ObjectApplyCallback	0x346	bool	field_346	set to 0 in ctor
+field	sr::ObjectApplyCallback	0x347	bool	field_347	set to 0 in ctor
+field	sr::ObjectApplyCallback	0x348	bool	field_348	set to 0 in ctor
+field	sr::ObjectApplyCallback	0x349	bool	field_349	set to 0 in ctor
+field	sr::ObjectApplyCallback	0x34a	bool	field_34a	set to 0 in ctor
+struct	Generic::FrameClock	0x28	Generic::Clock	no own fields seen (vf00 only calls Clock ctor_dtor and frees); size is a minimum = base size
+struct	Generic::FastHeap	0x54	Generic::CustomHeap	base size guessed 0x20 from dtor 00bc7420 (CRITICAL_SECTION at this+0x04, 0x18 bytes; first own field 0x20); size is a minimum (last field 0x50); 4 methods
+field	Generic::FastHeap	0x20	void*	vec_begin	pointer vector of objects; dtor calls vfunc 0 on each element and frees the array
+field	Generic::FastHeap	0x24	void*	vec_end	end of vec_begin array (compared in method loops)
+field	Generic::FastHeap	0x28	void*	vec_capacity	capacity end of vec_begin array; zeroed in dtor
+field	Generic::FastHeap	0x34	int	field_34	added to field_50, result kept as a global maximum
+field	Generic::FastHeap	0x38	void*	field_38	freed and zeroed in a method
+field	Generic::FastHeap	0x44	void*	vec2_begin	second pointer vector; dtor frees each element
+field	Generic::FastHeap	0x48	void*	vec2_end	end of vec2_begin array; zeroed in dtor
+field	Generic::FastHeap	0x4c	void*	vec2_capacity	capacity end of vec2_begin array; zeroed in dtor
+field	Generic::FastHeap	0x50	int	field_50	added to field_34 for the global maximum
+struct	Generic::ObfuscatedTypeOf<float>	0x0c	Generic::Obfuscated	no own fields; ctor 007abc20 stores vftable and calls Obfuscated ctor on this+4/+8 (same as the int ctor)
+struct	Generic::ObfuscatedTypeOf<int>	0x0c	Generic::Obfuscated	no own fields; ctor 0077d0f0 stores vftable and clears this+4/+8
+struct	Generic::ObfuscatedTypeOf<unsigned_int>	0x0c	Generic::Obfuscated	no own fields; ctor 00862ab0 stores vftable and clears this+4/+8 (same as the int ctor)
+struct	Generic::ObfuscatedTypeOf<unsigned_long>	0x0c	Generic::Obfuscated	no own fields; ctor 00976e60 stores vftable and clears this+4/+8 (same as the int ctor)
+struct	Adept::MainThread	0x4c	Generic::Thread	base Generic::Thread 0x1a from spec; own fields from 0x1c (ctor 004e4e80 zeroes 0x1c..0x48); ctor stores this in DAT_01279050; size is a minimum (last field 0x48)
+field	Adept::MainThread	0x1c	uint	field_1c	zeroed in ctor
+field	Adept::MainThread	0x20	void*	field_20	freed in dtor 004e4ed0 if nonzero
+field	Adept::MainThread	0x24	uint	field_24	zeroed in ctor
+field	Adept::MainThread	0x28	uint	field_28	zeroed in ctor
+field	Adept::MainThread	0x2c	void*	field_2c	freed in dtor if nonzero
+field	Adept::MainThread	0x30	uint	field_30	zeroed in ctor
+field	Adept::MainThread	0x34	uint	field_34	zeroed in ctor
+field	Adept::MainThread	0x38	uint	field_38	zeroed in ctor
+field	Adept::MainThread	0x3c	uint	field_3c	zeroed in ctor
+field	Adept::MainThread	0x40	uint	field_40	zeroed in ctor
+field	Adept::MainThread	0x44	uint	field_44	zeroed in ctor
+field	Adept::MainThread	0x48	uint	field_48	zeroed in ctor

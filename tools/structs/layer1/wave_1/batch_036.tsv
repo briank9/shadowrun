@@ -1,0 +1,66 @@
+# wave 1 batch 036: 10 classes. Bases from wave_0p batch_007 (Module 0x40, Physics 0x04 clamped to vftable only, low confidence).
+# Physics derived classes: own fields start at 0x60 (ctors/dtors); gap 0x04-0x5f is unknown and not listed.
+struct	PixelStorm::Layer	0x44	PixelStorm::Module	base Module 0x00-0x3f; size is a minimum (ctor 006b9f70: base ctor, then own field at 0x40)
+field	PixelStorm::Layer	0x40	void*	field_40	refcounted buffer pointer (InterlockedDecrement on ptr-4 in dtor 006b9f90); zeroed in ctor
+struct	PixelStorm::Renderer	0x88	PixelStorm::Module	base Module 0x00-0x3f; size is a minimum (last field 0x84)
+field	PixelStorm::Renderer	0x44	void*	field_44	loop compares against it and stores into it; first own init after base
+field	PixelStorm::Renderer	0x48	void*	field_48	zeroed in ctor
+field	PixelStorm::Renderer	0x5c	uint	field_5c	zeroed in ctor
+field	PixelStorm::Renderer	0x60	uint	field_60	zeroed in ctor
+field	PixelStorm::Renderer	0x64	uint	field_64	zeroed in ctor
+field	PixelStorm::Renderer	0x68	uint	field_68	zeroed in ctor
+field	PixelStorm::Renderer	0x6c	uint	field_6c	zeroed in ctor
+field	PixelStorm::Renderer	0x70	uint	field_70	zeroed in ctor
+field	PixelStorm::Renderer	0x74	uint	field_74	zeroed in ctor
+field	PixelStorm::Renderer	0x78	uint	field_78	zeroed in ctor
+field	PixelStorm::Renderer	0x7c	uint	field_7c	zeroed in ctor
+field	PixelStorm::Renderer	0x80	uint	field_80	zeroed in ctor
+field	PixelStorm::Renderer	0x84	uint	field_84	zeroed in ctor
+struct	PixelStorm::Accelerated	0x6c	PixelStorm::Physics	phantom-base Physics (0x04, clamped); own fields from 0x60; dtor 006e8e10 calls vfunc +0x10 on 0x60, 0x64, 0x68
+field	PixelStorm::Accelerated	0x60	void*	field_60	object with vfunc +0x10 (released in dtor)
+field	PixelStorm::Accelerated	0x64	void*	field_64	object with vfunc +0x10 (released in dtor)
+field	PixelStorm::Accelerated	0x68	void*	field_68	object with vfunc +0x10 (released in dtor)
+struct	PixelStorm::Ballistic	0x7c	PixelStorm::Physics	phantom-base Physics (0x04, clamped); own init 0x60..0x78 in ctor 006ea940
+field	PixelStorm::Ballistic	0x60	void*	field_60	zeroed in ctor; object with vfunc +0x10 (dtor 006ea970)
+field	PixelStorm::Ballistic	0x64	void*	field_64	zeroed in ctor; object with vfunc +0x10 (dtor)
+field	PixelStorm::Ballistic	0x68	void*	field_68	zeroed in ctor; object with vfunc +0x10 (dtor)
+field	PixelStorm::Ballistic	0x6c	void*	field_6c	zeroed in ctor; object with vfunc +0x10 (dtor)
+field	PixelStorm::Ballistic	0x70	void*	field_70	zeroed in ctor; object with vfunc +0x10 (dtor)
+field	PixelStorm::Ballistic	0x74	void*	field_74	zeroed in ctor; object with vfunc +0x10 (dtor)
+field	PixelStorm::Ballistic	0x78	void*	field_78	zeroed in ctor; object with vfunc +0x10 (dtor)
+struct	PixelStorm::Drag	0x70	PixelStorm::Physics	phantom-base Physics (0x04, clamped); dtor 006e92b0 calls vfunc +0x10 on 0x60, 0x64, 0x68, 0x6c
+field	PixelStorm::Drag	0x60	void*	field_60	object with vfunc +0x10 (set in methods, released in dtor)
+field	PixelStorm::Drag	0x64	void*	field_64	object with vfunc +0x10 (set in methods, released in dtor)
+field	PixelStorm::Drag	0x68	void*	field_68	object with vfunc +0x10 (released in dtor)
+field	PixelStorm::Drag	0x6c	void*	field_6c	object with vfunc +0x10 (set in methods, released in dtor)
+struct	PixelStorm::Drift	0x04	PixelStorm::Physics	phantom-base Physics (0x04, clamped); no own offsets found (no ctor in index)
+struct	PixelStorm::Flocking	0xac	PixelStorm::Physics	phantom-base Physics (0x04, clamped); dtor 006e7460 calls vfunc +0x10 on 0x6c..0xa8; 0x64 freed when non-null
+field	PixelStorm::Flocking	0x64	void*	field_64	zeroed/freed when non-null (Mem_FreeOrRelease in dtor)
+field	PixelStorm::Flocking	0x6c	void*	field_6c	object with vfunc +0x10 (released in dtor)
+field	PixelStorm::Flocking	0x70	void*	field_70	object with vfunc +0x10 (released in dtor)
+field	PixelStorm::Flocking	0x74	void*	field_74	object with vfunc +0x10 (released in dtor)
+field	PixelStorm::Flocking	0x78	void*	field_78	object with vfunc +0x10 (released in dtor)
+field	PixelStorm::Flocking	0x7c	void*	field_7c	object with vfunc +0x10 (released in dtor)
+field	PixelStorm::Flocking	0x80	void*	field_80	object with vfunc +0x10 (released in dtor)
+field	PixelStorm::Flocking	0x84	void*	field_84	object with vfunc +0x10 (released in dtor)
+field	PixelStorm::Flocking	0x88	void*	field_88	object with vfunc +0x10 (released in dtor)
+field	PixelStorm::Flocking	0x8c	void*	field_8c	object with vfunc +0x10 (released in dtor)
+field	PixelStorm::Flocking	0x90	void*	field_90	object with vfunc +0x10 (released in dtor)
+field	PixelStorm::Flocking	0x94	void*	field_94	object with vfunc +0x10 (released in dtor)
+field	PixelStorm::Flocking	0x98	void*	field_98	object with vfunc +0x10 (released in dtor)
+field	PixelStorm::Flocking	0x9c	void*	field_9c	object with vfunc +0x10 (released in dtor)
+field	PixelStorm::Flocking	0xa0	void*	field_a0	object with vfunc +0x10 (released in dtor)
+field	PixelStorm::Flocking	0xa4	void*	field_a4	object with vfunc +0x10 (released in dtor)
+field	PixelStorm::Flocking	0xa8	void*	field_a8	object with vfunc +0x10 (released in dtor)
+struct	PixelStorm::Image	0x7c	PixelStorm::Physics	phantom-base Physics (0x04, clamped); dtor 006e6b70 calls vfunc +0x10 on 0x40, 0x44, 0x48; size is a minimum
+field	PixelStorm::Image	0x40	void*	field_40	object with vfunc +0x10 (released in dtor)
+field	PixelStorm::Image	0x44	void*	field_44	object with vfunc +0x10 (released in dtor)
+field	PixelStorm::Image	0x48	void*	field_48	object with vfunc +0x10 (released in dtor)
+field	PixelStorm::Image	0x60	float	field_60	divided/scaled in methods
+field	PixelStorm::Image	0x68	int	field_68	loop bound in methods
+field	PixelStorm::Image	0x70	float	field_70	set to scale*0.5 in a method
+field	PixelStorm::Image	0x74	void*	field_74	freed when non-null; zeroed in dtor and methods
+field	PixelStorm::Image	0x78	void*	field_78	zeroed in dtor and methods
+struct	PixelStorm::Offset	0x64	PixelStorm::Physics	phantom-base Physics (0x04, clamped); dtor 006e8a70 calls vfunc +0x10 on 0x60
+field	PixelStorm::Offset	0x60	void*	field_60	object with vfunc +0x10 (released in dtor)
+struct	PixelStorm::Seeker	0x04	PixelStorm::Physics	phantom-base Physics (0x04, clamped); no own offsets found by field_usage

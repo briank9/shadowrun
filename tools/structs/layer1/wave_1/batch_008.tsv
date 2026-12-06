@@ -1,0 +1,117 @@
+# wave 1 batch 008 (10 classes). All direct bases are Connect::Node (SPEC size 0x0c, vftable at 0x00, id_08), so own fields start at 0x0c.
+# Evidence: ctor_dtor functions from src/Shadowrun_exe_0015.c, 0016.c, 0017.c, 0043.c; field_usage.py output.
+# Refcounted buffer = pointer whose dtor does InterlockedDecrement on ptr-4 and frees at zero.
+struct	TestNode	0x0c	Connect::Node	no own fields: 14 methods use no offsets past the base; no ctor in function index; size is base only
+struct	XUIResource	0x9c	Connect::Node	base Obj_SetField8 in ctor; 9 vector-like groups: release context dword then begin/end/cap; size is a minimum (last field 0x98)
+field	XUIResource	0x0c	uint	field_0c	release context for vec10 (zeroed nowhere; passed as &this+0x0c to Array_ReleaseRefCountedRange)
+field	XUIResource	0x10	void*	vec10_begin	refcounted range, freed in dtor
+field	XUIResource	0x14	void*	vec10_end	zeroed in ctor and dtor
+field	XUIResource	0x18	void*	vec10_cap	zeroed in ctor
+field	XUIResource	0x1c	uint	field_1c	release context for vec20
+field	XUIResource	0x20	void*	vec20_begin	refcounted range, freed in dtor
+field	XUIResource	0x24	void*	vec20_end	zeroed in ctor
+field	XUIResource	0x28	void*	vec20_cap	zeroed in ctor
+field	XUIResource	0x2c	uint	field_2c	release context for vec30
+field	XUIResource	0x30	void*	vec30_begin	refcounted range, freed in dtor
+field	XUIResource	0x34	void*	vec30_end	zeroed in ctor
+field	XUIResource	0x38	void*	vec30_cap	zeroed in ctor
+field	XUIResource	0x3c	uint	field_3c	release context for vec40
+field	XUIResource	0x40	void*	vec40_begin	refcounted range, freed in dtor
+field	XUIResource	0x44	void*	vec40_end	zeroed in ctor
+field	XUIResource	0x48	void*	vec40_cap	zeroed in ctor
+field	XUIResource	0x4c	uint	field_4c	release context for vec50
+field	XUIResource	0x50	void*	vec50_begin	refcounted range, freed in dtor
+field	XUIResource	0x54	void*	vec50_end	zeroed in ctor
+field	XUIResource	0x58	void*	vec50_cap	zeroed in ctor
+field	XUIResource	0x5c	uint	field_5c	release context for vec60
+field	XUIResource	0x60	void*	vec60_begin	refcounted range, freed in dtor
+field	XUIResource	0x64	void*	vec60_end	zeroed in ctor
+field	XUIResource	0x68	void*	vec60_cap	zeroed in ctor
+field	XUIResource	0x6c	uint	field_6c	release context for vec70
+field	XUIResource	0x70	void*	vec70_begin	refcounted range, freed in dtor
+field	XUIResource	0x74	void*	vec70_end	zeroed in ctor
+field	XUIResource	0x78	void*	vec70_cap	zeroed in ctor
+field	XUIResource	0x7c	uint	field_7c	release context for vec80
+field	XUIResource	0x80	void*	vec80_begin	refcounted range, freed in dtor
+field	XUIResource	0x84	void*	vec80_end	zeroed in ctor
+field	XUIResource	0x88	void*	vec80_cap	zeroed in ctor
+field	XUIResource	0x8c	uint	field_8c	release context for vec90
+field	XUIResource	0x90	void*	vec90_begin	refcounted range, freed in dtor
+field	XUIResource	0x94	void*	vec90_end	zeroed in ctor
+field	XUIResource	0x98	void*	vec90_cap	zeroed in ctor
+struct	gaia::AIMap_Data	0x100	Connect::Node	base Obj_SetField8 in ctor; size is a minimum (last field 0xfc)
+field	gaia::AIMap_Data	0x0c	void*	field_0c	refcounted buffer (InterlockedDecrement at ptr-4); zeroed in ctor
+field	gaia::AIMap_Data	0x10	uint	field_10	zeroed in ctor
+field	gaia::AIMap_Data	0x14	ushort	field_14	zeroed in ctor
+field	gaia::AIMap_Data	0x16	byte	field_16	zeroed in ctor
+field	gaia::AIMap_Data	0x18	void*	field_18	freed in dtor if nonzero
+field	gaia::AIMap_Data	0x1c	uint	field_1c	zeroed in ctor
+field	gaia::AIMap_Data	0x20	uint	field_20	zeroed in ctor
+field	gaia::AIMap_Data	0x24	void*	field_24	freed in dtor if nonzero
+field	gaia::AIMap_Data	0x28	uint	field_28	zeroed in ctor
+field	gaia::AIMap_Data	0x2c	uint	field_2c	zeroed in ctor
+field	gaia::AIMap_Data	0x30	byte[0x10]	field_30	2 elements of 8 bytes (eh vector ctor, size 8, count 2)
+field	gaia::AIMap_Data	0xf8	void*	field_f8	array of 0x74-byte records (count cookie at ptr-4, Obj_ReleaseBuffers in dtor)
+field	gaia::AIMap_Data	0xfc	uint	field_fc	nonzero flag for the 0xf8 array; zeroed in ctor
+struct	gaia::AreaOfOperation	0xd8	Connect::Node	base Obj_SetField8 in ctor; size is a minimum (last field 0xd4)
+field	gaia::AreaOfOperation	0x0c	void*	field_0c	refcounted buffer; zeroed in ctor
+field	gaia::AreaOfOperation	0x10	void*	field_10	refcounted buffer; zeroed in ctor
+field	gaia::AreaOfOperation	0x14	void*	field_14	refcounted buffer; zeroed in ctor
+field	gaia::AreaOfOperation	0x18	void*	field_18	freed in dtor if nonzero
+field	gaia::AreaOfOperation	0x1c	uint	field_1c	zeroed in ctor
+field	gaia::AreaOfOperation	0x24	uint	field_24	zeroed in ctor
+field	gaia::AreaOfOperation	0x28	uint	field_28	copied from global DAT_01279040 in ctor
+field	gaia::AreaOfOperation	0x2c	uint	field_2c	copied from global DAT_01279044 in ctor
+field	gaia::AreaOfOperation	0x30	uint	field_30	copied from global DAT_01279048 in ctor
+field	gaia::AreaOfOperation	0x88	void*	vec88_begin	vector of 4-byte elements; freed in dtor
+field	gaia::AreaOfOperation	0x8c	void*	vec88_end	vector end (zeroed in ctor)
+field	gaia::AreaOfOperation	0x90	void*	vec88_cap	vector capacity (zeroed in ctor)
+field	gaia::AreaOfOperation	0x94	uint	field_94	zeroed in ctor
+field	gaia::AreaOfOperation	0x98	uint	field_98	zeroed in ctor
+field	gaia::AreaOfOperation	0x9c	void*	field_9c	refcounted buffer; zeroed in ctor
+field	gaia::AreaOfOperation	0xa0	void*	field_a0	refcounted buffer; zeroed in ctor
+field	gaia::AreaOfOperation	0xa4	void*	field_a4	array of 4-byte StrBuf elements (count cookie at ptr-4)
+field	gaia::AreaOfOperation	0xa8	uint	field_a8	zeroed in ctor
+field	gaia::AreaOfOperation	0xac	void*	field_ac	freed in dtor if nonzero
+field	gaia::AreaOfOperation	0xb0	uint	field_b0	zeroed in ctor
+field	gaia::AreaOfOperation	0xb8	uint	field_b8	zeroed in ctor
+field	gaia::AreaOfOperation	0xbc	uint	field_bc	zeroed in ctor
+field	gaia::AreaOfOperation	0xc4	void*	vecc4_begin	vector of 16-byte records; freed in dtor
+field	gaia::AreaOfOperation	0xc8	void*	vecc4_end	vector end (zeroed in ctor)
+field	gaia::AreaOfOperation	0xcc	uint	field_cc	zeroed in ctor and dtor
+field	gaia::AreaOfOperation	0xd0	uint	field_d0	zeroed in ctor
+field	gaia::AreaOfOperation	0xd4	uint	field_d4	zeroed in ctor
+struct	gaia::AreaOpFile	0x1c	Connect::Node	base Obj_SetField8 in ctor; vector of Handle (4-byte elements, g_HandleTable lookup in dtor); size is a minimum
+field	gaia::AreaOpFile	0x10	void*	handles_begin	vector of Handle; freed in dtor
+field	gaia::AreaOpFile	0x14	void*	handles_end	vector end
+field	gaia::AreaOpFile	0x18	void*	handles_cap	zeroed in ctor
+struct	gaia::EncounterList	0x1c	Connect::Node	base Obj_SetField8 in ctor; vector of Handle (4-byte elements, generation-checked in dtor); size is a minimum
+field	gaia::EncounterList	0x10	void*	handles_begin	vector of Handle; freed in dtor
+field	gaia::EncounterList	0x14	void*	handles_end	vector end
+field	gaia::EncounterList	0x18	void*	handles_cap	zeroed in ctor
+struct	gaia::LocatorObject	0x40	Connect::Node	exact size: alloc 0x40 (ctor_dtor 0058a460); float row pattern, first float of each row is 1.0 in ctor
+field	gaia::LocatorObject	0x0c	void*	field_0c	refcounted buffer (InterlockedDecrement at ptr-4); zeroed in ctor
+field	gaia::LocatorObject	0x10	float	field_10	1.0 in ctor
+field	gaia::LocatorObject	0x14	float	field_14	zeroed in ctor
+field	gaia::LocatorObject	0x18	float	field_18	zeroed in ctor
+field	gaia::LocatorObject	0x1c	float	field_1c	zeroed in ctor
+field	gaia::LocatorObject	0x20	float	field_20	1.0 in ctor
+field	gaia::LocatorObject	0x24	float	field_24	zeroed in ctor
+field	gaia::LocatorObject	0x28	float	field_28	zeroed in ctor
+field	gaia::LocatorObject	0x2c	float	field_2c	zeroed in ctor
+field	gaia::LocatorObject	0x30	float	field_30	1.0 in ctor
+field	gaia::LocatorObject	0x34	float	field_34	zeroed in ctor
+field	gaia::LocatorObject	0x38	float	field_38	zeroed in ctor
+field	gaia::LocatorObject	0x3c	float	field_3c	zeroed in ctor
+struct	gaia::MovePoint	0x0c	Connect::Node	no ctor in function index and no own offsets used by 3 methods; size is base only (a minimum)
+struct	gaia::ScriptStringTable	0x24	Connect::Node	base Obj_SetField8 in ctor; vector of 8-byte {int, char* string} pairs (string at +4 freed in dtor); size is a minimum (last field 0x20)
+field	gaia::ScriptStringTable	0x0c	void*	field_0c	freed in dtor if nonzero
+field	gaia::ScriptStringTable	0x10	uint	field_10	zeroed in ctor
+field	gaia::ScriptStringTable	0x14	uint	field_14	release context for the pairs array (address this+0x14 passed to StrPairs_ReleaseRange)
+field	gaia::ScriptStringTable	0x18	void*	pairs_begin	vector of 8-byte pairs; freed in dtor
+field	gaia::ScriptStringTable	0x1c	void*	pairs_end	vector end
+field	gaia::ScriptStringTable	0x20	void*	pairs_cap	zeroed in ctor and dtor
+struct	gaia::TriggerList	0x1c	Connect::Node	base Obj_SetField8 in ctor; size is a minimum (last field 0x18)
+field	gaia::TriggerList	0x10	void*	field_10	result of an allocation-style helper in ctor
+field	gaia::TriggerList	0x14	uint	field_14	zeroed in ctor
+field	gaia::TriggerList	0x18	int	field_18	-1 in ctor (unset index)

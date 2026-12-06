@@ -1,0 +1,53 @@
+# wave 1 batch 034 (layer 1: layout only). Sizes are minimums unless the comment says exact.
+struct	sr::SrVoiceDataPipe	0x14c	Netlib::VoiceDataPipe	base Netlib::VoiceDataPipe 0x00-0x1f (size 0x20 from wave_0 spec); size is a minimum (last field 0x148)
+field	sr::SrVoiceDataPipe	0x24	int	field_24	set to 0x80000000 (sentinel) in ctor
+field	sr::SrVoiceDataPipe	0x28	uint	field_28	set from a computed value in one method
+field	sr::SrVoiceDataPipe	0x30	byte[0x100]	block_30	memset 0 in ctor (0x100 bytes)
+field	sr::SrVoiceDataPipe	0x138	uint	field_138	zeroed in ctor
+field	sr::SrVoiceDataPipe	0x13c	uint	field_13c	zeroed in ctor
+field	sr::SrVoiceDataPipe	0x140	uint	field_140	zeroed in ctor
+field	sr::SrVoiceDataPipe	0x144	uint	field_144	zeroed in ctor
+field	sr::SrVoiceDataPipe	0x148	uint	field_148	zeroed in ctor
+
+struct	PCNetwork::TeamIdentifier	0xf64	Netlib::Moniker	first listed base is bintOf at 0x44 (size 0x04, not listed); second base Netlib::Moniker at 0x0 size 0x50 (not listed). Own fields start at 0x50; size is a minimum
+field	PCNetwork::TeamIdentifier	0x68	int	field_68	compared to 7 in ctor
+field	PCNetwork::TeamIdentifier	0x6f8	void*	field_6f8	passed as a %s argument to a log call
+field	PCNetwork::TeamIdentifier	0xf60	int	field_f60	compared to 0 or 1 in one method
+
+struct	Netlib::DyconetConnectionIndex	0xf64	Netlib::Moniker	first listed base is bintOf at 0x44 (size 0x04, not listed); second base Netlib::Moniker at 0x0 size 0x50 (not listed). Own fields start at 0x50; size is a minimum
+field	Netlib::DyconetConnectionIndex	0x6f8	uint	field_6f8	passed as a printf argument in one method
+field	Netlib::DyconetConnectionIndex	0xadc	byte[8]	field_adc	8-byte value read in one method
+field	Netlib::DyconetConnectionIndex	0xae4	ushort	field_ae4	2-byte value read in one method
+field	Netlib::DyconetConnectionIndex	0xe28	void*	field_e28	dereferenced (+0x08, then +0x258) in one method
+field	Netlib::DyconetConnectionIndex	0xe78	uint	field_e78	incremented and masked with 0x1f (ring index of 32 entries)
+field	Netlib::DyconetConnectionIndex	0xf60	int	field_f60	compared to 0 or 1 in one method
+
+struct	Netlib::UserIndex	0x50	Netlib::Moniker	first listed base is bintOf at 0x44 (size 0x04, not listed); second base Netlib::Moniker at 0x0 size 0x50; no own fields seen, size is the Moniker minimum
+
+struct	PCNetwork::RaceIdentifier	0x350	Netlib::Moniker	first listed base is bintOf at 0x44 (size 0x04, not listed); second base Netlib::Moniker at 0x0 size 0x50 (not listed). Size is a minimum
+field	PCNetwork::RaceIdentifier	0x320	int	field_320	set to 6 in one method
+field	PCNetwork::RaceIdentifier	0x340	byte[8]	field_340	8-byte value, copied from 0x348 in one method
+field	PCNetwork::RaceIdentifier	0x348	byte[8]	field_348	8-byte value, source of the copy to 0x340
+
+struct	PixelStorm::BinaryCurve	0x10	PixelStorm::Curve	base PixelStorm::Curve 0x00-0x07 (size 0x08); size is a minimum
+field	PixelStorm::BinaryCurve	0x08	float	field_08	multiplier of the linear curve (y = a*x + b)
+field	PixelStorm::BinaryCurve	0x0c	float	field_0c	offset of the linear curve (y = a*x + b)
+
+struct	PixelStorm::ConstantCurve	0x0c	PixelStorm::Curve	base PixelStorm::Curve 0x00-0x07 (size 0x08); size is a minimum
+field	PixelStorm::ConstantCurve	0x08	float	field_08	constant value; zeroed in ctor
+
+struct	PixelStorm::KeyedCurve	0x10	PixelStorm::Curve	base PixelStorm::Curve 0x00-0x07 (size 0x08); size is a minimum
+field	PixelStorm::KeyedCurve	0x08	void*	keys	array of 0x0c-byte records (float x at +0, value at +4); freed in dtor
+field	PixelStorm::KeyedCurve	0x0c	int	key_count	loop bound (count - 1) in one method
+
+struct	PixelStorm::RandomCurve	0x08	PixelStorm::Curve	no own fields seen in the methods; size is the base size (0x08)
+
+struct	PixelStorm::EmitterCube	0x68	PixelStorm::Emitter	base PixelStorm::Emitter 0x00-0x47 (size 0x48); eight pointers released via vfunc +0x10 in dtor 006dc6e0; size is a minimum
+field	PixelStorm::EmitterCube	0x48	void*	field_48	object pointer, released via vfunc +0x10 in dtor
+field	PixelStorm::EmitterCube	0x4c	void*	field_4c	object pointer, released via vfunc +0x10 in dtor
+field	PixelStorm::EmitterCube	0x50	void*	field_50	object pointer, released via vfunc +0x10 in dtor
+field	PixelStorm::EmitterCube	0x54	void*	field_54	object pointer, released via vfunc +0x10 in dtor
+field	PixelStorm::EmitterCube	0x58	void*	field_58	object pointer, released via vfunc +0x10 in dtor
+field	PixelStorm::EmitterCube	0x5c	void*	field_5c	object pointer, released via vfunc +0x10 in dtor
+field	PixelStorm::EmitterCube	0x60	void*	field_60	object pointer, released via vfunc +0x10 in dtor
+field	PixelStorm::EmitterCube	0x64	void*	field_64	object pointer, released via vfunc +0x10 in dtor

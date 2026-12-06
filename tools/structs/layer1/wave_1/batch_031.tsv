@@ -1,0 +1,82 @@
+# wave 1 batch 031 (layer 1 layout). Format as adept_entity.tsv.
+# Factories: no own fields, no ctor stores data; base Netlib::DataPipeFactory has no spec and no ctor found.
+struct	sr::SrGameDataPipeFactory	0x4	Netlib::DataPipeFactory	no own fields; base has no spec, size 0x4 is a minimum (vftable only)
+method	007603e0	CreateDataPipe	mallocs 0x14 SrGameDataPipe (exact size from this alloc) and constructs it
+method	007606b0	CreateVoiceDataPipe	mallocs 0x150 SrVoiceDataPipe and constructs it
+
+struct	sr::SrPartyDataPipeFactory	0x4	Netlib::DataPipeFactory	no own fields; base has no spec, size 0x4 is a minimum (vftable only)
+
+struct	PCNetwork::GameConnection	0x1230	Netlib::DyconetConnection	base size 0xf70 from DyconetConnection spec; ctor 0068ac00; size is a minimum (last field 0x122c)
+field	PCNetwork::GameConnection	0xf8c	void*	field_f8c	ctor zeroed; freed in dtor 0068ace0
+field	PCNetwork::GameConnection	0xf90	int	field_f90	zeroed in ctor and dtor
+field	PCNetwork::GameConnection	0xf94	int	field_f94	zeroed in ctor and dtor
+field	PCNetwork::GameConnection	0xf9c	void*	field_f9c	zeroed in ctor; freed in dtor
+field	PCNetwork::GameConnection	0xfa0	int	field_fa0	zeroed in ctor and dtor
+field	PCNetwork::GameConnection	0xfa4	int	field_fa4	zeroed in ctor and dtor
+field	PCNetwork::GameConnection	0xfac	void*	field_fac	zeroed in ctor; freed in dtor
+field	PCNetwork::GameConnection	0xfb0	int	field_fb0	zeroed in ctor and dtor
+field	PCNetwork::GameConnection	0xfb4	int	field_fb4	zeroed in ctor and dtor
+field	PCNetwork::GameConnection	0xfb8	byte[0x180]	embedded_fb8	Netlib::UserIdentifier constructed at this+0xfb8 in ctor; span to 0x1138 is a guess
+field	PCNetwork::GameConnection	0x1138	int	field_1138	zeroed in ctor
+field	PCNetwork::GameConnection	0x113c	uint	field_113c	set from a local in one method, read in others
+field	PCNetwork::GameConnection	0x1148	uint	flags_1148	OR-ed with a local in two methods
+field	PCNetwork::GameConnection	0x114c	uint	flags_114c	OR-ed with a local in two methods
+field	PCNetwork::GameConnection	0x11f4	int	field_11f4	tested with 0x122c in one method
+field	PCNetwork::GameConnection	0x122c	int	field_122c	tested with 0x11f4 in one method
+
+struct	PCNetwork::PartyConnection	0x1660	Netlib::DyconetConnection	base size 0xf70 from DyconetConnection spec; size is a minimum (last written field 0x165c); ctor is the function decompiled as Netlib::UserIdentifier::ctor_dtor at 00693370 (stores PartyConnection vftable); embedded KeyPair/NetworkAddress objects at 0x12e0-0x1610 not typed
+field	PCNetwork::PartyConnection	0x10e8	int	field_10e8	tested with 0x10ec for -0x80000000 in one method
+field	PCNetwork::PartyConnection	0x10ec	int	field_10ec	tested with 0x10e8 for -0x80000000 in one method
+field	PCNetwork::PartyConnection	0x1148	int	field_1148	read in one method
+field	PCNetwork::PartyConnection	0x12c0	int	state_12c0	set to 1, 2 or 3 in methods
+field	PCNetwork::PartyConnection	0x12c4	void*	field_12c4	freed in dtor 00693650; zeroed on reset
+field	PCNetwork::PartyConnection	0x12c8	int	count_12c8	ctor writes 0; compared with 0x14 in ctor
+field	PCNetwork::PartyConnection	0x12d4	void*	field_12d4	freed in dtor 00693650
+field	PCNetwork::PartyConnection	0x12d8	int	count_12d8	ctor writes 0; compared against 0 in a method
+field	PCNetwork::PartyConnection	0x1340	int	field_1340	ctor writes 0; passed to Adept_NetworkInit
+field	PCNetwork::PartyConnection	0x1344	int	field_1344	compared with 0x20 in one method; zeroed in another
+field	PCNetwork::PartyConnection	0x15d0	uint	tick_15d0	ctor zeroed; set from a tick value in methods
+field	PCNetwork::PartyConnection	0x15d4	uint	field_15d4	ctor writes 0x80000000
+field	PCNetwork::PartyConnection	0x15d8	uint	tick_15d8	ctor writes 0; set from a tick value; compared with 0x65 window
+field	PCNetwork::PartyConnection	0x15dc	uint	field_15dc	ctor writes 0x80000000 at 0x15dc
+field	PCNetwork::PartyConnection	0x15e8	int	field_15e8	ctor writes 2; tested against 0 in one method
+field	PCNetwork::PartyConnection	0x15f4	int	index_15f4	compared with 0x15f8 in one method
+field	PCNetwork::PartyConnection	0x15f8	int	index_15f8	zeroed in one method; compared with 0x15f4
+field	PCNetwork::PartyConnection	0x1600	int	counter_1600	incremented in two methods
+field	PCNetwork::PartyConnection	0x1604	int	counter_1604	incremented in two methods
+
+struct	sr::SrGameDataPipe	0x14	Netlib::GameDataPipe	base size 0x10 from GameDataPipe spec; exact size: alloc 0x14 in SrGameDataPipeFactory::vf00
+field	sr::SrGameDataPipe	0x10	void*	field_10	zeroed in ctor 00760360; object pointer dereferenced in vf00
+
+struct	Netlib::DyconetHive	0x34	Netlib::Hive	base size 0x29 from Hive spec; field at 0x08 lies inside the base range and is not listed; size is a minimum
+field	Netlib::DyconetHive	0x30	uint	field_30	zeroed in ctor 0065c690
+
+struct	Netlib::DyconetHiveState	0x260	Netlib::HiveState	base size 0x4 from HiveState spec; size is a minimum (last field 0x25c)
+field	Netlib::DyconetHiveState	0x25c	void*	field_25c	object pointer; vfunc +0x58 called on it in vf00
+
+struct	sr::SrLiveAdvertisedGame	0x2b4	Netlib::LiveAdvertisedGame	base size 0x254 from LiveAdvertisedGame spec; ctor 0073b100 (base is KeyPair); size is a minimum (last field 0x2b0)
+field	sr::SrLiveAdvertisedGame	0x254	byte	field_254	zeroed in ctor
+field	sr::SrLiveAdvertisedGame	0x258	int	field_258	0x80000000 in ctor
+field	sr::SrLiveAdvertisedGame	0x25c	uint	field_25c	compared with (handle & 0xffff) in one method
+field	sr::SrLiveAdvertisedGame	0x260	uint	field_260	3 in ctor
+field	sr::SrLiveAdvertisedGame	0x26c	uint	field_26c	0x80000000 in ctor
+field	sr::SrLiveAdvertisedGame	0x270	uint	field_270	0x80000000 in ctor
+field	sr::SrLiveAdvertisedGame	0x274	uint	field_274	0x80000000 in ctor
+field	sr::SrLiveAdvertisedGame	0x278	uint	field_278	zeroed in ctor; copied from param_2+0x78 in one method
+field	sr::SrLiveAdvertisedGame	0x27c	uint	field_27c	0x80000000 in ctor; set from a local in one method
+field	sr::SrLiveAdvertisedGame	0x280	uint	field_280	zeroed in ctor
+field	sr::SrLiveAdvertisedGame	0x284	uint	field_284	0x80000000 in ctor
+field	sr::SrLiveAdvertisedGame	0x288	uint	field_288	0x80000000 in ctor
+field	sr::SrLiveAdvertisedGame	0x28c	uint	field_28c	0x80000000 in ctor
+field	sr::SrLiveAdvertisedGame	0x290	uint	field_290	0x80000000 in ctor; set from param_2+0x84 (byte) in one method
+field	sr::SrLiveAdvertisedGame	0x294	uint	field_294	0x80000000 in ctor; set from param_2+0x83 (byte) in one method
+field	sr::SrLiveAdvertisedGame	0x298	uint	field_298	0x80000000 in ctor
+field	sr::SrLiveAdvertisedGame	0x29c	uint	field_29c	0x80000000 in ctor
+field	sr::SrLiveAdvertisedGame	0x2a0	uint	field_2a0	0x80000000 in ctor
+field	sr::SrLiveAdvertisedGame	0x2a4	uint	field_2a4	0x80000000 in ctor; set from param_2+0x82 (byte) in one method
+field	sr::SrLiveAdvertisedGame	0x2a8	uint	field_2a8	0x80000000 in ctor; set from param_2+0x81 (byte) in one method
+field	sr::SrLiveAdvertisedGame	0x2ac	byte	field_2ac	zeroed in ctor
+field	sr::SrLiveAdvertisedGame	0x2b0	uint	field_2b0	0x80000000 in ctor
+
+struct	sr::SrLiveConnection	0x4	Netlib::LiveConnection	no own fields (ctor 00731370 only stores vftable); size is the base size
+struct	sr::SrLocalUser	0xbc9	Netlib::LocalUser	no own fields seen (ctor 0077ba20 only stores vftable and unregisters voice); size is the base size, not proven

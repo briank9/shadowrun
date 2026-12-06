@@ -1,0 +1,98 @@
+# wave 1 batch 021 (layer 1: layout). Sizes from ctor/dtor, stream methods (vf01/vf02) and field_usage.py.
+# Bases occupy offset 0; only offsets >= base size are listed. byte[N] = blob of unknown element type.
+struct	DirectX::EffectIncludeManager	0x08	ID3DXInclude	ID3DXInclude base 0x04 (vptr); own pointer at 0x04 from ctor (refcounted object, header at ptr-4)
+field	DirectX::EffectIncludeManager	0x04	void*	ref_04	refcounted pointer: ctor sets from *param_2 and InterlockedIncrement(ptr-4); dtor-style release at ptr-4
+
+struct	Adept::AdeptShellData	0x40	IO::Cachable	no own fields visible in ctor/dtor/vf00/vf01 (size = base size 0x40)
+
+struct	Adept::ComponentModel	0x41	IO::Cachable	size is a minimum; 0x10/0x14 (64-bit id logged in ctor/dtor) are inside the base range, not listed
+field	Adept::ComponentModel	0x40	bool	flag_40	set to 1 in ctor; streamed as 1 byte in vf01 and vf02
+
+struct	Adept::Decal	0x70	IO::Cachable	size is a minimum (last field 0x68 + 8); ctor sets default colour/size values
+field	Adept::Decal	0x40	int	field_40	0x555 in ctor; streamed as dword in vf01/vf02; vf01 clamps it to (count/6)*6
+field	Adept::Decal	0x44	float	field_44	1.0f (0x3f800000) in ctor
+field	Adept::Decal	0x48	void*	buf_48	vector-style buffer (Vector_ResizeCopy16 in vf01); freed in dtor
+field	Adept::Decal	0x4c	int	field_4c	zeroed in ctor
+field	Adept::Decal	0x50	uint	field_50	4-byte streamed value in vf01/vf02
+field	Adept::Decal	0x54	uint	field_54	4-byte streamed value in vf01/vf02
+field	Adept::Decal	0x58	float[2]	field_58	8 bytes; ctor sets 0x3f666666 and 0x3f8ccccd (0.9f, 1.1f); streamed 8 bytes
+field	Adept::Decal	0x60	uint	color	packed 32-bit colour built in ctor from float RGBA*255; streamed 4 bytes
+field	Adept::Decal	0x64	uint	field_64	zeroed in ctor
+field	Adept::Decal	0x68	uint[2]	field_68	8 bytes zeroed in ctor; Resource_LoadAndPublish target, streamed 8 bytes
+
+struct	Elemental::CameraState	0x50	IO::Cachable	exact size: factory allocates 0x50 (ctor_dtor 005430d0)
+field	Elemental::CameraState	0x40	uint	field_40	0xf set by factory; streamed 4 bytes in vf01/vf02
+field	Elemental::CameraState	0x44	uint	field_44	3 set by factory; streamed 4 bytes in vf01/vf02
+field	Elemental::CameraState	0x48	bool	flag_48	zeroed by factory; streamed 1 byte in vf01/vf02
+
+struct	Elemental::ConstantTable	0x58	IO::Cachable	size is a minimum (last field 0x54 + 4); dtor frees the two tree objects and the string array
+field	Elemental::ConstantTable	0x40	void*	map_40	tree object (head at +4, count at +8); erased and freed in dtor
+field	Elemental::ConstantTable	0x44	int	count_44	entry count; loop bound for the string array at 0x4c
+field	Elemental::ConstantTable	0x4c	void*	strings_4c	array of 4-byte entries (count at 0x44), destroyed with stride 4 in dtor
+field	Elemental::ConstantTable	0x54	void*	map_54	tree object, same layout as map_40; erased and freed in dtor
+
+struct	Elemental::LightShaft	0x50	IO::Cachable	size is a minimum (last field 0x48 + 8); dtor releases one table entry
+field	Elemental::LightShaft	0x48	uint[2]	field_48	8 bytes streamed in vf01/vf02; Cache_FindOrCreatePush target
+
+struct	Elemental::ShaderBall	0x85	IO::Cachable	size is a minimum (last field 0x84 + 1); ctor zeroes most fields, 0x80 = 0x7fffffff
+field	Elemental::ShaderBall	0x40	void*	vec_40	array of 0x18-byte records (dtor destroys with stride 0x18, then frees)
+field	Elemental::ShaderBall	0x44	int	count_44	record count; loop bound in several methods
+field	Elemental::ShaderBall	0x48	void*	ptr_48	zeroed in ctor; freed in dtor
+field	Elemental::ShaderBall	0x4c	void*	ptr_4c	zeroed in ctor and in one method
+field	Elemental::ShaderBall	0x50	void*	ptr_50	zeroed in ctor; freed in dtor
+field	Elemental::ShaderBall	0x54	uint	field_54	zeroed in ctor
+field	Elemental::ShaderBall	0x5c	uint[2]	field_5c	8 bytes zeroed in a method
+field	Elemental::ShaderBall	0x64	uint[2]	field_64	8 bytes zeroed in a method
+field	Elemental::ShaderBall	0x6c	bool	field_6c	zeroed in ctor
+field	Elemental::ShaderBall	0x70	uint	field_70	zeroed in ctor and in a method
+field	Elemental::ShaderBall	0x78	uint	field_78	zeroed in a method
+field	Elemental::ShaderBall	0x7c	uint	field_7c	zeroed in a method
+field	Elemental::ShaderBall	0x80	int	field_80	0x7fffffff in ctor (max value, unset marker)
+field	Elemental::ShaderBall	0x84	bool	field_84	zeroed in ctor
+
+struct	Elemental::Style	0x64	IO::Cachable	size is a minimum (last field 0x60 + 4); 0x54 is a self-linked node list head freed in dtor
+field	Elemental::Style	0x40	uint	field_40	zeroed in ctor
+field	Elemental::Style	0x48	uint	field_48	zeroed in ctor
+field	Elemental::Style	0x4c	uint	field_4c	zeroed in ctor; compared with DAT_01277b0c in a method
+field	Elemental::Style	0x54	void*	list_54	node list head (ctor allocates sentinel node, self-linked); dtor walks nodes and erases range
+field	Elemental::Style	0x58	uint	field_58	zeroed in ctor and in dtor
+field	Elemental::Style	0x5c	uint	field_5c	zeroed in ctor
+field	Elemental::Style	0x60	uint	field_60	zeroed in ctor
+
+struct	Elemental::TonemapControl	0x1b8	IO::Cachable	size from last field (0x1b0 + 8); fields from vf02 stream sizes; 0x178 block also read as 4+4 under a flag in vf01 (0x17c)
+field	Elemental::TonemapControl	0x54	byte[12]	blob_54	streamed 12 bytes in vf02
+field	Elemental::TonemapControl	0x60	byte[12]	blob_60	streamed 12 bytes in vf02
+field	Elemental::TonemapControl	0x6c	byte[12]	blob_6c	streamed 12 bytes in vf02
+field	Elemental::TonemapControl	0x78	byte[12]	blob_78	streamed 12 bytes in vf02
+field	Elemental::TonemapControl	0x84	byte[12]	blob_84	streamed 12 bytes in vf02
+field	Elemental::TonemapControl	0x90	byte[12]	blob_90	streamed 12 bytes in vf02
+field	Elemental::TonemapControl	0x9c	byte[12]	blob_9c	streamed 12 bytes in vf02
+field	Elemental::TonemapControl	0xa8	byte[12]	blob_a8	streamed 12 bytes in vf02
+field	Elemental::TonemapControl	0xb4	byte[12]	blob_b4	streamed 12 bytes in vf02
+field	Elemental::TonemapControl	0xc0	byte[12]	blob_c0	streamed 12 bytes in vf02
+field	Elemental::TonemapControl	0xcc	byte[8]	blob_cc	streamed 8 bytes in vf02
+field	Elemental::TonemapControl	0xd4	byte[8]	blob_d4	streamed 8 bytes in vf02
+field	Elemental::TonemapControl	0xdc	byte[8]	blob_dc	streamed 8 bytes in vf02
+field	Elemental::TonemapControl	0xe4	byte[8]	blob_e4	streamed 8 bytes in vf02
+field	Elemental::TonemapControl	0xec	uint	field_ec	streamed 4 bytes in vf02
+field	Elemental::TonemapControl	0xf0	uint	field_f0	streamed 4 bytes in vf02
+field	Elemental::TonemapControl	0xf4	uint	field_f4	streamed 4 bytes in vf01/vf02
+field	Elemental::TonemapControl	0xf8	byte[12]	blob_f8	vf01 sets 0x40000000 x3 here; streamed 12 bytes in vf02
+field	Elemental::TonemapControl	0x104	byte[12]	blob_104	vf01 sets DAT_012779f8.. here; streamed 12 bytes in vf02
+field	Elemental::TonemapControl	0x110	byte[12]	blob_110	streamed 12 bytes in vf02
+field	Elemental::TonemapControl	0x11c	byte[12]	blob_11c	streamed 12 bytes in vf02
+field	Elemental::TonemapControl	0x128	byte[8]	blob_128	streamed 8 bytes in vf02
+field	Elemental::TonemapControl	0x130	byte[8]	blob_130	streamed 8 bytes in vf02
+field	Elemental::TonemapControl	0x140	byte[16]	blob_140	streamed 16 bytes in vf02
+field	Elemental::TonemapControl	0x150	byte[16]	blob_150	streamed 16 bytes in vf02
+field	Elemental::TonemapControl	0x160	byte[8]	blob_160	streamed 8 bytes in vf02
+field	Elemental::TonemapControl	0x168	byte[8]	blob_168	streamed 8 bytes in vf02
+field	Elemental::TonemapControl	0x170	uint	field_170	streamed 4 bytes in vf02
+field	Elemental::TonemapControl	0x174	uint	field_174	streamed 4 bytes in vf02
+field	Elemental::TonemapControl	0x178	byte[12]	blob_178	vf02 streams 12 bytes; vf01 reads 4-byte values at 0x178 and 0x17c under a flag
+field	Elemental::TonemapControl	0x184	uint	field_184	streamed 4 bytes in vf01/vf02
+field	Elemental::TonemapControl	0x18c	uint	field_18c	streamed 4 bytes in vf01/vf02
+field	Elemental::TonemapControl	0x194	uint	field_194	streamed 4 bytes in vf01/vf02
+field	Elemental::TonemapControl	0x198	byte[12]	blob_198	streamed 12 bytes in vf01/vf02
+field	Elemental::TonemapControl	0x1a4	uint	field_1a4	set in vf01 (0 or a value by flag), not streamed
+field	Elemental::TonemapControl	0x1b0	uint[2]	pair_1b0	ctor stores DAT_01277b08 and DAT_01277b0c here; streamed 8 bytes in vf02

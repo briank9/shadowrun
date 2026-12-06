@@ -1,0 +1,116 @@
+# Struct spec read by tools/ApplyStructs.java. Lines (tab-separated):
+#   struct   <Class::Path>  <size hex>  <base Class::Path or ->  <comment>
+#   field    <Class::Path>  <offset hex> <type>  <name>  <comment>
+#   method   <address>      <new name (in the same class)>  <comment>
+# Wave 1 batch 011. All classes derive from Connect::Node (0x00-0x0b: vftable, id_08), base size 0x0c from the list.
+struct	sr::HUDWindowList	0x14	Connect::Node	size is a minimum; ctor 0079f140 allocs 0x38 (7 x 8-byte entries), sets count at 0x10 to 7
+field	sr::HUDWindowList	0x0c	void*	entries	8-byte records, allocated in ctor, freed in dtor 0079f240
+field	sr::HUDWindowList	0x10	int	field_10	zeroed in ctor, then set to 7 after the 0x38 alloc
+
+struct	sr::HardcodedProfileList	0x14	Connect::Node	size is a minimum; dtor 008fb0a0 calls vfunc +0x1c on each item (0x0c..0x10 range) then frees
+field	sr::HardcodedProfileList	0x0c	void*	items	pointer array of object pointers, freed in dtor
+field	sr::HardcodedProfileList	0x10	int	item_count	loop bound for items in dtor
+
+struct	sr::LightingEnv	0x78	Connect::Node	size is a minimum (ctor 007a4bf0 initialises through 0x74); 0x2c-0x40 are float constants in ctor
+field	sr::LightingEnv	0x0c	void*	records	array of 0x40-byte elements (element count at block-0x10), destroyed in dtor 007a4cb0
+field	sr::LightingEnv	0x10	uint	field_10	zeroed in ctor
+field	sr::LightingEnv	0x14	void*	items	array of 8-byte elements (count at block-4), destroyed in dtor
+field	sr::LightingEnv	0x18	uint	field_18	zeroed in ctor
+field	sr::LightingEnv	0x1c	void*	buf_1c	freed in dtor
+field	sr::LightingEnv	0x20	uint	field_20	zeroed in ctor
+field	sr::LightingEnv	0x24	void*	buf_24	freed in dtor
+field	sr::LightingEnv	0x28	uint	field_28	zeroed in ctor
+field	sr::LightingEnv	0x2c	float	field_2c	ctor constant -1.0
+field	sr::LightingEnv	0x30	float	field_30	ctor constant 8.0
+field	sr::LightingEnv	0x34	float	field_34	ctor constant 4.0
+field	sr::LightingEnv	0x38	float	field_38	ctor constant 50.0
+field	sr::LightingEnv	0x3c	float	field_3c	ctor constant 2.0
+field	sr::LightingEnv	0x40	float	field_40	ctor constant 1.0
+field	sr::LightingEnv	0x44	uint	field_44	zeroed in ctor
+field	sr::LightingEnv	0x48	uint	field_48	zeroed in ctor
+field	sr::LightingEnv	0x4c	uint	field_4c	zeroed in ctor
+field	sr::LightingEnv	0x50	uint	field_50	zeroed in ctor
+field	sr::LightingEnv	0x54	uint	field_54	zeroed in ctor
+field	sr::LightingEnv	0x58	uint	field_58	zeroed in ctor
+field	sr::LightingEnv	0x5c	uint	field_5c	zeroed in ctor
+field	sr::LightingEnv	0x60	uint	field_60	zeroed in ctor
+field	sr::LightingEnv	0x64	uint	field_64	zeroed in ctor
+field	sr::LightingEnv	0x68	uint	field_68	zeroed in ctor
+field	sr::LightingEnv	0x6c	uint	field_6c	zeroed in ctor
+field	sr::LightingEnv	0x70	uint	field_70	zeroed in ctor
+field	sr::LightingEnv	0x74	uint	field_74	zeroed in ctor
+
+struct	sr::LoadOutPref	0x70	Connect::Node	size is a minimum (ctor 008a2560 writes through 0x6c); 0x60 stores the ctor argument (owner); three vectors at 0x1c, 0x34, 0x4c
+field	sr::LoadOutPref	0x10	uint	field_10	zeroed in ctor
+field	sr::LoadOutPref	0x14	uint	field_14	zeroed in ctor
+field	sr::LoadOutPref	0x1c	void*	vec20_begin	vector of 0x20-byte records (count = (end-begin)>>5), freed in dtor 008a2620
+field	sr::LoadOutPref	0x20	void*	vec20_end	vector end (see vec20_begin)
+field	sr::LoadOutPref	0x24	void*	vec20_cap	vector capacity end (see vec20_begin)
+field	sr::LoadOutPref	0x28	uint	field_28	zeroed in ctor
+field	sr::LoadOutPref	0x2c	uint	field_2c	zeroed in ctor
+field	sr::LoadOutPref	0x34	void*	vec16_begin	vector of 0x10-byte records (count = (end-begin)>>4), freed in dtor
+field	sr::LoadOutPref	0x38	void*	vec16_end	vector end (see vec16_begin)
+field	sr::LoadOutPref	0x3c	void*	vec16_cap	vector capacity end (see vec16_begin)
+field	sr::LoadOutPref	0x40	uint	field_40	zeroed in ctor
+field	sr::LoadOutPref	0x44	uint	field_44	zeroed in ctor
+field	sr::LoadOutPref	0x4c	void*	objs_begin	vector of object pointers; dtor calls vfunc +0x1c on each, then frees
+field	sr::LoadOutPref	0x50	void*	objs_end	vector end (see objs_begin)
+field	sr::LoadOutPref	0x54	void*	objs_cap	vector capacity end (see objs_begin)
+field	sr::LoadOutPref	0x60	void*	owner	ctor argument (param_2) stored here
+field	sr::LoadOutPref	0x68	uint	field_68	zeroed in ctor
+field	sr::LoadOutPref	0x6c	uint	field_6c	zeroed in ctor
+
+struct	sr::MaterialDamage	0x68	Connect::Node	size is a minimum (ctor 008ef460 writes through 0x64); 0x2c/0x34/0x3c freed in dtor 008ef530
+field	sr::MaterialDamage	0x0c	float	field_0c	ctor constant 10.0
+field	sr::MaterialDamage	0x10	float	field_10	ctor constant 10.0
+field	sr::MaterialDamage	0x14	float	field_14	ctor constant 10.0
+field	sr::MaterialDamage	0x18	float	field_18	ctor constant 10.0
+field	sr::MaterialDamage	0x1c	uint	field_1c	zeroed in ctor
+field	sr::MaterialDamage	0x20	uint	field_20	zeroed in ctor
+field	sr::MaterialDamage	0x24	float	field_24	ctor constant 0.1
+field	sr::MaterialDamage	0x28	uint	field_28	zeroed in ctor
+field	sr::MaterialDamage	0x2c	void*	buf_2c	freed in dtor, zeroed in ctor
+field	sr::MaterialDamage	0x30	uint	field_30	zeroed in ctor
+field	sr::MaterialDamage	0x34	void*	buf_34	freed in dtor, zeroed in ctor
+field	sr::MaterialDamage	0x38	uint	field_38	zeroed in ctor
+field	sr::MaterialDamage	0x3c	void*	buf_3c	freed in dtor, zeroed in ctor
+field	sr::MaterialDamage	0x40	uint	field_40	zeroed in ctor
+field	sr::MaterialDamage	0x48	uint[8]	field_48	eight uint slots (0x48-0x67) set from globals DAT_01277b08/DAT_01277b0c in ctor
+
+struct	sr::MaterialForce	0x50	Connect::Node	ctor 007f5c30 writes through 0x4c; 0x48 is a list (data at 0x48, count at 0x4c) freed in dtor 007f5b90
+field	sr::MaterialForce	0x0c	float	field_0c	ctor constant 1.0
+field	sr::MaterialForce	0x10	float	field_10	ctor constant 1.0
+field	sr::MaterialForce	0x14	float	field_14	ctor constant from global (1.0)
+field	sr::MaterialForce	0x18	float	field_18	ctor constant from global (1.0)
+field	sr::MaterialForce	0x1c	float	field_1c	ctor constant from global (1.0)
+field	sr::MaterialForce	0x20	uint	field_20	zeroed in ctor
+field	sr::MaterialForce	0x24	uint	field_24	zeroed in ctor
+field	sr::MaterialForce	0x28	float	field_28	ctor constant 1.0
+field	sr::MaterialForce	0x2c	uint	field_2c	zeroed in ctor
+field	sr::MaterialForce	0x30	byte	field_30	zeroed in ctor
+field	sr::MaterialForce	0x34	uint	field_34	zeroed in ctor
+field	sr::MaterialForce	0x38	byte	field_38	zeroed in ctor
+field	sr::MaterialForce	0x3c	float	field_3c	ctor constant 1.0
+field	sr::MaterialForce	0x40	float	field_40	ctor constant 1.0
+field	sr::MaterialForce	0x44	float	field_44	ctor constant 1.0
+field	sr::MaterialForce	0x48	void*	list_data	int array; List_ContainsValue scans count at 0x4c; freed in dtor
+field	sr::MaterialForce	0x4c	int	list_count	element count for list_data
+
+struct	sr::MotionVariant	0x24	Connect::Node	size is a minimum; ctor not located (dtor 008cd3e0 is the only one in the index); 0x1c block holds handles
+field	sr::MotionVariant	0x1c	void*	handles	block of Handle values (dtor checks g_HandleTable entries at +4..+0x10), freed in dtor
+field	sr::MotionVariant	0x20	int	handles_count	nonzero means handles block is owned; cleared with it
+
+struct	sr::MotionVariantData	0x3c	Connect::Node	size is a minimum; six 8-byte values at 0x0c,0x14,0x1c,0x24,0x2c,0x34 serialized by vf02 (Obj_CallVirt1CArg8)
+field	sr::MotionVariantData	0x0c	byte[0x30]	values	six 8-byte value slots at 0x0c..0x3b (vf02 writes them in order 0x0c,0x14,0x2c,0x34,0x1c,0x24)
+
+struct	sr::ObeyCommand	0x1c	Connect::Node	size is a minimum; dtors 00832f60 and 008330a0 release refcounted strings at 0x0c; 0x18 in dtor 008339b0 (EffectObeyCommand chain)
+field	sr::ObeyCommand	0x0c	void*	str_0c	refcounted string buffer (refcount at -4), released in dtor
+field	sr::ObeyCommand	0x18	void*	str_18	refcounted string buffer (refcount at -4), released in dtor 008339b0
+
+struct	sr::ObeyCommandList	0x28	Connect::Node	size is a minimum (ctor 008356d0 writes through 0x24); vector at 0x1c-0x24 of object pointers, dtor 00835740 calls vfunc +0x1c on each
+field	sr::ObeyCommandList	0x0c	void*	str_0c	refcounted string buffer (refcount at -4), released in dtor 00835740
+field	sr::ObeyCommandList	0x10	void*	str_10	refcounted string buffer (refcount at -4), released in dtor 00835740
+field	sr::ObeyCommandList	0x14	byte	field_14	zeroed in ctor
+field	sr::ObeyCommandList	0x1c	void*	objs_begin	vector of object pointers; dtor calls vfunc +0x1c on each, then frees
+field	sr::ObeyCommandList	0x20	void*	objs_end	vector end (see objs_begin)
+field	sr::ObeyCommandList	0x24	void*	objs_cap	vector capacity end (see objs_begin)

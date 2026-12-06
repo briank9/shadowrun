@@ -1,0 +1,12 @@
+# wave 1 batch 043 (layer1): 10 XUICommand subclasses, all single-inheritance from sr::XUICommand at 0x0 (SPEC size 0x88).
+# No offset >= 0x88 is used by any of these classes' methods or ctor/dtor, so no own fields are listed; size is the base size 0x88 (minimum, derived part unproven).
+struct	sr::XUIAlertCommand	0x88	sr::XUICommand	no own fields proven; ctor/dtor and vf00 touch base fields 0x04-0x18 only; no own field past 0x88
+struct	sr::XUIBladeCommand	0x88	sr::XUICommand	no own fields proven; methods touch base fields 0x04, 0x08, 0x58 only; no own field past 0x88
+struct	sr::XUIDoubleIntCommand	0x88	sr::XUICommand	no own fields proven; methods touch base fields 0x04, 0x0c, 0x10 only; no own field past 0x88
+struct	sr::XUIJoinServerCommand	0x88	sr::XUICommand	no own fields proven; method touches base field 0x0c only; no own field past 0x88
+struct	sr::XUIMessageBoxCommand	0x88	sr::XUICommand	no own fields proven; ctor/dtor touch base fields 0x04-0x22 only; no own field past 0x88
+struct	sr::XUISetPlayerExcludedMapsCommand	0x88	sr::XUICommand	no own fields proven; methods touch base fields 0x0c, 0x10 only; no own field past 0x88
+struct	sr::XUISetPlayerMatchSizeCommand	0x88	sr::XUICommand	no own fields proven; methods touch base fields 0x0c, 0x10 only; no own field past 0x88
+struct	sr::XUISingleBoolCommand	0x88	sr::XUICommand	no own fields proven; methods touch base field 0x04 only; no own field past 0x88
+struct	sr::XUISingleIntCommand	0x88	sr::XUICommand	no own fields proven; methods touch base fields 0x04, 0x08, 0x0c only; no own field past 0x88
+struct	sr::XUISingleVoidPointerCommand	0x88	sr::XUICommand	no own fields proven; dtor frees base field 0x0c; methods touch base fields 0x04, 0x08, 0x0c only; no own field past 0x88
