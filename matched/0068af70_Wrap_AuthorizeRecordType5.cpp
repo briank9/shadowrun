@@ -1,3 +1,4 @@
+// STATUS: MATCH
 struct Handle { int a; unsigned b; Handle() : a(0), b(0x80000000) {} };
 void* Factory_NewRecordType5(Handle v);
 struct Owner {

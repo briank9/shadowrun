@@ -1,0 +1,3 @@
+0084f140	100.0	300	6	default	handle-resolve forceinline + two separate ifs (st==1 / st==2) returning the same value
+00851720	100.0	60	1	default	dtor: 4 List members (dtor 0x480fc0, char pad -> GS cookie) + teame_State base
+008b3f10	100.0	240	6	default	ctor: 0x200/0x204 is a member struct with zeroing ctor (keeps vptr store first); Vec3 copy-ctor from inline ZeroVec() static (guard)

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 struct Unit {
     char pad[0x388];
     int team;

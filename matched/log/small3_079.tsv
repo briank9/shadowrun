@@ -1,0 +1,20 @@
+00427df0	100.0	23	1	/O2 /Oy /Gy /EHsc /arch:SSE2	thiscall; inner call at this+8 (needs /Oy for no ebp frame)
+0042ec50	100.0	10	1	default	cdecl wrapper over dllimport vswprintf_s, &arg as va_list
+00433990	100.0	13	1	default	thiscall, direct call to base CSRLogo::vf0A (non-virtual)
+00436fb0	100.0	13	1	default	thiscall, cdecl Wrap_ErrCode calls
+00436fd0	100.0	17	1	default	cdecl dllimport _itow_s wrapper
+00439410	100.0	17	1	default	loop copy-fill, value loaded inside loop
+0044f800	100.0	17	1	default	thiscall, stdcall 6-arg callee, plain ret
+00453900	100.0	69	3	/O2 /Oy /Gy /EHsc /arch:SSE2 (default ok)	thiscall, EnterCriticalSection/InterlockedIncrement dllimport, local char* reused
+00455160	100.0	69	1	default	thiscall, sub-object call with stdcall-like pop, byte flag at 0x1fd
+00461880	18.9	69	3	/O2 /Oy /Gy /EHsc /arch:SSE2	first 30 bytes only; the else branch jumps into next function (Table_FindEntryIndex), unmatched
+00463c30	100.0	15	1	default	thiscall returns this, sub-object at +4 thiscall call
+0047f0f0	100.0	15	1	default	void sequence of 5 calls then tail jmp
+00490900	100.0	15	1	default	vsprintf_s wrapper (0x400)
+004b29b0	100.0	58	2	default	float return, x87 fdiv of two float fields, null path loads constant
+004b2a00	100.0	58	1	default	void(char) vf20, nested ifs
+004e5510	100.0	58	7	/O2 /Oy? default	bool vf1A: virtual call slot 35 via function pointer (__thiscall), if (c==0) if (byte==r) return true
+0052bee0	100.0	58	1	default	calls static getter returning float*, copies 3 floats
+00553f60	73.3	73	4	default	tail jmp forwarding 4 stack args; sign test on n picks hi from p[1]; p kept in ecx not edx
+00590e50	100.0	73	2	default	thiscall base call, field store, tail jmp to queue member at +0xf0 (base size 0 -> pad 0xf0)
+005b4b60	100.0	73	2	default	thiscall; if (release()!=0) return GetNth(0); return 0

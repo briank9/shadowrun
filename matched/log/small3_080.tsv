@@ -1,0 +1,20 @@
+005b8280	100.0	21	2	default	vtable slot call + tail jmp to AI::vf31
+005be000	100.0	14	1	default	float store through inner pointer at 0x1d8
+005e8660	100.0	30	4	default	member thiscall with noinline callee, index by a2 from this
+005e8c30	100.0	26	4	default	member: call, and flags, call, return this
+005f5a00	100.0	7	1	default	thiscall-less helper + stream call, returns first arg
+0062fe80	100.0	4	1	default	thiscall 2-arg (ret 8), flag at +0x278 guards stdcall call
+00633360	100.0	14	1	default	cdecl wrapper, IAT vsprintf_s with address of last arg
+00646180	100.0	7	2	default	thiscall: member vf01 call, then forward buffer at this+0x10 via arg
+006533c0	100.0	24	3	default	virtual slot 12 Find, if(h!=0) return h->b81 else 0
+00668740	100.0	5	1	default	member: conditional subobject call at +4, free at +0x30, clear flag
+006690f0	100.0	11	1	default	InterlockedDecrement dllimport, if nonzero return else free + 0
+0066a2a0	100.0	7	2	default	float return: call update, int*float at 0x178/0x18c
+0066a2c0	100.0	10	1	default	like 0066a2a0 with qword int at 0x180
+0066a630	40.0	44	5	default	original calls (no tail jmp) with args reloaded via eax/edx; ours tail-jumps; no variant fixed it
+0067abc0	100.0	19	2	default	loop reads through p->next (while (p->next->flag)) matches, the q-variable form does not
+00680370	100.0	5	1	default	global refcount decrement, three cdecl calls at zero, return global
+00682c20	100.0	5	1	default	base call then tail jmp to virtual slot 7 on global object if flag set
+0068af70	100.0	0	0	default	already matched in an earlier run; status line added
+006dfed0	100.0	4	1	default	thiscall with arg, sets state fields, returns this
+00711c00	53.3	21	4	default	global flag then pointer test: ours uses cmp [g],0, original keeps ecx = mov ecx,[g]; test

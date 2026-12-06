@@ -1,0 +1,3 @@
+007afa30	100.0	40	1	default	handle resolve helper + virtual checks
+007d39b0	100.0	30	1	default	handle resolve + x87 lerp float return
+007d3a40	100.0	14	2	default	clone of vf7E with offsets 0x8ac/0x6b0/0x6b4

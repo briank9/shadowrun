@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00412a10
 struct CSRUnfocusedCtx {
     int pad_0;

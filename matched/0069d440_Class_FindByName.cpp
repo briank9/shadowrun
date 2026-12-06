@@ -1,3 +1,7 @@
+// STATUS: 60.7% the original keeps a redundant `test esi,esi; je` (null check of the node) before loading
+// node->next; every source shape tried lets cl fold it away (here the check survives as lea/test on &node->link).
+// Class_FindByName: under the critical section at +0x18, walks the node list at +0x10 for a node whose name
+// matches the key (wildcard flag -> key's flag byte, else 8-byte id compare) and copies it into *out.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 int __cdecl Mem_CompareBytesN(const void* a, const void* b, int n);
@@ -18,20 +22,10 @@ struct ClassNode : ClassLink {
     char wildcard;
     char pad_165;
     char id[8];
-    ClassNode* GetNext() { return this ? next : 0; }
     bool Matches(const ClassKey& k) const {
         if (wildcard) return k.any;
         return Mem_CompareBytesN(id, k.id, 8) == 0;
     }
-};
-struct ClassIter {
-    ClassNode* p;
-    ClassIter(ClassNode* n) : p(n) {}
-    ClassIter(const ClassIter& o) : p(o.p) {}
-    ~ClassIter() {}
-    operator ClassNode*() const { return p; }
-    ClassNode* operator->() const { return p; }
-    ClassIter& operator++() { if (p) p = p->next; return *this; }
 };
 struct ClassBuf {
     void ResetAndCopyAppend(ClassNode* n);

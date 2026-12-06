@@ -1,0 +1,3 @@
+0093f8c0	100.0	120	2	default	thiscall, vtable slots 146/152; handle result in local so vptr loads after call
+00a4b350	100.0	60	1	default	first try; TlsGetValue dllimport cached in esi
+00b264d0	100.0	600	12	default	and esp,-16 frame = align(16) pivot local; declare j,i BEFORE pivot for ecx index reg

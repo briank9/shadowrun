@@ -1,0 +1,3 @@
+007dcd80	100.0	12	1	default	Archive operator<< for 0x18-byte record array
+007f6b10	100.0	14	1	default	versioned serialize vfunc
+0084c890	100.0	45	2	default	handle resolve helper (hh read between e.obj/e.tag stores) + t==1/t==3 separate returns

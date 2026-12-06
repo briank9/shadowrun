@@ -1,0 +1,20 @@
+00412a10	100.0	7	1	default	vf01 thiscall, ret 4 stdcall-style
+00427300	0.0	0	0	default	NOT WRITTEN: Init_ObjectHeader + w_memset register-convention chain (edi/eax/esi), not attempted
+00427320	0.0	0	0	default	NOT WRITTEN: same helper chain as 00427300 (0x7d7/esi=8)
+00427e70	100.0	7	1	default	Xui_GetControlInt cdecl call; ret 8
+0042e190	0.0	0	0	default	NOT WRITTEN: same helper chain as 00427300 (0x7da)
+00437e60	0.0	0	0	default	NOT WRITTEN: same helper chain as 00427300 (0x7d0)
+00445930	100.0	7	1	default	count = (end-begin)/0x2c, null check
+00447b30	100.0	7	1	default	pair equals, returns 1/0
+00447ca0	100.0	7	1	default	count stride 0x18
+0044ee10	100.0	7	1	default	count stride 0x150
+0044f7b0	100.0	7	1	default	two state compares at +0x54, ret 8
+0045fed0	100.0	7	1	default	count stride 0x28
+004662a0	100.0	7	2	default	rand & 0xffffff as int, times float constant, float return
+00466df0	79.5	20	4	default	blank-ws check; loop shape of the char test tail does not match
+0046e5c0	100.0	10	4	default	Vec4 copy returning Vec4Fields&
+00480fa0	100.0	7	2	default	alloc call, sets +4/+8/+0xc, returns this
+00487b40	100.0	7	1	default	QueryPerformanceCounter import, returns string+0x1c
+00489230	100.0	10	2	default	RefTable release + cas, returns this
+004a3830	100.0	5	1	default	two float stores at 0x8c/0x90
+004a48c0	100.0	7	1	default	lerp float return via x87
