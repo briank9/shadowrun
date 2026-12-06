@@ -2,7 +2,7 @@
 struct Src { virtual int s0(); };
 struct Inner { void Set(int* p); };
 namespace Adept {
-struct Application { char pad_0[0xc]; Inner inner; virtual void vf12(Src* p); };
+struct Application { char pad_0[8]; Inner inner; virtual void vf12(Src* p); };
 }
 // FUNCTION: 004f0f70
 void Adept::Application::vf12(Src* p) {

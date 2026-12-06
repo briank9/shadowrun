@@ -1,27 +1,27 @@
 # Matching progress
 
-_Updated 2026-12-06 18:47 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-06 18:51 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 3,775 | 25,923 | `███░░░░░░░░░░░░░░░░░` 14.56% |
-| **Code bytes** | 127,149 | 5,688,002 | `░░░░░░░░░░░░░░░░░░░░` 2.24% |
-| Close (90-99.9%) | 42 | | |
+| **Functions** | 3,843 | 25,923 | `███░░░░░░░░░░░░░░░░░` 14.82% |
+| **Code bytes** | 130,471 | 5,688,002 | `░░░░░░░░░░░░░░░░░░░░` 2.29% |
+| Close (90-99.9%) | 41 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **549 functions/hour** (at this pace the remaining 22,148 would take ~2 days).
+Recent pace: **562 functions/hour** (at this pace the remaining 22,080 would take ~2 days).
 
 ## By function size
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 1,907 | 2,496 | `███████████░░░░` 76.4% |
-| 16-63 | 1,448 | 8,819 | `██░░░░░░░░░░░░░` 16.4% |
-| 64-127 | 54 | 5,335 | `░░░░░░░░░░░░░░░` 1.0% |
-| 128-511 | 343 | 6,925 | `█░░░░░░░░░░░░░░` 5.0% |
+| 16-63 | 1,505 | 8,819 | `███░░░░░░░░░░░░` 17.1% |
+| 64-127 | 57 | 5,335 | `░░░░░░░░░░░░░░░` 1.1% |
+| 128-511 | 351 | 6,925 | `█░░░░░░░░░░░░░░` 5.1% |
 | 512-2047 | 23 | 2,041 | `░░░░░░░░░░░░░░░` 1.1% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -29,29 +29,29 @@ Recent pace: **549 functions/hour** (at this pace the remaining 22,148 would tak
 
 | area | done | total | |
 |---|---:|---:|---|
-| `Obj` | 287 | 1,597 | `███░░░░░░░░░░░░` 18.0% |
+| `Obj` | 297 | 1,597 | `███░░░░░░░░░░░░` 18.6% |
 | `std::bad_alloc` | 19 | 1,381 | `░░░░░░░░░░░░░░░` 1.4% |
-| `Wrap` | 177 | 983 | `███░░░░░░░░░░░░` 18.0% |
-| `unnamed (FUN_...)` | 120 | 954 | `██░░░░░░░░░░░░░` 12.6% |
-| `Class` | 90 | 646 | `██░░░░░░░░░░░░░` 13.9% |
+| `Wrap` | 179 | 983 | `███░░░░░░░░░░░░` 18.2% |
+| `unnamed (FUN_...)` | 121 | 954 | `██░░░░░░░░░░░░░` 12.7% |
+| `Class` | 93 | 646 | `██░░░░░░░░░░░░░` 14.4% |
 | `Vec` | 15 | 590 | `░░░░░░░░░░░░░░░` 2.5% |
-| `List` | 40 | 506 | `█░░░░░░░░░░░░░░` 7.9% |
+| `List` | 41 | 506 | `█░░░░░░░░░░░░░░` 8.1% |
 | `Global` | 26 | 455 | `█░░░░░░░░░░░░░░` 5.7% |
-| `Tree` | 67 | 452 | `██░░░░░░░░░░░░░` 14.8% |
-| `w` | 101 | 436 | `███░░░░░░░░░░░░` 23.2% |
-| `Array` | 19 | 373 | `█░░░░░░░░░░░░░░` 5.1% |
-| `Table` | 29 | 297 | `█░░░░░░░░░░░░░░` 9.8% |
-| `Xui` | 15 | 294 | `█░░░░░░░░░░░░░░` 5.1% |
+| `Tree` | 68 | 452 | `██░░░░░░░░░░░░░` 15.0% |
+| `w` | 105 | 436 | `████░░░░░░░░░░░` 24.1% |
+| `Array` | 20 | 373 | `█░░░░░░░░░░░░░░` 5.4% |
+| `Table` | 30 | 297 | `██░░░░░░░░░░░░░` 10.1% |
+| `Xui` | 19 | 294 | `█░░░░░░░░░░░░░░` 6.5% |
 | `std::length_error` | 0 | 227 | `░░░░░░░░░░░░░░░` 0.0% |
-| `Stub` | 162 | 221 | `███████████░░░░` 73.3% |
+| `Stub` | 163 | 221 | `███████████░░░░` 73.8% |
 | `Vector` | 6 | 215 | `░░░░░░░░░░░░░░░` 2.8% |
-| `Thunk` | 34 | 212 | `██░░░░░░░░░░░░░` 16.0% |
+| `Thunk` | 36 | 212 | `███░░░░░░░░░░░░` 17.0% |
 | `Net` | 14 | 202 | `█░░░░░░░░░░░░░░` 6.9% |
 | `Map` | 7 | 201 | `█░░░░░░░░░░░░░░` 3.5% |
 | `Init` | 11 | 182 | `█░░░░░░░░░░░░░░` 6.0% |
 | `Handle` | 4 | 161 | `░░░░░░░░░░░░░░░` 2.5% |
 | `sr::Biped` | 25 | 154 | `██░░░░░░░░░░░░░` 16.2% |
-| `Singleton` | 3 | 150 | `░░░░░░░░░░░░░░░` 2.0% |
+| `Singleton` | 4 | 150 | `░░░░░░░░░░░░░░░` 2.7% |
 | `Pool` | 5 | 133 | `█░░░░░░░░░░░░░░` 3.8% |
 | `Anim` | 5 | 123 | `█░░░░░░░░░░░░░░` 4.1% |
 
@@ -59,24 +59,24 @@ Recent pace: **549 functions/hour** (at this pace the remaining 22,148 would tak
 
 | who | claimed batches |
 |---|---|
-| briank9 | 157: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
+| briank9 | 165: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
-| [00bb2f97](../matched/00bb2f97_Obj_QueryValueChecked.cpp) | `Obj_QueryValueChecked` | 34 |
-| [00833200](../matched/00833200_sr_MoveToObeyCommand_vf0E.cpp) | `sr::MoveToObeyCommand::vf0E` | 134 |
-| [00ba0b52](../matched/00ba0b52_Timer_GetTickSnapshot.cpp) | `Timer_GetTickSnapshot` | 34 |
-| [00b3be80](../matched/00b3be80_Vec3_IsNearUnitLength.cpp) | `Vec3_IsNearUnitLength` | 134 |
-| [0097d700](../matched/0097d700_sr_BipedVisualUpdate_ctor_dtor.cpp) | `sr::BipedVisualUpdate::ctor_dtor` | 134 |
-| [00b8e0b0](../matched/00b8e0b0_Wrap_MessageBoxForward.cpp) | `Wrap_MessageBoxForward` | 34 |
-| [00b8de71](../matched/00b8de71_Obj_FindAndForward.cpp) | `Obj_FindAndForward` | 34 |
-| [00b8016b](../matched/00b8016b_Lookup_DataByHandleOrZero.cpp) | `Lookup_DataByHandleOrZero` | 52 |
-| [005bd860](../matched/005bd860_Getter_SelectActiveBuffer.cpp) | `Getter_SelectActiveBuffer` | 34 |
-| [005bd820](../matched/005bd820_Class_SelectSubobjectByFlag.cpp) | `Class_SelectSubobjectByFlag` | 34 |
-| [007f5640](../matched/007f5640_Resource_LoadMaskedCount.cpp) | `Resource_LoadMaskedCount` | 34 |
-| [00594660](../matched/00594660_Wrap_MeshRefreshSection.cpp) | `Wrap_MeshRefreshSection` | 34 |
-| [00b79e01](../matched/00b79e01_Static_InitDirectionDescriptor.cpp) | `Static_InitDirectionDescriptor` | 134 |
-| [007d1470](../matched/007d1470_sr_Biped_vf7A.cpp) | `sr::Biped::vf7A` | 34 |
-| [008319a0](../matched/008319a0_sr_Action_Weapon_vf33.cpp) | `sr::Action_Weapon::vf33` | 134 |
+| [00a4cb90](../matched/00a4cb90_w_memset.cpp) | `w_memset` | 35 |
+| [00a4ba10](../matched/00a4ba10_w_fclose.cpp) | `w_fclose` | 35 |
+| [00471f90](../matched/00471f90_CriticalSection_DeletingDtor.cpp) | `CriticalSection_DeletingDtor` | 35 |
+| [004eaa50](../matched/004eaa50_Stream_WriteU32.cpp) | `Stream_WriteU32` | 35 |
+| [00a990e0](../matched/00a990e0_Sync_MultithreadLockForward.cpp) | `Sync_MultithreadLockForward` | 134 |
+| [0068e600](../matched/0068e600_Obj_InitChildAtOffset0xD4.cpp) | `Obj_InitChildAtOffset0xD4` | 35 |
+| [00a3bbe7](../matched/00a3bbe7_Mem_ValidateSizeThenAlloc.cpp) | `Mem_ValidateSizeThenAlloc` | 35 |
+| [0065eb00](../matched/0065eb00_Notify_SendCode13IfSet.cpp) | `Notify_SendCode13IfSet` | 35 |
+| [006586f0](../matched/006586f0_w_InitializeCriticalSection.cpp) | `w_InitializeCriticalSection` | 35 |
+| [00b768cb](../matched/00b768cb_Obj_SetEnabledFlagAndForward.cpp) | `Obj_SetEnabledFlagAndForward` | 34 |
+| [0044f940](../matched/0044f940_Widget_SetPressState.cpp) | `Widget_SetPressState` | 135 |
+| [004dcd90](../matched/004dcd90_Iter_Construct.cpp) | `Iter_Construct` | 35 |
+| [00444b20](../matched/00444b20_Class_SetTwoLabelStrings.cpp) | `Class_SetTwoLabelStrings` | 35 |
+| [0042e8c0](../matched/0042e8c0_CPrivateMatchBase_vf04.cpp) | `CPrivateMatchBase::vf04` | 135 |
+| [0043f1e0](../matched/0043f1e0_Obj_ReleaseNotifyFlag.cpp) | `Obj_ReleaseNotifyFlag` | 35 |

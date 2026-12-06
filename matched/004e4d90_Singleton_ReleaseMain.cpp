@@ -1,5 +1,5 @@
 // STATUS: 0.0% (not yet checked)
-struct SingletonObj { virtual void s0(); virtual void Release(int flags); };
+struct SingletonObj { virtual void Release(int flags); virtual void s1(); };
 extern SingletonObj* g_singletonMain;
 void __cdecl Singleton_ReleaseHelper();
 // FUNCTION: 004e4d90

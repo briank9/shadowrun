@@ -1,4 +1,4 @@
-// STATUS: 0.0% (not yet checked)
+// STATUS: 36.4% vtable calls become call [eax+N] directly; original loads the slot into edx before the push
 // FLAGS: /O1 /Gy
 extern void* g_orderFormSvc;
 namespace gaia {

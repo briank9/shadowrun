@@ -1,0 +1,20 @@
+0050e9b0	100.0	31	2	default	thiscall member; global ptr; bool return direct
+0051dbd0	100.0	44	2	default	virtual slot 76 float call + float compare
+0051fe20	100.0	50	1	default	thiscall; sub-object at +0x1c; bool helper then call
+00520280	100.0	50	1	default	thiscall; sub-object at +0x1c; negated helper then call
+00546c20	100.0	64	1	default	float == 0.0f then copy field
+00582080	94.1	64	5	default	dllimport stdcall pair; this->f20 load uses edx not esi (reg choice unsolved)
+0058c400	60.0	94	6	default	stdcall helper forwarder + thiscall obj method; reg choice for a and global differ
+00594660	100.0	42	1	default	linked list-ish table stride 8 + thiscall forward
+005bd820	100.0	42	3	default	bool c=Check(); flag==c compare reuses al
+005bd860	100.0	42	2	default	same shape as 005bd820 with other offsets
+005f65a0	100.0	36	3	default	double add + compare; bool return needs if-return form (return expr gives mov eax,1)
+005f65d0	100.0	36	3	default	same as vf16 with other double offset
+0062f110	100.0	36	1	default	*p=0; Init(p,2); Setup(2) thiscall forwards
+0062f230	100.0	36	1	default	same as 0062f110 with 8
+00659a20	100.0	43	1	default	cdecl helper on field address, store arg then result to next field
+0068ce60	100.0	43	1	default	bool return != 0 via *out
+0069d380	55.9	43	3	default	InitializeCriticalSection thiscall; imm store f0=1 scheduled after zero stores (unsolved)
+0069f240	100.0	43	1	default	compare f4==2 then two thiscall with (a,3)
+006bb330	100.0	24	2	default	if (f108 > idx) element thiscall Get(); compare order matters
+0070c650	100.0	24	1	default	null and two byte flags, int return

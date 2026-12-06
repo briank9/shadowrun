@@ -1,0 +1,3 @@
+00418680	100.0	10	2		wcscpy_s/wcscat_s dllimport, returns int 0
+0042e8c0	100.0	75	4		static noinline helpers (v in eax / out in esi); h must be used after an opaque call so it stays on the stack
+0044f940	100.0	15	1		thiscall(bool), double copy via fld/fstp from plain assignment, stdcall Xui_PropagateToChildrenChecked

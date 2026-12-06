@@ -1,0 +1,20 @@
+0073eb30	100.0	16	1	default	thiscall Locked::Push, CS at +0
+0073fe50	100.0	35	5	default	already matched earlier (restored by orchestrator)
+00770ab0	100.0	50	2	default	cdecl getter then flag select
+00797940	100.0	8	1	default	float pair copy via x87
+0079ceb0	20.6	44	9	default	bool from two flags: orig loads flag into al, ours cmp mem
+007d1470	100.0	25	3	default	stdcall float flag test; literal 0.0f in local float (direct global const gave double promotion)
+007f5640	100.0	7	1	default	cdecl, mask = (count>0)-1
+008444c0	100.0	31	5	default	virtual slot via (*(fnptr**)this)[n](this) gives eax/edx right
+00881570	100.0	8	1	default	stdcall, local zero then pass &local
+0088d5b0	88.2	18	4	default	stdcall float zero local; ecx vs edx register choice
+008c7c40	100.0	15	2	default	virtual float arg via x87 copy; bool from char via if (c != 0) return false
+008cf170	100.0	7	1	default	same as 00881570 with local = 0xffffffff
+00906500	100.0	14	2	default	empty base via inheritance (member base adds 4 bytes)
+0093f470	100.0	10	2	default	bounds check written i >= count (flipped form gives cmp eax,[mem])
+00978aa0	100.0	11	2	default	non-null branch is the fall-through
+00ae8760	100.0	22	2	default	aligned(16) local object passed as ecx (hidden helper), member call
+00ae8830	100.0	8	1	default	same shape as 00ae8760 with 64-byte aligned helper (sub esp,0x40)
+00b74a8f	23.5	17	1	/O1 /Gy	needs eax/ebx/edi register inputs and register-convention memset; not matched
+00b768cb	100.0	8	1	/O1 /Gy	thiscall flag set/clear then child |= 1
+00b7fd3b	100.0	0	0	/O1 /Gy	already matched

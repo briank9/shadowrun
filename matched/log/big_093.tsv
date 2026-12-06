@@ -1,0 +1,3 @@
+00960810	100.0	25	2	default	local Vec3* for the middle copy gives edi-relative stores
+0097d700	100.0	73	7	default	fields in a member struct w/ inline ctor (body stores sank the vptr store)
+00a4cfd0	100.0	19	1	default	u64 key multiplicative hash, __int64 index & sign-extended int mask

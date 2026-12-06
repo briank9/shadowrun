@@ -1,0 +1,20 @@
+00b98c31	0.0	0	0	-	not attempted: eax register input plus one stack arg (register convention), needs a same-file caller
+00b98ff6	100.0	20	2	/O1 /Gy	MATCH: two singleton reads, fld/fstp float copy
+00ba48e7	100.0	20	1	/O1 /Gy	MATCH: stdcall virtual slot 5 with two args, returns 0x80070057 on null
+00bb3068	100.0	20	1	/O1 /Gy	MATCH: stdcall, buffer release then SafeFree_Object
+00bb3ed4	100.0	20	1	/O1 /Gy	MATCH: stdcall 3-arg store of six fields
+00bb65a4	100.0	20	1	/O1 /Gy	MATCH: stdcall, first dword then zero tail with two byte stores
+00bb7116	48.5	60	4	/O1 /Gy	global reset once; esi keeps old value across the call, not reproduced
+00bc8590	36.4	60	5	/O1 /Gy	vtable calls through local fn pointers; compiler still folds to call [eax+N]
+00412570	100.0	20	3	default	MATCH: vptr store via extern vtable symbol, flags&1 deleting call
+00412c80	100.0	20	1	default	MATCH: scalar deleting wrapper, ctor_dtor then Mem_FreeOrRelease
+00462130	61.8	60	6	default	copy-backward loop; original keeps last in ecx, dest in eax (swapped in ours)
+00469e40	35.3	60	4	default	forwards to table helper with a 4-byte by-value 3rd arg; push ecx slot not reproduced
+0047aab0	100.0	20	1	default	MATCH: WaitForSingleObject then CloseHandle via dllimport
+00497000	100.0	20	2	default	MATCH: thiscall helper then virtual call with a stack local
+004a3970	100.0	20	3	default	MATCH: vf1C bool compare chain, returns al
+004a4050	20.6	60	4	/O2 /Oy- /Gy	ebp frame; volatile local this matches the store order partly, param reload differs
+004b89a0	100.0	20	3	default	MATCH: range check returning int 0/1
+004e4d90	100.0	20	2	default	MATCH: extern call then virtual Release(1) on slot 0, then null the global
+004e5050	100.0	20	1	default	MATCH: PostEvent if id not -1, then copy field
+004f0f70	100.0	20	2	default	MATCH: virtual s0 on param, store result, call member at +0xc

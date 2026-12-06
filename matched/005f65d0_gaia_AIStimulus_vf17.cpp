@@ -16,5 +16,6 @@ struct AIStimulus {
 // FUNCTION: 005f65d0
 bool gaia::AIStimulus::vf17(float x)
 {
-    return (double)x + d30 > p8->t30;
+    if ((double)x + d30 > p8->t30) return true;
+    return false;
 }

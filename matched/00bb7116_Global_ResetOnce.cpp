@@ -1,4 +1,4 @@
-// STATUS: 0.0% (not yet checked)
+// STATUS: 48.5% left the saved old value in esi across the call; flags /O1 /Gy match the frame, ordering does not
 // FLAGS: /O1 /Gy
 extern int g_resetFlag;
 void __cdecl Obj_ReleaseListsAndFree();

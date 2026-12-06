@@ -1,0 +1,20 @@
+00b7fd5d	100.0	0	0	/O1 /Gy	already matched
+00b7fd9d	100.0	0	0	/O1 /Gy	already matched
+00b7fe7e	100.0	0	0	/O1 /Gy	already matched
+00b7fea0	100.0	0	0	/O1 /Gy	already matched
+00b7fee0	100.0	0	0	/O1 /Gy	already matched
+00b802ef	100.0	60	3	/O1 /Gy	Wrap_InvokeWithStatus; int pad instead of char pad (no /GS), mangled FUNCTION marker
+00b80c74	100.0	90	4	/O1 /Gy	Xui_IsFlag2Set; result kept in the lookup register (int r = v; if (v!=0) r=...)
+00b80da3	100.0	60	4	/O1 /Gy	Obj_HasFlagBit0Lookup; same shape as 00b80c74
+00b837e0	70.3	120	4	/O1 /Gy	QueryAndReplace: compiler emits xor/inc for true path, we emit mov al,1; jmp
+00b85434	100.0	60	1	/O1 /Gy	Global_FreeListChain
+00b85488	100.0	60	1	/O1 /Gy	Xui_FindByIdPair
+00b85585	100.0	60	1	/O1 /Gy	copy of 00b7fea0 family (0x27)
+00b8de71	100.0	60	1	/O1 /Oy- /Gy	Obj_FindAndForward
+00b8e0b0	100.0	60	1	/O1 /Oy- /Gy	Wrap_MessageBoxForward
+00ba0b52	100.0	60	2	/O1 /Gy	Timer_GetTickSnapshot; /O2 gave push-esi order mismatch
+00b884e2	100.0	60	1	/O1 /Gy	copy of the 0x27 family with 0x20 (Rec_InitWithTag helper)
+00b85e58	100.0	60	1	/O1 /Gy	Variant_CopyTypeEight: struct copy of 16 bytes via *(Four*)
+00ba2c78	100.0	60	1	/O1 /Gy	Ctor_ClearLinkList: thiscall do-while over list at +0x10
+00bab25a	100.0	60	1	/O1 /Oy- /Gy	Proxy_ForwardVtbl14c: stdcall-style virtual call via function pointer typedef
+00baf9b6	11.8	60	2	/O1 /Gy	Class_InitBaseDefaults: this kept in ecx and zero in eax; original keeps this in eax and zero in ecx; vptr literal not matched
