@@ -1,0 +1,23 @@
+# wave 2 batch 009: 10 classes. Output: tools/structs/layer1/wave_2/batch_009.tsv
+class Adept::RenderThread	2 methods	direct bases: Generic::TriggeredThread@0x0
+  base Generic::TriggeredThread at 0x0: SPEC size 0x34 (its base Generic::Thread) in tools/structs/layer1/wave_1/batch_020.tsv
+class Adept::SimThread	2 methods	direct bases: Generic::TriggeredThread@0x0
+  base Generic::TriggeredThread at 0x0: SPEC size 0x34 (its base Generic::Thread) in tools/structs/layer1/wave_1/batch_020.tsv
+class Generic::Spooler	2 methods	direct bases: Generic::TriggeredThread@0x0
+  base Generic::TriggeredThread at 0x0: SPEC size 0x34 (its base Generic::Thread) in tools/structs/layer1/wave_1/batch_020.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 00491260 (filed as std::bad_alloc::ctor_dtor)
+class IO::ReadThread	3 methods	direct bases: Generic::TriggeredThread@0x0
+  base Generic::TriggeredThread at 0x0: SPEC size 0x34 (its base Generic::Thread) in tools/structs/layer1/wave_1/batch_020.tsv
+class gaia::HavokManager	2 methods	direct bases: Generic::TriggeredThread@0x0
+  base Generic::TriggeredThread at 0x0: SPEC size 0x34 (its base Generic::Thread) in tools/structs/layer1/wave_1/batch_020.tsv
+class gaia::PathManager	2 methods	direct bases: Generic::TriggeredThread@0x0
+  base Generic::TriggeredThread at 0x0: SPEC size 0x34 (its base Generic::Thread) in tools/structs/layer1/wave_1/batch_020.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 00583fe0 (filed as std::bad_alloc::ctor_dtor)
+class gaia::gaiaThread	2 methods	direct bases: Generic::TriggeredThread@0x0
+  base Generic::TriggeredThread at 0x0: SPEC size 0x34 (its base Generic::Thread) in tools/structs/layer1/wave_1/batch_020.tsv
+class gaia::gaiaWorld	30 methods	direct bases: Havok::World@0x0
+  base Havok::World at 0x0: LIBRARY class, no spec - find its size from the ctor (first own field)
+class IO::BufferedFile	8 methods	direct bases: IO::File@0x0
+  base IO::File at 0x0: SPEC size 0x38 (its base IO::Stream) in tools/structs/layer1/wave_1/batch_024.tsv
+class sr::CSrMessageBasedQosManager	4 methods	direct bases: Netlib::CMessageBasedQosManager@0x0
+  base Netlib::CMessageBasedQosManager at 0x0: SPEC size 0x36e1 (its base Netlib::CQosManagerBase) in tools/structs/layer1/wave_1/batch_030.tsv

@@ -1,0 +1,21 @@
+# wave 2 batch 006: 10 classes. Output: tools/structs/layer1/wave_2/batch_006.tsv
+class CXUIBaseSpinnerArrow	1 methods	direct bases: CXuiControlImpl@0x0
+  base CXuiControlImpl at 0x0: no spec (no methods or not done) - find its size from the ctor
+class CSRBaseList	2 methods	direct bases: CXuiListImpl@0x0
+  base CXuiListImpl at 0x0: no spec (no methods or not done) - find its size from the ctor
+class CXUIBaseSpinner	1 methods	direct bases: CXuiListImpl@0x0
+  base CXuiListImpl at 0x0: no spec (no methods or not done) - find its size from the ctor
+class CXUICreditsList	1 methods	direct bases: CXuiListImpl@0x0
+  base CXuiListImpl at 0x0: no spec (no methods or not done) - find its size from the ctor
+class CXUIDedicatedServerList	2 methods	direct bases: CXuiListImpl@0x0
+  base CXuiListImpl at 0x0: no spec (no methods or not done) - find its size from the ctor
+class CXUIMultiplayerSessionList	1 methods	direct bases: CXuiListImpl@0x0
+  base CXuiListImpl at 0x0: no spec (no methods or not done) - find its size from the ctor
+class CSRListItem	1 methods	direct bases: CXuiListItemImpl@0x0
+  base CXuiListItemImpl at 0x0: no spec (no methods or not done) - find its size from the ctor
+class CXUIBaseSpinnerItem	1 methods	direct bases: CXuiListItemImpl@0x0
+  base CXuiListItemImpl at 0x0: no spec (no methods or not done) - find its size from the ctor
+class CXUIBaseScene	2 methods	direct bases: CXuiSceneImpl@0x0
+  base CXuiSceneImpl at 0x0: no spec (no methods or not done) - find its size from the ctor
+class Adept::ComponentModelClassData	2 methods	direct bases: Connect::NodeClassData@0x0
+  base Connect::NodeClassData at 0x0: SPEC size 0x20 (its base Connect::ClassData) in tools/structs/layer1/wave_1/batch_004.tsv

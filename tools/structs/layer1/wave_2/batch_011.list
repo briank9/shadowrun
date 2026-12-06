@@ -1,0 +1,27 @@
+# wave 2 batch 011: 10 classes. Output: tools/structs/layer1/wave_2/batch_011.tsv
+class PCNetwork::PartyUserTransaction	5 methods	direct bases: Netlib::DyconetHiveTransaction@0x0
+  base Netlib::DyconetHiveTransaction at 0x0: SPEC size 0xf0 (its base Netlib::Transaction) in tools/structs/layer1/wave_1/batch_033.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 0067d030 (filed as Netlib::UserIdentifier::ctor_dtor)
+class sr::SrFriendGameSearch	2 methods	direct bases: Netlib::FriendGameSearch@0x0
+  base Netlib::FriendGameSearch at 0x0: SPEC size 0xcd (its base Netlib::CGameSearchBase) in tools/structs/layer1/wave_1/batch_030.tsv
+class sr::SrGameSearch	4 methods	direct bases: Netlib::GameSearch@0x0
+  base Netlib::GameSearch at 0x0: SPEC size 0xdc (its base Netlib::CGameSearchBase) in tools/structs/layer1/wave_1/batch_030.tsv
+class Netlib::DyconetMessengerMessage	1 methods	direct bases: Netlib::MessengerMessage@0x0
+  base Netlib::MessengerMessage at 0x0: SPEC size 0x68 (its base Netlib::Message) in tools/structs/layer1/wave_1/batch_032.tsv
+class PCNetwork::AdvertisedGameMessage	4 methods	direct bases: Netlib::MessengerMessage@0x0
+  base Netlib::MessengerMessage at 0x0: SPEC size 0x68 (its base Netlib::Message) in tools/structs/layer1/wave_1/batch_032.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 0067e4d0 (filed as Netlib::PortAddress::ctor_dtor); 0067e5a0 (filed as Netlib::PortAddress::ctor_dtor)
+class PCNetwork::GameJoinReserveMessage	2 methods	direct bases: Netlib::MessengerMessage@0x0
+  base Netlib::MessengerMessage at 0x0: SPEC size 0x68 (its base Netlib::Message) in tools/structs/layer1/wave_1/batch_032.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 00690880 (filed as Netlib::Moniker::ctor_dtor)
+class PCNetwork::GameJoinResponseMessage	2 methods	direct bases: Netlib::MessengerMessage@0x0
+  base Netlib::MessengerMessage at 0x0: SPEC size 0x68 (its base Netlib::Message) in tools/structs/layer1/wave_1/batch_032.tsv
+class PCNetwork::PartyJoinReserveMessage	2 methods	direct bases: Netlib::MessengerMessage@0x0
+  base Netlib::MessengerMessage at 0x0: SPEC size 0x68 (its base Netlib::Message) in tools/structs/layer1/wave_1/batch_032.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 0068fff0 (filed as Netlib::Moniker::ctor_dtor)
+class PCNetwork::PartyJoinResponseMessage	3 methods	direct bases: Netlib::MessengerMessage@0x0
+  base Netlib::MessengerMessage at 0x0: SPEC size 0x68 (its base Netlib::Message) in tools/structs/layer1/wave_1/batch_032.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 00690090 (filed as Netlib::KeyPair::ctor_dtor); 006902d0 (filed as Netlib::Moniker::ctor_dtor)
+class PCNetwork::PartyMemberJoinAcknowledgeMessage	3 methods	direct bases: Netlib::MessengerMessage@0x0
+  base Netlib::MessengerMessage at 0x0: SPEC size 0x68 (its base Netlib::Message) in tools/structs/layer1/wave_1/batch_032.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 00690420 (filed as Netlib::PortAddress::ctor_dtor)

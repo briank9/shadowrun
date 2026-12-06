@@ -1,0 +1,21 @@
+# wave 2 batch 015: 10 classes. Output: tools/structs/layer1/wave_2/batch_015.tsv
+class PixelStorm::BillboardRenderer	6 methods	direct bases: PixelStorm::Renderer@0x0
+  base PixelStorm::Renderer at 0x0: SPEC size 0x88 (its base PixelStorm::Module) in tools/structs/layer1/wave_1/batch_036.tsv
+class PixelStorm::ClusterRenderer	6 methods	direct bases: PixelStorm::Renderer@0x0
+  base PixelStorm::Renderer at 0x0: SPEC size 0x88 (its base PixelStorm::Module) in tools/structs/layer1/wave_1/batch_036.tsv
+class PixelStorm::LightRenderer	8 methods	direct bases: PixelStorm::Renderer@0x0
+  base PixelStorm::Renderer at 0x0: SPEC size 0x88 (its base PixelStorm::Module) in tools/structs/layer1/wave_1/batch_036.tsv
+class PixelStorm::PointRenderer	3 methods	direct bases: PixelStorm::Renderer@0x0
+  base PixelStorm::Renderer at 0x0: SPEC size 0x88 (its base PixelStorm::Module) in tools/structs/layer1/wave_1/batch_036.tsv
+class PixelStorm::ShapeRenderer	12 methods	direct bases: PixelStorm::Renderer@0x0
+  base PixelStorm::Renderer at 0x0: SPEC size 0x88 (its base PixelStorm::Module) in tools/structs/layer1/wave_1/batch_036.tsv
+class PixelStorm::ShardRenderer	6 methods	direct bases: PixelStorm::Renderer@0x0
+  base PixelStorm::Renderer at 0x0: SPEC size 0x88 (its base PixelStorm::Module) in tools/structs/layer1/wave_1/batch_036.tsv
+class PixelStorm::Beam	8 methods	direct bases: PixelStorm::Trail@0x0
+  base PixelStorm::Trail at 0x0: SPEC size 0x64 (its base PixelStorm::Emitter) in tools/structs/layer1/wave_1/batch_035.tsv
+class TnT::LspUploadManager	24 methods	direct bases: TnT::UploadManagerBase@0x0
+  base TnT::UploadManagerBase at 0x0: SPEC size 0xb8 (its base TnT::IUploadManager) in tools/structs/layer1/wave_1/batch_037.tsv
+class sr::SightCasterHitCollector	3 methods	direct bases: hkClosestRayHitCollector@0x0
+  base hkClosestRayHitCollector at 0x0: LIBRARY class, no spec - find its size from the ctor (first own field)
+class sr::VTVControllerProfile	4 methods	direct bases: sr::ControllerProfile@0x0
+  base sr::ControllerProfile at 0x0: SPEC size 0x6c (its base Connect::Node) in tools/structs/layer1/wave_1/batch_009.tsv

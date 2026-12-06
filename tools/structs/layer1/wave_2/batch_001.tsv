@@ -1,0 +1,184 @@
+# Struct spec, layer 1 (layout only), wave 2 batch 001. Format as tools/structs/adept_entity.tsv.
+# Base occupies offset 0; only offsets at or above the base SPEC size are listed.
+struct	sr::ShellData	0x408	Adept::AdeptShellData	base size 0x40 from SPEC; size is a minimum (last field 0x404); ctor zeroes 0x40-0xbc, sets 0x334-0x348 and float tables 0x3a8-0x3ef
+field	sr::ShellData	0x40	void*	field_40	freed in dtor (Mem_FreeOrRelease)
+field	sr::ShellData	0x44	int	field_44	zeroed in ctor and dtor
+field	sr::ShellData	0x48	void*	field_48	freed in dtor
+field	sr::ShellData	0x4c	int	field_4c	zeroed in ctor and dtor
+field	sr::ShellData	0x50	void*	field_50	freed in dtor
+field	sr::ShellData	0x54	int	field_54	zeroed in ctor and dtor
+field	sr::ShellData	0x58	void*	field_58	freed in dtor
+field	sr::ShellData	0x5c	int	field_5c	zeroed in ctor and dtor
+field	sr::ShellData	0x60	void*	field_60	freed in dtor
+field	sr::ShellData	0x64	int	field_64	zeroed in ctor and dtor
+field	sr::ShellData	0x68	void*	field_68	freed in dtor
+field	sr::ShellData	0x6c	int	field_6c	zeroed in ctor and dtor
+field	sr::ShellData	0x70	void*	field_70	freed in dtor
+field	sr::ShellData	0x74	int	field_74	zeroed in ctor and dtor
+field	sr::ShellData	0x7c	void*	field_7c	pointer vector begin (count = (end - begin) >> 2); each element gets a vfunc +0x1c call in dtor
+field	sr::ShellData	0x80	void*	field_80	pointer vector end
+field	sr::ShellData	0x84	void*	field_84	pointer vector capacity (zeroed in ctor)
+field	sr::ShellData	0x88	int	field_88	zeroed in ctor
+field	sr::ShellData	0x8c	int	field_8c	zeroed in ctor
+field	sr::ShellData	0x94	void*	field_94	pointer vector begin (count = (end - begin) >> 2); vfunc +0x1c per element in dtor
+field	sr::ShellData	0x98	void*	field_98	pointer vector end
+field	sr::ShellData	0x9c	void*	field_9c	pointer vector capacity (zeroed in ctor)
+field	sr::ShellData	0xa0	int	field_a0	zeroed in ctor
+field	sr::ShellData	0xa4	int	field_a4	zeroed in ctor
+field	sr::ShellData	0xac	void*	field_ac	pointer vector begin; vfunc +0x1c per element in dtor
+field	sr::ShellData	0xb0	void*	field_b0	pointer vector end
+field	sr::ShellData	0xb4	void*	field_b4	pointer vector capacity (zeroed in ctor)
+field	sr::ShellData	0xb8	int	field_b8	zeroed in ctor
+field	sr::ShellData	0xbc	int	field_bc	zeroed in ctor
+field	sr::ShellData	0x130	uint[9]	field_130	element array built by eh_vector_constructor (count 9, element size 4)
+field	sr::ShellData	0x330	void*	field_330	refcounted object (InterlockedDecrement on ptr-4)
+field	sr::ShellData	0x334	int	field_334	set to 4 in ctor
+field	sr::ShellData	0x338	int	field_338	set to 4 in ctor
+field	sr::ShellData	0x33c	int	field_33c	set to 4 in ctor
+field	sr::ShellData	0x340	int	field_340	set to 2 in ctor
+field	sr::ShellData	0x344	int	field_344	set to 2 in ctor
+field	sr::ShellData	0x348	int	field_348	set to 2 in ctor
+field	sr::ShellData	0x394	int	field_394	zeroed in ctor
+field	sr::ShellData	0x398	int	field_398	zeroed in ctor
+field	sr::ShellData	0x39c	int	field_39c	zeroed in ctor
+field	sr::ShellData	0x3a0	int	field_3a0	zeroed in ctor
+field	sr::ShellData	0x3a4	int	field_3a4	zeroed in ctor
+field	sr::ShellData	0x3a8	float[6]	field_3a8	float table set in ctor (0.5767, -0.5767 style constants; 6 values)
+field	sr::ShellData	0x3c0	float[8]	field_3c0	float table set in ctor (8 values, includes 1.0)
+field	sr::ShellData	0x3e0	float[4]	field_3e0	float table set in ctor (0.25, 0.25, 0.25, 1.0)
+field	sr::ShellData	0x3f0	int	field_3f0	zeroed in ctor
+field	sr::ShellData	0x3f4	int	field_3f4	zeroed in ctor
+field	sr::ShellData	0x3f8	int	field_3f8	zeroed in ctor
+field	sr::ShellData	0x3fc	int	field_3fc	zeroed in ctor
+field	sr::ShellData	0x400	void*	field_400	freed in dtor
+field	sr::ShellData	0x404	int	field_404	zeroed in ctor
+
+struct	gaia::gaiaCinema	0x6c	Adept::Cinema	base size 0x2a from SPEC; size is a minimum (last field 0x68); ctor sets DAT pair at 0x30/0x34
+field	gaia::gaiaCinema	0x30	int	field_30	zeroed then set from DAT_01277b08 in ctor
+field	gaia::gaiaCinema	0x34	int	field_34	zeroed then set from DAT_01277b0c in ctor
+field	gaia::gaiaCinema	0x38	Handle	field_38	handle into g_HandleTable (lookup with & 0xffff)
+field	gaia::gaiaCinema	0x4c	int	field_4c	zeroed in ctor
+field	gaia::gaiaCinema	0x68	uint	field_68	zeroed in ctor; compared with base field 0x14
+
+struct	Adept::EntityModel	0x60	Adept::ComponentModel	base size 0x41 from SPEC; size is a minimum (last field 0x5c); ctor sets DAT pair 0x48/0x4c and flags 0x54
+field	Adept::EntityModel	0x48	uint	field_48	set from DAT_01277b08 in ctor
+field	Adept::EntityModel	0x4c	uint	field_4c	set from DAT_01277b0c in ctor
+field	Adept::EntityModel	0x50	int	field_50	zeroed in ctor
+field	Adept::EntityModel	0x54	int	field_54	flags, set to 0x09000040 in ctor
+field	Adept::EntityModel	0x58	int	field_58	zeroed in ctor
+field	Adept::EntityModel	0x5c	Handle	field_5c	handle into g_HandleTable, generation check with g_HandleTable_check; dtor calls its vfunc +0x1c
+
+struct	sr::ComponentModel	0x50	Adept::ComponentModel	base size 0x41 from SPEC; size is a minimum (last field 0x4c)
+field	sr::ComponentModel	0x48	void*	field_48	freed in dtor
+field	sr::ComponentModel	0x4c	int	field_4c	zeroed in ctor; compared with 0xb in a method
+
+struct	sr::SimpleMeshModel	0x58	Adept::ComponentModel	base size 0x41 from SPEC; size is a minimum (last field 0x54)
+field	sr::SimpleMeshModel	0x48	uint	field_48	set from DAT_01277b08 in ctor
+field	sr::SimpleMeshModel	0x4c	uint	field_4c	set from DAT_01277b0c in ctor
+field	sr::SimpleMeshModel	0x50	void*	field_50	object with vtable; its slot 0 is called with (1) in dtor
+field	sr::SimpleMeshModel	0x54	float	field_54	set to 1.0 in ctor
+
+struct	sr::srDecalManager	0x150	Adept::DecalManager	exact size: alloc 0x150 in the class ctor (std::bad_alloc::ctor_dtor(0x150)); base size 0x144 from SPEC; no fields seen in the helper output
+
+struct	gaia::Difficulty	0x24	Adept::Difficulty	base size 0x10 from SPEC; size is a minimum (last field 0x20); five object pointers each with vfunc +0x1c called in dtor
+field	gaia::Difficulty	0x10	void*	field_10	object with vtable; vfunc +0x1c called in ctor and dtor
+field	gaia::Difficulty	0x14	void*	field_14	object with vtable; vfunc +0x1c called in ctor and dtor
+field	gaia::Difficulty	0x18	void*	field_18	object with vtable; vfunc +0x1c called in ctor and dtor
+field	gaia::Difficulty	0x1c	void*	field_1c	object with vtable; vfunc +0x1c called in ctor and dtor
+field	gaia::Difficulty	0x20	void*	field_20	object with vtable; vfunc +0x1c called in ctor and dtor
+
+struct	Adept::RootJointElement	0x27c	Adept::JointElement	base size 0x1f0 from SPEC; size is a minimum (last field 0x278); base field 0x1d0 is read as ushort count
+field	Adept::RootJointElement	0x1f0	void*	elemArray	array with element count at ptr-4, released with TableRef_ReleaseEntry in dtor
+field	Adept::RootJointElement	0x1f4	int	elemCount	zeroed in ctor; compared with base ushort at 0x1d0
+field	Adept::RootJointElement	0x1f8	void*	field_1f8	table of 8-byte records (ptr + index * 8)
+field	Adept::RootJointElement	0x1fc	uint	field_1fc	zeroed in ctor; read as ushort in methods
+field	Adept::RootJointElement	0x200	void*	field_200	freed in dtor
+field	Adept::RootJointElement	0x204	uint	field_204	zeroed in ctor
+field	Adept::RootJointElement	0x208	bool	field_208	zeroed in ctor and tested in methods
+field	Adept::RootJointElement	0x20c	Handle	field_20c	handle into g_HandleTable, generation check with g_HandleTable_check
+field	Adept::RootJointElement	0x210	uint	field_210	zeroed in ctor
+field	Adept::RootJointElement	0x214	int	field_214	zeroed in ctor
+field	Adept::RootJointElement	0x218	uint	field_218	zeroed in ctor
+field	Adept::RootJointElement	0x21c	int	field_21c	zeroed in ctor
+field	Adept::RootJointElement	0x220	uint	field_220	set from DAT_01277b08 in ctor
+field	Adept::RootJointElement	0x224	uint	field_224	set from DAT_01277b0c in ctor
+field	Adept::RootJointElement	0x228	void*	field_228	freed in dtor
+field	Adept::RootJointElement	0x22c	uint	field_22c	zeroed in ctor
+field	Adept::RootJointElement	0x230	void*	field_230	array with element count at ptr-4 (4-byte elements), read in methods
+field	Adept::RootJointElement	0x234	uint	field_234	zeroed in ctor; read as ushort in methods
+field	Adept::RootJointElement	0x238	void*	field_238	freed in dtor
+field	Adept::RootJointElement	0x23c	uint	field_23c	zeroed in ctor
+field	Adept::RootJointElement	0x240	void*	field_240	freed in dtor
+field	Adept::RootJointElement	0x244	uint	field_244	zeroed in ctor
+field	Adept::RootJointElement	0x248	void*	field_248	freed in dtor
+field	Adept::RootJointElement	0x24c	uint	field_24c	zeroed in ctor
+field	Adept::RootJointElement	0x250	void*	field_250	freed in dtor
+field	Adept::RootJointElement	0x254	uint	field_254	zeroed in ctor
+field	Adept::RootJointElement	0x258	void*	field_258	freed in dtor
+field	Adept::RootJointElement	0x25c	uint	field_25c	zeroed in ctor
+field	Adept::RootJointElement	0x260	void*	field_260	freed in dtor
+field	Adept::RootJointElement	0x264	uint	field_264	zeroed in ctor
+field	Adept::RootJointElement	0x268	void*	field_268	freed in dtor
+field	Adept::RootJointElement	0x26c	uint	field_26c	zeroed in ctor
+field	Adept::RootJointElement	0x270	bool	field_270	zeroed in ctor and tested in methods
+field	Adept::RootJointElement	0x274	void*	field_274	freed in dtor
+field	Adept::RootJointElement	0x278	uint	field_278	zeroed in ctor
+
+struct	gaia::gaiaMission	0x178	Adept::Mission	base size 0x6c from SPEC; size is a minimum (last field 0x174); hidden dtor 0058eed0 (filed as gaia::CSoundArea::ctor_dtor) confirms the 0x74-0x174 fields; 0xd0 block is 8 records of 0x10 (+4 begin, +8 end per record, int32 elements)
+field	gaia::gaiaMission	0x74	void*	field_74	vector begin (records 0x10 bytes); freed in dtor
+field	gaia::gaiaMission	0x78	void*	field_78	vector end
+field	gaia::gaiaMission	0x7c	void*	field_7c	vector capacity (zeroed in ctor)
+field	gaia::gaiaMission	0x80	void*	field_80	freed in dtor as Connect::NodeCache object
+field	gaia::gaiaMission	0x84	int	field_84	set to 2 in ctor
+field	gaia::gaiaMission	0x88	int	field_88	set to 2 in ctor
+field	gaia::gaiaMission	0x8c	bool	field_8c	zeroed in ctor
+field	gaia::gaiaMission	0x94	void*	field_94	result of std::bad_alloc::ctor_dtor call in ctor (heap pointer)
+field	gaia::gaiaMission	0x98	int	field_98	zeroed in ctor
+field	gaia::gaiaMission	0x9c	int	field_9c	-1 in ctor
+field	gaia::gaiaMission	0xa4	void*	field_a4	result of std::bad_alloc::ctor_dtor call in ctor (heap pointer)
+field	gaia::gaiaMission	0xa8	int	field_a8	zeroed in ctor
+field	gaia::gaiaMission	0xac	int	field_ac	-1 in ctor
+field	gaia::gaiaMission	0xb4	void*	field_b4	vector begin (records 8 bytes); freed in dtor
+field	gaia::gaiaMission	0xb8	void*	field_b8	vector end
+field	gaia::gaiaMission	0xbc	void*	field_bc	vector capacity (zeroed in ctor)
+field	gaia::gaiaMission	0xc4	void*	field_c4	zeroed in ctor; freed in dtor
+field	gaia::gaiaMission	0xc8	void*	field_c8	list end sentinel (loop compares against it)
+field	gaia::gaiaMission	0xcc	int	field_cc	zeroed in ctor
+field	gaia::gaiaMission	0xd0	byte[0x80]	field_d0	8 records of 0x10 built by eh_vector_constructor (count 8); record i: +4 begin, +8 end (int32 vectors)
+field	gaia::gaiaMission	0x150	void*	field_150	object with its own vftable; freed in dtor
+field	gaia::gaiaMission	0x158	void*	field_158	vector begin (records 8 bytes); freed in dtor
+field	gaia::gaiaMission	0x15c	void*	field_15c	vector end
+field	gaia::gaiaMission	0x160	void*	field_160	vector capacity (zeroed in ctor)
+field	gaia::gaiaMission	0x168	uint	field_168	set from DAT_01277b08 in ctor
+field	gaia::gaiaMission	0x16c	uint	field_16c	set from DAT_01277b0c in ctor
+field	gaia::gaiaMission	0x170	int	field_170	copied from a 2nd dword of a list entry in ctor
+field	gaia::gaiaMission	0x174	bool	field_174	zeroed in ctor, set to 1 in a method
+
+struct	PixelStorm::OrderFormEffect	0xe0	Adept::OrderFormWithPlacement	base size 0x54 from SPEC; size is a minimum (last field 0xdc); ctors set float 1.0 at 0xb0, 0xc0, 0xd0 and 0x98
+field	PixelStorm::OrderFormEffect	0x60	uint	field_60	zeroed in ctor
+field	PixelStorm::OrderFormEffect	0x64	uint	field_64	zeroed in ctor
+field	PixelStorm::OrderFormEffect	0x68	uint	field_68	zeroed in ctor
+field	PixelStorm::OrderFormEffect	0x6c	uint	field_6c	zeroed in ctor
+field	PixelStorm::OrderFormEffect	0x70	uint	field_70	zeroed in ctor
+field	PixelStorm::OrderFormEffect	0x74	uint	field_74	zeroed in ctor
+field	PixelStorm::OrderFormEffect	0x78	uint	field_78	zeroed in ctor
+field	PixelStorm::OrderFormEffect	0x7c	uint	field_7c	zeroed in ctor
+field	PixelStorm::OrderFormEffect	0x83	bool	field_83	zeroed in ctor and methods
+field	PixelStorm::OrderFormEffect	0x88	int	field_88	set to 3 in ctor; copied from *param in the second ctor
+field	PixelStorm::OrderFormEffect	0x8c	float[3]	field_8c	vector copied from param in second ctor (DAT pair in first)
+field	PixelStorm::OrderFormEffect	0x98	float	field_98	set to 1.0 in ctor
+field	PixelStorm::OrderFormEffect	0x9c	float[3]	field_9c	vector copied from DAT values in ctor
+field	PixelStorm::OrderFormEffect	0xa8	bool	field_a8	set in ctor and methods
+field	PixelStorm::OrderFormEffect	0xa9	bool	field_a9	zeroed in ctor and methods
+field	PixelStorm::OrderFormEffect	0xb0	float	field_b0	set to 1.0 in ctor
+field	PixelStorm::OrderFormEffect	0xb4	uint	field_b4	zeroed in ctor
+field	PixelStorm::OrderFormEffect	0xb8	uint	field_b8	zeroed in ctor
+field	PixelStorm::OrderFormEffect	0xbc	uint	field_bc	zeroed in ctor
+field	PixelStorm::OrderFormEffect	0xc0	float	field_c0	set to 1.0 in ctor
+field	PixelStorm::OrderFormEffect	0xc4	uint	field_c4	zeroed in ctor
+field	PixelStorm::OrderFormEffect	0xc8	int	field_c8	zeroed in ctor
+field	PixelStorm::OrderFormEffect	0xcc	uint	field_cc	zeroed in ctor
+field	PixelStorm::OrderFormEffect	0xd0	float	field_d0	set to 1.0 in ctor
+field	PixelStorm::OrderFormEffect	0xd4	uint	field_d4	zeroed in ctor
+field	PixelStorm::OrderFormEffect	0xd8	uint	field_d8	zeroed in ctor
+field	PixelStorm::OrderFormEffect	0xdc	uint	field_dc	zeroed in ctor

@@ -1,0 +1,61 @@
+# Struct spec (layer 1), wave 2 batch 011. Fields come from the ctors (incl. the HIDDEN ctors listed in the batch) and from the vf01/vf04 bodies.
+# All classes derive at offset 0 from the base listed in the base column; base sizes are the SPEC sizes from the list.
+
+struct	PCNetwork::PartyUserTransaction	0x204	Netlib::DyconetHiveTransaction	base size 0xf0 (spec); hidden ctor 0067d030 (filed as Netlib::UserIdentifier::ctor_dtor) writes 0x120-0x1fc, vf01 uses 0x200; size is a minimum (last field 0x200)
+field	PCNetwork::PartyUserTransaction	0x120	uint	field_120	zeroed in ctor
+field	PCNetwork::PartyUserTransaction	0x124	uint	field_124	0x80000000 (unset sentinel) in ctor
+field	PCNetwork::PartyUserTransaction	0x128	Netlib::UserIndex	userIndex_128	embedded UserIndex (vftable stored at 0x128, spec size 0x50, covers 0x128-0x177); ctor also writes 0x80000000 at 0x16c, a DyconetConnectionIndex vftable at 0x170 and a byte at 0x174, all inside that range
+field	PCNetwork::PartyUserTransaction	0x1b4	uint	field_1b4	0x80000000 in ctor
+field	PCNetwork::PartyUserTransaction	0x1b8	int	field_1b8	4 in ctor; read/written by Wrap_SetMode3 / Wrap_CallFlag3 in vf01
+field	PCNetwork::PartyUserTransaction	0x1bc	byte[0x40]	field_1bc	memset 0 in ctor (16 dwords); 16 x 32-bit bitstream read/write in vf01
+field	PCNetwork::PartyUserTransaction	0x1fc	uint	field_1fc	0x80000000 in ctor; Class_ConditionalAdd in vf01
+field	PCNetwork::PartyUserTransaction	0x200	uint	field_200	32-bit bitstream field in vf01 (ReadBitsChecked / WriteBits 0x20)
+
+struct	sr::SrFriendGameSearch	0xcd	Netlib::FriendGameSearch	no own fields seen; ctor 00738d70 only calls the base ctor and stores its vftable; size is the base size
+struct	sr::SrGameSearch	0xdc	Netlib::GameSearch	no own fields seen; ctor 00738d40 only calls the base ctor and stores its vftable; size is the base size (its vf08/vf09 allocate a different object, 0x2b8 SrLiveAdvertisedGame)
+
+struct	Netlib::DyconetMessengerMessage	0x69	Netlib::MessengerMessage	vf04 passes this+0x68 to Msg_ReadFlagThen8Bits / Bitstream_WriteHeader9 (object, size unknown); size is a minimum (last field 0x68)
+field	Netlib::DyconetMessengerMessage	0x68	byte	field_68	sub-object used by vf04 (bitstream flag + 8 bits)
+
+struct	PCNetwork::AdvertisedGameMessage	0x228	Netlib::MessengerMessage	ctor 0067e5a0 (filed as Netlib::PortAddress::ctor_dtor) zeroes 0x1c0 bytes from 0x68 after the embedded KeyPair ctor; size is a minimum from that memset (Netlib::KeyPair spec is 0x15fc, not used here)
+field	PCNetwork::AdvertisedGameMessage	0x68	byte[0x1c0]	keyPair_68	embedded Netlib::KeyPair sub-object (KeyPair::ctor_dtor on this+0x68 in ctor 0067e4d0, filed as PortAddress::ctor_dtor); vf02/vf04 use this+0x68 as a subsystem object
+
+struct	PCNetwork::GameJoinReserveMessage	0xd0	Netlib::MessengerMessage	hidden ctor 00690880 (filed as Netlib::Moniker::ctor_dtor); size is a minimum (last field 0xcc)
+field	PCNetwork::GameJoinReserveMessage	0x68	byte[0x48]	ident_68	identifier sub-object: vftable at 0x68 (set twice in ctor), 16 dwords copied from param_2 at 0x6c-0xaf
+field	PCNetwork::GameJoinReserveMessage	0xb0	uint	field_b0	copied from param_2+0x48 in ctor
+field	PCNetwork::GameJoinReserveMessage	0xb4	uint	field_b4	copied from param_2+0x4c in ctor
+field	PCNetwork::GameJoinReserveMessage	0xb8	uint	field_b8	ctor param_3
+field	PCNetwork::GameJoinReserveMessage	0xbc	uint	field_bc	ctor param_4
+field	PCNetwork::GameJoinReserveMessage	0xc0	ushort	field_c0	ctor param_5
+field	PCNetwork::GameJoinReserveMessage	0xc8	uint	field_c8	ctor param_6
+field	PCNetwork::GameJoinReserveMessage	0xcc	uint	field_cc	ctor param_7
+
+struct	PCNetwork::GameJoinResponseMessage	0x68	Netlib::MessengerMessage	no ctor in index and no own fields seen (vf02 and vf03 only); size is the base size
+method	00684440	ProcessStateUpdate	vf02 is a single call to Party_ProcessStateUpdate
+
+struct	PCNetwork::PartyJoinReserveMessage	0xc6	Netlib::MessengerMessage	hidden ctor 0068fff0 (filed as Netlib::Moniker::ctor_dtor); size is a minimum (last field 0xc4)
+field	PCNetwork::PartyJoinReserveMessage	0x68	byte[0x48]	ident_68	identifier sub-object: vftable at 0x68, 16 dwords copied from param_2 at 0x6c-0xaf
+field	PCNetwork::PartyJoinReserveMessage	0xb0	uint	field_b0	copied from param_2+0x48 in ctor
+field	PCNetwork::PartyJoinReserveMessage	0xb4	uint	field_b4	copied from param_2+0x4c in ctor
+field	PCNetwork::PartyJoinReserveMessage	0xb8	uint	field_b8	ctor param_3
+field	PCNetwork::PartyJoinReserveMessage	0xbc	byte	field_bc	ctor param_4 (Moniker-typed, one byte)
+field	PCNetwork::PartyJoinReserveMessage	0xc0	uint	field_c0	ctor param_5
+field	PCNetwork::PartyJoinReserveMessage	0xc4	ushort	field_c4	ctor param_6
+
+struct	PCNetwork::PartyJoinResponseMessage	0x18c	Netlib::MessengerMessage	two hidden ctors: 00690090 (filed as Netlib::KeyPair::ctor_dtor, ctor 1 with int 5 at 0x68) and 006902d0 (filed as Netlib::Moniker::ctor_dtor, ctor 2 with param copies); size is a minimum (last field 0x188)
+field	PCNetwork::PartyJoinResponseMessage	0x68	int	field_68	5 in ctor 1, *param_2 in ctor 2
+field	PCNetwork::PartyJoinResponseMessage	0x6c	byte[0x60]	keyPair_6c	KeyPair-like sub-object (vftable at 0x6c, KeyPair::vftable in ctor 2); 16 dwords copied at 0x70-0xaf; fields at 0xb0-0xcb written by both ctors
+field	PCNetwork::PartyJoinResponseMessage	0xcc	void*	vftable_cc	NetworkTrunkPortAddress-like sub-object (vftable in ctor 1; ctor_dtor(this+0xcc) in ctor 2)
+field	PCNetwork::PartyJoinResponseMessage	0xd0	byte	field_d0	zeroed in ctor 1
+field	PCNetwork::PartyJoinResponseMessage	0x110	void*	vftable_110	NetworkAddress-like sub-object vftable (ctor 1)
+field	PCNetwork::PartyJoinResponseMessage	0x114	byte	field_114	zeroed in ctor 1
+field	PCNetwork::PartyJoinResponseMessage	0x154	byte	field_154	1 in ctor 1
+field	PCNetwork::PartyJoinResponseMessage	0x17c	int	field_17c	4 in ctor 1
+field	PCNetwork::PartyJoinResponseMessage	0x180	uint	field_180	0x80000000 in ctor 1
+field	PCNetwork::PartyJoinResponseMessage	0x184	byte	field_184	ctor 2 param_5; bool read/written in vf04
+field	PCNetwork::PartyJoinResponseMessage	0x185	byte	field_185	ctor 2 param_6; bool read/written in vf04
+field	PCNetwork::PartyJoinResponseMessage	0x186	byte	field_186	ctor 2 param_7; bool read/written in vf04
+field	PCNetwork::PartyJoinResponseMessage	0x188	uint	field_188	ctor 2 param_8; dword read/written in vf04
+
+struct	PCNetwork::PartyMemberJoinAcknowledgeMessage	0x68	Netlib::MessengerMessage	hidden ctor 00690420 (filed as Netlib::PortAddress::ctor_dtor) writes only base-range fields (0x00-0x64); no own fields seen; size is the base size
+method	006903f0	HandleMemberJoinAck	vf02 is a single call to Party_HandleMemberJoinAck

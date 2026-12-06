@@ -1,0 +1,175 @@
+# Struct spec, layer 1, wave 2 batch 002. Evidence: field_usage.py plus ctor/dtor bodies in src/. Offsets below the direct base's SPEC size are not listed.
+# OrderForm family (base Adept::OrderFormWithPlacement, size 0x54 = OrderForm range): ctors store the vftable at 0x00 (inherited) and init fields from 0x60 on.
+struct	gaia::OrderFormAI	0x88	Adept::OrderFormWithPlacement	base size 0x54 (OrderForm); ctor 005cdfd0 / 005cdeb0 calls OrderForm ctor, stores vftable, zeroes 0x60-0x62 and 0x70-0x84; size is a minimum (last field 0x84)
+field	gaia::OrderFormAI	0x60	byte	field_60	zeroed in ctor
+field	gaia::OrderFormAI	0x61	byte	field_61	zeroed in ctor
+field	gaia::OrderFormAI	0x62	byte	field_62	zeroed in ctor
+field	gaia::OrderFormAI	0x68	uint	field_68	ctor param_7 stored (005cdeb0 uses its own param)
+field	gaia::OrderFormAI	0x70	uint	field_70	set to global DAT_01277b08 in ctor
+field	gaia::OrderFormAI	0x74	uint	field_74	set to global DAT_01277b0c in ctor
+field	gaia::OrderFormAI	0x78	uint	field_78	zeroed in ctor
+field	gaia::OrderFormAI	0x7c	uint	field_7c	zeroed in ctor
+field	gaia::OrderFormAI	0x80	uint	field_80	zeroed in ctor
+field	gaia::OrderFormAI	0x84	uint	field_84	zeroed in ctor
+
+struct	sr::OrderFormAmmo	0x64	Adept::OrderFormWithPlacement	base size 0x54 (OrderForm); ctor 008633f0 zeroes 0x60; size is a minimum (last field 0x60)
+field	sr::OrderFormAmmo	0x60	uint	field_60	zeroed in ctor
+
+struct	sr::OrderFormObject	0x8c	Adept::OrderFormWithPlacement	base size 0x54 (OrderForm); ctor 008de550 copies float triples from two params into 0x68 and 0x74; size is a minimum (last field 0x88)
+field	sr::OrderFormObject	0x60	void*	linked_60	object pointer from param+4 or 0 (Handle_SetRefFromParam 008de5f0); zeroed in ctor
+field	sr::OrderFormObject	0x64	Handle	hRef_64	handle, zeroed in ctor; validated against g_HandleTable in 008de5f0
+field	sr::OrderFormObject	0x68	float[3]	pos_68	vector copied from param_8 in ctor (transform use in 008de670)
+field	sr::OrderFormObject	0x74	float[3]	vec_74	vector copied from param_10 in ctor
+field	sr::OrderFormObject	0x80	uint	field_80	ctor param_9 stored; passed to a vfunc in 008de670
+field	sr::OrderFormObject	0x84	uint	field_84	ctor param_11 stored
+field	sr::OrderFormObject	0x88	uint	field_88	ctor param_12 stored
+
+struct	sr::OrderFormProjectile	0xb4	Adept::OrderFormWithPlacement	base size 0x54 (OrderForm); ctor 008d1240 (and 008d11b0 default); size is a minimum (last field 0xb0)
+field	sr::OrderFormProjectile	0x60	uint	field_60	zeroed in ctor
+field	sr::OrderFormProjectile	0x64	Handle	hRef_64	0x80000000 (invalid handle) in ctor
+field	sr::OrderFormProjectile	0x68	void*	linked_68	pointer from record+4 or 0 (Obj_LoadFieldsFromRecord 008d1370); zeroed in ctor
+field	sr::OrderFormProjectile	0x6c	uint	field_6c	zeroed in ctor, set from handle lookup in 008d1370
+field	sr::OrderFormProjectile	0x70	uint	field_70	zeroed in ctor
+field	sr::OrderFormProjectile	0x77	byte	field_77	1 in ctor
+field	sr::OrderFormProjectile	0x78	float	field_78	1.0f in ctor
+field	sr::OrderFormProjectile	0x7c	byte	field_7c	zeroed in ctor
+field	sr::OrderFormProjectile	0x7d	byte	field_7d	ctor param_6 stored
+field	sr::OrderFormProjectile	0x7e	byte	field_7e	zeroed in ctor
+field	sr::OrderFormProjectile	0x7f	byte	field_7f	zeroed in ctor
+field	sr::OrderFormProjectile	0x84	uint	field_84	zeroed in ctor
+field	sr::OrderFormProjectile	0x88	uint	field_88	zeroed in ctor
+field	sr::OrderFormProjectile	0x8c	uint	field_8c	zeroed in ctor
+field	sr::OrderFormProjectile	0x90	uint[3]	field_90	copied from globals DAT_012779a8..b0 (zeroed once) in ctor
+field	sr::OrderFormProjectile	0x9c	byte	field_9c	zeroed in ctor
+field	sr::OrderFormProjectile	0x9d	byte	field_9d	zeroed in ctor
+field	sr::OrderFormProjectile	0x9e	byte	field_9e	zeroed in ctor
+field	sr::OrderFormProjectile	0x9f	byte	field_9f	1 in ctor
+field	sr::OrderFormProjectile	0xa0	byte	field_a0	zeroed in ctor
+field	sr::OrderFormProjectile	0xa4	uint	field_a4	zeroed in ctor
+field	sr::OrderFormProjectile	0xa8	uint	field_a8	zeroed in ctor
+field	sr::OrderFormProjectile	0xac	byte	field_ac	zeroed in ctor
+field	sr::OrderFormProjectile	0xb0	int	field_b0	3 in ctor
+
+struct	sr::OrderFormWeapon	0x64	Adept::OrderFormWithPlacement	base size 0x54 (OrderForm); ctor 00888c50 zeroes 0x60 only; size is a minimum (last field 0x60)
+field	sr::OrderFormWeapon	0x60	uint	field_60	zeroed in ctor
+
+# Adept::AICoreObject: ctor 0050af70 only chains Receiver ctor and stores its vftable; no own field offsets seen (helper: 0 offsets).
+struct	Adept::AICoreObject	0x1c	Adept::Receiver	no own fields found; size is the base size (Receiver 0x1c), not proven larger
+
+# sr::srPlayer: base Adept::Player (size 0x12c). Ctor is 00784f30 (filed as std::bad_alloc::ctor_dtor); dtor 00783ff0 (filed as Generic::Obfuscated::ctor_dtor). Size is a minimum (last field 0x544).
+# Adept::Player 2nd base vftable is at 0x10 in Player's spec; the srPlayer ctor also stores PlayerIdentifier vftables at 0x130 and 0x180 (listed below as embedded objects).
+struct	sr::srPlayer	0x548	Adept::Player	base Adept::Player 0x12c; ctor 00784f30 and dtor 00783ff0 read; size is a minimum (last field 0x544)
+field	sr::srPlayer	0x130	void*	vftable_130	PlayerIdentifier vftable, embedded object (ctor)
+field	sr::srPlayer	0x134	byte	field_134	zeroed in ctor
+field	sr::srPlayer	0x178	uint	field_178	zeroed in ctor
+field	sr::srPlayer	0x17c	uint	field_17c	0x80000000 in ctor
+field	sr::srPlayer	0x180	void*	vftable_180	PlayerIdentifier vftable, second embedded object (ctor)
+field	sr::srPlayer	0x184	byte	field_184	zeroed in ctor
+field	sr::srPlayer	0x1c8	int	field_1c8	zeroed in ctor
+field	sr::srPlayer	0x1cc	uint	field_1cc	0x80000000 in ctor
+field	sr::srPlayer	0x1d0	byte	field_1d0	zeroed in a method
+field	sr::srPlayer	0x1d8	uint	field_1d8	copied from global DAT_01277b08 in a method
+field	sr::srPlayer	0x1dc	uint	field_1dc	copied from global DAT_01277b0c in a method; zeroed in ctor
+field	sr::srPlayer	0x1e0	byte	field_1e0	1 in a method
+field	sr::srPlayer	0x1e8	void*	list_head_1e8	circular list sentinel, allocated in ctor, freed in dtor (same pattern as sr::ObjectManager 0x184)
+field	sr::srPlayer	0x1ec	int	list_count_1ec	zeroed in ctor and dtor
+field	sr::srPlayer	0x1f8	int	field_1f8	zeroed in ctor and dtor
+field	sr::srPlayer	0x200	double	time_200	copy of the game-time double (DAT_0126deec + 0x30) in a method
+field	sr::srPlayer	0x208	byte	field_208	zeroed in ctor
+field	sr::srPlayer	0x209	byte	field_209	zeroed in ctor
+field	sr::srPlayer	0x210	double	time_210	compared with game time in methods
+field	sr::srPlayer	0x218	byte	field_218	zeroed in ctor
+field	sr::srPlayer	0x219	byte	field_219	zeroed in ctor
+field	sr::srPlayer	0x21a	byte	field_21a	zeroed in ctor
+field	sr::srPlayer	0x21c	int	index_21c	-1 in ctor
+field	sr::srPlayer	0x220	byte	field_220	zeroed in ctor
+field	sr::srPlayer	0x221	byte	field_221	zeroed in ctor
+field	sr::srPlayer	0x224	void*	wstr_224	WString buffer (WString_Assign; refcount at -4 in dtor)
+field	sr::srPlayer	0x228	uint[2]	pair_228	8 bytes; zeroed in ctor, set from param in vf2F, returned by address in vf30
+field	sr::srPlayer	0x230	int	index_230	-1 in ctor
+field	sr::srPlayer	0x234	int	field_234	zeroed in ctor
+field	sr::srPlayer	0x238	byte	field_238	zeroed in ctor
+field	sr::srPlayer	0x239	byte	field_239	zeroed in ctor
+field	sr::srPlayer	0x23a	byte	field_23a	zeroed in ctor
+field	sr::srPlayer	0x23b	byte	field_23b	zeroed in ctor
+field	sr::srPlayer	0x23c	byte	field_23c	zeroed in ctor
+field	sr::srPlayer	0x240	uint	field_240	zeroed in ctor
+field	sr::srPlayer	0x244	int	field_244	zeroed in ctor
+field	sr::srPlayer	0x248	int	refcount_248	zeroed in ctor; decremented in a method
+field	sr::srPlayer	0x24c	byte	field_24c	zeroed in ctor
+field	sr::srPlayer	0x250	float	field_250	0x4479c000 (999.0f) in ctor, compared to 999.0 in a method
+field	sr::srPlayer	0x258	double	field_258	8 bytes copied from game time in a method
+field	sr::srPlayer	0x278	int	index_278	-1 in ctor; slot released in dtor (Slot_DecrementRefAt)
+field	sr::srPlayer	0x280	double	field_280	zeroed in ctor
+field	sr::srPlayer	0x288	uint	field_288	zeroed in ctor
+field	sr::srPlayer	0x28c	int	field_28c	zeroed in ctor
+field	sr::srPlayer	0x290	double	time_290	zeroed in ctor; set to game time in a method
+field	sr::srPlayer	0x298	byte	field_298	zeroed in ctor
+field	sr::srPlayer	0x299	byte	field_299	zeroed in ctor
+field	sr::srPlayer	0x29a	byte	field_29a	zeroed in ctor
+field	sr::srPlayer	0x29c	float	field_29c	compared as float in a method
+field	sr::srPlayer	0x2a0	double	time_2a0	set to game time in a method
+field	sr::srPlayer	0x2a8	double	field_2a8	set in a method
+field	sr::srPlayer	0x2b0	double	field_2b0	set in a method
+field	sr::srPlayer	0x2b8	double	field_2b8	read in a method
+field	sr::srPlayer	0x2c0	int	slot_2c0	-1 in ctor; Slots_ClearIfMatchId in dtor
+field	sr::srPlayer	0x2c4	int	slot_2c4	-1 in ctor; Slots_ClearIfMatchId in dtor
+field	sr::srPlayer	0x2c8	int	slot_2c8	-1 in ctor; Slots_ClearIfMatchId in dtor
+field	sr::srPlayer	0x2cc	int	field_2cc	set from a list record in a method
+field	sr::srPlayer	0x2d4	void*	vec_begin	vector of pointers, each freed in dtor (Mem_FreeOrRelease)
+field	sr::srPlayer	0x2d8	void*	vec_end	vector end (dtor loop)
+field	sr::srPlayer	0x2dc	void*	vec_capacity	vector capacity, zeroed in dtor
+field	sr::srPlayer	0x2e0	int	field_2e0	zeroed in ctor
+field	sr::srPlayer	0x2e4	Handle	hRef_2e4	handle into g_HandleTable, zeroed in ctor and validated in methods
+field	sr::srPlayer	0x2e8	byte[0x10]	arr_2e8	array of 2 x 8-byte elements, destroyed with Wrap_FreeMemberPtr in dtor (index read at 0x2e8/0x2f0 in methods)
+field	sr::srPlayer	0x2f8	byte[0x10]	arr_2f8	array of 2 x 8-byte elements, destroyed with Wrap_FreeMemberPtr in dtor (index read at 0x2f8/0x300 in methods)
+field	sr::srPlayer	0x338	byte[0x30]	rec_338	6 x 8-byte records (int id, int flag); each id set to -1 in methods
+field	sr::srPlayer	0x368	byte[0x30]	rec_368	copy of rec_338 records (same layout, offset +0x30)
+field	sr::srPlayer	0x3a0	int	field_3a0	zeroed in ctor
+field	sr::srPlayer	0x3a4	byte	field_3a4	byte array base for index writes (in_ECX[idx + 0x3a4] = 7 in a method)
+field	sr::srPlayer	0x3a5	byte	field_3a5	set in a method
+field	sr::srPlayer	0x3a8	int[16]	arr_3a8	zeroed in ctor and shifted in ctor
+field	sr::srPlayer	0x428	byte[0x10]	arr_428	array of 2 x 8-byte elements, destroyed in dtor (LAB_0072ee30)
+field	sr::srPlayer	0x43c	int	field_43c	zeroed in ctor
+field	sr::srPlayer	0x440	uint	field_440	copied to 0x454 in ctor
+field	sr::srPlayer	0x444	byte	field_444	1 in ctor
+field	sr::srPlayer	0x448	void*	vftable_448	embedded ObfuscatedTypeOf<int> vftable (ctor and dtor)
+field	sr::srPlayer	0x44c	int	key_44c	Bitset key (Bitset_ClearForKey in dtor, Ordinal_5021 arg in ctor)
+field	sr::srPlayer	0x450	int	field_450	Bitset value; Ordinal_5021 arg in ctor
+field	sr::srPlayer	0x454	int	field_454	copy of 0x440 in ctor
+field	sr::srPlayer	0x458	byte	field_458	zeroed in ctor
+field	sr::srPlayer	0x460	int[0x27]	arr_460	zeroed in ctor (39 ints)
+field	sr::srPlayer	0x4fc	byte[3]	flags_4fc	zeroed in ctor
+field	sr::srPlayer	0x500	int[0x12]	arr_500	zeroed in ctor (18 ints)
+
+struct	Adept::Application	0xe8	Adept::Receiver	base Adept::Receiver 0x1c; ctor 004cb3f0 (dtor filed as std::bad_alloc::ctor_dtor 004cb6c0); size is a minimum (last field 0xe4)
+field	Adept::Application	0x1c	int	field_1c	refcount-like: 0 then +1 in a method
+field	Adept::Application	0x24	byte	field_24	zeroed in ctor, 1 in vf1D
+field	Adept::Application	0x25	byte	field_25	zeroed in ctor
+field	Adept::Application	0x28	Handle	hRoot_28	Elemental::Root object handle, set in ctor under critical section DAT_01277ba4
+field	Adept::Application	0x2c	uint[9]	field_2c	zeroed in ctor
+field	Adept::Application	0x50	Handle[4]	hCanvas_50	Elemental::Canvas handles (4), set in ctor loop
+field	Adept::Application	0x60	int	field_60	1 in a method
+field	Adept::Application	0x64	byte	field_64	zeroed in ctor
+field	Adept::Application	0x65	byte	field_65	zeroed in ctor
+field	Adept::Application	0x68	uint	field_68	zeroed in ctor
+field	Adept::Application	0x6c	byte	field_6c	zeroed in ctor
+field	Adept::Application	0x9c	uint[2]	field_9c	8 bytes zeroed in a method
+field	Adept::Application	0xa4	ushort	field_a4	zeroed in a method
+field	Adept::Application	0xa6	byte	field_a6	zeroed in ctor
+field	Adept::Application	0xac	int	field_ac	6 in a method
+field	Adept::Application	0xb0	int	field_b0	6 in a method
+field	Adept::Application	0xb4	int	field_b4	6 in a method
+field	Adept::Application	0xb8	int	field_b8	zeroed in ctor
+field	Adept::Application	0xbc	int	field_bc	zeroed in ctor
+field	Adept::Application	0xc0	int	field_c0	zeroed in ctor
+field	Adept::Application	0xc4	byte	field_c4	zeroed in ctor
+field	Adept::Application	0xc5	byte	field_c5	zeroed in ctor
+field	Adept::Application	0xc8	Handle	hRef_c8	zeroed in ctor; validated against g_HandleTable in methods
+field	Adept::Application	0xcc	byte	field_cc	zeroed in a method
+field	Adept::Application	0xd0	float	field_d0	1.0f in a method
+field	Adept::Application	0xd4	int	field_d4	compared with 0xd8 in methods
+field	Adept::Application	0xd8	int	field_d8	compared with 0xd4 in methods
+field	Adept::Application	0xdc	int	field_dc	zeroed in a method
+field	Adept::Application	0xe0	byte	field_e0	zeroed in ctor
+field	Adept::Application	0xe4	void*	obj_e4	object with vfunc slot 0 called in dtor and methods

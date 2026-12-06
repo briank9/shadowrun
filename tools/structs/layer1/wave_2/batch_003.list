@@ -1,0 +1,21 @@
+# wave 2 batch 003: 10 classes. Output: tools/structs/layer1/wave_2/batch_003.tsv
+class Adept::GameType	58 methods	direct bases: Adept::Receiver@0x0
+  base Adept::Receiver at 0x0: SPEC size 0x1c (its base Connect::Node) in tools/structs/adept_entity.tsv
+class Adept::Team	5 methods	direct bases: Adept::Receiver@0x0
+  base Adept::Receiver at 0x0: SPEC size 0x1c (its base Connect::Node) in tools/structs/adept_entity.tsv
+class sr::srSectorMap	12 methods	direct bases: Adept::SectorMap@0x0
+  base Adept::SectorMap at 0x0: SPEC size 0x188 (its base Adept::Cell) in tools/structs/layer1/wave_1/batch_001.tsv
+class PixelStorm::PixelStormSnapshot	4 methods	direct bases: Adept::SectorMapSnapshot@0x0
+  base Adept::SectorMapSnapshot at 0x0: SPEC size 0x340 (its base Elemental::Snapshot) in tools/structs/layer1/wave_1/batch_018.tsv
+class sr::srAggregateShape	5 methods	direct bases: Adept::Shape@0x0
+  base Adept::Shape at 0x0: SPEC size 0x16b (its base Adept::SourceElement) in tools/structs/layer1/wave_1/batch_003.tsv
+class Adept::EventSite	3 methods	direct bases: Adept::Site@0x0
+  base Adept::Site at 0x0: SPEC size 0x4c (its base Connect::Node) in tools/structs/layer1/wave_1/batch_006.tsv
+class Adept::ScalarSite	4 methods	direct bases: Adept::Site@0x0
+  base Adept::Site at 0x0: SPEC size 0x4c (its base Connect::Node) in tools/structs/layer1/wave_1/batch_006.tsv
+class sr::DialogSite	3 methods	direct bases: Adept::Site@0x0
+  base Adept::Site at 0x0: SPEC size 0x4c (its base Connect::Node) in tools/structs/layer1/wave_1/batch_006.tsv
+class sr::srVoiceManager	6 methods	direct bases: Adept::VoiceManager@0x0
+  base Adept::VoiceManager at 0x0: SPEC size 0x209c (its base Connect::Node) in tools/structs/layer1/wave_1/batch_006.tsv
+class Anim::AnimHolderState	5 methods	direct bases: Anim::AnimState@0x0
+  base Anim::AnimState at 0x0: SPEC size 0x20 (its base Connect::NodeLite) in tools/structs/layer1/wave_1/batch_013.tsv

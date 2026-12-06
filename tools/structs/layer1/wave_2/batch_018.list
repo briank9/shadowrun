@@ -1,0 +1,21 @@
+# wave 2 batch 018: 10 classes. Output: tools/structs/layer1/wave_2/batch_018.tsv
+class sr::ActivityObeyCommand	4 methods	direct bases: sr::ObeyCommand@0x0
+  base sr::ObeyCommand at 0x0: SPEC size 0x1c (its base Connect::Node) in tools/structs/layer1/wave_1/batch_011.tsv
+class sr::AnimObeyCommand	7 methods	direct bases: sr::ObeyCommand@0x0
+  base sr::ObeyCommand at 0x0: SPEC size 0x1c (its base Connect::Node) in tools/structs/layer1/wave_1/batch_011.tsv
+class sr::DieObeyCommand	5 methods	direct bases: sr::ObeyCommand@0x0
+  base sr::ObeyCommand at 0x0: SPEC size 0x1c (its base Connect::Node) in tools/structs/layer1/wave_1/batch_011.tsv
+class sr::EffectObeyCommand	4 methods	direct bases: sr::ObeyCommand@0x0
+  base sr::ObeyCommand at 0x0: SPEC size 0x1c (its base Connect::Node) in tools/structs/layer1/wave_1/batch_011.tsv
+class sr::FireObeyCommand	7 methods	direct bases: sr::ObeyCommand@0x0
+  base sr::ObeyCommand at 0x0: SPEC size 0x1c (its base Connect::Node) in tools/structs/layer1/wave_1/batch_011.tsv
+class sr::GuardObeyCommand	5 methods	direct bases: sr::ObeyCommand@0x0
+  base sr::ObeyCommand at 0x0: SPEC size 0x1c (its base Connect::Node) in tools/structs/layer1/wave_1/batch_011.tsv
+class sr::MagicObeyCommand	4 methods	direct bases: sr::ObeyCommand@0x0
+  base sr::ObeyCommand at 0x0: SPEC size 0x1c (its base Connect::Node) in tools/structs/layer1/wave_1/batch_011.tsv
+class sr::MoveToObeyCommand	7 methods	direct bases: sr::ObeyCommand@0x0
+  base sr::ObeyCommand at 0x0: SPEC size 0x1c (its base Connect::Node) in tools/structs/layer1/wave_1/batch_011.tsv
+class sr::PauseObeyCommand	5 methods	direct bases: sr::ObeyCommand@0x0
+  base sr::ObeyCommand at 0x0: SPEC size 0x1c (its base Connect::Node) in tools/structs/layer1/wave_1/batch_011.tsv
+class sr::TechObeyCommand	4 methods	direct bases: sr::ObeyCommand@0x0
+  base sr::ObeyCommand at 0x0: SPEC size 0x1c (its base Connect::Node) in tools/structs/layer1/wave_1/batch_011.tsv

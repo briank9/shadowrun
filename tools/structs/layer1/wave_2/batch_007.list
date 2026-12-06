@@ -1,0 +1,22 @@
+# wave 2 batch 007: 10 classes. Output: tools/structs/layer1/wave_2/batch_007.tsv
+class Adept::ReceiverClassData	2 methods	direct bases: Connect::NodeClassData@0x0
+  base Connect::NodeClassData at 0x0: SPEC size 0x20 (its base Connect::ClassData) in tools/structs/layer1/wave_1/batch_004.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 004f0a10 (filed as std::bad_alloc::ctor_dtor)
+class DirectX::DXCubeTexture	4 methods	direct bases: DirectX::DXBaseTexture@0x0
+  base DirectX::DXBaseTexture at 0x0: SPEC size 0x08 (its base DirectX::DeferredDeleteable) in tools/structs/layer1/wave_1/batch_014.tsv
+class DirectX::DXTexture	4 methods	direct bases: DirectX::DXBaseTexture@0x0
+  base DirectX::DXBaseTexture at 0x0: SPEC size 0x08 (its base DirectX::DeferredDeleteable) in tools/structs/layer1/wave_1/batch_014.tsv
+class DirectX::DXVolumeTexture	4 methods	direct bases: DirectX::DXBaseTexture@0x0
+  base DirectX::DXBaseTexture at 0x0: SPEC size 0x08 (its base DirectX::DeferredDeleteable) in tools/structs/layer1/wave_1/batch_014.tsv
+class DirectX::DeviceAxisBinding	2 methods	direct bases: DirectX::DeviceValueBinding@0x0
+  base DirectX::DeviceValueBinding at 0x0: SPEC size 0x08 (its base DirectX::DeviceBinding) in tools/structs/layer1/wave_1/batch_015.tsv
+class DirectX::DeviceSwitchBinding	2 methods	direct bases: DirectX::DeviceValueBinding@0x0
+  base DirectX::DeviceValueBinding at 0x0: SPEC size 0x08 (its base DirectX::DeviceBinding) in tools/structs/layer1/wave_1/batch_015.tsv
+class DirectX::MouseAxisBinding	4 methods	direct bases: DirectX::DeviceValueBinding@0x0
+  base DirectX::DeviceValueBinding at 0x0: SPEC size 0x08 (its base DirectX::DeviceBinding) in tools/structs/layer1/wave_1/batch_015.tsv
+class DirectX::DynamicVB	3 methods	direct bases: DirectX::StaticVB@0x0
+  base DirectX::StaticVB at 0x0: SPEC size 0x11 (its base DirectX::DeferredDeleteable) in tools/structs/layer1/wave_1/batch_014.tsv
+class sr::srConfig	5 methods	direct bases: Elemental::ElementalConfig@0x0
+  base Elemental::ElementalConfig at 0x0: SPEC size 0x7c (its base Connect::Node) in tools/structs/layer1/wave_1/batch_007.tsv
+class Elemental::Camera	23 methods	direct bases: Elemental::Group@0x0
+  base Elemental::Group at 0x0: SPEC size 0x160 (its base Elemental::Child) in tools/structs/layer1/wave_1/batch_015.tsv

@@ -1,0 +1,96 @@
+# wave 2 batch 003 (layer 1 layout). Own offsets only: base occupies 0x0..(base size-1).
+struct	Adept::GameType	0x69	Adept::Receiver	base Receiver size 0x1c (ctor calls Receiver ctor first); size is a minimum (last field 0x68)
+field	Adept::GameType	0x1c	void*	field_1c	zeroed in ctor; freed in dtor if nonzero
+field	Adept::GameType	0x20	int	field_20	zeroed in ctor; compared with 0xb in 2 methods
+field	Adept::GameType	0x24	void*	handles_24	handle array; dtor releases each entry (count at 0x28)
+field	Adept::GameType	0x28	int	count_28	count for array at 0x24; zeroed in ctor
+field	Adept::GameType	0x2c	byte	byte_2c	zeroed in ctor
+field	Adept::GameType	0x30	uint	field_30	zeroed in ctor
+field	Adept::GameType	0x34	byte	byte_34	zero-tested in 3 methods
+field	Adept::GameType	0x38	float	field_38	zeroed in ctor; converted to double at 0x50
+field	Adept::GameType	0x40	uint	field_40	set to 0xff in ctor
+field	Adept::GameType	0x44	void*	handles_44	handle array; dtor releases each entry (count at 0x48)
+field	Adept::GameType	0x48	int	count_48	count for array at 0x44; zeroed in ctor
+field	Adept::GameType	0x50	double	field_50	zeroed (8 bytes) in ctor; set from float at 0x38
+field	Adept::GameType	0x58	byte	byte_58	zeroed in ctor
+field	Adept::GameType	0x59	byte	byte_59	zeroed in ctor
+field	Adept::GameType	0x5a	byte	byte_5a	zeroed in ctor
+field	Adept::GameType	0x5b	byte	byte_5b	zeroed in ctor
+field	Adept::GameType	0x5c	byte	byte_5c	zeroed in ctor
+field	Adept::GameType	0x60	uint	field_60	set to 0x10 in ctor; compared with 0xb in a method
+field	Adept::GameType	0x64	void*	field_64	object pointer; vfunc +0x1c called in dtor
+field	Adept::GameType	0x68	byte	byte_68	zeroed in ctor
+
+struct	Adept::Team	0x64	Adept::Receiver	base Receiver size 0x1c; size is a minimum (last field 0x60)
+field	Adept::Team	0x20	uint	field_20	result of a misfiled call (std::bad_alloc::ctor_dtor) stored in ctor
+field	Adept::Team	0x24	uint	field_24	zeroed in ctor
+field	Adept::Team	0x28	int	field_28	-1 in ctor
+field	Adept::Team	0x2c	uint	field_2c	ctor parameter stored as-is; written by vf02
+field	Adept::Team	0x30	float[4]	vec_30	defaults 1.0 (global init) in ctor; 16 bytes written by vf02
+field	Adept::Team	0x40	float[4]	vec_40	defaults 1.0 in ctor; 16 bytes written by vf02
+field	Adept::Team	0x50	uint	field_50	written by vf02 (Stream_WriteU32)
+field	Adept::Team	0x54	int	field_54	zeroed in ctor
+field	Adept::Team	0x58	int	field_58	-1 in ctor
+field	Adept::Team	0x5c	void*	pairs_5c	pair array (Stream_WritePairArray); freed in dtor if nonzero, zeroed in ctor
+field	Adept::Team	0x60	int	field_60	zeroed in ctor; compared with 0xb in a method
+method	00520000	Save	vf02: writes size word, 0x2c, vec 0x30, 0x50, pairs 0x5c, vec 0x40
+
+struct	sr::srSectorMap	0x214	Adept::SectorMap	base SectorMap size 0x188; two ctors (0x188+ init by 007bf8b0); size is a minimum (last field 0x210)
+field	sr::srSectorMap	0x194	void*	field_194	pointer-sized result of a misfiled call stored in ctor (std::bad_alloc::ctor_dtor)
+field	sr::srSectorMap	0x198	int	field_198	zeroed in ctor
+field	sr::srSectorMap	0x19c	int	field_19c	-1 in ctor
+field	sr::srSectorMap	0x1a4	void*	field_1a4	pointer-sized result of a misfiled call stored in ctor
+field	sr::srSectorMap	0x1a8	int	field_1a8	zeroed in ctor
+field	sr::srSectorMap	0x1ac	int	field_1ac	-1 in ctor
+field	sr::srSectorMap	0x1b0	int	field_1b0	zeroed in ctor
+field	sr::srSectorMap	0x1b4	int	field_1b4	zeroed in ctor
+field	sr::srSectorMap	0x1c8	int	field_1c8	zeroed in ctor
+field	sr::srSectorMap	0x1cc	int	field_1cc	zeroed in ctor
+field	sr::srSectorMap	0x1e0	int	field_1e0	zeroed in ctor
+field	sr::srSectorMap	0x1e4	int	field_1e4	zeroed in ctor
+field	sr::srSectorMap	0x1f8	byte	byte_1f8	flag: zero-tested and set to 1 in 2 methods; zeroed in ctor
+field	sr::srSectorMap	0x1fc	int	field_1fc	zeroed in ctor; loop bound in 2 methods
+field	sr::srSectorMap	0x200	int	field_200	zeroed in ctor
+field	sr::srSectorMap	0x204	void*	field_204	freed in dtor if nonzero; zeroed in ctor
+field	sr::srSectorMap	0x208	int	field_208	zeroed in ctor
+field	sr::srSectorMap	0x20c	Handle	hRef_20c	handle into g_HandleTable (vfunc +0x1c released in dtor); zeroed in ctor
+field	sr::srSectorMap	0x210	int	field_210	zeroed in ctor
+
+struct	PixelStorm::PixelStormSnapshot	0x354	Adept::SectorMapSnapshot	base SectorMapSnapshot size 0x340; size is a minimum (last field 0x350)
+field	PixelStorm::PixelStormSnapshot	0x340	int	field_340	compared with 0x348 in vf01; zeroed in 2 methods
+field	PixelStorm::PixelStormSnapshot	0x344	int	count_344	ctor parameter (param_7); zeroed by dtor when positive
+field	PixelStorm::PixelStormSnapshot	0x348	int	count_348	zeroed in ctor; raised to param_7 in ctor
+field	PixelStorm::PixelStormSnapshot	0x34c	void*	array_34c	4-byte element array (count*4 bytes); freed in dtor if nonzero
+field	PixelStorm::PixelStormSnapshot	0x350	int	alloc_350	element count of the array at 0x34c; zeroed in ctor
+
+struct	sr::srAggregateShape	0x180	Adept::Shape	base Shape size 0x16b; exact size: factory allocates 0x180 then Shape ctor
+field	sr::srAggregateShape	0x170	void*	field_170	freed in dtor and vf00 if nonzero; zeroed in factory
+field	sr::srAggregateShape	0x174	int	field_174	zeroed in factory
+field	sr::srAggregateShape	0x178	void*	field_178	freed in dtor and vf00 if nonzero; zeroed in factory
+field	sr::srAggregateShape	0x17c	int	field_17c	zeroed in factory
+
+struct	Adept::EventSite	0x58	Adept::Site	base Site size 0x4c (0x48 refcounted string is inside the base); size is a minimum
+field	Adept::EventSite	0x50	byte[8]	blob_50	8-byte value read in vf01 and written in vf02 (archive)
+method	00528a40	Load	vf01: base Site load, then reads 8 bytes at 0x50 if not in the older format
+method	00528a90	Save	vf02: base Site save, then writes 8 bytes at 0x50
+
+struct	Adept::ScalarSite	0x54	Adept::Site	base Site size 0x4c; size is a minimum
+field	Adept::ScalarSite	0x50	float	value_50	clamped to [0,1] in vf0E
+method	005281c0	SetClampedValue	vf0E: stores float clamped to 0..1 into 0x50
+
+struct	sr::DialogSite	0x54	Adept::Site	base Site size 0x4c; size is a minimum
+field	sr::DialogSite	0x50	uint	field_50	4-byte value read in vf01 and written in vf02 (archive)
+method	008000a0	Load	vf01: base Site load, then reads 4 bytes at 0x50
+method	008000f0	Save	vf02: base Site save, then writes 4 bytes at 0x50
+
+struct	sr::srVoiceManager	0x20a0	Adept::VoiceManager	base VoiceManager size 0x209c; no own offsets seen (0x2014 count and 0x2018 entry area belong to the base); exact size: factory allocates 0x20a0
+
+struct	Anim::AnimHolderState	0x3c	Anim::AnimState	base AnimState size 0x20; size is a minimum (last field 0x38)
+field	Anim::AnimHolderState	0x24	void*	object_24	object created by Archive_CreateClassInstance in vf01; zeroed in ctor
+field	Anim::AnimHolderState	0x28	int	field_28	-1 in ctor; set from archive in vf01
+field	Anim::AnimHolderState	0x2d	bool	flag_2d	set to 1 in ctor; read from archive in vf01
+field	Anim::AnimHolderState	0x2e	bool	flag_2e	set to 1 in ctor; read from archive in vf01
+field	Anim::AnimHolderState	0x30	float	field_30	0.2 in ctor (0x3e4ccccd); read from archive in vf01
+field	Anim::AnimHolderState	0x34	float	field_34	-1.0 in ctor; read from archive in vf01
+field	Anim::AnimHolderState	0x38	float	field_38	-1.0 in ctor; read from archive in vf01
+method	004a71b0	Load	vf01: base AnimState load, then optional object creation and archive reads of 0x28-0x38

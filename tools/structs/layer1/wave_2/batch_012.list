@@ -1,0 +1,23 @@
+# wave 2 batch 012: 10 classes. Output: tools/structs/layer1/wave_2/batch_012.tsv
+class PCNetwork::PartyStatusRequestMessage	2 methods	direct bases: Netlib::MessengerMessage@0x0
+  base Netlib::MessengerMessage at 0x0: SPEC size 0x68 (its base Netlib::Message) in tools/structs/layer1/wave_1/batch_032.tsv
+class PCNetwork::PartyStatusResponseMessage	3 methods	direct bases: Netlib::MessengerMessage@0x0
+  base Netlib::MessengerMessage at 0x0: SPEC size 0x68 (its base Netlib::Message) in tools/structs/layer1/wave_1/batch_032.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 0068fbf0 (filed as Netlib::PortAddress::ctor_dtor); 0068fe10 (filed as Netlib::PortAddress::ctor_dtor)
+class Netlib::DyconetHiveTransactionRequestMessage	3 methods	direct bases: Netlib::PipeMessage@0x0
+  base Netlib::PipeMessage at 0x0: no spec (no methods or not done) - find its size from the ctor
+class Netlib::ReplicationMessage	1 methods	direct bases: Netlib::PipeMessage@0x0
+  base Netlib::PipeMessage at 0x0: no spec (no methods or not done) - find its size from the ctor
+class Netlib::RequestLeaveMessage	1 methods	direct bases: Netlib::PipeMessage@0x0
+  base Netlib::PipeMessage at 0x0: no spec (no methods or not done) - find its size from the ctor
+class Netlib::SetVoiceDestinationsMessage	9 methods	direct bases: Netlib::PipeMessage@0x0
+  base Netlib::PipeMessage at 0x0: no spec (no methods or not done) - find its size from the ctor
+  HIDDEN ctor/dtor of this class under another name (read these too): 00640120 (filed as Netlib::DyconetConnectionIndex::ctor_dtor)
+class Netlib::StartReplicationRequestMessage	1 methods	direct bases: Netlib::PipeMessage@0x0
+  base Netlib::PipeMessage at 0x0: no spec (no methods or not done) - find its size from the ctor
+class Netlib::StartReplicationResponseMessage	1 methods	direct bases: Netlib::PipeMessage@0x0
+  base Netlib::PipeMessage at 0x0: no spec (no methods or not done) - find its size from the ctor
+class Netlib::StopReplicationRequestMessage	1 methods	direct bases: Netlib::PipeMessage@0x0
+  base Netlib::PipeMessage at 0x0: no spec (no methods or not done) - find its size from the ctor
+class Netlib::StopReplicationResponseMessage	1 methods	direct bases: Netlib::PipeMessage@0x0
+  base Netlib::PipeMessage at 0x0: no spec (no methods or not done) - find its size from the ctor

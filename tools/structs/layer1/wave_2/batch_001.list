@@ -1,0 +1,22 @@
+# wave 2 batch 001: 10 classes. Output: tools/structs/layer1/wave_2/batch_001.tsv
+class sr::ShellData	5 methods	direct bases: Adept::AdeptShellData@0x0
+  base Adept::AdeptShellData at 0x0: SPEC size 0x40 (its base IO::Cachable) in tools/structs/layer1/wave_1/batch_021.tsv
+class gaia::gaiaCinema	12 methods	direct bases: Adept::Cinema@0x0
+  base Adept::Cinema at 0x0: SPEC size 0x2a (its base Connect::Node) in tools/structs/layer1/wave_1/batch_004.tsv
+class Adept::EntityModel	7 methods	direct bases: Adept::ComponentModel@0x0
+  base Adept::ComponentModel at 0x0: SPEC size 0x41 (its base IO::Cachable) in tools/structs/layer1/wave_1/batch_021.tsv
+class sr::ComponentModel	6 methods	direct bases: Adept::ComponentModel@0x0
+  base Adept::ComponentModel at 0x0: SPEC size 0x41 (its base IO::Cachable) in tools/structs/layer1/wave_1/batch_021.tsv
+class sr::SimpleMeshModel	7 methods	direct bases: Adept::ComponentModel@0x0
+  base Adept::ComponentModel at 0x0: SPEC size 0x41 (its base IO::Cachable) in tools/structs/layer1/wave_1/batch_021.tsv
+class sr::srDecalManager	6 methods	direct bases: Adept::DecalManager@0x0
+  base Adept::DecalManager at 0x0: SPEC size 0x144 (its base Elemental::Element) in tools/structs/layer1/wave_1/batch_016.tsv
+class gaia::Difficulty	7 methods	direct bases: Adept::Difficulty@0x0
+  base Adept::Difficulty at 0x0: SPEC size 0x10 (its base Connect::Node) in tools/structs/layer1/wave_1/batch_005.tsv
+class Adept::RootJointElement	13 methods	direct bases: Adept::JointElement@0x0
+  base Adept::JointElement at 0x0: SPEC size 0x1f0 (its base Adept::SourceElement) in tools/structs/layer1/wave_1/batch_003.tsv
+class gaia::gaiaMission	10 methods	direct bases: Adept::Mission@0x0
+  base Adept::Mission at 0x0: SPEC size 0x6c (its base Connect::Node) in tools/structs/layer1/wave_1/batch_005.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 0058eed0 (filed as gaia::CSoundArea::ctor_dtor)
+class PixelStorm::OrderFormEffect	12 methods	direct bases: Adept::OrderFormWithPlacement@0x0
+  base Adept::OrderFormWithPlacement at 0x0: SPEC size 0x54 (its base Adept::OrderForm) in tools/structs/layer1/wave_1/batch_002.tsv

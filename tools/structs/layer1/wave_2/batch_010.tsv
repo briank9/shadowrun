@@ -1,0 +1,92 @@
+# wave 2 batch 010 (layer 1). Bases at offset 0x0. Own fields only (offsets >= base size).
+# Hidden ctors (misfiled as NetworkAddress/UserIdentifier/KeyPair ctor_dtor) are the evidence for the transaction classes.
+struct	PCNetwork::GameClient	0x15fc	Netlib::DyconetClient	no own fields; methods and ctor 0069e2a0 use 0xb28-0xbb4 which lie inside the DyconetClient base range (0x0-0x15fb), so not listed; check DyconetClient spec
+struct	PCNetwork::PartyClient	0x15fc	Netlib::DyconetClient	no own fields; methods and ctor 006a0d80 use 0xb28/0xb2c which lie inside the DyconetClient base range, so not listed; check DyconetClient spec
+struct	Netlib::DyconetClientTransaction	0x144	Netlib::DyconetHiveTransaction	size is a minimum (last field 0x140); fields from hidden ctor 006405e0 (misfiled NetworkAddress::ctor_dtor)
+field	Netlib::DyconetClientTransaction	0x118	uint	field_118	0x80000000 (unset sentinel) in ctor 006405e0
+field	Netlib::DyconetClientTransaction	0x120	uint	field_120	zeroed in ctor 006405e0; written in a method
+field	Netlib::DyconetClientTransaction	0x124	uint	field_124	0x80000000 (unset sentinel) in ctor 006405e0; written in a method
+field	Netlib::DyconetClientTransaction	0x130	uint	field_130	zeroed in ctor 006405e0
+field	Netlib::DyconetClientTransaction	0x134	uint	field_134	0x80000000 (unset sentinel) in ctor 006405e0
+field	Netlib::DyconetClientTransaction	0x138	uint	field_138	zeroed in ctor 006405e0
+field	Netlib::DyconetClientTransaction	0x13c	uint	field_13c	0x80000000 (unset sentinel) in ctor 006405e0
+field	Netlib::DyconetClientTransaction	0x140	uint	field_140	3 in ctor 006405e0
+struct	Netlib::DyconetConnectionTransaction	0x27c	Netlib::DyconetHiveTransaction	size is a minimum (last field 0x278); fields from hidden ctor 006407e0 (misfiled NetworkAddress::ctor_dtor); the ctor also stores several embedded vftables, listed as void*
+field	Netlib::DyconetConnectionTransaction	0x128	uint	field_128	zeroed in ctor 006407e0
+field	Netlib::DyconetConnectionTransaction	0x12c	uint	field_12c	0x80000000 (unset sentinel) in ctor 006407e0
+field	Netlib::DyconetConnectionTransaction	0x130	void*	vftable_130	DyconetConnectionIndex vftable stored in ctor (embedded object)
+field	Netlib::DyconetConnectionTransaction	0x134	byte	field_134	zeroed in ctor
+field	Netlib::DyconetConnectionTransaction	0x174	uint	field_174	0x80000000 (unset sentinel) in ctor
+field	Netlib::DyconetConnectionTransaction	0x178	void*	vftable_178	NetworkTrunkPortAddress vftable stored in ctor (embedded object)
+field	Netlib::DyconetConnectionTransaction	0x17c	byte	field_17c	zeroed in ctor
+field	Netlib::DyconetConnectionTransaction	0x1bc	void*	vftable_1bc	vftable of an unnamed embedded class stored in ctor
+field	Netlib::DyconetConnectionTransaction	0x1c0	byte	field_1c0	zeroed in ctor
+field	Netlib::DyconetConnectionTransaction	0x200	byte	field_200	1 in ctor
+field	Netlib::DyconetConnectionTransaction	0x228	uint	field_228	4 in ctor
+field	Netlib::DyconetConnectionTransaction	0x22c	uint	field_22c	0x80000000 (unset sentinel) in ctor
+field	Netlib::DyconetConnectionTransaction	0x230	uint	field_230	3 in ctor
+field	Netlib::DyconetConnectionTransaction	0x234	void*	vftable_234	DyconetConnectionIndex vftable stored in ctor (embedded object)
+field	Netlib::DyconetConnectionTransaction	0x238	byte	field_238	zeroed in ctor
+field	Netlib::DyconetConnectionTransaction	0x278	uint	field_278	0x80000000 (unset sentinel) in ctor; last field, size is a minimum
+struct	Netlib::UserTransaction	0x200	Netlib::DyconetHiveTransaction	size is a minimum (last field 0x1fc); fields from hidden ctor 004d4bd0 (misfiled UserIdentifier::ctor_dtor)
+field	Netlib::UserTransaction	0x120	uint	field_120	zeroed in ctor 004d4bd0
+field	Netlib::UserTransaction	0x124	uint	field_124	0x80000000 (unset sentinel) in ctor
+field	Netlib::UserTransaction	0x128	void*	vftable_128	UserIndex vftable stored in ctor (embedded object)
+field	Netlib::UserTransaction	0x12c	byte	field_12c	zeroed in ctor
+field	Netlib::UserTransaction	0x16c	uint	field_16c	0x80000000 (unset sentinel) in ctor
+field	Netlib::UserTransaction	0x170	void*	vftable_170	DyconetConnectionIndex vftable stored in ctor (embedded object)
+field	Netlib::UserTransaction	0x174	byte	field_174	zeroed in ctor
+field	Netlib::UserTransaction	0x1b4	uint	field_1b4	0x80000000 (unset sentinel) in ctor
+field	Netlib::UserTransaction	0x1b8	uint	field_1b8	4 in ctor
+field	Netlib::UserTransaction	0x1bc	byte[0x40]	field_1bc	zeroed by memset in ctor
+field	Netlib::UserTransaction	0x1fc	uint	field_1fc	0x80000000 (unset sentinel) in ctor; last field
+struct	PCNetwork::GameClientTransaction	0x12c	Netlib::DyconetHiveTransaction	size is a minimum (last field 0x128); fields from hidden ctor 0067cce0 (misfiled NetworkAddress::ctor_dtor)
+field	PCNetwork::GameClientTransaction	0x118	uint	field_118	0x80000000 (unset sentinel) in ctor 0067cce0
+field	PCNetwork::GameClientTransaction	0x124	uint	field_124	7 in ctor 0067cce0
+field	PCNetwork::GameClientTransaction	0x128	uint	field_128	10 in ctor 0067cce0
+struct	PCNetwork::GameStateTransaction	0x180	Netlib::DyconetHiveTransaction	size is a minimum (last field 0x17c); no hidden ctor; fields from methods (read/write pairs 0x140/0x144 and 0x170-0x17c)
+field	PCNetwork::GameStateTransaction	0x140	uint	field_140	read and written in a method (uStack pair with 0x144)
+field	PCNetwork::GameStateTransaction	0x144	uint	field_144	read and written in a method (uStack pair with 0x140)
+field	PCNetwork::GameStateTransaction	0x170	uint	field_170	read and written in a method (uStack pair with 0x174)
+field	PCNetwork::GameStateTransaction	0x174	uint	field_174	read and written in a method (uStack pair with 0x170)
+field	PCNetwork::GameStateTransaction	0x178	uint	field_178	read and written in a method (uStack pair with 0x17c)
+field	PCNetwork::GameStateTransaction	0x17c	uint	field_17c	read and written in a method (uStack pair with 0x178)
+struct	PCNetwork::GameUserTransaction	0x2f0	Netlib::DyconetHiveTransaction	size is a minimum (last field 0x2ec); fields from hidden ctor 0067cb80 (misfiled UserIdentifier::ctor_dtor); embedded vftables listed as void*
+field	PCNetwork::GameUserTransaction	0x120	uint	field_120	zeroed in ctor 0067cb80
+field	PCNetwork::GameUserTransaction	0x124	uint	field_124	0x80000000 (unset sentinel) in ctor
+field	PCNetwork::GameUserTransaction	0x128	void*	vftable_128	UserIndex vftable stored in ctor (embedded object)
+field	PCNetwork::GameUserTransaction	0x12c	byte	field_12c	zeroed in ctor
+field	PCNetwork::GameUserTransaction	0x16c	uint	field_16c	0x80000000 (unset sentinel) in ctor
+field	PCNetwork::GameUserTransaction	0x170	void*	vftable_170	DyconetConnectionIndex vftable stored in ctor (embedded object)
+field	PCNetwork::GameUserTransaction	0x174	byte	field_174	zeroed in ctor
+field	PCNetwork::GameUserTransaction	0x1b4	uint	field_1b4	0x80000000 (unset sentinel) in ctor
+field	PCNetwork::GameUserTransaction	0x1b8	uint	field_1b8	4 in ctor
+field	PCNetwork::GameUserTransaction	0x1bc	byte[0x40]	field_1bc	zeroed by memset in ctor
+field	PCNetwork::GameUserTransaction	0x1fc	uint	field_1fc	0x80000000 (unset sentinel) in ctor
+field	PCNetwork::GameUserTransaction	0x204	uint	field_204	zeroed in ctor
+field	PCNetwork::GameUserTransaction	0x208	uint	field_208	zeroed in ctor
+field	PCNetwork::GameUserTransaction	0x20c	void*	vftable_20c	TeamIdentifier vftable stored in ctor (embedded object)
+field	PCNetwork::GameUserTransaction	0x210	byte	field_210	zeroed in ctor
+field	PCNetwork::GameUserTransaction	0x250	uint	field_250	0x80000000 (unset sentinel) in ctor
+field	PCNetwork::GameUserTransaction	0x254	void*	vftable_254	RaceIdentifier vftable stored in ctor (embedded object)
+field	PCNetwork::GameUserTransaction	0x258	byte	field_258	zeroed in ctor (this[600])
+field	PCNetwork::GameUserTransaction	0x298	uint	field_298	0x80000000 (unset sentinel) in ctor
+field	PCNetwork::GameUserTransaction	0x2a0	void*	vftable_2a0	DyconetConnectionIdentifier vftable stored in ctor (embedded object)
+field	PCNetwork::GameUserTransaction	0x2a4	byte	field_2a4	zeroed in ctor
+field	PCNetwork::GameUserTransaction	0x2e8	uint	field_2e8	zeroed in ctor
+field	PCNetwork::GameUserTransaction	0x2ec	uint	field_2ec	0x80000000 (unset sentinel) in ctor; last field
+struct	PCNetwork::PartyClientTransaction	0x11c	Netlib::DyconetHiveTransaction	size is a minimum (last field 0x118); fields from hidden ctor 0067cf80 (misfiled NetworkAddress::ctor_dtor)
+field	PCNetwork::PartyClientTransaction	0x118	uint	field_118	0x80000000 (unset sentinel) in ctor 0067cf80
+struct	PCNetwork::PartyStateTransaction	0x370	Netlib::DyconetHiveTransaction	size is a minimum (last field 0x36c); fields from hidden ctor 0067ce20 (misfiled Netlib::KeyPair::ctor_dtor); that ctor also calls UserIdentifier::ctor_dtor on this+0xd8 (inside base range, not split out)
+field	PCNetwork::PartyStateTransaction	0x250	uint	field_250	5 in ctor 0067ce20
+field	PCNetwork::PartyStateTransaction	0x254	void*	vftable_254	vftable stored in ctor (embedded object)
+field	PCNetwork::PartyStateTransaction	0x298	byte	field_298	1 in ctor
+field	PCNetwork::PartyStateTransaction	0x2a2	byte	field_2a2	1 in ctor
+field	PCNetwork::PartyStateTransaction	0x2b4	void*	vftable_2b4	NetworkTrunkPortAddress vftable stored in ctor (embedded object)
+field	PCNetwork::PartyStateTransaction	0x2b8	byte	field_2b8	zeroed in ctor
+field	PCNetwork::PartyStateTransaction	0x2f8	void*	vftable_2f8	NetworkAddress vftable stored in ctor (embedded object)
+field	PCNetwork::PartyStateTransaction	0x2fc	byte	field_2fc	zeroed in ctor
+field	PCNetwork::PartyStateTransaction	0x33c	byte	field_33c	1 in ctor
+field	PCNetwork::PartyStateTransaction	0x364	uint	field_364	4 in ctor
+field	PCNetwork::PartyStateTransaction	0x368	uint	field_368	0x80000000 (unset sentinel) in ctor
+field	PCNetwork::PartyStateTransaction	0x36c	uint	field_36c	3 in ctor; last field

@@ -1,0 +1,222 @@
+# wave 2 batch 017: 10 HUD classes, all direct base sr::HUDElement at 0x0 (SPEC size 0xac). Only offsets >= 0xac listed.
+struct	sr::HUDHologram	0x114	sr::HUDElement	size is a minimum (last field 0x110); two vectors at 0xf8 and 0x108
+field	sr::HUDHologram	0x0c0	float	field_c0	read in method, position math
+field	sr::HUDHologram	0x0c4	float	field_c4	read in method, position math
+field	sr::HUDHologram	0x0d0	float	field_d0	read in method, position math
+field	sr::HUDHologram	0x0d4	float	field_d4	read in method, position math
+field	sr::HUDHologram	0x0f8	void*	vec_f8_begin	vector begin, count = (end-begin)>>2, zeroed in ctor
+field	sr::HUDHologram	0x0fc	void*	vec_fc_end	vector end
+field	sr::HUDHologram	0x100	void*	vec_100_cap	vector capacity, zeroed in ctor
+field	sr::HUDHologram	0x108	void*	vec_108_begin	vector begin, zeroed in ctor
+field	sr::HUDHologram	0x10c	void*	vec_10c_end	vector end
+field	sr::HUDHologram	0x110	void*	vec_110_cap	vector capacity, zeroed in ctor
+struct	sr::HUDNavPoint	0x13c	sr::HUDElement	size is a minimum (last field 0x138)
+field	sr::HUDNavPoint	0x0b4	void*	vec_b4_begin	vector begin, zeroed in ctor
+field	sr::HUDNavPoint	0x0b8	void*	vec_b8_end	vector end
+field	sr::HUDNavPoint	0x0bc	void*	vec_bc_cap	vector capacity, zeroed in ctor
+field	sr::HUDNavPoint	0x0c4	void*	vec_c4_begin	vector begin, zeroed in ctor
+field	sr::HUDNavPoint	0x0c8	void*	vec_c8_end	vector end, zeroed in ctor
+field	sr::HUDNavPoint	0x0cc	void*	vec_cc_cap	vector capacity, zeroed in ctor
+field	sr::HUDNavPoint	0x0d0	int	field_d0	1 in ctor
+field	sr::HUDNavPoint	0x0d4	void*	field_d4	object with vfunc +0x1c called in dtor
+field	sr::HUDNavPoint	0x0e0	float[4]	color_e0	copied from DAT_019420d0.. in ctor (default 1,0,0,1)
+field	sr::HUDNavPoint	0x0f0	uint	field_f0	zeroed in ctor
+field	sr::HUDNavPoint	0x0f4	void*	field_f4	object with vfunc +0x1c, released in dtor
+field	sr::HUDNavPoint	0x0f8	void*	field_f8	object with vfunc +0x1c, released in dtor
+field	sr::HUDNavPoint	0x0fc	void*	field_fc	object with vfunc +0x1c, released in dtor
+field	sr::HUDNavPoint	0x100	float[4]	field_100	copied from DAT_019420d0.. in ctor
+field	sr::HUDNavPoint	0x110	float[4]	field_110	copied from DAT_0195a150.. in ctor
+field	sr::HUDNavPoint	0x120	float[4]	field_120	copied from DAT_01279af0.. in ctor
+field	sr::HUDNavPoint	0x130	float	field_130	0.5f in ctor
+field	sr::HUDNavPoint	0x134	float	field_134	2.0f in ctor
+field	sr::HUDNavPoint	0x138	float	field_138	250.0f in ctor
+struct	sr::HUDPause	0x0dc	sr::HUDElement	size is a minimum (last field 0x0d8); base-range uses at 0x24/0x28 belong to HUDElement
+field	sr::HUDPause	0x0b0	uint	field_b0	returned by a getter
+field	sr::HUDPause	0x0c8	void*	vec_c8_begin	vector begin, zeroed in ctor, count = (end-begin)>>2
+field	sr::HUDPause	0x0cc	void*	vec_cc_end	vector end, zeroed in ctor
+field	sr::HUDPause	0x0d0	void*	vec_d0_cap	vector capacity, zeroed in ctor
+field	sr::HUDPause	0x0d4	int	field_d4	zeroed in ctor
+field	sr::HUDPause	0x0d8	int	field_d8	zeroed in ctor
+struct	sr::HUDResurrection	0x149	sr::HUDElement	size is a minimum (last field 0x148)
+field	sr::HUDResurrection	0x0b0	float[4]	field_b0	read in method (rect-like pairs)
+field	sr::HUDResurrection	0x0d0	float[4]	field_d0	copied in method
+field	sr::HUDResurrection	0x0e0	float[4]	field_e0	copied in method
+field	sr::HUDResurrection	0x0f0	float[4]	field_f0	from DAT_019420d0.. in method
+field	sr::HUDResurrection	0x100	float	field_100	compared with 0 in method
+field	sr::HUDResurrection	0x104	float	field_104	compared in method
+field	sr::HUDResurrection	0x10c	void*	vec_10c_begin	vector begin, zeroed in ctor
+field	sr::HUDResurrection	0x110	void*	vec_110_end	vector end
+field	sr::HUDResurrection	0x114	void*	vec_114_cap	vector capacity, zeroed in ctor
+field	sr::HUDResurrection	0x11c	void*	vec_11c_begin	vector begin, zeroed in ctor
+field	sr::HUDResurrection	0x120	void*	vec_120_end	vector end, zeroed in ctor
+field	sr::HUDResurrection	0x124	void*	vec_124_cap	vector capacity, zeroed in ctor
+field	sr::HUDResurrection	0x12c	void*	vec_12c_begin	vector begin, zeroed in ctor
+field	sr::HUDResurrection	0x130	void*	vec_130_end	vector end, zeroed in ctor
+field	sr::HUDResurrection	0x134	void*	vec_134_cap	vector capacity, zeroed in ctor
+field	sr::HUDResurrection	0x138	uint	field_138	zeroed in ctor
+field	sr::HUDResurrection	0x140	double	field_140	zeroed, compared with 0.0 in method
+field	sr::HUDResurrection	0x148	bool	flag_148	toggled in method
+struct	sr::HUDReticle	0x23c	sr::HUDElement	size is a minimum (last field 0x238)
+field	sr::HUDReticle	0x0b0	float[4]	field_b0	color, copied from DAT_0195a190.. in ctor
+field	sr::HUDReticle	0x0c0	float[4]	field_c0	vector read in methods
+field	sr::HUDReticle	0x0d0	float[4]	field_d0	vector read in methods
+field	sr::HUDReticle	0x0e0	float	field_e0	read in method (geometry)
+field	sr::HUDReticle	0x0e4	float	field_e4	read in method (geometry)
+field	sr::HUDReticle	0x0e8	float	field_e8	DAT_01279a7c in ctor
+field	sr::HUDReticle	0x0ec	float	field_ec	read in method
+field	sr::HUDReticle	0x0f0	int	field_f0	10 in ctor, passed to Get_IndexedEntryAddr
+field	sr::HUDReticle	0x0f4	uint	field_f4	zeroed in ctor
+field	sr::HUDReticle	0x0f8	float	field_f8	0.25f in ctor
+field	sr::HUDReticle	0x0fc	float	field_fc	0.5f in ctor
+field	sr::HUDReticle	0x100	uint	field_100	zeroed/set in methods
+field	sr::HUDReticle	0x10c	uint	field_10c	set in methods
+field	sr::HUDReticle	0x110	uint	field_110	set in methods
+field	sr::HUDReticle	0x118	int	field_118	compared with DAT_01277b08
+field	sr::HUDReticle	0x11c	int	field_11c	compared with DAT_01277b0c
+field	sr::HUDReticle	0x120	double	field_120	time base, copied from DAT_0126deec+0x30
+field	sr::HUDReticle	0x128	bool	flag_128	toggled in method
+field	sr::HUDReticle	0x129	bool	flag_129	set in methods
+field	sr::HUDReticle	0x130	uint	field_130	zeroed in method
+field	sr::HUDReticle	0x134	uint	field_134	zeroed in method
+field	sr::HUDReticle	0x13c	uint	field_13c	zeroed in method
+field	sr::HUDReticle	0x140	uint	field_140	zeroed in method
+field	sr::HUDReticle	0x144	uint	field_144	zeroed in method
+field	sr::HUDReticle	0x148	uint	field_148	zeroed in method
+field	sr::HUDReticle	0x14c	uint	field_14c	zeroed in method
+field	sr::HUDReticle	0x150	uint	field_150	zeroed in method
+field	sr::HUDReticle	0x160	float[4]	field_160	from DAT_0195a150.. in method
+field	sr::HUDReticle	0x170	float[4]	field_170	5.0f, 4.0f, 2.0f, 20.0f in method
+field	sr::HUDReticle	0x180	float	field_180	50.0f in method
+field	sr::HUDReticle	0x184	float	field_184	75.0f in method
+field	sr::HUDReticle	0x190	float[4]	field_190	from DAT_0195a150.. in method
+field	sr::HUDReticle	0x1a0	float	field_1a0	150.0f in method
+field	sr::HUDReticle	0x1a4	float	field_1a4	150.0f in method
+field	sr::HUDReticle	0x1b0	float[4]	field_1b0	from DAT_0195a150.. in method
+field	sr::HUDReticle	0x1c0	float[4]	field_1c0	32.0f, 128.0f, 6.0f, 3.0f in method
+field	sr::HUDReticle	0x1d0	float[3]	field_1d0	35.0f, 60.0f, 1.0f in method
+field	sr::HUDReticle	0x1e0	float[4]	field_1e0	from DAT_019420d0.. in method
+field	sr::HUDReticle	0x1f0	float[4]	field_1f0	from DAT_019420d0.. in method
+field	sr::HUDReticle	0x200	float[4]	field_200	from DAT_019420d0.., last 0.3f
+field	sr::HUDReticle	0x210	float[4]	field_210	from DAT_019420d0.. in method
+field	sr::HUDReticle	0x220	uint	audio_event_220	zeroed, passed to Audio_PostPlayEventName
+field	sr::HUDReticle	0x224	uint	audio_event_224	zeroed, passed to Audio_PostPlayEventName
+field	sr::HUDReticle	0x228	int	field_228	set to 2 in method
+field	sr::HUDReticle	0x22c	float	field_22c	read in method
+field	sr::HUDReticle	0x230	double	field_230	time base, compared with 0.0
+field	sr::HUDReticle	0x238	uint	field_238	zeroed, compared via Ustr_Compare
+struct	sr::HUDSinglePlayer	0x130	sr::HUDElement	size is a minimum (last field 0x12c)
+field	sr::HUDSinglePlayer	0x0b0	void*	field_b0	refcounted buffer (count at -4), zeroed in ctor, released in dtor
+field	sr::HUDSinglePlayer	0x0b8	int	field_b8	zeroed in ctor
+field	sr::HUDSinglePlayer	0x0bc	int	field_bc	zeroed in ctor
+field	sr::HUDSinglePlayer	0x0c0	int	field_c0	zeroed in ctor
+field	sr::HUDSinglePlayer	0x0c4	int	field_c4	zeroed in ctor
+field	sr::HUDSinglePlayer	0x0d4	float	field_d4	passed to Wrap_Fwd_0078bb50 in method
+field	sr::HUDSinglePlayer	0x0d8	float	field_d8	passed to Wrap_Fwd_0078bb50 in method
+field	sr::HUDSinglePlayer	0x0f0	void*	field_f0	object passed to Motion_GetScaledVelocity
+field	sr::HUDSinglePlayer	0x0f8	double	field_f8	time base in method
+field	sr::HUDSinglePlayer	0x100	double	field_100	duration, compared with 0.0
+field	sr::HUDSinglePlayer	0x110	float[4]	field_110	2x2 matrix, read in method
+field	sr::HUDSinglePlayer	0x120	float[4]	field_120	2x2 matrix, read in method
+struct	sr::HUDSitAware	0x1d4	sr::HUDElement	size is a minimum (last field 0x1d0)
+field	sr::HUDSitAware	0x0b0	int	field_b0	compared with 0 and 1 in methods
+field	sr::HUDSitAware	0x0b4	uint	field_b4	zeroed in ctor
+field	sr::HUDSitAware	0x0b8	uint	field_b8	zeroed in ctor
+field	sr::HUDSitAware	0x0c0	float[2]	field_c0	from DAT_0195a1c8/cc in ctor
+field	sr::HUDSitAware	0x0c8	float[2]	field_c8	from DAT_0195a1c8/cc in ctor
+field	sr::HUDSitAware	0x0d0	float[2]	field_d0	from DAT_0195a1c8/cc in ctor
+field	sr::HUDSitAware	0x0d8	float[2]	field_d8	from DAT_0195a1c8/cc in ctor
+field	sr::HUDSitAware	0x0e0	float[4]	field_e0	from DAT_01279300.. in ctor
+field	sr::HUDSitAware	0x0f0	float	field_f0	DAT_01279a7c in ctor
+field	sr::HUDSitAware	0x0f4	float	field_f4	60.0f subtracted in method
+field	sr::HUDSitAware	0x0f8	uint	field_f8	zeroed in ctor
+field	sr::HUDSitAware	0x0fc	uint	field_fc	zeroed in ctor
+field	sr::HUDSitAware	0x100	uint	field_100	zeroed in ctor
+field	sr::HUDSitAware	0x104	uint	field_104	zeroed in method
+field	sr::HUDSitAware	0x108	float	field_108	DAT_01279a7c in ctor
+field	sr::HUDSitAware	0x10c	float	field_10c	10.0f subtracted in method
+field	sr::HUDSitAware	0x110	uint	field_110	zeroed in ctor
+field	sr::HUDSitAware	0x114	uint	field_114	zeroed in ctor
+field	sr::HUDSitAware	0x118	uint	field_118	zeroed in ctor
+field	sr::HUDSitAware	0x11c	uint	field_11c	zeroed in method
+field	sr::HUDSitAware	0x120	float[4]	field_120	from DAT_01279300.. in ctor
+field	sr::HUDSitAware	0x130	float[4]	field_130	from DAT_01279300.. in ctor
+field	sr::HUDSitAware	0x140	float	field_140	DAT_01279a7c in ctor
+field	sr::HUDSitAware	0x144	float	field_144	10.0f subtracted in method
+field	sr::HUDSitAware	0x148	uint	field_148	zeroed in ctor
+field	sr::HUDSitAware	0x14c	uint	field_14c	zeroed in ctor
+field	sr::HUDSitAware	0x150	uint	field_150	zeroed in ctor
+field	sr::HUDSitAware	0x154	uint	field_154	zeroed in method
+field	sr::HUDSitAware	0x158	float	field_158	DAT_01279a7c in ctor
+field	sr::HUDSitAware	0x15c	float	field_15c	25.0f added in method
+field	sr::HUDSitAware	0x160	uint	field_160	zeroed in ctor
+field	sr::HUDSitAware	0x164	uint	field_164	zeroed in ctor
+field	sr::HUDSitAware	0x168	uint	field_168	zeroed in ctor
+field	sr::HUDSitAware	0x16c	uint	field_16c	zeroed in method
+field	sr::HUDSitAware	0x170	float[4]	field_170	from DAT_01279300.. in method
+field	sr::HUDSitAware	0x180	float[4]	field_180	from DAT_01942c40.. in ctor
+field	sr::HUDSitAware	0x190	float[4]	field_190	from DAT_01942c40.. in ctor
+field	sr::HUDSitAware	0x1a0	float[4]	field_1a0	from DAT_01942c40.. in ctor
+field	sr::HUDSitAware	0x1b0	float[4]	field_1b0	from DAT_01942c40.. in ctor
+field	sr::HUDSitAware	0x1c0	void*	field_1c0	object with vfunc +0x1c, released in dtor
+field	sr::HUDSitAware	0x1c4	void*	field_1c4	object with vfunc +0x1c, released in dtor
+field	sr::HUDSitAware	0x1c8	void*	field_1c8	object with vfunc +0x1c, released in dtor
+field	sr::HUDSitAware	0x1cc	void*	field_1cc	object with vfunc +0x1c, released in dtor
+field	sr::HUDSitAware	0x1d0	void*	field_1d0	object with vfunc +0x1c, released in dtor
+struct	sr::HUDTextContainer	0x0f4	sr::HUDElement	size is a minimum (last field 0x0f0); ctor not found in function index (only dtor 0x9081c0), layout from methods
+field	sr::HUDTextContainer	0x0b0	int	field_b0	state, compared with 2 and 3
+field	sr::HUDTextContainer	0x0b4	uint	field_b4	read in method
+field	sr::HUDTextContainer	0x0bc	int	field_bc	loop count for records at 0xd4
+field	sr::HUDTextContainer	0x0c4	float	field_c4	read in method
+field	sr::HUDTextContainer	0x0c8	double	field_c8	time base, stored in method
+field	sr::HUDTextContainer	0x0d0	void*	field_d0	RefPtr array begin, assigned in method
+field	sr::HUDTextContainer	0x0d4	void*	field_d4	record array (0x50 bytes per record), dtor uses 0x50 stride
+field	sr::HUDTextContainer	0x0f0	float	field_f0	stored in method
+struct	sr::HUDVision	0x190	sr::HUDElement	size is a minimum (last field 0x188)
+field	sr::HUDVision	0x0b0	float[4]	field_b0	vertex-style vec4, read in method
+field	sr::HUDVision	0x0c0	float[4]	field_c0	vertex-style vec4, read in method
+field	sr::HUDVision	0x0d0	float[4]	field_d0	vertex-style vec4, read in method
+field	sr::HUDVision	0x0e0	float[4]	field_e0	vertex-style vec4, read in method
+field	sr::HUDVision	0x0f0	float[4]	field_f0	vertex-style vec4, read in method
+field	sr::HUDVision	0x100	float[4]	field_100	vertex-style vec4, read in method
+field	sr::HUDVision	0x110	float[4]	field_110	vertex-style vec4, read in method
+field	sr::HUDVision	0x120	float[4]	field_120	read in method
+field	sr::HUDVision	0x130	float[4]	field_130	0x134 = 5.0f, 0x138 = -3.0f in method
+field	sr::HUDVision	0x140	float	field_140	DAT_01279a80 in method
+field	sr::HUDVision	0x14c	float	field_14c	5.0f in method
+field	sr::HUDVision	0x154	void*	vec_154_begin	vector begin, zeroed in ctor
+field	sr::HUDVision	0x158	void*	vec_158_end	vector end
+field	sr::HUDVision	0x15c	void*	vec_15c_cap	vector capacity, zeroed in ctor
+field	sr::HUDVision	0x164	void*	vec_164_begin	vector begin, zeroed in ctor
+field	sr::HUDVision	0x168	void*	vec_168_end	vector end
+field	sr::HUDVision	0x16c	void*	vec_16c_cap	vector capacity, zeroed in ctor
+field	sr::HUDVision	0x174	void*	vec_174_begin	vector begin, zeroed in ctor
+field	sr::HUDVision	0x178	void*	vec_178_end	vector end
+field	sr::HUDVision	0x17c	void*	vec_17c_cap	vector capacity, zeroed in ctor
+field	sr::HUDVision	0x180	int	field_180	4 in ctor, state
+field	sr::HUDVision	0x184	float	field_184	zeroed in ctor, read in method
+field	sr::HUDVision	0x188	double	field_188	time base, compared with 0.0
+struct	sr::HUDWeapon	0x174	sr::HUDElement	size is a minimum (last field 0x170); 4 std::list heads at 0x128/0x13c/0x150/0x164 are built in ctor by the misfiled std::bad_alloc::ctor_dtor calls
+field	sr::HUDWeapon	0x0b0	float[4]	field_b0	read in method
+field	sr::HUDWeapon	0x0c0	float	field_c0	read in method
+field	sr::HUDWeapon	0x0c4	float	field_c4	read in method
+field	sr::HUDWeapon	0x0c8	float	field_c8	read in method
+field	sr::HUDWeapon	0x0d0	double	field_d0	read in method
+field	sr::HUDWeapon	0x0e0	float[12]	field_e0	12 floats copied in methods
+field	sr::HUDWeapon	0x110	float	field_110	read in method
+field	sr::HUDWeapon	0x118	uint	field_118	zeroed in ctor
+field	sr::HUDWeapon	0x11c	uint	field_11c	zeroed in ctor
+field	sr::HUDWeapon	0x120	uint	field_120	zeroed in ctor
+field	sr::HUDWeapon	0x128	void*	list_128	std::list head (MSVC sentinel node, allocated in ctor)
+field	sr::HUDWeapon	0x12c	float	field_12c	read in method
+field	sr::HUDWeapon	0x130	float	field_130	zeroed in ctor
+field	sr::HUDWeapon	0x134	float	field_134	zeroed in ctor
+field	sr::HUDWeapon	0x13c	void*	list_13c	std::list head (allocated in ctor)
+field	sr::HUDWeapon	0x140	float[3]	field_140	zeroed in ctor
+field	sr::HUDWeapon	0x150	void*	list_150	std::list head (allocated in ctor)
+field	sr::HUDWeapon	0x154	uint	field_154	zeroed in ctor
+field	sr::HUDWeapon	0x158	uint	field_158	zeroed in ctor
+field	sr::HUDWeapon	0x15c	uint	field_15c	zeroed in ctor
+field	sr::HUDWeapon	0x164	void*	list_164	std::list head (allocated in ctor)
+field	sr::HUDWeapon	0x168	uint	field_168	read in method
+field	sr::HUDWeapon	0x16c	uint	field_16c	read in method
+field	sr::HUDWeapon	0x170	uint	field_170	read in method

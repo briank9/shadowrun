@@ -1,0 +1,9 @@
+# wave 2 batch 019: 4 classes. Output: tools/structs/layer1/wave_2/batch_019.tsv
+class sr::ThreatObeyCommand	6 methods	direct bases: sr::ObeyCommand@0x0
+  base sr::ObeyCommand at 0x0: SPEC size 0x1c (its base Connect::Node) in tools/structs/layer1/wave_1/batch_011.tsv
+class sr::srAggregateDebrisPrimitive	12 methods	direct bases: sr::srAggregatePrimitive@0x0
+  base sr::srAggregatePrimitive at 0x0: SPEC size 0xe8 (its base Elemental::Primitive) in tools/structs/layer1/wave_1/batch_018.tsv
+class sr::srAggregateStaticPrimitive	11 methods	direct bases: sr::srAggregatePrimitive@0x0
+  base sr::srAggregatePrimitive at 0x0: SPEC size 0xe8 (its base Elemental::Primitive) in tools/structs/layer1/wave_1/batch_018.tsv
+class sr::srGameTypeSPRaceData	3 methods	direct bases: sr::srGameTypeRaceData@0x0
+  base sr::srGameTypeRaceData at 0x0: SPEC size 0xb0 (its base Connect::Node) in tools/structs/layer1/wave_1/batch_013.tsv

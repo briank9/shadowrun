@@ -1,0 +1,77 @@
+# wave 2 batch 008 (layer 1 layout). Base classes sit at 0x0; base SPEC sizes from the list were used to skip base-range offsets.
+struct	Elemental::ChunkyPrimitive	0x128	Elemental::IndexedPrimitive	size is a minimum (last own field 0x124); base IndexedPrimitive 0x118; offsets 0xd0-0xf8 are inside the base and not listed
+field	Elemental::ChunkyPrimitive	0x120	void*	records	array of 0x20-byte records (each has a refcounted pointer at +0x18); freed in dtor with size 0x20
+field	Elemental::ChunkyPrimitive	0x124	int	record_count	loop bound in dtor (records at 0x120)
+struct	Elemental::FramePrimitive	0x150	Elemental::IndexedPrimitive	size is a minimum (last own field 0x14c); base IndexedPrimitive 0x118; ctor sets 1.0 at 0x120, 0x130, 0x140 and zeros elsewhere
+field	Elemental::FramePrimitive	0x120	float[12]	matrix	3 rows of 4 floats (ctor: column 0 = 1.0, rest 0)
+struct	Elemental::PatchPrimitive	0x160	Elemental::IndexedPrimitive	size is a minimum (last own field 0x15c); base IndexedPrimitive 0x118; ctor_dtor at 005728f0
+field	Elemental::PatchPrimitive	0x120	float	field_120	ctor 15.0; copied from 0x13c in one method
+field	Elemental::PatchPrimitive	0x124	float	field_124	ctor 1/14 (0x3d924925); recomputed as 1/(0x13c-0x138) in one method
+field	Elemental::PatchPrimitive	0x128	float	field_128	ctor 1.0; recomputed in one method
+field	Elemental::PatchPrimitive	0x12c	float	field_12c	ctor 14.0 (0x41600000); recomputed as 0x134-0x128 in one method
+field	Elemental::PatchPrimitive	0x130	float	field_130	ctor 1.0
+field	Elemental::PatchPrimitive	0x134	float	field_134	ctor 15.0
+field	Elemental::PatchPrimitive	0x138	float	field_138	ctor 1.0
+field	Elemental::PatchPrimitive	0x13c	float	field_13c	ctor 15.0
+field	Elemental::PatchPrimitive	0x140	int	field_140	ctor -1
+field	Elemental::PatchPrimitive	0x144	bool	field_144	ctor sets 1
+field	Elemental::PatchPrimitive	0x145	bool	field_145	ctor clears; tested in several methods
+field	Elemental::PatchPrimitive	0x148	int	field_148	zeroed in ctor
+field	Elemental::PatchPrimitive	0x14c	int	field_14c	zeroed in ctor
+field	Elemental::PatchPrimitive	0x150	int	field_150	zeroed in ctor
+field	Elemental::PatchPrimitive	0x154	int	field_154	zeroed in ctor
+field	Elemental::PatchPrimitive	0x158	int	field_158	zeroed in ctor
+field	Elemental::PatchPrimitive	0x15c	bool	field_15c	zeroed in ctor
+struct	Elemental::ProgressiveIndexedPrimitive	0x130	Elemental::IndexedPrimitive	size is a minimum (last own field 0x12c); base IndexedPrimitive 0x118; ctor is hidden under std::bad_alloc::ctor_dtor at 00574f80
+field	Elemental::ProgressiveIndexedPrimitive	0x120	float	field_120	lower bound of a range test (fVar1 < 0x120 rejects)
+field	Elemental::ProgressiveIndexedPrimitive	0x124	float	field_124	upper bound of the same range test
+field	Elemental::ProgressiveIndexedPrimitive	0x128	void*	records	array of 0x1c-byte records (list head at +0xc); freed in ctor
+field	Elemental::ProgressiveIndexedPrimitive	0x12c	int	record_count	loop bound for the records at 0x128
+struct	Elemental::SectorMarkerLight	0x580	Elemental::Light	exact size: alloc 0x580 (SectorMarkerLight::ctor_dtor 0056dc20); base Light 0x564; 0x564-0x56f not accessed
+field	Elemental::SectorMarkerLight	0x570	void*	field_570	array of 4-byte items (vector destructor, count at -4); zeroed in ctor, freed in dtor
+field	Elemental::SectorMarkerLight	0x574	void*	field_574	zeroed in ctor; compared with a pointer argument in one method
+struct	sr::srLight	0x570	Elemental::Light	exact size: alloc 0x570 (srLight::ctor_dtor 0079f4c0); base Light 0x564; no own fields visible (all accessed offsets are inside the base copy routine)
+struct	PC::RasterizerPC9	0x88	Elemental::RasterizerElemental	size is a minimum (last own field 0x84); base RasterizerElemental 0x34
+field	PC::RasterizerPC9	0x34	byte[0x38]	field_34	zeroed by memset(this+0x34, 0, 0x38) in dtor; no direct access seen
+field	PC::RasterizerPC9	0x6c	bool	field_6c	zeroed in ctor
+field	PC::RasterizerPC9	0x70	int	field_70	zeroed in ctor
+field	PC::RasterizerPC9	0x74	bool	field_74	zeroed in ctor
+field	PC::RasterizerPC9	0x76	short	field_76	zeroed in ctor
+field	PC::RasterizerPC9	0x78	short	field_78	zeroed in ctor
+field	PC::RasterizerPC9	0x7c	int	field_7c	ctor sets 4
+field	PC::RasterizerPC9	0x80	void*	field_80	zeroed in ctor; released in dtor through a vfunc at +8
+field	PC::RasterizerPC9	0x84	bool	field_84	zeroed in ctor
+struct	PixelStorm::BakedComponent	0x20a	Elemental::SortedPrimitive	size is a minimum (last own field 0x208); base SortedPrimitive 0xee; ctor_dtor at 006ba240
+field	PixelStorm::BakedComponent	0xf0	byte[0x40]	field_f0	zeroed by memset in ctor; no direct access seen
+field	PixelStorm::BakedComponent	0x130	ushort	field_130	compared with an argument in one method
+field	PixelStorm::BakedComponent	0x134	ushort	field_134	element count for Array_ReserveAndAdvance (paired with 0x204)
+field	PixelStorm::BakedComponent	0x138	int	field_138	zeroed in ctor
+field	PixelStorm::BakedComponent	0x140	byte	field_140	index into the 0xe0 array (index * 4)
+field	PixelStorm::BakedComponent	0x204	short	field_204	element count for Array_ReserveAndAdvance; nonzero check
+field	PixelStorm::BakedComponent	0x206	ushort	field_206	loop value read in one method
+field	PixelStorm::BakedComponent	0x208	ushort	field_208	compared with an argument in a search loop
+struct	PixelStorm::Component	0x21a	Elemental::SortedPrimitive	size is a minimum (last own field 0x218); base SortedPrimitive 0xee; ctor_dtor at 006ae3f0
+field	PixelStorm::Component	0xf0	int	field_f0	zeroed in ctor
+field	PixelStorm::Component	0xf4	void*	field_f4	object pointer (Obj_CopyState12 on *(this+0xf4)+0x90)
+field	PixelStorm::Component	0xf8	Handle	field_f8	handle into g_HandleTable; zeroed in ctor
+field	PixelStorm::Component	0xfc	byte	field_fc	index into the 0xe0 array (index * 4)
+field	PixelStorm::Component	0x100	int	field_100	copied from 0x208 in one method; zeroed by memset 0x100-0x13f in ctor
+field	PixelStorm::Component	0x104	float	field_104	set from 0x210 or a float in one method
+field	PixelStorm::Component	0x140	ushort	field_140	compared with a loop index in several methods
+field	PixelStorm::Component	0x142	short	field_142	count in one method
+field	PixelStorm::Component	0x144	ushort	field_144	element count for Array_ReserveAndAdvance (paired with 0x214)
+field	PixelStorm::Component	0x148	int	field_148	loop bound in several methods; zeroed in ctor
+field	PixelStorm::Component	0x14c	int	field_14c	zeroed in ctor
+field	PixelStorm::Component	0x150	void*	field_150	array of Handle items (count at -4); released in dtor
+field	PixelStorm::Component	0x154	int	field_154	zeroed in ctor
+field	PixelStorm::Component	0x160	float[12]	field_160	12 floats 0x160-0x18f written from a local block in one method (0x16c = -1.0 in another)
+field	PixelStorm::Component	0x190	uint	flags	bit 0 is cleared in several methods and tested in one
+field	PixelStorm::Component	0x1a0	float[24]	field_1a0	24 floats 0x1a0-0x1ff (vector and matrix values), not split
+field	PixelStorm::Component	0x200	double	field_200	sentinel -1.0 tested in one method; set in another
+field	PixelStorm::Component	0x208	float	field_208	compared with 1.0 in several methods
+field	PixelStorm::Component	0x20c	float	field_20c	set to 1.0 in one method
+field	PixelStorm::Component	0x210	float	field_210	copied to 0x104 in one method
+field	PixelStorm::Component	0x214	short	field_214	element count for Array_ReserveAndAdvance (paired with 0x144)
+field	PixelStorm::Component	0x216	ushort	field_216	loop value in one method
+field	PixelStorm::Component	0x218	ushort	field_218	compared with an argument in a search loop
+struct	Adept::DecalThread	0x34	Generic::TriggeredThread	size is the base size; no own fields seen (offsets 0x14-0x24 used by the methods are inside the base TriggeredThread 0x34)

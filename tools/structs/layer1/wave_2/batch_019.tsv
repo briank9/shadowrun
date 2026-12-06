@@ -1,0 +1,18 @@
+# Struct spec read by tools/ApplyStructs.java. Lines (tab-separated):
+#   struct   <Class::Path>  <size hex>  <base Class::Path or ->  <comment>
+#   field    <Class::Path>  <offset hex> <type>  <name>  <comment>
+#   method   <address>      <new name (in the same class)>  <comment>
+# Wave 2 batch 019 (layer 1: layout only).
+struct	sr::ThreatObeyCommand	0x40	sr::ObeyCommand	size is a minimum (last field 0x3c); base ObeyCommand 0x1c at 0x0 (its str_0c at 0x0c is written 0 in ctor 00833290); no vftable field (base is at 0x0)
+field	sr::ThreatObeyCommand	0x20	uint	field_20	zeroed in ctor 00833290
+field	sr::ThreatObeyCommand	0x3c	uint	field_3c	zeroed in ctor 00833290; switched on in another method (state-like value)
+
+struct	sr::srAggregateDebrisPrimitive	0x100	sr::srAggregatePrimitive	exact size: alloc 0x100 in ctor 008d6350; base srAggregatePrimitive 0xe8 (its fields at 0xc8, 0xe0, 0xe4 not listed); own fields start at 0xf0
+field	sr::srAggregateDebrisPrimitive	0xf0	void*	field_f0	freed with Mem_FreeOrRelease in dtor 008d6320; zeroed in ctor 008d6350
+field	sr::srAggregateDebrisPrimitive	0xf4	Handle	field_f4	zeroed in ctor 008d6350; non-zero value passed to Table_LookupByHandle in one method
+
+struct	sr::srAggregateStaticPrimitive	0x100	sr::srAggregatePrimitive	exact size: alloc 0x100 in ctor 008d7b10; base srAggregatePrimitive 0xe8 (its fields at 0xc8, 0xe0, 0xe4 not listed); own fields start at 0xf0
+field	sr::srAggregateStaticPrimitive	0xf0	void*	field_f0	vector of 0x70-byte records (count cookie at -0x10), freed via _eh_vector_destructor_iterator_ in dtor 008d7a80; zeroed in ctor 008d7b10
+field	sr::srAggregateStaticPrimitive	0xf4	uint	field_f4	zeroed in ctor 008d7b10
+
+struct	sr::srGameTypeSPRaceData	0xb0	sr::srGameTypeRaceData	no own fields seen: the only offsets used (0x10, 0x14) belong to the base srGameTypeRaceData (pair returned by its vf0E); size is the base size 0xb0, a minimum; vf00 is the deleting dtor (calls srGameTypeRaceData ctor_dtor, frees this if bit 0 set)

@@ -1,0 +1,108 @@
+# wave 2 batch 013 (layer 1). Netlib::PipeMessage has no spec: base size 0x10 guessed from the derived ctors (vftable 0x00, +0x04 pointer, +0x08 param, +0x0c zero are stored before any own field). Embedded sub-objects (vftable stored in their first dword) are written as byte[N], N = distance to the next field. Hidden ctors (filed as UserIdentifier::ctor_dtor / Moniker::ctor_dtor / TrunkPortAddress::ctor_dtor) are the real ctors of these message classes; their stores are the evidence below.
+struct	Netlib::TransferAuthorityRequestMessage	0x18	Netlib::PipeMessage	base size 0x10 guessed from ctor 0063fe30; own fields 0x10 byte, 0x14 uint; size is a minimum
+field	Netlib::TransferAuthorityRequestMessage	0x10	byte	field_10	stored from ctor param (byte)
+field	Netlib::TransferAuthorityRequestMessage	0x14	uint	field_14	stored from ctor param
+
+struct	Netlib::TransferAuthorityResponseMessage	0xf70	Netlib::PipeMessage	base size 0x10 guessed from ctor 00642400; size is a minimum (last offset 0xf6c)
+field	Netlib::TransferAuthorityResponseMessage	0x68	int	field_68	compared to 0 in ctor
+field	Netlib::TransferAuthorityResponseMessage	0x6f8	int	field_6f8	read by the ctor log call ("received transfer authority request")
+field	Netlib::TransferAuthorityResponseMessage	0x71c	int	field_71c	zeroed in ctor
+field	Netlib::TransferAuthorityResponseMessage	0x724	int	field_724	zeroed in ctor
+field	Netlib::TransferAuthorityResponseMessage	0x8b8	double	field_8b8	1.0 in ctor
+field	Netlib::TransferAuthorityResponseMessage	0x8c0	double	field_8c0	1.0 in ctor
+field	Netlib::TransferAuthorityResponseMessage	0x8c8	int	field_8c8	zeroed in ctor
+field	Netlib::TransferAuthorityResponseMessage	0x8cc	int	field_8cc	zeroed in ctor
+field	Netlib::TransferAuthorityResponseMessage	0x8d0	int	field_8d0	zeroed in ctor
+field	Netlib::TransferAuthorityResponseMessage	0x8d4	int	field_8d4	zeroed in ctor
+field	Netlib::TransferAuthorityResponseMessage	0x8d8	int	field_8d8	zeroed in ctor
+field	Netlib::TransferAuthorityResponseMessage	0x8e0	int	field_8e0	zeroed in ctor
+field	Netlib::TransferAuthorityResponseMessage	0x8e4	int	field_8e4	zeroed in ctor
+field	Netlib::TransferAuthorityResponseMessage	0x8e8	int	field_8e8	zeroed in ctor
+field	Netlib::TransferAuthorityResponseMessage	0x8ec	int	field_8ec	zeroed in ctor
+field	Netlib::TransferAuthorityResponseMessage	0x8f0	int	field_8f0	zeroed in ctor
+field	Netlib::TransferAuthorityResponseMessage	0x8f8	int	field_8f8	zeroed in ctor
+field	Netlib::TransferAuthorityResponseMessage	0xa94	void*	field_a94	pointer to another object; fields of that object read through it in ctor
+field	Netlib::TransferAuthorityResponseMessage	0xa9c	byte	field_a9c	zeroed in ctor
+field	Netlib::TransferAuthorityResponseMessage	0xadc	byte[8]	field_adc	8 bytes copied from another object (+0x2c0 there)
+field	Netlib::TransferAuthorityResponseMessage	0xae4	ushort	field_ae4	2 bytes copied from another object (+0x2c8 there)
+field	Netlib::TransferAuthorityResponseMessage	0xae6	byte[8]	field_ae6	8 bytes copied from another object (+0x2ca there), packed copy
+field	Netlib::TransferAuthorityResponseMessage	0xaee	byte[8]	field_aee	8 bytes copied from another object (+0x2d2 there)
+field	Netlib::TransferAuthorityResponseMessage	0xaf6	ushort	field_af6	2 bytes copied from another object (+0x2da there)
+field	Netlib::TransferAuthorityResponseMessage	0xca8	void*	field_ca8	pointer to another object (+0xb08 read in ctor)
+field	Netlib::TransferAuthorityResponseMessage	0xe04	byte	field_e04	compared to 0 in ctor
+field	Netlib::TransferAuthorityResponseMessage	0xe28	void*	field_e28	pointer to another object (+0x8 then +0x18c/+0x194 read)
+field	Netlib::TransferAuthorityResponseMessage	0xf60	int	field_f60	set to 9 in ctor; compared to 2 in a method
+field	Netlib::TransferAuthorityResponseMessage	0xf64	byte	field_f64	copied from ctor param +0x10
+field	Netlib::TransferAuthorityResponseMessage	0xf68	uint	field_f68	timeGetTime value in ctor
+field	Netlib::TransferAuthorityResponseMessage	0xf6c	uint	field_f6c	timeGetTime value in ctor
+
+struct	PCNetwork::GameUserCreateRequestMessage	0x138	Netlib::PipeMessage	base size 0x10 guessed from ctor 006832c0; sub-objects at 0x10 (0x48) and 0x60 (0x44, DyconetConnectionIndex vftable); size is a minimum
+field	PCNetwork::GameUserCreateRequestMessage	0x10	byte[0x48]	field_10	embedded sub-object (vftable at 0x10); byte 0x14 zeroed in ctor
+field	PCNetwork::GameUserCreateRequestMessage	0x58	uint	field_58	zeroed in ctor
+field	PCNetwork::GameUserCreateRequestMessage	0x5c	uint	field_5c	0x80000000 in ctor
+field	PCNetwork::GameUserCreateRequestMessage	0x60	byte[0x44]	field_60	embedded DyconetConnectionIndex (vftable at 0x60); byte 0x64 zeroed in ctor
+field	PCNetwork::GameUserCreateRequestMessage	0xa4	uint	field_a4	0x80000000 in ctor
+field	PCNetwork::GameUserCreateRequestMessage	0xa8	int	field_a8	4 in ctor
+field	PCNetwork::GameUserCreateRequestMessage	0xac	byte[0x40]	field_ac	zeroed in ctor (memset 0x40)
+field	PCNetwork::GameUserCreateRequestMessage	0xec	uint	field_ec	0x80000000 in ctor
+field	PCNetwork::GameUserCreateRequestMessage	0xf4	byte	field_f4	zeroed in ctor
+field	PCNetwork::GameUserCreateRequestMessage	0x134	uint	field_134	0x80000000 in ctor
+
+struct	PCNetwork::PartyDestinationRequestMessage	0x180	Netlib::PipeMessage	base size 0x10 guessed from ctor 00690530; embedded sub-objects at 0x10 (0x48), 0x68, 0xc8, 0x10c (0x44 each); size is a minimum
+field	PCNetwork::PartyDestinationRequestMessage	0x10	byte[0x48]	field_10	embedded sub-object (vftable at 0x10); 64-bit value read/written in vf01
+field	PCNetwork::PartyDestinationRequestMessage	0x58	uint	field_58	zeroed in ctor
+field	PCNetwork::PartyDestinationRequestMessage	0x5c	uint	field_5c	0x80000000 in ctor
+field	PCNetwork::PartyDestinationRequestMessage	0x60	int	field_60	2 in ctor; vf01 passes &this[0x60] to a bit read/write
+field	PCNetwork::PartyDestinationRequestMessage	0x64	int	field_64	3 in ctor
+field	PCNetwork::PartyDestinationRequestMessage	0x68	byte[0x44]	field_68	embedded KeyPair sub-object (vftable at 0x68); byte 0x6c zeroed in ctor
+field	PCNetwork::PartyDestinationRequestMessage	0xac	byte	field_ac	1 in ctor
+field	PCNetwork::PartyDestinationRequestMessage	0xb6	byte	field_b6	1 in ctor
+field	PCNetwork::PartyDestinationRequestMessage	0xc8	byte[0x44]	field_c8	embedded NetworkTrunkPortAddress sub-object (vftable at 0xc8); byte 0xcc zeroed in ctor
+field	PCNetwork::PartyDestinationRequestMessage	0x10c	byte[0x44]	field_10c	embedded NetworkAddress sub-object (vftable at 0x10c); byte 0x110 zeroed in ctor
+field	PCNetwork::PartyDestinationRequestMessage	0x150	byte	field_150	1 in ctor
+field	PCNetwork::PartyDestinationRequestMessage	0x178	int	field_178	4 in ctor
+field	PCNetwork::PartyDestinationRequestMessage	0x17c	uint	field_17c	0x80000000 in ctor
+method	00690610	Serialize	vf01: branches on archive mode (param_2+4 == 2 reads, otherwise writes) for each member
+
+struct	PCNetwork::PartyDestinationResponseMessage	0x10f0	Netlib::PipeMessage	base size 0x10 guessed from ctor ctor_dtor 00690ee0 (not decoded further); size is a minimum
+field	PCNetwork::PartyDestinationResponseMessage	0x10e8	int	field_10e8	compared with *piVar7 in a list-walk loop (pair with 0x10ec)
+field	PCNetwork::PartyDestinationResponseMessage	0x10ec	int	field_10ec	compared with piVar7[1] in a list-walk loop (pair with 0x10e8)
+
+struct	PCNetwork::PartyInformKickMessage	0xf64	Netlib::PipeMessage	base size 0x10 guessed from the PipeMessage layout; fields from method evidence only; size is a minimum
+field	PCNetwork::PartyInformKickMessage	0xca8	void*	field_ca8	pointer to another object (+0xb08 read)
+field	PCNetwork::PartyInformKickMessage	0xf60	int	field_f60	compared to 0 and 1 in a method
+
+struct	PCNetwork::PartyUserCreateRequestMessage	0xf0	Netlib::PipeMessage	base size 0x10 guessed from ctor 006907f0; sub-objects at 0x10 (0x48) and 0x60 (0x44); size is a minimum
+field	PCNetwork::PartyUserCreateRequestMessage	0x10	byte[0x48]	field_10	embedded sub-object (vftable at 0x10); byte 0x14 zeroed in ctor
+field	PCNetwork::PartyUserCreateRequestMessage	0x58	uint	field_58	zeroed in ctor
+field	PCNetwork::PartyUserCreateRequestMessage	0x5c	uint	field_5c	0x80000000 in ctor
+field	PCNetwork::PartyUserCreateRequestMessage	0x60	byte[0x44]	field_60	embedded DyconetConnectionIndex (vftable at 0x60); byte 0x64 zeroed in ctor
+field	PCNetwork::PartyUserCreateRequestMessage	0xa4	uint	field_a4	0x80000000 in ctor
+field	PCNetwork::PartyUserCreateRequestMessage	0xa8	int	field_a8	4 in ctor
+field	PCNetwork::PartyUserCreateRequestMessage	0xac	byte[0x40]	field_ac	zeroed in ctor (memset 0x40)
+field	PCNetwork::PartyUserCreateRequestMessage	0xec	uint	field_ec	0x80000000 in ctor
+
+struct	PCNetwork::WrapperMessage	0xbd	Netlib::PipeMessage	base size 0x10 guessed from ctor 0067b2c0; embedded Netlib::TrunkPortAddress at 0x10 and DyconetConnectionIndex at 0x68 (0x44 each); dtor frees 0xb0; size is a minimum
+field	PCNetwork::WrapperMessage	0x10	byte[0x44]	field_10	embedded Netlib::TrunkPortAddress (vftable at 0x10); byte 0x14 zeroed in ctor
+field	PCNetwork::WrapperMessage	0x54	int	field_54	4 in ctor; compared to 4 in a method (state)
+field	PCNetwork::WrapperMessage	0x58	uint	field_58	zeroed in ctor
+field	PCNetwork::WrapperMessage	0x5c	int	field_5c	-1 in ctor
+field	PCNetwork::WrapperMessage	0x60	int	field_60	-1 in ctor
+field	PCNetwork::WrapperMessage	0x68	byte[0x44]	field_68	embedded DyconetConnectionIndex (vftable at 0x68); byte 0x6c zeroed in ctor
+field	PCNetwork::WrapperMessage	0xac	int	field_ac	-1 in ctor
+field	PCNetwork::WrapperMessage	0xb0	void*	field_b0	freed with Mem_FreeOrRelease in dtor and methods
+field	PCNetwork::WrapperMessage	0xb4	int	field_b4	zeroed in ctor
+field	PCNetwork::WrapperMessage	0xb8	int	field_b8	set from ctor
+field	PCNetwork::WrapperMessage	0xbc	byte	field_bc	used as index into table DAT_01278038
+
+struct	PC::NullController	0x70	PC::DXController	no own fields found in its methods or ctor 006773f0 (base DXController size 0x70 from spec); ctor calls DXController::ctor_dtor then stores own vftable at 0x00
+
+struct	PixelStorm::Collider	0xa4	PixelStorm::Ballistic	base size 0x7c from spec; own fields from 0x80; size is a minimum
+field	PixelStorm::Collider	0x80	void*	field_80	pointer to another object; vfunc +0x10 called on it (released in dtor)
+field	PixelStorm::Collider	0x84	void*	field_84	pointer to another object; vfunc +0x10 called on it (released in dtor)
+field	PixelStorm::Collider	0x88	float	field_88	multiplied in methods
+field	PixelStorm::Collider	0x90	int	field_90	zeroed in ctor
+field	PixelStorm::Collider	0x94	int	field_94	zeroed in ctor
+field	PixelStorm::Collider	0x98	int	field_98	zeroed in ctor
+field	PixelStorm::Collider	0x9c	float	field_9c	0.2f in ctor (0x3e4ccccd)
+field	PixelStorm::Collider	0xa0	float	field_a0	6.0f in ctor (0x40c00000)

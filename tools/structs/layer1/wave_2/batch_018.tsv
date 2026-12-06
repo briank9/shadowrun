@@ -1,0 +1,20 @@
+# Wave 2 batch 018. Struct spec read by tools/ApplyStructs.java. Lines (tab-separated):
+#   struct   <Class::Path>  <size hex>  <base Class::Path or ->  <comment>
+#   field    <Class::Path>  <offset hex> <type>  <name>  <comment>
+#   method   <address>      <new name (in the same class)>  <comment>
+# All 10 classes derive from sr::ObeyCommand at 0x0 (SPEC size 0x1c, from wave_1/batch_011). Only offsets >= 0x1c are listed.
+# Offsets 0x10-0x19 used by these methods (float pair, 8-byte value, strings at 0x18) belong to the ObeyCommand range.
+# Derived constructors were not found under their own names, so all sizes are minimums.
+struct	sr::ActivityObeyCommand	0x1c	sr::ObeyCommand	size is a minimum; no own fields found in vf00/vf01/vf02; 0x10 (4 bytes) is inside the base range
+struct	sr::AnimObeyCommand	0x20	sr::ObeyCommand	size is a minimum; base range holds 0x10 (8 bytes, set to DAT_01277b08/0c in vf01), 0x18 and 0x19 (bytes); 0x1c read/written in vf01, vf02, vf11
+field	sr::AnimObeyCommand	0x1c	int	field_1c	4-byte value serialized in vf02 and passed to a vfunc in vf11; written in vf01 only when the 0xfff00000 flag bits pass
+struct	sr::DieObeyCommand	0x1c	sr::ObeyCommand	size is a minimum; no own fields found; flag byte at 0x10 (set to 1 in vf11, returned by vf10) is inside the base range
+struct	sr::EffectObeyCommand	0x1c	sr::ObeyCommand	size is a minimum; no own fields found; 0x10 (8 bytes) and 0x18 (string) are inside the base range
+struct	sr::FireObeyCommand	0x1c	sr::ObeyCommand	size is a minimum; no own fields found; 0x10 (float) and 0x14 (int) are inside the base range
+struct	sr::GuardObeyCommand	0x1c	sr::ObeyCommand	size is a minimum; no own fields found; 0x10 (float) is inside the base range
+struct	sr::MagicObeyCommand	0x1c	sr::ObeyCommand	size is a minimum; no own fields found in vf00/vf01/vf0E
+struct	sr::MoveToObeyCommand	0x3d	sr::ObeyCommand	size is a minimum (covers 0x3c); ctor 00833030 stores vftable at 0x00, zeroes 0x0c, sets 0x3c to 1
+field	sr::MoveToObeyCommand	0x20	int	field_20	zeroed in ctor 00833030 and in vf0E 00833200
+field	sr::MoveToObeyCommand	0x3c	bool	field_3c	set to 1 in ctor 00833030; serialized as 1 byte in vf01 and vf02
+struct	sr::PauseObeyCommand	0x1c	sr::ObeyCommand	size is a minimum; no own fields found; 0x10 (float timer) is inside the base range
+struct	sr::TechObeyCommand	0x1c	sr::ObeyCommand	size is a minimum; no own fields found in vf00/vf01/vf10

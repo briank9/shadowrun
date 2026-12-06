@@ -1,0 +1,21 @@
+# wave 2 batch 016: 10 classes. Output: tools/structs/layer1/wave_2/batch_016.tsv
+class sr::VTVControlsManager	7 methods	direct bases: sr::ControlsManager@0x0
+  base sr::ControlsManager at 0x0: SPEC size 0x1b9 (its base Connect::Node) in tools/structs/layer1/wave_1/batch_010.tsv
+class sr::HUDBinding	12 methods	direct bases: sr::HUDElement@0x0
+  base sr::HUDElement at 0x0: SPEC size 0xac (its base Connect::Node) in tools/structs/layer1/wave_1/batch_010.tsv
+class sr::HUDBuy	13 methods	direct bases: sr::HUDElement@0x0
+  base sr::HUDElement at 0x0: SPEC size 0xac (its base Connect::Node) in tools/structs/layer1/wave_1/batch_010.tsv
+class sr::HUDCinema	8 methods	direct bases: sr::HUDElement@0x0
+  base sr::HUDElement at 0x0: SPEC size 0xac (its base Connect::Node) in tools/structs/layer1/wave_1/batch_010.tsv
+class sr::HUDControl	7 methods	direct bases: sr::HUDElement@0x0
+  base sr::HUDElement at 0x0: SPEC size 0xac (its base Connect::Node) in tools/structs/layer1/wave_1/batch_010.tsv
+class sr::HUDElemental	6 methods	direct bases: sr::HUDElement@0x0
+  base sr::HUDElement at 0x0: SPEC size 0xac (its base Connect::Node) in tools/structs/layer1/wave_1/batch_010.tsv
+class sr::HUDEssence	7 methods	direct bases: sr::HUDElement@0x0
+  base sr::HUDElement at 0x0: SPEC size 0xac (its base Connect::Node) in tools/structs/layer1/wave_1/batch_010.tsv
+class sr::HUDGameType	7 methods	direct bases: sr::HUDElement@0x0
+  base sr::HUDElement at 0x0: SPEC size 0xac (its base Connect::Node) in tools/structs/layer1/wave_1/batch_010.tsv
+class sr::HUDHealth	8 methods	direct bases: sr::HUDElement@0x0
+  base sr::HUDElement at 0x0: SPEC size 0xac (its base Connect::Node) in tools/structs/layer1/wave_1/batch_010.tsv
+class sr::HUDHit	7 methods	direct bases: sr::HUDElement@0x0
+  base sr::HUDElement at 0x0: SPEC size 0xac (its base Connect::Node) in tools/structs/layer1/wave_1/batch_010.tsv

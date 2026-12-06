@@ -1,0 +1,57 @@
+# wave 2 batch 015: 10 classes (layer 1 layout). Bases from batch list; sizes are minimums unless noted.
+struct	PixelStorm::BillboardRenderer	0xa8	PixelStorm::Renderer	renderer; Renderer base 0x00-0x87 (SPEC 0x88); size is a minimum (last field 0xa4)
+field	PixelStorm::BillboardRenderer	0x8a	byte	field_8a	set to 4 in one method
+field	PixelStorm::BillboardRenderer	0x90	void*	field_90	zeroed in ctor; vfunc +0x10 called on it in dtor
+field	PixelStorm::BillboardRenderer	0x94	void*	field_94	zeroed in ctor; vfunc +0x10 called on it in dtor
+field	PixelStorm::BillboardRenderer	0x98	void*	field_98	zeroed in ctor; vfunc +0x10 called on it in dtor
+field	PixelStorm::BillboardRenderer	0x9c	void*	field_9c	zeroed in ctor; vfunc +0x10 called on it in dtor
+field	PixelStorm::BillboardRenderer	0xa0	void*	field_a0	zeroed in ctor; vfunc +0x10 called on it in dtor
+field	PixelStorm::BillboardRenderer	0xa4	void*	field_a4	zeroed in ctor; vfunc +0x10 called on it in dtor
+
+struct	PixelStorm::ClusterRenderer	0x94	PixelStorm::Renderer	renderer; Renderer base 0x00-0x87 (SPEC 0x88); size is a minimum (last field 0x90)
+field	PixelStorm::ClusterRenderer	0x8a	byte	field_8a	set to 4 in one method
+field	PixelStorm::ClusterRenderer	0x90	Handle	hObject	handle into g_HandleTable, decoded in one method
+
+struct	PixelStorm::LightRenderer	0x9c	PixelStorm::Renderer	renderer; Renderer base 0x00-0x87 (SPEC 0x88); size is a minimum (last field 0x98)
+field	PixelStorm::LightRenderer	0x8a	byte	field_8a	set to 4 in one method
+field	PixelStorm::LightRenderer	0x90	byte	field_90	flag; compared to 0 in one method
+field	PixelStorm::LightRenderer	0x94	void*	field_94	vfunc +0x10 called on it in dtor; assigned in one method
+field	PixelStorm::LightRenderer	0x98	int	field_98	read in one method and copied to another object
+
+struct	PixelStorm::PointRenderer	0x8b	PixelStorm::Renderer	renderer; Renderer base 0x00-0x87 (SPEC 0x88); size is a minimum (last field 0x8a)
+field	PixelStorm::PointRenderer	0x8a	byte	field_8a	set to 0 in one method
+
+struct	PixelStorm::ShapeRenderer	0xb8	PixelStorm::Renderer	renderer; Renderer base 0x00-0x87 (SPEC 0x88); size is a minimum (last field 0xb4)
+field	PixelStorm::ShapeRenderer	0x8a	byte	field_8a	set to 4 in one method
+field	PixelStorm::ShapeRenderer	0x90	void*	field_90	zeroed in ctor
+field	PixelStorm::ShapeRenderer	0x94	void*	field_94	zeroed in ctor
+field	PixelStorm::ShapeRenderer	0x98	Handle	hRef	zeroed in ctor; decoded via g_HandleTable in one method
+field	PixelStorm::ShapeRenderer	0x9c	byte	field_9c	tested != 0 in two methods
+field	PixelStorm::ShapeRenderer	0xa0	void*	field_a0	zeroed in ctor; read as a pointer in one method
+field	PixelStorm::ShapeRenderer	0xa4	void*	field_a4	zeroed in ctor; null-checked, vfunc +0x10 called on it in dtor
+field	PixelStorm::ShapeRenderer	0xa8	void*	field_a8	zeroed in ctor; null-checked, vfunc +0x10 called on it in dtor
+field	PixelStorm::ShapeRenderer	0xac	void*	field_ac	zeroed in ctor; null-checked, vfunc +0x10 called on it in dtor
+field	PixelStorm::ShapeRenderer	0xb0	void*	field_b0	zeroed in ctor; null-checked, vfunc +0x10 called on it in dtor
+field	PixelStorm::ShapeRenderer	0xb4	void*	field_b4	zeroed in ctor; null-checked, vfunc +0x10 called on it in dtor
+
+struct	PixelStorm::ShardRenderer	0x94	PixelStorm::Renderer	renderer; Renderer base 0x00-0x87 (SPEC 0x88); size is a minimum (last field 0x90)
+field	PixelStorm::ShardRenderer	0x8a	byte	field_8a	set to 4 in one method
+field	PixelStorm::ShardRenderer	0x90	void*	field_90	vfunc +0x10 called on it in dtor; assigned in one method
+
+struct	PixelStorm::Beam	0x64	PixelStorm::Trail	beam; Trail base 0x00-0x63 (SPEC 0x64); no own offsets seen in any method, size is base size only
+# no fields: all offsets used by Beam methods (0x48-0x60) are inside the Trail base
+
+struct	TnT::LspUploadManager	0xbc	TnT::UploadManagerBase	UploadManagerBase base 0x00-0xb7 (SPEC 0xb8); offsets 0x98-0xb6 used by methods are inside that base and not listed; size is a minimum
+field	TnT::LspUploadManager	0xb8	void*	field_b8	stored in one method; passed to w_CreateThread in two methods
+
+struct	sr::SightCasterHitCollector	0xc4	hkClosestRayHitCollector	library base with no spec; base size guessed 0x50 from ctor (Havok::BaseRayCaster ctor call, then own fields); size is a minimum (last field 0xc0)
+field	sr::SightCasterHitCollector	0x50	void*	vftable	own vftable stored in ctor
+field	sr::SightCasterHitCollector	0x54	float	field_54	1.0f in ctor
+field	sr::SightCasterHitCollector	0x70	float	field_70	1.0f in ctor
+field	sr::SightCasterHitCollector	0x74	int	field_74	-1 in ctor
+field	sr::SightCasterHitCollector	0x80	int	field_80	-1 in ctor
+field	sr::SightCasterHitCollector	0xa0	uint	field_a0	zeroed in ctor
+field	sr::SightCasterHitCollector	0xb0	uint	field_b0	zeroed in ctor
+field	sr::SightCasterHitCollector	0xc0	sr::SightCasterHitCollector*	self	set to this in ctor
+
+struct	sr::VTVControllerProfile	0x6c	sr::ControllerProfile	ControllerProfile base 0x00-0x6b (SPEC 0x6c); all offsets used by methods (0x0c-0x68) are inside the base; no own fields seen

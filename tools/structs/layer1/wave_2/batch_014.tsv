@@ -1,0 +1,67 @@
+# Layer 1 struct spec, wave 2 batch 014. Base at offset 0x0; fields only at offsets >= the base SPEC size.
+struct	PixelStorm::SplineCurve	0x18	PixelStorm::ConstantCurve	base ConstantCurve size 0x0c (SPEC); spline coefficients at 0x0c-0x14 scaled in place by methods; size is a minimum
+field	PixelStorm::SplineCurve	0x0c	float	field_0c	scaled by param in methods (spline coefficient)
+field	PixelStorm::SplineCurve	0x10	float	field_10	scaled by param in methods (spline coefficient)
+field	PixelStorm::SplineCurve	0x14	float	field_14	scaled by param in methods (spline coefficient)
+
+struct	PixelStorm::DebrisEmitter	0x89	PixelStorm::Fountain	base Fountain size 0x68 (SPEC); own fields from 0x74; size is a minimum (last field 0x88)
+field	PixelStorm::DebrisEmitter	0x74	void*	field_74	freed with Mem_FreeOrRelease when non-null
+field	PixelStorm::DebrisEmitter	0x78	void*	field_78	compared to param, then swapped with new pointer
+field	PixelStorm::DebrisEmitter	0x7c	void*	field_7c	freed with Mem_FreeOrRelease when non-null
+field	PixelStorm::DebrisEmitter	0x80	void*	field_80	compared to param, then swapped with new pointer
+field	PixelStorm::DebrisEmitter	0x84	void*	field_84	stored from param; refcount int incremented at this offset
+field	PixelStorm::DebrisEmitter	0x88	byte	field_88	null-tested (bool-like flag)
+
+struct	PixelStorm::BakedModule	0x63	PixelStorm::Layer	base Layer size 0x44 (SPEC); own fields from 0x50; size is a minimum
+field	PixelStorm::BakedModule	0x50	Handle	hRef	handle into g_HandleTable, zeroed in ctor, validated in a method
+field	PixelStorm::BakedModule	0x58	uint	field_58	zeroed in ctor
+field	PixelStorm::BakedModule	0x5c	uint	check_5c	zeroed in ctor; compared with DAT_01277b0c (handle generation check)
+field	PixelStorm::BakedModule	0x62	bool	flag_62	zeroed in ctor
+
+struct	PixelStorm::ParticleSystem	0x54	PixelStorm::Layer	base Layer size 0x44 (SPEC); size is a minimum
+field	PixelStorm::ParticleSystem	0x4c	float	field_4c	compared against a float threshold in a method
+field	PixelStorm::ParticleSystem	0x50	int	mode_50	compared to 0 and 1 (mode enum)
+
+struct	PixelStorm::Tracer	0x84	PixelStorm::Layer	base Layer size 0x44 (SPEC); ctor_dtor releases the object pointers at 0x5c-0x80 via vfunc +0x10; size is a minimum
+field	PixelStorm::Tracer	0x48	uint	field_48	zeroed in ctor, set in a method
+field	PixelStorm::Tracer	0x50	uint	field_50	zeroed in ctor
+field	PixelStorm::Tracer	0x54	uint	field_54	zeroed in ctor
+field	PixelStorm::Tracer	0x58	byte	flag_58	zeroed in ctor
+field	PixelStorm::Tracer	0x5c	void*	obj_5c	object with vtable, +0x10 called on release, zeroed
+field	PixelStorm::Tracer	0x60	void*	obj_60	object with vtable, +0x10 called on release, zeroed
+field	PixelStorm::Tracer	0x64	void*	obj_64	object with vtable, +0x10 called on release, zeroed
+field	PixelStorm::Tracer	0x68	void*	obj_68	object with vtable, +0x10 called on release, zeroed
+field	PixelStorm::Tracer	0x6c	void*	obj_6c	object with vtable, +0x10 called on release, zeroed
+field	PixelStorm::Tracer	0x70	void*	obj_70	object with vtable, +0x10 called on release, zeroed
+field	PixelStorm::Tracer	0x74	void*	obj_74	object with vtable, +0x10 called on release, zeroed
+field	PixelStorm::Tracer	0x78	void*	obj_78	object with vtable, +0x10 called on release, zeroed
+field	PixelStorm::Tracer	0x7c	void*	obj_7c	object with vtable, +0x10 called on release, zeroed
+field	PixelStorm::Tracer	0x80	void*	obj_80	object with vtable, +0x10 called on release, zeroed
+
+struct	sr::ProjectedParticleSystem	0x44	PixelStorm::Layer	no own fields seen: ctor_dtor only stores vftable (0x00), releases a table ref and calls Layer ctor_dtor; exact size unknown, base size 0x44 is the minimum
+
+struct	PixelStorm::BakedInstance	0x124	PixelStorm::LayerInstance	base LayerInstance size 0x11c (SPEC); offsets 0xc8-0x118 are inside the base and not listed; size is a minimum
+field	PixelStorm::BakedInstance	0x120	Handle	hRef	handle into g_HandleTable, generation-checked (g_HandleTable_check) in 8 methods
+
+struct	PixelStorm::ParticleSystemInstance	0x124	PixelStorm::LayerInstance	base LayerInstance size 0x11c (SPEC); offsets 0xe0-0x118 inside the base and not listed; size is a minimum
+field	PixelStorm::ParticleSystemInstance	0x120	Handle	hRef	handle into g_HandleTable, generation-checked in 8 methods
+
+struct	PixelStorm::TracerInstance	0x190	PixelStorm::LayerInstance	base LayerInstance size 0x11c (SPEC); offsets 0xe0-0x118 inside the base and not listed; size is a minimum (last field 0x18c)
+field	PixelStorm::TracerInstance	0x120	uint	field_120	set to 0 in one method
+field	PixelStorm::TracerInstance	0x124	uint	field_124	copied from 0x168 in one method
+field	PixelStorm::TracerInstance	0x160	bool	flag_160	set to 1 once a Pool_AllocNextSlot0x38 succeeds (guard)
+field	PixelStorm::TracerInstance	0x164	uint	field_164	zeroed in methods
+field	PixelStorm::TracerInstance	0x168	float	field_168	float, zeroed in one method
+field	PixelStorm::TracerInstance	0x16c	float	field_16c	set from DAT_01279040 in ctor, subtracted in a method
+field	PixelStorm::TracerInstance	0x170	float	field_170	set from DAT_01279044 in ctor, subtracted in a method
+field	PixelStorm::TracerInstance	0x174	float	field_174	set from DAT_01279048 in ctor, subtracted in a method
+field	PixelStorm::TracerInstance	0x178	uint	field_178	set from DAT_01279318 / copied from another object
+field	PixelStorm::TracerInstance	0x17c	uint	field_17c	set from DAT_0127931c / a method value
+field	PixelStorm::TracerInstance	0x180	uint	field_180	set from DAT_01279320 / a method value
+field	PixelStorm::TracerInstance	0x184	float	field_184	zeroed in methods, used as float in a time delta
+field	PixelStorm::TracerInstance	0x188	float	field_188	zeroed in methods, stored float
+field	PixelStorm::TracerInstance	0x18c	float	field_18c	zeroed in methods, stored float
+
+struct	sr::ProjectedParticleSystemInstance	0x128	PixelStorm::LayerInstance	base LayerInstance size 0x11c (SPEC); offsets 0xe0-0x118 inside the base and not listed; size is a minimum
+field	sr::ProjectedParticleSystemInstance	0x120	Handle	hRef	handle into g_HandleTable, zeroed in ctor, generation-checked in 8 methods
+field	sr::ProjectedParticleSystemInstance	0x124	void*	obj_124	object with vtable, vfunc +0x1c called in a method

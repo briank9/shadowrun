@@ -1,0 +1,19 @@
+# wave 2 batch 002: 8 classes. Output: tools/structs/layer1/wave_2/batch_002.tsv
+class gaia::OrderFormAI	8 methods	direct bases: Adept::OrderFormWithPlacement@0x0
+  base Adept::OrderFormWithPlacement at 0x0: SPEC size 0x54 (its base Adept::OrderForm) in tools/structs/layer1/wave_1/batch_002.tsv
+class sr::OrderFormAmmo	3 methods	direct bases: Adept::OrderFormWithPlacement@0x0
+  base Adept::OrderFormWithPlacement at 0x0: SPEC size 0x54 (its base Adept::OrderForm) in tools/structs/layer1/wave_1/batch_002.tsv
+class sr::OrderFormObject	3 methods	direct bases: Adept::OrderFormWithPlacement@0x0
+  base Adept::OrderFormWithPlacement at 0x0: SPEC size 0x54 (its base Adept::OrderForm) in tools/structs/layer1/wave_1/batch_002.tsv
+class sr::OrderFormProjectile	4 methods	direct bases: Adept::OrderFormWithPlacement@0x0
+  base Adept::OrderFormWithPlacement at 0x0: SPEC size 0x54 (its base Adept::OrderForm) in tools/structs/layer1/wave_1/batch_002.tsv
+class sr::OrderFormWeapon	3 methods	direct bases: Adept::OrderFormWithPlacement@0x0
+  base Adept::OrderFormWithPlacement at 0x0: SPEC size 0x54 (its base Adept::OrderForm) in tools/structs/layer1/wave_1/batch_002.tsv
+class sr::srPlayer	56 methods	direct bases: Adept::Player@0x0
+  base Adept::Player at 0x0: SPEC size 0x12c (its base Connect::Node) in tools/structs/layer1/wave_1/batch_006.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 00783ff0 (filed as Generic::Obfuscated::ctor_dtor); 00784f30 (filed as std::bad_alloc::ctor_dtor)
+class Adept::AICoreObject	4 methods	direct bases: Adept::Receiver@0x0
+  base Adept::Receiver at 0x0: SPEC size 0x1c (its base Connect::Node) in tools/structs/adept_entity.tsv
+class Adept::Application	41 methods	direct bases: Adept::Receiver@0x0
+  base Adept::Receiver at 0x0: SPEC size 0x1c (its base Connect::Node) in tools/structs/adept_entity.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 004cb6c0 (filed as std::bad_alloc::ctor_dtor)

@@ -1,0 +1,134 @@
+# wave 2 batch 007 (layer 1 layout). Format as adept_entity.tsv. Evidence: ctors/dtors (incl. hidden ctor 004f0a10), field_usage, base SPEC sizes.
+# Only offsets >= the base size are listed (base-region accesses belong to the base spec).
+
+struct	Adept::ReceiverClassData	0x40	Connect::NodeClassData	base NodeClassData size 0x20; hidden ctor 004f0a10 (filed as std::bad_alloc::ctor_dtor) stores vftable and fields from 0x20; size is a minimum (last field 0x3c)
+field	Adept::ReceiverClassData	0x20	uint	field_20	param_7 stored in hidden ctor 004f0a10
+field	Adept::ReceiverClassData	0x24	int	count_24	record count for the array at 0x28 (max of the first dword of each record; loop in ctor)
+field	Adept::ReceiverClassData	0x28	void*	records_28	array of 0x0c-byte records; allocated in ctor (count * 0x0c) or copied from param, freed in ctor_dtor 004f0430 when owns flag 0x2c is set
+field	Adept::ReceiverClassData	0x2c	bool	owns_28	nonzero when this object allocated the array at 0x28 (freed in dtor)
+field	Adept::ReceiverClassData	0x34	void*	field_34	freed in ctor_dtor 004f0430 (null-checked); zeroed in ctor
+field	Adept::ReceiverClassData	0x38	uint	field_38	zeroed in ctor and dtor
+field	Adept::ReceiverClassData	0x3c	uint	field_3c	zeroed in ctor and dtor
+
+struct	DirectX::DXCubeTexture	0x08	DirectX::DXBaseTexture	no own fields; the only accessed offset (0x04, released via vfunc in ctor_dtor 00bcc7c0) is in the base DXBaseTexture region; size is the base size
+struct	DirectX::DXTexture	0x08	DirectX::DXBaseTexture	no own fields; the only accessed offset (0x04, released via vfunc in ctor_dtor 00bcc390) is in the base DXBaseTexture region; size is the base size
+struct	DirectX::DXVolumeTexture	0x08	DirectX::DXBaseTexture	no own fields; the only accessed offset (0x04, released via vfunc in ctor_dtor 00bcd4e0) is in the base DXBaseTexture region; size is the base size
+
+struct	DirectX::DeviceAxisBinding	0x20	DirectX::DeviceValueBinding	base DeviceValueBinding size 0x08; ctor 00bcf330 stores six params at 0x08-0x1c; size is a minimum (last field 0x1c)
+field	DirectX::DeviceAxisBinding	0x08	uint	field_08	ctor param_3
+field	DirectX::DeviceAxisBinding	0x0c	uint	field_0c	ctor param_4
+field	DirectX::DeviceAxisBinding	0x10	uint	field_10	ctor param_5
+field	DirectX::DeviceAxisBinding	0x14	uint	field_14	ctor param_6
+field	DirectX::DeviceAxisBinding	0x18	uint	field_18	ctor param_7
+field	DirectX::DeviceAxisBinding	0x1c	uint	field_1c	ctor param_8
+
+struct	DirectX::DeviceSwitchBinding	0x29	DirectX::DeviceValueBinding	base DeviceValueBinding size 0x08; ctor 00bcf050 (also appends to a list) stores params at 0x08-0x18, zeroes 0x1c, 0x20, 0x28; size is a minimum (last field 0x28)
+field	DirectX::DeviceSwitchBinding	0x08	uint	field_08	ctor param_3
+field	DirectX::DeviceSwitchBinding	0x0c	uint	field_0c	ctor param_4
+field	DirectX::DeviceSwitchBinding	0x10	uint	field_10	ctor param_5
+field	DirectX::DeviceSwitchBinding	0x14	uint	field_14	ctor param_6
+field	DirectX::DeviceSwitchBinding	0x18	uint	field_18	ctor param_7
+field	DirectX::DeviceSwitchBinding	0x1c	uint	field_1c	zeroed in ctor
+field	DirectX::DeviceSwitchBinding	0x20	uint	field_20	zeroed in ctor
+field	DirectX::DeviceSwitchBinding	0x28	bool	field_28	zeroed in ctor
+
+struct	DirectX::MouseAxisBinding	0x1c	DirectX::DeviceValueBinding	base DeviceValueBinding size 0x08; ctor 00bcf250 stores params at 0x08/0x0c, zeroes 0x10, sets 0x14 and 0x18 to 1.0f; exact size not visible (last field 0x18)
+field	DirectX::MouseAxisBinding	0x08	uint	field_08	ctor param_3
+field	DirectX::MouseAxisBinding	0x0c	uint	field_0c	ctor param_4
+field	DirectX::MouseAxisBinding	0x10	uint	field_10	zeroed in ctor
+field	DirectX::MouseAxisBinding	0x14	float	field_14	1.0f in ctor (0x3f800000); used as a multiplier in a method
+field	DirectX::MouseAxisBinding	0x18	float	scale_18	1.0f in ctor; multiplied with a float in two methods
+
+struct	DirectX::DynamicVB	0x15	DirectX::StaticVB	base StaticVB size 0x11; ctor 00538980 calls StaticVB ctor then sets its own flag at 0x14; size is a minimum
+field	DirectX::DynamicVB	0x14	bool	dynamic_14	set to 1 in ctor_dtor 00538980
+
+struct	sr::srConfig	0x1e8	Elemental::ElementalConfig	base ElementalConfig size 0x7c; ctor 00730190 zeroes/initialises 0x80-0x1e4; Handle pairs use the same pattern as ElementalConfig (check word at +4); size is a minimum (last field 0x1e4)
+field	sr::srConfig	0x80	float	field_80	constant 0x3f9c61aa in ctor (float literal)
+field	sr::srConfig	0x84	float	field_84	constant 0x3fbde44e in ctor
+field	sr::srConfig	0x88	float	field_88	constant 0x3fc90fdb (pi/2) in ctor
+field	sr::srConfig	0x8c	bool	field_8c	zeroed in ctor
+field	sr::srConfig	0x90	int	field_90	0x32 in ctor
+field	sr::srConfig	0x94	int	field_94	2 in ctor
+field	sr::srConfig	0xa0	float	field_a0	0x3e19999a (0.15f) in ctor
+field	sr::srConfig	0xa4	float	field_a4	0x7f7fffff (FLT_MAX) in ctor
+field	sr::srConfig	0xa8	float	field_a8	0.75f in ctor
+field	sr::srConfig	0xac	float	field_ac	0.75f in ctor
+field	sr::srConfig	0xb0	float	field_b0	0.5f in ctor
+field	sr::srConfig	0xb4	float	field_b4	5.0f in ctor
+field	sr::srConfig	0xb8	Handle	handle_b8	handle pair with check word 0xbc (defaults DAT_01277b08/0c in ctor)
+field	sr::srConfig	0xbc	uint	check_bc	check word of 0xb8
+field	sr::srConfig	0xc0	Handle	handle_c0	handle pair with check word 0xc4 (copy of 0xb8 in ctor)
+field	sr::srConfig	0xc4	uint	check_c4	check word of 0xc0
+field	sr::srConfig	0xc8	Handle	handle_c8	handle pair with check word 0xcc
+field	sr::srConfig	0xcc	uint	check_cc	check word of 0xc8
+field	sr::srConfig	0xd0	Handle	handle_d0	handle pair with check word 0xd4
+field	sr::srConfig	0xd4	uint	check_d4	check word of 0xd0
+field	sr::srConfig	0xd8	Handle	handle_d8	handle pair with check word 0xdc (copy of 0xd0 in ctor)
+field	sr::srConfig	0xdc	uint	check_dc	check word of 0xd8
+field	sr::srConfig	0xe0	Handle	handle_e0	handle pair with check word 0xe4
+field	sr::srConfig	0xe4	uint	check_e4	check word of 0xe0
+field	sr::srConfig	0xe8	Handle	handle_e8	handle pair with check word 0xec
+field	sr::srConfig	0xec	uint	check_ec	check word of 0xe8
+field	sr::srConfig	0xf0	Handle	handle_f0	handle pair with check word 0xf4
+field	sr::srConfig	0xf4	uint	check_f4	check word of 0xf0
+field	sr::srConfig	0xf8	Handle	handle_f8	handle pair with check word 0xfc
+field	sr::srConfig	0xfc	uint	check_fc	check word of 0xf8
+field	sr::srConfig	0x100	Handle	handle_100	handle pair with check word 0x104
+field	sr::srConfig	0x104	uint	check_104	check word of 0x100
+field	sr::srConfig	0x108	Handle	handle_108	handle pair with check word 0x10c
+field	sr::srConfig	0x10c	uint	check_10c	check word of 0x108
+field	sr::srConfig	0x110	Handle	handle_110	handle pair with check word 0x114
+field	sr::srConfig	0x114	uint	check_114	check word of 0x110
+field	sr::srConfig	0x118	Handle	handle_118	handle pair with check word 0x11c
+field	sr::srConfig	0x11c	uint	check_11c	check word of 0x118
+field	sr::srConfig	0x120	Handle	handle_120	handle pair with check word 0x124
+field	sr::srConfig	0x124	uint	check_124	check word of 0x120
+field	sr::srConfig	0x128	Handle	handle_128	handle pair with check word 0x12c
+field	sr::srConfig	0x12c	uint	check_12c	check word of 0x128
+field	sr::srConfig	0x130	Handle	handle_130	handle pair with check word 0x134
+field	sr::srConfig	0x134	uint	check_134	check word of 0x130
+field	sr::srConfig	0x138	Handle	handle_138	handle pair with check word 0x13c
+field	sr::srConfig	0x13c	uint	check_13c	check word of 0x138
+field	sr::srConfig	0x140	Handle	handle_140	handle pair with check word 0x144
+field	sr::srConfig	0x144	uint	check_144	check word of 0x140
+field	sr::srConfig	0x148	Handle	handle_148	handle pair with check word 0x14c
+field	sr::srConfig	0x14c	uint	check_14c	check word of 0x148
+field	sr::srConfig	0x150	uint[0x13]	field_150	dwords 0x150-0x198, zeroed in ctor 00730190
+field	sr::srConfig	0x19c	int	count_19c	loop bound in two methods
+field	sr::srConfig	0x1a0	uint	field_1a0	zeroed in ctor
+field	sr::srConfig	0x1a4	void*	records_1a4	8-byte records, count at ptr-4; freed via eh vector dtor in ctor_dtor 0072fcb0
+field	sr::srConfig	0x1a8	uint	field_1a8	zeroed in ctor
+field	sr::srConfig	0x1ac	void*	array_1ac	4-byte entries (vfunc stride 4); freed in ctor_dtor
+field	sr::srConfig	0x1b0	uint[3]	field_1b0	0x1b0, 0x1b4, 0x1b8 zeroed in ctor
+field	sr::srConfig	0x1bc	void*	records_1bc	8-byte records, count at ptr-4; freed via eh vector dtor in ctor_dtor
+field	sr::srConfig	0x1c0	uint	field_1c0	zeroed in ctor
+field	sr::srConfig	0x1c4	void*	field_1c4	freed in ctor_dtor (null-checked); zeroed in ctor
+field	sr::srConfig	0x1c8	uint	field_1c8	zeroed in ctor
+field	sr::srConfig	0x1cc	void*	object_1cc	object with vfunc +0x1c called in ctor_dtor; zeroed in ctor
+field	sr::srConfig	0x1d0	float	field_1d0	8.0f (0x41000000) in ctor
+field	sr::srConfig	0x1d4	void*	object_1d4	object with vfunc +0x10 called in ctor_dtor; zeroed in ctor
+field	sr::srConfig	0x1d8	float[4]	field_1d8	1.0f each (0x1d8-0x1e4) in ctor
+
+struct	Elemental::Camera	0x44e	Elemental::Group	base Group size 0x160 (Child 0x150); ctor 00541e10 calls Group ctor then zeroes 0x160-0x184 and 0x440-0x448; exact size not visible (last field 0x44d)
+field	Elemental::Camera	0x160	uint	field_160	zeroed in ctor
+field	Elemental::Camera	0x164	void*	array_164	freed in ctor_dtor 0053e270 (null-checked); zeroed in ctor
+field	Elemental::Camera	0x168	uint	field_168	zeroed in ctor; compared with 1 in a method
+field	Elemental::Camera	0x16c	int	count_16c	loop bound in four methods (owner array not decoded)
+field	Elemental::Camera	0x170	int	field_170	zeroed in ctor; compared with a count in a method
+field	Elemental::Camera	0x174	void*	array_174	freed in ctor_dtor 0053e270 (null-checked); zeroed in ctor
+field	Elemental::Camera	0x178	int	field_178	zeroed in ctor; compared with a count in a method
+field	Elemental::Camera	0x17c	uint	field_17c	zeroed in ctor
+field	Elemental::Camera	0x180	void*	records_180	array of 0x10-byte records (capacity 6 = 0x60 bytes, allocated in a method); freed in ctor_dtor 0053e270
+field	Elemental::Camera	0x184	int	count_184	record count for the array at 0x180 (max 6); zeroed in ctor
+field	Elemental::Camera	0x188	float	field_188	set to 1.0f in a method
+field	Elemental::Camera	0x18c	float[2]	field_18c	8-byte value; passed by pointer to a vfunc in ctor 00541e10
+field	Elemental::Camera	0x194	float[2]	field_194	8-byte value copied in a method
+field	Elemental::Camera	0x19c	int	field_19c	copied in a method
+field	Elemental::Camera	0x1a0	uint	field_1a0	read in a method
+field	Elemental::Camera	0x1f0	float[2]	field_1f0	8-byte value copied in a method
+field	Elemental::Camera	0x1f8	float[2]	field_1f8	8-byte value copied in a method
+field	Elemental::Camera	0x440	Handle	handle_440	handle into g_HandleTable (check word 0x440 in g_HandleTable_check path); released in ctor 00541e10; zeroed in ctor
+field	Elemental::Camera	0x444	uint	field_444	zeroed in ctor
+field	Elemental::Camera	0x448	uint	field_448	zeroed in ctor
+field	Elemental::Camera	0x44c	bool	field_44c	copied to a second object in a method
+field	Elemental::Camera	0x44d	bool	field_44d	set to 1 in a method

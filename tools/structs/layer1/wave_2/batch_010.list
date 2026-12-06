@@ -1,0 +1,28 @@
+# wave 2 batch 010: 10 classes. Output: tools/structs/layer1/wave_2/batch_010.tsv
+class PCNetwork::GameClient	5 methods	direct bases: Netlib::DyconetClient@0x0
+  base Netlib::DyconetClient at 0x0: SPEC size 0x15fc (its base Netlib::Moniker) in tools/structs/layer1/wave_1/batch_032.tsv
+class PCNetwork::PartyClient	4 methods	direct bases: Netlib::DyconetClient@0x0
+  base Netlib::DyconetClient at 0x0: SPEC size 0x15fc (its base Netlib::Moniker) in tools/structs/layer1/wave_1/batch_032.tsv
+class Netlib::DyconetClientTransaction	5 methods	direct bases: Netlib::DyconetHiveTransaction@0x0
+  base Netlib::DyconetHiveTransaction at 0x0: SPEC size 0xf0 (its base Netlib::Transaction) in tools/structs/layer1/wave_1/batch_033.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 006405e0 (filed as Netlib::NetworkAddress::ctor_dtor)
+class Netlib::DyconetConnectionTransaction	5 methods	direct bases: Netlib::DyconetHiveTransaction@0x0
+  base Netlib::DyconetHiveTransaction at 0x0: SPEC size 0xf0 (its base Netlib::Transaction) in tools/structs/layer1/wave_1/batch_033.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 006407e0 (filed as Netlib::NetworkAddress::ctor_dtor)
+class Netlib::UserTransaction	5 methods	direct bases: Netlib::DyconetHiveTransaction@0x0
+  base Netlib::DyconetHiveTransaction at 0x0: SPEC size 0xf0 (its base Netlib::Transaction) in tools/structs/layer1/wave_1/batch_033.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 004d4bd0 (filed as Netlib::UserIdentifier::ctor_dtor)
+class PCNetwork::GameClientTransaction	5 methods	direct bases: Netlib::DyconetHiveTransaction@0x0
+  base Netlib::DyconetHiveTransaction at 0x0: SPEC size 0xf0 (its base Netlib::Transaction) in tools/structs/layer1/wave_1/batch_033.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 0067cce0 (filed as Netlib::NetworkAddress::ctor_dtor)
+class PCNetwork::GameStateTransaction	5 methods	direct bases: Netlib::DyconetHiveTransaction@0x0
+  base Netlib::DyconetHiveTransaction at 0x0: SPEC size 0xf0 (its base Netlib::Transaction) in tools/structs/layer1/wave_1/batch_033.tsv
+class PCNetwork::GameUserTransaction	5 methods	direct bases: Netlib::DyconetHiveTransaction@0x0
+  base Netlib::DyconetHiveTransaction at 0x0: SPEC size 0xf0 (its base Netlib::Transaction) in tools/structs/layer1/wave_1/batch_033.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 0067cb80 (filed as Netlib::UserIdentifier::ctor_dtor)
+class PCNetwork::PartyClientTransaction	5 methods	direct bases: Netlib::DyconetHiveTransaction@0x0
+  base Netlib::DyconetHiveTransaction at 0x0: SPEC size 0xf0 (its base Netlib::Transaction) in tools/structs/layer1/wave_1/batch_033.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 0067cf80 (filed as Netlib::NetworkAddress::ctor_dtor)
+class PCNetwork::PartyStateTransaction	5 methods	direct bases: Netlib::DyconetHiveTransaction@0x0
+  base Netlib::DyconetHiveTransaction at 0x0: SPEC size 0xf0 (its base Netlib::Transaction) in tools/structs/layer1/wave_1/batch_033.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 0067ce20 (filed as Netlib::KeyPair::ctor_dtor)

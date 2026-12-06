@@ -1,0 +1,21 @@
+# wave 2 batch 004: 10 classes. Output: tools/structs/layer1/wave_2/batch_004.tsv
+class Anim::AnimTransition	30 methods	direct bases: Anim::AnimState@0x0
+  base Anim::AnimState at 0x0: SPEC size 0x20 (its base Connect::NodeLite) in tools/structs/layer1/wave_1/batch_013.tsv
+class sr::BipedAnimStateEngine	6 methods	direct bases: Anim::AnimStateEngine@0x0
+  base Anim::AnimStateEngine at 0x0: SPEC size 0x70 (its base Connect::Node) in tools/structs/layer1/wave_1/batch_006.tsv
+class sr::ObjectAnimStateEngine	8 methods	direct bases: Anim::AnimStateEngine@0x0
+  base Anim::AnimStateEngine at 0x0: SPEC size 0x70 (its base Connect::Node) in tools/structs/layer1/wave_1/batch_006.tsv
+class sr::WeaponAnimStateEngine	15 methods	direct bases: Anim::AnimStateEngine@0x0
+  base Anim::AnimStateEngine at 0x0: SPEC size 0x70 (its base Connect::Node) in tools/structs/layer1/wave_1/batch_006.tsv
+class Anim::AnimMultiHolderSlot	4 methods	direct bases: Anim::BlendBaseSlot@0x0
+  base Anim::BlendBaseSlot at 0x0: SPEC size 0x0c (its base Connect::NodeLite) in tools/structs/layer1/wave_1/batch_013.tsv
+class Anim::BlendSlot	3 methods	direct bases: Anim::BlendBaseSlot@0x0
+  base Anim::BlendBaseSlot at 0x0: SPEC size 0x0c (its base Connect::NodeLite) in tools/structs/layer1/wave_1/batch_013.tsv
+class Anim::SpeedBlendHolderSlot	5 methods	direct bases: Anim::BlendBaseSlot@0x0
+  base Anim::BlendBaseSlot at 0x0: SPEC size 0x0c (its base Connect::NodeLite) in tools/structs/layer1/wave_1/batch_013.tsv
+class Anim::AnimAimPoseHolder	27 methods	direct bases: Anim::BlenderNodeBase@0x0
+  base Anim::BlenderNodeBase at 0x0: SPEC size 0x08 (its base Connect::NodeLite) in tools/structs/layer1/wave_1/batch_014.tsv
+class Anim::AnimBlender	24 methods	direct bases: Anim::BlenderNodeBase@0x0
+  base Anim::BlenderNodeBase at 0x0: SPEC size 0x08 (its base Connect::NodeLite) in tools/structs/layer1/wave_1/batch_014.tsv
+class Anim::AnimHolder	20 methods	direct bases: Anim::BlenderNodeBase@0x0
+  base Anim::BlenderNodeBase at 0x0: SPEC size 0x08 (its base Connect::NodeLite) in tools/structs/layer1/wave_1/batch_014.tsv

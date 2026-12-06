@@ -1,0 +1,39 @@
+# Struct spec, wave 2 batch 006. Layer 1 (layout). Format as adept_entity.tsv.
+# Base specs are missing for CXuiControlImpl, CXuiListImpl, CXuiListItemImpl, CXuiSceneImpl: their sizes are not known, so the struct sizes below are lower bounds where the base size is unknown.
+struct	CXUIBaseSpinnerArrow	0x04	CXuiControlImpl	base size unknown (no spec, no ctor found); no own fields used by its only method (vf01); size is a LOWER bound
+struct	CSRBaseList	0x08	CXuiListImpl	base size unknown (no spec, no ctor found); vf02/vf03 read one own field at 0x04 (control handle passed to Xui_GetControlInt); size is a LOWER bound
+field	CSRBaseList	0x04	void*	controlHandle	passed to Xui_GetControlInt in vf02 (read only)
+struct	CXUIBaseSpinner	0x04	CXuiListImpl	base size unknown (no spec, no ctor found); no own fields used by its only method (vf01); size is a LOWER bound
+struct	CXUICreditsList	0x04	CXuiListImpl	base size unknown (no spec, no ctor found); no own fields used by its only method (vf01); size is a LOWER bound
+struct	CXUIDedicatedServerList	0x38	CXuiListImpl	base size unknown; ctor (00422cd0) writes own fields from 0x04 and stores vftable at 0x00, no base ctor call seen (base inlined?); size is a minimum (last field 0x34)
+field	CXUIDedicatedServerList	0x04	uint	field_04	zeroed in ctor
+field	CXUIDedicatedServerList	0x08	uint	field_08	zeroed in ctor
+field	CXUIDedicatedServerList	0x0c	uint	field_0c	zeroed in ctor
+field	CXUIDedicatedServerList	0x10	uint	field_10	zeroed in ctor
+field	CXUIDedicatedServerList	0x14	uint	field_14	zeroed in ctor
+field	CXUIDedicatedServerList	0x18	uint	field_18	zeroed in ctor
+field	CXUIDedicatedServerList	0x1c	uint	field_1c	zeroed in ctor
+field	CXUIDedicatedServerList	0x20	uint	field_20	zeroed in ctor
+field	CXUIDedicatedServerList	0x24	uint	field_24	zeroed in ctor
+field	CXUIDedicatedServerList	0x34	uint	field_34	zeroed in ctor (gap 0x28-0x33 not touched by ctor or methods)
+struct	CXUIMultiplayerSessionList	0x04	CXuiListImpl	base size unknown (no spec, no ctor found); no own fields used by its only method (vf01); size is a LOWER bound
+struct	CSRListItem	0x04	CXuiListItemImpl	base size unknown (no spec, no ctor found); no own fields used by its only method (vf01); size is a LOWER bound
+struct	CXUIBaseSpinnerItem	0x04	CXuiListItemImpl	base size unknown (no spec, no ctor found); no own fields used by its only method (vf01); size is a LOWER bound
+struct	CXUIBaseScene	0x51	CXuiSceneImpl	base size unknown (no spec, no ctor found); own offsets 0x04-0x50 come from vf02 (Xui lookups by name); 0x04 may belong to the base; size from last field 0x50 (byte) is a minimum
+field	CXUIBaseScene	0x04	void*	xuiScene	passed as the owner of the named lookups in vf02 (read only)
+field	CXUIBaseScene	0x08	void*	pcGuideButton	found by Xui_FindNamedEntryChecked / Iter_WalkChildrenRecursive for L"PCGuideButton"; zeroed if not found
+field	CXUIBaseScene	0x0c	void*	xboxBackButton	lookup L"XboxBackButton"
+field	CXUIBaseScene	0x10	void*	xboxSelectButton	lookup L"XboxSelectButton"
+field	CXUIBaseScene	0x14	void*	xboxPartyButton	lookup L"XboxPartyButton"
+field	CXUIBaseScene	0x18	void*	xboxXButton	lookup L"XboxXButton"
+field	CXUIBaseScene	0x1c	void*	txtHelp	lookup L"txt_help" / L"txt_Help"
+field	CXUIBaseScene	0x20	void*	txtHelp1	lookup L"txt_help1" / L"txt_Help1"
+field	CXUIBaseScene	0x2c	uint	field_2c	copied from the first dword of *param_2 in vf02
+field	CXUIBaseScene	0x30	uint	field_30	copied from the second dword of *param_2 in vf02
+field	CXUIBaseScene	0x3c	void*	returnButton	lookup L"Return"
+field	CXUIBaseScene	0x40	void*	endReturnButton	lookup L"EndReturn"
+field	CXUIBaseScene	0x44	void*	field_44	pointer slot written by an Xui lookup in vf02 (name not evidenced)
+field	CXUIBaseScene	0x50	bool	field_50	set to 1 in a method (flag)
+struct	Adept::ComponentModelClassData	0x28	Connect::NodeClassData	base NodeClassData (size 0x20 from its spec); own fields 0x20 and 0x24 stored by ctor 0052f330 after the Connect::ClassData base call; size is a minimum
+field	Adept::ComponentModelClassData	0x20	uint	field_20	stored from param_8 in ctor 0052f330
+field	Adept::ComponentModelClassData	0x24	uint	field_24	stored from param_9 in ctor 0052f330

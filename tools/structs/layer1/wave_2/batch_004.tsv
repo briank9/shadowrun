@@ -1,0 +1,123 @@
+# Struct spec, layer 1 (layout), wave 2 batch 004. Evidence: ctor/dtor bodies (ctor_dtor functions) and field_usage.py offsets.
+struct	Anim::AnimTransition	0xaa	Anim::AnimState	base 0x00-0x1f (Anim::AnimState, size 0x20); size is a minimum (last field 0xa9); own init follows AnimState ctor call in 004a73d0
+field	Anim::AnimTransition	0x24	int	field_24	zeroed in ctor; 1/3 tested in 14 methods
+field	Anim::AnimTransition	0x28	int	field_28	compared with a local in 3 methods
+field	Anim::AnimTransition	0x2c	int	field_2c	read/written in 2 methods
+field	Anim::AnimTransition	0x30	int	field_30	-2 in ctor
+field	Anim::AnimTransition	0x34	int	field_34	zeroed in ctor
+field	Anim::AnimTransition	0x38	void*	obj_38	object pointer, null-checked in 14 methods; zeroed in ctor
+field	Anim::AnimTransition	0x3c	void*	obj_3c	zeroed in ctor; null-checked in 4 methods
+field	Anim::AnimTransition	0x40	void*	obj_40	zeroed in ctor; vfunc +0x40 called on it
+field	Anim::AnimTransition	0x44	void*	obj_44	zeroed in ctor; read in 13 methods
+field	Anim::AnimTransition	0x48	int	field_48	read in 2 methods
+field	Anim::AnimTransition	0x4c	int	field_4c	zeroed in ctor; compared with 1 and 2
+field	Anim::AnimTransition	0x50	int	field_50	zeroed in ctor; read in 2 methods
+field	Anim::AnimTransition	0x54	int	field_54	4 in ctor
+field	Anim::AnimTransition	0x58	int	field_58	4 in ctor
+field	Anim::AnimTransition	0x5c	int	field_5c	zeroed in ctor
+field	Anim::AnimTransition	0x60	int	field_60	-1 in ctor
+field	Anim::AnimTransition	0x64	int	field_64	zeroed in ctor
+field	Anim::AnimTransition	0x68	float	field_68	-1.0 in ctor; divisor/compare in methods
+field	Anim::AnimTransition	0x6c	float	field_6c	-1.0 in ctor
+field	Anim::AnimTransition	0x70	float	field_70	zeroed in ctor; subtracted from 0x7c in a method
+field	Anim::AnimTransition	0x74	float	field_74	zeroed in ctor
+field	Anim::AnimTransition	0x78	float	field_78	1.0 in ctor
+field	Anim::AnimTransition	0x7c	float	field_7c	1.0 in ctor
+field	Anim::AnimTransition	0x80	float	field_80	0.2 (0x3e4ccccd) in ctor
+field	Anim::AnimTransition	0x84	float	field_84	0.2 (0x3e4ccccd) in ctor
+field	Anim::AnimTransition	0x88	uint	field_88	zeroed in ctor
+field	Anim::AnimTransition	0x8c	int	field_8c	1 in ctor
+field	Anim::AnimTransition	0x90	void*	ptr_90	zeroed in ctor
+field	Anim::AnimTransition	0x94	void*	ptr_94	zeroed in ctor; vfunc +0x78 called when non-null
+field	Anim::AnimTransition	0x98	float	field_98	copied from 0x68 in a method
+field	Anim::AnimTransition	0x9c	float	field_9c	set from a float parameter
+field	Anim::AnimTransition	0xa0	int	field_a0	-1 in ctor
+field	Anim::AnimTransition	0xa4	bool	field_a4	zeroed in ctor
+field	Anim::AnimTransition	0xa5	bool	field_a5	1 in ctor
+field	Anim::AnimTransition	0xa6	bool	field_a6	1 in ctor
+field	Anim::AnimTransition	0xa7	bool	field_a7	zeroed in ctor
+field	Anim::AnimTransition	0xa8	bool	field_a8	1 in ctor
+field	Anim::AnimTransition	0xa9	bool	field_a9	zeroed in ctor
+
+struct	sr::BipedAnimStateEngine	0x7c	Anim::AnimStateEngine	base 0x00-0x6f (Anim::AnimStateEngine, size 0x70); size is a minimum (last field 0x78); ctor 008c5470
+field	sr::BipedAnimStateEngine	0x70	float	field_70	pi/2 (0x3fc90fdb) in ctor
+field	sr::BipedAnimStateEngine	0x74	bool	field_74	zeroed in ctor
+field	sr::BipedAnimStateEngine	0x78	int	field_78	zeroed in ctor
+
+struct	sr::ObjectAnimStateEngine	0x70	Anim::AnimStateEngine	no own fields: the only offset used (0x60) is inside the base; no ctor found by name in the function index, so size is the base size (minimum)
+
+struct	sr::WeaponAnimStateEngine	0x104	Anim::AnimStateEngine	base 0x00-0x6f (Anim::AnimStateEngine, size 0x70); size is a minimum (last field 0x103); ctor 008c4540, dtor 008c2b90
+field	sr::WeaponAnimStateEngine	0x70	float	field_70	0.5 (0x3f000000) in ctor
+field	sr::WeaponAnimStateEngine	0x74	void*	ptr_74	zeroed in ctor; +0x24 read through it in 2 methods
+field	sr::WeaponAnimStateEngine	0x78	void*	ptr_78	zeroed in ctor; +0x24 read through it in 2 methods
+field	sr::WeaponAnimStateEngine	0x7c	uint[5]	field_7c	0x7c-0x8f zeroed in ctor
+field	sr::WeaponAnimStateEngine	0x90	void*	ptr_90	zeroed in ctor
+field	sr::WeaponAnimStateEngine	0x94	void*	ptr_94	zeroed in ctor; dereferenced in 3 methods
+field	sr::WeaponAnimStateEngine	0x98	uint	field_98	zeroed in ctor
+field	sr::WeaponAnimStateEngine	0x9c	void*	ptr_9c	zeroed in ctor; dereferenced in 3 methods
+field	sr::WeaponAnimStateEngine	0xa0	uint[15]	field_a0	0xa0-0xdb zeroed in ctor
+field	sr::WeaponAnimStateEngine	0xdc	uint	field_dc	zeroed in ctor
+field	sr::WeaponAnimStateEngine	0xe0	void*	buf_e0	byte buffer allocated in ctor (bad_alloc::ctor_dtor, 0x1b bytes), freed in dtor
+field	sr::WeaponAnimStateEngine	0xe4	int	buf_size_e4	0x1b in ctor (buffer size in bytes)
+field	sr::WeaponAnimStateEngine	0xe8	float	field_e8	1.0 in ctor
+field	sr::WeaponAnimStateEngine	0xec	int	field_ec	zeroed in ctor; read in 2 methods
+field	sr::WeaponAnimStateEngine	0xf0	int	field_f0	zeroed in ctor; read in 2 methods
+field	sr::WeaponAnimStateEngine	0xf4	Handle	hRef_f4	handle into g_HandleTable, validated with g_HandleTable_check
+field	sr::WeaponAnimStateEngine	0xf8	bool	field_f8	zeroed in ctor
+field	sr::WeaponAnimStateEngine	0xfc	float	field_fc	1.0 in ctor
+field	sr::WeaponAnimStateEngine	0x100	bool	field_100	zeroed in ctor
+field	sr::WeaponAnimStateEngine	0x101	bool	field_101	zeroed in ctor; set in 2 methods
+field	sr::WeaponAnimStateEngine	0x102	bool	field_102	zeroed in ctor; set in 2 methods
+field	sr::WeaponAnimStateEngine	0x103	bool	field_103	zeroed in ctor; set in 2 methods
+
+struct	Anim::AnimMultiHolderSlot	0x28	Anim::BlendBaseSlot	base 0x00-0x0b (Anim::BlendBaseSlot, size 0x0c); exact size unknown (last field 0x24); ctor 004a2680
+field	Anim::AnimMultiHolderSlot	0x0c	int	field_0c	zeroed in ctor
+field	Anim::AnimMultiHolderSlot	0x10	int	field_10	zeroed in ctor
+field	Anim::AnimMultiHolderSlot	0x14	int	field_14	-4 in ctor
+field	Anim::AnimMultiHolderSlot	0x18	int	field_18	4 in ctor
+field	Anim::AnimMultiHolderSlot	0x1c	int	field_1c	4 in ctor
+field	Anim::AnimMultiHolderSlot	0x20	bool	field_20	zeroed in ctor
+field	Anim::AnimMultiHolderSlot	0x21	bool	field_21	zeroed in ctor
+field	Anim::AnimMultiHolderSlot	0x22	bool	field_22	zeroed in ctor
+field	Anim::AnimMultiHolderSlot	0x23	bool	field_23	1 in ctor
+field	Anim::AnimMultiHolderSlot	0x24	int	field_24	12 (0xc) in ctor
+
+struct	Anim::BlendSlot	0x20	Anim::BlendBaseSlot	base 0x00-0x0b (Anim::BlendBaseSlot, size 0x0c); 0x0c-0x17 not used by any method; size is a minimum (last field 0x1c); no ctor found in the function index
+field	Anim::BlendSlot	0x18	float	field_18	read in 1 method
+field	Anim::BlendSlot	0x1c	float	field_1c	set to field_18 squared in 1 method
+
+struct	Anim::SpeedBlendHolderSlot	0x1c	Anim::BlendBaseSlot	base 0x00-0x0b (Anim::BlendBaseSlot, size 0x0c); size is a minimum (last field 0x18); ctor 004ad550
+field	Anim::SpeedBlendHolderSlot	0x0c	int	field_0c	zeroed in ctor
+field	Anim::SpeedBlendHolderSlot	0x10	int	field_10	zeroed in ctor
+field	Anim::SpeedBlendHolderSlot	0x14	int	field_14	zeroed in ctor
+field	Anim::SpeedBlendHolderSlot	0x18	int	field_18	zeroed in ctor
+
+struct	Anim::AnimAimPoseHolder	0x10	Anim::BlenderNodeBase	base 0x00-0x07 (Anim::BlenderNodeBase, size 0x08); size is a minimum (last field 0x0c); ctor/dtor 004a2230
+field	Anim::AnimAimPoseHolder	0x08	void*	items_08	pointer array; vfunc +0x10 called on each element in dtor, then freed
+field	Anim::AnimAimPoseHolder	0x0c	int	count_0c	loop bound for items_08
+
+struct	Anim::AnimBlender	0x85	Anim::BlenderNodeBase	base 0x00-0x07 (Anim::BlenderNodeBase, size 0x08); size is a minimum (last field 0x84); ctor 004a9160, dtor 004a9360
+field	Anim::AnimBlender	0x08	void*[9]	items_08	9-slot pointer array (0x08-0x2b); vfunc +0x10 on each in dtor
+field	Anim::AnimBlender	0x2c	int	count_2c	loop bound for items_08 (dtor)
+field	Anim::AnimBlender	0x30	int	capacity_30	9 in ctor
+field	Anim::AnimBlender	0x34	bool	field_34	zeroed in ctor; read in 2 methods
+field	Anim::AnimBlender	0x38	void*	ptr_38	zeroed in ctor; null-checked in 2 methods
+field	Anim::AnimBlender	0x3c	void*	ptr_3c	zeroed in ctor; null-checked in 2 methods
+field	Anim::AnimBlender	0x40	void*	ptr_40	zeroed in ctor; null-checked in 2 methods
+field	Anim::AnimBlender	0x44	uint	field_44	zeroed in ctor
+field	Anim::AnimBlender	0x48	float[15]	field_48	0x48-0x83: 15 floats (ctor copies DAT_012779a8/ac/b0 triplets; methods write floats)
+field	Anim::AnimBlender	0x84	bool	field_84	1/0 flag; set in 3 methods
+
+struct	Anim::AnimHolder	0x80	Anim::BlenderNodeBase	base 0x00-0x07 (Anim::BlenderNodeBase, size 0x08); size is a minimum (last field 0x7c); ctor 004b2b90, dtor 004b2c50
+field	Anim::AnimHolder	0x08	uint	field_08	zeroed in ctor; set from DAT_01277b08 in 3 methods
+field	Anim::AnimHolder	0x0c	uint	field_0c	zeroed in ctor; set from DAT_01277b0c in 3 methods
+field	Anim::AnimHolder	0x10	void*	ptr_10	buffer with a refcount at -4 (InterlockedDecrement in dtor); zeroed in ctor
+field	Anim::AnimHolder	0x14	bool	field_14	zeroed in 1 method
+field	Anim::AnimHolder	0x15	bool	field_15	zeroed in ctor; tested in 3 methods
+field	Anim::AnimHolder	0x16	bool	field_16	zeroed in 5 methods
+field	Anim::AnimHolder	0x18	float	field_18	1.0 in ctor
+field	Anim::AnimHolder	0x1c	float	field_1c	1.0 in ctor
+field	Anim::AnimHolder	0x20	float	field_20	1.0 in ctor; divisor in 5 methods
+field	Anim::AnimHolder	0x24	bool	field_24	zeroed in ctor
+field	Anim::AnimHolder	0x28	void*	ptr_28	points to this+0x2c (inline) in ctor
+field	Anim::AnimHolder	0x7c	Handle	hRef_7c	zeroed in ctor; g_HandleTable lookup in 2 methods

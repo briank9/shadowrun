@@ -1,0 +1,63 @@
+# wave 2 batch 005 (layer 1: layout). Base at 0x0 for every class here; fields listed only at offsets >= the base SPEC size.
+# Child-pointer arrays (void*[N] at 0x08) take N from the slots before the count field; N is inferred from layout, not confirmed.
+struct	Anim::AnimMultiHolder	0x2c	Anim::BlenderNodeBase	holds up to 5 child node pointers at 0x08; dtor (004a2a70) releases them; base size 0x08 from BlenderNodeBase spec; size is a minimum
+field	Anim::AnimMultiHolder	0x08	void*[5]	child_slots	child pointers, slot i at 0x08+4*i; freed in dtor via vfunc +0x10
+field	Anim::AnimMultiHolder	0x1c	int	child_count	loop count for child_slots (dtor, vf01, vf02)
+field	Anim::AnimMultiHolder	0x20	uint	field_20	compared with a value from the archive in vf01 (capacity-like)
+field	Anim::AnimMultiHolder	0x24	byte	byte_24	passed as address (1 byte) to archive read/write in vf01/vf02
+field	Anim::AnimMultiHolder	0x25	byte	byte_25	set 1/0 in two methods
+field	Anim::AnimMultiHolder	0x28	int	child_index_28	index into child_slots, <0 = none (vf method checks)
+
+struct	Anim::AnimSpeedBlender	0x54	Anim::BlenderNodeBase	ctor 004ad870 runs base ctor then inits 0x20-0x50; size is a minimum
+field	Anim::AnimSpeedBlender	0x08	void*[6]	child_slots	child pointers (6 slots, cap 0x24 = 6); freed in ctor_dtor (004ad8c0) via vfunc +0x10
+field	Anim::AnimSpeedBlender	0x20	int	child_count	zeroed in ctor; loop count for child_slots
+field	Anim::AnimSpeedBlender	0x24	int	slot_cap	6 in ctor; compared with an index in vf method
+field	Anim::AnimSpeedBlender	0x28	void*	ptr_28	zeroed in ctor; null-checked, vfunc +0x10 called in dtor
+field	Anim::AnimSpeedBlender	0x2c	byte	byte_2c	zeroed in ctor and in two methods
+field	Anim::AnimSpeedBlender	0x2d	byte	byte_2d	zeroed in ctor and in two methods
+field	Anim::AnimSpeedBlender	0x30	void*	ptr_30	zeroed in ctor; dereferenced as float** in a method
+field	Anim::AnimSpeedBlender	0x34	uint	field_34	zeroed in ctor and in methods
+field	Anim::AnimSpeedBlender	0x38	float	speed_38	zeroed in ctor; used as float in arithmetic (blend)
+field	Anim::AnimSpeedBlender	0x3c	uint	field_3c	zeroed in ctor; copied with 0x44 in a method
+field	Anim::AnimSpeedBlender	0x40	uint	field_40	zeroed in ctor; copied with 0x48 in a method
+field	Anim::AnimSpeedBlender	0x44	uint	field_44	swapped with 0x3c in a method
+field	Anim::AnimSpeedBlender	0x48	uint	field_48	swapped with 0x40 in a method
+field	Anim::AnimSpeedBlender	0x4c	byte	byte_4c	zeroed/set in methods
+field	Anim::AnimSpeedBlender	0x50	int	field_50	-1 in ctor (unset index)
+
+struct	sr::MeleeComboHolder	0x3c	Anim::BlenderNodeBase	ctor 008c0460 (dtor-side) releases 5 child slots; Handle at 0x34 validated against g_HandleTable; size is a minimum
+field	sr::MeleeComboHolder	0x08	void*[5]	child_slots	child pointers, freed in ctor_dtor via vfunc +0x10; one method writes 1.0f at +0x18 of a child
+field	sr::MeleeComboHolder	0x1c	int	child_count	loop count for child_slots
+field	sr::MeleeComboHolder	0x20	uint	field_20	compared with an index in one method (capacity-like)
+field	sr::MeleeComboHolder	0x26	byte	byte_26	set 0/1 in two methods
+field	sr::MeleeComboHolder	0x28	int	child_index_28	index into child_slots, <0 = none
+field	sr::MeleeComboHolder	0x2c	int	field_2c	-1 in one method
+field	sr::MeleeComboHolder	0x34	Handle	hRef	handle into g_HandleTable, generation-checked (g_HandleTable_check)
+field	sr::MeleeComboHolder	0x38	int	field_38	read in three methods
+
+struct	sr::ReloadComboHolder	0x30	Anim::BlenderNodeBase	ctor 008bf6b0 releases 3 child slots; size is a minimum
+field	sr::ReloadComboHolder	0x08	void*[3]	child_slots	child pointers (count at 0x14), freed in ctor_dtor via vfunc +0x10; one method writes 1.0f at +0x18 of a child
+field	sr::ReloadComboHolder	0x14	int	child_count	loop count for child_slots
+field	sr::ReloadComboHolder	0x18	uint	field_18	compared with an index in one method (capacity-like)
+field	sr::ReloadComboHolder	0x1e	byte	byte_1e	set 0/1 in two methods
+field	sr::ReloadComboHolder	0x20	int	child_index_20	index into child_slots, <0 = none
+field	sr::ReloadComboHolder	0x24	int	field_24	-1 in one method
+field	sr::ReloadComboHolder	0x28	byte	byte_28	tested in one method
+field	sr::ReloadComboHolder	0x29	byte	byte_29	cleared in one method
+field	sr::ReloadComboHolder	0x2c	Handle	hRef	handle into g_HandleTable, generation-checked (g_HandleTable_check)
+
+struct	CStatsList	0x10	CXUIMultiColDisplayList	hidden ctor 00441b80 (filed as std::bad_alloc::ctor_dtor) zeroes 0x04 (inside 2nd base CXuiList at 0x04, not listed) and 0x08, allocs 0x1a700 bytes at 0x0c; dtor 00441c90 frees 0x0c; size is a minimum
+field	CStatsList	0x08	uint	field_08	zeroed in hidden ctor
+field	CStatsList	0x0c	void*	buffer	alloc 0x1a700 in hidden ctor, freed in ctor_dtor (00441c90); null-checked in vf05
+
+struct	CTeamListBase	0x51	CXUIMultiColDisplayList	no ctor in function index; size is a minimum from the single byte field at 0x50
+field	CTeamListBase	0x50	byte	count_50	used as count with stride 0x10 in vf01 (00409df0)
+
+struct	XUI::CSRScoreBoardList	0x10	CXUIMultiColDisplayList	hidden ctor 0044ed00 (filed as std::bad_alloc::ctor_dtor) zeroes 0x04 (inside 2nd base CXuiList, not listed) and 0x08, allocs 0x1a700 at 0x0c; dtor 0044ed70 frees 0x0c; size is a minimum
+field	XUI::CSRScoreBoardList	0x08	uint	field_08	zeroed in hidden ctor
+field	XUI::CSRScoreBoardList	0x0c	void*	buffer	alloc 0x1a700 in hidden ctor, freed in ctor_dtor (0044ed70)
+
+struct	CRaceButton	0x08	CXuiControlImpl	exact alloc 0x08 in factory 00412fb0 (stores CRaceButton vftable, param at +0x04 which may belong to the base); CXuiControlImpl has no spec and no ctor found
+struct	CSRBaseButton	0x0c	CXuiControlImpl	no ctor in function index; size is a minimum; base CXuiControlImpl size unknown
+field	CSRBaseButton	0x08	uint	field_08	read and copied to an out parameter in vf01/vf02/vf03
+struct	CSRUnfocusedControl	0x08	CXuiControlImpl	exact alloc 0x08 in factory 004129a0 (stores CSRUnfocusedControl vftable, param at +0x04 which may belong to the base); CXuiControlImpl has no spec and no ctor found

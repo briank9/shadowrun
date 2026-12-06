@@ -1,0 +1,22 @@
+# wave 2 batch 008: 10 classes. Output: tools/structs/layer1/wave_2/batch_008.tsv
+class Elemental::ChunkyPrimitive	8 methods	direct bases: Elemental::IndexedPrimitive@0x0
+  base Elemental::IndexedPrimitive at 0x0: SPEC size 0x118 (its base Elemental::Primitive) in tools/structs/layer1/wave_1/batch_017.tsv
+class Elemental::FramePrimitive	4 methods	direct bases: Elemental::IndexedPrimitive@0x0
+  base Elemental::IndexedPrimitive at 0x0: SPEC size 0x118 (its base Elemental::Primitive) in tools/structs/layer1/wave_1/batch_017.tsv
+class Elemental::PatchPrimitive	12 methods	direct bases: Elemental::IndexedPrimitive@0x0
+  base Elemental::IndexedPrimitive at 0x0: SPEC size 0x118 (its base Elemental::Primitive) in tools/structs/layer1/wave_1/batch_017.tsv
+class Elemental::ProgressiveIndexedPrimitive	5 methods	direct bases: Elemental::IndexedPrimitive@0x0
+  base Elemental::IndexedPrimitive at 0x0: SPEC size 0x118 (its base Elemental::Primitive) in tools/structs/layer1/wave_1/batch_017.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 00574f80 (filed as std::bad_alloc::ctor_dtor)
+class Elemental::SectorMarkerLight	7 methods	direct bases: Elemental::Light@0x0
+  base Elemental::Light at 0x0: SPEC size 0x564 (its base Elemental::Child) in tools/structs/layer1/wave_1/batch_016.tsv
+class sr::srLight	5 methods	direct bases: Elemental::Light@0x0
+  base Elemental::Light at 0x0: SPEC size 0x564 (its base Elemental::Child) in tools/structs/layer1/wave_1/batch_016.tsv
+class PC::RasterizerPC9	3 methods	direct bases: Elemental::RasterizerElemental@0x0
+  base Elemental::RasterizerElemental at 0x0: SPEC size 0x34 (its base DirectX::Rasterizer) in tools/structs/layer1/wave_1/batch_015.tsv
+class PixelStorm::BakedComponent	6 methods	direct bases: Elemental::SortedPrimitive@0x0
+  base Elemental::SortedPrimitive at 0x0: SPEC size 0xee (its base Elemental::Primitive) in tools/structs/layer1/wave_1/batch_017.tsv
+class PixelStorm::Component	15 methods	direct bases: Elemental::SortedPrimitive@0x0
+  base Elemental::SortedPrimitive at 0x0: SPEC size 0xee (its base Elemental::Primitive) in tools/structs/layer1/wave_1/batch_017.tsv
+class Adept::DecalThread	2 methods	direct bases: Generic::TriggeredThread@0x0
+  base Generic::TriggeredThread at 0x0: SPEC size 0x34 (its base Generic::Thread) in tools/structs/layer1/wave_1/batch_020.tsv

@@ -1,0 +1,41 @@
+# wave 2 batch 012: 10 classes. Layout from ctor/dtor and method use (field_usage.py plus hidden ctors). Offsets below the base size are not listed.
+# Netlib::PipeMessage has no spec and no named ctor. Base size 0x10 is guessed from Netlib::SetVoiceDestinationsMessage ctor (0x04 constant, 0x08 param, 0x0c zeroed before its own fields at 0x10). Other PipeMessage bases below use the same guess.
+struct	PCNetwork::PartyStatusRequestMessage	0x68	Netlib::MessengerMessage	no own fields seen (2 methods, 0 offsets); size is the base size, a minimum
+struct	PCNetwork::PartyStatusResponseMessage	0x87	Netlib::MessengerMessage	base MessengerMessage 0x00-0x67 (its ctor 0068fbf0/0068fe10 also writes base fields 0x04-0x64 inline); own fields from 0x68; size is a minimum (last field 0x86)
+field	PCNetwork::PartyStatusResponseMessage	0x68	void*	field_68	ref-counted buffer pointer, zeroed in ctor; released with InterlockedDecrement on [p-4]
+field	PCNetwork::PartyStatusResponseMessage	0x6c	byte[8]	field_6c	first byte set to 1 in ctor; 8 bytes copied in a method
+field	PCNetwork::PartyStatusResponseMessage	0x74	ushort	field_74	copied in the same method as 0x6c
+field	PCNetwork::PartyStatusResponseMessage	0x85	byte	field_85	zeroed in ctor
+field	PCNetwork::PartyStatusResponseMessage	0x86	byte	field_86	zeroed in ctor
+
+struct	Netlib::DyconetHiveTransactionRequestMessage	0xf64	Netlib::PipeMessage	PipeMessage base size 0x10 (guessed); size is a minimum (last field 0xf60); ctor returns early unless state at 0xf60 is 0, 1 or 2
+field	Netlib::DyconetHiveTransactionRequestMessage	0x10	void*	field_10	pointer to an object with a vftable; vfunc slot 0 called with 1
+field	Netlib::DyconetHiveTransactionRequestMessage	0xaf8	bool	authorized	when set, ctor calls Dyconet_AuthorizeTransaction
+field	Netlib::DyconetHiveTransactionRequestMessage	0xca8	void*	field_ca8	pointer to another message; its +0xb08 dword is read
+field	Netlib::DyconetHiveTransactionRequestMessage	0xf60	int	field_f60	state; ctor only acts for values 0, 1, 2
+
+struct	Netlib::ReplicationMessage	0xb20	Netlib::PipeMessage	PipeMessage base size 0x10 (guessed); byte at 0x04 is tested in a method, inside the base range; size is a minimum (last field 0xb1c)
+field	Netlib::ReplicationMessage	0xb08	void*	field_b08	object pointer; read in ctor and used via +0x8080 then +0x1a0 in the Start/Stop messages
+field	Netlib::ReplicationMessage	0xb18	uint	field_b18	time pair with 0xb1c; 0 and 0x80000000 mean unset (same pattern as DyconetClient)
+field	Netlib::ReplicationMessage	0xb1c	uint	field_b1c	time pair with 0xb18
+
+struct	Netlib::RequestLeaveMessage	0x10	Netlib::PipeMessage	PipeMessage base size 0x10 (guessed); no own fields seen (1 method, 0 offsets); size is the base size, a minimum
+
+struct	Netlib::SetVoiceDestinationsMessage	0x910	Netlib::PipeMessage	PipeMessage base size 0x10 (guessed); ctor (hidden at 00640120) stores its vftable at 0x00 and fills 32 records of 0x48 from 0x10 (vftable at +0, flag byte at +4, 0x80000000 at +0x44); a second loop in the same ctor writes into this area and is not resolved; base pointer at 0x08 is used in methods (inside base range)
+field	Netlib::SetVoiceDestinationsMessage	0x10	byte[0x900]	field_10	32 records of 0x48 bytes set in ctor loop (vftable at +0, flag byte at +4, 0x80000000 at +0x44)
+
+struct	Netlib::StartReplicationRequestMessage	0xb16	Netlib::PipeMessage	PipeMessage base size 0x10 (guessed); size is a minimum (last field 0xb15)
+field	Netlib::StartReplicationRequestMessage	0xb08	void*	field_b08	same object pointer as ReplicationMessage 0xb08
+field	Netlib::StartReplicationRequestMessage	0xb15	bool	field_b15	set to 1 in a method
+
+struct	Netlib::StartReplicationResponseMessage	0xb0c	Netlib::PipeMessage	PipeMessage base size 0x10 (guessed); size is a minimum (last field 0xb08)
+field	Netlib::StartReplicationResponseMessage	0xb08	void*	field_b08	object pointer, read in method
+
+struct	Netlib::StopReplicationRequestMessage	0xb17	Netlib::PipeMessage	PipeMessage base size 0x10 (guessed); ctor calls ReplicationMessage::ctor_dtor on this when param is set, so it shares the 0xb08-0xb1c layout; size is a minimum (last field 0xb16)
+field	Netlib::StopReplicationRequestMessage	0xb08	void*	field_b08	object pointer, same as ReplicationMessage 0xb08
+field	Netlib::StopReplicationRequestMessage	0xb14	bool	field_b14	set to 1 in a method
+field	Netlib::StopReplicationRequestMessage	0xb15	bool	field_b15	zeroed in ctor and a method
+field	Netlib::StopReplicationRequestMessage	0xb16	bool	field_b16	zeroed in ctor and a method
+
+struct	Netlib::StopReplicationResponseMessage	0xb0c	Netlib::PipeMessage	PipeMessage base size 0x10 (guessed); size is a minimum (last field 0xb08)
+field	Netlib::StopReplicationResponseMessage	0xb08	void*	field_b08	object pointer, read in method

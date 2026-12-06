@@ -1,0 +1,23 @@
+# wave 2 batch 005: 10 classes. Output: tools/structs/layer1/wave_2/batch_005.tsv
+class Anim::AnimMultiHolder	23 methods	direct bases: Anim::BlenderNodeBase@0x0
+  base Anim::BlenderNodeBase at 0x0: SPEC size 0x08 (its base Connect::NodeLite) in tools/structs/layer1/wave_1/batch_014.tsv
+class Anim::AnimSpeedBlender	10 methods	direct bases: Anim::BlenderNodeBase@0x0
+  base Anim::BlenderNodeBase at 0x0: SPEC size 0x08 (its base Connect::NodeLite) in tools/structs/layer1/wave_1/batch_014.tsv
+class sr::MeleeComboHolder	16 methods	direct bases: Anim::BlenderNodeBase@0x0
+  base Anim::BlenderNodeBase at 0x0: SPEC size 0x08 (its base Connect::NodeLite) in tools/structs/layer1/wave_1/batch_014.tsv
+class sr::ReloadComboHolder	18 methods	direct bases: Anim::BlenderNodeBase@0x0
+  base Anim::BlenderNodeBase at 0x0: SPEC size 0x08 (its base Connect::NodeLite) in tools/structs/layer1/wave_1/batch_014.tsv
+class CStatsList	4 methods	direct bases: CXUIMultiColDisplayList@0x0
+  base CXUIMultiColDisplayList at 0x0: SPEC size 0x08 (its base CXuiElementImplBase) in tools/structs/layer1/wave_1/batch_004.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 00441b80 (filed as std::bad_alloc::ctor_dtor)
+class CTeamListBase	2 methods	direct bases: CXUIMultiColDisplayList@0x0
+  base CXUIMultiColDisplayList at 0x0: SPEC size 0x08 (its base CXuiElementImplBase) in tools/structs/layer1/wave_1/batch_004.tsv
+class XUI::CSRScoreBoardList	1 methods	direct bases: CXUIMultiColDisplayList@0x0
+  base CXUIMultiColDisplayList at 0x0: SPEC size 0x08 (its base CXuiElementImplBase) in tools/structs/layer1/wave_1/batch_004.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 0044ed00 (filed as std::bad_alloc::ctor_dtor)
+class CRaceButton	1 methods	direct bases: CXuiControlImpl@0x0
+  base CXuiControlImpl at 0x0: no spec (no methods or not done) - find its size from the ctor
+class CSRBaseButton	5 methods	direct bases: CXuiControlImpl@0x0
+  base CXuiControlImpl at 0x0: no spec (no methods or not done) - find its size from the ctor
+class CSRUnfocusedControl	1 methods	direct bases: CXuiControlImpl@0x0
+  base CXuiControlImpl at 0x0: no spec (no methods or not done) - find its size from the ctor

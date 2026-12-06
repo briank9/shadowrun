@@ -1,0 +1,21 @@
+# wave 2 batch 014: 10 classes. Output: tools/structs/layer1/wave_2/batch_014.tsv
+class PixelStorm::SplineCurve	5 methods	direct bases: PixelStorm::ConstantCurve@0x0
+  base PixelStorm::ConstantCurve at 0x0: SPEC size 0x0c (its base PixelStorm::Curve) in tools/structs/layer1/wave_1/batch_034.tsv
+class PixelStorm::DebrisEmitter	9 methods	direct bases: PixelStorm::Fountain@0x0
+  base PixelStorm::Fountain at 0x0: SPEC size 0x68 (its base PixelStorm::Emitter) in tools/structs/layer1/wave_1/batch_035.tsv
+class PixelStorm::BakedModule	5 methods	direct bases: PixelStorm::Layer@0x0
+  base PixelStorm::Layer at 0x0: SPEC size 0x44 (its base PixelStorm::Module) in tools/structs/layer1/wave_1/batch_036.tsv
+class PixelStorm::ParticleSystem	5 methods	direct bases: PixelStorm::Layer@0x0
+  base PixelStorm::Layer at 0x0: SPEC size 0x44 (its base PixelStorm::Module) in tools/structs/layer1/wave_1/batch_036.tsv
+class PixelStorm::Tracer	6 methods	direct bases: PixelStorm::Layer@0x0
+  base PixelStorm::Layer at 0x0: SPEC size 0x44 (its base PixelStorm::Module) in tools/structs/layer1/wave_1/batch_036.tsv
+class sr::ProjectedParticleSystem	5 methods	direct bases: PixelStorm::Layer@0x0
+  base PixelStorm::Layer at 0x0: SPEC size 0x44 (its base PixelStorm::Module) in tools/structs/layer1/wave_1/batch_036.tsv
+class PixelStorm::BakedInstance	21 methods	direct bases: PixelStorm::LayerInstance@0x0
+  base PixelStorm::LayerInstance at 0x0: SPEC size 0x11c (its base Elemental::Primitive) in tools/structs/layer1/wave_1/batch_017.tsv
+class PixelStorm::ParticleSystemInstance	14 methods	direct bases: PixelStorm::LayerInstance@0x0
+  base PixelStorm::LayerInstance at 0x0: SPEC size 0x11c (its base Elemental::Primitive) in tools/structs/layer1/wave_1/batch_017.tsv
+class PixelStorm::TracerInstance	15 methods	direct bases: PixelStorm::LayerInstance@0x0
+  base PixelStorm::LayerInstance at 0x0: SPEC size 0x11c (its base Elemental::Primitive) in tools/structs/layer1/wave_1/batch_017.tsv
+class sr::ProjectedParticleSystemInstance	14 methods	direct bases: PixelStorm::LayerInstance@0x0
+  base PixelStorm::LayerInstance at 0x0: SPEC size 0x11c (its base Elemental::Primitive) in tools/structs/layer1/wave_1/batch_017.tsv
