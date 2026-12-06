@@ -1,0 +1,13 @@
+# wave 7 batch 001: sr::srBiped, sr::srPlayerAI, sr::srCinemaAI, sr::srMissionAI. Format: adept_entity.tsv.
+# Base sizes from SPEC: sr::Biped 0xfb4 (sr_biped.tsv), sr::srAI 0x4a8 and sr::srMissCineCoreAI 0x390 (wave_6/batch_001.tsv).
+# Helper (field_usage.py) offsets for these classes all fall inside the base ranges, so none are listed as own fields
+# except sr::srPlayerAI 0x4a8, which the ctor (0089eb00) zeroes on the object it allocates.
+
+struct	sr::srBiped	0xfb4	sr::Biped	no own fields evidenced: vf00 only sets vftable and calls Biped::ctor_dtor; 2 methods, 0 offsets used; size is base size (minimum, no own allocation found)
+
+struct	sr::srPlayerAI	0x4b0	sr::srAI	exact size: alloc 0x4b0 in ctor 0089eb00 (srAI base 0x4a8); ctor writes srAI offsets 0x2d8, 0x2dc, 0x294, 0x2e0 and 0x16c (base range, not listed here)
+field	sr::srPlayerAI	0x4a8	byte	field_4a8	zeroed in ctor 0089eb00 (first offset past the srAI spec)
+
+struct	sr::srCinemaAI	0x390	sr::srMissCineCoreAI	no own fields evidenced: helper offsets 0xac (byte) and 0x188 (dword) are inside the base; vf00 only sets vftable and calls base dtor; no own allocation found; size is base size (minimum)
+
+struct	sr::srMissionAI	0x390	sr::srMissCineCoreAI	no own fields evidenced: helper offset 0x4 is inside the base; vf01 reads only params and a global; no own allocation found; size is base size (minimum)

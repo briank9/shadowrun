@@ -1,0 +1,32 @@
+# REDO batch 101: Moniker-derived classes, complete specs (replace batch_032/033 entries). Base Netlib::Moniker = 0x44 (vftable + char[0x40] name at +4, per coordinator correction); own fields listed from 0x44.
+struct	Netlib::KeyPair	0x1c0	Netlib::Moniker	exact size 0x1c0 (real ctor 0067cda0, filed as UserIdentifier::ctor_dtor, embedded twice as 0x1c0). Layout proven by copy ctors 00691140 / 00453210 (filed as Moniker::ctor_dtor, store KeyPair::vftable last). Embeds NetworkTrunkPortAddress 0x60, NetworkAddress 0xa4, UserIdentifier 0x118 (0x50, nonce at 0x160). Ignored: offsets from misfiled functions building other classes (0067ce20=PCNetwork::PartyStateTransaction, 006f25e0=sr::DSManager, 004174a0 etc per ctor_index.tsv) incl. old 0x178 DyconetConnectionIndex, 0x1ac+; 0x64 0xe8 0x110 0x114 lie inside the embedded address objects; 0x171-0x1bf not written by ctor/copy ctor (unknown)
+field	Netlib::KeyPair	0x44	byte[8]	field_44	byte 0x44 = 1 in ctor; qword copied
+field	Netlib::KeyPair	0x4c	ushort	field_4c	word copied
+field	Netlib::KeyPair	0x4e	byte[8]	field_4e	byte 0x4e = 1 in ctor; qword copied
+field	Netlib::KeyPair	0x56	byte[8]	field_56	qword copied
+field	Netlib::KeyPair	0x5e	ushort	field_5e	word copied
+field	Netlib::KeyPair	0x60	Netlib::NetworkTrunkPortAddress	trunkPortAddress	NetworkTrunkPortAddress::vftable stored here in ctor; size 0x44
+field	Netlib::KeyPair	0xa4	Netlib::NetworkAddress	networkAddress	NetworkAddress::vftable stored here in ctor; size 0x74
+field	Netlib::KeyPair	0x118	Netlib::UserIdentifier	userIdentifier	embedded UserIdentifier (vftable at 0x118, 0x10 dwords copied to 0x11c, nonce at 0x160/0x164 = 0 / 0x80000000 in ctor)
+field	Netlib::KeyPair	0x168	byte	field_168	0 in ctor; copied
+field	Netlib::KeyPair	0x16c	uint	field_16c	3 in ctor; copied
+field	Netlib::KeyPair	0x170	byte	field_170	copied in copy ctor 00691140 (last field written)
+struct	Netlib::UserIdentifier	0x50	Netlib::Moniker	size 0x50 proven by: copy ctors 00429fd0/0003 etc copy vftable + 0x10 dwords (0x04..0x43) + 64-bit nonce at 0x48/0x4c; embedded in KeyPair at 0x118 (next KeyPair field 0x168) and in PlayerIdentifier at 0x50 (its nonce at 0x98, next field 0xa0); old 0x2098 came from ~30 misfiled functions building other classes (ctor_index.tsv: VoteKickScene, Adept::Player, Netlib::User, PCNetwork::*, sr::* ...), all ignored. Some derived/other classes storing UserIdentifier::vftable copy 0x50 then add own dwords at 0x50/0x54(/0x58/0x5c): not this class. Second base Netlib::Nonce at 0x48
+field	Netlib::UserIdentifier	0x48	uint	nonce_lo	low half of 64-bit nonce (Nonce base), copied; 0 = unset with hi 0x80000000
+field	Netlib::UserIdentifier	0x4c	uint	nonce_hi	high half of nonce; 0x80000000 = unset sentinel
+struct	Adept::PlayerIdentifier	0x150	Netlib::Moniker	size 0x150: copy ctor 004426d0 (filed Moniker::ctor_dtor, stores PlayerIdentifier::vftable at 0) copies every field up to the dword at 0x14c; Array_ForEachRecord0x150 loops 0x150-byte records and copies them. default ctor 00714640 (real class PlayerIdentifier per ctor_index). 00441650 (copies only 0x50) and 00683f90 (0x68) store the same vftable name but build other/derived objects; ignored along with misfiled sr::*/Adept::* ctor_dtor offsets. Second base Netlib::Nonce at 0x48 (printed 'PLYRID#%I64x'). Fields 0x108..0x14c use the copy ctor only (no names)
+field	Adept::PlayerIdentifier	0x48	uint	nonce_lo	low half of 64-bit player id, printed PLYRID#%I64x; 0 in default ctor
+field	Adept::PlayerIdentifier	0x4c	uint	nonce_hi	0x80000000 in default ctor = unset
+field	Adept::PlayerIdentifier	0x50	Netlib::UserIdentifier	userIdentifier	embedded UserIdentifier: vftable at 0x50, byte 0x54 = 0, data copied 0x54..0x93, nonce at 0x98/0x9c (0 / 0x80000000 in default ctor)
+field	Adept::PlayerIdentifier	0xa0	byte	field_a0	single byte copied
+field	Adept::PlayerIdentifier	0xa4	void*	namePtr	refcounted pointer (InterlockedIncrement(ptr-4) in copy ctor, 0 in default ctor)
+field	Adept::PlayerIdentifier	0xa8	uint	field_a8	copied
+field	Adept::PlayerIdentifier	0xac	uint	field_ac	copied
+field	Adept::PlayerIdentifier	0xb0	byte	field_b0	copied byte
+field	Adept::PlayerIdentifier	0xb1	byte	field_b1	copied byte
+field	Adept::PlayerIdentifier	0xb4	uint[0x25]	field_b4	37 dwords copied one by one 0xb4..0x144
+field	Adept::PlayerIdentifier	0x148	byte[4]	field_148	4 bytes copied individually (0x148..0x14b)
+field	Adept::PlayerIdentifier	0x14c	uint	field_14c	last copied dword
+struct	Netlib::DyconetConnectionIdentifier	0x50	Netlib::Moniker	size 0x50 from copy ctor 0063c950 (stores DyconetConnectionIdentifier::vftable last: vftable, the 0x40-byte name at +0x04 (0x04..0x43, base), nonce at 0x48/0x4c); no own fields beyond the nonce. Old 0xf64 came from misfiled ctors/methods of other classes (ctor_index: DyconetLeaveResponseMessage, InitializeDyconetHiveTransaction, DyconetRequestBootMessage, DyconetKeepAliveMessage, sr::NetUpdate), all ignored. Second base Netlib::Nonce at 0x48
+field	Netlib::DyconetConnectionIdentifier	0x48	uint	nonce_lo	64-bit nonce low half, copied
+field	Netlib::DyconetConnectionIdentifier	0x4c	uint	nonce_hi	nonce high half, copied

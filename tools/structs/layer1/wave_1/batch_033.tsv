@@ -1,6 +1,9 @@
 # wave 1 batch 033 (layer 1). Base at offset 0 is listed in the base column; second bases noted in comments.
-struct	Netlib::TrunkPortAddress	0x54	Netlib::Moniker	own part starts at 0x50 (Moniker 0x00-0x4f incl. copied block 0x44-0x4c); size is a minimum
-field	Netlib::TrunkPortAddress	0x50	uint	field_50	0x80000000 (unset sentinel) in ctor 0042ecb0
+struct	Netlib::TrunkPortAddress	0x54	Netlib::Moniker	review (Claude): ctor 0042ecb0 sets 0x44=4, 0x48=0, 0x4c=0x80000000, 0x50=0x80000000.
+field	Netlib::TrunkPortAddress	0x44	uint	field_44	=4 in ctor
+field	Netlib::TrunkPortAddress	0x48	uint	field_48	=0 in ctor
+field	Netlib::TrunkPortAddress	0x4c	uint	field_4c	=0x80000000 in ctor
+field	Netlib::TrunkPortAddress	0x50	uint	field_50	=0x80000000 in ctor
 struct	Adept::PlayerIdentifier	0x304	Netlib::Moniker	second base Netlib::Nonce at 0x48 (SPEC size 0x04, 64-bit value 0x48/0x4c printed %I64x, 0x80000000 = unset); own fields listed from 0x50; size is a minimum
 field	Adept::PlayerIdentifier	0x50	uint	field_50	stored in ctor or method
 field	Adept::PlayerIdentifier	0x54	uint	field_54	stored in ctor or method
