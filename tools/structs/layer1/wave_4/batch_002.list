@@ -1,0 +1,21 @@
+# wave 4 batch 002: 10 classes. Output: tools/structs/layer1/wave_4/batch_002.tsv
+class Vignette6	7 methods	direct bases: BaseVignette@0x0
+  base BaseVignette at 0x0: SPEC size 0xb8 (its base CXUIBaseScene) in tools/structs/layer1/wave_3/batch_005.tsv
+class CAsserts	10 methods	direct bases: CAlertBase@0x0
+  base CAlertBase at 0x0: SPEC size 0x58 (its base CXUIBaseScene) in tools/structs/layer1/wave_3/batch_005.tsv
+class CToast	6 methods	direct bases: CAlertBase@0x0
+  base CAlertBase at 0x0: SPEC size 0x58 (its base CXUIBaseScene) in tools/structs/layer1/wave_3/batch_005.tsv
+class CPrivateMatchLocal	4 methods	direct bases: CPrivateMatchBase@0x0
+  base CPrivateMatchBase at 0x0: SPEC size 0x90 (its base CXUIBaseScene) in tools/structs/layer1/wave_3/batch_006.tsv
+class CPrivateMatchSysLink	5 methods	direct bases: CPrivateMatchBase@0x0
+  base CPrivateMatchBase at 0x0: SPEC size 0x90 (its base CXUIBaseScene) in tools/structs/layer1/wave_3/batch_006.tsv
+class CPrivateMatchXboxLive	6 methods	direct bases: CPrivateMatchBase@0x0
+  base CPrivateMatchBase at 0x0: SPEC size 0x90 (its base CXUIBaseScene) in tools/structs/layer1/wave_3/batch_006.tsv
+class CPrivateLobby	9 methods	direct bases: CSRBaseLobby@0x0
+  base CSRBaseLobby at 0x0: SPEC size 0x3518f (its base CXUIBaseScene) in tools/structs/layer1/wave_3/batch_007.tsv
+class CPublicLobby	10 methods	direct bases: CSRBaseLobby@0x0
+  base CSRBaseLobby at 0x0: SPEC size 0x3518f (its base CXUIBaseScene) in tools/structs/layer1/wave_3/batch_007.tsv
+class CSRPauseMenu	10 methods	direct bases: CSRInGameScene@0x0
+  base CSRInGameScene at 0x0: SPEC size 0x58 (its base CXUIBaseScene) in tools/structs/layer1/wave_3/batch_008.tsv
+class CSRSmartlinkHUD	11 methods	direct bases: CSRInGameScene@0x0
+  base CSRInGameScene at 0x0: SPEC size 0x58 (its base CXUIBaseScene) in tools/structs/layer1/wave_3/batch_008.tsv

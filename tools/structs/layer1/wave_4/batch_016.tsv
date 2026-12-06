@@ -1,0 +1,71 @@
+# wave 4 batch 016 (layer 1, layout only). Base sr::srMission SPEC size 0x1f3 (wave_3/batch_013.tsv), so only offsets >= 0x1f3 are listed; srMission has no field after 0x1f2, derived fields start at 0x200 (gap 0x1f3-0x1ff not used by any derived ctor). Evidence: field_usage.py, ctor bodies (ctor_dtor 008b3f10 / 008b42c0 / 008b5680, each calls srMission::ctor_dtor first, then stores its vftable at 0x00). Sizes are minimums (no allocation size visible). DAT_01279040/44/48 is a static zero-initialised 3-dword triple copied into the object; typed uint here.
+struct	sr::srMissionCTF	0x25c	sr::srMission	derived from srMission (base size 0x1f3); size is a minimum (last field 0x258); single base, no other base
+field	sr::srMissionCTF	0x200	int	field_200	zeroed in ctor; pair with 0x204 compared to DAT_01277b08/0c
+field	sr::srMissionCTF	0x204	int	field_204	zeroed in ctor; pair with 0x200
+field	sr::srMissionCTF	0x208	int	field_208	zeroed in ctor; pair with 0x20c
+field	sr::srMissionCTF	0x20c	int	field_20c	zeroed in ctor; pair with 0x208
+field	sr::srMissionCTF	0x210	int	field_210	zeroed in ctor; pair with 0x214
+field	sr::srMissionCTF	0x214	int	field_214	zeroed in ctor; pair with 0x210
+field	sr::srMissionCTF	0x218	int	field_218	zeroed in ctor
+field	sr::srMissionCTF	0x21c	Handle	field_21c	handle (g_HandleTable lookup)
+field	sr::srMissionCTF	0x220	int	field_220	zeroed in ctor
+field	sr::srMissionCTF	0x224	int	field_224	zeroed in ctor; tested in vf methods
+field	sr::srMissionCTF	0x228	int	field_228	zeroed in ctor; tested in vf methods
+field	sr::srMissionCTF	0x22c	int	field_22c	zeroed in ctor; tested in vf methods
+field	sr::srMissionCTF	0x230	uint	field_230	static triple copy (DAT_01279040), type assumed
+field	sr::srMissionCTF	0x234	uint	field_234	static triple copy (DAT_01279044), type assumed
+field	sr::srMissionCTF	0x238	uint	field_238	static triple copy (DAT_01279048), type assumed
+field	sr::srMissionCTF	0x240	int	field_240	zeroed in ctor
+field	sr::srMissionCTF	0x244	int	field_244	zeroed in ctor
+field	sr::srMissionCTF	0x248	void*	field_248	object pointer, vfunc +0x1c called in a method
+field	sr::srMissionCTF	0x24c	void*	field_24c	object pointer, vfunc +0x1c called in a method
+field	sr::srMissionCTF	0x250	uint	field_250	static triple copy (DAT_01279040), type assumed
+field	sr::srMissionCTF	0x254	uint	field_254	static triple copy (DAT_01279044), type assumed
+field	sr::srMissionCTF	0x258	uint	field_258	static triple copy (DAT_01279048), type assumed
+
+struct	sr::srMissionDeathMatch	0x214	sr::srMission	derived from srMission (base size 0x1f3); size is a minimum (last field 0x210); single base, no other base
+field	sr::srMissionDeathMatch	0x200	int	field_200	zeroed in ctor
+field	sr::srMissionDeathMatch	0x204	int	field_204	zeroed in ctor
+field	sr::srMissionDeathMatch	0x208	uint	field_208	static triple copy (DAT_01279040), type assumed
+field	sr::srMissionDeathMatch	0x20c	uint	field_20c	static triple copy (DAT_01279044), type assumed
+field	sr::srMissionDeathMatch	0x210	uint	field_210	static triple copy (DAT_01279048), type assumed
+
+struct	sr::srMissionExtraction	0x298	sr::srMission	derived from srMission (base size 0x1f3); size is a minimum (last field 0x294); single base, no other base
+field	sr::srMissionExtraction	0x200	int	field_200	zeroed in ctor
+field	sr::srMissionExtraction	0x204	int	field_204	zeroed in ctor
+field	sr::srMissionExtraction	0x208	int	field_208	zeroed in ctor
+field	sr::srMissionExtraction	0x20c	int	field_20c	zeroed in ctor
+field	sr::srMissionExtraction	0x210	int	field_210	zeroed in ctor
+field	sr::srMissionExtraction	0x214	int	field_214	zeroed in ctor
+field	sr::srMissionExtraction	0x218	int	field_218	zeroed in ctor
+field	sr::srMissionExtraction	0x21c	int	field_21c	zeroed in ctor
+field	sr::srMissionExtraction	0x220	int	field_220	zeroed in ctor
+field	sr::srMissionExtraction	0x224	int	field_224	zeroed in ctor
+field	sr::srMissionExtraction	0x228	int	field_228	zeroed in ctor
+field	sr::srMissionExtraction	0x22c	int	field_22c	zeroed in ctor
+field	sr::srMissionExtraction	0x230	int	field_230	zeroed in ctor
+field	sr::srMissionExtraction	0x234	int	field_234	zeroed in ctor
+field	sr::srMissionExtraction	0x238	int	field_238	zeroed in ctor
+field	sr::srMissionExtraction	0x23c	int	field_23c	zeroed in ctor
+field	sr::srMissionExtraction	0x240	int	field_240	zeroed in ctor
+field	sr::srMissionExtraction	0x244	int	field_244	zeroed in ctor
+field	sr::srMissionExtraction	0x248	int	field_248	zeroed in ctor
+field	sr::srMissionExtraction	0x24c	int	field_24c	zeroed in ctor
+field	sr::srMissionExtraction	0x250	int	field_250	zeroed in ctor
+field	sr::srMissionExtraction	0x254	int	field_254	zeroed in ctor
+field	sr::srMissionExtraction	0x258	int	field_258	zeroed in ctor
+field	sr::srMissionExtraction	0x25c	int	field_25c	zeroed in ctor
+field	sr::srMissionExtraction	0x260	uint	field_260	static triple copy (DAT_01279040), type assumed
+field	sr::srMissionExtraction	0x264	uint	field_264	static triple copy (DAT_01279044), type assumed
+field	sr::srMissionExtraction	0x268	uint	field_268	static triple copy (DAT_01279048), type assumed
+field	sr::srMissionExtraction	0x26c	uint	field_26c	static triple copy (DAT_01279040), type assumed
+field	sr::srMissionExtraction	0x270	uint	field_270	static triple copy (DAT_01279044), type assumed
+field	sr::srMissionExtraction	0x274	uint	field_274	static triple copy (DAT_01279048), type assumed
+field	sr::srMissionExtraction	0x278	int	field_278	zeroed in ctor
+field	sr::srMissionExtraction	0x27c	int	field_27c	zeroed in ctor
+field	sr::srMissionExtraction	0x280	void*	field_280	object pointer, vfunc +0x1c called in a method
+field	sr::srMissionExtraction	0x284	void*	field_284	object pointer, vfunc +0x1c called in a method
+field	sr::srMissionExtraction	0x288	void*	field_288	object pointer, vfunc +0x1c called in a method
+field	sr::srMissionExtraction	0x28c	uint	field_28c	static triple copy (DAT_01279040), type assumed
+field	sr::srMissionExtraction	0x290	uint	field_290	static triple copy (DAT_01279044), type assumed
+field	sr::srMissionExtraction	0x294	uint	field_294	static triple copy (DAT_01279048), type assumed

@@ -1,0 +1,58 @@
+# Wave 4 batch 006 (layer 1: layout). Format as adept_entity.tsv. Base gaia::Action at 0x0 (SPEC size 0x51, base Adept::AICoreObject); gaia::Condition at 0x0 (SPEC size 0x68).
+# Fields inside the base range are not listed (gaia::Action fields 0x48/0x4c/0x50 and Condition fields 0x1c-0x60 belong to the base).
+# Action_Recording, Action_Tech, Action_Vocalization and Action_Weapon have no ctor/dtor in the function index: their fields come from method use only.
+struct	sr::Action_Obey	0x62	gaia::Action	base gaia::Action (size 0x51); ctor 0082f400 releases refcounted string at 0x5c then calls base dtor; size is a minimum (last field 0x61)
+field	sr::Action_Obey	0x5c	void*	str_5c	refcounted wide string (dtor releases; Stream_ReadWString in vf01)
+field	sr::Action_Obey	0x60	byte	flag_60	read from archive in vf01 (1-byte stream read); written in vf02
+field	sr::Action_Obey	0x61	byte	flag_61	read from archive in vf01 only when a version bit in the param is set
+method	0082f440	Load	vf01: reads flags and string from an archive
+method	0082f4c0	Save	vf02: writes flags and string to an archive
+
+struct	sr::Action_Player	0x74	gaia::Action	base gaia::Action (size 0x51); ctor 00825b70 zeroes 0x58/0x60/0x64, then sets 0x58 to 0 and 0x60/0x64 to the DAT_01277b08/0c defaults; size is a minimum (last field 0x70)
+field	sr::Action_Player	0x58	int	field_58	zeroed in ctor; read/written as 4-byte stream value in vf01/vf02
+field	sr::Action_Player	0x60	uint	field_60	8-byte pair with 0x64 read/written in vf01/vf02; default DAT_01277b08 in ctor
+field	sr::Action_Player	0x64	uint	field_64	second dword of the 8-byte pair at 0x60; default DAT_01277b0c in ctor
+field	sr::Action_Player	0x68	uint	field_68	4-byte stream value in vf01/vf02; passed to Net_SendWithoutDefault
+field	sr::Action_Player	0x6c	uint	field_6c	4-byte stream value in vf01/vf02; passed to Map_CheckKeyPresent
+field	sr::Action_Player	0x70	void*	wstr_70	wide string (Stream_ReadWStringTemp / Wrap_ArchiveWriteWString)
+method	00825c50	Load	vf01: reads fields from an archive
+method	00825d70	Save	vf02: writes fields to an archive
+
+struct	sr::Action_Recording	0x60	gaia::Action	base gaia::Action (size 0x51); no ctor found in the index, size from method use only; size is a minimum (last field 0x5c)
+field	sr::Action_Recording	0x58	int	field_58	passed to a call in a method (no ctor evidence)
+field	sr::Action_Recording	0x5c	uint	field_5c	passed to a call in a method (no ctor evidence)
+
+struct	sr::Action_Sound	0x64	gaia::Action	base gaia::Action (size 0x51); ctor/dtor 0082acf0 releases refcounted pointers at 0x60 and 0x5c then calls base dtor; size is a minimum (last field 0x60)
+field	sr::Action_Sound	0x58	int	field_58	switched on in a method; no ctor evidence
+field	sr::Action_Sound	0x5c	void*	ref_5c	refcounted pointer (dtor releases with InterlockedDecrement at ptr-4)
+field	sr::Action_Sound	0x60	void*	ref_60	refcounted pointer (dtor releases with InterlockedDecrement at ptr-4)
+
+struct	sr::Action_Tech	0x64	gaia::Action	base gaia::Action (size 0x51); no ctor found in the index; size is a minimum (last field 0x60)
+field	sr::Action_Tech	0x58	int	field_58	compared to 0 in a method; no ctor evidence
+field	sr::Action_Tech	0x5c	uint	field_5c	passed to Class_SetEnabledVcall / Event_NotifyIfChanged
+field	sr::Action_Tech	0x60	int	field_60	compared to 3 in a method (Wrap_SendControlMappingB)
+
+struct	sr::Action_Threat	0x88	gaia::Action	base gaia::Action (size 0x51); ctor 00825030 stores vftable then calls base; dtor 008250b0 releases the wide string at 0x58; size is a minimum (last field 0x84)
+field	sr::Action_Threat	0x58	void*	wstr_58	wide string (dtor StrRef_ReleasePair; Stream_ReadWStringTemp in vf01)
+field	sr::Action_Threat	0x84	int	field_84	4-byte stream value in vf01; switched on in vf32
+method	008251e0	Load	vf01: reads wide string and int from an archive
+
+struct	sr::Action_Training	0x90	gaia::Action	base gaia::Action (size 0x51); ctor 008249c0 zeroes 0x88 and 0x8c after the base call; dtor 00824700 releases string at 0x5c; size is a minimum (last field 0x8c)
+field	sr::Action_Training	0x58	int	field_58	switched on in a method; written as 4-byte value in vf02
+field	sr::Action_Training	0x5c	void*	str_5c	refcounted string (released in dtor via StrRef_ReleasePair / Wrap_ReleasePairReturnFirst)
+field	sr::Action_Training	0x88	uint	field_88	zeroed in ctor; passed to Bot_Smartlink; written as 4-byte value in vf02
+field	sr::Action_Training	0x8c	uint	field_8c	zeroed in ctor; passed to Debug_PrintBotStateName; written as 4-byte value in vf02
+method	00824b00	Load	vf01: reads fields from an archive
+method	00824a70	Save	vf02: writes fields to an archive
+
+struct	sr::Action_Vocalization	0x5c	gaia::Action	base gaia::Action (size 0x51); no ctor found in the index; size is a minimum (last field 0x58)
+field	sr::Action_Vocalization	0x58	int	field_58	compared to 1 in a method; no ctor evidence
+
+struct	sr::Action_Weapon	0x68	gaia::Action	base gaia::Action (size 0x51); no ctor found in the index (defaults DAT_01277b08/0c seen in a method, same pattern as Action_Player); size is a minimum (last field 0x64)
+field	sr::Action_Weapon	0x58	int	field_58	switched on in a method; zeroed in a method
+field	sr::Action_Weapon	0x60	uint	field_60	set to DAT_01277b08 (default) in a method
+field	sr::Action_Weapon	0x64	uint	field_64	set to DAT_01277b0c (default) in a method
+
+struct	gaia::Condition_Counter	0x70	gaia::Condition	base gaia::Condition (size 0x68); ctor 005accc0 stores vftable, inits a string and zeroes 0x6c after the base call; dtor 005acd40 releases two strings then calls base dtor; size is a minimum (last field 0x6c)
+field	gaia::Condition_Counter	0x6c	uint	field_6c	zeroed in ctor
+# Condition_Counter methods also use 0x54 (object with vfuncs +0xe8/+0xec, vf36) and 0x58 (nonzero makes vf36 return early); both are inside the gaia::Condition base range (0x68), so they are not listed here.

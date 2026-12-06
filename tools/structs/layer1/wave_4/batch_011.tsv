@@ -1,0 +1,139 @@
+# Wave 4 batch 011 (layer 1: layout). Format as adept_entity.tsv. All 10 classes derive from gaia::State at 0x0 (SPEC size 0x3d, base Adept::AICoreObject).
+# Offsets inside the base range (0x00-0x3c) are not listed, even where the derived code uses them (e.g. 0x20 handle, 0x24 mode, 0x28 flag, 0x2c/0x34 timers).
+# Sizes are minimums (no operator new size visible for these classes); the last listed field sets the minimum.
+
+struct	sr::Bot_Strangle	0x8c	gaia::State	base gaia::State (size 0x3d); ctor_dtor 008079e0 stores vftable and initialises fields 0x40-0x88; size is a minimum (last field 0x88)
+field	sr::Bot_Strangle	0x40	bool	field_40	zeroed in ctor; tested in vf01 and another method
+field	sr::Bot_Strangle	0x44	float	field_44	0.0f in ctor; threshold in a distance comparison
+field	sr::Bot_Strangle	0x48	float	field_48	20.0f in ctor; scaled by 0.9 in a comparison
+field	sr::Bot_Strangle	0x4c	int	field_4c	2 in ctor; compared as int against a count
+field	sr::Bot_Strangle	0x50	float	field_50	0.5f in ctor; set in vf01 path
+field	sr::Bot_Strangle	0x54	float	field_54	5.0f in ctor
+field	sr::Bot_Strangle	0x58	float	field_58	-1e6 sentinel in ctor; set from a double time value in a method
+field	sr::Bot_Strangle	0x5c	bool	field_5c	zeroed in ctor and in a method
+field	sr::Bot_Strangle	0x60	double	field_60	zeroed in ctor; compared with a double time value (piVar+0xc)
+field	sr::Bot_Strangle	0x69	bool	field_69	zeroed in ctor and in 3 methods
+field	sr::Bot_Strangle	0x6c	int	field_6c	-1 in ctor; compared == -1 in a method
+field	sr::Bot_Strangle	0x70	float	field_70	read in a method (+2.0 threshold, +1.0 step)
+field	sr::Bot_Strangle	0x74	int	field_74	copied to another object at +0x218 in a method
+field	sr::Bot_Strangle	0x78	int	field_78	copied to another object at +0x21c in a method
+field	sr::Bot_Strangle	0x7c	int	field_7c	copied to another object at +0x220 in a method
+field	sr::Bot_Strangle	0x80	float	field_80	set from a shared FLT_MAX-style global in ctor and 2 methods
+field	sr::Bot_Strangle	0x84	float	field_84	set from a shared FLT_MAX-style global in ctor and 2 methods
+field	sr::Bot_Strangle	0x88	float	field_88	set from a shared FLT_MAX-style global in ctor and 2 methods
+
+struct	sr::Bot_TakeCover	0xb2	gaia::State	base gaia::State (size 0x3d); ctor_dtor 0080ee20 initialises fields 0x40-0xb1; size is a minimum (last field 0xb1)
+field	sr::Bot_TakeCover	0x40	float	field_40	0.2f in ctor; compared with a ratio in 2 methods
+field	sr::Bot_TakeCover	0x44	float	field_44	0.2f in ctor; scaled by a value at +0x13c in a method
+field	sr::Bot_TakeCover	0x48	float	field_48	6.0f in ctor
+field	sr::Bot_TakeCover	0x4c	float	field_4c	1.0f in ctor
+field	sr::Bot_TakeCover	0x50	float	field_50	5.0f in ctor
+field	sr::Bot_TakeCover	0x54	float	field_54	-1e6 sentinel in ctor
+field	sr::Bot_TakeCover	0x58	bool	field_58	zeroed in ctor; set in a method
+field	sr::Bot_TakeCover	0x5c	float	field_5c	0.5f in ctor; 0x10-byte block also written in vf01 (variant with a mask check)
+field	sr::Bot_TakeCover	0x60	float	field_60	10.0f in ctor
+field	sr::Bot_TakeCover	0x64	float	field_64	-1e6 sentinel in ctor
+field	sr::Bot_TakeCover	0x68	bool	field_68	zeroed in ctor
+field	sr::Bot_TakeCover	0x6c	float	field_6c	0.5f in ctor
+field	sr::Bot_TakeCover	0x70	float	field_70	10.0f in ctor
+field	sr::Bot_TakeCover	0x74	float	field_74	-1e6 sentinel in ctor
+field	sr::Bot_TakeCover	0x78	bool	field_78	zeroed in ctor
+field	sr::Bot_TakeCover	0x7c	float	field_7c	0.5f in ctor
+field	sr::Bot_TakeCover	0x80	float	field_80	10.0f in ctor
+field	sr::Bot_TakeCover	0x84	float	field_84	-1e6 sentinel in ctor
+field	sr::Bot_TakeCover	0x88	bool	field_88	zeroed in ctor
+field	sr::Bot_TakeCover	0x8c	float	field_8c	5.0f in ctor; compared with a double time delta in 2 methods
+field	sr::Bot_TakeCover	0x90	float	field_90	3.0f in ctor; compared with a double time delta
+field	sr::Bot_TakeCover	0x94	float	field_94	5.0f in ctor; compared with a double time delta
+field	sr::Bot_TakeCover	0x98	uint	field_98	zeroed in a method
+field	sr::Bot_TakeCover	0x9c	float	field_9c	-998.0f in ctor; compared with time + 5.0
+field	sr::Bot_TakeCover	0xa0	double	field_a0	zeroed in ctor; time stamp subtracted from a double time value
+field	sr::Bot_TakeCover	0xa8	double	field_a8	zeroed in ctor; time stamp subtracted from a double time value
+field	sr::Bot_TakeCover	0xb0	bool	field_b0	zeroed in ctor and in a method
+field	sr::Bot_TakeCover	0xb1	bool	field_b1	zeroed in ctor; tested in 3 methods
+
+struct	sr::Bot_Team	0x58	gaia::State	base gaia::State (size 0x3d); no ctor_dtor found; fields taken from methods only; size is a minimum (last field 0x57)
+field	sr::Bot_Team	0x40	int	field_40	set to 1 in a method
+field	sr::Bot_Team	0x44	float	field_44	1.5f in a method; read in 2 methods
+field	sr::Bot_Team	0x48	double	field_48	-500.0 in a method
+field	sr::Bot_Team	0x50	double	field_50	-500.0 in a method
+
+struct	sr::Bot_Tree	0x60	gaia::State	base gaia::State (size 0x3d); ctor_dtor 008088e0 initialises fields 0x40-0x5c; size is a minimum (last field 0x5c)
+field	sr::Bot_Tree	0x40	float	field_40	FLT_MAX-style sentinel from a shared global in ctor and 3 methods
+field	sr::Bot_Tree	0x44	float	field_44	FLT_MAX-style sentinel from a shared global in ctor and 3 methods
+field	sr::Bot_Tree	0x48	float	field_48	FLT_MAX-style sentinel from a shared global in ctor and 3 methods
+field	sr::Bot_Tree	0x4c	float	field_4c	1.0f in ctor
+field	sr::Bot_Tree	0x50	float	field_50	0.0f in ctor; 5.0f in a method
+field	sr::Bot_Tree	0x54	float	field_54	-1e6 sentinel in ctor
+field	sr::Bot_Tree	0x58	bool	field_58	zeroed in ctor
+field	sr::Bot_Tree	0x5c	float	field_5c	zeroed in ctor; compared with time + 2.0 in a method
+
+struct	sr::Bot_Weapon	0x50	gaia::State	base gaia::State (size 0x3d); no ctor_dtor found; fields taken from methods only; size is a minimum (last field 0x4c)
+field	sr::Bot_Weapon	0x40	float	field_40	read in 2 methods; compared with a double time value + 5.0
+field	sr::Bot_Weapon	0x44	bool	field_44	cleared in 4 methods
+field	sr::Bot_Weapon	0x45	bool	field_45	cleared in 3 methods
+field	sr::Bot_Weapon	0x48	Handle	hTarget	handle checked against g_HandleTable in 2 methods
+field	sr::Bot_Weapon	0x4c	int	field_4c	zeroed in a method; assigned from a local in another
+
+struct	sr::State_AMGrenade	0x3d	gaia::State	base gaia::State (size 0x3d); no own fields proven (only the 0x20 handle check, which is in the base range); size is the base size, not proven larger
+
+struct	sr::State_Aim	0xa8	gaia::State	base gaia::State (size 0x3d); ctor_dtor 008024e0 sets 0x24, 0x2c, 0x34, 0xa0, 0xa4 (base range or listed here) and 0x78-0x80; size is a minimum (last field 0xa4)
+field	sr::State_Aim	0x70	void*	field_70	object pointer; its +0x164 is compared with 2 or 3 (state index); not set in ctor
+field	sr::State_Aim	0x78	float	field_78	0 in ctor (from a shared global)
+field	sr::State_Aim	0x7c	float	field_7c	0 in ctor (from a shared global)
+field	sr::State_Aim	0x80	float	field_80	0 in ctor (from a shared global)
+field	sr::State_Aim	0x84	bool	field_84	set to 1 in a method
+field	sr::State_Aim	0x88	float	field_88	copied from another object at +0x0c in a method
+field	sr::State_Aim	0x8c	float	field_8c	copied from another object at +0x10 in a method
+field	sr::State_Aim	0x90	float	field_90	copied from another object at +0x14 in a method
+field	sr::State_Aim	0x98	double	field_98	copied from a double at another object +0x30; compared with a double time value
+field	sr::State_Aim	0xa0	float	field_a0	1.0f in ctor
+field	sr::State_Aim	0xa4	float	field_a4	3.0f in ctor
+
+struct	sr::State_Berserk	0x7c	gaia::State	base gaia::State (size 0x3d); ctor_dtor 00822720 initialises fields 0x40-0x78; size is a minimum (last field 0x78)
+field	sr::State_Berserk	0x40	bool	field_40	zeroed in ctor; tested in 2 methods
+field	sr::State_Berserk	0x41	bool	field_41	zeroed in ctor; tested in 2 methods
+field	sr::State_Berserk	0x42	bool	field_42	zeroed in ctor; tested in 2 methods
+field	sr::State_Berserk	0x43	bool	field_43	zeroed in ctor; tested in 2 methods
+field	sr::State_Berserk	0x44	bool	field_44	zeroed in ctor; tested in 2 methods
+field	sr::State_Berserk	0x45	bool	field_45	zeroed in ctor; tested in 3 methods
+field	sr::State_Berserk	0x46	bool	field_46	zeroed in ctor; tested in 2 methods
+field	sr::State_Berserk	0x47	bool	field_47	zeroed in ctor; tested in 5 methods
+field	sr::State_Berserk	0x48	bool	field_48	1 in ctor; tested in 5 methods
+field	sr::State_Berserk	0x4c	float	field_4c	1.0f in ctor
+field	sr::State_Berserk	0x50	float	field_50	0.0f in ctor
+field	sr::State_Berserk	0x54	float	field_54	-1e6 sentinel in ctor
+field	sr::State_Berserk	0x58	bool	field_58	zeroed in ctor
+field	sr::State_Berserk	0x5c	float	field_5c	1.0f in ctor
+field	sr::State_Berserk	0x60	float	field_60	10.0f in ctor
+field	sr::State_Berserk	0x64	float	field_64	-1e6 sentinel in ctor
+field	sr::State_Berserk	0x68	bool	field_68	zeroed in ctor
+field	sr::State_Berserk	0x6c	float	field_6c	0.0f in ctor and 3 methods; set from a double time value in a method
+field	sr::State_Berserk	0x70	float	field_70	1.0f in ctor; compared in 2 methods
+field	sr::State_Berserk	0x74	float	field_74	1.0f in ctor; compared in 2 methods
+field	sr::State_Berserk	0x78	float	field_78	5.0f in ctor; compared with a cached vector length in 2 methods
+
+struct	sr::State_Calm	0x44	gaia::State	base gaia::State (size 0x3d); no ctor_dtor found; size is a minimum (last field 0x40)
+field	sr::State_Calm	0x40	float	field_40	compared in a method
+
+struct	sr::State_Charge	0x99	gaia::State	base gaia::State (size 0x3d); ctor_dtor 0083f7a0 initialises fields 0x40-0x98; size is a minimum (last field 0x98)
+field	sr::State_Charge	0x40	float	field_40	1.0f in ctor
+field	sr::State_Charge	0x44	float	field_44	45.0f in ctor; compared with a float in a method
+field	sr::State_Charge	0x48	float	field_48	8.0f in ctor
+field	sr::State_Charge	0x4c	float	field_4c	12.0f in ctor; tested > 0.0 in 2 methods
+field	sr::State_Charge	0x50	float	field_50	1.0f in ctor
+field	sr::State_Charge	0x54	float	field_54	3.0f in ctor
+field	sr::State_Charge	0x58	float	field_58	-1e6 sentinel in ctor; set from a double time value in a method
+field	sr::State_Charge	0x5c	bool	field_5c	zeroed in ctor and in 2 methods
+field	sr::State_Charge	0x60	float	field_60	zeroed in ctor and in a method
+field	sr::State_Charge	0x64	uint	field_64	zeroed in ctor and in a method
+field	sr::State_Charge	0x68	float	field_68	-1e6 sentinel in ctor; set from a double in a method
+field	sr::State_Charge	0x6c	bool	field_6c	zeroed in ctor and in 2 methods
+field	sr::State_Charge	0x70	float	field_70	2.0f in ctor and in a method
+field	sr::State_Charge	0x7c	float	field_7c	1.0f in ctor and in a method
+field	sr::State_Charge	0x80	float	field_80	zeroed in ctor; tested > 0.0 in 2 methods
+field	sr::State_Charge	0x84	uint	field_84	zeroed in ctor; passed as an argument to a vfunc
+field	sr::State_Charge	0x88	float	field_88	zeroed in ctor; tested <= 0.0 in 3 methods
+field	sr::State_Charge	0x90	float	field_90	read in a method (difference with another float)
+field	sr::State_Charge	0x94	float	field_94	read in a method (difference with a float at another object +0x9c)
+field	sr::State_Charge	0x98	bool	field_98	zeroed in ctor and in 3 methods

@@ -1,0 +1,23 @@
+# wave 4 batch 010: 10 classes. Output: tools/structs/layer1/wave_4/batch_010.tsv
+class sr::Bot_Heal	10 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::Bot_Hologram	5 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::Bot_Melee	8 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::Bot_Minion	8 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::Bot_MoveToFire	10 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::Bot_MoveToUncover	9 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 0080e290 (filed as std::bad_alloc::ctor_dtor)
+class sr::Bot_Purchase	6 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::Bot_Resurrection	13 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::Bot_Search	9 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 0080a610 (filed as std::bad_alloc::ctor_dtor)
+class sr::Bot_SmartLink	6 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv

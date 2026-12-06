@@ -1,0 +1,23 @@
+# wave 4 batch 012: 10 classes. Output: tools/structs/layer1/wave_4/batch_012.tsv
+class sr::State_Close	10 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::State_Combat	6 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::State_Cover	12 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::State_Evade	11 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 0081ff70 (filed as std::bad_alloc::ctor_dtor)
+class sr::State_Fire	14 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::State_Grenade	4 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::State_Guard	12 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::State_Hologram	12 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::State_Investigate	11 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 0083bb30 (filed as std::bad_alloc::ctor_dtor)
+class sr::State_Look	10 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv

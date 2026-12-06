@@ -1,0 +1,60 @@
+# Wave 4 batch 007 (layer 1: layout). Format as adept_entity.tsv. Base gaia::Condition (SPEC size 0x68, its base Adept::AICoreObject) sits at 0x0; its range 0x00-0x67 is not listed here.
+# Ctor/dtor pairs (derived): ctor calls Condition::ctor_dtor first, then stores vftable, then own fields. Dtor order mirrors it.
+struct	gaia::Condition_Exist	0x6a	gaia::Condition	no ctor in function index (only vf00 dtor, which calls Condition::ctor_dtor); fields taken from vf32 method use; size is a minimum (last field 0x69)
+field	gaia::Condition_Exist	0x68	byte	field_68	flag tested == 0 in vf32
+field	gaia::Condition_Exist	0x69	byte	field_69	flag tested == 0 in vf32
+struct	gaia::Condition_IsNear	0xbc	gaia::Condition	base gaia::Condition (size 0x68); ctor 005adfc0, dtor 005ae070; size is a minimum (last field 0xb8)
+field	gaia::Condition_IsNear	0x68	byte	field_68	1 in ctor
+field	gaia::Condition_IsNear	0x69	byte	field_69	0 in ctor
+field	gaia::Condition_IsNear	0x6a	byte	field_6a	1 in ctor
+field	gaia::Condition_IsNear	0x6b	byte	field_6b	set in a method, not in ctor
+field	gaia::Condition_IsNear	0x9c	void*	field_9c	zeroed in ctor; freed (Mem_FreeOrRelease) in dtor
+field	gaia::Condition_IsNear	0xa0	uint	field_a0	zeroed in ctor
+field	gaia::Condition_IsNear	0xa4	uint	field_a4	zeroed in ctor
+field	gaia::Condition_IsNear	0xac	void*	field_ac	zeroed in ctor; freed (Mem_FreeOrRelease) in dtor, before 0x9c
+field	gaia::Condition_IsNear	0xb0	uint	field_b0	zeroed in ctor
+field	gaia::Condition_IsNear	0xb4	uint	field_b4	zeroed in ctor
+field	gaia::Condition_IsNear	0xb8	uint	field_b8	zeroed in ctor
+struct	gaia::Condition_IsWithin	0xc0	gaia::Condition	base gaia::Condition (size 0x68); ctor 005b1870, dtor 005b1360 (the dtor is the one with Node_UnlinkAndDelete); size is a minimum (last field 0xbc)
+field	gaia::Condition_IsWithin	0x68	byte	field_68	1 in ctor
+field	gaia::Condition_IsWithin	0x69	byte	field_69	1 in ctor
+field	gaia::Condition_IsWithin	0x6a	byte	field_6a	0 in ctor
+field	gaia::Condition_IsWithin	0x6b	byte	field_6b	0 in ctor
+field	gaia::Condition_IsWithin	0x6c	byte	field_6c	0 in ctor
+field	gaia::Condition_IsWithin	0x6d	byte	field_6d	0 in ctor
+field	gaia::Condition_IsWithin	0x70	uint	field_70	zeroed in one method, incremented in another; not set in ctor
+field	gaia::Condition_IsWithin	0xa4	void*	field_a4	zeroed in ctor; freed (Mem_FreeOrRelease) in dtor
+field	gaia::Condition_IsWithin	0xa8	uint	field_a8	zeroed in ctor and dtor
+field	gaia::Condition_IsWithin	0xac	uint	field_ac	zeroed in ctor and dtor
+field	gaia::Condition_IsWithin	0xb4	uint	field_b4	set from the return value of a call in ctor (callee filed as std::bad_alloc::ctor_dtor, misfiled)
+field	gaia::Condition_IsWithin	0xb8	uint	field_b8	zeroed in ctor
+field	gaia::Condition_IsWithin	0xbc	int	field_bc	-1 in ctor
+struct	gaia::Condition_OnScreen	0xc8	gaia::Condition	base gaia::Condition (size 0x68); ctor 005afe00, dtor 005b0170; size is a minimum (last field 0xc4)
+field	gaia::Condition_OnScreen	0x68	byte	field_68	0 in ctor
+field	gaia::Condition_OnScreen	0x6c	uint	field_6c	zeroed in ctor
+field	gaia::Condition_OnScreen	0x70	uint	field_70	zeroed in ctor
+field	gaia::Condition_OnScreen	0x74	uint	field_74	zeroed in ctor
+field	gaia::Condition_OnScreen	0x78	uint	field_78	zeroed in ctor
+field	gaia::Condition_OnScreen	0x7c	byte	field_7c	1 in ctor
+field	gaia::Condition_OnScreen	0xac	uint	field_ac	copied from another object at +0x24 in a method (type a guess, 4-byte copy)
+field	gaia::Condition_OnScreen	0xb0	uint	field_b0	copied from another object at +0x28 in a method (type a guess, 4-byte copy)
+field	gaia::Condition_OnScreen	0xb4	uint	field_b4	copied from another object at +0x2c in a method (type a guess, 4-byte copy)
+field	gaia::Condition_OnScreen	0xbc	void*	field_bc	zeroed in ctor; freed (Mem_FreeOrRelease) in dtor
+field	gaia::Condition_OnScreen	0xc0	uint	field_c0	zeroed in ctor and dtor
+field	gaia::Condition_OnScreen	0xc4	uint	field_c4	zeroed in ctor and dtor
+struct	gaia::Condition_Threat	0x6c	gaia::Condition	base gaia::Condition (size 0x68); ctor 005ac720, dtor 005ac780; ctor only stores vftable and Obj_InitFromString (no own init); size is a minimum (last field 0x68)
+field	gaia::Condition_Threat	0x68	int	field_68	mode: compared to 1 and 2 in vf32
+struct	sr::Condition_BindingMenu	0x71	gaia::Condition	base gaia::Condition (size 0x68); no ctor in function index (vf00 dtor at 00899b30); size is a minimum (last field 0x70)
+field	sr::Condition_BindingMenu	0x68	int	field_68	tested != 0 in vf33
+field	sr::Condition_BindingMenu	0x6c	int	field_6c	read in vf33
+field	sr::Condition_BindingMenu	0x70	byte	field_70	zeroed and set from vf33 result
+struct	sr::Condition_BuyMenu	0x71	gaia::Condition	base gaia::Condition (size 0x68); no ctor in function index (vf00 dtor at 00899fe0); size is a minimum (last field 0x70)
+field	sr::Condition_BuyMenu	0x68	int	field_68	tested != 0 and == 0 in vf33
+field	sr::Condition_BuyMenu	0x6c	int	field_6c	compared to 0,1,2,3,4 in vf33
+field	sr::Condition_BuyMenu	0x70	byte	field_70	zeroed and set from vf33 result
+struct	sr::Condition_Control	0x6d	gaia::Condition	base gaia::Condition (size 0x68); no ctor in function index (vf00 dtor at 0089ca60); size is a minimum (last field 0x6c)
+field	sr::Condition_Control	0x68	uint	field_68	flag word passed to Flags_TestBit0x9ac in vf33
+field	sr::Condition_Control	0x6c	byte	field_6c	read and set in vf33
+struct	sr::Condition_Device	0x69	gaia::Condition	base gaia::Condition (size 0x68); no ctor in function index (vf00 dtor at 0089a9f0); size is a minimum (last field 0x68)
+field	sr::Condition_Device	0x68	byte	field_68	tested == 0 in vf33
+struct	sr::Condition_Effect	0x68	gaia::Condition	base gaia::Condition (size 0x68); no ctor in function index (vf00 dtor at 0089ad10); no own fields seen (only base-range offset 0x21 in vf31), so size is the base size

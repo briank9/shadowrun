@@ -1,0 +1,23 @@
+# wave 4 batch 013: 10 classes. Output: tools/structs/layer1/wave_4/batch_013.tsv
+class sr::State_Melee	8 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::State_Minion	8 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::State_MoveTo	9 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::State_MoveToFire	11 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::State_MoveToUncover	10 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 00837650 (filed as std::bad_alloc::ctor_dtor)
+class sr::State_Obey	10 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::State_Panic	13 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::State_Patrol	8 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::State_Pursuit	7 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::State_Search	11 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 0083e050 (filed as std::bad_alloc::ctor_dtor)

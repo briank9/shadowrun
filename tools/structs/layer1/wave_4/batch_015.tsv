@@ -1,0 +1,101 @@
+# Wave 4 batch 015 (layer 1: layout). Format as adept_entity.tsv. Base at offset 0x0 for every class.
+# Fields inside a base range are not listed. Base sizes used: hkGroupFilter (library, guessed), sr::Component 0x28, sr::EquipmentModel 0x74, sr::PhenomenaModel 0xb9 (minimum), sr::SimpleMesh 0x38.
+struct	CollisionFilter	0x18	hkGroupFilter	base hkGroupFilter (library class, no spec); size 0x18 guessed from hkGroupFilter::ctor_dtor (its vftables at 0x00..0x14); ctor 008f94e0 calls hkShapeCollectionFilter::ctor_dtor first, then stores its own secondary vftables at 0x00/0x08/0x0c/0x10/0x14; no own fields seen; size is a minimum
+struct	sr::Ammo	0x68	sr::Component	base sr::Component 0x28; ctor 00863510 (base ctor call, then own fields); size is a minimum (last field 0x64)
+field	sr::Ammo	0x2c	uint	field_2c	plain value; copied to 0x40 when flag 0x30 is 0
+field	sr::Ammo	0x30	byte	field_30	flag: 1 in ctor, tested in ctor and methods
+field	sr::Ammo	0x34	uint	field_34	ObfuscatedTypeOf<uint> at 0x34 (ctor with cookie)
+field	sr::Ammo	0x38	uint	field_38	obfuscated pair with 0x3c (Ordinal_5021/5020 in methods)
+field	sr::Ammo	0x3c	uint	field_3c	obfuscated pair with 0x38
+field	sr::Ammo	0x40	uint	field_40	copy of 0x2c when flag 0x30 is 0
+field	sr::Ammo	0x44	uint	field_44	plain value; copied to 0x58 when flag 0x48 is 0
+field	sr::Ammo	0x48	byte	field_48	flag: 1 in ctor, tested in methods
+field	sr::Ammo	0x4c	uint	field_4c	ObfuscatedTypeOf<uint> at 0x4c (ctor)
+field	sr::Ammo	0x50	uint	field_50	obfuscated pair with 0x54
+field	sr::Ammo	0x54	uint	field_54	obfuscated pair with 0x50
+field	sr::Ammo	0x58	uint	field_58	copy of 0x44 when flag 0x48 is 0
+field	sr::Ammo	0x5c	uint	field_5c	zeroed in ctor
+field	sr::Ammo	0x60	uint	field_60	3 in ctor
+field	sr::Ammo	0x64	uint	field_64	zeroed in ctor
+struct	sr::Equipment	0x28	sr::Component	base sr::Component 0x28; ctors 008812b0 and 00881310 store only the vftable at 0x00 (base); no own fields seen; size is the base size
+struct	sr::Phenomena	0x8c	sr::Component	base sr::Component 0x28; ctor 00884840 (dtor side: tree at 0x30, refcounted object at 0x70); size is a minimum (last field 0x88)
+field	sr::Phenomena	0x28	byte	field_28	zeroed in ctor
+field	sr::Phenomena	0x30	void*	tree_head	tree head pointer (sentinel node linked to itself in a method); tree freed in dtor
+field	sr::Phenomena	0x34	uint	field_34	zeroed in ctor and dtor
+field	sr::Phenomena	0x38	uint	field_38	zeroed in ctor
+field	sr::Phenomena	0x3c	uint	field_3c	zeroed in ctor
+field	sr::Phenomena	0x70	void*	field_70	refcounted object (ushort refcount at +6, Obj_DecrementRefAndRelease in dtor)
+field	sr::Phenomena	0x74	uint	field_74	combined value from ushort at this+4 and dword at 0x70 of another object; passed to hkAabbPhantom ctor
+field	sr::Phenomena	0x78	byte	field_78	from another object's 0xb4 in a method, 0 in ctor
+field	sr::Phenomena	0x79	byte	field_79	0 in ctor, 1 in a method
+field	sr::Phenomena	0x7a	byte	field_7a	zeroed in method
+field	sr::Phenomena	0x7c	float	field_7c	0.1f in method
+field	sr::Phenomena	0x80	uint	field_80	zeroed in method
+field	sr::Phenomena	0x84	float	field_84	1.0f in method
+field	sr::Phenomena	0x88	float	field_88	1.0f in method
+struct	sr::MagicModel	0xf8	sr::EquipmentModel	base sr::EquipmentModel 0x74; ctor 007e3c40 (base ctor call, then own fields); size is a minimum (last field 0xf4)
+field	sr::MagicModel	0x78	uint	field_78	1 in ctor; bit-mixed with a param in methods
+field	sr::MagicModel	0x7c	uint	field_7c	zeroed in ctor; bit-mixed in a method
+field	sr::MagicModel	0x80	uint	field_80	zeroed in ctor
+field	sr::MagicModel	0x84	uint	field_84	zeroed in ctor; bit-mixed in a method
+field	sr::MagicModel	0x88	float	field_88	0.5f in ctor
+field	sr::MagicModel	0x8c	float	field_8c	0.5f in ctor
+field	sr::MagicModel	0x90	uint	field_90	1.0f bits in ctor; bit-mixed in a method
+field	sr::MagicModel	0x94	byte	field_94	zeroed in ctor
+field	sr::MagicModel	0x98	uint	field_98	zeroed in ctor
+field	sr::MagicModel	0x9c	uint	field_9c	zeroed in ctor
+field	sr::MagicModel	0xa0	uint	field_a0	zeroed in ctor
+field	sr::MagicModel	0xa4	uint	field_a4	zeroed in ctor
+field	sr::MagicModel	0xa8	uint	field_a8	DAT_01277b08 in ctor and methods
+field	sr::MagicModel	0xac	uint	field_ac	DAT_01277b0c in ctor and methods
+field	sr::MagicModel	0xb0	uint	field_b0	DAT_01277b08 in ctor and methods
+field	sr::MagicModel	0xb4	uint	field_b4	DAT_01277b0c in ctor and methods
+field	sr::MagicModel	0xb8	uint	field_b8	DAT_01277b08 in ctor and methods
+field	sr::MagicModel	0xbc	uint	field_bc	DAT_01277b0c in ctor and methods
+field	sr::MagicModel	0xc0	uint	field_c0	DAT_01277b08 in ctor and methods
+field	sr::MagicModel	0xc4	uint	field_c4	DAT_01277b0c in ctor and methods
+field	sr::MagicModel	0xc8	uint	field_c8	DAT_01277b08 in ctor and methods
+field	sr::MagicModel	0xcc	uint	field_cc	DAT_01277b0c in ctor and methods
+field	sr::MagicModel	0xd0	uint	field_d0	DAT_01277b08 in ctor and methods
+field	sr::MagicModel	0xd4	uint	field_d4	DAT_01277b0c in ctor and methods
+field	sr::MagicModel	0xd8	uint	field_d8	DAT_01277b08 in ctor and methods
+field	sr::MagicModel	0xdc	uint	field_dc	DAT_01277b0c in ctor and methods
+field	sr::MagicModel	0xe0	uint	field_e0	DAT_01277b08 in ctor and methods
+field	sr::MagicModel	0xe4	uint	field_e4	DAT_01277b0c in ctor and methods
+field	sr::MagicModel	0xe8	uint	field_e8	zeroed in methods
+field	sr::MagicModel	0xec	uint	field_ec	zeroed in methods
+field	sr::MagicModel	0xf0	uint	field_f0	DAT_01277b08 in a method; zeroed in ctor and methods
+field	sr::MagicModel	0xf4	uint	field_f4	DAT_01277b0c in a method; zeroed in ctor and methods
+struct	sr::TechModel	0xb8	sr::EquipmentModel	base sr::EquipmentModel 0x74; ctor 007e4500 (base ctor call, then own fields); size is a minimum (last field 0xb4)
+field	sr::TechModel	0x78	uint	field_78	1 in ctor; bit-mixed in a method
+field	sr::TechModel	0x7c	byte	field_7c	zeroed in ctor and a method
+field	sr::TechModel	0x80	uint	field_80	zeroed in ctor and methods
+field	sr::TechModel	0x84	uint	field_84	zeroed in ctor and methods
+field	sr::TechModel	0x88	uint	field_88	zeroed in ctor and methods
+field	sr::TechModel	0x8c	uint	field_8c	zeroed in ctor and methods
+field	sr::TechModel	0x90	uint	field_90	zeroed in ctor and methods
+field	sr::TechModel	0x94	uint	field_94	zeroed in ctor and methods
+field	sr::TechModel	0x98	uint	field_98	zeroed in methods
+field	sr::TechModel	0x9c	uint	field_9c	zeroed in methods
+field	sr::TechModel	0xa0	uint	field_a0	zeroed in ctor and methods
+field	sr::TechModel	0xa4	uint	field_a4	zeroed in ctor and methods
+field	sr::TechModel	0xa8	uint	field_a8	zeroed in ctor and methods
+field	sr::TechModel	0xac	uint	field_ac	zeroed in ctor and methods
+field	sr::TechModel	0xb0	uint	field_b0	zeroed in ctor and methods
+field	sr::TechModel	0xb4	uint	field_b4	zeroed in ctor and methods
+struct	sr::ForcePhenomenaModel	0xc8	sr::PhenomenaModel	base sr::PhenomenaModel 0xb9 (minimum; 0xb9-0xbf not known, may be base padding); ctor 007e50d0 (base ctor call, then own fields); size is a minimum (last field 0xc4)
+field	sr::ForcePhenomenaModel	0xc0	void*	array	pointer to an array of 0x30-byte records (element count at ptr-4, destructed in dtor)
+field	sr::ForcePhenomenaModel	0xc4	void*	field_c4	compared with a param pointer in a method
+struct	sr::TransferPhenomenaModel	0xe5	sr::PhenomenaModel	base sr::PhenomenaModel 0xb9 (minimum; 0xb9-0xbf not known); ctor 007e5880 (base ctor call, then own fields); size is a minimum (last field 0xe4)
+field	sr::TransferPhenomenaModel	0xc0	byte	field_c0	zeroed in ctor
+field	sr::TransferPhenomenaModel	0xc1	byte	field_c1	1 in ctor
+field	sr::TransferPhenomenaModel	0xc4	void*	buffer	freed with Mem_FreeOrRelease in dtor when non-null
+field	sr::TransferPhenomenaModel	0xc8	int	field_c8	zeroed in ctor; compared to 1 in a method
+field	sr::TransferPhenomenaModel	0xd0	uint	field_d0	DAT_01277b08 in ctor and methods
+field	sr::TransferPhenomenaModel	0xd4	uint	field_d4	DAT_01277b0c in ctor and methods
+field	sr::TransferPhenomenaModel	0xd8	float	field_d8	0.5f in ctor
+field	sr::TransferPhenomenaModel	0xdc	float	field_dc	1.0f in ctor
+field	sr::TransferPhenomenaModel	0xe0	float	field_e0	2.0f in ctor
+field	sr::TransferPhenomenaModel	0xe4	byte	field_e4	1 in ctor
+struct	sr::DebrisMesh	0x38	sr::SimpleMesh	base sr::SimpleMesh 0x38 (its fields 0x28..0x34 are SimpleMesh's: index_30, hRef34); vf00 008e81f0 calls SimpleMesh ctor_dtor, frees when flag bit 0 set; no own fields proven; size is the base size only
+struct	sr::StaticMesh	0x38	sr::SimpleMesh	base sr::SimpleMesh 0x38 (its fields 0x28..0x34 are SimpleMesh's); vf00 008e9a20 calls SimpleMesh ctor_dtor, frees when flag bit 0 set; no own fields proven; size is the base size only

@@ -1,0 +1,79 @@
+# wave 4 batch 002: layer 1 layout specs (offsets, sizes, types). Evidence: ctor_dtor and method bodies, field_usage.py, factory allocations.
+struct	Vignette6	0xb8	BaseVignette	size exact: alloc 0xb8 in Vignette6 factory (004243c0); no own fields beyond BaseVignette (0x24 flag set in ctor is inside base range)
+struct	CAsserts	0x94	CAlertBase	size exact: alloc 0x94 in CAsserts_Create (0041e920); CAlertBase size 0x58, own fields start at 0x58
+field	CAsserts	0x58	int	field_58	zeroed in ctor
+field	CAsserts	0x5c	void*	field_5c	zeroed in ctor; refcounted buffer (count at ptr-4, freed in dtor when it reaches 0)
+field	CAsserts	0x60	int	field_60	zeroed in ctor; passed to Query_GetPairOrError
+field	CAsserts	0x64	int	field_64	zeroed in ctor
+field	CAsserts	0x68	int	field_68	zeroed in ctor
+field	CAsserts	0x6c	int	field_6c	zeroed in ctor; compared as an id
+field	CAsserts	0x70	int	field_70	zeroed in ctor; passed to Query_ReadMaskedByCompare
+field	CAsserts	0x74	int	field_74	zeroed in ctor; compared as an id
+field	CAsserts	0x78	int	field_78	zeroed in ctor; compared as an id
+field	CAsserts	0x7c	int	field_7c	zeroed in ctor; compared as an id
+field	CAsserts	0x80	int	field_80	zeroed in ctor; compared as an id
+field	CAsserts	0x84	int	field_84	set to 1 in one method
+field	CAsserts	0x88	byte	field_88	flag, tested in 4 methods
+field	CAsserts	0x89	byte	field_89	flag, set to 1 in one method
+field	CAsserts	0x8c	int	field_8c	cleared in 3 methods, returned in one
+field	CAsserts	0x90	byte	field_90	lock flag: dtor calls Registry_MarkEntryLocked(this+4,0xa448) when set, then clears it
+struct	CToast	0x81	CAlertBase	size is a minimum (no factory found); CAlertBase size 0x58, own fields start at 0x5c
+field	CToast	0x5c	void*	field_5c	refcounted buffer (count at ptr-4, freed in dtor when it reaches 0)
+field	CToast	0x60	int	field_60	passed to Xui_GetChildHandleChecked
+field	CToast	0x64	int	field_64	cleared in 2 methods; tested in one
+field	CToast	0x68	double	field_68	time value (stored from a float, compared against elapsed time with 6.0 threshold)
+field	CToast	0x70	int	field_70	passed to Xui calls (PopIn anim)
+field	CToast	0x74	int	field_74	passed to Xui calls (EndPopIn anim)
+field	CToast	0x78	int	field_78	passed to Xui calls
+field	CToast	0x7c	int	field_7c	passed to Xui calls
+field	CToast	0x80	byte	field_80	flag, set to 1 in one method, tested in 2
+struct	CPrivateMatchLocal	0x90	CPrivateMatchBase	no own fields seen (ctor only calls base ctor and stores vftable); size is the base size, minimum
+struct	CPrivateMatchSysLink	0x9d	CPrivateMatchBase	size is a minimum; CPrivateMatchBase size 0x90
+field	CPrivateMatchSysLink	0x9c	byte	field_9c	set from a state value in one method
+struct	CPrivateMatchXboxLive	0x9d	CPrivateMatchBase	size is a minimum; CPrivateMatchBase size 0x90
+field	CPrivateMatchXboxLive	0x90	int	field_90	read in one method
+field	CPrivateMatchXboxLive	0x94	int	field_94	read in one method
+field	CPrivateMatchXboxLive	0x98	int	field_98	read in one method
+field	CPrivateMatchXboxLive	0x9c	byte	field_9c	set from a global flag (DAT_011019d9 == 0) in one method
+struct	CPrivateLobby	0x351a4	CSRBaseLobby	size is a minimum; CSRBaseLobby size 0x3518f, own fields start at 0x35190
+field	CPrivateLobby	0x35190	int	field_35190	passed to Xui_PropagateToChildrenChecked as a pair with 0x35194
+field	CPrivateLobby	0x35194	int	field_35194	pair with 0x35190
+field	CPrivateLobby	0x35198	int	field_35198	pair with 0x3519c
+field	CPrivateLobby	0x3519c	int	field_3519c	pair with 0x35198
+field	CPrivateLobby	0x351a0	byte	field_351a0	flag, cleared in 2 methods
+field	CPrivateLobby	0x351a1	byte	field_351a1	flag, cleared in one method
+field	CPrivateLobby	0x351a2	byte	field_351a2	flag, cleared in 2 methods, tested in 2
+field	CPrivateLobby	0x351a3	byte	field_351a3	flag, set to 1 in one method
+struct	CPublicLobby	0x3519c	CSRBaseLobby	size is a minimum; CSRBaseLobby size 0x3518f, own fields start at 0x35190
+field	CPublicLobby	0x35190	byte	field_35190	flag, written 0 and 1 in two methods
+field	CPublicLobby	0x35191	byte	field_35191	flag, written 0 in one method, tested in another
+field	CPublicLobby	0x35194	int	field_35194	set to -1 in one method, read in another
+field	CPublicLobby	0x35198	int	field_35198	set to -1 in one method
+struct	CSRPauseMenu	0x84	CSRInGameScene	size exact: alloc 0x84 in CSRPauseMenu factory (00414210); CSRInGameScene size 0x58, own fields start at 0x58
+field	CSRPauseMenu	0x58	int	field_58	zeroed in ctor; copied to 0x48 in one method; compared as an id
+field	CSRPauseMenu	0x5c	int	field_5c	zeroed in ctor; compared as an id
+field	CSRPauseMenu	0x60	int	field_60	zeroed in ctor; compared as an id
+field	CSRPauseMenu	0x64	int	field_64	zeroed in ctor; compared as an id
+field	CSRPauseMenu	0x68	int	field_68	zeroed in ctor; compared as an id
+field	CSRPauseMenu	0x6c	int	field_6c	zeroed in ctor; passed to Wrap_StoreKindInvoke
+field	CSRPauseMenu	0x70	int	field_70	zeroed in ctor; passed to Wrap_StoreKindInvoke
+field	CSRPauseMenu	0x74	int	field_74	zeroed in ctor; passed to Wrap_StoreKindInvoke
+field	CSRPauseMenu	0x78	int	field_78	zeroed in ctor; passed to Wrap_StoreKindInvoke
+field	CSRPauseMenu	0x7c	int	field_7c	zeroed in ctor; passed to Wrap_StoreKindInvoke
+struct	CSRSmartlinkHUD	0xb0	CSRInGameScene	size exact: alloc 0xb0 in CSRSmartlinkHUD_Create (00414180); CSRInGameScene size 0x58, own fields start at 0x58
+field	CSRSmartlinkHUD	0x58	int	field_58	cleared in 2 methods
+field	CSRSmartlinkHUD	0x5c	int	field_5c	passed to Xui calls
+field	CSRSmartlinkHUD	0x60	int	field_60	passed to Xui calls
+field	CSRSmartlinkHUD	0x64	int	field_64	passed to Xui calls; read in one method
+field	CSRSmartlinkHUD	0x70	int	field_70	passed to Xui calls
+field	CSRSmartlinkHUD	0x80	byte	field_80	cleared in one method
+field	CSRSmartlinkHUD	0x84	int	field_84	zeroed in ctor (0040fbd0)
+field	CSRSmartlinkHUD	0x88	int	field_88	zeroed in ctor
+field	CSRSmartlinkHUD	0x8c	int	field_8c	zeroed in ctor
+field	CSRSmartlinkHUD	0x90	int	field_90	zeroed in ctor
+field	CSRSmartlinkHUD	0x94	int	field_94	zeroed in ctor
+field	CSRSmartlinkHUD	0x98	int	field_98	zeroed in ctor
+field	CSRSmartlinkHUD	0x9c	int	field_9c	zeroed in ctor
+field	CSRSmartlinkHUD	0xa0	int	field_a0	zeroed in ctor
+field	CSRSmartlinkHUD	0xa4	int	field_a4	zeroed in ctor
+field	CSRSmartlinkHUD	0xa8	byte[8]	field_a8	8-byte value zeroed in one method; type not proven

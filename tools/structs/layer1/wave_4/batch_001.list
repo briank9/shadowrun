@@ -1,0 +1,21 @@
+# wave 4 batch 001: 10 classes. Output: tools/structs/layer1/wave_4/batch_001.tsv
+class gaia::AI	10 methods	direct bases: Adept::AIInterface@0x0
+  base Adept::AIInterface at 0x0: SPEC size 0x24 (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::srBipedElement	4 methods	direct bases: Adept::BipedElement@0x0
+  base Adept::BipedElement at 0x0: SPEC size 0x2b4 (its base Adept::RootJointElement) in tools/structs/layer1/wave_3/batch_002.tsv
+class Adept::EntityClassData	3 methods	direct bases: Adept::ComponentClassData@0x0
+  base Adept::ComponentClassData at 0x0: SPEC size 0x44 (its base Adept::ReceiverClassData) in tools/structs/layer1/wave_3/batch_002.tsv
+class PixelStorm::Event	30 methods	direct bases: Adept::Entity@0x0
+  base Adept::Entity at 0x0: SPEC size 0x88 (its base Adept::Component) in tools/structs/adept_entity.tsv
+class gaia::gaiaGameType	15 methods	direct bases: Adept::GameTypeRounds@0x0
+  base Adept::GameTypeRounds at 0x0: SPEC size 0xf0 (its base Adept::GameType) in tools/structs/layer1/wave_3/batch_002.tsv
+class Vignette1	9 methods	direct bases: BaseVignette@0x0
+  base BaseVignette at 0x0: SPEC size 0xb8 (its base CXUIBaseScene) in tools/structs/layer1/wave_3/batch_005.tsv
+class Vignette2	7 methods	direct bases: BaseVignette@0x0
+  base BaseVignette at 0x0: SPEC size 0xb8 (its base CXUIBaseScene) in tools/structs/layer1/wave_3/batch_005.tsv
+class Vignette3	7 methods	direct bases: BaseVignette@0x0
+  base BaseVignette at 0x0: SPEC size 0xb8 (its base CXUIBaseScene) in tools/structs/layer1/wave_3/batch_005.tsv
+class Vignette4	7 methods	direct bases: BaseVignette@0x0
+  base BaseVignette at 0x0: SPEC size 0xb8 (its base CXUIBaseScene) in tools/structs/layer1/wave_3/batch_005.tsv
+class Vignette5	7 methods	direct bases: BaseVignette@0x0
+  base BaseVignette at 0x0: SPEC size 0xb8 (its base CXUIBaseScene) in tools/structs/layer1/wave_3/batch_005.tsv

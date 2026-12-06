@@ -1,0 +1,21 @@
+# wave 4 batch 004: 10 classes. Output: tools/structs/layer1/wave_4/batch_004.tsv
+class gaia::Action_Delay	13 methods	direct bases: gaia::Action@0x0
+  base gaia::Action at 0x0: SPEC size 0x51 (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class gaia::Action_Encounter	13 methods	direct bases: gaia::Action@0x0
+  base gaia::Action at 0x0: SPEC size 0x51 (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class gaia::Action_Migrate	10 methods	direct bases: gaia::Action@0x0
+  base gaia::Action at 0x0: SPEC size 0x51 (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class gaia::Action_Misc	7 methods	direct bases: gaia::Action@0x0
+  base gaia::Action at 0x0: SPEC size 0x51 (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class gaia::Action_Timer	8 methods	direct bases: gaia::Action@0x0
+  base gaia::Action at 0x0: SPEC size 0x51 (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class gaia::Action_Trigger	6 methods	direct bases: gaia::Action@0x0
+  base gaia::Action at 0x0: SPEC size 0x51 (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::Action_Animation	8 methods	direct bases: gaia::Action@0x0
+  base gaia::Action at 0x0: SPEC size 0x51 (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::Action_BindingMenu	4 methods	direct bases: gaia::Action@0x0
+  base gaia::Action at 0x0: SPEC size 0x51 (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::Action_BuyMenu	4 methods	direct bases: gaia::Action@0x0
+  base gaia::Action at 0x0: SPEC size 0x51 (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::Action_Camera	8 methods	direct bases: gaia::Action@0x0
+  base gaia::Action at 0x0: SPEC size 0x51 (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv

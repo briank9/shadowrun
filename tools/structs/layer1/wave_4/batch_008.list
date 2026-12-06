@@ -1,0 +1,22 @@
+# wave 4 batch 008: 10 classes. Output: tools/structs/layer1/wave_4/batch_008.tsv
+class sr::Condition_Equipment	6 methods	direct bases: gaia::Condition@0x0
+  base gaia::Condition at 0x0: SPEC size 0x68 (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::Condition_GameType	4 methods	direct bases: gaia::Condition@0x0
+  base gaia::Condition at 0x0: SPEC size 0x68 (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::Condition_Player	6 methods	direct bases: gaia::Condition@0x0
+  base gaia::Condition at 0x0: SPEC size 0x68 (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::Condition_Sound	5 methods	direct bases: gaia::Condition@0x0
+  base gaia::Condition at 0x0: SPEC size 0x68 (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::Condition_Weapon	6 methods	direct bases: gaia::Condition@0x0
+  base gaia::Condition at 0x0: SPEC size 0x68 (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class gaia::State_Migrate	21 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class gaia::State_nullLower	24 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class gaia::State_nullUpper	3 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::Bot_AMGrenade	7 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::Bot_Aim	9 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 008107b0 (filed as std::bad_alloc::ctor_dtor)

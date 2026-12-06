@@ -1,0 +1,66 @@
+# Struct spec read by tools/ApplyStructs.java. Lines (tab-separated):
+#   struct   <Class::Path>  <size hex>  <base Class::Path or ->  <comment>
+#   field    <Class::Path>  <offset hex> <type>  <name>  <comment>
+#   method   <address>      <new name (in the same class)>  <comment>
+# Wave 4 batch 004. Base gaia::Action (size 0x51, from wave_3/batch_001) at 0x00; own fields start at 0x54 in all classes.
+# Base offsets 0x50 and below (including the 0x50 byte used by most of these classes) are NOT listed here.
+# Sizes are minimums (last own field + size) unless stated; no class has an allocation size proven in this batch.
+
+struct	gaia::Action_Delay	0x68	gaia::Action	action delay; base gaia::Action at 0x00; size is a minimum (last field 0x64)
+field	gaia::Action_Delay	0x54	int	field_54	stored from param_2 (setter)
+field	gaia::Action_Delay	0x58	int	field_58	state: compared against 1 and 2, set by methods
+field	gaia::Action_Delay	0x5c	float	field_5c	time value; compared with float at 0x64
+field	gaia::Action_Delay	0x60	Handle	handle_60	released in dtor via g_HandleTable (ctor_dtor 005ab0a0)
+field	gaia::Action_Delay	0x64	float	field_64	set to -1.0 in one method, sign-tested in another
+
+struct	gaia::Action_Encounter	0x5d	gaia::Action	action encounter; base gaia::Action at 0x00; size is a minimum (last field 0x5c)
+field	gaia::Action_Encounter	0x54	int	field_54	stored from param_2 (setter)
+field	gaia::Action_Encounter	0x58	int	field_58	state: compared against 2 and 3
+field	gaia::Action_Encounter	0x5c	bool	field_5c	flag: cleared in one method, tested in another
+
+struct	gaia::Action_Migrate	0x51	gaia::Action	action migrate; base gaia::Action at 0x00; no own fields found (only base offsets 0x48 and 0x50 are used); size is the base size
+
+struct	gaia::Action_Misc	0x60	gaia::Action	action misc; base gaia::Action at 0x00; size is a minimum (last field 0x5c)
+field	gaia::Action_Misc	0x58	int	field_58	zeroed in ctor_dtor (005aab40)
+field	gaia::Action_Misc	0x5c	void*	buffer_5c	refcounted buffer: InterlockedDecrement at ptr-4, freed via Mem_FreeOrRelease when count hits 0
+
+struct	gaia::Action_Timer	0x88	gaia::Action	action timer; base gaia::Action at 0x00; size is a minimum (last field 0x84)
+field	gaia::Action_Timer	0x84	int	field_84	switch selector in one method, zeroed in another
+
+struct	gaia::Action_Trigger	0x59	gaia::Action	action trigger; base gaia::Action at 0x00; size is a minimum (last field 0x58)
+field	gaia::Action_Trigger	0x58	byte	field_58	read as byte in one method
+
+struct	sr::Action_Animation	0xa8	gaia::Action	animation action; base gaia::Action at 0x00; ctor sr::Action_Animation::ctor_dtor (0082d2d0) inits 0x58-0x60, 0x64, 0x94, 0x98, 0x9c-0xa4; size is a minimum (last field 0xa4)
+field	sr::Action_Animation	0x54	void*	field_54	object pointer; dereferenced at +0x70 in one method
+field	sr::Action_Animation	0x58	int	field_58	zeroed in ctor; compared against 1 and 3 in one method
+field	sr::Action_Animation	0x5c	int	field_5c	set to 1 in ctor
+field	sr::Action_Animation	0x60	float	field_60	zeroed in ctor, set from constant DAT_01277b08 in another method
+field	sr::Action_Animation	0x64	float	field_64	zeroed in ctor, set from constant DAT_01277b0c in another method
+field	sr::Action_Animation	0x94	float	field_94	set to -1.0 in ctor
+field	sr::Action_Animation	0x98	float	field_98	set to -1.0 in ctor
+field	sr::Action_Animation	0x9c	byte	field_9c	cleared in ctor
+field	sr::Action_Animation	0x9d	byte	field_9d	set to 1 in ctor
+field	sr::Action_Animation	0x9e	byte	field_9e	set to 1 in ctor
+field	sr::Action_Animation	0x9f	byte	field_9f	set to 1 in ctor
+field	sr::Action_Animation	0xa0	byte	field_a0	set to 1 in ctor
+field	sr::Action_Animation	0xa4	int	field_a4	set to 10 in ctor
+
+struct	sr::Action_BindingMenu	0x60	gaia::Action	binding menu action; base gaia::Action at 0x00; size is a minimum (last field 0x5c)
+field	sr::Action_BindingMenu	0x5c	int	field_5c	compared against 1; result stored as bool into a menu object at +0x67d
+
+struct	sr::Action_BuyMenu	0x64	gaia::Action	buy menu action; base gaia::Action at 0x00; size is a minimum (last field 0x60)
+field	sr::Action_BuyMenu	0x58	int	field_58	read in one method
+field	sr::Action_BuyMenu	0x5c	int	field_5c	compared against 0 in one method
+field	sr::Action_BuyMenu	0x60	int	field_60	passed to Array_SetFlagAt0x35 in one method
+
+struct	sr::Action_Camera	0xa4	gaia::Action	camera action; base gaia::Action at 0x00; size is a minimum (last field 0xa0)
+field	sr::Action_Camera	0x58	int	field_58	switch selector; zeroed in one method
+field	sr::Action_Camera	0x5c	void*	buffer_5c	refcounted buffer: InterlockedDecrement at ptr-4, freed in ctor_dtor (0082e1c0)
+field	sr::Action_Camera	0x8c	int	field_8c	zeroed in one method, passed as flag argument
+field	sr::Action_Camera	0x90	float	field_90	set from constant DAT_01277b08 in one method
+field	sr::Action_Camera	0x94	float	field_94	set from constant DAT_01277b0c in one method
+field	sr::Action_Camera	0x98	void*	field_98	object: vfunc +0x1c called and cleared in dtor (0082e1c0)
+field	sr::Action_Camera	0x9c	byte	field_9c	cleared in one method, tested in another
+field	sr::Action_Camera	0x9d	byte	field_9d	cleared in one method, passed as argument
+field	sr::Action_Camera	0x9e	byte	field_9e	cleared in one method, passed as argument
+field	sr::Action_Camera	0xa0	float	field_a0	set to 85.0 (0x42aa0000) in one method, passed to Camera_SetModeFromType

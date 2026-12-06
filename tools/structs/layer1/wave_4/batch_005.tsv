@@ -1,0 +1,52 @@
+# wave 4 batch 005 (layer 1: layout). Format as adept_entity.tsv. Every class derives from gaia::Action at 0x0 (size 0x51, base Adept::AICoreObject); offsets below 0x51 are base fields and not listed.
+struct	sr::Action_Cinema	0x8d	gaia::Action	base gaia::Action (size 0x51) at 0x0; ctor 0082e930 stores vftable and zeroes 0x84/0x88/0x8c; size is a minimum (last field 0x8c)
+field	sr::Action_Cinema	0x84	int	field_84	zeroed in ctor; switch selector in a method
+field	sr::Action_Cinema	0x88	uint	field_88	zeroed in ctor
+field	sr::Action_Cinema	0x8c	byte	field_8c	zeroed in ctor
+struct	sr::Action_Control	0x60	gaia::Action	base gaia::Action (size 0x51) at 0x0; no ctor in the function index; size is a minimum (last field 0x5c)
+field	sr::Action_Control	0x58	byte	field_58	tested == 0 in a method
+field	sr::Action_Control	0x5c	uint	field_5c	passed to Obj_SetFlagBit / Obj_ClearBitIndex
+struct	sr::Action_Device	0x59	gaia::Action	base gaia::Action (size 0x51) at 0x0; no ctor in the function index; size is a minimum (last field 0x58)
+field	sr::Action_Device	0x58	byte	field_58	tested != 0 in a method
+struct	sr::Action_Effect	0xa8	gaia::Action	base gaia::Action (size 0x51) at 0x0; ctor 00829180, dtor 00829230; size is a minimum (last field 0xa4)
+field	sr::Action_Effect	0x58	uint	field_58	0 in ctor, then DAT_01277b08 in a method
+field	sr::Action_Effect	0x5c	uint	field_5c	0 in ctor, then DAT_01277b0c in a method
+field	sr::Action_Effect	0x60	void*	field_60	refcounted buffer (ptr-4 is refcount, released in dtor); zeroed in ctor
+field	sr::Action_Effect	0x94	void*	field_94	refcounted buffer (released in dtor); zeroed in ctor
+field	sr::Action_Effect	0x98	byte	field_98	tested in a method
+field	sr::Action_Effect	0x99	byte	field_99	zeroed in ctor
+field	sr::Action_Effect	0x9c	int	field_9c	tested != 0 in a method
+field	sr::Action_Effect	0xa0	uint	field_a0	zeroed in ctor
+field	sr::Action_Effect	0xa4	int	field_a4	zeroed in ctor
+struct	sr::Action_File	0x51	gaia::Action	base gaia::Action (size 0x51) at 0x0; no own fields found (only base field_50 used); size is the base size, not proven larger
+struct	sr::Action_HUD	0x1b8	gaia::Action	base gaia::Action (size 0x51) at 0x0; ctor 00827390, dtor 00827470 (dtor releases five refcounted buffers whose offsets are not visible in the decompile); size is a minimum (last field 0x1b4)
+field	sr::Action_HUD	0x58	int	field_58	1 in ctor
+field	sr::Action_HUD	0x5c	int	field_5c	0 in ctor; switch selector in a method
+field	sr::Action_HUD	0x68	uint	field_68	value group used together with 0x6c/0x70/0x74 in a method
+field	sr::Action_HUD	0x6c	uint	field_6c	see 0x68
+field	sr::Action_HUD	0x70	uint	field_70	see 0x68
+field	sr::Action_HUD	0x74	uint	field_74	see 0x68
+field	sr::Action_HUD	0x164	void*	vec_begin	vector of 0x2c-byte records: begin; zeroed in ctor
+field	sr::Action_HUD	0x168	void*	vec_end	vector end (count = (end - begin) / 0x2c); zeroed in ctor
+field	sr::Action_HUD	0x16c	void*	vec_cap	vector capacity; zeroed in ctor
+field	sr::Action_HUD	0x1b0	uint	field_1b0	used with 0x1b4 in a method
+field	sr::Action_HUD	0x1b4	uint	field_1b4	see 0x1b0
+struct	sr::Action_Light	0x80	gaia::Action	base gaia::Action (size 0x51) at 0x0; ctor 0082f010, dtor 0082f0a0; size is a minimum (last field 0x7c)
+field	sr::Action_Light	0x58	void*	field_58	refcounted buffer (dtor releases); zeroed in ctor
+field	sr::Action_Light	0x60	byte[0x10]	vec4_60	16-byte block filled by SetVec4AtOffset180 in vf33
+field	sr::Action_Light	0x70	int	field_70	switch selector in vf33 (1, 2, 3, 5 handled; 4 = done); zeroed in ctor
+field	sr::Action_Light	0x78	uint	field_78	zeroed in ctor
+field	sr::Action_Light	0x7c	uint	field_7c	zeroed in ctor
+struct	sr::Action_Magic	0x90	gaia::Action	base gaia::Action (size 0x51) at 0x0; ctor 00826520, dtor 00826440 (no own field stores visible in ctor); size is a minimum (last field 0x8c)
+field	sr::Action_Magic	0x58	int	field_58	tested == 0 in a method
+field	sr::Action_Magic	0x5c	uint	field_5c	passed to Class_DispatchIfFound / Class_NotifyIfListNotEmpty
+field	sr::Action_Magic	0x8c	int	field_8c	compared with 3 in a method; passed to Wrap_SendControlMappingB
+struct	sr::Action_Model	0xcc	gaia::Action	base gaia::Action (size 0x51) at 0x0; ctor 0082fcd0, dtor 0082fd90; size is a minimum (last field 0xc8)
+field	sr::Action_Model	0x58	int	field_58	switch selector in a method
+field	sr::Action_Model	0x88	void*	field_88	refcounted buffer (released in dtor); zeroed in ctor
+field	sr::Action_Model	0x8c	void*	field_8c	refcounted buffer (released in dtor); zeroed in ctor
+field	sr::Action_Model	0xc0	void*	field_c0	refcounted buffer (released in dtor); zeroed in ctor
+field	sr::Action_Model	0xc4	uint	field_c4	zeroed in ctor
+field	sr::Action_Model	0xc8	uint	field_c8	zeroed in ctor
+struct	sr::Action_Multiplayer	0x5c	gaia::Action	base gaia::Action (size 0x51) at 0x0; no ctor in the function index; size is a minimum (last field 0x58)
+field	sr::Action_Multiplayer	0x58	int	field_58	read in a method

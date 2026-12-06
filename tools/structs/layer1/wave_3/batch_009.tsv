@@ -121,37 +121,5 @@ field	XUIMessageBox	0x7e	bool	field_7e	tested in 2 methods
 field	XUIMessageBox	0x80	bool	field_80	tested in 2 methods
 field	XUIMessageBox	0x88	uint	field_88	zeroed in one method
 
-struct	DirectX::JoystickAxisBinding	0x3a5	DirectX::DeviceAxisBinding	base DeviceAxisBinding spec size 0x20 at 0x0; own fields from 0x20; size is a minimum (last field 0x3a4). Ctor 007c0b60 stores sr::FlyGhost::vftable at 0x00 (likely misattributed; the 0x0076d3f0 wrapper stores this class vftable)
-field	DirectX::JoystickAxisBinding	0x20	uint	field_20	zeroed in ctor
-field	DirectX::JoystickAxisBinding	0x24	float	field_24	ctor value 1.5
-field	DirectX::JoystickAxisBinding	0x28	float	field_28	ctor value -5.0
-field	DirectX::JoystickAxisBinding	0x2c	uint	field_2c	zeroed in ctor
-field	DirectX::JoystickAxisBinding	0x30	float	field_30	ctor value 1.0
-field	DirectX::JoystickAxisBinding	0x34	uint	field_34	zeroed in ctor
-field	DirectX::JoystickAxisBinding	0x38	float	field_38	ctor value 0.35
-field	DirectX::JoystickAxisBinding	0x3c	uint	field_3c	zeroed in ctor
-field	DirectX::JoystickAxisBinding	0x40	uint	field_40	zeroed in ctor
-field	DirectX::JoystickAxisBinding	0x44	float	field_44	ctor value 1.5
-field	DirectX::JoystickAxisBinding	0x48	float	field_48	ctor value -5.0
-field	DirectX::JoystickAxisBinding	0x50	float	field_50	ctor value 1.0
-field	DirectX::JoystickAxisBinding	0x54	uint	field_54	zeroed in ctor
-field	DirectX::JoystickAxisBinding	0x58	uint	field_58	zeroed in ctor
-field	DirectX::JoystickAxisBinding	0x5c	uint	field_5c	zeroed in ctor
-field	DirectX::JoystickAxisBinding	0x60	float	field_60	ctor value 1.0
-field	DirectX::JoystickAxisBinding	0x64	uint	field_64	zeroed in ctor
-field	DirectX::JoystickAxisBinding	0x68	uint	field_68	zeroed in ctor
-field	DirectX::JoystickAxisBinding	0x6c	uint	field_6c	zeroed in ctor
-field	DirectX::JoystickAxisBinding	0x70	float	field_70	ctor value 1.0
-field	DirectX::JoystickAxisBinding	0x74	uint	field_74	zeroed in ctor
-field	DirectX::JoystickAxisBinding	0x78	uint	field_78	zeroed in ctor
-field	DirectX::JoystickAxisBinding	0x7c	uint	field_7c	zeroed in ctor
-field	DirectX::JoystickAxisBinding	0x80	uint	field_80	zeroed in ctor
-field	DirectX::JoystickAxisBinding	0x84	float	field_84	ctor value 1.0
-field	DirectX::JoystickAxisBinding	0x88	bool	field_88	set to 0 in ctor
-field	DirectX::JoystickAxisBinding	0x89	bool	field_89	set to 1 in ctor
-field	DirectX::JoystickAxisBinding	0x8a	bool	field_8a	set to 0 in ctor
-field	DirectX::JoystickAxisBinding	0x8b	bool	field_8b	set to 1 in ctor
-field	DirectX::JoystickAxisBinding	0x8c	DirectX::DeviceAxisBinding[6]	field_8c	six DeviceAxisBinding sub-objects at stride 0x20 (0x8c, 0xac, 0xcc, 0xec, 0x10c, 0x12c); ctor sets each vftable; names TransY, TransX, Pitch, Left/Right Trigger
-field	DirectX::JoystickAxisBinding	0x14c	byte[0x258]	field_14c	ten JoystickSwitchBinding sub-objects at stride 0x3c (0x14c-0x3a3); spec not known, layout not split
-field	DirectX::JoystickAxisBinding	0x3a4	bool	field_3a4	set from ctor param_2
+struct	DirectX::JoystickAxisBinding	0x20	DirectX::DeviceAxisBinding	review (Claude): no own fields proven - its methods use only 0x00-0x1c (inside base DeviceAxisBinding 0x20); the old 0x3a5 layout came from ctor 007c0b60, which stores sr::FlyGhost::vftable (another class)
 method	007c0b60	Ctor	ctor: stores vftable, builds the axis and switch bindings, sets default floats

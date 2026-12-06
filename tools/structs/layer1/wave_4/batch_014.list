@@ -1,0 +1,21 @@
+# wave 4 batch 014: 10 classes. Output: tools/structs/layer1/wave_4/batch_014.tsv
+class sr::State_Strangle	6 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::State_Surprise	9 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::State_TakeCover	11 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::State_Tree	10 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::State_Wander	11 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::teame_State	4 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::teamp_State	4 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::teams_State	6 methods	direct bases: gaia::State@0x0
+  base gaia::State at 0x0: SPEC size 0x3d (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class gaia::CinemaTrigger	21 methods	direct bases: gaia::Trigger@0x0
+  base gaia::Trigger at 0x0: SPEC size 0xbc (its base Adept::AICoreObject) in tools/structs/layer1/wave_3/batch_001.tsv
+class HavokError	8 methods	direct bases: hkError@0x0
+  base hkError at 0x0: LIBRARY class, no spec - find its size from the ctor (first own field)

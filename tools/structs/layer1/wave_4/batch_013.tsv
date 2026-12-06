@@ -1,0 +1,110 @@
+# wave 4 batch 013: sr::State_* classes, all direct base gaia::State at 0x0 (SPEC size 0x3d). Only offsets >= 0x3d are listed here; lower offsets belong to gaia::State.
+# Derived ctors store their own vftable at 0x00 (base range, not repeated). Ctors found via the index: Melee 008042c0, MoveTo 00803a10, Panic 00820b80, MoveToFire 00839a30, MoveToUncover 00837650 (hidden), Search 0083e050 (hidden). Minion, Obey, Patrol, Pursuit: no ctor found, fields from method use only.
+struct	sr::State_Melee	0x5c	gaia::State	base gaia::State (size 0x3d) at 0x0; ctor 008042c0; size is a minimum (last field 0x58)
+field	sr::State_Melee	0x40	byte	field_40	zeroed in ctor
+field	sr::State_Melee	0x48	double	field_48	init 3.0 in ctor; passed to Timer_AdvanceMaxClamped
+field	sr::State_Melee	0x50	float	field_50	zeroed in ctor
+field	sr::State_Melee	0x54	float	field_54	zeroed in ctor
+field	sr::State_Melee	0x58	float	field_58	random value in -1..1 set in ctor (Rand_NextWord)
+
+struct	sr::State_Minion	0x51	gaia::State	base gaia::State (size 0x3d) at 0x0; no ctor found; size is a minimum (last field 0x50)
+field	sr::State_Minion	0x40	byte	field_40	zeroed in a method
+field	sr::State_Minion	0x44	float	field_44	read in a method
+field	sr::State_Minion	0x48	float	field_48	zeroed in a method; compared as float
+field	sr::State_Minion	0x4c	float	field_4c	accumulated in a method
+field	sr::State_Minion	0x50	byte	field_50	flag, read in a method
+
+struct	sr::State_MoveTo	0x50	gaia::State	base gaia::State (size 0x3d) at 0x0; ctor 00803a10; size is a minimum (last field 0x4c)
+field	sr::State_MoveTo	0x40	float	field_40	init FLT_MAX in ctor (global DAT_01279cdc)
+field	sr::State_MoveTo	0x44	float	field_44	init FLT_MAX in ctor (global DAT_01279ce0)
+field	sr::State_MoveTo	0x48	float	field_48	init FLT_MAX in ctor (global DAT_01279ce4)
+field	sr::State_MoveTo	0x4c	float	field_4c	init 1.5 in ctor
+
+struct	sr::State_MoveToFire	0x9e	gaia::State	base gaia::State (size 0x3d) at 0x0; ctor 00839a30, dtor 00839b50; size is a minimum (last field 0x9d)
+field	sr::State_MoveToFire	0x40	int	field_40	compared to 4 and set to 0 in methods
+field	sr::State_MoveToFire	0x48	void*	field_48	heap pointer, freed in dtor (Mem_FreeOrRelease)
+field	sr::State_MoveToFire	0x4c	int	field_4c	zeroed in ctor and dtor
+field	sr::State_MoveToFire	0x50	int	field_50	zeroed in ctor and dtor
+field	sr::State_MoveToFire	0x54	int	field_54	zeroed in ctor; copy of 0x48 in a method
+field	sr::State_MoveToFire	0x58	double	field_58	timestamp, compared with another object's double at +0x0c
+field	sr::State_MoveToFire	0x60	int	field_60	index into an array (idx * 4)
+field	sr::State_MoveToFire	0x64	int	field_64	-1 = unset (checked in a method)
+field	sr::State_MoveToFire	0x68	int	field_68	zeroed in ctor and dtor
+field	sr::State_MoveToFire	0x70	float	field_70	init 1.0 in ctor
+field	sr::State_MoveToFire	0x74	float	field_74	init 1.0 in ctor
+field	sr::State_MoveToFire	0x78	float	field_78	init 1.0 in ctor
+field	sr::State_MoveToFire	0x7c	int	field_7c	init 4 in ctor
+field	sr::State_MoveToFire	0x80	byte	field_80	zeroed in ctor
+field	sr::State_MoveToFire	0x84	float	field_84	from global DAT_01279d90 in ctor
+field	sr::State_MoveToFire	0x88	float	field_88	from global DAT_01279d94 in ctor
+field	sr::State_MoveToFire	0x8c	float	field_8c	from global DAT_01279d98 in ctor; divisor in a method
+field	sr::State_MoveToFire	0x90	float	field_90	zeroed in ctor; compared as float in a method
+field	sr::State_MoveToFire	0x94	int	field_94	zeroed in ctor and a method
+field	sr::State_MoveToFire	0x98	float	field_98	init 1.0 in ctor
+field	sr::State_MoveToFire	0x9c	byte	field_9c	passed to Actor_ValidateMoveTarget
+field	sr::State_MoveToFire	0x9d	byte	field_9d	zeroed in ctor
+
+struct	sr::State_MoveToUncover	0x78	gaia::State	base gaia::State (size 0x3d) at 0x0; ctor 00837650 (hidden under std::bad_alloc::ctor_dtor), dtor 00837530; ctor allocates 0x560 bytes for the object at 0x58, not this class; size is a minimum (last field 0x70)
+field	sr::State_MoveToUncover	0x40	ushort	field_40	zeroed in a method
+field	sr::State_MoveToUncover	0x44	float	field_44	init 1.0 in ctor
+field	sr::State_MoveToUncover	0x48	float	field_48	init 1.0 in ctor
+field	sr::State_MoveToUncover	0x4c	float	field_4c	zeroed then 5.0 in ctor
+field	sr::State_MoveToUncover	0x50	float	field_50	init -1e6 sentinel in ctor
+field	sr::State_MoveToUncover	0x54	byte	field_54	zeroed in ctor
+field	sr::State_MoveToUncover	0x58	void*	critical_sections	result of Ctor_InitCriticalSections in ctor; Obj_DestroyConditional in dtor
+field	sr::State_MoveToUncover	0x5c	byte	field_5c	zeroed in ctor
+field	sr::State_MoveToUncover	0x60	float	field_60	init FLT_MAX in ctor; set in a method
+field	sr::State_MoveToUncover	0x64	float	field_64	init FLT_MAX in ctor; compared with another object's +0x28 in a method
+field	sr::State_MoveToUncover	0x68	float	field_68	init FLT_MAX in ctor; compared with another object's +0x2c in a method
+field	sr::State_MoveToUncover	0x70	double	field_70	compared as double in a method
+
+struct	sr::State_Obey	0x55	gaia::State	base gaia::State (size 0x3d) at 0x0; no ctor found (vf10 is a release helper); size is a minimum (last field 0x54)
+field	sr::State_Obey	0x40	Handle	field_40	compared with the g_HandleTable entry (generation check)
+field	sr::State_Obey	0x44	uint	field_44	index passed to Vec_GetAtIndexOrNull
+field	sr::State_Obey	0x4c	void*	field_4c	object called through vfunc slot 0x40 (vf10 and methods)
+field	sr::State_Obey	0x50	void*	field_50	object called through vfunc slot 0x40 (vf10 and methods)
+field	sr::State_Obey	0x54	byte	field_54	zeroed in a method
+
+struct	sr::State_Panic	0xec	gaia::State	base gaia::State (size 0x3d) at 0x0; ctor 00820b80, dtor 008209d0; size is a minimum (last field 0xe8)
+field	sr::State_Panic	0x40	uint	field_40	flags, AND-ed with another object's flags in a method
+field	sr::State_Panic	0x48	double	field_48	init large double in ctor; compared with another object's double at +0x30
+field	sr::State_Panic	0x58	float	field_58	zeroed in ctor, then 3.0 in ctor
+field	sr::State_Panic	0x5c	float	field_5c	zeroed in ctor, then 8.0 in ctor
+field	sr::State_Panic	0x60	float	field_60	init 1.0 in ctor
+field	sr::State_Panic	0x64	uint	field_64	zeroed in ctor
+field	sr::State_Panic	0x68	float	field_68	init -1e6 sentinel in ctor
+field	sr::State_Panic	0x6c	byte	field_6c	zeroed in ctor
+field	sr::State_Panic	0x70	float	field_70	init 1.0 in ctor
+field	sr::State_Panic	0x74	float	field_74	zeroed in ctor
+field	sr::State_Panic	0x78	float	field_78	init -1e6 sentinel in ctor
+field	sr::State_Panic	0x7c	byte	field_7c	zeroed in ctor
+field	sr::State_Panic	0x80	float	field_80	init 1.0 then 0.7 in ctor
+field	sr::State_Panic	0x84	float	field_84	zeroed then 3.0 in ctor
+field	sr::State_Panic	0x88	float	field_88	init -1e6 sentinel in ctor; set from a double in a method
+field	sr::State_Panic	0x8c	byte	field_8c	zeroed in ctor and a method
+field	sr::State_Panic	0x90	uint	field_90	copied from another object at +0x08 in a method
+field	sr::State_Panic	0x94	ushort	field_94	zeroed in ctor; copied from another object at +0x16c in a method
+field	sr::State_Panic	0x96	byte	field_96	flag, zeroed in methods
+field	sr::State_Panic	0x97	byte	field_97	flag, zeroed in methods
+field	sr::State_Panic	0x98	byte	field_98	flag, zeroed in methods
+field	sr::State_Panic	0x99	byte	field_99	flag, zeroed in methods
+field	sr::State_Panic	0x9a	byte	field_9a	flag, zeroed in methods
+field	sr::State_Panic	0x9b	byte	field_9b	flag, zeroed in methods
+field	sr::State_Panic	0x9c	byte	field_9c	set 0 and 1 in methods
+field	sr::State_Panic	0xa0	int	field_a0	counter, zeroed in a method; compared with 2
+field	sr::State_Panic	0xa8	double	field_a8	init 10.0 in ctor; compared as double in a method
+field	sr::State_Panic	0xb0	double	field_b0	init 5.0 in ctor; compared as double in a method
+field	sr::State_Panic	0xb8	double	field_b8	set from another object's double in a method
+field	sr::State_Panic	0xe8	void*	field_e8	object pointer; its +0x164 field is read in a method
+
+struct	sr::State_Patrol	0x58	gaia::State	base gaia::State (size 0x3d) at 0x0; no ctor found; size is a minimum (last field 0x54)
+field	sr::State_Patrol	0x4c	float	field_4c	accumulated in a method
+field	sr::State_Patrol	0x50	float	field_50	set to 60.0 in a method; compared with 0x4c
+field	sr::State_Patrol	0x54	int	field_54	read in 2 methods
+
+struct	sr::State_Pursuit	0x3d	gaia::State	base gaia::State (size 0x3d) at 0x0; no own fields seen in any method or ctor; size = base size
+
+struct	sr::State_Search	0x4c	gaia::State	base gaia::State (size 0x3d) at 0x0; ctor 0083e050 (hidden under std::bad_alloc::ctor_dtor), dtor 0083df70; ctor allocates 0x560 bytes for the object at 0x48, not this class; size is a minimum (last field 0x48)
+field	sr::State_Search	0x40	byte	field_40	zeroed in ctor
+field	sr::State_Search	0x44	float	field_44	init 10.0 in ctor
+field	sr::State_Search	0x48	void*	critical_sections	result of Ctor_InitCriticalSections in ctor; Obj_DestroyConditional in dtor

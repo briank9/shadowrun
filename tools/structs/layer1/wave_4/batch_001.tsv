@@ -1,0 +1,144 @@
+# wave 4 batch 001: layer 1 layout specs (offsets, sizes, types). Base at offset 0 for every class.
+# Sizes are minimums (last own field + 1) unless the comment says exact.
+struct	gaia::AI	0x178	Adept::AIInterface	game AI object; base Adept::AIInterface (0x24, its base Adept::AICoreObject) at 0x00; ctor 005cb8f0 and 005cbb30; size is a minimum (last field 0x174)
+field	gaia::AI	0x28	double	field_28	ctor copies the global clock value (DAT_0126deec+0x30)
+field	gaia::AI	0x30	double	field_30	zeroed in ctor
+field	gaia::AI	0x38	bool	field_38	zeroed in ctor
+field	gaia::AI	0x3c	uint	field_3c	set from DAT_01279db0 in ctor
+field	gaia::AI	0x40	uint	field_40	zeroed in ctor
+field	gaia::AI	0x44	uint	field_44	zeroed in ctor
+field	gaia::AI	0x74	uint	field_74	zeroed in ctor
+field	gaia::AI	0x78	bool	field_78	zeroed in ctor, tested before use
+field	gaia::AI	0x7c	uint	field_7c	copied from argument object +0x24
+field	gaia::AI	0x80	uint	field_80	copied from argument object +0x28
+field	gaia::AI	0x84	uint	field_84	copied from argument object +0x2c
+field	gaia::AI	0x88	void*	field_88	object with vtable (vfunc +0x24 called, +0x0c released in dtor)
+field	gaia::AI	0x90	void*	field_90	allocated in ctor (std::bad_alloc::ctor_dtor result)
+field	gaia::AI	0x94	uint	field_94	zeroed in ctor
+field	gaia::AI	0x98	int	field_98	-1 in ctor (unset index)
+field	gaia::AI	0x9c	void*	field_9c	address passed as context to Obj_ReleaseRef (no direct access seen)
+field	gaia::AI	0xa0	void*	field_a0	released with Obj_ReleaseRef and freed in dtor
+field	gaia::AI	0xa4	uint	field_a4	second argument of Obj_ReleaseRef with field_a0
+field	gaia::AI	0xa8	uint	field_a8	zeroed in ctor
+field	gaia::AI	0xac	bool	field_ac	1 in ctor, tested in methods
+field	gaia::AI	0xad	bool	field_ad	zeroed in ctor, tested in methods
+field	gaia::AI	0xae	bool	field_ae	zeroed in ctor
+field	gaia::AI	0xaf	bool	field_af	zeroed in ctor
+field	gaia::AI	0xb0	uint	field_b0	zeroed in ctor
+field	gaia::AI	0xb4	bool	field_b4	zeroed in ctor
+field	gaia::AI	0xb5	bool	field_b5	zeroed in ctor
+field	gaia::AI	0xb8	void*	field_b8	ref-counted buffer (-4 header, InterlockedDecrement in dtor)
+field	gaia::AI	0xbc	uint	field_bc	zeroed in ctor
+field	gaia::AI	0xc0	uint	field_c0	zeroed in ctor
+field	gaia::AI	0xc4	Handle	field_c4	handle into g_HandleTable, validated with g_HandleTable_check before use
+field	gaia::AI	0xc8	bool	field_c8	zeroed in ctor
+field	gaia::AI	0xc9	bool	field_c9	zeroed in ctor, tested in methods
+field	gaia::AI	0xd0	void*	field_d0	allocated in ctor (std::bad_alloc::ctor_dtor result)
+field	gaia::AI	0xd4	uint	field_d4	zeroed in ctor
+field	gaia::AI	0xd8	int	field_d8	-1 in ctor
+field	gaia::AI	0xe0	void*	field_e0	allocated in ctor (std::bad_alloc::ctor_dtor result)
+field	gaia::AI	0xe4	uint	field_e4	zeroed in ctor
+field	gaia::AI	0xe8	int	field_e8	-1 in ctor
+field	gaia::AI	0xec	uint	field_ec	zeroed in ctor
+field	gaia::AI	0xf0	uint	field_f0	zeroed in ctor
+field	gaia::AI	0x100	void*	vec_begin	vector-style begin of object pointers; dtor calls vfunc +0x1c on each element
+field	gaia::AI	0x104	void*	vec_end	vector-style end; dtor sets end = begin
+field	gaia::AI	0x108	void*	vec_capacity	zeroed in ctor
+field	gaia::AI	0x10c	void*	field_10c	ref-counted buffer (-4 header), freed in dtor
+field	gaia::AI	0x110	void*	field_110	ref-counted buffer (-4 header), freed in dtor
+field	gaia::AI	0x118	void*	field_118	ref-counted buffer (-4 header), freed in dtor
+field	gaia::AI	0x11c	void*	field_11c	ref-counted buffer (-4 header), freed in dtor
+field	gaia::AI	0x120	uint	field_120	zeroed in ctor
+field	gaia::AI	0x124	uint	field_124	zeroed in ctor
+field	gaia::AI	0x158	bool	field_158	zeroed in ctor
+field	gaia::AI	0x159	bool	field_159	1 in ctor
+field	gaia::AI	0x160	uint	field_160	set from DAT_01277b08 in ctor
+field	gaia::AI	0x164	uint	field_164	set from DAT_01277b0c in ctor
+field	gaia::AI	0x168	void*	field_168	ref-counted buffer (-4 header), freed in dtor
+field	gaia::AI	0x16c	void*	field_16c	ref-counted buffer (-4 header), freed in dtor
+field	gaia::AI	0x170	bool	field_170	zeroed in ctor
+field	gaia::AI	0x174	uint	field_174	zeroed in ctor
+
+struct	sr::srBipedElement	0x2b4	Adept::BipedElement	no own fields: the offsets used (0x0c, 0x270) are inside the base Adept::BipedElement (0x2b4); no ctor found in the function index
+struct	Adept::EntityClassData	0x50	Adept::ComponentClassData	class data; base Adept::ComponentClassData (0x44, its base Adept::ReceiverClassData) at 0x00; ctor 0052f170; size is a minimum (last field 0x4c)
+field	Adept::EntityClassData	0x44	uint	field_44	ctor argument 11 stored here
+field	Adept::EntityClassData	0x48	void*	elements	array of 4-byte elements with count at -4 (vector destructor in dtor 0052f1d0)
+field	Adept::EntityClassData	0x4c	uint	field_4c	zeroed in ctor
+
+struct	PixelStorm::Event	0x225	Adept::Entity	event object; base Adept::Entity (0x88) at 0x00; ctor 006a9700, dtor 006a9d20; size is a minimum (last field 0x224)
+field	PixelStorm::Event	0x90	float[12]	transform	3x4 float matrix (1.0 at 0x90, 0xa0, 0xb0 in ctor); read and written by 8 methods
+field	PixelStorm::Event	0xc0	Handle	field_c0	handle into g_HandleTable, validated with g_HandleTable_check
+field	PixelStorm::Event	0xc4	uint	field_c4	zeroed in ctor
+field	PixelStorm::Event	0xc8	uint	field_c8	zeroed in ctor
+field	PixelStorm::Event	0xcc	uint	field_cc	zeroed in ctor
+field	PixelStorm::Event	0xd0	uint	field_d0	zeroed in ctor
+field	PixelStorm::Event	0xd4	void*	field_d4	freed in dtor
+field	PixelStorm::Event	0xd8	uint	field_d8	zeroed in ctor, compared with 4 in a method
+field	PixelStorm::Event	0xe8	float	field_e8	1.0 in ctor
+field	PixelStorm::Event	0xf8	bool	field_f8	zeroed in ctor
+field	PixelStorm::Event	0xfc	int	field_fc	-2 in ctor
+field	PixelStorm::Event	0x100	uint	field_100	zeroed in ctor
+field	PixelStorm::Event	0x108	uint	field_108	set from DAT_01277b08 in ctor, pair with 0x10c
+field	PixelStorm::Event	0x10c	uint	field_10c	set from DAT_01277b0c in ctor
+field	PixelStorm::Event	0x110	uint	field_110	set from DAT_01277b08 in ctor
+field	PixelStorm::Event	0x114	uint	field_114	set from DAT_01277b0c in ctor
+field	PixelStorm::Event	0x118	uint	field_118	zeroed in ctor, copied from *(0x48) in methods
+field	PixelStorm::Event	0x11c	uint	field_11c	zeroed in ctor, copied from *(0x4c) in methods
+field	PixelStorm::Event	0x120	uint	field_120	zeroed in ctor
+field	PixelStorm::Event	0x124	uint	field_124	zeroed in ctor
+field	PixelStorm::Event	0x128	uint	field_128	zeroed in ctor, compared with DAT_01277b08 in a method
+field	PixelStorm::Event	0x12c	uint	field_12c	zeroed in ctor, compared with DAT_01277b0c in a method
+field	PixelStorm::Event	0x130	void*	field_130	freed in dtor
+field	PixelStorm::Event	0x134	uint	field_134	zeroed in ctor, compared with 4 in a method
+field	PixelStorm::Event	0x138	void*	field_138	freed in dtor
+field	PixelStorm::Event	0x13c	uint	field_13c	zeroed in ctor, compared with 4 in a method
+field	PixelStorm::Event	0x140	void*	field_140	ref-counted buffer (-4 header), passed to Sound_PostPlayEvent
+field	PixelStorm::Event	0x150	float[4]	field_150	copied from static DAT_01279ab0..bc in ctor (last component 1.0)
+field	PixelStorm::Event	0x160	uint	field_160	zeroed in ctor
+field	PixelStorm::Event	0x164	bool	field_164	set from DAT_01100132 in a method
+field	PixelStorm::Event	0x165	bool	field_165	set from DAT_01100130 in a method
+field	PixelStorm::Event	0x166	bool	field_166	set from DAT_01100131 in a method
+field	PixelStorm::Event	0x167	bool	field_167	zeroed in a method
+field	PixelStorm::Event	0x168	float	field_168	zeroed in ctor, compared with 0.0 in a method
+field	PixelStorm::Event	0x16c	uint	field_16c	zeroed in ctor
+field	PixelStorm::Event	0x170	uint	field_170	zeroed in ctor
+field	PixelStorm::Event	0x174	uint	field_174	3 in ctor; >>2 gives a type id (Debug_PrintTypeNameById)
+field	PixelStorm::Event	0x178	byte[0x40]	zeroed_block	memset to 0 in ctor (0x40 bytes), no field-level use seen
+field	PixelStorm::Event	0x1f0	uint[3]	field_1f0	copied from static DAT_01279040..48 in ctor
+field	PixelStorm::Event	0x1fc	uint[3]	field_1fc	copied from static DAT_01279040..48 in ctor
+field	PixelStorm::Event	0x208	bool	field_208	zeroed in ctor
+field	PixelStorm::Event	0x209	bool	field_209	1 in ctor
+field	PixelStorm::Event	0x20a	bool	field_20a	zeroed in ctor
+field	PixelStorm::Event	0x20b	bool	field_20b	zeroed in ctor, tested in a method
+field	PixelStorm::Event	0x20c	void*	handles	array of Handle, count at 0x210, freed in dtor
+field	PixelStorm::Event	0x210	int	handle_count	zeroed in ctor, loop bound in dtor
+field	PixelStorm::Event	0x218	double	field_218	copied from the global clock value (DAT_0126deec+0x30) in a method
+field	PixelStorm::Event	0x220	Handle	hAudio	handle; dtor calls Audio_PostEventIfValid when valid
+field	PixelStorm::Event	0x224	bool	field_224	zeroed in a method
+
+struct	gaia::gaiaGameType	0x150	Adept::GameTypeRounds	game type; base Adept::GameTypeRounds (0xf0, its base Adept::GameType) at 0x00; ctor 00592880; size is a minimum (last field 0x14c)
+field	gaia::gaiaGameType	0xf4	void*	field_f4	allocated in ctor (std::bad_alloc::ctor_dtor result)
+field	gaia::gaiaGameType	0xf8	uint	field_f8	zeroed in ctor
+field	gaia::gaiaGameType	0xfc	int	field_fc	-1 in ctor
+field	gaia::gaiaGameType	0x100	bool	field_100	zeroed in ctor
+field	gaia::gaiaGameType	0x108	uint	field_108	set from DAT_01277b08 in ctor, pair with 0x10c
+field	gaia::gaiaGameType	0x10c	uint	field_10c	set from DAT_01277b0c in ctor
+field	gaia::gaiaGameType	0x110	uint	field_110	set from DAT_01277b08 in ctor
+field	gaia::gaiaGameType	0x114	uint	field_114	set from DAT_01277b0c in ctor
+field	gaia::gaiaGameType	0x118	uint	field_118	zeroed in ctor, 5 in a method
+field	gaia::gaiaGameType	0x120	uint	field_120	set from DAT_01277b08 in ctor
+field	gaia::gaiaGameType	0x124	uint	field_124	set from DAT_01277b0c in ctor
+field	gaia::gaiaGameType	0x128	void*	field_128	object with vtable (vfunc +0x1c called in a method and dtor)
+field	gaia::gaiaGameType	0x130	uint	field_130	set from DAT_01277b08 in ctor
+field	gaia::gaiaGameType	0x134	uint	field_134	set from DAT_01277b0c in ctor
+field	gaia::gaiaGameType	0x138	void*	field_138	object with vtable (vfunc +0x1c called in dtor)
+field	gaia::gaiaGameType	0x140	uint	field_140	set from DAT_01277b08 in ctor
+field	gaia::gaiaGameType	0x144	uint	field_144	set from DAT_01277b0c in ctor
+field	gaia::gaiaGameType	0x148	uint	field_148	zeroed in ctor
+field	gaia::gaiaGameType	0x14c	uint	field_14c	zeroed in ctor
+
+struct	Vignette1	0xb8	BaseVignette	no own fields: all offsets used (0x04-0xb4) are inside BaseVignette (0xb8); factory 004240a0 allocates exactly 0xb8 (Mem_AllocWithTlsHeap) and sets the 0x24 flag, so exact size 0xb8
+struct	Vignette2	0xb8	BaseVignette	no own fields: only offset 0x24 used (inside BaseVignette 0xb8); size from base, factory not checked
+struct	Vignette3	0xb8	BaseVignette	no own fields: only offset 0x24 used (inside BaseVignette 0xb8); size from base, factory not checked
+struct	Vignette4	0xb8	BaseVignette	no own fields: only offset 0x24 used (inside BaseVignette 0xb8); size from base, factory not checked
+struct	Vignette5	0xb8	BaseVignette	no own fields: only offset 0x24 used (inside BaseVignette 0xb8); size from base, factory not checked

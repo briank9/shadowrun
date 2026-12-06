@@ -1,0 +1,202 @@
+# Wave 4 batch 012 (layer 1: layout). Format as adept_entity.tsv. All 10 classes derive from gaia::State (SPEC size 0x3d, base at 0x0, its base Adept::AICoreObject).
+# Only offsets >= 0x3d are listed (base-range offsets 0x20-0x3c belong to gaia::State). Offsets below 0x40 used by these methods are gaia::State fields.
+# Sizes are minimums covering the last field (no allocation of the state itself is visible). Field types from access size and init values (ctor/dtor, hidden ctors and method use).
+struct	sr::State_Close	0x54	gaia::State	base gaia::State (size 0x3d); no ctor found in index, fields from method use only; size is a minimum (last field 0x50)
+field	sr::State_Close	0x40	float	field_40	float; copied to 0x48 in a method
+field	sr::State_Close	0x44	float	field_44	float; compared against a local time value in a method
+field	sr::State_Close	0x48	float	field_48	float; tested against 0 and written in methods
+field	sr::State_Close	0x4c	byte	field_4c	bool; set to 1 in a method when a condition holds
+field	sr::State_Close	0x4e	short	field_4e	short; compared with a short at iVar+0x16c (copied in a method)
+field	sr::State_Close	0x50	float	field_50	float; written as a time-like value in a method
+struct	sr::State_Combat	0x4a	gaia::State	base gaia::State (size 0x3d); no ctor found in index, fields from method use only; size is a minimum (last field 0x49)
+field	sr::State_Combat	0x40	float	field_40	float; read in a sum with 0x44 in a method
+field	sr::State_Combat	0x44	float	field_44	float; written from a double at piVar+0xc in a method
+field	sr::State_Combat	0x48	byte	field_48	bool; zeroed in a method
+field	sr::State_Combat	0x49	byte	field_49	bool; tested in a method
+struct	sr::State_Cover	0x110	gaia::State	base gaia::State (size 0x3d); ctor sr::State_Cover::ctor_dtor 00801530 (chains gaia::State ctor, stores vftable, zero/float defaults); size is a minimum (last field 0x10c)
+field	sr::State_Cover	0x40	float	field_40	1.0f in ctor; multiplied by 0x30 in a method
+field	sr::State_Cover	0x44	uint	field_44	zeroed in ctor
+field	sr::State_Cover	0x48	float	field_48	zeroed in ctor; 10.0f written in a method
+field	sr::State_Cover	0x4c	float	field_4c	1.0f in ctor; 0.5f written in a method
+field	sr::State_Cover	0x50	float	field_50	zeroed in ctor; 3.0f written in a method
+field	sr::State_Cover	0x54	float	field_54	-1000000.0f sentinel in ctor; written from a double in a method
+field	sr::State_Cover	0x58	byte	field_58	bool; zeroed in ctor
+field	sr::State_Cover	0x5c	uint	field_5c	zeroed in ctor and in a method
+field	sr::State_Cover	0x60	float	field_60	pi/4 (0x3ec90fdb) in ctor
+field	sr::State_Cover	0x64	uint	field_64	zeroed in ctor
+field	sr::State_Cover	0x68	float	field_68	0.196f (0x3e490fdb) in ctor
+field	sr::State_Cover	0x6c	float	field_6c	0.2f in ctor
+field	sr::State_Cover	0x70	float	field_70	6.0f in ctor
+field	sr::State_Cover	0x74	float	field_74	-1000000.0f sentinel in ctor
+field	sr::State_Cover	0x78	byte	field_78	bool; zeroed in ctor
+field	sr::State_Cover	0x7c	uint	field_7c	copied to a second object in a method
+field	sr::State_Cover	0x80	float	field_80	copied to 0x8c in a method
+field	sr::State_Cover	0x84	float	field_84	copied to 0x90 in a method
+field	sr::State_Cover	0x88	float	field_88	compared against a float constant in a method
+field	sr::State_Cover	0x8c	float	field_8c	compared against a float constant; written from 0x80
+field	sr::State_Cover	0x90	float	field_90	compared against a float constant; written from 0x84
+field	sr::State_Cover	0x94	float	field_94	zeroed in ctor and in methods; compared against a double
+field	sr::State_Cover	0x98	byte	field_98	bool; zeroed in ctor and tested in a method
+field	sr::State_Cover	0xc4	void*	field_c4	object pointer; field +0x164 read (compared to 2 and 3)
+field	sr::State_Cover	0xf4	void*	field_f4	object pointer; field +0x164 read (compared to 2 and 3)
+field	sr::State_Cover	0xfc	ushort	field_fc	zeroed in a method; compared with a short at iVar+0x16c
+field	sr::State_Cover	0x100	double	field_100	double timer; set to iVar+0x30 + 1.0 in a method; compared in another
+field	sr::State_Cover	0x108	uint	field_108	zeroed in ctor and in methods
+field	sr::State_Cover	0x10c	uint	field_10c	zeroed in ctor and in methods
+struct	sr::State_Evade	0x82	gaia::State	base gaia::State (size 0x3d); ctor sr::State_Evade::ctor_dtor 0081fde0 (dtor-like, stores vftable) and hidden ctor 0081ff70 (std::bad_alloc::ctor_dtor, real init); size is a minimum (last field 0x81)
+field	sr::State_Evade	0x40	float	field_40	1.0f in hidden ctor
+field	sr::State_Evade	0x44	uint	field_44	zeroed in hidden ctor
+field	sr::State_Evade	0x48	float	field_48	-1000000.0f sentinel in hidden ctor; written from a double in a method
+field	sr::State_Evade	0x4c	byte	field_4c	bool; zeroed in hidden ctor
+field	sr::State_Evade	0x50	byte	field_50	bool; zeroed in hidden ctor; selects a facing cue
+field	sr::State_Evade	0x54	void*	field_54	allocated object (0x560 bytes via Ctor_InitCriticalSections); destroyed in dtor when non-zero
+field	sr::State_Evade	0x58	byte	field_58	bool; zeroed in hidden ctor; set to 1 in methods
+field	sr::State_Evade	0x5c	float	field_5c	vector component (x); copied to 0x68 in a method
+field	sr::State_Evade	0x60	float	field_60	vector component (y); copied to 0x6c in a method
+field	sr::State_Evade	0x64	float	field_64	vector component (z); copied to 0x70 in a method
+field	sr::State_Evade	0x68	float	field_68	copy of 0x5c
+field	sr::State_Evade	0x6c	float	field_6c	copy of 0x60
+field	sr::State_Evade	0x70	float	field_70	copy of 0x64
+field	sr::State_Evade	0x74	float	field_74	zeroed in hidden ctor; written from a double in a method
+field	sr::State_Evade	0x78	float	field_78	5.0f in hidden ctor; compared in a method
+field	sr::State_Evade	0x7c	float	field_7c	10.0f in hidden ctor; compared in a method
+field	sr::State_Evade	0x80	byte	field_80	bool; zeroed in hidden ctor; tested in a method
+field	sr::State_Evade	0x81	byte	field_81	bool; tested in a method
+struct	sr::State_Fire	0x114	gaia::State	base gaia::State (size 0x3d); ctor sr::State_Fire::ctor_dtor 0081f470 (665 bytes, chains gaia::State ctor and fills a 0x38-byte record vector); size is a minimum (last field 0x110)
+field	sr::State_Fire	0x40	ushort	field_40	zeroed in methods
+field	sr::State_Fire	0x48	void*	vec_begin	vector of 0x38-byte records: begin (ctor fills 7 records via Vec0x38_Resize; dtor frees)
+field	sr::State_Fire	0x4c	void*	vec_end	vector end; count = (end - begin) / 0x38
+field	sr::State_Fire	0x50	void*	vec_cap	vector capacity; zeroed in ctor
+field	sr::State_Fire	0x54	int	field_54	3 in a method; compared with 1 in another
+field	sr::State_Fire	0x58	byte	field_58	bool; tested in methods
+field	sr::State_Fire	0x60	double	field_60	double timer; written in a method
+field	sr::State_Fire	0x68	double	field_68	double timer; compared against a double at piVar+0xc
+field	sr::State_Fire	0x8a	ushort	field_8a	zeroed in ctor
+field	sr::State_Fire	0xa8	uint	field_a8	zeroed in ctor and in a method
+field	sr::State_Fire	0xac	float	field_ac	pi/4 (0x3ec90fdb) in ctor
+field	sr::State_Fire	0xb0	float	field_b0	pi/4 in ctor
+field	sr::State_Fire	0xb4	float	field_b4	pi/4 in ctor
+field	sr::State_Fire	0xb8	float	field_b8	pi/4 in ctor
+field	sr::State_Fire	0xbc	uint	field_bc	zeroed in ctor
+field	sr::State_Fire	0xc0	uint	field_c0	zeroed in ctor
+field	sr::State_Fire	0xc4	uint	field_c4	zeroed in ctor
+field	sr::State_Fire	0xc8	uint	field_c8	zeroed in ctor
+field	sr::State_Fire	0xcc	float	field_cc	2.0f in ctor
+field	sr::State_Fire	0xd0	float	field_d0	2.0f in ctor
+field	sr::State_Fire	0xd4	float	field_d4	2.0f in ctor
+field	sr::State_Fire	0xd8	float	field_d8	2.0f in ctor
+field	sr::State_Fire	0xdc	float	field_dc	2.0f in ctor
+field	sr::State_Fire	0xe0	float	field_e0	2.0f in ctor
+field	sr::State_Fire	0xe4	uint	field_e4	zeroed in ctor
+field	sr::State_Fire	0xe8	uint	field_e8	zeroed in ctor
+field	sr::State_Fire	0xec	float	field_ec	2.0f in ctor
+field	sr::State_Fire	0xf0	float	field_f0	2.0f in ctor
+field	sr::State_Fire	0xf4	float	field_f4	2.0f in ctor
+field	sr::State_Fire	0xf8	float	field_f8	2.0f in ctor
+field	sr::State_Fire	0xfc	float	field_fc	1.0f in ctor
+field	sr::State_Fire	0x100	uint	field_100	zeroed in ctor
+field	sr::State_Fire	0x104	uint	field_104	zeroed in ctor
+field	sr::State_Fire	0x108	float	field_108	0.9f (0x3f666666) in ctor
+field	sr::State_Fire	0x10c	uint	field_10c	zeroed in ctor
+field	sr::State_Fire	0x110	uint	field_110	zeroed in ctor
+struct	sr::State_Grenade	0x3d	gaia::State	base gaia::State (size 0x3d); no own fields visible (only offset 0x20, inside the base); size is the base size, not proven larger
+struct	sr::State_Guard	0x88	gaia::State	base gaia::State (size 0x3d); ctor sr::State_Guard::ctor_dtor 00836070 (chains gaia::State ctor, stores vftable); size is a minimum (last field 0x84)
+field	sr::State_Guard	0x40	float	field_40	1.0f in ctor
+field	sr::State_Guard	0x44	float	field_44	FLT_MAX sentinel copied from a global in ctor
+field	sr::State_Guard	0x48	float	field_48	FLT_MAX sentinel copied from a global in ctor
+field	sr::State_Guard	0x4c	float	field_4c	FLT_MAX sentinel copied from a global in ctor
+field	sr::State_Guard	0x50	double	field_50	double timer; compared against iVar+0x30 in methods
+field	sr::State_Guard	0x58	byte	field_58	bool; set to 1 in a method
+field	sr::State_Guard	0x5c	float	field_5c	1.0f in ctor? (0x5c set in methods, scaled by a time value)
+field	sr::State_Guard	0x60	float	field_60	1.0f in ctor; scaled in a method
+field	sr::State_Guard	0x64	float	field_64	zeroed in ctor; tested against 0.0 in a method
+field	sr::State_Guard	0x68	uint	field_68	zeroed in ctor
+field	sr::State_Guard	0x6c	uint	field_6c	zeroed in ctor
+field	sr::State_Guard	0x70	double	field_70	double timer; set to a double at piVar+0xc + 1.0 in a method
+field	sr::State_Guard	0x80	void*	areaOfOperation	result of Gaia_CreateAreaOfOperation(4) in ctor; vfunc +0x1c called in dtor
+field	sr::State_Guard	0x84	float	field_84	zeroed in ctor; compared against a double in a method
+struct	sr::State_Hologram	0x7c	gaia::State	base gaia::State (size 0x3d); ctor sr::State_Hologram::ctor_dtor 00800d00 (chains gaia::State ctor, stores vftable); size is a minimum (last field 0x78)
+field	sr::State_Hologram	0x40	uint	field_40	zeroed in ctor; set to 1 in a method
+field	sr::State_Hologram	0x48	double	field_48	double copied from a double at piVar+0xc in a method
+field	sr::State_Hologram	0x50	byte	field_50	bool; set to 1 in ctor
+field	sr::State_Hologram	0x54	float	field_54	copy of a global in ctor (globals zeroed on first use)
+field	sr::State_Hologram	0x58	float	field_58	copy of a global in ctor
+field	sr::State_Hologram	0x5c	float	field_5c	copy of a global in ctor
+field	sr::State_Hologram	0x60	float	field_60	copied from iVar+0x24 in a method
+field	sr::State_Hologram	0x64	float	field_64	copied from iVar+0x28 in a method
+field	sr::State_Hologram	0x68	float	field_68	copied from iVar+0x2c in a method
+field	sr::State_Hologram	0x6c	float	field_6c	compared against an accumulator in a method
+field	sr::State_Hologram	0x70	float	field_70	accumulator; updated in a method
+field	sr::State_Hologram	0x74	float	field_74	2.0f in ctor
+field	sr::State_Hologram	0x78	float	field_78	5.0f in ctor
+struct	sr::State_Investigate	0x115	gaia::State	base gaia::State (size 0x3d); ctor sr::State_Investigate::ctor_dtor 0083b8e0 (dtor-like) and hidden ctor 0083bb30 (std::bad_alloc::ctor_dtor, real init); size is a minimum (last field 0x114)
+field	sr::State_Investigate	0x40	byte	field_40	bool; zeroed in hidden ctor and methods
+field	sr::State_Investigate	0x41	byte	field_41	bool; zeroed in hidden ctor and methods
+field	sr::State_Investigate	0x44	ushort	field_44	zeroed in hidden ctor and a method
+field	sr::State_Investigate	0x46	ushort	field_46	zeroed in a method
+field	sr::State_Investigate	0x54	int	field_54	-1 sentinel (unset index) in a method
+field	sr::State_Investigate	0x58	byte	field_58	bool; set in a method
+field	sr::State_Investigate	0x68	float	field_68	copy of a global (zero) in hidden ctor
+field	sr::State_Investigate	0x6c	float	field_6c	copy of a global (zero) in hidden ctor
+field	sr::State_Investigate	0x70	float	field_70	copy of a global (zero) in hidden ctor
+field	sr::State_Investigate	0xa4	byte	field_a4	bool; zeroed in hidden ctor
+field	sr::State_Investigate	0xa8	float	field_a8	FLT_MAX copy in hidden ctor
+field	sr::State_Investigate	0xac	float	field_ac	FLT_MAX copy in hidden ctor
+field	sr::State_Investigate	0xb0	float	field_b0	FLT_MAX copy in hidden ctor
+field	sr::State_Investigate	0xb4	byte	field_b4	bool; zeroed in hidden ctor
+field	sr::State_Investigate	0xb5	byte	field_b5	bool; zeroed in a method
+field	sr::State_Investigate	0xb8	void*	field_b8	allocated object (0x560 bytes via Ctor_InitCriticalSections); destroyed in dtor when non-zero
+field	sr::State_Investigate	0xc0	double	field_c0	double copied from a global object at +0x30 in a method
+field	sr::State_Investigate	0xc8	float	field_c8	3.0f in hidden ctor
+field	sr::State_Investigate	0xcc	float	field_cc	3.0f in hidden ctor
+field	sr::State_Investigate	0xd0	float	field_d0	3.0f in hidden ctor
+field	sr::State_Investigate	0xd4	float	field_d4	3.0f in hidden ctor
+field	sr::State_Investigate	0xd8	float	field_d8	3.0f in hidden ctor
+field	sr::State_Investigate	0xdc	float	field_dc	3.0f in hidden ctor
+field	sr::State_Investigate	0xe0	float	field_e0	30.0f in hidden ctor
+field	sr::State_Investigate	0xe4	float	field_e4	3.0f in hidden ctor
+field	sr::State_Investigate	0xe8	float	field_e8	0.3f in hidden ctor
+field	sr::State_Investigate	0xec	float	field_ec	30.0f in hidden ctor
+field	sr::State_Investigate	0xf0	float	field_f0	3.0f in hidden ctor
+field	sr::State_Investigate	0xf4	float	field_f4	1.0f in hidden ctor
+field	sr::State_Investigate	0xf8	float	field_f8	0.3f in hidden ctor
+field	sr::State_Investigate	0xfc	float	field_fc	30.0f in hidden ctor
+field	sr::State_Investigate	0x100	float	field_100	3.0f in hidden ctor
+field	sr::State_Investigate	0x104	float	field_104	0.3f in hidden ctor
+field	sr::State_Investigate	0x108	float	field_108	10.0f in hidden ctor
+field	sr::State_Investigate	0x10c	float	field_10c	10.0f in hidden ctor
+field	sr::State_Investigate	0x110	float	field_110	10.0f in hidden ctor
+field	sr::State_Investigate	0x114	byte	field_114	bool; zeroed in hidden ctor
+struct	sr::State_Look	0xd8	gaia::State	base gaia::State (size 0x3d); ctor sr::State_Look::ctor_dtor 00804c50 (chains gaia::State ctor, stores vftable, fills defaults); size is a minimum (last field 0xd4)
+field	sr::State_Look	0x40	float	field_40	zeroed in ctor and in a method
+field	sr::State_Look	0x44	float	field_44	zeroed in ctor; compared with 0x40 in methods
+field	sr::State_Look	0x48	float	field_48	written from a double at iVar+0x30 in a method
+field	sr::State_Look	0x50	float	field_50	copy of a global (zero) in ctor
+field	sr::State_Look	0x54	float	field_54	copy of a global (zero) in ctor
+field	sr::State_Look	0x58	float	field_58	copy of a global (zero) in ctor
+field	sr::State_Look	0x68	float	field_68	FLT_MAX copy in ctor
+field	sr::State_Look	0x6c	float	field_6c	FLT_MAX copy in ctor
+field	sr::State_Look	0x70	float	field_70	FLT_MAX copy in ctor
+field	sr::State_Look	0x74	byte	field_74	bool; zeroed in ctor
+field	sr::State_Look	0x75	byte	field_75	bool; zeroed in ctor
+field	sr::State_Look	0x77	byte	field_77	bool; zeroed in ctor
+field	sr::State_Look	0x78	uint	field_78	zeroed in ctor
+field	sr::State_Look	0x7c	uint	field_7c	zeroed in ctor
+field	sr::State_Look	0x80	float	field_80	1.0f in ctor
+field	sr::State_Look	0x84	float	field_84	zeroed in ctor
+field	sr::State_Look	0x88	float	field_88	-1000000.0f sentinel in ctor; written from a double in a method
+field	sr::State_Look	0x8c	byte	field_8c	bool; zeroed in ctor and a method
+field	sr::State_Look	0x90	float	field_90	zeroed in ctor; 1.0f in a method; first of a 0x90-0xa4 float table
+field	sr::State_Look	0x94	float	field_94	3.0f in a method (table, see 0x90)
+field	sr::State_Look	0x98	float	field_98	15.0f in a method (table, see 0x90)
+field	sr::State_Look	0x9c	float	field_9c	45.0f in a method (table, see 0x90)
+field	sr::State_Look	0xa0	float	field_a0	10.0f in a method (table, see 0x90)
+field	sr::State_Look	0xa4	float	field_a4	30.0f in a method (table, see 0x90)
+field	sr::State_Look	0xa8	float	field_a8	0.1f in ctor
+field	sr::State_Look	0xb0	float	field_b0	float; differenced with a local in a method
+field	sr::State_Look	0xb4	float	field_b4	float; differenced with a local in a method
+field	sr::State_Look	0xb8	float	field_b8	float; differenced with a local in a method
+field	sr::State_Look	0xbc	float	field_bc	float; differenced with a local in a method
+field	sr::State_Look	0xc0	float	field_c0	float; differenced with a local in a method
+field	sr::State_Look	0xc4	float	field_c4	float; differenced with a local in a method
+field	sr::State_Look	0xd4	void*	field_d4	object pointer; field +0x164 read (compared to 2)

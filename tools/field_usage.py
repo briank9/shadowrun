@@ -39,7 +39,9 @@ def usage(lines):
     elem = 4
     m = re.search(r'(\w+) \*in_ECX;', decl)
     if m: elem = SIZES.get(m.group(1), 4)
-    byte_based = re.search(r'\bint in_ECX;', decl) is not None
+    # `State *in_ECX;` (a class type, not int/undefined4/...): Ghidra gives the class a 1-byte placeholder type, so
+    # `in_ECX + 0x68` and `in_ECX[0xa4]` are byte offsets - same as `int in_ECX` (bug found 2026-12-05: offsets x4)
+    byte_based = re.search(r'\bint in_ECX;', decl) is not None or bool(m and m.group(1) not in SIZES)
     out = []
     for l in lines:
         for m in re.finditer(r'\*\((\w+) \*+\)\((\(int\))?in_ECX \+ (0x[0-9a-f]+|\d+)\)', l):

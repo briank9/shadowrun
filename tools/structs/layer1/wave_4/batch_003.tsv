@@ -1,0 +1,123 @@
+# wave 4 batch 003 (layer 1 layout). Own fields only; base occupies 0x00..(base size-1).
+struct	CStats	0x15e0	CSRInGameScene	base CSRInGameScene 0x00 (SPEC size 0x58); 0x58-0x9f not used by its methods (Obj_CtorTwoArrays in ctor, layout unknown); size is a minimum (last field 0x15dc); ctor 004248a0 and dtor 00424b60
+field	CStats	0xa0	byte[0x1500]	field_a0	16 records of 0x150 bytes, built by _eh_vector_constructor_iterator_ in ctor (0xa0 + 0x1500 = 0x15a0); record layout unknown
+field	CStats	0x15a0	byte	field_15a0	flag, zeroed in ctor 004248a0 (set in a second method)
+field	CStats	0x15a1	bool	field_15a1	set to 1 in ctor
+field	CStats	0x15a2	byte	field_15a2	flag
+field	CStats	0x15a3	byte	field_15a3	flag, zeroed by one method, tested by another
+field	CStats	0x15a4	byte	field_15a4	flag, tested in 3 methods
+field	CStats	0x15a8	uint	field_15a8	zeroed in ctor; copied to 0x48 in one method
+field	CStats	0x15ac	uint	field_15ac	zeroed in ctor; passed to Wrap_ClearStoreInvokeC
+field	CStats	0x15b0	uint	field_15b0	zeroed in ctor; passed to Wrap_ClearStoreInvokeC
+field	CStats	0x15b4	uint	field_15b4	zeroed in ctor; compared with param_2
+field	CStats	0x15b8	uint	field_15b8	zeroed in ctor
+field	CStats	0x15bc	uint	field_15bc	zeroed in ctor; passed to Wrap_ClearStoreInvokeC
+field	CStats	0x15c0	uint	field_15c0	zeroed in ctor; passed to Wrap_ClearStoreInvokeC
+field	CStats	0x15c4	uint	field_15c4	zeroed in ctor; compared with param_2
+field	CStats	0x15c8	uint	field_15c8	zeroed in ctor; passed to Wrap_ClearStoreInvokeC
+field	CStats	0x15cc	uint	field_15cc	zeroed in ctor
+field	CStats	0x15d0	uint	field_15d0	zeroed in ctor; passed to Wrap_ClearStoreInvokeC
+field	CStats	0x15d4	uint	field_15d4	zeroed in ctor
+field	CStats	0x15d8	uint	field_15d8	zeroed in ctor; compared with param_2 (pair with 0x15dc)
+field	CStats	0x15dc	uint	field_15dc	zeroed in ctor; compared with param_2 (pair with 0x15d8)
+
+struct	XUI::CSRScoreBoard	0xb4	CSRInGameScene	base CSRInGameScene 0x00 (SPEC size 0x58); ctor 004246b0 stores vftable and chains base only; size is a minimum (last field 0xb0)
+field	XUI::CSRScoreBoard	0x58	uint	field_58	zeroed in one method
+field	XUI::CSRScoreBoard	0x5c	uint	field_5c	zeroed in one method
+field	XUI::CSRScoreBoard	0x60	uint	field_60	zeroed in 2 methods
+field	XUI::CSRScoreBoard	0x64	uint	field_64	zeroed in 2 methods
+field	XUI::CSRScoreBoard	0x68	uint	field_68	zeroed in one method
+field	XUI::CSRScoreBoard	0x6c	uint	field_6c	zeroed in 2 methods; Wrap_ZeroSetDwordInvoke
+field	XUI::CSRScoreBoard	0x70	uint	field_70	zeroed in 3 methods; Wrap_ZeroSetDwordInvoke
+field	XUI::CSRScoreBoard	0x74	uint	field_74	zeroed in 3 methods; Wrap_ZeroSetDwordInvoke
+field	XUI::CSRScoreBoard	0xb0	int	field_b0	compared with 0 in one method
+
+struct	DirectX::JoystickRepeatingSwitchBinding	0x48	DirectX::JoystickSwitchBinding	base JoystickSwitchBinding 0x00 (SPEC size 0x3c); ctor 00bcf400 stores vftable, 0x3c/0x40 from params, zeroes 0x44; size is a minimum (last field 0x44)
+field	DirectX::JoystickRepeatingSwitchBinding	0x3c	float	field_3c	stored from param_5 in ctor; copied into 0x44 in one method (float type assumed)
+field	DirectX::JoystickRepeatingSwitchBinding	0x40	float	field_40	stored from param_6 in ctor; copied into 0x44 in one method (float type assumed)
+field	DirectX::JoystickRepeatingSwitchBinding	0x44	float	field_44	zeroed in ctor; float arithmetic (minus param_2) in one method
+
+struct	sr::JoystickActionBinding	0x49	DirectX::JoystickSwitchBinding	base DirectX::JoystickSwitchBinding 0x00 (SPEC size 0x3c); ctor 0076ad00 stores vftable and params into 0x3c/0x40/0x44, zeroes 0x48; size is a minimum (last field 0x48)
+field	sr::JoystickActionBinding	0x3c	uint	field_3c	stored from param_5 in ctor
+field	sr::JoystickActionBinding	0x40	uint	field_40	stored from param_4 in ctor
+field	sr::JoystickActionBinding	0x44	float	field_44	stored from param_6 in ctor (float type assumed from sibling class)
+field	sr::JoystickActionBinding	0x48	bool	field_48	zeroed in ctor
+
+struct	sr::ObjectModel	0x130	Havok::CollidableModel	base Havok::CollidableModel (library, no spec); base size GUESSED 0x88 from ctor 007f43b0 (first own field it initialises after the base ctor call); size is a minimum (last field 0x12c)
+field	sr::ObjectModel	0x88	byte	field_88	zeroed in ctor
+field	sr::ObjectModel	0x89	byte	field_89	zeroed in ctor
+field	sr::ObjectModel	0x8a	byte	field_8a	zeroed in ctor
+field	sr::ObjectModel	0x8b	byte	field_8b	zeroed in ctor
+field	sr::ObjectModel	0x8c	byte	field_8c	zeroed in ctor
+field	sr::ObjectModel	0x8d	byte	field_8d	zeroed in ctor
+field	sr::ObjectModel	0x8e	byte	field_8e	zeroed in ctor
+field	sr::ObjectModel	0x8f	byte	field_8f	zeroed in ctor
+field	sr::ObjectModel	0x90	byte	field_90	zeroed in ctor
+field	sr::ObjectModel	0x91	byte	field_91	zeroed in ctor
+field	sr::ObjectModel	0x92	byte	field_92	zeroed in one method
+field	sr::ObjectModel	0x94	uint	field_94	zeroed in ctor
+field	sr::ObjectModel	0x98	uint	field_98	zeroed in ctor
+field	sr::ObjectModel	0x9c	float	field_9c	set to 1.0f in ctor
+field	sr::ObjectModel	0xa0	uint	field_a0	zeroed in ctor
+field	sr::ObjectModel	0xa4	uint	field_a4	zeroed in ctor
+field	sr::ObjectModel	0xa8	uint	field_a8	zeroed in ctor
+field	sr::ObjectModel	0xac	uint	field_ac	zeroed in ctor
+field	sr::ObjectModel	0xb0	int	field_b0	set to -1 in ctor
+field	sr::ObjectModel	0xb4	int	field_b4	zeroed in ctor
+field	sr::ObjectModel	0xb8	int	field_b8	set to -1 in ctor
+field	sr::ObjectModel	0xbc	int	field_bc	set to -1 in ctor
+field	sr::ObjectModel	0xc0	int	field_c0	set to -1 in ctor
+field	sr::ObjectModel	0xc4	int	field_c4	set to -1 in ctor
+field	sr::ObjectModel	0xc8	int	field_c8	set to -1 in ctor
+field	sr::ObjectModel	0xcc	int	field_cc	set to -1 in ctor
+field	sr::ObjectModel	0xd0	int	field_d0	set to -1 in ctor
+field	sr::ObjectModel	0xd4	uint	field_d4	zeroed in ctor; tested in one method
+field	sr::ObjectModel	0xd8	uint	field_d8	zeroed in ctor
+field	sr::ObjectModel	0xe0	uint	field_e0	zeroed in ctor, then set from DAT_01277b08 (pairs 0xe0-0x10c alternate b08/b0c)
+field	sr::ObjectModel	0xe4	uint	field_e4	zeroed in ctor, then set from DAT_01277b0c
+field	sr::ObjectModel	0xe8	uint	field_e8	zeroed in ctor, then set from DAT_01277b08
+field	sr::ObjectModel	0xec	uint	field_ec	zeroed in ctor, then set from DAT_01277b0c
+field	sr::ObjectModel	0xf0	uint	field_f0	zeroed in ctor, then set from DAT_01277b08
+field	sr::ObjectModel	0xf4	uint	field_f4	zeroed in ctor, then set from DAT_01277b0c
+field	sr::ObjectModel	0xf8	uint	field_f8	zeroed in ctor, then set from DAT_01277b08
+field	sr::ObjectModel	0xfc	uint	field_fc	zeroed in ctor, then set from DAT_01277b0c
+field	sr::ObjectModel	0x100	uint	field_100	zeroed in ctor, then set from DAT_01277b08
+field	sr::ObjectModel	0x104	uint	field_104	zeroed in ctor, then set from DAT_01277b0c
+field	sr::ObjectModel	0x108	uint	field_108	zeroed in ctor, then set from DAT_01277b08
+field	sr::ObjectModel	0x10c	uint	field_10c	zeroed in ctor, then set from DAT_01277b0c
+field	sr::ObjectModel	0x110	uint	field_110	zeroed in ctor; tested in one method
+field	sr::ObjectModel	0x114	uint	field_114	zeroed in ctor
+field	sr::ObjectModel	0x118	uint	field_118	zeroed in ctor
+field	sr::ObjectModel	0x120	uint	field_120	zeroed in ctor, then set from DAT_01277b08
+field	sr::ObjectModel	0x124	uint	field_124	zeroed in ctor, then set from DAT_01277b0c
+field	sr::ObjectModel	0x128	uint	field_128	zeroed in ctor; tested in one method
+field	sr::ObjectModel	0x12c	uint	field_12c	zeroed in ctor
+
+struct	sr::srEventModel	0x118	PixelStorm::EventModel	base PixelStorm::EventModel 0x00 (SPEC size 0xe0); dtor 007dc8e0 frees 0x108/0x110 and releases refcounted 0x100/0x104 (InterlockedDecrement on ptr-4); size is a minimum (last field 0x114)
+field	sr::srEventModel	0xe0	uint	field_e0	zeroed in one method
+field	sr::srEventModel	0xe4	uint	field_e4	zeroed in one method
+field	sr::srEventModel	0xe8	uint	field_e8	zeroed in one method
+field	sr::srEventModel	0xec	uint	field_ec	zeroed in one method
+field	sr::srEventModel	0xf0	uint	field_f0	zeroed in one method
+field	sr::srEventModel	0xf4	uint	field_f4	zeroed in one method
+field	sr::srEventModel	0x100	void*	field_100	refcounted pointer (ptr-4 header, InterlockedDecrement in dtor)
+field	sr::srEventModel	0x104	void*	field_104	refcounted pointer (ptr-4 header, InterlockedDecrement in dtor)
+field	sr::srEventModel	0x108	void*	field_108	freed with Mem_FreeOrRelease in dtor
+field	sr::srEventModel	0x10c	uint	field_10c	zeroed in one method
+field	sr::srEventModel	0x110	void*	field_110	freed with Mem_FreeOrRelease in dtor
+field	sr::srEventModel	0x114	uint	field_114	zeroed in one method
+
+struct	gaia::Action_AI	0x5c	gaia::Action	base gaia::Action 0x00 (SPEC size 0x51); no ctor in the function index; size is a minimum (last field 0x58)
+field	gaia::Action_AI	0x58	uint	field_58	switch selector in one method
+
+struct	gaia::Action_Alignment	0x68	gaia::Action	base gaia::Action 0x00 (SPEC size 0x51); no ctor in the function index; size is a minimum (last field 0x64)
+field	gaia::Action_Alignment	0x58	Handle	field_58	passed to Class_SetHandle and Table_SetByKey
+field	gaia::Action_Alignment	0x5c	uint	field_5c	argument to Table_SetByKey with 0x58
+field	gaia::Action_Alignment	0x60	int	field_60	mode, compared with 1 and 2 in one method
+field	gaia::Action_Alignment	0x64	uint	field_64	passed to a call in one method
+
+struct	gaia::Action_Console	0x5c	gaia::Action	base gaia::Action 0x00 (SPEC size 0x51); ctor 005aa2c0 zeroes 0x58; size is a minimum (last field 0x58)
+field	gaia::Action_Console	0x58	uint	field_58	zeroed in ctor; tested against 0 in one method
+
+struct	gaia::Action_Counter	0xe0	gaia::Action	base gaia::Action 0x00 (SPEC size 0x51); ctor 005ab4c0 zeroes 0xdc; size is a minimum (last field 0xdc)
+field	gaia::Action_Counter	0xdc	int	field_dc	zeroed in ctor; compared with 1 in one method

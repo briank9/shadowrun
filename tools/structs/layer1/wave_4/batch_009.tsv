@@ -1,0 +1,72 @@
+# Wave 4 batch 009 (layer 1: layout). Format as adept_entity.tsv. All 10 classes derive from gaia::State at 0x0 (SPEC size 0x3d, from wave_3 batch_001). Only offsets >= 0x3d are listed; sizes are minimums (last field + size) unless noted.
+struct	sr::Bot_Ammo	0x54	gaia::State	base gaia::State (size 0x3d); ctor not found in index; size is a minimum (last field 0x50)
+field	sr::Bot_Ammo	0x40	int	field_40	zeroed or set from local in methods
+field	sr::Bot_Ammo	0x44	uint	field_44	zeroed in methods
+field	sr::Bot_Ammo	0x48	uint	field_48	0 or 1 in methods
+field	sr::Bot_Ammo	0x4c	int	field_4c	-1 in some methods (unset index)
+field	sr::Bot_Ammo	0x50	float	field_50	float compared with a double timer +10.0
+
+struct	sr::Bot_Close	0x54	gaia::State	base gaia::State (size 0x3d); ctor not found in index; size is a minimum (last field 0x50)
+field	sr::Bot_Close	0x48	float	field_48	set from a computed double
+field	sr::Bot_Close	0x4c	byte	field_4c	cleared in a method
+field	sr::Bot_Close	0x50	float	field_50	compared with a double timer +5.0
+
+struct	sr::Bot_Combat	0x3d	gaia::State	base gaia::State (size 0x3d); only the handle at 0x20 (inside base range) is used; no own fields found, size is the base size, not proven larger
+
+struct	sr::Bot_Fire	0x9c	gaia::State	base gaia::State (size 0x3d); ctor 0081c8b0 (chains base, stores vftable), dtor 0081c6e0; size is a minimum (last field 0x98)
+field	sr::Bot_Fire	0x40	float	field_40	from a float local in methods
+field	sr::Bot_Fire	0x44	float	field_44	from a float local in methods
+field	sr::Bot_Fire	0x48	float	field_48	from a float local in methods
+field	sr::Bot_Fire	0x4c	float	field_4c	DAT_01279d90 in ctor
+field	sr::Bot_Fire	0x50	float	field_50	DAT_01279d94 in ctor
+field	sr::Bot_Fire	0x54	float	field_54	DAT_01279d98 in ctor
+field	sr::Bot_Fire	0x58	float	field_58	0.5f in ctor
+field	sr::Bot_Fire	0x5c	float	field_5c	float, scaled by a float from a record
+field	sr::Bot_Fire	0x60	float	field_60	float, compared with a value at +0x25c of a game object
+field	sr::Bot_Fire	0x64	float	field_64	zero-tested, set from a double timer
+field	sr::Bot_Fire	0x68	float	field_68	timer + 5.0 (set from a double timer)
+field	sr::Bot_Fire	0x70	void*	vec_begin	vector of 0x1c records, begin (freed in dtor); count = (end - begin) / 0x1c
+field	sr::Bot_Fire	0x74	void*	vec_end	vector end (Vec_ResizeRecords1c uses +4/+8 of the vector header)
+field	sr::Bot_Fire	0x78	void*	vec_capacity	vector capacity end, zeroed in ctor
+field	sr::Bot_Fire	0x7c	int	field_7c	1 set in methods; compared with 1
+field	sr::Bot_Fire	0x80	ushort	field_80	zeroed in ctor
+field	sr::Bot_Fire	0x84	float	field_84	1.0f in ctor
+field	sr::Bot_Fire	0x88	uint	field_88	zeroed in ctor
+field	sr::Bot_Fire	0x8c	uint	field_8c	zeroed in ctor
+field	sr::Bot_Fire	0x90	float	field_90	0.9f in ctor
+field	sr::Bot_Fire	0x94	uint	field_94	zeroed in methods and ctor
+field	sr::Bot_Fire	0x98	uint	field_98	zeroed in ctor
+
+struct	sr::Bot_Flag	0x60	gaia::State	base gaia::State (size 0x3d); ctor 00812c30 (chains base, stores vftable, initialises fields); size is a minimum (last field 0x5c)
+field	sr::Bot_Flag	0x40	byte	field_40	zeroed in ctor
+field	sr::Bot_Flag	0x44	float	field_44	4.0f in ctor
+field	sr::Bot_Flag	0x48	float	field_48	15.0f in ctor
+field	sr::Bot_Flag	0x4c	float	field_4c	0.4f in ctor
+field	sr::Bot_Flag	0x50	float	field_50	15.0f in ctor
+field	sr::Bot_Flag	0x54	float	field_54	constant in ctor, reassigned from a double in a method
+field	sr::Bot_Flag	0x58	byte	field_58	zeroed in ctor and methods
+field	sr::Bot_Flag	0x5c	float	field_5c	-10.0f in ctor, compared with a double timer +2.0
+
+struct	sr::Bot_Ghost	0x50	gaia::State	base gaia::State (size 0x3d); ctor not found in index; size is a minimum (last field 0x4c)
+field	sr::Bot_Ghost	0x48	float	field_48	set from a double
+field	sr::Bot_Ghost	0x4c	byte	field_4c	cleared in a method
+
+struct	sr::Bot_Glider	0x3d	gaia::State	base gaia::State (size 0x3d); no offsets >= 0x3d used by its methods; no own fields found, size is the base size, not proven larger
+
+struct	sr::Bot_Grenade	0x60	gaia::State	base gaia::State (size 0x3d); ctor not found in index; size is a minimum (last field 0x5c)
+field	sr::Bot_Grenade	0x48	float	field_48	set from a double
+field	sr::Bot_Grenade	0x4c	byte	field_4c	cleared in a method
+field	sr::Bot_Grenade	0x5c	float	field_5c	float, compared with a value + 1.0 in methods
+
+struct	sr::Bot_Guard	0x68	gaia::State	base gaia::State (size 0x3d); ctor 0080c450 (chains base, stores vftable, initialises fields); size is a minimum (last field 0x64)
+field	sr::Bot_Guard	0x40	float	field_40	zeroed in ctor, compared as float (> 0.0)
+field	sr::Bot_Guard	0x44	float	field_44	zeroed in ctor and methods
+field	sr::Bot_Guard	0x48	float	field_48	zeroed in ctor and methods
+field	sr::Bot_Guard	0x4c	float	field_4c	DAT_01279cdc (-FLT_MAX sentinel) in ctor
+field	sr::Bot_Guard	0x50	float	field_50	DAT_01279ce0 (-FLT_MAX sentinel) in ctor
+field	sr::Bot_Guard	0x54	float	field_54	DAT_01279ce4 (-FLT_MAX sentinel) in ctor
+field	sr::Bot_Guard	0x60	float	field_60	zeroed in ctor, compared with a double timer
+field	sr::Bot_Guard	0x64	float	field_64	-100.0f in ctor, compared with a double timer +5.0
+
+struct	sr::Bot_Gust	0x54	gaia::State	base gaia::State (size 0x3d); ctor not found in index; size is a minimum (last field 0x50)
+field	sr::Bot_Gust	0x50	float	field_50	compared with a value + 1.0 in a method, set from a float

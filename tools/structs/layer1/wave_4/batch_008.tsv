@@ -1,0 +1,42 @@
+# Wave 4 batch 008 (layer 1: layout). Format as adept_entity.tsv. Base at offset 0x0: gaia::Condition (size 0x68), gaia::State (size 0x3d). Offsets inside the base range are not listed.
+struct	sr::Condition_Equipment	0x71	gaia::Condition	base gaia::Condition (size 0x68, its base Adept::AICoreObject); no own ctor, dtor vf00 only chains base; size is a minimum (last field 0x70)
+field	sr::Condition_Equipment	0x68	int	field_68	mode selector: switch 0-4 in vf33, read in vf01
+field	sr::Condition_Equipment	0x6c	int	field_6c	slot/flag index passed to Flags_TestBit* and Slot_* in vf33, read in vf01
+field	sr::Condition_Equipment	0x70	byte	field_70	result flag, set per case in vf33, zeroed in a method
+struct	sr::Condition_GameType	0x6c	gaia::Condition	base gaia::Condition (size 0x68); no own ctor; size is a minimum (last field 0x68)
+field	sr::Condition_GameType	0x68	int	field_68	compared with the current game type (DAT_0127905c+0xa8)
+struct	sr::Condition_Player	0x6d	gaia::Condition	base gaia::Condition (size 0x68); no own ctor; size is a minimum (last field 0x6c)
+field	sr::Condition_Player	0x68	int	field_68	mode selector, ==1 tested in vf33, read in vf01
+field	sr::Condition_Player	0x6c	byte	field_6c	result flag, set in vf33, zeroed in methods
+struct	sr::Condition_Sound	0x6c	gaia::Condition	base gaia::Condition (size 0x68); no own ctor; base-range 0x54/0x58 (object pointer with vfunc calls, non-null test) not listed; size is a minimum (last field 0x68)
+field	sr::Condition_Sound	0x68	int	field_68	mode selector: 1 or 2 selects Check_SelectionEmptyByLookup in vf32, read in vf01
+struct	sr::Condition_Weapon	0x71	gaia::Condition	base gaia::Condition (size 0x68); no own ctor; size is a minimum (last field 0x70)
+field	sr::Condition_Weapon	0x68	int	field_68	switch selector in vf33
+field	sr::Condition_Weapon	0x6c	int	field_6c	compared with Entity_GetCurrentSlotValue in vf33
+field	sr::Condition_Weapon	0x70	byte	field_70	result flag, zeroed in a method, set in vf33
+struct	gaia::State_Migrate	0x3d	gaia::State	base gaia::State (size 0x3d, its base Adept::AICoreObject); no own ctor found and no own offsets used (0x3c is base range); size is the base size, not proven larger
+struct	gaia::State_nullLower	0x40	gaia::State	base gaia::State (size 0x3d); exact size: operator new 0x40 then ctor 00599db0 (sets base 0x24=1, 0x2c=0, 0x34=0); no own fields used
+struct	gaia::State_nullUpper	0x40	gaia::State	base gaia::State (size 0x3d); exact size: operator new 0x40 then ctor 00599fe0 (sets base 0x24=0, 0x2c=0, 0x34=0); no own fields used
+struct	sr::Bot_AMGrenade	0x54	gaia::State	base gaia::State (size 0x3d); no own ctor found; size is a minimum (last field 0x50)
+field	sr::Bot_AMGrenade	0x40	byte[8]	field_40	start of a 16-byte block (0x40-0x4f) read through archive vfunc 0x18 in vf01 and vf02
+field	sr::Bot_AMGrenade	0x48	float	field_48	set from a double in a method
+field	sr::Bot_AMGrenade	0x4c	byte	field_4c	zeroed in a method
+field	sr::Bot_AMGrenade	0x50	float	field_50	tested against 0.0 and set from a double (piVar7+0xc) in methods
+struct	sr::Bot_Aim	0xac	gaia::State	base gaia::State (size 0x3d); hidden ctor 008107b0 (filed as std::bad_alloc::ctor_dtor) chains gaia::State ctor first, then stores own fields; its 0x560 alloc is another object, not this one; size is a minimum (last field 0xa8)
+field	sr::Bot_Aim	0x4c	float	field_4c	vec3 A x (vec3 A = 0x4c,0x50,0x54), used in vector difference in methods
+field	sr::Bot_Aim	0x50	float	field_50	vec3 A y
+field	sr::Bot_Aim	0x54	float	field_54	vec3 A z
+field	sr::Bot_Aim	0x58	float	field_58	vec3 B x (vec3 B = 0x58,0x5c,0x60), used in vector difference in methods
+field	sr::Bot_Aim	0x5c	float	field_5c	vec3 B y
+field	sr::Bot_Aim	0x60	float	field_60	vec3 B z
+field	sr::Bot_Aim	0x70	void*	field_70	object pointer; its +0x164 field == 2 tested in a method
+field	sr::Bot_Aim	0x78	uint	field_78	copied from global DAT_01279d90 in hidden ctor 008107b0
+field	sr::Bot_Aim	0x7c	uint	field_7c	copied from global DAT_01279d94 in hidden ctor 008107b0
+field	sr::Bot_Aim	0x80	uint	field_80	copied from global DAT_01279d98 in hidden ctor 008107b0
+field	sr::Bot_Aim	0x88	float	field_88	vec3 C x, default 0x7f7fffff (FLT_MAX) in hidden ctor; copied in a method
+field	sr::Bot_Aim	0x8c	float	field_8c	vec3 C y, default FLT_MAX in hidden ctor
+field	sr::Bot_Aim	0x90	float	field_90	vec3 C z, default FLT_MAX in hidden ctor
+field	sr::Bot_Aim	0x98	double	field_98	compared with and assigned from a double at +0x30 of another object in methods
+field	sr::Bot_Aim	0xa0	void*	field_a0	result of Ctor_InitCriticalSections in hidden ctor; if non-null, Obj_DestroyConditional in dtor 00810700
+field	sr::Bot_Aim	0xa4	float	field_a4	1.0f in hidden ctor 008107b0
+field	sr::Bot_Aim	0xa8	float	field_a8	3.0f in hidden ctor 008107b0

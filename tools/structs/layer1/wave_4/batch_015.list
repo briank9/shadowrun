@@ -1,0 +1,21 @@
+# wave 4 batch 015: 10 classes. Output: tools/structs/layer1/wave_4/batch_015.tsv
+class CollisionFilter	10 methods	direct bases: hkGroupFilter@0x0
+  base hkGroupFilter at 0x0: LIBRARY class, no spec - find its size from the ctor (first own field)
+class sr::Ammo	5 methods	direct bases: sr::Component@0x0
+  base sr::Component at 0x0: SPEC size 0x28 (its base Adept::Component) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::Equipment	4 methods	direct bases: sr::Component@0x0
+  base sr::Component at 0x0: SPEC size 0x28 (its base Adept::Component) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::Phenomena	4 methods	direct bases: sr::Component@0x0
+  base sr::Component at 0x0: SPEC size 0x28 (its base Adept::Component) in tools/structs/layer1/wave_3/batch_001.tsv
+class sr::MagicModel	8 methods	direct bases: sr::EquipmentModel@0x0
+  base sr::EquipmentModel at 0x0: SPEC size 0x74 (its base sr::ComponentModel) in tools/structs/layer1/wave_3/batch_014.tsv
+class sr::TechModel	6 methods	direct bases: sr::EquipmentModel@0x0
+  base sr::EquipmentModel at 0x0: SPEC size 0x74 (its base sr::ComponentModel) in tools/structs/layer1/wave_3/batch_014.tsv
+class sr::ForcePhenomenaModel	5 methods	direct bases: sr::PhenomenaModel@0x0
+  base sr::PhenomenaModel at 0x0: SPEC size 0xb9 (its base sr::ComponentModel) in tools/structs/layer1/wave_3/batch_014.tsv
+class sr::TransferPhenomenaModel	6 methods	direct bases: sr::PhenomenaModel@0x0
+  base sr::PhenomenaModel at 0x0: SPEC size 0xb9 (its base sr::ComponentModel) in tools/structs/layer1/wave_3/batch_014.tsv
+class sr::DebrisMesh	5 methods	direct bases: sr::SimpleMesh@0x0
+  base sr::SimpleMesh at 0x0: SPEC size 0x38 (its base Adept::Component) in tools/structs/layer1/wave_3/batch_002.tsv
+class sr::StaticMesh	5 methods	direct bases: sr::SimpleMesh@0x0
+  base sr::SimpleMesh at 0x0: SPEC size 0x38 (its base Adept::Component) in tools/structs/layer1/wave_3/batch_002.tsv

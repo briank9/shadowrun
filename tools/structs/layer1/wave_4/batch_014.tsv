@@ -1,0 +1,89 @@
+# wave 4 batch 014 (layer 1): 10 classes. Base gaia::State (wave_3 SPEC size 0x3d) occupies 0x00-0x3c, so only offsets >= 0x3d are listed for the sr::State_* classes. Subclass methods also touch base-range offsets 0x20-0x3c (set by the subclass ctors); those belong to gaia::State and are not listed here.
+# base gaia::Trigger (wave_3 SPEC size 0xbc) occupies 0x00-0xbb: gaia::CinemaTrigger's methods touch only offsets inside that range.
+# hkError is a library base with no spec: its size is unknown.
+struct	sr::State_Strangle	0x62	gaia::State	base gaia::State@0x0 (size 0x3d); no ctor in the function index; size is a minimum (last field 0x61)
+field	sr::State_Strangle	0x40	float	field_40	compared with a float in a method
+field	sr::State_Strangle	0x48	float	field_48	compared with a float in a method
+field	sr::State_Strangle	0x50	double	field_50	stored as a double (from a float) in a method; compared with a time value
+field	sr::State_Strangle	0x58	int	count_58	incremented in 2 methods
+field	sr::State_Strangle	0x5c	int	limit_5c	count_58 is compared against it
+field	sr::State_Strangle	0x60	byte	field_60	set 0 and 1 in methods
+field	sr::State_Strangle	0x61	byte	field_61	tested in one method
+
+struct	sr::State_Surprise	0x60	gaia::State	base gaia::State@0x0 (size 0x3d); ctor 00822170 stores vftable then own fields; size is a minimum (last field 0x5c)
+field	sr::State_Surprise	0x40	int	field_40	10 in ctor; compared as int in a method
+field	sr::State_Surprise	0x44	ushort	field_44	zeroed in ctor
+field	sr::State_Surprise	0x48	float	field_48	zeroed in ctor; compared as float in a method
+field	sr::State_Surprise	0x4c	float	field_4c	-100.0f in ctor
+field	sr::State_Surprise	0x50	double	field_50	-100.0 in ctor
+field	sr::State_Surprise	0x58	int	field_58	zeroed in ctor
+field	sr::State_Surprise	0x5c	int	field_5c	zeroed in ctor
+
+struct	sr::State_TakeCover	0x9e	gaia::State	base gaia::State@0x0 (size 0x3d); ctor 00840c50 stores vftable then own fields; size is a minimum (last field 0x9c)
+field	sr::State_TakeCover	0x40	float	field_40	0.2f in ctor
+field	sr::State_TakeCover	0x44	float	field_44	0.2f in ctor
+field	sr::State_TakeCover	0x48	float	field_48	5.0f in ctor
+field	sr::State_TakeCover	0x4c	float	field_4c	zeroed in ctor
+field	sr::State_TakeCover	0x50	float	field_50	1.0f in ctor
+field	sr::State_TakeCover	0x54	byte	field_54	zeroed in ctor
+field	sr::State_TakeCover	0x55	byte	field_55	zeroed in ctor; selects a facing cue value in a method
+field	sr::State_TakeCover	0x56	byte	field_56	zeroed in ctor
+field	sr::State_TakeCover	0x58	float	field_58	1.0f in ctor
+field	sr::State_TakeCover	0x5c	float	field_5c	zeroed in ctor
+field	sr::State_TakeCover	0x60	float	field_60	large negative sentinel in ctor
+field	sr::State_TakeCover	0x64	byte	field_64	set 0 in a method
+field	sr::State_TakeCover	0x68	float	field_68	6.0f in ctor; compared in a method
+field	sr::State_TakeCover	0x6c	float	field_6c	8.0f in ctor; compared in a method
+field	sr::State_TakeCover	0x70	float	field_70	6.0f in ctor; compared in a method
+field	sr::State_TakeCover	0x74	float	field_74	4.0f in ctor
+field	sr::State_TakeCover	0x78	int	field_78	zeroed in ctor; passed as an int to a vfunc call
+field	sr::State_TakeCover	0x7c	float	field_7c	zeroed in ctor
+field	sr::State_TakeCover	0x80	double	field_80	-999.0 in ctor; added to a float in a method
+field	sr::State_TakeCover	0x88	double	field_88	-999.0 in ctor; added to a float in a method
+field	sr::State_TakeCover	0x90	double	field_90	zeroed in ctor; compared with a time value
+field	sr::State_TakeCover	0x98	byte	field_98	zeroed in ctor; tested in methods
+field	sr::State_TakeCover	0x99	byte	field_99	set 1 in a method
+field	sr::State_TakeCover	0x9a	byte	field_9a	zeroed in ctor
+field	sr::State_TakeCover	0x9b	byte	field_9b	set 1 in a method
+field	sr::State_TakeCover	0x9c	ushort	field_9c	zeroed in a method
+
+struct	sr::State_Tree	0x60	gaia::State	base gaia::State@0x0 (size 0x3d); ctor 0083d4a0 stores vftable then own fields; size is a minimum (last field 0x5c)
+field	sr::State_Tree	0x40	float	field_40	set from global DAT_01279cdc (FLT_MAX sentinel) in ctor; compared in methods
+field	sr::State_Tree	0x44	float	field_44	set from global DAT_01279ce0 (FLT_MAX sentinel) in ctor
+field	sr::State_Tree	0x48	float	field_48	set from global DAT_01279ce4 (FLT_MAX sentinel) in ctor
+field	sr::State_Tree	0x4c	float	field_4c	1.0f in ctor
+field	sr::State_Tree	0x50	float	field_50	zeroed, then 5.0f in ctor
+field	sr::State_Tree	0x54	float	field_54	large negative sentinel in ctor
+field	sr::State_Tree	0x58	byte	field_58	zeroed in ctor
+field	sr::State_Tree	0x5c	float	field_5c	zeroed in ctor; added to 2.0 as a time offset in a method
+
+struct	sr::State_Wander	0x9a	gaia::State	base gaia::State@0x0 (size 0x3d); ctor 00842350 calls base ctor then sets own fields; size is a minimum (last field 0x99)
+field	sr::State_Wander	0x40	float	field_40	30.0f in ctor
+field	sr::State_Wander	0x44	float	field_44	zeroed in ctor
+field	sr::State_Wander	0x48	float	field_48	zeroed in ctor
+field	sr::State_Wander	0x78	uint	field_78	zeroed in ctor
+field	sr::State_Wander	0x7c	float[3]	vec_7c	3 floats set from globals DAT_012779a8/ac/b0 (zero) in ctor; differenced against another object at +0x94 in methods
+field	sr::State_Wander	0x88	float	field_88	compared in a method
+field	sr::State_Wander	0x8c	float	field_8c	zeroed in ctor
+field	sr::State_Wander	0x90	float	field_90	0.7f in ctor; scales a time step in methods
+field	sr::State_Wander	0x94	float	field_94	1.0f in ctor; scales a time step in methods
+field	sr::State_Wander	0x98	byte	field_98	set 1 in ctor
+field	sr::State_Wander	0x99	byte	field_99	tested in a method
+
+struct	sr::teame_State	0x44	gaia::State	base gaia::State@0x0 (size 0x3d, ctor 00853cd0 calls base ctor first); size is a minimum (last field 0x40)
+field	sr::teame_State	0x40	uint	field_40	zeroed in ctor
+
+struct	sr::teamp_State	0x44	gaia::State	base gaia::State@0x0 (size 0x3d, ctor 0084f9e0 calls base ctor first); size is a minimum (last field 0x40)
+field	sr::teamp_State	0x40	uint	field_40	zeroed in ctor
+
+struct	sr::teams_State	0x44	gaia::State	base gaia::State@0x0 (size 0x3d, ctor 0084cae0 calls base ctor first); size is a minimum (last field 0x40)
+field	sr::teams_State	0x40	uint	field_40	zeroed in ctor
+
+struct	gaia::CinemaTrigger	0xbc	gaia::Trigger	base gaia::Trigger@0x0 (size 0xbc); ctor 005b2cc0 calls the Trigger ctor, then Class_ZeroInit; all offsets used by methods are inside the base range, no own field proven; size is the base size
+
+struct	HavokError	0x20	hkError	base hkError@0x0 (library class, size unknown; ushort at 0x04 and 0x06 are hkError fields, the dtor frees via 0x04); ctor 0061a520 has its first own store at 0x14, so base size guessed 0x14 from ctor; size is a minimum (last field 0x1c)
+field	HavokError	0x14	void*	vec_buf	vector buffer; zeroed in ctor; grown by Buffer_GrowDoubleCopy in PushBack
+field	HavokError	0x18	uint	vec_count	zeroed in ctor; ++ in PushBack, -- in PopBack
+field	HavokError	0x1c	uint	vec_cap_flags	0x80000000 in ctor; capacity is the low 30 bits (mask 0x3fffffff), top bit is a flag
+method	0061a750	PushBack	vf06: grows vec at 0x14 when full, appends value, ++count
+method	0061a780	PopBack	vf07: --count

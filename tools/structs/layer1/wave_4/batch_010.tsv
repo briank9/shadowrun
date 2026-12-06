@@ -1,0 +1,75 @@
+# Wave 4 batch 010 (layer 1: layout). Format as adept_entity.tsv. Base gaia::State at 0x0, size 0x3d (its base Adept::AICoreObject 0x1c).
+# Offsets 0x20-0x3c (base range, incl. the 0x20 handle, 0x28 flag, 0x2c/0x30 floats) are inherited and not listed. Own fields start at 0x40.
+# Bot_Heal, Bot_Melee, Bot_Hologram, Bot_Purchase, Bot_SmartLink: no ctor found in the index; sizes are minimums from the last field. Destructors are vf00.
+# Bot_MoveToUncover (ctor hidden under std::bad_alloc::ctor_dtor 0080e290) and Bot_Search (hidden 0080a610) share the 0x40 pointer pattern.
+# Method renames not given: no body was read closely enough to name a method with confidence.
+struct	sr::Bot_Heal	0x58	gaia::State	base gaia::State (size 0x3d); size is a minimum (last field 0x50); dtor vf00 chains gaia::State dtor
+field	sr::Bot_Heal	0x40	byte	field_40	flag, set to 1 and 0 in methods
+field	sr::Bot_Heal	0x41	byte	field_41	flag, tested with 0x40 in a method
+field	sr::Bot_Heal	0x44	float	field_44	timer: compared as value + 3.0 against a double
+field	sr::Bot_Heal	0x48	float	field_48	scale factor, multiplied by a float from 0x2c
+field	sr::Bot_Heal	0x50	double	field_50	time value, assigned from a global double
+
+struct	sr::Bot_Hologram	0x3d	gaia::State	base gaia::State (size 0x3d); no own fields found in its 5 methods, size is the base size, not proven larger
+
+struct	sr::Bot_Melee	0x50	gaia::State	base gaia::State (size 0x3d); size is a minimum (last field 0x48)
+field	sr::Bot_Melee	0x40	byte	field_40	flag, tested in methods (0 = not set)
+field	sr::Bot_Melee	0x48	double	field_48	time value passed to Timer_AdvanceMaxClamped
+
+struct	sr::Bot_Minion	0x70	gaia::State	base gaia::State (size 0x3d); ctor 008189e0 (filed as ctor_dtor) sets own fields; size is a minimum (last field 0x6c)
+field	sr::Bot_Minion	0x40	float	field_40	0.5f in ctor
+field	sr::Bot_Minion	0x44	float	field_44	1.0f in ctor
+field	sr::Bot_Minion	0x48	float	field_48	-1.0e6 (0xc97423f0) in ctor
+field	sr::Bot_Minion	0x4c	byte	field_4c	zeroed in ctor
+field	sr::Bot_Minion	0x50	double	field_50	time value, compared against a double clock
+field	sr::Bot_Minion	0x58	byte	field_58	zeroed in ctor; flag, set in methods
+field	sr::Bot_Minion	0x59	byte	field_59	zeroed in ctor; flag, set in methods
+field	sr::Bot_Minion	0x5a	byte	field_5a	zeroed in ctor; flag, set in methods
+field	sr::Bot_Minion	0x5c	int	field_5c	-1 in ctor; tested against -1
+field	sr::Bot_Minion	0x60	float	field_60	zeroed in ctor; time value, compared as value + 2.0 with a double
+field	sr::Bot_Minion	0x64	float[3]	vec_64	vec3 (x,y,z at 0x64/0x68/0x6c), FLT_MAX in ctor, copied from a vector in methods
+
+struct	sr::Bot_MoveToFire	0x59	gaia::State	base gaia::State (size 0x3d); size is a minimum (last field 0x58)
+field	sr::Bot_MoveToFire	0x40	float	field_40	scale value, multiplied with 0x48 in a method
+field	sr::Bot_MoveToFire	0x44	float	field_44	scale value, multiplied with 0x48 in a method
+field	sr::Bot_MoveToFire	0x48	float	field_48	divisor / speed, used with 0x40 and 0x44
+field	sr::Bot_MoveToFire	0x4c	float	field_4c	compared against a double distance
+field	sr::Bot_MoveToFire	0x50	float	field_50	-1.0f in a method
+field	sr::Bot_MoveToFire	0x54	float	field_54	doubled each time in a method
+field	sr::Bot_MoveToFire	0x58	byte	field_58	flag, set to 0 and tested in methods
+
+struct	sr::Bot_MoveToUncover	0x44	gaia::State	base gaia::State (size 0x3d); ctor 0080e290 (hidden under std::bad_alloc::ctor_dtor) stores 0x2c/0x24/0x34 values and the 0x40 pointer; size is a minimum (last field 0x40)
+field	sr::Bot_MoveToUncover	0x40	void*	field_40	object pointer, 0 = none (dtor calls Obj_DestroyConditional when set); its +0x1a0 field is compared with 3 in a method
+
+struct	sr::Bot_Purchase	0x52	gaia::State	base gaia::State (size 0x3d); size is a minimum (last field 0x51)
+field	sr::Bot_Purchase	0x40	double	field_40	time value, zeroed in a method, compared against a clock
+field	sr::Bot_Purchase	0x49	byte	field_49	flag, zeroed in methods
+field	sr::Bot_Purchase	0x4c	float	field_4c	compared against a double time
+field	sr::Bot_Purchase	0x50	byte	field_50	flag, zeroed in methods
+field	sr::Bot_Purchase	0x51	byte	field_51	flag, zeroed in a method
+
+struct	sr::Bot_Resurrection	0x74	gaia::State	base gaia::State (size 0x3d); ctor 00817470 (filed as ctor_dtor) sets own fields; 0x64 is the return value of a call misfiled as std::bad_alloc::ctor_dtor; size is a minimum (last field 0x70)
+field	sr::Bot_Resurrection	0x40	float[3]	vec_40	vec3, FLT_MAX in ctor, compared against DAT_01279cdc..ce4 in methods
+field	sr::Bot_Resurrection	0x50	double	field_50	time value, zeroed in ctor; compared as value + 5.0 with a double clock
+field	sr::Bot_Resurrection	0x58	uint	field_58	zeroed in ctor and method
+field	sr::Bot_Resurrection	0x5c	byte	field_5c	flag, tested in a method
+field	sr::Bot_Resurrection	0x64	uint	field_64	return value of a call in ctor (callee misfiled)
+field	sr::Bot_Resurrection	0x68	int	field_68	zeroed in ctor and method
+field	sr::Bot_Resurrection	0x6c	int	field_6c	-1 in ctor
+field	sr::Bot_Resurrection	0x70	Handle	h70	handle into g_HandleTable (checked with & 0xffff index), zeroed in ctor
+
+struct	sr::Bot_Search	0x58	gaia::State	base gaia::State (size 0x3d); ctor hidden under std::bad_alloc::ctor_dtor 0080a610 (stores 0x2c/0x24/0x34 and 0x40 pointer), ctor_dtor 0080a530 chains gaia::State; size is a minimum (last field 0x54)
+field	sr::Bot_Search	0x40	void*	field_40	object pointer, 0 = none (dtor calls Obj_DestroyConditional when set); its +0x1a0 field is compared with 3 in a method
+field	sr::Bot_Search	0x50	byte	field_50	set to 0 in ctor, flag tested in a method
+field	sr::Bot_Search	0x54	float	field_54	time value; in a method assigned from a double clock; ctor stores 0 as uint
+
+struct	sr::Bot_SmartLink	0x67	gaia::State	base gaia::State (size 0x3d); size is a minimum (last field 0x66)
+field	sr::Bot_SmartLink	0x40	double	field_40	time value, compared with 0x58 in a method
+field	sr::Bot_SmartLink	0x48	double	field_48	time value, compared with a MoverAI +0x30 difference
+field	sr::Bot_SmartLink	0x50	double	field_50	set to MoverAI +0x30 time in a method
+field	sr::Bot_SmartLink	0x58	double	field_58	zeroed in a method
+field	sr::Bot_SmartLink	0x60	ushort	field_60	zeroed in methods
+field	sr::Bot_SmartLink	0x62	ushort	field_62	copied from a MoverAI-related object at +0x16c
+field	sr::Bot_SmartLink	0x64	byte	field_64	flag, zeroed in methods
+field	sr::Bot_SmartLink	0x65	byte	field_65	flag, set to 1 in methods
+field	sr::Bot_SmartLink	0x66	byte	field_66	flag, zeroed in methods
