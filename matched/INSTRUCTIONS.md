@@ -1,7 +1,7 @@
 # Matching a function (agent instructions)
 
 Goal: write C++ that the original compiler (Visual Studio 2005, cl 14.00.50727) turns into **exactly the same bytes**
-as the function in the game's Shadowrun.exe. Work from the repo root `/Users/serdalkocak/shadowrun-decomp`.
+as the function in the game's Shadowrun.exe. Work from the repo root `<repo root>`.
 
 ## Tools (always run them exactly like this)
 
@@ -9,7 +9,7 @@ as the function in the game's Shadowrun.exe. Work from the repo root `/Users/ser
     python3 -I tools/match/check.py matched/<file>.cpp  # compiles with VS2005 in the VM (~1-3 s), scores it,
                                                         # shows OUR asm vs ORIGINAL asm side by side ('*' = differs)
 
-STAY INSIDE THE REPO: never read, write, copy or move anything outside `/Users/serdalkocak/shadowrun-decomp` (no /tmp,
+STAY INSIDE THE REPO: never read, write, copy or move anything outside `<repo root>` (no /tmp,
 no home folder, no `cp` to other places). Write only your own files `matched/<address>_<name>.cpp` and your log file. For scratch copies and experiments use
 `matched/scratch/` (yours: prefix files with your batch name) - never /tmp.
 Do not touch other files, do not run git, do not edit tools.

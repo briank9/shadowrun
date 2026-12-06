@@ -4,21 +4,21 @@ Goal: for each class in your batch list, write a struct spec (field offsets, typ
 Layer 1 = correct LAYOUT (offsets, sizes, types). Names only where the evidence is clear; `field_XX` is fine otherwise.
 
 ## Inputs (all read-only)
-- Your batch list: `/Users/serdalkocak/shadowrun-decomp/tools/structs/layer1/wave_<D>/batch_<NNN>.list`.
+- Your batch list: `<repo root>/tools/structs/layer1/wave_<D>/batch_<NNN>.list`.
   Each `class` line gives the class, its method count and its direct bases. The indented `base` lines under it say,
   for each base, its offset inside the class and, when known, its SPEC size and the spec file it is in (read that
   file's lines for the base when you need its fields). A `HIDDEN ctor/dtor` line lists functions that really belong to
   the class but are filed under another name (often `std::bad_alloc::ctor_dtor`): read them, they are usually the best evidence.
-- Decompiled C: `/Users/serdalkocak/shadowrun-decomp/src/Shadowrun_exe_NNNN.c`. Function header lines look like
+- Decompiled C: `<repo root>/src/Shadowrun_exe_NNNN.c`. Function header lines look like
   `// 00529390  Adept::Entity::SetState`. Methods use `this` (or `in_ECX` in a few). With a byte-based `this`,
   `*(int *)(this + 0x1c)` is offset 0x1c. If `this`/`in_ECX` is declared `undefined4 *` or `int *`, `p[7]` and
   `*(T *)(p + 7)` are offset 7*4 = 0x1c.
 - Helper, run it FIRST for each class (lists every offset used, access sizes, examples):
-  `python3 -I /Users/serdalkocak/shadowrun-decomp/tools/field_usage.py /Users/serdalkocak/shadowrun-decomp/src '<Class::Path>'`
+  `python3 -I <repo root>/tools/field_usage.py <repo root>/src '<Class::Path>'`
   (several classes in one call is fine).
-- Function index: `/Users/serdalkocak/shadowrun-decomp/src/Shadowrun_exe_functions.tsv` (address, name, size, file).
+- Function index: `<repo root>/src/Shadowrun_exe_functions.tsv` (address, name, size, file).
   `grep -F '<Class::Path>::'` it to find the class's methods and which .c file holds each.
-- Finished example (copy the format exactly): `/Users/serdalkocak/shadowrun-decomp/tools/structs/adept_entity.tsv`.
+- Finished example (copy the format exactly): `<repo root>/tools/structs/adept_entity.tsv`.
 
 ## Method
 1. Run field_usage.py. Read the constructor / destructor (`ctor_dtor`, or the function that stores the vftable then
@@ -61,7 +61,7 @@ field_usage.py, which is fixed now). Ignore offsets that clearly come from a mis
 (say so in the comment). Use arrays for repeated blocks (e.g. `float[16]` for a 4x4 matrix).
 
 ## Output
-ONE file: `/Users/serdalkocak/shadowrun-decomp/tools/structs/layer1/wave_<D>/batch_<NNN>.tsv` (same name as your list,
+ONE file: `<repo root>/tools/structs/layer1/wave_<D>/batch_<NNN>.tsv` (same name as your list,
 .tsv instead of .list), in the adept_entity.tsv format: per class one `struct` line (class, size hex, base path or -,
 comment), then its `field` lines, then its `method` lines. Tab-separated. `#` comment lines allowed. Use the FULL class
 path in every line and the full base path from the list (base column = the direct base at offset 0x0; mention any other
