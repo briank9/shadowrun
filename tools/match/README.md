@@ -1,0 +1,21 @@
+# Matching harness (S2) - Mac side
+
+`pecoff.py`  pure-Python PE + COFF reader (no installs).
+`compare.py` scores one function from a compiled `.obj` against the original in `bin/Shadowrun.exe`.
+
+    python3 -I tools/match/compare.py <obj> --list                  # function symbols in the obj
+    python3 -I tools/match/compare.py <obj> <symbol> <addr|name> -v  # score, exit 0 = byte match
+    python3 -I tools/match/compare.py --exe-func <addr|name>        # original bytes + reloc mask
+
+Masking: obj REL32 sites (call/jmp targets) and obj DIR32 sites that are also in the exe's .reloc (absolute
+addresses) are ignored; everything else must be equal. Trailing int3/nop/multi-byte-nop padding is trimmed.
+
+Self-test 2026-12-05 (clang -target i386-pc-windows-msvc as a stand-in compiler, scratch C):
+  00408fb0 CXuiModule::ctor_dtor  (mov [ecx],vftable; ret)            -> 100.0%, exit 0
+  00408300 srPCRenderThread::ctor_dtor (mov [ecx],vftable; jmp base)  -> 100.0%, exit 0  (REL32 masked)
+  wrong body (*self = 0)                                              -> 42.9%, exit 1   (reloc-site mismatch caught)
+
+Not done yet (needs VS2005): run cl.exe in the Parallels VM from the Mac (shared folder + prlctl exec, or ssh),
+then S3 = flag search (RTM vs SP1, /O1 /O2 /Oy /Ob /GS /EHsc) on ~20 small functions. Note: with __thiscall MSVC
+names are like ?vf02@CSRResourceManager@@... - use --list to find them. MSVC pads with int3 between functions;
+compile with /Gy so each function gets its own COMDAT section.
