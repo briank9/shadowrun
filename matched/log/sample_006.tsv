@@ -1,0 +1,10 @@
+005e7690	90.0	73	10	/O2 /Gy (default)	thiscall, ret 4, returns this; loop calls Block::CopyHeaderFields(src+(b-this)) 16x; only diff: original does src-this sub before the counter mov ebp,0x10, ours after (every ordering tried gave 9.8-14.8)
+006186c0	100.0	14	2	/O2 /Gy (default)	thiscall ret 4 with byte flag; vtable call via local pointer (p=field_8; if(p) p->Release(1)), Mem_FreeOrRelease(this,g_heap) stdcall; testing field_8 directly gave 24.4 (wrong load order)
+005e7f60	100.0	28	1	/O2 /Gy (default)	thiscall, returns 900; reader vtable slot 6 (+0x18) call with &this+0x380 and 4; 16 tile loads stride 0x38 (Tile::Load); MATCH first try
+005e7f20	100.0	9	1	/O2 /Gy (default)	same shape as Map_LoadSerializedTiles but void and vtable slot 7 (+0x1c) WriteBytes; MATCH first try
+0058dde0	6.1	41	5	/O2 /Gy (default)	cdecl 3 ptr args; the copy and the src-dst delta match in shape but the register assignment differs (orig src=ecx, dst=eax, end=esi, delta=edx computed inside the if); 1.6 to 15.2 for other forms
+00b88efa	65.2	37	4	/O1 /Oy- /Gy /GS-	stdcall ret 0xc, frame 0x2c and the two calls match; first callee also needs eax=&local (implicit, not expressible), so 3 bytes short
+00b88173	100.0	7	1	/O1 /Oy- /Gy	stdcall float wrapper over cdecl modf(double, double*); MATCH first try with /O1 /Oy- (frame push ecx for the 8-byte local)
+00b9fd95	100.0	7	1	/O1 /Gy	stdcall ret 4 wrapper: cdecl _wcslwr then while loop replacing backslash with slash; MATCH first try
+00b36040	100.0	13	2	/O2 /Gy	thiscall no args; returning this keeps this in eax (zero in ecx) like the original; void version was 15.2
+006741e0	100.0	18	2	/O2 /Gy /EHsc /arch:SSE2 (new default)	thiscall ret 4; two dllimport calls (RegFlushKey, RegCloseKey) returning long; goto-to-store shape matches; MATCH first try

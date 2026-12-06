@@ -1,0 +1,3 @@
+00830e30	35.2	156	9	/O2 /Gy /EHsc /GS- (+ aligned 48-byte locals for the ebp frame)	ebp frame and call order match; frame size 0xc4 vs 0xb4 unresolved; block A (handle-table 8-byte copy) is the known non-matchable pattern
+0051c8d0	16.1	56	3	/O2 /Gy /EHsc (default, /GS on)	virtual dtor with member dtor calls; prologue push ecx vs sub esp,0xc; handle-table loops non-matchable; literal vtable 0xf2161c not reproduced; time approximate
+008e2730	20.1	60	3	/O2 /Gy /EHsc (default)	thiscall(char) with handle lookup and SyncGuard; original has EH frame before early return; try-wrap gave 15.3, reverted; handle-table copy pattern again

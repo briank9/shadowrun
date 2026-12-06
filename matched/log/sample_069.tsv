@@ -1,0 +1,1 @@
+00b07330	7.7	171	13	/O2 /Gy /EHsc (no /arch, x87 code); out arrays __declspec(align(16)) float[12]	Geom_ClipSegmentWithPlanes: Math_ClosestPointsSegments is __cdecl (caller pops), Geom_RaySegmentTest stdcall; frame and local slot order not matched yet

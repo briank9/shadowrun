@@ -7,3 +7,5 @@ ghidra/
 .DS_Store
 logs/
 ghidra.bak-*/
+# agent scratch files
+matched/scratch/

@@ -1,0 +1,2 @@
+009509a0	9.6	63	4	/O2 /Gy /EHsc /arch:SSE2 (default)	partial: frame and EH present, loop shape only; order and calls not matched; 2 compiles failed on C++ errors
+00710580	7.0	unmeasured	1	/O2 /Gy /EHsc /arch:SSE2 (default)	partial: EH frame and first string/wait calls only; I did not start a separate timer for this function, so no seconds value

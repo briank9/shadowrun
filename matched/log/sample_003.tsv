@@ -1,0 +1,15 @@
+00670af0	100.0	10	1	/O2 /Gy	this-call, virtual slot0 release if flag clear
+006789d0	100.0	16	1	/O2 /Gy	thiscall wrapper, stdcall fn ptr from vtable slot 0x8c with obj pushed as arg
+00ba4875	27.3	47	9	/O2 /Gy (best; /O1 /Gy 19.4, /Oy- and /GS- no gain)	stdcall 3 args, ret 0xc; original loads p into ecx before test, not matched
+00b80073	100.0	3	1	/O2 /Gy	thiscall; pushes this to two stdcall helpers, returns this
+00579700	100.0	3	1	/O2 /Gy	thiscall, frees field +0x18 via stdcall helper with global arg
+0067c180	100.0	3	1	/O2 /Gy	thiscall; calls global obj vslot 0x30 then tail-jumps to the member
+007a60b0	100.0	4	1	/O2 /Gy	thiscall; two virtual calls (slots 7 and 8) with the same arg
+005daab0	100.0	4	1	/O2 /Gy	thiscall reads id, global mgr->sub vtable word, tail-jumps to __fastcall helper with computed value
+0051d650	100.0	6	2	/O2 /Gy	thiscall range check 3<=x<7 (signed), returns 0/1
+005d8b00	100.0	4	1	/O2 /Gy	thiscall on the param-less object; virtual slot 7 on the arg object with (this, 2)
+00536400	100.0	6	2	/O2 /Gy	thiscall; helper on this+0x14 (thiscall, 1 arg), then virtual slot 7 on the arg object
+0057f6e0	100.0	3	1	/O2 /Gy	thiscall on ushort index, 16-byte stride table at +0x264, stores dword to out ptr
+00475a50	100.0	4	1	/O2 /Gy	thiscall; imported InitializeCriticalSection(this), zeroes 4 dwords at +0x20, returns this
+006a5a50	100.0	34	6	/O2 /Gy	bit 8 of dword at +0x28 read as byte (unsigned char cast needed); tail-thiscall to helper at this+0x16c
+00b9e09e	100.0	12	3	/O1 /Gy (/O2 /Gy gave 62.1)	stdcall 1 arg, sets +8 flag, stdcall helper with **(+0x10) and 0

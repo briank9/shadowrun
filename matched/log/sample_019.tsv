@@ -1,0 +1,4 @@
+00868ac0	20.2	86	4	/O2 /Gy /EHsc /arch:SSE2	sr::Gust::vf1F: handle-table 8-byte entry copied to stack (known link-time codegen pattern), not matchable
+004b3f60	100.0	19	1	/O2 /Gy /EHsc /arch:SSE2	Anim::DampenedAnimHolder::vf10: first try, double 1.0 minus float matched
+00579040	9.0	48	6	/O2 /Gy /EHsc /arch:SSE2	Sort_InsertionRecords16: outer/inner loop structure right, original copies 8-byte halves with movq xmm, every struct/int64/double variant gave dword moves; stopped
+004e6750	25.8	123	6	/O2 /Gy	Vec_Resize8Byte: structure and copy loop right; register allocation (obj edi, n ebx, n copy ebp) and mul+seto byte-count form still differ

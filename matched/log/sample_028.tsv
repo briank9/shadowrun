@@ -1,0 +1,3 @@
+00b8275b	60.9	113	6	/O1 /Gy	stack-arg __stdcall; handle copy and table pointer in wrong registers (ours esi/edi swapped vs original), loop index not kept in ecx across Table_GetByteSlot call (link-time codegen?)
+00771570	100.0	47	2	default (/O2 /Gy /EHsc /arch:SSE2)	MATCH; float-compare branches must put the else-branch first (fall-through = x>sq), compares done in double
+00bd0b10	18.2	125	16	/O1 /Gy (also tried /Oy, /Oy-, /GS-, /EHsc)	cdecl 11 stack args; original has no ebp frame but every variant got push ebp; throw path approximated with explicit ctor+_CxxThrowException

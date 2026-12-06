@@ -1,0 +1,10 @@
+00671b50	100.0	19	2	/O2 /Gy /arch:SSE2	MATCH; ctor, double 0.0 stores need /arch:SSE2 (default /O2 gives fldz); vptr shown as 0 but masked
+00873820	100.0	10	2	/O2 /Gy (default)	MATCH; if (p!=0){..}else{..} puts the null branch last like the asm
+00b48ad0	69.2	39	3	/O2 /Gy /EHsc	PARTIAL; scalar deleting dtor: member dtor call at +0xc ok, flag test/operator delete ok; vptr store order differs (orig stores vptr after member call); base-class layouts add EH frame
+00401d20	96.0	20	4	/O2 /Gy	NEAR: CRT vector_constructor_iterator; only diffs: sub/add -1 encoding and a lea esp,[esp] alignment pad before the loop (not reproduced)
+00743940	100.0	6	1	/O2 /Gy (default)	MATCH first try; thiscall int(param) with early returns for >=0x10 and >=0xc
+004af620	100.0	15	2	/O2 /Gy (default)	MATCH; virtual slot 25 (0x64) via tail jmp, float return via fldz; struct built with 25 dummy virtuals; local pointers needed
+00513b00	100.0	10	1	/O2 /Gy (default)	MATCH first try; tail-call jmp to virtual slot 5 on global with this stored over the stack arg
+00b77908	64.6	33	5	/O1 /Oy- /Gy	PARTIAL; stdcall 3 args with ebp frame (/Oy-) in the 0xb7 lib; HRESULT early-return ok; reload of param_2 after the flag OR and the success-path jump layout not matched
+004bba90	100.0	12	2	/O2 /Gy (default)	MATCH; thiscall no args, two conditional Mem_FreeOrRelease(stdcall) calls; struct pad fixed to 0x20/0x24
+00b85d70	100.0	11	1	/O1 /Oy- /Gy	MATCH first try; stdcall 5 args with ebp frame (/O1 /Oy-); bytes packed by shifts, no arg order trick needed

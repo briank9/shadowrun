@@ -1,0 +1,2 @@
+004d4450	20.5	248	8	/O2 /Gy /EHsc /arch:SSE2 (default)	SEH frame + cookie match via function-local static slots; manual guard ("test/or [flag]") and register allocation differ
+00bc94a0	8.4	48	8	/O2 /Gy /EHsc /arch:SSE2 (default); /O1 /Gy and /O1 /Oy- /Gy scored 5.9	x87 float ops for ModFloat path; compare-with-float-constant and double fabs ordering differ; fabs intrinsic not used (C4164)

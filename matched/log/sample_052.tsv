@@ -1,0 +1,1 @@
+0054d740	14.0	170	13	default (/O2 /Gy /EHsc /arch:SSE2)	not matched: copy path (if cond goto) placed inline, original puts it out of line at end (near jne); body dot products in same order but scheduling/register use differs (M2/M3 preload); 1667 vs 1663 bytes

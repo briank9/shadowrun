@@ -1,0 +1,2 @@
+00ba3010	100.0	32	3	/O1 /Gy	thiscall member calling stdcall Geom_SegmentsIntersect; one return expression with || matched
+00b9cf0b	100.0	45	2	/O1 /Gy	thiscall member; ret int; statement order (clamp before n=0/local=0) decides regs

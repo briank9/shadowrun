@@ -1,0 +1,11 @@
+// STATUS: MATCH
+// CSRPauseMenu::vf17: __thiscall, returns 0 in al (xor al, al; ret).
+// FLAGS: /O2 /Gy
+struct CSRPauseMenu {
+  bool vf17();
+};
+
+// FUNCTION: 00410130
+bool CSRPauseMenu::vf17() {
+  return false;
+}

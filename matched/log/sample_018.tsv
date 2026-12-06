@@ -1,0 +1,4 @@
+005451f0	100.0	20	2	/O2 /Gy /arch:SSE	identity singleton: /arch:SSE needed for movss/xorps (default /O2 used x87); time approximate
+005bff40	25.9	72	8	/O2 /Gy /arch:SSE2	vf7D: SSE2 needed (cvtps2pd); register/load order still differs
+00752550	84.8	27	5	/O2 /Gy (default)	vf8F: bool return matches mov al,1/xor al,al; list ptr register differs
+0090b940	82.7	31	2	/O2 /Gy /EHsc	HUDHit dtor: EH frame + /GS cookie + member dtors match; state byte writes differ

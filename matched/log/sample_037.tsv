@@ -1,0 +1,2 @@
+005b04c0	8.4	74	3	/O2 /Gy /EHsc	std::bad_alloc ctor_dtor (Owner::ctor_dtor): handle-table lookup is the known non-matchable pattern; frame and EH throw block still differ
+00abe7b0	3.4	28	1	/O2 /Gy /EHsc /arch:SSE2	CustomCachingShapePhantom::vf0C: first guess only; ebp frame + 16-byte align, x87 clamp chain and vtable call order not reproduced

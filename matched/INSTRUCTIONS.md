@@ -9,8 +9,21 @@ as the function in the game's Shadowrun.exe. Work from the repo root `/Users/ser
     python3 -I tools/match/check.py matched/<file>.cpp  # compiles with VS2005 in the VM (~1-3 s), scores it,
                                                         # shows OUR asm vs ORIGINAL asm side by side ('*' = differs)
 
-Do not use /tmp or any other folder: write only your own files `matched/<address>_<name>.cpp` and your log file.
+STAY INSIDE THE REPO: never read, write, copy or move anything outside `/Users/serdalkocak/shadowrun-decomp` (no /tmp,
+no home folder, no `cp` to other places). Write only your own files `matched/<address>_<name>.cpp` and your log file. For scratch copies and experiments use
+`matched/scratch/` (yours: prefix files with your batch name) - never /tmp.
 Do not touch other files, do not run git, do not edit tools.
+
+## TIMED SAMPLE RULES (batches named sample_NN)
+
+- Time EACH function separately: `date +%s` right before you start it and right after its log line. Never share one
+  timer between functions; the seconds column is what we are measuring.
+- Compile budget: up to 15 compiles for functions under 128 bytes, 20 under 1024 bytes, 25 above. Stop earlier if you
+  are clearly stuck (same score 4 times in a row). A partial version with a good score is a fine result.
+- Big functions (over ~300 bytes): run `check.py <file> --lines 60` so you see only the area around the first
+  difference (`--from-row R --lines 60` to page further). Get the structure (calls, branches, loops) right first,
+  then fix details from top to bottom.
+- Final reply: ONLY the log lines, nothing else.
 
 ## Workflow per function
 
@@ -40,16 +53,18 @@ Do not touch other files, do not run git, do not edit tools.
   pointer vs int) and expression shape. Try: reorder statements, use a local variable or not, `if` vs `?:`,
   `for` vs `while`, unsigned vs signed, `!= 0` vs `> 0`, early return vs single return, inline helper vs direct code.
 - `and dword ptr [x], 0` vs `mov dword ptr [x], 0` means size optimisation (/O1) vs speed (/O2).
-- Floating point uses x87 (`fld`/`fstp`), no SSE.
+- Floating point: the game uses SSE2 (`movss`, `xmm0`, `cvttss2si`, `comiss`); x87 `fld` mostly only for float return
+  values. That is why the default flags contain `/arch:SSE2`.
 - If the code clearly is not normal compiled C++ (hand-written asm, a different compiler's style, odd unaligned
   addresses with strange prologues), say so in the note and move on after a few tries.
 
 ## Learned so far (flag search 2026-12-06, 20 functions)
 
-- Default `/O2 /Gy` matched most game code. Add `/EHsc` (`// FLAGS: /O2 /Gy /EHsc`) for constructors/destructors and
-  anything with an exception frame (`push -1; push <handler>; mov eax, fs:[0]`); the class needs a VIRTUAL destructor
+- The default flags matched most game code; /EHsc is in them, needed for constructors/destructors and anything with an exception frame (`push -1; push <handler>; mov eax, fs:[0]`); the class needs a VIRTUAL destructor
   for the vptr write + frame to appear.
-- Code at 0x00b7xxxx-0x00bbxxxx (odd, unaligned addresses) is a different library built with `/O1` (rep stosd, `dec`
+- 5-byte `jmp` thunks are made by the linker: write nothing, log `0.0 ... linker thunk`.
+- Vtable stores (`mov [ecx], offset vftable`): use an extern symbol for the vtable, a literal address is not masked.
+- Code at 0x00b4xxxx-0x00bexxxx (odd, unaligned addresses) is a different library built with `/O1` (rep stosd, `dec`
   instead of `sub 1`, `and [x],0`); some of it needs `/O1 /Oy-` (push ebp frame). Functions there that take inputs in
   eax/ebx/esi/edi are NOT matchable yet: note it and move on.
 - Calls through `call dword ptr [IAT]` (imports, also the CRT's operator new from MSVCR80.dll): declare the callee
@@ -65,7 +80,9 @@ Do not touch other files, do not run git, do not edit tools.
 
 ## Flags
 
-Default flags are `/O2 /Gy` (+ `/c /nologo`). The project's real flags are not known yet. If a function cannot match
+Default flags are now `/O2 /Gy /EHsc /arch:SSE2` (+ `/c /nologo`) = the game code's flags (all 54 earlier /O2 matches
+still match with them). The library at 0x00b4xxxx-0x00bexxxx (odd addresses) wants `// FLAGS: /O1 /Gy` (sometimes
+`/O1 /Oy- /Gy`, and `/GS-` when there is a local array/struct). If a function cannot match
 with the default, you may try a file line `// FLAGS: ...` with other options, e.g. `/O1 /Gy`, `/O2 /Oy- /Gy`,
 `/O2 /GS- /Gy`, `/O2 /EHsc /Gy`, `/O2 /Ob1 /Gy`, `/O2 /GR- /Gy`. Write in the log which flags matched (or which you
 tried). This is very valuable information.

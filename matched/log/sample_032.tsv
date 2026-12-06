@@ -1,0 +1,2 @@
+00befff0	23.9	?	9	/O2 /Gy (tried /O1 /Oy- /Gy: 4.4 with final code)	x87 math ok in shape; original has and esp,-16 frame (needed __declspec(align(16)) local to reproduce); register/operand order of the cross products and the 1/sum tail differ; timer not separated from 0056c9e0
+0056c9e0	20.1	?	5	/O2 /Gy	copy of 0x4f dwords fld/fstp matches shape; handle-table part is the known LTCG pattern (xor ebx,ebx/xor ebp,ebp/cmp), prologue and return-this differ; timer not separated from 00befff0

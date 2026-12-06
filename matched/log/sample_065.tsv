@@ -1,0 +1,1 @@
+00957840	10.0	229	7	default (/O2 /Gy /EHsc /arch:SSE2)	sr::srThreat::vf03 1366 bytes: entry handle-table lookup uses the LTCG xor edx,edx/cmp edx,esi pattern (not matchable yet); this lands in ebx not edi; rest is mostly register order and x87 float10 compares

@@ -1,0 +1,4 @@
+00561990	46.6	110	8	/O2 /Gy /EHsc (file line)	partial: body and loop match shape, but original keeps the guard's lock pointer in edi with no stored guard object; ours stores it on the stack for the EH frame, and the param/iterator register layout differs. Frame and branch order checked
+004bd560	100.0	36	3	/O2 /Gy /EHsc (file line)	MATCH; switch with a separate CAS + sete per case (a shared tail gave 48.8%), case 2 calls the sub-object at this+0x24
+004b2350	27.6	58	1	/O2 /Gy /EHsc (file line)	partial, shared timer with 0088cf00 (not split): Ghidra name wrong (static init building Anim::AnimTransitionData); frame size and the second WString temp layout differ
+0088cf00	9.5	0	1	/O2 /Gy /EHsc /arch:SSE2 (file line)	NOT matchable yet: handle-table entry compare uses the xor edx,edx / xor edi,edi / cmp pattern (LTCG), per INSTRUCTIONS.md; stopped (seconds are in the shared timer with 004b2350)

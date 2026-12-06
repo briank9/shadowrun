@@ -1,0 +1,2 @@
+00682830	5.9	47	3	/O2 /Gy /EHsc /arch:SSE2	partial: call/ret skeleton and static-init checks only; EH frame + cookie + RTTI/else branch with 6 transaction blocks missing (seconds is a lower bound, end time not sampled)
+00686de0	0.0	42	1	/O2 /Gy /EHsc /arch:SSE2	not matched: empty stub only, 727 bytes with big stack frame, list-node loops, cookie; not drafted (seconds approximate, start/end not separately timed)

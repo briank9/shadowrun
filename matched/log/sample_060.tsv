@@ -1,0 +1,1 @@
+008b3970	26.8	334	12	/O2 /Gy /EHsc /arch:SSE2 (default)	sr::CameraPath::vf01 (1056 bytes): frame 0x6634 + EH/cookie prologue match; lookup/err stack slots and param register choice differ; vector rebuild logic drafted, not byte-matched

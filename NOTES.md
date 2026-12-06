@@ -241,3 +241,17 @@ Recommended: separate STANDARD Windows account `decomp` for agents + SSH (contai
   NEXT: LTCG link harness = compile /GL, ml.exe stubs for unresolved externals (non-GL so not inlined), link /DLL /LTCG
   /NOENTRY /NODEFAULTLIB /INCLUDE:<target syms> /MAP, extract the function from the DLL via the map, mask DLL .reloc
   + rel32 call/jmp targets. Then the timed sample matched/batches/sample.tsv (270 = 30 per size bucket, 9 buckets).
+- 2026-12-06 TIMED SAMPLE (Haiku, 69 of 105 batches run; user stopped the rest after 512+ byte functions all failed).
+  Verified with VS2005 (progress.py --all): 103 functions match in total (0.39% of 26,305; 5,927 bytes). Sample by bucket
+  (tried/match): 0-16 26/26, 16-32 29/23, 32-64 30/22, 64-128 28/10, 128-256 30/9, 256-512 30/3, 512-1024 29/0,
+  1024-2048 24/0, 2048+ not run. tools/match/sample_report.py -> matched/batches/sample_report.txt: first pass with Haiku
+  would match ~7,900 of 18,287 unique functions (43% by count, almost all small), ~220 agent-hours = ~15 h wall at 15
+  parallel. Median seconds per function: 4 / 7 / 14 / 44 / 48 / 80 / 70 / 184.
+  Default flags now /O2 /Gy /EHsc /arch:SSE2 (game uses SSE2 floats: 67k movss vs 12k fld). Some float code is still
+  x87 (Havok-like math at 0xa5-0xbe, needs no /arch). 0xb4-0xbe region = /O1 lib (some prologues `lea ebp,[esp-N]` look
+  like VS2003). 629 5-byte linker jmp thunks removed from scope. Agents get matched/scratch/ (gitignored); rule: never
+  outside the repo (two early agents used /tmp, cleaned up).
+  WHY BIG FUNCTIONS FAIL: (1) LTCG handle-table inlining in most large game functions, (2) EH frames/state numbers need
+  the right local objects with dtors, stack frame size/alignment (__declspec(align(16)) gives and esp,-16), (3) Haiku
+  gives up / writes stubs on 1-2 KB functions. NEXT: LTCG link harness; Opus pilot on ~10 big functions to measure;
+  permuter-style brute force on the PC for 90-99% near-misses.

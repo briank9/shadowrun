@@ -1,0 +1,1 @@
+00b064b0	9.5	118	7	/O2 /Gy /EHsc (tried /O1 /Oy-, /O2 /Oy-; /Oy- gives push ebp but no and esp; 16-byte aligned local gives and esp)	partial: 1906-byte x87 switch fn, prologue+jump-table shape roughly right, no case matches yet

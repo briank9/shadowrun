@@ -1,0 +1,1 @@
+00562230	7.9	202	17	/O2 /Gy /EHsc /arch:SSE2 (default)	Prologue, EH frame, GS cookie and 0x64 frame match (Guard local with 23 unsigned + 1 byte); body: register roles this/stream/ctx swapped, Table_FindIndexBinary returns via ecx buffer (not modelled), element lookup tree and exception throw paths only approximated

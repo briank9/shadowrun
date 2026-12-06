@@ -1,0 +1,2 @@
+00b40f60	6.7	60	4	/O2 /Gy /EHsc (no /arch:SSE2)	x87 function: SSE2 flags give 0.9%; stack temporaries and float stores after the dot product differ; file holds 6.3% version; seconds are an estimate (both functions timed from one shell start, total 101 s)
+00817c50	5.7	41	3	/O2 /Gy /EHsc /arch:SSE2	struct offsets, vtable slots 0xe4 and 0x258, and the calls match; frame (sub esp,0xc locals) and float compares done in double (cvtss2sd+ucomisd) differ; seconds estimate

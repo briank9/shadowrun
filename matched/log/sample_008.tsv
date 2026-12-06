@@ -1,0 +1,6 @@
+00ba2151	17.8	51	4	/O2 /Gy (default)	thiscall method; constants 0xff and 1 and param not kept in regs (orig uses ebx/edi/ebp across calls), stuck
+0063a1a0	42.7	73	8	/O2 /Gy (default)	thiscall, 2 stdcall args; sentinel=this+0x7c in reg; name-compare branch and register choice still differ (orig: out=esi, sentinel=ebx, name=edi)
+005d49f0	100.0	7	1	/O2 /Gy (default)	MATCH first try; thiscall bool, bad_alloc-style stdcall alloc, length_error cdecl no args
+00485b10	15.3	56	8	/O1 /Gy /EHsc (best); /O2 /Gy /EHsc, /O2 /Oy- tried	vtable ctor with try/catch EH frame; original keeps this on stack and has no ebp frame; ctor symbol pinned by name
+004be080	100.0	16	1	/O2 /Gy (default)	MATCH first try; thiscall with 4 stdcall args (ret 0x10, 4th unused), member at +0x24 call, dllimport WaitForSingleObject
+00410da0	43.6	8	1	/O2 /Gy /EHsc	throw std::length_error(literal) with <stdexcept>; original string ctor is an IAT (dllimport) call and logic_error ctor is a direct call; ours inlines them

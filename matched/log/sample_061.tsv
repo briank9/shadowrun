@@ -1,0 +1,1 @@
+00865100	11.6	192	7	/O2 /Gy /EHsc /arch:SSE2	Handle-table copies (LTCG xor/cmp artifact, known unmatchable) and float math done in double (cvtss2sd/subsd/cvtsd2ss) not matched; frame align(16) Quat/Mat33 matches prologue; calls/vcall slot 0x94 in place

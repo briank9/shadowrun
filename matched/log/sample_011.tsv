@@ -1,0 +1,6 @@
+00611c90	-	5	0	-	not attempted: handle-table entry pattern (xor esi/edi + cmp) is the known link-time codegen case
+0049d030	90.0	78	7	/O2 /Gy	thiscall member; this and cs pointer swapped between edi/esi (ebx-free only with inner.refcount in increment)
+00551710	77.8	42	6	/O2 /Gy	thiscall member; zero kept in edx instead of eax, fallback tail order differs
+00ab7820	100.0	18	3	/O2 /Gy	thiscall member, cdecl grow helper; RefObj needs 4-byte pad before the short fields
+006511a0	28.8	61	2	/O2 /Gy	thiscall, ret 8 (2 args); vtable-slot allocator call; orig pushes global then overwrites its slot with 0x49 and keeps ebx free
+00bebcd0	25.9	42	6	/O2 /Gy	cdecl 4 args; right size (85) but register order and the float temp spill differ; /O1 not tried

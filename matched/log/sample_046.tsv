@@ -1,0 +1,1 @@
+009868a0	1.2	71	3	/O2 /Gy /EHsc /arch:SSE2 (default)	partial: SEH+cookie prologue and early-out branches; 1924-byte string-building body not reconstructed (frame 0x1314, ~60 std::string temps, many IAT calls); stopped as stuck

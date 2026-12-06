@@ -1,0 +1,4 @@
+007e5210	37.2	114	8	/O2 /Gy /EHsc	bad_alloc inline throw + RefStr temp; frame 0xc vs original 0x18, temp layout and EH state differ; ptr-to-code/data args are relocs
+00b4a5e0	7.3	11	1	/O2 /Gy	not matchable in C++: length in eax and object in edi (no C convention); 0x00b4 region
+00771060	21.9	51	6	/O2 /Gy /EHsc	throw via local std::exception gives EH frame; missing sub esp,0x10 (throw object layout) and ThrowInfo is exception not bad_alloc
+00460370	15.6	29	4	/O2 /Gy /EHsc	count*0x28 alloc + overflow check; original tests count>0 with alloc block first, throws laid out out-of-line; not matched

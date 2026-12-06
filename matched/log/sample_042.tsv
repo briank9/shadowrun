@@ -1,0 +1,2 @@
+007d2500	28.4	149	6	/O2 /Gy /EHsc /arch:SSE2	thiscall members with stdcall float helpers; frame size and first two Ai_PickNearbyTarget calls match; stack layout of local arrays / x87 mixing after the LerpWithFactor call differ; stuck (4x 28.4)
+00756c20	3.4	33	5	/O2 /Gy /EHsc /arch:SSE2	SEH prologue and security cookie match; frame size 0xb0 and the ~30 callees/virtual slots not reconstructed; stopped (partial)

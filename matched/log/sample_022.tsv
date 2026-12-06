@@ -1,0 +1,3 @@
+008bcc00	19.0	161	10	/O2 /Gy /EHsc /arch:SSE2	ctor shape: base ctor, vptr, EH frame OK; field order/float CSE, vector temp loop (0x8bca40 with stack temp), and the missing ecx-calls differ
+007c60f0	9.4	66	8	/O2 /Gy /EHsc /arch:SSE2	virtual-call sequence and handle-table lookups are right; register use and the cmov/branch shape of the handle checks differ; the stack-temp tail (Tree_IsAncestorOf, HandleTable_Resolve) is only approximated
+00a62150	5.2	31	4	/O2 /Oy- /Gy /EHsc	float stores in the original use x87 (fld/fst) and the frame is ebp-based with and esp,-0x10 (16-byte aligned locals); loop with 3 Havok dup calls per sub-shape not reproduced; /O2 default SSE2 gave 4.0 with the same size

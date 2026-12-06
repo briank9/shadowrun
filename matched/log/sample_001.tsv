@@ -1,0 +1,15 @@
+006a4de0	100.0	5	1	/O2 /Gy (default)	MATCH first try; stdcall 2 args (ret 0x8), empty body
+0085b5a0	100.0	5	1	/O2 /Gy (default)	MATCH first try; thiscall returns *this (mov eax,[ecx])
+006586e0	100.0	6	1	/O2 /Gy (default)	MATCH first try; count at +0x30 decremented, then LeaveCriticalSection(this) via dllimport
+00634c70	100.0	3	1	/O2 /Gy (default)	MATCH first try; byte store at +0x20D
+00410130	100.0	4	1	/O2 /Gy (default)	MATCH first try; bool vf17 return false (xor al,al)
+00877160	100.0	4	1	/O2 /Gy (default)	MATCH first try; one unused stack arg (ret 0x4), byte store at +0x13E
+0040152d	0.0	1	0	n/a	NOT MATCHED: 5-byte jmp to 0x4021d0 (incremental-link thunk); not producible from one C++ function, skipped
+0052bdd0	100.0	1	1	/O2 /Gy (default)	MATCH first try; bool vf30 return false
+006b8c00	100.0	1	1	/O2 /Gy (default)	MATCH first try; empty member with 3 stack args (ret 0xc)
+005b7dc0	0.0	1	0	n/a	NOT MATCHED: 5-byte jmp to 0x50afe0 (incremental-link thunk); skipped
+004012e9	0.0	1	0	n/a	NOT MATCHED: 5-byte jmp to 0x408130 (incremental-link thunk); skipped
+00550bf0	100.0	1	1	/O2 /Gy (default)	MATCH first try; empty member with 3 stack args (ret 0xc)
+00bb2f92	100.0	3	1	/O1 /Gy	MATCH with /O1 /Gy (not default /O2): stdcall 1 unused arg, xor eax,eax; ret 4; 00bb library is /O1
+00401488	0.0	1	0	n/a	NOT MATCHED: 5-byte jmp to 0x408320 (incremental-link thunk); skipped
+0068cdb0	100.0	1	1	/O2 /Gy (default)	MATCH first try; thiscall one stack arg stored at +0x1340

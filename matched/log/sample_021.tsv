@@ -1,0 +1,3 @@
+0064cba0	28.1	162	14	default (/O2 /Gy /EHsc /arch:SSE2)	EH frame + cookie reproduced only with a local Guard object with a non-empty dtor (dtor body adds code); state stores and locals still differ; handler address is a shared 0xe438ec in original, ours is per-function __ehhandler
+00565850	12.9	90	11	default (/O2 /Gy /EHsc /arch:SSE2)	body stores right; original prologue has push ebp / and esp,-16 (align(16) frame) not reproduced; zero/one loaded from const globals, register reuse differs
+008037a0	17.6	37	1	default (/O2 /Gy /EHsc /arch:SSE2)	handle-table lookups hit the known link-time (/GL) pattern (cmov/xor edx,edx); the tail (vf210 args, Action_TryExecute-like calls, dtor 0x599460) not fully modelled; only a partial draft

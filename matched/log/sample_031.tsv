@@ -1,0 +1,2 @@
+00be0c60	5.1	56	12	/O1 /Oy- /Gy (tried /O2 /Gy, /O1 /Gy, /O2 /Oy- /Gy, /GS-, aligned local for and esp,-0x10)	Not matched: original uses push ebp frame with and esp,-0x10 and 0x44 spill area; ours 615 vs 826 bytes
+00515360	0.0	5	0	-	Not attempted: handle-table entry copies with xor/cmp is the known LTCG inlining pattern (not matchable yet)

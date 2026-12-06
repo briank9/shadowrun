@@ -1,0 +1,1 @@
+005970e0	6.5	88	6	/O2 /Gy /EHsc /arch:SSE2 (default)	std::bad_alloc::ctor_dtor = 1920-byte serialized Load(Archive*); partial: count read, first loop, tail alloc; frame size, register allocation and per-slot array rebuild differ

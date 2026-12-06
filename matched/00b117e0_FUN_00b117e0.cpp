@@ -1,0 +1,9 @@
+// STATUS: 0.0% not matchable with this harness: the function takes its inputs in ecx, edx, esi and edi
+// (plus stack args), so a plain C++ signature cannot reproduce the register inputs. Nothing was compiled
+// beyond this note.
+// FLAGS: /O2 /Gy /EHsc
+
+// FUNCTION: 00b117e0
+float __cdecl FUN_00b117e0(int p1, float* p2, float p3) {
+  return 0.0f;
+}

@@ -1,0 +1,5 @@
+--target=i386-pc-windows-msvc
+-fms-extensions
+-fms-compatibility
+-Wno-int-to-pointer-cast
+-Wno-int-to-void-pointer-cast

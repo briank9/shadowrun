@@ -1,0 +1,2 @@
+00bc1790	18.0	135	4	/O2 /Gy /EHsc (default)	RB-tree erase body guessed from Ghidra; stack frame 0x34 vs original 0x48, throw block and successor-swap path (0x189b) still differ
+00b117e0	0.0	0	1	/O2 /Gy /EHsc (default)	not matchable yet: inputs in ecx/edx/esi/edi; stub only, no real attempt (timer not separately taken)

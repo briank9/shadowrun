@@ -1,0 +1,4 @@
+008b3370	41.8	155	15	/O2 /Gy /arch:SSE2	this kept in esi (orig edi, push edi first); fmod via CRT call with double args; fld-based x87 fmod (#pragma intrinsic) gave worse; bool join pattern not reproduced
+00875320	15.3	63	3	/O2 /Gy /arch:SSE2	handle-table lookup is the known LTCG pattern (mov [esp+8],ecx / xor edx,edx / cmp edx,edi), not matchable; stopped
+004de0e0	7.7	79	5	/O2 /Gy /arch:SSE2	list walk shape matches; global kept in ecx (orig eax, reloaded via edx); loop-top lea nop present in ours not in orig; /O1 worse (4.5)
+0082e350	100.0	31	3	/O2 /Gy /arch:SSE2 (default)	MATCH; base call + 1 cdecl helper pair + virtual slot 7 writes; the branch is "if (field_c <= 0)" (cmp 0 / jg), not "< 1"

@@ -1,0 +1,4 @@
+006b7390	18.2	66	1	/O2 /Gy	known LTCG handle-table copy + xor/cmp pattern (not matchable); calls and branch chain shape otherwise follow source
+0052eda0	6.5	28	1	/O2 /Gy /EHsc	SEH frame + /GS cookie missing (needs a local with unwind/array); handle-table copy + xor edx/cmp is the known LTCG pattern
+00501420	23.3	64	6	/O2 /Gy	grow path: seto/mul byte-count and the 2 spilled locals not reproduced; best with count loaded late
+00ba65b2	100.0	48	2	/O1 /Gy	MATCH: Color_PackRgbFromStream is __stdcall; the d8 compare is taken before the three stores (bool zero = field_d8 == 0)

@@ -1,0 +1,2 @@
+0054d410	10.7	134	12	/O2 /Oy- /Gy /EHsc /arch:SSE2	frame and call sequence match; x87 long double vs double mix around Math_Sqrt compare and spilled s value differs; alignment (and esp,-16) not reproduced
+00662ff0	16.0	83	6	/O2 /Gy /EHsc /arch:SSE2 (default)	new-slot branch and string compare loop differ in order; original EH frame (object with dtor, state writes around CopyLowerAssign) not reproduced; try/catch gives wrong frame

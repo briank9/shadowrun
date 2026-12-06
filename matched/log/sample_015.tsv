@@ -1,0 +1,4 @@
+00a7d2c0	100.0	31	2	/O2 /Gy	one shared 18-byte table local (4 fn ptrs + 2 flag bytes) reused for both AddCollectorEntries calls
+008e8270	26.2	148	12	/O2 /Gy /EHsc (/GS- gave no cookie, /Oy- gave wrong frame, /GS default needed)	EH frame via destructor and align(16) on collector gives ebp+and esp prologue; original has cookie xor but no check call; bool result codegen (neg/sbb/setne) and esi use not matched
+008c92b0	100.0	24	1	/O2 /Gy	thiscall with 2 stack args; per-field IncrementIfFlagged / owner+0x154 RemoveListener / DecrementRefAndRelease, then base call
+0078ba90	90.2	48	5	/O2 /Gy /arch:SSE2	SSE2 float math (cvtps2pd, double 0.5); remaining diff: cvtpd2ps rounding of width scheduled before the +0x480 store, original delays it

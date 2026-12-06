@@ -1,0 +1,1 @@
+008642e0	21.3	235	9	default (/O2 /Gy /EHsc /arch:SSE2)	not matched: 1256-byte function, ours 1245 bytes; frame 0x50 vs 0x60 (EH/cookie layout); handle-table lookup (xor edx,edx; cmp edx,esi) looks like LTCG inlining; virtual slot 0x28 call and Str temporaries are guesses

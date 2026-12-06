@@ -1,0 +1,1 @@
+008b4b30	15.1	298	17	default (/O2 /Gy /EHsc /arch:SSE2)	large sr::srMissionExtraction::vf1B; EH frame + cookie + aligned frame (declspec align 16) matched only with a virtual-dtor guard object (adds a vptr store the original lacks); float locals laid out differently; this in edi vs esi; handle-table loops use the known LTCG xor/cmp pattern; not matched

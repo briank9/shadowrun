@@ -1,0 +1,3 @@
+008ba230	37.0	58	3	/O2 /Gy /EHsc /arch:SSE2 (default)	loops/calls/vcalls in order; handle-table 8-byte copy to stack is the known LTCG pattern; stack slot layout differs
+004174a0	17.2	74	4	/O2 /Gy /EHsc /arch:SSE2 (default)	stores match in order but EH frame (push -1, handler, fs:[0], cookie) is missing and the 7-element StrBuf array init runs first in a real ctor (original does it last)
+00aa7cf0	20.6	115	4	/O2 /Gy /EHsc /arch:SSE2 (default)	same size as original (422 bytes); out-array and loop stack layout differ (best earlier draft 23.4 before the final edit)

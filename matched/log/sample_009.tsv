@@ -1,0 +1,6 @@
+008dc580	40.0	46	5	default /O2 /Gy	thiscall float return; int-mask branch (je to it) matches; call branch missing movss xmm0 copy pair after Ordinal_5020 (stdcall, 3 args, out float ptr); float/union locals tried
+00b9e169	42.9	50	7	/O1 /Oy- /GS-	library 0xb9 /O1 push ebp frame; thiscall ret 4; needs /GS- (no cookie); clamp/compare blocks match with locals v,t; original passes ecx (copy of local address) after the first call, we cannot reproduce it
+0056fdc0	100.0	15	3	/O2 /Gy /EHsc	virtual dtor; base is a virtual class with 0x3c pad (vptr+0x3c=0x40) so the member at +0x40 is right; first try had base 0x40 (off by 4)
+007a01f0	0.0	0	0	none	not attempted: known NOT matchable pattern (8-byte handle-table entry copied to stack, xor edx/esi + cmp; link-time codegen), no compiles spent
+00872ec0	6.8	29	6	/O2 /Gy	thiscall ret 0x10, 4 pointer args; original copies this to eax and loads src in ecx; our versions (float array, local ptr, Vec3 struct, fieldwise) put the dst in ecx; stores/order match otherwise
+00b39580	3.5	19	6	/O2 /Gy	fld/fstp float copy of 12 floats + final int mov; same register swap as 00872ec0 (orig this in eax, src in ecx); struct assignment gives rep movsd (wrong)

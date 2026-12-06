@@ -1,0 +1,1 @@
+006aad60	5.6	184	10	/O2 /Gy /EHsc /arch:SSE2 (default)	partial: call chain and handle tail written, SEH+align16 prologue matches; frame 0xd8 needs the Ghidra local copies live; 2041 bytes not finished

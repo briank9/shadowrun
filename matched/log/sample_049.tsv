@@ -1,0 +1,1 @@
+00975950	13.3	183	6	/O2 /Gy /EHsc	large (1639 B) function; EH frame matched via a local Buf with a dtor; this in edi vs ebx, frame size off, inner loop regs/order differ

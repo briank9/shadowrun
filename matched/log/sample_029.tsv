@@ -1,0 +1,3 @@
+005d1630	100.0	43	2	/O2 /Gy /EHsc /arch:SSE2 (default)	comisd operand order: src>this compare; reuse of int via field gives eax
+0050ffc0	99.0	157	6	/O2 /Gy /EHsc /GS-	needs /GS- (no security cookie); 4-byte frame offset of the local object differs after Find call
+00576980	16.8	94	11	/O2 /Gy /EHsc (default)	needs EH frame (dtor on exception object gives 0x28 frame vs orig 0x10); vtable store auto; literal vtable and loop shape not matched

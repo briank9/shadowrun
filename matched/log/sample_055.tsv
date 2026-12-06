@@ -1,0 +1,1 @@
+00903c80	25.6	251	13	/O2 /Gy /EHsc /arch:SSE2 (default)	partial: SEH frame (state-based, RefStr dtor), cookie, IAT InterlockedDecrement/Increment, Ustr_Compare and the two FindMatch/DecodeA lookups match in shape; the 12-byte Vec3 copy (movq vs 3x movss), vtable reg (edx), bVar3/nameVal slots and the float color blend tail (~700 bytes) not matched; stopped at budget

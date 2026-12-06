@@ -1,0 +1,15 @@
+00403270	100.0	7	2	/O2 /Gy	matched first try after one bad FUNCTION comment
+00ba4a61	100.0	21	3	/O1 /Gy	needed /O1 (default /O2 gave direct call via edx); virtual __stdcall members
+00712b40	35.0	15	4	/O2 /Gy, /O1 /Gy	callee args: compiler folds repeated constant 4 into push 4 (orig loads eax once); not solved
+00bb3ea0	100.0	12	1	/O1 /Gy	match first try (stdcall, node unlink)
+004662d0	100.0	12	1	/O2 /Gy /EHsc	match first try; timer shared with ListUnlinkNode (both infos ran together)
+007392b0	100.0	8	1	/O2 /Gy	match first try (tail call via member Go(); jmp)
+00b9a60a	100.0	6	1	/O1 /Gy	match first try (stdcall, 4 zero stores)
+00429c90	38.7	1	1	/O2 /Gy	NOT matchable in C: calls 0x429870 with ecx=9 and eax=&buf (register args); needs inline asm. Score is the C-only best
+00bac524	100.0	15	1	/O1 /Gy	match first try (stdcall, bit test, two calls); timer shared with vf02 (info ran together)
+004090e0	60.0	34	4	/O2 /Gy	best: push 0 for 2nd arg (orig passes stale ecx after virtual call, no esi save); C cannot express it
+006842f0	20.0	19	4	/O2 /Gy	NOT matched: orig does push ecx then overwrites that slot with 0x6e (stack arg reuse); C variants give 8-20 percent
+00640380	20.0	6	1	/O2 /Gy	NOT matched: same push ecx + overwrite pattern as 006842f0 (0x26 instead of 0x6e)
+005aa210	100.0	12	1	/O2 /Gy	match first try (base call then byte flag set); timer started with the PixelStorm info
+006e0050	0.0	10	0	-	not attempted: the symbol is 17 bytes (prologue only, sub esp 0xc4, and esp -16) but Ghidra shows a ~200-line body, so the symbol boundary looks wrong; too big for the budget
+00a4de30	100.0	5	1	/O2 /Gy	match first try (cdecl wrapper over IAT _vsnprintf, passes &arg)

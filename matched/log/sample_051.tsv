@@ -1,0 +1,1 @@
+005cf3a0	2.6	100	1	/O2 /Gy /EHsc /arch:SSE2	Not matched: handle-table lookups use the documented LTCG xor/cmp pattern (3x); sketch only, stopped per known-not-matchable rule

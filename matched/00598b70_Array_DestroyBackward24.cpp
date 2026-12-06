@@ -1,0 +1,19 @@
+// STATUS: MATCH
+// Array_DestroyBackward24: walks 0x24-byte elements backward from end (param_2) down to begin (param_1),
+// calling the element's destructor-like method (thiscall, element pointer as the argument); returns the
+// element pointer reached on the second range.
+// FLAGS: /O2 /Gy
+struct Elem24 {
+  void Fn(int other);
+};
+
+// FUNCTION: 00598b70
+int Array_DestroyBackward24(int param_1, int param_2, int param_3) {
+  int p3 = param_3;
+  while (param_1 != param_2) {
+    param_2 = param_2 + -0x24;
+    p3 = p3 + -0x24;
+    ((Elem24*)p3)->Fn(param_2);
+  }
+  return p3;
+}

@@ -1,0 +1,10 @@
+00790b80	74.5	53	5	/O2 /Gy	call/args match; branch layout of the two returns differs (jne to value block, return 0 placed first); 4 variants all 74.5 or lower
+00404200	100.0	15	1	/O2 /Gy	plain member with flag bit; matched first try
+00711cb0	100.0	12	1	/O2 /Gy	global ptr null check + method call pair; matched first try
+0065d660	100.0	17	2	/O2 /Gy	thiscall with field offsets; fixed pad and byte-offset pointer math; matched on 2nd compile
+005d4560	14.5	44	6	/O2 /Gy (also tried /arch:SSE2 and SSE2 intrinsics)	movq xmm0 copies in original; plain copy gives dword moves; intrinsics give movq but MSVC adds aligned frame; stuck
+0068cd60	100.0	13	1	/O2 /Gy	thiscall 5 args forwarded to base, reset at +0xf88, global store; matched first try
+004050d0	100.0	9	1	/O2 /Gy	thiscall, vector dtor iterator with cookie count, then heap free; matched first try
+00803090	100.0	14	1	/O2 /Gy	thiscall with base call, cdecl helper, virtual slot 7 call; matched first try
+00598b70	100.0	13	2	/O2 /Gy	loop with thiscall on element; local copy of param_3 before loop fixed the early-return load; matched on 2nd compile
+0053a340	100.0	15	2	/O2 /Gy	stdcall; stack table; compare operand order (param_2 >= param_1) matters for jl/jg; matched on 2nd compile

@@ -1,0 +1,6 @@
+00b7aeca	96.3	45	5	/O1 /Oy-	stdcall; null-branch and exit layout (ret moved into epilogue differently) stays 96.3%
+00bc1a60	100.0	41	2	/O2 /Gy	thiscall method; two pointers (node param + walk copy) gave the exact register layout
+007ebff0	23.5	64	6	/O2 /Gy	thiscall, 2 stack args; original keeps a 4-byte stack local (push ecx at entry) with address taken, not reproduced
+0068fff0	4.9	57	3	/O2 /Gy /EHsc	thiscall 5 args; original loads this into eax first and has a null-checked arg copy; not matched, field offsets guessed
+007dd5a0	100.0	25	3	/O2 /Gy	thiscall, base call + 5 virtual calls at slot 7; cmp <= 0 gives the jg form
+00a4c400	93.4	61	5	/O2 /Gy	thiscall, cdecl helper; child-size sum lands in ecx instead of edx, so the compare/push registers shift

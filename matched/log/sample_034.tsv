@@ -1,0 +1,2 @@
+00537c20	28.9	NA	6	/O2 /Gy /EHsc (default)	Partial: prologue, cookie and handler match; ours frame 0x20 vs original 0x34, so the macro array and locals sit at different offsets; retry path and vf 0xEC calls approximated
+00901c90	6.9	189	3	/O2 /Gy /EHsc (default)	Partial: this-adjusted struct, early-outs, SmartPtr and owner Wrap call present; the float interpolation (4-way switch, double divide, cvt chain) is not matched and is the bulk of the 686 bytes

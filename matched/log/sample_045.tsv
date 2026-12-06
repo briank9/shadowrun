@@ -1,0 +1,2 @@
+008b5f00	7.4	65	4	/O2 /Gy /EHsc /arch:SSE2 (default)	not matched: handle-table entry copied to stack + xor-zero compares (known link-time pattern), plus /GS frame and vf1C vtable-call body only partly built
+00526ae0	0.0	17	2	/O2 /Gy /EHsc /arch:SSE2 (default)	not matched: body is a loop with Archive reads, a handle-table entry copy (known link-time pattern) and a security cookie; only a compiling stub was written

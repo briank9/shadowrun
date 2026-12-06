@@ -5,7 +5,7 @@ Usage: python3 -I tools/match/progress.py [--all]     (--all: recompile every fi
 
 Scope ("game code") = every function in src/Shadowrun_exe_functions.tsv except the middleware libraries we do not
 decompile: Havok (Havok::*, hk*) and Wwise (Wwise::*, AK::*), and compiler-generated EH funclets (Unwind@/Catch@,
-they are emitted with their parent function) and XLIVE imports. Matched = a 100% byte match from tools/match/check.py.
+they are emitted with their parent function) and XLIVE imports, and the 629 5-byte linker jmp thunks. Matched = a 100% byte match from tools/match/check.py.
 Results are cached in matched/status.tsv by file hash, so only changed files are recompiled.
 """
 import csv, hashlib, os, sys, glob
@@ -24,6 +24,16 @@ GENERATED = ('Unwind@', 'Catch@', 'XLIVE.DLL::')   # EH funclets come with their
 
 def in_scope(name):
     return not name.startswith(LIB + GENERATED)
+
+_PE = None
+def is_thunk(r):
+    """5-byte `jmp rel32` = incremental-link / ILT thunk made by the linker, not source code"""
+    global _PE
+    if r['size'] != '5': return False
+    if _PE is None:
+        from pecoff import PE
+        _PE = PE(os.path.join(ROOT, 'bin/Shadowrun.exe'))
+    return _PE.func_bytes(int(r['address'], 16), 5)[0][0] == 0xe9
 
 def load_status():
     st = {}
@@ -50,7 +60,7 @@ def main():
         w.writeheader(); w.writerows(rows)
 
     funcs = list(csv.DictReader(open(os.path.join(ROOT, 'src/Shadowrun_exe_functions.tsv')), delimiter='\t'))
-    scope = {r['address'].lower(): int(r['size']) for r in funcs if in_scope(r['name'])}
+    scope = {r['address'].lower(): int(r['size']) for r in funcs if in_scope(r['name']) and not is_thunk(r)}
     done = {r['address'] for r in rows if float(r['score']) == 100.0 and r['address'] in scope}
     near = {r['address'] for r in rows if 90.0 <= float(r['score']) < 100.0 and r['address'] in scope} - done
     nf, tf = len(done), len(scope)

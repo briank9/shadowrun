@@ -1,0 +1,1 @@
+00802990	19.1	365	15	default (/O2 /Gy /EHsc /arch:SSE2)	NOT matched: 1166 bytes, frame 0x2c vs 0x30, ebx+ebp pushed before the 0x254 call in the original (register allocation differs), constant 2 kept in ebp in the original; peak 19.6 earlier

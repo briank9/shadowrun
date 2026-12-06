@@ -1,0 +1,3 @@
+00babef2	31.2	131	9	/O1 /Gy	stdcall 5 args; calls/vtable/cs right; ebp-slot and zero-reg allocation differ, not matched
+007248b0	11.5	60	3	/O2 /Gy /EHsc	no SEH frame or /GS cookie; sub-object calls return values stored in fields, EH state bytes missing; not matched
+00439e20	100.0	37	1	/O2 /Gy /EHsc	thiscall 2 args; ecx=global SetActiveView, stdcall XUI helpers, base vf02 direct call

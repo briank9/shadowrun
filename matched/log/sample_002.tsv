@@ -1,0 +1,15 @@
+005d3b30	100.0	7	1	default	empty void stub, ret only
+008013f0	100.0	6	1	default	thiscall 2 int args, empty body (ret 8)
+004014ce	100.0	12	1	default	jmp thunk: return call to 0x407ea0 compiled as tail jmp (0 args, no stack cleanup)
+00407d10	100.0	4	1	default	empty void stub, ret only
+00682d10	100.0	5	1	default	thiscall bool: state==2 via sete
+0087c490	100.0	10	1	default	jmp thunk to 0x885840 (itself jmp to 0x52ed30); 0-arg void tail call matches
+008c1470	100.0	9	2	default	thiscall bool; plain "return x != 0" gives xor eax first, "x != 0 ? true : false" matches (setne al)
+00784380	100.0	4	1	default	thiscall empty method, ret only
+00653630	100.0	9	2	default	virtual slot 1 returning bool; "if (vf01()) return false; return true;" matches, "!vf01()" does not
+006b1680	100.0	4	1	default	thiscall 1 int arg, empty body (ret 4)
+00bd91c0	100.0	6	1	default	thiscall: base + index*48 (lea 2*eax, shl 4); matches with default flags in 0x00bd region
+006c3ff0	100.0	3	1	default	thiscall 3 int args, empty body (ret 0xc)
+0050ac90	100.0	4	1	default	thiscall 1 int arg, empty body (ret 4)
+00a3c05a	100.0	7	1	default	IAT import thunk jmp [IAT]: __declspec(dllimport) 0-arg void tail call matches (args not modelled; thunk passes stack through)
+005c45a0	100.0	4	1	default	thiscall returns constant 1 (mov eax,1; ret)

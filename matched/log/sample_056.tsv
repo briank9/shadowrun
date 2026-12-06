@@ -1,0 +1,1 @@
+004d8d80	17.5	298	9	/O2 /Gy /EHsc /arch:SSE2 (default)	not matched: prologue, scoped lock guards, both voice loops and the flag tail are in place (size 1490 vs 1491); register allocation differs (this in edi, zero in esi instead of ebp/edi), so most of the body is shifted; /GS needs a char-array local (auStack_42 style) to get the single cookie push

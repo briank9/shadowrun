@@ -1,0 +1,11 @@
+      bucket tried match   rate  med s game fns exp. matches  agent-h
+        0-16    26    26   100%      4     2089         2089      2.3
+       16-32    29    23    79%      7     1318         1045      2.6
+       32-64    30    22    73%     14     2729         2001     11.0
+      64-128    28    10    36%     44     3766         1345     45.5
+     128-256    30     9    30%     48     3882         1165     51.8
+     256-512    30     3    10%     80     2229          223     49.5
+    512-1024    29     0     0%     70     1350            0     26.1
+   1024-2048    24     0     0%    184      617            0     31.4
+      2048-+     0     0     0%      0      307            0      0.0
+TOTAL unique game functions 18287; first-pass expected matches 7868 (43%); agent time 220 h = 14.7 h wall at 15 parallel

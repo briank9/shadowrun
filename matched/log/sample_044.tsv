@@ -1,0 +1,2 @@
+005066b0	11.0	140	7	/O2 /Gy /EHsc /arch:SSE2 /GS	calls and copy/grow logic in; cookie matched with a 4-byte char member in Rec12; missing EH frame (push -1, fs:[0]) and branch/register order
+00ba9811	0.6	7	1	/O1 /Gy	stub only, not matched: x87 float code (fld/fstp/fcompp, float args via stack), many vtable calls, odd address library

@@ -1,0 +1,1 @@
+0061e1f0	11.8	184	12	default (/O2 /Gy /EHsc /arch:SSE2)	1992-byte Owner::Compute (thiscall, ret 8). Frame ebp+and esp,-16 matched via __declspec(align(16)) local. Prologue handle-chain copy to stack (known unmatchable link-time pattern). Float 3x4 block matched in structure; loop body register/store order differs, original writes temps then copies.

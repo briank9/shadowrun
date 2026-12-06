@@ -6,7 +6,7 @@ Usage: python3 -I tools/match/check.py matched/<file>.cpp [-q] [--flags "/O2 /Gy
 The source marks each function it reproduces with a comment line right before it:
     // FUNCTION: 00410ae0
     // FUNCTION: 00410ae0 ?Clear@List@@QAEXXZ     (optional: exact obj symbol, else the best-scoring one is used)
-Optional file-wide flags line (default: /O2 /Gy):
+Optional file-wide flags line (default: /O2 /Gy /EHsc /arch:SSE2):
     // FLAGS: /O2 /Gy
 Prints a score per function; on a mismatch, prints our asm and the original asm side by side.
 Exit status 0 when every claimed function is a 100% byte match.
@@ -20,7 +20,7 @@ from pecoff import PE, COFF                                   # noqa: E402
 from cl2005 import compile_src                                # noqa: E402
 from info import disasm_exe, disasm_obj                       # noqa: E402
 
-DEFAULT_FLAGS = '/O2 /Gy'
+DEFAULT_FLAGS = '/O2 /Gy /EHsc /arch:SSE2'
 EXE = os.path.join(ROOT, 'bin/Shadowrun.exe')
 
 _STARTS = None
@@ -84,6 +84,9 @@ def check(src, flags=None, quiet=False, show=True):
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
+FROM_ROW = None
+MAX_LINES = 0   # 0 = print everything; else only this many rows starting a few rows before the first difference
+
 def side_by_side(ours, orig, width=58):
     def ins(t):
         out = []
@@ -95,12 +98,21 @@ def side_by_side(ours, orig, width=58):
         return out
     a, b = ins(ours), ins(orig)
     print(f'    {"OURS":<{width}} | ORIGINAL')
+    rows = []
     for i in range(max(len(a), len(b))):
         x = a[i] if i < len(a) else ''
         y = b[i] if i < len(b) else ''
-        norm = lambda t: re.sub(r'0x[0-9a-f]+', 'N', re.sub(r'^[0-9a-f]{3} ', '', t).split('   ;')[0].split(' <')[0])
+        norm = lambda t: re.sub(r'0x[0-9a-f]{3,}', 'N', re.sub(r'^[0-9a-f]{3} ', '', t).split('   ;')[0].split(' <')[0])
         mark = ' ' if norm(x) == norm(y) else '*'
-        print(f'  {mark} {x[:width]:<{width}} | {y}')
+        rows.append(f'  {mark} {x[:width]:<{width}} | {y}')
+    if MAX_LINES and len(rows) > MAX_LINES:
+        first = next((i for i, r in enumerate(rows) if r.startswith('  *')), 0)
+        lo = max(0, first - 5)
+        n_diff = sum(r.startswith('  *') for r in rows)
+        print(f'    ... {n_diff} of {len(rows)} rows differ; showing rows {lo}-{lo + MAX_LINES} (use --lines N / --from-row R)')
+        lo = FROM_ROW if FROM_ROW is not None else lo
+        rows = rows[lo:lo + MAX_LINES]
+    print('\n'.join(rows))
 
 def main():
     a = sys.argv[1:]
@@ -108,6 +120,12 @@ def main():
     flags = None
     if '--flags' in a:
         i = a.index('--flags'); flags = a[i + 1]; del a[i:i + 2]
+    global MAX_LINES, FROM_ROW
+    if '--lines' in a:
+        i = a.index('--lines'); MAX_LINES = int(a[i + 1]); del a[i:i + 2]
+    if '--from-row' in a:
+        i = a.index('--from-row'); FROM_ROW = int(a[i + 1]); del a[i:i + 2]
+        MAX_LINES = MAX_LINES or 80
     quiet = '-q' in a
     a = [x for x in a if x != '-q']
     ok = True

@@ -1,0 +1,1 @@
+00baa3e6	8.2	145	6	/O2 /Oy- /GS- /Gy	Text_LayoutDraw 1833 bytes, x87 float code; full logic draft but prologue (lea ebp,[esp-0x5c]; sub esp,0x88) and branch/register order still differ; tried /O1 /Oy- /Gy (7.4), /O2 default (6.4)

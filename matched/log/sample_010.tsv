@@ -1,0 +1,6 @@
+008dc050	100.0	25	3	/O2 /Gy	Event_FillRecord: match; stores must follow asm order (+0x18->+0x28 before +0x14->+0x24)
+0042c6a0	100.0	16	1	/O2 /Gy	CPublicLobby::vf0C: match first try; direct call to CPrivateLobby::vf0C (non-virtual)
+004649b0	70.3	45	5	/O2 /Gy	Vec_GetSlotIndexForPointer28: stuck on branch layout (orig: jne to index block, zero case falls through); div-by-40 magic and InsertRange call match
+008633f0	100.0	59	4	/O2 /Gy	sr::OrderFormAmmo::ctor_dtor: match; vtable address must be an extern symbol (a literal address is not masked); 4th compile was a debug run
+00888670	100.0	24	2	/O2 /Gy	sr::Weapon::vf03: match; the local is uninitialised (only its address is passed to SetHandle and the vcall), Biped::vf03 is a direct non-virtual call
+008496b0	57.8	58	7	/O2 /Gy	Array_CopyStruct48: field copies right (x87 floats, qword doubles, byte fields); stuck on register choice (orig loads src into ecx, dst into eax); 7 variants tried
