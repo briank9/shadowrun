@@ -119,6 +119,12 @@ public class ApplyStructs extends GhidraScript {
             Structure existing = (Structure) dtm.getDataType(cat(p[1]), leaf(p[1]));
             Structure s = existing != null ? existing
                     : (Structure) dtm.addDataType(new StructureDataType(cat(p[1]), leaf(p[1]), size, dtm), DataTypeConflictHandler.KEEP_HANDLER);
+            if (existing != null) {
+                // re-run: start from an empty struct of the spec size, so old fields / old (bigger) sizes from an earlier
+                // run do not block placing the base or survive a shrink (2026-12-05: aborted on Adept::Receiver).
+                s.deleteAll();
+                if (s.getLength() > size && !s.isZeroLength()) s.setLength(size);
+            }
             if (s.getLength() < size) s.growStructure(size - s.getLength());
             if (p.length > 4) s.setDescription(p[4]);
             structs.put(p[1], s);
@@ -143,7 +149,8 @@ public class ApplyStructs extends GhidraScript {
                 if (!b.equals("-") && structs.containsKey(b) && !b.equals(c)) {
                     Structure base = structs.get(b);
                     baseLen = base.getLength();
-                    place(s, 0, base, "base", "base class " + b);
+                    try { place(s, 0, base, "base", "base class " + b); }
+                    catch (Exception e) { skipped++; printerr("base " + b + " of " + c + ": " + e.getMessage()); baseLen = 0; }
                 }
                 for (String[] p : fieldsOf.getOrDefault(c, List.of())) {
                     int off = Integer.decode(p[2]);

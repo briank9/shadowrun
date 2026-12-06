@@ -162,65 +162,6 @@ field	sr::ControllerProfile	0x5c	uint	field_5c	zeroed in ctor
 field	sr::ControllerProfile	0x64	void*	field_64	array of 8-byte records {key at +0, value at +4}; freed in dtor
 field	sr::ControllerProfile	0x68	int	field_68	count for array at 0x64
 # --- redo pass (field_usage fix) ---
-struct	sr::CameraManager	0x1c4	Connect::Node	base SPEC size 0x0c; ctor 008f1930 (misfiled as Adept::PlayerIdentifier::ctor_dtor) stores sr::CameraManager vftable at 0x00; size is a minimum (last field 0x1c0)
-field	sr::CameraManager	0x0c	void*	field_0c	zeroed in ctor
-field	sr::CameraManager	0x10	int	field_10	zeroed in ctor
-field	sr::CameraManager	0x18	void*	field_18	secondary base vftable stored in ctor (the subobject's fields at 0x1c not split out)
-field	sr::CameraManager	0x60	int	field_60	zeroed in ctor
-field	sr::CameraManager	0x64	int	field_64	0x80000000 in ctor
-field	sr::CameraManager	0x6c	int	field_6c	zeroed in ctor
-field	sr::CameraManager	0x70	int	field_70	zeroed in ctor
-field	sr::CameraManager	0x74	float	field_74	-pi/2 (0xbfc90fdb) in ctor
-field	sr::CameraManager	0x78	float	field_78	+pi/2 (0x3fc90fdb) in ctor; zeroed in a method
-field	sr::CameraManager	0x7c	int	field_7c	zeroed in a method
-field	sr::CameraManager	0x80	float	field_80	pi (0x40490fdb) in a method
-field	sr::CameraManager	0x84	int	field_84	zeroed in a method
-field	sr::CameraManager	0x90	int	field_90	zeroed in a method
-field	sr::CameraManager	0x94	float	field_94	pi (0x40490fdb) in a method
-field	sr::CameraManager	0x98	int	field_98	zeroed in a method
-field	sr::CameraManager	0x9c	int	field_9c	zeroed in a method
-field	sr::CameraManager	0xa0	int	field_a0	zeroed in a method
-field	sr::CameraManager	0xac	int	field_ac	copied from 0xb8 in methods
-field	sr::CameraManager	0xb0	int	field_b0	copied from 0xbc in methods
-field	sr::CameraManager	0xb4	int	field_b4	copied from 0xc0 in methods
-field	sr::CameraManager	0xb8	int	field_b8	zeroed in ctor? (source of copies to 0xac)
-field	sr::CameraManager	0xbc	int	field_bc	source of copies to 0xb0
-field	sr::CameraManager	0xc0	float	field_c0	-1.0 (0xbf800000) in ctor; source of copies to 0xb4
-field	sr::CameraManager	0xc4	float	field_c4	0.25 (0x3e800000) in ctor
-field	sr::CameraManager	0xc8	int	field_c8	zeroed in ctor
-field	sr::CameraManager	0xcc	float	field_cc	-3.0 (0xc0400000) in ctor
-field	sr::CameraManager	0xd0	byte	byte_d0	set to 1 in a method; 1 in ctor
-field	sr::CameraManager	0xd1	byte	byte_d1	zeroed in ctor
-field	sr::CameraManager	0xd2	byte	byte_d2	set to 1 in ctor
-field	sr::CameraManager	0xd3	byte	byte_d3	zeroed in ctor
-field	sr::CameraManager	0xd4	int	field_d4	zeroed in ctor
-field	sr::CameraManager	0xd8	int	field_d8	set from uVar1 in a method; tested != 0
-field	sr::CameraManager	0xdc	float	field_dc	from DAT_012779a8 in ctor (vector x)
-field	sr::CameraManager	0xe0	float	field_e0	from DAT_012779ac in ctor (vector y)
-field	sr::CameraManager	0xe4	float	field_e4	from DAT_012779b0 in ctor (vector z)
-field	sr::CameraManager	0xe8	float	field_e8	from DAT_012779a8 in ctor (second vector x)
-field	sr::CameraManager	0xec	float	field_ec	from DAT_012779ac in ctor (second vector y)
-field	sr::CameraManager	0xf0	float	field_f0	from DAT_012779b0 in ctor (second vector z)
-field	sr::CameraManager	0xf4	byte	byte_f4	zeroed in ctor
-field	sr::CameraManager	0xf8	void*	field_f8	refcounted buffer (count at -4), released in a method
-field	sr::CameraManager	0x100	int	field_100	zeroed in ctor
-field	sr::CameraManager	0x105	byte	byte_105	zeroed in ctor
-field	sr::CameraManager	0x106	byte	byte_106	zeroed in ctor
-field	sr::CameraManager	0x108	byte	byte_108	set to 1 in ctor
-field	sr::CameraManager	0x10c	int	field_10c	zeroed in ctor
-field	sr::CameraManager	0x110	int	field_110	zeroed in ctor
-field	sr::CameraManager	0x120	float	field_120	0.25 (0x3e800000) in ctor
-field	sr::CameraManager	0x124	byte	byte_124	zeroed in ctor
-field	sr::CameraManager	0x128	float	field_128	1.0 (0x3f800000) in ctor
-field	sr::CameraManager	0x12c	void*	field_12c	object with vtable, vfunc 0x1c called in a method
-field	sr::CameraManager	0x130	void*	field_130	object with vtable, vfunc 0x1c called in a method
-field	sr::CameraManager	0x138	float	field_138	DAT_01277b08 in ctor
-field	sr::CameraManager	0x13c	float	field_13c	DAT_01277b0c in ctor
-field	sr::CameraManager	0x140	float	field_140	DAT_01277b08 in ctor
-field	sr::CameraManager	0x144	float	field_144	DAT_01277b0c in ctor
-field	sr::CameraManager	0x14c	int	field_14c	zeroed in ctor
-field	sr::CameraManager	0x150	void*	field_150	released with ReleaseOwnedPtr8 in a method
-field	sr::CameraManager	0x1c0	void*	field_1c0	refcounted buffer (count at -4), released in a method
 struct	sr::CameraPath	0x50	Connect::Node	base Connect::Node at 0x00 (size 0xc); size 0x50 (last field 0x4c); hidden ctor sr::CameraApplyCallback::ctor_dtor 008b3710 (real class CameraPath) zeroes 0x10-0x14, 0x18-0x1c, 0x20-0x44; embedded sub-object vftable at 0x48 with back pointer at 0x4c
 field	sr::CameraPath	0x10	uint	field_10	zeroed in ctor
 field	sr::CameraPath	0x14	int	field_14	zeroed in ctor; compared with DAT_01277b0c in one method
@@ -238,3 +179,80 @@ field	sr::CameraPath	0x40	uint	field_40	zeroed in ctor
 field	sr::CameraPath	0x44	uint	field_44	zeroed in ctor
 field	sr::CameraPath	0x48	void*	field_48	vftable of embedded callback sub-object (CameraApplyCallback), stored in ctor
 field	sr::CameraPath	0x4c	void*	field_4c	back pointer from the embedded callback to the owning CameraPath (this)
+# --- redo pass (field_usage fix) ---
+struct	sr::CameraManager	0x1c4	Connect::Node	base SPEC size 0x0c; ctor 008f1930 (filed as Adept::PlayerIdentifier::ctor_dtor) stores sr::CameraManager vftable at 0x00; secondary base (vftable stored at 0x18) occupies 0x18-0x5f, its 0x1c byte (zeroed in ctor) not split out; size is a minimum (last field 0x1c0)
+field	sr::CameraManager	0x0c	void*	field_0c	zeroed in ctor; released in dtor
+field	sr::CameraManager	0x10	int	field_10	zeroed in ctor
+field	sr::CameraManager	0x18	void*	field_18	secondary base vftable stored in ctor (subobject 0x18-0x5f)
+field	sr::CameraManager	0x60	int	field_60	zeroed in ctor
+field	sr::CameraManager	0x64	int	field_64	0x80000000 in ctor
+field	sr::CameraManager	0x68	byte	byte_68	zeroed in ctor
+field	sr::CameraManager	0x6c	int	field_6c	zeroed in ctor
+field	sr::CameraManager	0x70	int	field_70	zeroed in ctor
+field	sr::CameraManager	0x74	float	field_74	-pi/2 (0xbfc90fdb) in ctor
+field	sr::CameraManager	0x78	float	field_78	+pi/2 (0x3fc90fdb) in ctor
+field	sr::CameraManager	0x7c	int	field_7c	zeroed in a method (vf01)
+field	sr::CameraManager	0x80	float	field_80	pi (0x40490fdb) in a method (vf01)
+field	sr::CameraManager	0x84	int	field_84	zeroed in a method (vf01)
+field	sr::CameraManager	0x90	int	field_90	zeroed in a method (vf01)
+field	sr::CameraManager	0x94	float	field_94	pi (0x40490fdb) in a method (vf01)
+field	sr::CameraManager	0x98	int	field_98	zeroed in a method (vf01)
+field	sr::CameraManager	0x9c	int	field_9c	zeroed in a method (vf01)
+field	sr::CameraManager	0xa0	int	field_a0	zeroed in a method (vf01)
+field	sr::CameraManager	0xac	int	field_ac	copied from 0xb8 in ctor and vf01
+field	sr::CameraManager	0xb0	int	field_b0	copied from 0xbc in ctor and vf01
+field	sr::CameraManager	0xb4	int	field_b4	copied from 0xc0 in ctor and vf01
+field	sr::CameraManager	0xb8	int	field_b8	zeroed in ctor (source of copies to 0xac)
+field	sr::CameraManager	0xbc	int	field_bc	zeroed in ctor (source of copies to 0xb0)
+field	sr::CameraManager	0xc0	float	field_c0	-1.0 (0xbf800000) in ctor; source of copies to 0xb4
+field	sr::CameraManager	0xc4	float	field_c4	0.25 (0x3e800000) in ctor
+field	sr::CameraManager	0xc8	int	field_c8	zeroed in ctor
+field	sr::CameraManager	0xcc	float	field_cc	-3.0 (0xc0400000) in ctor
+field	sr::CameraManager	0xd0	byte	byte_d0	1 in ctor; set to 1 in vf01
+field	sr::CameraManager	0xd1	byte	byte_d1	zeroed in ctor
+field	sr::CameraManager	0xd2	byte	byte_d2	1 in ctor
+field	sr::CameraManager	0xd3	byte	byte_d3	zeroed in ctor
+field	sr::CameraManager	0xd4	int	field_d4	zeroed in ctor
+field	sr::CameraManager	0xd8	void*	field_d8	object with vfunc 0x10 called in dtor; zeroed in ctor; set in vf01 from ClassFactory_CreateObject
+field	sr::CameraManager	0xdc	float	field_dc	from DAT_012779a8 in ctor (vector x)
+field	sr::CameraManager	0xe0	float	field_e0	from DAT_012779ac in ctor (vector y)
+field	sr::CameraManager	0xe4	float	field_e4	from DAT_012779b0 in ctor (vector z)
+field	sr::CameraManager	0xe8	float	field_e8	from DAT_012779a8 in ctor (second vector x)
+field	sr::CameraManager	0xec	float	field_ec	from DAT_012779ac in ctor (second vector y)
+field	sr::CameraManager	0xf0	float	field_f0	from DAT_012779b0 in ctor (second vector z)
+field	sr::CameraManager	0xf4	byte	byte_f4	zeroed in ctor
+field	sr::CameraManager	0xf8	void*	field_f8	refcounted buffer (count at -4), zeroed in ctor, released in dtor
+field	sr::CameraManager	0x100	int	field_100	zeroed in ctor
+field	sr::CameraManager	0x105	byte	byte_105	zeroed in ctor
+field	sr::CameraManager	0x106	byte	byte_106	zeroed in ctor
+field	sr::CameraManager	0x108	byte	byte_108	1 in ctor
+field	sr::CameraManager	0x10c	int	field_10c	zeroed in ctor
+field	sr::CameraManager	0x110	int	field_110	zeroed in ctor
+field	sr::CameraManager	0x120	float	field_120	0.25 (0x3e800000) in ctor
+field	sr::CameraManager	0x124	byte	byte_124	zeroed in ctor
+field	sr::CameraManager	0x128	float	field_128	1.0 (0x3f800000) in ctor
+field	sr::CameraManager	0x12c	void*	field_12c	object with vfunc 0x1c called in dtor and a method; zeroed in ctor
+field	sr::CameraManager	0x130	void*	field_130	object with vfunc 0x1c called in dtor and a method; zeroed in ctor
+field	sr::CameraManager	0x138	float	field_138	DAT_01277b08 in ctor
+field	sr::CameraManager	0x13c	float	field_13c	DAT_01277b0c in ctor
+field	sr::CameraManager	0x140	float	field_140	DAT_01277b08 in ctor
+field	sr::CameraManager	0x144	float	field_144	DAT_01277b0c in ctor
+field	sr::CameraManager	0x148	int	field_148	zeroed in ctor
+field	sr::CameraManager	0x14c	int	field_14c	zeroed in ctor
+field	sr::CameraManager	0x150	void*	field_150	zeroed in ctor; released with ReleaseOwnedPtr8 in dtor and a method
+field	sr::CameraManager	0x154	int	field_154	zeroed in ctor
+field	sr::CameraManager	0x158	float	field_158	1.0 (0x3f800000) in ctor
+field	sr::CameraManager	0x15c	int	field_15c	zeroed in ctor
+field	sr::CameraManager	0x160	int	field_160	3 in ctor
+field	sr::CameraManager	0x190	float	field_190	0x3c888889 (about 0.0167) in ctor
+field	sr::CameraManager	0x198	float	field_198	0.3 (0x3e99999a) in ctor; copied in vf01
+field	sr::CameraManager	0x19c	float	field_19c	0.5 (0x3f000000) in ctor; copied in vf01
+field	sr::CameraManager	0x1a0	float	field_1a0	4.0 (0x40800000) in ctor; copied in vf01
+field	sr::CameraManager	0x1a4	float	field_1a4	4.0 (0x40800000) in ctor; copied in vf01
+field	sr::CameraManager	0x1a8	float	field_1a8	30.0 (0x41f00000) in ctor; copied in vf01
+field	sr::CameraManager	0x1ac	float	field_1ac	0x412f456f (about 10.97) in ctor; copied in vf01
+field	sr::CameraManager	0x1b0	float	field_1b0	15.0 (0x41700000) in ctor; copied in vf01
+field	sr::CameraManager	0x1b4	float	field_1b4	0x40f7def6 (about 7.75) in ctor; copied in vf01
+field	sr::CameraManager	0x1b8	float	field_1b8	5.0 (0x40a00000) in ctor; copied in vf01
+field	sr::CameraManager	0x1bc	int	field_1bc	zeroed in ctor
+field	sr::CameraManager	0x1c0	void*	field_1c0	refcounted buffer (count at -4), released in a method and in dtor

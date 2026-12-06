@@ -1,0 +1,162 @@
+# REDO batch 102: complete replacement specs (old specs in wave_1/batch_010.tsv and batch_009.tsv are superseded).
+# Base Connect::Node (SPEC size 0x0c) occupies 0x00-0x0b for both classes.
+# ControlsManager: real ctor 0079c340 (filed as std::bad_alloc::ctor_dtor). in_ECX is undefined4*, so in_ECX[N] = N*4.
+# CameraManager: real ctors 008f1930 (filed as Adept::PlayerIdentifier::ctor_dtor) and 008f20a0 (sr::CameraManager::ctor_dtor).
+# No offsets from other classes were taken from these ctors (the calls to other ctors/helpers were not followed).
+struct	sr::ControlsManager	0x1b9	Connect::Node	base SPEC size 0x0c; ctor 0079c340 initialises 0x00-0x1b8; size is a minimum (last field 0x1b8)
+field	sr::ControlsManager	0x0c	void*	field_0c	refcounted buffer (count at -4), released in dtor
+field	sr::ControlsManager	0x10	Handle	field_10	handle, validated against g_HandleTable_check before use; zeroed in ctor
+field	sr::ControlsManager	0x14	void*	arr_14	float[2] array (1.0, 1.0 in ctor), count at 0x18, freed in dtor
+field	sr::ControlsManager	0x18	int	count_18	2 in ctor (count of array at 0x14)
+field	sr::ControlsManager	0x1c	float	field_1c	zeroed in ctor; accumulated (+= param) in a method
+field	sr::ControlsManager	0x20	Handle	field_20	handle, validated against g_HandleTable_check; zeroed in ctor
+field	sr::ControlsManager	0x24	int	field_24	-1 in ctor
+field	sr::ControlsManager	0x28	int	field_28	-1 in ctor; set from param in a method (compare then store)
+field	sr::ControlsManager	0x2c	void*	field_2c	object with vtable, vfunc 0 called in dtor (ctor zeroes)
+field	sr::ControlsManager	0x30	void*	field_30	object with vtable, vfunc 0 called in dtor (ctor zeroes)
+field	sr::ControlsManager	0x34	void*	field_34	object with vtable, vfunc 0 called in dtor (ctor zeroes)
+field	sr::ControlsManager	0x38	void*	field_38	object with vtable, vfunc 0 called in dtor (ctor zeroes)
+field	sr::ControlsManager	0x3c	void*	field_3c	object with vtable, vfunc 0 called in dtor (ctor zeroes)
+field	sr::ControlsManager	0x40	void*	field_40	object with vtable, vfunc 0 called in dtor (ctor zeroes)
+field	sr::ControlsManager	0x44	void*	field_44	object with vtable, vfunc 0 called in dtor (ctor zeroes)
+field	sr::ControlsManager	0x48	void*	field_48	object with vtable, vfunc 0 called in dtor (ctor zeroes)
+field	sr::ControlsManager	0x4c	void*	field_4c	object with vtable, vfunc 0 called in dtor (ctor zeroes)
+field	sr::ControlsManager	0x50	void*	field_50	object with vtable, vfunc 0 called in dtor (ctor zeroes)
+field	sr::ControlsManager	0x54	void*	field_54	object with vtable, vfunc 0 called in dtor (ctor zeroes)
+field	sr::ControlsManager	0x58	void*	field_58	object with vtable, vfunc 0 called in dtor (ctor zeroes)
+field	sr::ControlsManager	0x5c	void*	field_5c	object with vtable, vfunc 0 called in dtor (ctor zeroes)
+field	sr::ControlsManager	0x60	float[12]	floats_60	12 floats set to 1.0 in ctor; read individually in methods (0x60..0x8c)
+field	sr::ControlsManager	0x90	byte	byte_90	1 in ctor; tested in a method
+field	sr::ControlsManager	0x91	byte	byte_91	zeroed in ctor
+field	sr::ControlsManager	0x92	byte	byte_92	zeroed in ctor; set from CVar2 in a method
+field	sr::ControlsManager	0x93	byte	byte_93	zeroed in ctor (not used by the methods seen)
+field	sr::ControlsManager	0x94	void*	field_94	zeroed in ctor; freed in dtor; passed to Stream_WritePairArray in vf02
+field	sr::ControlsManager	0x98	int	field_98	zeroed in ctor
+field	sr::ControlsManager	0x9c	void*	field_9c	buffer with count header at -4, zeroed in ctor, freed in dtor
+field	sr::ControlsManager	0xa0	int	field_a0	zeroed in ctor
+field	sr::ControlsManager	0xa4	void*	field_a4	object with vtable, vfunc 0x10 called in dtor (zeroed in ctor)
+field	sr::ControlsManager	0xa8	void*	field_a8	object with vtable, vfunc 0x10 called in dtor (zeroed in ctor)
+field	sr::ControlsManager	0xac	void*	field_ac	object with vtable, vfunc 0x10 called in dtor (zeroed in ctor)
+field	sr::ControlsManager	0xb0	void*	field_b0	float[4] array (+4 read in methods), 4 in count_b4, set in ctor
+field	sr::ControlsManager	0xb4	int	count_b4	4 in ctor (count of array at 0xb0)
+field	sr::ControlsManager	0xb8	void*	field_b8	record array (0x20-byte records), count at 0xbc, freed in dtor
+field	sr::ControlsManager	0xbc	int	count_bc	0x5d in ctor (count of array at 0xb8)
+field	sr::ControlsManager	0xc0	float[4]	floats_c0	ctor stores 3.0, 2.0, 3.0, 1.0; passed to a call in a method
+field	sr::ControlsManager	0xd0	int	field_d0	zeroed in ctor (uncovered by old spec)
+field	sr::ControlsManager	0xd4	float	field_d4	zeroed in ctor; updated in a method (+= field_dc)
+field	sr::ControlsManager	0xd8	uint	field_d8	zeroed in ctor; compared/passed in methods
+field	sr::ControlsManager	0xdc	float	field_dc	set from param in a method
+field	sr::ControlsManager	0xe0	float	field_e0	set in a method (summed with 0xf0)
+field	sr::ControlsManager	0xe4	uint	field_e4	zeroed in ctor; passed by address to a call in a method
+field	sr::ControlsManager	0xec	byte	byte_ec	zeroed in ctor; set to 1 in a method
+field	sr::ControlsManager	0xed	byte	byte_ed	zeroed in ctor; zeroed in a method, tested in another
+field	sr::ControlsManager	0xee	byte	byte_ee	zeroed in ctor and in a method
+field	sr::ControlsManager	0xef	byte	byte_ef	zeroed in ctor; set to 1 in a method
+field	sr::ControlsManager	0xf0	float	field_f0	zeroed in ctor; summed with 0xe0 in methods
+field	sr::ControlsManager	0xf4	void*	field_f4	freed in dtor
+field	sr::ControlsManager	0xf8	uint	field_f8	compared with a uVar in a method
+field	sr::ControlsManager	0xfc	void*	field_fc	freed in dtor
+field	sr::ControlsManager	0x104	uint	field_104	set from uVar2 (masked) in a method
+field	sr::ControlsManager	0x108	void*	field_108	float array indexed by 0x104 value (written with param)
+field	sr::ControlsManager	0x10c	uint	field_10c	compared with a uVar in a method
+field	sr::ControlsManager	0x110	void*	field_110	freed in dtor
+field	sr::ControlsManager	0x118	uint	field_118	set from uVar2 (masked) in a method; index for float array at 0x108
+field	sr::ControlsManager	0x11c	float[10]	floats_11c	indexed by 0x17c; ctor sets 10 floats; written in vf02 interleaved with floats_144; element 2 (0x124) is a scale factor (multiplied by param) in methods
+field	sr::ControlsManager	0x144	float[10]	floats_144	indexed by 0x180; ctor sets 10 floats; written in vf02 interleaved with floats_11c; element 2 (0x14c) is a scale factor (multiplied by param) in methods
+field	sr::ControlsManager	0x16c	float	field_16c	10.0 in ctor; scaling term in a method
+field	sr::ControlsManager	0x170	float	field_170	55.0 in ctor; scaling term in a method
+field	sr::ControlsManager	0x174	float	field_174	0.5 in ctor; scale factor (multiplied by param)
+field	sr::ControlsManager	0x178	float	field_178	0.5 in ctor; scale factor (multiplied by param)
+field	sr::ControlsManager	0x17c	int	index_17c	2 in ctor; index into floats_11c
+field	sr::ControlsManager	0x180	int	index_180	2 in ctor; index into floats_144
+field	sr::ControlsManager	0x184	int	field_184	50 in ctor; percent-style value (/100.0)
+field	sr::ControlsManager	0x188	int	field_188	50 in ctor; percent-style value (/100.0)
+field	sr::ControlsManager	0x18c	float	field_18c	0.6 in ctor; serialized in vf02
+field	sr::ControlsManager	0x190	float	field_190	0.7 in ctor; serialized in vf02
+field	sr::ControlsManager	0x194	float	field_194	1.0 in ctor; serialized in vf02
+field	sr::ControlsManager	0x198	float	field_198	1.0 in ctor; serialized in vf02
+field	sr::ControlsManager	0x19c	float	field_19c	0.5 in ctor; serialized in vf02
+field	sr::ControlsManager	0x1a0	float	field_1a0	0.25 in ctor; serialized in vf02
+field	sr::ControlsManager	0x1a4	int	field_1a4	zeroed in ctor
+field	sr::ControlsManager	0x1a8	byte	byte_1a8	zeroed in ctor; tested in a method
+field	sr::ControlsManager	0x1ac	int	field_1ac	zeroed in ctor
+field	sr::ControlsManager	0x1b0	int	field_1b0	zeroed in ctor
+field	sr::ControlsManager	0x1b4	int	field_1b4	zeroed in ctor
+field	sr::ControlsManager	0x1b8	byte	byte_1b8	zeroed in ctor; tested in 4 methods
+
+struct	sr::CameraManager	0x1c4	Connect::Node	base SPEC size 0x0c; ctor 008f1930 (filed as Adept::PlayerIdentifier::ctor_dtor) stores sr::CameraManager vftable at 0x00; secondary base (vftable stored at 0x18) occupies 0x18-0x5f, its 0x1c byte (zeroed in ctor) not split out; size is a minimum (last field 0x1c0)
+field	sr::CameraManager	0x0c	void*	field_0c	zeroed in ctor; released in dtor
+field	sr::CameraManager	0x10	int	field_10	zeroed in ctor
+field	sr::CameraManager	0x18	void*	field_18	secondary base vftable stored in ctor (subobject 0x18-0x5f)
+field	sr::CameraManager	0x60	int	field_60	zeroed in ctor
+field	sr::CameraManager	0x64	int	field_64	0x80000000 in ctor
+field	sr::CameraManager	0x68	byte	byte_68	zeroed in ctor
+field	sr::CameraManager	0x6c	int	field_6c	zeroed in ctor
+field	sr::CameraManager	0x70	int	field_70	zeroed in ctor
+field	sr::CameraManager	0x74	float	field_74	-pi/2 (0xbfc90fdb) in ctor
+field	sr::CameraManager	0x78	float	field_78	+pi/2 (0x3fc90fdb) in ctor
+field	sr::CameraManager	0x7c	int	field_7c	zeroed in a method (vf01)
+field	sr::CameraManager	0x80	float	field_80	pi (0x40490fdb) in a method (vf01)
+field	sr::CameraManager	0x84	int	field_84	zeroed in a method (vf01)
+field	sr::CameraManager	0x90	int	field_90	zeroed in a method (vf01)
+field	sr::CameraManager	0x94	float	field_94	pi (0x40490fdb) in a method (vf01)
+field	sr::CameraManager	0x98	int	field_98	zeroed in a method (vf01)
+field	sr::CameraManager	0x9c	int	field_9c	zeroed in a method (vf01)
+field	sr::CameraManager	0xa0	int	field_a0	zeroed in a method (vf01)
+field	sr::CameraManager	0xac	int	field_ac	copied from 0xb8 in ctor and vf01
+field	sr::CameraManager	0xb0	int	field_b0	copied from 0xbc in ctor and vf01
+field	sr::CameraManager	0xb4	int	field_b4	copied from 0xc0 in ctor and vf01
+field	sr::CameraManager	0xb8	int	field_b8	zeroed in ctor (source of copies to 0xac)
+field	sr::CameraManager	0xbc	int	field_bc	zeroed in ctor (source of copies to 0xb0)
+field	sr::CameraManager	0xc0	float	field_c0	-1.0 (0xbf800000) in ctor; source of copies to 0xb4
+field	sr::CameraManager	0xc4	float	field_c4	0.25 (0x3e800000) in ctor
+field	sr::CameraManager	0xc8	int	field_c8	zeroed in ctor
+field	sr::CameraManager	0xcc	float	field_cc	-3.0 (0xc0400000) in ctor
+field	sr::CameraManager	0xd0	byte	byte_d0	1 in ctor; set to 1 in vf01
+field	sr::CameraManager	0xd1	byte	byte_d1	zeroed in ctor
+field	sr::CameraManager	0xd2	byte	byte_d2	1 in ctor
+field	sr::CameraManager	0xd3	byte	byte_d3	zeroed in ctor
+field	sr::CameraManager	0xd4	int	field_d4	zeroed in ctor
+field	sr::CameraManager	0xd8	void*	field_d8	object with vfunc 0x10 called in dtor; zeroed in ctor; set in vf01 from ClassFactory_CreateObject
+field	sr::CameraManager	0xdc	float	field_dc	from DAT_012779a8 in ctor (vector x)
+field	sr::CameraManager	0xe0	float	field_e0	from DAT_012779ac in ctor (vector y)
+field	sr::CameraManager	0xe4	float	field_e4	from DAT_012779b0 in ctor (vector z)
+field	sr::CameraManager	0xe8	float	field_e8	from DAT_012779a8 in ctor (second vector x)
+field	sr::CameraManager	0xec	float	field_ec	from DAT_012779ac in ctor (second vector y)
+field	sr::CameraManager	0xf0	float	field_f0	from DAT_012779b0 in ctor (second vector z)
+field	sr::CameraManager	0xf4	byte	byte_f4	zeroed in ctor
+field	sr::CameraManager	0xf8	void*	field_f8	refcounted buffer (count at -4), zeroed in ctor, released in dtor
+field	sr::CameraManager	0x100	int	field_100	zeroed in ctor
+field	sr::CameraManager	0x105	byte	byte_105	zeroed in ctor
+field	sr::CameraManager	0x106	byte	byte_106	zeroed in ctor
+field	sr::CameraManager	0x108	byte	byte_108	1 in ctor
+field	sr::CameraManager	0x10c	int	field_10c	zeroed in ctor
+field	sr::CameraManager	0x110	int	field_110	zeroed in ctor
+field	sr::CameraManager	0x120	float	field_120	0.25 (0x3e800000) in ctor
+field	sr::CameraManager	0x124	byte	byte_124	zeroed in ctor
+field	sr::CameraManager	0x128	float	field_128	1.0 (0x3f800000) in ctor
+field	sr::CameraManager	0x12c	void*	field_12c	object with vfunc 0x1c called in dtor and a method; zeroed in ctor
+field	sr::CameraManager	0x130	void*	field_130	object with vfunc 0x1c called in dtor and a method; zeroed in ctor
+field	sr::CameraManager	0x138	float	field_138	DAT_01277b08 in ctor
+field	sr::CameraManager	0x13c	float	field_13c	DAT_01277b0c in ctor
+field	sr::CameraManager	0x140	float	field_140	DAT_01277b08 in ctor
+field	sr::CameraManager	0x144	float	field_144	DAT_01277b0c in ctor
+field	sr::CameraManager	0x148	int	field_148	zeroed in ctor
+field	sr::CameraManager	0x14c	int	field_14c	zeroed in ctor
+field	sr::CameraManager	0x150	void*	field_150	zeroed in ctor; released with ReleaseOwnedPtr8 in dtor and a method
+field	sr::CameraManager	0x154	int	field_154	zeroed in ctor
+field	sr::CameraManager	0x158	float	field_158	1.0 (0x3f800000) in ctor
+field	sr::CameraManager	0x15c	int	field_15c	zeroed in ctor
+field	sr::CameraManager	0x160	int	field_160	3 in ctor
+field	sr::CameraManager	0x190	float	field_190	0x3c888889 (about 0.0167) in ctor
+field	sr::CameraManager	0x198	float	field_198	0.3 (0x3e99999a) in ctor; copied in vf01
+field	sr::CameraManager	0x19c	float	field_19c	0.5 (0x3f000000) in ctor; copied in vf01
+field	sr::CameraManager	0x1a0	float	field_1a0	4.0 (0x40800000) in ctor; copied in vf01
+field	sr::CameraManager	0x1a4	float	field_1a4	4.0 (0x40800000) in ctor; copied in vf01
+field	sr::CameraManager	0x1a8	float	field_1a8	30.0 (0x41f00000) in ctor; copied in vf01
+field	sr::CameraManager	0x1ac	float	field_1ac	0x412f456f (about 10.97) in ctor; copied in vf01
+field	sr::CameraManager	0x1b0	float	field_1b0	15.0 (0x41700000) in ctor; copied in vf01
+field	sr::CameraManager	0x1b4	float	field_1b4	0x40f7def6 (about 7.75) in ctor; copied in vf01
+field	sr::CameraManager	0x1b8	float	field_1b8	5.0 (0x40a00000) in ctor; copied in vf01
+field	sr::CameraManager	0x1bc	int	field_1bc	zeroed in ctor
+field	sr::CameraManager	0x1c0	void*	field_1c0	refcounted buffer (count at -4), released in a method and in dtor
