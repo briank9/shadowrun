@@ -255,3 +255,14 @@ Recommended: separate STANDARD Windows account `decomp` for agents + SSH (contai
   the right local objects with dtors, stack frame size/alignment (__declspec(align(16)) gives and esp,-16), (3) Haiku
   gives up / writes stubs on 1-2 KB functions. NEXT: LTCG link harness; Opus pilot on ~10 big functions to measure;
   permuter-style brute force on the PC for 90-99% near-misses.
+- 2026-12-06 (later): tools/match/ltcg.py = /GL + /LTCG link-based checker (stubs.obj written in Python, exports, map).
+  Finding: the "handle-table xor/xor/cmp" pattern is a plain 64-bit compare in source, NOT link-time codegen.
+  tools/match/autostub.py matched 1,010 trivial functions straight from bytes (no agents). make_batches.py queues.
+  6-byte `jmp [IAT]` import stubs and Catch_All@ funclets are out of scope (like 5-byte thunks / Catch@).
+  check.py: inline `__catch$` blocks now stay inside their function (was under-scoring try/catch functions).
+  Haiku bulk on <=64-byte non-trivial functions: 397/409 claimed (97%). OPUS PILOT on 7 big functions (574-1281 bytes,
+  Haiku had 11-54%): 4 matched 100% (007df580, 007d2500, 005066b0, 004d4450; 1-7 min each), 3 improved to 41-72%
+  (13-21 min each). Lessons in matched/INSTRUCTIONS.md. VM overloaded at 19 agents (cl.exe stuck optimising a
+  variant under emulation, guest tools hung, user restarted VM): cap ~10 agents; cl2005.py now times out at 120 s.
+  ESTIMATE (rest of game, ~16,300 functions): ~170-200 h continuous (~7-9 days) at ~10 agents, first pass ending at
+  ~70-80% of functions; big-function rate based on only 7 pilot functions.

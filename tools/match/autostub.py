@@ -69,7 +69,7 @@ def main():
         ok = bool(res) and all(x[3] == 100.0 for x in res)
         if not ok: os.remove(p)
         return ok
-    with ThreadPoolExecutor(6) as ex:
+    with ThreadPoolExecutor(int(os.environ.get("SR_JOBS", "10"))) as ex:
         oks = list(ex.map(one, todo))
     print(f'{len(todo)} candidates, {sum(oks)} matched and kept, {len(todo) - sum(oks)} deleted')
 

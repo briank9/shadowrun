@@ -1,1 +1,2 @@
 00537c20	40.8	763	41	default	structure/EH/frame/calls match; reg alloc differs (orig: path in ebp, flags spilled, errs reuses path arg slot)
+00662ff0	52.9	1282	18	default	structure/EH/static guards/strcmp match; reg alloc (this ebx vs ebp, idx/old) + 12-byte copy differ; compile VM hung ~25min at the end, last 2 variants unscored

@@ -54,7 +54,7 @@ def main():
             return old[rel]
         return [{'file': rel, 'hash': h, 'address': f'{va:08x}', 'name': name, 'score': f'{sc:.1f}', 'bytes': str(el)}
                 for va, name, _, sc, _, el in check(path, quiet=True)]
-    with ThreadPoolExecutor(6) as ex:
+    with ThreadPoolExecutor(int(os.environ.get('SR_JOBS', '10'))) as ex:
         rows = [r for rs in ex.map(one, files) for r in rs]
     with open(STATUS, 'w', newline='') as f:
         w = csv.DictWriter(f, ['file', 'hash', 'address', 'name', 'score', 'bytes'], delimiter='\t', lineterminator='\n')

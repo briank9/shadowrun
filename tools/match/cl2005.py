@@ -15,6 +15,7 @@ VM = os.environ.get('SR_VM', '7c5bd206-97a9-4f2d-86e8-824d1d27cb43')
 XCHG_MAC = os.path.expanduser('~/Downloads/srmatch')
 XCHG_WIN = r'Z:\Downloads\srmatch'
 VCVARS = r'C:\Program Files (x86)\Microsoft Visual Studio 8\VC\bin\vcvars32.bat'
+TIMEOUT = int(os.environ.get('SR_CL_TIMEOUT', '120'))   # seconds per compile
 
 def compile_src(src, out=None, flags=None):
     flags = flags or ['/O2', '/Gy']
@@ -27,8 +28,19 @@ def compile_src(src, out=None, flags=None):
         obj = os.path.splitext(name)[0] + '.obj'
         cmd = (f'call "{VCVARS}" >nul && cd /d {XCHG_WIN}\\{job} && '
                f'cl /c /nologo {" ".join(flags)} {name} /Fo{obj}')
-        r = subprocess.run(['prlctl', 'exec', VM, '--current-user', 'cmd', '/c', cmd],
-                           capture_output=True, text=True, errors='replace')
+        try:
+            r = subprocess.run(['prlctl', 'exec', VM, '--current-user', 'cmd', '/c', cmd],
+                               capture_output=True, text=True, errors='replace', timeout=TIMEOUT)
+        except subprocess.TimeoutExpired:
+            # a pathological source can keep cl.exe optimising for many minutes under x86 emulation and
+            # starve every other compile: kill this job's cl.exe in the VM and report a failed compile
+            kill = (f"Get-CimInstance Win32_Process -Filter \"Name='cl.exe'\" | "
+                    f"Where-Object {{ $_.CommandLine -like '*{job}*' -or $_.CommandLine -like '*{name}*' }} | "
+                    f"ForEach-Object {{ Stop-Process -Id $_.ProcessId -Force }}")
+            subprocess.run(['prlctl', 'exec', VM, '--current-user', 'powershell', '-NoProfile', '-Command', kill],
+                           capture_output=True, timeout=60)
+            print(f'COMPILE TIMEOUT after {TIMEOUT} s (cl.exe killed): simplify the source')
+            return 1, None
         msg = (r.stdout + r.stderr).replace('\r', '').strip()
         if msg and msg != name:
             print(msg)

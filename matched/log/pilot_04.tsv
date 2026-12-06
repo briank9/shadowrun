@@ -1,0 +1,1 @@
+008b3970	71.8	906	47	default	inline template array (size,{grow,data,cap}) with __forceinline SetSize + Buf::Reserve(nc,old); new[]/delete[] via class operators; left: reg for const 1 in first SetSize, this/h2 spill slots swapped, loop regs

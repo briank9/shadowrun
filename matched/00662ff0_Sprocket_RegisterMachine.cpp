@@ -1,4 +1,4 @@
-// STATUS: draft
+// STATUS: 52.9% EH frame, static-logger guards, strcmp intrinsic and branch layout match; Vec3 copy is movq (orig 3 dword moves; memberwise copy instead causes a spill), this=ebx vs ebp and idx/old register choice differ
 // Sprocket::RegisterMachine: looks the machine up; a new one gets the next slot (up to 32), an existing one has its
 // moniker replaced (logged) when it differs and its reference count bumped.
 
@@ -53,20 +53,17 @@ static inline int StrCmp(const char* a, const char* b) {
 
 // FUNCTION: 00662ff0
 void Sprocket::RegisterMachine(Machine* m, const MachineName* name) {
-  Logger* p;
   Index idx = Find(m);
   if (idx.v == (int)0x80000000) {
     if (count < 0x20) {
       MachineEntry& e = entries[count];
       e.active = 0;
-      e.pos.x = m->pos.x;
-      e.pos.y = m->pos.y;
-      e.pos.z = m->pos.z;
+      e.pos = m->pos;
       names[count] = *name;
       refs[count] = 1;
       count++;
     } else {
-      p = g_sprocketLogA;
+      Logger* p = g_sprocketLogA;
       if (p == 0) {
         GetSprocketLock()->Enter();
         p = g_sprocketLogA;
@@ -83,7 +80,7 @@ void Sprocket::RegisterMachine(Machine* m, const MachineName* name) {
   } else {
     MachineName* old = &names[idx.v];
     if (strcmp(name->s, old->s) != 0) {
-      p = g_sprocketLogB;
+      Logger* p = g_sprocketLogB;
       if (p == 0) {
         GetSprocketLock()->Enter();
         p = g_sprocketLogB;

@@ -111,3 +111,24 @@ original compiler behaves (patterns that always differ, flags that changed somet
   (EH frame + state numbers), stack-frame size/alignment and calls right, then fix code shape top to bottom.
 - Time each function (`date +%s`) and log as usual to matched/log/<batch>.tsv. Aim for 100%.
 - Final reply: the log lines plus up to 8 lines of concrete compiler lessons (what source shape produced what code).
+
+## Learned from the Opus pilot (big functions, 2026-12-06)
+
+- `lea ecx,[esp+X]` pointing at a parameter's slot before a thiscall = an empty local helper object
+  (`Finder f; f.Find(...)`) that the compiler placed in a dead parameter slot. Locals also reuse dead arg slots.
+- Count pushes vs `add esp`/`ret N` yourself: pushes not popped by a call belong to a later call; `fstp [esp]` into
+  the same slots with one late `add esp` = `__cdecl` callees; a call with no `add esp` = `__stdcall`.
+- `mov eax,[x]; or eax,[x+4]; je` = test of an `unsigned __int64` against 0.
+- Float math with a double constant (0.5) goes through double (cvtps2pd/addsd/cvtpd2ps); an extra cvtpd2ps in the
+  middle = a float temporary (e.g. inline `Vec3 operator+` returning Vec3). Operand order follows source order.
+- Interleaved struct-copy loads/stores around argument pushes = struct passed BY VALUE as the LAST parameter of a
+  `__forceinline` helper.
+- `extern "C" __declspec(dllimport)` for Win32 imports (InterlockedIncrement etc.): they count as nothrow, which removes
+  EH state stores; any callee declared `throw()` does the same. Never-returning callees need `__declspec(noreturn)`.
+- COM-style `push eax; call [vt+8]` = `__stdcall` virtual. Function-local statics with ctors give the guard pattern
+  (`test byte [guard],1; or [guard],1`); several statics share one guard with bits 1,2,4.
+- VS2005 STL shapes (vector::_Insert_n with try/catch(...){free; throw;}) reproduce directly from the real STL code.
+- A dead store (e.g. `comp = 0` after the last use) can still make the compiler keep 0 in a register (`xor ebx,ebx`,
+  `cmp x,ebx`). 12-byte struct assignment under SSE2 = movq+mov; three separate field copies = 3x mov.
+- macOS file names ignore case: name scratch variants so they differ in more than case.
+- Compiles time out after 120 s (cl.exe is killed): if you see COMPILE TIMEOUT, simplify that variant.
